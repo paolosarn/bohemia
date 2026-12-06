@@ -55,6 +55,18 @@ const HAS = (p) => PART.split(',').indexOf(p) >= 0;
   const rcFrame = async () => { for (const f of page.frames()) { const ok = await f.evaluate(() => { const rc = document.getElementById('roadcard'); if (!rc) return false; const r = rc.getBoundingClientRect(); return r.width > 4 && r.height > 4; }).catch(() => false); if (ok) return f; } return null; };
   const rcRead = async () => { const f = await rcFrame(); if (!f) return null; return f.evaluate(() => { const rc = document.getElementById('roadcard'); return { text: rc.innerText.replace(/\s+/g, ' ').slice(0, 800), buttons: [...rc.querySelectorAll('button')].map(x => x.innerText.replace(/\s+/g, ' ').trim()) }; }).catch(() => null); };
   const phoneText = async () => page.evaluate(() => { const p = document.getElementById('bohphone'); return p ? p.innerText.replace(/\s+/g, ' ').slice(0, 400) : null; }).catch(() => null);
+  /* (542) what the phone covers on the glass right now: every visible button, choice and number box in every frame, in page pixels,
+     that the phone's box overlaps AND where the phone is what a finger finds (the phone on top) */
+  const underPhone = async (label) => { const ph = await phoneBox(); if (!ph) return { label, phone: null, under: [] }; const under = [];
+    for (const f of page.frames()) { if (f === page.mainFrame()) continue; let fb = null; try { fb = await k.box(f); } catch (e) {} if (!fb) continue;
+      const fe = await f.frameElement().catch(() => null); const fbb = fe && await fe.boundingBox().catch(() => null); const vw = await f.evaluate(() => innerWidth).catch(() => 0); const sc = fbb && vw ? fbb.width / vw : 1;
+      const L = await f.evaluate(() => [...document.querySelectorAll('button, [role=button], .act, .tile, [data-raise], .opt, .choice')].filter(x => { const r = x.getBoundingClientRect(), st = getComputedStyle(x); return r.width > 6 && r.height > 6 && r.bottom > 0 && r.right > 0 && r.top < innerHeight && r.left < innerWidth && st.visibility !== 'hidden' && st.display !== 'none' && +st.opacity > 0.05; })
+        .map(x => { const r = x.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, t: (x.textContent || x.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 30) }; })).catch(() => []);
+      for (const b of L) { const X = fbb.x + b.x * sc, Y = fbb.y + b.y * sc, W = b.w * sc, H = b.h * sc;
+        const ix = Math.max(X, ph.x), iy = Math.max(Y, ph.y), ax = Math.min(X + W, ph.x + ph.w), ay = Math.min(Y + H, ph.y + ph.h); if (ax - ix < 4 || ay - iy < 4) continue;
+        const onTop = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return !!(e && e.closest && e.closest('#bohphone')); }, [(ix + ax) / 2, (iy + ay) / 2]).catch(() => null);
+        if (onTop) under.push((f.url().split('/').pop().split('?')[0].replace('.html', '')) + ': ' + (b.t || '(no words)') + ' [' + Math.round(X) + ',' + Math.round(Y) + ' ' + Math.round(W) + 'x' + Math.round(H) + ']'); } }
+    const o = { label, phone: ph, under: under.slice(0, 20), n: under.length }; (note.phoneCovers = note.phoneCovers || []).push(o); saveNote(); log('  UNDER THE PHONE', label, '|', o.n, JSON.stringify(o.under.slice(0, 6))); return o; };
   const openTown = async (nm) => { await C().evaluate((nm) => { const b = ctBases()[nm]; if (!b) return; try { loopOpenTown({ name: nm, x: b.x | 0, y: b.y | 0, tier: mapTierOf(nm) }); } catch (e) {} }, nm);
     await until(inTown, 30000); await wait(4500); };
   const closeTown = async () => { await C().evaluate(() => { try { loopClose(); } catch (e) {} }); await until(async () => !(await inTown()), 20000); await wait(2000); };
@@ -80,6 +92,25 @@ const HAS = (p) => PART.split(',').indexOf(p) >= 0;
     note.start = { town: await C().evaluate(() => LOOP.open && LOOP.open.name).catch(() => null), renown: await renown(), crew: await C().evaluate(() => { try { return (BohemiaRoster.list ? BohemiaRoster.list() : []).length; } catch (e) { return null; } }).catch(() => null),
       mix: await mix() };
     saveNote(); log('  START', JSON.stringify(note.start).slice(0, 500));
+
+    /* (542) THE PHONE AT HIS GLASS: what it covers on the town, two shops' sheets, the map, a road card, a band's fight and its end */
+    if (HAS('phone')) { try {
+      await underPhone('the first town');
+      for (const key of ['stall', 'smith', 'hall', 'board']) { const b = await building(key); if (!b) continue; await step('a finger on the ' + key, b, async () => !!(await sheet()), 12000); await underPhone('the ' + key + "'s sheet"); await closeSheet(); }
+      await step('LEAVE the first town', await leaveBtn(), async () => !(await inTown()), 20000); await wait(4000); await underPhone('the map');
+      await C().evaluate(() => { try { return BohemiaRoadEvents.fire('ev_the_sick_man'); } catch (e) { return null; } }).catch(() => null); await wait(2500); await step('a road card (the sick man)', null, null, 0); await underPhone('a road card');
+      for (const f of page.frames()) await f.evaluate(() => { try { if (window.BohemiaRoadEvents) BohemiaRoadEvents.close(); } catch (e) {} }).catch(() => null); await wait(1500);
+      await C().evaluate(K.FIRE_DOOR, ['band', 'crew']).catch(() => null); await wait(3000);
+      const eng = await findText('button', '^ENGAGE'); if (eng) { await underPhone('the meet card'); await tap(eng); await wait(3000); }
+      const ff = await until(async () => { const f = await k.fightNow(); return f && await f.evaluate(() => typeof FIGHT !== 'undefined' && !!FIGHT.S && FIGHT.S.units.length > 0).catch(() => false) ? f : null; }, 40000);
+      if (ff) { await wait(2500); await step('the fight: the lineup', null, null, 0); await underPhone('the fight: the lineup');
+        const go = (await where(page.mainFrame(), '#bohphone button, #bohphone .act', '^FIGHT$')) || await findText('button,div', '^FIGHT$'); if (go) { await tap(go); await wait(3000); }
+        await until(async () => ff.evaluate(() => { try { const u = FIGHT.current(); return u && u.side === 'you' && !u.staff; } catch (e) { return false; } }).catch(() => false), 30000); await wait(1500);
+        await step('the fight: his turn', null, null, 0); await underPhone('the fight: his turn');
+        const au = await where(page.mainFrame(), '[aria-label=auto]'); if (au) await tap(au);
+        await until(async () => ff.evaluate(() => FIGHT.S.over).catch(() => null), 240000); await wait(4000);
+        await step('the fight: its end', null, null, 0); await underPhone('the fight: its end'); }
+    } catch (e) { log('  phone part threw', String(e).slice(0, 200)); } }
 
     /* (544) gear in his stash the way he gets it: a piece bought at the town's smith with a double tap (EYES_PART=gear) */
     if (HAS('gear')) { try {
@@ -277,15 +308,17 @@ const HAS = (p) => PART.split(',').indexOf(p) >= 0;
         const g = await C().evaluate((town) => { const cv = document.getElementById('cv').getBoundingClientRect(); const h = (BohemiaGangPosts.hits || []).filter(x => x.P && x.P.kind === 'gate' && x.box).sort((a, b) => (a.P.town === town ? -1 : 0) - (b.P.town === town ? -1 : 0))[0];
           return h ? { id: h.id, town: h.P.town, x: cv.left + (h.box.x + h.box.w / 2) * cv.width / CVW, y: cv.top + (h.box.y + h.box.h / 2) * cv.height / CVH, w: h.box.w * cv.width / CVW, h: h.box.h * cv.height / CVH } : null; }, town).catch(() => null);
         note.gate = { post: g };
+          const which = async () => page.evaluate(() => { let o = null; document.querySelectorAll('div').forEach(d => { if (!o && d.children.length < 2 && /^WHICH ONE\?$/.test((d.textContent || '').trim())) { const w = d.parentElement; const r = w.getBoundingClientRect(); if (r.width > 4) o = w.innerText.replace(/\s+/g, ' ').slice(0, 200); } }); return o; }).catch(() => null);
+          const whichC = async () => C().evaluate(() => { let o = null; document.querySelectorAll('div').forEach(d => { if (!o && d.children.length < 2 && /^WHICH ONE\?$/.test((d.textContent || '').trim())) { const w = d.parentElement; const r = w.getBoundingClientRect(); if (r.width > 4) o = w.innerText.replace(/\s+/g, ' ').slice(0, 200); } }); return o; }).catch(() => null);
         if (g) {
           const P = { x: fb.x + g.x, y: fb.y + g.y };
           note.gate.crop = await crop('the gate post', P.x - 80, P.y - 70, 160, 140);
-          const which = async () => page.evaluate(() => { let o = null; document.querySelectorAll('div').forEach(d => { if (!o && d.children.length < 2 && /^WHICH ONE\?$/.test((d.textContent || '').trim())) { const w = d.parentElement; const r = w.getBoundingClientRect(); if (r.width > 4) o = w.innerText.replace(/\s+/g, ' ').slice(0, 200); } }); return o; }).catch(() => null);
-          const whichC = async () => C().evaluate(() => { let o = null; document.querySelectorAll('div').forEach(d => { if (!o && d.children.length < 2 && /^WHICH ONE\?$/.test((d.textContent || '').trim())) { const w = d.parentElement; const r = w.getBoundingClientRect(); if (r.width > 4) o = w.innerText.replace(/\s+/g, ' ').slice(0, 200); } }); return o; }).catch(() => null);
           const st = await step('a finger on ' + g.town + "'s gate post", P, null, 0, async () => ({ which: (await which()) || (await whichC()), town: await C().evaluate(() => LOOP.open && LOOP.open.name).catch(() => null), finger: await C().evaluate(() => { const M = BohemiaMapFinger; return { taps: M.taps, asked: M.asked, last: M.last ? JSON.parse(JSON.stringify(M.last, (kk, v) => typeof v === 'function' ? undefined : v)) : null }; }).catch(() => null), phone: await page.evaluate(() => { const p = document.getElementById('bohphone'); return p ? p.innerText.replace(/\s+/g, ' ').slice(0, 300) : null; }).catch(() => null) }));
           note.gate.tap = st.more; saveNote(); log('  THE GATE', JSON.stringify(st.more).slice(0, 700));
           if (await inTown()) await closeTown();
           const x = await findText('button,div', '^(×|✕|CLOSE|NOT NOW|BACK)$'); if (x) { await tap(x); await wait(1000); }
+        }
+        {
           /* then the town itself: its picture's middle and its plate, each a finger (his WHICH ONE? MOB GATE / MOB) */
           const tw = await C().evaluate((town) => { const cv = document.getElementById('cv').getBoundingClientRect(), sx = cv.width / CVW, sy = cv.height / CVH;
             const t = (MAP_TOWN_HIT || []).find(h => h.name === town) || (MAP_TOWN_HIT || [])[0]; if (!t) return null; const o = { name: t.name };
@@ -298,7 +331,8 @@ const HAS = (p) => PART.split(',').indexOf(p) >= 0;
             const st2 = await step('a finger on ' + tw.name + "'s " + kk, Q, null, 0, async () => ({ which: (await which()) || (await whichC()), town: await C().evaluate(() => LOOP.open && LOOP.open.name).catch(() => null), finger: await C().evaluate(() => { const M = BohemiaMapFinger; return { asked: M.asked, cands: M.last && (M.last.cands || []).map(c => c.name + ' (' + c.kind + ')') }; }).catch(() => null) }));
             note.gate.town.taps.push(Object.assign({ at: kk }, st2.more)); saveNote(); log('  THE TOWN TAPPED', kk, JSON.stringify(st2.more).slice(0, 400));
             if (await inTown()) await closeTown(); const x2 = await findText('button,div', '^(×|✕|CLOSE|NOT NOW|BACK)$'); if (x2) { await tap(x2); await wait(1000); } }
-        } else note.gate.post = 'no gate post drawn';
+        }
+        if (!g) note.gate.post = 'no gate post drawn';
         saveNote();
       }
     } catch (e) { log('  map/gate part threw', String(e).slice(0, 200)); } }
@@ -395,14 +429,15 @@ const HAS = (p) => PART.split(',').indexOf(p) >= 0;
     } catch (e) { log('  doors part threw', String(e).slice(0, 200)); } }
 
     /* (529(d), 554, 540) a job's fight */
-    if (HAS('fight')) { try {
-      if (!(await inTown())) { await openTown(note.start.town); }
+    if (HAS('fight')) for (const jt of (process.env.EYES_JOBTOWNS || note.start.town).split(',')) { try {
+      if (await inTown()) { const cur = await C().evaluate(() => LOOP.open && LOOP.open.name).catch(() => null); if (cur !== jt) await closeTown(); }
+      if (!(await inTown())) { await openTown(jt); }
       const b = await building('board');
       await step('a finger on the board', b, async () => !!(await sheet()), 15000, async () => ({ sheet: await sheet() }));
       const s2 = await settle(); await tap(s2 && await where(s2.f, '#sbody .act.client')); await wait(1500);
       const promised = await sheet();
       await step('TAKE IT', s2 && await where(s2.f, '#sbody .acts .act', 'take it'), null, 0, async () => ({ sheet: await sheet() }));
-      note.fight = { promised };
+      note.fight = { town: jt, promised }; note.fights = (note.fights || []).concat([note.fight]);
       await closeSheet();
       await step('LEAVE the town', await leaveBtn(), async () => !(await inTown()), 20000); await wait(3000);
       const jc = await where(page.mainFrame(), '#bohphone .jc'); await step('the job on his phone tapped', jc, null, 0);
@@ -431,6 +466,7 @@ const HAS = (p) => PART.split(',').indexOf(p) >= 0;
       note.fight.over = over;
       note.fight.swaps = await ff.evaluate(() => { const S = FIGHT.S, U = {}; S.units.forEach(u => { U[u.id] = u; }); return S.log.filter(e => e.t === 'swap' && U[e.id] && U[e.id].side === 'you').map(e => ({ who: U[e.id].name, from: e.from, to: e.to, round: e.round })); }).catch(e => 'THREW ' + e);
       await step('the fight over (' + over + ')', null, null, 0, async () => ({ swaps: note.fight.swaps }));
+      await wait(2500); for (let i = 0; i < 5; i++) { const lv = await findText('button,div,.act', '^(LEAVE|DONE|CONTINUE|TAKE IT ALL|BACK TO THE MAP|COLLECT)$'); if (!lv) break; await tap(lv); await wait(2500); }
       saveNote();
     } catch (e) { log('  fight part threw', String(e).slice(0, 200)); } }
   } catch (e) { log('THE WALK STOPPED:', String(e).slice(0, 300)); note.stopped = String(e).slice(0, 300); }

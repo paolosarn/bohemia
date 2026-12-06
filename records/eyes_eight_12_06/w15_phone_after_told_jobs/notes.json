@@ -1,0 +1,280 @@
+{
+ "part": "fight",
+ "laptop": false,
+ "door": {
+  "title": 13.855,
+  "front": 24.53,
+  "firstTown": 44.367
+ },
+ "start": {
+  "town": "Anarchists",
+  "renown": {
+   "bar": 0,
+   "score": null,
+   "last": null
+  },
+  "crew": 0,
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  }
+ },
+ "fight": {
+  "town": "Reds",
+  "promised": "× INGENIERO ROBLES, WHO KEEPS THE TURBINES Two pump posts on the dam road went quiet this week, and quiet out there means somebody is listening. Walk to both and back, and it pays 200 batteries at most, part of it for every crew you stop on the way. COME BACKREDS first, about 2 hours 20 minutes; then CARAVANS · about 4 hours 30 minutes Walk the posts at Caravans and Mob and come back A crew on the road: 3 men A crew on the road: 2 kids Back to Reds to be paid KILLING WORK: THE BLOOD PRICE IS IN IT Take it Not now",
+  "bell": {
+   "them": [
+    "brigand_thug",
+    "brigand_thug",
+    "brigand_thug"
+   ],
+   "mine": [
+    {
+     "name": "YOU",
+     "weapon": "dagger",
+     "acc": null,
+     "dog": false
+    },
+    {
+     "name": "DESI",
+     "weapon": "dagger",
+     "acc": null,
+     "dog": false
+    },
+    {
+     "name": "RAUL",
+     "weapon": "light_crossbow",
+     "acc": null,
+     "dog": false
+    }
+   ],
+   "dogsOnBoard": 0,
+   "why": null
+  },
+  "firstTurn": {
+   "who": {
+    "name": "RAUL",
+    "round": 1
+   },
+   "wind": {
+    "flags": [
+     "window",
+     "windTag",
+     "placeWinds",
+     "windOf",
+     "windBack",
+     "campWindowBake"
+    ],
+    "units": [
+     {
+      "side": "you",
+      "fat": 0
+     },
+     {
+      "side": "you",
+      "fat": 0
+     },
+     {
+      "side": "you",
+      "fat": 0
+     },
+     {
+      "side": "them",
+      "fat": 0
+     },
+     {
+      "side": "them",
+      "fat": 0
+     },
+     {
+      "side": "them",
+      "fat": 0
+     }
+    ]
+   },
+   "shot": "20_his_first_turn_the_wind_over_his_men_s_heads_.png"
+  },
+  "over": "won",
+  "swaps": []
+ },
+ "fights": [
+  {
+   "town": "Anarchists",
+   "promised": "× DOÑA CHELA, WHO LENDS BATTERIES AT THE CORNER Don Beto owes me forty and smiles at me in the street like we're friends. Bring it back, however you do it, and 60 batteries are yours. COME BACKDON BETO · about 1 hour 40 minutes DON BETO: collect, a word with DON BETO, and it can come to a fight with 2 men Back to Anarchists to be paid KILLING WORK: THE BLOOD PRICE IS IN IT Take it Not now",
+   "roadCards": [
+    "COLLECT · COLLECT WHAT DON BETO OWES DON BETO a man fixing a fan with no motor Sí, sí, I owe. Forty batteries, I know the number, I dream the number. But mira, my kids eat with what I have. Take it and they don't. So. What kind of man are you? Take all of it. A FIGHT Take half. Leave him the rest. 5"
+   ],
+   "board": "NO FIGHT CAME"
+  },
+  {
+   "town": "Church",
+   "promised": "× CHUY VALDÉS, WHO WANTS HIS LOT BACK A crew moved onto my car lot and strips the cars at night. Run them off, and 68 batteries, and more for every one you put down. PAID THERECHURCH first, about 50 minutes; then THE CAR LOT · about 2 hours 10 minutes The squatters on the car lot The camp: 3 men KILLING WORK: THE BLOOD PRICE IS IN IT Take it Not now",
+   "bell": {
+    "them": [
+     "brigand_thug",
+     "brigand_thug",
+     "brigand_thug"
+    ],
+    "mine": [
+     {
+      "name": "YOU",
+      "weapon": "dagger",
+      "acc": null,
+      "dog": false
+     },
+     {
+      "name": "DESI",
+      "weapon": "dagger",
+      "acc": null,
+      "dog": false
+     },
+     {
+      "name": "RAUL",
+      "weapon": "light_crossbow",
+      "acc": null,
+      "dog": false
+     }
+    ],
+    "dogsOnBoard": 0,
+    "why": null
+   },
+   "firstTurn": {
+    "who": {
+     "name": "RAUL",
+     "round": 1
+    },
+    "wind": {
+     "flags": [
+      "window",
+      "windTag",
+      "placeWinds",
+      "windOf",
+      "windBack",
+      "campWindowBake"
+     ],
+     "units": [
+      {
+       "side": "you",
+       "fat": 0
+      },
+      {
+       "side": "you",
+       "fat": 0
+      },
+      {
+       "side": "you",
+       "fat": 0
+      },
+      {
+       "side": "them",
+       "fat": 0
+      },
+      {
+       "side": "them",
+       "fat": 0
+      },
+      {
+       "side": "them",
+       "fat": 0
+      }
+     ]
+    },
+    "shot": "12_his_first_turn_the_wind_over_his_men_s_heads_.png"
+   },
+   "over": "won",
+   "swaps": []
+  },
+  {
+   "town": "Reds",
+   "promised": "× INGENIERO ROBLES, WHO KEEPS THE TURBINES Two pump posts on the dam road went quiet this week, and quiet out there means somebody is listening. Walk to both and back, and it pays 200 batteries at most, part of it for every crew you stop on the way. COME BACKREDS first, about 2 hours 20 minutes; then CARAVANS · about 4 hours 30 minutes Walk the posts at Caravans and Mob and come back A crew on the road: 3 men A crew on the road: 2 kids Back to Reds to be paid KILLING WORK: THE BLOOD PRICE IS IN IT Take it Not now",
+   "bell": {
+    "them": [
+     "brigand_thug",
+     "brigand_thug",
+     "brigand_thug"
+    ],
+    "mine": [
+     {
+      "name": "YOU",
+      "weapon": "dagger",
+      "acc": null,
+      "dog": false
+     },
+     {
+      "name": "DESI",
+      "weapon": "dagger",
+      "acc": null,
+      "dog": false
+     },
+     {
+      "name": "RAUL",
+      "weapon": "light_crossbow",
+      "acc": null,
+      "dog": false
+     }
+    ],
+    "dogsOnBoard": 0,
+    "why": null
+   },
+   "firstTurn": {
+    "who": {
+     "name": "RAUL",
+     "round": 1
+    },
+    "wind": {
+     "flags": [
+      "window",
+      "windTag",
+      "placeWinds",
+      "windOf",
+      "windBack",
+      "campWindowBake"
+     ],
+     "units": [
+      {
+       "side": "you",
+       "fat": 0
+      },
+      {
+       "side": "you",
+       "fat": 0
+      },
+      {
+       "side": "you",
+       "fat": 0
+      },
+      {
+       "side": "them",
+       "fat": 0
+      },
+      {
+       "side": "them",
+       "fat": 0
+      },
+      {
+       "side": "them",
+       "fat": 0
+      }
+     ]
+    },
+    "shot": "20_his_first_turn_the_wind_over_his_men_s_heads_.png"
+   },
+   "over": "won",
+   "swaps": []
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+{
+ "part": "roadman",
+ "laptop": false,
+ "door": {
+  "title": 4.319,
+  "front": 24.124,
+  "firstTown": 46.759
+ },
+ "start": {
+  "town": "Anarchists",
+  "renown": {
+   "bar": 0,
+   "score": null,
+   "last": null
+  },
+  "crew": 0,
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  }
+ },
+ "roadman": [
+  {
+   "id": "ev_the_volunteer",
+   "card": "AFTER THE JOB A YOUNG MAN FROM {deed_town} with a rifle and a bedroll I saw what your crew did for {deed_town}. I want to do that. I can shoot, I can carry, and I do not complain. My mother says I am too young. She is wrong. Take him on. +1 MAN Send him back to guard his town. +12 FOLLOWERS · ANARCH",
+   "plus": "Take him on.+1 MAN"
+  },
+  {
+   "open": 1,
+   "men": {
+    "men": [
+     {
+      "name": "YOU",
+      "stars": {
+       "ranged_skill": 1,
+       "melee_defense": 1,
+       "resolve": 1
+      },
+      "level": 2
+     },
+     {
+      "name": "DESI",
+      "stars": {
+       "ranged_defense": 1,
+       "initiative": 3,
+       "fatigue": 1
+      },
+      "level": 2
+     },
+     {
+      "name": "RAUL",
+      "stars": {
+       "melee_skill": 1,
+       "resolve": 2,
+       "hp": 1
+      },
+      "level": 2
+     },
+     {
+      "name": "THE BOY FROM {DEED_TOWN}",
+      "stars": {
+       "melee_skill": 1,
+       "hp": 1,
+       "melee_defense": 1
+      },
+      "level": 1
+     }
+    ],
+    "lv": null
+   },
+   "shot": "06_the_crew_screen_open_1_the_road_man.png"
+  },
+  {
+   "open": 2,
+   "men": {
+    "men": [
+     {
+      "name": "YOU",
+      "stars": {
+       "ranged_skill": 1,
+       "melee_defense": 1,
+       "resolve": 1
+      },
+      "level": 2
+     },
+     {
+      "name": "DESI",
+      "stars": {
+       "ranged_defense": 1,
+       "initiative": 3,
+       "fatigue": 1
+      },
+      "level": 2
+     },
+     {
+      "name": "RAUL",
+      "stars": {
+       "melee_skill": 1,
+       "resolve": 2,
+       "hp": 1
+      },
+      "level": 2
+     },
+     {
+      "name": "THE BOY FROM {DEED_TOWN}",
+      "stars": {
+       "melee_skill": 1,
+       "hp": 1,
+       "melee_defense": 1
+      },
+      "level": 1
+     }
+    ],
+    "lv": {
+     "name": "THE BOY FROM {DEED_TOWN}",
+     "stars": {
+      "melee_skill": 1,
+      "hp": 1,
+      "melee_defense": 1
+     },
+     "gains": {
+      "level": 2,
+      "gains": {
+       "hp": 3,
+       "fatigue": 3,
+       "resolve": 3,
+       "initiative": 4,
+       "melee_skill": 3,
+       "ranged_skill": 2,
+       "melee_defense": 3,
+       "ranged_defense": 2
+      },
+      "pick": 4
+     }
+    }
+   },
+   "shot": "09_the_crew_screen_open_2_the_road_man.png"
+  }
+ ]
+}

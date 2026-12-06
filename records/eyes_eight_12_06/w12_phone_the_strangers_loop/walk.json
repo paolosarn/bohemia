@@ -1,0 +1,1708 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": false,
+ "stripped": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "the first town",
+   "answered": true,
+   "secs": 3.7,
+   "frames": {
+    "fps": 38.5,
+    "worst": 67,
+    "over50": 1,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 86,
+    "im": 8,
+    "bm": 154,
+    "all": 248,
+    "heap": 72,
+    "imOnce": 1,
+    "imEls": 42,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "2D22D",
+    "@nightshiftNight Shift start",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "03_the_first_town.png",
+   "more": {
+    "town": "Anarchists",
+    "at": [
+     50,
+     8
+    ],
+    "day": 1,
+    "min": 360,
+    "bat": null,
+    "men": 3,
+    "held": [],
+    "renown": {
+     "score": 0,
+     "band": {
+      "word": "NOBODY",
+      "at": 0,
+      "next": {
+       "at": 250,
+       "word": "SEEN AROUND"
+      }
+     }
+    },
+    "bar": null
+   }
+  },
+  {
+   "name": "a finger on the board",
+   "answered": true,
+   "secs": 4.6,
+   "frames": {
+    "fps": 28.2,
+    "worst": 317,
+    "over50": 5,
+    "longest": [
+     171,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 8,
+    "bm": 162,
+    "all": 257,
+    "heap": 70,
+    "imOnce": 1,
+    "imEls": 42,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "PAID THERERun the squatters ",
+    "COME BACKBring down the big "
+   ],
+   "pic": "04_a_finger_on_the_board.png",
+   "more": {
+    "sheet": "× EFRAIN ZAMORA, THE LOUDEST THE CLIMB sells us what came down his hoist. Touch him and this town goes without. WHAT THEY THINK OF YOU: NEUTRAL 50 MORE WORK HERE AT 250 FOLLOWERS · YOU HAVE 0 NEW JOBS HERE IN 1 DAY 18 HRS PAID THERERun the squatters off the car lot CHUY VALDÉS, WHO WANTS HIS LOT BACK 65 batteries · 1 H COME BACKBring down the big birds over the dump NENA QUEZADA, WHO PICKS THE LANDFILL FOR COPPER 98 batteries · 4 H 20 TO 7 H 30 Held: 0 of 2 contracts. They show on your map."
+   }
+  },
+  {
+   "name": "TAKE IT",
+   "answered": true,
+   "secs": 4.5,
+   "frames": {
+    "fps": 19,
+    "worst": 433,
+    "over50": 5,
+    "longest": [
+     430,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 10,
+    "bm": 162,
+    "all": 259,
+    "heap": 80,
+    "imOnce": 1,
+    "imEls": 44,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "ON THE JOB: Bring down the b",
+    "PAID THERERun the squatters "
+   ],
+   "pic": "05_TAKE_IT.png",
+   "more": {
+    "held": [
+     {
+      "id": "jb-hunt-teratorns",
+      "title": "Bring down the big birds over the dump",
+      "kind": "hunt-kind",
+      "skulls": 1,
+      "crew": 3,
+      "pay": 98
+     }
+    ]
+   }
+  },
+  {
+   "name": "LEAVE the town",
+   "answered": true,
+   "secs": 3.7,
+   "frames": {
+    "fps": 10.4,
+    "worst": 450,
+    "over50": 8,
+    "longest": [
+     405,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 90,
+    "im": 11,
+    "bm": 41,
+    "all": 142,
+    "heap": 88,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@corinne_dispatchthe Night S",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "06_LEAVE_the_town.png",
+   "more": {
+    "town": null,
+    "at": [
+     50,
+     8
+    ],
+    "day": 1,
+    "min": 360,
+    "bat": null,
+    "men": 3,
+    "held": [
+     {
+      "id": "jb-hunt-teratorns",
+      "title": "Bring down the big birds over the dump",
+      "kind": "hunt-kind",
+      "skulls": 1,
+      "crew": 3,
+      "pay": 98
+     }
+    ],
+    "renown": {
+     "score": 0,
+     "band": {
+      "word": "NOBODY",
+      "at": 0,
+      "next": {
+       "at": 250,
+       "word": "SEEN AROUND"
+      }
+     }
+    },
+    "bar": null
+   }
+  },
+  {
+   "name": "the job on his phone tapped",
+   "answered": true,
+   "secs": 13.5,
+   "frames": {
+    "fps": 5.6,
+    "worst": 400,
+    "over50": 8,
+    "longest": [
+     349,
+     "blank"
+    ]
+   },
+   "mem": {
+    "cv": 103,
+    "im": 22,
+    "bm": 41,
+    "all": 166,
+    "heap": 93,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡HIGHWAY 15 SOUTH",
+    "@corinne_dispatchthe Night S",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "FALL BACK",
+    "ENGAGE"
+   ],
+   "pic": "07_the_job_on_his_phone_tapped.png",
+   "more": {
+    "jc": "Bring down the big birds over the dump ·"
+   }
+  },
+  {
+   "name": "to the job: a meet card",
+   "answered": true,
+   "secs": 2.7,
+   "frames": {
+    "fps": 30.2,
+    "worst": 167,
+    "over50": 4,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 108,
+    "im": 22,
+    "bm": 41,
+    "all": 171,
+    "heap": 106,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Oye. Posts on the phone are work. Touch one, it lights up."
+   ],
+   "buttons": [
+    "♡HIGHWAY 15 SOUTH",
+    "@yesi_cuts_31welcome to Anar",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "FALL BACK",
+    "ENGAGE"
+   ],
+   "pic": "08_to_the_job_a_meet_card.png",
+   "more": {
+    "engage": "ENGAGE"
+   }
+  },
+  {
+   "name": "to the job: the fight at the bell",
+   "answered": true,
+   "secs": 6.3,
+   "frames": {
+    "fps": 17.7,
+    "worst": 233,
+    "over50": 5,
+    "longest": [
+     204,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 163,
+    "im": 22,
+    "bm": 108,
+    "all": 293,
+    "heap": 108,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "FIGHT",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "09_to_the_job_the_fight_at_the_bell.png",
+   "more": {
+    "them": 2,
+    "mine": 3,
+    "kinds": {
+     "teratorn": 2
+    }
+   }
+  },
+  {
+   "name": "to the job: FIGHT tapped (the lineup)",
+   "answered": true,
+   "secs": 4,
+   "frames": {
+    "fps": 22.5,
+    "worst": 200,
+    "over50": 8,
+    "longest": [
+     123,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 159,
+    "im": 22,
+    "bm": 107,
+    "all": 288,
+    "heap": 98,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "1x",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "10_to_the_job_FIGHT_tapped_the_lineup_.png",
+   "more": {
+    "fightButton": "FIGHT"
+   }
+  },
+  {
+   "name": "to the job: AUTO tapped, the fight plays",
+   "answered": true,
+   "secs": 20.8,
+   "frames": {
+    "fps": 23.7,
+    "worst": 250,
+    "over50": 92,
+    "longest": [
+     190,
+     "blank"
+    ]
+   },
+   "mem": {
+    "cv": 165,
+    "im": 22,
+    "bm": 71,
+    "all": 258,
+    "heap": 110,
+    "imOnce": 1,
+    "imEls": 63,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Take what was in their pockets."
+   ],
+   "buttons": [
+    "@corinne_dispatchthe Night S",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "+1 TAPEMENDS ARMOUR",
+    "LOOT ALL",
+    "MAKE CAMPHEAL HERE",
+    "LEAVE"
+   ],
+   "pic": "11_to_the_job_AUTO_tapped_the_fight_plays.png",
+   "more": {
+    "autoButton": "",
+    "result": {
+     "over": true,
+     "result": "won",
+     "theirsLeft": 0,
+     "mineUp": 3
+    }
+   }
+  },
+  {
+   "name": "to the job: the end screen",
+   "answered": true,
+   "secs": 2.7,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 165,
+    "im": 23,
+    "bm": 75,
+    "all": 263,
+    "heap": 128,
+    "imOnce": 1,
+    "imEls": 63,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Take what was in their pockets."
+   ],
+   "buttons": [
+    "@corinne_dispatchthe Night S",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "+1 TAPEMENDS ARMOUR",
+    "LOOT ALL",
+    "MAKE CAMPHEAL HERE",
+    "LEAVE"
+   ],
+   "pic": "12_to_the_job_the_end_screen.png",
+   "more": {
+    "words": "290 21 40 30 71 FOLLOWERS 0 DAY 1 06:53 DESI It smelled like the lab. Still does. THE TERATORNS ARE DOWN +10 FOLLOWERS2 of them put down at Anarchists. People saw it. YOUR CREW NO NEW LEVEL YOU LEVEL 2 DESI LEVEL 2 RAUL LEVEL 2 WHAT THEY LEFT +1 Nothing they wore was worth carrying. Take what was in their pockets. YOUR STASH 0 / 36 TAP TWICE TO PUT IT BACK LOOT ALL MAKE CAMP HEAL HERE LEAVE",
+    "perk": false,
+    "camp": true
+   }
+  },
+  {
+   "name": "to the job: back on the map after LEAVE",
+   "answered": true,
+   "secs": 8.7,
+   "frames": {
+    "fps": 3.9,
+    "worst": 517,
+    "over50": 5,
+    "longest": [
+     329,
+     "blank"
+    ]
+   },
+   "mem": {
+    "cv": 107,
+    "im": 23,
+    "bm": 41,
+    "all": 171,
+    "heap": 132,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡THE MONORAIL RUNS WITH NOBO",
+    "@lupe_s_sewsthe Night Shift ",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "13_to_the_job_back_on_the_map_after_LEAVE.png",
+   "more": {
+    "town": null,
+    "at": [
+     41,
+     9
+    ],
+    "day": 1,
+    "min": 473,
+    "bat": null,
+    "men": 3,
+    "held": [
+     {
+      "id": "jb-hunt-teratorns",
+      "title": "Bring down the big birds over the dump",
+      "kind": "hunt-kind",
+      "skulls": 1,
+      "crew": 3,
+      "pay": 98
+     }
+    ],
+    "renown": {
+     "score": 10,
+     "band": {
+      "word": "NOBODY",
+      "at": 0,
+      "next": {
+       "at": 250,
+       "word": "SEEN AROUND"
+      }
+     }
+    },
+    "bar": null
+   }
+  },
+  {
+   "name": "his name and the clock after the job",
+   "answered": true,
+   "secs": 2.7,
+   "frames": {
+    "fps": 33.5,
+    "worst": 200,
+    "over50": 4,
+    "longest": [
+     208,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 107,
+    "im": 23,
+    "bm": 41,
+    "all": 171,
+    "heap": 99,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡THE MONORAIL RUNS WITH NOBO",
+    "@thecrew+10 FOLLOWERS. 2 of ",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "14_his_name_and_the_clock_after_the_job.png",
+   "more": {
+    "before": {
+     "day": 1,
+     "min": 360,
+     "renown": {
+      "score": 0,
+      "band": {
+       "word": "NOBODY",
+       "at": 0,
+       "next": {
+        "at": 250,
+        "word": "SEEN AROUND"
+       }
+      }
+     },
+     "bat": null,
+     "held": 0
+    },
+    "after": {
+     "day": 1,
+     "min": 473,
+     "renown": {
+      "score": 10,
+      "band": {
+       "word": "NOBODY",
+       "at": 0,
+       "next": {
+        "at": 250,
+        "word": "SEEN AROUND"
+       }
+      }
+     },
+     "bat": null,
+     "held": 1
+    }
+   }
+  },
+  {
+   "name": "HEAL tapped (the camp)",
+   "answered": true,
+   "secs": 11.3,
+   "frames": {
+    "fps": 8.5,
+    "worst": 333,
+    "over50": 12,
+    "longest": [
+     319,
+     "BOHEMIA_FIGHT.html"
+    ]
+   },
+   "mem": {
+    "cv": 152,
+    "im": 23,
+    "bm": 144,
+    "all": 319,
+    "heap": 89,
+    "imOnce": 1,
+    "imEls": 44,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "@inez_marina_baitthe Night S",
+    "PLAY2x",
+    "BREAK CAMP",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "MAP"
+   ],
+   "pic": "15_HEAL_tapped_the_camp_.png",
+   "more": {
+    "camp": {
+     "on": true,
+     "hours": 0,
+     "why": null,
+     "at": [
+      41,
+      9
+     ],
+     "sight": {
+      "street": 4,
+      "open": 6
+     },
+     "followers": [],
+     "whole": false,
+     "setting": true
+    }
+   }
+  },
+  {
+   "name": "BREAK CAMP",
+   "answered": true,
+   "secs": 3.7,
+   "frames": {
+    "fps": 9.2,
+    "worst": 367,
+    "over50": 6,
+    "longest": [
+     287,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 108,
+    "im": 24,
+    "bm": 41,
+    "all": 173,
+    "heap": 135,
+    "imOnce": 1,
+    "imEls": 42,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡WHAT THE APPRENTICE BUILDS",
+    "@inez_marina_baitthe Night S",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "16_BREAK_CAMP.png",
+   "more": {
+    "why": "left",
+    "here": {
+     "town": null,
+     "at": [
+      41,
+      9
+     ],
+     "day": 1,
+     "min": 473,
+     "bat": null,
+     "men": 3,
+     "held": [
+      {
+       "id": "jb-hunt-teratorns",
+       "title": "Bring down the big birds over the dump",
+       "kind": "hunt-kind",
+       "skulls": 1,
+       "crew": 3,
+       "pay": 98
+      }
+     ],
+     "renown": {
+      "score": 10,
+      "band": {
+       "word": "NOBODY",
+       "at": 0,
+       "next": {
+        "at": 250,
+        "word": "SEEN AROUND"
+       }
+      }
+     },
+     "bar": null
+    }
+   }
+  },
+  {
+   "name": "a finger on Church's plate",
+   "answered": true,
+   "secs": 10.4,
+   "frames": {
+    "fps": 12.9,
+    "worst": 267,
+    "over50": 9,
+    "longest": [
+     143,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 108,
+    "im": 27,
+    "bm": 47,
+    "all": 182,
+    "heap": 123,
+    "imOnce": 1,
+    "imEls": 45,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Crew on the road. One touch sizes them up, a second goes."
+   ],
+   "buttons": [
+    "♡WHAT THE APPRENTICE BUILDS",
+    "@mbell2020_weldsmissing our ",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "17_a_finger_on_Church_s_plate.png",
+   "more": {
+    "tapped": {
+     "sx": 284,
+     "sy": 453,
+     "what": "town",
+     "name": "Church",
+     "key": "town:CHURCH",
+     "how": "nearest",
+     "cands": 1,
+     "towns": 2,
+     "parties": 0
+    }
+   }
+  },
+  {
+   "name": "the next town (Church)",
+   "answered": true,
+   "secs": 3.8,
+   "frames": {
+    "fps": 34.1,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 107,
+    "im": 31,
+    "bm": 167,
+    "all": 305,
+    "heap": 109,
+    "imOnce": 1,
+    "imEls": 45,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "1D21D",
+    "@inez_marina_baitthe Night S",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "18_the_next_town_Church_.png",
+   "more": {
+    "here": {
+     "town": "Church",
+     "at": [
+      56,
+      15
+     ],
+     "day": 1,
+     "min": 586,
+     "bat": null,
+     "men": 3,
+     "held": [
+      {
+       "id": "jb-hunt-teratorns",
+       "title": "Bring down the big birds over the dump",
+       "kind": "hunt-kind",
+       "skulls": 1,
+       "crew": 3,
+       "pay": 98
+      }
+     ],
+     "renown": {
+      "score": 10,
+      "band": {
+       "word": "NOBODY",
+       "at": 0,
+       "next": {
+        "at": 250,
+        "word": "SEEN AROUND"
+       }
+      }
+     },
+     "bar": null
+    },
+    "status": {
+     "marks": [
+      {
+       "k": "men",
+       "lit": false,
+       "t": "1D"
+      },
+      {
+       "k": "jobs",
+       "lit": false,
+       "t": "2"
+      },
+      {
+       "k": "stock",
+       "lit": false,
+       "t": "1D"
+      }
+     ],
+     "round": {
+      "name": "Church",
+      "men": "1D",
+      "jobs": "2",
+      "jobsLit": false,
+      "stock": "1D",
+      "lock": null,
+      "words": [
+       "NEW MEN TOMORROW",
+       "2 JOBS · NEW JOBS IN 14 HRS",
+       "NEW STOCK TOMORROW"
+      ]
+     }
+    },
+    "mix": {
+     "place": "Church",
+     "mix": [
+      "bar",
+      "clinic"
+     ],
+     "order": [
+      "hall",
+      "board",
+      "stall",
+      "bar",
+      "clinic",
+      "lot",
+      "build"
+     ],
+     "boxes": [
+      "clinic",
+      "stall",
+      "hall",
+      "board",
+      "bar",
+      "lot",
+      "build"
+     ],
+     "boarded": [
+      "smith",
+      "armourer",
+      "barber"
+     ]
+    }
+   }
+  },
+  {
+   "name": "the crew door tapped (for the level-up)",
+   "answered": true,
+   "secs": 5.5,
+   "frames": {
+    "fps": 8.6,
+    "worst": 250,
+    "over50": 10,
+    "longest": [
+     264,
+     "blank"
+    ]
+   },
+   "mem": {
+    "cv": 113,
+    "im": 39,
+    "bm": 173,
+    "all": 325,
+    "heap": 100,
+    "imOnce": 2,
+    "imEls": 56,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOU+DESI+",
+    "RAUL+",
+    "Nobody climbed this time."
+   ],
+   "buttons": [
+    "1D21D",
+    "BAG 0/36",
+    "DONE",
+    "×",
+    "HEAD45",
+    "MAIN HAND1-4 TILES",
+    "BODY90",
+    "BAG+ SPARE",
+    "BAG+ SPARE",
+    "BELT (DOG)—",
+    "OFF HAND24",
+    "READS YOU+10% to hit per mis",
+    "LEAVES A MARKInjures with 33",
+    "BUILT LIKE A DOOR+25% hitpoi",
+    "ALLEY CATOnce a fight, live ",
+    "CARGO POCKETS+2 bag slots. B"
+   ],
+   "pic": "19_the_crew_door_tapped_for_the_level_up_.png"
+  },
+  {
+   "name": "the level-up (seeded): the crew screen as it opens (level)",
+   "answered": true,
+   "secs": 3.3,
+   "frames": {
+    "fps": 29.3,
+    "worst": 167,
+    "over50": 5,
+    "longest": [
+     191,
+     "blank"
+    ]
+   },
+   "mem": {
+    "cv": 112,
+    "im": 44,
+    "bm": 179,
+    "all": 335,
+    "heap": 113,
+    "imOnce": 1,
+    "imEls": 47,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOU+DESI+",
+    "RAUL+"
+   ],
+   "buttons": [
+    "1D21D",
+    "BAG 0/36",
+    "DONE",
+    "×",
+    "DISMISS",
+    "HEAD45",
+    "MAIN HAND1-4 TILES",
+    "BODY90",
+    "BAG+ SPARE",
+    "BAG+ SPARE",
+    "BELT (DOG)—",
+    "OFF HAND32",
+    "50HITPOINTS +4",
+    "79FATIGUE +4",
+    "44RANGED SKILL +4",
+    "58MELEE SKILL +3"
+   ],
+   "pic": "20_the_level_up_seeded_the_crew_screen_as_it_opens_le.png",
+   "more": {
+    "view": "level",
+    "flip": [
+     "BAG 0/36>bag"
+    ],
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "perks": 0,
+     "points": 2,
+     "rolls": 1
+    },
+    "raises": 8,
+    "perkList": [],
+    "stash": 0,
+    "said": ""
+   }
+  },
+  {
+   "name": "the level-up (seeded): the flip tapped to BAG (BAG 0/36, BOHEMIA_DEMO.html)",
+   "answered": true,
+   "secs": 3.3,
+   "frames": {
+    "fps": 25.4,
+    "worst": 183,
+    "over50": 7,
+    "longest": [
+     167,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 113,
+    "im": 44,
+    "bm": 179,
+    "all": 336,
+    "heap": 106,
+    "imOnce": 1,
+    "imEls": 47,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOU+DESI+",
+    "RAUL+"
+   ],
+   "buttons": [
+    "1D21D",
+    "LEVEL UP",
+    "ALL",
+    "WEAPONS",
+    "ARMOUR",
+    "DONE",
+    "×",
+    "DISMISS",
+    "HEAD45",
+    "MAIN HAND1-4 TILES",
+    "BODY90",
+    "BAG+ SPARE",
+    "BAG+ SPARE",
+    "BELT (DOG)—",
+    "OFF HAND32",
+    "50"
+   ],
+   "pic": "21_the_level_up_seeded_the_flip_tapped_to_BAG_BAG_0_3.png",
+   "more": {
+    "view": "bag",
+    "flip": [
+     "LEVEL UP>level"
+    ],
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "perks": 0,
+     "points": 2,
+     "rolls": 1
+    },
+    "raises": 0,
+    "perkList": [],
+    "stash": 0,
+    "said": ""
+   }
+  },
+  {
+   "name": "the level-up (seeded): 4 raises picked, RAISE THEM",
+   "answered": true,
+   "secs": 4.4,
+   "frames": {
+    "fps": 23.1,
+    "worst": 333,
+    "over50": 6,
+    "longest": [
+     347,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 114,
+    "im": 45,
+    "bm": 179,
+    "all": 338,
+    "heap": 109,
+    "imOnce": 2,
+    "imEls": 56,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOU+DESI+",
+    "RAUL+",
+    "DESI: HITPOINTS (health) +4, FATIGUE (stamina) +4, RANGED SKILL (attack) +4, MELEE SKILL (attack) +3. Now one perk."
+   ],
+   "buttons": [
+    "1D21D",
+    "BAG 0/36",
+    "DONE",
+    "×",
+    "DISMISS",
+    "HEAD45",
+    "MAIN HAND1-4 TILES",
+    "BODY90",
+    "BAG+ SPARE",
+    "BAG+ SPARE",
+    "BELT (DOG)—",
+    "OFF HAND32",
+    "READS YOU+10% to hit per mis",
+    "LEAVES A MARKInjures with 33",
+    "BUILT LIKE A DOOR+25% hitpoi",
+    "ALLEY CATOnce a fight, live "
+   ],
+   "pic": "22_the_level_up_seeded_4_raises_picked_RAISE_THEM.png",
+   "more": {
+    "view": "level",
+    "flip": [
+     "BAG 0/36>bag"
+    ],
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "perks": 0,
+     "points": 2,
+     "rolls": 0
+    },
+    "raises": 0,
+    "perkList": [
+     "READS YOU",
+     "LEAVES A MARK",
+     "BUILT LIKE A DOOR",
+     "ALLEY CAT",
+     "CARGO POCKETS",
+     "KNOWS THE BLOCK",
+     "FIRST OUT THE DOOR",
+     "CATCH YOUR BREATH",
+     "STREET SCHOOL"
+    ],
+    "stash": 0,
+    "said": "DESI: HITPOINTS (health) +4, FATIGUE (stamina) +4, RANGED SKILL (attack) +4, MELEE SKILL (attack) +3. Now one perk."
+   }
+  },
+  {
+   "name": "the level-up (seeded): a perk tapped once (lit), then again (taken)",
+   "answered": true,
+   "secs": 5,
+   "frames": {
+    "fps": 24.2,
+    "worst": 283,
+    "over50": 6,
+    "longest": [
+     320,
+     "blank"
+    ]
+   },
+   "mem": {
+    "cv": 115,
+    "im": 45,
+    "bm": 179,
+    "all": 339,
+    "heap": 106,
+    "imOnce": 2,
+    "imEls": 64,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOU+DESI+",
+    "RAUL+",
+    "DESI took STREET SCHOOL. 1 more to take."
+   ],
+   "buttons": [
+    "1D21D",
+    "BAG 0/36",
+    "DONE",
+    "×",
+    "DISMISS",
+    "HEAD45",
+    "MAIN HAND1-4 TILES",
+    "BODY90",
+    "BAG+ SPARE",
+    "BAG+ SPARE",
+    "BELT (DOG)—",
+    "OFF HAND32",
+    "READS YOU+10% to hit per mis",
+    "LEAVES A MARKInjures with 33",
+    "BUILT LIKE A DOOR+25% hitpoi",
+    "ALLEY CATOnce a fight, live "
+   ],
+   "pic": "23_the_level_up_seeded_a_perk_tapped_once_lit_then_ag.png",
+   "more": {
+    "view": "level",
+    "flip": [
+     "BAG 0/36>bag"
+    ],
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "perks": 1,
+     "points": 1,
+     "rolls": 0
+    },
+    "raises": 0,
+    "perkList": [
+     "READS YOU",
+     "LEAVES A MARK",
+     "BUILT LIKE A DOOR",
+     "ALLEY CAT",
+     "CARGO POCKETS",
+     "KNOWS THE BLOCK",
+     "FIRST OUT THE DOOR",
+     "CATCH YOUR BREATH",
+     "FINISHER",
+     "THREADS THE NEEDLE",
+     "SLIPPERY",
+     "NOTHING SCARES HIM",
+     "SHAKES IT OFF",
+     "HARD HEAD",
+     "QUICK HANDS",
+     "NATURAL"
+    ],
+    "stash": 0,
+    "said": "DESI took STREET SCHOOL. 1 more to take.",
+    "litWas": "STREET SCHOOL+20% XP from fights. At lev"
+   }
+  },
+  {
+   "name": "the level-up (seeded): DONE",
+   "answered": true,
+   "secs": 7.4,
+   "frames": {
+    "fps": 14,
+    "worst": 367,
+    "over50": 20,
+    "longest": [
+     298,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 115,
+    "im": 44,
+    "bm": 179,
+    "all": 338,
+    "heap": 99,
+    "imOnce": 1,
+    "imEls": 45,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "1D21D",
+    "@corinne_dispatchthe Night S",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "24_the_level_up_seeded_DONE.png"
+  }
+ ],
+ "errs": [],
+ "trouble": [],
+ "acts": []
+}

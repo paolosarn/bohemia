@@ -1,0 +1,118 @@
+{
+ "door": {
+  "title": 4.168,
+  "front": 25.918,
+  "firstTown": 48.978
+ },
+ "start": {
+  "town": "Anarchists",
+  "at": [
+   50,
+   8
+  ],
+  "day": 1,
+  "min": 360,
+  "bat": null,
+  "men": 3,
+  "held": [],
+  "renown": {
+   "score": 0,
+   "band": {
+    "word": "NOBODY",
+    "at": 0,
+    "next": {
+     "at": 250,
+     "word": "SEEN AROUND"
+    }
+   }
+  },
+  "bar": null
+ },
+ "fights": [
+  {
+   "label": "to the job",
+   "bell": {
+    "them": 2,
+    "mine": 3,
+    "kinds": {
+     "teratorn": 2
+    }
+   },
+   "secs": 20.8,
+   "auto": {
+    "autoButton": "",
+    "result": {
+     "over": true,
+     "result": "won",
+     "theirsLeft": 0,
+     "mineUp": 3
+    }
+   }
+  }
+ ],
+ "toTheJob": {
+  "stopped": true,
+  "seen": [
+   "meet",
+   {
+    "fight": {
+     "them": 2,
+     "mine": 3,
+     "kinds": {
+      "teratorn": 2
+     }
+    }
+   }
+  ]
+ },
+ "afterJob": {
+  "town": null,
+  "at": [
+   41,
+   9
+  ],
+  "day": 1,
+  "min": 473,
+  "bat": null,
+  "men": 3,
+  "held": [
+   {
+    "id": "jb-hunt-teratorns",
+    "title": "Bring down the big birds over the dump",
+    "kind": "hunt-kind",
+    "skulls": 1,
+    "crew": 3,
+    "pay": 98
+   }
+  ],
+  "renown": {
+   "score": 10,
+   "band": {
+    "word": "NOBODY",
+    "at": 0,
+    "next": {
+     "at": 250,
+     "word": "SEEN AROUND"
+    }
+   }
+  },
+  "bar": null
+ },
+ "toNext": {
+  "arrived": "Church",
+  "seen": []
+ },
+ "perksOffered": [
+  [
+   "READS YOU",
+   "LEAVES A MARK",
+   "BUILT LIKE A DOOR",
+   "ALLEY CAT",
+   "CARGO POCKETS",
+   "KNOWS THE BLOCK",
+   "FIRST OUT THE DOOR",
+   "CATCH YOUR BREATH",
+   "STREET SCHOOL"
+  ]
+ ]
+}

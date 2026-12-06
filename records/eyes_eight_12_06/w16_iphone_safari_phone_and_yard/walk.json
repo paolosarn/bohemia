@@ -1,0 +1,528 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": false,
+ "stripped": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "a finger on the stall",
+   "answered": true,
+   "secs": 2.9,
+   "frames": {
+    "fps": 43.7,
+    "worst": 200,
+    "over50": 4,
+    "longest": [
+     132,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 84,
+    "im": 9,
+    "bm": 162,
+    "all": 255,
+    "heap": 74,
+    "imOnce": 1,
+    "imEls": 62,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "A stack of tape, 20 rollsYOU",
+    "BUY20",
+    "SELL13",
+    "Food and water, a night for ",
+    "BUY5",
+    "SELL4",
+    "A dose of medsYOU HAVE 30THE",
+    "BUY4",
+    "SELL3",
+    "Six roundsYOU HAVE 80BUY1SEL",
+    "BUY1",
+    "SELL 121",
+    "A roll of tapeYOU HAVE 40BUY",
+    "BUY1",
+    "SELL 21"
+   ],
+   "pic": "03_a_finger_on_the_stall.png"
+  },
+  {
+   "name": "a finger on the smith",
+   "answered": true,
+   "secs": 3.3,
+   "frames": {
+    "fps": 37.3,
+    "worst": 367,
+    "over50": 5,
+    "longest": [
+     196,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 85,
+    "im": 12,
+    "bm": 162,
+    "all": 259,
+    "heap": 80,
+    "imOnce": 1,
+    "imEls": 51,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "good framing hammer399",
+    "good sledge347▲",
+    "⚔throwaway rocket326▲",
+    "sawed-off shotgun286▲",
+    "solid sledge260▲",
+    "good machete217▲",
+    "⚔beat-up scoped deer rifle18",
+    "tomahawk97",
+    "⚔kalash83▲",
+    "snub revolver66",
+    "box cutter40",
+    "extension cord31",
+    "NO JUNK IN YOUR BAGwhat you "
+   ],
+   "pic": "04_a_finger_on_the_smith.png"
+  },
+  {
+   "name": "a finger on the hall",
+   "answered": true,
+   "secs": 4.8,
+   "frames": {
+    "fps": 18.5,
+    "worst": 750,
+    "over50": 9,
+    "longest": [
+     506,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 86,
+    "im": 13,
+    "bm": 174,
+    "all": 273,
+    "heap": 101,
+    "imOnce": 1,
+    "imEls": 48,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "BEST",
+    "BEST FOR THE PRICE",
+    "Hire253 batteries · 5 batter",
+    "Hire26 batteries · 3 batteri",
+    "Hire35 batteries · 3 batteri",
+    "Hire50 batteries · 3 batteri",
+    "Hire38 batteries · 3 batteri",
+    "Hire29 batteries · 3 batteri",
+    "Not yet290",
+    "Not yet200",
+    "Not yet290"
+   ],
+   "pic": "05_a_finger_on_the_hall.png"
+  },
+  {
+   "name": "a finger on the board",
+   "answered": true,
+   "secs": 4.6,
+   "frames": {
+    "fps": 17.2,
+    "worst": 267,
+    "over50": 7,
+    "longest": [
+     180,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 86,
+    "im": 17,
+    "bm": 174,
+    "all": 277,
+    "heap": 91,
+    "imOnce": 1,
+    "imEls": 42,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "COME BACKClear the old TV st",
+    "COME BACKCollect what Don Be"
+   ],
+   "pic": "06_a_finger_on_the_board.png"
+  },
+  {
+   "name": "LEAVE the first town",
+   "answered": true,
+   "secs": 3.3,
+   "frames": {
+    "fps": 13.6,
+    "worst": 517,
+    "over50": 7,
+    "longest": [
+     486,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 86,
+    "im": 19,
+    "bm": 41,
+    "all": 146,
+    "heap": 93,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@nightshiftThis is Night Shi",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "07_LEAVE_the_first_town.png"
+  },
+  {
+   "name": "a road card (the sick man)",
+   "answered": true,
+   "secs": 2.3,
+   "frames": {
+    "fps": 58.1,
+    "worst": 33,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 86,
+    "im": 20,
+    "bm": 41,
+    "all": 147,
+    "heap": 101,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@bigken702_smokerwelcome to ",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "Leave him a night of food an",
+    "Carry him to the nearest tow",
+    "Go on."
+   ],
+   "pic": "08_a_road_card_the_sick_man_.png"
+  },
+  {
+   "name": "the fight: the lineup",
+   "answered": true,
+   "secs": 5.4,
+   "frames": {
+    "fps": 10.8,
+    "worst": 267,
+    "over50": 8,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 169,
+    "im": 22,
+    "bm": 136,
+    "all": 327,
+    "heap": 90,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "FIGHT",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "09_the_fight_the_lineup.png"
+  },
+  {
+   "name": "the fight: his turn",
+   "answered": true,
+   "secs": 5.2,
+   "frames": {
+    "fps": 25.1,
+    "worst": 67,
+    "over50": 1,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 182,
+    "im": 22,
+    "bm": 136,
+    "all": 340,
+    "heap": 91,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "10_the_fight_his_turn.png"
+  },
+  {
+   "name": "the fight: its end",
+   "answered": true,
+   "secs": 2.5,
+   "frames": {
+    "fps": 58.8,
+    "worst": 17,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 207,
+    "im": 22,
+    "bm": 72,
+    "all": 301,
+    "heap": 100,
+    "imOnce": 1,
+    "imEls": 67,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Tap a piece to see it. Tap it twice to take it, or LOOT ALL."
+   ],
+   "buttons": [
+    "@hal_firewoodheads up Night ",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "+2 BATTERIESTHE MONEY",
+    "+3 ROUNDSOUT OF THEIR GUNS",
+    "+1 TAPEMENDS ARMOUR",
+    "chain",
+    "door",
+    "hood",
+    "iron",
+    "spear",
+    "door",
+    "pistol"
+   ],
+   "pic": "11_the_fight_its_end.png"
+  }
+ ],
+ "errs": [],
+ "trouble": [],
+ "acts": []
+}

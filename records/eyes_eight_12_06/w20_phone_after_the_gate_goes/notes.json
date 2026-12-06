@@ -1,0 +1,87 @@
+{
+ "part": "gate",
+ "laptop": false,
+ "door": {
+  "title": 12.085,
+  "front": 22.306,
+  "firstTown": 42.759
+ },
+ "start": {
+  "town": "Anarchists",
+  "renown": {
+   "bar": 0,
+   "score": null,
+   "last": null
+  },
+  "crew": 0,
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  }
+ },
+ "gateStand": [
+  51,
+  51
+ ],
+ "gate": {
+  "post": "no gate post drawn",
+  "town": {
+   "tw": {
+    "name": "Mob",
+    "plate": {
+     "x": 195,
+     "y": 336.5
+    },
+    "pic": {
+     "x": 195,
+     "y": 285.4
+    },
+    "keys": [
+     "name",
+     "x",
+     "y",
+     "plate",
+     "bld"
+    ]
+   },
+   "taps": [
+    {
+     "at": "pic",
+     "which": null,
+     "town": "Mob",
+     "finger": {
+      "asked": 0,
+      "cands": [
+       "Mob (town)"
+      ]
+     }
+    },
+    {
+     "at": "plate",
+     "which": null,
+     "town": "Mob",
+     "finger": {
+      "asked": 0,
+      "cands": [
+       "Mob (town)"
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

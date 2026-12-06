@@ -1,0 +1,1220 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": false,
+ "stripped": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "a finger on the board",
+   "answered": true,
+   "secs": 5.3,
+   "frames": {
+    "fps": 26.6,
+    "worst": 217,
+    "over50": 5,
+    "longest": [
+     139,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 10,
+    "bm": 162,
+    "all": 259,
+    "heap": 73,
+    "imOnce": 1,
+    "imEls": 42,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "COME BACKClear the old TV st",
+    "COME BACKCollect what Don Be"
+   ],
+   "pic": "03_a_finger_on_the_board.png",
+   "more": {
+    "sheet": "× EFRAIN ZAMORA, THE LOUDEST THE CLIMB sells us what came down his hoist. Touch him and this town goes without. WHAT THEY THINK OF YOU: NEUTRAL 50 MORE WORK HERE AT 250 FOLLOWERS · YOU HAVE 0 NEW JOBS HERE IN 1 DAY 18 HRS COME BACKClear the old TV station for the pirate radio ROOK, WHO BOOKS THE ANARCHISTS' SHOWS 90 batteries · 3 H COME BACKCollect what Don Beto owes DOÑA CHELA, WHO LENDS BATTERIES AT THE CORNER 60 batteries · 1 H 40 Held: 0 of 2 contracts. They show on your map."
+   }
+  },
+  {
+   "name": "TAKE IT",
+   "answered": true,
+   "secs": 3.7,
+   "frames": {
+    "fps": 29.9,
+    "worst": 317,
+    "over50": 2,
+    "longest": [
+     300,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 12,
+    "bm": 162,
+    "all": 261,
+    "heap": 78,
+    "imOnce": 1,
+    "imEls": 44,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "ON THE JOB: Collect what Don",
+    "COME BACKClear the old TV st"
+   ],
+   "pic": "04_TAKE_IT.png",
+   "more": {
+    "sheet": "× EFRAIN ZAMORA, THE LOUDEST Doña Chela will sleep tonight. WHAT THEY THINK OF YOU: NEUTRAL 50 MORE WORK HERE AT 250 FOLLOWERS · YOU HAVE 0 NEW JOBS HERE IN 1 DAY 18 HRS ON THE JOB: Collect what Don Beto owes DROP Drop it: ANARCHISTS thinks less of you: 50 to 40 COME BACKClear the old TV station for the pirate radio ROOK, WHO BOOKS THE ANARCHISTS' SHOWS 90 batteries · 3 H Held: 1 of 2 contracts. They show on your map."
+   }
+  },
+  {
+   "name": "LEAVE the town",
+   "answered": true,
+   "secs": 3.7,
+   "frames": {
+    "fps": 10.4,
+    "worst": 450,
+    "over50": 7,
+    "longest": [
+     393,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 12,
+    "bm": 41,
+    "all": 141,
+    "heap": 82,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@leonpratt_towNight Shift tr",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "05_LEAVE_the_town.png"
+  },
+  {
+   "name": "the job on his phone tapped",
+   "answered": true,
+   "secs": 7.7,
+   "frames": {
+    "fps": 9.3,
+    "worst": 217,
+    "over50": 7,
+    "longest": [
+     154,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 95,
+    "im": 14,
+    "bm": 41,
+    "all": 150,
+    "heap": 112,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@nightshiftNight Shift. A ne",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "Take all of it.A FIGHT",
+    "Take half. Leave him the res",
+    "Pay his debt yourself: 20 ba"
+   ],
+   "pic": "06_the_job_on_his_phone_tapped.png"
+  },
+  {
+   "name": "a finger on the board",
+   "answered": true,
+   "secs": 4,
+   "frames": {
+    "fps": 20.7,
+    "worst": 233,
+    "over50": 11,
+    "longest": [
+     207,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 105,
+    "im": 22,
+    "bm": 209,
+    "all": 336,
+    "heap": 87,
+    "imOnce": 1,
+    "imEls": 42,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "PAID THERECarry the cold box",
+    "PAID THERERun the squatters "
+   ],
+   "pic": "07_a_finger_on_the_board.png",
+   "more": {
+    "sheet": "× MILO BETANCOURT, THE PASTOR THE MIDWIFE works for me. Leave him be. WHAT THEY THINK OF YOU: NEUTRAL 50 MORE WORK HERE AT 250 FOLLOWERS · YOU HAVE 62 NEW JOBS HERE IN 16 HRS PAID THERECarry the cold box to the camp ENFERMERA LUPE, WHO SLEEPS NEXT TO THE FRIDGE 17 batteries · 1 H 30 PAID THERERun the squatters off the car lot CHUY VALDÉS, WHO WANTS HIS LOT BACK 68 batteries · 2 H 10 Held: 0 of 2 contracts. They show on your map."
+   }
+  },
+  {
+   "name": "TAKE IT",
+   "answered": true,
+   "secs": 3.9,
+   "frames": {
+    "fps": 18.2,
+    "worst": 433,
+    "over50": 5,
+    "longest": [
+     383,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 105,
+    "im": 22,
+    "bm": 209,
+    "all": 336,
+    "heap": 82,
+    "imOnce": 1,
+    "imEls": 44,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "ON THE JOB: Run the squatter",
+    "PAID THERECarry the cold box"
+   ],
+   "pic": "08_TAKE_IT.png",
+   "more": {
+    "sheet": "× MILO BETANCOURT, THE PASTOR Chuy Valdés will sleep tonight. WHAT THEY THINK OF YOU: NEUTRAL 50 MORE WORK HERE AT 250 FOLLOWERS · YOU HAVE 62 NEW JOBS HERE IN 16 HRS ON THE JOB: Run the squatters off the car lot DROP Drop it: CHURCH thinks less of you: 50 to 40 PAID THERECarry the cold box to the camp ENFERMERA LUPE, WHO SLEEPS NEXT TO THE FRIDGE 17 batteries · 1 H 30 Held: 1 of 2 contracts. They show on your map."
+   }
+  },
+  {
+   "name": "LEAVE the town",
+   "answered": true,
+   "secs": 4.5,
+   "frames": {
+    "fps": 6.7,
+    "worst": 467,
+    "over50": 8,
+    "longest": [
+     334,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 108,
+    "im": 20,
+    "bm": 37,
+    "all": 165,
+    "heap": 81,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@bigken702_smokersaw the Nig",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "09_LEAVE_the_town.png"
+  },
+  {
+   "name": "the job on his phone tapped",
+   "answered": true,
+   "secs": 15,
+   "frames": {
+    "fps": 6,
+    "worst": 367,
+    "over50": 7,
+    "longest": [
+     277,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 119,
+    "im": 31,
+    "bm": 39,
+    "all": 189,
+    "heap": 97,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@hal_firewoodwelcome to Anar",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "FALL BACK",
+    "MAKE CAMP NEARBY",
+    "ENGAGE"
+   ],
+   "pic": "10_the_job_on_his_phone_tapped.png"
+  },
+  {
+   "name": "FIGHT tapped (the lineup)",
+   "answered": false,
+   "secs": 11.5,
+   "frames": {
+    "fps": 25.8,
+    "worst": 1800,
+    "over50": 25,
+    "longest": [
+     403,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 160,
+    "im": 31,
+    "bm": 181,
+    "all": 372,
+    "heap": 94,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "FIGHT",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "11_FIGHT_tapped_the_lineup_.png"
+  },
+  {
+   "name": "his first turn: the wind over his men's heads?",
+   "answered": true,
+   "secs": 3.1,
+   "frames": {
+    "fps": 44.8,
+    "worst": 33,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 160,
+    "im": 31,
+    "bm": 181,
+    "all": 372,
+    "heap": 84,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "FIGHT",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "12_his_first_turn_the_wind_over_his_men_s_heads_.png",
+   "more": {
+    "who": {
+     "name": "RAUL",
+     "round": 1
+    },
+    "wind": {
+     "flags": [
+      "window",
+      "windTag",
+      "placeWinds",
+      "windOf",
+      "windBack",
+      "campWindowBake"
+     ],
+     "units": [
+      {
+       "side": "you",
+       "fat": 0
+      },
+      {
+       "side": "you",
+       "fat": 0
+      },
+      {
+       "side": "you",
+       "fat": 0
+      },
+      {
+       "side": "them",
+       "fat": 0
+      },
+      {
+       "side": "them",
+       "fat": 0
+      },
+      {
+       "side": "them",
+       "fat": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "AUTO, a few beats in",
+   "answered": true,
+   "secs": 4.6,
+   "frames": {
+    "fps": 22.8,
+    "worst": 167,
+    "over50": 5,
+    "longest": [
+     101,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 162,
+    "im": 31,
+    "bm": 182,
+    "all": 375,
+    "heap": 94,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "1x",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "13_AUTO_a_few_beats_in.png"
+  },
+  {
+   "name": "the fight over (won)",
+   "answered": true,
+   "secs": 4.6,
+   "frames": {
+    "fps": 44.5,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 170,
+    "im": 31,
+    "bm": 115,
+    "all": 316,
+    "heap": 93,
+    "imOnce": 1,
+    "imEls": 68,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Tap a piece to see it. Tap it twice to take it, or LOOT ALL."
+   ],
+   "buttons": [
+    "@hal_firewoodwelcome to Anar",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "+1 TAPEMENDS ARMOUR",
+    "sledge",
+    "machete",
+    "door",
+    "machete",
+    "door",
+    "hood",
+    "pistol",
+    "pistol",
+    "LOOT ALL"
+   ],
+   "pic": "14_the_fight_over_won_.png",
+   "more": {
+    "swaps": []
+   }
+  },
+  {
+   "name": "a finger on the board",
+   "answered": true,
+   "secs": 7.3,
+   "frames": {
+    "fps": 12.8,
+    "worst": 617,
+    "over50": 16,
+    "longest": [
+     553,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 112,
+    "im": 35,
+    "bm": 197,
+    "all": 344,
+    "heap": 130,
+    "imOnce": 1,
+    "imEls": 44,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "PAID THEREWalk the debt man ",
+    "COME BACKFind the clerk who ",
+    "COME BACKWalk the two pump p"
+   ],
+   "pic": "15_a_finger_on_the_board.png",
+   "more": {
+    "sheet": "× JARVIS CASTELLANOS, THE CHAIRMAN We owe THE BARBER. Every week his men come for it, and every week we find it. WHAT THEY THINK OF YOU: NEUTRAL 50 MORE WORK HERE AT 250 FOLLOWERS · YOU HAVE 132 NEW JOBS HERE IN 2 DAYS 12 HRS PAID THEREWalk the debt man to the next town ABOGADO ERNESTO PAZ, WHO KEEPS THE REDS' BOOK OF WHO OWES 45 batteries · 2 H 40 COME BACKFind the clerk who ran with the ledgers WHITFIELD AMES, WHO KEEPS THE REDS' ACCOUNTS 37 batteries · 2 H 20 COME BACKWalk the two pump posts and back INGENIERO ROBLES, WHO KEEPS THE TURBINES 200 batteries · 4 H 30 Held: 0 of 2 contracts. They show on your map."
+   }
+  },
+  {
+   "name": "TAKE IT",
+   "answered": true,
+   "secs": 4.2,
+   "frames": {
+    "fps": 14.2,
+    "worst": 250,
+    "over50": 6,
+    "longest": [
+     186,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 114,
+    "im": 37,
+    "bm": 197,
+    "all": 348,
+    "heap": 112,
+    "imOnce": 1,
+    "imEls": 46,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "ON THE JOB: Walk the two pum",
+    "PAID THEREWalk the debt man ",
+    "COME BACKFind the clerk who "
+   ],
+   "pic": "16_TAKE_IT.png",
+   "more": {
+    "sheet": "× JARVIS CASTELLANOS, THE CHAIRMAN Ingeniero Robles will sleep tonight. WHAT THEY THINK OF YOU: NEUTRAL 50 MORE WORK HERE AT 250 FOLLOWERS · YOU HAVE 132 NEW JOBS HERE IN 2 DAYS 12 HRS ON THE JOB: Walk the two pump posts and back DROP Drop it: REDS thinks less of you: 50 to 40 PAID THEREWalk the debt man to the next town ABOGADO ERNESTO PAZ, WHO KEEPS THE REDS' BOOK OF WHO OWES 45 batteries · 2 H 40 COME BACKFind the clerk who ran with the ledgers WHITFIELD AMES, WHO KEEPS THE REDS' ACCOUNTS 37 batteries · 2 H 20 Held: 1 of 2 contracts. They show on your map."
+   }
+  },
+  {
+   "name": "LEAVE the town",
+   "answered": true,
+   "secs": 5,
+   "frames": {
+    "fps": 7.1,
+    "worst": 350,
+    "over50": 8,
+    "longest": [
+     230,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 115,
+    "im": 35,
+    "bm": 39,
+    "all": 189,
+    "heap": 126,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡THE LAST GOOD CHECK",
+    "@thevalleythe Night Shift st",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "17_LEAVE_the_town.png"
+  },
+  {
+   "name": "the job on his phone tapped",
+   "answered": true,
+   "secs": 14.1,
+   "frames": {
+    "fps": 4.7,
+    "worst": 567,
+    "over50": 7,
+    "longest": [
+     561,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 110,
+    "im": 39,
+    "bm": 187,
+    "all": 336,
+    "heap": 90,
+    "imOnce": 1,
+    "imEls": 47,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡THE BOSS TAKES HIS CUT",
+    "@pilar_rn_moapathe Night Shi",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "18_the_job_on_his_phone_tapped.png"
+  },
+  {
+   "name": "FIGHT tapped (the lineup)",
+   "answered": false,
+   "secs": 11.3,
+   "frames": {
+    "fps": 34.6,
+    "worst": 167,
+    "over50": 25,
+    "longest": [
+     85,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 160,
+    "im": 35,
+    "bm": 131,
+    "all": 326,
+    "heap": 99,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "FIGHT",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "19_FIGHT_tapped_the_lineup_.png"
+  },
+  {
+   "name": "his first turn: the wind over his men's heads?",
+   "answered": true,
+   "secs": 2.9,
+   "frames": {
+    "fps": 47.9,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 160,
+    "im": 35,
+    "bm": 132,
+    "all": 327,
+    "heap": 112,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "FIGHT",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "20_his_first_turn_the_wind_over_his_men_s_heads_.png",
+   "more": {
+    "who": {
+     "name": "RAUL",
+     "round": 1
+    },
+    "wind": {
+     "flags": [
+      "window",
+      "windTag",
+      "placeWinds",
+      "windOf",
+      "windBack",
+      "campWindowBake"
+     ],
+     "units": [
+      {
+       "side": "you",
+       "fat": 0
+      },
+      {
+       "side": "you",
+       "fat": 0
+      },
+      {
+       "side": "you",
+       "fat": 0
+      },
+      {
+       "side": "them",
+       "fat": 0
+      },
+      {
+       "side": "them",
+       "fat": 0
+      },
+      {
+       "side": "them",
+       "fat": 0
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "AUTO, a few beats in",
+   "answered": true,
+   "secs": 5.3,
+   "frames": {
+    "fps": 27.5,
+    "worst": 117,
+    "over50": 6,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 159,
+    "im": 35,
+    "bm": 121,
+    "all": 315,
+    "heap": 90,
+    "imOnce": 1,
+    "imEls": 45,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "FINISH",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "21_AUTO_a_few_beats_in.png"
+  },
+  {
+   "name": "the fight over (won)",
+   "answered": true,
+   "secs": 3.2,
+   "frames": {
+    "fps": 24.7,
+    "worst": 150,
+    "over50": 8,
+    "longest": [
+     109,
+     "blank"
+    ]
+   },
+   "mem": {
+    "cv": 167,
+    "im": 36,
+    "bm": 57,
+    "all": 260,
+    "heap": 102,
+    "imOnce": 1,
+    "imEls": 69,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "Tap a piece to see it. Tap it twice to take it, or LOOT ALL."
+   ],
+   "buttons": [
+    "@thevalleythe Night Shift st",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "+1 BATTERYTHE MONEY",
+    "+2 ROUNDSOUT OF THEIR GUNS",
+    "+1 TAPEMENDS ARMOUR",
+    "pipe",
+    "door",
+    "jacket",
+    "axe",
+    "pistol",
+    "pistol",
+    "pistol"
+   ],
+   "pic": "22_the_fight_over_won_.png",
+   "more": {
+    "swaps": []
+   }
+  }
+ ],
+ "errs": [],
+ "trouble": [
+  {
+   "kind": "FREEZE",
+   "at": "FIGHT tapped (the lineup)",
+   "worst": 1800,
+   "longest": [
+    403,
+    "BOHEMIA_DEMO.html"
+   ]
+  },
+  {
+   "kind": "NO ANSWER",
+   "at": "FIGHT tapped (the lineup)",
+   "secs": 11.5
+  },
+  {
+   "kind": "NO ANSWER",
+   "at": "FIGHT tapped (the lineup)",
+   "secs": 11.3
+  }
+ ],
+ "acts": []
+}

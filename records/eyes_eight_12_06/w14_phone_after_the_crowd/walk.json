@@ -1,0 +1,401 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": false,
+ "stripped": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "Mob: a finger on the yard",
+   "answered": true,
+   "secs": 4,
+   "frames": {
+    "fps": 30.5,
+    "worst": 117,
+    "over50": 6,
+    "longest": [
+     74,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 87,
+    "im": 14,
+    "bm": 216,
+    "all": 317,
+    "heap": 96,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "ONE BOUT+50% · NEXT FIGHT",
+    "THE COURSE+35% · NEXT 3 FIGH",
+    "THE LONG DRILL+20% · NEXT 5 ",
+    "YOULEVEL 1 · 29 batteries",
+    "DESILEVEL 1 · 29 batteries",
+    "RAULLEVEL 1 · 29 batteries"
+   ],
+   "pic": "03_Mob_a_finger_on_the_yard.png",
+   "more": {
+    "sheet": "× RAUL BARAJAS, AT THE YARD It's market day. Everybody's out and everything's moving. It's a good day to sell and a bad day to buy. ONE BOUT +50% · NEXT FIGHT THE COURSE +35% · NEXT 3 FIGHTS THE LONG DRILL +20% · NEXT 5 FIGHTS YOU LEVEL 1 · 29 batteries DESI LEVEL 1 · 29 batteries RAUL LEVEL 1 · 29 batteries"
+   }
+  },
+  {
+   "name": "Mob: a finger on the pit",
+   "answered": true,
+   "secs": 4.2,
+   "frames": {
+    "fps": 24.1,
+    "worst": 183,
+    "over50": 5,
+    "longest": [
+     119,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 14,
+    "bm": 220,
+    "all": 322,
+    "heap": 79,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "Pick your threethen FIGHT",
+    "Walk awaythe card waits till"
+   ],
+   "pic": "04_Mob_a_finger_on_the_pit.png",
+   "more": {
+    "sheet": "× TOBIAS ASHBY, THE BOOKIE There it is. You see what you get, no surprises. Win and you get paid. Lose and you feed them. TONIGHT IN THE PIT 3 OF YOURS 2 caught raiders Raiders caught on the Strip. THE PURSE, ONLY IF YOU WIN 35 batteries House rules: no collar, so whatever he wears on his belt stays outside. Nobody runs once the gate shuts. Nothing comes off the dead. Pick your three then FIGHT Walk away the card waits till morning"
+   }
+  },
+  {
+   "name": "Mob: the pit's door (Pick your threethen FIGHT)",
+   "answered": true,
+   "secs": 3.9,
+   "frames": {
+    "fps": 45.8,
+    "worst": 83,
+    "over50": 1,
+    "longest": [
+     77,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 88,
+    "im": 16,
+    "bm": 220,
+    "all": 324,
+    "heap": 93,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOUDESIRAUL"
+   ],
+   "buttons": [
+    "×",
+    "YOU",
+    "DESI",
+    "RAUL",
+    "BACK",
+    "FIGHT WITH 3"
+   ],
+   "pic": "05_Mob_the_pit_s_door_Pick_your_threethen_FIGHT_.png",
+   "more": {
+    "picker": "× WHO GOES IN 3 OF 3 NO DOGS OR ACCESSORIES IN THE PIT. 2 CAUGHT RAIDERS. THE PURSE: 35 BATTERIES, ONLY ON A WIN. IN YOU DESI RAUL 1 YOU LEVEL 2 2 DESI LEVEL 2 3 RAUL LEVEL 2 BACK FIGHT WITH 3 THE COOK: Graciela Ochoa will work for you now. Find her in a town's hall."
+   }
+  },
+  {
+   "name": "Mob: FIGHT WITH (the pit)",
+   "answered": true,
+   "secs": 12.4,
+   "frames": {
+    "fps": 9.9,
+    "worst": 717,
+    "over50": 38,
+    "longest": [
+     464,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 118,
+    "im": 16,
+    "bm": 127,
+    "all": 261,
+    "heap": 97,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "FIGHT",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "06_Mob_FIGHT_WITH_the_pit_.png"
+  },
+  {
+   "name": "Mob: the pit's board at the bell (a crowd round the rim?)",
+   "answered": true,
+   "secs": 2.7,
+   "frames": {
+    "fps": 54.2,
+    "worst": 33,
+    "over50": 0,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 119,
+    "im": 16,
+    "bm": 125,
+    "all": 260,
+    "heap": 106,
+    "imOnce": 1,
+    "imEls": 41,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "FIGHT",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "07_Mob_the_pit_s_board_at_the_bell_a_crowd_round_the_.png",
+   "more": {
+    "arena": true,
+    "keys": []
+   }
+  },
+  {
+   "name": "Mob: the pit fight, AUTO a few beats in",
+   "answered": true,
+   "secs": 4.9,
+   "frames": {
+    "fps": 27,
+    "worst": 83,
+    "over50": 6,
+    "longest": [
+     0,
+     ""
+    ]
+   },
+   "mem": {
+    "cv": 120,
+    "im": 18,
+    "bm": 128,
+    "all": 266,
+    "heap": 105,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "END TURN",
+    "1x",
+    "RELOAD",
+    "STRIKE",
+    "CREW",
+    "SETTINGS"
+   ],
+   "pic": "08_Mob_the_pit_fight_AUTO_a_few_beats_in.png"
+  },
+  {
+   "name": "Mob: the pit fight over (won)",
+   "answered": true,
+   "secs": 4.8,
+   "frames": {
+    "fps": 30.9,
+    "worst": 67,
+    "over50": 2,
+    "longest": [
+     57,
+     "BOHEMIA_SETTLEMENT_SCREEN.html"
+    ]
+   },
+   "mem": {
+    "cv": 131,
+    "im": 18,
+    "bm": 86,
+    "all": 235,
+    "heap": 90,
+    "imOnce": 1,
+    "imEls": 61,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "The purse is paid at the rope. Nothing comes off the dead in the pit."
+   ],
+   "buttons": [
+    "@marisol_vwelcome to Mob, Ni",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "MAKE CAMPHEAL HERE",
+    "LEAVE"
+   ],
+   "pic": "09_Mob_the_pit_fight_over_won_.png"
+  }
+ ],
+ "errs": [],
+ "trouble": [],
+ "acts": []
+}

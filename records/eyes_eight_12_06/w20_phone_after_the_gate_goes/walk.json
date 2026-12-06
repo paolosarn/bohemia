@@ -1,0 +1,199 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": false,
+ "stripped": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "LEAVE the first town",
+   "answered": true,
+   "secs": 3.1,
+   "frames": {
+    "fps": 14,
+    "worst": 483,
+    "over50": 10,
+    "longest": [
+     426,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 86,
+    "im": 9,
+    "bm": 36,
+    "all": 131,
+    "heap": 66,
+    "imOnce": 1,
+    "imEls": 39,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "♡BROKEN WINDOW ANTHEM",
+    "@nightshiftIt's day one for ",
+    "PLAY2x",
+    "HEAL",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS"
+   ],
+   "pic": "03_LEAVE_the_first_town.png"
+  },
+  {
+   "name": "a finger on Mob's pic",
+   "answered": true,
+   "secs": 5.4,
+   "frames": {
+    "fps": 19.6,
+    "worst": 283,
+    "over50": 6,
+    "longest": [
+     132,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 86,
+    "im": 15,
+    "bm": 216,
+    "all": 317,
+    "heap": 68,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "2D3D3D",
+    "@nightshiftIt's day one for ",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "04_a_finger_on_Mob_s_pic.png",
+   "more": {
+    "which": null,
+    "town": "Mob",
+    "finger": {
+     "asked": 0,
+     "cands": [
+      "Mob (town)"
+     ]
+    }
+   }
+  },
+  {
+   "name": "a finger on Mob's plate",
+   "answered": true,
+   "secs": 3.5,
+   "frames": {
+    "fps": 24.9,
+    "worst": 200,
+    "over50": 4,
+    "longest": [
+     55,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 86,
+    "im": 15,
+    "bm": 174,
+    "all": 275,
+    "heap": 73,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "2D3D3D",
+    "@bigken702_smokerthe Night S",
+    "PLAY2x",
+    "HEAL",
+    "LEAVE",
+    "CREW",
+    "RELATIONS",
+    "SETTINGS",
+    "×"
+   ],
+   "pic": "05_a_finger_on_Mob_s_plate.png",
+   "more": {
+    "which": null,
+    "town": "Mob",
+    "finger": {
+     "asked": 0,
+     "cands": [
+      "Mob (town)"
+     ]
+    }
+   }
+  }
+ ],
+ "errs": [],
+ "trouble": [],
+ "acts": []
+}

@@ -1,0 +1,238 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": false,
+ "stripped": false,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "Caravans: a finger on the yard",
+   "answered": true,
+   "secs": 4.2,
+   "frames": {
+    "fps": 25.4,
+    "worst": 150,
+    "over50": 8,
+    "longest": [
+     96,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 85,
+    "im": 15,
+    "bm": 230,
+    "all": 330,
+    "heap": 72,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOUDESIRAUL"
+   ],
+   "buttons": [
+    "×",
+    "YOU",
+    "DESI",
+    "RAUL",
+    "PICK SOMEBODY"
+   ],
+   "pic": "03_Caravans_a_finger_on_the_yard.png",
+   "more": {
+    "sheet": "× ARMANDO VOGEL, AT THE YARD It's market day. Everybody's out and everything's moving. It's a good day to sell and a bad day to buy. WHO DRILLS 0 OF 1 +20% XP · NEXT 5 FIGHTS IN OUT YOU DESI RAUL PICK SOMEBODY"
+   }
+  },
+  {
+   "name": "Cartel: a finger on the yard",
+   "answered": true,
+   "secs": 3.8,
+   "frames": {
+    "fps": 42.9,
+    "worst": 117,
+    "over50": 3,
+    "longest": [
+     61,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 86,
+    "im": 16,
+    "bm": 177,
+    "all": 279,
+    "heap": 79,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOUDESIRAUL"
+   ],
+   "buttons": [
+    "×",
+    "YOU",
+    "DESI",
+    "RAUL",
+    "PICK SOMEBODY"
+   ],
+   "pic": "04_Cartel_a_finger_on_the_yard.png",
+   "more": {
+    "sheet": "× DANA HOLLIS, AT THE YARD Ándale. Half the block is coughing. The doc has them on cots, and everybody else stays shut in at home. WHO DRILLS 0 OF 1 +20% XP · NEXT 5 FIGHTS IN OUT YOU DESI RAUL PICK SOMEBODY"
+   }
+  },
+  {
+   "name": "Mob: a finger on the pit",
+   "answered": true,
+   "secs": 3.5,
+   "frames": {
+    "fps": 31.9,
+    "worst": 133,
+    "over50": 5,
+    "longest": [
+     79,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 86,
+    "im": 19,
+    "bm": 209,
+    "all": 314,
+    "heap": 78,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "×",
+    "Pick your threethen FIGHT",
+    "Walk awaythe card waits till"
+   ],
+   "pic": "05_Mob_a_finger_on_the_pit.png",
+   "more": {
+    "sheet": "× TOBIAS ASHBY, THE BOOKIE There it is. You see what you get, no surprises. Win and you get paid. Lose and you feed them, güey. TONIGHT IN THE PIT 3 OF YOURS 2 caught raiders Raiders caught on the Strip. THE PURSE, ONLY IF YOU WIN 35 batteries House rules: no collar, so whatever he wears on his belt stays outside. Nobody runs once the gate shuts. Nothing comes off the dead. Pick your three then FIGHT Walk away the card waits till morning"
+   }
+  },
+  {
+   "name": "Mob: the pit's door (Pick your threethen FIGHT)",
+   "answered": true,
+   "secs": 3.7,
+   "frames": {
+    "fps": 46,
+    "worst": 50,
+    "over50": 0,
+    "longest": [
+     55,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 86,
+    "im": 19,
+    "bm": 209,
+    "all": 314,
+    "heap": 92,
+    "imOnce": 1,
+    "imEls": 43,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOUDESIRAUL"
+   ],
+   "buttons": [
+    "×",
+    "YOU",
+    "DESI",
+    "RAUL",
+    "BACK",
+    "FIGHT WITH 3"
+   ],
+   "pic": "06_Mob_the_pit_s_door_Pick_your_threethen_FIGHT_.png",
+   "more": {
+    "picker": "× WHO GOES IN 3 OF 3 NO DOGS OR ACCESSORIES IN THE PIT. 2 CAUGHT RAIDERS. THE PURSE: 35 BATTERIES, ONLY ON A WIN. IN YOU DESI RAUL 1 YOU LEVEL 2 2 DESI LEVEL 2 3 RAUL LEVEL 2 BACK FIGHT WITH 3"
+   }
+  }
+ ],
+ "errs": [],
+ "trouble": [],
+ "acts": []
+}

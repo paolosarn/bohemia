@@ -1,0 +1,622 @@
+{
+ "part": "map,gate",
+ "laptop": false,
+ "door": {
+  "title": 3.956,
+  "front": 24.465,
+  "firstTown": 45.307
+ },
+ "start": {
+  "town": "Anarchists",
+  "renown": {
+   "bar": 0,
+   "score": null,
+   "last": null
+  },
+  "crew": 0,
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  }
+ },
+ "map": {
+  "hisZoom": {
+   "at": [
+    50,
+    8
+   ],
+   "fog": true,
+   "sight": {
+    "on": true,
+    "ring": 1,
+    "street": 4
+   },
+   "posts": {
+    "drew": {
+     "posts": 0,
+     "gates": 0,
+     "hid": 8,
+     "roads": 8,
+     "all": 21
+    },
+    "hits": [],
+    "unseen": 0
+   },
+   "traffic": {
+    "drew": 0,
+    "people": 0,
+    "unseen": 0
+   },
+   "parties": {
+    "all": 28,
+    "inSight": 2,
+    "drawnFlag": 0,
+    "drawnUnseen": []
+   },
+   "jobMarks": 0,
+   "gateCrowds": [
+    {
+     "town": "Anarchists",
+     "count": 5,
+     "seen": true,
+     "fogged": false
+    }
+   ],
+   "gateCrowdsUnseen": 0,
+   "drew": {
+    "crowds": 0,
+    "places": {
+     "town": 3
+    },
+    "parties": 0,
+    "you": {
+     "how": "rig3d",
+     "x": 195,
+     "y": 253,
+     "w": 56,
+     "h": 72.5,
+     "moving": false,
+     "face": "S"
+    },
+    "art": {
+     "crowdPeople": 0,
+     "partyPeople": 0,
+     "buildings": 3,
+     "painted": 3,
+     "rigPeople": 6,
+     "idling": 7,
+     "idlingMix": 7,
+     "commuting": 0,
+     "atWork": 0,
+     "collectors": 0
+    },
+    "living": {
+     "crowd": {
+      "shown": 0,
+      "hid": 1,
+      "at": []
+     },
+     "gate_crowd": {
+      "shown": 1,
+      "hid": 2,
+      "at": [
+       [
+        50,
+        8
+       ]
+      ]
+     },
+     "post": {
+      "shown": 0,
+      "hid": 8,
+      "at": []
+     }
+    },
+    "gateCrowd": {
+     "Anarchists": {
+      "count": 5,
+      "market": true,
+      "traits": [
+       "sickness",
+       "market_day"
+      ]
+     }
+    },
+    "posts": {
+     "posts": 0,
+     "gates": 0,
+     "hid": 8,
+     "roads": 8,
+     "all": 21
+    },
+    "envoys": {
+     "on": 2,
+     "drawn": 0
+    },
+    "jobKinds": 0,
+    "carcass": 0,
+    "fog": 1,
+    "youRing": 1,
+    "youLook": "you",
+    "crewLooks": [
+     "person_town_0",
+     "person_town_1"
+    ],
+    "company": 2,
+    "companyAt": [
+     [
+      167,
+      240,
+      "S"
+     ],
+     [
+      223,
+      240,
+      "S"
+     ]
+    ],
+    "bars": [],
+    "youCount": 1
+   }
+  },
+  "seededReveal": true,
+  "revealedHisZoom": {
+   "at": [
+    50,
+    8
+   ],
+   "fog": true,
+   "sight": {
+    "on": true,
+    "ring": 1,
+    "street": 4
+   },
+   "posts": {
+    "drew": {
+     "posts": 0,
+     "gates": 0,
+     "hid": 8,
+     "roads": 8,
+     "all": 21
+    },
+    "hits": [],
+    "unseen": 0
+   },
+   "traffic": {
+    "drew": 0,
+    "people": 0,
+    "unseen": 0
+   },
+   "parties": {
+    "all": 28,
+    "inSight": 2,
+    "drawnFlag": 0,
+    "drawnUnseen": []
+   },
+   "jobMarks": 0,
+   "gateCrowds": [
+    {
+     "town": "Anarchists",
+     "count": 5,
+     "seen": true,
+     "fogged": false
+    }
+   ],
+   "gateCrowdsUnseen": 0,
+   "drew": {
+    "crowds": 0,
+    "places": {
+     "town": 3,
+     "fortress": 1
+    },
+    "parties": 0,
+    "you": {
+     "how": "rig3d",
+     "x": 195,
+     "y": 253,
+     "w": 56,
+     "h": 72.5,
+     "moving": false,
+     "face": "S"
+    },
+    "art": {
+     "crowdPeople": 0,
+     "partyPeople": 0,
+     "buildings": 5,
+     "painted": 4,
+     "rigPeople": 7,
+     "idling": 7,
+     "idlingMix": 7,
+     "commuting": 0,
+     "atWork": 0,
+     "collectors": 0
+    },
+    "living": {
+     "crowd": {
+      "shown": 0,
+      "hid": 1,
+      "at": []
+     },
+     "gate_crowd": {
+      "shown": 1,
+      "hid": 3,
+      "at": [
+       [
+        50,
+        8
+       ]
+      ]
+     },
+     "post": {
+      "shown": 0,
+      "hid": 8,
+      "at": []
+     },
+     "boss_men": {
+      "shown": 0,
+      "hid": 7,
+      "at": []
+     }
+    },
+    "gateCrowd": {
+     "Anarchists": {
+      "count": 5,
+      "market": true,
+      "traits": [
+       "sickness",
+       "market_day"
+      ]
+     }
+    },
+    "posts": {
+     "posts": 0,
+     "gates": 0,
+     "hid": 8,
+     "roads": 8,
+     "all": 21
+    },
+    "envoys": {
+     "on": 2,
+     "drawn": 0
+    },
+    "jobKinds": 0,
+    "carcass": 0,
+    "fog": 1,
+    "youRing": 1,
+    "youLook": "you",
+    "crewLooks": [
+     "person_town_0",
+     "person_town_1"
+    ],
+    "company": 2,
+    "companyAt": [
+     [
+      167,
+      240,
+      "S"
+     ],
+     [
+      223,
+      240,
+      "S"
+     ]
+    ],
+    "bars": [],
+    "youCount": 1
+   }
+  },
+  "pinched0.6": {
+   "at": [
+    50,
+    8
+   ],
+   "fog": true,
+   "sight": {
+    "on": true,
+    "ring": 1,
+    "street": 4
+   },
+   "posts": {
+    "drew": {
+     "posts": 0,
+     "gates": 0,
+     "hid": 8,
+     "roads": 8,
+     "all": 21
+    },
+    "hits": [],
+    "unseen": 0
+   },
+   "traffic": {
+    "drew": 0,
+    "people": 0,
+    "unseen": 0
+   },
+   "parties": {
+    "all": 28,
+    "inSight": 2,
+    "drawnFlag": 0,
+    "drawnUnseen": []
+   },
+   "jobMarks": 0,
+   "gateCrowds": [
+    {
+     "town": "Anarchists",
+     "count": 5,
+     "seen": true,
+     "fogged": false
+    }
+   ],
+   "gateCrowdsUnseen": 0,
+   "drew": {
+    "crowds": 0,
+    "places": {
+     "town": 4,
+     "fortress": 1,
+     "camp": 1
+    },
+    "parties": 0,
+    "you": {
+     "how": "rig3d",
+     "x": 195,
+     "y": 250,
+     "w": 56,
+     "h": 72.5,
+     "moving": false,
+     "face": "S"
+    },
+    "art": {
+     "crowdPeople": 0,
+     "partyPeople": 0,
+     "buildings": 7,
+     "painted": 6,
+     "rigPeople": 9,
+     "idling": 7,
+     "idlingMix": 7,
+     "commuting": 0,
+     "atWork": 0,
+     "collectors": 0
+    },
+    "living": {
+     "crowd": {
+      "shown": 0,
+      "hid": 2,
+      "at": []
+     },
+     "gate_crowd": {
+      "shown": 1,
+      "hid": 5,
+      "at": [
+       [
+        50,
+        8
+       ]
+      ]
+     },
+     "post": {
+      "shown": 0,
+      "hid": 8,
+      "at": []
+     },
+     "boss_men": {
+      "shown": 0,
+      "hid": 7,
+      "at": []
+     }
+    },
+    "gateCrowd": {
+     "Anarchists": {
+      "count": 5,
+      "market": true,
+      "traits": [
+       "sickness",
+       "market_day"
+      ]
+     }
+    },
+    "posts": {
+     "posts": 0,
+     "gates": 0,
+     "hid": 8,
+     "roads": 8,
+     "all": 21
+    },
+    "envoys": {
+     "on": 2,
+     "drawn": 0
+    },
+    "jobKinds": 0,
+    "carcass": 0,
+    "fog": 1,
+    "youRing": 1,
+    "youLook": "you",
+    "crewLooks": [
+     "person_town_0",
+     "person_town_1"
+    ],
+    "company": 2,
+    "companyAt": [
+     [
+      167,
+      238,
+      "S"
+     ],
+     [
+      223,
+      238,
+      "S"
+     ]
+    ],
+    "bars": [],
+    "youCount": 1
+   }
+  },
+  "pinched0.4": {
+   "at": [
+    50,
+    8
+   ],
+   "fog": true,
+   "sight": {
+    "on": true,
+    "ring": 1,
+    "street": 4
+   },
+   "posts": {
+    "drew": {
+     "posts": 0,
+     "gates": 0,
+     "hid": 8,
+     "roads": 8,
+     "all": 21
+    },
+    "hits": [],
+    "unseen": 0
+   },
+   "traffic": {
+    "drew": 0,
+    "people": 0,
+    "unseen": 0
+   },
+   "parties": {
+    "all": 28,
+    "inSight": 2,
+    "drawnFlag": 0,
+    "drawnUnseen": []
+   },
+   "jobMarks": 0,
+   "gateCrowds": [
+    {
+     "town": "Anarchists",
+     "count": 5,
+     "seen": true,
+     "fogged": false
+    }
+   ],
+   "gateCrowdsUnseen": 0,
+   "drew": {
+    "crowds": 0,
+    "places": {
+     "town": 4,
+     "fortress": 1,
+     "camp": 1
+    },
+    "parties": 0,
+    "you": {
+     "how": "rig3d",
+     "x": 195,
+     "y": 249,
+     "w": 56,
+     "h": 72.5,
+     "moving": false,
+     "face": "S"
+    },
+    "art": {
+     "crowdPeople": 0,
+     "partyPeople": 0,
+     "buildings": 7,
+     "painted": 7,
+     "rigPeople": 9,
+     "idling": 7,
+     "idlingMix": 7,
+     "commuting": 0,
+     "atWork": 0,
+     "collectors": 0
+    },
+    "living": {
+     "crowd": {
+      "shown": 0,
+      "hid": 4,
+      "at": []
+     },
+     "gate_crowd": {
+      "shown": 1,
+      "hid": 5,
+      "at": [
+       [
+        50,
+        8
+       ]
+      ]
+     },
+     "post": {
+      "shown": 0,
+      "hid": 8,
+      "at": []
+     },
+     "boss_men": {
+      "shown": 0,
+      "hid": 7,
+      "at": []
+     }
+    },
+    "gateCrowd": {
+     "Anarchists": {
+      "count": 5,
+      "market": true,
+      "traits": [
+       "sickness",
+       "market_day"
+      ]
+     }
+    },
+    "posts": {
+     "posts": 0,
+     "gates": 0,
+     "hid": 8,
+     "roads": 8,
+     "all": 21
+    },
+    "envoys": {
+     "on": 2,
+     "drawn": 0
+    },
+    "jobKinds": 0,
+    "carcass": 0,
+    "fog": 1,
+    "youRing": 1,
+    "youLook": "you",
+    "crewLooks": [
+     "person_town_0",
+     "person_town_1"
+    ],
+    "company": 2,
+    "companyAt": [
+     [
+      167,
+      237,
+      "S"
+     ],
+     [
+      223,
+      237,
+      "S"
+     ]
+    ],
+    "bars": [],
+    "youCount": 1
+   }
+  }
+ },
+ "gateStand": [
+  51,
+  51
+ ],
+ "gate": {
+  "post": "no gate post drawn"
+ }
+}
