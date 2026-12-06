@@ -2323,7 +2323,10 @@ ahead. Gate THE FIGHT AS HE HEARS IT (with a planted fail). The whole block: han
 [bb Battle Brothers never changes its battle track on a turn; ours changes on every turn on the beat, so the beat must never slip.]
 [analog horror: his turn is the tape running hot; their turn the same tape with only the heartbeat and the ticking clock left on it.]
 
-SOUNDS SIX (sounds-six-01gkdyus, in SOUNDS THREE's file): 12/6 LATEST -- BUILD 12/6zf NOW PLAYING (69550e860), BUILT, NOT YET SEEN (rule 532).
+SOUNDS SIX (sounds-six-01gkdyus, in SOUNDS THREE's file): 12/6 LATEST -- BUILD 12/6zr THE VOICES BY FAMILY (8c290d85c), BUILT, NOT YET SEEN (row 869,
+rule 512(c)): the voices decoded only for the people who talk, 29.9 MB all session -> 4.5 MB after one speaker, 8.78 after fourteen, the same
+samples (engine/bohemia_mp3_pieces.js, the piece decoder the songs need next). Gate THE VOICES BY FAMILY 12/0. VOTE sounds6-the-voices-by-family-12-6.
+THE BUILD BEFORE: BUILD 12/6zf NOW PLAYING (69550e860), BUILT, NOT YET SEEN (rule 532).
 On the map the phone's first line shows the song playing by its real name, stepping across and back like a car stereo; a tap keeps a heart
 (a YES in the VOTE memory, so it leaves in his VOTE save) and a loved song comes round every 16 songs, spread; every song a real name (23
 named, draft); the play log now keeps a clock (none did, so the 07:45 song cannot be found). Gate NOW PLAYING 15/0. VOTE sounds6-now-playing-12-6.

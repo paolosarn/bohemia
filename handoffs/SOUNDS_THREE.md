@@ -1,7 +1,22 @@
 # SOUNDS THREE -- the handoff block (written only by SOUNDS THREE; chat 08c, opened 11/27 by the coordinator for rule 488, ask row 756)
 
 SOUNDS SIX (sounds-six-01gkdyus; the coordinator's 12/6 VAMILY: rule 532 first, then SOUNDS FIVE's NEXT; this lane's file): 12/6 LATEST --
-BUILD 12/6zf NOW PLAYING, BUILT, NOT YET SEEN. On main 69550e860. VOTE card sounds6-now-playing-12-6 (TAB: VOTE; the picture
+BUILD 12/6zr THE VOICES BY FAMILY, BUILT, NOT YET SEEN (row 869, rule 512(c); SOUNDS FIVE's NEXT (2), taken before (1): the bigger
+number, and it builds the piece decoder (1) needs). On main 8c290d85c. VOTE card sounds6-the-voices-by-family-12-6 (TAB: VOTE). Record
+records/BOHEMIA_SOUNDS_SIX_THE_VOICES_BY_FAMILY_12_6_26.md. MEASURED BEFORE: the voices' two sheets decoded whole, 29.9 MB all session.
+BUILT: engine/bohemia_mp3_pieces.js (BOH_PIECES, one script tag in the alpha's head): an mp3 decoded in pieces (frame headers past the
+ID3 tag, LAME's Info frame left out, 8 frames of warm-up for the bit reservoir, through THE ONE DECODER; where this browser puts the
+sound measured once a file: Chromium 25.08 ms = 576 + 529 samples). engine/bohemia_voice_recorded.js (inlined by tools/bohemia_squiggle_
+patch.py): each family decoded from its own frames when it first speaks (fam/famNow), the nearest in by pitch while it decodes, the last
+FAMS_HELD (8) kept by a use count, the breaths their own piece, borrow(T) (slices/bohemia_busy_heard.js: the town's walkers, one copy),
+warm() for renders, held(); no piece decoder = each sheet whole as it comes in, the old way, every family at once. Re-aimed with reasons:
+THE PC PLAYTEST, THE SOUND (borrow, warm), tools/bohemia_squiggle_level.js, ONE DECODER D3.
+GATES: THE VOICES BY FAMILY 12/0 (new, in the suite): 26 families + breaths identical to the whole decode sample for sample at 44.1 kHz,
+within one sample at 22.05 kHz (the whole decode trims 1,105 samples, odd, before halving: 23 us); the real demo 4.5 MB after one
+speaker, 8.78 MB after fourteen people; plant 29.93 MB. ONE DECODER 4/0, DEMO BUILD 25/0, VOTE TAB 66/0, FIRST LOAD R1 6.8/7.5 MB.
+The same reds as main BEFORE either of my builds (run both ways): THE SQUIGGLE, CREEPIER 17/2 (no Praat; no breath inside a line),
+THE PC PLAYTEST, THE SOUND 13/2 (a town line 5.39 s; the song after the battle is a faction's, BROKEN WINDOW ANTHEM).
+THE BUILD BEFORE: 12/6zf NOW PLAYING, BUILT, NOT YET SEEN. On main 69550e860. VOTE card sounds6-now-playing-12-6 (TAB: VOTE; the picture
 records/target/SOUNDS_SIX_NOW_PLAYING_12_6.webp with BEFORE). Record records/BOHEMIA_SOUNDS_SIX_NOW_PLAYING_12_6_26.md.
 MEASURED BEFORE: the phone's first line on the map empty; 23 of 178 songs named only by their faction or SONG 2 (11 more behind a MENU or
 faction prefix); NO PLAY LOG WITH A CLOCK: SONGTURN kept an order number, no time, on his phone only, so the song he liked at about 07:45 12/6
@@ -23,11 +38,19 @@ PUBLISH 31/0, VOTE TAB 66/0, THE CLOCK UP TOP 22/0. Red and not this build's: PA
 SAID OUT LOUD: seen in pictures and measured, never heard or touched on his phone (EYES, 179). The 23 names are mine, drafts. A heart reaches
 the registry only through his VOTE save. DIVIDEND DAY (an older SONG 2 name) holds the word DAY, which two clock gates read; the fence never
 plays a faction SONG 2 on the map. Main moved six times under this build (12/6v to 12/6zd taken): the stamp is 12/6zf.
-NEXT (this lane, in order): (1) SOUNDS FIVE's NEXT (1) THE SONGS IN PIECES (row 869, ~20 MB a fight), (2) THE VOICES BY FAMILY (29.9 MB),
-(3) the landings only in a fight, (4) THE SONGS GO IN's BEAT ON THE GRID re-aimed, (5) SOUNDS FOUR's town in the rain and the raft's road
-card, (6) when his VOTE save carries hearts: run tools/bohemia_sounds_hearts.py (or the coordinator does as it files them).
+NEXT (this lane, in order): (1) THE SONGS IN PIECES (row 869, ~6 MB a level, ~18 MB in a fight), WITH BOH_PIECES: a level's
+pieces of 8 bars (16 s at 120 BPM, each with its 8 frames of warm-up) decoded ahead on the audio clock, the playing piece and the next
+held for the level playing and the level a turn would switch to; a level switch starts the other level's piece at the same step (both
+pieces share frame edges, so a switch is sample-aligned: measured for the voices, bit for bit at the file's rate); THE SONGS GO IN's
+block (tools/bohemia_sounds_the_songs_go_in_patch.py, the alpha's __THE_SONGS_GO_IN__) is where it lives; the probe's R.delay stays; the
+seam between two pieces of one level is exact (the same untrimmed stream); hold THE FIGHT AS HE HEARS IT, ONE BEAT FOR EVERYTHING, THE
+SONGS GO IN green, a long gate run; (2) warm the families of the people on screen when a town opens (the first line his own voice too);
+(3) the landings only in a fight; (4) THE SONGS GO IN's BEAT ON THE GRID re-aimed; (5) SOUNDS FOUR's town in the rain and the raft's road
+card; (6) when his VOTE save carries hearts: run tools/bohemia_sounds_hearts.py (or the coordinator does as it files them).
 NOTED: UI NINE (__NOW_PLAYING__ lives in your phone file, one block, the map's home face; the strip's paint is nowPaint/nowLove), the
-coordinator (his hearts arrive in his VOTE save as 'YES ♥ <song>' lines; file them like a card's), EYES (walk the strip and a heart on a phone).
+coordinator (his hearts arrive in his VOTE save as 'YES ♥ <song>' lines; file them like a card's), EYES (walk the strip and a heart on a
+phone; a town's talk on his phone), PLUMBER (the voices 29.9 -> 4.5 to 9 MB for the session budget; BOH_PIECES for the songs next),
+RUN TWO (bohemia_busy_heard.js borrows by SQ.borrow(T) now; the settlement screen opened alone decodes the sheets whole, as before).
 PENDING Paolo: nothing.
 [bb Battle Brothers has no now-playing line and no favourites: its tracks follow the place and the faction; ours names the song on the phone
 and lets him keep the ones he loves.]
