@@ -134,6 +134,9 @@ function taps(d, sf, mouse) {
     let o0 = null, o1 = null, bad2 = [];
     if (him) { o0 = oracle(him, OURS); const g2 = Object.assign({}, him.gear, { off: pair.item }); o1 = oracle(Object.assign({}, him, { gear: g2 }), OURS);
       ['melee_defense', 'ranged_defense', 'fatigue', 'initiative'].forEach(k => { const l = lines[k];
+        /* ARMORY 7 (12/6): rule 251(a), ONLY WHAT CHANGES: a stat the shield leaves where it was has no line (a heater over his wooden
+           shield moves his melee 15 -> 20 and leaves his ranged 15); a line shown for it is the defect, its absence is right */
+        if (o0[k] === o1[k]) { if (l) bad2.push(k + ' shown though it stays ' + o0[k]); return; }
         if (!l || +l.before !== o0[k] || +l.after !== o1[k] || l.delta !== o1[k] - o0[k] || (l.delta > 0 && !/up/.test(l.cls)) || (l.delta < 0 && !/dn/.test(l.cls))) bad2.push(k + ' ' + (l ? l.before + '->' + l.after : 'none') + ' want ' + o0[k] + '->' + o1[k]); }); }
     ok('*** C2 ON A MAN *** (' + c2.who + ': ' + c2.lines.map(l => l.text).join(' / ') + ')', !!him && !!pair.man && !bad2.length && c2.faces.length === crew.length && c2.on === c2.man, bad2.join('; ') || (pair.man ? '' : 'no man this shelf changes: ' + JSON.stringify(pair)));
     /* C3 */

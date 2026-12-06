@@ -297,11 +297,12 @@ VOTE ui5-a-shield-on-its-side-11-28. NEXT: row 779 (the end screen's two grows),
 UI FIVE (ui-five-01gkdyuu): 11/27 LATEST -- BUILD 11/27zza - THE SHOP ON ITS SIDE READS WHOLE, BUILT, NOT YET SEEN (rules 482, 495). Its block is handoffs/UI_FOUR.md.
 On its side the shop's buy words were 9 px (SCROLLING IS ILLEGAL red, this lane's own rule): now 11 px, whole, 37/0. Every armour's class line and numbers were cut: now whole.
 Gate THE NARROW STRIP READS WHOLE (new) 4/0, plants red. VOTE ui5-the-shop-on-its-side-11-27. NEXT: a shield on its side, row 779 (the end screen's two grows).
-ARMORY 7 (ARMORY SEVEN): 12/6 LATEST -- BUILD 12/6u THE GEAR WE HAND OUT, BUILT, NOT YET SEEN (rules 517(d)(e), 521, 499(h); row 927
-SHIPPED). Its block is handoffs/ARMORY.md. Every shop keeps Battle Brothers' own list (weaponsmith, fletcher, armorer, marketplace: each
-piece its own roll, whatever the town's size): a town's gun shop holds a weapon that drops a Brigand Leader in 5 hits 100 deliveries in 100
-(was 83, best 3.2 hits), its armour shop a mail coat 100 (was 37). The hits-to-kill table carries the gear we hand out; every gun is paid
-from the pool (521). Gate THE GEAR WE HAND OUT 8/0. VOTE armory7-the-gear-we-hand-out-12-6. NEXT: 520(a) the shop's spare in his bag.
+ARMORY 7 (ARMORY SEVEN): 12/6 LATEST -- BUILD 12/6u THE GEAR WE HAND OUT and BUILD 12/6zn A SPARE IN HIS BAG, BUILT, NOT YET SEEN
+(rules 517(d)(e), 520(a), 521, 499(h); row 927 SHIPPED). Its block is handoffs/ARMORY.md. Every shop keeps Battle Brothers' own list,
+each piece its own roll, 12 on a shelf so it fits his phone: a town's gun shop holds a weapon that drops a Brigand Leader in 5 hits 98
+deliveries in 100 (was 83), its armour shop a mail coat 100 (was 37). BUY IT AS A SPARE puts a weapon in a man's bag for SWAP. The
+hits-to-kill table carries the gear; every gun paid from the pool. Gates THE GEAR WE HAND OUT 8/0, A SPARE IN HIS BAG 3/0. VOTE
+armory7-the-gear-we-hand-out-12-6. NEXT: own names for the shelf's plain rows (WORDS), the smelter's second rolls (WORLD).
 [bb Battle Brothers' every shop keeps its own list, every piece its own roll; the price is the gate]
 [analog horror: the gun shop's back wall, one empty nail for every piece that was not delivered]
 PLUMBER 9 (plumber-nine-01gkdyuv): 11/27 -- ROUND 1, ask row 782 IN FLIGHT (rule 495(c)(d), the code a publisher can read). Its block is handoffs/PLUMBER_NINE.md.

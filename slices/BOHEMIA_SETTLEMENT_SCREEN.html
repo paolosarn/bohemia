@@ -301,7 +301,8 @@ html body #sheet #shopstrip .ss-acts>.act{flex-direction:column;align-items:cent
 .onman.ss-man .fstrip .dv{font-size:10px;font-weight:bold;letter-spacing:0;line-height:1;min-height:10px}
 .onman.ss-man .fstrip .dv.up{color:#7fd16a}.onman.ss-man .fstrip .dv.dn{color:#e07a5f}.onman.ss-man .fstrip .dv.eq{color:var(--dim)}
 .ss-acts{display:flex;gap:6px;height:48px}
-.ss-acts .act{flex:1 1 50%;min-width:0;margin:0}
+.ss-acts .act{flex:1 1 50%;min-width:0;margin:0}.ss-acts .act.tobag{flex:1 1 33%;font-size:12px}   /* __A_SPARE_IN_HIS_BAG__: a third button for a weapon, the row shared three ways */
+@media (orientation: landscape) and (max-height: 520px){ html body #sheet #shopstrip .ss-acts{flex-wrap:wrap;height:auto;row-gap:6px} html body #sheet #shopstrip .ss-acts>.act.tobag{flex:1 1 100%;min-height:40px} }   /* on its side the strip is 172 px: the spare takes its own row under the two, never squeezing BUY IT AND WEAR IT (THE NARROW STRIP READS WHOLE) */
 .ss-acts .act span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ss-acts .act[data-dim]{visibility:hidden}
 #sheet .slot.sel{outline:2px solid #f4cf7c;outline-offset:-2px;box-shadow:0 0 0 2px rgba(244,207,124,.25),inset 0 0 10px rgba(244,207,124,.18)}
@@ -707,7 +708,7 @@ var BB = {weapons:null, armor:null};
 /* FIXES 11/9 (ask row 529, EYES 11/8: a pistol read 'dmg 15-35' on its line and 30-45 on its card): a pistol fires the row ours.pistol_shot
    rides, so its line is built from that row (shotOf); the shelf waits for both files, so no pistol is ever priced off its dagger row */
 Promise.all([fetch('../records/target/bb/weapons.json').then(function(r){ return r.json(); }), fetch('../records/target/bb/ours.json').then(function(r){ return r.json(); }).catch(function(){ return null; })])
-  .then(function(a){ var p = a[1] && a[1].pistol_shot; BB.pistolShot = p ? (p.value || p) : null; BB.weapons = a[0].rows; BB.holds = (a[0]._shop && a[0]._shop.holds) || {}; restock(); }).catch(function(){});   /* ARMORY 7: how many a shelf holds (Battle Brothers' delivery size) */
+  .then(function(a){ var p = a[1] && a[1].pistol_shot; BB.pistolShot = p ? (p.value || p) : null; BB.weapons = a[0].rows; BB.holds = (a[0]._shop && a[0]._shop.holds) || {}; BB.share = (a[0]._shop && a[0]._shop.share) || null; restock(); }).catch(function(){});   /* ARMORY 7: how many a shelf holds (Battle Brothers' delivery size) */
 function shotOf(r){ var P = BB.pistolShot, id = P && r && r['class'] === P['class'] && P.by_row && P.by_row[r.id];
   var ride = id && BB.weapons ? BB.weapons.filter(function(x){ return x.id === id; })[0] : null;
   return ride ? Object.assign({}, ride, { id: r.id, name: r.name, value: r.value, fatigue: r.fatigue }) : r; }
@@ -857,7 +858,7 @@ function restock(){
   try{ var OWr = OWAY(); if(OWr) held = held.concat(OWr.reserved()); }catch(e){}   /* __EACH_ORIGIN_ITS_OWN__: an origin's own pieces are on no shelf the roll deals */
   function dealt(rows, at, key, holds){ if(!SO || !SO.shelf) return [];
     var per = restockPeriod(), R0 = rng(seedOf(S.place.name + ':stock:' + key + (per ? ':' + per : '')));
-    return SO.shelf(rows.filter(function(r){ return held.indexOf(r.id) < 0; }), {at:at, tier:tier, rnd:R0, place:S.place, mult:tm.stock, holds:holds}); }
+    return SO.shelf(rows.filter(function(r){ return held.indexOf(r.id) < 0; }), {at:at, tier:tier, rnd:R0, place:S.place, mult:tm.stock, holds:holds, share:BB.share}); }
   var HOLD = function(k){ return (BB.holds || {})[k] || 0; };
   /* FIXES 11/9 (ask row 537, EYES 11/8: two rows both 'solid fire axe'): a shelf never holds two pieces under one name; dealt dearest
      first, the best piece under a name is the one kept */
@@ -865,10 +866,8 @@ function restock(){
     dealt(BB.weapons.filter(function(r){ return CLASSNAME[r['class']]; }), at, key, HOLD(key)).forEach(function(r){ var it = weaponItem(r); if(nm[it.name]) return; nm[it.name] = 1; out.push(it); });
     return out; };
   var A = function(at, key){ var out = [];
-    var rows = [];
-    [['body', 'body'], ['head', 'head'], ['shields', 'shields']].forEach(function(k){ (BB.armor[k[0]] || []).forEach(function(r){ rows.push({r:r, k:k[1]}); }); });
-    var kindOf = {}; rows.forEach(function(x){ kindOf[x.r.id] = x.k; });
-    dealt(rows.map(function(x){ return x.r; }), at, key + ':armour', HOLD(key === 'arms' ? 'arms_armour' : 'armourer')).forEach(function(r){ out.push(armourItem(kindOf[r.id], r)); });
+    var H = HOLD(key === 'arms' ? 'arms_armour' : 'armourer') || {};   /* each kind its own room: coats, helmets, shields */
+    [['body', 'body'], ['head', 'head'], ['shields', 'shields']].forEach(function(k){ dealt(BB.armor[k[0]] || [], at, key + ':' + k[0], H[k[0]] || 0).forEach(function(r){ out.push(armourItem(k[1], r)); }); });
     return out; };
   /* the camp's one stall: the marketplace's list of the halves it sells, and a village with a gun shop or an armour shop that list too */
   var arms = (guns ? W(['arms', 'smith'], 'arms') : []).concat(armour ? A(['arms', 'armourer'], 'arms') : []);
@@ -1135,6 +1134,18 @@ function shopStripFill(k, el){
     a.appendChild(bw);
     var bs = act(full ? 'Your stash is full' : 'to the stash', it && tw ? moneyWord(it.price) : '', function(){ if(it) shopBuy(k, it, false); }, !it || !tw || full || poor);
     bs.className += ' tostash'; if(tw) bs.id = 'buystash'; else bs.dataset.dim = 1; a.appendChild(bs);
+    /* ==== __A_SPARE_IN_HIS_BAG__ (ARMORY 7, 12/6, VAMILY rule 520(a), Paolo 12/6: 'Is it easy to switch weapons mid combat or is it
+       painful or is it some tiny ass button?'). FIGHT SCREEN 8 made the fight's SWAP say SWAP and the crew screen's empty bag say
+       + SPARE; the shop said nothing, and a spare had to go to the stash and then be carried to his bag on another screen. NOW a weapon
+       on the gun shop's shelf, shown on a man who already holds one, has a third button: BUY IT AS A SPARE, straight into his first
+       empty bag slot (engine/bohemia_roster.js bagKeys: two, four with Bags and Belts), and says what the bag does in a fight (SWAP,
+       rules.json ap.swap_item). His bag full, the button says so. Written where every reader looks, the shop wear lines' own way
+       (engine/bohemia_shop_wear.js, slot 'bag1'...). ==== */
+    var sp = it && it.kind === 'weapon' && !it.yours && tw && tw.m && tw.m.gear && tw.m.gear.main ? spareSlot(tw.m) : null;
+    if(sp){ var who2 = manWord(tw.m), his2 = tw.m.main ? 'your' : 'his';
+      var bb = act(sp.key ? 'Buy it as a spare' : (tw.m.main ? 'Your' : 'His') + ' bag is full', sp.key ? 'in ' + his2 + ' bag: SWAP, ' + swapAP() + ' AP' : '',
+        function(){ if(it && sp.key) shopBuyBag(k, it, tw.m, sp.key); }, !sp.key || poor);
+      bb.id = 'buybag'; bb.className += ' tobag'; bb.dataset.man = tw.m.name; if(poor) bb.classList.add('poor'); a.appendChild(bb); }
     if(poor){ bw.classList.add('poor'); bs.classList.add('poor'); }   /* __THE_PRICE_AT_A_GLANCE__: both buys say the price, red when it is more than he holds */
   } else {
     var kept = !isJunk(it), back = sellBack(it), sr = sellRead(it, back);
@@ -1373,6 +1384,23 @@ function wearBought(it, m, w){
   return said;
 }
 /* ==== end __WHAT_YOU_BUY_GOES_ON_THE_MAN__ ==== */
+/* __A_SPARE_IN_HIS_BAG__ (rule 520(a)): his first empty bag slot ({key: 'bag1'...} or {key: null} when his bags are full) */
+function spareSlot(m){ var C = window.BohemiaRoster; if(!C || !C.bagKeys) return null; var ks = C.bagKeys(m.perks || []), g = m.gear || {};
+  for(var i = 0; i < ks.length; i++) if(!g[ks[i]]) return {key: ks[i], keys: ks}; return {key: null, keys: ks}; }
+function swapAP(){ var R = window.BohemiaRoster && BohemiaRoster.data && BohemiaRoster.data.rules, s = R && R.ap && R.ap.swap_item; return (s && (s.value != null ? s.value : s)) || 4; }
+function shopBuyBag(k, it, m, key){
+  var live = shelfLive(k, it); if(!live){ shopRedo(k, 'That one is not on the shelf any more.'); return; }   /* draft:true */
+  it = live; if(bats() < it.price){ S.shopSaid = 'You are short. ' + it.price + ', and you have ' + bats() + '.'; shopStripFill(k); return; }
+  var fromHim = it.soldRow; if(fromHim){ soldToTake(fromHim); delete it.soldRow; }
+  P.debit(S.purse, 'electricity', it.price, 'buy:' + it.id, S.place.name, S.day);
+  var ix = S.stock[k].indexOf(it); if(ix >= 0) S.stock[k].splice(ix, 1);   /* that one piece, never another (rule 364) */
+  if(!fromHim){ S.sold = S.sold || {}; (S.sold[soldKey()] = S.sold[soldKey()] || []).push(k + ':' + it.id); }
+  wearBought(it, m, {slot: key, was: null, drops: null});
+  var you = !!m.main, Who = manWord(m).charAt(0).toUpperCase() + manWord(m).slice(1);
+  var said = Who + (you ? ' pack the ' : ' packs the ') + shortOf(it) + ' in ' + (you ? 'your' : 'his') + ' bag. In a fight, SWAP takes it in hand for ' + swapAP() + ' AP.';   /* draft:true */
+  window.__SPARE = {item: it.id, man: m.name, slot: key, said: said, n: ((window.__SPARE || {}).n | 0) + 1};
+  bagSave(); post('buyArms', {item: it, wornBy: m.name, slot: key}); sfx('equip', view.night ? NIGHT_TRIM : null); shelf(); shopRedo(k, said);
+}
 /* ==== __UI_THREE_STATS__ (UI THREE [stats are bars and arrows], rule 223(b), Paolo 10/26: 'in the store when I'm upgrading
    weapons and armor and seeing who it fits best, it's just a bunch of ugly numbers and I hate that... an up green icon or a down
    red icon plus the number... I don't even want to see it would go from 63 to 68'). RUN TWO's 'ON A MAN' lines keep every number

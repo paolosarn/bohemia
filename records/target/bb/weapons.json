@@ -15713,12 +15713,24 @@
  },
  "_shop": {
   "holds": {
-   "smith": 26,
-   "armourer": 22,
-   "arms": 7,
-   "arms_armour": 6
+   "smith": 12,
+   "armourer": {
+    "body": 5,
+    "head": 5,
+    "shields": 2
+   },
+   "arms": 6,
+   "arms_armour": {
+    "body": 2,
+    "head": 2,
+    "shields": 2
+   }
   },
+  "share": [
+   0.17,
+   0.25
+  ],
   "by": "tools/bohemia_armory.py from armory.json shop_odds.value.holds (ARMORY 7)",
-  "why": "how many pieces a delivery puts on the shelf at most: Battle Brothers' own shelf, the sum of its list's chances (fillStash: (101 - R) / 101 a roll): the weaponsmith's 26.1, the armorer's 22.2 (no paints, no attachments), the marketplace's gear 13.0 (its weapons 7.1, its armour 5.9: a camp's stall that sells one half holds that half's share, both halves 13). Our gun shop keeps the weaponsmith's and the fletcher's lists and the valley's own pieces, so more can come than its shelf holds; then the pieces that stay are drawn evenly from what came (engine/bohemia_shelf_odds.js shelf), so every piece keeps its Battle Brothers odds against every other, and the good ones (a greataxe, a two-handed hammer: R 60) stay as likely against the cheap as on Battle Brothers' shelf. Written onto weapons.json '_shop' for the town screen"
+  "why": "how many pieces a delivery puts on the shelf at most: what a phone on its side shows at once beside his 36-slot bag (SCROLLING IS ILLEGAL, measured 12/6: 48 tiles on the glass at the smallest size), so 12 a shop (the armour shop 5 coats, 5 helmets and 2 shields, each kind its own room as the old shelf kept it, so a shield is always on it) and a camp's stall 6 of each half. Battle Brothers' own shelves are bigger (the sum of its list's chances, (101 - R) / 101 a roll: the weaponsmith 26.1, the armorer 22.2, the marketplace's gear 13.0), so more come than fit; then the room is shared by the cheap, the middle and the dear third of what came (by worth): 'share' the first two's part (a sixth and a quarter: two and three of twelve), the dear third the rest (seven of twelve), each third drawn evenly (engine/bohemia_shelf_odds.js shelf): a poor crew always finds something it can pay for, and the dear third always has its share. Written onto weapons.json '_shop' for the town screen MEASURED 12/6 (tools/bohemia_armory_the_gear_we_hand_out.js, 300 deliveries, a town's gun shop holding a weapon that drops a Brigand Leader in 5): thirds evenly 90 in 100, a quarter, a quarter and a half 97, a sixth, a quarter and the rest 98 (Battle Brothers' unbounded shelf 100). ARMORY's default, TUNING's to tune (tuned: false)."
  }
 }

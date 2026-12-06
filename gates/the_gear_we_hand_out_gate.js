@@ -12,8 +12,8 @@
      G3 THE LATE GAME: a fort's gun shop does it at least 95 in 100 on the Leader and 85 on the Marauder (before 96 and 88)
      G4 GOOD ARMOUR: a town's armour shop holds a mail coat (150 and up) and a helmet (140 and up) in at least 95 deliveries in 100
         (before 37 and 44; Battle Brothers' armorer 100)
-     G5 THE SHELF FITS: no delivery holds more than its shelf (weapons.json _shop holds: Battle Brothers' own delivery size) and a
-        delivery is never near empty (at least half of it on average)
+     G5 THE SHELF FITS: no delivery holds more than its shelf (weapons.json _shop holds: what a phone on its side shows beside his
+        36-slot bag, SCROLLING IS ILLEGAL; Battle Brothers' own shelves are bigger) and a delivery is never near empty (half of it)
      G6 THE TOWN SCREEN DEALS IT: restock asks engine/bohemia_shelf_odds.js shelf for every shelf with its size, and no value band is left
      G7 THE TABLE HAS THE GEAR: COMBAT ELEVEN's hits-to-kill table carries the three rows of what we hand out (the door's weapon on the
         first hour's thug; a town's and a fort's most stocked weapon at his line on the Leader), each in his line and each the same as
@@ -66,8 +66,9 @@ const pc = x => (100 * x).toFixed(0);
   /* G5 */
   const H = (WJ._shop || {}).holds || {}, sizes = [];
   [['camp', 'arms'], ['town', 'smith'], ['fortress', 'smith']].forEach(([tier, k]) => { const d = G.shelfDeliveries(tier, k, 200); sizes.push({ tier, k, max: Math.max(...d.map(x => x.length)), mean: d.reduce((s, x) => s + x.length, 0) / d.length, holds: H[k] }); });
-  AR.forEach(a => sizes.push({ tier: a.tier, k: a.tier === 'camp' ? 'arms (armour)' : 'armourer', max: null, mean: a.ours.pieces, holds: H[a.tier === 'camp' ? 'arms_armour' : 'armourer'] }));
-  leg(H.smith > 0 && H.armourer > 0 && H.arms > 0 && H.arms_armour > 0 && sizes.every(s => (s.max == null || s.max <= s.holds) && s.mean >= s.holds / 2),
+  const sum = o => Object.keys(o || {}).reduce((s, k) => s + (o[k] | 0), 0);
+  AR.forEach(a => sizes.push({ tier: a.tier, k: a.tier === 'camp' ? 'arms (armour)' : 'armourer', max: null, mean: a.ours.pieces, holds: sum(H[a.tier === 'camp' ? 'arms_armour' : 'armourer']) }));
+  leg(H.smith > 0 && sum(H.armourer) > 0 && H.arms > 0 && sum(H.arms_armour) > 0 && sizes.every(s => (s.max == null || s.max <= s.holds) && s.mean >= s.holds / 2),
     'G5 THE SHELF FITS: ' + sizes.map(s => s.tier + ' ' + s.k + ' ' + s.mean.toFixed(1) + ' of ' + s.holds).join(', '));
 
   /* G6 */
@@ -78,7 +79,8 @@ const pc = x => (100 * x).toFixed(0);
 
   /* G7 */
   const HT = require(path.join(ROOT, 'tools/bohemia_hits_to_kill.js'));
-  const tab = (await HT.table()).filter(r => r.gear);
+  let tab = [], boot = null; try { tab = (await HT.table()).filter(r => r.gear); } catch (e) { boot = String(e && e.message || e).slice(0, 160); }
+  if (boot) console.log('    (the live fight engine would not boot for the table: ' + boot + ')');
   leg(tab.length === 3 && tab.every(r => r.ours <= G.HIS_LINE && Math.abs(r.ours - r.bb) <= 0.05),
     '*** G7 THE TABLE HAS THE GEAR *** (517(d)): ' + tab.map(r => r.stage + ' ' + r.weapon + ' on ' + r.enemy + ' ' + r.ours.toFixed(2)).join(', '));
 

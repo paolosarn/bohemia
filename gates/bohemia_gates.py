@@ -10451,6 +10451,12 @@ GATES = [
      "(Battle Brothers' delivery size); G6 the town screen deals every shelf by its list; G7 COMBAT ELEVEN's hits-to-kill table "
      "carries the gear we hand out, each in his line; G8 no gun promises a free load (rule 521). Planted (--plant, the old value "
      "band): G2 G3 G4 red. About 1 min", False),
+    ('A SPARE IN HIS BAG', ['node', 'gates/a_spare_in_his_bag_gate.js'],
+     "ARMORY 7 gate, 12/6, VAMILY rule 520(a) (Paolo 12/6: 'Is it easy to switch weapons mid combat or is it painful or is it some tiny "
+     "ass button?'; the shops' half: a spare weapon is easy to pack into a man's bag and the shop says so). The demo on his phone, a town's "
+     "gun shop: a weapon shown on a man who holds one has BUY IT AS A SPARE saying his bag, SWAP and its AP (B1); a press pays and packs it "
+     "into his bag1, his hands as they were, the keeper says SWAP (B2); nothing threw (B3). Planted (--plant, the button off): B1 B2 red. "
+     "About 1 min", False),
     ('THE SHOP BY SIZE', ['node', 'gates/the_shop_by_size_gate.js'],
      "ECONOMY SIX gate, 12/1, rules 503(d) (each town's mix priced the Battle Brothers way) and 504(a) (the shops restock on a clock and say "
      "it). D1 the file (size 0.95 / 1.02 / 1.10, 0.03 an attached place, the gun and armour shops 1.25 over the market, a delivery every 3 "

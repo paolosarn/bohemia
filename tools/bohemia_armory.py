@@ -429,8 +429,8 @@ def main(mode, part=None):
     # one row of the weaponsmith's list) and the shelf's old value band by the town's size.
     shop_rows = shop_rolls(spec, W['rows'] + out_w, {k: A[k] + (out_a.get(k) or []) for k in ('body', 'head')} | {'shields': A['shields'] + out_s})
     if isinstance(shop_rows, str): print('ARMORY: REFUSED\n  ' + shop_rows); return 1
-    holds = dict((k, v) for k, v in spec['shop_odds']['value']['holds'].items() if k != 'why')
-    W['_shop'] = {'holds': holds, 'by': 'tools/bohemia_armory.py from armory.json shop_odds.value.holds (ARMORY 7)', 'why': spec['shop_odds']['value']['holds']['why']}
+    holds = dict((k, v) for k, v in spec['shop_odds']['value']['holds'].items() if k not in ('why', 'share', 'tuned'))
+    W['_shop'] = {'holds': holds, 'share': list(spec['shop_odds']['value']['holds']['share']), 'by': 'tools/bohemia_armory.py from armory.json shop_odds.value.holds (ARMORY 7)', 'why': spec['shop_odds']['value']['holds']['why']}
     # ARMORY 6 (12/5, rule 515(a)): every weapon row, Battle Brothers' and ours, says which of six kinds struck (SOUNDS' swing, hit and
     # miss; FIGHT SCREEN's shake). A row with no kind, or a kind not of the six, is refused by name; check reads the rows on disk too
     H = spec['hits_as']; pistols = load(os.path.join(BB, 'ours.json'))['pistol_shot']['value']

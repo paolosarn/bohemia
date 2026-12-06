@@ -53,7 +53,7 @@ every one. 'The enemies wear mid armour while we sit at the knife-and-club end' 
    zip gun, the AR, the belt-fed...) are as rare as the two Battle Brothers rows nearest their worth on that shop's lists (its lists run
    rarer the dearer: the knife 10, the arming sword 50, the greataxe 60, the noble sword 65), a fort's piece on a fort's shelf only; the
    two starters R 0 at a camp's stall (always there). ARMORY 4's one-row block (the greatsword's R 60) is now one row of the list.
-2. THE SHELF HOLDS BATTLE BROTHERS' DELIVERY SIZE (weapons.json '_shop' holds): the gun shop 26, the armour shop 22, a camp's stall 7
+2. THE SHELF HOLDS BATTLE BROTHERS' DELIVERY SIZE (weapons.json '_shop' holds; 12/6zn: 12 a shop, PART FIVE): the gun shop 26, the armour shop 22, a camp's stall 7
    weapons and 6 armour (the marketplace's 7.1 and 5.9). Our gun shop keeps two Battle Brothers lists and the valley's pieces, so more can
    come than fit; then the ones that stay are drawn evenly from what came (engine/bohemia_shelf_odds.js shelf), so every piece keeps its
    odds against every other. A shelf scrolls; it was 7 and 8 pieces.
@@ -85,6 +85,33 @@ every one. 'The enemies wear mid armour while we sit at the knife-and-club end' 
 
 Still not Battle Brothers': the best on our shelf is a third of a hit worse, because the valley's own pieces share the 26 places. The Orc
 Warrior (200 health, 340 armour) is 5.7 hits even for Battle Brothers' best shelf weapon: his line is for men, not orcs.
+
+
+## PART FIVE: 520(a), THE SHOP'S HALF (BUILD 12/6zn - A SPARE IN HIS BAG, THE SHELF FITS HIS PHONE)
+
+His words (rule 520(a), 12/6): 'Is it easy to switch weapons mid combat or is it painful or is it some tiny ass button?' FIGHT SCREEN 8
+(BUILD 12/6g) made the fight's square say SWAP and its weapon, and the crew screen's empty bag slot say + SPARE. MEASURED, the shop's
+half: a gun shop's strip had two buttons (buy it and wear it, or to the stash); a spare had to go to the stash and be carried to his bag
+on another screen, and nothing in the shop said a bag existed.
+BUILT (slices/BOHEMIA_SETTLEMENT_SCREEN.html, __A_SPARE_IN_HIS_BAG__): a weapon on the shelf shown on a man who already holds one has a
+third button, BUY IT AS A SPARE, its line 'in his bag: SWAP, 4 AP' (rules.json ap.swap_item, read off the loaded rules); one tap pays and
+packs it into his first empty bag slot (engine/bohemia_roster.js bagKeys: two, four with Bags and Belts), written the shop wear lines'
+own way (engine/bohemia_shop_wear.js, slot 'bag1'), so the crew screen and the fight's door read it (company() hands gear.bag to the
+fight); his hands stay as they were; the keeper says 'Raul packs the boar spear in his bag. In a fight, SWAP takes it in hand for 4 AP.'
+His bags full, the button says so. Gate A SPARE IN HIS BAG (new; --plant, the button off: B1 B2 red).
+
+THE SHELF FITS HIS PHONE (the same build; found by SCROLLING IS ILLEGAL N9 on 12/6u): Battle Brothers' delivery size (26 at the gun shop)
+does not fit a phone on its side beside his 36-slot bag (48 tiles on the glass): the shop was 48 of 59. NOW a shop holds 12 (the armour
+shop 5 coats, 5 helmets, 2 shields, each kind its own room so a shield is always there; a camp's stall 6 of each half), and when more
+come the room is shared by worth: two of the cheap third, three of the middle, seven of the dear (armory.json holds.share, TUNING's to
+tune). MEASURED, the same 300 deliveries: thirds evenly 90 in 100 at his line on a Leader; a quarter, a quarter, a half 97; a sixth, a
+quarter, the rest 98 (the default). A town's gun shop: 98 in 100, best 3.32 hits (was 83, 4.17; Battle Brothers 100, 2.77); a fort's:
+the Leader 99 (was 96), the Marauder 87 (was 88: the one line no better, 3.81 hits against 3.87); a town's armour shop: a mail coat and a
+helmet 100 (was 37 and 44), the best body 248. SCROLLING IS ILLEGAL back to main's 35/2 (smith 48/48). The table's gear rows follow:
+the door's pistol 2.93, a town's most stocked weapon at his line the Pike, a fort's the Heavy Crossbow.
+THE SHOP SAYS WHAT IT DOES C2 re-aimed to its own rule 251(a): a stat the shield leaves where it was has no line, and that is right.
+FOUND, NOT MINE (UI): on the demo at 390 x 844 the shop strip's buy row stands at 776 to 820 in a 781-tall town frame, main the same: a
+finger reaches it only with the sheet scrolled (the gates press it after scrollIntoView). A SPARE IN HIS BAG presses its button's own click.
 
 ## GATES
 THE GEAR WE HAND OUT 8/0 (new, in the suite; G1 the lists, G2 the tenth hour, G3 the late game, G4 good armour, G5 the shelf fits, G6 the

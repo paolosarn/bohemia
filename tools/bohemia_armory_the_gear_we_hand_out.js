@@ -23,7 +23,7 @@ const ROOT = path.resolve(__dirname, '..');
 const J = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const SO = require(path.join(ROOT, 'engine/bohemia_shelf_odds.js'));
 
-const WJ = J('records/target/bb/weapons.json'), WEAPONS = WJ.rows, HOLDS = (WJ._shop && WJ._shop.holds) || {}, OURS = J('records/target/bb/ours.json'), RULES = J('records/target/bb/rules.json');
+const WJ = J('records/target/bb/weapons.json'), WEAPONS = WJ.rows, HOLDS = (WJ._shop && WJ._shop.holds) || {}, SHARE = (WJ._shop && WJ._shop.share) || null, OURS = J('records/target/bb/ours.json'), RULES = J('records/target/bb/rules.json');
 const ORIGINS = J('records/target/bb/origins.json').origins, ENEMIES = J('records/target/bb/enemies.json').rows;
 const BE = J('records/target/bb/bohemia_enemies.json'), ARMORY = J('records/target/bb/armory.json');
 const W = {}; WEAPONS.forEach(r => { W[r.id] = r; });
@@ -97,7 +97,7 @@ function shelfDeliveries(tier, at, n, before) {
   const out = [];
   for (let s = 0; s < n; s++) {
     const rnd = rng(31000 + s * 7 + (tier === 'camp' ? 1 : tier === 'town' ? 2 : 3));
-    out.push((before ? bandBefore(tier, rnd, at === "arms" ? 4 : 7) : SO.shelf(WEAPONS.filter(r => SHELVED[r["class"]]), { tier: tier, at: at === "arms" ? ["arms", "smith"] : at, rnd: rnd, holds: HOLDS[at] })).map(r => r.id));
+    out.push((before ? bandBefore(tier, rnd, at === "arms" ? 4 : 7) : SO.shelf(WEAPONS.filter(r => SHELVED[r["class"]]), { tier: tier, at: at === "arms" ? ["arms", "smith"] : at, rnd: rnd, holds: HOLDS[at], share: SHARE })).map(r => r.id));
   }
   return out;
 }
@@ -195,7 +195,8 @@ function armourDeliveries(tier, n, before) {
       const pick = (list, m) => { const so = list.filter(r => r.value != null && !(r.armory && r.armory.named)).sort((a, c) => a.value - c.value), lo = Math.floor(so.length * b[0]), hi = Math.max(lo + 1, Math.floor(so.length * b[1])), o = [], seen = {};
         for (let t = 0; t < 60 && o.length < m * 3; t++) { const r = so[lo + Math.floor(rnd() * (hi - lo))]; if (r && !seen[r.id]) { seen[r.id] = 1; o.push(r); } } return o.slice(0, m); };
       got = pick(AJ.body, 3).concat(pick(AJ.head, 3));
-    } else got = SO.shelf(rows.map(x => x.r), { tier: tier, at: tier === 'camp' ? ['arms', 'armourer'] : 'armourer', rnd: rnd, holds: HOLDS[tier === 'camp' ? 'arms_armour' : 'armourer'] });
+    } else { const H = HOLDS[tier === 'camp' ? 'arms_armour' : 'armourer'] || {}; got = [];   /* each kind its own room, as the town screen deals it */
+      ['body', 'head', 'shields'].forEach(k => { got = got.concat(SO.shelf(AJ[k], { tier: tier, at: tier === 'camp' ? ['arms', 'armourer'] : 'armourer', rnd: rnd, holds: H[k] || 0, share: SHARE })); }); }
     out.push(got.map(r => ({ id: r.id, k: kind[r.id], d: r.durability })));
   }
   return out;

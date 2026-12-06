@@ -91,10 +91,20 @@
     var ats = Array.isArray(opts.at) ? opts.at : [opts.at || 'smith'], seen = {}, got = [];
     var sold = (rows || []).filter(function (r) { return r && r.value != null && !(r.armory && r.armory.named); });
     ats.forEach(function (at) { deal(sold, at, opts.rnd, opts.place || null, { tier: opts.tier, mult: opts.mult }).forEach(function (r) { if (!seen[r.id]) { seen[r.id] = 1; got.push(r); } }); });
-    /* the shelf holds opts.holds at most (weapons.json '_shop' holds: Battle Brothers' own delivery size); when more came, the ones that
-       stay are drawn evenly from what came (a seeded partial shuffle), so every piece keeps its odds against every other */
+    /* the shelf holds opts.holds at most (weapons.json '_shop' holds: what a phone on its side shows at once beside his 36-slot bag,
+       SCROLLING IS ILLEGAL). When more came, the room is shared by the cheap, the middle and the dear third of what came (by worth),
+       opts.share of it to the first two (weapons.json '_shop' share), each third's pieces drawn evenly (a seeded partial shuffle): a
+       poor crew always finds something it can pay for, and the dear third, where the weapons that drop a Leader in 4 to 5 live, has
+       the most of the room (rule 517) */
     var H = opts.holds | 0;
-    if (H > 0 && got.length > H) { for (var i = 0; i < H; i++) { var j = i + Math.floor(opts.rnd() * (got.length - i)), x = got[i]; got[i] = got[j]; got[j] = x; } got = got.slice(0, H); }
+    if (H > 0 && got.length > H) {
+      got.sort(function (a, c) { return (a.value || 0) - (c.value || 0); });
+      var n = got.length, cut = [0, Math.round(n / 3), Math.round(2 * n / 3), n], sh = opts.share || [1 / 3, 1 / 3], r0 = Math.floor(H * sh[0]), r1 = Math.floor(H * sh[1]), room = [r0, r1, H - r0 - r1], kept = [];
+      for (var g = 0; g < 3; g++) { var part = got.slice(cut[g], cut[g + 1]), m = Math.min(room[g], part.length);
+        for (var i = 0; i < m; i++) { var j = i + Math.floor(opts.rnd() * (part.length - i)), x = part[i]; part[i] = part[j]; part[j] = x; }
+        kept = kept.concat(part.slice(0, m)); }
+      got = kept;
+    }
     return got.sort(function (a, c) { return (c.value || 0) - (a.value || 0); });
   }
 
