@@ -101,6 +101,7 @@ button{font:inherit;color:inherit}
 .gslot img.pk{height:22px;width:auto;max-width:90%;object-fit:contain;image-rendering:pixelated;margin-top:6px}
 .gslot canvas,.gslot .bm-icon{width:26px;height:26px;image-rendering:pixelated;margin-top:6px}
 .gslot b.v{font-size:9px;font-weight:700;color:var(--ink);letter-spacing:.2px;line-height:1}
+.gslot b.v.spare{color:var(--gold);opacity:.8}   /* FIGHT SCREEN 8 (rule 520(a)): an empty bag says what it is for */
 .gslot b.arm{font-size:9px;font-weight:700;color:var(--gold);letter-spacing:.2px;line-height:1}
 .gslot b.arm.rd{color:var(--ink)}
 .gslot.pick,.gslot.cmp{outline:2px solid var(--gold);outline-offset:-1px}
@@ -800,6 +801,11 @@ var SLOT_NAME = {main:'MAIN HAND', off:'OFF HAND', body:'BODY', head:'HEAD', bel
    perk adds two more), each holding a weapon or a shield he carries into the fight; COMBAT's fight switches them (its cost is
    COMBAT's). The fight is handed them as gear.bag = [id, id] (engine/bohemia_roster.js company()). */
 var BAG_GEAR = ['bag1', 'bag2'];
+/* FIGHT SCREEN 8 (rule 520(a), Paolo 12/6: 'Is it easy to switch weapons mid combat or is it painful or is it some tiny ass button?'):
+   a man with nothing in his bags has no SWAP in the fight, so the crew screen says how to pack one: the empty slot says SPARE, and a
+   tap on it says what a spare does in the fight and what it costs (rules.json ap.swap_item, Battle Brothers' 4; Quick Hands' free one) */
+var BAG_SAYS = { empty: '+ SPARE', how: 'Pack a spare weapon or a car door here. In a fight, one tap on SWAP takes it in hand for {ap} AP (Quick Hands: the first swap a turn is free).' };   /* draft:true */
+function bagHow(){ var a = S.rules && S.rules.ap && S.rules.ap.swap_item; return a && a.value != null ? BAG_SAYS.how.replace('{ap}', a.value) : ''; }
 /* ACCESSORY and AMMO keep Battle Brothers' shape around him. MEASURED 10/25: no item of either kind existed in the valley, so the
    accessory slot took nothing. CAMP FIVE 12/4 (rule 499(f)): the ACCESSORY is his BELT (gear.belt, the key the fight's Unleash and the
    camp's dog by the fire read): the Guard Dog a market under a watch sells goes on it and comes off it like any piece. AMMO shows what
@@ -879,6 +885,8 @@ function slotEl(m, sl){
   else if(sl === 'off' && both){ var gp = itemPic(m.gear.main, 26); gp.classList.remove('bm-icon'); gp.classList.add('ghost'); d.appendChild(gp);
     var bh = document.createElement('b'); bh.className = 'v'; bh.textContent = 'BOTH HANDS'; d.appendChild(bh);
     d.setAttribute('aria-label', m.name + ' ' + SLOT_NAME[sl] + ': both hands on the ' + shortName(m.gear.main)); }
+  else if(BAG_GEAR.indexOf(sl) >= 0){ var sp = document.createElement('b'); sp.className = 'v spare'; sp.textContent = BAG_SAYS.empty; d.appendChild(sp);   /* FIGHT SCREEN 8 (rule 520(a)): an empty bag slot says what it is for */
+    d.setAttribute('aria-label', m.name + ' ' + SLOT_NAME[sl] + ': empty, tap to pack a spare'); }
   else { var e = document.createElement('b'); e.className = 'v'; e.textContent = '—'; d.appendChild(e); }
   /* the comparison lands on the slot it would go in, before the second tap */
   var c = S.cmp != null ? S.bag[S.cmp] : (S.hover != null ? S.bag[S.hover] : null);
@@ -896,7 +904,7 @@ function tapSlot(sl){
   S.pick = {man:S.sel, slot:sl}; S.tab = 'all';
   var n = S.bag.filter(function(it){ return fits(it, sl); }).length, it = m.gear[sl];
   var tw = sl === 'off' && m.gear.main && C.twoHanded(m.gear.main) ? ' The ' + shortName(m.gear.main) + ' takes both hands. Give him a one-hand weapon to carry a shield.' : '';   /* __TWO_HANDS__; RUN TWO rule 194(c): the words blame the weapon, never the shield */
-  say((it ? '<b>' + esc(shortName(it).toUpperCase()) + '</b> ' + esc(numsText(it)) + '. ' : esc(m.name + "'s " + SLOT_NAME[sl].toLowerCase() + ' is empty. ')) +
+  say((it ? '<b>' + esc(shortName(it).toUpperCase()) + '</b> ' + esc(numsText(it)) + '. ' : esc(m.name + "'s " + SLOT_NAME[sl].toLowerCase() + ' is empty. ') + (BAG_GEAR.indexOf(sl) >= 0 && bagHow() ? esc(bagHow()) + ' ' : '')) +
       esc(n ? n + ' in the stash ' + (n === 1 ? 'fits' : 'fit') + '.' : 'Nothing in the stash fits.') + (it ? ' Tap the slot again to take it off.' : '') + esc(tw), true);
   draw();
 }
@@ -1881,7 +1889,7 @@ window.addEventListener('resize', function(){ try{ if(CAMPBG.c && CAMPBG.fight) 
 window.BohemiaRosterScreen = {open:open, state:S, held:HELD, camp:CAMPBG, cam:CAM, campMenOnGlass:campMenOnGlass, campManAtPoint:campManAtPoint, campTapOpen:function(x, y){ return campTapOpen(document.elementFromPoint(x, y)); }, campTarget:campTarget, campSpot:campSpot, campLampAt:campLampAt, campWords:campWords, campPick:campPick, formation:formation, afterFight:afterFight, company:company, dayPassed:dayPassed, dismiss:dismiss, choose:choose, step:step, cancel:cancel, order:order};
 window.addEventListener('message', function(e){ var d = e.data||{}; if(d.type === 'BOHEMIA_ROSTER_OPEN'){ S.doorSpoke = true; open(d); } if(d.type === 'BOHEMIA_FIGHT_OVER' && Array.isArray(d.crew)){ afterFight(d.crew); if(dogsFell(d.dogs)){ saveClimb(); draw(); } } if(d.type === 'BOHEMIA_DAY') dayPassed(d.days || 1); });
 document.getElementById('done').addEventListener('click', function(){ post('done', {formation:formation(), company:company()}); say('Back to it.'); });
-Promise.all([C.load(), window.BohemiaStats ? BohemiaStats.load() : null]).then(function(){ LOADED = true; open(S.pending || {}); }).catch(function(err){ say('The company did not load.'); });
+Promise.all([C.load(), window.BohemiaStats ? BohemiaStats.load() : null]).then(function(a){ S.rules = a && a[0] && a[0].rules; LOADED = true; open(S.pending || {}); }).catch(function(err){ say('The company did not load.'); });
 })();
 </script>
 </body>

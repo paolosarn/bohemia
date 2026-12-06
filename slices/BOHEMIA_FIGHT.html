@@ -13937,6 +13937,7 @@ function hud() {
       b.className = 'sq bag'; b.appendChild(bagIcon(FIGHT.isShield(w) ? 'shield' : FIGHT.jobOfWeapon(w), 30));
       const t = document.createElement('b'); t.textContent = c ? c + ' AP' : 'FREE'; b.appendChild(t);
       b.dataset.bag = i; b.title = 'SWAP: ' + bagName(u, w).toUpperCase(); b.disabled = !FIGHT.canSwap(u, i);
+      b.dataset.word = 'SWAP'; b.dataset.what = bagName(u, w).toUpperCase();   /* FIGHT SCREEN 8 (rule 520(a)): the word and the weapon on the square itself, never only a hover title a phone never shows; the phone draws both */
       b.onclick = function () { audio(); if (UI.heldCard) { UI.heldCard = false; return; } bagTap(i); };
       sk.appendChild(b);
     });

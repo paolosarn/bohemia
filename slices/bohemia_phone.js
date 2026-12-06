@@ -400,6 +400,7 @@
       return { i: i, title: b.title || '', ap: lab ? String(lab.textContent || '') : '', on: b.classList.contains('on'), off: !!b.disabled,
         cv: b.querySelector('canvas'), kind: b.id === 'bstrike' ? 'strike' : b.id === 'breload' ? 'reload' : b.id === 'bback' ? 'back' : b.classList.contains('bag') ? 'bag' : b.dataset.sweep ? 'sweep' : b.dataset.skill === 'shoot_drone' ? 'drone' : b.dataset.skill === 'unleash' ? 'dog' : b.dataset.word ? 'gear' : 'skill',   /* gear: a square his kit gives (the car door's wall), row 875 */
         word: b.dataset.sweep ? String(b.dataset.sweep).toUpperCase() : b.dataset.word && !b.dataset.why ? String(b.dataset.word).toUpperCase() : '',   /* FIGHT SCREEN 5 12/1: a weapon's swing and the dog said on the big row by their own word (the fight's: the sweep's name, the dog's button); COMBAT ELEVEN 12/6 (row 875): every square his kit gives says its word, read off the fight's own mark (data-word), the car door's SHIELD WALL with the dog's LET GO */
+        what: b.classList.contains('bag') ? String(b.dataset.what || '') : '',   /* FIGHT SCREEN 8 (rule 520(a)): what the swap puts in his hands, said under SWAP */
         cross: b.classList.contains('cross') };   /* drone, cross: __THE_DRONE_ON_THE_BIG_ROW__ (FIGHT SCREEN THREE 11/27) */
     });
     var who = document.getElementById('cnm');
@@ -946,6 +947,13 @@
       + '#bohphone .abig .bg:active{transform:translateY(1px)}'
       + '#bohphone .abig .bg[disabled]{opacity:.45;cursor:default}'
       + '#bohphone .abig.three .bg b{letter-spacing:.2px;font-size:7px}#bohphone .abig.three .bg canvas{width:22px;height:22px}'   /* FIGHT SCREEN 5 12/1: three wells (STRIKE, SWING, SPLIT) */
+      /* FIGHT SCREEN 8 (rule 520(a), Paolo 12/6: 'is it some tiny ass button?'): SWAP says what it puts in his hands, a line under the word;
+         a swap with no room in the big row is two wells wide in the skills, its picture, SWAP and the weapon beside it */
+      + '#bohphone .abig .bg .nm{font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:6px;line-height:7px;letter-spacing:.3px;color:#3a2a18;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:clip;pointer-events:none}'
+      + '#bohphone .ab .sk.wide{grid-column:span 2;width:auto;text-align:left}'
+      + '#bohphone .ab .sk.wide b,#bohphone .ab .sk.wide .nm{position:absolute;left:24px;right:2px;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-weight:400;font-size:6px;line-height:7px;letter-spacing:.3px;white-space:nowrap;overflow:hidden;pointer-events:none}'
+      + '#bohphone .ab .sk.wide b{top:4px;color:#f6cf74}#bohphone .ab .sk.wide .nm{top:12px;color:#e8dcc0}'
+      + '#bohphone .ab .sk.wide i{right:auto;left:1px}'
       + '#bohphone .ab{flex:1;display:grid;grid-template-columns:repeat(4,24px);grid-auto-rows:25px;gap:2px;justify-content:center;align-content:start;padding:2px 0;overflow:hidden}'
       + '#bohphone .ab .sk{position:relative;width:24px;height:25px;padding:0;margin:0;border:0;cursor:pointer;color:inherit;font:inherit;' + kit('well', 0.5) + '}'
       + '#bohphone .ab .sk canvas{position:absolute;left:2px;top:2px;width:20px;height:20px;pointer-events:none}'
@@ -981,6 +989,7 @@
       + '#bohphone.reach .fight .ab .none ~ .sk[aria-label=empty]{display:none}'
       + '#bohphone.reach .fight .ab .sk::after{left:-1px;right:-1px;top:-.5px;bottom:-.5px}'
       + '#bohphone.reach .fight .ab .sk:nth-of-type(4n+1)::after{left:-3px}#bohphone.reach .fight .ab .sk:nth-of-type(4n)::after{right:-3px}'
+      + '#bohphone.reach .fight .ab .sk.wide::after{left:-1px;right:-1px}'   /* FIGHT SCREEN 8: a wide SWAP counts two columns, so the column rule above never reaches past it */
       /* CREW and SETTINGS: each its half of the row (the icon where space-around drew it, its centre), and the row's foot */
       + '#bohphone.reach .fight .frow{justify-content:stretch;align-items:stretch}'
       + '#bohphone.reach .fight .frow .app.sm{flex:1 1 0;width:auto;height:28px}'
@@ -1930,12 +1939,14 @@
        times their size). Battle Brothers lays a weapon's own skills first in the bar, beside its plain attack: after the drone, the reload and
        STRIKE come the weapon's sweeps and the dog on his belt, each a well with its word, three wells at the most; the rest stay squares */
     var mains = theirs ? [] : A.list.filter(function (a) { return a.kind === 'drone'; }).slice(0, 1).concat(A.list.filter(function (a) { return a.kind === 'reload'; }), A.list.filter(function (a) { return a.kind === 'strike'; }),
-      A.list.filter(function (a) { return (a.kind === 'sweep' || a.kind === 'dog' || a.kind === 'gear') && a.word; })).slice(0, 3);   /* row 875: the car door's SHIELD WALL a well with its word, as the dog's */
+      A.list.filter(function (a) { return (a.kind === 'sweep' || a.kind === 'dog' || a.kind === 'gear') && a.word; }),
+      A.list.filter(function (a) { return a.kind === 'bag' && a.word; })).slice(0, 3);   /* row 875: the car door's SHIELD WALL a well with its word, as the dog's; FIGHT SCREEN 8 (rule 520(a)): the SWAP after the weapon's own (Battle Brothers lays the weapon's skills first), a well with its word and what it puts in his hands */
     mains.forEach(function (a) {
-      var b = el('button', 'bg ' + a.kind + (a.on ? ' on' : '') + (a.cross ? ' cross' : '')); b.type = 'button'; b.disabled = a.off; b.title = a.title; b.setAttribute('aria-label', a.kind);
+      var b = el('button', 'bg ' + a.kind + (a.on ? ' on' : '') + (a.cross ? ' cross' : '')); b.type = 'button'; b.disabled = a.off; b.title = a.title; b.setAttribute('aria-label', a.kind === 'bag' ? a.title.toLowerCase() : a.kind);
       var c = document.createElement('canvas'); c.width = 52; c.height = 52;
       try { if (a.cv && a.cv.width) c.getContext('2d').drawImage(a.cv, 0, 0, 52, 52); } catch (e) {}
       b.appendChild(c); var w = el('b'); w.textContent = a.kind === 'reload' ? 'RELOAD' : a.kind === 'drone' ? 'DRONE' : a.word || 'STRIKE'; b.appendChild(w);   /* draft:true */
+      if (a.what) { var nm = el('span', 'nm'); nm.textContent = a.what; b.appendChild(nm); }   /* FIGHT SCREEN 8: SWAP says to what */
       if (a.ap) { var t = el('i'); t.textContent = a.ap; b.appendChild(t); }
       b.addEventListener('click', fightPressFor(a.i));   /* PLUMBER 15: the press carries his button's number, never the fight's objects */
       big.appendChild(b);
@@ -1946,12 +1957,15 @@
     big.classList.toggle('none', !mains.length && !theirs); big.classList.toggle('three', mains.length >= 3);   /* three wells: the words and pictures a size down */
     window.__PHONE_BIG = mains.map(function (a) { return a.kind; }).join(',');
     A.list.forEach(function (a, i) { a.i = i; });
-    (theirs ? [] : A.list).filter(function (a) { return mains.indexOf(a) < 0; }).slice(0, 12).forEach(function (a) {
+    var rest0 = (theirs ? [] : A.list).filter(function (a) { return mains.indexOf(a) < 0; });
+    rest0.filter(function (a) { return !(a.kind === 'bag' && a.word); }).concat(rest0.filter(function (a) { return a.kind === 'bag' && a.word; })).slice(0, 12).forEach(function (a) {   /* the wide SWAP wells last, so every square before them sits in its own column (the reach's edges count columns) */
       var i = a.i;
-      var b = el('button', 'sk' + (a.on ? ' on' : '')); b.type = 'button'; b.disabled = a.off; b.title = a.title; b.setAttribute('aria-label', a.title.toLowerCase());
+      var wide = a.kind === 'bag' && a.word;   /* FIGHT SCREEN 8 (rule 520(a)): a swap the big row had no room for is two wells wide, SWAP and the weapon beside its picture */
+      var b = el('button', 'sk' + (wide ? ' wide' : '') + (a.on ? ' on' : '')); b.type = 'button'; b.disabled = a.off; b.title = a.title; b.setAttribute('aria-label', a.title.toLowerCase());
       var c = document.createElement('canvas'); c.width = 52; c.height = 52;
       try { if (a.cv && a.cv.width) { var g = c.getContext('2d'); g.drawImage(a.cv, 0, 0, 52, 52); } } catch (e) {}
       b.appendChild(c); if (a.ap) { var t = el('i'); t.textContent = a.ap; b.appendChild(t); }
+      if (wide) { var sw = el('b'); sw.textContent = a.word; b.appendChild(sw); var sn = el('span', 'nm'); sn.textContent = a.what; b.appendChild(sn); }
       b.addEventListener('click', fightPressFor(i));   /* PLUMBER 15: see fightPressFor */
       ab.appendChild(b);
     });

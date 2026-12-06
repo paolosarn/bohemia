@@ -10684,6 +10684,13 @@ GATES = [
      "R asks once, R again ends the round (K4); Enter ends the turn (K5). On a phone upright: END TURN, WAIT and END ROUND on the phone, "
      "each on top where drawn (P1); a finger on END ROUND asks once, again ends the round (P2); WAIT (P3) and END TURN (P4) by a finger. "
      "Planted: Tab unbound, the round never asked, the phone without END ROUND: K2, K4, P1, P2 red. About 5 min", True),
+    ('THE SWAP SAYS SWAP', ['node', 'gates/the_swap_says_swap_gate.js'],
+     "FIGHT SCREEN 8 gate, 12/6, VAMILY rule 520(a) (Paolo 12/6: 'Is it easy to switch weapons mid combat or is it painful or is it some "
+     "tiny ass button?'). The demo, a road fight, his turn, upright and on its side: the start crew's empty bags show no swap (W1); a weapon "
+     "in his bag stands in the phone's big row as a well as big as STRIKE, SWAP, the weapon's name and its AP (W2); a second swap with the "
+     "big row full is a wide well in the skills, SWAP and its name (W3); a finger on SWAP swaps, his AP down by rules.json ap.swap_item (W4); "
+     "the crew screen's empty bag slot says SPARE and a tap says how SWAP works (C1). Planted: the name, the wide well and SPARE taken off, "
+     "W2 W3 C1 red. About 3 min", True),
     ('THE CAMERA ON THE MAIN FIGHT', ['node', 'gates/the_camera_on_the_fight_gate.js'],
      "FIGHT SCREEN 7 gate, 12/5, VAMILY rule 515(e) (Paolo 12/5, NOTE 14: 'I don't care about the camera being on the backline people... "
      "you don't give a lot of back room to behind the enemy's lines to the right side'). The fight page, six of his and three of his camp "
