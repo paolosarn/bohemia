@@ -21,8 +21,8 @@
      T5 (rule 543) THE TREE on screen one: all 51 perks on the glass at once, seven rows by tier, no perk box bigger than the set icon
         size (30 points; a stat row's icon is 24); taken lit, takeable bright, closed rows dim; one tap says it in one line, a second
         takes it (where a point waits)
-     T6 (rule 541(c)) a level waiting: beside each of the eight rolls its stars and its range in plain words ('MELEE +3 · 3 STARS:
-        3 TO 4'), and the range is the star table's (records/target/bb/rules.json experience.stat_gains_by_stars)
+     T6 (rule 569, AMENDS 541(c); Paolo 12/6: 'wym no stars 2-4 are u fucking insane') a level waiting: each of the eight rolls shows
+        its green amount and NOTHING the player does not need: no star range, no 'NO STARS', no 'TO', no 'ALWAYS' beside it
      T7 nothing threw
    SEEDED, said, through the game's own keys: after the kennel every man one fight short of a level (the fight then gives it), the
    stash filled to its cap from the roster's own rows; before the CREW door a second level waiting on the first man.
@@ -55,7 +55,7 @@ const READ = (ph) => {
   const perks = all('[data-perk], #phad .pk1, #card .perks .pk1, #card .perks .pki');
   const tree = all('#ptree .pk'), treeRows = all('#ptree .prow');
   /* what he needs: every press, every number, every choice, his name; none under the phone, none off the glass */
-  const NEED = '#card button, #card [role=button], #levelup [data-raise], #raise, .gslot, #bag .slot, [data-stat], [data-perk], #ptree .pk, .nm, #views button, #viewflip, #tabs button, .rng, .who .behind';
+  const NEED = '#card button, #card [role=button], #levelup [data-raise], #raise, .gslot, #bag .slot, [data-stat], [data-perk], #ptree .pk, .nm, #views button, #viewflip, #tabs button, .who .behind';
   const need = all(NEED);
   const under = ph ? need.filter(e => ov(R(e), ph)).map(e => (e.id ? '#' + e.id : e.className ? '.' + String(e.className).split(' ')[0] : e.tagName) + ':' + (e.textContent || '').trim().slice(0, 18)) : [];
   const off = need.filter(e => { const r = R(e); return r[0] < -1 || r[1] < -1 || r[2] > W + 1 || r[3] > H + 1; }).map(e => (e.id || e.className || e.tagName) + ':' + (e.textContent || '').trim().slice(0, 14));
@@ -128,14 +128,11 @@ async function door(k, rf, tag, door, want) {
   return { a, b, man, inv };
 }
 
-/* T6: a level waiting, the eight rolls each with its stars and its range, the range the star table's */
-const KEY = { hp: 'HP', fatigue: 'Fatigue', resolve: 'Resolve', initiative: 'Initiative', melee_skill: 'Melee Skill', ranged_skill: 'Ranged Skill', melee_defense: 'Melee Defense', ranged_defense: 'Ranged Defense' };
+/* T6 (rule 569): a level waiting, the eight rolls each with its amount and no dev text beside it */
 function starsCheck(tag, man) {
   if (!man.rolls) return ok(tag + ' T6 no level waits on ' + man.man + ' here', true);
-  const bad = man.rng.filter(r => { const st = (man.stars || {})[r.k] | 0, col = STAR_TABLE && STAR_TABLE[KEY[r.k]]; const rg = col ? String(col[st]).split('-').map(Number) : null;
-    const want = rg ? (rg.length > 1 ? rg[0] + ' TO ' + rg[1] : 'ALWAYS ' + rg[0]) : null; const g = man.gains && man.gains[r.k];
-    return !(want && r.t.indexOf(want) >= 0 && r.t.indexOf('+' + g) >= 0 && (st ? r.t.indexOf(st + (st === 1 ? ' STAR' : ' STARS')) >= 0 : /NO STARS/.test(r.t))); });
-  return ok(tag + ' T6 the eight rolls with their stars and range (' + man.rng.slice(0, 3).map(r => r.t).join(' | ') + ' ...)', man.rng.length === 8 && bad.length === 0, bad.length ? JSON.stringify(bad.slice(0, 3)) : '');
+  const bad = man.rng.filter(r => { const g = man.gains && man.gains[r.k]; return r.t.indexOf('+' + g) < 0 || /STAR|\bTO\b|ALWAYS|ITS BEST/.test(r.t); });
+  return ok(tag + ' T6 the eight rolls show their amount and no star range (' + man.rng.slice(0, 3).map(r => r.t).join(' | ') + ' ...)', man.rng.length === 8 && bad.length === 0, bad.length ? JSON.stringify(bad.slice(0, 3)) : '');
 }
 /* T5's taps: one says it, the second takes it */
 async function treeTaps(k, rf, tag) {

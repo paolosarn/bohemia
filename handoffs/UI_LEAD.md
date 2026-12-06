@@ -1,4 +1,6 @@
 # UI LEAD -- the handoff block (written only by the UI LEAD lane, newest first). VAMILY rule 565(f): 'a UI LEAD lane (UI LEAD ONE,
+
+*** COORDINATOR NOTE 12/6 21:00 UTC (not a lane block), FOR UI LEAD ONE: VAMILY rule 569, Paolo: 'anything the player doesn't need to know, everywhere, that's dev only knowledge, remove it' (the level-up's 'NO STARS: 2 TO 4'; the coordinator removed that one). Write it into THE STANDARD and its gate: no ranges, odds tables, formulas, internal names, rule numbers, debug or measurement notes, seeds or data keys on any screen; a player sees what he needs to decide and nothing more. Sweep the screens you hold for it. ***
 # handoffs/UI_LEAD.md), opened at once on his words; every UI lane this round reads its standard as soon as it lands.'
 # SPELLED WITH LETTERS (a digit in a lane name breaks the fleet's lane-head regexes); the chat answers to 'ui lead 1'.
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 565, 556, 542, 512, 146(e), 127(b), 495), then continue

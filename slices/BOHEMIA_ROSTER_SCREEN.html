@@ -1070,7 +1070,7 @@ function drawMan(m, el){
       var on = S.raise.keys.indexOf(k) >= 0, sh = shownL(k);
       b.dataset.shown = on ? sh + rl.gains[k] : sh;
       if(window.BohemiaStats){ BohemiaStats.row(k, {into:b, icon:'span', n:on ? sh + rl.gains[k] : sh, from:on ? sh : null, delta:rl.gains[k], stars:m.stars[k] | 0, ceil:BohemiaStats.ceilingOf(m, k, sh), glass:!on, label:SAYK(k), name:true});   /* CHARACTER 6 (rule 499(j)): every pick named, so stamina, confidence and speed are found by word */
-        b.appendChild(rollWhy(k, rl, m)); }   /* UI TEN (rule 541(c)): beside its green arrow and amount (rule 223(b)), why: '+3 · 3 STARS: 3 TO 4' */
+      }   /* rule 569 (Paolo 12/6): the roll shows its green arrow and amount only; the star range beside it ('NO STARS: 2 TO 4') was dev knowledge and is gone */
       else { var n1 = document.createElement('span'); n1.setAttribute('aria-label', C.STAT_NAME[k]); b.appendChild(n1);
         var n0 = document.createElement('span'); n0.className = 'v'; n0.textContent = sh; var n2 = document.createElement('b'); n2.textContent = '+' + rl.gains[k]; n0.appendChild(n2); b.appendChild(n0); }
       b.title = SAYK(k);
@@ -1309,20 +1309,6 @@ function tapGood(i, it){
    master rig (slices/perk_icons/<id>.png, one for every id of perks.json); a perk with no picture shows its words alone */
 function perkIcon(id, px){ if(!id || !/^[a-z0-9_]+$/.test(id)) return null; var im = document.createElement('img'); im.alt = ''; im.width = px; im.height = px; im.decoding = 'async';
   im.src = 'perk_icons/' + id + '.png'; im.onerror = function(){ im.remove(); }; return im; }   /* COOK's fifty-one (rule 252(c)), one for every id of perks.json */
-/* ==== UI TEN __TWO_SCREENS_FOR_A_MAN__: A ROLL AND WHY (rule 541(c), Paolo 12/6: 'the amount of stars next to a certain skill, you get
-   more, right?'). Beside each of the eight picks its roll, its stars and its range in plain words, the range read off the one star
-   table the roll itself reads (records/target/bb/rules.json experience.stat_gains_by_stars, Battle Brothers' own: 1 star +1 to the
-   least, 2 stars +2, 3 stars +1 to the most too): '+3 · 3 STARS: 3 TO 4', '+2 · NO STARS: 1 TO 3'. A starred stat visibly rolls
-   from a higher floor, so nothing reads as random ==== */
-function rollWhy(k, rl, m){
-  var w = document.createElement('span'); w.className = 'rng'; var g = rl.gains[k], st = (m.stars || {})[k] | 0;
-  var cols = C.data && C.data.xp && C.data.xp.stat_gains_by_stars && C.data.xp.stat_gains_by_stars.value, col = cols && cols[C.STAT_KEY[k]];
-  var rg = col ? String(col[rl.perk ? 0 : st]).split('-').map(Number) : null;
-  var rng = !rg ? '' : rl.perk ? 'ITS BEST' : rg.length > 1 ? rg[0] + ' TO ' + rg[1] : 'ALWAYS ' + rg[0];
-  var t = document.createElement('s');   /* the roll itself is the row's own arrow and amount just before (BohemiaStats change) */
-  t.textContent = ' · ' + (rl.perk ? String(C.perkName(rl.perk)).toUpperCase() : st ? st + (st === 1 ? ' STAR' : ' STARS') : 'NO STARS') + (rng ? ': ' + rng : ''); w.appendChild(t);   /* draft:true */
-  w.dataset.lo = rg ? rg[0] : ''; w.dataset.hi = rg ? rg[rg.length - 1] : ''; return w;
-}
 /* ==== UI TEN __TWO_SCREENS_FOR_A_MAN__: THE TREE (rule 543, Paolo 12/6: 'you have the UI of the perks way too big. They don't need
    to be that fucking big'). Battle Brothers' tree first: all 51 on one panel, seven rows by tier, ROW 1 at the top; row n opens
    after n-1 perks (engine/bohemia_roster.js perkChoices, the wiki's own rule). Every perk a square the size of a stat's icon:
