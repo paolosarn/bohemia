@@ -1027,3 +1027,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 994 | 'The drive in shows the same reel is terrible doesnt fit our world' (a song) | 570 | COORDINATOR (removed) + SOUNDS | DONE |
 | 995 | 'Hands thats still work is a terrible song too remove it' (HANDS THAT STILL BUILD, the Volunteers' song) | 570(d) | COORDINATOR (removed) + SOUNDS | DONE |
 | 996 | 'The slot machines still sing to you is a terrible song' (THE SLOT MACHINES STILL SING TO NOBODY) | 570(e) | COORDINATOR (removed) + SOUNDS | DONE |
+| 997 | 'This is ass, a whole life for 6 batteries lmao' (his screenshot, THE BROTHER OF THE POT) | 571 | ECONOMY | QUEUED (weekly limit) |
