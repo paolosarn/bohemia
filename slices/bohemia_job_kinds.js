@@ -1311,10 +1311,12 @@
       ' Pays ' + bats(job.pay) + '.';   /* draft:true */
     return true;
   }
-  function legsFx(job, fx, name) { var RE = root.BohemiaRoadEvents; if (!fx || !RE) return null; try { return RE.apply(fx, { id: job.id, name: name || job.title, why: 'contract: ' + job.title }); } catch (e) { return null; } }
+  /* JOBS 8 (rule 538): a leg's own effect (the still burnt, the water handed over) is the job, not his choice there: it moves the town's
+     bar and pays no heard followers (the job's card already says what the job pays); a choice in a leg's talk is a deed (o.opt) and pays */
+  function legsFx(job, fx, name, o) { var RE = root.BohemiaRoadEvents; if (!fx || !RE) return null; o = o || {}; try { return RE.apply(fx, { id: job.id, name: name || job.title, why: 'contract: ' + job.title, opt: o.opt != null ? o.opt : null, unheard: !!o.unheard }); } catch (e) { return null; } }
   function legsPaid(job, line) { var n = Math.round(job.pay * (job.payMult == null ? 1 : job.payMult)); paid(job, n, (line ? line + ' ' : '') + 'Paid ' + bats(n) + '.'); }   /* draft:true */
   function legDone(job, line) {
-    var L = legNow(job); if (L) { L.done = true; var r = legsFx(job, L.fx); if (r && r.got && r.got.length) line = (line ? line + ' ' : '') + '(' + r.got.join(', ') + ')';
+    var L = legNow(job); if (L) { L.done = true; var r = legsFx(job, L.fx, null, { unheard: true }); if (r && r.got && r.got.length) line = (line ? line + ' ' : '') + '(' + r.got.join(', ') + ')';
       if (L.clout) { var cg = cloutOf(L.clout); if (cg && root.BohemiaRenown) { try { if (!L.fight) BohemiaRenown.add(cg, String(L.clout), 'job:' + job.id + ':leg' + (job.li | 0), false, { row: String(L.clout), where: L.name || L.townName || null }); line = (line ? line + ' ' : '') + '(+' + (BohemiaRenown.paidOf ? BohemiaRenown.paidOf(cg) : cg) + ' ' + BohemiaRenown.WORD + ')'; } catch (e) {} } } }   /* JOBS 7 (rule 523(d)): the feed says it, as paid */   /* JOBS 11/11: a place put down, Battle Brothers' 'Destroying a Location' (renown.json gains); JOBS 4 __RENOWN_AT_BATTLE_BROTHERS_PACE__: a leg that fought for it was paid at the fight's end (fightEnd, +10 in place of +5) */
     job.li = (job.li | 0) + 1; root.__JOB_LEGS = (root.__JOB_LEGS || []).concat([{ id: job.id, leg: job.li, kind: job.plays }]).slice(-40);
     var N = legNow(job);
@@ -1328,13 +1330,20 @@
   /* STAFF 7 12/6 (VAMILY rule 515(b)): where a leg's fight is ('spot': a den, a pen, a ruin he goes into; 'road'; 'far'), its 'again' the
      leg it goes back to; the hand-over carries it (legGo) so the camp book can say whether the camp stands (engine/bohemia_camp.js inFight) */
   function legGo(LL, L) { var g = L && L.go === 'again' ? ((LL || [])[L.at | 0] || {}).go : L && L.go; return g ? String(g) : null; }
+  /* a talk choice's chip: its share or its fight, then what the town hears (JOBS 8, rule 538: '40% PAY · +12 FOLLOWERS · NETWORK LIKES YOU') */
+  function talkTag(RE, o) {
+    var b = o.tag || (o.go === 'fight' ? 'A FIGHT' : o.pay != null ? Math.round(o.pay * 100) + '% PAY' : null);
+    if (b == null) return RE.tagOf(o);
+    var h = ''; try { h = RE.heardTag ? RE.heardTag(o.fx && o.fx.mood) : ''; } catch (e) { h = ''; }
+    return h ? b + ' \u00b7 ' + h : b;
+  }
   function legTalk(job, L) {
     var RE = root.BohemiaRoadEvents, T = L.talk; if (!RE || !RE.card) { L.talked = true; return legsArrive(job, L.x, L.y); }
     RE.card({ look: T.look, name: T.name, from: T.from, text: T.says, head: String(job.word || 'JOB') + ' · ' + String(job.title).toUpperCase(),
-      opts: (T.opts || []).slice(0, 3).map(function (o) { return { t: o.t, tag: o.tag || (o.go === 'fight' ? 'A FIGHT' : o.pay != null ? Math.round(o.pay * 100) + '% PAY' : RE.tagOf(o)), fn: function () {
+      opts: (T.opts || []).slice(0, 3).map(function (o, oi) { return { t: o.t, tag: talkTag(RE, o), fn: function () {
         L.talked = true; root.__JOB_TALKS = (root.__JOB_TALKS || []).concat([{ id: job.id, t: o.t }]).slice(-20);
         var ofx = o.fx; if (o.pay_x != null) { ofx = {}; for (var fk in (o.fx || {})) ofx[fk] = o.fx[fk]; ofx.bats = Math.round((job.pay | 0) * +o.pay_x); }   /* JOBS 2 11/30: the stranger pays a share of the job */
-        var r = legsFx(job, ofx, T.name); if (o.pay != null) job.payMult = +o.pay;
+        var r = legsFx(job, ofx, T.name, { opt: 'talk' + (job.li | 0) + ':' + oi }); if (o.pay != null) job.payMult = +o.pay;
         RE.close(false);
         var said = (r && r.say) ? T.name + ': ' + r.say : '';
         if (o.go === 'fight') { if (!(L.fight && L.fight.left > 0)) L.fight = { left: 2, foe: 'brigands', label: T.name }; if (said) sayLine(said); legFight(job, L); return; }
@@ -2267,11 +2276,19 @@
   function settledQ() { try { var q = JSON.parse(localStorage.getItem(SETKEY) || '[]'); return Array.isArray(q) ? q : []; } catch (e) { return []; } }
   /* nameAct: what the company's name takes when it is not the town's own act (a job sold out is the town's failed job, or its betrayal,
      and the name's betrayal: JOBS 4 __RENOWN_AT_BATTLE_BROTHERS_PACE__) */
-  function settle(job, act, nameAct) {
-    if (!job || !job.from || job.from === '?') return;
-    var q = settledQ(); q.push({ place: String(job.from), act: act, id: job.id, day: day() });
+  /* JOBS 8 12/6 __A_KIND_CHOICE_GIVES_FOLLOWERS__ (VAMILY rule 538): a town's bar moved, and nothing else. The road, a place, a quest and a
+     job's talk tell a town what he did through here (slices/bohemia_road_events.js mood); their FOLLOWERS are BohemiaRenown.heard's. Before,
+     the road called settle() with a pretend job, so a road favor paid 0, carrying the sick man to town cost a poorly done job's -25, and
+     both pinned a nameless deed and counted a job in the camp's book. settle() is a job's end: this, then the job's own renown, deed, count. */
+  function hear(place, act, id, nameAct) {
+    if (!place || place === '?') return false;
+    var q = settledQ(); q.push({ place: String(place), act: act, id: id, day: day() });
     try { localStorage.setItem(SETKEY, JSON.stringify(q.slice(-40))); } catch (e) {}
-    window.__JOB_SETTLED_ACTS = (window.__JOB_SETTLED_ACTS || []).concat([{ id: job.id, place: job.from, act: act, delta: relVal(act), name: nameAct || act }]).slice(-20);
+    window.__JOB_SETTLED_ACTS = (window.__JOB_SETTLED_ACTS || []).concat([{ id: id, place: place, act: act, delta: relVal(act), name: nameAct || act }]).slice(-20);
+    return true;
+  }
+  function settle(job, act, nameAct) {
+    if (!job || !hear(job.from, act, job.id, nameAct)) return;
     try { if (window.BohemiaRenown) BohemiaRenown.fromAct(nameAct || act, job.id, { skulls: job.skulls | 0, town: job.from, title: job.title || null }); } catch (e) {}   /* JOBS 7 __MORE_FOLLOWERS__ (rule 523(b)(d)): its skulls pay more, and the feed says it */
     try { if (root.BohemiaHomeMap && /^civilian_contract_(done|poor)$/.test(act)) root.BohemiaHomeMap.give({ id: 'deed:' + job.id, kind: 'deed', name: job.title || '', from: String(job.from), saved: job.plays === 'find-person', plays: job.plays || null, day: day() }); } catch (e) {}   /* HOME BASE's seam (rule 453(3)): a job done is a deed pinned at his place, its kind kept (rule 497: a hunt done opens the grinder, a caravan the stall) */   /* RUN TWO __CLOUT__ (rule 151(d)): the company's name moves with every job that ends, the wiki's renown */
     try { if (root.BohemiaCamp && root.BohemiaCamp.did && /^civilian_contract_(done|poor)$/.test(act)) root.BohemiaCamp.did('job', job.id, job.plays || null); } catch (e) {}   /* STAFF 3 (rule 499): a job done, for the followers' ways in (the negotiator's fifteen, the quartermaster's five caravans) */
@@ -2554,7 +2571,7 @@
     kindOf: kindOf, beastsOf: beastsOf, word: word, built: built, owns: owns, make: make, arrived: arrived, step: step, fightEnd: fightEnd,
     here: here, pace: pace, status: status, tap: tap, draw: draw, plural: plural, flash: flash, short: short, shortNow: shortNow, goodOf: goodOf, strength: companyStrength, hits: function () { return HITS.slice(); }, plates: function () { return MINE.slice(); },
     roster: rosterMen, rosterLevels: rosterLevels, names: names, nextOf: nextOf, realPlace: realPlace, trip: trip, asks: asks, asksCard: asksCard, says: says, tripCard: tripCard, tripLine: tripLine, warm: warm, plan: plan, comesBack: comesBack, payMarkHTML: payMarkHTML, payMark: markOf, walkRoute: walkRoute, walkGo: walkGo, walkOf: walkOf, timeWords: timeWords, shortTime: shortTime, rosterWhy: rosterWhy, rosterSays: rosterSays, phonePlaces: phonePlaces, placesNamed: placesNamed, lightTheDark: lightTheDark,
-    drop: drop, dropCost: dropCost, standing: standing, settledTake: settledTake, settledPeek: settledQ, settleJob: settle, landTap: landTap,
+    drop: drop, dropCost: dropCost, standing: standing, settledTake: settledTake, settledPeek: settledQ, settleJob: settle, hear: hear, landTap: landTap,
     letGo: PACK_LETS_GO, beastPic: function (look) { return { im: beastImg(look), m: beastMeta(look) }; } };   /* WORLD 11: the pack's hold for the gate; a beast's own sheet for the kill on the map (slices/bohemia_carcass.js, WORLD 12) */
   load();
   /* BEASTS 2 11/3: the ground under a job is read through the danger engine; ask for it as soon as the map is up, so the first

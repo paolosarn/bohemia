@@ -21,6 +21,8 @@
      BohemiaRenown.fightSays(o, at)    { n, what, line }: what the end screen says the fight earned, the minstrel's rate on it
      BohemiaRenown.wonFight(foes)      { n, xp, champions, bosses }: a won fight's followers by its men's Battle Brothers worth
      BohemiaRenown.paidOf(n)           n as the company is paid it (the minstrel's rate, a whole number)
+     BohemiaRenown.heard(act, key, o)  a choice a town hears of: renown.json heard by its act, keyed once a press; returns what it added
+                                       (JOBS 8, rule 538); heardGain(act, o) / heardPaid(act, o) say it before the press (the chip)
      BohemiaRenown.fade(n, why)        the name fading a day: n off while the score is past the first rank, never under it
      BohemiaRenown.band()              { word, at, next } the band the score is in, in our words
      BohemiaRenown.have()              what a screen says he has: the count, or '0 · FLAKES' for a name in debt (the town's line)
@@ -79,6 +81,7 @@
     skull: 15,   /* JOBS 7 (b): a done job's more for each skull past the first */
     fadeRank: 1,   /* JOBS 7 (c): the rank the day's fade starts past */
     said: null,   /* JOBS 7 (d): the feed's words, renown.json said (draft) */
+    heard: { favor: 12, civilian_contract_done: 8, civilian_contract_poor: 4, negotiation_fail: 0, minor_offensive_action: -8, offensive_action: -16, attack_them: 0 },   /* JOBS 8 __A_KIND_CHOICE_GIVES_FOLLOWERS__ */
     pay: { from: 1, to: 4.5, at: 4000 }
   };
   try {
@@ -94,6 +97,7 @@
         if (j.job_skulls && typeof j.job_skulls.value === 'number') D.skull = j.job_skulls.value;
         if (j.fade_from_rank && typeof j.fade_from_rank.value === 'number') D.fadeRank = j.fade_from_rank.value;
         if (j.said && j.said.value) D.said = j.said.value;
+        if (j.heard && j.heard.value) D.heard = j.heard.value;
         if (j.pay_mult && j.pay_mult.value) D.pay = j.pay_mult.value;
       }).catch(function () {});
     }
@@ -149,6 +153,26 @@
     return add(g, act, id ? 'job:' + id + ':' + act : null, false, { row: act, town: o.town || null, title: o.title || null, where: o.town || null });
   }
   function gain(what, key) { var g = D.gains[what]; return typeof g === 'number' ? add(g, what, key || null) : score(); }
+  /* JOBS 8 12/6 __A_KIND_CHOICE_GIVES_FOLLOWERS__ (VAMILY rule 538, Paolo 12/6: 'when it's they will hear it, and then I click it, I don't
+     get more followers... I thought that was the whole fucking point'). A choice a town hears of (its mood: the act the road, a place, a
+     quest or a job's talk already names) pays FOLLOWERS by renown.json heard (Battle Brothers' relation acts x0.8: a favor +12, a cruel
+     act -8 or -16, walking on 0). o.ending: a side quest's good ending is a finished job for that town (gains.civilian_contract_done).
+     heardGain says what it pays before the press (the chip reads heardPaid, the minstrel's rate on it, the number that is added);
+     heard() adds it, keyed once a press, and returns what it added (0 when the key was already paid). No feed line of its own: the
+     choice's result line carries the same words to the feed (slices/bohemia_road_events.js quiet). Before: the road settled a town's
+     mood as a JOB (BohemiaJobKinds.settleJob), so a favor paid 0 and carrying the sick man to town cost a poorly done job's -25. */
+  function heardGain(act, o) {
+    var H = D.heard || {}, g = H[act]; if (typeof g !== 'number') return 0;
+    if (o && o.ending && g > 0) { var j = jobGain('civilian_contract_done', 1); if (typeof j === 'number') g = j; }
+    return g;
+  }
+  function heardPaid(act, o) { return paidOf(heardGain(act, o)); }
+  function heard(act, key, o) {
+    var g = heardGain(act, o); if (!g) return 0;
+    var k = key ? 'heard:' + key : null; if (k && rec().keys.indexOf(k) >= 0) return 0;
+    var n = paidOf(g); add(g, 'heard: ' + act + (o && o.town ? ' (' + o.town + ')' : ''), k);
+    return n;
+  }
   /* the day's fade (asset_manager.nut takes it while above 0). JOBS 7 (c): only while the name is past the rank fade_from_rank names (the
      first, 250), never under it, and no minstrel on it (it is time, not a deed) */
   function fadeFloor() { var up = D.bands.filter(function (x) { return x[0] > 0; }).map(function (x) { return x[0]; }).sort(function (a, c) { return a - c; }), k = (D.fadeRank | 0); return k > 0 ? (up[k - 1] != null ? up[k - 1] : 0) : 0; }
@@ -211,6 +235,6 @@
   function nextSlot() { var s = score(); for (var i = 0; i < D.slots.length; i++) if (s < D.slots[i][0]) return { at: D.slots[i][0], n: D.slots[i][1] }; return null; }
   function payMult() { var s = Math.max(0, score()), P = D.pay;   /* JOBS 5: a debt pays what a nobody is paid (x1), never under it */ return Math.round((P.from + (P.to - P.from) * Math.min(1, s / P.at)) * 100) / 100; }
   root.BohemiaRenown = { score: score, add: add, fromAct: fromAct, jobGain: jobGain, gain: gain, fade: fade, fadeFloor: fadeFloor, have: have, fightEnd: fightEnd, fightGain: fightGain, fightSays: fightSays,
-    wonFight: wonFight, paidOf: paidOf, said: lineOf, band: band, slots: slots, nextSlot: nextSlot, payMult: payMult,
+    wonFight: wonFight, paidOf: paidOf, said: lineOf, heard: heard, heardGain: heardGain, heardPaid: heardPaid, band: band, slots: slots, nextSlot: nextSlot, payMult: payMult,
     KEY: KEY, get WORD() { return D.word; }, data: function () { return D; } };
 })(typeof window !== 'undefined' ? window : this);

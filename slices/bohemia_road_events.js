@@ -185,9 +185,33 @@
       else { var w = JSON.parse(localStorage.getItem(CREW_WALKED_KEY) || '[]') || []; w.push({ name: who.name, look: who.look || null, day: day(), dismissed: true, why: 'road' }); localStorage.setItem(CREW_WALKED_KEY, JSON.stringify(w)); }
       bar(); return who.name; } catch (e) { return null; }
   }
+  /* JOBS 8 12/6 __A_KIND_CHOICE_GIVES_FOLLOWERS__ (VAMILY rule 538, Paolo 12/6: 'it says they will hear it or something. What an awkward
+     fucking way to phrase it... when it's they will hear it, and then I click it, I don't get more followers'; record
+     records/BOHEMIA_JOBS_EIGHT_A_KIND_CHOICE_GIVES_FOLLOWERS_12_6_26.md). A mood is a deed a town hears of. heardOf() is the one place
+     that works out what it does, so the chip before the press and the line after it say the same words: the town (the same one the
+     press moves), its liking (Battle Brothers' relation acts, relOf), and the FOLLOWERS BohemiaRenown.heard pays for it (renown.json
+     heard: a favor +12, a cruel act -8 or -16, walking on 0). The town's bar moves through the job system's relations-only door (hear);
+     before, the road used a JOB's settle, so a favor paid 0 and carrying the sick man to town cost a poorly done job's -25. */
+  function relOf(act) { return ({ favor: 15, civilian_contract_done: 10, civilian_contract_poor: 5, negotiation_fail: -2.5, minor_offensive_action: -10, offensive_action: -20, attack_them: -30 })[act] || 0; }
+  function moodPlace(m) { return m.place || (m.faction ? 'faction:' + String(m.faction).toLowerCase() : 'near'); }
+  function heardOf(m) {
+    if (!m || !m.act) return null;
+    var town = townOf(moodPlace(m)); if (!town) return null;
+    var R = root.BohemiaRenown, n = 0; try { n = R && R.heardPaid ? (R.heardPaid(m.act) | 0) : 0; } catch (e) { n = 0; }
+    var T = String(town).toUpperCase(), v = relOf(m.act);
+    return { town: town, act: m.act, n: n, v: v, word: (R && R.WORD) || 'FOLLOWERS', like: T + (/S$/.test(T) ? ' LIKE YOU' : ' LIKES YOU') + (v < 0 ? ' LESS' : '') };
+  }
+  function signedN(n) { return (n > 0 ? '+' : '') + n; }
+  /* the chip's words for one mood or several (a quest line's choice that pleases one side and not the other): the followers summed, each town once */
+  function heardTag(m) {
+    var L = Array.isArray(m) ? m : (m ? [m] : []), n = 0, likes = [], w = 'FOLLOWERS';
+    L.forEach(function (x) { var h = heardOf(x); if (!h) return; n += h.n; w = h.word; if (likes.indexOf(h.like) < 0) likes.push(h.like); });
+    if (!likes.length) return '';
+    return (n ? [signedN(n) + ' ' + w] : []).concat(likes).join(' \u00b7 ');
+  }
   function mood(m, id) {
-    var town = townOf(m.place || 'near'); if (!town || !m.act) return null;
-    try { if (root.BohemiaJobKinds && BohemiaJobKinds.settleJob) BohemiaJobKinds.settleJob({ from: town, id: 'road:' + id }, m.act); } catch (e) {}
+    var town = townOf(moodPlace(m)); if (!town || !m.act) return null;
+    try { var J = root.BohemiaJobKinds; if (J && J.hear) J.hear(town, m.act, 'road:' + id); } catch (e) {}
     return town;
   }
   function apply(fx, ctx) {
@@ -206,8 +230,10 @@
     if (fx.gear) { if (fx.gear === -1) { var g = gearOut(); if (g) out.got.push('LOST ' + String(g.name || 'GEAR').toUpperCase()); } else { gearIn(String(fx.gear)); out.got.push('+1 GEAR'); } }
     if (fx.man) { if ((fx.man.n | 0) > 0) { if (men() < 12) { manIn(fx.man); out.got.push('+1 MAN: ' + String(fx.man.name || '').toUpperCase()); } else out.say = (out.say ? out.say + ' ' : '') + 'There is no room in the crew.'; }
       else { var gone = manOut(); if (gone) out.got.push(gone + ' LEFT'); } }
-    if (fx.mood) { var t = mood(fx.mood, id); if (t) { var v = 0; try { v = ({ favor: 15, civilian_contract_done: 10, civilian_contract_poor: 5, negotiation_fail: -2.5, minor_offensive_action: -10, offensive_action: -20, attack_them: -30 })[fx.mood.act] || 0; } catch (e) {}
-      out.got.push(String(t).toUpperCase() + (v >= 0 ? ' LIKES YOU MORE' : ' LIKES YOU LESS')); } }
+    if (fx.mood) { var hm = heardOf(fx.mood); if (hm && mood(fx.mood, id)) {   /* JOBS 8 (rule 538): the press pays what the chip said, keyed once a press */
+      var paid = 0; if (!ctx.unheard) { try { paid = root.BohemiaRenown && root.BohemiaRenown.heard ? root.BohemiaRenown.heard(hm.act, 'road:' + id + ':' + (ctx.opt != null ? ctx.opt : '') + ':' + hm.town + ':' + hm.act + ':d' + day(), { town: hm.town, ending: !!ctx.ending }) : 0; } catch (e) { paid = 0; } }
+      out.got.push((paid ? signedN(paid) + ' ' + hm.word + ' \u00b7 ' : '') + hm.like);
+      root.__ROADEV_HEARD = (root.__ROADEV_HEARD || []).concat([{ id: id, opt: ctx.opt != null ? ctx.opt : null, town: hm.town, act: hm.act, paid: paid, chip: hm.n, ending: !!ctx.ending }]).slice(-20); } }
     if (fx.mins > 0) { try { advance(fx.mins | 0); } catch (e) {} out.got.push(fx.mins >= 60 ? Math.round(fx.mins / 60 * 10) / 10 + ' H' : (fx.mins | 0) + ' MIN'); }
     var s = st();
     if (fx.flag) s.flags[fx.flag] = day();
@@ -220,20 +246,21 @@
     bar(); save('road:' + id);
     return out;
   }
-  /* the chip on a choice: what it costs, in a few words */
-  function tagOf(o) {
-    var fx = (o && o.fx) || {};
-    if (fx.fight) return 'A FIGHT';
-    if (fx.chance) return (fx.mins ? (fx.mins >= 60 ? Math.round(fx.mins / 60) + ' H' : fx.mins + ' MIN') + ' · ' : '') + 'A CHANCE';   /* __THE_ROAD_MORE__: the hours beside a chance show */
-    if (fx.man && fx.man.n > 0) return '+1 MAN';
+  /* the chip on a choice: what it costs, in a few words; then what the town hears (JOBS 8, rule 538), never cut off (the old three-word
+     promise is dead: the real followers and the real town, worked out where the press works them out; cx fills the town the card names) */
+  function tagOf(o, cx) {
+    var fx = (o && o.fx) || {}; if (cx) fx = fillFx(fx, cx) || fx;
+    var h = fx.chance ? '' : heardTag(fx.moods || fx.mood), w = function (t) { return h ? t.concat([h]).join(' \u00b7 ') : t.join(' \u00b7 '); };
+    if (fx.fight) return w(['A FIGHT']);
+    if (fx.chance) return (fx.mins ? (fx.mins >= 60 ? Math.round(fx.mins / 60) + ' H' : fx.mins + ' MIN') + ' · ' : '') + 'A CHANCE';   /* __THE_ROAD_MORE__: the hours beside a chance show; a chance's town is the roll's */
+    if (fx.man && fx.man.n > 0) return w(['+1 MAN']);
     var t = [];
     if (fx.scatter) t.push('THEY LEAVE'); if (fx.leaves) t.push('HE LEAVES'); if (fx.wound) t.push('A WOUND'); if (fx.open || (fx.boss && fx.boss.find)) t.push('A PLACE'); if (fx.home) t.push('FOR YOUR PLACE');   /* __THE_ROAD_MORE__ */
     if (fx.bats) t.push((fx.bats > 0 ? '+' : '') + fx.bats + ' BAT');
     if (fx.food) t.push((fx.food > 0 ? '+' : '') + fx.food + ' FOOD');
     if (fx.gear && fx.gear !== -1) t.push('+GEAR');
     if (fx.mins) t.push(fx.mins >= 60 ? Math.round(fx.mins / 60) + ' H' : fx.mins + ' MIN');
-    if (fx.mood && !t.length) t.push('THEY WILL HEAR');
-    return t.slice(0, 2).join(' · ');
+    return w(t.slice(0, 2));
   }
 
   /* ---------- a fight, through the one door (the job system's own way: a band, the map's party math) ---------- */
@@ -353,7 +380,7 @@
     (o.opts || []).forEach(function (op, i) {
       var b = document.createElement('button'); b.setAttribute('data-road', String(i));
       b.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:6px 10px;text-align:left;font:400 12px BohemiaCasing,ui-monospace,monospace;letter-spacing:.6px;line-height:1.2;color:#1f1710;background:' + (op.off ? '#7d7464' : i === 0 ? '#e2b45a' : '#b9ad92') + ';border:0;' + kit(i === 0 && !op.off ? 'tin_amber' : 'tin', 0.75) + 'cursor:' + (op.off ? 'default' : 'pointer') + (op.off ? ';opacity:.6' : '');
-      b.innerHTML = '<span>' + esc2(op.t) + '</span>' + (op.tag ? '<span style="flex:none;font-size:10px;opacity:.8">' + esc2(op.tag) + '</span>' : '');
+      b.innerHTML = '<span>' + esc2(op.t) + '</span>' + (op.tag ? '<span class="rctag" style="flex:0 1 auto;max-width:52%;text-align:right;font-size:10px;opacity:.8">' + String(op.tag).split(' \u00b7 ').map(function (x) { return '<span style="white-space:nowrap">' + esc2(x) + '</span>'; }).join(' \u00b7 ') + '</span>' : '');   /* JOBS 8: a chip that says the town and the followers may take two lines, breaking between its parts, never inside one, never squashing the choice */
       if (op.off) b.disabled = true;
       /* __A_CARD_TAKES_NO_PRESS_IN_ITS_FIRST_BEAT__ (FIXES 2 11/14, ask row 611, FOUND BY EYES 11/11: Tia Carmen's card opened over
          Network as he walked in and his tap on the board answered her). A choice answers no press in the card's first beat (GUARD_MS, a beat
@@ -466,13 +493,13 @@
     if (qid) { var Qm = SQ.quests[qid].meet || {}; questBegin(qid, ctxOf(Qm.needs, s) || { town: nearTown() || 'the next town' }); return true; }
     var who = e.who || {}, cx = ctxOf(e.needs, s) || { town: nearTown() || 'the next town' };
     card({ look: fill(who.look, cx), name: fill(who.name, cx), from: fill(who.from, cx), text: fill(e.says, cx), head: e.head ? fill(e.head, cx) : 'ON THE ROAD', opts: (e.opts || []).slice(0, 3).map(function (o) {
-      return { t: fill(o.t, cx), tag: tagOf(o), off: !needOk(o.need), fn: function () { chose(e, o, cx); } }; }) });
+      return { t: fill(o.t, cx), tag: tagOf(o, cx), off: !needOk(o.need), fn: function () { chose(e, o, cx); } }; }) });
     return true;
   }
   function chose(e, o, cx) {
     var who = { name: fill((e.who || {}).name, cx), look: fill((e.who || {}).look, cx), from: fill((e.who || {}).from, cx) }, fx = fillFx(o.fx, cx);   /* __THE_ROAD_MORE__: his man's own look */
     if (fx && fx.flag && cx) { var s0 = st(); s0.fctx = s0.fctx || {}; s0.fctx[fx.flag] = cx; put(s0); }   /* a chain remembers what the map said (the town, the faction) */
-    var r = apply(fx, { id: e.id, name: who.name });
+    var r = apply(fx, { id: e.id, name: who.name, opt: (e.opts || []).indexOf(o) });
     var s = st(); s.log.push({ id: e.id, chose: o.t, day: day() }); s.log = s.log.slice(-60); put(s);
     root.__ROADEV_CHOSE = (root.__ROADEV_CHOSE || []).concat([{ id: e.id, t: o.t, got: r.got }]);
     happened((who.name || 'Someone') + ' on the road: ' + o.t);
@@ -562,7 +589,7 @@
     var Q = SQ.quests[qid], s = st(), q = s.quests[qid], S = Q.stages[n] || {};
     q.done = n; q.end = S.end; q.mark = null; put(s);
     var N = Q.nodes[q.node] || {}, P = person(Q, N.who || Q.nodes[Q.start].who, q.ctx);
-    var r = apply(fillFx(S.fx || {}, q.ctx), { id: 'quest:' + qid, name: P.name, why: 'side quest: ' + Q.title });
+    var r = apply(fillFx(S.fx || {}, q.ctx), { id: 'quest:' + qid, name: P.name, why: 'side quest: ' + Q.title, ending: true });   /* JOBS 8: a good ending is a job done for the town */
     root.__ROADEV_QDONE = (root.__ROADEV_QDONE || []).concat([{ id: qid, stage: n, end: S.end, got: r.got, fight: !!r.fight }]);
     happened(Q.title + ': ' + (S.log || 'done.'));
     feed('@thecrew', S.log || (Q.title + ', done.'));   /* the quest's own @LOG line, the journal on the phone */
@@ -590,7 +617,7 @@
     return { ready: !!EV && !!SQ, events: EV ? EV.events.length : 0, quests: SQ ? Object.keys(SQ.quests).length : 0, walked: s.walked, last: s.last, met: s.met,
       seen: Object.keys(s.seen), flags: s.flags, held: places(), questState: s.quests, card: !!UP, fighting: !!FIGHT, firstMinuteLeftMs: Math.round(firstMinuteLeft()) };
   }
-  root.BohemiaRoadEvents = { QUIET: QUIET, load: load, ready: function () { return !!EV && !!SQ; }, step: step, fire: fire, card: card, close: close, apply: apply, tagOf: tagOf,
+  root.BohemiaRoadEvents = { QUIET: QUIET, load: load, ready: function () { return !!EV && !!SQ; }, step: step, fire: fire, card: card, close: close, apply: apply, tagOf: tagOf, heardOf: heardOf, heardTag: heardTag,
     places: places, here: here, arrived: arrived, status: status, questBegin: questBegin, data: function () { return { events: EV, quests: SQ }; }, up: function () { return !!UP; },
     fighting: function () { return !!FIGHT; }, held: function () { return { held: !!HELD, aside: !!(UP && UP.aside) }; } };
   load();

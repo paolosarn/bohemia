@@ -10650,6 +10650,13 @@ GATES = [
      "(+85 a job, 450 in 6 jobs, 1,500 in 20); M5 every gain says itself on the feed; M6 the hooks; M7 planted; P1 on his phone, the demo and the alpha: a real road "
      "fight, the end screen's '+N FOLLOWERS' first, LEAVE adds N, the FEED page carries it; a two-skull job +65 (records/BOHEMIA_JOBS_SEVEN_MORE_FOLLOWERS_12_6_26.md). "
      "MORE_FILES=1 the node legs. About 3 min", True),
+    ('A KIND CHOICE GIVES FOLLOWERS', ['node', 'gates/a_kind_choice_gives_followers_gate.js'],
+     "JOBS 8 gate, 12/6 (VAMILY rule 538, Paolo 12/6: 'it says they will hear it... What an awkward fucking way to phrase it... I click it, I don't get more "
+     "followers'). Node only: the road's, the places' and the renown engine's own code in a sandbox, every road event fired and every choice pressed on its card, "
+     "every place visit chosen. K1 no chip and no line of code or data says THEY WILL HEAR; K2/K3 every chip that names FOLLOWERS pays exactly that and the result "
+     "line says the chip's words; K4 kind +, cruel -, walking on 0; K5 no mood reaches the job's settle; K6 renown.json heard is Battle Brothers' relation acts x0.8, "
+     "a favor a tenth to a half of a job; K7 the minstrel; K8 a side quest's good ending pays a job done; K9 a job's own step pays none, its talk chip says them; "
+     "K10 keyed once a press; K11 planted (records/BOHEMIA_JOBS_EIGHT_A_KIND_CHOICE_GIVES_FOLLOWERS_12_6_26.md). About 10 s", True),
     ('THE TIME OF NIGHT', ['node', 'gates/the_time_of_night_gate.js'],
      "WORLD 19 gate, 11/30 (WORLD 17's NEXT: 'lit at dusk, most houses dark past one in the morning, the gangs' blocks and the Strip on all night, the fires last "
      "longest'; rules 485(a), 482(b), 480(c), 495). The map's one lights picture keeps the hour, edited in place a budget a frame (no repaint, no second layer). "

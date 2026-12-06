@@ -118,7 +118,10 @@
   function tagOf(o, fx) {
     if (o['in']) return '';
     fx = fx || {};
-    if (fx.fight) return 'A FIGHT';
+    /* JOBS 8 12/6 (VAMILY rule 538): what the town hears, never cut off: the real followers and the real town, worked out by the road's
+       one heardTag (the same place the press is paid), '+12 FOLLOWERS · CARAVANS LIKE YOU'; the old three-word promise is dead */
+    var h = ''; try { h = !fx.chance && RE() && RE().heardTag ? RE().heardTag(fx.mood) : ''; } catch (e) { h = ''; }
+    if (fx.fight) return 'A FIGHT' + (h ? ' · ' + h : '');
     var t = [], cost = [];   /* what it costs first, then what it gives, then the hours: he never pays for a thing the chip hid */
     if (fx.bats < 0) cost.push(fx.bats + ' BAT');
     if (fx.food < 0) cost.push(fx.food + ' FOOD');
@@ -128,10 +131,9 @@
       if (fx.bats > 0) t.push('+' + fx.bats + ' BAT');
       if (fx.food > 0) t.push('+' + fx.food + ' FOOD');
       if (fx.gear && fx.gear !== -1) t.push('+GEAR');
-      if (fx.mood && !t.length) t.push('THEY WILL HEAR');
     }
     if (fx.mins) t.push(fx.mins >= 60 ? Math.round(fx.mins / 60) + ' H' : fx.mins + ' MIN');
-    return cost.concat(t).slice(0, 3).join(' · ');
+    return cost.concat(t).slice(0, 3).concat(h ? [h] : []).join(' · ');
   }
   function needSays(n) { var t = []; if (!n) return '';
     if (n.food && food() < n.food) t.push('NEED ' + n.food + ' FOOD'); if (n.bats && bats() < n.bats) t.push('NEED ' + n.bats + ' BAT'); if (n.men && men() < n.men) t.push('NEED ' + n.men + ' MEN');
@@ -187,12 +189,12 @@
     if (fx.fight) {
       try { r.close(false); } catch (e) {}
       var f = fx.fight; delete fx.fight;
-      if (Object.keys(fx).length) r.apply(fx, { id: 'place:' + id, name: who.name });
+      if (Object.keys(fx).length) r.apply(fx, { id: 'place:' + id, name: who.name, opt: optId });
       return fightAt(p, o, f, who, key);
     }
     fx = luck(fx);
     var post = fx.post || null; delete fx.post;
-    var res = r.apply(fx, { id: 'place:' + id, name: who.name, why: p.name.toLowerCase() + ': ' + String(fill(o.t, m)).toLowerCase() });
+    var res = r.apply(fx, { id: 'place:' + id, name: who.name, opt: optId, why: p.name.toLowerCase() + ': ' + String(fill(o.t, m)).toLowerCase() });
     PV.paid.push({ id: id, opt: optId, got: res.got || [] });
     if (post && post.txt) feed(post.who || '@' + id, post.txt);
     r.card({ quiet: true, look: who.look, name: who.name, from: who.from, text: res.say || '...', got: res.got, head: p.visit.head || p.name,
@@ -244,7 +246,7 @@
     if (o.withdrew || o.retreated) fx = {};   /* a run for the edge is no loss (RUN SIX, rule 413(d)), the road's own rule */
     if (won && F.won) { var s = st(); s.done[F.key] = 'won'; put(s); }
     fx = luck(JSON.parse(JSON.stringify(fx))); var post = fx.post || null; delete fx.post;
-    var r = RE() ? RE().apply(fx, { id: 'place:' + F.id, name: F.who.name }) : { say: fx.say || '', got: [] };
+    var r = RE() ? RE().apply(fx, { id: 'place:' + F.id, name: F.who.name, opt: F.opt + ':end' }) : { say: fx.say || '', got: [] };
     if (post && post.txt) feed(post.who || '@' + F.id, post.txt);
     PV.paid.push({ id: F.id, opt: F.opt, won: won, got: r.got || [] });
     var line = (F.who.name ? F.who.name + ': ' : '') + (r.say || (won ? 'They are down.' : 'You got out of it.')) + (r.got && r.got.length ? ' (' + r.got.join(', ') + ')' : '');

@@ -141,9 +141,11 @@ async function page(alpha, profile, full) {
           let walk = true; try { walk = typeof cityWalkable !== 'function' || !!cityWalkable(x, y); } catch (e) {}
           let near = null; try { near = loopTownAt(x, y, 2); } catch (e) {}
           if (!town && walk && !near) { city.x = x; city.y = y; return [x, y]; } } return null; };
-      /* the moods the road hands a town, heard where the game hears them (BohemiaJobKinds.settleJob) */
-      const S0 = BohemiaJobKinds.settleJob; window.__MOODS = [];
-      BohemiaJobKinds.settleJob = function (j, act) { try { window.__MOODS.push({ from: j && j.from, act }); } catch (e) {} return S0.apply(this, arguments); }; });
+      /* the moods the road hands a town, heard where the game hears them. RE-AIMED 12/6 BY JOBS 8 (VAMILY rule 538): a town hears the road
+         through BohemiaJobKinds.hear, the relations-only door; the road no longer calls a job's settle (settleJob), which paid a job's
+         renown for a road mood (carrying the sick man cost -25 followers) */
+      const S0 = BohemiaJobKinds.hear; window.__MOODS = [];
+      BohemiaJobKinds.hear = function (place, act) { try { window.__MOODS.push({ from: place, act }); } catch (e) {} return S0.apply(this, arguments); }; });
     /* P1: nothing true, no candidate; each state the game's own way */
     /* a forced fire() shows any card whatever its needs (the gate's own hand); the director asks the needs through the seam (K3), and
        the needs are this module's: BohemiaRoadMore.ctx says no while the state is false and yes once it is true */
