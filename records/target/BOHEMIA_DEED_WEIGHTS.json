@@ -1,0 +1,631 @@
+{
+ "_about": "THE DEED SCALE, BAKED (QUEST LINES TWO, 12/6/26, VAMILY rule 537(b)): the 37 old side quests in quests/bq (S01 to S27, A01 to A07, D001, D002, D013) no longer play and the game no longer carries their words; these are the faction deeds they wrote, as numbers only, so the scale they set keeps (nothing he has earned moves). Baked by tools/bohemia_deed_weights_bake.js from quests/bq; read by engine/bohemia_deeds.js loadWeights (the same formula as loadCorpus: weight = delta / divisor, divisor = max_abs / rung_step); inlined in slices/BOHEMIA_CITY_WORLD.html as CT_DEED_TABLE; held by gates/the_popup_quests_go_gate.js.",
+ "version": "deed-weights-12-6a",
+ "rung_step": 2,
+ "max_abs": 20,
+ "divisor": 10,
+ "push_cost": -12,
+ "count": 83,
+ "from": [
+  "S01_THE_METER_READER",
+  "S02_THE_SAME_CRATE_TWICE",
+  "S03_ONE_MORE_SET",
+  "S04_WHAT_CRIES_IN_THE_DEEP",
+  "S05_THE_STANDING_BOUNTY",
+  "S06_BEHIND_THE_FENCE",
+  "S07_SAY_IT_BACK",
+  "S08_THE_TOLL_ROAD",
+  "S09_THE_BACK_DOOR",
+  "S10_THE_COUNT_THAT_DOES_NOT_ADD",
+  "S11_SIXTY_SECONDS_OF_RAIN",
+  "S12_THE_LAST_GOOD_DOCTOR",
+  "S13_THE_PAPER_THAT_SAYS_SO",
+  "S14_WHAT_THE_DOG_KNOWS",
+  "S15_THE_LIGHTS_GO_OUT_AT_NINE",
+  "S16_THE_VOICE_AT_THREE",
+  "S17_THE_SEED_THAT_DOES_NOT_COME_BACK",
+  "S18_THE_PATCH_UNDER_THE_COLLAR",
+  "S19_THE_MIDWIFES_HOUR",
+  "S20_THE_NAME_ON_THE_COUNTERFEIT",
+  "S21_THE_ONE_WHO_CAME_BACK",
+  "S22_THE_COLD_ROOM",
+  "S23_DEAD_POOL",
+  "S24_FIFTY_FIVE_GALLONS_A_FOOT",
+  "S25_THE_PRESSURE_GOES_BACKWARD",
+  "S26_WHAT_THE_COLD_DID_NOT_KILL",
+  "S27_THE_FIFTY_YEAR_SIGNATURE",
+  "A01_THE_KILLING_SUMMER",
+  "A02_THE_ELDERS_ACCIDENT",
+  "A03_THE_FACTION_THAT_DIED",
+  "A04_THE_WEDDING_THAT_BURNED",
+  "A05_THE_DRY_TAPS",
+  "A06_THE_FIRST_HARVEST",
+  "A07_THE_TWO_FAMILIES",
+  "D001_MOTHS_AROUND_THE_LAST_LIGHT",
+  "D002_THE_HOUSE_HAS_GONE_BUST",
+  "D013_LONG_WALK_HOME"
+ ],
+ "deeds": [
+  {
+   "quest": "bq_meter_reader",
+   "stage": 31,
+   "faction": "TRADES",
+   "delta": 8,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_same_crate",
+   "stage": 30,
+   "faction": "REDS",
+   "delta": 10,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_same_crate",
+   "stage": 31,
+   "faction": "BLUES",
+   "delta": 12,
+   "clout": "risky"
+  },
+  {
+   "quest": "bq_one_more_set",
+   "stage": 21,
+   "faction": "COLORFUL",
+   "delta": 6,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_one_more_set",
+   "stage": 22,
+   "faction": "COLORFUL",
+   "delta": 6,
+   "clout": "risky"
+  },
+  {
+   "quest": "bq_deep_cry",
+   "stage": 30,
+   "faction": "HOMELESS",
+   "delta": 6,
+   "clout": "quiet"
+  },
+  {
+   "quest": "bq_deep_cry",
+   "stage": 31,
+   "faction": "HOMELESS",
+   "delta": 8,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_deep_cry",
+   "stage": 32,
+   "faction": "HOMELESS",
+   "delta": 6,
+   "clout": "risky"
+  },
+  {
+   "quest": "bq_standing_bounty",
+   "stage": 20,
+   "faction": "REMNANTS",
+   "delta": 5,
+   "clout": "risky"
+  },
+  {
+   "quest": "bq_standing_bounty",
+   "stage": 21,
+   "faction": "REMNANTS",
+   "delta": 9,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_say_it_back",
+   "stage": 31,
+   "faction": "CHURCH",
+   "delta": 6,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_toll_road",
+   "stage": 30,
+   "faction": "CARAVANS",
+   "delta": 6,
+   "clout": "quiet"
+  },
+  {
+   "quest": "bq_toll_road",
+   "stage": 31,
+   "faction": "CARAVANS",
+   "delta": 8,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_toll_road",
+   "stage": 31,
+   "faction": "CARTEL",
+   "delta": 4,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_toll_road",
+   "stage": 33,
+   "faction": "CARAVANS",
+   "delta": 10,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_the_count",
+   "stage": 30,
+   "faction": "VOLUNTEERS",
+   "delta": 6,
+   "clout": "quiet"
+  },
+  {
+   "quest": "bq_the_count",
+   "stage": 31,
+   "faction": "VOLUNTEERS",
+   "delta": 3,
+   "clout": "risky"
+  },
+  {
+   "quest": "bq_sixty_seconds",
+   "stage": 31,
+   "faction": "BLUES",
+   "delta": 8,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_sixty_seconds",
+   "stage": 32,
+   "faction": "BLUES",
+   "delta": 4,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_last_good_doctor",
+   "stage": 30,
+   "faction": "VOLUNTEERS",
+   "delta": 6,
+   "clout": "quiet"
+  },
+  {
+   "quest": "bq_last_good_doctor",
+   "stage": 31,
+   "faction": "VOLUNTEERS",
+   "delta": 9,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_last_good_doctor",
+   "stage": 32,
+   "faction": "CARTEL",
+   "delta": 10,
+   "clout": "risky"
+  },
+  {
+   "quest": "bq_paper_says_so",
+   "stage": 30,
+   "faction": "REDS",
+   "delta": 5,
+   "clout": "quiet"
+  },
+  {
+   "quest": "bq_paper_says_so",
+   "stage": 31,
+   "faction": "TRADES",
+   "delta": 8,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_paper_says_so",
+   "stage": 31,
+   "faction": "REDS",
+   "delta": -6,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_paper_says_so",
+   "stage": 32,
+   "faction": "REDS",
+   "delta": 12,
+   "clout": "risky"
+  },
+  {
+   "quest": "bq_paper_says_so",
+   "stage": 33,
+   "faction": "REDS",
+   "delta": -15,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_what_the_dog_knows",
+   "stage": 31,
+   "faction": "REMNANTS",
+   "delta": 9,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_what_the_dog_knows",
+   "stage": 32,
+   "faction": "REMNANTS",
+   "delta": -6,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_lights_at_nine",
+   "stage": 30,
+   "faction": "TRADES",
+   "delta": 8,
+   "clout": "quiet"
+  },
+  {
+   "quest": "bq_lights_at_nine",
+   "stage": 31,
+   "faction": "TRADES",
+   "delta": 12,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_lights_at_nine",
+   "stage": 31,
+   "faction": "MOB",
+   "delta": -5,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_lights_at_nine",
+   "stage": 32,
+   "faction": "MOB",
+   "delta": -12,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_lights_at_nine",
+   "stage": 33,
+   "faction": "MOB",
+   "delta": 12,
+   "clout": "risky"
+  },
+  {
+   "quest": "bq_lights_at_nine",
+   "stage": 34,
+   "faction": "TRADES",
+   "delta": -8,
+   "clout": "quiet"
+  },
+  {
+   "quest": "bq_voice_at_three",
+   "stage": 31,
+   "faction": "ANARCHISTS",
+   "delta": 10,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_voice_at_three",
+   "stage": 33,
+   "faction": "ANARCHISTS",
+   "delta": 14,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_seed_no_return",
+   "stage": 30,
+   "faction": "BLUES",
+   "delta": 5,
+   "clout": "quiet"
+  },
+  {
+   "quest": "bq_seed_no_return",
+   "stage": 31,
+   "faction": "BLUES",
+   "delta": 12,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_seed_no_return",
+   "stage": 32,
+   "faction": "CARAVANS",
+   "delta": 12,
+   "clout": "risky"
+  },
+  {
+   "quest": "bq_seed_no_return",
+   "stage": 32,
+   "faction": "BLUES",
+   "delta": -6,
+   "clout": "risky"
+  },
+  {
+   "quest": "bq_seed_no_return",
+   "stage": 33,
+   "faction": "CARAVANS",
+   "delta": -15,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_patch_under_collar",
+   "stage": 30,
+   "faction": "TRADES",
+   "delta": 6,
+   "clout": "quiet"
+  },
+  {
+   "quest": "bq_patch_under_collar",
+   "stage": 31,
+   "faction": "TRADES",
+   "delta": 10,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_patch_under_collar",
+   "stage": 32,
+   "faction": "TRADES",
+   "delta": 4,
+   "clout": "risky"
+  },
+  {
+   "quest": "bq_patch_under_collar",
+   "stage": 33,
+   "faction": "TRADES",
+   "delta": -8,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_patch_under_collar",
+   "stage": 34,
+   "faction": "TRADES",
+   "delta": -10,
+   "clout": "quiet"
+  },
+  {
+   "quest": "bq_midwifes_hour",
+   "stage": 30,
+   "faction": "VOLUNTEERS",
+   "delta": 6,
+   "clout": "quiet"
+  },
+  {
+   "quest": "bq_midwifes_hour",
+   "stage": 31,
+   "faction": "CHURCH",
+   "delta": 10,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_midwifes_hour",
+   "stage": 32,
+   "faction": "CHURCH",
+   "delta": -12,
+   "clout": "risky"
+  },
+  {
+   "quest": "bq_midwifes_hour",
+   "stage": 32,
+   "faction": "VOLUNTEERS",
+   "delta": 4,
+   "clout": "risky"
+  },
+  {
+   "quest": "bq_name_on_counterfeit",
+   "stage": 30,
+   "faction": "REDS",
+   "delta": 8,
+   "clout": "quiet"
+  },
+  {
+   "quest": "bq_name_on_counterfeit",
+   "stage": 31,
+   "faction": "REDS",
+   "delta": 12,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_name_on_counterfeit",
+   "stage": 32,
+   "faction": "REDS",
+   "delta": 15,
+   "clout": "risky"
+  },
+  {
+   "quest": "bq_name_on_counterfeit",
+   "stage": 33,
+   "faction": "REDS",
+   "delta": -18,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_name_on_counterfeit",
+   "stage": 34,
+   "faction": "REDS",
+   "delta": -8,
+   "clout": "quiet"
+  },
+  {
+   "quest": "bq_one_who_came_back",
+   "stage": 31,
+   "faction": "CARAVANS",
+   "delta": 6,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_one_who_came_back",
+   "stage": 32,
+   "faction": "REMNANTS",
+   "delta": 10,
+   "clout": "risky"
+  },
+  {
+   "quest": "bq_one_who_came_back",
+   "stage": 33,
+   "faction": "REMNANTS",
+   "delta": -12,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_cold_room",
+   "stage": 30,
+   "faction": "Trades",
+   "delta": 4,
+   "clout": "quiet"
+  },
+  {
+   "quest": "bq_cold_room",
+   "stage": 31,
+   "faction": "Volunteers",
+   "delta": 8,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_cold_room",
+   "stage": 32,
+   "faction": "Network",
+   "delta": -10,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_cold_room",
+   "stage": 32,
+   "faction": "Volunteers",
+   "delta": 5,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_dead_pool",
+   "stage": 31,
+   "faction": "Caravans",
+   "delta": 10,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_dead_pool",
+   "stage": 31,
+   "faction": "Network",
+   "delta": -8,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_dead_pool",
+   "stage": 32,
+   "faction": "Caravans",
+   "delta": 15,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_dead_pool",
+   "stage": 32,
+   "faction": "Network",
+   "delta": -20,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_dead_pool",
+   "stage": 33,
+   "faction": "Caravans",
+   "delta": -12,
+   "clout": "quiet"
+  },
+  {
+   "quest": "bq_fifty_five",
+   "stage": 31,
+   "faction": "Blues",
+   "delta": 10,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_fifty_five",
+   "stage": 32,
+   "faction": "Blues",
+   "delta": 6,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_fifty_five",
+   "stage": 33,
+   "faction": "Blues",
+   "delta": -10,
+   "clout": "quiet"
+  },
+  {
+   "quest": "bq_backward",
+   "stage": 31,
+   "faction": "Volunteers",
+   "delta": 12,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_backward",
+   "stage": 32,
+   "faction": "Volunteers",
+   "delta": 6,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_backward",
+   "stage": 32,
+   "faction": "Blues",
+   "delta": -12,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_cold_did_not_kill",
+   "stage": 31,
+   "faction": "Volunteers",
+   "delta": 10,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_cold_did_not_kill",
+   "stage": 31,
+   "faction": "Church",
+   "delta": -8,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_cold_did_not_kill",
+   "stage": 32,
+   "faction": "Volunteers",
+   "delta": 6,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_cold_did_not_kill",
+   "stage": 32,
+   "faction": "Trades",
+   "delta": -14,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_fifty_year",
+   "stage": 31,
+   "faction": "Remnants",
+   "delta": 14,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_fifty_year",
+   "stage": 31,
+   "faction": "Network",
+   "delta": -12,
+   "clout": "notable"
+  },
+  {
+   "quest": "bq_fifty_year",
+   "stage": 32,
+   "faction": "Network",
+   "delta": -20,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_fifty_year",
+   "stage": 32,
+   "faction": "Remnants",
+   "delta": 8,
+   "clout": "reckless"
+  },
+  {
+   "quest": "bq_a03_the_faction_that_died",
+   "stage": 30,
+   "faction": "NONE",
+   "delta": 0,
+   "clout": "notable"
+  }
+ ]
+}

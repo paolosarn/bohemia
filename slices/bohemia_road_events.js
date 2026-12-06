@@ -17,34 +17,32 @@
      WHAT A CHOICE DOES  batteries (the purse), food (the wagon, a man's night each), gear (the bag), a man (joins the
                        hired; or walks), a town's opinion (the job system's own settled acts, Battle Brothers' relations),
                        time (the clock), a fight (through the one door, cityHandOver), a chance, a chain's flag, a side quest.
-     THE SIDE QUESTS   five of QUESTS' playable .bq quests, their words verbatim (records/target/BOHEMIA_SIDE_QUESTS.json,
-                       baked by tools/bohemia_side_quests_bake.js): the giver stops you on the road; when the talk turns to
-                       somebody who is not here, that person's place goes on the map (the job system marks it, a tap walks
-                       there); arriving, they talk; an ending closes it and pays. People, places and things, never a card
-                       (laws/BOHEMIA_LAW_A_QUEST_IS_PEOPLE_PLACES_AND_THINGS_9_20_26.md): every word comes from a mouth.
-   Every word lives in the data files (records/target/BOHEMIA_ROAD_EVENTS.json, BOHEMIA_SIDE_QUESTS.json), draft:true; this file
-   owns none. Loaded by BOHEMIA_CITY_WORLD.html after bohemia_job_kinds.js; the job system calls places() / here() / arrived()
-   (the side quests' places) and job legs call card() and apply() (slices/bohemia_job_kinds.js LEGS).
+     THE SIDE QUESTS   RETIRED 12/6/26 (QUEST LINES TWO, VAMILY rule 537(b), Paolo on his screenshot of THE LAST GOOD DOCTOR:
+                       'pop-up quests like this... need to fucking go'). The fifteen old .bq quests this file played from
+                       records/target/BOHEMIA_SIDE_QUESTS.json (S01 S04 S07 S10 S11 S12 S14 S17, A01 A02 A03 A05 A06 A07,
+                       D013) no longer stop him on the road: the file, its bake tool and this file's half that played them
+                       are gone (git keeps them; quests/bq keeps the quests as history). His quest lines are MAIN quests
+                       (rule 555): engine/bohemia_quest_lines.js and slices/bohemia_quest_lines_map.js, which borrow this
+                       file's mouth card and apply().
+   Every word lives in the data file (records/target/BOHEMIA_ROAD_EVENTS.json), draft:true; this file owns none. Loaded by
+   BOHEMIA_CITY_WORLD.html after bohemia_job_kinds.js; job legs and the quest lines call card() and apply().
      BohemiaRoadEvents.step()             a block walked on the map; true = an event stopped him
      BohemiaRoadEvents.fire(id)           that event now (the drive, a modder testing a row)
      BohemiaRoadEvents.card(o) / close()  the mouth card: { look, name, from, text, head, opts: [{ t, tag, off, fn }] }
      BohemiaRoadEvents.apply(fx, ctx)     what a choice does: { say, fight }
-     BohemiaRoadEvents.places() / here(x, y) / arrived(x, y)   the side quests on the map
      BohemiaRoadEvents.status()           what was met, chosen and held, for the drive and the gates */
 (function (root) {
   'use strict';
-  var EV = null, SQ = null, KEY = 'bohemia.roadevents.v1', T0 = Date.now(), UP = null, FIGHT = null, BG = null, WEAP = null;
-  var DIRS8 = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+  var EV = null, KEY = 'bohemia.roadevents.v1', T0 = Date.now(), UP = null, FIGHT = null, BG = null, WEAP = null;
   function get(url, cb) { try { fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(cb).catch(function () { cb(null); }); } catch (e) { cb(null); } }
   function load() {
     get('../records/target/BOHEMIA_ROAD_EVENTS.json', function (j) { if (j && j.events) EV = j; });
-    get('../records/target/BOHEMIA_SIDE_QUESTS.json', function (j) { if (j && j.quests) SQ = j; });
   }
   /* ---------- what the road remembers (one key; a new game forgets it with the rest of the company) ---------- */
   function st() {
     var s = null; try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
     if (!s || typeof s !== 'object') s = {};
-    ['seen', 'flags', 'quests'].forEach(function (k) { if (!s[k] || typeof s[k] !== 'object') s[k] = {}; });
+    ['seen', 'flags'].forEach(function (k) { if (!s[k] || typeof s[k] !== 'object') s[k] = {}; });
     if (!Array.isArray(s.log)) s.log = [];
     s.walked = s.walked | 0; s.last = s.last | 0; s.met = s.met | 0;
     return s;
@@ -255,7 +253,6 @@
     if (fx.flag) s.flags[fx.flag] = day();
     if (fx.unflag) delete s.flags[fx.unflag];
     put(s);
-    if (fx.quest) out.quest = fx.quest;
     if ((fx.wound || fx.leaves || fx.open || fx.home || fx.boss || fx.scatter) && root.BohemiaRoadMore && root.BohemiaRoadMore.apply) {   /* __THE_ROAD_MORE__ (fx.scatter: WORLD 20 12/2, the band seen leaving) */
       try { root.BohemiaRoadMore.apply(fx, ctx, out); } catch (e) { root.__ROADEV_ERR = String(e && e.message || e); } }
     if (fx.fight) out.fight = fightFor(fx.fight, ctx);
@@ -439,9 +436,6 @@
       return true;
     };
     ((EV && EV.events) || []).forEach(function (e) { if (ok(e)) out.push(e); });
-    if (SQ) Object.keys(SQ.quests).forEach(function (qid) { var Q = SQ.quests[qid], m = Q.meet || {}; if (s.quests[qid]) return;
-      var nd = { min_day: m.min_day }; Object.keys(m.needs || {}).forEach(function (k) { nd[k] = m.needs[k]; });
-      var e = { id: 'quest:' + qid, quest: qid, where: m.where, when: m.when, weight: m.weight || 3, once: true, needs: nd, on: m.on || null }; if (ok(e)) out.push(e); });
     return out;
   }
   function pickOne(list) {
@@ -456,27 +450,11 @@
     try { if (root.BohemiaMapCamp && root.BohemiaMapCamp.on && root.BohemiaMapCamp.on()) return true; } catch (e) {}   /* FIXES 2 11/14 (ask row 606): the road never talks over a standing camp, shown or not */
     return false;
   }
-  /* CONTENT 2: THE SCAVENGE ACTION IN A TOWN. The settlement posts its lot search ({type:'BOHEMIA_SETTLEMENT', act:'scavenge',
-     place}); a side quest whose meet is on: 'scavenge' is met on the first block out of that town (the one who saw you come out of
-     the lot), never the first minute, once. */
-  root.addEventListener && root.addEventListener('message', function (ev) {
-    var d = ev && ev.data; if (!d || d.type !== 'BOHEMIA_SETTLEMENT' || d.act !== 'scavenge') return;
-    var s = st(); s.scav = { place: String(d.place || ''), day: day(), used: false }; put(s); root.__ROADEV_SCAV = s.scav;
-  });
   /* THE FIRST REAL MINUTE, IN ONE PLACE (FIXES 6, 11/28, rule 495(b)): the director's first_minute_s (60, the second votes: nothing
      happens in the first minute), counted from when this director came up (T0). step, the scavenge meet and status() read it; before,
      step read the data and the scavenge meet its own 60000, and a checker could only guess the clock from outside (the alpha's frame
      loads this file 7 to 9 s in, so a check stepping at the frame's 62 s stepped inside the minute) */
   function firstMinuteLeft() { var D = (EV && EV.director) || {}; return Math.max(0, (D.first_minute_s == null ? 60 : D.first_minute_s) * 1000 - (Date.now() - T0)); }
-  function scavMeet(s) {
-    if (!SQ || !s.scav || s.scav.used || day() - (s.scav.day | 0) > 1 || firstMinuteLeft() > 0) return false;
-    var qid = Object.keys(SQ.quests).filter(function (k) { var m = SQ.quests[k].meet || {}; return m.on === 'scavenge' && !s.quests[k] && (!m.min_day || day() >= m.min_day); })[0];
-    s.scav.used = true; put(s); if (!qid) return false;
-    s.seen['quest:' + qid] = day(); s.met++; s.log.push({ id: 'quest:' + qid, day: day(), at: at(), on: 'scavenge' }); put(s);
-    root.__ROADEV_MET = (root.__ROADEV_MET || []).concat(['quest:' + qid]);
-    try { if (typeof travelInterrupt === 'function') travelInterrupt('event'); } catch (e) {}
-    return questBegin(qid, { town: s.scav.place || nearTown() || 'the town' });
-  }
   function step() {
     if (!EV || root.__ROADEV_OFF) return false;
     /* A SCRIPTED BROWSER IS NOT A PLAYER (CONTENT 11/2, measured: every_job_kind_gate's walks to a town stalled under a road card
@@ -489,7 +467,6 @@
     try { if (root.retreatQuiet && root.retreatQuiet()) return false; } catch (e) {}   /* __EVERYONE_IN_THE_FIGHT_HOLDS__ (RUN SEVEN, rule 413(i)(j)): no road card in the half day after a retreat */
     try { if (typeof root.townGround === 'function' && root.townGround(city.x, city.y)) return false; } catch (e) {}   /* rule 381, 273: a walk into a settlement is never stopped by a card on its ground */
     var s = st(), D = EV.director || {}; s.walked++;
-    if (s.scav && !s.scav.used && scavMeet(s)) { s = st(); s.last = s.walked; put(s); return true; }
     var gate = firstMinuteLeft() > 0 || day() < (D.first_day_min || 0)
       || s.walked - s.last < (D.gap_blocks || 22) || Math.random() >= (root.__ROADEV_CHANCE != null ? root.__ROADEV_CHANCE : (D.chance_per_block || 0.06));
     if (gate) { put(s); return false; }
@@ -501,12 +478,10 @@
   function fire(id) {
     if (!EV) return false;
     var e = null; (EV.events || []).forEach(function (x) { if (x.id === id) e = x; });
-    var qid = /^quest:/.test(id) ? id.slice(6) : null;
-    if (!e && !(qid && SQ && SQ.quests[qid])) return false;
+    if (!e) return false;
     var s = st(); s.seen[id] = day(); s.met++; s.log.push({ id: id, day: day(), at: at() }); s.log = s.log.slice(-60); put(s);
     root.__ROADEV_MET = (root.__ROADEV_MET || []).concat([id]);
     try { if (typeof travelInterrupt === 'function') travelInterrupt('event'); } catch (e2) {}
-    if (qid) { var Qm = SQ.quests[qid].meet || {}; questBegin(qid, ctxOf(Qm.needs, s) || { town: nearTown() || 'the next town' }); return true; }
     var who = e.who || {}, cx = ctxOf(e.needs, s) || { town: nearTown() || 'the next town' };
     card({ look: fill(who.look, cx), name: fill(who.name, cx), from: fill(who.from, cx), text: fill(e.says, cx), head: e.head ? fill(e.head, cx) : 'ON THE ROAD', opts: (e.opts || []).slice(0, 3).map(function (o) {
       return { t: fill(o.t, cx), tag: tagOf(o, cx), off: !needOk(o.need), fn: function () { chose(e, o, cx); } }; }) });
@@ -519,122 +494,18 @@
     var s = st(); s.log.push({ id: e.id, chose: o.t, day: day() }); s.log = s.log.slice(-60); put(s);
     root.__ROADEV_CHOSE = (root.__ROADEV_CHOSE || []).concat([{ id: e.id, t: o.t, got: r.got }]);
     happened((who.name || 'Someone') + ' on the road: ' + o.t);
-    if (r.say && (r.fight || r.quest || !QUIET.on)) feed('@theroad', (who.name ? who.name + ': ' : '') + r.say);   /* the quiet card below posts its own line */
+    if (r.say && (r.fight || !QUIET.on)) feed('@theroad', (who.name ? who.name + ': ' : '') + r.say);   /* the quiet card below posts its own line */
     if (r.fight) { close(false); return; }
-    if (r.quest) { close(false); questBegin(r.quest); return; }
     card({ quiet: true, look: who.look, name: who.name, from: who.from, text: r.say || '...', got: r.got, head: 'ON THE ROAD', opts: [{ t: 'GO ON', fn: function () { close(); } }] });   /* __A_QUIET_EVENT_IS_A_POST__: his answer, nothing to decide */
   }
 
-  /* ======================= THE SIDE QUESTS ======================= */
-  function person(Q, role, c) { var P = (Q.people && Q.people[role]) || { name: String(role).toUpperCase(), look: 'faction_homeless' };
-    return c ? { name: fill(P.name, c), look: P.look, from: fill(P.from, c) } : P; }
-  function qctx(qid) { try { var q = st().quests[qid]; return (q && q.ctx) || null; } catch (e) { return null; } }
-  function spotFrom(x, y, b) {
-    b = b || [6, 12];
-    for (var i = 0; i < 48; i++) {
-      var D = DIRS8[Math.floor(Math.random() * 8)], r = b[0] + Math.floor(Math.random() * (b[1] - b[0] + 1)), cx = x + D[0] * r, cy = y + D[1] * r;
-      try { if (!cityWalkable(cx, cy) || loopTownAt(cx, cy, 1)) continue; if (!cityRoute(city.x, city.y, cx, cy)) continue; } catch (e) { continue; }
-      return [cx, cy];
-    }
-    return null;
-  }
-  function questBegin(qid, cx) {
-    var Q = SQ && SQ.quests[qid]; if (!Q) return false;
-    var s = st(), w = at(); s.quests[qid] = { stage: 10, at: { x: w[0], y: w[1] }, node: Q.start, know: {}, seen: {}, spots: {}, mark: null, began: day(), ctx: cx || { town: nearTown() || 'the next town' } }; put(s);
-    root.__ROADEV_QUESTS = (root.__ROADEV_QUESTS || []).concat([qid]);
-    happened('Met someone on the road: ' + person(Q, Q.nodes[Q.start].who, qctx(qid)).name + '.');
-    node(qid, Q.start);
-    return true;
-  }
-  function node(qid, nid) {
-    var Q = SQ.quests[qid], s = st(), q = s.quests[qid], N = Q.nodes[nid]; if (!q || !N) { close(); return; }
-    q.node = nid; q.seen[nid] = 1; q.mark = null; put(s);
-    var P = person(Q, N.who, q.ctx);
-    var opts = N.opts.length ? N.opts.slice(0, 4).map(function (o) { return { t: o.silent ? o.t : '“' + o.t + '”', fn: function () { pick(qid, nid, o); } }; })
-      : [{ t: 'Go.', fn: function () { after(qid, nid); } }];   /* draft:true: the talk ends on what the world does next */
-    card({ look: P.look, name: P.name, from: P.from, text: N.says.join('\n\n'), head: String(Q.title || '').toUpperCase(), opts: opts });
-  }
-  function pick(qid, nid, o) {
-    var Q = SQ.quests[qid], s = st(), q = s.quests[qid]; if (!q) return close();
-    (o.learn || []).forEach(function (k) { q.know[k] = 1; });
-    root.__ROADEV_CHOSE = (root.__ROADEV_CHOSE || []).concat([{ id: 'quest:' + qid, node: nid, t: o.t }]);
-    if (o.stage != null) { q.stage = Math.max(q.stage, o.stage); put(s); var S = Q.stages[o.stage]; if (S && S.end) return done(qid, o.stage); }
-    put(s);
-    if (!o.to || o.to === 'END') return after(qid, nid);
-    var M = Q.nodes[o.to]; if (!M) return after(qid, nid);
-    if (M.who === Q.nodes[nid].who) return node(qid, o.to);
-    goTo(qid, o.to);
-  }
-  function entryMin(e) { var m = /stage>=(\d+)/.exec(e || ''); return m ? +m[1] : null; }
-  function knowsOk(e, q) { var r = /knows:([a-z_0-9]+)/g, m, ok = true; while ((m = r.exec(e || ''))) if (!q.know[m[1]]) ok = false; return ok; }
-  function after(qid, nid) {
-    var Q = SQ.quests[qid], s = st(), q = s.quests[qid]; if (!q) return close();
-    var cur = Q.nodes[nid].who;
-    if (q.stage < (Q.go || 20)) q.stage = Q.go || 20;
-    put(s);
-    var c = Object.keys(Q.nodes).filter(function (id) { var N = Q.nodes[id], m = entryMin(N.entry); return N.entry && !q.seen[id] && m != null && m >= (Q.go || 20) && knowsOk(N.entry, q); });
-    var other = c.filter(function (id) { return Q.nodes[id].who !== cur; })[0], same = c.filter(function (id) { return Q.nodes[id].who === cur; })[0];
-    var nx = other || same;
-    if (!nx) { q.done = q.stage; q.end = 'LEFT'; put(s); close(); say('That one is over. Nobody pays for it.'); return; }   /* draft:true */
-    if (Q.nodes[nx].who === cur) return node(qid, nx);
-    goTo(qid, nx);
-  }
-  /* CONTENT 2: the second person waits where the map already has something: at a boss's sign (near: 'boss_sign', reading it is
-     WORLD TWO's own step), by the raided town's gate (near: 'raided'), on the roaming party's road (near: 'party'); else spotFrom */
-  function spotNear(q, pl) {
-    var c = q.ctx || {}, x = null, y = null;
-    if (pl.near === 'boss_sign') { var b = bossSign('any'); if (b) { x = b.sx; y = b.sy; } else if (c.sx != null) { x = c.sx; y = c.sy; } }
-    else if (pl.near === 'party' && c.px != null) { x = c.px; y = c.py; }
-    else if (pl.near === 'raided' && c.raided) { try { var bs = ctBases() || {}, k = Object.keys(bs).filter(function (n) { return n.toUpperCase().indexOf(String(c.raided).toUpperCase()) >= 0; })[0]; if (k) { x = bs[k].x | 0; y = bs[k].y | 0; } } catch (e) {} }
-    if (x == null) return null;
-    if (pl.near === 'boss_sign') { try { if (cityWalkable(x, y) && cityRoute(city.x, city.y, x, y)) return [x, y]; } catch (e) {} }
-    return spotFrom(x, y, pl.blocks || [1, 3]);
-  }
-  function goTo(qid, nid) {
-    var Q = SQ.quests[qid], s = st(), q = s.quests[qid], role = Q.nodes[nid].who, giver = Q.nodes[Q.start].who, pl = (Q.places && Q.places[role]) || {}, P = person(Q, role, q.ctx);
-    var sp = q.spots[role] || (role === giver ? [q.at.x, q.at.y] : spotNear(q, pl) || spotFrom(q.at.x, q.at.y, pl.blocks));
-    if (!sp) { put(s); return node(qid, nid); }   /* no place reachable: they are here after all, never a quest stranded */
-    q.spots[role] = sp; q.node = nid; q.mark = { x: sp[0], y: sp[1], name: String(fill(pl.name, q.ctx) || P.name).toUpperCase(), act: String(pl.act || 'FIND').toUpperCase() }; put(s);
-    close(false);
-    var w = at(), far = cheb(sp[0], sp[1], w[0], w[1]);
-    say(q.mark.act + ': ' + q.mark.name + ', ' + far + ' blocks. It is marked on the map.');   /* draft:true */
-    feed('@theroad', Q.title + ': ' + q.mark.act.toLowerCase() + ', ' + q.mark.name.toLowerCase() + '.');
-    try { render(); } catch (e) {}
-  }
-  function done(qid, n) {
-    var Q = SQ.quests[qid], s = st(), q = s.quests[qid], S = Q.stages[n] || {};
-    q.done = n; q.end = S.end; q.mark = null; put(s);
-    var N = Q.nodes[q.node] || {}, P = person(Q, N.who || Q.nodes[Q.start].who, q.ctx);
-    var r = apply(fillFx(S.fx || {}, q.ctx), { id: 'quest:' + qid, name: P.name, why: 'side quest: ' + Q.title, ending: true });   /* JOBS 8: a good ending is a job done for the town */
-    root.__ROADEV_QDONE = (root.__ROADEV_QDONE || []).concat([{ id: qid, stage: n, end: S.end, got: r.got, fight: !!r.fight }]);
-    happened(Q.title + ': ' + (S.log || 'done.'));
-    feed('@thecrew', S.log || (Q.title + ', done.'));   /* the quest's own @LOG line, the journal on the phone */
-    if (r.fight) { close(false); return; }   /* CONTENT 2: an ending that is a fight (their blood is in its pay): the fight's own end says what it paid */
-    var qgot = (r.got && r.got.length) ? ' (' + r.got.join(', ') + ')' : '';
-    card({ quiet: true, post: (r.say || qgot) ? { who: '@theroad', txt: P.name + ': ' + (r.say || String(Q.title || '') + (S.end === 'FAIL' ? ', over.' : ', done.')) + qgot } : null,   /* __A_QUIET_EVENT_IS_A_POST__: the ending, nothing to decide; its log line is already @thecrew's post above */
-      look: P.look, name: P.name, from: P.from, text: (S.log || '...') + (r.say ? '\n\n' + r.say : ''), got: r.got, head: String(Q.title || '').toUpperCase() + (S.end === 'FAIL' ? ' · OVER' : ' · DONE'), opts: [{ t: 'GO ON', fn: function () { close(); } }] });
-  }
-  function places() {
-    var s = st(), out = []; if (!SQ) return out;
-    Object.keys(s.quests).forEach(function (qid) { var q = s.quests[qid]; if (q && q.mark && q.done == null) out.push({ id: 'quest:' + qid, name: q.mark.name, act: q.mark.act, x: q.mark.x, y: q.mark.y, town: false }); });
-    return out;
-  }
-  function here(x, y) { return places().some(function (p) { return cheb(x, y, p.x, p.y) <= 1; }); }
-  function arrived(x, y) {
-    if (!SQ || UP) return false; var s = st(), hit = null;
-    Object.keys(s.quests).forEach(function (qid) { var q = s.quests[qid]; if (!hit && q && q.mark && q.done == null && cheb(x, y, q.mark.x, q.mark.y) <= 1) hit = qid; });
-    if (!hit) return false;
-    try { if (typeof travelStop === 'function') travelStop(); } catch (e) {}
-    node(hit, s.quests[hit].node);
-    return true;
-  }
   function status() {
     var s = st();
-    return { ready: !!EV && !!SQ, events: EV ? EV.events.length : 0, quests: SQ ? Object.keys(SQ.quests).length : 0, walked: s.walked, last: s.last, met: s.met,
-      seen: Object.keys(s.seen), flags: s.flags, held: places(), questState: s.quests, card: !!UP, fighting: !!FIGHT, firstMinuteLeftMs: Math.round(firstMinuteLeft()) };
+    return { ready: !!EV, events: EV ? EV.events.length : 0, walked: s.walked, last: s.last, met: s.met,
+      seen: Object.keys(s.seen), flags: s.flags, card: !!UP, fighting: !!FIGHT, firstMinuteLeftMs: Math.round(firstMinuteLeft()) };
   }
-  root.BohemiaRoadEvents = { QUIET: QUIET, load: load, ready: function () { return !!EV && !!SQ; }, step: step, fire: fire, card: card, close: close, apply: apply, tagOf: tagOf, heardOf: heardOf, heardTag: heardTag,
-    places: places, here: here, arrived: arrived, status: status, questBegin: questBegin, data: function () { return { events: EV, quests: SQ }; }, up: function () { return !!UP; },
+  root.BohemiaRoadEvents = { QUIET: QUIET, load: load, ready: function () { return !!EV; }, step: step, fire: fire, card: card, close: close, apply: apply, tagOf: tagOf, heardOf: heardOf, heardTag: heardTag,
+    status: status, data: function () { return { events: EV }; }, up: function () { return !!UP; },
     fighting: function () { return !!FIGHT; }, held: function () { return { held: !!HELD, aside: !!(UP && UP.aside) }; } };
   load();
 })(typeof window !== 'undefined' ? window : this);

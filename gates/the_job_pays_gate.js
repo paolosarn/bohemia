@@ -208,14 +208,12 @@ function pw() {
     if (city) {
       /* Walk a REAL quest to COMPLETE in the browser, using the corpus the game
          carries, then hand it to the real bridge and read the balance back. */
-      const run = await city.evaluate(() => {
-        /* DEMO_BQ is the copy the city actually PLAYS. Deliberately not the
-           alpha's BOHEMIA_QUESTS, which lives in a different frame and feeds the
-           DIRECT tab: the point of this check is the quest a player finishes. */
-        if (typeof DEMO_BQ !== 'object' || !DEMO_BQ) return { err: 'the city has no quest sources' };
-        const key = Object.keys(DEMO_BQ).find(k => /METER_READER/.test(k));
-        if (!key) return { err: 'the meter reader is not in the city copy' };
-        const text = DEMO_BQ[key];
+      /* 12/6 (QUEST LINES TWO, rule 537(b)): the city no longer carries the old quests (DEMO_BQ is gone by his ruling: 'pop-up quests like
+         this... need to fucking go'), so the bridge is driven on the meter reader's history file, handed in, through the parser, the
+         runtime, the payday and the purse the page still carries. */
+      const meterText = fs.readFileSync(path.join(__dirname, '..', 'quests/bq/S01_THE_METER_READER.bq'), 'utf8');
+      const run = await city.evaluate((text) => {
+        if (typeof DEMO_BQ !== 'undefined') return { err: 'the city still carries the old quests (DEMO_BQ), rule 537' };
         const spec = { id: 'bq_meter_reader' };
         if (!/@DO pay/.test(text)) return { err: 'the city copy is STALE: no pay line in it' };
         const Q = BQ.parse(text);
@@ -242,7 +240,7 @@ function pw() {
         const res = BohemiaPayday.payForQuest(purse, done.state, 1, spec.id, Q);
         const after = BohemiaPurse.balances(purse);
         return { reward: done.state.reward, res: res, before: before, after: after };
-      });
+      }, meterText);
       console.log('  [on the surface] ' + JSON.stringify(run).slice(0, 260));
       ok('R3 a real quest reaches COMPLETE in the browser and carries a reward',
          !run.err && !!run.reward && Object.keys(run.reward).length === 1, run.err);

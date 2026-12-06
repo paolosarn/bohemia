@@ -41,66 +41,14 @@
 (function (root) {
   'use strict';
 
-  /* THE THREE DEMO DAYS. Chosen because the world can actually satisfy them
-     today, which is the only honest reason to pick a quest for a demo:
-       day 1  the block browns out       -> the world HAS a 12% clustered power
-                                            grid, so an unlit block is real
-       day 2  make his place solid       -> the world HAS houses with doors you
-                                            can now walk into
-       day 3  move the crate by dark     -> the world HAS districts to cross
-     Stage numbers, tags and every line of text come from the .bq files. */
-  var DAYS = [
-    {
-      day: 1, id: 'bq_meter_reader', file: 'S01_THE_METER_READER',
-      brief: 'Nine at night, every night, half this block goes brown.',
-      open: 10,
-      advance: { stage: 20, on: 'enter_building', require: 'dark' },
-      choiceAt: 20, choices: [30, 31, 32], fail: 33
-    },
-    {
-      day: 2, id: 'bq_back_door', file: 'S09_THE_BACK_DOOR',
-      brief: 'The man behind the fence wants his place solid before dark. He\'s strange about the back of it.',
-      open: 10,
-      advance: null,
-      choiceAt: 10, choiceOn: 'enter_building', choices: [20, 21], fail: 22
-    },
-    {
-      day: 3, id: 'bq_same_crate', file: 'S02_THE_SAME_CRATE_TWICE',
-      brief: 'The reds want a crate of salvaged batteries on their block by dark.',
-      open: 10,
-      advance: { stage: 20, on: 'enter_district', require: 'new' },
-      choiceAt: 20, choices: [30, 31, 32], fail: 33
-    },
-    /* DAYS 4 AND 5 (8/14). The demo plan's row 4 asks for "3-5 PLAYABLE QUESTS"
-       and three was the floor. These two are picked by the SAME honest rule the
-       first three were: the world can actually satisfy them today. Both were
-       written on 8/13-8/14 in the meter reader's exact shape (open 10, advance
-       to 20 on a world event, choose at 20 between #quiet/#notable/#reckless,
-       33 is the author's own FAIL branch for nightfall), so neither needs a
-       line of new machinery -- they are rows in this table.
-       AND BOTH ARE ABOUT WATER, which is what the valley is about. */
-    {
-      day: 4, id: 'bq_cold_room', file: 'S22_THE_COLD_ROOM',
-      brief: 'One cooled room on the block and it isn\'t cooling. Machine\'s running. Water\'s going in. Air\'s coming out. Room\'s at ninety-one and climbing.',
-      open: 10,
-      /* you have to GO IN AND LOOK at the machine; that is the whole quest.
-         No `require` -- the cold room is an afternoon problem and the world's
-         heat axis is not a thing this table can ask about yet, so asking for
-         one would be a condition that never fires. */
-      advance: { stage: 20, on: 'enter_building' },
-      choiceAt: 20, choices: [30, 31, 32], fail: 33
-    },
-    {
-      day: 5, id: 'bq_backward', file: 'S25_THE_PRESSURE_GOES_BACKWARD',
-      brief: 'Nine houses with the same bad water. They aren\'t next to each other and they aren\'t all downhill of anything.',
-      open: 10,
-      /* the sick houses are not next to each other -- crossing into somewhere
-         you have not been IS the deduction, so a NEW district is exactly the
-         beat where "they are not all downhill of anything" lands. */
-      advance: { stage: 20, on: 'enter_district', require: 'new' },
-      choiceAt: 20, choices: [30, 31, 32], fail: 33
-    }
-  ];
+  /* THE POP-UP QUESTS GO (QUEST LINES TWO, 12/6/26, VAMILY rule 537(b), Paolo 12/6 on his screenshot of THE LAST GOOD DOCTOR: 'There's
+     a bunch of like pop-up quests like this... that need to fucking go'). This table was the day loop's whole schedule: day 1 S01 THE
+     METER READER, day 2 S09 THE BACK DOOR, day 3 S02 THE SAME CRATE TWICE, day 4 S22 THE COLD ROOM, day 5 S25 THE PRESSURE GOES
+     BACKWARD, then round again. None of the 27 side quests plays again, so the schedule is EMPTY, here where it lives: specForDay
+     answers null, so no offer rings on the phone, no quest opens at a new day or on a reload, and no choice card is built. The rows
+     are in git (this file before 12/6/26) and the quests stay in quests/bq as history. His main quests (rule 555) are not day jobs;
+     they live in records/target/BOHEMIA_QUEST_LINES.json and engine/bohemia_quest_lines.js. */
+  var DAYS = [];
 
   /* the @LOG line of a stage, verbatim, straight off the parsed quest */
   function stageLog(Q, n) {
@@ -135,6 +83,9 @@
        second time after a reload. */
     var D = { V: 1, shared: shared, active: null, spec: null, Q: null, rt: null, pending: null,
               seenDistricts: {}, lastNarrated: null };
+
+    /* the text of a quest this module was handed, so the page asks the module rather than keeping a second copy (537: it holds none) */
+    D.source = function (file) { return (file && SRC[file]) || null; };
 
     D.specForDay = function (day) {
       if (!DAYS.length) return null;

@@ -35,7 +35,7 @@ const OUT = arg('--out', null), DAYS = +arg('--days', 3), JOBS = ['jk-scout-well
   const st = () => fr.evaluate(() => ({ day: loopDay(), min: T.min, at: [city.x, city.y], travel: !!TRAVEL, speed: TRAVEL_SPEED, bats: loopBats(), food: (wagonGet() || {}).food | 0, men: crewCount(),
     open: !!(LOOP.frame && LOOP.frame.style.display === 'block'), card: !!document.getElementById('roadcard'), meet: !!document.getElementById('meetcard'),
     held: LOOP.held.map(j => ({ id: j.id, plays: j.plays, li: j.li, legs: j.legs ? j.legs.length : 0, next: (window.BohemiaJobKinds && BohemiaJobKinds.nextOf(j)) || null })),
-    rq: window.BohemiaRoadEvents ? BohemiaRoadEvents.places() : [], err: window.__ROADEV_ERR || window.__JOB_ERR || null }));
+    rq: window.BohemiaQuestLinesMap ? BohemiaQuestLinesMap.places() : [], err: window.__ROADEV_ERR || window.__JOB_ERR || null }));
   /* whatever stands over the map: a person on the road (tap a choice he can afford, the first one), the meet card (ENGAGE), a fight, a town */
   const handle = async () => {
     for (let k = 0; k < 6; k++) {
@@ -117,8 +117,7 @@ const OUT = arg('--out', null), DAYS = +arg('--days', 3), JOBS = ['jk-scout-well
     R.paid = await fr.evaluate(() => window.__JOB_PAID || []);
     R.legsDone = await fr.evaluate(() => window.__JOB_LEGS || []);
     R.talks = await fr.evaluate(() => window.__JOB_TALKS || []);
-    R.qdone = await fr.evaluate(() => window.__ROADEV_QDONE || []);
-    R.qmet = await fr.evaluate(() => window.__ROADEV_QUESTS || []);
+    /* the road's side quests were retired 12/6 (rule 537); a place of the main quest (rule 555) is what rq walks to now */
     R.met = await fr.evaluate(() => window.__ROADEV_MET || []);
     R.fought = await fr.evaluate(() => window.__ROADEV_FOUGHT || []);
     R.joined = await fr.evaluate(() => window.__ROADEV_JOINED || []);
@@ -129,7 +128,7 @@ const OUT = arg('--out', null), DAYS = +arg('--days', 3), JOBS = ['jk-scout-well
   finally { await d.close(); }
   const newEv = R.events.length, jobsTaken = R.jobs.filter(j => j.took && j.took.ok && j.took.legs).length;
   R.verdict = { days: (R.end && R.start) ? R.end.day - R.start.day : null, events_met: newEv, distinct: [...new Set(R.events.map(e => e.who))].length, new_jobs_taken: jobsTaken,
-    jobs_paid: R.paid.length, quests_met: (R.qmet || []).length, quests_finished: (R.qdone || []).length, scavenged: !!R.scav, thrown: R.errors.length + (R.driverErrs || []).length };
+    jobs_paid: R.paid.length, scavenged: !!R.scav, thrown: R.errors.length + (R.driverErrs || []).length };
   console.log(JSON.stringify(R.verdict));
   console.log('events:', R.events.map(e => 'day ' + e.day + ' ' + e.who + ' -> ' + e.tapped).join(' | '));
   console.log('jobs:', JSON.stringify(R.jobs.map(j => [j.id, j.took && j.took.plays, j.took && j.took.legs])), 'paid:', JSON.stringify(R.paid), 'talks:', JSON.stringify(R.talks));

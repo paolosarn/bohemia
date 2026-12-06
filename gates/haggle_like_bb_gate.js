@@ -109,19 +109,21 @@ for (const f of fs.readdirSync(path.join(ROOT, 'quests/bq')).filter(f => f.endsW
     await new Promise(r => setTimeout(r, 250));
   }
 
-  const live = await d.fr.evaluate(() => {
+  /* 12/6 (QUEST LINES TWO, rule 537(b)): the city no longer carries the old quests; the divisor comes from the same deeds baked as
+     numbers (CT_DEED_TABLE) and the negotiation is opened on the meter reader's history file, handed in */
+  const meterText = fs.readFileSync(path.join(ROOT, 'quests/bq/S01_THE_METER_READER.bq'), 'utf8');
+  const live = await d.fr.evaluate((meterText) => {
     const o = {};
     o.costAtBoot = (typeof CT_PUSH_COST === 'number') ? CT_PUSH_COST : null;
     o.weight = (typeof BohemiaStanding !== 'undefined') ? BohemiaStanding.DEED_WEIGHT['pushed_the_price'] : undefined;
-    o.divisor = (() => { const s = []; for (const k in DEMO_BQ) s.push({ id: k, src: DEMO_BQ[k] });
-                         const r = BohemiaDeeds.loadCorpus(s); return r && r.divisor; })();
+    o.divisor = (() => { const r = BohemiaDeeds.loadWeights(CT_DEED_TABLE); return r && r.divisor; })();
     o.hasReactRow = (typeof CT_REACT !== 'undefined') && !!CT_REACT['pushed_the_price'];
     o.saw = (typeof ctReactLine === 'function') ? ctReactLine('pushed_the_price', false, 'saw') : null;
     o.heard = (typeof ctReactLine === 'function') ? ctReactLine('pushed_the_price', true, 'saw') : null;
     o.mindsUndefined = (typeof MINDS === 'undefined');
     /* push a real negotiation past the warning, on the real surface */
     const H2 = BohemiaHaggle;
-    let t = H2.open(BQ.parse(DEMO_BQ['S01_THE_METER_READER']), ctPushCostReady());
+    let t = H2.open(BQ.parse(meterText), ctPushCostReady());
     for (let i = 0; i < 3; i++) { const r = (H2.asks(t) || [])[0]; t = H2.ask(t, r ? r.id : 'x'); }
     o.delta = t.mark && t.mark.delta;
     const opinions = () => ctMindsList().map(m => BohemiaStanding.opinionOf(m, '@', ctMinuteNow()));
@@ -130,7 +132,7 @@ for (const f of fs.readdirSync(path.join(ROOT, 'quests/bq')).filter(f => f.endsW
     o.witnesses = pub ? pub.witnesses : 0;
     o.after = opinions();
     return o;
-  });
+  }, meterText);
 
   ok('*** the cost is derived AT BOOT, not only when something asks for it ***'
      + ' (' + live.costAtBoot + ')', typeof live.costAtBoot === 'number' && live.costAtBoot < 0);

@@ -10625,6 +10625,13 @@ GATES = [
      "(engine/bohemia_ambitions.js): the first list Battle Brothers' first screen, passed unpaid, kept +100 once, dropped not on the next list, Make Nobles Aware after two kept "
      "and 800; P1 planted; G3 the files; G4 on his phone, the demo upright with real taps: day 2 his best man asks, the phone lists, a tap picks, a place put down keeps it, "
      "+100 FOLLOWERS. GOAL_FILES=1 the node legs, GOAL_SHOT=dir the pictures (records/BOHEMIA_JOBS_SIX_THE_COMPANYS_NEXT_GOAL_12_5_26.md). About 2 min", True),
+    ('THE POP-UP QUESTS GO', ['node', 'gates/the_popup_quests_go_gate.js'],
+     "QUEST LINES TWO gate, 12/6 (VAMILY rule 537(b)(e), Paolo on his screenshot of THE LAST GOOD DOCTOR: 'pop-up quests like this... need to fucking go'). G1 the road "
+     "plays no side quest (no file, no questBegin, no quest place on the map); G2 the demo quests' schedule is empty, engine and city copy; G3 no line of the 37 old "
+     "quests in the city page, slices/*.js, engine/*.js or the game's records/target JSON, the DIRECT tab's bench the only copy in the alpha and the demo; G4 the deed "
+     "scale keeps (83 deeds the same weight read from quests/bq and baked as numbers, divisor 10, push cost -12, rung step 2; the city carries the file); P1 planted; "
+     "G5 on his phone, the demo upright: no DEMO_BQ, the scale in his table, five days with no day job, the doctor asked for by name does not come, a road told to stop "
+     "him every chance meets only road events. PQ_FILES=1 the file legs (records/BOHEMIA_QUEST_LINES_TWO_THE_POPUP_QUESTS_GO_12_6_26.md). About 2 min", True),
     ('THE QUEST LINES', ['node', 'gates/the_quest_lines_gate.js'],
      "QUEST LINES ONE gate, 12/6 (VAMILY rules 525, 526 LOCKED: 'I want all these quests very morbid... now it's about to get MORBID REALISTIC'; 9/20 a quest is people, "
      "places and things; rules 355, 455 the voice). Q1 every line in records/target/BOHEMIA_QUEST_LINES.json valid against engine/bohemia_quest_lines.js; Q2 the voice on "

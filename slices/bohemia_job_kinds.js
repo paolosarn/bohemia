@@ -1780,7 +1780,6 @@
   function arrived(x, y) {
     var H = held();
     for (var i = 0; i < H.length; i++) { var f = ARRIVE[H[i].plays]; if (f && f(H[i], x, y) === true) return true; }
-    try { if (root.BohemiaRoadEvents && BohemiaRoadEvents.arrived(x, y)) return true; } catch (e) {}   /* CONTENT 11/2: a side quest's person, met where they wait */
     return false;
   }
   /* 3. A STEP of his: the cargo follows, the packs and the raiders move; true = a fight started */
@@ -1855,7 +1854,6 @@
       if (j.plays === 'recover-return' && j.stage === 'get' && cheb(x, y, j.spot.x, j.spot.y) <= 1) return true;
       if (j.plays === 'patrol' && j.band && cheb(x, y, j.band.x, j.band.y) <= 1) return true;
       if (j.legs && j.stage === 'legs') { var Lh = legNow(j); if (Lh && Lh.go !== 'client' && !Lh.town && cheb(x, y, Lh.x, Lh.y) <= 1) return true; } }   /* CONTENT 11/2: LEGS */
-    try { if (root.BohemiaRoadEvents && BohemiaRoadEvents.here(x, y)) return true; } catch (e) {}   /* CONTENT 11/2: a side quest's place */
     return false;
   }
   /* the clock a block costs: the caravan's pace while cargo walks with him */
@@ -2051,7 +2049,6 @@
     /* every job he holds, today's crew job too: where it sends him next, named and marked (rule 164 item 3) */
     var marks = []; try { (LOOP.held || []).forEach(function (j) { try { var m = markNext(j, ox, oy, bt); if (m) marks.push(m); } catch (e) { window.__JOB_DRAW_ERR = String(e && e.message || e); } }); } catch (e) {}
     try { marks = marks.concat(markPhone(ox, oy, bt)); } catch (e) { window.__JOB_DRAW_ERR = String(e && e.message || e); }
-    try { if (root.BohemiaRoadEvents) BohemiaRoadEvents.places().forEach(function (p) { var m = markPlace(p, ox, oy, bt, function (box, cell) { HITS.push(liveHit({ job: null, quest: p.id, cell: cell }, box)); }, p.id, false); if (m) marks.push(m); }); } catch (e) { window.__JOB_DRAW_ERR = String(e && e.message || e); }   /* CONTENT 11/2: the side quests' places, marked like a job's */   /* [eyes: the place in the dark]: the lit card's town and where it goes */
     try { if (root.BohemiaQuestLinesMap) BohemiaQuestLinesMap.places().forEach(function (p) { var m = markPlace(p, ox, oy, bt, function () {}, p.id, false); if (m) marks.push(m); }); } catch (e) { window.__JOB_DRAW_ERR = String(e && e.message || e); }   /* QUEST LINES ONE 12/6 (rule 525): a town where somebody of a quest line waits for him, ringed like a job's town (a town names itself; a tap on it walks there as always) */
     window.__JOB_MARKS = marks;
   }

@@ -51,7 +51,9 @@ const CLAIMS = [
   ['__SAVE_V2__',                   '"make the save iPhone-proof" -- no one-byte probe, no time machine'],
   ['__SAVE_FLUSH_IOS__',            '...and switching apps mid-run no longer eats the last move'],
   ['__DAY_LOOP__',                  '"close the game day loop end to end" -- wake, sixteen hours, nightfall, reckon'],
-  ['DEMO_BQ=',                      '...and the canon quests are IN it, in their own words'],
+  /* 12/6 (QUEST LINES TWO, rule 537(b)): the old quests left by his ruling ('pop-up quests like this... need to fucking go'); the
+     claim that they are IN it became false on purpose, and what stays is the scale their deeds set, as numbers */
+  ['__THE_DEED_SCALE__',            '...the old quests are gone (rule 537) and the deed scale they set stays, as numbers'],
   ['__COLD_BOOT__',                 'the game starts in 3s on a dead signal, not 16s of white screen'],
   ['__YOUR_HOUSE__',                '"my house isn\'t labeled" -- HOME is a real house, and you wake in it'],
   ['__PHONE_IN_POCKET__',           '"the Phone app we worked so hard for isn\'t implemented" -- it is now, in the run'],

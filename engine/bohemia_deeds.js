@@ -200,24 +200,37 @@
      any filesystem call so the same function runs in node and in a browser page
      with the quests inlined. */
   function loadCorpus(sources) {
-    var deeds = [];
+    var deeds = [], labels = {};
     for (var i = 0; i < sources.length; i++) {
       deeds = deeds.concat(scanQuest(sources[i].src, sources[i].id));
     }
+    for (var d = 0; d < deeds.length; d++) labels[deeds[d].kind] = deeds[d].label;
+    return weigh(deeds, labels);
+  }
+  /* THE ONE FORMULA, for a corpus read from .bq text (loadCorpus) and for the same deeds baked into a numbers table (loadWeights).
+     FILL HIS TABLE. standing.js exports DEED_WEIGHT by reference and ships it empty; this is the only thing in the codebase that puts
+     quest rows in it, and every row traces to a stage of a .bq file. */
+  function weigh(deeds, labels) {
     var maxAbs = 0;
     for (var k = 0; k < deeds.length; k++) maxAbs = Math.max(maxAbs, Math.abs(deeds[k].delta));
     var divisor = maxAbs ? (maxAbs / RUNG_STEP) : 1;
-
-    /* FILL HIS TABLE. standing.js exports DEED_WEIGHT by reference and ships it
-       empty; this is the only thing in the codebase that puts rows in it, and
-       every row traces to a line number in one of his .bq files. */
-    var labels = {};
-    for (var d = 0; d < deeds.length; d++) {
-      S.DEED_WEIGHT[deeds[d].kind] = deeds[d].delta / divisor;
-      labels[deeds[d].kind] = deeds[d].label;
-    }
-    LABELS = labels;
+    for (var d = 0; d < deeds.length; d++) S.DEED_WEIGHT[deeds[d].kind] = deeds[d].delta / divisor;
+    LABELS = labels || {};
     return { deeds: deeds, divisor: divisor, maxAbs: maxAbs, rungStep: RUNG_STEP, count: deeds.length };
+  }
+  /* THE POP-UP QUESTS GO (QUEST LINES TWO, 12/6/26, VAMILY rule 537(b)): the 27 side quests no longer play, so the game no longer
+     carries their text; what it keeps is the SCALE they set, so nothing he has earned moves. records/target/BOHEMIA_DEED_WEIGHTS.json
+     holds their 83 deeds as numbers only (kind, quest, stage, faction, delta, clout; no words), baked from quests/bq by
+     tools/bohemia_deed_weights_bake.js; this puts them in his table through the same formula. No labels: sayWhy says nothing for a
+     quest that no longer plays (null is the honest empty, see sayWhy), so no line of the old quests reaches the screen this way. */
+  function loadWeights(table) {
+    var rows = (table && table.deeds) || [], deeds = [];
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      deeds.push({ quest: r.quest, stage: r.stage, faction: r.faction, delta: r.delta, clout: r.clout == null ? null : r.clout,
+                   kind: 'q:' + r.quest + ':' + r.stage + '@' + r.faction });
+    }
+    return weigh(deeds, null);
   }
   var LABELS = {};
 
@@ -306,7 +319,7 @@
 
   var API = {
     reachOf: reachOf, hopsFor: hopsFor, cloutWeight: cloutWeight,
-    scanQuest: scanQuest, loadCorpus: loadCorpus,
+    scanQuest: scanQuest, loadCorpus: loadCorpus, loadWeights: loadWeights,
     publish: publish, publishStage: publishStage, sayWhy: sayWhy,
     sameFaction: sameFaction,
     RUNG_STEP: RUNG_STEP,
