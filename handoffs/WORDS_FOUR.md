@@ -7,7 +7,28 @@
 # NOT THIS LANE: the towns, shops, crew screen, phone and help (WORDS FIVE); the quests (QUEST LINES TWO); the homework sheets and
 # THE VOICE page (WORDS THREE, handoffs/WORDS_TWO.md).
 
-WORDS FOUR (words-four-01gkdyuvyp): 12/6 LATEST -- BUILD 12/6zzi - THE ROAD TALKS LIKE PEOPLE, BUILT, NOT YET SEEN
+WORDS FOUR (words-four-01gkdyuvyp): 12/6 LATEST -- BUILD 12/6zzo - YOUR MEN CURSE, BUILT, NOT YET SEEN
+(rules 553, 552, 539; ask rows 976, 974, 960; his 10/24 'oh fuck they got shot'). Research: the same record (rule 556).
+(1) HIS MEN IN A FIGHT (records/target/bb/crew_voices.json), by tools/bohemia_words_four_crew.py (the one source; --check):
+his 11 answers word for word (Ka-ching, you piece of shit; DESI! FUCK!; the starred boots; We lost. Get up. We need to count
+what's left.; the toll paid in full and then some; 'remove lucrative'; his YES on our tries: the fucking man, grab their shit, I
+fucking got him, we got the fuck out, that motherfucker and every one of his boys). Then a curse where a man would: a friend
+going down gets one from nearly every kind of man, then a miss, a kill, too many of them, losing. Hothead, bruiser, kid,
+sergeant, hustler the most; the believer never; the quiet man once ('{name}. Fuck.'). Curses 0 -> 43 of 589 mid-fight and
+0 -> 10 of 450 after. The two lines with no verb made whole. Only the English lists: the Spanglish twins untouched (355(a)).
+Both fight mouths opened on his 12/6 word and marked. THE VOICE HOLDS 11/0 (6 of 15 mouths open).
+(2) THE SURVIVOR'S WORD gate: its 12-word cap now lets his own VOTE lines through (the starred boots run 19 words), 6/0.
+THE CREW'S COMMENTARY 10/0. THE OLD WORDS SHRINK: pin 72, floors for both fight mouths.
+(3) VOTE card words-four-his-men-curse-12-6: three lines caught on the real fight page on AUTO as his men said them
+('Fuck! They got Teo! Kill them all!'), tools/bohemia_words_four_crew_shots.js. VOTE TAB 66/0.
+NOT MINE, STILL RED ON MAIN: the language gate's feed Spanglish twins (183 vs 171; the feed is WORDS FIVE's).
+NEXT: c. the job board (never 'it pays', 20 lines; his old woman's shape; the YES tries 6.1, 7.7, 8.2, 8.3; sheet nine waits;
+keep JOBS 5's ONE TRUE COUNT let_go true when that mouth opens), d. the real places and his second, e. rule 554's who in each
+door, then more curses in the fight's other moments (their turn, last stand) if he asks for more.
+[bb Battle Brothers' men swear when a brother falls; ours do now]
+[analog horror: 'I was RIGHT next to Desi! Get those motherfuckers!' (caught on AUTO)]
+
+WORDS FOUR (words-four-01gkdyuvyp): 12/6 -- BUILD 12/6zzi - THE ROAD TALKS LIKE PEOPLE, BUILT, NOT YET SEEN
 (rules 539, 552, 553, 537(d); ask rows 960, 974, 976). Research: the same record (rule 556).
 (1) THE ROAD EVENTS (records/target/BOHEMIA_ROAD_EVENTS.json), rewritten by tools/bohemia_words_four_road.py (the one source; re-run
 it to change a line, --check to verify): 55 strangers' lines and 113 answers after his choice. HIS 14 FIRST, word for word (only

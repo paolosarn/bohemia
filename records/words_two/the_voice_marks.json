@@ -2528,5 +2528,369 @@
    "second": null,
    "by": "WORDS FOUR 12/6, read and kept"
   }
+ ],
+ "fight: his men mid-fight": [
+  {
+   "line": "Yeah! Feel that, motherfucker?",
+   "scary": "a threat",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Hit the fucking man, not the air!",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Are you fucking kidding me?",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Stay the fuck down!",
+   "scary": "a threat",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Fuck! They got {name}! Kill them all!",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "{name}! Oh, they're fucking DEAD for that.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "I was RIGHT next to {name}! Get those motherfuckers!",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Come on then, you pieces of shit!",
+   "scary": "a threat",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Well, the air is dead now.",
+   "scary": "desperate",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "{name}'s down. Great. Fucking perfect.",
+   "scary": "desperate",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "The math is shit today.",
+   "scary": "desperate",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Oh shit, we're gonna die.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "{name}! Oh fuck. Oh fuck.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "That's too many. Way too fucking many.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Not funny. Fuck. They got {name}.",
+   "scary": "desperate",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "{them} on {us}? Who planned this shit?",
+   "scary": "desperate",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Shit, we lost {name}. Don't stop.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "There's too damn many to rush. Hold.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "OH FUCK! {name} is DOWN!",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "So damn close!",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Ka-ching, you piece of shit.",
+   "scary": "a threat",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Shit. That's money in the dirt.",
+   "scary": "desperate",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Fuck! We need {name}, he owes me!",
+   "scary": "desperate",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "{name}. Fuck.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "I fucking got him! Did you see that?!",
+   "scary": "a threat",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "He moved! That's not fucking fair.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Oh fuck, they shot {name}! They actually shot him!",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Oh shit, this is a lot of guys.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Again, goddamn it! Faster!",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Man down! Fuck! {name} is down!",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Hold together, damn it! Back to back!",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "There's {them} of them, all in the same ugly jacket.",
+   "scary": "desperate",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They hurt {name}. Those fucking animals.",
+   "scary": "desperate",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "{name}'s down. Fuck. This was planned.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Somebody's fucking jamming us.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Guns. I fucking hate guns.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Sit your ass down.",
+   "scary": "a threat",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "They hit {name}?! Who the fuck did that? WHO?",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "{name}! FUCK!",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Everyone get close. Shit. Close.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Fuck. They took {name}. Bad hand.",
+   "scary": "desperate",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Shit. Bad beat.",
+   "scary": "desperate",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "No. Fuck. Not {name}. Not again.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Shit, not again.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "There's {them} of them between us and home.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Fuck, not {name}. He had plans.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  }
+ ],
+ "fight: the survivor after": [
+  {
+   "line": "Where's my fucking gun? Where's everybody's gun?",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We didn't run, we got the fuck out. There's a difference.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "These nice boots my size. I'm surprised this retard survived this long without a bounty on his toes.",
+   "scary": "a threat",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Well. That went exactly as shitty as it looked.",
+   "scary": "desperate",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "I told you that was a bad idea. I fucking told you.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Well, that's a story nobody's telling. Ever. Holy shit.",
+   "scary": "desperate",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We lost. Get up. We need to count what's left.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "{name}'s share splits between us now. Sad.",
+   "scary": "a threat",
+   "second": "funny",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "This shit isn't how the movies go.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "We pray for them later. Grab their shit first.",
+   "scary": "a threat",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "{by} beat us once. Fucking once.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "{by} did this. I'm gonna find that motherfucker and every one of his boys.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Who the fuck hit me? I want names.",
+   "scary": "desperate",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  },
+  {
+   "line": "Looks like we paid the toll in full and then some.",
+   "scary": "a threat",
+   "second": "serious",
+   "by": "WORDS FOUR 12/6"
+  }
  ]
 }

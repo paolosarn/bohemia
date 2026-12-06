@@ -54,7 +54,7 @@
       "Put him DOWN!",
       "That's what I'm talking about!",
       "Again! Hit him again!",
-      "Yeah! Feel that?"
+      "Yeah! Feel that, motherfucker?"
      ],
      "sp": [
       "Eso, cabrón! Again!",
@@ -63,8 +63,8 @@
     },
     "miss": {
      "en": [
-      "Are you kidding me?",
-      "Hit the man, not the air!",
+      "Are you fucking kidding me?",
+      "Hit the fucking man, not the air!",
       "Come ON.",
       "That was right there!"
      ],
@@ -86,7 +86,7 @@
     "kill": {
      "en": [
       "Who's next?!",
-      "Stay down!",
+      "Stay the fuck down!",
       "One less. Who wants it?",
       "Next one. Come on."
      ],
@@ -96,15 +96,15 @@
     },
     "man_down": {
      "en": [
-      "They got {name}! Kill them all!",
-      "{name}! Oh, they're DEAD for that.",
+      "Fuck! They got {name}! Kill them all!",
+      "{name}! Oh, they're fucking DEAD for that.",
       "{name} is down! Make them pay!"
      ],
      "sp": [
       "They got {name}, chingado! Make them pay!"
      ],
      "near": [
-      "I was RIGHT next to {name}! Get them!",
+      "I was RIGHT next to {name}! Get those motherfuckers!",
       "{name} fell on my boots. They're done."
      ]
     },
@@ -130,7 +130,7 @@
     },
     "their_turn": {
      "en": [
-      "Come on then!",
+      "Come on then, you pieces of shit!",
       "Let them come.",
       "Bring it!"
      ],
@@ -206,7 +206,7 @@
     },
     "wipe": {
      "en": [
-      "Where is my gun. Where is everybody's gun.",
+      "Where's my fucking gun? Where's everybody's gun?",
       "{by} took our stuff. We're getting it back."
      ],
      "sp": []
@@ -232,7 +232,7 @@
     },
     "ran": {
      "en": [
-      "We didn't run. We relocated. Loudly.",
+      "We didn't run, we got the fuck out. There's a difference.",
       "I left my hat. I'm going back for it."
      ],
      "sp": [
@@ -260,7 +260,7 @@
     "miss": {
      "en": [
       "Wind, probably.",
-      "The air is dead now.",
+      "Well, the air is dead now.",
       "Classic.",
       "Nice try."
      ],
@@ -292,7 +292,7 @@
     "man_down": {
      "en": [
       "{name}'s down. That's bad.",
-      "{name}. Great. Perfect.",
+      "{name}'s down. Great. Fucking perfect.",
       "Well. They got {name}."
      ],
      "sp": [
@@ -306,7 +306,7 @@
      "en": [
       "{them} against {us}. Cool.",
       "So it's {them} to {us}. Fine.",
-      "Math isn't great today."
+      "The math is shit today."
      ],
      "sp": [
       "{them} to {us}. Pues, fine."
@@ -339,7 +339,7 @@
       "Back to normal, I guess.",
       "They died. We didn't. Good ratio.",
       "Somebody should say something. Not me.",
-      "His boots are my size. He won't mind.",
+      "These nice boots my size. I'm surprised this retard survived this long without a bounty on his toes.",
       "Another Tuesday. Is it Tuesday? Doesn't matter."
      ],
      "sp": [
@@ -418,7 +418,7 @@
     "lost": {
      "en": [
       "We lost. Write that down. Then burn it.",
-      "Well. That went exactly as badly as it looked."
+      "Well. That went exactly as shitty as it looked."
      ],
      "sp": [
       "Bueno. We lost. Moving on."
@@ -453,7 +453,7 @@
     "miss": {
      "en": [
       "No no no no.",
-      "We're gonna die.",
+      "Oh shit, we're gonna die.",
       "Why did he move?",
       "Oh, that's bad."
      ],
@@ -483,7 +483,7 @@
     },
     "man_down": {
      "en": [
-      "{name}! Oh no. Oh no.",
+      "{name}! Oh fuck. Oh fuck.",
       "They got {name}! What do we do?",
       "Is {name} breathing? Is he?"
      ],
@@ -498,7 +498,7 @@
      "en": [
       "{them}?! There's {them} of them!",
       "We're {us}. They're {them}. I hate this.",
-      "Too many. Way too many."
+      "That's too many. Way too fucking many."
      ],
      "sp": [
       "{them}? Ay, no, too many."
@@ -593,7 +593,7 @@
     "wipe": {
      "en": [
       "We're alive. Somehow. They took everything.",
-      "I told you. I told you that was a bad idea."
+      "I told you that was a bad idea. I fucking told you."
      ],
      "sp": []
     },
@@ -676,7 +676,7 @@
     },
     "man_down": {
      "en": [
-      "Not funny. They got {name}.",
+      "Not funny. Fuck. They got {name}.",
       "{name}. Okay. Jokes later.",
       "Hey. HEY. {name} is down."
      ],
@@ -690,7 +690,7 @@
     "outnumbered": {
      "en": [
       "{them} of them. Somebody call more of us.",
-      "{them} on {us}? Who planned this?",
+      "{them} on {us}? Who planned this shit?",
       "Hope they brought snacks."
      ],
      "sp": [
@@ -802,7 +802,7 @@
     },
     "lost": {
      "en": [
-      "Well. That's a story nobody's telling.",
+      "Well, that's a story nobody's telling. Ever. Holy shit.",
       "Bright side: it can't get worse. Kidding."
      ],
      "sp": [
@@ -871,7 +871,7 @@
     "man_down": {
      "en": [
       "{name}'s down. Hold the line.",
-      "Lost {name}. Don't stop.",
+      "Shit, we lost {name}. Don't stop.",
       "{name} went down. Close the gap."
      ],
      "sp": [
@@ -885,7 +885,7 @@
      "en": [
       "{them} of them. Use the walls.",
       "{them} on {us}. Make them come to us.",
-      "Too many to rush. Hold."
+      "There's too damn many to rush. Hold."
      ],
      "sp": [
       "{them} of them. Use the walls, mijo."
@@ -996,7 +996,7 @@
     },
     "lost": {
      "en": [
-      "We lost. Get up. Count heads.",
+      "We lost. Get up. We need to count what's left.",
       "It happens. Remember how. Then forget it."
      ],
      "sp": [
@@ -1033,7 +1033,7 @@
     "miss": {
      "en": [
       "Ohh, just wide!",
-      "So close!",
+      "So damn close!",
       "He slips it!",
       "Swing and a miss!"
      ],
@@ -1064,7 +1064,7 @@
     },
     "man_down": {
      "en": [
-      "OH NO! {name} is DOWN!",
+      "OH FUCK! {name} is DOWN!",
       "{name} is hurt! {name} is down!",
       "They dropped {name}! Huge!"
      ],
@@ -1217,7 +1217,7 @@
      "en": [
       "That's money.",
       "Worth every round.",
-      "Ka-ching.",
+      "Ka-ching, you piece of shit.",
       "Paid in full."
      ],
      "sp": [
@@ -1229,7 +1229,7 @@
       "That round cost us.",
       "Waste of a good bullet.",
       "There goes a battery.",
-      "Ugh. Money in the dirt."
+      "Shit. That's money in the dirt."
      ],
      "sp": [
       "Ay, there goes la lana."
@@ -1258,7 +1258,7 @@
     },
     "man_down": {
      "en": [
-      "{name}! We need {name}, he owes me!",
+      "Fuck! We need {name}, he owes me!",
       "They got {name}. That's bad business.",
       "{name}'s down. Somebody grab his gear."
      ],
@@ -1315,7 +1315,7 @@
      ],
      "lost_one": {
       "en": [
-       "{name}'s share splits between us now. Sad. Lucrative.",
+       "{name}'s share splits between us now. Sad.",
        "Who's got {name}'s gear? I'm buying."
       ],
       "sp": []
@@ -1451,7 +1451,7 @@
      "en": [
       "{name}.",
       "Not {name}.",
-      "{name}. No."
+      "{name}. Fuck."
      ],
      "sp": [
       "{name}. No, mano."
@@ -1600,7 +1600,7 @@
    "lines": {
     "hit": {
      "en": [
-      "I got him! Did you see that?",
+      "I fucking got him! Did you see that?!",
       "Yes! YES!",
       "Woo! Right there!",
       "I'm actually good at this."
@@ -1614,7 +1614,7 @@
       "That doesn't count.",
       "Wait, let me try again.",
       "My hands are shaking, okay?",
-      "He moved! Not fair."
+      "He moved! That's not fucking fair."
      ],
      "sp": [
       "No, no, that doesn't count, güey!"
@@ -1644,7 +1644,7 @@
     "man_down": {
      "en": [
       "{name}?! {name}, get up!",
-      "They shot {name}! They actually shot him!",
+      "Oh fuck, they shot {name}! They actually shot him!",
       "{name}, come on, this isn't funny."
      ],
      "sp": [
@@ -1658,7 +1658,7 @@
      "en": [
       "{them}?! That's so many!",
       "We're {us}! They're {them}! Is that okay?",
-      "Oh, this is a lot of guys."
+      "Oh shit, this is a lot of guys."
      ],
      "sp": [
       "{them}?! That's mucho guys!"
@@ -1769,7 +1769,7 @@
     },
     "lost": {
      "en": [
-      "This isn't how the movies go.",
+      "This shit isn't how the movies go.",
       "I want to go home. Is that allowed?"
      ],
      "sp": [
@@ -1886,7 +1886,7 @@
       "Light a candle for the ones we lost.",
       "God forgive them. He'll have to. I won't.",
       "Thank you, Lord, for bad aim. Theirs.",
-      "We pray for them later. Loot first.",
+      "We pray for them later. Grab their shit first.",
       "Amen. Somebody grab his rifle."
      ],
      "sp": [
@@ -2002,7 +2002,7 @@
      "en": [
       "Reset and fire!",
       "Aim small, miss small!",
-      "Again! Faster!",
+      "Again, goddamn it! Faster!",
       "Shake it off!"
      ],
      "sp": [
@@ -2032,7 +2032,7 @@
     },
     "man_down": {
      "en": [
-      "Man down! {name} is down!",
+      "Man down! Fuck! {name} is down!",
       "Cover {name}! Close the line!",
       "{name} is out! Fill his spot!"
      ],
@@ -2047,7 +2047,7 @@
      "en": [
       "{them} hostiles! Tighten up!",
       "{them} on {us}! Nobody wanders off!",
-      "Hold together! Back to back!"
+      "Hold together, damn it! Back to back!"
      ],
      "sp": [
       "{them} hostiles! Todos together!"
@@ -2142,7 +2142,7 @@
     "wipe": {
      "en": [
       "We regroup. We get our men back. In that order.",
-      "{by} beat us once. Once."
+      "{by} beat us once. Fucking once."
      ],
      "sp": []
     },
@@ -2228,7 +2228,7 @@
      "en": [
       "{name}! They ruined {name}'s coat!",
       "Not {name}. He had the only good boots.",
-      "They hurt {name}. Unforgivable."
+      "They hurt {name}. Those fucking animals."
      ],
      "sp": [
       "Not {name}! Ay, qué horror."
@@ -2239,7 +2239,7 @@
     },
     "outnumbered": {
      "en": [
-      "{them} of them, all in the same ugly jacket.",
+      "There's {them} of them, all in the same ugly jacket.",
       "{them} on {us}. Crowds are so common.",
       "So many. So badly dressed."
      ],
@@ -2390,7 +2390,7 @@
      "en": [
       "They know where we aim.",
       "That's not normal. That's not normal.",
-      "Somebody's jamming us.",
+      "Somebody's fucking jamming us.",
       "They're tracking the bullets."
      ],
      "sp": [
@@ -2422,7 +2422,7 @@
      "en": [
       "They got {name}! They KNEW he was the one!",
       "{name}! They targeted him. On purpose.",
-      "{name}'s down. This was planned."
+      "{name}'s down. Fuck. This was planned."
      ],
      "sp": [
       "They got {name}! Te digo, this was planned."
@@ -2583,7 +2583,7 @@
     "miss": {
      "en": [
       "Just walk up and hit him.",
-      "Guns. I hate guns.",
+      "Guns. I fucking hate guns.",
       "Give it to me, I'll throw it at him.",
       "Ugh."
      ],
@@ -2605,7 +2605,7 @@
      "en": [
       "Next one's mine.",
       "Flattened.",
-      "Sit down.",
+      "Sit your ass down.",
       "That's a nap, big guy."
      ],
      "sp": [
@@ -2614,7 +2614,7 @@
     },
     "man_down": {
      "en": [
-      "They hit {name}?! Who? WHO?",
+      "They hit {name}?! Who the fuck did that? WHO?",
       "{name}! I'm breaking somebody.",
       "Somebody touched {name}. Bad move."
      ],
@@ -2724,7 +2724,7 @@
     "wipe": {
      "en": [
       "I don't remember falling. I remember who did it.",
-      "{by}. I'm going to find {by}."
+      "{by} did this. I'm gonna find that motherfucker and every one of his boys."
      ],
      "sp": []
     },
@@ -2741,7 +2741,7 @@
     "lost": {
      "en": [
       "I'm not hurt. I'm resting angrily.",
-      "Who hit me? I want names."
+      "Who the fuck hit me? I want names."
      ],
      "sp": [
       "I want names, carnal. Names."
@@ -2810,7 +2810,7 @@
      "en": [
       "{name}! Somebody get to {name}!",
       "Stay down, {name}, I'm coming!",
-      "{name}! Don't you dare."
+      "{name}! FUCK!"
      ],
      "sp": [
       "{name}! Ay, mijo, stay down!"
@@ -2823,7 +2823,7 @@
      "en": [
       "{them} of them. Nobody be a hero.",
       "{them} on {us}. Stay where I can see you.",
-      "Everyone close. Close."
+      "Everyone get close. Shit. Close."
      ],
      "sp": [
       "{them} of them. Nadie be a hero."
@@ -2970,7 +2970,7 @@
     },
     "miss": {
      "en": [
-      "Bad beat.",
+      "Shit. Bad beat.",
       "House wins that one.",
       "Should've doubled down.",
       "That's variance."
@@ -3003,7 +3003,7 @@
     "man_down": {
      "en": [
       "{name}! I had money on {name}!",
-      "They took {name}. Bad hand.",
+      "Fuck. They took {name}. Bad hand.",
       "{name} is down. Odds just turned."
      ],
      "sp": [
@@ -3164,7 +3164,7 @@
     },
     "miss": {
      "en": [
-      "Not again. Not again.",
+      "Shit, not again.",
       "I saw two of him.",
       "My hands don't listen.",
       "The noise. The noise."
@@ -3197,7 +3197,7 @@
     "man_down": {
      "en": [
       "{name}. Like before. Just like before.",
-      "No. Not {name}. Not again.",
+      "No. Fuck. Not {name}. Not again.",
       "{name} is down. I've seen this."
      ],
      "sp": [
@@ -3391,7 +3391,7 @@
     "man_down": {
      "en": [
       "{name}! You promised you'd see the coast!",
-      "Not {name}. He had plans.",
+      "Fuck, not {name}. He had plans.",
       "{name}, get up, we're going home."
      ],
      "sp": [
@@ -3403,7 +3403,7 @@
     },
     "outnumbered": {
      "en": [
-      "{them} of them between us and home.",
+      "There's {them} of them between us and home.",
       "{them} on {us}. I've got somewhere to be.",
       "Too many. Doesn't matter. Home."
      ],
@@ -3608,7 +3608,7 @@
    "win": [
     "Road crew's off the road. For good.",
     "Raiders carry junk. Check anyway.",
-    "That's the toll. Paid in full.",
+    "Looks like we paid the toll in full and then some.",
     "They wanted our batteries. Now we have theirs."
    ]
   },

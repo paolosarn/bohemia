@@ -3,12 +3,8 @@
  "made": "12/6",
  "by": "WORDS FOUR, gates/the_old_words_shrink_gate.py --freeze",
  "_about": "THE OLD LINES THAT STILL FAIL (rules 539(d), 552(d)): every line of WORDS FOUR's mouths that fails the plain talk check (tools/bohemia_plain_talk.py) on the day the gate was built. A line comes off when it is rewritten; nothing is ever added; the gate pins the size. Empty is the goal.",
- "count": 74,
+ "count": 72,
  "mouths": {
-  "fight: his men mid-fight": [
-   "{them} of them, all in the same ugly jacket.",
-   "{them} of them between us and home."
-  ],
   "fight: the survivor after": [
    "Bright side: it can't get worse. Kidding."
   ],

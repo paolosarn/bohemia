@@ -25,6 +25,10 @@ const ok = (c, what, why) => { if (c) pass++; else fail++; console.log((c ? '  o
 const B = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/crew_voices.json'), 'utf8'));
 const W = require(path.join(ROOT, 'engine/bohemia_survivor_word.js'));
 const HOW = (B.after && B.after.how) || [];
+/* his own lines (a VOTE verdict YES whose words he typed on a homework card), by letters only: tools/bohemia_plain_talk.py his_lines() */
+const LET = x => String(x || '').toLowerCase().replace(/[^a-z ]+/g, '').replace(/\s+/g, ' ').trim();
+const HISW = (() => { try { const R = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/BOHEMIA_VOTE_REGISTRY.json'), 'utf8')), hw = new Set((R.items || []).filter(i => i.homework).map(i => i.id));
+  return new Set((R.verdicts || []).filter(v => v.vote === 'up' && hw.has(v.id) && v.said).map(v => LET(v.said))); } catch (e) { return new Set(); } })();
 /* 1 */
 const holes = [];
 Object.keys(B.types).forEach(k => { const L = B.types[k].lines, w = L.win || {};
@@ -32,7 +36,7 @@ Object.keys(B.types).forEach(k => { const L = B.types[k].lines, w = L.win || {};
   HOW.forEach(h => { if (!w[h] || (w[h].en || []).length < 2) holes.push(k + '.win.' + h); });
   ['lost', 'ran'].forEach(m => { if (!L[m] || (L[m].en || []).length < 2) holes.push(k + '.' + m); });
   const all = (w.en || []).concat(w.sp || [], ...HOW.map(h => (w[h] ? w[h].en.concat(w[h].sp || []) : [])), ...['lost', 'ran'].map(m => (L[m] ? L[m].en.concat(L[m].sp || []) : [])));
-  all.forEach(x => { if (x.split(/\s+/).length >= 12) holes.push('long: ' + x); });
+  all.forEach(x => { if (x.split(/\s+/).length >= 12 && !HISW.has(LET(x))) holes.push('long: ' + x); });   /* WORDS FOUR 12/6: a line he wrote himself in the VOTE tab (the starred boots, card 1.8) may run long; his words are the voice */
   [['man_down', '{name}'], ['lost_one', '{name}'], ['boss', '{boss}']].forEach(([h, p]) => (w[h] ? w[h].en : []).forEach(x => { if (x.indexOf(p) < 0) holes.push(k + '.' + h + ' names nobody'); })); });
 const KINDS = ['raiders', 'machine', 'kids', 'heavies', 'beast', 'wolves', 'ghost', 'boss', 'camp'], noKind = KINDS.filter(k => !(B.enemy[k] && (B.enemy[k].win || []).length >= 3));
 ok(Object.keys(B.types).length >= 18 && HOW.length === 6 && !holes.length && !noKind.length && B.draft === true && !!(B.after && B.after.source),
