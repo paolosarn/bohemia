@@ -987,3 +987,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 958 | 'a bunch of pop-up quests like this that have so awkward human conversation talking about the counts and repeat it to me... need to go. This makes no sense' (his screenshot, THE LAST GOOD DOCTOR) | 537 | QUEST LINES | SENT 12/6 |
 | 959 | 'it says they will hear it... what an awkward way to phrase it... and then I click it, I don't get more followers... I thought that was the whole point' | 538 | JOBS | SENT 12/6 |
 | 960 | 'we have a bunch of texts from before I gave you direction on how to speak moving forward that need to get fixed up too' | 539 | WORDS | SENT 12/6 |
+| 961 | 'a dog is just an item like any other item... you can put it in your accessory. It's that simple. How did I buy one dog and all 3 of my people have it?... One dog, one item that's an accessory' | 540 | FIXES | SENT 12/6 |
