@@ -51,9 +51,17 @@ records/BOHEMIA_UI_NINE_THE_BAG_IN_HIS_GAME_12_6_26.md. VOTE ui9-the-bag-in-his-
   upright (FIGHT SCREEN); ONE HAND OR TWO H2 the shop strip's long name; THE PHONE's fight legs (the beat, RELOAD, combat time).
 - FOR PERKS (rule 531(a)): the crew screen's perk card takes on ONE tap whenever the perks are not tight (roster __THE_PERKS_FIT__
   perkTight()): only the dense page asks for a second tap. That is the slip he made.
-NEXT for the heir, in order: (1) UI EIGHT's NEXT (2) the top bar's tbPaint 148 ms task at 4x (bohemia_ui_materials.js, every 500 ms):
-measure, paint only what changed; (2) what EYES finds in 12/6j, 12/6p, 12/6v (EYES 7 walked 12/6j and 12/6p: SEEN FIXED); (3) the crew
-screen's said line holds three lines and a trade good's line can need four (its first line 'NAME paid N at TOWN' wraps upright): measure.
+UI EIGHT's NEXT (2), MEASURED, NOT BUILT (a CPU profile at 4x, the demo, 6 s each; tools: the scratch measure_tb.js shape, Profiler at 200 us):
+tbPaint is 26 ms in a town and 36 ms on the map in 6 s (its 148 ms task does not come back): not the cost. THE COST IS THE ROUND: in a town
+one map read a tick (after 12/6v) is still ~108 ms in 7 s, all of it townRound (UI SIX __THE_ROUND_READS__ in BOHEMIA_CITY_WORLD.html)
+recomputing JOBS' board deal every tick (BohemiaBoardShelf.pick 69 ms, dealt 64, job_danger fitVer 41); on the map it is 5 ms. The town's
+clock stands still while he is in it (DAY.min 360 over 10 s at 1x), so the round can be kept until something it reads changes: the day
+and minute, LOOP.arrived, the held and done jobs, the board's read list (bohemia.board.read.v1: reading the board must unlight the note
+at once), his followers (the padlock). Build it with the invalidation, never a timer. The phone's strip (stripPaint) is ~100 ms in 7 s, a
+third of it fitStrip's clientHeight/scrollHeight reads every tick: read the height only when the strip's words change.
+NEXT for the heir, in order: (1) THE ROUND KEPT UNTIL IT CHANGES (above); (2) the strip's fit only on new words; (3) what EYES finds in
+12/6j, 12/6p, 12/6v (EYES 7 walked 12/6j and 12/6p: SEEN FIXED; 12/6v carries its supply lead); (4) the crew screen's said line holds
+three lines and a trade good's can need four (its first line 'NAME paid N at TOWN' wraps upright): measure.
 [bb Battle Brothers: the character screen keeps the paperdoll, the stats beside it and the stash grid apart; the hound rides in the
 accessory slot and goes on with one right click]
 [analog horror: a pawn shop's back room, the shelves round the door, a man's photo clipped to his locker, the dog's leash on its hook]
