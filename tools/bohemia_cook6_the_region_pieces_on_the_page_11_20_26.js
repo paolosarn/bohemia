@@ -23,6 +23,7 @@ const OUT = process.argv[2] || path.join(ROOT, 'records', 'target', 'cook6_place
   const inTown = () => fr.evaluate(() => { const sf = document.getElementById('settleFrame'); return !!sf && sf.style.display === 'block'; }).catch(() => false);
   for (let i = 0; i < 30 && !(await inTown()); i++) await page.waitForTimeout(500);
   for (let k = 0; k < 3 && await inTown(); k++) { await page.waitForTimeout(900); await tapEl(await page.$('#bohphone .bpctx.town .lv')); await page.waitForTimeout(1300); }
+  await fr.evaluate(() => { window.__PLACE_CARD_OFF = true; }).catch(() => {});   /* WORLD THIRTY B (rule 559): a place he stops beside answers with its card, not a screen; this walk measures the map's pictures, so the card stays off (nothing opens either way) */
   const guard = setInterval(() => { fr.evaluate(() => { try { if (MEET.up && window.MEET_DONE) MEET_DONE(false); } catch (e) {} }).catch(() => {}); }, 400);
   const go = (c) => fr.evaluate((c) => { if (TRAVEL_SPEED === 0) travelSpeedSet(TRAVEL_SPEED_LAST || 1); try { travelSpeedSet(4); } catch (e) {} const r = travelTo(0, 0, c); try { travelGoes(); } catch (e) {} return !!r; }, c);
   const settle = async (n) => { for (let i = 0; i < n; i++) { await page.waitForTimeout(500); if (await fr.evaluate(() => !TRAVEL || TRAVEL.i >= TRAVEL.path.length).catch(() => false)) return true; } return false; };

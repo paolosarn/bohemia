@@ -23,8 +23,8 @@
      R9 MUTATION: a kind no table knows is caught by R7's own check; a seat that cannot be met is caught by R3's
    ON THE DEMO, through the one driver (node gates/the_missing_real_places_gate.js [profile], default computer):
      R10 the map read the file and its valley holds every valley place, each block its own kind
-     R11 THE SCREEN: arriving at each opens it (the town lookup the arrival asks answers its name); the bank opened for real
-         carries its own kind as the screen's district (so its SCAVENGE searches the bank's ground)
+     R11 THE ARRIVAL: arriving at each answers its name (the town lookup the arrival asks); the bank answers with its own card, never
+         the town screen (RE-AIMED WORLD THIRTY B 12/6, VAMILY rule 559: no mini settlements)
      R12 THE POST: the first time, one feed post with the place's own voice, draft; a second visit posts nothing
      R13 THE NAME AND THE TAP: up close the place is named on the glass and a tap on its plate is the place
      R14 MUTATION: the list emptied, nothing answers and nothing is named
@@ -205,12 +205,16 @@ async function run(profile) {
       try { if (typeof loopClose === 'function') loopClose(); } catch (e) {}
       city.x = bank.x; city.y = bank.y;
       const f0 = feedAll().filter(f => f && f.who === who).length;
+      window.__PLACE_VISITS_ON = true;   /* rule 559: the card, asked for (a scripted browser meets it only then) */
       try { loopOpenTown(loopTownAt(bank.x, bank.y, 1)); } catch (e) { out.openErr = String(e.message); }
-      out.open = LOOP.open ? { name: LOOP.open.name, real: LOOP.open.real, district: (om.at(LOOP.open.x, LOOP.open.y) || {}).district } : null;
+      /* RE-AIMED WORLD THIRTY B 12/6 (rule 559: no mini settlements): the bank answers with its own card, never the town screen */
+      { const pc = document.getElementById('placecard'); out.open = { card: pc ? pc.getAttribute('data-place') : null, screen: !!(LOOP.frame && LOOP.frame.style.display === 'block'), district: (om.at(bank.x, bank.y) || {}).district }; }
+      try { if (window.BohemiaPlaceVisits) BohemiaPlaceVisits.close(false); } catch (e) {}
       out.posts1 = feedAll().filter(f => f && f.who === who).length - f0;
       out.draft = (feedAll().filter(f => f && f.who === who).slice(-1)[0] || {}).draft;
       try { loopClose(); } catch (e) {}
       try { loopOpenTown(loopTownAt(bank.x, bank.y, 1)); loopClose(); } catch (e) {}
+      try { if (window.BohemiaPlaceVisits) BohemiaPlaceVisits.close(false); } catch (e) {}   /* rule 559: the bank's card answered, so the pinch below reaches the map */
       out.posts2 = feedAll().filter(f => f && f.who === who).length - f0;
       city.x = bank.x + 1; city.y = bank.y + 1;
       try { if (typeof fogReveal === 'function') fogReveal(bank.x, bank.y, 4); } catch (e) {}
@@ -219,7 +223,7 @@ async function run(profile) {
   }, want);
   ok('R10 the map read the file; its valley holds every valley place, each its own kind', r.loaded && r.n === PLACES.length && r.cells === VALLEY.length && r.kinds && !r.missing.length,
      r.cells + ' of ' + VALLEY.length + (r.missing.length ? ' missing ' + r.missing.join(',') : ''));
-  ok('R11 THE SCREEN: arriving at each answers its own name; the bank opened carries its kind to the screen', !r.answer.length && r.open && r.open.real === 'the_bank' && r.open.district === 'bank',
+  ok('R11 THE ARRIVAL: arriving at each answers its own name; the bank answers with its own card on its own kind of block, never the town screen (rule 559)', !r.answer.length && r.open && r.open.card === 'the_bank' && !r.open.screen && r.open.district === 'bank',
      (r.answer.join(', ') || 'all ' + VALLEY.length) + '; opened ' + JSON.stringify(r.open) + (r.openErr ? ' ' + r.openErr : ''));
   ok('R12 THE POST: one draft post the first time, none the second', r.posts1 === 1 && r.draft === true && r.posts2 === 1, 'first ' + r.posts1 + ', after a second visit ' + r.posts2);
   /* R13: up close, beside the bank: named, and a tap on the plate is the bank */

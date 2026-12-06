@@ -63,6 +63,7 @@
   var POPS = [
     { id: 'road card', page: /CITY_WORLD/, sel: '#roadcard', inner: '.rc', how: 'card', voice: '.rc', from: 'phone' },
     { id: 'meet card', page: /CITY_WORLD/, sel: '#meetcard', inner: '.mc', how: 'card', voice: '.mc', from: 'phone' },
+    { id: 'place card', page: /CITY_WORLD/, sel: '#placecard', inner: '.pc', how: 'card', voice: '.pc', from: 'phone' },   /* WORLD THIRTY B (rule 559): a place's one thing */
     { id: 'day card', page: /CITY_WORLD/, sel: '#daycard', how: 'card', from: 'phone' },
     { id: 'notes', page: /CITY_WORLD/, sel: '#notewrap', how: 'card', from: 'phone' },
     { id: 'town talk', page: /CITY_WORLD/, sel: '#cttalk', how: 'card', voice: '#cttalk', from: 'phone' },

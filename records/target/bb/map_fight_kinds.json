@@ -5973,6 +5973,39 @@
       ]
      }
     }
+   },
+   "the_scrap_mill": {
+    "kind": "industrial",
+    "where": "valley",
+    "is": "the scrap yard on its scale: the shear and the shredder, coil stacks and car hulks for half cover, the fence the scrappers cut every night, the scale house the one roof",
+    "class": "roof",
+    "building": "works",
+    "storeys": {
+     "1": 0.4,
+     "2": 0.4,
+     "3": 0.2
+    },
+    "man": "in_or_roof",
+    "cover": "full",
+    "open_cover": "full",
+    "blocks": [
+     "walls",
+     "fence"
+    ],
+    "street_front": true,
+    "draft": true,
+    "why": "WORLD THIRTY B 12/6 (rule 559): the mill's one thing is a fight for its yard, so its yard has a fight answer, its kind's own (industrial)",
+    "piece": {
+     "deal": "industrial",
+     "cut": {
+      "tiles": [
+       "building"
+      ],
+      "pieces": [
+       "building:warehouse"
+      ]
+     }
+    }
    }
   }
  }

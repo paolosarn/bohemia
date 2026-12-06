@@ -20,8 +20,8 @@
      - THE NAME: a plate on the place once a block is wide enough to read it, never on another name (the map's own list: taken,
        free), never through the fog;
      - THE TAP: the plate and the building answer a tap the way a town's do (MAP_TOWN_HIT), so the crew walks there;
-     - THE SCREEN: arriving opens it as a settlement screen (the same screen as every place; its district goes with it, so its
-       SCAVENGE searches the place's own ground, engine/bohemia_scavenge.js);
+     - THE ARRIVAL: the map's door finds it (loopTownAt); arriving, it is NOT a settlement (WORLD THIRTY B, rule 559: no mini
+       settlements): its one thing answers (slices/bohemia_place_visits.js, engine/bohemia_locations.js), never the town screen;
      - THE POST: the first time he arrives, one post on the feed (draft words, the file's 'feed').
    The fight on a place's block deals its kind's board (the shell's nfKind, records/target/BOHEMIA_BOARD_KINDS.json).
    ========================================================================== */
@@ -100,23 +100,20 @@
     return best ? { name: best.name, x: best.x, y: best.y, tier: best.tier, role: 'place', real: best.id, kind: best.kind } : null;
   };
 
-  /* ---- THE SCREEN: a place he arrives at opens, the same screen as every other ---- */
+  /* ---- THE ARRIVAL: the map's door finds a place he walks to (what it does there is its one thing, rule 559) ---- */
   var _town = loopTownAt;
   loopTownAt = function(x, y, r){
     var t = _town.apply(this, arguments); if (t) return t;
     return RP.at(x, y, r);
   };
-  /* ---- THE POST: the first time he is there ---- */
-  var _open = loopOpenTown;
-  loopOpenTown = function(t){
-    var out = _open.apply(this, arguments);
+  /* ---- THE POST: the first time he is there (asked by the place's arrival, slices/bohemia_place_visits.js arrive) ---- */
+  RP.firstHere = function(t){
     try {
       if (t && t.real) { RP.opened++;
         if (!RP.st.seen[t.real]) { RP.st.seen[t.real] = 1; save();
           var f = RP.byId[t.real] && RP.byId[t.real].feed;
           if (f && window.BOHEMIA_FEED) { window.BOHEMIA_FEED.push({ who: f.who, txt: f.txt, kind: f.kind || 'world', draft: true }); RP.posts++; } } }
     } catch(_e){}
-    return out;
   };
 
   /* ---- THE NAME AND THE TAP: drawn before the land's names, which step aside for it ---- */

@@ -822,6 +822,7 @@
       for (var i = 0; i < fs.length; i++) { var w = null; try { w = fs[i].contentWindow; if (!w || !w.document) continue; } catch (e) { continue; }
         var r = fs[i].getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;   /* a frame off the glass (another tab) says nothing */
         try { if (w.BohemiaRoadEvents && w.BohemiaRoadEvents.up && w.BohemiaRoadEvents.up()) return 'card'; } catch (e) {}
+        try { if (w.BohemiaPlaceVisits && w.BohemiaPlaceVisits.up && w.BohemiaPlaceVisits.up()) return 'card'; } catch (e) {}   /* WORLD THIRTY B (rule 559): a place's card is a card too */
         try { var v = w.document.getElementById('bmvoice'); if (v && v.classList.contains('on') && v.offsetWidth > 0) return 'voice'; } catch (e) {} }
     } catch (e) {}
     return '';

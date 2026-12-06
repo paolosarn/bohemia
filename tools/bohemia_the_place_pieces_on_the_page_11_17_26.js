@@ -21,6 +21,7 @@ const OUT = process.argv[2] || path.join(ROOT, 'records', 'target', 'cook5_place
   for (let i = 0; i < 30 && !(await inTown()); i++) await page.waitForTimeout(500);
   for (let k = 0; k < 3 && await inTown(); k++) { await page.waitForTimeout(900); await tapEl(await page.$('#bohphone .bpctx.town .lv')); await page.waitForTimeout(1300); }
   const guard = setInterval(() => { fr.evaluate(() => { try { if (MEET.up && window.MEET_DONE) MEET_DONE(false); } catch (e) {} }).catch(() => {}); }, 400);
+  await fr.evaluate(() => { window.__PLACE_CARD_OFF = true; }).catch(() => {});   /* WORLD THIRTY B (rule 559): a place he stops beside answers with its card, not a screen; this walk measures the map's pictures, so the card stays off (nothing opens either way) */
   const go = (c) => fr.evaluate((c) => { if (TRAVEL_SPEED === 0) travelSpeedSet(TRAVEL_SPEED_LAST || 1); try { travelSpeedSet(4); } catch (e) {} const r = travelTo(0, 0, c); try { travelGoes(); } catch (e) {} return !!r; }, c);
   const settle = async () => { for (let i = 0; i < 200; i++) { await page.waitForTimeout(500); if (await fr.evaluate(() => !TRAVEL || TRAVEL.i >= TRAVEL.path.length).catch(() => false)) break; } await page.waitForTimeout(900); };
   const loaded = await fr.evaluate(() => ({ module: !!window.BohemiaPlacePieces, pictures: window.BohemiaPlacePieces && BohemiaPlacePieces.pics ? Object.keys(BohemiaPlacePieces.pics) : [], places: window.BOH_REAL_PLACES ? BOH_REAL_PLACES.cellsNow().length : 0 })).catch(() => null);

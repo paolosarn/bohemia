@@ -4,14 +4,15 @@
    mill; our junkyard has no mill)'; rule 441: on the real page, alpha and demo, a phone both ways; rule 454(a): no person talks).
    What it DOES needs no words: Battle Brothers' attached location (a workshop puts its goods on the market). Its stall holds twice the
    tape and sells copper wire at the maker's price, a batch a week, to carry where it is not made (rule 266(a)).
-     S1 the row: a valley place of kind industrial, its real spot, its finds, no visit and no feed post (no person talks this week)
+     S1 the row: a valley place of kind industrial, its real spot, its finds, and its ONE THING (RE-AIMED WORLD THIRTY B 12/6, VAMILY
+        rule 559: no mini settlements, no stall screen): a visit whose deal is the week's copper wire and whose fight is the yard
      S2 the stall's own file: THE SCRAP MILL makes copper wire; the wire costs less at the mill than at any faction town that does not
         make it, and sells back for little there (Battle Brothers' 15 in 100); the tape shelf is twice a camp's elsewhere
      S3 MUTATION: the mill taken out of the made_by lists, S2 goes red
      On the page (demo and alpha, upright and sideways):
      S4 on the map: the mill's block is seated, of its own kind, with its name
-     S5 arriving opens its settlement screen under its own name, never a visit card
-     S6 in that screen's stall: copper wire is on the shelf, MADE HERE, and the tape shelf is twice a camp's
+     S5 arriving shows the mill's own card (the deal, the yard, Walk on.), never the settlement screen (rule 559)
+     S6 the deal: the week's copper wire at the maker's price puts two coils in the bag (ECONOMY's trade item, from the mill) for 42 (the maker's price, 21 a coil)
      S7 nothing threw
    Run: node gates/the_scrap_mill_gate.js [node|demo|alpha|demo-up|demo-side|alpha-up|alpha-side] */
 'use strict';
@@ -45,9 +46,11 @@ function nodeChecks() {
     if (p.kind !== 'industrial' || p.where !== 'valley' || p.name !== NAME) w1.push('kind/where/name');
     if (!(p.lat > 36.1 && p.lat < 36.3 && p.lon > -115.25 && p.lon < -115.05)) w1.push('no real spot');
     if (!(p.finds || []).length) w1.push('no finds');
-    if (p.visit || p.feed) w1.push('a person talks (visit or feed) this week');
+    const vo = ((p.visit || {}).opts || []);
+    if (!vo.some(o => o.fx && o.fx.goods && o.fx.goods.id === 'copper_wire') || !vo.some(o => o.fx && o.fx.fight)) w1.push('no one thing (the wire deal and the yard fight)');
+    if (vo.some(o => o['in'])) w1.push('a Walk in (rule 559)');
   }
-  ok('S1 the row: ' + NAME + ', a valley place of kind industrial at its real spot, its finds, no person talking', !w1.length, w1.join(', ') || (p.latlon_from));
+  ok('S1 the row: ' + NAME + ', a valley place of kind industrial at its real spot, its finds, its one thing (the wire deal, the yard)', !w1.length, w1.join(', ') || (p.latlon_from));
   const file = J('records/target/bb/stall_prices.json'), b = stallBad(file);
   ok('S2 its stall: copper wire made at the mill (cheaper there than anywhere it is not made, bought back for little), twice the tape', !b.length,
      b.join('; ') || ('wire ' + SP.tradeBuy(file, 'copper_wire', { place: NAME, tier: 'camp' }) + ' at the mill, tape ' + SP.tapeShelf(file, { place: NAME, tier: 'camp' })));
@@ -76,35 +79,25 @@ async function page(alpha, profile) {
       if (!c) return o;
       o.cell = { x: c.x, y: c.y, kind: (om.at(c.x, c.y) || {}).district };
       city.x = c.x; city.y = c.y;
-      const t = loopTownAt(c.x, c.y, 1); o.town = t && t.name; loopOpenTown(t);
-      o.card = !!document.getElementById('roadcard');
-      for (let i = 0; i < 60 && !(LOOP.ready && LOOP.frame); i++) await wait(250);
-      try { loopPostOpen(); } catch (e) {}
-      const W2 = LOOP.frame && LOOP.frame.contentWindow;
-      o.shown = LOOP.frame.style.display !== 'none'; o.open = LOOP.open && LOOP.open.name;
+      const t = loopTownAt(c.x, c.y, 1); o.town = t && t.name;
+      try { BohemiaPlaceVisits.reset(); } catch (e) {} window.__PLACE_VISITS_ON = true;   /* the card, asked for (a scripted browser meets it only then) */
+      try { if (loopBats() < 60) BohemiaPurse.credit(purseGet(), 'electricity', 60, 'gate', null, loopDay()); } catch (e) {}
+      loopOpenTown(t); await wait(700);
+      const pc = document.getElementById('placecard');
+      o.card = pc ? pc.getAttribute('data-place') : null; o.btns = pc ? [...pc.querySelectorAll('button')].map(b => b.textContent.trim().slice(0, 60)) : [];
+      o.shown = !!(LOOP.frame && LOOP.frame.style.display === 'block'); o.open = LOOP.open && LOOP.open.name;
+      /* S6: the deal, as a tap on it would make it */
+      const bag0 = JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]').length, b0 = loopBats();
+      const res = BohemiaPlaceVisits.choose('the_scrap_mill', 'wire', t);
+      const bag = JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]');
+      o.deal = { got: res && res.got, paid: b0 - loopBats(), coils: bag.length - bag0, item: bag.slice(-1)[0] ? { trade: bag.slice(-1)[0].trade, from: bag.slice(-1)[0].from, kind: bag.slice(-1)[0].kind, paid: bag.slice(-1)[0].paid } : null };
+      o.shownAfter = !!(LOOP.frame && LOOP.frame.style.display === 'block');
       return o; }, NAME);
-    /* the screen's own page, through its own handle (BohemiaSettlement, as ECONOMY's trade gate reads it); the stall opened by a tap */
-    let sf = null;
-    for (let k = 0; k < 60 && !sf; k++) { await pg.waitForTimeout(400);
-      for (const x of pg.frames().filter(x => /SETTLEMENT_SCREEN/.test(x.url())))
-        if (await x.evaluate((N) => { try { return BohemiaSettlement.ready() && !!BohemiaSettlement.state.place && BohemiaSettlement.state.place.name === N; } catch (e) { return false; } }, NAME).catch(() => false)) { sf = x; break; } }
-    if (sf) {
-      await sf.waitForFunction(() => !document.getElementById('arrive'), null, { timeout: 8000 }).catch(() => {}); await pg.waitForTimeout(1200);
-      r.screen = await sf.evaluate(() => BohemiaSettlement.state.place.name);
-      const w = await sf.evaluate(() => BohemiaSettlement.where('stall')).catch(() => null);
-      if (w) { const fb = await (await sf.frameElement()).boundingBox(); await pg.touchscreen.tap(fb.x + w.x, fb.y + w.y); await pg.waitForTimeout(1300);
-        await sf.waitForFunction(() => BohemiaSettlement.state.open === 'stall' && !!document.querySelector('#stallstrip'), null, { timeout: 8000 }).catch(() => {}); }
-      Object.assign(r, await sf.evaluate(() => { const o = {};
-        try { o.stallOpen = BohemiaSettlement.state.open;
-          const ln = document.querySelector('#stallgoods .tgline[data-good=copper_wire]'); o.line = ln ? ln.textContent.replace(/\s+/g, ' ').trim().slice(0, 120) : null;
-          o.made = (BohemiaSettlement.trade() || []).filter(q => q.made).map(q => q.id);
-          const F = window.BohemiaStallPrices, file = BohemiaSettlement.tradeFile(), pl = BohemiaSettlement.state.place;
-          o.tape = F.tapeShelf(file, { place: pl.name, tier: pl.tier }); o.tapeElse = F.tapeShelf(file, { place: 'Volunteers', tier: pl.tier }); } catch (e) { o.err = String(e && e.message || e); }
-        return o; }).catch(e => ({ err: String(e).slice(0, 120) })));
-    } else r.err = 'no settlement screen for the mill';
     ok(W + ' S4 on the map: the mill is seated, its own kind', !!r.cell && r.cell.kind === 'industrial', JSON.stringify(r.cell));
-    ok(W + ' S5 arriving opens its settlement screen under its own name, no visit card', r.screen === NAME && r.shown && !r.card, JSON.stringify({ town: r.town, open: r.open, screen: r.screen, shown: r.shown, card: r.card, err: r.err }));
-    ok(W + ' S6 its stall, opened by a tap: copper wire on the shelf MADE HERE, the tape shelf twice a camp\'s', (r.made || []).indexOf('copper_wire') >= 0 && /MADE HERE/i.test(r.line || '') && r.tape >= 2 * r.tapeElse, JSON.stringify({ open: r.stallOpen, line: r.line, made: r.made, tape: r.tape, else: r.tapeElse, err: r.err }));
+    ok(W + ' S5 arriving shows the mill\'s own card (the deal, the yard, Walk on.), never the settlement screen (rule 559)', r.card === ID && !r.shown && r.btns.length === 3 && /^Walk on/i.test(r.btns[2] || '') && /copper wire/i.test(r.btns[0] || ''),
+      JSON.stringify({ town: r.town, card: r.card, btns: r.btns, shown: r.shown, open: r.open }));
+    const D = r.deal || {};
+    ok(W + ' S6 the deal: two coils of copper wire in the bag, ECONOMY\'s trade good from the mill, at the maker\'s price (21 a coil, 42); nothing opened', D.coils === 2 && D.paid === 42 && D.item && D.item.trade === 'copper_wire' && D.item.from === NAME && D.item.paid === 21 && !r.shownAfter, JSON.stringify(D));
     if (process.env.MILL_SHOT) { try { await pg.waitForTimeout(800); await pg.screenshot({ path: process.env.MILL_SHOT + '_' + (alpha ? 'alpha' : 'demo') + '_' + profile + '.png' }); } catch (e) {} }
     ok(W + ' S7 nothing threw', !errs.length, errs.slice(0, 2).join(' | '));
   } finally { await d.close(); }

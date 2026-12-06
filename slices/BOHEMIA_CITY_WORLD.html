@@ -1358,7 +1358,8 @@ body.onmap #qline{display:none !important}   /* RULE 61b (Paolo 10/1: 'the quest
 <script src="bohemia_phone_board.js"></script>  <!-- UI [phone contracts]: the valley's open asks on the phone, read from the settlement's own board (rule 51c) -->
 <script src="../engine/bohemia_band_stands.js"></script>
 <script src="../engine/bohemia_told.js"></script>  <!-- BESTIARY 6 12/1 (rule 502(b), 495(b)): the one line his company reads, which band comes for him and which scatters -->
-<script src="../engine/bohemia_job_pay.js"></script>  <!-- ECONOMY FIVE 11/28 (rule 495(b)): the one pay sum, loaded before any page code can ask for a pay (the map's loopJobPay calls it from the first board) -->
+<script src="../engine/bohemia_job_pay.js"></script>
+<script src="../engine/bohemia_locations.js"></script>  <!-- WORLD THIRTY B (rule 559): the line (only a faction town, his own place or his camp opens the settlement screen) and what a place's one thing pays -->  <!-- ECONOMY FIVE 11/28 (rule 495(b)): the one pay sum, loaded before any page code can ask for a pay (the map's loopJobPay calls it from the first board) -->
 <script src="../engine/bohemia_place_book.js"></script>  <!-- __A_PLACE_EARNS_OR_GOES_DARK__ ECONOMY FOUR (rule 485(b)): what a place takes in, feeds its men, and whether its wires stay lit (records/target/bb/place_book.json) -->
 <script src="../engine/bohemia_district_look.js"></script>
 <script src="../engine/bohemia_town_mix.js"></script>
@@ -24290,7 +24291,23 @@ function loopPostOpen(){
     /* FACTIONS TWO 12/6 __THE_LEADERS_TALK__ (rule 527): the town's leader, his line, the web's situations, the gossip, the shop it opened or shut (slices/bohemia_leaders_live.js) */
     leaders: (function(){ try{ return window.BohemiaLeadersLive ? BohemiaLeadersLive.visit(t.name) : null; }catch(_e2){ return null; } })() }, '*'); }catch(_e){}
 }
+/* __NO_MINI_SETTLEMENTS__ (WORLD THIRTY B, 12/6, VAMILY rule 559(b)(d), Paolo 12/6: 'It's either a full-on settlement or not, bro.
+   Wasting my time. There's nothing that it offers.'). THE LINE, held at the one door into the settlement screen: only his camp, a
+   faction town (the fourteen seats, ctBases) or his own planted place (lotIsMine, rule 343) opens it; every other place (a real place,
+   a region place) answers with its one thing (slices/bohemia_place_visits.js arrive) and the screen never opens. The line is the
+   engine's (engine/bohemia_locations.js isSettlement); a page without the engine still refuses every place record. Gate:
+   gates/no_mini_settlements_gate.js */
+var LOOP_PLACE_DOOR = { refused: 0, last: null };
+function loopIsSettlement(t){
+  if(!t) return false; if(t.camp) return true;
+  try{ if(window.BohemiaLocations) return BohemiaLocations.isSettlement(t, { seats: ctBases(), mine: lotIsMine }); }catch(_e){}
+  var mine = false; try{ mine = lotIsMine(t.name); }catch(_e){}
+  return mine || !(t.real || t.region || t.role === 'place');
+}
+window.loopIsSettlement = loopIsSettlement;
 function loopOpenTown(t){
+  if(t && !loopIsSettlement(t)){ LOOP_PLACE_DOOR.refused++; LOOP_PLACE_DOOR.last = { name: String(t.name || ''), at: Date.now() };
+    try{ if(window.BohemiaPlaceVisits && BohemiaPlaceVisits.arrive) return BohemiaPlaceVisits.arrive(t); }catch(_e){} return null; }
   try{ LOOP.arrived = { name: t.name, day: loopDay(), news: townNewSince(t.name) }; }catch(_e){ LOOP.arrived = null; }   /* UI SIX __THE_ROUND_READS__: what his map's plate said as he walked in, before the visit is written down */
   LOOP.open = t; try{ TOWN_EXIT = null; }catch(_e){}   /* CAMP __A_TOWN_IS_SAFE__: in the town, not at its door */
   try{ if(PHONE_LIT && mapNorm(PHONE_LIT.place) === mapNorm(t.name)){ PHONE_LIT = null; PHONE_LIT_PATH = null; } }catch(_e){}   /* he is there: the light did its job */

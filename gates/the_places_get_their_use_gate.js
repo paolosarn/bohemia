@@ -11,7 +11,7 @@
    IN NODE:
      U1 THE VISITS ARE WHOLE: the lab, the bank, the jobs office and both home centres each have a visit: a person (a name, a face,
         where), their line in Spanglish (the valley's people speak it), two or three choices in plain English (the player does not),
-        exactly one WALK IN; every other choice does something real (batteries, food, gear, a man, a town's mood, time, a fight, a
+        NO 'Walk in.' (RE-AIMED WORLD THIRTY B 12/6, rule 559: no mini settlements; the card adds 'Walk on.' itself); every choice does something real (batteries, food, gear, a man, a town's mood, time, a fight, a
         chance) and says when it goes (once, once won, every N days, per man); a fight's foe is a real faction, a gear id a real
         weapon, a hire's background a real background; draft
      U2 AT THE REAL SPOT, ON EVERY VALLEY: 24 seeds x the four turned valleys (rule 344), the bank, the office and the two home
@@ -23,12 +23,13 @@
      U5 THE FIGHT ANSWER: WORLD 13's table carries a row for each of the five, well formed (a storeys mix summing to 1, a known man,
         cover and blocks), fronting a street, and agreeing with its kind's own row (class, building, storeys); the lab's row stands
         though it has no valley kind
-     U6 PLANTED FAILS: a visit with no WALK IN, a foe nobody knows, a choice that does nothing, a player line in Spanglish, a place
+     U6 PLANTED FAILS: a visit with a WALK IN (rule 559), a foe nobody knows, a choice that does nothing, a player line in Spanglish, a place
         cut off from the network, the lab's row taken out, the bank's row disagreeing with its kind: each turns its check red
    ON THE DEMO AND THE ALPHA (his link; rule 438: it works on HIS surface), the one driver, phone upright:
      U7  arriving at each of the five shows the person and their choices (never the town screen first)
-     U8  WALK IN opens the place's own screen
-     U9  THE BANK'S BOXES: eight hours on the clock, batteries paid, the choice gone; the second arrival the same day walks straight in
+     U8  WALK ON (rule 559) closes the card and opens nothing: the place is never a settlement screen
+     U9  THE BANK'S BOXES: eight hours on the clock, batteries paid (its finds and walking pay for the hours, rule 559), the choice
+         gone; the second arrival shows the card again with the upper floors, never the town screen
      U10 THE LAB'S PENS: the fight is handed over with the lab's wolves as beasts; a loss keeps the pen, a win pays and closes it
      U11 THE LINE: the man at the front joins (his name, his trade), two nights of food spent; four days on, a different man and the
          card again
@@ -36,7 +37,8 @@
          every choice that is not a fight pays something he sees (from 11/9: the two gas plants, Shark Reef, the shelter, the museums, Channel 8)
      U13 THE LAB READS AS A LAB: the region paints it from the file's compound look, and a dirt track joins it to a road
      U14 every face the visits name is a face the face engine draws
-     U15 MUTATION: the visits off, arriving opens the town screen straight away; a scripted browser that did not ask meets no card
+     U15 THE LINE HOLDS WITHOUT THE CARD (rule 559): the visits off, arriving opens nothing at all (no card, no screen); a scripted
+         browser that did not ask meets nothing either (it used to meet the mini settlement)
      U16 nothing threw
 
      node gates/the_places_get_their_use_gate.js [node]
@@ -86,15 +88,15 @@ function visitsBad(places) {
       if (m && m.bg && !bgs.has(m.bg)) why.push('no background ' + m.bg);
     });
     const opts = v.opts || [];
-    if (opts.length < 2 || opts.length > 3) why.push(opts.length + ' choices');
-    if (opts.filter(o => o['in']).length !== 1) why.push(opts.filter(o => o['in']).length + ' WALK IN');
+    if (opts.length < 1 || opts.length > 3) why.push(opts.length + ' choices');
+    if (opts.some(o => o['in'] || /walk in/i.test(o.t || ''))) why.push('a WALK IN (rule 559: no mini settlements)');
     opts.forEach(o => {
       if (!o.id || !o.t) { why.push('a choice with no words'); return; }
       if (SPANISH.test(o.t)) why.push('the player speaks Spanglish: ' + o.t);
       if (o['in']) return;
       if (!(o.once === true || o.once === 'won' || o.every_days > 0 || o.per_man)) why.push(o.id + ' never goes');
       const fx = o.fx || {};
-      const real = (x) => !!x && (x.bats || x.food || x.gear || (x.man && x.man.n) || x.mood || x.mins > 0 || x.fight || x.chance);
+      const real = (x) => !!x && (x.bats || x.food || x.gear || (x.man && x.man.n) || x.mood || x.mins > 0 || x.fight || x.chance || x.goods || x.open || x.boss || x.home);
       if (!real(fx)) why.push(o.id + ' does nothing');
       if (fx.fight) {
         if (!foes.has(fx.fight.foe)) why.push(o.id + ' fights ' + fx.fight.foe + ', a foe nobody knows');
@@ -202,13 +204,13 @@ function nodeChecks() {
 
   /* U6: the plants */
   const clone = (o) => JSON.parse(JSON.stringify(o));
-  const P1 = clone(places); P1.find(p => p.id === 'the_bank').visit.opts = P1.find(p => p.id === 'the_bank').visit.opts.filter(o => !o['in']);
+  const P1 = clone(places); P1.find(p => p.id === 'the_bank').visit.opts.push({ id: 'in', t: 'Walk in.', 'in': true });
   const P2 = clone(places); P2.find(p => p.id === 'the_lab').visit.opts[0].fx.fight.foe = 'unicorns';
   const P3 = clone(places); P3.find(p => p.id === 'the_home_center_east').visit.opts[0].fx = { say: 'Nothing.' };
   const P4 = clone(places); P4.find(p => p.id === 'the_unemployment_office').visit.opts[0].t = 'Órale, take him on, jefe.';
   const J1 = clone(FK); delete J1.places.rows.the_lab;
   const J2 = clone(FK); J2.places.rows.the_bank.storeys = { '1': 1 };
-  const plants = [['no WALK IN', visitsBad(P1).length > 0], ['a foe nobody knows', visitsBad(P2).length > 0], ['a choice that does nothing', visitsBad(P3).length > 0],
+  const plants = [['a WALK IN', visitsBad(P1).length > 0], ['a foe nobody knows', visitsBad(P2).length > 0], ['a choice that does nothing', visitsBad(P3).length > 0],
     ['the player in Spanglish', visitsBad(P4).length > 0], ['a place cut off from the network', planted === true], ['the lab\'s row taken out', rowsBad(J1).length > 0],
     ['the bank\'s row against its kind', rowsBad(J2).length > 0]];
   ok('U6 PLANTED FAILS: each turns its check red (' + plants.filter(p => p[1]).length + '/' + plants.length + ')', plants.every(p => p[1]), plants.filter(p => !p[1]).map(p => p[0]).join(', ') || 'all caught');
@@ -238,16 +240,16 @@ async function demo(alpha) {
       const arrive = (id) => { try { RE.close(false); } catch (e) {} try { loopClose(); } catch (e) {}
         const s = townOf(id); if (!s) return { none: true }; city.x = s.x; city.y = s.y;
         const t = loopTownAt(s.x, s.y, 1); loopOpenTown(t);
-        const card = document.getElementById('roadcard');
-        return { t: t && t.name, card: !!card, name: card ? card.getAttribute('aria-label') : null,
-          btns: card ? [...card.querySelectorAll('button')].map(b => b.textContent) : [], screen: LOOP.open ? LOOP.open.name : null }; };
+        const card = document.getElementById('placecard');
+        return { t: t && t.name, card: !!card, name: card ? (window.__PLACE_CARD || {}).who : null,
+          btns: card ? [...card.querySelectorAll('button')].map(b => b.textContent) : [], screen: (LOOP.open && LOOP.frame && LOOP.frame.style.display === 'block') ? LOOP.open.name : null }; };
       PV.reset();
       const w = wagonGet() || {}; w.food = Math.max(w.food | 0, 12); wagonPut(w);
       for (const id of want) out.arrive[id] = arrive(id);
-      /* U8: walk in */
+      /* U8: walk on (rule 559): the card goes, nothing opens */
       out.arrive2 = arrive('the_bank');
-      PV.choose('the_bank', 'in', loopTownAt(townOf('the_bank').x, townOf('the_bank').y, 1));
-      out.walkIn = LOOP.open ? { name: LOOP.open.name, real: LOOP.open.real } : null;
+      PV.choose('the_bank', 'walk', loopTownAt(townOf('the_bank').x, townOf('the_bank').y, 1));
+      out.walkIn = { card: !!document.getElementById('placecard'), screen: !!(LOOP.frame && LOOP.frame.style.display === 'block'), walked: PV.walked };
       /* U9: the boxes (a new day, so the card shows again) */
       PV.reset(); try { loopClose(); } catch (e) {}
       out.bank = {}; out.bank.card = arrive('the_bank').card;
@@ -297,7 +299,7 @@ async function demo(alpha) {
         try { if (loopBats() < 30) BohemiaPurse.credit(purseGet(), 'electricity', 30, 'gate', null, loopDay()); } catch (e) {}
         const P = BOH_REAL_PLACES.byId[id];
         for (const o of (P.visit.opts || [])) {
-          if (o['in'] || (o.fx && o.fx.fight)) continue;
+          if (o['in'] || (o.fx && o.fx.fight) || o.boss_door) continue;   /* a boss's door answers only while a sign is up (rule 559) */
           arrive(id);
           const h0 = JSON.parse(localStorage.getItem('bohemia.hired.v1') || '[]').length;
           const res = PV.choose(id, o.id); await wait(o.fx && o.fx.man ? 1500 : 50);
@@ -325,15 +327,15 @@ async function demo(alpha) {
       return out;
     }, want);
     const A = r.arrive;
-    const badA = FOUR.filter(id => !(A[id] && A[id].card && !A[id].screen && A[id].btns.length >= 2 && A[id].btns.length <= 3 && A[id].btns.some(b => /^Walk in\./i.test(b))));
+    const badA = FOUR.filter(id => !(A[id] && A[id].card && !A[id].screen && A[id].btns.length >= 2 && A[id].btns.length <= 3 && /^Walk on\./i.test(A[id].btns[A[id].btns.length - 1]) && !A[id].btns.some(b => /^Walk in/i.test(b))));
     ok(W + ' U7 arriving at each of the ' + FOUR.length + ' shows the person and their choices, never the town screen first', badA.length === 0, badA.map(id => id + ' ' + JSON.stringify(A[id])).join('; ') || FOUR.map(id => A[id].btns.length).join(','));
-    ok(W + ' U8 WALK IN opens the place\'s own screen', r.walkIn && r.walkIn.name === 'THE BANK', JSON.stringify(r.walkIn));
+    ok(W + ' U8 WALK ON closes the card and opens nothing (rule 559)', r.walkIn && !r.walkIn.card && !r.walkIn.screen && r.walkIn.walked >= 1, JSON.stringify(r.walkIn));
     const B = r.bank;
-    ok(W + ' U9 THE BANK\'S BOXES: eight hours, batteries paid (8 or 2), the choice gone, the second arrival that day walks straight in', B.card && (B.paid === 8 || B.paid === 2) && B.left.indexOf('boxes') < 0 && !B.again.card && B.again.screen === 'THE BANK' && B.mins >= 470,
-       JSON.stringify({ paid: B.paid, got: B.got, mins: B.mins, days: B.days, left: B.left, again: B.again.card ? 'card' : B.again.screen }));
+    ok(W + ' U9 THE BANK\'S BOXES: eight hours, batteries paid (the boxes and the hours, over 10), the choice gone, the second arrival the card again without the boxes, never the town screen', B.card && B.paid > 10 && B.left.indexOf('boxes') < 0 && B.again.card && !B.again.screen && !B.again.btns.some(b => /safe deposit/i.test(b)) && B.mins >= 470,
+       JSON.stringify({ paid: B.paid, got: B.got, mins: B.mins, days: B.days, left: B.left, again: B.again.card ? B.again.btns : B.again.screen }));
     const Lb = r.lab;
-    ok(W + ' U10 THE LAB\'S PENS: the lab\'s wolves as beasts; a loss keeps the pen, a win pays 6 batteries and 3 food and closes it',
-       Lb.card && Lb.loss.lf && Lb.loss.lf.faction === 'wolves' && Lb.loss.lf.beast === true && Lb.loss.left.indexOf('pens') >= 0 && Lb.win.bats === 6 && Lb.win.food === 3 && Lb.win.left.indexOf('pens') < 0,
+    ok(W + ' U10 THE LAB\'S PENS: the lab\'s wolves as beasts; a loss keeps the pen, a win pays its 6 batteries and the fight like a job (rule 559: over 60 at two skulls), 3 food, and closes it',
+       Lb.card && Lb.loss.lf && Lb.loss.lf.faction === 'wolves' && Lb.loss.lf.beast === true && Lb.loss.left.indexOf('pens') >= 0 && Lb.win.bats > 66 && Lb.win.food === 3 && Lb.win.left.indexOf('pens') < 0,
        JSON.stringify({ fight: Lb.loss.lf, loss: [Lb.loss.bats, Lb.loss.food, Lb.loss.left.join('/')], win: [Lb.win.bats, Lb.win.food, Lb.win.left.join('/')] }));
     const Ln = r.line;
     ok(W + ' U11 THE LINE: the man at the front joins with his trade for two nights of food; four days on a different man and the card again',
@@ -343,14 +345,14 @@ async function demo(alpha) {
     { const P = r.pays || {}, bad = Object.keys(P).filter(k => !(P[k].got && P[k].got.length)), keeper = P['the_animal_shelter:keeper'];
       ok(W + ' U12c at every place every choice that is not a fight pays something he sees (' + Object.keys(P).length + ' choices); the shelter\'s keeper joins as a dog man',
         Object.keys(P).length >= 12 && bad.length === 0 && (!keeper || (keeper.joined === 1 && keeper.bg === 'houndmaster')), (bad.join(', ') || 'all pay') + '; keeper ' + JSON.stringify(keeper)); }
-    ok(W + ' U12 THE HOME CENTRE\'S BACK ROOM pays batteries (3 or 1) and is searched once', (r.hw.paid === 3 || r.hw.paid === 1) && r.hw.left.indexOf('back') < 0, JSON.stringify(r.hw));
+    ok(W + ' U12 THE HOME CENTRE\'S BACK ROOM pays batteries (its finds and walking pay for the hours, rule 559) and is searched once', r.hw.paid > 3 && r.hw.left.indexOf('back') < 0, JSON.stringify(r.hw));
     const tracks = await fr.evaluate(() => { try { const L = BOH_REGION.places.find(p => p.name === 'TULE SPRINGS LAB'); const T = BOH_REGION.tracks ? BOH_REGION.tracks() : null; return { ro: BOH_REGION.roadsOut || null, road: BOH_REGION.passAt ? BOH_REGION.passAt(L.x, L.y) : null }; } catch (e) { return { err: e.message }; } });
     ok(W + ' U13 THE LAB READS AS A LAB, THE RANCH AS A FARM, THE RV PARK AS TRAILERS: each region place painted from the file\'s look; it stands on a road or the region gives it a dirt track', r.look.trade === r.look.file && r.look.trade === 'prison' && (r.looks || []).length >= 3 && r.looks.every(x => x[1] === x[2]) && tracks.ro && (tracks.road === 1 || tracks.ro.tracks >= 1),
        JSON.stringify(r.look) + ' ' + JSON.stringify(r.looks) + ' ' + JSON.stringify(tracks));
     const noFace = r.faces.filter(f => !f[1]);
     ok(W + ' U14 every face the visits name is one the face engine draws', r.faces.length >= 9 && noFace.length === 0, noFace.map(f => f[0]).join(',') || r.faces.length + ' faces');
-    ok(W + ' U15 MUTATION: the visits off, the bank opens straight away; a scripted browser that did not ask meets no card', !r.off.card && r.off.screen === 'THE BANK' && !r.scripted.card && r.scripted.screen === 'THE BANK',
-       JSON.stringify({ off: r.off.screen, scripted: r.scripted.screen }));
+    ok(W + ' U15 THE LINE HOLDS WITHOUT THE CARD: the visits off, the bank opens nothing; a scripted browser that did not ask meets nothing (rule 559)', !r.off.card && !r.off.screen && !r.scripted.card && !r.scripted.screen,
+       JSON.stringify({ off: [r.off.card, r.off.screen], scripted: [r.scripted.card, r.scripted.screen] }));
     ok(W + ' U16 nothing threw', errs.length === 0 && !r.err && !r.errs.length, errs.slice(0, 2).join(' | ') + (r.err || '') + r.errs.join(','));
   } finally { await d.close(); }
 }

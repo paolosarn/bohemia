@@ -162,3 +162,35 @@ trouble now (a fight for the town, paid like a job), what they know for a night'
 pays a reward that exists once a campaign.]
 [analog horror: the arcade crew's tokens rattle in a bucket nobody can spend; the coaster runs once at eleven, empty, and the face on the
 card stops talking until it has finished its run.]
+
+## 9. WHAT WORLD THIRTY B BUILT (BUILD 12/6zzzt NO MINI SETTLEMENTS; WORLD THIRTY died on a permission prompt before its build)
+
+- THE LINE, ONE MODULE: engine/bohemia_locations.js isSettlement (his camp, the fourteen seats, his own planted place via lotIsMine;
+  a place record, real or region, is never a seat whatever its name). The map's one door (slices/BOHEMIA_CITY_WORLD.html loopOpenTown)
+  asks it before it sets anything (loopIsSettlement); a page without the engine still refuses every place record.
+- THE ONE THING: slices/bohemia_place_visits.js is now the place's whole answer: arrive(t) shows its card (the first TWO choices left
+  in the place's order, always 'Walk on.'), or its one resting line; never the screen. The card is THE STANDARD's pieces (.u-panel,
+  .u-head, .u-who, .u-say, .u-row.u-pick, .u-btn.u-quiet, .u-danger, .u-price), the standard linked into the map's frame; two columns
+  on a wide glass (a laptop, a phone on its side). The first-minute hint steps aside for it (bohemia_ui_crashbox.js talkingElsewhere);
+  the pops layer knows it (bohemia_ui_nothing_pops.js 'place card').
+- THE PAY, COMPUTED: a fight pays its own finds plus BohemiaLocations.fightPay (the trip from the nearest faction town and back at 8.5
+  minutes a block, an hour on site, at the crew's cost x (1 + margin), plus 26 x the skull mult x the men's size, never under 30 a
+  skull, then the start, renown and the ceiling: BohemiaJobPay.offer). A search pays walking pay for its hours (quiet margin 0.5)
+  plus its finds. MEASURED on the demo: the dome's arcade 56 to 59 batteries (was 6), the bank's boxes 28 to 34 (was 2 or 8), the
+  lab's pens 132 at two skulls (was 6), a two-skull fight 150 blocks out 189. The chip says the sum before he presses, and the gate
+  holds that the fight pays exactly what the chip said.
+- THE PRIZE ONCE A GAME: 25 places carry one (a named gun from the armory's rows, a build for his place, a man); the chip names it
+  while it waits ('+ THE ARCADE BOSS'S GUN').
+- IT COMES BACK: spent, a place says one line with the days left (rule 398), then its thing returns (rest_days, 5 by default).
+- THE DATA: records/target/bb/real_places.json (migrated by tools/bohemia_world30b_no_mini_settlements_migrate.py: 'Walk in.' gone,
+  the order of each place's thing, the shelter's pack, Channel 8's mast, Callville's ramp, the scrap mill's deal and yard, the
+  search risks that cut a man, prizes, rest lines) and records/target/bb/locations.json (the region's 34 places, each its own: the
+  base towns their trouble at the barricade and what the gate knows, the fight places what holds them; frames for any place a
+  modder adds). The scrap mill's stall is gone: its one deal is the week's copper wire at the maker's price (21 a coil, ECONOMY's
+  own trade item); its yard has a fight answer (map_fight_kinds.json, piece re-derived by tools/bohemia_world_thirteen_pieces.py).
+- A SCRIPTED BROWSER IS NOT A PLAYER (the road's rule, kept): under automation the card shows only when a checker asks
+  (window.__PLACE_VISITS_ON); one that did not ask meets nothing at a place (before, it met the mini settlement).
+- THE GATE: gates/no_mini_settlements_gate.js (in the suite as NO MINI SETTLEMENTS), N1 to N7 in node, R1 to R7 on the demo at 390 x 844
+  and 1366 x 768: 21/0. Re-aimed to rule 559, each with its reason in the gate: THE PLACES GET THEIR USE 30/0, THE MISSING REAL
+  PLACES 16/0, THE SCRAP MILL 19/0; the place-piece walks keep the card off (THE PLACES WEAR THEIR OWN PIECE 11/0).
+- THE PICTURE: records/target/WORLD_THIRTY_B_NO_MINI_SETTLEMENTS.webp (the dome's card, his phone upright and the cheap laptop).

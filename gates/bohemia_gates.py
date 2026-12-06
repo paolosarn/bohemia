@@ -11532,6 +11532,17 @@ GATES = [
      "and a real wheel or finger takes it to the last man's HIRE, R5 nothing it shows under the phone, R6 a camp's small hall the same row, all "
      "on the glass, still. PLANT: the old squeeze (the last step's grid, 5 px stacked marks) turns R1 and R2 red "
      "(records/BOHEMIA_UI_TWELVE_THE_HIRE_SCREEN_NEVER_SCRUNCHES_12_6_26.md). About 4 min", True),
+    ('NO MINI SETTLEMENTS', ['node', 'gates/no_mini_settlements_gate.js'],
+     "WORLD THIRTY B gate 12/6, VAMILY rule 559(d) (Paolo 12/6: 'It's either a full-on settlement or not, bro. Wasting my time. There's nothing "
+     "that it offers.'): only his camp, a faction town or his own planted place opens the settlement screen; every other place answers with its "
+     "ONE thing. N1 the line (engine/bohemia_locations.js) over the 14 seats and all 53 places; N2 no 'Walk in.' anywhere; N3 every place a face, "
+     "a line and one to three choices that do something and go; N4 every fight's words name its foe (rule 554), 25 prizes real things; N5 every "
+     "fight at its own distance pays a killing job's floor and more than the crew burns, every search more than its hours; N6 the door in the "
+     "source, the card THE STANDARD's; N7 PLANTED. On the demo, a phone upright and the 1366 x 768 laptop: R1 every place its own card (two or "
+     "three choices, the last 'Walk on.'), never the screen; R2 faction towns open as before; R3 a fight pays exactly what its chip said, the "
+     "prize once, WALK ON opens nothing; R4 a spent place rests with one line and comes back; R5 the card on the standard's faces and scale, "
+     "presses 44, inside the glass; R6 MUTATION: the line taken away, the dome opens the screen and the reader sees it "
+     "(records/BOHEMIA_WORLD_30_THE_PLACES_ARE_LOCATIONS_12_6_26.md). About 3 min (node only: under 1 s)", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

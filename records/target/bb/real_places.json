@@ -5,7 +5,7 @@
   "record": "records/BOHEMIA_WORLD_TEN_THE_MISSING_REAL_PLACES_11_6_26.md",
   "checklist": "records/BOHEMIA_PAOLO_POCKET_CITY_2_BUILDINGS_AGAINST_OURS_11_5_26.md",
   "seat_grammar": "x: {from: strip | courthouse | cashman | luxor, east: n} (east is the valley's own 'town east', which flips with the mirror); y: {of: f} is round(96 x f), or {from: <piece>, south: n}. The generator then takes the nearest clear block (the FACTORY LAW nudger: never on a freeway, the ring, the rail, a mile street or a half-mile collector, never touching another placed piece) that fronts a mile street, so every place is on a street and none covers another.",
-  "visit_about": "THE VISIT (WORLD 14 11/8, VAMILY rule 436(b), ask line 521): Battle Brothers' way of entering a location, a picture, a few lines, two or three choices. 'who' talks (a face from engine/bohemia_crew_faces.js, the road's own card, slices/bohemia_road_events.js), 'says' is their line, each of 'opts' is a choice: 't' the words on the button, 'need' what it asks you to have (food, bats, men), 'fx' what it does in the road's own words (bats, food, gear, man, mood, mins, flag, chance, say; 'fight' is a fight here: foe a faction of records/target/bb/bohemia_enemies.json or brigands, n a number or 'party' (the game's own party math), skulls, label, win and lose; 'post' a line on the feed), 'once' true (gone once chosen) or 'won' (gone once the fight is won), 'every_days' (back after that many days), 'in' true (walk in: the place's settlement screen). 'line' is a queue: the next one at the front every 'every_days', '{name}' '{says}' '{look}' '{bg}' '{yes}' read from him. The card shows on arriving while a choice is left; with only 'Walk in.' left it never shows. slices/bohemia_place_visits.js reads this.",
+  "visit_about": "THE VISIT (WORLD 14 11/8, VAMILY rule 436(b); AMENDED WORLD THIRTY B 12/6, rule 559: NO MINI SETTLEMENTS). A real place is not a settlement: arriving, ONE thing happens, Battle Brothers' way of entering a location (a picture, a few lines, two or three choices, and always the way out). 'who' talks (a face from engine/bohemia_crew_faces.js), 'says' is their line, each of 'opts' is a choice: 't' the words on the button, 'need' what it asks you to have (food, bats, men), 'fx' what it does in the road's own words (bats, food, gear, man, mood, mins, flag, chance, say, wound {name '{man}' is one of his men}, open {id}, boss {find}, home {kind, build, name}, goods {id, n, each}; 'fight' is a fight here: foe a faction of records/target/bb/bohemia_enemies.json or brigands, n a number or 'party', skulls, label (the words name who, rule 554), win and lose; 'post' a line on the feed), 'once' true (gone once chosen) or 'won' (gone once the fight is won), 'every_days' (back after that many days). The card shows the first TWO choices left, in order, and 'Walk on.' (the card adds it: costs nothing, the place waits). A fight pays like a job of its size and a search walking pay for its hours, worked out by engine/bohemia_locations.js from records/target/bb/job_pay.json and added to the place's own finds (the chip shows the sum). 'prize' is paid once a game, the first time 'prize_on' (the fight, else the first choice) is won or done. When every choice is spent the place rests 'rest_days' (records/target/bb/locations.json rest_days by default) and says 'rest'; then a crew moves back in and its thing is there again. Nothing here opens a settlement screen (gates/no_mini_settlements_gate.js). 'line' is a queue: the next one at the front every 'every_days', '{name}' '{says}' '{look}' '{bg}' '{yes}' read from him. slices/bohemia_place_visits.js reads this.",
   "places": [
     {
       "id": "the_lab",
@@ -27,7 +27,7 @@
       "region_trade_why": "the region paints a place from its words and the lab's matched nothing (a hill town, houses behind a wall); it borrows the region's own compound look, long blind blocks and containers behind a fence, until COOK FOUR's golden piece (rule 408)",
       "what": "the lab on the fossil beds; the pens the dire wolf and the mammoth calf walked out of when the dollar died",
       "use": {
-        "screen": "a fortress settlement screen on arrival (the region's own place machinery): held ground, the beasts' first home",
+        "screen": "no settlement screen (rule 559): arriving, its one thing (the visit below)",
         "fight": "role fight: the beasts' den is two blocks off (records/target/bb/region_bases.json tule_springs_den); the lab is where they came from",
         "scavenge": "the lab's own finds below",
         "learn": "the place a beast's story starts: WORLD 9's quest mix and DYNASTY's lore read this id (a NOTE, nothing of theirs touched)"
@@ -82,16 +82,23 @@
               "post": {
                 "who": "@northedge",
                 "txt": "read the board at the tule springs lab. every animal on it says LOOSE. the wolves came off a tooth. a TOOTH"
+              },
+              "boss": {
+                "find": true
               }
             }
-          },
-          {
-            "id": "in",
-            "t": "Walk in.",
-            "in": true
           }
         ],
-        "draft": true
+        "draft": true,
+        "prize": {
+          "fx": {
+            "gear": "scoped_deer_rifle"
+          },
+          "name": "THE GATE GUARD'S DEER RIFLE",
+          "say": "Behind the gate hut, in a locker nobody had the key to: the guard's scoped deer rifle, oiled, wrapped in a lab coat."
+        },
+        "rest": "Pen four is chained again. The tech says something always gets into an empty pen. Give it about {days} days.",
+        "rest_days": 6
       }
     },
     {
@@ -115,7 +122,7 @@
       "ground": "the_strip",
       "tier": "camp",
       "use": {
-        "screen": "a settlement screen on arrival: the squatters on the banking floor, the vault under them",
+        "screen": "no settlement screen (rule 559): arriving, its one thing (the visit below)",
         "fight": "a board on downtown's ground; the vault is the strongest room in town, a held door",
         "scavenge": "the safe deposit boxes (finds below); the paper money is worth nothing and burns well"
       },
@@ -151,7 +158,11 @@
                 },
                 "no": {
                   "bats": 2,
-                  "say": "Most of them were open already. Somebody had the same idea first. Two batteries in a box full of letters."
+                  "say": "Most of them were open already. The drill carried up the stairwell: somebody threw a filing cabinet down it. {man} caught the corner of it. Two batteries in a box full of letters.",
+                  "wound": {
+                    "name": "{man}",
+                    "hp": 8
+                  }
                 }
               }
             }
@@ -178,14 +189,18 @@
                 }
               }
             }
-          },
-          {
-            "id": "in",
-            "t": "Walk in.",
-            "in": true
           }
         ],
-        "draft": true
+        "draft": true,
+        "prize": {
+          "fx": {
+            "gear": "guard_carbine"
+          },
+          "name": "THE BANK GUARD'S CARBINE",
+          "say": "In the guard room on the fourth floor, still in its rack, still locked: the bank guard's carbine. The teller hands you the key. He kept it in his shoe."
+        },
+        "prize_on": "upstairs",
+        "rest": "The upper floors are quiet. People always come back to a building with a roof, the teller says. About {days} days."
       }
     },
     {
@@ -209,7 +224,7 @@
       "ground": "suburb_block",
       "tier": "camp",
       "use": {
-        "screen": "a settlement screen on arrival: the line round the block, men who will work for food",
+        "screen": "no settlement screen (rule 559): arriving, its one thing (the visit below)",
         "hire": "Battle Brothers hires in towns; here the hiring is the whole place (the screen's own recruits, a NOTE to RUN TWO for a longer list here)",
         "scavenge": "the office's own finds below"
       },
@@ -299,11 +314,6 @@
               },
               "say": "Nobody pushes. They have been in line too long to push. Somebody at the back starts clapping, then stops."
             }
-          },
-          {
-            "id": "in",
-            "t": "Walk in.",
-            "in": true
           }
         ],
         "draft": true
@@ -325,7 +335,7 @@
       "ground": "lot_and_bigbox",
       "tier": "camp",
       "use": {
-        "screen": "a settlement screen on arrival: whoever holds the aisles",
+        "screen": "no settlement screen (rule 559): arriving, its one thing (the visit below)",
         "scavenge": "picked over first and hardest; what is left is below",
         "base": "a home base's supply (wire, sheet, seed): LIFE+CITY's build list may read this id (a NOTE)"
       },
@@ -344,27 +354,6 @@
         },
         "says": "Everything with a plug went the first week, jefe. The generators, the propane, the chainsaws, the batteries off the end caps. Then the plywood for the windows, then the wire. What's left is paint and doorknobs. A crew sleeps in the lumber aisle now. Listen. The music. The back-up battery still plays it, the same eleven seconds, all night.",
         "opts": [
-          {
-            "id": "back",
-            "t": "Search the back for what they missed.",
-            "once": true,
-            "fx": {
-              "mins": 240,
-              "flag": "home_center_east_back",
-              "chance": {
-                "p": 0.5,
-                "yes": {
-                  "bats": 3,
-                  "gear": "crowbar",
-                  "say": "Behind the returns desk: a crowbar still on its card and three lantern batteries in a return nobody ever processed."
-                },
-                "no": {
-                  "bats": 1,
-                  "say": "One battery, out of a smoke detector. Everybody forgets the smoke detectors."
-                }
-              }
-            }
-          },
           {
             "id": "aisle",
             "t": "Run the crew out of the lumber aisle.",
@@ -388,12 +377,36 @@
             }
           },
           {
-            "id": "in",
-            "t": "Walk in.",
-            "in": true
+            "id": "back",
+            "t": "Search the back for what they missed.",
+            "once": true,
+            "fx": {
+              "mins": 240,
+              "flag": "home_center_east_back",
+              "chance": {
+                "p": 0.5,
+                "yes": {
+                  "bats": 3,
+                  "gear": "crowbar",
+                  "say": "Behind the returns desk: a crowbar still on its card and three lantern batteries in a return nobody ever processed."
+                },
+                "no": {
+                  "bats": 1,
+                  "say": "One battery, out of a smoke detector. Everybody forgets the smoke detectors."
+                }
+              }
+            }
           }
         ],
-        "draft": true
+        "draft": true,
+        "prize": {
+          "fx": {
+            "gear": "splitting_maul"
+          },
+          "name": "A SPLITTING MAUL",
+          "say": "Under their bedrolls: a splitting maul with the price sticker still on it. The manager says it was the last one, and the first thing taken."
+        },
+        "rest": "The lumber aisle is empty. Somebody always beds down in it. Give it about {days} days."
       }
     },
     {
@@ -410,7 +423,10 @@
       "category": "commercial",
       "ground": "lot_and_bigbox",
       "tier": "camp",
-      "use": { "screen": "a settlement screen on arrival", "scavenge": "the finds below" },
+      "use": {
+        "screen": "no settlement screen (rule 559): arriving, its one thing (the visit below)",
+        "scavenge": "the finds below"
+      },
       "finds": [
         { "says": "Contractor bags and a roll of tape somebody dropped running.", "good": "tape" },
         { "says": "A case of bottled water behind the paint counter.", "good": "water" }
@@ -445,14 +461,10 @@
                 }
               }
             }
-          },
-          {
-            "id": "in",
-            "t": "Walk in.",
-            "in": true
           }
         ],
-        "draft": true
+        "draft": true,
+        "rest": "The dock is picked clean. The key cutter says a truck nobody drives still turns up with stock some weeks. About {days} days."
       }
     },
     {
@@ -476,7 +488,7 @@
       "ground": "solar_and_pumps",
       "tier": "camp",
       "use": {
-        "screen": "a settlement screen on arrival: the crew that keeps one turbine turning on whatever burns",
+        "screen": "no settlement screen (rule 559): arriving, its one thing (the visit below)",
         "fight": "a compound on the plant ground; whoever holds it holds the money supply",
         "scavenge": "the finds below"
       },
@@ -496,20 +508,6 @@
         },
         "says": "The gas stopped coming down the pipe the year the dollar went, jefe. Nineteen units, and one still turns: they cut a hatch in the old 1954 boiler and feed it pallets and tires. That one unit charges every battery on this side of the valley. Whoever holds this plant prints the money. Listen. The control room still calls out the load every hour. Nobody here is reading it.",
         "opts": [
-          {
-            "id": "charge",
-            "t": "Pay the boiler crew to charge your batteries.",
-            "need": {
-              "food": 3
-            },
-            "every_days": 3,
-            "fx": {
-              "food": -3,
-              "bats": 6,
-              "mins": 120,
-              "say": "Three nights of food for the crew, and two hours on the bus bar. Six batteries come off the rack warm. The load call says the same number it always says."
-            }
-          },
           {
             "id": "guards",
             "t": "Take the racks from the men who hold the plant.",
@@ -533,12 +531,29 @@
             }
           },
           {
-            "id": "in",
-            "t": "Walk in.",
-            "in": true
+            "id": "charge",
+            "t": "Pay the boiler crew to charge your batteries.",
+            "need": {
+              "food": 3
+            },
+            "every_days": 3,
+            "fx": {
+              "food": -3,
+              "bats": 6,
+              "mins": 120,
+              "say": "Three nights of food for the crew, and two hours on the bus bar. Six batteries come off the rack warm. The load call says the same number it always says."
+            }
           }
         ],
-        "draft": true
+        "draft": true,
+        "prize": {
+          "fx": {
+            "gear": "pipe_wrench"
+          },
+          "name": "THE OPERATOR'S WRENCH",
+          "say": "The operator gives you the wrench he opened the boiler hatch with, thirty years in his hand. Somebody always holds the mint, he says. Hold it with this."
+        },
+        "rest": "Nobody holds the racks right now. Somebody always does, the operator says. About {days} days."
       }
     },
     {
@@ -559,7 +574,7 @@
       "role": "fight",
       "what": "the big gas plant at Apex; three turbines and no gas; whoever gets one turning prints money",
       "use": {
-        "screen": "a fortress settlement screen on arrival (the region's machinery): held ground",
+        "screen": "no settlement screen (rule 559): arriving, its one thing (the visit below)",
         "fight": "role fight: the mint out past the city",
         "scavenge": "the finds below"
       },
@@ -578,26 +593,6 @@
         },
         "says": "Three turbines and not one cubic foot of gas, hermano. The pipe is dry since the dollar. Once a week I turn the shafts by hand so the bearings don't seize, because the day the gas comes back, whoever has a turbine that turns owns the whole valley. The stacks still have their lights. Red, every night, for airplanes that don't come.",
         "opts": [
-          {
-            "id": "battery_room",
-            "t": "Strip the station battery room.",
-            "once": true,
-            "fx": {
-              "mins": 240,
-              "flag": "lenzie_battery_room",
-              "chance": {
-                "p": 0.5,
-                "yes": {
-                  "bats": 10,
-                  "say": "The plant kept a whole room of batteries to start the turbines with no grid. Ten still hold. The watcher says that was the only way to ever start them again."
-                },
-                "no": {
-                  "bats": 4,
-                  "say": "Most of the room was dead, the acid gone to crust. Four still hold."
-                }
-              }
-            }
-          },
           {
             "id": "switchyard",
             "t": "Run the scrappers out of the switchyard.",
@@ -621,12 +616,44 @@
             }
           },
           {
-            "id": "in",
-            "t": "Walk in.",
-            "in": true
+            "id": "battery_room",
+            "t": "Strip the station battery room.",
+            "once": true,
+            "fx": {
+              "mins": 240,
+              "flag": "lenzie_battery_room",
+              "chance": {
+                "p": 0.5,
+                "yes": {
+                  "bats": 10,
+                  "say": "The plant kept a whole room of batteries to start the turbines with no grid. Ten still hold. The watcher says that was the only way to ever start them again."
+                },
+                "no": {
+                  "bats": 4,
+                  "say": "Most of the room was dead, the acid gone to crust. A cell split in {man}'s hands and the acid went through his sleeve. Four batteries out.",
+                  "wound": {
+                    "name": "{man}",
+                    "hp": 10
+                  }
+                }
+              }
+            }
           }
         ],
-        "draft": true
+        "draft": true,
+        "prize": {
+          "fx": {
+            "home": {
+              "kind": "build",
+              "build": "solar",
+              "name": "THE SWITCHYARD'S PANEL ROW"
+            }
+          },
+          "name": "THE SWITCHYARD'S PANEL ROW",
+          "say": "The watcher gives you the panel row off the switchyard roof. For your place, he says. The turbines will not need it until the gas comes back."
+        },
+        "prize_on": "switchyard",
+        "rest": "The switchyard is empty. The scrappers come back for the copper, they always do. About {days} days."
       }
     },
     {
@@ -649,7 +676,7 @@
       "ground": "the_strip",
       "tier": "camp",
       "use": {
-        "screen": "a settlement screen on arrival: the casino over it, people who will not go downstairs",
+        "screen": "no settlement screen (rule 559): arriving, its one thing (the visit below)",
         "fight": "the Strip's ground; the tank tunnel is a beast fight in a place nobody else has (COMBAT 8 may cut it, a NOTE)",
         "scavenge": "the finds below"
       },
@@ -685,7 +712,11 @@
                 },
                 "no": {
                   "bats": 1,
-                  "say": "Somebody cleared the gift shop first. One battery in a toy shark. Over your head, the whole way, something kept pace."
+                  "say": "Somebody cleared the gift shop first. The tunnel glass has a crack in it now and {man} put his hand on it. One battery.",
+                  "wound": {
+                    "name": "{man}",
+                    "hp": 6
+                  }
                 }
               }
             }
@@ -709,14 +740,10 @@
                 }
               }
             }
-          },
-          {
-            "id": "in",
-            "t": "Walk in.",
-            "in": true
           }
         ],
-        "draft": true
+        "draft": true,
+        "rest": "The aquarist says to let the tank settle. The big ones remember you. About {days} days."
       }
     },
     {
@@ -739,7 +766,7 @@
       "ground": "industrial",
       "tier": "camp",
       "use": {
-        "screen": "a settlement screen on arrival: the woman who kept feeding the dogs, and the dogs",
+        "screen": "no settlement screen (rule 559): arriving, its one thing (the visit below)",
         "dog": "a dog in the company starts here (a NOTE to HIRES and PEOPLE; nothing built)",
         "scavenge": "the finds below"
       },
@@ -758,6 +785,32 @@
         },
         "says": "When the staff stopped coming I opened every kennel, so they would have a chance. Most of them went to the washes, those are your wild dogs now. Some came back. These ones never left, and I feed them what I find. Mira, the brindle one. He picks people. Tonight he is sitting by your boots. The intake bell still rings at nine every morning. There is nobody at the door.",
         "opts": [
+          {
+            "id": "pack",
+            "t": "Drive the feral pack off the fence.",
+            "once": "won",
+            "fx": {
+              "fight": {
+                "foe": "dogs",
+                "n": "party",
+                "skulls": 1,
+                "label": "the feral dogs at the fence",
+                "win": {
+                  "food": 2,
+                  "mood": {
+                    "act": "favor",
+                    "place": "near"
+                  },
+                  "flag": "shelter_pack",
+                  "say": "The pack breaks for the wash. The keeper's dogs never barked, they watched. She hands you two nights of the food she was saving for the pack."
+                },
+                "lose": {
+                  "food": -2,
+                  "say": "The pack got into the wagon on the way out. The keeper's dogs watched that too."
+                }
+              }
+            }
+          },
           {
             "id": "keeper",
             "t": "Take the keeper and the brindle dog with you.",
@@ -791,14 +844,10 @@
               },
               "say": "The dogs eat in a row, oldest first. People on Mojave Road hear a crew fed the shelter dogs."
             }
-          },
-          {
-            "id": "in",
-            "t": "Walk in.",
-            "in": true
           }
         ],
-        "draft": true
+        "draft": true,
+        "rest": "The fence is quiet. The ones from the washes come back when they are hungry. About {days} days."
       }
     },
     {
@@ -821,7 +870,7 @@
       "ground": "the_strip",
       "tier": "camp",
       "use": {
-        "screen": "a settlement screen on arrival: the Mob's museum of itself",
+        "screen": "no settlement screen (rule 559): arriving, its one thing (the visit below)",
         "faction": "the Mob's own temple (FACTIONS may read this id; the Mob's seat is unchanged)",
         "scavenge": "the finds below"
       },
@@ -840,20 +889,6 @@
         },
         "says": "Welcome to the museum, my friend. The family keeps it now. It's ours, it was always ours. The chair is downstairs, the wall from Chicago with the bullet holes. The tour is free. What you do after the tour, that has a price. Ask me about the Kefauver room. Everybody who testified in there is dead now, every single one, so the room is very quiet, sabes.",
         "opts": [
-          {
-            "id": "tour",
-            "t": "Take the tour.",
-            "once": true,
-            "fx": {
-              "mins": 60,
-              "flag": "mob_tour",
-              "mood": {
-                "act": "favor",
-                "place": "faction:mob"
-              },
-              "say": "The chair, the wall, the hearing room. At the end the docent writes your company's name in a ledger. He says it is the guest book."
-            }
-          },
           {
             "id": "debt",
             "t": "Collect a debt for the family.",
@@ -884,12 +919,29 @@
             }
           },
           {
-            "id": "in",
-            "t": "Walk in.",
-            "in": true
+            "id": "tour",
+            "t": "Take the tour.",
+            "once": true,
+            "fx": {
+              "mins": 60,
+              "flag": "mob_tour",
+              "mood": {
+                "act": "favor",
+                "place": "faction:mob"
+              },
+              "say": "The chair, the wall, the hearing room. At the end the docent writes your company's name in a ledger. He says it is the guest book."
+            }
           }
         ],
-        "draft": true
+        "draft": true,
+        "prize": {
+          "fx": {
+            "gear": "pawn_katana"
+          },
+          "name": "A KATANA FROM THE FAMILY'S PAWN SHOP",
+          "say": "The docent adds a katana from the family's pawn shop, wrapped in a newspaper from the week the dollar died. For the collector, he says."
+        },
+        "rest": "Nobody owes the family anything right now. Somebody always will. About {days} days."
       }
     },
     {
@@ -912,7 +964,7 @@
       "ground": "suburb_block",
       "tier": "camp",
       "use": {
-        "screen": "a settlement screen on arrival: the keeper of the bones",
+        "screen": "no settlement screen (rule 559): arriving, its one thing (the visit below)",
         "learn": "where the lab's science is written on the walls: what DNA can bring back and what it never can (DYNASTY's lore may read this id)",
         "scavenge": "the finds below"
       },
@@ -942,6 +994,9 @@
               "post": {
                 "who": "@cashmanfield",
                 "txt": "the bone man at the museum says the labs could only bring back ice age stuff. nothing older than a million years. so whatever is in the washes is old but not THAT old"
+              },
+              "open": {
+                "id": "the_lab"
               }
             }
           },
@@ -955,14 +1010,10 @@
               "flag": "museum_rex_battery",
               "say": "Five batteries out of the T. rex's backup bank. The keeper does not watch. That night, for the first time, the roaring stops."
             }
-          },
-          {
-            "id": "in",
-            "t": "Walk in.",
-            "in": true
           }
         ],
-        "draft": true
+        "draft": true,
+        "rest": "The keeper is sleeping under the T. rex. Come back in about {days} days."
       }
     },
     {
@@ -985,7 +1036,7 @@
       "ground": "suburb_block",
       "tier": "camp",
       "use": {
-        "screen": "a settlement screen on arrival: the night crew and the camera",
+        "screen": "no settlement screen (rule 559): arriving, its one thing (the visit below)",
         "feed": "the feed's other voice (FEED may read this id for its posts)",
         "scavenge": "the finds below"
       },
@@ -1004,6 +1055,20 @@
         },
         "says": "We're still on the air, jefe. Thursdays, if the generator starts. Nobody has a TV, so we put the picture on the mast, the lights, and people read it from across the valley. Mostly we read the names of who is missing. Sometimes the camera in studio B comes on by itself and there is somebody at the desk we don't know.",
         "opts": [
+          {
+            "id": "mast",
+            "t": "Read the names on the mast with her.",
+            "once": true,
+            "boss_door": true,
+            "fx": {
+              "mins": 60,
+              "boss": {
+                "find": true
+              },
+              "flag": "channel8_mast",
+              "say": "She reads the week's names off the mast, the missing and the found. One name is not a person. It is a place, with a warning after it. She circles it on your map for you."
+            }
+          },
           {
             "id": "air",
             "t": "Buy a minute on the air for your company.",
@@ -1043,14 +1108,10 @@
                 }
               }
             }
-          },
-          {
-            "id": "in",
-            "t": "Walk in.",
-            "in": true
           }
         ],
-        "draft": true
+        "draft": true,
+        "rest": "Nothing on the air until Thursday, if the generator starts. About {days} days."
       }
     },
     {
@@ -1082,7 +1143,7 @@
       "ground": "industrial",
       "tier": "camp",
       "use": {
-        "screen": "a settlement screen on arrival: the yard boss and the mechanics who stayed under the maintenance roof",
+        "screen": "no settlement screen (rule 559): arriving, its one thing (the visit below)",
         "caravan": "a bus is a faction's wagon: the battery banks in the dead buses, the mechanic who knows them",
         "scavenge": "the finds below"
       },
@@ -1139,14 +1200,10 @@
               },
               "say": "Nineteen years on the RTC's buses. Three nights of food and I go where the wagon goes, sí. I can keep anything with wheels rolling."
             }
-          },
-          {
-            "id": "in",
-            "t": "Walk in.",
-            "in": true
           }
         ],
-        "draft": true
+        "draft": true,
+        "rest": "Every dead bus here is stripped for now. The yard tows more in. About {days} days."
       }
     },
     {
@@ -1178,7 +1235,7 @@
       "ground": "industrial",
       "tier": "camp",
       "use": {
-        "screen": "a settlement screen on arrival: the grower and the towers of greens under the fans",
+        "screen": "no settlement screen (rule 559): arriving, its one thing (the visit below)",
         "food": "greens for batteries, every few days; the greenhouse keeps a settlement fed",
         "scavenge": "the finds below"
       },
@@ -1209,19 +1266,6 @@
         "says": "Lettuce, kale, basil, in towers, under a roof, on a cup of water a plant. That was the whole idea, before. Now it is the only food in the valley that grows under a roof, hermano, and it grows only while the fans and the pumps run. Every battery you bring me is a week of greens. At night the purple lights show from the freeway, and people come.",
         "opts": [
           {
-            "id": "greens",
-            "t": "Buy a crate of greens.",
-            "need": {
-              "bats": 3
-            },
-            "every_days": 3,
-            "fx": {
-              "bats": -3,
-              "food": 4,
-              "say": "A crate of greens, cut this morning: four nights for the company. Three batteries go straight onto the pump's rack."
-            }
-          },
-          {
             "id": "doors",
             "t": "Hold the doors when the hungry come tonight.",
             "once": "won",
@@ -1248,12 +1292,32 @@
             }
           },
           {
-            "id": "in",
-            "t": "Walk in.",
-            "in": true
+            "id": "greens",
+            "t": "Buy a crate of greens.",
+            "need": {
+              "bats": 3
+            },
+            "every_days": 3,
+            "fx": {
+              "bats": -3,
+              "food": 4,
+              "say": "A crate of greens, cut this morning: four nights for the company. Three batteries go straight onto the pump's rack."
+            }
           }
         ],
-        "draft": true
+        "draft": true,
+        "prize": {
+          "fx": {
+            "home": {
+              "kind": "build",
+              "build": "garden",
+              "name": "A GROW TOWER FROM THE GREENHOUSES"
+            }
+          },
+          "name": "A GROW TOWER FOR YOUR PLACE",
+          "say": "The grower pulls one of her towers out of the row and ties it to your wagon. For your place, she says. It grows on a cup of water a plant."
+        },
+        "rest": "The greens are cut. They grow back in about {days} days."
       }
     },
     {
@@ -1284,7 +1348,7 @@
       "ground": "suburb_block",
       "tier": "camp",
       "use": {
-        "screen": "a settlement screen on arrival: the night aide, the gym of cots, the generator",
+        "screen": "no settlement screen (rule 559): arriving, its one thing (the visit below)",
         "heat": "the summer's cold room: batteries keep the generator going, and the town hears who kept it",
         "scavenge": "the finds below"
       },
@@ -1351,14 +1415,10 @@
               },
               "say": "Two nights of food and she comes. She has kept men alive in the heat for six summers, she says, and she counts your water before your batteries."
             }
-          },
-          {
-            "id": "in",
-            "t": "Walk in.",
-            "in": true
           }
         ],
-        "draft": true
+        "draft": true,
+        "rest": "The aide is asleep on a cot by the generator. Come back in about {days} days."
       }
     },
     {
@@ -1389,7 +1449,7 @@
       "ground": "the_strip",
       "tier": "camp",
       "use": {
-        "screen": "a settlement screen on arrival: the ride mechanic who stayed, the rides under the pink glass",
+        "screen": "no settlement screen (rule 559): arriving, its one thing (the visit below)",
         "batteries": "the coaster's battery room, once",
         "scavenge": "the finds below"
       },
@@ -1420,26 +1480,6 @@
         "says": "Five acres of rides under a pink glass roof, mano. The glass still keeps the sun off, that is why people live in here. The coaster has its own battery room so a run could finish in a blackout. Every night at eleven it runs once, empty, and nobody here starts it. A crew took the arcade and they charge us to walk past it.",
         "opts": [
           {
-            "id": "battery_room",
-            "t": "Strip the coaster's battery room.",
-            "once": true,
-            "fx": {
-              "mins": 240,
-              "flag": "dome_battery_room",
-              "chance": {
-                "p": 0.6,
-                "yes": {
-                  "bats": 8,
-                  "say": "Four hours in the battery room under the lift hill. Eight cells still hold. At eleven the coaster does not run."
-                },
-                "no": {
-                  "bats": 3,
-                  "say": "Three cells. The rest are swollen and hot to the touch. At eleven the coaster runs anyway."
-                }
-              }
-            }
-          },
-          {
             "id": "arcade",
             "t": "Clear the crew out of the arcade.",
             "once": "won",
@@ -1467,12 +1507,39 @@
             }
           },
           {
-            "id": "in",
-            "t": "Walk in.",
-            "in": true
+            "id": "battery_room",
+            "t": "Strip the coaster's battery room.",
+            "once": true,
+            "fx": {
+              "mins": 240,
+              "flag": "dome_battery_room",
+              "chance": {
+                "p": 0.6,
+                "yes": {
+                  "bats": 8,
+                  "say": "Four hours in the battery room under the lift hill. Eight cells still hold. At eleven the coaster does not run."
+                },
+                "no": {
+                  "bats": 3,
+                  "say": "Three cells. The rest are swollen and hot to the touch. The crew caught {man} on the way out of the lift hill. At eleven the coaster runs anyway.",
+                  "wound": {
+                    "name": "{man}",
+                    "hp": 8
+                  }
+                }
+              }
+            }
           }
         ],
-        "draft": true
+        "draft": true,
+        "prize": {
+          "fx": {
+            "gear": "box_smg"
+          },
+          "name": "THE ARCADE BOSS'S GUN",
+          "say": "The arcade crew's boss left his gun in the prize counter, under the stuffed animals. The mechanic gives it to you with a ticket for it."
+        },
+        "rest": "The arcade is empty. At eleven the coaster runs once, empty. Another crew moves in, give it about {days} days."
       }
     },
     {
@@ -1505,8 +1572,8 @@
       "ground": "industrial",
       "tier": "camp",
       "use": {
-        "screen": "a settlement screen on arrival",
-        "stall": "twice the tape on the shelf, and copper wire at the maker's price, a batch a week: carry it where it is not made",
+        "screen": "no settlement screen (rule 559): arriving, its one thing (the visit below)",
+        "stall": "no stall (rule 559): the week's copper wire at the maker's price is its one deal",
         "scavenge": "the finds below"
       },
       "finds": [
@@ -1522,7 +1589,69 @@
       "makes": [
         "copper_wire"
       ],
-      "licence": "a district of yards, no one business: no name or mark of any yard is drawn"
+      "licence": "a district of yards, no one business: no name or mark of any yard is drawn",
+      "visit": {
+        "head": "THE SCRAP MILL · NORTH LAS VEGAS",
+        "who": {
+          "name": "THE SHREDDER MAN",
+          "look": "cast_barearms",
+          "from": "on the scale at THE SCRAP MILL"
+        },
+        "says": "Copper is the only money that does not lie, jefe. We pull it out of the dead houses and the dead cars and coil it. A batch a week, and I sell it at what it cost me. Carry it where they don't make it and you double your batteries. The scrappers from the wash want the yard. Every night they cut the fence, every morning I fix it.",
+        "opts": [
+          {
+            "id": "wire",
+            "t": "Buy the week's copper wire at the maker's price.",
+            "every_days": 7,
+            "need": {
+              "bats": 42
+            },
+            "fx": {
+              "bats": -42,
+              "goods": {
+                "id": "copper_wire",
+                "n": 2
+              },
+              "say": "Two coils off the scale, weighed twice, twenty-one a coil. Sell them where they don't make it, he says. Everywhere they don't make it."
+            }
+          },
+          {
+            "id": "yard",
+            "t": "Hold the yard against the scrappers tonight.",
+            "once": "won",
+            "fx": {
+              "fight": {
+                "foe": "brigands",
+                "n": "party",
+                "skulls": 1,
+                "label": "the scrappers from the wash",
+                "win": {
+                  "mood": {
+                    "act": "favor",
+                    "place": "near"
+                  },
+                  "flag": "mill_yard",
+                  "say": "They came through the fence at two and went back through it at ten past. The shredder man fixes the fence in the dark."
+                },
+                "lose": {
+                  "bats": -4,
+                  "say": "They got a coil and four of your batteries. The shredder man fixes the fence anyway."
+                }
+              }
+            }
+          }
+        ],
+        "prize": {
+          "fx": {
+            "gear": "sign_post_halberd"
+          },
+          "name": "A SIGN-POST HALBERD",
+          "say": "From the pile by the shear: a stop sign welded to a post, sharpened. A scrapper's. Yours now."
+        },
+        "prize_on": "yard",
+        "rest": "The week's batch is sold. The next one comes off the scale in about {days} days.",
+        "draft": true
+      }
     },
     {
       "id": "spring_mountain_ranch",
@@ -1544,7 +1673,7 @@
       "region_trade_why": "the region paints a place from its words and a ranch matched nothing (a hill town); it borrows the region's own garden look (fields and a farmhouse) until COOK FOUR's golden piece (rule 408)",
       "what": "the old ranch in Red Rock: the corrals, the long barn, the last cattle in the valley, the hay under the cliffs",
       "use": {
-        "screen": "a settlement screen on arrival (the region's machinery)",
+        "screen": "no settlement screen (rule 559): arriving, its one thing (the visit below)",
         "food": "beef for batteries, the food people fight over",
         "fight": "the rustlers who come for the herd",
         "scavenge": "the finds below"
@@ -1579,19 +1708,6 @@
         "says": "Forty head left, jefe, out of four hundred. The springs still run, that is the only reason we are alive. Everybody in the valley wants beef and nobody wants to herd. The rustlers come down from Blue Diamond on the full moon. Mira, the old ranch house, the Hughes house. The phone in there still rings sometimes. The line has been cut since before I came.",
         "opts": [
           {
-            "id": "beef",
-            "t": "Buy a side of beef.",
-            "need": {
-              "bats": 6
-            },
-            "every_days": 4,
-            "fx": {
-              "bats": -6,
-              "food": 6,
-              "say": "A side of beef, salted, six nights for the company. Six batteries in the foreman's coffee can. One a night, he says, same as the stall."
-            }
-          },
-          {
             "id": "rustlers",
             "t": "Stand guard against the rustlers tonight.",
             "once": "won",
@@ -1619,12 +1735,28 @@
             }
           },
           {
-            "id": "in",
-            "t": "Walk in.",
-            "in": true
+            "id": "beef",
+            "t": "Buy a side of beef.",
+            "need": {
+              "bats": 6
+            },
+            "every_days": 4,
+            "fx": {
+              "bats": -6,
+              "food": 6,
+              "say": "A side of beef, salted, six nights for the company. Six batteries in the foreman's coffee can. One a night, he says, same as the stall."
+            }
           }
         ],
-        "draft": true
+        "draft": true,
+        "prize": {
+          "fx": {
+            "gear": "lever_rifle"
+          },
+          "name": "THE FOREMAN'S LEVER RIFLE",
+          "say": "The foreman takes the lever rifle off the hooks over the door. It was the ranch's before it was his, he says. Now it is yours."
+        },
+        "rest": "The herd is quiet. The rustlers always come back for it. About {days} days."
       }
     },
     {
@@ -1647,7 +1779,7 @@
       "region_trade_why": "an RV park is trailers in a row: the region's own trailer look until COOK FOUR's golden piece (rule 408)",
       "what": "the campground and the RV park on the lake: fifty-two sites, the motorhomes that never left, the marina on the mud",
       "use": {
-        "screen": "a settlement screen on arrival (the region's machinery)",
+        "screen": "no settlement screen (rule 559): arriving, its one thing (the visit below)",
         "hire": "the roaming people who winter here: a man for the company",
         "trade": "fish from the lake for batteries",
         "scavenge": "the finds below"
@@ -1682,6 +1814,32 @@
         "says": "Forty motorhomes and not one with gas, hermano. Nobody here is going anywhere, so we fish. The lake went down a hundred feet, the marina sits on the mud like a dead boat. Every winter the roaming people come in off the roads and stay till spring. Oye, the camp host's sign still says THREE NIGHT LIMIT. Some of us have been here eleven years.",
         "opts": [
           {
+            "id": "ramp",
+            "t": "Move the roamers off the boat ramp.",
+            "once": "won",
+            "fx": {
+              "fight": {
+                "foe": "brigands",
+                "n": "party",
+                "skulls": 1,
+                "label": "the roamers on the boat ramp",
+                "win": {
+                  "food": 3,
+                  "mood": {
+                    "act": "favor",
+                    "place": "near"
+                  },
+                  "flag": "callville_ramp",
+                  "say": "The roamers pull their nets and go down the shore. The harbormaster gives you three nights of bass off the drying line."
+                },
+                "lose": {
+                  "food": -2,
+                  "say": "They took your bass off the line. The harbormaster says they always do, in the winter."
+                }
+              }
+            }
+          },
+          {
             "id": "bass",
             "t": "Trade batteries for dried bass.",
             "need": {
@@ -1711,14 +1869,18 @@
               },
               "say": "Eleven years on site 31. I know every road to every water there is. Two nights of food and I'm yours, sí."
             }
-          },
-          {
-            "id": "in",
-            "t": "Walk in.",
-            "in": true
           }
         ],
-        "draft": true
+        "draft": true,
+        "prize": {
+          "fx": {
+            "gear": "sawed_off"
+          },
+          "name": "A SAWED-OFF FROM SITE 12",
+          "say": "One roamer left a sawed-off in a motorhome on site 12. The harbormaster brings it to you on a towel."
+        },
+        "prize_on": "ramp",
+        "rest": "The ramp is clear. The roamers come back every winter. About {days} days."
       }
     }
   ]
