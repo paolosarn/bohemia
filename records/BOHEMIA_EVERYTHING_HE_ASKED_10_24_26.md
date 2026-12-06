@@ -986,3 +986,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 957 | 'I shouldn't be able to see anyone unless they're in my vision... settlement security, I should only see them if they come into my regular view... you can see them when you walk by... I don't need to see across the map where a security force is posted up' (his screenshot) | 536 | WORLD | SENT 12/6 |
 | 958 | 'a bunch of pop-up quests like this that have so awkward human conversation talking about the counts and repeat it to me... need to go. This makes no sense' (his screenshot, THE LAST GOOD DOCTOR) | 537 | QUEST LINES | SENT 12/6 |
 | 959 | 'it says they will hear it... what an awkward way to phrase it... and then I click it, I don't get more followers... I thought that was the whole point' | 538 | JOBS | SENT 12/6 |
+| 960 | 'we have a bunch of texts from before I gave you direction on how to speak moving forward that need to get fixed up too' | 539 | WORDS | SENT 12/6 |
