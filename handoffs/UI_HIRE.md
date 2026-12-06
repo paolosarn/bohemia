@@ -6,7 +6,7 @@
 
 UI TWELVE (ui-twelve-01gkdyuve, session_01GKDyuvEobqWiFAZyhRXUCu): 12/6 LATEST -- [hire scrunch] BUILD 12/6zzzd THE HIRE LIST NEVER
 SCRUNCHES, BUILT, NOT YET SEEN (VAMILY rule 558; rules 547(b), 542, 556, 499(h), 495, 512, 480, 482).
-Record (rule 556, committed before the build): records/BOHEMIA_UI_TWELVE_THE_HIRE_SCREEN_NEVER_SCRUNCHES_12_6_26.md (s1 to s7 the
+BUILD 96286833e. Record (rule 556, committed before the build): records/BOHEMIA_UI_TWELVE_THE_HIRE_SCREEN_NEVER_SCRUNCHES_12_6_26.md (s1 to s7 the
 research and the design, s8 what was built). VOTE ui12-the-hire-screen-never-scrunches-12-6 (ui, STAND-IN: before and now, phone and
 laptop, the same fortress hall).
 - THE CAUSE (one place): rule 402's fitter (slices/bohemia_ui_no_scroll.js) stepped the hall's rows down as it grew (ns-d2, ns-d3) and
