@@ -7,6 +7,8 @@
      fight <laptop|phone>  the fight page on its own, four of his (a longsword, an axe, a carbine, a hammer) against a road crew on AUTO for
                            25 s: every frame the glass's jolt (KICK) and every shake laid (its size, its length, the blow's severity)
      off   <laptop>        the same with the settings saved SHAKE off: the glass never moves for a blow
+     switch                the real demo on a phone upright, a road fight: fingers on the phone's SETTINGS, SHAKE and BACK TO THE GAME turn the
+                           shake OFF, three blows laid: the glass never moves; the same fingers turn it ON, three more: it moves (FIGHT SCREEN 8)
      card                  the real demo: the settings card's SHAKE row (ON), a tap turns it OFF (saved, BOHEMIA_SETTINGS.shake() false),
                            LESS motion says OFF too, a tap back
      clip                  the VOTE tab's clip: the fight page on a phone upright, four of his on AUTO, filmed from the browser's own frames
@@ -24,6 +26,9 @@ fs.mkdirSync(OUT, { recursive: true });
 const { open } = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), a.join(' '));
 const serve = {};
+if (process.env.SHAKE_EYE_PLANT) { const src = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_FIGHT.html'), 'utf8'), a = "!== 'computer' && Q.touch_floor ? Math.max(g, Q.touch_floor) : g;";   /* FIGHT SCREEN 8: the phone's floor taken off */
+  if (src.indexOf(a) < 0) throw new Error('SHAKE_EYE_PLANT: the fight no longer carries shakeScale'); const o = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'shakeeye-')), 'BOHEMIA_FIGHT.html');
+  fs.writeFileSync(o, src.replace(a, "!== 'computer' ? g : g;")); serve['/slices/BOHEMIA_FIGHT.html'] = o; }
 if (process.env.SHAKE_PLANT) { const src = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_FIGHT.html'), 'utf8'), a = 'function shakeAt(land, sev, B, kind) {';
   if (src.indexOf(a) < 0) throw new Error('SHAKE_PLANT: the fight no longer carries shakeAt'); const o = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'shakeplant-')), 'BOHEMIA_FIGHT.html');
   fs.writeFileSync(o, src.replace(a, a + ' return;')); serve['/slices/BOHEMIA_FIGHT.html'] = o; }
@@ -55,6 +60,7 @@ const runs = (fr) => { const out = []; let cur = null; fr.forEach(q => { if (q.m
     const o = { seed: 5, kind: 'desert', company: FOUR, cap: 12, formation: null, party: { count: 5, days: 3, difficulty: 1, faction: 'brigands' }, teach: false, deploy: false, auto: true };
     const { d, errs } = await boot(o, WAY, PART === 'off' ? "try{localStorage.setItem('BOH_SETTINGS',JSON.stringify({shake:false}))}catch(e){}" : '');
     const r = await watch(d, 25000), R = runs(r.fr);
+    W.scale = await d.page.evaluate(() => shakeScale(R('ours.the_hit_shakes'))); W.screen = await d.page.evaluate(() => document.documentElement.dataset.screen || null);   /* FIGHT SCREEN 8: the shake's scale, the eye's */
     Object.assign(W, { punches: r.punches, laid: r.laid, beat: r.beat, glass: [r.W, r.H], moving: r.fr.filter(q => q.m > 0).length, frames: r.fr.length, max: Math.max(0, ...r.fr.map(q => q.m)), runs: R.map(x => ({ ms: x.t1 - x.t0, n: x.n, max: +x.max.toFixed(1) })), errs });
     W.Q = await d.page.evaluate(() => R('ours.the_hit_shakes'));
     /* the same light blow (3 health) landed through the fight's own punchLand by his heavy weapon and by a lighter one, the shake each laid */
@@ -66,6 +72,34 @@ const runs = (fr) => { const out = []; let cur = null; fr.forEach(q => { if (q.m
       return { heavy: one(heavy), light: one(light) }; });
     log('by kind', JSON.stringify(W.byKind));
     log(PART, WAY, JSON.stringify({ punches: W.punches, shakes: W.laid.length, max: W.max, moving: W.moving, runs: W.runs.slice(0, 8) }));
+    await d.close();
+  } else if (PART === 'switch') {
+    /* THE SWITCH WALKED (FIGHT SCREEN 8, EYES SIX: 'the settings' shake switch is unwalked'): the real demo on a phone upright, a road fight;
+       a finger on the phone's SETTINGS, on SHAKE (OFF), on BACK TO THE GAME; three blows laid on the fight's own queue: the glass never moves;
+       the same fingers turn it ON; three more: the glass moves. Every frame's jolt read off the fight (KICK) */
+    const { roadFightOffTheTown } = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
+    const d = await open({ profile: 'phone_portrait', serve }), p = d.page, errs = []; p.on('pageerror', e => errs.push(String(e && e.message || e))); W.errs = errs;
+    const f = await roadFightOffTheTown(d);
+    if (!f) { W.noFight = true; } else {
+      for (let i = 0; i < 80; i++) { const st = await f.evaluate(() => ({ dep: !!FIGHT.S.deploy, round: FIGHT.S.round })); if (!st.dep && st.round) break; if (st.dep) await f.evaluate(() => { try { fightNow(); } catch (e) {} }); await p.waitForTimeout(400); }
+      for (let i = 0; i < 80; i++) { if (await p.evaluate(() => !!document.querySelector('#bohphone.on .fight.on') && !document.querySelector('#bohphone .cmb.on')).catch(() => false)) break; await p.waitForTimeout(250); }
+      const myTurn = async () => { for (let i = 0; i < 160; i++) { if (await f.evaluate(() => { const u = FIGHT.current(); return !!u && crewControlled(u) && !UI.anim.length && !FIGHT.S.over; })) return true; await p.waitForTimeout(250); } return false; };
+      const finger = async (sel) => { const r = await p.evaluate((sel) => { const e = document.querySelector(sel); if (!e) return null; const b = e.getBoundingClientRect(); if (!b.width) return null;
+        const h = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return { x: b.x + b.width / 2, y: b.y + b.height / 2, top: !!h && (e === h || e.contains(h)) }; }, sel);
+        if (!r || !r.top) return false; await p.touchscreen.tap(r.x, r.y); await p.waitForTimeout(450); return true; };
+      const card = () => p.evaluate(() => { const b = document.getElementById('setshake'), w = document.getElementById('setwrap'); return { open: !!w && w.classList.contains('on'), text: b ? b.textContent : null, api: window.BOHEMIA_SETTINGS && BOHEMIA_SETTINGS.shake ? BOHEMIA_SETTINGS.shake() : null }; });
+      const flip = async () => { const o = {}; o.gear = await finger('#bohphone .fight .frow button[data-app=settings]'); await p.waitForTimeout(700); o.opened = await card();   /* the card's own arrival first */ o.tap = await finger('#setshake'); o.after = await card(); o.back = await finger('#setclose'); o.closed = await card(); return o; };
+      const blows = async () => { await myTurn(); await p.waitForTimeout(1200);   /* the fight reads the switch once a second */
+        return f.evaluate(() => new Promise(res => { const fr = [], n0 = UI.punches | 0, s0 = UI.shakes | 0, laid = [], seen = new Set(), t0 = performance.now(), B = beatMs(), u = FIGHT.current();
+          const t = FIGHT.S.units.filter(v => v.side !== u.side && FIGHT.onField(v))[0];
+          [0, 1, 2].forEach(i => setTimeout(() => UI.anim.push({ k: 'attack', e: { t: 'attack', id: u.id, to: t.id, hit: true, head: i === 2, hp: 6 + i * 6, armour: 20 + i * 15, chance: 60, staged: true }, dur: B }), i * B * 2.2));
+          const step = (now) => { fr.push(+Math.hypot(KICK.x, KICK.y).toFixed(2)); (UI.kicks || []).forEach(q => { if (q.shake && !seen.has(q)) { seen.add(q); laid.push(+q.amp.toFixed(2)); } });
+            if (now - t0 < B * 8) requestAnimationFrame(step); else { UI.anim.length = 0; res({ punches: (UI.punches | 0) - n0, shakes: (UI.shakes | 0) - s0, laid, target: t && t.id, frames: fr.length, moving: fr.filter(m => m > 0).length, max: Math.max(0, ...fr) }); } };
+          requestAnimationFrame(step); })); };
+      W.off = await flip(); W.offBlows = await blows();
+      W.on = await flip(); W.onBlows = await blows();
+      log('switch', JSON.stringify({ off: [W.off.gear, W.off.opened.open, W.off.after.text, W.off.after.api, W.off.closed.open], offBlows: W.offBlows, on: [W.on.after.text, W.on.after.api], onBlows: W.onBlows }));
+    }
     await d.close();
   } else if (PART === 'card') {
     const d = await open({ profile: 'laptop', alpha: !!process.env.ALPHA }), p = d.page;

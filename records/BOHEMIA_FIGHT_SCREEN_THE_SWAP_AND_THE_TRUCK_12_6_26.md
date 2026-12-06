@@ -73,7 +73,40 @@ ALSO FIXED ON THE WAY: WORLD 27's naming commit (38fe3152e) set every 'sha: PEND
 cards, this lane's swap card among them). Put back as their owners wrote them; the swap card names 9a2b117b8. WORLD 27's own card carries
 no sha field (its commit names 62933da7e).
 
+## 3. EYES SIX'S THREE: THE PHONE'S SHAKE, TAB, THE SWITCH (BUILD 12/6r; rule 515(a), (c))
+EYES SIX (records/BOHEMIA_EYES_SIX_THE_FULL_SWEEP_AND_THE_FIGHT_NOTES_12_05_26.md, 12/5s walk): 'THE PHONE'S UNCHANGED: 7.6 px upright and
+7.0 sideways... the shake scales with the glass (glass_scale 0.8 to 1.6), so the phone he plays on shakes about as it did. The settings'
+switch not walked.' And: 'TAB STILL DOES NOTHING'.
+
+THE SHAKE, WHERE THE CAUSE WAS: shakeAt scaled every shake by the glass's short side in points (min(W, H) / 500, held to 0.8 to 1.6). His
+phone's 390 points sit under the floor, so it shook at 0.8: 2 points for a scratch, 4 for a heavy blow, the glass's whole jolt capped at
+7.2 (the old kick alone already reached that, which is why EYES read 7.6 before and after). The laptop's 768 shook at 1.54. But a phone's
+point is bigger to his eye than a laptop's pixel: an iPhone point is 0.156 mm held at about 30 cm, a 14-inch laptop's pixel 0.214 mm read
+at about 55 cm, so one point is 1.34 pixels to the eye. FIXED IN ONE PLACE (slices/BOHEMIA_FIGHT.html shakeScale, used by shakeAt and by
+kickAt's cap, which had its own copy of the formula): a touch glass (a phone either way, a tablet: the fight's own screen class) shakes at
+least ours.the_hit_shakes.touch_floor = 1.15 (the laptop's 1.54 over 1.34), so the same blow is the same size to his eye on both; a
+computer keeps its short side. The phone: 2.9 points light, 5.75 heavy, the cap 10.35. MEASURED (THE HIT SHAKES THE GLASS, the phone
+upright, four of his on AUTO): shakes 3.7 to 5.75 points, peak 10.44 (was 7.18 with the floor taken off); the laptop unchanged (1.536,
+peak 14.32). Drafts for TUNING (tuned:false).
+
+THE SWITCH, WALKED BY HIS FINGER (tools/bohemia_fight_screen_the_shake.js switch): the real demo on a phone upright, a road fight: a finger
+on the phone's SETTINGS, on SHAKE (it says OFF, BOHEMIA_SETTINGS.shake() false), on BACK TO THE GAME; three blows laid on the fight's own
+queue: 0 of 194 frames moved. The same fingers turn it ON: three blows, 38 frames moved, peak 10.35 points. (The fight reads the switch once
+a second, so a blow inside the first second after the card closes keeps the old setting; nobody is in a fight that fast.)
+
+TAB, MEASURED, NOT CHANGED: THE FIGHT'S KEYS AND THE PHONE'S THREE 12/0 on today's build: on the laptop, the focus on the game's page, Tab
+opens YOU's sheet, Tab again RAUL's, Shift+Tab YOU's, the camera goes with it (0,0 -> 680,735), the browser's focus never walks.
+EYES SIX's walk counted Tab as doing nothing because it read whose TURN it was before and after ('YOU -> YOU'). Battle Brothers' Tab is
+the character screen's next brother, not a turn (Grok ask 105, the wiki's keyboard page: 'Tab or D selects the next character' in the
+inventory; on the tactical map C or I opens the acting man's inventory), and ours is that: C or I opens his sheet, Tab walks his men.
+FOR EYES: read the sheet (#drawer, its name) after Tab, not the turn.
+
+GATE: THE HIT SHAKES THE GLASS 12/0 (S8 his phone shakes as big to his eye: a touch glass at touch_floor or more, every phone shake at least
+light_px times it, the laptop on its short side; S9 the switch by his finger in a real fight; planted S8, the phone's floor taken off,
+red); S1 to S7 as FIGHT SCREEN 7 built them, S3's cap now the page's own shakeScale.
+
 ## PROOF
+On 12/6r: THE HIT SHAKES THE GLASS 12/0, THE FIGHT'S KEYS AND THE PHONE'S THREE 12/0.
 Pre-push on 12/6g: THE SWAP SAYS SWAP 11/0, VOTE TAB 66/0, DEMO BUILD 25/0, PAGES PUBLISH 31/0, F527 16/0, THE BAG AND THE MAN 22/0, THE
 MAN'S CARD ON THE PHONE 18/0 in the part that ran. On 12/6n: A HIT SAYS WHAT IT DID 10/0, VOTE TAB 66/0, DEMO BUILD 25/0, THE FIGHT'S
 WEIGHT 7/0 (alone; three legs red under four parallel boots, a load flake). Red the same on clean main, not this lane's: THE PATCH LAYERS
