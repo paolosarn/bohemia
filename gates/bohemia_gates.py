@@ -8547,6 +8547,13 @@ GATES = [
      "the town's size, unfriendly doubles it and warns, hostile draws (pay them off, fight, back off) and a fight is heard (attack_them); "
      "a patrol he chases talks unless at war; on the demo a real walk through a post at four bands, PAY takes the toll and the walk goes "
      "on; nothing in the first minute; planted (the posts off) nobody asks. about 3 min", True),
+    ('THE LEADERS PEOPLE ON THE ROAD', ['node', 'gates/the_leaders_people_on_the_road_gate.js'],
+     "WORLD 27 gate, 12/6, rule 527(a) (the leaders' envoys and caravans walk the map between towns and he can meet them on the road): "
+     "FACTIONS TWO's web (engine/bohemia_leaders.js) sends a caravan, an envoy or a patrol with each act; slices/bohemia_envoys.js walks "
+     "each along the map's own route from its town's door to the other's by the clock (first light to dusk), drawn by the map's own "
+     "party drawer, its plate whose, what, to whom and why; met when he goes after one: let them pass, ask the news (a post with what "
+     "the leaders did), rob them (a fight, attack_them heard); a web patrol meets him through the posts' card; planted (off) nobody on "
+     "the road. about 2 min", True),
     ('THE BANDS KEEP CLEAR', ['node', 'gates/the_bands_keep_clear_gate.js'],
      "WORLD 23 gate, 12/4, WORLD 21's NEXT (1), rule 502(b), 499(h): a roaming band under his company's line that sees him (the map's own "
      "sight, no farther than his) steps away from him instead of on (engine/bohemia_parties.js shy, honoured by advance and the living "

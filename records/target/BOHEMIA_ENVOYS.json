@@ -1,0 +1,74 @@
+{
+  "_about": "THE LEADERS' PEOPLE ON THE ROAD (WORLD 27, 12/6/26; VAMILY rule 527(a)(b)(e)). Read by slices/bohemia_envoys.js: the words and numbers for the leaders' web's caravans, envoys and patrols (engine/bohemia_leaders.js, FACTIONS TWO) as he meets them on the road. Every word an attempt, draft:true; every number ours, for TUNING and ECONOMY.",
+  "draft": true,
+  "lane": "WORLD 27",
+  "rule": "VAMILY 527(a)",
+  "men": {
+    "value": {
+      "caravan": 4,
+      "envoy": 2,
+      "patrol": 4
+    },
+    "ours": true,
+    "why": "the men drawn and the plate's count; a convoy has guards on the trucks, an envoy one man and his driver"
+  },
+  "guard_more": {
+    "value": 0,
+    "ours": true,
+    "why": "more men in the fight than walk on the plate (none: what he reads is what he fights)"
+  },
+  "loot": {
+    "value": {
+      "caravan": 25,
+      "envoy": 8
+    },
+    "ours": true,
+    "draft": true,
+    "owner": "ECONOMY",
+    "why": "batteries off a robbed convoy or envoy: a convoy carries a town's trade, about a day's job; an envoy his travel money"
+  },
+  "words": {
+    "draft": true,
+    "plate": "{a} {kind} · TO {b}",
+    "kind_caravan": "convoy",
+    "kind_envoy": "envoy",
+    "kind_patrol": "patrol",
+    "why_trade": "a trade",
+    "why_envoy": "a word between bosses",
+    "why_marry": "a marriage",
+    "why_feast": "a feast",
+    "why_debt_of_bodies": "a debt",
+    "why_threaten": "a threat",
+    "why_feud": "a feud",
+    "why_make_peace": "peace",
+    "why_betray": "a betrayal",
+    "head": "{A} TO {B}",
+    "from": "on the road from {a} to {b}",
+    "stop_caravan": "Convoy business. Keep your hands off the trucks.\nWe're {a}'s, going to {b}, and we don't stop long.",
+    "stop_envoy": "We carry {leader}'s word to {otherleader}. Nobody touches an envoy.\nYou want something, say it walking.",
+    "carry_trade": "The trucks ride low. Whatever {a} and {b} agreed on, it's heavy.",
+    "carry_envoy": "A sealed letter, and a man who won't say what's in it.",
+    "carry_marry": "A wedding party with no music. The bride rides in the second truck, and two men with rifles ride with her.",
+    "carry_feast": "Crates of food going to a feast, past people on the shoulder who haven't eaten in days.",
+    "carry_debt_of_bodies": "Men walk roped in a line behind the trucks: {word}, paying {a}'s debt with their backs.",
+    "carry_make_peace": "Terms on paper, and a box nobody opens on the road.",
+    "carry_any": "They don't say what they carry.",
+    "news_trade": "{a} and {b} shook on it. The road between them is open, for now.",
+    "news_envoy": "{leader} wants something from {otherleader}. The letter says please. The men carrying it say otherwise.",
+    "news_marry": "{leader} is marrying into {b}. Call it a wedding. Everyone knows it's a hostage.",
+    "news_feast": "{otherleader} is feeding {leader}'s people at a feast. Somebody else goes hungry for it.",
+    "news_debt_of_bodies": "{a} owed {b}. They're paying in men.",
+    "news_make_peace": "{a} and {b} are done fighting. The envoy carries the terms.",
+    "news_any": "Bosses talking to bosses. You'll hear the rest in the bars.",
+    "opt_pass": "Let them pass.",
+    "opt_news": "Ask the news.",
+    "tag_news": "WHAT THEY DID",
+    "opt_rob": "Rob them.",
+    "passed": "They roll past without looking at you.",
+    "robbed": "The {kind} is yours. {a} will hear who did it.",
+    "rob_lost": "They keep their trucks, and they remember your face.",
+    "fight_label": "{a}'s {kind}",
+    "met_today": "You already met that {kind} today.",
+    "their_boss": "their boss"
+  }
+}
