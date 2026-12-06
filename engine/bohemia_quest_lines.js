@@ -34,8 +34,15 @@
      { mood: { faction, act } }      a town's opinion moves by Battle Brothers' relations act (records/target/bb/relations.json)
      { post: { line, id, who, txt } } a post on the phone's feed
 
+     A MAIN QUEST (QUEST LINES TWO 12/6, VAMILY rule 555, Paolo: 'these are like main quests. These are not Radiant quests'; rule 51,
+                 one main quest at a time, two radiant contracts): a line marked main begins only when no other main line is running,
+                 in the file's order. It is TRACKED: every beat says its next STEP in one plain line, every choice that moves adds one
+                 plain sentence to the STORY SO FAR (a line's opening is the first), a deadline he missed writes its own sentence, and
+                 tracker() answers the phone: the title, the story so far, the next steps with each person's name, face and town, the
+                 people met, and the ending. A line whose threads are all closed and that nothing ended ends on its quiet_end.
+
    API: window.BohemiaQuestLines (and module.exports) = { setData, data, line, make, load, begin, tick, here, waited, choose, places,
-        view, num, validate }
+        view, tracker, num, validate }
    ========================================================================================================== */
 (function (root) {
   'use strict';
@@ -66,7 +73,11 @@
     if (o.campaign == null && campaign != null) o.campaign = String(campaign);
     return o;
   }
-  function fresh(now) { return { began: now, threads: {}, flags: {}, things: {}, n: { sold: 0 }, seen: {}, said: {}, waited: {}, posts: [], tithes: [], outcome: null, ended: null, log: [] }; }
+  function fresh(now) { return { began: now, threads: {}, flags: {}, things: {}, n: { sold: 0 }, seen: {}, said: {}, waited: {}, posts: [], tithes: [], outcome: null, ended: null, log: [], story: [], met: {} }; }
+  /* the story so far: one plain sentence a thing he did (a main quest's log, rule 555(c)) */
+  function tell(ls, t, now) { if (!t) return; if (!Array.isArray(ls.story)) ls.story = []; ls.story.push({ t: String(t), at: now }); if (ls.story.length > 40) ls.story.splice(0, ls.story.length - 40); }
+  /* a main line is running: begun and not ended (one main quest at a time) */
+  function mainRunning(st) { var r = null; if (DOC) DOC.lines.forEach(function (L) { var ls = st.lines[L.id]; if (!r && L.main && ls && ls.ended == null) r = L.id; }); return r; }
   function put(ls, L, beatId, now, afterH) {
     var B = L.beats[beatId]; if (!B) return false;
     var was = ls.threads[B.thread], keep = was && was.at === beatId;   /* staying on the same beat keeps its clock: 'not yet' never buys more time */
@@ -76,7 +87,7 @@
   }
   function begin(st, id, now, cast) {
     var L = line(id); if (!L || !L.starts || !L.beats[L.starts.beat]) return null;
-    var ls = st.lines[id] = fresh(now); if (L.cast) ls.cast = cast || {}; put(ls, L, L.starts.beat, now, 0); return ls;
+    var ls = st.lines[id] = fresh(now); if (L.cast) ls.cast = cast || {}; put(ls, L, L.starts.beat, now, 0); tell(ls, L.opening, now); return ls;
   }
 
   /* ---------- WHAT HE HAS: the facts the map hands in ----------
@@ -133,13 +144,14 @@
     var now = +f.now || 0, day = f.day | 0;
     DOC.lines.forEach(function (L) {
       var ls = st.lines[L.id];
-      if (!ls) { var s = L.starts || {}; if (day >= (s.day_at_least == null ? 2 : s.day_at_least)) { var cs = castFor(L, f); if (cs) begin(st, L.id, now, cs); } return; }
+      if (!ls) { var s = L.starts || {}; if (L.main && mainRunning(st)) return;   /* one main quest at a time: the next waits for this one to end */
+        if (day >= (s.day_at_least == null ? 2 : s.day_at_least)) { var cs = castFor(L, f); if (cs) begin(st, L.id, now, cs); } return; }
       var cx = ctxOf(ls, f);
       ls.posts = ls.posts.filter(function (p) { if (p.due > now) return true; var P = (L.posts || {})[p.id]; if (P) out.push({ post: { line: L.id, id: p.id, who: fill(P.who, cx), txt: fill(P.txt, cx) } }); return false; });
       ls.tithes.forEach(function (t) { var k = 0; while (t.next <= now && k < 8) { out.push({ bats: t.bats, why: L.title + ': every week' }); t.next += t.every; k++; } if (t.next <= now) t.next = now + t.every; });
       /* A DEADLINE: a beat with expires_h that he never answered moves on without him to its 'expired' beat (the world does not wait) */
       if (ls.ended == null) Object.keys(ls.threads).forEach(function (th) { var T = ls.threads[th], B = L.beats[T.at];
-        if (B && B.expires_h != null && B.expired && L.beats[B.expired] && now >= T.since + H(B.expires_h)) { put(ls, L, B.expired, now, 0); ls.log.push({ beat: T.at, t: 'EXPIRED', at: now }); } });
+        if (B && B.expires_h != null && B.expired && L.beats[B.expired] && now >= T.since + H(B.expires_h)) { put(ls, L, B.expired, now, 0); ls.log.push({ beat: T.at, t: 'EXPIRED', at: now }); tell(ls, fill(B.missed, ctxOf(ls, f)), now); } });
     });
     return out;
   }
@@ -209,11 +221,15 @@
       if (e.end) { ls.outcome = e.end; ls.ended = now; ls.threads = {}; ended = true; }
     });
     ls.log.push({ beat: T.at, t: o.t, at: now }); if (ls.log.length > 60) ls.log.splice(0, ls.log.length - 60);
+    if (!ls.met) ls.met = {}; ls.met[B.who] = now;
+    tell(ls, fill(o.story, cx), now);
     if (!ended && !closed[th]) {
       var nx = o.next, ah = o.after_h;
       if (Array.isArray(nx)) { var hit = null; nx.forEach(function (c) { if (!hit && (!c.if || holds(L, ls, f, c.if))) hit = c; }); nx = hit ? hit.next : null; if (hit && hit.after_h != null) ah = hit.after_h; }
       if (nx && L.beats[nx]) put(ls, L, nx, now, ah);
     }
+    /* every thread closed and nothing ended it: the line ends on its quiet end (what he last chose, or the line's own) */
+    if (!ended && !Object.keys(ls.threads).length && L.quiet_end) { ls.outcome = ls.outcome || L.quiet_end; ls.ended = now; ls.threads = {}; ended = true; }
     return { ok: true, intents: out, reply: o.reply ? fill(o.reply, cx) : null, who: person(L, B.who, f, ls), ended: ended, outcome: ls.outcome };
   }
 
@@ -243,6 +259,25 @@
     });
   }
 
+  /* ---------- THE MAIN QUEST, TRACKED (rule 555(c)): what the phone's slot and its page show ----------
+     The main line running, else the last main line that ended (its ending stays on the phone until the next begins). steps: one plain
+     line a thread that is waiting on him, with who waits, where, and in how many hours; story: the story so far; people: everybody he
+     has spoken with in it, with their faces (looks; the map turns a look into a picture) */
+  function tracker(st, f) {
+    if (!DOC || !st) return null;
+    var pick = null, last = null;
+    DOC.lines.forEach(function (L) { var ls = st.lines[L.id]; if (!L.main || !ls) return;
+      if (ls.ended == null) { if (!pick) pick = L; } else if (!last || ls.ended > st.lines[last.id].ended) last = L; });
+    var L = pick || last; if (!L) return null;
+    var ls = st.lines[L.id], now = +(f && f.now) || 0, cx = ctxOf(ls, f);
+    var steps = Object.keys(ls.threads).map(function (th) { var T = ls.threads[th], B = L.beats[T.at] || {}, P = (L.places || {})[B.at] || {};
+      return { thread: th, beat: T.at, text: fill(B.step || '', cx), who: person(L, B.who, f, ls), town: townOf(ls, P.town) || null, place: fill(P.name || '', cx), inH: Math.max(0, Math.ceil((T.ready - now) / 60)) }; })
+      .sort(function (a, b) { return a.inH - b.inH; });
+    var people = Object.keys(ls.met || {}).sort(function (a, b) { return ls.met[a] - ls.met[b]; }).map(function (id) { return person(L, id, f, ls); });
+    return { id: L.id, title: L.title, ended: ls.ended != null, outcome: ls.outcome, said: ls.ended != null && ls.outcome && L.outcomes && L.outcomes[ls.outcome] ? fill(L.outcomes[ls.outcome].title, cx) : null,
+             story: (ls.story || []).map(function (x) { return x.t; }), steps: ls.ended != null ? [] : steps, people: people };
+  }
+
   /* ---------- THE CHECK A LINE MUST PASS (the gate runs it on the real file; a modder's line gets the same) ---------- */
   function validate(doc) {
     var bad = [], d = doc || DOC; if (!d || !Array.isArray(d.lines)) return ['no lines'];
@@ -250,6 +285,14 @@
     d.lines.forEach(function (L) {
       var id = L.id || '?', B = L.beats || {}, P = L.places || {}, W = L.people || {}, threads = {};
       if (!L.starts || !B[L.starts.beat]) bad.push(id + ': no start beat');
+      /* a main quest is tracked (rule 555(c)): an opening, a quiet end, a step on every beat, a story on every choice that moves on */
+      if (L.main) {
+        if (!L.opening) bad.push(id + ': a main quest with no opening sentence');
+        if (!L.quiet_end || !(L.outcomes || {})[L.quiet_end]) bad.push(id + ': a main quest with no quiet end');
+        Object.keys(B).forEach(function (k) { var b = B[k]; if (!b.step) bad.push(id + '.' + k + ': a main quest step with no step line');
+          if (b.expires_h != null && !b.missed) bad.push(id + '.' + k + ': a deadline with no missed sentence');
+          (b.options || []).forEach(function (o, i) { if (o.next !== k && !o.story) bad.push(id + '.' + k + '[' + i + ']: a choice that moves on with no story sentence'); }); });
+      }
       var roles = (L.cast && L.cast.roles) || [], role = function (t) { var m = /^\{([a-z_]+)\}$/.exec(String(t || '')); return m ? m[1] : null; };
       if (L.cast && !(L.cast.from_act && L.cast.from_act.id && L.cast.fallback && roles.every(function (r) { return L.cast.from_act.roles[r] && L.cast.fallback[r]; }))) bad.push(id + ': a cast with no act or no fallback for every role');
       Object.keys(P).forEach(function (k) { var r = role(P[k].town); if (r && roles.indexOf(r) < 0) bad.push(id + ': the place ' + k + ' is in a role nobody casts (' + r + ')'); });
@@ -283,7 +326,7 @@
   }
 
   var API = { setData: setData, data: data, line: line, make: make, load: load, begin: begin, tick: tick, here: here, waited: waited, choose: choose,
-              places: places, view: view, num: num, validate: validate };
+              places: places, view: view, tracker: tracker, num: num, validate: validate };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.BohemiaQuestLines = API;
 })(typeof window !== 'undefined' ? window : this);

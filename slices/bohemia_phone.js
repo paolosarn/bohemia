@@ -68,7 +68,7 @@
   /* COORDINATOR 11/3 (rule 357(a), Paolo again: 'remove all notes buttons everywhere, even the phone... from the top right to the
      phone, anything with the Notes button, remove it from the game'): NOTES is gone from the phone's row. */
   var APPS = ['crew', 'relations', 'settings'];
-  var LABEL = { play: 'PLAY', heal: 'HEAL', crew: 'CREW', relations: 'RELATIONS', notes: 'NOTES', settings: 'SETTINGS', leave: 'LEAVE', feed: 'THE FEED', home: 'YOUR PLACE' };   /* draft:true */
+  var LABEL = { play: 'PLAY', heal: 'HEAL', crew: 'CREW', relations: 'RELATIONS', notes: 'NOTES', settings: 'SETTINGS', leave: 'LEAVE', feed: 'THE FEED', home: 'YOUR PLACE', main: 'MAIN QUEST' };   /* draft:true */
   var KEEP = ['settings', 'crew'];   /* UI 7 (rule 368): the bar carries no crew any more, so the phone's CREW is the one door and never hides */
   /* THE HEAL RING (rule 232(b), Paolo: 'a medical icon maybe in a circle'): where the rig struck the ring's track on app_heal.png,
      as fractions of the picture (tools/bohemia_ui2_phone_apps.py measures it into phone.json app_heal.ring; read at boot) */
@@ -766,6 +766,19 @@
       /* THE JOB COLUMN (rules 227 and 228): the main quest's slot first and always kept, then the jobs he is on */
       + '#bohphone .jobs{position:absolute;left:3px;right:3px;top:1px;height:64px;display:flex;flex-direction:column;gap:2px}'
       + '#bohphone .jobs .mq{flex:0 0 12px;opacity:.55;' + kit('well', 0.25) + '}'
+      /* __THE_MAIN_QUEST_SLOT__ (QUEST LINES TWO 12/6, rule 555(c)): the slot holds the main quest: its name and its next step, a tap its page */
+      + '#bohphone .jobs .mq.on{opacity:1;cursor:pointer;display:flex;align-items:center;gap:3px;padding:0 3px;overflow:hidden;white-space:nowrap;font:400 6.5px/12px "BohemiaROM",ui-monospace,monospace;color:#ecdfc2}'
+      + '#bohphone .jobs .mq.on b{flex:0 0 auto;font-weight:400;color:#e8a83a;letter-spacing:.5px}#bohphone .jobs .mq.on .ms{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}'
+      + '#bohphone .jobs .mq.on.done b{color:#9c8f70}'
+      + '#bohphone .jobs .mq.on .ms i{display:inline-block;font-style:normal;will-change:transform}'
+      + '#bohphone .jobs .mq.on .ms i.go{animation:bphMq var(--mqd,8s) linear infinite}'
+      + '@keyframes bphMq{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--mqx,0))}}'
+      + '#bohphone .mqp .tt{display:block;color:#f6cf74;font-size:8.5px;line-height:10px;margin:1px 0 3px}#bohphone .mqp .en{display:block;color:#e48a62;margin:0 0 3px}'
+      + '#bohphone .mqp .hd{display:block;color:#9c8f70;font-size:6.5px;letter-spacing:1px;margin:5px 0 1px}'
+      + '#bohphone .mqp .sx{display:flex;gap:4px;align-items:flex-start;padding:3px 0;border-top:1px solid rgba(240,226,196,.12)}'
+      + '#bohphone .mqp .sx img,#bohphone .mqp .pp img{width:18px;height:18px;flex:0 0 18px;image-rendering:pixelated;background:#0b0907}'
+      + '#bohphone .mqp .sx .w{display:block;color:#f6cf74;font-size:6.5px}#bohphone .mqp .sy{display:block;padding:2px 0;color:#ecdfc2;border-top:1px solid rgba(240,226,196,.08)}'
+      + '#bohphone .mqp .pp{display:flex;flex-wrap:wrap;gap:3px}'
       + '#bohphone .jc{position:relative;flex:0 0 24px;display:flex;align-items:center;gap:3px;padding:1px 2px 1px 4px;cursor:pointer;color:#1f1710;' + kit('receipt', 0.4)
       +   'border-radius:1px!important;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.6))}'
       + '#bohphone .jc.sel{box-shadow:inset 3px 0 0 #e8a83a!important}'
@@ -1449,6 +1462,10 @@
     } else if (H.page === 'relations') {
       if (!fresh && H.relAt && performance.now() - H.relAt < 2000) return; H.relAt = performance.now();
       pb.innerHTML = relationsHtml(L);
+    } else if (H.page === 'main') {   /* __THE_MAIN_QUEST_SLOT__ */
+      var mt = mqRead(fresh), msig = mt ? JSON.stringify([mt.id, mt.ended, mt.story.length, mt.steps.map(function (x) { return x.beat + x.inH; }), mt.people.length]) : '';
+      if (!fresh && msig === H.mainSig) return; H.mainSig = msig;
+      pb.innerHTML = mainHtml(mt);
     }   /* the speeds page a hold used to open is the slider now (__HOLD_PLAY_SLIDE_THE_SPEED__, above) */
   }
   /* ==== __OUR_GOAL__ (JOBS 6 12/5/26, VAMILY rule 493(c): 'the company's next goal on the phone (Battle Brothers' ambitions; a face
@@ -1684,6 +1701,7 @@
   }
   function jobsPaint(L, force) {
     var jb = H.el.querySelector('.home .jobs'); if (!jb) return;
+    mqPaint(jb, force);   /* __THE_MAIN_QUEST_SLOT__: its own signature, before the jobs' (their early way out never skips it) */
     var js = L ? L.jobs() : [];
     if (H.sel && !js.some(function (j) { return j.id === H.sel; })) H.sel = null;
     if (!H.sel && js.length) H.sel = js[0].id;
@@ -1698,6 +1716,50 @@
     var hm = H.el.querySelector('.home'); if (hm) hm.classList.toggle('jobs3', js.length > 2);
     /* rule 232(a): every slot he does not fill reads EMPTY, READY TO GO: a plain empty slot, never an offer */
     for (var e = Math.min(2, js.length); e < 2; e++) { var je = el('div', 'je'); je.setAttribute('role', 'img'); je.setAttribute('aria-label', 'an empty job slot, ready to go'); jb.appendChild(je); }
+  }
+  /* ==== __THE_MAIN_QUEST_SLOT__ (QUEST LINES TWO 12/6/26, VAMILY rule 555(c), on rule 228(c)'s slot). PAOLO 12/6: 'when it comes to
+     quests that I need, it needs to get tracked... one main quest and then 2 Radiant quests'. The slot at the top of the job column was
+     kept for it and never filled; now it holds the main quest (slices/bohemia_quest_lines_map.js tracker(), the rules'
+     engine/bohemia_quest_lines.js): MAIN and its next step in one plain line; its ending in grey once it ends. A tap opens its page:
+     the next step with who waits and where (each with a face), the story so far, the people in it. Jobs never take the slot. ==== */
+  var MQ = { t: null, at: 0, sig: '' };
+  function mqRead(force) {
+    if (!force && MQ.at && performance.now() - MQ.at < 1000) return MQ.t;
+    var cw = cityWin(), M = cw && cw.BohemiaQuestLinesMap; MQ.at = performance.now();
+    try { MQ.t = M && M.tracker ? M.tracker() : null; } catch (e) { MQ.t = null; }
+    window.__PHONE_MAIN_QUEST = MQ.t ? { id: MQ.t.id, title: MQ.t.title, step: MQ.t.steps[0] ? MQ.t.steps[0].text : null, ended: MQ.t.ended } : null;
+    return MQ.t;
+  }
+  function mqPaint(jb, force) {
+    var mq = jb && jb.querySelector('.mq'); if (!mq) return;
+    var t = mqRead(force), line = !t ? '' : t.ended ? (t.said || 'Done.') : (t.steps[0] ? t.steps[0].text : 'Wait. It comes to you.');   /* draft:true */
+    var sig = t ? t.id + '|' + line + '|' + t.ended : '';
+    if (!force && sig === MQ.sig) return; MQ.sig = sig;
+    mq.classList.toggle('on', !!t); mq.classList.toggle('done', !!(t && t.ended));
+    if (!t) { mq.innerHTML = ''; mq.removeAttribute('tabindex'); mq.setAttribute('aria-label', 'the main quest\'s place'); return; }
+    mq.innerHTML = '<b>' + (t.ended ? 'DONE' : 'MAIN') + '</b><span class="ms"><i></i></span>';
+    var ms = mq.querySelector('.ms'), mi = ms.querySelector('i'); mi.textContent = String(t.title).toUpperCase() + ' \u00b7 ' + line;
+    /* a line longer than the slot scrolls to its end and back to its start, slowly (the song's own way on the first line); still for reduced motion */
+    var over = Math.ceil(mi.scrollWidth - ms.clientWidth);
+    if (over > 1 && !nowReduced()) { mi.style.setProperty('--mqx', -over + 'px'); mi.style.setProperty('--mqd', Math.max(6, Math.round(over / 14) + 4) + 's'); mi.classList.add('go'); }
+    mq.setAttribute('tabindex', '0'); mq.setAttribute('role', 'button');
+    mq.setAttribute('aria-label', 'main quest, ' + t.title + ': ' + line + '. Tap to read it.');
+    if (!mq.__wired) { mq.__wired = 1;
+      mq.addEventListener('click', function () { if (mq.classList.contains('on')) { pageOpen('main'); window.__PHONE_MAIN_OPENED = (window.__PHONE_MAIN_OPENED | 0) + 1; } });
+      mq.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && mq.classList.contains('on')) { e.preventDefault(); pageOpen('main'); } }); }
+  }
+  function mainHtml(t) {
+    if (!t) return '<div class="mqp"><span class="sy">No main quest yet. It comes to you.</span></div>';   /* draft:true */
+    var img = function (u) { return u ? '<img alt="" src="' + esc(u) + '">' : '<img alt="">'; };
+    var h = '<div class="mqp"><span class="tt">' + esc(String(t.title).toUpperCase()) + '</span>';
+    if (t.ended) h += '<span class="en">' + esc(t.said || 'Done.') + '</span>';
+    if (t.steps.length) { h += '<span class="hd">NEXT</span>';
+      t.steps.forEach(function (x) { h += '<div class="sx">' + img(x.who.face) + '<div><span class="w">' + esc(x.who.name) + ' \u00b7 ' + esc(x.place || x.town || '') + (x.inH > 0 ? ' \u00b7 IN ' + x.inH + 'H' : '') + '</span>' + esc(x.text) + '</div></div>'; }); }
+    if (t.people.length) { h += '<span class="hd">PEOPLE</span><div class="pp">';
+      t.people.forEach(function (p) { h += '<span title="' + esc(p.name) + '" aria-label="' + esc(p.name + ', ' + (p.from || '')) + '">' + img(p.face) + '</span>'; }); h += '</div>'; }
+    h += '<span class="hd">SO FAR</span>';
+    for (var i = t.story.length - 1; i >= 0; i--) h += '<span class="sy">' + esc(t.story[i]) + '</span>';
+    return h + '</div>';
   }
 
   /* ---- THE HEAL RING (rules 226(c), 232(b)): ONE gauge of the company, bent round the cross: from the top, clockwise, the

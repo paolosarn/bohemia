@@ -1,7 +1,7 @@
 {
- "_about": "THE QUEST LINES (QUEST LINES ONE, 12/6/26; VAMILY rules 525, 526, 527, 388, 456, 469, 522). Hand-made chains of steps that turn, MORBID REALISTIC (526(b)): real famine, real crime, real bodies' worth, never gore, never a lecture, analog horror at the source. A QUEST IS PEOPLE, PLACES AND THINGS (9/20): every word here comes from a person's mouth with a face, in a place on the map; the feed's posts are typed by people. The radiant jobs stay as they are (510(h), 526(a)). The engine is engine/bohemia_quest_lines.js (pure; it reads this file and nothing else); the map's side is slices/bohemia_quest_lines.js (the face card, the pay, the standing, the feed, the grinder's carried dead). Every line a player reads is an attempt, draft:true, his to change (the 8/11 law). No new Spanglish is written (rule 355, 11/3, LOCKED, newest wins over the 8/25 law: the people speak plain English here; the player never speaks Spanglish). THE VOICE (laws/BOHEMIA_LAW_THE_VOICE_11_17_26.md): scary first, they curse where a real person would, never 'it pays', end on the ask, the offer or the threat. A line borrows a TURN's shape from the questbook (526(c)), never a story, a name or a word.",
+ "_about": "THE QUEST LINES, MAIN QUESTS (QUEST LINES TWO 12/6/26, VAMILY rules 555, 556; QUEST LINES ONE 12/6 built the machine, rules 525, 526, 527). Every line here is a MAIN quest (rule 555: his quest lines are main quests, tracked, cooked before they are built): one runs at a time in this file's order, its steps and its story so far are on the phone's main-quest slot (rule 228), its people have faces, its town is ringed on the map. THE SAUSAGE MAKER is cooked in records/BOHEMIA_QUEST_LINES_TWO_THE_SAUSAGE_MAKER_COOKED_12_6_26.md and built to it. TWELVE HANDS (QUEST LINES ONE, 12/6q) and the thin first build of this line (12/6k, 12/6zk) left the live game by rule 555(b): git keeps them (this file before 12/6), and TWELVE HANDS can come back cooked as a main quest. Played by engine/bohemia_quest_lines.js and slices/bohemia_quest_lines_map.js; a modder edits this file. Every word draft:true.",
  "draft": true,
- "version": 1,
+ "version": "quest-lines-12-6-main1",
  "schema": {
   "line": "id, title, rule, starts { beat, day_at_least }, people { id: { name, look, from } }, places { id: { town, name } }, numbers { id: { value, unit, why } }, beats { id: beat }, posts { id: { who, txt } }, outcomes { id: { title } }",
   "beat": "thread (the line runs several at once), who (a person id, or 'best_man': the company's best man, the camp's one voice), at (a place id), after_h (game hours after the thread reached it before it shows), needs { dead, fresh_h, thing, flag, bats }, waits (said once as a post when he is there and the need is not met), says, options [ { t, if, do [ effects ], next (a beat id, or [ { if, next, after_h } ]), after_h, reply } ] (two or three), expires_h and expired (a deadline: the world moves on without him)",
@@ -12,9 +12,10 @@
  "lines": [
   {
    "id": "the_sausage_maker",
-   "title": "THE SAUSAGE MAKER",
+   "title": "The Sausage Maker",
+   "main": true,
    "draft": true,
-   "rule": "VAMILY 525 (Paolo 12/6: 'quest line idea, the ability to make human sausages or whatever, some crazy shit like that'), 526 (morbid realistic, LOCKED), 388 (the mystery meat, more accepted than taboo: 'they fed us'; the line is HOW the meat was got), 456 and 469 (the grinder: the dead are food, the head never goes in), 522(d) (people give mystery meat, sold quietly to the stew vendors, refused by the Church)",
+   "rule": "VAMILY rules 525 (his idea), 555 (a main quest, tracked), 556 (cooked before built), 526 (morbid realistic), 388 and 522(d) (the mystery meat), 537(c) and 552 (plain talk), 553 (they curse), and the 8/3 ruling R14 (main quests cannot be refused: every no turns the story, none ends it); cooked by QUEST LINES TWO 12/6/26, records/BOHEMIA_QUEST_LINES_TWO_THE_SAUSAGE_MAKER_COOKED_12_6_26.md",
    "real_floor": [
     "KARL DENKE, Muensterberg, Silesia, arrested 1924: a landlord the town called 'Papa Denke', who pumped the organ at his church and was trusted by everybody. He took in beggars and drifters who came asking for work. When police searched his house they found pickled meat and a ledger: names and the weights of the bodies, about thirty of them. Whether he sold the meat at the Breslau market was suspected and never proved. (The ledger is the thing our line finds.)",
     "FRITZ HAARMANN, Hanover, 1918 to 1924: during the hunger after the war and the hyperinflation of 1923 (the mark died, like the dollar did here) he traded in black-market meat and in clothes, and he was a police informant. His victims were young men he met at the railway station, people from out of town nobody came asking about. Their clothes were sold at the market. He was caught when skulls washed up in the river Leine. Whether his meat was theirs is rumour, never proven. (The clothes on the rack are our line's clue.)",
@@ -22,39 +23,48 @@
     "LENINGRAD, 1941 to 1944, the Haymarket (Sennaya): a black market where meat patties of no stated kind were sold, and people knew which stalls not to buy from. The NKVD sorted those arrested into two kinds, corpse-eating and person-eating; the second was murder (records/BOHEMIA_DYNASTY_THE_MYSTERY_MEAT_11_6_26.md s1). Our line is rule 3 of the stew: found is food, taken is murder."
    ],
    "turns": [
-    "questbook/BOHEMIA_QUESTBOOK_02_BEYOND_THE_BEEF.md W2 (THE BRANCH-ROUTER NPC: one man's conversation forks the whole line; here Wendell's 'a certain kind'), W5 (THE VILLAIN ROUTE IS FULLY BUILT: the partner and the book sold back are whole roads with their own pay, never a fail state), W7 (THE ENDING IS A BRANCH TOO: the pay-off is a standing choice, the Mob's money or the tunnels' thanks, the Church's bread)",
-    "questbook/BOHEMIA_QUESTBOOK_148_DEADLY_DELIGHTS.md W1 (THE FEE LOCKS BEFORE THE TRUTH: he has sold Wendell the dead before he knows what Wendell wants next) and W7 (NO REFORM IS ON SALE: Wendell never promises to stop; the book sold back keeps him going)",
-    "the ask that grows: more, then fresher, then a certain kind (Paolo's own steps in 525), each one a small step from the last, so the turn lands on a man who already said yes three times"
+    "questbook/BOHEMIA_QUESTBOOK_133_THE_TASTE_OF_DEATH.md W2 (the escalation is upholstered in routine: every step is a verb the game already taught; here selling a sack, then three, then fresher, then HIRING a man at the bus yard, the company's own verb) and W3 (the exit is first: no at the stall is free; every step after costs more to leave)",
+    "questbook/BOHEMIA_QUESTBOOK_133_THE_TASTE_OF_DEATH.md W4 and W8 (the client becomes the cargo; the rescue at maximum awkwardness: 'Kid, run.' at Wendell's own counter, after he paid)",
+    "questbook/BOHEMIA_QUESTBOOK_02_BEYOND_THE_BEEF.md W5 and W7 (the villain route is a whole road with its own pay; the ending is a branch: the Mob, the Church or Wendell himself gets the book)",
+    "questbook/BOHEMIA_QUESTBOOK_148_DEADLY_DELIGHTS.md W1 (the fee locks before the truth: he has sold Wendell the dead three times before Wendell names a certain kind)",
+    "questbook/BOHEMIA_QUESTBOOK_110_THE_CANNIBAL_CAGE.md (the world runs on it as logistics, not as a cutscene: the drum, the notebook, the bus yard's schedule) and Battle Brothers' events (the world moves on without him: a deadline he misses has its own ending)"
    ],
    "starts": {
-    "beat": "meet",
+    "beat": "offer",
     "day_at_least": 2
    },
+   "opening": "A sausage maker on the Mob's stew row sent word: he wants to buy the meat off the people you kill.",
+   "quiet_end": "he_ran",
    "people": {
     "wendell": {
      "name": "WENDELL",
      "look": "person_mob_7",
-     "from": "the sausage man on the stew row. The line calls him Papa Wendell."
+     "from": "makes the links on the Mob's stew row. The line calls him Papa Wendell."
+    },
+    "curtis": {
+     "name": "CURTIS",
+     "look": "person_mob_5",
+     "from": "Wendell's nephew. He meets the buses."
     },
     "sal": {
      "name": "SAL",
-     "look": "faction_mob",
+     "look": "person_mob_3",
      "from": "the Mob's man on the stew row. Every stall pays him."
     },
     "ines": {
      "name": "INES",
      "look": "person_homeless_1",
-     "from": "a mother from the tunnels, at the end of the line"
+     "from": "a mother from the tunnels, at the back of Wendell's line"
     },
     "doris": {
      "name": "DORIS",
      "look": "person_mob_0",
-     "from": "the clothes rack, two stalls down from Wendell's"
+     "from": "sells used clothes two stalls down from Wendell"
     },
     "amos": {
      "name": "BROTHER AMOS",
-     "look": "faction_church",
-     "from": "the Church's man. He keeps the chapel yard."
+     "look": "person_church_2",
+     "from": "digs the graves in the chapel yard. A cloth over his mouth."
     },
     "best_man": {
      "name": "{best}",
@@ -67,21 +77,25 @@
      "town": "Mob",
      "name": "WENDELL'S LINKS, ON THE STEW ROW"
     },
-    "row": {
+    "line": {
      "town": "Mob",
-     "name": "THE STEW ROW"
+     "name": "THE BACK OF WENDELL'S LINE"
     },
-    "counter": {
+    "table": {
      "town": "Mob",
-     "name": "SAL'S TABLE, AT THE BACK OF THE STEW ROW"
+     "name": "SAL'S TABLE, AT THE END OF THE STEW ROW"
     },
     "rack": {
      "town": "Mob",
-     "name": "THE CLOTHES RACK ON THE STEW ROW"
+     "name": "DORIS'S CLOTHES RACK"
     },
     "back": {
      "town": "Mob",
      "name": "BEHIND WENDELL'S STALL"
+    },
+    "bus": {
+     "town": "Mob",
+     "name": "THE BUS YARD"
     },
     "yard": {
      "town": "Church",
@@ -99,59 +113,52 @@
      "unit": "nights of food in links for each battery his price would be",
      "why": "a battery buys half a night at the stall's food price of 2 (stall_prices.json goods.food.buy); links at what they cost him to make are worth a little more to a hungry company: 0.6"
     },
-    "sal_bounty": {
-     "value": 40,
-     "unit": "batteries the Mob gives for a name",
-     "why": "a little over what the board's quiet floor gives for a short job (job_pay.json floor_per_skull 30): the Mob pays for a word like a job, never more than the job"
+    "boy_pay": {
+     "value": 117,
+     "unit": "batteries for a whole young man",
+     "why": "his own word, triple: three times what the Mob's stew pot pays for a fresh 51 kg sack at its fortress (39, engine/bohemia_stall_prices.js meatPays over records/target/bb/stall_prices.json meat.mystery, measured 12/6); 51 kilos is the last row in his book"
     },
-    "sal_book_bounty": {
-     "value": 80,
-     "unit": "batteries the Mob gives for the book",
-     "why": "the book is proof; the Mob pays for proof like a three-skull job (jb-bid-hall-mob 90) less what the row will never earn again"
+    "partner_week": {
+     "value": 39,
+     "unit": "batteries a week from Wendell",
+     "why": "one fresh 51 kg sack at the Mob's fortress pot (39), every week: you supply, he grinds, he pays the pot's price"
     },
     "jacket": {
      "value": 30,
      "unit": "batteries for the green jacket on the rack",
      "why": "a used jacket at a stall: the armour shelf's cheapest coat is in the 20s and 30s (records/target/bb/armory.json); she prices it like she knows it is wanted"
     },
-    "church_hush": {
-     "value": 30,
-     "unit": "batteries in the Church's box to keep it quiet",
-     "why": "a short job's floor (30): what keeping a name off the board costs"
+    "ledger_mob": {
+     "value": 80,
+     "unit": "batteries the Mob gives for the book",
+     "why": "the book is proof; the Mob pays for proof like a three-skull job (jb-bid-hall-mob 90) less what the row will never earn again (QUEST LINES ONE's sal_book_bounty)"
     },
-    "amos_food": {
-     "value": 6,
-     "unit": "FOOD, the Church's bread and beans",
-     "why": "a night for six men: the Church's soup line gives what it has, never money"
-    },
-    "tithe_low": {
-     "value": 6,
+    "hush_week": {
+     "value": 28,
      "unit": "batteries a week from Wendell",
-     "why": "half of one body's price, every week: he can pay it out of two sales and never feel it"
-    },
-    "tithe_high": {
-     "value": 12,
-     "unit": "batteries a week from Wendell",
-     "why": "a body's price, every week: greedy, and he says so"
+     "why": "what one of your fresh 37 kg sacks paid him at the Mob's fortress pot (28): he pays you for silence what he paid you for meat"
     }
    },
    "beats": {
-    "meet": {
+    "offer": {
      "thread": "wendell",
      "who": "wendell",
      "at": "stall",
      "mark": "WENDELL",
-     "says": "Hey, you're the crew that's been fighting out on the road. All those bodies you leave out there, the dogs are eating better than my customers. Bag them up after a fight and bring me the meat inside a day, before it turns. I'll pay you for every sack.",
+     "step": "Talk to Wendell at his sausage stall on the Mob's stew row.",
+     "says": "You're the crew fighting out on the road, right? You leave a lot of bodies out there. Bag them and bring me the meat inside a day. I pay what the stew pot pays.",
      "options": [
       {
        "t": "We'll bring them.",
        "next": "first_sale",
-       "reply": "Inside a day, bro. It turns fast in this heat."
+       "story": "Wendell asked to buy the meat off the people you kill. You said yes.",
+       "reply": "Inside a day. It turns fast in this heat."
       },
       {
        "t": "Find somebody else.",
        "next": "ask_again",
        "after_h": 72,
+       "story": "Wendell asked to buy the meat off the people you kill. You said no.",
        "reply": "Everybody eats, man. Even you."
       }
      ]
@@ -161,22 +168,20 @@
      "who": "wendell",
      "at": "stall",
      "mark": "WENDELL",
-     "says": "Still making that face? Your men are skinny as hell. Everybody eats. Bag up your dead and bring me the meat, I'll pay you, simple.",
+     "step": "Wendell wants another answer. He's at his stall on the stew row.",
+     "says": "Still making that face? Your men look hungry as hell. Bring me the meat and I pay you. Simple.",
      "options": [
       {
        "t": "Fine. We'll bring them.",
        "next": "first_sale",
-       "reply": "Inside a day. Before it turns."
+       "story": "You went back and told Wendell yes."
       },
       {
-       "t": "No.",
+       "t": "No. Never.",
        "do": [
         {
-         "outcome": "refused"
-        },
-        {
          "open": {
-          "beat": "ines_asks",
+          "beat": "ines_asks_no",
           "after_h": 96
          }
         },
@@ -184,6 +189,7 @@
          "close": "wendell"
         }
        ],
+       "story": "You told Wendell no for good. Somebody else sells to him now.",
        "reply": "Then somebody else will. Somebody always does."
       }
      ]
@@ -192,13 +198,14 @@
      "thread": "wendell",
      "who": "wendell",
      "at": "stall",
-     "mark": "WENDELL WANTS THE MEAT",
+     "mark": "WENDELL WANTS MEAT",
+     "step": "Win a fight against people, bag the meat, and sell it to Wendell inside a day.",
      "needs": {
       "dead": 1,
       "fresh_h": 24
      },
-     "waits": "You got nothing on you, bro. Bag them up after a fight and bring the meat inside a day.",
-     "says": "Oh, this is good. You took the heads off out there, right? The heads go in the drum, never the grinder. Everybody knows that.",
+     "waits": "You got nothing on you. Bag them after a fight. Bring the meat inside a day.",
+     "says": "Good. You took the heads off, right? Heads go in the drum. Never in the grinder. Everybody knows that.",
      "options": [
       {
        "t": "Pay us.",
@@ -211,13 +218,14 @@
         },
         {
          "post": {
-          "id": "sold_out",
+          "id": "best_doubt",
           "after_h": 20
          }
         }
        ],
        "next": "more",
        "after_h": 48,
+       "story": "You sold Wendell your first sack of the dead.",
        "reply": "Pleasure. Come back any time."
       },
       {
@@ -232,13 +240,14 @@
         },
         {
          "post": {
-          "id": "sold_out",
+          "id": "best_doubt",
           "after_h": 20
          }
         }
        ],
        "next": "more",
        "after_h": 48,
+       "story": "You sold Wendell your first sack of the dead and took it in sausage.",
        "reply": "Smart. Batteries don't fill you up."
       }
      ]
@@ -247,55 +256,14 @@
      "thread": "wendell",
      "who": "wendell",
      "at": "stall",
-     "mark": "WENDELL",
-     "says": "I sold out by noon, bro. Noon! People came from the tunnels, from the Church, from every fucking corner. I need more. Every fight you do, bag them all.",
-     "options": [
-      {
-       "t": "All of them. Fine.",
-       "do": [
-        {
-         "open": {
-          "beat": "ines_asks",
-          "after_h": 72,
-          "once": true
-         }
-        }
-       ],
-       "next": "more_sale",
-       "reply": "Now we're talking."
-      },
-      {
-       "t": "We're done with this.",
-       "do": [
-        {
-         "outcome": "walked_away"
-        },
-        {
-         "open": {
-          "beat": "ines_asks",
-          "after_h": 72,
-          "once": true
-         }
-        },
-        {
-         "close": "wendell"
-        }
-       ],
-       "reply": "Your call. The line's still round the block tomorrow."
-      }
-     ]
-    },
-    "more_sale": {
-     "thread": "wendell",
-     "who": "wendell",
-     "at": "stall",
-     "mark": "WENDELL WANTS THE MEAT",
+     "mark": "WENDELL WANTS MORE",
+     "step": "Bring Wendell three sacks at once, each inside a day of its fight.",
      "needs": {
-      "dead": 1,
+      "dead": 3,
       "fresh_h": 24
      },
-     "waits": "Every fight, bro. Bag them all.",
-     "says": "Look at that. You're good at this, man. Same deal as before.",
+     "waits": "Three sacks, man. One sack doesn't keep my line going.",
+     "says": "Three sacks. Damn, you're good at this. The line goes round the block now.",
      "options": [
       {
        "t": "Pay us.",
@@ -307,18 +275,9 @@
          }
         }
        ],
-       "next": [
-        {
-         "if": {
-          "sold_at_least": 3
-         },
-         "next": "fresher",
-         "after_h": 48
-        },
-        {
-         "next": "more_sale"
-        }
-       ]
+       "next": "fresher",
+       "after_h": 48,
+       "story": "You sold Wendell three sacks at once. His line got longer."
       },
       {
        "t": "Pay us in links.",
@@ -331,18 +290,9 @@
          }
         }
        ],
-       "next": [
-        {
-         "if": {
-          "sold_at_least": 3
-         },
-         "next": "fresher",
-         "after_h": 48
-        },
-        {
-         "next": "more_sale"
-        }
-       ]
+       "next": "fresher",
+       "after_h": 48,
+       "story": "You sold Wendell three sacks at once and took it in sausage."
       }
      ]
     },
@@ -350,46 +300,14 @@
      "thread": "wendell",
      "who": "wendell",
      "at": "stall",
-     "mark": "WENDELL",
-     "says": "A day in a sack is too long, man. The last ones were grey at the edges and people can taste it. From now on I need it the same day. Six hours, tops.",
-     "options": [
-      {
-       "t": "Six hours. Fine.",
-       "next": "fresher_sale",
-       "reply": "Fight close to town if you have to."
-      },
-      {
-       "t": "Then get them yourself.",
-       "do": [
-        {
-         "outcome": "walked_away"
-        },
-        {
-         "open": {
-          "beat": "ines_asks",
-          "after_h": 24,
-          "once": true
-         }
-        },
-        {
-         "close": "wendell"
-        }
-       ],
-       "reply": "Oh, I will."
-      }
-     ]
-    },
-    "fresher_sale": {
-     "thread": "wendell",
-     "who": "wendell",
-     "at": "stall",
-     "mark": "WENDELL WANTS THEM FRESH",
+     "mark": "WENDELL WANTS IT FRESHER",
+     "step": "Sell Wendell meat inside six hours of the fight.",
      "needs": {
       "dead": 1,
       "fresh_h": 6
      },
-     "waits": "Six hours, bro. Fight close to town if you have to.",
-     "says": "Now that's fresh. You see the difference? Everybody's gonna taste the difference.",
+     "waits": "Six hours, I said. That one's been sitting. It tastes like the drum.",
+     "says": "Six hours old. That's the good stuff. People can taste the difference.",
      "options": [
       {
        "t": "Pay us.",
@@ -399,63 +317,6 @@
           "fresh_h": 6,
           "pay": "stew"
          }
-        }
-       ],
-       "next": "certain_kind",
-       "after_h": 48
-      },
-      {
-       "t": "Pay us in links.",
-       "do": [
-        {
-         "sell_dead": {
-          "fresh_h": 6,
-          "pay": "stew",
-          "links": "links_a_battery"
-         }
-        }
-       ],
-       "next": "certain_kind",
-       "after_h": 48
-      }
-     ]
-    },
-    "certain_kind": {
-     "thread": "wendell",
-     "who": "wendell",
-     "at": "stall",
-     "mark": "WENDELL",
-     "says": "Okay, partner, real talk. The raiders you bring me are all gristle and old scars. People want young ones. Lean. From out of town, so nobody comes around asking. Bring me that kind and I'll pay you triple.",
-     "options": [
-      {
-       "t": "Triple. Deal.",
-       "do": [
-        {
-         "flag": "partner"
-        }
-       ],
-       "next": "partner_sale",
-       "reply": "Partners. I knew it the second I saw you."
-      },
-      {
-       "t": "I'm telling the Mob.",
-       "do": [
-        {
-         "open": {
-          "beat": "sal_hears"
-         }
-        },
-        {
-         "close": "wendell"
-        }
-       ],
-       "reply": "Go ahead. Ask them who eats here."
-      },
-      {
-       "t": "We're out.",
-       "do": [
-        {
-         "outcome": "walked_away"
         },
         {
          "open": {
@@ -463,55 +324,11 @@
           "after_h": 24,
           "once": true
          }
-        },
-        {
-         "close": "wendell"
         }
        ],
-       "reply": "Suit yourself. I'll find my own."
-      }
-     ]
-    },
-    "partner_sale": {
-     "thread": "wendell",
-     "who": "wendell",
-     "at": "stall",
-     "mark": "WENDELL, YOUR PARTNER",
-     "needs": {
-      "dead": 1,
-      "fresh_h": 6
-     },
-     "waits": "Young and lean, partner. Same day.",
-     "says": "Perfect. Nobody's coming around asking about these. Partners.",
-     "options": [
-      {
-       "t": "Pay us.",
-       "do": [
-        {
-         "sell_dead": {
-          "fresh_h": 6,
-          "pay": "stew",
-          "times": "kind_times"
-         }
-        },
-        {
-         "outcome": "partner"
-        },
-        {
-         "post": {
-          "id": "links_everywhere",
-          "after_h": 24
-         }
-        },
-        {
-         "open": {
-          "beat": "church_turns",
-          "after_h": 48,
-          "once": true
-         }
-        }
-       ],
-       "next": "partner_sale"
+       "next": "kind",
+       "after_h": 48,
+       "story": "Wendell paid for meat six hours fresh. A woman at the back of his line was asking about her son."
       },
       {
        "t": "Pay us in links.",
@@ -520,45 +337,107 @@
          "sell_dead": {
           "fresh_h": 6,
           "pay": "stew",
-          "times": "kind_times",
           "links": "links_a_battery"
          }
         },
         {
-         "outcome": "partner"
-        },
-        {
-         "post": {
-          "id": "links_everywhere",
-          "after_h": 24
-         }
-        },
-        {
          "open": {
-          "beat": "church_turns",
-          "after_h": 48,
+          "beat": "ines_asks",
+          "after_h": 24,
           "once": true
          }
         }
        ],
-       "next": "partner_sale"
+       "next": "kind",
+       "after_h": 48,
+       "story": "Wendell paid for meat six hours fresh, in sausage. A woman at the back of his line was asking about her son."
       }
      ]
     },
-    "church_turns": {
-     "thread": "church",
-     "who": "amos",
-     "at": "row",
-     "mark": "BROTHER AMOS",
-     "says": "I buried the heads out of Wendell's drum for two years and never asked. Then the heads got young. We know where they come from now, and we know who carries them. Don't you come to our doors.",
+    "kind": {
+     "thread": "wendell",
+     "who": "wendell",
+     "at": "stall",
+     "mark": "WENDELL HAS A NEW ASK",
+     "step": "Wendell has a new ask. He's at his stall.",
+     "says": "Here's the thing. Some people pay triple for a certain kind. Young. Lean. Not from here. Nobody comes looking for those.",
      "options": [
       {
-       "t": "Get out of my face.",
+       "t": "How do we find them?",
        "do": [
         {
-         "mood": {
-          "faction": "Church",
-          "act": "attack_them"
+         "flag": "asked_kind"
+        }
+       ],
+       "next": "bus",
+       "after_h": 12,
+       "story": "Wendell asked for young men from out of town. You asked how to find them.",
+       "reply": "Curtis meets the buses. He'll show you."
+      },
+      {
+       "t": "No. Not that.",
+       "do": [
+        {
+         "close": "wendell"
+        }
+       ],
+       "story": "Wendell asked for young men from out of town. You said no.",
+       "reply": "Your call. I can find a crew that says yes."
+      }
+     ]
+    },
+    "bus": {
+     "thread": "wendell",
+     "who": "curtis",
+     "at": "bus",
+     "mark": "CURTIS, AT THE BUS YARD",
+     "step": "Meet Curtis at the bus yard in the Mob's town.",
+     "says": "That one. Got off the Barstow bus this morning looking for work. Nobody's waiting on him. Tell him you're hiring.",
+     "options": [
+      {
+       "t": "Tell him we're hiring.",
+       "do": [
+        {
+         "thing": "a_boy"
+        }
+       ],
+       "next": "partner_sale",
+       "story": "At the bus yard you told a boy from Barstow you had work for him.",
+       "reply": "Easy. They always say yes."
+      },
+      {
+       "t": "Tell him to get back on the bus.",
+       "do": [
+        {
+         "close": "wendell"
+        }
+       ],
+       "story": "At the bus yard you told a boy to get back on the bus. Curtis spat on the ground.",
+       "reply": "Fucking waste of a morning."
+      }
+     ]
+    },
+    "partner_sale": {
+     "thread": "wendell",
+     "who": "wendell",
+     "at": "stall",
+     "mark": "WENDELL",
+     "step": "Walk the boy to Wendell's stall.",
+     "says": "Good. Leave him with me and go get a drink. Here's your money. Triple, like I said.",
+     "options": [
+      {
+       "t": "Same time next week.",
+       "do": [
+        {
+         "bats": "boy_pay"
+        },
+        {
+         "lose": "a_boy"
+        },
+        {
+         "tithe": {
+          "bats": "partner_week",
+          "every_h": 168
          }
         },
         {
@@ -569,300 +448,192 @@
         },
         {
          "post": {
-          "id": "church_says"
-         }
-        },
-        {
-         "close": "church"
-        }
-       ],
-       "reply": "God sees the drum, son."
-      },
-      {
-       "t": "Bury them quiet. I'll pay.",
-       "if": {
-        "bats": 30
-       },
-       "do": [
-        {
-         "bats": "-church_hush"
-        },
-        {
-         "mood": {
-          "faction": "Church",
-          "act": "offensive_action"
-         }
-        },
-        {
-         "close": "church"
-        }
-       ],
-       "reply": "The money goes in the box. Your name stays in the book."
-      }
-     ]
-    },
-    "sal_hears": {
-     "thread": "sal",
-     "who": "sal",
-     "at": "counter",
-     "mark": "SAL",
-     "says": "Found is food. Taken is murder. That's the one rule everybody on this row keeps, because a pot nobody trusts feeds nobody. You sure about Wendell?",
-     "options": [
-      {
-       "t": "He asked me for young ones. I'm sure.",
-       "next": "sal_done",
-       "after_h": 24,
-       "reply": "Come back tomorrow."
-      },
-      {
-       "t": "Forget I said it.",
-       "do": [
-        {
-         "open": {
-          "beat": "certain_kind"
-         }
-        },
-        {
-         "close": "sal"
-        }
-       ],
-       "reply": "Already forgot."
-      }
-     ]
-    },
-    "sal_done": {
-     "thread": "sal",
-     "who": "sal",
-     "at": "counter",
-     "mark": "SAL",
-     "says": "It's handled. Here's for your trouble. And that line out there? Somebody tell them the links are done.",
-     "options": [
-      {
-       "t": "Take it.",
-       "do": [
-        {
-         "bats": "sal_bounty"
-        },
-        {
-         "mood": {
-          "faction": "Mob",
-          "act": "favor"
-         }
-        },
-        {
-         "post": {
-          "id": "no_links"
-         }
-        },
-        {
-         "post": {
-          "id": "apron",
+          "id": "church_turns",
           "after_h": 24
          }
         },
         {
-         "end": "turned_in"
+         "post": {
+          "id": "bus_again",
+          "after_h": 96
+         }
+        },
+        {
+         "end": "partner"
         }
-       ]
+       ],
+       "story": "You left a boy from Barstow with Wendell and took triple. Now you bring him one a week."
       },
       {
-       "t": "Give it to the tunnels.",
+       "t": "Kid, run.",
        "do": [
+        {
+         "lose": "a_boy"
+        },
         {
          "mood": {
           "faction": "Mob",
-          "act": "favor"
+          "act": "minor_offensive_action"
          }
         },
         {
-         "mood": {
-          "faction": "Homeless",
-          "act": "favor"
-         }
-        },
-        {
-         "post": {
-          "id": "no_links"
-         }
-        },
-        {
-         "post": {
-          "id": "apron",
-          "after_h": 24
-         }
-        },
-        {
-         "end": "turned_in"
+         "close": "wendell"
         }
        ],
-       "reply": "Your money, bro."
+       "story": "At Wendell's counter you told the boy to run. He ran. Wendell called you a fucking coward.",
+       "reply": "You fucking coward. Get away from my stall."
       }
      ]
     },
     "ines_asks": {
      "thread": "ines",
      "who": "ines",
-     "at": "row",
+     "at": "line",
      "mark": "INES",
-     "says": "You're the ones who sell to the sausage man, right? My son Teo went to stand in his line two days ago with our water money. He never came home. He's nineteen. Find out where he went and you get everything I got left.",
+     "step": "A woman at the back of Wendell's line wants to talk to you.",
+     "says": "You're the crew that sells to him. My son Teo went to the bus yard for work nine days ago. He's sixteen. Green jacket. Have you seen him?",
      "options": [
       {
-       "t": "We'll look.",
-       "do": [
-        {
-         "post": {
-          "id": "teo_missing"
-         }
-        },
-        {
-         "open": {
-          "beat": "rack"
-         }
-        }
-       ],
-       "next": "ines_reads",
-       "reply": "He's wearing his dad's jacket. Green, with a patch on the arm."
+       "t": "We'll look for him.",
+       "next": "rack",
+       "story": "Ines asked you to find her son Teo. Sixteen, green jacket, last seen at the bus yard.",
+       "reply": "Thank you. Please. Anything."
       },
       {
-       "t": "Not our problem.",
-       "do": [
-        {
-         "close": "ines"
-        }
-       ],
-       "reply": "Then I hope it never is."
+       "t": "Who would know?",
+       "next": "rack",
+       "story": "Ines asked you to find her son Teo. You asked who would know. She sent you to the clothes rack.",
+       "reply": "The woman with the clothes rack. Everybody's things end up there."
       }
      ]
     },
-    "ines_reads": {
+    "ines_asks_no": {
      "thread": "ines",
      "who": "ines",
-     "at": "row",
+     "at": "line",
      "mark": "INES",
-     "needs": {
-      "thing": "ledger"
-     },
-     "waits": "Anything? Anything at all?",
-     "says": "Sixty-one. That's my Teo. He was so proud he put weight on this winter. What are you gonna do with that book?",
+     "step": "A woman at the back of Wendell's line wants to talk to you.",
+     "says": "You're the crew that told Wendell no. My son Teo went to the bus yard for work nine days ago. He's sixteen. Green jacket. Have you seen him?",
      "options": [
       {
-       "t": "Give it to the Mob.",
-       "do": [
-        {
-         "lose": "ledger"
-        },
-        {
-         "open": {
-          "beat": "sal_book"
-         }
-        },
-        {
-         "close": "ines"
-        }
-       ],
-       "reply": "Make them do it where everybody can see."
+       "t": "We'll look for him.",
+       "next": "rack",
+       "story": "Ines asked you to find her son Teo. Sixteen, green jacket, last seen at the bus yard.",
+       "reply": "Thank you. Please. Anything."
       },
       {
-       "t": "Give it to the Church.",
-       "do": [
-        {
-         "lose": "ledger"
-        },
-        {
-         "open": {
-          "beat": "amos_book"
-         }
-        },
-        {
-         "close": "ines"
-        }
-       ],
-       "reply": "Let them bury him. Somebody has to."
-      },
-      {
-       "t": "Sell it back to Wendell.",
-       "do": [
-        {
-         "open": {
-          "beat": "blackmail"
-         }
-        },
-        {
-         "close": "ines"
-        }
-       ]
+       "t": "Who would know?",
+       "next": "rack",
+       "story": "Ines asked you to find her son Teo. You asked who would know. She sent you to the clothes rack.",
+       "reply": "The woman with the clothes rack. Everybody's things end up there."
       }
      ]
     },
     "rack": {
-     "thread": "look",
+     "thread": "ines",
      "who": "doris",
      "at": "rack",
-     "mark": "THE CLOTHES RACK",
-     "says": "That green one with the patch? Came in a bag with a bunch of others. Wendell's helper drops a bag off every week. Real nice stuff, barely worn. Thirty and it's yours.",
+     "mark": "DORIS",
+     "step": "Ask Doris at the clothes rack about Teo's green jacket.",
+     "says": "Green jacket, kid's size? Yeah, it's on the rack. Wendell's nephew brings me clothes at night. I don't ask, and you don't either.",
      "options": [
       {
-       "t": "Buy the green jacket.",
+       "t": "Sell us the jacket.",
        "if": {
-        "bats": 30
+        "bats": "jacket"
        },
        "do": [
         {
          "bats": "-jacket"
         },
         {
-         "thing": "jacket"
+         "thing": "green_jacket"
         }
        ],
        "next": "back",
-       "reply": "Good eye."
+       "story": "Teo's green jacket was on Doris's rack. Wendell's nephew sold it to her. You bought it.",
+       "reply": "Shit. It's his, isn't it. Don't tell me."
       },
       {
-       "t": "Who's his helper?",
+       "t": "Who brings you the clothes?",
        "next": "back",
-       "reply": "Skinny kid. Never talks. Comes by after the line goes home."
+       "story": "Doris had a green jacket on her rack. She said Wendell's nephew brings her clothes through the back of his stall.",
+       "reply": "His nephew. Through the back of Wendell's stall. Now get lost."
       }
      ]
     },
     "back": {
-     "thread": "look",
+     "thread": "ines",
      "who": "best_man",
      "at": "back",
-     "mark": "BEHIND WENDELL'S",
-     "says": "Boss. Back here, under his bench. It's a school notebook. Names and weights, in pencil, neat as hell. The last name on the page is Teo. Sixty-one kilos.",
+     "mark": "BEHIND WENDELL'S STALL",
+     "step": "Look behind Wendell's stall.",
+     "says": "Boss. There's a cold room back here. A drum of heads. And a notebook with names and weights. Thirty-one rows. The last one says Teo, fifty-one kilos.",
      "options": [
       {
-       "t": "Take the book.",
+       "t": "Take the notebook.",
        "do": [
         {
          "thing": "ledger"
         },
         {
-         "close": "look"
+         "open": {
+          "beat": "sal_book",
+          "after_h": 0
+         }
+        },
+        {
+         "open": {
+          "beat": "amos_book",
+          "after_h": 0
+         }
+        },
+        {
+         "open": {
+          "beat": "wendell_book",
+          "after_h": 6
+         }
+        },
+        {
+         "close": "ines"
         }
        ],
+       "story": "Behind Wendell's stall you found a drum of heads and a notebook. Thirty-one names and weights. The last one is Teo.",
        "reply": "Let's get the fuck out of here."
       },
       {
-       "t": "Put it back.",
-       "next": "back",
-       "after_h": 24,
-       "reply": "Your call, boss. If it was my kid, I'd want to know."
+       "t": "Put it back. We were never here.",
+       "do": [
+        {
+         "open": {
+          "beat": "ran",
+          "after_h": 24
+         }
+        },
+        {
+         "close": "ines"
+        }
+       ],
+       "story": "Behind Wendell's stall you found his notebook and put it back. Somebody saw you leave."
       }
      ]
     },
     "sal_book": {
      "thread": "sal",
      "who": "sal",
-     "at": "counter",
+     "at": "table",
      "mark": "SAL",
-     "says": "Thirty-one names. On my row. Under my nose for two years. We'll do it tonight, in front of the whole row. Here's for your trouble.",
+     "step": "Decide who gets Wendell's notebook: Sal on the stew row, Brother Amos at the Church, or Wendell.",
+     "says": "Wendell's book? Let me see. Shit. Thirty-one. He paid me to look the other way, and I fucking did.",
      "options": [
       {
-       "t": "Take it.",
+       "t": "It's yours. Do what you do.",
        "do": [
         {
-         "bats": "sal_book_bounty"
+         "lose": "ledger"
+        },
+        {
+         "bats": "ledger_mob"
         },
         {
          "mood": {
@@ -872,64 +643,44 @@
         },
         {
          "post": {
-          "id": "no_links"
+          "id": "row_read",
+          "after_h": 2
          }
         },
         {
          "post": {
-          "id": "apron",
-          "after_h": 24
+          "id": "stew_still",
+          "after_h": 72
          }
         },
         {
-         "end": "the_row_saw_it"
-        }
-       ]
-      },
-      {
-       "t": "Give it to his mother.",
-       "do": [
-        {
-         "mood": {
-          "faction": "Mob",
-          "act": "favor"
-         }
-        },
-        {
-         "mood": {
-          "faction": "Homeless",
-          "act": "favor"
-         }
-        },
-        {
-         "post": {
-          "id": "no_links"
-         }
-        },
-        {
-         "post": {
-          "id": "apron",
-          "after_h": 24
-         }
-        },
-        {
-         "end": "the_row_saw_it"
+         "end": "read_in_the_row"
         }
        ],
-       "reply": "She can't buy him back with it. But okay."
+       "story": "You gave Sal the notebook. The Mob read it out on the stew row and shut Wendell down. The stew pots still cook.",
+       "reply": "Now get off my row. And keep your mouth shut about the stew."
+      },
+      {
+       "t": "Not yet.",
+       "next": "sal_book",
+       "reply": "Then why the hell are you showing me?"
       }
      ]
     },
     "amos_book": {
-     "thread": "church",
+     "thread": "amos",
      "who": "amos",
      "at": "yard",
      "mark": "BROTHER AMOS",
-     "says": "Thirty-one. I buried the heads out of his drum for two years and I never once counted. God forgive me. We'll take his freezer out tonight. The Church can't pay you for this, and you know it.",
+     "step": "Decide who gets Wendell's notebook: Sal on the stew row, Brother Amos at the Church, or Wendell.",
+     "says": "Thirty-one names. We'll find what we can and bury it whole. Every name gets a row. Bring the mother.",
      "options": [
       {
-       "t": "We know.",
+       "t": "Bury them.",
        "do": [
+        {
+         "lose": "ledger"
+        },
         {
          "mood": {
           "faction": "Church",
@@ -944,786 +695,174 @@
         },
         {
          "post": {
-          "id": "freezer_cart"
-         }
-        },
-        {
-         "post": {
-          "id": "rows",
+          "id": "rows_dug",
           "after_h": 24
          }
         },
         {
-         "end": "the_church_buried_them"
-        }
-       ]
-      },
-      {
-       "t": "Then feed my men.",
-       "do": [
-        {
-         "food": "amos_food"
-        },
-        {
-         "mood": {
-          "faction": "Church",
-          "act": "civilian_contract_done"
-         }
-        },
-        {
-         "mood": {
-          "faction": "Mob",
-          "act": "minor_offensive_action"
-         }
-        },
-        {
-         "post": {
-          "id": "freezer_cart"
-         }
-        },
-        {
-         "post": {
-          "id": "rows",
-          "after_h": 24
-         }
-        },
-        {
-         "end": "the_church_buried_them"
+         "end": "buried"
         }
        ],
-       "reply": "Bread and beans. It's what we have."
+       "story": "You gave Brother Amos the notebook. The Church dug thirty-one short rows. Teo has a name on a stone."
+      },
+      {
+       "t": "Not yet.",
+       "next": "amos_book",
+       "reply": "The dead can wait. The mother can't."
       }
      ]
     },
-    "blackmail": {
-     "thread": "wendell",
+    "wendell_book": {
+     "thread": "wendell_book",
      "who": "wendell",
      "at": "stall",
-     "mark": "WENDELL",
-     "says": "Okay. Okay. You're smarter than you look. Six batteries a week, every week, and that book stays in your pocket. We're family now.",
+     "mark": "WENDELL WANTS HIS BOOK",
+     "step": "Decide who gets Wendell's notebook: Sal on the stew row, Brother Amos at the Church, or Wendell.",
+     "says": "Curtis says you were behind my stall. I want my book back. I'll pay you every week, same as I pay Sal.",
+     "expires_h": 72,
+     "expired": "ran",
+     "missed": "You held the notebook too long. Wendell and Curtis ran in the night.",
      "options": [
       {
-       "t": "Family.",
+       "t": "Pay us every week.",
        "do": [
         {
+         "lose": "ledger"
+        },
+        {
          "tithe": {
-          "bats": "tithe_low",
+          "bats": "hush_week",
           "every_h": 168
          }
         },
         {
          "post": {
           "id": "ines_gone",
-          "after_h": 72
-         }
-        },
-        {
-         "end": "family"
-        }
-       ]
-      },
-      {
-       "t": "Make it twelve.",
-       "do": [
-        {
-         "tithe": {
-          "bats": "tithe_high",
-          "every_h": 168
-         }
-        },
-        {
-         "post": {
-          "id": "ines_gone",
-          "after_h": 72
-         }
-        },
-        {
-         "end": "family"
-        }
-       ],
-       "reply": "Twelve. You're a real motherfucker, you know that?"
-      }
-     ]
-    }
-   },
-   "posts": {
-    "sold_out": {
-     "who": "@grease_kenny",
-     "txt": "wendell's links sold out by noon AGAIN. got there 11:40 and still missed it. fuck"
-    },
-    "links_everywhere": {
-     "who": "@swapmeet_tess",
-     "txt": "wendell's links at the swap meet now too. best thing i ate since the crash. don't ask what's in it"
-    },
-    "church_says": {
-     "who": "@stjoans_board",
-     "txt": "Do not buy from the sausage man on the stew row. The dead in his casings did not die on their own."
-    },
-    "no_links": {
-     "who": "@grease_kenny",
-     "txt": "no links today. crowd at wendell's anyway. people just standing there. nobody's saying why"
-    },
-    "apron": {
-     "who": "@rowwatch",
-     "txt": "somebody hung wendell's apron on the front of his stall. nobody's taking it down"
-    },
-    "teo_missing": {
-     "who": "@ines_t",
-     "txt": "my son teo. 19. green jacket with a patch on the arm. went to the stew row 2 days ago. please"
-    },
-    "freezer_cart": {
-     "who": "@rowwatch",
-     "txt": "church took a freezer off the stew row on a cart last night. six of them pushing it. nobody helped"
-    },
-    "rows": {
-     "who": "@stjoans_board",
-     "txt": "We buried thirty-one this morning. Short rows. Pray for them if you still do."
-    },
-    "ines_gone": {
-     "who": "@tunnel_mae",
-     "txt": "anybody seen ines? she was going round the stew row asking about her son. been gone 3 days"
-    }
-   },
-   "outcomes": {
-    "refused": {
-     "title": "You said no. Somebody else said yes."
-    },
-    "walked_away": {
-     "title": "You walked away. His line is still round the block."
-    },
-    "partner": {
-     "title": "You feed the valley with Wendell."
-    },
-    "turned_in": {
-     "title": "The Mob closed Wendell's stall. The line still shows up."
-    },
-    "the_row_saw_it": {
-     "title": "The Mob read Wendell's book in front of the whole row."
-    },
-    "the_church_buried_them": {
-     "title": "The Church dug thirty-one short rows."
-    },
-    "family": {
-     "title": "Wendell pays you every week. People still go missing."
-    }
-   }
-  },
-  {
-   "id": "twelve_hands",
-   "title": "TWELVE HANDS",
-   "draft": true,
-   "rule": "VAMILY 526 (morbid realistic, LOCKED: 'a debt paid in bodies' is the coordinator's brief from it), 527(a)(b)(e) (the leaders meet and feud; 'a deal can be a debt of bodies'), 374 (the factions we have: the Reds, 'economic engine, compound-interest faction', and the Blues, 'large headcount, collective decision-making'), 388 (the dead are food and the dead's share is food too), 9/4 (batteries are the money: somebody has to melt the lead)",
-   "real_floor": [
-    "DEBT PEONAGE AND CONVICT LEASING, the American South after 1865: men were held to work off debts that could never be paid, and states leased prisoners to coal mines and turpentine camps; Alabama leased them until 1928 and many died in the mines (Douglas Blackmon, Slavery by Another Name, 2008). Our list: a debt paid in hands, a year at a time, that never ends.",
-    "LEAD: the blue line on the gums (Burton's line) and the wrist that will not lift (wrist drop) are the textbook signs of lead poisoning. Informal lead-acid battery recycling still poisons whole neighbourhoods (Thiaroye-sur-Mer, Senegal, 2008; Owino Uhuru, Kenya). In Bohemia the money is batteries, so somebody melts the lead. Our battery yard and Leon's gums.",
-    "LENINGRAD, winter 1941 to 1942: families kept their dead at home through the month so they could go on drawing the dead's bread ration (Anna Reid, Leningrad, 2011). Our cold room and the water book."
-   ],
-   "turns": [
-    "questbook/BOHEMIA_QUESTBOOK_149_THE_SAD_SAINT.md W5 (REDEMPTION IS GATED ON INTIMACY: the third way, the dead on the list, exists only if he looked under the floor), W6 (THE CLEAN EXIT COSTS THE PLAYER'S OWN COIN: the buy-out is his own batteries), W7 (FALSE MERCY IS THE WORST BRANCH: the dead on the list doubles the toll), W9 (THE VERDICT ARRIVES AS WORLD-STATE: the feed says who walked)",
-    "questbook/BOHEMIA_QUESTBOOK_02_BEYOND_THE_BEEF.md W10 (DELAYED MICRO-CONSEQUENCE: the trick at the gate comes back a day later)",
-    "the world does not wait: a list nobody carries is carried anyway, and the Reds bring their own (the deadline)"
-   ],
-   "starts": {
-    "beat": "ashby_offer",
-    "day_at_least": 4
-   },
-   "people": {
-    "ashby": {
-     "leader": "creditor",
-     "name": "THE COLLECTOR",
-     "look": "faction_{creditor_low}",
-     "from": "runs {creditor}. He smiles while he counts."
-    },
-    "nadia": {
-     "name": "NADIA",
-     "look": "person_{debtor_low}_4",
-     "from": "the clerk at the longhouse in {debtor_name}. She keeps the water book."
-    },
-    "leon": {
-     "name": "LEON",
-     "look": "person_{debtor_low}_0",
-     "from": "one of {debtor} from an older list, fourteen months in the battery yard"
-    },
-    "best_man": {
-     "name": "{best}",
-     "look": "{best_look}",
-     "from": "your best man"
-    }
-   },
-   "places": {
-    "counting": {
-     "town": "{creditor}",
-     "name": "THE COUNTING HOUSE"
-    },
-    "yard": {
-     "town": "{creditor}",
-     "name": "THE BATTERY YARD, BEHIND THE COUNTING HOUSE"
-    },
-    "longhouse": {
-     "town": "{debtor}",
-     "name": "THE LONGHOUSE"
-    },
-    "coldroom": {
-     "town": "{debtor}",
-     "name": "THE COLD ROOM UNDER THE LONGHOUSE"
-    }
-   },
-   "numbers": {
-    "courier": {
-     "value": 20,
-     "unit": "batteries for carrying the list",
-     "why": "a quiet carry between two towns, no fight: two legs at the board's quiet floor of 10 a leg (job_pay.json violence: a job with no killing has only the quiet floor, 10)"
-    },
-    "buyout": {
-     "value": 300,
-     "unit": "batteries to buy this year's twelve off the list",
-     "why": "not the debt (that is 'more than they'll ever have'): the price of Ashby looking the other way for a year, about three of the board's three-skull jobs (job_pay.json jb-bid-hall-church 90), so mercy costs days of his own work (questbook #149 W6)"
-    }
-   },
-   "beats": {
-    "ashby_offer": {
-     "thread": "reds",
-     "who": "ashby",
-     "at": "counting",
-     "mark": "{CREDITOR_LEADER}",
-     "says": "{Debtor} ran their water pumps on our batteries the whole famine winter. With the interest, they owe us more than they'll ever have. So they pay in hands. Twelve of them, a year in our battery yard. Go get me their list and I'll give you twenty.",
-     "options": [
-      {
-       "t": "We'll get it.",
-       "do": [
-        {
-         "open": {
-          "beat": "nadia_list"
-         }
-        },
-        {
-         "open": {
-          "beat": "leon",
-          "once": true
-         }
-        }
-       ],
-       "next": "ashby_waits",
-       "reply": "Twelve names. Spelled right, please."
-      },
-      {
-       "t": "Get your own paper.",
-       "do": [
-        {
-         "open": {
-          "beat": "nadia_list",
-          "after_h": 48
-         }
-        },
-        {
-         "open": {
-          "beat": "leon",
-          "once": true
-         }
-        },
-        {
-         "close": "reds"
-        }
-       ],
-       "reply": "Oh, I will. And it'll be more than twelve by then."
-      }
-     ]
-    },
-    "ashby_waits": {
-     "thread": "reds",
-     "who": "ashby",
-     "at": "counting",
-     "mark": "{CREDITOR_LEADER} WANTS THE LIST",
-     "needs": {
-      "thing": "list"
-     },
-     "waits": "Twelve names. I'm a patient man. The interest isn't.",
-     "expires_h": 168,
-     "expired": "ashby_took",
-     "says": "Let's see it. Twelve names, all spelled right. Here's your twenty, like I said.",
-     "options": [
-      {
-       "t": "Here.",
-       "if": {
-        "not_flag": "dead_on_list"
-       },
-       "do": [
-        {
-         "lose": "list"
-        },
-        {
-         "bats": "courier"
-        },
-        {
-         "mood": {
-          "faction": "{creditor}",
-          "act": "civilian_contract_done"
-         }
-        },
-        {
-         "post": {
-          "id": "twelve_walk"
-         }
-        },
-        {
-         "post": {
-          "id": "blue_gums",
-          "after_h": 240
-         }
-        },
-        {
-         "end": "the_twelve_went"
-        }
-       ]
-      },
-      {
-       "t": "Here.",
-       "if": {
-        "flag": "dead_on_list"
-       },
-       "do": [
-        {
-         "lose": "list"
-        },
-        {
-         "bats": "courier"
-        }
-       ],
-       "next": "ashby_counted",
-       "after_h": 24
-      },
-      {
-       "t": "I'm keeping it.",
-       "do": [
-        {
-         "mood": {
-          "faction": "{creditor}",
-          "act": "offensive_action"
-         }
-        },
-        {
-         "post": {
-          "id": "reds_at_gate",
-          "after_h": 12
-         }
-        },
-        {
-         "end": "kept_the_list"
-        }
-       ],
-       "reply": "Then I'll go count them myself. And I'll count more."
-      }
-     ]
-    },
-    "ashby_counted": {
-     "thread": "reds",
-     "who": "ashby",
-     "at": "counting",
-     "mark": "{CREDITOR_LEADER}",
-     "says": "Funny thing at my gate this morning. Nine of your twelve have been dead since the winter. The dead don't work. So the debt doubled, and I went and took twenty-four. Interest. You understand.",
-     "options": [
-      {
-       "t": "You motherfucker.",
-       "do": [
-        {
-         "mood": {
-          "faction": "{creditor}",
-          "act": "offensive_action"
-         }
-        },
-        {
-         "mood": {
-          "faction": "{debtor}",
-          "act": "minor_offensive_action"
-         }
-        },
-        {
-         "post": {
-          "id": "took_24"
-         }
-        },
-        {
-         "end": "the_dead_on_the_list"
-        }
-       ],
-       "reply": "Language. It's arithmetic."
-      },
-      {
-       "t": "Take your twenty back.",
-       "if": {
-        "bats": "courier"
-       },
-       "do": [
-        {
-         "bats": "-courier"
-        },
-        {
-         "mood": {
-          "faction": "{debtor}",
-          "act": "minor_offensive_action"
-         }
-        },
-        {
-         "post": {
-          "id": "took_24"
-         }
-        },
-        {
-         "end": "the_dead_on_the_list"
-        }
-       ],
-       "reply": "Keep it. You carried the list. You earned it."
-      }
-     ]
-    },
-    "ashby_buyout": {
-     "thread": "reds",
-     "who": "ashby",
-     "at": "counting",
-     "mark": "{CREDITOR_LEADER}",
-     "expires_h": 120,
-     "expired": "ashby_took",
-     "says": "Three hundred, for twelve hands I'd have had for nothing. Either you're a saint or you want something from {debtor}. I don't care which. Pay up.",
-     "options": [
-      {
-       "t": "Pay it.",
-       "if": {
-        "bats": "buyout"
-       },
-       "do": [
-        {
-         "bats": "-buyout"
-        },
-        {
-         "mood": {
-          "faction": "{debtor}",
-          "act": "favor"
-         }
-        },
-        {
-         "mood": {
-          "faction": "{debtor}",
-          "act": "favor"
-         }
-        },
-        {
-         "mood": {
-          "faction": "{creditor}",
-          "act": "civilian_contract_done"
-         }
-        },
-        {
-         "post": {
-          "id": "debt_paid"
-         }
-        },
-        {
-         "post": {
-          "id": "spring",
           "after_h": 168
          }
         },
         {
-         "end": "bought_them_out"
+         "end": "hush"
         }
        ],
-       "reply": "Pleasure. Tell them the interest starts again in the spring."
+       "story": "You sold Wendell his notebook back. He pays you every week. Ines stopped coming to the line.",
+       "reply": "Pleasure doing business. Same as always."
       },
       {
-       "t": "Not yet.",
-       "next": "ashby_buyout",
-       "after_h": 24,
-       "reply": "The interest won't wait for you."
-      },
-      {
-       "t": "Forget it. Send the twelve.",
+       "t": "Go to hell.",
        "do": [
         {
-         "open": {
-          "beat": "nadia_list"
-         }
-        },
-        {
-         "close": "reds"
+         "flag": "told_off"
         }
        ],
-       "reply": "I knew it."
+       "next": "wendell_book",
+       "reply": "We'll see who goes where."
       }
      ]
     },
-    "ashby_took": {
-     "thread": "reds",
-     "who": "ashby",
-     "at": "counting",
-     "mark": "{CREDITOR_LEADER}",
-     "says": "You took too long, so I went and got them myself. Fifteen, for the trouble. The extra three are on you.",
+    "ran": {
+     "thread": "wendell_book",
+     "who": "sal",
+     "at": "stall",
+     "mark": "WENDELL'S EMPTY STALL",
+     "step": "Wendell's stall is empty. Sal is waiting there.",
+     "says": "Wendell's gone. Him and Curtis, last night. Took the grinder. Whatever you were holding, it's worth shit now.",
      "options": [
       {
-       "t": "Fuck you.",
+       "t": "Burn the notebook.",
        "do": [
+        {
+         "lose": "ledger"
+        },
+        {
+         "post": {
+          "id": "he_ran",
+          "after_h": 0
+         }
+        },
+        {
+         "end": "he_ran"
+        }
+       ],
+       "story": "Wendell ran. You burned his notebook."
+      },
+      {
+       "t": "Give it to the Church anyway.",
+       "do": [
+        {
+         "lose": "ledger"
+        },
         {
          "mood": {
-          "faction": "{creditor}",
-          "act": "offensive_action"
+          "faction": "Church",
+          "act": "favor"
          }
         },
         {
          "post": {
-          "id": "reds_at_gate"
+          "id": "he_ran",
+          "after_h": 0
          }
         },
         {
-         "end": "they_took_fifteen"
+         "end": "he_ran"
         }
        ],
-       "reply": "Next time, be quicker."
-      },
-      {
-       "t": "Fine.",
-       "do": [
-        {
-         "post": {
-          "id": "reds_at_gate"
-         }
-        },
-        {
-         "end": "they_took_fifteen"
-        }
-       ],
-       "reply": "See? Business."
-      }
-     ]
-    },
-    "leon": {
-     "thread": "yard",
-     "who": "leon",
-     "at": "yard",
-     "mark": "THE BATTERY YARD",
-     "says": "You looking at my gums? That blue line, right there, that's the lead. Fourteen months melting batteries in this yard. My hands don't lift at the wrist no more. They feed you good, though.",
-     "options": [
-      {
-       "t": "How many started with you?",
-       "do": [
-        {
-         "close": "yard"
-        }
-       ],
-       "reply": "Forty. Ask me where the other thirty went."
-      },
-      {
-       "t": "Want out?",
-       "do": [
-        {
-         "close": "yard"
-        }
-       ],
-       "reply": "Out to what? I belong to {creditor} till the debt is paid. Same as the next twelve."
-      }
-     ]
-    },
-    "nadia_list": {
-     "thread": "blues",
-     "who": "nadia",
-     "at": "longhouse",
-     "mark": "NADIA",
-     "says": "They sat up all night picking names. Twelve. Mine isn't on it, so I'm the one who has to hand it over. Nobody comes back from that yard with their teeth, you know. It's the lead.",
-     "options": [
-      {
-       "t": "Give me the list.",
-       "do": [
-        {
-         "thing": "list"
-        },
-        {
-         "open": {
-          "beat": "ashby_waits",
-          "once": true
-         }
-        },
-        {
-         "close": "blues"
-        }
-       ],
-       "reply": "Don't read it in front of me."
-      },
-      {
-       "t": "What if we paid it off?",
-       "do": [
-        {
-         "open": {
-          "beat": "ashby_buyout"
-         }
-        },
-        {
-         "close": "blues"
-        }
-       ],
-       "reply": "Nobody pays for us. What do you want from us?"
-      },
-      {
-       "t": "What's under the floor?",
-       "do": [
-        {
-         "open": {
-          "beat": "coldroom"
-         }
-        }
-       ],
-       "next": "nadia_dead",
-       "reply": "Nothing. Don't go down there."
-      }
-     ]
-    },
-    "coldroom": {
-     "thread": "look",
-     "who": "best_man",
-     "at": "coldroom",
-     "mark": "THE COLD ROOM",
-     "says": "Boss. Nine of them down here, laid out in the cold, never buried. Their names are still in the water book, so {debtor} keep drawing their water. The dead are feeding the living.",
-     "options": [
-      {
-       "t": "Tell Nadia we saw.",
-       "do": [
-        {
-         "flag": "saw_cold"
-        },
-        {
-         "close": "look"
-        }
-       ],
-       "reply": "She's not gonna like it."
-      },
-      {
-       "t": "Say nothing.",
-       "do": [
-        {
-         "open": {
-          "beat": "nadia_list"
-         }
-        },
-        {
-         "close": "look"
-        }
-       ],
-       "reply": "Yeah. I'd do the same."
-      }
-     ]
-    },
-    "nadia_dead": {
-     "thread": "blues",
-     "who": "nadia",
-     "at": "longhouse",
-     "mark": "NADIA",
-     "needs": {
-      "flag": "saw_cold"
-     },
-     "waits": "Did you go down there? I told you not to.",
-     "says": "So now you know. Nine names in the water book that don't drink. You want me to put them on the list instead. Nine dead and three of us. {Creditor} count heads at their gate, though.",
-     "options": [
-      {
-       "t": "Put the dead on it.",
-       "do": [
-        {
-         "thing": "list"
-        },
-        {
-         "flag": "dead_on_list"
-        },
-        {
-         "open": {
-          "beat": "ashby_waits",
-          "once": true
-         }
-        },
-        {
-         "close": "blues"
-        }
-       ],
-       "reply": "God help us. Take it."
-      },
-      {
-       "t": "Send the twelve.",
-       "do": [
-        {
-         "thing": "list"
-        },
-        {
-         "open": {
-          "beat": "ashby_waits",
-          "once": true
-         }
-        },
-        {
-         "close": "blues"
-        }
-       ],
-       "reply": "Don't read it in front of me."
+       "story": "Wendell ran. You gave his notebook to the Church anyway."
       }
      ]
     }
    },
    "posts": {
-    "twelve_walk": {
-     "who": "@{debtor_low}_longhouse",
-     "txt": "twelve of ours walked to the {creditor_low} yard this morning. one of them was singing. we don't know why"
+    "best_doubt": {
+     "who": "{best}",
+     "txt": "Boss, I'm not eating anything off that row. Not a fucking bite."
     },
-    "blue_gums": {
-     "who": "@nadia_writes",
-     "txt": "one of the twelve came home. blue line on his gums. can't lift his hands. he says the food was good"
+    "church_turns": {
+     "who": "BROTHER AMOS",
+     "txt": "Don't bring your company to the chapel yard again. We know what you sell."
     },
-    "took_24": {
-     "who": "@{debtor_low}_longhouse",
-     "txt": "{creditor_low} took twenty-four from the longhouse last night. nobody fought. nobody had the strength"
+    "bus_again": {
+     "who": "@thebusyard",
+     "txt": "Another kid off the Barstow bus, asking for work. He asked for your company by name."
     },
-    "debt_paid": {
-     "who": "@{debtor_low}_longhouse",
-     "txt": "somebody paid our whole year to {creditor_low}. three hundred. nobody's saying who. we don't trust it"
+    "row_read": {
+     "who": "SAL",
+     "txt": "Wendell read his own book out loud on the stew row tonight. Then we shut his stall for good."
     },
-    "spring": {
-     "who": "@{creditor_low}_ledger",
-     "txt": "Reminder to all accounts: interest resumes with the spring. Thank you for your business."
+    "stew_still": {
+     "who": "@thestewrow",
+     "txt": "The line at the stew pots is back to normal. Nobody asks what's in them."
     },
-    "reds_at_gate": {
-     "who": "@{debtor_low}_longhouse",
-     "txt": "{creditor_low} men at our gate all night. they left with fifteen. they brought their own list"
+    "rows_dug": {
+     "who": "BROTHER AMOS",
+     "txt": "Thirty-one short rows in the chapel yard. Ines sat by the last one all day."
+    },
+    "ines_gone": {
+     "who": "DORIS",
+     "txt": "Ines hasn't been in Wendell's line all week. There's a grey coat on my rack. I didn't ask."
+    },
+    "he_ran": {
+     "who": "@thestewrow",
+     "txt": "Wendell's stall is empty. Him and his nephew left in the night with the grinder."
     }
    },
    "outcomes": {
-    "the_twelve_went": {
-     "title": "Twelve went to the battery yard. One came home."
+    "partner": {
+     "title": "You bring Wendell a boy from the bus yard every week."
     },
-    "the_dead_on_the_list": {
-     "title": "The dead went on the list. Twenty-four were taken."
+    "read_in_the_row": {
+     "title": "The Mob read Wendell's book on the stew row. The stew still cooks."
     },
-    "bought_them_out": {
-     "title": "You paid their year. The interest starts again in the spring."
+    "buried": {
+     "title": "The Church dug thirty-one short rows. Teo has a stone."
     },
-    "kept_the_list": {
-     "title": "You kept the list. They brought their own."
+    "hush": {
+     "title": "Wendell pays you every week. People still go missing."
     },
-    "they_took_fifteen": {
-     "title": "You took too long. They took fifteen."
+    "he_ran": {
+     "title": "Wendell ran in the night with his grinder."
     }
-   },
-   "cast": {
-    "roles": [
-     "creditor",
-     "debtor"
-    ],
-    "from_act": {
-     "id": "debt_of_bodies",
-     "roles": {
-      "creditor": "a",
-      "debtor": "b"
-     }
-    },
-    "within_days": 10,
-    "fallback": {
-     "creditor": "Reds",
-     "debtor": "Blues"
-    },
-    "fallback_day": 8,
-    "_why": "rule 527(f): a quest line that rides the leaders' web. FACTIONS TWO's web (engine/bohemia_leaders.js, records/target/bb/leaders.json) rolls a debt_of_bodies act on its own clock: the stronger town a takes the weaker town b's men as a work gang. The line opens on the newest such act in his valley (inside ten days), casting the creditor and the debtor from it; with none by day 8 it is the Reds (canon: 'economic engine, compound-interest faction') on the Blues ('large headcount')."
    }
   }
  ]

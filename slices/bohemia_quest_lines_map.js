@@ -16,7 +16,10 @@
      THE MAP               every town where somebody of a line waits for him gets the job system's ring (slices/bohemia_job_kinds.js
                            draw, the side quests' own line beside it); a tap on the town walks there as always.
    Saved under one key, stamped with the campaign (a new game is a new campaign and forgets it, like the company's goals).
-   API: window.BohemiaQuestLinesMap = { ready(), facts(), here(), show(), pick(line, thread, i), places(), view(), tick(), log(), up() }
+     THE MAIN QUEST (QUEST LINES TWO 12/6, VAMILY rule 555(c)): tracker() is what the phone's main-quest slot and its page show (the
+                           rules' tracker with every face as its picture's file, engine/bohemia_crew_faces.js src); the map's ring of
+                           the main quest's town is a tap that walks there (the town's own tap); a choice saves the game at once.
+   API: window.BohemiaQuestLinesMap = { ready(), facts(), here(), show(), pick(line, thread, i), places(), view(), tracker(), tick(), log(), up() }
    Read hook: window.__QUEST_LINES (the log).
    ========================================================================================================== */
 (function () {
@@ -207,11 +210,20 @@
     var bs = null; try { bs = ctBases(); } catch (e) {} if (!bs) return [];
     return Q().places(st(), lightFacts()).map(function (p) {
       var k = Object.keys(bs).filter(function (n) { return n.toUpperCase() === String(p.town).toUpperCase(); })[0], b = k && bs[k];
-      return b ? { id: 'line:' + p.line + ':' + p.thread, name: p.name, act: 'SEE', x: b.x | 0, y: b.y | 0, town: true, line: p.line } : null;
+      return b ? { id: 'line:' + p.line + ':' + p.thread, name: p.name, act: 'SEE', x: b.x | 0, y: b.y | 0, town: true, line: p.line, main: !!(Q().line(p.line) || {}).main, townName: k } : null;
     }).filter(Boolean);
   }
   function view() { return READY && Q() ? Q().view(st(), lightFacts()) : []; }
+  /* the main quest for the phone (rule 555(c)): the rules' tracker, each person's face as a picture's file the phone can show */
+  function faceSrc(look) { try { var F = window.BohemiaCrewFaces; return F && F.has(look) ? F.src(look, 'rest', 64) : null; } catch (e) { return null; } }
+  function tracker() {
+    if (!READY || !Q()) return null;
+    var t = Q().tracker(st(), facts(null)); if (!t) return null;
+    t.steps.forEach(function (x) { x.who.face = faceSrc(x.who.look); });
+    t.people.forEach(function (x) { x.face = faceSrc(x.look); });
+    return t;
+  }
 
-  window.BohemiaQuestLinesMap = { ready: function () { return READY && !!STALL; }, sackPrice: sackPrice, facts: facts, here: here, show: show, pick: pick, places: places, view: view, tick: tick,
+  window.BohemiaQuestLinesMap = { ready: function () { return READY && !!STALL; }, sackPrice: sackPrice, facts: facts, here: here, show: show, pick: pick, places: places, view: view, tracker: tracker, tick: tick,
     log: function () { return LOG.slice(); }, up: function () { return UP ? { line: UP.line, thread: UP.thread, beat: UP.beat, who: UP.who.name } : null; } };
 })();

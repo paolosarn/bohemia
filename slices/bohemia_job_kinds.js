@@ -2050,7 +2050,7 @@
     /* every job he holds, today's crew job too: where it sends him next, named and marked (rule 164 item 3) */
     var marks = []; try { (LOOP.held || []).forEach(function (j) { try { var m = markNext(j, ox, oy, bt); if (m) marks.push(m); } catch (e) { window.__JOB_DRAW_ERR = String(e && e.message || e); } }); } catch (e) {}
     try { marks = marks.concat(markPhone(ox, oy, bt)); } catch (e) { window.__JOB_DRAW_ERR = String(e && e.message || e); }
-    try { if (root.BohemiaQuestLinesMap) BohemiaQuestLinesMap.places().forEach(function (p) { var m = markPlace(p, ox, oy, bt, function () {}, p.id, false); if (m) marks.push(m); }); } catch (e) { window.__JOB_DRAW_ERR = String(e && e.message || e); }   /* QUEST LINES ONE 12/6 (rule 525): a town where somebody of a quest line waits for him, ringed like a job's town (a town names itself; a tap on it walks there as always) */
+    try { if (root.BohemiaQuestLinesMap) BohemiaQuestLinesMap.places().forEach(function (p) { var m = markPlace(p, ox, oy, bt, function (box, cell) { HITS.push(liveHit({ job: null, town: { name: p.townName, x: p.x, y: p.y }, cell: cell }, box)); }, p.id, false); if (m) marks.push(m); }); } catch (e) { window.__JOB_DRAW_ERR = String(e && e.message || e); }   /* QUEST LINES ONE 12/6 (rule 525): a town where somebody of a quest line waits for him, ringed like a job's town (a town names itself; a tap on it walks there as always) */
     window.__JOB_MARKS = marks;
   }
   /* THE NEXT PLACE, MARKED: on the glass a ring on its ground that breathes on the beat, and a made place's name on the ground
