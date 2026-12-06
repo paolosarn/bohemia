@@ -82,6 +82,14 @@ empty lots breathe once; the first desk is food, water, a wall and MORE; a buy s
 Gates read the whole first desk by a real tap on MORE (tools/bohemia_home_desk.js). His place's dead cameras off the site (898 of 900 MB). VOTE
 home-base-the-first-build-12-4. records/BOHEMIA_HOME_BASE_THE_FIRST_BUILD_12_4_26.md
 
+PERKS 6 (perks-six-01gkdyus): 12/6 LATEST -- BUILD 12/6o THE DOCTOR FITS THE PART (c9f670fa2), BUILT, NOT YET SEEN (rule 524 with (f) and (g)).
+Its block is handoffs/PERKS.md. The town screen's clinic sells and fits the five real parts from the first day: a camp's clinic none, a
+town's four, a fortress's five with the camera eye; implants.json's prices the only gate, any person or YOU; one of each a stock. One
+fitting in ten (ours.json implant_fitting) leaves a 15-day wound from the injury table, halved at the clinic, never death, the part kept.
+The part lives in the doctor's book (bohemia.implants.v1, BohemiaRoster.partsOf), so the crew card and the fight carry it. Gate THE DOCTOR
+FITS THE PART 19/0. Rows 946 (CHARACTER: the part shows on the person) and 947 (COMBAT: hitpoints_pct unread). VOTE
+perks6-the-doctor-fits-the-part-12-6. records/BOHEMIA_PERKS_SIX_THE_DOCTOR_FITS_THE_PART_12_6_26.md
+
 PERKS 5 (perks-five-01gkdyur): 12/5 LATEST -- BUILD 12/5c THE PART BRINGS ITS PERK, BUILT, NOT YET SEEN (rule 509(e)(f): the implant card's default D, seven perks on five real parts, no level point, each awake after its days). Its block is handoffs/PERKS.md. NEXT: the back room that fits a part (routed), his letter on D/E/F, the LOOK X/Y/Z. records/BOHEMIA_PERKS_FIVE_THE_PART_BRINGS_ITS_PERK_12_5_26.md
 
 PERKS 4 (perks-four-01gkdyut): 12/4 LATEST -- BUILD 12/4zzl THE LAST TWELVE PERKS, BUILT, NOT YET SEEN (rule 509(e)(f)). Its block is handoffs/PERKS.md.

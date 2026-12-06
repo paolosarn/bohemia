@@ -1,5 +1,36 @@
 # PERKS (research only, VAMILY rule 509, Paolo 12/2) -- written only by this lane, newest first
 
+PERKS 6 (perks-six-01gkdyus): 12/6 LATEST -- A BUILDING LANE FOR THE PERK TREE AND THE PARTS (rule 509(e)(f), 524; CHARACTER keeps the looks).
+BUILD 12/6o - THE DOCTOR FITS THE PART (c9f670fa2), BUILT, NOT YET SEEN (rule 524 with (f) and (g)). VOTE perks6-the-doctor-fits-the-part-12-6
+(a stand-in: three phone screens of the real town screen: the whole trade, two taps and it is in, one in ten 15 days sore and halved).
+Record records/BOHEMIA_PERKS_SIX_THE_DOCTOR_FITS_THE_PART_12_6_26.md. PERKS 5's NEXT (1), the back room, is this, as 524(f) amended it.
+DONE: THE DOCTOR WE ALREADY HAVE (the town screen's clinic) sells and fits the five parts from the first day: engine/bohemia_implant_clinic.js
+  (new; the screen hands IMPLANT_CLINIC beside TOWN_YARD, its sheet draws under the clinic's wound cards). WHERE: records/target/bb/
+  implant_clinic.json carried_at (rule 503's mix): a camp's clinic none, a town's four, a fortress's five with the camera eye; his own camp
+  never (S.camp). PRICE: implants.json's own (160/700/1200/1500/4000), the only gate, any person or YOU. STOCK: one of each, back with the
+  shops' clock (restockPeriod; bohemia.clinic.parts.v1). One tap on a part says the whole trade; one tap on a person the name and price; a
+  second pays and fits; HAS ONE is shut. THE DOCTOR'S BOOK: engine/bohemia_roster.js fitImplant(m, id, day, true) keeps the part by name in
+  bohemia.implants.v1 and partsOf reads it beside m.implants (the crew card's implant line and company() for the fight); NEW GAME forgets
+  both stores. THE RISK: ours.json implant_fitting (0.1, 15 days; TUNING's), seeded by the world seed (a reload never re-rolls); a bad one is
+  a fresh wound like a fight's (engine/bohemia_condition.js operated): one of the injury table's own temporary rows the part names
+  (implant_clinic.json fitting_wounds; engine/bohemia_long_injury.js freshOf reads TEMP after the marks, the browser inlines the five), on
+  the clinic's own card at once and halved there, carried to the fight; never a mark, never death, the part kept; YOU too (wounded() lists
+  YOU for a fitting's wound only); a longer wound stays. implants.json sold_by is the clinic now (524(f)).
+GATE: THE DOCTOR FITS THE PART 19/0 (new, in the suite; --plant D1 D3 red). THE PART BRINGS ITS PERK 17/0; THE LONG INJURY 57/0; THE CLINIC
+  HALVES BOTH 12/0; STRUCK DOWN HE STILL FIGHTS 36/0; THE ROSTER SHOWS THE HURT 14/0; THE FACE SHOWS THE WOUND 32/0; THE KENNEL AND THE YARD
+  OPEN 12/0; THE BATTERY IS REAL 54/0; DEMO BUILD 25/0; VOTE TAB 66/0; PAGES PUBLISH 31/0 (804 of 900 MB); THE WEIGHT 9/0 (rule 512 held).
+Main's own reds, the same numbers with and without this build (measured both ways): THE PATCH LAYERS R2 (hooks on five pages) and R5 (91 >
+  90), THE FIGHT READS ONLY SOURCED NUMBERS (90 typed, leg k). This build added no hook marker and no typed number.
+ROUTED: row 946 CHARACTER (a fitted part shows on the person: read BohemiaRoster.partsOf, the doctor's book); row 947 COMBAT/TUNING (the
+  fight never reads hitpoints_pct: Infected Wound's -25% hitpoints never bites, an old gap).
+NEXT (in order): (1) PERKS 5's NEXT (4): CARGO POCKETS' gate leg once UI draws the two pockets (bagKeys); (2) his letter on D/E/F (E or F
+  changes implant_perks.json 'way' and implantPerks only); (3) the LOOK X/Y/Z waits, default Y; (4) improve what is there (rule 482): the
+  part's own name could lead its perk line on the crew card; the doctor's lines to WORDS; the seven's numbers to TUNING's review.
+[bb Battle Brothers' temple heals for crowns and sells nothing; its shops restock on the settlement's clock and the big places carry the
+rare stock: ours is the temple that also fits a part, on the same clock, the camera eye only in the big places]
+[analog horror: the parts come in a hospital's sealed boxes, the stickers from a supplier that went dark with the dollar; the doctor reads
+the date off each one before he cuts]
+
 PERKS 5 (perks-five-01gkdyur): 12/5 LATEST -- A BUILDING LANE FOR THE PERK TREE ONLY (rule 509(e)(f); CHARACTER keeps the looks).
 BUILD 12/5c - THE PART BRINGS ITS PERK (0cda2b092), BUILT, NOT YET SEEN. THE IMPLANT CARD'S DEFAULT D IS IN THE GAME. VOTE
 perks5-the-part-brings-its-perk-12-5 (a stand-in: the real fight at night, their rifleman unseen, he fires, the camera eye finds
