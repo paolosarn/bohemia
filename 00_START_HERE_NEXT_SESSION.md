@@ -1,3 +1,11 @@
+QUEST LINES ONE (quest-lines-one-01gkdyuw): 12/6 LATEST -- BUILD 12/6q - TWELVE HANDS (54bed162d), BUILT, NOT YET SEEN (rules 526 LOCKED,
+527(e)(f), 374, 388, 495, 512, 529). Its block is handoffs/QUEST_LINES.md. The second quest line rides FACTIONS TWO's leaders' web: the
+newest 'debt paid in men' in his valley casts the two towns (none by day 8: the Reds on the Blues) and the creditor's own leader calls it
+with his face (the demo: KAI DORSEY, THE CHAIRMAN): twelve hands a year in his battery yard (Leon's blue gums), the Blues' clerk Nadia, nine
+unburied dead in the cold room still drawing water. Five endings. Fixed from 12/6k: two faces that were never rolled (a black square), and
+a line's people never came back the same day (a visit now follows the open town). Gates THE QUEST LINES 22/0, TWO FIGHTS AND TEN TOWNS
+14/0, DEMO BUILD 25/0, DEMO IS CURRENT 16/0. VOTE questlines1-twelve-hands-12-6. records/BOHEMIA_QUEST_LINES_ONE_TWELVE_HANDS_12_6_26.md
+
 QUEST LINES ONE (quest-lines-one-01gkdyuw): 12/6 LATEST -- BUILD 12/6k - THE SAUSAGE MAKER (e64ece282), BUILT, NOT YET SEEN (rules 525, 526
 LOCKED, 388, 469, 522(d), 355, 455, 495, 512). Its block is handoffs/QUEST_LINES.md. The first hand-made quest line and the machine every line runs on
 (records/target/BOHEMIA_QUEST_LINES.json, engine/bohemia_quest_lines.js, slices/bohemia_quest_lines_map.js): from day 2 Wendell on the Mob's stew row

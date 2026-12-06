@@ -1,7 +1,7 @@
 # QUEST LINES (one file per lane, written only by QUEST LINES; newest block on top)
 
-QUEST LINES ONE (quest-lines-one-01gkdyuw; VAMILY rules 526, 527(e)(f), 374, 388, 495(b), 512, 529): 12/6 LATEST -- BUILD 12/6m -
-TWELVE HANDS (SHA_TWELVE), BUILT, NOT YET SEEN. Context left: enough for one more round; a fresh QUEST LINES opens on this block.
+QUEST LINES ONE (quest-lines-one-01gkdyuw; VAMILY rules 526, 527(e)(f), 374, 388, 495(b), 512, 529): 12/6 LATEST -- BUILD 12/6q -
+TWELVE HANDS (54bed162d), BUILT, NOT YET SEEN. Context left: enough for one more round; a fresh QUEST LINES opens on this block.
 Record: records/BOHEMIA_QUEST_LINES_ONE_TWELVE_HANDS_12_6_26.md. VOTE questlines1-twelve-hands-12-6 (two frames, the demo upright: the
 Reds' own leader, KAI DORSEY, THE CHAIRMAN, calling the Blues' debt in hands; Leon in the battery yard, the blue line on his gums).
 (1) THE SECOND LINE rides FACTIONS TWO's leaders' web (rule 527(f)): the newest debt_of_bodies act in his valley casts the creditor and
@@ -15,8 +15,8 @@ Reds' own leader, KAI DORSEY, THE CHAIRMAN, calling the Blues' debt in hands; Le
     square: every look is now a rolled or a gang face, gate Q2b; (b) a line's people waited on the town's 'arrive', which the town sends
     only on the first walk-in of a day: back in the same day, nobody came up; and a card could stand over another town. A visit now
     follows LOOP.open itself; a card from another town is closed (planted leg Q9d).
-GATES ON THIS TREE (main 5d6d11631): THE QUEST LINES 22/0, DEMO BUILD 25/0, DEMO IS CURRENT 16/0, PAGES PUBLISH 31/0, THE WEIGHT 9/0,
-TWO FIGHTS AND TEN TOWNS: in the ship commit's line. RED, NOT THIS LANE'S: THE PATCH LAYERS R2 (EYES 6, PLUMBER 16), R5 (92: seedOf in
+GATES ON THIS TREE (main 6baa0be67): THE QUEST LINES 22/0, DEMO BUILD 25/0, DEMO IS CURRENT 16/0, PAGES PUBLISH 31/0, THE WEIGHT 9/0,
+TWO FIGHTS AND TEN TOWNS 14/0 (on main 5d6d11631), VOTE TAB and HANDOFF in the card's commit. RED, NOT THIS LANE'S: THE PATCH LAYERS R2 (EYES 6, PLUMBER 16), R5 (92: seedOf in
 engine/bohemia_leaders.js, FACTIONS TWO, and a bohemia_sheets.js helper); GATE REGISTRY orphans; NO ORPHAN SCRIPT (EYES 6).
 ASKED OF FACTIONS (527(f), not this lane's file): an injected act for a line, the way bossFell is ('the creditor took twenty-four': the
 pair's standing down), so the web remembers what a line did. Today a line moves only his standing with each town.
