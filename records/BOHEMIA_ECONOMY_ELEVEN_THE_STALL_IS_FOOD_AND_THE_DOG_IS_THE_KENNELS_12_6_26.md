@@ -73,3 +73,16 @@ the kennel sells the Guard Dog. The old gates that bought the dog at the stall n
 [bb Battle Brothers' marketplace takes any item and its market sells a war dog near a stone watchtower 41 deliveries in 101;
 ours does neither, by his word: the stall is food, and the dog is the kennel's.]
 [analog horror: the stall keeper won't look at the sack. She slides it back across the plank with two fingers.]
+
+## 6. The next fix in the same lane (rule 482): a sack nobody here takes is not sold here at all (rule 522(d))
+
+Measured on BUILD 12/6zz's card: at the Remnants (no stew pot) the smith's bag showed the sack of mystery meat at +1 and
+SELL THE JUNK would sell it there, because the town screen's meatSellBack paid the floor (1) when meatPays said 'nobody' or
+'refused' (ECONOMY TEN left the floor until a screen drew the refusal; the stall now draws it). Rule 522(d) and the engine's
+own words: 'only the stew vendors take it, quietly; the Church refuses it; anywhere else nobody does.'
+- Battle Brothers: every shop buys every item, so it has no such case; ours departs on his word (522(d)).
+- Real world: a gunsmith does not buy a sack of meat with no questions; only the stew pots that ask nothing do.
+- The design: in a town that will not take it, the sack is worth nothing to sell there. Its bag tile at a gear shop says
+  it, its card's sell button reads NOBODY HERE BUYS IT (greyed, 'the stew pots do'), SELL THE JUNK leaves it in the stash,
+  and the stall's line stays greyed as built. At the Mob, the Homeless and the Cartel it sells as before.
+- The keeper's gear line counts guns and plate only: a dog in the stash is not 'your guns and your plate'.
