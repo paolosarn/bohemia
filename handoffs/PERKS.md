@@ -4,6 +4,12 @@ PERKS 6 (perks-six-01gkdyus): 12/6 LATEST -- A BUILDING LANE FOR THE PERK TREE A
 BUILD 12/6o - THE DOCTOR FITS THE PART (c9f670fa2), BUILT, NOT YET SEEN (rule 524 with (f) and (g)). VOTE perks6-the-doctor-fits-the-part-12-6
 (a stand-in: three phone screens of the real town screen: the whole trade, two taps and it is in, one in ten 15 days sore and halved).
 Record records/BOHEMIA_PERKS_SIX_THE_DOCTOR_FITS_THE_PART_12_6_26.md. PERKS 5's NEXT (1), the back room, is this, as 524(f) amended it.
+AND BUILD 12/6x - A PERK IS NEVER ONE TAP (1b32d74c7), BUILT, NOT YET SEEN (rule 531(a), PERKS owns the two-tap take; UI NINE's note FOR
+PERKS): the crew screen's perk card took on ONE tap wherever the cards carried their words (only the tight glass asked twice); now on
+every glass the first tap lights it (the gold outline, on every glass) and says TAP IT AGAIN TO TAKE IT, the second takes it; perkTight()
+gone. Re-aimed to the rule: THE PERKS FIT P2, CLIMBING, THE COMPANY SCREEN BATTLE BROTHERS SIMPLE (+1 tap), THE FIGHT OPENS THE FIGHT, THE
+SPOILS. VOTE perks6-a-perk-is-never-one-tap-12-6. Record records/BOHEMIA_PERKS_SIX_A_PERK_IS_NEVER_ONE_TAP_12_6_26.md. CLIMBING ('#raise')
+and THE SPOILS ('#pick') are red on clean main before any perk is tapped (stale steps, older than this; their owners').
 DONE: THE DOCTOR WE ALREADY HAVE (the town screen's clinic) sells and fits the five parts from the first day: engine/bohemia_implant_clinic.js
   (new; the screen hands IMPLANT_CLINIC beside TOWN_YARD, its sheet draws under the clinic's wound cards). WHERE: records/target/bb/
   implant_clinic.json carried_at (rule 503's mix): a camp's clinic none, a town's four, a fortress's five with the camera eye; his own camp
@@ -23,8 +29,11 @@ Main's own reds, the same numbers with and without this build (measured both way
   90), THE FIGHT READS ONLY SOURCED NUMBERS (90 typed, leg k). This build added no hook marker and no typed number.
 ROUTED: row 946 CHARACTER (a fitted part shows on the person: read BohemiaRoster.partsOf, the doctor's book); row 947 COMBAT/TUNING (the
   fight never reads hitpoints_pct: Infected Wound's -25% hitpoints never bites, an old gap).
-NEXT (in order): (1) PERKS 5's NEXT (4): CARGO POCKETS' gate leg once UI draws the two pockets (bagKeys); (2) his letter on D/E/F (E or F
-  changes implant_perks.json 'way' and implantPerks only); (3) the LOOK X/Y/Z waits, default Y; (4) improve what is there (rule 482): the
+NEXT (in order): (1) rule 531(c)-(e), the engine side of THE MAN WHO PUNCHES IT OUT OF YOU: BohemiaRoster undoPerk(m, id) (the perk off,
+  the point back, Natural's waiting raise and Street School's point undone), the price curve ECONOMY's, the one-day daze through
+  BohemiaCondition.operated (the injury table's row), his town WORLD's, his line QUEST LINES' first (531(f)); (2) PERKS 5's NEXT (4): CARGO
+  POCKETS' gate leg once UI draws the two pockets (bagKeys; still not drawn 12/6); (3) his letter on D/E/F (E or F
+  changes implant_perks.json 'way' and implantPerks only); (4) the LOOK X/Y/Z waits, default Y; (5) improve what is there (rule 482): the
   part's own name could lead its perk line on the crew card; the doctor's lines to WORDS; the seven's numbers to TUNING's review.
 [bb Battle Brothers' temple heals for crowns and sells nothing; its shops restock on the settlement's clock and the big places carry the
 rare stock: ours is the temple that also fits a part, on the same clock, the camera eye only in the big places]

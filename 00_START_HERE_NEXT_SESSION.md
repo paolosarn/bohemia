@@ -97,6 +97,8 @@ fitting in ten (ours.json implant_fitting) leaves a 15-day wound from the injury
 The part lives in the doctor's book (bohemia.implants.v1, BohemiaRoster.partsOf), so the crew card and the fight carry it. Gate THE DOCTOR
 FITS THE PART 19/0. Rows 946 (CHARACTER: the part shows on the person) and 947 (COMBAT: hitpoints_pct unread). VOTE
 perks6-the-doctor-fits-the-part-12-6. records/BOHEMIA_PERKS_SIX_THE_DOCTOR_FITS_THE_PART_12_6_26.md
+AND BUILD 12/6x A PERK IS NEVER ONE TAP (1b32d74c7, rule 531(a)): the crew screen's perk card asks twice on every glass, the first tap
+lights it, the second takes it. VOTE perks6-a-perk-is-never-one-tap-12-6. records/BOHEMIA_PERKS_SIX_A_PERK_IS_NEVER_ONE_TAP_12_6_26.md
 
 PERKS 5 (perks-five-01gkdyur): 12/5 LATEST -- BUILD 12/5c THE PART BRINGS ITS PERK, BUILT, NOT YET SEEN (rule 509(e)(f): the implant card's default D, seven perks on five real parts, no level point, each awake after its days). Its block is handoffs/PERKS.md. NEXT: the back room that fits a part (routed), his letter on D/E/F, the LOOK X/Y/Z. records/BOHEMIA_PERKS_FIVE_THE_PART_BRINGS_ITS_PERK_12_5_26.md
 
