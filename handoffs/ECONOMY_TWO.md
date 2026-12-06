@@ -7,6 +7,50 @@
 # ECONOMY SIX (12/1, from ECONOMY FIVE's HANDOFF READY) carries it on: same job, same table; its blocks are named ECONOMY SIX.
 # ECONOMY SEVEN (12/4, the coordinator's VAMILY after ECONOMY SIX) carries it on: same job, same table; its blocks are named ECONOMY SEVEN.
 # ECONOMY NINE (12/6, the coordinator's VAMILY; ECONOMY EIGHT died on a tap with nothing saved) carries it on: same job, same table; its blocks are named ECONOMY NINE.
+# ECONOMY TEN (12/6, the coordinator's VAMILY after ECONOMY NINE) carries it on: same job, same table; its blocks are named ECONOMY TEN.
+
+ECONOMY TEN (session_01GKDyuw5Y9nA5a1BqY3EWo7): 12/6 LATEST -- BUILD 12/6z - PRICES SWING HARD, THE STALL SAYS WHY (sha in the START
+line), BUILT, NOT YET SEEN (the coordinator's VAMILY: rule 528(b) first, then 521, 522(c), 524(f)(g), then ECONOMY NINE's NEXT). Record
+records/BOHEMIA_ECONOMY_TEN_PRICES_SWING_HARD_12_6_26.md. VOTE card economy10-prices-swing-hard-12-6 (ui, STAND-IN: the Cartel's stall
+with the road to the Remnants cut, the Mob's fortress out of gold, the Reds' glut of their own gold). Gate PRICES SWING HARD 13/0 (new).
+- (1) 528(b) PRICES SWING HARD: stall_prices.json trade.swing, read only by engine/bohemia_stall_prices.js tradeSwing: short x1.6-2.6
+  (16 in 100 a 4-day period), glut x0.4-0.65 (14), a robbed caravan x1.6 (12 in 100 towns), a cut road x2 (the canon war via
+  engine/bohemia_between.js AND FACTIONS TWO's feuds via BohemiaLeadersLive.roads, both in the map's roadsCutTo), the season (90-day
+  seasons, day one summer), both sides, clamp x0.35-3.5; seeded by the map's code (om.seed, handed as valleyFor(name).seed) and mixed
+  (roll(): FNV alone barely moved period to period, measured 15 of 156). No day in ctx = the calm price (every older caller). The town
+  screen: tradeCtx hands day/code/cut/robbed/season; the line's tag (ROAD CUT: DOUBLED), the strip's sentence first ('The road to the
+  Remnants is cut: hides doubled.'). The feed: the map's slow beat calls swingNewsToday once a map day (first look = baseline), fires
+  the two strongest new moves as trade.swing; five FEED rows (trade_road_cut/robbed/short/glut/season) in tools/feed/BOHEMIA_FEED_ROWS.json,
+  built by FEED's tool; his map hears the price (mapPriceHeard: its first caller). A perfect trader's ceiling went 122 -> about 1,330 a
+  week (no travel, perfect knowledge): TUNING's knobs if it runs away.
+- (2) 528(a) THE GREEN LINE: UI NINE shipped it the same hour (12/6p, BohemiaStallPrices.sellRead over stall_prices.json sell_green_at
+  0.25); my own (trade.profit_green, tradeProfit) retired before it shipped; the one table holds sell_green_at (a ratio row); S7 holds it.
+- (3) 521 THE ROUNDS: goods.rounds.pool (one pool, a sixth of a battery a round); sum a_fight_of_rounds 12. AMMO ONE agreed: no price change.
+- (4) 522 THE MEAT on WORLD 27's cut (12/6m landed the same hour with stand-in worths 'ECONOMY TEN's to set'; the table was red on them):
+  stall_prices.json meat holds per_kg by beast (best 5, canids and cats 1), buyers (stall 0.25, bar 0.35, stew 0.45), turning 0.5,
+  hungry up to 2, mystery (2 a kilo, 0.35 at the stew vendors Mob/Homeless/Cartel, the Church refuses). slices/bohemia_carcass.js: a cut
+  is priced by meatWorth, keeps its beast and a turning flag, and is at most its 40 kilos; the town's sellBack asks meatPays
+  (meatSellBack). carcass.json's worths are pointers. Best kill 297 at a stew pot, the board's best 300.
+- (5) 524 THE CLINIC: PERKS SIX shipped it the same hour (12/6o, engine/bohemia_implant_clinic.js, implant_clinic.json carried_at: camp
+  none, town four, fortress five; ours.json implant_fitting 0.1 and 15 days, TUNING's); my clinic block and calls retired before they
+  shipped; the table's implant where-row names carried_at; S11 holds every part's clinic price to the table's.
+- (6) THE TABLE: 813 numbers in 24 files, clean (FACTIONS TWO's three betrayal pays seeded, band job; QUEST LINES ONE's map zero named not
+  money; three rows and five sums of mine).
+- GATES: PRICES SWING HARD 13/0, THE BATTERY IS REAL 6/0, BUY VERSUS SELL 45/0, THE ONE BATTERY 10/0, THE SHOP BY SIZE 12/0, THE SCRAP
+  MILL 3/0 (node), THE FEED IS ALIVE 31/0, THE LEADERS TALK 15/0, THE KILL GOES IN THE STASH 13/0, VOTE TAB 66/0, DEMO BUILD 25/0, DEMO IS
+  CURRENT 16/0, PAGES PUBLISH 31/0, THE WEIGHT 9/0. RED NOT MINE: TRADE GOODS CARRIED 16/4 (L7, the same on a clean worktree of main);
+  FEED STREAM B2/B3; THE FEED HAS A MAX LENGTH 6/1 ({leader} {otherleader} {third}: FACTIONS TWO's fills have no longest value);
+  THE PATCH LAYERS R2 (the fight page) and R5 (bohemia_sheets.js), no block or hook of mine. Full suite unmeasured since the suite line.
+- FOR WORLD: draw the counter's refusal of mystery meat (meatRefused(it) in the town screen says 'refused' or 'nobody'; the words are
+  stall_prices.json meat.mystery.words); hand a caravan the map SEES robbed as valleyFor(name).robbed. FOR FEED/FIXES: the length gate's FILL map has no {leader}/{otherleader}/{third}.
+- NEXT FOR ECONOMY, IN ORDER: (a) ECONOMY NINE's NEXT (his B on the dog: hounds.json; TUNING on CLOUT x4.5 vs 2.7; the yard's lessons;
+  H7; the armoured dogs); (b) the green on the spoils' and the crew screen's sells (528(c)) checked against sellRead; (c) the sausage maker's price (rule 525,
+  QUEST LINES ONE's 12/6k: read what it prices and hold it in the table); (d) TUNING's word on the swing's ceiling.
+- STANDING: seed the one table first every round (node tools/bohemia_economy_two_the_battery_table.js seed, then check). Never a tool
+  that waits for a tap (461(c)); gates in the foreground with a timeout. The card: node tools/bohemia_economy_ten_the_card_12_6_26.js.
+[bb Battle Brothers' settlement situations move a trade good 10 to 25 in 100 (Ambushed Trade Routes +20% buying, +10% selling); only food
+doubles in a Drought and halves in a Good Harvest; its Strange Meat is its cheapest food and keeps four days.]
+[analog horror: the stall's price is chalked on a slate, and under it the old price, rubbed half out, and under that the one before.]
 
 ECONOMY NINE (session_01GKDyuucCCBLer8NPFgprrM): 12/6 LATEST -- BUILD 12/6b - THE DOG'S PRICE CHECKED, THE PLACES BESIDE PRICED (8f7fa8d1f),
 BUILT, NOT YET SEEN (the coordinator's VAMILY: ECONOMY SEVEN's NEXT in order at full effort; 'WORLD TWENTY-SIX opened the kennel (BUY

@@ -146,6 +146,11 @@
    "min": 500,
    "max": 2000,
    "say": "a company's reserve: Battle Brothers' 'Have 10,000 Crowns' ambition at ten crowns to one battery, the line it is offered under nine tenths of it (JOBS 6 12/5, rule 493(c), records/target/bb/ambitions.json)"
+  },
+  "a_kilo": {
+   "min": 1,
+   "max": 10,
+   "say": "a kilo of meat is 1 to 5: the best beef, bison and pork 5, a dog's or a big cat's 1; a man's night of food is half a kilo (rule 522)"
   }
  },
  "catalogs": {
@@ -378,6 +383,11 @@
    "file": "slices/BOHEMIA_ALPHA_0_9.html",
    "find": "o = \\{ id: d\\.id, start: 0, crew: 0, pay: 0 \\}",
    "why": "a modder's origin, empty until the line under it fills it from origins.json"
+  },
+  {
+   "file": "slices/bohemia_quest_lines_map.js",
+   "find": "dead: \\[\\], bats: 0, best: null",
+   "why": "QUEST LINES ONE 12/6q: the map's rings' light facts carry no purse (the rings ask every frame and never read it): a zero, not a price"
   }
  ],
  "where": [
@@ -403,7 +413,7 @@
    "paths": [
     "goods.*.buy.value"
    ],
-   "what": "the stall, one unit: a night of food and water, a dose of meds, six rounds, a roll of tape",
+   "what": "the stall, one unit: a night of food and water, a dose of meds, SIX ROUNDS (rule 521: the company's ONE pool of rounds; a round is a sixth of a battery and every round fired is one off the pool, a burst of six is six: sums a_fight_of_rounds), a roll of tape",
    "band": "everyday"
   },
   {
@@ -633,7 +643,7 @@
     "implants[*].price",
     "implants[*].price_range[*]"
    ],
-   "what": "an implant off the black market, fitted in a back room (rule 486): real tech only, priced in real working days",
+   "what": "an implant, sold and fitted by the clinic's doctor in the better towns (rule 524(f), PERKS SIX's implant_clinic.json carried_at: a fortress all five from day one, a town four, a camp none) at the part's own price in every clinic: real tech only, priced in real working days",
    "band": "an_implant",
    "owner": "ECONOMY THREE",
    "note": "what it does is COMBAT FIVE's, how it looks CHARACTER 2's"
@@ -848,6 +858,43 @@
    ],
    "what": "the company's next goal, a reserve: 1,000 batteries banked, offered while he holds under 900 (Battle Brothers' Have 10,000 Crowns at ten to one; JOBS 6 12/5)",
    "band": "a_reserve"
+  },
+  {
+   "file": "records/target/bb/stall_prices.json",
+   "paths": [
+    "meat.per_kg.value.*",
+    "meat.mystery.per_kg.value"
+   ],
+   "what": "a kilo of fresh meat by the beast (rule 522(c): beef, bison and pork the dearest food, 5; a big cat's, a dog's, a wolf's or a coyote's 1) and a fallen man's, sold quietly as mystery meat (522(d), 2); the cut is WORLD 27's (carcass.json meat_stash, about 40 kilos, 3 at most a kill)",
+   "band": "a_kilo",
+   "owner": "ECONOMY"
+  },
+  {
+   "file": "records/target/bb/stall_prices.json",
+   "paths": [
+    "sell_green_at.value",
+    "trade.swing.short.mult.value[*]",
+    "trade.swing.glut.mult.value[*]",
+    "trade.swing.robbed.mult.value",
+    "trade.swing.road_cut.mult.value",
+    "trade.swing.clamp.value[*]",
+    "meat.buyers.value.*",
+    "meat.turning_pays.value",
+    "meat.hungry_most.value",
+    "meat.mystery.pays.value"
+   ],
+   "what": "RULE 528: a sale is GREEN only at 25 in 100 over what he paid (sell_green_at, UI NINE's BohemiaStallPrices.sellRead, BUILD 12/6p); a trade good's price SWINGS at a town: short x1.6 to x2.6, a glut x0.4 to x0.65, a robbed caravan x1.6, a cut road x2, all of it held between x0.35 and x3.5. RULE 522: what each counter pays of a cut's worth (a stall a quarter, the bar 0.35, the stew pot 0.45: a wholesaler's share), a turning cut half, a hungry town up to twice, mystery meat 0.35 at a stew vendor",
+   "unit": "ratio",
+   "owner": "ECONOMY"
+  },
+  {
+   "file": "records/target/bb/leaders.json",
+   "paths": [
+    "jobs.rows[*].pay"
+   ],
+   "what": "THE LEADERS' WEB (FACTIONS TWO 12/6h, rule 527(b)): a betrayed town's board posts its leader's job against the one who betrayed him (take back what they kept 140, make them pay 190, get our people back 160), before fame, shelves and standing, the board's own pay",
+   "band": "job",
+   "owner": "FACTIONS"
   }
  ],
  "copies": [
@@ -2246,7 +2293,52 @@
    "trade.made_here.value.buy": 1,
    "trade.made_here.value.sell": 0.15,
    "trade.not_made.value.buy": 1.5,
-   "trade.not_made.value.sell": 1.1
+   "trade.not_made.value.sell": 1.1,
+   "meat.per_kg.value.ancient_bison": 5,
+   "meat.per_kg.value.long_horned_bison": 5,
+   "meat.per_kg.value.feral_bull": 5,
+   "meat.per_kg.value.shrub_ox": 5,
+   "meat.per_kg.value.feral_hog": 5,
+   "meat.per_kg.value.harringtons_goat": 4,
+   "meat.per_kg.value.large_headed_llama": 4,
+   "meat.per_kg.value.columbian_mammoth": 3,
+   "meat.per_kg.value.camelops": 2,
+   "meat.per_kg.value.ice_age_horse": 2,
+   "meat.per_kg.value.stilt_legged_horse": 2,
+   "meat.per_kg.value.ground_sloth": 2,
+   "meat.per_kg.value.short_faced_bear": 2,
+   "meat.per_kg.value.american_lion": 1,
+   "meat.per_kg.value.sabre_tooth": 1,
+   "meat.per_kg.value.mountain_lion": 1,
+   "meat.per_kg.value.pleistocene_jaguar": 1,
+   "meat.per_kg.value.american_cheetah": 1,
+   "meat.per_kg.value.direwolf": 1,
+   "meat.per_kg.value.frenzied_direwolf": 1,
+   "meat.per_kg.value.wolf": 1,
+   "meat.per_kg.value.coyote": 1,
+   "meat.per_kg.value.hyena": 1,
+   "meat.per_kg.value.frenzied_hyena": 1,
+   "meat.per_kg.value.wardog": 1,
+   "meat.per_kg.value.armored_wardog": 1,
+   "meat.per_kg.value.warhound": 1,
+   "meat.per_kg.value.teratorn": 1,
+   "meat.per_kg.value.default": 2,
+   "meat.mystery.per_kg.value": 2,
+   "trade.swing.short.mult.value[0]": 1.6,
+   "trade.swing.short.mult.value[1]": 2.6,
+   "trade.swing.glut.mult.value[0]": 0.4,
+   "trade.swing.glut.mult.value[1]": 0.65,
+   "trade.swing.robbed.mult.value": 1.6,
+   "trade.swing.road_cut.mult.value": 2,
+   "trade.swing.clamp.value[0]": 0.35,
+   "trade.swing.clamp.value[1]": 3.5,
+   "meat.buyers.value.stall": 0.25,
+   "meat.buyers.value.bar": 0.35,
+   "meat.buyers.value.stew": 0.45,
+   "meat.turning_pays.value": 0.5,
+   "meat.hungry_most.value": 2,
+   "meat.mystery.pays.value": 0.35,
+   "sell_green_at.value": 0.25
   },
   "records/target/bb/loot.json": {
    "counts.batteries.pocket": 1,
@@ -2959,9 +3051,39 @@
   "records/target/bb/ambitions.json": {
    "goals[id=bank-1000].n": 1000,
    "goals[id=bank-1000].below": 900
+  },
+  "records/target/bb/leaders.json": {
+   "jobs.rows[id=web-betrayed-recover].pay": 140,
+   "jobs.rows[id=web-betrayed-crew].pay": 190,
+   "jobs.rows[id=web-betrayed-free].pay": 160
   }
  },
  "sums": {
+  "a_fight_of_rounds": {
+   "is": 12,
+   "how": "rule 521, one pool: 6 rounds for a battery at the stall, so a gunline of 6 that each fire 12 rounds in a fight (a burst of six is six) burns 72 rounds",
+   "paid": "2 PHONE BATTERIES"
+  },
+  "a_kill_of_meat_at_the_stew": {
+   "is": 297,
+   "how": "rule 522: the best kill (a bison, 5 a kilo) gives 3 cuts of 40 kilos (WORLD 27's cut, carcass.json), fresh, at the Mob's stew pot (x0.45, a fortress): 99 a cut, sold inside a day or it is gone: about the board's best job, never over it",
+   "paid": "1 CAR BATTERY, 2 TOOL PACKS, 7 AA"
+  },
+  "a_sack_of_mystery_meat": {
+   "is": 25,
+   "how": "rule 522(d): a fallen man's sack (32 kilos: his 70 kg at the beasts' meat share) at 2 a kilo, sold quietly at the Mob's stew pot (x0.35); the Church refuses it, a town with no stew pot will not take it",
+   "paid": "1 TOOL PACK, 5 AA"
+  },
+  "the_top_implant": {
+   "is": 4000,
+   "how": "rule 524: the camera eye, at any fortress's clinic from day one (PERKS SIX's implant_clinic.json), the part's own price; 10 fittings in 100 go wrong (ours.json implant_fitting, TUNING's): 15 days of an injury, never death",
+   "paid": "16 CAR BATTERIES"
+  },
+  "a_trade_good_at_the_top_of_its_swing": {
+   "is": 238,
+   "how": "rule 528(b): one pawn_gold (worth 52, calm 68 there) sold at a fortress with three working places beside it that does not make it, at the top of the swing (x3.5: short, the road cut and the season all at once), under what that stall charges for it the same day; bought in a glut at its maker it is about 17",
+   "paid": "11 TOOL PACKS, 3 PHONE BATTERIES"
+  },
   "job_day_one": {
    "is": 378,
    "how": "the dearest board job (251) + the origin's bonus (1), on FULL SHELVES (x1.5), nobody knows you yet (x1), a town that does not know you (x1)",
@@ -3049,8 +3171,8 @@
   }
  },
  "count": {
-  "rows": 765,
-  "files": 23,
+  "rows": 813,
+  "files": 24,
   "copies": 160,
   "prose": 19
  }

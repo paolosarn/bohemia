@@ -24,6 +24,15 @@
    "unit": "six rounds",
    "count": "rounds",
    "per_unit": 6,
+   "pool": {
+    "value": "one pool",
+    "what": "VAMILY rule 521 (Paolo 12/6: 'Each bullet that I buy matches that I shoot'): the company's rounds are ONE count, the only ammo: what this stall sells (six for one battery), what the spoils give, what the origin starts with (origins.json rounds: full 80, thin 40, bare 20). Every round fired is one off the pool, a burst of six is six (AMMO ONE builds the spend; COMBAT the fight, FIGHT SCREEN the bar). So a round is worth a sixth of a battery: a man who fires twelve rounds in a fight has burned two batteries, a gunline of six that each fire twelve burns twelve, the price of a cheap job's fight. The pool sells back at the stall's half like any supply (sell_share), never more than it costs (sell_share_max).",
+    "a_round": {
+     "value": "1/6",
+     "why": "six rounds for one battery (this row's buy and per_unit): Battle Brothers' ammunition, 100 crowns for 50 points, is 0.2 of ours a round at ten to one, so six rounds land on the one-battery floor"
+    },
+    "draft": true
+   },
    "buy": {
     "value": 1,
     "source": "slices/BOHEMIA_SETTLEMENT_SCREEN.html STALL (six rounds for one battery, adds 6)",
@@ -300,9 +309,209 @@
    "source": "rule 265(b), Paolo 10/26",
    "why": "'even if there's just a stall at a settlement, I can still sell at it... you'll probably make less money': a stall pays less, never nothing"
   },
+  "swing": {
+   "_about": "ECONOMY TEN 12/6, VAMILY rule 528(b) (Paolo 12/6: 'one thing different than Battle Brothers for sure: fluctuate the price a lot more... if it's gonna be positive, it has to really feel great, instantly'). A trade good's price at a town moves far more than Battle Brothers' (its situations move a price by 10 to 25 in 100: Ambushed Trade Routes +20% buying, +10% selling, -25% items; only food doubles in a Drought or Besieged and halves in a Good Harvest: bb_all/0054, 0234, 0671, 0888). Ours moves by what really moves a price in a siege economy: the town ran SHORT of it, a GLUT came in, a FEUD CUT THE ROAD to the town that makes it, a CARAVAN bound here was ROBBED, and the SEASON. Each multiplies the town's price for that good BOTH ways (what it charges and what it pays), so one counter can never be worked against itself (a sale stays under a buy at the same stall, tradeSell's own cap). The roll is the town's and the good's own, seeded by the map's code, the place, the good and the period, so the same game gives the same valley and a reload never re-rolls a price. Read by engine/bohemia_stall_prices.js tradeSwing (the one place); the stall's line and strip say why (tradeWhy) and the feed posts it (feed_kinds.json trade_* kinds, fired by the map once a day). TUNING moves any number here; a modder too.",
+   "draft": true,
+   "real": "Sarajevo under siege (1992 to 1995): a kilo of sugar 70 marks on the black market in mid-1993 against about 2 before the war (Vreme News Digest); 'prices at the market usually went up when the roads to Sarajevo were closed' and the value of goods fell when a humanitarian convoy got in (the FAMA collection's oral histories, famacollection.org); in June 1994 the siege prices collapsed once a little movement in and out of the city opened (Christian Science Monitor, 20 June 1994, 'Sarajevo Market: Barometer of Normality'); Peter Andreas, Blue Helmets and Black Markets (Cornell 2008): the siege made a captive market with hugely inflated profits. A price that moves 2 to 3 times in days is the record of every cut-off city, not a game's exaggeration.",
+   "period_days": {
+    "value": 4,
+    "unit": "map days a shortage, a glut or a robbed caravan lasts at one town; each town and good keeps its own clock (offset by its name), so they come and go across the valley at different times",
+    "why": "long enough to carry a good there from a town or two away (a day or two on the map), short enough that a margin he hears about can be gone by the time he arrives (a convoy breaks a siege price in days: the FAMA histories)"
+   },
+   "short": {
+    "odds": {
+     "value": 0.16,
+     "unit": "the chance a town is short of one good in a period",
+     "why": "about one good in six short at any town at any time: with twelve goods and thirteen towns there is always somewhere worth carrying to, never everywhere"
+    },
+    "mult": {
+     "value": [
+      1.6,
+      2.6
+     ],
+     "unit": "times the town's price, rolled in the range",
+     "why": "Battle Brothers doubles food in a Drought (bb_all/0671, +100% food prices); a town that ran out of a thing pays more than that for it (sugar went 35 times in Sarajevo; ours stays playable)"
+    }
+   },
+   "glut": {
+    "odds": {
+     "value": 0.14,
+     "unit": "the chance a town has too much of one good in a period"
+    },
+    "mult": {
+     "value": [
+      0.4,
+      0.65
+     ]
+    },
+    "why": "Battle Brothers halves food in a Good Harvest (bb_all/0888, -50% food prices); a truck that dumps a load on one town crashes its price there (the convoy into Sarajevo)"
+   },
+   "robbed": {
+    "odds": {
+     "value": 0.12,
+     "unit": "the chance, a period, that a caravan bound for a town was robbed: one maker's goods, everything that maker sends there"
+    },
+    "mult": {
+     "value": 1.6
+    },
+    "why": "Battle Brothers' Ambushed Trade Routes (bb_all/0054: 'many a caravan has been ambushed and plundered... the prices higher'), +20% there; ours a robbed load is a load that never came: up by more than half, only on goods carried in from elsewhere. The map hands in a caravan it saw robbed too (valleyFor(name).robbed)"
+   },
+   "road_cut": {
+    "mult": {
+     "value": 2.0
+    },
+    "why": "Paolo's own example, 12/6: 'the road to the Cartel is cut: salt doubled'. A good whose maker's road to this town is cut doubles here (it comes the long way or not at all). The canon wars cut theirs for good (engine/bohemia_between.js, permanent-war: the Cartel and the Remnants, so the Remnants' hides are double at the Cartel's stall and the Cartel's pharmacy stock double at the Remnants'); FACTIONS TWO's web (rule 527, BUILD 12/6h: engine/bohemia_leaders.js roads, a feud cuts the road between two towns for its days) hands theirs in on the clock; both reach the town through the map's valleyFor(name).cut (roadsCutTo)"
+   },
+   "season": {
+    "days": {
+     "value": 90,
+     "unit": "map days a season",
+     "why": "a season is about ninety days (engine/bohemia_down.js's own reading of 'a leg that takes a season')"
+    },
+    "start": {
+     "value": "summer",
+     "why": "day one is a Mojave summer (the valley's heat; WORLD may hand in its own: ctx.season)"
+    },
+    "order": {
+     "value": [
+      "winter",
+      "spring",
+      "summer",
+      "fall"
+     ]
+    },
+    "goods": {
+     "value": {
+      "charcoal": {
+       "winter": 1.5,
+       "summer": 0.7
+      },
+      "mountain_timber": {
+       "winter": 1.3,
+       "summer": 0.85
+      },
+      "hides": {
+       "winter": 1.35,
+       "summer": 0.8
+      },
+      "candles": {
+       "winter": 1.3,
+       "summer": 0.85
+      },
+      "pharmacy_stock": {
+       "winter": 1.3
+      },
+      "coffee": {
+       "winter": 1.15
+      },
+      "salt": {
+       "summer": 1.3,
+       "winter": 0.9
+      },
+      "casino_linen": {
+       "summer": 1.2,
+       "winter": 0.9
+      },
+      "runway_cloth": {
+       "spring": 1.2
+      }
+     },
+     "why": "the valley's real year: Las Vegas winter nights fall to freezing, so what burns and what is warm (charcoal, timber, hides, candles) is dear in winter and cheap in the heat; the flu comes in winter (the US flu season peaks December to February: CDC), so pharmacy stock; summer's heat dries meat with salt and sends people under linen; the runway shows in spring. A good with no row has no season"
+    }
+   },
+   "stock": {
+    "value": {
+     "short": 0.5,
+     "glut": 2
+    },
+    "unit": "times the batch a MAKER's stall holds while its own good is short or in a glut",
+    "why": "a short batch is a small batch, a glut is a big one (never under one unit)"
+   },
+   "clamp": {
+    "value": [
+     0.35,
+     3.5
+    ],
+    "unit": "the least and the most all the causes together move a price",
+    "why": "a road cut on a short good in winter would otherwise run past five times; three and a half times is a big margin that feels great, and a third is a crash, and both stay inside one job's pay"
+   },
+   "loud": {
+    "value": [
+     0.7,
+     1.4
+    ],
+    "unit": "a move the stall names and the feed may post: down to 70 in 100 or less, up by 40 in 100 or more",
+    "why": "a small move is weather; he hears the ones worth a trip"
+   },
+   "moved": {
+    "value": [
+     [
+      2.75,
+      "tripled"
+     ],
+     [
+      2.2,
+      "more than doubled"
+     ],
+     [
+      1.8,
+      "doubled"
+     ],
+     [
+      1.4,
+      "went up by half"
+     ],
+     [
+      1.12,
+      "went up a little"
+     ],
+     [
+      0.9,
+      "held"
+     ],
+     [
+      0.6,
+      "went down by a third"
+     ],
+     [
+      0.42,
+      "halved"
+     ],
+     [
+      0,
+      "fell to a third"
+     ]
+    ],
+    "why": "how a price's move is said: the first row the move reaches (draft:true, WORDS)"
+   },
+   "tag": {
+    "value": {
+     "short": "SHORT HERE",
+     "glut": "A GLUT HERE",
+     "road_cut": "ROAD CUT",
+     "robbed": "CARAVAN ROBBED",
+     "season": "{SEASON}"
+    },
+    "why": "the stall line's small capitals beside the good (draft:true, WORDS)"
+   },
+   "words": {
+    "value": {
+     "short": "{town} ran out of {good}: it {moved}.",
+     "short_maker": "Their own {good} came up short this batch: it {moved}.",
+     "glut": "A load of {good} hit {town} all at once: it {moved}.",
+     "glut_maker": "A big batch of {good} came in here: it {moved}.",
+     "road_cut": "The road to the {maker} is cut: {good} {moved}.",
+     "robbed": "The {maker} caravan got robbed on the road: {good} {moved}.",
+     "season": "{Season}: {good} {moved}."
+    },
+    "why": "the stall says why, one sentence, the strongest cause (Paolo's own: 'the road to the Cartel is cut: salt doubled'); draft:true, WORDS owns the words",
+    "draft": true
+   }
+  },
   "goods": [
    {
     "id": "charcoal",
+    "say": "charcoal",
     "name": "CHARCOAL",
     "bb": "Peat Bricks",
     "worth": 10,
@@ -323,6 +532,7 @@
    },
    {
     "id": "casino_linen",
+    "say": "linen",
     "name": "CASINO LINEN",
     "bb": "Cloth Rolls",
     "worth": 14,
@@ -343,6 +553,7 @@
    },
    {
     "id": "mountain_timber",
+    "say": "timber",
     "name": "MOUNTAIN TIMBER",
     "bb": "Quality Wood",
     "worth": 18,
@@ -363,6 +574,7 @@
    },
    {
     "id": "copper_wire",
+    "say": "copper wire",
     "name": "STRIPPED COPPER WIRE",
     "bb": "Copper Ingots",
     "worth": 22,
@@ -384,6 +596,7 @@
    },
    {
     "id": "turquoise",
+    "say": "turquoise",
     "name": "TURQUOISE",
     "bb": "Amber Shards",
     "worth": 26,
@@ -404,6 +617,7 @@
    },
    {
     "id": "hides",
+    "say": "hides",
     "name": "HIDES",
     "bb": "Furs",
     "worth": 30,
@@ -424,6 +638,7 @@
    },
    {
     "id": "coffee",
+    "say": "coffee",
     "name": "COFFEE AND CHILE",
     "bb": "Spices",
     "worth": 32,
@@ -444,6 +659,7 @@
    },
    {
     "id": "salt",
+    "say": "salt",
     "name": "SALT",
     "bb": "Salt",
     "worth": 34,
@@ -464,6 +680,7 @@
    },
    {
     "id": "candles",
+    "say": "candles",
     "name": "CANDLES AND INCENSE",
     "bb": "Incense",
     "worth": 38,
@@ -484,6 +701,7 @@
    },
    {
     "id": "pharmacy_stock",
+    "say": "pills",
     "name": "PHARMACY STOCK",
     "bb": "Dyes",
     "worth": 40,
@@ -504,6 +722,7 @@
    },
    {
     "id": "runway_cloth",
+    "say": "runway cloth",
     "name": "RUNWAY CLOTH",
     "bb": "Silk",
     "worth": 46,
@@ -524,6 +743,7 @@
    },
    {
     "id": "pawn_gold",
+    "say": "gold",
     "name": "PAWNSHOP GOLD",
     "bb": "Uncut Gems",
     "worth": 52,
@@ -621,6 +841,103 @@
    "unit": "how far the price rises as the shelf empties: the last unit at (1 + climb) times the dawn price",
    "source": "research s2: Venezuela's bachaqueros resold at 5 to 10 times the regulated price (Global Voices 2015); Battle Brothers' 'Buying raises the local price, selling lowers it' (reference/library/battle_brothers/07_ECONOMY.md)",
    "why": "twice by the last unit inside one day: far under a black market's five to ten, because the stall is the honest price and the reseller is another man (routed)"
+  }
+ },
+ "meat": {
+  "_about": "ECONOMY TEN 12/6, VAMILY rule 522(c)(d) (Paolo 12/6: 'when you kill animals or you kill humans you can get their meat, but you have to sell it very quickly before it goes bad... maybe you have like a day before the meat expires'). WHAT IT IS WORTH AND WHO PAYS: the beast's meat a kilo (per_kg), what each counter pays of it (buyers), a turning cut at half (turning_pays), a hungry town more (hungry_most), MYSTERY MEAT's own kilo and who takes it (mystery). THE CUT ITSELF IS WORLD's (WORLD 27 12/6m, records/target/bb/carcass.json meat_stash: a cut is about 40 kilos, 3 at most a kill, butchered in an hour, kept 24 hours, TURNING its last 6; people.stash for a fallen man's), never typed twice: slices/bohemia_carcass.js prices each cut through meatWorth and the town screen sells it through meatPays (engine/bohemia_stall_prices.js, the one place). TUNING moves any number.",
+  "draft": true,
+  "per_kg": {
+   "value": {
+    "ancient_bison": 5,
+    "long_horned_bison": 5,
+    "feral_bull": 5,
+    "shrub_ox": 5,
+    "feral_hog": 5,
+    "harringtons_goat": 4,
+    "large_headed_llama": 4,
+    "columbian_mammoth": 3,
+    "camelops": 2,
+    "ice_age_horse": 2,
+    "stilt_legged_horse": 2,
+    "ground_sloth": 2,
+    "short_faced_bear": 2,
+    "american_lion": 1,
+    "sabre_tooth": 1,
+    "mountain_lion": 1,
+    "pleistocene_jaguar": 1,
+    "american_cheetah": 1,
+    "direwolf": 1,
+    "frenzied_direwolf": 1,
+    "wolf": 1,
+    "coyote": 1,
+    "hyena": 1,
+    "frenzied_hyena": 1,
+    "wardog": 1,
+    "armored_wardog": 1,
+    "warhound": 1,
+    "teratorn": 1,
+    "default": 2
+   },
+   "unit": "batteries one kilo of the beast's fresh meat is worth, keyed by the fight's own enemy id (records/target/bb/carcass.json kinds); 'default' for a beast with no row",
+   "source": "the anchor is the company's own night: a man eats half a kilo of meat a night when meat is the meal (carcass.json meat.kg_a_night) and a man's night of food is 2 batteries (nightly_bill.json per_man_per_night), so a kilo of food is 4; Battle Brothers' meat is dearer than its grain (bb_all/1608_Provisions: Dried Lamb 105, Smoked Ham and Cured Venison 95, against Ground Grains 50), so the best meat is a little over the can, 5",
+   "why": "each beast by what its meat really is to a buyer: beef, bison and pork the best (5); goat and llama (4); a mammoth's tough and strange (3); camel, horse, a sloth's and a bear's about half of beef (2: camel and horse about 5 dollars a kilo against beef's 11 in 2025 retail; a bear's carries trichinosis); a big cat's, a dog's, a wolf's, a coyote's, a hyena's and the big bird's nobody wants (1)"
+  },
+  "buyers": {
+   "value": {
+    "stall": 0.25,
+    "bar": 0.35,
+    "stew": 0.45
+   },
+   "unit": "of the cut's worth, what each counter pays for a fresh cut (the town's size on top, stall_prices.json size_mult and attached_add)",
+   "why": "VAMILY rule 522(c): ANY stall buys it, the bar's kitchen and the stew pot best (they cook it today). A counter buys a carcass's cut as a wholesaler: a butcher pays about a quarter to a half of what the meat sells for cut and cooked (the farm-to-retail spread on beef runs near half, USDA ERS price spreads), and must sell it before it turns. So the best kill there is (a bison, three 40-kilo cuts at a fortress's stew pot) brings about the board's best job (297 against 300), and a hunt never outpays a job (BESTIARY 2's rule for the hides, rule 480(b): the money book stays small)"
+  },
+  "turning_pays": {
+   "value": 0.5,
+   "unit": "of a fresh cut's price, what a buyer pays once it is TURNING (WORLD's clock: carcass.json meat_stash.turning_h)",
+   "why": "nobody pays full for meat that smells; the cook still takes it for the pot"
+  },
+  "hungry_most": {
+   "value": 2,
+   "unit": "the most a town short of food (its card's food need) raises what a counter pays for meat",
+   "why": "a hungry town pays more for meat, as for food (the stall's need card, settlement_traits.json food_buy_mult); never past twice"
+  },
+  "mystery": {
+   "per_kg": {
+    "value": 2,
+    "unit": "batteries a kilo of a fallen man's meat is worth, sold as mystery meat",
+    "source": "Battle Brothers' Strange Meat is its cheapest food (bb_all/1608_Provisions: 'Strange Meat, Base worth: 50... Spoil time: 4 days', the price of Ground Grains); the real floor: in Leningrad's siege and the 1932 to 1933 famine it was sold as other meat, cheap, to a buyer who did not ask (rule 388's own records)",
+    "why": "the meat of the dead is cheap: a buyer pays for not asking"
+   },
+   "pays": {
+    "value": 0.35,
+    "unit": "of its worth, what a stew vendor pays, quietly",
+    "why": "a little under a beast's cut at the same pot (WORLD 27's own reading: 'nobody pays full for what they will not ask about'): a man's sack at the Mob's fortress pot is about 31, a week of a man's food"
+   },
+   "stew_vendors": {
+    "value": [
+     "Mob",
+     "Homeless",
+     "Cartel"
+    ],
+    "why": "VAMILY rule 522(d): sold quietly to the stew vendors (the Mob's, the Strip's: the Mob holds the Strip and its stew is THE VAT's meat and whatever came in, rule 388); the tunnels' pot and the Cartel's black market ask nothing either. Anywhere else nobody takes it",
+    "draft": true
+   },
+   "refused_by": {
+    "value": [
+     "Church"
+    ],
+    "why": "VAMILY rule 522(d): refused by the Church",
+    "draft": true
+   },
+   "words": {
+    "value": {
+     "refused": "Not here. Not that. Take it away from my door.",
+     "nobody": "Nobody here buys that kind of meat. Try the stew pots.",
+     "sold": "He weighs it and does not ask. +{pays}."
+    },
+    "draft": true,
+    "why": "the counter's words (WORDS owns them)"
+   }
   }
  },
  "the_valley": {

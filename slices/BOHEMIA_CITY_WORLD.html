@@ -15048,7 +15048,38 @@ function valleyFor(name){
     (BohemiaEconomy.report(L) || []).forEach(function(r){ if(r && r.daysLeft != null) o.days[r.good] = +r.daysLeft; }); }catch(_e){}
   try{ var n = mapNorm(name); (partiesAll() || []).forEach(function(p){ if(p && p.agenda === 'caravan' && mapNorm(p.toward) === n) o.road = true; });
     var c = CARAVANS_IN[n]; if(c){ o.from = c.from; o.agoMin = Math.max(0, Math.round((livingMapHour() - c.hour) * 60)); } }catch(_e){}
+  /* ECONOMY TEN 12/6 (rule 528(b)): the map's code (the swing's seed, so one game is one valley) and the roads cut to this town */
+  try{ o.seed = om.seed; o.cut = roadsCutTo(name); o.robbed = []; }catch(_e){}
   return o;
+}
+/* ECONOMY TEN 12/6 (rule 528(b): 'a feud closing a road'): the places whose road to this town is cut. The canon wars cut theirs for
+   good (engine/bohemia_between.js: a permanent war); FACTIONS' feuds on the clock (rule 527) add theirs here when they land */
+function roadsCutTo(name){
+  var out = [], B = window.BohemiaBetween, bs = null; if(!B || !B.between) return out;
+  try{ bs = ctBases(); }catch(_e){ bs = null; } if(!bs) return out;
+  for(var k in bs){ if(!bs[k] || k === name) continue; var r = null; try{ r = B.between(name, k); }catch(_e){} if(r && r.war) out.push(k); }
+  /* FACTIONS TWO's web (rule 527, BUILD 12/6h): a feud cut the road between two towns for its days (BohemiaLeadersLive.roads) */
+  try{ var LL = window.BohemiaLeadersLive, R = (LL && LL.ready && LL.ready() && LL.roads) ? (LL.roads() || []) : [];
+    R.forEach(function(x){ if(!x || x.state !== 'cut') return; var o = x.a === name ? x.b : x.b === name ? x.a : null; if(o && out.indexOf(o) < 0) out.push(o); }); }catch(_e){}
+  return out;
+}
+/* ECONOMY TEN 12/6 (rule 528(b): 'the stall and the feed say why'): once a map day the valley's news of prices that moved hard
+   today (BohemiaStallPrices.tradeSwingNews), the strongest two posted to the feed, and his map hears the price (mapPriceHeard) */
+var SWING_SAID = { day: -1 };
+function swingNewsToday(fire){
+  var F = TOWN_CLOCK.data && TOWN_CLOCK.data.stall, day = (typeof loopDay === 'function') ? loopDay() : 0, SP = window.BohemiaStallPrices;
+  if(!F || !SP || !SP.tradeSwingNews || SWING_SAID.day === day) return [];
+  var bs = null; try{ bs = ctBases(); }catch(_e){ bs = null; } if(!bs) return [];
+  var first = SWING_SAID.day < 0; SWING_SAID.day = day;
+  if(first) return [];   /* the first look is the baseline, nothing said (the feed's own rule: a status is not news) */
+  var towns = Object.keys(bs).filter(function(n){ return bs[n] && n !== 'Custom'; }).map(function(n){ return { name: n, tier: (typeof mapTierOf === 'function' && mapTierOf(n)) || 'town' }; });
+  var news = SP.tradeSwingNews(F, towns, day, { code: om.seed, cutFor: roadsCutTo }).slice(0, 2);
+  news.forEach(function(x){
+    try{ fire('trade.swing', { cause: x.cause, season: x.season || '', good: x.say, town: x.place, faction_id: x.maker || x.place, now: BohemiaMoneyWords.bat(x.now, 'one'), was: BohemiaMoneyWords.bat(x.was, 'one') }); }catch(_e){}
+    try{ if(window.mapPriceHeard) mapPriceHeard(x.place, x.good, x.sellNow, day); }catch(_e){}
+  });
+  window.__SWING_NEWS = { day: day, news: news };
+  return news;
 }
 /* ==== /__THE_VALLEY_AT_THE_STALL__ ==== */
 /* the crowd at a place's gate today, and the traits it is showing (null until the file is in) */
@@ -70245,6 +70276,7 @@ window.BOHEMIA_FEED = (function(){
       }
       SLOW.prices = JSON.parse(JSON.stringify(w.prices));
     }
+    try { if (typeof swingNewsToday === 'function') swingNewsToday(fire); } catch(_e){}   /* ECONOMY TEN (rule 528(b)): a trade good's price moved hard today, and why */
     var dl = {}; try { (mktShelf() || []).forEach(function(r){ if (r && typeof r.daysLeft === 'number') dl[r.good] = Math.floor(r.daysLeft); }); } catch(_e){}
     if (SLOW.days) for (var k in dl) if (Object.prototype.hasOwnProperty.call(dl, k) && typeof SLOW.days[k] === 'number' && dl[k] < SLOW.days[k])
       fire('scarce.down', { good: k, days: dl[k], was: SLOW.days[k] });

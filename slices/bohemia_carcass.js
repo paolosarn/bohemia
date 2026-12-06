@@ -127,18 +127,22 @@
   function spoil(mins) {
     var b = bagGet(), gone = 0, changed = false;
     b = b.filter(function (it) { if (!it || it.kind !== 'meat') return true; it.fresh = (it.fresh | 0) - mins; changed = true;
-      if (it.fresh <= 0) { gone++; return false; } it.name = cutName(it); return true; });
+      if (it.fresh <= 0) { gone++; return false; } it.turning = (it.fresh | 0) <= V('meat_stash.turning_h', 6) * 60; it.name = cutName(it); return true; });
     if (changed) bagPut(b);
     if (gone) { LAST.spoiled = (LAST.spoiled | 0) + gone; var W1 = V('words', {}); try { travelSay(root.BohemiaMoneyWords.fill(W1.spoiled, { cuts: gone === 1 ? W1.one_cut : root.BohemiaMoneyWords.fill(W1.n_cuts, { n: gone }) })); } catch (e) {} }
   }
   /* a cut for the stash: its own item, worth what the data says (ECONOMY's to set), sold at any stall, junk by default (one tap sells it) */
-  function cutItem(kind, label, kg) {
+  /* ECONOMY TEN 12/6 (rule 522(c)): what a cut is worth is ECONOMY's, the beast's kilo times the cut's kilos (BohemiaStallPrices.meatWorth
+     over stall_prices.json meat); the cut keeps its beast so the town pays its own price for it (meatPays) */
+  function cutWorth(kind, beast, kg) { var SP = root.BohemiaStallPrices, v = (SP && SP.meatWorth && STALLP) ? SP.meatWorth(STALLP, kind === 'mystery' ? 'mystery' : (beast || 'default'), kg) : null; return Math.max(1, Math.round(v || 1)); }
+  function cutItem(kind, label, kg, beast) {
     var M = kind === 'mystery' ? V('people.stash', {}) : V('meat_stash', {}), w = V('words', {});
-    var it = { id: kind === 'mystery' ? 'mystery_meat' : 'meat', kind: 'meat', meat: kind, label: String(label || 'beast').toLowerCase(), kg: kg, base: +(M.worth && M.worth.value || M.worth) || 1,
+    var it = { id: kind === 'mystery' ? 'mystery_meat' : 'meat', kind: 'meat', meat: kind, label: String(label || 'beast').toLowerCase(), kg: kg, beast: kind === 'mystery' ? null : (beast || null), base: cutWorth(kind, beast, kg),
       icon: M.icon || null, from: 'a kill', day: (typeof loopDay === 'function' ? loopDay() : null), keep: false, fresh: (+(M.keep_h && M.keep_h.value || M.keep_h) || 24) * 60,
       refused_by: M.refused_by || null, nums: kind === 'mystery' ? w.mystery_nums : root.BohemiaMoneyWords.fill(w.cut_nums, { label: String(label || 'beast').toUpperCase() }), draft: true };
-    it.name = cutName(it); return it;
+    it.turning = (it.fresh | 0) <= V('meat_stash.turning_h', 6) * 60; it.name = cutName(it); return it;
   }
+  function kgCut(g) { var M = g.what === 'mystery' ? V('people.stash', {}) : V('meat_stash', {}); return +(M.kg_a_cut && M.kg_a_cut.value || M.kg_a_cut) || 40; }
   function cutsOf(g) { var M = g.what === 'mystery' ? V('people.stash', {}) : V('meat_stash', {}), kgc = +(M.kg_a_cut && M.kg_a_cut.value || M.kg_a_cut) || 40, most = +(M.most && M.most.value || M.most) || 3;
     return Math.max(1, Math.min(most, Math.round((g.kg || 0) / kgc))); }
 
@@ -170,7 +174,7 @@
     c.goods.forEach(function (g) {
       if (g.what === 'meat' || g.what === 'mystery') {
         var want = cutsOf(g), b = bagGet(), room = bagRoom(), put = 0;
-        while (put < want && room > 0) { b.push(cutItem(g.what === 'mystery' ? 'mystery' : 'meat', label, Math.round(g.kg / want))); put++; room--; }
+        while (put < want && room > 0) { b.push(cutItem(g.what === 'mystery' ? 'mystery' : 'meat', label, Math.min(kgCut(g), Math.round(g.kg / want)), c.kind));   /* ECONOMY TEN: a cut is what a man carries, about 40 kilos; the rest is left on the kill */ put++; room--; }
         if (put) { bagPut(b); cuts += put; icons.push(pic((g.what === 'mystery' ? V('people.stash', {}) : V('meat_stash', {})).icon || 'market_icons/s_food.png')); }
         if (put < want) { keep.push({ what: g.what, kg: Math.round(g.kg * (want - put) / want) }); full = true; }
         return; }

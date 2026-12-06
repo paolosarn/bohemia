@@ -10440,6 +10440,15 @@ GATES = [
      "prices gear only through the engine); on the town's page upright P1 every shelf at worth x size x shop, P2 what he sells by the size "
      "and never the markup, P3 the shelf's head says NEW STOCK TODAY / TOMORROW / IN N DAYS by the engine's clock, a new roll on the day; "
      "P4 the demo's real town; PLANT (the markup out of the engine, one global clock) red. About 2 min", True),
+    ('PRICES SWING HARD', ['node', 'gates/prices_swing_hard_gate.js'],
+     "ECONOMY TEN gate, 12/6, VAMILY rules 528(a)(b), 521, 522(c)(d), 524(f)(g) (Paolo 12/6: 'fluctuate the price a lot more... just show me "
+     "red until it's really making a buck'). S1 no day, no swing (older callers calm); S2 a seeded valley swings hard (x2 and x0.6 both, "
+     "loud 15 to 50 in 100); S3 a sale never pays what the same stall charges; S4 his sentence 'The road to the Remnants is cut: hides "
+     "doubled.'; S5 short, glut, robbed, road cut and season each come up and say themselves; S6 one code one valley; S7 the green line "
+     "(UI NINE's sellRead: his pills 75 -> 52 red, +25 in 100 green, the table holds 0.25); S8 a feed kind per cause, news only what started today; S9 the "
+     "town screen says ROAD CUT and the sentence; S10 the meat (a kilo per beast, fresh/turning/gone, stall < bar < stew pot, mystery "
+     "meat refused by the Church); S11 the clinic (PERKS SIX's: the camera eye at a fortress, none at a camp, every part at the table's price, 1 in 10 goes wrong for 15 days); S12 "
+     "the rounds (six a battery, one pool); P1 PLANTED (a flat swing, a green line at 0) red. About 20 s", False),
     ('THE ONE BATTERY', ['node', 'gates/one_battery_gate.js'],
      "ECONOMY SEVEN gate, 12/4 (EYES 3's ask row 838: the boatman told a man alone '1 of you, so it's 1 batteries a trip'; rule 495(a)(b); "
      "VAMILY rule 504(a), the restock clock first). One place says a count of batteries (engine/bohemia_money_words.js: bat, noun, agree, fill). "

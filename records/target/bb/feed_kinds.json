@@ -8390,6 +8390,333 @@
     "{toward}"
    ],
    "from": "FEED"
+  },
+  {
+   "id": "trade_road_cut",
+   "source": "world",
+   "trigger": "trade.swing",
+   "when": {
+    "is": {
+     "cause": "road_cut"
+    }
+   },
+   "must": false,
+   "chance": 0.7,
+   "max_per_window": 1,
+   "again_key": "good",
+   "again_after_min": 1440,
+   "delay_min": [
+    5,
+    60
+   ],
+   "who": [
+    "town",
+    "valley"
+   ],
+   "teaches": "a cut road is a price: what can't get through doubles where it was going, and the trip around it is the money",
+   "words": [
+    {
+     "en": "road to {faction} is cut. {good} at {town} is {now} now, it was {was}.",
+     "es": "road to {faction} está cortado. {good} at {town} is {now} now, it was {was}.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    },
+    {
+     "en": "nothing gets through from {faction}. {good} in {town} went from {was} to {now}.",
+     "draft": true
+    },
+    {
+     "en": "{good} is {now} at {town}. the road to {faction} is shut. it was {was} before.",
+     "tags": [
+      "saw"
+     ],
+     "draft": true
+    },
+    {
+     "en": "if you're carrying {good}, {town} pays {now}. nobody gets past {faction}'s road.",
+     "draft": true
+    },
+    {
+     "en": "the {town} stall wants {good} bad. road to {faction} is cut. {now}, was {was}.",
+     "tags": [
+      "saw"
+     ],
+     "draft": true
+    }
+   ],
+   "suggest": {
+    "trigger": "ECONOMY TEN 12/6 (rule 528(b)): the map asks BohemiaStallPrices.tradeSwingNews once a map day and fires trade.swing for the two strongest moves that started today (cause, good, town, faction_id: the maker or the town, now, was)",
+    "note": "FEED's row, written by ECONOMY TEN for rule 528(b) ('the stall and the feed say why'); WORDS may take the words"
+   },
+   "kind": "world",
+   "fills": [
+    "{faction}",
+    "{good}",
+    "{town}",
+    "{now}",
+    "{was}"
+   ],
+   "from": "FEED"
+  },
+  {
+   "id": "trade_robbed",
+   "source": "world",
+   "trigger": "trade.swing",
+   "when": {
+    "is": {
+     "cause": "robbed"
+    }
+   },
+   "must": false,
+   "chance": 0.7,
+   "max_per_window": 1,
+   "again_key": "good",
+   "again_after_min": 1440,
+   "delay_min": [
+    5,
+    60
+   ],
+   "who": [
+    "town",
+    "valley"
+   ],
+   "teaches": "a robbed caravan is a hole on a shelf somewhere else: the price of what it carried goes up where it was going",
+   "words": [
+    {
+     "en": "{faction} caravan got hit on the way to {town}. {good} is {now} there, was {was}.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    },
+    {
+     "en": "they took the {good} coming from {faction}. {town} wants {now} now. it was {was}.",
+     "draft": true
+    },
+    {
+     "en": "{town} lost a whole load of {good} on the road. {now} now. it was {was}.",
+     "es": "{town} perdió a whole load of {good} on the road. {now} now. it was {was}.",
+     "draft": true
+    },
+    {
+     "en": "somebody stopped the {faction} wagons outside {town}. {good} went to {now}.",
+     "tags": [
+      "saw"
+     ],
+     "draft": true
+    },
+    {
+     "en": "{good} at {town}: {now}. the load from {faction} never came in. it was {was}.",
+     "draft": true
+    }
+   ],
+   "suggest": {
+    "trigger": "ECONOMY TEN 12/6 (rule 528(b)): the map asks BohemiaStallPrices.tradeSwingNews once a map day and fires trade.swing for the two strongest moves that started today (cause, good, town, faction_id: the maker or the town, now, was)",
+    "note": "FEED's row, written by ECONOMY TEN for rule 528(b) ('the stall and the feed say why'); WORDS may take the words"
+   },
+   "kind": "world",
+   "fills": [
+    "{faction}",
+    "{town}",
+    "{good}",
+    "{now}",
+    "{was}"
+   ],
+   "from": "FEED"
+  },
+  {
+   "id": "trade_short",
+   "source": "world",
+   "trigger": "trade.swing",
+   "when": {
+    "is": {
+     "cause": "short"
+    }
+   },
+   "must": false,
+   "chance": 0.7,
+   "max_per_window": 1,
+   "again_key": "good",
+   "again_after_min": 1440,
+   "delay_min": [
+    5,
+    60
+   ],
+   "who": [
+    "town",
+    "valley"
+   ],
+   "teaches": "a town that ran out pays for it: the money is in carrying what one place has to the place that has none",
+   "words": [
+    {
+     "en": "{town} is out of {good}. {now} for one now, it was {was}.",
+     "draft": true
+    },
+    {
+     "en": "nobody in {town} has {good}. the stall pays {now}. it was {was}.",
+     "es": "nadie in {town} has {good}. the stall pays {now}. it was {was}.",
+     "draft": true
+    },
+    {
+     "en": "{good} is gone in {town}. if you have some, it's {now} there. was {was}.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    },
+    {
+     "en": "tried to get {good} in {town}. none. they'd pay {now} for it, it was {was}.",
+     "tags": [
+      "saw"
+     ],
+     "draft": true
+    },
+    {
+     "en": "{town} ran dry on {good}. {now}, it was {was}. somebody go.",
+     "draft": true
+    }
+   ],
+   "suggest": {
+    "trigger": "ECONOMY TEN 12/6 (rule 528(b)): the map asks BohemiaStallPrices.tradeSwingNews once a map day and fires trade.swing for the two strongest moves that started today (cause, good, town, faction_id: the maker or the town, now, was)",
+    "note": "FEED's row, written by ECONOMY TEN for rule 528(b) ('the stall and the feed say why'); WORDS may take the words"
+   },
+   "kind": "world",
+   "fills": [
+    "{town}",
+    "{good}",
+    "{now}",
+    "{was}"
+   ],
+   "from": "FEED"
+  },
+  {
+   "id": "trade_glut",
+   "source": "world",
+   "trigger": "trade.swing",
+   "when": {
+    "is": {
+     "cause": "glut"
+    }
+   },
+   "must": false,
+   "chance": 0.7,
+   "max_per_window": 1,
+   "again_key": "good",
+   "again_after_min": 1440,
+   "delay_min": [
+    5,
+    60
+   ],
+   "who": [
+    "town",
+    "valley"
+   ],
+   "teaches": "a glut is a price on the floor: buy where it crashed and carry it to where it didn't",
+   "words": [
+    {
+     "en": "{good} everywhere in {town}. {now} a piece, it was {was}. buy it and carry it.",
+     "draft": true
+    },
+    {
+     "en": "somebody dumped {good} on {town}. down to {now} from {was}.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    },
+    {
+     "en": "{town} has more {good} than it knows what to do with. {now}. was {was}.",
+     "es": "{town} tiene more {good} than it knows what to do with. {now}. was {was}.",
+     "draft": true
+    },
+    {
+     "en": "{good} is cheap in {town} right now. {now}, it was {was}. it won't last.",
+     "tags": [
+      "saw"
+     ],
+     "draft": true
+    },
+    {
+     "en": "a truck of {good} came into {town} all at once. {was} before, {now} today.",
+     "draft": true
+    }
+   ],
+   "suggest": {
+    "trigger": "ECONOMY TEN 12/6 (rule 528(b)): the map asks BohemiaStallPrices.tradeSwingNews once a map day and fires trade.swing for the two strongest moves that started today (cause, good, town, faction_id: the maker or the town, now, was)",
+    "note": "FEED's row, written by ECONOMY TEN for rule 528(b) ('the stall and the feed say why'); WORDS may take the words"
+   },
+   "kind": "world",
+   "fills": [
+    "{good}",
+    "{town}",
+    "{now}",
+    "{was}"
+   ],
+   "from": "FEED"
+  },
+  {
+   "id": "trade_season",
+   "source": "world",
+   "trigger": "trade.swing",
+   "when": {
+    "is": {
+     "cause": "season"
+    }
+   },
+   "must": false,
+   "chance": 0.7,
+   "max_per_window": 1,
+   "again_key": "good",
+   "again_after_min": 1440,
+   "delay_min": [
+    5,
+    60
+   ],
+   "who": [
+    "town",
+    "valley"
+   ],
+   "teaches": "the year moves prices: what keeps you warm is dear in the cold, and what the heat wants is dear in the heat",
+   "words": [
+    {
+     "en": "cold nights. {good} in {town} went to {now}. it was {was}.",
+     "draft": true
+    },
+    {
+     "en": "{good} is {now} at {town} now. it was {was}. it's the season, they say.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    },
+    {
+     "en": "every year the same. {good} at {now} in {town}. was {was}.",
+     "es": "every year lo mismo. {good} at {now} in {town}. was {was}.",
+     "draft": true
+    },
+    {
+     "en": "{good} at {town}: {now}. it was {was}. the weather turned and so did the price.",
+     "draft": true
+    },
+    {
+     "en": "my grandmother watched {good} go to {now} every year like this. {town}, was {was}.",
+     "draft": true
+    }
+   ],
+   "suggest": {
+    "trigger": "ECONOMY TEN 12/6 (rule 528(b)): the map asks BohemiaStallPrices.tradeSwingNews once a map day and fires trade.swing for the two strongest moves that started today (cause, good, town, faction_id: the maker or the town, now, was)",
+    "note": "FEED's row, written by ECONOMY TEN for rule 528(b) ('the stall and the feed say why'); WORDS may take the words"
+   },
+   "kind": "world",
+   "fills": [
+    "{good}",
+    "{town}",
+    "{now}",
+    "{was}"
+   ],
+   "from": "FEED"
   }
  ],
  "replies": [

@@ -192,17 +192,19 @@
     var T = file.trade, m = madeHere(file, id, ctx.place) ? T.made_here.value : T.not_made.value;
     return m;
   }
+  /* the swing (rule 528(b), below) on this good at this town today: 1 when the caller hands no day (the calm price) */
+  function swingMult(file, id, ctx) { return (ctx && typeof ctx.day === 'number' && isFinite(ctx.day)) ? tradeSwing(file, id, ctx).mult : 1; }
   function tradeBuy(file, id, ctx) {
     var g = tradeGood(file, id); if (!g) return null;
     ctx = ctx || {};
-    var v = g.worth * (townMult(file, ctx) - (ctx.relBase || 0)) * tradeSides(file, id, ctx).buy * (ctx.buyMult || 1);
+    var v = g.worth * (townMult(file, ctx) - (ctx.relBase || 0)) * tradeSides(file, id, ctx).buy * (ctx.buyMult || 1) * swingMult(file, id, ctx);
     return Math.max(num(file.buy_floor, 1), Math.round(v));
   }
   /* what one unit brings, whole batteries, never as much as the same stall charges for it */
   function tradeSell(file, id, ctx) {
     var g = tradeGood(file, id); if (!g) return null;
     ctx = ctx || {};
-    var v = g.worth * (townMult(file, ctx) + (ctx.relBase || 0)) * tradeSides(file, id, ctx).sell * (ctx.sellMult || 1);
+    var v = g.worth * (townMult(file, ctx) + (ctx.relBase || 0)) * tradeSides(file, id, ctx).sell * (ctx.sellMult || 1) * swingMult(file, id, ctx);
     /* rule 265(b): a stall pays less, never nothing (trade.sold_floor, 1); where the stall's own price is the floor too, it pays
        back exactly what it charges, so a buy and a sell at one stall can never make a battery */
     return Math.max(num(file.trade.sold_floor, 0), Math.min(Math.floor(v + 1e-9), tradeBuy(file, id, ctx) - 1));
@@ -223,7 +225,10 @@
     ctx = ctx || {};
     if (!madeHere(file, id, ctx.place)) return 0;
     var s = file.trade.stock.value, n = s[ctx.tier] != null ? s[ctx.tier] : s.camp;
-    return Math.max(1, Math.round(n * (ctx.stockMult > 0 ? ctx.stockMult : 1))) + Math.max(0, ctx.more | 0);   /* STAFF 4 12/1: ctx.more, Battle Brothers' Trader: one more of each good a place makes (bb_all/1975) */
+    /* rule 528(b): the maker's own batch is small while its good is short and big in a glut (trade.swing.stock) */
+    var W = swingOf(file), sw = (W && typeof ctx.day === 'number') ? tradeSwing(file, id, ctx) : null, rolled = sw && sw.roll ? sw.roll.id : null;
+    var sm = (rolled && W.stock && W.stock.value && W.stock.value[rolled]) || 1;
+    return Math.max(1, Math.round(n * (ctx.stockMult > 0 ? ctx.stockMult : 1) * sm)) + Math.max(0, ctx.more | 0);   /* STAFF 4 12/1: ctx.more, Battle Brothers' Trader: one more of each good a place makes (bb_all/1975) */
   }
 
   /* ---- THE CRAFTSMAN'S PRICE (rule 277(b)): a smith or armourer mends a piece without his tape: the tape that much damage
@@ -336,7 +341,165 @@
              word: (g > 0 ? '+' : g < 0 ? '-' : '') + Math.abs(g) };
   }
 
-  var API = { sellRead: sellRead, shopClock: shopClock, mendPrice: mendPrice, theDay: theDay, valleyCard: valleyCard, restockMin: restockMin, buyEach: buyEach, buyShown: buyShown, sellEach: sellEach, sellEachAt: sellEachAt, pays: pays,
+  /* ---------------------------------------------------------------------------
+     RULE 528(b), PRICES SWING HARD (ECONOMY TEN 12/6; Paolo 12/6: 'fluctuate the price a lot more... if it's gonna be positive, it
+     has to really feel great, instantly'). records/BOHEMIA_ECONOMY_TEN_PRICES_SWING_HARD_12_6_26.md. Every number is the file's
+     (stall_prices.json trade.swing). A trade good's price at a town is moved by its causes, each a multiplier on BOTH sides:
+       short / glut   the town's own roll for the good this period (seeded: the map's code, the place, the good, the period)
+       robbed         a caravan bound here was robbed this period: one maker's goods (seeded per place; or ctx.robbed, makers the map saw)
+       road_cut       the road to the good's maker is cut (ctx.cut: makers, the canon wars and FACTIONS' feuds, handed in by the map)
+       season         the valley's year (ctx.season, else the map day's own)
+     Only a good carried in from elsewhere feels a robbed caravan or a cut road. The product is clamped (swing.clamp).
+     ctx: { place, day (the map's whole day: no day, no swing), code (the map's seed), cut: [maker], robbed: [maker], season }
+     --------------------------------------------------------------------------- */
+  function swingOf(file) { return file && file.trade && file.trade.swing; }
+  /* the swing's dice: the name's hash, then mixed (murmur3's finalizer), so the next period's roll is a fresh roll: the plain hash of two
+     names that differ only in the last digit lands close together, and a town kept the same price for weeks (measured: 15 of 156
+     town-goods moved from day 0 to day 1, against about 39 a 4-day period should) */
+  function roll(str) { var h = Math.floor(seedOf(str) * 4294967296) >>> 0; h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b); h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35); h ^= h >>> 16; return (h >>> 0) / 4294967296; }
+  function tradeSeason(file, day, given) {
+    var S = swingOf(file); S = S && S.season; if (!S) return null;
+    var order = (S.order && S.order.value) || ['winter', 'spring', 'summer', 'fall'];
+    if (given && order.indexOf(given) >= 0) return given;
+    var n = Math.max(1, num(S.days, 90)), at = Math.max(0, order.indexOf((S.start && S.start.value) || order[0]));
+    return order[(at + Math.floor(Math.max(0, +day || 0) / n)) % order.length];
+  }
+  function swingPeriod(W, key, day) {
+    var P = Math.max(1, num(W.period_days, 4) | 0), off = Math.floor(roll('swing-clock:' + key) * P);
+    return Math.floor((Math.max(0, Math.floor(+day || 0)) + off) / P);
+  }
+  function makersOf(g) { return (g && g.made_by) || []; }
+  function tradeSwing(file, id, ctx) {
+    var W = swingOf(file), g = tradeGood(file, id); ctx = ctx || {};
+    var out = { mult: 1, roll: null, causes: [], top: null, season: null };
+    if (!W || !g || typeof ctx.day !== 'number' || !isFinite(ctx.day)) return out;
+    var code = String(ctx.code == null ? '' : ctx.code), place = String(ctx.place == null ? '' : ctx.place), here = madeHere(file, id, ctx.place);
+    /* short or glut: the town's own roll for this good this period */
+    var per = swingPeriod(W, place + ':' + id, ctx.day), r = roll(code + ':swing:' + place + ':' + id + ':' + per);
+    var so = num(W.short && W.short.odds, 0), go = num(W.glut && W.glut.odds, 0), span = function (row) { var v = (row && row.mult && row.mult.value) || [1, 1]; return v[0] + (v[1] - v[0]) * roll(code + ':swing-size:' + place + ':' + id + ':' + per); };
+    if (r < so) out.roll = { id: 'short', mult: span(W.short) };
+    else if (r < so + go) out.roll = { id: 'glut', mult: span(W.glut) };
+    if (out.roll) out.causes.push({ id: out.roll.id, mult: out.roll.mult, maker: here });
+    if (!here) {
+      var mk = makersOf(g);
+      /* the road to every maker of it is cut */
+      var cut = (ctx.cut || []).map(String);
+      if (mk.length && mk.every(function (m) { return cut.indexOf(String(m)) >= 0; })) out.causes.push({ id: 'road_cut', mult: num(W.road_cut && W.road_cut.mult, 2), maker: mk[0] });
+      /* a caravan bound here robbed: the map's own sighting, else this place's roll this period (one maker's load) */
+      var robbed = (ctx.robbed || []).map(String), rw = null;
+      for (var i = 0; i < mk.length && !rw; i++) if (robbed.indexOf(String(mk[i])) >= 0) rw = mk[i];
+      if (!rw && W.robbed) {
+        var rp = swingPeriod(W, 'robbed:' + place, ctx.day);
+        if (roll(code + ':robbed:' + place + ':' + rp) < num(W.robbed.odds, 0)) {
+          var all = [];
+          ((file.trade && file.trade.goods) || []).forEach(function (x) { makersOf(x).forEach(function (m) { if (all.indexOf(m) < 0 && m !== place) all.push(m); }); });
+          all.sort();
+          var who = all[Math.floor(roll(code + ':robbed-who:' + place + ':' + rp) * all.length)];
+          if (mk.indexOf(who) >= 0) rw = who;
+        }
+      }
+      if (rw) out.causes.push({ id: 'robbed', mult: num(W.robbed && W.robbed.mult, 1.5), maker: rw });
+    }
+    /* the season */
+    var sea = tradeSeason(file, ctx.day, ctx.season), sg = W.season && W.season.goods && W.season.goods.value && W.season.goods.value[id];
+    out.season = sea;
+    if (sg && sea && sg[sea] != null && sg[sea] !== 1) out.causes.push({ id: 'season', mult: sg[sea], season: sea });
+    var m = 1; out.causes.forEach(function (c) { m *= c.mult; });
+    var cl = (W.clamp && W.clamp.value) || [0, Infinity];
+    out.mult = Math.round(Math.max(cl[0], Math.min(cl[1], m)) * 1000) / 1000;
+    out.causes.sort(function (a, b) { return Math.abs(Math.log(b.mult)) - Math.abs(Math.log(a.mult)); });
+    out.top = out.causes[0] || null;
+    return out;
+  }
+  /* how a move is said: 'doubled', 'went up by half', 'halved' (the file's own words, draft:true) */
+  function tradeMoved(file, mult) {
+    var W = swingOf(file), L = (W && W.moved && W.moved.value) || [];
+    for (var i = 0; i < L.length; i++) if (mult >= L[i][0]) return L[i][1];
+    return null;
+  }
+  function loud(file, mult) { var W = swingOf(file), v = (W && W.loud && W.loud.value) || [0.7, 1.4]; return mult <= v[0] || mult >= v[1]; }
+  function cap1(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+  /* WHY THE PRICE MOVED, as the stall says it: { text, tag, cause, mult, maker } for a loud move, else null.
+     names: { town (the place as the map says it), maker(id) -> as the map says it } (optional) */
+  function tradeWhy(file, id, ctx, names) {
+    var g = tradeGood(file, id), W = swingOf(file); if (!g || !W) return null;
+    var sw = tradeSwing(file, id, ctx); if (!sw.top || !loud(file, sw.mult)) return null;
+    names = names || {};
+    var c = sw.top, here = madeHere(file, id, ctx && ctx.place), key = c.id + ((c.id === 'short' || c.id === 'glut') && here ? '_maker' : '');
+    var Wd = (W.words && W.words.value) || {}, t = Wd[key] || Wd[c.id] || '', moved = tradeMoved(file, sw.mult) || '';
+    var maker = c.maker && c.maker !== true ? (names.maker ? names.maker(c.maker) : c.maker) : '';
+    var good = g.say || String(g.name || id).toLowerCase(), town = names.town || (ctx && ctx.place) || '';
+    var fill = function (s) { return String(s).replace(/\{good\}/g, good).replace(/\{town\}/g, town).replace(/\{maker\}/g, maker).replace(/\{moved\}/g, moved)
+      .replace(/\{Season\}/g, cap1(c.season || sw.season)).replace(/\{SEASON\}/g, String(c.season || sw.season || '').toUpperCase()); };
+    var tg = (W.tag && W.tag.value && W.tag.value[c.id]) || '';
+    return { text: cap1(fill(t)), tag: (fill(tg) + ': ' + moved.replace(/^went /, '')).toUpperCase(), cause: c.id, mult: sw.mult, maker: c.maker === true ? null : (c.maker || null), season: c.season || null };
+  }
+  /* THE FEED'S NEWS (the map asks once a day): every loud move that started today at these towns, strongest first.
+     towns: [{ name, tier, attached }]; ctx: { code, cutFor(name) -> [maker], robbedFor(name) -> [maker], season }
+     each: { place, good, cause, maker, mult, made, now, was } (now and was: what the town pays for one today and on a calm
+     day; for a glut or a good made there, what it charges) */
+  function tradeSwingNews(file, towns, day, ctx) {
+    ctx = ctx || {}; var list = (file && file.trade && file.trade.goods) || [], out = [], seasonSaid = {};
+    (towns || []).forEach(function (t) {
+      if (!t || !t.name) return;
+      var base = { place: t.name, tier: t.tier, attached: t.attached | 0, code: ctx.code, season: ctx.season,
+                   cut: ctx.cutFor ? ctx.cutFor(t.name) || [] : [], robbed: ctx.robbedFor ? ctx.robbedFor(t.name) || [] : [] };
+      list.forEach(function (g) {
+        var a = tradeWhy(file, g.id, Object.assign({}, base, { day: day })); if (!a) return;
+        var b = day > 0 ? tradeWhy(file, g.id, Object.assign({}, base, { day: day - 1 })) : null;
+        if (b && b.cause === a.cause && tradeMoved(file, b.mult) === tradeMoved(file, a.mult)) return;   /* not news: it was so yesterday */
+        if (a.cause === 'season') { if (seasonSaid[g.id]) return; seasonSaid[g.id] = 1; }
+        var made = madeHere(file, g.id, t.name), buySide = made || a.mult < 1, calm = Object.assign({}, base); delete calm.day;
+        var nowCtx = Object.assign({}, base, { day: day });
+        out.push({ place: t.name, good: g.id, say: g.say || String(g.name).toLowerCase(), cause: a.cause, maker: a.maker, season: a.season, mult: a.mult, made: made, text: a.text,
+                   now: buySide ? tradeBuy(file, g.id, nowCtx) : tradeSell(file, g.id, nowCtx), was: buySide ? tradeBuy(file, g.id, calm) : tradeSell(file, g.id, calm),
+                   sellNow: tradeSell(file, g.id, nowCtx) });
+      });
+    });
+    out.sort(function (x, y) { return Math.abs(Math.log(y.mult)) - Math.abs(Math.log(x.mult)); });
+    return out;
+  }
+  /* ---------------------------------------------------------------------------
+     RULE 522, THE MEAT SELLS FRESH (ECONOMY TEN 12/6; Paolo 12/6: 'you have to sell it very quickly before it goes bad... maybe you
+     have like a day'). Every number is the file's (stall_prices.json meat). THE CUT IS WORLD's (WORLD 27, carcass.json meat_stash:
+     about 40 kilos, its own clock, TURNING its last hours): meatWorth prices a cut of kg kilos of a beast; meatPays is what a counter
+     pays for it here: its share of the worth, the town's size on top, a hungry town more, half once it turns, nothing once gone.
+     MYSTERY MEAT (kind 'mystery'): only the stew vendors take it, quietly; the Church refuses it; anywhere else nobody does.
+     --------------------------------------------------------------------------- */
+  function meatOf(file) { return file && file.meat; }
+  function meatWorth(file, kind, kg) {
+    var M = meatOf(file); if (!M) return null;
+    kg = Math.max(0, +kg || 0);
+    if (kind === 'mystery') return kg * num(M.mystery && M.mystery.per_kg, 0);
+    var t = (M.per_kg && M.per_kg.value) || {};
+    return kg * (t[kind] != null ? t[kind] : (t['default'] || 0));
+  }
+  /* ctx: { kg (the cut's), place, tier, attached, turning, gone, need (the town's food need card), buyer: 'stall' | 'bar' | 'stew' } */
+  function meatPays(file, kind, ctx) {
+    var M = meatOf(file); if (!M) return null;
+    ctx = ctx || {};
+    var place = String(ctx.place == null ? '' : ctx.place), worth = meatWorth(file, kind, ctx.kg);
+    var stew = ((M.mystery && M.mystery.stew_vendors && M.mystery.stew_vendors.value) || []).indexOf(place) >= 0;
+    var base = { worth: worth, pays: 0, refused: false, nobody: false, buyer: null, turning: !!ctx.turning };
+    if (ctx.gone) return base;
+    var share, need = 1;
+    if (kind === 'mystery') {
+      if (((M.mystery.refused_by && M.mystery.refused_by.value) || []).indexOf(place) >= 0) { base.refused = true; return base; }
+      if (!stew) { base.nobody = true; return base; }
+      base.buyer = 'stew'; share = num(M.mystery.pays, 0.35);
+    } else {
+      base.buyer = ctx.buyer || (stew ? 'stew' : 'stall');
+      share = ((M.buyers && M.buyers.value) || {})[base.buyer]; if (share == null) share = num(file.sell_share, 0.5);
+      need = Math.max(1, Math.min(num(M.hungry_most, 2), +ctx.need || 1));
+    }
+    base.pays = Math.max(1, Math.round(worth * share * townMult(file, ctx) * need * (ctx.turning ? num(M.turning_pays, 0.5) : 1)));
+    return base;
+  }
+
+  var API = { sellRead: sellRead, shopClock: shopClock, mendPrice: mendPrice,
+              tradeSwing: tradeSwing, tradeSeason: tradeSeason, tradeMoved: tradeMoved, tradeWhy: tradeWhy, tradeSwingNews: tradeSwingNews,
+              meatWorth: meatWorth, meatPays: meatPays,
+              theDay: theDay, valleyCard: valleyCard, restockMin: restockMin, buyEach: buyEach, buyShown: buyShown, sellEach: sellEach, sellEachAt: sellEachAt, pays: pays,
               handful: handful, line: line, needUnits: needUnits, needAt: needAt, warns: warns, cutOf: cutOf, sizeOf: sizeOf, townMult: townMult, shopMult: shopMult, gearBuy: gearBuy,
               tapeShelf: tapeShelf, tapePrice: tapePrice,
               tradeGood: tradeGood, madeHere: madeHere, makes: makes, tradeBuy: tradeBuy, tradeSell: tradeSell, tradeStock: tradeStock,

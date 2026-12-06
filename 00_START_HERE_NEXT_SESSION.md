@@ -189,6 +189,13 @@ HITS-TO-KILL table matches Battle Brothers' on twelve matchups. The long click e
 says its name on a phone. Gates AUTO KILLS ONE AT A TIME 12/0, THE HIT IS A TRUCK 3/0 (new). Rows 926 (FIGHT SCREEN: a hit says armour AND
 health) and 927 (ARMORY: the shelves against the table). VOTE combat11-auto-gangs-up-12-6. records/BOHEMIA_COMBAT_ELEVEN_THE_GANG_AND_THE_TRUCK_12_6_26.md
 
+ECONOMY TEN (economy-ten-01gkdyuw): 12/6 LATEST -- BUILD 12/6z - PRICES SWING HARD, THE STALL SAYS WHY, BUILT, NOT YET SEEN. Its block is
+handoffs/ECONOMY_TWO.md. Rule 528(b): a trade good's price at a town swings (short x1.6-2.6, glut x0.4-0.65, a cut road x2 from the canon
+war and FACTIONS TWO's feuds, a robbed caravan x1.6, the season), the stall says why ('The road to the Remnants is cut: hides doubled.')
+and the feed posts the two biggest a day; 521 the rounds' pool row; 522 the meat priced on WORLD 27's cut by the beast's kilo (stand-ins
+retired; mystery meat at the stew vendors, refused by the Church); UI NINE's green line (sell_green_at) and PERKS SIX's clinic prices
+held in the one table (my duplicates of both retired before they shipped). Gate PRICES SWING HARD 13/0. VOTE economy10-prices-swing-hard-12-6.
+
 ECONOMY NINE (economy-nine-01gkdyuu): 12/6 LATEST -- BUILD 12/6b - THE DOG'S PRICE CHECKED, THE PLACES BESIDE PRICED (8f7fa8d1f), BUILT, NOT YET
 SEEN. Its block is handoffs/ECONOMY_TWO.md. The kennel's dog against Battle Brothers' kennel: the kennel is theirs exactly (every delivery, 0.75,
 small and middle towns), the worth ours by realism (41, 2.05x their 200 at ten to one; 31 at a kennel), kept (A), his letter B on the card; the one
