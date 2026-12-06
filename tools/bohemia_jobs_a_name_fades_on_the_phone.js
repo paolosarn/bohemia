@@ -7,6 +7,10 @@
 //   A NEW COMPANY IS A STRANGER: the old company's town bar, a client it pushed away, a finished job still on its way to its town and the
 //   fade's day are in the records, a save is made; the page is opened again and NEW GAME is tapped twice on the title (the second tap
 //   confirms over a save); after the game's own forget and reload, the four records are gone (and CLOUT with them, as before).
+// RE-AIMED BY JOBS 7 12/6 (VAMILY rule 523(c): 'NO DAILY LOSS until he passes the first rank'): the fade stops at the first rank (250),
+//   so a name of 260 can no longer fall back under the town's 250 door. The fade is read where a name past a door CAN lose it: the
+//   company at 1060 (past PROFESSIONALS), five days, a step: 1045, and Caravans (a big house, rule 506(b)) says THE BOSSES TALK AT 1050
+//   again; and a nobody at 100 loses nothing in five days (nobody.c0, nobody.c1).
 // Writes <out>/name_fades_<tag>.json.
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -31,15 +35,18 @@ async function walk(shape) {
     /* THE FADE */
     row.fade = await fr.evaluate(() => { const out = {};
       try { loopClose(); } catch (e) {} LOOP.held = [];
-      localStorage.setItem('bohemia.renown.v1', JSON.stringify({ score: 260, keys: [], log: [] })); localStorage.removeItem('bohemia.clout.fade.v1');
+      /* JOBS 7 (rule 523(c)): a nobody first: 100, five days, a step: nothing taken */
+      localStorage.setItem('bohemia.renown.v1', JSON.stringify({ score: 100, keys: [], log: [] })); localStorage.removeItem('bohemia.clout.fade.v1');
+      BohemiaJobKinds.step(); out.nobody = { c0: BohemiaRenown.score(), day0: loopDay() }; for (let k = 0; k < 5; k++) advance(24 * 60); BohemiaJobKinds.step(); out.nobody.c1 = BohemiaRenown.score(); out.nobody.day1 = loopDay();
+      localStorage.setItem('bohemia.renown.v1', JSON.stringify({ score: 1060, keys: [], log: [] })); localStorage.removeItem('bohemia.clout.fade.v1');
       BohemiaJobKinds.step(); out.day0 = loopDay(); out.c0 = BohemiaRenown.score();
       for (let k = 0; k < 5; k++) advance(24 * 60); out.day1 = loopDay();   /* five days on the clock, a day at a time */ out.c1before = BohemiaRenown.score();   /* the clock alone moves nothing until he moves */
       BohemiaJobKinds.step(); out.c1 = BohemiaRenown.score(); out.faded = window.__NAME_FADED | 0;
       BohemiaJobKinds.step(); out.c1again = BohemiaRenown.score();   /* a second step the same day takes nothing more */
       return out; });
-    /* a town's board, with a finger (JOBS 4 12/4, rule 506(b): Caravans is a big house, shut to a name under 1050; a town's three-skull
-       work is what 250 opens, so the fade is read there) */
-    const tn = 'Anarchists', dd = row.fade.day1;
+    /* a big house's board, with a finger (JOBS 7 12/6, rule 523(c): the fade never takes a name under the first rank, so the door it can
+       shut again is a big house's, rule 506(b): Caravans, shut to a name under 1050) */
+    const tn = 'Caravans', dd = row.fade.day1;
     await fr.evaluate(([n, x]) => { try { loopClose(); } catch (e) {} const b = ctBases()[n]; travelStop(); city.x = b.x; city.y = b.y; townTap({ name: n, x: b.x, y: b.y }); }, [tn, dd]);
     await waitFor(() => fr.evaluate(() => !!(LOOP.frame && LOOP.frame.style.display === 'block' && LOOP.ready)), 60000);
     if (await fr.evaluate(() => !!(window.MEET && MEET.up))) await fr.evaluate(() => { const b = document.querySelector('#meetcard [data-meet="back"]'); if (b) b.click(); });
@@ -47,7 +54,7 @@ async function walk(shape) {
     await waitFor(() => sf.evaluate((n) => !!(BohemiaSettlement.state.place && BohemiaSettlement.state.place.name === n), tn), 20000);
     for (let k = 0; k < 4; k++) { const xy = await sf.evaluate(() => BohemiaSettlement.where('board')), hb = await sfH.boundingBox(), iw = await sf.evaluate(() => [innerWidth, innerHeight]);
       if (xy) await page.touchscreen.tap(hb.x + xy.x * hb.width / (iw[0] || hb.width), hb.y + xy.y * hb.height / (iw[1] || hb.height));
-      if (await waitFor(() => sf.evaluate(() => BohemiaSettlement.state.open === 'board' && document.querySelectorAll('#sheet button.act.client').length > 0), 8000)) break; }
+      if (await waitFor(() => sf.evaluate(() => BohemiaSettlement.state.open === 'board' && (document.querySelectorAll('#sheet button.act.client').length > 0 || !!document.querySelector('#sheet .waits'))), 8000)) break; }   /* JOBS 7: a shut big house shows its line and no client */
     await page.waitForTimeout(800);
     row.fade.label = await sf.evaluate(() => { const e = document.querySelector('#sheet .waits'); return e ? e.textContent : null; });
     row.fade.png = await shot('fade_board');

@@ -127,7 +127,7 @@ const drive = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
     if (SHOT) await page.screenshot({ path: path.join(SHOT, 'kept.png') });
     const nx = await fr.evaluate(() => { DAY.nextDay(); daySync(); return BohemiaCompanyGoals.view().offer.map(o => o.id); });
     ok('G4 a place put down in a fight of his own: +' + k.place + ' for the place, then the goal kept +' + k.kept + '; ' + (k.said && k.said.who) + ' says "' + (k.said && k.said.line) + '" (' + (k.said && k.said.tag) + '); the same day ' + k.offer + ' offered; the next day: ' + nx.join(', '),
-      k.place === 10 && k.kept === 100 && !!(k.said && k.said.tag === TAB.words.tag_kept && k.said.line.indexOf(row.kept) === 0 && /\+100 FOLLOWERS/.test(k.said.line)) && k.offer === 0 && !k.held && nx.length > 0 && nx.indexOf('razed-own') < 0);
+      k.place === 20 /* JOBS 7 12/6 (rule 523(a)): a won fight naming no men pays its least, 10, and the place's 10 on top */ && k.kept === 100 && !!(k.said && k.said.tag === TAB.words.tag_kept && k.said.line.indexOf(row.kept) === 0 && /\+100 FOLLOWERS/.test(k.said.line)) && k.offer === 0 && !k.held && nx.length > 0 && nx.indexOf('razed-own') < 0);
   } catch (e) { ok('the run [' + String(e && e.stack || e).slice(0, 300) + ']', false); }
   ok('G5 nothing threw', !errs.length, errs.slice(0, 3).join(' | '));
   try { await d.close(); } catch (e) {}

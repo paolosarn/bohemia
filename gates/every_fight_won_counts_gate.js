@@ -26,6 +26,10 @@
    asks engine/bohemia_renown.js fightEnd, Battle Brothers' own end of a fight (tactical_state.nut): won +5, won against a place +10 in
    its place (the hand-over's place, stamped with the fight), a run for the edge or a fight lost -15, a pull-back from the lineup 0;
    the card's sum is the job's +25 and each fight's row. C2 now pays +5, +5, +15 is +5; C2b runs the other rows on the same lifted hook.
+   RE-AIMED BY JOBS 7 12/6 (VAMILY rule 523, MORE FOLLOWERS): a won fight pays by who stood against him (the outcome's foes: each
+   man's Battle Brothers worth, engine/bohemia_renown.js wonFight), never under 10; a place its worth and +10 on top; the card's sum is
+   the job done by its skulls and each fight by its band (bandWorth). C2's fights carry their men (4, 2 and 3 thugs: 10 each, the least);
+   C2b's plain fight after the place carries six raiders (25).
    node gates/every_fight_won_counts_gate.js        COUNTS_FILES=1 the files and the node leg only
    ========================================================================== */
 'use strict';
@@ -42,9 +46,9 @@ const STAMP = (CW.split('\n').filter(l => /FIGHT_STAMP = String\(msg\.why/.test(
 /* C1 */
 { const c1 = [/var FIGHT_STAMP = null;/.test(CW) && !!STAMP && /__EVERY_FIGHT_WON_COUNTS__/.test(CW),
     /BohemiaRenown\.fightEnd\(oc, FIGHT_STAMP \|\|/.test(HOOK) && /\{ place: FIGHT_AT_PLACE \}/.test(HOOK) && /FIGHT_AT_PLACE = !!msg\.place;/.test(STAMP),
-    /cloutOf\('civilian_contract_done'\) \+ Math\.round\(fame\) \+ places/.test(JK) && /fight_won: 5, place_destroyed: 10, retreat: -15/.test(RN),
+    /var cl = doneG \+ Math\.round\(fame\) \+ places/.test(JK) && /jobGain\('civilian_contract_done', job\.skulls\)/.test(JK) && /BohemiaJobDanger\.bandWorth\(f\.band\)/.test(JK) && /fight_won: 10, place_destroyed: 10, retreat: -15/.test(RN),   /* JOBS 7 (rule 523) */
     /__THE_CARD_S_PLACE_IS_THE_FIGHT_S__/.test(JK) && /rollDistrict: dzSet \? dz : undefined/.test(JK) && /district: msg\.rollDistrict !== undefined \? msg\.rollDistrict : msg\.district/.test(DG)];   /* 11/21 (A JOB THAT CHANGES AFTER THE YES): a card's place with no district hands over none (null), and the roll honours it */
-  ok('C1 the files: each fight handed over is stamped (and whether it is against a place), the fight\'s CLOUT is keyed by its stamp, the card\'s sum reads the same gains (the job +25, five a fight won, ten a place: Battle Brothers\'); a job\'s fight rolls who comes at the card\'s own place', c1.every(Boolean), c1.map(b => b ? 1 : 0).join('')); }
+  ok('C1 the files: each fight handed over is stamped (and whether it is against a place), the fight\'s CLOUT is keyed by its stamp, the card\'s sum reads the same gains (rule 523: the job by its skulls, each fight by its band, ten a place on top); a job\'s fight rolls who comes at the card\'s own place', c1.every(Boolean), c1.map(b => b ? 1 : 0).join('')); }
 
 /* C2: the hook and the stamp, lifted out and run on the real CLOUT file */
 function play(hook) {
@@ -53,7 +57,7 @@ function play(hook) {
   vm.runInContext('var FIGHT_STAMP = null; var FIGHT_AT_PLACE = false; var __t = 1000; Date.now = function () { return __t; };' +
     'function handOver(msg) { ' + STAMP + ' }' +
     'function end(d) { ' + hook + ' }', W);
-  const won = (n) => ({ type: 'BOHEMIA_CITY_COMBAT_END', at: null, outcome: { result: 'win', victory: true, dead: n, fled: 0, alive: 0 } });
+  const won = (n) => ({ type: 'BOHEMIA_CITY_COMBAT_END', at: null, outcome: { result: 'win', victory: true, dead: n, fled: 0, alive: 0, foes: Array.from({ length: n }, () => ({ xp: 150 })) } });   /* JOBS 7: n thugs */
   const out = [];
   [[4, { gx: 12, gy: 30 }], [2, { gx: 40, gy: 7 }], [3, { gx: 40, gy: 7 }]].forEach(([n, at], i) => {
     W.__t = 1000 + i * 60000; vm.runInContext('__t = ' + W.__t, W);
@@ -65,8 +69,8 @@ function play(hook) {
 }
 { let now = null, plant = null, err = null;
   try { now = play(HOOK); plant = play(HOOK.replace(/FIGHT_STAMP \|\| \(d\.at && typeof d\.at === 'object' \? JSON\.stringify\(d\.at\) : d\.at\) \|\| Date\.now\(\)/, 'd.at || Date.now()')); } catch (e) { err = String(e.message).slice(0, 160); }
-  ok('C2 the hook and the stamp, lifted out and run on the real CLOUT file: three fights handed over at map spots, each won against 4, 2 and 3 men: +5, +5, +5 (a fight, never a man), the same end message twice pays once; planted (the old key, the spot) the second and third pay nothing',
-    !err && JSON.stringify(now) === JSON.stringify([5, 5, 0, 5]) && JSON.stringify(plant) === JSON.stringify([5, 0, 0, 0]), err || ('now ' + JSON.stringify(now) + ' | planted ' + JSON.stringify(plant))); }
+  ok('C2 the hook and the stamp, lifted out and run on the real CLOUT file: three fights handed over at map spots, each won against 4, 2 and 3 thugs: +10, +10, +10 (rule 523: the least a won fight pays, never five a man), the same end message twice pays once; planted (the old key, the spot) the second and third pay nothing',
+    !err && JSON.stringify(now) === JSON.stringify([10, 10, 0, 10]) && JSON.stringify(plant) === JSON.stringify([10, 0, 0, 0]), err || ('now ' + JSON.stringify(now) + ' | planted ' + JSON.stringify(plant))); }
 
 /* C2b (JOBS 4 12/4, rule 506(e)): the rest of Battle Brothers' end of a fight, on the same lifted hook and the real CLOUT file */
 { let got = null, err = null;
@@ -80,14 +84,14 @@ function play(hook) {
     got = {
       place: one({ why: 'contract:jb-root:leg0', place: true }, { result: 'win', victory: true, dead: 5, alive: 0 }),
       seat: one({ why: 'take:Reds', place: true }, { result: 'win', victory: true, dead: 6, alive: 0 }),
-      after: one({ why: 'road:band' }, { result: 'win', victory: true, dead: 3, alive: 0 }),
+      after: one({ why: 'road:band' }, { result: 'win', victory: true, dead: 6, alive: 0, foes: Array.from({ length: 6 }, () => ({ xp: 250 })) }),   /* JOBS 7: six raiders, 25 */
       retreat: one({ why: 'road:band' }, { result: 'retreat', retreated: true, victory: false, dead: 1, alive: 4 }),
       lost: one({ why: 'road:band' }, { result: 'loss', victory: false, dead: 0, alive: 5 }),
       walked: one({ why: 'road:band' }, { result: 'win', victory: true, dead: 1, alive: 3 }),
       pulled: one({ why: 'road:band' }, { result: 'withdrew', withdrew: true, victory: false, dead: 0, alive: 5 }) };
   } catch (e) { err = String(e.message).slice(0, 160); }
-  ok('C2b the rest of Battle Brothers\' end of a fight, on the same hook: a place put down +10 (in place of the 5), a seat taken +10, the next plain fight +5 (the place does not stick), a run for the edge -15, a fight lost -15, a walk out with their men up -15, a pull-back from the lineup 0',
-    !err && JSON.stringify(got) === JSON.stringify({ place: 10, seat: 10, after: 5, retreat: -15, lost: -15, walked: -15, pulled: 0 }), err || JSON.stringify(got)); }
+  ok('C2b the rest of the end of a fight, on the same hook (rule 523): a place put down +20 (its least 10 and the place\'s 10 on top), a seat taken +20, the next plain fight against six raiders +25 (the place does not stick), a run for the edge -15, a fight lost -15, a walk out with their men up -15, a pull-back from the lineup 0',
+    !err && JSON.stringify(got) === JSON.stringify({ place: 20, seat: 20, after: 25, retreat: -15, lost: -15, walked: -15, pulled: 0 }), err || JSON.stringify(got)); }
 
 if (process.env.COUNTS_FILES) done();
 

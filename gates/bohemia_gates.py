@@ -10502,6 +10502,13 @@ GATES = [
     ('THE NAME GOES BOTH WAYS', ['node', 'gates/the_name_goes_both_ways_gate.js'],
      "JOBS 5 gate, 12/4 (EYES 4 ask row 832: Battle Brothers' renown under zero, FLAKES / A JOKE / RATS, the minstrel on every change), registered by JOBS 6 12/5 "
      "(it was never in this table). About 2 min", True),
+    ('MORE FOLLOWERS', ['node', 'gates/more_followers_gate.js'],
+     "JOBS 7 gate, 12/6 (VAMILY rule 523, Paolo 12/6: 'I appreciate the thought of the thresholds... I feel like I could have more followers based on the stuff "
+     "that I did'; the coordinator's default A, about x3). M1 renown.json's 523 numbers and the thresholds as they were; M2 the engine run (a won fight 10 to 40 by its "
+     "men's Battle Brothers worth, a champion +15, a boss +50, a place +10 on top, a job 50/65/80 by its skulls); M3 no fade before the first rank; M4 523(g)'s pace "
+     "(+85 a job, 450 in 6 jobs, 1,500 in 20); M5 every gain says itself on the feed; M6 the hooks; M7 planted; P1 on his phone, the demo and the alpha: a real road "
+     "fight, the end screen's '+N FOLLOWERS' first, LEAVE adds N, the FEED page carries it; a two-skull job +65 (records/BOHEMIA_JOBS_SEVEN_MORE_FOLLOWERS_12_6_26.md). "
+     "MORE_FILES=1 the node legs. About 3 min", True),
     ('THE TIME OF NIGHT', ['node', 'gates/the_time_of_night_gate.js'],
      "WORLD 19 gate, 11/30 (WORLD 17's NEXT: 'lit at dusk, most houses dark past one in the morning, the gangs' blocks and the Strip on all night, the fires last "
      "longest'; rules 485(a), 482(b), 480(c), 495). The map's one lights picture keeps the hour, edited in place a budget a frame (no repaint, no second layer). "

@@ -20,6 +20,10 @@
      N4  nothing threw
    RE-AIMED BY JOBS 4 12/4 (rule 506(e) with 495(b)): the day's -3 moved from job_clout.json fade to renown.json gains.day, the one
    renown table; fadeName reads it through BohemiaRenown; TUNING's row is renown.day.
+   RE-AIMED BY JOBS 7 12/6 (VAMILY rule 523(c), Paolo 12/6, MORE FOLLOWERS: 'NO DAILY LOSS until he passes the first rank'): the fade
+   runs only past the first rank (250) and stops there (engine/bohemia_renown.js fade, renown.json fade_from_rank), so a town's 250 door
+   never shuts again by time; N3 reads the fade where a door can shut again: 1060, five days, a step: 1045, and Caravans (a big house)
+   says THE BOSSES TALK AT 1050; and a nobody at 100 keeps 100.
    node gates/a_name_fades_gate.js        NAME_FILES=1 the files and the node leg only
    ========================================================================== */
 'use strict';
@@ -40,7 +44,7 @@ const FORGET = ['bohemia.relations.v1', 'bohemia.haggle.v1', 'bohemia.job.settle
   const n1 = [F.value === 3 && /bb_all\/1679/.test(F.source || '') && /Daily Renown Decay\|\|<span style="color:red">-3/.test(wiki),
     rowOf('renown.day') === '-3' && JC.fade === undefined,   /* JOBS 4 12/4 (rule 495(b)): the day's -3 lives in renown.json gains.day, the one table */
     /function fadeName\(\)/.test(JK) && /try \{ fadeName\(\); \} catch \(e\) \{\}/.test(JK) && /RN\.add\(-n, 'the name fades', null\)/.test(JK),
-    /per = -\(\+G\.day \|\| 0\)/.test(JK) && !/clout_fade/.test(SH) && /function waits\(name, tier, day\)/.test(SH) && /BohemiaBoardShelf\.waits\(S\.place\.name, S\.place\.tier, buildDay\(\)\)/.test(SS),
+    /per = -\(\+G\.day \|\| 0\)/.test(JK) && !/clout_fade/.test(SH) && /function waits\(name, tier, day\)/.test(SH) && /WS = waits\(place\.name, place\.tier, day\)/.test(SH) && /BohemiaBoardShelf\.talk\(S\.place, buildDay\(\)/.test(SS),   /* JOBS 6 12/5 (rule 495(b)): the line is worked out in the board's own module (talk() asks waits), the town screen draws it; was the page's own call */
     FORGET.every(k => fl.indexOf("'" + k + "'") >= 0)];
   ok('N1 the files: 3 CLOUT a day (the wiki\'s Daily Renown Decay -3, read out of the tarball), TUNING\'s row, the step fades it, the shelf hands the number, the board works out its own line, and a new game forgets the towns\' bars, the pushed-away clients, the settled queue and the fade\'s day', n1.every(Boolean), n1.map(x => x ? 1 : 0).join('')); }
 
@@ -70,12 +74,13 @@ function walk(args, tag) {
 try {
   const runs = [walk([], 'gate_demo'), walk(['--alpha'], 'gate_alpha')], rows = [], errs = [];
   runs.forEach(r => r.walks.forEach(w => { rows.push(w); (w.errs || []).forEach(e => errs.push(e)); }));
-  const bad = rows.filter(w => w.err || !w.fade || w.fade.c0 !== 260 || w.fade.c1before !== 260 || w.fade.day1 - w.fade.day0 !== 5 || w.fade.c1 !== 245 || w.fade.c1again !== 245 ||
-    !/MORE WORK HERE AT 250 FOLLOWERS/.test(w.fade.label || '')   /* JOBS 2 11/22: the count's word is FOLLOWERS (rule 470(b)) */ || !w.forget ||
+  const bad = rows.filter(w => w.err || !w.fade || w.fade.c0 !== 1060 || w.fade.c1before !== 1060 || w.fade.day1 - w.fade.day0 !== 5 || w.fade.c1 !== 1045 || w.fade.c1again !== 1045 ||
+    !w.fade.nobody || w.fade.nobody.c0 !== 100 || w.fade.nobody.c1 !== 100 || w.fade.nobody.day1 - w.fade.nobody.day0 !== 5 ||   /* JOBS 7 (rule 523(c)) */
+    !/BOSSES TALK AT 1050/.test(w.fade.label || '')   /* JOBS 7: a big house's door shuts again under 1050 */ || !w.forget ||
     (w.alpha ? !w.forget.workshop : (!w.forget.saved || !FORGET.every(k => w.forget.before[k] && !w.forget.after[k]))));   /* the workshop has no title: NEW GAME is the demo's */
-  ok('N3 on his phone, the demo and the alpha, upright and sideways: 260 CLOUT, five days on the map\'s clock and a step: 245, and a town\'s board (Caravans is a big house since rule 506(b)) says MORE WORK HERE AT 250 CLOUT; the old company\'s four records over a save, NEW GAME tapped twice on the demo: all four gone (the alpha, the workshop, has no title: it opens on VOTE)',
+  ok('N3 on his phone, the demo and the alpha, upright and sideways (rule 523(c)): a nobody at 100 keeps 100 over five days; 1060 FOLLOWERS, five days on the map\'s clock and a step: 1045, and Caravans\' board (a big house) says THE BOSSES TALK AT 1050 again; the old company\'s four records over a save, NEW GAME tapped twice on the demo: all four gone (the alpha, the workshop, has no title: it opens on VOTE)',
     rows.length === 4 && !bad.length,
-    rows.map(w => (w.alpha ? 'alpha ' : 'demo ') + (w.shape === 'phone_portrait' ? 'up' : 'side') + ': ' + (w.err ? 'ERR ' + w.err : 'day ' + w.fade.day0 + ' -> ' + w.fade.day1 + ', CLOUT ' + w.fade.c0 + ' -> ' + w.fade.c1 + ' [' + w.fade.label + ']' + (w.forget.workshop ? '; no title (the workshop)' : '; new game: ' + FORGET.filter(k => !w.forget.after[k]).length + '/4 gone'))).join(' | '));
+    rows.map(w => (w.alpha ? 'alpha ' : 'demo ') + (w.shape === 'phone_portrait' ? 'up' : 'side') + ': ' + (w.err ? 'ERR ' + w.err : 'nobody ' + (w.fade.nobody ? w.fade.nobody.c0 + ' -> ' + w.fade.nobody.c1 : '?') + '; day ' + w.fade.day0 + ' -> ' + w.fade.day1 + ', FOLLOWERS ' + w.fade.c0 + ' -> ' + w.fade.c1 + ' [' + w.fade.label + ']' + (w.forget.workshop ? '; no title (the workshop)' : '; new game: ' + FORGET.filter(k => !w.forget.after[k]).length + '/4 gone'))).join(' | '));
   ok('N4 nothing threw', !errs.length, errs.slice(0, 3).join(' | '));
 } catch (e) { ok('the phone legs ran', false, String(e && e.message || e).slice(0, 300)); }
 done();

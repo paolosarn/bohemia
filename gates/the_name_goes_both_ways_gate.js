@@ -43,12 +43,13 @@ function engine(minstrel) { const st = {}, W = { localStorage: { getItem: k => (
   const sold = engine(); sold.fromAct('betray_contract', 'j'); const so = { score: sold.score(), band: sold.band().word, slots: sold.slots(), pay: sold.payMult(), next: sold.band().next };
   const words = [0, -75, -99, -100, -249, -250, -499, -500, -900].map(v => v + ':' + at(v).band().word).join(' ');
   const M = engine(true); M.add(100, 'a', 'a'); const m1 = M.score(); M.fromAct('fail_civilian_contract', 'f'); const m2 = M.score();
-  const F = engine(); F.add(2, 'x', 'x'); const f1 = F.fade(3); const f2 = F.score(); const f3 = F.fade(3); F.fromAct('cancel_contract', 'c'); const f4 = F.score(); const f5 = F.fade(3); const f6 = F.score();
+  /* JOBS 7 12/6 (rule 523(c)): the fade runs only past the first rank (250) and stops there: a name of 252 fades 2 to 250, then no more */
+  const F = engine(); F.add(252, 'x', 'x'); const f1 = F.fade(3); const f2 = F.score(); const f3 = F.fade(3); F.add(-250, 'y', 'y'); F.fromAct('cancel_contract', 'c'); const f4 = F.score(); const f5 = F.fade(3); const f6 = F.score();
   const H = engine(); H.fromAct('betray_contract', 'h'); const hv = H.have(); const H0 = engine(); H0.add(40, 'x', 'x');
   ok('B2b what a screen says he has: a debt "' + hv + '", a name of 40 "' + H0.have() + '"', hv === '0 · FLAKES' && H0.have() === 40);
-  ok('B2 THE ENGINE, run: a nobody sold out ' + JSON.stringify(so) + '; ' + words + '; the minstrel +100 -> ' + m1 + ', a failed job -> ' + m2 + '; the fade from 2 takes ' + f1 + ' to ' + f2 + ', at 0 takes ' + f3 + ', a drop -> ' + f4 + ', in debt the fade takes ' + f5 + ' (' + f6 + ')',
+  ok('B2 THE ENGINE, run: a nobody sold out ' + JSON.stringify(so) + '; ' + words + '; the minstrel +100 -> ' + m1 + ', a failed job -> ' + m2 + '; the fade from 252 (rule 523(c): only past the first rank) takes ' + f1 + ' to ' + f2 + ', at 250 takes ' + f3 + ', a drop -> ' + f4 + ', in debt the fade takes ' + f5 + ' (' + f6 + ')',
     so.score === -200 && so.band === 'FLAKES' && so.slots === 0 && so.pay === 1 && words === '0:NOBODY -75:NOBODY -99:NOBODY -100:FLAKES -249:FLAKES -250:A JOKE -499:A JOKE -500:RATS -900:RATS'
-      && m1 === 115 && m2 === 29 && f1 === 2 && f2 === 0 && f3 === 0 && f4 === -100 && f5 === 0 && f6 === -100); }
+      && m1 === 115 && m2 === 29 && f1 === 2 && f2 === 250 && f3 === 0 && f4 === -100 && f5 === 0 && f6 === -100); }
 
 /* B3 */
 { const JK = T('slices/bohemia_job_kinds.js'), PH = T('slices/bohemia_phone.js'), SS = T('slices/BOHEMIA_SETTLEMENT_SCREEN.html'), SH = T('slices/bohemia_board_shelf.js'), UM = T('slices/bohemia_ui_materials.js');

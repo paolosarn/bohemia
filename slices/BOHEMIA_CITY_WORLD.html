@@ -23304,8 +23304,10 @@ window.addEventListener('message', function(ev){
 window.addEventListener('message', function(ev){ var d = ev && ev.data; if(!d || d.type !== 'BOHEMIA_CITY_COMBAT_END') return;
   /* __CLOUT__ (RUN TWO [the camp and the retinue], rule 151(d)): a fight won raises the company's name (draft, TUNING).
      JOBS 4 12/4 __RENOWN_AT_BATTLE_BROTHERS_PACE__ (rule 506(e)): no longer five a man beaten: Battle Brothers' own end of a fight
-     (engine/bohemia_renown.js fightEnd, renown.json gains): won +5, won against a place +10 in its place, a run for the edge or a
-     fight lost -15, a pull-back from the lineup nothing */
+     (engine/bohemia_renown.js fightEnd, renown.json gains): a run for the edge or a fight lost -15, a pull-back from the lineup nothing.
+     JOBS 7, MORE FOLLOWERS (rule 523(a)(d)): a won fight pays by who stood against him (the outcome's foes, the shell's from the
+     fight's own report: 10 for an easy one to 40 for a hard one, a champion and a boss more), a place its row on top, and the feed
+     says it with where (the end screen said the same number before he left) */
   /* __EVERY_FIGHT_WON_COUNTS__ (JOBS 11/20, rule 461; the card's 'Your name: about +N CLOUT' against a job played on AUTO): the key
      that keeps one fight from paying twice was the fight's map spot, and a job's fight sends it as an object ({gx, gy}), so every
      key read 'fight:[object Object]' and only the company's FIRST won fight ever paid its five a man (measured on the demo: a job's
@@ -70266,6 +70268,7 @@ window.BOHEMIA_FEED = (function(){
     company: function(q){ q = q || {}; q.account = 'company'; return E ? E.read(q) : []; },
     fire: fire,
     shownTown: shownTown,   /* the name a post prints for a place (row 609: never the canon key of his own) */
+    where: function(){ try { var c = ctx(); return c.town || c.district || null; } catch(_e){ return null; } },   /* JOBS 7, MORE FOLLOWERS (rule 523(d)): where he is, as a post names it, for a gain that says where it happened */
     ready: function(){ return !!(E && booted); },
     stats: function(){ return E ? E.stats() : null; },
     kinds: function(){ return E ? E.kinds() : []; },

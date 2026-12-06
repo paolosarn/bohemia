@@ -45,6 +45,12 @@
          the board opened by a finger, the keeper's 'come back when people know your name' on the glass, the line THE BOSSES TALK AT 1050,
          none of the bosses' work; a town serves the same new company; at PROFESSIONALS the same big house is open, one job at a time
      P2  nothing threw
+   RE-AIMED BY JOBS 7 12/6 (VAMILY rule 523, MORE FOLLOWERS, Paolo 12/6: 'I appreciate the thought of the thresholds... I feel like I
+   could have more followers based on the stuff that I did'; newest date wins over 506(e)'s 'exactly'): THE THRESHOLDS STAY (H1, H2,
+   P1 unchanged), THE GAINS GROW. R1 now holds the rows 523 kept at the wiki's number (the losses, the place, the ambition, the day) and
+   the two it moved at its default (a job done 50, a won fight's least 10); R2 and R4 run the new numbers (a won fight that names no men
+   pays its least, a place that and +10 on top, a job done 50); R5 plays 523(g)'s own case (a three-day job, an easy and a middling
+   fight: +85 before the first rank, +76 after, 450 in 6 jobs, 1,500 in 20); the whole of 523 is gates/more_followers_gate.js.
    node gates/the_name_at_battle_brothers_pace_gate.js        NAME_PACE_FILES=1 the node legs only
    ========================================================================== */
 'use strict';
@@ -65,10 +71,12 @@ const ENEM = J('records/target/bb/bohemia_enemies.json'), CLK = J('records/targe
   const row = (re) => { const m = wiki.split('\n').filter(l => re.test(l))[0]; if (!m) return null; const v = m.split('||')[1] || ''; const n = v.replace(/<[^>]+>/g, '').trim(); return n ? +n.replace('+', '') : null; };
   const W = { day: row(/^\|Daily Renown Decay/), retreat: row(/^\|Retreat from Combat/), civilian_contract_poor: row(/Poorly Completed/), fail_civilian_contract: row(/^\|Failing a/), cancel_contract: row(/^\|Canceling a/),
     betray_contract: row(/^\|Betrayal on/), fight_won: row(/^\|Winning a Fight/), place_destroyed: row(/^\|Destroying a Location/), civilian_contract_done: row(/\]\] Completed\|\|/), ambition: row(/Ambition\]\] Completed/) };
-  const mism = Object.keys(W).filter(k => W[k] == null || G[k] !== W[k]).map(k => k + ' ours ' + G[k] + ' wiki ' + W[k]);
+  /* JOBS 7 12/6 (rule 523): the two rows 523 moved, at its default; every other row the wiki's own */
+  const MOVED = { civilian_contract_done: 50, fight_won: 10 };
+  const mism = Object.keys(W).filter(k => W[k] == null || G[k] !== (k in MOVED ? MOVED[k] : W[k])).map(k => k + ' ours ' + G[k] + ' wiki ' + W[k] + (k in MOVED ? ' (523: ' + MOVED[k] + ')' : ''));
   const first = (ENG.match(/gains: \{[^}]*\}/) || [''])[0], firstOk = Object.keys(W).every(k => new RegExp('\\b' + k + ': ' + String(G[k]).replace('-', '\\-') + '\\b').test(first)) && !/fight_won_per_enemy/.test(first);
-  ok('R1 THE TABLE: renown.json\'s gains are the wiki\'s Renown table row for row (' + Object.keys(W).map(k => k + ' ' + G[k]).join(', ') + '), read out of the tarball; the engine\'s first-frame copy is the file',
-    !!wiki && !mism.length && firstOk && /bb_all\/1679_Renown/.test(RNJ.gains.source) && /tactical_state\.nut/.test(RNJ.gains.source), mism.join(' | ') + (firstOk ? '' : ' | first-frame copy differs')); }
+  ok('R1 THE TABLE: renown.json\'s gains are the wiki\'s Renown table row for row (' + Object.keys(W).map(k => k + ' ' + G[k] + (k in MOVED ? ' (wiki ' + W[k] + ', rule 523)' : '')).join(', ') + '), read out of the tarball, but the two rule 523 grew; the engine\'s first-frame copy is the file',
+    !!wiki && !mism.length && firstOk && /bb_all\/1679_Renown/.test(RNJ.gains.source) && /tactical_state\.nut/.test(RNJ.gains.source) && /rule 523/.test(RNJ.gains.source), mism.join(' | ') + (firstOk ? '' : ' | first-frame copy differs')); }
 
 /* R2 */
 function engine() { const store = {}, W = { localStorage: { getItem: k => (store[k] == null ? null : store[k]), setItem: (k, v) => { store[k] = String(v); } } };
@@ -83,19 +91,19 @@ function engine() { const store = {}, W = { localStorage: { getItem: k => (store
     dropped: d(() => R.fromAct('cancel_contract', 'j4')), sold: d(() => R.fromAct('betray_contract', 'j5')), ambition: d(() => R.gain('ambition', 'amb:1')),
     card: R.fightGain({ result: 'win', victory: true }, { place: true }) };
   const W2 = engine(); W2.BohemiaRenown.add(50, 'x', 'x'); W2.BohemiaRenown.fromAct('betray_contract', 'z'); const floor = W2.BohemiaRenown.score();
-  ok('R2 THE ENGINE, run: ' + JSON.stringify(got) + '; a company of 50 sold out stands at ' + floor + ' (Battle Brothers keeps the debt)',
-    JSON.stringify(got) === JSON.stringify({ won: 5, again: 0, place: 10, retreat: -15, lost: -15, walked: -15, pulled: 0, done: 25, poor: -25, failed: -75, dropped: -100, sold: -200, ambition: 100, card: 10 }) && floor === -150); }
+  ok('R2 THE ENGINE, run (rule 523): ' + JSON.stringify(got) + '; a company of 50 sold out stands at ' + floor + ' (Battle Brothers keeps the debt)',
+    JSON.stringify(got) === JSON.stringify({ won: 10, again: 0, place: 20, retreat: -15, lost: -15, walked: -15, pulled: 0, done: 50, poor: -25, failed: -75, dropped: -100, sold: -200, ambition: 100, card: 20 }) && floor === -150); }   /* JOBS 7 (rule 523): a won fight that names no men pays its least (10), a place that and +10 on top, a job done 50 */
 
 /* R3 (JOBS 5 12/4: the head-paid lines read bats(n) since ECONOMY SEVEN 12/4 made one way to say batteries; the leg read the old wording) */
 { const hook = (CW.split('\n').filter(l => /BohemiaRenown\.fightEnd\(/.test(l))[0] || '');
   const r3 = [/BohemiaRenown\.fightEnd\(oc, FIGHT_STAMP \|\|[^;]*\{ place: FIGHT_AT_PLACE \}\)/.test(hook) && !/BohemiaRenown\.fightWon\(/.test(CW),
     /FIGHT_STAMP = String\(msg\.why \|\| 'fight'\) \+ '@' \+ Date\.now\(\); FIGHT_AT_PLACE = !!msg\.place;/.test(CW) && /why: 'take:' \+ name, place: true,/.test(CW),
-    /place: !!\(extra && extra\.place\)/.test(JKS) && /\{ foe: L\.fight\.label \|\| null, place: L\.clout === 'place_destroyed' \}/.test(JKS) && /fight\(job, 'camp', job\.camp\.men, job\.foe, job\.what, \{ place: true \}\)/.test(JKS),
+    /place: !!\(extra && extra\.place\)/.test(JKS) && /\{ foe: L\.fight\.label \|\| null, place: L\.clout === 'place_destroyed'[,}]/.test(JKS) && /fight\(job, 'camp', job\.camp\.men, job\.foe, job\.what, \{ place: true \}\)/.test(JKS),
     /if \(!L\.fight\) BohemiaRenown\.add\(cg, String\(L\.clout\)/.test(JKS),
     /* JOBS 6 12/5 (rule 493(c)): an ambition kept pays in the rebuilt engine (the walk-era bark on the map is retired) */
     /R\.add\(amt, 'an ambition kept', 'ambition:' \+ g\.id\)/.test(fs.readFileSync(path.join(ROOT, 'engine/bohemia_ambitions.js'), 'utf8')) && /amt = \+g\.renown \|\| \(gains && \+gains\.ambition\)/.test(fs.readFileSync(path.join(ROOT, 'engine/bohemia_ambitions.js'), 'utf8')),
     /per = -\(\+G\.day \|\| 0\)/.test(JKS) && JC.fade === undefined,
-    /function settle\(job, act, nameAct\)/.test(JKS) && /BohemiaRenown\.fromAct\(nameAct \|\| act, job\.id\)/.test(JKS) && /lost\(job, [^;]*'betray_contract', o\.act \|\| null\)/.test(JKS) && /if \(o\.betray\) \{/.test(JKS),
+    /function settle\(job, act, nameAct\)/.test(JKS) && /BohemiaRenown\.fromAct\(nameAct \|\| act, job\.id, \{ skulls: job\.skulls \| 0, town: job\.from, title: job\.title \|\| null \}\)/.test(JKS) && /lost\(job, [^;]*'betray_contract', o\.act \|\| null\)/.test(JKS) && /if \(o\.betray\) \{/.test(JKS),
     (() => { const st = (KINDS.kinds.stolen.turns || []).find(t => t.id === 'better_offer'), so = st && st.leg.talk.opts.find(o => /Sell it/.test(o.t)), tu = KINDS.kinds.turn.legs.find(L => L.talk), go = tu && tu.talk.opts.find(o => /Give it back/.test(o.t));
       return !!so && so.betray === true && !so.act && !!go && go.betray === true && go.act === 'betray_contract' && go.go === 'paid' && go.pay > 0 && go.pay < 1; })(),
     /'Camp cleared: ' \+ job\.what \+ '\. Paid ' \+ bats\(n\) \+ ' \(' \+ heads \+ ' put down\)\.', true\)/.test(JKS) && /' put down on the road\. Paid ' \+ bats\(n\) \+ '\.', true\)/.test(JKS) && /settle\(job, \(whole \|\| n >= job\.pay\)/.test(JKS)];
@@ -110,13 +118,13 @@ function jobKinds(W) { const store = W.__store || {}; const ctx = Object.assign(
   const b = s(); K.settleJob({ id: 'gate-sold', from: 'Church' }, 'fail_civilian_contract', 'betray_contract'); out.sold = s() - b;
   const acts = (W.__JOB_SETTLED_ACTS || []).map(a => a.act + '/' + a.name).slice(-1)[0];
   ok('R4 A SETTLED JOB, run in the job kinds\' own file: ' + JSON.stringify(out) + '; the sold-out job\'s town takes ' + acts,
-    JSON.stringify(out) === JSON.stringify({ done: 25, poor: -25, failed: -75, dropped: -100, sold: -200 }) && acts === 'fail_civilian_contract/betray_contract'); }
+    JSON.stringify(out) === JSON.stringify({ done: 50, poor: -25, failed: -75, dropped: -100, sold: -200 }) && acts === 'fail_civilian_contract/betray_contract'); }   /* JOBS 7 (rule 523(b)): a job done 50 */
 
-/* R5 */
+/* R5 (JOBS 7 12/6, rule 523(g): the coordinator's own case, played by the pace tool on renown.json as it stands) */
 { let P = null; try { delete require.cache[require.resolve(path.join(ROOT, 'tools/bohemia_jobs_renown_pace.js'))]; const log = console.log; console.log = () => {}; try { P = require(path.join(ROOT, 'tools/bohemia_jobs_renown_pace.js')); } finally { console.log = log; } } catch (e) { P = null; }
-  const r = P && P.rows.find(x => x.at === 1050);
-  ok('R5 THE PACE: a job is worth ' + (P ? (G.civilian_contract_done + G.fight_won * P.fights_per_job).toFixed(1) : '?') + '; PROFESSIONALS after ' + (r && r.new_ours && r.new_ours.jobs) + ' jobs (Battle Brothers\' pace ' + (r && r.new_bb && r.new_bb.jobs) + '), the old gains ' + (r && r.old_ours && r.old_ours.jobs),
-    !!r && !!r.new_ours && !!r.new_bb && Math.abs(r.new_ours.jobs - r.new_bb.jobs) <= 0.15 * r.new_bb.jobs && r.old_ours.jobs * 3 <= r.new_bb.jobs + 3); }
+  const g = P && P.case_g;
+  ok('R5 THE PACE (rule 523(g)): a three-day job with an easy fight (' + (g && g.easy) + ') and a middling one (' + (g && g.middling) + '): +' + (g && g.before_rank) + ' before the first rank, +' + (g && g.after_rank) + ' after (Battle Brothers\' table +' + (g && g.bb_job) + ', x' + (g ? (g.before_rank / g.bb_job).toFixed(1) : '?') + '); 450 in ' + (g && g.now[450]) + ' jobs (was ' + (g && g.bb[450]) + '), 1,500 in ' + (g && g.now[1500]) + ' (was ' + (g && g.bb[1500]) + ')',
+    !!g && g.easy === 10 && g.middling === 25 && g.before_rank === 85 && g.after_rank === 76 && g.now[450] === 6 && g.now[1500] === 20 && g.before_rank / g.bb_job >= 2.6 && g.before_rank / g.bb_job <= 3.6); }
 
 /* H1 */
 { const N = JC.needs.value, want = {}; (ENEM.rows || []).forEach(r => { if (r && r.faction && /^(unhold|serpent)$/.test(r.from || '')) want[r.faction] = r.from === 'unhold' ? 700 : 450; });
@@ -188,7 +196,7 @@ const KIND = id => { const r = KINDS.offers && KINDS.offers[id]; return r && r.k
 /* H4 */
 /* JOBS 6 12/5 (rule 495(b)): the keeper's line and the line under the board are worked out in the board's own module (talk()); the
    town screen draws what it hands (was: both legs read the page's own copy) */
-{ const h4 = [/if \(WS && WS\.shut && CW\.keeper_shut\) out\.shut = CW\.keeper_shut;/.test(SHS) && /body\.appendChild\(speak\(k, TK\.shut \|\| line \|\| TK\.keeper\)\)/.test(SS),
+{ const h4 = [/if \(WS && WS\.shut && CW\.keeper_shut\) out\.shut = CW\.keeper_shut;/.test(SHS) && /body\.appendChild\(speak\(k, TK\.shut \|\| line \|\| (\w+ \|\| )?TK\.keeper\)\)/.test(SS) /* JOBS 7 12/6: FACTIONS TWO's 12/6h puts the leaders' talk (wsay) before his plain line; the shut line still comes first */,
     /wn\.className = 'slots waits' \+ \(TK\.waits\.shut \? ' shut' : ''\)/.test(SS) && /\(WS\.shut && CW\.line_shut\) \? CW\.line_shut/.test(SHS),
     /d\.clout_big = c\.big_houses\.value/.test(SHS) && /shut: !open && bigHouse\(tier\)/.test(SHS)];
   ok('H4 THE TOWN SCREEN: the keeper says it from his face first, the line under the board says when the bosses talk; the shelf reads the file', h4.every(Boolean), h4.map(b => b ? 1 : 0).join('')); }

@@ -677,7 +677,11 @@
       sum += E.F.S.over ? E.run(E.F) : 0; }
     return sum / n;
   }
-  root.BohemiaJobDanger = { probe: probe, played: function () { return PLAYED; }, engine: engine, ready: function () { return !!MAIN; }, roll: roll, rollInto: rollInto, kindWord: kindWord, read: read, peek: peek, stars: stars, readParty: readParty, fightsFor: fightsFor,
+  /* JOBS 7 __MORE_FOLLOWERS__ (VAMILY rule 523(a)): what a rolled band is worth to his name, each man's Battle Brothers worth out of the
+     fight's own rules (its xpOf, the number the fight gives each man of theirs and reports at its end); null until the rules are read */
+  function bandWorth(band) { var F = MAIN && MAIN.F; if (!F || typeof F.xpOf !== 'function' || !Array.isArray(band)) return null;
+    try { return band.map(function (k) { return { xp: F.xpOf(k) | 0 }; }); } catch (e) { return null; } }
+  root.BohemiaJobDanger = { probe: probe, bandWorth: bandWorth, played: function () { return PLAYED; }, engine: engine, ready: function () { return !!MAIN; }, roll: roll, rollInto: rollInto, kindWord: kindWord, read: read, peek: peek, stars: stars, readParty: readParty, fightsFor: fightsFor,
     bleed: bleed, bloodOf: bloodOf, crewKey: crewKey, doorOpts: doorOpts, state: state, cfg: function () { return CFG; },
     fresh: fresh, fits: fits, rare: rareUp, fitVer: function () { return MAIN ? FITV + ':' + crewKey() + ':' + dayNow() : 'none'; }, rampFloor: rampFloor, rampReds: rampReds };
   try { if (document.readyState === 'complete') setTimeout(engine, 1200); else root.addEventListener('load', function () { setTimeout(engine, 1200); }); } catch (e) {}

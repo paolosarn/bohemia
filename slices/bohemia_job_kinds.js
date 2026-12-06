@@ -250,10 +250,14 @@
       return n + ' ' + (w ? String(w).toLowerCase() : (n === 1 ? 'man' : 'men')); };
     var odds = function (p) { return p >= 0.999 ? '' : ' (maybe: about ' + (p >= 0.5 ? Math.round(p * 10) + ' in 10' : '1 in ' + Math.max(2, Math.round(1 / Math.max(0.01, p)))) + ')'; };
     var stops = [], fame = 0, places = 0, sure = 0, maybe = 0, choose = 0;   /* choose: a fight a talk can come to, his to choose */
-    /* JOBS 4 12/4 __RENOWN_AT_BATTLE_BROTHERS_PACE__ (rule 506(e)): the name a job pays is Battle Brothers' own: the job done and each
-       fight won (a place's fight its own row in place of a fight's, engine/bohemia_renown.js fightEnd), a maybe at its odds; never a man */
-    var worth = function (atPlace) { return cloutOf(atPlace ? 'place_destroyed' : 'fight_won'); };
-    var count = function (f, atPlace) { if (f.p >= 0.999) { sure++; fame += worth(atPlace); } else { maybe++; fame += worth(atPlace) * f.p; } };
+    /* JOBS 4 12/4 __RENOWN_AT_BATTLE_BROTHERS_PACE__ (rule 506(e)): the name a job pays: the job done and each fight won, a maybe at its
+       odds; never a man. JOBS 7 __MORE_FOLLOWERS__ (rule 523(a)(b)): a fight is worth what its band is worth (the danger reader's band,
+       each man's Battle Brothers worth out of the fight's own rules: BohemiaJobDanger.bandWorth; engine/bohemia_renown.js wonFight), a
+       place's fight that and the place's row on top; the job done is worth its skulls (jobGain). A band not read yet: the least */
+    var worth = function (atPlace, f) { var R = root.BohemiaRenown, w = 0;
+      try { var foes = f && f.band && root.BohemiaJobDanger && BohemiaJobDanger.bandWorth ? BohemiaJobDanger.bandWorth(f.band) : null; w = R && R.wonFight ? R.wonFight(foes).n : cloutOf('fight_won'); } catch (e) { w = cloutOf('fight_won'); }
+      return w + (atPlace ? cloutOf('place_destroyed') : 0); };
+    var count = function (f, atPlace) { if (f.p >= 0.999) { sure++; fame += worth(atPlace, f); } else { maybe++; fame += worth(atPlace, f) * f.p; } };
     if (job.legs) {
       job.legs.forEach(function (L, i) { if (L.done) return;
         if (L.go === 'client') { stops.push(i === job.legs.length - 1 ? 'back to ' + job.from + ' to be paid' : 'back to ' + job.from + ': ' + String(L.act || 'go').toLowerCase()); return; }
@@ -264,7 +268,7 @@
         else if (f) w += ', a fight with ' + who(f) + odds(f.p);
         var atPl = L.clout === 'place_destroyed';   /* __RENOWN_AT_BATTLE_BROTHERS_PACE__: its fight pays the place (fightEnd), a leg with no fight pays it itself (legDone) */
         if (L.clout && cloutOf(L.clout)) { if (!L.fight) places += cloutOf(L.clout); w += ' (+' + cloutOf(L.clout) + ' ' + ((root.BohemiaRenown && BohemiaRenown.WORD) || 'FOLLOWERS') + ')'; }
-        if (f && L.talk) { choose++; fame += worth(atPl); } else if (f) count(f, atPl);
+        if (f && L.talk) { choose++; fame += worth(atPl, f); } else if (f) count(f, atPl);
         stops.push(w); });
     } else {
       var lead = String(job.sayTake || '').replace(/^Contract from [^:]*: /, '').split('. ')[0];
@@ -274,7 +278,9 @@
         stops.push(wd + ': ' + who(f) + odds(f.p)); count(f, job.plays === 'clear-camp' && f.what === 'camp'); });
       if (BACK[job.plays]) stops.push('back to ' + job.from + ' to be paid');
     }
-    var cl = cloutOf('civilian_contract_done') + Math.round(fame) + places, CW = (root.BohemiaRenown && BohemiaRenown.WORD) || 'FOLLOWERS';   /* JOBS 2 __CLOUT_IS_FOLLOWERS__ */
+    var RNc = root.BohemiaRenown, doneG = RNc && RNc.jobGain ? RNc.jobGain('civilian_contract_done', job.skulls) : cloutOf('civilian_contract_done');   /* JOBS 7 (rule 523(b)): by its skulls */
+    var cl = doneG + Math.round(fame) + places, CW = (root.BohemiaRenown && BohemiaRenown.WORD) || 'FOLLOWERS';   /* JOBS 2 __CLOUT_IS_FOLLOWERS__ */
+    try { if (RNc && RNc.paidOf) cl = RNc.paidOf(cl); } catch (e) {}   /* JOBS 7 (rule 523(d)): as it will be paid (the minstrel's rate) */
     var words = 'What it asks: ' + stops.map(function (x, i) { return (i ? 'then ' : '') + x; }).join('; ') + '. ' +
       (sure ? sure + (sure === 1 ? ' fight' : ' fights') : 'No sure fight') + (choose ? ', ' + choose + ' if it comes to that' : '') + (maybe ? ', ' + maybe + ' maybe' : '') + '. Your name: about +' + cl + ' ' + CW + '.';
     /* JOBS 2 11/26 __THE_CARD_READS_CLEAN__ (rule 482, the coordinator: 'the job cards read cleaner... less clutter'; 466(c) and 470(b): the
@@ -1302,7 +1308,7 @@
   function legsPaid(job, line) { var n = Math.round(job.pay * (job.payMult == null ? 1 : job.payMult)); paid(job, n, (line ? line + ' ' : '') + 'Paid ' + bats(n) + '.'); }   /* draft:true */
   function legDone(job, line) {
     var L = legNow(job); if (L) { L.done = true; var r = legsFx(job, L.fx); if (r && r.got && r.got.length) line = (line ? line + ' ' : '') + '(' + r.got.join(', ') + ')';
-      if (L.clout) { var cg = cloutOf(L.clout); if (cg && root.BohemiaRenown) { try { if (!L.fight) BohemiaRenown.add(cg, String(L.clout), 'job:' + job.id + ':leg' + (job.li | 0)); line = (line ? line + ' ' : '') + '(+' + cg + ' ' + BohemiaRenown.WORD + ')'; } catch (e) {} } } }   /* JOBS 11/11: a place put down, Battle Brothers' 'Destroying a Location' (renown.json gains); JOBS 4 __RENOWN_AT_BATTLE_BROTHERS_PACE__: a leg that fought for it was paid at the fight's end (fightEnd, +10 in place of +5) */
+      if (L.clout) { var cg = cloutOf(L.clout); if (cg && root.BohemiaRenown) { try { if (!L.fight) BohemiaRenown.add(cg, String(L.clout), 'job:' + job.id + ':leg' + (job.li | 0), false, { row: String(L.clout), where: L.name || L.townName || null }); line = (line ? line + ' ' : '') + '(+' + (BohemiaRenown.paidOf ? BohemiaRenown.paidOf(cg) : cg) + ' ' + BohemiaRenown.WORD + ')'; } catch (e) {} } } }   /* JOBS 7 (rule 523(d)): the feed says it, as paid */   /* JOBS 11/11: a place put down, Battle Brothers' 'Destroying a Location' (renown.json gains); JOBS 4 __RENOWN_AT_BATTLE_BROTHERS_PACE__: a leg that fought for it was paid at the fight's end (fightEnd, +10 in place of +5) */
     job.li = (job.li | 0) + 1; root.__JOB_LEGS = (root.__JOB_LEGS || []).concat([{ id: job.id, leg: job.li, kind: job.plays }]).slice(-40);
     var N = legNow(job);
     if (!N) return legsPaid(job, line);
@@ -1795,7 +1801,7 @@
     var put = function () { try { root.localStorage.setItem(FADEKEY, JSON.stringify({ day: d, camp: camp })); } catch (e) {} };
     if (!m || typeof m.day !== 'number' || m.camp !== camp || d < m.day) { put(); return 0; }
     if (d === m.day) return 0;
-    var n = (d - m.day) * per; put(); n = RN.fade ? RN.fade(n, 'the name fades') : (RN.add(-n, 'the name fades', null), n); root.__NAME_FADED = (root.__NAME_FADED | 0) + n; return n;   /* JOBS 5 __THE_NAME_GOES_BOTH_WAYS__: the fade stops at 0 (the engine's fade, asset_manager.nut) */
+    var n = (d - m.day) * per; put(); n = RN.fade ? RN.fade(n, 'the name fades') : (RN.add(-n, 'the name fades', null), n); root.__NAME_FADED = (root.__NAME_FADED | 0) + n; return n;   /* JOBS 5 __THE_NAME_GOES_BOTH_WAYS__: the fade stops at 0 (the engine's fade, asset_manager.nut); JOBS 7 (rule 523(c)): it runs only past the first rank and stops there (renown.json fade_from_rank) */
   }
   function step() {
     STEPS++;
@@ -2259,7 +2265,7 @@
     var q = settledQ(); q.push({ place: String(job.from), act: act, id: job.id, day: day() });
     try { localStorage.setItem(SETKEY, JSON.stringify(q.slice(-40))); } catch (e) {}
     window.__JOB_SETTLED_ACTS = (window.__JOB_SETTLED_ACTS || []).concat([{ id: job.id, place: job.from, act: act, delta: relVal(act), name: nameAct || act }]).slice(-20);
-    try { if (window.BohemiaRenown) BohemiaRenown.fromAct(nameAct || act, job.id); } catch (e) {}
+    try { if (window.BohemiaRenown) BohemiaRenown.fromAct(nameAct || act, job.id, { skulls: job.skulls | 0, town: job.from, title: job.title || null }); } catch (e) {}   /* JOBS 7 __MORE_FOLLOWERS__ (rule 523(b)(d)): its skulls pay more, and the feed says it */
     try { if (root.BohemiaHomeMap && /^civilian_contract_(done|poor)$/.test(act)) root.BohemiaHomeMap.give({ id: 'deed:' + job.id, kind: 'deed', name: job.title || '', from: String(job.from), saved: job.plays === 'find-person', plays: job.plays || null, day: day() }); } catch (e) {}   /* HOME BASE's seam (rule 453(3)): a job done is a deed pinned at his place, its kind kept (rule 497: a hunt done opens the grinder, a caravan the stall) */   /* RUN TWO __CLOUT__ (rule 151(d)): the company's name moves with every job that ends, the wiki's renown */
     try { if (root.BohemiaCamp && root.BohemiaCamp.did && /^civilian_contract_(done|poor)$/.test(act)) root.BohemiaCamp.did('job', job.id, job.plays || null); } catch (e) {}   /* STAFF 3 (rule 499): a job done, for the followers' ways in (the negotiator's fifteen, the quartermaster's five caravans) */
   }

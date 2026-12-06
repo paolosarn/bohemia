@@ -1596,7 +1596,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/6k - THE SAUSAGE MAKER</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/6l - MORE FOLLOWERS</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -12866,10 +12866,18 @@ function spoilsOpen(){
   wrap.appendChild(f); document.body.appendChild(wrap);
   SPOILS.wrap = wrap; SPOILS.frame = f; SPOILS.seq = Date.now(); SPOILS.opened = (SPOILS.opened | 0) + 1;
   var d = SPOILS.d, sent = false, send = function(by){ if(sent) return; sent = true; SPOILS.sent = { by: typeof by === 'string' ? by : 'load', at: Date.now() - SPOILS.seq };
-    try{ f.contentWindow.postMessage({ type: 'BOHEMIA_SPOILS_OPEN', fight: d, day: NF.day | 0, seq: SPOILS.seq }, '*'); }catch(_e){} };
+    try{ f.contentWindow.postMessage({ type: 'BOHEMIA_SPOILS_OPEN', fight: d, day: NF.day | 0, seq: SPOILS.seq, followers: spoilsFollowers() }, '*'); }catch(_e){} };
   f.addEventListener('load', send);
   SPOILS.sendOpen = send;   /* COMBAT FOUR 11/26 (rule 480(c)): the screen's own 'ready' (its data in) sends it too; 'load' waits for every picture on it (measured on a phone 4x slower: ready at 3.5 s, load at 7.8 s, the fight shown 4.3 s late) */
   return true;
+}
+/* JOBS 7, MORE FOLLOWERS (VAMILY rule 523(d), Paolo 12/6: 'I feel like I could have more followers based on the stuff that I did'):
+   the end screen says what this fight earns his name ('+30 FOLLOWERS' and what earned it), the very number the map pays when he leaves
+   (the map's own renown, engine/bohemia_renown.js fightSays, on this fight's outcome and the place the hand-over stamped) */
+function spoilsFollowers(){
+  try{ var cf = document.getElementById('cityFrame'), w = cf && cf.contentWindow, R = w && w.BohemiaRenown;
+    if(!R || typeof R.fightSays !== 'function' || !NF.over) return null;
+    var r = R.fightSays(NF.over, { place: !!w.FIGHT_AT_PLACE }); window.__SPOILS_FOLLOWERS = r; return r; }catch(_e){ return null; }
 }
 /* the counts take no room: batteries to the purse's electricity, rounds to its resources, each once by its seq */
 function spoilsPay(m){
@@ -13024,6 +13032,9 @@ function nfOverIn(d, src){
   try{ outcome.bodies = nfShellList(nfFight(NF.frame.contentWindow).S.units, function(u){ return u.side === 'them' && u.dead; }, function(u){ return { kind: u.kind || null, beast: !!u.beast, hurt: (u.injuries || []).length }; }, 40); }catch(_e){}   /* WORLD 11 __THE_CARCASS__ (rule 392): what of theirs died and how cleanly, for the map (the dead lie where they fell) */
   try{ if(NF.opts && NF.opts.arena && d && Array.isArray(d.crew)) outcome.arena = { id: NF.opts.arena.id, men: d.crew.map(function(r){ return { name: r.name, dead: !!r.dead, down: !!r.down }; }) }; }catch(_e){}   /* __THE_ARENA__: who stood in the pit, for the ranks */
   outcome.hours = d && typeof d.hours === 'number' ? d.hours : null;   /* __EVERY_FIGHT_COSTS_AN_HOUR__ (COMBAT 8, rule 505): the fight's hour, for the map's clock */
+  /* JOBS 7, MORE FOLLOWERS (VAMILY rule 523(a)): who stood against him, as the fight reports them (spoils.bodies: each man's Battle
+     Brothers worth, a champion, a boss), for the map's renown to pay a won fight by them (engine/bohemia_renown.js wonFight) */
+  try{ outcome.foes = nfShellList((d && d.spoils && d.spoils.bodies) || [], function(b){ return !!b; }, function(b){ var f = { xp: b.xp | 0 }; if(b.champion) f.champion = true; if(b.boss) f.boss = true; if(b.champion || b.boss) f.name = b.name || null; return f; }, 40); }catch(_e){}
   NF.over = outcome; NF.overWall = Date.now(); G.lastEncounter = outcome;
   /* __DAMAGE_STAYS__ (CAMP, rule 226): what the fight left on every man is kept for the next one (the surgeon takes a day off a struck-down
      man's fresh wound, rule 226(e); rule 234: the days are the wound's, never a bench); the dead go on the dead list */

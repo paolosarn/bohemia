@@ -81,6 +81,7 @@ button{font-family:var(--rom)}
    man's kills are the crew screen's (his own vote 11/2: 'Only in the crew menu not any other menu'). Nothing here is paper. */
 .lines{margin:10px 14px 0}
 .lines p{margin:0 0 4px;font:13px/1.35 var(--casing);letter-spacing:1px;color:var(--ink)}
+.lines p.fame{color:var(--ink)}.lines p.fame b{color:var(--gold);font-weight:400;letter-spacing:2px;margin-right:6px}.lines p.fame.down b{color:var(--red)}   /* JOBS 7 __MORE_FOLLOWERS__ (rule 523(d)) */
 .quote{display:flex;gap:10px;align-items:center;margin:10px 14px 0;padding:8px 12px 10px;color:var(--ink);font-size:12px;background:#16110c}
 .quote canvas{width:36px;height:36px;flex:0 0 36px;border-radius:3px;image-rendering:pixelated;background:#0b0907}
 .quote q{font-style:italic;flex:1}
@@ -932,6 +933,12 @@ function head(f){
   var same = !said && (hd.replace(/\W+/g, ' ').trim() === WORDS[kind].replace(/\W+/g, ' ').trim() || hd.indexOf(WORDS[kind]) >= 0);
   document.getElementById('head').textContent = same ? '' : hd;
   var ln = document.getElementById('lines'); ln.textContent = '';
+  /* JOBS 7 __MORE_FOLLOWERS__ (VAMILY rule 523(d), Paolo 12/6: 'I feel like I could have more followers based on the stuff that I did'):
+     what this fight did for his name, first, the number the map pays when he leaves and what earned it (the game hands it,
+     BOHEMIA_SPOILS_OPEN followers: engine/bohemia_renown.js fightSays); a run or a loss says what it cost. draft:true */
+  var fm = S.followers; if(fm && fm.n){ var pf = document.createElement('p'); pf.className = 'fame' + (fm.n < 0 ? ' down' : ''); pf.id = 'fame';
+    var bf = document.createElement('b'); bf.textContent = String(fm.head || ''); pf.appendChild(bf);
+    if(fm.line){ var sf = document.createElement('span'); sf.textContent = String(fm.line); pf.appendChild(sf); } ln.appendChild(pf); }
   (rc.lines || []).forEach(function(x){ var p = document.createElement('p'); p.textContent = x; ln.appendChild(p); });
   var cw = document.getElementById('callw'); cw.textContent = '';
   if(rc.call && rc.call.line && !said){   /* the fight's own win call, only when nobody's word took the bar (one voice, one line) */ var q = document.createElement('div'); q.className = 'quote';
@@ -1027,6 +1034,7 @@ function open(o){
   if(!S.ready){ S.pending = o; return; }
   var f = o.fight || {};
   S.fight = f; S.seq = o.seq || Date.now();
+  S.followers = o.followers && typeof o.followers.n === 'number' ? o.followers : null;   /* JOBS 7 __MORE_FOLLOWERS__ */
   lightOnTheGlass(S.seq);   /* __LEAVE_WAITS_FOR_THE_SCREEN__: open, and LEAVE lights once the screen stands on the glass (below) */
   S.stash = (readJ(BAGKEY, []) || []).slice(0, S.cap);
   S.looks = {}; S.sexes = {}; ((f.spoils && f.spoils.looks) || []).forEach(function(l){ if(l && l.name){ S.looks[l.name] = l.look; if(l.sex) S.sexes[l.name] = l.sex; } });
@@ -1096,7 +1104,7 @@ Promise.all([C.load('../records/target/bb/'), fetch('../records/target/bb/loot.j
   else if(S.standalone){ var smp = JSON.parse(JSON.stringify(SAMPLE)), q = location.search;   /* ?lost, ?ran, ?wipe: the other ends, for a look */
     if(/lost|ran|wipe/.test(q)){ smp.result = 'lost'; smp.retreat = /ran/.test(q); smp.wipe = /wipe/.test(q); smp.spoils.recap.head = smp.wipe ? 'WIPED OUT' : smp.retreat ? 'YOU PULLED OUT' : 'YOUR CREW IS DOWN'; smp.spoils.recap.call = null;
       smp.spoils.recap.lines = smp.retreat ? ['2 got out, 1 did not. No pay.', 'Left behind: MARCO (down).'] : smp.wipe ? ['YOUR WHOLE CREW IS DOWN.', 'They took the road. You wake in the nearest town.'] : []; }
-    open({ fight:smp, seed:7 }); }
+    open({ fight:smp, seed:7, followers: smp.result === 'won' ? { n:10, head:'+10 FOLLOWERS', line:'3 of them put down at the dry wash. People saw it.' } : smp.wipe ? null : { n:-15, head:'-15 FOLLOWERS', line:'We ran at the dry wash.' } }); }   /* JOBS 7: the sample's name, draft:true */
   else post('ready', {});
 }).catch(function(e){ S.failed = true; try{ document.documentElement.classList.add('sp-live'); }catch(_e){}   /* __LEAVE_WAITS_FOR_THE_SCREEN__: LEAVE still goes home */
   try{ keptTap(); }catch(_e){}   /* __A_FAINT_TAP_IS_KEPT__: a tap kept while it loaded goes home now */

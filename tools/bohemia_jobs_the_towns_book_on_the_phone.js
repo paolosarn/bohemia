@@ -416,7 +416,7 @@ async function walk(shape) {
         await look('a new company');
         await fr.evaluate(() => { BohemiaRenown.add(245, 'the one shortcut: a company that has done some work', null); });
         await look('245');
-        const t0 = await score(); await fr.evaluate(() => BohemiaRenown.fightEnd({ result: 'win', victory: true, dead: 3, fled: 0, alive: 0 }, 'jobs2-followers-' + Date.now()));
+        const t0 = await score(); await fr.evaluate(() => BohemiaRenown.fightEnd({ result: 'win', victory: true, dead: 3, fled: 0, alive: 0, foes: [{ xp: 150 }, { xp: 150 }, { xp: 150 }] }, 'jobs2-followers-' + Date.now()));   /* JOBS 7 (rule 523(a)): three thugs, the fight's own report */
         let flick = null; for (let k = 0; k < 25 && !flick; k++) { await page.waitForTimeout(100); flick = await fr.evaluate(() => { const e = document.querySelector('#bmtb .s.clout'); return e && /\bup\b/.test(e.className) ? e.className : null; }); }
         row.flickUp = flick; row.fightGain = (await score()) - t0;
         if (shape === 'phone_portrait' || shape === 'phone_landscape') { row.png = path.relative(ROOT, path.join(OUTD, TAG + '_' + (shape === 'phone_portrait' ? 'upright' : 'sideways') + '_F_followers.png')); }
@@ -427,7 +427,7 @@ async function walk(shape) {
         const d0 = await score(); await fr.evaluate(() => BohemiaRenown.fromAct('cancel_contract', 'jobs2-followers-drop-' + Date.now())); row.drop = d0 - (await score());
         await look('a job dropped');
         row.ok = !!(row.feedOpened && row.seen.every(o => o.bar && o.bar.word === 'FOLLOWERS' && o.bar.n === o.score && o.bar.seen && o.bar.inGlass && o.prof && o.prof.n === o.score && /^\d+ FOLLOWERS$/.test(o.prof.text) && o.prof.inside && o.prof.seen && !o.prof.over) &&
-          row.seen[0].score === 0 && row.seen[1].score === 245 && row.fightGain === 5 && !!row.flickUp && row.fade === 15 && row.drop === 100);
+          row.seen[0].score === 0 && row.seen[1].score === 245 && row.fightGain === 10 && !!row.flickUp && row.fade === 5 && row.drop === 100);   /* JOBS 7 (rule 523): an easy fight 10; 255 fades only to the first rank, 250 */
       } catch (e) { row.err = String(e && e.message || e).slice(0, 200); }
       out.push(row);
       console.log('  ' + TAG + ' ' + shape + ' F CLOUT IS FOLLOWERS: ' + (row.err ? 'ERR ' + row.err : row.seen.map(o => o.at + ': ' + o.score + ' [bar ' + (o.bar ? o.bar.word + ' ' + o.bar.n + (o.bar.seen ? '' : ' COVERED') + (o.bar.inGlass ? '' : ' OFF THE GLASS') : 'NONE') + ' | feed ' + (o.prof ? o.prof.text + (o.prof.inside ? '' : ' OUT OF ITS CARD') + (o.prof.seen ? '' : ' COVERED') + (o.prof.over ? ' UNDER TYPE' : '') : 'NONE') + ']').join('; ') + '; fight +' + row.fightGain + (row.flickUp ? ' (flickered up)' : ' (no flicker)') + ', fade -' + row.fade + ', drop -' + row.drop + (row.ok ? ' OK' : ' NOT OK')));

@@ -14,6 +14,9 @@
      F2  on his phone (tools/bohemia_jobs_the_towns_book_on_the_phone.js --build F), the demo and the alpha, upright and sideways, a new
          crew: the bar and the FEED's profile (opened with a finger) read the same count as FOLLOWERS, on the glass, at 0, at 245,
          after a fight won against three (+5, Battle Brothers' a fight won, rule 506(e); the bar flickers up), five days' fade (-15) and a dropped job (-100)
+         RE-AIMED BY JOBS 7 12/6 (VAMILY rule 523, MORE FOLLOWERS): three thugs are an easy fight, +10; from 255 five days fade only to the
+         first rank (250), -5 (523(c)); the dropped job -100 stands. The bar keeps no '+N' (466(c)); the '+N FOLLOWERS' 523(d) asks for is
+         the end screen's and the feed's (gates/more_followers_gate.js)
      F3  nothing threw
    node gates/clout_is_followers_gate.js        JOBS_FILES=1 the files only
    ========================================================================== */
@@ -33,14 +36,15 @@ function cloutSaid(src) {
 }
 {
   const RJ = JSON.parse(T('records/target/bb/renown.json')), EN = T('engine/bohemia_renown.js'), UIM = T('slices/bohemia_ui_materials.js'), PH = T('slices/bohemia_phone.js');
-  const SS = T('slices/BOHEMIA_SETTLEMENT_SCREEN.html'), JK = T('slices/bohemia_job_kinds.js');
+  const SS = T('slices/BOHEMIA_SETTLEMENT_SCREEN.html'), JK = T('slices/bohemia_job_kinds.js'), SH = T('slices/bohemia_board_shelf.js');
   const settleJs = (SS.match(/<script[^>]*>[\s\S]*?<\/script>/g) || []).join('\n');
   const said = { ui: cloutSaid(UIM), phone: cloutSaid(PH), settlement: cloutSaid(settleJs), jobs: cloutSaid(JK) };
   const f1 = [RJ.word && RJ.word.value === 'FOLLOWERS' && /470\(b\)/.test(RJ.word.why || '') && /Put followers/.test(RJ.word.why || ''),
     /word: 'FOLLOWERS',/.test(EN) && /__CLOUT_IS_FOLLOWERS__/.test(EN),
     /fn = RN\.score\(\), fw = RN\.WORD \|\| 'FOLLOWERS'/.test(UIM) && /hudEsc\(fw\) \+ '<\/i><b>' \+ hudEsc\(fb\) \+ '<\/b>/.test(UIM) && /var fb = fn < 0 && RN\.band \? RN\.band\(\)\.word : fn;/.test(UIM) /* JOBS 5 12/4 __THE_NAME_GOES_BOTH_WAYS__: the count, or its band in debt */ && /#bmtb \.s\.clout\.up b,#bmtb \.s\.clout\.down b\{animation:bmFolFlick/.test(UIM) && /@media \(max-width:480px\)\{#bmtb \.g:has\(\.s\.clout\.fol\)\{gap:7px\}\}/.test(UIM),
     /o\.clout = BohemiaRenown\.score\(\); o\.word = BohemiaRenown\.WORD \|\| 'FOLLOWERS';/.test(PH) && !/BohemiaRenown\.get\b/.test(PH) && /'<span class="fol" data-n="' \+ esc\(co\.clout\) \+ '">' \+ \(co\.clout < 0 && co\.band \? [^:]*: '<b>' \+ esc\(co\.clout\) \+ '<\/b> ' \+ esc\(co\.word \|\| 'FOLLOWERS'\)\)/.test(PH) /* JOBS 5 12/4: a debt said by its band */ && /cw\.BohemiaRenown\.score\(\)/.test(PH),
-    /FW = \(window\.BohemiaRenown && BohemiaRenown\.WORD\) \|\| 'FOLLOWERS'/.test(SS) && /'MORE WORK HERE AT ' \+ WN\.need \+ ' ' \+ FW/.test(SS) && /\.replace\('\{word\}', FW\)/.test(SS) && /* JOBS 4 12/4: the board's two lines (the big house's too) read the word */ /CW = \(root\.BohemiaRenown && BohemiaRenown\.WORD\) \|\| 'FOLLOWERS';/.test(JK),
+    /* JOBS 7 12/6: the board's two lines (the big house's too) are worked out in the board's own module since JOBS 6 (rule 495(b), talk()); this leg read the town screen's old copy and was red on main since */
+    /var WAITS_LINE = 'MORE WORK HERE AT \{need\} \{word\}/.test(SH) && /word = \(R && R\.WORD\) \|\| 'FOLLOWERS'/.test(SH) && /\.replace\('\{word\}', word\)/.test(SH) && /BohemiaBoardShelf\.talk\(S\.place/.test(SS) && /CW = \(root\.BohemiaRenown && BohemiaRenown\.WORD\) \|\| 'FOLLOWERS';/.test(JK),
     Object.keys(said).every(k => !said[k].length)];
   ok('F1 the files: the count\'s word is FOLLOWERS (his 470(b), in the file a modder edits and the engine\'s first frame); the bar, the board\'s line and the card read it; the FEED\'s profile reads the count; no player-facing CLOUT left',
     f1.every(Boolean), f1.map(b => b ? 1 : 0).join('') + ' ' + JSON.stringify(said));
@@ -62,7 +66,7 @@ try {
   const runs = [walk([], 'gate_demo'), walk(['--alpha'], 'gate_alpha')];
   const rows = [].concat(...runs.map(R => [].concat(...R.walks.map(w => (w.rows || []).map(r => Object.assign({ shape: w.shape, alpha: R.alpha }, r)))))).filter(r => r.build === 'F');
   const errs = [].concat(...runs.map(R => [].concat(...R.walks.map(w => w.errs || []))));
-  ok('F2 on his phone, the demo and the alpha, upright and sideways, a new crew: the bar and the FEED\'s profile read the one count as FOLLOWERS on the glass; a fight won against three +5 (the bar flickers up), five days -15, a dropped job -100',
+  ok('F2 on his phone, the demo and the alpha, upright and sideways, a new crew: the bar and the FEED\'s profile read the one count as FOLLOWERS on the glass; a fight won against three thugs +10 (rule 523(a); the bar flickers up), five days -5 (to the first rank, 523(c)), a dropped job -100',
     rows.length === 4 && rows.every(r => !r.err && r.ok),
     rows.map(r => (r.alpha ? 'alpha ' : 'demo ') + (r.shape === 'phone_portrait' ? 'up' : 'side') + ': ' + (r.err ? 'ERR ' + r.err : (r.seen || []).map(o => o.score + '/' + (o.bar ? o.bar.n : '-') + '/' + (o.prof ? o.prof.n : '-')).join(' ') + ' fight +' + r.fightGain + (r.flickUp ? ' flick' : ' NO FLICK') + ' fade -' + r.fade + ' drop -' + r.drop + (r.ok ? '' : ' NOT OK'))).join(' | '));
   ok('F3 nothing threw', !errs.length, errs.slice(0, 3).join(' | '));
