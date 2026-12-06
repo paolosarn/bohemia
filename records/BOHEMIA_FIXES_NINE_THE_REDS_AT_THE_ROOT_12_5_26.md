@@ -92,5 +92,13 @@ THE COUNT OF THE 27: 13 green alone, 1 fixed here, 13 red alone with their lanes
 by its book, 4 more green alone here, 19 fixed here (and 1 by its own lane the same hour), 13 + 12 = 25 written to their lanes, and the 27's
 13 green. (The suite's own line is PLUMBER's; this is the confirm book for the 99.)
 
+## 6. THE 16 THAT CAN LIFT (FIXES EIGHT's record s4), ALONE, STRUCK
+Each of the 16 quarantined gates that ran green in FIXES EIGHT's pack walk, run ALONE on main 36b14d5bb: all 16 green (DROP A JOB RIGHT IN
+THE TOWN 9/0, EVERY FIGHT HANDS HIM BACK 10/0, EVERY ITEM HAS AN ICON 10/0, FATIGUE COMES BACK EVERY TURN 8/0, MEET BEFORE YOU FIGHT 15/0,
+NO OVERLAP 21/0, SETTLEMENT PEOPLE (ORPHAN) 40/0, THE BLOOD IS CRASHBOX 30/0, THE FIGHT DRIVES THE MUSIC 10/0, THE FIGHT'S MUSIC YOU CAN HEAR
+11/0, THE FIRST BOSS CHANGES THE MAP 18/0, THE FIRST FIGHT TEACHES 10/0, THE SONGS GO IN 176/0, THE TAP CHANGES THE MAP 17/0, THE TOWN AND
+THE HIRE 11/0, WEAPON SHAPES 9/0). Struck from gates/BOHEMIA_QUARANTINE.txt (9 of them were FILED ask rows: their bugs are fixed); THE RED
+DEBT 378 NAMED, 301 LEFT -> 362 NAMED, 294 LEFT (the ratchet and the front page's line in the same commit; THE RED DEBT ONLY SHRINKS 4/0).
+
 [bb Battle Brothers' hiring screen shows one recruit's sheet at a time beside the list; open one, read him, the rest stay names]
 [analog horror: the drill sergeant's sentence used to stop at '(0 of 1...', like a tape cut mid-word]
