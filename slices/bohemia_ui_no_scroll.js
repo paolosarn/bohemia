@@ -93,70 +93,86 @@
     + S + ' .act.client>.face{grid-area:face;align-self:center}' + S + ' .act.client>.cl{grid-area:cl;min-width:0}'
     + S + ' .act.client>em{grid-area:em;margin:0!important;justify-self:start;text-align:left;border-left:0!important;padding-left:0!important;white-space:normal}'
     + S + ' .act.client .cn{overflow-wrap:break-word}'
-    /* ---- THE HALL: a man is a row ---- */
+    /* ---- THE HALL: A MAN IS ONE SET ROW, AND THE LIST SCROLLS WHEN IT IS LONG (UI TWELVE 12/6, VAMILY rule 558; Paolo 12/6: 'when
+       there's quite a bit of people... it gets scrunched down and it looks broken'; the research and the design are
+       records/BOHEMIA_UI_TWELVE_THE_HIRE_SCREEN_NEVER_SCRUNCHES_12_6_26.md, rule 556). MEASURED on main 1b34515c7, the fullest hall (eleven
+       men): rule 402's steps shrank every row as the hall grew (ns-d2, ns-d3, then UI FOUR's tight step), a row 48 px, the eight pushed
+       beside the face, the stars 5 px marks stacked over the numbers. Battle Brothers' hire screen is one list of same-size entries that
+       runs longer, never smaller. NOW every man is the SAME ROW at every count (HIRE_ROW px, said once below): his face in the one
+       picker's cell (46, 52 from 700 wide: rule 547), his name and trade, three set lines (his ceiling; RARE and his weapon; his trait),
+       his eight in one line with the stars side by side over each number, HIRE a thumb tall. The hall's list is the ONE box on the
+       sheet a finger moves, and only when its rows do not all fit (data-hirelist: the sweep's one named exception,
+       tools/bohemia_no_scroll.js); the keeper and the sort switch stay put; the rows never take a density step. Widths measured over
+       424 men at 30 halls: the ceiling with BARGAIN 192 px at most, the trait 211, the weapon 183, RARE and his level 102 ---- */
     + S + ' .hsort{gap:4px}' + S + ' .hsort button{min-height:44px!important;font-size:11px!important}'
-    + S + ' .hire{display:grid!important;grid-template-columns:40px minmax(0,1fr) 80px;grid-template-areas:"face nm act" "face info act" "st st st";'
-    +   'column-gap:6px;row-gap:1px;align-items:center;padding:3px 6px!important;margin-top:0!important;min-height:0!important}'
-    + S + '.ns-d2 .hire{grid-template-areas:"face nm act" "face info act" "face st act"}'
-    + S + '.ns-d2 .hire .hhead canvas.face{align-self:center}'
-    + S + '.ns-d3 #sbody>.who .say p{-webkit-line-clamp:1}' + S + '.ns-d3 .acts:has(>.hire)>.gridh{display:none}'
+    /* the sheet a column: the keeper on top, the list takes the rest and moves inside itself (on a wide glass too: the list gets the
+       sheet's whole width, two columns of rows, instead of the keeper's column beside it) */
+    + S + '.ns-hall{display:flex!important;flex-direction:column}'
+    + S + '.ns-hall #sbody:has(>.acts>.hire){display:flex!important;flex-direction:column;align-items:stretch!important;flex:1 1 auto;min-height:0;padding-right:0!important;container:hirelist / inline-size}'   /* the list's width is the body's: the rows ask it (two columns, a narrow phone), and the sort switch on a short glass keeps standing in the keeper's row */
+    + S + '.ns-hall #sbody>.who{flex:none}'
+    + S + '.ns-hall .acts:has(>.hire){flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;grid-auto-rows:max-content;align-content:start;scrollbar-width:thin;scrollbar-color:#e0ad3a transparent}'
+    + S + '.ns-hall .acts:has(>.hire).ns-more::after{content:"";grid-column:1 / -1;position:sticky;bottom:0;display:block;height:26px;margin-top:-26px;background:linear-gradient(rgba(22,17,12,0),rgba(22,17,12,.92));pointer-events:none;z-index:3}'   /* more below: the list's bottom edge fades, the way a list says it goes on (a strip on the edge, never a mask: a mask would hide the sort switch a short glass stands in the keeper's row) */
+    + '@media not all and (min-aspect-ratio:4/3),not all and (max-height:620px){' + S + '.ns-hall .acts>.hsort{position:sticky;top:0;z-index:4;background:#16110c}}'   /* the sort switch stays over the list as it moves (on a short glass it stands in the keeper's row, as before) */
+    /* THE SET ROW: five fixed lines, so the first man and the twelfth are one shape */
+    + S + ' .hire{display:grid!important;grid-template-columns:auto minmax(0,1fr) 80px;grid-template-rows:15px 15px 15px 15px 27px;grid-template-areas:none;'
+    +   'column-gap:6px;row-gap:1px;align-items:center;padding:3px 6px!important;margin-top:0!important;min-height:0!important;box-sizing:border-box}'
     + S + ' .hire::before{display:none!important}'   /* the tape: one strip of it on every row is noise at a row's size */
     + S + ' .hire canvas.hfig{display:none!important}'   /* his whole figure is his card's, a held finger away; the row wears his face */
     + S + ' .hire .hiret,' + S + ' .hire .hhead{display:contents!important}'
-    + S + ' .hire .hhead canvas.face{grid-area:face;align-self:start;width:40px!important;height:40px!important;flex:none}'
-    + S + ' .hire .nm{grid-area:nm;font-size:11px!important;line-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}'
-    + S + ' .hire .ns-hl{grid-area:info;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-width:0;max-height:30px;overflow:hidden;font-size:11px;line-height:15px}'
-    + S + '.ns-d2 .hire .ns-hl{flex-wrap:nowrap;max-height:15px}'
+    /* his head: the ONE picker's cell (the settlement screen's hireHead draws BohemiaManPicker.cell: the crew screen's square, his face,
+       his first name on the receipt tag), at the picker's own size for this screen (46; 52 from 700 x 500; 72 from 1100 x 600) */
+    + S + ' .hire .hhead>.hcell{grid-area:1 / 1 / 5 / 2;align-self:start;gap:0}'
+    + S + ' .hire .hhead>canvas.face{grid-area:1 / 1 / 5 / 2;align-self:start;width:46px!important;height:46px!important;flex:none}'   /* before the picker is in */
+    + S + ' .hire.picked .hcell .cell{outline:2px solid var(--gold,#f4cf7c);outline-offset:-1px}'   /* the one he tapped once: the picker's gold */
+    + 'html body #sheet.ns-d1:not(#ns-r) .hire.rare .hcell .cell.full{background:radial-gradient(ellipse 70% 40% at 50% 96%,rgba(244,207,124,.42),rgba(244,207,124,.10) 62%,transparent 74%),linear-gradient(#2e241a,#1d1610)}'   /* the rare man stands in his lit spot (HIRES 11/3), at the cell's size */
+    + S + ' .hire .nm{grid-area:1 / 2 / 2 / 3;font-size:11px!important;line-height:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}'
+    /* the three set lines (hallRows builds them): the second column of the row and, on the third line, under HIRE too */
+    + S + ' .hire .ns-hl{grid-area:2 / 2 / 5 / 4;display:grid;grid-template-columns:minmax(0,1fr) 86px;grid-template-rows:15px 15px 15px;min-width:0;font-size:11px;line-height:15px;pointer-events:none}'
+    + S + ' .hire .ns-hl>.ns-l1{grid-area:1 / 1 / 2 / 2}' + S + ' .hire .ns-hl>.ns-l2{grid-area:2 / 1 / 3 / 2}' + S + ' .hire .ns-hl>.ns-l3{grid-area:3 / 1 / 4 / 3}'
+    + S + ' .hire .ns-hl>div{display:flex;align-items:center;gap:6px;height:15px;min-width:0;overflow:hidden;white-space:nowrap;pointer-events:auto}'
+    + S + ' .hire .ns-hl>div>*{flex:none}'
     + S + ' .hire .hceil{display:inline-flex!important;align-items:center;gap:3px;margin:0!important;font-size:11px!important;flex-wrap:nowrap!important}'
     + S + ' .hire .hceil b{font-size:11px!important}' + S + ' .hire .hceil .cprice{display:none!important}'
     + S + ' .hire .hceil .cbar{flex:0 0 30px!important;min-width:30px!important;max-width:30px!important;height:13px!important}'
     + S + ' .hire .hceil .cbar em{font-size:11px!important;line-height:13px!important}'
     + S + ' .hire .hceil .kind{font-size:11px}' + S + ' .hire .hceil .bargain{font-size:11px;padding:0 4px;letter-spacing:1px}'
-    + S + ' .hire .hgun{display:inline-flex!important;margin:0!important;gap:3px!important;font-size:11px!important;white-space:nowrap}'
+    + S + ' .hire .hgun{display:inline-flex!important;align-items:center;margin:0!important;gap:3px!important;font-size:11px!important;white-space:nowrap}'
     + S + ' .hire .hgun img,' + S + ' .hire .hgun canvas{width:16px!important;height:16px!important}'
+    + S + ' .hire.rare .hgun .arm{display:none!important}'   /* beside RARE and his level the reach is the held tip */
     + S + ' .hire .htrait{display:inline-flex;gap:4px;align-items:center;margin:0!important;font-size:11px!important;white-space:nowrap}'
     + S + ' .hire .htrait>span{display:none}'   /* his trait in words: the held tip */
     + S + ' .hire .htrait em.bst-traitline b.bst-chg{font-size:11px!important}'
-    + S + ' .hire .hrare{display:inline-flex;gap:4px;margin:0!important;font-size:11px!important;white-space:nowrap}'
-    + S + ' .hire .hrare b{padding:0 4px!important;letter-spacing:1px!important}'
-    + S + ' .hire .hwhy,' + S + ' .hire .hsays{display:none!important}'   /* why he costs more, and his own line: the held tip */
-    + S + ' .hire .hedge{grid-column:2 / -1;font-size:11px!important;line-height:14px;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}'
-    + S + '.ns-d2 .hire .hedge,' + S + '.ns-d2 .hire .hgun .arm,' + S + '.ns-d2 .hire .hgun b,' + S + '.ns-d2 .hire .htrait em{display:none!important}'
-    + S + '.ns-d2 .hire .ns-hl>*{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}' + S + '.ns-d2 .hire .hgun{flex:none}'
-    + S + '.ns-d2 .hire .ns-hl>.hceil{flex:none}'
-    /* FIXES 11/9 (ask row 532, EYES 11/8: BARGAIN pushed the trait word under the gun's icon, 'BARGAIN S...'): on the one line the
-       trait word and the arm never give way; the ceiling's bar does (its number stays on it), and with BARGAIN on the row the word
-       CEILING steps into the held tip */
-    + S + '.ns-d2 .hire .ns-hl>.htrait,' + S + '.ns-d2 .hire .ns-hl>.hgun{flex:none!important;overflow:visible!important}'
-    + S + '.ns-d2 .hire .ns-hl>.hceil{flex:0 1 auto!important;min-width:0!important;flex-wrap:nowrap!important}'
-    + S + '.ns-d2 .hire .hceil .cbar{min-width:30px!important;flex:1 1 30px!important}'
-    + S + '.ns-d2 .hire.isbargain .hceil>b{display:none!important}'
-    + 'html body #sheet.ns-d1:not(.ns-d2) .hire .ns-hl{max-height:none!important}'   /* nothing on the row is clipped out of sight: a row that needs a third line takes it, and a hall that then overflows steps to the one-line row */ + S + '.ns-d2 .hire .hrare{font-size:0!important;flex:none}' + S + '.ns-d2 .hire .hrare b{font-size:11px!important}'   /* a rare man's kit in words: the held tip */
-    /* his eight on one line: the icon, the number, the stars as small marks; the bar a thin line under the number */
-    + S + ' .hire .hstats{grid-area:st;display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr));gap:0 2px!important;margin:0!important;padding:1px 4px!important;min-width:0;filter:none!important}'   /* eight equal columns: one stat's number and stars at one x down every man's row (rule 247(c) in a list) */
+    + S + ' .hire .hrare{display:inline-flex;align-items:center;gap:4px;margin:0!important;font-size:11px!important;white-space:nowrap}'
+    + S + ' .hire .hrare b{padding:0 4px!important;letter-spacing:1px!important}' + S + ' .hire .hrare .hkit{display:none}'   /* his kit in words: the held tip (his weapon is on the line) */
+    + S + ' .hire .hwhy,' + S + ' .hire .hsays,' + S + ' .hire .hedge{display:none!important}'   /* why he costs more, his own line, a rare man's edge: the held tip */
+    /* a narrow list (a 360 px phone): the longest name's letters closer, BARGAIN says CEILING for him, RARE without the level */
+    + '@container hirelist (max-width:359px){' + S + ' .hire .nm{letter-spacing:0!important}' + S + ' .hire.isbargain .hceil>b{display:none!important}' + S + ' .hire .hrare{font-size:0!important}' + S + ' .hire .hrare b{font-size:11px!important}}'
+    /* his eight on one line: the icon, the number, his stars side by side over it (CHARACTER 6's strip), the bar a thin line under */
+    + S + ' .hire .hstats{grid-area:5 / 1 / 6 / 4;align-self:start;display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr));gap:0 2px!important;margin:0!important;padding:1px 4px!important;min-width:0;filter:none!important}'   /* eight equal columns: one stat's number and stars at one x down every man's row (rule 247(c) in a list) */
     + S + ' .hire .hstats span.bst-row{display:inline-flex!important;align-items:center;gap:1px!important;height:15px!important;min-height:0!important;flex:0 1 auto;min-width:0}'
     + S + ' .hire .hstats span[data-stat]::before{width:12px!important;height:12px!important;margin:0 1px 0 0!important;flex:none}'
-    + S + ' .hire .hstats .bst-st{display:inline-flex;flex-direction:column;gap:0;width:5px;order:3}'
-    + S + ' .hire .hstats .bst-st .bmstar{width:5px!important;height:5px!important;margin:0!important}'
     + S + ' .hire .hstats .bst-bar{position:relative;display:inline-block!important;width:auto!important;min-width:18px;height:14px!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}'
     + S + ' .hire .hstats .bst-bar>.bst-fill,' + S + ' .hire .hstats .bst-bar>.bst-lit{top:auto!important;bottom:0!important;height:2px!important}'
     + S + ' .hire .hstats .bst-bar>.bst-tick{display:none!important}'
     + S + ' .hire .hstats .bst-bar>i.bst-n{position:static!important;display:block;font-size:11px!important;line-height:12px!important;text-align:left;padding:0!important;transform:none!important}'
     + S + ' .hire .hstats b.bst-chg,' + S + ' .hire .hstats .bst-pad{display:none!important}'
+    + '@media (min-width:1100px) and (min-height:600px){' + S + ' .hire .hhead>.hcell{grid-area:1 / 1 / 6 / 2}' + S + ' .hire .hstats{grid-area:5 / 2 / 6 / 4}}'   /* the picker's 72 is taller than the four lines: it stands beside his eight too, the row the same height */
     /* HIRE: 'HIRE 50' and his night under it, the money as the bar's battery mark (rule 150), 44 tall */
-    + S + ' .hire>.act{grid-area:act;align-self:start;display:grid!important;grid-template-columns:auto auto;justify-content:center;align-content:center;column-gap:5px;row-gap:1px;margin:0!important;padding:2px 4px!important;min-height:44px!important;height:44px}'
-    + S + '.ns-d2 .hire>.act{align-self:center}'
+    + S + ' .hire>.act{grid-area:1 / 3 / 4 / 4;align-self:start;display:grid!important;grid-template-columns:auto auto;justify-content:center;align-content:center;column-gap:5px;row-gap:1px;margin:0!important;padding:2px 4px!important;min-height:44px!important;height:44px;position:relative;z-index:1}'
     + S + ' .hire>.act>span{flex:none!important;font-size:11px;letter-spacing:1px;text-transform:uppercase;line-height:15px;align-self:center}'
     + S + ' .hire>.act>em{display:contents!important}'
     + S + ' .hire>.act>em .nsw,' + S + ' .hire>.act>em .nss{display:none}'
     + S + ' .hire>.act>em .nsp{display:inline-flex;align-items:center;gap:2px;font-size:13px;line-height:15px;font-weight:bold;color:#3e1608}'
     + S + ' .hire>.act>em .nsn{grid-column:1 / -1;display:inline-flex;align-items:center;justify-content:center;gap:1px;font-size:11px;line-height:13px;font-weight:normal;letter-spacing:0;white-space:nowrap;color:#3e1608}'
     + S + ' .hire>.act>em .nsp::after,' + S + ' .hire>.act>em .nsn i.nsb{content:"";display:inline-block;width:11px;height:11px;background:var(--bm-batt) center/contain no-repeat;image-rendering:pixelated}'
-    /* the camp staff and NOT NOW under the men: side by side, a thumb tall */
+    /* the camp staff and NOT NOW under the men: side by side, a thumb tall; the men a row each, two to a row once the list is wide
+       enough for two set rows (720: two of 357, the widest line's 211 px beside the face and HIRE) */
     + S + ' .acts:has(>.hire){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6px;row-gap:4px;align-items:start}'
     + S + ' .acts:has(>.hire)>.hire,' + S + ' .acts:has(>.hire)>.hsort,' + S + ' .acts:has(>.hire)>.gridh,' + S + ' .acts:has(>.hire)>:not(.act){grid-column:1 / -1}'
+    + '@container hirelist (min-width:720px){' + S + ' .acts:has(>.hire)>.hire{grid-column:auto}}'
     + S + ' .acts:has(>.hire)>.act:not(.hire){margin:0!important;flex-wrap:wrap;gap:0 6px;font-size:11px!important}'
     + S + ' .acts:has(>.hire)>.act:not(.hire) span,' + S + ' .acts:has(>.hire)>.act:not(.hire) em{font-size:11px!important;flex:1 1 auto}'
+    + S + '.ns-d3 #sbody>.who .say p{-webkit-line-clamp:1}'
     /* FIXES 11/10 (ask row 554): a retinue man's effect is never cut at the first step (upright it ran three lines of a 234 px column
        and was held to two, 'Everything you do gets talked...' with 150 px of glass to spare); the next step holds it to three lines, the
        short glass's last step to two in a half-row's wider column */
@@ -207,10 +223,6 @@
     + S + ' .act.stline .stl small,' + S + ' .act.stline .sw,' + S + ' .act.stline .sb small,' + S + ' .act.tgline .stl small,' + S + ' .act.tgline .sb small{font-size:11px!important}'   /* ECONOMY 11/7: the stall's trade goods lines, the same */
     + S + ' .ss-acts{height:44px!important}'
     + S + ' .onman .wcls .k{font-size:11px}' + S + ' .mbars{gap:2px}'
-    /* ---- A WIDE GLASS (a computer, a tablet on its side): the keeper's column stays (UI's own two columns), the men in two
-       columns of rows ---- */
-    + '@media ' + WIDE + '{'
-    +   S + ' .acts:has(>.hire)>.hire{grid-column:auto}}'
     /* ---- A SHORT WIDE GLASS (the phone on its side): the keeper is a line across the top, not a column, so the rows and the
        shelf have the whole width ---- */
     + '@media ' + SHORT + '{'
@@ -219,54 +231,10 @@
     +   S + ' #sbody>.who{flex-direction:row!important;align-items:flex-start}'
     +   S + ' #sbody>.who .say p{-webkit-line-clamp:2}'
     +   S + ' #sbody>.who .say{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}' + S + ' #sbody>.who .say p{margin:0}'
-    +   S + ' .acts:has(>.hire)>.hire{grid-column:auto}'
-    /* the last step on a short glass: three columns of men, each man his name and his eight in two lines of four */
-    +   S + '.ns-d3 .acts:has(>.hire){grid-template-columns:repeat(3,minmax(0,1fr));column-gap:6px}'
-    +   S + '.ns-d3 .hire{grid-template-columns:32px minmax(0,1fr) 70px;grid-template-areas:"face nm act" "face st act"}'
-    +   S + '.ns-d3 .hire .hhead canvas.face{width:32px!important;height:32px!important}'
-    +   S + '.ns-d3 .hire .ns-hl{display:none!important}'
-    +   S + '.ns-d3 .hire .hstats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:0!important;padding:0 2px!important}'
-    /* FIXES 11/10 (ask row 554, FOUND BY EYES 11/10: the hall on its side cut the keeper's sentence ('Some of...') and two trades
-       ('BRAW...', 'BUTCH...'), and the retinue rows under an opened man and their TAKE ON stood below the glass, y 356 and 406 on 390).
-       MEASURED 844 x 390 at the last step: the box 16 px over the glass closed, the keeper held to one line, a name and trade held to
-       one line of a third of the glass, and the retinue one man a row at the whole width. NOW, at the same step: the keeper's words in
-       two lines (his face is that tall already), a man's name and trade in two lines when one will not hold them, the retinue two
-       men a row, each his effect in two lines (the grid in sixths: a hire a third, a retinue man a half), and the man opened first of
-       them at two thirds of the row (beside a last hire when there is one), his figure at half its size beside who he was and his own words, so nothing
-       stands under the glass */
+    /* RETIRED 12/6 (UI TWELVE, rule 558): the hall's last-step layouts on a short glass (FIXES 11/10, FIXES 2 11/17, FIXES NINE 12/5:
+       three columns of men, the followers in sixths, the opened man at two thirds) went with the hall's steps; the hall never steps
+       now, its list moves. The keeper's two lines at the last step stay for every other sheet */
     +   S + '.ns-d3 #sbody>.who .say p{-webkit-line-clamp:2;font-size:12px;line-height:15px}'
-    +   S + '.ns-d3 .hire .nm{white-space:normal;line-height:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-overflow:clip}'
-    +   S + '.ns-d3 .acts:has(>.hire){grid-template-columns:repeat(6,minmax(0,1fr))}'
-    +   S + '.ns-d3 .acts:has(>.hire)>.hire{grid-column:span 2}'
-    +   S + '.ns-d3 .acts:has(>.hire)>.retf{grid-column:span 3;margin:0!important}' + S + '.ns-d3 .acts:has(>.hire)>.act:not(.hire){grid-column:span 3}'   /* the staff and NOT NOW: half a row each, as they stood */
-    +   S + '.ns-d3 .acts:has(>.hire)>.retf:not(.open) .rdoes{-webkit-line-clamp:2}'
-    /* FIXES 2 11/17 (ask row 612's last spot, FOUND BY EYES 11/11, UI THREE's note 11/14: 'on the demo's fuller hall sideways the sheet is
-       full and the three retinue lines stay cut; whole at rest needs layout room: the line under the button'). MEASURED 844 x 390, a
-       fortress's hall, six men at the posts and the week's three by the door: two a row made two rows (46 + 4 + 46 = 96 px) and each
-       effect was held to two lines of 248 px beside its TAKE ON ('...every other follower cost...'). The week deals three to a hall
-       (retinue.json met_per_place), so three stand in ONE row, a third of the glass each like a hire, the name over the trade beside
-       the button and THE EFFECT UNDER THEM AT THE CARD'S WHOLE WIDTH (the same 248 px, no button beside it): three lines is 83 px and
-       the longest of the eighteen (the lookout's, 113 letters, four lines) 96. Held to three lines by rule; UI THREE's pass
-       (__NO_LINE_CUT_WHILE_THERE_IS_GLASS__) lets the fourth come when the sheet has it. One or two by the door stand half a row
-       each as before (a whole row is spare then), and a man opened puts them back as they stood (row 554's own fit). Seven or more
-       at the posts (the fair, the recruiter) keep the old two a row: that hall runs past the glass either way (SCROLLING IS ILLEGAL
-       N8, red before this) and the old way lays one of the three beside a last man, which this would lose.
-       FIXES NINE 12/5 (row 612 again, F612 red on main): a fortress's hall holds SEVEN at the posts since the town mix (rule 503, ECONOMY
-       SIX 12/1), and seven kept the old two a row, which now FITS at the last step with the three effects cut mid-word ('Every town in
-       the valley. Then I'v'), so nothing took the hall to UI FOUR's tight step. Seven stand the three in one row like six: at seven the
-       sheet then runs past its box, UI FOUR's __THE_FULLEST_HALL_FITS__ takes it one step smaller, and each effect is whole on a held
-       finger (data-tip) and whole on a tap that opens him, never cut. Eight or more (the fair, the recruiter) keep the old way. */
-    +   S + '.ns-d3 .acts:has(>.hire):has(>.retf+.retf+.retf):not(:has(>.retf.open)):not(:has(>.hire:nth-child(8 of .hire)))>.retf{grid-column:span 2;grid-template-columns:40px minmax(0,1fr) 80px;grid-template-areas:"face nm act" "does does does";align-items:center;align-self:start}'
-    +   S + '.ns-d3 .acts:has(>.hire):has(>.retf+.retf+.retf):not(:has(>.retf.open)):not(:has(>.hire:nth-child(8 of .hire)))>:not(.retf)+.retf{grid-column:1/span 2}'   /* the three start their own row (a last hire alone above them never splits them two and one) */
-    +   S + '.ns-d3 .acts:has(>.hire):has(>.retf+.retf+.retf):not(:has(>.retf.open)):not(:has(>.hire:nth-child(8 of .hire)))>.retf .rname{white-space:normal;overflow:visible;text-overflow:clip;line-height:14px}'
-    +   S + '.ns-d3 .acts:has(>.hire):has(>.retf+.retf+.retf):not(:has(>.retf.open)):not(:has(>.hire:nth-child(8 of .hire)))>.retf .rname span{display:block;margin-left:0}'
-    +   S + '.ns-d3 .acts:has(>.hire):has(>.retf+.retf+.retf):not(:has(>.retf.open)):not(:has(>.hire:nth-child(8 of .hire)))>.retf .rdoes{-webkit-line-clamp:3;line-height:13px!important}'
-    +   S + '.ns-d3 .acts:has(>.hire)>.retf{order:1}' + S + '.ns-d3 .acts:has(>.hire)>.retf~:not(.retf){order:2}' + S + '.ns-d3 .acts:has(>.hire)>.retf.open{order:0}'   /* the man opened stands first of them, right after the hires */
-    +   S + '.ns-d3 .acts:has(>.hire)>.retf.open{grid-column:span 4;grid-template-columns:40px 46px minmax(0,1fr) 80px;grid-template-areas:"face fig nm act" "face fig does act" "face fig more act"}'
-    +   S + '.ns-d3 .acts:has(>.hire)>.retf.open .rmore{display:contents}'
-    +   S + '.ns-d3 .acts:has(>.hire)>.retf.open .rfig{grid-area:fig;width:40px!important;height:62px!important;align-self:start}'
-    +   S + '.ns-d3 .acts:has(>.hire)>.retf.open .rmore>div{grid-area:more;min-width:0}'
-    +   S + '.ns-d3 .acts:has(>.hire)>.retf.open .rmore p{margin:0;line-height:14px}'
     /* a shop on its side: the shelf, the bag and the strip side by side */
     +   S + '.shopping .acts{display:grid!important;grid-template-columns:182px minmax(0,1fr) 172px;column-gap:8px;align-items:start}' + S + '.shopping .ns-shelf .grid{grid-template-columns:repeat(4,44px)!important}'
     +   S + '.shopping .ns-bag{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto}' + S + '.shopping .ns-bag>.ns-bagh{grid-column:1;align-self:center}' + S + '.shopping .ns-bag>#selljunk{grid-column:2}' + S + '.shopping .ns-bag>#sortbag{grid-column:3}'
@@ -324,17 +292,22 @@
     +   'html body #sheet.ns-d1.ns-d3.shopping:has(#mendall):not(#ns-x) .acts:has(>.ns-shelf>#mendall)>.ns-shelf #shelfgrid{grid-template-columns:repeat(auto-fill,44px)!important}'
     +   'html body #sheet.ns-d1.ns-d3.shopping:has(#mendall):not(#ns-x) .acts:has(>.ns-shelf>#mendall)>.ns-bag{grid-column:1 / 3;grid-row:2}' + 'html body #sheet.ns-d1.ns-d3.shopping:has(#mendall):not(#ns-x) .acts:has(>.ns-shelf>#mendall)>#shopstrip{grid-column:3;grid-row:1 / 3}}';
 
-  /* the hall's row: his ceiling, his gun, his trait and the rare words in one line (ns-hl), HIRE's money as marks; the words
-     his row no longer shows are on a held finger (data-tip) */
+  /* the hall's row (rule 558, UI TWELVE 12/6): his three set lines (ns-hl): the ceiling (ns-l1); RARE and his weapon (ns-l2); his
+     trait (ns-l3), each line there even when it is empty, so every row is one shape; HIRE's money as marks; the words his row does not
+     show are on a held finger (data-tip) */
   function hallRows(doc) {
     var hs = doc.querySelectorAll('#sheet .hire');
     for (var i = 0; i < hs.length; i++) {
       var h = hs[i]; if (h.__nsRow) continue; h.__nsRow = 1;
       var t = h.querySelector('.hiret'), hd = h.querySelector('.hhead'); if (!t) continue;
       var hl = doc.createElement('div'); hl.className = 'ns-hl';
-      ['.hrare', '.hceil', '.htrait', '.hgun'].forEach(function (s) { var e = t.querySelector(':scope > ' + s); if (e) hl.appendChild(e); });
+      [['ns-l1', ['.hceil']], ['ns-l2', ['.hrare', '.hgun']], ['ns-l3', ['.htrait']]].forEach(function (L) { var ln = doc.createElement('div'); ln.className = L[0];
+        L[1].forEach(function (s) { var e = t.querySelector(':scope > ' + s); if (e) ln.appendChild(e); }); hl.appendChild(ln); });
       t.insertBefore(hl, hd ? hd.nextSibling : t.firstChild);
-      var tip = []; ['.hwhy', '.hedge', '.hsays', '.htrait > span', '.hstarsay'].forEach(   /* .hstarsay: his stars whole (CHARACTER 9 12/5) */function (s) { var e = h.querySelector(s); if (e && e.textContent.trim()) tip.push(e.textContent.trim()); });
+      var tip = [], said = function (e) { if (e && e.textContent.trim()) tip.push(e.textContent.trim()); };
+      ['.hwhy', '.hedge', '.hsays', '.htrait > span', '.hrare .hkit'].forEach(function (s) { said(h.querySelector(s)); });   /* .hkit: a rare man's kit in words (rule 558: his row shows the weapon) */
+      if (h.classList.contains('rare')) said(h.querySelector('.hgun .arm'));   /* beside RARE and his level his reach is left off the row */
+      said(h.querySelector('.hstarsay'));   /* his stars whole (CHARACTER 9 12/5) */
       var tl = h.querySelector('.htrait b'); if (tl) tip.unshift(tl.textContent + ':');
       if (tip.length && !h.dataset.tip) h.dataset.tip = tip.join(' ');   /* draft:true: the card's own words, joined */
       var em = h.querySelector(':scope > .act > em'); if (em && !em.__ns) moneyMarks(doc, em);
@@ -380,7 +353,30 @@
     var sh = document.getElementById('sheet'); if (!sh) return false;
     css(document, 'ns-town', TOWN_CSS);
     var whole = function () { var o = ''; try { o = (window.BohemiaSettlement && BohemiaSettlement.state && BohemiaSettlement.state.open) || ''; } catch (e) {} return /^(hall|smith|armourer|arms|stall)$/.test(o) || !!sh.querySelector('.hire, #shelfgrid, #baggrid, #stallstrip'); };
-    fit(sh, { levels: 3, key: function () { var o = ''; try { o = BohemiaSettlement.state.open || ''; } catch (e) {} var p = document.querySelector('#sbody .say p'); return o + '|' + (p ? p.textContent : ''); }, zoomEl: function () { return document.getElementById('sbody'); }, cap: function () { if (sh.classList.contains('ns-whole')) return true; var r = sh.getBoundingClientRect(); return r.width * r.height <= 0.5 * innerWidth * innerHeight; }, before: function () { hallRows(document); shopCols(document); manHeight(document); sh.classList.toggle('ns-whole', whole()); } });
+    fit(sh, { levels: 3, key: function () { var o = ''; try { o = BohemiaSettlement.state.open || ''; } catch (e) {} var p = document.querySelector('#sbody .say p'); return o + '|' + (p ? p.textContent : ''); }, zoomEl: function () { return document.getElementById('sbody'); }, cap: function () { if (sh.classList.contains('ns-hall')) return hallWhole(sh); if (sh.classList.contains('ns-whole')) return true; var r = sh.getBoundingClientRect(); return r.width * r.height <= 0.5 * innerWidth * innerHeight; }, before: function () { hallRows(document); hallList(sh); shopCols(document); manHeight(document); sh.classList.toggle('ns-whole', whole()); }, after: function () { hallMore(sh); } });
+    return true;
+  }
+  /* THE HALL'S LIST (rule 558): the sheet holding the men is a column (ns-hall) and the list under the keeper is the one box that
+     moves, marked for the sweep (data-hirelist); when there is more below than the glass shows, the last row fades (ns-more) */
+  var HIRE_ROW = 97;   /* the set row, px: 3 + 15 + 1 + 15 + 1 + 15 + 1 + 15 + 1 + 27 + 3 (the grid in TOWN_CSS's hall section) */
+  function hallList(sh) {
+    var acts = sh.querySelector('#sbody > .acts'), on = !!(acts && acts.querySelector(':scope > .hire'));
+    sh.classList.toggle('ns-hall', on);
+    [].forEach.call(sh.querySelectorAll('[data-hirelist]'), function (e) { if (e !== acts || !on) e.removeAttribute('data-hirelist'); });
+    if (!on) return;
+    acts.setAttribute('data-hirelist', '558');
+    if (!acts.__nsMore) { acts.__nsMore = 1; acts.addEventListener('scroll', function () { hallMore(sh); }, { passive: true }); }
+  }
+  function hallMore(sh) {
+    var acts = sh.querySelector('#sbody > .acts[data-hirelist]'); if (!acts) return;
+    var more = acts.scrollHeight - acts.clientHeight - acts.scrollTop > 2;
+    if (acts.classList.contains('ns-more') !== more) acts.classList.toggle('ns-more', more);
+  }
+  /* a larger UI size draws the hall as large as still keeps every man's row whole: no name, ceiling, weapon or trait line runs past
+     its own box (the rows never take a density step, so the size is the only thing that can crowd them) */
+  function hallWhole(sh) {
+    var ls = sh.querySelectorAll('.hire .nm, .hire .ns-hl > div');
+    for (var i = 0; i < ls.length; i++) if (ls[i].scrollWidth > ls[i].clientWidth + 1) return false;
     return true;
   }
 
@@ -716,6 +712,7 @@
       if (zi >= zs.length) zi = zs.length - 1;
       B.level = lv; B.zoom = zs[zi]; B.size = n; B.over = overOf(box); B.fits = B.over <= 0;
       B.sig = sigOf(B);
+      if (B.opts.after) try { B.opts.after(); } catch (e) {}
       if (!B.fits) (window.__NS_LOG = window.__NS_LOG || []).push('does not fit: ' + (box.id || box.className) + ' over by ' + B.over + ' at level ' + lv);
     } catch (e) { (window.__NS_LOG = window.__NS_LOG || []).push(String(e)); }
     finally { B.busy = false; }
@@ -759,7 +756,7 @@
 
   function boxOf(el) { for (var i = 0; i < BOXES.length; i++) if (BOXES[i].box === el || BOXES[i].host === el) return BOXES[i]; return null; }
   window.BohemiaNoScroll = {
-    FLOOR: FLOOR, TAP: TAP, fit: fit,
+    FLOOR: FLOOR, TAP: TAP, fit: fit, HIRE_ROW: HIRE_ROW,   /* the hall's set row (rule 558): every man's row is this tall at NORMAL */
     state: function (el) { if (el === document.body && CREW.state) return { pages: 1, at: 0, level: CREW.state.level, fits: CREW.state.fits, over: CREW.state.over, zoom: CREW.state.zoom || 1, size: SIZES[uiSize()].say };
       var B = boxOf(el); return B ? { pages: 1, at: 0, level: B.level, fits: B.fits, over: B.over, cuts: B.cuts || 0, zoom: B.zoom || 1, size: SIZES[B.size || 0] ? SIZES[B.size].say : 'NORMAL' } : null; },
     reveal: function () { return true; },   /* nothing is ever off the glass: there is nothing to turn to */

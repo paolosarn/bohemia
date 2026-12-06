@@ -8,7 +8,8 @@
       glass (a sheet UI 9 itself could not fit, the smith sideways on main, is named);
    L3 a hall with more men (BLUE DIAMOND's crowd raised to the fair's) keeps only the lines that cannot fit, each proved as in L1.
    L4 THE FULLEST HALL (UI FOUR 11/17, row 612's last spot; the scrolling gate's own: a fortress on a fair day with the recruiter in camp,
-      ten men and three who would travel): upright and sideways every man and every follower stands whole on the glass, the sheet
+      ten men and three who would travel; RE-AIMED 12/6 by UI TWELVE to rule 558: 'on the glass' for the hall is on the glass or whole
+      across the hall's list while it can move): upright and sideways every man and every follower stands whole on the glass, the sheet
       runs past nothing, no line is cut (the speaker's too), every follower's own line is a held finger away (data-tip carries it
       letter for letter), his button keeps 44 px, no word under 11 px; a tap on a follower keeps it all on the glass;
    L5 THE STALL ON ITS SIDE (UI FOUR 11/18): a fortress's stall with a trade good made there (CARAVANS' coffee), sideways: the sheet
@@ -17,7 +18,8 @@
    L6 THE SMITH WITH A FULL BAG (UI FIVE 11/21, ask row 653): Caravans' smith on MARKET DAY with a bag of 30, upright, the town's frame
       the demo's 781 under its top bar: his line whole, the junk button
       beside SORT a thumb tall, its two parts one over the other and whole, the sheet runs past nothing.
-   --plant: the pass that lets the lines go whole never runs (L1 red); the one more step never runs (L4 and L5 red); the junk button's
+   --plant: the pass that lets the lines go whole never runs (L1 red); the hall's list locked (L4 red, rule 558); the stall's one more
+   step never runs (L5 red); the junk button's
    two parts side by side again (L6 red).
    Run: node gates/no_line_cut_while_there_is_glass_gate.js [--plant] */
 'use strict';
@@ -72,7 +74,10 @@ async function walk(b, prof, plant, legs, crowd) {
 const FULL = () => { const sh = document.getElementById('sheet'), sb = document.getElementById('sbody');
   const rows = [...sh.querySelectorAll('.hire, .retf')].map(e => { const q = e.getBoundingClientRect(), bt = e.querySelector(':scope > .act'), br = bt ? bt.getBoundingClientRect() : null, d = e.querySelector('.rdoes');
     let small = 99; e.querySelectorAll('*').forEach(x => { if (!x.children.length && x.textContent.trim() && x.getBoundingClientRect().width > 1) { const f = parseFloat(getComputedStyle(x).fontSize); if (f > 0.5 && f < small) small = f; } });
-    return { k: e.classList.contains('hire') ? 'man' : 'follower', on: q.width > 2 && q.top >= -0.5 && q.bottom <= innerHeight + 0.5 && q.bottom <= sh.getBoundingClientRect().bottom + 0.5, tap: br ? Math.round(Math.min(br.width, br.height)) : 0, small, tip: e.dataset.tip || '', does: d ? d.textContent.trim() : '', doesShown: !!d && d.getBoundingClientRect().height > 1 }; });
+    /* RE-AIMED 12/6 by UI TWELVE to VAMILY rule 558 (newest wins over rule 402 for the hall): a man or follower is reached when he stands
+       whole on the glass OR whole across the hall's list (data-hirelist) while that list can move (a finger brings him up) */
+    const L = e.closest('#sheet .acts[data-hirelist]'), lr = L && /(auto|scroll)/.test(getComputedStyle(L).overflowY) ? L.getBoundingClientRect() : null;
+    return { k: e.classList.contains('hire') ? 'man' : 'follower', on: q.width > 2 && ((q.top >= -0.5 && q.bottom <= innerHeight + 0.5 && q.bottom <= sh.getBoundingClientRect().bottom + 0.5) || (!!lr && q.left >= lr.left - 1 && q.right <= lr.right + 1)), tap: br ? Math.round(Math.min(br.width, br.height)) : 0, small, tip: e.dataset.tip || '', does: d ? d.textContent.trim() : '', doesShown: !!d && d.getBoundingClientRect().height > 1 }; });
   const cut = [...sh.querySelectorAll('#sbody p, #sbody .rdoes, #sbody .nm, #sbody .rname')].filter(e => e.getBoundingClientRect().width > 2 && (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1)).map(e => e.textContent.trim().slice(0, 30));
   return { cls: sh.className, over: Math.max(sh.scrollHeight - sh.clientHeight, sb.scrollHeight - sb.clientHeight), rows, cut }; };
 async function fullest(b, prof, plant) {
@@ -92,7 +97,8 @@ async function fullest(b, prof, plant) {
     await p.waitForTimeout(1500);
     const xy = await p.evaluate(() => BohemiaSettlement.where('hall')); await p.touchscreen.tap(xy.x, xy.y); await p.waitForTimeout(2800);
     o.rest = await p.evaluate(FULL);
-    const f = await p.evaluate(() => { const e = document.querySelector('#sheet .retf .rface'); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    const f = await p.evaluate(() => { const e = document.querySelector('#sheet .retf .rface'); if (!e) return null; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });   /* rule 558: the hall's list brings him up first, the way his finger would */
+    await p.waitForTimeout(300);
     if (f) { await p.touchscreen.tap(f[0], f[1]); await p.waitForTimeout(1600); o.tapped = await p.evaluate(FULL); o.heard = await p.evaluate(() => (document.getElementById('heard') || {}).textContent || ''); }
   } catch (e) { o.err = e && e.message; }
   o.errs = errs.filter(e => !/ResizeObserver/.test(e)); await ctx.close(); srv.close(); return o;
@@ -170,6 +176,9 @@ function judgeSmith(o) { const bad = []; if (o.err || o.open !== 'smith') return
 const PLANT6 = { '/slices/bohemia_ui_no_scroll.js': [["#selljunk:has(~#sortbag){flex-direction:column!important", "#selljunk:has(~#sortbag~#nothing){flex-direction:column!important"],
   ["#selljunk:has(~#sortbag)>", "#selljunk:has(~#sortbag~#nothing)>"]] };   /* all three of the step's rules off: the two parts side by side as before */
 const PLANT4 = { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [["if (!sh.classList.contains(TIGHT)) { sh.classList.add(TIGHT);", "if (false) { sh.classList.add(TIGHT);"]] };
+/* RE-AIMED 12/6 (UI TWELVE, rule 558): the hall's one more step is retired; what keeps the fullest hall reachable is its list moving. PLANTED:
+   the list locked (it cannot move), so the men under its edge are out of reach: L4 goes red */
+const PLANT4H = { '/slices/bohemia_ui_no_scroll.js': [["overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;grid-auto-rows:max-content", "overflow-x:hidden;overflow-y:hidden;overscroll-behavior:contain;grid-auto-rows:max-content"]] };
 const PROFS = [{ name: 'upright', vp: { width: 390, height: 844 } }, { name: 'sideways', vp: { width: 844, height: 390 } }];
 const PLANT = { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [["T = 0; var sh = sheet(); if (!sh || !sh.classList.contains('on')", "T = 0; return; var sh = sheet(); if (!sh || !sh.classList.contains('on')"]] };
 function judge(name, o, legs) {
@@ -204,8 +213,8 @@ function judge(name, o, legs) {
   if (process.argv.includes('--plant')) {
     QUIET = true; const legs = {}, o = await walk(b, PROFS[0], PLANT, legs, false), j = judge('upright', o, legs); QUIET = false;
     ok('PLANT the pass never runs: L1 goes red (' + j.cut.length + ' cut)', j.cut.length > 0, j.cut.slice(0, 2).join('; '));
-    const o4 = await fullest(b, PROFS[1], PLANT4), j4 = judgeFull(o4);
-    ok('PLANT the hall\'s one more step never runs: L4 goes red sideways (' + (j4.bad || []).slice(0, 2).join('; ') + ')', !j4.good);
+    const o4 = await fullest(b, PROFS[1], PLANT4H), j4 = judgeFull(o4);
+    ok('PLANT the hall\'s list locked so it cannot move (rule 558): L4 goes red sideways (' + (j4.bad || []).slice(0, 2).join('; ') + ')', !j4.good);
     const o5 = await stallWalk(b, PROFS[1], PLANT4), j5 = judgeStall(o5);
     ok('PLANT the stall\'s one more step never runs: L5 goes red sideways (' + (j5.bad || []).slice(0, 2).join('; ') + ')', !j5.good);
     const o6 = await smithWalk(b, PROFS[0], PLANT6), j6 = judgeSmith(o6);

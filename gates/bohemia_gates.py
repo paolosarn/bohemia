@@ -11431,6 +11431,14 @@ GATES = [
      "second (the pit in his order) fields him as the main man under his own name and the first man under his (main: row 0 was always 'YOU', "
      "two YOUs went home and the first man's climb went to YOU); an untold company (an origin's men) keeps row 0. Red on main 1b34515c7. "
      "The big swing's legs (B1 to B6) join it with the build. About 10 s", False),
+    ('THE HIRE SCREEN NEVER SCRUNCHES', ['node', 'gates/the_hire_screen_never_scrunches_gate.js'],
+     "UI TWELVE gate 12/6, VAMILY rule 558 (Paolo 12/6: 'when there's quite a bit of people... it gets scrunched down and it looks broken'): "
+     "on the real demo, the town opened the game's way and the fullest hall the fortress deals (the fair, the recruiter) tapped open, on a phone "
+     "upright and a 1366 x 768 laptop: R1 every man is the set row (BohemiaNoScroll.HIRE_ROW), R2 every star the kit's 7 px over its own number "
+     "and none on another, R3 the name and the three set lines whole, R4 the hall's list is the one box that moves and only because it is long, "
+     "and a real wheel or finger takes it to the last man's HIRE, R5 nothing it shows under the phone, R6 a camp's small hall the same row, all "
+     "on the glass, still. PLANT: the old squeeze (the last step's grid, 5 px stacked marks) turns R1 and R2 red "
+     "(records/BOHEMIA_UI_TWELVE_THE_HIRE_SCREEN_NEVER_SCRUNCHES_12_6_26.md). About 4 min", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

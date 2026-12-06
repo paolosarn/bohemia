@@ -101,3 +101,32 @@ phone upright (390 x 844) and a cheap laptop (1366 x 768):
 [bb Battle Brothers: the hire screen is one list of volunteers, one same-size entry each (portrait, name, background, cost); a big
 city's list is longer, never smaller; the selected man's page stands beside it]
 [analog horror: a parole board's clipboard, one typed line per man, the same line every page; the photo stapled at the same corner]
+
+## 8. WHAT WAS BUILT (BUILD 12/6zzzd - THE HIRE LIST NEVER SCRUNCHES)
+WHERE THE CAUSE WAS (rule 495(e)): the town sheet's fitter (slices/bohemia_ui_no_scroll.js, rule 402's 'smaller, never pages') stepped
+the hall's rows down as the hall grew, and UI FOUR's __THE_FULLEST_HALL_FITS__ squeezed once more. The fix is in that owning module.
+- slices/bohemia_ui_no_scroll.js, THE HALL section rewritten: ONE SET ROW (HIRE_ROW 97 px: five fixed lines 15/15/15/15/27, exposed as
+  BohemiaNoScroll.HIRE_ROW); hallRows builds three set lines (ns-l1 the ceiling; ns-l2 RARE, his level and his weapon; ns-l3 his
+  trait); the sheet is a column (ns-hall) and the hall's list is the one box that moves (data-hirelist, overflow-y auto, a sticky sort
+  switch, a fade strip on its bottom edge while there is more below, ns-more); the rows never step (the ns-d2 and ns-d3 hall rules,
+  the short glass's last-step layouts and UI 9's 5 px stacked marks are retired, net smaller file); two columns once the list is 720
+  wide (a container query on the body); a narrow list (a 360 phone) closes the longest name's letters and drops CEILING beside
+  BARGAIN; a larger UI size grows the hall only as far as every row stays whole (hallWhole in the fit's cap).
+- slices/BOHEMIA_SETTLEMENT_SCREEN.html: hireHead draws a recruit's head as THE ONE PICKER'S CELL (BohemiaManPicker.cell, UI ELEVEN's
+  slices/bohemia_man_picker.js, landed on main during this build): the crew screen's square, his face, his first name on the tag, 46
+  on a phone, 52 from 700 x 500, 72 from 1100 x 600 (on a laptop the 72 stands beside his eight); a picture, not a press. The rare
+  man's kit words are their own piece (.hkit, a held finger away). CHARACTER 6's star strip holds at every step. UI FOUR's hall
+  squeeze retired (its stall step kept).
+- tools/bohemia_no_scroll.js: the sweep's one named exception (rule 558): the hall's list moving up and down, and a man's press
+  scrolled out of it; anything else that moves is still a crime.
+- MEASURED AFTER (the same fullest hall, the standalone town screen at four sizes and the real demo at two): 12 men, EVERY ROW 97.0 px
+  (phone 390 x 844, a 360 x 780 phone, the phone on its side 844 x 390, a 1366 x 768 laptop), 64 stars all 7 x 7, none touching,
+  nothing cut, the list moving (phone 665 px showing, 1530 held; laptop two columns, 617 of 871); a camp's 3 men all on the glass,
+  the list still. In a town the phone steps away under a building's sheet (UI ELEVEN's measure), so nothing is under it.
+- GATES: THE HIRE SCREEN NEVER SCRUNCHES (new, R1 to R7 and the plant). RE-AIMED to rule 558 with the reason in each: SCROLLING IS
+  ILLEGAL N3's hall, N8, N9's hall (HALL_REACH: the set row, on the glass or in the hall's list); NO LINE CUT WHILE THERE IS GLASS L4
+  (reached = on the glass or across the moving list; the follower brought up before the tap) and its plant (the list locked);
+  ONE WAY TO PICK YOUR MEN's hire line THROUGH.
+- NOT DONE, SAID: THE STANDARD (rule 565, UI LEAD ONE, landed during this build) draws a star at 9 px, a row's type at 13.33 and the
+  floor at 10; the hall keeps the kit's 7 px star (HIS STARS PLAINLY H1) and the 11 px floor (BohemiaNoScroll.FLOOR). Bringing the
+  hall onto the standard is the next build, with UI LEAD ONE (handoffs/UI_HIRE.md).

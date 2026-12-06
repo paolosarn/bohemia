@@ -38,7 +38,7 @@ const SCREENS = [
   { what: 'the fight\'s lineup (the crew screen\'s FRONT and BACK: the source of the cell)', file: 'slices/BOHEMIA_ROSTER_SCREEN.html', owed: 'UI TEN (rule 549(e)): fold its own copy of the cell geometry (its lines 57 to 71) onto slices/bohemia_man_picker.js' },
   { what: 'the yard\'s man (rule 546)', file: 'slices/bohemia_town_yard.js', through: true },   /* WORLD 29 12/6: by the man, BohemiaManPicker.draw with places 1 (gates/the_yard_is_a_building_gate.js plays it) */
   { what: 'the doctor\'s patient and WHO GETS IT for an implant (the clinic)', file: 'engine/bohemia_implant_clinic.js', owed: 'CLINIC ONE (rule 557(c), its NEXT (1)): one man, places 1, the part or the wound card under the rows' },
-  { what: 'the hire (a recruit, not yet his man)', file: 'slices/BOHEMIA_SETTLEMENT_SCREEN.html', owed: 'measured next (records/BOHEMIA_UI_ELEVEN_ONE_WAY_TO_PICK_YOUR_MEN_12_6_26.md s6)' }];
+  { what: 'the hire (a recruit, not yet his man: his head is the picker\'s cell, hireHead; UI TWELVE 12/6, rule 558(b))', file: 'slices/BOHEMIA_SETTLEMENT_SCREEN.html', through: true }];
 
 console.log('A  THE SOURCE');
 const PK = rd('slices/bohemia_man_picker.js'), MAT = rd('slices/bohemia_ui_materials.js'), AR = rd('slices/bohemia_arena_town.js'), SET = rd('slices/BOHEMIA_SETTLEMENT_SCREEN.html');

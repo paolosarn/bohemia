@@ -32,6 +32,8 @@
      N6 *** A FULL COMPANY *** (twenty men, twelve in a fight) and a FULL STASH (36), and the stranger's 40: every man and every
         piece on the glass at once, no pager, the floors
      N8 *** THE FULLEST HALL *** (a fortress on a fair day with the recruiter in camp: ten men or more): every man on the glass
+        (RE-AIMED 12/6, UI TWELVE, rule 558: every man the set row, on the glass or in the hall's list, the one box that may move,
+        and only because it is long; N3's hall and N9's hall the same)
      N9 *** AT EVERY UI SIZE *** (rule 403: SMALL, NORMAL, LARGE, LARGEST): the full company and stash, the fullest hall and
         the smith each whole on the glass, nothing scrolls, the floors; the size drawn (CSS zoom) said, never under NORMAL
      N4b the settings card's UI SIZE row: four choices where the TEXT row stood; LARGEST is kept (bohemia.uisize.v1) and the
@@ -70,6 +72,18 @@ const ON_GLASS = `(sel) => { const W = innerWidth, H = innerHeight; const all = 
   const on = all.filter(e => { const r = e.getBoundingClientRect(), q = clip(e); return vis(e) && r.left >= q.l - 1 && r.top >= q.t - 1 && r.right <= q.r + 1 && r.bottom <= q.b + 1; }).length;
   return { n, on }; }`;
 const onGlass = (fr, sel) => fr.evaluate('(' + ON_GLASS + ')(' + JSON.stringify(sel) + ')').catch(() => ({ n: 0, on: 0 }));
+/* RE-AIMED 12/6 by UI TWELVE to VAMILY rule 558 (Paolo 12/6: 'when there's quite a bit of people... it gets scrunched down and it looks
+   broken'; newest wins over rule 402 for the hall): the hall's men are ONE set row each and the hall's list is the one box that moves,
+   only when it is long. A man is reached when his row is the set row (BohemiaNoScroll.HIRE_ROW, at the sheet's size) and he stands in
+   the hall's list (data-hirelist) whole across it, or wholly on the glass; the list moving is said, never counted as a fault. */
+const HALL_REACH = `() => { const sh = document.getElementById('sheet'), L = sh && sh.querySelector('#sbody > .acts[data-hirelist]'), rows = [...document.querySelectorAll('#sheet .hire')];
+  const set = ((window.BohemiaNoScroll && BohemiaNoScroll.HIRE_ROW) || 0) * (((document.getElementById('sbody') || {}).currentCSSZoom) || 1), W = innerWidth, H = innerHeight;
+  const lr = L ? L.getBoundingClientRect() : null;
+  const on = rows.filter(h => { const r = h.getBoundingClientRect(); if (!set || Math.abs(r.height - set) > 1) return false;
+    if (r.left >= -1 && r.top >= -1 && r.right <= W + 1 && r.bottom <= H + 1 && (!lr || (r.top >= lr.top - 1 && r.bottom <= lr.bottom + 1))) return true;
+    return !!lr && h.parentElement === L && r.left >= lr.left - 1 && r.right <= lr.right + 1; }).length;
+  return { n: rows.length, on, moves: !!L && L.scrollHeight > L.clientHeight + 1 }; }`;
+const hallReach = fr => fr.evaluate('(' + HALL_REACH + ')()').catch(() => ({ n: 0, on: 0 }));
 
 async function demoLegs(prof) {
   console.log('-- ' + prof);
@@ -116,7 +130,7 @@ async function demoLegs(prof) {
       if (cr.length) bad.push(say(cr));
       if (!rows.some(r => r.url === 'BOHEMIA_SETTLEMENT_SCREEN.html')) bad.push('the town was not on the glass');
       bad.push(...NS.faults(m, { half: !WHOLE.test(k) }));
-      const list = k === 'hall' ? await onGlass(sf, '#sheet .hire') : /smith|armourer|arms/.test(k) ? await onGlass(sf, '#sheet .grid .slot') : null;
+      const list = k === 'hall' ? await hallReach(sf) : /smith|armourer|arms/.test(k) ? await onGlass(sf, '#sheet .grid .slot') : null;   /* the hall: rule 558 (HALL_REACH) */
       if (list && list.on !== list.n) bad.push(list.on + ' of ' + list.n + ' on the glass');
       s3.push({ k, bad, area: m && m.area, min: m && m.minText, list });
     }
@@ -202,7 +216,7 @@ async function fullHall(b, port, prof, PV, size) {
   await p.evaluate(tr => BohemiaSettlement.open({ place: { name: 'NELLIS GATE', tier: 'fortress' }, traits: tr, day: 9, batteries: 400 }), traits);
   await p.waitForTimeout(1500);
   const xy = await p.evaluate(() => BohemiaSettlement.where('hall')); if (xy) await p.mouse.click(xy.x, xy.y); await p.waitForTimeout(2500);
-  const l = await onGlass(p.mainFrame(), '#sheet .hire'), m = await NS.small(p.mainFrame(), '#sheet'), cr = NS.crimes(await NS.sweepAll(p)), f = NS.faults(m);
+  const l = await hallReach(p.mainFrame()), m = await NS.small(p.mainFrame(), '#sheet'), cr = NS.crimes(await NS.sweepAll(p)), f = NS.faults(m);
   const st = await p.evaluate(() => BohemiaNoScroll.state(document.getElementById('sheet')));
   if (size != null) {   /* N9: the same hall at this size, then the smith */
     const shop = await p.evaluate(() => ['smith', 'armourer', 'arms'].find(k => BohemiaSettlement.order().indexOf(k) >= 0) || null);
@@ -215,7 +229,7 @@ async function fullHall(b, port, prof, PV, size) {
     return { hall: { on: l.on, n: l.n, faults: f.concat(cr.map(NS.line)), zoom: st && st.zoom, level: st && st.level, min: m && m.minText },
       smith: sm ? { on: sm.l.on, n: sm.l.n, faults: NS.faults(sm.m).concat(sm.cr.map(NS.line)), zoom: sm.st && sm.st.zoom, min: sm.m && sm.m.minText } : null, errs };
   }
-  ok('N8 ' + prof + ' *** THE FULLEST HALL *** (a fortress, the fair, the recruiter): ' + l.on + ' of ' + l.n + ' men on the glass at once (step ' + (st && st.level) + '), nothing scrolls (' + say(cr) + '), smallest word ' + (m && m.minText) + ' px' + (f.length ? '; ' + f.join('; ') : ''),
+  ok('N8 ' + prof + ' *** THE FULLEST HALL *** (a fortress, the fair, the recruiter): ' + l.on + ' of ' + l.n + ' men each the set row, on the glass or in the hall\'s list (rule 558; the list ' + (l.moves ? 'moves, it is long' : 'is still') + ', step ' + (st && st.level) + '), nothing else scrolls (' + say(cr) + '), smallest word ' + (m && m.minText) + ' px' + (f.length ? '; ' + f.join('; ') : ''),
     l.n >= 10 && l.on === l.n && !cr.length && !f.length && !errs.length, errs.slice(0, 1).join('') || undefined);
   await ctx.close();
 }

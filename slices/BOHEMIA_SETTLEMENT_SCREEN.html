@@ -1515,27 +1515,14 @@ function shopArrows(box){
   function fits(sh){ return !over(sh) && !over(document.getElementById('sbody')); }
   function strip(){ var sh = sheet(); if (!sh) return; [].forEach.call(sh.querySelectorAll('.ui3-whole'), function(e){ e.classList.remove('ui3-whole'); }); sh.classList.remove(TIGHT);
     [].forEach.call(sh.querySelectorAll('[data-u4hole]'), function(e){ e.removeAttribute('data-u4hole'); e.style.removeProperty('--u4r'); }); }
-  /* ==== __THE_FULLEST_HALL_FITS__ (UI FOUR 11/17, ask row 612's last spot, rule 402 as amended 11/7 'SMALLER, NEVER PAGES', rule 441).
-     MEASURED (the scrolling gate's own fullest hall: a fortress on a fair day with the recruiter in camp, ten men and three who would
-     travel): at UI 9's last step the sheet still ran 119 px past the glass upright (two followers off it) and 80 px sideways (three
-     rows of followers under four of men), and each follower's line was held to two lines with dots. NOW, only when UI 9's last step
-     still does not fit a hall, ONE MORE STEP, smaller, never a page: a man's row loses its air (48 px upright; 53 sideways, his
-     name's two lines tighter), and a follower is his face, his name and his trade beside his own 44 px button, two across upright
-     and beside the last men sideways; his line is not cut any more, it is a held finger away (data-tip, the way UI 9 keeps every
-     man's own words) and he says his own line on a tap, as before. UI 9's file is untouched; before it measures again the step
-     comes off (strip), so its fit always sees its own sheet. ==== */
+  /* ==== __THE_FULLEST_HALL_FITS__ (UI FOUR 11/17, ask row 612's last spot, rule 402 as amended 11/7): one more step, smaller, when UI
+     9's last step still did not fit. RETIRED FOR THE HALL 12/6 (UI TWELVE, VAMILY rule 558, Paolo 12/6: 'it gets scrunched down and it
+     looks broken'): this was the last squeeze of the fullest hall (a man's row to 48 px, a follower to a name and a button). The hall's
+     men are one set row now and its list moves when it is long (bohemia_ui_no_scroll.js, the hall section), so the hall never asks for
+     a step. What stays is the stall's own step, below, unchanged. ==== */
   var TIGHT = 'ui4-tight';
-  (function(){ var t = document.createElement('style'), Q = 'html body #sheet.ns-d1.ui4-tight:not(#u4) ', A = Q + '.acts:has(>.hire)';
-    t.textContent = Q + '.hire{padding-top:0!important;padding-bottom:0!important}' + A + '{row-gap:2px!important}'
-      + A + '>.retf{grid-template-columns:26px minmax(0,1fr) 56px!important;grid-template-areas:"face nm act"!important;padding:0 2px!important;margin:0!important;min-height:44px;align-items:center!important;column-gap:4px!important}'
-      + A + '>.retf .rface{width:26px!important;height:26px!important}' + A + '>.retf .rdoes,' + A + '>.retf .rmore{display:none!important}'
-      + A + '>.retf .rname{white-space:normal!important;overflow:visible!important;overflow-wrap:break-word;word-break:normal;letter-spacing:0!important;line-height:13px!important}' + A + '>.retf .rname *{letter-spacing:0!important}' + A + '>.retf .rname>*{display:block!important;margin:0!important}'
-      + A + '>.retf>.act{width:56px!important;min-width:0!important;padding:4px 1px!important;justify-self:end;letter-spacing:0!important}' + A + '>.retf>.act *{letter-spacing:0!important}'
-      + '@media (orientation:portrait){' + A + '>.retf{grid-column:span 1!important}' + Q + '.hsort{margin:2px 0!important}}'
-      + '@media (orientation:landscape){' + A + '{grid-template-columns:repeat(18,minmax(0,1fr))!important;column-gap:0!important}'
-      +   A + '>.hire{grid-column:span 6!important;margin:0 3px!important}' + A + '>.retf{grid-column:span 4!important;margin:0 3px!important;order:1}'
-      +   A + '>.act:not(.hire){grid-column:span 9!important;order:2}' + A + '>.retf.open{grid-column:span 4!important;order:1}'
-      +   Q + '.hire .nm{line-height:12px!important}' + Q + '.hire .hstats{row-gap:0!important}' + Q + '.hire .hstats>*{max-height:14px}}';
+  (function(){ var t = document.createElement('style'), Q = 'html body #sheet.ns-d1.ui4-tight:not(#u4) ';
+    t.textContent = '';
     /* __THE_STALL_FITS_ON_ITS_SIDE__ (UI FOUR 11/18, rules 402 as amended and 441; named in this lane's 11/17 handoffs). MEASURED, a
        fortress's stall with a trade good made there, the phone on its side: at UI 9's last step the sheet ran 37 px past its box (57
        in a town whose rows say THEY NEED IT) and the line that says how to buy stood off the glass. Five goods two across leave the
@@ -1555,14 +1542,7 @@ function shopArrows(box){
     if (cols === 2 && n % 2 === 1 && innerWidth > innerHeight) { acts.dataset.u4hole = '1'; acts.style.setProperty('--u4r', String((n + 1) / 2)); }
     return true;
   }
-  function tight(sh){
-    if (sh.classList.contains('stalling')) return tightStall(sh);
-    if (!sh.querySelector('#sbody .acts > .hire')) return false;   /* a hall or a stall only: the sheets UI 9's last step can leave past the glass */
-    if (!sh.classList.contains(TIGHT)) { sh.classList.add(TIGHT); LOG.tight = (LOG.tight | 0) + 1; }
-    [].forEach.call(sh.querySelectorAll('#sbody .acts > .retf'), function(r){ if (r.dataset.tip) return; var d = r.querySelector('.rdoes'), b = r.querySelector('.rname b');
-      if (d && d.textContent.trim()) r.dataset.tip = (b ? b.textContent + ': ' : '') + d.textContent.trim() + (r.dataset.cartLine ? ' ' + r.dataset.cartLine : ''); });   /* his own words, whole, on a held finger (and the cart he pushes, STAFF 2 rule 480(b): his opened row is shut here) */
-    return true;
-  }
+  function tight(sh){ return sh.classList.contains('stalling') ? tightStall(sh) : false; }   /* the stall only (the hall's step retired 12/6, rule 558) */
   /* ==== /__THE_FULLEST_HALL_FITS__ ==== */
   function whole(){
     T = 0; var sh = sheet(); if (!sh || !sh.classList.contains('on') || !/\bns-d\d/.test(sh.className)) return;
@@ -6417,6 +6397,21 @@ function pricyWhy(r){
 function manTraitLine(t){
   return (t.effects || []).filter(function(e){ return e.flat_eight; }).map(function(e){ return (e.n > 0 ? '+' : '') + e.n + ' ' + STAT_SHORT[e.stat]; }).join('  ');
 }
+/* A RECRUIT'S HEAD IS THE ONE PICKER'S CELL (UI TWELVE 12/6, VAMILY rules 558(b) and 547(b): 'it is one of rule 547's pick-your-men
+   screens and uses the one picker'): the crew screen's square from slices/bohemia_man_picker.js (BohemiaManPicker.cell: PORTRAIT's
+   fresh face, his first name on the receipt tag, the size the crew screen's at this screen), so a man for hire reads like the men he
+   already has. It is a picture here, not a press (HIRE is the press). Before the picker is in, his own 3D head, else the dim shape
+   (10/19, rule 121e: never the old paint) */
+function hireHead(r){
+  var P = window.BohemiaManPicker;
+  if(P && P.cell){ if(P.css) P.css(); var w = document.createElement('div'), ln = document.createElement('div'), cl = P.cell({name:r.name, look:r.look});   /* the picker's geometry, put in once */
+    w.className = 'bm-mp hcell'; ln.className = 'line'; cl.removeAttribute('role'); cl.removeAttribute('tabindex'); delete cl.dataset.pick;
+    var cv = cl.querySelector('canvas'); if(cv) cv.classList.add('face');
+    ln.appendChild(cl); w.appendChild(ln); return w; }
+  var f = document.createElement('canvas'); f.width = 64; f.height = 64; f.className = 'face';
+  if(!crewFace(f, r.look)) sheetFace(f.getContext('2d'), r.look);
+  return f;
+}
 function hireCard(r){
   hireLoad();
   var c = document.createElement('div'); c.className = 'hire' + (r.rare ? ' rare' : ''); c.dataset.id = r.id; if(r.rare) c.dataset.rare = r.backgroundId;
@@ -6425,9 +6420,7 @@ function hireCard(r){
   c.appendChild(hireFigure(r, arm === gun ? gun : null));
   var t = document.createElement('div'); t.className = 'hiret';
   var hd = document.createElement('div'); hd.className = 'hhead';
-  var f = document.createElement('canvas'); f.width = 64; f.height = 64; f.className = 'face';
-  if(!crewFace(f, r.look)) sheetFace(f.getContext('2d'), r.look);   /* his own 3D head, else the dim shape (10/19, rule 121e: never the old paint) */
-  hd.appendChild(f);
+  hd.appendChild(hireHead(r));
   var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = r.name + '  ·  ' + (window.BohemiaRoster && BohemiaRoster.bgName ? BohemiaRoster.bgName(r.backgroundId, r.backgroundName) : r.backgroundName).toUpperCase();   /* EYES [eyes: the BB names]: our name for his trade */ hd.appendChild(nm);
   t.appendChild(hd);
   var cl = hireCeil(r), cp = hallPrice(r), MED = S.hallMed;   /* __THE_BEST_RECRUIT_AT_THE_TOP__: his ceiling as a bar, his price beside it */
@@ -6448,7 +6441,7 @@ function hireCard(r){
     c.dataset.ceiling = ce.dataset.ceiling; c.dataset.rank = ce.dataset.rank; c.dataset.worth = cp > 0 ? String(cl.rank / cp) : '0'; }
   if(r.rare){   /* __THE_RARE_MAN_AT_THE_POST__: what he is, before anything else on his card, and one line from his own mouth */
     var rb = document.createElement('div'); rb.className = 'hrare'; var rbb = document.createElement('b'); rbb.textContent = 'RARE'; rb.appendChild(rbb);
-    rb.appendChild(document.createTextNode('LEVEL ' + r.level + (rareKitWords(r) ? '  ·  ' + rareKitWords(r) : ''))); t.appendChild(rb);
+    rb.appendChild(document.createTextNode('LEVEL ' + r.level)); if(rareKitWords(r)){ var rk = document.createElement('span'); rk.className = 'hkit'; rk.textContent = '  ·  ' + rareKitWords(r); rb.appendChild(rk); } t.appendChild(rb);   /* his kit in words its own piece (UI TWELVE 12/6, rule 558): the hall's set row shows his weapon and keeps these words on a held finger; the card's text is the same */
     if(r.edge){ var re_ = document.createElement('div'), ci = r.edge.indexOf(':'); re_.className = 'hedge'; re_.dataset.perk = r.perk || '';   /* __FOURTEEN_RARE_MEN__: why you want him, the perk his trade taught him first (draft:true) */
       var reb = document.createElement('b'); reb.textContent = ci > 0 ? r.edge.slice(0, ci) : 'WHY HIM'; re_.appendChild(reb); re_.appendChild(document.createTextNode(ci > 0 ? r.edge.slice(ci + 1) : ' ' + r.edge)); t.appendChild(re_); }
     if(r.line){ var rs = document.createElement('div'); rs.className = 'hsays'; rs.textContent = '\u201C' + r.line + '\u201D'; t.appendChild(rs); }   /* draft:true */
@@ -6549,9 +6542,10 @@ function hallBars(c, r){
        a block of its own by CHARACTER 7 12/2, rule 495(c)). MEASURED on his phone upright (390 x 844), UI 9's dense row: a man's stars
        were 5 px marks stacked in a 5 px column after the number, two read as an arrow and three ran onto the bar. NOW the kit's one
        star (seven cells on seven, rule 146(e)) side by side ON TOP of the stat it belongs to, in a strip of its own above the row; the
-       row's cells keep their size and place. NOT on the last step on its side (ns-d3): there a small town's hall fills the glass to the
-       pixel (257 of 257) and the strip sent it to UI FOUR's tight step, so that step keeps UI 9's marks. */
-    + (function(){ var P = 'html body #sheet.ns-d1:not(#ch6-a):not(#ch6-b):not(#ch6-c):not(.ns-d3) .hire .hstats';
+       row's cells keep their size and place. AT EVERY COUNT AND SIZE (UI TWELVE 12/6, rule 558): it used to step back to UI 9's 5 px
+       stacked marks on the last step (ns-d3), and that was the scrunch he saw; the hall's rows never step now (its list moves), so the
+       strip is the only way a man's stars are drawn in the hall and UI 9's marks are gone from bohemia_ui_no_scroll.js. */
+    + (function(){ var P = 'html body #sheet.ns-d1:not(#ch6-a):not(#ch6-b):not(#ch6-c) .hire .hstats';
       return P + '{padding-top:10px!important}'
         + P + ' span.bst-row .bst-st{position:absolute!important;top:-9px!important;left:0!important;display:flex!important;flex-direction:row!important;width:auto!important;height:7px!important;gap:1px!important;margin:0!important;order:0!important;z-index:3}'
         + P + ' span.bst-row .bst-st .bmstar{flex:0 0 7px!important;width:7px!important;height:7px!important;margin:0!important;background-size:7px 7px!important}'; })();

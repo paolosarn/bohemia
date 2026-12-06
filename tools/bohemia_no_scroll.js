@@ -53,6 +53,9 @@ const SWEEP_SRC = `(() => {
   const name = el => (el.id ? '#' + el.id : el.tagName.toLowerCase() + (el.classList.length ? '.' + [...el.classList].slice(0, 3).join('.') : ''));
   const path = el => { const out = []; for (let e = el; e && e.nodeType === 1 && out.length < 4; e = e.parentElement) { out.unshift(name(e)); if (e.id) break; } return out.join(' > '); };
   const said = el => ((el.getAttribute('aria-label') || el.textContent || el.title || '') + '').replace(/\\s+/g, ' ').trim().slice(0, 28);
+  /* RULE 558 (Paolo 12/6, UI TWELVE): the hall's list of men for hire is the ONE box that may move under a finger, and only up and
+     down: the town's sheet marks it (data-hirelist) and it must hold the men's rows (.hire) */
+  const HIRELIST = el => el.matches('#sheet .acts[data-hirelist]') && !!el.querySelector(':scope > .hire');
   const scrollsY = (el, cs) => /(auto|scroll|overlay)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1;
   const scrollsX = (el, cs) => /(auto|scroll|overlay)/.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 1;
   /* THE PAGE: the viewport takes the root's overflow, or the body's when the root's is visible */
@@ -73,7 +76,7 @@ const SWEEP_SRC = `(() => {
     const r = el.getBoundingClientRect();
     if (r.bottom <= 0 || r.right <= 0 || r.top >= H || r.left >= W) continue;
     const presses = [...el.querySelectorAll('*')].filter(c => pressable(c) && shown(c) && live(c));
-    boxes.push({ box: path(el), y: scrollsY(el, cs), x: scrollsX(el, cs), shows: [Math.round(el.clientWidth), Math.round(el.clientHeight)],
+    boxes.push({ box: path(el), hire: HIRELIST(el), y: scrollsY(el, cs), x: scrollsX(el, cs), shows: [Math.round(el.clientWidth), Math.round(el.clientHeight)],
       holds: [Math.round(el.scrollWidth), Math.round(el.scrollHeight)], presses: presses.length,
       say: presses.slice(0, 4).map(said).filter(Boolean) });
   }
@@ -90,7 +93,7 @@ const SWEEP_SRC = `(() => {
     if (!pressable(el) || !shown(el) || !live(el)) continue;
     npress++;
     const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, q = clipOf(el);
-    if (cx < q.l - 1 || cx > q.r + 1 || cy < q.t - 1 || cy > q.b + 1) off.push({ el: path(el), say: said(el), at: [Math.round(cx), Math.round(cy)] });
+    if (cx < q.l - 1 || cx > q.r + 1 || cy < q.t - 1 || cy > q.b + 1) off.push({ el: path(el), say: said(el), at: [Math.round(cx), Math.round(cy)], hire: (() => { const l = el.closest('#sheet .acts[data-hirelist]'); if (!l || !HIRELIST(l)) return false; const r2 = l.getBoundingClientRect(); return cx >= r2.left - 1 && cx <= r2.right + 1; })() });
   }
   return { url: location.pathname.split('/').pop(), glass: [W, H], page, boxes, off, presses: npress };
 })()`;
@@ -136,8 +139,10 @@ function crimes(rows) {
   for (const r of rows) {
     if (r.err) continue;
     if (r.page.scrolls) out.push({ url: r.url, what: 'page', tall: r.page.tall, wide: r.page.wide });
-    for (const b of r.boxes) if (b.presses > 0) out.push({ url: r.url, what: 'box', box: b.box, presses: b.presses, shows: b.shows, holds: b.holds, say: b.say });
-    for (const o of r.off) out.push({ url: r.url, what: 'off', el: o.el, say: o.say, at: o.at });
+    /* the one named exception (rule 558): the hall's list moving up and down, and a man's press scrolled out of it (above or below the
+       list, never beside it); anything else that moves, or a list that moves sideways, is still a crime */
+    for (const b of r.boxes) if (b.presses > 0 && !(b.hire && !b.x)) out.push({ url: r.url, what: 'box', box: b.box, presses: b.presses, shows: b.shows, holds: b.holds, say: b.say });
+    for (const o of r.off) if (!o.hire) out.push({ url: r.url, what: 'off', el: o.el, say: o.say, at: o.at });
   }
   return out;
 }
