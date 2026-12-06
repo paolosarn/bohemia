@@ -77,3 +77,10 @@ ALSO SEEN AFTER THE BUILDS (a stranger's eyes):
   phone draws them clean. The words are WORDS FIVE's and FIXES ELEVEN's and they are good; the two mouths sharing one box is the town
   screen's sheet. Owner WORLD 29 (the towns).
 - 'A FIGHT · THEY HEAR' (w08 still 06): see JOBS EIGHT's row.
+
+## 3. LATE IN THE ROUND (after the report was pushed, 3cefe096b)
+
+| build | rule | walked | in his hands? |
+|---|---|---|---|
+| WORLD 29 12/6zzzg THE YARD IS A BUILDING (d8088906d) | 546(d), 545 | w27 at his glass: Remnants' yard is now a small container gym with its sign and RASHAD BONILLA in its door, its sheet the one lesson by the man; the Mob has no yard under the pit's picture any more (a finger in that crowd opens nothing), Network none in this layout; Caravans and the Cartel are still the old pictures (WORLD 29 says they are rendering) | YES where it says (Remnants; the Mob's stray tap gone); Caravans and the Cartel OWED (w27 crop_02) |
+| the kennel's words on the cheap laptop (WORLD 29, same build) | 552, 565 | w28, the laptop, after the dog's buy: the keeper's face, name and 'Ya. Sold. He's trained to the leash, and he bites like a motherfucker.' on the left, YOUR face and 'The Guard Dog is with me...' on the right, every word readable (was two lines printed over each other) | YES (w28 crop_the_kennel_words_side_by_side_now) |

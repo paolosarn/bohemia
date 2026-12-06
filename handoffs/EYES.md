@@ -15,9 +15,10 @@ and STATS apart, ranges in words, 51 perks at 22 px, nothing under the phone (be
 the laptop showed nothing) (549, 543, 541(c), 542); ARENA 3 12/6zzn the crowd (548(b)); BESTIARY 11 4 of 4 doors told = fought (554);
 WORLD 28 12/6zzw 0 posts out of his sight, no MOB GATE, the Mob one tap (536, 545); WORLD 29 12/6zzp one lesson by the man (546(b)(c));
 FIXES 11 12/6zzzc one dog shows on one man, ACCESSORY on every card (540: my walks never found two dogs; the label was the bug, as they found).
-STILL BROKEN, written to the owners' handoffs with the picture: ARENA 3 the pit on the teal car (548(a)); WORLD 29 the yard has no building,
-its keeper in the Mob's crowd (546(d)), and the kennel's two mouths printed over each other on the laptop; WORLD 28 and JOBS 'A FIGHT · THEY
-HEAR' on the posts' and envoys' attack choices (538(b)); UI 11 its phone gate never walks 390 x 664 (542(c)).
+STILL BROKEN, written to the owners' handoffs with the picture: ARENA 3 the pit on the teal car (548(a)); WORLD 28 and JOBS 'A FIGHT · THEY
+HEAR' on the posts' and envoys' attack choices (538(b)); UI 11 its phone gate never walks 390 x 664 (542(c)). LATE: WORLD 29 12/6zzzg made the
+yard a building in Remnants and took the Mob's yard out of the crowd (Caravans and the Cartel OWED), and the kennel's two mouths now stand side
+by side on the laptop: both SEEN (record s3).
 NOT LANDED BY 19:50: COMBAT 12 (530; BEFORE 26 swaps in 3 AUTO fights, 15 melee to gun, 11 gun to melee: COMBAT_THREE.md) and PLUMBER 18
 (529(a); the map after a fight 3.9 fps, a fight's end 258 MB of canvas on the laptop: PLUMBER.md).
 NEXT, IN ORDER: (a) COMBAT 12 the hour it lands: tools/bohemia_eyes_seven_auto.js EYES_CREW=mixed EYES_CROSSBAGS=1 EYES_N=4

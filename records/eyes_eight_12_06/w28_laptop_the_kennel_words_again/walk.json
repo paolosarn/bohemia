@@ -1,0 +1,635 @@
+{
+ "page": "slices/BOHEMIA_DEMO.html",
+ "side": false,
+ "laptop": true,
+ "stripped": true,
+ "cpu": 4,
+ "world": "K7QM9X",
+ "steps": [
+  {
+   "name": "a finger on the kennel to buy a dog",
+   "answered": true,
+   "secs": 5.3,
+   "frames": {
+    "fps": 20.7,
+    "worst": 150,
+    "over50": 9,
+    "longest": [
+     94,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 102,
+    "im": 10,
+    "bm": 168,
+    "all": 280,
+    "heap": 74,
+    "imOnce": 1,
+    "imEls": 44,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "2D22D",
+    "×",
+    "Guard DogIT GOES IN A MAN'S ",
+    "BUY43"
+   ],
+   "pic": "03_a_finger_on_the_kennel_to_buy_a_dog.png",
+   "more": {
+    "sheet": "× CORINNE SALCEDO, AT THE KENNEL Half the block is coughing, and we have no doctor. They lock the sick houses with the people still inside. WAR DOGS, BRED HERE Guard Dog IT GOES IN A MAN'S ACCESSORY AND ATTACKS WHEN YOU LET IT GO. BITE 20-35 HITS 50 BUY 43"
+   }
+  },
+  {
+   "name": "one dog bought with a double tap (kennel)",
+   "answered": true,
+   "secs": 3.1,
+   "frames": {
+    "fps": 26.2,
+    "worst": 183,
+    "over50": 4,
+    "longest": [
+     195,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 112,
+    "im": 24,
+    "bm": 174,
+    "all": 310,
+    "heap": 84,
+    "imOnce": 1,
+    "imEls": 45,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOU+DESI+",
+    "RAUL+",
+    "The Guard Dog is in your ACCESSORY. In a fight, tap LET GO and it goes for them."
+   ],
+   "buttons": [
+    "2D22D",
+    "STATS",
+    "INVENTORY",
+    "ALL",
+    "WEAPONS",
+    "ARMOUR",
+    "DONE",
+    "×",
+    "HEAD45",
+    "MAIN HAND1-4 TILES",
+    "BODY90",
+    "BAG+ SPARE",
+    "BAG+ SPARE",
+    "ACCESSORYGUARD DOG",
+    "OFF HAND24"
+   ],
+   "pic": "04_one_dog_bought_with_a_double_tap_kennel_.png",
+   "more": {
+    "said": "× CORINNE SALCEDO, AT THE KENNEL Ya. Sold. He's trained to the leash, and he bites like a motherfucker. YOU The Guard Dog is with me. When I LET GO in a fight, it bites the hell out of them. YOU BOUGHT THE KENNEL'S LAST DOG. NEW STOCK IN 2 DAYS"
+   }
+  },
+  {
+   "name": "the crew door tapped (the phone)",
+   "answered": true,
+   "secs": 3.4,
+   "frames": {
+    "fps": 27.3,
+    "worst": 200,
+    "over50": 6,
+    "longest": [
+     209,
+     "BOHEMIA_SETTLEMENT_SCREEN.html"
+    ]
+   },
+   "mem": {
+    "cv": 112,
+    "im": 25,
+    "bm": 174,
+    "all": 311,
+    "heap": 85,
+    "imOnce": 1,
+    "imEls": 45,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOU+DESI+",
+    "RAUL+",
+    "The Guard Dog is in your ACCESSORY. In a fight, tap LET GO and it goes for them."
+   ],
+   "buttons": [
+    "2D22D",
+    "STATS",
+    "INVENTORY",
+    "ALL",
+    "WEAPONS",
+    "ARMOUR",
+    "DONE",
+    "×",
+    "HEAD45",
+    "MAIN HAND1-4 TILES",
+    "BODY90",
+    "BAG+ SPARE",
+    "BAG+ SPARE",
+    "ACCESSORYGUARD DOG",
+    "OFF HAND24"
+   ],
+   "pic": "05_the_crew_door_tapped_the_phone_.png"
+  },
+  {
+   "name": "the crew screen, a level waiting",
+   "answered": true,
+   "secs": 2.6,
+   "frames": {
+    "fps": 52.5,
+    "worst": 67,
+    "over50": 1,
+    "longest": [
+     52,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 113,
+    "im": 28,
+    "bm": 180,
+    "all": 321,
+    "heap": 95,
+    "imOnce": 1,
+    "imEls": 44,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOU+DESI+",
+    "RAUL+"
+   ],
+   "buttons": [
+    "2D22D",
+    "STATS",
+    "INVENTORY",
+    "ALL",
+    "WEAPONS",
+    "ARMOUR",
+    "DONE",
+    "×",
+    "DISMISS",
+    "HEAD45",
+    "MAIN HAND1-4 TILES",
+    "BODY90",
+    "BAG+ SPARE",
+    "BAG+ SPARE",
+    "ACCESSORY—",
+    "OFF HAND32"
+   ],
+   "pic": "06_the_crew_screen_a_level_waiting.png",
+   "more": {
+    "label": "as it opens",
+    "view": "bag",
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "stars": {
+      "hp": 2,
+      "melee_defense": 1,
+      "ranged_skill": 2
+     },
+     "rolls": [
+      {
+       "level": 3,
+       "gains": {
+        "hp": 4,
+        "fatigue": 2,
+        "resolve": 3,
+        "initiative": 3,
+        "melee_skill": 3,
+        "ranged_skill": 4,
+        "melee_defense": 2,
+        "ranged_defense": 2
+       },
+       "pick": 4
+      }
+     ]
+    },
+    "phone": {
+     "x": 1201,
+     "y": 413,
+     "w": 155,
+     "h": 345
+    },
+    "frameScale": 1,
+    "raises": 0,
+    "statRows": 0,
+    "perks": 0,
+    "perkSizes": [],
+    "stash": 0,
+    "slots": 8,
+    "bothOnOne": false,
+    "underPhone": [],
+    "scroll": [
+     768,
+     768
+    ],
+    "starsWords": [],
+    "text": "FRONT YOU + DESI + BACK RAUL + DESI OLD FRIEND LEVEL 3 2 BATTERIES A NIGHT DISMISS HEAD 45 MAIN HAND 1-4 TILES BODY 90 BAG + SPARE BAG + SPARE ACCESSORY — OFF HAND 32 AMMO 5 RDS"
+   }
+  },
+  {
+   "name": "the crew screen flipped (STATS)",
+   "answered": true,
+   "secs": 3.2,
+   "frames": {
+    "fps": 35.3,
+    "worst": 200,
+    "over50": 4,
+    "longest": [
+     104,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 113,
+    "im": 30,
+    "bm": 180,
+    "all": 323,
+    "heap": 82,
+    "imOnce": 3,
+    "imEls": 93,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOU+DESI+",
+    "RAUL+",
+    "Pick his numbers, then a perk on his tree."
+   ],
+   "buttons": [
+    "2D22D",
+    "STATS",
+    "INVENTORY",
+    "DONE",
+    "×",
+    "DISMISS",
+    "57HITPOINTS +4 · 2 STARS: AL",
+    "82FATIGUE +2 · NO STARS: 2 T",
+    "43RANGED SKILL +4 · 2 STARS:",
+    "60MELEE SKILL +3 · NO STARS:",
+    "26RANGED DEF +2 · NO STARS: ",
+    "30MELEE DEF +2 · 1 STAR: 2 T",
+    "45RESOLVE +3 · NO STARS: 2 T",
+    "83INITIATIVE +3 · NO STARS: ",
+    "PICK 4 MORE"
+   ],
+   "pic": "07_the_crew_screen_flipped_STATS_.png",
+   "more": {
+    "label": "after flip 1 (STATS)",
+    "view": "man",
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "stars": {
+      "hp": 2,
+      "melee_defense": 1,
+      "ranged_skill": 2
+     },
+     "rolls": [
+      {
+       "level": 3,
+       "gains": {
+        "hp": 4,
+        "fatigue": 2,
+        "resolve": 3,
+        "initiative": 3,
+        "melee_skill": 3,
+        "ranged_skill": 4,
+        "melee_defense": 2,
+        "ranged_defense": 2
+       },
+       "pick": 4
+      }
+     ]
+    },
+    "phone": {
+     "x": 1201,
+     "y": 413,
+     "w": 155,
+     "h": 345
+    },
+    "frameScale": 1,
+    "raises": 8,
+    "statRows": 8,
+    "perks": 51,
+    "perkSizes": [
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30"
+    ],
+    "stash": 0,
+    "slots": 0,
+    "bothOnOne": false,
+    "underPhone": [],
+    "scroll": [
+     768,
+     768
+    ],
+    "starsWords": [
+     "STARS",
+     "STARS",
+     "2 TO 4",
+     "STARS",
+     "STARS",
+     "1 TO 3",
+     "STARS",
+     "2 TO 4"
+    ],
+    "text": "FRONT YOU + DESI + BACK RAUL + DESI OLD FRIEND LEVEL 3 2 BATTERIES A NIGHT DISMISS LEVEL 3: PICK 4 TO RAISE 57 HITPOINTS +4 · 2 STARS: ALWAYS 4 82 FATIGUE +2 · NO STARS: 2 TO 4 43 RANGED SKILL +4 · 2 STARS: ALWAYS 4 60 MELEE SKILL +3 · NO STARS: 1 TO 3 26 RANGED DEF +2 · NO STARS: 2 TO 4 30 MELEE DEF +2 · 1 STAR: 2 TO 3 45 RESOLVE +3 · NO STARS: 2 TO 4 83 INITIATIVE +3 · NO STARS: 3 TO 5 PICK 4 MORE Pick his numbers, then a perk on his tree. THE COMPANY · DESI CLARK COUNTY WORKFORCE OFFICE · SKILLS CERTIFICATION · FORM 7-B 2 POINTS TO SPEND ROW 1 ROW 2 AFTER 1 PERK ROW 3 ROW 4 ROW 5 AFTER 4 PE"
+   }
+  },
+  {
+   "name": "the crew screen flipped (STATS)",
+   "answered": true,
+   "secs": 2.7,
+   "frames": {
+    "fps": 54.2,
+    "worst": 67,
+    "over50": 1,
+    "longest": [
+     63,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 113,
+    "im": 30,
+    "bm": 180,
+    "all": 323,
+    "heap": 79,
+    "imOnce": 3,
+    "imEls": 93,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [
+    "YOU+DESI+",
+    "RAUL+",
+    "Pick his numbers, then a perk on his tree."
+   ],
+   "buttons": [
+    "2D22D",
+    "STATS",
+    "INVENTORY",
+    "DONE",
+    "×",
+    "DISMISS",
+    "57HITPOINTS +4 · 2 STARS: AL",
+    "82FATIGUE +2 · NO STARS: 2 T",
+    "43RANGED SKILL +4 · 2 STARS:",
+    "60MELEE SKILL +3 · NO STARS:",
+    "26RANGED DEF +2 · NO STARS: ",
+    "30MELEE DEF +2 · 1 STAR: 2 T",
+    "45RESOLVE +3 · NO STARS: 2 T",
+    "83INITIATIVE +3 · NO STARS: ",
+    "PICK 4 MORE"
+   ],
+   "pic": "08_the_crew_screen_flipped_STATS_.png",
+   "more": {
+    "label": "after flip 2 (STATS)",
+    "view": "man",
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "stars": {
+      "hp": 2,
+      "melee_defense": 1,
+      "ranged_skill": 2
+     },
+     "rolls": [
+      {
+       "level": 3,
+       "gains": {
+        "hp": 4,
+        "fatigue": 2,
+        "resolve": 3,
+        "initiative": 3,
+        "melee_skill": 3,
+        "ranged_skill": 4,
+        "melee_defense": 2,
+        "ranged_defense": 2
+       },
+       "pick": 4
+      }
+     ]
+    },
+    "phone": {
+     "x": 1201,
+     "y": 413,
+     "w": 155,
+     "h": 345
+    },
+    "frameScale": 1,
+    "raises": 8,
+    "statRows": 8,
+    "perks": 51,
+    "perkSizes": [
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30"
+    ],
+    "stash": 0,
+    "slots": 0,
+    "bothOnOne": false,
+    "underPhone": [],
+    "scroll": [
+     768,
+     768
+    ],
+    "starsWords": [
+     "STARS",
+     "STARS",
+     "2 TO 4",
+     "STARS",
+     "STARS",
+     "1 TO 3",
+     "STARS",
+     "2 TO 4"
+    ],
+    "text": "FRONT YOU + DESI + BACK RAUL + DESI OLD FRIEND LEVEL 3 2 BATTERIES A NIGHT DISMISS LEVEL 3: PICK 4 TO RAISE 57 HITPOINTS +4 · 2 STARS: ALWAYS 4 82 FATIGUE +2 · NO STARS: 2 TO 4 43 RANGED SKILL +4 · 2 STARS: ALWAYS 4 60 MELEE SKILL +3 · NO STARS: 1 TO 3 26 RANGED DEF +2 · NO STARS: 2 TO 4 30 MELEE DEF +2 · 1 STAR: 2 TO 3 45 RESOLVE +3 · NO STARS: 2 TO 4 83 INITIATIVE +3 · NO STARS: 3 TO 5 PICK 4 MORE Pick his numbers, then a perk on his tree. THE COMPANY · DESI CLARK COUNTY WORKFORCE OFFICE · SKILLS CERTIFICATION · FORM 7-B 2 POINTS TO SPEND ROW 1 ROW 2 AFTER 1 PERK ROW 3 ROW 4 ROW 5 AFTER 4 PE"
+   }
+  },
+  {
+   "name": "the crew screen: DONE",
+   "answered": true,
+   "secs": 6.1,
+   "frames": {
+    "fps": 9.2,
+    "worst": 467,
+    "over50": 8,
+    "longest": [
+     402,
+     "BOHEMIA_DEMO.html"
+    ]
+   },
+   "mem": {
+    "cv": 113,
+    "im": 28,
+    "bm": 180,
+    "all": 321,
+    "heap": 109,
+    "imOnce": 1,
+    "imEls": 42,
+    "imTop": [
+     {
+      "src": "F13Vi3iAX9+HAAAAAElFTkSuQmCC",
+      "n": 1,
+      "mb": 0.2,
+      "counted": 0
+     },
+     {
+      "src": "app_crew.png",
+      "n": 4,
+      "mb": 0.1,
+      "counted": 0
+     },
+     {
+      "src": "app_relations.png",
+      "n": 2,
+      "mb": 0.1,
+      "counted": 0
+     }
+    ]
+   },
+   "said": [],
+   "buttons": [
+    "2D22D",
+    "×"
+   ],
+   "pic": "09_the_crew_screen_DONE.png"
+  }
+ ],
+ "errs": [],
+ "trouble": [],
+ "acts": []
+}
