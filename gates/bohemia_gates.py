@@ -11391,6 +11391,13 @@ GATES = [
      "SHRINKS: each screen file's hand-typed px font sizes and fonts, frozen in gates/BOHEMIA_UI_STANDARD_RATCHET.json (1,056 in 33 files at the start), may "
      "only come down, and a new module carries none; S4 the adopted screens link the standard; S5 its own page; S6 the ratchet written down (--lower); S7 "
      "PLANTED (records/BOHEMIA_UI_LEAD_ONE_THE_STANDARD_12_6_26.md). Under 1 s", True),
+    ('THE BIG SWING, AND HIS LEVELS', ['node', 'gates/the_big_swing_gate.js'],
+     "COMBAT THIRTEEN gate 12/6, VAMILY rules 551 (with (g)) and 562 (Paolo 12/6: \"my guy with the claymore... doesn't even in auto combat try "
+     "to line himself up to hit more than one person\"; \"the player that I started with is taking forever to get past level 5\"); record "
+     "records/BOHEMIA_COMBAT_THIRTEEN_THE_BIG_SWING_AND_HIS_LEVELS_12_6_26.md s4. B7 THE MAIN MAN IS TOLD: a company handed with its main man "
+     "second (the pit in his order) fields him as the main man under his own name and the first man under his (main: row 0 was always 'YOU', "
+     "two YOUs went home and the first man's climb went to YOU); an untold company (an origin's men) keeps row 0. Red on main 1b34515c7. "
+     "The big swing's legs (B1 to B6) join it with the build. About 10 s", False),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

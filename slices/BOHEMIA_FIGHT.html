@@ -3425,13 +3425,22 @@ const FIGHT = (function () {
        kit and the look of his place in the line, and the line stops at the cap. Nothing handed = the twelve, as before. */
     const base = R('ours.crew');
     const MADE = (function () { try { const r = JSON.parse(localStorage.getItem('bohemia.main.v1') || 'null'); return r && r.made && r.name ? String(r.name) : null; } catch (e) { return null; } })();   /* RUN THREE: the main man he made, by name */
+    /* __THE_MAIN_MAN_IS_TOLD__ (COMBAT THIRTEEN, VAMILY rule 562(a), records/BOHEMIA_COMBAT_THIRTEEN_THE_BIG_SWING_AND_HIS_LEVELS_12_6_26.md
+       s2): the crew screen's company says who the main man is (engine/bohemia_roster.js company() carries main). MEASURED: the fight
+       took ROW 0 as YOU, so a company whose first man was not him (the pit picked in his order, a line without him) fielded that man
+       as the main man under YOU's name, the real YOU as a second 'YOU', and both rows went home to YOU's climb. Told, the main man is
+       the row that says so, wherever it stands, on YOU's own place in the crew list (ours.crew[0]); every other row keeps its name.
+       A company with no word on it (an origin's men, an old save) is read as before: the first row */
+    const told = Array.isArray(opts.company) && opts.company.some(function (m) { return m && typeof m.main === 'boolean'; });
+    const mainAt = told ? opts.company.findIndex(function (m) { return m && m.main; }) : 0;
     const roster = (Array.isArray(opts.company) && opts.company.length
-      ? opts.company.map(function (m, i) { const t = Object.assign({}, base[i % base.length]);
-          if (i >= base.length) { t.main = false; t.name = t.name + ' II'; }
+      ? opts.company.map(function (m, i) { const t = Object.assign({}, base[(told ? (m && m.main ? 0 : i === 0 && mainAt > 0 ? mainAt : i) : i) % base.length]);
+          if (told) { t.main = !!(m && m.main); if (!t.main && t.name === base[0].name) t.name = (m && m.name) || 'MAN ' + (i + 1); }
+          if (i >= base.length && !(told && t.main)) { t.main = false; t.name = t.name + ' II'; }
           if (m.look) t.look = m.look;   /* ONE MAN, ONE LOOK (RUN TWO, 10/19): the look he carries, read in crewUnit */
           /* __THE_SCREEN_READS_THE_PERSON__ (FIXES 2, ask row 619): her own mark when the game hands one; a row's mark never rides onto another name */
           t.sex = (m.sex === 'f' || m.sex === 'm') ? m.sex : (m.name && i > 0 && m.name !== t.name ? null : t.sex || null);
-          if (m.background) t.background = m.background; if (m.level) t.level = m.level; if (Array.isArray(m.perks)) t.perks = m.perks; if (m.gear) t.gear = m.gear; if (m.stats) t.stats = m.stats; if (m.arenaRank) t.arenaRank = m.arenaRank; /* __THE_ARENA__: his pit rank */ if (Array.isArray(m.traits)) t.traits = m.traits; t.marks = Array.isArray(m.marks) ? m.marks : m.mark ? [m.mark] : []; if (m.name && (i > 0 || (MADE && m.name === MADE))) t.name = m.name;   /* RUN THREE [make your main guy] (rule 263(b)): YOU first, by the name he gave him (bohemia.main.v1); any other first man keeps the place's name, as before */ if (m.cond) t.cond = m.cond; if (Array.isArray(m.fresh)) t.fresh = m.fresh; return t; })
+          if (m.background) t.background = m.background; if (m.level) t.level = m.level; if (Array.isArray(m.perks)) t.perks = m.perks; if (m.gear) t.gear = m.gear; if (m.stats) t.stats = m.stats; if (m.arenaRank) t.arenaRank = m.arenaRank; /* __THE_ARENA__: his pit rank */ if (Array.isArray(m.traits)) t.traits = m.traits; t.marks = Array.isArray(m.marks) ? m.marks : m.mark ? [m.mark] : []; if (m.name && (told || i > 0 || (MADE && m.name === MADE))) t.name = m.name;   /* __THE_MAIN_MAN_IS_TOLD__: a told row is the crew screen's man under the crew screen's name; RUN THREE [make your main guy] (rule 263(b)): YOU first, by the name he gave him (bohemia.main.v1); any other first man keeps the place's name, as before */ if (m.cond) t.cond = m.cond; if (Array.isArray(m.fresh)) t.fresh = m.fresh; return t; })
       : base);
     /* NO CAP ON HOW MANY FIGHT (COMBAT 7, rule 378(a), ask line 407): no code caps how many stand on the board; AMENDED 11/3 (below):
        his company takes Battle Brothers' field cap, the enemy none */

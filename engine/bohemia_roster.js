@@ -389,7 +389,8 @@
   /* what the fight reads: opts.company = [{background, level, perks, marks}] in crew order (marks: the permanent injuries he carries; each adds to his death roll);
      implants: the perks of his parts awake by the map's day (PERKS 5) */
   function company(crew, today) { return crew.map(function (m) { var g = m.gear || {}, id = function (it) { return it ? it.id : null; };
-    return { name: m.name, background: m.bgId, level: m.level, look: m.look, perks: (m.perks || []).slice(), implants: implantPerks(m, today), marks: m.marks || (m.mark ? [m.mark] : []),
+    return { name: m.name, main: !!m.main, background: m.bgId, level: m.level, look: m.look,   /* COMBAT THIRTEEN __THE_MAIN_MAN_IS_TOLD__ (rule 562(a)): the fight reads who the main man is from here, never from his place */
+             perks: (m.perks || []).slice(), implants: implantPerks(m, today), marks: m.marks || (m.mark ? [m.mark] : []),
              stats: m.stats ? Object.assign({}, m.stats) : undefined, traits: Array.isArray(m.traits) ? m.traits.slice() : undefined,   /* every man fights as his card says: the stats he chose at each level go to the fight (rule 162(e)); a hire his card's and his trait (RUN TWO 10/24) */
              gear: { main: id(g.main), off: id(g.off), body: id(g.body), head: id(g.head),
                      bag: bagKeys(m.perks).map(function (k) { return id(g[k]); }), belt: id(g.belt) } }; }); }   /* __TWO_BAG_SLOTS__ (RUN TWO 10/25, rule 164 item 15): what he carries in his two bag slots, for COMBAT's switch; belt (CAMP FOUR 12/1, rule 499(f)): the dog on his belt (records/target/bb/hounds.json slot), which the fight lets go and the camp lays by the fire */

@@ -171,7 +171,7 @@
     var s = get(), out = [], at = {}, left = [];
     company.forEach(function (m, i) {
       if (!m) { at[i] = out.length; out.push(m); return; }
-      var k = canon(m.name, i === 0);
+      var k = canon(m.name, typeof m.main === 'boolean' ? m.main : i === 0);   /* COMBAT THIRTEEN __THE_MAIN_MAN_IS_TOLD__ (rule 562(a)): a told company's main man, wherever he stands (the pit in his order) */
       if (i > 0 && k && deadIn(s, k)) { left.push(m.name); return; }
       var c = {}; for (var f in m) c[f] = m[f];
       var r = k ? s.men[k] : null; if (r) c.cond = condOf(r); else delete c.cond;
