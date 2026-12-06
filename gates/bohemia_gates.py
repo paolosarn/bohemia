@@ -10489,6 +10489,13 @@ GATES = [
      "(engine/bohemia_ambitions.js): the first list Battle Brothers' first screen, passed unpaid, kept +100 once, dropped not on the next list, Make Nobles Aware after two kept "
      "and 800; P1 planted; G3 the files; G4 on his phone, the demo upright with real taps: day 2 his best man asks, the phone lists, a tap picks, a place put down keeps it, "
      "+100 FOLLOWERS. GOAL_FILES=1 the node legs, GOAL_SHOT=dir the pictures (records/BOHEMIA_JOBS_SIX_THE_COMPANYS_NEXT_GOAL_12_5_26.md). About 2 min", True),
+    ('THE QUEST LINES', ['node', 'gates/the_quest_lines_gate.js'],
+     "QUEST LINES ONE gate, 12/6 (VAMILY rules 525, 526 LOCKED: 'I want all these quests very morbid... now it's about to get MORBID REALISTIC'; 9/20 a quest is people, "
+     "places and things; rules 355, 455 the voice). Q1 every line in records/target/BOHEMIA_QUEST_LINES.json valid against engine/bohemia_quest_lines.js; Q2 the voice on "
+     "every line (draft, no dash, never 'it pays', nobody says Vegas, no new Spanish, they curse); Q3 THE SAUSAGE MAKER's seven endings reached in node by his own choices; "
+     "Q4 a body's price is the grinder's meat at the stall's price; Q5 the grinder hands the fresh dead over; Q6 the files; P1 planted; Q7 on his phone, the demo upright "
+     "with real taps: day 2 Wendell on the Mob's stew row, his answer on the feed, the ring on the map, a won fight carries its dead home for a buyer, 13 a body into the "
+     "purse. QL_FILES=1 the node legs, QL_SHOT=dir the pictures (records/BOHEMIA_QUEST_LINES_ONE_THE_SAUSAGE_MAKER_12_6_26.md). About 2 min", True),
     ('ONE TRUE COUNT', ['node', 'gates/one_true_count_gate.js'],
      "JOBS 5 gate, 12/4 (EYES 4 ask row 865: the dog hunt counted three ways), registered by JOBS 6 12/5 (it was never in this table): the client's words, "
      "the packs on the ground, the card and the map's line say one count (records/BOHEMIA_JOBS_FIVE_ONE_TRUE_COUNT_AND_THE_NAME_GOES_BOTH_WAYS_12_4_26.md). About 2 min", True),

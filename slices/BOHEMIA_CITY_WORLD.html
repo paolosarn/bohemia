@@ -72524,7 +72524,7 @@ function grindBring(o){ var st = grindSt(), r = BohemiaGrinder.bring(st, Object.
   GRIND.last = Object.assign({ at: grindMin() }, o, r); window.__GRIND_LAST = GRIND.last; return r; }
 /* (1) a fight won: the people who fell come home, as many as the company carries */
 function grindFightHome(d){
-  if (!grindReady() || !grindStands()) return null;
+  if (!grindReady() || !(grindStands() || (window.BohemiaQuestLinesMap && BohemiaQuestLinesMap.wants('dead')))) return null;   /* QUEST LINES ONE 12/6 (rule 525): with no grinder of his own, the dead still come home when a buyer waits for them (the sausage maker) */
   var o = (d && d.outcome) || {};
   if (o.withdrew || o.arena || o.retreated || !(o.victory || o.result === 'win')) return null;   /* he ran, he lost, or the pit */
   var men = 0;
@@ -72633,4 +72633,5 @@ window.BohemiaHomeMap = { townJobs: homeTownJobs, earnWhere: homeEarnWhere, plac
 <script src="bohemia_camp_moments.js"></script>  <!-- STAFF 4 (rule 499(h)(k)): his name's rank, a new place by the fire, a follower earned: said by his best man, on the feed -->
 <script src="../engine/bohemia_ambitions.js"></script>  <script src="bohemia_company_goals.js"></script>  <!-- JOBS 6 12/5 (rule 493(c)): the company's next goal, Battle Brothers' ambitions, said by his best man; the phone's FEED shows it -->
 <script src="bohemia_leaders_live.js"></script>  <!-- FACTIONS TWO 12/6 __THE_LEADERS_TALK__ (rule 527): the towns' leaders meet on the clock (engine/bohemia_leaders.js, records/target/bb/leaders.json, loaded after the door); the feed posts it, the town's leader says it, the bar and the stall carry it -->
+<script src="../engine/bohemia_quest_lines.js"></script>  <script src="bohemia_quest_lines_map.js"></script>  <!-- QUEST LINES ONE 12/6 (rules 525, 526): the hand-made quest lines, morbid realistic; the first is THE SAUSAGE MAKER on the Mob's stew row (records/target/BOHEMIA_QUEST_LINES.json) -->
 </body></html>

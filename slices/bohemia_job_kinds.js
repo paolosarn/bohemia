@@ -2030,6 +2030,7 @@
     var marks = []; try { (LOOP.held || []).forEach(function (j) { try { var m = markNext(j, ox, oy, bt); if (m) marks.push(m); } catch (e) { window.__JOB_DRAW_ERR = String(e && e.message || e); } }); } catch (e) {}
     try { marks = marks.concat(markPhone(ox, oy, bt)); } catch (e) { window.__JOB_DRAW_ERR = String(e && e.message || e); }
     try { if (root.BohemiaRoadEvents) BohemiaRoadEvents.places().forEach(function (p) { var m = markPlace(p, ox, oy, bt, function (box, cell) { HITS.push(liveHit({ job: null, quest: p.id, cell: cell }, box)); }, p.id, false); if (m) marks.push(m); }); } catch (e) { window.__JOB_DRAW_ERR = String(e && e.message || e); }   /* CONTENT 11/2: the side quests' places, marked like a job's */   /* [eyes: the place in the dark]: the lit card's town and where it goes */
+    try { if (root.BohemiaQuestLinesMap) BohemiaQuestLinesMap.places().forEach(function (p) { var m = markPlace(p, ox, oy, bt, function () {}, p.id, false); if (m) marks.push(m); }); } catch (e) { window.__JOB_DRAW_ERR = String(e && e.message || e); }   /* QUEST LINES ONE 12/6 (rule 525): a town where somebody of a quest line waits for him, ringed like a job's town (a town names itself; a tap on it walks there as always) */
     window.__JOB_MARKS = marks;
   }
   /* THE NEXT PLACE, MARKED: on the glass a ring on its ground that breathes on the beat, and a made place's name on the ground
