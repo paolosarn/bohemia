@@ -9905,6 +9905,24 @@ GATES = [
      "300 x 150 (17 MB); W7 the whole painting's night picture never crosses to the page (23 MB a painting); W8 the fog's cover laid once a "
      "draw (it was laid at every ask, 3.7 a frame); W9 the laptop's fight ground at half (274 -> 63 to 99 MB); E1; P1 the five old ways "
      "planted read red. records/BOHEMIA_PLUMBER_SEVENTEEN_THE_IDLE_WORKERS_12_6_26.md. about 8 min", True),
+    ('THE BIG FIGHT NEVER CRASHES', ['node', 'gates/the_big_fight_never_crashes_gate.js'],
+     "PLUMBER 18 gate, 12/6, VAMILY rule 529(a) (Paolo 12/6: 'the number of enemies I've been fighting... impact the game crashing "
+     "too'), ask row 951 (FIXES TEN: the 33-man fight 836 MB against the iPhone's 768). His phone (the demo upright, 4x, the iPhone's "
+     "count, nothing collected), his twelve killers against 12, 20 and 33 of theirs, AUTO 45 s each: B1 the three fights came and came "
+     "home; B2 the canvases at most 256 MB and B3 every live picture at most 768 by enemy count; B4 the ratchet "
+     "(gates/BOHEMIA_BIG_FIGHT_BUDGET.json, only down); F1 a bare head makes no glass (the face module made a 384 x 384 glass on every "
+     "drawing of a bare head: 52 to 162 MB); G1 the whole ground only for the blocks the glass shows, and back to the half 6 s after "
+     "(the twelve wholes were kept all fight: 232 MB; pinched in all thirteen came: 838); E1; P1 the old ways planted read red. main "
+     "759 to 926 MB in the 33 fight, now 623 to 737. records/BOHEMIA_PLUMBER_EIGHTEEN_THE_BIG_FIGHT_12_6_26.md. about 8 min, solo", True),
+    ('THE FRAME FLOOR', ['node', 'gates/the_frame_floor_gate.js'],
+     "PLUMBER 18 gate, 12/6, VAMILY rule 529(a) (Paolo 12/6: 'I want the FPS to always stay 60 frames per second at all times, or 30, "
+     "just never choppy'). The cheap laptop (1366 x 768 at 1x, the code as the deploy serves it, 4x, the canvas on a GPU process), each "
+     "screen 8 s: the map standing and crossed, a town, a fight on AUTO against 12, 20 and 33 of theirs; THE PAGE (the page's own thread "
+     "a frame, the browser's own count: it travels to a laptop as it is). W1 every screen reached; F1 the floor holds where it holds (the "
+     "map standing, a town: at most 33.3 ms a frame, hard); F2 every other screen at most its line in gates/BOHEMIA_FRAME_FLOOR.json, "
+     "only down, its owner and row named (the map crossed: PLUMBER and WORLD 28, row 955; the fights: COMBAT, row 993, every man's "
+     "drawing recorded every frame, 89 in 100 the same); E1; P1 10 ms of work planted a frame reads under the floor. "
+     "records/BOHEMIA_PLUMBER_EIGHTEEN_THE_BIG_FIGHT_12_6_26.md. about 12 min, solo", True),
     ('TWENTY FIGHTS HOLD MEMORY FLAT (UPRIGHT)', ['node', 'gates/twenty_fights_hold_memory_flat_gate.js', '--upright'],
      "PLUMBER 8 gate, 11/26, ask row 744 (BESTIARY 2: 'the page grows every fight until a phone would drop it', about 340 MB a fight; the "
      "brown town on his iPhone after long play), VAMILY rule 484(a) (Paolo 11/26 'it crashes going into a fight': 'twenty fights in a row "
@@ -11657,7 +11675,7 @@ def _drives_a_browser(path, depth):
 # CPU: the thing measured, not the measuring), so one side is about 540 s and the upright half with its plant about 640 s: inside the 600 s
 # cap with 10% to spare on one side and over it on the other. Cut to fit, it would no longer be the walk the rule names. So this one gate
 # file, and only it, gets 900 s; every other gate keeps GATE_CAP, and a hang here still dies at 900 s.
-_CAP_FOR = {'gates/twenty_fights_hold_memory_flat_gate.js': 900, 'gates/two_fights_and_ten_towns_gate.js': 720, 'gates/the_new_builds_the_iphones_way_gate.js': 720, 'gates/a_whole_session_fits_a_cheap_laptop_gate.js': 900, 'gates/the_tab_fits_a_cheap_laptop_gate.js': 1500, 'gates/nothing_waits_with_its_scratch_gate.js': 900}
+_CAP_FOR = {'gates/twenty_fights_hold_memory_flat_gate.js': 900, 'gates/two_fights_and_ten_towns_gate.js': 720, 'gates/the_new_builds_the_iphones_way_gate.js': 720, 'gates/a_whole_session_fits_a_cheap_laptop_gate.js': 900, 'gates/the_tab_fits_a_cheap_laptop_gate.js': 1500, 'gates/nothing_waits_with_its_scratch_gate.js': 900, 'gates/the_big_fight_never_crashes_gate.js': 900, 'gates/the_frame_floor_gate.js': 1200}
 
 
 def _cap(argv):

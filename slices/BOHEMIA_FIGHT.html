@@ -8245,23 +8245,82 @@ function groundHalf(blob, s) {
   GROUND_QS[lane] = job.catch(function () {});
   return job;
 }
-/* the pinch went past what the half shows: the whole blocks, one at a time, each replacing its half */
+/* the pinch went past what the half shows: the whole blocks, one at a time, each replacing its half.
+   AND THE WHOLE GOES BACK WHEN THE CAMERA DOES (PLUMBER 18, 12/6/26; VAMILY rule 529(a), Paolo 12/6: 'the number of enemies I've been
+   fighting... impact the game crashing too'; FIXES TEN's ask row 951: the 33-man fight peaks at 836 MB of live pictures, the budget 768).
+   MEASURED (twelve killers against a three-skull band, 33 on the board, the demo upright, the CPU slowed 4x, the iPhone's count; the
+   fight's camera read every second): the camera opens close on his man (480 device pixels a tile: past the half's 257, the whole asked,
+   rightly), AUTO then frames all 33 at about 100 a tile, and the twelve whole blocks (232 MB of the fight's 502 MB of bitmaps) stayed for
+   the rest of the fight and its spoils. And the whole was asked the moment the art was drawn on the glass at all (zoom x DPR past 1.02:
+   0.34 on a 3x phone), where the glass shows a tile at 160 to 260 device pixels and the half has 257. NOW the whole is asked only when
+   the glass shows a tile past what the half has (the art drawn on the glass reads either picture: blockBlit, laidPaint and mipFor size
+   every picture by its own width), and once the camera has stayed out past the half for GROUND_BACK_MS the wholes go back to their
+   halves: each half decoded from its file again (off the page's thread, in the halves' own two lanes) and swapped in as it lands, the
+   whole closed. A camera that goes in again asks the whole again. AND ONLY THE BLOCKS THE GLASS SHOWS: pinched in to the near stop in the
+   33-man fight, all thirteen wholes came (838 MB, over the 768) where his phone's glass shows two to four blocks; now a block's whole is
+   asked while its picture is on the glass (a tile's margin round it, groundOnGlass) and goes back GROUND_BACK_MS after it last was, so a
+   pan brings the next ones and lets the far ones go. window.__GROUND_WHOLE_KEPT: the old way (every block asked whenever the art is drawn
+   on the glass, kept to the end). */
+const GROUND_BACK_MS = 6000;
+function groundWholeWanted() { return UI.zoom * UI.tw * DPR > DB.ground.tile_px[0] * GROUND_K * 1.02 || (!!window.__GROUND_WHOLE_KEPT && UI.zoom * DPR > 1.02 && !UI.bakedOnly); }
+/* the ground's pictures the glass shows now, a tile's margin round it: { 'fight_ground/block_...webp': 1 } */
+function groundOnGlass() {
+  const G = DB.ground, S = FIGHT.S, B = S.boardDef, bt = G.block_tiles, z = UI.zoom, tw = UI.tw * z, th = UI.th * z, out = {}, m = Math.max(tw, th);
+  const on = function (x, y, w, h) { return x + w > -m && y + h > -m && x < W + m && y < H + m; };
+  const LAID = B.laid || null;
+  if (LAID) {
+    const X = sx(-LAID.ring * UI.tw), Y = sy(-LAID.ring * UI.th);
+    const ax0 = Math.max(0, Math.floor((-m - X) / tw)), ay0 = Math.max(0, Math.floor((-m - Y) / th)), ax1 = Math.min(LAID.AW, Math.ceil((W + m - X) / tw)), ay1 = Math.min(LAID.AH, Math.ceil((H + m - Y) / th));
+    for (let ay = ay0; ay < ay1; ay++) for (let ax = ax0; ax < ax1; ax++) { const g = LAID.ground[ay * LAID.AW + ax]; if (g) { const c = g.indexOf('#'); out['fight_ground/' + (c < 0 ? g : g.slice(0, c))] = 1; } }
+  } else {
+    const ox = B.crop ? B.crop.ox : 0, oy = B.crop ? B.crop.oy : 0, bw = bt * tw, bh = bt * th;
+    B.blocks.forEach(function (row, by) { row.forEach(function (n, bx) { if (on(sx((bx * bt - ox) * UI.tw), sy((by * bt - oy) * UI.th), bw, bh)) out['fight_ground/' + G.blocks[blockBase(n)].src] = 1; }); });
+    surround().forEach(function (q) { if (on(sx(q.bx * bt * UI.tw), sy(q.by * bt * UI.th), bw, bh)) out['fight_ground/' + G.blocks[blockBase(q.n)].src] = 1; });
+  }
+  return out;
+}
 function groundFullCheck() {
-  if (!UI.groundHalf || UI.groundFullAsked || !DB.ground) return;
-  /* the art drawn on the glass itself (pinched in past the baked board, drawGround) is always the whole art, as before; the half serves
-     the baked board and the ring, and any glass that asks more than the half has */
-  const artDrawn = UI.zoom * DPR > 1.02 && !UI.bakedOnly;
-  if (!artDrawn && UI.zoom * UI.tw * DPR <= DB.ground.tile_px[0] * GROUND_K * 1.02) return;
-  UI.groundFullAsked = true; UI.groundFullAt = performance.now();
-  GROUND_Q = Promise.all(GROUND_QS.concat([GROUND_Q])).then(function () {});   /* a whole block lands after every half still decoding, never under one */
-  Object.keys(UI.groundHalf).forEach(function (s) {
-    GROUND_Q = GROUND_Q.then(function () { return fetch(s).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) { return b ? createImageBitmap(b) : null; }); })
-      .then(function (bm) { if (!bm) return; const old = UI.imgs[s]; bm.src = new URL(s, location.href).href; UI.imgs[s] = bm; delete UI.groundHalf[s];
-        try { const m = UI.mips && UI.mips.get(old); if (m) { m.width = 0; m.height = 0; UI.mips.delete(old); } } catch (e) {}
-        try { if (old && old.close) old.close(); } catch (e) {}
-        UI.gkey = null; UI.bkey = null; UI.bprev = null; UI.groundFullN = (UI.groundFullN | 0) + 1; })
-      .catch(function () {});
-  });
+  if (!UI.groundHalf || !DB.ground) return;
+  const kept = !!window.__GROUND_WHOLE_KEPT, now = performance.now();
+  UI.groundWhole = UI.groundWhole || {}; UI.groundAsk = UI.groundAsk || {}; UI.groundSeen = UI.groundSeen || {};
+  if (groundWholeWanted()) {
+    const shown = kept ? null : groundOnGlass();
+    Object.keys(UI.groundHalf).concat(Object.keys(UI.groundWhole)).forEach(function (s) { if (!shown || shown[s]) UI.groundSeen[s] = now; });
+    /* the halves on the glass: their wholes asked, one at a time, each landing after every half still decoding */
+    const ask = Object.keys(UI.groundHalf).filter(function (s) { return UI.groundSeen[s] === now && !UI.groundAsk[s] && UI.imgs[s] && UI.imgs[s].half; });
+    if (ask.length) {
+      UI.groundFullAsked = true; UI.groundFullAt = now;
+      GROUND_Q = Promise.all(GROUND_QS.concat([GROUND_Q])).then(function () {});
+      ask.forEach(function (s) {
+        UI.groundAsk[s] = true;
+        GROUND_Q = GROUND_Q.then(function () { return fetch(s).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) { return b ? createImageBitmap(b) : null; }); })
+          .then(function (bm) { delete UI.groundAsk[s]; if (!bm) return;
+            if (!kept && performance.now() - (UI.groundSeen[s] || 0) >= GROUND_BACK_MS) { try { bm.close(); } catch (e) {} return; }   /* off the glass before it landed: the half stays */
+            const old = UI.imgs[s]; bm.src = new URL(s, location.href).href; UI.imgs[s] = bm; delete UI.groundHalf[s]; UI.groundWhole[s] = true;
+            try { const m = UI.mips && UI.mips.get(old); if (m) { m.width = 0; m.height = 0; UI.mips.delete(old); } } catch (e) {}
+            try { if (old && old.close) old.close(); } catch (e) {}
+            UI.gkey = null; UI.bkey = null; UI.bprev = null; UI.groundFullN = (UI.groundFullN | 0) + 1; })
+          .catch(function () { delete UI.groundAsk[s]; });
+      });
+    }
+  }
+  if (kept) return;
+  /* a whole the glass has not shown for GROUND_BACK_MS goes back to its half */
+  Object.keys(UI.groundWhole).forEach(function (s) { if (UI.groundWhole[s] === true && now - (UI.groundSeen[s] || 0) >= GROUND_BACK_MS) groundBack(s); });
+}
+/* one whole back to its half: the half made from the file again, swapped in as it lands (the bake and the ring are already at their own
+   size: only the glass's sheet is drawn again); a whole the glass shows again meanwhile stays and the new half is let go */
+function groundBack(s) {
+  UI.groundWhole[s] = 'going'; UI.groundBackN = (UI.groundBackN | 0) + 1;
+  fetch(s).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) { return b ? groundHalf(b, s) : null; }).then(function (h) {
+    const cur = UI.imgs[s];
+    if (!h) { if (UI.groundWhole[s] === 'going') UI.groundWhole[s] = true; return; }
+    if (performance.now() - (UI.groundSeen[s] || 0) < GROUND_BACK_MS || !cur || cur.half) { try { h.close(); } catch (e) {} if (cur && !cur.half) { delete UI.groundHalf[s]; UI.groundWhole[s] = true; } return; }
+    h.src = cur.src; UI.imgs[s] = h; delete UI.groundWhole[s];
+    try { const m = UI.mips && UI.mips.get(cur); if (m) { m.width = 0; m.height = 0; UI.mips.delete(cur); } } catch (e) {}
+    try { if (cur.close) cur.close(); } catch (e) {}
+    UI.gkey = null; UI.gprev = null; UI.groundBackLanded = (UI.groundBackLanded | 0) + 1;
+  }).catch(function () { if (UI.groundWhole[s] === 'going') UI.groundWhole[s] = true; });
 }
 /* ==== end __THE_GROUND_AT_WHAT_THE_GLASS_SHOWS__ ==== */
 /* the ground: COMBAT TWO's blocks and cover baked once into one picture */
@@ -8611,6 +8670,7 @@ function sheetLum(c) {   /* the middle light of a sheet's figure pixels (relativ
   const sw = Math.min(192, c.width), sh = Math.max(1, Math.round(c.height * sw / c.width)), t = document.createElement('canvas'); t.width = sw; t.height = sh;
   const g = t.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(c, 0, 0, c.width, c.height, 0, 0, sw, sh);
   const d = g.getImageData(0, 0, sw, sh).data, lin = function (v) { v /= 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }, v = [];
+  t.width = 0; t.height = 0;   /* read: the scratch glass let go at once (PLUMBER 18 12/6) */
   for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) v.push(.2126 * lin(d[i]) + .7152 * lin(d[i + 1]) + .0722 * lin(d[i + 2]));
   v.sort(function (p, q) { return p - q; });
   return v.length ? v[Math.floor(v.length / 2)] : 0;
@@ -9183,7 +9243,8 @@ function groundOn(cx) {
   if (!LAID) B.blocks.forEach(function (row, by) { row.forEach(function (n, bx) {
     const im = UI.imgs['fight_ground/' + G.blocks[blockBase(n)].src]; if (!im) return;
     const x = snap(sx((bx * bt - ox) * UI.tw)), y = snap(sy((by * bt - oy) * UI.th)), w = bt * UI.tw * z, h = bt * UI.th * z;
-    if (on(x, y, w, h)) blockBlit(cx, one ? im : mipFor(im, w), n, x, y, one ? im.width / DPR : w, one ? im.height / DPR : h);
+    const o1 = one && !im.half;   /* one to one is the whole's own pixels; a half still waiting for its whole is drawn to the block's box */
+    if (on(x, y, w, h)) blockBlit(cx, o1 ? im : mipFor(im, w), n, x, y, o1 ? im.width / DPR : w, o1 ? im.height / DPR : h);
   }); });
   (UI.feather || []).forEach(function (f) {   /* THE GROUND RUNS ON, close in too */
     const x = sx(f.x), y = sy(f.y), w = f.w * z, h = f.h * z;
@@ -13623,6 +13684,7 @@ function outlineOf(im) {
   try {
     const w = im.width, h = im.height, c = document.createElement('canvas'); c.width = w; c.height = h;
     const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0); const a = g.getImageData(0, 0, w, h).data;   /* PLUMBER 8 (rule 441(c)): a canvas made to be read is made on the CPU, never a GPU read-back */
+    c.width = 0; c.height = 0;   /* PLUMBER 18 12/6 (rule 529(a)): read, the scratch glass is let go at once (20 of them alive, 20 MB, in the 33-man fight) */
     const n = Math.min(24, w), top = [], bot = [];
     for (let i = 0; i <= n; i++) {
       const x0 = Math.min(w - 1, Math.floor(i * w / n)), x1 = Math.min(w, Math.max(x0 + 1, Math.floor((i + 1) * w / n)));

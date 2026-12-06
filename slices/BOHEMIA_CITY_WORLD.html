@@ -27365,6 +27365,17 @@ window.__mapSheetsAgain = function(){
   setTimeout(settle, 250);
   return L.length;
 };
+/* A SHEET THAT LANDS UNDER THE FIGHT IS LET GO AS IT LANDS (PLUMBER 18, 12/6/26; VAMILY rule 529(a), Paolo 12/6: 'the number of enemies
+   I've been fighting... impact the game crashing too'). MEASURED (three fights in a row, 12, 20 and 33 of theirs, the demo upright, the
+   CPU slowed 4x, the iPhone's count): under the second fight the map held 18 of its people sheets, 130 MB, beside the fight's own. The
+   way home asks every sheet again at once (__mapSheetsAgain); a fight met a few seconds later is let go at its build, and the let-go
+   closes only the sheets that have landed: those still in flight landed under the fight and were kept to its end. NOW a sheet that
+   lands while the map is held is closed that moment and kept on the list the way home asks again. window.__MAP_SHEETS_KEEP: the old way */
+function rigSheetHeldLanding(S, im){
+  if (!MAP_SHEETS_HELD.on || window.__MAP_SHEETS_KEEP || !im || typeof im.close !== 'function') return false;
+  S.img = null; S.state = 0; S.sets = {}; if (MAP_SHEETS_HELD.released.indexOf(S) < 0) MAP_SHEETS_HELD.released.push(S);
+  try { im.close(); } catch (_e) {} MAP_SHEETS_HELD.lateClosed = (MAP_SHEETS_HELD.lateClosed | 0) + 1; return true;
+}
 window.MAP_SHEETS_HELD = MAP_SHEETS_HELD;
 /* ==== end __THE_MAP_LETS_ITS_SHEETS_GO_UNDER_THE_FIGHT__ ==== */
 /* ==== __THE_MAPS_PEOPLE_ARE_PACKED__ (CHARACTER 3, 11/27/26; ask row 769, rule 484(a) amended: 'combat keeps crashing, like when I get
@@ -27456,13 +27467,13 @@ function rigSheetLoad(S, name){
     fetch(name + '.json').then(function(r){ return r.json(); }).then(function(m){
       /* __THE_MAPS_PEOPLE_ARE_PACKED__: its atlas when it is cut from this very sheet, else the whole sheet as before */
       if (name !== 'BOHEMIA_RIG_YOU' && !S.__wholeOnly) return mapPackedFor(name, m).then(function(pk){ if (!pk) { S.__wholeOnly = true; S.state = 0; S.__m = m; rigSheetLoad(S, name); return; }
-        var landP = function(im){ S.meta = m; S.pk = pk; S.img = im; S.state = 2; MAP_PACKED.used++; MAP_PACKED.MB += pk.aw * pk.ah * 4 / 1048576; MAP_PACKED.by[name] = 'packed ' + pk.aw + 'x' + pk.ah; mapSheetLanded(); };
+        var landP = function(im){ if (rigSheetHeldLanding(S, im)) return; S.meta = m; S.pk = pk; S.img = im; S.state = 2; MAP_PACKED.used++; MAP_PACKED.MB += pk.aw * pk.ah * 4 / 1048576; MAP_PACKED.by[name] = 'packed ' + pk.aw + 'x' + pk.ah; mapSheetLanded(); };
         var picP = function(){ var im = new Image(); im.onload = function(){ landP(im); }; im.onerror = function(){ S.pk = null; S.__wholeOnly = true; S.state = 0; rigSheetLoad(S, name); }; im.src = pk.url; };
         if (window.__SHEETS_NO_BITMAP || typeof window.createImageBitmap !== 'function') { picP(); return; }
         fetch(pk.url).then(function(r){ if (!r.ok) throw new Error('' + r.status); return r.blob(); })
           .then(function(b){ return mapSheetBitmap(b, name, pk.url); }).then(function(bm){ try { if (!bm.naturalWidth) { bm.naturalWidth = bm.width; bm.naturalHeight = bm.height; } bm.complete = true; bm.src = bm.currentSrc = new URL(pk.url, document.baseURI).href; } catch (_x) {} landP(bm); }, picP);   /* its own address: BohemiaWear's mask worker fetches the atlas itself */
       });
-      var land = function(im){ S.meta = m; S.img = im; S.state = 2; if (name !== 'BOHEMIA_RIG_YOU') MAP_PACKED.whole++; MAP_PACKED.wholeMB += (im.width || 0) * (im.height || 0) * 4 / 1048576; MAP_PACKED.by[name] = 'whole ' + im.width + 'x' + im.height; mapSheetLanded(); };   /* PLUMBER 8 __A_SHEET_LANDING_DRAWS_ONCE__ */
+      var land = function(im){ if (rigSheetHeldLanding(S, im)) return; S.meta = m; S.img = im; S.state = 2; if (name !== 'BOHEMIA_RIG_YOU') MAP_PACKED.whole++; MAP_PACKED.wholeMB += (im.width || 0) * (im.height || 0) * 4 / 1048576; MAP_PACKED.by[name] = 'whole ' + im.width + 'x' + im.height; mapSheetLanded(); };   /* PLUMBER 8 __A_SHEET_LANDING_DRAWS_ONCE__ */
       var asPicture = function(){ var im = new Image(); im.onload = function(){ land(im); }; im.onerror = function(){ S.state = 3; }; im.src = name + '.png'; };
       /* __A_SHEET_DECODES_OFF_THE_FRAME__ (CHARACTER 2, 11/26/26, rule 480(c)): a people sheet (rig_mix, 476 x 8,256; the town's
          490 x 12,288) was unpacked on the page's thread the first time the map drew from it, one frame of 67 to 100 ms on a CPU
@@ -28000,6 +28011,34 @@ function mapDepthCoversPaint(X, Y, R){
   if (Math.floor(ox) === R.cx && Math.floor(oy) === R.cy) return false;   /* his own block never stands in front of him */
   return ox + oy > R.d + MAP_DEPTH.eps;
 }
+/* THE ROW IS READ ONCE (PLUMBER 18, 12/6/26; VAMILY rule 529(a), Paolo 12/6: 'I want the FPS to always stay 60... or 30, just never
+   choppy'; PLUMBER 17's NEXT (a)). MEASURED (the cheap laptop, 4x, 8 s of a long walk): mapDepthCovers asked 782,575 to 1,268,760 times
+   (15,000 to 22,000 a draw, a CSS pixel of every covered man each), the cut 1.5 to 2.4 s of the 8. The answers along one row of a man
+   are the same reading at each point: this asks them in one loop, the row's own part read once (the glass's row, the painting's
+   tables), the painting's test written out as mapDepthCoversPaint has it, operation for operation, and the houses asked only where the
+   painting stands back (as mapDepthCovers asks them). The answers are the same, point for point (THE FRAME FLOOR's record, s4: every
+   point of every row compared). Writes 1 or 0 for the cw points (ix + i x st + st / 2) / dpr, i = 0..cw-1, at CC[off + i]; returns how
+   many are covered. window.__DEPTH_POINT_BY_POINT: the old way (mapDepthCovers a point). */
+function mapDepthCoversRow(ix, st, dpr, cw, Y, R, CC, off){
+  var nc = 0, i, X, cov;
+  if (window.__DEPTH_POINT_BY_POINT) { for (i = 0; i < cw; i++) { cov = mapDepthCovers((ix + i * st + st / 2) / dpr, Y, R) ? 1 : 0; CC[off + i] = cov; nc += cov; } return nc; }
+  var b = (Y - MAP_DEPTH.oy) / (TH / 2), ox0 = MAP_DEPTH.ox, half = TW / 2, eps = MAP_DEPTH.eps, tiles = !!(VBT.onGlass && VBT.NT && VBT.frame), NT = VBT.NT, OG = VBT.onGlass;
+  var D = VBC.dep, S = VBC.S || VB_CS, P = VBC.P, pad = VBC.PAD != null ? VBC.PAD : VB_CPAD, MH = window.BohemiaMapHouses || null;
+  for (i = 0; i < cw; i++) {
+    X = (ix + i * st + st / 2) / dpr; cov = 0;
+    var a = (X - ox0) / half, bx = (a + b) / 2, by = (b - a) / 2, L = 0, k, T = null, open = false;
+    if (tiles) { var tx = Math.floor(bx / VB_TILE), ty = Math.floor(by / VB_TILE); if (tx >= 0 && ty >= 0 && tx < NT && ty < NT) T = OG[ty * NT + tx] || null; }
+    if (T && T.dep) { var u = Math.floor((bx - T.org[0]) * T.S), v = Math.floor((by - T.org[1]) * T.S);
+      if (u < 0 || v < 0 || u >= T.P || v >= T.P) open = true; else { k = T.dep[v * T.P + u]; if (k < Math.max(1, T.S / 24)) open = true; else L = k / T.S; } }
+    else if (!D) open = true;
+    else { var u2 = Math.floor((bx + pad) * S), v2 = Math.floor((by + pad) * S);
+      if (u2 < 0 || v2 < 0 || u2 >= P || v2 >= P) open = true; else { k = D[v2 * P + u2]; if (k < 1) open = true; else L = k / S; } }
+    if (!open) { var oxx = bx + L, oyy = by + L; if (!(Math.floor(oxx) === R.cx && Math.floor(oyy) === R.cy) && oxx + oyy > R.d + eps) cov = 1; }
+    if (!cov && MH && MH.covers(X, Y, R)) cov = 1;
+    CC[off + i] = cov; nc += cov;
+  }
+  return nc;
+}
 /* a walker's ground: where his feet stand (blocks, the glide's own), for the depth and the berm under him */
 function mapDepthRef(gx, gy){ return { d: gx + gy + 1, cx: Math.round(gx), cy: Math.round(gy) }; }
 /* the ground's height under a walker, in CSS px (a man on the freeway stands on its berm) */
@@ -28123,7 +28162,7 @@ function mapDepthBlit(draw, x, y, w, h, noGhost){
   var yCut = mapDepthOpenAbove(R);
   for (var cy = 0; cy < ch; cy++) {
     if ((iy + cy * st + st / 2) / dpr <= yCut) { for (var cx0 = 0; cx0 < cw; cx0++) CC[cy * cw + cx0] = 0; MAP_DEPTH.rowsOpen = (MAP_DEPTH.rowsOpen | 0) + 1; continue; }
-    for (var cx = 0; cx < cw; cx++) { var cv = mapDepthCovers((ix + cx * st + st / 2) / dpr, (iy + cy * st + st / 2) / dpr, R) ? 1 : 0; CC[cy * cw + cx] = cv; nc += cv; } }
+    nc += mapDepthCoversRow(ix, st, dpr, cw, (iy + cy * st + st / 2) / dpr, R, CC, cy * cw); }
   var you = MAP_DEPTH.youDrawing === true;
   /* WHERE A READ-BACK IS SLOW (a GPU draws this canvas: every phone; measured on this box with the GPU on, 300 ms a frame for his
      two reads on the phone-shaped CPU), NOTHING IS READ BACK: he and any man whose outline may show are cut like the rest, and the

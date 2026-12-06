@@ -1,0 +1,19 @@
+{
+ "why": "VAMILY rule 529(a), PLUMBER 18 12/6/26: THE BIG FIGHT NEVER CRASHES. Each fight's most (every phase of it: the way in, AUTO, the camera in and back, the spoils and the way home), the iPhone's count (tools/bohemia_iphone_count.js), his twelve killers against 12, 20 and 33 of theirs, the demo upright at 4x (tools/bohemia_the_big_fight_walk.js). The lines may only go down: a lane whose change grows the big fight past its line does not ship it (rule 512(c)); the iPhone's own lines (256 canvases, 768 every live picture) are judged beside them in gates/the_big_fight_never_crashes_gate.js.",
+ "set": "2026-12-06",
+ "measured": "main 8989e679e before: the 33 fight 759 to 926 all, 261 to 418 canvases (the face module's glasses 52 to 162, the twelve whole ground blocks kept 232; the near stop 838). This build, two walks: 12 of theirs 199 / 550 to 553, 20 of theirs 211 to 216 / 559 to 693 (693 before the map's late sheets were let go), 33 of theirs 237 / 737 at the near stop (canvases / all, MB). After the rebase onto main 5f43238b7, a fourth walk: 12 of theirs 197 / 537 (7 stood: the band's faction was the boot's; the walk now hands brigands), 20 of theirs 231 / 649, 33 of theirs 234 / 725. The lines: about 1.1 times the worst read, the 33 fight on the iPhone's own lines.",
+ "fights": {
+  "12": {
+   "cv_mb": 240,
+   "all_mb": 660
+  },
+  "20": {
+   "cv_mb": 250,
+   "all_mb": 720
+  },
+  "33": {
+   "cv_mb": 256,
+   "all_mb": 768
+  }
+ }
+}

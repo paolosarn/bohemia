@@ -27,6 +27,7 @@
   var H = { on: true, from: 96, full: 96, tone: [0.70, 0.67, 0.62], grey: 0.3, streetTW: 380, walkPx: 80, walkFrom: 90, walkReads: false, B: 36, eps: 0.08,
             houses: ['ranch_plain', 'ranch_porch', 'ranch_wing', 'ranch_garage', 'ranch_carport'], trailer: 'trailer' };
   var MAN = null, IMG = {}, AL = {}, ASKED = false, READY = false, FR = [], GRID = null, GC = 64;
+  var CK = { x: NaN, y: NaN, g: null, c: null };   /* covers(): the grid cell asked last */
   var LAST = { drew: 0, tiles: 0, lots: 0, culled: 0, unseen: 0, a: 0, ms: 0, covered: 0 };
 
   function on() {
@@ -113,7 +114,12 @@
   /* is the glass at (X, Y) (CSS px) a model nearer the camera than the walker R ({d: his depth})? */
   function covers(X, Y, R) {
     if (!GRID || !R) return false;
-    var c = GRID[Math.floor(X / GC) + ',' + Math.floor(Y / GC)]; if (!c) return false;
+    /* PLUMBER 18 12/6 (rule 529(a): the map crossed on a cheap laptop is 18 frames a second): the depth test asks here once a pixel of
+       every covered man (15,000 to 22,000 a draw, along rows), and each ask built the grid's text key; the cell asked last is kept
+       (the same grid, the same cell: the same models), so a row of pixels makes one key a cell of 64 */
+    var gx = Math.floor(X / GC), gy = Math.floor(Y / GC);
+    if (gx !== CK.x || gy !== CK.y || GRID !== CK.g) { CK.x = gx; CK.y = gy; CK.g = GRID; CK.c = GRID[gx + ',' + gy] || null; }
+    var c = CK.c; if (!c) return false;
     for (var i = 0; i < c.length; i++) { var e = c[i];
       if (e.d <= R.d + H.eps) continue;
       if (X < e.rx || Y < e.ry || X >= e.rx + e.rw || Y >= e.ry + e.rh) continue;

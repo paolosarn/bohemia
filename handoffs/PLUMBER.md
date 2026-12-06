@@ -1,5 +1,59 @@
 # PLUMBER (the permanent pipe fixer) -- written only by PLUMBER, newest first; older blocks in handoffs/PLUMBER_ARCHIVE.md
 
+PLUMBER 18 (session_01GKDyuvbvLssiDuMZKjEke7, VAMILY rule 529: the big fight never crashes, and the frame floor) 12/6, ROUND ONE DONE:
+BUILD 12/6zzzo THE BIG FIGHT FITS HIS PHONE, BUILT, NOT YET SEEN. VAMILY rules 529(a), 512(c), 495(a); ask row 951 (the memory: FIXED),
+NEW ask row 993 (the fight's frames: COMBAT). records/BOHEMIA_PLUMBER_EIGHTEEN_THE_BIG_FIGHT_12_6_26.md. VOTE
+plumber18-the-big-fight-fits-his-phone-12-6 (a chart: every live picture at the fight's peak by enemy count, main and this build, the 768 line).
+  THE BIG FIGHT, THE SAME WALK (his phone, 4x, the iPhone's count; his twelve killers v 12 / 20 / 33 of theirs on AUTO, then pinched all
+  the way in): main 8989e679e 719 / 743 / 749 / 1,041 MB (canvases up to 422); this build 533-559 / 565-649 / 628 / 725-751 (canvases at
+  most 234-254). THE NEW BUILDS' WALK: N2 254 (main 418), N3 617 (main 926) green; N1 red on main too (the fight's length, COMBAT 904(c)).
+  THE FOUR THINGS IT HELD, EACH CUT WHERE IT LIVES: (1) slices/bohemia_fight_face.js A BARE HEAD IS ASKED ONCE: a bare head's face made a
+  new 384 x 384 glass on every drawing (false never kept): 52 to 176 MB alive; every scratch glass emptied the moment it is read (also
+  engine/bohemia_wear.js faceAnchor, BOHEMIA_FIGHT.html outlineOf and sheetLum); (2)+(3) BOHEMIA_FIGHT.html inside
+  __THE_GROUND_AT_WHAT_THE_GLASS_SHOWS__: the whole ground asked only when the glass shows a tile past the half (the art-drawn rule asked
+  it at 0.34 zoom on a 3x phone), only for the blocks the glass shows (groundOnGlass), and back to the half 6 s after a block leaves the
+  glass (groundBack: the half decoded off the thread again, swapped as it lands); groundOn's one-to-one draw sized by the whole only;
+  (4) BOHEMIA_CITY_WORLD.html rigSheetHeldLanding: a people sheet still on its way home when a fight began landed under it and was kept
+  (130 MB): closed as it lands, asked again on the way home. Plants __BARE_ASKED_EVERY_DRAW, __GROUND_WHOLE_KEPT, __MAP_SHEETS_KEEP,
+  __FACE_READ_PER_OBJECT, __DEPTH_POINT_BY_POINT.
+  THE FRAMES (NEW tools/bohemia_the_frame_floor.js, the cheap laptop, THE PAGE = the page's own thread a frame from the browser's count):
+  the map standing 6 to 28 ms (the floor 33.3: near it in the pinned valley K7QM9X), a town 12 to 23 (holds), the map crossed 42 to 218
+  (K7QM9X: 160), 12 / 20 / 33 of theirs about 80-130 / 90-180 / 100-630 apart from stalls, STALLS of 2 to 12 s in the second and third
+  fights. THE FIGHT'S ROOT (row 993, COMBAT): A MAN IS DRAWN ONCE runs every man's whole drawing every frame to record it, and 697 of 780
+  records in 6 s were the same as the frame before (89 in 100): the kept picture saves the painting, not the work. Cut here: the face
+  reader's GPU read-backs (head() 296 ms of 6 s: kept by the sheet's address, perOf), and the map's depth test a row at once
+  (mapDepthCoversRow; slices/bohemia_map_houses.js keeps its grid cell): 18,031,200 points compared, 0 different.
+  THIS BOX SWINGS: the same build read the map standing 5.9 to 23.7 and a 12 fight 80 to 1,199; the tool reads the box's own speed before
+  every screen (CALIB, about 100 ms at 4x) and gives THE PAGE at the reference speed, apart from its stalls, the valley pinned, the band
+  brigands with no calendar (BESTIARY ELEVEN's one budget thins a band dressed ahead of it; brigands still deal 12 asked as 7 on main).
+  NEW GATES: THE BIG FIGHT NEVER CRASHES (gates/the_big_fight_never_crashes_gate.js, solo ~8 min, ratchet
+  gates/BOHEMIA_BIG_FIGHT_BUDGET.json): B1-B4, F1, G1, E1, P1: 8/0 on the shipped tree (33 pinched in 751 of 768). THE FRAME FLOOR
+  (gates/the_frame_floor_gate.js, solo ~12 min, lines gates/BOHEMIA_FRAME_FLOOR.json): W1, F1 the floor hard where it holds (the map
+  standing, a town), F2 every other screen on a ratchet, THE STALLS printed, E1, P1 (a fixed loop of work planted, never a clock): 5/0
+  on the shipped tree, ALL THREE FIGHTS STALLED (one frame of 9.6 to 11.1 s each after AUTO), printed, not read: NEXT (a).
+  PRE-PUSH ON THE REBASED TREE: TWO FIGHTS AND TEN TOWNS 14/0, NOTHING WAITS WITH ITS SCRATCH 12/0, PAGES PUBLISH 31/0 (824 MB), THE WEIGHT
+  9/0, DEMO BUILD 25/0; the same reds as main: THE REBUILT FIGHT PLAYS (16 of main's 17), A MAN IS DRAWN ONCE (M2, M2n and a timing leg),
+  THE PATCH LAYERS R1/R2 (no block or hook line added here), DERIVED FRESHNESS (records/BOHEMIA_SURFACE_AUDIT_8_15_26.md drift), VOTE TAB
+  (world29-the-yard-is-a-building-12-6's kind).
+  TO EYES 8's NOTE BELOW: the canvases at a fight's end (258 MB) are this build's B2 at most 234-254 on the phone; the map right after a
+  fight (3.9 a second) is NEXT (c).
+  NEXT (mine, in this order; records ... s6):
+  (a) THE STALLS: a trace of the stall itself (Tracing on before the second and third big fights, the slices over 2 s named): a GPU
+  read-back the page waits on, or a collection; the longest-task observer saw none of them.
+  (b) THE BIG FIGHT'S MEN'S SHEETS at the near stop: held-weapon 30 of 2,048 x 951 and idle 29 of 2,048 x 479, 242 MB, for men drawn at a
+  third of their cell under AUTO: unpacked at the size drawn, the whole at the near stop (the ground's way here, bitmapAt on the map);
+  the near stop's margin is 31 to 43 MB.
+  (c) THE MAP CROSSED (K7QM9X 160 ms a frame): A/B the depth row with __DEPTH_POINT_BY_POINT on the pinned walk; row 955 (WORLD 28's posts)
+  the other half; then the first seconds back after a fight (EYES 8: 3.9 a second; PLUMBER 17's (c)).
+  (d) THE PATCH LAYERS: CITY_WORLD is 163 of 160 blocks and one of them is PLUMBER 17's (A_PAINTER_WITH_NOTHING_TO_DO_IS_LET_GO): fold it
+  into its owning module (rule 495(c)).
+  (e) PLUMBER 17's (b) to (e) stand.
+  NAMED, NOT MINE: row 993 (COMBAT: record a man only when his inputs change; FIGHT SCREEN: the HUD measured once a frame; UI: the
+  nothing-pops check under a fight); N1 (COMBAT 904(c)); B1's dealing (brigands 12 asked stand as 7: BESTIARY's to say if that is meant).
+[bb Battle Brothers draws a man's sprite again only when his frame or his gear changes; ours records his whole drawing every frame to
+learn that nothing changed]
+[analog horror: the ground goes soft again the moment the camera pulls back, the way a tape drops to its long-play grain]
+
 *** EYES 8 NOTE, 12/6, rule 529(a) from his seat (no PLUMBER EIGHTEEN build at 19:45): no crash and no page error in 26 walks, but the frames drag: the map right after a fight 3.9 a second, worst 517 ms (records/eyes_eight_12_06/w12_phone_the_strangers_loop/run.log), LEAVE a town 10 to 14 a second, FIGHT on the lineup froze 1.8 s once on the cheap laptop, and the canvases at a fight's end 258 MB on the laptop, over the iPhone's 256 (records/eyes_eight_12_06/w25_laptop_after_crew_kennel_phone/walk.json). ***
 
 PLUMBER 17 (session_01GKDyuwFDgdgUaDjMTfXF7a, carrying PLUMBER 16's job: the tab on a cheap laptop, and the frames) 12/6, ROUND ONE DONE:

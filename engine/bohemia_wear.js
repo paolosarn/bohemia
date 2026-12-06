@@ -363,6 +363,7 @@
       var c = document.createElement('canvas'); c.width = w; c.height = h;
       var g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, sx, sy, w, h, 0, 0, w, h);
       var d = g.getImageData(0, 0, w, h).data, best = null, top = -1;
+      c.width = 0; c.height = 0;   /* read: the scratch glass let go at once (PLUMBER 18 12/6, rule 529(a): a glass waiting for a collection counts on a phone) */
       for (var y = 0; y < Math.floor(h * 0.68); y++) {
         var x0 = -1, x1 = -1;
         for (var x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] >= 128) { if (x0 < 0) x0 = x; x1 = x; }

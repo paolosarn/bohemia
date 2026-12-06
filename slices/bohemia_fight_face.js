@@ -38,19 +38,33 @@
   var MASK = 0.3;      /* a piece that begins at his eyes is a mask only if it hangs this far under them (a headband that slipped is a hat) */
   var EYES = [0.44, 0.57], MID = 0.49;   /* his eye line as a part of his head's height in PORTRAIT's cells: where a read is believed, and the middle taken when it is not */
   var H = typeof WeakMap === 'function' ? new WeakMap() : null, X = typeof WeakMap === 'function' ? new WeakMap() : null;
+  /* A FACE IS READ ONCE PER SHEET'S ADDRESS (PLUMBER 18, 12/6/26; VAMILY rule 529(a), Paolo 12/6: 'I want the FPS to always stay 60...
+     or 30, just never choppy'). MEASURED (a CPU profile of the 33-man fight on AUTO, the cheap laptop at 4x, the canvas on a GPU): head()
+     here 296 ms of every 6 s, 281 of them reading pixels back (getImageData of a picture the GPU holds), a face read again and again: the
+     fight's sweep remakes the face strip's object as men fall (its grid, then each cut of it: BOHEMIA_FIGHT.html sheetsHeldSweep), and
+     these reads were kept by the object. A cut or a grid of a sheet is the same sheet's cells, so what is read off a face is kept by the
+     sheet's address (the object's own only when it has none); a read that found nothing is not kept by the address (a cell cut away
+     reads empty: the next drawing reads it again off the whole). */
+  var HS = {}, XS = {};
+  function perOf(M, S, img) {
+    var u = ''; try { u = img && typeof img === 'object' ? String(img.src || img.currentSrc || '') : ''; } catch (e) { u = ''; }
+    if (u && !root.__FACE_READ_PER_OBJECT) return { per: S[u] || (S[u] = {}), byAddr: true };
+    if (!M) return null;
+    var per = M.get(img); if (!per) { per = {}; M.set(img, per); } return { per: per, byAddr: false };
+  }
   var api = { RIM: RIM, MINZ: MINZ, BROW: BROW, UNDER: UNDER, ROOM: ROOM, SQUASH: SQUASH, FULL: FULL, MASK: MASK, said: null, n: 0 };
   /* his head off his own picture: its middle and across the wear file's own way (the widest row in the top two thirds), its crown,
      and his eye line */
   function head(img, crop) {
-    if (!H) return null;
-    var per = H.get(img); if (!per) { per = {}; H.set(img, per); }
-    var key = crop ? crop.join(',') : 'all'; if (per[key] !== undefined) return per[key];
+    var P = perOf(H, HS, img); if (!P) return null; var per = P.per;
+    var key = crop ? crop.join(',') : 'all'; if (per[key] !== undefined && (per[key] || !P.byAddr)) return per[key];
     var a = null;
     try {
       var sx = crop ? crop[0] : 0, sy = crop ? crop[1] : 0, w = crop ? crop[2] : img.naturalWidth || img.width, h = crop ? crop[3] : img.naturalHeight || img.height;
       var c = document.createElement('canvas'); c.width = w; c.height = h;
       var g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, sx, sy, w, h, 0, 0, w, h);
       var d = g.getImageData(0, 0, w, h).data, best = null, top = -1, bottom = -1, x, y;
+      c.width = 0; c.height = 0;   /* read: the glass let go (A BARE HEAD IS ASKED ONCE) */
       for (y = 0; y < h; y++) { var x0 = -1, x1 = -1;
         for (x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] >= 128) { if (x0 < 0) x0 = x; x1 = x; }
         if (x0 < 0) continue; if (top < 0) top = y; bottom = y; if (y < Math.floor(h * 0.68) && (!best || x1 - x0 > best[2] - best[1])) best = [y, x0, x1]; }
@@ -69,18 +83,31 @@
   }
   /* what this piece on this head is, off the wear file's own drawing of it (the gear alone, read once): how far it reaches, what
      it covers of the middle of his face, and so how it is fitted. All in the cell's own points. */
+  /* A BARE HEAD IS ASKED ONCE, AND A SCRATCH GLASS IS EMPTIED THE MOMENT IT IS READ (PLUMBER 18, 12/6/26; VAMILY rule 529(a), Paolo
+     12/6: 'the number of enemies I've been fighting... impact the game crashing'; rule 512(c)). MEASURED (the 33-man fight, twelve
+     killers against a three-skull band, the demo upright, the CPU slowed 4x, the iPhone's count): 93 to 288 glasses of 384 x 384
+     alive at once, 52 to 162 MB of the page's canvases (the budget 256), every one made here. A man with nothing on his head has no
+     gear to fit (W.face says false), and false was never kept, so EVERY drawing of his face (the turn strip, the bars, the talk)
+     made a new 384 x 384 glass, read nothing off it, and left it for a collection a phone may not run in time. NOW a head the wear
+     table gives no head piece is kept as bare (the same answer W.face gives, read without a glass: the wear is ready and has no
+     head piece), and every scratch glass here is emptied the moment its pixels are read. A false for a picture still loading (the
+     wear not ready, its face sheet not in) is not kept: the next drawing asks again, with an empty glass behind it.
+     window.__BARE_ASKED_EVERY_DRAW: the old way (a gate's plant). */
+  var BARE = { bare: true };
   function shape(W, img, crop, wear, look, redo, a) {
-    if (!X) return null;
-    var per = X.get(img); if (!per) { per = {}; X.set(img, per); }
-    var key = (crop ? crop.join(',') : 'all') + '|' + (wear ? String(wear.head) : '') + '|' + (look || ''); if (per[key]) return per[key];
+    var P = perOf(X, XS, img); if (!P) return null; var per = P.per;
+    var key = (crop ? crop.join(',') : 'all') + '|' + (wear ? String(wear.head) : '') + '|' + (look || ''); if (per[key]) return per[key] === BARE ? null : per[key];
+    var old = !!root.__BARE_ASKED_EVERY_DRAW;
+    if (!old) try { if (W.ready && W.ready() && W.piece && W.wearOf) { var wr = wear || W.wearOf(look || null); if (!(wr && W.piece('head', wr.head))) { per[key] = BARE; return null; } } } catch (e) {}
     var R = a.iw, c = document.createElement('canvas'); c.width = R * 3; c.height = R * 3;
     var t = c.getContext('2d', { willReadFrequently: true }); t.translate(R, R);
     var ok = false; try { ok = !!W.face(t, img, R, look || null, wear || null, redo, crop); } catch (e) { ok = false; }
-    if (!ok) return null;
-    var d = t.getImageData(0, 0, c.width, c.height).data, top = 1e9, left = 1e9, right = -1, x, y, cov = [];
+    if (!ok) { if (!old) { c.width = 0; c.height = 0; } return null; }
+    var cw = c.width, chh = c.height, d = t.getImageData(0, 0, cw, chh).data, top = 1e9, left = 1e9, right = -1, x, y, cov = [];
+    if (!old) { c.width = 0; c.height = 0; }   /* read: the glass let go (A BARE HEAD IS ASKED ONCE) */
     var half = Math.round(a.w * 0.17), c0 = Math.round(R + a.cx - half), c1 = Math.round(R + a.cx + half);
-    for (y = 0; y < c.height; y++) { var n = 0;
-      for (x = 0; x < c.width; x++) { var al = d[(y * c.width + x) * 4 + 3]; if (al >= 64) { if (y < top) top = y; if (x < left) left = x; if (x > right) right = x; } if (al >= 200 && x >= c0 && x <= c1) n++; }
+    for (y = 0; y < chh; y++) { var n = 0;
+      for (x = 0; x < cw; x++) { var al = d[(y * cw + x) * 4 + 3]; if (al >= 64) { if (y < top) top = y; if (x < left) left = x; if (x > right) right = x; } if (al >= 200 && x >= c0 && x <= c1) n++; }
       cov.push(n / (c1 - c0 + 1) >= 0.5); }
     if (right < 0) return null;
     var ey = R + a.ey, e0 = Math.round(ey - 0.05 * a.w), e1 = Math.round(ey + 0.05 * a.w), on = 0;
@@ -88,7 +115,7 @@
     var s = { kind: 'open', top: top - R, left: left - R, right: right + 1 - R, lift: 0, sy: 1 };
     if (on / (e1 - e0 + 1) >= 0.5) {
       var r0 = Math.round(ey), r1 = Math.round(ey); while (!cov[r0] && r0 < e1) r0++; r1 = r0;
-      while (r0 > 0 && cov[r0 - 1]) r0--; while (r1 < c.height - 1 && cov[r1 + 1]) r1++;
+      while (r0 > 0 && cov[r0 - 1]) r0--; while (r1 < chh - 1 && cov[r1 + 1]) r1++;
       var gt = r0 - R, cb = r1 + 1 - R, brow = a.ey - BROW * a.w;
       if (gt > a.ey - 0.2 * a.w && (cb - a.ey) / a.w > MASK) { s.kind = 'mask'; s.lift = Math.max(0, a.ey + UNDER * a.w - gt); }                       /* it begins at his eyes: moved down whole to begin under them */
       else if ((cb - a.ey) / a.w > FULL) s.kind = 'face';                                                                    /* it covers him past his mouth: a face of its own */

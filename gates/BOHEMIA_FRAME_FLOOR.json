@@ -1,0 +1,35 @@
+{
+ "why": "VAMILY rule 529(a), PLUMBER 18 12/6/26: THE FRAME FLOOR. THE PAGE: the page's own thread per frame at the cheap laptop's speed (tools/bohemia_the_frame_floor.js: 1366 x 768 at 1x, the code as the deploy serves it, the CPU slowed 4x, the canvas on a GPU process), from the browser's own count (CDP Performance TaskDuration over the frames delivered). 'holds': the screen gives the cheap laptop's processor 30 frames a second or more today, and gates/the_frame_floor_gate.js holds it at 33.3 ms a frame, never a ratchet. Every other screen: page_ms is its line, only down; it moves to 'holds' when it reaches 33.3. THE PAGE is judged apart from its stalls (a frame past 2 s, counted on its own) and at the reference speed: this box's own speed is read before every screen (a fixed piece of the page's work at the same 4x, tools/bohemia_the_frame_floor.js CALIB) and scaled to calib_ref_ms. A line is this box's measured truth with headroom for its swing.",
+ "set": "2026-12-06",
+ "floor_ms": 33.3,
+ "screens": {
+  "the map, standing": {
+   "holds": true
+  },
+  "a town open": {
+   "holds": true
+  },
+  "the map, crossed": {
+   "page_ms": 250,
+   "owner": "PLUMBER (the map's depth test, mapDepthBlit) and WORLD 28 (the posts' men on the map)",
+   "row": "955"
+  },
+  "a fight on AUTO, 12 of theirs": {
+   "page_ms": 250,
+   "owner": "COMBAT (every man's drawing recorded every frame: 89 in 100 the same as the frame before)",
+   "row": "993"
+  },
+  "a fight on AUTO, 20 of theirs": {
+   "page_ms": 350,
+   "owner": "COMBAT (the same)",
+   "row": "993"
+  },
+  "a fight on AUTO, 33 of theirs": {
+   "page_ms": 600,
+   "owner": "COMBAT (the same)",
+   "row": "993"
+  }
+ },
+ "measured": "THE PAGE ms a frame, as read (four walks on this build): the map standing 7.6, 9.6, 23.7 (a slow hour), 5.9; the map crossed 55.3, 53.5, 217.9 (the slow hour), 42; a town 20.8, 21.6, 23.3, 19.1; 12 of theirs 131, 119, 828, 97 (one walk stalled 8.1 s); 20 of theirs 178, 155, 2,004, 88.5; 33 of theirs 629, 1,146 (one frame of 10.1 s), 1,855, 325 alone. Apart from stalls and at the reference speed (100 ms): the map standing 4.7, the map crossed 46.6, a town 22.5, 20 of theirs 88.4, 33 of theirs 95.8 (26 of theirs: BESTIARY ELEVEN's one budget thinned the band; the walk now hands no calendar). THE VALLEY PINNED (K7QM9X, EYES' kit's), the gate's own walk: the map standing 27.5 as read (30.7 at the reference speed: near the floor in this valley), the map crossed 160.2 (180.4: the posts and towns this valley's long walk crosses; 42 to 55 on other valleys), a town 21.0 (23.0), 20 of theirs 92.2 (95.8); 12 of theirs and 33 of theirs each held a stall of 8.7 and 10.5 s. The map crossed's line 250 from that walk.",
+ "calib_ref_ms": 100
+}
