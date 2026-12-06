@@ -204,7 +204,7 @@ async function live(prof) {
     /* L7 the crew screen and the map */
     await sf.evaluate(() => { const c = document.getElementById('close'); if (BohemiaSettlement.state.open && c) c.click(); }); await P.waitForTimeout(400);
     await leaveTown(P, sf, { ms: 6000, mouse }); await P.waitForTimeout(2500);
-    await d.fr.evaluate(() => BohemiaMaterials.ten.crewDoor());
+    await d.fr.evaluate(() => BohemiaMaterials.ten.crewDoor('bag'));   /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 549): the stash is INVENTORY, the I key's own door */
     const rf = await (await d.fr.waitForSelector('#crewdoor iframe', { timeout: 30000 })).contentFrame();
     await rf.waitForFunction(() => document.querySelectorAll('#bag [data-bag]').length > 0, null, { timeout: 15000 }).catch(() => {});
     await P.waitForTimeout(1500);

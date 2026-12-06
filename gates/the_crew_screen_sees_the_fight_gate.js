@@ -155,6 +155,9 @@ async function side(profile) {
     if (!o) { ok(name + ' CHOOSE HIS LEVEL-UP on the end screen opens the company screen', false); return; }
     const rf = o.rf, fo = await (await rf.frameElement()).boundingBox();
     ok(name + ' a finger on "' + o.label + '" on the end screen opens the company screen', true);
+    /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 549): CHOOSE HIS LEVEL-UP opens STATS (his level waits there); the legs below are about where he and
+       his men stand on the fight's ground (his figure at the doll's middle, a finger on a man), which is INVENTORY: one tap on its tab */
+    await rf.evaluate(() => { const R = window.BohemiaRosterScreen; if (R.state.view !== 'bag') { const b = document.querySelector('#views button[data-view="bag"]'); if (b) b.click(); } }); await p.waitForTimeout(700);
     /* F1 */
     const af0 = await sf.evaluate(() => BohemiaAftermath.state().frames);
     const s1 = await rf.evaluate('(' + SEEN + ')()');

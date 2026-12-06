@@ -76,6 +76,9 @@ async function side(profile) {
   /* the screen up and its camp drawn */
   const up = async () => { for (let i = 0; i < 40; i++) { const f = rf(); if (f && await f.evaluate(() => { const R = window.BohemiaRosterScreen; return !!R && !!R.camp.t.drawn && !!R.cam.k; }).catch(() => false)) return f; await p.waitForTimeout(250); } return null; };
   const legs = async (tag, f) => {
+    /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 549): he stands in his own place in the camp on INVENTORY, his slots round him (the doll's middle);
+       STATS is his numbers and his tree over the same camp, no figure. These legs are about where he stands: INVENTORY, one tap on its tab */
+    await f.evaluate(() => { const R = window.BohemiaRosterScreen; if (R.state.view !== 'bag') { const b = document.querySelector('#views button[data-view="bag"]'); if (b) b.click(); } }).catch(() => {});
     await p.waitForTimeout(900);
     let s = await f.evaluate('(' + SIGHT + ')()');
     for (let i = 0; i < 16 && s.living.some(n => s.drawn.indexOf(n) < 0); i++) { await p.waitForTimeout(500); s = await f.evaluate('(' + SIGHT + ')()'); }   /* his men's sheets come in on first sight */

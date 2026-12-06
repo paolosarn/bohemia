@@ -28,7 +28,7 @@ async function waitFor(page, fn, ms) { const s = Date.now(); while (Date.now() -
 
 /* the company's screen, from the map, the way the bar opens it; the roster's frame when it is ready */
 async function crewScreen(d) {
-  await d.fr.evaluate(() => new Promise(res => { const go = () => { try { if (!BohemiaCrewDoor.isOpen()) BohemiaCrewDoor.open({ base: '' }); } catch (e) {} res(true); };
+  await d.fr.evaluate(() => new Promise(res => { const go = () => { try { if (!BohemiaCrewDoor.isOpen()) BohemiaCrewDoor.open({ base: '', view: 'bag' });   /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 549): his gear and the stash are INVENTORY, the stash's own door */ } catch (e) {} res(true); };
     if (window.BohemiaCrewDoor) return go(); const sc = document.createElement('script'); sc.src = '../engine/bohemia_crew_door.js'; sc.onload = go; document.head.appendChild(sc); }));
   let R = null;
   await waitFor(d.page, async () => { R = d.page.frames().find(f => /ROSTER_SCREEN/.test(f.url())); return !!R && await R.evaluate(() => !!(window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready)); }, 40000);
