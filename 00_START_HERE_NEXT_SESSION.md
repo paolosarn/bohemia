@@ -161,6 +161,12 @@ empty lots breathe once; the first desk is food, water, a wall and MORE; a buy s
 Gates read the whole first desk by a real tap on MORE (tools/bohemia_home_desk.js). His place's dead cameras off the site (898 of 900 MB). VOTE
 home-base-the-first-build-12-4. records/BOHEMIA_HOME_BASE_THE_FIRST_BUILD_12_4_26.md
 
+PERKS EIGHT (perks-eight-01gkdyuu): 12/6 LATEST -- BUILD 12/6zzzp THE MAN WHO PUNCHES IT OUT (3f6f3f630), BUILT, SEEN IN HIS GAME (rule 531(b)-(e);
+543's tree data). Its block is handoffs/PERKS.md. An old prizefighter in the Mob's town (the bar, else the yard, else the clinic its mix opened;
+his game's Mob rolled the yard) knocks one perk out of a man: one row in his building, his own sheet (no sheet scrolls), one tap the price
+(10 the day he took it, 89 a week, 226 a month, 300 at most), a second pays: the perk off his saved record, the point back, a 1-day Ripped Ear.
+A door's gifts open no tree row and no punch takes them. BohemiaRoster.perkTree is the tree's data for UI TEN (note on handoffs/UI_FOUR.md).
+Gate THE MAN WHO PUNCHES IT OUT 32/0. VOTE perks8-the-punch-12-6. records/BOHEMIA_PERKS_EIGHT_THE_PUNCH_BUILT_12_6_26.md
 PERKS 6 (perks-six-01gkdyus): 12/6 LATEST -- BUILD 12/6o THE DOCTOR FITS THE PART (c9f670fa2), BUILT, NOT YET SEEN (rule 524 with (f) and (g)).
 Its block is handoffs/PERKS.md. The town screen's clinic sells and fits the five real parts from the first day: a camp's clinic none, a
 town's four, a fortress's five with the camera eye; implants.json's prices the only gate, any person or YOU; one of each a stock. One

@@ -1,5 +1,43 @@
 # PERKS (research only, VAMILY rule 509, Paolo 12/2) -- written only by this lane, newest first
 
+PERKS EIGHT (perks-eight-01gkdyuu): 12/6 LATEST -- A BUILDING LANE FOR THE PERK TREE AND THE PARTS (rules 509(e)(f), 524, 531, 541, 543).
+PERKS SEVEN wrote no block (it died blocked on a permission prompt); its BUILD 12/6zzd (THE STARS LEAD THE LEVEL-UP, rule 541: the road's
+men rolled their three talents; gates/the_stars_lead_the_level_up_gate.js) and its three research records are on main inside CAMP EIGHT's
+a5826ffc5 (the history was squashed into it): records/BOHEMIA_PERKS_SEVEN_THE_STARS_LEAD_THE_LEVEL_UP_12_6_26.md,
+..._THE_TREE_IN_THE_ENGINE_12_6_26.md, ..._THE_MAN_WHO_PUNCHES_IT_OUT_12_6_26.md. This lane built the last two to their designs.
+BUILD 12/6zzzp - THE MAN WHO PUNCHES IT OUT (3f6f3f630), BUILT, SEEN IN HIS GAME (rule 531(b)-(e); 543's tree data). VOTE perks8-the-punch-12-6
+(his game, the alpha's own door, the Mob's town: his row, his sheet, one tap, two taps; phone 390 x 844 and laptop 1366 x 768).
+Record records/BOHEMIA_PERKS_EIGHT_THE_PUNCH_BUILT_12_6_26.md (what was built, what his game showed on the way, ROUTED).
+DONE: engine/bohemia_roster.js THE TREE AND THE PUNCH: the book of the day each perk was taken (bohemia.perks.taken.v1, takePerk(m, id,
+  today)); giftsOf (a door's gift opens no row, no punch takes it; engine/bohemia_origin_start.js keeps 'gifts' on the roll and mends an
+  old roll); perkChoices opens rows by POINTS spent (the Lone Wolf's three gifts opened rows 5 to 7 before); perkTree(m, today) for UI TEN
+  (7 rows: open, needs, perks with state taken/can/open/shut, held, free, punch {price, why}; points, spent, free, parts); undoPerk/undoWhy
+  (one point back; refused: a gift 'free', a used Natural 'used', Street School paid back at 11 'paid'); punchPrice (ours.json
+  perk_punch_out: 10 + 290 x (1 - e^(-days/22)), 300 at most; in the one battery table); punchOut on the SAVED man (the climb, the fight's
+  hand-over, the bench; a man never saved written at his roll's level); punchable. engine/bohemia_the_punch.js (new): his row in his
+  building, his own sheet 'punch' (no sheet scrolls: the first build hung him under the yard's sheet and his squares were off his glass),
+  two taps, the one-day Ripped Ear (BohemiaCondition.operated), THE STANDARD's pieces. records/target/bb/the_punch.json (new, draft):
+  where (the Mob's town; the first of bar, yard, clinic its mix opened: his game's Mob rolled no bar, he is in the yard), the quest hook
+  needs_quest (null), who, the daze row, his words. The town screen: PUNCH_OUT host + one call at the foot of openB (no block, no hook).
+GATE: THE MAN WHO PUNCHES IT OUT 32/0 (new, in the suite; --plant E3 E4 red). PRE-PUSH: THE PERKS FIT, NO PERK OFFERED DOES NOTHING, THE PERKS ARE LIVE, THE PART BRINGS ITS PERK, THE STARS LEAD THE LEVEL-UP, ATTEMPT
+  all exit 0; THE DOCTOR FITS THE PART 19/0 (A6 re-aimed to the man's STATS screen: UI TEN's two screens; red on a clean main); THE
+  WEIGHT 9/0 (site 823.6 of 840 MB, door 6.2 MB; rule 512 held); THE STANDARD 9/0; DEMO BUILD 25/0; PAGES PUBLISH 31/0; EVERY PERK A
+  PICTURE 5/0. Main's own reds, measured on a clean worktree of 4ba41d6d4 with the same reds: EVERY ORIGIN STARTS LIKE ITSELF W4 (his
+  line on the card), W5, W5b, W10b (the fight fields nobody); SETTLEMENT SCREEN (the barber's face maker; a claymore's name).
+Main's own reds, the same on a clean main (measured both ways): THE PATCH LAYERS R1 (CITY 163 > 160), R2 (FIGHT 458 > 422), R5 (91 > 90);
+  THE BATTERY TABLE's check 109 faults before and after (none of them this build's rows). This build added no hook marker, no block.
+ROUTED (the record s5): UI TEN: draw the tree from BohemiaRoster.perkTree(m, S.today), pass S.today to takePerk, rolledIn's
+  points minus gifts (note on handoffs/UI_FOUR.md); QUEST LINES TWO: his main quest, name it in the_punch.json needs_quest; COMBAT: the
+  fight reads no fatigue_recovery_per_turn (then the daze is broken_nose); CHARACTER his face; WORDS his lines; ECONOMY the curve; SOUNDS
+  a punch recording for the 'hit' the punch posts.
+NEXT (in order): (1) improve what is there (rule 482): when UI TEN draws from perkTree, walk the Lone Wolf's tree in his game and the
+  punch's point landing on it; (2) PERKS 5's NEXT: CARGO POCKETS' gate leg once UI draws the two pockets (bagKeys; not drawn 12/6); (3) his
+  letter on D/E/F (implant_perks.json 'way'); (4) the LOOK X/Y/Z, default Y (UI TEN built Y on the crew screen 12/6); (5) the doctor's
+  and the punch man's lines to WORDS, the seven's numbers and the punch curve to TUNING's review.
+[bb Battle Brothers' only undo is the Potion of Oblivion: rare, total, every point back, a door's free perks kept; ours is one perk, one
+punch, priced by how long he carried it]
+[analog horror: he keeps a ledger of every jaw he has broken since the dollar died in a casino's comp book; the ear he splits rings for a day]
+
 PERKS 6 (perks-six-01gkdyus): 12/6 LATEST -- A BUILDING LANE FOR THE PERK TREE AND THE PARTS (rule 509(e)(f), 524; CHARACTER keeps the looks).
 BUILD 12/6o - THE DOCTOR FITS THE PART (c9f670fa2), BUILT, NOT YET SEEN (rule 524 with (f) and (g)). VOTE perks6-the-doctor-fits-the-part-12-6
 (a stand-in: three phone screens of the real town screen: the whole trade, two taps and it is in, one in ten 15 days sore and halved).
