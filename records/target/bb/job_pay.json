@@ -383,8 +383,8 @@
       "kind": "clear-camp",
       "skulls": 3,
       "hours": 1.1,
-      "fights": 1.25,
-      "why": "killing work: 1.1 h x 2.75 + 1.25 fights x 26 x 3, the floor 120"
+      "fights": 1.28,
+      "why": "killing work: 1.1 h x 2.75 + 1.28 fights x 26 x 3, the floor 120"
     },
     "jb-collect-chips": {
       "pay": 93,
@@ -607,6 +607,50 @@
       "heads": 1,
       "why": "killing work: 3 h x 2.75 + 1 heads / 1 a fight x 26 x 2, the floor 80"
     },
+    "jb-hunt-bison": {
+      "pay": 117,
+      "before": 0,
+      "violent": true,
+      "kind": "hunt-kind",
+      "skulls": 2,
+      "hours": 4.5,
+      "fights": 2,
+      "heads": 4,
+      "why": "killing work: 4.5 h x 2.75 + 4 heads / 2 a fight x 26 x 2"
+    },
+    "jb-hunt-bulls": {
+      "pay": 117,
+      "before": 0,
+      "violent": true,
+      "kind": "hunt-kind",
+      "skulls": 2,
+      "hours": 4.5,
+      "fights": 2,
+      "heads": 2,
+      "why": "killing work: 4.5 h x 2.75 + 2 heads / 1 a fight x 26 x 2"
+    },
+    "jb-hunt-camel": {
+      "pay": 61,
+      "before": 0,
+      "violent": true,
+      "kind": "hunt-kind",
+      "skulls": 2,
+      "hours": 3,
+      "fights": 1,
+      "heads": 1,
+      "why": "killing work: 3 h x 2.75 + 1 heads / 1 a fight x 26 x 2"
+    },
+    "jb-hunt-cheetah": {
+      "pay": 61,
+      "before": 0,
+      "violent": true,
+      "kind": "hunt-kind",
+      "skulls": 2,
+      "hours": 3,
+      "fights": 1,
+      "heads": 1,
+      "why": "killing work: 3 h x 2.75 + 1 heads / 1 a fight x 26 x 2"
+    },
     "jb-hunt-coyotes": {
       "pay": 65,
       "before": 40,
@@ -618,6 +662,94 @@
       "heads": 3,
       "why": "killing work: 4.5 h x 2.75 + 3 heads / 1.5 a fight x 26 x 1"
     },
+    "jb-hunt-goats": {
+      "pay": 65,
+      "before": 0,
+      "violent": true,
+      "kind": "hunt-kind",
+      "skulls": 1,
+      "hours": 4.5,
+      "fights": 2,
+      "heads": 4,
+      "why": "killing work: 4.5 h x 2.75 + 4 heads / 2 a fight x 26 x 1"
+    },
+    "jb-hunt-hogs": {
+      "pay": 65,
+      "before": 0,
+      "violent": true,
+      "kind": "hunt-kind",
+      "skulls": 1,
+      "hours": 4.5,
+      "fights": 2,
+      "heads": 4,
+      "why": "killing work: 4.5 h x 2.75 + 4 heads / 2 a fight x 26 x 1"
+    },
+    "jb-hunt-horses": {
+      "pay": 65,
+      "before": 0,
+      "violent": true,
+      "kind": "hunt-kind",
+      "skulls": 1,
+      "hours": 4.5,
+      "fights": 2,
+      "heads": 4,
+      "why": "killing work: 4.5 h x 2.75 + 4 heads / 2 a fight x 26 x 1"
+    },
+    "jb-hunt-jaguar": {
+      "pay": 61,
+      "before": 0,
+      "violent": true,
+      "kind": "hunt-kind",
+      "skulls": 2,
+      "hours": 3,
+      "fights": 1,
+      "heads": 1,
+      "why": "killing work: 3 h x 2.75 + 1 heads / 1 a fight x 26 x 2"
+    },
+    "jb-hunt-llamas": {
+      "pay": 65,
+      "before": 0,
+      "violent": true,
+      "kind": "hunt-kind",
+      "skulls": 1,
+      "hours": 4.5,
+      "fights": 2,
+      "heads": 4,
+      "why": "killing work: 4.5 h x 2.75 + 4 heads / 2 a fight x 26 x 1"
+    },
+    "jb-hunt-longhorn": {
+      "pay": 61,
+      "before": 0,
+      "violent": true,
+      "kind": "hunt-kind",
+      "skulls": 2,
+      "hours": 3,
+      "fights": 1,
+      "heads": 1,
+      "why": "killing work: 3 h x 2.75 + 1 heads / 1 a fight x 26 x 2"
+    },
+    "jb-hunt-sabre": {
+      "pay": 61,
+      "before": 0,
+      "violent": true,
+      "kind": "hunt-kind",
+      "skulls": 2,
+      "hours": 3,
+      "fights": 1,
+      "heads": 1,
+      "why": "killing work: 3 h x 2.75 + 1 heads / 1 a fight x 26 x 2"
+    },
+    "jb-hunt-shrub-oxen": {
+      "pay": 117,
+      "before": 0,
+      "violent": true,
+      "kind": "hunt-kind",
+      "skulls": 2,
+      "hours": 4.5,
+      "fights": 2,
+      "heads": 2,
+      "why": "killing work: 4.5 h x 2.75 + 2 heads / 1 a fight x 26 x 2"
+    },
     "jb-hunt-sloth": {
       "pay": 80,
       "before": 80,
@@ -628,6 +760,28 @@
       "fights": 1,
       "heads": 1,
       "why": "killing work: 3 h x 2.75 + 1 heads / 1 a fight x 26 x 2, the floor 80"
+    },
+    "jb-hunt-stilts": {
+      "pay": 65,
+      "before": 0,
+      "violent": true,
+      "kind": "hunt-kind",
+      "skulls": 1,
+      "hours": 4.5,
+      "fights": 2,
+      "heads": 4,
+      "why": "killing work: 4.5 h x 2.75 + 4 heads / 2 a fight x 26 x 1"
+    },
+    "jb-hunt-teratorns": {
+      "pay": 65,
+      "before": 0,
+      "violent": true,
+      "kind": "hunt-kind",
+      "skulls": 1,
+      "hours": 4.5,
+      "fights": 2,
+      "heads": 4,
+      "why": "killing work: 4.5 h x 2.75 + 4 heads / 2 a fight x 26 x 1"
     },
     "jb-hunt-two-bears": {
       "pay": 169,
@@ -1466,14 +1620,14 @@
       "why": "killing work: 6 h x 2.75 + 2 fights x 26 x 2"
     },
     "qd-t06": {
-      "pay": 101,
+      "pay": 103,
       "before": 90,
       "violent": true,
       "kind": "clear-camp",
       "skulls": 3,
       "hours": 1.1,
-      "fights": 1.25,
-      "why": "killing work: 1.1 h x 2.75 + 1.25 fights x 26 x 3"
+      "fights": 1.28,
+      "why": "killing work: 1.1 h x 2.75 + 1.28 fights x 26 x 3"
     }
   }
 }

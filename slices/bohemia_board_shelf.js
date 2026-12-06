@@ -92,11 +92,17 @@
   var WAITS = {};
   /* the board's line, worked out each time it is asked (JOBS 11/20: a board held whole from what it posted for its window never ran
      pickOwn, so its line was missing): the place's own work that waits for a name, the least CLOUT that opens more of it */
+  /* JOBS 7 12/6 __THE_HUNT_IS_POSTED_WHERE_THE_ANIMAL_LIVES__ (VAMILY rule 499(h)(i), Battle Brothers' Hunting Unholds, bb_all/1052:
+     'Kill the unholds around the settlement... unholds that exist in the hills and tundra, bog unholds that exist in swamps'): a row may
+     name the places it is posted at. towns: the place's OWN people (they ask first, rule 425); near: the places whose ground the animal
+     lives on (the hills, the wash, the open desert within a hunt's reach), posted there like any of the valley's work, never asking
+     first. One test, every door the board has */
+  function postsAt(o, name) { name = String(name); return (!o.towns || o.towns.indexOf(name) >= 0) && (!o.near || o.near.indexOf(name) >= 0); }
   function waits(name, tier, day) {
     if (!SHELF || tier == null) return WAITS[String(name)] || null;
     var CL = clout(); if (CL == null || !SHELF.clout_needs) return null;
     var TR = trust(String(name), day), need = 0, open = 0;
-    SHELF.offers.forEach(function (o) { if (o.when || (o.tiers || []).indexOf(tier) < 0 || (o.towns && o.towns.indexOf(String(name)) < 0) || !trusted(o, TR)) return;
+    SHELF.offers.forEach(function (o) { if (o.when || (o.tiers || []).indexOf(tier) < 0 || !postsAt(o, name) || !trusted(o, TR)) return;
       var nd = needOf(o, tier); if (CL < nd) need = need ? Math.min(need, nd) : nd; else open++; });
     return need ? { need: need, have: CL, shut: !open && bigHouse(tier), words: SHELF.clout_words || null } : null;   /* JOBS 4 __THE_BIG_HOUSES_WAIT_FOR_A_NAME__: shut, the big house's bosses will not talk */
   }
@@ -193,7 +199,7 @@
       if (ranOut[p.name]) return;   /* __THE_ROUND_OF_THE_TOWNS__: what it posted and nobody took stays for its window, never in a place he emptied */
       if ((p.traits || []).indexOf('raided') >= 0 || (p.traits || []).indexOf('betrayed') >= 0) return;   /* a place raided since deals again (the raid is news); FACTIONS TWO: and a betrayed one */
       (m.ids || []).forEach(function (id) { var o = byId[id]; if (!o || taken[id] || gone(o) || own[p.name].length >= want[p.name] + RESERVE || o.when) return;
-        if (o.towns && o.towns.indexOf(p.name) < 0) return;
+        if (!postsAt(o, p.name)) return;
         taken[id] = p.name; own[p.name].push(said(o, p.crew || opt.crew)); }); });
     var po = function (p, extra) { return { traits: p.traits || [], held: opt.held, done: opt.done, crew: p.crew || opt.crew, draft: true, reserve: !!extra }; };
     for (var round = 0; round < (C.max || 4); round++) order.forEach(function (p) {   /* the boards' counts first: every place its first before any its second */
@@ -436,7 +442,7 @@
         else if (FW && FW.fits(o, place.name, day, out, size) === false) { kept.push(o); return; }   /* under the day's floor: kept back, not lost (rule 335) */
         seen[o.id] = 1; out.push(said(o, opt.crew)); });
     }
-    var TR = trust(String(place.name), day), ordinary = all.filter(function (o) { return !o.when && (o.tiers || []).indexOf(tier) >= 0 && (!o.towns || o.towns.indexOf(String(place.name)) >= 0) && trusted(o, TR); }),   /* __THE_TOWN_REMEMBERS__: the work it trusts him with */
+    var TR = trust(String(place.name), day), ordinary = all.filter(function (o) { return !o.when && (o.tiers || []).indexOf(tier) >= 0 && postsAt(o, place.name) && trusted(o, TR); }),   /* __THE_TOWN_REMEMBERS__: the work it trusts him with */
       CL = clout(), waiting = [], waitNeed = 0;
     if (CL != null) ordinary = ordinary.filter(function (o) { var nd = needOf(o, tier); if (CL >= nd) return true; waiting.push(o); waitNeed = waitNeed ? Math.min(waitNeed, nd) : nd; return false; });   /* __THE_BIG_WORK_WAITS_FOR_A_NAME__ */
     WAITS[String(place.name)] = waiting.length ? { need: waitNeed, have: CL } : null;

@@ -885,8 +885,15 @@
     if (!p || p.band || !root.BohemiaJobDanger || !BohemiaJobDanger.ready || !BohemiaJobDanger.ready()) return !!(p && p.band);
     var ask = p.ask || p.n, pm = null; try { pm = partyMath('job', { skulls: job.skulls }); } catch (e) { pm = null; }
     var key = 'contract:' + job.id + ':pack:' + p.id + ':' + ask + ':' + p.faction + ':' + day(), r = BANDC[key];
-    if (!r) { try { r = BohemiaJobDanger.roll({ count: ask, faction: p.faction, days: pm ? pm.days : 1, difficulty: pm ? pm.difficulty : 1, over: 1, skulls: clamp(job.skulls | 0 || 1, 1, 3) }, { key: key }); } catch (e) { r = null; }
+    var rollN = function (n, k) { try { return BohemiaJobDanger.roll({ count: n, faction: p.faction, days: pm ? pm.days : 1, difficulty: pm ? pm.difficulty : 1, over: 1, skulls: clamp(job.skulls | 0 || 1, 1, 3) }, { key: k }); } catch (e) { return null; } };
+    if (!r) { r = rollN(ask, key);
       if (!r || !r.band || !r.band.length) return false;
+      /* JOBS 7 12/6 __THE_HUNT_IS_POSTED_WHERE_THE_ANIMAL_LIVES__ (rule 499(h)(i)): a row that names how many stand (pack_size: 'two hogs
+         in each pack') is met by that many. The fight's band maker thins a strong animal's pack (count_scale: two asked, one hog met), so
+         it is asked again with a bigger count, up to four times the row's, until the row's count stands, never past its most (measured:
+         three asked meet two hogs, goats, horses, stilts, llamas or teratorns; four two bison; a bull and a shrub-ox always alone).
+         The band is still the fight's own: what it deals is what he meets (__ONE_TRUE_COUNT__) */
+      var PS = job.packSize; if (PS && r.band.length < PS[0]) { for (var a = ask + 1; a <= Math.max(ask, PS[0]) * 4 && r.band.length < PS[0]; a++) { var r2 = rollN(a, key + ':ask' + a); if (r2 && r2.band && r2.band.length > r.band.length && r2.band.length <= PS[1]) { r = r2; ask = a; } } }
       if (++BANDN > 600) { BANDC = {}; BANDN = 0; } BANDC[key] = r; }
     p.ask = ask; p.band = r.band.slice(); p.n = p.band.length; return true;
   }

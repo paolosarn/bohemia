@@ -38,7 +38,9 @@
 'use strict';
 /* RE-AIMED BY JOBS 11/11 (rule 425: 'each fitting the town that offers it'): a row with 'towns' is posted at those towns only, so a
    place's own pool here is its tier's work that fits it (slices/bohemia_board_shelf.js, the same filter) */
-function fitsTown(o, n) { return !o.towns || o.towns.indexOf(n) >= 0; }
+/* JOBS 7 12/6 (rule 499(h)(i), __THE_HUNT_IS_POSTED_WHERE_THE_ANIMAL_LIVES__): and a row with 'near' only at the places whose ground its
+   animal lives on (the shelf's own postsAt: towns and near, one test) */
+function fitsTown(o, n) { return (!o.towns || o.towns.indexOf(n) >= 0) && (!o.near || o.near.indexOf(n) >= 0); }
 
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
@@ -191,7 +193,7 @@ async function everyBoard(d, label) {
     const people = await sf.evaluate(() => [...document.querySelectorAll('#sbody .act.client')].map(b => b.textContent.replace(/\s+/g, ' ').trim().slice(0, 60)));
     /* JOBS 4 12/4 (VAMILY rule 506(b), newer than 335): a big house whose bosses' work all waits for a name posts none of it, and its
        keeper SAYS so from his face with the line under the board; that board is said, never empty */
-    const shut = await sf.evaluate(() => { const w = document.querySelector('#sbody .slots.waits.shut'), say = document.querySelector('#sbody .say'); return w ? { line: w.textContent, say: say ? say.textContent.replace(/\s+/g, ' ').trim().slice(0, 120) : null } : null; });
+    const shut = await sf.evaluate(() => { const w = document.querySelector('#sbody .slots.waits.shut'), say = document.querySelector('#sbody .say'); return w ? { line: w.textContent, say: say ? say.textContent.replace(/\s+/g, ' ').trim().slice(0, 400) : null } : null; });   /* JOBS 7 12/6: the keeper's whole sentence (a long name and a 'Bueno.' put 'know your name' past 120 and read a said big house as empty, 2 runs in 4) */
     const held = await sf.evaluate(() => ({ rows: [...document.querySelectorAll('#sbody .act.held')].map(b => b.dataset.held), ids: BohemiaSettlement.state.held.slice() }));
     const spoke = [];
     for (let i = 0; i < people.length; i++) {   /* by his title: a board re-dealt as the danger reads come in may have let him go (skipped, never a fail) */

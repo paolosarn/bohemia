@@ -97,3 +97,44 @@ patch name on the big pages).
 [bb Battle Brothers' tactical_state.nut pays a flat +5 a fight and its wiki prints no formula; its own XPValue is the number that
 says how dangerous a man is, so ours pays by it.]
 [analog horror: the post goes up before the bodies are cold; the valley counts the dead for you.]
+
+## s7 THEN, JOBS 6's NEXT (1): THE HUNTS GO WHERE THE ANIMALS ARE (VAMILY rule 499(h)(i))
+
+Rule 499(i): 'a beast on paper he never meets does not exist; JOBS adds Battle Brothers' beast-hunt contracts that send him to
+them.' JOBS 2 built three (the bear, the sloth, two bears). Fourteen lab beasts had no hunt. Battle Brothers (bb_all/1052
+Hunting Unholds: 'Kill the unholds around the settlement... unholds that exist in the hills and tundra, bog unholds that exist in
+swamps'; bb_all/1698 Roaming Beasts): the hunt is posted where the animal lives.
+
+BUILT:
+- 14 hunt rows (records/target/BOHEMIA_JOB_KINDS.json offers jb-hunt-*, board_people the client with a face, two sentences, pay
+  ECONOMY's bake): the slow giants one animal and rare 0.35 (the American cheetah, the camel at the tank, the jaguar in the wash,
+  the long-horned bison, the sabre-tooth); the herds rare 0.6, two packs (bison, hogs, goats, horses, stilts, llamas, teratorns:
+  two of each standing; the wild bulls and the shrub-oxen: one each, the fight's band maker always deals them alone).
+- near: each row is posted only by the towns whose ground the animal lives on, 4% or more of its habitat (bohemia_enemies.json,
+  the freeway left out) within a hunt's reach (6 to 15 blocks), MEASURED on the map (the valley is real Las Vegas: the same on two
+  seeds). The jaguar and the hogs at Anarchists and Homeless (the wash), the sabre-tooth and the goats at Remnants and Trades (the
+  hills), the open-desert animals at Anarchists, Caravans, Cartel, Homeless, Volunteers. slices/bohemia_board_shelf.js postsAt:
+  towns (the place's own people, they ask first) and near (posted like the valley's work, never first), one test at every door.
+- slices/bohemia_job_kinds.js bandPack: a row that names how many stand is met by that many: the fight's band maker thins a strong
+  animal's pack (two hogs asked, one met), so it is asked again with a bigger count until the row's count stands, never past its
+  most. MEASURED before: every herd hunt planned as four fights of ONE animal; now two fights of two.
+- The renown floors were already Battle Brothers' (job_clout.json beasts: the unhold-born 700, the serpent-born 450); the
+  cheetah, the hogs and the teratorns (direwolf, hyena, wolf sources) wait on nothing.
+- Pay (the bake, never typed): a herd hunt 65 (one skull), bison, bulls, shrub-oxen 117, a giant 61. FINDING FOR ECONOMY: a lone
+  giant prices at its one fight, under four hogs (65) and under the bear's held floor (80); a giant's danger is in its stars, not
+  its pay. The bake was drifted on main (a camp 101 -> 103); re-baked, THE NEW KINDS N5 green.
+- OWED: the mammoth fights (the trample) but has no picture on the map (BOHEMIA_JOB_KINDS.json beast_looks.mammoths): BESTIARY's.
+
+GATES: THE HUNTS GO WHERE THE ANIMALS ARE 6/0 (new, registered: H2 half a year of boards, every new hunt posted, none outside its
+near; H4 the near re-measured and every hunt planned as its animal, two at a time). GET IT BACK 6/0. THE BOARDS ALWAYS HAVE WORK
+24/0 twice (its town rule re-aimed to postsAt; AND A FLAKE FOUND AND FIXED: the walk cut the keeper's sentence at 120 characters, so
+a long keeper name and a 'Bueno.' put 'know your name' past the cut and a said big house read empty, 2 runs in 4 on this tree; the
+names roll per game). THE BOARD'S QUESTS ARE PEOPLE 19/0. THE NEW KINDS 6/0 files (N4 re-aimed to postsAt; its phone half still
+FILED on the red debt list, ask row 676: root-out waits for 1,500 since JOBS 4, so a new crew never sees it). THE KINDS HE MEETS
+4/0, THE JOBS RUN OUT 10/0, THE WORK SPANS HIS STRENGTH 3/0 (files), A JOB PAYS FOR THE TIME AND THE RISK 23/0, ATTEMPT 15/0,
+DIALOGUE CATALOGUE 63/0. NOT RUN: JOBS THAT FIT THE COMPANY (past ten minutes at four seeds on this box). RED, NOT THIS ROUND'S
+FILES: WAY MORE QUESTS B4/B5 (red on clean main: the new kinds not dealt in a month; lions hunt alone since BESTIARY 7), LANGUAGE
+(the feed's Spanglish twins 178/45 against 171/46), THE VOICE HOLDS H1/P (the town keepers' standing lines changed).
+Picture: tools/bohemia_jobs7_hunts_card.js (a stand-in: the hunt put first on its town's real board for the look).
+[bb Battle Brothers' Hunting Unholds: the unholds of the hills, the bog unholds of the swamps; the hunt is where the animal is.]
+[analog horror: the birds come down at the pickers first; the board only says four.]

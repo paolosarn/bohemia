@@ -10586,6 +10586,11 @@ GATES = [
     ('THE NAME GOES BOTH WAYS', ['node', 'gates/the_name_goes_both_ways_gate.js'],
      "JOBS 5 gate, 12/4 (EYES 4 ask row 832: Battle Brothers' renown under zero, FLAKES / A JOKE / RATS, the minstrel on every change), registered by JOBS 6 12/5 "
      "(it was never in this table). About 2 min", True),
+    ('THE HUNTS GO WHERE THE ANIMALS ARE', ['node', 'gates/the_hunts_go_where_the_animals_are_gate.js'],
+     "JOBS 7 gate, 12/6 (VAMILY rule 499(h)(i), JOBS 6's NEXT (1); Battle Brothers' Hunting Unholds, bb_all/1052: 'Kill the unholds around the settlement... "
+     "that exist in the hills'). H1 every lab beast has a hunt row (the mammoth owed: no picture on the map); H2 the board's own file over half a year: each new hunt "
+     "posted, never outside its near towns; H3 planted; H4 on the map: each near is the measured ground, each hunt plans as its own animal, two at a time for a herd; "
+     "H5 nothing threw (records/BOHEMIA_JOBS_SEVEN_MORE_FOLLOWERS_12_6_26.md s7). HUNTS_FILES=1 the node legs. About 2 min", True),
     ('MORE FOLLOWERS', ['node', 'gates/more_followers_gate.js'],
      "JOBS 7 gate, 12/6 (VAMILY rule 523, Paolo 12/6: 'I appreciate the thought of the thresholds... I feel like I could have more followers based on the stuff "
      "that I did'; the coordinator's default A, about x3). M1 renown.json's 523 numbers and the thresholds as they were; M2 the engine run (a won fight 10 to 40 by its "

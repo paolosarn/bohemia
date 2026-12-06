@@ -196,7 +196,7 @@ const KIND = id => { const r = KINDS.offers && KINDS.offers[id]; return r && r.k
 /* H4 */
 /* JOBS 6 12/5 (rule 495(b)): the keeper's line and the line under the board are worked out in the board's own module (talk()); the
    town screen draws what it hands (was: both legs read the page's own copy) */
-{ const h4 = [/if \(WS && WS\.shut && CW\.keeper_shut\) out\.shut = CW\.keeper_shut;/.test(SHS) && /body\.appendChild\(speak\(k, TK\.shut \|\| line \|\| (\w+ \|\| )?TK\.keeper\)\)/.test(SS) /* JOBS 7 12/6: FACTIONS TWO's 12/6h puts the leaders' talk (wsay) before his plain line; the shut line still comes first */,
+{ const h4 = [/if \(WS && WS\.shut && CW\.keeper_shut\) out\.shut = CW\.keeper_shut;/.test(SHS) && /body\.appendChild\(speak\(k, TK\.shut \|\| line \|\| (\w+ \|\| )*TK\.keeper\)\)/.test(SS) /* JOBS 7 12/6: other lanes' voices (FACTIONS TWO's wsay, then bsay) go before his plain line; the shut line still comes first */,
     /wn\.className = 'slots waits' \+ \(TK\.waits\.shut \? ' shut' : ''\)/.test(SS) && /\(WS\.shut && CW\.line_shut\) \? CW\.line_shut/.test(SHS),
     /d\.clout_big = c\.big_houses\.value/.test(SHS) && /shut: !open && bigHouse\(tier\)/.test(SHS)];
   ok('H4 THE TOWN SCREEN: the keeper says it from his face first, the line under the board says when the bosses talk; the shelf reads the file', h4.every(Boolean), h4.map(b => b ? 1 : 0).join('')); }
