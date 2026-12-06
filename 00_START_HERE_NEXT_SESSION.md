@@ -1,3 +1,11 @@
+CLINIC ONE (clinic-one-01gkdyutr): 12/6 LATEST -- BUILD 12/6zzh - THE DOCTOR'S SHELF: IMPLANTS ARE ENDGAME (d847f0021), BUILT, NOT YET SEEN
+(rule 557). Its block is handoffs/CLINIC.md. Every implant is an endgame buy: 3000 (a pacemaker, about three years of a worker's pay as in
+Venezuela after its money died) up to the camera eye 17500, the dearest price in the game (implants.json floor and ladder; the battery
+table). The clinic's parts are the shops' own cells with a picture and the price, and one tap fills the part's card: IN A FIGHT with the
+game's numbers, TO LIVE WITH, THE SURGERY (1 in 10, 15 days, never death), how short he is; then his men. Gates AN IMPLANT IS AN ENDGAME
+PRICE 13/0 (new), THE DOCTOR FITS THE PART 19/0 (re-aimed). VOTE clinic1-the-doctors-shelf-12-6.
+records/BOHEMIA_CLINIC_ONE_AN_IMPLANT_IS_AN_ENDGAME_PRICE_12_6_26.md
+
 PLUMBER 17 (plumber-seventeen-01gkdyuwf): 12/6 LATEST -- BUILD 12/6zv THE LAPTOP CARRIES LESS (51e70a914), BUILT, NOT YET SEEN (rule 512(c), ask
 rows 868 and 870). Its block is handoffs/PLUMBER.md. The tab's true most is inside a fight, where no gate looked: sampled every 300 ms,
 main peaked at 2,081 to 2,164 MB, this build 1,825 to 1,900. The page's five workers held their last job's scratch for the whole session (a worker
