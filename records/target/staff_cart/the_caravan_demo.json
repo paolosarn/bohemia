@@ -1,0 +1,91 @@
+{
+ "tag": "demo",
+ "hired": [
+  "cook",
+  "blacksmith",
+  "surgeon"
+ ],
+ "road": {
+  "up": true,
+  "camp": "1",
+  "why": "road",
+  "says": "Your camp's 3 stand at the back with the carts. Keep them alive.",
+  "you": 6
+ },
+ "png": [
+  "records/target/staff_cart/demo_upright_the_caravan_card_on_the_road.png",
+  "records/target/staff_cart/demo_upright_the_caravan_card_at_a_lair.png",
+  "records/target/staff_cart/demo_upright_the_caravan_cook_lost_on_the_end_screen.png"
+ ],
+ "lair": {
+  "up": true,
+  "camp": "0",
+  "why": "den",
+  "says": "You go in after them. Your camp waits behind.",
+  "you": 3
+ },
+ "lairFight": {
+  "staff": 0,
+  "fighters": 3,
+  "cap": 12,
+  "reserve": 0
+ },
+ "lairDoor": {
+  "staff": [],
+  "camp": {
+   "kind": "contract:lair",
+   "why": "den",
+   "camp": false,
+   "n": 3,
+   "says": "You go in after them. Your camp waits behind."
+  }
+ },
+ "road2": {
+  "up": true,
+  "camp": "1",
+  "why": "road",
+  "says": "Your camp's 3 stand at the back with the carts. Keep them alive.",
+  "you": 6
+ },
+ "roadFight": {
+  "staff": [
+   "cook",
+   "blacksmith",
+   "surgeon"
+  ],
+  "fighters": 3
+ },
+ "row": {
+  "name": "Graciela Ochoa",
+  "lines": [
+   "FELL. SHE IS DEAD.",
+   "HER CART WENT OVER: 20 FOOD GONE.",
+   "NO COOK NOW: THE CREW EATS ITS FULL SHARE AGAIN, AND A HURT MAN GETS ONE HITPOINT LESS BACK EVERY HOUR.",
+   "A TOWN'S HALL HAS ANOTHER COOK FOR 200 BATTERIES."
+  ]
+ },
+ "after": {
+  "retinue": [
+   "blacksmith",
+   "surgeon"
+  ],
+  "dead": [
+   {
+    "id": "cook",
+    "cost": {
+     "id": "cook",
+     "word": "THE COOK",
+     "trade": "COOK",
+     "gone": "No cook now: the crew eats its full share again, and a hurt man gets one hitpoint less back every hour.",
+     "price": 200,
+     "rehire": "A town's hall has another COOK for 200 batteries."
+    }
+   }
+  ]
+ },
+ "Q1": true,
+ "Q2": true,
+ "Q3": true,
+ "P": true,
+ "errs": []
+}

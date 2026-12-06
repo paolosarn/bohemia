@@ -295,7 +295,11 @@ const mineOf = S => S.units.filter(u => u.side === 'you');
 /* S11 THE DOOR */
 {
   const A = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_ALPHA_0_9.html'), 'utf8'), FI = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_FIGHT.html'), 'utf8');
-  ok('S11a the door hands opts.staff beside the company, none in the pit', /if\(!o\.arena && !window\.__STAFF_OFF\)\{ var BCs = nfCamp\(\); if\(BCs && BCs\.staff\)\{ var sf = BCs\.staff\(\); if\(sf && sf\.length\) o\.staff = sf; \} \}/.test(A));
+  /* STAFF 7 12/6 (rule 515(b)): re-aimed to the newer rule: the door hands opts.staff when the camp book says this fight has the camp
+     (engine/bohemia_camp.js inFight), and the pit is the table's 'pit' (never the camp); gates/the_caravan_on_the_road_gate.js holds the rest */
+  const RT = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/retinue.json'), 'utf8')).staff.value.in_fight;
+  ok('S11a the door hands opts.staff beside the company when the camp book says so, none in the pit', /var BCs = nfCamp\(\), cw = BCs && BCs\.inFight \? BCs\.inFight\(d\) : \{ camp: !o\.arena \};[\s\S]{0,80}if\(cw\.camp && !window\.__STAFF_OFF && BCs && BCs\.staff\)\{ var sf = BCs\.staff\(\); if\(sf && sf\.length\) o\.staff = sf; \}/.test(A)
+    && !!RT && RT.by_kind.arena === 'pit' && RT.reasons.pit && RT.reasons.pit.camp === false);
   ok('S11b after the fight the dead and the taken leave the camp', /BCl\.lose\(r\.id, r\.dead \? 'dead' : 'taken'/.test(A));
   /* COMBAT SEVEN 11/30 (rule 499(f), the dog): 'never the camp' became one shared test, fighter(v) (never the camp, never a dog he let go);
      both legs read that the hand-back and his hand go through it and that it still shuts the staff out */

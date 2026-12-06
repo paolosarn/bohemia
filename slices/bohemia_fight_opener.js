@@ -92,7 +92,7 @@
     return engine().then(function (E) {
       var JD = root.BohemiaJobDanger, W = root.BohemiaFightWhy; if (!E || !JD || !JD.doorOpts) return null;
       var at = msg.at ? (msg.at.gx != null ? [msg.at.gx | 0, msg.at.gy | 0] : msg.at.length === 2 ? [msg.at[0] | 0, msg.at[1] | 0] : null) : null;
-      var o0 = JD.doorOpts({ count: band.length, band: band, faction: p.faction || 'brigands', days: p.days | 0 || 1, difficulty: p.difficulty | 0, act: p.act }, at);
+      var o0 = JD.doorOpts({ count: band.length, band: band, faction: p.faction || 'brigands', days: p.days | 0 || 1, difficulty: p.difficulty | 0, act: p.act }, at, msg.why);   /* STAFF 7 (rule 515(b)): the fight's kind, so YOU is who stands (a lair's camp waits behind) */
       if (msg.boss && msg.boss.kind) o0.boss = msg.boss;   /* the boss stands in his own look, as the door hands him */
       var t0 = (root.performance || Date).now(), base = seedOf('opener:' + String(msg.why || '') + ':' + band.join(',')), D = [], real = E.DB.ours, busy = 0;
       var jobs = []; for (var k = 0; k < DEALS; k++) jobs.push({ seed: base + k * 7919, ours: null });

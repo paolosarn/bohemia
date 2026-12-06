@@ -1596,7 +1596,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/6b - THE DOG'S PRICE CHECKED, THE PLACES BESIDE PRICED</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/6c - THE CAMP RIDES WITH YOU ON THE ROAD</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -12605,7 +12605,11 @@ function nfOpts(d){
      his own list beside the company, never in it, so the first fights' 'company plus one' and the map's party size count his fighters
      only (records/BOHEMIA_RESEARCH_THE_STAFF_FIGHT_TOO_11_21_26.md C6); the fight stands them behind the back row and takes their places
      out of the cap first. The pit takes only the men he picked: no staff (C1). window.__STAFF_OFF is a gate's control, never the game's */
-  try{ if(!o.arena && !window.__STAFF_OFF){ var BCs = nfCamp(); if(BCs && BCs.staff){ var sf = BCs.staff(); if(sf && sf.length) o.staff = sf; } } }catch(_e){}
+  /* STAFF 7 12/6 (rule 515(b), 'not every battle has to have the caravan... in the outdoors... most of them will'): the camp book says
+     whether this fight has the camp (engine/bohemia_camp.js inFight: on the road and at camp yes; a den, a town, inside, the pit no),
+     and when it waits behind its places in the cap are his fighters' */
+  try{ var BCs = nfCamp(), cw = BCs && BCs.inFight ? BCs.inFight(d) : { camp: !o.arena }; window.__NF_CAMP_IN = cw;
+    if(cw.camp && !window.__STAFF_OFF && BCs && BCs.staff){ var sf = BCs.staff(); if(sf && sf.length) o.staff = sf; } }catch(_e){}
   window.__NF_STAFF = o.staff ? o.staff.map(function(p){ return p.id; }) : [];
   /* ==== end __THE_STAFF_FIGHT_TOO__ ==== */
   /* STAFF 5 12/4 (rule 499(h)): what his camp adds to the fight, handed to a page that keeps no camp book (engine/bohemia_camp.js
@@ -13042,7 +13046,8 @@ function nfOverIn(d, src){
   try{ var BCl = nfCamp(); window.__NF_STAFF_LOST = [];
     if(BCl && BCl.lose && d && Array.isArray(d.staff)) d.staff.forEach(function(r){ if(!r || !r.id || !(r.dead || r.taken)) return;
       var gone = BCl.lose(r.id, r.dead ? 'dead' : 'taken', { day: NF.day | 0, board: outcome.board || null, held: !!won });   /* __THE_STAFF_PUSH_A_CART__: his cart is kept only when the field was held */ if(gone){ window.__NF_STAFF_LOST.push({ id: r.id, name: gone.name, why: gone.why, spilt: gone.spilt || null });
-        r.lost = { word: gone.word || null, sex: gone.sex || null, spilt: gone.spilt || null, kept: BCl.cartOf && BCl.cartLevel && BCl.cartLevel(r.id) > 0 ? BCl.cartOf(r.id).word : null }; } });   /* STAFF 2 (rule 482): the end screen mourns him: his trade, what his cart held, the cart his job kept */
+        r.lost = { word: gone.word || null, sex: gone.sex || null, spilt: gone.spilt || null, kept: BCl.cartOf && BCl.cartLevel && BCl.cartLevel(r.id) > 0 ? BCl.cartOf(r.id).word : null,
+          gone: (gone.cost && gone.cost.gone) || null, rehire: (gone.cost && gone.cost.rehire) || null }; } });   /* STAFF 7 (rule 515(b)): what his loss costs from now on (engine/bohemia_camp.js lossOf) */   /* STAFF 2 (rule 482): the end screen mourns him: his trade, what his cart held, the cart his job kept */
       if(window.__NF_STAFF_LOST.some(function(x){ return x.spilt && x.spilt.n > 0; })){ var wS = document.getElementById('cityFrame'); wS = wS && wS.contentWindow; if(wS && typeof wS.__barPaintRead === 'function') wS.__barPaintRead(); } }catch(_e){}   /* __THE_STAFF_PUSH_A_CART__: the bar reads what the carts spilled */
   /* ARMORY 2 (rule 320): THE LIVE WIRE burns a cell a lash; the fight counts them (cellsBurned) and they leave the purse here, once,
      never more than it holds */

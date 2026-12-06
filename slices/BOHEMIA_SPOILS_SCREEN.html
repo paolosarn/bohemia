@@ -460,8 +460,9 @@ function drawCampGone(el){
     var sp = L.spilt, cls = [];
     if(sp && sp.n > 0) cls.push(her + ' CART WENT OVER: ' + sp.n + ' ' + String(sp.kind || '').toUpperCase() + ' GONE.');
     if(L.kept) cls.push(String(L.kept).replace(/^A /, 'THE ') + ' WAITS FOR THE NEXT ONE.');
+    if(L.gone) cls.push(String(L.gone).toUpperCase());   /* STAFF 7 (rule 515(b)): what the company loses until another of his trade is hired (his row's 'gone') */
     cls.forEach(function(t){ var c = document.createElement('div'); c.className = 'state cartgone'; c.textContent = t; w.appendChild(c); });   /* draft:true */
-    var h = document.createElement('div'); h.className = 'state hall'; h.textContent = trade ? 'A TOWN\'S HALL HAS ANOTHER ' + trade + '.' : 'A TOWN\'S HALL HAS ANOTHER.'; w.appendChild(h);   /* draft:true */
+    var h = document.createElement('div'); h.className = 'state hall'; h.textContent = L.rehire ? String(L.rehire).toUpperCase() : (trade ? 'A TOWN\'S HALL HAS ANOTHER ' + trade + '.' : 'A TOWN\'S HALL HAS ANOTHER.'); w.appendChild(h);   /* draft:true; STAFF 7: with his job's price (lossOf) */
     d.appendChild(w); el.appendChild(d);
   });
   return gone.filter(function(r){ return r.dead; }).length;

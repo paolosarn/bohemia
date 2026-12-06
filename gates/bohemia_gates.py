@@ -10198,7 +10198,16 @@ GATES = [
      "camp (the hand-over names whose piece), behind his front column; in road fights the caravan stands behind his line; the demo, a "
      "fight won with the cook and the blacksmith along, MAKE CAMP: each starts the camp where he stood in the fight, never off the road "
      "(--plant: C3 and C5 red). about 3 min", True),
-    ('HEAL IS WARM OFF A FIGHT', ['node', 'gates/heal_is_warm_off_a_fight_gate.js'],
+    ('THE CARAVAN ON THE ROAD', ['node', 'gates/the_caravan_on_the_road_gate.js'],
+     "STAFF 7 gate, 12/6, VAMILY rule 515(b) (Paolo 12/5: 'not every battle has to have the caravan, but probably like in the outdoors, "
+     "you're roaming around... most of them will'; Battle Brothers' wagons stand only when the fight comes to the caravan, its escort pays "
+     "half for a donkey lost). STAFF's side: every kind of fight the map starts has its row in retinue.json staff.in_fight (a new kind "
+     "with no row goes red); the road, a party, a pack, a haul's raiders, a patrol's band, a thief, a leg and the camp have the camp; a "
+     "job's still crew, camp, lair or guards, a town's wave, a raid, taking a seat, a place, a building, a boss's board and the pit do "
+     "not, and their places in the cap go to his fighters (the live fight headless: 9 + 3 on the road, 12 at a lair); the door and the "
+     "danger read ask the camp book; every one of the eighteen has its 'gone' line and his job's price on the end screen; the meet card "
+     "says it (--plant: K1 K2 K4 red). about 10 s", True),
+    ('HEAL IS WARM OFF A FIGHT',['node', 'gates/heal_is_warm_off_a_fight_gate.js'],
      "CAMP FIVE gate, 12/4, rule 482 ('HEAL never slow', CAMP FOUR's NEXT 'HEAL cold'). The demo upright, two men hurt with no fight: "
      "the map asks the shell's warm-up the first time it is quiet with a man mending (once a page load), HEAL takes the page read ahead "
      "(the board's warm), the camp drawn; planted __HEAL_COLD reads it cold (both times printed). about 2 min", True),
