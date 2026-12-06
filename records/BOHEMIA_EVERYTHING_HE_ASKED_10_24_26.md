@@ -1026,3 +1026,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 993 | 'Remove this horseshit, anything the player doesn't need to know everywhere, that's dev only knowledge... wym no stars 2-4 are u fucking insane' (his screenshot of the level-up) | 569 (amends 541(c)) | COORDINATOR (removed) + UI LEAD + WORDS | DONE on the level-up; sweep SENT |
 | 994 | 'The drive in shows the same reel is terrible doesnt fit our world' (a song) | 570 | COORDINATOR (removed) + SOUNDS | DONE |
 | 995 | 'Hands thats still work is a terrible song too remove it' (HANDS THAT STILL BUILD, the Volunteers' song) | 570(d) | COORDINATOR (removed) + SOUNDS | DONE |
+| 996 | 'The slot machines still sing to you is a terrible song' (THE SLOT MACHINES STILL SING TO NOBODY) | 570(e) | COORDINATOR (removed) + SOUNDS | DONE |

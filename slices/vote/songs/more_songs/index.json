@@ -202,24 +202,6 @@
    }
   },
   {
-   "name": "THE SLOT MACHINES STILL SING TO NOBODY",
-   "slug": "the_slot_machines_still_sing_to_nobody",
-   "dir": "vote/songs/more_songs/the_slot_machines_still_sing_to_nobody/",
-   "id": "sounds-more-song-the-slot-machines-still-sing-to-nobody-11-29",
-   "levels_db": [
-    -36.5,
-    -32.88,
-    -25.06
-   ],
-   "a_fight": "vote/songs/fight_previews/more_songs/the_slot_machines_still_sing_to_nobody.mp3",
-   "sub": "A new song, THE SLOT MACHINES STILL SING TO NOBODY: a casino floor on the Strip with the power still on, a thousand slot machines blinking and singing their jingle to empty stools. Its own lead, a toy piano, the machines' own jingle, its own drums (a swallow for the kick, a drink going down at the bar for the snare, a spoon in a bowl at the buffet for the hat), in B major (ionian). It plays in the game now, in turn with the others.",
-   "what": {
-    "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
-    "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
-    "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
-   }
-  },
-  {
    "name": "THE BUS TO BARSTOW NEVER COMES",
    "slug": "the_bus_to_barstow_never_comes",
    "dir": "vote/songs/more_songs/the_bus_to_barstow_never_comes/",
@@ -314,6 +296,10 @@
   {
    "slug": "the_drive_in_shows_the_same_reel",
    "why": "Paolo 12/6: 'The drive in shows the same reel is terrible, doesnt fit our world' (VAMILY rule 570); out of the rotation, its files kept on disk as history"
+  },
+  {
+   "slug": "the_slot_machines_still_sing_to_nobody",
+   "why": "Paolo 12/6: 'The slot machines still sing to you is a terrible song' (VAMILY rule 570(e)); out of the rotation, its files kept on disk as history"
   }
  ]
 }
