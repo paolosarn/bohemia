@@ -238,6 +238,12 @@ HITS-TO-KILL table matches Battle Brothers' on twelve matchups. The long click e
 says its name on a phone. Gates AUTO KILLS ONE AT A TIME 12/0, THE HIT IS A TRUCK 3/0 (new). Rows 926 (FIGHT SCREEN: a hit says armour AND
 health) and 927 (ARMORY: the shelves against the table). VOTE combat11-auto-gangs-up-12-6. records/BOHEMIA_COMBAT_ELEVEN_THE_GANG_AND_THE_TRUCK_12_6_26.md
 
+ECONOMY ELEVEN (economy-eleven-01gkdyut): 12/6 LATEST -- BUILD 12/6zz - THE STALL IS FOOD, THE DOG IS THE KENNEL'S (0b6315d4c) and BUILD
+12/6zzc - A SACK NOBODY HERE TAKES STAYS IN YOUR STASH (870ffd130), BUILT, NOT YET SEEN. Its block is handoffs/ECONOMY_TWO.md. Rule 544: the
+market stall is food, meat and trade goods (the YOUR GEAR list retired; the meat its own list; the keeper says where gear sells; the gear
+shops pay as before); rule 550: a dog only at a kennel (data, roll and module kennel-only; three kennels every game); 522(d): a sack nobody
+in town takes is No sale there. Gate THE STALL IS FOOD 10/0. VOTE economy11-the-stall-is-food-12-6 and economy11-the-sack-stays-12-6.
+
 ECONOMY TEN (economy-ten-01gkdyuw): 12/6 LATEST -- BUILD 12/6z - PRICES SWING HARD, THE STALL SAYS WHY (33268fda9), BUILT, NOT YET SEEN. Its block is
 handoffs/ECONOMY_TWO.md. Rule 528(b): a trade good's price at a town swings (short x1.6-2.6, glut x0.4-0.65, a cut road x2 from the canon
 war and FACTIONS TWO's feuds, a robbed caravan x1.6, the season), the stall says why ('The road to the Remnants is cut: hides doubled.')

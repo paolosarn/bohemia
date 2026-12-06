@@ -8,6 +8,49 @@
 # ECONOMY SEVEN (12/4, the coordinator's VAMILY after ECONOMY SIX) carries it on: same job, same table; its blocks are named ECONOMY SEVEN.
 # ECONOMY NINE (12/6, the coordinator's VAMILY; ECONOMY EIGHT died on a tap with nothing saved) carries it on: same job, same table; its blocks are named ECONOMY NINE.
 # ECONOMY TEN (12/6, the coordinator's VAMILY after ECONOMY NINE) carries it on: same job, same table; its blocks are named ECONOMY TEN.
+# ECONOMY ELEVEN (12/6, the coordinator's VAMILY after ECONOMY TEN) carries it on: same job, same table; its blocks are named ECONOMY ELEVEN.
+
+ECONOMY ELEVEN (session_01GKDyutB4ZY8YsKfSs2Gg3B): 12/6 LATEST -- TWO BUILDS, BUILT, NOT YET SEEN (the coordinator's VAMILY: rule 544
+first, then 550, then ECONOMY TEN's NEXT). Record (rule 556, committed before both builds, 479e2e6d6 and part 6 73044a2f8):
+records/BOHEMIA_ECONOMY_ELEVEN_THE_STALL_IS_FOOD_AND_THE_DOG_IS_THE_KENNELS_12_6_26.md. Gate THE STALL IS FOOD 10/0 (new; --plant: G1, D1 red).
+- (1) BUILD 12/6zz - THE STALL IS FOOD, THE DOG IS THE KENNEL'S (0b6315d4c, deployed). VOTE economy11-the-stall-is-food-12-6 (ui, before/now).
+  544: slices/BOHEMIA_SETTLEMENT_SCREEN.html __EVERY_STALL_BUYS__ (stallGearLines, FINISHER 11/2) retired whole; the stall's meat list is its
+  own (stallMeatLines/stallMeatTap/MEATTAP, unmarked: the cuts rode in the gear list); the keeper says where gear sells (stallGearSay over
+  STALL_WORDS gear_here/gear_none, draft:true, WORDS owns them); UI FOUR's u4-empty third note went with it; _price().stall is null for gear.
+  550: hounds.json shops.value is the kennel alone, Battle Brothers' market row kept as shops.bb_market (a source, never rolled);
+  engine/bohemia_shelf_odds.js dogs rolls the kennel only; slices/bohemia_dog_stall.js is kennel-only (no stock/watch/stall lines; the gate
+  door __THE_DOG_FOR_SALE takes {kennel:true} and returns kennel, dogs from S.stock.kennel). Three kennels every game (Anarchists, Homeless,
+  Trades; 300 games). The table's where-row reads shops.bb_market.P (849 numbers, clean).
+  RE-AIMED to the rule: THE DOG FOR SALE (S1 S3 S5 A1 A2 B1, 12/0), THE DOG BREAKS LOOSE (P1 buys at the kennel, 8/0), ONE DOG (the first
+  kennel town, 8/0), tools/bohemia_camp7_one_dog_picture.js, THE SHOP BY SIZE P2 (the stall takes no gear, 12/0), EVERY SHOP DEAREST FIRST
+  L3 (the stall's meat, no gear, 10/0), NO LINE CUT (#stallmeat, 12/0), THE BATTERY IS REAL T7 (bb_market, 6/0); suite text for both dog gates.
+- (2) BUILD 12/6zzc - A SACK NOBODY HERE TAKES STAYS IN YOUR STASH (870ffd130; its commit says zzc, JOBS/WORDS took zza/zzb). VOTE
+  economy11-the-sack-stays-12-6. Rule 522(d): meatSellBack paid the floor 1 where meatPays said nobody/refused; now 0 there: junkSale skips
+  it, shopSell refuses it, the card's button reads 'No sale | stew pots' (whole aria line), the bag tile NO and dimmed (.slot.nosale). The
+  stew towns sell as before (the Mob's smith 24). The keeper's gear line counts guns and plate only, never a dog. Gate G5.
+- (3) ECONOMY TEN's NEXT: (b) CHECKED: the spoils screen shows what a town pays, never a '+', so nothing claims a profit; the crew screen's
+  goods read sellRead (UI NINE). (a) ECONOMY NINE's: no vote yet on economy9's dog card (his B), TUNING silent on CLOUT x4.5 vs 2.7, the
+  yard is WORLD TWENTY-NINE's this round (not touched), H7 held, no armoured dogs yet (hounds.json armored null). (d)(e) not started.
+- GATES: THE STALL IS FOOD 10/0, THE DOG FOR SALE 12/0, THE DOG BREAKS LOOSE 8/0, ONE DOG 8/0, THE KENNEL AND THE YARD OPEN 12/0, THE SHOP
+  BY SIZE 12/0, EVERY SHOP DEAREST FIRST 10/0, NO LINE CUT 12/0, THE BATTERY IS REAL (data) 6/0, PRICES SWING HARD 13/0, THE SELL SAYS 8/0,
+  THE KILL GOES IN THE STASH 14/0, VOTE TAB 66/0, DEMO BUILD 25/0, DEMO IS CURRENT 16/0, PAGES PUBLISH 31/0, THE WEIGHT 9/0. THE PATCH
+  LAYERS: the town screen 60 -> 59 blocks, 437 -> 435 hooks; its R1/R2 reds are other lanes' (A_SPARE_IN_HIS_BAG, THE_SHOPS_OWN_LIST...)
+  and the same on main. RED NOT MINE, the same on clean main: THE SMITH MENDS M1/M4 (the MEND line is no longer first above the shelf;
+  its price is right). Full suite unmeasured since the suite line.
+- FOR ARMORY: hounds.json dogs[0].sold_at tiers [town, fortress] never camp are the old market door's; the kennels stand in two camps
+  (Homeless, Trades). gates/the_guns_grow_up_gate.js reads them; re-aim it, then the tiers can say 'wherever a kennel stands'.
+- FOR WORLD: BOHEMIA_CITY_WORLD.html townMixPosts' comment still says a market under a watch sells the war dog (not since rule 550).
+  The gear shops still buy a cut of fresh meat (rule 522(c) says any STALL; a gunsmith buying 40 kg of bull is BB's any-shop way): the
+  coordinator's call whether rule 544's 'gear where gear lives' runs the other way too.
+- FOR UI: the shop strip's KEEP button reads 'K... i...' at 390 wide on every bag piece (main too; see the sack card).
+- NEXT FOR ECONOMY, IN ORDER: (a) his letter on economy9's dog card; (b) TUNING on CLOUT; (c) the yard's lessons when WORLD's yard is done;
+  (d) TUNING's word on the swing's ceiling; (e) the man's meat two numbers (BESTIARY/WORLD/QUEST LINES); (f) the meat at gear shops, if ruled.
+- STANDING: seed the one table first every round (node tools/bohemia_economy_two_the_battery_table.js seed, then check). Never a tool
+  that waits for a tap (461(c)); gates in the foreground with a timeout. The cards: node tools/bohemia_economy_eleven_the_card_12_6_26.js
+  [a clean worktree before the build] and tools/bohemia_economy_eleven_the_sack_card_12_6_26.js.
+[bb Battle Brothers' marketplace takes any item and its market sells a war dog near a stone watchtower 41 deliveries in 101; ours does
+neither, by his word: the stall is food, and the dog is the kennel's.]
+[analog horror: the stall keeper won't look at the sack. She slides it back across the plank with two fingers.]
 
 ECONOMY TEN (session_01GKDyuw5Y9nA5a1BqY3EWo7): 12/6 LATEST -- BUILD 12/6z - PRICES SWING HARD, THE STALL SAYS WHY (33268fda9;
 its commit title says 12/6y: CAMP SEVEN took that letter in the push race), BUILT, NOT YET SEEN (the coordinator's VAMILY: rule 528(b) first, then 521, 522(c), 524(f)(g), then ECONOMY NINE's NEXT). Record
