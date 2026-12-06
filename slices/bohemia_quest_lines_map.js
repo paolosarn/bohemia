@@ -58,7 +58,26 @@
     try { if (typeof window.campSpeaker === 'function') { var s = window.campSpeaker(); if (s && s.look && s.name) return { name: String(s.name).toUpperCase(), look: s.look }; } } catch (e) {}
     return null;
   }
-  function facts(t) { return { now: now(), day: day(), town: t === undefined ? town() : t, dead: dead(), bats: bats(), best: best() }; }
+  /* THE LEADERS' WEB (FACTIONS TWO, rule 527; slices/bohemia_leaders_live.js over engine/bohemia_leaders.js): the acts of the last
+     twelve days (a line that rides the web is cast from them), each town's leader (his name and face), the valley's towns. Read once a
+     game day and kept: the web walks its own history, so a day's answer does not change inside the day */
+  var WEB = { day: -1, acts: [], leaders: {}, towns: null };
+  function web() {
+    var d = day(); if (WEB.day === d && WEB.towns) return WEB;
+    var LL = window.BohemiaLeadersLive, X = window.BohemiaLeaders, W = null;
+    try { W = LL && LL.web ? LL.web() : null; } catch (e) { W = null; }
+    var acts = [], leaders = {}, towns = null;
+    try { towns = Object.keys(ctBases() || {}); } catch (e) { towns = null; }
+    if (W && X) {
+      try { acts = X.acts(W, Math.max(1, d - 12), d).map(function (h) { return { id: h.act, a: h.a, b: h.b, day: h.day | 0 }; }); } catch (e) { acts = []; }
+      try { (W.towns || []).forEach(function (t) { var l = X.leader(W, t); if (l && (l.said || l.name)) leaders[t] = { name: String(l.said || l.name), look: l.look || null }; }); } catch (e) {}
+      WEB = { day: d, acts: acts, leaders: leaders, towns: towns };   /* kept for the day only once the web answered */
+    } else WEB = { day: -1, acts: [], leaders: {}, towns: towns };
+    return WEB;
+  }
+  function facts(t) { var w = web(); return { now: now(), day: day(), town: t === undefined ? town() : t, dead: dead(), bats: bats(), best: best(), acts: w.acts, leaders: w.leaders, towns: w.towns }; }
+  /* the map's rings ask every frame: only the clock and the leaders' names, nothing that reads the purse or the pile */
+  function lightFacts() { var w = web(); return { now: now(), day: day(), town: null, dead: [], bats: 0, best: null, acts: w.acts, leaders: w.leaders, towns: w.towns }; }
 
   /* ---------- doing what the rules ask ---------- */
   function feed(who, txt, kind) {
@@ -98,7 +117,8 @@
   }
   function show() {
     if (!READY || !Q() || UP) return false;
-    var t = town(); if (!t || !VISIT || VISIT.town !== t || busy()) return false;
+    var V = visitNow(); if (!V || !V.armed || busy()) return false;
+    var t = V.town;
     var s = st(), list = Q().here(s, facts(t)), E = R();
     list.forEach(function (m) { if (m.ready || !m.waits || m.waitedOnce) return;   /* still waiting on him: said once, on the feed */
       Q().waited(s, m.line, m.beat); E.card({ quiet: true, look: m.who.look, name: m.who.name, from: m.who.from, text: m.waits, head: m.place.name, opts: [] });
@@ -129,21 +149,37 @@
     return r;
   }
 
-  /* ---------- the town tells the map when he walks in and out (its own messages; the arrival line goes first) ---------- */
+  /* ---------- A VISIT FOLLOWS THE OPEN TOWN ITSELF (the map's LOOP.open: a new open is a new visit, however it was opened) ----------
+     MEASURED: the town says 'arrive' and 'arrived' only when it shows its own arrival line, the first walk-in of a day; walking back in
+     the same day it says nothing. So a visit begins when the open town changes; if the town is saying its arrival line ('arrive'), the
+     line's people wait for it to finish ('arrived'); if it says nothing, they wait a moment (ARM_MS) and come up. */
+  var ARM_MS = 2500;
+  function openRec() { try { return LOOP.open && !LOOP.open.camp && LOOP.open.name ? LOOP.open : null; } catch (e) { return null; } }
+  function visitNow() {
+    var r = openRec();
+    if (!r) { if (VISIT) note({ visitEnds: VISIT.town }); VISIT = null; return null; }
+    if (!VISIT || VISIT.rec !== r) { VISIT = { rec: r, town: String(r.name), n: 0, met: {}, armed: false, heard: false, since: Date.now() }; note({ visit: VISIT.town }); }
+    if (!VISIT.armed && !VISIT.heard && Date.now() - VISIT.since > ARM_MS) VISIT.armed = true;
+    return VISIT;
+  }
   window.addEventListener('message', function (ev) {
     var d = ev && ev.data; if (!d || d.type !== 'BOHEMIA_SETTLEMENT') return;
-    if (d.act === 'arrive') VISIT = { town: town() || String(d.place || ''), n: 0, met: {}, armed: false };
-    if (d.act === 'arrived' && VISIT) { VISIT.armed = true; setTimeout(function () { try { show(); } catch (e) {} }, 400); }
-    if (d.act === 'leave') { VISIT = null; UP = null; }
+    if (d.act === 'arrive') { var v = visitNow(); if (v) v.heard = true; }
+    if (d.act === 'arrived') { var v2 = visitNow(); if (v2) { v2.armed = true; setTimeout(function () { try { show(); } catch (e) {} }, 400); } }
+    if (d.act === 'leave') { if (VISIT) { VISIT.armed = false; VISIT.heard = true; } UP = null; }   /* his LEAVE: nobody else comes up while the town closes */
   });
 
   /* ---------- the clock: a line starts, a post or a weekly payment falls due; and a person waiting in the open town ---------- */
   function tick() {
     if (!READY || !Q()) return;
+    /* the town he is in is the only town that talks: a visit ends when the open town changes (closed by the game, not his LEAVE: a
+       fight out of the town, a jump), and a card of ours from another town never stands over this one */
+    var V0 = visitNow(), t0 = V0 ? V0.town : null;
+    if (UP && UP.place.town !== t0) { try { var E0 = R(), C0 = window.__ROADEV_CARD; if (E0 && E0.up && E0.up() && C0 && C0.name === UP.who.name) E0.close(false); } catch (e) {} note({ dropped: UP.beat, line: UP.line }); UP = null; }
     var s = st(), out = Q().tick(s, facts());
     if (out.length) { perform(out, { id: 'line:clock', name: '', why: 'quest line' }); note({ due: out.length }); }
     save();
-    if (VISIT && VISIT.armed && !UP && town() === VISIT.town) show();
+    if (V0 && V0.armed && !UP) show();
   }
   setInterval(function () { try { if (!document.hidden) tick(); } catch (e) { window.__QUEST_LINES_ERR = String(e && e.message || e); } }, 2000);
 
@@ -151,14 +187,14 @@
   function places() {
     if (!READY || !Q()) return [];
     var bs = null; try { bs = ctBases(); } catch (e) {} if (!bs) return [];
-    return Q().places(st(), facts()).map(function (p) {
+    return Q().places(st(), lightFacts()).map(function (p) {
       var k = Object.keys(bs).filter(function (n) { return n.toUpperCase() === String(p.town).toUpperCase(); })[0], b = k && bs[k];
       return b ? { id: 'line:' + p.line + ':' + p.thread, name: p.name, act: 'SEE', x: b.x | 0, y: b.y | 0, town: true, line: p.line } : null;
     }).filter(Boolean);
   }
   function wants(what) { try { return READY && !!Q() && Q().wants(st(), what); } catch (e) { return false; } }
-  function view() { return READY && Q() ? Q().view(st(), facts()) : []; }
+  function view() { return READY && Q() ? Q().view(st(), lightFacts()) : []; }
 
-  window.BohemiaQuestLinesMap = { ready: function () { return READY; }, facts: facts, here: here, show: show, pick: pick, places: places, wants: wants, view: view,
+  window.BohemiaQuestLinesMap = { ready: function () { return READY; }, facts: facts, here: here, show: show, pick: pick, places: places, wants: wants, view: view, tick: tick,
     log: function () { return LOG.slice(); }, up: function () { return UP ? { line: UP.line, thread: UP.thread, beat: UP.beat, who: UP.who.name } : null; } };
 })();

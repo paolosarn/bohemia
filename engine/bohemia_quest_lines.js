@@ -19,6 +19,12 @@
      A CHOICE    does its effects in order (sell the dead, pay, food, a town's opinion, a flag, a thing, a post now or later, open
                  another thread's beat, close a thread, an outcome, the end, a weekly payment), then moves its thread on (next).
      TIME        the line's own clock is the game's minute (day x 1440 + minute); posts and weekly payments fall due on it.
+     A DEADLINE  a beat with expires_h moves on without him to its 'expired' beat (the world does not wait); staying on a beat
+                 ('not yet') keeps its clock.
+     CASTING     a line with 'cast' rides the leaders' web (rule 527(f), FACTIONS TWO's engine/bohemia_leaders.js): its roles are towns
+                 cast from the newest act the line names (TWELVE HANDS: a debt of bodies, the creditor and the debtor), else its
+                 fallback towns by a day; its words say {role}, and a person who is a role's leader speaks with that leader's name
+                 and face (the same face the town gives him).
 
    INTENTS (what choose() and tick() hand back for the map to do):
      { sell_dead: { n, fresh_h } }   the n freshest carried dead go to the buyer
@@ -67,9 +73,9 @@
     ls.seen[beatId] = now;
     return true;
   }
-  function begin(st, id, now) {
+  function begin(st, id, now, cast) {
     var L = line(id); if (!L || !L.starts || !L.beats[L.starts.beat]) return null;
-    var ls = st.lines[id] = fresh(now); put(ls, L, L.starts.beat, now, 0); return ls;
+    var ls = st.lines[id] = fresh(now); if (L.cast) ls.cast = cast || {}; put(ls, L, L.starts.beat, now, 0); return ls;
   }
 
   /* ---------- WHAT HE HAS: the facts the map hands in ----------
@@ -92,14 +98,43 @@
   /* a choice he cannot afford stands dim (the road card's way); a choice the story has not opened is not there */
   function onlyMoney(c) { return !!c && Object.keys(c).every(function (k) { return k === 'bats'; }); }
 
+  /* ---------- CASTING (rule 527(f): a line that rides the leaders' web) ----------
+     A line with 'cast' names roles that are towns (creditor, debtor); its places, people, words, posts and moods say {role}. The roles come
+     from an act of FACTIONS TWO's web the map hands in (f.acts: [ { id, a, b, day } ], engine/bohemia_leaders.js), the newest inside
+     within_days of the act the line names; with none by fallback_day, the line's own fallback towns. f.towns keeps a cast to towns that
+     are in this valley; f.leaders gives a town's leader his name and face (FACTIONS TWO's, the same face that town gives him). */
+  function castFor(L, f) {
+    var C = L.cast; if (!C) return {};
+    var day = f.day | 0, have = Array.isArray(f.towns) ? f.towns : null, ok = function (t) { return !!t && (!have || have.indexOf(t) >= 0); };
+    var A = (f.acts || []).filter(function (a) { return a && C.from_act && a.id === C.from_act.id && day - (a.day | 0) <= (C.within_days == null ? 10 : C.within_days) && a.a !== a.b; });
+    for (var i = A.length - 1; i >= 0; i--) { var c = {}, good = true;
+      Object.keys(C.from_act.roles).forEach(function (r) { c[r] = A[i][C.from_act.roles[r]]; if (!ok(c[r])) good = false; });
+      if (good) { c._act = A[i].day | 0; return c; } }
+    if (day >= (C.fallback_day == null ? 8 : C.fallback_day) && C.fallback && Object.keys(C.fallback).every(function (r) { return ok(C.fallback[r]); })) return Object.assign({ _act: null }, C.fallback);
+    return null;
+  }
+  /* the words a line fills: {best} and {best_look} (his best man), and for each cast role: {debtor} 'the Blues', {Debtor} 'The Blues',
+     {debtor_name} 'Blues', {debtor_low} 'blues', {DEBTOR} 'BLUES', {debtor_leader} and {DEBTOR_LEADER} the leader's name */
+  function ctxOf(ls, f) {
+    var c = {}, b = (f && f.best) || {}, cast = (ls && ls.cast) || {};
+    c.best = b.name || 'YOUR BEST MAN'; c.best_look = b.look || 'faction_homeless';
+    Object.keys(cast).forEach(function (r) { if (r.charAt(0) === '_' || cast[r] == null) return; var t = String(cast[r]), Ld = f && f.leaders && f.leaders[t];
+      c[r] = 'the ' + t; c[r.charAt(0).toUpperCase() + r.slice(1)] = 'The ' + t; c[r + '_name'] = t; c[r + '_low'] = t.toLowerCase(); c[r.toUpperCase()] = t.toUpperCase();
+      var ln = Ld && Ld.name ? String(Ld.name) : 'the boss of the ' + t; c[r + '_leader'] = ln; c[r.toUpperCase() + '_LEADER'] = ln.toUpperCase(); });
+    return c;
+  }
+  function fill(s, c) { return s == null ? s : String(s).replace(/\{([A-Za-z_]+)\}/g, function (m, k) { return c[k] != null ? c[k] : m; }); }
+  function townOf(ls, t) { t = String(t == null ? '' : t); var m = /^\{([a-z_]+)\}$/.exec(t); return m ? String(((ls && ls.cast) || {})[m[1]] || '') : t; }
+
   /* ---------- THE CLOCK: lines that start, posts and weekly payments that fall due ---------- */
   function tick(st, f) {
     var out = []; if (!DOC) return out;
     var now = +f.now || 0, day = f.day | 0;
     DOC.lines.forEach(function (L) {
       var ls = st.lines[L.id];
-      if (!ls) { var s = L.starts || {}; if (day >= (s.day_at_least == null ? 2 : s.day_at_least)) begin(st, L.id, now); return; }
-      ls.posts = ls.posts.filter(function (p) { if (p.due > now) return true; var P = (L.posts || {})[p.id]; if (P) out.push({ post: { line: L.id, id: p.id, who: P.who, txt: P.txt } }); return false; });
+      if (!ls) { var s = L.starts || {}; if (day >= (s.day_at_least == null ? 2 : s.day_at_least)) { var cs = castFor(L, f); if (cs) begin(st, L.id, now, cs); } return; }
+      var cx = ctxOf(ls, f);
+      ls.posts = ls.posts.filter(function (p) { if (p.due > now) return true; var P = (L.posts || {})[p.id]; if (P) out.push({ post: { line: L.id, id: p.id, who: fill(P.who, cx), txt: fill(P.txt, cx) } }); return false; });
       ls.tithes.forEach(function (t) { var k = 0; while (t.next <= now && k < 8) { out.push({ bats: t.bats, why: L.title + ': every week' }); t.next += t.every; k++; } if (t.next <= now) t.next = now + t.every; });
       /* A DEADLINE: a beat with expires_h that he never answered moves on without him to its 'expired' beat (the world does not wait) */
       if (ls.ended == null) Object.keys(ls.threads).forEach(function (th) { var T = ls.threads[th], B = L.beats[T.at];
@@ -109,10 +144,12 @@
   }
 
   /* ---------- WHO IS HERE: the people of every line standing in the town he is in, and what each would say ---------- */
-  function person(L, id, f) {
-    var P = (L.people || {})[id] || { name: String(id || '').toUpperCase(), look: 'faction_homeless' };
-    var b = f && f.best || {}, fill = function (s) { return String(s == null ? '' : s).replace('{best_look}', b.look || 'faction_homeless').replace('{best}', b.name || 'YOUR BEST MAN'); };
-    return { id: id, name: fill(P.name), look: fill(P.look), from: fill(P.from) };
+  function person(L, id, f, ls) {
+    var P = (L.people || {})[id] || { name: String(id || '').toUpperCase(), look: 'faction_homeless' }, c = ctxOf(ls, f);
+    var o = { id: id, name: fill(P.name, c), look: fill(P.look, c), from: fill(P.from, c) };
+    if (P.leader) { var t = ((ls && ls.cast) || {})[P.leader], Ld = t && f && f.leaders && f.leaders[t];   /* the town's own leader, his name and face */
+      if (Ld && Ld.name) { o.name = String(Ld.name).toUpperCase(); if (Ld.look) o.look = Ld.look; } }
+    return o;
   }
   function here(st, f) {
     var out = []; if (!DOC || !f || !f.town) return out;
@@ -121,13 +158,14 @@
       var ls = st.lines[L.id]; if (!ls || ls.ended != null) return;
       Object.keys(ls.threads).forEach(function (th) {
         var T = ls.threads[th], B = L.beats[T.at], P = B && (L.places || {})[B.at]; if (!B || !P) return;
-        if (String(P.town).toUpperCase() !== town || now < T.ready) return;
+        var tw = townOf(ls, P.town), cx = ctxOf(ls, f);
+        if (tw.toUpperCase() !== town || now < T.ready) return;
         var ready = holds(L, ls, f, B.needs);
         var opts = []; (B.options || []).forEach(function (o, i) {
-          if (o.if && !holds(L, ls, f, o.if)) { if (!onlyMoney(o.if)) return; opts.push({ i: i, t: o.t, off: true }); return; }
-          opts.push({ i: i, t: o.t, off: false }); });
-        out.push({ line: L.id, title: L.title, thread: th, beat: T.at, ready: ready, who: person(L, B.who, f), place: { town: P.town, name: P.name },
-          says: ready ? B.says : null, waits: ready ? null : (B.waits || null), waitedOnce: !!ls.waited[T.at + '@' + T.since], options: ready ? opts : [] });
+          if (o.if && !holds(L, ls, f, o.if)) { if (!onlyMoney(o.if)) return; opts.push({ i: i, t: fill(o.t, cx), off: true }); return; }
+          opts.push({ i: i, t: fill(o.t, cx), off: false }); });
+        out.push({ line: L.id, title: L.title, thread: th, beat: T.at, ready: ready, who: person(L, B.who, f, ls), place: { town: tw, name: fill(P.name, cx) },
+          says: ready ? fill(B.says, cx) : null, waits: ready ? null : fill(B.waits || null, cx), waitedOnce: !!ls.waited[T.at + '@' + T.since], options: ready ? opts : [] });
       });
     });
     return out;
@@ -140,7 +178,8 @@
     var L = line(lineId), ls = st.lines[lineId]; if (!L || !ls || ls.ended != null) return { ok: false, why: 'no line' };
     var T = ls.threads[th], B = T && L.beats[T.at], now = +f.now || 0; if (!B) return { ok: false, why: 'no beat' };
     var P = (L.places || {})[B.at];
-    if (!P || String(P.town).toUpperCase() !== String(f.town || '').toUpperCase() || now < T.ready) return { ok: false, why: 'not here' };
+    if (!P || townOf(ls, P.town).toUpperCase() !== String(f.town || '').toUpperCase() || now < T.ready) return { ok: false, why: 'not here' };
+    var cx = ctxOf(ls, f);
     if (!holds(L, ls, f, B.needs)) return { ok: false, why: 'not ready' };
     var o = (B.options || [])[i]; if (!o) return { ok: false, why: 'no choice' };
     if (o.if && !holds(L, ls, f, o.if)) return { ok: false, why: 'not open' };
@@ -153,13 +192,13 @@
           if (s.food_each != null) out.push({ food: n * num(L, s.food_each) }); } }
       if (e.bats != null) out.push({ bats: num(L, e.bats), why: L.title });
       if (e.food != null) out.push({ food: num(L, e.food) });
-      if (e.mood) out.push({ mood: { faction: String(e.mood.faction), act: String(e.mood.act) } });
+      if (e.mood) out.push({ mood: { faction: townOf(ls, e.mood.faction), act: String(e.mood.act) } });
       if (e.flag) ls.flags[e.flag] = now;
       if (e.unflag) delete ls.flags[e.unflag];
       if (e.thing) ls.things[e.thing] = now;
       if (e.lose) delete ls.things[e.lose];
       if (e.post) { var pid = e.post.id || e.post, Pp = (L.posts || {})[pid];
-        if (Pp && !ls.said[pid]) { ls.said[pid] = now; if (+e.post.after_h > 0) ls.posts.push({ id: pid, due: now + H(e.post.after_h) }); else out.push({ post: { line: L.id, id: pid, who: Pp.who, txt: Pp.txt } }); } }
+        if (Pp && !ls.said[pid]) { ls.said[pid] = now; if (+e.post.after_h > 0) ls.posts.push({ id: pid, due: now + H(e.post.after_h) }); else out.push({ post: { line: L.id, id: pid, who: fill(Pp.who, cx), txt: fill(Pp.txt, cx) } }); } }
       if (e.open) { var ob = e.open.beat || e.open; if (!(e.open.once && ls.seen[ob] != null)) put(ls, L, ob, now, e.open.after_h); }
       if (e.close) { delete ls.threads[e.close]; closed[e.close] = 1; }
       if (e.outcome) ls.outcome = e.outcome;
@@ -172,7 +211,7 @@
       if (Array.isArray(nx)) { var hit = null; nx.forEach(function (c) { if (!hit && (!c.if || holds(L, ls, f, c.if))) hit = c; }); nx = hit ? hit.next : null; if (hit && hit.after_h != null) ah = hit.after_h; }
       if (nx && L.beats[nx]) put(ls, L, nx, now, ah);
     }
-    return { ok: true, intents: out, reply: o.reply || null, who: person(L, B.who, f), ended: ended, outcome: ls.outcome };
+    return { ok: true, intents: out, reply: o.reply ? fill(o.reply, cx) : null, who: person(L, B.who, f, ls), ended: ended, outcome: ls.outcome };
   }
 
   /* ---------- THE MAP: where each line's people are waiting for him (one mark a town) ---------- */
@@ -182,8 +221,8 @@
       var ls = st.lines[L.id]; if (!ls || ls.ended != null) return;
       Object.keys(ls.threads).forEach(function (th) {
         var T = ls.threads[th], B = L.beats[T.at], P = B && (L.places || {})[B.at]; if (!B || !P || now < T.ready) return;
-        var k = String(P.town).toUpperCase(); if (seen[k]) return; seen[k] = 1;
-        out.push({ line: L.id, thread: th, beat: T.at, town: P.town, name: String(B.mark || person(L, B.who, f).name).toUpperCase(), place: P.name });
+        var tw = townOf(ls, P.town), cx = ctxOf(ls, f), k = tw.toUpperCase(); if (!k || seen[k]) return; seen[k] = 1;
+        out.push({ line: L.id, thread: th, beat: T.at, town: tw, name: String(fill(B.mark, cx) || person(L, B.who, f, ls).name).toUpperCase(), place: fill(P.name, cx) });
       });
     });
     return out;
@@ -200,10 +239,10 @@
     return DOC.lines.map(function (L) {
       var ls = st.lines[L.id];
       if (!ls) return { id: L.id, title: L.title, begun: false };
-      return { id: L.id, title: L.title, begun: true, ended: ls.ended != null, outcome: ls.outcome, said: ls.outcome && L.outcomes && L.outcomes[ls.outcome] ? L.outcomes[ls.outcome].title : null,
+      return { id: L.id, title: L.title, begun: true, ended: ls.ended != null, outcome: ls.outcome, said: ls.outcome && L.outcomes && L.outcomes[ls.outcome] ? fill(L.outcomes[ls.outcome].title, ctxOf(ls, f)) : null, cast: ls.cast || null,
         sold: ls.n.sold | 0, things: Object.keys(ls.things), flags: Object.keys(ls.flags), tithes: ls.tithes.length,
         threads: Object.keys(ls.threads).map(function (th) { var T = ls.threads[th], B = L.beats[T.at] || {}, P = (L.places || {})[B.at] || {};
-          return { thread: th, beat: T.at, who: person(L, B.who, f).name, town: P.town || null, inH: Math.max(0, Math.ceil((T.ready - now) / 60)) }; }) };
+          return { thread: th, beat: T.at, who: person(L, B.who, f, ls).name, town: townOf(ls, P.town) || null, inH: Math.max(0, Math.ceil((T.ready - now) / 60)) }; }) };
     });
   }
 
@@ -214,6 +253,10 @@
     d.lines.forEach(function (L) {
       var id = L.id || '?', B = L.beats || {}, P = L.places || {}, W = L.people || {}, threads = {};
       if (!L.starts || !B[L.starts.beat]) bad.push(id + ': no start beat');
+      var roles = (L.cast && L.cast.roles) || [], role = function (t) { var m = /^\{([a-z_]+)\}$/.exec(String(t || '')); return m ? m[1] : null; };
+      if (L.cast && !(L.cast.from_act && L.cast.from_act.id && L.cast.fallback && roles.every(function (r) { return L.cast.from_act.roles[r] && L.cast.fallback[r]; }))) bad.push(id + ': a cast with no act or no fallback for every role');
+      Object.keys(P).forEach(function (k) { var r = role(P[k].town); if (r && roles.indexOf(r) < 0) bad.push(id + ': the place ' + k + ' is in a role nobody casts (' + r + ')'); });
+      Object.keys(W).forEach(function (k) { if (W[k].leader && roles.indexOf(W[k].leader) < 0) bad.push(id + ': ' + k + ' leads a role nobody casts (' + W[k].leader + ')'); });
       Object.keys(B).forEach(function (k) { var b = B[k]; threads[b.thread] = 1;
         if (!b.thread) bad.push(id + '.' + k + ': no thread');
         if (!W[b.who]) bad.push(id + '.' + k + ': nobody called ' + b.who);
