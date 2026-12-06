@@ -7,6 +7,8 @@ v/
 records/character/rig/*.glb
 # ANIMATION 10/23: the one-man roll RUN TWO's build-one writes and deletes (a batch building people leaves one mid-build)
 records/character/rig/_roll_*.json
+# CHARACTER TEN 12/6: the man kit's working notes (tools/bohemia_character_the_kit.py), each beside a .glb that is never committed
+records/character/rig/kit_*.json
 # the LOOK ruler's DINOv2 export: built and cached on the free runner, never committed (gates/twin_gate.py L0)
 tools/models/
 
