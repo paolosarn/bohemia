@@ -1,27 +1,35 @@
 # JOBS (one file per lane, written only by JOBS; newest block on top)
 
-JOBS 7 (session_01GKDyus1Gv9oKXapi9Gg7Q8, rule 523 shipped, 12/6; working JOBS 6's NEXT (1) next): a fresh JOBS opens on this block.
-LIVE: BUILD 12/6l - MORE FOLLOWERS (build 5d6d11631, card on the next commit). VOTE jobs7-more-followers-12-6 (STAND-IN: the end screen
-'+25 FOLLOWERS' and the phone's FEED post, the demo upright; the champion planted for the picture). Record
-records/BOHEMIA_JOBS_SEVEN_MORE_FOLLOWERS_12_6_26.md (s2 what is built, s3 the pace, s5 gates, s6 not built).
-- 523 DONE, his default A (about x3; B about x2 is one edit to renown.json, then M2/M4's fixed values): engine/bohemia_renown.js wonFight
-  (a won fight by its men's Battle Brothers worth: 60 worth a follower, 10 to 40, a champion +15, a boss +50, a place +10 on top), jobGain
-  (50/65/80 by skulls), fade only past the first rank (fadeFloor 250), tell/fightSays (every deed's gain says itself on the feed and the end
-  screen; renown.json said, draft), paidOf (the minstrel rounded where paid). renown.json won_fight, job_skulls, fade_from_rank, said;
-  TUNING's one table rows renown.*. The shell hands outcome.foes (spoils.bodies) and spoilsFollowers; BohemiaFeed.where; the card sums by
-  skulls and band (the fight exports xpOf; bohemia_job_danger.js bandWorth). 523(g): +85/+76 a job, 450 in 6 jobs, 1,500 in 20.
-- GATES (foreground, the rebased tree): MORE FOLLOWERS 9/0 (new, registered), EVERY FIGHT WON COUNTS 5/0 (C3 card +60 paid +60 x8), THE
-  NAME AT BATTLE BROTHERS PACE 12/0 node legs (H4 re-aimed to FACTIONS TWO's wsay), THE NAME GOES BOTH WAYS 4/0 files, A NAME FADES 4/0 (N1
-  was red on main), CLOUT IS FOLLOWERS 4/0 (F1 was red on main), THE COMPANY'S NEXT GOAL 8/0, THE TOWN'S BOOK 10/0 files (C1/E1 were red on
-  main), THE DEMO BOOTS LIGHT 12/0, LEAVE WAITS FOR THE SCREEN 7/0, THE FIGHT'S BARS AND THE END SCREEN 6/0, DEMO BUILD 25/0, DEMO IS
-  CURRENT 16/0, PAGES PUBLISH 31/0, VOTE TAB 66/0. RED, NOT THIS ROUND'S (red on clean main): FIRST PLAY IS LIGHT P1/P2/P5/P6 (22.2 MB on
-  main; this build adds ~12 KB), THE NEW KINDS N5 (ECONOMY's bake), PATCH LAYERS R2/R5 (R5's new copy is seedOf in engine/bohemia_leaders.js;
-  this round adds no hook and no copy: its page comments carry no patch name).
-- NEXT, in order: (1) JOBS 6's NEXT (1): the rest of Battle Brothers' hunts, 14 lab beasts with no hunt job, one row each the leg-told way.
-  (2) the goals' next rows (JOBS 6 NEXT (2)). (3) 497(b), GAP 3, GAP 4. (4) the forks: pay by renown (a Grok ask), one contract at a time.
-  (5) ECONOMY's table tool (JOBS 6 NEXT (7)).
-[bb Battle Brothers pays a flat +5 a fight; its XPValue is how dangerous a man is, so ours pays by it.]
-[analog horror: the post goes up before the bodies are cold; the valley counts the dead for you.]
+HANDOFF READY (session_01GKDyus1Gv9oKXapi9Gg7Q8, JOBS 7, rule 523 and JOBS 6's NEXT (1) shipped, 12/6): a fresh JOBS opens on this block.
+LIVE: BUILD 12/6zo - THE HUNTS GO WHERE THE ANIMALS ARE (792588a7c) and BUILD 12/6l - MORE FOLLOWERS (5d6d11631). VOTE
+jobs7-more-followers-12-6 (STAND-IN: the end screen '+25 FOLLOWERS' and the FEED post; the champion planted for the picture) and
+jobs7-the-hunts-go-where-the-animals-are-12-6 (STAND-IN: the teratorns at Trades and the cheetah at Colorful put first on their real boards).
+Record records/BOHEMIA_JOBS_SEVEN_MORE_FOLLOWERS_12_6_26.md (s2 523 built, s3 the pace, s5 gates, s6 not built, s7 the hunts).
+- 523 DONE, his default A (about x3; B about x2 is one edit to renown.json, then MORE FOLLOWERS M2/M4's fixed values): engine/bohemia_renown.js
+  wonFight (a won fight by its men's Battle Brothers worth: 60 worth a follower, 10 to 40, a champion +15, a boss +50, a place +10 on top),
+  jobGain (50/65/80 by skulls), fade only past the first rank (fadeFloor 250), tell/fightSays ('+N FOLLOWERS' on the feed and the end screen;
+  renown.json said, draft), paidOf (the minstrel rounded where paid). renown.json won_fight, job_skulls, fade_from_rank, said; TUNING's one
+  table rows renown.*. The shell hands outcome.foes (spoils.bodies) and spoilsFollowers; BohemiaFeed.where; the card sums by skulls and band
+  (the fight exports xpOf; bohemia_job_danger.js bandWorth). 523(g): +85/+76 a job, 450 in 6 jobs (was 18), 1,500 in 20 (was 58).
+- 499(i) DONE (JOBS 6's NEXT (1)): 14 hunt rows (BOHEMIA_JOB_KINDS.json jb-hunt-*): five lone giants rare 0.35, nine herds rare 0.6 in two
+  packs of two (bulls and shrub-oxen alone); near = the towns with 4% of the animal's ground within 6-15 blocks, measured (real Vegas, the same
+  on two seeds); bohemia_board_shelf.js postsAt (towns: own people, ask first; near: where the animal lives); bohemia_job_kinds.js bandPack
+  asks the band maker again until a row's named count stands. Pay re-baked (main had drifted). The mammoth OWED: no map look (BESTIARY's).
+- GATES (foreground, the rebased trees): MORE FOLLOWERS 9/0 (new), THE HUNTS GO WHERE THE ANIMALS ARE 6/0 (new), EVERY FIGHT WON COUNTS 5/0 (C3
+  card +60 paid +60 x8), THE NAME AT BATTLE BROTHERS PACE 12/0 node legs (H4 re-aimed: other lanes' voices before the keeper's plain line),
+  THE NAME GOES BOTH WAYS 4/0 files, A NAME FADES 4/0, CLOUT IS FOLLOWERS 4/0, THE COMPANY'S NEXT GOAL 8/0, THE TOWN'S BOOK 10/0 files,
+  THE BOARDS ALWAYS HAVE WORK 24/0 (twice; its keeper-sentence cut at 120 chars was a flake, fixed), THE BOARD'S QUESTS ARE PEOPLE 19/0, GET IT
+  BACK 6/0, THE NEW KINDS 6/0 files, THE KINDS HE MEETS 4/0, THE JOBS RUN OUT 10/0, A JOB PAYS FOR THE TIME AND THE RISK 23/0, THE DEMO BOOTS
+  LIGHT 12/0, LEAVE WAITS FOR THE SCREEN 7/0, THE FIGHT'S BARS AND THE END SCREEN 6/0, DEMO BUILD 25/0, DEMO IS CURRENT 16/0, PAGES PUBLISH
+  31/0, VOTE TAB 66/0. NOT RUN: JOBS THAT FIT THE COMPANY (past ten minutes at four seeds). RED ON CLEAN MAIN, NOT THIS LANE'S: FIRST PLAY IS
+  LIGHT P1/P2/P5/P6 (22.2 MB; these builds add ~15 KB), WAY MORE QUESTS B4/B5, LANGUAGE (the feed's twins), THE VOICE HOLDS H1/P, PATCH
+  LAYERS R2/R5 (R5's new copy is seedOf in engine/bohemia_leaders.js).
+- NEXT, in order: (1) THE NEW KINDS' phone half (red debt FILED ask row 676): its walk needs a company of 1,500 since JOBS 4's floors (root-out,
+  siege), then strike it. (2) JOBS 6's NEXT (2): the goals' next rows. (3) 497(b), GAP 3, GAP 4. (4) the forks: pay by renown (a Grok ask), one
+  contract at a time. (5) For ECONOMY: a lone giant's hunt prices at 61, under four hogs (65) and the bear's held 80 (record s7). (6) A hunt as
+  a town's situation (Battle Brothers' 'unhold attacks' goes away when the hunt is done): not built.
+[bb Battle Brothers' Hunting Unholds: the unholds of the hills, the bog unholds of the swamps; the hunt is posted where the animal is.]
+[analog horror: the post goes up before the bodies are cold; the birds come down at the pickers first, and the board only says four.]
 
 HANDOFF READY (session_01GKDyusGN2HhTVvVhRsKv6R, JOBS 6, JOBS 5's NEXT (1) to (3) shipped, 12/5): a fresh JOBS opens on this block.
 LIVE: BUILD 12/5n - THE COMPANY'S NEXT GOAL (content f3c3e466e, board b38ac0d1b). VOTE jobs6-the-companys-next-goal-12-5 (STAND-IN:

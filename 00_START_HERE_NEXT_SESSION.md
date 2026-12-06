@@ -67,11 +67,12 @@ NEW GATE A WHOLE SESSION FITS A CHEAP LAPTOP (~13 min, solo; ratchet gates/BOHEM
 wall to 400: the map's own people sheets, about 290 MB in a lit valley. VOTE plumber15-nothing-stays-behind-12-4.
 records/BOHEMIA_PLUMBER_FIFTEEN_A_WHOLE_SESSION_ON_A_CHEAP_LAPTOP_12_4_26.md
 
-JOBS 7 (jobs-seven-01gkdyus): 12/6 LATEST -- BUILD 12/6l MORE FOLLOWERS (5d6d11631), BUILT, NOT YET SEEN (rule 523, his A, about x3):
-a won fight pays 10 to 40 FOLLOWERS by its men's Battle Brothers worth (a champion +15, a boss +50, a place +10 on top), a job 50/65/80 by
-its skulls, no daily loss before 250; '+N FOLLOWERS' on the end screen and the phone's FEED; the thresholds did not move; 450 in 6 jobs (was
-18). Its block is handoffs/JOBS.md. VOTE jobs7-more-followers-12-6. Gate MORE FOLLOWERS. FOR ANY LANE PAYING NAME: BohemiaRenown.add(n, why,
-key, false, {row, ...}) says it on the feed (renown.json said).
+JOBS 7 (jobs-seven-01gkdyus): 12/6 LATEST -- BUILD 12/6zo THE HUNTS GO WHERE THE ANIMALS ARE (792588a7c) and 12/6l MORE FOLLOWERS (5d6d11631),
+BUILT, NOT YET SEEN. 523 (his A, about x3): a won fight 10 to 40 FOLLOWERS by its men's Battle Brothers worth, a job 50/65/80, no daily loss
+before 250, '+N FOLLOWERS' on the end screen and the FEED; 450 in 6 jobs (was 18). 499(i): 14 lab-beast hunts, each posted only by towns
+where its animal lives (near, measured), herds met two at a time. Its block is handoffs/JOBS.md. VOTE jobs7-more-followers-12-6,
+jobs7-the-hunts-go-where-the-animals-are-12-6. Gates MORE FOLLOWERS, THE HUNTS GO WHERE THE ANIMALS ARE. FOR ANY LANE PAYING NAME:
+BohemiaRenown.add(n, why, key, false, {row, ...}) says it on the feed (renown.json said). FOR BESTIARY: the mammoth has no map look.
 JOBS 6 (jobs-six-01gkdyus): 12/5 LATEST -- BUILD 12/5n THE COMPANY'S NEXT GOAL (f3c3e466e), BUILT, NOT YET SEEN (rule 493(c)): Battle
 Brothers' ambitions, his best man asks on day 2, the phone's FEED lists the few to pick, +100 FOLLOWERS when kept; the board's words
 folded into its module; a big house's door now knows its size; THE BOARD'S QUESTS ARE PEOPLE re-aimed and struck. Its block is
