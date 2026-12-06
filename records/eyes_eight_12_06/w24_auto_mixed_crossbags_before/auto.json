@@ -1,0 +1,2474 @@
+{
+ "crew": "mixed",
+ "n": 4,
+ "day": 40,
+ "doors": [
+  "band:crew",
+  "band:patrol",
+  "band:caravan"
+ ],
+ "leaderKinds": [
+  "brigand_leader",
+  "brigand_leader_champion",
+  "orc_warrior_champion",
+  "goblin_skirmisher_champion",
+  "house_sergeant",
+  "keeper_feral",
+  "oo_command",
+  "watch_captain"
+ ],
+ "fights": [
+  {
+   "door": "band:crew",
+   "fired": {
+    "party": "Caravans:crew:82,58",
+    "faction": "Caravans",
+    "sized": 8
+   },
+   "card": null,
+   "autoHow": "his phone's AUTO tapped",
+   "secs": 33,
+   "over": "won",
+   "bell": {
+    "round": 1,
+    "deploy": true,
+    "mine": [
+     {
+      "id": "c0",
+      "name": "YOU",
+      "weapon": "qatal_dagger",
+      "ranged": true,
+      "hp": 99,
+      "hpMax": 99,
+      "arm": 420
+     },
+     {
+      "id": "c1",
+      "name": "DESI",
+      "weapon": "heavy_crossbow",
+      "ranged": true,
+      "hp": 88,
+      "hpMax": 88,
+      "arm": 420
+     },
+     {
+      "id": "c2",
+      "name": "RAUL",
+      "weapon": "winged_mace",
+      "ranged": false,
+      "hp": 114,
+      "hpMax": 114,
+      "arm": 420
+     },
+     {
+      "id": "c3",
+      "name": "TITO",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 85,
+      "hpMax": 85,
+      "arm": 420
+     },
+     {
+      "id": "c4",
+      "name": "BOOKIE",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 95,
+      "hpMax": 95,
+      "arm": 420
+     }
+    ],
+    "them": [
+     {
+      "id": "e0",
+      "kind": "brigand_leader",
+      "name": "LEADER",
+      "champion": false,
+      "boss": false,
+      "lead": true,
+      "threat": 30.63,
+      "hp": 100,
+      "arm": 363,
+      "weapon": "fighting_spear"
+     },
+     {
+      "id": "e1",
+      "kind": "brigand_thug",
+      "name": "THUG",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 15.23,
+      "hp": 55,
+      "arm": 98,
+      "weapon": "broom_bayonet"
+     },
+     {
+      "id": "e2",
+      "kind": "brigand_marauder",
+      "name": "MARAUDER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 24.33,
+      "hp": 115,
+      "arm": 370,
+      "weapon": "pike"
+     },
+     {
+      "id": "e3",
+      "kind": "brigand_marksman",
+      "name": "MARKSMAN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 2.51,
+      "hp": 60,
+      "arm": 102,
+      "weapon": "lever_rifle"
+     },
+     {
+      "id": "e4",
+      "kind": "brigand_thug",
+      "name": "THUG",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 3.46,
+      "hp": 55,
+      "arm": 62,
+      "weapon": "bludgeon"
+     },
+     {
+      "id": "e5",
+      "kind": "brigand_marksman",
+      "name": "MARKSMAN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 8,
+      "hp": 60,
+      "arm": 55,
+      "weapon": "scoped_deer_rifle"
+     },
+     {
+      "id": "e6",
+      "kind": "brigand_raider",
+      "name": "RAIDER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 14.26,
+      "hp": 75,
+      "arm": 106,
+      "weapon": "woodcutter_s_axe"
+     },
+     {
+      "id": "e7",
+      "kind": "brigand_raider",
+      "name": "RAIDER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 20.73,
+      "hp": 75,
+      "arm": 101,
+      "weapon": "sign_post_halberd"
+     }
+    ],
+    "leader": {
+     "how": "champion or boss",
+     "id": "e0",
+     "kind": "brigand_leader",
+     "name": "LEADER",
+     "champion": false,
+     "boss": false,
+     "lead": true,
+     "threat": 30.63,
+     "hp": 100,
+     "arm": 363,
+     "weapon": "fighting_spear"
+    },
+    "party": {
+     "faction": "brigands",
+     "days": 40,
+     "skulls": 0
+    }
+   },
+   "A": {
+    "result": "won",
+    "over": true,
+    "rounds": 10,
+    "logLen": 552,
+    "check": {
+     "idx": 4,
+     "mismatch": 0
+    },
+    "liveHurt": {
+     "1": 1,
+     "2": 1,
+     "3": 1,
+     "4": 2,
+     "5": 2,
+     "6": 2,
+     "7": 1,
+     "8": 2,
+     "9": 1
+    },
+    "perRound": [
+     {
+      "round": 1,
+      "standing": 8,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": null
+     },
+     {
+      "round": 2,
+      "standing": 8,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e1",
+       "focus": "e1"
+      }
+     },
+     {
+      "round": 3,
+      "standing": 7,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e0",
+       "focus": "e0"
+      }
+     },
+     {
+      "round": 4,
+      "standing": 7,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e0",
+       "focus": "e0"
+      }
+     },
+     {
+      "round": 5,
+      "standing": 6,
+      "hurt": 2,
+      "touched": 2,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e0",
+       "focus": "e2"
+      }
+     },
+     {
+      "round": 6,
+      "standing": 6,
+      "hurt": 2,
+      "touched": 2,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e0",
+       "focus": "e2"
+      }
+     },
+     {
+      "round": 7,
+      "standing": 5,
+      "hurt": 2,
+      "touched": 2,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e2",
+       "focus": null
+      }
+     },
+     {
+      "round": 8,
+      "standing": 4,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e2",
+       "focus": "e2"
+      }
+     },
+     {
+      "round": 9,
+      "standing": 3,
+      "hurt": 2,
+      "touched": 2,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e5",
+       "focus": "e7"
+      }
+     },
+     {
+      "round": 10,
+      "standing": 1,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e7",
+       "focus": "e7"
+      }
+     }
+    ],
+    "spread": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      9,
+      3
+     ],
+     [
+      10,
+      1
+     ]
+    ],
+    "turns": [
+     {
+      "id": "c4",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 1,
+      "inReach": 0,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 2,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 2,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 2,
+      "inReach": 1,
+      "walked": true,
+      "struck": 1,
+      "past": true,
+      "away": true,
+      "leadLetGo": false,
+      "eg": "YOU r2: in reach brigand_marauder, struck brigand_raider"
+     },
+     {
+      "id": "c3",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 3,
+      "inReach": 2,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 3,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 4,
+      "inReach": 1,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": true,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 4,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 4,
+      "inReach": 0,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 4,
+      "inReach": 2,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 5,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 5,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 5,
+      "inReach": 0,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 5,
+      "inReach": 2,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 6,
+      "inReach": 1,
+      "walked": true,
+      "struck": 1,
+      "past": true,
+      "away": true,
+      "leadLetGo": false,
+      "eg": "BOOKIE r6: in reach brigand_marauder, struck brigand_raider"
+     },
+     {
+      "id": "c2",
+      "round": 6,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 6,
+      "inReach": 2,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 6,
+      "inReach": 0,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 7,
+      "inReach": 2,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 7,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 7,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 7,
+      "inReach": 2,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 8,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 8,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 8,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 8,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 9,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 9,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c3",
+      "round": 9,
+      "inReach": 0,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c0",
+      "round": 9,
+      "inReach": 1,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": true,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c4",
+      "round": 10,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     }
+    ],
+    "blows": {
+     "ours": 46,
+     "oursHit": 25,
+     "onLeader": 8
+    },
+    "leader": {
+     "id": "e0",
+     "kind": "brigand_leader",
+     "fellRound": 6,
+     "how": "dead",
+     "roundsStood": 6,
+     "letGoInReach": 0
+    },
+    "swaps": [
+     {
+      "who": "YOU",
+      "round": 1,
+      "from": "Qatal Dagger",
+      "to": "Winged Mace",
+      "fromGun": true,
+      "toGun": false,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "TITO",
+      "round": 1,
+      "from": "Two-Handed Hammer",
+      "to": "Qatal Dagger",
+      "fromGun": false,
+      "toGun": true,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "TITO",
+      "round": 3,
+      "from": "Qatal Dagger",
+      "to": "Two-Handed Hammer",
+      "fromGun": true,
+      "toGun": false,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "TITO",
+      "round": 4,
+      "from": "Two-Handed Hammer",
+      "to": "Qatal Dagger",
+      "fromGun": false,
+      "toGun": true,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "TITO",
+      "round": 5,
+      "from": "Qatal Dagger",
+      "to": "Two-Handed Hammer",
+      "fromGun": true,
+      "toGun": false,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "TITO",
+      "round": 6,
+      "from": "Two-Handed Hammer",
+      "to": "Qatal Dagger",
+      "fromGun": false,
+      "toGun": true,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "DESI",
+      "round": 7,
+      "from": "Heavy Crossbow",
+      "to": "Winged Mace",
+      "fromGun": true,
+      "toGun": false,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "TITO",
+      "round": 7,
+      "from": "Qatal Dagger",
+      "to": "Two-Handed Hammer",
+      "fromGun": true,
+      "toGun": false,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "DESI",
+      "round": 8,
+      "from": "Winged Mace",
+      "to": "Heavy Crossbow",
+      "fromGun": false,
+      "toGun": true,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "TITO",
+      "round": 8,
+      "from": "Two-Handed Hammer",
+      "to": "Qatal Dagger",
+      "fromGun": false,
+      "toGun": true,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "TITO",
+      "round": 9,
+      "from": "Qatal Dagger",
+      "to": "Two-Handed Hammer",
+      "fromGun": true,
+      "toGun": false,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     }
+    ],
+    "dead": [
+     {
+      "kind": "brigand_thug",
+      "name": "THUG",
+      "champion": false,
+      "hp": 55,
+      "arm": 98,
+      "hits": 2,
+      "tookHp": 67,
+      "tookArm": 98,
+      "arms": {
+       "qatal_dagger": 1,
+       "two_handed_hammer": 1
+      },
+      "round": 2,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_thug",
+      "name": "THUG",
+      "champion": false,
+      "hp": 55,
+      "arm": 62,
+      "hits": 1,
+      "tookHp": 65,
+      "tookArm": 42,
+      "arms": {
+       "heavy_crossbow": 1
+      },
+      "round": 4,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_leader",
+      "name": "LEADER",
+      "champion": false,
+      "hp": 100,
+      "arm": 363,
+      "hits": 8,
+      "tookHp": 133,
+      "tookArm": 338,
+      "arms": {
+       "winged_mace": 5,
+       "qatal_dagger": 2,
+       "heavy_crossbow": 1
+      },
+      "round": 6,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_raider",
+      "name": "RAIDER",
+      "champion": false,
+      "hp": 75,
+      "arm": 106,
+      "hits": 3,
+      "tookHp": 144,
+      "tookArm": 106,
+      "arms": {
+       "two_handed_hammer": 2,
+       "qatal_dagger": 1
+      },
+      "round": 7,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_marauder",
+      "name": "MARAUDER",
+      "champion": false,
+      "hp": 115,
+      "arm": 370,
+      "hits": 4,
+      "tookHp": 137,
+      "tookArm": 155,
+      "arms": {
+       "two_handed_hammer": 3,
+       "winged_mace": 1
+      },
+      "round": 8,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_marksman",
+      "name": "MARKSMAN",
+      "champion": false,
+      "hp": 60,
+      "arm": 55,
+      "hits": 2,
+      "tookHp": 100,
+      "tookArm": 28,
+      "arms": {
+       "heavy_crossbow": 2
+      },
+      "round": 9,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_marksman",
+      "name": "MARKSMAN",
+      "champion": false,
+      "hp": 60,
+      "arm": 102,
+      "hits": 3,
+      "tookHp": 158,
+      "tookArm": 89,
+      "arms": {
+       "qatal_dagger": 1,
+       "winged_mace": 1,
+       "two_handed_hammer": 1
+      },
+      "round": 9,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_raider",
+      "name": "RAIDER",
+      "champion": false,
+      "hp": 75,
+      "arm": 101,
+      "hits": 2,
+      "tookHp": 81,
+      "tookArm": 69,
+      "arms": {
+       "winged_mace": 1,
+       "two_handed_hammer": 1
+      },
+      "round": 10,
+      "by": "ours"
+     }
+    ],
+    "oursLost": [
+     {
+      "name": "YOU",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 21,
+      "hpMax": 99
+     },
+     {
+      "name": "DESI",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 85,
+      "hpMax": 88
+     },
+     {
+      "name": "RAUL",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 100,
+      "hpMax": 114
+     },
+     {
+      "name": "TITO",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 65,
+      "hpMax": 85
+     },
+     {
+      "name": "BOOKIE",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 74,
+      "hpMax": 95
+     }
+    ]
+   }
+  },
+  {
+   "door": "band:patrol",
+   "fired": {
+    "party": "Anarchists:patrol:46,12",
+    "faction": "Anarchists",
+    "sized": 8
+   },
+   "fight": null
+  },
+  {
+   "door": "band:caravan",
+   "fired": {
+    "party": "Anarchists:caravan:58,17",
+    "faction": "Anarchists",
+    "sized": 7
+   },
+   "card": null,
+   "autoHow": "his phone's AUTO tapped",
+   "secs": 25,
+   "over": "won",
+   "bell": {
+    "round": 1,
+    "deploy": true,
+    "mine": [
+     {
+      "id": "c0",
+      "name": "YOU",
+      "weapon": "qatal_dagger",
+      "ranged": true,
+      "hp": 26,
+      "hpMax": 99,
+      "arm": 120
+     },
+     {
+      "id": "c1",
+      "name": "DESI",
+      "weapon": "heavy_crossbow",
+      "ranged": true,
+      "hp": 88,
+      "hpMax": 88,
+      "arm": 387
+     },
+     {
+      "id": "c2",
+      "name": "RAUL",
+      "weapon": "winged_mace",
+      "ranged": false,
+      "hp": 105,
+      "hpMax": 114,
+      "arm": 293
+     },
+     {
+      "id": "c3",
+      "name": "TITO",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 70,
+      "hpMax": 85,
+      "arm": 400
+     },
+     {
+      "id": "c4",
+      "name": "BOOKIE",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 79,
+      "hpMax": 95,
+      "arm": 288
+     }
+    ],
+    "them": [
+     {
+      "id": "e0",
+      "kind": "brigand_marauder",
+      "name": "MARAUDER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 27.45,
+      "hp": 115,
+      "arm": 330,
+      "weapon": "pike"
+     },
+     {
+      "id": "e1",
+      "kind": "brigand_raider",
+      "name": "RAIDER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 23.53,
+      "hp": 75,
+      "arm": 174,
+      "weapon": "pike"
+     },
+     {
+      "id": "e2",
+      "kind": "brigand_marksman",
+      "name": "MARKSMAN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 2.45,
+      "hp": 60,
+      "arm": 83,
+      "weapon": "short_bow"
+     },
+     {
+      "id": "e3",
+      "kind": "brigand_marksman",
+      "name": "MARKSMAN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 6.59,
+      "hp": 60,
+      "arm": 48,
+      "weapon": "lever_rifle"
+     },
+     {
+      "id": "e4",
+      "kind": "brigand_poacher",
+      "name": "POACHER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 2.45,
+      "hp": 55,
+      "arm": 29,
+      "weapon": "short_bow"
+     },
+     {
+      "id": "e5",
+      "kind": "brigand_raider",
+      "name": "RAIDER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 16.5,
+      "hp": 75,
+      "arm": 121,
+      "weapon": "flail"
+     },
+     {
+      "id": "e6",
+      "kind": "brigand_raider",
+      "name": "RAIDER",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 23.05,
+      "hp": 75,
+      "arm": 112,
+      "weapon": "boar_spear"
+     }
+    ],
+    "leader": {
+     "how": "the strongest hitter (threatOf)",
+     "id": "e0",
+     "kind": "brigand_marauder",
+     "name": "MARAUDER",
+     "champion": false,
+     "boss": false,
+     "lead": false,
+     "threat": 27.45,
+     "hp": 115,
+     "arm": 330,
+     "weapon": "pike"
+    },
+    "party": {
+     "faction": "brigands",
+     "days": 40,
+     "skulls": 0
+    }
+   },
+   "A": {
+    "result": "won",
+    "over": true,
+    "rounds": 7,
+    "logLen": 399,
+    "check": {
+     "idx": 4,
+     "mismatch": 0
+    },
+    "liveHurt": {
+     "1": 1,
+     "2": 1,
+     "3": 3,
+     "4": 3,
+     "5": 1,
+     "6": 1
+    },
+    "perRound": [
+     {
+      "round": 1,
+      "standing": 7,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": null
+     },
+     {
+      "round": 2,
+      "standing": 6,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e1",
+       "focus": null
+      }
+     },
+     {
+      "round": 3,
+      "standing": 5,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e4",
+       "focus": "e4"
+      }
+     },
+     {
+      "round": 4,
+      "standing": 5,
+      "hurt": 3,
+      "touched": 3,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e4",
+       "focus": "e3"
+      }
+     },
+     {
+      "round": 5,
+      "standing": 5,
+      "hurt": 3,
+      "touched": 3,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e4",
+       "focus": "e0"
+      }
+     },
+     {
+      "round": 6,
+      "standing": 3,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e4",
+       "focus": "e0"
+      }
+     },
+     {
+      "round": 7,
+      "standing": 1,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": null,
+       "focus": null
+      }
+     }
+    ],
+    "spread": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      1
+     ]
+    ],
+    "turns": [
+     {
+      "id": "c2",
+      "round": 1,
+      "inReach": 0,
+      "walked": true,
+      "struck": 0,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 2,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 3,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 4,
+      "inReach": 0,
+      "walked": true,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 5,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 6,
+      "inReach": 1,
+      "walked": false,
+      "struck": 1,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     },
+     {
+      "id": "c2",
+      "round": 7,
+      "inReach": 1,
+      "walked": false,
+      "struck": 2,
+      "past": false,
+      "away": false,
+      "leadLetGo": false,
+      "eg": null
+     }
+    ],
+    "blows": {
+     "ours": 38,
+     "oursHit": 17,
+     "onLeader": 3
+    },
+    "leader": {
+     "id": "e0",
+     "kind": "brigand_marauder",
+     "fellRound": 5,
+     "how": "dead",
+     "roundsStood": 5,
+     "letGoInReach": 0
+    },
+    "swaps": [
+     {
+      "who": "TITO",
+      "round": 1,
+      "from": "Two-Handed Hammer",
+      "to": "Qatal Dagger",
+      "fromGun": false,
+      "toGun": true,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "RAUL",
+      "round": 2,
+      "from": "Winged Mace",
+      "to": "Qatal Dagger",
+      "fromGun": false,
+      "toGun": true,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "TITO",
+      "round": 2,
+      "from": "Qatal Dagger",
+      "to": "Two-Handed Hammer",
+      "fromGun": true,
+      "toGun": false,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "TITO",
+      "round": 3,
+      "from": "Two-Handed Hammer",
+      "to": "Qatal Dagger",
+      "fromGun": false,
+      "toGun": true,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "YOU",
+      "round": 4,
+      "from": "Qatal Dagger",
+      "to": "Winged Mace",
+      "fromGun": true,
+      "toGun": false,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "TITO",
+      "round": 4,
+      "from": "Qatal Dagger",
+      "to": "Two-Handed Hammer",
+      "fromGun": true,
+      "toGun": false,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "YOU",
+      "round": 5,
+      "from": "Winged Mace",
+      "to": "Qatal Dagger",
+      "fromGun": false,
+      "toGun": true,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "RAUL",
+      "round": 6,
+      "from": "Qatal Dagger",
+      "to": "Winged Mace",
+      "fromGun": true,
+      "toGun": false,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "TITO",
+      "round": 6,
+      "from": "Two-Handed Hammer",
+      "to": "Qatal Dagger",
+      "fromGun": false,
+      "toGun": true,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "BOOKIE",
+      "round": 7,
+      "from": "Two-Handed Hammer",
+      "to": "Qatal Dagger",
+      "fromGun": false,
+      "toGun": true,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     }
+    ],
+    "dead": [
+     {
+      "kind": "brigand_raider",
+      "name": "RAIDER",
+      "champion": false,
+      "hp": 75,
+      "arm": 112,
+      "hits": 2,
+      "tookHp": 94,
+      "tookArm": 56,
+      "arms": {
+       "two_handed_hammer": 1,
+       "qatal_dagger": 1
+      },
+      "round": 1,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_raider",
+      "name": "RAIDER",
+      "champion": false,
+      "hp": 75,
+      "arm": 174,
+      "hits": 4,
+      "tookHp": 131,
+      "tookArm": 91,
+      "arms": {
+       "heavy_crossbow": 2,
+       "qatal_dagger": 2
+      },
+      "round": 2,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_marksman",
+      "name": "MARKSMAN",
+      "champion": false,
+      "hp": 60,
+      "arm": 48,
+      "hits": 2,
+      "tookHp": 92,
+      "tookArm": 27,
+      "arms": {
+       "qatal_dagger": 1,
+       "two_handed_hammer": 1
+      },
+      "round": 5,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_marauder",
+      "name": "MARAUDER",
+      "champion": false,
+      "hp": 115,
+      "arm": 330,
+      "hits": 3,
+      "tookHp": 124,
+      "tookArm": 299,
+      "arms": {
+       "two_handed_hammer": 3
+      },
+      "round": 5,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_poacher",
+      "name": "POACHER",
+      "champion": false,
+      "hp": 55,
+      "arm": 29,
+      "hits": 2,
+      "tookHp": 66,
+      "tookArm": 20,
+      "arms": {
+       "qatal_dagger": 2
+      },
+      "round": 6,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_marksman",
+      "name": "MARKSMAN",
+      "champion": false,
+      "hp": 60,
+      "arm": 83,
+      "hits": 1,
+      "tookHp": 71,
+      "tookArm": 30,
+      "arms": {
+       "heavy_crossbow": 1
+      },
+      "round": 6,
+      "by": "ours"
+     },
+     {
+      "kind": "brigand_raider",
+      "name": "RAIDER",
+      "champion": false,
+      "hp": 75,
+      "arm": 121,
+      "hits": 3,
+      "tookHp": 135,
+      "tookArm": 82,
+      "arms": {
+       "winged_mace": 2,
+       "heavy_crossbow": 1
+      },
+      "round": 7,
+      "by": "ours"
+     }
+    ],
+    "oursLost": [
+     {
+      "name": "YOU",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 26,
+      "hpMax": 99
+     },
+     {
+      "name": "DESI",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 88,
+      "hpMax": 88
+     },
+     {
+      "name": "RAUL",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 81,
+      "hpMax": 114
+     },
+     {
+      "name": "TITO",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 15,
+      "hpMax": 85
+     },
+     {
+      "name": "BOOKIE",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 70,
+      "hpMax": 95
+     }
+    ]
+   }
+  },
+  {
+   "door": "band:crew",
+   "fired": {
+    "party": "Cartel:crew:43,19",
+    "faction": "Cartel",
+    "sized": 9
+   },
+   "card": null,
+   "autoHow": "his phone's AUTO tapped",
+   "secs": 23,
+   "over": "won",
+   "bell": {
+    "round": 1,
+    "deploy": true,
+    "mine": [
+     {
+      "id": "c0",
+      "name": "YOU",
+      "weapon": "qatal_dagger",
+      "ranged": true,
+      "hp": 31,
+      "hpMax": 99,
+      "arm": 150
+     },
+     {
+      "id": "c1",
+      "name": "DESI",
+      "weapon": "heavy_crossbow",
+      "ranged": true,
+      "hp": 88,
+      "hpMax": 88,
+      "arm": 402
+     },
+     {
+      "id": "c2",
+      "name": "RAUL",
+      "weapon": "winged_mace",
+      "ranged": false,
+      "hp": 86,
+      "hpMax": 114,
+      "arm": 230
+     },
+     {
+      "id": "c3",
+      "name": "TITO",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 20,
+      "hpMax": 85,
+      "arm": 201
+     },
+     {
+      "id": "c4",
+      "name": "BOOKIE",
+      "weapon": "two_handed_hammer",
+      "ranged": false,
+      "hp": 75,
+      "hpMax": 95,
+      "arm": 252
+     }
+    ],
+    "them": [
+     {
+      "id": "e0",
+      "kind": "watch_captain",
+      "name": "CAPTAIN",
+      "champion": false,
+      "boss": false,
+      "lead": true,
+      "threat": 17.92,
+      "hp": 70,
+      "arm": 186,
+      "weapon": "boar_spear"
+     },
+     {
+      "id": "e1",
+      "kind": "watch_spearman",
+      "name": "SPEARMAN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 12.17,
+      "hp": 50,
+      "arm": 54,
+      "weapon": "militia_spear"
+     },
+     {
+      "id": "e2",
+      "kind": "watch_spearman",
+      "name": "SPEARMAN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 12.17,
+      "hp": 50,
+      "arm": 54,
+      "weapon": "militia_spear"
+     },
+     {
+      "id": "e3",
+      "kind": "watch_bowman",
+      "name": "BOWMAN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 3.15,
+      "hp": 50,
+      "arm": 22,
+      "weapon": "short_bow"
+     },
+     {
+      "id": "e4",
+      "kind": "watch_spearman",
+      "name": "SPEARMAN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 12.17,
+      "hp": 50,
+      "arm": 35,
+      "weapon": "militia_spear"
+     },
+     {
+      "id": "e5",
+      "kind": "watch_bowman",
+      "name": "BOWMAN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 3.15,
+      "hp": 50,
+      "arm": 40,
+      "weapon": "short_bow"
+     },
+     {
+      "id": "e6",
+      "kind": "watch_bowman",
+      "name": "BOWMAN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 3.15,
+      "hp": 50,
+      "arm": 57,
+      "weapon": "short_bow"
+     },
+     {
+      "id": "e7",
+      "kind": "watch_bowman",
+      "name": "BOWMAN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 3.15,
+      "hp": 50,
+      "arm": 63,
+      "weapon": "short_bow"
+     },
+     {
+      "id": "e8",
+      "kind": "watch_siren",
+      "name": "SIREN",
+      "champion": false,
+      "boss": false,
+      "lead": false,
+      "threat": 3.35,
+      "hp": 50,
+      "arm": 17,
+      "weapon": "cudgel"
+     }
+    ],
+    "leader": {
+     "how": "champion or boss",
+     "id": "e0",
+     "kind": "watch_captain",
+     "name": "CAPTAIN",
+     "champion": false,
+     "boss": false,
+     "lead": true,
+     "threat": 17.92,
+     "hp": 70,
+     "arm": 186,
+     "weapon": "boar_spear"
+    },
+    "party": {
+     "faction": "watch",
+     "days": 40,
+     "skulls": 0
+    }
+   },
+   "A": {
+    "result": "won",
+    "over": true,
+    "rounds": 8,
+    "logLen": 386,
+    "check": {
+     "idx": 4,
+     "mismatch": 0
+    },
+    "liveHurt": {
+     "1": 2,
+     "2": 1,
+     "3": 1,
+     "4": 0,
+     "5": 1,
+     "6": 0,
+     "7": 0
+    },
+    "perRound": [
+     {
+      "round": 1,
+      "standing": 9,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": null
+     },
+     {
+      "round": 2,
+      "standing": 8,
+      "hurt": 2,
+      "touched": 2,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e0",
+       "focus": null
+      }
+     },
+     {
+      "round": 3,
+      "standing": 7,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e0",
+       "focus": "e0"
+      }
+     },
+     {
+      "round": 4,
+      "standing": 7,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": true,
+      "named": {
+       "keep": "e0",
+       "focus": "e0"
+      }
+     },
+     {
+      "round": 5,
+      "standing": 5,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e0",
+       "focus": null
+      }
+     },
+     {
+      "round": 6,
+      "standing": 4,
+      "hurt": 1,
+      "touched": 1,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e6",
+       "focus": "e6"
+      }
+     },
+     {
+      "round": 7,
+      "standing": 2,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 1,
+      "leaderStands": false,
+      "named": {
+       "keep": null,
+       "focus": null
+      }
+     },
+     {
+      "round": 8,
+      "standing": 1,
+      "hurt": 0,
+      "touched": 0,
+      "fleeing": 0,
+      "leaderStands": false,
+      "named": {
+       "keep": "e7",
+       "focus": "e7"
+      }
+     }
+    ],
+    "spread": [
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      8,
+      1
+     ]
+    ],
+    "turns": [],
+    "blows": {
+     "ours": 29,
+     "oursHit": 15,
+     "onLeader": 3
+    },
+    "leader": {
+     "id": "e0",
+     "kind": "watch_captain",
+     "fellRound": 4,
+     "how": "dead",
+     "roundsStood": 4,
+     "letGoInReach": 0
+    },
+    "swaps": [
+     {
+      "who": "TITO",
+      "round": 1,
+      "from": "Two-Handed Hammer",
+      "to": "Qatal Dagger",
+      "fromGun": false,
+      "toGun": true,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "RAUL",
+      "round": 3,
+      "from": "Winged Mace",
+      "to": "Qatal Dagger",
+      "fromGun": false,
+      "toGun": true,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "BOOKIE",
+      "round": 4,
+      "from": "Two-Handed Hammer",
+      "to": "Qatal Dagger",
+      "fromGun": false,
+      "toGun": true,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "RAUL",
+      "round": 4,
+      "from": "Qatal Dagger",
+      "to": "Winged Mace",
+      "fromGun": true,
+      "toGun": false,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     },
+     {
+      "who": "RAUL",
+      "round": 6,
+      "from": "Winged Mace",
+      "to": "Qatal Dagger",
+      "fromGun": false,
+      "toGun": true,
+      "slung": null,
+      "strapped": null,
+      "shield": false
+     }
+    ],
+    "dead": [
+     {
+      "kind": "watch_siren",
+      "name": "SIREN",
+      "champion": false,
+      "hp": 50,
+      "arm": 17,
+      "hits": 1,
+      "tookHp": 65,
+      "tookArm": 4,
+      "arms": {
+       "heavy_crossbow": 1
+      },
+      "round": 1,
+      "by": "ours"
+     },
+     {
+      "kind": "watch_spearman",
+      "name": "SPEARMAN",
+      "champion": false,
+      "hp": 50,
+      "arm": 54,
+      "hits": 2,
+      "tookHp": 63,
+      "tookArm": 42,
+      "arms": {
+       "qatal_dagger": 2
+      },
+      "round": 2,
+      "by": "ours"
+     },
+     {
+      "kind": "watch_spearman",
+      "name": "SPEARMAN",
+      "champion": false,
+      "hp": 50,
+      "arm": 35,
+      "hits": 2,
+      "tookHp": 81,
+      "tookArm": 5,
+      "arms": {
+       "qatal_dagger": 1,
+       "winged_mace": 1
+      },
+      "round": 4,
+      "by": "ours"
+     },
+     {
+      "kind": "watch_captain",
+      "name": "CAPTAIN",
+      "champion": false,
+      "hp": 70,
+      "arm": 186,
+      "hits": 3,
+      "tookHp": 75,
+      "tookArm": 107,
+      "arms": {
+       "qatal_dagger": 2,
+       "heavy_crossbow": 1
+      },
+      "round": 4,
+      "by": "ours"
+     },
+     {
+      "kind": "watch_spearman",
+      "name": "SPEARMAN",
+      "champion": false,
+      "hp": 50,
+      "arm": 54,
+      "hits": 1,
+      "tookHp": 57,
+      "tookArm": 41,
+      "arms": {
+       "heavy_crossbow": 1
+      },
+      "round": 5,
+      "by": "ours"
+     },
+     {
+      "kind": "watch_bowman",
+      "name": "BOWMAN",
+      "champion": false,
+      "hp": 50,
+      "arm": 22,
+      "hits": 2,
+      "tookHp": 55,
+      "tookArm": 22,
+      "arms": {
+       "qatal_dagger": 2
+      },
+      "round": 7,
+      "by": "ours"
+     },
+     {
+      "kind": "watch_bowman",
+      "name": "BOWMAN",
+      "champion": false,
+      "hp": 50,
+      "arm": 63,
+      "hits": 1,
+      "tookHp": 72,
+      "tookArm": 35,
+      "arms": {
+       "heavy_crossbow": 1
+      },
+      "round": 7,
+      "by": "ours"
+     },
+     {
+      "kind": "watch_bowman",
+      "name": "BOWMAN",
+      "champion": false,
+      "hp": 50,
+      "arm": 40,
+      "hits": 1,
+      "tookHp": 72,
+      "tookArm": 23,
+      "arms": {
+       "heavy_crossbow": 1
+      },
+      "round": 8,
+      "by": "ours"
+     }
+    ],
+    "oursLost": [
+     {
+      "name": "YOU",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 31,
+      "hpMax": 99
+     },
+     {
+      "name": "DESI",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 81,
+      "hpMax": 88
+     },
+     {
+      "name": "RAUL",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 80,
+      "hpMax": 114
+     },
+     {
+      "name": "TITO",
+      "dead": false,
+      "down": true,
+      "fled": false,
+      "hp": 0,
+      "hpMax": 85
+     },
+     {
+      "name": "BOOKIE",
+      "dead": false,
+      "down": false,
+      "fled": false,
+      "hp": 75,
+      "hpMax": 95
+     }
+    ]
+   }
+  }
+ ],
+ "door": {
+  "title": 3.826,
+  "front": 15.177,
+  "firstTown": 29.037
+ },
+ "company": {
+  "strength": {
+   "strength": 141,
+   "levels": 120,
+   "kit": 21,
+   "men": 5,
+   "counted": 5,
+   "armourRead": true
+  },
+  "men": [
+   "YOU L8",
+   "DESI L8",
+   "RAUL L8",
+   "TITO L8",
+   "BOOKIE L8"
+  ]
+ },
+ "totals": {
+  "fights": 3,
+  "won": 3,
+  "rounds": 25,
+  "hurtStandingPerRound": 1.12,
+  "touchedPerRound": 1.12,
+  "spreadPerRound": 1.92,
+  "meleeTurns": 44,
+  "walkedPast": 2,
+  "walkedWithOneInReach": 4,
+  "leaderLetGoInReach": 0,
+  "leaders": [
+   {
+    "kind": "brigand_leader",
+    "how": "champion or boss",
+    "fell": 6,
+    "stood": 6,
+    "fightRounds": 10
+   },
+   {
+    "kind": "brigand_marauder",
+    "how": "the strongest hitter (threatOf)",
+    "fell": 5,
+    "stood": 5,
+    "fightRounds": 7
+   },
+   {
+    "kind": "watch_captain",
+    "how": "champion or boss",
+    "fell": 4,
+    "stood": 4,
+    "fightRounds": 8
+   }
+  ],
+  "oursDown": 1,
+  "checksOff": 0,
+  "pastEg": [
+   "YOU r2: in reach brigand_marauder, struck brigand_raider",
+   "BOOKIE r6: in reach brigand_marauder, struck brigand_raider"
+  ],
+  "errs": 0,
+  "swaps": {
+   "all": 26,
+   "meleeToGun": 15,
+   "gunToMelee": 11,
+   "dryToMelee": 0,
+   "eg": [
+    {
+     "who": "YOU",
+     "round": 1,
+     "from": "Qatal Dagger",
+     "to": "Winged Mace",
+     "fromGun": true,
+     "toGun": false,
+     "slung": null,
+     "strapped": null,
+     "shield": false
+    },
+    {
+     "who": "TITO",
+     "round": 1,
+     "from": "Two-Handed Hammer",
+     "to": "Qatal Dagger",
+     "fromGun": false,
+     "toGun": true,
+     "slung": null,
+     "strapped": null,
+     "shield": false
+    },
+    {
+     "who": "TITO",
+     "round": 3,
+     "from": "Qatal Dagger",
+     "to": "Two-Handed Hammer",
+     "fromGun": true,
+     "toGun": false,
+     "slung": null,
+     "strapped": null,
+     "shield": false
+    },
+    {
+     "who": "TITO",
+     "round": 4,
+     "from": "Two-Handed Hammer",
+     "to": "Qatal Dagger",
+     "fromGun": false,
+     "toGun": true,
+     "slung": null,
+     "strapped": null,
+     "shield": false
+    },
+    {
+     "who": "TITO",
+     "round": 5,
+     "from": "Qatal Dagger",
+     "to": "Two-Handed Hammer",
+     "fromGun": true,
+     "toGun": false,
+     "slung": null,
+     "strapped": null,
+     "shield": false
+    },
+    {
+     "who": "TITO",
+     "round": 6,
+     "from": "Two-Handed Hammer",
+     "to": "Qatal Dagger",
+     "fromGun": false,
+     "toGun": true,
+     "slung": null,
+     "strapped": null,
+     "shield": false
+    }
+   ]
+  }
+ }
+}

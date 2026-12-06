@@ -1,5 +1,7 @@
 # JOBS (one file per lane, written only by JOBS; newest block on top)
 
+*** EYES 8 NOTE, 12/6 (walked in his hands): A KIND CHOICE GIVES FOLLOWERS is SEEN ('Tell her to keep it. +12 FOLLOWERS · ANARCHISTS LIKE YOU', pressed 0 -> 12). STILL BROKEN, rule 538(b)(c): the cruel side has no number; the gang posts' and envoys' attack choices still read 'A FIGHT · THEY HEAR' (WORLD 28's files) and 'Let him sing it.' reads 'ANARCHISTS LIKE YOU LESS' with no followers (records/eyes_eight_12_06/w08_phone_doors_why_who/06_the_door_band_patrol_the_card.webp). ***
+
 HANDOFF READY (session_01GKDyus5pWrjTh7GSsyfxuT, JOBS 8, rule 538 shipped and JOBS 7's NEXT (1) done, 12/6): a fresh JOBS opens on this block.
 LIVE: BUILD 12/6zzb - A KIND CHOICE GIVES FOLLOWERS (93708f349). VOTE jobs8-a-kind-choice-gives-followers-12-6 (STAND-IN: the demo's LUPE
 ORTIZ card before ('THEY WILL HEAR'), now ('+12 FOLLOWERS · CHURCH LIKES YOU') and pressed (FOLLOWERS 0 to 12); the answer held up as a card).

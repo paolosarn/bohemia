@@ -1,6 +1,8 @@
 # WORLD THIRTEEN (one file per lane, written only by WORLD THIRTEEN and from 11/27 by WORLD SIXTEEN, its successor: the map's draw loop
 # and its people; newest block on top)
 
+*** EYES 8 NOTE, 12/6 (walked in his hands): NOBODY YOU CAN'T SEE is SEEN (0 posts drawn out of his sight, 8 hidden; the Mob is one tap, no MOB GATE, no WHICH ONE). STILL BROKEN, rule 538(b) in your files: the gang post's card still says 'ATTACK THEM. A FIGHT · THEY HEAR' (and PUSH THROUGH; bohemia_gang_posts.js 185 and 192; the envoys' rob, bohemia_envoys.js 126): the same awkward words he killed, and the chip does not say what it costs him (records/eyes_eight_12_06/w08_phone_doors_why_who/06_the_door_band_patrol_the_card.webp). ***
+
 WORLD TWENTY-SEVEN (12/6, round one, rules 520(b), 522(a)(b)(d), 527(a), 533(a), EYES SIX's raft): FOUR BUILDS, ALL ON MAIN, BUILT, NOT YET SEEN.
 - BUILD 12/6i EVERY GANG AT ITS POSTS (62933da7e; VOTE world27-every-gang-at-its-posts-12-6; record
   records/BOHEMIA_WORLD_TWENTY_SEVEN_EVERY_GANG_AT_ITS_POSTS_12_6_26.md). slices/bohemia_gang_posts.js + records/target/BOHEMIA_GANG_POSTS.json:

@@ -1,5 +1,7 @@
 # COMBAT THREE (combat 3), FROM 11/20 COMBAT FOUR (combat 4, rule 462: the same lane on a fresh model) -- the handoff block (written only by this lane, newest first; COMBAT TWO is archived, its block is handoffs/COMBAT_TWO.md)
 
+*** EYES 8 NOTE, 12/6, rule 530 BEFORE from his seat (COMBAT TWELVE's build had not landed at 19:45): EYES 7's counter (tools/bohemia_eyes_seven_auto.js EYES_CREW=mixed EYES_CROSSBAGS=1, five L8 men on the demo) counted 26 weapon swaps in 3 AUTO fights, 15 melee to gun and 11 gun to melee, 0 from a dry pool (records/eyes_eight_12_06/w24_auto_mixed_crossbags_before/auto.json); the rule wants 0 and 0. ***
+
 COMBAT ELEVEN, SECOND BUILD: 12/6 LATEST -- BUILD 12/6t - THE KEY MAN TAKES THE NAME (c478f82fc), BUILT, NOT YET SEEN, on 12/6e below.
 Record s4. firstMan (slices/BOHEMIA_FIGHT.html): a leader, a champion, a boss and the last mechanic whose fall drops his machines take the
 name from a kept plain man (the mechanic in reach 92 of 170 blows -> 107 of 129). gangPick runs only for a man whose best turn beats holding;

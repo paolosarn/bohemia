@@ -1,0 +1,151 @@
+{
+ "title": "YOUR 12/6 COMPLAINTS, PLAYED THE WAY YOU MET THEM: 14 FIXED IN YOUR HANDS, 3 STILL BROKEN, 2 NOT IN YET",
+ "sub": "EYES 8, 12/6: 26 walks of a fresh game on a phone, your iPhone's real Safari size (390 x 664) and a cheap laptop. No crash, no page error.",
+ "panelH": 300,
+ "charts": [
+  {
+   "title": "The phone over your level-up, at YOUR glass (390 x 664): rolls covered",
+   "unit": "",
+   "line": null,
+   "bars": [
+    [
+     "before",
+     8,
+     "red"
+    ],
+    [
+     "after UI TEN",
+     0,
+     "green"
+    ]
+   ]
+  },
+  {
+   "title": "Followers from 'Tell her to keep it.' (was THEY WILL HEAR)",
+   "unit": "",
+   "line": null,
+   "bars": [
+    [
+     "before",
+     0,
+     "red"
+    ],
+    [
+     "after JOBS 8",
+     12,
+     "green"
+    ]
+   ]
+  },
+  {
+   "title": "Gang posts drawn where you can't see (day 1)",
+   "unit": "",
+   "line": null,
+   "bars": [
+    [
+     "before",
+     2,
+     "red"
+    ],
+    [
+     "after WORLD 28",
+     0,
+     "green"
+    ]
+   ]
+  },
+  {
+   "title": "Fights that matched what the job said (4 doors)",
+   "unit": "",
+   "line": null,
+   "bars": [
+    [
+     "promised = fought",
+     4,
+     "green"
+    ],
+    [
+     "animals instead",
+     0,
+     "green"
+    ]
+   ]
+  }
+ ],
+ "panels": [
+  {
+   "img": "records/eyes_eight_12_06/w07_iphone_safari_crew_stall/09_the_crew_screen_a_level_waiting.webp",
+   "crop": [
+    0,
+    360,
+    390,
+    300
+   ],
+   "caption": [
+    "BEFORE, your glass: the phone sits on all 8 rolls."
+   ],
+   "color": "red"
+  },
+  {
+   "img": "records/eyes_eight_12_06/w13_iphone_safari_after_two_screens/07_the_crew_screen_flipped_STATS_.webp",
+   "crop": [
+    0,
+    150,
+    390,
+    450
+   ],
+   "caption": [
+    "NOW: STATS alone, ranges in words, 51 small perks; nothing under the phone."
+   ],
+   "color": "green"
+  },
+  {
+   "img": "records/eyes_eight_12_06/w06_phone_after_stall_picker/09_Mob_the_pit_s_door_Pick_your_threethen_FIGHT_.webp",
+   "crop": [
+    0,
+    530,
+    390,
+    300
+   ],
+   "caption": [
+    "NOW: the pit's picker is the crew screen's one picker."
+   ],
+   "color": "green"
+  },
+  {
+   "img": "records/eyes_eight_12_06/w14_phone_after_the_crowd/crop_02_Mob_the_pit.webp",
+   "crop": null,
+   "caption": [
+    "STILL: the pit sits on the teal car (ARENA 3). The crowd now watches."
+   ],
+   "color": "amber"
+  },
+  {
+   "img": "records/eyes_eight_12_06/w18_iphone_safari_mob_yard/03_Mob_a_finger_on_the_yard.webp",
+   "crop": [
+    0,
+    60,
+    390,
+    600
+   ],
+   "caption": [
+    "STILL: one lesson by the man now, but the yard has no building (WORLD 29)."
+   ],
+   "color": "amber"
+  }
+ ],
+ "lines": [
+  [
+   "FIXED IN YOUR HANDS: the pit's picker; the food stall sells food only; dogs only at kennels; one dog shows on one man (the slot says ACCESSORY); THE LAST GOOD DOCTOR never pops up; a kind choice says '+12 FOLLOWERS' and pays it; the town and the road speak whole English and curse; the why line says why; the road man has stars; the wind bars over your men; the crew screen's two screens, small perk tree and star ranges, nothing under the phone; the crowd at the pit; nobody drawn where you can't see, no MOB GATE; jobs fight what they promised.",
+   "green"
+  ],
+  [
+   "STILL BROKEN: the pit on the car; the yard with no building (its keeper in the crowd) and the kennel's words piled up on a laptop; 'A FIGHT \u00b7 THEY HEAR' on the gang posts' attack choice.",
+   "amber"
+  ],
+  [
+   "NOT IN YET: big fights (PLUMBER 18) and AUTO's weapons (COMBAT 12: 26 swaps in 3 fights before).",
+   "dim"
+  ]
+ ]
+}

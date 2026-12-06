@@ -1,0 +1,112 @@
+{
+ "part": "dog,crew,phone",
+ "laptop": true,
+ "door": {
+  "title": 7.729,
+  "front": 31.903,
+  "firstTown": 53.151
+ },
+ "start": {
+  "town": "Anarchists",
+  "renown": {
+   "bar": 0,
+   "score": null,
+   "last": null
+  },
+  "crew": 0,
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  }
+ },
+ "phoneCovers": [
+  {
+   "label": "the first town",
+   "phone": {
+    "x": 1201,
+    "y": 413,
+    "w": 155,
+    "h": 345
+   },
+   "under": [],
+   "n": 0
+  },
+  {
+   "label": "the map",
+   "phone": {
+    "x": 1201,
+    "y": 413,
+    "w": 155,
+    "h": 345
+   },
+   "under": [],
+   "n": 0
+  },
+  {
+   "label": "a road card",
+   "phone": {
+    "x": 1201,
+    "y": 413,
+    "w": 155,
+    "h": 345
+   },
+   "under": [],
+   "n": 0
+  },
+  {
+   "label": "the fight: the lineup",
+   "phone": {
+    "x": 1201,
+    "y": 413,
+    "w": 155,
+    "h": 345
+   },
+   "under": [],
+   "n": 0
+  },
+  {
+   "label": "the fight: his turn",
+   "phone": {
+    "x": 1201,
+    "y": 413,
+    "w": 155,
+    "h": 345
+   },
+   "under": [],
+   "n": 0
+  },
+  {
+   "label": "the fight: its end",
+   "phone": {
+    "x": 1201,
+    "y": 413,
+    "w": 155,
+    "h": 345
+   },
+   "under": [],
+   "n": 0
+  }
+ ],
+ "dog": {
+  "mix": null,
+  "via": "stall",
+  "buyButton": null,
+  "said": null,
+  "wearAfterBuy": null
+ },
+ "crew": "the crew screen never opened"
+}

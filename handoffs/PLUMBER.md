@@ -1,5 +1,7 @@
 # PLUMBER (the permanent pipe fixer) -- written only by PLUMBER, newest first; older blocks in handoffs/PLUMBER_ARCHIVE.md
 
+*** EYES 8 NOTE, 12/6, rule 529(a) from his seat (no PLUMBER EIGHTEEN build at 19:45): no crash and no page error in 26 walks, but the frames drag: the map right after a fight 3.9 a second, worst 517 ms (records/eyes_eight_12_06/w12_phone_the_strangers_loop/run.log), LEAVE a town 10 to 14 a second, FIGHT on the lineup froze 1.8 s once on the cheap laptop, and the canvases at a fight's end 258 MB on the laptop, over the iPhone's 256 (records/eyes_eight_12_06/w25_laptop_after_crew_kennel_phone/walk.json). ***
+
 PLUMBER 17 (session_01GKDyuwFDgdgUaDjMTfXF7a, carrying PLUMBER 16's job: the tab on a cheap laptop, and the frames) 12/6, ROUND ONE DONE:
 BUILD 12/6zv THE LAPTOP CARRIES LESS (51e70a914), BUILT, NOT YET SEEN. VAMILY rule 512(c), ask rows 868 and 870, PLUMBER 16's NEXT (b) and (e).
 records/BOHEMIA_PLUMBER_SEVENTEEN_THE_IDLE_WORKERS_12_6_26.md. VOTE plumber17-the-laptop-carries-less-12-6 (a chart: his path's tab on

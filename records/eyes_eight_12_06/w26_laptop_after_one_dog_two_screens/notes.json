@@ -1,0 +1,286 @@
+{
+ "part": "dog,crew",
+ "laptop": true,
+ "door": {
+  "title": 13.165,
+  "front": 20.643,
+  "firstTown": 44.546
+ },
+ "start": {
+  "town": "Anarchists",
+  "renown": {
+   "bar": 0,
+   "score": null,
+   "last": null
+  },
+  "crew": 0,
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  }
+ },
+ "dog": {
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  },
+  "via": "kennel",
+  "buyButton": "BUY43",
+  "said": "× CORINNE SALCEDO, AT THE KENNEL Sold. He's trained to the leash, and he bites like a motherfucker. YOU The Guard Dog is with me. When I LET GO in a fight, it bites the hell out of them. YOU BOUGHT THE KENNEL'S LAST DOG. NEW STOCK IN 2 DAYS",
+  "wearAfterBuy": null,
+  "crewScreen": [
+   {
+    "name": "YOU",
+    "acc": {
+     "id": "guard_dog",
+     "kind": "dog",
+     "name": "Guard Dog",
+     "base": 31,
+     "price": 43,
+     "paid": 43,
+     "from": "Anarchists",
+     "icon": "market_icons/a_guard_dog.png",
+     "line": "A shepherd that still knows its words. It waits at your hip until you let it go.",
+     "nums": "bite 20-35  hits 50",
+     "keep": true
+    }
+   },
+   {
+    "name": "DESI",
+    "acc": null
+   },
+   {
+    "name": "RAUL",
+    "acc": null
+   }
+  ]
+ },
+ "crew": {
+  "seeded": {
+   "man": "DESI",
+   "level": 3,
+   "stars": {
+    "ranged_skill": 1,
+    "ranged_defense": 1,
+    "melee_skill": 2
+   },
+   "ok": true
+  },
+  "views": [
+   {
+    "label": "as it opens",
+    "view": "bag",
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "stars": {
+      "ranged_skill": 1,
+      "ranged_defense": 1,
+      "melee_skill": 2
+     },
+     "rolls": [
+      {
+       "level": 3,
+       "gains": {
+        "hp": 3,
+        "fatigue": 3,
+        "resolve": 2,
+        "initiative": 4,
+        "melee_skill": 3,
+        "ranged_skill": 3,
+        "melee_defense": 2,
+        "ranged_defense": 3
+       },
+       "pick": 4
+      }
+     ]
+    },
+    "phone": {
+     "x": 1201,
+     "y": 413,
+     "w": 155,
+     "h": 345
+    },
+    "frameScale": 1,
+    "raises": 0,
+    "statRows": 0,
+    "perks": 0,
+    "perkSizes": [],
+    "stash": 0,
+    "slots": 8,
+    "bothOnOne": false,
+    "underPhone": [],
+    "scroll": [
+     768,
+     768
+    ],
+    "starsWords": [],
+    "text": "FRONT YOU + DESI + BACK RAUL + DESI OLD FRIEND LEVEL 3 2 BATTERIES A NIGHT DISMISS HEAD 45 MAIN HAND 1-4 TILES BODY 90 BAG + SPARE BAG + SPARE ACCESSORY — OFF HAND 32 AMMO 5 RDS"
+   },
+   {
+    "label": "after flip 1 (STATS)",
+    "view": "man",
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "stars": {
+      "ranged_skill": 1,
+      "ranged_defense": 1,
+      "melee_skill": 2
+     },
+     "rolls": [
+      {
+       "level": 3,
+       "gains": {
+        "hp": 3,
+        "fatigue": 3,
+        "resolve": 2,
+        "initiative": 4,
+        "melee_skill": 3,
+        "ranged_skill": 3,
+        "melee_defense": 2,
+        "ranged_defense": 3
+       },
+       "pick": 4
+      }
+     ]
+    },
+    "phone": {
+     "x": 1201,
+     "y": 413,
+     "w": 155,
+     "h": 345
+    },
+    "frameScale": 1,
+    "raises": 8,
+    "statRows": 8,
+    "perks": 51,
+    "perkSizes": [
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30"
+    ],
+    "stash": 0,
+    "slots": 0,
+    "bothOnOne": false,
+    "underPhone": [],
+    "scroll": [
+     768,
+     768
+    ],
+    "starsWords": [
+     "STARS",
+     "2 TO 4",
+     "STARS",
+     "2 TO 4",
+     "STAR",
+     "3 TO 4",
+     "STARS",
+     "STAR"
+    ],
+    "text": "FRONT YOU + DESI + BACK RAUL + DESI OLD FRIEND LEVEL 3 2 BATTERIES A NIGHT DISMISS LEVEL 3: PICK 4 TO RAISE 55 HITPOINTS +3 · NO STARS: 2 TO 4 72 FATIGUE +3 · NO STARS: 2 TO 4 40 RANGED SKILL +3 · 1 STAR: 3 TO 4 64 MELEE SKILL +3 · 2 STARS: ALWAYS 3 24 RANGED DEF +3 · 1 STAR: 3 TO 4 26 MELEE DEF +2 · NO STARS: 1 TO 3 45 RESOLVE +2 · NO STARS: 2 TO 4 80 INITIATIVE +4 · NO STARS: 3 TO 5 PICK 4 MORE Pick his numbers, then a perk on his tree. THE COMPANY · DESI CLARK COUNTY WORKFORCE OFFICE · SKILLS CERTIFICATION · FORM 7-B 2 POINTS TO SPEND ROW 1 ROW 2 AFTER 1 PERK ROW 3 ROW 4 ROW 5 AFTER 4 PERKS"
+   },
+   {
+    "label": "after flip 2 (STATS)",
+    "view": "man",
+    "man": {
+     "name": "DESI",
+     "level": 3,
+     "stars": {
+      "ranged_skill": 1,
+      "ranged_defense": 1,
+      "melee_skill": 2
+     },
+     "rolls": [
+      {
+       "level": 3,
+       "gains": {
+        "hp": 3,
+        "fatigue": 3,
+        "resolve": 2,
+        "initiative": 4,
+        "melee_skill": 3,
+        "ranged_skill": 3,
+        "melee_defense": 2,
+        "ranged_defense": 3
+       },
+       "pick": 4
+      }
+     ]
+    },
+    "phone": {
+     "x": 1201,
+     "y": 413,
+     "w": 155,
+     "h": 345
+    },
+    "frameScale": 1,
+    "raises": 8,
+    "statRows": 8,
+    "perks": 51,
+    "perkSizes": [
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30",
+     "30x30"
+    ],
+    "stash": 0,
+    "slots": 0,
+    "bothOnOne": false,
+    "underPhone": [],
+    "scroll": [
+     768,
+     768
+    ],
+    "starsWords": [
+     "STARS",
+     "2 TO 4",
+     "STARS",
+     "2 TO 4",
+     "STAR",
+     "3 TO 4",
+     "STARS",
+     "STAR"
+    ],
+    "text": "FRONT YOU + DESI + BACK RAUL + DESI OLD FRIEND LEVEL 3 2 BATTERIES A NIGHT DISMISS LEVEL 3: PICK 4 TO RAISE 55 HITPOINTS +3 · NO STARS: 2 TO 4 72 FATIGUE +3 · NO STARS: 2 TO 4 40 RANGED SKILL +3 · 1 STAR: 3 TO 4 64 MELEE SKILL +3 · 2 STARS: ALWAYS 3 24 RANGED DEF +3 · 1 STAR: 3 TO 4 26 MELEE DEF +2 · NO STARS: 1 TO 3 45 RESOLVE +2 · NO STARS: 2 TO 4 80 INITIATIVE +4 · NO STARS: 3 TO 5 PICK 4 MORE Pick his numbers, then a perk on his tree. THE COMPANY · DESI CLARK COUNTY WORKFORCE OFFICE · SKILLS CERTIFICATION · FORM 7-B 2 POINTS TO SPEND ROW 1 ROW 2 AFTER 1 PERK ROW 3 ROW 4 ROW 5 AFTER 4 PERKS"
+   }
+  ]
+ }
+}

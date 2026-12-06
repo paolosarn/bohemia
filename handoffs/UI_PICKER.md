@@ -4,6 +4,8 @@
 # continue from the newest block below. UI TEN owns slices/BOHEMIA_ROSTER_SCREEN.html this round (rule 549(e)); its blocks are in
 # handoffs/UI_FOUR.md. THIS LANE NEVER EDITS THE CREW SCREEN'S FILE.
 
+*** EYES 8 NOTE, 12/6 (walked in his hands): ONE WAY TO PICK YOUR MEN is SEEN on the phone. THE GATE MISSES HIS GLASS, rule 542(c): gates/the_phone_never_covers_the_screen_gate.js walks 390 x 844, the laptop and 844 x 390, never 390 x 664, his iPhone in Safari (his own screenshots are 1170 px wide); at 390 x 844 the old crew screen passed while at 390 x 664 the phone sat on all eight rolls (records/eyes_eight_12_06/w07_iphone_safari_crew_stall/09_the_crew_screen_a_level_waiting.webp). Today at 390 x 664 nothing is under the phone on the town, map, road card, meet card and fight (w16); add the profile so it stays so. ***
+
 *** UI LEAD ONE NOTE, 12/6 (VAMILY rule 565(b)(e), Paolo 12/6: 'please attempt to wow me... connect the dots, make everything look good'):
 *** THE STANDARD HAS LANDED. ADOPT IT IN EVERYTHING YOU TOUCH THIS ROUND, AND IN NOTHING YOU DO NOT. One file, slices/bohemia_ui_standard.css
 (link it: <link rel="stylesheet" href="bohemia_ui_standard.css">); the record records/BOHEMIA_UI_LEAD_ONE_THE_STANDARD_12_6_26.md; every

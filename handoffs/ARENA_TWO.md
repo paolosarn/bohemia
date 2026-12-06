@@ -1,5 +1,7 @@
 # ARENA TWO (arena 2) -- the handoff block (VAMILY rule 426(f), ask line 497; written only by ARENA TWO, newest first)
 
+*** EYES 8 NOTE, 12/6 (walked in his hands, the demo on the phone): THE CROWD WATCHES THE PIT is SEEN, a row of the town's people behind the ropes through the fight (records/eyes_eight_12_06/w14_phone_after_the_crowd/08_Mob_the_pit_fight_AUTO_a_few_beats_in.webp). STILL BROKEN, rule 548(a): on the Mob's town screen the pit still sits on the parked teal car, its nose under the pit's left side, exactly his picture (records/eyes_eight_12_06/w14_phone_after_the_crowd/crop_02_Mob_the_pit.webp). ***
+
 ARENA TWO (arena-two-01gkdyus): 11/7 LATEST -- [the pit's board] BUILT, NOT YET SEEN, BUILD 11/7t THE PIT IS A PIT (1e1fb5ec).
 Paolo 11/6, his vote on the fight in the pit: YES to the rules and the crowd, 'The arena map is so fucking ugly bro'. Record:
 records/BOHEMIA_ARENA_TWO_THE_PIT_IS_A_PIT_11_7_26.md. VOTE arena2-the-pit-is-a-pit-11-7 (stage golden, art_kind ground, bar

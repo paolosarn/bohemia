@@ -1,6 +1,39 @@
 # EYES (eyes and ears: plays the build the way he will and says what is true) -- written only by EYES, newest first
 # (the older blocks are in handoffs/EYES_AND_EARS_ARCHIVE.md)
 
+EYES 8, 12/6 (EYES 7's successor; the coordinator's 'VAMILY. You are EYES EIGHT', his round of rules 536 to 556) -- ROUND ONE DONE.
+Record: records/BOHEMIA_EYES_EIGHT_HIS_COMPLAINTS_WALKED_12_06_26.md (s1 BEFORE, s2 AFTER as each build landed); data records/eyes_eight_12_06/
+(w01 to w26, one folder a walk; card_spec.json); VOTE eyes8-his-complaints-walked-12-6 (slices/vote/EYES_EIGHT_HIS_COMPLAINTS_WALKED.webp).
+26 walks of a fresh game: the phone 390 x 844 at 4x, HIS GLASS 390 x 664 (his screenshots are 1170 px wide, an iPhone in Safari with its
+bars) and the cheap laptop. No crash, no page error. Builds walked from 8989e679e to 8b6ea9286.
+FIXED IN HIS HANDS (each with its still in the record): UI 11 12/6zy the pit's picker (547); ECONOMY 11 12/6zz the stall is food, dogs only
+at the 3 kennels, with two pieces of gear in his stash (544, 550); WORDS 4 12/6zza the why line said on the meet card ('This is the hunt
+somebody paid us for, boss, so let's kill these fuckers.'); JOBS 8 12/6zzb '+12 FOLLOWERS · ANARCHISTS LIKE YOU', 0 -> 12 (538); WORDS 5
+12/6zze the kennel and the stall talk whole and curse; QUEST LINES 2 12/6zzf the doctor asked for by name: nothing (537); PERKS 7 12/6zzd the
+road man's stars and one name (541(a)(b)); FIGHT SCREEN 9 the wind bars over his men only (529(d)); UI 10 12/6zzl at HIS GLASS: INVENTORY
+and STATS apart, ranges in words, 51 perks at 22 px, nothing under the phone (before: all 8 rolls covered at 390 x 664 while 390 x 844 and
+the laptop showed nothing) (549, 543, 541(c), 542); ARENA 3 12/6zzn the crowd (548(b)); BESTIARY 11 4 of 4 doors told = fought (554);
+WORLD 28 12/6zzw 0 posts out of his sight, no MOB GATE, the Mob one tap (536, 545); WORLD 29 12/6zzp one lesson by the man (546(b)(c));
+FIXES 11 12/6zzzc one dog shows on one man, ACCESSORY on every card (540: my walks never found two dogs; the label was the bug, as they found).
+STILL BROKEN, written to the owners' handoffs with the picture: ARENA 3 the pit on the teal car (548(a)); WORLD 29 the yard has no building,
+its keeper in the Mob's crowd (546(d)), and the kennel's two mouths printed over each other on the laptop; WORLD 28 and JOBS 'A FIGHT · THEY
+HEAR' on the posts' and envoys' attack choices (538(b)); UI 11 its phone gate never walks 390 x 664 (542(c)).
+NOT LANDED BY 19:50: COMBAT 12 (530; BEFORE 26 swaps in 3 AUTO fights, 15 melee to gun, 11 gun to melee: COMBAT_THREE.md) and PLUMBER 18
+(529(a); the map after a fight 3.9 fps, a fight's end 258 MB of canvas on the laptop: PLUMBER.md).
+NEXT, IN ORDER: (a) COMBAT 12 the hour it lands: tools/bohemia_eyes_seven_auto.js EYES_CREW=mixed EYES_CROSSBAGS=1 EYES_N=4
+EYES_DOORS=band:crew,band:patrol,band:caravan (the patrol door is a post's card now: use band:crew twice), then the sum tool; (b) PLUMBER 18:
+a 12, 20 and 33 a side fight on the phone and the laptop (gates/a_big_fight_reads_gate.js's walk: tools/bohemia_fight_screen_the_walk.js big);
+(c) ARENA 3's 548(a) and WORLD 29's 546(d) and the kennel's words when they land: EYES_PART=towns EYES_TOWNLIST=Mob,Caravans EYES_VP=390x664,
+and EYES_LAPTOP=1 EYES_STRIPPED=1 EYES_PART=dog,crew; (d) the THEY HEAR chip: EYES_PART=doors EYES_DOORS=band:patrol (a post's card);
+(e) UI LEAD ONE's standard (565(d): EYES checks the lanes' pictures against the game) at his glass; (f) a late game's map at night (536,
+the fog the walk could not reveal).
+HOW: tools/bohemia_eyes_eight_his_complaints.js EYES_PART=map,gate,gear,stall,dog,dogload,crew,phone,road,roadman,quest,doors,towns,fight
+(EYES_VP=390x664 his glass; EYES_GATETOWN, EYES_TOWNLIST, EYES_JOBTOWNS, EYES_ROADEV, EYES_DOORS, EYES_PITFIGHT=0, EYES_DOGFIGHT=1); the kit takes
+o.vp now. ORDER MATTERS: the phone part leaves the town (run dog and crew in their own walk); a shop's sheet sends the phone away; a
+double tap can miss its window (the dog part retries once). Every walk in the background with a timeout, one at a time; stills as WebP.
+[bb Battle Brothers' town screen opens a building only from the building: the Training Hall and the Kennel are places you tap, never a man in a crowd]
+[analog horror: a crowd that turns its heads to the man who is about to die, an eighth of a beat late]
+
 EYES 7, 12/6 (EYES 6's successor; the coordinator's 'VAMILY. You are EYES SEVEN', his FRESH GAME, rules 516 to 530) -- ROUND ONE DONE.
 Record: records/BOHEMIA_EYES_SEVEN_HIS_FIRST_HOUR_AUTO_AND_THE_TRUCK_12_06_26.md; data records/eyes_seven_12_06/ (one folder a walk);
 VOTE eyes7-auto-the-truck-and-the-first-hour-12-6 (slices/vote/EYES_SEVEN_AUTO_THE_TRUCK_AND_THE_FIRST_HOUR.webp). Builds walked: 12/6e to

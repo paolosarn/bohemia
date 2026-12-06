@@ -153,6 +153,9 @@ const HAS = (p) => PART.split(',').indexOf(p) >= 0;
       note.dog.via = via; note.dog.buyButton = buy && buy.t;
       if (buy) { await tap(buy); await wait(220); await tap(buy); await wait(2000); }
       note.dog.said = await sheet();
+      if (buy && /twice to buy/i.test(note.dog.said || '') && !/Sold|on my belt|on your belt/i.test(note.dog.said || '')) {   /* the second tap missed the window: once more, as a thumb would */
+        const s1 = await settle(); const b2 = s1 && (await where(s1.f, '#sbody button, #sbody .act, #sheet button', via === 'kennel' ? 'BUY' : 'DOG|BUY 40|40'));
+        if (b2) { await tap(b2); await wait(150); await tap(b2); await wait(2000); } note.dog.said = await sheet(); note.dog.retried = true; }
       note.dog.wearAfterBuy = await store('bohemia.wear.v1');
       await step('one dog bought with a double tap (' + via + ')', null, null, 0, async () => ({ said: (note.dog.said || '').slice(0, 400) }));
       saveNote(); await closeSheet();
@@ -208,6 +211,32 @@ const HAS = (p) => PART.split(',').indexOf(p) >= 0;
         if (await sheet()) await closeSheet();   /* the shop's sheet the buy left open under the crew screen */
       }
     } catch (e) { log('  crew part threw', String(e).slice(0, 200)); } }
+
+    /* (540) THE DOG AFTER A SAVE AND A LOAD: the page closed and opened again (the title's CONTINUE), then the crew screen read again:
+       every man's belt, and the stores that hold a dog (EYES_PART=dogload, after dog) */
+    if (HAS('dogload')) { try {
+      const stores = async () => page.evaluate(() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const kk = localStorage.key(i); const v = localStorage.getItem(kk) || ''; const n = (v.match(/guard_dog/g) || []).length; if (n) o[kk] = n; } return o; }).catch(() => null);
+      note.dogload = { before: await stores() }; log('  DOG IN THE STORES before the reload', JSON.stringify(note.dogload.before));
+      await page.reload({ waitUntil: 'load', timeout: 120000 }); await wait(6000);
+      const cont = await until(async () => findText('div,button,span', '^CONTINUE$'), 90000);
+      await step('the page opened again: CONTINUE', cont, async () => C() && await C().evaluate(() => typeof LOOP !== 'undefined' && !!LOOP.open).catch(() => false), 90000);
+      await wait(5000); note.dogload.after = await stores();
+      const crewApp = await where(page.mainFrame(), '#bohphone .app[data-app=crew]') || (await settle() && await where((await settle()).f, '#crew'));
+      await step('the crew door after the reload', crewApp, async () => !!k.roster(), 20000);
+      const rf = await until(async () => { const f = k.roster(); return f && await f.evaluate(() => !!window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready).catch(() => false) ? f : null; }, 30000);
+      if (rf) { await wait(1500); note.dogload.crew = await rf.evaluate(() => BohemiaRosterScreen.state.crew.map(m => ({ name: m.name, acc: m.gear ? (m.gear.acc && (m.gear.acc.id || m.gear.acc)) || null : null }))).catch(e => 'THREW ' + e);
+        await step('the crew screen after the reload: whose belt has the dog', null, null, 0, async () => note.dogload.crew);
+        const inv = (await findText('button', '^INVENTORY$')) || (await findText('button', '^(BAG \\d+ ?/ ?\\d+|BAG)$'));
+        if (inv) { await step('INVENTORY after the reload: his belt', inv, null, 0, async () => rf.evaluate(() => [...document.querySelectorAll('[data-slot], .gslot')].map(e => (e.innerText || '').replace(/\s+/g, ' ').trim()).filter(t => /BELT|DOG/i.test(t))).catch(() => null)); }
+        note.dogload.saved = await page.evaluate(() => { try { const c = JSON.parse(localStorage.getItem('bohemia.company.v1') || 'null'); const men = Array.isArray(c) ? c : c && (c.men || c.fighters || c.crew); return men ? men.map(m => ({ name: m.name, acc: m.gear && m.gear.acc ? (m.gear.acc.id || m.gear.acc) : null })) : Object.keys(c || {}); } catch (e) { return 'THREW ' + e; } }).catch(() => null);
+        const done = (await findText('button,div', '^DONE$')) || await where(rf, '#done'); await tap(done); await wait(2000); }
+      saveNote(); log('  THE DOG AFTER A RELOAD', JSON.stringify(note.dogload).slice(0, 700));
+      if (process.env.EYES_DOGFIGHT) { if (await inTown()) { await step('LEAVE', await leaveBtn(), async () => !(await inTown()), 20000); await wait(3000); }
+        await C().evaluate(K.FIRE_DOOR, ['band', 'crew']).catch(() => null); await wait(3000); const eng = await findText('button', '^ENGAGE'); if (eng) { await tap(eng); await wait(3000); }
+        const ff = await until(async () => { const f = await k.fightNow(); return f && await f.evaluate(() => typeof FIGHT !== 'undefined' && !!FIGHT.S && FIGHT.S.units.length > 0).catch(() => false) ? f : null; }, 40000);
+        if (ff) { await wait(2000); note.dogload.bell = await ff.evaluate(() => FIGHT.S.units.filter(u => u.side === 'you' && !u.staff).map(u => ({ name: u.name, belt: u.belt ? (u.belt.id || JSON.stringify(u.belt).slice(0, 40)) : null, acc: u.acc ? (u.acc.id || u.acc) : null }))).catch(e => 'THREW ' + e);
+          await step('a fight after the reload: who carries a dog', null, null, 0, async () => note.dogload.bell); saveNote(); log('  THE DOG IN THE FIGHT AFTER A RELOAD', JSON.stringify(note.dogload.bell)); } }
+    } catch (e) { log('  dogload part threw', String(e).slice(0, 200)); } }
 
     /* (538, 552, 553) the road's kind choices, SEEDED through the road's own door */
     if (HAS('road') || HAS('quest')) { try {

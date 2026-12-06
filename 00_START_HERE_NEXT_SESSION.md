@@ -202,6 +202,13 @@ towns at once); the hall's keeper says when the next come; the map's plate says 
 when. The stock is ECONOMY SIX's shopClock, read, not copied. One more man at the post stood on the hall's tap spot (taps went to himself): fixed at the
 root. VOTE world19-the-round-of-the-towns-12-1. Gate THE ROUND OF THE TOWNS 8/0. FOR JOBS 3: town_clock.json jobs + BohemiaTownClock.of(). FOR UI FIVE's
 heir: of() is in. FOR UI: phone sideways, the fullest hall's retinue faces off the glass (SCROLLING IS ILLEGAL now really fills the hall; main the same).
+EYES 8 (eyes-eight-01gkdyus): 12/6 -- ROUND ONE DONE: HIS 12/6 COMPLAINTS WALKED THE WAY HE MET THEM, BEFORE AND AFTER EACH BUILD. Its block is
+handoffs/EYES.md. 26 walks (the phone, HIS GLASS 390 x 664, the cheap laptop), no crash. 14 fixed in his hands (UI 10, 11, ECONOMY 11, WORDS 4, 5,
+JOBS 8, QUEST LINES 2, PERKS 7, FIGHT SCREEN 9, ARENA 3's crowd, BESTIARY 11, WORLD 28, WORLD 29's lesson, FIXES 11); still broken and written
+to the owners: the pit on the car (ARENA 3), the yard with no building and the kennel's words piled up on a laptop (WORLD 29), 'A FIGHT · THEY
+HEAR' (WORLD 28, JOBS), UI 11's phone gate never walks 390 x 664; COMBAT 12 and PLUMBER 18 not landed (their BEFORE in their handoffs).
+records/BOHEMIA_EYES_EIGHT_HIS_COMPLAINTS_WALKED_12_06_26.md
+
 EYES 6 (eyes-six-01gkdyuw): 12/5 -- ROUND ONE DONE: THE FULL SWEEP AGAIN AND RULE 515's FIGHT NOTES FROM HIS SEAT. Its block is handoffs/EYES.md.
 About 45 walks on 17 builds (12/4zzt to 12/5q), phone, laptop and the alpha: no crash. Rows 871, 872, 873, 874 SEEN FIXED (the kennel sells a
 dog he can LET GO, the raft's plate opens the raftman); 869 ANSWERED (SOUNDS FIVE); 868 STANDS (the tab 1.5 -> 1.9 GB on the laptop, the gate
