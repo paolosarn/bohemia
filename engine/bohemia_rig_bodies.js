@@ -46,8 +46,11 @@
   var BASE = '../records/target/portrait/rig/crew/';   /* the screens live in slices/; Pages publishes records/target */
   var GBASE = '../records/target/character/rig/';
   var FIG_H = 108;
-  function has(look) { return LOOKS.indexOf(look) >= 0 || !!person(look); }
+  /* THE MAN IS PARTS (CHARACTER TEN, rule 518): the made man's eight standing turns, composed from his own parts on this page */
+  function kitStill(look, turn) { var M = look === 'main' && root.BohemiaManKit; return M && M.ready() ? (M.stills()[TURNS.indexOf(turn) >= 0 ? turn : 'S'] || null) : null; }
+  function has(look) { return LOOKS.indexOf(look) >= 0 || !!person(look) || !!kitStill(look, 'S'); }
   function src(look, turn) {
+    if (look === 'main') return null;   /* the made man is composed, never a file: image() and standing() hand him over */
     if (!has(look)) return null;
     var t = TURNS.indexOf(turn) >= 0 ? turn : 'S';
     if (LOOKS.indexOf(look) < 0) return (root.BOHEMIA_PEOPLE_BASE || PBASE) + look + '/rig_' + t + '.png';   /* a rolled person: his own still */
@@ -62,7 +65,7 @@
     im.addEventListener('error', function () { cb(null); });
     return im;
   }
-  function image(look, turn, cb) { var u = src(look, turn); if (!u) { cb(null); return null; } return load(u, cb); }
+  function image(look, turn, cb) { if (look === 'main') { var k = kitStill(look, turn); cb(k); return k; } var u = src(look, turn); if (!u) { cb(null); return null; } return load(u, cb); }
   function gangLook(look) { var g = String(look || '').replace(/^faction_/, ''); return /^faction_/.test(look) && GANGS.indexOf(g) >= 0 ? g : null; }
   /* a rolled person names his own gang ('town' for the place's people) */
   function gangOf(look) { var p = person(look); return p ? p.gang : gangLook(look); }
@@ -100,6 +103,7 @@
   }
   var STAND = {};
   function standing(look, turn) {
+    if (look === 'main') { var k = kitStill(look, turn); return k ? { im: k, foot: k.foot, mid: k.mid } : null; }
     var P = person(look), g = !P && gangLook(look); if (!g && !P) return null;
     var t = TURNS.indexOf(turn) >= 0 ? turn : 'S';
     var u = P ? (root.BOHEMIA_PEOPLE_BASE || PBASE) + look + '/rig_' + t + '.png' : (root.BOHEMIA_RIG_GANGS_BASE || GBASE) + g + '/rig_' + t + '.png', e = STAND[u];

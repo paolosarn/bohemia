@@ -37,7 +37,10 @@
     if (!ROLLED) { var M = root.BOHEMIA_PEOPLE_MIX; if (!M) return /^person_[a-z]+_\d+$/.test(String(look)); ROLLED = {}; M.people.forEach(function (p) { ROLLED[p.look] = 1; }); }
     return ROLLED[look] === 1;
   }
-  function has(look) { return LOOKS.indexOf(look) >= 0 || rolled(look); }
+  /* THE MAN IS PARTS (CHARACTER TEN, rule 518): the made man, 'main', talks with the face composed from his own parts
+     (engine/bohemia_man_kit.js); until his parts are put together on this page he has no face here, never a stranger's */
+  function made(look) { var M = look === 'main' && root.BohemiaManKit; return !!(M && M.ready()); }
+  function has(look) { return LOOKS.indexOf(look) >= 0 || rolled(look) || made(look); }
   /* RUN TWO [every speaker has a face], 10/18: a look PORTRAIT adds to its manifest wears its face the moment the file
      says so (the faction looks the street wears are next on PORTRAIT's board) */
   function ready(cb) { if (READ) { if (cb) cb(); } else if (cb) WAIT.push(cb); }
@@ -51,6 +54,7 @@
   }
   function src(look, key, size) {
     if (!has(look)) return null;
+    if (look === 'main') return root.BohemiaManKit.faceSrc(key, size || SIZE);
     var file = (key || 'rest') + '_' + ((size || SIZE) > 64 ? 128 : 64) + '.png';
     if (LOOKS.indexOf(look) < 0) return (root.BOHEMIA_PEOPLE_BASE || PBASE) + look + '/face/' + file;
     return (root.BOHEMIA_CREW_FACES_BASE || BASE) + look + '/' + file;

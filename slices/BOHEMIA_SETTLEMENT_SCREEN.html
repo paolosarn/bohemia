@@ -394,6 +394,8 @@ html body #sheet .hire .hstats span.up{color:#0f2a06;font-weight:bold}html body 
 <script src="../engine/bohemia_livingmap.js"></script>  <!-- RUN TWO [the bar names the news]: the map's own dice for every town (traitsFor), so the news is what you find there -->
 <script src="bohemia_bar_news.js"></script>  <!-- RUN TWO [the bar names the news]: the keeper's free one, a true thing from a town near here (ECONOMY day 75) -->
 <script src="../engine/bohemia_people_mix.js"></script>  <!-- RUN TWO [no two people alike]: the valley's 116 rolled people, every piece CHARACTER made -->
+<script src="../engine/bohemia_man_kit.js"></script>
+<script src="../engine/bohemia_main_man.js"></script>  <!-- CHARACTER TEN (rule 518(d)): the barber opens the same chair -->  <!-- CHARACTER TEN (rule 518): the made man, composed from his parts -->
 <script src="../engine/bohemia_rig_bodies.js"></script>  <!-- RUN TWO [the 3D models on your screens]: every person in the place is a 3D model (rule 121e) -->
 <script src="../engine/bohemia_wear.js"></script>  <!-- __THE_ARMOUR_HE_WEARS_SHOWS__ (CHARACTER, rule 272): your men wear their helmets and body armour here -->
 <script src="../engine/bohemia_let_go.js"></script>  <!-- PLUMBER 13 12/4 (rule 507): a screen put away frees what it drew (townLetGo) -->
@@ -4679,7 +4681,7 @@ function idlePerson(p, now, k, s, H){   /* his idle picture as a draw, laid in d
 var LEAD = {look:null, x:null, y:null, path:null, seg:1, walkT:0, face:0, want:0, turnT:0, goal:null, since:0, im:null, file:null, lift:0, liftFrom:0, liftTo:0, liftT0:0, last:0, hidden:false};
 var LEAD_DIRS = ['S','SE','E','NE','N','NW','W','SW'];
 function leadRig(){
-  if(!HIRE.rig && !LEAD.asked){ LEAD.asked = true; fetch('fight_rig/fight_rig.json').then(function(r){ return r.json(); }).then(function(j){ if(!HIRE.rig) HIRE.rig = j; }).catch(function(){}); }
+  if(!HIRE.rig && !LEAD.asked){ LEAD.asked = true; fetch('fight_rig/fight_rig.json').then(function(r){ return r.json(); }).then(function(j){ if(!HIRE.rig) HIRE.rig = rigIndex(j); }).catch(function(){}); }
   return HIRE.rig;
 }
 /* who leads: YOU while he is in the company (the main character never dies, the third votes), else its highest level */
@@ -6102,9 +6104,12 @@ var STAT_SHORT = {hp:'HP', fatigue:'FAT', resolve:'RES', initiative:'INI', melee
    his price; and his night, the crew's one bill (records/target/bb/nightly_bill.json, charged by the map at nightfall); and
    (10/24, [the trait before you hire]) his one trait in plain words, read off the wiki's own pages, below. */
 var HIRE = {rig:null, bill:null, roster:false, figs:[], on:false};
+/* THE TOWN'S RIG INDEX, as it lands (the lead's and the hall's): the made man's look taught to it (CHARACTER TEN, rule 518: his sheet
+   is composed from his parts by engine/bohemia_man_kit.js, never a file) */
+function rigIndex(j){ try{ if(window.BohemiaManKit) BohemiaManKit.intoFight(j); }catch(e){} return j; }
 function hireLoad(){
   if(HIRE.asked) return; HIRE.asked = true;
-  fetch('fight_rig/fight_rig.json').then(function(r){ return r.json(); }).then(function(j){ HIRE.rig = j; if(S.open === 'hall') openB('hall'); }).catch(function(){});
+  fetch('fight_rig/fight_rig.json').then(function(r){ return r.json(); }).then(function(j){ HIRE.rig = rigIndex(j); if(S.open === 'hall') openB('hall'); }).catch(function(){});
   fetch('../records/target/bb/nightly_bill.json').then(function(r){ return r.json(); }).then(function(j){ var v = j && j.per_man_per_night; HIRE.bill = +((v && v.value != null) ? v.value : v) || null; if(S.open === 'hall') openB('hall'); }).catch(function(){});
   if(!window.BohemiaRoster) HIRE.rosterFailed = true;
   if(window.BohemiaRoster) BohemiaRoster.load(null, {people:false}).then(function(){ HIRE.roster = true; if(S.open === 'hall') openB('hall');
@@ -6920,10 +6925,14 @@ function openB(k, line){
       post('barber',{opens:r.opens}); shelf();
       openB('barber','Bueno. Tell me what you want.');
       var sb = document.getElementById('sbody').querySelector('.acts'); sb.textContent='';
-      /* the face maker lives in the alpha, two frames up: ask the top window for it (RUN TWO [the barber's door]) */
-      var faceMaker = function(what){ post('barber',{open:what}); try{ if(window.top && window.top !== window) window.top.postMessage({type:'BOHEMIA_OPEN_FACE_MAKER', from:'settlement', what:what}, '*'); }catch(e){} };
-      sb.appendChild(act('Your face', '', function(){ faceMaker('faceEditor'); heard('The face maker opens.'); }));
-      sb.appendChild(act('Your haircut', '12 cuts', function(){ faceMaker('hairBank'); heard('The haircut shelf opens.'); }));
+      /* THE BARBER IS THE SAME SCREEN AS THE START (CHARACTER TEN, VAMILY rule 518(d), rule 263): the chair he made himself in, opened on
+         the man he is now; DONE writes him once (bohemia.main.v1) and every screen puts him together again from his new parts */
+      sb.appendChild(act('The mirror', 'your skin, your cut, your colour, your beard', function(){
+        var top = document; try{ if(window.top && window.top.document) top = window.top.document; }catch(e){}
+        if(!window.BohemiaMainMan){ heard('The mirror is cracked through.'); return; }
+        post('barber',{open:'the mirror'});
+        BohemiaMainMan.make({ doc: top, mode: 'barber', onDone: function(r){ post('barber',{done:r.look, parts:r.parts||null}); heard(r.look==='main' ? 'A new man in the old mirror.' : 'The same man as before.'); } });
+      }));
     }, bats()<1));
   }
   else if(k==='arms' || k==='smith' || k==='armourer'){ shopSheet(k, body, acts, line); }

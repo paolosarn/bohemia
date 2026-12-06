@@ -1,0 +1,1101 @@
+{
+ "version": "kit-12-6",
+ "lane": "character",
+ "rule": "518",
+ "draft": true,
+ "what": "THE MAN IS PARTS: the base (the man with nothing on his head but a buzz), his own hair and the barber's cuts, beards and marks as layers on the one rig; engine/bohemia_man_kit.js composes them",
+ "res": 210,
+ "ground_screen": [
+  105.0,
+  154.01999999999998
+ ],
+ "body_box": [
+  36,
+  42,
+  174,
+  203
+ ],
+ "face_box": [
+  32,
+  21,
+  188,
+  218
+ ],
+ "facings": [
+  "N",
+  "NE",
+  "E",
+  "SE",
+  "S",
+  "SW",
+  "W",
+  "NW"
+ ],
+ "dirs": [
+  "S",
+  "SE",
+  "E",
+  "NE",
+  "N",
+  "NW",
+  "W",
+  "SW"
+ ],
+ "clips": {
+  "Stand": 1,
+  "Anim_0": 6,
+  "Aim": 3,
+  "Swing": 3,
+  "Hit": 2,
+  "Fall": 3,
+  "Carry": 1,
+  "CarryWalk": 6
+ },
+ "body_frames": [
+  "N",
+  "NE",
+  "E",
+  "SE",
+  "S",
+  "SW",
+  "W",
+  "NW",
+  "Stand_N_k00",
+  "Stand_NE_k00",
+  "Stand_E_k00",
+  "Stand_SE_k00",
+  "Stand_S_k00",
+  "Stand_SW_k00",
+  "Stand_W_k00",
+  "Stand_NW_k00",
+  "Anim_0_N_k00",
+  "Anim_0_N_k01",
+  "Anim_0_N_k02",
+  "Anim_0_N_k03",
+  "Anim_0_N_k04",
+  "Anim_0_N_k05",
+  "Anim_0_NE_k00",
+  "Anim_0_NE_k01",
+  "Anim_0_NE_k02",
+  "Anim_0_NE_k03",
+  "Anim_0_NE_k04",
+  "Anim_0_NE_k05",
+  "Anim_0_E_k00",
+  "Anim_0_E_k01",
+  "Anim_0_E_k02",
+  "Anim_0_E_k03",
+  "Anim_0_E_k04",
+  "Anim_0_E_k05",
+  "Anim_0_SE_k00",
+  "Anim_0_SE_k01",
+  "Anim_0_SE_k02",
+  "Anim_0_SE_k03",
+  "Anim_0_SE_k04",
+  "Anim_0_SE_k05",
+  "Anim_0_S_k00",
+  "Anim_0_S_k01",
+  "Anim_0_S_k02",
+  "Anim_0_S_k03",
+  "Anim_0_S_k04",
+  "Anim_0_S_k05",
+  "Anim_0_SW_k00",
+  "Anim_0_SW_k01",
+  "Anim_0_SW_k02",
+  "Anim_0_SW_k03",
+  "Anim_0_SW_k04",
+  "Anim_0_SW_k05",
+  "Anim_0_W_k00",
+  "Anim_0_W_k01",
+  "Anim_0_W_k02",
+  "Anim_0_W_k03",
+  "Anim_0_W_k04",
+  "Anim_0_W_k05",
+  "Anim_0_NW_k00",
+  "Anim_0_NW_k01",
+  "Anim_0_NW_k02",
+  "Anim_0_NW_k03",
+  "Anim_0_NW_k04",
+  "Anim_0_NW_k05",
+  "Aim_N_k00",
+  "Aim_N_k01",
+  "Aim_N_k02",
+  "Aim_NE_k00",
+  "Aim_NE_k01",
+  "Aim_NE_k02",
+  "Aim_E_k00",
+  "Aim_E_k01",
+  "Aim_E_k02",
+  "Aim_SE_k00",
+  "Aim_SE_k01",
+  "Aim_SE_k02",
+  "Aim_S_k00",
+  "Aim_S_k01",
+  "Aim_S_k02",
+  "Aim_SW_k00",
+  "Aim_SW_k01",
+  "Aim_SW_k02",
+  "Aim_W_k00",
+  "Aim_W_k01",
+  "Aim_W_k02",
+  "Aim_NW_k00",
+  "Aim_NW_k01",
+  "Aim_NW_k02",
+  "Swing_N_k00",
+  "Swing_N_k01",
+  "Swing_N_k02",
+  "Swing_NE_k00",
+  "Swing_NE_k01",
+  "Swing_NE_k02",
+  "Swing_E_k00",
+  "Swing_E_k01",
+  "Swing_E_k02",
+  "Swing_SE_k00",
+  "Swing_SE_k01",
+  "Swing_SE_k02",
+  "Swing_S_k00",
+  "Swing_S_k01",
+  "Swing_S_k02",
+  "Swing_SW_k00",
+  "Swing_SW_k01",
+  "Swing_SW_k02",
+  "Swing_W_k00",
+  "Swing_W_k01",
+  "Swing_W_k02",
+  "Swing_NW_k00",
+  "Swing_NW_k01",
+  "Swing_NW_k02",
+  "Hit_N_k00",
+  "Hit_N_k01",
+  "Hit_NE_k00",
+  "Hit_NE_k01",
+  "Hit_E_k00",
+  "Hit_E_k01",
+  "Hit_SE_k00",
+  "Hit_SE_k01",
+  "Hit_S_k00",
+  "Hit_S_k01",
+  "Hit_SW_k00",
+  "Hit_SW_k01",
+  "Hit_W_k00",
+  "Hit_W_k01",
+  "Hit_NW_k00",
+  "Hit_NW_k01",
+  "Fall_N_k00",
+  "Fall_N_k01",
+  "Fall_N_k02",
+  "Fall_NE_k00",
+  "Fall_NE_k01",
+  "Fall_NE_k02",
+  "Fall_E_k00",
+  "Fall_E_k01",
+  "Fall_E_k02",
+  "Fall_SE_k00",
+  "Fall_SE_k01",
+  "Fall_SE_k02",
+  "Fall_S_k00",
+  "Fall_S_k01",
+  "Fall_S_k02",
+  "Fall_SW_k00",
+  "Fall_SW_k01",
+  "Fall_SW_k02",
+  "Fall_W_k00",
+  "Fall_W_k01",
+  "Fall_W_k02",
+  "Fall_NW_k00",
+  "Fall_NW_k01",
+  "Fall_NW_k02",
+  "Carry_N_k00",
+  "Carry_NE_k00",
+  "Carry_E_k00",
+  "Carry_SE_k00",
+  "Carry_S_k00",
+  "Carry_SW_k00",
+  "Carry_W_k00",
+  "Carry_NW_k00",
+  "CarryWalk_N_k00",
+  "CarryWalk_N_k01",
+  "CarryWalk_N_k02",
+  "CarryWalk_N_k03",
+  "CarryWalk_N_k04",
+  "CarryWalk_N_k05",
+  "CarryWalk_NE_k00",
+  "CarryWalk_NE_k01",
+  "CarryWalk_NE_k02",
+  "CarryWalk_NE_k03",
+  "CarryWalk_NE_k04",
+  "CarryWalk_NE_k05",
+  "CarryWalk_E_k00",
+  "CarryWalk_E_k01",
+  "CarryWalk_E_k02",
+  "CarryWalk_E_k03",
+  "CarryWalk_E_k04",
+  "CarryWalk_E_k05",
+  "CarryWalk_SE_k00",
+  "CarryWalk_SE_k01",
+  "CarryWalk_SE_k02",
+  "CarryWalk_SE_k03",
+  "CarryWalk_SE_k04",
+  "CarryWalk_SE_k05",
+  "CarryWalk_S_k00",
+  "CarryWalk_S_k01",
+  "CarryWalk_S_k02",
+  "CarryWalk_S_k03",
+  "CarryWalk_S_k04",
+  "CarryWalk_S_k05",
+  "CarryWalk_SW_k00",
+  "CarryWalk_SW_k01",
+  "CarryWalk_SW_k02",
+  "CarryWalk_SW_k03",
+  "CarryWalk_SW_k04",
+  "CarryWalk_SW_k05",
+  "CarryWalk_W_k00",
+  "CarryWalk_W_k01",
+  "CarryWalk_W_k02",
+  "CarryWalk_W_k03",
+  "CarryWalk_W_k04",
+  "CarryWalk_W_k05",
+  "CarryWalk_NW_k00",
+  "CarryWalk_NW_k01",
+  "CarryWalk_NW_k02",
+  "CarryWalk_NW_k03",
+  "CarryWalk_NW_k04",
+  "CarryWalk_NW_k05"
+ ],
+ "face_frames": [
+  "portrait_S",
+  "portrait_SE",
+  "portrait_SW",
+  "portrait_S_A",
+  "portrait_S_E",
+  "portrait_S_O",
+  "portrait_S_M"
+ ],
+ "face": {
+  "head_px": 128,
+  "res": 218
+ },
+ "codes": {
+  "skin": 254,
+  "buzz": 253
+ },
+ "refs": {
+  "skin": "#e0bd9b",
+  "hair": "#a4a39b"
+ },
+ "layers": {
+  "own": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "HIS OWN",
+   "file": "own.webp",
+   "face_file": "own_face.webp",
+   "json": "own.json",
+   "frames": 208
+  },
+  "temple_taper": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "TEMPLE TAPER",
+   "file": "temple_taper.webp",
+   "face_file": "temple_taper_face.webp",
+   "json": "temple_taper.json",
+   "frames": 208
+  },
+  "coil_crown": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "COIL CROWN",
+   "file": "coil_crown.webp",
+   "face_file": "coil_crown_face.webp",
+   "json": "coil_crown.json",
+   "frames": 208
+  },
+  "layered_fall": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "LAYERED FALL",
+   "file": "layered_fall.webp",
+   "face_file": "layered_fall_face.webp",
+   "json": "layered_fall.json",
+   "frames": 208
+  },
+  "dry_taper": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "DRY TAPER",
+   "file": "dry_taper.webp",
+   "face_file": "dry_taper_face.webp",
+   "json": "dry_taper.json",
+   "frames": 208
+  },
+  "deep_taper": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "DEEP TAPER",
+   "file": "deep_taper.webp",
+   "face_file": "deep_taper_face.webp",
+   "json": "deep_taper.json",
+   "frames": 208
+  },
+  "shag": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "SHAG",
+   "file": "shag.webp",
+   "face_file": "shag_face.webp",
+   "json": "shag.json",
+   "frames": 208
+  },
+  "curtain_cut": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "CURTAIN CUT",
+   "file": "curtain_cut.webp",
+   "face_file": "curtain_cut_face.webp",
+   "json": "curtain_cut.json",
+   "frames": 208
+  },
+  "short_ropes": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "SHORT ROPES",
+   "file": "short_ropes.webp",
+   "face_file": "short_ropes_face.webp",
+   "json": "short_ropes.json",
+   "frames": 208
+  },
+  "dust_weave": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "DUST WEAVE",
+   "file": "dust_weave.webp",
+   "face_file": "dust_weave_face.webp",
+   "json": "dust_weave.json",
+   "frames": 208
+  },
+  "razor_skull": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "RAZOR SKULL",
+   "file": "razor_skull.webp",
+   "face_file": "razor_skull_face.webp",
+   "json": "razor_skull.json",
+   "frames": 208
+  },
+  "home_clippers": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "HOME CLIPPERS",
+   "file": "home_clippers.webp",
+   "face_file": "home_clippers_face.webp",
+   "json": "home_clippers.json",
+   "frames": 208
+  },
+  "horseshoe": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "HORSESHOE",
+   "file": "horseshoe.webp",
+   "face_file": "horseshoe_face.webp",
+   "json": "horseshoe.json",
+   "frames": 208
+  },
+  "comb_over": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "COMB OVER",
+   "file": "comb_over.webp",
+   "face_file": "comb_over_face.webp",
+   "json": "comb_over.json",
+   "frames": 208
+  },
+  "grease_back": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "GREASE BACK",
+   "file": "grease_back.webp",
+   "face_file": "grease_back_face.webp",
+   "json": "grease_back.json",
+   "frames": 208
+  },
+  "long_drop": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "LONG DROP",
+   "file": "long_drop.webp",
+   "face_file": "long_drop_face.webp",
+   "json": "long_drop.json",
+   "frames": 208
+  },
+  "spring_curls": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "SPRING CURLS",
+   "file": "spring_curls.webp",
+   "face_file": "spring_curls_face.webp",
+   "json": "spring_curls.json",
+   "frames": 208
+  },
+  "static": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "STATIC",
+   "file": "static.webp",
+   "face_file": "static_face.webp",
+   "json": "static.json",
+   "frames": 208
+  },
+  "half_shave": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "HALF SHAVE",
+   "file": "half_shave.webp",
+   "face_file": "half_shave_face.webp",
+   "json": "half_shave.json",
+   "frames": 208
+  },
+  "box_braids": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "BOX BRAIDS",
+   "file": "box_braids.webp",
+   "face_file": "box_braids_face.webp",
+   "json": "box_braids.json",
+   "frames": 208
+  },
+  "finger_waves": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "FINGER WAVES",
+   "file": "finger_waves.webp",
+   "face_file": "finger_waves_face.webp",
+   "json": "finger_waves.json",
+   "frames": 208
+  },
+  "scorch": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "SCORCH",
+   "file": "scorch.webp",
+   "face_file": "scorch_face.webp",
+   "json": "scorch.json",
+   "frames": 208
+  },
+  "widows_peak": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "WIDOW'S PEAK",
+   "file": "widows_peak.webp",
+   "face_file": "widows_peak_face.webp",
+   "json": "widows_peak.json",
+   "frames": 208
+  },
+  "tonsure": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "TONSURE",
+   "file": "tonsure.webp",
+   "face_file": "tonsure_face.webp",
+   "json": "tonsure.json",
+   "frames": 208
+  },
+  "hermit": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "HERMIT",
+   "file": "hermit.webp",
+   "face_file": "hermit_face.webp",
+   "json": "hermit.json",
+   "frames": 208
+  },
+  "wild_mane": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "WILD MANE",
+   "file": "wild_mane.webp",
+   "face_file": "wild_mane_face.webp",
+   "json": "wild_mane.json",
+   "frames": 208
+  },
+  "bowl_cut": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "BOWL CUT",
+   "file": "bowl_cut.webp",
+   "face_file": "bowl_cut_face.webp",
+   "json": "bowl_cut.json",
+   "frames": 208
+  },
+  "cropped_curls": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "CROPPED CURLS",
+   "file": "cropped_curls.webp",
+   "face_file": "cropped_curls_face.webp",
+   "json": "cropped_curls.json",
+   "frames": 208
+  },
+  "mange": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "MANGE",
+   "file": "mange.webp",
+   "face_file": "mange_face.webp",
+   "json": "mange.json",
+   "frames": 208
+  },
+  "salt_skull": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "SALT SKULL",
+   "file": "salt_skull.webp",
+   "face_file": "salt_skull_face.webp",
+   "json": "salt_skull.json",
+   "frames": 208
+  },
+  "temple_braids": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "TEMPLE BRAIDS",
+   "file": "temple_braids.webp",
+   "face_file": "temple_braids_face.webp",
+   "json": "temple_braids.json",
+   "frames": 208
+  },
+  "slick_drape": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "SLICK DRAPE",
+   "file": "slick_drape.webp",
+   "face_file": "slick_drape_face.webp",
+   "json": "slick_drape.json",
+   "frames": 208
+  },
+  "french_crop": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "FRENCH CROP",
+   "file": "french_crop.webp",
+   "face_file": "french_crop_face.webp",
+   "json": "french_crop.json",
+   "frames": 208
+  },
+  "razor_lines": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "RAZOR LINES",
+   "file": "razor_lines.webp",
+   "face_file": "razor_lines_face.webp",
+   "json": "razor_lines.json",
+   "frames": 208
+  },
+  "stubble": {
+   "row": "beard",
+   "tint": "hair",
+   "label": "STUBBLE",
+   "file": "stubble.webp",
+   "face_file": "stubble_face.webp",
+   "json": "stubble.json",
+   "frames": 168
+  },
+  "full_beard": {
+   "row": "beard",
+   "tint": "hair",
+   "label": "FULL BEARD",
+   "file": "full_beard.webp",
+   "face_file": "full_beard_face.webp",
+   "json": "full_beard.json",
+   "frames": 206
+  },
+  "moustache": {
+   "row": "beard",
+   "tint": "hair",
+   "label": "MOUSTACHE",
+   "file": "moustache.webp",
+   "face_file": "moustache_face.webp",
+   "json": "moustache.json",
+   "frames": 13
+  },
+  "goatee": {
+   "row": "beard",
+   "tint": "hair",
+   "label": "GOATEE",
+   "file": "goatee.webp",
+   "face_file": "goatee_face.webp",
+   "json": "goatee.json",
+   "frames": 114
+  },
+  "chin_strap": {
+   "row": "beard",
+   "tint": "hair",
+   "label": "CHIN STRAP",
+   "file": "chin_strap.webp",
+   "face_file": "chin_strap_face.webp",
+   "json": "chin_strap.json",
+   "frames": 167
+  },
+  "mutton_chops": {
+   "row": "beard",
+   "tint": "hair",
+   "label": "MUTTON CHOPS",
+   "file": "mutton_chops.webp",
+   "face_file": "mutton_chops_face.webp",
+   "json": "mutton_chops.json",
+   "frames": 204
+  },
+  "horseshoe_moustache": {
+   "row": "beard",
+   "tint": "hair",
+   "label": "HORSESHOE MOUSTACHE",
+   "file": "horseshoe_moustache.webp",
+   "face_file": "horseshoe_moustache_face.webp",
+   "json": "horseshoe_moustache.json",
+   "frames": 81
+  },
+  "pencil_moustache": {
+   "row": "beard",
+   "tint": "hair",
+   "label": "PENCIL MOUSTACHE",
+   "file": "pencil_moustache.webp",
+   "face_file": "pencil_moustache_face.webp",
+   "json": "pencil_moustache.json",
+   "frames": 1
+  },
+  "soul_patch": {
+   "row": "beard",
+   "tint": "hair",
+   "label": "SOUL PATCH",
+   "file": "soul_patch.webp",
+   "face_file": "soul_patch_face.webp",
+   "json": "soul_patch.json",
+   "frames": 12
+  },
+  "patchy_beard": {
+   "row": "beard",
+   "tint": "hair",
+   "label": "PATCHY BEARD",
+   "file": "patchy_beard.webp",
+   "face_file": "patchy_beard_face.webp",
+   "json": "patchy_beard.json",
+   "frames": 133
+  },
+  "long_beard": {
+   "row": "beard",
+   "tint": "hair",
+   "label": "LONG BEARD",
+   "file": "long_beard.webp",
+   "face_file": "long_beard_face.webp",
+   "json": "long_beard.json",
+   "frames": 205
+  },
+  "brow_scar": {
+   "row": "mark",
+   "tint": "skin",
+   "label": "BROW SCAR",
+   "file": "brow_scar.webp",
+   "face_file": "brow_scar_face.webp",
+   "json": "brow_scar.json",
+   "frames": 75
+  },
+  "cheek_scar": {
+   "row": "mark",
+   "tint": "skin",
+   "label": "CHEEK SCAR",
+   "file": "cheek_scar.webp",
+   "face_file": "cheek_scar_face.webp",
+   "json": "cheek_scar.json",
+   "frames": 67
+  },
+  "lip_scar": {
+   "row": "mark",
+   "tint": "skin",
+   "label": "LIP SCAR",
+   "file": "lip_scar.webp",
+   "face_file": "lip_scar_face.webp",
+   "json": "lip_scar.json",
+   "frames": 0
+  },
+  "stitched_gash": {
+   "row": "mark",
+   "tint": "skin",
+   "label": "STITCHED GASH",
+   "file": "stitched_gash.webp",
+   "face_file": "stitched_gash_face.webp",
+   "json": "stitched_gash.json",
+   "frames": 14
+  },
+  "cheek_burn": {
+   "row": "mark",
+   "tint": "skin",
+   "label": "CHEEK BURN",
+   "file": "cheek_burn.webp",
+   "face_file": "cheek_burn_face.webp",
+   "json": "cheek_burn.json",
+   "frames": 114
+  }
+ },
+ "rows": {
+  "hair": [
+   "own",
+   "temple_taper",
+   "coil_crown",
+   "layered_fall",
+   "dry_taper",
+   "deep_taper",
+   "shag",
+   "curtain_cut",
+   "short_ropes",
+   "dust_weave",
+   "razor_skull",
+   "home_clippers",
+   "horseshoe",
+   "comb_over",
+   "grease_back",
+   "long_drop",
+   "spring_curls",
+   "static",
+   "half_shave",
+   "box_braids",
+   "finger_waves",
+   "scorch",
+   "widows_peak",
+   "tonsure",
+   "hermit",
+   "wild_mane",
+   "bowl_cut",
+   "cropped_curls",
+   "mange",
+   "salt_skull",
+   "temple_braids",
+   "slick_drape",
+   "french_crop",
+   "razor_lines"
+  ],
+  "beard": [
+   "stubble",
+   "full_beard",
+   "moustache",
+   "goatee",
+   "chin_strap",
+   "mutton_chops",
+   "horseshoe_moustache",
+   "pencil_moustache",
+   "soul_patch",
+   "patchy_beard",
+   "long_beard"
+  ],
+  "mark": [
+   "brow_scar",
+   "cheek_scar",
+   "lip_scar",
+   "stitched_gash",
+   "cheek_burn"
+  ]
+ },
+ "base": {
+  "file": "base.webp",
+  "face_file": "base_face.webp",
+  "cells": "7QLkABwAZgA3AA0AxwV3ABwAaAA6AA0AcAJ3ABcAaQA6AAwA3QQBABkAbAA7AAwAXQcBABwAawA3AAwAvwMBABwAbQA0AAwAiQJ3ABYAaQA6AA0A5QV3ABkAaAA2AA0ACwPkABwAZgA3AA0AAAZ3ABwAaAA6AA0AoQJ3ABcAaQA6AAwA+AQBABkAbAA7AAwAewcBABwAawA3AAwA3QMBABwAbQA0AAwAugJ3ABYAaQA6AA0AHgZ3ABkAaAA2AA0AEwUBACQAbAA4AAoA+wMBABwAbQA6AAwAlgABABgAcgA7AA0AOQUBAB0AbAA3AAoA1QIBAB0AbgA5AAgAAQABAB4AdAA5AAsAsgB3ACQAagAwAAwA9AIBACsAbgA2AAwAegEBADEAbwAxAA4A2AB3ACYAagA3AAwAKQPkACQAZgA0AAwAOQZ3ADMAaAAsAA8AbgZ3ACwAaAAtAA8A0gJ3ADIAaQArAAwAWwFOAT0AYQAlAA8AmgFOAS0AYQAsAA4AQwROASoAXgAxABEA3QbkADkAZAAoABMAAAF3ACoAagAvABAAqwNOASgAXwAuAA0A2AHkADQAZwAoABAAzAfkACQAYwAtABAAyQFOASMAYQA4ABIAnAZ3ADMAaAArABUABgN3ACQAaQAuAA8ATANOARwAYAA0AA4AmQcBABgAawA3ABEA0QZ3AB0AaAA2ABAA7gFOAR0AYQA0ABAA8AZ3AB8AaAAyABQATwPkACQAZgA2AA0AAwFOASsAYgApAA4AWAUBADEAbAAoABAAswcBACYAawAtAA4AGAfkACQAZAAyAAsArQXkADMAZQArABAAAQBOASwAYwAxAAsADQJOATIAYQAtAA4AdQPkAD0AZgAoAA8ALAF3AC0AagAxAAwAiwUBACoAbAAvAAcAtAPkADkAZgApAAsAWwF3ACoAagAxAAoADgLkACgAZwA0AAwALAN3ADQAaQAuAA0AtwUBACQAbAA5AAoAzQABACMAcQAvAAUAOwABADMAcwAsAAkA7wPkABsAZgA6AA0AEQd3ABoAaAA6AAsADATkABsAZgA6AA0ALQd3ACcAaAA6AA0A4gXkACgAZQA3ABAAVgd3ACcAaAA6AA0AYgN3ACwAaQA6AAwAfwd3AC0AaAA1AA0AkAN3ACwAaQA6AAwA3QUBAB4AbAA7AAwAIQMBACAAbgA3AAoA/QUBAB4AbAA7AAwA2wcBABsAawA1AAwAQwMBABoAbgA2AAkAAQB3ABsAawA1AAwAGQQBACgAbQAoAAwArQEBACgAbwArAAoAQwQBACgAbQAoAAwAvgN3ACwAaQAkAA0A7AN3AC0AaQAoAA0AGwR3ACwAaQAkAA0Argd3AB4AaAAxAA0Azgd3ACAAaAAzAA0AAQDkAB4AaAAxAA0ALwBOARcAYwA5ABAAHQYBABoAbAA3AAcAhwF3ABoAagA3AAkAKQTkAB8AZgA4AA8AOQYBACcAbAA8AAkAHgB3ABgAawA7AAoAIQDkADAAaAAyAA0AOALkACkAZwA8AA4AUwDkABoAaAA8AA0AbQQBACsAbQAzAAsADAbkAB0AZQA8ABMAbwDkABkAaAA8ABAAXwMBABcAbgA6AAkASABOARoAYwA5ABQASgTkABoAZgA5ABEA1wEBAB8AbwAzAAoAYwLkACgAZwAnABIASQR3ABgAaQA3ABAAYwR3ADAAaQAoAA0AigDkACkAaAAlAA4AlQR3ABkAaQA1AA0AZgTkACsAZgAsAA8AYgYBABwAbAAyAAkAOAB3ABkAawA1AAoASwVOATIAWQAtABoAKwbkACcAZQAyABIAbwROATIAXgAxABcAVAbkACYAZQA2ABEAfAbkACoAZQAtABAAsAR3AB4AaQA0AA0A+AEBADAAbwAxAAkA0AR3ACUAaQA1AAoA8gABADIAcQArAAYAKgIBACcAbwAxAAgARgEBADIAcAAnAAkAUwIBACYAbwAuAAoAkwTkACoAZgAzABAAtQDkAB4AaAA4AA4AowROATAAXgApABcAPgfkACUAZAAwABEAQQJOASYAYQAzABAA2ACzASgAIwAxAEkAwgVOARoAVQA5AEgAagNOASEAYAA3ABIAUgCzAUIALgAUAEIARQZOAUkASQAYAEsAKgVOAR8AWgA9ABkAkAZOAVIARwAEACsAAgGzAWAAIgAFAFgAfwVOASAAVwA4AB8AZABOAUAAYwAVABAAAQCzAU8AOwASAEUAAQZOASYAUwAxACIAewIBACgAbwAxAAQAKQZOARoATAA3ADgA3gVOASEAVAAyAB8A1QNOAUIAXwA0ABAAiQdOAUkAPwApAEEAoQVOAR8AVgAuABkANQdOAVIAQwA0ACsAZAGzAWAAHgAlAFcACAVOASAAWwAyABMAlgCzAUAALQA1AD8A5AZOAU8ARQApAEsAvwTkABgAZgA6AA0A1QDkACMAaAA6AA0A9wR3ACQAaQA6AAwAgAYBABoAbAA6AAwAUwB3ABgAawA4AAwAmgQBACMAbQAtAAwAHQV3ACQAaQAsAA0A+gDkABoAaAA2AA0AnAYBABgAbAA8AAoAvwQBABwAbQA6AAwAsAABABsAcgA7AA0AtgYBABgAbAA8AAoAeAMBABoAbgA8AAgAIQABABgAdAA9AAsAowF3AC4AagAwAAwAlAMBACkAbgA2AAwApQIBAC4AbwAxAA4A0wF3ACYAagA4AAwA2QTkACoAZgA0AAwAFgHkADMAaAAsAA8ASwHkADEAaAAtAA8AQwV3ADIAaQArAAwAaQJOATsAYQAlAA8ApgJOATMAYQAsAA4A1QROATEAXgAxABEAZQfkADkAZAAoABMA+wF3AB4AagA2ABAAGQROASgAXwAuAA0AjQLkADQAZwAoABAApgBOASgAYwAtABAA2wJOAR8AYQA5ABIAfgHkACQAaAAyABUAdwV3ABgAaQA2AA8AjQNOARwAYAA0AA4AbQB3ABsAawA0ABEApAHkABgAaAA2ABAA/AJOARoAYQA0ABAAvgHkABgAaAA1ABQABQXkAC4AZgAsAA0AMAFOASkAYgArAA4A0AYBAC4AbAArABAAigB3ACYAawAsAA4AoAfkACoAZAAsAAsAqAbkADMAZQArABAA0ABOATEAYwAsAAsAGANOATIAYQAtAA4ANQXkADsAZgAqAA8AGwJ3ADMAagArAAwAAAcBADEAbAAoAAcAcgXkADkAZgApAAsAUAJ3AB4AagA2AAoAwwLkACgAZwA0AAwAkQV3ADQAaQAuAA0AMwcBACgAbAA1AAoAJgEBAB4AcQAyAAUAcAABACQAcwA0AAkA",
+  "face_cells": "AQABAHoArQARABgAfQABAHYArQARABgA9QABAHYArQAVABgAbQEBAHoArQARABgAAQCwAHoArQARABgAfQCwAHoArQARABgA+QCwAHoArQARABgA"
+ },
+ "tiles": {
+  "file": "tiles.webp",
+  "order": [
+   "own",
+   "temple_taper",
+   "coil_crown",
+   "layered_fall",
+   "dry_taper",
+   "deep_taper",
+   "shag",
+   "curtain_cut",
+   "short_ropes",
+   "dust_weave",
+   "razor_skull",
+   "home_clippers",
+   "horseshoe",
+   "comb_over",
+   "grease_back",
+   "long_drop",
+   "spring_curls",
+   "static",
+   "half_shave",
+   "box_braids",
+   "finger_waves",
+   "scorch",
+   "widows_peak",
+   "tonsure",
+   "hermit",
+   "wild_mane",
+   "bowl_cut",
+   "cropped_curls",
+   "mange",
+   "salt_skull",
+   "temple_braids",
+   "slick_drape",
+   "french_crop",
+   "razor_lines",
+   "stubble",
+   "full_beard",
+   "moustache",
+   "goatee",
+   "chin_strap",
+   "mutton_chops",
+   "horseshoe_moustache",
+   "pencil_moustache",
+   "soul_patch",
+   "patchy_beard",
+   "long_beard",
+   "brow_scar",
+   "cheek_scar",
+   "lip_scar",
+   "stitched_gash",
+   "cheek_burn"
+  ],
+  "cells": "QQMBAH8AgwARABQAAQAzAXMAXQAVABQAjAC3AJIAeAAFAAAAowEBAJMAqAAFAA8A5wEzAXMAWAAVABEAXAIzAXMAWAAVABEAAQCSAYgAVgAKABUAHAO3AIMAXwANABQAYgEzAYMAWQANABUAHwK3AHMAdgAVABUA7QDqAXMAUgAVABcA5wKSAXUAVQAUABYAUwLqAXcAOAATADMAiwCSAXkAVgASABYA0QIzAXYAVwATABMAlgABAIcAsQALABQAAQC3AIkAegAKABMAlAK3AIYAagAQAA8AIAG3AHsAeAAVAA8AHwEBAIIArQANABYASQMzAXoAVwARABQABgGSAXYAVgATABUAXgOSAXcAVQATABUAfgGSAXcAVgATABYAnQG3AIAAeAAOADYAAQABAJMAtAAEABEA9wGSAXcAVgATABMA6wAzAXUAWgAUABAAAQDqAXUAVAAUABYAYgHqAXMAQwAVACYAOAIBAIgApAAKABQAwgIBAH0AjAAQABUAcAKSAXUAVgAUABQAeADqAXMAVAAVABUAzALqAXMAMwAYAGQA1wHqAXoAPQAVAF8AkgFAAiUABQA8AHgAAgFAAiUAIgA8AHgAQQPqAWwALwAYAGoAbgBAAnIALQAVAGgAKQFAAiUAGQA8AHcAwgFAAhoAAgBBAHgAuQFAAgcABQBLAIkAAQBAAmsALwAZAGoAdgAzAXMAXAAVAGkAZAFAAgkAFwA6AEcAUAFAAhIAGABcAGAAbwFAAgUAEwBJAHYAdgFAAhoADQA8AEIA4gBAAh4AJAAoAFkA"
+ },
+ "skins": [
+  {
+   "id": "chalk",
+   "label": "CHALK",
+   "hex": "#e0bd9b",
+   "step": [
+    "skin_light",
+    3
+   ]
+  },
+  {
+   "id": "fair",
+   "label": "FAIR",
+   "hex": "#cbab8a",
+   "step": [
+    "skin_deep",
+    4
+   ]
+  },
+  {
+   "id": "olive",
+   "label": "OLIVE",
+   "hex": "#cda073",
+   "step": [
+    "skin_mid",
+    3
+   ]
+  },
+  {
+   "id": "pale",
+   "label": "PALE",
+   "hex": "#c99a7c",
+   "step": [
+    "skin_light",
+    2
+   ]
+  },
+  {
+   "id": "tan",
+   "label": "TAN",
+   "hex": "#9e7659",
+   "step": [
+    "skin_deep",
+    3
+   ]
+  },
+  {
+   "id": "bronze",
+   "label": "BRONZE",
+   "hex": "#a8704c",
+   "step": [
+    "skin_mid",
+    2
+   ]
+  },
+  {
+   "id": "brown",
+   "label": "BROWN",
+   "hex": "#7d584a",
+   "step": [
+    "skin_light",
+    1
+   ]
+  },
+  {
+   "id": "deep",
+   "label": "DEEP",
+   "hex": "#6a4230",
+   "step": [
+    "skin_deep",
+    2
+   ]
+  },
+  {
+   "id": "ebony",
+   "label": "EBONY",
+   "hex": "#683d2c",
+   "step": [
+    "skin_mid",
+    1
+   ]
+  },
+  {
+   "id": "onyx",
+   "label": "ONYX",
+   "hex": "#4c322c",
+   "step": [
+    "skin_light",
+    0
+   ]
+  }
+ ],
+ "hair_colours": [
+  {
+   "id": "black",
+   "label": "BLACK",
+   "hex": "#141313",
+   "step": [
+    "cloth_black",
+    0
+   ]
+  },
+  {
+   "id": "dyed_black",
+   "label": "DYED BLACK",
+   "hex": "#1d1b1b",
+   "step": [
+    "cloth_black",
+    1
+   ]
+  },
+  {
+   "id": "brown",
+   "label": "BROWN",
+   "hex": "#4c270e",
+   "step": [
+    "clay_mustard",
+    0
+   ]
+  },
+  {
+   "id": "auburn",
+   "label": "AUBURN",
+   "hex": "#5f2617",
+   "step": [
+    "clay_rust",
+    1
+   ]
+  },
+  {
+   "id": "light_brown",
+   "label": "LIGHT BROWN",
+   "hex": "#7d4d1d",
+   "step": [
+    "clay_mustard",
+    1
+   ]
+  },
+  {
+   "id": "grey",
+   "label": "GREY",
+   "hex": "#666360",
+   "step": [
+    "tape_grey",
+    1
+   ]
+  },
+  {
+   "id": "sand",
+   "label": "SAND",
+   "hex": "#786348",
+   "step": [
+    "tape_masking",
+    1
+   ]
+  },
+  {
+   "id": "bleach",
+   "label": "BLEACH",
+   "hex": "#b8a886",
+   "step": [
+    "clay_bone",
+    2
+   ]
+  },
+  {
+   "id": "platinum",
+   "label": "PLATINUM",
+   "hex": "#efe9ca",
+   "step": [
+    "clay_bone",
+    4
+   ]
+  }
+ ],
+ "own": {
+  "skin": "chalk",
+  "colour": "platinum",
+  "hair": "own"
+ },
+ "fight": {
+  "look": "you",
+  "w": 144,
+  "h": 161,
+  "foot": [
+   66,
+   110
+  ],
+  "cols": [
+   "stand",
+   "walk@0",
+   "walk@1",
+   "walk@2",
+   "walk@3",
+   "walk@4",
+   "walk@5",
+   "aim@0",
+   "aim@1",
+   "aim@2",
+   "swing@0",
+   "swing@1",
+   "swing@2",
+   "hit@0",
+   "hit@1",
+   "fall@0",
+   "fall@1",
+   "fall@2",
+   "carry@0",
+   "carrywalk@0",
+   "carrywalk@1",
+   "carrywalk@2",
+   "carrywalk@3",
+   "carrywalk@4",
+   "carrywalk@5"
+  ],
+  "dirs": [
+   "S",
+   "SE",
+   "E",
+   "NE",
+   "N",
+   "NW",
+   "W",
+   "SW"
+  ],
+  "rim": [
+   16,
+   11,
+   6,
+   230
+  ],
+  "origin": [
+   3,
+   2
+  ],
+  "iou": 0.9997,
+  "shift": [
+   0,
+   0
+  ],
+  "how": "a fight cell pixel (cx, cy) is the kit body box pixel (cx + origin[0], cy + origin[1])"
+ },
+ "idles": [],
+ "bytes": 2782552
+}

@@ -28,6 +28,7 @@
 <script src="vote/ANIMATION_THE_AURA.js"></script>
 <!-- __EVERYBODY_IDLES__ (ANIMATION [everybody idles], rule 130(a), Paolo 10/23: 'everyone's standing still... looking like a chess man'): a waiting man breathes and idles -->
 <script src="../engine/bohemia_idles.js"></script>
+<script src="../engine/bohemia_man_kit.js"></script>  <!-- CHARACTER TEN (rule 518): the made man, composed from his parts -->
 <!-- __THE_CRAWL__ (ANIMATION [the crawl], rule 390, Paolo 11/4: 'a fucked up scary sad murders type of crawl'): a man struck down who lives drags himself away -->
 <script src="../engine/bohemia_crawl.js"></script>
 <script src="../engine/bohemia_wear.js"></script>  <!-- __THE_ARMOUR_HE_WEARS_SHOWS__ (CHARACTER, rule 272): his helmet and body armour drawn on him -->
@@ -564,6 +565,7 @@ function loadAll() {
       DB.rules = a[0]; DB.ours = a[1]; DB.ai = a[2]; DB.enemies = a[3]; DB.weapons = a[4];
       DB.armor = a[5]; DB.injuries = a[6]; DB.backgrounds = a[7]; DB.ground = a[8];
       DB.perks = a[9]; DB.perkNames = a[10]; DB.rig = a[11]; DB.wlines = a[12];
+      if (window.BohemiaManKit) BohemiaManKit.intoFight(DB.rig);   /* THE MAN IS PARTS (CHARACTER TEN, rule 518): the made man's look, his sheet composed from his parts */
       DB.groundEffects = a[13]; DB.boardKinds = a[14]; DB.beastAttacks = a[15];
       DB.armorTiers = a[16]; DB.shapes = a[17]; DB.racial = a[18]; DB.graveyard = a[19];
       DB.traits = a[20];
@@ -7865,6 +7867,7 @@ function packedIndex() {
 }
 /* the sheet's atlas when it is cut from the sheet on the server now; null sends the caller to the whole sheet */
 function packedLoad(s) {
+  if (window.BohemiaManKit && s === 'fight_rig/' + BohemiaManKit.LOOK + '.webp') return BohemiaManKit.fightSheet(PackedSheet, new URL(s, location.href).href);   /* the made man: composed, never a file */
   const name = s.slice('fight_rig/'.length), stem = name.replace(/\.[a-z]+$/, '');
   return packedIndex().then(function (ix) {
     const e = ix && ix[name]; if (!e) return null;
@@ -13641,6 +13644,7 @@ function roundsMark(v, X, top, now) {
    so a card painted before his strip arrived is painted again when it does (MEASURED on the demo: RAUL's card an empty frame all
    fight, drawn once at the first frame) */
 function faceCell(v) {
+  if (v && window.BohemiaManKit && v.look === BohemiaManKit.LOOK && BohemiaManKit.ready()) { const k = BohemiaManKit.faceCanvas(DB.rig.faces.size); if (k) return { fi: 0, img: k }; }   /* the made man's own face */
   const F = DB.rig.faces, fk = lookOf(v) === DB.rig.looks[v.look] ? v.look : F.order[0];
   let fi = F.order.indexOf(fk), img = UI.imgs['fight_rig/' + F.file];
   if (fi < 0) (F.more || []).some(function (M) { const j = M.order.indexOf(fk); if (j < 0) return false; fi = j; img = UI.imgs['fight_rig/' + M.file]; return true; });

@@ -1,9 +1,12 @@
-/* THE BARBER'S DOOR GATE (RUN TWO, row [the barber's door], 10/16/26).
+/* THE BARBER'S DOOR GATE (RUN TWO, row [the barber's door], 10/16/26; RE-AIMED 12/6 by CHARACTER TEN to VAMILY rule 518(d)).
    His third votes (37i) and his 9/27 note: 'you can only customize your face and portrait at the barber in the
-   settlement menu.' On his phone's profile, in the REAL alpha: the settlement screen sits inside it (as the city does,
-   a frame below the top); every tier's picture has the barber as a building; tap it, sit in the chair (one battery),
-   tap 'Your face' and the alpha's face maker opens on its own tab with PORTRAIT's sliders (every dial a slider) and the
-   haircut shelf; 'Your haircut' opens the same. Nothing else in the settlement opens it.
+   settlement menu.' AMENDED 12/6 (rule 518(d), 'the barber is the same screen later', rule 263): the barber's chair opens THE
+   SAME MAKER he made himself in before the game (engine/bohemia_main_man.js, mode 'barber'), on the man he is now; the alpha's
+   old flat face maker (PORTRAIT's sliders on the CHARACTER tab) stays the workshop's, never the game's door.
+   On his phone's profile, in the REAL alpha: the settlement screen sits inside it (as the city does, a frame below the top);
+   every tier's picture has the barber as a building; tap it, sit in the chair (one battery), tap 'The mirror' and the maker
+   opens over the whole glass with DONE at the thumb, on the man he made; a tap on a cut and DONE writes him (look 'main').
+   Nothing else in the settlement opens it.
    Run: node gates/the_barbers_door_gate.js */
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
@@ -46,15 +49,21 @@ const srv = http.createServer((rq, rs) => {
   await p.mouse.click(fb.x + pt.x, fb.y + pt.y + 20); await S.waitForTimeout(600);
   ok('tap the barber and his chair is offered', (await S.evaluate(() => BohemiaSettlement.state.open)) === 'barber');
   await S.click('#sbody .act:has-text("Sit in the chair")'); await S.waitForTimeout(400);
-  await S.click('#sbody .act:has-text("Your face")'); await p.waitForTimeout(900);
-  const fm = await p.evaluate(() => { const fe = document.getElementById('faceEd'); return { on: fe.classList.contains('on'), sliders: fe.querySelectorAll('input[type=range]').length,
-    cuts: fe.querySelectorAll('button').length, tab: (document.querySelector('.tab.on') || {}).textContent || '', by: window.__faceMakerOpenedBy || '' }; });
-  ok('sit, tap Your face: the alpha\'s face maker opens with PORTRAIT\'s sliders', fm.on && fm.sliders >= 10 && /settlement:faceEditor/.test(fm.by), fm.sliders + ' sliders, tab ' + fm.tab.trim());
-  ok('  and the haircut shelf is inside it', fm.cuts >= 5, fm.cuts + ' buttons');
-  await p.evaluate(() => { document.getElementById('portraitCv').dispatchEvent(new Event('click')); window.__faceMakerOpenedBy = ''; });
-  await S.click('#sbody .act:has-text("Your haircut")'); await p.waitForTimeout(900);
-  const hb = await p.evaluate(() => ({ on: document.getElementById('faceEd').classList.contains('on'), by: window.__faceMakerOpenedBy || '' }));
-  ok('Your haircut opens the same face maker', hb.on && /hairBank/.test(hb.by), hb.by);
+  /* he made himself before (a made man on the record): the barber opens on him */
+  await S.evaluate(() => localStorage.setItem('bohemia.main.v1', JSON.stringify({ look: 'main', name: 'CHUY', parts: { skin: 'tan', hair: 'temple_taper', colour: 'black', beard: 'goatee', mark: null }, made: true, at: Date.now() - 5000 })));
+  await S.click('#sbody .act:has-text("The mirror")'); await p.waitForTimeout(2600);
+  const mk = await p.evaluate(() => { const w = document.getElementById('mainmaker'); return w ? { up: true, armed: w.dataset.armed === '1', go: (w.querySelector('.go') || {}).textContent || '',
+    tiles: w.querySelectorAll('.tile').length, faceEd: document.getElementById('faceEd').classList.contains('on') } : { up: false }; });
+  const m0 = await S.evaluate(() => window.__MAIN_MAKER ? JSON.parse(JSON.stringify(window.__MAIN_MAKER)) : null);
+  ok('sit, tap The mirror: the same maker as the start opens over the whole glass, DONE at the thumb, the old face maker shut', mk.up && mk.armed && mk.go === 'DONE' && mk.tiles >= 10 && !mk.faceEd && m0 && m0.mode === 'barber', JSON.stringify(mk));
+  ok('  it opens on the man he is (his parts: ' + (m0 && m0.parts ? m0.parts.hair + ', ' + m0.parts.beard : 'none') + ')', !!m0 && !!m0.parts && m0.parts.hair === 'temple_taper' && m0.parts.beard === 'goatee');
+  const cut = await p.evaluate(() => { const t = [...document.querySelectorAll('#mainmaker .tile[data-row="hair"]')].filter(x => !x.classList.contains('on'))[4]; if (!t) return null; const r = t.getBoundingClientRect(); return { v: t.dataset.v, x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+  if (cut) { await p.touchscreen.tap(cut.x, cut.y); await p.waitForTimeout(800); }
+  const go = await p.evaluate(() => { const r = document.querySelector('#mainmaker .go').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+  await p.touchscreen.tap(go.x, go.y); await p.waitForTimeout(1500);
+  const rec = await S.evaluate(() => JSON.parse(localStorage.getItem('bohemia.main.v1') || 'null'));
+  ok('a tap on a cut and DONE: he is written once with that cut (' + (rec && rec.parts && rec.parts.hair) + '), the chair gone', !!cut && !!rec && rec.look === 'main' && rec.parts && rec.parts.hair === cut.v && rec.name === 'CHUY'
+    && !(await p.evaluate(() => !!document.getElementById('mainmaker'))), JSON.stringify(rec));
   await b.close(); srv.close();
   console.log('\nTHE BARBER\'S DOOR GATE: ' + pass + ' ok, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);

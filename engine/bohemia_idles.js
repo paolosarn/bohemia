@@ -61,7 +61,10 @@
     }
     return e.d;
   }
-  function look_(look) { var L = ready() && META.looks[look]; return L ? data(L.json) : null; }
+  /* THE MAN IS PARTS (CHARACTER TEN, rule 518): the made man's idle, composed from his own parts on this page
+     (engine/bohemia_man_kit.js), in the very shape a look's file has */
+  function kitIdles() { var M = root.BohemiaManKit; return M && M.ready() ? M.idles() : null; }
+  function look_(look) { if (look === 'main') { var I = kitIdles(); return I ? I.data : null; } var L = ready() && META.looks[look]; return L ? data(L.json) : null; }
   function has(look) { return !!look_(look); }
   function map() { return ready() && META.map ? data(META.map.json) : null; }
   function mapPeople() { return ready() && META.map_people ? data(META.map_people.json) : null; }
@@ -196,6 +199,7 @@
     return true;
   }
   function sheet(file) {
+    if (file === 'main_bare.webp') { var I = kitIdles(); return I ? I.img : null; }
     var u = BASE + file, e = IM[u];
     if (!e) {
       if (root.__IDLES_HELD) return null;   /* __THE_MAP_LETS_ITS_SHEETS_GO_UNDER_THE_FIGHT__ (PLUMBER 8, 11/27): none while the map is held under a fight */

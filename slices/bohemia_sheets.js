@@ -98,7 +98,8 @@
   }
   function whole(u) { return new Promise(function (res) { var im = new Image(); im.decoding = 'async'; im.onload = function () { res(im); }; im.onerror = function () { res(null); }; im.src = u; }); }
   function load(src) {
-    var u = abs(src);
+    var u = abs(src), MK = root.BohemiaManKit;
+    if (MK && /\/fight_rig\/[^\/]+$/.test(u) && u.slice(u.lastIndexOf('/') + 1) === MK.LOOK + '.webp') return MK.fightSheet(PackedSheet, u);   /* CHARACTER TEN (rule 518): the made man, composed from his parts, never a file */
     return atlasOf(u).then(function (P) {
       if (P) { stats.atlas++; return P; }
       return whole(u).then(function (im) { if (im) stats.whole++; else stats.failed++; return im; });

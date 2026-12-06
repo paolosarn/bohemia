@@ -9433,10 +9433,16 @@ GATES = [
      "RUN THREE gate, 10/26, row [the game starts in a town] (rule 236, Paolo 10/26: 'a close-up of the squad, and then instead of starting in map mode it will start on settlement mode... the closest settlement'). "
      "MEASURED before: BEGIN lifted onto the map at the origin's corner, no squad. HOLDS on the demo, a stranger's new game, the Faithful and the water truck on the phone, the Lone Wolf on the computer: the tape shows every man his origin rolled, armed only after its first second, the same men in the town after; "
      "the first screen after it the closest settlement to his corner by the map's measure; a real LEAVE and the map on the town's block; a tap after the second skips it, a tap before does not; the bench's valley untouched. about 9 min (GATE_ONLY=faith | truck,wolf | bench runs a part)", True),
+    ('THE MAN IS PARTS', ['node', 'gates/the_man_is_parts_gate.js'],
+     "CHARACTER TEN gate, 12/6, VAMILY rule 518 (Paolo 12/6: 'the character customization is bullshit and dog shit. It's terrible'). "
+     "MEASURED before: the chair picked one of 45 men rendered whole. HOLDS in a real browser over the kit (slices/man_kit, tools/bohemia_character_the_kit.py) "
+     "and engine/bohemia_man_kit.js: every cut, beard and mark and 24 dice men put together into his fight sheet, stills, map sheet and five faces at two sizes; "
+     "his own man is the fight's YOU in all eight stand cells; a colour is a tint only (the outline the same pixel for pixel); a cut changes his head and never his body; "
+     "the kit under 8 MB, one man under 2 MB, a page with no made man asks for nothing; three planted wrong kits read red. About 1 min", True),
     ('MAKE YOUR MAIN GUY', ['node', 'gates/make_your_main_guy_gate.js'],
      "RUN THREE gate, 10/26, row [make your main guy] (rule 263(b)(c), Paolo 10/26: 'before you start you should always be able to customise your main guy... a lot of the same UI as the barber'). "
      "MEASURED before: no step to make him; the main man was 'you', YOU, on every screen. HOLDS on the demo, a stranger's new game, real taps: the barber's chair comes before his squad's tape and is dark its first second; "
-     "one tap lights a part and the mirror shows a whole man who wears it, nothing moves; a double tap (a right click) takes it and the parts no man can wear with it dim; what he picks, by the name he types, is the tape's first man, the crew screen's main man, "
+     "one tap puts a part on HIM (AMENDED 12/6 by rule 518, CHARACTER TEN: a maker, never a picker of strangers), nothing moves, the dice a whole new man; the made man is 'main', put together from his parts; what he picks, by the name he types, is the tape's first man, the crew screen's main man, "
      "the town's lead, the map's lead (RUN's) and his main man in a real fight; GO at once keeps the origin's own man; the bench's valley has no chair. about 9 min (GATE_ONLY=faith | truck,wolf | bench runs a part)", True),
     ('YOUR CREW LIVES IN THE TOWN', ['node', 'gates/your_crew_lives_in_the_town_gate.js'],
      "RUN THREE gate, 10/26, row [your crew lives in the town] (rule 218(a)(b), Paolo 10/26: 'everyone that is on your company or your recruited, you can see them... maybe drinking some beer or maybe walking around, maybe talking to people... make it feel alive'). "

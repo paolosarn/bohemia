@@ -1,0 +1,154 @@
+#!/usr/bin/env node
+/* ==========================================================================
+   THE MAN IS PARTS  (CHARACTER TEN, 12/6/26, VAMILY rule 518; Paolo 12/6: 'the character customization is bullshit and dog
+   shit. It's terrible')
+
+   THE ROOT IT GUARDS: the chair picked one of 45 men rendered whole, so a 'choice' was somebody else's body. Now the main man is
+   parts on one body (tools/bohemia_character_the_kit.py rendered every part as a layer of the one master rig; engine/
+   bohemia_man_kit.js lays and tints them in the game). This gate opens the kit in a real browser and holds what 518 asks:
+     P1 THE KIT IS WHOLE: every part's sheet, face sheet and table on disk; the rows he picks from (30+ cuts, 10+ beards, 4+ marks,
+        8+ skins, 8+ hair colours); the kit framed as the fight's YOU (the pack's own overlap 0.99+ at no shift)
+     P2 *** EVERY COMBINATION IS A WHOLE MAN *** (518(a)): every cut, every beard, every mark and 24 dice men put together: his
+        fight sheet (25 x 8 cells, 190+ drawn), his eight stills, his map sheet (686 x 1144), his face at rest and in the four
+        mouths at 64 and 128; nothing thrown, no part missing
+     P3 *** HIS OWN MAN IS YOU ***: the origin's man put together from the base and his own hair stands in the fight's YOU's stand
+        cells (the shape his gun sheet was cut to): drawn pixels overlap 0.97+ in all eight facings
+     P4 COLOUR BY TINT (518(b)): a darker skin darkens the skin and nothing else, a darker hair the hair and nothing else, and the
+        man's outline is the same pixel for pixel (a tint, never a render per colour)
+     P5 A PART CHANGES HIS HEAD, NEVER HIS BODY: two cuts give two heads and the same coat and boots below the collar
+     P6 SMALL (518(e), rule 512): the whole kit under 8 MB; one made man loads under 2 MB; a page with no made man asks the kit for
+        nothing at all
+     P7 THE LEGS ARE PROVEN BY PLANTS: a tint that changes nothing (P4), a kit framed a pixel off (P3), a part with no table (P2)
+   node gates/the_man_is_parts_gate.js
+   ========================================================================== */
+'use strict';
+const path = require('path'), fs = require('fs'), http = require('http');
+const ROOT = path.dirname(__dirname);
+const KIT = path.join(ROOT, 'slices/man_kit');
+let pass = 0, fail = 0;
+const ok = (m, g, x) => { g ? pass++ : fail++; console.log((g ? '  ok   ' : '  FAIL ') + m + (x !== undefined ? '  [' + x + ']' : '')); };
+const done = () => { console.log('THE MAN IS PARTS: ' + pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0); };
+
+const K = JSON.parse(fs.readFileSync(path.join(KIT, 'kit.json'), 'utf8'));
+/* P1 */
+const files = [K.base.file, K.base.face_file, K.tiles.file].concat(...Object.values(K.layers).map(l => [l.file, l.face_file, l.json]));
+const missing = files.filter(f => !fs.existsSync(path.join(KIT, f)) || !fs.statSync(path.join(KIT, f)).size);
+ok('P1 THE KIT IS WHOLE: every part\'s sheet, face sheet and table on disk (' + files.length + ' files)', !missing.length, missing.slice(0, 5).join(', '));
+ok('P1 the rows he picks from: ' + K.rows.hair.length + ' cuts, ' + K.rows.beard.length + ' beards, ' + K.rows.mark.length + ' marks, ' + K.skins.length + ' skins, ' + K.hair_colours.length + ' hair colours',
+  K.rows.hair.length >= 30 && K.rows.beard.length >= 10 && K.rows.mark.length >= 4 && K.skins.length >= 8 && K.hair_colours.length >= 8);
+ok('P1 the kit is framed as the fight\'s YOU (the pack\'s overlap ' + K.fight.iou + ' at shift ' + K.fight.shift + ')', K.fight.iou >= 0.99 && K.fight.shift[0] === 0 && K.fight.shift[1] === 0);
+const bytes = fs.readdirSync(KIT).reduce((s, f) => s + fs.statSync(path.join(KIT, f)).size, 0);
+
+const MIME = { '.html': 'text/html', '.js': 'application/javascript', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
+const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]); const f = path.join(ROOT, u);
+  if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
+  r.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+
+(async () => {
+  let chromium; try { ({ chromium } = require('playwright')); } catch (e) { ok('playwright is here to open the kit', false); return done(); }
+  await new Promise(r => srv.listen(0, '127.0.0.1', r)); const port = srv.address().port, B = 'http://127.0.0.1:' + port;
+  const b = await chromium.launch(); const errs = [];
+  try {
+    /* P6 a page with no made man asks the kit for nothing */
+    { const p = await b.newPage(); const asked = [];
+      await p.goto(B + '/engine/bohemia_man_kit.js').catch(() => {}); await p.setContent('<html><body></body></html>');
+      p.on('request', q => { if (/man_kit\//.test(q.url())) asked.push(q.url()); });
+      await p.evaluate(() => { try { localStorage.removeItem('bohemia.main.v1'); } catch (e) {} });
+      await p.addScriptTag({ url: B + '/engine/bohemia_man_kit.js' }); await p.waitForTimeout(800);
+      const r = await p.evaluate(() => ({ ready: BohemiaManKit.ready(), has: !!window.BohemiaManKit }));
+      await p.waitForTimeout(500);
+      ok('P6 a page with no made man asks the kit for nothing (' + asked.length + ' requests to man_kit/)', r.has && !r.ready && asked.length === 0, asked.slice(0, 2).join(', '));
+      await p.close(); }
+    const p = await b.newPage(); p.on('pageerror', e => errs.push(String(e)));
+    const loaded = []; p.on('request', q => { if (/man_kit\//.test(q.url())) loaded.push(q.url()); });
+    await p.goto(B + '/slices/man_kit/kit.json').catch(() => {}); await p.setContent('<html><body></body></html>');
+    await p.addScriptTag({ url: B + '/engine/bohemia_man_kit.js' });
+    await p.evaluate((u) => { window.BOHEMIA_MAN_KIT_BASE = u; }, B + '/slices/man_kit/');
+    /* every product of one made man, measured in the page */
+    const R = await p.evaluate(() => new Promise(res => {
+      const MK = BohemiaManKit, out = { men: [], own: null, tint: null, part: null, errs: [] };
+      const dataOf = (c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      const measure = (M) => { const F = M.fight, t = F.meta.t; let drawn = 0; for (let i = 0; i < 200; i++) if (t[i * 6 + 4]) drawn++;
+        const st = Object.keys(M.stills).length, fc = ['rest', 'A', 'E', 'O', 'M'].every(k => M.faces[k + '_64'] && M.faces[k + '_128']);
+        const fd = dataOf(M.faces.rest_128); let face = 0; for (let i = 3; i < fd.length; i += 4) if (fd[i]) face++;
+        return { cells: F.meta.cols * F.meta.rows, drawn, stills: st, map: [M.map.img.width, M.map.img.height], faces: fc, facePx: face }; };
+      /* a fight cell of a made man, whole (cw x ch), from his atlas through his table */
+      const cellOf = (M, c, r) => { const F = M.fight, t = F.meta.t, i = (r * F.meta.cols + c) * 6, cv = document.createElement('canvas'); cv.width = F.meta.cw; cv.height = F.meta.ch;
+        if (t[i + 4]) cv.getContext('2d').drawImage(F.atlas, t[i], t[i + 1], t[i + 4], t[i + 5], t[i + 2], t[i + 3], t[i + 4], t[i + 5]); return dataOf(cv); };
+      MK.load(ok => {
+        if (!ok) { res({ failed: 'no kit' }); return; }
+        const rows = MK.rows(), K = MK.loaded();
+        const men = [];
+        rows.hair.forEach(h => men.push({ skin: 'tan', hair: h.id, colour: 'brown', beard: null, mark: null }));
+        rows.beard.forEach(h => men.push({ skin: 'deep', hair: 'temple_taper', colour: 'black', beard: h.id, mark: null }));
+        rows.mark.forEach(h => men.push({ skin: 'pale', hair: 'buzz', colour: 'auburn', beard: 'goatee', mark: h.id }));
+        for (let i = 0; i < 24; i++) men.push(MK.random(7919 * i + 17));
+        let i = 0;
+        const next = () => {
+          if (i >= men.length) return own();
+          const m = men[i++]; const t0 = performance.now();
+          MK.make(m, (ok2) => { const M = MK.made(); out.men.push(Object.assign({ parts: m, ok: ok2, ms: Math.round(performance.now() - t0) }, ok2 && M ? measure(M) : {})); next(); });
+        };
+        /* P3: his own man in YOU's stand cells; the kit's own stand cells of YOU drawn from YOU's sheet by the page */
+        const own = () => MK.make(MK.own(), () => {
+          const M = MK.made(), you = new Image(); you.onload = () => {
+            const F = K.fight, per = [];
+            for (let r = 0; r < 8; r++) { const cv = document.createElement('canvas'); cv.width = F.w; cv.height = F.h; const x = cv.getContext('2d'); x.drawImage(you, 0, r * F.h, F.w, F.h, 0, 0, F.w, F.h);
+              const Y = x.getImageData(0, 0, F.w, F.h).data, Mi = cellOf(M, 0, r); let both = 0, any = 0;
+              for (let q = 0; q < Y.length; q += 4) {   /* the fight's rim is the one pixel at its own alpha (230): a canvas hands its colour back a shade off */
+                const a = Y[q + 3] === 255, b2 = Mi[q + 3] === 255; if (a && b2) both++; if (a || b2) any++; }
+              per.push(+(both / Math.max(1, any)).toFixed(4)); }
+            out.own = per;
+            /* P7 plant: the kit framed a pixel off */
+            const keep = K.fight.origin.slice(); K.fight.origin[0] += 1;
+            MK.make(MK.own(), () => { const M2 = MK.made(), Mi2 = cellOf(M2, 0, 0), cv = document.createElement('canvas'); cv.width = F.w; cv.height = F.h; const x = cv.getContext('2d'); x.drawImage(you, 0, 0, F.w, F.h, 0, 0, F.w, F.h);
+              const Y = x.getImageData(0, 0, F.w, F.h).data; let both = 0, any = 0;
+              for (let q = 0; q < Y.length; q += 4) { const a = Y[q + 3] === 255, b2 = Mi2[q + 3] === 255; if (a && b2) both++; if (a || b2) any++; }
+              out.ownPlant = +(both / Math.max(1, any)).toFixed(4); K.fight.origin = keep; tint(); }); };
+          you.src = window.BOHEMIA_MAN_KIT_BASE.replace(/man_kit\/$/, '') + 'fight_rig/you.webp'; });
+        /* P4 + P5: the same man in two skins, two hair colours, two cuts; the stills compared pixel by pixel */
+        const still = (p, cb) => MK.make(p, () => { const c = MK.made().stills.S; cb({ w: c.width, h: c.height, d: Array.from(dataOf(c)) }); });
+        const lum = (d, i) => 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+        const cmp = (A, B) => { if (A.w !== B.w || A.h !== B.h) return { shape: false };
+          let shape = true, top = 0, low = 0, dl = 0, n = 0, rows = {}; for (let q = 0; q < A.d.length; q += 4) { if ((A.d[q + 3] > 0) !== (B.d[q + 3] > 0)) shape = false;
+            if (A.d[q + 3] && B.d[q + 3] && (A.d[q] !== B.d[q] || A.d[q + 1] !== B.d[q + 1] || A.d[q + 2] !== B.d[q + 2])) { const y = (q / 4 / A.w) | 0; rows[y] = 1; dl += lum(B.d, q) - lum(A.d, q); n++; } }
+          const ys = Object.keys(rows).map(Number); return { shape, n, dl: n ? dl / n : 0, lowest: ys.length ? Math.max(...ys) / A.h : 0, highest: ys.length ? Math.min(...ys) / A.h : 0 }; };
+        const tint = () => {
+          const base = { skin: 'chalk', hair: 'coil_crown', colour: 'platinum', beard: null, mark: null };
+          still(base, (A) => still(Object.assign({}, base, { skin: 'onyx' }), (Bk) => still(Object.assign({}, base, { colour: 'black' }), (Hb) => {
+            out.tint = { skin: cmp(A, Bk), hair: cmp(A, Hb) };
+            /* P7 plant: a tint that changes nothing (the target colour made the rendered one) */
+            const sk = K.skins.find(s => s.id === 'onyx'), was = sk.hex; sk.hex = K.refs.skin;
+            still(Object.assign({}, base, { skin: 'onyx' }), (P1) => { out.tintPlant = cmp(A, P1); sk.hex = was;
+              still(Object.assign({}, base, { hair: 'temple_taper' }), (T) => still(Object.assign({}, base, { hair: 'wild_mane' }), (W) => { out.part = cmp(T, W);
+                /* P7 plant: a part whose sheet is not there: he is never made half */
+                const L = K.layers.shag, keep = [L.file, L.face_file]; L.file = 'no_such.webp'; L.face_file = 'no_such_face.webp';
+                MK.make({ skin: 'tan', hair: 'shag', colour: 'brown' }, (ok3) => { out.partPlant = { ok: ok3 }; L.file = keep[0]; L.face_file = keep[1]; out.T = window.__MAN_KIT; res(out); });
+              }));
+            });
+          })));
+        };
+        next();
+      });
+    }));
+    if (R.failed) { ok('the kit loads in a browser', false, R.failed); return; }
+    const real = (R.T.errors || []).filter(e => !/no_such/.test(e));   /* the plant's own missing sheet is not the kit's error */
+    const men = R.men, bad = men.filter(m => !m.ok || m.cells !== 200 || m.drawn < 190 || m.stills !== 8 || m.map[0] !== 686 || m.map[1] !== 1144 || !m.faces || m.facePx < 4000);
+    const ms = men.map(m => m.ms).sort((a, b) => a - b);
+    ok('*** P2 EVERY COMBINATION IS A WHOLE MAN *** (' + men.length + ' men: every cut, beard and mark and 24 dice men): his fight sheet, eight stills, map sheet and five faces at two sizes; '
+      + 'median ' + ms[ms.length >> 1] + ' ms a man', men.length >= 50 && !bad.length && !real.length, bad.slice(0, 3).map(m => JSON.stringify(m)).join(' | ') + real.slice(0, 2).join(' | '));
+    ok('*** P3 HIS OWN MAN IS YOU *** (the base and his own hair in YOU\'s stand cells, all eight facings: ' + R.own.join(', ') + ')', R.own.length === 8 && R.own.every(v => v >= 0.97));
+    ok('P7 plant: framed a pixel off, the same check reads ' + R.ownPlant + ' (under 0.97)', R.ownPlant < 0.97);
+    const t = R.tint;
+    ok('P4 COLOUR BY TINT: a darker skin darkens ' + t.skin.n + ' pixels (by ' + t.skin.dl.toFixed(1) + ') and keeps his outline; black hair darkens ' + t.hair.n + ' pixels (by ' + t.hair.dl.toFixed(1) + '), the outline the same',
+      t.skin.shape && t.hair.shape && t.skin.n > 150 && t.skin.dl < -40 && t.hair.n > 60 && t.hair.dl < -40 && t.hair.lowest < 0.35);
+    ok('P7 plant: a tint that changes nothing reads ' + R.tintPlant.n + ' pixels changed (P4 asks 150+)', R.tintPlant.n <= 150);
+    ok('P5 A PART CHANGES HIS HEAD, NEVER HIS BODY: a taper and a wild mane differ only in the top ' + Math.round(R.part.lowest * 100) + '% of him (' + R.part.n + ' pixels)', R.part.n > 30 && R.part.lowest < 0.45);
+    ok('P7 plant: a part whose sheet is not there, and he is not made at all (' + R.partPlant.ok + '), never half a man', R.partPlant.ok === false);
+    const one = ['base.webp', 'base_face.webp'].concat(['temple_taper', 'full_beard', 'cheek_scar'].filter(l => K.layers[l]).map(l => [K.layers[l].file, K.layers[l].face_file, K.layers[l].json]).flat())
+      .reduce((s, f) => s + (fs.existsSync(path.join(KIT, f)) ? fs.statSync(path.join(KIT, f)).size : 0), 0);
+    ok('P6 SMALL: the whole kit ' + (bytes / 1e6).toFixed(2) + ' MB (under 8); one made man loads ' + (one / 1e6).toFixed(2) + ' MB (under 2)', bytes < 8e6 && one < 2e6);
+    ok('nothing threw in the page', !errs.length, errs.slice(0, 2).join(' | '));
+  } catch (e) { ok('the gate ran', false, String(e && e.stack || e).slice(0, 300)); }
+  await b.close(); srv.close(); done();
+})();

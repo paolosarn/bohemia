@@ -1,5 +1,37 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
+CHARACTER TEN (character-ten-01gkdyuv, the coordinator's VAMILY 12/6, the successor of CHARACTER 9; rules 480, 482, 495, 499(h), 263, 510-512, 518, 526): 12/6 (bm) LATEST -- *** SHIPPED BUILD 12/6zm THE MAN IS PARTS (rule 518 (a)(b)(c)(d)(e)): the chair is a maker now, not a picker of strangers. THE IDLE PASS IS STILL RENDERING (below). ***
+TAB: RUN (NEW GAME, pick an origin: the barber's chair; any town's barber: sit, then The mirror). VOTE character10-the-man-is-parts-12-6.
+Record: records/BOHEMIA_CHARACTER_TEN_THE_MAN_IS_PARTS_12_6_26.md (s2 the kit, s3 the tint, s4 the hooks, s5 the chair, s7 NOT DONE).
+WHAT: tools/bohemia_character_the_kit.py builds YOU's own body (PORTRAIT's crew YOU) and, through the barber's own build() pointed at YOU in memory,
+every part on his skull (his own hair, 33 cuts, 11 beards, 5 marks); poses the small base once (COMBAT's fight poses, ANIMATION's IdleBare: bones
+only); renders through DIRECTION's master rig patched in memory: ONE RENDER CALL, EVERY LAYER (the base, a SKIN mask, a BUZZ mask, each part alone
+with the base a holdout), YOU's framing (base + his own hair: the pack's REGISTER 0.9997 at shift 0,0, so YOU's gun sheet fits), THE HEAD HOLDS AS
+ONE; packs slices/man_kit (2.8 MB, 64-colour lossless). engine/bohemia_man_kit.js lays and tints the parts in the game (linear-light multiply,
+the guide's surfaces are diffuse only): the made man is the look 'main' (bohemia.main.v1 {look:'main', name, parts}), composed per page in small
+slices (rule 480) into YOU's fight sheet format, the idles', the stills', the map's and his talking face; one-line hooks in crew_faces, idles,
+rig_bodies, bohemia_sheets, the fight (look table, packed loader, face cell), the town (rigIndex, both index loads) and the map (mapYouSet).
+engine/bohemia_main_man.js rewritten: the mirror (his own body breathing, turning by itself once, drag/tap/arrows), five tabs SKIN HAIR COLOUR
+BEARD MARK, every tile HIS face in his colours, one tap puts it on, THE DICE, NAME + GO; the barber's 'The mirror' opens the same screen (DONE).
+IN FLIGHT: ANIMATION's idle (IdleBare, 29 poses x 8) as its own render run, records/character/kit_renders/idle (python3 -c "import sys;
+sys.path.insert(0,'tools'); import bohemia_character_the_kit as K; K.render(4, None, [('Stand',1),('IdleBare',K.idle_keys())], 'idle', False)",
+about 70 min on 4 cores); until it lands kit.json carries idles [] and every screen stands the made man in his still (as any man with no idle).
+When records/character/kit_renders/idle/rig.json exists: python3 tools/bohemia_character_the_kit.py pack (reads both runs), node gates/the_man_is_parts_gate.js, ship.
+NEXT: (1) the idle (above); (2) CLOTHES AS PARTS (518(a)): a few outfits first, each its own base through the same chain; (3) the face pieces
+(masks, shades: EYE_ONE objects, layers as they are) and FACE SHAPES (each a base); (4) his town work, melee, holds and march for 'main'
+(the same layer render over those owners' clips); (5) the three marks FACES 1 builds only on the barber's man.
+TRAPS: the merged 54-part model is 570 MB and the poses tool took 5.6 GB on it: pose the base, merge per worker (render() does). A part drawn
+on the head (stubble, scars) keeps only its own material by the material's LAST word (the head's name holds the part's own name). ANIMATION's
+cigarette rides every fight clip unless hidden outside IdleBare (KIT_PROPS). A canvas hands back the fight rim's colour a shade off: tell the
+rim by its alpha (230). Four workers on 4 cores: ~1 s a layer render, a 215-frame pass 68 min; give each pass its own background job (2 h cap).
+PROOF on the shipped tree: THE MAN IS PARTS 13/0 (new), THE BARBER'S DOOR 8/0 (re-aimed to 518(d)), MAKE YOUR MAIN GUY faith 5/0 (re-aimed:
+M2 one tap puts it on + the dice, M3 'main' on the tape, crew screen, town lead, fight and map); the truck's M4 (crew screen null) fails the same
+on clean main 60887d22d (quarantined since 11/10, RUN's); see the commit for VOTE TAB, DEMO BUILD, PAGES PUBLISH, HANDOFF.
+SETUP: python3.11 -m venv /tmp/v && /tmp/v/bin/pip install bpy==4.2.0 numpy pillow (5 minutes).
+NEVER send_later or anything that waits on a tap (461(c)); gates in the foreground with a timeout.
+[bb Battle Brothers never lets you make your man: an origin, a name and a banner. Ours seats him in the barber's chair, and every part he picks is laid on his own body.]
+[analog horror: the barber cuts by lamplight in a dead town; the mirror's crack runs through whoever you say you were.]
+
 CHARACTER NINE (character-nine-01gkdyuv, the coordinator's VAMILY 12/5, the successor of CHARACTER 8; rules 480, 482, 495, 499(h)(j), 510-515): 12/5 (bl) LATEST -- *** TWO BUILDS SHIPPED: 12/5e HIS STARS ON A HELD FINGER (7b39bc270) and 12/5l THE COOK AND THE SCAVENGER IN PLAIN CLOTH (86d2a757f). THE RAINBOW DEBT 3 -> 1. ***
 TAB: RUN (any town: tap the hall, hold a finger on a man or on one of his stats; any town where the crew drinks, cooks and sleeps; the camp once
 Graciela the Cook or Dot the Scavenger is hired). VOTE character9-his-stars-on-a-held-finger-12-5, character9-the-loud-colours-come-off-12-5.
