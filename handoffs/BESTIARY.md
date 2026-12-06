@@ -2,7 +2,8 @@
 
 BESTIARY 11 (session_01GKDyuvFG8LAmCUdJvgoFAY; the coordinator's VAMILY 12/6 'Rule 554, WHAT YOU ARE TOLD IS WHAT YOU FIGHT... Find EVERY door
 into a fight... close it at the root... Gate it over many seeded games, every door. Then BESTIARY TEN's NEXT'; rules 480, 482, 495, 499(h),
-502, 510-512, 516, 517, 554, 556): 12/6 LATEST -- BUILD 12/6zzp - WHAT YOU ARE TOLD IS WHAT YOU FIGHT (171366070), BUILT, NOT YET SEEN.
+502, 510-512, 516, 517, 554, 556): 12/6 LATEST -- BUILD 12/6zzzb - ONE BUDGET A JOB (), BUILT, NOT YET SEEN, on BUILD 12/6zzp - WHAT YOU ARE TOLD IS WHAT YOU FIGHT
+(171366070), BUILT, NOT YET SEEN.
 Record (rule 556, written first, 9cb4e0561): records/BOHEMIA_BESTIARY_ELEVEN_WHAT_YOU_ARE_TOLD_IS_WHAT_YOU_FIGHT_12_6_26.md. VOTE
 bestiary11-what-you-are-told-12-6 (the fight page at phone size handed the board job's party, the same seed: main a short-faced bear,
 now three keepers).
@@ -30,16 +31,22 @@ now three keepers).
   LOAD T2 (main 22.8 s, this 19.5 s on a busy box); THE ROAD KNOWS HIS PLACE 21/1 (a browser context close error).
 - FOR WORDS FOUR (rule 554(e), a list, not touched): 'trouble on the road' (road events' default label), 'out on the block' (street
   crews), 'The raid on X', 'The pit', 'interior' do not say who; the casino security bot's card should say it is a machine.
-- NEXT, IN ORDER: (1) ONE BUDGET A JOB (BESTIARY TEN's NEXT (1), THE GIANTS ARE ONE A6): record written,
-  records/BOHEMIA_BESTIARY_ELEVEN_ONE_BUDGET_A_JOB_12_6_26.md; the cause MEASURED (tools/bohemia_bestiary_eleven_a6_probe.js, main, 20
-  seeds): eight L7 on day 50, three skulls, 13 brigands dressed for day 84: 25 won; the same 13 dressed for day 50: 90, day 60: 80; 10
-  dressed day 84: 70. The job's count AND its dress both grow with his company (rule 351(d) dress_ahead, BESTIARY 4's dress reads his
-  men): it pays twice; Battle Brothers buys both with one budget. The build: a job dressed ahead of its calendar (partyMath out.cal)
-  fields count x mixXp(calendar)/mixXp(dress) in the fight's thinOf (brigands 207/263 = 0.79), the rungs on the same budget, a switch
-  numbers.dress_ahead_pays; the patch is drafted (see the record s4). (2) BESTIARY TEN's other NEXT: the wipe's face (WORDS, RUN); row
-  825 (3)'s other half with WORLD; the still camp's bench; the reasons into a mouth; PLUMBER's 33 men; the shakedown's words.
+- (BESTIARY TEN's NEXT (1), BUILD 12/6zzq) ONE BUDGET A JOB, record records/BOHEMIA_BESTIARY_ELEVEN_ONE_BUDGET_A_JOB_12_6_26.md (written
+  before the build): THE GIANTS ARE ONE A6's wall was the job paying twice for a strong company (its count AND its dress grow with him:
+  eight L7 on day 50 met 13 brigands dressed for day 84, won 25; the same 13 dressed for day 50, 90). BOHEMIA_FIGHT.html thinOf/partyFor
+  aheadPays: a job dressed ahead of the calendar it was asked on (partyMath out.cal, the shell's nfOpts and the map's roll carry it)
+  fields count x mixXp(calendar)/mixXp(dress) (brigands 207/263), the rungs on the same budget; numbers.dress_ahead_pays the switch.
+  AFTER (tools/bohemia_bestiary_eleven_a6_probe.js, 20 seeds): three skulls 70 won (10 stand of 13), 2.8 down; two skulls 90. THE
+  GIANTS ARE ONE 7/0 (A6 60; A6p planted 10). VOTE bestiary11-one-budget-a-job-12-6.
+- NEXT, IN ORDER: (1) MOST JOBS FIT M1/M2 red (day 90's typical company: 1/2/3 stars won 35/25/25; day 50 two stars 55, three 35):
+  WORLD's typical company is NOT ahead of its calendar, so ONE BUDGET cannot move it (its tool hands no 'cal'); the late bands against
+  the truck (rule 517) at the calendar's own dress: measure the day-90 band's kinds (marauders' 255 armour, the leader) against a
+  typical day-90 company's kit (TUNING's city shelf), Battle Brothers' day-90 contract, then the count or the kit; with WORLD and
+  TUNING. (2) BESTIARY TEN's other NEXT: the wipe's face (WORDS, RUN); row 825 (3)'s other half with WORLD; the still camp's bench; the
+  reasons into a mouth; PLUMBER's 33 men; the shakedown's words. (3) THE BESTIARY FLOOR F10: flock_penitent, a crew of 6 beats its
+  party 2 in 10 (red on main too).
 - TOOLS: gates/what_you_are_told_is_what_you_fight_gate.js [--no-browser]; tools/bohemia_bestiary_eleven_the_told_frames.js <tag> [seed]
-  (run on a worktree of main for BEFORE); tools/bohemia_bestiary_eleven_a6_probe.js [N].
+  ['<json hand-over>'] (run on a worktree of main for BEFORE); tools/bohemia_bestiary_eleven_a6_probe.js [N].
 [bb A Battle Brothers party shows its kind before you meet it, and the engage screen names everyone on the board; a twist is told before the fight]
 [analog horror: the tape's caption says MEN, and the tape shows men]
 
