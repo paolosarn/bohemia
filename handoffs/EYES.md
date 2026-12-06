@@ -16,8 +16,8 @@ the first fight, 1,616 at its most (12/5t: 1,226 and 1,484): 130 to 180 MB HEAVI
 THE FIRST HOUR (record s3 BEFORE on 12/6e, s5 AFTER): SEEN FIXED: 521 (0 rounds: every gun slung, 0 shots), 519(a)(b) (the buy names YOU
 and opens the crew screen on him, BELT (DOG)), 523 (+10 a won fight said on the end screen, +50 the job: 70 after his first job), 522 half
 (the kill takes an hour, 'coyote meat, fresh, 24h' in the stash; NO BUTCHER on the end screen), 527 half (the board's man has a name; no
-leader on the day-1 feed). STILL: 518 the chair (a SKIN tap changes the hair 3 times in 4), 528 (timber bought at 25 sells '+29' and '+28'
-GREEN in the Cartel and the Mob), 524 (the Cartel's doctor sells no implant), 525 (day 1: not met), 520(a) (the SWAP well not read: the
+leader on the day-1 feed). AND 528 on 12/6p ('0' red after the buy, '+4' red for a 16% gain; the supply rows still read '+price': a lead), 524 on 12/6o (the Cartel's
+doctor lists the five parts, 160 to 4,000, day 1). STILL: 518 the chair (a SKIN tap changes the hair 3 times in 4), 525 (day 1: not met), 520(a) (the SWAP well not read: the
 walk's wait for his turn ran out; read it the gate's way). Ask rows filed: 942 (COMBAT), 943 (FIGHT SCREEN).
 NEXT, IN ORDER: (a) walk every build that lands as a stranger: EYES_PART=chair (CHARACTER's 518), town (519, 528's red and green from UI
 NINE), job (521, 520(a)'s SWAP well with EYES_BAG=bludgeon, 522's meat, 523's followers on the end screen), rich (EYES_RICH=Cartel,Mob:

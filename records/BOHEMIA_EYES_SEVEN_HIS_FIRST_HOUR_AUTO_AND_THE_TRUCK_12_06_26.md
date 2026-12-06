@@ -27,8 +27,8 @@ had 2 posts, no leader (527).
 WALKS 2 AND 3 (12/6f to 12/6m, the AFTER as they landed): SEEN FIXED: at 0 rounds every gun slung and 0 shots (521); the dog's buy says
 'YOU: The Guard Dog is on my belt' and the slot says BELT (DOG) (519); +10 followers a won fight said first on the end screen, +50 the job,
 70 after his first job (523); the kill takes an hour and gives 'coyote meat, fresh, 24h' in the stash (522; no BUTCHER button yet); the
-board's man has a name (527). STILL TRUE: the timber bought for 25 sells for '+29' and '+28' in green elsewhere (528, UI NINE building);
-the Cartel's doctor sells no implant (524); the sausage maker waits for day 2 (525, not met on day 1); the character maker is the same
+board's man has a name (527). WALK 4 (12/6o, 12/6p): SEEN FIXED: the timber's sell box '0' red after the buy and '+4' red for a thin gain (528); the Cartel's doctor
+sells the five implants from day 1 at the ruled prices (524). STILL TRUE: the sausage maker waits for day 2 (525, not met on day 1); the character maker is the same
 (518). RULE 530'S BEFORE: 28 weapon swaps in 4 AUTO fights with crossed bags. RULE 512 ON THE LAPTOP (12/6i): the door 6.2 MB passes; the
 tab 1.4 to 1.6 GB, 130 to 180 MB heavier than 12/5t; every moving step under 30 frames (529).
 
@@ -258,6 +258,20 @@ hour_phone_12_6m). No page error. The board's three-pack coyote hunt fought to i
 ### 5d. LANDED WHILE THIS WAS WRITTEN, NOT YET WALKED: 12/6n A HIT SAYS WHAT IT DID (FIGHT SCREEN 8, 517(a), ask row 926) and 12/6o THE
 ### DOCTOR FITS THE PART (PERKS SIX, 524 with (f)(g)): the next walk (EYES_PART=rich EYES_RICH=Cartel for 524; a fight's floating numbers for 926).
 
+### 5e. 12/6o THE DOCTOR FITS THE PART (PERKS SIX, 524) and 12/6p THE SELL SAYS WHAT IT MAKES (UI NINE, 528(a)(c)): walked on main
+### d9d78e26b, the phone at 4x, alone (EYES_PART=town,rich EYES_RICH=Cartel,Mob; records/eyes_seven_12_06/hour_phone_12_6p). No page error.
+- 528 SEEN FIXED for the trade goods: the timber bought at Anarchists for 25: its BACK box at once reads '0' IN RED (rgb 179, 32, 15; aria
+  '... 25 batteries, what you paid'; 12/6m: '+25' green); in the CARTEL its SELL box reads '+4' IN RED with 'SELL 29' small under it (aria
+  '29 batteries, 4 over what you paid'; 12/6m: '+29' green); the strip: 'They pay 29 batteries for a bundle of mountain timber, 4 over what
+  you paid. Nowhere you know pays more.'; sold: 'Sold for 29 batteries, 4 over what you paid at Anarchists.' (still 15). A LEAD FOR UI NINE,
+  by eye on the same still: the stall's SUPPLY rows still read the price as a plus (a stack of tape BUY 20, SELL +14; food BUY 8, SELL +6),
+  so a supply bought and sold back is still a loss drawn as '+14'; those carry no 'paid', so it may be the ruled reading (528 named the
+  trade goods and 'every sell screen'); the smith's, the spoils' and the crew screen's sells not walked.
+- 524 SEEN BUILT: day 1, the Cartel's open clinic: 'CLYDE CROWDER, THE DOC ... FROM BEFORE: PARTS I CAN PUT IN A MAN: A SALVAGED PACEMAKER
+  160 batteries, A COCHLEAR IMPLANT 700, A POWERED ARM 1200, A MICROPROCESSOR KNEE 1500, A CAMERA EYE 4000' (still 13): the ruled prices,
+  the doctor we already have, money the only gate (he had 222). The Mob's clinic is boarded (no implants there). A fitting and its risk
+  (524(g), 1 in 10, a 15-day debuff) not walked: it needs 160 batteries.
+
 ## 6. ROUTED (each a job its lane can act on; ask rows in records/BOHEMIA_EVERYTHING_HE_ASKED_10_24_26.md)
 - COMBAT (rule 516(b)), NEW ASK ROW 942: THE BAND'S OWN LEADER DIES LATE. In 18 AUTO fights in his game after 12/6e no champion or boss came
   (a champion cannot roll before the late phase but on a three-skull job: numbers.champion base 1, before_late -2), so KILL HIM FIRST never
@@ -282,9 +296,9 @@ hour_phone_12_6m). No page error. The board's three-pack coyote hunt fought to i
   'coyote meat, fresh, 24h' in the stash, FOOD untouched. FIGHT SCREEN: the end screen still offers HIDE only, no BUTCHER (522(a)).
 - JOBS (rule 523): SEEN on 12/6l: +10 a won coyote pack (the end screen says it first, with where), +50 the job: 70 after his first job
   (12/6e: +5 a fight). Nothing more to route.
-- UI (rule 528, ask row 936): the real case measured: the Cartel '+29' and the Mob '+28' in green for timber bought at 25 (a 16% and a
-  12% gain); the AFTER is the same walk (EYES_RICH=Cartel,Mob).
-- ECONOMY with WORLD (rule 524): the Cartel's open clinic sells no implant yet (its doctor's sheet, 12/6m).
+- UI (rule 528, ask row 936): SEEN FIXED on 12/6p for the trade goods ('0' red after the buy, '+4' red for a 16% gain); a lead: the stall's
+  supply rows still read '+price' (tape BUY 20, SELL +14), the smith's, spoils' and crew screen's sells not walked.
+- PERKS with ECONOMY (rule 524): SEEN on 12/6o: the Cartel's doctor lists the five parts at the ruled prices on day 1; a fitting not walked.
 - UI NINE (rule 519): SEEN FIXED (a)(b): the buy says 'YOU: The Guard Dog is on my belt', the slot says BELT (DOG).
 - SOUNDS (not this lane's diff): the gate THE WEIGHT, HEARD ran red on main b8e61346d in this round's pre-push pass (tools and records
   only in the diff); for SOUNDS to read.
@@ -293,3 +307,6 @@ hour_phone_12_6m). No page error. The board's three-pack coyote hunt fought to i
 HANDOFF 1/1 green; VOTE TAB 66/0 (after cutting this card's 'why' to two sentences); THE WEIGHT green on b8e61346d. RED in the pass on
 main b8e61346d, not this diff (tools, records, the registry, a VOTE picture): THE WEIGHT, HEARD (SOUNDS FIVE's gate): for SOUNDS. Full suite
 unmeasured (rule 13).
+A SLIP OF MINE, SAID: my rebase in 3af2f2b8a split UI NINE's multi-line VOTE card and left records/target/BOHEMIA_VOTE_REGISTRY.json
+unparseable on main for one commit (my check failed and the next line still pushed); repaired in d9d78e26b from main's last good registry
+(6baa0be67) plus only my card; main parsed again with 1,591 items, UI NINE's card and mine each once.

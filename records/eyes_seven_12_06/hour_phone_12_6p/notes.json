@@ -1,0 +1,377 @@
+{
+ "part": "town,rich",
+ "laptop": false,
+ "feed": [
+  {
+   "at": "the first town",
+   "post": "@thecircuit welcome to Anarchists, Night Shift. the water's from the north tank. boil it. 2x",
+   "leaderish": false
+  },
+  {
+   "at": "after the town",
+   "post": "@nightshift Night Shift is open for work. Ask at any board. 2x",
+   "leaderish": false
+  }
+ ],
+ "door": {
+  "title": 9.546,
+  "front": 16.269,
+  "firstTown": 34.09
+ },
+ "start": {
+  "renown": null,
+  "bar": null,
+  "supplies": {
+   "origin": "newcrew",
+   "econ": "full",
+   "food": 21,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30,
+   "wage": 0,
+   "founding": 3,
+   "at": 1796544646443
+  }
+ },
+ "town": {
+  "mix": {
+   "place": "Anarchists",
+   "boxes": [
+    "stall",
+    "hall",
+    "board",
+    "bar",
+    "smith",
+    "lot",
+    "build",
+    "dogs"
+   ],
+   "boarded": [
+    "armourer",
+    "barber",
+    "clinic"
+   ]
+  },
+  "clinic": {
+   "sheet": null,
+   "implantWords": null
+  },
+  "trade": {
+   "lines": [
+    {
+     "key": "tg:mountain_timber",
+     "good": "mountain_timber",
+     "made": "1",
+     "buy": "25",
+     "sell": "3",
+     "have": "0",
+     "left": "3"
+    }
+   ],
+   "bought": {
+    "line": {
+     "key": "tg:mountain_timber",
+     "good": "mountain_timber",
+     "made": "1",
+     "buy": "25",
+     "sell": "3",
+     "have": "0",
+     "left": "3"
+    },
+    "aria": "Buy a bundle of mountain timber, 25 batteries",
+    "after": {
+     "aria": "Sell back a bundle of mountain timber, 25 batteries, what you paid",
+     "text": "0",
+     "colour": "rgb(179, 32, 15)",
+     "buttonColour": "rgb(31, 23, 16)",
+     "cls": "sb sell back loss",
+     "have": "1",
+     "sell": "25",
+     "buy": "25",
+     "said": "Bought. You carry a bundle of mountain timber."
+    },
+    "paidInStash": [
+     25
+    ]
+   }
+  },
+  "dog": {
+   "said": "× CORINNE SALCEDO, AT THE KENNEL Sold. He knows the belt, and he knows the bite. YOU The Guard Dog is on my belt. In a fight, LET GO and it bites. YOU TOOK THE KENNEL'S DOG. NEW STOCK IN 2 DAYS",
+   "bag": [
+    "a bundle of mountain timber"
+   ],
+   "wear": null
+  }
+ },
+ "crew": {
+  "seeded": {
+   "man": "DESI",
+   "level": 3,
+   "rolls": 1,
+   "stashWas": 1,
+   "stashNow": 40,
+   "cap": 40
+  },
+  "flips": [
+   {
+    "i": 0,
+    "tapped": "BAG 40/36",
+    "read": {
+     "view": "bag",
+     "man": {
+      "name": "DESI",
+      "level": 3,
+      "rolls": 1,
+      "acc": null
+     },
+     "stash": 40,
+     "dogWords": [
+      "belt:BELT (DOG)—"
+     ],
+     "said": "",
+     "raises": 0,
+     "perks": 0,
+     "nothing": false
+    },
+    "newErrors": []
+   },
+   {
+    "i": 1,
+    "tapped": "LEVEL UP",
+    "read": {
+     "view": "level",
+     "man": {
+      "name": "DESI",
+      "level": 3,
+      "rolls": 1,
+      "acc": null
+     },
+     "stash": 40,
+     "dogWords": [
+      "belt:BELT (DOG)—"
+     ],
+     "said": "Pick his numbers on his card, then his perk.",
+     "raises": 8,
+     "perks": 0,
+     "nothing": false
+    },
+    "newErrors": []
+   },
+   {
+    "i": 2,
+    "tapped": "BAG 40/36",
+    "read": {
+     "view": "bag",
+     "man": {
+      "name": "DESI",
+      "level": 3,
+      "rolls": 1,
+      "acc": null
+     },
+     "stash": 40,
+     "dogWords": [
+      "belt:BELT (DOG)—"
+     ],
+     "said": "",
+     "raises": 0,
+     "perks": 0,
+     "nothing": false
+    },
+    "newErrors": []
+   },
+   {
+    "i": 3,
+    "tapped": "LEVEL UP",
+    "read": {
+     "view": "level",
+     "man": {
+      "name": "DESI",
+      "level": 3,
+      "rolls": 1,
+      "acc": null
+     },
+     "stash": 40,
+     "dogWords": [
+      "belt:BELT (DOG)—"
+     ],
+     "said": "Pick his numbers on his card, then his perk.",
+     "raises": 8,
+     "perks": 0,
+     "nothing": false
+    },
+    "newErrors": []
+   },
+   {
+    "i": 4,
+    "tapped": "BAG 40/36",
+    "read": {
+     "view": "bag",
+     "man": {
+      "name": "DESI",
+      "level": 3,
+      "rolls": 1,
+      "acc": null
+     },
+     "stash": 40,
+     "dogWords": [
+      "belt:BELT (DOG)—"
+     ],
+     "said": "",
+     "raises": 0,
+     "perks": 0,
+     "nothing": false
+    },
+    "newErrors": []
+   },
+   {
+    "i": 5,
+    "tapped": "LEVEL UP",
+    "read": {
+     "view": "level",
+     "man": {
+      "name": "DESI",
+      "level": 3,
+      "rolls": 1,
+      "acc": null
+     },
+     "stash": 40,
+     "dogWords": [
+      "belt:BELT (DOG)—"
+     ],
+     "said": "Pick his numbers on his card, then his perk.",
+     "raises": 8,
+     "perks": 0,
+     "nothing": false
+    },
+    "newErrors": []
+   }
+  ],
+  "open": {
+   "view": "level",
+   "man": {
+    "name": "DESI",
+    "level": 3,
+    "rolls": 1,
+    "acc": null
+   },
+   "stash": 40,
+   "dogWords": [
+    "belt:BELT (DOG)—"
+   ],
+   "said": "",
+   "raises": 8,
+   "perks": 0,
+   "nothing": false
+  }
+ },
+ "rich": {
+  "Cartel": {
+   "town": "Cartel",
+   "mix": {
+    "place": "Cartel",
+    "boxes": [
+     "clinic",
+     "stall",
+     "board",
+     "hall",
+     "smith",
+     "armourer",
+     "lot",
+     "build",
+     "train"
+    ],
+    "boarded": [
+     "bar",
+     "barber"
+    ]
+   },
+   "card": null,
+   "meetUp": false,
+   "day": 1,
+   "clinic": {
+    "sheet": "× CLYDE CROWDER, THE DOC Half the block is on my cots, coughing. Yours still come first if you can pay, same price as always. FROM BEFORE: PARTS I CAN PUT IN A MAN A SALVAGED PACEMAKER 160 batteries A COCHLEAR IMPLANT 700 batteries A POWERED ARM 1200 batteries A MICROPROCESSOR KNEE 1500 batteries A CAMERA EYE 4000 batteries",
+    "implantWords": [
+     "PACEMAKER",
+     "COCHLEAR",
+     "IMPLANT",
+     "ARM",
+     "KNEE",
+     "EYE"
+    ]
+   },
+   "trade": [
+    {
+     "good": "pharmacy_stock",
+     "made": "1",
+     "have": "0",
+     "buy": "60",
+     "sell": "8",
+     "text": "8",
+     "colour": "rgb(62, 53, 40)",
+     "cls": "sb sell off",
+     "aria": "Sell a bottle of pharmacy stock, 8 batteries"
+    },
+    {
+     "good": "mountain_timber",
+     "made": "0",
+     "have": "1",
+     "buy": "40",
+     "sell": "29",
+     "text": "+4",
+     "colour": "rgb(179, 32, 15)",
+     "cls": "sb sell loss",
+     "aria": "Sell a bundle of mountain timber, 29 batteries, 4 over what you paid"
+    }
+   ],
+   "paid": [
+    {
+     "what": "a bundle of mountain timber",
+     "paid": 25,
+     "from": "Anarchists"
+    }
+   ],
+   "sellOnce": "They pay 29 batteries for a bundle of mountain timber, 4 over what you paid. Nowhere you know pays more. | ",
+   "sold": "Sold for 29 batteries, 4 over what you paid at Anarchists."
+  },
+  "Mob": {
+   "town": "Mob",
+   "mix": {
+    "place": "Mob",
+    "boxes": [
+     "stall",
+     "board",
+     "hall",
+     "smith",
+     "armourer",
+     "lot",
+     "build",
+     "train"
+    ],
+    "boarded": [
+     "bar",
+     "barber",
+     "clinic"
+    ]
+   },
+   "card": null,
+   "meetUp": false,
+   "day": 1,
+   "clinic": "no clinic to tap in Mob",
+   "trade": [
+    {
+     "good": "casino_linen",
+     "made": "1",
+     "have": "0",
+     "buy": "20",
+     "sell": "3",
+     "text": "3",
+     "colour": "rgb(62, 53, 40)",
+     "cls": "sb sell off",
+     "aria": "Sell a crate of casino linen, 3 batteries"
+    }
+   ],
+   "paid": []
+  }
+ },
+ "leaderishPosts": 0
+}

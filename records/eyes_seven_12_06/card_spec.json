@@ -1,5 +1,5 @@
 {
- "title": "YOUR AUTO NOW GANGS UP AND NOBODY WALKS PAST, BUT YOUR CREW KILLS THE BAND'S LEADER LAST. AND YOUR FIRST HOUR, PLAYED AS A STRANGER.",
+ "title": "YOUR AUTO NOW GANGS UP AND NOBODY WALKS PAST, BUT YOUR CREW KILLS THE BAND'S LEADER LAST. YOUR FIRST HOUR: 6 OF YOUR FIXES WORK NOW.",
  "sub": "EYES 7, 12/6: 18 AUTO fights in the demo you play, your first hour three times as a stranger (builds 12/6e to 12/6m), and the cheap laptop. No crash, no page error.",
  "charts": [
   {
@@ -107,16 +107,16 @@
    ]
   },
   {
-   "img": "records/eyes_seven_12_06/hour_phone_12_6m/30_Mob_the_carried_mountain_timber_sold_a_tap_then_a_.webp",
+   "img": "records/eyes_seven_12_06/hour_phone_12_6p/15_Cartel_the_trade_goods_SELL_boxes.webp",
    "crop": [
     0,
-    540,
+    500,
     390,
-    260
+    140
    ],
-   "color": "red",
+   "color": "green",
    "caption": [
-    "SELL NUMBER: timber bought for 25 sells for +28 in GREEN: only 3 profit drawn as a win. Still to fix."
+    "FIXED: timber bought for 25 now sells for +4 in RED (only 4 profit). Right after you buy it: 0 in red. The doctor sells all 5 implants on day 1, 160 to 4,000."
    ]
   },
   {
@@ -152,7 +152,7 @@
    "red"
   ],
   [
-   "AUTO with a gun in a melee man's bag: 28 weapon swaps in 4 fights, flipping back and forth (rule 530, before its fix). Not built yet: implants at the doctor, the BUTCHER button. The sausage maker starts on day 2.",
+   "AUTO with a gun in a melee man's bag: 28 weapon swaps in 4 fights, flipping back and forth (rule 530, before its fix). Still to build: the BUTCHER button, the character maker. The sausage maker starts on day 2.",
    "amber"
   ]
  ]
