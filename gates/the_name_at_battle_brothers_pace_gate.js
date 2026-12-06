@@ -134,7 +134,7 @@ function jobKinds(W) { const store = W.__store || {}; const ctx = Object.assign(
     !bm.length && Object.keys(want).length >= 10 && /hunting_unholds_action/.test(JC.beasts.source),
     (JC.big_houses || {}).value === 'fortress' && /make_nobles_aware/.test(JC.big_houses.why),
     !!JC.words && JC.words.draft === true && /know your name/.test(JC.words.keeper_shut) && /\{need\}/.test(JC.words.line_shut),
-    SHELF.counts.fortress === 1 && CLK.jobs.most_at_once.fortress === 1 && CLK.jobs.days_before_a_new_one.fortress === 3 && /'fortress': 1,/.test(T('tools/bohemia_run2_board_shelf.py'))];
+    SHELF.counts.fortress === 1 && CLK.jobs.most_at_once.fortress === 1 && CLK.jobs.days_before_a_new_one.fortress === 2.5 &&   /* JOBS NINE 12/6 (rule 561): one at a time, back a fifth sooner */ /'fortress': 1,/.test(T('tools/bohemia_run2_board_shelf.py'))];
   ok('H1 THE DATA: a fortress\'s every skull 1050, siege and root-out 1500, ' + Object.keys(want).length + ' lab beasts by their Battle Brothers source (unhold 700, serpent 450), the big house is the fortress, the keeper\'s words, one job at a time',
     h1.every(Boolean), h1.map(b => b ? 1 : 0).join('') + (bm.length ? ' beasts off: ' + bm.join(',') : '')); }
 
@@ -165,7 +165,7 @@ const KIND = id => { const r = KINDS.offers && KINDS.offers[id]; return r && r.k
   const n0 = run(W, 0, 30), forts = PLACES.filter(p => p[1] === 'fortress').map(p => p[0]);
   const bossAt0 = []; n0.perDay.forEach((day, i) => forts.forEach(f => day[f].forEach(id => { bossAt0.push(f + ' d' + (i + 1) + ' ' + id); })));   /* everything a big house posts is its bosses' */
   W.T.day = 1; const shut = forts.map(f => { const w = W.BohemiaBoardShelf.waits(f, 'fortress', 1); return f + ':' + (w ? w.need + (w.shut ? ' shut' : '') : 'none'); });
-  const thin = []; n0.perDay.slice(0, 1).forEach(day => PLACES.forEach(([p, t]) => { if (t !== 'fortress' && day[p].length < SHELF.counts[t]) thin.push(p + ' ' + day[p].length); }));
+  const thin = []; n0.perDay.slice(0, 1).forEach(day => PLACES.forEach(([p, t]) => { if (t !== 'fortress' && day[p].length < W.BohemiaBoardShelf.countOf(t, p, 1)) thin.push(p + ' ' + day[p].length); }));   /* JOBS NINE 12/6 (rule 561): the turn's size (countOf) */
   ok('H2 a NOBODY, days 1 to 30: no big house posts one job, its news\'s and raid\'s work being its bosses\' too (' + bossAt0.length + '), each says shut at 1050 (' + shut.join(', ') + '), every camp and town posts its size on day 1',
     !bossAt0.length && shut.every(s => /:1050 shut$/.test(s)) && !thin.length, bossAt0.slice(0, 3).join(' | ') + ' ' + thin.join(','));
   const n1 = run(W, 1100, 30), many = [], bossAt1 = [];

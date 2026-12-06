@@ -81,7 +81,7 @@
        now()                       the map's own minute: the day loop's day (the board's day) and minute, its night held at the day's first
        words(minutes), say(key, m) the clock's words for the board's line and the map's held finger (jobs.words, draft)
      A town's page asks the map's copy (master()), so there is one store of takes and one set of numbers. ==== */
-  var JOBS_DEF = { most_at_once: { camp: 1, town: 2, fortress: 3 }, days_before_a_new_one: { camp: 5, town: 4, fortress: 3, home: 4 },
+  var JOBS_DEF = { most_at_once: { camp: 1.2, town: 2.4, fortress: 1 }, days_before_a_new_one: { camp: 5, town: 4, fortress: 2.5, home: 4 },   /* JOBS NINE 12/6 (rule 561): the file's own numbers, for a frame whose file is not in yet */
     words: { next_job: 'NEXT JOB HERE IN {t}', none_left: 'NO JOBS LEFT HERE. THE NEXT ONE IN {t}', new_board: 'NEW JOBS HERE IN {t}',
       new_since: 'NEW SINCE YOU WERE HERE', map_new: 'NEW WORK', map_none: 'NO JOBS · NEXT IN {t}', map_next: 'NEW JOBS IN {t}' } };
   var KEY = 'bohemia.town.clock.v1', DAY_MIN = 1440;

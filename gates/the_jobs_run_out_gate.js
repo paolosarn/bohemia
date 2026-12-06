@@ -23,9 +23,9 @@
        C4 ONE CLOCK: the shelves' restock (ECONOMY SIX's shopClock, engine/bohemia_stall_prices.js) and this clock's stock turn agree,
           and a town's new jobs come the morning its new stock does
      THE DEAL (node, the shelf's own file with the clock, the real shelf and the job kinds' board people, fourteen places)
-       D1 at the start every place posts its size: camp 1, town 2, fortress 3
+       D1 at the start every place posts its turn's size (JOBS NINE, rule 561: camp 1.2, town 2.4 on average, fortress 1)
        D2 THE JOBS RUN OUT: every job taken from a fortress, a town and a camp on day 2 at 10:00: the three boards are empty, still
-          empty a minute before the cooldown, one job back at the cooldown (3, 4, 5 days), the fortress its second at 6 days and its
+          empty a minute before the cooldown, one job back at the cooldown (JOBS NINE, rule 561: the clock's own 2.5, 4, 5 days, each next one a cooldown later), the fortress its second at 6 days and its
           third at 9
        D3 the rest of the valley still posts work (rule 335 for what he did not take)
        D4 the clock's read of the emptied fortress an hour later: none left, the next in 2 DAYS 23 HRS, the words the town's line says
@@ -87,8 +87,8 @@ function deal(ctx, held) {
   const ctx = world(), TC = ctx.BohemiaTownClock, D = TC.JOBS_DEF, J = FILE.jobs || {};
   const cd = J.days_before_a_new_one || {}, mo = J.most_at_once || {}, C = SHELF.counts, sd = STP.shop_restock && STP.shop_restock.days && STP.shop_restock.days.value;
   ok('C1 the file, the module and the shelf agree: at once ' + [mo.camp, mo.town, mo.fortress].join('/') + ' (the shelf posts ' + [C.camp, C.town, C.fortress].join('/') + '); cooldowns ' + [cd.camp, cd.town, cd.fortress].join('/') + '; the board turns every ' + SHELF.refresh_days + ' days, the shops every ' + sd,
-    mo.camp === C.camp && mo.town === C.town && mo.fortress === C.fortress && C.camp === 1 && C.town === 2 && C.fortress === 1 && cd.camp === 5 && cd.town === 4 && cd.fortress === 3 &&
-    D.days_before_a_new_one.camp === cd.camp && D.days_before_a_new_one.town === cd.town && D.days_before_a_new_one.fortress === cd.fortress && D.most_at_once.town === mo.town && SHELF.refresh_days === sd && !!(J.words && J.words.none_left));
+    mo.camp === C.camp && mo.town === C.town && mo.fortress === C.fortress && C.camp === 1.2 && C.town === 2.4 && C.fortress === 1 && cd.camp === 5 && cd.town === 4 && cd.fortress === 2.5 &&   /* JOBS NINE 12/6 (rule 561): about 20% more, the tiering kept, the big house one at a time and back in 2.5 days */
+    D.days_before_a_new_one.camp === cd.camp && D.days_before_a_new_one.town === cd.town && D.days_before_a_new_one.fortress === cd.fortress && D.most_at_once.town === mo.town && D.most_at_once.camp === mo.camp && D.most_at_once.fortress === mo.fortress && SHELF.refresh_days === sd && !!(J.words && J.words.none_left));
   let allOne = 0; const turns = {};
   for (let d = 2; d <= 60; d++) { let n = 0; PLACES.forEach(([p]) => { if (TC.jobsWin(p, d, 3) !== TC.jobsWin(p, d - 1, 3)) { n++; turns[p] = (turns[p] || 0) + 1; } }); if (n === PLACES.length) allOne++; }
   const mornings = {}; PLACES.forEach(([p]) => { for (let d = 1; d <= 3; d++) if (TC.jobsWin(p, d, 3) !== TC.jobsWin(p, d - 1, 3)) mornings[d] = (mornings[d] || 0) + 1; });
@@ -106,33 +106,30 @@ function deal(ctx, held) {
 /* ---------------- THE DEAL ---------------- */
 {
   const ctx = world(); setNow(ctx, 1 * DAY + 8 * 60);
-  const b = deal(ctx), size = { camp: 1, town: 2, fortress: 1 }, wrong = PLACES.filter(([n, t]) => b[n].length !== size[t]).map(([n, t]) => n + ' ' + t + ' ' + b[n].length);
-  ok('D1 at the start every place posts its size (camp 1, town 2, fortress 1: a big house, one at a time)', wrong.length === 0, wrong.join(' | '));
+  const CO = (n, t, m) => ctx.BohemiaBoardShelf.countOf(t, n, Math.floor(m / DAY));   /* JOBS NINE 12/6 (rule 561): the turn's size, camp 1 or 2, town 2 or 3, fortress 1 */
+  const b = deal(ctx), wrong = PLACES.filter(([n, t]) => b[n].length !== CO(n, t, ctx.T.day * DAY)).map(([n, t]) => n + ' ' + t + ' ' + b[n].length + ' of ' + CO(n, t, ctx.T.day * DAY));
+  ok('D1 at the start every place posts its turn\'s size (camp 1 or 2, town 2 or 3, fortress 1: a big house, one at a time): ' + PLACES.map(([n, t]) => b[n].length).join(''), wrong.length === 0, wrong.join(' | '));
 
   /* D2: take everything at a fortress, a town and a camp on day 2 at 10:00 */
   const t0 = 2 * DAY + 600; setNow(ctx, t0);
   const before = deal(ctx), held = [], emptied = { Caravans: 'fortress', Church: 'town', Colorful: 'camp' };
   Object.keys(emptied).forEach(n => { before[n].forEach(id => { held.push(id); ctx.BohemiaTownClock.took(n, emptied[n], t0); }); });
   const at = (m) => { setNow(ctx, m); return deal(ctx, held); };
-  const steps = [];
-  const look = (label, m, want) => { const b2 = at(m), got = {}; Object.keys(emptied).forEach(n => { got[n] = b2[n].length; }); steps.push(label + ' ' + JSON.stringify(got)); return Object.keys(want).every(n => got[n] === want[n]); };
-  const r = [
-    look('took', t0 + 1, { Caravans: 0, Church: 0, Colorful: 0 }),
-    look('3d-1m', t0 + 3 * DAY - 1, { Caravans: 0, Church: 0, Colorful: 0 }),
-    look('3d', t0 + 3 * DAY, { Caravans: 1, Church: 0, Colorful: 0 }),
-    look('4d-1m', t0 + 4 * DAY - 1, { Church: 0 }),
-    look('4d', t0 + 4 * DAY, { Caravans: 1, Church: 1, Colorful: 0 }),
-    look('5d', t0 + 5 * DAY, { Colorful: 1 }),
-    look('6d-1m', t0 + 6 * DAY - 1, { Caravans: 1 }),
-    look('6d', t0 + 6 * DAY, { Caravans: 1 }),   /* JOBS 4 12/4 (rule 506): a big house holds one at a time */
-    look('8d', t0 + 8 * DAY, { Church: 2, Colorful: 1 }),
-    look('9d', t0 + 9 * DAY, { Caravans: 1 })];
-  ok('D2 THE JOBS RUN OUT and come back one at a time: ' + before.Caravans.length + ' + ' + before.Church.length + ' + ' + before.Colorful.length + ' taken at a fortress, a town and a camp', before.Caravans.length === 1 && before.Church.length === 2 && before.Colorful.length === 1 && r.every(Boolean), steps.join(' ; '));
+  const steps = [], took = {}; Object.keys(emptied).forEach(n => { took[n] = before[n].length; });
+  /* JOBS NINE 12/6 (rule 561): what each emptied place posts at minute m, from the clock's own days (its k-th place back at k cooldowns,
+     one at a time) and the turn's size (countOf): the size less the places still held empty */
+  const want = (n, t, m) => { const cd = ctx.BohemiaTownClock.cooldown(t) * DAY; let shut = 0; for (let k = 1; k <= took[n]; k++) if (t0 + k * cd > m) shut++; return Math.max(0, CO(n, t, m) - shut); };
+  const look = (label, m) => { const b2 = at(m), got = {}, exp = {}; Object.keys(emptied).forEach(n => { got[n] = b2[n].length; exp[n] = want(n, emptied[n], m); });
+    steps.push(label + ' ' + JSON.stringify(got)); return Object.keys(emptied).every(n => got[n] === exp[n]); };
+  const marks = [['took', t0 + 1]]; Object.keys(emptied).forEach(n => { const cd = ctx.BohemiaTownClock.cooldown(emptied[n]) * DAY; for (let k = 1; k <= took[n] + 1; k++) { marks.push([n + ' ' + k + 'x-1m', t0 + k * cd - 1]); marks.push([n + ' ' + k + 'x', t0 + k * cd]); } });
+  const r = marks.sort((a, b) => a[1] - b[1]).map(([l, m]) => look(l, m));
+  const zero = look('none back yet', t0 + Math.min(...Object.keys(emptied).map(n => ctx.BohemiaTownClock.cooldown(emptied[n]))) * DAY - 1) && Object.keys(emptied).every(n => at(t0 + 1)[n].length === 0);
+  ok('D2 THE JOBS RUN OUT and come back one at a time: ' + before.Caravans.length + ' + ' + before.Church.length + ' + ' + before.Colorful.length + ' taken at a fortress, a town and a camp', before.Caravans.length === 1 && before.Church.length >= 2 && before.Colorful.length >= 1 && zero && r.every(Boolean), steps.join(' ; '));
   setNow(ctx, t0 + 60); const b3 = deal(ctx, held), dry = PLACES.filter(([n]) => !emptied[n] && !b3[n].length).map(([n]) => n);
   ok('D3 the rest of the valley still posts work an hour after (11 places)', dry.length === 0, dry.join(', '));
   const ck = ctx.BohemiaBoardShelf.clockOf({ name: 'Caravans', tier: 'fortress' }, ctx.T.day, b3.Caravans.length);
   const line = ck && ck.ranOut ? ctx.BohemiaTownClock.say('none_left', ck.next) : '';
-  ok('D4 the emptied fortress an hour later: "' + line + '"', !!ck && ck.ranOut && ck.shut === 1 && ck.next === 3 * DAY - 60 && line === 'NO JOBS LEFT HERE. THE NEXT ONE IN 2 DAYS 23 HRS', JSON.stringify(ck));
+  ok('D4 the emptied fortress an hour later: "' + line + '"', !!ck && ck.ranOut && ck.shut === 1 && ck.next === 2.5 * DAY - 60 && line === 'NO JOBS LEFT HERE. THE NEXT ONE IN 2 DAYS 11 HRS', JSON.stringify(ck));   /* JOBS NINE (rule 561): the big house back in 2.5 days */
   /* D5 a place whose window did not turn keeps its people */
   const ctx5 = world(), TC5 = ctx5.BohemiaTownClock, moved = [];
   for (let d = 3; d <= 12; d++) { setNow(ctx5, (d - 1) * DAY + 600); const a = deal(ctx5); setNow(ctx5, d * DAY + 600); const c = deal(ctx5);

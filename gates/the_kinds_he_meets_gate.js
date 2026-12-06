@@ -61,7 +61,7 @@ function firstTownCaravan(r) { let d = null; (r.per_day_ids || []).forEach(x => 
      at a time once open, so day one's valley is every camp and town board at its size (12) and the street's news; was 20 at fortress 3 */
   const size = { camp: 1, town: 2 }, thin = !d1.mix.length ? [{ no: 'day 1 not measured' }] : d1.mix.filter(m => (m.tier === 'camp' || m.tier === 'town') && m.n < size[m.tier]), total = (now.per_town[0] || {}).total;   /* rule 504(d) */
   ok('K3 the choice is real: counts camp ' + C.camp + ', town ' + C.town + ', fortress ' + C.fortress + ', at most ' + C.max + '; day 1: ' + total + ' jobs in the valley, ' + thin.length + ' camp or town boards under their size',
-    C.camp === 1 && C.town === 2 && C.fortress === 1 && C.max === 4 && total >= 12 && !thin.length, JSON.stringify(thin));
+    C.camp === 1.2 && C.town === 2.4 && C.fortress === 1 && C.max === 4 && total >= 12 && !thin.length, JSON.stringify(thin));   /* JOBS NINE 12/6 (rule 561): about 20% more, every board at least its whole tier (camp 1, town 2), one more on a share of its turns */
 }
 if (process.env.KINDS_FILES) done();
 (async () => {

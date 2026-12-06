@@ -160,7 +160,7 @@ doc = {
                "{pay} in the second; {crew} is the party that raided the place."),
     'version': 'board-shelf-10-18',
     'draft': True,
-    'counts': {'camp': 1, 'town': 2, 'fortress': 1, 'raided': 1, 'max': 4,
+    'counts': {'camp': 1.2, 'town': 2.4, 'fortress': 1, 'raided': 1, 'max': 4,
                'why': ("JOBS 3 12/1 (VAMILY rule 504(d), Paolo 12/1: 'in Battle Brothers there's 2 or 3 jobs max before you can't get any "
                        "more jobs, or I guess you could camp there for like 3 days'): Battle Brothers' own scripts (scripts/factions/"
                        "settlement_faction.nut, the coordinator's read): a town offers at most as many contracts at once as its size, small 1, "
@@ -175,7 +175,8 @@ doc = {
                        "camp 1, town 2, fortress 3 a camp had no choice and CLEAR A CAMP and PATROL were first offered on day 18; at camp 2, "
                        "town 3, fortress 4 every kind the map plays is on offer by day 6, the board still four at most (it fits the phone, "
                        "row 737), a fortress's big work still waits for a name (rule 453), a raid still leaves one."
-                       " JOBS 4 12/4 (VAMILY rule 506(a)(b)): a fortress is a big house, and Battle Brothers' noble house holds one contract at a time, the next 3 days after the last (scripts/factions/noble_faction.nut isReadyForContract: no contract held and three days since), so ours is 1, and its bosses' work waits for PROFESSIONALS (records/target/bb/job_clout.json big_houses); was 3, a large town's.")},
+                       " JOBS 4 12/4 (VAMILY rule 506(a)(b)): a fortress is a big house, and Battle Brothers' noble house holds one contract at a time, the next 3 days after the last (scripts/factions/noble_faction.nut isReadyForContract: no contract held and three days since), so ours is 1, and its bosses' work waits for PROFESSIONALS (records/target/bb/job_clout.json big_houses); was 3, a large town's."
+                       " JOBS NINE 12/6 (VAMILY rule 561, Paolo 12/6: 'just a little too hard to get jobs... I appreciate the tiering... increase the feel of it by like 20%'): camp 1.2, town 2.4 (a share past the whole: one more job on that share of the town's turns, rolled by the place and its turn, slices/bohemia_board_shelf.js countOf), the big house still one at a time (rule 506, Battle Brothers' noble house) and back a fifth sooner (town_clock.json, 3 days to 2.5). MEASURED (tools/bohemia_jobs9_more_jobs.js, 30 days, four valleys, four companies): 0.72 jobs on offer a town a day to 0.86 (x1.20), empty days 5.0 to 2.5 of 30 (records/BOHEMIA_JOBS_NINE_MORE_JOBS_AND_THE_PAY_IS_THE_DANGER_12_6_26.md).")},
     'refresh_days': 3,
     'refresh_why': "QUESTS QR-O's draft, one board per base per 3 map days; TUNING owns it",
     'pay_per_skull': PAY_PER_SKULL,

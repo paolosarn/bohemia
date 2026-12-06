@@ -10604,7 +10604,7 @@ GATES = [
      "JOBS 3 gate, 12/1 (VAMILY rule 504 (d), with (a), Paolo 12/1: 'make it clear to the player that it takes a certain amount of time for quests to "
      "recharge' and 'in Battle Brothers there's 2 or 3 jobs max before you can't get any more jobs, or I guess you could camp there for like 3 days'). "
      "On WORLD 19's one clock (engine/bohemia_town_clock.js, its jobs section; records/target/bb/town_clock.json jobs): a town's board turns the morning its stock does (ECONOMY SIX's shopClock); a town posts its size "
-     "at once (1, 2, 3) and every job he takes leaves its place empty for 5, 4 or 3 days, one at a time. C1 the file, the module and the shelf agree; C2 "
+     "at once (its turn's size: camp 1.2, town 2.4, fortress 1 on average, JOBS NINE rule 561) and every job he takes leaves its place empty for 5, 4 or 2.5 days, one at a time. C1 the file, the module and the shelf agree; C2 "
      "the towns turn on their own mornings; C3 'turns in' is the minute; C4 one clock with the shops; D1 sizes; D2 the jobs run out and come back on the day; D3 the rest of the "
      "valley still works; D4 the words; D5 a posted job stays posted; D6 MUTATION (the takes out of the shelf, the board refills at once); on the demo "
      "P1 a town emptied by real taps: no one on the board, the keeper and the line say when the next comes; P2 his map's held finger; P3 the clock moved "
@@ -10664,6 +10664,13 @@ GATES = [
      "line says the chip's words; K4 kind +, cruel -, walking on 0; K5 no mood reaches the job's settle; K6 renown.json heard is Battle Brothers' relation acts x0.8, "
      "a favor a tenth to a half of a job; K7 the minstrel; K8 a side quest's good ending pays a job done; K9 a job's own step pays none, its talk chip says them; "
      "K10 keyed once a press; K11 planted (records/BOHEMIA_JOBS_EIGHT_A_KIND_CHOICE_GIVES_FOLLOWERS_12_6_26.md). About 10 s", True),
+    ('ABOUT 20% MORE JOBS', ['node', 'gates/about_twenty_percent_more_jobs_gate.js'],
+     "JOBS NINE gate, 12/6 (VAMILY rule 561, Paolo 12/6: 'just a little too hard to get jobs... I appreciate the tiering... increase the feel of it by like "
+     "20%'). M1 the one table: the shelf's counts camp 1.2, town 2.4, fortress 1 (one more job on that share of a town's turns, countOf), the clock's mirror and "
+     "the module's defaults equal, the big house one at a time and back in 2.5 days; M2 thirty days of his play on the real boards and clock (four valleys, four "
+     "companies, tools/bohemia_jobs9_more_jobs.js): jobs on offer a town a day x1.2 of the whole tiers (within 5%), every tier up, the order kept; M3 the empty "
+     "days fall; M4 a board keeps its size all its turn, the table's average; M5 THE CAUSE planted reads x1.00 "
+     "(records/BOHEMIA_JOBS_NINE_MORE_JOBS_AND_THE_PAY_IS_THE_DANGER_12_6_26.md). About 10 s", True),
     ('THE TIME OF NIGHT', ['node', 'gates/the_time_of_night_gate.js'],
      "WORLD 19 gate, 11/30 (WORLD 17's NEXT: 'lit at dusk, most houses dark past one in the morning, the gangs' blocks and the Strip on all night, the fires last "
      "longest'; rules 485(a), 482(b), 480(c), 495). The map's one lights picture keeps the hour, edited in place a budget a frame (no repaint, no second layer). "

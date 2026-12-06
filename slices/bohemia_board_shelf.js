@@ -34,6 +34,14 @@
   function winOf(name, day) { var d = (SHELF && SHELF.refresh_days) || 3, TC = clockTC(); return TC && TC.jobsWin ? TC.jobsWin(String(name), day || 0, d) : Math.floor((day || 0) / d); }
   function nowFor(day, opt) { if (opt && typeof opt.now === 'number') return opt.now; var TC = clockTC(), n = TC && TC.now ? TC.now() : null;
     return (n != null && Math.floor(n / 1440) === (day | 0)) ? n : (day | 0) * 1440; }
+  /* JOBS NINE 12/6 __ABOUT_TWENTY_PERCENT_MORE_JOBS__ (VAMILY rule 561, Paolo 12/6: 'a little too hard to get jobs... I appreciate the
+     tiering... increase the feel of it by like 20%'): a tier's count in the shelf (counts) may carry a share past its whole (1.2: one job,
+     and a second on one of five of the town's turns), rolled by the place and its own turn, so a board keeps its size all its turn and
+     the tiering stands (camp, town, big house); the town's clock brings a taken job back a fifth sooner (town_clock.json jobs).
+     records/BOHEMIA_JOBS_NINE_MORE_JOBS_AND_THE_PAY_IS_THE_DANGER_12_6_26.md; tools/bohemia_jobs9_more_jobs.js */
+  function countOf(tier, name, day) { var C = (SHELF && SHELF.counts) || {}, c = +C[tier || 'camp'] || 1, w = Math.floor(c), f = c - w;
+    if (f > 0.0001 && name != null && rng(seedOf(String(name) + ':more:' + winOf(name, day)))() < f) w++;
+    return Math.max(1, Math.min(w, C.max || 4)); }
   function shutOf(name, tier, day, opt) { var TC = clockTC(); if (!TC || !TC.shut) return 0; try { return TC.shut(String(name), tier || 'camp', nowFor(day, opt)).n | 0; } catch (e) { return 0; } }
   function load(url, cb) {
     if (cb) { if (SHELF) cb(SHELF); else WAIT.push(cb); }
@@ -185,7 +193,7 @@
     if (DRAFT.key === key) return DRAFT;
     var order = opt.places.slice().sort(function (a, b) { return seedOf(a.name + ':order:' + win) - seedOf(b.name + ':order:' + win) || (a.name < b.name ? -1 : 1); });
     var taken = {}, own = {}, want = {}, frozen = {}, dup = {}, readN = {};
-    order.forEach(function (p) { own[p.name] = []; var tr = p.traits || []; var w0 = tr.indexOf('raided') >= 0 ? (C.raided || 1) : sized(Math.min(C[p.tier || 'camp'] || 1, C.max || 4), trust(p.name, day), C);   /* __THE_TOWN_REMEMBERS__ */
+    order.forEach(function (p) { own[p.name] = []; var tr = p.traits || []; var w0 = tr.indexOf('raided') >= 0 ? (C.raided || 1) : sized(countOf(p.tier, p.name, day), trust(p.name, day), C);   /* __THE_TOWN_REMEMBERS__ */
       want[p.name] = Math.max(0, w0 - (SHUT[p.name] | 0)); if (w0 > 0 && !want[p.name]) ranOut[p.name] = 1; });   /* __THE_ROUND_OF_THE_TOWNS__: a town he emptied posts nothing until its next comes */
     var MEMO = postedGet(), camp = campaign(), byId = {}, held = opt.held || [], done = opt.done || [];   /* __A_POSTED_JOB_STAYS_POSTED__ */
     SHELF.offers.forEach(function (o) { byId[o.id] = o; });
@@ -417,7 +425,7 @@
       var mine = dealt(day, opt)[place.name] || [];
       return mine.filter(stay).map(function (o) { return said(o, opt.crew); });
     }
-    var C0 = SHELF.counts || {}, base0 = Math.min(C0[place.tier || 'camp'] || 1, C0.max || 4), sh0 = shutOf(place.name, place.tier, day, opt);   /* __THE_ROUND_OF_THE_TOWNS__: a town dealt alone runs out the same */
+    var base0 = countOf(place.tier, place.name, day), sh0 = shutOf(place.name, place.tier, day, opt);   /* __THE_ROUND_OF_THE_TOWNS__: a town dealt alone runs out the same */
     if (sh0 >= base0) return [];
     return pickOwn(place, day, opt, {}, null, [], true).filter(stay).slice(0, base0 - sh0);
   }
@@ -429,7 +437,7 @@
     var R = rng(seedOf(String(place.name) + ':board:' + win));
     var all = SHELF.offers, out = (have || []).slice(), seen = {}, kept = [];
     out.forEach(function (o) { seen[o.id] = 1; });
-    var FW = fitter(), size = Math.min(C[tier] || 1, C.max || 4);   /* WORLD __THE_BOARD_GROWS_WITH_THE_DAYS__ */
+    var FW = fitter(), size = countOf(tier, place.name, day);   /* WORLD __THE_BOARD_GROWS_WITH_THE_DAYS__ */
     function free(o) { return !seen[o.id] && !taken[o.id] && held.indexOf(o.id) < 0 && done.indexOf(o.id) < 0 && !(o.rival && (held.indexOf(o.rival) >= 0 || done.indexOf(o.rival) >= 0)); }   /* JOBS 11/14: a job two towns bid on is gone from both once he takes either */
     var KJ = kindsJK();   /* __EVERY_KIND_HE_MEETS__ */
     function take(pool, n, mixOnly) {
@@ -464,7 +472,7 @@
       if (!out.length) take(ordinary, C.raided || 1);
       return never(out, kept, raid.concat(ordinary));
     }
-    var n = sized(Math.min(C[tier] || 1, C.max || 4), TR, C);   /* __THE_TOWN_REMEMBERS__ */
+    var n = sized(countOf(tier, place.name, day), TR, C);   /* __THE_TOWN_REMEMBERS__ */
     /* JOBS 2 11/28 __THE_TOWNS_PEOPLE_TAKE_TURNS__: with several of its own people a town's first asker turns with the window (MEASURED:
        the Trades' two, the copper truck and the scrap road, and the copper truck asked first in every one of the first four windows) */
     var askOwn = function (turn) { if (!own.length) return; var ro = own.slice().sort(function (a, b) { return a.id < b.id ? -1 : 1; }), st = turn % ro.length, had0 = out.length; ro = ro.slice(st).concat(ro.slice(0, st));
@@ -520,6 +528,6 @@
         out.push(crew ? { name: name, tier: tier, traits: tr, crew: crew } : { name: name, tier: tier, traits: tr }); });
       return out.length ? out : null; } catch (e) { return null; }
   }
-  root.BohemiaBoardShelf = { load: load, set: set, ready: function () { return !!SHELF; }, pick: pick, mapPlaces: mapPlaces, seen: seen, waits: waits, news: news, clockOf: clockOf, winOf: winOf, talk: talk, took: took, line: line, jobsAt: jobsAt,
+  root.BohemiaBoardShelf = { load: load, set: set, ready: function () { return !!SHELF; }, pick: pick, countOf: countOf, mapPlaces: mapPlaces, seen: seen, waits: waits, news: news, clockOf: clockOf, winOf: winOf, talk: talk, took: took, line: line, jobsAt: jobsAt,
     shelf: function () { return SHELF; } };
 })(typeof window !== 'undefined' ? window : this);

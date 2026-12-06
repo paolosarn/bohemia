@@ -25,7 +25,7 @@
                   measured 8.5 minutes a block); if no town has any, he waits a quarter day and looks again.
    WHAT IT COUNTS
      OFFERS     jobs on offer per town per day: every place's board at noon of every day, what it posts with his takes and his name
-      EMPTY DAYS the days he walks with nothing he can take: half the day or more (EMPTY_H, 12 h) with no job in hand, riding to work or
+      EMPTY DAYS the days he walks with nothing he can take: a third of his waking day or more (EMPTY_H, 4 h) with no job in hand, riding to work or
                 waiting for it
      IDLE       the hours he spent with no job in hand (riding to work, waiting for it)
      DONE       the jobs he finished in the thirty days
@@ -37,7 +37,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 && process.argv[i + 1] != null ? process.argv[i + 1] : d; };
 const J = f => JSON.parse(fs.readFileSync(path.resolve(ROOT, f), 'utf8'));
-const EMPTY_H = +arg('--empty-hours', 12), DAYS = +arg('--days', 30), QUIET = process.argv.indexOf('--quiet') > 0, RIDE_H = +arg('--ride', 6), REST_H = +arg('--rest', 12);
+const EMPTY_H = +arg('--empty-hours', 4), DAYS = +arg('--days', 30), QUIET = process.argv.indexOf('--quiet') > 0, RIDE_H = +arg('--ride', 6), REST_H = +arg('--rest', 12);
 const SEEDS = arg('--seeds', 'K7QM9X,VEGAS7,DUST42,NEXNHB').split(',').filter(Boolean);
 const COMPANIES = arg('--companies', 'wolf,crew3,crew6,crew12').split(',').filter(Boolean);
 const SRC = {
