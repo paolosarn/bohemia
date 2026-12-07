@@ -1039,3 +1039,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1006 | 'Refilter the votes so it's aesthetic choices, never like updated... there's like 300 votes, I don't know what's outdated' | 580 | VOTE | SENT 12/7 |
 | 1007 | 'I just bought 5 dogs, they go in the inventory slot like anything else, where tf are the dogs I bought' | 581 | FIXES | SENT 12/7 |
 | 1008 | 'Why is this hurt shit so fucking large, why does it take any UI, no one gives a fuck' (his screenshot of the injury panel) | 582 | UI | NOTE LEFT for UI TEN |
+| 1009 | 'every time I shop to compare with the other items on my team, it's always fucked up on the bottom of the screen... the UI is so fucked up' (his screenshot of the smith) | 583 | UI | QUEUED for his go |
