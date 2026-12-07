@@ -1034,3 +1034,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1001 | 'The enemies and the animals that I hit also have to make noise too when I hit them, dumbass.' | 575 | SOUNDS | SENT 12/7 |
 | 1002 | 'Fluorescent Dawn is a terrible song too... all of these songs are supposed to be creepy, morbid vibes, like the original songs I like... you keep giving me bubbly Mario tracks' | 576 | COORDINATOR (removed) + SOUNDS | SENT 12/7 |
 | 1003 | 'the stars next to their name literally do nothing... No variation, no deviation... I can have 3 stars next to my stats, and it's the same increase' (his screenshot of a level-up) | 577 | PERKS | SENT 12/7 |
+| 1004 | 'Look at this bro, when mfs die their armor floats above them, so fucking bad' (his screenshot) | 578 | RIG | SENT 12/7 |
