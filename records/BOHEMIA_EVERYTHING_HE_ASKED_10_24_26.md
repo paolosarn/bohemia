@@ -1044,3 +1044,10 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1011 | 'I love that medicine is really hard to get... do big brain research... it can be a reward, a small amount, one or two more medicine... it's out of stock everywhere almost most of the time' | 585 | ECONOMY | QUEUED (weekly limit or his go) |
 | 1012 | 'Like not a significant amount at all, please' (the medicine reward) | 585(f) | ECONOMY | QUEUED |
 | 1013 | 'we need a quest for that, like Lake Mead fast travel... that's a whole quest of explaining how to do that' | 586 | QUEST LINES + WORLD | QUEUED (weekly limit or his go) |
+| 1014 | 'in Battle Brothers they only had one combat song, maybe maximum two... look into that... they had one impressive combat track and that's all they needed' | 587(a)(b) | SOUNDS | QUEUED |
+| 1015 | 'one morbid sounding, realistic... if you don't succeed you're gonna get your limbs chopped off... a variation of one of the early songs I liked that are stressful... no whistles and Christmas sounding bullshit' | 587(c)(d)(e) | SOUNDS | QUEUED |
+| 1016 | 'during combat the camera be moving way too much' | 588(a) | FIGHT SCREEN | QUEUED |
+| 1017 | 'not a big fan of the sight shit... you can see everything at all times... you just can see them, don't make it a whole statistic' | 588(b)(c) | COMBAT | QUEUED |
+| 1018 | 'don't care about your caravan or people behind you, they keep dying... just a visual on the map... still in the crew... level them up or give them cyberware' | 589(a)(b) | COMBAT, CAMP, STAFF | QUEUED |
+| 1019 | 'if there's human enemies... organized... they'll have a cart of people behind them too, and you can see that' | 589(c) | WORLD | QUEUED |
+| 1020 | 'you can do research, I love Final Fantasy 10' | 587(a) | SOUNDS | QUEUED |
