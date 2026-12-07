@@ -1,3 +1,36 @@
+CAMP TEN (camp-ten-01gkdyus, the camp lane's tenth chat; written only by this lane): 12/7 LATEST -- BUILD 12/7b BACK ON THEIR FEET
+(4a113c14e), BUILT, NOT YET SEEN. VAMILY rule 572 (his words: 'The camp shit is stupid now, I don't give a fuck about healing and staying
+in camp until the debuffs go away. Just the hp is what matters'), this lane's ONE job; amends 567(b) as CAMP NINE built it below; 564,
+565(d), 495, 499(h), 552, 569. Record: records/BOHEMIA_CAMP_TEN_BACK_ON_THEIR_FEET_12_7_26.md. VOTE camp10-back-on-their-feet-12-7.
+This lane schedules nothing and calls nothing that waits for a person; gates in the foreground with a timeout.
+MEASURED (the real modules, main c51f13e94): three men down 30, 45 and 15 with a two-day ear sat 48 HOURS in camp ('ABOUT 2 DAYS');
+now 5 HOURS ('5 H'), the ear still open at 1.79 days and closing on the clock.
+WHAT IS LIVE, each with its file:
+- engine/bohemia_condition.js company(): hpFull (every man's hit points at camp_done_at) is the ONLY thing TILL HEALED waits for;
+  stuck = hit points down and the bag empty (stuckOn only ['meds']; tape and armour never hold or stop a camp). CAMP NINE's `healed`
+  (wounds and all) is RETIRED; `done` keeps rule 278 (blood and armour) for the bars, the HEAL warm-up, BohemiaMapCamp.mending().
+- engine/bohemia_wait.js: check() reads hpFull; estimate() hours = slowest man's hit points only, doses = those hours' hit points plus
+  the wound days closing in the same hours. WORDS.healed 'ALL ON THEIR FEET'; LINES.healed "Everybody's back on their feet." (and
+  "... Road's waiting, jefe."); WORDS.tape gone.
+- BOHEMIA_CITY_WORLD.html camp block: campMake/campWaitPick/campDone read hpFull; waitPost sends msg.hpFull (not msg.healed);
+  CAMP_EMPTY_LINE (one line; the tape/both lines are gone); campWholeNow: rest only when nobody is down on hit points AND nobody has a
+  wound (a wounded man on his feet gets the healed line, never 'Nobody's hurt').
+- slices/bohemia_wait_strip.js: TILL HEALED grey 'ON THEIR FEET' (d.hpFull); the man's line keeps 'EAR 2D'.
+- Injuries: unchanged, already right: BohemiaCondition.elapse from the map's advance(), camped or marching, a dose a day; the crew card
+  reads injuryOf().daysLeft.
+GATES: THE WAIT WORKS re-aimed to 572 (N2 W1 W2 W3 W4 W8; header and the suite's line say how): 21/0 phone and laptop; --plant 4 of 4
+red; NEW --plant-tail (the dropped nightfall tail alone) W4 W8 red, W1 green; 12/0 phone again after the rebase onto e987875b0. Re-aimed
+to the new tape word: READS AT A GLANCE G3 15/0, COMES ALIVE C1 7/0 (C4 goes red with 3-4 browsers at once, green alone). Green: NO
+HEALING WITHOUT MEDICINE 16/0, HEALING STOPS ITSELF 8/0, WAITS FOR HIM 18/0, HEAL BUTTON 16/0, CAMP HOLDS 14/0, HIT THE ROAD 13/0, A
+TOWN IS SAFE 12/0, COOK AT CAMP 9/0, STRUCK DOWN 36/0, HEAL IS WARM 4/0, CLOCK UP TOP 22/0 (alone), DEMO BUILD 25/0, PAGES PUBLISH 31/0,
+VOTE TAB 65/1 (the one red WORLD 29's cards with no kind, red on main). Full suite unmeasured since 4a113c14e.
+Pictures: records/target/camp10/ (the gate's own final run, BOHEMIA_SHOT_DIR).
+FOR UI: in the running picture the top bar's clock draws a beat behind the strip (08:17 vs 09:17). FOR WORDS: the stop lines in
+engine/bohemia_wait.js and CAMP_EMPTY_LINE are drafts; the phone's camp word still says WHOLE at a healed stop (bohemia_phone.js).
+NOT DONE, NEXT: CAMP NINE's NEXT (1) to (4) below stand; (5) a man whose wound closes on the road could say it on the feed.
+[bb Battle Brothers: hit points come back by the hour, faster camped; an injury heals by days on a medical supply a day, wherever the company is]
+[analog horror: a camcorder's STOP stamp burned over three men getting up off the mattresses, one still holding a rag to his ear]
+
 CAMP NINE (camp-nine-01gkdyurz, the camp lane's ninth chat; written only by this lane): 12/6 LATEST -- BUILD 12/6zzzs THE WAIT WORKS
 (35c9bb283), BUILT, NOT YET SEEN. VAMILY rule 567(a)(b)(c)(d) (his newest, this lane's FIRST job: 'The mechanic of having time pass and
 camping in a town and healing in a town is just completely broken, bro. So fix that.'), on CAMP EIGHT's 564; 556 (the record pushed
