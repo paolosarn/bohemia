@@ -18,8 +18,9 @@
    (records/target/bb/backgrounds.json, the top of its range) plus the best trait a man can roll at the post for that
    stat (records/target/bb/traits.json, at_the_post, a flat number: Tough, Strong, Fearless, Quick, Dexterous, Paranoid)
    plus ten level-ups (levels 2 to 11) at the best roll with three stars (rules.json experience.stat_gains_by_stars, the
-   top of the 3-star column): HP 133, FATIGUE 183, RANGED SKILL 109, MELEE SKILL 122, RANGED DEFENCE 68, MELEE DEFENCE 65,
-   RESOLVE 120, INITIATIVE 195. Kept in records/target/bb/stat_max.json (a modder's file, MODS rule 22), computed by
+   top of the 3-star column): HP 133, FATIGUE 183, RANGED SKILL 109, MELEE SKILL 132, RANGED DEFENCE 68, MELEE DEFENCE 75,
+   RESOLVE 120, INITIATIVE 185 (PERKS NINE 12/7, VAMILY rule 577: every stat rolls on one footing, the 3-star top is +5 for all
+   eight, so melee skill and melee defence rose by ten and initiative fell by ten; records/BOHEMIA_PERKS_NINE_A_STAR_DOUBLES_THE_ROLL_12_7_26.md). Kept in records/target/bb/stat_max.json (a modder's file, MODS rule 22), computed by
    tools/bohemia_ui_three_stat_max.js from the same three files; the numbers below are that file's, for a screen that has
    not read it yet. Past the end (a veteran's +1s past 11, a shield, Colossus) the bar is full: TUNING's clip rule.
 
@@ -67,11 +68,11 @@
   /* records/target/bb/stat_max.json as computed (tools/bohemia_ui_three_stat_max.js); load() replaces these with the file */
   var DATA = {
     top_level: 11,
-    max: { hp: 133, fatigue: 183, ranged_skill: 109, melee_skill: 122, ranged_defense: 68, melee_defense: 65, resolve: 120, initiative: 195 },
-    best_roll: { hp: [4, 4, 4, 5], fatigue: [4, 4, 4, 5], ranged_skill: [4, 4, 4, 5], melee_skill: [3, 3, 3, 4],
-      ranged_defense: [4, 4, 4, 5], melee_defense: [3, 3, 3, 4], resolve: [4, 4, 4, 5], initiative: [5, 5, 5, 6] },
-    mid_roll: { hp: [3, 3.5, 4, 4.5], fatigue: [3, 3.5, 4, 4.5], ranged_skill: [3, 3.5, 4, 4.5], melee_skill: [2, 2.5, 3, 3.5],
-      ranged_defense: [3, 3.5, 4, 4.5], melee_defense: [2, 2.5, 3, 3.5], resolve: [3, 3.5, 4, 4.5], initiative: [4, 4.5, 5, 5.5] }
+    max: { hp: 133, fatigue: 183, ranged_skill: 109, melee_skill: 132, ranged_defense: 68, melee_defense: 75, resolve: 120, initiative: 185 },
+    best_roll: { hp: [3, 4, 4, 5], fatigue: [3, 4, 4, 5], ranged_skill: [3, 4, 4, 5], melee_skill: [3, 4, 4, 5],
+      ranged_defense: [3, 4, 4, 5], melee_defense: [3, 4, 4, 5], resolve: [3, 4, 4, 5], initiative: [3, 4, 4, 5] },
+    mid_roll: { hp: [2, 3.5, 4, 4.5], fatigue: [2, 3.5, 4, 4.5], ranged_skill: [2, 3.5, 4, 4.5], melee_skill: [2, 3.5, 4, 4.5],
+      ranged_defense: [2, 3.5, 4, 4.5], melee_defense: [2, 3.5, 4, 4.5], resolve: [2, 3.5, 4, 4.5], initiative: [2, 3.5, 4, 4.5] }
   };
 
   /* the file's numbers from the game's own three files: the top of every background's range, the best flat trait a man can

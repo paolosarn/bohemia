@@ -1,5 +1,34 @@
 # PERKS (research only, VAMILY rule 509, Paolo 12/2) -- written only by this lane, newest first
 
+PERKS NINE (perks-nine-01gkdyuw): 12/7 LATEST -- ONE JOB, VAMILY rule 577 (Paolo 12/7, his screenshot: three 3-star stats rolled +3, +4, +3
+beside no-star +4, +4, +4: 'it feels like the stars next to their name literally do nothing... No variation, no deviation'). DONE.
+BUILD 12/7c - THE STARS DOUBLE, BUILT AND SEEN IN HIS GAME (the demo's own door, the Lone Wolf, phone 390 x 844 and laptop 1366 x 768).
+VOTE perks9-the-stars-double-12-7 (his before above, the same man now below). Research first (rule 556, committed before the build):
+records/BOHEMIA_PERKS_NINE_A_STAR_DOUBLES_THE_ROLL_12_7_26.md (Battle Brothers' +0.5 a star and its fans' mods, Fire Emblem's growths and
+blank levels, HERITAGE's two-to-three-times trainability; the finding: being faithful to BB's table WAS the bug).
+DONE: THE ONE TABLE (rules.json experience.stat_gains_by_stars.value) is ONE FOOTING: every stat no star 1-3, one star 3-4, two stars 4,
+  three stars 4-5 (means 2 / 3.5 / 4 / 4.5; 3 stars 2.25 times none; no +0; the no-star roll the widest). BB's own kept beside it as 'bb'.
+  One sheet: a starred row beats an unstarred one 90 in 100 and never loses (BB's: 57 won, 18 lost); the biggest number only on starred
+  rows 98 in 100 (BB's 39). Sized against TUNING's 10/25 ceiling (the bank's four|any|11): a plain man under it on all eight plan stats,
+  a starred man at or over it on every starred one. Readers unchanged and on the table (levelUp, rollRange, gainMean, Gifted, the origin
+  door, the hall). The bars: stat_max.json rewritten by its tool (melee skill 132, melee def 75, initiative 185), engine/bohemia_stats.js's
+  copy the same; the bars gate's hand maxima and six ticks re-aimed. Tools: tools/bohemia_perks9_a_star_doubles.js (engine: means, sheets,
+  ceiling; --bb for the old table), tools/bohemia_perks9_the_level_up_in_play.js (his game's picture; PERKS9_LAPTOP, PERKS9_PAGE=alpha).
+  PERKS SEVEN's tool now reports the one-sheet count off the glass (sheets).
+GATE: A STAR DOUBLES THE ROLL 13/0 (new, in the suite; --plant: BB's table, a +0 roll, a floor-only star, a no-star roll as big as a star's,
+  the old no-star column served to the live crew screen: each red). THE STARS LEAD THE LEVEL-UP 16/0 with plants (G8 new: on the glass a
+  starred row out-rolls an unstarred one 91.2% of 5,460 pairs, loses 0). PRE-PUSH: STATS ARE BARS 38/0, TWO SCREENS FOR A MAN 75/0, NO
+  PERK OFFERED DOES NOTHING 46/0, MORE RARE HIRES 14/0, HIS STARS PLAINLY 10/0, EACH ORIGIN ITS OWN 19/0, THE MAN WHO PUNCHES IT OUT 32/0,
+  DEMO BUILD 25/0, PAGES PUBLISH 31/0. Main's own reds, the same on a clean main (measured both ways): CLIMBING (line 59, a stale step),
+  THE BEST RECRUIT AT THE TOP C7 (the computer leg); VOTE TAB's WORLD 29 cards with no kind. THE BEST RECRUIT's C6 (the rare man's card
+  at week 0) passed on the branch's first run (96 of 100, place 1 of 7, as main) and missed his card once under load: a timing flake to watch.
+ROUTED (record s10): TUNING the fight bench on the new table (the average front at 11: melee 84 -> 88, mdef 30 -> 34, fatigue 131 -> 125,
+  ranged def 39 -> 33); UI TEN nothing to change (the sheet shows icons and the green amount only, rule 569 held); RUN THREE's hall ceiling
+  reads the new middles through gainMean.
+NEXT: none for this job. If he says a star still feels small: the lever is the table only (one row, one gate), never a screen.
+[bb Battle Brothers' star lifts the floor by one and its own players mod it bigger; ours lifts the whole roll, on every stat alike]
+[analog horror: the intake card's ink rings were a county's guess at what a man could become; this time the guess holds]
+
 PERKS EIGHT (perks-eight-01gkdyuu): 12/6 LATEST -- A BUILDING LANE FOR THE PERK TREE AND THE PARTS (rules 509(e)(f), 524, 531, 541, 543).
 PERKS SEVEN wrote no block (it died blocked on a permission prompt); its BUILD 12/6zzd (THE STARS LEAD THE LEVEL-UP, rule 541: the road's
 men rolled their three talents; gates/the_stars_lead_the_level_up_gate.js) and its three research records are on main inside CAMP EIGHT's

@@ -406,11 +406,12 @@ const PLANTS = [
   const bbStr = BB_ORDER.map(k => "'" + k + "'").join(', ');
   ok('S1 THE ONE LIST is his eight in his order; the dice\'s order untouched (no saved man re-rolls)', S.ORDER.join(',') === ORDER.join(',') && bbOrder(rosterSrc) === bbStr && bbOrder(originSrc) === bbStr, S.ORDER.join(','));
   const c = S.compute(J('records/target/bb/backgrounds.json'), J('records/target/bb/rules.json'), J('records/target/bb/traits.json'));
-  const TUNED = { hp: 133, fatigue: 183, ranged_skill: 109, melee_skill: 122, ranged_defense: 68, melee_defense: 65, resolve: 120, initiative: 195 };   /* TUNING's section Q, by hand */
+  const TUNED = { hp: 133, fatigue: 183, ranged_skill: 109, melee_skill: 132, ranged_defense: 68, melee_defense: 75, resolve: 120, initiative: 185 };   /* TUNING's section Q, by hand; RE-AIMED 12/7 (PERKS NINE, VAMILY rule 577): every stat on one footing, the 3-star top +5 for all eight, so melee skill and melee defence +10, initiative -10 (records/BOHEMIA_PERKS_NINE_A_STAR_DOUBLES_THE_ROLL_12_7_26.md) */
   ok('S2 THE MOST POSSIBLE: one number a stat, TUNING\'s (best background + best trait at the post + ten levels at the 3-star best roll), the formula, the file and the engine agree',
     ORDER.every(k => c.max[k] === TUNED[k] && FILE.max[k] === TUNED[k] && S.DATA.max[k] === TUNED[k] && JSON.stringify(c.mid_roll[k]) === JSON.stringify(FILE.mid_roll[k]) && JSON.stringify(S.DATA.mid_roll[k]) === JSON.stringify(FILE.mid_roll[k])), JSON.stringify(FILE.max));
   /* TUNING's six worked ticks (records/BOHEMIA_TUNING_STRUCK_DOWN_HE_STILL_FIGHTS_THE_DEBUFF_AND_THE_CLINIC_10_26_26.md s6) */
-  const SIX = [[1, 'hp', 55, 0, 85], [1, 'hp', 55, 3, 100], [1, 'melee_skill', 50, 2, 80], [6, 'ranged_skill', 60, 1, 77.5], [3, 'initiative', 110, 3, 154], [11, 'melee_defense', 30, 2, 30]];
+  /* RE-AIMED 12/7 (PERKS NINE, rule 577): the middles are one footing now (no star 2, 1 star 3.5, 2 stars 4, 3 stars 4.5), worked again by hand: hp 55 no star 55 + 10 x 2 = 75 (was 85), melee 50 two stars 50 + 10 x 4 = 90 (was 80), initiative 110 three stars from 3: 110 + 8 x 4.5 = 146 (was 154); the other three are the same numbers */
+  const SIX = [[1, 'hp', 55, 0, 75], [1, 'hp', 55, 3, 100], [1, 'melee_skill', 50, 2, 90], [6, 'ranged_skill', 60, 1, 77.5], [3, 'initiative', 110, 3, 146], [11, 'melee_defense', 30, 2, 30]];
   const six = SIX.map(([lv, k, n, st, t]) => ({ k, want: t, got: S.ceilingOf({ level: lv, stars: { [k]: st } }, k, n), oracle: ceilK(k, n, lv, st) }));
   ok('S4 TUNING\'s six worked ticks come out of the engine and the gate\'s own oracle alike', six.every(x => x.got === x.want && x.oracle === x.want), six.map(x => x.k + ' ' + x.got + '/' + x.want).join(', '));
   /* D the damage icon (rule 275(b)): UI's renderer's, byte for byte, and no pair of the nine alike (UI's own look-alike measure) */

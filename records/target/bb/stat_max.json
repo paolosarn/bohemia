@@ -16,11 +16,11 @@
   "hp": 133,
   "fatigue": 183,
   "ranged_skill": 109,
-  "melee_skill": 122,
+  "melee_skill": 132,
   "ranged_defense": 68,
-  "melee_defense": 65,
+  "melee_defense": 75,
   "resolve": 120,
-  "initiative": 195
+  "initiative": 185
  },
  "base_top": {
   "hp": 73,
@@ -64,102 +64,102 @@
  },
  "best_roll": {
   "hp": [
-   4,
+   3,
    4,
    4,
    5
   ],
   "fatigue": [
-   4,
+   3,
    4,
    4,
    5
   ],
   "ranged_skill": [
-   4,
+   3,
    4,
    4,
    5
   ],
   "melee_skill": [
    3,
-   3,
-   3,
-   4
+   4,
+   4,
+   5
   ],
   "ranged_defense": [
-   4,
+   3,
    4,
    4,
    5
   ],
   "melee_defense": [
    3,
-   3,
-   3,
-   4
+   4,
+   4,
+   5
   ],
   "resolve": [
-   4,
+   3,
    4,
    4,
    5
   ],
   "initiative": [
-   5,
-   5,
-   5,
-   6
+   3,
+   4,
+   4,
+   5
   ]
  },
  "mid_roll": {
   "hp": [
-   3,
+   2,
    3.5,
    4,
    4.5
   ],
   "fatigue": [
-   3,
+   2,
    3.5,
    4,
    4.5
   ],
   "ranged_skill": [
-   3,
+   2,
    3.5,
    4,
    4.5
   ],
   "melee_skill": [
    2,
-   2.5,
-   3,
-   3.5
+   3.5,
+   4,
+   4.5
   ],
   "ranged_defense": [
-   3,
+   2,
    3.5,
    4,
    4.5
   ],
   "melee_defense": [
    2,
-   2.5,
-   3,
-   3.5
+   3.5,
+   4,
+   4.5
   ],
   "resolve": [
-   3,
+   2,
    3.5,
    4,
    4.5
   ],
   "initiative": [
+   2,
+   3.5,
    4,
-   4.5,
-   5,
-   5.5
+   4.5
   ]
  }
 }

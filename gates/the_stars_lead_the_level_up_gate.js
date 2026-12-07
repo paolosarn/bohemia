@@ -29,6 +29,12 @@
       G5 EVERY MAN HAS BATTLE BROTHERS' THREE: every man from every door, the road's included, three starred stats
       G6 in play, each stat's mean rises with its stars wherever both columns hold 8 rolls or more
       G7 nothing threw
+      G8 ON ONE SHEET (RE-AIMED 12/7, PERKS NINE, VAMILY rule 577: the table is one footing now, a star lifts the whole roll;
+         records/BOHEMIA_PERKS_NINE_A_STAR_DOUBLES_THE_ROLL_12_7_26.md): on the glass, a starred row out-rolls an unstarred row of the
+         same level-up at least 80 times in 100 and loses at most 5 (Paolo 12/7: 'I can have 3 stars next to my stats, and it's the
+         same increase compared to the other shits'); on Battle Brothers' old table it won 57 and lost 18
+   E1 reads the table live, so its middles are the new ones (no star 2, one star 3.5, two stars 4, three stars 4.5); the per-stat
+   doubling, one footing and the ceiling are gates/a_star_doubles_the_roll_gate.js's.
    --plant: the road's old empty stars, a level-up that ignores the stars, a level-up screen that shows no stars, a road man with
    no body of his own: each must turn a G leg red.
    node gates/the_stars_lead_the_level_up_gate.js [--plant]
@@ -111,6 +117,9 @@ function engine() {
   const flatIn = []; T.STATS.forEach(k => { const c = r.means[k]; for (let s = 1; s <= 3; s++) { const a = c[s - 1], b = c[s]; if (a.n >= 8 && b.n >= 8 && !(b.mean > a.mean)) flatIn.push(k + ' ' + (s - 1) + '*->' + s + '* ' + a.mean + '->' + b.mean); } });
   ok('G6 in play, each stat\'s mean rises with its stars (melee skill no star ' + r.means.melee_skill[0].mean + ', 2 stars ' + r.means.melee_skill[2].mean + ')', flatIn.length === 0, flatIn.join('; '));
   ok('G7 nothing threw', r.pageErrors.length === 0, r.pageErrors.slice(0, 3).join(' | '));
+  const sh = r.sheets || { pairs: 0 }, pc = x => sh.pairs ? (100 * x / sh.pairs).toFixed(1) : '-';
+  ok('G8 ON ONE SHEET (rule 577): on the glass a starred row out-rolls an unstarred row of the same level-up ' + pc(sh.won) + '% of ' + sh.pairs + ' pairs, ties ' + pc(sh.tied) + '%, loses ' + pc(sh.lost) + '% (at least 80, at most 5)',
+    sh.pairs >= 500 && sh.won / sh.pairs >= 0.80 && sh.lost / sh.pairs <= 0.05);
 
   if (process.argv.indexOf('--plant') >= 0) {
     const plants = [

@@ -11473,8 +11473,21 @@ GATES = [
      "the table's ends (rule 541(c)'s words); E4 freshLook a man's fight body nobody wears. IN PLAY (tools/bohemia_perks7_the_stars_in_play.js, the "
      "game's pages: the origin door, the hall's Hire tapped, the road's join, an old save's road man, a reload; every level through afterFight, read "
      "off the glass): G1 300+ level-ups from every door, G2 shown = rolled, G3 none outside its shown column, G4 the door's stars kept to the crew "
-     "screen and through a reload, no level lost, G5 every man three starred stats, G6 the means rise in play, G7 nothing threw. PLANT (--plant): "
+     "screen and through a reload, no level lost, G5 every man three starred stats, G6 the means rise in play, G7 nothing threw, G8 (re-aimed 12/7, PERKS 9, rule 577) on the glass a starred row out-rolls an unstarred one 80+ in 100, loses 5 or fewer. PLANT (--plant): "
      "the road's old empty stars, a level-up ignoring the stars, a level-up showing none, a road man with no body: each a G leg red. About 1 min", False),
+    ('A STAR DOUBLES THE ROLL', ['node', 'gates/a_star_doubles_the_roll_gate.js'],
+     "PERKS 9 gate 12/7, VAMILY rule 577(c) (Paolo 12/7, his screenshot of three 3-star stats rolling +3, +4, +3 beside no-star +4, +4, +4: "
+     "'it feels like the stars next to their name literally do nothing... I can have 3 stars next to my stats, and it's the same increase compared "
+     "to the other shits'; records/BOHEMIA_PERKS_NINE_A_STAR_DOUBLES_THE_ROLL_12_7_26.md). The one table (rules.json experience.stat_gains_by_stars) "
+     "is one footing: every stat no star 1-3, one star 3-4, two stars 4, three stars 4-5. Through the engine's grant() and raise() "
+     "(tools/bohemia_perks9_a_star_doubles.js): A1 per stat the 3-star mean 1.8 to 2.6 times the no-star mean, A2 rising with every star, "
+     "A3 one footing, A4 no +0 and the no-star roll the widest, A5 on one sheet (20,000 men born by talents()) a starred row out-rolls an unstarred "
+     "row 80+ in 100 and loses 5 or fewer, A6 TUNING's killer-company ceiling at level 11 on four picks (the 10/25 bank's four|any|11): a plain man "
+     "under it on all eight, a starred man at or over it on every starred stat; A7 every reader on the one table (the roster's level-up, rollRange, "
+     "ceiling, Gifted; the origin door; the hall; the bars' stat_max.json and the engine's copy; no column of its own); A8 IN PLAY on the crew "
+     "screen's own LEVEL UP (tools/bohemia_perks7_the_stars_in_play.js tiny): none outside its column, shown = rolled, starred out-rolls 75+ in 100, "
+     "loses 5 or fewer. PLANT (--plant): Battle Brothers' table back, a +0 roll, a star that only lifts the floor, a no-star roll as big as a "
+     "star's, the old no-star column served to the live crew screen: each a leg red. About 20 s", False),
     ('THE MAN WHO PUNCHES IT OUT', ['node', 'gates/the_man_who_punches_it_out_gate.js'],
      "PERKS 8 gate 12/6, VAMILY rule 531(b)-(e) with 543's tree data (Paolo 12/6: 'I accidentally picked a perk I didn't want... this is "
      "basically Iron Man mode... someone in town that can reset your perks... they just punch you in the face, and depending on how long "

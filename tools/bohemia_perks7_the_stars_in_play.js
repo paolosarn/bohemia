@@ -18,9 +18,13 @@
    WHAT IT ANSWERS:
      shown   the stars beside each pick on the level-up equal the stars the roll read (his record's) and the stars his door gave
              him (the origin's roll, the hall card, the road's def); after a reload, the same stars
-     inside  every rolled amount lies inside the column of the stars shown beside it (Battle Brothers' table, rules.json
-             experience.stat_gains_by_stars): a roll made on other stars shows up here
+     inside  every rolled amount lies inside the column of the stars shown beside it (the one table, rules.json
+             experience.stat_gains_by_stars; Battle Brothers' own until 12/7, one footing since, PERKS NINE, VAMILY rule 577):
+             a roll made on other stars shows up here
      means   the mean gain per stat by star count, every door pooled
+     sheets  ON ONE SHEET (rule 577, Paolo 12/7: 'I can have 3 stars next to my stats, and it's the same increase compared to the
+             other shits'): every starred row against every unstarred row of the same level-up, as the glass shows them, won,
+             tied or lost; and how often the biggest number on the sheet sits on a starred row
    USE:  node tools/bohemia_perks7_the_stars_in_play.js [--json out.json]
          const T = require('./tools/bohemia_perks7_the_stars_in_play.js'); const r = await T.measure({ quick: true });
    The gate (gates/the_stars_lead_the_level_up_gate.js) runs measure() and holds what it says.
@@ -223,6 +227,15 @@ function summarize(rows, doors, errs, notes) {
     });
   });
   const means = {}; STATS.forEach(k => { means[k] = sums[k].map(([s, n], st) => ({ stars: st, n, mean: n ? +(s / n).toFixed(3) : null, table: (colOf(k, st)[0] + colOf(k, st)[1]) / 2 })); });
+  /* ON ONE SHEET (PERKS NINE 12/7, rule 577): the glass's own stars and amounts, starred rows against unstarred rows */
+  const sheets = { n: 0, pairs: 0, won: 0, tied: 0, lost: 0, topStarred: 0 };
+  ups.forEach(r => {
+    const ks = STATS.filter(k => r.shown[k] && r.shown[k].delta != null), st = ks.filter(k => (r.shown[k].stars | 0) > 0), un = ks.filter(k => !(r.shown[k].stars | 0));
+    if (!st.length || !un.length) return;
+    sheets.n++;
+    st.forEach(a => un.forEach(b => { const x = r.shown[a].delta, y = r.shown[b].delta; sheets.pairs++; if (x > y) sheets.won++; else if (x === y) sheets.tied++; else sheets.lost++; }));
+    const top = Math.max.apply(null, ks.map(k => r.shown[k].delta)); if (!un.some(k => r.shown[k].delta === top)) sheets.topStarred++;
+  });
   /* the doors: does the screen show what the door gave him, and does a reload keep it */
   const doorBad = [];
   doors.origin.forEach(d => { if (!same(d.door, d.screen)) doorBad.push('origin ' + d.origin + ' man ' + d.i + ' (' + d.name + '): door ' + JSON.stringify(d.door) + ', screen ' + JSON.stringify(d.screen)); });
@@ -236,14 +249,15 @@ function summarize(rows, doors, errs, notes) {
   const noStars = [].concat(doors.origin.map(d => ({ door: 'origin ' + d.origin, name: d.name, s: d.screen })), doors.hired.map(d => ({ door: 'hired', name: d.name, s: d.screen })), doors.road.map(d => ({ door: 'road', name: d.name, s: d.screen })), doors.mended.map(d => ({ door: 'an old road man', name: d.name, s: d.screen })))
     .filter(d => starCount(d.s) !== 3).map(d => d.door + ' ' + d.name + ': ' + starCount(d.s) + ' starred stats');
   const byDoor = {}; ups.forEach(r => { const d = r.door.split(':')[0] + (r.door.indexOf('reload') === 0 ? '' : ''); byDoor[d] = (byDoor[d] || 0) + 1; });
-  return { levelUps: ups.length, byDoor, errors: rows.filter(r => r.error), bad, doorBad, noStars, means, doors, pageErrors: errs, notes };
+  return { levelUps: ups.length, byDoor, errors: rows.filter(r => r.error), bad, doorBad, noStars, means, sheets, doors, pageErrors: errs, notes };
 }
 
 function table(r) {
   const L = [];
   L.push('level-ups read off the glass: ' + r.levelUps + ' (' + Object.keys(r.byDoor).map(k => k + ' ' + r.byDoor[k]).join(', ') + ')');
-  L.push('stat            no star        1 star         2 stars        3 stars   (mean rolled, n, Battle Brothers\' middle)');
+  L.push('stat            no star        1 star         2 stars        3 stars   (mean rolled, n, the table\'s middle)');
   STATS.forEach(k => L.push((k + '               ').slice(0, 16) + r.means[k].map(c => ((c.mean == null ? '  -  ' : c.mean.toFixed(2)) + ' n' + c.n + ' (' + c.table + ')          ').slice(0, 15)).join('')));
+  if (r.sheets && r.sheets.pairs) L.push('on one sheet (' + r.sheets.n + ' sheets): a starred row against an unstarred row won ' + (100 * r.sheets.won / r.sheets.pairs).toFixed(1) + '%, tied ' + (100 * r.sheets.tied / r.sheets.pairs).toFixed(1) + '%, lost ' + (100 * r.sheets.lost / r.sheets.pairs).toFixed(1) + '%; the biggest number sat only on starred rows on ' + (100 * r.sheets.topStarred / r.sheets.n).toFixed(1) + '% of sheets');
   L.push('shown != rolled: ' + r.bad.shownVsRoll.length + '; a roll outside its shown column: ' + r.bad.outside.length + '; a door that changed his stars: ' + r.doorBad.length + '; a man without three stars: ' + r.noStars.length);
   r.doorBad.slice(0, 12).forEach(x => L.push('  DOOR ' + x));
   r.noStars.slice(0, 12).forEach(x => L.push('  STARS ' + x));

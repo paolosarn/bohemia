@@ -115,3 +115,32 @@ and Bouchard et al. 1999 (the 47%).
 
 [bb Battle Brothers' star lifts the floor by one; its own players mod it bigger; ours lifts the whole roll]
 [analog horror: the intake card's ink rings were a county's guess at what a man could become; this time the guess is right]
+
+## 9. BUILT AND SEEN (BUILD 12/7c - THE STARS DOUBLE)
+
+- THE TABLE: rules.json experience.stat_gains_by_stars.value is one footing (1-3 / 3-4 / 4 / 4-5 on all eight); Battle Brothers'
+  own kept beside it as 'bb', and 'ours' says why. The bars: stat_max.json written again by its tool (melee skill 132, melee def 75,
+  initiative 185; the other five the same), engine/bohemia_stats.js's fallback copy the same numbers; the bars gate's hand-worked
+  maxima and its six worked ticks re-aimed to the new middles (75, 90, 146 where they moved).
+- THE ENGINE, MEASURED (tools/bohemia_perks9_a_star_doubles.js): every stat 2.00 / 3.50 / 4.00 / 4.50, 3 stars 2.23 to 2.26 times none;
+  one sheet: won 89.9%, tied 10.1%, lost 0.0%, the biggest number only on starred rows on 97.8% of sheets (Battle Brothers' table on the
+  same seeds: 57.1 / 25.1 / 17.9, 39.2%); the ceiling as section 6.
+- IN PLAY, OFF THE GLASS (PERKS SEVEN's tool, the crew screen's own LEVEL UP, every door): 364 level-ups, every mean on the new middle,
+  0 shown != rolled, 0 outside the shown column; one sheet: a starred row out-rolled an unstarred one 91.2% of 5,460 pairs, lost 0.0%.
+- HIS GAME, BOTH SIZES (tools/bohemia_perks9_the_level_up_in_play.js, the demo's own door, rule 579): the Lone Wolf picked on the front
+  (his screenshot's man: three stars in melee skill, ranged def, melee def), CREW on the phone, one level's XP as a fight's recap hands it,
+  his LEVEL 5 sheet: MELEE SKILL +4, RANGED DEF +5, MELEE DEF +4 beside HITPOINTS +2, FATIGUE +3, RANGED SKILL +1, RESOLVE +1, INITIATIVE +2.
+  No range, no 'stars:', no math on the sheet (rule 569; the tool reads every word). Pictures: records/target/perks9_a_star_doubles_12_7/
+  THE_LEVEL_UP.webp (his before above, now below), PHONE.webp (390 x 844), LAPTOP.webp (1366 x 768). VOTE perks9-the-stars-double-12-7.
+- GATES: A STAR DOUBLES THE ROLL 13/0 with five plants red (new, in the suite); THE STARS LEAD THE LEVEL-UP 16/0 with its four plants
+  (G8 new: the one-sheet check on the glass); STATS ARE BARS 38/0; TWO SCREENS FOR A MAN 75/0; NO PERK OFFERED DOES NOTHING 46/0 (the
+  Gifted perk is now +3 on every stat: the top of the no-star roll, still Battle Brothers' 'maximum rolls without talents'); MORE RARE
+  HIRES 14/0; HIS STARS, PLAINLY 10/0; EACH ORIGIN ITS OWN 19/0; THE MAN WHO PUNCHES IT OUT 32/0; DEMO BUILD 25/0; PAGES PUBLISH 31/0.
+
+## 10. ROUTED
+
+- TUNING: the fight bench (tools/bohemia_tuning_the_killer_company.js --fights) on the new table when the fight's balance is next read;
+  the average company moved (front at 11: melee 84 -> 88, melee def 30 -> 34, fatigue 131 -> 125, ranged def 39 -> 33).
+- UI TEN (the crew screen): nothing to change; the sheet already shows the stars as icons and the green amount only. A thought for the
+  look, not built: a starred row's green amount could sit a shade brighter. Not this lane's screen.
+- RUN THREE's hall ceiling (the best recruit at the top) reads the new middles through gainMean: a starred hire now ranks higher by more.

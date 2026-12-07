@@ -1519,57 +1519,59 @@
   "stat_gains_by_stars": {
    "value": {
     "HP": [
-     "2-4",
+     "1-3",
      "3-4",
      "4",
      "4-5"
     ],
     "Fatigue": [
-     "2-4",
+     "1-3",
      "3-4",
      "4",
      "4-5"
     ],
     "Resolve": [
-     "2-4",
+     "1-3",
      "3-4",
      "4",
      "4-5"
     ],
     "Initiative": [
-     "3-5",
-     "4-5",
-     "5",
-     "5-6"
+     "1-3",
+     "3-4",
+     "4",
+     "4-5"
     ],
     "Melee Skill": [
      "1-3",
-     "2-3",
-     "3",
-     "3-4"
+     "3-4",
+     "4",
+     "4-5"
     ],
     "Ranged Skill": [
-     "2-4",
+     "1-3",
      "3-4",
      "4",
      "4-5"
     ],
     "Melee Defense": [
      "1-3",
-     "2-3",
-     "3",
-     "3-4"
+     "3-4",
+     "4",
+     "4-5"
     ],
     "Ranged Defense": [
-     "2-4",
+     "1-3",
      "3-4",
      "4",
      "4-5"
     ]
    },
+   "ours": "ONE FOOTING, A STAR LIFTS THE WHOLE ROLL (PERKS NINE 12/7, VAMILY rule 577, Paolo 12/7: 'it feels like the stars next to their name literally do nothing... I can have 3 stars next to my stats, and it's the same increase compared to the other shits'; records/BOHEMIA_PERKS_NINE_A_STAR_DOUBLES_THE_ROLL_12_7_26.md). Every stat rolls on the same four columns, so a star on melee means what a star on stamina means: no star 1-3 (typical 2, the widest: low and high both happen, never +0), 1 star 3-4, 2 stars 4, 3 stars 4-5 (typical 4.5, about double the no-star; a +5 only from three stars). On one sheet a starred row out-rolls an unstarred row 90% of the time and never loses. Sized against TUNING's killer-company ceiling (banks/BOHEMIA_TUNING_THE_KILLER_COMPANY_10_25_26.json four|any|11): a man starred on his plan reaches it, a plain man misses it on all eight. Gate: gates/a_star_doubles_the_roll_gate.js. Battle Brothers' own table (a star raises the floor by one, each stat its own range) is kept below as bb.",
+   "bb": {"HP": ["2-4", "3-4", "4", "4-5"], "Fatigue": ["2-4", "3-4", "4", "4-5"], "Resolve": ["2-4", "3-4", "4", "4-5"], "Initiative": ["3-5", "4-5", "5", "5-6"], "Melee Skill": ["1-3", "2-3", "3", "3-4"], "Ranged Skill": ["2-4", "3-4", "4", "4-5"], "Melee Defense": ["1-3", "2-3", "3", "3-4"], "Ranged Defense": ["2-4", "3-4", "4", "4-5"]},
    "source": "bb_all/1926_Talents.txt",
    "quote": "A talent increases the additional attribute points available upon level-up. 1 star increases the minimum by 1, 2 stars by 2 and 3 stars also increase the maximum by one.",
-   "note": "Columns: no stars, 1 star, 2 stars, 3 stars."
+   "note": "Columns: no stars, 1 star, 2 stars, 3 stars. The value is ours (see ours); the quote is Battle Brothers' (see bb)."
   },
   "talent_star_odds": {
    "value": {
