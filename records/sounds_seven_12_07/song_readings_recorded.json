@@ -1,0 +1,157 @@
+{
+ "THE VAULT": {
+  "centroid": 96,
+  "over2k_db": -36.099998474121094,
+  "onsets_s": 1.82
+ },
+ "GHOST IN THE GRID": {
+  "centroid": 176,
+  "over2k_db": -37.599998474121094,
+  "onsets_s": 2.08
+ },
+ "SLOW BLEED": {
+  "centroid": 87,
+  "over2k_db": -42.79999923706055,
+  "onsets_s": 2.85
+ },
+ "SATELLITE PRAYER": {
+  "centroid": 138,
+  "over2k_db": -52.099998474121094,
+  "onsets_s": 3.42
+ },
+ "SLOW CREEP": {
+  "centroid": 97,
+  "over2k_db": -41.79999923706055,
+  "onsets_s": 3.15
+ },
+ "THE PIT BOSS IS GONE": {
+  "centroid": 94,
+  "over2k_db": -41.79999923706055,
+  "onsets_s": 2.17
+ },
+ "THE ORGAN IN THE DROWNED CHAPEL": {
+  "centroid": 118,
+  "over2k_db": -40.900001525878906,
+  "onsets_s": 2.52
+ },
+ "CAMPFIRE CONFESSION": {
+  "centroid": 67,
+  "over2k_db": -50.29999923706055,
+  "onsets_s": 6.15
+ },
+ "REPO MAN": {
+  "centroid": 109,
+  "over2k_db": -27.0,
+  "onsets_s": 2.65
+ },
+ "THE CHURCH CLOCK STRIKES TWELVE": {
+  "centroid": 2657,
+  "over2k_db": -2.0,
+  "onsets_s": 2.2
+ },
+ "THE SODA MACHINE STILL TAKES COINS": {
+  "centroid": 778,
+  "over2k_db": -13.300000190734863,
+  "onsets_s": 3.0
+ },
+ "THE HELICOPTER THAT NEVER LANDS": {
+  "centroid": 149,
+  "over2k_db": -25.600000381469727,
+  "onsets_s": 2.62
+ },
+ "THE PAWN COUNTER AT FOUR IN THE MORNING": {
+  "centroid": 315,
+  "over2k_db": -20.200000762939453,
+  "onsets_s": 3.1
+ },
+ "THE ICE CREAM TRUCK STILL PLAYS ITS SONG": {
+  "centroid": 881,
+  "over2k_db": -6.800000190734863,
+  "onsets_s": 2.62
+ },
+ "THE WEDDING CHAPEL TAKES ONE MORE BOOKING": {
+  "centroid": 531,
+  "over2k_db": -19.299999237060547,
+  "onsets_s": 2.0
+ },
+ "THE LOUNGE SINGER STILL TAKES REQUESTS": {
+  "centroid": 527,
+  "over2k_db": -15.800000190734863,
+  "onsets_s": 2.5
+ },
+ "ONE SIGN IN THE BONEYARD STILL BUZZES": {
+  "centroid": 712,
+  "over2k_db": -13.600000381469727,
+  "onsets_s": 2.35
+ },
+ "LAKE MEAD GIVES BACK WHAT IT TOOK": {
+  "centroid": 554,
+  "over2k_db": -16.5,
+  "onsets_s": 2.5
+ },
+ "THE MONORAIL RUNS WITH NOBODY ON IT": {
+  "centroid": 418,
+  "over2k_db": -15.699999809265137,
+  "onsets_s": 3.02
+ },
+ "THE MOTEL SIGN SAYS VACANCY": {
+  "centroid": 455,
+  "over2k_db": -19.100000381469727,
+  "onsets_s": 2.02
+ },
+ "THE WATER TOWER READS OUT NUMBERS": {
+  "centroid": 704,
+  "over2k_db": -9.699999809265137,
+  "onsets_s": 2.5
+ },
+ "THE BUFFET STILL LAYS OUT THE TRAYS": {
+  "centroid": 374,
+  "over2k_db": -14.300000190734863,
+  "onsets_s": 2.0
+ },
+ "THE IMPERSONATOR DOES TWO SHOWS A NIGHT": {
+  "centroid": 699,
+  "over2k_db": -13.899999618530273,
+  "onsets_s": 2.4
+ },
+ "THE HOSPITAL KEEPS ONE LIGHT ON": {
+  "centroid": 489,
+  "over2k_db": -14.300000190734863,
+  "onsets_s": 2.3
+ },
+ "THE BUS TO BARSTOW NEVER COMES": {
+  "centroid": 317,
+  "over2k_db": -16.700000762939453,
+  "onsets_s": 3.0
+ },
+ "THE POOL ON THE STRIP HAS GONE GREEN": {
+  "centroid": 425,
+  "over2k_db": -25.5,
+  "onsets_s": 2.83
+ },
+ "THE NIGHT SHIFT AT THE DAM": {
+  "centroid": 352,
+  "over2k_db": -16.200000762939453,
+  "onsets_s": 2.0
+ },
+ "THE BINGO HALL CALLS ONE MORE NUMBER": {
+  "centroid": 674,
+  "over2k_db": -9.899999618530273,
+  "onsets_s": 2.0
+ },
+ "THE LAST CAB ON THE STRIP": {
+  "centroid": 593,
+  "over2k_db": -12.600000381469727,
+  "onsets_s": 2.0
+ },
+ "KILLED: THE DRIVE-IN SHOWS THE SAME REEL": {
+  "centroid": 439,
+  "over2k_db": -19.799999237060547,
+  "onsets_s": 2.4
+ },
+ "KILLED: THE SLOT MACHINES STILL SING TO NOBODY": {
+  "centroid": 397,
+  "over2k_db": -15.100000381469727,
+  "onsets_s": 2.38
+ }
+}

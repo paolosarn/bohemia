@@ -1,0 +1,162 @@
+{
+ "a_name_not_yet_chosen": {
+  "centroid": 215,
+  "over2k_db": -27.5,
+  "onsets_s": 2.15
+ },
+ "broken_window_anthem": {
+  "centroid": 405,
+  "over2k_db": -15.699999809265137,
+  "onsets_s": 4.22
+ },
+ "campfire_confession": {
+  "centroid": 67,
+  "over2k_db": -41.5,
+  "onsets_s": 4.19
+ },
+ "dead_mans_slide": {
+  "centroid": 292,
+  "over2k_db": -25.700000762939453,
+  "onsets_s": 1.78
+ },
+ "delta_blues": {
+  "centroid": 114,
+  "over2k_db": -30.0,
+  "onsets_s": 3.11
+ },
+ "fluorescent_dawn": {
+  "centroid": 358,
+  "over2k_db": -27.799999237060547,
+  "onsets_s": 1.67
+ },
+ "ghost_in_the_grid": {
+  "centroid": 175,
+  "over2k_db": -34.400001525878906,
+  "onsets_s": 1.33
+ },
+ "highway_15_south": {
+  "centroid": 176,
+  "over2k_db": -29.200000762939453,
+  "onsets_s": 2.11
+ },
+ "menu_first_morning": {
+  "centroid": 213,
+  "over2k_db": -31.100000381469727,
+  "onsets_s": 1.67
+ },
+ "menu_lights_across_the_valley": {
+  "centroid": 1412,
+  "over2k_db": -11.899999618530273,
+  "onsets_s": 1.22
+ },
+ "menu_purple_dawn": {
+  "centroid": 112,
+  "over2k_db": -37.900001525878906,
+  "onsets_s": 2.04
+ },
+ "menu_the_power_still_on_somewhere": {
+  "centroid": 164,
+  "over2k_db": -30.600000381469727,
+  "onsets_s": 0.52
+ },
+ "pale_rider": {
+  "centroid": 106,
+  "over2k_db": -33.400001525878906,
+  "onsets_s": 1.78
+ },
+ "parade": {
+  "centroid": 286,
+  "over2k_db": -24.299999237060547,
+  "onsets_s": 3.43
+ },
+ "parade_of_lost_balloons": {
+  "centroid": 292,
+  "over2k_db": -23.899999618530273,
+  "onsets_s": 3.33
+ },
+ "rattlesnake": {
+  "centroid": 340,
+  "over2k_db": -15.5,
+  "onsets_s": 4.11
+ },
+ "repo_man": {
+  "centroid": 111,
+  "over2k_db": -38.900001525878906,
+  "onsets_s": 1.59
+ },
+ "satellite_prayer": {
+  "centroid": 145,
+  "over2k_db": -40.20000076293945,
+  "onsets_s": 2.3
+ },
+ "server_farm": {
+  "centroid": 141,
+  "over2k_db": -25.0,
+  "onsets_s": 2.81
+ },
+ "slow_bleed": {
+  "centroid": 94,
+  "over2k_db": -36.79999923706055,
+  "onsets_s": 2.44
+ },
+ "slow_creep": {
+  "centroid": 102,
+  "over2k_db": -37.0,
+  "onsets_s": 2.11
+ },
+ "taps_for_the_valley": {
+  "centroid": 234,
+  "over2k_db": -32.79999923706055,
+  "onsets_s": 1.22
+ },
+ "the_boss_takes_his_cut": {
+  "centroid": 179,
+  "over2k_db": -29.799999237060547,
+  "onsets_s": 3.0
+ },
+ "the_counting_room": {
+  "centroid": 126,
+  "over2k_db": -23.100000381469727,
+  "onsets_s": 2.3
+ },
+ "the_foreclosure_notice": {
+  "centroid": 103,
+  "over2k_db": -34.400001525878906,
+  "onsets_s": 3.0
+ },
+ "the_last_good_check": {
+  "centroid": 108,
+  "over2k_db": -32.29999923706055,
+  "onsets_s": 2.93
+ },
+ "the_marker_on_the_door": {
+  "centroid": 146,
+  "over2k_db": -29.0,
+  "onsets_s": 2.22
+ },
+ "the_organ_in_the_drowned_chapel": {
+  "centroid": 119,
+  "over2k_db": -37.70000076293945,
+  "onsets_s": 1.41
+ },
+ "the_pit_boss_is_gone": {
+  "centroid": 95,
+  "over2k_db": -38.099998474121094,
+  "onsets_s": 1.85
+ },
+ "the_vault": {
+  "centroid": 106,
+  "over2k_db": -35.099998474121094,
+  "onsets_s": 1.52
+ },
+ "throne_of_static": {
+  "centroid": 80,
+  "over2k_db": -32.79999923706055,
+  "onsets_s": 2.11
+ },
+ "what_the_apprentice_builds": {
+  "centroid": 202,
+  "over2k_db": -27.100000381469727,
+  "onsets_s": 2.56
+ }
+}
