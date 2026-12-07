@@ -1035,3 +1035,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1002 | 'Fluorescent Dawn is a terrible song too... all of these songs are supposed to be creepy, morbid vibes, like the original songs I like... you keep giving me bubbly Mario tracks' | 576 | COORDINATOR (removed) + SOUNDS | SENT 12/7 |
 | 1003 | 'the stars next to their name literally do nothing... No variation, no deviation... I can have 3 stars next to my stats, and it's the same increase' (his screenshot of a level-up) | 577 | PERKS | SENT 12/7 |
 | 1004 | 'Look at this bro, when mfs die their armor floats above them, so fucking bad' (his screenshot) | 578 | RIG | SENT 12/7 |
+| 1005 | 'I'm trying to open the alpha to do the voting and it keeps opening up the game... If I want to play the game, I'll play the demo. Why is the game in the alpha?' | 579 | RUN | SENT 12/7 |
