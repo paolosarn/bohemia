@@ -17,9 +17,12 @@
    him there, html.bm-camp-live), so his numbers lay over his body, the stat words cut, the arrows loose; the stash stood four across
    in nine rows beside the phone while the room above the phone stood empty; a weapon's card stood under the phone.
 
-     D1 THE KENNEL'S BUY (rule 519(a)): two taps buy the dog; it goes on a man's belt; the crew screen opens on THAT man, his
-        ACCESSORY slot lit (rule 540), the dog's picture and name in it, the label whole, the line naming him or your belt, the phone up (its DONE)
-     D2 DONE: back at the kennel, the man who has it says so with his own face (a .who with his face canvas and his name)
+     D1 THE KENNEL'S BUY (rule 519(a); RE-AIMED by FIXES TWELVE 12/7, VAMILY rule 581: a bought dog lands in the STASH like any item,
+        never on a man unasked): two taps buy the dog; it is in the stash and on nobody; the inventory opens at once on the man one tap
+        gives it to, his ACCESSORY slot lit (rule 540) and its label whole, the dog's picture in the stash, the line saying the stash and
+        his ACCESSORY, the phone up (its DONE); ONE tap on the dog puts it in his ACCESSORY, its picture and name there
+     D2 DONE: back at the kennel, the kennel says its dog is bought and no man's face claims a dog (RE-AIMED by FIXES TWELVE, rule 581:
+        UI NINE's 'his face says he has it' named the man the buy chose; nobody is chosen now, the crew screen shows who carries it)
      D3 (rule 519(b)) his belt tapped twice: the dog to the stash; the second man picked; ONE tap on the dog in the stash puts it on
         his ACCESSORY (rule 540, FIXES ELEVEN 12/6: it said BELT (DOG) on every card), the line says so
      F1 a real fight: the board's job taken, the road, AUTO to its end, the end screen, LOOT ALL, LEAVE
@@ -126,14 +129,19 @@ async function walkNew(errsAll) {
     if (buy) { await k.tap(buy); await k.wait(220); await k.tap(buy); }
     const rf0 = await rosterReady(k, 15000);
     const bought = s0 && await s0.f.evaluate(() => window.__DOG_BOUGHT || null).catch(() => null);
-    let r0 = null;
-    if (rf0) { await k.wait(1500); r0 = await rf0.evaluate(() => { const S = BohemiaRosterScreen.state, m = S.crew[S.sel], b = document.querySelector('#card .gslot[data-slot="belt"]'), lab = b && b.querySelector('i');
-      return { man: m && m.name, belt: m && m.gear.belt && m.gear.belt.kind, label: lab && lab.textContent, labWhole: lab ? lab.scrollWidth <= lab.clientWidth + 1 : false, pic: !!(b && b.querySelector('img.bm-icon')), text: b && b.innerText.replace(/\s+/g, ' '),
-        lit: !!(b && b.classList.contains('cmp')), said: (document.getElementById('said') || {}).textContent || '' }; }); }
+    let r0 = null, r1 = null;
+    const slotNow = () => rf0.evaluate(() => { const S = BohemiaRosterScreen.state, m = S.crew[S.sel], b = document.querySelector('#card .gslot[data-slot="belt"]'), lab = b && b.querySelector('i'), i = S.bag.findIndex(x => x && x.kind === 'dog'), t = i >= 0 ? document.querySelector('#bag .slot.full[data-bag="' + i + '"]') : null;
+      return { man: m && m.name, view: S.view, belt: m && m.gear.belt && m.gear.belt.kind, nobody: S.crew.every(x => !(x.gear && x.gear.belt)), inBag: S.bag.filter(x => x && x.kind === 'dog').length, bagPic: !!(t && t.querySelector('img')), label: lab && lab.textContent, labWhole: lab ? lab.scrollWidth <= lab.clientWidth + 1 : false, pic: !!(b && b.querySelector('img.bm-icon')), text: b && b.innerText.replace(/\s+/g, ' '),
+        lit: !!(b && b.classList.contains('cmp')), said: (document.getElementById('said') || {}).textContent || '' }; });
+    if (rf0) { await k.wait(1500); r0 = await slotNow();
+      /* his ONE tap on the dog in the stash (rule 519(b)) */
+      await rf0.evaluate(() => { const S = BohemiaRosterScreen.state, i = S.bag.findIndex(x => x && x.kind === 'dog'); const e = document.querySelector('#bag .slot.full[data-bag="' + i + '"]'); if (e) e.setAttribute('data-gate-dog0', '1'); });
+      const t0 = await tapSel(k, rf0, '[data-gate-dog0="1"]'); r1 = await slotNow(); r1.tapped = t0; }
     const phoneUp = await k.page.evaluate(() => { const p = document.getElementById('bohphone'); return !!(p && p.classList.contains('on') && !p.classList.contains('away')); }).catch(() => false);
     const doneOnPhone = !!(await k.where(k.page.mainFrame(), '#bohphone button', '^DONE$'));
-    ok(tag + ' D1 THE KENNEL\'S BUY: the dog on ' + (bought && bought.man) + '\'s belt; the crew screen opened on ' + (r0 && r0.man) + ', his ' + (r0 && r0.label) + ' slot' + (r0 && r0.lit ? ' lit' : ' NOT LIT') + ' showing ' + (r0 && r0.text) + (r0 && r0.labWhole ? '' : ' (THE LABEL CUT)') + '; said "' + (r0 && r0.said) + '"; the phone up with DONE: ' + (phoneUp && doneOnPhone),
-       !!(bought && bought.man && r0 && r0.man === bought.man && r0.belt === 'dog' && r0.label === 'ACCESSORY' && r0.labWhole && r0.pic && r0.lit && /ACCESSORY/.test(r0.said) && (bought.main ? /your ACCESSORY/i.test(r0.said) : r0.said.indexOf(bought.man) >= 0) && phoneUp && doneOnPhone));
+    ok(tag + ' D1 THE KENNEL\'S BUY: in the stash (' + (bought && bought.stash) + '), on nobody; the inventory opened on ' + (r0 && r0.man) + ' (' + (r0 && r0.view) + '), the stash ' + (r0 && r0.inBag) + ' dog' + (r0 && r0.bagPic ? ' with its picture' : ' NO PICTURE') + ', his ' + (r0 && r0.label) + ' slot' + (r0 && r0.lit ? ' lit' : ' NOT LIT') + (r0 && r0.labWhole ? '' : ' (THE LABEL CUT)') + '; said "' + (r0 && r0.said) + '"; ONE tap (' + (r1 && r1.tapped) + '): his slot ' + (r1 && r1.text) + '; the phone up with DONE: ' + (phoneUp && doneOnPhone),
+       !!(bought && bought.stash && !bought.man && r0 && r0.man === bought.opensOn && r0.view === 'bag' && r0.nobody && r0.inBag === 1 && r0.bagPic && r0.label === 'ACCESSORY' && r0.labWhole && r0.lit && /stash/i.test(r0.said) && /ACCESSORY/.test(r0.said) && (bought.main ? /your ACCESSORY/i.test(r0.said) : r0.said.toUpperCase().indexOf(String(bought.opensOn).toUpperCase()) >= 0) &&
+          r1 && r1.belt === 'dog' && r1.inBag === 0 && r1.pic && /GUARD DOG/.test(r1.text || '') && phoneUp && doneOnPhone));
     /* D3 (rule 519(b)) the dog off his belt (two taps on the slot), the next man picked, ONE tap on the dog in the stash */
     let d3 = null;
     if (rf0) {
@@ -152,9 +160,9 @@ async function walkNew(errsAll) {
     }
     /* D2 back at the kennel: his face says it */
     const s1 = await sheetOf(k);
-    const who = s1 && await s1.f.evaluate((man) => [...document.querySelectorAll('#sbody .who')].map(w => ({ nm: (w.querySelector('.nm') || {}).textContent || '', face: !!w.querySelector('canvas.face'), p: (w.querySelector('p') || {}).textContent || '' })), bought && bought.man).catch(() => null);
-    const his = (who || []).find(w => w.face && bought && (bought.main ? w.nm === 'YOU' : w.nm === String(bought.man).toUpperCase()) && /GUARD DOG/i.test(w.p));   /* RE-AIMED FIXES ELEVEN 12/6 (rule 540): his own mouth names the dog, not a belt */
-    ok(tag + ' D2 DONE: back at the kennel, ' + (his ? his.nm + ' says "' + his.p + '" with his own face' : 'NOBODY with his face says who has it') , !!his, JSON.stringify(who));
+    const who = s1 && await s1.f.evaluate(() => ({ heads: [...document.querySelectorAll('#sbody .who')].map(w => ({ nm: (w.querySelector('.nm') || {}).textContent || '', p: (w.querySelector('p') || {}).textContent || '' })), kennel: (document.getElementById('kenneldogs') || {}).textContent || '' })).catch(() => null);
+    const claims = ((who && who.heads) || []).filter(w => !/AT THE KENNEL/i.test(w.nm) && /GUARD DOG|ACCESSORY/i.test(w.p));   /* RE-AIMED FIXES TWELVE 12/7 (rule 581): no man of his says the buy gave him the dog (the kennel's own keeper says where it is) */
+    ok(tag + ' D2 DONE: back at the kennel, "' + ((who && who.kennel) || '').slice(0, 60) + '"; a man\'s face claiming the dog: ' + JSON.stringify(claims), !!who && /BOUGHT THE KENNEL/i.test(who.kennel) && claims.length === 0, JSON.stringify(who));
     /* F1 a real fight */
     if (s1) { await k.tapIn(s1.f, '#close'); await k.wait(1500); }
     const bb = await building(k, 'board'); if (bb) { await k.tap(bb); await k.until(async () => !!(await sheetOf(k)), 15000); await k.wait(1000); }

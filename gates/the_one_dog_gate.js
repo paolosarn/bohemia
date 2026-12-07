@@ -1,6 +1,8 @@
 /* ONE DOG (CAMP SEVEN, 12/6/26; VAMILY rule 519, the dog's camp side: UI NINE made the buy say who got the dog and the belt slot show it,
    BUILD 12/6j; the coordinator: 'make sure the dog at the fire and on the belt are one dog'). Battle Brothers: a hound rides in a
    brother's accessory slot, one a man; a killed hound is gone; ours keeps the dog whose man fell (CAMP SIX, it waits in the stash).
+   RE-AIMED by FIXES TWELVE 12/7 (VAMILY rule 581): the buy puts the dog in the stash; his one tap in the inventory it opens puts it on
+   the man shown (O1's buy is that man's dog).
    MEASURED BEFORE (main 1e7622a59, the demo): the buy at the Cartel's watch put the Guard Dog on YOU's belt and the crew screen said
    BELT (DOG) on him; at the camp the fire drew it, but only ever the FIRST belt's dog, on the side of the fire farthest from every man,
    and a dog that came home to the stash vanished from the camp.
@@ -62,9 +64,26 @@ async function buyAtTheWatch() {
     let n = 0; while (!h.dogs.length && n < 20) { h = W.__THE_DOG_FOR_SALE({ day: (h.day | 0) + 3 }); n++; }
     h = W.__THE_DOG_FOR_SALE({ cash: 300, kennel: true }); await new Promise(r => setTimeout(r, 300));
     const btn = W.document.querySelector('#kenneldogs .sb.buy'); if (!btn) return { nm, nobtn: true };
-    btn.click(); await new Promise(r => setTimeout(r, 120)); btn.click(); await new Promise(r => setTimeout(r, 800));
-    const bb = W.__DOG_BOUGHT; return { nm, man: bb && bb.man, main: !!(bb && bb.main), said: bb && bb.said, id: h.dogs[0] && h.dogs[0].id }; }, nm);
+    /* FIXES TWELVE 12/7: a busy box can land the second click past the double tap's 450 ms (measured: three browsers at once, nothing
+       bought); he taps twice again, three times at most, as the other dog gates do */
+    for (let t = 0; t < 3 && !W.__DOG_BOUGHT; t++) { const bt = t ? W.document.querySelector('#kenneldogs .sb.buy') : btn; if (!bt) break;
+      bt.click(); await new Promise(r => setTimeout(r, 120)); bt.click(); await new Promise(r => setTimeout(r, 800)); }
+    const bb = W.__DOG_BOUGHT; return { nm, man: bb && bb.man, main: !!(bb && bb.main), said: bb && bb.said, kennelSaid: W.__THE_DOG_FOR_SALE().said, id: h.dogs[0] && h.dogs[0].id }; }, nm);
   await sleep(800);
+  /* RE-AIMED by FIXES TWELVE 12/7 (VAMILY rule 581, Paolo 12/7: 'they go in the inventory slot like anything else'): the buy puts the dog
+     in the STASH and opens the inventory on it; his ONE tap on it there puts it in the ACCESSORY of the man shown (rule 519(b)), and the
+     phone's DONE keeps the company. That man is the buy's man from here */
+  let RF = null; for (let i = 0; i < 40 && !RF; i++) { RF = d.page.frames().find(f => /ROSTER_SCREEN/.test(f.url())) || null;
+    if (RF && !await RF.evaluate(() => !!(window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready && BohemiaRosterScreen.state.crew.length)).catch(() => false)) RF = null; if (!RF) await sleep(250); }
+  if (RF && r && !r.man) {
+    const ti = await RF.evaluate(() => BohemiaRosterScreen.state.bag.findIndex(it => it && it.kind === 'dog'));
+    if (ti >= 0) { await RF.tap('#bag .slot[data-bag="' + ti + '"]'); await sleep(500); }
+    const w = await RF.evaluate(() => { const S = BohemiaRosterScreen.state, m = S.crew[S.sel]; return m && m.gear && m.gear.belt ? { man: m.name, main: !!m.main } : null; });
+    if (w) { r.man = w.man; r.main = w.main; r.tapped = true; }
+    const at = await d.page.evaluate(() => { const b = document.querySelector('#bohphone .crewp .cdone'); if (!b) return null; const q = b.getBoundingClientRect(); return q.width > 0 ? { x: q.x + q.width / 2, y: q.y + q.height / 2 } : null; }).catch(() => null);
+    if (at) await d.page.touchscreen.tap(at.x, at.y); else { try { await RF.click('#done', { timeout: 4000 }); } catch (e) {} }
+    for (let i = 0; i < 40 && d.page.frames().some(f => /ROSTER_SCREEN/.test(f.url())); i++) await sleep(150);
+  }
   /* DONE on the crew screen the buy opened on him (his tap) */
   r.crewOpen = await d.page.evaluate(() => { const ws = [window]; document.querySelectorAll('iframe').forEach(f => { try { ws.push(f.contentWindow); f.contentWindow.document.querySelectorAll('iframe').forEach(g => { try { ws.push(g.contentWindow); } catch (e) {} }); } catch (e) {} });
     let n = 0; ws.forEach(w => { try { if (w.BohemiaCrewDoor && w.BohemiaCrewDoor.isOpen()) { w.BohemiaCrewDoor.close(); n++; } } catch (e) {} }); return n; });

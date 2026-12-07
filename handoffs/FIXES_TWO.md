@@ -9,6 +9,33 @@
 # FIXES NINE (the chat answers to 'fixes 9', 12/5; the coordinator's VAMILY on FIXES EIGHT's NEXT, rule 514(b)) carries this file on: same job, blocks named FIXES NINE.
 # FIXES TEN (the chat answers to 'fixes 10', 12/6; the coordinator's VAMILY: rule 533 first, FIXES NINE's NEXT, rule 529(a)) carries this file on: same job, blocks named FIXES TEN.
 # FIXES ELEVEN (the chat answers to 'fixes 11', 12/6; the coordinator's VAMILY: rule 540 first, then FIXES TEN's NEXT) carries this file on: same job, blocks named FIXES ELEVEN.
+# FIXES TWELVE (the chat answers to 'fixes 12', 12/7; the coordinator's VAMILY: rule 581, one job) carries this file on: same job, blocks named FIXES TWELVE.
+FIXES TWELVE (session_01GKDyutbBeAXGuj8vsKuuSm): 12/7 (a) LATEST -- BUILD 12/7i - EVERY DOG HE BUYS, BUILT, NOT YET SEEN.
+Record: records/BOHEMIA_FIXES_TWELVE_EVERY_DOG_HE_BUYS_12_7_26.md (pictures records/target/FIXES12_EVERY_DOG_HE_BUYS_12_7_phone.webp and
+_laptop.webp; no VOTE card, rule 580(d)). Rules 581, 495, 519, 549(b), 565(d). Ask row 1007 SHIPPED.
+(1) RULE 581, REPRODUCED on the demo as he did: a crew of three, five dogs over five kennel deliveries: dogs 1-3 went onto YOU, DESI,
+  RAUL's ACCESSORY unasked, 4-5 to the end of the stash; the inventory from the map showed one on YOU and two tiles. THE CAUSE, one line:
+  slices/bohemia_dog_stall.js buy() chose the man (the first empty belt, HOST.wear) instead of landing the dog like a bought item.
+  NOW: every bought dog is one item in the STASH; the inventory opens at once on INVENTORY, on the man one tap gives it to (YOU first
+  while empty), his ACCESSORY lit, the line '5 dogs are in your stash now. Tap one to put it in your ACCESSORY.'; a full stash refuses
+  before any money moves. Dead code out: whoSays/whoHas/mine/noBelt and the town screen's DOG_STALL wear/manWord/manSays.
+  The crew screen (UI TEN's) was not touched.
+  GATE EVERY DOG HE BUYS (new, in the suite, about 5 min): five buys, every count read off the glass (nothing over it, the phone
+  included): B1-B5 each buy in the stash, seen, on nobody; I1 the map's CREW, five; P1 one tap each, three on men two in the stash;
+  S1 save + CONTINUE, the same five; F1 full stash refused; F2 a 30-piece stash still shows the new dog. Phone 11/0, laptop 11/0;
+  --plant vanish B1 red, --plant worn B2 red.
+(2) RE-AIMED to 581, none loosened: ONE DOG IS ONE ITEM C1 (6/0), THE DOG FOR SALE A2/A3/B1 (green), ONE DOG's buy (8/0 alone; its
+  scripted double click now taps twice again if a busy box missed it), THE BAG IN HIS GAME D1/D2 (D legs green; F1/L1 red as on main,
+  row 990), THE KENNEL AND THE YARD OPEN A1 (12/0 alone), TWO SCREENS FOR A MAN (75/0, unchanged).
+  Main's reds unchanged (record s6): THE VOICE HOLDS H1/P, GATE REGISTRY 50 orphans, LANGUAGE feed twins, PATCH LAYERS R1/R2/R5.
+NEXT, IN THIS ORDER: (a) if he says a dog is still missing, read his save's bohemia.bag.v1, bohemia.company.v1 and climb before anything:
+  every path measured holds each dog once; (b) UI TEN, from the record s8: the line under the slots starts under the small figure
+  pictures on a phone, and a picked man's talking card crosses the middle of the crew screen; (c) gates that close the crew screen with
+  the screen's own #done on a phone may leave it open (the phone carries DONE): the next gate that flakes on a second crew door, look
+  there first; (d) FIXES ELEVEN's NEXT (b) and (c). Never send_later or anything that waits on a tap.
+[bb Battle Brothers: everything you buy goes into the stash; you equip a brother from the stash on his character screen]
+[analog horror: five leashes paid for, and the kennel's ledger says where each went, in the stash, in order, nobody's yet]
+
 FIXES ELEVEN (session_01GKDyuvpRussLiu9BSHMmQV): 12/6 (a) LATEST -- BUILD 12/6zzzc - ONE DOG, ONE ITEM (c9e8f8fe1; deploy 2a596f86a
 SUCCESS contains it), BUILT, NOT YET SEEN. VOTE fixes11-one-dog-is-one-item-12-6 (8b6ea9286). Record (rule 556, before the build, 2ce0f09f4):
 records/BOHEMIA_FIXES_ELEVEN_ONE_DOG_IS_ONE_ITEM_12_6_26.md. Rules 540, 556, 495, 499(h), 512.

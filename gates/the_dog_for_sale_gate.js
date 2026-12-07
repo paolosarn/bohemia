@@ -25,14 +25,16 @@
      A1 a fortress with a stone watchtower: THE STALL shows no dog over thirty deliveries; a town with a kennel (and a watch): THE KENNEL
         shows WAR DOGS, BRED HERE with the Guard Dog's picture and price
      A2 two taps at the kennel buy it: paid; on this bare page no company is known, so the stash (Battle Brothers' way: bought into the
-        stash); the kennel says its dog is taken (the demo leg B1 buys it straight onto YOU's belt, rule 210)
+        stash); the kennel says its dog is taken (FIXES TWELVE 12/7, rule 581: on the demo too, B1, a bought dog is in the stash)
      A3 CREW: tapped ONCE in the stash, the dog goes in YOU's ACCESSORY slot (rule 540; it said BELT (DOG) 12/6j), its picture there (UI NINE 12/6, rule 519(b): it was two taps
         and the slot said ACCESSORY)
      A4 DONE: the company carries it (gear.belt); the next fight hands YOU the dog on his belt and LET GO is his to press
      A5 the dog falls in a fight: off his belt in the company, the climb and the shop's lines
      ON THE DEMO (a phone upright, the stranger's game, fog on)
      B1 the map rolled the watch beside its places and the kennels; a fort with a dog's watch sells no dog at its stall; a town with a
-        kennel sells the dog at THE KENNEL, and two taps put it on YOU's belt
+        kennel sells the dog at THE KENNEL, and two taps put it in the STASH, nobody's ACCESSORY, and open the inventory on it
+        (RE-AIMED by FIXES TWELVE 12/7, VAMILY rule 581, Paolo 12/7: 'Bro I just bought 5 dogs, they go in the inventory slot like anything
+        else, where tf are the dogs I bought': it went on YOU's belt, rule 210's way, before)
      B2 nothing threw (both pages)
    node gates/the_dog_for_sale_gate.js [static]
    ============================================================================ */
@@ -140,9 +142,10 @@ async function townPage() {
     await p.tap('#kenneldogs .sb.buy'); await p.waitForTimeout(120); await p.tap('#kenneldogs .sb.buy'); await p.waitForTimeout(400);
     const bought = await p.evaluate(() => ({ b: window.__DOG_BOUGHT || null, said: window.__THE_DOG_FOR_SALE().said, bats: BohemiaSettlement._bats(), stash: JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]').filter(i => i.kind === 'dog').map(i => i.id), kennel: (document.getElementById('kenneldogs') || {}).textContent || '' }));
     ok('A2 two taps at THE KENNEL buy it (no company known on this bare page: the stash, Battle Brothers\' way): ' + before + ' -> ' + bought.bats + ' batteries, "' + bought.said + '", the stash ' + JSON.stringify(bought.stash) + '; the kennel now: "' + bought.kennel.slice(0, 50) + '"',
-       bought.b && bought.b.at === 'kennel' && before - bought.bats === bought.b.price && bought.stash.length === 1 && /crew screen/.test(bought.said) && /BOUGHT THE KENNEL'S LAST DOG/.test(bought.kennel)   /* WORDS FIVE 12/6 (rule 552): 'TOOK' read as stealing */);
+       bought.b && bought.b.at === 'kennel' && before - bought.bats === bought.b.price && bought.stash.length === 1 && /stash/.test(bought.said) && /ACCESSORY/.test(bought.said) && /BOUGHT THE KENNEL'S LAST DOG/.test(bought.kennel)   /* FIXES TWELVE (rule 581): the dog man says it waits in the stash */   /* WORDS FIVE 12/6 (rule 552): 'TOOK' read as stealing */);
     /* CREW */
-    await p.click('#crew'); const R = async () => p.frames().find(f => /ROSTER_SCREEN/.test(f.url()));
+    /* FIXES TWELVE 12/7 (rule 581): the buy opens the inventory on the dog itself; the town's CREW only when it did not */
+    if (!await p.evaluate(() => !!document.getElementById('crewdoor'))) await p.click('#crew'); const R = async () => p.frames().find(f => /ROSTER_SCREEN/.test(f.url()));
     let RF = null; for (let i = 0; i < 80; i++) { RF = await R(); if (RF && await RF.evaluate(() => window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready).catch(() => false)) break; await p.waitForTimeout(250); }
     await p.waitForTimeout(600);
     /* his own hand: YOU picked, the dog tapped twice in the stash (one tap compares, the second puts it on) */
@@ -200,12 +203,14 @@ async function demoPage() {
       let n = 0; while (!h.dogs.length && n < 20) { h = W.__THE_DOG_FOR_SALE({ day: (h.day | 0) + 3 }); n++; }
       h = W.__THE_DOG_FOR_SALE({ cash: 300, kennel: true }); await new Promise(r => setTimeout(r, 300));
       const btn = W.document.querySelector('#kenneldogs .sb.buy'); if (!btn) return { nm, h, n, nobtn: true };
+      const dogsIn = () => (JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || []).filter(i => i && i.kind === 'dog').length, was = dogsIn();
       btn.click(); await new Promise(r => setTimeout(r, 120)); btn.click(); await new Promise(r => setTimeout(r, 300));
       const lines = JSON.parse(localStorage.getItem('bohemia.wear.v1') || '[]').filter(l => l.slot === 'belt');
+      const door = !!(W.BohemiaCrewDoor && W.BohemiaCrewDoor.isOpen()); try { W.BohemiaCrewDoor.close(); } catch (e) {}
       try { loopClose(); } catch (e) {}
-      return { nm, posts: h.posts, n, price: h.dogs[0] && h.dogs[0].price, bought: W.__DOG_BOUGHT || null, belt: lines.map(l => ({ main: l.main, id: l.item.id })) }; }, nm) : null;
+      return { nm, posts: h.posts, n, price: h.dogs[0] && h.dogs[0].price, bought: W.__DOG_BOUGHT || null, stash: dogsIn() - was, door, belt: lines.map(l => ({ main: l.main, id: l.item.id })) }; }, nm) : null;
     ok('B1 the map rolled the watch (' + Object.keys(all).filter(n => (all[n] || []).length).map(n => n + ' ' + all[n].join('+')).join(', ') + ') and the kennels (' + Object.keys(open).filter(n => open[n].indexOf('dogs') >= 0).join(', ') + '); THE KENNEL: ' + JSON.stringify(r),
-       Object.keys(all).length === 13 && r && r.bought && r.bought.main && r.belt.some(l => l.main && l.id === 'guard_dog'));
+       Object.keys(all).length === 13 && r && r.bought && r.bought.stash && !r.bought.man && r.stash === 1 && r.belt.length === 0 && r.door);
   } finally { await d.close(); }
   return errs;
 }
