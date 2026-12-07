@@ -1029,3 +1029,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 996 | 'The slot machines still sing to you is a terrible song' (THE SLOT MACHINES STILL SING TO NOBODY) | 570(e) | COORDINATOR (removed) + SOUNDS | DONE |
 | 997 | 'This is ass, a whole life for 6 batteries lmao' (his screenshot, THE BROTHER OF THE POT) | 571 | ECONOMY | QUEUED (weekly limit) |
 | 998 | 'The camp shit is stupid now, I don't give a fuck about healing and staying in camp until the debuffs go away. Just the hp is what matters' | 572 (amends 567(b)) | CAMP | SENT 12/6 |
+| 999 | 'when I do the swing I'm not sure what I'm about to hit, you need to make that clear' (the claymore) | 573 | FIGHT SCREEN | SENT 12/7 |
