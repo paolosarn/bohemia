@@ -1031,3 +1031,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 998 | 'The camp shit is stupid now, I don't give a fuck about healing and staying in camp until the debuffs go away. Just the hp is what matters' | 572 (amends 567(b)) | CAMP | SENT 12/6 |
 | 999 | 'when I do the swing I'm not sure what I'm about to hit, you need to make that clear' (the claymore) | 573 | FIGHT SCREEN | SENT 12/7 |
 | 1000 | 'How am I supposed to do this?' (THE SAUSAGE MAKER's step: win a fight against people, bag the meat, sell it to Wendell inside a day) | 574 | QUEST LINES | QUEUED (weekly limit) |
+| 1001 | 'The enemies and the animals that I hit also have to make noise too when I hit them, dumbass.' | 575 | SOUNDS | SENT 12/7 |
