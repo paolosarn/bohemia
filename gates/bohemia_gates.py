@@ -9750,6 +9750,16 @@ GATES = [
      "C1 the crew card draws both (his pixels change against the same figure with nothing drawn), C2 his portrait wears the helmet, F1 the fight draws both facing the glass and "
      "facing east, F2 the fight's face wears it, K1 the camp draws him at the fire in both, M1 the demo's map through its own door draws him and the two men at his shoulders in theirs, M2 at the map's close end too; "
      "E1 every class the shop sells drawn on its wearer; PLANTED: the drawing switched off, C1 catches him bare. about 5 min", True),
+    ('THE DEAD FALL WITH THEIR ARMOUR ON', ['node', 'gates/the_dead_fall_with_their_armour_on_gate.js'],
+     "RIG ONE gate, 12/7, VAMILY rule 578 (Paolo 12/7, his screenshot: 'when mfs die their armor floats above them, so fucking bad'; "
+     "records/BOHEMIA_RIG_ONE_THE_DEAD_FALL_WITH_THEIR_ARMOUR_ON_12_7_26.md). MEASURED before: a picture the slow device could not read "
+     "wore a dead man's vest and helmet where he STOOD, upright in the air over him; a man falling toward or away from the glass was "
+     "dressed as if he stood; a man lying across lost his vest. On the fight's page, phone and laptop, his company in four kinds of "
+     "helmet and vest, theirs dressed as champions are seen: the frame drawn twice at one frozen instant, his pieces on and off (A), his "
+     "own cell drawn alone where the fight lays it (B): ON HIM (A on B as much as standing, 97% within a helmet's dome), NOT ABOVE, "
+     "NOT UPRIGHT on a man lying flat, HEAD END, WITH HIM. F1 the eight ways he falls at fall@1, fall@2 and lying; F2 the same on the "
+     "slow device (BohemiaWear.offThread); F3 a real seeded fight on AUTO, the rules' own deaths; F4 the crawl; PLANTED: the old way "
+     "(BohemiaWear.lieOff) caught. About 15 min", True),
     ('THE FIGHT AS CLOSE AS IT CAN BE', ['node', 'gates/the_fight_as_close_as_it_can_be_gate.js'],
      "COMBAT TWO gate, 10/26, rows [the fight frames around the phone] and [the fight's camera follows the fight] (rules 288(b)(c)(d), 230(a), 213(c)(e); PAOLO 10/26: 'from the map into combat we always want everyone, "
      "the enemies to the crew, as zoomed in as possible until we start touching and moving the camera... your characters bigger than when they were zoomed out'). Rolled fights on the phone upright, on its side and a computer, "

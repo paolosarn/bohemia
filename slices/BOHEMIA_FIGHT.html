@@ -12581,7 +12581,8 @@ const IDLE_FIGHT_BARE = ['look', 'roll', 'scratch', 'strap', 'smoke'];
 function wearOver(v, c, ox, oy, s, dark, x, y) {
   const W = window.BohemiaWear; if (!W || !c || !c.img || v.machine || v.ghost || v.beast) return false;
   const wr = W.of(v); if (!wr || (!wr.head && !wr.body)) return false;
-  return W.on(WEAR_GLASS, c, ox, oy, s, v._face || 0, wr, { who: v.id, where: 'fight', tint: function (i) { return hurtOf(v, dark ? nightSheet(i, moonOf(x, y)) : i); } });   /* THE HURT SHOWS ON HIM: on his armour too */
+  if (c.lie == null && W.line) wearWarm(v, W);   /* RIG ONE: his fall's lines read while he stands, so the first key he goes over in wears them */
+  return W.on(WEAR_GLASS, c, ox, oy, s, c.face != null ? c.face : v._face || 0, wr, { who: v.id, where: 'fight', lie: c.lie, tint: function (i) { return hurtOf(v, dark ? nightSheet(i, moonOf(x, y)) : i); } });   /* THE HURT SHOWS ON HIM: on his armour too; RIG ONE (rule 578): c.lie, the way his head lies when he falls or lies (wearLie) */
 }
 /* __THE_ARMOUR_DRAWS_THROUGH_THE_FIGHT__ (COMBAT THREE 11/11, the root of ask rows 548 and 558's 'drawImage ... not of type' every
    two seconds, CAUGHT WITH ITS STACK on the demo on its side, the parking garage, BUILD 11/11j: put <- BohemiaWear.on <- wearOver <-
@@ -12590,7 +12591,30 @@ function wearOver(v, c, ox, oy, s, dark, x, y) {
    answers to the SHELL's classes and the browser got a sheet it cannot draw; everything after the bodies was skipped that frame.
    Any man in armour on any night board on the demo; the tunnels and the garage are always night. The module is handed the fight's
    own draw (FIXES' cxDraw, row 558): a sheet is known by its shape and drawn cell by cell, whatever page the glass came from */
-const WEAR_GLASS = { drawImage: cxDraw };
+const WEAR_GLASS = { drawImage: cxDraw,
+  /* RIG ONE [armour falls] (VAMILY rule 578): a fallen man's pieces are laid along his body, turned with it, so the module turns them on
+     the fight's own glass (a man taken down by the recorder that draws a man once keeps the turn: it records save, translate, rotate) */
+  save: function () { cx.save(); }, restore: function () { cx.restore(); }, translate: function (x, y) { cx.translate(x, y); },
+  rotate: function (a) { cx.rotate(a); }, scale: function (x, y) { cx.scale(x, y); } };
+/* RIG ONE [armour falls] (VAMILY rule 578, Paolo 12/7: 'when mfs die their armor floats above them'): the way a FALLING OR LYING man's head
+   lies on the glass, or null while he is still on his feet. The rig's fall (fall@0 the knees go, fall@1 he goes over, fall@2 he lies) puts
+   him on his back with his head away from the man he faced (the crawl says it too: it faces the fall + 4), so from its second key his
+   head lies at his facing + 4; the module lays his vest and helmet along that line (engine/bohemia_wear.js onLying) */
+/* his fall's lines (the keys he lies along) read while he stands, once a facing: a slow phone reads a picture off the thread a frame or
+   two after it is first drawn, and the first key of his fall would go bare for those frames (the keys after use his line a key ago) */
+function wearWarm(v, W) {
+  const L = lookOf(v), f = v._face || 0, key = L.file + ':' + f;
+  if (v._wearWarm === key) return;
+  const img = UI.imgs['fight_rig/' + L.file], fall = (L.clips || DB.rig.clips).fall; if (!img || !fall) return;
+  let all = true;
+  for (let i = 1; i < fall.length; i++) if (W.line(img, fall[i] * L.w, f * L.h, L.w, L.h, W.HW) === undefined) all = false;
+  if (all) v._wearWarm = key;
+}
+function wearLie(v, p, L) {
+  if (!p || p.clip !== 'fall') return null;
+  const k = (L.clips || DB.rig.clips).fall.indexOf(p.col);
+  return k >= 1 ? ((v._face || 0) + 4) % 8 : null;
+}
 /* the faces are painted once a turn: when the helmets' portrait sheet lands after them, the bar and the strip are painted again */
 function wearFacesAgain() { UI.faceKey = null; const o = document.getElementById('order'); if (o) o.dataset.key = ''; }
 /* ==== end __THE_ARMOUR_HE_WEARS_SHOWS__ ==== */
@@ -12659,6 +12683,7 @@ function crawlDraw(v, p, L, gs, ox, oy, s, now) {
   if (c.pose !== v._crawlPose) { if (CRAWL_DOWN[c.pose]) sfx('cloth_on', { side: v.side, crawl: true }); v._crawlPose = c.pose; }
   const im = hurtOf(v, dark ? nightSheet(c.img, moonOf(x, y)) : c.img);   /* THE HURT SHOWS ON HIM: he crawls in his blood */
   cxDraw(im, c.x, c.y, c.w, c.h, ox + (c.dx + c.sx) * s, oy + (c.dy + c.sy) * s, c.w * s, c.h * s);
+  wearOver(v, { img: c.img, x: c.x, y: c.y, w: c.w, h: c.h, dx: c.dx + c.sx, dy: c.dy + c.sy, face: face, lie: face }, ox, oy, s, dark, x, y);   /* RIG ONE [armour falls] (rule 578): he crawls in what he wore, face down, head first the way he crawls */
   UI.clipSeen['crawl:' + c.clip] = (UI.clipSeen['crawl:' + c.clip] || 0) + 1;
   UI.crawlAt = UI.crawlAt || {}; UI.crawlAt[v.id] = { key: c.key, pose: c.pose, slide: c.slide, face: face, sx: c.sx, sy: c.sy };   /* for the gate */
   return true;
@@ -13409,7 +13434,7 @@ function blitManNow(v, X, feet, now, alpha) {
   const idled = held || idleDraw(v, p, L, gs, ox, oy, s, now);   /* __EVERYBODY_IDLES__: standing, he breathes and idles (ANIMATION) */
   if (!idled) cxDraw(img, p.col * L.w, (v._face || 0) * L.h, L.w, L.h, ox, oy, L.w * s, L.h * s);
   if (!idled) { const dx_ = Math.round(dx(v)), dy_ = Math.round(dy(v));   /* __THE_ARMOUR_HE_WEARS_SHOWS__: read off his day sheet, the night laid on the piece */
-    wearOver(v, { img: UI.imgs['fight_rig/' + L.file] || raw, x: p.col * L.w, y: (v._face || 0) * L.h, w: L.w, h: L.h, dx: 0, dy: 0 }, ox, oy, s, FIGHT.S.night && !FIGHT._t.litAt(dx_, dy_), dx_, dy_);
+    wearOver(v, { img: UI.imgs['fight_rig/' + L.file] || raw, x: p.col * L.w, y: (v._face || 0) * L.h, w: L.w, h: L.h, dx: 0, dy: 0, lie: wearLie(v, p, L) }, ox, oy, s, FIGHT.S.night && !FIGHT._t.litAt(dx_, dy_), dx_, dy_);   /* RIG ONE: falling, his pieces fall with him */
     laidDraw(v, 'under', p, L, gs, ox, oy, s, now); }   /* __WHAT_HE_CARRIES_IS_DRAWN__ */
   /* COOK'S GUN IN HIS HANDS (rule 120(a) GUNS FIRST): his gun rendered in his own hands frame for frame with his body as a
      holdout (tools/bohemia_combat_the_guns_in_their_hands.py), laid over his body in the same cell; in both hands across

@@ -14,6 +14,10 @@
    is found on the cell's own pixels, once per cell (the first row wide enough to be a head, up to its top, down to the neck),
    so a piece sits on his head in every clip, sheet and screen without a table of joints. A man lying down drops his helmet
    on the ground beside him (Battle Brothers knocks it off); his body piece is not drawn on the ground (the fall has no layer).
+   AMENDED 12/7 BY RIG ONE (VAMILY rule 578, Paolo: 'when mfs die their armor floats above them'): where the screen says the man is
+   FALLING OR LYING (o.lie, the way his head lies), both pieces fall WITH him: his line is read off the cell's own pixels (where his
+   head is, which way his body runs, how long it is on the glass) and his vest and his helmet are laid along it, turned with him and
+   as short as he is, every key of the fall and after. Never his standing place, never upright on a lying man (see on() below).
 
      BohemiaWear.load(cb)                      the index and the class map, once (cb(true|false))
      BohemiaWear.ready()                       both are in
@@ -33,7 +37,16 @@
                                                crop [sx, sy, sw, sh] if it is a cell of a sheet); redo() once the face sheet lands
                                                o.headAt [x, y]: his helmet drawn there, in the cell's pixels, not on his head
                                                (ANIMATION [they mend on the march]: off and in his fist)
+                                               o.lie 0..7: the cell is a man FALLING OR LYING and his head lies that way on the
+                                               glass (S SE E NE N NW W SW): both pieces are laid along his line, turned and
+                                               foreshortened with him (the screen draws through ctx's save/translate/rotate/scale)
      BohemiaWear.anchor(img, x, y, w, h, hw)   where his head is on a cell: {cx, top, w} (or {lying}), null if none
+     BohemiaWear.line(img, x, y, w, h, hw)     his line on a cell: {mx, my, ux, uy, len, e: [[x, y], [x, y]]} (the middle of his
+                                               pixels, the way his body runs, his length along it, the middle of each end), null
+     BohemiaWear.offThread                     true: pictures are read off the thread from the first (the slow phone's way, a
+                                               checker's switch; the game turns it on itself after two slow reads)
+     BohemiaWear.lieOff                        true: o.lie is not heard (the old way: a fallen man dressed as if he stood; the
+                                               dead-fall gate's plant, to prove it sees the armour left standing)
      BohemiaWear.seen                          what each screen drew: seen[where]['head:riot_helmet'] = frames
      BohemiaWear.at[who]                       where his head was last drawn {x, y, s, where, d}, in the drawing context's units
      BohemiaWear.off                           true: nothing is drawn (a checker's plant, to prove the checker sees the loss) */
@@ -43,7 +56,7 @@
   var BASE = root.BOHEMIA_WEAR_BASE || 'wear/';
   var DATA = root.BOHEMIA_WEAR_DATA || '../records/target/bb/armour_looks.json';
   var HW = 25;                                  /* his head across at the fight's 57 pixels a metre */
-  var META = null, LOOKS = null, state = 0, waiters = [], IM = {}, KNOWN = {}, FALL = {}, LAST = {}, SAVED = { at: 0, by: {} };
+  var META = null, LOOKS = null, state = 0, waiters = [], IM = {}, KNOWN = {}, FALL = {}, LAST = {}, LIES = {}, SAVED = { at: 0, by: {} };
   var seen = {}, at = {};
   function load(cb) {
     if (cb) waiters.push(cb);
@@ -116,7 +129,7 @@
   function topKey(img, key, hw) { var u = img && (img.currentSrc || img.src); return u ? String(u).replace(/^https?:\/\/[^/]+/, '') + '|' + key + '|' + (hw || 0) : null; }
   function topGet(k) { if (!TOPKEEP || !k || root.BohemiaWear.keepOff || !Object.prototype.hasOwnProperty.call(TOPKEEP, k)) return undefined; var v = TOPKEEP[k]; TOPKEEP.hits = (TOPKEEP.hits | 0) + 1; return v ? JSON.parse(v) : null; }
   function topPut(k, v) { if (TOPKEEP && k && !root.BohemiaWear.keepOff) { TOPKEEP[k] = v ? JSON.stringify(v) : ''; TOPKEEP.made = (TOPKEEP.made | 0) + 1; } }
-  var ASYNC = { on: false, slow: 0, slowMs: 8, asked: 0, landed: 0, wait: typeof WeakMap === 'function' ? new WeakMap() : new Map() };   /* PLUMBER 7: see anchor() */
+  var ASYNC = { on: false, slow: 0, slowMs: 8, asked: 0, landed: 0, refused: 0, here: 0, hereMs: 0, atOnce: 0, wait: typeof WeakMap === 'function' ? new WeakMap() : new Map() };   /* PLUMBER 7: see anchor() */
   /* __A_SHEET_IS_READ_ONCE__ (PLUMBER 8, 11/17/26; rule 441(c), ask rows 613 and 620: the freezes entering a fight). MEASURED (the demo, phone
      upright, CPU 4x, the canvas on a GPU process, a CPU profile of a fight's start after 30 to 45 s on the map): the map dives in and
      draws his company close, and each new frame's head was read off its sheet: 10 to 21 reads, each one unpacking the WHOLE sheet
@@ -269,28 +282,61 @@
     var q = ws[k][1];
     return { lying: false, cx: (q[0] + q[1]) / 2, top: yt, w: q[1] - q[0], t: t, b: b, l: l, r: r };
   }
-  function anchor(img, x, y, w, h, hw) {
+  /* ---- RIG ONE (VAMILY rule 578): HIS LINE, read off a falling or lying man's cell. The middle of his pixels, the way his body runs
+     (the long axis of his pixels: the eigenvector of their spread), his length along it, and the middle of the pixels within a head's
+     length of each end (one end is his head, the other his feet; the screen says which way his head lies). A bounding box cannot say
+     this: a man who falls toward the glass or away from it lies taller than he is wide, and the box called him standing ---- */
+  function lineOf(d, w, h, hw) {
+    var n = 0, sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0, x, y, o;
+    for (y = 0; y < h; y++) for (x = 0, o = y * w * 4 + 3; x < w; x++, o += 4) if (d[o] >= 128) { n++; sx += x; sy += y; sxx += x * x; syy += y * y; sxy += x * y; }
+    if (n < 24) return null;
+    var mx = sx / n, my = sy / n, vxx = sxx / n - mx * mx, vyy = syy / n - my * my, vxy = sxy / n - mx * my;
+    var a = 0.5 * Math.atan2(2 * vxy, vxx - vyy), ux = Math.cos(a), uy = Math.sin(a), s0 = Infinity, s1 = -Infinity, s;
+    for (y = 0; y < h; y++) for (x = 0, o = y * w * 4 + 3; x < w; x++, o += 4) if (d[o] >= 128) { s = (x - mx) * ux + (y - my) * uy; if (s < s0) s0 = s; if (s > s1) s1 = s; }
+    var reach = 0.9 * hw, e = [[0, 0, 0], [0, 0, 0]];   /* [sum x, sum y, count] of the pixels within a head of each end */
+    for (y = 0; y < h; y++) for (x = 0, o = y * w * 4 + 3; x < w; x++, o += 4) if (d[o] >= 128) {
+      s = (x - mx) * ux + (y - my) * uy;
+      if (s <= s0 + reach) { e[0][0] += x; e[0][1] += y; e[0][2]++; }
+      if (s >= s1 - reach) { e[1][0] += x; e[1][1] += y; e[1][2]++; }
+    }
+    var r = function (v) { return Math.round(v * 100) / 100; };
+    return { mx: r(mx), my: r(my), ux: r(ux), uy: r(uy), len: r(s1 - s0), e: e.map(function (q) { return [r(q[0] / Math.max(1, q[2])), r(q[1] / Math.max(1, q[2]))]; }) };
+  }
+  function anchor(img, x, y, w, h, hw) { return cellRead(img, x, y, w, h, hw, ''); }
+  function line(img, x, y, w, h, hw) { return cellRead(img, x, y, w, h, hw, 'line:'); }
+  /* a cell read once (where his head is: kind ''; his line: kind 'line:'), by the same budget, the same masks and the same keeping;
+     atOnce: read it on this frame, whatever the budget, a mask on its way or the slow phone's way (a fallen man's first key, never bare) */
+  function cellRead(img, x, y, w, h, hw, kind, atOnce) {
     if (!img || !CACHE) return null;
     var per = CACHE.get(img); if (!per) { per = {}; CACHE.set(img, per); }
-    var key = x + ',' + y + ',' + w + ',' + h;
+    var key = kind + x + ',' + y + ',' + w + ',' + h, reader = kind ? lineOf : find;
     if (per[key] !== undefined) return per[key];
     var tk = topKey(img, key, hw), kept = topGet(tk); if (kept !== undefined) { per[key] = kept; return kept; }   /* __A_PICTURE_IS_READ_ONCE_A_SESSION__ */
     var now = typeof performance !== 'undefined' ? performance.now() : Date.now();
     if (now - BUDGET.t > 16) { BUDGET.t = now; BUDGET.n = 0; }
-    if (BUDGET.n >= (root.BohemiaWear.BUDGET | 0)) return undefined;   /* the rest next frame: never a stall for reading pictures */
+    if (BUDGET.n >= (root.BohemiaWear.BUDGET | 0) && !atOnce) return undefined;   /* the rest next frame: never a stall for reading pictures */
     BUDGET.n++;
     /* __A_SHEET_IS_READ_ONCE__: the cell found on its sheet's mask (the sheet read once a session) */
     var mk = sheetMask(img);
-    if (mk === 'wait') { BUDGET.n--; return undefined; }
-    if (mk) { var rm = null; try { rm = find(cellAlpha(mk, Math.round(x), Math.round(y), Math.round(w), Math.round(h)), Math.round(w), Math.round(h), hw || HW); } catch (e) { rm = null; } per[key] = rm; topPut(tk, rm); return rm; }
+    if (mk === 'wait' && !atOnce) { BUDGET.n--; return undefined; }
+    if (mk === 'wait') mk = null;
+    if (mk) { var rm = null; try { rm = reader(cellAlpha(mk, Math.round(x), Math.round(y), Math.round(w), Math.round(h)), Math.round(w), Math.round(h), hw || HW); } catch (e) { rm = null; } per[key] = rm; topPut(tk, rm); return rm; }
     /* PLUMBER 7, 11/7/26 (rule 418(c)): WHERE THE GPU DRAWS THE PICTURES (every phone), a read of a gang sheet's frame into this CPU
        canvas decodes the whole 2048-wide sheet in software again (more sheets than the decode cache keeps): 2.7 s of an 8 s
        reading at the far stop, the map at 2 frames a second. Two reads slower than 8 ms say this is such a phone, and from then a
        frame is read the off-the-thread way (createImageBitmap of the frame's own rectangle), landing a moment later; until it
        lands he wears it where he just was (on() below), as a frame over the read budget always has. The same pixels are read. */
-    if (ASYNC.on && typeof createImageBitmap === 'function') {
+    /* RIG ONE (VAMILY rule 578, the root of his screenshot): the browser cuts a rectangle off the thread only from a picture it knows (an
+       image, a canvas, a bitmap). The fight's sheets are its own packed atlases (slices/BOHEMIA_FIGHT.html PackedSheet, drawn through
+       its own drawImage), so on a slow phone or laptop every cell of a fight sheet first met after the switch was refused here and read
+       as NULL FOREVER, and a null cell wore his pieces where he last stood: a dead man's vest and helmet stood upright in the air over
+       his body (MEASURED on the fight's page, the laptop at 4x: 16 of 38 reads refused). Now a picture the browser refuses is read on
+       the thread, the way it was before the switch (the page's own drawImage knows its sheets), once a cell, kept as every read is */
+    if (root.BohemiaWear.offThread) ASYNC.on = true;   /* the slow phone's way from the first read (a checker's switch) */
+    if (ASYNC.on && typeof createImageBitmap === 'function' && !per['#here'] && !atOnce) {
       if (ASYNC.wait.has(per) && ASYNC.wait.get(per)[key]) return undefined;
       var wk = ASYNC.wait.get(per) || {}; wk[key] = 1; ASYNC.wait.set(per, wk); ASYNC.asked++;
+      var refused = function () { per['#here'] = 1; ASYNC.refused++; delete wk[key]; };   /* not null: read here on the next frame */
       try {
         (img.__kx || img.__ky ? createImageBitmap(img, Math.round(x * (img.__kx || 1)), Math.round(y * (img.__ky || 1)), Math.max(1, Math.round(w * (img.__kx || 1))), Math.max(1, Math.round(h * (img.__ky || 1))), { resizeWidth: w, resizeHeight: h, resizeQuality: 'pixelated' })
           : createImageBitmap(img, x, y, w, h)).then(function (bm) {
@@ -298,11 +344,11 @@
           try { if (!SCR) SCR = document.createElement('canvas');
             if (SCR.width < w || SCR.height < h) { SCR.width = Math.max(SCR.width, w); SCR.height = Math.max(SCR.height, h); }
             var g2 = SCR.getContext('2d', { willReadFrequently: true }); g2.clearRect(0, 0, w, h); g2.drawImage(bm, 0, 0);
-            r2 = find(g2.getImageData(0, 0, w, h).data, w, h, hw || HW); } catch (e) { r2 = null; }
+            r2 = reader(g2.getImageData(0, 0, w, h).data, w, h, hw || HW); } catch (e) { r2 = null; }
           try { bm.close(); } catch (e) {}
           per[key] = r2; topPut(tk, r2); delete wk[key]; ASYNC.landed++;
-        }, function () { per[key] = null; delete wk[key]; });
-      } catch (e) { per[key] = null; delete wk[key]; }
+        }, refused);
+      } catch (e) { refused(); }
       return undefined;
     }
     var res = null, t0 = typeof performance !== 'undefined' ? performance.now() : 0;
@@ -311,9 +357,11 @@
       if (SCR.width < w || SCR.height < h) { SCR.width = Math.max(SCR.width, w); SCR.height = Math.max(SCR.height, h); }
       var g = SCR.getContext('2d', { willReadFrequently: true });
       g.clearRect(0, 0, w, h); readRect(g, img, x, y, w, h);
-      res = find(g.getImageData(0, 0, w, h).data, w, h, hw || HW);
+      res = reader(g.getImageData(0, 0, w, h).data, w, h, hw || HW);
     } catch (e) { res = null; }
-    try { if (typeof performance !== 'undefined' && performance.now() - t0 > ASYNC.slowMs && ++ASYNC.slow >= 2 && !root.BohemiaWear.syncAnchor) ASYNC.on = true; } catch (e) {}
+    try { var dt = typeof performance !== 'undefined' ? performance.now() - t0 : 0;
+      if (per['#here']) { ASYNC.here++; ASYNC.hereMs += dt; }   /* RIG ONE: a refused picture read here, timed (the slow device's cost, counted) */
+      if (dt > ASYNC.slowMs && ++ASYNC.slow >= 2 && !root.BohemiaWear.syncAnchor) ASYNC.on = true; } catch (e) {}
     per[key] = res; topPut(tk, res);
     return res;
   }
@@ -324,8 +372,9 @@
     var hp = piece('head', wear.head), bp = piece('body', wear.body);
     if (!hp && !bp) return false;
     var im = sheet(META.sheet); if (!im) return false;
+    if (o.lie != null && !root.BohemiaWear.lieOff) return onLying(ctx, c, ox, oy, s, f, hp, bp, im, o);   /* RIG ONE (rule 578): falling or lying, along his line (lieOff: the old way, the gate's plant) */
     var a = anchor(c.img, c.x, c.y, c.w, c.h, o.hw), who = o.who != null ? String(o.who) : null, dx = c.dx || 0, dy = c.dy || 0;
-    if (a && !a.lying && who) LAST[who] = { cx: a.cx + dx, top: a.top + dy, w: a.w };
+    if (a && !a.lying && who) { LAST[who] = { cx: a.cx + dx, top: a.top + dy, w: a.w }; delete LIES[who]; }   /* up again: his last line is let go */
     else if ((a === undefined || a === null) && who && LAST[who]) { a = LAST[who]; dx = 0; dy = 0; }   /* this cell not read yet: where he just was */
     if (!a) return false;
     var src = o.tint ? o.tint(im) || im : im, hw = o.hw || HW, drew = false;
@@ -349,6 +398,52 @@
     if (hp && put(hp.key, d, hx, hy, k)) { count(o.where, 'head', hp.cls); count(o.where, 'head', hp.cls + '@' + d); if (o.headAt) count(o.where, 'head', 'held'); drew = true; }
     return drew;
   }
+  /* ==== RIG ONE [armour falls] (VAMILY rule 578, Paolo 12/7, his screenshot: 'when mfs die their armor floats above them, so fucking
+     bad'; records/BOHEMIA_RIG_ONE_THE_DEAD_FALL_WITH_THEIR_ARMOUR_ON_12_7_26.md). WHAT HE WEARS FALLS WITH HIM. MEASURED on the fight's
+     own page: a dead man's pieces were laid by the STANDING read: the box test called a man lying toward or away from the glass
+     standing (taller than wide) and put his vest and helmet upright on whatever it took for a head; a cell not read yet, or refused
+     (see cellRead), put them where his head last was STANDING (his picture: the vest and helmet upright in the air over him); and a
+     man lying across the glass lost his vest (the fall had no layer). Battle Brothers draws each worn piece's own corpse picture on the
+     corpse, in the corpse's pose (an armour's and a helmet's corpse sprite under the body's, recalled, to be checked in the library).
+     OURS, without a table of joints: the screen says which way his head lies (o.lie, the facing on the glass); his line is read off
+     the cell (lineOf); the end of it that lies that way is his head, its middle the place both pieces hang from, exactly as his head's
+     middle is when he stands; the pieces are turned so their up runs from his body to his head, and shortened along it by how short
+     he lies on the glass against standing (a man lying away from the glass is foreshortened by the camera's 45; his vest with him).
+     His own head's size as he stood. A cell not read yet uses his line a key ago, never his standing place; no line, nothing drawn. ==== */
+  var LIE_V = [[0, 1], [1, 0.7], [1, 0], [1, -0.7], [0, -1], [-1, -0.7], [-1, 0], [-1, 0.7]];   /* S SE E NE N NW W SW on the glass */
+  var STAND = 3.92;   /* a man standing, crown to soles, in heads on his cell (the rig's 98 px at 57 a metre; his head 25) */
+  function onLying(ctx, c, ox, oy, s, f, hp, bp, im, o) {
+    if (typeof ctx.save !== 'function' || typeof ctx.rotate !== 'function') return false;   /* a glass that cannot turn a piece lays none, never one upright */
+    var hw = o.hw || HW, who = o.who != null ? String(o.who) : null, dx = c.dx || 0, dy = c.dy || 0;
+    var ln = line(c.img, c.x, c.y, c.w, c.h, hw);
+    if (ln === undefined && !(who && LIES[who])) { ln = cellRead(c.img, c.x, c.y, c.w, c.h, hw, 'line:', true); if (ln !== undefined) ASYNC.atOnce++; }   /* his first key down: read now, never a frame bare */
+    if (ln && who) LIES[who] = { ln: ln, dx: dx, dy: dy };
+    else if (ln === undefined && who && LIES[who]) { ln = LIES[who].ln; dx = LIES[who].dx; dy = LIES[who].dy; }
+    if (!ln) return false;
+    var v = LIE_V[((o.lie | 0) % 8 + 8) % 8], e = ln.e;
+    var t0 = (e[0][0] - ln.mx) * v[0] + (e[0][1] - ln.my) * v[1], t1 = (e[1][0] - ln.mx) * v[0] + (e[1][1] - ln.my) * v[1];
+    var hi = t1 >= t0 ? 1 : 0;
+    if (Math.abs(t1 - t0) < 0.25 * Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1])) hi = e[0][1] <= e[1][1] ? 0 : 1;   /* across his line: the end higher on the glass */
+    var sg = hi ? 1 : -1, th = Math.atan2(sg * ln.ux, -sg * ln.uy);   /* the turn that brings a piece's up onto his body-to-head */
+    var kl = Math.max(0.55, Math.min(1, ln.len / (STAND * hw)));
+    var L0 = who && LAST[who], k = L0 ? Math.max(0.7, Math.min(1.35, L0.w / hw)) : 1; if (k > 0.88 && k < 1.14) k = 1;
+    var src = o.tint ? o.tint(im) || im : im, d = DIRS[((f | 0) % 8 + 8) % 8], drew = false;
+    var ax = ox + (dx + e[hi][0]) * s, ay = oy + (dy + e[hi][1]) * s;
+    ctx.save();
+    try {
+      ctx.translate(ax, ay); ctx.rotate(th); if (kl !== 1) ctx.scale(1, kl);
+      var put = function (key) {
+        var q = META.pieces[key] && META.pieces[key][d]; if (!q) return false;
+        ctx.drawImage(src, q[0], q[1], q[2], q[3], Math.round(q[4] * k * s), Math.round(q[5] * k * s), Math.round(q[2] * k * s), Math.round(q[3] * k * s));
+        return true;
+      };
+      if (bp && put(bp.key)) { count(o.where, 'body', bp.cls); count(o.where, 'body', bp.cls + '@lie'); drew = true; }
+      if (hp && put(hp.key)) { count(o.where, 'head', hp.cls); count(o.where, 'head', hp.cls + '@lie'); drew = true; }
+    } finally { ctx.restore(); }
+    if (who && drew) at[who] = { x: ax, y: ay, s: s * k, where: o.where || 'any', d: d, lie: o.lie | 0, ang: Math.round(th * 180 / Math.PI), kl: Math.round(kl * 100) / 100 };
+    return drew;
+  }
+  /* ==== end RIG ONE [armour falls] ==== */
   /* his portrait: the widest row of his head (in its top two thirds) is his head across; its top, or its middle if the frame
      cuts his crown off */
   var FACE = typeof WeakMap === 'function' ? new WeakMap() : null;
@@ -395,7 +490,7 @@
     return true;
   }
   root.BohemiaWear = { DIRS: DIRS, HW: HW, load: load, ready: ready, piece: piece, of: of, know: know, fallback: fallback, wearOf: wearOf, on: on, face: face,
-    off: !!root.BOHEMIA_WEAR_OFF, BUDGET: 24, anchor: anchor, readsOffThread: function () { return { on: ASYNC.on, slow: ASYNC.slow, asked: ASYNC.asked, landed: ASYNC.landed }; }, seen: seen, at: at, meta: function () { return META; }, looks: function () { return LOOKS; }, sheet: sheet };
+    off: !!root.BOHEMIA_WEAR_OFF, BUDGET: 24, anchor: anchor, line: line, offThread: false, readsOffThread: function () { return { on: ASYNC.on, slow: ASYNC.slow, asked: ASYNC.asked, landed: ASYNC.landed, refused: ASYNC.refused, here: ASYNC.here, hereMs: Math.round(ASYNC.hereMs * 10) / 10, atOnce: ASYNC.atOnce }; }, seen: seen, at: at, meta: function () { return META; }, looks: function () { return LOOKS; }, sheet: sheet };
   /* __THE_ARMOUR_COMES_AFTER_THE_DOOR__ (PLUMBER 14 C 12/5, VAMILY rule 512(c): the first download under 10 MB). MEASURED: the two sheets
      (wear.webp 536 KB, wear_face.webp 224 KB) crossed the wire before NEW GAME lit, asked by this line in the map's frame under the title.
      Inside the game (a frame whose top page has __afterDoor) the first load waits for NEW GAME to light; a fight, a town or a camp opened
