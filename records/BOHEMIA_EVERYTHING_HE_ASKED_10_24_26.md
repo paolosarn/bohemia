@@ -1051,3 +1051,8 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1018 | 'don't care about your caravan or people behind you, they keep dying... just a visual on the map... still in the crew... level them up or give them cyberware' | 589(a)(b) | COMBAT, CAMP, STAFF | QUEUED |
 | 1019 | 'if there's human enemies... organized... they'll have a cart of people behind them too, and you can see that' | 589(c) | WORLD | QUEUED |
 | 1020 | 'you can do research, I love Final Fantasy 10' | 587(a) | SOUNDS | QUEUED |
+| 1021 | 'calm benefits of just having a certain amount of batteries, for your settlement and for your characters' | 590(b)(c) | ECONOMY, HOME BASE | QUEUED |
+| 1022 | 'or maybe when we start incorporating how the settlement actually pays you back... we can explore that' | 590(d) | HOME BASE, ECONOMY | QUEUED |
+| 1023 | 'I have over 20K batteries... not one that makes me wanna hold them all, but nice, like OK, cool, improvement' | 590(c) | ECONOMY, TUNING | QUEUED |
+| 1024 | 'morale does not matter in my game... I've never seen it impact anything' | 591(a)(c)(d) | COMBAT, CAMP, UI | QUEUED |
+| 1025 | 'Battle Brothers always put the morale, six different ones... three good, three bad... it's important, bro' | 591(b)(e) | COMBAT, CHARACTER, TUNING | QUEUED |
