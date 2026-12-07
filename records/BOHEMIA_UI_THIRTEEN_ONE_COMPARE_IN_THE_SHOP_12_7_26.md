@@ -63,7 +63,7 @@ C7 nothing threw. PLANTED: the floating card put back turns C1 red.
 [bb Battle Brothers: the shop's stock beside the stash, the brother's paperdoll in view, one tooltip, a right click buys]
 [analog horror: a pawn ticket under the counter glass, each of your names typed down its edge with a plus or a minus]
 
-## s5 THE RESULT (built after s1 to s4 were committed, 7a184c344)
+## s5 THE RESULT (built after s1 to s4 were committed, 74f2c8c33)
 - THE ONE COMPARE (slices/BOHEMIA_SETTLEMENT_SCREEN.html shopRow, onMan, shopStripFill): every man his own row (his face, his whole
   name, what he holds in that slot now, his difference: ▲ green, ▼ red, · the same, × he cannot take it), two to a line upright, three
   on a laptop; the gold rim on the man BUY puts it on; the rows stand at rest too (hidden), so the first tap moves nothing. The 'ON YOU,

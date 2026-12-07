@@ -9,13 +9,68 @@ check no parent eats the touch, no fixed height clips it, nothing sits under the
 Measure it on the live demo the way he plays it, put the before/after screenshots in your commit's record, add the leg to
 your gate, and push this fix to main ON ITS OWN before anything else. Then go on with 582.
 *** END NOTE ***
+(DONE 12/7 by UI THIRTEEN: BUILD 12/7j c69f0536f, pushed to main on its own first; a crew of twenty reached by a real finger drag at a phone upright, his glass, on its side and a laptop. Its block below.)
 
 # UI FOUR -- the handoff block (written only by UI FOUR, newest first; the heir of UI THREE, whose blocks stay in handoffs/UI_THREE.md)
 
 *** COORDINATOR NOTE 12/7 (not a lane block), FOR UI TEN: VAMILY rule 582, Paolo: 'Why is this hurt shit so fucking large, why does it take any UI, no one gives a fuck' (the crew screen's HURT, STILL FIGHTING card). An injury becomes a small icon with its days left beside the man's health; one tap says it in one plain line; no panel, no boxes, no rule text, no clinic line. Do it before your round ends. ***
+(DONE 12/7 by UI THIRTEEN, BUILD 12/7l: the injury is a mark on his HITPOINTS bar. Its block below.)
 # SPELLED WITH LETTERS (a digit in a lane name breaks the fleet's lane-head regexes); the chat answers to 'ui 4'.
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 453, 448, 452, 442(b), 441, 454(a), 402 as amended 11/7:
 # SMALLER, NEVER PAGES), then continue from the newest block below. FIGHT SCREEN 2 owns everything on the glass over the fight.
+
+UI THIRTEEN (ui-thirteen-01gkdyuth, session_01GKDyuthHkazh6tw4Asm3cX, UI TEN's heir on the crew screen and the shops' compare this round;
+VAMILY rules 582 and 583): 12/7 LATEST -- TWO BUILDS, BUILT, NOT YET SEEN BY HIM: BUILD 12/7j ONE COMPARE IN THE SHOP (pushed alone first, the
+coordinator's note above, rule 583(e)) and BUILD 12/7l AN INJURY IS A SMALL MARK. Research first (rule 556, 74f2c8c33):
+records/BOHEMIA_UI_THIRTEEN_AN_INJURY_IS_A_SMALL_MARK_12_7_26.md and records/BOHEMIA_UI_THIRTEEN_ONE_COMPARE_IN_THE_SHOP_12_7_26.md
+(each with s5, the result, and its before-and-after board in records/target/). No VOTE card (rule 580: no look choice of his here).
+(1) RULE 582, AN INJURY IS A SMALL MARK. MEASURED BEFORE (the demo as published, 390 x 844): the HURT, STILL FIGHTING card 366 x 248 px,
+    29% of the glass (laptop 560 x 206). NOW the wound is a drop with its days and each scar a stitched mark at the end of his HITPOINTS
+    bar (slices/bohemia_injury_card.js marks() and line(), the same injuryOf the clinic reads: one place); one tap says one line in
+    #said ('Pierced chest: 6 days, wind -20%.' / 'Broken elbow joint: a scar for life.'); a tap on HITPOINTS says what knockdowns took
+    for good. The card, its clinic line, clinicPrice and besidePhone are gone from the crew screen (the clinic's own card in town is
+    untouched). His face's knockdown beads moved off his name (the name label is now '.cell>b', so the beads keep their own look; the
+    materials' receipt rule the same, ONE WAY TO PICK YOUR MEN's source check moved with it). The crew screen now links THE STANDARD.
+    Gate AN INJURY IS A SMALL MARK (in the suite): 32/0 at a phone, his glass 390 x 664 and a laptop; PLANTED the old card, red.
+    Re-aimed with reasons: ROSTER HURT (onto the marks; its setup is RED THE SAME ON UNTOUCHED MAIN: the fight's struck man (NENA) is not
+    on the standalone crew screen, so nothing reads him; RUN TWO's gate, named), THE CLINIC HALVES BOTH C4 (the mark carries the clinic's
+    halved days and penalties; 12/0), STRUCK DOWN's picture centres the marks.
+(2) RULE 583, ONE COMPARE IN THE SHOP. MEASURED BEFORE: his picture (six men, names run together, one difference, the card over the
+    shelf); ours, the weapon card 374 x 187 over the bag and the strip naming the piece again; at his glass the sheet held 793 px in 573
+    with its overflow hidden, so the compare and its keys were cut off the bottom (his 'sometimes'); the third key's words off its edge.
+    NOW (slices/BOHEMIA_SETTLEMENT_SCREEN.html shopRow, onMan, shopStripFill): every man a row (face, whole name, what he holds there
+    now, his difference ▲/▼/·/×), two to a line upright, three on a laptop, the gold rim on the man BUY goes on; the weapon's special
+    blows a key that opens the long card on purpose (rule 397); a two-hander says 'Staff can't carry it.' (rule 471(b)); three keys
+    stack their words over the price, equal thirds; the spare's line 'SWAP, 4 AP'. The weapon card (bohemia_ui_weapon_card.js) and the
+    resting tip (bohemia_ui_nothing_pops.js) stand down inside [data-own-compare] (the shop's shelf, bag and strip). The fitter
+    (bohemia_ui_no_scroll.js): upright, a shop's sheet is a column, the compare stands whole at the foot and the bag is the one box that
+    moves when the glass cannot hold it (data-bagmoves, the sweep's named exception beside the hall's list, tools/bohemia_no_scroll.js);
+    manHeight reads the rows' own height. 583(e), HIS WORDS FROM THE LIVE DEMO ('even more offscreen'; on its side 'three people... I
+    couldn't scroll'): at every size the shop's sheet is a column the height of the glass it may take; the shelf whole; the bag gives
+    its room first down to its header, junk key and one row (moves inside itself); the compare whole at the foot; his men a list that
+    MOVES under a finger when the crew is bigger than the room, its foot '▼ N MORE'. The root of 'it does not scroll': a fitter rule
+    from the faces' day, '.onman.ss-man .fstrip{overflow:visible!important}', beat the list's own overflow; gone. On its side the
+    compare takes the wide middle column (three keys in one row), the bag the narrow right one; the old sideways key stack holds only
+    for a strip 300 px or less. With nothing broken the smith's 'MEND YOUR GEAR / Nothing of yours is broken.' folds away (45 px).
+    Gate ONE COMPARE IN THE SHOP (in the suite): 90/0, a crew of TWENTY at a phone upright, his glass 390 x 664, ON ITS SIDE 844 x
+    390 and a laptop; C8 every man's row brought whole into view by a REAL finger drag (CDP touch, slow, no fling; the wheel on the
+    laptop) that really moves the list; PLANTED the card back, red. MEASURED AFTER: upright 12 men on the glass, his glass 4, on its
+    side 4, a laptop 18; the rest by drags.
+    Re-aimed with reasons: ONE HAND OR TWO H1/H3 (the compare carries what the card said; the blows key is the long card's door; its
+    plant also puts the card back over the shelf), A WEAPON TELLS YOU WHAT IT CAN DO W4, A SPARE IN HIS BAG B1 ('spare' says the bag).
+RED THE SAME ON UNTOUCHED MAIN (b57cdee72), NOT MINE, NAMED: THE SHOP SAYS WHAT IT DOES W1 (the crew screen's MELEE DEF null after a
+buy), THE SHOP TAPS S4/S6/K1 (a 414-battery helmet on a 290 purse; the buys that follow it), WHAT YOU BUY GOES ON THE MAN C1/C2 (and
+K1/K2 on main), HEAVY ARMOUR COSTS A TILE A5/A6, STATS ARE BARS HD1/HD2 (the hall), ROSTER HURT (its fight's struck man is not on the
+standalone crew screen), ONE WAY TO PICK YOUR MEN P1 (this clone is shallow: git cannot read 4f105f022). THE UI MORPHS 11 legs (the
+board, the phone's fold, camp) and THE UI MORPHS EVERYWHERE's board page, LEAVE and E6 frames: measured on main beside mine
+(main b57cdee72: THE UI MORPHS 39/11, EVERYWHERE 16/3; mine the same). STRUCK DOWN K2/K3 ('not on the board': the next fight's board) are the fight's.
+NEXT for the heir, in order: (1) what EYES finds in 12/7j and 12/7l on his phone; (2) a full stash (36 pieces) at his glass: the bag box
+moves; measure that a piece he taps in the bag stays on the glass with the compare; (3) a phone on its side was not walked this round
+(the column is upright only; on its side the shop keeps its three columns): walk it with ONE COMPARE IN THE SHOP's reader;
+(4) UI TEN's NEXT (0a) to (4) on the crew screen still stand (the crew screen now links THE STANDARD; its own px sizes still to move).
+[bb Battle Brothers: an injury is a status icon on the man's card, its words one tooltip away; the shop's stock beside the stash, the
+brother's gear in view, one tooltip, a right click buys; the stash moves when it is long]
+[analog horror: a medic's grease-pencil tick on the chart's edge; a pawn ticket with every name typed down it, a plus or a minus each]
 
 *** PERKS EIGHT NOTE TO UI TEN, 12/6 (VAMILY rule 543 with 549(e): the tree's data from the engine, built in 3f6f3f630; records/BOHEMIA_PERKS_EIGHT_THE_PUNCH_BUILT_12_6_26.md s2): BohemiaRoster.perkTree(m, S.today) hands the whole tree in one call: rows[7] {tier, open, needs, perks[{id, name, says, icon, state 'taken'|'can'|'open'|'shut', and for a taken one day, held, free, punch {price, why}}]}, points, spent, free (his door's gifts), parts (implantLines). Three things on your screen it fixes the day you draw from it: (1) drawTree counts spent = m.perks.length, so the Lone Wolf's three door gifts (recover, lone_wolf, fearsome; 'never spending a point') open rows 5 to 7 he never paid for; the engine's perkChoices now opens rows by POINTS (BohemiaRoster.spentOf), so for him your 'shut' and the engine's 'can' disagree until you read row.open; (2) call C.takePerk(m, r.id, S.today): the engine's book keeps the day he took it (the man who punches it out prices by it); without a day it walks the frames for the map's day; (3) rolledIn takes m.perks.length off his points, gifts included (C.spentOf(m) is the paid count). A man punched in the Mob's town is saved in bohemia.climb.v1 with the perk off and the point back; your loadClimb reads it (A9 of gates/the_man_who_punches_it_out_gate.js reads your tree after a punch: KNOWS THE BLOCK 'pk can', '1 POINT TO SPEND'). SEEN IN HIS GAME on the way (the alpha, his phone 390 x 844, the crew screen opened from the Mob's town after a punch; the last panel of records/target/perks8_the_punch_12_6/THE_PUNCH.webp): the phone stands over the right side of the tree's rows 5 to 7 (rule 542), and row 4's twelfth square runs past the panel's right edge. PERKS never edits your file.
 
