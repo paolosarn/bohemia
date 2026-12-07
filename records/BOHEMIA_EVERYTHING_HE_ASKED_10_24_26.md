@@ -1068,3 +1068,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1035 | 'do research on emo side part for girls and stuff' | 596(a)(b) | CHARACTER (HAIR FOUR) | IN FLIGHT |
 | 1036 | 'I need all my fiance's hairstyles. There's one like that, you got bangs too' | 596(b)(c) | CHARACTER (HAIR FOUR) | IN FLIGHT |
 | 1037 | 'make the top of the UI look like some VHS recording... I'm tired of it looking uninspiring... research if you need... nice when I wake up' (his screenshot) | 597 | UI (UI FOURTEEN) | IN FLIGHT |
+| 1038 | 'take that 2000 megawatts and translate it to how many batteries... that's how people would speak in this world, any other time you talk about electricity... educational' (his screenshot of THE LAST LINEMAN) | 598 | WORDS (WORDS SIX) | IN FLIGHT |
