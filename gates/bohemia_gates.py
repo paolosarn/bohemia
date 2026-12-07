@@ -11604,6 +11604,15 @@ GATES = [
      "share), not the door; V6 RUN tapped by a finger brings the game's own door (the picks and BEGIN, or the title with CONTINUE) and the "
      "city; V7 through it he stays on RUN; V8 no page error; D the demo still opens on its own title; P PLANT: the workshop switched off "
      "(the old boot) turns V1, V2 and V3 red (records/BOHEMIA_RUN8_THE_ALPHA_OPENS_ON_VOTE_12_7_26.md). About 3 min", True),
+    ('VOTE SHOWS ONLY HIS LOOKS', ['node', 'gates/vote_shows_only_his_looks_gate.js'],
+     "VOTE ONE gate 12/7, VAMILY rule 580(e) (Paolo 12/7: 'Refilter the votes so it's aesthetic choices, never like updated. Bro, I'm "
+     "behind, there's like 300 votes, I don't know what's outdated'). MEASURED BEFORE: the tab drew 376 cards, 219 of them a build's "
+     "update; after the purge (71 asked, 474 retired with the reason on each) it draws 61. The rule lives once in "
+     "tools/bohemia_vote_sort.py: S1 every open card says ask (look, sound, words) or is retired; S2 every retired card says why, when, "
+     "by; S3 no card of kind ui, verdict or art made from 12/7 past the five before the rule; S4 every card he can see is still true "
+     "(its game files hash as when it was asked, its song in the rotation, its words line in its data, no newer redo, no stand-in); "
+     "T1 the real tab draws exactly his cards; T2 its header says the whole backlog; P1-P6 planted on copies, each red "
+     "(records/BOHEMIA_VOTE_ONE_ONLY_HIS_LOOKS_AND_SOUNDS_12_7_26.md). A red S4: python3 tools/bohemia_vote_sort.py --stale. About 30 s", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

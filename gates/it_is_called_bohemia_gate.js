@@ -144,15 +144,21 @@ function scanJson(file, data, hits, skip) {
     }
   })(data, '');
 }
+/* NOT WAITING: judged (a vote consumes, 9/14) or retired (its reason written on it, rule 580, VOTE ONE 12/7): he never sees it */
+function doneIds(R) {
+  const s = new Set((R.verdicts || []).map(v => v.id));
+  (R.items || []).forEach(it => { if (it && it.id && it.retired) s.add(it.id); });
+  return s;
+}
 function scanRegistry(file, R, hits) {
-  const judged = new Set((R.verdicts || []).map(v => v.id));
+  const judged = doneIds(R);
   (R.items || []).forEach(it => { if (!judged.has(it.id)) scanJson(file + ' #' + it.id, it, hits, k => VOTE_SKIP.has(k)); });
 }
 /* VOTE's two side files (the triage tags and the list of his yeses) carry rows about cards; a row about a JUDGED card is the
    record of what the card was called when he voted, and is left as it was; a row about a card still waiting is checked */
 const VOTE_SIDE = new Set(['records/target/BOHEMIA_VOTE_TRIAGE.json', 'records/target/BOHEMIA_YES_IN_THE_DEMO.json']);
 function judgedIds() {
-  try { return new Set((JSON.parse(fs.readFileSync(path.join(ROOT, REGISTRY), 'utf8')).verdicts || []).map(v => v.id)); } catch (e) { return new Set(); }
+  try { return doneIds(JSON.parse(fs.readFileSync(path.join(ROOT, REGISTRY), 'utf8'))); } catch (e) { return new Set(); }
 }
 function scanVoteSide(file, data, judged, hits) {
   (function walk(o, key) {
@@ -190,7 +196,7 @@ function surface() {
   }
   /* the page each card still waiting in VOTE shows (show.src, relative to slices/): read as a page, its own references not followed */
   try {
-    const R = JSON.parse(fs.readFileSync(path.join(ROOT, REGISTRY), 'utf8')); const judged = new Set((R.verdicts || []).map(v => v.id));
+    const R = JSON.parse(fs.readFileSync(path.join(ROOT, REGISTRY), 'utf8')); const judged = doneIds(R);
     (R.items || []).forEach(it => {
       const src = it.show && it.show.src; if (judged.has(it.id) || typeof src !== 'string' || !/\.html$/.test(src)) return;
       const q = path.normalize(path.join('slices', src)); const p = path.join(ROOT, q);

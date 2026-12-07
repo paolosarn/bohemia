@@ -89,6 +89,13 @@ function serve() {
 }
 
 const url = p => 'http://127.0.0.1:' + PORT + '/' + p;
+/* RULE 580's card test, word for word the tab's hisChoice (slices/BOHEMIA_VOTE_TAB.html) */
+const ASKS = ['look', 'sound', 'words'];
+function hisIn(it, R) {
+  if (!it || !it.id || it.retired || ASKS.indexOf(it.ask) < 0 || it.stage === 'stand_in') return false;
+  if ((R.items || []).some(o => o && o.redoOf === it.id)) return false;
+  return it.ask !== 'words' || !!it.homework;
+}
 
 (async () => {
   /* ---- 1. THE REGISTRY IS A REAL FILE WITH A REAL SHAPE -------------------- */
@@ -133,7 +140,7 @@ const url = p => 'http://127.0.0.1:' + PORT + '/' + p;
      its way was this list, and a lane that registers a real thing should not have its
      row held up by a word. The registry's own readme carries the same list and is
      updated with it, so the next lane does not have to guess. */
-  const KINDS = ['song','sound','face','haircut','outfit','tile','animation','line','ui','verdict','redo'];
+  const KINDS = ['song','sound','face','haircut','outfit','tile','animation','line','ui','verdict','redo','screen'];   /* 'screen': the look of a screen, rule 580 (VOTE ONE 12/7); ui and verdict stay readable for the old cards, and gates/vote_shows_only_his_looks_gate.js refuses a new one */
   const bad = [];
   const seen = new Set();
   const dupes = [];
@@ -160,6 +167,8 @@ const url = p => 'http://127.0.0.1:' + PORT + '/' + p;
      of one or two sentences, and its last sentence must say "you see it" or "you hear
      it" and name the tab or screen. A judged item is history and is never re-read. */
   const judgedIds = new Set((reg.verdicts || []).map(v => v && v.id));
+  /* rule 580 (VOTE ONE 12/7): a RETIRED card (the reason written on it) waits for nothing, like a judged one */
+  (reg.items || []).forEach(it => { if (it && it.id && it.retired) judgedIds.add(it.id); });
   const longWhy = [];
   (reg.items || []).forEach(it => {
     if (!it || !it.id || judgedIds.has(it.id)) return;
@@ -412,9 +421,13 @@ const url = p => 'http://127.0.0.1:' + PORT + '/' + p;
      what the tab draws: every unjudged card the sort keeps, less the unmarked art (DIRECTION's art card, ftfArt above). */
   const regById = new Map((reg.items || []).map(i => [i && i.id, i]));
   const drawn = it => !ftfArt(it, regById) || STAGES.includes(it.stage);
-  const want = byNew((reg.items || []).filter(i => !(reg.verdicts || []).some(v => v.id === i.id) && drawn(i)))
+  /* RULE 580 (VOTE ONE 12/7): before any of that, the card must be HIS: it says ask look, sound or words (words with its
+     homework), it is not retired, no newer card redoes it, it is no stand-in. The same rule the tab's hisChoice reads;
+     gates/vote_shows_only_his_looks_gate.js holds the rest of it (still true against the game's own files). */
+  const his = it => hisIn(it, reg);
+  const want = byNew((reg.items || []).filter(i => !(reg.verdicts || []).some(v => v.id === i.id) && his(i) && drawn(i)))
                                 .map(i => i.id).filter(kept).reverse();
-  const heldWant = (reg.items || []).filter(i => i && i.id && !judgedIds.has(i.id) && kept(i.id) && !drawn(i)).length;
+  const heldWant = (reg.items || []).filter(i => i && i.id && !judgedIds.has(i.id) && his(i) && kept(i.id) && !drawn(i)).length;
   const cap = (TRI && TRI.cap) || 12;
   const newest = want.slice().reverse();
   const redsWanted = newest.filter(id => tagOf(id) === 'red');
@@ -452,7 +465,8 @@ const url = p => 'http://127.0.0.1:' + PORT + '/' + p;
     const today = (() => { let best = '10/18', bn = 0; (reg.items || []).forEach(i => { const m = String((i && i.made) || '').match(/^(\d{1,2})\/(\d{1,2})/);
       if (m && +m[1] * 100 + +m[2] > bn && +m[1] * 100 + +m[2] < 1231) { bn = +m[1] * 100 + +m[2]; best = m[1] + '/' + m[2]; } }); return best; })();
     /* marked stand_in (408(c), RUN TWO 11/6): a ui picture is an art card, and an unmarked one is never drawn (F7) */
-    const mk = (id, made) => ({ id, kind: 'ui', lane: 'run 2', sha: 'gate', made, title: 'PLANTED BY THE GATE', why: 'Planted. You see it nowhere but this check.', show: { how: 'image', src: 'vote/none.png' }, stage: 'stand_in' });
+    /* rule 580 (VOTE ONE 12/7): a planted card is a look card that says so (ask look), made from a golden; a ui stand-in never shows now */
+    const mk = (id, made) => ({ id, kind: 'tile', lane: 'run 2', sha: 'gate', made, title: 'PLANTED BY THE GATE', why: 'Planted. You see it nowhere but this check.', show: { how: 'image', src: 'vote/none.png' }, stage: 'made_from', golden: 'gate-golden', ask: 'look' });
     const reg2 = JSON.parse(JSON.stringify(reg));
     reg2.items.unshift(mk('gate-planted-at-the-head', '12/31')); reg2.items.push(mk('gate-planted-appended', today));
     plant = JSON.stringify(reg2);
@@ -481,7 +495,7 @@ const url = p => 'http://127.0.0.1:' + PORT + '/' + p;
   /* AND WITHOUT THE SORT FILE THE TAB SHOWS EVERYTHING, NEVER NOTHING (the row's done-test) */
   noSort = true; await open();
   const bare = await p.evaluate(() => ({ n: document.querySelectorAll('#list .row').length, fold: !document.getElementById('fold').hidden }));
-  const unsorted = (reg.items || []).filter(i => !(reg.verdicts || []).some(v => v.id === i.id) && drawn(i)).length;
+  const unsorted = (reg.items || []).filter(i => !(reg.verdicts || []).some(v => v.id === i.id) && his(i) && drawn(i)).length;
   ok('  and with the sort file missing, every waiting thing shows (less the unmarked art, 408(c)), no fold', bare.n === unsorted && !bare.fold, bare.n + ' shown of ' + unsorted + (bare.fold ? ', a fold' : ''));
   noSort = false;
   await open(); rows = await live();
@@ -606,7 +620,7 @@ const url = p => 'http://127.0.0.1:' + PORT + '/' + p;
        screens, every thing on it a thumbnail). Every image card on his first screen, and every card made from 10/19. */
     const madeN = i => { const m = String(i.made || '').match(/^(\d{1,2})\/(\d{1,2})/); return m ? (+m[1]) * 100 + (+m[2]) : 0; };
     const judgedIds = new Set((reg.verdicts || []).map(v => v.id));
-    const bound = regItems.filter(i => i && i.show && i.show.how === 'image' && !judgedIds.has(i.id) && kept(i.id) && drawn(i) && (onFront.indexOf(i.id) >= 0 || madeN(i) >= 1019));
+    const bound = regItems.filter(i => i && i.show && i.show.how === 'image' && !judgedIds.has(i.id) && his(i) && kept(i.id) && drawn(i) && (onFront.indexOf(i.id) >= 0 || madeN(i) >= 1019));
     const tall = [];
     for (const it of bound) {
       const st = await lookAt(it.id);
@@ -725,7 +739,7 @@ const url = p => 'http://127.0.0.1:' + PORT + '/' + p;
   redo.items.push({ id: 'gate-redo-probe', kind: 'redo', lane: 'ui', sha: 'deadbee',
                     made: '9/15', title: 'THE PROBE, REDONE',
                     why: 'the gate planted this', redoOf: want[0],
-                    said: 'it looked like a spreadsheet', stage: 'stand_in',   /* a redo of an art card is an art card (408(c)) */
+                    said: 'it looked like a spreadsheet', stage: 'made_from', golden: 'gate-golden', ask: 'look',   /* a redo of an art card is an art card (408(c)); his look choice says so (580) */
                     show: { how: 'text', src: 'the words' } });
   plant = JSON.stringify(redo);
   const fr2 = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
@@ -751,7 +765,7 @@ const url = p => 'http://127.0.0.1:' + PORT + '/' + p;
      the band first on a stand-in, an unmarked art card held back and counted, PLACEHOLDER no longer stripped). */
   { const ftfReg = JSON.parse(JSON.stringify(reg));
     const card = (id, x) => Object.assign({ id, kind: 'tile', lane: 'cook 4', sha: 'gate', made: '12/31', title: 'PLANTED BY THE GATE',
-      why: 'Planted. You see it nowhere but this check.', show: { how: 'image', src: 'vote/none.png' } }, x);
+      why: 'Planted. You see it nowhere but this check.', show: { how: 'image', src: 'vote/none.png' }, ask: 'look' }, x);   /* ask: rule 580 */
     ftfReg.items.unshift(card('gate-ftf-stand-in', { stage: 'stand_in', title: 'THE LAYOUT, PLANTED' }), card('gate-ftf-no-mark', { title: 'NO MARK, PLANTED' }));
     /* RUN TWO 11/6, the tab's other two marks and the word: a golden card (its kind and DIRECTION's line on it), a card
        made from it, and a YES on a card titled PLACEHOLDER (his YES list keeps the word, DIRECTION's measure: 68 hidden) */
@@ -773,13 +787,15 @@ const url = p => 'http://127.0.0.1:' + PORT + '/' + p;
       return { standIn: !!s, band: !!(s && /STAND-IN,?\s+NOT THE LOOK/i.test(s.textContent || '')), bandFirst, noMark: !!r('gate-ftf-no-mark'),
         golden: g ? g.textContent : null, made: m ? m.textContent : null, word: y ? y.textContent : null };
     });
-    ok('  THE MARKS: a golden card says GOLDEN with its kind and DIRECTION\'s line; a card made from it says MADE FROM and names it; the band is the stand-in\'s first line',
+    ok('  THE MARKS: a golden card says GOLDEN with its kind and DIRECTION\'s line; a card made from it says MADE FROM and names it',
        !!seen.golden && /GOLDEN/.test(seen.golden) && /THE FIRST WEAPON MADE TO THE BAR/.test(seen.golden) && seen.golden.indexOf('beside the bar: same, because the planted light') >= 0
-       && !!seen.made && /MADE FROM/.test(seen.made) && seen.made.indexOf('THE GOLDEN PLANT') >= 0 && seen.bandFirst,
-       'golden ' + (seen.golden ? 'drawn' : 'missing') + ', made from ' + (seen.made ? (seen.made.indexOf('THE GOLDEN PLANT') >= 0 ? 'names it' : 'does not name it') : 'missing') + ', band first ' + seen.bandFirst);
+       && !!seen.made && /MADE FROM/.test(seen.made) && seen.made.indexOf('THE GOLDEN PLANT') >= 0,
+       'golden ' + (seen.golden ? 'drawn' : 'missing') + ', made from ' + (seen.made ? (seen.made.indexOf('THE GOLDEN PLANT') >= 0 ? 'names it' : 'does not name it') : 'missing'));
     ok('  THE WORD STAYS: his YES list keeps PLACEHOLDER in a title (the tab no longer strips it)', !!seen.word && seen.word.indexOf('PLACEHOLDER: THE WORD STAYS') >= 0, String(seen.word).slice(0, 60));
-    ok('FIRST TIME FINAL F6 THE BAND: a planted stand-in card is drawn with STAND-IN, NOT THE LOOK on it', seen.standIn && seen.band,
-       seen.standIn ? (seen.band ? 'the band is there' : 'drawn with no band: RUN TWO draws the three marks and the STAND-IN band (408(c))') : 'not drawn at all');
+    /* AMENDED 12/7 by rule 580 (VOTE ONE): a stand-in is not the look (its own band said so), so it is not his look or sound
+       choice and the tab never draws it, even when it says ask look. The 11/6 leg drew it with its band. */
+    ok('FIRST TIME FINAL F6 THE STAND-IN IS NOT HIS LOOK CHOICE: a planted stand-in card, even one that says ask look, is not drawn (rule 580)', !seen.standIn,
+       seen.standIn ? 'drawn: the tab\'s hisChoice lets a stand-in through' : 'not drawn');
     ok('FIRST TIME FINAL F7 NO MARK, NOT SHOWN: a planted art card made after the leg landed, with no stage, is not drawn', !seen.noMark,
        seen.noMark ? 'it is drawn: RUN TWO skips an unmarked art card in the tab (408(c))' : 'skipped');
     await fx.close();

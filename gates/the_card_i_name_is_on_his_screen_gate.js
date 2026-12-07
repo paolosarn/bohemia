@@ -165,6 +165,9 @@ function whyNot(id, reg, tri, scr) {
   if (!it) return 'NOT IN THE REGISTRY: no card was ever registered under this id, or a lane pulled it';
   const v = (reg.verdicts || []).find(x => x && x.id === id);
   if (v) return 'ALREADY VOTED: ' + (v.vote === 'up' ? 'YES' : 'NO') + (v.when ? ' on ' + v.when : '') + '; he will not see it again';
+  /* rule 580 (VOTE ONE 12/7): only his open look and sound choices show; a retired card says why on itself */
+  if (it.retired) return 'RETIRED: ' + String(it.retired.why || 'no reason written').slice(0, 120);
+  if (['look', 'sound', 'words'].indexOf(it.ask) < 0) return 'NOT HIS TO CHOOSE: it says no ask (rule 580: a build\'s update is never a card)';
   const t = tri && tri.tags && tri.tags[id] && String(tri.tags[id].tag || '').toLowerCase();
   if (t === 'green' || t === 'gray' || t === 'grey') return 'NEVER SHOWN: the triage tags it ' + t.toUpperCase();
   if (scr.behind.includes(id)) return 'BEHIND MORE: ' + (t === 'yellow' ? 'the triage tags it YELLOW'
@@ -317,8 +320,8 @@ function boardFaults(text, items) {
   /* S1-S14: planted, on copies */
   const plantedReg = JSON.parse(JSON.stringify(reg));
   const P = 'plumber-the-planted-card-12-31', Q = 'plumber-the-other-planted-card-12-30';
-  plantedReg.items.push({ id: P, kind: 'test', lane: 'plumber', made: '12/31', title: 'PLANTED', show: { how: 'text', src: 'x' } });
-  plantedReg.items.push({ id: Q, kind: 'test', lane: 'plumber', made: '12/30', title: 'PLANTED', show: { how: 'text', src: 'x' } });
+  plantedReg.items.push({ id: P, kind: 'test', lane: 'plumber', made: '12/31', title: 'PLANTED', show: { how: 'text', src: 'x' }, ask: 'look' });   /* ask: rule 580 */
+  plantedReg.items.push({ id: Q, kind: 'test', lane: 'plumber', made: '12/30', title: 'PLANTED', show: { how: 'text', src: 'x' }, ask: 'look' });
   const plantedTri = JSON.parse(JSON.stringify(tri || { tags: {}, cap: 12 }));
   const files = (r, t) => ({ [REG]: r, [TRI]: t });
   const on = async (r, t) => (await screen(files(r, t))).first.includes(P);
@@ -337,7 +340,7 @@ function boardFaults(text, items) {
     ok('S5 tagged gray is caught: NEVER SHOWN', !(await on(plantedReg, t5)) && /^NEVER SHOWN/.test(whyNot(P, plantedReg, t5, await screen(files(plantedReg, t5)))));
     const t6 = JSON.parse(JSON.stringify(plantedTri)), r6 = JSON.parse(JSON.stringify(plantedReg));
     const cap = (t6 && t6.cap) || 12;
-    for (let i = 0; i < cap; i++) { const id = 'plumber-a-newer-card-' + i + '-12-31'; r6.items.push({ id, kind: 'test', lane: 'plumber', made: '12/31', title: 'NEWER' }); t6.tags[id] = { tag: 'red', why: 'planted' }; }
+    for (let i = 0; i < cap; i++) { const id = 'plumber-a-newer-card-' + i + '-12-31'; r6.items.push({ id, kind: 'test', lane: 'plumber', made: '12/31', title: 'NEWER', ask: 'look' }); t6.tags[id] = { tag: 'red', why: 'planted' }; }
     const s6 = await screen(files(r6, t6));
     ok('S6 pushed past the first screen\'s ' + cap + ' by red cards is caught: BEHIND MORE', !s6.first.includes(P) && s6.behind.includes(P) && /past the first screen/.test(whyNot(P, r6, t6, s6)));
     const t7 = JSON.parse(JSON.stringify(plantedTri)); t7.tags[Q] = { tag: 'red', why: 'planted' };

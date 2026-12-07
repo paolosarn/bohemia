@@ -1,3 +1,10 @@
+VOTE ONE (vote-one-01gkdyuvr): 12/7 LATEST -- block handoffs/VOTE.md. ONE BUILD ON MAIN, BUILT, NOT YET SEEN (rule 580, his words: 'Refilter
+the votes so it's aesthetic choices, never like updated... there's like 300 votes'; record records/BOHEMIA_VOTE_ONE_ONLY_HIS_LOOKS_AND_SOUNDS_12_7_26.md):
+BUILD 12/7h - ONLY YOUR LOOKS AND SOUNDS. The VOTE tab drew 376 (12 + 364 behind MORE, 219 of them a build's update); all 545 open cards
+read against the game: 71 asked, 474 retired with the reason on each card, never deleted. It draws 61 now (21 fight places, 14 songs, 11
+words homework lines, 8 outfits, 6 sounds, the guns), the header says 61 WAITING; 10 district boards wait for DIRECTION's mark. The rule
+lives once in tools/bohemia_vote_sort.py (ask look or sound required, the thing's files hashed, --stale retires what changed); the
+registry's _readme says it on top; gate VOTE SHOWS ONLY HIS LOOKS 16/0.
 CLINIC ONE (clinic-one-01gkdyutr): 12/6 LATEST -- BUILD 12/6zzh - THE DOCTOR'S SHELF: IMPLANTS ARE ENDGAME (d847f0021), BUILT, NOT YET SEEN
 (rule 557). Its block is handoffs/CLINIC.md. Every implant is an endgame buy: 3000 (a pacemaker, about three years of a worker's pay as in
 Venezuela after its money died) up to the camera eye 17500, the dearest price in the game (implants.json floor and ladder; the battery
