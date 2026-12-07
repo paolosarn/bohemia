@@ -1,0 +1,884 @@
+{
+ "_readme": "EVERY BEAST HE HITS CRIES OUT (SOUNDS SEVEN 12/7/26): every family's takes in cries.mp3 and the CC0 recordings each is cut from (tools/bohemia_sounds_the_beasts_cry.py). The game reads index.json.",
+ "file": "cries.mp3",
+ "families": {
+  "wolf": {
+   "takes": {
+    "hurt": [
+     [
+      0.25,
+      0.1094,
+      -9.11
+     ],
+     [
+      0.4794,
+      0.1378,
+      -9.29
+     ],
+     [
+      0.7372,
+      0.3281,
+      -8.9
+     ]
+    ],
+    "death": [
+     [
+      1.1853,
+      0.8859,
+      -4.7
+     ]
+    ]
+   },
+   "sources": [
+    "1-59513-A-0",
+    "5-231762-A-0"
+   ],
+   "kinds": [
+    "direwolf",
+    "frenzied_direwolf",
+    "goblin_wolf",
+    "wolf"
+   ]
+  },
+  "coyote": {
+   "takes": {
+    "hurt": [
+     [
+      2.1912,
+      0.0705,
+      -10.45
+     ],
+     [
+      2.3817,
+      0.1882,
+      -6.53
+     ],
+     [
+      2.6898,
+      0.296,
+      -3.42
+     ]
+    ],
+    "death": [
+     [
+      3.1059,
+      0.469,
+      -3.85
+     ]
+    ]
+   },
+   "sources": [
+    "4-199261-A-0"
+   ],
+   "kinds": [
+    "coyote"
+   ]
+  },
+  "hyena": {
+   "takes": {
+    "hurt": [
+     [
+      3.6949,
+      0.2012,
+      -6.32
+     ],
+     [
+      4.0161,
+      0.2834,
+      -5.19
+     ],
+     [
+      4.4195,
+      0.449,
+      -2.29
+     ]
+    ],
+    "death": [
+     [
+      4.9885,
+      0.8458,
+      -3.45
+     ]
+    ]
+   },
+   "sources": [
+    "4-199261-A-0"
+   ],
+   "kinds": [
+    "frenzied_hyena",
+    "hyena"
+   ]
+  },
+  "dog": {
+   "takes": {
+    "hurt": [
+     [
+      5.9543,
+      0.0991,
+      -11.7
+     ],
+     [
+      6.1734,
+      0.1369,
+      -9.16
+     ],
+     [
+      6.4302,
+      0.2791,
+      -5.3
+     ]
+    ],
+    "death": [
+     [
+      6.8293,
+      0.7157,
+      -6.91
+     ]
+    ]
+   },
+   "sources": [
+    "4-207124-A-0",
+    "5-231762-A-0"
+   ],
+   "kinds": [
+    "armored_wardog",
+    "dog",
+    "wardog",
+    "warhound"
+   ]
+  },
+  "puma": {
+   "takes": {
+    "hurt": [
+     [
+      7.665,
+      0.3044,
+      -9.95
+     ],
+     [
+      8.0894,
+      0.5647,
+      -8.9
+     ],
+     [
+      8.7741,
+      1.0,
+      -4.48
+     ]
+    ],
+    "death": [
+     [
+      9.8941,
+      1.6313,
+      -5.71
+     ]
+    ]
+   },
+   "sources": [
+    "4-133047-B-5",
+    "4-133047-C-5"
+   ],
+   "kinds": [
+    "mountain_lion"
+   ]
+  },
+  "sabre": {
+   "takes": {
+    "hurt": [
+     [
+      11.6454,
+      0.35,
+      -10.9
+     ],
+     [
+      12.1154,
+      0.6,
+      -9.65
+     ],
+     [
+      12.8354,
+      1.0,
+      -8.4
+     ]
+    ],
+    "death": [
+     [
+      13.9554,
+      1.97,
+      -5.9
+     ]
+    ]
+   },
+   "sources": [
+    "3-146972-A-5",
+    "5-194899-B-3"
+   ],
+   "kinds": [
+    "sabre_tooth"
+   ]
+  },
+  "lion": {
+   "takes": {
+    "hurt": [
+     [
+      16.0454,
+      0.35,
+      -9.72
+     ],
+     [
+      16.5153,
+      0.6,
+      -10.09
+     ],
+     [
+      17.2353,
+      1.0,
+      -7.86
+     ]
+    ],
+    "death": [
+     [
+      18.3553,
+      1.67,
+      -4.37
+     ]
+    ]
+   },
+   "sources": [
+    "4-132383-B-2",
+    "4-133047-C-5"
+   ],
+   "kinds": [
+    "american_lion"
+   ]
+  },
+  "cheetah": {
+   "takes": {
+    "hurt": [
+     [
+      20.1453,
+      0.1091,
+      -8.66
+     ],
+     [
+      20.3744,
+      0.1619,
+      -6.9
+     ],
+     [
+      20.6563,
+      0.37,
+      -3.8
+     ]
+    ],
+    "death": [
+     [
+      21.1463,
+      0.5589,
+      -3.87
+     ]
+    ]
+   },
+   "sources": [
+    "4-133047-B-5"
+   ],
+   "kinds": [
+    "american_cheetah"
+   ]
+  },
+  "jaguar": {
+   "takes": {
+    "hurt": [
+     [
+      21.8252,
+      0.35,
+      -10.6
+     ],
+     [
+      22.2952,
+      0.6,
+      -8.87
+     ],
+     [
+      23.0152,
+      0.8839,
+      -6.88
+     ]
+    ],
+    "death": [
+     [
+      24.019,
+      2.0747,
+      -4.87
+     ]
+    ]
+   },
+   "sources": [
+    "3-146972-A-5"
+   ],
+   "kinds": [
+    "pleistocene_jaguar"
+   ]
+  },
+  "hog": {
+   "takes": {
+    "hurt": [
+     [
+      26.2137,
+      0.2308,
+      -7.64
+     ],
+     [
+      26.5645,
+      0.42,
+      -8.82
+     ],
+     [
+      27.1045,
+      0.825,
+      -5.54
+     ]
+    ],
+    "death": [
+     [
+      28.0495,
+      1.9875,
+      -5.11
+     ]
+    ]
+   },
+   "sources": [
+    "1-260640-A-2",
+    "1-260640-C-2"
+   ],
+   "kinds": [
+    "feral_hog"
+   ]
+  },
+  "bear": {
+   "takes": {
+    "hurt": [
+     [
+      30.157,
+      0.35,
+      -11.81
+     ],
+     [
+      30.627,
+      0.6,
+      -10.49
+     ],
+     [
+      31.347,
+      1.0,
+      -10.15
+     ]
+    ],
+    "death": [
+     [
+      32.467,
+      2.2,
+      -7.95
+     ]
+    ]
+   },
+   "sources": [
+    "1-260640-A-2",
+    "5-194899-B-3"
+   ],
+   "kinds": [
+    "short_faced_bear"
+   ]
+  },
+  "sloth": {
+   "takes": {
+    "hurt": [
+     [
+      34.787,
+      0.35,
+      -12.58
+     ],
+     [
+      35.2569,
+      0.6,
+      -10.92
+     ],
+     [
+      35.9769,
+      1.0,
+      -9.31
+     ]
+    ],
+    "death": [
+     [
+      37.0969,
+      2.2,
+      -7.44
+     ]
+    ]
+   },
+   "sources": [
+    "4-132383-B-2",
+    "5-194899-B-3"
+   ],
+   "kinds": [
+    "ground_sloth"
+   ]
+  },
+  "bull": {
+   "takes": {
+    "hurt": [
+     [
+      39.4169,
+      0.3111,
+      -11.95
+     ],
+     [
+      39.848,
+      0.5647,
+      -11.25
+     ],
+     [
+      40.5328,
+      1.0,
+      -9.34
+     ]
+    ],
+    "death": [
+     [
+      41.6528,
+      1.5263,
+      -9.03
+     ]
+    ]
+   },
+   "sources": [
+    "5-194899-B-3"
+   ],
+   "kinds": [
+    "feral_bull",
+    "long_horned_bison"
+   ]
+  },
+  "bison": {
+   "takes": {
+    "hurt": [
+     [
+      43.2991,
+      0.35,
+      -12.68
+     ],
+     [
+      43.7691,
+      0.4706,
+      -11.01
+     ],
+     [
+      44.3597,
+      0.8088,
+      -9.44
+     ]
+    ],
+    "death": [
+     [
+      45.2885,
+      1.9544,
+      -6.86
+     ]
+    ]
+   },
+   "sources": [
+    "4-132383-B-2",
+    "5-194899-B-3"
+   ],
+   "kinds": [
+    "ancient_bison"
+   ]
+  },
+  "ox": {
+   "takes": {
+    "hurt": [
+     [
+      47.3629,
+      0.2316,
+      -12.68
+     ],
+     [
+      47.7145,
+      0.4,
+      -10.6
+     ],
+     [
+      48.2345,
+      0.6977,
+      -8.13
+     ]
+    ],
+    "death": [
+     [
+      49.0522,
+      2.2,
+      -4.93
+     ]
+    ]
+   },
+   "sources": [
+    "5-194899-C-3"
+   ],
+   "kinds": [
+    "shrub_ox"
+   ]
+  },
+  "camel": {
+   "takes": {
+    "hurt": [
+     [
+      51.3722,
+      0.35,
+      -11.71
+     ],
+     [
+      51.8422,
+      0.5676,
+      -11.32
+     ],
+     [
+      52.5298,
+      0.8784,
+      -9.84
+     ]
+    ],
+    "death": [
+     [
+      53.5281,
+      1.7383,
+      -7.64
+     ]
+    ]
+   },
+   "sources": [
+    "4-132383-B-2",
+    "5-194899-B-3"
+   ],
+   "kinds": [
+    "camelops"
+   ]
+  },
+  "horse": {
+   "takes": {
+    "hurt": [
+     [
+      55.3865,
+      0.2105,
+      -8.36
+     ],
+     [
+      55.717,
+      0.3696,
+      -6.83
+     ],
+     [
+      56.2066,
+      0.625,
+      -5.33
+     ]
+    ],
+    "death": [
+     [
+      56.9516,
+      2.2,
+      -4.43
+     ]
+    ]
+   },
+   "sources": [
+    "1-260640-B-2",
+    "4-170078-A-1"
+   ],
+   "kinds": [
+    "ice_age_horse"
+   ]
+  },
+  "burro": {
+   "takes": {
+    "hurt": [
+     [
+      59.2716,
+      0.34,
+      -10.45
+     ],
+     [
+      59.7316,
+      0.6,
+      -8.45
+     ],
+     [
+      60.4516,
+      1.0,
+      -6.0
+     ]
+    ],
+    "death": [
+     [
+      61.5716,
+      1.0966,
+      -6.07
+     ]
+    ]
+   },
+   "sources": [
+    "1-260640-A-2",
+    "5-194899-C-3"
+   ],
+   "kinds": [
+    "stilt_legged_horse"
+   ]
+  },
+  "llama": {
+   "takes": {
+    "hurt": [
+     [
+      62.7881,
+      0.35,
+      -8.07
+     ],
+     [
+      63.2581,
+      0.5385,
+      -5.82
+     ],
+     [
+      63.9166,
+      0.7298,
+      -3.37
+     ]
+    ],
+    "death": [
+     [
+      64.7663,
+      0.9416,
+      -3.17
+     ]
+    ]
+   },
+   "sources": [
+    "1-260640-A-2",
+    "3-146972-A-5"
+   ],
+   "kinds": [
+    "large_headed_llama"
+   ]
+  },
+  "goat": {
+   "takes": {
+    "hurt": [
+     [
+      65.8279,
+      0.35,
+      -9.41
+     ],
+     [
+      66.2979,
+      0.6,
+      -7.8
+     ],
+     [
+      67.0179,
+      0.9294,
+      -5.87
+     ]
+    ],
+    "death": [
+     [
+      68.0673,
+      1.1607,
+      -3.46
+     ]
+    ]
+   },
+   "sources": [
+    "3-146972-A-5"
+   ],
+   "kinds": [
+    "harringtons_goat"
+   ]
+  },
+  "mammoth": {
+   "takes": {
+    "hurt": [
+     [
+      69.348,
+      0.35,
+      -11.92
+     ],
+     [
+      69.818,
+      0.6,
+      -10.32
+     ],
+     [
+      70.538,
+      1.0,
+      -8.42
+     ]
+    ],
+    "death": [
+     [
+      71.658,
+      2.2,
+      -6.98
+     ]
+    ]
+   },
+   "sources": [
+    "4-170078-A-1",
+    "5-194899-B-3"
+   ],
+   "kinds": [
+    "columbian_mammoth"
+   ]
+  },
+  "teratorn": {
+   "takes": {
+    "hurt": [
+     [
+      73.978,
+      0.35,
+      -13.45
+     ],
+     [
+      74.4479,
+      0.6,
+      -10.23
+     ],
+     [
+      75.1679,
+      0.8405,
+      -8.36
+     ]
+    ],
+    "death": [
+     [
+      76.1285,
+      1.61,
+      -7.31
+     ]
+    ]
+   },
+   "sources": [
+    "4-133047-B-5",
+    "4-188287-A-9"
+   ],
+   "kinds": [
+    "teratorn"
+   ]
+  }
+ },
+ "sources": {
+  "1-59513-A-0": {
+   "category": "Dog",
+   "source": "Blaffende hond2.wav",
+   "author": "zeshoog",
+   "url": "http://www.freesound.org/people/zeshoog/sounds/59513/",
+   "licence": "CC0"
+  },
+  "5-231762-A-0": {
+   "category": "Dog",
+   "source": "FX_Dog Barking.wav",
+   "author": "davidmenke",
+   "url": "http://www.freesound.org/people/davidmenke/sounds/231762/",
+   "licence": "CC0"
+  },
+  "4-199261-A-0": {
+   "category": "Dog",
+   "source": "A dog barking (close recording)",
+   "author": "felix.blume",
+   "url": "http://www.freesound.org/people/felix.blume/sounds/199261/",
+   "licence": "CC0"
+  },
+  "4-207124-A-0": {
+   "category": "Dog",
+   "source": "DogBARKING.wav",
+   "author": "ahill86",
+   "url": "http://www.freesound.org/people/ahill86/sounds/207124/",
+   "licence": "CC0"
+  },
+  "4-133047-C-5": {
+   "category": "Cat",
+   "source": "MAD CAT !.wav",
+   "author": "temawas",
+   "url": "http://www.freesound.org/people/temawas/sounds/133047/",
+   "licence": "CC0"
+  },
+  "4-133047-B-5": {
+   "category": "Cat",
+   "source": "MAD CAT !.wav",
+   "author": "temawas",
+   "url": "http://www.freesound.org/people/temawas/sounds/133047/",
+   "licence": "CC0"
+  },
+  "3-146972-A-5": {
+   "category": "Cat",
+   "source": "catAttack.wav",
+   "author": "Zabuhailo",
+   "url": "http://www.freesound.org/people/Zabuhailo/sounds/146972/",
+   "licence": "CC0"
+  },
+  "5-194899-B-3": {
+   "category": "Cow",
+   "source": "Distressed Mother Cow and Calves.wav",
+   "author": "lolamadeus",
+   "url": "http://www.freesound.org/people/lolamadeus/sounds/194899/",
+   "licence": "CC0"
+  },
+  "4-132383-B-2": {
+   "category": "Pig",
+   "source": "Black_Pigs_Fighting_Alentejo_Portugal_2011.wav",
+   "author": "ideiasemvideo",
+   "url": "http://www.freesound.org/people/ideiasemvideo/sounds/132383/",
+   "licence": "CC0"
+  },
+  "1-260640-A-2": {
+   "category": "Pig",
+   "source": "Pig Squealing.mp3",
+   "author": "TheAcidRomance",
+   "url": "http://www.freesound.org/people/TheAcidRomance/sounds/260640/",
+   "licence": "CC0"
+  },
+  "1-260640-C-2": {
+   "category": "Pig",
+   "source": "Pig Squealing.mp3",
+   "author": "TheAcidRomance",
+   "url": "http://www.freesound.org/people/TheAcidRomance/sounds/260640/",
+   "licence": "CC0"
+  },
+  "5-194899-C-3": {
+   "category": "Cow",
+   "source": "Distressed Mother Cow and Calves.wav",
+   "author": "lolamadeus",
+   "url": "http://www.freesound.org/people/lolamadeus/sounds/194899/",
+   "licence": "CC0"
+  },
+  "1-260640-B-2": {
+   "category": "Pig",
+   "source": "Pig Squealing.mp3",
+   "author": "TheAcidRomance",
+   "url": "http://www.freesound.org/people/TheAcidRomance/sounds/260640/",
+   "licence": "CC0"
+  },
+  "4-170078-A-1": {
+   "category": "Rooster",
+   "source": "Rooster at Max's.mp3",
+   "author": "dudermensch",
+   "url": "http://www.freesound.org/people/dudermensch/sounds/170078/",
+   "licence": "CC0"
+  },
+  "4-188287-A-9": {
+   "category": "Crow",
+   "source": "crow 1",
+   "author": "pepv",
+   "url": "http://www.freesound.org/people/pepv/sounds/188287/",
+   "licence": "CC0"
+  }
+ }
+}

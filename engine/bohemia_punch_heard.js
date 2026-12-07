@@ -25,6 +25,16 @@
      a groan on a heavy hit, a beast's own cry: MADE by a model of a throat, never a recording of a person), his men close, theirs
      over there, never twice inside NUM.AGAIN for one man, never when the blow put him down (the fall speaks for him). On a shot
      the cry plays and the bullets still land: the voice never claims a shot.
+     EVERY BLOW CRIES OUT (SOUNDS SEVEN 12/7, VAMILY rule 575, Paolo 12/7: 'The enemies and the animals that I hit also have to make
+     noise too when I hit them'; records/BOHEMIA_SOUNDS_SEVEN_EVERY_BLOW_CRIES_OUT_12_7_26.md). MEASURED: every cry was started and
+     none was heard: it sat 10 to 12 dB under the blow, 35 ms into the blow's own tail, pushed over there (-4 dB, the top cut), under
+     the fight's music; and every beast cried one of three made throats. NOW the cry comes on the next sixteenth after the blow
+     (NUM.CRY: the blow's attack is past, and it lands on the 120 BPM grid), at the blow's own loudness less a little by how hard it
+     landed (a graze NUM.CRY_GRAZE_DB, a heavy blow NUM.CRY_HEAVY_DB; a man's made cry lifted NUM.CRY_LIFT_DB to sit there), the
+     blow's own tail stepping back NUM.DUCK_DB as the cry comes (its attack untouched), theirs
+     only NUM.CRY_FAR_DB over there with its top kept, and {pan} puts it where he sees the one struck. A beast cries its OWN
+     family's cry from the bank of real animal recordings (engine/bohemia_beast_cries.js, window.CRIES: a wolf's ki-yi, a hog's
+     squeal, a mammoth's trumpet), the take by how hard it landed; until its family is decoded, the made cry it had.
      body_land, high_ground, fight_step {machine: a machine's only; a man's step stays the fight's own, his DOWN 10/18}, road_stop, boss_found, they_come, camp_make, camp_break,
      phone_tap, phone_open, phone_close
    Until its sprite is in (300 KB, late), it claims nothing and the game plays what it played before.
@@ -38,7 +48,14 @@
     VOICES: 12,                   /* punch voices ringing at once, at most; a thirteenth lets the oldest one's tail go (12 since the cries, 12/5) */
     PRE: 0.004,                   /* start 4 ms early: an mp3's encoder delay never eats the attack */
     WITHIN: 1400,                 /* ms: a fall with no facts belongs to a shot heard this long before it (the bullets') */
-    CRY: 0.035,                   /* s: the cry after the blow (the air knocked out of him comes after the blow, never with it) */
+    CRY: 0.125,                   /* s: the cry after the blow, a sixteenth at 120 BPM (12/7: at 35 ms it was inside the blow's attack and
+                                     unheard; the air knocked out of him comes after the blow, on the grid) */
+    CRY_FAR_DB: -1.5,             /* theirs' cry over there: a little quieter, its top kept (12/7: the bullets' far buried it) */
+    CRY_LIFT_DB: 7.0,             /* a man's or a woman's made cry up to the blow's loudness less 2.5 dB (12/7: it sat 10 to 12 under) */
+    DUCK_DB: -8.0, DUCK_S: 0.012, /* the blow's tail gives way to the cry from the cry's onset (12/7, measured: level with the tail, a cry
+                                     is not heard over it; the blow's attack, the first sixteenth, is untouched) */
+    CRY_GRAZE_DB: -3.0, CRY_HEAVY_DB: 1.5,   /* a graze cries smaller, a heavy blow bigger (the bank's beasts carry it in their takes) */
+    PAN: 0.6,                     /* heard where it is seen: the struck one's place on the glass, -1 to 1, this wide */
     HEAVY_AT: 0.006,              /* s: the heavy hit under the blow, a hair behind its attack so the blow's own edge leads */
     SHOT_HEAVY_DB: -3,            /* the heavy hit under a round is the body taking it, a little under a blow's */
     FAR_DB: -4.0, FAR_LP: 5200,   /* theirs: over there, the bullets' own numbers */
@@ -143,28 +160,30 @@
       },
       voice: function (name, o, x) {
         x = x || {};
-        var v = this.idx && this.idx.voices[name]; if (!v || !this.buf) return null;
+        var E = x.ext || null, v = E ? null : this.idx && this.idx.voices[name]; if (!E && (!v || !this.buf)) return null;   /* E: a take of the beasts' bank (12/7) */
         var AC = o.AC;
         while (this.playing.length >= NUM.VOICES) {
           var old = this.playing.shift();
           try { old.g.gain.setTargetAtTime(0, AC.currentTime, 0.01); old.s.stop(AC.currentTime + 0.05); } catch (_e) {}
         }
-        var k = this.pick(name, v.takes.length), tk = v.takes[k];
-        var s = AC.createBufferSource(), g = AC.createGain(), self = this, lp = null;
+        var k = E ? E.k : this.pick(name, v.takes.length), tk = E ? [E.off, E.dur] : v.takes[k];
+        var s = AC.createBufferSource(), g = AC.createGain(), self = this, lp = null, pn = null;
         var rate = (x.rate || 1) * (1 + (rnd() * 2 - 1) * NUM.RATE);
-        s.buffer = this.buf; s.playbackRate.value = rate;
-        var db = (v.db || 0) + (x.db || 0) + (x.far ? NUM.FAR_DB : 0) + (rnd() * 2 - 1) * NUM.DB;
+        s.buffer = E ? E.buf : this.buf; s.playbackRate.value = rate;
+        var db = (E ? E.db : (v.db || 0)) + (x.db || 0) + (x.far ? (x.cry ? NUM.CRY_FAR_DB : NUM.FAR_DB) : 0) + (rnd() * 2 - 1) * NUM.DB;
         g.gain.value = Math.pow(10, db / 20);
         s.connect(g);
-        if (x.far) { lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = NUM.FAR_LP; g.connect(lp); lp.connect(o.bus); }   /* over there: the bullets' far */
-        else g.connect(o.bus);
+        var end = g;
+        if (x.far && !x.cry) { lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = NUM.FAR_LP; g.connect(lp); end = lp; }   /* over there: the bullets' far (a cry keeps its top, 12/7) */
+        if (typeof x.pan === 'number' && AC.createStereoPanner) { pn = AC.createStereoPanner(); pn.pan.value = Math.max(-1, Math.min(1, x.pan)) * NUM.PAN; end.connect(pn); end = pn; }   /* heard where it is seen (12/7) */
+        end.connect(o.bus);
         var at = AC.currentTime + (x.delay || 0);
         s.start(at, Math.max(0, tk[0] - NUM.PRE), tk[1] + NUM.PRE);   /* the take's length in the sprite's own time, at any rate */
-        var rec = { s: s, g: g, name: name }; this.playing.push(rec);
+        var rec = { s: s, g: g, name: name }; this.playing.push(rec); s._g = g; s._at = at;
         /* let go of every node when it ends (WebKit frees a node only when its collector reaches it) */
-        s.onended = function () { var i = self.playing.indexOf(rec); if (i >= 0) self.playing.splice(i, 1); try { s.disconnect(); g.disconnect(); if (lp) lp.disconnect(); } catch (_e) {} };
+        s.onended = function () { var i = self.playing.indexOf(rec); if (i >= 0) self.playing.splice(i, 1); try { s.disconnect(); g.disconnect(); if (lp) lp.disconnect(); if (pn) pn.disconnect(); } catch (_e) {} };
         this.count++;
-        this.log.push({ voice: name, take: k, db: +db.toFixed(1), t: nowMs(), far: !!x.far, delay: x.delay || 0, rate: +rate.toFixed(3) }); if (this.log.length > 300) this.log.shift();
+        this.log.push({ voice: name, take: k, db: +db.toFixed(1), t: nowMs(), far: !!x.far, delay: x.delay || 0, rate: +rate.toFixed(3), pan: typeof x.pan === 'number' ? +x.pan.toFixed(2) : null, who: x.who != null ? x.who : null }); if (this.log.length > 300) this.log.shift();
         return s;
       },
       heard: function (m) {
@@ -174,7 +193,7 @@
         var o = this.ctx(); if (!o) return null;
         if (!this.ready()) { if (!this.loading) this.load(); return null; }   /* never silent where it was not: the old sound until this is in */
         if (typeof names[0] === 'string' && /^beast_/.test(names[0]) && !this.idx.voices[names[0]]) names = [m.ev === 'hurt' ? 'hurt_body' : blowOf(m)];   /* a sprite from before the beasts: the blow it had */
-        var any = false, claim = false, t = nowMs(), self = this;
+        var any = false, claim = false, t = nowMs(), self = this, blows = [], cryAt = null;
         this.cried = this.cried || {};
         for (var i = 0; i < names.length; i++) {
           var x = typeof names[i] === 'string' ? { n: names[i] } : names[i], n = x.n;
@@ -182,10 +201,21 @@
           if (x.cry) {   /* one man cries once for a burst or a sweep */
             if (m.who != null && t - (this.cried[m.who] || -1e9) < NUM.AGAIN) continue;
             if (m.who != null) this.cried[m.who] = t;
+            /* 12/7: a beast cries its own family's cry, the take by how hard it landed; a man's made cry is lifted to be heard, a graze
+               smaller and a heavy blow bigger (BOH_CRIES.takeK: one line for both) */
+            var C = root.CRIES, ext = m.voice === 'beast' && C && C.take ? C.take(m.beast, 'hurt', m.sev, m.heavy) : null;
+            var kk = root.BOH_CRIES ? root.BOH_CRIES.takeK(C && C.idx, m.sev, m.heavy) : (m.heavy ? 2 : 1);
+            x = Object.assign({}, x, { who: m.who });
+            if (ext) { x.ext = ext; n = 'cry_' + ext.fam; }
+            else x.db = (x.db || 0) + NUM.CRY_LIFT_DB + (kk === 0 ? NUM.CRY_GRAZE_DB : kk === 2 ? NUM.CRY_HEAVY_DB : 0);
           }
-          if (this.voice(n, o, x)) { any = true; if (!x.cry && n !== 'heavy_hit') claim = true; }
+          if (typeof m.pan === 'number' && x.pan === undefined) x = Object.assign({}, x, { pan: m.pan });   /* heard where it is seen (12/7) */
+          var sv = this.voice(n, o, x);
+          if (!sv && x.ext) { x = Object.assign({}, x, { ext: null, db: (x.db || 0) + NUM.CRY_LIFT_DB }); sv = this.voice(names[i].n || names[i], o, x); }   /* the bank's take would not start: the made cry */
+          if (sv) { any = true; if (!x.cry && n !== 'heavy_hit') claim = true; if (x.cry) cryAt = sv._at; else blows.push(sv); }
         }
         if (!any) return null;
+        if (cryAt !== null) blows.forEach(function (b) { try { var gv = b._g.gain.value; b._g.gain.setValueAtTime(gv, cryAt); b._g.gain.setTargetAtTime(gv * Math.pow(10, NUM.DUCK_DB / 20), cryAt, NUM.DUCK_S); } catch (_e) {} });   /* the blow gives way to the cry (12/7) */
         if (!m.melee && (m.ev === 'hit' || m.ev === 'vital' || m.ev === 'hurt')) return null;   /* a round: the bullets still land it */
         if (!claim && m.ev !== 'swing_air') return null;
         return m.ev === 'hurt' ? null : 'done';   /* 'hurt' is his ruled 'that was you': it always plays on top */

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every Blow Cries Out</title>
+<!-- BOHEMIA -- EVERY BLOW CRIES OUT (SOUNDS SEVEN 12/7/26; VAMILY rule 575, Paolo 12/7: 'The enemies and the animals that I hit also
+     have to make noise too when I hit them, dumbass.'; record records/BOHEMIA_SOUNDS_SEVEN_EVERY_BLOW_CRIES_OUT_12_7_26.md).
+     The VOTE card's page. Every sound here is played by THE GAME'S OWN PLAYERS (engine/bohemia_punch_heard.js, engine/bohemia_death_
+     sounds.js, engine/bohemia_beast_cries.js), handed the same message a fight hands them, so what he hears here is what a fight
+     plays: a club swings, the blow lands, the one struck cries on the next sixteenth of the beat, the blow's tail stepping back;
+     a graze, a hit, a heavy blow, then the killing blow and its death cry. Every beast's cry is cut from real recordings of real
+     animals (CC0), nothing synthesized. BEFORE plays the players from before this build (frozen beside this page): the made
+     throat under the blow. The first tap unlocks the sound; when a file will not come, plain words. -->
+<style>
+:root{--bg:#0d0c0a;--ink:#e8dcc0;--dim:#9a8f78;--hot:#f0b04a;--line:#2a2620;--red:#c2523a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 ui-monospace,Menlo,Consolas,monospace}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:17px;letter-spacing:2px;margin:0 0 6px}
+h2{font-size:13px;letter-spacing:2px;color:var(--dim);margin:20px 0 4px}
+p{margin:6px 0 12px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:8px 0}
+button{min-height:54px;background:#16140f;color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit;letter-spacing:1px;padding:8px;text-align:left}
+button small{display:block;color:var(--dim);letter-spacing:0;font-size:12px;margin-top:2px}
+button:active,button.on{border-color:var(--hot)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.row button{flex:1 1 160px}
+button.before{border-color:#4a2a22;color:#d9b5a8}
+button.stop{flex-basis:100%;min-height:44px;color:var(--dim);text-align:center}
+#say{position:sticky;bottom:0;background:var(--bg);min-height:48px;color:var(--hot);padding:10px 0 4px;border-top:1px solid var(--line);margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>EVERY BLOW CRIES OUT</h1>
+<p>You said the people and animals you hit were silent. They were making a sound, but it was buried 11 dB under the hit, and every animal shared one of three fake throats. Now each one cries out right after the blow, loud enough to hear, from the side of the screen it is on. Every animal has its own cry made from real animal recordings, and a killing blow gets a death cry.</p>
+<p>Each button plays four blows: a graze, a hit, a heavy blow, then the killing blow.</p>
+<h2>THEIR MEN</h2>
+<div class="row"><button data-who="man">A MAN<small>a grunt, a grunt, a groan, his death</small></button><button class="before" data-who="man" data-before="1">BEFORE: A MAN<small>the old way: buried under the hit</small></button></div>
+<h2>THE ANIMALS</h2>
+<div class="grid" id="beasts"></div>
+<h2>BEFORE</h2>
+<div class="row"><button class="before" data-who="all" data-before="1">BEFORE: SIX ANIMALS THE OLD WAY<small>a wolf, a hog, a horse, a goat, a mammoth, a teratorn: three fake throats, under the hit</small></button>
+<button data-who="all">NOW: THE SAME SIX<small>each its own cry, heard</small></button></div>
+<div class="row"><button class="stop" data-stop="1">STOP</button></div>
+<div id="say">Tap a button.</div>
+</main>
+<script src="../engine/bohemia_decode.js"></script>
+<script src="../engine/bohemia_mp3_pieces.js"></script>
+<script src="../engine/bohemia_beast_cries.js"></script>
+<script src="../engine/bohemia_death_sounds.js"></script>
+<script src="../engine/bohemia_punch_heard.js"></script>
+<script>
+(function(){
+ 'use strict';
+ /* the beasts, in the order of the bestiary, each with the kind the fight fields it as */
+ var BEASTS=[['direwolf','DIRE WOLF','a yelp, ki-yi'],['coyote','COYOTE','yips'],['hyena','CAVE HYENA','a giggle'],['wardog','WAR DOG','a dog\'s yelp'],
+  ['mountain_lion','MOUNTAIN LION','a scream'],['sabre_tooth','SABRE-TOOTH','a deep snarl'],['american_lion','AMERICAN LION','a grunting roar'],['american_cheetah','CHEETAH','a chirp'],['pleistocene_jaguar','JAGUAR','a rasping saw'],
+  ['feral_hog','FERAL HOG','a squeal'],['short_faced_bear','SHORT-FACED BEAR','a bawl'],['ground_sloth','GROUND SLOTH','a low groan'],
+  ['feral_bull','FERAL BULL','a rough bellow'],['ancient_bison','ANCIENT BISON','a grunt'],['shrub_ox','SHRUB OX','a short moo'],['camelops','CAMELOPS','a gurgling groan'],
+  ['ice_age_horse','ICE AGE HORSE','a squeal, a whinny'],['stilt_legged_horse','STILT-LEGGED HORSE','a bray'],['large_headed_llama','LLAMA','an alarm call'],['harringtons_goat','MOUNTAIN GOAT','a bleat'],
+  ['columbian_mammoth','MAMMOTH','a trumpet'],['teratorn','TERATORN','a hiss, a croak']];
+ var SIX=['direwolf','feral_hog','ice_age_horse','harringtons_goat','columbian_mammoth','teratorn'];
+ var g=document.getElementById('beasts');
+ BEASTS.forEach(function(b){ var e=document.createElement('button'); e.dataset.who=b[0]; e.innerHTML=b[1]+'<small>'+b[2]+'</small>'; g.appendChild(e); });
+ var BEAT=0.5, AC=null, bus=null, NOW=null, OLD=null, timers=[], n=0;
+ var say=function(t){ document.getElementById('say').textContent=t; };
+ function ctx(){ try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}
+  if(!AC){ var C=window.AudioContext||window.webkitAudioContext; if(C){ AC=new C(); bus=AC.createGain(); bus.gain.value=0.9; bus.connect(AC.destination); } }
+  if(AC && AC.state!=='running'){ try{ AC.resume(); }catch(e){} }
+  return AC; }
+ var out=function(){ return { AC: AC, bus: bus }; };
+ /* the game's own players, as the shell makes them; BEFORE: the players from before this build, made the same way */
+ function players(){
+  if(!NOW){ window.CRIES=BOH_CRIES.make({ dir: 'fight_cries/', out: out }); NOW={ P: BOH_PUNCH.make({ dir: 'fight_punch/', out: out }), D: BOH_DEATH.make({ dir: 'fight_death/', out: out }), bank: window.CRIES }; }
+  var ps=[NOW.P.load(), NOW.D.load(), NOW.bank.load()];
+  if(!OLD) ps.push(Promise.all(['punch_heard','death_sounds'].map(function(f){ return fetch('vote/every_blow_cries_out/'+f+'_before_95e3c0d6c.js').then(function(r){ if(!r.ok) throw new Error(f); return r.text(); }); }))
+   .then(function(src){ var r={ performance: window.performance, BOH_DECODE: window.BOH_DECODE }; r.window=r; src.forEach(function(s){ new Function('root','window','globalThis',s)(r,r,r); });
+    OLD={ P: r.BOH_PUNCH.make({ dir: 'fight_punch/', out: out }), D: r.BOH_DEATH.make({ dir: 'fight_death/', out: out }) }; return Promise.all([OLD.P.load(), OLD.D.load()]); }));
+  return Promise.all(ps).then(function(){ if(!NOW.P.ready()||!NOW.D.ready()||!NOW.bank.ready()) throw new Error('not in'); });
+ }
+ /* the messages a fight sends for a blow on one of theirs, at a time from now (s), to these players */
+ function at(s, fn){ timers.push(setTimeout(fn, Math.max(0, s*1000))); }
+ function blow(S, who, s, sev, heavy, pan){
+  var id='v'+(n++), facts=who==='man' ? { voice: 'man' } : { voice: 'beast', beast: who };
+  at(s-0.1, function(){ S.P.heard({ ev: 'swing_air', kind: 'club', side: 'you' }); });
+  at(s, function(){ S.P.heard(Object.assign({ ev: 'melee_hit', melee: true, kind: 'club', heavy_arm: false, side: 'you', who: id, sev: sev, heavy: heavy, pan: pan }, facts)); });
+ }
+ function kill(S, who, s, pan){
+  at(s-0.1, function(){ S.P.heard({ ev: 'swing_air', kind: 'club', side: 'you' }); });
+  at(s, function(){ S.P.heard({ ev: 'melee_hit', melee: true, kind: 'club', side: 'you', who: 'k'+(n++), sev: 1, heavy: true, down: true, voice: who==='man'?'man':'beast', beast: who==='man'?undefined:who }); });
+  at(s+0.25, function(){ var m={ ev: 'kill', side: 'them', weapon: 'mace', blow: 'blunt', pan: pan }; if(who!=='man') m.beast=who; if(S.D.heard(m)!=='done') S.P.heard(m); });
+ }
+ /* four blows on one: a graze, a hit, a heavy blow, then the killing blow (a beat and a half apart), from a side of the screen */
+ function four(S, who, t0, pan){ blow(S, who, t0, 0.1, false, pan); blow(S, who, t0+BEAT*3, 0.4, false, pan); blow(S, who, t0+BEAT*6, 0.75, true, pan); kill(S, who, t0+BEAT*9, pan); return t0+BEAT*14; }
+ function stopAll(){ timers.forEach(clearTimeout); timers=[];
+  [NOW, OLD].forEach(function(S){ if(!S||!AC) return; [S.P, S.D].forEach(function(p){ (p.playing||[]).forEach(function(r){ try{ r.g.gain.setTargetAtTime(0, AC.currentTime, 0.03); r.s.stop(AC.currentTime+0.2); }catch(e){} }); }); }); }
+ function nameOf(w){ if(w==='man') return 'A MAN'; for(var i=0;i<BEASTS.length;i++) if(BEASTS[i][0]===w) return BEASTS[i][1]; return w; }
+ document.addEventListener('click', function(ev){
+  var b=ev.target.closest && ev.target.closest('button'); if(!b) return;
+  if(b.dataset.stop){ stopAll(); say('Stopped.'); return; }
+  var who=b.dataset.who; if(!who) return;
+  var before=!!b.dataset.before;
+  stopAll(); if(!ctx()){ say('This browser has no sound engine.'); return; }
+  say('LOADING...');
+  players().then(function(){
+   var S=before?OLD:NOW, list=who==='all'?SIX:[who];
+   if(!before) NOW.bank.need(list);
+   setTimeout(function(){
+    var t=0.15; list.forEach(function(w,i){ t=four(S, w, t, list.length>1 ? [-0.8,-0.4,0,0.4,0.8,0][i%6] : 0); });
+    say((before?'BEFORE, the old way: ':'PLAYING: ')+list.map(nameOf).join(', ')+'. A graze, a hit, a heavy blow, then the killing blow.');
+   }, before?0:250);   /* the bank decodes the animal's cries the moment it is asked (the game asks when the fight starts) */
+  }, function(){ say('It did not play: a file did not load. Check your signal and tap again.'); });
+ });
+})();
+</script>
+</body>
+</html>

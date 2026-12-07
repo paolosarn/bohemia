@@ -23,6 +23,11 @@
    an enemy (still horrible: down the street, four beats, played far). With nothing but ev, a death is theirs and a gun's if a
    shot was heard within a beat and a half, else bone.
 
+   A BEAST KILLED CRIES ITS OWN DEATH (SOUNDS SEVEN 12/7, VAMILY rule 575: 'a killing blow gives the death cry instead'): a beast's
+   death plays its family's death take from the bank of real animal recordings (engine/bohemia_beast_cries.js, window.CRIES: the
+   dire wolf's ki-yi dying, the hog's long squeal, the mammoth's trumpet falling as the tape under it dies), placed where it is
+   seen ({pan}); until its family is decoded, the old three (animal_canine, animal_cat, animal_big).
+
    const D = BOH_DEATH.make({ dir: 'fight_death/', out: fn -> { AC, bus } });
    D.load();  D.heard(msg) -> 'done' (played: stand every other sound for this death down) | null (not a death, or not loaded) */
 (function (root) {
@@ -94,8 +99,8 @@
         if (n < 2) k = 0; else if (last < 0) k = (rnd() * n) | 0; else { k = (rnd() * (n - 1)) | 0; if (k >= last) k++; }
         this.lastTake[name] = k; return k;
       },
-      voice: function (name, o, far) {
-        var v = this.idx && this.idx.voices[name]; if (!v || !this.buf) return null;
+      voice: function (name, o, far, E, pan) {
+        var v = E ? null : this.idx && this.idx.voices[name]; if (!E && (!v || !this.buf)) return null;   /* E: a take of the beasts' bank (12/7) */
         var AC = o.AC;
         /* a massacre: the newest death is heard, the oldest one's tail is let go (30 ms), never a death gone silent */
         while (this.playing.length >= NUM.VOICES) {
@@ -103,20 +108,22 @@
           try { old.g.gain.setTargetAtTime(0, AC.currentTime, 0.01); old.s.stop(AC.currentTime + 0.06); } catch (_e) {}
           this.log.push({ voice: old.name, stolen: true });
         }
-        var k = this.pick(name, v.takes.length), tk = v.takes[k];
+        var k = E ? E.k : this.pick(name, v.takes.length), tk = E ? [E.off, E.dur] : v.takes[k];
         var s = AC.createBufferSource(), g = AC.createGain(), dest = o.bus, self = this;
-        s.buffer = this.buf; s.playbackRate.value = 1 + (rnd() * 2 - 1) * NUM.RATE;
-        var db = (v.db || 0) + (far ? NUM.FAR_DB : 0) + (rnd() * 2 - 1) * NUM.DB;
+        s.buffer = E ? E.buf : this.buf; s.playbackRate.value = 1 + (rnd() * 2 - 1) * NUM.RATE;
+        var db = (E ? E.db : (v.db || 0)) + (far ? NUM.FAR_DB : 0) + (rnd() * 2 - 1) * NUM.DB;
         g.gain.value = Math.pow(10, db / 20);
         s.connect(g);
-        var lp = null;
-        if (far) { lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = NUM.FAR_LP; g.connect(lp); lp.connect(dest); } else g.connect(dest);
+        var lp = null, pn = null, end = g;
+        if (far) { lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = NUM.FAR_LP; g.connect(lp); end = lp; }
+        if (typeof pan === 'number' && AC.createStereoPanner) { pn = AC.createStereoPanner(); pn.pan.value = Math.max(-1, Math.min(1, pan)) * 0.6; end.connect(pn); end = pn; }   /* heard where it is seen (12/7) */
+        end.connect(dest);
         var at = AC.currentTime;
         s.start(at, Math.max(0, tk[0] - NUM.PRE), tk[1] + NUM.PRE);
         var rec = { s: s, g: g, name: name }; this.playing.push(rec); this.live = this.playing.length;
         /* let go of every node when it ends (COMBAT's hygiene note 10/26: WebKit frees a node only when its collector reaches it) */
         s.onended = function () { var i = self.playing.indexOf(rec); if (i >= 0) self.playing.splice(i, 1); self.live = self.playing.length;
-          try { s.disconnect(); g.disconnect(); if (lp) lp.disconnect(); } catch (_e) {} };
+          try { s.disconnect(); g.disconnect(); if (lp) lp.disconnect(); if (pn) pn.disconnect(); } catch (_e) {} };
         this.count++; this.lastAny = name + '#' + k;
         this.log.push({ voice: name, take: k, far: !!far, db: +db.toFixed(1), at: +at.toFixed(3), t: nowMs() }); if (this.log.length > 300) this.log.shift();
         return s;
@@ -130,10 +137,13 @@
         var name = kindOf(facts); if (!name) return null;
         var o = this.ctx();
         if (!o) return null;
+        /* 12/7: a beast killed cries its own family's death, from the bank (it needs nothing of this player's own sprite) */
+        var C = root.CRIES, E = m.beast && C && C.take ? C.take(m.beast, 'death') : null;
+        if (E && this.voice('cry_' + E.fam + '_death', o, true, E, m.pan)) { if (m.head && this.ready()) this.voice('skull', o, true); return 'done'; }
         if (!this.ready()) { if (!this.loading) this.load(); return null; }   /* never silent: the old fall plays until this is in */
         var far = !/_yours$/.test(name);
-        if (!this.voice(name, o, far)) return null;
-        if (m.head) this.voice('skull', o, far);
+        if (!this.voice(name, o, far, null, m.pan)) return null;
+        if (m.head) this.voice('skull', o, far, null, m.pan);
         return 'done';
       }
     };

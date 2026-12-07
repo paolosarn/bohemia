@@ -9503,7 +9503,12 @@ const SND = {
     if (!(t.machine || t.ghost || t.decoy)) { o.voice = bk ? 'beast' : t.sex === 'f' ? 'woman' : 'man'; if (bk) o.beast = bk; }
     if (b) { o.sev = Math.round(punchSev(t, b) * 100) / 100; o.heavy = o.sev >= R('ours.punch').heavy_sev; }
     if (!FIGHT.onField(t)) o.down = true;
+    const pn = SND.panOf(t); if (pn !== undefined) o.pan = pn;   /* EVERY BLOW CRIES OUT (SOUNDS SEVEN 12/7, rule 575): heard where it is seen */
     return o; },
+  /* where a unit stands on the glass, -1 (the left edge) to 1 (the right): the shell places its cry and its death there (12/7) */
+  panOf: function (u) { try { const X = sx((u.x + .5 + stagger(u.y)) * UI.tw), W = Math.max(1, innerWidth); return Math.round(Math.max(-1, Math.min(1, X / W * 2 - 1)) * 100) / 100; } catch (_e) { return undefined; } },
+  /* the kinds of beast on the board (theirs and his: a dog on a belt cries as a dog), for the shell's bank of cries (12/7) */
+  beastsOn: function () { try { const k = []; FIGHT.S.units.forEach(function (v) { const b = v.dog ? 'dog' : SND.beastOf(v); if (b && k.indexOf(b) < 0) k.push(b); if (v.belt && k.indexOf('dog') < 0) k.push('dog'); }); return k; } catch (_e) { return []; } },
   /* the beast a unit is (its kind), or null for a man: one reading for its blow and its death */
   beastOf: function (u) { return u && (u.beast || /wolf|hyena|dog|hound|unhold|lindwurm|schrat|kraken|ghoul|nachzehrer|serpent|spider|webknecht/.test(u.kind || '')) ? (u.kind || String(u.beast)) : null; },
   /* the body lands on the fall's last key: COMBAT's thud (thudAt), heard where it is seen */
@@ -9530,6 +9535,7 @@ const SND = {
     const f = { side: u.side }, a = e && e.by ? FIGHT.byId(e.by) : null, w = a && a.weapon, b = u._blow || {};
     if (u.machine || u.ghost) f.victim = u.machine ? 'machine' : 'ghost';
     const bk = SND.beastOf(u); if (bk) f.beast = bk;
+    const pn = SND.panOf(u); if (pn !== undefined) f.pan = pn;   /* the killing blow's cry heard where he fell (SOUNDS SEVEN 12/7) */
     if (w) {
       const c = (w.of && w.of.class) || w.class, nm = String(w.name || w.id || '');
       f.weapon = c;
@@ -9560,7 +9566,7 @@ const SND = {
 function toShell(m) { (UI.told = UI.told || []).push(m.type + (m.side ? ' ' + m.side : '')); if (UI.told.length > 80) UI.told.shift();   /* what the fight told the music, for the gates */
   try { if (window.parent && window.parent !== window) window.parent.postMessage(m, '*'); } catch (_e) {} }
 const MUSIC = {
-  started: function () { UI.musSide = null; toShell({ type: 'BOHEMIA_COMBAT_STARTED', fight: 'rebuilt' }); },
+  started: function () { UI.musSide = null; toShell({ type: 'BOHEMIA_COMBAT_STARTED', fight: 'rebuilt', beasts: SND.beastsOn() }); },   /* the beasts on the board, so the shell decodes their cries before the first blow (SOUNDS SEVEN 12/7, rule 575) */
   hit: function (t, e) { toShell({ type: 'BOHEMIA_PLAYER_HIT', hp: t.hp, dmg: e.hp | 0, who: t.name, fight: 'rebuilt' }); },
   /* no zone and no patMeta: the shell's two old shot bridges log it and arm nothing (a zone would drop the anim tab's man) */
   kill: function (u) { toShell({ type: 'BOHEMIA_SHOT_RESULT', outcome: 'killshot', who: u.name, fight: 'rebuilt' }); },

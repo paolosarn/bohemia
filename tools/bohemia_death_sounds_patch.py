@@ -138,6 +138,11 @@ def main():
         s = s.replace(ANCHOR, ANCHOR + START + body + END)
     s = once(s, RECV_OLD, RECV_NEW, "_dh = window.DEATH ? DEATH.heard(d) : null;", "the fight's sound line")
     open(ALPHA, 'w', encoding='utf-8').write(s)
+    # THE DEMO CARRIES THE SAME BLOCK (SOUNDS SEVEN 12/7, the punch patch's way since SOUNDS THREE 12/1): it is cut from the alpha only
+    # when RUN re-cuts it, so a changed player would sit in the alpha alone; its block, where it has one, is replaced with the same bytes
+    DEMO = os.path.join(ROOT, 'slices', 'BOHEMIA_DEMO.html'); d = open(DEMO, encoding='utf-8').read()
+    if START in d:
+        a = d.index(START); b = d.index(END, a) + len(END); d = d[:a] + START + body + END + d[b:]; open(DEMO, 'w', encoding='utf-8').write(d)
     f = open(FIGHT, encoding='utf-8').read()
     for i, (old, new, mark) in enumerate(FIGHT_EDITS):
         f = once(f, old, new, mark, 'the fight, edit %d' % (i + 1))

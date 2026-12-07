@@ -8,7 +8,8 @@ that play them, nothing else):
   ALPHA (the demo is cut from it):
     1. __THE_PUNCH_HEARD__: engine/bohemia_punch_heard.js inlined verbatim (the gate holds it byte for byte) and its glue: one
        player (window.PUNCH) on the effects bus (window.__sfxOut), its 300 KB sprite loading 6 s after the music first runs
-       (the door is long past) or the moment a fight comes up.
+       (the door is long past) or the moment a fight comes up; and the beasts' bank of cries (window.CRIES, engine/bohemia_beast_
+       cries.js, its script tag in the head: SOUNDS SEVEN 12/7), its bytes and the board's beasts' families at the fight's start.
     2. The one line where BOHEMIA_SFX reaches the shell: DEATH first (unchanged), then PUNCH, then the bullets, then playSFX.
   FIGHT (slices/BOHEMIA_FIGHT.html, the sound block this lane wrote, rule 54b, and the lines that call it):
     a machine's step is steel and servo (a man's keeps the fight's own: his DOWN on REAL SHOES IN THE FIGHT, 10/18); the swing
@@ -39,9 +40,15 @@ GLUE = r"""/* ---- __THE_PUNCH_HEARD__: the glue (tools/bohemia_sounds_the_punch
     dir: 'fight_punch/',
     out: function () { return window.__sfxOut ? window.__sfxOut() : null; }
   });
+  /* EVERY BLOW CRIES OUT (SOUNDS SEVEN 12/7, VAMILY rule 575): the bank of every beast family's cries (engine/bohemia_beast_cries.js,
+     slices/fight_cries/: real animal recordings), read by this player (a beast's cry) and the deaths' (a beast's death); its bytes
+     come with the first fight, each family decoded alone when its beast is on the board, all let go between fights */
+  var C = window.CRIES = window.BOH_CRIES ? BOH_CRIES.make({ dir: 'fight_cries/', out: function () { return window.__sfxOut ? window.__sfxOut() : null; } }) : null;
+  if (C && window.BOH_DECODE) BOH_DECODE.fightOnly('cries', C);
   addEventListener('message', function (ev) {
     var d = ev && ev.data; if (!d || !d.type) return;
     try { if (d.type === 'BOHEMIA_COMBAT_STARTED' && !P.ready()) P.load(); } catch (_e) {}
+    try { if (d.type === 'BOHEMIA_COMBAT_STARTED' && C) { var L = C.load(); if (L && L.then) L.then(function () { C.need(d.beasts || []); }); } } catch (_e) {}
   });
   /* the sprite (300 KB) loads 6 s after the music first runs, or the moment a fight comes up. Until it is in, every event
      plays exactly what it played before. */
@@ -127,9 +134,21 @@ def apply(path, edits):
     return n
 
 
+HEAD_ANCHOR = '<script src="../engine/bohemia_mp3_pieces.js"></script>'
+HEAD_TAG = '<script src="../engine/bohemia_beast_cries.js"></script>  <!-- SOUNDS SEVEN 12/7 (rule 575): every beast he hits cries its own cry, a family decoded only when its beast is on the board -->'
+
+
+def head(s, what):
+    if HEAD_TAG in s: return s
+    i = s.find(HEAD_ANCHOR)
+    if i < 0: die(what + ': the piece decoder\'s script tag is not in the head')
+    j = s.index('\n', i)
+    return s[:j + 1] + HEAD_TAG + '\n' + s[j + 1:]
+
+
 def main():
     eng = open(ENGINE, encoding='utf-8').read()
-    s = open(ALPHA, encoding='utf-8').read()
+    s = head(open(ALPHA, encoding='utf-8').read(), 'the alpha')
     block = START + '/* ==== inlined verbatim from engine/bohemia_punch_heard.js (the gate holds it byte for byte) ==== */\n' + eng + GLUE + END
     if START in s:
         a = s.index(START); b = s.index(END, a) + len(END); s = s[:a] + block + s[b:]
@@ -144,7 +163,7 @@ def main():
     # would sit in the alpha alone; its block, where it has one, is replaced with the same bytes
     DEMO = P('slices', 'BOHEMIA_DEMO.html'); d = open(DEMO, encoding='utf-8').read()
     if START in d:
-        a = d.index(START); b = d.index(END, a) + len(END); d = d[:a] + block + d[b:]; open(DEMO, 'w', encoding='utf-8').write(d)
+        a = d.index(START); b = d.index(END, a) + len(END); d = head(d[:a] + block + d[b:], 'the demo'); open(DEMO, 'w', encoding='utf-8').write(d)
     print('alpha: block + receiver; fight %d, map %d, his map %d, phone %d edits' % (
         apply(FIGHT, FIGHT_EDITS), apply(CITY, CITY_EDITS), apply(HISMAP, HISMAP_EDITS), apply(PHONE, PHONE_EDITS)))
 
