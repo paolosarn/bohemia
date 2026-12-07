@@ -1,0 +1,266 @@
+{
+ "at": "2026-12-07T00:19:12.433Z",
+ "surface": "measured on BOHEMIA_DEMO.html (the baked demo)",
+ "profile": "phone_portrait",
+ "table": [
+  {
+   "kind": "frenzied_direwolf",
+   "beast": true,
+   "hits": 5,
+   "cried": 5,
+   "down": 1,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "hurt_canine": 5
+   },
+   "why": {}
+  },
+  {
+   "kind": "(deaths beast frenzied_direwolf)",
+   "kills": 1,
+   "killsHeard": 1,
+   "voices": {
+    "animal_canine": 1,
+    "skull": 1
+   }
+  },
+  {
+   "kind": "american_lion",
+   "beast": true,
+   "hits": 3,
+   "cried": 2,
+   "down": 0,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "hurt_cat": 2
+   },
+   "why": {
+    "heard, no cry started (throttled once in 450 ms, or the router)": 1
+   }
+  },
+  {
+   "kind": "mountain_lion",
+   "beast": true,
+   "hits": 1,
+   "cried": 1,
+   "down": 0,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "hurt_cat": 1
+   },
+   "why": {}
+  },
+  {
+   "kind": "feral_hog",
+   "beast": true,
+   "hits": 3,
+   "cried": 3,
+   "down": 1,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "hurt_big": 3
+   },
+   "why": {}
+  },
+  {
+   "kind": "short_faced_bear",
+   "beast": true,
+   "hits": 4,
+   "cried": 4,
+   "down": 0,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "hurt_big": 4
+   },
+   "why": {}
+  },
+  {
+   "kind": "(deaths beast feral_hog)",
+   "kills": 1,
+   "killsHeard": 1,
+   "voices": {
+    "animal_big": 1
+   }
+  },
+  {
+   "kind": "camelops",
+   "beast": true,
+   "hits": 2,
+   "cried": 2,
+   "down": 0,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "hurt_big": 2
+   },
+   "why": {}
+  },
+  {
+   "kind": "large_headed_llama",
+   "beast": true,
+   "hits": 4,
+   "cried": 4,
+   "down": 1,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "hurt_big": 4
+   },
+   "why": {}
+  },
+  {
+   "kind": "ice_age_horse",
+   "beast": true,
+   "hits": 3,
+   "cried": 3,
+   "down": 0,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "hurt_big": 3
+   },
+   "why": {}
+  },
+  {
+   "kind": "harringtons_goat",
+   "beast": true,
+   "hits": 1,
+   "cried": 1,
+   "down": 0,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "hurt_big": 1
+   },
+   "why": {}
+  },
+  {
+   "kind": "(deaths beast large_headed_llama)",
+   "kills": 1,
+   "killsHeard": 1,
+   "voices": {
+    "animal_big": 1
+   }
+  },
+  {
+   "kind": "keeper_feral",
+   "beast": false,
+   "hits": 4,
+   "cried": 4,
+   "down": 1,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "grunt_man": 4
+   },
+   "why": {}
+  },
+  {
+   "kind": "brigand_thug",
+   "beast": false,
+   "hits": 1,
+   "cried": 1,
+   "down": 0,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "grunt_man": 1
+   },
+   "why": {}
+  },
+  {
+   "kind": "(deaths man)",
+   "kills": 1,
+   "killsHeard": 1,
+   "voices": {
+    "slow_theirs": 1,
+    "skull": 1
+   }
+  }
+ ],
+ "fights": [
+  {
+   "band": "canines",
+   "kinds": [
+    "direwolf",
+    "hyena",
+    "coyote",
+    "frenzied_direwolf",
+    "frenzied_hyena"
+   ],
+   "over": true,
+   "secs": 79,
+   "sounds": 114
+  },
+  {
+   "band": "cats",
+   "kinds": [
+    "mountain_lion",
+    "sabre_tooth",
+    "american_lion",
+    "american_cheetah",
+    "pleistocene_jaguar"
+   ],
+   "over": true,
+   "secs": 51,
+   "sounds": 77
+  },
+  {
+   "band": "biters",
+   "kinds": [
+    "feral_hog",
+    "short_faced_bear",
+    "ground_sloth",
+    "teratorn"
+   ],
+   "over": true,
+   "secs": 65,
+   "sounds": 90
+  },
+  {
+   "band": "horns",
+   "kinds": [
+    "camelops",
+    "feral_bull",
+    "ancient_bison",
+    "long_horned_bison",
+    "shrub_ox"
+   ],
+   "over": true,
+   "secs": 50,
+   "sounds": 80
+  },
+  {
+   "band": "hooves",
+   "kinds": [
+    "ice_age_horse",
+    "stilt_legged_horse",
+    "large_headed_llama",
+    "harringtons_goat",
+    "columbian_mammoth"
+   ],
+   "over": true,
+   "secs": 57,
+   "sounds": 72
+  },
+  {
+   "band": "people",
+   "kinds": [
+    "brigand_thug",
+    "brigand_raider",
+    "house_shield",
+    "water_needle",
+    "keeper_feral",
+    "casino_doorman"
+   ],
+   "over": true,
+   "secs": 59,
+   "sounds": 94
+  }
+ ]
+}

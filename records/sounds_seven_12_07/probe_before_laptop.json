@@ -1,0 +1,207 @@
+{
+ "at": "2026-12-07T00:26:02.648Z",
+ "surface": "measured on BOHEMIA_DEMO.html (the baked demo)",
+ "profile": "laptop",
+ "table": [
+  {
+   "kind": "keeper_feral",
+   "beast": false,
+   "hits": 2,
+   "cried": 2,
+   "down": 1,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "grunt_man": 2
+   },
+   "why": {}
+  },
+  {
+   "kind": "brigand_thug",
+   "beast": false,
+   "hits": 1,
+   "cried": 1,
+   "down": 1,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "groan_man": 1
+   },
+   "why": {}
+  },
+  {
+   "kind": "(deaths man)",
+   "kills": 2,
+   "killsHeard": 2,
+   "voices": {
+    "gun_theirs": 2
+   }
+  },
+  {
+   "kind": "frenzied_direwolf",
+   "beast": true,
+   "hits": 4,
+   "cried": 4,
+   "down": 1,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "hurt_canine": 4
+   },
+   "why": {}
+  },
+  {
+   "kind": "hyena",
+   "beast": true,
+   "hits": 4,
+   "cried": 4,
+   "down": 1,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "hurt_canine": 4
+   },
+   "why": {}
+  },
+  {
+   "kind": "direwolf",
+   "beast": true,
+   "hits": 3,
+   "cried": 3,
+   "down": 0,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "hurt_canine": 3
+   },
+   "why": {}
+  },
+  {
+   "kind": "(deaths beast frenzied_direwolf)",
+   "kills": 1,
+   "killsHeard": 1,
+   "voices": {
+    "animal_canine": 1
+   }
+  },
+  {
+   "kind": "(deaths beast hyena)",
+   "kills": 1,
+   "killsHeard": 1,
+   "voices": {
+    "animal_canine": 1,
+    "skull": 1
+   }
+  },
+  {
+   "kind": "large_headed_llama",
+   "beast": true,
+   "hits": 3,
+   "cried": 3,
+   "down": 0,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "hurt_big": 3
+   },
+   "why": {}
+  },
+  {
+   "kind": "harringtons_goat",
+   "beast": true,
+   "hits": 2,
+   "cried": 2,
+   "down": 1,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "hurt_big": 2
+   },
+   "why": {}
+  },
+  {
+   "kind": "ice_age_horse",
+   "beast": true,
+   "hits": 6,
+   "cried": 6,
+   "down": 1,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "hurt_big": 6
+   },
+   "why": {}
+  },
+  {
+   "kind": "columbian_mammoth",
+   "beast": true,
+   "hits": 3,
+   "cried": 3,
+   "down": 0,
+   "killsHeard": 0,
+   "kills": 0,
+   "voices": {
+    "hurt_big": 3
+   },
+   "why": {}
+  },
+  {
+   "kind": "(deaths beast harringtons_goat)",
+   "kills": 1,
+   "killsHeard": 1,
+   "voices": {
+    "animal_big": 1
+   }
+  },
+  {
+   "kind": "(deaths beast ice_age_horse)",
+   "kills": 1,
+   "killsHeard": 1,
+   "voices": {
+    "animal_big": 1
+   }
+  }
+ ],
+ "fights": [
+  {
+   "band": "people",
+   "kinds": [
+    "brigand_thug",
+    "brigand_raider",
+    "house_shield",
+    "water_needle",
+    "keeper_feral",
+    "casino_doorman"
+   ],
+   "over": true,
+   "secs": 47,
+   "sounds": 84
+  },
+  {
+   "band": "canines",
+   "kinds": [
+    "direwolf",
+    "hyena",
+    "coyote",
+    "frenzied_direwolf",
+    "frenzied_hyena"
+   ],
+   "over": true,
+   "secs": 81,
+   "sounds": 138
+  },
+  {
+   "band": "hooves",
+   "kinds": [
+    "ice_age_horse",
+    "stilt_legged_horse",
+    "large_headed_llama",
+    "harringtons_goat",
+    "columbian_mammoth"
+   ],
+   "over": true,
+   "secs": 74,
+   "sounds": 140
+  }
+ ]
+}

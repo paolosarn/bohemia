@@ -1,0 +1,23 @@
+00:25:47 === SOUNDS SEVEN probe demo laptop bands people,canines,hooves
+00:26:04 people the fight: e0=brigand_thug e1=brigand_raider e2=house_shield e3=water_needle e4=keeper_feral e5=casino_doorman
+00:26:52 people over true sounds caught 84 punch sprite in true in 47 s
+00:26:54 canines the fight: e0=direwolf e1=hyena e2=coyote e3=frenzied_direwolf e4=frenzied_hyena
+00:28:15 canines over true sounds caught 138 punch sprite in true in 81 s
+00:28:18 hooves the fight: e0=ice_age_horse e1=stilt_legged_horse e2=large_headed_llama e3=harringtons_goat e4=columbian_mammoth
+00:29:31 hooves over true sounds caught 140 punch sprite in true in 74 s
+00:29:33 --- THE READING (measured on BOHEMIA_DEMO.html (the baked demo), laptop)
+00:29:33 keeper_feral landed 2, cried 2, down 1 killed 0, death heard 0 {"grunt_man":2} 
+00:29:33 brigand_thug landed 1, cried 1, down 1 killed 0, death heard 0 {"groan_man":1} 
+00:29:33 (deaths man)  killed 2, death heard 2 {"gun_theirs":2} 
+00:29:33 frenzied_direwolf landed 4, cried 4, down 1 killed 0, death heard 0 {"hurt_canine":4} 
+00:29:33 hyena landed 4, cried 4, down 1 killed 0, death heard 0 {"hurt_canine":4} 
+00:29:33 direwolf landed 3, cried 3, down 0 killed 0, death heard 0 {"hurt_canine":3} 
+00:29:33 (deaths beast frenzied_direwolf)  killed 1, death heard 1 {"animal_canine":1} 
+00:29:33 (deaths beast hyena)  killed 1, death heard 1 {"animal_canine":1,"skull":1} 
+00:29:33 large_headed_llama landed 3, cried 3, down 0 killed 0, death heard 0 {"hurt_big":3} 
+00:29:33 harringtons_goat landed 2, cried 2, down 1 killed 0, death heard 0 {"hurt_big":2} 
+00:29:33 ice_age_horse landed 6, cried 6, down 1 killed 0, death heard 0 {"hurt_big":6} 
+00:29:33 columbian_mammoth landed 3, cried 3, down 0 killed 0, death heard 0 {"hurt_big":3} 
+00:29:33 (deaths beast harringtons_goat)  killed 1, death heard 1 {"animal_big":1} 
+00:29:33 (deaths beast ice_age_horse)  killed 1, death heard 1 {"animal_big":1} 
+00:29:33 page errors 0 

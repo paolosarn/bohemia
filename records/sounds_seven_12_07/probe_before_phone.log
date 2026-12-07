@@ -1,0 +1,38 @@
+00:17:26 === SOUNDS SEVEN probe demo phone_portrait bands people
+00:17:45 people the fight: e0=brigand_thug e1=brigand_raider e2=house_shield e3=water_needle e4=keeper_feral e5=casino_doorman
+00:18:41 people over true sounds caught 88 punch sprite in true in 56 s
+00:18:42 --- THE READING (measured on BOHEMIA_DEMO.html (the baked demo), phone_portrait)
+00:18:42 keeper_feral landed 3, cried 3, down 1 killed 0, death heard 0 {"grunt_man":3} 
+00:18:42 brigand_thug landed 2, cried 2, down 0 killed 0, death heard 0 {"groan_man":1,"grunt_man":1} 
+00:18:42 (deaths man)  killed 1, death heard 1 {"slow_theirs":1,"skull":1} 
+00:18:42 page errors 0 
+00:18:50 === SOUNDS SEVEN probe demo phone_portrait bands canines,cats,biters,horns,hooves,people
+00:19:14 canines the fight: e0=direwolf e1=hyena e2=coyote e3=frenzied_direwolf e4=frenzied_hyena
+00:20:33 canines over true sounds caught 114 punch sprite in true in 79 s
+00:20:35 cats the fight: e0=mountain_lion e1=sabre_tooth e2=american_lion e3=american_cheetah e4=pleistocene_jaguar
+00:21:26 cats over true sounds caught 77 punch sprite in true in 51 s
+00:21:28 biters the fight: e0=feral_hog e1=short_faced_bear e2=ground_sloth e3=teratorn
+00:22:33 biters over true sounds caught 90 punch sprite in true in 65 s
+00:22:35 horns the fight: e0=camelops e1=feral_bull e2=ancient_bison e3=long_horned_bison e4=shrub_ox
+00:23:25 horns over true sounds caught 80 punch sprite in true in 50 s
+00:23:27 hooves the fight: e0=ice_age_horse e1=stilt_legged_horse e2=large_headed_llama e3=harringtons_goat e4=columbian_mammoth
+00:24:24 hooves over true sounds caught 72 punch sprite in true in 57 s
+00:24:26 people the fight: e0=brigand_thug e1=brigand_raider e2=house_shield e3=water_needle e4=keeper_feral e5=casino_doorman
+00:25:25 people over true sounds caught 94 punch sprite in true in 59 s
+00:25:27 --- THE READING (measured on BOHEMIA_DEMO.html (the baked demo), phone_portrait)
+00:25:27 frenzied_direwolf landed 5, cried 5, down 1 killed 0, death heard 0 {"hurt_canine":5} 
+00:25:27 (deaths beast frenzied_direwolf)  killed 1, death heard 1 {"animal_canine":1,"skull":1} 
+00:25:27 american_lion landed 3, cried 2, down 0 killed 0, death heard 0 {"hurt_cat":2} SILENT: {"heard, no cry started (throttled once in 450 ms, or the router)":1}
+00:25:27 mountain_lion landed 1, cried 1, down 0 killed 0, death heard 0 {"hurt_cat":1} 
+00:25:27 feral_hog landed 3, cried 3, down 1 killed 0, death heard 0 {"hurt_big":3} 
+00:25:27 short_faced_bear landed 4, cried 4, down 0 killed 0, death heard 0 {"hurt_big":4} 
+00:25:27 (deaths beast feral_hog)  killed 1, death heard 1 {"animal_big":1} 
+00:25:27 camelops landed 2, cried 2, down 0 killed 0, death heard 0 {"hurt_big":2} 
+00:25:27 large_headed_llama landed 4, cried 4, down 1 killed 0, death heard 0 {"hurt_big":4} 
+00:25:27 ice_age_horse landed 3, cried 3, down 0 killed 0, death heard 0 {"hurt_big":3} 
+00:25:27 harringtons_goat landed 1, cried 1, down 0 killed 0, death heard 0 {"hurt_big":1} 
+00:25:27 (deaths beast large_headed_llama)  killed 1, death heard 1 {"animal_big":1} 
+00:25:27 keeper_feral landed 4, cried 4, down 1 killed 0, death heard 0 {"grunt_man":4} 
+00:25:27 brigand_thug landed 1, cried 1, down 0 killed 0, death heard 0 {"grunt_man":1} 
+00:25:27 (deaths man)  killed 1, death heard 1 {"slow_theirs":1,"skull":1} 
+00:25:27 page errors 0 
