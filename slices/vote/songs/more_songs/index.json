@@ -4,24 +4,6 @@
  "tool": "tools/bohemia_sounds_more_songs.js",
  "songs": [
   {
-   "name": "THE ICE CREAM TRUCK STILL PLAYS ITS SONG",
-   "slug": "the_ice_cream_truck_still_plays_its_song",
-   "dir": "vote/songs/more_songs/the_ice_cream_truck_still_plays_its_song/",
-   "id": "sounds-more-song-the-ice-cream-truck-still-plays-its-song-11-27",
-   "levels_db": [
-    -36.5,
-    -31.56,
-    -23.83
-   ],
-   "a_fight": "vote/songs/fight_previews/more_songs/the_ice_cream_truck_still_plays_its_song.mp3",
-   "sub": "A new song, THE ICE CREAM TRUCK STILL PLAYS ITS SONG: an ice cream truck parked on a cul-de-sac in Summerlin, its battery dying, its jingle still calling kids who left with their families. Its own lead, a music box, the truck's own jingle, its own drums (a footstep for the kick, a bottle breaking for the snare, a kid slurping for the hat), in G lydian. It plays in the game now, in turn with the others.",
-   "what": {
-    "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
-    "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
-    "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
-   }
-  },
-  {
    "name": "THE WEDDING CHAPEL TAKES ONE MORE BOOKING",
    "slug": "the_wedding_chapel_takes_one_more_booking",
    "dir": "vote/songs/more_songs/the_wedding_chapel_takes_one_more_booking/",
@@ -166,24 +148,6 @@
    }
   },
   {
-   "name": "THE IMPERSONATOR DOES TWO SHOWS A NIGHT",
-   "slug": "the_impersonator_does_two_shows_a_night",
-   "dir": "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/",
-   "id": "sounds-more-song-the-impersonator-does-two-shows-a-night-11-27",
-   "levels_db": [
-    -36.5,
-    -32.88,
-    -25.06
-   ],
-   "a_fight": "vote/songs/fight_previews/more_songs/the_impersonator_does_two_shows_a_night.mp3",
-   "sub": "A new song, THE IMPERSONATOR DOES TWO SHOWS A NIGHT: a man in a white jumpsuit who still does both his shows in a showroom with the power out, to applause from the dark. Its own lead, a twangy electric guitar, the old rock and roll kind, its own drums (a footstep for the kick, the audience clapping for the snare, a drink poured for the hat, swung), in E flat mixolydian. It plays in the game now, in turn with the others.",
-   "what": {
-    "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
-    "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
-    "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
-   }
-  },
-  {
    "name": "THE HOSPITAL KEEPS ONE LIGHT ON",
    "slug": "the_hospital_keeps_one_light_on",
    "dir": "vote/songs/more_songs/the_hospital_keeps_one_light_on/",
@@ -195,24 +159,6 @@
    ],
    "a_fight": "vote/songs/fight_previews/more_songs/the_hospital_keeps_one_light_on.mp3",
    "sub": "A new song, THE HOSPITAL KEEPS ONE LIGHT ON: the hospital on Charleston with one window lit on the fourth floor every night, a monitor still beeping for someone. Its own lead, a celesta, a lullaby on a ward, its own drums (a soft footstep for the kick, a cough on the ward for the snare, a ventilator's breath for the hat, the heartbeat), in C minor (aeolian). It plays in the game now, in turn with the others.",
-   "what": {
-    "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
-    "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
-    "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
-   }
-  },
-  {
-   "name": "THE BUS TO BARSTOW NEVER COMES",
-   "slug": "the_bus_to_barstow_never_comes",
-   "dir": "vote/songs/more_songs/the_bus_to_barstow_never_comes/",
-   "id": "sounds-more-song-the-bus-to-barstow-never-comes-11-29",
-   "levels_db": [
-    -36.5,
-    -32.89,
-    -22.97
-   ],
-   "a_fight": "vote/songs/fight_previews/more_songs/the_bus_to_barstow_never_comes.mp3",
-   "sub": "A new song, THE BUS TO BARSTOW NEVER COMES: a bus stop on Boulder Highway where people still wait every morning, bags packed, for a bus to California that stopped running. Its own lead, a harmonica, somebody waiting, its own drums (a boot on the gravel shoulder for the kick, a cough at the stop for the snare, a sip of coffee for the hat), in D mixolydian. It plays in the game now, in turn with the others.",
    "what": {
     "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
     "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
@@ -300,6 +246,74 @@
   {
    "slug": "the_slot_machines_still_sing_to_nobody",
    "why": "Paolo 12/6: 'The slot machines still sing to you is a terrible song' (VAMILY rule 570(e)); out of the rotation, its files kept on disk as history"
+  }
+ ],
+ "quarantine": [
+  {
+   "name": "THE ICE CREAM TRUCK STILL PLAYS ITS SONG",
+   "entry": {
+    "name": "THE ICE CREAM TRUCK STILL PLAYS ITS SONG",
+    "slug": "the_ice_cream_truck_still_plays_its_song",
+    "dir": "vote/songs/more_songs/the_ice_cream_truck_still_plays_its_song/",
+    "id": "sounds-more-song-the-ice-cream-truck-still-plays-its-song-11-27",
+    "levels_db": [
+     -36.5,
+     -31.56,
+     -23.83
+    ],
+    "a_fight": "vote/songs/fight_previews/more_songs/the_ice_cream_truck_still_plays_its_song.mp3",
+    "sub": "A new song, THE ICE CREAM TRUCK STILL PLAYS ITS SONG: an ice cream truck parked on a cul-de-sac in Summerlin, its battery dying, its jingle still calling kids who left with their families. Its own lead, a music box, the truck's own jingle, its own drums (a footstep for the kick, a bottle breaking for the snare, a kid slurping for the hat), in G lydian. It plays in the game now, in turn with the others.",
+    "what": {
+     "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
+     "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
+     "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
+    }
+   },
+   "why": "QUARANTINED 12/7 (rule 576): its lead is a toy or a party (musicbox); a bright major key and brighter than your own major songs (centroid 881 Hz, -6.8 dB over 2 kHz; yours at most 138 Hz, -52.1 dB)"
+  },
+  {
+   "name": "THE IMPERSONATOR DOES TWO SHOWS A NIGHT",
+   "entry": {
+    "name": "THE IMPERSONATOR DOES TWO SHOWS A NIGHT",
+    "slug": "the_impersonator_does_two_shows_a_night",
+    "dir": "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/",
+    "id": "sounds-more-song-the-impersonator-does-two-shows-a-night-11-27",
+    "levels_db": [
+     -36.5,
+     -32.88,
+     -25.06
+    ],
+    "a_fight": "vote/songs/fight_previews/more_songs/the_impersonator_does_two_shows_a_night.mp3",
+    "sub": "A new song, THE IMPERSONATOR DOES TWO SHOWS A NIGHT: a man in a white jumpsuit who still does both his shows in a showroom with the power out, to applause from the dark. Its own lead, a twangy electric guitar, the old rock and roll kind, its own drums (a footstep for the kick, the audience clapping for the snare, a drink poured for the hat, swung), in E flat mixolydian. It plays in the game now, in turn with the others.",
+    "what": {
+     "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
+     "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
+     "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
+    }
+   },
+   "why": "QUARANTINED 12/7 (rule 576): a bright major key and brighter than your own major songs (centroid 699 Hz, -13.9 dB over 2 kHz; yours at most 138 Hz, -52.1 dB)"
+  },
+  {
+   "name": "THE BUS TO BARSTOW NEVER COMES",
+   "entry": {
+    "name": "THE BUS TO BARSTOW NEVER COMES",
+    "slug": "the_bus_to_barstow_never_comes",
+    "dir": "vote/songs/more_songs/the_bus_to_barstow_never_comes/",
+    "id": "sounds-more-song-the-bus-to-barstow-never-comes-11-29",
+    "levels_db": [
+     -36.5,
+     -32.89,
+     -22.97
+    ],
+    "a_fight": "vote/songs/fight_previews/more_songs/the_bus_to_barstow_never_comes.mp3",
+    "sub": "A new song, THE BUS TO BARSTOW NEVER COMES: a bus stop on Boulder Highway where people still wait every morning, bags packed, for a bus to California that stopped running. Its own lead, a harmonica, somebody waiting, its own drums (a boot on the gravel shoulder for the kick, a cough at the stop for the snare, a sip of coffee for the hat), in D mixolydian. It plays in the game now, in turn with the others.",
+    "what": {
+     "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
+     "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
+     "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
+    }
+   },
+   "why": "QUARANTINED 12/7 (rule 576): a bright major key and brighter than your own major songs (centroid 317 Hz, -16.7 dB over 2 kHz; yours at most 138 Hz, -52.1 dB)"
   }
  ]
 }

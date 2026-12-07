@@ -1,0 +1,1155 @@
+{
+ "_about": "THE SONGS IN QUARANTINE (SOUNDS SEVEN 12/7/26, VAMILY rule 576). Every song that read bright, bubbly or cheerful against his originals, taken out of every pool with everything that made it kept here word for word (tools/bohemia_sounds_quarantine.py --back brings one back on his word). measured: what the measure read (records/BOHEMIA_SOUNDS_SEVEN_EVERY_SONG_IS_DARK_12_7_26.md). preview: where he hears it in the VOTE tab.",
+ "draft": true,
+ "rule": 576,
+ "songs": [
+  {
+   "name": "THE ICE CREAM TRUCK STILL PLAYS ITS SONG",
+   "why": "its lead is a toy or a party (musicbox); a bright major key and brighter than your own major songs (centroid 881 Hz, -6.8 dB over 2 kHz; yours at most 138 Hz, -52.1 dB)",
+   "measured": {
+    "scale": [
+     0,
+     2,
+     4,
+     6,
+     7,
+     9,
+     11
+    ],
+    "lead": "musicbox",
+    "centroid": 881,
+    "over2k_db": -6.8,
+    "line": {
+     "centroid": 138,
+     "over2k_db": -52.1,
+     "from": [
+      "SATELLITE PRAYER"
+     ]
+    },
+    "group": "recorded",
+    "where": "the street, fights and the song after a battle"
+   },
+   "preview": "vote/songs/more_songs/the_ice_cream_truck_still_plays_its_song/level_1.mp3",
+   "at": "12/7",
+   "kind": "recorded",
+   "entry": {
+    "name": "THE ICE CREAM TRUCK STILL PLAYS ITS SONG",
+    "slug": "the_ice_cream_truck_still_plays_its_song",
+    "dir": "vote/songs/more_songs/the_ice_cream_truck_still_plays_its_song/",
+    "id": "sounds-more-song-the-ice-cream-truck-still-plays-its-song-11-27",
+    "levels_db": [
+     -36.5,
+     -31.56,
+     -23.83
+    ],
+    "a_fight": "vote/songs/fight_previews/more_songs/the_ice_cream_truck_still_plays_its_song.mp3",
+    "sub": "A new song, THE ICE CREAM TRUCK STILL PLAYS ITS SONG: an ice cream truck parked on a cul-de-sac in Summerlin, its battery dying, its jingle still calling kids who left with their families. Its own lead, a music box, the truck's own jingle, its own drums (a footstep for the kick, a bottle breaking for the snare, a kid slurping for the hat), in G lydian. It plays in the game now, in turn with the others.",
+    "what": {
+     "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
+     "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
+     "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
+    }
+   },
+   "plain": "Played on the street, fights and the song after a battle. A bright major key with a music box on top: it sounds happy."
+  },
+  {
+   "name": "THE IMPERSONATOR DOES TWO SHOWS A NIGHT",
+   "why": "a bright major key and brighter than your own major songs (centroid 699 Hz, -13.9 dB over 2 kHz; yours at most 138 Hz, -52.1 dB)",
+   "measured": {
+    "scale": [
+     0,
+     2,
+     4,
+     5,
+     7,
+     9,
+     10
+    ],
+    "lead": "telecaster",
+    "centroid": 699,
+    "over2k_db": -13.9,
+    "line": {
+     "centroid": 138,
+     "over2k_db": -52.1,
+     "from": [
+      "SATELLITE PRAYER"
+     ]
+    },
+    "group": "recorded",
+    "where": "the street, fights and the song after a battle"
+   },
+   "preview": "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/level_1.mp3",
+   "at": "12/7",
+   "kind": "recorded",
+   "entry": {
+    "name": "THE IMPERSONATOR DOES TWO SHOWS A NIGHT",
+    "slug": "the_impersonator_does_two_shows_a_night",
+    "dir": "vote/songs/more_songs/the_impersonator_does_two_shows_a_night/",
+    "id": "sounds-more-song-the-impersonator-does-two-shows-a-night-11-27",
+    "levels_db": [
+     -36.5,
+     -32.88,
+     -25.06
+    ],
+    "a_fight": "vote/songs/fight_previews/more_songs/the_impersonator_does_two_shows_a_night.mp3",
+    "sub": "A new song, THE IMPERSONATOR DOES TWO SHOWS A NIGHT: a man in a white jumpsuit who still does both his shows in a showroom with the power out, to applause from the dark. Its own lead, a twangy electric guitar, the old rock and roll kind, its own drums (a footstep for the kick, the audience clapping for the snare, a drink poured for the hat, swung), in E flat mixolydian. It plays in the game now, in turn with the others.",
+    "what": {
+     "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
+     "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
+     "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
+    }
+   },
+   "plain": "Played on the street, fights and the song after a battle. A bright major key with a twangy guitar on top: it sounds happy."
+  },
+  {
+   "name": "THE BUS TO BARSTOW NEVER COMES",
+   "why": "a bright major key and brighter than your own major songs (centroid 317 Hz, -16.7 dB over 2 kHz; yours at most 138 Hz, -52.1 dB)",
+   "measured": {
+    "scale": [
+     0,
+     2,
+     4,
+     5,
+     7,
+     9,
+     10
+    ],
+    "lead": "harmonica",
+    "centroid": 317,
+    "over2k_db": -16.7,
+    "line": {
+     "centroid": 138,
+     "over2k_db": -52.1,
+     "from": [
+      "SATELLITE PRAYER"
+     ]
+    },
+    "group": "recorded",
+    "where": "the street, fights and the song after a battle"
+   },
+   "preview": "vote/songs/more_songs/the_bus_to_barstow_never_comes/level_1.mp3",
+   "at": "12/7",
+   "kind": "recorded",
+   "entry": {
+    "name": "THE BUS TO BARSTOW NEVER COMES",
+    "slug": "the_bus_to_barstow_never_comes",
+    "dir": "vote/songs/more_songs/the_bus_to_barstow_never_comes/",
+    "id": "sounds-more-song-the-bus-to-barstow-never-comes-11-29",
+    "levels_db": [
+     -36.5,
+     -32.89,
+     -22.97
+    ],
+    "a_fight": "vote/songs/fight_previews/more_songs/the_bus_to_barstow_never_comes.mp3",
+    "sub": "A new song, THE BUS TO BARSTOW NEVER COMES: a bus stop on Boulder Highway where people still wait every morning, bags packed, for a bus to California that stopped running. Its own lead, a harmonica, somebody waiting, its own drums (a boot on the gravel shoulder for the kick, a cough at the stop for the snare, a sip of coffee for the hat), in D mixolydian. It plays in the game now, in turn with the others.",
+    "what": {
+     "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
+     "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
+     "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
+    }
+   },
+   "plain": "Played on the street, fights and the song after a battle. A bright major key with a harmonica on top: it sounds happy."
+  },
+  {
+   "name": "HIGHWAY 15 SOUTH",
+   "why": "a bright major key and brighter than your own major songs (centroid 176 Hz, -29.2 dB over 2 kHz; yours at most 146 Hz, -29.0 dB)",
+   "measured": {
+    "scale": [
+     0,
+     2,
+     4,
+     7,
+     9
+    ],
+    "lead": "wanderlead",
+    "centroid": 176,
+    "over2k_db": -29.2,
+    "line": {
+     "centroid": 146,
+     "over2k_db": -29.0,
+     "from": [
+      "THE MARKER ON THE DOOR"
+     ]
+    },
+    "group": "engine",
+    "where": "the Caravans' part of town"
+   },
+   "preview": "vote/songs/quarantine/highway_15_south.mp3",
+   "at": "12/7",
+   "kind": "engine",
+   "pages": {
+    "BOHEMIA_ALPHA_0_9.html": {
+     "row": " {n:'HIGHWAY 15 SOUTH',acc:'#c8a878',root:48,scale:[0,2,4,7,9],wave:'triangle',kick:[0,6,8,14],bass:[0,4,7,9],hat:[2,6,10,14],inst:{b:'drifter',l:'wanderlead'},am:'coldpiano',kit:{k:'knock',h:'shakerh'},mel:'call',swing:0.12,klay:'melody',ff:true},",
+     "tag": " 'HIGHWAY 15 SOUTH#1':['CARAVANS'],",
+     "canon": [
+      "'HIGHWAY 15 SOUTH#1':2,"
+     ]
+    },
+    "BOHEMIA_DEMO.html": {
+     "row": " {n:'HIGHWAY 15 SOUTH',acc:'#c8a878',root:48,scale:[0,2,4,7,9],wave:'triangle',kick:[0,6,8,14],bass:[0,4,7,9],hat:[2,6,10,14],inst:{b:'drifter',l:'wanderlead'},am:'coldpiano',kit:{k:'knock',h:'shakerh'},mel:'call',swing:0.12,klay:'melody',ff:true},",
+     "tag": " 'HIGHWAY 15 SOUTH#1':['CARAVANS'],",
+     "canon": [
+      "'HIGHWAY 15 SOUTH#1':2,"
+     ]
+    }
+   },
+   "tool82": "    'HIGHWAY 15 SOUTH': 'CARAVANS',",
+   "plain": "Played in the Caravans' part of town. A bright major key with a road-trip lead on top: it sounds happy."
+  },
+  {
+   "name": "PARADE OF LOST BALLOONS",
+   "why": "its lead is a toy or a party (confettipop); a bright major key and brighter than your own major songs (centroid 292 Hz, -23.9 dB over 2 kHz; yours at most 146 Hz, -29.0 dB)",
+   "measured": {
+    "scale": [
+     0,
+     2,
+     4,
+     7,
+     9
+    ],
+    "lead": "confettipop",
+    "centroid": 292,
+    "over2k_db": -23.9,
+    "line": {
+     "centroid": 146,
+     "over2k_db": -29.0,
+     "from": [
+      "THE MARKER ON THE DOOR"
+     ]
+    },
+    "group": "engine",
+    "where": "the Colorful gang's part of town"
+   },
+   "preview": "vote/songs/quarantine/parade_of_lost_balloons.mp3",
+   "at": "12/7",
+   "kind": "engine",
+   "pages": {
+    "BOHEMIA_ALPHA_0_9.html": {
+     "row": " {n:'PARADE OF LOST BALLOONS',acc:'#e85aa0',root:57,scale:[0,2,4,7,9],wave:'triangle',kick:[0,6,10,13],bass:[0,4,7,10,14],hat:[2,6,10,14],inst:{b:'pwm',l:'confettipop'},am:'farbell',kit:{k:'punchk',h:'shakerh'},mel:'seed8',swing:0,feel:'normal',klay:'melody',ff:true,bt:20},",
+     "tag": " 'PARADE OF LOST BALLOONS#1':['COLORFUL'],",
+     "canon": []
+    },
+    "BOHEMIA_DEMO.html": {
+     "row": " {n:'PARADE OF LOST BALLOONS',acc:'#e85aa0',root:57,scale:[0,2,4,7,9],wave:'triangle',kick:[0,6,10,13],bass:[0,4,7,10,14],hat:[2,6,10,14],inst:{b:'pwm',l:'confettipop'},am:'farbell',kit:{k:'punchk',h:'shakerh'},mel:'seed8',swing:0,feel:'normal',klay:'melody',ff:true,bt:20},",
+     "tag": " 'PARADE OF LOST BALLOONS#1':['COLORFUL'],",
+     "canon": []
+    }
+   },
+   "tool82": "    'PARADE OF LOST BALLOONS': 'COLORFUL',",
+   "plain": "Played in the Colorful gang's part of town. A bright major key with a party pop on top: it sounds happy."
+  }
+ ],
+ "closest": [
+  {
+   "name": "THE WATER TOWER READS OUT NUMBERS",
+   "preview": "vote/songs/more_songs/the_water_tower_reads_out_numbers/level_1.mp3",
+   "plain": "A minor key with a whistle; the brightest still playing (-9.7 dB over 2 kHz).",
+   "measured": {
+    "scale": [
+     0,
+     1,
+     5,
+     7,
+     8
+    ],
+    "lead": "whistle",
+    "centroid": 704,
+    "over2k_db": -9.7,
+    "group": "recorded"
+   }
+  },
+  {
+   "name": "THE BINGO HALL CALLS ONE MORE NUMBER",
+   "preview": "vote/songs/more_songs/the_bingo_hall_calls_one_more_number/level_1.mp3",
+   "plain": "A minor key with a muted trumpet; the brightest still playing (-9.9 dB over 2 kHz).",
+   "measured": {
+    "scale": [
+     0,
+     2,
+     3,
+     5,
+     7,
+     8,
+     10
+    ],
+    "lead": "mutetrumpet",
+    "centroid": 674,
+    "over2k_db": -9.9,
+    "group": "recorded"
+   }
+  },
+  {
+   "name": "THE LAST CAB ON THE STRIP",
+   "preview": "vote/songs/more_songs/the_last_cab_on_the_strip/level_1.mp3",
+   "plain": "A minor key with a jazz sax; the brightest still playing (-12.6 dB over 2 kHz).",
+   "measured": {
+    "scale": [
+     0,
+     1,
+     3,
+     5,
+     7,
+     8,
+     10
+    ],
+    "lead": "jazzsax",
+    "centroid": 593,
+    "over2k_db": -12.6,
+    "group": "recorded"
+   }
+  },
+  {
+   "name": "ONE SIGN IN THE BONEYARD STILL BUZZES",
+   "preview": "vote/songs/more_songs/one_sign_in_the_boneyard_still_buzzes/level_1.mp3",
+   "plain": "A minor key with a vibraphone; the brightest still playing (-13.6 dB over 2 kHz).",
+   "measured": {
+    "scale": [
+     0,
+     3,
+     5,
+     7,
+     10
+    ],
+    "lead": "vibraphone",
+    "centroid": 712,
+    "over2k_db": -13.6,
+    "group": "recorded"
+   }
+  },
+  {
+   "name": "THE BUFFET STILL LAYS OUT THE TRAYS",
+   "preview": "vote/songs/more_songs/the_buffet_still_lays_out_the_trays/level_1.mp3",
+   "plain": "A minor key with accordion; the brightest still playing (-14.3 dB over 2 kHz).",
+   "measured": {
+    "scale": [
+     0,
+     2,
+     3,
+     5,
+     7,
+     8,
+     11
+    ],
+    "lead": "accordion",
+    "centroid": 374,
+    "over2k_db": -14.3,
+    "group": "recorded"
+   }
+  },
+  {
+   "name": "BROKEN WINDOW ANTHEM",
+   "preview": "vote/songs/quarantine/broken_window_anthem.mp3",
+   "plain": "A minor key with a sparking punk lead; the brightest still playing (-15.7 dB over 2 kHz).",
+   "measured": {
+    "scale": [
+     0,
+     3,
+     5,
+     6,
+     10
+    ],
+    "lead": "shatterspark",
+    "centroid": 405,
+    "over2k_db": -15.7,
+    "group": "engine"
+   }
+  }
+ ],
+ "references": [
+  {
+   "name": "SATELLITE PRAYER",
+   "preview": "vote/songs/three_levels/satellite_prayer/level_1.mp3",
+   "plain": "One of your nine: a major key, and still dark. The line."
+  },
+  {
+   "name": "THE CHURCH CLOCK STRIKES TWELVE",
+   "preview": "vote/songs/new_four/the_church_clock_strikes_twelve/level_1.mp3",
+   "plain": "One of the four you kept: bright bells, a minor key, dark."
+  }
+ ],
+ "readings": [
+  {
+   "name": "THE VAULT",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    3,
+    7,
+    8
+   ],
+   "lead": "duskorgan",
+   "centroid": 96,
+   "over2k_db": -36.1,
+   "original": true,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "GHOST IN THE GRID",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    3,
+    7,
+    9
+   ],
+   "lead": "signalfade",
+   "centroid": 176,
+   "over2k_db": -37.6,
+   "original": true,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "SLOW BLEED",
+   "group": "recorded",
+   "scale": [
+    0,
+    1,
+    5,
+    6,
+    10
+   ],
+   "lead": "rustlead",
+   "centroid": 87,
+   "over2k_db": -42.8,
+   "original": true,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "SATELLITE PRAYER",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    4,
+    7,
+    9
+   ],
+   "lead": "solarhymn",
+   "centroid": 138,
+   "over2k_db": -52.1,
+   "original": true,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "SLOW CREEP",
+   "group": "recorded",
+   "scale": [
+    0,
+    1,
+    5,
+    6,
+    10
+   ],
+   "lead": "rustlead",
+   "centroid": 97,
+   "over2k_db": -41.8,
+   "original": true,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE PIT BOSS IS GONE",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    3,
+    7,
+    8
+   ],
+   "lead": "rouletteghost",
+   "centroid": 94,
+   "over2k_db": -41.8,
+   "original": true,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE ORGAN IN THE DROWNED CHAPEL",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    3,
+    7,
+    10
+   ],
+   "lead": "hollowvowl",
+   "centroid": 118,
+   "over2k_db": -40.9,
+   "original": true,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "CAMPFIRE CONFESSION",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    3,
+    7,
+    10
+   ],
+   "lead": "strum",
+   "centroid": 67,
+   "over2k_db": -50.3,
+   "original": true,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "REPO MAN",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    3,
+    7,
+    8
+   ],
+   "lead": "coldpiano",
+   "centroid": 109,
+   "over2k_db": -27.0,
+   "original": true,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE CHURCH CLOCK STRIKES TWELVE",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    10
+   ],
+   "lead": "church bell",
+   "centroid": 2657,
+   "over2k_db": -2.0,
+   "original": true,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE SODA MACHINE STILL TAKES COINS",
+   "group": "recorded",
+   "scale": [
+    0,
+    1,
+    3,
+    5,
+    7,
+    8,
+    10
+   ],
+   "lead": "drawbarmorph",
+   "centroid": 778,
+   "over2k_db": -13.3,
+   "original": true,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE HELICOPTER THAT NEVER LANDS",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    9,
+    10
+   ],
+   "lead": "ghostflute",
+   "centroid": 149,
+   "over2k_db": -25.6,
+   "original": true,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE PAWN COUNTER AT FOUR IN THE MORNING",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    11
+   ],
+   "lead": "drownedpiano",
+   "centroid": 315,
+   "over2k_db": -20.2,
+   "original": true,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE ICE CREAM TRUCK STILL PLAYS ITS SONG",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    4,
+    6,
+    7,
+    9,
+    11
+   ],
+   "lead": "musicbox",
+   "centroid": 881,
+   "over2k_db": -6.8,
+   "original": false,
+   "bright": true,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE WEDDING CHAPEL TAKES ONE MORE BOOKING",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    11
+   ],
+   "lead": "pumporgan",
+   "centroid": 531,
+   "over2k_db": -19.3,
+   "original": false,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE LOUNGE SINGER STILL TAKES REQUESTS",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    9,
+    10
+   ],
+   "lead": "ondes",
+   "centroid": 527,
+   "over2k_db": -15.8,
+   "original": false,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "ONE SIGN IN THE BONEYARD STILL BUZZES",
+   "group": "recorded",
+   "scale": [
+    0,
+    3,
+    5,
+    7,
+    10
+   ],
+   "lead": "vibraphone",
+   "centroid": 712,
+   "over2k_db": -13.6,
+   "original": false,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "LAKE MEAD GIVES BACK WHAT IT TOOK",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    3,
+    7,
+    8
+   ],
+   "lead": "shakuhachi",
+   "centroid": 554,
+   "over2k_db": -16.5,
+   "original": false,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE MONORAIL RUNS WITH NOBODY ON IT",
+   "group": "recorded",
+   "scale": [
+    0,
+    1,
+    4,
+    5,
+    7,
+    8,
+    10
+   ],
+   "lead": "clarinet",
+   "centroid": 418,
+   "over2k_db": -15.7,
+   "original": false,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE MOTEL SIGN SAYS VACANCY",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    9,
+    10
+   ],
+   "lead": "lapsteel",
+   "centroid": 455,
+   "over2k_db": -19.1,
+   "original": false,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE WATER TOWER READS OUT NUMBERS",
+   "group": "recorded",
+   "scale": [
+    0,
+    1,
+    5,
+    7,
+    8
+   ],
+   "lead": "whistle",
+   "centroid": 704,
+   "over2k_db": -9.7,
+   "original": false,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE BUFFET STILL LAYS OUT THE TRAYS",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    11
+   ],
+   "lead": "accordion",
+   "centroid": 374,
+   "over2k_db": -14.3,
+   "original": false,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE IMPERSONATOR DOES TWO SHOWS A NIGHT",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    10
+   ],
+   "lead": "telecaster",
+   "centroid": 699,
+   "over2k_db": -13.9,
+   "original": false,
+   "bright": true,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE HOSPITAL KEEPS ONE LIGHT ON",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    10
+   ],
+   "lead": "celesta",
+   "centroid": 489,
+   "over2k_db": -14.3,
+   "original": false,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE BUS TO BARSTOW NEVER COMES",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    4,
+    5,
+    7,
+    9,
+    10
+   ],
+   "lead": "harmonica",
+   "centroid": 317,
+   "over2k_db": -16.7,
+   "original": false,
+   "bright": true,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE POOL ON THE STRIP HAS GONE GREEN",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    10
+   ],
+   "lead": "kalimba",
+   "centroid": 425,
+   "over2k_db": -25.5,
+   "original": false,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE NIGHT SHIFT AT THE DAM",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    9,
+    10
+   ],
+   "lead": "frenchhorn",
+   "centroid": 352,
+   "over2k_db": -16.2,
+   "original": false,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE BINGO HALL CALLS ONE MORE NUMBER",
+   "group": "recorded",
+   "scale": [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    10
+   ],
+   "lead": "mutetrumpet",
+   "centroid": 674,
+   "over2k_db": -9.9,
+   "original": false,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "THE LAST CAB ON THE STRIP",
+   "group": "recorded",
+   "scale": [
+    0,
+    1,
+    3,
+    5,
+    7,
+    8,
+    10
+   ],
+   "lead": "jazzsax",
+   "centroid": 593,
+   "over2k_db": -12.6,
+   "original": false,
+   "bright": false,
+   "where": "the street, fights and the song after a battle"
+  },
+  {
+   "name": "BROKEN WINDOW ANTHEM",
+   "group": "engine",
+   "scale": [
+    0,
+    3,
+    5,
+    6,
+    10
+   ],
+   "lead": "shatterspark",
+   "centroid": 405,
+   "over2k_db": -15.7,
+   "original": false,
+   "bright": false,
+   "where": "its part of town"
+  },
+  {
+   "name": "DEAD MANS SLIDE",
+   "group": "engine",
+   "scale": [
+    0,
+    3,
+    5,
+    7,
+    10
+   ],
+   "lead": "lapsteel",
+   "centroid": 292,
+   "over2k_db": -25.7,
+   "original": false,
+   "bright": false,
+   "where": "its part of town"
+  },
+  {
+   "name": "SERVER FARM",
+   "group": "engine",
+   "scale": [
+    0,
+    1,
+    3,
+    7,
+    8
+   ],
+   "lead": "glitch",
+   "centroid": 141,
+   "over2k_db": -25.0,
+   "original": false,
+   "bright": false,
+   "where": "its part of town"
+  },
+  {
+   "name": "DELTA BLUES",
+   "group": "engine",
+   "scale": [
+    0,
+    3,
+    5,
+    6,
+    7,
+    10
+   ],
+   "lead": "bottleneck",
+   "centroid": 114,
+   "over2k_db": -30.0,
+   "original": false,
+   "bright": false,
+   "where": "its part of town"
+  },
+  {
+   "name": "HIGHWAY 15 SOUTH",
+   "group": "engine",
+   "scale": [
+    0,
+    2,
+    4,
+    7,
+    9
+   ],
+   "lead": "wanderlead",
+   "centroid": 176,
+   "over2k_db": -29.2,
+   "original": false,
+   "bright": true,
+   "where": "its part of town"
+  },
+  {
+   "name": "PARADE OF LOST BALLOONS",
+   "group": "engine",
+   "scale": [
+    0,
+    2,
+    4,
+    7,
+    9
+   ],
+   "lead": "confettipop",
+   "centroid": 292,
+   "over2k_db": -23.9,
+   "original": false,
+   "bright": true,
+   "where": "its part of town"
+  },
+  {
+   "name": "THE BOSS TAKES HIS CUT",
+   "group": "engine",
+   "scale": [
+    0,
+    3,
+    5,
+    7,
+    9
+   ],
+   "lead": "pockettwitch",
+   "centroid": 179,
+   "over2k_db": -29.8,
+   "original": false,
+   "bright": false,
+   "where": "its part of town"
+  },
+  {
+   "name": "THE COUNTING ROOM",
+   "group": "engine",
+   "scale": [
+    0,
+    1,
+    5,
+    6,
+    10
+   ],
+   "lead": "ledgerscratch",
+   "centroid": 126,
+   "over2k_db": -23.1,
+   "original": false,
+   "bright": false,
+   "where": "its part of town"
+  },
+  {
+   "name": "THE FORECLOSURE NOTICE",
+   "group": "engine",
+   "scale": [
+    0,
+    1,
+    5,
+    6,
+    10
+   ],
+   "lead": "evictionbell",
+   "centroid": 103,
+   "over2k_db": -34.4,
+   "original": false,
+   "bright": false,
+   "where": "its part of town"
+  },
+  {
+   "name": "THE LAST GOOD CHECK",
+   "group": "engine",
+   "scale": [
+    0,
+    3,
+    5,
+    7,
+    10
+   ],
+   "lead": "faucetdrip",
+   "centroid": 108,
+   "over2k_db": -32.3,
+   "original": false,
+   "bright": false,
+   "where": "its part of town"
+  },
+  {
+   "name": "THRONE OF STATIC",
+   "group": "engine",
+   "scale": [
+    0,
+    2,
+    3,
+    7,
+    8
+   ],
+   "lead": "staticfanfare",
+   "centroid": 80,
+   "over2k_db": -32.8,
+   "original": false,
+   "bright": false,
+   "where": "its part of town"
+  },
+  {
+   "name": "WHAT THE APPRENTICE BUILDS",
+   "group": "engine",
+   "scale": [
+    0,
+    3,
+    5,
+    7,
+    10
+   ],
+   "lead": "weldflash",
+   "centroid": 202,
+   "over2k_db": -27.1,
+   "original": false,
+   "bright": false,
+   "where": "its part of town"
+  },
+  {
+   "name": "A NAME NOT YET CHOSEN",
+   "group": "engine",
+   "scale": [
+    0,
+    3,
+    7,
+    10
+   ],
+   "lead": "blankslate",
+   "centroid": 215,
+   "over2k_db": -27.5,
+   "original": false,
+   "bright": false,
+   "where": "its part of town"
+  },
+  {
+   "name": "THE MARKER ON THE DOOR",
+   "group": "engine",
+   "scale": [
+    0,
+    2,
+    4,
+    7,
+    9
+   ],
+   "lead": "brokenrosary",
+   "centroid": 146,
+   "over2k_db": -29.0,
+   "original": true,
+   "bright": false,
+   "where": "fenced out (a reference)"
+  },
+  {
+   "name": "FLUORESCENT DAWN",
+   "group": "engine",
+   "scale": [
+    0,
+    2,
+    4,
+    7,
+    11
+   ],
+   "lead": "wurli",
+   "centroid": 358,
+   "over2k_db": -27.8,
+   "original": false,
+   "bright": true,
+   "where": "killed 12/7 (the check)"
+  }
+ ],
+ "measure": "A song reads bright when its lead is a toy or a party (chip, confettipop, honkytonk, kindlingchime, musicbox, toypiano), or its key is a bright major (the major third, no minor third, no flat second) AND it sounds brighter than every major song of his own in its group (centroid or share over 2 kHz); his own: THE VAULT, GHOST IN THE GRID, SLOW BLEED, SATELLITE PRAYER, SLOW CREEP, THE PIT BOSS IS GONE, THE ORGAN IN THE DROWNED CHAPEL, CAMPFIRE CONFESSION, REPO MAN, THE CHURCH CLOCK STRIKES TWELVE, THE SODA MACHINE STILL TAKES COINS, THE HELICOPTER THAT NEVER LANDS, THE PAWN COUNTER AT FOUR IN THE MORNING, THE MARKER ON THE DOOR."
+}

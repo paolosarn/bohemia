@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every Song Is Dark</title>
+<!-- BOHEMIA -- EVERY SONG IS DARK (SOUNDS SEVEN 12/7/26; VAMILY rule 576, Paolo 12/7: 'All of these songs are supposed to be creepy,
+     morbid vibes, like the original songs that I told you that I like... you keep giving me fucking bubbly Mario tracks'; and rule
+     570(c)(e): every song read against the ones he killed and the ones he kept). The VOTE card's page. It reads the quarantine
+     (records/target/bb/songs_quarantine.json, written by tools/bohemia_sounds_quarantine.py) and plays each song: the ones taken
+     out of the game, the ones still playing that sit closest to the line, and two of his own for the ear to compare. Plain
+     <audio>, one at a time; a file that will not come says so. Record: records/BOHEMIA_SOUNDS_SEVEN_EVERY_SONG_IS_DARK_12_7_26.md -->
+<style>
+:root{--bg:#0d0c0a;--ink:#e8dcc0;--dim:#9a8f78;--hot:#f0b04a;--line:#2a2620;--red:#c2523a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 ui-monospace,Menlo,Consolas,monospace}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:17px;letter-spacing:2px;margin:0 0 6px}
+h2{font-size:13px;letter-spacing:2px;color:var(--dim);margin:20px 0 6px}
+p{margin:6px 0 12px;color:var(--dim)}
+.song{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:10px;margin:8px 0;background:#16140f}
+.song.out{border-color:#4a2a22}
+.song button{min-width:64px;min-height:48px;background:#0d0c0a;color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit;letter-spacing:1px}
+.song button.on{border-color:var(--hot);color:var(--hot)}
+.song b{display:block;letter-spacing:1px}
+.song small{display:block;color:var(--dim);font-size:12px}
+#say{position:sticky;bottom:0;background:var(--bg);min-height:44px;color:var(--hot);padding:10px 0 4px;border-top:1px solid var(--line);margin-top:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>EVERY SONG IS DARK</h1>
+<p>You killed four songs for being bright and bubbly. I checked every song still in the game against your own dark songs. The ones below that sound happy (a bright major key, or a toy-like lead) are taken out of the game now. Nothing is deleted: say the word and any one comes back.</p>
+<h2>TAKEN OUT</h2>
+<div id="out"></div>
+<h2>STILL PLAYING, CLOSEST TO THE LINE</h2>
+<p>These passed, but they sit nearest to bright. Your call.</p>
+<div id="close"></div>
+<h2>YOURS, TO COMPARE</h2>
+<div id="ref"></div>
+<div id="say">Tap PLAY.</div>
+</main>
+<script>
+(function(){
+ 'use strict';
+ var A=new Audio(), cur=null;
+ var say=function(t){ document.getElementById('say').textContent=t; };
+ A.addEventListener('ended',function(){ if(cur) cur.classList.remove('on'); cur=null; say('Done. Tap PLAY.'); });
+ A.addEventListener('error',function(){ if(cur) cur.classList.remove('on'); cur=null; say('It did not play: the file did not load. Check your signal and tap again.'); });
+ function row(where, s, cls){
+  var d=document.createElement('div'); d.className='song'+(cls?' '+cls:'');
+  var b=document.createElement('button'); b.textContent='PLAY'; b.dataset.src=s.preview; b.dataset.name=s.name;
+  var t=document.createElement('div'); t.innerHTML='<b></b><small></small>'; t.querySelector('b').textContent=s.name; t.querySelector('small').textContent=s.plain||s.why||'';
+  d.appendChild(b); d.appendChild(t); document.getElementById(where).appendChild(d);
+ }
+ document.addEventListener('click',function(ev){
+  var b=ev.target.closest&&ev.target.closest('.song button'); if(!b) return;
+  if(cur===b){ A.pause(); b.classList.remove('on'); cur=null; say('Stopped.'); return; }
+  if(cur) cur.classList.remove('on');
+  cur=b; b.classList.add('on'); A.src=b.dataset.src; A.currentTime=0;
+  var p=A.play(); if(p&&p.catch) p.catch(function(){ say('Tap again to play.'); });
+  say('PLAYING: '+b.dataset.name+'. Tap again to stop.');
+ });
+ fetch('../records/target/bb/songs_quarantine.json').then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(q){
+  q.songs.forEach(function(s){ row('out', s, 'out'); });
+  (q.closest||[]).forEach(function(s){ row('close', s); });
+  (q.references||[]).forEach(function(s){ row('ref', s); });
+ }).catch(function(){ say('The list did not load. Check your signal and reload.'); });
+})();
+</script>
+</body>
+</html>
