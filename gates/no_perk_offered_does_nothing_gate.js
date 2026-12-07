@@ -154,7 +154,7 @@ async function fight() {
       ax.mskill = 50; ax0.mskill = 50; ax0.weapon = ax.weapon; const c1 = FIGHT.hitChance(ax, tt, rs).chance, c0 = FIGHT.hitChance(ax0, tt, rs).chance;
       say('N7a2 AXE WORK in the real chance: Round Swing ' + c0 + ' -> ' + c1, c1 - c0 === num('axe_mastery').round_swing_hit_bonus_pct, c0 + ' -> ' + c1); }
     const sw = mk('sword', ['Slash', 'Split', 'Swing'], 'sword_mastery');
-    say('N7b MACHETE WORK: Split and Swing +' + num('sword_mastery').split_swing_hit_bonus_pct, T.onSkill(sw, sk('Split')) === num('sword_mastery').split_swing_hit_bonus_pct && T.onSkill(sw, sk('Swing')) === num('sword_mastery').split_swing_hit_bonus_pct, T.onSkill(sw, sk('Split')) + ' / ' + T.onSkill(sw, sk('Swing')));
+    say('N7b SWORD WORK: Split and Swing +' + num('sword_mastery').split_swing_hit_bonus_pct, T.onSkill(sw, sk('Split')) === num('sword_mastery').split_swing_hit_bonus_pct && T.onSkill(sw, sk('Swing')) === num('sword_mastery').split_swing_hit_bonus_pct, T.onSkill(sw, sk('Split')) + ' / ' + T.onSkill(sw, sk('Swing')));
     const hm = T.onSkill(mk('hammer', ['Smite', 'Shatter'], 'hammer_mastery'), sk('Shatter')), fl = T.onSkill(mk('flail', ['Flail', 'Thresh'], 'flail_mastery'), sk('Thresh'));
     say('N7c SLEDGE WORK Shatter +' + num('hammer_mastery').shatter_hit_bonus_pct + ', CHAIN WORK Thresh +' + num('flail_mastery').thresh_hit_bonus_pct, hm === num('hammer_mastery').shatter_hit_bonus_pct && fl === num('flail_mastery').thresh_hit_bonus_pct, hm + ' / ' + fl);
     const bow = Object.assign({}, a, { perks: [], weapon: { name: 'B', class: 'bow', range: 7, skills: [{ name: 'Quick Shot', ap: 4 }] } });
@@ -209,11 +209,11 @@ async function fight() {
       me.flat = false; put(me, r.x + H.from_tiles - 1, r.y); T.hitTheDeck(it, me); const close = me.flat; me.perks = []; put(me, r.x + H.from_tiles, r.y); T.hitTheDeck(it, me); const noPk = me.flat;
       me.flat = true; me.ap = me.apTurn; T.getUp(me); const up = !me.flat && me.ap === me.apTurn - H.rise_ap;
       say('N8d SEES IT COMING: a shot aimed from ' + H.from_tiles + ' houses, he hits the deck (' + H.hit_cut + ' harder till his turn); from closer no; getting up costs ' + H.rise_ap + ' AP', flat && c0 - c1 === Math.min(H.hit_cut, c0 - R('hit_chance.cap').min) && !close && !noPk && up, c0 + ' -> ' + c1 + ', from ' + (H.from_tiles - 1) + ': ' + close + ', no perk ' + noPk + ', up ' + up); }
-    /* N8f MACHETE WORK */
+    /* N8f SWORD WORK */
     { const r = run(3); fresh(me); fresh(it); put(me, r.x, r.y); put(it, r.x + 1, r.y); me.weapon = { name: 'M', class: 'sword', hands: 1, range: 1, damage_min: 1, damage_max: 1, armor_damage_pct: 100, armor_ignore_pct: 0, skills: [{ name: 'Slash', ap: 4, fatigue: 10 }] }; it.weapon = one;
       const n0 = S.log.length, cut = () => S.log.slice(n0).filter(e => e.t === 'skill' && e.skill === 'cuts_back' && e.id === me.id).length;
       T.riposte(me, it); const without = cut(); me.perks = ['sword_mastery']; T.riposte(me, it); const one1 = cut(); T.riposte(me, it); const two1 = cut();
-      say('N8e MACHETE WORK: a miss at him from beside him draws a free cut back, ' + O('perk_machete_work').cut_backs_per_round + ' a round, never without the perk', without === 0 && one1 === 1 && two1 === O('perk_machete_work').cut_backs_per_round, 'without ' + without + ', the first ' + one1 + ', the second ' + two1); it.hp = it.hpMax; me.hp = me.hpMax; }
+      say('N8e SWORD WORK: a miss at him from beside him draws a free cut back, ' + O('perk_machete_work').cut_backs_per_round + ' a round, never without the perk', without === 0 && one1 === 1 && two1 === O('perk_machete_work').cut_backs_per_round, 'without ' + without + ', the first ' + one1 + ', the second ' + two1); it.hp = it.hpMax; me.hp = me.hpMax; }
     /* N8g CLEAVER WORK: the same stack, walked and not */
     { fresh(me); const st = () => [{ per: 10, left: 2, walk: O('perk_cleaver_work').walk_mult }];
       me.turnLog = S.log.length; me.bleed = st(); const h0 = me.hp; T.bleedTick(me); const still = h0 - me.hp; me.hp = me.hpMax;

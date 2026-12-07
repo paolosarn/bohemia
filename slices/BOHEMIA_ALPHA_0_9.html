@@ -1604,7 +1604,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/7j - ONE COMPARE IN THE SHOP</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/7k - NEW GAME ASKS TWICE, SWORD WORK</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -14538,7 +14538,7 @@ window.__DOOR_WIRED = 1;   /* __ONE_SCREEN_HOLDS_ALL_THE_LOADING__ */
   function btn(k){ var r = T.el; if (!r) return null; return T.ui ? T.ui.root.querySelector('[data-k=' + (k === 'cont' ? 'continue' : k === 'set' ? 'settings' : k) + ']') : r.querySelector('[data-k=' + k + ']'); }
   function sayOn(k, txt){ var b = btn(k); if (!b) return; var i = b.querySelector('i') || b.querySelector('span'); if (i) i.textContent = txt; }
   function armNew(line){ if (T.ui) { T.ui.arm(line); return; } var b = btn('new'); b.classList.add('warn'); b.querySelector('b').textContent = 'START OVER?'; sayOn('new', line); }
-  function disarmNew(){ if (T.ui) { T.ui.disarm(); return; } var b = btn('new'); b.classList.remove('warn'); b.querySelector('b').textContent = 'NEW GAME'; sayOn('new', 'pick your crew'); }
+  function disarmNew(){ T.armStage = 0; T.armLast = 0; if (T.ui) { T.ui.disarm(); return; } var b = btn('new'); b.classList.remove('warn'); b.querySelector('b').textContent = 'NEW GAME'; sayOn('new', 'pick your crew'); }
   function stamp(){ var b = $('buildstamp'); return b ? b.textContent.trim() : ''; }
   function pad(n){ return (n < 10 ? '0' : '') + n; }
   function clock(min){ var m = Math.max(0, min | 0); return pad(Math.floor(m / 60) % 24) + ':' + pad(m % 60); }
@@ -14638,6 +14638,29 @@ window.__DOOR_WIRED = 1;   /* __ONE_SCREEN_HOLDS_ALL_THE_LOADING__ */
   }
   /* the save engine's own kill: its DEAD mark in each slot, read back as 'deliberately killed', and NO
      tombstone, so the next saves count their generations from zero and are never mistaken for dead ones */
+  /* __NEW_GAME_ASKS_TWICE__ (rule 594(b)): the game NEW GAME ends is copied aside first, every bohemia key but the notes, the settings
+     and this copy, so a wrong tap never costs a whole game; one copy, the newest; if the phone has no room the save slots alone */
+  var KEY_ASIDE = 'bohemia.lastgame.v1';
+  function keepAside(s){
+    try{ var keys = {}, all = {};
+      for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i);
+        if (!k || k.indexOf('bohemia') !== 0 || k === KEY_ASIDE || k === KEY_NOTES || /settings/i.test(k)) continue; all[k] = localStorage.getItem(k); }
+      var o = { day: s && s.day, min: s && s.min, crew: (function(){ try{ return crew(); }catch(_e){ return ''; } })(), at: new Date().toISOString(), keys: all };
+      try{ localStorage.removeItem(KEY_ASIDE); localStorage.setItem(KEY_ASIDE, JSON.stringify(o)); T.asideKept = 'all'; }
+      catch(_e){ [KEY_SAVE, KEY_SAVE + '.a', KEY_SAVE + '.b'].forEach(function(k){ if (all[k] != null) keys[k] = all[k]; }); o.keys = keys;
+        try{ localStorage.setItem(KEY_ASIDE, JSON.stringify(o)); T.asideKept = 'save'; }catch(_e2){ T.asideKept = 'none'; } }
+    }catch(_e){ T.asideKept = 'none'; }
+  }
+  /* the game kept aside: what it was, and putting it back (the door for it is UI's, rule 594(c)) */
+  T.lastGame = function(){ try{ var o = JSON.parse(localStorage.getItem(KEY_ASIDE) || 'null'); return o && o.keys ? { day: o.day, min: o.min, crew: o.crew, at: o.at } : null; }catch(_e){ return null; } };
+  T.bringBack = function(){
+    try{ var o = JSON.parse(localStorage.getItem(KEY_ASIDE) || 'null'); if (!o || !o.keys) return false;
+      var now = {}; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf('bohemia') === 0 && k !== KEY_ASIDE && k !== KEY_NOTES && !/settings/i.test(k)) now[k] = 1; }
+      Object.keys(now).forEach(function(k){ if (!(k in o.keys)) localStorage.removeItem(k); });
+      Object.keys(o.keys).forEach(function(k){ localStorage.setItem(k, o.keys[k]); });
+      localStorage.removeItem(KEY_ASIDE); window.__BOH_FORGET = true; try{ sessionStorage.removeItem(SKIP); }catch(_e){}
+      location.reload(); return true; }catch(_e){ return false; }
+  };
   function forget(){
     T.forgets++; window.__BOH_FORGET = true;
     [KEY_SAVE + '.a', KEY_SAVE + '.b', KEY_SAVE].forEach(function(k){ try{ localStorage.setItem(k, DEADMARK); }catch(_e){} });
@@ -14656,9 +14679,21 @@ window.__DOOR_WIRED = 1;   /* __ONE_SCREEN_HOLDS_ALL_THE_LOADING__ */
     var t = T.el;
     if (k === 'new') {
       var s = T.save;
-      if (s && !T.armNew) { T.armNew = Date.now() + 4000; armNew('this ends your game on day ' + s.day + '. tap again'); return; }
+      /* __NEW_GAME_ASKS_TWICE__ (the coordinator 12/7, VAMILY rule 594; Paolo 12/7: 'the game crashed and then I might've accidentally
+         pressed new game and now it's not going back to my old game... if you're gonna press new game, you have to confirm twice...
+         that's why all games do that'). MEASURED: over a save NEW GAME asked once, for 4 s, so two quick taps (or a thumb after a crash)
+         killed the save on the spot with no copy kept. NOW: three separate taps, each at least 0.8 s after the one before (a double
+         tap or a burst never counts) and within 8 s; the old game is KEPT ASIDE (keepAside, bohemia.lastgame.v1) before the slots are
+         marked dead, so it can be brought back (BOH_TITLE.bringBack). Words draft:true. */
+      var nowT = Date.now();
+      if (s) {
+        if (T.armStage && T.armLast && nowT - T.armLast < 800) return;      /* too quick: the same thumb, not a yes */
+        if (!T.armStage || !T.armNew) { T.armStage = 1; T.armLast = nowT; T.armNew = nowT + 8000; armNew('this ends your game on day ' + s.day + '. tap again'); return; }
+        if (T.armStage === 1) { T.armStage = 2; T.armLast = nowT; T.armNew = nowT + 8000; armNew('are you sure? day ' + s.day + ' is gone. tap once more');
+          try{ var nb = btn('new'); if (nb && nb.querySelector('b')) nb.querySelector('b').textContent = 'ARE YOU SURE?'; }catch(_e){} return; }
+      }
       T.newgames++;
-      if (s) { forget(); try{ sessionStorage.setItem(SKIP, 'new'); }catch(_e){} location.reload(); return; }
+      if (s) { T.armStage = 0; keepAside(s); forget(); try{ sessionStorage.setItem(SKIP, 'new'); }catch(_e){} location.reload(); return; }
       hide(); return;                               /* the door's picks, and BEGIN */
     }
     if (k === 'cont') { if (!T.save) return; T.continues++;

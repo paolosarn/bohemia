@@ -193,6 +193,11 @@ body[data-view=man] #stash{display:none}
 .ptree .prow.shut>em{font-style:normal;font-size:9px;color:#3a3024;margin-left:4px;white-space:nowrap;flex:0 0 auto}
 .ptree .prow.nogate>em{display:none}   /* a full row (row 4, twelve) has no room for its gate's words: the dim says closed, a tap says when it opens */
 .ptree .pk.had::after{content:'';position:absolute;right:-3px;bottom:-3px;width:7px;height:7px;border-radius:50%;background:var(--pkink);box-shadow:0 0 0 1px #f1e7cf}   /* the stamp's ink */
+/* the coordinator 12/7 (rule 593, Paolo: 'where the fuck is the sword perk... I'm trying to look and I don't see it'): row 4 holds the twelve
+   weapon perks, wider than a phone, and .prow cut them off (overflow:hidden) with its AFTER 3 PERKS line; a long row now wraps onto a
+   second line under its own squares, so every perk is on the glass and the row says when it opens */
+.ptree .prow{flex-wrap:wrap;row-gap:2px;position:relative;padding-left:30px;padding-right:3px}
+.ptree .prow>i{position:absolute;left:0;top:50%;transform:translateY(-50%)}
 @media (min-width:700px){ .ptree{--pk:30px} }
 /* ==== end __TWO_SCREENS_FOR_A_MAN__ (the look; the layouts per glass are at the foot of the camp's sheet) ==== */
 #bag{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:4px;max-height:40vh;overflow-y:auto;align-content:start}

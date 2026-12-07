@@ -10393,6 +10393,12 @@ GATES = [
      "all); after the game's save and the link opened again (CONTINUE) the same five; a full stash refuses the buy and takes nothing; "
      "a busy stash of thirty still shows the new dog at once. --plant vanish (the stash push dropped) and --plant worn (the dog put on "
      "YOU unasked) each turn a B leg red; --profile laptop for the cheap laptop. about 5 min", True),
+    ('NEW GAME ASKS TWICE', ['node', 'gates/new_game_asks_twice_gate.js'],
+     "the coordinator's gate, 12/7, VAMILY rule 594 (Paolo 12/7: 'the game crashed and then I might've accidentally pressed new game... "
+     "you have to confirm twice... that's why all games do that'). The demo upright and on its side: BEGIN writes day 1, a reload shows "
+     "the title, CONTINUE brings it back; then NEW GAME over the save: a quick double tap is one ask (A4a), a second separate tap asks "
+     "ARE YOU SURE with the save still there (A4b), the third starts over with the old game kept aside in bohemia.lastgame.v1 (A4). "
+     "about 4 min", True),
     ('THE COOK AT CAMP', ['node', 'gates/the_cook_at_camp_gate.js', '--plant'],
      "CAMP SEVEN gate, 12/6, VAMILY rule 522(e) (AT CAMP the cook butchers it faster; Paolo 12/6: 'maybe getting meat takes an hour or "
      "something... maybe take it to camp'; Battle Brothers' Cook, bb_all/1952: 'makes sure that no provisions go to waste... Makes all "

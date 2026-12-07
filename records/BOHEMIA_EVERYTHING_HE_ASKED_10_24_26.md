@@ -1061,3 +1061,6 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1028 | 'Bro, how are dogs in my inventory not fixed [in] the update, what the fuck' | 581(c) | FIXES | IN FLIGHT (FIXES THIRTEEN) |
 | 1029 | 'anytime it's getting above like 2000... don't change the number but make the icon like a car battery' (his screenshot of 2500 and 1467) | 592(a)(c)(d) | UI, COOK | QUEUED |
 | 1030 | 'if it's really a lot of money then... find out what numbers are appropriate... it's not fun to imagine 2000 batteries given to you' | 592(b)(c) | ECONOMY, TUNING | QUEUED |
+| 1031 | 'where the fuck is the sword perk, like for the claymore or katana... I'm trying to look and I don't see it' | 593 | COORDINATOR (done 12/7j), PERKS (c) | LIVE 12/7j, (c) OWED |
+| 1032 | 'the game crashed and then I might've accidentally pressed new game... let's prevent that from happening to people again' | 594(a)(b) | COORDINATOR (done 12/7j) | LIVE 12/7j |
+| 1033 | 'if you're gonna press new game you have to confirm twice... that's why all games do that' | 594(b)(c) | COORDINATOR (done 12/7j), UI (c) | LIVE 12/7j, (c) OWED |

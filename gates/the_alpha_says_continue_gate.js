@@ -67,11 +67,20 @@ async function walk(profile, plant) {
     const r3 = await P.evaluate(READ);
     ok('A3 ' + tag + ' CONTINUE (a real tap): the game comes back (day ' + r3.day + ', began ' + r3.began + ', the door ' + r3.front + ', the tab ' + r3.tab + ')', r3.began && r3.day === began.day && r3.front === 'none' && !r3.title);
     await P.reload({ waitUntil: 'load' }); await P.waitForTimeout(7000);
-    const n1 = await tapK(P, 'new'); await P.waitForTimeout(800);
-    const asked = await P.evaluate(() => (document.getElementById('front').innerText.replace(/\s+/g, ' ').match(/this ends day \d+/i) || [''])[0]);
-    const n2 = await tapK(P, 'new'); await P.waitForTimeout(9000);
-    const r4 = await P.evaluate(READ);
-    ok('A4 ' + tag + ' NEW GAME (asked "' + asked + '", tapped again): the picks (' + r4.picks + '), no title, no save (' + r4.day + ')', n1 && n2 && !!asked && !r4.title && r4.picks >= 3 && r4.day == null && !r4.began);
+    /* rule 594 (Paolo 12/7, 'you have to confirm twice'): NEW GAME over a save takes three separate taps; a quick double tap is
+       one; the second asks ARE YOU SURE; the old game is kept aside before the slots die */
+    const front = () => P.evaluate(() => document.getElementById('front').innerText.replace(/\s+/g, ' '));
+    const kept = () => P.evaluate(() => { const t = window.BOH_TITLE; return { save: !!(t && t.saved && t.saved()), aside: t && t.lastGame ? t.lastGame() : null }; });
+    const n1 = await tapK(P, 'new'); await P.waitForTimeout(150); await tapK(P, 'new'); await P.waitForTimeout(900);
+    const f1 = await front(), k1 = await kept();
+    const asked = (f1.match(/this ends .{0,20}day \d+/i) || [''])[0];
+    ok('A4a ' + tag + ' NEW GAME then a quick second tap: still the first ask ("' + asked + '"), not ARE YOU SURE, the save still there (' + k1.save + ')', n1 && !!asked && !/are you sure/i.test(f1) && k1.save);
+    const n2 = await tapK(P, 'new'); await P.waitForTimeout(900);
+    const f2 = await front(), k2 = await kept();
+    ok('A4b ' + tag + ' a second, separate tap asks ARE YOU SURE and the save is still there (' + k2.save + ')', n2 && /are you sure/i.test(f2) && k2.save);
+    const n3 = await tapK(P, 'new'); await P.waitForTimeout(9000);
+    const r4 = await P.evaluate(READ), k4 = await kept();
+    ok('A4 ' + tag + ' NEW GAME (asked twice, tapped a third time): the picks (' + r4.picks + '), no title, no save (' + r4.day + '), the old game kept aside (day ' + (k4.aside && k4.aside.day) + ')', n3 && !r4.title && r4.picks >= 3 && r4.day == null && !r4.began && !!k4.aside && k4.aside.day === began.day);
     ok('A5 ' + tag + ' nothing threw', !errs.length, errs.slice(0, 2).join(' | '));
   } catch (e) { ok(tag + ' ran', false, String(e.stack).slice(0, 300)); }
   finally { await d.close().catch(() => {}); }
