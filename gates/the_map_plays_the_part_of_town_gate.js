@@ -90,9 +90,11 @@ async function live(profile, throttle) {
     for (const o of [tape.origin || 'newcrew', 'faith', 'truck', 'promise', 'hunt']) {
       const r = await p.evaluate(async o => { __originSong(o, 'intro'); await new Promise(r => setTimeout(r, 900)); const n = SONGFENCE.now(), w = PARTOFTOWN.want();
         __originSong(o, 'done'); return { o, now: n, want: w, after: PARTOFTOWN.tape }; }, o);
-      r.ok = (await songsOf(POT.ORIGIN_SONG[o])).indexOf(r.now) >= 0 && r.after === null; origins.push(r);
+      const own = await songsOf(POT.ORIGIN_SONG[o]);   /* rule 576(a): a faction with no song left plays the open road's set */
+      r.ok = (own.length ? own.indexOf(r.now) >= 0 : (!!r.now && r.want === null)) && r.after === null; origins.push(r);
     }
-    const realOk = !realTape || (await songsOf(POT.ORIGIN_SONG[tape.origin])).indexOf(realTape) >= 0;
+    const realOwn = tape.origin ? await songsOf(POT.ORIGIN_SONG[tape.origin]) : [];
+    const realOk = !realTape || !realOwn.length || realOwn.indexOf(realTape) >= 0;
     leg(origins.every(r => r.ok) && realOk, profile + ': *** THREE ORIGINS, THREE INTRO SONGS *** (the call the opening tape makes), and the music handed back after',
       origins.map(r => r.o + ' -> ' + r.now + ' (' + r.want + ')').join('; ') + '; this boot\'s own tape: ' + (realTape ? tape.origin + ' -> ' + realTape : 'did not play on this boot'));
 
