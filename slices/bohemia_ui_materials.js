@@ -1708,7 +1708,7 @@
       + S + '.cell.full{background:' + CARD_BG + ';border-color:#0d0a07;box-shadow:inset 0 1px 0 rgba(255,220,170,.22),inset 0 -2px 0 rgba(0,0,0,.45),0 1px 0 #000}'
       + S + '.cell.sel{border-color:#0d0a07;outline:2px solid #f4cf7c;outline-offset:-1px}'
       + S + '.cell.over{outline:2px dashed #f4cf7c}'
-      + S + '.cell b{left:2px;right:2px;bottom:2px;padding:1px 2px;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-weight:400;font-size:8px;letter-spacing:.3px;'
+      + S + '.cell>b{left:2px;right:2px;bottom:2px;padding:1px 2px;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-weight:400;font-size:8px;letter-spacing:.3px;'
       +   'text-align:left;color:#1f1710;background:#e2dac6 var(--bm-receipt) center/100% 100%;text-shadow:none;white-space:nowrap;overflow:hidden}'
       + S + '.cell i.up{background:linear-gradient(#f4cf7c,#d9a650);box-shadow:0 1px 0 #000}';
   }
@@ -2460,7 +2460,7 @@
     ['well_full', 1, ['html[data-bm-roster] .gslot.full', 'html[data-bm-roster] #bag .slot.full'], ''],
     ['tin', 0.6, manCells('.cell.full'), ''],
     ['receipt', 1, ['html[data-bm-roster] .stats', 'html[data-bm-roster] #ghost'], ''],
-    ['receipt', 0.5, manCells('.cell b'), ''],
+    ['receipt', 0.5, manCells('.cell>b'), ''],
     /* THE START SCREEN AND THE FRONT DOOR, ONLY WHEN THEY ARE NOT HIS: the front screen he loved (rule 127(b), 130(b): 'the
        front screen's font he loved stays'; the door's just-the-font look, #front[data-look=just-the-font] and .bm-start.jtf)
        is left exactly as it is; any other start screen's three things stay three things (board, paper, glass), made real */

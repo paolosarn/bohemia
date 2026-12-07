@@ -77,14 +77,22 @@
     + '.injtally b{width:5px;height:7px}.injtally b.free{background:linear-gradient(#d9ccb8,#8f826f);box-shadow:inset 0 1px 0 #fff3,0 1px 0 #0b0906}'
     + '.injtally b.cost{background:linear-gradient(#c23a2a,#7a170f);box-shadow:inset 0 1px 0 rgba(255,190,170,.45),0 1px 0 #0b0906}'
     + '.injtally em{font-style:normal;color:#e07a5f;font:700 9px/9px ui-monospace,monospace;margin-left:2px;text-shadow:0 1px 0 #0b0906}'
-    + '.injtag{position:absolute;right:1px;bottom:1px;padding:1px 2px;border-radius:2px;background:rgba(11,9,6,.82);pointer-events:none;z-index:2}';
+    + '.injtag{position:absolute;right:1px;bottom:1px;padding:1px 2px;border-radius:2px;background:rgba(11,9,6,.82);pointer-events:none;z-index:2}'
+    /* THE MARKS (UI THIRTEEN, rule 582): a tag at the end of his hitpoints bar, a mark a wound or a scar, never taller than the
+       bar it sits on (a stat icon is 24; the bar 14 to 16); the wound's days in the NUMBER face of THE STANDARD */
+    + '.injmarks{position:relative;z-index:4;display:inline-flex;align-items:center;gap:3px;align-self:stretch;margin-left:auto;padding:0 3px;background:rgba(14,11,8,.82);box-shadow:inset 1px 0 0 rgba(255,236,200,.18);pointer-events:auto}'
+    + '.injmark{display:inline-flex;align-items:center;gap:1px;height:100%;max-height:var(--u-icon,24px);cursor:pointer;-webkit-tap-highlight-color:transparent}'
+    + '.injmark canvas.injpx{width:12px;height:12px}'
+    + '.injmark b{font-family:var(--u-f-num,ui-monospace,monospace);font-size:var(--u-t1,10px);font-weight:400;line-height:1;color:#f08a6c;letter-spacing:0}';
   function style(doc) { if (doc.getElementById('injc-css')) return; var s = doc.createElement('style'); s.id = 'injc-css'; s.textContent = CSS; (doc.head || doc.documentElement).appendChild(s); }
   /* the two marks, drawn a pixel at a time on a 12 by 12 grid: a drop of dried blood, a clock with no glass */
   var PX = {
     drop: ['.....##.....', '.....##.....', '....####....', '....####....', '...######...', '...##o###...', '..###o####..', '..########..', '..########..', '...######...', '....####....', '............'],
-    clock: ['....####....', '..##....##..', '.#...o....#.', '.#...o....#.', '#....o.....#', '#....oooo..#', '#..........#', '#..........#', '.#........#.', '.#........#.', '..##....##..', '....####....']
+    clock: ['....####....', '..##....##..', '.#...o....#.', '.#...o....#.', '#....o.....#', '#....oooo..#', '#..........#', '#..........#', '.#........#.', '.#........#.', '..##....##..', '....####....'],
+    /* a healed cut, stitched: the mark of a scar for life (UI THIRTEEN, rule 582) */
+    scar: ['............', '..........#.', '.......o.##.', '........##o.', '.....o.##...', '......##o...', '...o.##.....', '....##o.....', '.o.##.......', '..##o.......', '.##.........', '............']
   };
-  var INK = { drop: { '#': '#6e130d', 'o': '#b8281c' }, clock: { '#': '#a3a7aa', 'o': '#e9dccb' } };
+  var INK = { drop: { '#': '#6e130d', 'o': '#b8281c' }, clock: { '#': '#a3a7aa', 'o': '#e9dccb' }, scar: { '#': '#b0705e', 'o': '#e9dccb' } };
   function pixel(doc, kind) {
     var c = doc.createElement('canvas'); c.width = 12; c.height = 12; c.className = 'injpx'; c.dataset.px = kind;
     var g = c.getContext && c.getContext('2d'); if (!g) return c;
@@ -179,5 +187,39 @@
     if (o.price != null) { var pr = doc.createElement('div'); pr.className = 'injprice'; pr.dataset.price = o.price; pr.textContent = o.priceWord || window.BohemiaMoneyWords.bat(o.price); el.appendChild(pr); }
     return el;
   }
-  root.BohemiaInjuryCard = { build: build, after: after, chip: chip, tally: tally, ICON: ICON, WORD: WORD };
+  /* ==== AN INJURY IS A SMALL MARK (UI THIRTEEN, VAMILY rule 582, Paolo 12/7: 'Why is this hurt shit so fucking large, why does it
+     take any UI... no one gives a fuck'; records/BOHEMIA_UI_THIRTEEN_AN_INJURY_IS_A_SMALL_MARK_12_7_26.md). Battle Brothers' way: an
+     injury is a small icon on the man's card and its words are one tooltip away. The crew screen draws these, not the card:
+       BohemiaInjuryCard.marks(doc, inj)   a tag of marks: the fresh wound a drop with its days left, each scar for life a stitched
+                                           mark; every mark carries its one plain line (data-say, its title and its label)
+       BohemiaInjuryCard.line(inj, id)     that line: 'Pierced chest: 6 days, wind -10%.' / 'Broken elbow joint: a scar for life.'
+     Read from the same injuryOf as the clinic's card; nothing typed per injury. Words draft:true (WORDS may better them). ==== */
+  function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase(); }
+  function penWords(list) { return (list || []).map(function (p) { return (SAY[p.stat] || p.stat.replace(/_/g, ' ')) + ' ' + (p.value > 0 ? '+' : '') + p.value + (p.unit === '%' ? '%' : ''); }); }
+  function woundName(inj) { return inj && inj.wound ? (inj.fresh ? inj.fresh.name : markName(inj.wound.mark)) : ''; }
+  function line(inj, id) {
+    if (!inj) return '';
+    if (id == null || id === 'wound') {
+      if (!inj.wound) return '';
+      var n = Math.max(0, Math.ceil(inj.wound.left - 1e-9)), pw = penWords((inj.penalties || []).filter(function (p) { return p.from === 'fresh'; }));
+      return cap(woundName(inj)) + ': ' + n + (n === 1 ? ' day' : ' days') + (pw.length ? ', ' + pw.join(', ') : '') + '.';
+    }
+    return cap(markName(id)) + ': a scar for life.';
+  }
+  function marks(doc, inj) {
+    doc = doc || root.document; style(doc);
+    var w = doc.createElement('span'); w.className = 'injmarks'; if (!inj) return w;
+    var one = function (kind, id, px, days) {
+      var m = doc.createElement('span'); m.className = 'injmark'; m.dataset.kind = kind; m.dataset.id = id; m.setAttribute('role', 'button');
+      m.appendChild(pixel(doc, px));
+      if (days != null) { var b = doc.createElement('b'); b.textContent = days; m.appendChild(b); m.dataset.days = days; }
+      var said = line(inj, kind === 'wound' ? 'wound' : id); m.dataset.say = said; m.title = said; m.setAttribute('aria-label', said);
+      w.appendChild(m);
+    };
+    if (inj.wound) { one('wound', inj.wound.mark, 'drop', Math.max(0, Math.ceil(inj.wound.left - 1e-9)));
+      var pn = (inj.penalties || []).filter(function (p) { return p.from === 'fresh'; }); w.lastChild.dataset.pen = JSON.stringify(pn.map(function (p) { return p.stat + p.value; })); }
+    (inj.marks || []).forEach(function (id) { one('scar', id, 'scar', null); });
+    return w;
+  }
+  root.BohemiaInjuryCard = { build: build, after: after, chip: chip, tally: tally, marks: marks, line: line, ICON: ICON, WORD: WORD };
 })(typeof window !== 'undefined' ? window : this);

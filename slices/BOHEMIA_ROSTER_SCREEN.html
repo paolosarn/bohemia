@@ -38,6 +38,7 @@
      'perk'|'dismiss'|'done', ...}. Every change is kept the moment it happens, and the fight gets it
      (__WHO_YOU_HIRE_FIGHTS__). Gates: gates/the_company_screen_battle_brothers_simple_gate.js and RUN TWO's roster gates.
      ============================================================================ -->
+<link rel="stylesheet" href="bohemia_ui_standard.css">   <!-- UI THIRTEEN 12/7 (VAMILY rule 565(b)): the crew screen reads THE STANDARD's tokens (the injury marks' NUMBER face and sizes, x1.2 on a laptop); it styles nothing by itself -->
 <style>
 :root{--bg:#120e0a;--plate:#2a2119;--plate2:#1c1611;--ink:#e9dcc4;--dim:#a8977c;--gold:#d9a85a;--line:#3a2f24;--up:#8fd16a;--dn:#e07a5f}
 *{box-sizing:border-box}
@@ -62,13 +63,14 @@ button{font:inherit;color:inherit}
 .cell.sel{outline:2px solid var(--gold);outline-offset:-1px}
 .cell.over{outline:2px dashed var(--gold)}
 .cell canvas.head{position:absolute;left:50%;top:0;height:100%;width:auto;aspect-ratio:1;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none}
-.cell b{position:absolute;left:0;right:0;bottom:0;font-size:7px;line-height:9px;text-align:center;pointer-events:none;white-space:nowrap;overflow:hidden}
+.cell>b{position:absolute;left:0;right:0;bottom:0;font-size:7px;line-height:9px;text-align:center;pointer-events:none;white-space:nowrap;overflow:hidden}
 .cell i.up{position:absolute;top:1px;right:1px;width:13px;height:13px;border-radius:7px;background:var(--gold);color:#120c06;font:700 11px/13px ui-monospace,monospace;text-align:center;font-style:normal;pointer-events:none}
 .cell.laid{border-color:#6e2a20}
 .cell.laid canvas.head{filter:grayscale(.8) brightness(.7)}
 .cell i.days{position:absolute;top:1px;right:1px;padding:0 2px;background:#5a1c12;color:#fbe9dc;font:700 8px/11px ui-monospace,monospace;font-style:normal;pointer-events:none}
 .cell.wounded{border-color:#6e2a20}   /* CAMP rule 234: struck down and still in the line, his wound's days on his cell, never greyed */
 .cell.wounded i.days{right:auto;left:1px}
+.cell .injtag{right:auto;bottom:auto;left:1px;top:1px}.cell.wounded .injtag{top:13px}   /* UI THIRTEEN (rule 582): his knockdown beads under the wound's days, never over his name (the name label is the cell's own b, '.cell>b', so the beads keep their own look) */
 #hurtrow{display:none;grid-template-columns:auto 1fr;column-gap:4px;align-items:center;margin-top:3px}
 #hurtrow.on{display:grid}
 #keptrow{display:none;grid-template-columns:auto 1fr;column-gap:4px;align-items:center;margin-top:3px}#keptrow.on{display:grid}   /* __THE_WHOLE_COMPANY_ON_THE_GLASS__ */
@@ -137,9 +139,6 @@ button{font:inherit;color:inherit}
 .lugrid button.on{border-color:var(--gold);background:linear-gradient(#5a4320,#3a2b16)}
 .pick{display:block;width:100%;min-height:44px;margin-top:4px;background:linear-gradient(#5a4320,#3a2b16);color:var(--gold);border:1px solid var(--gold);border-radius:4px;font-weight:700;letter-spacing:1px}
 .pick:disabled{opacity:.55}
-.hurtbox{margin-top:6px;padding:4px 6px;border:1px solid #6e2a20;border-radius:4px;background:#22130f;font-size:10px}
-.hurtbox b{color:var(--dn);letter-spacing:1px}
-.hurtbox i{display:block;font-style:normal;color:var(--dim)}
 .perks{margin-top:6px;font-size:10px;color:var(--dim)}
 /* the one line: what happened, or the comparison before the second tap */
 #said{grid-area:said;height:44px;overflow:hidden;font-size:10px;line-height:1.35;color:var(--dim);padding:2px 2px 0}   /* a fixed three lines: the comparison under a mouse never moves the stash out from under it */
@@ -219,7 +218,7 @@ canvas[data-face=fresh]{image-rendering:auto}   /* the fresh portrait is a rende
 }
 @media (min-width:1100px){
   #cols{grid-template-columns:minmax(0,560px) minmax(0,560px);justify-content:center;padding:16px 24px;column-gap:24px;row-gap:10px}
-  #strip{justify-self:center;width:min(100%,760px)} .line{--cw:72px} .cell b{font-size:9px;line-height:11px}
+  #strip{justify-self:center;width:min(100%,760px)} .line{--cw:72px} .cell>b{font-size:9px;line-height:11px}
   html body .nm{font-size:20px} html body .sub,html body .trait,html body .pain{font-size:13px} html body .gslot>i{font-size:10px} html body .gslot b.v,html body .gslot b.arm{font-size:13px}
   html body #said{font-size:13px;height:56px} html body #tabs button{font-size:13px;min-height:44px} html body #tabs .n{font-size:12px} html body #bag .slot b{font-size:13px}
   html body .lugrid button{min-height:52px} html body .lugrid button small{font-size:10px} html body .lugrid button .v,html body .lugrid button .v b{font-size:16px} html body .levelup>b{font-size:14px}
@@ -302,7 +301,6 @@ html.bm-camp-live[data-bm-roster]:not(#bm-x) body .stats .bmstar{background-imag
 html.bm-camp-live[data-bm-roster]:not(#bm-x) body .lugrid button{background:rgba(10,8,6,.58)!important;border:1px solid rgba(255,244,222,.38)!important;box-shadow:none!important}
 html.bm-camp-live[data-bm-roster]:not(#bm-x) body .lugrid button.on{background:linear-gradient(#f4cf7c,#d9a650)!important}
 html.bm-camp-live[data-bm-roster]:not(#bm-x) body #bag .slot,html.bm-camp-live[data-bm-roster]:not(#bm-x) body #bag .slot.full{background:rgba(10,8,6,.58)!important;border:1px solid rgba(255,244,222,.38)!important;box-shadow:none!important}
-html.bm-camp-live[data-bm-roster]:not(#bm-x) body .hurtbox{background:rgba(34,19,15,.72)!important}
 html.bm-camp-live[data-bm-roster]:not(#bm-x) body .wcls{background:rgba(10,8,6,.58)!important;border-color:rgba(255,244,222,.36)!important;color:#f6ecd6}   /* COMBAT 7's armour class (rule 377): the slots' own glass */
 html.bm-camp-live[data-bm-roster]:not(#bm-x) body .wcls.less{color:#f4a088}
 html.bm-camp-live.boh-phone-on[data-bm-roster]:not(#bm-x) body #tabs .n,html.bm-camp-live.boh-phone-on[data-bm-roster]:not(#bm-x) body #bag .none{display:none!important}   /* STASH n/36 is the phone's crew face's own line, and an empty stash says so there: said once */
@@ -484,6 +482,18 @@ function injOf(m){
   var w = fresh(m) ? { mark: m.mark.id, left: m.hurt.days, of: m.hurt.of || m.hurt.days } : null;
   return { marks: marks, wound: w, daysLeft: w ? w.left : 0, fresh: w ? L.freshNow(w.mark, w.left, w.of) : null, penalties: L.penalties(marks, w), look: L.look(marks, w) };
 }
+/* UI THIRTEEN (AN INJURY IS A SMALL MARK) (rule 582): his wound and his scars as marks on the end of his HITPOINTS bar (the
+   level-up's pick or his stat row, whichever STATS draws), one tap on a mark its one line in the screen's own line (#said); the
+   tap is the mark's alone (it never picks the stat under it) */
+function hurtMarks(m, el){
+  if(!window.BohemiaInjuryCard || !BohemiaInjuryCard.marks || !m || m.dead) return null;
+  var inj = injOf(m); if(!inj || !(inj.wound || (inj.marks && inj.marks.length))) return null;
+  var row = el.querySelector('[data-raise="hp"], [data-stat="hp"]'); if(!row) return null;
+  var w = BohemiaInjuryCard.marks(document, inj); w.dataset.man = m.name;
+  [].forEach.call(w.querySelectorAll('.injmark'), function(k){ k.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); say(k.dataset.say); }); });
+  (row.querySelector('.bst-bar') || row).appendChild(w);
+  return w;
+}
 /* CAMP __STRUCK_DOWN_HE_STILL_FIGHTS__ (rule 234): the company's condition is the one clock for a wound (engine/bohemia_condition.js,
    the map's hours and the clinic's cut): his wound's days and his marks are read from it whenever it knows him */
 function syncCondition(){
@@ -514,9 +524,6 @@ function dayPassed(n){
     for(var k=0;k<n;k++){ var f = window.BohemiaLongInjury ? BohemiaLongInjury.healDay({days:m.hurt.days}) : {days:m.hurt.days-1}; m.hurt.days = f.days; }
     if(m.hurt.days === 0) back.push(m.name); });
   benchHurt(); saveClimb(); saveForm(); if(back.length) say(back.join(', ') + (back.length > 1 ? ': the wounds have' : ': the wound has') + ' closed. The mark stays.'); draw(); return back;
-}
-/* what the clinic would charge to halve his days (the settlement's [the clinic] rule, no town's trait here) */
-function clinicPrice(m){ return Math.max(1, Math.round(20 * m.hurt.days * (1 + (m.level - 1) * 0.2) / 10));
 }
 function company(){ return C.company(S.crew.filter(function(m){ return !m.dead && !laid(m); }), S.today); }
 function formation(){ return {front:S.front.slice(), back:S.back.slice()}; }
@@ -606,7 +613,7 @@ function headCanvas(m){ var c = faceCanvas(m); c.className = 'head'; return c; }
    hitpoint for good), in the corner of his head; nothing on a man never knocked down, nothing on YOU */
 function scarTag(cell, m){ if(!window.BohemiaInjuryCard || !BohemiaInjuryCard.tally || !m || m.main) return;
   var inj = window.BohemiaCondition ? BohemiaCondition.injuryOf(m.name, m.main) : null; if(!inj || !(inj.knocks > 0)) return;
-  var t = BohemiaInjuryCard.tally(document, inj, { hp: true }); t.classList.add('injtag'); cell.appendChild(t); }
+  var t = BohemiaInjuryCard.tally(document, inj); t.classList.add('injtag'); cell.appendChild(t); }   /* UI THIRTEEN (rule 582): the beads alone, off his name (the '-3 HP' laid over TOBIAS's name in his picture); his hitpoints already show it */
 /* HIS WHOLE BODY IN THE MIDDLE OF HIS SLOTS (RUN TWO [the 3D models on your screens], 10/19, rule 121(e): 'BRO EVERYTHING IS A 3D
    MODEL NOW'): the 3D model his face was rendered from (PORTRAIT's crew rig, engine/bohemia_rig_bodies.js), in his own skin, at
    one render pixel to one point on a phone and two on a computer (whole phone pixels, never a fraction); a tap turns him one
@@ -809,21 +816,9 @@ function faceCanvas(m){
   x.fillStyle = '#1a1410'; x.fillRect(0,0,64,64); x.fillStyle = '#3b3026'; x.fillRect(22,12,20,24); x.fillRect(14,40,36,18);
   return c;
 }
-/* FIXES [the card beside the phone] (EYES row 292, 11/3; the phone's own ground, rule 292): on the upright phone the phone sat over
-   the injury card's right third (the clinic's days, the end of the scar line). The phone stays where it is, it runs this screen
-   (DONE, the stash's tabs); the card stands beside it, its edge 6 px short of the phone's, whatever the scroll. A computer or a
-   tablet 700 wide and up is untouched (the card is clear there) */
-function besidePhone(){
-  var h = document.querySelector('#card .hurtbox'); if(!h) return; h.style.marginRight = ''; h.style.marginLeft = '';
-  var R = document.documentElement; if(!R.classList.contains('boh-phone-on') || innerWidth >= 700) return;
-  var cs = getComputedStyle(R), pl = parseFloat(cs.getPropertyValue('--boh-phone-left')), pw = parseFloat(cs.getPropertyValue('--boh-phone-w'));
-  if(!(pw > 0)) return;
-  var r = h.getBoundingClientRect();
-  if(R.classList.contains('boh-phone-left')){ var nl = pl + pw + 6 - r.left; if(nl > 0) h.style.marginLeft = Math.ceil(nl) + 'px'; }
-  else { var nr = r.right - (pl - 6); if(nr > 0) h.style.marginRight = Math.ceil(nr) + 'px'; }
-  h.dataset.beside = h.style.marginRight || h.style.marginLeft || '0';
-}
-window.addEventListener('bohemia-phone', besidePhone); window.addEventListener('resize', besidePhone);
+/* FIXES [the card beside the phone] (EYES row 292, 11/3) RETIRED 12/7 (UI THIRTEEN, rule 582): besidePhone moved the injury card
+   clear of the phone; the card is gone (an injury is a mark on his HITPOINTS bar), and the bar's row is already kept clear of the
+   phone by the fit (bohemia_ui_no_scroll.js manClear, the '#card .stats' row) */
 /* the men in the strip's own order, front left to right, then back, then the laid-up: what a swipe and Tab step through */
 function order(){ var o = []; S.front.concat(S.back).forEach(function(i){ if(i != null && o.indexOf(i) < 0) o.push(i); });
   S.crew.forEach(function(m, i){ if(laid(m) && !m.dead && o.indexOf(i) < 0) o.push(i); }); return o; }
@@ -872,7 +867,7 @@ function draw(){
       if(waiting(m)){ var up = document.createElement('i'); up.className = 'up'; up.textContent = '+'; up.setAttribute('aria-hidden', 'true'); d.appendChild(up); }
       d.setAttribute('aria-label', m.name + ', kept out of the line'); kp.appendChild(d); });
     document.getElementById('keptrow').classList.toggle('on', kany); }
-  drawCard(); drawBag(); talkOnLine(); besidePhone();
+  drawCard(); drawBag(); talkOnLine();
   try{ if(window.BohemiaCrewCamp) BohemiaCrewCamp.draw(CREW_CAMP); }catch(e){}   /* STAFF 3 (rule 471(b)): the camp's row, and his card and the stash while one of the camp is picked */
 }
 /* what the camp's part of this screen (slices/bohemia_crew_camp.js) borrows of it: the one stash, a face, an item's picture, the line */
@@ -1107,13 +1102,13 @@ function drawMan(m, el){
     (window.BohemiaStats ? BohemiaStats.ORDER : C.STATS).forEach(function(k){ var r = document.createElement('div'); var a = document.createElement('span'); a.setAttribute('aria-label', C.STAT_NAME[k]);
       var shown = W && typeof W[k] === 'number' ? W[k] : m.stats[k], gearPart = shown - m.stats[k];
       /* rule 304(c): his hitpoints shown as the fight will have them, less what his knockdowns took for good */
-      if(k === 'hp' && !m.main && window.BohemiaCondition){ var hc = BohemiaCondition.injuryOf(m.name, m.main); if(hc && hc.hpCut > 0) shown -= hc.hpCut; }
+      var gone = 0; if(k === 'hp' && !m.main && window.BohemiaCondition){ var hc = BohemiaCondition.injuryOf(m.name, m.main); if(hc && hc.hpCut > 0){ shown -= hc.hpCut; gone = hc.hpCut; } }
       if(window.BohemiaStats) statRow(r, m, k, shown, pv);
       else { var v = document.createElement('span'); v.textContent = shown; if(m.stars[k]){ var s = document.createElement('span'); s.className = 'stars'; s.textContent = stars(m.stars[k]); v.appendChild(s); }
         r.appendChild(a); r.appendChild(v); }
       /* ==== end __UI_THREE_STATS__ ==== */
       r.dataset.stat = k; r.dataset.shown = shown; r.title = SAYK(k); r.setAttribute('role', 'button');
-      r.addEventListener('click', function(){ say(SAYK(k) + ' ' + shown + (gearPart ? ' (' + m.stats[k] + ' his own, ' + (gearPart > 0 ? '+' : '') + gearPart + ' from what he wears)' : '') + (m.stars[k] ? ', ' + m.stars[k] + (m.stars[k] === 1 ? ' star' : ' stars') + ': it climbs faster' : '') + '. ' + (STAT_SAYS[k] || '')); });
+      r.addEventListener('click', function(){ say(SAYK(k) + ' ' + shown + (gone ? ', ' + gone + ' gone for good' : '') + (gearPart ? ' (' + m.stats[k] + ' his own, ' + (gearPart > 0 ? '+' : '') + gearPart + ' from what he wears)' : '') + (m.stars[k] ? ', ' + m.stars[k] + (m.stars[k] === 1 ? ' star' : ' stars') + ': it climbs faster' : '') + '. ' + (STAT_SAYS[k] || '')); });
       st.appendChild(r); });
     el.appendChild(st);
     /* __HEAVY_ARMOUR_COSTS_A_TILE__ (COMBAT 7, rule 377(5), ask line 406): his armour's class and what it does to his walk, the
@@ -1125,19 +1120,13 @@ function drawMan(m, el){
       else { wc = document.createElement('div'); wc.className = 'wcls' + (W.weight.less > 0 ? ' less' : ''); wc.dataset.cls = W.weight.id; wc.dataset.less = W.weight.less;
         wc.textContent = 'ARMOUR: ' + W.weight.say; wc.title = 'Armour weight ' + W.weight.weight; el.appendChild(wc); } }
   }
-  /* REDONE 11/3 (INJURY, rule 304; 'the UI for when a man goes down... it's just so ugly'): one short head and the one card,
-     nothing said twice. The card carries the wound, its days, what it costs now, his scars and his knockdown tally */
-  if(m.mark){ var hb = document.createElement('div'); hb.className = 'hurtbox';
-    var h1 = document.createElement('b'); h1.textContent = fresh(m) ? 'HURT, STILL FIGHTING' : 'HEALED, SCARRED'; hb.appendChild(h1);
-    /* CAMP (rules 234(d), 241(c)): the injury card, the town clinic's own drawing: the wound's debuff as icons with a red down arrow
-       by how much, its days on a clock, the clinic's after beside it, what is his for life; then the clinic's price */
-    var inj = injOf(m);
-    if(window.BohemiaInjuryCard){
-      if(inj){ var ic = BohemiaInjuryCard.build(document, inj, { clinic: fresh(m) });   /* the clinic's price is the line under it */
-        ic.classList.add('fresh'); hb.appendChild(ic); } }
-    if(fresh(m)){ var h3 = document.createElement('i'); h3.className = 'clinic'; var tr = inj && inj.wound && inj.wound.treated;
-      h3.textContent = tr ? 'He can fight. A clinic already cut the wound in half.' : 'He can fight. A clinic halves the days and the wound for ' + BohemiaMoneyWords.bat(clinicPrice(m)) + '.'; hb.appendChild(h3); }
-    el.appendChild(hb); }
+  /* UI THIRTEEN (AN INJURY IS A SMALL MARK) (VAMILY rule 582, Paolo 12/7, his TOBIAS PIKE: 'Why is this hurt shit so fucking
+     large, why does it take any UI, wtf, no one gives a fuck'; records/BOHEMIA_UI_THIRTEEN_AN_INJURY_IS_A_SMALL_MARK_12_7_26.md).
+     The HURT, STILL FIGHTING card (INJURY 11/3, rule 304; the clinic's boxes, rules 234(d), 241(c)) measured 366 x 248 px, a third
+     of his glass. Battle Brothers' way: an injury is a small icon on the man's card. NOW his wound and his scars are marks at the end
+     of his HITPOINTS bar (the injury module's marks(), the same injuryOf the clinic reads); one tap on a mark says it in one plain
+     line; no panel, no rule text, no clinic line. The clinic's card stays in the clinic, where the trade is made */
+  hurtMarks(m, el);
   /* PERKS 5 (rule 509(e)(f), the card's D): the parts he carries and the perks each brings, no level point; a part still healing in says its days (the words: engine/bohemia_roster.js implantLines). PERKS 6 12/6: the part's own name leads its line (a part a town's doctor fitted, rule 524) */
   if(C.implantLines){ C.implantLines(m, S.today).forEach(function(L){ var ip = document.createElement('div'); ip.className = 'perks implant'; ip.dataset.part = L.part;
     ip.textContent = String(L.name || L.part).toUpperCase() + ': ' + L.perks.map(function(k){ return k.name; }).join(', ') + (L.awake ? ': ' + L.perks.map(function(k){ return k.does; }).join(' ') : ' (WAKES IN ' + (L.days_left == null ? '?' : L.days_left) + ' DAYS)');
@@ -2004,7 +1993,7 @@ function campManAtPoint(x, y){ var best = null;
   campMenOnGlass().forEach(function(q){ var w = Math.max(22, q.h * 0.28); if(Math.abs(x - q.x) > w || y > q.y + 8 || y < q.y - q.h - 6) return; if(!best || q.y > best.y) best = q; });
   return best; }
 /* a finger reaches the camp only where nothing of the sheet is under it (his slots, his numbers, the line, the stash, any press) */
-var CAMP_SHEET = 'button,[data-drag],[data-drop],.gslot,#bag,.stats,.lugrid,.cell,#tabs,canvas,.ask,.plist,.hurtbox,a,input';
+var CAMP_SHEET = 'button,[data-drag],[data-drop],.gslot,#bag,.stats,.lugrid,.cell,#tabs,canvas,.ask,.plist,a,input';
 function campTapOpen(t){ return !(t && t.closest && t.closest(CAMP_SHEET)); }
 /* a tap on the camp itself (nothing of the sheet under the finger) picks the man it lands on */
 (function(){

@@ -11,7 +11,11 @@
    coordinator's reading of the 9/27 law, struck. NOW: he STAYS in the line and in the company the next fight gets; his card says
    STRUCK DOWN with the fresh wound's days and today's share of its penalty (engine/bohemia_long_injury.js freshNow), the mark
    for good, PEOPLE's pain line and the clinic; the clock counts the wound down and at zero the mark stays. Nothing refuses
-   him the line. *** */
+   him the line. ***
+   *** RE-AIMED 12/7 (UI THIRTEEN, VAMILY rule 582, Paolo 12/7: 'Why is this hurt shit so fucking large, why does it take any UI...
+   no one gives a fuck'): the HURT, STILL FIGHTING card this gate read is gone. NOW his wound is a mark on the end of his HITPOINTS
+   bar with its days left, each scar a mark, one tap its one line (BohemiaInjuryCard.marks/line); no panel and no clinic line on the
+   crew screen (the clinic's own card is the town's). Every fact this gate proved is read off the marks instead. *** */
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
 const { proofShot } = require(path.join(__dirname, '..', 'tools', 'bohemia_proof_shot.js'));   /* PLUMBER 8 11/10: a gate run changes nothing git tracks (PROOF SHOTS STAY PUT); BOHEMIA_SHOOT=1 or --shoot writes the tracked picture on purpose */
@@ -61,31 +65,31 @@ const srv = http.createServer((rq, rs) => {
   await p.evaluate(o => window.postMessage(o, '*'), over); await p.waitForTimeout(400);
   const r = await p.evaluate(n => { const s = BohemiaRosterScreen.state, i = s.crew.findIndex(m => m.name === n), c = document.getElementById('card');
     return { i, inLine: s.front.concat(s.back).indexOf(i) >= 0, strip: !!document.querySelector('#hurt .cell[data-hurt="' + i + '"]'), sel: s.crew[s.sel].name,
-      head: (c.querySelector('.hurtbox b') || {}).textContent || '', mark: (c.querySelector('.hurtbox .injlife') || {}).textContent || '', days: +(((c.querySelector('.hurtbox .injc [data-when="now"] [data-days]') || {}).dataset) || {}).days, clinic: (c.querySelector('.hurtbox .clinic') || {}).textContent || '',
-      fresh: (c.querySelector('.hurtbox .injc') || {}).textContent || '', arrows: c.querySelectorAll('.hurtbox .injc .injar.dn').length, after: !!c.querySelector('.hurtbox .injc [data-when="after"]'),
+      marks: [...c.querySelectorAll('[data-stat="hp"] .injmarks .injmark, [data-raise="hp"] .injmarks .injmark')].map(k => ({ kind: k.dataset.kind, id: k.dataset.id, days: k.dataset.days == null ? null : +k.dataset.days, say: k.dataset.say, pen: JSON.parse(k.dataset.pen || '[]') })),
+      panel: !!c.querySelector('.hurtbox, .injc'), clinic: /clinic/i.test(c.textContent),
       pain: (c.querySelector('.pain') || {}).textContent || '', inCo: BohemiaRosterScreen.company().some(x => x.name === n) }; }, hurt.name);
   ok('*** he STAYS in the line (rule 234: never laid up), no strip holds him, and the card opens on him ***', r.inLine && !r.strip && r.sel === hurt.name);
   /* INJURY 11/3 (rule 304, the card redone clean): one short head, the days on the card's own clock, the mark a scar */
-  ok('  his card: hurt and still fighting, the fresh wound\'s days left on the card\'s clock', r.head === 'HURT, STILL FIGHTING' && r.days === hurt.laidUpDays, r.head + ' / ' + r.days + ' days');
+  const wm = r.marks.find(k => k.kind === 'wound'), sm = r.marks.find(k => k.kind === 'scar' && k.id === hurt.injury.id);
+  ok('  his HITPOINTS bar: the fresh wound\'s mark with its days left, and no injury panel (rule 582)', !!wm && wm.days === hurt.laidUpDays && !r.panel, JSON.stringify(wm) + ' / panel ' + r.panel);
   const fw = LI.freshNow(hurt.injury.id, hurt.laidUpDays, hurt.laidUpDays);
-  ok('  today\'s fresh wound, the mark\'s own temporary injury, its debuff a red down arrow a stat, the clinic\'s after beside it (rules 234(d), 241(c))', fw ? r.fresh.indexOf(fw.name.toUpperCase()) >= 0 && r.arrows >= Object.keys(fw.effects).length && r.after : true, (r.fresh || 'none').slice(0, 80) + ' / ' + r.arrows + ' arrows');
-  ok('  the mark is a scar for life by the wiki\'s name, and the card lists no penalty from it (rule 304(b))', r.mark.indexOf('SCARS FOR LIFE: ' + hurt.injury.name.toUpperCase()) >= 0, r.mark.slice(0, 90));
+  ok('  today\'s fresh wound, the mark\'s own temporary injury, said by name in its one line with what it costs now (rules 234(d), 582)', fw ? !!wm && wm.say.toLowerCase().indexOf(fw.name.toLowerCase()) === 0 && wm.pen.length >= Object.keys(fw.effects).length : true, wm ? wm.say + ' / ' + wm.pen.join(',') : 'none');
+  ok('  the mark is a scar for life by the wiki\'s name, its line no penalty (rule 304(b))', !!sm && /a scar for life\.$/.test(sm.say) && sm.say.toLowerCase().indexOf(hurt.injury.name.toLowerCase()) === 0, sm ? sm.say : JSON.stringify(r.marks));
   ok('  the one pain line is PEOPLE\'s, from that injury', r.pain.indexOf(LI.painLine(hurt.injury.id)) >= 0, r.pain.slice(0, 60));
-  const lv = 1, price = Math.max(1, Math.round(20 * hurt.laidUpDays * (1 + (lv - 1) * 0.2) / 10));
-  ok('  the clinic\'s price to halve the days', r.clinic.indexOf(String(price) + ' batteries') >= 0, r.clinic);
+  ok('  no clinic line on the crew screen (rule 582(b): the clinic\'s card is the town\'s)', !r.clinic);
   ok('*** and the next fight GETS him (the company the fight is handed) ***', r.inCo);
   const ref = await p.evaluate(() => ({ post: (window.__rosterLog || []).filter(x => x.act === 'refused').length, hand: (JSON.parse(localStorage.getItem('bohemia.company.line.v1') || '{}').bench || []).length }));
   ok('nothing refuses him and nobody waits on a bench', ref.post === 0 && ref.hand === 0, 'refused ' + ref.post + ', bench ' + ref.hand);
   await p.screenshot({ path: proofShot(path.join(ROOT, 'slices/vote/RUN2_THE_HURT_AFTER_10_10.png')) });
   /* the clock heals him */
   await p.evaluate(() => window.postMessage({ type: 'BOHEMIA_DAY', days: 1 }, '*')); await p.waitForTimeout(200);
-  const d1 = await p.evaluate(() => { const c = document.getElementById('card'); return { head: c.querySelector('.hurtbox b').textContent, days: +(((c.querySelector('.hurtbox .injc [data-when="now"] [data-days]') || {}).dataset) || {}).days }; });
-  ok('a day on the clock takes a day off the wound', d1.head === 'HURT, STILL FIGHTING' && d1.days === hurt.laidUpDays - 1, JSON.stringify(d1));
+  const d1 = await p.evaluate(() => { const k = document.querySelector('#card .injmarks .injmark[data-kind="wound"]'); return { days: k ? +k.dataset.days : null }; });
+  ok('a day on the clock takes a day off the wound', d1.days === hurt.laidUpDays - 1, JSON.stringify(d1));
   const kept = await p.evaluate(n => { BohemiaRosterScreen.open({}); const m = BohemiaRosterScreen.state.crew.find(x => x.name === n); return m.hurt.days; }, hurt.name);
   ok('  and it keeps when the screen opens again', kept === hurt.laidUpDays - 1);
   await p.evaluate(n => BohemiaRosterScreen.dayPassed(n), hurt.laidUpDays);
-  const back = await p.evaluate(i => { const s = BohemiaRosterScreen.state; BohemiaRosterScreen.open({ select: s.crew[i].name }); return { inLine: s.front.concat(s.back).indexOf(i) >= 0, head: (document.querySelector('#card .hurtbox b') || {}).textContent, mark: (document.querySelector('#card .hurtbox .injlife') || {}).textContent || '' }; }, r.i);
-  ok('at zero the wound has closed, he is still in the line, and the mark never clears', back.inLine && back.head === 'HEALED, SCARRED' && back.mark.indexOf(hurt.injury.name.toUpperCase()) >= 0, back.head + ' / in line ' + back.inLine + ' / ' + back.mark.slice(0, 40));
+  const back = await p.evaluate(i => { const s = BohemiaRosterScreen.state; BohemiaRosterScreen.open({ select: s.crew[i].name }); const ks = [...document.querySelectorAll('#card .injmarks .injmark')]; return { inLine: s.front.concat(s.back).indexOf(i) >= 0, wound: ks.some(k => k.dataset.kind === 'wound'), scars: ks.filter(k => k.dataset.kind === 'scar').map(k => k.dataset.id) }; }, r.i);
+  ok('at zero the wound has closed, he is still in the line, and the mark never clears', back.inLine && !back.wound && back.scars.indexOf(hurt.injury.id) >= 0, JSON.stringify(back));
   /* a dead man leaves */
   const dead = await p.evaluate(() => { const s = BohemiaRosterScreen.state, m = s.crew.find(x => !x.main && !x.mark && !x.dead) || s.crew.find(x => !x.main && !x.dead); BohemiaRosterScreen.afterFight([{ name: m.name, dead: true, xpGained: 0 }]);
     const i = s.crew.indexOf(m); return { inLine: s.front.concat(s.back).indexOf(i) >= 0, inCo: BohemiaRosterScreen.company().some(x => x.name === m.name), name: m.name }; });

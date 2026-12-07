@@ -12,7 +12,9 @@
      C3 PAY (a real press on Treat): the batteries go down by the price; his wound's days left are exactly half, and its debuff
         half for them (engine/bohemia_long_injury.js freshNow); his mark for life untouched; Treat is spent
      C3b ONE HALVING (rule 241(b)): after the press the doc says he walks out with you; his card says TREATED, no second Treat
-     C4 THE CREW CARD MATCHES: the crew screen's card shows the same days and the same halved arrows, and says the clinic already cut it
+     C4 THE CREW SCREEN MATCHES: RE-AIMED 12/7 (UI THIRTEEN, VAMILY rule 582: 'Why is this hurt shit so fucking large... no one gives
+        a fuck'): the crew screen's card is gone; his wound is a mark on his HITPOINTS bar, so the mark carries the same days and the same
+        halved penalties the clinic left (no clinic line on the crew screen, rule 582(b)); the clinic's own card above is untouched
      C5 nothing threw
    node gates/the_clinic_halves_both_gate.js */
 'use strict';
@@ -86,12 +88,11 @@ async function run(b, profile) {
   await r.waitForTimeout(500);
   const crew = await r.evaluate((a) => { const S = BohemiaRosterScreen.state; let i = S.crew.findIndex(m => BohemiaCondition.canon(m.name, m.main) === a.MAN);
     if (i < 0) { const m = S.crew.filter(x => !x.main)[0]; m.name = a.MAN; i = S.crew.indexOf(m); }
-    BohemiaRosterScreen.open({ select: S.crew[i].name }); const c = document.querySelector('#card .hurtbox');
-    return { i, head: c ? (c.querySelector('b') || {}).textContent : null, clinic: c ? (c.querySelector('.clinic') || {}).textContent : null }; }, { MAN });
-  const ccard = await r.evaluate(READ_CARD, '#card .hurtbox .injc');
-  ok(P + 'C4 THE CREW CARD MATCHES: the same days and the same halved arrows the clinic left, and that the clinic already cut it',
-    !!ccard && crew.head === 'HURT, STILL FIGHTING' && ccard.now.days === shown && JSON.stringify(ccard.now.chips.map(c => c.stat + c.value)) === JSON.stringify(card.after.chips.map(c => c.stat + c.value)) && /already cut the wound in half/.test(crew.clinic || ''),
-    crew.head + ' / ' + JSON.stringify(ccard && ccard.now.chips.map(c => c.stat + c.value)) + ' / ' + crew.clinic);
+    BohemiaRosterScreen.open({ select: S.crew[i].name, view: 'man' }); const c = document.getElementById('card'), k = c.querySelector('[data-stat="hp"] .injmark[data-kind="wound"], [data-raise="hp"] .injmark[data-kind="wound"]');
+    return { i, days: k ? +k.dataset.days : null, pen: k ? JSON.parse(k.dataset.pen || '[]') : null, say: k ? k.dataset.say : null, panel: !!c.querySelector('.hurtbox, .injc'), clinic: /clinic/i.test(c.textContent) }; }, { MAN });
+  ok(P + 'C4 THE CREW SCREEN MATCHES (rule 582): his HITPOINTS mark has the same days and the same halved penalties the clinic left, no panel, no clinic line',
+    crew.days === shown && JSON.stringify(crew.pen) === JSON.stringify(card.after.chips.map(c => c.stat + c.value)) && !crew.panel && !crew.clinic,
+    JSON.stringify(crew) + ' / the clinic left ' + JSON.stringify(card.after.chips.map(c => c.stat + c.value)));
   ok(P + 'C5 nothing threw', errs.length === 0, errs.slice(0, 2).join(' | ') || 'no errors');
   await ctx.close();
 }

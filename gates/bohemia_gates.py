@@ -11630,6 +11630,14 @@ GATES = [
      "(its game files hash as when it was asked, its song in the rotation, its words line in its data, no newer redo, no stand-in); "
      "T1 the real tab draws exactly his cards; T2 its header says the whole backlog; P1-P6 planted on copies, each red "
      "(records/BOHEMIA_VOTE_ONE_ONLY_HIS_LOOKS_AND_SOUNDS_12_7_26.md). A red S4: python3 tools/bohemia_vote_sort.py --stale. About 30 s", True),
+    ('AN INJURY IS A SMALL MARK', ['node', 'gates/an_injury_is_a_small_mark_gate.js'],
+     "UI THIRTEEN gate 12/7, VAMILY rule 582(c) (Paolo 12/7, his TOBIAS PIKE: 'Why is this hurt shit so fucking large, why does it take "
+     "any UI, wtf, no one gives a fuck'). MEASURED BEFORE: the HURT, STILL FIGHTING card 366 x 248 px, 29% of the glass. The demo on the "
+     "published tree, a new game, the second man struck down twice by the fight's own end call, the phone's CREW, at a phone upright, "
+     "his glass 390 x 664 and a cheap laptop: M1 no injury panel on STATS or INVENTORY; M2 his wound one mark on his HITPOINTS row with "
+     "its days, each scar one mark, none bigger than his stat icon; M3 a real tap says one plain line on the glass, clear of the phone, "
+     "picking no stat; a scar is for life; M4 no dev text; M5 his face's beads clear of his name; M6 nothing threw. PLANTED: the old card "
+     "put back, M1 red (records/BOHEMIA_UI_THIRTEEN_AN_INJURY_IS_A_SMALL_MARK_12_7_26.md). Green at registration 32/0, about 3 minutes", True),
     ('ONE COMPARE IN THE SHOP', ['node', 'gates/one_compare_in_the_shop_gate.js'],
      "UI THIRTEEN gate 12/7, VAMILY rule 583(c) (Paolo 12/7, his smith: 'every time I shop to compare how it is compared to the other "
      "items on my team, it's always fucked up on the bottom of the screen. Sometimes it's not, sometimes it is'). MEASURED BEFORE: the "

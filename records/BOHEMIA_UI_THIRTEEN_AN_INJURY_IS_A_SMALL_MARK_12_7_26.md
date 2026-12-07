@@ -52,3 +52,19 @@ PLANTED: the old card put back turns M1 red.
 
 [bb Battle Brothers: an injury is a status icon on the man's card; the tooltip says what and how long]
 [analog horror: a field medic's tag stapled to the edge of a chart, one word and a number in grease pencil]
+
+## s5 THE RESULT (built after s1 to s4 were committed, 74f2c8c33)
+- slices/bohemia_injury_card.js: marks(doc, inj) and line(inj, id), from the injuryOf the clinic reads (one place; the clinic's own
+  card untouched). A wound is a 12 px drop of dried blood and its days as a number; a scar a 12 px stitched cut. Measured at 390 x 844:
+  the wound's mark 19 x 12 px, each scar 12 x 12, on a 14 px bar; his stat icon is 24.
+- slices/BOHEMIA_ROSTER_SCREEN.html: hurtMarks() puts the tag at the end of his HITPOINTS bar, on STATS and on the level-up's pick
+  (a tap on the mark says its line and never picks the stat: measured, the level-up's picks unchanged after the tap); the card, its
+  clinic line, clinicPrice() and besidePhone() are gone; a tap on HITPOINTS says what his knockdowns took ('Hitpoints 47, 3 gone for
+  good'); his face's beads sit under the wound's days, the name label now '.cell>b' (the same in slices/bohemia_ui_materials.js) so
+  the beads keep their red; the crew screen links THE STANDARD for the marks' tokens.
+- The lines, as he reads them: 'Pierced chest: 6 days, wind -20%.' / 'Broken elbow joint: a scar for life.' (draft:true).
+- AFTER, the same walk: no panel at a phone, his glass (390 x 664) and a laptop; the board
+  records/target/UI13_AN_INJURY_IS_A_SMALL_MARK_12_7.webp (before at a phone and a laptop, after at all three).
+- Gate AN INJURY IS A SMALL MARK in the suite (see its file for the legs); re-aimed: ROSTER HURT, THE CLINIC HALVES BOTH C4,
+  STRUCK DOWN's picture. ROSTER HURT's own setup is red the same on untouched main (its fight's struck man is not on the standalone
+  crew screen), named for RUN TWO.

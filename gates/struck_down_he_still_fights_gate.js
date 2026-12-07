@@ -273,7 +273,7 @@ async function run(profile) {
       let kf = null; for (let i = 0; i < 60 && !kf; i++) { await d.page.waitForTimeout(250);
         for (const x of d.page.frames().filter(x => /ROSTER_SCREEN/.test(x.url()))) if (await x.evaluate(() => !!(window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready)).catch(() => false)) { kf = x; break; } }
       if (kf) { await d.page.waitForTimeout(1200);
-        await kf.evaluate((K) => { const S = BohemiaRosterScreen.state, i = S.crew.findIndex(m => BohemiaCondition.canon(m.name, m.main) === K); if (i >= 0) BohemiaRosterScreen.open({ select: S.crew[i].name }); const h = document.querySelector('#card .hurtbox'); if (h) h.scrollIntoView({ block: 'center' }); }, K);
+        await kf.evaluate((K) => { const S = BohemiaRosterScreen.state, i = S.crew.findIndex(m => BohemiaCondition.canon(m.name, m.main) === K); if (i >= 0) BohemiaRosterScreen.open({ select: S.crew[i].name }); const h = document.querySelector('#card .injmarks'); if (h) h.scrollIntoView({ block: 'center' }); }, K);
         await d.page.waitForTimeout(700); await d.page.screenshot({ path: proofShot(path.join(ROOT, 'records/target/injury_card_after_three_knockdowns_phone_11_3.png')) }); }
       try { await d.page.evaluate(() => { try { BohemiaCrewDoor.close(); } catch (e) {} }); } catch (_e) {}
       await d.page.waitForTimeout(400);

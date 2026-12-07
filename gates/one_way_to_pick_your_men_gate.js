@@ -44,8 +44,8 @@ console.log('A  THE SOURCE');
 const PK = rd('slices/bohemia_man_picker.js'), MAT = rd('slices/bohemia_ui_materials.js'), AR = rd('slices/bohemia_arena_town.js'), SET = rd('slices/BOHEMIA_SETTLEMENT_SCREEN.html');
 ok('A1 the one picker exists and its look is written once for the crew screen\'s line and the picker',
   /root\.BohemiaManPicker = \{ draw: draw, cell: cell/.test(PK) && /function manCellCss\(S\)/.test(MAT) && /manCellCss\('html\[data-bm-roster\] '\)/.test(MAT) && /SETTLE_CSS \+ manCellCss\('html body \.bm-mp '\)/.test(MAT)
-  && /\['tray', 1, manCells\('\.cell'\)/.test(MAT) && /\['tin', 0\.6, manCells\('\.cell\.full'\)/.test(MAT) && /\['receipt', 0\.5, manCells\('\.cell b'\)/.test(MAT)
-  && !/'html\[data-bm-roster\] \.cell(\.full|\.sel|\.over| b| i\.up)?\{/.test(MAT), 'slices/bohemia_man_picker.js, slices/bohemia_ui_materials.js manCellCss and manCells');
+  && /\['tray', 1, manCells\('\.cell'\)/.test(MAT) && /\['tin', 0\.6, manCells\('\.cell\.full'\)/.test(MAT) && /\['receipt', 0\.5, manCells\('\.cell>b'\)/.test(MAT)   /* UI THIRTEEN 12/7 (rule 582): the cell's own name label, '.cell>b', so a man's knockdown beads (b inside his injury tag) keep their own look */
+  && !/'html\[data-bm-roster\] \.cell(\.full|\.sel|\.over| b|>b| i\.up)?\{/.test(MAT), 'slices/bohemia_man_picker.js, slices/bohemia_ui_materials.js manCellCss and manCells');
 const owed = [];
 SCREENS.forEach(s => { if (s.through) return; owed.push(s); });
 const thru = SCREENS.filter(s => s.through).every(s => /BohemiaManPicker\.draw\(/.test(rd(s.file)) || /window\.BohemiaManPicker/.test(rd(s.file)));
