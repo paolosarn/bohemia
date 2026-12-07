@@ -4,89 +4,89 @@
  "instrument": "tools/bohemia_first_load.js readOnce: a fresh browser, cold cache, no service worker, served like GitHub Pages, nobody touching the glass",
  "throttle": 4,
  "lingerMs": 20000,
- "taken": "2026-12-07T01:32:22.585Z",
+ "taken": "2026-12-07T01:42:40.430Z",
  "demo": {
-  "stamp": "DEMO - BUILD 12/7a - THE ALPHA OPENS ON VOTE",
-  "hash": "a3f42a66"
+  "stamp": "DEMO - BUILD 12/7e - THE ALPHA OPENS ON VOTE",
+  "hash": "dd4e9f32"
  },
  "median": {
-  "titleMs": 1430.1,
-  "doorMs": 16948,
-  "bytesBeforeDoor": 8652784,
-  "bytesAfterDoor": 4859531,
-  "filesAfterDoor": 203
+  "titleMs": 1528.9,
+  "doorMs": 16707.2,
+  "bytesBeforeDoor": 8701486,
+  "bytesAfterDoor": 4870331,
+  "filesAfterDoor": 202
  },
  "spread": {
   "titleMs": [
-   1232,
-   1524.9
+   1357.9,
+   1746.5
   ],
   "doorMs": [
-   15595.4,
-   25557.4
+   16362.5,
+   25759.3
   ]
  },
  "readings": [
   {
-   "titleMs": 1524.9,
-   "buttonsMs": 2441.6,
-   "doorMs": 25557.4,
-   "firstPaintMs": 2048,
-   "bytesBeforeDoor": 8983351,
-   "bytesAfterDoor": 4543658,
-   "filesAfterDoor": 183,
-   "bytesAll": 13527009,
+   "titleMs": 1410.3,
+   "buttonsMs": 2276.9,
+   "doorMs": 25759.3,
+   "firstPaintMs": 1788,
+   "bytesBeforeDoor": 9006797,
+   "bytesAfterDoor": 6639851,
+   "filesAfterDoor": 191,
+   "bytesAll": 15646648,
    "twice": 0,
    "errors": 0
   },
   {
-   "titleMs": 1379.3,
-   "buttonsMs": 2212.6,
-   "doorMs": 15595.4,
-   "firstPaintMs": 1860,
-   "bytesBeforeDoor": 8652784,
-   "bytesAfterDoor": 6951892,
+   "titleMs": 1746.5,
+   "buttonsMs": 2663.1,
+   "doorMs": 16362.5,
+   "firstPaintMs": 2212,
+   "bytesBeforeDoor": 8724206,
+   "bytesAfterDoor": 4828048,
+   "filesAfterDoor": 202,
+   "bytesAll": 13552254,
+   "twice": 0,
+   "errors": 0
+  },
+  {
+   "titleMs": 1357.9,
+   "buttonsMs": 2224.4,
+   "doorMs": 16707.2,
+   "firstPaintMs": 1792,
+   "bytesBeforeDoor": 8659660,
+   "bytesAfterDoor": 4812073,
+   "filesAfterDoor": 207,
+   "bytesAll": 13471733,
+   "twice": 0,
+   "errors": 0
+  },
+  {
+   "titleMs": 1557.1,
+   "buttonsMs": 2390.3,
+   "doorMs": 16439.8,
+   "firstPaintMs": 1944,
+   "bytesBeforeDoor": 8659008,
+   "bytesAfterDoor": 6965503,
    "filesAfterDoor": 215,
-   "bytesAll": 15604676,
+   "bytesAll": 15624511,
    "twice": 0,
    "errors": 0
   },
   {
-   "titleMs": 1232,
-   "buttonsMs": 2281.9,
-   "doorMs": 16948,
-   "firstPaintMs": 1800,
-   "bytesBeforeDoor": 8627379,
-   "bytesAfterDoor": 4859531,
-   "filesAfterDoor": 203,
-   "bytesAll": 13486910,
-   "twice": 0,
-   "errors": 0
-  },
-  {
-   "titleMs": 1430.1,
-   "buttonsMs": 2296.6,
-   "doorMs": 16846,
-   "firstPaintMs": 1932,
-   "bytesBeforeDoor": 8643776,
-   "bytesAfterDoor": 4807227,
-   "filesAfterDoor": 203,
-   "bytesAll": 13451003,
-   "twice": 0,
-   "errors": 0
-  },
-  {
-   "titleMs": 1507.7,
-   "buttonsMs": 2474.5,
-   "doorMs": 19240.4,
-   "firstPaintMs": 1956,
-   "bytesBeforeDoor": 8717330,
-   "bytesAfterDoor": 4866851,
-   "filesAfterDoor": 212,
-   "bytesAll": 13584181,
+   "titleMs": 1528.9,
+   "buttonsMs": 2462.2,
+   "doorMs": 18244.9,
+   "firstPaintMs": 1964,
+   "bytesBeforeDoor": 8701486,
+   "bytesAfterDoor": 4870331,
+   "filesAfterDoor": 202,
+   "bytesAll": 13571817,
    "twice": 0,
    "errors": 0
   }
  ],
- "line": "THE DEMO (DEMO - BUILD 12/7a - THE ALPHA OPENS ON VOTE, demo a3f42a66): title 1.4 s, the door (NEW GAME ready) 16.9 s on the 4x phone profile, median of 5 (15.6 to 25.6); 8.3 MB before the door, 4.6 MB in 203 files in the 20 s after it."
+ "line": "THE DEMO (DEMO - BUILD 12/7e - THE ALPHA OPENS ON VOTE, demo dd4e9f32): title 1.5 s, the door (NEW GAME ready) 16.7 s on the 4x phone profile, median of 5 (16.4 to 25.8); 8.3 MB before the door, 4.6 MB in 202 files in the 20 s after it."
 }

@@ -2609,6 +2609,11 @@ one find a spot paid back in town out of YOUR mouth. Gate SCAVENGE ON THE DIAL 2
 The whole block: handoffs/SCAVENGE.md.
 [bb Battle Brothers settles a search inside an event by a hidden roll; here the roll is his thumb on the beat.]
 [analog horror: the house's needle is one torch beam in a dark room; the detector a bare tone that fills in to a held note.]
+RUN EIGHT (run-eight-01gkdyuu): 12/7 LATEST -- BUILD 12/7e - THE ALPHA OPENS ON VOTE, BUILT, NOT YET SEEN (rule 579, ask row 1005):
+opening the alpha lands on VOTE at once (lit from the first paint), with no title, no door, no NEW GAME or CONTINUE and no game booting
+behind it (before: the city frame in 0.7 to 1.6 s, 14 game files, the door 15 s and more); the game loads only when he taps RUN (its own
+door, then BEGIN, and he stays on RUN); the demo unchanged. One owner, engine/bohemia_workshop.js. The checkers tap RUN first
+(tools/bohemia_open_the_game.js). Gate THE ALPHA OPENS ON VOTE 31/0. The whole block: handoffs/RUN_EIGHT.md.
 RUN SEVEN (run-seven-01gkdyuv): 11/7 LATEST -- BUILD 11/7c - EVERYONE IN THE FIGHT HOLDS, BUILT, NOT YET SEEN (rule 413(h)-(k), rule
 381, ask line 476): after a retreat the job's band (raiders, thieves, a patrol crew) walked onto his block and rode under him across the
 map (its red count under his feet, his clue) and the town never opened. Now every retreat holds everyone in or near the fight (every band,
