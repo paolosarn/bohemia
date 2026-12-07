@@ -16,8 +16,10 @@
      P4 COLOUR BY TINT (518(b)): a darker skin darkens the skin and nothing else, a darker hair the hair and nothing else, and the
         man's outline is the same pixel for pixel (a tint, never a render per colour)
      P5 A PART CHANGES HIS HEAD, NEVER HIS BODY: two cuts give two heads and the same coat and boots below the collar
-     P6 SMALL (518(e), rule 512): the whole kit under 8 MB; one made man loads under 2 MB; a page with no made man asks the kit for
-        nothing at all
+     P6 SMALL (518(e), rule 512): one made man loads under 2 MB, measured on the HEAVIEST man the shelf can make (the base, the
+        biggest cut, beard and mark: HAIR FOUR 12/7, it was one light man); the whole shelf under 10 MB (it was 8: HAIR FOUR's five
+        cuts took it past, and CHARACTER ELEVEN wrote that the budget be re-read as what one man loads before the shelf grew: a man
+        loads only what he wears, every layer its own file); a page with no made man asks the kit for nothing at all
      P7 THE LEGS ARE PROVEN BY PLANTS: a tint that changes nothing (P4), a kit framed a pixel off (P3), a part with no table (P2),
         an outfit laid on the jacket's own sheets (P8)
      P8 *** THE CLOTHES ARE PARTS *** (CHARACTER ELEVEN, 518(a)): every outfit on the rail (5+) a whole man in every sheet; each
@@ -198,9 +200,12 @@ const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.spl
       ok('*** P9 THE MARKS FACES 1 DRAWS ON THE HEAD ITSELF *** (the broken nose, the cauliflower ear, the clouded eye): each changes his face at 128 (' + mk.map(m => m.id + ' ' + m.face + ' px').join(', ') + ') and nothing below his jaw (' + mk.map(m => m.body && m.body.n > 0 ? Math.round(m.body.at * 100) + '%' : '-').join(', ') + '); the clouded eye is never tinted with his skin (' + (mk[2] && mk[2].tint) + ')',
         mk.every(m => m.there && m.ok && m.face > (m.id === 'clouded_eye' ? 10 : 100) && (m.body.n === 0 || m.body.at < 0.22)) && mk[2].tint === 'none', JSON.stringify(mk));
     }
-    const one = ['base.webp', 'base_face.webp'].concat(['temple_taper', 'full_beard', 'cheek_scar'].filter(l => K.layers[l]).map(l => [K.layers[l].file, K.layers[l].face_file, K.layers[l].json]).flat())
-      .reduce((s, f) => s + (fs.existsSync(path.join(KIT, f)) ? fs.statSync(path.join(KIT, f)).size : 0), 0);
-    ok('P6 SMALL: the whole kit ' + (bytes / 1e6).toFixed(2) + ' MB (under 8); one made man loads ' + (one / 1e6).toFixed(2) + ' MB (under 2)', bytes < 8e6 && one < 2e6);
+    const sz = f => (fs.existsSync(path.join(KIT, f)) ? fs.statSync(path.join(KIT, f)).size : 0);
+    const lay = l => [K.layers[l].file, K.layers[l].face_file, K.layers[l].json].reduce((s, f) => s + sz(f), 0);
+    const heaviest = row => (K.rows[row] || []).filter(l => K.layers[l]).sort((a, b2) => lay(b2) - lay(a))[0];
+    const big = ['hair', 'beard', 'mark'].map(heaviest).filter(Boolean);
+    const one = sz('base.webp') + sz('base_face.webp') + big.reduce((s, l) => s + lay(l), 0);
+    ok('P6 SMALL: the heaviest made man (' + big.join(', ') + ') loads ' + (one / 1e6).toFixed(2) + ' MB (under 2); the whole shelf ' + (bytes / 1e6).toFixed(2) + ' MB (under 10)', bytes < 10e6 && one < 2e6);
     ok('nothing threw in the page', !errs.length, errs.slice(0, 2).join(' | '));
   } catch (e) { ok('the gate ran', false, String(e && e.stack || e).slice(0, 300)); }
   await b.close(); srv.close(); done();

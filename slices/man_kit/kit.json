@@ -1005,12 +1005,56 @@
    "json": "fauxhawk_wolf_cut.json",
    "frames": 440,
    "face_frames": 7
+  },
+  "emo_side_part": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "EMO SIDE PART",
+   "file": "emo_side_part.webp",
+   "face_file": "emo_side_part_face.webp",
+   "json": "emo_side_part.json",
+   "frames": 440,
+   "face_frames": 7
+  },
+  "side_swoop": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "SIDE SWOOP",
+   "file": "side_swoop.webp",
+   "face_file": "side_swoop_face.webp",
+   "json": "side_swoop.json",
+   "frames": 440,
+   "face_frames": 7
+  },
+  "scene_chop": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "SCENE CHOP",
+   "file": "scene_chop.webp",
+   "face_file": "scene_chop_face.webp",
+   "json": "scene_chop.json",
+   "frames": 440,
+   "face_frames": 7
+  },
+  "straight_curtain": {
+   "row": "hair",
+   "tint": "hair",
+   "label": "STRAIGHT CURTAIN",
+   "file": "straight_curtain.webp",
+   "face_file": "straight_curtain_face.webp",
+   "json": "straight_curtain.json",
+   "frames": 440,
+   "face_frames": 7
   }
  },
  "rows": {
   "hair": [
    "own",
    "fauxhawk_wolf_cut",
+   "emo_side_part",
+   "side_swoop",
+   "scene_chop",
+   "straight_curtain",
    "temple_taper",
    "coil_crown",
    "layered_fall",
@@ -1405,7 +1449,7 @@
   "strap_up",
   "strap_down"
  ],
- "bytes": 7764499,
+ "bytes": 8656270,
  "outfits": [
   {
    "id": "jacket",

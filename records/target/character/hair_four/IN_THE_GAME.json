@@ -1,7 +1,7 @@
 {
  "fauxhawk_wolf_cut": {
   "tapped": true,
-  "line": "LEATHER JACKET · TAN SKIN · FAUXHAWK WOLF CUT · BROWN HAIR · NO BEARD",
+  "line": "LEATHER JACKET \u00b7 TAN SKIN \u00b7 FAUXHAWK WOLF CUT \u00b7 BROWN HAIR \u00b7 NO BEARD",
   "first_tiles": [
    "buzz",
    "bald",
@@ -17,6 +17,78 @@
    "records/target/character/hair_four/IN_THE_GAME_fauxhawk_wolf_cut_front.png",
    "records/target/character/hair_four/IN_THE_GAME_fauxhawk_wolf_cut_side.png",
    "records/target/character/hair_four/IN_THE_GAME_fauxhawk_wolf_cut_back.png"
+  ]
+ },
+ "emo_side_part": {
+  "tapped": true,
+  "line": "LEATHER JACKET \u00b7 TAN SKIN \u00b7 EMO SIDE PART \u00b7 DYED BLACK HAIR \u00b7 NO BEARD",
+  "first_tiles": [
+   "buzz",
+   "bald",
+   "own",
+   "fauxhawk_wolf_cut",
+   "emo_side_part",
+   "side_swoop",
+   "scene_chop",
+   "straight_curtain"
+  ],
+  "errors": [],
+  "shots": [
+   "records/target/character/hair_four/IN_THE_GAME_emo_side_part.webp"
+  ]
+ },
+ "side_swoop": {
+  "tapped": true,
+  "line": "LEATHER JACKET \u00b7 TAN SKIN \u00b7 SIDE SWOOP \u00b7 BLACK HAIR \u00b7 NO BEARD",
+  "first_tiles": [
+   "buzz",
+   "bald",
+   "own",
+   "fauxhawk_wolf_cut",
+   "emo_side_part",
+   "side_swoop",
+   "scene_chop",
+   "straight_curtain"
+  ],
+  "errors": [],
+  "shots": [
+   "records/target/character/hair_four/IN_THE_GAME_side_swoop.webp"
+  ]
+ },
+ "scene_chop": {
+  "tapped": true,
+  "line": "LEATHER JACKET \u00b7 TAN SKIN \u00b7 SCENE CHOP \u00b7 AUBURN HAIR \u00b7 NO BEARD",
+  "first_tiles": [
+   "buzz",
+   "bald",
+   "own",
+   "fauxhawk_wolf_cut",
+   "emo_side_part",
+   "side_swoop",
+   "scene_chop",
+   "straight_curtain"
+  ],
+  "errors": [],
+  "shots": [
+   "records/target/character/hair_four/IN_THE_GAME_scene_chop.webp"
+  ]
+ },
+ "straight_curtain": {
+  "tapped": true,
+  "line": "LEATHER JACKET \u00b7 TAN SKIN \u00b7 STRAIGHT CURTAIN \u00b7 BLACK HAIR \u00b7 NO BEARD",
+  "first_tiles": [
+   "buzz",
+   "bald",
+   "own",
+   "fauxhawk_wolf_cut",
+   "emo_side_part",
+   "side_swoop",
+   "scene_chop",
+   "straight_curtain"
+  ],
+  "errors": [],
+  "shots": [
+   "records/target/character/hair_four/IN_THE_GAME_straight_curtain.webp"
   ]
  }
 }
