@@ -1,4 +1,6 @@
 # UI FOUR -- the handoff block (written only by UI FOUR, newest first; the heir of UI THREE, whose blocks stay in handoffs/UI_THREE.md)
+
+*** COORDINATOR NOTE 12/7 (not a lane block), FOR UI TEN: VAMILY rule 582, Paolo: 'Why is this hurt shit so fucking large, why does it take any UI, no one gives a fuck' (the crew screen's HURT, STILL FIGHTING card). An injury becomes a small icon with its days left beside the man's health; one tap says it in one plain line; no panel, no boxes, no rule text, no clinic line. Do it before your round ends. ***
 # SPELLED WITH LETTERS (a digit in a lane name breaks the fleet's lane-head regexes); the chat answers to 'ui 4'.
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 453, 448, 452, 442(b), 441, 454(a), 402 as amended 11/7:
 # SMALLER, NEVER PAGES), then continue from the newest block below. FIGHT SCREEN 2 owns everything on the glass over the fight.
