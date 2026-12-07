@@ -2131,7 +2131,7 @@
       }
       var strip = doc.getElementById('shopfaces');
       if (strip && strip !== st.strip && !growing && tp && tp.inSheet && shown(strip) && !LIVE.some(function (x) { return x.how === 'real' && x.el === body; }))
-        realMorph({ id: 'strip', kind: 'piece', small: true, el: strip, dir: 'in', from: tp.box });
+        realMorph({ id: 'strip', kind: 'piece', el: strip, dir: 'in', from: tp.box });   /* UI THIRTEEN 12/7 (rule 583): no longer 'small: true': the man strip of six faces is now every man a row (a crew of twenty is a tenth of the glass and more), so the layer's own size rule picks its time; four poses in 300 ms were drawn as one jump */
       st.strip = strip;
     }).observe(body, { childList: true, subtree: true });
   }
