@@ -1,0 +1,39 @@
+{
+ "cut": "SIDE SWOOP",
+ "tag": "side_swoop",
+ "bank": {
+  "ramp": "H_BLK",
+  "vol": 0,
+  "side": 0.4,
+  "front": 0.3,
+  "shape": "short and choppy, a long side fringe over one eye"
+ },
+ "worn_by": "Colorful, Anarchists, Reds, Network; the young",
+ "model": "records/character/rig/barber_side_swoop.glb",
+ "body": "records/character/rig/barberbody.glb (LOOKS Body in the bank's WRAPPED BOOTS)",
+ "zcap": 1.0,
+ "head": "PORTRAIT's starred head (tools/bohemia_portrait_the_head_from_the_model.py, imported)",
+ "bone": "Skeleton_neck_joint_2",
+ "hair_palette": [
+  "cloth_black",
+  1
+ ],
+ "hair_rgb": [
+  29,
+  27,
+  27
+ ],
+ "skin_rgb": [
+  158,
+  118,
+  89
+ ],
+ "model_top_m": 1.5411,
+ "body_top_m": 1.5283,
+ "real_height_for_rig": 1.7344,
+ "pieces": {
+  "barber_side_swoop_cap": 221378,
+  "barber_side_swoop_bang": 6608,
+  "barber_side_swoop_back": 79328
+ }
+}

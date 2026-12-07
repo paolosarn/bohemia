@@ -65,6 +65,13 @@ def parts():
     return out
 
 
+def takes():
+    """HAIR 4's takes (rule 580: two or three takes of the same cut in the VOTE tab): rendered on his man like a part, for the
+    card's pictures only; never in the maker's rows (the first take is the cut in the book, the one worn meanwhile)"""
+    import bohemia_character_hair_four as H4
+    return [(H4.CUTS[t]['tag'], t, 'take') for t in H4.TAKES]
+
+
 def glb_of(layer):
     return os.path.join(RIG, 'kit_part_%s.glb' % layer)
 
@@ -165,7 +172,7 @@ def bpy_merge(out, only):
     names = set(o.name for o in base)
     bobj = dict((o.name, o) for o in base if o.type == 'MESH')
     made = {}
-    for layer, name, row in parts():
+    for layer, name, row in parts() + takes():
         if layer != 'own' and layer not in only: continue
         p = glb_of(layer)
         if not os.path.exists(p): print('MISSING', layer); continue
@@ -304,6 +311,150 @@ def marks(workers=1, only=('broken_nose', 'cauliflower_ear', 'clouded_eye'), tag
         render_layers(list(only), clips, run, por, workers)
 
 
+def hair(workers=4, only=None, tag='hair4'):
+    """HAIR 4 (12/7, rules 595 and 596): the new cuts as layers on YOU's base, the way the marks went in (no re-pack of the
+    parts already in the kit): each part built by the barber's own build() on his body, then the fight's run with the face for
+    the cuts and their takes, and the idle's run for the cuts the maker wears"""
+    import bohemia_character_hair_four as H4
+    cuts = [H4.CUTS[n]['tag'] for n in H4.ORDER if not only or H4.CUTS[n]['tag'] in only]
+    tk = [H4.CUTS[t]['tag'] for t in H4.TAKES if not only or H4.CUTS[t]['tag'] in only]
+    t0 = time.time(); procs = []
+    names = dict((H4.CUTS[n]['tag'], n) for n in H4.ORDER + H4.TAKES)
+    todo = [l for l in cuts + tk if not os.path.exists(glb_of(l))]
+    while todo or procs:
+        while todo and len(procs) < workers:
+            l = todo.pop(0)
+            procs.append((l, subprocess.Popen([BPY, os.path.abspath(__file__), 'one', l, names[l]], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)))
+        time.sleep(0.5)
+        for l, p in list(procs):
+            if p.poll() is not None: procs.remove((l, p)); print('built' if os.path.exists(glb_of(l)) else 'FAILED', l, flush=True)
+    print('parts %.0fs' % (time.time() - t0), flush=True)
+    # first the stills and the face for every cut and take (the VOTE card's pictures, minutes), then the fight's motion and
+    # the idle for the cuts the maker wears (the takes ride the card only, so they never pay for 200 frames of motion)
+    if os.environ.get('BOHEMIA_HAIR_STILLS', '1') == '1': render_layers(cuts + tk, [('Stand', 1)], tag + '_stills', True, workers)
+    runs_ = os.environ.get('BOHEMIA_HAIR_RUNS', 'fight,idle').split(',')   # the two can run side by side on spare cores
+    if cuts and os.environ.get('BOHEMIA_HAIR_MOTION', '1') == '1':
+        if 'fight' in runs_: render_layers(cuts, FIGHT_CLIPS, tag + '_fight', False, workers)   # the kit's own two runs' clip lists, Stand first (the frame)
+        if 'idle' in runs_: render_layers(cuts, [('Stand', 1), ('IdleBare', idle_keys())], tag + '_idle', False, workers)
+
+
+def verify(layer='shag', tag='verify'):
+    """the proof that a layers-only run is framed as the kit: a cut already IN the kit, rendered again by this chain (the same
+    base, his own hair for the frame), must give back the kit's own pixels for it: the share of its drawn pixels that match
+    (the eight stills), and the best shift (it must be 0, 0)"""
+    import base64, struct
+    import numpy as np
+    from PIL import Image
+    if not os.path.exists(glb_of(layer)): run([BPY, os.path.abspath(__file__), 'one', layer, dict((l, n) for l, n, r in parts())[layer]], glb_of(layer))
+    render_layers([layer], [('Stand', 1)], tag, False, 1)
+    K = json.load(open(os.path.join(OUT, 'kit.json'))); BB = K['body_box']; L = json.load(open(os.path.join(OUT, K['layers'][layer]['json'])))
+    A = np.asarray(Image.open(os.path.join(OUT, K['layers'][layer]['file'])).convert('RGBA')); cells = base64.b64decode(L['cells'])
+    out = {}
+    for f in FACINGS:
+        i = K['body_frames'].index(f); ax, ay, w, h, ox, oy = struct.unpack('<6H', cells[i * 12:i * 12 + 12])
+        kit = np.zeros((BB[3] - BB[1], BB[2] - BB[0]), bool); kit[oy:oy + h, ox:ox + w] = A[ay:ay + h, ax:ax + w, 3] > 0
+        raw = np.asarray(Image.open(os.path.join(RENDERS, tag, 'L_' + layer, 'raw_%s.png' % f)).convert('RGBA'))[..., 3] > 127
+        best = None
+        for dx in range(-2, 3):
+            for dy in range(-2, 3):
+                r_ = raw[BB[1] + dy:BB[3] + dy, BB[0] + dx:BB[2] + dx]
+                s_ = (r_ & kit).sum() / max(1, (r_ | kit).sum())
+                if best is None or s_ > best[0]: best = (round(float(s_), 4), dx, dy)
+        out[f] = best
+    print('VERIFY', layer, json.dumps(out), flush=True)
+    return out
+
+
+def grow_face_box(K, out, top):
+    """THE FACE BOX GROWS UP, NOTHING MOVES (HAIR 4, 12/7: the fauxhawk's ridge stands 7 px over the face box every part was
+    cut to): the box's top goes up to `top` and every face cell already in the kit (the base's, each outfit's, each layer's,
+    the tiles') moves down by the same amount in the box's own coordinates, so each piece lands on the very screen pixels it did"""
+    import base64, struct
+    dy = K['face_box'][1] - top
+    if dy <= 0: return 0
+    def shift(b64):
+        b = bytearray(base64.b64decode(b64))
+        for i in range(0, len(b), 12):
+            c = list(struct.unpack('<6H', bytes(b[i:i + 12])))
+            if c[2]: c[5] += dy
+            b[i:i + 12] = struct.pack('<6H', *c)
+        return base64.b64encode(bytes(b)).decode()
+    K['base']['face_cells'] = shift(K['base']['face_cells'])
+    for o in K.get('outfits') or []:
+        if o.get('face_cells'): o['face_cells'] = shift(o['face_cells'])
+    if K.get('tiles'): K['tiles']['cells'] = shift(K['tiles']['cells'])
+    for l, L in K['layers'].items():
+        jf = os.path.join(out, L['json'])
+        if not os.path.exists(jf): continue
+        J = json.load(open(jf)); J['face_cells'] = shift(J['face_cells']); json.dump(J, open(jf, 'w'))
+    K['face_box'] = [K['face_box'][0], top, K['face_box'][2], K['face_box'][3]]
+    K['face_box_grown'] = dict(by=dy, why="HAIR 4's fauxhawk ridge stands over the old box's top; every face cell moved down by the same, so nothing on screen moved")
+    print('FACE BOX grown up by %d px: %s' % (dy, K['face_box']), flush=True)
+    return dy
+
+
+def pack_hair(tag='hair4', first=True, out=None, with_takes=False, only=None):
+    """the new cuts into the kit as it is: each layer cut to the kit's own body and face boxes (what falls outside is counted
+    and printed; it must be nothing), packed the kit's way, its row the hair's; with first, they stand at the head of the hair
+    row after his own (his 'immediately': the first tiles he sees at the mirror)"""
+    import numpy as np
+    from PIL import Image
+    OUT_ = out or OUT   # a copy of the kit (the VOTE card's takes are packed into a copy, never into the game's)
+    K = json.load(open(os.path.join(OUT_, 'kit.json')))
+    BB, FB, BODY, FACE = K['body_box'], K['face_box'], K['body_frames'], K['face_frames']
+    runs = [os.path.join(RENDERS, r) for r in sorted(os.listdir(RENDERS)) if r.startswith(tag) and os.path.isdir(os.path.join(RENDERS, r))]
+    # a layers-only run writes no rig.json (the base is not rendered); the frame is proved instead by `verify`: a cut already in
+    # the kit, rendered by this chain, must land on the kit's own pixels
+    def read(sub, fr):
+        p = next((q for q in (os.path.join(r, sub, 'raw_%s.png' % fr) for r in runs) if os.path.exists(q)), None)
+        if not p: return None
+        a = np.asarray(Image.open(p).convert('RGBA')).copy(); op = a[..., 3] > 127; a[..., 3] = np.where(op, 255, 0); a[~op] = 0
+        return a
+    lost = {}
+    def piece(a, box, key):
+        if a is None: return (None, 0, 0)
+        c = a[box[1]:box[3], box[0]:box[2]]; out_ = int((a[..., 3] > 0).sum() - (c[..., 3] > 0).sum())
+        if out_: lost[key] = lost.get(key, 0) + out_
+        ys, xs = np.nonzero(c[..., 3])
+        if not len(ys): return (None, 0, 0)
+        return (c[ys.min():ys.max() + 1, xs.min():xs.max() + 1].copy(), int(xs.min()), int(ys.min()))
+    # the box's top: no new face may lose a pixel over it (a ridge, a stacked crown)
+    todo_ = [l for l, n, r in parts() + (takes() if with_takes else []) if r in ('hair', 'take') and any(os.path.isdir(os.path.join(x, 'L_' + l)) for x in runs)]
+    tops = []
+    for l in todo_:
+        for fr in FACE:
+            a_ = read('L_' + l, fr)
+            if a_ is not None:
+                ys = np.nonzero(a_[..., 3].any(1))[0]
+                if len(ys): tops.append(int(ys.min()))
+    if tops and min(tops) < FB[1]:
+        grow_face_box(K, OUT_, min(tops)); FB = K['face_box']
+    new = []
+    for l, n, r in parts() + (takes() if with_takes else []):
+        r = 'hair' if r == 'take' else r
+        if r != 'hair' or not any(os.path.isdir(os.path.join(x, 'L_' + l)) for x in runs): continue
+        if only and l not in only: continue
+        if not with_takes:   # the game's kit takes a cut whole or not at all: every body and face frame rendered
+            gone = [fr for fr in BODY + FACE if not any(os.path.exists(os.path.join(x, 'L_' + l, 'raw_%s.png' % fr)) for x in runs)]
+            if gone: print('NOT WHOLE, LEFT OUT', l, len(gone), 'frames missing, e.g.', gone[:3], flush=True); continue
+        cl = _atlas([piece(read('L_' + l, fr), BB, l) for fr in BODY], os.path.join(OUT_, '%s.webp' % l))
+        fc = _atlas([piece(read('L_' + l, fr), FB, l + ' face') for fr in FACE], os.path.join(OUT_, '%s_face.webp' % l), 512, 96)
+        missing = [fr for fr, c in zip(BODY, cl) if not c[2]]
+        json.dump(dict(cells=_b64(cl), face_cells=_b64(fc)), open(os.path.join(OUT_, '%s.json' % l), 'w'))
+        K['layers'][l] = dict(row=r, tint=LAYER_TINT.get(l, TINT[r]), label=_label(n), file='%s.webp' % l, face_file='%s_face.webp' % l,
+                              json='%s.json' % l, frames=sum(1 for c in cl if c[2]), face_frames=sum(1 for c in fc if c[2]))
+        if l in K['rows'][r]: K['rows'][r].remove(l)
+        new.append(l)
+        print('HAIR', l, K['layers'][l]['frames'], 'body frames', K['layers'][l]['face_frames'], 'face frames', 'missing', len(missing), flush=True)
+    row = K['rows']['hair']; at = (row.index('own') + 1) if (first and 'own' in row) else len(row)
+    K['rows']['hair'] = row[:at] + new + row[at:]
+    K['version'] = 'kit-12-7'
+    K['lost_outside_the_boxes'] = dict(K.get('lost_outside_the_boxes') or {}, **lost)
+    K['bytes'] = sum(os.path.getsize(os.path.join(OUT_, f)) for f in os.listdir(OUT_))
+    json.dump(K, open(os.path.join(OUT_, 'kit.json'), 'w'), indent=1)
+    print('PACKED HAIR: %d cuts, %.2f MB, lost outside the boxes %s' % (len(new), K['bytes'] / 1e6, lost), flush=True)
+
+
 def render_layers(layers, clips, run_dir, portrait, workers=1):
     """layers on YOU's base with no base pass (the kit's base is rendered and packed): the same model, so the same frame"""
     h = json.load(open(os.path.join(ROOT, 'records/target/portrait/rig/crew/you/rig.json')))['real_dims_m'][2]
@@ -313,7 +464,7 @@ def render_layers(layers, clips, run_dir, portrait, workers=1):
         if not deal[w]: continue
         glb = os.path.join(RIG, 'kit_%s_w%d.glb' % (run_dir, w)); code = os.path.join(OUTD, 'worker_%d.py' % w)
         open(code, 'w').write(rig_code(glb, OUTD, h, clips, portrait))
-        env = dict(os.environ, BOHEMIA_KIT_LAYERS=','.join(deal[w]), BOHEMIA_KIT_BASE='0', BOHEMIA_RIG_THREADS='1')
+        env = dict(os.environ, BOHEMIA_KIT_LAYERS=','.join(deal[w]), BOHEMIA_KIT_BASE='0', BOHEMIA_RIG_THREADS=os.environ.get('BOHEMIA_KIT_THREADS', '1'))
         sh = '%s %s merge %s %s; %s %s' % (BPY, os.path.abspath(__file__), glb, ','.join(deal[w]), BPY, code)
         procs.append(subprocess.Popen(['bash', '-c', sh], cwd=ROOT, env=env, stdout=open(os.path.join(OUTD, 'worker_%d.log' % w), 'w'), stderr=subprocess.STDOUT))
     for p in procs: p.wait()
@@ -817,6 +968,12 @@ if __name__ == '__main__':
     elif cmd == 'outfits': outfits(int(sys.argv[2]) if len(sys.argv) > 2 else 4, sys.argv[3].split(',') if len(sys.argv) > 3 else None)
     elif cmd == 'marks': marks(int(sys.argv[2]) if len(sys.argv) > 2 else 1, *([sys.argv[3].split(','), sys.argv[4]] if len(sys.argv) > 4 else []))
     elif cmd == 'pack-more': pack_more()
+    elif cmd == 'hair': hair(int(sys.argv[2]) if len(sys.argv) > 2 else 4, sys.argv[3].split(',') if len(sys.argv) > 3 else None)
+    elif cmd == 'pack-hair': pack_hair(only=sys.argv[2].split(',') if len(sys.argv) > 2 else None)
+    elif cmd == 'verify': verify(*sys.argv[2:3])
+    elif cmd == 'layers':   # layers <run_dir> <layer,layer> <Clip:k,Clip:k> [portrait]: one job of a split render (12/7, HAIR 4)
+        render_layers(sys.argv[3].split(','), [(c.split(':')[0], int(c.split(':')[1])) for c in sys.argv[4].split(',')], sys.argv[2], len(sys.argv) > 5, 1)
+    elif cmd == 'pack-takes': pack_hair(out=sys.argv[2], with_takes=True)   # into a COPY of the kit: the VOTE card's pictures
     elif cmd == 'merge': bpy_merge(sys.argv[2], sys.argv[3].split(',') if len(sys.argv) > 3 and sys.argv[3] else [])
     elif cmd == 'build': build(int(sys.argv[2]) if len(sys.argv) > 2 else 4)
     elif cmd == 'parts': print('\n'.join('%-22s %-28s %s' % p for p in parts()))

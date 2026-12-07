@@ -1,0 +1,39 @@
+{
+ "cut": "STRAIGHT CURTAIN",
+ "tag": "straight_curtain",
+ "bank": {
+  "ramp": "H_BLK",
+  "vol": 0,
+  "side": 1.2,
+  "front": 0.46,
+  "shape": "long and straight to the chest, a blunt heavy fringe"
+ },
+ "worn_by": "Church, Caravans, Network, Homeless",
+ "model": "records/character/rig/barber_straight_curtain.glb",
+ "body": "records/character/rig/barberbody.glb (LOOKS Body in the bank's WRAPPED BOOTS)",
+ "zcap": 1.0,
+ "head": "PORTRAIT's starred head (tools/bohemia_portrait_the_head_from_the_model.py, imported)",
+ "bone": "Skeleton_neck_joint_2",
+ "hair_palette": [
+  "cloth_black",
+  1
+ ],
+ "hair_rgb": [
+  29,
+  27,
+  27
+ ],
+ "skin_rgb": [
+  158,
+  118,
+  89
+ ],
+ "model_top_m": 1.541,
+ "body_top_m": 1.5283,
+ "real_height_for_rig": 1.7343,
+ "pieces": {
+  "barber_straight_curtain_cap": 221138,
+  "barber_straight_curtain_fringe": 7218,
+  "barber_straight_curtain_curtain": 439334
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "fauxhawk_wolf_cut": {
+  "tapped": true,
+  "line": "LEATHER JACKET · TAN SKIN · FAUXHAWK WOLF CUT · BROWN HAIR · NO BEARD",
+  "first_tiles": [
+   "buzz",
+   "bald",
+   "own",
+   "fauxhawk_wolf_cut",
+   "temple_taper",
+   "coil_crown",
+   "layered_fall",
+   "dry_taper"
+  ],
+  "errors": [],
+  "shots": [
+   "records/target/character/hair_four/IN_THE_GAME_fauxhawk_wolf_cut_front.png",
+   "records/target/character/hair_four/IN_THE_GAME_fauxhawk_wolf_cut_side.png",
+   "records/target/character/hair_four/IN_THE_GAME_fauxhawk_wolf_cut_back.png"
+  ]
+ }
+}

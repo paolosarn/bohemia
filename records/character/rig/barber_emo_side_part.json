@@ -1,0 +1,39 @@
+{
+ "cut": "EMO SIDE PART",
+ "tag": "emo_side_part",
+ "bank": {
+  "ramp": "H_BLK",
+  "vol": 0,
+  "side": 0.95,
+  "front": 0.3,
+  "shape": "a deep side part, a long bang over one eye, straight to the shoulders"
+ },
+ "worn_by": "Colorful, Anarchists, Homeless, Volunteers; the young",
+ "model": "records/character/rig/barber_emo_side_part.glb",
+ "body": "records/character/rig/barberbody.glb (LOOKS Body in the bank's WRAPPED BOOTS)",
+ "zcap": 1.0,
+ "head": "PORTRAIT's starred head (tools/bohemia_portrait_the_head_from_the_model.py, imported)",
+ "bone": "Skeleton_neck_joint_2",
+ "hair_palette": [
+  "cloth_black",
+  1
+ ],
+ "hair_rgb": [
+  29,
+  27,
+  27
+ ],
+ "skin_rgb": [
+  158,
+  118,
+  89
+ ],
+ "model_top_m": 1.5431,
+ "body_top_m": 1.5283,
+ "real_height_for_rig": 1.7367,
+ "pieces": {
+  "barber_emo_side_part_cap": 221378,
+  "barber_emo_side_part_bang": 8546,
+  "barber_emo_side_part_fall": 304512
+ }
+}

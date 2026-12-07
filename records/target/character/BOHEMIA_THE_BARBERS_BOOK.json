@@ -554,6 +554,101 @@
    "renders": "records/target/character/barber/razor_lines",
    "card": "character-hair-three-battle-brothers-range-11-3",
    "his_vote": null
+  },
+  {
+   "name": "FAUXHAWK WOLF CUT",
+   "tag": "fauxhawk_wolf_cut",
+   "worn_by": "Anarchists, Colorful, Volunteers, Blues; the runway",
+   "made_by": "CHARACTER 12/7 (HAIR 4)",
+   "held": false,
+   "held_why": null,
+   "colour": [
+    "clay_mustard",
+    0
+   ],
+   "short": false,
+   "balding": false,
+   "takes": [
+    "FAUXHAWK WOLF CUT B",
+    "FAUXHAWK WOLF CUT C"
+   ],
+   "renders": "records/target/character/barber/fauxhawk_wolf_cut",
+   "card": "character-hair-four-fauxhawk-wolf-cut-12-7",
+   "his_vote": null
+  },
+  {
+   "name": "EMO SIDE PART",
+   "tag": "emo_side_part",
+   "worn_by": "Colorful, Anarchists, Homeless, Volunteers; the young",
+   "made_by": "CHARACTER 12/7 (HAIR 4)",
+   "held": false,
+   "held_why": null,
+   "colour": [
+    "cloth_black",
+    1
+   ],
+   "short": false,
+   "balding": false,
+   "takes": [
+    "EMO SIDE PART B"
+   ],
+   "renders": "records/target/character/barber/emo_side_part",
+   "card": "character-hair-four-emo-side-part-12-7",
+   "his_vote": null
+  },
+  {
+   "name": "SIDE SWOOP",
+   "tag": "side_swoop",
+   "worn_by": "Colorful, Anarchists, Reds, Network; the young",
+   "made_by": "CHARACTER 12/7 (HAIR 4)",
+   "held": false,
+   "held_why": null,
+   "colour": [
+    "cloth_black",
+    1
+   ],
+   "short": false,
+   "balding": false,
+   "takes": [],
+   "renders": "records/target/character/barber/side_swoop",
+   "card": "character-hair-four-side-swoop-12-7",
+   "his_vote": null
+  },
+  {
+   "name": "SCENE CHOP",
+   "tag": "scene_chop",
+   "worn_by": "Colorful, Anarchists, Caravans; the runway",
+   "made_by": "CHARACTER 12/7 (HAIR 4)",
+   "held": false,
+   "held_why": null,
+   "colour": [
+    "clay_mustard",
+    0
+   ],
+   "short": false,
+   "balding": false,
+   "takes": [],
+   "renders": "records/target/character/barber/scene_chop",
+   "card": "character-hair-four-scene-chop-12-7",
+   "his_vote": null
+  },
+  {
+   "name": "STRAIGHT CURTAIN",
+   "tag": "straight_curtain",
+   "worn_by": "Church, Caravans, Network, Homeless",
+   "made_by": "CHARACTER 12/7 (HAIR 4)",
+   "held": false,
+   "held_why": null,
+   "colour": [
+    "cloth_black",
+    1
+   ],
+   "short": false,
+   "balding": false,
+   "takes": [],
+   "renders": "records/target/character/barber/straight_curtain",
+   "card": "character-hair-four-straight-curtain-12-7",
+   "his_vote": null
   }
  ],
  "face_shapes": [
@@ -4002,7 +4097,7 @@
   ]
  },
  "count": {
-  "cuts": 33,
+  "cuts": 38,
   "face_shapes": 21,
   "facial_hair": 12,
   "marks": 9,
@@ -4015,6 +4110,6 @@
   "trousers": 45,
   "shoes": 40,
   "kit": 68,
-  "heads": 6586272
+  "heads": 7584192
  }
 }
