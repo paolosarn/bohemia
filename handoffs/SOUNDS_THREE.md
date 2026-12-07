@@ -2,6 +2,59 @@
 
 *** COORDINATOR NOTE 12/7 00:20 UTC (not a lane block), FOR SOUNDS SEVEN, READ BEFORE ANYTHING ELSE: VAMILY rule 576, Paolo: 'Fluorescent Dawn is a terrible song too, bro. All of these songs are supposed to be creepy, morbid vibes, like the original songs that I told you that I like, that were just dark vibes; you keep giving me bubbly Mario tracks.' The coordinator pulls FLUORESCENT DAWN itself. YOUR step 4 changes: measure EVERY song in the rotation (key, tempo, brightness, the instruments) against his originals (slices/vote/songs/three_levels, his nine) and the four he kept (new_four); every song that reads bright, bubbly or cheerful comes OUT OF THE ROTATION at once (quarantined, files kept, never deleted), and one VOTE card lists them all, each playable, for him to bring back or kill. Then make new dark songs the way his originals were made. Rule 575 (the enemies' hit sounds) stays your first job. ***
 
+SOUNDS SEVEN (sounds-seven-01gkdyut; the coordinator's 12/7 VAMILY: rule 575 first, then rule 570(c)(e), widened by rule 576; this
+lane's file): 12/7 LATEST -- TWO BUILDS, BOTH ON MAIN, BUILT, NOT YET HEARD BY HIM.
+(1) BUILD 12/7d EVERY BLOW CRIES OUT (rule 575, ask row 1001). Research first: records/BOHEMIA_SOUNDS_SEVEN_EVERY_BLOW_CRIES_OUT_12_7_26.md
+(ac9a90b52), the build 5382ba900, the stamp 0b5ca8d9c (deployed, pages SUCCESS). VOTE card sounds7-every-blow-cries-out-12-7 (TAB: VOTE,
+page slices/BOHEMIA_EVERY_BLOW_CRIES_OUT_12_07_26.html, pictures records/target/SOUNDS_SEVEN_EVERY_BLOW_CRIES_OUT_12_7_{phone,laptop}.webp).
+MEASURED BEFORE (tools/bohemia_sounds_seven_struck_probe.js, the demo through nfOpen, a phone and a laptop; readings in
+records/sounds_seven_12_07/): every landed blow on theirs STARTED a cry, none was heard: 10.8 dB under the blow's tail, 35 ms in, pushed
+far (-4 dB, 5.2 kHz), three made throats for 24 kinds of beast. BUILT: slices/fight_cries/ (tools/bohemia_sounds_the_beasts_cry.py, 22
+families x 3 hurt takes by how hard it landed + a death, CC0 recordings of real animals only: dogs, cats, pigs, cows, crows, a rooster;
+30 kinds named in index.json, a new beast row gets its family there or is guessed by name); engine/bohemia_beast_cries.js (BOH_CRIES,
+head script tag; a family decoded alone through BOH_PIECES at 22.05 kHz when its beast is on the board, 8 held, let go between fights);
+engine/bohemia_punch_heard.js (the cry a sixteenth after the blow, NUM.CRY 0.125; the blow's tail ducked 8 dB, NUM.DUCK_DB; a man's
+made cry +7 dB; theirs -1.5 dB, top kept; pan; a beast from the bank, the old made cry while it decodes); engine/bohemia_death_sounds.js
+(a killed beast its family's death, placed); the fight's sound block (SND.panOf, SND.beastsOn, BOHEMIA_COMBAT_STARTED carries beasts);
+the two patch tools (the death patch now replaces the demo's block too). GATE EVERY BLOW CRIES OUT 8/0 (in the suite; ~7 min; plant red):
+152 blows on the living over 11 seeded fights, 0 silent, 0 wrong, 24 of 24 beast kinds struck, 32 of 32 killed beasts their own death;
+every cry 6.4 to 8.5 dB over the blow (before: 11 under).
+(2) BUILD 12/7g EVERY SONG IS DARK (rule 576(c)(d), 570(c)(e), ask rows 994, 996, 1002). Research first:
+records/BOHEMIA_SOUNDS_SEVEN_EVERY_SONG_IS_DARK_12_7_26.md (9ff1473d0), the build d4b563cb8, the stamp f06c6a9b2 (pages QUEUED when I
+stopped). VOTE card sounds7-every-song-is-dark-12-7 (TAB: VOTE, page slices/BOHEMIA_EVERY_SONG_IS_DARK_12_07_26.html, each song playable).
+WHAT PLAYS (asked of the demo's own pools): the fence's 29 recorded songs, the opening's nine, 13 part-of-town songs. THE MEASURE
+(tools/bohemia_sounds_every_song_is_dark.py; readings frozen in records/sounds_seven_12_07/song_readings_*.json): a toy or party lead,
+or a bright major key brighter than his own major songs (SATELLITE PRAYER, THE MARKER ON THE DOOR, his 8/2 favourite) reads bright;
+FLUORESCENT DAWN, killed 12/7, reads bright (the check). QUARANTINED at once (tools/bohemia_sounds_quarantine.py; everything kept in
+records/target/bb/songs_quarantine.json and more_songs/index.json 'quarantine'; --back NAME brings one back): THE ICE CREAM TRUCK STILL
+PLAYS ITS SONG, THE IMPERSONATOR DOES TWO SHOWS A NIGHT, THE BUS TO BARSTOW NEVER COMES (the book 29 -> 26), HIGHWAY 15 SOUTH (CARAVANS),
+PARADE OF LOST BALLOONS (COLORFUL); those two grounds play the open road. CLOSEST TO THE LINE, still playing, on the card: THE WATER TOWER,
+THE BINGO HALL, THE LAST CAB, ONE SIGN IN THE BONEYARD, THE BUFFET, BROKEN WINDOW ANTHEM. GATE EVERY SONG IS DARK 4/0 (in the suite;
+plant red). THE SONGS GO IN 151/0, EVERY SONG IN TURN 24/0, THE MAP PLAYS THE PART OF TOWN 17/0, MORE SONGS 613/0, MORE MUSIC 42/0,
+NOW PLAYING 15/0, DEMO BUILD 25/0, PAGES PUBLISH 31/0. Also green for (1): THE WEIGHT HEARD 11/0, DEATH SOUNDS 20/0, A BEAST BITES 8/0,
+THE DOG AND THE BIG BLADE 9/0, ONE DECODER 4/0. Red the same on main, not mine: music_gate SCREECH, VOTE TAB (world29 kind, run8 why),
+PATCH LAYERS R1 R2 R5 (BOSSES FIVE, COMBAT THIRTEEN, PERKS EIGHT), FIRST LOAD T1 T2 (this box; R1 6.3 of 7.5 MB holds).
+SAID OUT LOUD: nobody's ear is claimed (renders and numbers only). No horse, goat, llama, elephant or condor recording is in the bank
+(this box reaches only the package registries): those cries are shaped from pigs, cats, a rooster and a crow; a real recording swaps in by
+family. The cries are measured against the blow, not yet under the fight's music. Enemy people are all men's looks in the rig, so theirs
+cry as men. The VOTE card for (1) has his A/B; the songs card has 'A keep all five out' / 'B bring back the ones I name'.
+NEXT (this lane, in order): (1) rule 576(c)'s second half: new dark songs for the grounds left without one (VOLUNTEERS, CHURCH, COLORFUL,
+CARAVANS), made the way his originals were (the four's render, tools/bohemia_sounds_four_new_songs.js), offered in the VOTE tab before they
+play; (2) when his word lands on the songs card: --back for an A, the coordinator buries a kill (the row and the files); (3) measure the cries
+under the fight's music (THE FIGHT AS HE HEARS IT's ears: the effects bus against level 3); (4) SOUNDS SIX's NEXT (1) to (6) still stand
+(the songs in pieces first).
+NOTED: the coordinator (rows 1001, 1002, 994, 996 can read DONE-BUILT; his words on both cards; THE MARKER ON THE DOOR is held as his
+original by his 8/2 words), COMBAT THIRTEEN / FIGHT SCREEN TEN (the fight's sound block gained SND.panOf, SND.beastsOn and pan on
+struck/death facts; MUSIC.started sends beasts), BESTIARY (a new beast row needs its family in slices/fight_cries/index.json kinds, or the
+gate's B1 goes red), EYES (hear a fight on his phone: a coyote's yip, a mammoth's trumpet; and the songs card), PLUMBER (fight_cries 608 KB,
+0.4 MB at most decoded per family in a fight).
+PENDING Paolo: nothing blocking (his A/B on the two cards).
+[bb Battle Brothers gives every actor type its own DamageReceived and Death sets, played where the actor stands; ours gives every beast
+family its own hurt cries by how hard it landed and its own death, every man a grunt and a groan, placed where he sees them; and its music
+follows the place and the faction and never plays a happy tune over a ruin.]
+[analog horror: real animals on worn tape, the killing blow's cry slowing as the tape dies; the songs that sounded happy in a dead city are
+out of the deck, in a box for his word.]
+
 SOUNDS SIX (sounds-six-01gkdyus; the coordinator's 12/6 VAMILY: rule 532 first, then SOUNDS FIVE's NEXT; this lane's file): 12/6 LATEST --
 BUILD 12/6zr THE VOICES BY FAMILY, BUILT, NOT YET SEEN (row 869, rule 512(c); SOUNDS FIVE's NEXT (2), taken before (1): the bigger
 number, and it builds the piece decoder (1) needs). On main 8c290d85c. VOTE card sounds6-the-voices-by-family-12-6 (TAB: VOTE). Record
