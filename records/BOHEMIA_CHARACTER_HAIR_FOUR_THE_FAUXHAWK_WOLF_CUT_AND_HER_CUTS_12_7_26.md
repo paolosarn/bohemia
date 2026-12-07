@@ -5,9 +5,9 @@ for girls and stuff... I need all my fiance's hairstyles. There's one like that,
 THE RESEARCH, written and pushed first (rule 556): records/BOHEMIA_CHARACTER_HAIR_FOUR_RESEARCH_12_7_26.md (1b2d4bacf).
 TAB: RUN (any town's barber: Sit in the chair, The mirror, HAIR; or NEW GAME's chair: HAIR). VOTE: one card per cut, its
 takes on it (character-hair-four-<cut>-12-7). Never a person's likeness: these are cuts (596(c)).
-SHIPPED IN TWO (rule 461(c), each cut the moment it is whole): BUILD 12/7n THE FAUXHAWK WOLF CUT (465a68bdb, his 'immediately':
-the whole kit's motion for one cut is 464 frames, so it went first with every core); her four follow in the next build, their
-renders queued behind it (s3).
+SHIPPED IN TWO (rule 461(c), each cut the moment it is whole): BUILD 12/7n THE FAUXHAWK WOLF CUT (465a68bdb, da0fa257d; his
+'immediately': the whole kit's motion for one cut is 464 frames, so it went first with every core), then BUILD 12/7o HER CUTS:
+THE EMO SIDE PART AND THREE MORE (b5fc5535c).
 
 ## 1. WHAT IS NEW, FIVE CUTS AND SIX TAKES (tools/bohemia_character_hair_four.py)
 Sculpted in 3D on PORTRAIT's starred head by the barber's own build(), HAIR 1's method and HAIR 2's and 3's hands, plus one new
@@ -56,10 +56,17 @@ hood; its pieces were narrowed, set at two depths and its hem cut by hand.
   carry-walk key at NW, a swing key at N, a fall key at S) lose 1 to 4 px of the ridge's tip over the kit's body box (40 px in
   all); the fight draws a man inside YOU's own cell (COMBAT's, 144 x 161), whose top sits 2 px under that box, so growing the
   kit's box would change nothing the fight shows: left, and named here.
+- MEASURED, HER FOUR IN THE KIT: EMO SIDE PART, SIDE SWOOP, SCENE CHOP, STRAIGHT CURTAIN, 440 body frames and 7 face frames
+  each, none missing, nothing outside the boxes; the shelf 7.76 -> 8.66 MB. THE MAN IS PARTS P6 re-read the way CHARACTER
+  ELEVEN wrote it should be before the shelf grew: one made man under 2 MB, now measured on the HEAVIEST man the shelf can make
+  (it was one light man), the whole shelf under 10 MB (was 8); a man loads only what he wears.
+- THE ROW: his own, then FAUXHAWK WOLF CUT, EMO SIDE PART, SIDE SWOOP, SCENE CHOP, STRAIGHT CURTAIN, then the 33 before them;
+  41 tiles fit a phone's glass (THE MAKER PLAYERS LOVE C4).
 - SEEN IN THE REAL GAME, on a phone (390 x 844): a town, the barber, Sit in the chair, The mirror, HAIR: the fauxhawk is the
   fourth tile (after BUZZ, BALD and his own), one tap puts it on, the line under the tiles says FAUXHAWK WOLF CUT, the mirror's
   man and the face beside him wear it: records/target/character/hair_four/IN_THE_GAME_fauxhawk_wolf_cut.webp (front, side, a
-  quarter from the back).
+  quarter from the back); her four the same way, records/target/character/hair_four/IN_THE_GAME_<cut>.webp (the line names the
+  cut and its colour, the mirror's man and his face wear it).
 - THE PORTRAIT WEARS THE HAIRCUT THE BODY IS WEARING: the face he talks with is the kit's face frames of the same model (the
   crew card, the talking head), so a cut on his body is on his face, the mouths included.
 

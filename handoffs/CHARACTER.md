@@ -1,6 +1,6 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
-HAIR FOUR (the CHARACTER lane's hair; the coordinator's VAMILY 12/7, rules 595 and 596, ask rows 1034-1036; rules 30, 556, 565, 580): 12/7 LATEST -- *** SHIPPED BUILD 12/7n THE FAUXHAWK WOLF CUT (465a68bdb; rule 595): at the barber's mirror and NEW GAME's chair, the first new HAIR tile; three takes on its VOTE card. HER FOUR (rule 596: EMO SIDE PART, SIDE SWOOP, SCENE CHOP, STRAIGHT CURTAIN) BUILT AND RENDERING, ship next. *** ***
+HAIR FOUR (the CHARACTER lane's hair; the coordinator's VAMILY 12/7, rules 595 and 596, ask rows 1034-1036; rules 30, 556, 565, 580): 12/7 LATEST -- *** SHIPPED BUILD 12/7n THE FAUXHAWK WOLF CUT (465a68bdb, da0fa257d; rule 595) AND BUILD 12/7o HER CUTS: THE EMO SIDE PART AND THREE MORE (b5fc5535c; rule 596: EMO SIDE PART, SIDE SWOOP, SCENE CHOP, STRAIGHT CURTAIN): at the barber's mirror and NEW GAME's chair, the first five tiles after his own; five VOTE cards, the takes on each. *** ***
 TAB: RUN (any town's barber: Sit in the chair, The mirror, HAIR: the new cuts stand first after his own; or NEW GAME's chair: HAIR).
 VOTE: one card a cut, its takes as the options (character-hair-four-<cut>-12-7), the first take worn meanwhile.
 Research first (rule 556): records/BOHEMIA_CHARACTER_HAIR_FOUR_RESEARCH_12_7_26.md (1b2d4bacf, before any build). Ship record:
@@ -15,7 +15,7 @@ in; grows the face box up when a cut stands over it and moves every face cell al
 screen), `pack-takes <copy>` (the takes into a COPY of the kit for the cards only). Cards: tools/bohemia_character_hair_four_card.js
 (the game's compositor on the made man), tools/bohemia_character_hair_four_register.py, tools/bohemia_character_hair_four_photos.js
 (the real alpha: a town, the barber, the chair, The mirror, HAIR, one tap; phone 390x844).
-NUMBERS: the fauxhawk in the kit 440 body frames + 7 face, none missing; kit 7.60 -> 7.76 MB (P6's 8); her four push it past 8 (about 8.7): P6 re-read as CHARACTER ELEVEN named it ('what one made man loads', under 2 MB) when they land. 4 of 440 frames lose 1-4 px of the ridge tip over the body box; the fight's YOU cell is lower, so nothing to gain.
+NUMBERS: each of the five in the kit 440 body frames + 7 face, none missing; the shelf 7.60 -> 8.66 MB; THE MAN IS PARTS P6 re-read as CHARACTER ELEVEN named it: one made man under 2 MB measured on the HEAVIEST man (was one light man), the whole shelf under 10 MB (was 8). The HAIR row: own, the five, the 33. 41 tiles fit a phone. 4 of 440 frames lose 1-4 px of the ridge tip over the body box; the fight's YOU cell is lower, so nothing to gain.
 PROOF: pictures from the real alpha on a phone, records/target/character/hair_four/IN_THE_GAME_fauxhawk_wolf_cut.webp; the card sheets HAIR_FOUR_<cut>.webp (+ _TWIN).
 NOT DONE, MEASURED: the valley's people wear none yet (record s6): a rolled person is four surfaces from four render chains (RUN TWO's
 street and walk, ANIMATION's idles, COMBAT's fight sheets), none of their raw renders in the repo; about 25 minutes of four cores a
