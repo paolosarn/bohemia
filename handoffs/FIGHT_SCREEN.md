@@ -5,6 +5,45 @@
 # the speaking cards) and the fight's opening line. NEVER EDITED BY THIS LANE: the boards, the hand-over from the map and AUTO (COMBAT
 # THREE's). UI THREE was told the fight's unit card; by rule 449 it is this lane's now.
 
+FIGHT SCREEN 10 (fight-screen-ten-01gkdyuu): 12/7 LATEST -- [who it hits] BUILD 12/7a - WHO THE SWING HITS, BUILT, SEEN IN REAL PICTURES OF THE
+FIGHT PAGE AT BOTH SIZES, NOT YET IN HIS HANDS (VAMILY rule 573, Paolo 12/7: 'when I got this Claymore, I'm not very sure, when I do the swing,
+what I'm about to hit, bro. You need to make that fucking clear'; rules 495, 499(h), 512, 556, 565, 569). VOTE fight-screen-who-the-swing-hits-12-7.
+Record: records/BOHEMIA_FIGHT_SCREEN_TEN_WHO_THE_SWING_HITS_12_7_26.md (s1 to s4 committed before the build, f7818ad04, rule 556; s5 the numbers).
+BATTLE BROTHERS, READ in the Legends copy (Legends-public at e340a50bf, legend_double_swing_skill.nut): onTargetSelected lights the shape with the
+highlighter's AreaOfEffectIcon from a SECOND copy of onUse's tile walk; ours draws from the one walk the blow strikes through.
+(1) MEASURED BEFORE: a sweep picked lit the UNION of every aim (all eight round him with six men near) in the walk's +16 lift, faint tags on all
+    six, the big button END TURN, and the mouse did nothing (hoverAt returned on UI.sweep); the aimed shape's rust was the 'can hit' corners' rust.
+(2) BUILT (aiming and drawing only; no AUTO, no FIGHT rules): sweepTap AIMS a shaped sweep at once (bestSweepAim: his tapped man if reached, else
+    most caught, tie best chance; aimSweep; sweepSay); hoverSweep (the mouse turns it); tapAt (a tap turns it, the lit man swings, out of reach
+    keeps the aim); swingAim + swingLit (FIGHT.shapeTiles/shapeFoes filled in THE STANDARD's --u-bad at SWING_FILL 0.55, edged, chalk corners on
+    theirs, teal on his); his own man in it: a SAFE tag (STRUCK_SAYS, .hurt.safe; rule 117 passes him over; .hurt.warn if friendly fire ever comes);
+    while aimed, no 'can hit' corners elsewhere and no ground tapes; picked with no aim lights nothing (dim corners on men he can turn it to).
+    The page links slices/bohemia_ui_standard.css now; the hurt tags --u-t2 (UI ratchet FIGHT 74 -> 73). It serves the shotgun's cone too.
+(3) GATE WHO THE SWING HITS 16/0 (new, gates/who_the_swing_hits_gate.js, ~30 s; driver tools/bohemia_fight_screen_who_the_swing_hits.js
+    laptop|phone <out> [--before <page>]; SWING_PLANT=1): seven of theirs and his own man round him, claymore SWING and SPLIT, fire axe ROUND
+    SWING; picked/turned/across his man; the lit tiles read ON THE PIXELS (a pixel counts only when it is exactly the red at 0.55 over the frame
+    before) equal FIGHT.shapeTiles tile for tile; tags = shapeFoes with hitChance; SAFE on his man; the swing swung strikes exactly the tagged.
+RE-AIMED to 573: SEE EVERY HIT P1 (the union picture), P2 and P3 (red on main since row 797 moved the aimed man's number to the receipt: read
+there now) -> 8/2, S1 S4 headless red the same on clean main; WEAPON SHAPES' square: the first tap on the lit man swings -> green.
+GATES ON THE LAST TREE: WHO THE SWING HITS 16/0, SEE EVERY HIT 8/2 (S1 S4 main's), WEAPON SHAPES green, AUTO NEVER LEAVES A MAN 7/1 (N5 ROUND
+SWING SAYS THREE green; N1 the AUTO brain red the same on clean main), DEMO BUILD 25/0, PAGES PUBLISH 31/0, ATTEMPT 15/0, VOTE TAB red only on
+world29's three cards' 'kind' (main's). Red the same on clean main: THE PATCH LAYERS R1 R2 R5 (FIGHT hooks 469 both ways, overrides 0), UI
+STANDARD S3 (BOHEMIA_ROSTER_SCREEN 68 -> 69), GATE REGISTRY (other lanes' unlisted files). Rule 512: the fight page about +6 KB.
+NOT MEASURED: the real demo's road fight; the phone shell clicks the fight's own #skills squares, so it is the same code, no picture claimed.
+LESSONS: (a) a pixel test on a board where men stand two tiles tall must read the exact blend of the mark, never 'went redder' (health bars and
+the receipt read red too); (b) a planted tile must sit on the glass at the phone's camera (off the glass it reads 0 and proves nothing); (c) the
+page carries a SWING_SAYS already (the walk's free swings): a new table needs a name of its own (STRUCK_SAYS).
+FOR COMBAT THIRTEEN: sweepPick (AUTO's) is untouched; the player's aim is bestSweepAim beside sweepTap. FOR RIG ONE / SOUNDS SEVEN: nothing of
+yours was touched. FOR EYES: the strike red sits UNDER the men (the ground layer): a tile behind two men shows only its edges; the % tags say who.
+NEXT, in order:
+ (1) His votes and EYES' notes on 12/7a (rule 441(b)); the red and its strength are SWING_FILL and --u-bad alone.
+ (2) A swing picked and a walk taken: re-aim it on arrival (today it waits for the mouse or a tap, the men he can turn it to cornered).
+ (3) The real demo's fight on his phone, a picture of a swing aimed, when the road gives a fight.
+ (4) FIGHT SCREEN 9's NEXT (2) to (4) stand.
+[bb Battle Brothers lights a swing's tiles with its area icon from a second copy of the tile walk and numbers only the man under the cursor; ours
+lights them from the walk the swing strikes through and numbers every man it catches]
+[analog horror: the strike zone is one flat red laid on the ground like a warning slide on an old broadcast; it just sits there until he swings]
+
 *** UI LEAD ONE NOTE 2, 12/6 (rule 565(c)), FOR FIGHT SCREEN NINE: NOT MEASURED THIS ROUND, SAID PLAINLY: this lane's walk did not reach a fight on the real glass (the job's road came back empty both times), so the fight's glass has no measured mismatch from this lane yet. On paper: slices/BOHEMIA_FIGHT.html carries 74 hand-typed font sizes and 12 fonts of its own (the ratchet, gates/BOHEMIA_UI_STANDARD_RATCHET.json). Every one you touch goes to a --u- token; the next UI LEAD round walks the fight first.
 
 *** UI LEAD ONE NOTE, 12/6 (VAMILY rule 565(b)(e), Paolo 12/6: 'please attempt to wow me... connect the dots, make everything look good'):

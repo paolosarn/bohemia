@@ -20,6 +20,8 @@
     C.forEach(function(r){ var x = r.deref(); if (x && x.width) { try { x.width = 0; x.height = 0; c++; } catch (e) {} } });
     B.length = 0; C.length = 0; window.__FIGHT_LET_GO = { bitmaps: b, canvases: c }; return window.__FIGHT_LET_GO; };
 })();</script>
+<link rel="stylesheet" href="bohemia_ui_standard.css">   <!-- THE STANDARD (rule 565): FIGHT SCREEN TEN 12/7 (rule 573) reads its danger red for the tiles a swing strikes, and the hurt tags its type -->
+
 <script src="../engine/bohemia_money_words.js"></script>
 <script src="bohemia_ui_materials.js"></script>
 <script src="../engine/bohemia_stats.js"></script>  <!-- UI THREE [the stat order], [stats are bars and arrows] (rules 223, 247): the card's eight in his order as bars (__UI_THREE_STATS__ below drawer) -->
@@ -434,9 +436,13 @@ html[data-screen=tablet] #top,html[data-screen=computer] #top{left:50%;right:aut
   background:rgba(46,24,14,.86);border:1px solid #9a5a3a;filter:drop-shadow(rgba(0,0,0,.6) 0px 1px 0px);text-shadow:1px 0 rgba(160,60,40,.45)}
 #winds .wind svg{vertical-align:-1px;margin-right:3px}
 /* THE HURT TAGS (rule 312): what the picked blow does to every man it will catch, before it fires; the receipt the landed number is */
-#hurts .hurt{position:fixed;z-index:3;padding:1px 5px;font-weight:700;font-size:12px;pointer-events:none;color:#7a3d10;white-space:nowrap;
+#hurts .hurt{position:fixed;z-index:3;padding:1px 5px;font-weight:700;font-size:var(--u-t2);pointer-events:none;color:#7a3d10;white-space:nowrap;
   background:var(--mat-receipt,#e2dac6) center/cover;filter:drop-shadow(rgba(0,0,0,.6) 0px 1px 0px);transform:rotate(1.5deg)}
 #hurts .hurt.maybe{opacity:.62}
+/* FIGHT SCREEN TEN (rule 573): his own man inside a swing's tiles, passed over (rule 117: foe only), says SAFE on the board's 'yours'
+   colour; a man of his the swing WOULD strike (none while 117 stands) carries his chance in the danger red */
+#hurts .hurt.safe{color:#10231e;background:#7ea499;letter-spacing:var(--u-track);transform:rotate(-1.5deg)}
+#hurts .hurt.warn{color:#fff3e8;background:var(--u-bad)}
 /* WHOSE TURN, OVER HIM (FIGHT SCREEN 5 12/1): the man acting carries his name on a paper tag, his side's rim under it and a point to his head */
 #turntag{position:fixed;z-index:3;display:none;padding:1px 5px 2px;font-family:var(--face-casing,ui-monospace,monospace);font-size:11px;line-height:13px;letter-spacing:1px;
   pointer-events:none;color:#2a221a;white-space:nowrap;background:var(--mat-receipt,#e2dac6) center/cover;filter:drop-shadow(rgba(0,0,0,.7) 0 1px 0);box-shadow:inset 0 -2px 0 var(--rim,#d9a85a)}
@@ -11051,7 +11057,8 @@ function placeHurts() {
     let el = have[h.id]; delete have[h.id];
     if (!el) { el = document.createElement('div'); el.className = 'hurt'; el.dataset.id = h.id; box.appendChild(el); }
     const txt = h.txt || (h.chance + '% ' + (h.say || '-' + h.hp));   /* ARMORY 2: DISARM takes no health */ if (el.textContent !== txt) el.textContent = txt;
-    el.classList.toggle('maybe', !h.sure); el.classList.toggle('spark', !!h.txt);   /* THE CELL VEST's risk (rule 305) */
+    el.classList.toggle('maybe', !h.sure); el.classList.toggle('spark', !!h.txt && !h.safe);   /* THE CELL VEST's risk (rule 305) */
+    el.classList.toggle('safe', !!h.safe); el.classList.toggle('warn', !!h.warn);   /* FIGHT SCREEN TEN (rule 573): his own man in a swing */
     tagOver(el, v, 4, 0);
   });
   Object.keys(have).forEach(function (k) { have[k].remove(); });
@@ -11989,6 +11996,47 @@ function mkTapeLabel(x, y, text) {
     gx += c * k + gap;
   }
 }
+/* ---------------- WHO THE SWING HITS (FIGHT SCREEN TEN 12/7, VAMILY rule 573, Paolo 12/7: 'when I got this Claymore, I'm not very
+   sure, when I do the swing, what I'm about to hit, bro. You need to make that fucking clear'). Battle Brothers lights a swing's tiles
+   from a second copy of its tile walk (onTargetSelected beside onUse); ours reads the ONE walk the blow strikes through: FIGHT.shapeTiles
+   for the tiles, FIGHT.shapeFoes for the men (FIGHT.sweep and FIGHT.strike strike exactly those). Research and design:
+   records/BOHEMIA_FIGHT_SCREEN_TEN_WHO_THE_SWING_HITS_12_7_26.md ---------------- */
+/* the swing on the board now: a blow or a sweep WITH A SHAPE (the claymore's SWING and SPLIT, the fire axe's ROUND SWING, the sledge's
+   SHATTER, the shotgun's cone, the belt's traverse...) aimed at a man; a one-tile blow is not one */
+function swingAim(u) {
+  const p = UI.pend, t = p && p.target; if (!t || !u || !FIGHT.onField(t)) return null;
+  const s = p.sweep ? FIGHT.sweepSkill(u.weapon, p.sweep) : FIGHT.blowSkill(u, t);
+  return s && FIGHT.shapeOf(s) ? { t: t, s: s } : null;
+}
+/* a colour of THE STANDARD (slices/bohemia_ui_standard.css, rule 565), read off the page once it is there */
+const STD_SEEN = {};
+function stdColour(name) {
+  if (STD_SEEN[name]) return STD_SEEN[name];
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  if (v) STD_SEEN[name] = v; return v || MK.rustLit;
+}
+/* how much of the strike red lies over the ground: enough that the tile is plainly red on sand, asphalt and a roof, little enough
+   that the ground's own marks (a wall's edge, the zone's hatch) still read through it */
+const SWING_FILL = 0.55;
+const STRUCK_SAYS = { safe: 'SAFE' };   /* draft:true for WORDS: his own man inside the swing, passed over (rule 117) */
+/* the tiles the swing strikes, ONE colour (the standard's danger red), filled and edged; every man of theirs on them in bright chalk
+   corners; his own man on them in teal corners (his SAFE tag is the hurt tags'); UI.shapeLit says what was drawn, for the gate */
+function swingLit(u, t, s) {
+  const S = FIGHT.S, tiles = FIGHT.shapeTiles(u, t, s), struck = FIGHT.shapeFoes(u, t, s), lit = {}, red = stdColour('--u-bad'), safe = [];
+  tiles.forEach(function (q) { lit[q.y * S.w + q.x] = true; });
+  cx.globalAlpha = SWING_FILL; cx.fillStyle = red;
+  tiles.forEach(function (q) { const T = mkTile(q.x, q.y); cx.fillRect(T.x0 * MKU, T.y0 * MKU, (T.x1 - T.x0) * MKU, (T.y1 - T.y0) * MKU); });
+  cx.globalAlpha = 1;
+  mkOutline(lit, S.w, red, false);
+  tiles.forEach(function (q) {
+    const v = S.units.filter(function (w) { return FIGHT.onField(w) && w.x === q.x && w.y === q.y; })[0];
+    if (!v || v === u) return;
+    if (struck.indexOf(v) >= 0) mkCorners(q.x, q.y, v.side === u.side ? red : MK.chalk);
+    else if (v.side === u.side) { mkCorners(q.x, q.y, MK.teal); safe.push(v.id); }
+  });
+  UI.shapeLit = { skill: s.name, aim: t.id, armed: !!UI.pend.sweep, picked: !!UI.pend.picked, tiles: tiles, struck: struck.map(function (v) { return v.id; }), safe: safe, red: red };
+  return UI.shapeLit;
+}
 /* where the strips go: one on each weak ring, on its tile along the line from him to the nearest man of theirs he can see (or
    across the board when there is none), the nearest weak tile of that ring when the line's own is not his ground */
 function bandLabels(u, card, weak) {
@@ -12074,6 +12122,7 @@ function draw(now) {
   /* reach lit: where the active man can step, and who he can hit */
   UI.hurtShown = [];   /* rule 312: the men the picked blow will catch and what it does to each, rebuilt every frame (placeHurts) */
   if (u && crewControlled(u) && !busy && !S.over && !S.deploy) {
+    const aimS = swingAim(u);   /* FIGHT SCREEN TEN (rule 573): a blow or a sweep with a shape, aimed: the board shows it and nothing that talks over it */
     /* RULE 103, ON THE BOARD: a melee man's ring (the eight tiles round him) is RUST PAINT hatched on the ground, the rings of
        every such man of theirs one patch with one painted edge (it was a red wash and a dashed red box per man, the loudest
        thing on the board); a gunman's neighbours are not his. Walking through it costs the free swing the walk line counts. */
@@ -12098,7 +12147,7 @@ function draw(now) {
        roof, ONLY 2 or ONLY 3 where that many of theirs can come at him (a doorway, a corner). Worked out once a spot, never a frame */
     const gk = u.id + ':' + u.x + ',' + u.y + ':' + u.ap + ':' + S.log.length;
     if (!UI.goodLit || UI.goodLit.key !== gk) UI.goodLit = { key: gk, tiles: FIGHT.goodTiles(u, Object.keys(f.best)) };
-    UI.goodLit.tiles.forEach(function (g) { mkTapeLabel(g.x, g.y, g.high ? GOOD_SAYS.high : g.cover ? GOOD_SAYS.cover : wfill(GOOD_SAYS.narrow, { n: g.n })); });
+    if (!aimS) UI.goodLit.tiles.forEach(function (g) { mkTapeLabel(g.x, g.y, g.high ? GOOD_SAYS.high : g.cover ? GOOD_SAYS.cover : wfill(GOOD_SAYS.narrow, { n: g.n })); });   /* a swing aimed: its tiles speak, the walk's tapes wait */
     /* WHERE HIS GUN REACHES (rule 120(a): 'rule 83's ranges lit on the tiles'): a gunman's shooting ground from where he stands,
        two tiles out to his gun's last, every tile he can see, taped off in one unbroken line of gaffer tape (the man's own
        material: it is his) */
@@ -12137,24 +12186,19 @@ function draw(now) {
       mkOutline(gz, S.w, MK.tape, false);
     }
     /* a man he can hit: RUST corners on his tile (rule 83: a gun's begins at two) */
-    S.units.forEach(function (t) { if (FIGHT.canStrike(u, t) && FIGHT.sideSees('you', t)) mkCorners(t.x, t.y, MK.rustLit); });
+    if (!aimS) S.units.forEach(function (t) { if (FIGHT.canStrike(u, t) && FIGHT.sideSees('you', t)) mkCorners(t.x, t.y, MK.rustLit); });   /* a swing aimed: only the men it strikes are marked (swingLit) */
     if (UI.skillMode) FIGHT.skillTargets(u, UI.skillMode).forEach(function (q) { mkCorners(q.x, q.y, MK.teal); });
     /* WEAPON SHAPES, LIT BEFORE THE SWING (rules 33i and 46d): the man he picked and every tile the blow's shape covers, lifted
        like a lamp lifts a tile and ringed in rust paint; rust corners on every man of theirs it will strike, dim chalk on a friend
        it passes over (rule 117: foe only). The shotgun's blast lights its cone; a sweep he picked lights its arc, ring or line. */
+    /* FIGHT SCREEN TEN (rule 573, Paolo 12/7: 'when I got this Claymore, I'm not very sure, when I do the swing, what I'm about to hit,
+       bro. You need to make that fucking clear'): the tiles were the walk's own lift (+16 a channel) under the rust every man he can hit
+       wears, and a sweep picked lit every tile ANY of its aims could reach. Now a shape aimed lights EXACTLY what it strikes, in ONE
+       colour (swingLit), and a sweep is aimed the moment it is picked (sweepTap): records/BOHEMIA_FIGHT_SCREEN_TEN_WHO_THE_SWING_HITS_12_7_26.md */
     UI.shapeLit = null;
     const pt = UI.pend && UI.pend.target, psk = pt ? (UI.pend.sweep ? FIGHT.sweepSkill(u.weapon, UI.pend.sweep) : FIGHT.blowSkill(u, pt)) : null;
-    if (pt && psk && FIGHT.shapeOf(psk)) {
-      const tiles = FIGHT.shapeTiles(u, pt, psk), lit = {}, struck = FIGHT.shapeFoes(u, pt, psk);
-      tiles.forEach(function (q) { lit[q.y * S.w + q.x] = true; });
-      cx.globalCompositeOperation = 'lighter'; cx.fillStyle = MK.lift;
-      tiles.forEach(function (q) { const T = mkTile(q.x, q.y); cx.fillRect(T.x0 * MKU, T.y0 * MKU, (T.x1 - T.x0) * MKU, (T.y1 - T.y0) * MKU); });
-      cx.globalCompositeOperation = 'source-over';
-      mkOutline(lit, S.w, MK.rustLit, false);
-      tiles.forEach(function (q) { const v = S.units.filter(function (w) { return FIGHT.onField(w) && w.x === q.x && w.y === q.y; })[0];
-        if (v && struck.indexOf(v) >= 0) mkCorners(q.x, q.y, MK.rustLit); else if (v && v.side === u.side && v !== u) mkCorners(q.x, q.y, MK.chalkDim); });
-      UI.shapeLit = { skill: psk.name, tiles: tiles, struck: struck.map(function (v) { return v.id; }) };
-    } else if (pt && psk && FIGHT.isWhip(u.weapon)) {   /* ARMORY 2: the whip's LASH or DISARM picked on a man, one tile off or two: his tile lifted and ringed */
+    if (aimS) swingLit(u, aimS.t, aimS.s);
+    else if (pt && psk && FIGHT.isWhip(u.weapon)) {   /* ARMORY 2: the whip's LASH or DISARM picked on a man, one tile off or two: his tile lifted and ringed */
       const T = mkTile(pt.x, pt.y), lit = {}; lit[pt.y * S.w + pt.x] = true;
       cx.globalCompositeOperation = 'lighter'; cx.fillStyle = MK.lift; cx.fillRect(T.x0 * MKU, T.y0 * MKU, (T.x1 - T.x0) * MKU, (T.y1 - T.y0) * MKU);
       cx.globalCompositeOperation = 'source-over'; mkOutline(lit, S.w, MK.rustLit, false); mkCorners(pt.x, pt.y, MK.rustLit);
@@ -12171,24 +12215,16 @@ function draw(now) {
     if (pt && psk) {
       const caught = FIGHT.shapeOf(psk) ? FIGHT.shapeFoes(u, pt, psk) : [pt];
       const dk3 = FIGHT.droneOf && FIGHT.droneOf(u.weapon);   /* __ARMORY_THREE__: a drone is never rolled: each man on its cross says ON IT, his chance none */
-      caught.forEach(function (v) { if (FIGHT.onField(v)) UI.hurtShown.push(dk3 ? { id: v.id, sure: true, txt: dk3 === 'drone' ? 'ON IT' : 'SEEN' } : { id: v.id, chance: FIGHT.hitChance(u, v, psk).chance, hp: FIGHT.preview(u, v).hp, sure: true, say: !FIGHT.shapeOf(psk) && UI.pend.sweep ? 'DISARM' : null }); });
+      caught.forEach(function (v) { if (FIGHT.onField(v)) UI.hurtShown.push(dk3 ? { id: v.id, sure: true, txt: dk3 === 'drone' ? 'ON IT' : 'SEEN' } : { id: v.id, chance: FIGHT.hitChance(u, v, psk).chance, hp: FIGHT.preview(u, v).hp, sure: true, warn: v.side === u.side, say: !FIGHT.shapeOf(psk) && UI.pend.sweep ? 'DISARM' : null }); });
+      if (aimS && UI.shapeLit) UI.shapeLit.safe.forEach(function (id) { UI.hurtShown.push({ id: id, txt: STRUCK_SAYS.safe, sure: true, safe: true }); });   /* rule 573(b): his own man in it, said plainly */
     } else if (UI.sweep) {
       const sk = FIGHT.sweepSkill(u.weapon, UI.sweep), row = sk && FIGHT.shapeOf(sk);
       if (row) {
-        const aims = S.units.filter(function (t) { return t.side !== u.side && FIGHT.onField(t) && FIGHT.sideSees('you', t) && FIGHT.canSweep(u, t, UI.sweep); });
-        const ring = row.kind === 'ring' && !FIGHT.frontSwing(sk), lit = {}, tiles = [], caught = [];   /* rule 333: the round swing's three hang on the aim, lit like an arc */
-        (aims.length ? aims : ring ? [{ x: u.x + 1, y: u.y }] : []).forEach(function (t) {
-          FIGHT.shapeTiles(u, t, sk).forEach(function (q) { const k = q.y * S.w + q.x; if (!lit[k]) { lit[k] = true; tiles.push(q); } });
-          if (t.id) FIGHT.shapeFoes(u, t, sk).forEach(function (v) { if (caught.indexOf(v) < 0) caught.push(v); });
-        });
-        cx.globalCompositeOperation = 'lighter'; cx.fillStyle = MK.lift;
-        tiles.forEach(function (q) { const T = mkTile(q.x, q.y); cx.fillRect(T.x0 * MKU, T.y0 * MKU, (T.x1 - T.x0) * MKU, (T.y1 - T.y0) * MKU); });
-        cx.globalCompositeOperation = 'source-over';
-        mkOutline(lit, S.w, ring ? MK.rustLit : MK.rust, false);
-        aims.forEach(function (t) { mkCorners(t.x, t.y, MK.rustLit); });
-        tiles.forEach(function (q) { const v = S.units.filter(function (w) { return FIGHT.onField(w) && w.x === q.x && w.y === q.y; })[0]; if (v && v.side === u.side && v !== u) mkCorners(q.x, q.y, MK.chalkDim); });
-        caught.forEach(function (v) { UI.hurtShown.push({ id: v.id, chance: FIGHT.hitChance(u, v, sk).chance, hp: FIGHT.preview(u, v).hp, sure: ring }); });
-        UI.shapeLit = { skill: sk.name, armed: true, tiles: tiles, struck: caught.map(function (v) { return v.id; }) };
+        /* FIGHT SCREEN TEN (rule 573): picked and NOT aimed (nobody was in reach when he picked it, or a tap walked him since): no tile is
+           lit, because no tile is struck; the men he can turn it on wear dim rust corners, and the mouse or a tap aims it (hoverSweep, tapAt) */
+        const aims = sweepAims(u, UI.sweep);
+        aims.forEach(function (t) { mkCorners(t.x, t.y, MK.rust); });
+        UI.shapeLit = { skill: sk.name, armed: true, tiles: [], struck: [], safe: [], aims: aims.map(function (v) { return v.id; }) };
       } else if (sk && FIGHT.isWhip(u.weapon)) {   /* ARMORY 2: DISARM armed: every man of theirs it reaches, one tile off or two, lifted, cornered and tagged */
         const aims = S.units.filter(function (t) { return t.side !== u.side && FIGHT.onField(t) && FIGHT.sideSees('you', t) && FIGHT.canSweep(u, t, UI.sweep); }), lit = {};
         cx.globalCompositeOperation = 'lighter'; cx.fillStyle = MK.lift;
@@ -14155,20 +14191,44 @@ function shapeIcon(k, css) {
 }
 /* the sweep's one line under the finger (draft:true for WORDS): what it strikes, in plain words */
 const SWEEP_SAYS = { line: 'It hits him and the man behind him.', arc: 'It hits him and the next two around you.', ring: 'It hits every man of theirs around you.',
-  front: 'It hits the three in front of you: him and the man on each side of him.' };   /* draft:true; front: the round swing's three (rule 333, COMBAT 7, EYES 11/3 item 2) */
+  front: 'It hits the three in front of you: him and the man on each side of him.',
+  none: 'Nobody of theirs is in reach of {what} from here.' };   /* draft:true; front: the round swing's three (rule 333, COMBAT 7, EYES 11/3 item 2); none: FIGHT SCREEN TEN (rule 573) */
 const WHIP_SAYS = { Disarm: 'It takes the weapon out of his hands: no weapon skill on his next turn. Two tiles.' };   /* ARMORY 2, draft:true */
 function sweepTap(name) {
   audio(); const u = FIGHT.current(); if (!crewControlled(u)) return;
+  const had = UI.pend && UI.pend.target;   /* the man he had picked before the square (a tap; a hover leaves with the mouse) */
   UI.pend = null; UI.skillMode = null;
   if (UI.sweep === name) { UI.sweep = null; say('Put away.'); hud(); return; }
   UI.sweep = name; const sk = FIGHT.sweepSkill(u.weapon, name), row = FIGHT.shapeOf(sk);
-  const kind = row && row.kind === 'ring' && FIGHT.frontSwing(sk) ? 'front' : row && row.kind;   /* rule 333: the round swing is three in front */
-  say(name.toUpperCase() + ': tap a man of theirs. ' + ((row ? SWEEP_SAYS[kind] : WHIP_SAYS[name]) || ''), true); hud();
+  /* FIGHT SCREEN TEN (rule 573): a sweep with a shape is AIMED THE MOMENT IT IS PICKED, so the board shows one swing, exactly, never every
+     swing he could take: at the man he had picked if it reaches him, else where it catches the most of theirs (a tie: the best chance).
+     The mouse over another man turns it (hoverSweep); a tap on another man turns it; the lit man tapped or clicked swings (tapAt) */
+  if (row) { const t = bestSweepAim(u, name, had);
+    if (t) { aimSweep(u, t, name, true); return; }
+    say(wfill(SWEEP_SAYS.none, { what: name.toUpperCase() }), true); hud(); return; }
+  say(name.toUpperCase() + ': tap a man of theirs. ' + (WHIP_SAYS[name] || ''), true); hud();
 }
-function sweepSay(u, t, name) {
-  const k = FIGHT.sweepSkill(u.weapon, name), n = FIGHT.shapeFoes(u, t, k).length;
+/* the men of theirs a sweep can be aimed at from where he stands (seen, in reach, his AP and breath enough) */
+function sweepAims(u, name) {
+  return FIGHT.S.units.filter(function (t) { return t.side !== u.side && FIGHT.onField(t) && FIGHT.sideSees('you', t) && FIGHT.canSweep(u, t, name); });
+}
+function bestSweepAim(u, name, had) {
+  const sk = FIGHT.sweepSkill(u.weapon, name), aims = sweepAims(u, name);
+  if (had && aims.indexOf(had) >= 0) return had;
+  let best = null, top = -1;
+  aims.forEach(function (t) { const n = FIGHT.shapeFoes(u, t, sk).length * 1000 + FIGHT.hitChance(u, t, sk).chance; if (n > top) { top = n; best = t; } });
+  return best;
+}
+/* the sweep aimed at a man: the board lights it (swingLit), the big button reads it, the line says it */
+function aimSweep(u, t, name, picked) {
+  UI.pend = { target: t, sweep: name, pv: FIGHT.preview(u, t), picked: !!picked };
+  sweepSay(u, t, name, picked); hud();
+}
+function sweepSay(u, t, name, picked) {
+  const k = FIGHT.sweepSkill(u.weapon, name), row = FIGHT.shapeOf(k), n = FIGHT.shapeFoes(u, t, k).length;
+  const kind = row && row.kind === 'ring' && FIGHT.frontSwing(k) ? 'front' : row && row.kind;   /* rule 333: the round swing is three in front */
   say('', true); const e = document.getElementById('say');
-  e.innerHTML = '<b>' + FIGHT.hitChance(u, t, k).chance + '%</b> to hit. ' + name.toUpperCase() + (FIGHT.shapeOf(k) ? ' strikes ' + n + ' of theirs.' : ': no weapon skill for ' + t.name + ' on his next turn.');
+  e.innerHTML = '<b>' + FIGHT.hitChance(u, t, k).chance + '%</b> to hit. ' + name.toUpperCase() + (row ? ' strikes ' + n + ' of theirs.' + (picked && SWEEP_SAYS[kind] ? ' ' + SWEEP_SAYS[kind] : '') : ': no weapon skill for ' + t.name + ' on his next turn.');
   e.style.display = 'block';
 }
 /* THE BAG'S SQUARE: the weapon's glyph with a strap across its top corner and two swap arrows, the pen's cells */
@@ -15631,9 +15691,10 @@ function tapAt(px, py) {
   UI.tapped = true;   /* his first tap: the open's how-to line has done its job and does not come back */
   if (who && who.side === 'them' && FIGHT.sideSees('you', who) && UI.sweep) {
     /* WEAPON SHAPES: a sweep armed: the first tap lights its shape, the second swings it */
-    if (!FIGHT.canSweep(u, who, UI.sweep)) { say(FIGHT.climbedNow(u) ? wfill(REFUSE_SAYS.climbed, { name: u.main ? 'You' : u.name }) : who.name + ' is out of the ' + UI.sweep.toLowerCase() + '\'s reach.' + reachWords(u), true); UI.pend = null; return; }
+    if (!FIGHT.canSweep(u, who, UI.sweep)) { say(FIGHT.climbedNow(u) ? wfill(REFUSE_SAYS.climbed, { name: u.main ? 'You' : u.name }) : who.name + ' is out of the ' + UI.sweep.toLowerCase() + '\'s reach.' + reachWords(u), true);
+      if (!(UI.pend && UI.pend.sweep)) UI.pend = null; return; }   /* FIGHT SCREEN TEN (rule 573): a swing already aimed stays aimed (and lit) */
     if (UI.pend && UI.pend.target === who && UI.pend.sweep) { const nm = UI.pend.sweep; UI.pend = null; UI.sweep = null; FIGHT.sweep(u, who, null, nm); take(); return; }
-    UI.pend = { target: who, sweep: UI.sweep, pv: FIGHT.preview(u, who) }; sweepSay(u, who, UI.sweep); hud(); return;
+    aimSweep(u, who, UI.sweep); return;
   }
   if (who && who.side === 'them' && FIGHT.sideSees('you', who)) {
     if (FIGHT.dryAt(u, who)) { UI.pend = null; dryTap(u); hud(); return; }   /* rule 124: never a silent refusal, never 'out of reach' */
@@ -15744,7 +15805,8 @@ function hoverAt(px, py) {
   /* A BUILDING SAYS WHAT ITS HEIGHT GIVES (COMBAT [eyes: heights you can read], EYES 10/25 k07: 'a pointer resting on a house on
      the computer before the fight showed no word of height, cover or sight'): before FIGHT, on AUTO, in their turn, and over a
      wall he cannot walk to, the mouse resting on a building is its line; nothing is picked or spent */
-  if (S.deploy || UI.auto || !crewControlled(u) || UI.anim.length || UI.skillMode || UI.sweep) { hoverBuilding(px, py); return; }
+  if (S.deploy || UI.auto || !crewControlled(u) || UI.anim.length || UI.skillMode) { hoverBuilding(px, py); return; }
+  if (UI.sweep) { hoverSweep(px, py, u); return; }   /* FIGHT SCREEN TEN (rule 573): the mouse aims a picked swing */
   const p = tileAt(px, py), out = p.x < 0 || p.y < 0 || p.x >= S.w || p.y >= S.h;
   const key = out ? 'out' : p.x + ',' + p.y + ':' + turnKeyOf(u) + ':' + S.log.length + ':' + u.ap;
   if (UI.hoverKey === key) return; UI.hoverKey = key;
@@ -15763,6 +15825,17 @@ function hoverAt(px, py) {
   if (!path) { const far = FIGHT.farWalk(u, p.x, p.y); if (!far || !far.stop) { clear(); hoverBuilding(px, py); return; } farPreview(u, p, far); UI.pend.hover = true; hud(); if (FIGHT.storeysAt(p.x, p.y)) hoverBuilding(px, py); return; }   /* rule 206(d): the mouse over a far tile is the first tap */
   walkPreview(u, p, f, path); UI.pend.hover = true; hud();
   if (FIGHT.storeysAt(p.x, p.y)) hoverBuilding(px, py);   /* rule 423(d): a house he can walk into says its storeys and what they give while the way in is drawn */
+}
+/* FIGHT SCREEN TEN (rule 573): a swing picked, the mouse over a man of theirs it can reach turns it on him (the board shows that one
+   swing, the line its chance); over anything else the swing stays where it was aimed, so what is lit is always what a click swings.
+   A whip's DISARM (one tile, no shape) keeps its own reach lit and waits for the click, as before */
+function hoverSweep(px, py, u) {
+  const S = FIGHT.S, p = tileAt(px, py), sk = FIGHT.sweepSkill(u.weapon, UI.sweep);
+  if (!sk || !FIGHT.shapeOf(sk) || p.x < 0 || p.y < 0 || p.x >= S.w || p.y >= S.h) { hoverBuilding(px, py); return; }
+  const who = whoAt(px, py, p, u);
+  if (!who || who.side === u.side || !FIGHT.sideSees('you', who) || !FIGHT.canSweep(u, who, UI.sweep)) { hoverBuilding(px, py); return; }
+  if (UI.pend && UI.pend.target === who && UI.pend.sweep === UI.sweep) return;
+  aimSweep(u, who, UI.sweep);
 }
 function hoverBuilding(px, py) {
   const S = FIGHT.S, p = tileAt(px, py), line = p.x < 0 || p.y < 0 || p.x >= S.w || p.y >= S.h ? '' : buildingSay(p.x, p.y), key = 'b' + p.x + ',' + p.y;

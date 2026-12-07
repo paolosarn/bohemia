@@ -11020,6 +11020,14 @@ GATES = [
      "blue, amber when it will not pay his blow, a dark red slot when none is left, read off the glass; no man of theirs (W1); the first tap "
      "lights the blow's price on it (W2); the rounds' plate and his name tag over his bars, never on them (W3); 40 s on AUTO every frame (W4); "
      "windOf under 1 us cached (W5, rule 512). Planted: the wind never drawn, W1 red. About 2 min", True),
+    ('WHO THE SWING HITS', ['node', 'gates/who_the_swing_hits_gate.js'],
+     "FIGHT SCREEN 10 gate, 12/7, VAMILY rule 573 (Paolo 12/7: 'when I got this Claymore, I'm not very sure, when I do the swing, what I'm "
+     "about to hit, bro. You need to make that fucking clear'). The swing is drawn from the walk it strikes through (S1). The real fight page, "
+     "his phone (a finger) and the cheap laptop (a mouse), seven of theirs and one of his round his man; the claymore's SWING and SPLIT, the "
+     "fire axe's ROUND SWING: each square aims its swing at once where it catches the most (W1); ON THE PIXELS the tiles lit in the strike "
+     "red equal FIGHT.shapeTiles tile for tile, picked, turned and across his own man (W2); every man of theirs caught carries his chance, "
+     "nobody else (W3); the mouse or a finger on another man turns it (W4); his own man in it says SAFE and is passed over (W5); the lit man "
+     "pressed, the log strikes exactly the men tagged (W6). Planted: one tile more lit than struck, W2 sees it (W8). About 30 s", True),
     ('THE COMPANY\'S ROUNDS ON THE BAR', ['node', 'gates/the_company_rounds_on_the_bar_gate.js'],
      "FIGHT SCREEN 8 gate, 12/6, VAMILY rule 521(d), ask row 931 (Paolo 12/6: 'Each bullet that I buy matches that I shoot... with a gun's "
      "rapid shoot, each round of shooting is one ammo'). The fight page with the company at 14 (upright) and 30 (laptop), four gunmen with a "

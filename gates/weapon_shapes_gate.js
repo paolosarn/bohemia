@@ -198,7 +198,10 @@ const atks = () => S.events.filter(e => e.t === 'attack');
     const sq = await p.evaluate(() => { const b = document.querySelector('#skills button[data-sweep="Shatter"]'); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, ap: b.querySelector('b').textContent, w: r.width }; });
     if (sq) await p.touchscreen.tap(sq.x, sq.y);
     await p.waitForTimeout(300);
-    q = await at(m.them[0]); await p.touchscreen.tap(q.x, q.y); await p.waitForTimeout(400);
+    /* RE-AIMED 12/7 BY FIGHT SCREEN TEN to rule 573: the square AIMS the swing at once where it catches the most (here the man east,
+       all three), so the arc is lit and the big button reads SHATTER before any tap on a man; one tap on the lit man swings it. If it
+       was aimed elsewhere, a first tap on the man east turns it there */
+    if (await p.evaluate((id) => !(FIGHT_UI.pend && FIGHT_UI.pend.target && FIGHT_UI.pend.target.id === id), m.them[0])) { q = await at(m.them[0]); await p.touchscreen.tap(q.x, q.y); await p.waitForTimeout(400); }
     const armed = await p.evaluate(() => ({ lit: FIGHT_UI.shapeLit, big: document.getElementById('bend').childNodes[0].textContent.trim(), say: document.getElementById('say').innerText }));
     const k0 = await heardN();
     q = await at(m.them[0]); await p.touchscreen.tap(q.x, q.y); await settle();
