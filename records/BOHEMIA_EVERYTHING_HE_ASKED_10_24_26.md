@@ -1043,3 +1043,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1010 | 'There should be a quest where you learn how to increase your storage... you're pulling up to your settlement and dropping shit off... use the 500 quests of RPG of all time' | 584 | QUEST LINES + HOME BASE | QUEUED (weekly limit or his go) |
 | 1011 | 'I love that medicine is really hard to get... do big brain research... it can be a reward, a small amount, one or two more medicine... it's out of stock everywhere almost most of the time' | 585 | ECONOMY | QUEUED (weekly limit or his go) |
 | 1012 | 'Like not a significant amount at all, please' (the medicine reward) | 585(f) | ECONOMY | QUEUED |
+| 1013 | 'we need a quest for that, like Lake Mead fast travel... that's a whole quest of explaining how to do that' | 586 | QUEST LINES + WORLD | QUEUED (weekly limit or his go) |
