@@ -1056,3 +1056,5 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1023 | 'I have over 20K batteries... not one that makes me wanna hold them all, but nice, like OK, cool, improvement' | 590(c) | ECONOMY, TUNING | QUEUED |
 | 1024 | 'morale does not matter in my game... I've never seen it impact anything' | 591(a)(c)(d) | COMBAT, CAMP, UI | QUEUED |
 | 1025 | 'Battle Brothers always put the morale, six different ones... three good, three bad... it's important, bro' | 591(b)(e) | COMBAT, CHARACTER, TUNING | QUEUED |
+| 1026 | 'the weapon comparison is even more offscreen now, for my team members... so fucking annoying' | 583(e) | UI | IN FLIGHT (UI THIRTEEN) |
+| 1027 | 'I had to go horizontal and then I could finally see the top three people, but I couldn't scroll down to see more... it's like you don't even see it' | 583(e) | UI | IN FLIGHT (UI THIRTEEN) |

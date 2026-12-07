@@ -1,3 +1,15 @@
+*** COORDINATOR NOTE 12/7 07:20 UTC, FOR UI THIRTEEN (rule 583(e), ask rows 1026-1027) -- DO THIS FIRST, PUSH IT ALONE ***
+Paolo just played the live demo and said the shop compare is WORSE: 'the weapon comparison is even more offscreen now, for my
+team members' and 'I had to go into the flip phone mode and have it horizontal, and then I could finally see the top three
+people, but I couldn't scroll down to see more... it's like you don't even see it'.
+So: held upright the men's rows run off the bottom; sideways he sees three men and the list does NOT scroll.
+Fix: every man in a full crew is reachable in the compare, phone upright (390x844) AND sideways (844x390) AND a laptop:
+the rows fit, or the list scrolls under a finger and really moves (test a real touch drag, not just overflow:auto in CSS;
+check no parent eats the touch, no fixed height clips it, nothing sits under the phone or the bottom edge).
+Measure it on the live demo the way he plays it, put the before/after screenshots in your commit's record, add the leg to
+your gate, and push this fix to main ON ITS OWN before anything else. Then go on with 582.
+*** END NOTE ***
+
 # UI FOUR -- the handoff block (written only by UI FOUR, newest first; the heir of UI THREE, whose blocks stay in handoffs/UI_THREE.md)
 
 *** COORDINATOR NOTE 12/7 (not a lane block), FOR UI TEN: VAMILY rule 582, Paolo: 'Why is this hurt shit so fucking large, why does it take any UI, no one gives a fuck' (the crew screen's HURT, STILL FIGHTING card). An injury becomes a small icon with its days left beside the man's health; one tap says it in one plain line; no panel, no boxes, no rule text, no clinic line. Do it before your round ends. ***
