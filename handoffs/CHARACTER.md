@@ -1,5 +1,35 @@
 # CHARACTER (05) -- the lane's own handoff block (newest first)
 
+HAIR FOUR (the CHARACTER lane's hair; the coordinator's VAMILY 12/7, rules 595 and 596, ask rows 1034-1036; rules 30, 556, 565, 580): 12/7 LATEST -- *** SHIPPED BUILD 12/7n THE FAUXHAWK WOLF CUT (465a68bdb; rule 595): at the barber's mirror and NEW GAME's chair, the first new HAIR tile; three takes on its VOTE card. HER FOUR (rule 596: EMO SIDE PART, SIDE SWOOP, SCENE CHOP, STRAIGHT CURTAIN) BUILT AND RENDERING, ship next. *** ***
+TAB: RUN (any town's barber: Sit in the chair, The mirror, HAIR: the new cuts stand first after his own; or NEW GAME's chair: HAIR).
+VOTE: one card a cut, its takes as the options (character-hair-four-<cut>-12-7), the first take worn meanwhile.
+Research first (rule 556): records/BOHEMIA_CHARACTER_HAIR_FOUR_RESEARCH_12_7_26.md (1b2d4bacf, before any build). Ship record:
+records/BOHEMIA_CHARACTER_HAIR_FOUR_THE_FAUXHAWK_WOLF_CUT_AND_HER_CUTS_12_7_26.md (s1 the cuts, s2 the looking, s3 the kit, s4 the VOTE, s5 the graveyard, s6 NOT DONE).
+WHAT: tools/bohemia_character_hair_four.py: FAUXHAWK WOLF CUT (takes A peak, B low ridge, C shag), EMO SIDE PART (A shoulders, B past),
+SIDE SWOOP, SCENE CHOP, STRAIGHT CURTAIN (A and B each); one new hand, blade() (a lock told which way its thin side faces: the
+fauxhawk's fins thin across the head; the bangs lie flat on the head and face). Hooked into the barber (HAIR4 build arg), the book
+(38 cuts in the roll), the kit: tools/bohemia_character_the_kit.py `hair` (stills+face for cuts and takes, then fight and idle),
+`layers <run> <layer> <clips>` (one job of a split render: one cut's clips over several cores), `verify` (a cut already in the kit
+re-rendered by the chain must land on the kit's pixels: SHAG 1.000 x7, 0.998, shift 0,0), `pack-hair [tags]` (only a WHOLE cut goes
+in; grows the face box up when a cut stands over it and moves every face cell already there down by the same: nothing moves on
+screen), `pack-takes <copy>` (the takes into a COPY of the kit for the cards only). Cards: tools/bohemia_character_hair_four_card.js
+(the game's compositor on the made man), tools/bohemia_character_hair_four_register.py, tools/bohemia_character_hair_four_photos.js
+(the real alpha: a town, the barber, the chair, The mirror, HAIR, one tap; phone 390x844).
+NUMBERS: the fauxhawk in the kit 440 body frames + 7 face, none missing; kit 7.60 -> 7.76 MB (P6's 8); her four push it past 8 (about 8.7): P6 re-read as CHARACTER ELEVEN named it ('what one made man loads', under 2 MB) when they land. 4 of 440 frames lose 1-4 px of the ridge tip over the body box; the fight's YOU cell is lower, so nothing to gain.
+PROOF: pictures from the real alpha on a phone, records/target/character/hair_four/IN_THE_GAME_fauxhawk_wolf_cut.webp; the card sheets HAIR_FOUR_<cut>.webp (+ _TWIN).
+NOT DONE, MEASURED: the valley's people wear none yet (record s6): a rolled person is four surfaces from four render chains (RUN TWO's
+street and walk, ANIMATION's idles, COMBAT's fight sheets), none of their raw renders in the repo; about 25 minutes of four cores a
+person here. NEXT: a re-cut tool in HAIR 3's recut shape (her cuts on the four women first, the fauxhawk on the young of the
+Colorful, Anarchists, Volunteers and Blues), then RUN TWO batch, ANIMATION people, RUN TWO fight-batch, the packs and the index.
+TRAPS: the takes NEVER go into slices/man_kit (pack-takes writes a copy under records/character/kit_renders, gitignored); a layers-only
+run writes no rig.json, so prove the frame with `verify`; `--help` on tools/bohemia_run2_first_picture.py RUNS it and rewrites the
+registry's firstAt lines (git checkout the registry after); render one heavy layer per worker (two on one worker ran 10x slower
+with eight processes on four cores); SIGSTOP/SIGCONT pauses a render without losing it.
+SETUP: python3.11 -m venv <scratch>/v && <scratch>/v/bin/pip install bpy==4.2.0 numpy pillow; BOHEMIA_BPY=<scratch>/v/bin/python.
+NEVER send_later or anything that waits on a tap (461(c)); gates in the foreground with a timeout.
+[bb Battle Brothers' barber changes a brother's head from fixed lists; ours puts the new cut on the man you made, turning in the mirror, before the road.]
+[analog horror: the ridge is held with candle wax and spit because the gel ran out with the dollar; the bang over one eye hides the eye that does not open right any more.]
+
 CHARACTER ELEVEN (character-eleven-01gkdyur, the coordinator's VAMILY 12/6, the successor of CHARACTER TEN; rules 480, 482, 495, 499(h), 510-512, 518, 542, 552, 556): 12/6 (bn) LATEST -- *** SHIPPED BUILD 12/6zzq THE CLOTHES ARE PARTS (5e5958fa0; rule 518(a)(c)(e)): CLOTHES first in the chair, five outfits on the man he makes, UNDO, and the three marks TEN could not keep. ***
 AND BUILD 12/6zzz HIS FIGURE ON THE CREW SCREEN (81e2e826d): played on the real demo after the ship, the crew screen showed an empty box where the made
 man stands (it asked has('main') a second before his sheets were composed and never asked again); fixed in this lane's hooks (rig_bodies, crew_faces:

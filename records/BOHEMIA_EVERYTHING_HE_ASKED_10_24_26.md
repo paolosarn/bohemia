@@ -1064,7 +1064,7 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1031 | 'where the fuck is the sword perk, like for the claymore or katana... I'm trying to look and I don't see it' | 593 | COORDINATOR (done 12/7j), PERKS (c) | LIVE 12/7j, (c) OWED |
 | 1032 | 'the game crashed and then I might've accidentally pressed new game... let's prevent that from happening to people again' | 594(a)(b) | COORDINATOR (done 12/7j) | LIVE 12/7j |
 | 1033 | 'if you're gonna press new game you have to confirm twice... that's why all games do that' | 594(b)(c) | COORDINATOR (done 12/7j), UI (c) | LIVE 12/7j, (c) OWED |
-| 1034 | 'I need a fauxhawk shag wolf cut immediately in this bitch' | 595 | CHARACTER (HAIR FOUR) | IN FLIGHT |
+| 1034 | 'I need a fauxhawk shag wolf cut immediately in this bitch' | 595 | CHARACTER (HAIR FOUR) | BUILT, NOT YET SEEN (BUILD 12/7n - THE FAUXHAWK WOLF CUT: at the barber's mirror and NEW GAME's chair, HAIR, the first new tile; three takes on its VOTE card; the valley's people not yet, records/BOHEMIA_CHARACTER_HAIR_FOUR_THE_FAUXHAWK_WOLF_CUT_AND_HER_CUTS_12_7_26.md s6) |
 | 1035 | 'do research on emo side part for girls and stuff' | 596(a)(b) | CHARACTER (HAIR FOUR) | IN FLIGHT |
 | 1036 | 'I need all my fiance's hairstyles. There's one like that, you got bangs too' | 596(b)(c) | CHARACTER (HAIR FOUR) | IN FLIGHT |
 | 1037 | 'make the top of the UI look like some VHS recording... I'm tired of it looking uninspiring... research if you need... nice when I wake up' (his screenshot) | 597 | UI (UI FOURTEEN) | IN FLIGHT |

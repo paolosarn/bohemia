@@ -20,9 +20,7 @@ RECORD = 'records/BOHEMIA_CHARACTER_HAIR_FOUR_THE_FAUXHAWK_WOLF_CUT_AND_HER_CUTS
 CARDS = [
     dict(tag='fauxhawk_wolf_cut', said="Bro, I need a fauxhawk shag wolf cut immediately in this bitch",
          title='THE FAUXHAWK WOLF CUT, IN THREE TAKES: PICK THE ONE YOUR MAN WEARS',
-         why=("A wolf cut's choppy layers with a fauxhawk on top: the middle pushed up and forward into a ridge, the sides kept "
-              "(never shaved), the back to the collar. Pick a take; A is on him in the game now. See it in the RUN tab: any "
-              "town's barber, sit, The mirror, HAIR (it is the first cut after his own), or NEW GAME's chair."),
+         why=("A wolf cut's choppy layers with a fauxhawk on top (the middle pushed up and forward into a ridge, the sides kept, the back to the collar); take A is on him now. You see it in the RUN tab: any town's barber, Sit in the chair, The mirror, HAIR (the first new tile), or NEW GAME's chair."),
          options=['A, THE PEAK: keep this one', 'B, THE LOW RIDGE: lower and messier', 'C, THE SHAG: the sides and back longer',
                   'NONE: not like this (say what)'],
          twin_diffs=["THE TOP: the shag's crown lies down in choppy pieces; the fauxhawk's middle stands up and forward in a ridge of pointed pieces, the peak over the front of the top.",
@@ -30,32 +28,28 @@ CARDS = [
                      "THE BACK: the shag stops at the jaw all round; the wolf's back falls to the collar in a choppy V, longer than its sides and blended into them."]),
     dict(tag='emo_side_part', said="do research on emo side part for girls and stuff... you got bangs too",
          title='THE EMO SIDE PART WITH BANGS, IN TWO TAKES',
-         why=("A deep side part, the long bang swept across the forehead and down over one eye to the cheek, straight to the "
-              "shoulders. Pick a take; A is in the game now. RUN tab: the barber's mirror, HAIR (the second cut), or NEW GAME's chair."),
+         why=("A deep side part, the long bang swept across the forehead and down over one eye to the cheek, straight to the shoulders; take A is in the game now. You see it in the RUN tab: the barber's mirror, HAIR, or NEW GAME's chair."),
          options=['A, TO THE SHOULDERS: keep this one', 'B, PAST THE SHOULDERS: the bang to the jaw, razor steps', 'NONE: not like this (say what)'],
          twin_diffs=["THE PART: the curtain cut parts in the middle; this part sits two thirds of the way to the left ear.",
                      "THE BANG: the curtain's two front pieces sweep out to both temples; this bang crosses the whole forehead and hangs over the right eye to the cheek.",
                      "THE LENGTH: the curtain stops at the jaw; this falls straight to the shoulders, the tips point-cut."]),
     dict(tag='side_swoop', said="I need all my fiance's hairstyles... you got bangs too",
          title='THE SIDE SWOOP: SHORT AND CHOPPY, A LONG FRINGE OVER ONE EYE, IN TWO TAKES',
-         why=("Her family's short one: the back and sides short and choppy, the same long side fringe swooped over one eye. "
-              "Pick a take; A is in the game now. RUN tab: the barber's mirror, HAIR, or NEW GAME's chair."),
+         why=("Her family's short one: the back and sides short and choppy, the same long side fringe swooped over one eye; take A is in the game now. You see it in the RUN tab: the barber's mirror, HAIR, or NEW GAME's chair."),
          options=['A, TO THE CHEEKBONE: keep this one', 'B, THE SWOOP LONGER, to the jaw', 'NONE: not like this (say what)'],
          twin_diffs=["THE FRINGE: the French crop's fringe is a blunt line high on the forehead; the swoop is long, from a deep part, across over one eye.",
                      "THE SIDES: the crop is clipped; the swoop's sides are short choppy pieces over the tops of the ears.",
                      "THE BACK: the crop is clippered; the swoop's back is choppy layers to the nape."]),
     dict(tag='scene_chop', said="I need all my fiance's hairstyles",
          title='THE SCENE CHOP: A STACKED CROWN, RAZOR LAYERS, THE SIDE BANG, IN TWO TAKES',
-         why=("The emo side part with choppy layers: the crown cut short and stacked so it stands up, razor layers stepping down "
-              "past the shoulders. Pick a take; A is in the game now. RUN tab: the barber's mirror, HAIR, or NEW GAME's chair."),
+         why=("The emo side part with choppy layers: the crown cut short and stacked so it stands up, razor layers stepping down past the shoulders; take A is in the game now. You see it in the RUN tab: the barber's mirror, HAIR, or NEW GAME's chair."),
          options=['A, PAST THE SHOULDERS: keep this one', 'B, THE CROWN HIGHER over a shorter fall', 'NONE: not like this (say what)'],
          twin_diffs=["THE PART: the layered fall parts in the middle; the chop parts deep on one side, the long bang over one eye.",
                      "THE CROWN: the fall lies flat on top; the chop's crown is cut short and stacked so it stands up.",
                      "THE LAYERS: the fall is one curtain with one layer over it; the chop steps down in razor layers, shorter over longer."]),
     dict(tag='straight_curtain', said="I need all my fiance's hairstyles",
          title='THE STRAIGHT CURTAIN: LONG AND STRAIGHT, A HEAVY BLUNT FRINGE, IN TWO TAKES',
-         why=("Long, straight and heavy to the chest, a blunt fringe cut straight across. Pick a take; A is in the game now. "
-              "RUN tab: the barber's mirror, HAIR, or NEW GAME's chair."),
+         why=("Long, straight and heavy to the chest, a blunt fringe cut straight across; take A is in the game now. You see it in the RUN tab: the barber's mirror, HAIR, or NEW GAME's chair."),
          options=['A, THE FRINGE AT THE BROWS: keep this one', 'B, THE FRINGE TO THE LASHES, the curtain shorter', 'NONE: not like this (say what)'],
          twin_diffs=["THE FRINGE: the long drop has none, its face framed by two curtains from a middle part; this one has a heavy blunt fringe straight across.",
                      "THE HEM: the long drop's ends hang loose to the shoulder blades; the curtain ends on one blunt line, cut by hand.",
