@@ -221,9 +221,13 @@
   window.addEventListener('click', function (e) { if (!onMore(e)) return; e.stopImmediatePropagation(); e.preventDefault();
     if (CUR.id) show(CUR.id, CUR.x, CUR.y, CUR.name, true, CUR.price); }, true);
   document.addEventListener('pointerdown', function (e) { if (CUR.id && Date.now() - CUR.at > 120) hide(); }, true);
+  /* UI THIRTEEN (VAMILY rule 583, Paolo 12/7: 'every time I shop to compare... it's always fucked up on the bottom of the screen'):
+     a place that draws its own compare (data-own-compare: the shop's shelf, bag and strip) answers a tap with that one compare, so
+     this card stands down there; it never floats over a shelf. Its MORE stays a door the shop opens on purpose (show(..., true)) */
   document.addEventListener('click', function (e) {
     if (!D.rows) return;
     var hit = weaponAt(e.target); if (!hit) return;
+    if (hit.el.closest && hit.el.closest('[data-own-compare]')) return;
     var r = hit.el.getBoundingClientRect();
     show(hit.id, r.left + r.width / 2, e.clientY || (r.top + r.height / 2), nameOf(hit.el), false, priceOf(hit.el));
   }, true);

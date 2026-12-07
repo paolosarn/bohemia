@@ -193,6 +193,37 @@
     +   S + '.ns-d2 .acts:has(>.hire):has(>.retf.open)>.retf:not(.open) .rdoes{display:none!important}'
     +   S + '.ns-d2 .acts:has(>.hire):has(>.retf.open)>.retf:not(.open){grid-template-areas:"face nm act";align-items:center;min-height:44px}}'
     /* ---- THE SHOPS: the shelf and the bag are thumb-sized cells ---- */
+    /* UI THIRTEEN (THE COMPARE STANDS WHOLE) (VAMILY rule 583, Paolo 12/7: 'it's always fucked up on the bottom of the screen.
+       Sometimes it's not, sometimes it is'). MEASURED at his glass (390 x 664, the smith, six men): the sheet held 793 px of shop in
+       573 with its overflow hidden, so the compare and its buttons were cut off the bottom; on a taller glass they were not (his
+       'sometimes'). NOW a shop's sheet is a column: the keeper and the shelf stay put, the compare stands whole at the foot, and the
+       bag is the one box a finger moves, and only when the glass cannot hold it (data-bagmoves: the sweep's named exception beside
+       the hall's list, rule 558; Battle Brothers' stash moves the same way) ---- */
+    /* 583(e) (Paolo 12/7, the live demo, while this was being built: 'the weapon comparison is even more offscreen now, for my team
+       members' and, on its side, 'I could finally see the top three people, but I couldn't scroll down to see more'). MEASURED with a
+       full crew (twenty): upright 390 x 844 the sheet held 1,4xx px; on its side 302 px held 807, the compare in a 172 px column with
+       its three keys stacked, one man's row of room; on a laptop 680 held 928. NOW at every size: the sheet is a column the height of
+       the glass it may take, the shelf stays whole, the bag gives its room first down to its header, its junk key and one row of pieces (it moves inside itself), and the compare stands whole
+       at the foot with his men in a list that moves under a finger when the crew is bigger than the room (with its '▼ N MORE' cue).
+       On its side the compare takes the wide middle column and the bag the narrow one (three to a row, moving). ---- */
+    +   S + '.shopping:not(.ns-hall){display:flex!important;flex-direction:column}'
+    +   S + '.shopping #sbody:has(>.acts>#shopstrip){flex:1 1 auto;min-height:0;grid-template-rows:minmax(0,1fr)}'
+    +   S + '.shopping .acts:has(>#shopstrip){min-height:0;align-self:stretch}'
+    +   S + '.shopping .acts:has(>#shopstrip)>.ns-shelf{flex:none}'
+    +   S + '.shopping .acts:has(>#shopstrip)>.ns-bag[data-bagmoves]{flex:0 1000 auto;min-height:118px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#e0ad3a transparent}'
+    +   S + '.shopping .acts>#shopstrip{flex:0 1 auto;min-height:0;display:flex!important;flex-direction:column}'
+    +   S + '.shopping #shopstrip>.ss-facts,' + S + '.shopping #shopstrip>.ss-acts,' + S + '.shopping #shopstrip>.onman.ss-man>.lns{flex:none}'
+    +   S + '.shopping #shopstrip>.onman.ss-man{flex:0 1 auto;min-height:0;height:auto!important;max-height:none}'
+    +   S + '.shopping #shopstrip>.onman.ss-man>.fstrip.cmpmen{flex:0 1 auto;min-height:calc(var(--u-hit,44px) + 4px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;align-content:start;scrollbar-width:thin;scrollbar-color:#e0ad3a transparent}'
+    /* 'MEND YOUR GEAR / Nothing of yours is broken.' takes 45 px to say there is nothing to do (rule 569: what he does not need is not
+       on the glass); with nothing broken it folds away and the men get the room (THE SMITH MENDS keeps its line in the page) */
+    +   S + '.shopping .ns-shelf>.gridh:has(+#mendnone),' + S + '.shopping .ns-shelf>#mendnone{display:none!important}'
+    /* upright and on its side the body is a column (a laptop keeps its keeper beside the shop, the row bounded) */
+    + '@media not all and (min-aspect-ratio:4/3),' + SHORT + '{'
+    +   S + '.shopping #sbody:has(>.acts>#shopstrip){display:flex!important;flex-direction:column}'
+    +   S + '.shopping #sbody:has(>.acts>#shopstrip)>.who{flex:none}'
+    +   S + '.shopping .acts:has(>#shopstrip){flex:1 1 auto}'
+    + '}'
     + S + ' .grid{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))!important;gap:2px!important}'
     + S + ' .slot{aspect-ratio:auto!important;height:44px;min-height:44px!important;padding:1px!important;gap:0}'
     + S + ' .slot span.nm2,' + S + ' .slot>span:not([class]){display:none!important}'   /* the piece's name: its card, on a tap */
@@ -216,9 +247,9 @@
     + S + ' .ns-bag>#selljunk:has(~#sortbag)>em{border-left:0!important;padding-left:0!important;white-space:normal!important}'
     + S + ' .shopstrip{position:static!important;margin:4px 0 0!important;padding:4px 0 0!important;box-shadow:none!important;gap:3px!important}'
     + S + ' .onman.ss-man{height:var(--ns-man-h,100px)!important;max-height:none}'   /* one height while he browses (rule 250): set by how many faces the company has (manHeight) */
-    + S + ' .onman.ss-man .fstrip{flex-wrap:wrap!important;overflow:visible!important;gap:2px!important}'   /* every man's face on the glass: they wrap, never a strip that slides */
-    + S + ' .onman.ss-man .fstrip button{width:44px!important;min-height:44px;padding:1px!important}'
-    + S + ' .onman.ss-man .onwho,' + S + ' .onman.ss-man .lns .ln .k,' + S + ' .onman.ss-man .fstrip .dv,' + S + ' .fstrip button{font-size:11px!important}'
+    + S + ' .onman.ss-man .fstrip{gap:2px!important}'   /* UI THIRTEEN 12/7 (rule 583(e)): was 'flex-wrap:wrap; overflow:visible!important' for a row of faces that slid sideways; the men are rows in a grid now, and this override is what kept the list from ever moving under his finger (it spilled under the keys instead) */
+    + S + ' .onman.ss-man .fstrip button{min-height:44px}'   /* UI THIRTEEN (rule 583): a man is a row now (his face, his whole name, his difference), never a 44 px square that ran names together */
+    + S + ' .onman.ss-man .lns .ln .k,' + S + ' .onman.ss-man .fstrip .dv,' + S + ' .fstrip button,' + S + ' .fstrip .cmphad,' + S + ' .onman.ss-man .lns>button.blows,' + S + ' .onman.ss-man .lns>.staff{font-size:11px!important}'
     + S + ' .ss-hint{padding-top:2px!important;font-size:11px!important}'
     + S + ' .act.stline .stl small,' + S + ' .act.stline .sw,' + S + ' .act.stline .sb small,' + S + ' .act.tgline .stl small,' + S + ' .act.tgline .sb small{font-size:11px!important}'   /* ECONOMY 11/7: the stall's trade goods lines, the same */
     + S + ' .ss-acts{height:44px!important}'
@@ -236,8 +267,13 @@
        now, its list moves. The keeper's two lines at the last step stay for every other sheet */
     +   S + '.ns-d3 #sbody>.who .say p{-webkit-line-clamp:2;font-size:var(--u-t2,12px);line-height:1.15}'
     /* a shop on its side: the shelf, the bag and the strip side by side */
-    +   S + '.shopping .acts{display:grid!important;grid-template-columns:182px minmax(0,1fr) 172px;column-gap:8px;align-items:start}' + S + '.shopping .ns-shelf .grid{grid-template-columns:repeat(4,44px)!important}'
-    +   S + '.shopping .ns-bag{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto}' + S + '.shopping .ns-bag>.ns-bagh{grid-column:1;align-self:center}' + S + '.shopping .ns-bag>#selljunk{grid-column:2}' + S + '.shopping .ns-bag>#sortbag{grid-column:3}'
+    +   S + '.shopping .acts{display:grid!important;grid-template-columns:182px minmax(0,1fr) 172px;grid-template-rows:minmax(0,1fr);column-gap:8px;align-items:stretch}' + S + '.shopping .ns-shelf .grid{grid-template-columns:repeat(4,44px)!important}'
+    /* UI THIRTEEN (rule 583(e)): the compare takes the wide middle column, the bag the narrow right one (header, junk, sort and its
+       pieces each a row, three pieces across, the box moving) */
+    +   S + '.shopping .acts>#shopstrip{grid-column:2;grid-row:1}' + S + '.shopping .acts>.ns-bag{grid-column:3;grid-row:1;align-content:start}' + S + '.shopping .acts>.ns-shelf{grid-column:1;grid-row:1}'
+    +   S + '.shopping .ns-bag{grid-template-columns:minmax(0,1fr)}' + S + '.shopping .ns-bag>*{grid-column:1!important}'
+    +   S + '.shopping .ns-bag>#selljunk{flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:0!important;padding-top:2px!important;padding-bottom:2px!important}'
+    +   S + '.shopping .ns-bag>#selljunk>span,' + S + '.shopping .ns-bag>#selljunk>em{letter-spacing:0!important;line-height:14px!important;max-width:100%;white-space:normal!important;border-left:0!important;padding-left:0!important}'
     +   S + '.stalling .act.stline,' + S + '.stalling .act.tgline{min-height:46px!important;padding:1px 4px!important}' + S + '.stalling .stallstrip .ss-facts{height:auto!important;max-height:30px}' + S + '.stalling .acts>.slots{margin:0!important}'
     +   S + '.shopping .acts>#shopstrip{margin:0!important;padding:0!important;border:0!important}'
     /* FIXES 11/9 (ask row 535, EYES 11/8: on its side BEST / BEST FOR THE PRICE was drawn over the keeper's sentence). MEASURED 844 x
@@ -336,17 +372,21 @@
     var kids = [].slice.call(acts.children), at = -1;
     for (var i = 0; i < kids.length; i++) { var n = kids[i].nextElementSibling; if (kids[i].classList.contains('gridh') && n && (n.id === 'selljunk' || n.id === 'baggrid')) { at = i; break; } }
     if (at < 0) return;
-    var shelf = doc.createElement('div'); shelf.className = 'ns-shelf'; var bg = doc.createElement('div'); bg.className = 'ns-bag';
+    var shelf = doc.createElement('div'); shelf.className = 'ns-shelf'; var bg = doc.createElement('div'); bg.className = 'ns-bag'; bg.setAttribute('data-bagmoves', '583');   /* UI THIRTEEN (rule 583): the one box a finger may move in a shop */
     var strip = acts.querySelector(':scope > #shopstrip');
     kids.forEach(function (k, j) { if (k === strip) return; (j < at ? shelf : bg).appendChild(k); });
     acts.insertBefore(bg, strip || null); acts.insertBefore(shelf, bg);
   }
-  /* the shop strip's man box: room for every face of the company in rows of thumb-sized faces, and his lines; the same for every
-     piece he taps (the company does not change while he browses) */
+  /* the shop strip's man box: room for every man's row of the company and his one reserved line; the same for every piece he taps
+     (the company does not change while he browses). UI THIRTEEN 12/7 (rule 583): the rows' own height, read from their grid (a
+     name that takes two lines takes them for every piece), never a count of 46 px faces */
   function manHeight(doc) {
     var sh = doc.getElementById('sheet'), m = sh && sh.querySelector('.onman.ss-man'); if (!m) return;
-    var fs = m.querySelector('.fstrip'), n = fs ? fs.children.length : 0, w = m.clientWidth || 300, per = Math.max(1, Math.floor((w - 10) / 46));
-    var h = 8 + (n ? Math.ceil(n / per) * 46 : 0) + 16 + 36;
+    var fs = m.querySelector('.fstrip');
+    /* a shop that sells armour (on its shelf or in his bag) gives the box one more line for the armour's class and its walk (.wcls),
+       so a helmet and a sledge tapped in the same visit draw the same box */
+    var arm = false; try { var st = window.BohemiaSettlement && BohemiaSettlement.state; arm = !!st && ((st.stock && st.stock[st.open]) || []).concat(st.stash || []).some(function (i) { return i && (i.kind === 'body' || i.kind === 'head'); }); } catch (e) {}
+    var h = 8 + (fs && fs.children.length ? fs.offsetHeight + 4 : 0) + 46 + (arm ? 18 : 0);
     if (sh.style.getPropertyValue('--ns-man-h') !== h + 'px') sh.style.setProperty('--ns-man-h', h + 'px');
   }
   function townSheet() {

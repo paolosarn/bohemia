@@ -286,11 +286,10 @@ html body #sheet.hside.hstation.on #sbody:has(> .hpaint) > .acts,html body #shee
 .ss-facts .ss-title:has(>.twoh){flex-wrap:wrap;row-gap:2px}.ss-facts .ss-title>.twoh{order:-1;margin:0;flex:none}.ss-facts .ss-title:has(>.twoh)>b{flex:0 0 auto;max-width:100%}   /* __ONE_HAND_OR_TWO__ (UI FIVE 11/22, rule 477(a)): one hand or two FIRST, before the name; where the strip is narrow the name takes the next line, never squeezed out */
 .ss-facts .inums{flex-wrap:nowrap;overflow:hidden}
 #shopstrip{container-type:inline-size}@container (max-width:300px){html body #sheet #shopstrip .onman .wcls{display:block;line-height:1.25}html body #sheet #shopstrip .onman .wcls .k{min-width:0;margin-right:6px}html body #sheet #shopstrip .ss-facts:is([data-kind=armour],[data-kind=head],[data-kind=body]) .slots.inums.bic-strip{flex-wrap:wrap!important;row-gap:2px}html body #sheet #shopstrip .onman:has(.wcls) .onwho,html body #sheet #shopstrip .onman:has(.wcls) .lns{display:none}html body #sheet #shopstrip .ss-facts[data-kind=shield] .slots.inums.bic-strip{flex-wrap:wrap!important;column-gap:5px!important;row-gap:2px}html body #sheet #shopstrip .ss-facts[data-kind=shield] .slots.inums.bic-strip>[class*=bic-holds]{order:1}html body #sheet #shopstrip .ss-facts[data-kind=shield] .slots.inums.bic-strip>[class*=bic-initiat]{order:2}html body #sheet #shopstrip .ss-facts[data-kind=shield]~.onman .onwho{display:none}   /* UI FIVE 11/27: on its side the armour's class read 'ARMOUR CLASS' in a 92 px column and its value in the 74 px left, three big lines, 16 to 27 px under the man's box on every armour (48 of 48 at the armourer): in the narrow strip the label and the value run as one sentence; an armour's or a helmet's numbers (no ONE- or TWO-HANDED line above them; three of them) take the box's spare third row (a shield's five need a third row the box has not got: NOT YET, its own layout) instead of running off its right edge ('-40' cut to '-'; the item card's own strip, slices/bohemia_ui_three_items.js, holds every card to one row with !important, right everywhere but this column); and under the class line 'ON YOU' folds away (his face's gold frame says it, as it already folds under a weapon's said line), and the armour's own lines with it (squeezed to a 2 px sliver, a speck under the class; each face carries its number). A SHIELD (UI FIVE 11/28): its five numbers (melee 50, ranged 52, holds 68, fatigue 50, initiative 50 px) ran off the edge: two rows, the wide HOLDS and INITIATIVE second (melee, ranged, fatigue 162 of 172 px), and 'ON YOU' folds so his three lines fit the man's box (the third was 3 px under it) */ #shopstrip:not(.stallstrip) .ss-facts{height:62px}
-html body #sheet #shopstrip .ss-acts>.act{flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:1px 4px!important}html body #sheet #shopstrip .ss-acts>.act>span{flex:none;white-space:normal;text-align:center;font-size:11px;letter-spacing:0;line-height:1.05;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}html body #sheet #shopstrip .ss-acts>.act>em{border-left:0;padding-left:0}html body #sheet #shopstrip .ss-acts>.act#buywear>span{font-size:11px;line-height:1.05}html body #sheet #shopstrip .onman.ss-man .lns .stop{font-size:10px;line-height:1.25;letter-spacing:0}html body #sheet.ns-d1 #shopstrip .onman.ss-man{height:calc(var(--ns-man-h,100px) + 14px)!important}}   /* __THE_NARROW_STRIP_S_BUTTONS__ (UI FIVE 11/22): on a phone on its side the two buttons are 80 px wide and read 'B | 113' and 'to the...': the words go over the price, two lines at most, centred, at the 11 px floor (UI FIVE 11/27: they were 9 px, SCROLLING IS ILLEGAL N3/N9 red on its side; a pixel of gap and padding less holds two 11 px lines and the price in the 44 px button; the padding !important over the density rule's #sheet.ns-d1 .act{padding:4px 10px!important}, which left 63 px for 'Buy it and' at 66) */   /* __ONE_HAND_OR_TWO__ (UI FIVE 11/22, rule 477(a)): where the strip is a narrow column (a phone on its side) the name sits under ONE-HANDED or TWO-HANDED, so the box holds that second line for every piece, and nothing moves from one piece to the next */
+html body #sheet #shopstrip .ss-acts>.act{flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:1px 4px!important}html body #sheet #shopstrip .ss-acts>.act>span{flex:none;white-space:normal;text-align:center;font-size:11px;letter-spacing:0;line-height:1.05;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}html body #sheet #shopstrip .ss-acts>.act>em{border-left:0;padding-left:0}html body #sheet #shopstrip .ss-acts>.act#buywear>span{font-size:11px;line-height:1.05}html body #sheet #shopstrip .onman.ss-man .lns .stop{font-size:10px;line-height:1.25;letter-spacing:0}html body #sheet #shopstrip .onman.ss-man .lns>button.blows{letter-spacing:0;padding:0 6px}html body #sheet #shopstrip .onman.ss-man.ss-wpn .lns>.staff{max-width:36%}html body #sheet.ns-d1 #shopstrip .onman.ss-man{height:calc(var(--ns-man-h,100px) + 14px)!important}}   /* __THE_NARROW_STRIP_S_BUTTONS__ (UI FIVE 11/22): on a phone on its side the two buttons are 80 px wide and read 'B | 113' and 'to the...': the words go over the price, two lines at most, centred, at the 11 px floor (UI FIVE 11/27: they were 9 px, SCROLLING IS ILLEGAL N3/N9 red on its side; a pixel of gap and padding less holds two 11 px lines and the price in the 44 px button; the padding !important over the density rule's #sheet.ns-d1 .act{padding:4px 10px!important}, which left 63 px for 'Buy it and' at 66) */   /* __ONE_HAND_OR_TWO__ (UI FIVE 11/22, rule 477(a)): where the strip is a narrow column (a phone on its side) the name sits under ONE-HANDED or TWO-HANDED, so the box holds that second line for every piece, and nothing moves from one piece to the next */
 .ss-said{font-size:12px;color:#9fc38f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ss-hint{font-size:12px;color:var(--dim);padding-top:10px}
-.onman.ss-man{height:100px;box-sizing:border-box;margin:0;padding:4px 6px;overflow:hidden;display:flex;flex-direction:column;gap:2px;font-family:var(--u-f-num)}   /* THE STANDARD: the strip's lines are numbers on a man (+3, the arrows): the NUMBER face, as wide a letter as the old typewriter so nothing wraps further */
-.onman.ss-man .onwho{font-size:10px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0}
+.onman.ss-man{height:auto;box-sizing:border-box;margin:0;padding:4px 6px;overflow:hidden;display:flex;flex-direction:column;gap:2px;font-family:var(--u-f-num)}   /* THE STANDARD: the strip's lines are numbers on a man (+3, the arrows): the NUMBER face, as wide a letter as the old typewriter so nothing wraps further */
 .onman.ss-man .lns{display:flex;flex-wrap:wrap;gap:1px 10px;align-items:center;overflow:hidden;max-height:34px;line-height:1.2}   /* THE STANDARD (UI LEAD ONE 12/6): a fixed line, so an arrow drawn in a fallback face never stretches it */
 .onman.ss-man .lns .ln,.onman.ss-man .lns .ln.bst-row{display:inline-flex!important;align-items:center;gap:3px;padding:0!important;min-height:0!important;font-size:11px}
 .onman.ss-man .lns .ln .bst-bar,.onman.ss-man .lns .ln .bst-track,.onman.ss-man .lns .ln .bst-st,.onman.ss-man .lns .ln .bst-tag,.onman.ss-man .lns .ln .bst-n{display:none!important}
@@ -298,13 +297,28 @@ html body #sheet #shopstrip .ss-acts>.act{flex-direction:column;align-items:cent
 .onman.ss-man .lns .stop{font-size:11px;padding:0}
 .onman.ss-man.ss-wpn .lns .ln{display:none!important}.onman.ss-man.ss-wpn:has(.lns .stop) .onwho{display:none}.onman.ss-man.ss-wpn:has(.lns .stop) .lns{max-height:50px}.onman.ss-man.ss-wpn .lns .stop{line-height:1.2}
 .onman.ss-man .fstrip{order:-1;padding:0 0 4px;flex:none}
-.onman.ss-man .fstrip button{position:relative;width:46px}
-.onman.ss-man .fstrip canvas{width:28px;height:28px}
-.onman.ss-man .fstrip .dv{font-size:10px;font-weight:bold;letter-spacing:0;line-height:1;min-height:10px}
-.onman.ss-man .fstrip .dv.up{color:#7fd16a}.onman.ss-man .fstrip .dv.dn{color:#e07a5f}.onman.ss-man .fstrip .dv.eq{color:var(--dim)}
+/* UI THIRTEEN (ONE COMPARE IN THE SHOP) (rule 583): his men, a row each (shopRow), as many to a line as hold a whole name: his
+   face, his name (two lines if it needs them, never cut, never into the next), what he holds there now, his difference; the man it
+   goes on wears THE STANDARD's gold rim. The box holds every row and a reserved line for his other changes, one height all visit */
+.onman.ss-man .fstrip.cmpmen{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:3px 4px;overflow:visible}
+.fstrip.cmpmen>button.cmprow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;column-gap:6px;width:auto;min-width:0;min-height:var(--u-hit,44px);margin:0;padding:2px 6px 2px 3px;border-radius:3px;text-align:left;font-family:var(--u-f-label);font-size:var(--u-t2);letter-spacing:0;color:var(--ink)}
+.fstrip.cmpmen>button.cmprow canvas{width:28px;height:28px;border-radius:2px}
+.fstrip.cmpmen .cmptx{display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0}
+.fstrip.cmpmen .cmpnm{font-size:var(--u-t2);line-height:1.1;letter-spacing:.02em;white-space:normal;overflow-wrap:normal;word-break:keep-all}
+.fstrip.cmpmen .cmphad{font-family:var(--u-f-say);font-size:var(--u-t1);line-height:1.2;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fstrip.cmpmen .cmphad:empty{display:none}
+.fstrip.cmpmen .dv{font-family:var(--u-f-num);font-size:var(--u-t2);font-style:normal;letter-spacing:0;line-height:1;white-space:nowrap;min-width:2.5em;text-align:right}
+.fstrip.cmpmen .dv.up{color:#7fd16a}.fstrip.cmpmen .dv.dn{color:#e07a5f}.fstrip.cmpmen .dv.eq{color:var(--dim)}
+.fstrip.cmpmen>button.cmprow.on{outline:2px solid var(--gold);outline-offset:-2px}
+.fstrip.cmpmen.cmp-more::after{content:"\25BC  " attr(data-more) " MORE";grid-column:1/-1;position:sticky;bottom:0;display:block;height:22px;margin-top:-22px;line-height:24px;text-align:center;font-family:var(--u-f-label);font-size:var(--u-t1);letter-spacing:var(--u-track,.1em);color:var(--gold);background:linear-gradient(rgba(22,17,12,0),rgba(22,17,12,.96) 55%);pointer-events:none;z-index:2}   /* rule 583(e): the list says it goes on */
+.onman.ss-man .lns{min-height:var(--u-hit,44px);max-height:var(--u-hit,44px)}
+.onman.ss-man .lns>button.blows{flex:0 1 auto;min-width:0;max-width:50%;min-height:var(--u-hit,44px);margin:0;padding:0 10px;font-family:var(--u-f-label);font-size:var(--u-t1);letter-spacing:var(--u-track,.1em);line-height:1.15;white-space:normal;text-align:left}   /* its words wrap inside it (two lines in a 172 px strip on its side), never past it */
+.onman.ss-man .lns>.lnsay{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:1px;overflow:hidden}.onman.ss-man .lns>.lnsay>.stop,.onman.ss-man .lns>.lnsay>.staff{max-width:none;flex:none;-webkit-line-clamp:unset;display:block}.onman.ss-man .lns>.lnsay>.staff{font-size:var(--u-t1);line-height:1.2;color:var(--dim)}.onman.ss-man .lns>.lnsay>.stop{line-height:1.2}   /* UI THIRTEEN (rule 583(e)): what goes to the stash and the staff's line read as one block beside the blows key */
+.onman.ss-man.ss-wpn .lns>.staff{flex:0 1 auto;min-width:0;max-width:34%;font-size:var(--u-t1);line-height:1.2;color:var(--dim);overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}.onman.ss-man.ss-wpn .lns{flex-wrap:nowrap}.onman.ss-man.ss-wpn .lns>.stop{flex:1 1 0;min-width:0;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}   /* UI THIRTEEN (rule 583): what goes to the stash stands beside the blows key, its own three lines, never wrapped under it and cut */
+html body #sheet #shopstrip .ss-acts:has(>.act.tobag)>.act{flex:1 1 0;min-width:0;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:1px 4px!important}html body #sheet #shopstrip .ss-acts:has(>.act.tobag)>.act>span{flex:none;white-space:normal;text-align:center;font-size:11px;letter-spacing:0;line-height:1.05;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}html body #sheet #shopstrip .ss-acts:has(>.act.tobag)>.act>em{border-left:0;padding-left:0;white-space:nowrap}   /* UI THIRTEEN (rule 583): three keys read 'BUY IT AND...' and 'IN YOUR BA' upright, and the spare's words were pushed out on a laptop: with three keys, each key's words over its price, two lines at most, whole, at every size (UI FIVE's narrow-strip keys) */
 .ss-acts{display:flex;gap:6px;height:48px}
 .ss-acts .act{flex:1 1 50%;min-width:0;margin:0}.ss-acts .act.tobag{flex:1 1 33%;font-size:12px}   /* __A_SPARE_IN_HIS_BAG__: a third button for a weapon, the row shared three ways */
-@media (orientation: landscape) and (max-height: 520px){ html body #sheet #shopstrip .ss-acts{flex-wrap:wrap;height:auto;row-gap:6px} html body #sheet #shopstrip .ss-acts>.act.tobag{flex:1 1 100%;min-height:40px} }   /* on its side the strip is 172 px: the spare takes its own row under the two, never squeezing BUY IT AND WEAR IT (THE NARROW STRIP READS WHOLE) */
+@container (max-width:300px){ html body #sheet #shopstrip .ss-acts{flex-wrap:wrap;height:auto;row-gap:6px} html body #sheet #shopstrip .ss-acts>.act.tobag{flex:1 1 100%!important;min-height:40px} }   /* UI THIRTEEN 12/7 (rule 583(e)): was the phone on its side, when the strip was its 172 px column; on its side the compare now has the wide middle column and its three keys stand in one row */   /* on its side the strip is 172 px: the spare takes its own row under the two, never squeezing BUY IT AND WEAR IT (THE NARROW STRIP READS WHOLE) */
 .ss-acts .act span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ss-acts .act[data-dim]{visibility:hidden}
 #sheet .slot.sel{outline:2px solid #f4cf7c;outline-offset:-2px;box-shadow:0 0 0 2px rgba(244,207,124,.25),inset 0 0 10px rgba(244,207,124,.18)}
@@ -1144,12 +1158,22 @@ function shopStripFill(k, el){
   }
   /* his men: each face with what this piece does to him; the man it suits marked; a tap on a face puts it on him (rule 250(c)) */
   var om = it && it.kind && !it.trade ? onMan(it, function(){ shopStripFill(k); }) : null;   /* __TRADE_GOODS_CARRIED__: nobody wears a good */
-  if(om){ om.classList.add('ss-man'); if(it.kind === 'weapon') om.classList.add('ss-wpn');   /* __ONE_HAND_OR_TWO__ (UI FIVE 11/22, rule 477(b)): a weapon's 'on him' lines stay in the background (the face's own arrow says the damage); only what stops him or what goes to the stash shows */ var lns = document.createElement('div'); lns.className = 'lns'; [].slice.call(om.children).forEach(function(c){ if(c.classList && (c.classList.contains('ln') || c.classList.contains('stop'))) lns.appendChild(c); }); om.appendChild(lns); st.appendChild(om); }   /* what changes on him, in one row */
+  if(om){ om.classList.add('ss-man'); if(it.kind === 'weapon') om.classList.add('ss-wpn');   /* __ONE_HAND_OR_TWO__ (UI FIVE 11/22, rule 477(b)): a weapon's 'on him' lines stay in the background (the face's own arrow says the damage); only what stops him or what goes to the stash shows */ var lns = document.createElement('div'); lns.className = 'lns'; [].slice.call(om.children).forEach(function(c){ if(c.classList && (c.classList.contains('ln') || c.classList.contains('stop'))) lns.appendChild(c); }); om.appendChild(lns); st.appendChild(om);   /* what changes on him, in one row */
+    /* UI THIRTEEN (rule 583 with 397 and 477(b)): the weapon card no longer floats over the shelf; its blows are said here, in the one
+       compare, by name (the card's own words, BohemiaWeaponCard.blows), and that key opens the long card on purpose, one tap deeper */
+    if(it.kind === 'weapon' && window.BohemiaWeaponCard && BohemiaWeaponCard.blows){ var bl = [], wid = it.id; try{ bl = BohemiaWeaponCard.blows(wid) || []; }catch(e){}
+      var sp = bl.filter(function(x){ return !x.main && x.word !== 'RELOAD'; }).map(function(x){ return x.word; });
+      var bk = document.createElement('button'); bk.type = 'button'; bk.className = 'blows'; bk.dataset.blows = sp.join(',');
+      bk.textContent = (sp.length ? sp.join(' \u00b7 ') : 'NO SPECIAL ABILITY') + ' \u25b8'; bk.setAttribute('aria-label', (sp.length ? sp.join(', ') : 'No special ability') + ': every number of it');   /* draft:true */
+      bk.addEventListener('click', function(){ var r = bk.getBoundingClientRect(); try{ BohemiaWeaponCard.show(wid, r.left + r.width / 2, r.top, nw, true, String(it.price)); }catch(e){} });
+      lns.insertBefore(bk, lns.firstChild);
+      var say = document.createElement('div'); say.className = 'lnsay'; [].slice.call(lns.querySelectorAll(':scope > .stop')).forEach(function(x){ say.appendChild(x); });
+      if(it.hands === 2){ var stf = document.createElement('div'); stf.className = 'staff'; stf.textContent = "Staff can't carry it."; say.appendChild(stf); }
+      if(say.children.length) lns.appendChild(say); } }   /* rule 471(b) with 477(b): the card's STAFF line, said once, here (draft:true) */
   else { var ph = document.createElement('div'); ph.className = 'onman ss-man ss-empty'; st.appendChild(ph);   /* nothing lit: his men stand in the strip already, waiting to be shown a piece */
-    var crew0 = shopCrew(), fs0 = document.createElement('div'); fs0.className = 'fstrip';
-    crew0.forEach(function(c){ var b = document.createElement('button'); b.type = 'button'; b.disabled = true; b.dataset.man = c.name; var cv0 = document.createElement('canvas'); cv0.width = cv0.height = 64; if(!(c.look && crewFace(cv0, c.look))) dimHead(cv0.getContext('2d')); b.appendChild(cv0);
-      var n0 = document.createElement('span'); n0.textContent = c.name; b.appendChild(n0); fs0.appendChild(b); });
-    ph.appendChild(fs0); var w0 = document.createElement('div'); w0.className = 'onwho'; w0.textContent = crew0.length ? 'WHAT IT DOES TO EACH OF THEM SHOWS HERE' : ''; ph.appendChild(w0); }   /* draft:true */
+    var crew0 = shopCrew(), fs0 = document.createElement('div'); fs0.className = 'fstrip cmpmen';
+    crew0.forEach(function(c){ var b = shopRow(c, null); b.disabled = true; fs0.appendChild(b); });   /* UI THIRTEEN (rule 583): the same rows as a tapped piece's, so nothing moves on the first tap */
+    ph.appendChild(fs0); var l0 = document.createElement('div'); l0.className = 'lns'; ph.appendChild(l0); }
   /* the two buttons, always there at one size: the shelf's buy (onto the man, or the stash), or his own piece's sell and keep */
   var a = document.createElement('div'); a.className = 'ss-acts'; st.appendChild(a);
   if(!it || shelfIt){
@@ -1169,8 +1193,8 @@ function shopStripFill(k, el){
        rules.json ap.swap_item). His bag full, the button says so. Written where every reader looks, the shop wear lines' own way
        (engine/bohemia_shop_wear.js, slot 'bag1'...). ==== */
     var sp = it && it.kind === 'weapon' && !it.yours && tw && tw.m && tw.m.gear && tw.m.gear.main ? spareSlot(tw.m) : null;
-    if(sp){ var who2 = manWord(tw.m), his2 = tw.m.main ? 'your' : 'his';
-      var bb = act(sp.key ? 'Buy it as a spare' : (tw.m.main ? 'Your' : 'His') + ' bag is full', sp.key ? 'in ' + his2 + ' bag: SWAP, ' + swapAP() + ' AP' : '',
+    if(sp){
+      var bb = act(sp.key ? 'Buy it as a spare' : (tw.m.main ? 'Your' : 'His') + ' bag is full', sp.key ? 'SWAP, ' + swapAP() + ' AP' : '',
         function(){ if(it && sp.key) shopBuyBag(k, it, tw.m, sp.key); }, !sp.key || poor);
       bb.id = 'buybag'; bb.className += ' tobag'; bb.dataset.man = tw.m.name; if(poor) bb.classList.add('poor'); a.appendChild(bb); }
     if(poor){ bw.classList.add('poor'); bs.classList.add('poor'); }   /* __THE_PRICE_AT_A_GLANCE__: both buys say the price, red when it is more than he holds */
@@ -1199,9 +1223,10 @@ function shopSheet(k, body, acts, line){
   mendLines(k, acts);   /* __THE_SMITH_MENDS__: his broken gear first, then the shelf */
   if(S.shopSel && (S.shopSel.k !== k || (S.shopSel.from === 'shelf' ? items.indexOf(S.shopSel.it) < 0 : S.stash.indexOf(S.shopSel.it) < 0))) S.shopSel = null;
   var strip = document.createElement('div'); strip.className = 'shopstrip'; strip.id = 'shopstrip';   /* laid last: it stands at the foot of the sheet while the shelf and the bag scroll behind it */
+  strip.dataset.ownCompare = 'shop';   /* UI THIRTEEN (rule 583): the one compare; the weapon card stands down here (bohemia_ui_weapon_card.js) */
   var h1 = document.createElement('div'); h1.className = 'gridh'; h1.textContent = 'THEIR SHELF'; acts.appendChild(h1);
   var ck = shopClockNow(), nw = document.createElement('span'); nw.className = 'newstock' + (ck.today ? ' fresh' : ''); nw.id = 'newstock'; nw.dataset.left = ck.left; nw.textContent = shopClockWords(ck); h1.appendChild(nw);   /* the shops' clock (rule 504(a)) */
-  var shelfG = document.createElement('div'); shelfG.className = 'grid'; shelfG.id = 'shelfgrid'; acts.appendChild(shelfG);
+  var shelfG = document.createElement('div'); shelfG.className = 'grid'; shelfG.id = 'shelfgrid'; shelfG.dataset.ownCompare = 'shop'; acts.appendChild(shelfG);
   shelfView(k).forEach(function(it){
     if(!it){ var gone = iconTile(null); gone.className += ' gone'; shelfG.appendChild(gone); return; }   /* bought this visit: its place stays */
     var tile = shopTile(k, it, 'shelf', it.price, true);
@@ -1217,7 +1242,7 @@ function shopSheet(k, body, acts, line){
   if(S.soldNote){ var sn = document.createElement('div'); sn.className = 'sold'; sn.textContent = S.soldNote; acts.appendChild(sn); S.soldNote = null; }
   /* RUN TWO [the bag sorts]: Battle Brothers' sort button, one shared function (engine/bohemia_bag_sort.js) */
   if(window.BohemiaBagSort && S.stash.length > 1){ var sortB = act('Sort the bag', 'by kind', function(){ S.stash = BohemiaBagSort.sort(S.stash); bagSave(); post('sort', {bag:S.stash.map(function(i){ return i.id; })}); openB(k); }); sortB.id = 'sortbag'; acts.appendChild(sortB); }
-  var bagG = document.createElement('div'); bagG.className = 'grid bag'; bagG.id = 'baggrid'; acts.appendChild(bagG);
+  var bagG = document.createElement('div'); bagG.className = 'grid bag'; bagG.id = 'baggrid'; bagG.dataset.ownCompare = 'shop'; acts.appendChild(bagG);
   var bagShow = dearFirst(S.stash.filter(Boolean), sellBack);   /* __DEAREST_FIRST__: what he sells, by what it fetches here, highest first */
   for(var si = 0; si < BAG_SLOTS; si++){
     (function(it){
@@ -1335,12 +1360,38 @@ function shopMan(crew, it){
   var best = null, bv = -1e9; crew.forEach(function(m){ var w = shopWearOn(m, it); if(w.stops) return; var v = headline(w, it.kind); if(v > bv){ bv = v; best = m; } });
   return best || crew[0];
 }
+/* UI THIRTEEN (rule 583): one man's row in the shop's compare: his face, his whole name, what he holds in that slot now, and with a
+   piece (it) his difference; without one (the strip at rest) the same row, so the box is one height from the first tap */
+function shopRow(c, it){
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'cmprow'; b.dataset.man = c.name; b.setAttribute('aria-label', c.name);
+  var cv = document.createElement('canvas'); cv.width = cv.height = 64; if(!(c.look && crewFace(cv, c.look))) dimHead(cv.getContext('2d')); b.appendChild(cv);
+  var tx = document.createElement('span'); tx.className = 'cmptx'; b.appendChild(tx);
+  var nm = document.createElement('span'); nm.className = 'cmpnm'; nm.textContent = c.name; tx.appendChild(nm);
+  var cw = null; try{ cw = it ? shopWearOn(c, it) : null; }catch(e){}
+  var had = document.createElement('span'); had.className = 'cmphad'; tx.appendChild(had);
+  if(cw){ var hp = cw.was ? wornPiece(cw.slot, cw.was) : null; had.textContent = hp ? shortOf(hp) : 'nothing there'; had.dataset.was = cw.was || ''; }   /* draft:true */
+  var dvv = document.createElement('i'); dvv.className = 'dv eq'; b.appendChild(dvv);
+  if(cw){ var hv = cw.stops ? null : Math.round(headline(cw, it.kind)); dvv.className = 'dv ' + (hv == null ? 'eq' : hv > 0 ? 'up' : hv < 0 ? 'dn' : 'eq');
+    dvv.textContent = hv == null ? '×' : hv > 0 ? '▲' + hv : hv < 0 ? '▼' + (-hv) : '·'; dvv.dataset.delta = hv == null ? '' : hv;
+    b.setAttribute('aria-label', c.name + ', ' + (hv == null ? 'cannot take it' : hv > 0 ? 'up ' + hv : hv < 0 ? 'down ' + (-hv) : 'the same')); }
+  return b;
+}
+/* UI THIRTEEN (rule 583(e), Paolo 12/7: 'I couldn't scroll down to see more... it's like you don't even see it'): when his crew is
+   bigger than the room, the list of men moves under his finger, and its foot says how many are below ('▼ 14 MORE'), recounted as it
+   moves; nothing when every man is on the glass */
+function cmpMore(fs){
+  if(!fs) return;
+  var upd = function(){ if(!fs.isConnected) return; var r = fs.getBoundingClientRect(), n = 0;
+    [].forEach.call(fs.querySelectorAll(':scope > button'), function(b){ if(b.getBoundingClientRect().bottom > r.bottom + 1) n++; });
+    fs.classList.toggle('cmp-more', n > 0); fs.dataset.more = n; };
+  if(!fs.__more){ fs.__more = 1; fs.addEventListener('scroll', upd, {passive:true}); window.addEventListener('resize', upd); }
+  requestAnimationFrame(function(){ requestAnimationFrame(upd); });
+}
 function onMan(it, again){
   var crew = shopCrew(); if(!crew.length) return null;
   var m = shopMan(crew, it), w = shopWearOn(m, it), C = window.BohemiaRoster;
   var box = document.createElement('div'); box.className = 'onman'; box.dataset.man = m.name;
-  var who = document.createElement('div'); who.className = 'onwho'; who.appendChild(document.createTextNode('ON '));   /* not '.who': that is a speaker and his face (EVERY SPEAKER HAS A FACE reads every .who on the sheet) */ var wb = document.createElement('b'); wb.textContent = m.name + (S.shopMan === m.name ? '' : ','); who.appendChild(wb);
-  who.appendChild(document.createTextNode(S.shopMan === m.name ? '' : ' it suits him best')); box.appendChild(who);
+  /* UI THIRTEEN (rule 583): the 'ON YOU, it suits him best' line is gone; the gold rim on his row says who it goes on */
   if(w.was && w.was === it.id){ var sm = document.createElement('div'); sm.className = 'stop'; sm.style.color = 'var(--dim)'; sm.textContent = 'He carries one just like it.'; box.appendChild(sm); }
   if(w.stops){ var st = document.createElement('div'); st.className = 'stop'; st.textContent = 'His ' + (w.stops.weapon ? w.stops.weapon.name.replace(/^(a|an) /, '') : 'weapon') + ' takes both hands: it would wait in the stash.'; box.appendChild(st); }
   else onLines(it.kind).forEach(function(k){
@@ -1365,16 +1416,16 @@ function onMan(it, again){
     var wv = document.createElement('b'); wv.textContent = (A0.id === A1.id ? '' : A0.name + ' to ') + A1.say; wl.appendChild(wv);
     box.appendChild(wl); }
   if(w.drops){ var dr = document.createElement('div'); dr.className = 'stop'; dr.textContent = 'It takes both hands: his ' + w.drops.name.replace(/^(a|an) /, '') + ' goes to the stash.'; box.appendChild(dr); }
-  /* the strip: every man's face, one tap shows it on him */
-  var strip = document.createElement('div'); strip.className = 'fstrip'; strip.id = 'shopfaces';
-  crew.forEach(function(c){ var b = document.createElement('button'); b.type = 'button'; b.dataset.man = c.name; b.setAttribute('aria-label', c.name); if(c.name === m.name) b.className = 'on';
-    var cv = document.createElement('canvas'); cv.width = cv.height = 64; if(!(c.look && crewFace(cv, c.look))) dimHead(cv.getContext('2d')); b.appendChild(cv);
-    var nm = document.createElement('span'); nm.textContent = c.name; b.appendChild(nm);
-    /* __ONLY_WHAT_CHANGES__ (rules 251(a), 250(c)): his own change under his face, an arrow and how much, in place */
-    try{ var cw = shopWearOn(c, it), hv = cw.stops ? null : Math.round(headline(cw, it.kind)), dvv = document.createElement('i'); dvv.className = 'dv ' + (hv == null ? 'eq' : hv > 0 ? 'up' : hv < 0 ? 'dn' : 'eq');
-      dvv.textContent = hv == null ? '×' : hv > 0 ? '▲' + hv : hv < 0 ? '▼' + (-hv) : '·'; dvv.dataset.delta = hv == null ? '' : hv; b.appendChild(dvv); }catch(e){}
+  /* UI THIRTEEN (ONE COMPARE IN THE SHOP) (VAMILY rule 583, Paolo 12/7, his smith: 'every time I shop to compare how it is
+     compared to the other items on my team, it's always fucked up on the bottom of the screen'; records/BOHEMIA_UI_THIRTEEN_ONE_
+     COMPARE_IN_THE_SHOP_12_7_26.md). MEASURED: six faces in one 46 px row ran their names together ('OTIS HATCHERBRAMBLEAGUILAR')
+     and a fixed 100 px box cut every difference under a two-line name, so only one man's showed. NOW every man is his own row (shopRow):
+     his face, his name whole, what he holds there now, and his difference (__ONLY_WHAT_CHANGES__, rules 251(a), 250(c): an arrow and
+     how much, '·' the same, '×' he cannot take it); the man it goes on wears the gold rim; one tap on a row shows it on him */
+  var strip = document.createElement('div'); strip.className = 'fstrip cmpmen'; strip.id = 'shopfaces';
+  crew.forEach(function(c){ var b = shopRow(c, it); if(c.name === m.name) b.classList.add('on');
     b.addEventListener('click', function(){ S.shopMan = c.name; again(); }); strip.appendChild(b); });
-  box.appendChild(strip);
+  box.appendChild(strip); cmpMore(strip);
   S.shopShown = {item:it.id, man:m.name, before:w.before, after:w.after, stops:!!w.stops};
   return box;
 }

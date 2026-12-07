@@ -27,7 +27,8 @@
         the morph logged that it held its pose for the tap
      E8 REDUCED MOTION: with the gear's MOTION at LESS a sheet opens as a fade in place, 250 ms or less, no travel
      P1 PLANTED FAILS, caught by the same verdict: window.__MOTION_THREE_OFF = true (the old way) and (a) a weapon's card pops on in one
-        frame, (b) the settings close in one frame; both must go RED under E1/E2's own check (the drawn frames)
+        frame (12/7, rule 583: the shop's compare, the card no longer comes in a shop), (b) the settings close in one frame; both must go
+        RED under E1/E2's own check (the drawn frames)
      E9 nothing threw
    node gates/the_ui_morphs_everywhere_gate.js [phone_portrait|computer]   (about eight minutes on this box) */
 'use strict';
@@ -158,8 +159,10 @@ function judge(rows, name, id, dir, key, label) {
       const sel = await sf.evaluate(() => { const L = [...document.querySelectorAll('#shelfgrid .slot')]; const w = L.findIndex(e => /^weapon:/.test(e.getAttribute('data-item') || '')); return w >= 0 ? '#shelfgrid .slot:nth-child(' + (w + 1) + ')' : null; });
       if (!sel) return false; plantPressed = true; return S.tapSel(sel); });
     await closeSheet();
-    const pc = pieceMoves(plant, '#bwcard');
-    ok('P1 PLANTED (a): the old way, a weapon\'s card pops on in one frame: the check goes RED', plantPressed && !!plant && plant.pressed && !!pc.p && pc.p.moved >= 0.1 && !pc.good,
+    /* RE-AIMED 12/7 (UI THIRTEEN, VAMILY rule 583: one compare in the shop, the weapon card no longer floats over the shelf): what a
+       tap on a shelf piece brings on is the compare's men (#shopfaces), so the old way is planted on that piece, the same verdict */
+    const pc = pieceMoves(plant, '#shopfaces');
+    ok('P1 PLANTED (a): the old way, the shop\'s compare pops on in one frame: the check goes RED', plantPressed && !!plant && plant.pressed && !!pc.p && pc.p.moved >= 0.1 && !pc.good,
       plantPressed ? pc.why + (morphRow(plant, 'card', 'in') ? '; a morph played anyway' : '') : 'no weapon on the shelf: the planted fail proves nothing');
     await fr.evaluate(() => { try { loopClose(); } catch (_e) {} }); await p.waitForTimeout(2500);
     await S.app('settings'); await p.waitForTimeout(1500);

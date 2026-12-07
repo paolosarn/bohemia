@@ -62,3 +62,51 @@ C7 nothing threw. PLANTED: the floating card put back turns C1 red.
 
 [bb Battle Brothers: the shop's stock beside the stash, the brother's paperdoll in view, one tooltip, a right click buys]
 [analog horror: a pawn ticket under the counter glass, each of your names typed down its edge with a plus or a minus]
+
+## s5 THE RESULT (built after s1 to s4 were committed, 7a184c344)
+- THE ONE COMPARE (slices/BOHEMIA_SETTLEMENT_SCREEN.html shopRow, onMan, shopStripFill): every man his own row (his face, his whole
+  name, what he holds in that slot now, his difference: ▲ green, ▼ red, · the same, × he cannot take it), two to a line upright, three
+  on a laptop; the gold rim on the man BUY puts it on; the rows stand at rest too (hidden), so the first tap moves nothing. The 'ON YOU,
+  it suits him best' line is gone (the rim says it).
+- What the card said is in the compare once: the hand word first, the name, hits and reach, the price on the buy keys, a weapon's
+  special blows on a key that opens the long card on purpose (rule 397, his tap, one deeper), and a two-hander's 'Staff can't carry
+  it.' (rule 471(b)).
+- The weapon card (slices/bohemia_ui_weapon_card.js) and the resting tip (slices/bohemia_ui_nothing_pops.js) stand down inside
+  [data-own-compare]: the shop's shelf, bag and strip. Everywhere else (the crew screen, the loot) the card answers as before.
+- THE BOTTOM OF THE SCREEN: upright, a shop's sheet is a column (slices/bohemia_ui_no_scroll.js, the fitter that owns its fit): the
+  keeper and the shelf stay put, the compare stands whole at the foot, the bag is the one box a finger moves and only when the glass
+  cannot hold it (data-bagmoves, the sweep's named exception beside the hall's list, tools/bohemia_no_scroll.js). A wide glass keeps
+  its side-by-side layout (it fit already). The man box's height is read from the rows (manHeight), one line more where the shop
+  sells armour.
+- THE KEYS: with three keys each stacks its words over its price in an equal third; the spare's line 'SWAP, 4 AP'.
+- MEASURED AFTER (the demo on the published tree, six men, the smith, three pieces and a second visit): at 390 x 844 the compare
+  10..380 x 450..753 inside a sheet 8..761; at his glass 390 x 664, 270..573 inside 8..581 (before: 543..846, cut at 581); on a laptop
+  489..1145 x 428..680; one box all visit (303, 303, 303 px upright; 252 on a laptop); no card, no tip; every name whole; every
+  difference shown. The board: records/target/UI13_ONE_COMPARE_IN_THE_SHOP_12_7.webp.
+- Gate ONE COMPARE IN THE SHOP in the suite; re-aimed: ONE HAND OR TWO H1/H3 (and its plant), A WEAPON TELLS YOU WHAT IT CAN DO W4,
+  A SPARE IN HIS BAG B1, THE UI MORPHS EVERYWHERE P1(a).
+
+## s6 583(e): EVERY MAN REACHED, UPRIGHT, ON ITS SIDE, ON A LAPTOP (the coordinator's note of 12/7 07:20, his words from the live demo:
+'the weapon comparison is even more offscreen now, for my team members'; on its side 'I could finally see the top three people, but
+I couldn't scroll down to see more... it's like you don't even see it')
+- MEASURED BEFORE on the live build with a crew of twenty (the board's BEFORE pictures): upright the faces ran in rows of six with the
+  names into each other and the rows below the sheet's hidden edge; on its side the compare was a 172 px column, the weapon card over
+  the shelf, three men a row and the rest cut, nothing moved under a finger; on a laptop the sheet held 928 px in 680.
+- MEASURED with my first build: the men's list could never move: a fitter rule from the faces' day ('.fstrip{overflow:visible
+  !important}', slices/bohemia_ui_no_scroll.js) beat the list's own overflow, so a finger drag moved nothing and the last rows ran under
+  the blows key. That rule is gone at its root (the comment says why).
+- NOW, at every size (slices/bohemia_ui_no_scroll.js, the shop's sheet a column the height of the glass it may take): the shelf whole;
+  the bag gives its room first down to its header, its junk key and one row of pieces (it moves inside itself); the compare whole at
+  the foot; his men a list that moves under a finger when the crew is bigger than the room, its foot saying how many are below
+  ('▼ 16 MORE', recounted as it moves: slices/BOHEMIA_SETTLEMENT_SCREEN.html cmpMore). On its side the compare takes the wide middle
+  column (its three keys in one row) and the bag the narrow right one (three across, its junk key's two parts stacked); the old
+  sideways rule that stacked the keys three high now holds only for a strip truly 300 px or less. With nothing broken, the smith's
+  'MEND YOUR GEAR / Nothing of yours is broken.' folds away (45 px to say nothing; the line stays in the page for THE SMITH MENDS).
+  What goes to the stash and 'Staff can't carry it.' read as one block beside the blows key.
+- MEASURED AFTER, a crew of twenty, the smith, real touches: upright 390 x 844 twelve men on the glass, the rest by one finger drag; his
+  glass 390 x 664 four on the glass ('▼ 16 MORE'), all twenty by slow drags; on its side 844 x 390 four on the glass, all twenty by
+  drags; a laptop eighteen on the glass, the last two by one turn of the wheel. Every name whole, every difference shown, the keys
+  whole, nothing covered, nothing under the phone, the same box for three pieces and a second visit: ONE COMPARE IN THE SHOP 90/0 at
+  the four sizes (C8 the leg he asked for: every man's row brought whole into the list's view by a real drag that really moves it).
+- The board records/target/UI13_ONE_COMPARE_IN_THE_SHOP_12_7.webp: BEFORE (the live build, three men and twenty) and AFTER at the four
+  sizes, with the last man reached on his glass.

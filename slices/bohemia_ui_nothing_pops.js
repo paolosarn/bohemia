@@ -498,7 +498,7 @@
   /* what is under the finger, in plain words: the first that answers */
   function resolve(S, target, x, y) {
     var w = S.w, pg = S.page, el = target && target.nodeType === 1 ? target : (target && target.parentElement);
-    if (!el || (el.closest && el.closest('#bptip,[data-pops-ghost],[data-app="play"],[data-no-tip]'))) return null;   /* PLAY's own hold is its speed slider */
+    if (!el || (el.closest && el.closest('#bptip,[data-pops-ghost],[data-app="play"],[data-no-tip],[data-own-compare]'))) return null;   /* PLAY's own hold is its speed slider; UI THIRTEEN (rule 583): a shop's shelf, bag and strip draw their own one compare, so no tip floats there too */
     var c, st = el.closest('[data-stat]');
     /* THE NEAREST ANSWERS (CHARACTER 9 12/5, rule 495(a); CHARACTER 6's 11/30 'a held finger names each stat in both words'): a stat
        row inside a card that carries its own words (the hall's man, UI 9's data-tip) says ITSELF, its name in both words and what it

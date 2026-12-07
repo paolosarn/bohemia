@@ -24,6 +24,11 @@
      H6 nothing threw
    PLANTED (the demo upright, the service worker off so the route reaches the town's frame): the old card put back (the long card on
    the first tap, no hand band): H1 goes red, and it is the 'before' of the word count.
+   *** RE-AIMED 12/7 (UI THIRTEEN, VAMILY rule 583, Paolo 12/7: 'every time I shop to compare... it's always fucked up on the bottom of
+   the screen'; records/BOHEMIA_UI_THIRTEEN_ONE_COMPARE_IN_THE_SHOP_12_7_26.md): in a shop the weapon card no longer floats over the
+   shelf; the strip at the sheet's foot is the ONE compare. H1 now reads that compare for everything the card said (the hand word
+   first, the name, the price on its buy key, hits and reach, and for a two-hander 'Staff can't carry it'), and no card on the glass;
+   H3's long card is the compare's blows key, his tap on purpose. The crew screen and the loot (H4, H5) keep the card as before. ***
    node gates/one_hand_or_two_gate.js [demo|alpha] [phone_portrait|phone_landscape] [--no-plant] */
 'use strict';
 const path = require('path'), fs = require('fs');
@@ -54,8 +59,9 @@ const STRIP = () => {
   const st = document.getElementById('shopstrip'); if (!st) return null;
   const th = st.querySelector('.ss-title .twoh'), nm = st.querySelector('.ss-title > b'), fx = st.querySelector('.ss-facts');
   const R = e => { if (!e) return null; const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; };
-  const a = R(th), b = R(nm), f = R(fx);
-  return { hand: th ? th.textContent.trim() : null, name: nm ? nm.textContent.trim() : null, cells: [...st.querySelectorAll('.inums .bic, .inums .ch')].filter((e, i, L) => L.indexOf(e) === i).map(e => e.dataset.cell || e.dataset.stat || 'chip'),
+  const a = R(th), b = R(nm), f = R(fx), sr = R(st), sh = R(document.getElementById('sheet'));
+  return { price: ((st.querySelector('#buywear em, #buystash em') || {}).textContent || '').replace(/\D/g, ''), staff: (st.querySelector('.lns .staff') || {}).textContent || '',
+    whole: !!sr && sr.t >= -0.5 && sr.b <= innerHeight + 0.5 && (!sh || sr.b <= sh.b + 0.5), hand: th ? th.textContent.trim() : null, name: nm ? nm.textContent.trim() : null, cells: [...st.querySelectorAll('.inums .bic, .inums .ch')].filter((e, i, L) => L.indexOf(e) === i).map(e => e.dataset.cell || e.dataset.stat || 'chip'),
     cut: (() => { const out = [];   /* the buttons' words and the both-hands line whole (UI FIVE 11/22: on its side they read 'B | 113', 'to the...') */
       if (st.getBoundingClientRect().width <= 300) st.querySelectorAll('.ss-acts > .act > span').forEach(e => {   /* the narrow strip (a phone on its side); upright 'Buy it and ...' is older and still open */ if (e.offsetWidth && (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1)) out.push('button "' + e.textContent + '"'); });
       const om = st.querySelector('.onman.ss-man'), sp = st.querySelector('.onman.ss-man .lns .stop');
@@ -94,15 +100,15 @@ async function shop(tag, sf, P, plant) {
     await tapEl(P, await sf.$('#shelfgrid > :nth-child(' + (w.i + 1) + ')')); await P.waitForTimeout(650);
     const c = await sf.evaluate(CARD), s = await sf.evaluate(STRIP), want = WORD(w.id);
     seen.push({ id: w.id, c, s, want });
-    if (!c || c.id !== w.id) { bad1.push(w.id + ' no card'); continue; }
-    if (c.first !== want) bad1.push(w.id + ' first line "' + c.first.slice(0, 40) + '" want ' + want);
+    /* rule 583: ONE compare; the card standing over the shelf is the defect, the strip carries what it said */
+    if (c) bad1.push(w.id + ' a card floats over the shelf (' + c.view + ')');
+    if (!s || s.hand !== want || !s.before) bad1.push(w.id + ' the compare\'s first word ' + (s && s.hand) + ' want ' + want);
     if (want && (w.hands === 2) !== (want === 'TWO-HANDED')) bad1.push(w.id + ' the shop holds ' + w.hands + ' hands, the crew screen ' + want);
-    if (c.view !== 'short') bad1.push(w.id + ' the long card on the first tap');
-    if (!c.title || c.title.toUpperCase().indexOf(w.name.replace(/^(a|an) /, '').toUpperCase()) !== 0) bad1.push(w.id + ' titled "' + c.title + '" not its name');
-    if (!c.staff || (want === 'TWO-HANDED') !== /CANNOT/.test(c.staff)) bad1.push(w.id + ' staff says "' + c.staff + '"');
-    if (!/HITS/.test(c.text) || !/REACHES/.test(c.text)) bad1.push(w.id + ' no hits or reach');
-    if (c.n > MAXWORDS) bad1.push(w.id + ' ' + c.n + ' words');
-    if (!c.whole) bad1.push(w.id + ' the card runs off the glass');
+    if (!s || !s.name || s.name.toUpperCase() !== w.name.replace(/^(a|an) /, '').toUpperCase()) bad1.push(w.id + ' named "' + (s && s.name) + '" not its name');
+    if (!s || !s.price) bad1.push(w.id + ' no price on its buy key');
+    if (!s || (want === 'TWO-HANDED') !== /Staff can't carry it/.test(s.staff || '')) bad1.push(w.id + ' staff says "' + (s && s.staff) + '"');
+    if (!s || s.cells.join(',') !== 'damage,reach') bad1.push(w.id + ' no hits or reach (' + (s && s.cells.join(',')) + ')');
+    if (!s || !s.whole) bad1.push(w.id + ' the compare runs off the glass');
     if (!plant) {
       if (!s || s.hand !== want) bad2.push(w.id + ' strip says ' + (s && s.hand) + ' want ' + want);
       else if (!s.before) bad2.push(w.id + ' the hand word after the name');
@@ -114,16 +120,16 @@ async function shop(tag, sf, P, plant) {
   const ns = seen.filter(x => x.c).map(x => x.c.n), two = seen.filter(x => x.want === 'TWO-HANDED').length;
   const say = list.length + ' weapons (' + two + ' two-handed), ' + (ns.length ? Math.min(...ns) + ' to ' + Math.max(...ns) + ' words' : 'no card') + ', e.g. "' + ((seen.find(x => x.c) || {}).c || {}).text + '"';
   if (plant) { ok(tag + ' PLANTED (the old card put back): H1 goes red (' + say + ')', bad1.length > 0, bad1.slice(0, 3).join('; ')); return { ns, plant: true }; }
-  ok('H1 ' + tag + ' THE SHOP, every weapon on the smith\'s shelf, one tap: ONE-HANDED or TWO-HANDED first, then its name and price, hits, reach, staff, ' + MAXWORDS + ' words at most, whole on the glass (' + say + ')', list.length >= 3 && two >= 1 && two < list.length && !bad1.length, bad1.slice(0, 4).join('; '));
+  ok('H1 ' + tag + ' THE SHOP, every weapon on the smith\'s shelf, one tap: ONE compare (no card over the shelf), ONE-HANDED or TWO-HANDED first, then its name, its price on the buy key, hits, reach, staff, whole on the glass (' + list.length + ' weapons, ' + two + ' two-handed)', list.length >= 3 && two >= 1 && two < list.length && !bad1.length, bad1.slice(0, 4).join('; '));
   ok('H2 ' + tag + ' THE STRIP: the hand word before the name, the name whole, two numbers (hits, reach), the buttons\' words and the both-hands line whole', list.length >= 3 && !bad2.length, bad2.slice(0, 4).join('; ') || (seen[0] && JSON.stringify(seen[0].s)));
   /* H3 the dearest weapon's MORE */
   const w0 = list[0];
   await sf.evaluate(() => { const c = document.getElementById('bwcard'); if (c) c.style.display = 'none'; });
   await tapEl(P, await sf.$('#shelfgrid > :nth-child(' + (w0.i + 1) + ')')); await P.waitForTimeout(700);
   const st0 = await sf.evaluate(() => { const S = BohemiaSettlement.state; return { purse: JSON.stringify(S.purse && S.purse.items || S.purse), bag: S.stash.length, shelf: (S.stock.smith || []).length, sel: document.querySelectorAll('#shelfgrid .slot.sel').length }; });
-  const mo = await sf.$('#bwcard .bwc-more'), tapped = await tapEl(P, mo); await P.waitForTimeout(900);
+  const mo = await sf.$('#shopstrip .lns > button.blows'), tapped = await tapEl(P, mo); await P.waitForTimeout(900);   /* rule 583: the compare's blows key is the door to the long card */
   const full = await sf.evaluate(CARD), st1 = await sf.evaluate(() => { const S = BohemiaSettlement.state; return { purse: JSON.stringify(S.purse && S.purse.items || S.purse), bag: S.stash.length, shelf: (S.stock.smith || []).length, sel: document.querySelectorAll('#shelfgrid .slot.sel').length }; });
-  ok('H3 ' + tag + ' ITS MORE (' + w0.id + '): the long card, the hand still first, every blow (' + (full && full.n) + ' words, ' + (full && full.blows) + ' blows); nothing bought, the piece still lit',
+  ok('H3 ' + tag + ' ITS BLOWS KEY (' + w0.id + '): the long card, the hand still first, every blow (' + (full && full.n) + ' words, ' + (full && full.blows) + ' blows); nothing bought, the piece still lit',
     tapped && !!full && full.id === w0.id && full.view === 'full' && full.first === WORD(w0.id) && full.blows >= 1 && full.n > MAXWORDS && st0.purse === st1.purse && st0.bag === st1.bag && st0.shelf === st1.shelf && st1.sel === 1,
     JSON.stringify({ before: st0, after: st1, first: full && full.first }));
   await sf.evaluate(() => { const c = document.getElementById('bwcard'); if (c) c.style.display = 'none'; const x = document.getElementById('close'); if (BohemiaSettlement.state.open && x) x.click(); });
@@ -194,7 +200,8 @@ async function walk(page, profile, plant) {
     d = await drive.open({ profile, alpha: page === 'alpha', noWorker: !!plant, beforeGoto: plant ? async (cdp, pg) => {
       await pg.route(/bohemia_ui_weapon_card\.js/, async route => { const r = await route.fetch(); const b = (await r.text())
         .replace('c.innerHTML = full ? html(id, name) : shortHtml(id, name, price);', 'c.innerHTML = html(id, name); full = true;')
-        .replace("var h = handBand(r) + '<div class=\"bwc-t\">'", "var h = '<div class=\"bwc-t\">'");
+        .replace("var h = handBand(r) + '<div class=\"bwc-t\">'", "var h = '<div class=\"bwc-t\">'")
+        .replace("if (hit.el.closest && hit.el.closest('[data-own-compare]')) return;", '');   /* 12/7 (rule 583): the old card floats over the shelf again */
         await route.fulfill({ response: r, body: b }); }); } : undefined });
   } catch (e) { ok(tag + ': the page boots', false, String(e.message).slice(0, 160)); return null; }
   const P = d.page; P.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));

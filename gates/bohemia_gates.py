@@ -11624,6 +11624,18 @@ GATES = [
      "(its game files hash as when it was asked, its song in the rotation, its words line in its data, no newer redo, no stand-in); "
      "T1 the real tab draws exactly his cards; T2 its header says the whole backlog; P1-P6 planted on copies, each red "
      "(records/BOHEMIA_VOTE_ONE_ONLY_HIS_LOOKS_AND_SOUNDS_12_7_26.md). A red S4: python3 tools/bohemia_vote_sort.py --stale. About 30 s", True),
+    ('ONE COMPARE IN THE SHOP', ['node', 'gates/one_compare_in_the_shop_gate.js'],
+     "UI THIRTEEN gate 12/7, VAMILY rule 583(c) (Paolo 12/7, his smith: 'every time I shop to compare how it is compared to the other "
+     "items on my team, it's always fucked up on the bottom of the screen. Sometimes it's not, sometimes it is'). MEASURED BEFORE: the "
+     "weapon card floating over the shelf and the strip naming the piece again; six faces in one row, names run together, one man's "
+     "difference; at his glass the sheet held 793 px in 573 with its overflow hidden, the compare cut off the bottom; 583(e) on the live "
+     "demo, a crew of twenty off the bottom upright and three men and no scroll on its side. The demo on the published tree, a crew of "
+     "twenty, every shop in the town, three pieces and a second visit, at a phone upright, his glass 390 x 664, a phone on its side and a "
+     "cheap laptop: C1 one compare (no card, no resting tip, the name once); C2 no piece covered, the shelf whole; C3 every man his row, "
+     "his name whole; C4 every man's difference; C5 the compare and its keys whole on the glass, in the sheet, clear of the phone; C6 one "
+     "box every piece and visit; C8 EVERY MAN REACHED: each row brought whole into the list's view by a real finger drag (the wheel on "
+     "the laptop) that really moves it, the list's foot saying how many are below; C7 nothing threw. PLANTED: the card put back, C1 red "
+     "(records/BOHEMIA_UI_THIRTEEN_ONE_COMPARE_IN_THE_SHOP_12_7_26.md). Green at registration 90/0, about 9 minutes", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

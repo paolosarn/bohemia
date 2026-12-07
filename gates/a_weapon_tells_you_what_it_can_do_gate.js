@@ -134,14 +134,18 @@ async function wholeTable(page, plant) {
       const h = await sf.$('#shelfgrid [data-item^="weapon:"]'), id = h ? (await h.getAttribute('data-item')).slice(7) : null;
       const r = h ? await h.boundingBox() : null;
       if (r) { await P.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2); await P.waitForTimeout(700); }
-      const sh4 = await sf.evaluate(SHORT), mh = await sf.$('#bwcard .bwc-more'), mr = mh ? await mh.boundingBox() : null;   /* rule 477: the short card, then its MORE */
+      /* RE-AIMED 12/7 (UI THIRTEEN, VAMILY rule 583: one compare in the shop, nothing floats over the shelf): the tap shows NO card; the
+         compare names the special blows on its blows key, and that key opens the long card with every blow (rule 397's card, his tap) */
+      const sh4 = await sf.evaluate(SHORT), bk = await sf.evaluate(() => { const b = document.querySelector('#shopstrip .lns > button.blows'); return b ? { text: b.textContent, blows: (b.dataset.blows || '').split(',').filter(Boolean) } : null; });
+      const mh = await sf.$('#shopstrip .lns > button.blows'), mr = mh ? await mh.boundingBox() : null;
       if (mr) { await P.touchscreen.tap(mr.x + mr.width / 2, mr.y + mr.height / 2); await P.waitForTimeout(700); }
       const s4 = await sf.evaluate(() => { const c = document.getElementById('bwcard'); return { card: c && c.style.display !== 'none' ? c.dataset.weapon : null, blows: c ? [...c.querySelectorAll('.bwc-r b')].map(b => b.firstChild.textContent.trim()) : [],
         strip: (document.querySelector('#shopstrip .ss-title b') || {}).textContent || '', sel: document.querySelectorAll('#sheet .slot.sel').length }; });
       const want = id ? fightBlows(BY[id]).map(wordOf) : [];
       const onGlass = await NS.frameShown(sf);
-      ok('W4 *** THE SHOP *** the smith (' + opened + ', the town on the glass ' + onGlass + '), one tap on ' + id + ': its short card (' + JSON.stringify(sh4) + '), its MORE: every blow (' + s4.blows.join(', ') + '), the strip still names it ("' + s4.strip + '"), one piece lit (' + s4.sel + ')',
-        onGlass && opened === 'smith' && !!id && shortOk(sh4, id) && s4.card === id && want.every(w => s4.blows.indexOf(w) >= 0) && s4.strip.length > 2 && s4.sel === 1);
+      const wantSpecial = (() => { if (!id) return []; let first = true; return fightBlows(BY[id]).map(wordOf).filter(w => { if (w === 'RELOAD') return false; if (first) { first = false; return false; } return true; }); })();   /* the card's own split: the first blow that is not a reload is the main one */
+      ok('W4 *** THE SHOP *** the smith (' + opened + ', the town on the glass ' + onGlass + '), one tap on ' + id + ': no card over the shelf (' + JSON.stringify(sh4) + '), the compare\'s blows key (' + (bk && bk.text) + '), its long card: every blow (' + s4.blows.join(', ') + '), the strip still names it ("' + s4.strip + '"), one piece lit (' + s4.sel + ')',
+        onGlass && opened === 'smith' && !!id && !sh4 && !!bk && wantSpecial.every(w => bk.blows.indexOf(w) >= 0) && s4.card === id && want.every(w => s4.blows.indexOf(w) >= 0) && s4.strip.length > 2 && s4.sel === 1);
       ok('Z nothing threw on the demo', !d.errs.length, d.errs.slice(0, 2).join(' | ') || 'none');
     } catch (e) { ok('W4 the shop on the demo', false, String(e.stack).slice(0, 300)); }
     if (d) await d.close();

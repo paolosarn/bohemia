@@ -10,6 +10,9 @@
      B3 nothing threw
    --plant: the button taken off the strip before the taps: B1 and B2 red.
    node gates/a_spare_in_his_bag_gate.js [--plant] */
+/* RE-AIMED 12/7 (UI THIRTEEN, VAMILY rule 583 with 569): the key says 'Buy it as a spare' over 'SWAP, 4 AP' (a spare is the bag's; 'in
+   your bag: SWAP, 4 AP' ran past the key on a phone and pushed its own words off on a laptop), so the key's text may say the bag by
+   'spare'; what it does in a fight (SWAP and its AP) is still read from the key */
 'use strict';
 const path = require('path');
 const ROOT = path.dirname(__dirname);
@@ -56,7 +59,7 @@ const AP = (s => (s && (s.value != null ? s.value : s)) || 4)(RULES.ap && RULES.
       if (got) { got.id = id; break; }
     }
     ok('*** B1 THE SHOP SAYS IT *** (520(a)): a weapon on the shelf shown on a man who holds one: ' + JSON.stringify(got),
-      !!got && /Buy it as a spare/i.test(got.text) && /bag/i.test(got.text) && /SWAP/.test(got.text) && new RegExp(AP + ' AP').test(got.text) && got.h >= 40 && got.w >= 90 && !got.disabled);
+      !!got && /Buy it as a spare/i.test(got.text) && /bag|spare/i.test(got.text) && /SWAP/.test(got.text) && new RegExp(AP + ' AP').test(got.text) && got.h >= 40 && got.w >= 90 && !got.disabled);
     /* B2 */
     let after = null;
     if (got) {
