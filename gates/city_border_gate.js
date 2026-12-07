@@ -111,6 +111,7 @@ async function measure(fr, C, how) {
   const errs = [];
   page.on('pageerror', e => errs.push(e.message));
   await page.goto(ALPHA, { waitUntil: 'load', timeout: 180000 });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await SETTLE(page, 2500);
   await page.click('#front').catch(() => {});
   await SETTLE(page, 11000);

@@ -42,6 +42,7 @@ const OUT = path.join(REPO, 'slices/look/the-missing-hats.png');
   const p = await b.newPage({ viewport: { width: 1700, height: 1200 } });
   const errs = []; p.on('pageerror', e => errs.push(String(e)));
   await p.goto('file://' + path.join(REPO, 'slices/BOHEMIA_ALPHA_0_9.html'), { waitUntil: 'load' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await p.waitForFunction(() => typeof buildFrame === 'function' && window.GARMENTS, { timeout: 30000 });
 
   const png = await p.evaluate(() => {

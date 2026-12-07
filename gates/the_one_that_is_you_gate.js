@@ -83,6 +83,7 @@ ok('A2 the player is drawn as his own body at ONE size, never following the zoom
   page.on('pageerror', e => errs.push(String(e).slice(0, 140)));
   await page.goto('http://127.0.0.1:' + port + '/slices/BOHEMIA_ALPHA_0_9.html',
     { waitUntil: 'load', timeout: 300000 });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await page.waitForTimeout(15000);
   await page.evaluate(() => {
     const f = document.getElementById('fronttap') || document.getElementById('front');

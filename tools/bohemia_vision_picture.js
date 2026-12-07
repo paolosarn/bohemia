@@ -27,6 +27,7 @@ const OUT = process.argv[2] || '/home/user/bohemia/slices/look/they-lost-you.png
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 430, height: 932 }, deviceScaleFactor: 2 });
   await page.goto('file:///home/user/bohemia/slices/BOHEMIA_ALPHA_0_9.html');
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await page.waitForTimeout(9000);
   await page.mouse.click(215, 450); await page.waitForTimeout(2500);
   await page.mouse.click(215, 450); await page.waitForTimeout(2500);

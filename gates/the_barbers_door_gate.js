@@ -26,6 +26,7 @@ const srv = http.createServer((rq, rs) => {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
   const p = await ctx.newPage(); const errs = [];
   await p.goto('http://127.0.0.1:' + PORT + '/slices/BOHEMIA_ALPHA_0_9.html', { waitUntil: 'load' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await p.waitForFunction(() => document.getElementById('portraitCv') && typeof buildFaceEditor === 'function', null, { timeout: 120000 });
   await p.evaluate(() => { const f = document.getElementById('front'); if (f) f.click(); });
   await p.waitForTimeout(800);

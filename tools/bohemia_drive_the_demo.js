@@ -400,6 +400,11 @@ async function open(opts) {
        : WANT === DEMO_FILE ? '  (the baked demo, which only RUN re-cuts)' : ''));
   await page.goto((opts.base ? String(opts.base).replace(/\/$/, '') : 'http://127.0.0.1:' + port) + '/slices/' + WANT,
     { waitUntil: 'load', timeout: 300000 });
+  /* RUN EIGHT 12/7 (VAMILY rule 579): the alpha opens on its VOTE tab and boots no game until RUN is tapped; this driver
+     drives the game, so on the alpha it taps RUN the way he does, first (tools/bohemia_open_the_game.js; a no-op on the demo
+     and on a one-file surface). d.openedTheGame says what it did. */
+  const OPEN = require(path.join(ROOT, 'tools/bohemia_open_the_game.js'));
+  let openedTheGame = opts.bare ? false : await OPEN.openTheGame(page).catch(() => false);
   /* EXTENDED 10/2 (COMBAT, [rebuild], rule 14g: extend the one driver, never fork it).
      opts.bare: a ONE-FILE surface with no front door and no city frame (the rebuilt fight,
      slices/BOHEMIA_FIGHT.html; the loop is the same shape). Same server, same phone, same
@@ -470,6 +475,7 @@ async function open(opts) {
     tappableAt = null;
     const tReload = Date.now();
     await page.reload({ waitUntil: 'load', timeout: 300000 });
+    openedTheGame = await OPEN.openTheGame(page).catch(() => false);   /* rule 579: the reload rests on VOTE again */
     await until(() => doorSeen()
       .then(v => { if (v && tappableAt === null) tappableAt = Date.now() - tReload; return v; }),
       opts.boot || 15000);
@@ -805,6 +811,9 @@ async function open(opts) {
     doorMs: () => doorMs,
     /* TRAP 7: whether the demo's title stood in front of the door, and how the driver went through it ('new' or 'continue') */
     title: titleWas,
+    /* rule 579: on the alpha, whether the driver tapped RUN to ask for the game ('asked'), found it asked ('already'), or
+       had no workshop to ask (false: the demo) */
+    openedTheGame: () => openedTheGame,
     pinchOut: () => pinch(150, 25),          /* toward the city */
     /* *** GET TO THE MAP AND PROVE YOU ARE ON IT (9/24, PLUMBER, row [bb budget]). ***
        A squeeze is a touch gesture at fixed coordinates, and whether it lands is not

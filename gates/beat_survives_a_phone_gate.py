@@ -105,6 +105,7 @@ const WATCH_MS = 20000;
     out.throttle = { off:y1, on:y2, ratio:+(y2/y1).toFixed(2), asked:CPU };
 
     await p.goto('file://' + path.join(REPO, 'slices', 'BOHEMIA_ALPHA_0_9.html'));
+    await require(path.join(REPO,'tools','bohemia_open_the_game.js')).openTheGame(p).catch(()=>false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
     await p.waitForTimeout(1500);
     await p.click('#front', { force:true }).catch(()=>{});
     await p.click('#fronttap', { force:true }).catch(()=>{});

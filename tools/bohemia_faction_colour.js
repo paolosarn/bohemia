@@ -117,6 +117,7 @@ function hex(rgb) {
   pg.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
   await pg.route(/^https?:/, r => r.abort());
   await pg.goto('file://' + ALPHA, { waitUntil: 'load', timeout: 180000 });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(pg).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await pg.waitForFunction(() => typeof buildFrame === 'function' && window.FACTION_LOOKS,
                            { timeout: 60000 });
   const R = await pg.evaluate(MEASURE);

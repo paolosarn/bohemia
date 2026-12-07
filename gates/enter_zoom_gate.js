@@ -46,6 +46,7 @@ const done = async (br) => { if (br) await br.close();
   page.on('pageerror', e => errors.push(String(e).slice(0, 200)));
 
   await page.goto('file://' + ALPHA);
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await sleep(9000);
   await page.mouse.click(215, 450); await sleep(2500);
   await page.mouse.click(215, 450); await sleep(4000);

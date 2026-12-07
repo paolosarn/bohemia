@@ -98,6 +98,7 @@ function agrees(spHair, truthName, truthDials) {
   const p = await b.newPage({ viewport: { width: 600, height: 400 } });
   const errs = []; p.on('pageerror', e => errs.push(String(e)));
   await p.goto('file://' + ALPHA, { waitUntil: 'load' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await p.waitForFunction(() => typeof faceFor === 'function' && typeof hairDialsFor === 'function' &&
     typeof window.BOH_PERSONLOOK !== 'undefined' && window.FACTION_LOOKS && window.CITY_CAST_LOOKS &&
     typeof keeperFaceId === 'function' && typeof hireFaceId === 'function', { timeout: 40000 });

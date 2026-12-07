@@ -294,6 +294,7 @@ async function bootToPlay(page, base, pageFile, log, opts) {
   const at = () => Date.now() - t0;
 
   await page.goto(base + '/' + pageFile, { waitUntil: 'domcontentloaded' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   M.dom = at();
 
   /* the front door: his logo, and the first thing tappable */

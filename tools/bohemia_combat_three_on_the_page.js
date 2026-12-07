@@ -77,6 +77,7 @@ const HOOKS = `(function(){
 
   /* ---- THE DOOR ---- */
   await page.goto(BASE + FILE, { waitUntil: 'load', timeout: 300000 });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await until(async () => await anyFrameTap('div,button,span', '^NEW GAME$'), 90000); await wait(2000);
   await until(async () => await anyFrameTap('#fronttap', 'BEGIN'), 90000); await wait(3500);
   await until(async () => await anyFrameTap('button,div', '^GO$'), 30000);

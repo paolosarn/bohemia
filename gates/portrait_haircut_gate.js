@@ -64,6 +64,7 @@ const ok = (n, c, note) => { if (c) { pass++; console.log('  ok   ' + n + (note 
   const p = await b.newPage({ viewport: { width: 600, height: 400 } });
   const errs = []; p.on('pageerror', e => errs.push(String(e)));
   await p.goto('file://' + ALPHA, { waitUntil: 'load' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await p.waitForFunction(() => typeof faceFor === 'function' && typeof renderFace === 'function',
     { timeout: 40000 });
 

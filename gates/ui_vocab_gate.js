@@ -291,6 +291,7 @@ function worst(text) {
 
   /* ---- 6a. HIS THUMB'S ROUTE: the alpha, the splash, the tab ------------- */
   await p.goto('file://' + ALPHA);
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await SETTLE(p, 6000);
   await p.click('#front');
   await SETTLE(p, 1200);
@@ -690,6 +691,7 @@ function worst(text) {
      WHOLE verdict survives instead: every fork he answered is still worn after a
      reload, on a page that has to rebuild itself from what it saved. */
   await q.reload();
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(q).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await SETTLE(q, 1200);
   const survived = await q.evaluate(() => {
     const r = document.documentElement;

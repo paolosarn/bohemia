@@ -34,6 +34,7 @@ const LINE = 'Ray. RAY. Somebody is at the door.';
   const p = await b.newPage({ viewport: { width: 1500, height: 1200 } });
   const errs = []; p.on('pageerror', e => errs.push(String(e)));
   await p.goto('file://' + path.join(REPO, 'slices/BOHEMIA_ALPHA_0_9.html'), { waitUntil: 'load' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await p.waitForFunction(() => typeof faceFor === 'function' && typeof openCaption === 'function',
     { timeout: 30000 });
 

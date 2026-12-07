@@ -103,6 +103,7 @@ const CPU = 4;
     await p.goto((process.argv[3] && process.argv[3].indexOf('http') === 0
                   ? process.argv[3] : ('file://' + REPO))
                  + '/slices/BOHEMIA_ALPHA_0_9.html');
+    await require(path.join(REPO,'tools','bohemia_open_the_game.js')).openTheGame(p).catch(()=>false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
 
     /* WAIT FOR A DOOR THAT IS REALLY THERE, AND PROVE IT OPENED. My second cut
        tapped at 2.5 s on a throttled box before the door was wired, so "the tap"

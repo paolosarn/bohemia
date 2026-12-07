@@ -373,6 +373,7 @@ const SURFACES = [
     const cdp = await ctx.newCDPSession(p);
     const t0 = Date.now();
     await p.goto('file://' + path.join(REPO, 'slices', s.file), { timeout: 180000 });
+    await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
     await p.waitForTimeout(3500);
     const moments = [await measure(p, cdp, 'loaded')];
     const proof = {};

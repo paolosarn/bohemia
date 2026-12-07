@@ -72,6 +72,7 @@ function serve() {
   const p = await b.newPage({ viewport: { width: 420, height: 760 } });
   const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
   await p.goto(`http://127.0.0.1:${PORT}/slices/BOHEMIA_ALPHA_0_9.html`, { waitUntil: 'load' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await p.waitForFunction(() => typeof window.GARMENTS !== 'undefined' && typeof window.wardrobeRefresh === 'function', { timeout: 60000 });
 
   const ready = await p.waitForFunction(() => {

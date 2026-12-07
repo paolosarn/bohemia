@@ -53,6 +53,7 @@ const WIN = 6000;
   const out = { mutated: MUTATE, pageErrors: null };
   try {
     await p.goto('file://' + path.join(REPO, 'slices', 'BOHEMIA_ALPHA_0_9.html'));
+    await require(path.join(REPO,'tools','bohemia_open_the_game.js')).openTheGame(p).catch(()=>false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
     await p.waitForTimeout(1200);
     await p.click('#front', { force:true }).catch(()=>{});
     await p.click('#fronttap', { force:true }).catch(()=>{});

@@ -137,6 +137,7 @@ function save(name, dataUrl) {
   a.on('pageerror', e => errs.push('alpha: ' + String(e).slice(0, 180)));
   await a.setViewportSize({ width: 1280, height: 900 });
   await a.goto('http://127.0.0.1:' + PORT + '/slices/BOHEMIA_ALPHA_0_9.html', { waitUntil: 'load' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(a).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await a.waitForTimeout(8000);
   await a.evaluate(() => { const t = document.querySelector('[data-p=char]'); if (t) t.click(); });
   await a.waitForTimeout(5000);

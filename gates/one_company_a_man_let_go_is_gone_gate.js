@@ -142,6 +142,7 @@ const LOOK = (names) => {
 
     /* O5 the count is the crew screen's own line */
     await rp.reload({ waitUntil: 'load' });
+    await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(rp).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
     await rp.waitForFunction(() => window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready, null, { timeout: 30000 });
     await rp.waitForTimeout(500);
     const cs = await rp.evaluate(() => ({ crew: BohemiaRosterScreen.state.crew.filter(m => !m.dead).map(m => m.name), count: BohemiaHireLock.count() }));

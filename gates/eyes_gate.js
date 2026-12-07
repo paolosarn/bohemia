@@ -66,6 +66,7 @@ async function walk(chromium, file) {
   const thrown = [];
   p.on('pageerror', e => thrown.push(String(e).slice(0, 160)));
   await p.goto('file://' + path.join(ROOT, 'slices', file), { waitUntil: 'domcontentloaded', timeout: 120000 });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await p.waitForTimeout(2500);
   try { await p.locator('#front').click({ timeout: 20000 }); } catch (e) { thrown.push('the splash did not take a tap'); }
   await p.waitForTimeout(9000);

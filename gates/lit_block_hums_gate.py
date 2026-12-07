@@ -59,6 +59,7 @@ function pw(){for(const g of ['/opt/node22/lib/node_modules','/usr/lib/node_modu
   const errs=[]; p.on('pageerror',e=>errs.push(e.message));
   const out={errs:errs};
   await p.goto('file://'+path.join(process.argv[2],'slices','BOHEMIA_ALPHA_0_9.html'));
+  await require(path.join(process.argv[2],'tools','bohemia_open_the_game.js')).openTheGame(p).catch(()=>false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await p.waitForTimeout(1500);
   await p.click('#front',{force:true}).catch(()=>{});
   await p.waitForTimeout(11000);

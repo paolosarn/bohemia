@@ -39,9 +39,14 @@ const OUT = path.join(REPO, 'slices/look/thirteen-outfits.png');
   const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
   await page.goto(ALPHA, { waitUntil: 'load', timeout: 180000 });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await page.waitForTimeout(2500);
   await page.click('#front').catch(() => {});
   await page.waitForTimeout(6000);
+  /* RUN EIGHT 12/7 (rule 579 with 480(c)): the CHARACTER tab's boards are built when the tab is first opened, not in the boot, so
+     the picture opens the tab the way he does */
+  await page.click('#tabs .tab[data-p="char"]').catch(() => {});
+  await page.waitForTimeout(1500);
 
   const png = await page.evaluate(() => {
     const host = document.getElementById('outfitBoard');

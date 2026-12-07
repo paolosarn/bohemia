@@ -107,6 +107,7 @@ async function walkAndCheck(browser, BASE, where, url) {
   const errors = [];
   page.on('pageerror', e => errors.push(String(e).slice(0, 160)));
   await page.goto(BASE + url, { waitUntil: 'load', timeout: 120000 });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await sleep(6000);
   await page.mouse.click(215, 450); await sleep(3000); await page.mouse.click(215, 450);
   await sleep(20000);

@@ -29,6 +29,7 @@ function pw(){ try{ return require('/opt/node22/lib/node_modules/playwright'); }
   try {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     await page.goto('file://' + ALPHA, { waitUntil: 'load', timeout: 180000 });
+    await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
     await SETTLE(page, 3000);
     await page.evaluate(() => { const f = document.getElementById('front'); if (f) f.click(); });
     await SETTLE(page, 1500);

@@ -59,6 +59,7 @@ function block(src) {
   p.on('pageerror', e => errs.push(String(e.message)));
   p.on('response', r => { if (r.status() >= 400 && /settlement_heard/.test(r.url())) bad.push(r.url()); });
   await p.goto('http://127.0.0.1:' + PORT + '/slices/BOHEMIA_ALPHA_0_9.html', { waitUntil: 'load' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await p.waitForFunction(() => !!window.__MAPDESERT && typeof MUS !== 'undefined', null, { timeout: 30000 });
   await p.evaluate(() => {
     try { MUS.audio(); } catch (e) {}

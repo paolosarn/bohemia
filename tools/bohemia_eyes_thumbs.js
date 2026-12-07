@@ -232,6 +232,7 @@ function verdict(m) {
   const errs = [];
   page.on('pageerror', e => errs.push(String(e).slice(0,140)));
   await page.goto('file://' + path.resolve('slices/BOHEMIA_ALPHA_0_9.html'), { waitUntil:'load' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await page.waitForTimeout(2500);
   try { await page.click('#front', { timeout:4000 }); } catch(e){}
   await page.waitForTimeout(8000);

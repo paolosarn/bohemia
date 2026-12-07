@@ -132,6 +132,7 @@ const MB = b => (b / 1048576).toFixed(2) + ' MB';
 
   await page.goto('http://127.0.0.1:' + port + '/slices/BOHEMIA_ALPHA_0_9.html',
     { waitUntil: 'load', timeout: 240000 });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await SETTLE(page, 4000);
   await page.waitForTimeout(3000);              // the beat a person spends reading the splash
   const cut = hits.length;
@@ -280,6 +281,7 @@ const MB = b => (b / 1048576).toFixed(2) + ' MB';
   const t0 = Date.now();
   await p3.goto('http://127.0.0.1:' + port + '/slices/BOHEMIA_ALPHA_0_9.html',
     { waitUntil: 'load', timeout: 300000 });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p3).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   const splashMs = Date.now() - t0;
   await p3.evaluate(() => { const f = document.querySelector('#front, #fronttap'); if (f) f.click(); });
   const tapAt = Date.now() - t0;
@@ -421,6 +423,7 @@ const MB = b => (b / 1048576).toFixed(2) + ' MB';
   await p2.route(/BOHEMIA_CITY_TILES_(?!01)\d\d\.js/, r => r.abort());
   await p2.goto('http://127.0.0.1:' + port + '/slices/BOHEMIA_ALPHA_0_9.html',
     { waitUntil: 'load', timeout: 240000 });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p2).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await SETTLE(p2, 4000);
   await p2.evaluate(() => { const f = document.querySelector('#front, #fronttap'); if (f) f.click(); });
   await SETTLE(p2, 9000);

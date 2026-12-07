@@ -46,6 +46,7 @@ const OUT = process.argv[2] || path.join(REPO, 'records/HEAD_VS_RIG_8_11.png');
   const page = await browser.newPage({ viewport: { width: 1100, height: 800 }, deviceScaleFactor: 2 });
   page.on('pageerror', e => console.log('PAGEERROR: ' + e.message));
   await page.goto('file://' + ALPHA, { waitUntil: 'load', timeout: 180000 });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await page.waitForTimeout(2500);
   await page.click('#front').catch(() => {});
   await page.waitForTimeout(1500);

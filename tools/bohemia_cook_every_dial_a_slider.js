@@ -49,6 +49,7 @@ function serve(){
   const p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true});
   const errs=[]; p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
   await p.goto(`http://127.0.0.1:${PORT}/slices/BOHEMIA_ALPHA_0_9.html`,{waitUntil:'load'});
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await p.waitForFunction(()=>typeof buildFaceEditor==='function',{timeout:60000});
 
   /* *** WAIT FOR READY, THEN TAP, AND DO NOT INVENT A THIRD WAY OF DOING IT. *** The

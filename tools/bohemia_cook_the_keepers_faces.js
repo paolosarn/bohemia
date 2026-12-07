@@ -63,6 +63,7 @@ function lineFor(kind){ return KL.priceLine(kind, CTX[kind] || {}); }
   const p = await b.newPage({ viewport: { width: 1400, height: 1000 } });
   const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 200)));
   await p.goto('file://' + path.join(REPO, 'slices/BOHEMIA_ALPHA_0_9.html'), { waitUntil: 'load' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await p.waitForFunction(() => typeof window.keeperFaceSrc === 'function' && typeof faceFor === 'function',
     { timeout: 60000 });
 
@@ -111,6 +112,7 @@ function lineFor(kind){ return KL.priceLine(kind, CTX[kind] || {}); }
   try {
     const p2 = await b.newPage();
     await p2.goto('file://' + path.join(REPO, 'slices/BOHEMIA_ALPHA_0_9.html'), { waitUntil: 'load' });
+    await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p2).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
     await p2.waitForFunction(() => typeof faceFor === 'function', { timeout: 60000 });
     beforeHashes = await p2.evaluate(() => { const o = []; for (let i = 0; i < 100; i++) {
       const sp = faceFor('gate:crowd:' + i); const buf = renderFace(sp, { ramp: faceRampFor(sp) });

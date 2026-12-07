@@ -535,6 +535,7 @@ async function restoreShellChrome(shell) {
   const shell = page;
   await shell.goto('file://' + path.resolve(ROOT, 'slices/BOHEMIA_ALPHA_0_9.html'),
     { waitUntil: 'load', timeout: 240000 });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(shell).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await shell.waitForTimeout(6000);
   /* TAP TO ENTER FIRST, THE WAY HE DOES. Measured 8/11: clicking the RUN tab
      while the front splash is still up loads the city frame BEHIND it, and the

@@ -238,6 +238,7 @@ async function run(){
     page.on('pageerror', e => thrown.push(String(e).slice(0,200)));
     page.on('requestfailed', r => failed.push(r.url().split('/').pop().slice(0,80)));
     await page.goto(BASE + file, { waitUntil:'domcontentloaded', timeout:120000 });
+    await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
     await page.waitForTimeout(3500);
     const stamp = await page.evaluate(() => { const e=document.getElementById('buildstamp'); return e?(e.textContent||'').trim():null; });
     await page.locator('#front').click({ timeout:30000 });

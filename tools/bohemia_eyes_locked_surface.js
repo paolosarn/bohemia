@@ -65,6 +65,7 @@ function shot(buf, name) {
   try {
     await page.goto('file://' + path.join(ROOT, 'slices', 'BOHEMIA_ALPHA_0_9.html'),
       { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
     await page.waitForTimeout(2500);
 
     /* THE SPLASH, before anything is tapped. */

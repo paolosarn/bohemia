@@ -529,6 +529,7 @@ const SAME_GEN = (got) => {
   const errs = [];
   pg.on('pageerror', e => errs.push(e.message));
   await pg.goto('file://' + path.join(ROOT, 'slices/BOHEMIA_ALPHA_0_9.html'), { waitUntil: 'load' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(pg).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await SETTLE(pg, 2500);
 
   const live = await pg.evaluate(() => {

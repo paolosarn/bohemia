@@ -62,6 +62,7 @@ const done = () => { console.log('\nYOU CAN SEE WHY SHE DID IT: ' + pass + ' ok,
     if (!/ERR_CONNECTION|clipboard-write|Failed to load resource|fonts.googleapis|Fetch API cannot load file:/.test(t)) errs.push('CONSOLE ' + t); } });
 
   await p.goto('file://' + TARGET, { waitUntil:'load', timeout:120000 });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await SETTLE(p, 9000);
   await p.mouse.click(215, 450); await SETTLE(p, 2500);
   await p.mouse.click(215, 450); await SETTLE(p, 2500);

@@ -103,6 +103,7 @@ const GROUND = { road:'#33333c', walk:'#8a8478', kerb:'#3f3f47', dirt:'#463f30' 
   if (missing.length) { console.error('NO BEFORE OUTFIT FOR ' + missing.join(', ')); process.exit(2); }
 
   await p.goto('file://' + ALPHA, { waitUntil: 'load' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await p.waitForFunction(() => typeof buildFrame === 'function' && window.FACTION_LOOKS
     && typeof rebuildFromRig === 'function', { timeout: 90000 });
 

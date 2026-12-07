@@ -125,6 +125,7 @@ async function total(page) {
   const rows = [];
   try {
     await p.goto(ALPHA, { waitUntil: 'domcontentloaded', timeout: 120000 });
+    await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
     await p.waitForTimeout(3500);
     /* the front splash covers every tab; a click that lands on it opens nothing,
        which is how an earlier probe reported the whole build as 0.8 MB */

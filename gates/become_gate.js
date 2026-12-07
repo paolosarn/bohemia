@@ -255,6 +255,7 @@ const ok = (n, c, note) => { if (c) { pass++; console.log('  ok   ' + n + (note 
     return { wrote, face: JSON.stringify(pface.face), eyes: pface.eyes.gap };
   });
   await p2.reload({ waitUntil: 'load' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p2).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await p2.waitForFunction(() => typeof pface !== 'undefined', { timeout: 60000 });
   const back = await p2.evaluate(() => ({ face: JSON.stringify(pface.face), eyes: pface.eyes.gap }));
   /* AND A CLEAN DEVICE STILL GETS THE APPROVED FACE, unchanged. */
@@ -263,6 +264,7 @@ const ok = (n, c, note) => { if (c) { pass++; console.log('  ok   ' + n + (note 
     return true;
   });
   await p2.reload({ waitUntil: 'load' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p2).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await p2.waitForFunction(() => typeof pface !== 'undefined', { timeout: 60000 });
   const punk = await p2.evaluate(() => ({
     isPunk: JSON.stringify(pface.face) === JSON.stringify(PUNK.face) }));

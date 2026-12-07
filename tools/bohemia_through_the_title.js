@@ -8,7 +8,11 @@
    Returns true when it pressed NEW GAME, false when there was no title (an older build, or the title
    skipped after a NEW GAME reload). Never throws. */
 'use strict';
+const { openTheGame } = require('./bohemia_open_the_game.js');
 async function throughTheTitle(page, ms) {
+  /* RUN EIGHT 12/7 (VAMILY rule 579): the alpha opens on its VOTE tab and boots no game; the title and the door come only
+     after RUN is tapped, so on the alpha the finger taps RUN first, as he does (a no-op on the demo) */
+  await openTheGame(page, ms).catch(() => false);
   /* a slow phone (the checks throttle the CPU four times) can take most of a minute to build the page, so this
      waits for the title until the page has finished loading, and only then decides there is none */
   const until = Date.now() + (ms || 300000);

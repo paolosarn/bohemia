@@ -78,6 +78,7 @@ const CITY_SRC = fs.readFileSync(path.join(ROOT, 'slices', 'BOHEMIA_CITY_WORLD.h
   let mix = {}, fires = 0, steps = 0;
   try {
     await page.goto(ALPHA, { waitUntil: 'load', timeout: 180000 });
+    await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
     await SETTLE(page, 4000);
     await page.click('#front').catch(() => { });
     await SETTLE(page, 30000, async () => {

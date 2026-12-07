@@ -65,8 +65,10 @@ function pw() {
      time has to be driven from a first time, or the first time is the one path
      nobody ever tests. */
   await page.goto('file://' + ALPHA);
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await page.evaluate(() => localStorage.clear());
   await page.reload();
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await SETTLE(page, 3400);
 
   /* ---- 1. THE DOOR ------------------------------------------------------- */

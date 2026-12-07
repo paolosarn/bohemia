@@ -55,6 +55,7 @@ const ok = (n, c, note) => { if (c) { pass++; console.log('  ok   ' + n + (note 
   const p = await b.newPage({ viewport: { width: 500, height: 800 } });
   const errs = []; p.on('pageerror', e => errs.push(String(e)));
   await p.goto('file://' + ALPHA, { waitUntil: 'load' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await p.waitForFunction(() => window.GARMENTS && window.BOH_PERSONLOOK, { timeout: 60000 });
 
   const r = await p.evaluate((N) => {
@@ -177,6 +178,7 @@ const ok = (n, c, note) => { if (c) { pass++; console.log('  ok   ' + n + (note 
   let bench = { ok: false };
   try {
     await p3.goto('file://' + ALPHA, { waitUntil: 'load' });
+    await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p3).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
     await p3.waitForFunction(() => window.GARMENTS && typeof buildFaceEditor === 'function',
       { timeout: 60000 });
     /* tap the splash the way a finger taps it: hiding #front leaves #app display:none

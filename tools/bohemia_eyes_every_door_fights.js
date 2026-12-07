@@ -53,10 +53,11 @@ const ENGAGE = "setInterval(function(){ try { if (window.MEET && MEET.up && wind
       if (b) { const fb = await box(f); if (fb) { await page.touchscreen.tap(fb.x + b.x, fb.y + b.y); return true; } } } catch (e) {} } return false; };
 
   await page.goto(BASE + FILE, { waitUntil: 'load', timeout: 300000 });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   if (FILE.indexOf('ALPHA') < 0) await until(async () => tapText('div,button,span', '^NEW GAME$'), 120000); else await until(async () => tapText('div,button,span', '^NEW GAME$'), 15000);
   await wait(2000); await until(async () => tapText('#fronttap', 'BEGIN'), 120000); await wait(3500);
   for (let i = 0; i < 20; i++) { if (!(await tapText('button,div', '^GO$'))) { if (i > 2) break; await wait(2500); continue; } await wait(3000); }
-  if (FILE.indexOf('ALPHA') >= 0) { await wait(2000); await page.evaluate(() => { const t = document.querySelector('.tab[data-p="run"]'); if (t) t.click(); }); }
+  if (FILE.indexOf('ALPHA') >= 0) { await wait(2000); await page.evaluate(() => { const t = document.querySelector('.tab[data-p="run"]'); if (!t) throw new Error('THE RUN TAB IS GONE from the alpha'); t.click(); }); }   /* RUN EIGHT 12/7: a missing tab is loud, never skipped (one_world_tab_gate) */
   await until(async () => { const c = city(); return c && await c.evaluate(() => typeof LOOP !== 'undefined' && MODE === 'city' && !!LOOP.open); }, 120000);
   await wait(4000);
   const co = process.env.EYES_KILLERS ? JSON.parse(fs.readFileSync(process.env.EYES_KILLERS, 'utf8')) : null;

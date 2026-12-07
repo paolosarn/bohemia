@@ -33,6 +33,7 @@ function route(pass2d, from, to, stops){
   const page = await browser.newPage({ viewport:{width:390,height:844} });
   page.on('pageerror', e => console.log('PAGEERROR ' + e.message));
   await page.goto('file://' + path.join(ROOT,'slices/BOHEMIA_ALPHA_0_9.html'));
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await page.click('#front');                 /* TAP TO ENTER */
   await page.waitForTimeout(400);
   await page.click('.tab[data-p=run]');           /* loads the frame */

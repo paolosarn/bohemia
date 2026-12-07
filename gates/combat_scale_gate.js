@@ -39,6 +39,7 @@ function ok(name, cond, detail) {
   const errs = [];
   p.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
   await p.goto('file://' + path.resolve(process.argv[2] || 'slices/BOHEMIA_ALPHA_0_9.html'), { waitUntil: 'load', timeout: 120000 });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await SETTLE(p, 9000);
   await p.mouse.click(215, 450); await SETTLE(p, 2500);
   await p.mouse.click(215, 450); await SETTLE(p, 2500);

@@ -67,6 +67,7 @@ async function capture(name, file){
   const shots = [];
   const t0 = Date.now();
   await page.goto(BASE + file, { waitUntil:'domcontentloaded', timeout:120000 });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await page.waitForTimeout(4000);
   shots.push({ file:`${name}-00-splash.png`, tab:'(the front door)', ms:Date.now()-t0 });
   await page.screenshot({ path: path.join(OUT, `${name}-00-splash.png`) });

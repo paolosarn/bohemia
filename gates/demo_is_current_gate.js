@@ -107,6 +107,7 @@ const CODE_PROBE = () => {
 
 async function worldOf(page, url) {
   await page.goto(url, { waitUntil: 'load', timeout: 240000 });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await SETTLE(page, 2500);
   await page.tap('#front').catch(async () => { await page.click('#front').catch(() => { }); });
   await SETTLE(page, 90000, async () => {

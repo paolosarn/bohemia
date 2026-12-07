@@ -48,6 +48,7 @@ const done = () => { console.log(`\n=== VALLEY BREATHES GATE: ${p} passed, ${f} 
   const errs = [];
   pg.on('pageerror', e => errs.push(e.message));
   await pg.goto('file://' + ALPHA, { waitUntil: 'load' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(pg).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await SETTLE(pg, 2500);
   /* TAP THE SPLASH THE WAY A FINGER TAPS IT (8/30): hiding it with display:none
      leaves #app hidden and every screenshot comes back black. */

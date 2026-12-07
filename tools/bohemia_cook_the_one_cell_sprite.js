@@ -121,6 +121,7 @@ const CAST = ['Blues', 'Reds', 'Church', 'Colorful', 'Network', 'Caravans', 'Ana
   const p = await b.newPage({ viewport: { width: 1000, height: 800 } });
   const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 160)));
   await p.goto('file://' + ALPHA, { waitUntil: 'load' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await p.waitForFunction(() => typeof buildFrame === 'function' && window.FACTION_LOOKS
     && typeof rebuildFromRig === 'function', { timeout: 90000 });
 

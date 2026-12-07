@@ -111,6 +111,7 @@ function pw(){for(const g of ['/opt/node22/lib/node_modules','/usr/lib/node_modu
     // own checks can never read into it, and the door never becomes a door.
     await p.goto((process.argv[3]||('file://'+process.argv[2]))
                  +'/slices/BOHEMIA_ALPHA_0_9.html');
+    await require(path.join(process.argv[2],'tools','bohemia_open_the_game.js')).openTheGame(p).catch(()=>false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
     await p.waitForTimeout(2000);
     const has=await p.evaluate(()=>({fm:typeof FIGHTMUS!=='undefined',
       mm:typeof MENUMUS!=='undefined', cm:typeof CITYMUS!=='undefined',

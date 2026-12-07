@@ -48,6 +48,7 @@ const TABLE = path.join(ROOT, 'records', 'BOHEMIA_BONE_SCALE_TABLE.json');
 
   await page.goto('file://' + path.resolve(ROOT, 'slices/BOHEMIA_ALPHA_0_9.html'),
     { waitUntil: 'load', timeout: 240000 });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await page.waitForTimeout(6000);
   const _runTab = await page.evaluate(() => {
     /* NEVER SWALLOW A MISSING TAB (ONE WORLD TAB). This is a TOOL, so there is no

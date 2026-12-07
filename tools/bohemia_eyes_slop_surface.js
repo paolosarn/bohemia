@@ -50,6 +50,7 @@ const PHONE = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2,
   try {
     await page.goto('file://' + path.join(ROOT, 'slices', 'BOHEMIA_ALPHA_0_9.html'),
       { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
     await page.waitForTimeout(2000);
     await page.evaluate(() => { const f = document.getElementById('front'); if (f) f.click(); });
     await page.waitForTimeout(3500);

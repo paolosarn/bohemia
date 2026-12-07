@@ -61,6 +61,7 @@ const png = (name, dataUrl) => {
   const p = await b.newPage({ viewport: { width: 900, height: 900 } });
   const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0, 140)));
   await p.goto('file://' + ALPHA, { waitUntil: 'load' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(p).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await p.waitForFunction(() => typeof buildFrame === 'function' && window.GARMENTS
     && window.CITY_CAST_LOOKS && window.FACTION_LOOKS, { timeout: 90000 });
 

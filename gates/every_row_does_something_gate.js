@@ -93,8 +93,10 @@ function pw() {
   page.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
   try {
     await page.goto('file://' + ALPHA);
+    await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
     await page.evaluate(() => localStorage.setItem('bohemia.opening.seen.v1', '1'));
     await page.reload();
+    await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
     await SETTLE(page, 3400);
     await page.evaluate(() => { const f = document.getElementById('front'); if (f) f.click(); });
     await SETTLE(page, 500);
@@ -257,6 +259,7 @@ function pw() {
     await demoPage.goto('file://' + path.join(ROOT, 'slices/BOHEMIA_DEMO.html'));
     await demoPage.evaluate(() => localStorage.setItem('bohemia.opening.seen.v1', '1'));
     await demoPage.reload();
+    await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(demoPage).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
     await SETTLE(demoPage, 4000);
     await demoPage.evaluate(() => { const f = document.getElementById('front'); if (f) f.click(); });
     await SETTLE(demoPage, 18000);

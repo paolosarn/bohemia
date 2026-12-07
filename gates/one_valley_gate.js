@@ -101,6 +101,7 @@ function pw() {
     page.on('pageerror', e => errs.push(e.message));
     await page.route(/^https?:/, r => r.abort());
     await page.goto('file://' + ALPHA, { waitUntil: 'load', timeout: 180000 });
+    await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
     await SETTLE(page, 2500);
     await page.evaluate(() => { const f = document.getElementById('front'); if (f) f.click(); });
     await SETTLE(page, 2500);

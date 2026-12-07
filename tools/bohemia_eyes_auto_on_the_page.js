@@ -121,6 +121,7 @@ const HOOKS = `(function(){
 
   /* ---- THE DOOR: a new game, the crew it gives ---- */
   await page.goto(BASE + FILE, { waitUntil: 'load', timeout: 300000 });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(page).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   log('opened', FILE);
   await until(async () => !!(await anyFrameTap('div,button,span', '^NEW GAME$')), WHICH === 'alpha' ? 12000 : 90000);   /* EYES 11/20: the alpha opens on the crew page, no NEW GAME */
   await wait(2000);

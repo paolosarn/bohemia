@@ -33,6 +33,7 @@ const os = require('os');
 const path = require('path');
 const http = require('http');
 const { execFileSync } = require('child_process');
+const { openTheGame } = require(path.join(__dirname, '..', 'tools/bohemia_open_the_game.js'));   /* rule 579: the alpha's game waits for RUN */
 
 const ROOT = path.dirname(__dirname);
 const SLICES = path.join(ROOT, 'slices');
@@ -837,6 +838,26 @@ const url = p => 'http://127.0.0.1:' + PORT + '/' + p;
     const p4 = await acx.newPage();
     p4.on('pageerror', e => errs.push('alpha: ' + String(e).slice(0, 100)));
     await p4.goto(url('slices/BOHEMIA_ALPHA_0_9.html'), { waitUntil: 'load', timeout: 120000 });
+    /* *** THE LANDING LEG, AT OPEN NOW (RUN EIGHT 12/7, VAMILY rule 579). *** Paolo 12/7: 'I'm trying to open the alpha so I
+       can do some of the voting shit, and it keeps opening up the game.' The alpha used to boot the game behind its door and
+       tap VOTE only after BEGIN, so this leg pressed BEGIN first. The alpha now OPENS on VOTE, with no door and no game, so
+       the leg reads the glass the moment the page is up, before any finger: what he sees when he opens the link. */
+    await p4.waitForFunction(() => !!(window.BOH_WORKSHOP && BOH_WORKSHOP.landed), null, { timeout: 60000 }).catch(() => {});
+    await p4.waitForTimeout(900);
+    const landed = await p4.evaluate(() => {
+      const on = document.querySelector('.tab.on');
+      const p  = document.querySelector('.panel.on');
+      const f  = document.getElementById('voteFrame');
+      const fr = document.getElementById('front');
+      return { tab: on ? on.dataset.p : null, panel: p ? p.id : null,
+               framed: !!(f && (f.getAttribute('src') || '').indexOf('BOHEMIA_VOTE_TAB') >= 0),
+               door: !!(fr && getComputedStyle(fr).display !== 'none'), game: !!document.getElementById('cityFrame') };
+    });
+    landingOk = landed.tab === 'vote' && landed.panel === 'p-vote' && landed.framed && !landed.door && !landed.game;
+    landingWhy = JSON.stringify(landed);
+    /* THE GEAR'S DOOR BELOW LIVES IN THE GAME (the map's bar), so from here the finger does what he does to play: RUN first
+       (tools/bohemia_open_the_game.js), then the game's own door as before */
+    await openTheGame(p4, 60000);
     /* ENTER THE WAY HE DOES. MEASURED, NOT ASSUMED, and the first two tries were wrong:
        the element that carries the words TAP TO ENTER reports a 0x0 box the whole time it
        is up, so aiming at its centre aims at (0,0) and a probe that skipped the tap on
@@ -866,22 +887,10 @@ const url = p => 'http://127.0.0.1:' + PORT + '/' + p;
          VOTE, and over RUN, for the rest of the leg), so only a page with no chair at all after 4 s stops waiting for GO */
       if (i >= 8 && await p4.evaluate(() => !document.getElementById('mainmaker'))) break;
     }
-    /* *** THE LANDING LEG. PAOLO SAID IT TWICE: "in the alpha why does it open the run
-       first thing, I told you to not have that happen." Ruled 9/20 (rule 15g), still
-       true on main 9/22, built 9/22.
-       It is checked HERE, right after the door, because that is the only moment the
-       claim is about: what he is looking at the instant BEGIN hands over. A check any
-       later measures whatever the gate itself tapped since. */
+    /* THE LANDING LEG (PAOLO 9/20, 9/22: "in the alpha why does it open the run first thing") was read here, right after
+       BEGIN; rule 579 (12/7) moved it to the open, above, where the alpha now lands before any door. After BEGIN he asked
+       for the game himself (RUN), so the game is where he stays. */
     await p4.waitForTimeout(900);
-    const landed = await p4.evaluate(() => {
-      const on = document.querySelector('.tab.on');
-      const p  = document.querySelector('.panel.on');
-      const f  = document.getElementById('voteFrame');
-      return { tab: on ? on.dataset.p : null, panel: p ? p.id : null,
-               framed: !!(f && (f.getAttribute('src') || '').indexOf('BOHEMIA_VOTE_TAB') >= 0) };
-    });
-    landingOk = landed.tab === 'vote' && landed.panel === 'p-vote' && landed.framed;
-    landingWhy = JSON.stringify(landed);
 
     /* *** THE COLD OPEN CANNOT APPEAR ANY MORE, AND THIS LEG SAT ON IT FOR 90 SECONDS.
        *** The invite hangs off a tap on the RUN tab (alpha, openInviteShow), and THIS
@@ -963,7 +972,7 @@ const url = p => 'http://127.0.0.1:' + PORT + '/' + p;
     await acx.close();
   } catch (e) { doorWhy = String(e.message).slice(0, 100); }
   /* HIS OWN SENTENCE, TWICE, AS ONE LEG */
-  ok('THE ALPHA LANDS ON VOTE AFTER BEGIN, not on the run', landingOk, landingWhy);
+  ok('THE ALPHA LANDS ON VOTE AT OPEN, with no door and no game behind it (rule 579)', landingOk, landingWhy);
   ok('  and the vote page is really loaded into it, not an empty box',
      /"framed":true/.test(landingWhy), landingWhy);
 

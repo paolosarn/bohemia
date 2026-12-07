@@ -37,6 +37,7 @@ const done = () => { console.log('\n=== FACTION COLOUR GATE: ' + pass + ' passed
   const pg = await b.newPage({ viewport: { width: 390, height: 844 } });
   const errs = []; pg.on('pageerror', e => errs.push(String(e)));
   await pg.goto('file://' + ALPHA, { waitUntil: 'load' });
+  await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(pg).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
   await pg.waitForFunction(() => typeof buildFrame === 'function' && window.FACTION_LOOKS, { timeout: 30000 });
   ok('the alpha loads with zero page errors' + (errs.length ? ' -- ' + errs[0] : ''), errs.length === 0);
 
@@ -282,6 +283,7 @@ const done = () => { console.log('\n=== FACTION COLOUR GATE: ' + pass + ' passed
     const bErr = [];
     pgB.on('pageerror', e => bErr.push(String(e.message).slice(0, 120)));
     await pgB.goto('file://' + ALPHA, { waitUntil: 'load' });
+    await require(require('path').join(__dirname, '..', 'tools', 'bohemia_open_the_game.js')).openTheGame(pgB).catch(() => false);   /* RUN EIGHT 12/7, rule 579: the alpha opens on VOTE; its game waits for RUN */
     await pgB.waitForFunction(() => typeof outfitBuild === 'function' && window.FACTION_LOOKS, { timeout: 30000 });
     const B = await pgB.evaluate(() => {
       try { outfitBuild(); } catch (e) { return { threw: String(e.message) }; }
