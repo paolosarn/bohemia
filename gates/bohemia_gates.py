@@ -10395,14 +10395,19 @@ GATES = [
      "says it (--plant: K1 K2 K4 red). about 10 s", True),
     ('THE WAIT WORKS', ['node', 'gates/the_wait_works_gate.js'],
      "CAMP NINE gate, 12/6, VAMILY rule 567(b)(d) (Paolo 12/6: 'The mechanic of having time pass and camping in a town and healing in a "
-     "town is just completely broken, bro. So fix that.'; records/BOHEMIA_CAMP_NINE_THE_WAIT_12_6_26.md). The module: 1 HOUR, TILL MORNING "
-     "(06:00) and TILL HEALED (blood, armour AND every wound) and its math; the demo, phone upright and a laptop, his HEAL and the strip's keys "
-     "tapped: a hurt company in a town waits 24 hours (a wound of a day): the clock exactly 1,440 minutes across the night (billed once, the "
-     "hour's tail kept), the top bar's clock running, the blood by the table's camped rate, the wound closed, the bag down by the table and by "
-     "what the module gave, healed counted once, then the clock stands and his man says why with his face; nobody hurt 1 HOUR is 60 minutes; "
-     "TILL MORNING lands on 06:00; a tap on the running key stops it; each man's bar and wound days on the strip; the doctor's PATCH THEM UP "
-     "takes its price and gives the blood back with his bag untouched; a road camp heals a wound to the end. --plant: the old stop (healed read "
-     "as done) and the clock that dropped the hour's tail, N2 and W1 red. about 4 min", True),
+     "town is just completely broken, bro. So fix that.'; records/BOHEMIA_CAMP_NINE_THE_WAIT_12_6_26.md); RE-AIMED 12/7 by CAMP TEN to rule "
+     "572 (Paolo 12/6: 'I don't give a fuck about healing and staying in camp until the debuffs go away. Just the hp is what matters'; "
+     "records/BOHEMIA_CAMP_TEN_BACK_ON_THEIR_FEET_12_7_26.md). The module: 1 HOUR, TILL MORNING (06:00) and TILL HEALED (the hit points only: "
+     "a wound and armour never hold it; an empty bag with the hit points full is not stuck) and its math (the slowest man's hit points in "
+     "hours, the doses those hours take); the demo, phone upright and a laptop, his HEAL, the strip's keys and HIT THE ROAD tapped: a company "
+     "down on hit points with a two-day injury in a town: TILL HEALED stops when the hit points are full (hours, not days), the injury still "
+     "open, the clock exactly those hours, the top bar's clock running, the blood by the table's camped rate, the bag down by the table and by "
+     "what the module gave, healed counted once, then the clock stands and his man says 'Everybody's back on their feet.' with his face; 1 "
+     "HOUR is 60 minutes and TILL HEALED is grey; TILL MORNING crosses the night onto 06:00 (billed once, the hour's tail kept) while the "
+     "injury keeps closing by the clock's days; a tap on the running key stops it; each man's bar and wound days on the strip; the doctor's "
+     "PATCH THEM UP; off the town, hit points full and a two-day injury: TILL HEALED stops at once, he takes the road, a day on the map's clock "
+     "closes a day of it on a dose and the crew card counts it down. --plant: the old stop (the wounds hold the camp) and the clock that "
+     "dropped the hour's tail, N2 W1 W4 W8 red. about 4 min", True),
     ('HEAL IS WARM OFF A FIGHT',['node', 'gates/heal_is_warm_off_a_fight_gate.js'],
      "CAMP FIVE gate, 12/4, rule 482 ('HEAL never slow', CAMP FOUR's NEXT 'HEAL cold'). The demo upright, two men hurt with no fight: "
      "the map asks the shell's warm-up the first time it is quiet with a man mending (once a page load), HEAL takes the page read ahead "

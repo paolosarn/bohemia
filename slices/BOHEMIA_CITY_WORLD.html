@@ -24400,7 +24400,7 @@ function campMake(){
   CAMP.deal = campDie(CAMP.at); CAMP.pitch = null; CAMP.brokeAt = null;   /* CAMP THREE __THE_CAMP_ON_THE_BOARD__: the block's own die, the square pitched when the board is in */
   CAMP.fight = null;   /* rule 406(f): a camp made from the end screen stands on the fight's own board, its dead where they fell */
   try{ var FF = CAMP.fromFight; CAMP.fromFight = null; if (FF && !inTown && !edge && Date.now() - FF.t < 60000 && FF.r && FF.r.opts) { CAMP.fight = FF.r; if (FF.r.opts.deal != null) CAMP.deal = FF.r.opts.deal >>> 0; } }catch(_e){}
-  try{ var __c0 = campCondition(); CAMP.mending = !!(__c0 && !__c0.healed); }catch(_e){ CAMP.mending = false; }   /* CAMP __HEALING_STOPS_ITSELF__; CAMP NINE: a wound still open is mending */
+  try{ var __c0 = campCondition(); CAMP.mending = !!(__c0 && !__c0.hpFull); }catch(_e){ CAMP.mending = false; }   /* CAMP __HEALING_STOPS_ITSELF__; CAMP TEN (rule 572): a man down on hit points is mending, a wound alone is not */
   CAMP.wait = waitPlan('healed'); CAMP.stop = null;   /* CAMP NINE (the wait) (rule 567(b)): HEAL waits TILL HEALED, as it always did; the strip picks another */
   campStale();   /* CAMP __CAMP_HOLDS__: the last fight's contact flag is not an enemy */
   CAMP.town = inTown || edge || null;
@@ -24598,8 +24598,10 @@ var CAMP_ROAD_LINES = ['Everybody\'s patched up. The road\'s fuckin\' waiting.',
 var CAMP_REST_LINES = ['Nobody\'s hurt, so what the hell are we sitting for? Road\'s waiting.', 'Fire\'s going and we\'re all in one piece. Say when.'];   /* draft:true: camped with nobody hurt */
 function campWholeNow(c){
   if (CAMP.whole) return true;
-  var who = campSpeaker(), rest = !CAMP.mending, L = rest ? CAMP_REST_LINES : CAMP_ROAD_LINES, line = L[(T.day + CAMP.hours) % L.length];
-  if (!rest && window.BohemiaWait) line = BohemiaWait.line('healed', T.day + CAMP.hours) || line;   /* CAMP NINE: healed is wounds and all now, and his man says so */
+  /* CAMP TEN (rule 572): a rest is nobody down on hit points AND nobody carrying a wound; a man with a wound and his hit points back is
+     on his feet (his man says so), never 'nobody's hurt' */
+  var who = campSpeaker(), rest = !CAMP.mending && !(c && c.wounds > 0), L = rest ? CAMP_REST_LINES : CAMP_ROAD_LINES, line = L[(T.day + CAMP.hours) % L.length];
+  if (!rest && window.BohemiaWait) line = BohemiaWait.line('healed', T.day + CAMP.hours) || line;   /* CAMP TEN (rule 572): the hit points are back, and his man says so plainly */
   CAMP.whole = { t: Date.now(), day: T.day, min: T.min, hours: CAMP.hours, line: line, who: who, rest: rest, town: CAMP.town ? CAMP.town.name : null, lowest: c ? c.lowest : 1,
     why: rest ? 'rest' : 'healed', word: window.BohemiaWait ? BohemiaWait.word(rest ? 'rest' : 'healed') : 'EVERYONE WHOLE' };   /* CAMP NINE (the wait): why the clock stopped, the strip's word */
   CAMP.stop = { why: CAMP.whole.why, word: CAMP.whole.word, line: line, by: who.name || who.look, t: CAMP.whole.t, at: clockAbs() };
@@ -24639,7 +24641,7 @@ function campWaitPick(kind){
   if (running) { campStopNow({ why: 'held' }, campCondition()); window.__WAIT_PICKED = { kind: kind, stop: true, at: clockAbs() }; return true; }
   CAMP.whole = null; CAMP.empty = null; CAMP.stop = null; window.__CAMP_WHOLE = null;
   CAMP.wait = waitPlan(kind);
-  try{ var c = campCondition(); CAMP.mending = !!(c && !c.healed); }catch(_e){}
+  try{ var c = campCondition(); CAMP.mending = !!(c && !c.hpFull); }catch(_e){}
   window.__WAIT_PICKED = { kind: kind, at: clockAbs(), until: CAMP.wait.until, n: ((window.__WAIT_PICKED && window.__WAIT_PICKED.n) | 0) + 1 };
   try{ campBtnPaint(); }catch(_e){}
   try{ waitPost(true); }catch(_e){}
@@ -24655,11 +24657,11 @@ function waitPost(force){
     var R = null; try{ R = BohemiaCondition.rates({ camped: true }); }catch(_e){}
     var W = CAMP.wait || null, running = !!(W && !CAMP.whole && !CAMP.empty);
     msg.wait = W ? { kind: W.kind, from: W.from, until: W.until } : null; msg.running = running; msg.now = clockAbs(); msg.day = T.day; msg.min = T.min; msg.hours = CAMP.hours; msg.town = CAMP.town ? CAMP.town.name : null;
-    msg.stop = CAMP.stop ? { why: CAMP.stop.why, word: CAMP.stop.word } : (CAMP.empty ? { why: 'empty', word: window.BohemiaWait ? BohemiaWait.word((CAMP.empty.on || [])[0] === 'tape' ? 'tape' : 'empty') : 'NO MEDS' } : null);
+    msg.stop = CAMP.stop ? { why: CAMP.stop.why, word: CAMP.stop.word } : (CAMP.empty ? { why: 'empty', word: window.BohemiaWait ? BohemiaWait.word('empty') : 'NO MEDS' } : null);
     msg.morning = window.BohemiaWait ? BohemiaWait.morning(clockAbs()) : null;
     msg.est = (c && window.BohemiaWait) ? BohemiaWait.estimate(c, R) : null;
     msg.men = c && c.list ? c.list.map(function(m){ return { name: m.name, hp: Math.round(m.hp * 10) / 10, hpMax: m.hpMax, arm: Math.round(m.arm * 10) / 10, armMax: m.armMax, wound: m.wound ? { mark: m.wound.mark, left: Math.round(m.wound.left * 1000) / 1000, of: m.wound.of } : null }; }) : [];
-    msg.healed = !!(c && c.healed); msg.meds = c ? c.meds : null;
+    msg.hpFull = !!(c && c.hpFull); msg.meds = c ? c.meds : null;   /* CAMP TEN (rule 572): TILL HEALED is dead when every man's hit points are back */
   }
   var sig = JSON.stringify(msg); if (!force && sig === WAIT_SIG) return; WAIT_SIG = sig;
   window.__WAIT_POSTED = { at: Date.now(), msg: msg };
@@ -24668,20 +24670,20 @@ function waitPost(force){
 /* end of CAMP NINE's wait (its keys: the message listener below) */
 function campWholeTick(){ if (window.__CAMP_WHOLE) window.__CAMP_WHOLE.ticks = (window.__CAMP_WHOLE.ticks | 0) + 1; window.__CAMP_STOPPED_AT = T.day * 1440 + T.min; }
 /* CAMP EIGHT 12/6 (VAMILY rule 564, Paolo 12/6: 'anyone cannot heal unless they have medical supplies in their inventory'; records/
-   BOHEMIA_CAMP_EIGHT_NO_HEALING_WITHOUT_MEDICINE_12_6_26.md s4). THE BAG IS EMPTY: men still hurt, and every part still short waits on
-   a count that is empty (the hurt on MEDS, the broken on TAPE: BohemiaCondition.company().stuck). The hours would heal nothing and eat
-   the food, so THE CLOCK STOPS (as when they are whole) and one of his men says why at the top of the camp, from his mouth with his
-   face, once; the camp stands until he leaves. The moment the count is back (a town's rest beside a stall) the hours run again.
+   BOHEMIA_CAMP_EIGHT_NO_HEALING_WITHOUT_MEDICINE_12_6_26.md s4). THE BAG IS EMPTY: men still down on hit points and no MEDS
+   (BohemiaCondition.company().stuck; CAMP TEN, rule 572: only the hit points hold a camp, so only the meds can leave it stuck, never
+   the tape). The hours would heal nothing and eat the food, so THE CLOCK STOPS (as when they are whole) and one of his men says why at
+   the top of the camp, from his mouth with his face, once; the camp stands until he leaves. The moment the count is back (a town's rest
+   beside a stall) the hours run again.
    window.__CAMP_HEALS_FREE: the way it was (the camp ran on with nothing to heal with: the planted fail) */
-var CAMP_EMPTY_LINES = { meds: 'Bag\'s empty, jefe. Nobody heals till we buy meds.', tape: 'Out of tape. Nothing gets fixed till we buy more.',
-  both: 'No meds, no tape. We sit here, we just get hungry.' };   /* draft:true */
+var CAMP_EMPTY_LINE = 'Bag\'s empty, jefe. Nobody heals till we buy meds.';   /* draft:true */
 function campEmpty(c){
   if (!c || !c.stuck || window.__CAMP_HEALS_FREE) { CAMP.empty = null; return false; }
   if (CAMP.empty) return true;
-  var on = c.stuckOn || [], k = on.length > 1 ? 'both' : on[0] === 'tape' ? 'tape' : 'meds', who = campSpeaker(), line = CAMP_EMPTY_LINES[k];
+  var on = c.stuckOn || [], who = campSpeaker(), line = CAMP_EMPTY_LINE;
   CAMP.empty = { t: Date.now(), day: T.day, min: T.min, hours: CAMP.hours, on: on.slice(), line: line, who: who };
   window.__CAMP_EMPTY = { day: T.day, min: T.min, hours: CAMP.hours, on: on.slice(), line: line, by: who.name || who.look, meds: c.meds, tape: c.tape, n: ((window.__CAMP_EMPTY && window.__CAMP_EMPTY.n) | 0) + 1 };
-  try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_CAMP_SAY', line: line, by: who, tag: on.indexOf('meds') >= 0 ? 'NO MEDS' : 'NO TAPE', rest: !!CAMP.town }, '*'); }catch(_e){}   /* a town's rest says it too */
+  try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_CAMP_SAY', line: line, by: who, tag: 'NO MEDS', rest: !!CAMP.town }, '*'); }catch(_e){}   /* a town's rest says it too */
   try{ loopSay(line); }catch(_e){}
   return true;
 }
@@ -24697,16 +24699,17 @@ function campDone(){
   if (!CAMP.on) return false;
   var c = campCondition(); if (!c) return false;
   /* CAMP NINE (the wait) (rule 567(b)): what stops the clock is the wait's own rule (engine/bohemia_wait.js check), for the town's rest
-     and the road's camp alike: TILL HEALED stops when blood, armour AND every wound are done (the old stop read blood and armour only,
-     and left a 4-day wound at 3.79), or the bag is empty; 1 HOUR and TILL MORNING stop on the clock, or when the bag runs dry during them */
-  var W = CAMP.wait || (CAMP.wait = waitPlan('healed')), st = window.BohemiaWait ? BohemiaWait.check(W, clockAbs(), c) : (c.healed ? { why: 'healed' } : c.stuck ? { why: 'empty' } : null);
+     and the road's camp alike; 1 HOUR and TILL MORNING stop on the clock, or when the bag runs dry during them. CAMP TEN (rule 572, Paolo
+     12/6: 'Just the hp is what matters'): TILL HEALED stops the moment every man's hit points are back (hpFull), or the bag is empty.
+     A wound never holds the camp (it closes by the day wherever he is, on medicine); armour never holds it either. */
+  var W = CAMP.wait || (CAMP.wait = waitPlan('healed')), st = window.BohemiaWait ? BohemiaWait.check(W, clockAbs(), c) : (c.hpFull ? { why: 'healed' } : c.stuck ? { why: 'empty' } : null);
   if (W.kind !== 'healed') {
-    if (!st) { CAMP.empty = null; if (!c.healed) CAMP.mending = true; return false; }
+    if (!st) { CAMP.empty = null; if (!c.hpFull) CAMP.mending = true; return false; }
     if (st.why === 'empty') return campEmpty(c);
     if (campSettingUp()) return false;
     return campStopNow(st, c);
   }
-  if (!c.healed) { CAMP.mending = true; return campEmpty(c); }
+  if (!c.hpFull) { CAMP.mending = true; return campEmpty(c); }
   if (!window.__CAMP_BREAKS_WHEN_WHOLE) { if (campSettingUp()) return false; return campWholeNow(c); }   /* __CAMP_WAITS_FOR_HIM__: the clock stops, the camp stays */
   if (!CAMP.mending) return false;
   var line = CAMP_DONE_LINES[(T.day + CAMP.hours) % CAMP_DONE_LINES.length], who = campSpeaker();

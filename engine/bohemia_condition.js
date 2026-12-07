@@ -310,13 +310,12 @@
     return { hpMax: (m.stats && +m.stats.hp > 0) ? +m.stats.hp : RATE.unknown_hp_max, armMax: (body ? A['body:' + body] | 0 : 0) + (head ? A['head:' + head] | 0 : 0) };
   }
   /* CAMP NINE 12/6 (VAMILY rule 567, Paolo 12/6: 'having time pass and camping in a town and healing in a town is just completely broken';
-     records/BOHEMIA_CAMP_NINE_THE_WAIT_12_6_26.md s1 item 1). MEASURED: the camp's stop read `done` (99 percent of blood and armour), and
-     a fresh wound is neither, so a rest ended with a 4-day wound at 3.79 and his man said 'Everybody's patched up'. NOW the company also
-     says `healed`: done AND every fresh wound closed (Battle Brothers heals an injury by DAYS, bb_all/1936); `wounds` the open ones,
-     `woundDays` the longest; `list` one line a man (his own bar for the wait's strip, rule 567(b) 'each man's bar filling where he can
-     see it'); and an open wound waits on medicine like lost blood (`stuck`). `done` keeps rule 278's meaning. */
+     records/BOHEMIA_CAMP_NINE_THE_WAIT_12_6_26.md s1 item 1): `wounds` the open ones, `woundDays` the longest; `list` one line a man
+     (his own bar for the wait's strip, rule 567(b) 'each man's bar filling where he can see it'). `done` keeps rule 278's meaning
+     (blood and armour). CAMP TEN 12/6 (rule 572): `hpFull`, the hit points alone, is what the wait reads (below); CAMP NINE's `healed`
+     (wounds and all) is retired with the rule it served. */
   function company(origin) {
-    var s = get(), L = members(origin), sum = { men: L.length, hp: 0, hpMax: 0, arm: 0, armMax: 0, hurt: 0, broken: 0, names: [], lowest: 1, lowestOf: null, wounds: 0, woundDays: 0, list: [] }, hpLow = false, armLow = false;
+    var s = get(), L = members(origin), sum = { men: L.length, hp: 0, hpMax: 0, arm: 0, armMax: 0, hurt: 0, broken: 0, names: [], lowest: 1, lowestOf: null, wounds: 0, woundDays: 0, list: [] }, hpLow = false;
     L.forEach(function (e) {
       var r = s.men[e.key], hpMax, armMax, lostHp = 0, lostArm = 0;
       if (r) { hpMax = r.hpMax; armMax = (r.armHMax || 0) + (r.armBMax || 0); lostHp = r.lostHp || 0; lostArm = (r.lostH || 0) + (r.lostB || 0); }
@@ -329,7 +328,7 @@
       /* CAMP [healing stops itself at full] (rule 278(a)): the man furthest from whole, his hit points or his armour, whichever is less */
       var hpF = hpMax > 0 ? (hpMax - lostHp) / hpMax : 1, armF = armMax > 0 ? (armMax - lostArm) / armMax : 1, lo = Math.min(hpF, armF);
       if (lo < sum.lowest) { sum.lowest = lo; sum.lowestOf = e.key; }
-      if (hpF < RATE.camp_done_at) hpLow = true; if (armF < RATE.camp_done_at) armLow = true;
+      if (hpF < RATE.camp_done_at) hpLow = true;
     });
     sum.blood = sum.hpMax > 0 ? sum.hp / sum.hpMax : 1; sum.armour = sum.armMax > 0 ? sum.arm / sum.armMax : 1;
     sum.done = sum.lowest >= RATE.camp_done_at;   /* every man at 99 percent of both: the camp's work is done */
@@ -337,11 +336,17 @@
     var W = json(SUPPLIES); sum.tape = W ? W.tape | 0 : null; sum.meds = W ? W.meds | 0 : null;
     /* CAMP EIGHT (rule 564): NOTHING LEFT TO HEAL WITH. Not whole, and every part still short waits on a count that is empty (the hurt
        on medicine, the broken on tape): the camp's clock has nothing to run for (the map's campDone stops it and a man says why) */
-    var noMeds = Math.max(0, (sum.meds || 0) - s.medDebt) <= 0, noTape = Math.max(0, (sum.tape || 0) - s.debt) <= 0;
-    sum.healed = sum.done && sum.wounds === 0;   /* CAMP NINE (rule 567): nothing left to heal, the wounds too */
-    var medsWait = hpLow || sum.wounds > 0;   /* CAMP NINE: an open wound heals a day a dose, so it waits on the bag too */
-    sum.stuck = !sum.healed && (!medsWait || noMeds) && (!armLow || noTape);
-    sum.stuckOn = sum.stuck ? [].concat(medsWait ? ['meds'] : [], armLow ? ['tape'] : []) : [];
+    var noMeds = Math.max(0, (sum.meds || 0) - s.medDebt) <= 0;
+    /* CAMP TEN 12/6 (VAMILY rule 572, Paolo 12/6: 'The camp shit is stupid now, I don't give a fuck about healing and staying in camp
+       until the debuffs go away. Just the hp is what matters'; amends CAMP NINE's `healed`, which held the camp until every wound had
+       closed, so a two-day injury kept the whole company sitting two days). hpFull: every man's hit points are back (rule 278's line,
+       camp_done_at). It is the ONLY thing TILL HEALED waits for: a wound (the debuff) never holds the camp, it closes by the day
+       wherever he is, on medicine (elapse, above), its days on the man's card (injuryOf); armour is not a reason to wait either. */
+    sum.hpFull = !hpLow;
+    /* nothing left to heal WITH (rule 564): his men's hit points are down and the bag is empty; the camp's clock has nothing to run for
+       (the map's campDone stops it and a man says why). Only the hit points wait now, so only the meds can leave it stuck. */
+    sum.stuck = !sum.hpFull && noMeds;
+    sum.stuckOn = sum.stuck ? ['meds'] : [];
     sum.dead = s.dead.length;
     return sum;
   }

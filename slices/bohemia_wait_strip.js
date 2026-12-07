@@ -4,7 +4,9 @@
    (slices/bohemia_ui_standard.css, rule 565): three tin keys, 1 HOUR, TILL MORNING, TILL HEALED; the one running lit gold with its
    arrows stepping on the beat (120 BPM), a tap on it stops the clock; under TILL HEALED the math he would do himself (how long, how
    many doses, red when the bag is short); under the keys one line a man: his name, his blood (red) over his armour (grey) filling
-   hour by hour, a fresh wound as a red tag with its days. The map (BOHEMIA_CITY_WORLD.html waitPost) sends what to draw as
+   hour by hour, a fresh wound as a red tag with its days. CAMP TEN (rule 572, Paolo 12/6: 'Just the hp is what matters'): TILL
+   HEALED is the hit points only, its math the slowest man's hit points; with every man's hit points back it is grey, ON THEIR
+   FEET, and a wound's days stay on his line (they close by the day wherever he is). The map (BOHEMIA_CITY_WORLD.html waitPost) sends what to draw as
    BOHEMIA_WAIT; a key posts BOHEMIA_WAIT_PICK back; what stops the clock is engine/bohemia_wait.js, never this file.
    Words are attempts, draft:true. window.__WAIT_STRIP: what is drawn (for the gates). */
 (function (root) {
@@ -100,7 +102,7 @@
       var b = S.keys[k[0]], tag = b.querySelector('i'), on = run && W && W.kind === k[0], t = '', short = false, dead = false;
       if (k[0] === 'hour') t = on && W.until != null ? 'TO ' + hhmm(W.until) : 'TO ' + hhmm(d.now + 60);
       else if (k[0] === 'morning') { var mu = on && W.until != null ? W.until : d.morning; t = '06:00 · ' + said((mu - d.now) / 60); }
-      else { if (d.healed) { t = 'NOBODY HURT'; dead = true; } else if (est) { var mw = est.doses === 1 ? ' MED' : ' MEDS'; t = said(est.hours) + ' · ' + est.doses + mw; short = !!est.short; if (short) t = est.doses + mw + ' · YOU HAVE ' + (est.have | 0); } }
+      else { if (d.hpFull) { t = 'ON THEIR FEET'; dead = true; }   /* draft:true; fits the key at a phone's width (ALL ON THEIR FEET was clipped) */ else if (est) { var mw = est.doses === 1 ? ' MED' : ' MEDS'; t = said(est.hours) + ' · ' + est.doses + mw; short = !!est.short; if (short) t = est.doses + mw + ' · YOU HAVE ' + (est.have | 0); } }
       b.classList.toggle('on', !!on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.disabled = dead && !on; b.classList.toggle('u-dead', dead && !on);
       tag.textContent = t; tag.classList.toggle('short', short);
       b.setAttribute('aria-label', (on ? 'stop: ' : 'wait ') + k[1].toLowerCase() + (t ? ', ' + t.toLowerCase() : ''));

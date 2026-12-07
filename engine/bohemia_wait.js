@@ -11,22 +11,29 @@
      BohemiaWait.check(plan, now, sum)      null while it runs; else { why: 'hour'|'morning'|'healed'|'empty', on } (on: what the
                                             bag is empty of, from the company's stuck list)
      BohemiaWait.estimate(sum, rates)       TILL HEALED's own math: { hours, doses, short } from the condition's rates
-                                            (BohemiaCondition.rates({camped:true})): the slowest man's blood or wound, and the doses it
-                                            all takes (a dose for every hp_per_dose hit points, wound_dose_per_day for every wound day)
+                                            (BohemiaCondition.rates({camped:true})): the slowest man's HIT POINTS (rule 572: nothing
+                                            else holds the camp), and the doses those hours take from the bag (a dose for every
+                                            hp_per_dose hit points, and the wound days that close in the same hours, wound_dose_per_day
+                                            each: the bag pays for both while the clock runs, rule 564)
      BohemiaWait.morning(now)               the next 06:00 after now
      BohemiaWait.word(why) / line(why, n)   the strip's word and one of his men's line for a stop (words are attempts, draft:true)
    Battle Brothers first (rule 499(h)): the camp runs until you break it or something needs you; hit points come back by the hour,
-   an injury by the day on one medicine a day (bb_all/0160, 1253, 1936). Ours stops on the target he picked. */
+   an injury by the day on one medicine a day (bb_all/0160, 1253, 1936). Ours stops on the target he picked.
+   CAMP TEN 12/6 (VAMILY rule 572, Paolo 12/6: 'The camp shit is stupid now, I don't give a fuck about healing and staying in camp until
+   the debuffs go away. Just the hp is what matters'): TILL HEALED stops the moment every man's hit points are back (the condition's
+   hpFull). An injury never holds the camp: it closes by the day wherever he is, on medicine (BohemiaCondition.elapse), and its days
+   stay on the man's card; armour never holds it either. CAMP NINE's 'wounds and all' (a two-day injury kept the company two days) is
+   gone with the rule it served. */
 (function (root) {
   'use strict';
   var KINDS = ['hour', 'morning', 'healed'];
   var DAY = 1440, MORNING = 6 * 60;
   /* draft:true: what the strip says on a stopped wait, and the line one of his men says with his face */
-  var WORDS = { hour: 'AN HOUR GONE', morning: 'MORNING', healed: 'EVERYONE WHOLE', rest: 'NOBODY HURT', empty: 'NO MEDS', tape: 'NO TAPE', held: 'PAUSED' };
+  var WORDS = { hour: 'AN HOUR GONE', morning: 'MORNING', healed: 'ALL ON THEIR FEET', rest: 'NOBODY HURT', empty: 'NO MEDS', held: 'PAUSED' };
   var LINES = {
     hour: ['That\'s the hour, jefe.', 'Hour\'s up. What now?'],
     morning: ['Morning, jefe. Sun\'s up.', 'Sun\'s coming up. Let\'s move.'],
-    healed: ['Everybody\'s healed up, wounds and all.', 'That\'s everybody patched, wounds closed. Road\'s waiting.']
+    healed: ['Everybody\'s back on their feet.', 'Everybody\'s back on their feet. Road\'s waiting, jefe.']   /* rule 572(b), correct English (552) */
   };
   function morning(now) { now = +now || 0; var m = ((now % DAY) + DAY) % DAY, base = now - m; return m < MORNING ? base + MORNING : base + DAY + MORNING; }
   function plan(kind, now, sum) {
@@ -38,7 +45,7 @@
     if (!p) return null;
     if (p.kind === 'healed') {
       if (!sum) return null;
-      if (sum.healed) return { why: 'healed' };
+      if (sum.hpFull) return { why: 'healed' };   /* rule 572: the hit points, nothing else */
       if (sum.stuck) return { why: 'empty', on: (sum.stuckOn || []).slice() };
       return null;
     }
@@ -51,20 +58,19 @@
   function estimate(sum, R) {
     if (!sum || !sum.list || !R) return null;
     var hours = 0, doses = 0;
-    sum.list.forEach(function (m) {
-      var lost = Math.max(0, (m.hpMax || 0) - (m.hp || 0)), arm = Math.max(0, (m.armMax || 0) - (m.arm || 0)), wd = m.wound ? Math.max(0, m.wound.left || 0) : 0;
-      var h = Math.max(R.hp > 0 ? lost / R.hp : 0, wd * 24, R.armour > 0 ? arm / R.armour : 0);
-      if (h > hours) hours = h;
-      doses += lost * (R.dosePerHp || 0) + wd * (R.dosePerWoundDay || 0);
-    });
+    /* rule 572: how long is the slowest man's hit points, nothing else (no wound days, no armour) */
+    sum.list.forEach(function (m) { var lost = Math.max(0, (m.hpMax || 0) - (m.hp || 0)), h = R.hp > 0 ? lost / R.hp : 0; if (h > hours) hours = h; doses += lost * (R.dosePerHp || 0); });
+    hours = Math.ceil(hours - 1e-9);
+    /* the bag pays for what those hours heal (rule 564): the hit points, and a fresh wound's days closing in the same hours */
+    sum.list.forEach(function (m) { var wd = m.wound ? Math.max(0, m.wound.left || 0) : 0; if (wd > 0) doses += Math.min(wd, hours / 24) * (R.dosePerWoundDay || 0); });
     var need = Math.ceil(doses - 1e-9), have = sum.meds == null ? null : sum.meds | 0;
-    return { hours: Math.ceil(hours - 1e-9), doses: need, have: have, short: have != null && need > have };
+    return { hours: hours, doses: need, have: have, short: have != null && need > have };
   }
   function word(why) { return WORDS[why] || WORDS.held; }
   function line(why, n) { var L = LINES[why]; return L ? L[Math.abs(n | 0) % L.length] : null; }
   /* how long, said the plain way: '3 H', '2 DAYS', 'ABOUT 4 DAYS' (draft:true) */
   function said(hours) { hours = Math.max(0, Math.ceil(hours || 0)); if (hours < 24) return hours + ' H'; var d = Math.round(hours / 24 * 2) / 2; return (d === 1 ? '1 DAY' : (d % 1 ? d.toFixed(1) : d) + ' DAYS'); }
-  var API = { KINDS: KINDS, plan: plan, check: check, estimate: estimate, morning: morning, word: word, line: line, said: said, WORDS: WORDS, LINES: LINES, VERSION: 'camp9-12/6/26' };
+  var API = { KINDS: KINDS, plan: plan, check: check, estimate: estimate, morning: morning, word: word, line: line, said: said, WORDS: WORDS, LINES: LINES, VERSION: 'camp10-12/6/26' };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.BohemiaWait = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

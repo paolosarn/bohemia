@@ -8,7 +8,8 @@
    On the demo:
      C1 ONE CLOCK AT THE TOP (upright and on its side): HEAL at 16:00 with his men hurt: UI FIVE's clock stands on the map's bar (BUILD
         11/27f THE CLOCK UP TOP) and the camp draws no clock of its own: the tape's line hangs under that clock and counts the hours while
-        they run, STOP and EVERYONE WHOLE at the stop, its words gone after; the camp's time is handed to the top page (top.__CAMP_TIME,
+        they run, STOP and ALL ON THEIR FEET at the stop (RE-AIMED 12/6, CAMP TEN, VAMILY rule 572: it read EVERYONE WHOLE; the stop is
+        the hit points now and says so), its words gone after; the camp's time is handed to the top page (top.__CAMP_TIME,
         running then stopped)
      C2 NO CLOCK ON THE BAR, THE CAMP'S OWN (upright and on its side): UI FIVE's clock taken off the bar (planted): the camp's own clock
         stands at the top in the middle (its middle within 12 px of the glass's, its top within 40 px), 'DAY n HH:MM', the sun by day and
@@ -73,8 +74,8 @@ async function clockLeg(d, tag) {
   const under = (r) => r && r.tape && r.tape.under && r.tape.band && !/DAY/.test(String(r.tape.clock)) && (!band || band.hidden || r.tape.pageY >= band.bottom - 1);
   const hrs = run.map(r => +((String(r.tape.l1).match(/\+(\d+)/) || [])[1] || -1));
   const told = S.map(r => r.top).filter(Boolean), toldRun = told.some(t => t.running), toldStop = told.some(t => t.whole && !t.running);
-  ok('C1 ' + tag + ': ONE CLOCK AT THE TOP: UI FIVE\'s clock on the bar, the camp draws none of its own; the tape hangs under it and counts the hours while they run, STOP and EVERYONE WHOLE at the stop, its words gone after; the time handed to the top page',
-    C.pressed && !!band && !band.hidden && run.length >= 3 && run.every(under) && hrs[hrs.length - 1] > hrs[0] && !!atW && /STOP/.test(String(atW.tape && atW.tape.l1)) && /WHOLE/.test(String(atW.tape && atW.tape.l2)) && !!after && !!after.tape && !after.tape.l1 && toldRun && toldStop,
+  ok('C1 ' + tag + ': ONE CLOCK AT THE TOP: UI FIVE\'s clock on the bar, the camp draws none of its own; the tape hangs under it and counts the hours while they run, STOP and ALL ON THEIR FEET at the stop, its words gone after; the time handed to the top page',
+    C.pressed && !!band && !band.hidden && run.length >= 3 && run.every(under) && hrs[hrs.length - 1] > hrs[0] && !!atW && /STOP/.test(String(atW.tape && atW.tape.l1)) && /ON THEIR FEET/.test(String(atW.tape && atW.tape.l2)) && !!after && !!after.tape && !after.tape.l1 && toldRun && toldStop,
     JSON.stringify({ band, reads: run.length, first: run[0] && run[0].tape, hours: [hrs[0], hrs[hrs.length - 1]], atWhole: atW && atW.tape, after: after && after.tape, told: told.length && told[told.length - 1] }));
 }
 async function ownLeg(d, tag) {

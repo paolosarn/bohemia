@@ -9,7 +9,8 @@
         278(c); RE-AIMED 11/27: none over it), and a man's blood rises on them
      G2 WHOLE: the hour they are whole no bar stands (every man over the line; RE-AIMED 11/27, they stood full three seconds), and five
         seconds later none (the camp is his men idling)
-     G3 THE TAPE RUNS: while they mend the tape counts the hours gone, rising; at whole it reads STOP and EVERYONE WHOLE; five seconds
+     G3 THE TAPE RUNS: while they mend the tape counts the hours gone, rising; at whole it reads STOP and ALL ON THEIR FEET (RE-AIMED
+        12/6, CAMP TEN, VAMILY rule 572: the stop is the hit points, its word engine/bohemia_wait.js WORDS.healed); five seconds
         later its words are gone (RE-AIMED 11/27, CAMP FOUR, rule 487: the tape is the line under the camp's clock at the top, and the clock
         stays; gates/the_camp_comes_alive_gate.js holds the clock)
      G4 THE HOURS ON THE GROUND: each man's shadow moves with the hour (the sun's swing) while the hours run
@@ -82,8 +83,8 @@ async function run(way) {
     ok('G2 ' + tag + ': WHOLE: at the stop no bar over anyone (every man over his line), and none five seconds on', !!atW && Object.values(atW.bars.at || {}).every(v => v.tb >= 0.87 && v.ta >= 0.87) && !!after && after.bars.shown === 0,
       JSON.stringify({ wholeRead: W, atWhole: atW && atW.bars, after: after && after.bars && { shown: after.bars.shown, alpha: after.bars.alpha } }));
     const tapes = mend.map(r => r.tape).filter(Boolean), hrs = tapes.map(t => +((String(t.l1 + ' ' + t.l2).match(/\+(\d+)/) || [])[1] || -1));   /* RE-AIMED 11/27: the hours on the tape's line under the clock */
-    ok('G3 ' + tag + ': THE TAPE RUNS: the hours gone counted while they mend, STOP and EVERYONE WHOLE at the stop, its words gone five seconds on (the clock stays)',
-      tapes.length >= 3 && hrs[hrs.length - 1] > hrs[0] && !!atW && !!atW.tape && /STOP/.test(atW.tape.l1) && /WHOLE/.test(atW.tape.l2) && !!after && (!after.tape || (!after.tape.l1 && !after.tape.l2 && !!after.tape.clock)),   /* RE-AIMED 11/27 (CAMP FOUR, rule 487): the tape's words go, the camp's clock stays at the top */
+    ok('G3 ' + tag + ': THE TAPE RUNS: the hours gone counted while they mend, STOP and ALL ON THEIR FEET at the stop, its words gone five seconds on (the clock stays)',
+      tapes.length >= 3 && hrs[hrs.length - 1] > hrs[0] && !!atW && !!atW.tape && /STOP/.test(atW.tape.l1) && /ON THEIR FEET/.test(atW.tape.l2) && !!after && (!after.tape || (!after.tape.l1 && !after.tape.l2 && !!after.tape.clock)),   /* RE-AIMED 11/27 (CAMP FOUR, rule 487): the tape's words go, the camp's clock stays at the top */
       JSON.stringify({ first: tapes[0], last: tapes[tapes.length - 1], atWhole: atW && atW.tape, after: after && after.tape }));
     const dxs = mend.map(r => r.sun && r.sun.shadowDx).filter(v => v != null);
     ok('G4 ' + tag + ': THE HOURS ON THE GROUND: the men\'s shadows swing with the hour while it runs', dxs.length >= 3 && Math.max(...dxs) - Math.min(...dxs) >= 5, JSON.stringify({ min: Math.min(...dxs), max: Math.max(...dxs), reads: dxs.length }));
