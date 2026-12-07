@@ -1041,3 +1041,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1008 | 'Why is this hurt shit so fucking large, why does it take any UI, no one gives a fuck' (his screenshot of the injury panel) | 582 | UI | NOTE LEFT for UI TEN |
 | 1009 | 'every time I shop to compare with the other items on my team, it's always fucked up on the bottom of the screen... the UI is so fucked up' (his screenshot of the smith) | 583 | UI | QUEUED for his go |
 | 1010 | 'There should be a quest where you learn how to increase your storage... you're pulling up to your settlement and dropping shit off... use the 500 quests of RPG of all time' | 584 | QUEST LINES + HOME BASE | QUEUED (weekly limit or his go) |
+| 1011 | 'I love that medicine is really hard to get... do big brain research... it can be a reward, a small amount, one or two more medicine... it's out of stock everywhere almost most of the time' | 585 | ECONOMY | QUEUED (weekly limit or his go) |
