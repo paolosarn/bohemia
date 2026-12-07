@@ -121,7 +121,10 @@ async function page() {
     await p.waitForTimeout(400);
     await p.evaluate(() => document.querySelector('#kenneldogs .sb.buy').scrollIntoView({ block: 'center' }));
     await p.tap('#kenneldogs .sb.buy'); await p.waitForTimeout(120); await p.tap('#kenneldogs .sb.buy'); await p.waitForTimeout(400);
-    await p.click('#crew'); const R = async () => p.frames().find(f => /ROSTER_SCREEN/.test(f.url()));
+    /* RE-AIMED 12/7 BY FIXES THIRTEEN (VAMILY rule 581(b), BUILD 12/7i): the buy itself opens the inventory at once, over the town, so
+       the dog is met on the screen the buy opened; CREW is pressed only when no screen opened (measured: the click waited 30 s under it) */
+    await p.waitForTimeout(800);
+    if (!await p.evaluate(() => !!document.getElementById('crewdoor'))) await p.click('#crew'); const R = async () => p.frames().find(f => /ROSTER_SCREEN/.test(f.url()));
     let RF = null; for (let i = 0; i < 80; i++) { RF = await R(); if (RF && await RF.evaluate(() => window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready).catch(() => false)) break; await p.waitForTimeout(250); }
     await p.waitForTimeout(600);
     /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 549): the town's CREW opens STATS; the stash is INVENTORY, one tap on its tab, as he does */

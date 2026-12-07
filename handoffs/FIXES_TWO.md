@@ -10,6 +10,34 @@
 # FIXES TEN (the chat answers to 'fixes 10', 12/6; the coordinator's VAMILY: rule 533 first, FIXES NINE's NEXT, rule 529(a)) carries this file on: same job, blocks named FIXES TEN.
 # FIXES ELEVEN (the chat answers to 'fixes 11', 12/6; the coordinator's VAMILY: rule 540 first, then FIXES TEN's NEXT) carries this file on: same job, blocks named FIXES ELEVEN.
 # FIXES TWELVE (the chat answers to 'fixes 12', 12/7; the coordinator's VAMILY: rule 581, one job) carries this file on: same job, blocks named FIXES TWELVE.
+# FIXES THIRTEEN (the chat answers to 'fixes 13', 12/7; the coordinator's VAMILY: rule 581(c), one job) carries this file on: same job, blocks named FIXES THIRTEEN.
+FIXES THIRTEEN (session_01GKDyuuqxRHcKCLh769tkoo): 12/7 (a) LATEST -- BUILD 12/7m - EVERY DOG IN AN OLD SAVE, BUILT, NOT YET SEEN.
+Record: records/BOHEMIA_FIXES_THIRTEEN_EVERY_DOG_IN_AN_OLD_SAVE_12_7_26.md (pictures records/target/FIXES13_EVERY_DOG_IN_AN_OLD_SAVE_12_7_phone.webp
+and _laptop.webp; no VOTE card, rule 580(d)). Rules 581(c), 495, 540, 549, 565(d). Ask row 1028 SHIPPED.
+(1) REPRODUCED as he plays: an OLD SAVE made by BUILD 12/7g's own kennel (gate --make, out of git at b57cdee72^; kept as
+  gates/fixtures/old_save_12_7g_five_dogs.json): 3 dogs worn unasked on YOU, DESI, RAUL, 2 in the stash. In 12/7i's demo, CONTINUE:
+  the phone said STASH 2/36, the map's CREW opened STATS (a point waiting), INVENTORY showed two tiles and YOU's dog. THE CAUSE, one line:
+  12/7i fixed only the buy; the old buy's dogs live in the saved files and nothing that loads a game read them again.
+  NOW engine/bohemia_dog_belt.js stashOnce (self-run where the shell loads it, A HIRE IS LOCKED IN's way; once a phone, mark
+  bohemia.dogs.stash.v1, kept through NEW GAME): every worn dog off its man in all four files, one item each into the stash (one per man,
+  a full stash keeps it on him, the dead left alone); engine/bohemia_crew_door.js dogsMended: the first door not asking STATS opens
+  INVENTORY on YOU with the buy's own line (BohemiaDogBelt.stashLine, moved out of the kennel's tell; the town screen loads the module).
+(2) FOUND PLAYING (581(c)(3)): NEW GAME (two real taps) forgot the company and kept the STASH, five dogs into a new company. The title's
+  forget() list now names bohemia.bag.v1 (slices/BOHEMIA_ALPHA_0_9.html; the demo cut fresh).
+  GATE EVERY DOG IN AN OLD SAVE (new, in the suite, ~6 min): O1 files, O2 the phone's CREW (INVENTORY, 5 seen, the line), O3 a town's
+  CREW, O4 one on YOU survives a save+load and the line is not said again, T1 a town first, N1 NEW GAME (three spaced taps since 12/7k) = STASH 0/36, R. Phone 8/0,
+  laptop 8/0; --plant norepair red on both. tools/bohemia_dog_glass.js: the glass reader both dog gates share (EVERY DOG HE BUYS 11/0
+  phone and laptop on it). RE-AIMED: THE DOG BREAKS LOOSE P1 (red on main since 12/7i: pressed CREW under the inventory the buy opened)
+  8/0. Green alone: ONE DOG IS ONE ITEM 6/0, THE DOG FOR SALE, ONE DOG 8/0, KENNEL AND YARD 12/0, TWO SCREENS 75/0, WHO YOU HIRE FIGHTS
+  21/0, DEMO BUILD 25/0, PAGES PUBLISH 31/0. Main's reds unchanged: GATE REGISTRY 50 orphans, PATCH LAYERS R1/R2/R5.
+NEXT, IN THIS ORDER: (a) if he still says a dog is missing, read his phone's bohemia.dogs.stash.v1 first (moved/left/told), then bag,
+  company, climb; (b) the trade the mending makes: a dog he put on a man himself while 12/7i was live went back to the stash once (no file
+  says who put it there); if he names it, that is why; (c) UI: CREW opens STATS whenever a point waits (rule 549), so after a level-up he
+  meets stats before his stash (record s9); (d) other old-company files NEW GAME keeps (bohemia.carcass.v2 and friends) are unmeasured;
+  (e) FIXES TWELVE's NEXT (b) to (d). Never send_later or anything that waits on a tap.
+[bb Battle Brothers: what no brother wears sits in the stash; a new company starts with its own]
+[analog horror: five leashes on the ledger, three hanging off men who never asked; on the next light they are all back on the hook]
+
 FIXES TWELVE (session_01GKDyutbBeAXGuj8vsKuuSm): 12/7 (a) LATEST -- BUILD 12/7i - EVERY DOG HE BUYS, BUILT, NOT YET SEEN.
 Record: records/BOHEMIA_FIXES_TWELVE_EVERY_DOG_HE_BUYS_12_7_26.md (pictures records/target/FIXES12_EVERY_DOG_HE_BUYS_12_7_phone.webp and
 _laptop.webp; no VOTE card, rule 580(d)). Rules 581, 495, 519, 549(b), 565(d). Ask row 1007 SHIPPED.

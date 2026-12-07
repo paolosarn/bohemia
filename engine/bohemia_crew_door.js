@@ -34,8 +34,18 @@
       requestAnimationFrame(step); setTimeout(end, 2500);
     } catch (e) { try { w.remove(); } catch (e2) {} }
   }
+  /* FIXES THIRTEEN 12/7 (VAMILY rule 581(c)): an old game's dogs, mended into the stash when it loaded (engine/bohemia_dog_belt.js
+     stashOnce), are shown by the first door that does not ask for STATS: INVENTORY on YOU, his ACCESSORY lit, the buy's one line,
+     once (the module lives in the shell; a door in a town or the map's frame finds it up the frames, as origin() finds the picks) */
+  function dogsMended(o) {
+    if (o.view === 'man' || o.say) return o;
+    try { for (var w = window, i = 0; w && i < 6; i++) { var B = w.BohemiaDogBelt; if (B && B.pending) { var p = B.pending(); if (!p) return o; B.told();
+      return Object.assign({}, o, { select: p.select, say: p.say, slot: p.slot, view: p.view }); } if (w.parent === w) break; w = w.parent; } } catch (e) {}
+    return o;
+  }
   function open(o) {
     o = o || {}; if (cur) return cur.frame;
+    o = dogsMended(o);
     var wrap = document.createElement('div'); wrap.id = 'crewdoor';
     wrap.style.cssText = 'position:fixed;inset:0;z-index:9000;background:#120e0a';
     var f = document.createElement('iframe'); f.src = (o.base || '') + 'BOHEMIA_ROSTER_SCREEN.html'; f.title = 'your company';

@@ -10399,6 +10399,17 @@ GATES = [
      "the title, CONTINUE brings it back; then NEW GAME over the save: a quick double tap is one ask (A4a), a second separate tap asks "
      "ARE YOU SURE with the save still there (A4b), the third starts over with the old game kept aside in bohemia.lastgame.v1 (A4). "
      "about 4 min", True),
+    ('EVERY DOG IN AN OLD SAVE', ['node', 'gates/every_dog_in_an_old_save_gate.js'],
+     "FIXES THIRTEEN gate, 12/7, VAMILY rule 581(c) (Paolo 12/7, after BUILD 12/7i was live: 'Bro, how are dogs in my inventory not "
+     "fixed [in] the update, what the fuck'; records/BOHEMIA_FIXES_THIRTEEN_EVERY_DOG_IN_AN_OLD_SAVE_12_7_26.md). The demo upright, AN OLD "
+     "SAVE (gates/fixtures/old_save_12_7g_five_dogs.json: a phone's whole storage after a crew of three bought five dogs on BUILD 12/7g, "
+     "whose kennel put three on YOU, DESI and RAUL unasked and two in the stash), put on a fresh phone once and CONTINUEd: no man's "
+     "ACCESSORY holds a dog in any saved file and the stash holds the five, each once; his finger on the phone's CREW opens INVENTORY "
+     "with the five seen on the glass and the line '5 dogs are in your stash now. Tap one to put it in your ACCESSORY.'; a town's CREW "
+     "shows the five; a dog he puts on YOU stays on him after a save and a load and the line is not said again; a second phone whose "
+     "first door is a town's CREW sees the five and the line; NEW GAME over the old save (pressed until it starts over) leaves the new "
+     "company an empty stash. --plant norepair (the mending switched off) turns O1 and O2 red; "
+     "--profile laptop for the cheap laptop; --make plays BUILD 12/7g's own kennel out of git and writes the fixture again. about 4 min", True),
     ('THE COOK AT CAMP', ['node', 'gates/the_cook_at_camp_gate.js', '--plant'],
      "CAMP SEVEN gate, 12/6, VAMILY rule 522(e) (AT CAMP the cook butchers it faster; Paolo 12/6: 'maybe getting meat takes an hour or "
      "something... maybe take it to camp'; Battle Brothers' Cook, bb_all/1952: 'makes sure that no provisions go to waste... Makes all "

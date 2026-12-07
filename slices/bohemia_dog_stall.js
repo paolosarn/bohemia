@@ -30,6 +30,9 @@
    screen on INVENTORY, on the man ONE TAP on a dog in the stash gives it to, his ACCESSORY lit, and his line saying how many dogs wait
    there); he puts each in the ACCESSORY of the man he picks (the crew screen's tap, rule 519(b)). A full stash refuses the buy before
    any money moves: nothing he pays for vanishes. Gate: gates/every_dog_he_buys_gate.js.
+   FIXES THIRTEEN 12/7/26 (rule 581(c), 'Bro, how are dogs in my inventory not fixed [in] the update'): the dogs the OLD buy put on his men
+   are mended into the stash once when an old game loads (engine/bohemia_dog_belt.js stashOnce), and the line the inventory says over
+   the stash's dogs is that module's (stashLine), for this buy and for the mending alike. Gate: gates/every_dog_in_an_old_save_gate.js.
    ============================================================================ */
 (function (root) {
   'use strict';
@@ -57,14 +60,9 @@
   function taker() { var crew = HOST.crew(), free = crew.filter(function (m) { return !(m.gear && m.gear.belt); }), you = function (m) { return m.main; };
     return free.filter(you)[0] || free[0] || crew.filter(you)[0] || crew[0] || null; }
   function dogsInStash() { var b = (HOST.S() || {}).stash; return Array.isArray(b) ? b.filter(function (x) { return x && x.kind === 'dog'; }).length : 0; }
-  /* whose ACCESSORY, in his words (UI NINE 12/6 __THE_DOG_HE_CAN_FIND__, rule 519(a): the line names him or your slot) */
-  function whose(m) { return m.main ? 'your' : String(m.name).charAt(0) + String(m.name).slice(1).toLowerCase() + '\'s'; }
-  /* what the inventory says when it opens on the bought dog (rule 581(b): where it is, how many wait there, the one tap). draft:true */
-  function tell(it, n, m) {
-    var where = n > 1 ? n + ' dogs are in your stash now.' : 'The ' + it.name + ' is in your stash.';
-    if (!m) return where + ' Tap one to put it in a man\'s ACCESSORY.';
-    return where + (m.gear && m.gear.belt ? ' Every ACCESSORY has one: tap a dog to swap it into ' + whose(m) + '.' : ' Tap ' + (n > 1 ? 'one' : 'it') + ' to put it in ' + whose(m) + ' ACCESSORY.');
-  }
+  /* what the inventory says when it opens on the bought dog (rule 581(b): where it is, how many wait there, the one tap): the one line
+     an old game's mended dogs say too (FIXES THIRTEEN 12/7, rule 581(c): engine/bohemia_dog_belt.js stashLine, one place). draft:true */
+  function tell(it, n, m) { return root.BohemiaDogBelt.stashLine(it.name, n, m); }
   function bought() { var S = HOST.S(); return ((S.sold || {})[HOST.soldKey()] || []).some(function (x) { return /^kennel:/.test(x); }); }
 
   /* THE KENNEL's dog lines: a heading, each dog with its picture, its words and BUY */
