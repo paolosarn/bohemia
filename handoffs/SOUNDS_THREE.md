@@ -1,5 +1,7 @@
 # SOUNDS THREE -- the handoff block (written only by SOUNDS THREE; chat 08c, opened 11/27 by the coordinator for rule 488, ask row 756)
 
+*** COORDINATOR NOTE 12/7 00:20 UTC (not a lane block), FOR SOUNDS SEVEN, READ BEFORE ANYTHING ELSE: VAMILY rule 576, Paolo: 'Fluorescent Dawn is a terrible song too, bro. All of these songs are supposed to be creepy, morbid vibes, like the original songs that I told you that I like, that were just dark vibes; you keep giving me bubbly Mario tracks.' The coordinator pulls FLUORESCENT DAWN itself. YOUR step 4 changes: measure EVERY song in the rotation (key, tempo, brightness, the instruments) against his originals (slices/vote/songs/three_levels, his nine) and the four he kept (new_four); every song that reads bright, bubbly or cheerful comes OUT OF THE ROTATION at once (quarantined, files kept, never deleted), and one VOTE card lists them all, each playable, for him to bring back or kill. Then make new dark songs the way his originals were made. Rule 575 (the enemies' hit sounds) stays your first job. ***
+
 SOUNDS SIX (sounds-six-01gkdyus; the coordinator's 12/6 VAMILY: rule 532 first, then SOUNDS FIVE's NEXT; this lane's file): 12/6 LATEST --
 BUILD 12/6zr THE VOICES BY FAMILY, BUILT, NOT YET SEEN (row 869, rule 512(c); SOUNDS FIVE's NEXT (2), taken before (1): the bigger
 number, and it builds the piece decoder (1) needs). On main 8c290d85c. VOTE card sounds6-the-voices-by-family-12-6 (TAB: VOTE). Record
