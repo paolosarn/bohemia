@@ -1075,3 +1075,5 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1042 | 'one thing I hate about Battle Brothers is you can't have a template of your formations, or different formations' | 600(a)(b)(e) | COMBAT, FIGHT SCREEN, UI | QUEUED |
 | 1043 | 'I'm not going to do it before the battle... at the very beginning you can choose a template' | 600(b) | FIGHT SCREEN | QUEUED |
 | 1044 | 'if I just want to send out 3 people and it take less time... I still want to get experience, but I don't need 12 people' | 600(b)(c)(d) | COMBAT | QUEUED |
+| 1045 | 'I think everyone should get one more perk point' | 601(a)(b) | PERKS, TUNING | QUEUED |
+| 1046 | 'the first character you start off with, the main character, they can get one perk point through a main quest or something' | 601(c) | QUEST LINES, PERKS | QUEUED |
