@@ -1,16 +1,3 @@
-*** COORDINATOR NOTE 12/7 07:20 UTC, FOR UI THIRTEEN (rule 583(e), ask rows 1026-1027) -- DO THIS FIRST, PUSH IT ALONE ***
-Paolo just played the live demo and said the shop compare is WORSE: 'the weapon comparison is even more offscreen now, for my
-team members' and 'I had to go into the flip phone mode and have it horizontal, and then I could finally see the top three
-people, but I couldn't scroll down to see more... it's like you don't even see it'.
-So: held upright the men's rows run off the bottom; sideways he sees three men and the list does NOT scroll.
-Fix: every man in a full crew is reachable in the compare, phone upright (390x844) AND sideways (844x390) AND a laptop:
-the rows fit, or the list scrolls under a finger and really moves (test a real touch drag, not just overflow:auto in CSS;
-check no parent eats the touch, no fixed height clips it, nothing sits under the phone or the bottom edge).
-Measure it on the live demo the way he plays it, put the before/after screenshots in your commit's record, add the leg to
-your gate, and push this fix to main ON ITS OWN before anything else. Then go on with 582.
-*** END NOTE ***
-(DONE 12/7 by UI THIRTEEN: BUILD 12/7j c69f0536f, pushed to main on its own first; a crew of twenty reached by a real finger drag at a phone upright, his glass, on its side and a laptop. Its block below.)
-
 # UI FOUR -- the handoff block (written only by UI FOUR, newest first; the heir of UI THREE, whose blocks stay in handoffs/UI_THREE.md)
 
 *** COORDINATOR NOTE 12/7 (not a lane block), FOR UI TEN: VAMILY rule 582, Paolo: 'Why is this hurt shit so fucking large, why does it take any UI, no one gives a fuck' (the crew screen's HURT, STILL FIGHTING card). An injury becomes a small icon with its days left beside the man's health; one tap says it in one plain line; no panel, no boxes, no rule text, no clinic line. Do it before your round ends. ***
@@ -19,8 +6,47 @@ your gate, and push this fix to main ON ITS OWN before anything else. Then go on
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 453, 448, 452, 442(b), 441, 454(a), 402 as amended 11/7:
 # SMALLER, NEVER PAGES), then continue from the newest block below. FIGHT SCREEN 2 owns everything on the glass over the fight.
 
+UI FIFTEEN (ui-fifteen-01gkdyus, session_01GKDyusZ7LXa2v4DuHMD63J; VAMILY rule 597 with (f), ask rows 1037, 1041): 12/8 LATEST -- ALL THE UI
+IS A VHS TAPE, BUILT AND ON MAIN, NOT YET SEEN BY HIM. Research first (rule 556, 7fb018f03): records/BOHEMIA_UI_FIFTEEN_ALL_THE_UI_IS_A_VHS_TAPE_12_8_26.md
+(the camcorder/VCR on-screen display, what the tape does to a picture, the genre's craft, readable in the sun and 60 on a phone; s10 what was
+built, s11 the checks). BUILD 12/8b 00f5c1778, the VOTE card 797dc66f4. UI FOURTEEN pushed nothing (it was stopped minutes in).
+THE ONE IDEA: THE INTERFACE IS THE TAPE, THE WORLD IS THE EYE (DIRECTION's bible rule 8: nothing on the world, no full-screen layer).
+WHAT IS LIVE, each with its file:
+- THE STANDARD (slices/bohemia_ui_standard.css), THE TAPE section: the letter (--u-osd, --u-osd-edge, --u-osd-ghost, --u-osd-shadow), the lines
+  (--u-scan), the band (--u-band), the corners (--u-corners), the fringe, the grade, ONE TOKEN PER SURFACE (--u-tape-board, -key, -go, -dim,
+  -plate, -pocket, -pocket-full, -tray, -glass, -warnplate, -raise, -line), the pieces (.u-osd, .u-mark-rec, .u-mark-pause, .u-grade, .u-tear,
+  .u-track, .u-wob, .u-warn), the takes :root[data-tape=vcr|dub] (localStorage 'bohemia.tape' picks one; the default is the camcorder).
+- THE KIT (slices/bohemia_ui_materials.js): kit() and TAPE_OF draw every KIT_RULES piece from its tape token; KIT_INK/KIT_LIGHT the camera's ink
+  and white; the material variables tape pictures; wearStandard() links the standard on every kit page (the map and the shell had not);
+  the nine-slice table and the rendered party plate removed (partyPlate draws the tape plate from the standard's own colours).
+- THE TOP BAR: OSD counts, graded props, the clock's deck mark (tapeMark: REC while the phone says GOING, PAUSE while it says STOPPED: one
+  truth, BohemiaPhone.P.state()), the red warning plate, the tear on a change, the tracking line (tapeRoll: 9 to 16 s apart, 0.9 s, never
+  under MOTION: LESS / #bohmotion / reduce-motion / a hidden page).
+- THE SCREENS: the town, the crew screen and the fight's palettes point at the tape (--bg, --plate, --ink, --line ... with their old colour as
+  fallback); the perk tree a plate; a man's card (CARD_BG) the tape; the pockets (bohemia_ui_three_items.js) the tape's pit; the phone's
+  picture with lines and its keys graded (bohemia_phone.js); the settings' lit keys amber (bohemia_settings.js, bohemia_ui_no_scroll.js); the
+  map's labels and party plates (BOHEMIA_CITY_WORLD.html, partyPlate).
+- THE VOTE CARD ui-fifteen-all-the-ui-is-a-tape-12-8 (rule 580): A the camcorder (live), B the VCR's blue menu, C a copy of a copy, on the
+  game's own screens (records/target/ui15_vhs_12_8/THE_TAPE_THREE_TAKES.webp). Its thing is slices/bohemia_ui_standard.css: A LANE THAT EDITS
+  THE STANDARD WITHOUT CHANGING THE TAPE'S LOOK RUNS python3 tools/bohemia_vote_sort.py --snap ui-fifteen-all-the-ui-is-a-tape-12-8.
+  On his pick: B or C becomes the default by moving that take's tokens into :root (one place), and the card is consumed.
+- BEFORE AND AFTER at a phone upright, on its side and a laptop: records/target/ui15_vhs_12_8/BEFORE_AFTER_{PHONE,SIDE,LAPTOP}.webp.
+GATE ALL THE UI IS A TAPE (gates/all_the_ui_is_a_tape_gate.js, in the suite): 21/0 phone upright, green on its side and on a laptop; R8 the map
+holds 58.8 fps with a tracking line rolling (58.8 without). A slow phone (4x CPU) opens every town building as fast or faster than main.
+RETIRED: THE UI BELONGS TO THE WORLD (graveyard, post-mortem; red debt 361/293). RE-AIMED: SETTINGS IN OUR MATERIALS two legs.
+RED ON UNTOUCHED MAIN, NOT MINE, NAMED (record s11): THE STANDARD R4, THE PHONE (RELOAD is big), SETTINGS IN OUR MATERIALS' other six, THE TOP
+IS ONLY RESOURCES' road fight, THE DAYS ONCE (AUTO 19x20), TOP BAR (three, BohemiaMoneyWords), THE VOTE TAB GATE (WORLD 29's three cards' kind).
+NOT DONE, SAID PLAINLY: the title and the loading screen were already the camera feed (crashbox) and are left as they are, his font with them;
+the map's narrator line and the fight's ground are drawn into the world's own picture and are never taped; the phone's case is the phone.
+NEXT for the heir, in order: (1) what EYES finds on his phone (the tape at his glass 390 x 664, in the sun); (2) rule 592's bigger battery icons
+(OWED to ECONOMY/COOK): they sit in the batteries' box and wear --u-grade; (3) the words that still set their own warm colours on a board
+(the crew screen's .h/.ln #e2d3ab, the phone's feed #ddd2b6) could move to --u-osd/--u-osd-2 one file at a time; (4) the tear on the shops'
+prices when a buy lands (the bar has it; the stall does not yet).
+[bb Battle Brothers: one skin across every screen (the timber and metal of its dev blog) is what made its UI one game; ours is one tape]
+[analog horror: the camera's calm white letters and the red lamp, still recording, with nobody left to watch the tape]
+
 UI THIRTEEN (ui-thirteen-01gkdyuth, session_01GKDyuthHkazh6tw4Asm3cX, UI TEN's heir on the crew screen and the shops' compare this round;
-VAMILY rules 582 and 583): 12/7 LATEST -- TWO BUILDS, BUILT, NOT YET SEEN BY HIM: BUILD 12/7j ONE COMPARE IN THE SHOP (pushed alone first, the
+VAMILY rules 582 and 583): 12/7 -- TWO BUILDS, BUILT, NOT YET SEEN BY HIM: BUILD 12/7j ONE COMPARE IN THE SHOP (pushed alone first, the
 coordinator's note above, rule 583(e)) and BUILD 12/7l AN INJURY IS A SMALL MARK. Research first (rule 556, 74f2c8c33):
 records/BOHEMIA_UI_THIRTEEN_AN_INJURY_IS_A_SMALL_MARK_12_7_26.md and records/BOHEMIA_UI_THIRTEEN_ONE_COMPARE_IN_THE_SHOP_12_7_26.md
 (each with s5, the result, and its before-and-after board in records/target/). No VOTE card (rule 580: no look choice of his here).

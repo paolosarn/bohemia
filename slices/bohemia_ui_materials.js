@@ -1201,10 +1201,13 @@
     return { day: day, crew: crew, g: g, wh: wh };
   }
   /* THE TAPE (UI FIFTEEN, rule 597(c)): the deck's mark before DAY tells the truth: REC, the red lamp, while the clock runs; PAUSE, two
-     white bars, while it stands (the map's own speed: 0 on the pad, a road event's card, a fight's door) */
+     white bars, while it stands. The truth is the phone's own (bohemia_phone.js paintHome: GOING or STOPPED, from the map's
+     BohemiaPhone.P.state(): a speed over 0 and the party going), so the lamp and the phone never disagree */
   function tapeMark() {
-    var sp = null; try { sp = typeof window.__TRAVEL_SPEED === 'number' ? window.__TRAVEL_SPEED : (typeof TRAVEL_SPEED === 'number' ? TRAVEL_SPEED : null); } catch (_e) {}
-    return sp === 0 ? 'u-mark-pause' : 'u-mark-rec';
+    var run = null;
+    try { var P = window.BohemiaPhone && BohemiaPhone.P, st = P && P.state && P.state(); if (st) run = st.speed > 0 && st.going !== false; } catch (_e) {}
+    if (run === null) try { run = (typeof window.__TRAVEL_SPEED === 'number' ? window.__TRAVEL_SPEED : 1) > 0; } catch (_e) { run = true; }
+    return run ? 'u-mark-rec' : 'u-mark-pause';
   }
   /* THE TRACKING LINE (rule 597(c)): every 9 to 16 seconds a band rolls down the bar in 0.9 s and the pane sits a pixel off its line
      while it passes (transform only: the compositor carries it). Never while MOTION is LESS, the phone asks for less motion, or the
