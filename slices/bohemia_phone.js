@@ -647,7 +647,8 @@
       + '#bohphone .ear{position:absolute;left:45px;top:2px;width:34px;height:9px;z-index:9;pointer-events:none;image-rendering:auto}'
       + '#bohphone .scr{position:absolute;z-index:1;left:8px;top:13px;right:8px;bottom:16px;border-radius:7px;overflow:hidden;background:#0b0a08}'   /* in the case's hole, over the case */
       + '#bohphone .wall{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated}'
-      + '#bohphone .dim{position:absolute;inset:0;background:rgba(9,7,5,.46)}'
+      + '#bohphone .dim{position:absolute;inset:0;background:var(--u-scan,none),rgba(9,7,5,.46)}'   /* THE TAPE (UI FIFTEEN 12/8, rule 597(f)): the phone's picture has the tape's lines; its words the colour a pixel late */
+      + '#bohphone .scr{text-shadow:var(--u-osd-ghost)}'
       + '#bohphone .glass{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:.42;mix-blend-mode:screen;'
       +   'background:url(' + BASE + 'ui_kit/glass/c.png) -9px -21px/128px 128px}'
       + '#bohphone .stat{position:absolute;left:0;right:0;top:0;height:12px;z-index:6;display:flex;align-items:center;justify-content:space-between;'
@@ -699,7 +700,7 @@
       + '@keyframes bohNp{0%,16%{transform:translateX(0)}84%,100%{transform:translateX(var(--np-d,0px))}}'
       + '#bohphone .home{position:absolute;left:0;right:0;top:12px;bottom:0;z-index:2}'
       + '#bohphone .app{position:absolute;width:52px;height:56px;padding:0;margin:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;outline:none}'
-      + '#bohphone .app img{position:absolute;left:4px;top:0;width:44px;height:47px;image-rendering:auto;pointer-events:none}'
+      + '#bohphone .app img{position:absolute;left:4px;top:0;width:44px;height:47px;image-rendering:auto;pointer-events:none;filter:var(--u-grade)}'
       + '#bohphone .app .lab{position:absolute;left:-4px;right:-4px;top:47px;text-align:center;font-size:7px;letter-spacing:.5px;line-height:9px;color:#f1e4c4;text-shadow:0 1px 0 #000,0 0 3px #000;pointer-events:none}'
       + '#bohphone .app:active img{transform:translateY(1px)}'
       + '#bohphone .app.off{opacity:.45}'

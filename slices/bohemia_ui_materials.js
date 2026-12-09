@@ -1000,36 +1000,36 @@
     /* what you have and where, on one pane of glass darkened in its own pixels */
     + '#bmtb .g{display:flex;align-items:center;gap:10px;box-sizing:border-box;min-height:32px;padding:0 8px;background:#16130f var(--bm-glass-dk) center/cover;'
     +   'box-shadow:inset 0 1px 0 rgba(255,236,200,.18),0 1px 0 #000;border:1px solid #0d0a07;border-radius:0;flex:1 1 auto;min-width:0}'
-    + '#bmtb .s{display:inline-flex;align-items:center;gap:4px;color:#ffd98a;font-size:14px;white-space:nowrap;flex:0 0 auto}'
-    + '#bmtb .s img{display:block;width:20px;height:20px;image-rendering:pixelated}'
+    + '#bmtb .s{display:inline-flex;align-items:center;gap:4px;color:var(--u-osd,#f4f3ec);text-shadow:var(--u-osd-shadow);font-size:14px;white-space:nowrap;flex:0 0 auto}'
+    + '#bmtb .s img{display:block;width:20px;height:20px;image-rendering:pixelated;filter:var(--u-grade)}'   /* THE TAPE: the camera's white with its edge; the props worn like a tape */
     /* the six are his pack's props, whole, in a 32-point box (96 phone pixels: the pack's own floor, rule 105) */
     + '#bmtb .s.six img{width:32px;height:32px;object-fit:contain;image-rendering:pixelated} #bmtb .g{min-height:40px}'
     /* UI [the bottle next to the can] (rule 240): food is the can and the water bottle side by side, 125 by 96, so its box is wider */
     + '#bmtb .s.six[data-f=food] img{width:42px}'
     + '#bmtb .s.six i.hold{display:none;font-style:normal;font-size:10px;letter-spacing:.8px;color:#ddd2b8;margin-left:2px} #bmtb .g.held .s.six i.hold{display:inline}'
     + '@media (max-width:359px){#bmtb .s.six img{width:26px;height:26px} #bmtb .s.six[data-f=food] img{width:34px} #bmtb .g{gap:6px}}'
-    + '#bmtb .s b{font-weight:normal} #bmtb .s.none b{color:#ddd2b8} #bmtb .s.none img{opacity:.6}'
-    + '#bmtb .s b.low{color:#4a0a05;padding:3px 5px;background:#e2dac6 var(--bm-receipt) center/100% 100%;box-shadow:0 1px 0 #000}'
-    + '#bmtb .where{flex:0 1 auto;min-width:0;margin-left:auto;overflow:hidden;white-space:nowrap;font-size:11px;letter-spacing:1px;color:#f2e4c6}'
+    + '#bmtb .s b{font-weight:normal} #bmtb .s.none b{color:var(--u-osd-2,#ddd2b8)} #bmtb .s.none img{opacity:.6}'
+    + '#bmtb .s b.low{color:#fff;padding:3px 5px;background:var(--u-tape-warnplate,#c92a1a);box-shadow:0 1px 0 #000}'   /* THE TAPE: the red plate, white letters */
+    + '#bmtb .where{flex:0 1 auto;min-width:0;margin-left:auto;overflow:hidden;white-space:nowrap;font-size:11px;letter-spacing:1px;color:var(--u-osd,#f2e4c6)}'
     /* the two numbers (change 5): the batteries big, the nights beside them with the word, so a stranger reads 'nights left' */
-    + '#bmtb .s.bats b{font-size:16px;min-width:3ch} #bmtb .s.days b{font-size:16px} #bmtb .s.days i{font-style:normal;font-size:10px;letter-spacing:.8px;color:#ddd2b8;margin-left:2px}'
-    + '#bmtb .s.days.red i{color:#ff9a7e}'
+    + '#bmtb .s.bats b{font-size:16px;min-width:3ch} #bmtb .s.days b{font-size:16px} #bmtb .s.days i{font-style:normal;font-size:10px;letter-spacing:.8px;color:var(--u-osd-2,#ddd2b8);margin-left:2px}'
+    + '#bmtb .s.days.red i{color:var(--u-osd-red,#ff9a7e)}'
     /* the days on hold (rule 151(a)): the nights are off the glass until the pane is held (hovered with a mouse) */
     + '#bmtb .s.days.hold{display:none} #bmtb .g.held .s.days.hold{display:inline-flex}'
     + '#bmtb .g{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}'
     + '#bmtb .g.held{box-shadow:inset 0 1px 0 rgba(255,236,200,.18),inset 0 0 0 1px #f0c47e,0 1px 0 #000}'
     /* a win counting up where the number lives (change 6): the figure lit amber on the beat while it climbs */
-    + '#bmtb .s.bats.counting b{color:#120c06;padding:2px 5px;background:#e8bb62;box-shadow:inset 0 1px 0 #ffe2a0,inset 0 -2px 0 #8a5a1c,0 1px 0 #000}'
+    + '#bmtb .s.bats.counting b{color:#120c06;text-shadow:var(--u-osd-ink-ghost);padding:2px 5px;background:#e8bb62;box-shadow:inset 0 1px 0 #ffe2a0,inset 0 -2px 0 #8a5a1c,0 1px 0 #000}'
     + '#bmtb .s.bats.counting.down b{background:#d98a6e;box-shadow:inset 0 1px 0 #f6c2a8,inset 0 -2px 0 #6e2a12,0 1px 0 #000}'
     /* __A_SUPPLY_LANDS_ON_THE_BAR__ (ECONOMY THREE 11/26): the same plate on any supply that moved, laid around the figure (its
        padding given back by a margin) so the bar does not grow */
-    + '#bmtb .s.six.up:not(.bats) b,#bmtb .s.six.down:not(.bats) b{padding:2px 5px;margin:-2px -5px;color:#120c06;background:#e8bb62;box-shadow:inset 0 1px 0 #ffe2a0,inset 0 -2px 0 #8a5a1c,0 1px 0 #000}'
+    + '#bmtb .s.six.up:not(.bats) b,#bmtb .s.six.down:not(.bats) b{padding:2px 5px;margin:-2px -5px;color:#120c06;text-shadow:var(--u-osd-ink-ghost);background:#e8bb62;box-shadow:inset 0 1px 0 #ffe2a0,inset 0 -2px 0 #8a5a1c,0 1px 0 #000}'
     + '#bmtb .s.six.down:not(.bats) b{background:#d98a6e;box-shadow:inset 0 1px 0 #f6c2a8,inset 0 -2px 0 #6e2a12,0 1px 0 #000}'
     + '@media (max-width:359px){#bmtb .s.days i{display:none}}'
     /* CAMP EIGHT (rule 564(c)): each supply's days, small under its count, inside the pane's own height (the pane does not grow); red and
        a slow pulse, a red glow that comes and goes (two beats of 120, the words never dim) under the red line and at zero; still for a phone that asks for no motion */
-    + '#bmtb .s.six{position:relative} #bmtb .s.six i.dl{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:1px;font-style:normal;font-size:7.5px;line-height:1;letter-spacing:.3px;color:#ddd2b8;white-space:nowrap;pointer-events:none}'
-    + '#bmtb .s.six i.dl.low{color:#ff8a6a} #bmtb .s.six.warn i.dl,#bmtb .s.six.warn b.low{animation:bmLowPulse 1s ease-in-out infinite}'
+    + '#bmtb .s.six{position:relative} #bmtb .s.six i.dl{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:1px;font-style:normal;font-size:7.5px;line-height:1;letter-spacing:.3px;color:var(--u-osd-2,#ddd2b8);white-space:nowrap;pointer-events:none}'
+    + '#bmtb .s.six i.dl.low{color:var(--u-osd-red,#ff8a6a)} #bmtb .s.six.warn i.dl,#bmtb .s.six.warn b.low{animation:bmLowPulse 1s ease-in-out infinite}'
     + '#bmtb .g.held .s.six i.dl{visibility:hidden}'
     + '@keyframes bmLowPulse{0%,100%{filter:none}50%{filter:drop-shadow(0 0 3px #ff2a10) drop-shadow(0 0 1px #ff6a40)}} @media (prefers-reduced-motion:reduce){#bmtb .s.six.warn i.dl,#bmtb .s.six.warn b.low{animation:none}}'
     /* a phone under 360 points keeps every fact and drops only the cap's '/12' */
@@ -1058,15 +1058,23 @@
     + '@media (orientation:landscape) and (max-height:500px),(min-width:700px){#bmtb .r2 .gear{order:5}}'
     /* __THE_CLOCK_UP_TOP__ (UI FIVE 11/27, rule 487): the clock at the resources' pane's right end; upright on a phone the six's pictures
        a size smaller and the gaps tighter, so the day and the hour fit beside them on the one row (the band keeps its one height) */
-    + '#bmtb .s.clk{margin-left:auto;gap:5px;color:#f4e8cc}'
+    + '#bmtb .s.clk{margin-left:auto;gap:5px;color:var(--u-osd,#f4e8cc)}'
     + '#bmtb .s.clk img.dial{width:30px;height:18px;image-rendering:pixelated}'
     + '#bmtb .s.clk .ct{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1;gap:1px}'
-    + '#bmtb .s.clk .ct i{font-style:normal;font-size:9px;letter-spacing:.6px;color:#ddd2b8}'
-    + '#bmtb .s.clk .ct b{font-size:16px;letter-spacing:.5px;color:#ffd98a}'
-    + '#bmtb .s.clk.night .ct b{color:#b9c8e6}'
+    + '#bmtb .s.clk .ct i{font-style:normal;font-size:9px;letter-spacing:.6px;color:var(--u-osd-2,#ddd2b8);white-space:nowrap}'
+    + '#bmtb .s.clk .ct b{font-size:16px;letter-spacing:.5px;color:var(--u-osd,#ffd98a)}'
+    + '#bmtb .s.clk.night .ct b{color:var(--u-osd-night,#b9c8e6)}'
     + '@media (orientation:portrait) and (max-width:480px){#bmtb .s.six img{width:24px;height:24px} #bmtb .s.six[data-f=food] img{width:32px}'
     +   ' #bmtb .g,#bmtb .g:has(.s.clout.fol){gap:4px;padding-left:6px;padding-right:6px} #bmtb .s.six{gap:2px} #bmtb .s.clk img.dial{width:26px;height:16px} #bmtb .s.clk{gap:3px}}'
     /* ==== end __THE_TOP_IS_ONLY_RESOURCES__ ==== */
+    /* ==== THE TAPE ON THE BAR (UI FIFTEEN 12/8, VAMILY rule 597(c)(f); records/BOHEMIA_UI_FIFTEEN_ALL_THE_UI_IS_A_VHS_TAPE_12_8_26.md).
+       The board and the pane are the tape's picture (the kit, from THE STANDARD); every count is the camera's white with its edge; the
+       props graded; the clock the camcorder's stamp with the deck's mark before DAY (REC while the clock runs, PAUSE while it stands);
+       a count that changes tears once (0.42 s); a tracking line rolls down the bar now and then (tapeRoll, below). ==== */
+    + '#bmtb{position:relative}'
+    + '#bmtb .s.six.up b,#bmtb .s.six.down b{animation:u-tape-tear .42s steps(1,end) 1}'
+    + '#bmtb .s.clout.up b,#bmtb .s.clout.down b{animation:u-tape-tear .42s steps(1,end) 1,bmFolFlick 1.1s steps(1,end) 1}'
+    + '#bmtb .s.clout i{color:var(--u-osd-2,#ddd2b8);opacity:1}'
     + '';
   var TB_SHELL_CSS = 'html.bm-gear-in-bar #gearbtn{display:none!important}';
   /* EYES [eyes: mode button] (E23's driven crawl, records/BOHEMIA_EYES_E23_ROUND_2_A_DRIVEN_CRAWL_FINDS_THE_MODE_BUTTON_AT_40_9_27_26.md):
@@ -1183,7 +1191,7 @@
     if (f.day != null && f.min != null) {
       var hh = (((f.min / 60) | 0) % 24 + 24) % 24, mm = ((f.min % 60) + 60) % 60, nt = !(hh >= 6 && hh < 19), hm = (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
       g += '<span class="s clk' + (nt ? ' night' : '') + '" data-f="clock" data-day="' + f.day + '" data-min="' + f.min + '" role="img" aria-label="DAY ' + f.day + ', ' + hm + ', ' + (nt ? 'night' : 'day') + '">'
-        + '<img class="dial" alt="" src="' + tbDial(f.min) + '"><span class="ct"><i>DAY ' + f.day + '</i><b>' + hm + '</b></span></span>';
+        + '<img class="dial" alt="" src="' + tbDial(f.min) + '"><span class="ct"><i class="' + tapeMark() + '">DAY ' + f.day + '</i><b>' + hm + '</b></span></span>';
     }
     g += (f.place ? '<span class="where" data-f="place">' + f.place + '</span>' : '');
     /* ONE HUD: where you are, said once where it has room. The glass carries the six now (RUN TWO's wagon, rule 200), and on a
@@ -1191,6 +1199,32 @@
        and the gear (two short lines at most); on its side and from 700 wide it stays at the glass's right end */
     var wh = f.place ? '<span>' + f.place + '</span>' : '';
     return { day: day, crew: crew, g: g, wh: wh };
+  }
+  /* THE TAPE (UI FIFTEEN, rule 597(c)): the deck's mark before DAY tells the truth: REC, the red lamp, while the clock runs; PAUSE, two
+     white bars, while it stands (the map's own speed: 0 on the pad, a road event's card, a fight's door) */
+  function tapeMark() {
+    var sp = null; try { sp = typeof window.__TRAVEL_SPEED === 'number' ? window.__TRAVEL_SPEED : (typeof TRAVEL_SPEED === 'number' ? TRAVEL_SPEED : null); } catch (_e) {}
+    return sp === 0 ? 'u-mark-pause' : 'u-mark-rec';
+  }
+  /* THE TRACKING LINE (rule 597(c)): every 9 to 16 seconds a band rolls down the bar in 0.9 s and the pane sits a pixel off its line
+     while it passes (transform only: the compositor carries it). Never while MOTION is LESS, the phone asks for less motion, or the
+     page is off the glass; a page that is gone stops asking. */
+  function tapeStill() {
+    try { var S = window.top.BOHEMIA_SETTINGS; if (S && S.motion && S.motion()) return true; } catch (_e) {}
+    if (document.getElementById('bohmotion')) return true;
+    try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_e) { return false; }
+  }
+  function tapeRoll(root) {
+    if (!root || root.__roll) return; root.__roll = 1;
+    var tr = document.createElement('i'); tr.className = 'u-track'; tr.setAttribute('aria-hidden', 'true'); tr.appendChild(document.createElement('i')); root.appendChild(tr);
+    var next = function () { setTimeout(go, 9000 + Math.random() * 7000); };
+    var go = function () {
+      if (!root.isConnected) return;
+      if (document.hidden || tapeStill() || !root.offsetWidth) return next();
+      var g = root.querySelector('.g'); tr.classList.add('on'); if (g) g.classList.add('u-wob');
+      setTimeout(function () { tr.classList.remove('on'); if (g) g.classList.remove('u-wob'); next(); }, 950);
+    };
+    next();
   }
   function hudEsc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function hudLay(root, parts) {
@@ -1283,7 +1317,7 @@
     r2.innerHTML = '<div class="g" data-tb="g"></div>'   /* __THE_TOP_IS_ONLY_RESOURCES__ (rule 368): the gear at the resources' row's end, the presses' row gone */
       + '<span class="t gear" role="button" tabindex="0" aria-label="settings" data-f="gear"><img alt="" width="20" height="20" style="width:20px;height:20px" src="' + TB.gear + '"></span>';
     root.appendChild(r1); root.appendChild(r2);
-    host.classList.add('bmhost'); host.appendChild(root);
+    host.classList.add('bmhost'); host.appendChild(root); tapeRoll(root);
     /* the days on hold (rule 151(a)): a finger held on the batteries' pane shows the nights, let go and they go; a mouse
        shows them while it hovers (no focus hook: a phone focuses after the finger lifts, and the nights would stick) */
     var gp = r2.querySelector('.g'), hold = function (on) { if (gp.classList.contains('held') !== on) { gp.classList.toggle('held', on); TB.held = on; } };
@@ -1695,7 +1729,7 @@
      with the stars drawn; the gear and the bag as glass and cardboard pockets wearing the item icons; the level-up pick lit
      amber like the speed you are at, the perks as receipt tags; the hire cards the same card. The game's two faces, every
      word left-read, every pressed thing 44 points. */
-  var CARD_BG = 'linear-gradient(rgba(12,8,4,.32),rgba(12,8,4,.32)),#3a2c1e var(--bm-cardboard) 0 0/192px 192px';
+  var CARD_BG = 'var(--u-tape-board-plain,#3a2c1e)';   /* THE TAPE (UI FIFTEEN 12/8, rule 597(f)): a man's card is the tape's picture, the cardboard gone */
   /* ONE MAN'S CELL (UI ELEVEN 12/6/26, VAMILY rule 547, Paolo 12/6: 'why does it look like it's not meshing with the other UI we
      already have for picking characters'; records/BOHEMIA_UI_ELEVEN_ONE_WAY_TO_PICK_YOUR_MEN_12_6_26.md): the crew screen's line cell
      is the game's one picker for men. Its look is written ONCE, here, for every place that draws it: the crew screen's line
@@ -2376,36 +2410,33 @@
      KIT_CSS dresses every panel, button, bar and slot the player touches, on every screen this file is on; and the
      material variables are pointed at the rendered pictures, so anything not named still wears a rendered surface.
      ====================================================================================================== */
-  var KIT = { /* slices/ui_kit/kit.json, the numbers the cut wrote (ins = top, right, bottom with the lip, left, in points) */
-    tin: { ins: [12, 12, 14, 12], P: 64, r: 5 }, tin_dark: { ins: [12, 12, 14, 12], P: 64, r: 5 }, tin_amber: { ins: [12, 12, 14, 12], P: 64, r: 5 },
-    board: { ins: [14, 6, 8, 6], P: 192, r: 1.5 }, board_plain: { ins: [6, 6, 8, 6], P: 192, r: 1.5 }, receipt: { ins: [6, 6, 7, 6], P: 96, r: 0.6 },
-    glass: { ins: [8, 8, 10, 8], P: 128, r: 3 }, well: { ins: [11, 6, 9, 12], P: 48, r: 3 }, tray: { ins: [11, 6, 9, 12], P: 128, r: 3 },
-    well_full: { ins: [11, 6, 9, 12], P: 48, r: 3 } };
+  /* (the nine-slice table, KIT, went with the rendered surfaces: THE TAPE ON THE KIT, below) */
   var KIT_BASE = (function () {   /* absolute, from this file's own address, so a page in any folder or frame finds the kit */
     try { var s = document.currentScript && document.currentScript.src; if (s) return s.replace(/[^\/]*$/, '') + 'ui_kit/'; } catch (e) {}
     try { return new URL('ui_kit/', document.baseURI).href; } catch (e) {}
     return 'ui_kit/';
   })();
-  function kit(name, s, vary) {
-    var k = KIT[name]; s = s || 1;
-    var px = function (v) { return (Math.round(v * s * 100) / 100) + 'px'; };
-    var t = px(k.ins[0]), r = px(k.ins[1]), b = px(k.ins[2]), l = px(k.ins[3]), P = px(k.P), u = KIT_BASE + name + '/';
-    var L = [['tl', '0 0', l + ' ' + t, 'no-repeat'], ['tr', '100% 0', r + ' ' + t, 'no-repeat'], ['bl', '0 100%', l + ' ' + b, 'no-repeat'],
-      ['br', '100% 100%', r + ' ' + b, 'no-repeat'], ['t', l + ' 0', P + ' ' + t, 'repeat-x'], ['b', l + ' 100%', P + ' ' + b, 'repeat-x'],
-      ['l', '0 ' + t, l + ' ' + P, 'repeat-y'], ['r', '100% ' + t, r + ' ' + P, 'repeat-y'], ['c', l + ' ' + t, P + ' ' + P, 'repeat']];
-    if (vary) {   /* only the middle moves: a pocket's floor meets its walls and the wall's shadow, which hide the join */
-      L[8][1] = 'calc(' + l + ' - ' + px(k.P * vary[0]) + ') calc(' + t + ' - ' + px(k.P * vary[1]) + ')';
-      return 'background-position:' + L.map(function (x) { return x[1]; }).join(',') + '!important;';
-    }
-    var col = function (i) { return L.map(function (x) { return x[i]; }).join(','); };
-    return 'background-image:' + L.map(function (x) { return 'url(' + u + x[0] + '.png)'; }).join(',') + '!important;'
-      + 'background-position:' + col(1) + '!important;background-size:' + col(2) + '!important;background-repeat:' + col(3) + '!important;'
-      + 'background-color:transparent!important;background-origin:border-box!important;background-clip:border-box!important;'
-      + 'background-attachment:scroll!important;background-blend-mode:normal!important;border-color:transparent!important;'
-      + 'border-radius:' + px(k.r) + '!important;box-shadow:none!important;';
+  /* ==== THE TAPE ON THE KIT (UI FIFTEEN 12/8/26, VAMILY rule 597 with (f); research records/BOHEMIA_UI_FIFTEEN_ALL_THE_UI_IS_A_VHS_TAPE_12_8_26.md)
+     Paolo 12/7: 'I'm tired of it looking uninspiring, like on some bullshit cowboy shit'; 12/8: 'I want ALL the UI VHS style'.
+     The rendered tin, board, receipt and glass above WERE the cowboy look, and every screen wore them through this one function. Now
+     each piece draws from THE STANDARD's one token for its surface (slices/bohemia_ui_standard.css, THE TAPE): the same pieces on the
+     same selectors, the same boxes at the same sizes, the light where it was (a key stays light with dark letters: the OSD's inverted
+     bar; a board stays dark with light letters: the tape's picture). The scale is the old nine-slice's and no longer reads. The
+     rendered pictures stay on disk for what still reads them by name (the blood, the phone's own pieces, the spoils). ==== */
+  var TAPE_OF = { board: ['board', 'board-edge', 1], board_plain: ['board', 'board-edge', 1], board_bare: ['board-plain', 'board-edge', 1],
+    tin: ['key', 'key-edge', 2], tin_amber: ['go', 'key-edge', 2], tin_dark: ['dim', 'dim-edge', 1], receipt: ['plate', 'plate-edge', 2],
+    glass: ['glass', 'glass-edge', 1], well: ['pocket', 'pocket-edge', 0], well_full: ['pocket-full', 'pocket-edge', 0], tray: ['tray', 'tray-edge', 1],
+    warn: ['warnplate', 'key-edge', 3] };
+  function kit(name) {
+    var t = TAPE_OF[name] || TAPE_OF.board;
+    return 'background:var(--u-tape-' + t[0] + ')!important;box-shadow:var(--u-tape-' + t[1] + ')!important;border-color:transparent!important;'
+      + 'border-radius:var(--u-tape-r)!important;background-origin:border-box!important;background-clip:border-box!important;background-blend-mode:normal!important;'
+      /* the letters on it: light ones wear the camera's edge and its colour ghost, dark ones a faint ghost of their own (inherited, so a
+         word that says its own shadow keeps it) */
+      + (t[2] === 1 ? 'text-shadow:var(--u-osd-shadow);' : t[2] === 2 ? 'text-shadow:var(--u-osd-ink-ghost);' : t[2] === 3 ? 'color:#fff!important;text-shadow:0 1px 0 rgba(0,0,0,.55)!important;' : '');
   }
   var KIT_SHADOW = 'filter:drop-shadow(2px 1px 0 rgba(10,6,3,.6))!important;';   /* the sun is up and to the left: a hard shadow down and right */
-  var KIT_INK = 'color:#1f1710!important;text-shadow:none!important;', KIT_LIGHT = 'color:#f2e4c6!important;text-shadow:0 1px 0 #000!important;';
+  var KIT_INK = 'color:var(--u-osd-ink)!important;text-shadow:var(--u-osd-ink-ghost)!important;', KIT_LIGHT = 'color:var(--u-osd)!important;text-shadow:var(--u-osd-shadow)!important;';   /* THE TAPE: the camera's ink and its white */
   var KIT_FACE = 'font-family:"BohemiaCasing",ui-sans-serif,sans-serif!important;font-weight:400!important;letter-spacing:.8px!important;';
   /* [piece, scale, selectors, what else]: every selector sits under html[data-kit] body, so it outranks the rule it dresses */
   var KIT_RULES = [
@@ -2421,7 +2452,7 @@
     ['tin', 0.75, ['#bmtb .t', '#menubar #bmtb #notebtn', '#bmtb #notebtn', '#bmtimes'], KIT_SHADOW],
     ['tin_amber', 0.75, ['#menubar #bmtb #notebtn.on', '#bmtb #notebtn.on'], KIT_SHADOW],
     ['tray', 0.85, ['#bmtb .g'], ''],
-    ['receipt', 0.5, ['#bmtb .s b.low'], ''],
+    ['warn', 0.5, ['#bmtb .s b.low'], ''],   /* THE TAPE: a count running out stands on the red plate, louder than the tape */
     ['tin_dark', 0.6, ['#speedpad .sp'], KIT_SHADOW + KIT_LIGHT],
     ['tin_amber', 0.6, ['#speedpad .sp.now'], KIT_SHADOW + 'color:#120c06!important;text-shadow:none!important;'],
     /* THE SETTLEMENT: its header and its sheet are board, CREW and LEAVE tin, what he sells printed, the slots pockets */
@@ -2507,7 +2538,10 @@
     'html[data-bm-settle] #leave', '#sheet #close', 'html[data-bm-roster] #done', '#front:not([data-look="just-the-font"]) #newco .row button', '#setcard .setbtn', '#noterow .nb'];
   function kitCSS() {
     var pre = 'html[data-kit] body ', out = [];
-    var tape = 'url(' + KIT_BASE + 'tape/tape.png)', rec = 'url(' + KIT_BASE + 'receipt/c.png)', card = 'url(' + KIT_BASE + 'board_plain/c.png)', gl = 'url(' + KIT_BASE + 'glass/c.png)';
+    /* THE TAPE: anything that names a material by its variable (the bar's cardboard, a printed slip, a pane of glass) gets the tape's
+       picture or its printed plate, each one image with its scan lines in it (a variable stands for one layer) */
+    var tape = 'url(' + KIT_BASE + 'tape/tape.png)', rec = 'repeating-linear-gradient(to bottom,var(--u-tape-plate-hi) 0 2px,var(--u-tape-plate-lo) 2px 3px)',
+      card = 'repeating-linear-gradient(to bottom,var(--u-tape-hi) 0 2px,var(--u-tape-black) 2px 3px)', gl = card;
     out.push('html[data-kit]{--mat-tape:' + tape + '!important;--bm-tape:' + tape + '!important;--set-tape:' + tape + '!important;'
       + '--mat-receipt:' + rec + '!important;--bm-receipt:' + rec + '!important;--set-rec:' + rec + '!important;'
       + '--mat-cardboard:' + card + '!important;--bm-cardboard:' + card + '!important;--bm-cardboard-dk:' + card + '!important;--set-card:' + card + '!important;'
@@ -2515,20 +2549,29 @@
     KIT_RULES.forEach(function (rl) {
       var sel = rl[2].map(function (x) { return x.indexOf('html[') === 0 ? x.replace(/^html(\[[^\]]+\])/, 'html[data-kit]$1 body') : pre + x; }).join(',');
       if (!rl[1]) { out.push(sel + '{' + KIT_FACE + '}'); return; }
-      out.push(sel + '{' + kit(rl[0], rl[1]) + (rl[3] || '') + '}');
-      /* a grid of pockets: every slot's floor is cut from another part of the same glass */
-      if (/^well/.test(rl[0])) [[3, 1, [0.37, 0.61]], [3, 2, [0.71, 0.23]], [5, 3, [0.13, 0.47]], [7, 4, [0.55, 0.83]]].forEach(function (v) {
-        out.push(rl[2].map(function (x) { return (x.indexOf('html[') === 0 ? x.replace(/^html(\[[^\]]+\])/, 'html[data-kit]$1 body') : pre + x) + ':nth-child(' + v[0] + 'n+' + v[1] + ')'; }).join(',')
-          + '{' + kit(rl[0], rl[1], v[2]) + '}');
-      });
+      out.push(sel + '{' + kit(rl[0]) + (rl[3] || '') + '}');
     });
     out.push(KIT_PRESS.map(function (x) { return (x.indexOf('html[') === 0 ? x.replace(/^html(\[[^\]]+\])/, 'html[data-kit]$1 body') : pre + x) + ':active'; }).join(',')
       + '{translate:1px 1px;filter:none!important}');
     out.push(NOTE_KIT_CSS);
     return out.join('\n');
   }
+  /* THE TAPE lives in THE STANDARD: every page the kit is on wears it (the map, the shell with the phone and the settings did not link it) */
+  var STD_HREF = KIT_BASE.replace(/ui_kit\/$/, '') + 'bohemia_ui_standard.css';
+  function wearStandard() {
+    if (document.querySelector('link[href*="bohemia_ui_standard.css"]')) return;
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = STD_HREF; l.id = 'u-standard';
+    (document.head || document.documentElement).appendChild(l);
+  }
+  /* THE TAKES (rule 580): A the camcorder (the default), B 'vcr' the deck's blue menu, C 'dub' a copy of a copy; one key, every page */
+  var TAPE_TAKES = { vcr: 1, dub: 1 };
+  function tapeTake(root) {
+    var t = null; try { t = localStorage.getItem('bohemia.tape'); } catch (e) {}
+    if (TAPE_TAKES[t]) root.setAttribute('data-tape', t); else root.removeAttribute('data-tape');
+  }
   function dressKit() {
     var root = document.documentElement;
+    wearStandard(); tapeTake(root);
     if (document.getElementById('sbody') && !root.hasAttribute('data-bm-settle')) root.setAttribute('data-bm-settle', '');
     if (!document.getElementById('bm-kit')) {
       var st = document.createElement('style'); st.id = 'bm-kit'; st.textContent = kitCSS();
@@ -3058,27 +3101,23 @@
   }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  /* ---- THE PARTY PLATE (change 3): a tin tag on the flag, drawn into the map's own canvas ---- */
-  var PLATE = { img: {}, cache: {} };
-  var PLATE_WORD = ['', 'EASY', 'EVEN', 'BAD ODDS'], PLATE_INK = ['#1f1710', '#1f1710', '#7a4a08', '#7a140c'];
-  function plateImg(piece, part) { var k = piece + '/' + part, im = PLATE.img[k];
-    if (!im) { im = PLATE.img[k] = new Image(); im.onload = function () { try { if (typeof window.render === 'function') window.render(); } catch (e) {} }; im.src = KIT_BASE + k + '.png'; }
-    return im.complete && im.naturalWidth ? im : null; }
-  /* the nine pieces laid at s points a texel (corners kept, edges and middle repeated by their period), red when he is hunted */
-  function plateSlab(piece, w, h, s, red, dpr) {
-    var key = piece + w + 'x' + h + (red ? 'r' : '') + dpr, c = PLATE.cache[key]; if (c) return c;
-    var K = KIT[piece], parts = ['tl', 't', 'tr', 'l', 'c', 'r', 'bl', 'b', 'br'], im = {};
-    for (var i = 0; i < parts.length; i++) { im[parts[i]] = plateImg(piece, parts[i]); if (!im[parts[i]]) return null; }
+  /* ---- THE PARTY PLATE (change 3): a tag on the flag, drawn into the map's own canvas ---- */
+  /* THE TAPE (UI FIFTEEN 12/8, rule 597(f)): the tag is the OSD's inverted bar, the same as a key: the tape's light plate from THE
+     STANDARD's own colours (--u-tape-key-hi, --u-tape-key-lo: a take swaps them), its scan lines, the colour bleeding off its sides,
+     the pressed foot; red when he is hunted. Drawn once per size and kept (the map draws on demand) */
+  var PLATE = { cache: {} };
+  var PLATE_WORD = ['', 'EASY', 'EVEN', 'BAD ODDS'], PLATE_INK = ['#111114', '#111114', '#7a4a08', '#7a140c'];
+  function plateSlab(w, h, red, dpr) {
+    var cs = null; try { cs = getComputedStyle(document.documentElement); } catch (e) {}
+    var hi = (cs && cs.getPropertyValue('--u-tape-key-hi').trim()) || '#f1f0ea', lo = (cs && cs.getPropertyValue('--u-tape-key-lo').trim()) || '#d5d3ca';
+    var key = w + 'x' + h + (red ? 'r' : '') + dpr + hi + lo, c = PLATE.cache[key]; if (c) return c;
     c = document.createElement('canvas'); c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
-    var x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.scale(dpr, dpr);
-    var t = K.ins[0] * s, r = K.ins[1] * s, b = K.ins[2] * s, l = K.ins[3] * s, P = K.P * s;
-    var tile = function (img, x0, y0, ww, hh, rx, ry) { for (var yy = y0; yy < y0 + hh; yy += (ry ? P : hh)) for (var xx = x0; xx < x0 + ww; xx += (rx ? P : ww)) {
-      var cw = rx ? Math.min(P, x0 + ww - xx) : ww, ch = ry ? Math.min(P, y0 + hh - yy) : hh;
-      x.drawImage(img, 0, 0, img.naturalWidth * (cw / (rx ? P : ww)), img.naturalHeight * (ch / (ry ? P : hh)), xx, yy, cw, ch); } };
-    tile(im.c, l, t, w - l - r, h - t - b, true, true);
-    tile(im.t, l, 0, w - l - r, t, true, false); tile(im.b, l, h - b, w - l - r, b, true, false);
-    tile(im.l, 0, t, l, h - t - b, false, true); tile(im.r, w - r, t, r, h - t - b, false, true);
-    x.drawImage(im.tl, 0, 0, l, t); x.drawImage(im.tr, w - r, 0, r, t); x.drawImage(im.bl, 0, h - b, l, b); x.drawImage(im.br, w - r, h - b, r, b);
+    var x = c.getContext('2d'); x.scale(dpr, dpr);
+    var lg = x.createLinearGradient(0, 0, 0, h); lg.addColorStop(0, hi); lg.addColorStop(1, lo); x.fillStyle = lg; x.fillRect(2, 0, w - 4, h);
+    x.fillStyle = 'rgba(12,14,24,.08)'; for (var y = 2; y < h; y += 3) x.fillRect(2, y, w - 4, 1);   /* a scan line every third point */
+    x.fillStyle = 'rgba(0,0,0,.24)'; x.fillRect(2, h - 2, w - 4, 2);   /* the pressed foot */
+    x.fillStyle = 'rgba(255,52,64,.30)'; x.fillRect(w - 2, 0, 2, h);   /* the colour a pixel late, off its right side */
+    x.fillStyle = 'rgba(48,206,255,.24)'; x.fillRect(1, 0, 1, h);
     if (red) { x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(150,40,22,.55)'; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'source-over'; }
     return (PLATE.cache[key] = c);
   }
@@ -3098,11 +3137,11 @@
     var low = String(I.going || '') + (I.hunt && typeof I.blocks === 'number' ? ' · ' + I.blocks + (I.blocks === 1 ? ' BLOCK' : ' BLOCKS') : '');   /* WORDS [eyes: one blocks], rule 150 */
     g.save(); g.font = '12px ' + face; var wTop = g.measureText(top).width, wWord = g.measureText(word).width; g.font = '9px ' + face; var wLow = g.measureText(low).width;
     var row1 = 10 + 3 + wTop + 6 + (I.skulls | 0) * 8 + 4 + wWord, w = Math.ceil(Math.max(row1, wLow) + 16), h = 34;
-    var slab = plateSlab('tin', w, h, 0.5, !!I.hunt, dpr); if (!slab) { g.restore(); return false; }
+    var slab = plateSlab(w, h, !!I.hunt, dpr);
     var cw = (window.CVW || g.canvas.width / dpr), lx = Math.round(Math.max(2, Math.min(cw - w - 2, P.sx - w / 2))), ly = Math.round(P.cy - h - 4);
     g.globalAlpha = 1; g.drawImage(plateShade(slab), lx + 2, ly + 1, w, h);   /* the hard shadow, down and right from the one sun */
     g.drawImage(slab, lx, ly, w, h);
-    var ink = I.hunt ? '#3a0a04' : '#1f1710', x0 = lx + 8, y0 = ly + 5;
+    var ink = I.hunt ? '#3a0a04' : '#111114', x0 = lx + 8, y0 = ly + 5;
     plateMan(g, x0, y0 + 1, ink); g.font = '12px ' + face; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = ink; g.fillText(top, x0 + 13, y0 + 10);
     var kx = x0 + 13 + wTop + 6; for (var s = 0; s < (I.skulls | 0); s++) plateSkull(g, kx + s * 8, y0 + 3, PLATE_INK[Math.min(3, I.skulls | 0)]);
     g.fillStyle = PLATE_INK[Math.min(3, I.skulls | 0)]; g.fillText(word, kx + (I.skulls | 0) * 8 + 4, y0 + 10);
@@ -3123,8 +3162,6 @@
         var f1 = L('first_pay'), sec = tenSecond(); if (f1 && sec) say({ id: 'first_pay', kind: 'teach', once: true, who: sec, line: f1.line, prio: 1, ttl: f1.ttl || 90 });
         window.__JOB_PAY_SAID = { id: d.job.id, paid: d.paid, of: d.of, line: l ? fill(l.line, { pay: d.paid }) : null }; } catch (e) {} });
     voiceLines(); voiceFaces();
-    /* the tag's nine pieces are fetched now, so the first plate he asks for is already tin (the map draws on demand) */
-    ['tl', 't', 'tr', 'l', 'c', 'r', 'bl', 'b', 'br'].forEach(function (k) { plateImg('tin', k); });
     setInterval(tenTick, 125);
   }
   /* UI [portrait menu] in the settlement: RUN TWO's CREW is already the same door (engine/bohemia_crew_door.js). His face on it
@@ -3554,7 +3591,7 @@
   }
   /* ==== /__HIS_WEIGHT_IS_A_PICTURE__ ==== */
 
-  window.BohemiaMaterials = { apply: apply, kit: kit, KIT: KIT, dressKit: dressKit, partyPlate: partyPlate, ten: TEN, cardboard: cardboard, tape: tape, receipt: receipt, glass: glass, cardedge: cardedge, mark: mark, SKIN: SKIN,
+  window.BohemiaMaterials = { apply: apply, kit: kit, dressKit: dressKit, partyPlate: partyPlate, ten: TEN, cardboard: cardboard, tape: tape, receipt: receipt, glass: glass, cardedge: cardedge, mark: mark, SKIN: SKIN,
     startScreen: startScreen, dressFrontDoor: dressFrontDoor, frontJustTheFont: frontJustTheFont, groundBare: groundBare, settleTag: settleTag, dressSettlement: dressSettlement,
     manCellCss: manCellCss, MAN_CELLS: MAN_CELLS,
     itemIcon: itemIcon, itemFromRow: itemFromRow, statIcon: statIcon, STAT_ICONS: STAT_ICONS, SIX: SIX, packIcon: packIcon, supplyCounts: supplyCounts, OBJECTS: OBJECTS, supplyIcon: supplyIcon, dressMapBar: dressMapBar, topBar: topBar, topBarFacts: tbFacts, hudParts: hudParts, hudScreen: function () { return HUD.screen; }, hudNoteOpen: hudNoteOpen, fightNoTop: fightNoTop, dressPhone: dressPhone, dressRoster: dressRoster, dressPosts: dressPosts, drawStars: drawStars, stars: stars,

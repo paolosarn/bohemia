@@ -9313,13 +9313,6 @@ GATES = [
      "the client pays with his face and the laid-up man shows his days; nightfall is the day's tally said by his second. THE BENCH: the sixty-second hold by the clock, no face no line, once is once, a credit counts, "
      "the plate's ink 4.5 to 1 on its tin and the hunters' tag red, the words twelve or fewer and draft, his face on the crew tag opens his company. Planted: every leg bent at its own number, "
      "and two defects served in the source (the hold removed, the count made a jump).", True),
-    ('THE UI BELONGS TO THE WORLD', ['node', 'gates/the_ui_belongs_to_the_world_gate.js'],
-     "UI gate, 10/23, row [the UI the Crashbox way] (rule 130(b), Paolo 10/23: 'the UI kind of still sucks, it doesn't look as elevated as the Crashbox style'; 121(g); the 9/20 rule ALL THE UI LOOKS 3-D). "
-     "THE KIT ON DISK: the pieces the materials lay are the pieces tools/bohemia_ui_crashbox_kit.py cut (slices/ui_kit/kit.json), number for number; nine pictures a piece at the cut's sizes; "
-     "the middle and the edges repeat without a seam (the step across the wrap against the steps inside and between far lines); every piece rendered the rig's way (Cycles, the guide's samples and fill, one sun at the calibrated 155.4). "
-     "ON THE REAL SURFACE, his phone upright: the fight, the settlement, the crew screen, the settings and the map each wear their pieces (board, tin, olive, amber, paper, pockets, trays); "
-     "nothing changes a box's size or place with the kit on and off; every picture loads; every word on a kit piece 4.5 to 1 plain and in the sun; "
-     "THE FRONT SCREEN HE LOVED IS LEFT ALONE (pixel for pixel with the kit on and off); four planted defects caught (a number off by one, a seamed middle, a dressed thing that grows, the front screen worn).", True),
     ('THE FACE IS THE BODYS FACE', ['python3', 'gates/the_face_is_the_bodys_face_gate.py'],
      "PORTRAIT gate, 10/19, row [the face is the body's face] (rule 120(d)). PAOLO 10/18: 'the portraits don't look like the people... Black people looking like white people.' MEASURED: the 64 px face of each of the 26 fight people wears the skin the game's one skin mechanism gives them (NPC_FACTORY), and 25 of 26 BODIES are painted in the player's own porcelain (famPaintBody swaps the worn list, the dials, the age and the face for the stroke, never the skin); the settlement street's 25 the same. The starred crew faces were coloured by eye and came out one orange brown. The gate reads every face beside its body off the pixels against records/target/portrait/BOHEMIA_THE_SKIN_OF_RECORD.json (the factory, read; nothing chosen): the record against the shipped face, every body sheet against the record (RED until CHARACTER [one skin, one person] puts the person's skin on the stroke and the sheets are baked again), every starred face's PAINT through its own mask with the rig's measured light taken out, the hair against the body's cut ramp (the 9/20 gate's ruler); three mutations prove it bites. Red at registration on the bodies, honestly, 1 s", False),
     ('WHAT A MAN HOLDS', ['python3', 'gates/what_a_man_holds_gate.py'],
@@ -11600,6 +11593,17 @@ GATES = [
      "PLANTED; R1-R5 ON THE REAL GLASS: the bare town at 390 x 844 and 1366 x 768, every building opened by a finger: every word in our three faces, the "
      "frame's own words on the scale, the laptop x1.2, each sheet's off-scale, under-floor and short-press counts only shrink, planted "
      "(records/BOHEMIA_UI_LEAD_ONE_THE_STANDARD_12_6_26.md). About 1.5 min (--static under 1 s)", True),
+    ('ALL THE UI IS A TAPE', ['node', 'gates/all_the_ui_is_a_tape_gate.js'],
+     "UI FIFTEEN gate, 12/8 (VAMILY rule 597 with (f), Paolo 12/8: 'I don't just want the top bar VHS style, I want ALL the UI VHS style'; research "
+     "records/BOHEMIA_UI_FIFTEEN_ALL_THE_UI_IS_A_VHS_TAPE_12_8_26.md). ON DISK: T1 THE STANDARD carries the tape (the camera's letter, its edge and colour "
+     "ghost, the scan lines, the surfaces, the REC and PAUSE marks, the grade, the tear, the tracking line, the three takes); T2 the kit draws every piece "
+     "from a --u-tape- token, no nine-slice picture laid; T3 the world is never taped (DIRECTION's bible rule 8), planted; T4 the moving parts stop under "
+     "reduce-motion and MOTION: LESS, nine seconds or more apart. ON THE REAL GLASS, the demo through the door at a phone upright, on its side and a laptop: "
+     "R1 the bar is the tape (planted), R2 every word on it whole and no two counts overlapping, R3 the stall and the smith wear the tape and no rendered "
+     "kit picture (planted), R4 every word 4.5 to 1 plain and in the sun, R5 nothing changes a box with the tape on and off, R6 the crew screen's tree and "
+     "the settings, R7 MOTION: LESS stops the tracking line and the tear (and FULL rolls one), R8 the map's frame rate while a line rolls. "
+     "Carries the two legs of THE UI BELONGS TO THE WORLD that rule 597(f) left standing (graveyard/POSTMORTEM_THE_UI_BELONGS_TO_THE_WORLD_RETIRED_12_8_26.txt). "
+     "About 5 min (--static under 1 s; --profile phone|side|laptop)", True),
     ('THE BIG SWING, AND HIS LEVELS', ['node', 'gates/the_big_swing_gate.js'],
      "COMBAT THIRTEEN gate 12/6, VAMILY rules 551 (with (g)) and 562 (Paolo 12/6: \"my guy with the claymore... doesn't even in auto combat try "
      "to line himself up to hit more than one person\"; \"the player that I started with is taking forever to get past level 5\"); record "

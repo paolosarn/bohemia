@@ -171,6 +171,142 @@
 .u-star{ width:var(--u-star); height:var(--u-star); flex:0 0 var(--u-star); image-rendering:pixelated;
   background:var(--bm-mark-star, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges' fill='%23d9a85a'%3E%3Crect x='3' y='0' width='1' height='1'/%3E%3Crect x='3' y='1' width='1' height='1'/%3E%3Crect x='0' y='2' width='1' height='1'/%3E%3Crect x='1' y='2' width='1' height='1'/%3E%3Crect x='2' y='2' width='1' height='1'/%3E%3Crect x='3' y='2' width='1' height='1'/%3E%3Crect x='4' y='2' width='1' height='1'/%3E%3Crect x='5' y='2' width='1' height='1'/%3E%3Crect x='6' y='2' width='1' height='1'/%3E%3Crect x='1' y='3' width='1' height='1'/%3E%3Crect x='2' y='3' width='1' height='1'/%3E%3Crect x='3' y='3' width='1' height='1'/%3E%3Crect x='4' y='3' width='1' height='1'/%3E%3Crect x='5' y='3' width='1' height='1'/%3E%3Crect x='2' y='4' width='1' height='1'/%3E%3Crect x='3' y='4' width='1' height='1'/%3E%3Crect x='4' y='4' width='1' height='1'/%3E%3Crect x='1' y='5' width='1' height='1'/%3E%3Crect x='2' y='5' width='1' height='1'/%3E%3Crect x='4' y='5' width='1' height='1'/%3E%3Crect x='5' y='5' width='1' height='1'/%3E%3Crect x='0' y='6' width='1' height='1'/%3E%3Crect x='1' y='6' width='1' height='1'/%3E%3Crect x='5' y='6' width='1' height='1'/%3E%3Crect x='6' y='6' width='1' height='1'/%3E%3C/svg%3E")) center/contain no-repeat }
 
+/* ==========================================================================
+   THE TAPE. UI FIFTEEN, 12/8/26. VAMILY rule 597 with (f): ALL THE UI IS A VHS TAPE.
+   Paolo 12/7: 'make it look like it's some VHS recording bullshit, bro. Honestly I'm tired of it looking uninspiring, like on
+   some bullshit cowboy shit... you can edit them or filter them, color or whatever'. 12/8: 'I don't just want the top bar VHS
+   style, I want ALL the UI VHS style, so do your research, don't disappoint me.'
+   Research first (rule 556): records/BOHEMIA_UI_FIFTEEN_ALL_THE_UI_IS_A_VHS_TAPE_12_8_26.md.
+
+   THE ONE IDEA: THE INTERFACE IS THE TAPE, THE WORLD IS THE EYE. Everything he presses and reads is the camera's own screen:
+   the black of a tape (never quite black), white blocky letters with a black edge (a camcorder's character chip), the colour
+   riding a pixel or two right of the letter, scan lines, the torn band at the foot of a picture, the viewfinder's corner marks,
+   now and then a tracking line rolling through, a short tear when a number changes. The map, the fight's ground and the
+   people are never taped (DIRECTION's bible rule 8, DIEGETIC OR DEAD: nothing sits on the lens): the tape lives on the UI's
+   own surfaces, as background layers and letter shadows, never as a full-screen filter.
+
+   HOW A SCREEN WEARS IT: nothing to do. The kit (slices/bohemia_ui_materials.js KIT_RULES) dresses every board, key, plate and
+   pocket from the surface tokens below (--u-tape-board, --u-tape-key, ...), and every page with the kit links this file. A
+   screen drawing a new thing uses the .u- pieces, or the tokens: --u-osd (the letter), --u-osd-shadow (its edge and colour
+   ghost), --u-scan (the lines), --u-tape-* (the surfaces).
+   THE LIGHT STAYS WHERE IT WAS: a light key stays light with dark letters (the OSD's inverted bar), a dark board stays dark with
+   light letters. No word changes size, no box changes size; daylight reads as before (rule 30, rule 73).
+   THE MOVING PARTS (the tracking roll, the tear on a change) stop with MOTION: LESS in the settings (the shell's #bohmotion) and
+   with the phone's own reduce-motion; nothing moves by itself more than once in nine seconds; nothing blinks (WCAG 2.3.1).
+   THE TAKES (rule 580): :root[data-tape="vcr"] the VCR's blue menu, :root[data-tape="dub"] a copy of a copy. The default is
+   the camcorder.
+   ========================================================================== */
+:root{
+  /* the picture */
+  --u-tape-black:#0f1013;              /* a tape's black is lifted and a hair cold, never #000 */
+  --u-tape-hi:#1a1b20;                 /* the top of a board's picture */
+  --u-tape-pit:#08090b;                /* a pocket */
+  --u-tape-pit-full:#121318;
+  --u-tape-pit-tray:#0c0d10;          /* the pane a count sits in */
+  --u-tape-key-hi:#f1f0ea; --u-tape-key-lo:#d5d3ca;      /* the inverted bar: what you press */
+  --u-tape-go-hi:#f8cb5e;  --u-tape-go-lo:#dc9c2c;       /* the one thing to do, and what is picked */
+  --u-tape-dim-hi:#23242a; --u-tape-dim-lo:#16171b;      /* the quiet key */
+  --u-tape-plate-hi:#ecebe4; --u-tape-plate-lo:#dcdad1;  /* a printed plate */
+  --u-tape-warn:#c92a1a;               /* the plate a warning stands on: loud */
+  /* the letters: the camera's white, its edge, the colour a pixel late */
+  --u-osd:#f4f3ec;
+  --u-osd-2:#c9c6bb;                   /* a tag on the tape */
+  --u-osd-ink:#111114;                 /* letters on the inverted bar */
+  --u-osd-red:#ff5236;                 /* REC, and a count running out */
+  --u-osd-night:#bcd0f0;
+  --u-osd-edge:1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000;
+  --u-osd-ghost:2px 0 0 rgba(255,46,72,.34),-2px 0 0 rgba(40,200,255,.24);
+  --u-osd-shadow:var(--u-osd-edge),var(--u-osd-ghost);
+  --u-osd-ink-ghost:1px 0 0 rgba(214,30,52,.20),-1px 0 0 rgba(0,150,220,.16);
+  /* the tape's marks, drawn in CSS (no picture, no filter): a scan line every third pixel, the head-switching band at a
+     picture's foot, the viewfinder's corners, the colour bleeding off an edge, an icon's grade */
+  --u-scan-a:.26;
+  --u-scan:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,var(--u-scan-a)) 2px 3px);
+  --u-scan-lite:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(12,14,24,.08) 2px 3px);
+  --u-band:repeating-linear-gradient(90deg,rgba(236,240,255,.24) 0 9px,transparent 9px 13px,rgba(236,240,255,.10) 13px 31px,transparent 31px 37px,rgba(236,240,255,.19) 37px 41px,transparent 41px 59px,rgba(236,240,255,.07) 59px 83px,transparent 83px 97px) left bottom/100% 4px no-repeat;
+  --u-corner:rgba(244,243,236,.72);
+  --u-corners:linear-gradient(var(--u-corner),var(--u-corner)) left 4px top 4px/10px 2px no-repeat,linear-gradient(var(--u-corner),var(--u-corner)) left 4px top 4px/2px 10px no-repeat,
+    linear-gradient(var(--u-corner),var(--u-corner)) right 4px top 4px/10px 2px no-repeat,linear-gradient(var(--u-corner),var(--u-corner)) right 4px top 4px/2px 10px no-repeat,
+    linear-gradient(var(--u-corner),var(--u-corner)) left 4px bottom 6px/10px 2px no-repeat,linear-gradient(var(--u-corner),var(--u-corner)) left 4px bottom 6px/2px 10px no-repeat,
+    linear-gradient(var(--u-corner),var(--u-corner)) right 4px bottom 6px/10px 2px no-repeat,linear-gradient(var(--u-corner),var(--u-corner)) right 4px bottom 6px/2px 10px no-repeat;
+  --u-fringe:2px 0 0 rgba(255,52,64,.30),-1px 0 0 rgba(48,206,255,.24);
+  --u-grade:saturate(.7) contrast(1.08) drop-shadow(1.5px 0 0 rgba(255,46,72,.42)) drop-shadow(-1px 0 0 rgba(40,200,255,.3));
+  /* THE SURFACES the kit wears (one background shorthand and one edge each) */
+  --u-tape-board:var(--u-corners),var(--u-band),var(--u-scan),linear-gradient(var(--u-tape-hi),var(--u-tape-black));
+  --u-tape-board-plain:var(--u-band),var(--u-scan),linear-gradient(var(--u-tape-hi),var(--u-tape-black));
+  --u-tape-board-edge:inset 0 1px 0 rgba(244,243,236,.10),inset 0 -1px 0 #000;
+  --u-tape-tray:var(--u-scan),linear-gradient(var(--u-tape-pit-tray),var(--u-tape-pit-tray));
+  --u-tape-tray-edge:inset 0 0 0 1px rgba(244,243,236,.16),inset 0 2px 0 #000;
+  --u-tape-pocket:var(--u-scan),linear-gradient(var(--u-tape-pit),var(--u-tape-pit));
+  --u-tape-pocket-full:var(--u-scan),linear-gradient(var(--u-tape-pit-full),var(--u-tape-pit-full));
+  --u-tape-pocket-edge:inset 0 2px 0 #000,inset 0 0 0 1px rgba(244,243,236,.10);
+  --u-tape-key:var(--u-scan-lite),linear-gradient(var(--u-tape-key-hi),var(--u-tape-key-lo));
+  --u-tape-go:var(--u-scan-lite),linear-gradient(var(--u-tape-go-hi),var(--u-tape-go-lo));
+  --u-tape-key-edge:var(--u-fringe),inset 0 -2px 0 rgba(0,0,0,.24);
+  --u-tape-dim:var(--u-scan),linear-gradient(var(--u-tape-dim-hi),var(--u-tape-dim-lo));
+  --u-tape-dim-edge:var(--u-fringe),inset 0 0 0 1px rgba(244,243,236,.42);
+  --u-tape-plate:var(--u-scan-lite),linear-gradient(var(--u-tape-plate-hi),var(--u-tape-plate-lo));
+  --u-tape-plate-edge:var(--u-fringe);
+  --u-tape-glass:var(--u-scan),linear-gradient(#1b1c21,#0d0e11);
+  --u-tape-glass-edge:inset 0 0 0 1px rgba(244,243,236,.20),var(--u-fringe);
+  --u-tape-warnplate:var(--u-scan-lite),linear-gradient(var(--u-tape-warn),var(--u-tape-warn));
+  --u-tape-raise:#22232a;             /* a plate raised off the tape's black */
+  --u-tape-line:#34363e;              /* an engraved line on the tape */
+  --u-tape-r:1px;
+}
+/* TAKE B, THE VCR'S MENU: the deck's own blue screen with no tape in it, the white letters, the picked line amber */
+:root[data-tape="vcr"]{ --u-tape-black:#0c1a8a; --u-tape-hi:#1a2ca8; --u-tape-pit:#08125e; --u-tape-pit-full:#0f1d78; --u-tape-pit-tray:#0a1672; --u-tape-raise:#2235b4; --u-tape-line:#3a4cc8;
+  --u-tape-dim-hi:#2234b0; --u-tape-dim-lo:#16259a; --u-osd-2:#c8cfee; --u-scan-a:.18; --u-corner:rgba(244,243,236,.55) }
+/* TAKE C, A COPY OF A COPY: the colour washed green and magenta, the letters soft, the lines heavier, the ghost wide */
+:root[data-tape="dub"]{ --u-tape-black:#0e1210; --u-tape-hi:#18201b; --u-tape-pit:#070a08; --u-tape-pit-full:#111813; --u-tape-pit-tray:#0a0f0c; --u-tape-raise:#1e2721; --u-tape-line:#2e3a32; --u-osd:#e9f5e4; --u-osd-2:#b9c8b4; --u-scan-a:.36;
+  --u-osd-ghost:3px 0 0 rgba(255,40,190,.34),-2px 0 0 rgba(40,255,170,.26); --u-fringe:3px 0 0 rgba(255,40,190,.30),-2px 0 0 rgba(40,255,170,.22);
+  --u-tape-key-hi:#e8eee2; --u-tape-key-lo:#cad3c3; --u-tape-plate-hi:#e4eadf; --u-tape-plate-lo:#d0d8ca;
+  --u-grade:saturate(.5) contrast(1.12) sepia(.12) hue-rotate(-12deg) drop-shadow(2.5px 0 0 rgba(255,40,190,.42)) drop-shadow(-1.5px 0 0 rgba(40,255,170,.32)) }
+
+/* ---------- THE TAPE'S PIECES ---------- */
+/* THE LETTER: the camera's white with its black edge and the colour a pixel late. For numbers, a label, a stamp on the tape. */
+.u-osd{ color:var(--u-osd); text-shadow:var(--u-osd-shadow) }
+.u-osd-dim{ color:var(--u-osd-2); text-shadow:var(--u-osd-shadow) }
+/* THE MARK: REC (a red lamp), PLAY (a white wedge), PAUSE (two white bars); the size of a capital, on the line, drawn BEFORE the
+   words of the thing that carries it (a class on that thing, so its words stay one run of text: '● DAY 34') */
+.u-mark-rec::before,.u-mark-play::before,.u-mark-pause::before{ content:''; display:inline-block; width:.6em; height:.6em; margin-right:.35em; vertical-align:.05em }
+.u-mark-rec::before{ border-radius:50%; background:var(--u-osd-red); box-shadow:0 0 0 1px #000 }   /* steady, the way the camera's lamp burns (THE LONG HOLD) */
+.u-mark-play::before{ background:var(--u-osd); clip-path:polygon(0 0,100% 50%,0 100%) }
+.u-mark-pause::before{ background:linear-gradient(90deg,var(--u-osd) 0 36%,transparent 36% 64%,var(--u-osd) 64%); box-shadow:0 0 0 1px rgba(0,0,0,.6) }
+/* THE GRADE: a picture worn like a tape (an icon beside a count): the colour pulled down and riding off its right edge */
+.u-grade{ filter:var(--u-grade) }
+/* THE TEAR: what a count does the moment it changes, once (the class goes on with the change and comes off with it) */
+.u-tear{ animation:u-tape-tear .42s steps(1,end) 1 }
+@keyframes u-tape-tear{
+  0%{ transform:translateX(2px); text-shadow:var(--u-osd-edge),4px 0 0 rgba(255,46,72,.62),-3px 0 0 rgba(40,200,255,.52) }
+  24%{ transform:translateX(-1px); text-shadow:var(--u-osd-edge),-3px 0 0 rgba(255,46,72,.5),3px 0 0 rgba(40,200,255,.42) }
+  48%{ transform:translateX(1px); text-shadow:var(--u-osd-shadow) }
+  72%{ transform:none; text-shadow:var(--u-osd-shadow) } }
+/* THE TRACKING LINE: one band rolling down a surface, now and then (the kit adds <i class="u-track"><i></i></i> and lights it
+   with .on for a second; it moves by transform only, so the compositor carries it) */
+.u-track{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:1; display:none }
+.u-track.on{ display:block }
+.u-track>i{ position:absolute; left:0; right:0; top:0; height:100%; transform:translateY(-70%);
+  background:linear-gradient(to bottom,transparent 42%,rgba(236,240,255,.08) 45%,rgba(236,240,255,.30) 47.5%,rgba(10,10,16,.42) 49%,rgba(236,240,255,.16) 51%,transparent 55%),
+    repeating-linear-gradient(90deg,transparent 0 6px,rgba(236,240,255,.12) 6px 8px,transparent 8px 19px) center/100% 12% no-repeat }
+.u-track.on>i{ animation:u-tape-track .9s linear 1 forwards }
+@keyframes u-tape-track{ from{ transform:translateY(-70%) } to{ transform:translateY(70%) } }
+/* THE WOBBLE: the picture a pixel off its line for a beat while the band passes */
+.u-wob{ animation:u-tape-wob .9s steps(1,end) 1 }
+@keyframes u-tape-wob{ 0%{transform:none} 30%{transform:translateX(1px)} 38%{transform:translateX(-1px)} 46%{transform:translateX(1px)} 54%{transform:none} }
+/* A WARNING stands on its own red plate, white letters: louder than anything on the tape */
+.u-warn{ color:#fff; background:var(--u-tape-warnplate); text-shadow:0 1px 0 rgba(0,0,0,.55); box-shadow:var(--u-fringe) }
+/* THE STANDARD'S OWN PIECES ON THE TAPE (where the kit is not on the page; the kit dresses the same pieces from the same tokens) */
+.u-panel{ background:var(--u-tape-board); box-shadow:var(--u-tape-board-edge); text-shadow:var(--u-osd-shadow) }
+.u-who{ text-shadow:var(--u-osd-shadow) }
+.u-say,.u-title{ color:var(--u-osd); text-shadow:var(--u-osd-shadow) }
+.u-btn{ background:var(--u-tape-key); box-shadow:var(--u-tape-key-edge); color:var(--u-osd-ink); text-shadow:var(--u-osd-ink-ghost) }
+.u-btn.u-go{ background:var(--u-tape-go) }
+.u-btn.u-quiet,.u-x{ background:var(--u-tape-dim); box-shadow:var(--u-tape-dim-edge); color:var(--u-osd); text-shadow:var(--u-osd-shadow) }
+.u-row.u-pick{ background:var(--u-tape-plate); box-shadow:var(--u-tape-plate-edge); text-shadow:var(--u-osd-ink-ghost) }
+.u-slot{ background:var(--u-tape-pocket); box-shadow:var(--u-tape-pocket-edge) }
+@media (prefers-reduced-motion:reduce){ .u-tear,.u-wob,.u-track.on>i{ animation:none } .u-track{ display:none!important } }
+
 /* ---------- THE SAFE AREA (rule 542: the phone never covers the screen) ---------- */
 .u-safe{ padding:max(var(--u-s2), var(--u-safe-t)) max(var(--u-s3), var(--u-safe-r)) max(var(--u-s2), var(--u-safe-b)) max(var(--u-s3), var(--u-safe-l)) }
 .u-clear-phone{ padding-right:calc(var(--u-phone-w) + var(--u-s2)) }      /* a screen whose content could stand under the docked phone */

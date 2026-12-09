@@ -335,20 +335,15 @@
   }
   var BOX = null;
   function BOX_CSS() {
-    /* the floor is the kit's own (rule 430: the Crashbox art stays and is improved): the pocket's cardboard lining for a box
-       with a piece in it, its cracked glass for an empty one, one period of 48 points as the kit lays it (slices/ui_kit/) */
-    if (!BOX) { BOX = { pool: poolURL(), floor: { url: BASE + 'ui_kit/well_full/c.png', size: 48 }, floorE: { url: BASE + 'ui_kit/well/c.png', size: 48 }, f: {} }; ['plain', 'worn', 'solid', 'good', 'own'].forEach(function (q) { BOX.f[q] = frameURL(q); }); }
+    /* THE TAPE (UI FIFTEEN 12/8, VAMILY rule 597(f): 'I want ALL the UI VHS style'): the floor is the tape's pocket, a black pit with
+       its scan lines (slices/bohemia_ui_standard.css --u-tape-pocket, --u-tape-pocket-full), the same for every box; the frame still
+       says what kind of piece it holds (rule 430) */
+    if (!BOX) { BOX = { pool: poolURL(), f: {} }; ['plain', 'worn', 'solid', 'good', 'own'].forEach(function (q) { BOX.f[q] = frameURL(q); }); }
     var P = 'html.bib-on:not(#bib-a):not(#bib-b):not(#bib-c) body .bib', out = [];   /* three ids: the camp's own crew screen rules carry two (html.bm-camp-live[data-bm-roster]:not(#bm-x) body #bag .slot.full) */
     var frame = function (q) { var F = BOX.f[q]; return 'border-image-source:url(' + F.url + ')!important;border-image-slice:' + F.slice + '!important;border-image-width:' + F.w + 'px!important;border-image-outset:0!important;border-image-repeat:repeat!important;'; };
-    out.push(P + '{' + frame('plain') + 'border-color:transparent!important;border-radius:0!important;background-color:#1a1510!important;'
-      + 'background-image:url(' + BOX.floorE.url + ')!important;background-size:' + BOX.floorE.size + 'px ' + BOX.floorE.size + 'px!important;background-position:0 0!important;background-repeat:repeat!important;background-origin:border-box!important;background-clip:border-box!important;background-blend-mode:normal!important;image-rendering:auto}');
-    out.push(P + '[data-bq]{background-image:url(' + BOX.pool.url + '),url(' + BOX.floor.url + ')!important;background-size:' + BOX.pool.size + 'px ' + BOX.pool.size + 'px,' + BOX.floor.size + 'px ' + BOX.floor.size + 'px!important;'
-      + 'background-position:50% 30%,0 0!important;background-repeat:no-repeat,repeat!important;background-color:#2a221a!important}');
-    /* a grid of pockets: every box's floor cut from another part of the same glass, as the kit cuts it (its nth-child four) */
-    [[3, 1, [0.37, 0.61]], [3, 2, [0.71, 0.23]], [5, 3, [0.13, 0.47]], [7, 4, [0.55, 0.83]]].forEach(function (v) {
-      var at = Math.round(-48 * v[2][0]) + 'px ' + Math.round(-48 * v[2][1]) + 'px';
-      out.push(P + ':nth-child(' + v[0] + 'n+' + v[1] + '){background-position:' + at + '!important}');
-      out.push(P + '[data-bq]:nth-child(' + v[0] + 'n+' + v[1] + '){background-position:50% 30%,' + at + '!important}'); });
+    out.push(P + '{' + frame('plain') + 'border-color:transparent!important;border-radius:0!important;'
+      + 'background:var(--u-tape-pocket,#1a1510)!important;background-origin:border-box!important;background-clip:border-box!important;background-blend-mode:normal!important;image-rendering:auto}');
+    out.push(P + '[data-bq]{background:url(' + BOX.pool.url + ') 50% 30%/' + BOX.pool.size + 'px ' + BOX.pool.size + 'px no-repeat,var(--u-tape-pocket-full,#2a221a)!important;background-origin:border-box!important}');
     ['worn', 'solid', 'good', 'own'].forEach(function (q) { out.push(P + '[data-bq="' + q + '"]{' + frame(q) + '}'); });
     out.push(P + '[data-bq="plain"]{' + frame('plain') + '}');
     /* the piece lit, on its own hard shadow down and to the right (the kit's sun); the nth-child pockets of the kit undone */

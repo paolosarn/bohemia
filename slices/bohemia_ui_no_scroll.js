@@ -111,7 +111,7 @@
     + S + '.ns-hall #sbody:has(>.acts>.hire){display:flex!important;flex-direction:column;align-items:stretch!important;flex:1 1 auto;min-height:0;padding-right:0!important;container:hirelist / inline-size}'   /* the list's width is the body's: the rows ask it (two columns, a narrow phone), and the sort switch on a short glass keeps standing in the keeper's row */
     + S + '.ns-hall #sbody>.who{flex:none}'
     + S + '.ns-hall .acts:has(>.hire){flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;grid-auto-rows:max-content;align-content:start;scrollbar-width:thin;scrollbar-color:#e0ad3a transparent}'
-    + S + '.ns-hall .acts:has(>.hire).ns-more::after{content:"";grid-column:1 / -1;position:sticky;bottom:0;display:block;height:26px;margin-top:-26px;background:linear-gradient(rgba(22,17,12,0),rgba(22,17,12,.92));pointer-events:none;z-index:3}'   /* more below: the list's bottom edge fades, the way a list says it goes on (a strip on the edge, never a mask: a mask would hide the sort switch a short glass stands in the keeper's row) */
+    + S + '.ns-hall .acts:has(>.hire).ns-more::after{content:"";grid-column:1 / -1;position:sticky;bottom:0;display:block;height:26px;margin-top:-26px;background:linear-gradient(rgba(15,16,19,0),rgba(15,16,19,.92));pointer-events:none;z-index:3}'   /* more below: the list's bottom edge fades, the way a list says it goes on (a strip on the edge, never a mask: a mask would hide the sort switch a short glass stands in the keeper's row) */
     + '@media not all and (min-aspect-ratio:4/3),not all and (max-height:620px){' + S + '.ns-hall .acts>.hsort{position:sticky;top:0;z-index:4;background:#16110c}}'   /* the sort switch stays over the list as it moves (on a short glass it stands in the keeper's row, as before) */
     /* THE SET ROW: five fixed lines, so the first man and the twelfth are one shape */
     + S + ' .hire{display:grid!important;grid-template-columns:auto minmax(0,1fr) 80px;grid-template-rows:15px 15px 15px 15px 27px;grid-template-areas:none;'
@@ -449,7 +449,7 @@
     + C + ' .ns-span{grid-column:span 2}'
     + C + ' .ns-gone{display:none!important}'
     + C + ' #setui{display:flex;gap:3px}' + C + ' #setui .setbtn{flex:1 1 0;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:flex-start;padding:0 6px!important}'
-    + C + ' #setui .setbtn.on{background:linear-gradient(#e8b85e,#a8752c)!important;color:#1f1710!important}'
+    + C + ' #setui .setbtn.on{background:var(--u-tape-go,linear-gradient(#e8b85e,#a8752c))!important;color:#1f1710!important}'   /* THE TAPE (UI FIFTEEN 12/8, rule 597(f)): the picked size is the amber bar */
     /* __THE_SETTINGS_FIT_UPRIGHT__ (UI FIVE 11/21, ask row 635, PLUMBER 8's red: upright the card showed 23 of its 24 rows, BACK TO
        THE GAME 794 to 838 in a card that ends at 836, 8 px over at the second step). The third step, only where the second still runs
        over: the three sound sliders (music, ambience, effects) take one place each, two to a row, so the card loses a whole row of 44;

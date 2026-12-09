@@ -152,3 +152,57 @@ BAKED: the tape is drawn as the UI's own surfaces and letters, never a filter ov
 - ECONOMY / COOK (rule 592, the bigger battery icons, OWED): room is left: the batteries' picture box keeps its size and wears --u-grade.
 - DIRECTION: the bible's rule 8 reads 'static and tape damage only inside screens': this lane's reading (the UI is the camera's own
   screen; the world is never taped) is written here for DIRECTION to confirm or correct.
+
+## 10. WHAT WAS BUILT (BUILD 12/8a, ALL THE UI IS A VHS TAPE), AND WHERE THE CAUSE LIVED (rule 495(e))
+THE CAUSE: every screen's surfaces came from ONE function, kit() in slices/bohemia_ui_materials.js, which laid rendered nine-slice
+pictures of tin, cardboard, receipt and glass (the 'cowboy' look); plus each screen's own palette (--bg, --plate, --ink, --line), all
+warm browns. So the fix lives in those two places, never per screen by hand:
+- THE STANDARD (slices/bohemia_ui_standard.css) gained THE TAPE: the letter (--u-osd #f4f3ec, --u-osd-edge a one-pixel black edge on
+  four sides, --u-osd-ghost red two pixels right and cyan two left, a third strong), the lines (--u-scan, one dark line every third
+  pixel), the head-switching band (--u-band, 4 px of broken dashes at a board's foot), the viewfinder's corners (--u-corners), the
+  colour bleeding off a key's sides (--u-fringe), the icon grade (--u-grade), and ONE TOKEN PER SURFACE (--u-tape-board, -key, -go,
+  -dim, -plate, -pocket, -pocket-full, -tray, -glass, -warnplate); the pieces (.u-osd, .u-mark-rec, .u-mark-pause, .u-grade, .u-tear,
+  .u-track, .u-wob, .u-warn) and the standard's own .u- pieces on the tape; the takes (:root[data-tape="vcr"], ="dub").
+- THE KIT (kit(), TAPE_OF): every piece KIT_RULES names (41 rules over the fight, the map's bar and pad, the town's sheet and keys and
+  shelves, the crew screen, the phone's held jobs, the settings, the notes, the start screen and the .u- pieces) now draws its
+  background and edge from its tape token; KIT_INK and KIT_LIGHT are the camera's ink and white; the material variables (--bm-receipt,
+  --bm-cardboard, --bm-glass and their --mat- and --set- twins) are tape pictures; every page the kit is on links THE STANDARD
+  (wearStandard: the map and the shell did not); localStorage 'bohemia.tape' picks a take (tapeTake). The nine-slice table (KIT) and the
+  rendered party plate went with it (no dead code).
+- THE TOP BAR (TOPBAR_CSS, hudParts): every count the camera's white with its edge and ghost; the props graded; the clock the
+  camcorder's stamp with the deck's mark before DAY (a steady red REC lamp while the clock runs, two white PAUSE bars while it stands:
+  tapeMark reads the map's own speed); a count running out on the red warning plate in white; a count that changes tears once (0.42 s);
+  a tracking line rolls down the bar every 9 to 16 s for 0.9 s with the pane a pixel off its line (tapeRoll; skipped under MOTION:
+  LESS, the shell's #bohmotion, reduce-motion, a hidden page).
+- THE SCREENS' OWN PALETTES point at the tape (the town BOHEMIA_SETTLEMENT_SCREEN.html, the crew screen BOHEMIA_ROSTER_SCREEN.html, the
+  fight BOHEMIA_FIGHT.html: --bg, --plate, --plate2, --ink, --dim, --line, each with its old colour as the fallback); the town's sheet
+  and shop strip on the tape's black; the crew screen's perk tree a printed plate (.ptree); a man's card (CARD_BG) the tape's picture;
+  the item pockets (bohemia_ui_three_items.js) the tape's pit, their quality frames kept; the phone's picture with the lines and its
+  words with the colour ghost, its app keys graded (bohemia_phone.js); the picked UI size and the lit bars the amber bar
+  (bohemia_ui_no_scroll.js, bohemia_settings.js); the map's place labels on the tape's black with the colour a pixel late and a party's
+  plate the tape's light plate (BOHEMIA_CITY_WORLD.html, partyPlate).
+- NOT CHANGED, SAID PLAINLY: THE TITLE AND THE LOADING SCREEN were already the tape (CAM 22, REC, NO SIGNAL, the feed's tear:
+  slices/bohemia_ui_crashbox.js) and are left as they are, his font with them (rules 127(b), 130(b)). THE FIGHT'S own camera frame (REC,
+  D1 and the running time, the corner marks over the lineup) was already there; its keys and bars wear the kit, so the tape. The world
+  (the map, the town picture, the fight's ground, every body) is never taped (DIRECTION's bible rule 8). The bigger battery icons of
+  rule 592 are OWED: the batteries' picture keeps its box and wears the grade, so the icons drop in.
+- THE VOTE CARD (rule 580): ui-fifteen-all-the-ui-is-a-tape-12-8, the three takes on the game's own screens
+  (records/target/ui15_vhs_12_8/THE_TAPE_THREE_TAKES.webp): A THE CAMCORDER (live), B THE VCR'S BLUE MENU, C A COPY OF A COPY.
+- BEFORE AND AFTER, the game's own screens walked by tools/bohemia_ui_lead_walk.js (main ebfbff3ff, then this build), at a phone upright,
+  on its side and a laptop: records/target/ui15_vhs_12_8/BEFORE_AFTER_PHONE.webp, BEFORE_AFTER_SIDE.webp, BEFORE_AFTER_LAPTOP.webp
+  (the first town, the stall, the smith, the board, the crew screen, the settings, the map, the phone).
+
+## 11. THE GATE AND THE CHECKS (rule 13)
+- NEW: gates/all_the_ui_is_a_tape_gate.js (ALL THE UI IS A TAPE, in the suite). T1 to T4 on disk (planted: the tape on the body);
+  R1 to R8 on the real glass at a phone upright, on its side and a laptop (planted: a count with no ghost, a rendered picture back on the
+  sheet).
+- RETIRED: THE UI BELONGS TO THE WORLD (it asserted the rendered kit that rule 597(f) replaced; STALE on the quarantine since 11/10) to
+  graveyard/the_ui_belongs_to_the_world_retired_12_8_26/ with graveyard/POSTMORTEM_THE_UI_BELONGS_TO_THE_WORLD_RETIRED_12_8_26.txt; its
+  two standing legs (no box grows, every word 4.5 to 1 in the sun) ride in ALL THE UI IS A TAPE as R5 and R4. The red debt 362/294 to
+  361/293.
+- RE-AIMED (rule 495(a), to the newer rule): SETTINGS IN OUR MATERIALS, two legs: the card is drawn from the tape (its lines, never a
+  flat fill), and a key casts no SOFT shadow (the tape's hard edges carry no blur).
+- RED ON UNTOUCHED MAIN (the sparse worktree at 7fb018f03), NOT MINE, NAMED: THE STANDARD R4 (the sheet's off-scale words, the same
+  220/22 and 173/154 on main), THE PHONE (RELOAD is big: 32x50 on main the same), SETTINGS IN OUR MATERIALS' six others (the gear's
+  card list, the label in the sun 2.99 on main, the sliders, BRIGHT x3), THE TOP IS ONLY RESOURCES' road fight, A SUPPLY LANDS ON THE BAR
+  B2 (red on main, green on mine), THE DAYS ONCE (AUTO 19x20), TOP BAR (three, BohemiaMoneyWords not defined).

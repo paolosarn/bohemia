@@ -1,0 +1,21 @@
+POST-MORTEM: THE UI BELONGS TO THE WORLD, RETIRED (UI FIFTEEN, 12/8/26; VAMILY rules 597 with (f), 495). File in
+graveyard/the_ui_belongs_to_the_world_retired_12_8_26/, its row out of gates/bohemia_gates.py, its quarantine line struck (it was STALE there
+since 11/10).
+
+WHAT IT GUARDED: rule 130(b) (Paolo 10/23: 'the UI kind of still sucks, it doesn't look as elevated as the Crashbox style'): every panel,
+button, bar and slot wore a piece of THE KIT, a material modelled in Blender (tin, corrugated board, thermal receipt, cracked glass, pockets),
+rendered under the world's sun and cut into nine pictures (slices/ui_kit/<piece>/), laid by kit() and KIT_RULES; the pieces on disk number for
+number with slices/ui_kit/kit.json; every picture loading; nothing growing with the kit on and off; every word 4.5 to 1 in the sun.
+
+WHAT KILLED IT: rule 597 with (f). Paolo 12/7, his screenshot of the top bar: 'Honestly I'm tired of it looking uninspiring, like on some
+bullshit cowboy shit. Make it look like some VHS shit.' 12/8: 'I don't just want the top bar VHS style, I want ALL the UI VHS style.' The
+rendered tin, board, receipt and glass WERE the cowboy look, and every screen wore them through kit(). UI FIFTEEN made kit() draw every piece
+from THE STANDARD's tape tokens (slices/bohemia_ui_standard.css, THE TAPE; records/BOHEMIA_UI_FIFTEEN_ALL_THE_UI_IS_A_VHS_TAPE_12_8_26.md), and
+removed the nine-slice table (KIT) and the rendered party plate. This gate's core legs (the nine pictures laid, rendered the rig's way, each
+selector wearing slices/ui_kit/<piece>/tl.png) now assert the look he rejected; re-aiming them would be a different gate.
+
+WHAT HOLDS IT NOW: gates/all_the_ui_is_a_tape_gate.js (ALL THE UI IS A TAPE): T2 the kit draws every piece from a --u-tape- token and lays no
+nine-slice picture; R3/R6 the town, the crew screen and the settings wear the tape and no rendered kit picture (planted); and the two legs of
+this gate that still stand, carried over with its own screenshot reader: R5 NOTHING CHANGES A BOX (the bar's counts and a sheet's keys the same
+size and place with the tape on and off) and R4 EVERY WORD READS 4.5 TO 1, plain and in the sun (rule 73). The rendered pictures stay on disk
+in slices/ui_kit/ for what still reads them by name (THE BLOOD IS CRASHBOX's clay, the phone's own pieces, the spoils).

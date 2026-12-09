@@ -40,7 +40,7 @@
      ============================================================================ -->
 <link rel="stylesheet" href="bohemia_ui_standard.css">   <!-- UI THIRTEEN 12/7 (VAMILY rule 565(b)): the crew screen reads THE STANDARD's tokens (the injury marks' NUMBER face and sizes, x1.2 on a laptop); it styles nothing by itself -->
 <style>
-:root{--bg:#120e0a;--plate:#2a2119;--plate2:#1c1611;--ink:#e9dcc4;--dim:#a8977c;--gold:#d9a85a;--line:#3a2f24;--up:#8fd16a;--dn:#e07a5f}
+:root{--bg:var(--u-tape-black,#120e0a);--plate:var(--u-tape-raise,#2a2119);--plate2:var(--u-tape-hi,#1c1611);--ink:var(--u-osd,#e9dcc4);--dim:var(--u-osd-2,#a8977c);--gold:#d9a85a;--line:var(--u-tape-line,#3a2f24);--up:#8fd16a;--dn:#e07a5f}   /* THE TAPE (UI FIFTEEN 12/8, rule 597(f)): this screen's palette is the tape's (slices/bohemia_ui_standard.css); the old colour after each comma until the standard loads */
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:13px/1.35 ui-monospace,Menlo,Consolas,monospace;-webkit-tap-highlight-color:transparent;user-select:none}
 button{font:inherit;color:inherit}
@@ -171,7 +171,7 @@ body[data-view=man] #stash{display:none}
 /* THE TREE (rule 543): the county's skills form the company kept using (default Y of rule 509's letter: the same form, his people's
    ink; no man carries a people yet, so the company file's own ink). Seven rows, ROW 1 at the top (Battle Brothers' order); every
    perk a square the size of a stat's icon; taken stamped, takeable bright with a gold edge, a closed row dim with its gate */
-.ptree{--pk:26px;--pkink:#2b2a3a;margin-top:6px;padding:3px 5px 4px;background:#e2dac6;color:#1f1710;border-radius:2px;font:400 10px/12px 'BohemiaCasing',ui-monospace,monospace;letter-spacing:.3px}
+.ptree{--pk:26px;--pkink:#2b2a3a;margin-top:6px;padding:3px 5px 4px;background:var(--u-tape-plate,#e2dac6);box-shadow:var(--u-tape-plate-edge);color:var(--u-osd-ink,#1f1710);text-shadow:var(--u-osd-ink-ghost);border-radius:var(--u-tape-r,2px);font:400 10px/12px 'BohemiaCasing',ui-monospace,monospace;letter-spacing:.3px}
 .ptree .phd{display:flex;gap:6px;align-items:baseline;white-space:nowrap;overflow:hidden;margin-bottom:1px}
 .ptree .phd s{color:#6b5c46;font-size:9px;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .ptree .phd b{color:var(--pkink);font-weight:400;flex:0 0 auto}
@@ -180,9 +180,9 @@ body[data-view=man] #stash{display:none}
 .ptree .prow{display:flex;align-items:center;gap:2px;border-top:1px solid rgba(43,36,26,.22);padding:1px 0;overflow:hidden}
 .ptree .prow>i{flex:0 0 28px;font-style:normal;font-size:9px;line-height:10px;text-align:left;white-space:nowrap;color:#1f1710}
 .ptree .prow.shut>i{color:#3a3024}   /* a closed row's name a little dimmer, still read on the paper in the sun */
-.ptree .pk{position:relative;flex:0 0 var(--pk);width:var(--pk);height:var(--pk);padding:0;margin:0;border:1px solid rgba(43,36,26,.35);border-radius:2px;background:#d4cab2;cursor:pointer;touch-action:manipulation}
+.ptree .pk{position:relative;flex:0 0 var(--pk);width:var(--pk);height:var(--pk);padding:0;margin:0;border:1px solid rgba(20,22,30,.35);border-radius:var(--u-tape-r,2px);background:var(--u-tape-plate-lo,#d4cab2);cursor:pointer;touch-action:manipulation}   /* THE TAPE: the tree is a printed plate on the tape (rule 597(f)) */
 .ptree .pk img{display:block;width:calc(var(--pk) - 2px);height:calc(var(--pk) - 2px);pointer-events:none;filter:grayscale(.55) contrast(.9);opacity:.8}
-.ptree .pk.had{border:2px solid var(--pkink);background:#f1e7cf}
+.ptree .pk.had{border:2px solid var(--pkink);background:var(--u-tape-plate-hi,#f1e7cf)}
 .ptree .pk.had img{filter:none;opacity:1;width:calc(var(--pk) - 4px);height:calc(var(--pk) - 4px)}
 .ptree .pk.can{border-color:#b8861c;box-shadow:0 0 0 1px #e6c475;background:#f4ead2}
 .ptree .pk.can img{filter:none;opacity:1}

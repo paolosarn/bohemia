@@ -280,7 +280,6 @@ THE START SCREENS LOOK | UI | 11/10 | STALE: RUN TWO 10/26: the company name is 
 THE TEN CHANGES, THE UIS PART | UI | 11/10 | STALE: rule 200 (every currency on top, 10/25w) and rule 209 (food and water one good): T1 wants batteries, nights, food, tape, meds, rounds (re-aimed: gates/the_ten_changes_the_uis_part_gate.js, not yet run alone)
 THE THUMB | PORTRAIT | 11/10 | DEAD (an old gate, before 10/1): the 44 px thumb law is dead on the phone: 'tiny is fine' (rule 238, 10/26; rule 439); first failing line on d97cecd3: FAIL a card could be opened to measure its own chrome, which is where every panel in the
 THE TOWN'S PART | RUN TWO | 11/10 | UNSURE: E8 crowd taps: a man behind another opens someone else's sheet; the miss list decides
-THE UI BELONGS TO THE WORLD | UI | 11/10 | STALE: rule 301: the title carries the crashbox's live feed; held still like the clock (medium confidence) (re-aimed: gates/the_ui_belongs_to_the_world_gate.js, not yet run alone)
 THE VALLEY HAS AN EDGE | WORLD | 11/10 | UNSURE: E13's numbers cut off; a run alone decides
 THIS WEEK | RUN | 11/10 | ALIVE STALE (an old gate, before 10/1): phone: the main quest slot and the held jobs are this week's goal (rule 228c); the reckoning it waits for is dead; first failing line on d97cecd3: FAIL: the day really ended and the reckoning is up
 TILES ARE LEGOS | COMBAT TWO | 11/10 | LOAD: pure python, about 9 minutes even alone: over the 600 s cap in any pack

@@ -27042,10 +27042,11 @@ function mapPlatesDraw(){
     g.font = '700 9px ' + FACE('casing'); g.textAlign = 'center';
     /* A PLATE UNDER THE WORD. The valley floor is a light tan by day and the label was
        unreadable on it -- checked on the real canvas, not assumed from the hex. */
-    g.fillStyle = 'rgba(12,10,8,0.82)'; g.fillRect(P.lx, P.ly, P.w + 6, 11);
+    g.fillStyle = 'rgba(15,16,19,0.86)'; g.fillRect(P.lx, P.ly, P.w + 6, 11);   /* THE TAPE (UI FIFTEEN 12/8, rule 597(f)): the tape's black under the word */
     /* UI SEVEN (rule 506): a fortress whose bosses' work waits for his name carries the phone's red padlock and the FOLLOWERS after
        its name, inside the same plate (its room counted where the plate was made; BohemiaMaterials.plateLockDraw) */
     var __tx = P.lock ? P.sx - P.lock.w / 2 : P.sx;
+    g.fillStyle = 'rgba(255,46,72,.4)'; g.fillText(P.t, __tx + 1, P.ly + 8.5);   /* THE TAPE: the colour a pixel late, the camera's way (one more word drawn, no filter) */
     g.fillStyle = P.col; g.fillText(P.t, __tx, P.ly + 8.5);
     if (P.lock && BohemiaMaterials.plateLockDraw(g, P, __tx)) try { (MAP_DREW.locks = MAP_DREW.locks || {})[P.t] = P.lock.need; } catch (_e) {}
     /* __LOOK_BEFORE_YOU_FIGHT__: a party's plate carries its skulls after the words */
