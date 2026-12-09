@@ -4,9 +4,9 @@
    a sign, built for a strong crew (bosses 10 and up sized for five killers at their best), each guarding a prize only the hard thing
    gives... Battle Brothers' legendary places as the model'). Records: records/BOHEMIA_BOSSES_THE_HARD_PLACES_11_27_26.md.
 
-     D1  every boss from the 10th to the 18th has a lair: four to seven guards of his own people (every kind a real row of the bestiary),
-         one of them a champion, so eight to twelve stand round him (Battle Brothers' two to one against a company of five; 11/28 each
-         lair's count set by measuring five killers against it, THE LAIRS ARE WORTH IT), and a hoard that grows up the ladder (300 to 540)
+     D1  every boss from the 10th to the 18th has a lair: four or more guards of his own people (every kind a real row of the bestiary),
+         one of them a champion, so eight or more stand round him, and a hoard that grows up the ladder. BOSSES SIX 12/8 (VAMILY rule
+         599): how many is the ladder's, set against the crew a player has at each rung (A BOSS IS A FIXED FIGHT L2 and L5 hold it)
      C1  THE PLATE's card says what his lair guards before ENGAGE: his own named weapon and his hoard (BOSSES 11/28)
      F1  THE PLATE, played for real (found by his sign, the nine before him fallen the quick way): his fight stands him, his crew and
          his lair's seven (11 men)
@@ -22,9 +22,9 @@ const KINDS = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target
 const HARD = ROWS.slice(9, 18);
 const D1 = (rows) => { let last = 0; return rows.length === 9 && rows.every(b => { const L = b.lair; if (!L || !Array.isArray(L.guards)) return false;
   const n = L.guards.reduce((t, g) => t + (g.count | 0), 0), champ = L.guards.some(g => /_champion$/.test(g.kind)), real = L.guards.every(g => KINDS.has(g.kind));
-  const grows = (L.haul | 0) > last; last = L.haul | 0; return n >= 4 && n <= 7 && champ && real && grows && 1 + (b.crew || []).length + n >= 8; }); };
+  const grows = (L.haul | 0) > last; last = L.haul | 0; return n >= 4 && champ && real && grows && 1 + (b.crew || []).length + n >= 8; }); };   /* BOSSES SIX 12/8 (rule 599): the most is the ladder's (A BOSS IS A FIXED FIGHT L2, L5), not seven */
 console.log('\nTHE HARD PLACES (rule 493(c))\n');
-ok('D1 bosses 10 to 18 each have a lair: four to seven of his own a tier up, a champion among them, eight to twelve round him, a hoard growing up the ladder',
+ok('D1 bosses 10 to 18 each have a lair: four or more of his own a tier up, a champion among them, eight or more round him (rule 599: the ladder sets how many), a hoard growing up the ladder',
    D1(HARD), HARD.map(b => b.n + ' ' + (1 + (b.crew || []).length + (b.lair ? b.lair.guards.reduce((t, g) => t + g.count, 0) : 0)) + ' men, ' + (b.lair ? b.lair.haul : 0)).join('; '));
 const pl = JSON.parse(JSON.stringify(HARD)); pl[2].lair.guards = pl[2].lair.guards.filter(g => !/_champion$/.test(g.kind)).concat([{ kind: 'brigand_thug', count: 1 }]);
 ok('P1 planted: a lair with no champion turns D1 red', !D1(pl), pl[2].n);

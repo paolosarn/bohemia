@@ -186,6 +186,7 @@
       var hi = rc.querySelector('.rchand img'); if (hi) { hi.style.width = '36px'; hi.style.height = '36px'; }
       var hd = rc.querySelector('.rchand'); if (hd) { hd.style.marginTop = '6px'; hd.style.padding = '4px 8px'; }
       var gd = rc.querySelector('.rcground'); if (gd) { gd.style.marginTop = '5px'; gd.style.padding = '4px 8px'; }
+      var wd = rc.querySelector('.rcwarn'); if (wd) { wd.style.marginTop = '5px'; wd.style.padding = '4px 8px'; }
       LAST.fit = { h: rc.offsetHeight, max: root.innerHeight, scroll: rc.scrollHeight > rc.clientHeight + 1, at: Date.now() }; root.__BOSS_CARD_FIT = LAST.fit;
       return true;
     } catch (e) { return false; }
@@ -241,8 +242,10 @@
       L.leadTries = (L.leadTries | 0) + 1; if (L.leadTries < 6) return true; }
     L.read = day() + 1; L.thingDue = false; save();
     /* rule 560(a): pointed out, never driven to: one button, and his place stays a skull on his map for the day HE picks */
-    return talk('thing', r.n, { look: m.look, name: m.name, from: T.what ? 'one of yours, at ' + T.what : null, head: T.head, text: T.says || '', opts: [
+    var ok = talk('thing', r.n, { look: m.look, name: m.name, from: T.what ? 'one of yours, at ' + T.what : null, head: T.head, text: T.says || '', opts: [
       { t: 'GOT IT', tag: String((r.place && r.place.name) || r.n), fn: function () { closeCard(); } }] });
+    if (ok) { warnOnCard(r); fitCard(); }   /* (35) rule 599(d): how many stand there, and how they compare to the company now */
+    return ok;
   }
   /* (4) he fell: the one who asked tells you what his verb does, plain, with the numbers */
   function after(r) {
@@ -337,41 +340,95 @@
     if (s && s.n) names.push(s.n);
     for (var n in h.boss.found) names.push(n);
     names.forEach(function (n) { var r = row(n); if (!r || !r.rumour || S.rumours[n] || h.boss.fallen[n]) return;
-      if (feed(r.rumour.who, r.rumour.txt, 'world')) { S.rumours[n] = day() + 1; save(); LAST.rumour = n; } });
+      /* rule 599(d): the rumour says how many stand there and how they compare to his company; it waits a little for the read */
+      var W = warnRead(n), q0 = RUMQ[n] || (RUMQ[n] = Date.now()), wait = (DATA.warn && +DATA.warn.wait_ms) || 20000;
+      if (W && !W.read && Date.now() - q0 < wait) return;
+      var txt = String(r.rumour.txt) + (W && W.rumour ? ' ' + W.rumour : '');
+      if (feed(r.rumour.who, txt, 'world')) { S.rumours[n] = day() + 1; save(); LAST.rumour = n; LAST.rumourSaid = { n: n, txt: txt, warn: W ? { men: W.men, us: W.us, skulls: W.skulls } : null, at: Date.now() }; } });
+  }
+  var RUMQ = {};
+
+  /* ================= (35) __HE_CAN_TELL_BEFORE_HE_GOES__ (BOSSES SIX 12/8, VAMILY rule 599(d); Paolo 12/7: 'I hope you're keeping track
+     of the combat strength of companies'). Battle Brothers says a fight's danger before you take it, in its contract's skulls, and a
+     legendary place lets you look and fall back. Ours, for a boss: his place on the map, the card one of yours reads at his sign and his
+     rumour say how many stand there and how they compare to the company now: the count is his fixed band's (menOf), the company's is
+     its men (BohemiaJobKinds.strength(), the game's one strength), and the skulls are the fight played, not guessed: the job board's and
+     the meet card's own reader (slices/bohemia_job_danger.js) plays his band against the crew the door would hand over, on AUTO,
+     one scale (rule 254): one skull clean, two red, three the deepest. The words are the row file's 'warn' (draft:true, a modder's):
+     no ranges, no odds, no rule numbers (rule 569). ================= */
+  var WARN = {}, WARNQ = {};
+  function warnRead(n) {
+    var r = row(n); if (!r || !r.boss || r.meet) return null;
+    var men = menOf(r).length, us = 0;
+    try { var cs = root.BohemiaJobKinds && BohemiaJobKinds.strength ? BohemiaJobKinds.strength() : null; us = cs ? cs.men | 0 : 0; } catch (e) { us = 0; }
+    var J = root.BohemiaJobDanger, R = null;
+    if (J && J.readParty && J.read) {
+      var q = WARNQ[n];
+      if (!q) { var msg = null; try { msg = root.BohemiaHisMap && BohemiaHisMap.doorMsg ? BohemiaHisMap.doorMsg(n) : null; } catch (e) { msg = null; }
+        if (msg && msg.party && msg.party.boss) { try { q = J.readParty(msg); } catch (e) { q = null; } if (q) WARNQ[n] = q; } }
+      if (q) { try { R = J.read(q); } catch (e) { R = null; } }
+    }
+    var sk = R && R.state === 'read' && R.stars ? Math.max(1, Math.min(3, R.stars | 0)) : 0;
+    var W = { n: n, men: men, us: us, skulls: sk, read: sk > 0, clean: R && R.state === 'read' ? R.clean : null, at: Date.now(), draft: true };
+    W.said = warnSay(W, 'line', 'skulls'); W.rumour = warnSay(W, 'rumour', 'rumour_skulls');
+    WARN[n] = W; return W;
+  }
+  function warnSay(W, k, ks) {   /* {THEM} and {US} as words, a capital where the line starts (BohemiaMoneyWords.count: 'three') */
+    var T = (DATA && DATA.warn) || {}, MW = root.BohemiaMoneyWords, us = W.us || 1, cw = function (v, c) { try { return MW.count(v, c); } catch (e) { return String(v); } };
+    var a = fill(T[k] || '', { THEM: cw(W.men, true), them: cw(W.men), US: cw(us, true), us: cw(us) }), b = W.skulls && T[ks] ? String(T[ks][String(W.skulls)] || '') : '';
+    var out = (a + (b ? ' ' + b : '')).replace(/\s+/g, ' ').trim();
+    return T.caps && T.caps[k] ? out.toUpperCase() : out;
+  }
+  /* the map's mark asks this (slices/bohemia_his_map.js): the last read, and a fresh one at most every two seconds */
+  function warnOf(n) { var W = WARN[n]; if (!W || Date.now() - W.at > 2000) { try { W = warnRead(n); } catch (e) { W = WARN[n] || null; } } return W || null; }
+  /* on the card one of yours reads at his sign: the count and the compare under his words, filled in if the read lands while it is up */
+  function warnOnCard(r) {
+    try {
+      var W = warnRead(r.n); if (!W || !W.said) return;
+      var el = document.getElementById('roadcard'), at = el && (el.querySelector('.rchand') || el.querySelector('.rctext')); if (!at) return;
+      var d = document.createElement('div'); d.className = 'rcwarn'; d.setAttribute('data-draft', 'true'); d.setAttribute('data-boss', r.n);
+      d.style.cssText = 'margin-top:6px;padding:5px 8px;background:rgba(10,8,6,.45);box-shadow:inset 0 0 0 1px #4a2a20;font:400 11px BohemiaCasing,ui-monospace,monospace;letter-spacing:.8px;line-height:1.35;color:#ff8a70';
+      d.textContent = W.said; at.parentNode.insertBefore(d, at.nextSibling);
+      LAST.warnCard = { n: r.n, said: W.said, skulls: W.skulls, at: Date.now() };
+      if (!W.read) { var tries = 0, again = function () { if (!d.isConnected || ++tries > 30) return; var W2 = warnRead(r.n); if (W2 && W2.read) { d.textContent = W2.said; LAST.warnCard = { n: r.n, said: W2.said, skulls: W2.skulls, at: Date.now() }; } else setTimeout(again, 500); }; setTimeout(again, 500); }
+    } catch (e) { LAST.err = String(e && e.message || e); }
   }
 
   /* ---------- (3) his fight: WORLD TWO's startFight asks this before the one door ---------- */
+  /* __A_BOSS_IS_A_FIXED_FIGHT__ (BOSSES SIX 12/8, VAMILY rule 599; Paolo 12/7: 'for the Valheim-like mini-bosses... I think those will
+     always be a fixed amount of enemies... ascending by how difficult it is... the first boss, the pot, is like 3 enemies, and then the
+     next one is like 9'; records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md). Battle Brothers' legendary places and Valheim's
+     bosses first: the same men every time, whatever his strength or the day (the Black Monolith's 47, the Abandoned Village's 14; Valheim's
+     bosses in a fixed order, each harder than the last). MEASURED BEFORE: bosses one to nine were four or five men who grew with his
+     company (rule 502's rises, up to twelve more) and dressed for the day the company stood at; the lairs from THE PLATE were a fixed
+     eight to twelve; so THE POT could stand twelve and THE TOOTH, the eleventh, eight. NOW his men are his row's, one list (menOf: him,
+     his crew, his lair's guards, the order the fight reads them), dressed for his row's fixed.days, the champion written in the band and
+     never rolled (msg.boss.fixed, read by BOHEMIA_FIGHT.html champRoll). Rule 502's growth stays for the road and the jobs
+     (BohemiaJobKinds.strength()), never here. The ladder climbs in the file: THE POT 3, THE TAP 9, then as many or more each boss. */
+  function menOf(b) {
+    if (!b || !b.boss) return [];
+    var band = [b.boss.kind].concat(b.crew || []);
+    if (b.lair && b.lair.guards) b.lair.guards.forEach(function (g) { for (var gi = 0; gi < (g.count | 0); gi++) band.push(g.kind); });
+    return band;
+  }
+  function fixedDays(b) { return (b && b.fixed && +b.fixed.days > 0) ? +b.fixed.days : 0; }
   function dress(msg, r) {
     var b = row(r && r.n); if (!b || !b.boss || !msg) return false;
-    var band = [b.boss.kind].concat(b.crew || []);
-    /* __THE_HARD_PLACES__ (rule 493(c)): his lair's guards stand with him, a fixed fight whatever the day (Battle Brothers' legendary places) */
-    if (b.lair && b.lair.guards) b.lair.guards.forEach(function (g) { for (var gi = 0; gi < (g.count | 0); gi++) band.push(g.kind); });
-    /* __HIS_MEN_RISE_WITH_YOUR_NAME__ (BOSSES 12/1, rule 502: 'no boss a sure win for a geared company'; Paolo 11/30: 'there's no
-       scaling, there's no more enemies'). MEASURED: bosses one to nine, no lair, were won 100 in 100 by five killers at level 8 and at
-       14, nobody even struck down. Battle Brothers first: a party's strength follows the company's. A crew no stronger than a fresh
-       start meets him as he always stood; past the row's 'from', one more of his own ('guards', in turn) stands with him every 'per' of
-       the company's strength (the game's own number, BohemiaJobKinds.strength()), at most 'max'. */
-    var rose = risesFor(b); for (var ri = 0; ri < rose; ri++) band.push(b.rises.guards[ri % b.rises.guards.length]);
+    var band = menOf(b);
     msg.party = msg.party || {};
     msg.party.band = band.slice(); msg.party.count = band.length; msg.party.rolled = true; msg.party.boss = true;
     msg.party.told = b.told || 'people';   /* rule 554: the boss is a man and his crew (his dogs are his); a row says otherwise (THE FILTER: his machines) */
-    /* BOSSES 11/28 (the lairs worth it): the lair's own day, so its men are the same men whatever the day he comes (the row's lair.days,
-       the day the lairs were measured at against five killers, records/BOHEMIA_BOSSES_THE_LAIRS_WORTH_IT_11_28_26.md) */
-    if (b.lair && +b.lair.days > 0) msg.party.days = +b.lair.days;
+    /* the day his men are dressed for, the same whatever the day he comes (the row's fixed.days); nothing of the company's math rides */
+    var fd = fixedDays(b); if (fd > 0) msg.party.days = fd;
+    msg.party.over = 1; delete msg.party.cal;
     msg.party.faction = msg.party.faction || 'brigands';
     msg.party.what = b.crew_word || b.n;   /* the meet card says who stands there */
     try { msg.party.word = partyWord(band.length); } catch (e) {}
     msg.roster = band.map(function (id) { return { arch: 'human' }; });
     msg.boss = { n: b.n, kind: b.boss.kind, name: b.boss.name || b.n, title: b.boss.title || null, hp_x: +b.boss.hp_x || 1, weapon: b.boss.weapon || null,
-      shield: b.boss.shield || null, look: b.boss.look || null, lesson: b.lesson || null, tip: b.tip || null, board: b.board || null, place: b.place && b.place.name, draft: true };
-    root.__BOSS_DRESSED = { n: b.n, band: band.slice(), board: b.board, look: b.boss.look || null, rose: rose, strength: RISE_AT, at: Date.now() };
+      shield: b.boss.shield || null, look: b.boss.look || null, lesson: b.lesson || null, tip: b.tip || null, board: b.board || null, place: b.place && b.place.name, fixed: true, draft: true };
+    root.__BOSS_DRESSED = { n: b.n, band: band.slice(), board: b.board, look: b.boss.look || null, days: msg.party.days || null, fixed: true, at: Date.now() };
     return true;
-  }
-  var RISE_AT = null;
-  function risesFor(b) {   /* __HIS_MEN_RISE_WITH_YOUR_NAME__: how many of his own rise for the company he meets */
-    var R = b && b.rises; RISE_AT = null; if (!R || !R.guards || !R.guards.length) return 0;
-    var st = 0; try { var cs = root.BohemiaJobKinds && BohemiaJobKinds.strength ? BohemiaJobKinds.strength() : null; st = cs && cs.strength > 0 ? +cs.strength : 0; } catch (e) { st = 0; }
-    RISE_AT = st; return Math.max(0, Math.min(R.max | 0, Math.floor((st - (+R.from || 0)) / Math.max(1, +R.per || 14))));
   }
   /* his card (RUN's meet card, __THE_BOSSES__ hook): his face, talking, his title and the one thing to know, over the card's men */
   function onCard(el, msg) {
@@ -3248,6 +3305,9 @@
   root.BohemiaBosses = {
     /* RUN's and WORLD TWO's hooks (__THE_BOSSES__) */
     draw: draw, dress: dress, onCard: onCard, paints: paints,
+    /* BOSSES SIX (rule 599): his fixed men (the fight's band) and the warning the map, his sign's card and his rumour carry */
+    men: function (n) { if (!DATA) return null; var r = row(n); return r ? menOf(r) : null; }, fixedDays: function (n) { var r = DATA && row(n); return r ? fixedDays(r) : 0; },
+    warn: warnOf, warnRead: warnRead,
     /* the phone (UI's band, marked __THE_BOSS_VERB_ON_THE_PHONE__) */
     verbHere: verbHere, use: use, icon: icon,
     /* reading, for the gate */

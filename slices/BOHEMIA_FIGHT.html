@@ -2102,6 +2102,10 @@ const FIGHT = (function () {
   function champRoll(band, opts) {
     const N = DB.newEnemies, CHN = N && N.champions; if (!CHN || !N.numbers || !N.numbers.champion || !Array.isArray(band) || !band.length) return -1;
     if (band.some(function (k) { return CHN.kinds && CHN.kinds[k]; })) return -1;
+    /* A BOSS IS A FIXED FIGHT (BOSSES SIX 12/8, VAMILY rule 599(b); records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): the same
+       men every time, as Battle Brothers' legendary places name theirs; a champion of his is written in his row's band, never rolled
+       (slices/bohemia_bosses.js dress() hands opts.boss.fixed) */
+    if (opts && opts.boss && opts.boss.fixed) return -1;
     const fac = champFaction(opts); if (!(CHN.by_faction || {})[fac]) return -1;
     const C = NEW('champion'), p = (opts && opts.party && !Array.isArray(opts.party)) ? opts.party : {}, sk = (p.skulls || (p.ctx && p.ctx.skulls) || 0) | 0;
     const ph = tierPhase(S.days, S.difficulty), late = ph === 'late', bossK = opts && opts.boss && opts.boss.kind;

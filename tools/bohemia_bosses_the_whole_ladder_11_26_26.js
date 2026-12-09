@@ -245,7 +245,7 @@ const say = (s) => console.log(s);
     R.hold = hold;
     R.crew = await crew();
     R.lair = await fr.evaluate((n) => { try { return BohemiaBosses.lair(n); } catch (e) { return null; } }, n).catch(() => null);
-    R.dressed = await fr.evaluate(() => { const d = window.__BOSS_DRESSED; return d ? { n: d.n, men: d.band.length, rose: d.rose, strength: d.strength } : null; }).catch(() => null);   /* rule 502: his men rose for this company or not */
+    R.dressed = await fr.evaluate(() => { const d = window.__BOSS_DRESSED; return d ? { n: d.n, men: d.band.length, days: d.days, fixed: !!d.fixed } : null; }).catch(() => null);   /* rule 599 (BOSSES SIX 12/8): his fixed men and his fixed day */
     R.cardLines = await fr.evaluate(() => [].slice.call(document.querySelectorAll('#roadcard .rcground')).map(x => x.textContent)).catch(() => null);
     R.frames = { fight: fightM, beat: beatM };
     /* LADDER_AFTER=1 (BOSSES 11/29, rule 497): what his fall hands over, used for real on the map after it: his verb where the phone's

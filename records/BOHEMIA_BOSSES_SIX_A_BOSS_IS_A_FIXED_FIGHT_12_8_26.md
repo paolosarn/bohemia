@@ -141,12 +141,81 @@ THE ROUNDS IT TOOK (each 24 fights a boss; trial rows in the scratchpad, never i
   four times his health (75). THE DOGS took two armoured giants (83) but the fight draws a giant as a person: struck; five chosen (75).
 
 THE MINUTES (a model on the fight's own clock, rule 274: every action starts on a beat, 500 ms at 120 BPM): on AUTO an action is a beat;
-by hand each of his men's turns adds 3 s of his choosing. Every boss on the table above is 1 to 7 minutes on AUTO and 3 to 15 by hand
-(the median); the worst single fight by hand runs past 15 at the top of the ladder (twelve men of his, sixteen of theirs). THAT LENGTH
+by hand each of his men's turns adds 3 s of his choosing. Every boss on the table above is 1 to 7 minutes on AUTO and 2 to 16.5 by hand
+(the median; THE TOOTH the one past 15); the worst single fight of 20 by hand runs to 46 minutes (THE TOOTH: an AUTO-against-AUTO stand-off of 40-odd rounds; a man
+playing ends it sooner, but it is named). THAT LENGTH
 IS HIS OWN TWELVE'S TURNS, which every fight with a full company shares, and it is for TUNING (the gambits, AUTO): routed in the handoff.
 
-THE FINAL TABLE (THE LAIRS ARE WORTH IT, re-aimed, 20 fights a boss): (pasted below when the gate ran)
+THE FINAL TABLE (THE LAIRS ARE WORTH IT, re-aimed, 20 fights a boss, the data as built; 10 passed, 0 failed):
 
-## 6. OURS, BUILT
+    1 THE POT           3 stood d3  won  60  down 1.4  dead 0.25  rounds 10.4  1 min on AUTO, 2.1 by hand (worst 3.4)
+    2 THE TAP           9 stood d8  won  35  down 5.65  dead 0.85  rounds 12.7  2.8 min on AUTO, 5.8 by hand (worst 8.9)
+    3 THE FILTER        9 stood d12  won  75  down 2.95  dead 0.2  rounds 8.6  2.5 min on AUTO, 5.3 by hand (worst 8.6)
+    4 THE BURN         10 stood d14  won  45  down 4.05  dead 1.4  rounds 12.6  3 min on AUTO, 6 by hand (worst 9)
+    5 THE SURVEYOR     10 stood d18  won  70  down 2.85  dead 0.4  rounds 14.9  3.7 min on AUTO, 8.1 by hand (worst 12.4)
+    6 THE CLIMB        11 stood d22  won  50  down 4.1  dead 0.95  rounds 22  4.7 min on AUTO, 10.1 by hand (worst 15.7)
+    7 THE LOCKSMITH    11 stood d28  won  45  down 5.25  dead 0.7  rounds 20.4  4.3 min on AUTO, 10.1 by hand (worst 14.9)
+    8 THE CHARGE       12 stood d32  won  65  down 3.7  dead 1.25  rounds 14.4  4.2 min on AUTO, 9.2 by hand (worst 14)
+    9 THE MACHINIST    12 stood d36  won  40  down 5.4  dead 1.05  rounds 14.3  4.7 min on AUTO, 9 by hand (worst 16)
+    10 THE PLATE        12 stood d42  won  45  down 5.65  dead 0.95  rounds 18.9  5 min on AUTO, 11.1 by hand (worst 22.2)
+    11 THE TOOTH        13 stood d48  won  60  down 5.4  dead 1.25  rounds 24.3  6.8 min on AUTO, 16.5 by hand (worst 45.9)
+    12 THE LENS         13 stood d54  won  55  down 5.5  dead 1.2  rounds 17.9  5.4 min on AUTO, 12.8 by hand (worst 22.3)
+    13 THE BARBER       13 stood d60  won  70  down 3.35  dead 0.6  rounds 14.1  5 min on AUTO, 11.7 by hand (worst 17.1)
+    14 THE INK          14 stood d66  won  55  down 4.45  dead 1.6  rounds 16.8  5.9 min on AUTO, 11.6 by hand (worst 18.3)
+    15 THE DOGS         14 stood d72  won  75  down 2.8  dead 0.55  rounds 13.9  4.5 min on AUTO, 10.2 by hand (worst 20.1)
+    16 THE WARD         14 stood d78  won  60  down 4.05  dead 1.5  rounds 17.9  6.4 min on AUTO, 13.9 by hand (worst 22.6)
+    17 THE CISTERN      15 stood d84  won  75  down 3.75  dead 0.55  rounds 17.1  5.2 min on AUTO, 12.6 by hand (worst 19.6)
+    18 THE SMITH        15 stood d90  won  70  down 4.2  dead 0.6  rounds 18.3  6.6 min on AUTO, 13.4 by hand (worst 30)
+    20 THE SOIL         16 stood d100  won  75  down 3.7  dead 0.8  rounds 16.9  6.6 min on AUTO, 14.8 by hand (worst 21)
+    21 THE SEED         16 stood d100  won  50  down 5.05  dead 1.5  rounds 16.4  6.4 min on AUTO, 12.9 by hand (worst 21.8)
+    22 THE VAT          17 stood d100  won  65  down 3.75  dead 1.05  rounds 20.3  7.1 min on AUTO, 14.4 by hand (worst 30.6)
+    23 THE COLD         17 stood d100  won  55  down 4.65  dead 1.35  rounds 16.6  7.2 min on AUTO, 14.5 by hand (worst 24.9)
 
-(filled after the build)
+Every boss is won 35 to 75 in 100 on AUTO by the crew at his rung, every one costs 1.4 to 5.7 of his men struck down, every band
+stands as written. By hand (the model) THE TOOTH's median is 16.5 minutes, the one past 15: twelve men of the town shelf against his
+caravan guards' mail takes 23 rounds. NEXT for this lane: THE TOOTH's guards a little lighter in armour (fewer rounds, the same
+odds), measured, or TUNING's gambits make his twelve quicker; named, not hidden.
+
+## 6. OURS, BUILT (BUILD 12/8a)
+
+- THE DATA (records/target/bb/boss_act_one.json, a modder's): each row's men are boss.kind, crew, lair.guards (count each), in that
+  order; 'rises' is gone from every row; 'fixed' {days, against {men, level, kit}, why} on every boss who fights; lair.days folded into
+  fixed.days (one place); the file's 'warn' block holds the warning's words; THE FILTER at four times his health (hp_x 4.0); THE POT's
+  rumour says 'Two men guard a saucepan' (it said ten).
+- THE FIGHT (slices/bohemia_bosses.js (3) __A_BOSS_IS_A_FIXED_FIGHT__): menOf(row) is the one band (dress() and the warning read it);
+  dress() sets the party's day to fixed.days, sets over 1 and drops cal (nothing of the company's math rides), and marks msg.boss.fixed;
+  risesFor() is deleted. BOHEMIA_FIGHT.html champRoll: a fixed boss rolls no champion (his champion is written in his band), so even
+  his camp's Bounty Hunter does not change who stands there. Rule 502's growth stays for the road and the jobs (BohemiaJobKinds.strength()).
+- HE CAN TELL BEFORE HE GOES (slices/bohemia_bosses.js (35) __HE_CAN_TELL_BEFORE_HE_GOES__): warnRead(n) counts his band, reads the
+  company's men (BohemiaJobKinds.strength().men) and plays his band against the crew the door would hand over, through the job board's
+  and the meet card's own reader (slices/bohemia_job_danger.js readParty + read: the same key as his meet card, so the card and the map
+  agree, and it reads again when the crew or the day changes). One skull: we win clean on AUTO; two: it costs men; three: the deepest.
+    * HIS MARK ON THE MAP (slices/bohemia_his_map.js, the found boss's mark only): one to three skulls side by side, his plate 'THE POT · 3'.
+    * THE CARD AT HIS SIGN (one of yours reads it out, a mouth with a face): 'THREE OF THEM, THREE OF US. WE OUTGUN THEM.' under his words;
+      if the read lands while the card is up the line fills in.
+    * HIS RUMOUR ON THE PHONE (the bosses with a rumour, one to twelve): 'Three of them at his door. Your crew outguns them.' after his
+      post; it waits up to 45 s for the read, then posts with the count alone. The quiet bosses (rule 454(a): no line until his voice is
+      written) say it on the map and the card only.
+  No ranges, odds, percents or rule numbers (rule 569); the count is said in words.
+- GATES: A BOSS IS A FIXED FIGHT (new, 22/0, about 3 minutes: the ladder off the data, every door the same men on the same day for a
+  fresh and a strong crew on the demo, the warning on THE POT's mark, card and rumour, planted fails). THE LAIRS ARE WORTH IT re-aimed
+  (every boss against the crew at his rung, 20 to 92 in 100, blood, stood as his row says, under 15 minutes on AUTO). THE HARD PLACES
+  D1 re-aimed (how many is the ladder's). NO BOSS A SURE WIN retired to graveyard/ (POSTMORTEM_NO_BOSS_A_SURE_WIN_12_8_26.txt): rule 599
+  killed the rises it guarded.
+- TOOLS: tools/bohemia_bosses_lair_odds.js --rungs (each boss against his rung's crew; turns and minutes); tools/bohemia_eyes_five_killers.js
+  kits 'start' and 'middle' (TUNING's grid rows); the whole-ladder walk records his days, not a rise.
+
+PICTURES (records/target/bosses_six/): the_ladder_before_and_after.png (men at each boss: before, how far they grew with your crew; now,
+the same every time), the_map_before_and_after.png (THE POT's mark: one skull and his name, then two skulls and 'THE POT · 3'),
+the_card_at_his_sign.png (RAUL at the flyer: 'THREE OF THEM, THREE OF US. IT WILL COST US.'). No VOTE card: numbers, not a look.
+
+## 7. NOT THIS LANE'S, NAMED
+
+- RULE 568 IS NOT LIVE (measured: no code names it): a boss's hoard goes to the purse (BohemiaPurse.credit), his verb is a button on the
+  phone used on the map (SOW, CULTURE, CHILL at your place or his), his REACH gives food at a stop, his map changes are map changes.
+  HOME BASE TEN with BOSSES: each into his settlement (rule 568(c)'s list is this paragraph).
+- THE LENGTH OF A FULL COMPANY'S FIGHT BY HAND (section 5): TUNING (the gambits, AUTO), not the boss's count.
+- THE FRAMES OF A BIG FIGHT: COMBAT's drawing core (ask row 993); the top boss (17) stays under the 20 PLUMBER EIGHTEEN measured.
+
+[bb Battle Brothers never grows a legendary place for your company; it shows you the door, you look, you fall back, you come back]
+[analog horror: somebody wrote the count on his flyer in marker, and on day ninety it is the same count, in the same hand, still wet]

@@ -105,7 +105,10 @@ async function run(prof) {
 
   /* F1: the sign and the rumour */
   let s = null;
-  for (let i = 0; i < 40; i++) { await page.waitForTimeout(500); s = await st(); if (s.boss.sign && s.boss.sign.n === N && s.rumours[N]) break; if (s.boss.found[N]) break; }
+  /* BOSSES SIX 12/8 (rule 599(d)): his rumour says how many stand there and how they compare to the crew, so it waits for the fight's read
+     up to the data's warn.wait_ms before it posts (slices/bohemia_bosses.js rumours); this waits that long and ten seconds more */
+  const rumWait = await fr.evaluate(() => { const W = BohemiaBosses.data().warn; return (W && +W.wait_ms) || 20000; }).catch(() => 20000);
+  for (let i = 0; i < Math.ceil((rumWait + 10000) / 500); i++) { await page.waitForTimeout(500); s = await st(); if (s.boss.sign && s.boss.sign.n === N && s.rumours[N]) break; if (s.boss.found[N]) break; }
   ok('F1 ' + N + ': his sign (a ' + ((s.boss.sign || {}).kind || '?') + ') is in the world and his rumour is on the phone\'s feed', !!(s.boss.sign && s.boss.sign.n === N) && !!s.rumours[N],
      s.boss.sign ? s.boss.sign.kind + ' at ' + s.boss.sign.x + ',' + s.boss.sign.y + ', his place ' + s.boss.sign.boss.x + ',' + s.boss.sign.boss.y : 'no sign');
   /* G1 is measured the moment his place exists (his crew held the ground before you ever came) */

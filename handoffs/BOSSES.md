@@ -1,6 +1,39 @@
 # BOSSES (written only by the BOSSES lane)
 
-## BOSSES FIVE, 12/6/26 LATEST: NOTHING DRAGS HIM, AND THE FIGHT WAITS FOR HIM (BUILD 12/6zzza, 2f74b2e67): VAMILY RULE 560, AND THE CLIMB'S RIGGERS
+## BOSSES SIX, 12/8/26 LATEST: A BOSS IS A FIXED FIGHT, AND THE LADDER CLIMBS (BUILD 12/8a): VAMILY RULE 599
+Record (rule 556, its own commit before the build): records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md (Battle Brothers'
+legendary places: every fight a fixed list, 1 to 47, go in or fall back; Valheim's curve: a big first step, then even steps; the crew a
+player has at each rung; six rounds of fights; the final table). Gates: A BOSS IS A FIXED FIGHT 22/0 (new, registered, about 3 min, on
+the demo); THE LAIRS ARE WORTH IT 10/0 (re-aimed: every boss against his rung's crew, about 8 min). Pictures records/target/bosses_six/.
+- THE LADDER (records/target/bb/boss_act_one.json, the one place): 3, 9, 9, 10, 10, 11, 11, 12, 12, 12, 13, 13, 13, 14, 14, 14, 15, 15,
+  (THE MIDWIFE met), 16, 16, 17, 17. A boss's men are boss.kind + crew + lair.guards; 'rises' is GONE from every row (rule 502's growth
+  stays for the road and the jobs only); every fought row has fixed {days, against {men, level, kit}, why}; lair.days folded into
+  fixed.days. Each boss won 35 to 75 in 100 on AUTO by the crew at his rung (3 men level 1 own kit for THE POT up to 12 men level 11 on
+  the city shelf for THE COLD). TO CHANGE A BOSS: edit his crew or lair.guards, then `node tools/bohemia_bosses_lair_odds.js --rungs --all
+  --bosses 1-23 --n 24 --rows <trial file>` (each boss against fixed.against; minutes on AUTO and by hand) and keep the ladder up.
+- THE CODE: slices/bohemia_bosses.js (3) menOf/fixedDays/dress (risesFor deleted; msg.boss.fixed; the party's day is fixed.days, over 1,
+  no cal); BOHEMIA_FIGHT.html champRoll: a fixed boss rolls no champion (one line). (35) __HE_CAN_TELL_BEFORE_HE_GOES__: warnRead(n) /
+  BohemiaBosses.warn(n): his count, the company's men, and the skulls from slices/bohemia_job_danger.js (readParty + read on his own door
+  message, the meet card's key). It shows on his map mark (slices/bohemia_his_map.js: 1 to 3 skulls, plate 'THE POT · 3'), on the card at
+  his sign (.rcwarn: 'THREE OF THEM, FIVE OF US. WE OUTGUN THEM.') and on his rumour (bosses 1 to 12; waits up to warn.wait_ms 45 s for the
+  read). The words are the data file's 'warn' block. BohemiaBosses.men(n), .fixedDays(n) for gates.
+- RETIRED: NO BOSS A SURE WIN -> graveyard/ (POSTMORTEM_NO_BOSS_A_SURE_WIN_12_8_26.txt). RE-AIMED: THE HARD PLACES D1 (no upper bound of
+  seven: the ladder's). TOOLS: tools/bohemia_eyes_five_killers.js kits 'start' and 'middle'; the whole-ladder walk records days/fixed.
+- FOR HOME BASE (rule 568, NOT LIVE, measured: no code names it): a boss's hoard goes to the purse (BohemiaPurse.credit in lairFell), his
+  verb is a phone button used on the map (SOW, CULTURE, CHILL at your place or his), his REACH gives food at a stop, his fall changes the
+  map. 568(c) wants each in his settlement (a building, a person, a store); BohemiaHomeMap.give is the door. Not built here.
+- FOR TUNING: a full company's fight by hand (12 men's turns at 3 s each in my model) is the length, not the boss: THE TOOTH's median is
+  16.5 min by hand (6.8 on AUTO). FOR COMBAT: the top boss is 17, under the 20 PLUMBER EIGHTEEN measured; frames are ask row 993's.
+- NOT RE-RUN THIS ROUND (long walks, each solo): THE BOSS ARRIVES (1-9), BOSSES ACT ONE, EVERY BOSS HOLDS ITS FRAMES, THE HARD PLACES'
+  F1/H1 walk (THE PLATE now stands 12), the whole-ladder walk. The starting crew on AUTO met THE TAP at 9 in those walks: a walk that
+  counted on winning past THE POT with the starting three will lose more (it already ended fights it lost).
+- NEXT: (1) re-run the long walks above one at a time; (2) THE TOOTH a little lighter in armour (fewer rounds, the same odds); (3) THE
+  DRAIN (24) with his fixed band and fixed.against from the start (the ladder gate goes red without fixed); (4) rule 568 with HOME BASE.
+
+[bb Battle Brothers never grows a legendary place for your company; it shows you the door, you look, you fall back, you come back]
+[analog horror: somebody wrote the count on his flyer in marker, and on day ninety it is the same count, in the same hand, still wet]
+
+## BOSSES FIVE, 12/6/26: NOTHING DRAGS HIM, AND THE FIGHT WAITS FOR HIM (BUILD 12/6zzza, 2f74b2e67): VAMILY RULE 560, AND THE CLIMB'S RIGGERS
 Record (rule 556, committed before the build): records/BOHEMIA_BOSSES_FIVE_NOTHING_DRAGS_HIM_THE_FIGHT_WAITS_12_6_26.md. Gate NOTHING DRAGS HIM
 21/0 (new, registered, about 9 min, run alone: gates/nothing_drags_him_gate.js). VOTE bosses5-nothing-drags-him-12-6. Deployed (pages SUCCESS 63890b676).
 - WHAT DRAGGED HIM (measured): the party never moved by itself; a chain of cards did: TIA CARMEN on a timer (60 s after load, anywhere,

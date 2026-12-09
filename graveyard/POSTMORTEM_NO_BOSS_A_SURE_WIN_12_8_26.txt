@@ -1,0 +1,15 @@
+POST-MORTEM: NO BOSS A SURE WIN (gates/no_boss_a_sure_win_gate.js, BOSSES 12/1), RETIRED 12/8/26 BY BOSSES SIX
+
+WHAT IT GUARDED: rule 502 for the bosses (Paolo 11/30: 'I'm still facing like one or two enemies'): bosses one to nine grew with the
+company's strength (the row's 'rises', slices/bohemia_bosses.js risesFor), so five killers at level 14 never met THE POT's four alone.
+S1 no boss a sure win for five killers; S2 a fresh crew meets him as he stood; S3 at strength 201 each of the nine stands with more.
+
+THE RULING THAT KILLED IT: VAMILY rule 599 (Paolo 12/7): 'for the Valheim-like mini-bosses... I think those will always be a fixed
+amount of enemies... ascending by how difficult it is... the first boss, the pot, is like 3 enemies, and then the next one is like 9'.
+Rule 599(b): 'Rule 502's growth is dead for the bosses (it stays for the road and the jobs).' So S2 and S3 guard a mechanism that is
+gone, and S1 asks the opposite of what he asked: THE POT is 3 by his number, and five killers at level 14 meet three men easily, as
+Battle Brothers' late company meets an early legendary place.
+
+WHAT REPLACED IT: A BOSS IS A FIXED FIGHT (gates/a_boss_is_a_fixed_fight_gate.js: the same men at a fresh and a strong company, the ladder
+never down, THE POT 3, no rises left) and THE LAIRS ARE WORTH IT re-aimed (every boss a real fight for the crew AT HIS RUNG, never a
+walkover, never hopeless, costs blood, inside the time). Record: records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md.

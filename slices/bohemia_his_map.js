@@ -485,9 +485,14 @@
           if (onGlass(pb, 0)) {
             var placed = down && S.places.some(function (P) { return P.n === n; }), quiet = down && painted(n);   /* __THE_BOSSES__ (rule 338): his changed place is the mark */
             var mk = null;   /* FIXES TEN (rule 533(a)): the skull and its plate as drawn, the finger's mark */
-            if (!quiet) { var kx = placed ? pb.sx - 14 * scale() / 2 : pb.sx; mk = blitBox(blit(gx, down ? 'dead' : 'skull', kx, pb.sy - 2, down ? 0.9 : ((beat % 2) ? 1 : 0.8)), kx, pb.sy - 2);
-              if (!placed) mk = boxOf(mk, plate(gx, n, pb.sx, pb.sy, down ? PAL.g : '#ff6a55')); }   /* a fallen boss whose place stands there gives his plate to the place */
-            LAST.drew.boss = LAST.drew.boss || []; LAST.drew.boss.push({ n: n, x: Math.round(pb.sx), y: Math.round(pb.sy), down: down, quiet: quiet, box: mk });
+            /* __HE_CAN_TELL_BEFORE_HE_GOES__ (BOSSES SIX 12/8, VAMILY rule 599(d)): a standing boss's mark says how many stand there (his plate)
+               and how they compare to the company now (one to three skulls: the fight played, not guessed, slices/bohemia_bosses.js warn) */
+            var wn = null; if (!down) { try { wn = root.BohemiaBosses && BohemiaBosses.warn ? BohemiaBosses.warn(n) : null; } catch (e) { wn = null; } }
+            var nk = wn && wn.skulls > 1 ? wn.skulls : 1, pt = n + (wn && wn.men ? ' \u00b7 ' + wn.men : '');
+            if (!quiet) { var kx = placed ? pb.sx - 14 * scale() / 2 : pb.sx, kw = (MARKER_PT[scale()] || 26) * 0.62;
+              for (var ki = 0; ki < nk; ki++) { var kxi = kx + (ki - (nk - 1) / 2) * kw; mk = boxOf(mk, blitBox(blit(gx, down ? 'dead' : 'skull', kxi, pb.sy - 2, down ? 0.9 : ((beat % 2) ? 1 : 0.8)), kxi, pb.sy - 2)); }
+              if (!placed) mk = boxOf(mk, plate(gx, pt, pb.sx, pb.sy, down ? PAL.g : '#ff6a55')); }   /* a fallen boss whose place stands there gives his plate to the place */
+            LAST.drew.boss = LAST.drew.boss || []; LAST.drew.boss.push({ n: n, x: Math.round(pb.sx), y: Math.round(pb.sy), down: down, quiet: quiet, box: mk, skulls: down ? 0 : nk, men: wn ? wn.men : null, plate: placed ? null : pt });
           } else if (!down) offB.push({ p: pb, n: n, i: (row(n) || {}).i != null ? row(n).i : 99 });
         }
         if (offB.length) LAST.drew.offFound = offB.length;   /* found, not killed, off the glass: marked where he stands, nothing at the edge */

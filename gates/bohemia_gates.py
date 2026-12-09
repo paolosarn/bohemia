@@ -8996,10 +8996,13 @@ GATES = [
      "lairs, Battle Brothers' legendary places as the model (a fixed fight far bigger than an ordinary one, a prize no shop sells): seven "
      "of his own a tier up with a champion, about eleven round him, a hoard growing up the ladder (D1); THE PLATE played for real stands 11 "
      "(F1) and his fall pays his hoard once and says it on his card (H1). Planted: no champion, his old four, an unpaid hoard. under 10 min", True),
-    ('NO BOSS A SURE WIN', ['node', 'gates/no_boss_a_sure_win_gate.js'],
-     "BOSSES gate, 12/1, rule 502 (Paolo 11/30: 'I'm still facing like one or two enemies'): EYES' five killers at their best against every "
-     "boss who fights, his men rising with the company (slices/bohemia_bosses.js risesFor): none a sure win, each costs men (S1); a fresh "
-     "crew meets him as he stood (S2); at strength 201 each of bosses 1 to 9 stands with more than his crew (S3). Planted fails. about 3 min", True),
+    ('A BOSS IS A FIXED FIGHT', ['node', 'gates/a_boss_is_a_fixed_fight_gate.js'],
+     "BOSSES SIX gate, 12/8, VAMILY rule 599 (Paolo 12/7: 'those will always be a fixed amount of enemies... ascending by how difficult it "
+     "is... the first boss, the pot, is like 3 enemies, and then the next one is like 9'): THE POT is 3 (L1); the ladder never goes down, "
+     "men and day (L2); no rises left (L3); every boss a fixed day and the crew he was measured against (L4); no band over 20 (L5); real "
+     "rows (L6); on the demo every boss's door hands the same men on the same day to a fresh crew on day 2 and a strong one on day 150 (F1); "
+     "THE POT's map mark, the card at his sign and his rumour say how many and how they compare to the crew now (W1-W3), no dev text (W4). "
+     "Planted fails. about 4 min", True),
     ('THE SOIL', ['node', 'gates/the_soil_gate.js'],
      "BOSSES gate, 11/29, the routine 'BOSSES: 19 and up, each a building' (rules 482, 493, 497, 510): THE SOIL, the ladder's 20th: his "
      "rows, YOUR FIELDS earned by his SOW alone (home_base.json unlocks, ECONOMY's worth, the lot catalogue), his pictures (D1); "
@@ -9033,11 +9036,10 @@ GATES = [
      "THE TECH, his hand, lives at your place and his place's one camera has her on the glass by name (K1, tools/bohemia_bosses_his_camera.js). "
      "Planted fails. about 8 min", True),
     ('THE LAIRS ARE WORTH IT', ['node', 'gates/the_lairs_are_worth_it_gate.js'],
-     "BOSSES gate, 11/28, rules 493(c)(d) (the routine 'BOSSES: the lairs worth it': EYES 2 measured five killers at 0 to 100 of 100 "
-     "across the lairs): EYES' five killers at their best (level 14, the late kit, EYES' own tool) against the nine lairs as the map hands "
-     "them, 40 seeded fights a lair, the fight's own rules and brain both sides: every lair guards its prize (his own named weapon, "
-     "ARMORY's, guarded by him; a hoard; a fixed day; said on his card) (G1); every lair won 20 to 92 in 100 (O1); the ladder climbs, the "
-     "first three won 15 in 100 more than the last three (O2); every lair costs blood (O3); every boss stood (O4). Planted fails. about 3 min", True),
+     "BOSSES gate, 11/28, rules 493(c)(d); RE-AIMED 12/8 (BOSSES SIX) to rule 599: every boss who fights against THE CREW A PLAYER HAS AT "
+     "HIS RUNG (his row's fixed.against, made by EYES' own tool), his fixed band on his fixed day, 20 seeded fights a boss, the fight's own "
+     "rules and brain both sides: every lair guards its prize (G1); every boss won 20 to 92 in 100 (O1); every boss costs blood (O3); "
+     "every boss stood as his row says (O4); every fight under 15 minutes on AUTO (O5). Planted fails. about 9 min", True),
     ('NO RAINBOW ON A PERSON', ['python3', 'gates/no_rainbow_on_a_person_gate.py'],
      "CHARACTER gate, 11/29, rule 159 (Paolo 10/24: 'it's an economic apocalypse... there shouldn't be so much colour') and COLOUR IS "
      "TERRITORY: no roll a person is built from deals a loud cloth outside its wearer's gang colour (the outfit step's own loud() and "

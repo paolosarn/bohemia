@@ -1,6 +1,6 @@
 {
  "draft": true,
- "about": "BOSSES lane, 11/2/26 (rule 302, Paolo 11/2: 'Battle Brothers has unique locations and bosses with themes, I want that too... each time you kill a boss you get something that helps you interact with the city'). Act one's first three bosses, in the ladder's order (records/BOHEMIA_THE_BOSS_LADDER_v7_8_7_26.md rows 1-3). WORLD TWO's boss_map.json still owns the sign, where he stands and what falls with him; this file owns his PLACE (the landmark you see from afar), his RUMOUR (the feed), his FIGHT (the man, his gear, his crew, his board, his one lesson) and his VERB (the phone's button and what it does on the grid). Read by slices/bohemia_bosses.js. Every word is a draft:true attempt; every number is a shape TUNING owns. A modder adds a boss by adding a row whose 'n' matches a boss_map.json row. ROUND 2 (BOSSES 11/2, rule 330, ask lines 328 and 329: 'each one has to have their own aesthetic, and maybe a quest or two that leads up to them... I'm so confused by what that means'): boss.look is HIS OWN look on the people's rig (tools/bohemia_bosses_the_three_men.py); place.paint names his place's pictures painted in the map's own look (slices/boss_places/, tools/bohemia_bosses_paint_their_places_11_2_26.py), before and after; lead.asker is the person who lost something to him and asks for help (a mouth card on the road, CONTENT's card), lead.thing is the clue at his sign, read out by one of your men (it tells where he is and what he does to the valley); after is the person who tells you, the moment he falls, what his verb does in plain words and numbers; verb.button is the phone's one plain line and verb.tip what a held finger on it says; verb.first is what the map and the feed say the first time. BOSSES FIX 11/3 (rule 338, ask line 346: 'we still don't know what killing them does'): after.valley is the ONE line the one who asked says the moment he falls (what it means for the valley), after.take the button; verb.hand is the thing he hands you (his pot, his wrench, his filter: slices/boss_places/hand_<verb>.png, tools/bohemia_bosses_what_they_hand_you_11_3_26.py) with its one plain line (what, where, how often, the number), shown on her card and flown into the phone; verb.first.rise is the number that rises off your men where a verb is used. after.says stays as the long form (the held finger's). BOSSES 4 11/3 (rules 330, 337, 338, ask lines 328, 345, 346): THE BURN, THE SURVEYOR and THE CLIMB, assets first (his own model through the pipe: tools/bohemia_bosses_four_to_six_11_3_26.py; his place before and after: tools/bohemia_bosses_paint_four_to_six_11_3_26.py; the thing he hands you: tools/bohemia_bosses_what_they_hand_you_11_3_26.py run with four_to_six). Three new verbs, each its own kind of place so the phone's one button never hides another: burn (at night, on a dark block off a town, once a night; the fire stays and lights its blocks at night), survey (on a road, once a day: the fog lifts round you for good), climb (beside a tower, once a tower: the floors nobody reached pay batteries). verb.place_after is the small thing the verb leaves on the block (boss_places/<key>). BOSSES 11/8 (rule 437(a), ask lines 167, 346, 522: the first boss changes the map and the world around him, and it is real): 'ground' is the streets his crew holds round his place: every street block on the ring 'radius' blocks out from his door is shut by his crew's CHECKPOINT (slices/boss_places/<pic>_<x|y>_before/after, tools/bohemia_bosses_the_pots_ground_11_8_26.py) but his front (the way the sign points), so the map's own route goes round his ground; when he falls every checkpoint is shoved to the kerb and the walk goes through, 'till' batteries pay from what he held (Battle Brothers pays a big fight with what the place held), 'feed' is the strip's post ({where}, {streets}, {n}), 'mine' your company's ({till}), 'card' the one line under the thing he hands you. Kept with the game. BOSSES 11/9 (rule 440(b): the next two, each changing the map ITS OWN WAY): 'pipe' is THE TAP's: a water main from his door toward the nearest town ('length' blocks of the map's own route); while he stands his watchers sit on it and every pipe block your crew steps onto, a bolt takes 'bolt' blood off one man ('rise' rises off the crew; 'feed_hit' and 'say_hit' the first time); when he falls the pipe is a line of taps, every block a main for his own verb, painted slices/boss_places/<pic>_<x|y>_before/after (tools/bohemia_bosses_the_taps_pipe_11_9_26.py); 'feed' the street's post ({taps}, {town}, {where}), 'card' her line under his wrench. And 'machines' is THE FILTER's: 'count' of the plant's old robots standing on street blocks 'near' to 'far' round his door; while he stands, the crew stepping beside one is met by it (its card first, the 'band' on the board) and a win drops it; when he falls every machine still standing drops where it stands; a dropped machine is a wreck the crew strips once for 'tape' (the supplies); pictures slices/boss_places/<pic>_before/after (tools/bohemia_bosses_the_filters_machines_11_9_26.py); 'feed' ({wrecks}, {where}), 'feed_strip' and 'rise_strip' ({tape}), 'card' her line under his filter.",
+ "about": "BOSSES lane, 11/2/26 (rule 302, Paolo 11/2: 'Battle Brothers has unique locations and bosses with themes, I want that too... each time you kill a boss you get something that helps you interact with the city'). Act one's first three bosses, in the ladder's order (records/BOHEMIA_THE_BOSS_LADDER_v7_8_7_26.md rows 1-3). WORLD TWO's boss_map.json still owns the sign, where he stands and what falls with him; this file owns his PLACE (the landmark you see from afar), his RUMOUR (the feed), his FIGHT (the man, his gear, his crew, his board, his one lesson) and his VERB (the phone's button and what it does on the grid). Read by slices/bohemia_bosses.js. Every word is a draft:true attempt; every number is a shape TUNING owns. A modder adds a boss by adding a row whose 'n' matches a boss_map.json row. ROUND 2 (BOSSES 11/2, rule 330, ask lines 328 and 329: 'each one has to have their own aesthetic, and maybe a quest or two that leads up to them... I'm so confused by what that means'): boss.look is HIS OWN look on the people's rig (tools/bohemia_bosses_the_three_men.py); place.paint names his place's pictures painted in the map's own look (slices/boss_places/, tools/bohemia_bosses_paint_their_places_11_2_26.py), before and after; lead.asker is the person who lost something to him and asks for help (a mouth card on the road, CONTENT's card), lead.thing is the clue at his sign, read out by one of your men (it tells where he is and what he does to the valley); after is the person who tells you, the moment he falls, what his verb does in plain words and numbers; verb.button is the phone's one plain line and verb.tip what a held finger on it says; verb.first is what the map and the feed say the first time. BOSSES FIX 11/3 (rule 338, ask line 346: 'we still don't know what killing them does'): after.valley is the ONE line the one who asked says the moment he falls (what it means for the valley), after.take the button; verb.hand is the thing he hands you (his pot, his wrench, his filter: slices/boss_places/hand_<verb>.png, tools/bohemia_bosses_what_they_hand_you_11_3_26.py) with its one plain line (what, where, how often, the number), shown on her card and flown into the phone; verb.first.rise is the number that rises off your men where a verb is used. after.says stays as the long form (the held finger's). BOSSES 4 11/3 (rules 330, 337, 338, ask lines 328, 345, 346): THE BURN, THE SURVEYOR and THE CLIMB, assets first (his own model through the pipe: tools/bohemia_bosses_four_to_six_11_3_26.py; his place before and after: tools/bohemia_bosses_paint_four_to_six_11_3_26.py; the thing he hands you: tools/bohemia_bosses_what_they_hand_you_11_3_26.py run with four_to_six). Three new verbs, each its own kind of place so the phone's one button never hides another: burn (at night, on a dark block off a town, once a night; the fire stays and lights its blocks at night), survey (on a road, once a day: the fog lifts round you for good), climb (beside a tower, once a tower: the floors nobody reached pay batteries). verb.place_after is the small thing the verb leaves on the block (boss_places/<key>). BOSSES 11/8 (rule 437(a), ask lines 167, 346, 522: the first boss changes the map and the world around him, and it is real): 'ground' is the streets his crew holds round his place: every street block on the ring 'radius' blocks out from his door is shut by his crew's CHECKPOINT (slices/boss_places/<pic>_<x|y>_before/after, tools/bohemia_bosses_the_pots_ground_11_8_26.py) but his front (the way the sign points), so the map's own route goes round his ground; when he falls every checkpoint is shoved to the kerb and the walk goes through, 'till' batteries pay from what he held (Battle Brothers pays a big fight with what the place held), 'feed' is the strip's post ({where}, {streets}, {n}), 'mine' your company's ({till}), 'card' the one line under the thing he hands you. Kept with the game. BOSSES 11/9 (rule 440(b): the next two, each changing the map ITS OWN WAY): 'pipe' is THE TAP's: a water main from his door toward the nearest town ('length' blocks of the map's own route); while he stands his watchers sit on it and every pipe block your crew steps onto, a bolt takes 'bolt' blood off one man ('rise' rises off the crew; 'feed_hit' and 'say_hit' the first time); when he falls the pipe is a line of taps, every block a main for his own verb, painted slices/boss_places/<pic>_<x|y>_before/after (tools/bohemia_bosses_the_taps_pipe_11_9_26.py); 'feed' the street's post ({taps}, {town}, {where}), 'card' her line under his wrench. And 'machines' is THE FILTER's: 'count' of the plant's old robots standing on street blocks 'near' to 'far' round his door; while he stands, the crew stepping beside one is met by it (its card first, the 'band' on the board) and a win drops it; when he falls every machine still standing drops where it stands; a dropped machine is a wreck the crew strips once for 'tape' (the supplies); pictures slices/boss_places/<pic>_before/after (tools/bohemia_bosses_the_filters_machines_11_9_26.py); 'feed' ({wrecks}, {where}), 'feed_strip' and 'rise_strip' ({tape}), 'card' her line under his filter. BOSSES SIX 12/8 (VAMILY rule 599, Paolo 12/7: 'those will always be a fixed amount of enemies... ascending by how difficult it is... the first boss, the pot, is like 3 enemies, and then the next one is like 9'; records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): A BOSS IS A FIXED FIGHT. His men are 'boss.kind', then 'crew', then 'lair.guards' (count each), nothing added for the company's strength (rule 502's 'rises' are gone from every row); 'fixed.days' is the day his men are dressed for, the same whatever the day he comes (it replaces lair.days); 'fixed.against' is the crew he was measured against (men, level, kit: 'start' each man's own kit, 'middle' the town shelf, 'late' the city shelf, 'endgame' its top). THE LADDER CLIMBS in this file's order: each boss who fights has as many men as the one before or more, on the same day or later (gates/a_boss_is_a_fixed_fight_gate.js holds it; THE MIDWIFE is met, never fought). 'warn' is what his map mark, the card at his sign and his rumour say before he goes: '{THEM}' his men, '{us}' the company's, as words; 'skulls' and 'rumour_skulls' the compare for one, two or three skulls (the fight played against the crew now, the job board's own reader); 'wait_ms' how long his rumour waits for that read.",
  "verbs_order": [
   "fix",
   "treat",
@@ -37,7 +37,7 @@
    },
    "rumour": {
     "who": "@tia_carmen",
-    "txt": "Nobody eats on the strip unless THE POT says so. He has the last good pot, mijo. Ten men guard a saucepan."
+    "txt": "Nobody eats on the strip unless THE POT says so. He has the last good pot, mijo. Two men guard a saucepan."
    },
    "boss": {
     "kind": "militia_captain",
@@ -48,9 +48,7 @@
     "shield": "Wooden Shield",
     "look": "boss_pot_0"
    },
-   "rises": {"from": 60, "per": 12, "max": 8, "guards": ["militia_captain", "brigand_marauder"], "draft": true, "why": "BOSSES 12/1, rule 502: measured against five killers (records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md)"},
    "crew": [
-    "militia",
     "militia",
     "militia"
    ],
@@ -130,6 +128,16 @@
     "card": "HIS LINE COOKS RAN. {STREETS} OPEN ON THE MAP. HIS TILL: +{till} BATTERIES.",
     "card_none": "HIS LINE COOKS RAN. HIS TILL: +{till} BATTERIES.",
     "note": "draft:true. The radius, the till and every word are first attempts; TUNING owns 3 blocks and 30 batteries."
+   },
+   "fixed": {
+    "days": 3,
+    "against": {
+     "men": 3,
+     "level": 1,
+     "kit": "start"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
    }
   },
   {
@@ -153,12 +161,15 @@
     "shield": null,
     "look": "boss_tap_0"
    },
-   "rises": {"from": 60, "per": 12, "max": 8, "guards": ["brigand_marauder", "brigand_marksman"], "draft": true, "why": "BOSSES 12/1, rule 502: measured against five killers (records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md)"},
    "crew": [
-    "lower_brigand_marksman",
-    "lower_brigand_marksman",
-    "lower_brigand_raider",
-    "brigand_thug"
+    "brigand_thug",
+    "brigand_thug",
+    "brigand_thug",
+    "brigand_thug",
+    "brigand_thug",
+    "brigand_thug",
+    "brigand_poacher",
+    "brigand_poacher"
    ],
    "crew_word": "THE TAP AND HIS PIPE WATCHERS",
    "board": "landfill",
@@ -238,8 +249,19 @@
      "who": "@la_vecina",
      "txt": "Nobody on the pipe with a crossbow any more. The pipe from the pump house to {town} has {taps} on it now, bring jugs."
     },
-    "card": "HIS PIPE WATCHERS CAME DOWN. HIS PIPE TO {TOWN} IS {TAPS}: TURN THE WATER ON AT EACH, +{pay} BATTERIES.", "card_none": "HIS PIPE WATCHERS CAME DOWN.",
+    "card": "HIS PIPE WATCHERS CAME DOWN. HIS PIPE TO {TOWN} IS {TAPS}: TURN THE WATER ON AT EACH, +{pay} BATTERIES.",
+    "card_none": "HIS PIPE WATCHERS CAME DOWN.",
     "note": "draft:true. The length, the bolt and every word are first attempts; TUNING owns 7 blocks and 6 blood."
+   },
+   "fixed": {
+    "days": 8,
+    "against": {
+     "men": 8,
+     "level": 3,
+     "kit": "start"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
    }
   },
   {
@@ -259,16 +281,19 @@
     "kind": "necromancer",
     "name": "THE FILTER",
     "title": "the last man who knows the plant",
-    "hp_x": 2.0,
+    "hp_x": 4.0,
     "weapon": "Butcher's Cleaver",
     "shield": null,
     "look": "boss_filter_0"
    },
-   "rises": {"from": 60, "per": 8, "max": 12, "guards": ["fallen_hero", "armored_wiederganger"], "draft": true, "why": "BOSSES 12/1, rule 502: measured against five killers (records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md)"},
    "crew": [
     "wiederganger",
     "wiederganger",
-    "wiederganger",
+    "armored_wiederganger",
+    "armored_wiederganger",
+    "armored_wiederganger",
+    "armored_wiederganger",
+    "armored_wiederganger",
     "armored_wiederganger"
    ],
    "crew_word": "THE FILTER AND THE PLANT'S ROBOTS",
@@ -360,8 +385,19 @@
      "who": "@doc_reyes",
      "txt": "The plant's robots fell down on {where} all at once, mija, right where they stood. The kids are already pulling wire out of them."
     },
-    "card": "HIS ROBOTS DROPPED WHERE THEY STOOD: {WRECKS} ON THE MAP. STRIP EACH ONE FOR +{tape} TAPE.", "card_none": "HIS ROBOTS DROPPED WHERE THEY STOOD.",
+    "card": "HIS ROBOTS DROPPED WHERE THEY STOOD: {WRECKS} ON THE MAP. STRIP EACH ONE FOR +{tape} TAPE.",
+    "card_none": "HIS ROBOTS DROPPED WHERE THEY STOOD.",
     "note": "draft:true. The count, the band, the tape and every word are first attempts; TUNING owns 3 machines, two robots a fight and 4 tape."
+   },
+   "fixed": {
+    "days": 12,
+    "against": {
+     "men": 8,
+     "level": 3,
+     "kit": "start"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
    }
   },
   {
@@ -386,11 +422,16 @@
     "look": "boss_burn_0",
     "says": "Warm costs. Everybody pays the Burn."
    },
-   "rises": {"from": 60, "per": 12, "max": 8, "guards": ["brigand_marauder", "brigand_raider"], "draft": true, "why": "BOSSES 12/1, rule 502: measured against five killers (records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md)"},
    "crew": [
     "brigand_thug",
     "brigand_thug",
-    "lower_brigand_raider"
+    "brigand_thug",
+    "brigand_thug",
+    "brigand_thug",
+    "brigand_thug",
+    "brigand_thug",
+    "brigand_thug",
+    "brigand_poacher"
    ],
    "crew_word": "THE BURN AND HIS STOKERS",
    "board": "landfill",
@@ -468,8 +509,19 @@
      "who": "@abuela_paz",
      "txt": "His stokers walked off and left the drums burning on {where}. Everybody is warming up, mijo, and nobody charged us."
     },
-    "card": "HIS {DRUMS} BURN FOR YOU NOW: AT NIGHT, {light} BLOCKS ROUND EACH, YOU SEE LIKE IN THE DAY.", "card_none": "HIS DRUMS BURN FOR YOU NOW.",
+    "card": "HIS {DRUMS} BURN FOR YOU NOW: AT NIGHT, {light} BLOCKS ROUND EACH, YOU SEE LIKE IN THE DAY.",
+    "card_none": "HIS DRUMS BURN FOR YOU NOW.",
     "note": "draft:true. The radius, the sight, the drums and every word are first attempts; TUNING owns 5 blocks of dark, 1 block of sight and 4 drums."
+   },
+   "fixed": {
+    "days": 14,
+    "against": {
+     "men": 8,
+     "level": 4,
+     "kit": "start"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
    }
   },
   {
@@ -494,11 +546,16 @@
     "look": "boss_surveyor_0",
     "says": "Every street has a price. I sell it by the piece."
    },
-   "rises": {"from": 60, "per": 12, "max": 6, "guards": ["bounty_hunter", "mercenary"], "draft": true, "why": "BOSSES 12/1, rule 502: measured against five killers (records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md)"},
    "crew": [
     "bounty_hunter_marksman",
     "bounty_hunter_marksman",
-    "caravan_guard"
+    "caravan_guard",
+    "caravan_guard",
+    "caravan_guard",
+    "caravan_guard",
+    "caravan_hand",
+    "caravan_hand",
+    "caravan_hand"
    ],
    "crew_word": "THE SURVEYOR AND HIS CHAINMEN",
    "board": "ruin",
@@ -584,8 +641,19 @@
      "who": "@manny_trucks",
      "txt": "The street signs are back up on {where}, and his lines go out to all {n} towns. Real lines, no charge."
     },
-    "card": "HIS SIDE IS BACK ON THE MAP FOR GOOD, AND HIS LINES RUN OUT TO ALL {TOWNS}.", "card_none": "HIS SIDE IS BACK ON THE MAP FOR GOOD.",
+    "card": "HIS SIDE IS BACK ON THE MAP FOR GOOD, AND HIS LINES RUN OUT TO ALL {TOWNS}.",
+    "card_none": "HIS SIDE IS BACK ON THE MAP FOR GOOD.",
     "note": "draft:true. The radius, the posts and every word are first attempts; TUNING owns 5 blocks of his side and 4 posts."
+   },
+   "fixed": {
+    "days": 18,
+    "against": {
+     "men": 8,
+     "level": 4,
+     "kit": "middle"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
    }
   },
   {
@@ -610,11 +678,17 @@
     "look": "boss_climb_0",
     "says": "Going up? Not you."
    },
-   "rises": {"from": 60, "per": 12, "max": 8, "guards": ["brigand_raider", "brigand_marksman"], "draft": true, "why": "BOSSES 12/1, rule 502: measured against five killers (records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md)"},
    "crew": [
+    "brigand_thug",
+    "brigand_thug",
+    "brigand_thug",
+    "brigand_thug",
+    "brigand_thug",
     "brigand_raider",
     "brigand_raider",
-    "brigand_marksman"
+    "brigand_marksman",
+    "brigand_marksman",
+    "brigand_poacher"
    ],
    "crew_word": "THE CLIMB AND HIS RIGGERS",
    "board": "casino",
@@ -724,8 +798,19 @@
      "who": "@nena_scraps",
      "txt": "The hoist came down on {where} and the people he kept up top came down with it. They need somewhere to live."
     },
-    "card": "THE PEOPLE HE KEPT UP TOP CAME DOWN: {KEPT} AT THE FOOT OF HIS TOWERS. WALK UP AND THEY COME TO YOUR PLACE.", "card_none": "THE PEOPLE HE KEPT UP TOP CAME DOWN.",
+    "card": "THE PEOPLE HE KEPT UP TOP CAME DOWN: {KEPT} AT THE FOOT OF HIS TOWERS. WALK UP AND THEY COME TO YOUR PLACE.",
+    "card_none": "THE PEOPLE HE KEPT UP TOP CAME DOWN.",
     "note": "draft:true. The sight, the leash, the band, the names and every word are first attempts; TUNING owns 6 blocks of sight, 8 of leash, two riggers a fight and a day before the next party."
+   },
+   "fixed": {
+    "days": 22,
+    "against": {
+     "men": 8,
+     "level": 4,
+     "kit": "middle"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
    }
   },
   {
@@ -750,11 +835,17 @@
     "look": "boss_locksmith_0",
     "says": "Every door is mine. You want in? Knock."
    },
-   "rises": {"from": 60, "per": 12, "max": 8, "guards": ["brigand_raider", "mercenary"], "draft": true, "why": "BOSSES 12/1, rule 502: measured against five killers (records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md)"},
    "crew": [
     "brigand_thug",
     "brigand_thug",
-    "caravan_guard"
+    "brigand_thug",
+    "brigand_thug",
+    "caravan_guard",
+    "caravan_guard",
+    "caravan_guard",
+    "brigand_raider",
+    "brigand_raider",
+    "mercenary"
    ],
    "crew_word": "THE LOCKSMITH AND HIS KEYMEN",
    "board": "place_downtown",
@@ -839,6 +930,16 @@
     "card": "HIS {GATES} ARE CUT: THE STREETS ROUND HIS SHOP STAY OPEN ALL NIGHT.",
     "card_none": "HIS GATES ARE CUT.",
     "note": "BOSSES 11/11 (the coordinator's round 'the next three from the ladder', rule 441): THE LOCKSMITH changes the map with the CLOCK. While he stands, 'gates' street blocks 'near'..'far' round his shop (each a street running one way whose shutting makes the walk round it at least 'min_detour' blocks longer, never one that cuts a way) are open by day and shut at night; the map's own walk goes round (slices/bohemia_bosses.js (15) HIS GATES, cityWalkable wrapped). When he falls the chains are cut and they stay open all night. Pictures: slices/boss_places/curfew_night, curfew_day, curfew_after (tools/bohemia_bosses_seven_to_nine_places_11_11_26.py)."
+   },
+   "fixed": {
+    "days": 28,
+    "against": {
+     "men": 9,
+     "level": 5,
+     "kit": "middle"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
    }
   },
   {
@@ -863,11 +964,18 @@
     "look": "boss_charge_0",
     "says": "You want a door? I make doors."
    },
-   "rises": {"from": 60, "per": 12, "max": 8, "guards": ["brigand_marauder", "brigand_raider"], "draft": true, "why": "BOSSES 12/1, rule 502: measured against five killers (records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md)"},
    "crew": [
-    "lower_brigand_raider",
+    "brigand_raider",
+    "brigand_raider",
+    "brigand_raider",
+    "brigand_raider",
     "brigand_thug",
-    "brigand_marksman"
+    "brigand_thug",
+    "brigand_marksman",
+    "brigand_marksman",
+    "brigand_marksman",
+    "brigand_marauder",
+    "brigand_marauder"
    ],
    "crew_word": "THE CHARGE AND HIS POWDER MEN",
    "board": "canyon",
@@ -956,6 +1064,16 @@
     "card": "HIS {MINES} ARE DUG UP: HIS STREETS ARE SAFE AT NIGHT.",
     "card_none": "HIS MINES ARE DUG UP.",
     "note": "BOSSES 11/11 (the coordinator's round 'the next three from the ladder', rule 441): THE CHARGE changes the map with a DANGER YOU READ BY DAY. While he stands, 'count' can charges sit in street blocks 'near'..'far' round his yard (the sign's way in first). By day a mine within 'spot' blocks the crew can see is spotted for good (drawn, and the map's own walk goes round it, never where that cuts the crew off from him); at night one never spotted goes off when the walk crosses it: the walk stops, one man (never the main man) takes the injuries table's 'wound' for 'days' days and 'blood' blood (BohemiaCondition), the block a hole. When he falls every one is dug up (slices/bohemia_bosses.js (16) HIS MINES). Pictures: slices/boss_places/mine_before, mine_after (tools/bohemia_bosses_seven_to_nine_places_11_11_26.py)."
+   },
+   "fixed": {
+    "days": 32,
+    "against": {
+     "men": 10,
+     "level": 5,
+     "kit": "middle"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
    }
   },
   {
@@ -980,10 +1098,17 @@
     "look": "boss_machinist_0",
     "says": "Pipe, a cap, a nail. That's a gun. That's my gun."
    },
-   "rises": {"from": 60, "per": 12, "max": 8, "guards": ["mercenary_marksman", "brigand_marauder"], "draft": true, "why": "BOSSES 12/1, rule 502: measured against five killers (records/BOHEMIA_BOSSES_NO_BOSS_A_SURE_WIN_12_1_26.md)"},
    "crew": [
     "brigand_marksman",
-    "lower_brigand_marksman",
+    "brigand_marksman",
+    "brigand_marksman",
+    "mercenary_marksman",
+    "mercenary_marksman",
+    "brigand_raider",
+    "brigand_raider",
+    "brigand_raider",
+    "brigand_marauder",
+    "brigand_marauder",
     "brigand_thug"
    ],
    "crew_word": "THE MACHINIST AND HIS SHOP BOYS",
@@ -1084,6 +1209,16 @@
     "card": "HIS NAILS ARE SWEPT: {BLOCKS} OF HIS ROAD, {fast}% FASTER THAN THE GROUND ROUND IT.",
     "card_none": "HIS NAILS ARE SWEPT.",
     "note": "BOSSES 11/11 (the coordinator's round 'the next three from the ladder', rule 441): THE MACHINIST changes the map with TIME. While he stands, 'count' street blocks within 'radius' of his shop (the sign's way in first) are nailed: each costs the walk 'slow' times the map's own minutes (cityStepMins wrapped), so the walk by minutes goes round where it can. When he falls they are swept and stay his carts' road: 'fast' times the minutes, for good (slices/bohemia_bosses.js (17) HIS NAILS). Pictures: slices/boss_places/nails_before, nails_after (tools/bohemia_bosses_seven_to_nine_places_11_11_26.py)."
+   },
+   "fixed": {
+    "days": 36,
+    "against": {
+     "men": 10,
+     "level": 6,
+     "kit": "middle"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
    }
   },
   {
@@ -1211,7 +1346,42 @@
     "card_none": "HIS WAGON IS STRIPPED.",
     "note": "BOSSES 11/14 (the coordinator's round 'BOSSES turn up', rules 441, 447): THE PLATE changes the map with A WALL THAT MOVES. While he stands his plated wagon rolls back and forth along a road of 'min_len' to 'max_len' blocks between two street blocks 'near'..'far' round his press, one block every 'step_mins' of the game's own clock; the block it stands on is shut (slices/bohemia_bosses.js (18) HIS WAGON, cityWalkable's bosses wrapper), never the crew's. When he falls it is stripped and parked at the end of its road. Pictures: slices/boss_places/wagon_before, wagon_after (tools/bohemia_bosses_ten_to_twelve_places_11_14_26.py)."
    },
-   "lair": {"guards": [{"kind": "brigand_raider", "count": 3}, {"kind": "brigand_marauder", "count": 1}, {"kind": "brigand_marksman", "count": 2}, {"kind": "brigand_leader_champion", "count": 1}], "haul": 790, "word": "HIS WAGON’S STRONGBOX", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {
+    "guards": [
+     {
+      "kind": "brigand_raider",
+      "count": 3
+     },
+     {
+      "kind": "brigand_thug",
+      "count": 2
+     },
+     {
+      "kind": "brigand_marksman",
+      "count": 2
+     },
+     {
+      "kind": "brigand_leader_champion",
+      "count": 1
+     }
+    ],
+    "haul": 790,
+    "word": "HIS WAGON’S STRONGBOX",
+    "card": "{WORD}: +{haul} BATTERIES",
+    "card_none": "HIS HOARD WAS ALREADY GONE",
+    "draft": true,
+    "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"
+   },
+   "fixed": {
+    "days": 42,
+    "against": {
+     "men": 11,
+     "level": 6,
+     "kit": "middle"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   }
   },
   {
    "n": "THE TOOTH",
@@ -1319,7 +1489,42 @@
     "card_none": "HIS COLLECTORS ARE GONE.",
     "note": "BOSSES 11/14 (the coordinator's round 'BOSSES turn up', rules 441, 447): THE TOOTH changes the map's TOWNS. While he stands his collectors sit at the gates of the 'towns' nearest his chair within 'radius' and take 'tax' batteries the first time each day the crew comes out of one (a beat after the town's screen closes: a debit while it is up is undone by the town handing the map back its purse, measured 11/14) (the purse's own debit, never more than it holds). When he falls they are gone and what they took off you is paid back once (slices/bohemia_bosses.js (19) HIS COLLECTORS). Pictures: slices/boss_places/collector_before, collector_after."
    },
-   "lair": {"guards": [{"kind": "caravan_guard", "count": 2}, {"kind": "mercenary", "count": 1}, {"kind": "gladiator_champion", "count": 1}], "haul": 820, "word": "WHAT HIS COLLECTORS TOOK", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {
+    "guards": [
+     {
+      "kind": "caravan_guard",
+      "count": 5
+     },
+     {
+      "kind": "mercenary",
+      "count": 2
+     },
+     {
+      "kind": "caravan_hand",
+      "count": 1
+     },
+     {
+      "kind": "gladiator_champion",
+      "count": 1
+     }
+    ],
+    "haul": 820,
+    "word": "WHAT HIS COLLECTORS TOOK",
+    "card": "{WORD}: +{haul} BATTERIES",
+    "card_none": "HIS HOARD WAS ALREADY GONE",
+    "draft": true,
+    "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"
+   },
+   "fixed": {
+    "days": 48,
+    "against": {
+     "men": 12,
+     "level": 7,
+     "kit": "middle"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   }
   },
   {
    "n": "THE LENS",
@@ -1426,7 +1631,46 @@
     "card_none": "HIS HAZE IS GONE.",
     "note": "BOSSES 11/14 (the coordinator's round 'BOSSES turn up', rules 441, 447): THE LENS changes the map's DAY. While he stands, by day, within 'radius' of his shop the crew sees 'sight' blocks (the map's own fog asks BohemiaBosses.dark(), THE BURN's door at night) and his side is painted with his haze; his sprayed eye charts stand near his door. When he falls the haze lifts for good (slices/bohemia_bosses.js (20) HIS BLUR). Pictures: slices/boss_places/haze_before, haze_after."
    },
-   "lair": {"guards": [{"kind": "master_archer", "count": 2}, {"kind": "mercenary", "count": 3}, {"kind": "bounty_hunter", "count": 1}, {"kind": "master_archer_champion", "count": 1}], "haul": 850, "word": "HIS LOOKOUT’S CACHE", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {
+    "guards": [
+     {
+      "kind": "mercenary_marksman",
+      "count": 2
+     },
+     {
+      "kind": "caravan_guard",
+      "count": 3
+     },
+     {
+      "kind": "mercenary",
+      "count": 2
+     },
+     {
+      "kind": "bounty_hunter",
+      "count": 1
+     },
+     {
+      "kind": "master_archer_champion",
+      "count": 1
+     }
+    ],
+    "haul": 850,
+    "word": "HIS LOOKOUT’S CACHE",
+    "card": "{WORD}: +{haul} BATTERIES",
+    "card_none": "HIS HOARD WAS ALREADY GONE",
+    "draft": true,
+    "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"
+   },
+   "fixed": {
+    "days": 54,
+    "against": {
+     "men": 12,
+     "level": 7,
+     "kit": "middle"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   }
   },
   {
    "n": "THE BARBER",
@@ -1493,9 +1737,45 @@
     "every_mins": 60,
     "pic": "razorline",
     "rise": "-{hp}",
-    "card": "HIS LINE IS GONE", "card_none": "HIS LINE IS GONE"
+    "card": "HIS LINE IS GONE",
+    "card_none": "HIS LINE IS GONE"
    },
-   "lair": {"guards": [{"kind": "nomad_cutthroat", "count": 2}, {"kind": "nomad_outlaw", "count": 3}, {"kind": "nomad_executioner", "count": 1}, {"kind": "nomad_leader_champion", "count": 1}], "haul": 880, "word": "HIS CHAIR’S TAKE", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {
+    "guards": [
+     {
+      "kind": "nomad_outlaw",
+      "count": 4
+     },
+     {
+      "kind": "nomad_executioner",
+      "count": 2
+     },
+     {
+      "kind": "desert_stalker",
+      "count": 2
+     },
+     {
+      "kind": "nomad_leader_champion",
+      "count": 1
+     }
+    ],
+    "haul": 880,
+    "word": "HIS CHAIR’S TAKE",
+    "card": "{WORD}: +{haul} BATTERIES",
+    "card_none": "HIS HOARD WAS ALREADY GONE",
+    "draft": true,
+    "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"
+   },
+   "fixed": {
+    "days": 60,
+    "against": {
+     "men": 12,
+     "level": 8,
+     "kit": "late"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   }
   },
   {
    "n": "THE INK",
@@ -1561,11 +1841,51 @@
     "max": 10,
     "pic": "inktag",
     "rise": "HIS INK",
-    "card": "{towns} OPEN AGAIN", "card_none": "HIS INK IS GONE",
+    "card": "{towns} OPEN AGAIN",
+    "card_none": "HIS INK IS GONE",
     "towns": 2,
     "shut": "SHUT"
    },
-   "lair": {"guards": [{"kind": "barbarian_thrall", "count": 4}, {"kind": "barbarian_drummer", "count": 1}, {"kind": "barbarian_chosen_champion", "count": 1}], "haul": 910, "word": "HIS PARLOR’S TAKE", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {
+    "guards": [
+     {
+      "kind": "barbarian_reaver",
+      "count": 4
+     },
+     {
+      "kind": "barbarian_chosen",
+      "count": 3
+     },
+     {
+      "kind": "barbarian_thrall",
+      "count": 1
+     },
+     {
+      "kind": "barbarian_drummer",
+      "count": 1
+     },
+     {
+      "kind": "barbarian_chosen_champion",
+      "count": 1
+     }
+    ],
+    "haul": 910,
+    "word": "HIS PARLOR’S TAKE",
+    "card": "{WORD}: +{haul} BATTERIES",
+    "card_none": "HIS HOARD WAS ALREADY GONE",
+    "draft": true,
+    "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"
+   },
+   "fixed": {
+    "days": 66,
+    "against": {
+     "men": 12,
+     "level": 8,
+     "kit": "late"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   }
   },
   {
    "n": "THE DOGS",
@@ -1635,9 +1955,45 @@
     "pic": "pack",
     "rise": "-{hp}",
     "told": "HIS DOGS",
-    "card": "HIS PACKS ARE GONE", "card_none": "HIS PACKS ARE GONE"
+    "card": "HIS PACKS ARE GONE",
+    "card_none": "HIS PACKS ARE GONE"
    },
-   "lair": {"guards": [{"kind": "warhound", "count": 3}, {"kind": "barbarian_reaver", "count": 3}, {"kind": "barbarian_chosen_champion", "count": 1}], "haul": 940, "word": "HIS KENNEL’S TAKE", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {
+    "guards": [
+     {
+      "kind": "barbarian_reaver",
+      "count": 2
+     },
+     {
+      "kind": "barbarian_chosen",
+      "count": 5
+     },
+     {
+      "kind": "warhound",
+      "count": 1
+     },
+     {
+      "kind": "barbarian_chosen_champion",
+      "count": 1
+     }
+    ],
+    "haul": 940,
+    "word": "HIS KENNEL’S TAKE",
+    "card": "{WORD}: +{haul} BATTERIES",
+    "card_none": "HIS HOARD WAS ALREADY GONE",
+    "draft": true,
+    "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"
+   },
+   "fixed": {
+    "days": 72,
+    "against": {
+     "men": 12,
+     "level": 9,
+     "kit": "late"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   }
   },
   {
    "n": "THE WARD",
@@ -1707,9 +2063,45 @@
     "after_mult": 2,
     "pic": "wardtape",
     "told": "NO HEALING",
-    "card": "HIS CLINIC IS OPEN", "card_none": "HIS CLINIC IS OPEN"
+    "card": "HIS CLINIC IS OPEN",
+    "card_none": "HIS CLINIC IS OPEN"
    },
-   "lair": {"guards": [{"kind": "man_at_arms", "count": 3}, {"kind": "footman", "count": 3}, {"kind": "officer_champion", "count": 1}], "haul": 970, "word": "HIS CLINIC’S SAFE", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {
+    "guards": [
+     {
+      "kind": "knight",
+      "count": 3
+     },
+     {
+      "kind": "man_at_arms",
+      "count": 3
+     },
+     {
+      "kind": "sergeant",
+      "count": 2
+     },
+     {
+      "kind": "officer_champion",
+      "count": 1
+     }
+    ],
+    "haul": 970,
+    "word": "HIS CLINIC’S SAFE",
+    "card": "{WORD}: +{haul} BATTERIES",
+    "card_none": "HIS HOARD WAS ALREADY GONE",
+    "draft": true,
+    "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"
+   },
+   "fixed": {
+    "days": 78,
+    "against": {
+     "men": 12,
+     "level": 9,
+     "kit": "late"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   }
   },
   {
    "n": "THE CISTERN",
@@ -1792,9 +2184,49 @@
     "told": "HIS WATER",
     "rise": "-{n} FOOD",
     "rise_after": "+{n} FOOD",
-    "card": "{marks} TANKS OPEN", "card_none": "HIS TANKS ARE OPEN"
+    "card": "{marks} TANKS OPEN",
+    "card_none": "HIS TANKS ARE OPEN"
    },
-   "lair": {"guards": [{"kind": "nomad_archer", "count": 2}, {"kind": "nomad_outlaw", "count": 3}, {"kind": "nomad_executioner", "count": 1}, {"kind": "nomad_leader_champion", "count": 1}], "haul": 1000, "word": "WHAT HIS WATER BOUGHT", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {
+    "guards": [
+     {
+      "kind": "nomad_archer",
+      "count": 2
+     },
+     {
+      "kind": "nomad_outlaw",
+      "count": 4
+     },
+     {
+      "kind": "nomad_executioner",
+      "count": 3
+     },
+     {
+      "kind": "desert_stalker",
+      "count": 1
+     },
+     {
+      "kind": "nomad_leader_champion",
+      "count": 1
+     }
+    ],
+    "haul": 1000,
+    "word": "WHAT HIS WATER BOUGHT",
+    "card": "{WORD}: +{haul} BATTERIES",
+    "card_none": "HIS HOARD WAS ALREADY GONE",
+    "draft": true,
+    "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"
+   },
+   "fixed": {
+    "days": 84,
+    "against": {
+     "men": 12,
+     "level": 10,
+     "kit": "late"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   }
   },
   {
    "n": "THE SMITH",
@@ -1864,9 +2296,49 @@
     "pic": "anvil",
     "told": "NO MENDING",
     "rise_after": "+{n} ARMOUR",
-    "card": "{marks} ANVILS ARE YOURS", "card_none": "HIS ANVILS ARE YOURS"
+    "card": "{marks} ANVILS ARE YOURS",
+    "card_none": "HIS ANVILS ARE YOURS"
    },
-   "lair": {"guards": [{"kind": "billman", "count": 2}, {"kind": "footman", "count": 1}, {"kind": "officer_champion", "count": 1}], "haul": 1030, "word": "HIS FORGE’S TAKE", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {
+    "guards": [
+     {
+      "kind": "billman",
+      "count": 3
+     },
+     {
+      "kind": "footman",
+      "count": 2
+     },
+     {
+      "kind": "man_at_arms",
+      "count": 3
+     },
+     {
+      "kind": "knight",
+      "count": 2
+     },
+     {
+      "kind": "officer_champion",
+      "count": 1
+     }
+    ],
+    "haul": 1030,
+    "word": "HIS FORGE’S TAKE",
+    "card": "{WORD}: +{haul} BATTERIES",
+    "card_none": "HIS HOARD WAS ALREADY GONE",
+    "draft": true,
+    "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"
+   },
+   "fixed": {
+    "days": 90,
+    "against": {
+     "men": 12,
+     "level": 10,
+     "kit": "late"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   }
   },
   {
    "n": "THE MIDWIFE",
@@ -1931,7 +2403,8 @@
     "radius": 6,
     "marks": 3,
     "pic": "cradles",
-    "card": "{marks} BIRTHS TO BRING THROUGH", "card_none": "BIRTHS TO BRING THROUGH"
+    "card": "{marks} BIRTHS TO BRING THROUGH",
+    "card_none": "BIRTHS TO BRING THROUGH"
    }
   },
   {
@@ -2014,7 +2487,42 @@
     "short": "BEAT THE SOIL",
     "how": "Food is what stops us growing. Beat the man at the clubhouse and we plow our own rows."
    },
-   "lair": {"guards": [{"kind": "brigand_marauder", "count": 3}, {"kind": "mercenary", "count": 1}, {"kind": "bounty_hunter", "count": 1}, {"kind": "brigand_leader_champion", "count": 1}], "haul": 1060, "word": "HIS PRO SHOP'S TILL", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {
+    "guards": [
+     {
+      "kind": "brigand_marauder",
+      "count": 5
+     },
+     {
+      "kind": "mercenary",
+      "count": 4
+     },
+     {
+      "kind": "bounty_hunter",
+      "count": 2
+     },
+     {
+      "kind": "brigand_leader_champion",
+      "count": 1
+     }
+    ],
+    "haul": 1060,
+    "word": "HIS PRO SHOP'S TILL",
+    "card": "{WORD}: +{haul} BATTERIES",
+    "card_none": "HIS HOARD WAS ALREADY GONE",
+    "draft": true,
+    "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"
+   },
+   "fixed": {
+    "days": 100,
+    "against": {
+     "men": 12,
+     "level": 10,
+     "kit": "late"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   }
   },
   {
    "n": "THE SEED",
@@ -2112,7 +2620,50 @@
     "short": "BEAT THE SEED",
     "how": "Everything we eat is something we never plant again. Beat the man with the drawers and we keep our own seed."
    },
-   "lair": {"guards": [{"kind": "man_at_arms", "count": 2}, {"kind": "billman", "count": 2}, {"kind": "arbalester", "count": 2}, {"kind": "officer_champion", "count": 1}], "haul": 1090, "word": "HIS LATE FEES", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {
+    "guards": [
+     {
+      "kind": "man_at_arms",
+      "count": 1
+     },
+     {
+      "kind": "knight",
+      "count": 3
+     },
+     {
+      "kind": "billman",
+      "count": 3
+     },
+     {
+      "kind": "arbalester",
+      "count": 2
+     },
+     {
+      "kind": "sergeant",
+      "count": 1
+     },
+     {
+      "kind": "officer_champion",
+      "count": 1
+     }
+    ],
+    "haul": 1090,
+    "word": "HIS LATE FEES",
+    "card": "{WORD}: +{haul} BATTERIES",
+    "card_none": "HIS HOARD WAS ALREADY GONE",
+    "draft": true,
+    "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"
+   },
+   "fixed": {
+    "days": 100,
+    "against": {
+     "men": 12,
+     "level": 10,
+     "kit": "late"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   }
   },
   {
    "n": "THE VAT",
@@ -2199,7 +2750,46 @@
     "short": "BEAT THE VAT",
     "how": "Meat walks off or it goes bad. Beat the man at the vat hall and we grow our own."
    },
-   "lair": {"guards": [{"kind": "conscript", "count": 2}, {"kind": "gunner", "count": 1}, {"kind": "indebted", "count": 1}, {"kind": "officer_champion", "count": 1}], "haul": 1120, "word": "HIS RATION CARDS", "card": "{WORD}: +{haul} BATTERIES", "card_none": "HIS HOARD WAS ALREADY GONE", "draft": true, "days": 60, "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"}
+   "lair": {
+    "guards": [
+     {
+      "kind": "gladiator",
+      "count": 2
+     },
+     {
+      "kind": "officer",
+      "count": 2
+     },
+     {
+      "kind": "conscript",
+      "count": 4
+     },
+     {
+      "kind": "gunner",
+      "count": 3
+     },
+     {
+      "kind": "officer_champion",
+      "count": 1
+     }
+    ],
+    "haul": 1120,
+    "word": "HIS RATION CARDS",
+    "card": "{WORD}: +{haul} BATTERIES",
+    "card_none": "HIS HOARD WAS ALREADY GONE",
+    "draft": true,
+    "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"
+   },
+   "fixed": {
+    "days": 100,
+    "against": {
+     "men": 12,
+     "level": 11,
+     "kit": "late"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   }
   },
   {
    "n": "THE COLD",
@@ -2291,16 +2881,20 @@
    "lair": {
     "guards": [
      {
-      "kind": "caravan_guard",
-      "count": 2
+      "kind": "mercenary",
+      "count": 5
      },
      {
-      "kind": "mercenary",
+      "kind": "hedge_knight",
       "count": 1
      },
      {
       "kind": "mercenary_marksman",
-      "count": 1
+      "count": 3
+     },
+     {
+      "kind": "caravan_guard",
+      "count": 2
      },
      {
       "kind": "officer_champion",
@@ -2312,9 +2906,38 @@
     "card": "{WORD}: +{haul} BATTERIES",
     "card_none": "HIS HOARD WAS ALREADY GONE",
     "draft": true,
-    "days": 60,
     "guards_card": "HE GUARDS {PRIZE} AND {haul} BATTERIES"
+   },
+   "fixed": {
+    "days": 100,
+    "against": {
+     "men": 12,
+     "level": 11,
+     "kit": "late"
+    },
+    "draft": true,
+    "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
    }
   }
- ]
+ ],
+ "warn": {
+  "draft": true,
+  "why": "BOSSES SIX 12/8, VAMILY rule 599(d): he can tell before he goes (Battle Brothers' skulls, in our words; no ranges, odds or numbers past the count, rule 569)",
+  "line": "{THEM} OF THEM, {us} OF US.",
+  "skulls": {
+   "1": "WE OUTGUN THEM.",
+   "2": "IT WILL COST US.",
+   "3": "THEY OUTGUN US."
+  },
+  "rumour": "{THEM} of them at his door.",
+  "rumour_skulls": {
+   "1": "Your crew outguns them.",
+   "2": "It will cost your crew.",
+   "3": "They outgun your crew."
+  },
+  "caps": {
+   "line": true
+  },
+  "wait_ms": 45000
+ }
 }

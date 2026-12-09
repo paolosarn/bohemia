@@ -27,6 +27,11 @@ const FACTIONS = arg('--factions', 'brigands').split(',');
 const MEN = +arg('--men', 5);
 const PM = J('records/target/bb/party_math.json');
 const GEAR = {
+  /* BOSSES SIX 12/8 (rule 599(c), the crew a player has at each rung of the boss ladder): 'start' is each man's own kit (the fight deals it
+     by his place in the line, ours.crew), 'middle' the town shelf (tools/bohemia_tuning_the_whole_grid.js GEAR.middle, the same rows) */
+  start: null,
+  middle: { pipe: 'morning_star', sledge: 'two_handed_skull_hammer', pistol: 'rondel_dagger', rifle: 'crossbow', shotgun: 'handgonne',
+    bottles: 'bundle_of_heavy_javelins', car_door: 'kite_shield', body: 'mail_hauberk', head: 'padded_flat_top_helmet' },
   late: { pipe: 'winged_mace', sledge: 'two_handed_hammer', pistol: 'qatal_dagger', rifle: 'heavy_crossbow', shotgun: 'handgonne',
     bottles: 'bundle_of_heavy_throwing_axes', car_door: 'heater_shield', body: 'reinforced_mail_hauberk', head: 'bascinet_with_mail' },
   endgame: { pipe: 'winged_mace', sledge: 'two_handed_hammer', pistol: 'qatal_dagger', rifle: 'heavy_crossbow', shotgun: 'handgonne',
@@ -53,7 +58,7 @@ function roster() {
 const ARM = (() => { const a = J('records/target/bb/armor.json'), m = {}; ['head', 'body'].forEach(k => (a[k] || []).forEach(r => { if (r && r.id) m[r.id] = +r.durability || 0; })); return m; })();
 function strengthOf(men) {   /* slices/bohemia_job_kinds.js companyStrength(), the same rows */
   const R = PM.roster_strength.value;
-  return Math.round(men.map(m => R.per_man + R.per_level * (m.level - 1) + (+R.kit_per_armour || 0) * ((ARM[m.gear.head] || 0) + (ARM[m.gear.body] || 0)))
+  return Math.round(men.map(m => R.per_man + R.per_level * (m.level - 1) + (+R.kit_per_armour || 0) * (m.gear ? (ARM[m.gear.head] || 0) + (ARM[m.gear.body] || 0) : 0))
     .sort((a, b) => b - a).slice(0, R.strongest).reduce((t, s) => t + s, 0) * 10) / 10;
 }
 const BBM = PM.job_bb.value;
@@ -80,16 +85,16 @@ function jobCount(str, skulls) {
       BR.grant(m, BR.xpFor(L), 'eyes:' + i);
       const plan = BR.planFor(kind); while ((m.rolls || []).length) BR.raise(m, plan);
       const jobs = def.jobs || [], main = jobs.filter(j => j !== 'car_door')[0];
-      const wrow = (W.weapons.rows || []).filter(r => r.id === g[main])[0], mast = wrow && MASTERY[wrow['class']];
+      const wrow = g ? (W.weapons.rows || []).filter(r => r.id === g[main])[0] : null, mast = wrow && MASTERY[wrow['class']];
       const picks = PICKS[kind].map(p => p === 'MASTERY' ? mast : p).filter(Boolean);
       for (let s = 0; s < 40 && m.points > 0; s++) { const can = BR.perkChoices(m).map(r => r.id), want = picks.find(p => can.indexOf(p) >= 0) || can[0]; if (!want || !BR.takePerk(m, want)) break; }
       return { name: m.name, background: m.bgId, level: m.level, perks: m.perks.slice(), stats: Object.assign({}, m.stats), kind,
-        gear: { main: g[main], off: jobs.indexOf('car_door') >= 0 ? g.car_door : null, body: g.body, head: g.head } };
+        gear: g ? { main: g[main], off: jobs.indexOf('car_door') >= 0 ? g.car_door : null, body: g.body, head: g.head } : null };
     });
     const str = strengthOf(men), dd = dressDay(str);
     /* --company-out: the five as the crew screen keeps them (bohemia.company.v1), for the page walk */
     if (arg('--company-out', null)) fs.writeFileSync(arg('--company-out') + '_L' + L + '_' + kit + '.json', JSON.stringify(men.map(m => ({ name: m.name, background: m.background,
-      level: m.level, perks: m.perks, stats: m.stats, marks: [], gear: Object.assign({ bag: [null, null] }, m.gear) }))));
+      level: m.level, perks: m.perks, stats: m.stats, marks: [], gear: m.gear ? Object.assign({ bag: [null, null] }, m.gear) : undefined }))));
     if (arg('--company-only', null)) continue;
     /* --asks 1:9:100:1,3:13:100:1.377 (skulls:count:days:over): the map's own partyMath read off the page (EYES_EVAL) after 11/27zzb, in place
        of this file's copy of the old math */
@@ -104,7 +109,7 @@ function jobCount(str, skulls) {
         const T = { won: 0, lost: 0, stall: 0, down: 0, dead: 0, rounds: 0 };
         for (let k = 0; k < N; k++) {
           ctx.setSeed(9100 + k);
-          const ld = (B.lair && +B.lair.days) || dd;   /* the lair's own fixed day (boss_act_one.json lair.days, 11/28zc), else the company's */
+          const ld = (B.fixed && +B.fixed.days) || dd;   /* his own fixed day (boss_act_one.json fixed.days, BOSSES SIX 12/8, rule 599: every boss), else the company's */
           F.setup({ auto: true, formation: null, company: men, cap: men.length, days: ld,
             party: { faction: 'brigands', count: band.length, band: band.slice(), rolled: true, boss: true, days: ld, difficulty: 1 },
             boss: { n: B.n, kind: B.boss.kind, name: B.boss.name || B.n, hp_x: +B.boss.hp_x || 1, weapon: B.boss.weapon || null, shield: B.boss.shield || null } });
