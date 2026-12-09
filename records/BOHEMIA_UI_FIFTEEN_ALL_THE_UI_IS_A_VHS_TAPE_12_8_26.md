@@ -153,7 +153,7 @@ BAKED: the tape is drawn as the UI's own surfaces and letters, never a filter ov
 - DIRECTION: the bible's rule 8 reads 'static and tape damage only inside screens': this lane's reading (the UI is the camera's own
   screen; the world is never taped) is written here for DIRECTION to confirm or correct.
 
-## 10. WHAT WAS BUILT (BUILD 12/8a, ALL THE UI IS A VHS TAPE), AND WHERE THE CAUSE LIVED (rule 495(e))
+## 10. WHAT WAS BUILT (BUILD 12/8b, ALL THE UI IS A VHS TAPE; 00f5c1778), AND WHERE THE CAUSE LIVED (rule 495(e))
 THE CAUSE: every screen's surfaces came from ONE function, kit() in slices/bohemia_ui_materials.js, which laid rendered nine-slice
 pictures of tin, cardboard, receipt and glass (the 'cowboy' look); plus each screen's own palette (--bg, --plate, --ink, --line), all
 warm browns. So the fix lives in those two places, never per screen by hand:
