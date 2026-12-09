@@ -1,6 +1,6 @@
 # BOSSES (written only by the BOSSES lane)
 
-## BOSSES SIX, 12/8/26 LATEST: A BOSS IS A FIXED FIGHT, AND THE LADDER CLIMBS (BUILD 12/8a): VAMILY RULE 599
+## BOSSES SIX, 12/8/26 LATEST: A BOSS IS A FIXED FIGHT, AND THE LADDER CLIMBS (BUILD 12/8d): VAMILY RULE 599
 Record (rule 556, its own commit before the build): records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md (Battle Brothers'
 legendary places: every fight a fixed list, 1 to 47, go in or fall back; Valheim's curve: a big first step, then even steps; the crew a
 player has at each rung; six rounds of fights; the final table). Gates: A BOSS IS A FIXED FIGHT 22/0 (new, registered, about 3 min, on

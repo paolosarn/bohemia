@@ -176,7 +176,7 @@ stands as written. By hand (the model) THE TOOTH's median is 16.5 minutes, the o
 caravan guards' mail takes 23 rounds. NEXT for this lane: THE TOOTH's guards a little lighter in armour (fewer rounds, the same
 odds), measured, or TUNING's gambits make his twelve quicker; named, not hidden.
 
-## 6. OURS, BUILT (BUILD 12/8a)
+## 6. OURS, BUILT (BUILD 12/8d)
 
 - THE DATA (records/target/bb/boss_act_one.json, a modder's): each row's men are boss.kind, crew, lair.guards (count each), in that
   order; 'rises' is gone from every row; 'fixed' {days, against {men, level, kit}, why} on every boss who fights; lair.days folded into
