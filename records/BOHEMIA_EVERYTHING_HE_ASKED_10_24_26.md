@@ -1072,3 +1072,6 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1039 | 'the Valheim-like mini-bosses... always a fixed amount of enemies, ascending by how difficult it is... the pot is like 3, the next one like 9' | 599(b)(c) | BOSSES, TUNING | IN FLIGHT (BOSSES SIX, opened 12/8 on his 'Go') |
 | 1040 | 'I hope you're keeping track of the combat strength of companies' | 599(a)(d) | BOSSES | ANSWERED (yes: BohemiaJobKinds.strength); (d) IN FLIGHT (BOSSES SIX) |
 | 1041 | 'I don't just want the top bar VHS style, I want all the UI VHS style, so do your research, don't disappoint me' | 597(f) | UI (UI FIFTEEN) | IN FLIGHT |
+| 1042 | 'one thing I hate about Battle Brothers is you can't have a template of your formations, or different formations' | 600(a)(b)(e) | COMBAT, FIGHT SCREEN, UI | QUEUED |
+| 1043 | 'I'm not going to do it before the battle... at the very beginning you can choose a template' | 600(b) | FIGHT SCREEN | QUEUED |
+| 1044 | 'if I just want to send out 3 people and it take less time... I still want to get experience, but I don't need 12 people' | 600(b)(c)(d) | COMBAT | QUEUED |
