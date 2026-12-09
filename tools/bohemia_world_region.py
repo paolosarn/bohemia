@@ -243,7 +243,7 @@ PATCHES = [
 PLACES = [
     ('HENDERSON',          36.040, -114.981, 'town',     'base',  'Water Street; the second city, its own grid and its own mind'),
     ('BOULDER CITY',       35.979, -114.832, 'fortress', 'base',  'the dam builders\' town; no casinos by law, water from the lake'),
-    ('HOOVER DAM',         36.016, -114.737, 'fortress', 'fight', 'the powerhouse; 2,080 megawatts when the river gives; the one wall that never fell'),
+    ('HOOVER DAM',         36.016, -114.737, 'fortress', 'fight', 'the powerhouse, a hundred and ninety thousand batteries a second when the river gives, the one wall that never fell'),
     ('RAILROAD PASS',      35.970, -114.920, 'camp',     'base',  'the oldest casino licence in Nevada at the pass to the lake'),
     ('LAKE BOHEMIA',       36.102, -114.930, 'camp',     'base',  'a made lake behind an earthen dam; the resorts round it'),
     ('BOULDER BEACH',      36.050, -114.800, 'camp',     'base',  'the marina, the beach, the boats the lake left on the mud'),

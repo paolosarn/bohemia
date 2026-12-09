@@ -11210,6 +11210,17 @@ GATES = [
      "twice, nothing bleeped); a new failing line refused, the old list (records/words_five/the_old_town_words.json) only shrinks under its "
      "ratchet (0 at 12/6zze); the street, the bar and the keepers curse in at least one line in five and never every line; the Elder and the "
      "help clean; Spanish in 15% of spoken lines at most, none in the player's mouth; the spoken lines pass WORDS FOUR's faults() too (one check for every mouth). Planted: 10 plants caught, one good line passes. Seconds", False),
+    ('THE POWER IS SAID IN BATTERIES', ['node', 'gates/power_is_said_in_batteries_gate.js'],
+     "WORDS SIX gate, 12/8, VAMILY rule 598 (ask row 1038; PAOLO 12/7 over THE LAST LINEMAN's card: 'I don't know what 2000 megawatts is, "
+     "but you do... translate it to how many batteries that would be... any other time you talk about electricity... it's educational'). "
+     "ONE CONVERSION (records/target/bb/power_in_batteries.json: one battery, the money, is one AA at about 3 Wh; a car battery 200; the "
+     "brief's sums at that number, 2,000 MW = 185,185 a second and 666,666,667 an hour, the dam's 2,080 = 192,593, an old house 10,000 a day) "
+     "(P1); no other live file carries its own energy for a battery but the two named under elsewhere, the money table's 2.4 and the rigs' 3.75 "
+     "(P2); every string in the live game that names a watt, kilowatt, megawatt, gigawatt or kWh is one of the conversion's lines or a note "
+     "no screen draws, named with why (P3); each line says one battery figure in words, rounded the way a person says it and equal to the "
+     "conversion at that rounding, per its stretch of time, the old unit once at most and only for the man whose trade it was, a face, "
+     "never the player (P4); the region generator and the visits writer write the same words (P5); six plants caught (P6); on the demo, a "
+     "phone upright, the dam, Clark Station and Lenzie Station opened off the map say it in batteries (P7). A browser, about a minute", False),
     ('THE VOICE HOLDS', ['python3', 'gates/the_voice_holds_gate.py'],
      "WORDS THREE gate, 11/20, VAMILY rules 454(a)(d), 455, 461 (ask rows 628, 637, 643; PAOLO 11/17: 'don't do anything to fix it yet'). "
      "The gate that will hold the game to THE VOICE the day he says go, BUILT AND ASLEEP: it rewrites nothing and opens nothing. A mouth "

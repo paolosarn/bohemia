@@ -34,7 +34,7 @@
    "prize": {"fx": {"gear": "night_sight_ar"}, "name": "THE DAM GUNS' NIGHT SIGHT", "say": "One of the dam's guns left his rifle at the tower: a night sight on it, the battery still good."},
    "rest": "The water tower is quiet. The dam sends its guns again in about {days} days.", "draft": true},
   "HOOVER DAM": {"head": "HOOVER DAM · THE POWERHOUSE", "who": {"name": "THE LAST LINEMAN", "look": "cast_barearms", "from": "on the crest road of HOOVER DAM"},
-   "says": "Two thousand megawatts when the river gives, mano. Most years it does not. Whoever holds the powerhouse holds the light from here to the coast, so it is always held, by whoever pays the guns. I keep the turbines turning for any of them. The river does not care who is upstairs.",
+   "says": "When the river gives, mano, this dam fills a hundred and eighty-five thousand batteries a second. We used to call that two thousand megawatts. Most years it doesn't. Whoever pays the guns holds the powerhouse, and the light to the coast. I keep the turbines turning for any of them. The river doesn't give a damn who's upstairs.",
    "opts": [
     {"id": "powerhouse", "t": "Take the powerhouse floor from the guns.", "once": "won", "fx": {"fight": {"foe": "hired", "n": "party", "skulls": 3, "label": "the guns who hold the powerhouse",
       "win": {"bats": 20, "mood": {"act": "favor", "place": "near"}, "flag": "dam_powerhouse", "say": "The guns walk out along the crest road. The lineman fills your batteries off the station bus and does not ask whose they are."},

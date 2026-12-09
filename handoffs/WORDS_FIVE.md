@@ -8,6 +8,46 @@
 # THE VOICE TO FOLLOW: laws/BOHEMIA_LAW_THE_VOICE_11_17_26.md (his own lines first) and this lane's record
 # records/BOHEMIA_WORDS_FIVE_THE_TOWN_VOICE_12_6_26.md (rule 556: the research and the eight rules of the town voice).
 
+WORDS SIX (session_01GKDyuvvW379fzTUCSfWL57): 12/8 LATEST -- BUILD 12/8a - THE DAM IN BATTERIES, BUILT, PLAYED ON THE DEMO, NOT YET SEEN BY HIM
+(VAMILY rule 598, ask row 1038; one job, done; no VOTE card: rule 580, a words build lives in its record and the stamp).
+HIS WORDS 12/7: 'I don't know what 2000 megawatts is, but you do... translate it to how many batteries that would be... any other time you
+talk about electricity... it's educational.'
+THE ONE CONVERSION: records/target/bb/power_in_batteries.json (one battery, the money, is one AA at about 3 Wh; a car battery 200; the
+worked sums: 2,000 MW = 185,185 a second and 666,666,667 an hour, the dam's 2,080 = 192,593, the dam's real average 457 MW = 42,315, a gas
+plant 1,102 MW = 102,037, an old house 30 kWh = 10,000 a day, a powered arm 19 Wh = six a night). 'lines' holds every line that talks about
+an amount of power; 'not_shown' the notes no screen draws, each with why; 'elsewhere' the two other energies a battery has in the game.
+THE SWEEP (record s3): in 453 live files (every data file the battery table sweeps, records/target, engine/*.json, the seven live pages, the
+demo and every script they load) only TWO strings a player can read named a power unit, both at the dam. Rewritten:
+- THE LAST LINEMAN (records/target/bb/locations.json region.HOOVER DAM.says): 'When the river gives, mano, this dam fills a hundred and
+  eighty-five thousand batteries a second. We used to call that two thousand megawatts. Most years it doesn't... The river doesn't give a
+  damn who's upstairs.'
+- the dam's region line (engine/BOHEMIA_REGION_LAND.json, at its source tools/bohemia_world_region.py; said through the fight frame only if
+  the dam's row were gone): 'the powerhouse, a hundred and ninety thousand batteries a second when the river gives, the one wall that never
+  fell' ('powerhouse' kept: the city's vbRegionTrade reads it).
+- and rule 598(b)'s 'any other time': the two plant men now say their plant once, in batteries (records/target/bb/real_places.json and its
+  writer tools/bohemia_world14_place_visits_data.py): THE LAST OPERATOR at Clark ('All nineteen units running filled a hundred thousand
+  batteries a second.'), THE TURBINE WATCHER at Lenzie ('With gas, this plant filled a hundred thousand batteries a second.'; his line had
+  no verb ('Three turbines and not one cubic foot of gas') and a broken 'The pipe is dry since the dollar': now 'There's been no gas for
+  the three turbines since the dollar died, hermano.'). All three lines pass WORDS FOUR's plain-talk check (60 words at most, 22 a
+  sentence, no repeat; they were over and on the old list, so touching them meant making them pass).
+GATE THE POWER IS SAID IN BATTERIES (gates/power_is_said_in_batteries_gate.js, in the suite) 10/0: P1 the conversion and the brief's sums;
+P2 one place; P3 the sweep (12 hits: 1 line with a unit, 11 notes); P4 each line (one figure, in words, rounded to the figures it says and
+equal to the conversion there, per its time, the old unit once and only for the lineman, a face, never the player); P5 the two writers
+write the same words; P6 six plants; P7 the demo on a phone upright: the dam, Clark and Lenzie cards opened off the map. 'data' skips P7,
+'--hits' prints every hit.
+FOUND AND ROUTED (record s1.4, s4), NOT CHANGED: the game held three energies for one battery: the money table's 2.4 Wh (its ladder derives
+a car battery at 250 from it; rules 592/598 say 3 Wh and 200: ECONOMY's to set under 592), the charge rigs' 3.75 (engine/bohemia_charge.js,
+its own comment computes to 3.0; pinned by battery_worth_gate.js and people_charge_gate.js; dormant). Named under 'elsewhere'; nothing a
+player reads uses either.
+FOR EVERY WORDS LANE: a new line that talks about an amount of electricity goes in a mouth that would know it, says the figure in words
+with 'batteries' after it, and joins 'lines' in the conversion; the gate refuses a power unit anywhere else.
+ALSO NOTED: tools/bohemia_world14_place_visits_data.py --check was already red on main before this round (the visits moved on without
+it); my two lines are in it now, the rest of its drift is WORLD's.
+Research and design (rule 556, committed first, e9a307277): records/BOHEMIA_WORDS_SIX_POWER_IS_SAID_IN_BATTERIES_12_8_26.md.
+[bb] Battle Brothers never makes you convert: crowns and days, the things you hold. Ours says the dam in the money.
+ANALOG HORROR: the dam fills a hundred and eighty-five thousand batteries a second for whoever pays the guns; at Clark the control room
+still calls out the load every hour and nobody reads it.
+
 WORDS FIVE (words-five-01gkdyus): 12/6 LATEST -- BUILD 12/6zzv - THE YARD SAYS IT WHOLE, BUILT, NOT YET SEEN (rules 552, 553, 482; VOTE words-five-the-yard-and-the-kennel-12-6).
 WHAT CHANGED (words only, after WORLD 29's 12/6zzp yard landed): records/target/bb/training_hall.json, the one lesson and the keeper's words:
 'Their next five fights each teach a fifth more' (the same shape as his 'His next fight teaches him half again') -> 'They learn 20% more in

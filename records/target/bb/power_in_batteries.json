@@ -1,0 +1,59 @@
+{
+ "_about": "POWER IS SAID IN BATTERIES (WORDS SIX, 12/8/26; VAMILY rule 598, ask row 1038). Paolo 12/7, over his screenshot of THE LAST LINEMAN on Hoover Dam: 'I don't know what 2000 megawatts is, but you do... translate it to how many batteries that would be... that's how people would speak in this world, and any other time you talk about electricity... they're learning about it in the game, so it's educational.' THIS FILE IS THE ONE CONVERSION for every line in the game that talks about an amount of electricity: one battery, the money, is one AA cell, about 3 watt-hours (one.wh). A line says the number the way a person says it out loud, in words, rounded to two or three figures, with 'batteries' after it and the stretch of time after that ('a hundred and eighty-five thousand batteries a second'); the old unit may stay once beside it, only in the mouth of a man whose trade it was. HOW TO MOVE THE CONVERSION: change one.wh, then run node gates/power_is_said_in_batteries_gate.js: every line under 'lines' that no longer says the conversion's number goes red and prints the number it should say. HOW TO ADD A LINE: write it in its own file, in a mouth with a face, then add it under 'lines' with the power it talks about (mw, a rate, with per: second, minute, hour, day or night) or the energy (kwh). A line anywhere in the live game that names a watt, a kilowatt, a megawatt, a gigawatt or a kilowatt-hour and is not under 'lines' (or under 'not_shown' with why) is red. The research and the design: records/BOHEMIA_WORDS_SIX_POWER_IS_SAID_IN_BATTERIES_12_8_26.md. Every word here is draft:true; the numbers are real-world and sourced.",
+ "draft": true,
+ "rule": "VAMILY rule 598 (Paolo 12/7); rule 592 (one AA about 3 Wh, a car battery about 600, so about 200); rule 556 (research first); rule 552 (plain whole English, real cursing where the speaker would); rule 32 (text from a mouth with a face); rule 22 (data a modder can edit)",
+ "one": {
+  "wh": 3,
+  "is": "one AA cell, the money",
+  "source": "an alkaline AA holds about 2.5 to 3.5 Wh depending on how hard it is drained (about 2,500 to 3,000 mAh at 1.2 to 1.5 V); a good rechargeable AA, 2,500 mAh at 1.2 V, holds 3.0 Wh; 'about 3' is the honest round number for either (rules 592 and 598)"
+ },
+ "car": {
+  "wh": 600,
+  "aa": 200,
+  "is": "a car's 12-volt starter battery, about 50 amp-hours",
+  "why": "12 V x 50 Ah = 600 Wh; 600 / 3 = 200 (rule 592's number)"
+ },
+ "seconds": {
+  "second": 1,
+  "minute": 60,
+  "hour": 3600,
+  "day": 86400,
+  "night": 86400
+ },
+ "say": {
+  "figures": 3,
+  "in_words": true,
+  "why": "a person rounds a big number to the figures he says and no further: 185,185 is said 'a hundred and eighty-five thousand' (three figures), 192,593 'a hundred and ninety thousand' (two), 102,037 'a hundred thousand' (one). The gate holds a line to the exact number rounded to the figures the line says, never more than three, and the number spoken in words, never digits, because it comes out of a mouth."
+ },
+ "worked": [
+  {"id": "two_thousand_megawatts_a_second", "mw": 2000, "per": "second", "says": "a hundred and eighty-five thousand", "why": "2,000 MW for one second is 2,000,000,000 J = 555,556 Wh; / 3 = 185,185 (the brief's number, checked)"},
+  {"id": "two_thousand_megawatts_an_hour", "mw": 2000, "per": "hour", "says": "six hundred and seventy million", "why": "2,000 MWh = 2,000,000,000 Wh; / 3 = 666,666,667 (the brief's 'about 670 million an hour', checked)"},
+  {"id": "the_dam_as_built", "mw": 2080, "per": "second", "says": "a hundred and ninety thousand", "why": "Hoover Dam's nameplate, 2,080 MW: 192,593 a second (the brief's 'about 190,000', checked)"},
+  {"id": "the_dam_most_years", "mw": 457, "per": "second", "says": "forty-two thousand", "why": "Reclamation's own average, about 4 billion kWh a year, is an average of 457 MW: 42,315 a second. The lineman is right that most years the river does not give the 2,000"},
+  {"id": "a_gas_plant", "mw": 1102, "per": "second", "says": "a hundred thousand", "why": "Clark Station, 1,102 MW in 19 units (real_places.json's own note): 102,037 a second; Lenzie Station, about 1,100, is 101,852"},
+  {"id": "an_old_house_a_day", "kwh": 30, "says": "ten thousand", "why": "a house in the old days used about 30 kWh a day (the US average about 10,800 kWh a year, 29.6 a day, EIA 2022): 30,000 Wh / 3 = 10,000 (the brief's number, checked)"},
+  {"id": "a_car_battery", "kwh": 0.6, "says": "two hundred", "why": "600 Wh / 3 = 200 (rule 592)"},
+  {"id": "a_powered_arm_a_night", "kwh": 0.019, "says": "six", "why": "the implants file's own note: a Hero Arm takes about 19 Wh a day (7.4 V, 2,600 mAh), so about six batteries a night, for whoever voices the clinic"}
+ ],
+ "lines": [
+  {"id": "the_last_lineman", "file": "records/target/bb/locations.json", "path": "region.HOOVER DAM.says", "face": "region.HOOVER DAM.who", "mw": 2000, "per": "second", "old": "megawatts", "why": "his screenshot's line: the dam, when the river gives. The lineman's trade was the megawatt, so the old word stays once, beside the batteries"},
+  {"id": "the_dam_on_the_region_map", "file": "engine/BOHEMIA_REGION_LAND.json", "path": "places[name=HOOVER DAM].what", "face": {"file": "records/target/bb/locations.json", "path": "frames.fight.who"}, "mw": 2080, "per": "second", "written_by": "tools/bohemia_world_region.py", "why": "the dam's line in the region's land, said through the fight frame ('This is {name}: {what}.') by THE ONE WHO STAYED if the dam's own row were ever gone; the real 2,080"},
+  {"id": "the_last_operator", "file": "records/target/bb/real_places.json", "path": "places[id=clark_station].visit.says", "face": "places[id=clark_station].visit.who", "mw": 1102, "per": "second", "written_by": "tools/bohemia_world14_place_visits_data.py", "why": "the control room man at Clark Station talked about the plant's power and never said how much (rule 598(b): any other time we talk about electricity)"},
+  {"id": "the_turbine_watcher", "file": "records/target/bb/real_places.json", "path": "places[id=lenzie_station].visit.says", "face": "places[id=lenzie_station].visit.who", "mw": 1100, "per": "second", "written_by": "tools/bohemia_world14_place_visits_data.py", "why": "the man who turns Lenzie's dry turbines by hand, the same: the plant's power, once, in batteries"}
+ ],
+ "not_shown": [
+  {"file": "records/target/bb/real_places.json", "path": "places[id=clark_station].real", "why": "a research note on where the place came from; the map reads a place's 'real' as its id on a tap (slices/bohemia_real_places.js), never this text"},
+  {"file": "records/target/bb/real_places.json", "path": "places[id=lenzie_station].real", "why": "a research note, the same"},
+  {"file": "records/target/bb/region_bases.json", "path": "region_places[id=hoover_dam].real", "why": "a research note on the region's places; nothing draws it"},
+  {"file": "records/target/bb/implants.json", "path": "implants[id=powered_arm].charge", "why": "a research note on the real arm; the clinic never shows it (its batteries are in 'worked' above)"},
+  {"file": "records/target/bb/battery_table.json", "path": "ladder.value[*].real", "why": "the money table's research on each kind of battery; no ladder kind is shown (rule 463)"},
+  {"file": "records/target/bb/feed_kinds.json", "find": "watts.relay", "why": "Corinne Watts's handle on the phone: a person's name, not a unit"},
+  {"file": "slices/BOHEMIA_CITY_WORLD.html", "find": "running at a fraction of its 2GW", "why": "the boss ladder's own design words for THE DAM (records/BOHEMIA_THE_BOSS_LADDER_v7_8_7_26.md, engine/bohemia_ladder_data.js), read by the ladder walk to seat THE DAM by its words; no screen draws them. When a lane puts THE DAM's line on a screen, it says it in batteries and joins 'lines'"},
+  {"file": "slices/BOHEMIA_CITY_WORLD.html", "find": "does not bring 2GW back", "why": "an edge of the same boss ladder: why THE DAM waits on THE FOREMAN; never drawn (engine/bohemia_ladder_data.js holds the same words and no live page loads it)"},
+  {"file": "engine/bohemia_utility.js", "find": "280 MW at full build-out", "why": "a source line ('ref') for the data centre's size, never drawn"}
+ ],
+ "elsewhere": [
+  {"file": "records/target/bb/battery_table.json", "path": "ladder.value[*].wh", "why": "the money table's research (ECONOMY TWO 11/18) puts one AA at 2.4 Wh and derives the money ladder from it (a car battery worth 250). Rules 592 and 598 (12/7, newest) say 3 Wh and 200. The worths are money and ECONOMY's (rule 592 hands ECONOMY the car-battery step); what a battery holds when somebody talks about power is one.wh here. Routed to ECONOMY in the record s4"},
+  {"file": "engine/bohemia_charge.js", "find": "WH_PER_CELL", "why": "the charge rigs' own physics: 3.75 Wh a cell and 70% charger loss (its comment, 1.2 V x 2,500 mAh, computes to 3.0), pinned by battery_worth_gate.js and people_charge_gate.js; the rig table ships empty, so nothing a player reads uses it. Routed in the record s4"}
+ ]
+}

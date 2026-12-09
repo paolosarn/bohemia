@@ -37,7 +37,7 @@ from the_mouths import pools  # noqa: E402
 import bohemia_plain_talk as PT  # noqa: E402
 
 LIST = 'records/words_four/the_old_lines_that_fail.json'
-OLD_PIN = 67      # the list's size when it was frozen (12/6); lower it as the list shrinks, never raise it
+OLD_PIN = 63      # the list's size when it was frozen (12/6); lower it as the list shrinks, never raise it (67 -> 63 WORDS SIX 12/8: the two plant men rewritten whole, and two places' lines already gone from the game, pruned)
 MINE = ['fight: the why line', 'fight: his men mid-fight', 'fight: the survivor after', 'road: what the stranger says',
         'road: the answer after his choice', 'road: his own buttons', 'town: job givers at the board',
         'places: who you meet at a real place', 'map: your second']

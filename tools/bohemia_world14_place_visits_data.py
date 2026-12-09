@@ -113,9 +113,9 @@ VISITS = {
   'clark_station': {
     'head': 'CLARK STATION · THE MINT',
     'who': {'name': 'THE LAST OPERATOR', 'look': 'cast_shortcoat', 'from': 'in the control room of CLARK STATION'},
-    'says': ("The gas stopped coming down the pipe the year the dollar went, jefe. Nineteen units, and one still turns: they cut a hatch in the old "
-             "1954 boiler and feed it pallets and tires. That one unit charges every battery on this side of the valley. Whoever holds this plant "
-             "prints the money. Listen. The control room still calls out the load every hour. Nobody here is reading it."),
+    'says': ("The gas stopped coming the year the dollar went, jefe. All nineteen units running filled a hundred thousand batteries a second. Now "
+             "one turns on pallets and tires, and it charges every battery on this side of the valley. Whoever holds this plant prints the money. "
+             "The control room still calls out the load every hour. Nobody reads it."),   # WORDS SIX 12/8, rule 598: power is said in batteries (records/target/bb/power_in_batteries.json)
     'opts': [
       {'id': 'charge', 't': 'Pay the boiler crew to charge your batteries.', 'need': {'food': 3}, 'every_days': 3,
        'fx': {'food': -3, 'bats': 6, 'mins': 120,
@@ -129,9 +129,9 @@ VISITS = {
   'lenzie_station': {
     'head': 'LENZIE STATION · APEX',
     'who': {'name': 'THE TURBINE WATCHER', 'look': 'faction_remnants', 'from': 'under the stacks of LENZIE STATION'},
-    'says': ("Three turbines and not one cubic foot of gas, hermano. The pipe is dry since the dollar. Once a week I turn the shafts by hand so the "
-             "bearings don't seize, because the day the gas comes back, whoever has a turbine that turns owns the whole valley. The stacks still have "
-             "their lights. Red, every night, for airplanes that don't come."),
+    'says': ("There's been no gas for the three turbines since the dollar died, hermano. With gas, this plant filled a hundred thousand batteries "
+             "a second. I turn the shafts every week so the bearings don't seize. When the gas comes back, whoever has a turbine that turns owns "
+             "the valley. The stacks blink red at night for planes that don't come."),   # WORDS SIX 12/8, rule 598
     'opts': [
       {'id': 'battery_room', 't': 'Strip the station battery room.', 'once': True,
        'fx': {'mins': 240, 'flag': 'lenzie_battery_room',

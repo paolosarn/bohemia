@@ -75,7 +75,7 @@ teaching can happen: the two other plant men in the valley talk about power and 
 ## 2. THE DESIGN (what he will see, hear and do)
 1. He taps HOOVER DAM on the map (MAP tab, the region beyond the valley). The lineman's card opens, his face, his name,
    'on the crest road of HOOVER DAM'. He reads: 'When the river gives, mano, this dam fills a hundred and eighty-five
-   thousand batteries a second. We used to call that two thousand megawatts. Most years the river doesn't give.' He has
+   thousand batteries a second. We used to call that two thousand megawatts. Most years it doesn't.' He has
    twenty thousand batteries in his bag; the dam makes nine of his whole fortunes every second when the river is up.
    That is the picture, and it is his money that draws it.
 2. The two gas plants (CLARK STATION in the east valley, LENZIE STATION out at Apex) each say how much their plant
@@ -113,7 +113,11 @@ not give a damn who is upstairs.
 
 And the two lines that talk about a plant's power and never said how much, now saying it in batteries:
 | records/target/bb/real_places.json clark_station.visit.says | THE LAST OPERATOR | 1,102 MW: 'a hundred thousand batteries a second' |
-| records/target/bb/real_places.json lenzie_station.visit.says | THE TURBINE WATCHER | about 1,100 MW: 'a hundred thousand batteries a second' (and his broken 'The pipe is dry since the dollar' made whole, rule 552) |
+| records/target/bb/real_places.json lenzie_station.visit.says | THE TURBINE WATCHER | about 1,100 MW: 'a hundred thousand batteries a second' (and his verbless first sentence and broken 'The pipe is dry since the dollar' made whole, rule 552) |
+
+BUILT (12/8, after the plain-talk check): the three touched lines were over WORDS FOUR's limits (60 words, 22 a sentence, no
+repeated phrase) and sat on the old list; touching a line makes it new, so each was cut to pass: the lineman 59 words, the operator
+59, the watcher 60, every one clean (tools/bohemia_plain_talk.py faults).
 
 ## 4. ROUTED
 - ECONOMY (rule 592's owner): the money ladder derives from 2.4 Wh (a car battery worth 250); rules 592 and 598 say 3 Wh
