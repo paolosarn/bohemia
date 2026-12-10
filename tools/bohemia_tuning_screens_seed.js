@@ -122,7 +122,7 @@ const ROWS = [
     bb: 'rules.json experience.talent_star_odds, unread', table: 'experience.talent_star_odds', owner: 'run two / people' },
   { id: 'crew.veteran_xp', screen: 'crew', re: 't \\+= (4000) \\+ 1000 \\* \\(l - top\\);', value: '4000', unit: 'experience', feel: 'each level past eleven costs 4000 plus 1000 for every level past eleven',
     bb: 'rules.json experience.veteran_level_xp "4000 + 1000 * (current_lvl - 11)" (bb_all/1165), in the table as a formula string the code cannot read, so it is typed', table: 'experience.veteran_level_xp', owner: 'run two' },
-  { id: 'crew.veteran_from', screen: 'crew', re: 'var tb = D\\.xp\\.level_table_total_xp\\.value, top = (11);', value: '11', unit: 'level', feel: 'the level where perk points stop and veteran levels begin',
+  { id: 'crew.veteran_from', screen: 'crew', re: 'var tb = D\\.xp\\.level_table_total_xp\\.value, top = (11);', value: '11', unit: 'level', feel: 'the level where veteran levels begin (the first one gives one more perk point, rules.json veteran_level_rules.perk_points_at)',
     bb: 'rules.json experience.veteran_level_rules (the wiki: level 11 is the veteran level)', table: 'experience.veteran_level_rules', owner: 'run two' },
   /* ---------------- THE ROSTER SCREEN ---------------- */
   { id: 'roster.company_cap', screen: 'roster', re: "\\.length \\+ ' / (20)'", value: '20', unit: 'men', feel: 'the company holds twenty',

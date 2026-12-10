@@ -4,8 +4,8 @@
  "version": "quest-lines-12-6-main1",
  "schema": {
   "line": "id, title, rule, starts { beat, day_at_least }, people { id: { name, look, from } }, places { id: { town, name } }, numbers { id: { value, unit, why } }, beats { id: beat }, posts { id: { who, txt } }, outcomes { id: { title } }",
-  "beat": "thread (the line runs several at once), who (a person id, or 'best_man': the company's best man, the camp's one voice), at (a place id), after_h (game hours after the thread reached it before it shows), needs { dead, fresh_h, thing, flag, bats }, waits (said once as a post when he is there and the need is not met), says, options [ { t, if, do [ effects ], next (a beat id, or [ { if, next, after_h } ]), after_h, reply } ] (two or three), expires_h and expired (a deadline: the world moves on without him)",
-  "effects": "sell_dead { fresh_h, pay: 'stew' (the economy's own stew-pot price for the sacks, engine/bohemia_stall_prices.js meatPays) and times and links, or bats_each | food_each } (the freshest sacks of mystery meat in his stash go to the buyer: WORLD TWENTY-SEVEN's, slices/bohemia_carcass.js handMeat), bats (+ paid to him, - he pays), food, mood { faction, act } (Battle Brothers' relations acts, records/target/bb/relations.json), flag, thing, lose, post { id, after_h }, open { beat, after_h, once }, close (a thread), outcome (recorded), end (recorded and every thread closed), tithe { bats, every_h }",
+  "beat": "thread (the line runs several at once), who (a person id, or 'best_man': the company's best man, the camp's one voice), at (a place id), after_h (game hours after the thread reached it before it shows), needs { dead, fresh_h, thing, flag, bats }, waits (said once as a post when he is there and the need is not met), says, options [ { t, if, do [ effects ], next (a beat id, or [ { if, next, after_h } ]), after_h, reply } ] (two or three), expires_h and expired (a deadline: the world moves on without him), why (a note for the next writer: the rules and the record a beat answers; never shown)",
+  "effects": "sell_dead { fresh_h, pay: 'stew' (the economy's own stew-pot price for the sacks, engine/bohemia_stall_prices.js meatPays) and times and links, or bats_each | food_each } (the freshest sacks of mystery meat in his stash go to the buyer: WORLD TWENTY-SEVEN's, slices/bohemia_carcass.js handMeat), bats (+ paid to him, - he pays), food, mood { faction, act } (Battle Brothers' relations acts, records/target/bb/relations.json), flag, thing, lose, post { id, after_h }, open { beat, after_h, once }, close (a thread), outcome (recorded), end (recorded and every thread closed), tithe { bats, every_h }, perk_point: 'you' (one perk point for the main character, through engine/bohemia_roster.js grantPoint: him only, once a beat, never past rules.json experience.main_quest_perk_points; a main quest only, on a choice with a reply, so a face says it: PERKS TEN 12/10, VAMILY rule 601(c))",
   "if": "flag, not_flag, thing, not_thing, sold_at_least, bats, dead + fresh_h",
   "cast": "cast { roles, from_act { id, roles { role: 'a' | 'b' } }, within_days, fallback { role: town }, fallback_day }: a line that rides FACTIONS TWO's leaders' web (rule 527(f)); places, people, words, posts and moods say {role}, {Role}, {role_name}, {role_low}, {ROLE}, {role_leader}, {ROLE_LEADER}; a person with leader: role is that town's own leader (his name and face from the web)"
  },
@@ -593,13 +593,11 @@
           "beat": "wendell_book",
           "after_h": 6
          }
-        },
-        {
-         "close": "ines"
         }
        ],
        "story": "Behind Wendell's stall you found a drum of heads and a notebook. Thirty-one names and weights. The last one is Teo.",
-       "reply": "Let's get the fuck out of here."
+       "reply": "Let's get the fuck out of here.",
+       "next": "the_rows"
       },
       {
        "t": "Put it back. We were never here.",
@@ -609,12 +607,47 @@
           "beat": "ran",
           "after_h": 24
          }
+        }
+       ],
+       "story": "Behind Wendell's stall you found his notebook and put it back. Somebody saw you leave.",
+       "next": "the_rows"
+      }
+     ]
+    },
+    "the_rows": {
+     "thread": "ines",
+     "who": "best_man",
+     "at": "back",
+     "mark": "BEHIND WENDELL'S STALL",
+     "step": "Your best man wants a word, out back of Wendell's stall.",
+     "says": "You stood in there and read every row, boss. Name, kilos, the day. Thirty-one of them, down to the kid. Your hands didn't shake. Mine still are.",
+     "why": "PERKS TEN 12/10, VAMILY rule 601(c) (Paolo 12/9: 'the main character, they can get one perk point through a main quest or something'), 526, 555, 9/20; records/BOHEMIA_PERKS_TEN_ONE_MORE_PERK_POINT_RESEARCH_12_10_26.md s5b: the main character's one extra perk point, from the worst thing he saw (questbook 110 W9's turn; fear sets a memory deepest, McGaugh); THE CUT MAN carries it to Ike when that line is built (handoffs/QUEST_LINES.md)",
+     "options": [
+      {
+       "t": "Somebody has to remember them.",
+       "do": [
+        {
+         "perk_point": "you"
         },
         {
          "close": "ines"
         }
        ],
-       "story": "Behind Wendell's stall you found his notebook and put it back. Somebody saw you leave."
+       "story": "You read every row in Wendell's notebook, down to Teo. You will remember all thirty-one. You came out of that cold room a harder man.",
+       "reply": "Then it's you now. All thirty-one. That shit doesn't wash off."
+      },
+      {
+       "t": "Don't tell the others.",
+       "do": [
+        {
+         "perk_point": "you"
+        },
+        {
+         "close": "ines"
+        }
+       ],
+       "story": "You read every row in Wendell's notebook, down to Teo, and told your best man to keep it quiet. You came out of that cold room a harder man.",
+       "reply": "I won't. They'll see it on you anyway."
       }
      ]
     },

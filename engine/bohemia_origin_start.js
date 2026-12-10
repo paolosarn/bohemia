@@ -67,6 +67,14 @@
     for (var s = 0; s < 3; s++) { var k = pool.splice(Math.floor(R() * pool.length), 1)[0], q = R(); st[k] = q < O['1'] ? 1 : q < O['1'] + O['2'] ? 2 : 3; }
     return st;
   }
+  /* PERKS TEN (12/10, VAMILY rule 601(b)): the perk points his levels have given, the roster's own count (engine/bohemia_roster.js
+     pointsAt: per_level.perk_points a level to 11, then rules.json veteran_level_rules.perk_points_at, one at 12). The alpha loads this
+     file without the roster, so it keeps this copy; gates/one_more_perk_point_gate.js holds the two equal at every level 1 to 33 */
+  function pointsAt(level) {
+    var per = (D.xp.per_level && D.xp.per_level.value && D.xp.per_level.value.perk_points) || 1, v = D.xp.veteran_level_rules && D.xp.veteran_level_rules.value, at = (v && v.perk_points_at) || {}, n = 0;
+    for (var l = 2; l <= (level | 0); l++) n += l <= 11 ? per : Math.max(0, +at[String(l)] || 0);
+    return n;
+  }
   /* one man the door block describes: def is origins.json men[i] ({background, level}), spec is door.men[i] */
   function rollMan(def, spec, R) {
     var bg = bgRow(def.background); if (!bg) return null;
@@ -82,7 +90,7 @@
     var kit = spec.kit || {}, gear = { main: pickOf(R, kit.main), off: pickOf(R, kit.off), body: pickOf(R, kit.body), head: pickOf(R, kit.head),
       bag: (kit.bag || []).slice(0, 2) };
     while (gear.bag.length < 2) gear.bag.push(null);
-    var points = (Math.min(lv, 11) - 1) * (per.perk_points || 1), perks = [];
+    var points = pointsAt(lv), perks = [];   /* PERKS TEN (rule 601(b)): the one count's copy, above */
     (spec.perks || []).forEach(function (id) { if (perks.length < points && perks.length >= ((D.tiers && D.tiers[id]) || 1) - 1) perks.push(id); });
     var man = { background: def.background, level: lv, xp: xpFor(lv), stats: st, stars: stars, gear: gear,
       rolled: true, plan: plan };
@@ -158,7 +166,7 @@
   /* add (or take, with a negative n) to one count; never under zero; returns the new count */
   function addSupply(k, n) { if (k === 'water') k = 'food'; var s = supplies(); if (!s) return null; s[k] = Math.max(0, (s[k] | 0) + (n | 0)); try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch (e) {} return s[k]; }
   function forget() { try { localStorage.removeItem(KEY); localStorage.removeItem(SKEY); } catch (e) {} }
-  root.BohemiaOriginStart = { KEY: KEY, SKEY: SKEY, load: load, roll: roll, company: company, forget: forget, kept: kept, talents: talents, data: D, STATS: STATS, MEN_FOR: MEN_FOR, placeName: placeName, fold: fold,
+  root.BohemiaOriginStart = { KEY: KEY, SKEY: SKEY, load: load, roll: roll, pointsAt: pointsAt, company: company, forget: forget, kept: kept, talents: talents, data: D, STATS: STATS, MEN_FOR: MEN_FOR, placeName: placeName, fold: fold,
     supplies: supplies, seedSupplies: seedSupplies, addSupply: addSupply };
   /* the data is read as the page comes up, after the door: three small files, nothing in the way of NEW GAME */
   try { if (root.fetch) setTimeout(function () { load(); }, 0); } catch (e) {}

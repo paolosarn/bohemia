@@ -1522,14 +1522,14 @@ var LOADED = false;
    the spoils' LEVEL UP and this screen's climb agree; measured, manOf dealt every man level 1 and the fight a level-3 man.
    His kept climb (loadClimb) still wins once he has one. */
 function startLevel(m, lv){ lv = lv | 0; if(m && lv > 1){ m.level = lv; m.xp = C.xpFor(lv);
-  var pp = (C.data.xp && C.data.xp.per_level && C.data.xp.per_level.value.perk_points) || 1; m.points = Math.min(lv, 11) - 1; m.points *= pp; } return m; }
+  m.points = C.pointsAt(lv) + C.extraOf(m); } return m; }   /* PERKS TEN (rule 601): the roster's one count (eleven from 12) and the main character's main-quest point */
 /* __EVERY_ORIGIN_STARTS_LIKE_ITSELF__ (RUN TWO's block in UI's file, NOTE on UI's board; rule 184(a), Paolo 10/25: 'a gilded god with
    three stars in the stats that actually matter... it's just one regular guy'): a man his origin rolled at the door
    (engine/bohemia_origin_start.js, once a game) walks in as rolled: his body with his door levels taken, his stars, his kit
    and his bag, the perks his levels bought (only the points he has not spent wait) */
 function rolledIn(man, m){
   if(m.stats) man.stats = Object.assign({}, m.stats); if(m.stars) man.stars = Object.assign({}, m.stars);
-  if(Array.isArray(m.perks)){ man.perks = m.perks.slice(); man.points = Math.max(0, (man.points | 0) - m.perks.length); }
+  if(Array.isArray(m.perks)){ man.perks = m.perks.slice(); man.points = Math.max(0, (man.points | 0) - C.spentOf({ name: man.name, main: man.main, perks: m.perks, gifts: Array.isArray(m.gifts) ? m.gifts : [] })); }   /* PERKS TEN: only the perks his points bought; a door's gift (the Lone Wolf's three) spends none, so a point the book gave him is never eaten by one */
   var g = m.gear || {}, bag = Array.isArray(g.bag) ? g.bag : [];
   if(m.gear) man.gear = {main:C.itemOf('weapon', g.main), off:C.itemOf('shield', g.off), body:C.itemOf('body', g.body), head:C.itemOf('head', g.head),
     bag1:C.itemOf('weapon', bag[0]) || C.itemOf('shield', bag[0]), bag2:C.itemOf('weapon', bag[1]) || C.itemOf('shield', bag[1])};

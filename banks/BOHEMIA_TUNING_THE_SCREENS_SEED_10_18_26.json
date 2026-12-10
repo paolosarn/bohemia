@@ -727,7 +727,7 @@
    "id": "crew.veteran_from",
    "value": "11",
    "unit": "level",
-   "feel": "the level where perk points stop and veteran levels begin",
+   "feel": "the level where veteran levels begin (the first one gives one more perk point, rules.json veteran_level_rules.perk_points_at)",
    "source": "rules.json experience.veteran_level_rules (the wiki: level 11 is the veteran level)",
    "source_kind": "wiki (in the table, unread)",
    "read_at": "engine/bohemia_roster.js:103",

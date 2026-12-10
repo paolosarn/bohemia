@@ -33,6 +33,10 @@
      { food: n }                     nights of food into the wagon
      { mood: { faction, act } }      a town's opinion moves by Battle Brothers' relations act (records/target/bb/relations.json)
      { post: { line, id, who, txt } } a post on the phone's feed
+     { perk_point: { line, beat, to } } one perk point for the MAIN CHARACTER (PERKS TEN 12/10, VAMILY rule 601(c), Paolo 12/9: 'the main
+                                     character, they can get one perk point through a main quest'): the map hands it to the roster's one door
+                                     (engine/bohemia_roster.js grantPoint: him only, once a source, never past rules.json main_quest_perk_points);
+                                     the line's effect is { "perk_point": "you" }, said by the face whose beat carries it, never a pop-up
 
      A MAIN QUEST (QUEST LINES TWO 12/6, VAMILY rule 555, Paolo: 'these are like main quests. These are not Radiant quests'; rule 51,
                  one main quest at a time, two radiant contracts): a line marked main begins only when no other main line is running,
@@ -217,6 +221,7 @@
       if (e.open) { var ob = e.open.beat || e.open; if (!(e.open.once && ls.seen[ob] != null)) put(ls, L, ob, now, e.open.after_h); }
       if (e.close) { delete ls.threads[e.close]; closed[e.close] = 1; }
       if (e.outcome) ls.outcome = e.outcome;
+      if (e.perk_point) out.push({ perk_point: { line: L.id, beat: T.at, to: String(e.perk_point) } });   /* PERKS TEN: the source is the line's beat, so the same beat never gives twice */
       if (e.tithe) ls.tithes.push({ bats: num(L, e.tithe.bats), every: H(e.tithe.every_h || 168), next: now + H(e.tithe.every_h || 168) });
       if (e.end) { ls.outcome = e.end; ls.ended = now; ls.threads = {}; ended = true; }
     });
@@ -281,7 +286,7 @@
   /* ---------- THE CHECK A LINE MUST PASS (the gate runs it on the real file; a modder's line gets the same) ---------- */
   function validate(doc) {
     var bad = [], d = doc || DOC; if (!d || !Array.isArray(d.lines)) return ['no lines'];
-    var EFF = ['sell_dead', 'bats', 'food', 'mood', 'flag', 'unflag', 'thing', 'lose', 'post', 'open', 'close', 'outcome', 'end', 'tithe'];
+    var EFF = ['sell_dead', 'bats', 'food', 'mood', 'flag', 'unflag', 'thing', 'lose', 'post', 'open', 'close', 'outcome', 'end', 'tithe', 'perk_point'];
     d.lines.forEach(function (L) {
       var id = L.id || '?', B = L.beats || {}, P = L.places || {}, W = L.people || {}, threads = {};
       if (!L.starts || !B[L.starts.beat]) bad.push(id + ': no start beat');
@@ -315,6 +320,9 @@
             if (e.post && !(L.posts || {})[e.post.id || e.post]) bad.push(tag + ': no post ' + JSON.stringify(e.post));
             if ((e.end || e.outcome) && !(L.outcomes || {})[e.end || e.outcome]) bad.push(tag + ': no outcome ' + (e.end || e.outcome));
             if (e.mood && !(e.mood.faction && e.mood.act)) bad.push(tag + ': a mood with no town or act');
+            if (e.perk_point != null && e.perk_point !== 'you') bad.push(tag + ': a perk point goes to the main character only ("you"), not ' + JSON.stringify(e.perk_point));
+            if (e.perk_point != null && !L.main) bad.push(tag + ': a perk point from a line that is not a main quest (rule 601(c))');
+            if (e.perk_point != null && !o.reply) bad.push(tag + ': a perk point with nobody saying it (a face says it, rule 9/20)');
             ['bats', 'food'].forEach(function (q) { if (e[q] != null && typeof e[q] === 'string' && !(L.numbers || {})[e[q].replace(/^-/, '')]) bad.push(tag + ': no number ' + e[q]); });
             if (e.sell_dead) { ['bats_each', 'food_each', 'times', 'links'].forEach(function (q) { var v = e.sell_dead[q]; if (typeof v === 'string' && !(L.numbers || {})[v]) bad.push(tag + ': no number ' + v); });
               if (!(e.sell_dead.pay === 'stew' || e.sell_dead.bats_each != null || e.sell_dead.food_each != null)) bad.push(tag + ': a sale that says no price'); } });

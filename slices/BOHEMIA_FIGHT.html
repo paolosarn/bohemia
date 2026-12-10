@@ -1007,6 +1007,17 @@ const FIGHT = (function () {
     const p = PK(u, 'lone_wolf'); if (!p) return 1;
     return friends(u).some(function (f) { return dist(f, u) <= p.no_ally_within_tiles; }) ? 1 : 1 + p.bonus_pct / 100;
   }
+  /* PERKS TEN (12/10, VAMILY rule 601(b)): the perk points a man's levels have given: the level table's levels a point each
+     (experience.per_level, 2 to 11), then the veteran levels experience.veteran_level_rules.perk_points_at names (one at 12: eleven).
+     The roster's one count (engine/bohemia_roster.js pointsAt); the fight loads no roster, so it holds this copy, equal at every level
+     1 to 33 (gates/one_more_perk_point_gate.js). Was (lv - 1) x perks.json's copy: ten at 11, and one more every veteran level */
+  function perkPointsAt(lv) {
+    const per = R('experience.per_level').perk_points, tb = R('experience.level_table_total_xp'), at = R('experience.veteran_level_rules').perk_points_at || {};
+    let n = 0;
+    Object.keys(tb).forEach(function (k) { if (+k <= lv) n += per; });
+    Object.keys(at).forEach(function (k) { if (+k <= lv && !(k in tb)) n += Math.max(0, +at[k] || 0); });
+    return n;
+  }
   /* a perk build: a level's points spent in order, a row opening once the rows before it hold that many points (Perks page) */
   function pickPerks(order, points) {
     const got = [];
@@ -1859,7 +1870,7 @@ const FIGHT = (function () {
     const body = G ? (G.body ? armourRow('body', G.body) : null) : armourRow('body', c.body), head = G ? (G.head ? armourRow('head', G.head) : null) : armourRow('head', c.head);
     const xp = R('parsed.brother_xp');
     const lv = c.level || rint(bg.starting_level[0], bg.starting_level[bg.starting_level.length - 1]);   /* an origin's stated level (rule 75a) */
-    const perks = Array.isArray(c.perks) ? c.perks.slice() : pickPerks(R('ours.perk_builds')[job], (lv - 1) * DB.perks.rules.perk_point_per_level);   /* the roster's picks (RUN TWO [climbing]) */
+    const perks = Array.isArray(c.perks) ? c.perks.slice() : pickPerks(R('ours.perk_builds')[job], perkPointsAt(lv));   /* the roster's picks (RUN TWO [climbing]) */
     /* THE MARKS HE CARRIES (his fifth votes, WHO DIES): the permanent injuries of an earlier fall come in with him, bite with
        their own effects, and each adds to the death roll (ours.struck_down_death_per_mark) */
     /* AMENDED 11/3 (INJURY, rule 304(b), Paolo 11/2: 'I'm not even a fan of the permanent debuff'): a mark is a SCAR, its id and name

@@ -176,7 +176,7 @@
     if (main && off && twoHanded(main)) off = null;   /* TWO HANDS: a long gun leaves no hand for the door */
     var look = lookFor(def, i), mm = def.main ? mainMan() : null, nm = mm && mm.name ? String(mm.name) : nameFor(def.name, look);
     return { id: 'm' + i, idx: i, name: nm, was: nm !== def.name ? def.name : undefined, main: !!def.main, background: bg.name || bg.id, bgId: bg.id,
-      level: 1, xp: 0, points: 0, stats: st, stars: stars, perks: [], wage: Math.max(1, Math.round((bg.daily_wage || 10) / 10)),
+      level: 1, xp: 0, points: extraOf(def), stats: st, stars: stars, perks: [], wage: Math.max(1, Math.round((bg.daily_wage || 10) / 10)),   /* PERKS TEN: the main character's main-quest point, from the book (0 for every other man) */
       gear: { main: main, off: off, body: itemOf('body', def.body), head: itemOf('head', def.head) },
       look: look,
       pain: def.main ? PAIN_YOU : PAIN[bg.id] || PAIN_POOL[seed(String(def.name || i)) % PAIN_POOL.length], draft: true };
@@ -248,6 +248,60 @@
     return t;
   }
   function levelOf(xp) { var max = D.xp.veteran_level_rules.value.max_level, l = 1; while (l < max && xp >= xpFor(l + 1)) l++; return l; }
+  /* ==== ONE MORE PERK POINT (PERKS TEN, 12/10; VAMILY rule 601, Paolo 12/9: 'I think everyone should get one more perk point. And
+     then maybe at some point, the first character you start off with, maybe the main character, they can get one perk point through
+     a main quest or something'; records/BOHEMIA_PERKS_TEN_ONE_MORE_PERK_POINT_RESEARCH_12_10_26.md).
+       THE COUNT   pointsFor(level): the points that one level gives: per_level.perk_points a level to 11 (Battle Brothers' ten),
+                   then rules.json veteran_level_rules.perk_points_at (one at 12, the first veteran level: eleven in all).
+                   pointsAt(level): everything his levels have given, 2 to that level. The ONE count: levelUp gives pointsFor, every
+                   first build of a man reads pointsAt (the crew screen's startLevel, punchOut's first save); the origin door
+                   (engine/bohemia_origin_start.js) and the fight's fallback hold copies, held equal by gates/one_more_perk_point_gate.js.
+       THE BOOK    bohemia.perks.extra.v1, { main: { source: { day, lv } } }: what main quests gave the main character, by source
+                   (a line's beat); NEW GAME forgets it (the alpha's list). extraOf(m): his given points, the main character only,
+                   never past rules.json main_quest_perk_points (1); every first build of him adds it (manOf, startLevel, the punch).
+       THE GIFT    grantPoint(source[, today]): the one door a main-quest beat gives him a point through (slices/
+                   bohemia_quest_lines_map.js, the line's effect perk_point): the main character only, the same source never twice,
+                   never past the cap. The point goes in the book and on his SAVED record (bohemia.climb.v1) when the crew screen
+                   has saved him; a man never saved gets it at his first build, from the book. ==== */
+  var EXTRA = 'bohemia.perks.extra.v1';
+  function pointsFor(level) {
+    level = level | 0; if (level < 2) return 0;
+    if (level <= 11) return D.xp.per_level.value.perk_points;
+    var at = D.xp.veteran_level_rules.value.perk_points_at || {};
+    return Math.max(0, +at[String(level)] || 0);
+  }
+  function pointsAt(level) { var n = 0; for (var l = 2; l <= (level | 0); l++) n += pointsFor(l); return n; }
+  function extraBook() { var b = stored(EXTRA); return b && typeof b === 'object' && !Array.isArray(b) ? b : {}; }
+  function extraCap() { var c = D.xp && D.xp.main_quest_perk_points; return c && isFinite(+c.value) ? Math.max(0, c.value | 0) : 0; }
+  function givenTo() { var g = extraBook().main; return g && typeof g === 'object' ? g : {}; }
+  function extraOf(m) { return m && m.main ? Math.min(Object.keys(givenTo()).length, extraCap()) : 0; }
+  /* the name the crew screen saved the main character under: the man he made in the chair, the main of the company it handed over,
+     the crew list's own main; the first that has a saved climb, or null */
+  function mainKey(climb) {
+    var mm = mainMan(), co = stored(HANDED), d = ((D.ours && D.ours.crew && D.ours.crew.value) || []).filter(function (x) { return x && x.main; })[0];
+    var hm = Array.isArray(co) ? co.filter(function (x) { return x && x.main; })[0] : null;
+    var names = [mm && mm.name, hm && hm.name, d && d.name, 'YOU'].filter(function (n) { return n != null && n !== ''; });   /* 'YOU': ours.json crew's own main, when its file is not read on this page */
+    for (var i = 0; i < names.length; i++) if (climb && climb[names[i]]) return String(names[i]);
+    return null;
+  }
+  function grantPoint(source, today) {
+    if (!D.xp) return { ok: false, why: 'no data' };
+    source = String(source || ''); if (!source) return { ok: false, why: 'no source' };
+    var cap = extraCap(), b = extraBook(), g = givenTo();
+    if (g[source]) return { ok: false, why: 'given' };
+    if (Object.keys(g).length >= cap) return { ok: false, why: 'full' };
+    var climb = stored(CLIMB) || {}, k = mainKey(climb), rec = k ? climb[k] : null, now = today != null ? today : mapDay();
+    g[source] = { day: now == null ? null : now | 0, lv: rec ? rec.level | 0 : null }; b.main = g; stow(EXTRA, b);
+    if (rec) { rec.points = (rec.points | 0) + 1; stow(CLIMB, climb); }
+    return { ok: true, source: source, name: k, saved: !!rec, points: rec ? rec.points : null, given: Object.keys(g).length };
+  }
+  /* the climbing numbers alone (rules.json), for a page that has the roster but never reads its whole data (the map) */
+  function loadXp(base) {
+    if (D.xp) return Promise.resolve(D.xp);
+    base = base || '../records/target/bb/';
+    return fetch(base + 'rules.json').then(function (r) { return r.json(); }).then(function (a) { if (!D.xp) { D.xp = a.experience; D.rules = D.rules || a; } return D.xp; });
+  }
+  /* ==== end ONE MORE PERK POINT ==== */
   function range(txt, R) { var m = String(txt).split('-').map(Number); var a = m[0], b = m.length > 1 ? m[1] : m[0]; return a + Math.floor(R() * (b - a + 1)); }
   /* one level up, BATTLE BROTHERS' WAY, HIS CHOICE (VAMILY rule 162(a), Paolo 10/24: 'in Battle Brothers you had to really
      prioritise when you levelled, min-max a killer group'; RUN TWO [the end of the fight, the loot, the stash] round 2): every
@@ -257,7 +311,7 @@
   function levelUp(m, R) {
     var nxt = m.level + 1, vet = nxt > 11, rolls = {};
     STATS.forEach(function (k) { rolls[k] = vet ? D.xp.veteran_level_rules.value.max_per_stat : range(D.xp.stat_gains_by_stars.value[STAT_KEY[k]][m.stars[k] || 0], R); });
-    m.level = nxt; if (!vet) m.points = (m.points || 0) + D.xp.per_level.value.perk_points;
+    m.level = nxt; m.points = (m.points || 0) + pointsFor(nxt);   /* PERKS TEN (rule 601(b)): a point a level to 11, then the veteran table's (one at 12) */
     /* STREET SCHOOL (Student, PERKS 2, rule 509(e)): at the row's level he gets one more point and the perk goes quiet (the
        fight's xpShare stops the fifth more at the same level) */
     var st = perkNums(m.perks, 'student'); if (st && nxt === st.inert_at_level) m.points = (m.points || 0) + D.xp.per_level.value.perk_points;
@@ -486,12 +540,12 @@
      screen never saved is written as it would first save him (his level, its XP, his door's perks, the points his levels leave) */
   function punchOut(man, id, today) {
     if (!man || man.name == null) return { ok: false, why: 'none' };
-    var climb = stored(CLIMB) || {}, rec = climb[man.name], pp = (D.xp && D.xp.per_level && D.xp.per_level.value.perk_points) || 1;
+    var climb = stored(CLIMB) || {}, rec = climb[man.name];
     /* MEASURED in a fresh game (tools/bohemia_perks8_the_punch_in_play.js): nothing is saved until CREW is first opened, and the town
        holds his door's men with no level, so his level is the roll's (a Lone Wolf is level 4), never 1 */
     if (!rec) { var ro = rollOf(man), lv = Math.max(1, (man.level | 0) || (ro && ro.level | 0) || 1), perks = (man.perks || []).slice();
       rec = { xp: xpFor(lv), level: lv, points: 0, perks: perks, stats: man.stats || null, gear: null, hurt: null, mark: null, marks: null, dead: false, rolls: [], tally: null };
-      rec.points = Math.max(0, (Math.min(lv, 11) - 1) * pp - spentOf({ name: man.name, main: man.main, perks: perks })); }
+      rec.points = Math.max(0, pointsAt(lv) + extraOf(man) - spentOf({ name: man.name, main: man.main, perks: perks })); }   /* PERKS TEN: the one count, and his book's */
     var m = { name: man.name, main: !!man.main, level: rec.level | 0, points: rec.points | 0, perks: (rec.perks || []).slice(), rolls: Array.isArray(rec.rolls) ? rec.rolls.slice() : [] };
     var r = undoPerk(m, id); if (!r.ok) return r;
     rec.perks = m.perks; rec.points = m.points; rec.rolls = m.rolls; climb[man.name] = rec; stow(CLIMB, climb);
@@ -636,7 +690,7 @@
     return out;
   }
   /* ==== end __THE_SHOP_SAYS_WHAT_IT_DOES__ ==== */
-  var API = { talents: talents, rollRange: rollRange, freshLook: freshLook, rngOf: function (s) { return rng(seed(String(s))); }, load: load, ceiling: ceiling, worthOf: worthOf, planFor: planFor, ceilWeight: ceilWeight, rankIn: rankIn, levelUp: levelUp, armOf: armOf, nameFor: nameFor, MEN_FOR: MEN_FOR, worn: worn, wearing: wearing, weightClass: weightClass, fightWeapon: fightWeapon, rowOf: rowOf, ownName: ownName, armLine: armLine, xpFor: xpFor, levelOf: levelOf, grant: grant, raise: raise, STAT_KEY: STAT_KEY, perkChoices: perkChoices, takePerk: takePerk, perkName: perkName, perkTree: perkTree, undoPerk: undoPerk, undoWhy: undoWhy, punchPrice: punchPrice, punchOut: punchOut, punchable: punchable, giftsOf: giftsOf, spentOf: spentOf, takenOf: takenOf, mapDay: mapDay, TAKEN: TAKEN, company: company, bagKeys: bagKeys, implantPerks: implantPerks, implantLines: implantLines, fitImplant: fitImplant, partsOf: partsOf, data: D, STATS: STATS, STAT_NAME: STAT_NAME, manOf: manOf, startingCrew: startingCrew, itemOf: itemOf,
+  var API = { talents: talents, rollRange: rollRange, freshLook: freshLook, rngOf: function (s) { return rng(seed(String(s))); }, load: load, ceiling: ceiling, worthOf: worthOf, planFor: planFor, ceilWeight: ceilWeight, rankIn: rankIn, levelUp: levelUp, armOf: armOf, nameFor: nameFor, MEN_FOR: MEN_FOR, worn: worn, wearing: wearing, weightClass: weightClass, fightWeapon: fightWeapon, rowOf: rowOf, ownName: ownName, armLine: armLine, xpFor: xpFor, levelOf: levelOf, grant: grant, pointsFor: pointsFor, pointsAt: pointsAt, extraOf: extraOf, grantPoint: grantPoint, loadXp: loadXp, EXTRA: EXTRA, raise: raise, STAT_KEY: STAT_KEY, perkChoices: perkChoices, takePerk: takePerk, perkName: perkName, perkTree: perkTree, undoPerk: undoPerk, undoWhy: undoWhy, punchPrice: punchPrice, punchOut: punchOut, punchable: punchable, giftsOf: giftsOf, spentOf: spentOf, takenOf: takenOf, mapDay: mapDay, TAKEN: TAKEN, company: company, bagKeys: bagKeys, implantPerks: implantPerks, implantLines: implantLines, fitImplant: fitImplant, partsOf: partsOf, data: D, STATS: STATS, STAT_NAME: STAT_NAME, manOf: manOf, startingCrew: startingCrew, itemOf: itemOf,
     PAIN_POOL: PAIN_POOL, bgName: bgName, classWord: classWord, weaponName: weaponName, slotFor: slotFor, sheetSrc: sheetSrc, handsOf: handsOf, twoHanded: twoHanded, FRAME: 112, FACE: { x: 1568, y: 0, s: 64 }, SLOTS_PER_ROW: 9 };
   root.BohemiaRoster = API;
 })(typeof window !== 'undefined' ? window : this);

@@ -1480,14 +1480,27 @@
   },
   "veteran_level_rules": {
    "value": {
-    "perk_point": false,
+    "perk_points_at": {
+     "12": 1
+    },
     "max_per_stat": 1,
     "stats": 4,
     "max_level": 33
    },
-   "ours": "veterans +1 on FOUR (TUNING 10/25 be8aa11e: veteran_level_rules.stats 3 -> 4, no perk point, the cap 33); the quote is the wiki's three",
+   "bb": {
+    "perk_point": false,
+    "max_per_stat": 1,
+    "stats": 3,
+    "max_level": 33
+   },
+   "ours": "veterans +1 on FOUR (TUNING 10/25 be8aa11e: veteran_level_rules.stats 3 -> 4, the cap 33); AND ONE PERK POINT AT THE FIRST VETERAN LEVEL (PERKS TEN 12/10, VAMILY rule 601(b), Paolo 12/9: 'I think everyone should get one more perk point'; records/BOHEMIA_PERKS_TEN_ONE_MORE_PERK_POINT_RESEARCH_12_10_26.md): perk_points_at is the veteran levels that give a point and how many (a modder adds '20': 1 for a point at 20 too), so a man has eleven, not Battle Brothers' ten; at 12, never on a fresh hire, as Battle Brothers' own fans mod it (a veteran's perk every few levels); read only by engine/bohemia_roster.js pointsAt and levelUp (the origin door and the fight hold copies equal, gates/one_more_perk_point_gate.js); Battle Brothers' own rule kept as bb; the quote is the wiki's",
    "source": "bb_all/1165_Level and Experience.txt",
    "quote": "there is NO perk point awarded and the stat rolls are reduced to a maximum of +1 for three stats. The actual maximum level is 33"
+  },
+  "main_quest_perk_points": {
+   "value": 1,
+   "ours": "THE MAIN CHARACTER'S EXTRA POINT FROM A MAIN QUEST (PERKS TEN 12/10, VAMILY rule 601(c), Paolo 12/9: 'the main character, they can get one perk point through a main quest or something'; records/BOHEMIA_PERKS_TEN_ONE_MORE_PERK_POINT_RESEARCH_12_10_26.md): how many perk points he, and only he, can ever be given by main-quest beats (records/target/BOHEMIA_QUEST_LINES.json effect perk_point); each given once by its source, kept in bohemia.perks.extra.v1; read only by engine/bohemia_roster.js grantPoint and extraOf. Battle Brothers has none: no quest, event or ambition gives a brother a perk point.",
+   "source": "VAMILY rule 601(c)"
   },
   "per_level": {
    "value": {

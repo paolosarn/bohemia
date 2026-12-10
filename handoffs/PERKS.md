@@ -1,5 +1,30 @@
 # PERKS (research only, VAMILY rule 509, Paolo 12/2) -- written only by this lane, newest first
 
+PERKS TEN (perks-ten-01gkdyuu): 12/10 LATEST -- ONE JOB, VAMILY rule 601 (Paolo 12/9: 'I think everyone should get one more perk point.
+And then maybe at some point, the first character you start off with, maybe the main character, they can get one perk point through a
+main quest or something'). DONE. BUILD 12/10a - ONE MORE PERK POINT FOR EVERYONE, AND ONE FOR YOU, PLAYED IN HIS GAME (the demo, phone
+390 x 844 and laptop 1366 x 768). No VOTE card (numbers and story). Research first (rule 556, committed before the build, b16bd11d8):
+records/BOHEMIA_PERKS_TEN_ONE_MORE_PERK_POINT_RESEARCH_12_10_26.md; built: records/BOHEMIA_PERKS_TEN_ONE_MORE_PERK_POINT_BUILT_12_10_26.md;
+pictures records/target/perks10_one_more_point_12_10/.
+DONE: (b) EVERYONE ELEVEN: rules.json experience.veteran_level_rules.value.perk_points_at {"12": 1} (BB's own as 'bb'); the one count
+  engine/bohemia_roster.js pointsFor/pointsAt (levelUp, startLevel, the punch's first save read it); copies held equal 1 to 33 in
+  engine/bohemia_origin_start.js pointsAt and slices/BOHEMIA_FIGHT.html perkPointsAt (it counted lv - 1); perks.json's BB ten marked unread.
+  (c) THE MAIN CHARACTER'S TWELFTH: rules.json experience.main_quest_perk_points 1; the book bohemia.perks.extra.v1 and the one door
+  BohemiaRoster.grantPoint(source) (him only, once a source, never past the cap; on his saved climb, else from the book at his first build:
+  manOf, startLevel, the punch; extraOf); loadXp (rules.json alone); the quest effect { "perk_point": "you" } (engine/bohemia_quest_lines.js,
+  validate refuses it off a main quest or without a reply); slices/bohemia_quest_lines_map.js grants it, +1 PERK POINT on his answer's feed
+  post (rule 398(b): an answer with nothing to decide is a post), loads the roster engine itself (a CONTINUE game had none there), saves
+  the line only once the point is in, and lets the person who just spoke finish past the visit's three. THE BEAT: THE SAUSAGE MAKER
+  the_rows, the best man after BEHIND WENDELL'S STALL: 'You stood in there and read every row, boss...'. ROOT FIX: the crew screen's
+  rolledIn took a door's GIFTS off his points too; now only what his points bought. NEW GAME forgets the book and the punch's taken book.
+GATE: ONE MORE PERK POINT 13/0 at both sizes (new, in the suite; --plant M1 to M4 red). NO PERK OFFERED DOES NOTHING 46/0 (N4a re-aimed:
+  Street School gives nothing MORE past 11 than any man gets). PRE-PUSH and main's own reds: the record s5.
+ROUTED (record s6): QUEST LINES the point moves to Ike's HOW beat when THE CUT MAN is built (note on handoffs/QUEST_LINES.md); TUNING
+  tools/bohemia_tuning_every_origin.js and _lone_wolf.js perksFor still count ten past 11; WORDS the cold room's five lines.
+NEXT: none for this job. If he wants the point elsewhere: the effect is one line of the quest file; the cap one row of rules.json.
+[bb Battle Brothers stops at ten and its fans mod in a veteran's perk; ours gives the eleventh at 12, and his twelfth in a cold room]
+[analog horror: thirty-one rows in the same neat hand; he can say them all in order now, and he never tried to learn them]
+
 PERKS NINE (perks-nine-01gkdyuw): 12/7 LATEST -- ONE JOB, VAMILY rule 577 (Paolo 12/7, his screenshot: three 3-star stats rolled +3, +4, +3
 beside no-star +4, +4, +4: 'it feels like the stars next to their name literally do nothing... No variation, no deviation'). DONE.
 BUILD 12/7c - THE STARS DOUBLE, BUILT AND SEEN IN HIS GAME (the demo's own door, the Lone Wolf, phone 390 x 844 and laptop 1366 x 768).

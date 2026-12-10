@@ -11557,6 +11557,19 @@ GATES = [
      "with a face; A11 it fits the glass whole, no scroll; A8 THE STANDARD; A3 one tap the trade, A4 two taps pay, the perk off, the point "
      "back, a 1-day Ripped Ear; A5 short pays nothing; A6 a gift says why; A2 nowhere else; A7 no bar: the yard; A9 the crew screen reads "
      "it; A10 no page errors. PLANT (--plant): a falling price, a two-point undo: E3 and E4 red. About 2 min", False),
+    ('ONE MORE PERK POINT', ['node', 'gates/one_more_perk_point_gate.js'],
+     "PERKS 10 gate 12/10, VAMILY rule 601 (Paolo 12/9: 'I think everyone should get one more perk point. And then maybe at some point, the "
+     "first character you start off with, maybe the main character, they can get one perk point through a main quest or something'; "
+     "records/BOHEMIA_PERKS_TEN_ONE_MORE_PERK_POINT_RESEARCH_12_10_26.md). M1 THE COUNT: rules.json veteran_level_rules.perk_points_at gives one "
+     "point at 12; BohemiaRoster.pointsAt 10 at 11, 11 from 12 to 33; the origin door's and the fight's copies agree at every level; no reader "
+     "counts ten its own way; M2 a man reaching 12 gets his eleventh point through grant(); M3 grantPoint: the main character only, once a "
+     "source, never past main_quest_perk_points, on his saved climb or from the book at his first build (manOf, the punch); M4 the live quest "
+     "file carries it on main-quest beats no more than the cap, each a choice with a reply, and the engine hands its intent; M5 NEW GAME forgets "
+     "the book (alpha and demo); M6 no dev text on the moment. IN HIS GAME (the demo upright; ONE_PROFILE=laptop; ONE_SHOT=dir): G1 the road to "
+     "the cold room by real taps; G2 the best man's face says it, a real tap, his answer on the phone's feed with (+1 PERK POINT); G3 the book, "
+     "once; G4 CREW: YOU one more than his levels and than a hire at his level, his tree lit; G5 a man taken to 12 on the crew screen: 1 POINT "
+     "TO SPEND; G6 opened again on the same phone: kept, never twice; G7 nothing threw. PLANT (--plant): the veteran point off, the cap at 2, "
+     "a second beat past the file's cap: M1 to M4 red. About 5 min (ONE_FILES=1 the numbers, 2 s)", False),
     ('AN IMPLANT IS AN ENDGAME PRICE', ['node', 'gates/an_implant_is_an_endgame_price_gate.js'],
      "CLINIC ONE gate 12/6, VAMILY rule 557(d) (Paolo 12/6: 'getting a successful surgery done is gonna be like some end game cost, like "
      "thousands of batteries most likely... the menu sucks. It doesn't describe to me what happens in that implant'): P1 no part under "

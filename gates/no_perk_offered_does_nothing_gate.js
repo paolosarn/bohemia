@@ -96,7 +96,10 @@ async function engine() {
     melee_skill: 50, ranged_skill: 40, melee_defense: 5, ranged_defense: 5 }, stars: {} });
   const a = man(['student']), b = man([]); C.grant(a, C.xpFor(top) - C.xpFor(top - 1)); C.grant(b, C.xpFor(top) - C.xpFor(top - 1));
   const c = man(['student']); c.level = top; c.xp = C.xpFor(top); C.grant(c, C.xpFor(top + 1) - C.xpFor(top));
-  leg(a.points === b.points + 1 && c.points === 0, 'N4a STREET SCHOOL: one more point as he reaches ' + top + ', none past it', 'with ' + a.points + ', without ' + b.points + ', at ' + (top + 1) + ': ' + c.points);
+  /* RE-AIMED PERKS TEN 12/10 (VAMILY rule 601(b)): past its level Street School gives nothing MORE; the level itself may give a point
+     (the first veteran level gives every man one now), so a Street School man at top + 1 gets what a plain man does, no more */
+  const c0 = man([]); c0.level = top; c0.xp = C.xpFor(top); C.grant(c0, C.xpFor(top + 1) - C.xpFor(top));
+  leg(a.points === b.points + 1 && c.points === c0.points && c0.points === C.pointsFor(top + 1), 'N4a STREET SCHOOL: one more point as he reaches ' + top + ', none more past it than any man gets', 'with ' + a.points + ', without ' + b.points + ', at ' + (top + 1) + ': ' + c.points + ' (a plain man ' + c0.points + ')');
   const g = man([]); g.level = 3; g.points = 2; g.perks = ['colossus'];
   const took = C.takePerk(g, 'gifted'), r0 = (g.rolls || [])[0] || {};
   const cols = C.data.xp.stat_gains_by_stars.value, best = k => Number(String(cols[C.STAT_KEY[k]][0]).split('-').pop());

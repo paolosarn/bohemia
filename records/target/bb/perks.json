@@ -3,6 +3,7 @@
  "rules": {
   "perk_point_per_level": 1,
   "perk_points_at_veteran_level": 10,
+  "ours": "THE GAME READS NEITHER NUMBER ABOVE (PERKS TEN 12/10, VAMILY rule 601(b)): they are the wiki's Battle Brothers ten, kept for the record. A man's perk points are rules.json experience.per_level.perk_points a level to 11 and experience.veteran_level_rules.perk_points_at after (one at 12: eleven in all), counted once by engine/bohemia_roster.js pointsAt (gates/one_more_perk_point_gate.js).",
   "rows": 7,
   "quote": "With each new character level reached by your mercenary he will gain 1 Perk point... There is a total of 7 Perk rows. To unlock the second perk row, you need to spend one perk point. To unlock the third row you need to spend two perk points... Upon reaching the veteran character level a regular mercenary brother will gain 10 perk points.",
   "source": "CORE_WIKITEXT.md # PAGE Perks"

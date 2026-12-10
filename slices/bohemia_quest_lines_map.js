@@ -13,6 +13,11 @@
                            relations acts through the job system's settle); the mystery meat he carries through its owner's hand
                            (slices/bohemia_carcass.js handMeat: WORLD TWENTY-SEVEN's sacks, a day before they turn).
      THE FEED              the people of a line post on the phone (BohemiaFeed.mouth, the feed's door for the map's own words).
+     A PERK POINT          a beat's perk_point (PERKS TEN 12/10, VAMILY rule 601(c)): the roster's one door (engine/bohemia_roster.js
+                           grantPoint: the main character only, once, saved on his climb and in its book); the card under the
+                           speaker's face carries +1 PERK POINT like any chip. Once the lines are read and one of them can give a
+                           point, this page asks for the roster engine (only a NEW GAME's first town loads it here) and its climbing
+                           numbers alone (loadXp, rules.json), never its whole data.
      THE MAP               every town where somebody of a line waits for him gets the job system's ring (slices/bohemia_job_kinds.js
                            draw, the side quests' own line beside it); a tap on the town walks there as always.
    Saved under one key, stamped with the campaign (a new game is a new campaign and forgets it, like the company's goals).
@@ -113,6 +118,9 @@
       if (x.food) fx.food = (fx.food || 0) + x.food;
       if (x.mood) moods.push(x.mood);
       if (x.post) { feed(x.post.who, x.post.txt, 'world'); note({ post: x.post.id, line: x.post.line }); }
+      if (x.perk_point) { var g = null; try { var BR = window.BohemiaRoster; g = BR && BR.grantPoint ? BR.grantPoint('line:' + x.perk_point.line + ':' + x.perk_point.beat, day()) : { ok: false, why: 'no roster' }; } catch (e) { g = { ok: false, why: String(e && e.message || e) }; }
+        if (g && g.ok) got.push('+1 PERK POINT');
+        note({ perk_point: x.perk_point.line + ':' + x.perk_point.beat, ok: !!(g && g.ok), why: g && g.why || null, saved: !!(g && g.saved) }); }
     });
     if (E && E.apply) {
       if (fx.bats || fx.food) { try { got = got.concat(E.apply(fx, ctx).got || []); } catch (e) { window.__QUEST_LINES_ERR = String(e && e.message || e); } }
@@ -137,7 +145,7 @@
     return false;
   }
   function show() {
-    if (!READY || !Q() || UP) return false;
+    if (!READY || !Q() || UP || HOLD) return false;
     var V = visitNow(); if (!V || !V.armed || busy()) return false;
     var t = V.town;
     var s = st(), list = Q().here(s, facts(t)), E = R();
@@ -146,8 +154,12 @@
       note({ waits: m.beat, line: m.line }); });
     var m = list.filter(function (x) { return x.ready && x.options.length && !VISIT.met[x.line + ':' + x.thread + ':' + x.beat]; })[0];
     save();
-    if (!m || VISIT.n >= 3) return false;
-    VISIT.met[m.line + ':' + m.thread + ':' + m.beat] = 1; VISIT.n++;
+    /* three people a visit; the person who just spoke, still talking (the beat his own answer led to, PERKS TEN's cold room: the best man
+       found the notebook, then says what reading it did to you), is the same conversation, never a fourth person (measured: Ines, Doris and
+       the best man fill a visit, so his second line waited for the next walk into the town) */
+    if (!m || (VISIT.n >= 3 && !(VISIT.last && VISIT.last === m.line + ':' + m.thread + ':' + m.who.name))) return false;
+    if (!(VISIT.last && VISIT.last === m.line + ':' + m.thread + ':' + m.who.name)) VISIT.n++;
+    VISIT.met[m.line + ':' + m.thread + ':' + m.beat] = 1; VISIT.last = m.line + ':' + m.thread + ':' + m.who.name;
     UP = m;
     E.card({ look: m.who.look, name: m.who.name, from: m.who.from, text: m.says, head: m.place.name,
       opts: m.options.map(function (o) { return { t: '“' + o.t + '”', tag: chip(m, o.i), off: o.off, fn: function () { pick(m.line, m.thread, o.i); } }; }) });
@@ -159,14 +171,21 @@
     var L = Q().line(lineId), r = Q().choose(s, f, lineId, thread, i);
     UP = null;
     if (!r.ok) { note({ refused: r.why, line: lineId, thread: thread }); try { E.close(false); } catch (e) {} return r; }
-    var got = perform(r.intents, { id: 'line:' + lineId, name: r.who.name, why: 'quest line: ' + (L ? L.title : lineId) });
-    save();
-    note({ chose: i, line: lineId, thread: thread, intents: r.intents.length, got: got, outcome: r.outcome, ended: r.ended });
-    try { if (typeof DAY !== 'undefined' && DAY.happened) DAY.happened((L ? L.title : '') + ': ' + r.who.name + '.', 'line'); } catch (e) {}
-    if (r.reply || got.length) E.card({ quiet: true, look: r.who.look, name: r.who.name, from: r.who.from, text: r.reply || '...', got: got, head: m ? m.place.name : '', opts: [{ t: 'GO ON', fn: function () { E.close(false); } }] });
-    else { try { E.close(false); } catch (e) {} }
-    try { if (typeof saveNow === 'function') setTimeout(function () { try { saveNow('quest line'); } catch (e) {} }, 0); } catch (e) {}
-    setTimeout(function () { try { show(); } catch (e) {} }, 700);   /* the next person in the same town, if any */
+    var go = function () {
+      var got = perform(r.intents, { id: 'line:' + lineId, name: r.who.name, why: 'quest line: ' + (L ? L.title : lineId) });
+      save();
+      note({ chose: i, line: lineId, thread: thread, intents: r.intents.length, got: got, outcome: r.outcome, ended: r.ended });
+      try { if (typeof DAY !== 'undefined' && DAY.happened) DAY.happened((L ? L.title : '') + ': ' + r.who.name + '.', 'line'); } catch (e) {}
+      if (r.reply || got.length) E.card({ quiet: true, look: r.who.look, name: r.who.name, from: r.who.from, text: r.reply || '...', got: got, head: m ? m.place.name : '', opts: [{ t: 'GO ON', fn: function () { E.close(false); } }] });
+      else { try { E.close(false); } catch (e) {} }
+      try { if (typeof saveNow === 'function') setTimeout(function () { try { saveNow('quest line'); } catch (e) {} }, 0); } catch (e) {}
+      setTimeout(function () { try { show(); } catch (e) {} }, 700);   /* the next person in the same town, if any */
+    };
+    /* PERKS TEN: a choice that gives him a perk point waits for the roster's climbing numbers (asked for at the first tick, so almost
+       always here already); the line's record is saved only once the point is in, so a page closed between the two plays the beat again */
+    var BR = window.BohemiaRoster, needXp = r.intents.some(function (x) { return x.perk_point; }) && !(BR && BR.data && BR.data.xp);
+    if (needXp) { HOLD = true; xpReady().then(function () { HOLD = false; go(); }, function () { HOLD = false; go(); }); }
+    else go();
     return r;
   }
 
@@ -191,8 +210,26 @@
   });
 
   /* ---------- the clock: a line starts, a post or a weekly payment falls due; and a person waiting in the open town ---------- */
+  /* PERKS TEN: THE ROSTER ON THIS PAGE. MEASURED in the demo (gates/one_more_perk_point_gate.js): this page loads the roster engine only
+     on a NEW GAME's first town (__THE_GAME_STARTS_IN_A_TOWN__'s need), so a game opened by CONTINUE had none and a beat's point had
+     nowhere to go. When a line in the file can give a point, the engine is asked for here (never twice: a script tag already asking
+     for it is waited on), then its climbing numbers (loadXp, rules.json only) */
+  var XP_ASKED = false, HOLD = false, ROSTER_P = null;
+  function givesPoints() { var d = Q() && Q().data(); return !!(d && d.lines.some(function (L) { return L.main && Object.keys(L.beats || {}).some(function (k) { return (L.beats[k].options || []).some(function (o) { return (o.do || []).some(function (e) { return e.perk_point != null; }); }); }); })); }
+  function rosterReady() {
+    if (window.BohemiaRoster) return Promise.resolve(window.BohemiaRoster);
+    if (!ROSTER_P) ROSTER_P = new Promise(function (res) {
+      var done = function () { res(window.BohemiaRoster || null); };
+      try { var was = document.querySelector('script[src$="engine/bohemia_roster.js"]');
+        if (was) { was.addEventListener('load', done); was.addEventListener('error', done); setTimeout(done, 8000); return; }
+        var sc = document.createElement('script'); sc.src = '../engine/bohemia_roster.js'; sc.onload = done; sc.onerror = done; document.head.appendChild(sc); } catch (e) { done(); } });
+    return ROSTER_P;
+  }
+  function xpReady() { return rosterReady().then(function (BR) { return BR && BR.loadXp ? BR.loadXp('../records/target/bb/').then(function () { return BR; }) : BR; }); }
   function tick() {
     if (!READY || !Q()) return;
+    if (HOLD) return;   /* a choice is waiting on the climbing numbers: its line is saved with its point, never before */
+    if (!XP_ASKED && givesPoints()) { XP_ASKED = true; xpReady().catch(function () { XP_ASKED = false; ROSTER_P = null; }); }
     /* the town he is in is the only town that talks: a visit ends when the open town changes (closed by the game, not his LEAVE: a
        fight out of the town, a jump), and a card of ours from another town never stands over this one */
     var V0 = visitNow(), t0 = V0 ? V0.town : null;
