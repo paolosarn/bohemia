@@ -1,3 +1,10 @@
+FORMATIONS TWO (formations-two-01gkdyut): 12/10 LATEST -- block handoffs/FORMATIONS.md. BUILD 12/10e - PICK A LINE WHEN THE FIGHT OPENS,
+SEND ONLY WHO YOU WANT (VAMILY rule 600, Paolo 12/9), BUILT, NOT YET SEEN. Before turn one a strip of his saved lines sits over the bar (beside
+the docked phone in the game): EVERYONE first, up to six named lines with the men's faces in their places, + NEW, CAMP with the faces staying
+back; the last line used opens the next fight; one tap stands a line; the enemy never shrinks; experience only to the men who fought (3 men
+earn 4x a man of 12 each). One module (engine/bohemia_formations.js), the strip (slices/bohemia_lines_strip.js), who stands in the fight's
+setup. Gate PICK A LINE WHEN THE FIGHT OPENS 29/0. Record records/BOHEMIA_FORMATIONS_ONE_PICK_A_LINE_WHEN_THE_FIGHT_OPENS_12_10_26.md s5.
+NEXT: the crew screen's copy of the strip.
 VOTE ONE (vote-one-01gkdyuvr): 12/7 LATEST -- block handoffs/VOTE.md. ONE BUILD ON MAIN, BUILT, NOT YET SEEN (rule 580, his words: 'Refilter
 the votes so it's aesthetic choices, never like updated... there's like 300 votes'; record records/BOHEMIA_VOTE_ONE_ONLY_HIS_LOOKS_AND_SOUNDS_12_7_26.md):
 BUILD 12/7h - ONLY YOUR LOOKS AND SOUNDS. The VOTE tab drew 376 (12 + 364 behind MORE, 219 of them a build's update); all 545 open cards

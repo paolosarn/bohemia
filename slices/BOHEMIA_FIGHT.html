@@ -37,6 +37,7 @@
 <script src="bohemia_street_board.js"></script>  <script src="../engine/bohemia_fight_kinds.js"></script>  <!-- __THE_OLD_LAYOUT_THE_NEW_HOUSES__ (COMBAT TWO 11/7, rule 429(b)): WORLD THIRTEEN's one table, the map and the fight on one storey mix -->  <script src="bohemia_freeway_boards.js"></script>  <script src="bohemia_casino_floor.js"></script>  <script src="bohemia_flood_tunnels.js"></script>  <script src="bohemia_parking_garage.js"></script>  <script src="bohemia_big_inside.js"></script>  <!-- __THE_FLOOD_TUNNELS__ (COMBAT TWO 11/9, rule 440(a)): under the city -->  <!-- __THE_CASINO_FLOOR__ (COMBAT TWO 11/8, rule 416): the first big interior -->  <!-- __THE_FREEWAY_FIGHT__ (FREEWAY 11/7, rule 432): the deck, the overpass, the underpass, the interchange -->  <!-- __THE_BOARD_IS_THE_CITY_AT_THAT_SPOT__ (COMBAT TWO 11/6, rule 407(g) step one, ask line 450): the board laid from the map's own block -->
 <script src="bohemia_fight_face.js"></script>  <!-- __THE_FACE_SHOWS_UNDER_THE_HELMET__ (FIGHT SCREEN TWO 11/17, ask row 630): a face with head gear is framed so his eyes read -->
 <script src="bohemia_boss_entrance.js"></script>  <!-- __THE_BOSS_ARRIVES__ (BOSSES 11/26, rule 482): his entrance, his name over him, his moment at half, his fall, drawn over the fight; no number changed -->
+<script src="../engine/bohemia_formations.js"></script><script src="bohemia_lines_strip.js"></script>  <!-- __PICK_A_LINE__ (FORMATIONS TWO 12/10, rule 600): his saved lines (one module) and their strip at the fight's open (one module); the fight stands the picked one -->
 <script src="../engine/bohemia_champion.js"></script>  <!-- FIGHT SCREEN 4 11/27 (rule 493(c)): what the fight says about a champion, in one place: his title, why he is dangerous (measured), the prize on him -->
 <script src="bohemia_fight_why.js"></script>  <!-- __THE_WHY_LINE__ (FIGHT SCREEN 11/14, rule 449(a)): the chooser of the fight's one opening sentence; its table is records/target/bb/fight_reasons.json -->
 <script src="../engine/bohemia_spanglish.js"></script>  <!-- WORDS [spanglish at ten percent] (rule 143a): every line the crew says rolls; about 1 in 8 comes out Spanglish, some men lean more, never you -->
@@ -3625,7 +3626,8 @@ const FIGHT = (function () {
       } }
     if (st === 'wide') S.cols = [S.cols[0], Math.min(S.w - 2, S.cols[1] + R('ours.place_boards').wide_extra)];
     sidesMeet(bandUnits.length);
-    deployCrew(crewUnits, S.cols[0], -1, kept);
+    const squad = squadOf(opts, roster, pickI, crew, crewUnits, capN, kept);   /* __PICK_A_LINE__: who goes, and the rest at camp */
+    deployCrew(squad.stand, S.cols[0], -1, squad.placed);
     deployStaff(staffUnits, S.cols[0], -1, opts.camp);   /* __THE_STAFF_FIGHT_TOO__: behind his back row (at camp, by the fire) */
     S.formation = formationNow();
     if ((st === 'camp' || st === 'pincer') && S.boardDef.camp) { placeOwnStart(bandUnits, st, S.boardDef.camp); placeBack(bandUnits); }   /* __ROOM_TO_RUN__: the camp and the pincer keep the head start too (measured: 145 of 753 dire wolves in 200 beast fights stood on the gap's line, columns 11 and 12) */
@@ -3644,6 +3646,116 @@ const FIGHT = (function () {
     S.deploy = !opts.auto && opts.deploy !== false;
     newRound();
   }
+  /* ==== __PICK_A_LINE__ (FORMATIONS TWO 12/10, VAMILY rule 600, ask rows 1042 to 1044; the research and the design:
+     records/BOHEMIA_FORMATIONS_ONE_PICK_A_LINE_WHEN_THE_FIGHT_OPENS_12_10_26.md; Paolo 12/9: 'at the very beginning, you can choose a
+     template... if I just want to send out 3 people and it take less time, then that's what I want to do'). His saved lines live in
+     one module (engine/bohemia_formations.js); the fight stands the picked one. EVERY MAN OF THE COMPANY IS MADE (the men past the
+     cap too, on dice put back as they were, so nothing of the deal moves) and THE LINE SAYS WHO STANDS: the main man always, the
+     line's men by name up to the cap; everyone else WAITS AT CAMP (S.camp: never on the board, never in the hand-back's crew, so the
+     map keeps them as they were, and no share of the experience, Battle Brothers' way: section 1.4). THE ENEMY DOES NOT SHRINK: the
+     band was dealt above from the men EVERYONE stands (the whole company up to the cap), whatever line stands (rule 600(c)).
+     EVERYONE is the company's own line as it always was. Before turn one his finger changes it (lineUse, lineNew, toCamp, fromCamp);
+     AUTO and a fight with no lineup take the last line used. The pit keeps its own picks (no line there) ==== */
+  function FM() { return typeof BohemiaFormations !== 'undefined' ? BohemiaFormations : null; }   /* the one module; a fight run headless (a gate in node) has none: EVERYONE, as before */
+  function lineAsked(opts) {
+    const F = FM(); if (!F || S.arena) return null;
+    if (opts.line !== undefined) { if (opts.line && typeof opts.line === 'object') return opts.line; return opts.line && opts.line !== F.EVERYONE ? F.byId(F.read(), opts.line) : null; }
+    if (opts.formation === null) return null;   /* the test bench's clean start: EVERYONE, nothing remembered */
+    return F.picked(F.read());
+  }
+  function squadOf(opts, roster, pickI, crew, crewUnits, capN, kept) {
+    const dice = SEED, restI = roster.map(function (c, i) { return i; }).filter(function (i) { return pickI.indexOf(i) < 0; });
+    const rest = restI.map(function (i) { return Object.assign({}, roster[i]); });
+    dealKit(rest);
+    const restUnits = rest.map(function (c, k) { return crewUnit(c, crew.length + k); });
+    SEED = dice;   /* the men past the cap are made on dice put back: the fight after this line rolls as it always did */
+    S.squad = crewUnits.concat(restUnits); S.everyone = crewUnits.map(function (u) { return u.id; }); S.everyoneKept = kept; S.everyoneNow = null; S.capN = capN;
+    const line = lineAsked(opts), F = FM();
+    const pick = line && F ? F.stand(S.squad, line, capN) : null;
+    S.lineId = line ? line.id : 'everyone'; S.lineName = line ? line.name : null;
+    const stand = pick ? pick.stand.map(function (i) { return S.squad[i]; }) : crewUnits.slice();
+    campRest(stand);
+    return { stand: stand, placed: line ? { placed: line.placed } : kept };
+  }
+  /* the men of the company who do not stand go to camp: off the board and out of the fight's list, named for the open and the hand-back */
+  function campRest(stand) {
+    S.squad.forEach(function (u) { if (stand.indexOf(u) < 0) { u.x = -1; u.y = -1; } });
+    S.units = stand.concat(S.units.filter(function (u) { return S.squad.indexOf(u) < 0; }));
+    S.camp = S.squad.filter(function (u) { return stand.indexOf(u) < 0; });
+    const past = S.lineId === 'everyone';
+    S.reserve = S.camp.map(function (u) { return { name: u.name, look: u.look || null, background: u.kind || null, level: u.level || null, why: past ? 'cap' : 'camp' }; });
+  }
+  function standingMen() { return S.units.filter(function (u) { return S.squad && S.squad.indexOf(u) >= 0; }); }
+  /* round one's order again for the men who stand now (the line changed before the first turn): the same order newRound deals */
+  function orderAgain() {
+    const was = current();
+    S.units.forEach(function (u) { if (u.side === 'you' && onField(u) && S.squad.indexOf(u) >= 0) { u.ap = u.apTurn; u.walked = 0; } });
+    orderRound(); S.idx = 0;
+    const now = byId(S.order[0]); if (was && was !== now) was.begun = false; if (now && now !== was) now.begun = false;
+    settle();
+  }
+  /* the line stands: these men (the main man always), placed by the saved places or the default rows */
+  function standLine(stand, placed) {
+    if (!S.deploy || !S.squad) return false;
+    const main = S.squad.filter(function (u) { return u.main; })[0];
+    if (main && stand.indexOf(main) < 0) stand = [main].concat(stand);
+    stand = stand.slice(0, S.capN);
+    stand.forEach(function (u) { u.x = -1; u.y = -1; });
+    campRest(stand);
+    S.formationKept = false;
+    deployCrew(stand, S.cols[0], -1, placed);
+    S.formation = formationNow();
+    orderAgain();
+    emit({ t: 'line', line: S.lineId, stand: stand.length, camp: S.camp.length });
+    return true;
+  }
+  function linesNow() { const F = FM(); return F ? F.read() : null; }
+  /* a saved line keeps its places as he moves a man (saveFormation): every move written into the picked card */
+  function keepInLine(placed) { const F = FM(); if (!F || !S.lineId || S.lineId === 'everyone') return; const st = F.read(); if (F.setPlaced(st, S.lineId, placed)) F.write(st); }
+  /* leaving EVERYONE: its places as they stand now come back with it (the company's own memory is not a saved line's) */
+  function leaveEveryone() { if (S.lineId === 'everyone') S.everyoneNow = formationNow(); }
+  /* tap a card: his men stand in it at once; EVERYONE stands the company's own line as he left it */
+  function lineUse(id) {
+    const F = FM(); if (!F || !S.deploy || !S.squad) return false;
+    const st = F.read(), line = id === F.EVERYONE ? null : F.byId(st, id);
+    if (id !== F.EVERYONE && !line) return false;
+    leaveEveryone(); F.write(F.pick(st, id));
+    S.lineId = line ? line.id : 'everyone'; S.lineName = line ? line.name : null;
+    if (!line) return standLine(S.squad.filter(function (u) { return S.everyone.indexOf(u.id) >= 0; }), S.everyoneNow || S.everyoneKept);
+    const p = F.stand(S.squad, line, S.capN);
+    return standLine(p.stand.map(function (i) { return S.squad[i]; }), { placed: line.placed });
+  }
+  /* + NEW: a new line of the main man alone; every other man to camp; his finger brings them in */
+  function lineNew() {
+    const F = FM(); if (!F || !S.deploy || !S.squad) return null;
+    const st = F.read(), main = S.squad.filter(function (u) { return u.main; })[0] || S.squad[0];
+    const l = F.make(st, [{ name: main.name, line: 0, off: 0 }]); if (!l) return null;
+    leaveEveryone(); F.write(st); S.lineId = l.id; S.lineName = l.name;
+    standLine([main], { placed: l.placed });
+    return l;
+  }
+  /* a man to camp: the main man never; with EVERYONE picked, the first man sent back makes a new line of the board as it stands */
+  function toCamp(u) {
+    const F = FM(); if (!F || !S.deploy || !S.squad || !u || u.main || S.squad.indexOf(u) < 0 || S.camp.indexOf(u) >= 0) return false;
+    const left = standingMen().filter(function (v) { return v !== u; });
+    if (S.lineId === 'everyone') { const st = F.read(); const l = F.make(st, []); if (!l) return 'full'; leaveEveryone(); F.write(st); S.lineId = l.id; S.lineName = l.name; }
+    u.x = -1; u.y = -1; campRest(left);
+    S.formation = formationNow(); saveFormation(); orderAgain();
+    emit({ t: 'camp', id: u.id, line: S.lineId });
+    return true;
+  }
+  /* a man from camp: into the first open place of his line (the default rows' slot for him), never past the cap */
+  function fromCamp(u) {
+    const F = FM(); if (!F || !S.deploy || !S.squad || !u || S.camp.indexOf(u) < 0) return false;
+    const now = standingMen(); if (now.length >= S.capN) return 'cap';
+    if (S.lineId === 'everyone') { const st = F.read(); const l = F.make(st, []); if (!l) return 'full'; leaveEveryone(); F.write(st); S.lineId = l.id; S.lineName = l.name; }
+    const stand = now.concat([u]); campRest(stand);
+    deployCrew([u], S.cols[0], -1, null);
+    S.formation = formationNow(); saveFormation(); orderAgain();
+    emit({ t: 'camp_in', id: u.id, line: S.lineId });
+    return true;
+  }
+  /* ==== end __PICK_A_LINE__ ==== */
   /* THE CUT (rule 79; ours.board_fit): across = a tile of room, your line's depth, the wiki's five-tile gap between the two
      fronts, their line's depth, a tile of room; down = the longer line and a tile above and below. The window is slid over
      the dealt board to where the two lines can reach each other, the kind the loop asked for is in it, the most of both
@@ -4157,7 +4269,8 @@ const FIGHT = (function () {
   }
   function saveFormation() {
     const f = formationNow(); S.formation = f;
-    try { localStorage.setItem(FORMATION_KEY, JSON.stringify(f)); } catch (_e) {}
+    if (S.lineId && S.lineId !== 'everyone') keepInLine(f.placed);   /* __PICK_A_LINE__: a saved line keeps its own places; EVERYONE's are the memory below */
+    else try { localStorage.setItem(FORMATION_KEY, JSON.stringify(f)); } catch (_e) {}
     emit({ t: 'formation', placed: f.placed.length });
     return f;
   }
@@ -4207,6 +4320,13 @@ const FIGHT = (function () {
       u.waitedLast = u.waited; u.waited = false;
       if (u.morale === 'Fleeing') u.roundsFleeing++;
     });
+    orderRound();
+    S.idx = 0;
+    emit({ t: 'round' });
+    settle();
+  }
+  /* the round's order: every man on the field by his initiative this round (newRound; __PICK_A_LINE__'s orderAgain when the line changes before turn one) */
+  function orderRound() {
     const live = S.units.filter(function (u) { return onField(u) && !u.decoy; });   /* a cutout takes no turn */
     live.forEach(function (u) {
       let ini = curIni(u);
@@ -4223,9 +4343,6 @@ const FIGHT = (function () {
        So while a run from the lineup lasts, theirs hold: no man of theirs takes a turn (the fight never began for them, as when his
        men all got out in round one); the hold ends after the turns his front column needs and one more, so nothing can stall it */
     if (S.retreat && S.fromLine && S.round <= lineHold()) S.order = S.order.filter(function (id) { return byId(id).side === 'you'; });
-    S.idx = 0;
-    emit({ t: 'round' });
-    settle();
   }
   function byId(id) { return S.units.filter(function (u) { return u.id === id; })[0]; }
   function current() { return S.over ? null : byId(S.order[S.idx]); }
@@ -7993,6 +8110,7 @@ const FIGHT = (function () {
     deployMove: deployMove, startFight: startFight, inZone: inZone, /* __THE_DOG_ON_HIS_BELT__ */ fighter: fighter, dogsOut: dogsOut, dogRow: dogRow, dogMoment: dogMoment, menFirst: menFirst, /* __THE_GOOD_TILE__ */ goodTiles: goodTiles, comeAt: comeAt, retreatGuard: retreatGuard, /* __THE_STAFF_PUSH_A_CART__ */ cartFront: cartFront, cartDef: cartDef, staffArms: staffArms, cartTurn: cartTurn, /* __THE_STAFF_FIGHT_TOO__ */ staffZone: staffZone, campPull: campPull, campReason: campReason, guardsCamp: guardsCamp, staffOut: staffOut, staffTile: function (u) { const G = staffGround(u), mine = friends(u).filter(function (g) { return !g.staff && g.morale !== 'Fleeing'; }); return G ? staffTile(u, u.x, u.y, G, mine, foes(u).filter(function (f) { return f.morale !== 'Fleeing' && !f.decoy; }), staffLineX(mine)) : null; },
     setPull: function (n) { FIGHT_OPTS_PULL = n === null || n === undefined ? null : +n; }, shown: shown, freeze: freeze, thaw: thaw, pieceDef: pieceDef, pieceSrc: pieceSrc, isGraveyard: isGraveyard,
     saveFormation: saveFormation, readFormation: readFormation, forgetFormation: forgetFormation, formationNow: formationNow, FORMATION_KEY: FORMATION_KEY,
+    /* __PICK_A_LINE__ */ lineUse: lineUse, lineNew: lineNew, toCamp: toCamp, fromCamp: fromCamp, linesNow: linesNow, standingMen: standingMen,
     toldOf: toldOf, toldKind: toldKind, memberKind: memberKind, bandFits: bandFits,   /* BESTIARY ELEVEN (rule 554): what the door told, for the map's roll and the gate */
     _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, /* COMBAT THIRTEEN: the job's rule, for its gate */ jobAllows: jobAllows, meleeInTwoWalks: meleeInTwoWalks, /* PERKS 5: THE PART BRINGS ITS PERK, for its gate */ IMP: IMP, kneeCarries: kneeCarries, staggers: staggers, armSlow: armSlow, holdsOn: holdsOn, flashMark: flashMark, deafTo: deafTo, heartHeld: heartHeld, heartsSettle: heartsSettle, shout: shout, sideSees: sideSees, swapCost: swapCost, spendRound: spendRound, rallyable: rallyable, skillTargets: skillTargets, burstOn: burstOn, champNamed: champNamed /* ARMORY 5: a champion's named piece of his own gun, for THE GUNS GROW UP */, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, cartThreat: cartThreat, dir8Of: dir8Of, reachUp: reachUp, /* STAFF 5: the cart turned to the gun */ neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, tierMix: tierMix, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, arcsOver: arcsOver, steadyBy: steadyBy, slips: slips, movable: movable, pushes: pushes, daze: daze, dazedMult: dazedMult, bellRings: bellRings, pickLimb: pickLimb, finish: finish, gapShare: gapShare, pullFree: pullFree, digsDeep: digsDeep, winded: winded, spendBreath: spendBreath, attention: attention, bloodUp: bloodUp, breakGuard: breakGuard, sledgeBreaks: sledgeBreaks, lightRag: lightRag, hookDoor: hookDoor, fireAt: fireAt, injure: injure, fatMax: fatMax, coverDef: coverDef,   /* PERKS 4 */ shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
       makeUnit: makeUnit, pickPerks: pickPerks, perksByName: perksByName, perkRow: perkRow, squeezes: squeezes, bleedTick: bleedTick,
@@ -8126,7 +8244,8 @@ function beatPh(now) { const b = beatMs(); return (((now - SONG.at) % b) + b) % 
 /* what the HUD covers from the top and from the bottom of the glass, the floating plates' margins included */
 function hudEdges() {
   const t = document.getElementById('top').getBoundingClientRect(), b = document.getElementById('bot').getBoundingClientRect();
-  const th = Math.round(t.bottom), bh = Math.round(H - b.top);
+  const lr = window.BohemiaLinesStrip ? BohemiaLinesStrip.box() : null;   /* __PICK_A_LINE__: the strip of lines over the bar is the bar's too while it shows */
+  const th = Math.round(t.bottom), bh = Math.round(H - Math.min(b.top, lr ? lr.top - 4 : b.top));
   const moved = th !== TOPH || bh !== BOTH; TOPH = th; BOTH = bh;
   const opened = openOf();   /* and the phone's margin with it (THE FIGHT'S CAMERA, rule 288) */
   return moved || opened;
@@ -14417,9 +14536,12 @@ function slungSay() {
    left to be missed ('no man in a fight is ever silently left off the board') */
 const RESERVE_SAYS = { one: '{name} waits in the reserve.', many: '{n} wait in the reserve: {cap} is the most that fight.' };   /* draft:true */
 function reserveSay() {
-  const R0 = FIGHT.S.reserve || []; if (!R0.length) return '';
+  const R0 = (FIGHT.S.reserve || []).filter(function (m) { return m.why !== 'camp'; }); if (!R0.length) return '';   /* __PICK_A_LINE__: the men he left at camp are on the strip's CAMP, not said */
   return R0.length === 1 ? wfill(RESERVE_SAYS.one, { name: R0[0].name }) : wfill(RESERVE_SAYS.many, { n: R0.length, cap: FIGHT.S.fieldCap });
 }
+/* the strip of his saved lines at the open (slices/bohemia_lines_strip.js, rule 600): handed the few things of the fight it draws and speaks with */
+if (window.BohemiaLinesStrip) BohemiaLinesStrip.mount({ fight: function () { return FIGHT; }, ui: UI, say: say, sfx: sfx, hud: hud, fitNow: fitNow, beatMs: beatMs, keepLine: keepLine,
+  drawPortrait: drawPortrait, faceCanvas: faceCanvas, size: function () { return { W: W, H: H }; } });
 /* a bag item's name in his words: a weapon by its line ('rifle', 'pipe'), any shield the car door (the fight's word for one) */
 function bagName(u, w) { return !w ? '' : FIGHT.isShield(w) ? 'car door' : armName(u, w); }
 function bagTap(i) {
@@ -14506,6 +14628,7 @@ function cardSays(v) {
 }
 function hud() {
   const S = FIGHT.S, u = FIGHT.current();
+  if (window.BohemiaLinesStrip) BohemiaLinesStrip.hud();   /* __PICK_A_LINE__: his saved lines while he sets his line */
   /* __NEVER_CHOPPY__ (FIGHT SCREEN THREE 11/26, rule 480(c)): the card's refresh writes only what changed (setting the same value still marks
      the page dirty, and the measures after it then pay for a layout) */
   const put = function (e, k, v) { if (e.dataset[k] !== v) e.dataset[k] = v; }, sty = function (e, k, v) { if (e.style[k] !== v) e.style[k] = v; }, prop = function (e, k, v) { if (e.style.getPropertyValue(k) !== v) e.style.setProperty(k, v); };
@@ -15314,7 +15437,7 @@ cv.addEventListener('pointermove', function (e) {
     if (Math.hypot(t.x - t.x0, t.y - t.y0) > 8) gest.moved = true;
     if (gest.moved && gest.dragMan && FIGHT.S.deploy && !UI.auto) {
       if (!UI.drag) { clearTimeout(gest.hold); UI.dsel = gest.dragMan; }
-      UI.drag = { u: gest.dragMan, px: t.x, py: t.y };
+      UI.drag = { u: gest.dragMan, px: t.x, py: t.y }; if (window.BohemiaLinesStrip) BohemiaLinesStrip.glow(t.x, t.y);
     } else if (gest.moved) { if (!gest.panned) { gest.panned = true; camMine(); } UI.cx = gest.cx0 - (t.x - t.x0) / UI.zoom; UI.cy = gest.cy0 - (t.y - t.y0) / UI.zoom; clampCam(); }   /* a pan is his too (288(c)) */
   }
 });
@@ -15334,6 +15457,7 @@ function dragPan() {
 function dragDrop(t) {
   const u = UI.drag.u, p = tileAt(t.x, t.y);
   UI.drag = null; UI.dsel = null;
+  const LS = window.BohemiaLinesStrip; if (LS) { LS.glow(-1, -1); if (LS.overCamp(t.x, t.y)) { if (!LS.out(u)) hud(); return; } }   /* __PICK_A_LINE__: let go over CAMP, he stays back */
   if (FIGHT.inZone(p.x, p.y) && FIGHT.deployMove(u, p.x, p.y)) { say(KEPT_SAY); keepLine(); }
   else say(OUTSIDE_SAY);
   hud();
@@ -15727,7 +15851,8 @@ const KEPT_OPEN_SAY = 'Your line, as you left it. FIGHT when ready.';
 const KEPT_SAY = 'Kept. Drag another, or FIGHT.';
 const OUTSIDE_SAY = 'Only inside the chalk.';
 const DEPLOY_STATUS = 'Your line, before the fight.';   /* draft:true: the strip names the moment; the how-to is the face's (change 8) */
-function deploySay() { return FIGHT.S.formationKept ? KEPT_OPEN_SAY : faceTeaches() ? DEPLOY_STATUS : DEPLOY_SAY; }
+function deploySay() { const ls = window.BohemiaLinesStrip ? BohemiaLinesStrip.openSay() : ''; if (ls) return ls;   /* __PICK_A_LINE__: the fight opened on a saved line */
+  return FIGHT.S.formationKept ? KEPT_OPEN_SAY : faceTeaches() ? DEPLOY_STATUS : DEPLOY_SAY; }
 /* THE SHELL HEARS THE LINE (rule 110b): the alpha and the demo may keep it with the company's save; the fight keeps its own copy */
 function keepLine() { try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'BOHEMIA_FIGHT_FORMATION', formation: FIGHT.S.formation }, '*'); } catch (_e) {} }
 const WALK_SAY = 'Tap a chalk tile to walk.';   /* draft:true: YOU alone (no veteran to say it), one rule */

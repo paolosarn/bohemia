@@ -117,6 +117,58 @@ splits 80% among only the men who fought. Legends added six named formations but
 [analog horror] the lines are tapes on a shelf: pick the cassette, the men walk out to their marks; the ones left behind sit by the
 fire at the edge of the frame.
 
-## 5. THE BUILD AND ITS NUMBERS
+## 5. THE BUILD AND ITS NUMBERS (FORMATIONS TWO, session formations-two-01gkdyut, BUILD 12/10e)
 
-(written with the build)
+FORMATIONS ONE wrote sections 1 to 4 (175c31ad1) and died on a permission prompt before building. FORMATIONS TWO built section 4's fight
+half to the letter, on main after COMBAT FOURTEEN's 12/10c (598efcfcf).
+
+WHERE IT LIVES (rule 495(b): one thing, one place):
+- engine/bohemia_formations.js (new): his saved lines. KEY bohemia.lines.v1; EVERYONE is never a saved line and never deleted; six at
+  most; a line is { id, name, placed:[{ name, line: 0 front | 1 back, off }] }, the fight's own memory shape, no gear in it; stand(roster,
+  line, cap) = the main man first, then the line's men in its order to the cap, everyone else at camp; names cleaned (capitals, 14 letters).
+- slices/BOHEMIA_FIGHT.html, the fight's own setup (one block, __PICK_A_LINE__): EVERY MAN OF THE COMPANY IS MADE (the men past the cap on
+  dice put back as they were, so nothing of the deal moves); THE LINE SAYS WHO STANDS; the rest wait at camp (S.camp: off the board, out of
+  S.units, so out of the hand-back's crew and out of the experience split; named in S.reserve with why 'camp'). THE ENEMY IS DEALT FROM
+  THE MEN EVERYONE STANDS, so it never shrinks when he sends fewer (the hole section 3 named is closed: the band is dealt before the line is
+  applied). Before turn one: lineUse (a card), lineNew (+ NEW: him alone), toCamp, fromCamp (the cap refused); every move saves into the
+  picked card (saveFormation routes to it; EVERYONE keeps the old memory bohemia.fight.formation.v1); round one's order is dealt again for
+  the men who stand (orderRound, factored out of newRound so there is one copy). AUTO and a fight with no lineup take the last line used.
+  The pit (the arena) keeps its own picks. A fight run headless (a gate in node) has no module: EVERYONE, as before.
+- slices/bohemia_lines_strip.js (new): the strip, its words (drafts for WORDS) and its look (THE STANDARD's tape tokens), mounted by the
+  fight with the few things it draws and speaks with. Over the bar while the bar is on the glass; in the game, where the docked phone does
+  the bar's job, in the room the phone leaves (beside it; over it when beside is under 220 px): rule 542, nothing under the phone.
+
+WHAT HE SEES (the pictures, all from the build):
+- records/target/formations_two/FORMATIONS_PICK_A_LINE_PHONE_12_10.jpg: the phone 390 x 844, left the open on EVERYONE (gold, 12, two
+  faces on CAMP past the cap), right the next fight opening on THE THREE ('THE THREE: 3 go. FIGHT when ready.', eleven faces on CAMP).
+- records/target/formations_two/FORMATIONS_PICK_A_LINE_LAPTOP_12_10.jpg: a cheap laptop 1366 x 768, one row: cards, then CAMP.
+- records/target/formations_two/FORMATIONS_IN_THE_DEMO_PHONE_12_10.jpg and _LAPTOP_: THE REAL DEMO's road fight (the toll crew), + NEW and
+  two faces tapped in with a real finger, the strip beside the docked phone at both sizes.
+Each card is the crew screen's two rows of nine as a picture (front on top), every man's face in his place, the main man's place
+underlined gold; the name and how many go under it; the picked card gold with the PLAY mark; its X tapped once reads DELETE?, twice it
+is gone. No ranges, no rule numbers, no ids on the strip (rule 569; the gate reads its text).
+
+THE NUMBERS (gates/pick_a_line_when_the_fight_opens_gate.js, PICK A LINE WHEN THE FIGHT OPENS 29/0, in the suite):
+- a 14-man company, nothing saved: EVERYONE gold, 12 stand, 2 faces on CAMP;
+- + NEW: 1 stands, 13 at camp; THE ENEMY: the same 19 men of the same kinds, hit points and weapons against one man as against twelve;
+- three faces tapped in: 4 stand, the card keeps them, round one's order holds 4 of his; ANA dragged off the board onto CAMP: 3 stand;
+  YOU dragged there: refused, 'You always go.';
+- the cap: 12 stand, the 13th tap refused, '12 is the most that fight.';
+- the name typed 'the three' -> THE THREE on the card and in the store;
+- the next fight opens on THE THREE (its 3 only, the same enemy); EVERYONE one tap (12), THE THREE one tap (3);
+- EXPERIENCE, Battle Brothers' table untouched: one kill, a man of three earns 4.00x a man of twelve (34 against 9), a man at camp 0;
+  a whole fight played on AUTO handed back crew YOU, RAUL, IVY only, the 11 at camp in reserve (the map keeps them as they were);
+- AUTO opens on THE THREE with no strip; the X twice deletes it and EVERYONE stands (12);
+- the strip 8 px over the bar, the speech slip over the strip, every card and face at least 36 px; nothing threw.
+Pre-push: DEMO BUILD 25/0, PAGES PUBLISH 31/0, THE STAFF FIGHT TOO 39/0 (quarantined for its clock, green alone at 1,700 s), HANDOFF 10/0. THE FORMATION IS KEPT 22/1 and NO CAP ON HOW MANY FIGHT 8/1: the same red on untouched main
+(origin/main 5ec8b8e59 in a worktree, identical lines: 'the crew walks as a line' distances 1 2 4 5 5; N5's 30-against-40 frame time), not
+this build's. THE PATCH LAYERS ONLY GO DOWN: red on main before this build (R1 CITY_WORLD and SETTLEMENT_SCREEN, R2 FIGHT 469 > 422, R5
+92 > 90, other lanes' sha); this build adds the fight page ONE block (who stands belongs in the fight's own setup) and 10 hook lines;
+the strip went to its own module so it adds no second block. Full suite unmeasured since PLUMBER's last line.
+
+NOT BUILT HERE, SAID:
+- THE CREW SCREEN'S STRIP (section 4's last paragraph): the same cards under the crew screen's FRONT and BACK, KEPT showing who stays back.
+  The fight's strip is the whole of 'pick a template at the very beginning'; the crew screen's copy reads the same module and is the next
+  line (slices/BOHEMIA_ROSTER_SCREEN.html: benchHurt still pulls every living man back into the line there, which is now harmless, since
+  the fight decides who stands).
+- Rule 589 (the camp's followers out of the fight) is COMBAT's; staff still take the cap's places first, untouched.
