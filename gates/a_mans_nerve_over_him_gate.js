@@ -27,10 +27,10 @@ const run = (tag, args, env) => new Promise((res) => { const out = path.join(TMP
   c.on('exit', () => { clearTimeout(t); let W = null; try { W = JSON.parse(fs.readFileSync(path.join(out, 'nerve.json'), 'utf8')); } catch (e) {} res(W); }); });
 const N1 = (W) => { if (!W || !W.marks) return false; const drawn = W.marks.filter(m => m.bars);
   const states = new Set(drawn.filter(m => m.state !== 'Steady').map(m => m.state));
-  return drawn.length >= 6 && states.size >= 3 && drawn.every(m => m.state === 'Steady' ? m.mark === null : m.mark === m.state); };
+  return drawn.length >= 6 && states.size >= 3 && drawn.every(m => m.mark === m.state); };   /* COMBAT FOURTEEN (rule 591(c), Paolo 12/7, newest wins): a Steady man wears the quiet face too */
 const N1say = (W) => W && W.marks ? W.marks.map(m => m.side[0] + ' ' + m.state + ' -> ' + (m.bars ? (m.mark || 'none') : 'off the glass')).join(', ') : 'no run';
-const N3 = (W) => !!W && !!W.card && W.card.length >= 10 && W.card.every(c => !c.none && (c.state === 'Steady' ? c.nv === null : c.nv === c.state && c.pic && !!c.say && c.onFace));
-const N4 = (W) => !!W && !!W.card && W.card.length >= 5 && W.card.every(c => c.state === 'Steady' ? c.nv === null : c.nv === c.state && c.pic && !!c.say && c.box && c.box[2] >= 8);
+const N3 = (W) => !!W && !!W.card && W.card.length >= 10 && W.card.every(c => !c.none && c.nv === c.state && c.pic && !!c.say && c.onFace);   /* COMBAT FOURTEEN: Steady's face too */
+const N4 = (W) => !!W && !!W.card && W.card.length >= 5 && W.card.every(c => c.nv === c.state && c.pic && !!c.say && c.box && c.box[2] >= 8);
 const cardSay = (W) => W && W.card ? W.card.map(c => (c.side ? c.side[0] + ' ' : '') + c.state + ' -> ' + (c.nv || 'none') + (c.onFace === false && c.nv ? ' (off the photo)' : '')).join(', ') : (W && W.noFight ? 'no fight' : 'no run');
 (async () => {
   const [U, L, A, C] = await Promise.all([run('upright', ['staged', 'phone']), run('laptop', ['staged', 'laptop']), run('auto', ['auto', 'laptop']), run('card', ['card', 'laptop'])]);

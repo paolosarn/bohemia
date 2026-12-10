@@ -11,17 +11,23 @@ const path = require('path'), fs = require('fs');
 const ROOT = path.resolve(__dirname, '..');
 const B = require(path.join(ROOT, 'tools/bohemia_tuning_auto_brain.js'));
 const argv = process.argv, N = Number(argv[argv.indexOf('--n') + 1]) || 60, OUT = argv.indexOf('--json') >= 0 ? argv[argv.indexOf('--json') + 1] : null;
+/* --mood M: every man of his walks in with mood M (engine/bohemia_mood.js's 0 to 100), through the fight's own company door */
+const MOOD = argv.indexOf('--mood') >= 0 ? Number(argv[argv.indexOf('--mood') + 1]) : null;
 
 async function play(W) {
   const ctx = await B.engineFor('today'), F = ctx.FIGHT, S = F.S;
-  const count = B.setupFight(ctx, W);
+  let count;
+  if (MOOD === null) count = B.setupFight(ctx, W);
+  else { const G = require(path.join(ROOT, 'tools/bohemia_tuning_the_whole_grid.js')), st = G.STAGES[W.stage], co = G.companyOf(W.company, W.stage).map(c => Object.assign({}, c, { mood: MOOD }));
+    count = Math.max(1, Math.round(G.mapCount(W.company, st.level || 1, st.skulls, undefined, 1) * W.mult)); ctx.setSeed(W.seed);
+    F.setup({ auto: true, formation: null, company: co, cap: W.company, party: { faction: W.faction, count: count, days: st.day }, days: st.day, district: W.district, cell: W.cell, act: 1 }); }
   S.deploy = false;
   const STATES = ['Unbreakable', 'Confident', 'Steady', 'Wavering', 'Breaking', 'Fleeing'];
   const o = { k: W.k, faction: W.faction, n: W.company, them: count, moves: { you: {}, them: {} }, rallies: { you: 0, them: 0 },
     hits: 0, hits15: 0, manTurns: { you: 0, them: 0 }, offSteady: { you: 0, them: 0 }, everMoved: { you: 0, them: 0 }, men: { you: 0, them: 0 },
-    fled: { you: 0, them: 0 }, allflee: 0, startConfident: 0 };
+    fled: { you: 0, them: 0 }, allflee: 0, startConfident: 0, startAt: {}, whys: { you: {}, them: {} }, overRound: null, allfleeRound: null };
   const moved = {};
-  S.units.forEach(u => { if (F.fighter ? F.fighter(u) || u.side === 'them' : true) { o.men[u.side]++; if (u.morale === 'Confident' && u.side === 'you') o.startConfident++; } });
+  S.units.forEach(u => { if (F.fighter ? F.fighter(u) || u.side === 'them' : true) { o.men[u.side]++; if (u.morale === 'Confident' && u.side === 'you') o.startConfident++; if (u.side === 'you') o.startAt[u.morale] = (o.startAt[u.morale] || 0) + 1; } });
   let g = 0, seen = 0;
   while (!S.over && S.round <= 60 && g < 400000) {
     const v = F.current(); if (!v) break;
@@ -29,9 +35,9 @@ async function play(W) {
     F.aiStep(v); g++;
     S.log.slice(seen).forEach(e => {
       const u = e.id ? F.byId(e.id) : null;
-      if (e.t === 'morale' && u) { o.moves[u.side][e.to] = (o.moves[u.side][e.to] || 0) + 1; moved[u.id] = u.side; }
+      if (e.t === 'morale' && u) { o.moves[u.side][e.to] = (o.moves[u.side][e.to] || 0) + 1; moved[u.id] = u.side; const w = e.why || 'none'; o.whys[u.side][w] = (o.whys[u.side][w] || 0) + 1; }
       if (e.t === 'rally' && u) o.rallies[u.side]++;
-      if (e.t === 'allflee') o.allflee++;
+      if (e.t === 'allflee') { o.allflee++; if (o.allfleeRound === null) o.allfleeRound = S.round; }
       if (e.t === 'attack' && e.hit) { o.hits++; if ((e.hp || 0) >= 15) o.hits15++; (e.also || []).forEach(a => { if (a.hit) { o.hits++; if ((a.hp || 0) >= 15) o.hits15++; } }); }
       if (e.t === 'fled' && u && !e.retreat) o.fled[u.side]++;
     });
@@ -52,7 +58,10 @@ function summary(all) {
     our_turns: add('manTurns', 'you'), our_turns_off_steady: add('offSteady', 'you'), our_men_fled: add('fled', 'you'), ours_started_confident: all.reduce((s, o) => s + o.startConfident, 0),
     their_men: add('men', 'them'), their_men_whose_morale_ever_moved: add('everMoved', 'them'), their_moves: movesOf('them'), their_rallies: add('rallies', 'them'),
     their_turns: add('manTurns', 'them'), their_turns_off_steady: add('offSteady', 'them'), their_men_fled: add('fled', 'them'),
-    fights_where_they_all_broke: all.filter(o => o.allflee > 0).length, fights_ended_with_theirs_fleeing: all.filter(o => o.endedOnNerve).length
+    fights_where_they_all_broke: all.filter(o => o.allflee > 0).length, fights_ended_with_theirs_fleeing: all.filter(o => o.endedOnNerve).length,
+    ours_started_at: (() => { const m = {}; all.forEach(o => Object.keys(o.startAt).forEach(k => { m[k] = (m[k] || 0) + o.startAt[k]; })); return m; })(),
+    our_whys: (() => { const m = {}; all.forEach(o => Object.keys(o.whys.you).forEach(k => { m[k] = (m[k] || 0) + o.whys.you[k]; })); return m; })(),
+    their_whys: (() => { const m = {}; all.forEach(o => Object.keys(o.whys.them).forEach(k => { m[k] = (m[k] || 0) + o.whys.them[k]; })); return m; })()
   };
 }
 async function batch(n, from) {

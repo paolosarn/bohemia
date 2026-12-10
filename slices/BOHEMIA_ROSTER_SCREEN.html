@@ -68,6 +68,11 @@ button{font:inherit;color:inherit}
 .cell.laid{border-color:#6e2a20}
 .cell.laid canvas.head{filter:grayscale(.8) brightness(.7)}
 .cell i.days{position:absolute;top:1px;right:1px;padding:0 2px;background:#5a1c12;color:#fbe9dc;font:700 8px/11px ui-monospace,monospace;font-style:normal;pointer-events:none}
+/* __THE_NERVE_MATTERS__ (COMBAT FOURTEEN, rule 591(c)): his mood's face, top left of his cell; on his card, the step and why */
+.cell img.mood{position:absolute;top:2px;left:2px;width:14px;height:16px;image-rendering:pixelated;pointer-events:none}
+.cell[data-mood] .injtag,.cell.wounded[data-mood] .injtag{top:19px}
+.id .moodln{display:flex;gap:5px;align-items:center;font:700 10px/13px ui-monospace,monospace;letter-spacing:.04em;color:#e8dcc0;margin-top:2px}
+.id .moodln img{width:12px;height:14px;image-rendering:pixelated;flex:none}
 .cell.wounded{border-color:#6e2a20}   /* CAMP rule 234: struck down and still in the line, his wound's days on his cell, never greyed */
 .cell.wounded i.days{right:auto;left:1px}
 .cell .injtag{right:auto;bottom:auto;left:1px;top:1px}.cell.wounded .injtag{top:13px}   /* UI THIRTEEN (rule 582): his knockdown beads under the wound's days, never over his name (the name label is the cell's own b, '.cell>b', so the beads keep their own look) */
@@ -392,6 +397,7 @@ html:not(#ts-a):not(#ts-b):not(#ts-c) body[data-view=man] #said{height:auto!impo
 </div>
 <div id="ghost"></div>
 <script src="../engine/bohemia_roster.js"></script>
+<script src="../engine/bohemia_mood.js"></script>  <!-- __THE_NERVE_MATTERS__ (COMBAT FOURTEEN, rule 591): every man's mood, a face by his name -->
 <script src="../engine/bohemia_home.js"></script>  <!-- __HOME_BASE_TRAINED__ (HOME BASE 11/17, rule 453): a man trained at his place's yard climbs faster from his next fights -->
 <script src="bohemia_ui_no_scroll.js"></script><script src="bohemia_ui_weapon_card.js"></script>  <!-- UI 8 (rule 397): a weapon tapped says its blows -->  <!-- __SCROLLING_IS_ILLEGAL__ (UI 8, rule 402): the stash in pages of whole rows, the card fitted to a short glass; nothing scrolls -->
 <script src="../engine/bohemia_kill_tally.js"></script>  <!-- WORDS [kills and the strongest foe] (rule 316): his fights, kills and best foe in his own record -->
@@ -611,6 +617,9 @@ function defaultForm(){
 function headCanvas(m){ var c = faceCanvas(m); c.className = 'head'; return c; }
 /* HIS KNOCKDOWNS ON HIS PORTRAIT (INJURY, rule 304(c)): the card's own tally, a bead a knockdown (bone free, red what cost him a
    hitpoint for good), in the corner of his head; nothing on a man never knocked down, nothing on YOU */
+/* __THE_NERVE_MATTERS__ (COMBAT FOURTEEN, VAMILY rule 591(c), Battle Brothers' roster: the mood icon by every man): his mood's face on his cell */
+function moodTag(cell, m){ if(!window.BohemiaMood || !m || m.dead) return; var st = BohemiaMood.step(m.name, !!m.main), im = document.createElement('img');
+  im.className = 'mood'; im.alt = ''; im.src = BohemiaMood.faceUrl(st.i); im.dataset.mood = st.name; cell.appendChild(im); cell.dataset.mood = st.name; }
 function scarTag(cell, m){ if(!window.BohemiaInjuryCard || !BohemiaInjuryCard.tally || !m || m.main) return;
   var inj = window.BohemiaCondition ? BohemiaCondition.injuryOf(m.name, m.main) : null; if(!inj || !(inj.knocks > 0)) return;
   var t = BohemiaInjuryCard.tally(document, inj); t.classList.add('injtag'); cell.appendChild(t); }   /* UI THIRTEEN (rule 582): the beads alone, off his name (the '-3 HP' laid over TOBIAS's name in his picture); his hitpoints already show it */
@@ -840,7 +849,7 @@ function draw(){
     S[row].forEach(function(ix, si){
       var d = document.createElement('div'); d.className = 'cell' + (ix != null ? ' full' : '') + (ix === S.sel ? ' sel' : '');
       d.dataset.drop = row + ':' + si;
-      if(ix != null){ var m = S.crew[ix]; d.dataset.drag = 'man:' + row + ':' + si; d.dataset.man = ix; d.appendChild(headCanvas(m)); scarTag(d, m);
+      if(ix != null){ var m = S.crew[ix]; d.dataset.drag = 'man:' + row + ':' + si; d.dataset.man = ix; d.appendChild(headCanvas(m)); scarTag(d, m); moodTag(d, m);
         var b = document.createElement('b'); b.textContent = m.name.split(' ')[0]; d.appendChild(b); d.setAttribute('aria-label', m.name);   /* a hire's name is two words (PEOPLE [the names wired in]); the cell carries the first, his card the whole */
         if(waiting(m)){ var up = document.createElement('i'); up.className = 'up'; up.textContent = '+'; up.setAttribute('aria-hidden', 'true'); d.appendChild(up); }   /* Battle Brothers' plus: a level waits on him */
         if(fresh(m)){ d.classList.add('wounded'); var wd = document.createElement('i'); wd.className = 'days'; wd.textContent = m.hurt.days + 'd'; d.appendChild(wd);
@@ -851,7 +860,7 @@ function draw(){
   var hu = document.getElementById('hurt'); hu.textContent = ''; var any = false;
   S.crew.forEach(function(m, i){ if(!laid(m)) return; any = true;
     var d = document.createElement('div'); d.className = 'cell full laid' + (i === S.sel ? ' sel' : ''); d.dataset.drag = 'man:hurt:' + i; d.dataset.hurt = i; d.dataset.man = i;
-    d.appendChild(headCanvas(m)); scarTag(d, m); var b = document.createElement('b'); b.textContent = m.name.split(' ')[0]; d.appendChild(b);
+    d.appendChild(headCanvas(m)); scarTag(d, m); moodTag(d, m); var b = document.createElement('b'); b.textContent = m.name.split(' ')[0]; d.appendChild(b);
     var dd = document.createElement('i'); dd.className = 'days'; dd.textContent = m.hurt.days + 'd'; d.appendChild(dd);   /* his name and his days, both on the glass */
     d.setAttribute('aria-label', m.name + ', laid up ' + m.hurt.days + ' days'); hu.appendChild(d); });
   document.getElementById('hurtrow').classList.toggle('on', any);
@@ -863,7 +872,7 @@ function draw(){
   if(kp){ kp.textContent = ''; var inLine = {}; S.front.concat(S.back).forEach(function(ix){ if(ix != null) inLine[ix] = 1; });
     S.crew.forEach(function(m, i){ if(m.dead || inLine[i] || laid(m)) return; kany = true;
       var d = document.createElement('div'); d.className = 'cell full kept' + (i === S.sel ? ' sel' : ''); d.dataset.drag = 'man:kept:' + i; d.dataset.man = i;
-      d.appendChild(headCanvas(m)); scarTag(d, m); var b = document.createElement('b'); b.textContent = m.name.split(' ')[0]; d.appendChild(b);
+      d.appendChild(headCanvas(m)); scarTag(d, m); moodTag(d, m); var b = document.createElement('b'); b.textContent = m.name.split(' ')[0]; d.appendChild(b);
       if(waiting(m)){ var up = document.createElement('i'); up.className = 'up'; up.textContent = '+'; up.setAttribute('aria-hidden', 'true'); d.appendChild(up); }
       d.setAttribute('aria-label', m.name + ', kept out of the line'); kp.appendChild(d); });
     document.getElementById('keptrow').classList.toggle('on', kany); }
@@ -1003,6 +1012,9 @@ function drawCard(){
   var a0 = C.xpFor(m.level), a1 = C.xpFor(m.level + 1), xb = document.createElement('div'); xb.className = 'xpbar'; xb.title = m.xp + ' / ' + a1 + ' XP';
   var xi = document.createElement('i'); xi.style.width = Math.max(0, Math.min(100, (m.xp - a0) / Math.max(1, a1 - a0) * 100)) + '%'; xb.appendChild(xi);
   sub.appendChild(xb); id.appendChild(sub);
+  if(window.BohemiaMood && !m.dead){ var mst = BohemiaMood.step(m.name, !!m.main), ml = document.createElement('div'); ml.className = 'moodln'; ml.dataset.mood = mst.name; ml.dataset.draft = 'true';
+    var mim = document.createElement('img'); mim.alt = ''; mim.src = BohemiaMood.faceUrl(mst.i); ml.appendChild(mim);
+    var mtx = document.createElement('span'); mtx.textContent = BohemiaMood.line(m.name, !!m.main).toUpperCase(); ml.appendChild(mtx); id.appendChild(ml); }   /* __THE_NERVE_MATTERS__: his mood, the step and the last two reasons (Battle Brothers' hover) */
   /* UI TEN, WHY HE IS BEHIND (VAMILY rule 562(a), Paolo 12/6: 'the player that I started with is taking forever to get past level 5...
      It's so confusing'; records/BOHEMIA_UI_TEN_WHY_HE_IS_BEHIND_ON_THE_CREW_SCREEN_12_6_26.md): the engine says why, in one plain line
      under his bar (COMBAT THIRTEEN's BohemiaKillTally.behind, its words draft:true); nothing for a man level with the crew */

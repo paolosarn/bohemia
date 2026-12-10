@@ -448,6 +448,8 @@ html[data-screen=tablet] #top,html[data-screen=computer] #top{left:50%;right:aut
   pointer-events:none;color:#2a221a;white-space:nowrap;background:var(--mat-receipt,#e2dac6) center/cover;filter:drop-shadow(rgba(0,0,0,.7) 0 1px 0);box-shadow:inset 0 -2px 0 var(--rim,#d9a85a)}
 #turntag::after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-4px;border:4px solid transparent;border-bottom:0;border-top:5px solid var(--rim,#d9a85a)}
 #winds .wind.held{color:#2a1a10;background:#d89a62;border-color:#5a3018;letter-spacing:.12em;transform:rotate(-2deg)}
+#winds .wind.nerve{transform:rotate(2deg);border-color:#1a120c}
+.sh-nv{width:12px;height:12px;image-rendering:pixelated;vertical-align:-1px}
 /* ICONS, NOT NUMBERS (rule 224, COMBAT's fight): what comes back next turn is UI's mark (the lungs, a green up arrow and how much);
    the card's armour a bar with the number on it, rounds as rounds, the weapon's reach as tiles, the shield's defences as marks */
 #apn .back{margin-left:5px;display:inline-flex;align-items:center;height:10px;vertical-align:middle}   /* inside the AP line's own 12 px: a taller line grew the bar and broke the wide one-row bar */
@@ -1883,12 +1885,12 @@ const FIGHT = (function () {
     /* ONE MAN, ONE LOOK (RUN TWO [eyes: one man, one look], 10/19, rule 120(d)): a man the company hands with his look
        (engine/bohemia_roster.js company()) fights in it, so a death or a new order never moves him into another body;
        else the place in this list, as before */
-    return armRounds(dressSpark(c, condApply(c, makeUnit({ injuries: carried, traits: Array.isArray(c.traits) ? c.traits.slice() : [], look: c.look || lk[i % lk.length], implants: Array.isArray(c.implants) ? c.implants.slice() : undefined /* PERKS 5: his awake implant perks (the roster's) */, id: 'c' + i, side: 'you', name: c.name, sex: (c.sex === 'f' || c.sex === 'm') ? c.sex : null /* __THE_SCREEN_READS_THE_PERSON__ (FIXES 2, ask row 619): who she is, when her row says; never a guess */, main: !!c.main, kind: c.background, job: job, level: lv, perks: perks,
+    return moodOn(armRounds(dressSpark(c, condApply(c, makeUnit({ injuries: carried, traits: Array.isArray(c.traits) ? c.traits.slice() : [], look: c.look || lk[i % lk.length], implants: Array.isArray(c.implants) ? c.implants.slice() : undefined /* PERKS 5: his awake implant perks (the roster's) */, id: 'c' + i, side: 'you', name: c.name, sex: (c.sex === 'f' || c.sex === 'm') ? c.sex : null /* __THE_SCREEN_READS_THE_PERSON__ (FIXES 2, ask row 619): who she is, when her row says; never a guess */, main: !!c.main, kind: c.background, job: job, level: lv, perks: perks,
       hp: roll('hp'), fatigue: roll('fatigue'), resolve: roll('resolve') + ((c.arenaRank && c.arenaRank.resolve) | 0), arenaSurvive: (c.arenaRank && c.arenaRank.struck_down_survive) || 0 /* __THE_ARENA__: his pit rank, the shell's from records/target/bb/arena.json (bb_all/0132, 0134) */, initiative: roll('initiative'),
       mskill: roll('melee_skill'), rskill: roll('ranged_skill'), mdef: roll('melee_defense'), rdef: roll('ranged_defense'),
       apTurn: R('ap.per_turn'), weapon: w, shield: sh, bodyRow: body, headRow: head, bag: bagFor(c, job), bagKit: !bagHanded(c), bagState: [],
       belt: G && DB.hounds ? dogRow(G[hound('slot')]) : null,   /* __THE_DOG_ON_HIS_BELT__: the dog he carries in, his to let go */
-      armH: head ? head.durability : 0, armB: body ? body.durability : 0, xp: xp.base + xp.per_level * (lv - 1), arche: 'crew' }))), c);   /* rule 478: his rounds */
+      armH: head ? head.durability : 0, armB: body ? body.durability : 0, xp: xp.base + xp.per_level * (lv - 1), arche: 'crew' }))), c), c.mood);   /* rule 478: his rounds; __THE_NERVE_MATTERS__: his mood sets his start */
   }
   /* __DAMAGE_STAYS__ (CAMP [the heal button, damage that stays], rule 226, Paolo 10/26: 'right now you can just do fights back to
      back to back and you always respawn... healing is important, the damage you sustained in battle'). A man the company hands
@@ -3476,7 +3478,7 @@ const FIGHT = (function () {
           if (m.look) t.look = m.look;   /* ONE MAN, ONE LOOK (RUN TWO, 10/19): the look he carries, read in crewUnit */
           /* __THE_SCREEN_READS_THE_PERSON__ (FIXES 2, ask row 619): her own mark when the game hands one; a row's mark never rides onto another name */
           t.sex = (m.sex === 'f' || m.sex === 'm') ? m.sex : (m.name && i > 0 && m.name !== t.name ? null : t.sex || null);
-          if (m.background) t.background = m.background; if (m.level) t.level = m.level; if (Array.isArray(m.perks)) t.perks = m.perks; if (m.gear) t.gear = m.gear; if (m.stats) t.stats = m.stats; if (m.arenaRank) t.arenaRank = m.arenaRank; /* __THE_ARENA__: his pit rank */ if (Array.isArray(m.traits)) t.traits = m.traits; t.marks = Array.isArray(m.marks) ? m.marks : m.mark ? [m.mark] : []; if (m.name && (told || i > 0 || (MADE && m.name === MADE))) t.name = m.name;   /* __THE_MAIN_MAN_IS_TOLD__: a told row is the crew screen's man under the crew screen's name; RUN THREE [make your main guy] (rule 263(b)): YOU first, by the name he gave him (bohemia.main.v1); any other first man keeps the place's name, as before */ if (m.cond) t.cond = m.cond; if (Array.isArray(m.fresh)) t.fresh = m.fresh; return t; })
+          if (m.background) t.background = m.background; if (m.level) t.level = m.level; if (Array.isArray(m.perks)) t.perks = m.perks; if (m.gear) t.gear = m.gear; if (m.stats) t.stats = m.stats; if (m.arenaRank) t.arenaRank = m.arenaRank; /* __THE_ARENA__: his pit rank */ if (typeof m.mood === 'number') t.mood = m.mood; /* __THE_NERVE_MATTERS__: his mood, the crew's (engine/bohemia_mood.js) */ if (Array.isArray(m.traits)) t.traits = m.traits; t.marks = Array.isArray(m.marks) ? m.marks : m.mark ? [m.mark] : []; if (m.name && (told || i > 0 || (MADE && m.name === MADE))) t.name = m.name;   /* __THE_MAIN_MAN_IS_TOLD__: a told row is the crew screen's man under the crew screen's name; RUN THREE [make your main guy] (rule 263(b)): YOU first, by the name he gave him (bohemia.main.v1); any other first man keeps the place's name, as before */ if (m.cond) t.cond = m.cond; if (Array.isArray(m.fresh)) t.fresh = m.fresh; return t; })
       : base);
     /* NO CAP ON HOW MANY FIGHT (COMBAT 7, rule 378(a), ask line 407): no code caps how many stand on the board; AMENDED 11/3 (below):
        his company takes Battle Brothers' field cap, the enemy none */
@@ -4272,8 +4274,9 @@ const FIGHT = (function () {
       if (die() <= ch) { u.netted = null; emit({ t: 'free', id: u.id }); } else { u.netted.fails++; emit({ t: 'stuck', id: u.id, chance: Math.max(0, Math.round(ch)) }); } }
     if (u.morale === 'Fleeing' && !u.givesUp && !foes(u).some(function (f) { return dist(f, u) === 1; })) {
       const p = R('parsed.morale_stop_fleeing');
-      if (check(u, 'pos', p.per_round * u.roundsFleeing, true)) { u.morale = STATES()[STATES().indexOf('Wavering')]; emit({ t: 'rally', id: u.id }); }
+      if (check(u, 'pos', p.per_round * u.roundsFleeing, true)) { u.morale = STATES()[STATES().indexOf('Wavering')]; nerveSet(u, { why: 'stop_fleeing' }, 'pos'); emit({ t: 'rally', id: u.id }); emit(nerveEvent(u)); }
     }
+    outnumberCheck(u);   /* __THE_NERVE_MATTERS__ */
   }
   /* what lasts 'for one turn' or 'for 2 turns' counts down when his own turn closes */
   function turnOver(u) { wakeBeside(u); acidTick(u); burnTick(u); u.overwhelmed = 0; if (u.frenzy > 0) u.frenzy--; if (u.poison > 0) u.poison--; if (u.dazed > 0) u.dazed--; pullFree(u); u.tauntedBy = null; restOrNot(u);
@@ -4540,6 +4543,7 @@ const FIGHT = (function () {
     if (mate) { const to = unitAt(back.x, back.y) ? openNear(u.x, u.y, mate) : back;
       if (to) { emit({ t: 'step', id: mate.id, fx: mate.x, fy: mate.y, x: to.x, y: to.y }); mate.x = to.x; mate.y = to.y; emit({ t: 'swap', id: u.id, to: mate.id }); } }
     if (u.cart) cartTurn(u, back.x, back.y);   /* __THE_STAFF_PUSH_A_CART__ */
+    surroundCheck(u);   /* __THE_NERVE_MATTERS__: Battle Brothers' ENEMY SURROUNDS, when his walk ends next to them */
     afterAction(u); return true;
   }
 
@@ -4890,6 +4894,7 @@ const FIGHT = (function () {
     beastLanded(a, t, r);   /* FIVE MORE BEASTS: the tusk's gash, the lion's pin */
     if (isWhip(a.weapon) && !isRanged(a.weapon)) whipLanded(a, t, r);   /* ARMORY 2: the bleeding; VOTE FIXES: the disarm's luck roll */
     const s = R('parsed.morale_struck'), fs = PK(a, 'fearsome'), feels = !bloodUp(t);   /* PERKS 4: BLOOD UP, the pain waits while his frenzy runs */
+    if ((feels && fs && r.hp >= fs.min_hitpoint_damage_to_trigger) || (feels && r.hp >= s.threshold_hp)) NERVE_WHY = { why: 'struck', by: a.id, name: a.name, n: r.hp };   /* __THE_NERVE_MATTERS__ */
     if (feels && fs && r.hp >= fs.min_hitpoint_damage_to_trigger)
       check(t, 'neg', s.per_missing_hp_fraction * (1 - t.hp / t.hpMax) - Math.min(fs.resolve_bonus_cap, a.resolve * fs.morale_penalty_pct_of_resolve / 100));
     else if (feels && r.hp >= s.threshold_hp) check(t, 'neg', s.per_missing_hp_fraction * (1 - t.hp / t.hpMax));
@@ -5085,17 +5090,94 @@ const FIGHT = (function () {
       const d = dist(u, t);
       if (u.side === t.side && t.dog) return;   /* __THE_DOG_ON_HIS_BELT__: 'When they flee or die, dogs don't cause morale checks on their allies' (bb_all/2174_Wardog); theirs still take heart from the kill */
       if (u.side === t.side && t.staff && !u.staff && !t.shakes) return;   /* __THE_STAFF_FIGHT_TOO__ (C4, the Indebted's rule, unless the camp's file says his fall shakes the line: retinue.json staff.shakes_fighters): it always shakes the other staff */
+      const NM = R('ours.morale_moves'), lead = what === 'dies' && leaderOf(t);   /* __THE_NERVE_MATTERS__: the leader drops (rule 591(c)) */
       if (u.side === t.side) {
         const p = what === 'dies' ? R('parsed.morale_ally_dies') : R('parsed.morale_ally_flees');
-        check(u, 'neg', p.base + p.per_xp * t.xp + p.distance_sign * distTerm(p.distance_table, d));
+        NERVE_WHY = { why: lead ? 'leader_falls' : what === 'dies' ? 'ally_dies' : 'ally_flees', by: t.id, name: t.name };
+        check(u, 'neg', p.base + p.per_xp * t.xp + p.distance_sign * distTerm(p.distance_table, d) + (lead ? NM.leader_falls_his_side : 0));
       } else if (what === 'dies' && u.morale !== 'Fleeing') {
-        const p = R('parsed.morale_enemy_dies');
-        check(u, 'pos', p.base + p.per_xp * t.xp + p.distance_sign * distTerm(p.distance_table, d) + (a === u ? p.killer_extra : 0));
+        const p = R('parsed.morale_enemy_dies'), duel = a === u && wonDuel(a, t);
+        NERVE_WHY = { why: duel ? 'duel' : lead ? 'leader_down' : a === u ? 'kill' : 'saw_kill', by: t.id, name: t.name };
+        check(u, 'pos', p.base + p.per_xp * t.xp + p.distance_sign * distTerm(p.distance_table, d) + (a === u ? p.killer_extra : 0) + (lead ? NM.leader_falls_other_side : 0) + (duel ? NM.duel_won : 0));
       }
     });
   }
+  /* ---------------- __THE_NERVE_MATTERS__ (COMBAT FOURTEEN, VAMILY rule 591, Paolo 12/7: 'morale does not matter in my game for
+     some reason. I've never seen it impact anything... it's important, bro'; records/BOHEMIA_COMBAT_FOURTEEN_MORALE_MATTERS_RESEARCH_12_10_26.md)
+     MEASURED: Battle Brothers' morale ran here since the rebuild and moved for 244 of 420 of his men in 60 fights, and he never saw it
+     (a ring for two beats, the words in a hidden log). Every change of nerve now carries WHY (NERVE_WHY, set by the trigger, taken once
+     by check()), so the board and the card can say it; the triggers Battle Brothers has and we skipped (ENEMY SURROUNDS) and his own
+     (591(c): the leader drops, outnumbered, a won duel, a sweep that lands on three) are in; his mood sets where his nerve starts and
+     how high it climbs (Battle Brothers' Mood page). Every number ours.morale_moves (TUNING's). ---------------- */
+  let NERVE_WHY = null;
+  function nerveSet(u, why, kind) {
+    u.nerveWhy = Object.assign({ why: kind === 'pos' ? 'heart' : 'shaken' }, why || {}, { to: u.morale, round: S.round });
+    const st = STATES().indexOf(u.morale);
+    if (st >= STATES().indexOf('Breaking')) u.broke = true;   /* for the hand-over: a man who broke in a fight carries it home (his mood) */
+    u.nerveLow = Math.max(u.nerveLow || 0, st);
+  }
+  function nerveEvent(u) {
+    const w = u.nerveWhy || {};
+    return { t: 'morale', id: u.id, to: u.morale, why: w.why || null, by: w.name || null, n: w.n || null,
+      brk: u.side === 'you' && (u.morale === 'Breaking' || u.morale === 'Fleeing') };   /* a break of HIS man: the glass shakes, the beat holds */
+  }
+  /* the leader: his own main man, their captain, champion or boss (the man whose fall rule 591(c) names) */
+  function leaderOf(t) { return !!(t && !t.dog && !t.decoy && (t.main || t.captain || t.champion || t.boss || /leader|captain|chief|boss/i.test(t.kind || ''))); }
+  /* a won duel: the killer and the dead man stood alone together, nose to nose (no other man of theirs beside the killer, no other of his beside the dead man) */
+  function wonDuel(a, t) {
+    if (!a || !t || dist(a, t) !== 1) return false;
+    return !foes(a).some(function (f) { return f !== t && onField(f) && !f.decoy && dist(f, a) === 1; }) && !friends(a).some(function (f) { return f !== a && onField(f) && !f.decoy && dist(f, t) === 1; });
+  }
+  /* ENEMY SURROUNDS (Battle Brothers, bb_all/1316_Morale.txt): a man of the other side steps next to him and the count of enemies next to
+     him passes its highest this round (two or more): he checks at min(+10, 50 - 0.1 x that enemy's XP value) */
+  function surroundCheck(m) {
+    if (!onField(m) || m.decoy || m.dog || m.morale === 'Fleeing') return;
+    const NM = R('ours.morale_moves');
+    foes(m).forEach(function (u) {
+      if (!onField(u) || dist(u, m) !== 1 || u.morale === 'Fleeing') return;
+      const n = foes(u).filter(function (f) { return onField(f) && !f.decoy && f.morale !== 'Fleeing' && dist(f, u) === 1; }).length;
+      if (n < NM.surround_min_adjacent) return;
+      if (u.surRound !== S.round) { u.surRound = S.round; u.surMax = n - 1; }
+      if (n <= u.surMax) return;
+      u.surMax = n;
+      NERVE_WHY = { why: 'surrounded', by: m.id, name: m.name, n: n };
+      check(u, 'neg', Math.min(NM.surround_cap, NM.surround_base + NM.surround_per_xp * (m.xp || 0)));
+    });
+  }
+  /* OUTNUMBERED (rule 591(c)): the first time the other side's standing men reach twice his side's, he checks once */
+  function outnumberCheck(u) {
+    if (!onField(u) || u.outnumbered || u.decoy || u.dog || u.morale === 'Fleeing' || u.resolve === null || u.resolve === undefined) return;
+    const NM = R('ours.morale_moves'), up = function (v) { return onField(v) && !v.decoy && !v.dog && v.morale !== 'Fleeing'; };
+    const mine = S.units.filter(function (v) { return v.side === u.side && up(v); }).length, them = S.units.filter(function (v) { return v.side !== u.side && up(v); }).length;
+    if (them < NM.outnumbered_ratio * Math.max(1, mine)) return;
+    u.outnumbered = true;
+    NERVE_WHY = { why: 'outnumbered', n: them };
+    check(u, 'neg', NM.outnumbered);
+  }
+  /* THE BIG SWING ON THREE (rule 591(c)): a sweep that lands on three or more lifts the swinger and his men near him */
+  function sweepHeart(a, n) {
+    const NM = R('ours.morale_moves');
+    if (!onField(a) || n < NM.sweep_lands) return;
+    S.units.filter(function (u) { return u.side === a.side && onField(u) && !u.decoy && !u.dog && u.morale !== 'Fleeing' && dist(u, a) <= NM.sweep_near_tiles; }).forEach(function (u) {
+      NERVE_WHY = { why: u === a ? 'sweep' : 'saw_sweep', by: a.id, name: a.name, n: n };
+      check(u, 'pos', u === a ? NM.sweep_swinger : NM.sweep_near + NM.sweep_near_per_tile * dist(u, a));
+    });
+  }
+  /* HIS MOOD SETS HIS START (Battle Brothers' Mood page): Euphoric 75%, Eager 50%, In good spirits 25% to start Confident; Dissatisfied
+     can only be Steady or worse, Disgruntled Wavering, Angry Breaking (he starts there). No mood handed, nothing changes (no die drawn) */
+  function moodStep(m) { const steps = R('ours.morale_moves').mood.steps; let s = steps[0]; steps.forEach(function (x) { if (m >= x.lo) s = x; }); return s; }
+  function moodOn(u, mood) {
+    if (typeof mood !== 'number' || !isFinite(mood) || u.resolve === null || u.resolve === undefined) return u;
+    const ms = moodStep(mood), st = STATES();
+    u.mood = mood; u.moodStep = ms.name; u.moodTop = ms.top;
+    if (st.indexOf(ms.top) > st.indexOf(u.morale)) u.morale = ms.top;
+    else if (ms.confident > 0 && die() <= ms.confident) u.morale = 'Confident';
+    if (u.morale !== R('morale.default_state')) u.nerveWhy = { why: 'mood', mood: ms.name, to: u.morale, round: 0 };
+    return u;
+  }
   /* Resolve is the base chance; the result moves one rung (Morale page) */
   function check(u, kind, mod, quiet) {
+    const why = NERVE_WHY; NERVE_WHY = null;   /* __THE_NERVE_MATTERS__: what rolled this check, taken once (a check inside it names its own) */
     if (u.resolve === null || u.resolve === undefined) return true;
     if (u.immune && u.immune.indexOf('Morale') >= 0) return true;   /* the wiki's immune list: a Geist never wavers */
     const nl = PK(u, 'nine_lives');
@@ -5119,13 +5201,14 @@ const FIGHT = (function () {
     const W8 = u.side === 'you' && S.way && fighter(u) ? S.way : null;   /* __THE_STAFF_FIGHT_TOO__: the origin's way is his fighters' (staff are no debtors, no faithful) */
     let topI = W8 && W8.never_confident ? st.indexOf('Confident') + 1 : st.indexOf('Confident');
     if (u.staff) topI = Math.max(topI, st.indexOf(u.staffTop || 'Steady'));   /* __THE_STAFF_FIGHT_TOO__ (C4): back to Steady, never Confident */
+    if (u.moodTop && st.indexOf(u.moodTop) >= 0) topI = Math.max(topI, st.indexOf(u.moodTop));   /* __THE_NERVE_MATTERS__: his mood's ceiling (Battle Brothers' Mood page) */
     let botI = st.indexOf('Fleeing');
     if (W8 && W8.never_flees) botI = st.indexOf('Fleeing') - 1;
     if (W8 && W8.whip && (W8.whip.men || []).indexOf(u.kind) >= 0 && st.indexOf(W8.whip.floor) >= 0
       && friends(u).some(function (f) { return f !== u && onField(f) && (W8.whip.men || []).indexOf(f.kind) < 0 && f.morale !== 'Fleeing' && dist(f, u) <= W8.whip.range_tiles; })) botI = Math.min(botI, st.indexOf(W8.whip.floor));
-    if (kind === 'pos' && ok && u.morale !== 'Fleeing' && !u.atEdge && i - step >= topI) { u.morale = st[i - step]; if (!quiet) emit({ t: 'morale', id: u.id, to: u.morale }); }
+    if (kind === 'pos' && ok && u.morale !== 'Fleeing' && !u.atEdge && i - step >= topI) { u.morale = st[i - step]; nerveSet(u, why, kind); if (!quiet) emit(nerveEvent(u)); }
     if (kind === 'neg' && !ok && i + step <= botI) {
-      u.morale = st[i + step]; emit({ t: 'morale', id: u.id, to: u.morale });
+      u.morale = st[i + step]; nerveSet(u, why, kind); emit(nerveEvent(u));
       if (u.morale === 'Fleeing') { u.roundsFleeing = 0; ripple(u, null, 'flees'); }
     }
     return ok;
@@ -5187,7 +5270,9 @@ const FIGHT = (function () {
        misses into his own front man), so a friend in the way still blocks the line (-75) and the miss flies past him, until
        COMBAT TWO's brain reads the line before it shoots (NOTEd) */
     if (!q.hit && way && onField(way) && way.side !== a.side && !(forced && forced.noAstray)) { const r2 = resolveAttack(a, way, s, { astray: true, roll: forced && forced.astrayRoll }); apply(a, way, r2, { astray: true, skill: s.name }); q.astray = { to: way.id, hit: r2.hit, chance: r2.chance }; }
-    also.forEach(function (o) { if (onField(o) && onField(a)) apply(a, o, resolveAttack(a, o, s, forced && forced.all), { sweep: true, skill: s.name }); });   /* BESTIARY 11/17: a man the riposte dropped swings no more */
+    let landed = q.hit ? 1 : 0;   /* __THE_NERVE_MATTERS__: the men the swing landed on */
+    also.forEach(function (o) { if (onField(o) && onField(a)) { const ro = resolveAttack(a, o, s, forced && forced.all); apply(a, o, ro, { sweep: true, skill: s.name }); if (ro.hit) landed++; } });   /* BESTIARY 11/17: a man the riposte dropped swings no more */
+    if (also.length) sweepHeart(a, landed);
     if (onField(a)) q.burst = burstOn(a, t, s, forced);   /* __ARMORY_THREE__: the rest of the press */
     afterAction(a); return q;
   }
@@ -5957,7 +6042,8 @@ const FIGHT = (function () {
         ch = Math.max(cap.min, Math.min(cap.max, ch));
         if (die() > ch) return;
         f.morale = fleeing ? row.fleeing_becomes : row.max_state;   /* 'raise morale of all nearby allies to a steady level' */
-        emit({ t: 'morale', id: f.id, to: f.morale });
+        if (f.moodTop && STATES().indexOf(f.moodTop) > STATES().indexOf(f.morale)) f.morale = f.moodTop;   /* __THE_NERVE_MATTERS__: never over his mood's ceiling */
+        nerveSet(f, { why: 'rallied', by: u.id, name: u.name }, 'pos'); emit(nerveEvent(f));
       });
     }
     if (u.ap <= 0) { afterAction(u); endTurn(u); return true; }
@@ -6116,7 +6202,7 @@ const FIGHT = (function () {
       if (u.side === 'you' || S.arena) {   /* __THE_ARENA__: in the pit nobody of either side leaves (bb_all/0620: 'to the death, or at the very least incapacitation'); a foe at the wall is cornered */
         /* a brother at the edge does not leave: his morale drops to Breaking and stays there (Morale page) */
         u.morale = R('morale.check_triggers.brother_at_map_edge').result; u.atEdge = true;
-        emit({ t: 'morale', id: u.id, to: u.morale }); endTurn(u); return true;
+        nerveSet(u, { why: 'edge' }, 'neg'); emit(nerveEvent(u)); endTurn(u); return true;
       }
       u.fled = true; emit({ t: 'fled', id: u.id }); afterAction(u); advance(u); return true;
     }
@@ -7596,7 +7682,7 @@ const FIGHT = (function () {
     if (armoryFirst(u)) return true;   /* __ARMORY_THREE__: the drone over him, his friend's drone, his own kit */
     /* THE NEW ACT-ONE ENEMIES (FACTIONS 11/3, bohemia_enemies.json brains) */
     if (A.runs_below && !u.ranOnce && u.morale !== 'Fleeing' && u.hp < u.hpMax * A.runs_below) {   /* THE NEIGHBOR: hurt, he runs, once */
-      u.ranOnce = true; u.morale = 'Fleeing'; u.roundsFleeing = 0; emit({ t: 'morale', id: u.id, to: u.morale }); ripple(u, null, 'flees'); return true;
+      u.ranOnce = true; u.morale = 'Fleeing'; u.roundsFleeing = 0; nerveSet(u, { why: 'hurt_runs' }, 'neg'); emit(nerveEvent(u)); ripple(u, null, 'flees'); return true;
     }
     if (A.rallies && !u.rallied && canUse(u, 'rally_the_troops')) { u.rallied = true; return useSkill(u, 'rally_the_troops'); }   /* THE CAPTAIN */
     /* FIVE MORE BEASTS (FACTIONS 11/3): the coyote feeds while hurt, Camelops kicks everyone beside it, the bull charges down a line */
@@ -7906,7 +7992,9 @@ const FIGHT = (function () {
     saveFormation: saveFormation, readFormation: readFormation, forgetFormation: forgetFormation, formationNow: formationNow, FORMATION_KEY: FORMATION_KEY,
     toldOf: toldOf, toldKind: toldKind, memberKind: memberKind, bandFits: bandFits,   /* BESTIARY ELEVEN (rule 554): what the door told, for the map's roll and the gate */
     _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, /* COMBAT THIRTEEN: the job's rule, for its gate */ jobAllows: jobAllows, meleeInTwoWalks: meleeInTwoWalks, /* PERKS 5: THE PART BRINGS ITS PERK, for its gate */ IMP: IMP, kneeCarries: kneeCarries, staggers: staggers, armSlow: armSlow, holdsOn: holdsOn, flashMark: flashMark, flashSeen: flashSeen, deafTo: deafTo, heartHeld: heartHeld, heartsSettle: heartsSettle, shout: shout, sideSees: sideSees, swapCost: swapCost, spendRound: spendRound, rallyable: rallyable, skillTargets: skillTargets, burstOn: burstOn, champNamed: champNamed /* ARMORY 5: a champion's named piece of his own gun, for THE GUNS GROW UP */, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, cartThreat: cartThreat, dir8Of: dir8Of, reachUp: reachUp, /* STAFF 5: the cart turned to the gun */ neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, tierMix: tierMix, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, arcsOver: arcsOver, steadyBy: steadyBy, slips: slips, movable: movable, pushes: pushes, daze: daze, dazedMult: dazedMult, bellRings: bellRings, pickLimb: pickLimb, finish: finish, gapShare: gapShare, pullFree: pullFree, digsDeep: digsDeep, winded: winded, spendBreath: spendBreath, attention: attention, bloodUp: bloodUp, breakGuard: breakGuard, sledgeBreaks: sledgeBreaks, lightRag: lightRag, hookDoor: hookDoor, fireAt: fireAt, injure: injure, fatMax: fatMax, coverDef: coverDef,   /* PERKS 4 */ shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
-      makeUnit: makeUnit, pickPerks: pickPerks, perksByName: perksByName, perkRow: perkRow, squeezes: squeezes, bleedTick: bleedTick }
+      makeUnit: makeUnit, pickPerks: pickPerks, perksByName: perksByName, perkRow: perkRow, squeezes: squeezes, bleedTick: bleedTick,
+      /* COMBAT FOURTEEN (rule 591): the nerve's rules, for THE NERVE MATTERS */
+      nerve: { leaderOf: leaderOf, wonDuel: wonDuel, surroundCheck: surroundCheck, outnumberCheck: outnumberCheck, sweepHeart: sweepHeart, moodOn: moodOn, moodStep: moodStep, ripple: ripple, check: check } }
   };
 })();
 </script>
@@ -9654,6 +9742,7 @@ function take() {
     else if (e.t === 'fat') { const host = swing || UI.anim[UI.anim.length - 1]; if (host) (host.fat = host.fat || []).push(e); else windTag(e, 0); }
     else if (NOTE_BEATS[e.t] !== undefined) UI.anim.push({ k: 'note', e: e, dur: e.unplugged || e.hand ? beatMs() / 4 : beatMs() * NOTE_BEATS[e.t] });   /* __EVERY_TURN_READS__: a turn he closed himself holds the glass a sixteenth, no more */   /* his machines drop a sixteenth apart */
     else if (e.t === 'over') UI.anim.push({ k: 'over', e: e, dur: beatMs() });
+    if (e.t === 'morale' && e.brk) { const n = UI.anim[UI.anim.length - 1]; if (n && n.e === e) n.dur = beatMs() * R('ours.morale_moves').break_note_beats; }   /* __THE_NERVE_MATTERS__: his man breaking holds the glass half a beat, so it is seen */
     if (e.t === 'skill' && e.skill === 'back_door') { const u = FIGHT.byId(e.id); if (u && !walkOf(u)) u._at = { x: e.fx, y: e.fy }; }   /* BESTIARY 11/20: where he was until the door */
     if (e.t === 'skill' && e.skill === 'regenerates') { const u = FIGHT.byId(e.id), n = UI.anim[UI.anim.length - 1]; if (u) u._healOwed = (u._healOwed || 0) + (e.hp | 0); if (n && n.e === e) n.dur = beatMs() * HEAL_HOLD; }   /* BESTIARY 5: its bar keeps what it had until the heal plays, and the heal holds the glass a beat */
   });
@@ -10840,7 +10929,12 @@ function startAnimHeard(a) {
     if (e.t === 'fled') { SND.flee(); if (u && !u.decoy && !u.ranOff) outStart(u, a.at);   /* __YOU_SEE_THEM_RUN__: off the glass from the edge, never a blink */
       if (e.retreat && u) pop(u, 'gets out', '#c9d6a8', true, u.name + ' gets out.'); }
     if (e.t === 'allflee' && !FIGHT.S.over) routUp();   /* rule 198(h): they are breaking: his lead says it, and the choice is his */
-    if (e.t === 'morale') { pop(u, e.to.toLowerCase(), e.to === 'Confident' ? '#a8d08a' : '#e0c06a'); if (e.to === 'Fleeing') SND.flee(); }
+    if (e.t === 'morale') { const nf = NERVE_MARK[e.to], why = nerveWhyLine(u);
+      pop(u, e.to.toLowerCase(), nf ? nf.ink : '#e0c06a', !!e.brk, u.name + ' is ' + e.to.toLowerCase() + (why ? ': ' + why : '') + '.');   /* draft:true */
+      if (nerveFace(u)) nerveTag(u, e.to);   /* __THE_NERVE_MATTERS__: the state's word over him, a beat and a half */
+      if (e.brk) { shakeAt(a.at, R('ours.morale_moves').break_shake, B, null); sfx('will_goes', { side: 'you', to: e.to });   /* his man breaks: the glass shakes, HIS WILL GOES */
+        if (crewControlled(u)) say(u.name + ' is ' + (e.to === 'Fleeing' ? 'running' : 'breaking') + (why ? ': ' + why : '') + '.', true); UI.breaks = (UI.breaks | 0) + 1; }
+      else if (e.to === 'Fleeing') sfx('will_goes', { side: u.side, to: e.to }); }
     if (e.t === 'injury') pop(u, e.name.toLowerCase(), '#e0a0d0');
     if (e.t === 'poisoned') pop(u, 'SLOWED', '#a8e07c', false, u.name + ' takes a needle: one step less, slower and half blind for 3 turns.');   /* THE NEEDLE (FACTIONS 11/3, draft:true) */
     /* THE WHIP'S MARKS (ARMORY 2, rule 320; words draft:true): the bleeding, the stun, the disarm, the cell, the cut, the crack */
@@ -11056,6 +11150,16 @@ function heldTag(u) {
   const el = document.createElement('div'); el.className = 'wind held'; el.dataset.id = u.id; el.dataset.why = 'held'; el.textContent = HELD_SAYS.tag;
   el.dataset.until = String(performance.now() + plateMs()); box.appendChild(el);
   (UI.helds = UI.helds || []).push({ id: u.id, round: FIGHT.S.round, x: u.x, y: u.y });
+}
+/* __THE_NERVE_MATTERS__: the state's word over a man when his nerve moves, in the state's colour, for ours.morale_moves.word_beats (never
+   under a second); a newer word takes the older one's place */
+function nerveTag(u, state) {
+  const box = document.getElementById('winds'); if (!box) return;
+  plateOnce(box, u.id, 'nerve');
+  const nf = NERVE_MARK[state] || {}, el = document.createElement('div'); el.className = 'wind held nerve'; el.dataset.id = u.id; el.dataset.why = 'nerve'; el.dataset.state = state;
+  el.textContent = NERVE_WORD[state] || String(state).toUpperCase(); el.style.background = nf.ink || ''; el.style.color = '#1a120c';
+  el.dataset.until = String(performance.now() + Math.max(beatMs() * R('ours.morale_moves').word_beats, PLATE_MIN_MS)); box.appendChild(el);
+  (UI.nerveTags = UI.nerveTags || []).push({ id: u.id, state: state, side: u.side, round: FIGHT.S.round }); if (UI.nerveTags.length > 200) UI.nerveTags.shift();
 }
 function placeWinds() {
   const box = document.getElementById('winds'); if (!box || !box.firstChild) return;
@@ -13680,10 +13784,44 @@ const WALL_MARK_INK = '#8fb8e0', WALL_MARK = ['#####', '#..##', '#..##', '#####'
    wavering man of theirs is the one to push and a breaking man of his is the one to pull back. Ours: a mark right of his bars, after the
    others, while he is not Steady: CONFIDENT a filled arrow up (green), WAVERING one arrow down (amber), BREAKING two (orange), FLEEING a
    white flag (red rim). Cells, never a word on the ground (46f); the state's numbers are the rules' (morale.states). Colours drafts */
-const NERVE_MARK = { Confident: { ink: '#a8d08a', rows: ['..#..', '.###.', '#####', '..#..', '..#..'] },
-  Wavering: { ink: '#e0c06a', rows: ['#####', '.###.', '..#..'] },
-  Breaking: { ink: '#ee8a3a', rows: ['#####', '.###.', '..#..', '#####', '.###.', '..#..'] },
-  Fleeing: { ink: '#f2ead8', rim: '#c8402e', rows: ['#....', '####.', '#####', '###..', '#....', '#....'] } };
+/* __THE_NERVE_MATTERS__ (COMBAT FOURTEEN, VAMILY rule 591(c)(d), Paolo 12/7: 'I've never seen it impact anything'; records/
+   BOHEMIA_COMBAT_FOURTEEN_MORALE_MATTERS_RESEARCH_12_10_26.md): the arrows became a FACE, his words ('a small face mark... over his head
+   in a fight'), on EVERY man with a nerve, both sides, Steady too (dim, the quiet one), so a change reads as a face changing: a grin
+   (Confident), a flat mouth (Steady), a crooked one (Wavering), a frown under raised brows (Breaking, it pulses on the beat), a
+   screaming mouth (Fleeing, blinks). '#' the face in the state's colour, 'x' a feature in the board's ink. Seven cells a side, the
+   bars' own cell; a face that just changed is drawn twice the size for a beat. A test card's face: the analog horror is the mouth.
+   Colours drafts. A man with no nerve (the machines, the undead: immune to morale) wears none */
+const NERVE_FEATURE = '#1a120c';
+const NERVE_MARK = { Confident: { ink: '#a8d08a', rows: ['.#####.', '#######', '##x#x##', '#######', '#x###x#', '##xxx##', '.#####.'] },
+  Steady: { ink: '#b8ab8c', dim: .62, rows: ['.#####.', '#######', '##x#x##', '#######', '#######', '##xxx##', '.#####.'] },
+  Wavering: { ink: '#e0c06a', rows: ['.#####.', '#######', '##x#x##', '#######', '#####x#', '##xxx##', '.#####.'] },
+  Breaking: { ink: '#ee8a3a', off: '#8a4a1e', rows: ['.#####.', '#x###x#', '##x#x##', '#######', '##xxx##', '#x###x#', '.#####.'] },
+  Fleeing: { ink: '#e85038', off: '#f2ead8', rows: ['.#####.', '#######', '#x###x#', '#######', '##xxx##', '##xxx##', '.#####.'] } };
+/* the state in his words, the word over him when it changes (draft:true) */
+const NERVE_WORD = { Confident: 'CONFIDENT', Steady: 'STEADY', Wavering: 'WAVERING', Breaking: 'BREAKING', Fleeing: 'FLEEING' };
+/* WHY his nerve moved, in plain words, for the card on hold and the fight's words (draft:true; {name} the man it was about) */
+const NERVE_WHY_SAYS = { struck: 'took a hard hit from {name}', ally_dies: 'saw {name} go down', ally_flees: 'saw {name} run', leader_falls: 'saw {name} fall, the one they follow',
+  kill: 'dropped {name}', saw_kill: 'saw {name} drop', duel: 'beat {name} one on one', leader_down: 'saw their leader {name} drop', surrounded: 'got surrounded ({n} on him)',
+  outnumbered: 'is outnumbered ({n} of them)', sweep: 'caught {n} in one swing', saw_sweep: 'saw {name} catch {n} in one swing', rallied: 'rallied by {name}',
+  stop_fleeing: 'got his feet back', edge: 'is at the edge', hurt_runs: 'is hurt and runs', mood: '{mood} coming in', heart: 'found his nerve', shaken: 'lost his nerve' };
+/* what the state does to him, said plainly (Battle Brothers' own multipliers, rules.json morale.state_multipliers) */
+function nerveDoes(state) {
+  const m = R('morale.state_multipliers')[state] || {}, k = m.melee_skill;
+  if (state === 'Fleeing') return 'runs, cannot fight';
+  if (!k || k === 1) return '';
+  const pct = Math.round((k - 1) * 100);
+  return (pct > 0 ? '+' : '') + pct + '% to hit and dodge';
+}
+function nerveWhyLine(v) {
+  const w = v && v.nerveWhy; if (!w || !w.why || w.to !== v.morale) return '';
+  return wfill(NERVE_WHY_SAYS[w.why] || '', { name: w.name || 'a man', n: w.n || '', mood: w.mood || 'his mood' });
+}
+/* the line on hold: the step named, why, and what it does */
+function nerveLine(v) {
+  const why = nerveWhyLine(v), does = nerveDoes(v.morale);
+  return (NERVE_WORD[v.morale] || String(v.morale || '').toUpperCase()) + (why ? ': ' + why : '') + (does ? '. ' + does : '');
+}
+function nerveFace(v) { return v && !v.decoy && !v.dog && v.resolve !== null && v.resolve !== undefined && !(v.immune && v.immune.indexOf('Morale') >= 0) ? NERVE_MARK[v.morale] || null : null; }
 /* THE WIND OVER HIS MEN'S HEADS (FIGHT SCREEN 9, VAMILY rule 529(d); Paolo 12/6: 'in combat I want to see people's stamina, like the bars
    on top of their head, because stamina is super important too, for your team only'). BATTLE BROTHERS FIRST: its fatigue is a bar that
    counts UP what a man has spent, last of its five (head armour, body armour, hitpoints, morale, fatigue: getTooltip's progressbars, read
@@ -13707,14 +13845,14 @@ function barsTop(v, Y, h) { return Math.round(Y - h - 9) - (windOf(v) ? BAR_PT +
    laptop's and the phone's, which reads it off this one), so the man he is looking at says his nerve where he looks for his blood.
    A picture made once a state from NERVE_MARK's own cells (the board's ink a cell under it, the flag's rim a cell left); the word for
    a reader in its label */
-const NERVE_SAYS = { Confident: 'confident: his nerve is up', Wavering: 'wavering: his nerve is slipping', Breaking: 'breaking: about to run', Fleeing: 'fleeing: he is running' };   /* draft:true */
+const NERVE_SAYS = { Confident: 'confident: his nerve is up', Steady: 'steady: his nerve holds', Wavering: 'wavering: his nerve is slipping', Breaking: 'breaking: about to run', Fleeing: 'fleeing: he is running' };   /* draft:true */
 const NERVE_URL = {};
 function nerveUrl(state) {
   if (NERVE_URL[state]) return NERVE_URL[state];
   const m = NERVE_MARK[state]; if (!m) return '';
-  const w = m.rows[0].length + 1, h = m.rows.length + 1, cellsAt = function (dx, dy) { let d = ''; m.rows.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] === '#') d += 'M' + (i + 1 + dx) + ' ' + (j + dy) + 'h1v1h-1z'; }); return d; };
+  const w = m.rows[0].length + 1, h = m.rows.length + 1, cellsAt = function (dx, dy, ch) { let d = ''; m.rows.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (ch ? row[i] === ch : row[i] !== '.') d += 'M' + (i + 1 + dx) + ' ' + (j + dy) + 'h1v1h-1z'; }); return d; };
   const svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " + w + ' ' + h + "' shape-rendering='crispEdges'><path d='" + cellsAt(0, 1) + "' fill='#0d0a07'/>"
-    + (m.rim ? "<path d='" + cellsAt(-1, 0) + "' fill='" + m.rim + "'/>" : '') + "<path d='" + cellsAt(0, 0) + "' fill='" + m.ink + "'/></svg>";
+    + (m.rim ? "<path d='" + cellsAt(-1, 0) + "' fill='" + m.rim + "'/>" : '') + "<path d='" + cellsAt(0, 0, '#') + "' fill='" + m.ink + "'/><path d='" + cellsAt(0, 0, 'x') + "' fill='" + NERVE_FEATURE + "'/></svg>";   /* __THE_NERVE_MATTERS__: the face's features */
   return (NERVE_URL[state] = 'data:image/svg+xml,' + encodeURIComponent(svg));
 }
 function coverOn(v) {
@@ -13986,12 +14124,15 @@ function drawMan(v, tw, th) {
       TENT_MARK.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] === '#') { mkCell(c0 + i * k, r0 + j * k + k, k, k, MK.ink); } });
       TENT_MARK.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] === '#') { mkCell(c0 + i * k, r0 + j * k, k, k, CAMP_MARK); } });
       mkOff(); v._camp = { x: (c0 + k) * MKU / DPR, y: r0 * MKU / DPR, at: now }; }
-    const nm = NERVE_MARK[v.morale];   /* A MAN'S NERVE OVER HIM (FIGHT SCREEN 8): after the marks already right of his bars */
-    if (nm) { mkOn(); const k = Math.max(1, Math.round(h / 46)), c0 = mc(bx + bw + 4) + (!you && v.champion ? 12 * k : 0) + (cc ? 7 * k : 0) + (v.walled ? 7 * k : 0) + (v.staff ? 7 * k : 0), r0 = mc(by - 1);
-      nm.rows.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] === '#') { mkCell(c0 + i * k, r0 + j * k + k, k, k, MK.ink); } });
-      if (nm.rim) nm.rows.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] === '#') { mkCell(c0 + i * k - k, r0 + j * k, k, k, nm.rim); } });   /* the flag's pole and cloth on a red rim */
-      nm.rows.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] === '#') { mkCell(c0 + i * k, r0 + j * k, k, k, nm.ink); } });
-      mkOff(); v._nerve = { state: v.morale, x: (c0 + k) * MKU / DPR, y: r0 * MKU / DPR, at: now }; }
+    const nm = nerveFace(v);   /* A MAN'S NERVE OVER HIM (FIGHT SCREEN 8): after the marks already right of his bars; __THE_NERVE_MATTERS__: a face, every man */
+    if (nm) { if (v._nerveShown !== v.morale) { if (v._nerveShown) v._nerveAt = now; v._nerveShown = v.morale; }
+      const km = Math.max(1, Math.round(h / 46)), k0 = Math.max(2, km), snap = v._nerveAt && now - v._nerveAt < beatMs(), k = snap ? k0 * 2 : k0;   /* a face that just changed: twice the size for a beat; never under two cells a pixel (a whole fight framed on a phone drew it at 7) */
+      const c0 = mc(bx + bw + 4) + (!you && v.champion ? 12 * km : 0) + (cc ? 7 * km : 0) + (v.walled ? 7 * km : 0) + (v.staff ? 7 * km : 0), r0 = mc(by - 1) - (snap ? 3 * k0 : 0);
+      const lit = !nm.off || beatPh(now) < BLINK_ON, ink = lit ? nm.ink : nm.off;   /* Breaking pulses, Fleeing blinks, on the beat */
+      mkOn(); if (nm.dim && !snap) cx.globalAlpha = nm.dim;
+      nm.rows.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] !== '.') { mkCell(c0 + i * k, r0 + j * k + k, k, k, MK.ink); } });   /* the board's ink a cell under it */
+      nm.rows.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] !== '.') { mkCell(c0 + i * k, r0 + j * k, k, k, row[i] === 'x' ? NERVE_FEATURE : ink); } });
+      cx.globalAlpha = 1; mkOff(); v._nerve = { state: v.morale, x: (c0 + k) * MKU / DPR, y: r0 * MKU / DPR, at: now, k: k, snap: !!snap, face: true }; }
     cx.fillStyle = '#9aa6b0'; cx.fillRect(bx, by, bw * Math.max(0, (v.armB + v.armH) / Math.max(1, v.armBMax + v.armHMax)), BAR_PT);
     const hs = healShown(v, now);   /* BESTIARY 5: a heal fills its bar on the beat, the part that came back lit green */
     cx.fillStyle = you ? '#8fae6a' : '#c4553f'; cx.fillRect(bx, by + BAR_PT + 1, bw * Math.max(0, (hs ? hs.hp : v.hp) / v.hpMax), BAR_PT);
@@ -14407,7 +14548,7 @@ function hud() {
   UI.cardId = show.id;   /* the man on the card, for what the phone reads of him off the fight itself (a champion's read: engine/bohemia_champion.js) */
   const fkey = show.id + ':' + show.morale + ':' + FIGHT.onField(show) + ':' + hurtLevel(show) + ':' + (faceCell(show).img ? 1 : 0);   /* THE HURT SHOWS ON HIM: his face again when his blood crosses a line; FIGHT SCREEN 7: and when his face's strip arrives */
   if (UI.faceKey !== fkey) { UI.faceKey = fkey; UI.faceN = (UI.faceN | 0) + 1; drawPortrait(document.getElementById('face').getContext('2d'), show, document.getElementById('face').width); }   /* faceN: every draw counted, so the phone copies the face again exactly when it was drawn again (__NEVER_CHOPPY__) */
-  const nvE = document.getElementById('cnerve'), nvS = NERVE_MARK[show.morale] && FIGHT.onField(show) ? show.morale : '';   /* THE NERVE ON THE CARD (FIGHT SCREEN 9) */
+  const nvE = document.getElementById('cnerve'), nvS = nerveFace(show) && FIGHT.onField(show) ? show.morale : '';   /* THE NERVE ON THE CARD (FIGHT SCREEN 9) */
   if (nvE.dataset.s !== nvS) { nvE.dataset.s = nvS; nvE.hidden = !nvS; nvE.style.backgroundImage = nvS ? 'url("' + nerveUrl(nvS) + '")' : ''; if (nvS) { nvE.setAttribute('aria-label', NERVE_SAYS[nvS]); nvE.title = NERVE_SAYS[nvS]; } }
   /* A NAME FITS THE FIGHT BAR (UI [eyes: the cut name], rule 150, EYES 10/24 item 25: 'OCTAVIO ELLI'): the whole name when
      it fits its plate, else the first name ('EL GUERO' keeps its EL), never a word cut in half */
@@ -14753,7 +14894,7 @@ function sheetPlate(v) {
    THREE's bars, then the fit), the newest copy silently winning; it is one function now, in the same order */
 function drawer(v) {
   const d = document.getElementById('drawer'), fm = FIGHT.fatMax(v), yours = v.side === 'you';
-  const sig = [v.id, v.hp, v.armH, v.armB, Math.round(v.fat), v.morale, v.ammo, v.loaded, v.perks.join(','), v.injuries.length, v.weapon && v.weapon.id, innerWidth, innerHeight, BOTH, UI.sheetPerk || ''].join('|');
+  const sig = [v.id, v.hp, v.armH, v.armB, Math.round(v.fat), v.morale, v.nerveWhy ? v.nerveWhy.why + v.nerveWhy.round : '', v.ammo, v.loaded, v.perks.join(','), v.injuries.length, v.weapon && v.weapon.id, innerWidth, innerHeight, BOTH, UI.sheetPerk || ''].join('|');
   if (UI.sheetSig === sig && d.style.display !== 'none' && d.querySelector('.sh-head')) return;
   const r = function (a, b) { return '<div class="r"><span>' + a + '</span><span>' + b + '</span></div>'; };
   const w = v.weapon, own = w ? (w.of || w) : null, L = own ? FIGHT.wlineOf(w) : {}, tell = sheetTell(v), many = v.perks.length > 4;
@@ -14764,7 +14905,7 @@ function drawer(v) {
       + (tell ? '<span class="sh-tell">' + sheetEsc(tell) + '</span>' : '') + sheetChamp(v) + '</div></div>'
     + '<div class="sh-slip">'
     + r('Health', v.hp + ' / ' + v.hpMax) + r('Armour, head', cbar(v.armH, v.armHMax)) + r('Armour, body', cbar(v.armB, v.armBMax))
-    + r('Fatigue', Math.round(v.fat) + ' / ' + fm) + r('Nerve', v.morale) + r('Melee skill / defence', v.mskill + ' / ' + v.mdef)
+    + r('Fatigue', Math.round(v.fat) + ' / ' + fm) + r('Nerve', (nerveFace(v) ? '<img class="sh-nv" alt="" src="' + nerveUrl(v.morale) + '"> ' : '') + sheetEsc(nerveLine(v))) + r('Melee skill / defence', v.mskill + ' / ' + v.mdef)
     + r('Ranged skill / defence', v.rskill + ' / ' + v.rdef) + r('Initiative', v.initiative) + r('Resolve', v.resolve === null ? '-' : v.resolve)
     + (v.ammo !== null ? r(v.weapon.mag ? 'Rounds left' : 'Throws left', pips(v.ammo, v.weapon.mag || v.ammo)) : '') + (FIGHT.reloadSkill(v.weapon) && !v.weapon.mag ? r('Loaded', v.loaded ? 'yes' : 'no') : '')
     + (v.injuries.length ? r('Hurt', v.injuries.map(function (j) { return j.name; }).join(', ')) : '')
@@ -15153,6 +15294,7 @@ function homeMessage(result) {
   const S = FIGHT.S;
   return { type: 'BOHEMIA_FIGHT_OVER', result: result, reserve: (S.reserve || []).map(function (m) { return m.name; }),   /* rule 378 amended: who waited it out (never in crew) */ arena: S.arena ? (S.arena.id || true) : null,   /* __THE_ARENA__ */ cellsBurned: S.cellsBurned | 0,   /* ARMORY 2: the live wire's cells, taken from the purse by the shell */ withdrew: result === 'withdrew', retreat: !!S.retreat && !UI.wipe, wipe: !!UI.wipe, wipeInfo: UI.wipe || null, rounds: S.round, staff: FIGHT.staffOut(result) /* __THE_STAFF_FIGHT_TOO__ (C8): the camp rides home in its own list, never in crew */, dogs: FIGHT.dogsOut() /* __THE_DOG_ON_HIS_BELT__: each dog let go, whose it was, and whether it fell (gone for good: off his belt) */, crew: S.units.filter(function (v) { return v.side === 'you' && FIGHT.fighter(v); }).map(function (v) { return { name: v.name, level: v.level, xpGained: Math.round(v.xpGained || 0), dead: !!v.dead, perks: v.perks.slice(),
       main: !!v.main, down: !!v.down, laidUpDays: v.laidUp || 0, injury: v.longInjury || null, kills: v.kills | 0, best: v.best || null,   /* WORDS rule 316: his kills and his best foe, for his record */
+      broke: !!v.broke, nerve: v.morale || null,   /* __THE_NERVE_MATTERS__: whether his nerve broke, and where it ended, for his mood (engine/bohemia_mood.js) */
       /* __DAMAGE_STAYS__ (CAMP, rule 226): what he ends with, against his whole numbers, and the pieces he wore, for the next fight */
       look: v.look || null, hp: Math.max(0, Math.round(v.hp || 0)), hpMax: v.hpMax, armH: Math.max(0, Math.round(v.armH || 0)), armHMax: v.armHMax || 0,
       armB: Math.max(0, Math.round(v.armB || 0)), armBMax: v.armBMax || 0, head: v.headRow ? v.headRow.id : null, body: v.bodyRow ? v.bodyRow.id : null }; }),

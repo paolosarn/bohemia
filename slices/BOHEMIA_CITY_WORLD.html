@@ -24055,6 +24055,11 @@ function crewBillNight(){
   try{ if(window.BohemiaBurn){ if(ate && ate.food > 0) BohemiaBurn.used('food', ate.food); if(paid > 0) BohemiaBurn.used('batteries', paid); } }catch(_e){}   /* CAMP EIGHT (rule 564(c)): the night's food and batteries in the ledger of use */
   BILL.last = { day: loopDay(), crew: crew, due: due, food: food, wages: wages, paid: paid, short: due - paid, walked: walked ? walked.name : null, ate: ate, meat: meat };   /* __THE_WAGON__: what the wagon gave */
   window.__BILL_NIGHTS = (window.__BILL_NIGHTS | 0) + 1;
+  /* __THE_NERVE_MATTERS__ (COMBAT FOURTEEN, VAMILY rule 591(e)): the night moves every man's mood (engine/bohemia_mood.js, the shell's): back
+     toward Content a little, up for a night paid, down hard for one unpaid or hungry; a full chest (rule 590) when ECONOMY hands its step */
+  try{ var BMo = window.BohemiaMood || (window.parent && window.parent !== window ? window.parent.BohemiaMood : null), menMo = crewMen() || [];
+    if(BMo && BMo.night) BMo.night({ names: menMo.map(function(m){ return { name: m && m.name, main: !!(m && m.main) }; }), paid: due - paid <= 0, hungry: paid < food,
+      chest: (typeof window.__CHEST_STEP === 'function' ? window.__CHEST_STEP() : 0) | 0, day: loopDay() }); }catch(_e){}
   try{ setTimeout(function(){ saveNow('night'); }, 0); }catch(_e){}   /* __THE_SAVE_REMEMBERS__: the night */
   try{ if(typeof DAY !== 'undefined' && DAY.happened) DAY.happened(walked ? (walked.name + ' walked: no batteries for food.') : ('The crew ate: ' + BohemiaMoneyWords.bat(paid) + '.'), 'bill'); }catch(_e){}   /* draft:true */
   try{ if(meat && meat.line && typeof DAY !== 'undefined' && DAY.happened) DAY.happened(meat.line, 'bill'); }catch(_e){}   /* CAMP EIGHT: the meat went first, said */

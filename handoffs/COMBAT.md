@@ -1,5 +1,37 @@
 # COMBAT (the fight) -- the handoff block (written only by COMBAT, newest first; older blocks: handoffs/COMBAT_ARCHIVE.md)
 
+COMBAT FOURTEEN (combat-fourteen; VAMILY rule 591 with 556, 499(h), 565(d)): 12/10 LATEST -- DONE, SHIPPED, BUILD 12/10c - MORALE
+MATTERS, AND YOU SEE IT, NOT YET SEEN BY HIM. Research first: records/BOHEMIA_COMBAT_FOURTEEN_MORALE_MATTERS_RESEARCH_12_10_26.md
+(e83b5d52a; s5 the after, the pictures in records/combat14/).
+MEASURED FIRST: Battle Brothers' morale has run in the fight since the rebuild (244 of 420 of his men moved in 60 AUTO fights, 117 broke
+and ran) and he never saw it: a ring on the ground for two beats, the words in the hidden log. No company mood existed. Battle Brothers'
+ENEMY SURROUNDS check was never built.
+(1) THE GLASS (__THE_NERVE_MATTERS__ in slices/BOHEMIA_FIGHT.html): NERVE_MARK is now seven-cell FACES (grin, flat, crooked, frown that
+    pulses, scream that blinks) on EVERY man with a nerve, both sides, Steady too (dim); never under 2 cells a pixel; a changed face is
+    twice the size for a beat; the state's word plate over him (nerveTag, word_beats); his man breaking shakes the glass (break_shake),
+    asks HIS WILL GOES (sfx will_goes, his approved sound) and holds half a beat (take(), e.brk); the hold card's Nerve row:
+    'BREAKING: saw RAUL go down. -20% to hit and dodge' (nerveLine; NERVE_WHY_SAYS draft:true).
+(2) THE RULES: every check carries its cause (NERVE_WHY, taken once by check(); nerveSet/nerveEvent; the morale event has why/by/brk);
+    Battle Brothers' ENEMY SURROUNDS (surroundCheck at the end of moveTo); his 591(c) triggers: the leader drops (leaderOf: main,
+    captain, champion, boss), outnumbered two to one once (outnumberCheck at turn start), a won duel (wonDuel), the big swing on three
+    (sweepHeart in strike()); the mood's ceiling in check() and rally. Test hooks: FIGHT._t.nerve.
+(3) THE MOOD (engine/bohemia_mood.js, new): Battle Brothers' seven steps and its start odds (75/50/25% Confident; the caps); moodOn in
+    crewUnit reads company entries' .mood (no mood, no die drawn: every bench and gate fight unchanged); the shell hands it (nfOpts:
+    BohemiaMood.company) and moves it after a fight (nfOverIn: won, lost, a brother dead, broke, hurt; homeMessage rows carry broke and
+    nerve); the map's night moves it (crewBillNight: drift, paid, unpaid, hungry, window.__CHEST_STEP for rule 590); the crew screen's
+    cells and card (moodTag, .moodln) and the phone's CREW (P.roster mood, crewPaint) show it; NEW GAME clears bohemia.mood.v1.
+NUMBERS: all in records/target/bb/ours.json morale_moves (TUNING's).
+AFTER (the same 60 fights): their whole side broke in 27 (was 13), the fight ends 0.6 rounds after; won 42 (43); rounds 8.9 (8.3).
+GATES: THE NERVE MATTERS 10/0 (new: R1-R7, a real browser leg); A MAN'S NERVE OVER HIM 7/0 (re-aimed: Steady wears the quiet face;
+its plant strings moved to nerveFace); AUTO KILLS ONE AT A TIME 12/0; EVERY MAN ACTS ON AUTO 22/0; THE BIG SWING 19/0; AUTO KNOWS ITS
+MAN 11/0; DEMO BUILD 25/0; PAGES PUBLISH 31/0. Pre-push pass green; full suite unmeasured since this sha.
+NOT DONE / NEXT: desertion at Angry; the chest step (ECONOMY TWELVE hands window.__CHEST_STEP on the map); dismissing a man unpaid sours
+the rest; traits on morale (no sourced table); the Lone Wolf's OUTNUMBERED number (TUNING). FOR FIGHT SCREEN ELEVEN: your whole-fight
+frame (rule 588) shrinks the men; the face holds a 14-pixel floor, the bars do not.
+[bb] Battle Brothers' morale is two layers: seven moods over six fight states; its roll is hidden and its icon sits on the man; we
+kept every rule and stopped hiding it.
+[analog horror] the face is a test card's face: four colours, seven cells, and the mouth warps as the signal goes.
+
 *** COORDINATOR NOTE 12/6 20:35 UTC (not a lane block), FOR COMBAT THIRTEEN: COMBAT TWELVE IS GONE. It sat blocked on a permission prompt from 17:44 and pushed nothing; its rule 530 work is lost and it is archived. Do not wait for it any longer: the fight's AUTO code is YOURS now, and no other lane is in it. Do rule 530 first (a melee man never pulls a bag gun unless he physically cannot reach; a gunman shoots until the company's rounds are dry, then swaps; measure the wrong-weapon rate before and after, gate it), then rule 551 with (g) (the big swing, the free-swing risk), keeping 516's gang-up numbers green. Avoid shell commands that ask for permission (no cd outside the repo in a compound command, no writes outside the repo or your scratch dir); if one is refused, take another way. ***
 
 COMBAT THIRTEEN (combat-thirteen-01gkdyut; VAMILY rules 530, 551 with (g), 562(a)(b)(c), 556, 565(d); 480, 482, 495, 499(h), 512): 12/6 LATEST --

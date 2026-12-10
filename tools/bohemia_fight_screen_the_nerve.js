@@ -21,10 +21,10 @@ fs.mkdirSync(OUT, { recursive: true });
 const { open } = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), a.join(' '));
 const serve = {};
-if (process.env.NERVE_PLANT) { const src = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_FIGHT.html'), 'utf8'), a = 'const nm = NERVE_MARK[v.morale];';
+if (process.env.NERVE_PLANT) { const src = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_FIGHT.html'), 'utf8'), a = 'const nm = nerveFace(v);';
   if (src.indexOf(a) < 0) throw new Error('NERVE_PLANT: the fight no longer carries its line'); const o = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'nerveplant-')), 'BOHEMIA_FIGHT.html');
   fs.writeFileSync(o, src.replace(a, 'const nm = null;')); serve['/slices/BOHEMIA_FIGHT.html'] = o; }
-if (process.env.CARD_PLANT) { const src = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_FIGHT.html'), 'utf8'), a = "nvS = NERVE_MARK[show.morale] && FIGHT.onField(show) ? show.morale : '';";
+if (process.env.CARD_PLANT) { const src = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_FIGHT.html'), 'utf8'), a = "nvS = nerveFace(show) && FIGHT.onField(show) ? show.morale : '';";
   if (src.indexOf(a) < 0) throw new Error('CARD_PLANT: the fight no longer carries its card line'); const o = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cardplant-')), 'BOHEMIA_FIGHT.html');
   fs.writeFileSync(o, src.replace(a, "nvS = '';")); serve['/slices/BOHEMIA_FIGHT.html'] = o; }
 const STATES = ['Steady', 'Confident', 'Wavering', 'Breaking', 'Fleeing'];
@@ -88,7 +88,10 @@ const SIX = ['YOU', 'DESI', 'RAUL', 'LUPE', 'CHUY', 'TEO'].map((n, i) => ({ back
       const f = (now) => { n.frames++;
         FIGHT.S.units.forEach(v => { if (!FIGHT.onField(v) || !v._bar || now - v._bar.at > 60) return;   /* drawn this frame with its bars */
           const m = v._nerve && now - v._nerve.at <= 60 ? v._nerve.state : null;
-          if (v.morale === 'Steady' || v.morale === 'Unbreakable') { n.steady++; if (m) bad.push([Math.round(now - t0), v.id, v.morale, m]); }
+          /* COMBAT FOURTEEN (rule 591(c), newest wins): a Steady man wears the quiet face too; a man with no nerve (immune) none */
+          const none = v.morale === 'Unbreakable' || v.resolve === null || v.resolve === undefined || (v.immune && v.immune.indexOf('Morale') >= 0) || v.decoy || v.dog;
+          if (none) { if (m) bad.push([Math.round(now - t0), v.id, v.morale, m]); }
+          else if (v.morale === 'Steady') { n.steady++; if (m !== 'Steady') bad.push([Math.round(now - t0), v.id, v.morale, m]); }
           else { n.marked++; n.states[v.morale] = (n.states[v.morale] | 0) + 1; if (m !== v.morale) bad.push([Math.round(now - t0), v.id, v.morale, m]); } });
         if (now - t0 < 40000 && !FIGHT.S.over) requestAnimationFrame(f); else res({ n, bad: bad.slice(0, 40), badN: bad.length, over: FIGHT.S.over }); };
       requestAnimationFrame(f); }));

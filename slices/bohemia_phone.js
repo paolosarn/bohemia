@@ -374,7 +374,8 @@
        says it, so the camp under the screen keeps his slots and him and fewer words */
     var cq = function (q) { var e = document.querySelector('#card ' + q); return e ? String(e.firstChild && e.firstChild.nodeType === 3 ? e.firstChild.nodeValue : e.textContent || '').replace(/\s+/g, ' ').trim() : ''; };
     var xi = document.querySelector('#card .xpbar i'), tr = cq('.trait');
-    var man = { name: cq('.nm'), sub: cq('.sub'), tally: cq('.ktally'), trait: tr ? tr.split(/\s{2,}/)[0] : '', xp: xi ? (parseFloat(xi.style.width) || 0) / 100 : null };
+    var mi = document.querySelector('#card .moodln img');   /* __THE_NERVE_MATTERS__ (COMBAT FOURTEEN, rule 591): his mood, the card's own line and face */
+    var man = { name: cq('.nm'), sub: cq('.sub'), tally: cq('.ktally'), trait: tr ? tr.split(/\s{2,}/)[0] : '', xp: xi ? (parseFloat(xi.style.width) || 0) / 100 : null, mood: cq('.moodln span'), moodImg: mi ? mi.src : '' };
     return { man: man, title: ti ? String(ti.textContent || '').replace(/\s+/g, ' ').trim() : '', n: n ? String(n.textContent || '').trim() : '',
       tabs: rosterButtons(t).map(function (b, i) { return { i: i, t: String(b.textContent || '').replace(/\s+/g, ' ').trim(), on: b.classList.contains('on'), perk: b.id === 'pick' || b.classList.contains('perk'), off: !!b.disabled, view: b.dataset.view || null }; }) };
   };
@@ -1962,7 +1963,9 @@
     var cp = H.el.querySelector('.crewp'); cp.querySelector('.cph b').textContent = m[1] || 'YOUR COMPANY'; cp.querySelector('.cph em').textContent = m[2] || ''; cp.querySelector('.cph span').textContent = o.n || '';
     var mn = o.man || {}, cm = cp.querySelector('.cman');   /* UI 7 (rule 369): who is picked, on the phone */
     if (cm) { cm.style.display = mn.name ? '' : 'none'; cm.querySelector('b').textContent = mn.name || ''; cm.querySelector('em').textContent = mn.sub || '';
-      cm.querySelector('span').textContent = [mn.trait, mn.tally].filter(Boolean).join('  ');
+      cm.querySelector('span').textContent = [mn.mood, mn.trait, mn.tally].filter(Boolean).join('  ');
+      var cmi = cm.querySelector('img.mood'); if (!cmi && mn.moodImg) { cmi = document.createElement('img'); cmi.className = 'mood'; cmi.alt = ''; cmi.style.cssText = 'width:12px;height:14px;image-rendering:pixelated;vertical-align:-2px;margin-right:4px'; cm.querySelector('b').parentNode.insertBefore(cmi, cm.querySelector('b')); }
+      if (cmi) { cmi.style.display = mn.moodImg ? '' : 'none'; if (mn.moodImg && cmi.src !== mn.moodImg) cmi.src = mn.moodImg; }   /* __THE_NERVE_MATTERS__: his mood's face by his name */
       var xb = cm.querySelector('s'); xb.style.display = mn.xp == null ? 'none' : ''; xb.querySelector('i').style.width = Math.round(Math.max(0, Math.min(1, mn.xp || 0)) * 100) + '%'; }
     var tb = cp.querySelector('.ctabs'); tb.textContent = '';
     o.tabs.forEach(function (t) { var b = el('button', (t.on ? 'on' : '') + (t.perk ? ' perk' : '') + (t.view ? ' view' : '')); b.type = 'button'; b.dataset.i = t.i; b.disabled = t.off; b.textContent = t.t; b.setAttribute('aria-label', t.t.toLowerCase()); tb.appendChild(b); });

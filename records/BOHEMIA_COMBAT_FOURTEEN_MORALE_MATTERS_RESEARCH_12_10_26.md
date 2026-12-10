@@ -130,7 +130,7 @@ THE MOOD (company):
    Wavering (starts Wavering), Angry at Breaking (starts Breaking). Battle Brothers' numbers exactly.
 7. What moves it (drafts, ours.json morale_moves.mood, TUNING's): a fight won +8 (+4 more if he killed), a fight lost or fled -8,
    a brother killed in the fight -10 to every man who stood in it (-5 to the men in camp), he broke or fled in the fight -4, hurt
-   (an injury that stays) -5, a night paid +1, a night unpaid -10, a night hungry -8, a full chest (rule 590's steps) +1 a night;
+   (an injury that stays) -5, a night paid +1, a night unpaid -6, a night hungry -5 (three broke nights take a Content man to Disgruntled), a full chest (rule 590's steps) +1 a night;
    every night it drifts 10% of the way back to 50.
 8. Shown: a face by his name on the crew screen, the step and the last two reasons on hold.
 
@@ -142,3 +142,45 @@ every survivor's mood rose; the probe's counts after the build.
 
 [bb] Battle Brothers' morale is two layers, seven moods over six fight states; the roll is hidden and the icon is on the man.
 [analog horror] the face is a tape's test card face: four colours, seven cells, a mouth that warps as the signal goes.
+
+## 5. BUILT (BUILD 12/10c - MORALE MATTERS, AND YOU SEE IT), AND MEASURED AFTER
+
+The same 60 fights (`node tools/bohemia_combat_fourteen_morale_probe_12_10_26.js --n 60`; before records/BOHEMIA_COMBAT_FOURTEEN_MORALE_BEFORE_12_10_26.json,
+after records/BOHEMIA_COMBAT_FOURTEEN_MORALE_AFTER_12_10_26.json):
+
+| | before | after |
+|---|---|---|
+| fights where their whole side broke | 13 of 60 | 27 of 60 |
+| rounds from their break to the end | - | 0.6 |
+| won | 43 | 42 (the same within the dice) |
+| rounds a fight | 8.3 | 8.9 |
+| his men whose nerve moved | 244 of 420 | 273 of 420 |
+| a change with no cause on it | every one | none |
+
+The causes after (his side / theirs): a big hit 89 / 229, a friend down 156 / 132, a friend running 103 / 32, SURROUNDED 169 / 82
+(Battle Brothers' row, new), outnumbered 37 / 33, a kill 45 / 31, seeing a kill 64 / 86, their leader down 7 / 15, a won duel 8 / 8,
+the edge 123. His men break more too (Fleeing 117 -> 216): being surrounded now counts, as in Battle Brothers.
+
+MOOD SETS THE START (the same first 30 fights): every man Euphoric: 156 of 210 start Confident (74%, Battle Brothers' 75%); every man
+Angry: all 210 start Breaking, the company wins 16 of 30 against 23 at Content and the fights run 11.1 rounds against 8.2.
+
+WHAT HE SEES (pictures, real fight page): records/combat14/COMBAT14_THE_FACES_LAPTOP_12_10.webp (a face over every man, both sides, every
+state), COMBAT14_THE_FACES_PHONE_12_10.webp (the whole fight framed on a phone: the faces never under 14 pixels),
+COMBAT14_HIS_MAN_BREAKS_LAPTOP_12_10.webp (BREAKING over him, his face twice the size for a beat, the glass shakes, HIS WILL GOES),
+COMBAT14_THE_CARD_ON_HOLD_PHONE_12_10.webp ('Nerve [face] BREAKING: ... -20% to hit and dodge').
+
+WHERE IT LIVES: slices/BOHEMIA_FIGHT.html __THE_NERVE_MATTERS__ (the rules: NERVE_WHY, nerveSet, leaderOf, wonDuel, surroundCheck,
+outnumberCheck, sweepHeart, moodOn; the glass: NERVE_MARK faces, nerveTag, nerveLine on the hold card, the break's shake and sound);
+engine/bohemia_mood.js (the company's mood); the shell hands it in (nfOpts) and moves it after a fight (nfOverIn); the map's night
+(crewBillNight) moves it; the crew screen's cells and card and the phone's CREW show it; NEW GAME clears it. Every number:
+records/target/bb/ours.json morale_moves.
+
+GATES: THE NERVE MATTERS 10/0 (new); A MAN'S NERVE OVER HIM 7/0 (re-aimed: a Steady man wears the quiet face, rule 591 newest);
+AUTO KILLS ONE AT A TIME 12/0; EVERY MAN ACTS ON AUTO 22/0; THE BIG SWING 19/0; AUTO KNOWS ITS MAN 11/0; DEMO BUILD 25/0;
+PAGES PUBLISH 31/0.
+
+NOT DONE, NAMED: (1) desertion at Angry (Battle Brothers' own end of the mood) is not built: an angry man stays; CAMP's or PEOPLE's
+call with words. (2) The full chest (rule 590) lifts mood only when ECONOMY hands window.__CHEST_STEP() on the map; until then it is
+0. (3) Dismissing a man unpaid does not yet sour the rest (Battle Brothers does); a line for the crew screen's DISMISS. (4) Traits
+(Brave, Craven, Optimist...) do not move morale or mood yet: no sourced trait table in the repo. (5) His Lone Wolf alone against
+seven checks OUTNUMBERED once at the start (+10): TUNING may want the lone wolf's own number.
