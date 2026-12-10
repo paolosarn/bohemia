@@ -1,0 +1,2914 @@
+{
+ "summary": {
+  "fights": 60,
+  "won": 43,
+  "rounds_mean": 8.3,
+  "hits": 2387,
+  "hits_15_or_more": 1002,
+  "our_men": 420,
+  "our_men_whose_morale_ever_moved": 244,
+  "our_moves": {
+   "Wavering": 171,
+   "Confident": 99,
+   "Breaking": 169,
+   "Steady": 51,
+   "Fleeing": 117
+  },
+  "our_rallies": 11,
+  "our_turns": 7193,
+  "our_turns_off_steady": 2265,
+  "our_men_fled": 0,
+  "ours_started_confident": 0,
+  "their_men": 455,
+  "their_men_whose_morale_ever_moved": 301,
+  "their_moves": {
+   "Wavering": 230,
+   "Breaking": 119,
+   "Confident": 103,
+   "Steady": 49,
+   "Fleeing": 49
+  },
+  "their_rallies": 6,
+  "their_turns": 6815,
+  "their_turns_off_steady": 2504,
+  "their_men_fled": 7,
+  "fights_where_they_all_broke": 13,
+  "fights_ended_with_theirs_fleeing": 0
+ },
+ "fights": [
+  {
+   "k": 0,
+   "faction": "brigands",
+   "n": 3,
+   "them": 1,
+   "moves": {
+    "you": {
+     "Wavering": 1
+    },
+    "them": {
+     "Wavering": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 3,
+   "hits15": 3,
+   "manTurns": {
+    "you": 8,
+    "them": 3
+   },
+   "offSteady": {
+    "you": 0,
+    "them": 3
+   },
+   "everMoved": {
+    "you": 1,
+    "them": 1
+   },
+   "men": {
+    "you": 3,
+    "them": 1
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 2,
+   "endedOnNerve": false
+  },
+  {
+   "k": 1,
+   "faction": "brigands",
+   "n": 6,
+   "them": 3,
+   "moves": {
+    "you": {
+     "Confident": 1
+    },
+    "them": {
+     "Wavering": 3,
+     "Breaking": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 7,
+   "hits15": 7,
+   "manTurns": {
+    "you": 41,
+    "them": 8
+   },
+   "offSteady": {
+    "you": 0,
+    "them": 3
+   },
+   "everMoved": {
+    "you": 1,
+    "them": 3
+   },
+   "men": {
+    "you": 6,
+    "them": 3
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 3,
+   "endedOnNerve": false
+  },
+  {
+   "k": 2,
+   "faction": "kids",
+   "n": 12,
+   "them": 6,
+   "moves": {
+    "you": {
+     "Wavering": 5,
+     "Breaking": 1,
+     "Steady": 2,
+     "Confident": 1
+    },
+    "them": {
+     "Confident": 1,
+     "Wavering": 2,
+     "Steady": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 22,
+   "hits15": 11,
+   "manTurns": {
+    "you": 147,
+    "them": 46
+   },
+   "offSteady": {
+    "you": 30,
+    "them": 5
+   },
+   "everMoved": {
+    "you": 6,
+    "them": 3
+   },
+   "men": {
+    "you": 12,
+    "them": 4
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 5,
+   "endedOnNerve": false
+  },
+  {
+   "k": 3,
+   "faction": "machines",
+   "n": 3,
+   "them": 3,
+   "moves": {
+    "you": {},
+    "them": {}
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 1,
+   "hits15": 1,
+   "manTurns": {
+    "you": 2,
+    "them": 2
+   },
+   "offSteady": {
+    "you": 0,
+    "them": 0
+   },
+   "everMoved": {
+    "you": 0,
+    "them": 0
+   },
+   "men": {
+    "you": 3,
+    "them": 3
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 1,
+   "endedOnNerve": false
+  },
+  {
+   "k": 4,
+   "faction": "heavies",
+   "n": 6,
+   "them": 7,
+   "moves": {
+    "you": {
+     "Wavering": 3,
+     "Steady": 1,
+     "Confident": 2
+    },
+    "them": {
+     "Wavering": 4,
+     "Breaking": 4,
+     "Fleeing": 2
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 1
+   },
+   "hits": 66,
+   "hits15": 23,
+   "manTurns": {
+    "you": 194,
+    "them": 88
+   },
+   "offSteady": {
+    "you": 40,
+    "them": 43
+   },
+   "everMoved": {
+    "you": 4,
+    "them": 3
+   },
+   "men": {
+    "you": 6,
+    "them": 4
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 1,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 13,
+   "endedOnNerve": false
+  },
+  {
+   "k": 5,
+   "faction": "brigands",
+   "n": 12,
+   "them": 8,
+   "moves": {
+    "you": {
+     "Confident": 5,
+     "Wavering": 5,
+     "Breaking": 1,
+     "Steady": 3
+    },
+    "them": {
+     "Wavering": 5,
+     "Breaking": 3,
+     "Confident": 2,
+     "Steady": 2,
+     "Fleeing": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 34,
+   "hits15": 24,
+   "manTurns": {
+    "you": 197,
+    "them": 63
+   },
+   "offSteady": {
+    "you": 109,
+    "them": 21
+   },
+   "everMoved": {
+    "you": 10,
+    "them": 6
+   },
+   "men": {
+    "you": 12,
+    "them": 8
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 1,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 7,
+   "endedOnNerve": false
+  },
+  {
+   "k": 6,
+   "faction": "brigands",
+   "n": 3,
+   "them": 6,
+   "moves": {
+    "you": {
+     "Wavering": 1,
+     "Breaking": 1,
+     "Fleeing": 1
+    },
+    "them": {
+     "Wavering": 2,
+     "Confident": 3,
+     "Breaking": 1,
+     "Steady": 2,
+     "Fleeing": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 33,
+   "hits15": 11,
+   "manTurns": {
+    "you": 52,
+    "them": 136
+   },
+   "offSteady": {
+    "you": 1,
+    "them": 34
+   },
+   "everMoved": {
+    "you": 1,
+    "them": 5
+   },
+   "men": {
+    "you": 3,
+    "them": 6
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "lost",
+   "rounds": 9,
+   "endedOnNerve": false
+  },
+  {
+   "k": 7,
+   "faction": "kids",
+   "n": 6,
+   "them": 10,
+   "moves": {
+    "you": {
+     "Wavering": 7,
+     "Breaking": 39,
+     "Fleeing": 33,
+     "Confident": 1,
+     "Steady": 2
+    },
+    "them": {
+     "Wavering": 7,
+     "Breaking": 5,
+     "Confident": 1,
+     "Steady": 2
+    }
+   },
+   "rallies": {
+    "you": 3,
+    "them": 0
+   },
+   "hits": 68,
+   "hits15": 22,
+   "manTurns": {
+    "you": 259,
+    "them": 276
+   },
+   "offSteady": {
+    "you": 213,
+    "them": 121
+   },
+   "everMoved": {
+    "you": 6,
+    "them": 8
+   },
+   "men": {
+    "you": 6,
+    "them": 9
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 23,
+   "endedOnNerve": false
+  },
+  {
+   "k": 8,
+   "faction": "machines",
+   "n": 12,
+   "them": 10,
+   "moves": {
+    "you": {
+     "Confident": 4
+    },
+    "them": {
+     "Wavering": 2
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 27,
+   "hits15": 17,
+   "manTurns": {
+    "you": 205,
+    "them": 60
+   },
+   "offSteady": {
+    "you": 31,
+    "them": 6
+   },
+   "everMoved": {
+    "you": 4,
+    "them": 2
+   },
+   "men": {
+    "you": 12,
+    "them": 10
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 7,
+   "endedOnNerve": false
+  },
+  {
+   "k": 9,
+   "faction": "heavies",
+   "n": 3,
+   "them": 2,
+   "moves": {
+    "you": {},
+    "them": {
+     "Wavering": 1,
+     "Breaking": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 5,
+   "hits15": 5,
+   "manTurns": {
+    "you": 17,
+    "them": 6
+   },
+   "offSteady": {
+    "you": 0,
+    "them": 3
+   },
+   "everMoved": {
+    "you": 0,
+    "them": 1
+   },
+   "men": {
+    "you": 3,
+    "them": 1
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 2,
+   "endedOnNerve": false
+  },
+  {
+   "k": 10,
+   "faction": "brigands",
+   "n": 6,
+   "them": 4,
+   "moves": {
+    "you": {
+     "Wavering": 1,
+     "Confident": 3,
+     "Steady": 1
+    },
+    "them": {
+     "Wavering": 4,
+     "Breaking": 2
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 14,
+   "hits15": 10,
+   "manTurns": {
+    "you": 57,
+    "them": 26
+   },
+   "offSteady": {
+    "you": 5,
+    "them": 8
+   },
+   "everMoved": {
+    "you": 4,
+    "them": 4
+   },
+   "men": {
+    "you": 6,
+    "them": 4
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 4,
+   "endedOnNerve": false
+  },
+  {
+   "k": 11,
+   "faction": "brigands",
+   "n": 12,
+   "them": 8,
+   "moves": {
+    "you": {
+     "Wavering": 9,
+     "Breaking": 3,
+     "Fleeing": 1,
+     "Steady": 1
+    },
+    "them": {
+     "Wavering": 8,
+     "Breaking": 5,
+     "Fleeing": 2
+    }
+   },
+   "rallies": {
+    "you": 1,
+    "them": 0
+   },
+   "hits": 39,
+   "hits15": 29,
+   "manTurns": {
+    "you": 190,
+    "them": 80
+   },
+   "offSteady": {
+    "you": 65,
+    "them": 29
+   },
+   "everMoved": {
+    "you": 8,
+    "them": 8
+   },
+   "men": {
+    "you": 12,
+    "them": 8
+   },
+   "fled": {
+    "you": 0,
+    "them": 1
+   },
+   "allflee": 1,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 7,
+   "endedOnNerve": false
+  },
+  {
+   "k": 12,
+   "faction": "kids",
+   "n": 3,
+   "them": 4,
+   "moves": {
+    "you": {
+     "Wavering": 1,
+     "Confident": 2
+    },
+    "them": {
+     "Confident": 2,
+     "Steady": 1,
+     "Wavering": 2,
+     "Breaking": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 20,
+   "hits15": 9,
+   "manTurns": {
+    "you": 75,
+    "them": 72
+   },
+   "offSteady": {
+    "you": 32,
+    "them": 33
+   },
+   "everMoved": {
+    "you": 3,
+    "them": 3
+   },
+   "men": {
+    "you": 3,
+    "them": 3
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 1,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 13,
+   "endedOnNerve": false
+  },
+  {
+   "k": 13,
+   "faction": "machines",
+   "n": 6,
+   "them": 9,
+   "moves": {
+    "you": {
+     "Confident": 1
+    },
+    "them": {
+     "Wavering": 2
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 23,
+   "hits15": 14,
+   "manTurns": {
+    "you": 99,
+    "them": 58
+   },
+   "offSteady": {
+    "you": 0,
+    "them": 3
+   },
+   "everMoved": {
+    "you": 1,
+    "them": 2
+   },
+   "men": {
+    "you": 6,
+    "them": 8
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 6,
+   "endedOnNerve": false
+  },
+  {
+   "k": 14,
+   "faction": "heavies",
+   "n": 12,
+   "them": 13,
+   "moves": {
+    "you": {
+     "Wavering": 5,
+     "Confident": 2,
+     "Steady": 1,
+     "Breaking": 1
+    },
+    "them": {
+     "Confident": 3,
+     "Steady": 4,
+     "Wavering": 4,
+     "Breaking": 2,
+     "Fleeing": 2
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 131,
+   "hits15": 42,
+   "manTurns": {
+    "you": 377,
+    "them": 151
+   },
+   "offSteady": {
+    "you": 142,
+    "them": 48
+   },
+   "everMoved": {
+    "you": 6,
+    "them": 5
+   },
+   "men": {
+    "you": 12,
+    "them": 7
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 15,
+   "endedOnNerve": false
+  },
+  {
+   "k": 15,
+   "faction": "brigands",
+   "n": 3,
+   "them": 10,
+   "moves": {
+    "you": {
+     "Wavering": 2,
+     "Breaking": 1
+    },
+    "them": {
+     "Confident": 7
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 31,
+   "hits15": 6,
+   "manTurns": {
+    "you": 33,
+    "them": 180
+   },
+   "offSteady": {
+    "you": 11,
+    "them": 38
+   },
+   "everMoved": {
+    "you": 2,
+    "them": 7
+   },
+   "men": {
+    "you": 3,
+    "them": 10
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "lost",
+   "rounds": 7,
+   "endedOnNerve": false
+  },
+  {
+   "k": 16,
+   "faction": "brigands",
+   "n": 6,
+   "them": 13,
+   "moves": {
+    "you": {
+     "Wavering": 4,
+     "Confident": 1,
+     "Breaking": 6,
+     "Steady": 1,
+     "Fleeing": 4
+    },
+    "them": {
+     "Wavering": 6,
+     "Breaking": 4,
+     "Confident": 9,
+     "Steady": 2
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 80,
+   "hits15": 16,
+   "manTurns": {
+    "you": 87,
+    "them": 262
+   },
+   "offSteady": {
+    "you": 42,
+    "them": 164
+   },
+   "everMoved": {
+    "you": 5,
+    "them": 12
+   },
+   "men": {
+    "you": 6,
+    "them": 13
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "lost",
+   "rounds": 9,
+   "endedOnNerve": false
+  },
+  {
+   "k": 17,
+   "faction": "kids",
+   "n": 12,
+   "them": 13,
+   "moves": {
+    "you": {
+     "Confident": 3
+    },
+    "them": {
+     "Wavering": 6,
+     "Confident": 1,
+     "Breaking": 3,
+     "Fleeing": 2
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 48,
+   "hits15": 20,
+   "manTurns": {
+    "you": 255,
+    "them": 175
+   },
+   "offSteady": {
+    "you": 6,
+    "them": 49
+   },
+   "everMoved": {
+    "you": 3,
+    "them": 7
+   },
+   "men": {
+    "you": 12,
+    "them": 11
+   },
+   "fled": {
+    "you": 0,
+    "them": 1
+   },
+   "allflee": 1,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 8,
+   "endedOnNerve": false
+  },
+  {
+   "k": 18,
+   "faction": "machines",
+   "n": 3,
+   "them": 2,
+   "moves": {
+    "you": {},
+    "them": {}
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 5,
+   "hits15": 2,
+   "manTurns": {
+    "you": 20,
+    "them": 11
+   },
+   "offSteady": {
+    "you": 0,
+    "them": 0
+   },
+   "everMoved": {
+    "you": 0,
+    "them": 0
+   },
+   "men": {
+    "you": 3,
+    "them": 2
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 3,
+   "endedOnNerve": false
+  },
+  {
+   "k": 19,
+   "faction": "heavies",
+   "n": 6,
+   "them": 5,
+   "moves": {
+    "you": {
+     "Wavering": 5,
+     "Breaking": 2,
+     "Fleeing": 1
+    },
+    "them": {
+     "Wavering": 1,
+     "Confident": 2,
+     "Breaking": 1,
+     "Fleeing": 1,
+     "Steady": 2
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 18,
+   "hits15": 12,
+   "manTurns": {
+    "you": 68,
+    "them": 26
+   },
+   "offSteady": {
+    "you": 18,
+    "them": 12
+   },
+   "everMoved": {
+    "you": 5,
+    "them": 2
+   },
+   "men": {
+    "you": 6,
+    "them": 2
+   },
+   "fled": {
+    "you": 0,
+    "them": 1
+   },
+   "allflee": 1,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 5,
+   "endedOnNerve": false
+  },
+  {
+   "k": 20,
+   "faction": "brigands",
+   "n": 12,
+   "them": 10,
+   "moves": {
+    "you": {
+     "Wavering": 3,
+     "Breaking": 1,
+     "Confident": 2
+    },
+    "them": {
+     "Wavering": 7,
+     "Breaking": 5,
+     "Fleeing": 3
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 1
+   },
+   "hits": 27,
+   "hits15": 21,
+   "manTurns": {
+    "you": 182,
+    "them": 59
+   },
+   "offSteady": {
+    "you": 32,
+    "them": 34
+   },
+   "everMoved": {
+    "you": 5,
+    "them": 7
+   },
+   "men": {
+    "you": 12,
+    "them": 10
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 1,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 7,
+   "endedOnNerve": false
+  },
+  {
+   "k": 21,
+   "faction": "brigands",
+   "n": 3,
+   "them": 6,
+   "moves": {
+    "you": {
+     "Wavering": 1,
+     "Steady": 1,
+     "Confident": 3
+    },
+    "them": {
+     "Wavering": 6,
+     "Breaking": 4,
+     "Fleeing": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 21,
+   "hits15": 14,
+   "manTurns": {
+    "you": 92,
+    "them": 99
+   },
+   "offSteady": {
+    "you": 39,
+    "them": 42
+   },
+   "everMoved": {
+    "you": 3,
+    "them": 6
+   },
+   "men": {
+    "you": 3,
+    "them": 6
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 11,
+   "endedOnNerve": false
+  },
+  {
+   "k": 22,
+   "faction": "kids",
+   "n": 6,
+   "them": 14,
+   "moves": {
+    "you": {
+     "Wavering": 2,
+     "Breaking": 2,
+     "Fleeing": 1,
+     "Confident": 3,
+     "Steady": 2
+    },
+    "them": {
+     "Wavering": 11,
+     "Breaking": 6,
+     "Fleeing": 3,
+     "Steady": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 46,
+   "hits15": 23,
+   "manTurns": {
+    "you": 132,
+    "them": 168
+   },
+   "offSteady": {
+    "you": 44,
+    "them": 82
+   },
+   "everMoved": {
+    "you": 4,
+    "them": 10
+   },
+   "men": {
+    "you": 6,
+    "them": 10
+   },
+   "fled": {
+    "you": 0,
+    "them": 1
+   },
+   "allflee": 1,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 10,
+   "endedOnNerve": false
+  },
+  {
+   "k": 23,
+   "faction": "machines",
+   "n": 12,
+   "them": 16,
+   "moves": {
+    "you": {},
+    "them": {
+     "Wavering": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 5,
+   "hits15": 5,
+   "manTurns": {
+    "you": 39,
+    "them": 27
+   },
+   "offSteady": {
+    "you": 0,
+    "them": 0
+   },
+   "everMoved": {
+    "you": 0,
+    "them": 1
+   },
+   "men": {
+    "you": 12,
+    "them": 14
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 2,
+   "endedOnNerve": false
+  },
+  {
+   "k": 24,
+   "faction": "heavies",
+   "n": 3,
+   "them": 13,
+   "moves": {
+    "you": {
+     "Wavering": 1,
+     "Confident": 1,
+     "Steady": 1
+    },
+    "them": {
+     "Confident": 5,
+     "Wavering": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 42,
+   "hits15": 8,
+   "manTurns": {
+    "you": 47,
+    "them": 220
+   },
+   "offSteady": {
+    "you": 9,
+    "them": 84
+   },
+   "everMoved": {
+    "you": 2,
+    "them": 6
+   },
+   "men": {
+    "you": 3,
+    "them": 9
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "lost",
+   "rounds": 10,
+   "endedOnNerve": false
+  },
+  {
+   "k": 25,
+   "faction": "brigands",
+   "n": 6,
+   "them": 16,
+   "moves": {
+    "you": {
+     "Wavering": 6,
+     "Breaking": 5,
+     "Confident": 1,
+     "Steady": 1,
+     "Fleeing": 3
+    },
+    "them": {
+     "Wavering": 6,
+     "Breaking": 1,
+     "Confident": 7,
+     "Steady": 3
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 46,
+   "hits15": 18,
+   "manTurns": {
+    "you": 61,
+    "them": 239
+   },
+   "offSteady": {
+    "you": 21,
+    "them": 74
+   },
+   "everMoved": {
+    "you": 5,
+    "them": 11
+   },
+   "men": {
+    "you": 6,
+    "them": 16
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "lost",
+   "rounds": 6,
+   "endedOnNerve": false
+  },
+  {
+   "k": 26,
+   "faction": "brigands",
+   "n": 12,
+   "them": 16,
+   "moves": {
+    "you": {
+     "Wavering": 12,
+     "Confident": 2,
+     "Breaking": 25,
+     "Steady": 3,
+     "Fleeing": 17
+    },
+    "them": {
+     "Wavering": 7,
+     "Confident": 10,
+     "Steady": 5,
+     "Breaking": 1,
+     "Fleeing": 1
+    }
+   },
+   "rallies": {
+    "you": 1,
+    "them": 1
+   },
+   "hits": 91,
+   "hits15": 44,
+   "manTurns": {
+    "you": 141,
+    "them": 347
+   },
+   "offSteady": {
+    "you": 90,
+    "them": 175
+   },
+   "everMoved": {
+    "you": 12,
+    "them": 13
+   },
+   "men": {
+    "you": 12,
+    "them": 16
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "lost",
+   "rounds": 10,
+   "endedOnNerve": false
+  },
+  {
+   "k": 27,
+   "faction": "kids",
+   "n": 3,
+   "them": 3,
+   "moves": {
+    "you": {
+     "Confident": 1
+    },
+    "them": {
+     "Wavering": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 9,
+   "hits15": 4,
+   "manTurns": {
+    "you": 50,
+    "them": 25
+   },
+   "offSteady": {
+    "you": 11,
+    "them": 16
+   },
+   "everMoved": {
+    "you": 1,
+    "them": 1
+   },
+   "men": {
+    "you": 3,
+    "them": 2
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 7,
+   "endedOnNerve": false
+  },
+  {
+   "k": 28,
+   "faction": "machines",
+   "n": 6,
+   "them": 8,
+   "moves": {
+    "you": {
+     "Confident": 3,
+     "Wavering": 2
+    },
+    "them": {}
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 29,
+   "hits15": 19,
+   "manTurns": {
+    "you": 77,
+    "them": 69
+   },
+   "offSteady": {
+    "you": 8,
+    "them": 0
+   },
+   "everMoved": {
+    "you": 5,
+    "them": 0
+   },
+   "men": {
+    "you": 6,
+    "them": 7
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 5,
+   "endedOnNerve": false
+  },
+  {
+   "k": 29,
+   "faction": "heavies",
+   "n": 12,
+   "them": 16,
+   "moves": {
+    "you": {
+     "Confident": 4,
+     "Wavering": 13,
+     "Steady": 5,
+     "Breaking": 13,
+     "Fleeing": 8
+    },
+    "them": {
+     "Wavering": 4,
+     "Breaking": 4,
+     "Fleeing": 3,
+     "Confident": 4,
+     "Steady": 2
+    }
+   },
+   "rallies": {
+    "you": 2,
+    "them": 1
+   },
+   "hits": 103,
+   "hits15": 53,
+   "manTurns": {
+    "you": 345,
+    "them": 142
+   },
+   "offSteady": {
+    "you": 227,
+    "them": 84
+   },
+   "everMoved": {
+    "you": 12,
+    "them": 6
+   },
+   "men": {
+    "you": 12,
+    "them": 7
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "lost",
+   "rounds": 21,
+   "endedOnNerve": false
+  },
+  {
+   "k": 30,
+   "faction": "brigands",
+   "n": 3,
+   "them": 8,
+   "moves": {
+    "you": {
+     "Confident": 1,
+     "Wavering": 2
+    },
+    "them": {
+     "Wavering": 6,
+     "Breaking": 4,
+     "Steady": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 43,
+   "hits15": 15,
+   "manTurns": {
+    "you": 76,
+    "them": 191
+   },
+   "offSteady": {
+    "you": 10,
+    "them": 79
+   },
+   "everMoved": {
+    "you": 3,
+    "them": 6
+   },
+   "men": {
+    "you": 3,
+    "them": 8
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "lost",
+   "rounds": 14,
+   "endedOnNerve": false
+  },
+  {
+   "k": 31,
+   "faction": "brigands",
+   "n": 6,
+   "them": 18,
+   "moves": {
+    "you": {
+     "Wavering": 6,
+     "Breaking": 8,
+     "Fleeing": 6
+    },
+    "them": {
+     "Wavering": 4,
+     "Confident": 7,
+     "Steady": 4
+    }
+   },
+   "rallies": {
+    "you": 1,
+    "them": 0
+   },
+   "hits": 44,
+   "hits15": 17,
+   "manTurns": {
+    "you": 56,
+    "them": 258
+   },
+   "offSteady": {
+    "you": 23,
+    "them": 57
+   },
+   "everMoved": {
+    "you": 6,
+    "them": 10
+   },
+   "men": {
+    "you": 6,
+    "them": 18
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "lost",
+   "rounds": 6,
+   "endedOnNerve": false
+  },
+  {
+   "k": 32,
+   "faction": "kids",
+   "n": 12,
+   "them": 21,
+   "moves": {
+    "you": {
+     "Wavering": 11,
+     "Breaking": 8,
+     "Fleeing": 5,
+     "Confident": 5,
+     "Steady": 7
+    },
+    "them": {
+     "Wavering": 16,
+     "Breaking": 5,
+     "Fleeing": 4,
+     "Steady": 3,
+     "Confident": 1
+    }
+   },
+   "rallies": {
+    "you": 2,
+    "them": 0
+   },
+   "hits": 88,
+   "hits15": 36,
+   "manTurns": {
+    "you": 392,
+    "them": 314
+   },
+   "offSteady": {
+    "you": 200,
+    "them": 95
+   },
+   "everMoved": {
+    "you": 11,
+    "them": 15
+   },
+   "men": {
+    "you": 12,
+    "them": 15
+   },
+   "fled": {
+    "you": 0,
+    "them": 1
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 14,
+   "endedOnNerve": false
+  },
+  {
+   "k": 33,
+   "faction": "machines",
+   "n": 3,
+   "them": 16,
+   "moves": {
+    "you": {
+     "Confident": 2
+    },
+    "them": {
+     "Wavering": 2,
+     "Breaking": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 33,
+   "hits15": 14,
+   "manTurns": {
+    "you": 71,
+    "them": 189
+   },
+   "offSteady": {
+    "you": 37,
+    "them": 3
+   },
+   "everMoved": {
+    "you": 2,
+    "them": 2
+   },
+   "men": {
+    "you": 3,
+    "them": 16
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 9,
+   "endedOnNerve": false
+  },
+  {
+   "k": 34,
+   "faction": "heavies",
+   "n": 6,
+   "them": 21,
+   "moves": {
+    "you": {
+     "Confident": 1,
+     "Wavering": 4,
+     "Steady": 1
+    },
+    "them": {
+     "Confident": 10,
+     "Wavering": 2,
+     "Steady": 2
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 94,
+   "hits15": 18,
+   "manTurns": {
+    "you": 105,
+    "them": 361
+   },
+   "offSteady": {
+    "you": 19,
+    "them": 185
+   },
+   "everMoved": {
+    "you": 5,
+    "them": 12
+   },
+   "men": {
+    "you": 6,
+    "them": 14
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "lost",
+   "rounds": 12,
+   "endedOnNerve": false
+  },
+  {
+   "k": 35,
+   "faction": "brigands",
+   "n": 12,
+   "them": 8,
+   "moves": {
+    "you": {
+     "Confident": 3
+    },
+    "them": {
+     "Wavering": 6,
+     "Breaking": 5,
+     "Fleeing": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 55,
+   "hits15": 24,
+   "manTurns": {
+    "you": 277,
+    "them": 93
+   },
+   "offSteady": {
+    "you": 21,
+    "them": 33
+   },
+   "everMoved": {
+    "you": 3,
+    "them": 6
+   },
+   "men": {
+    "you": 12,
+    "them": 8
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 9,
+   "endedOnNerve": false
+  },
+  {
+   "k": 36,
+   "faction": "brigands",
+   "n": 3,
+   "them": 1,
+   "moves": {
+    "you": {},
+    "them": {
+     "Wavering": 1,
+     "Breaking": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 3,
+   "hits15": 3,
+   "manTurns": {
+    "you": 22,
+    "them": 6
+   },
+   "offSteady": {
+    "you": 0,
+    "them": 6
+   },
+   "everMoved": {
+    "you": 0,
+    "them": 1
+   },
+   "men": {
+    "you": 3,
+    "them": 1
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 3,
+   "endedOnNerve": false
+  },
+  {
+   "k": 37,
+   "faction": "kids",
+   "n": 6,
+   "them": 3,
+   "moves": {
+    "you": {
+     "Wavering": 3,
+     "Steady": 1
+    },
+    "them": {
+     "Wavering": 1,
+     "Steady": 1,
+     "Confident": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 9,
+   "hits15": 6,
+   "manTurns": {
+    "you": 50,
+    "them": 22
+   },
+   "offSteady": {
+    "you": 13,
+    "them": 5
+   },
+   "everMoved": {
+    "you": 3,
+    "them": 2
+   },
+   "men": {
+    "you": 6,
+    "them": 2
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 4,
+   "endedOnNerve": false
+  },
+  {
+   "k": 38,
+   "faction": "machines",
+   "n": 12,
+   "them": 6,
+   "moves": {
+    "you": {},
+    "them": {}
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 11,
+   "hits15": 5,
+   "manTurns": {
+    "you": 76,
+    "them": 22
+   },
+   "offSteady": {
+    "you": 0,
+    "them": 0
+   },
+   "everMoved": {
+    "you": 0,
+    "them": 0
+   },
+   "men": {
+    "you": 12,
+    "them": 5
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 3,
+   "endedOnNerve": false
+  },
+  {
+   "k": 39,
+   "faction": "heavies",
+   "n": 3,
+   "them": 3,
+   "moves": {
+    "you": {
+     "Wavering": 2,
+     "Breaking": 1
+    },
+    "them": {
+     "Wavering": 1,
+     "Steady": 1,
+     "Confident": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 50,
+   "hits15": 10,
+   "manTurns": {
+    "you": 152,
+    "them": 85
+   },
+   "offSteady": {
+    "you": 36,
+    "them": 12
+   },
+   "everMoved": {
+    "you": 2,
+    "them": 1
+   },
+   "men": {
+    "you": 3,
+    "them": 2
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "lost",
+   "rounds": 28,
+   "endedOnNerve": false
+  },
+  {
+   "k": 40,
+   "faction": "brigands",
+   "n": 6,
+   "them": 7,
+   "moves": {
+    "you": {
+     "Confident": 3,
+     "Steady": 1
+    },
+    "them": {
+     "Wavering": 8,
+     "Breaking": 4,
+     "Fleeing": 1,
+     "Steady": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 27,
+   "hits15": 18,
+   "manTurns": {
+    "you": 107,
+    "them": 72
+   },
+   "offSteady": {
+    "you": 15,
+    "them": 14
+   },
+   "everMoved": {
+    "you": 2,
+    "them": 7
+   },
+   "men": {
+    "you": 6,
+    "them": 7
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 7,
+   "endedOnNerve": false
+  },
+  {
+   "k": 41,
+   "faction": "brigands",
+   "n": 12,
+   "them": 8,
+   "moves": {
+    "you": {
+     "Confident": 2
+    },
+    "them": {
+     "Wavering": 7,
+     "Breaking": 4,
+     "Fleeing": 2
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 26,
+   "hits15": 17,
+   "manTurns": {
+    "you": 174,
+    "them": 61
+   },
+   "offSteady": {
+    "you": 0,
+    "them": 35
+   },
+   "everMoved": {
+    "you": 2,
+    "them": 7
+   },
+   "men": {
+    "you": 12,
+    "them": 8
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 1,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 6,
+   "endedOnNerve": false
+  },
+  {
+   "k": 42,
+   "faction": "kids",
+   "n": 3,
+   "them": 8,
+   "moves": {
+    "you": {
+     "Wavering": 3,
+     "Breaking": 7,
+     "Fleeing": 6
+    },
+    "them": {
+     "Wavering": 2,
+     "Confident": 4
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 53,
+   "hits15": 7,
+   "manTurns": {
+    "you": 45,
+    "them": 155
+   },
+   "offSteady": {
+    "you": 25,
+    "them": 86
+   },
+   "everMoved": {
+    "you": 3,
+    "them": 6
+   },
+   "men": {
+    "you": 3,
+    "them": 7
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "lost",
+   "rounds": 8,
+   "endedOnNerve": false
+  },
+  {
+   "k": 43,
+   "faction": "machines",
+   "n": 6,
+   "them": 10,
+   "moves": {
+    "you": {},
+    "them": {}
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 32,
+   "hits15": 13,
+   "manTurns": {
+    "you": 70,
+    "them": 92
+   },
+   "offSteady": {
+    "you": 0,
+    "them": 0
+   },
+   "everMoved": {
+    "you": 0,
+    "them": 0
+   },
+   "men": {
+    "you": 6,
+    "them": 10
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 5,
+   "endedOnNerve": false
+  },
+  {
+   "k": 44,
+   "faction": "heavies",
+   "n": 12,
+   "them": 10,
+   "moves": {
+    "you": {
+     "Confident": 4,
+     "Wavering": 6,
+     "Steady": 2
+    },
+    "them": {
+     "Wavering": 6,
+     "Breaking": 6,
+     "Fleeing": 3
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 86,
+   "hits15": 36,
+   "manTurns": {
+    "you": 254,
+    "them": 88
+   },
+   "offSteady": {
+    "you": 49,
+    "them": 28
+   },
+   "everMoved": {
+    "you": 9,
+    "them": 6
+   },
+   "men": {
+    "you": 12,
+    "them": 7
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 1,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 8,
+   "endedOnNerve": false
+  },
+  {
+   "k": 45,
+   "faction": "brigands",
+   "n": 3,
+   "them": 2,
+   "moves": {
+    "you": {
+     "Confident": 2
+    },
+    "them": {
+     "Wavering": 2,
+     "Breaking": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 6,
+   "hits15": 5,
+   "manTurns": {
+    "you": 39,
+    "them": 15
+   },
+   "offSteady": {
+    "you": 8,
+    "them": 9
+   },
+   "everMoved": {
+    "you": 2,
+    "them": 2
+   },
+   "men": {
+    "you": 3,
+    "them": 2
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 5,
+   "endedOnNerve": false
+  },
+  {
+   "k": 46,
+   "faction": "brigands",
+   "n": 6,
+   "them": 4,
+   "moves": {
+    "you": {
+     "Confident": 3,
+     "Steady": 1
+    },
+    "them": {
+     "Wavering": 4,
+     "Breaking": 2,
+     "Fleeing": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 15,
+   "hits15": 10,
+   "manTurns": {
+    "you": 72,
+    "them": 23
+   },
+   "offSteady": {
+    "you": 14,
+    "them": 15
+   },
+   "everMoved": {
+    "you": 3,
+    "them": 4
+   },
+   "men": {
+    "you": 6,
+    "them": 4
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 1,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 5,
+   "endedOnNerve": false
+  },
+  {
+   "k": 47,
+   "faction": "kids",
+   "n": 12,
+   "them": 8,
+   "moves": {
+    "you": {
+     "Wavering": 8,
+     "Confident": 2,
+     "Steady": 2
+    },
+    "them": {
+     "Wavering": 3,
+     "Confident": 2,
+     "Steady": 1,
+     "Breaking": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 28,
+   "hits15": 20,
+   "manTurns": {
+    "you": 157,
+    "them": 63
+   },
+   "offSteady": {
+    "you": 36,
+    "them": 12
+   },
+   "everMoved": {
+    "you": 10,
+    "them": 4
+   },
+   "men": {
+    "you": 12,
+    "them": 5
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 6,
+   "endedOnNerve": false
+  },
+  {
+   "k": 48,
+   "faction": "machines",
+   "n": 3,
+   "them": 4,
+   "moves": {
+    "you": {},
+    "them": {
+     "Wavering": 1,
+     "Breaking": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 7,
+   "hits15": 7,
+   "manTurns": {
+    "you": 22,
+    "them": 18
+   },
+   "offSteady": {
+    "you": 0,
+    "them": 6
+   },
+   "everMoved": {
+    "you": 0,
+    "them": 1
+   },
+   "men": {
+    "you": 3,
+    "them": 4
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 3,
+   "endedOnNerve": false
+  },
+  {
+   "k": 49,
+   "faction": "heavies",
+   "n": 6,
+   "them": 11,
+   "moves": {
+    "you": {
+     "Wavering": 5,
+     "Breaking": 4,
+     "Confident": 1
+    },
+    "them": {
+     "Wavering": 3,
+     "Breaking": 2,
+     "Confident": 3
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 90,
+   "hits15": 25,
+   "manTurns": {
+    "you": 163,
+    "them": 188
+   },
+   "offSteady": {
+    "you": 72,
+    "them": 130
+   },
+   "everMoved": {
+    "you": 6,
+    "them": 6
+   },
+   "men": {
+    "you": 6,
+    "them": 6
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "lost",
+   "rounds": 16,
+   "endedOnNerve": false
+  },
+  {
+   "k": 50,
+   "faction": "brigands",
+   "n": 12,
+   "them": 13,
+   "moves": {
+    "you": {
+     "Confident": 9,
+     "Wavering": 1,
+     "Steady": 3
+    },
+    "them": {
+     "Wavering": 10,
+     "Breaking": 8,
+     "Fleeing": 5
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 1
+   },
+   "hits": 52,
+   "hits15": 31,
+   "manTurns": {
+    "you": 191,
+    "them": 115
+   },
+   "offSteady": {
+    "you": 71,
+    "them": 34
+   },
+   "everMoved": {
+    "you": 10,
+    "them": 10
+   },
+   "men": {
+    "you": 12,
+    "them": 13
+   },
+   "fled": {
+    "you": 0,
+    "them": 1
+   },
+   "allflee": 1,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 6,
+   "endedOnNerve": false
+  },
+  {
+   "k": 51,
+   "faction": "brigands",
+   "n": 3,
+   "them": 10,
+   "moves": {
+    "you": {
+     "Wavering": 2,
+     "Breaking": 1,
+     "Fleeing": 1
+    },
+    "them": {
+     "Confident": 5
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 27,
+   "hits15": 6,
+   "manTurns": {
+    "you": 36,
+    "them": 162
+   },
+   "offSteady": {
+    "you": 2,
+    "them": 21
+   },
+   "everMoved": {
+    "you": 2,
+    "them": 5
+   },
+   "men": {
+    "you": 3,
+    "them": 10
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "lost",
+   "rounds": 6,
+   "endedOnNerve": false
+  },
+  {
+   "k": 52,
+   "faction": "kids",
+   "n": 6,
+   "them": 13,
+   "moves": {
+    "you": {
+     "Wavering": 6,
+     "Breaking": 13,
+     "Fleeing": 11
+    },
+    "them": {
+     "Confident": 4,
+     "Wavering": 4
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 107,
+   "hits15": 14,
+   "manTurns": {
+    "you": 127,
+    "them": 375
+   },
+   "offSteady": {
+    "you": 74,
+    "them": 103
+   },
+   "everMoved": {
+    "you": 6,
+    "them": 8
+   },
+   "men": {
+    "you": 6,
+    "them": 11
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "lost",
+   "rounds": 14,
+   "endedOnNerve": false
+  },
+  {
+   "k": 53,
+   "faction": "machines",
+   "n": 12,
+   "them": 13,
+   "moves": {
+    "you": {
+     "Confident": 3
+    },
+    "them": {
+     "Wavering": 2
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 12,
+   "hits15": 8,
+   "manTurns": {
+    "you": 98,
+    "them": 20
+   },
+   "offSteady": {
+    "you": 12,
+    "them": 1
+   },
+   "everMoved": {
+    "you": 3,
+    "them": 2
+   },
+   "men": {
+    "you": 12,
+    "them": 13
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 4,
+   "endedOnNerve": false
+  },
+  {
+   "k": 54,
+   "faction": "heavies",
+   "n": 3,
+   "them": 2,
+   "moves": {
+    "you": {},
+    "them": {
+     "Wavering": 1,
+     "Breaking": 1,
+     "Fleeing": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 5,
+   "hits15": 5,
+   "manTurns": {
+    "you": 20,
+    "them": 3
+   },
+   "offSteady": {
+    "you": 0,
+    "them": 1
+   },
+   "everMoved": {
+    "you": 0,
+    "them": 1
+   },
+   "men": {
+    "you": 3,
+    "them": 1
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 1,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 3,
+   "endedOnNerve": false
+  },
+  {
+   "k": 55,
+   "faction": "brigands",
+   "n": 6,
+   "them": 5,
+   "moves": {
+    "you": {
+     "Wavering": 2,
+     "Steady": 1,
+     "Confident": 2
+    },
+    "them": {
+     "Wavering": 4,
+     "Breaking": 3
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 22,
+   "hits15": 14,
+   "manTurns": {
+    "you": 113,
+    "them": 44
+   },
+   "offSteady": {
+    "you": 1,
+    "them": 16
+   },
+   "everMoved": {
+    "you": 4,
+    "them": 4
+   },
+   "men": {
+    "you": 6,
+    "them": 5
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 7,
+   "endedOnNerve": false
+  },
+  {
+   "k": 56,
+   "faction": "brigands",
+   "n": 12,
+   "them": 13,
+   "moves": {
+    "you": {
+     "Wavering": 7,
+     "Breaking": 3,
+     "Confident": 4,
+     "Fleeing": 2,
+     "Steady": 3
+    },
+    "them": {
+     "Wavering": 14,
+     "Breaking": 12,
+     "Confident": 1,
+     "Fleeing": 8,
+     "Steady": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 54,
+   "hits15": 38,
+   "manTurns": {
+    "you": 192,
+    "them": 137
+   },
+   "offSteady": {
+    "you": 81,
+    "them": 74
+   },
+   "everMoved": {
+    "you": 10,
+    "them": 13
+   },
+   "men": {
+    "you": 12,
+    "them": 13
+   },
+   "fled": {
+    "you": 0,
+    "them": 1
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 8,
+   "endedOnNerve": false
+  },
+  {
+   "k": 57,
+   "faction": "kids",
+   "n": 3,
+   "them": 6,
+   "moves": {
+    "you": {
+     "Confident": 1,
+     "Wavering": 3,
+     "Breaking": 10,
+     "Fleeing": 8,
+     "Steady": 1
+    },
+    "them": {
+     "Wavering": 2,
+     "Confident": 2,
+     "Steady": 1
+    }
+   },
+   "rallies": {
+    "you": 1,
+    "them": 0
+   },
+   "hits": 29,
+   "hits15": 7,
+   "manTurns": {
+    "you": 53,
+    "them": 101
+   },
+   "offSteady": {
+    "you": 42,
+    "them": 33
+   },
+   "everMoved": {
+    "you": 3,
+    "them": 4
+   },
+   "men": {
+    "you": 3,
+    "them": 4
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "lost",
+   "rounds": 12,
+   "endedOnNerve": false
+  },
+  {
+   "k": 58,
+   "faction": "machines",
+   "n": 6,
+   "them": 14,
+   "moves": {
+    "you": {
+     "Confident": 2,
+     "Wavering": 1
+    },
+    "them": {
+     "Wavering": 4
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 0
+   },
+   "hits": 39,
+   "hits15": 27,
+   "manTurns": {
+    "you": 85,
+    "them": 115
+   },
+   "offSteady": {
+    "you": 15,
+    "them": 3
+   },
+   "everMoved": {
+    "you": 3,
+    "them": 4
+   },
+   "men": {
+    "you": 6,
+    "them": 13
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "won",
+   "rounds": 5,
+   "endedOnNerve": false
+  },
+  {
+   "k": 59,
+   "faction": "heavies",
+   "n": 12,
+   "them": 16,
+   "moves": {
+    "you": {
+     "Confident": 3,
+     "Wavering": 10,
+     "Breaking": 13,
+     "Steady": 3,
+     "Fleeing": 9
+    },
+    "them": {
+     "Wavering": 10,
+     "Confident": 5,
+     "Steady": 6,
+     "Breaking": 4,
+     "Fleeing": 1
+    }
+   },
+   "rallies": {
+    "you": 0,
+    "them": 1
+   },
+   "hits": 146,
+   "hits15": 53,
+   "manTurns": {
+    "you": 349,
+    "them": 303
+   },
+   "offSteady": {
+    "you": 163,
+    "them": 194
+   },
+   "everMoved": {
+    "you": 12,
+    "them": 9
+   },
+   "men": {
+    "you": 12,
+    "them": 9
+   },
+   "fled": {
+    "you": 0,
+    "them": 0
+   },
+   "allflee": 0,
+   "startConfident": 0,
+   "result": "lost",
+   "rounds": 23,
+   "endedOnNerve": false
+  }
+ ]
+}
