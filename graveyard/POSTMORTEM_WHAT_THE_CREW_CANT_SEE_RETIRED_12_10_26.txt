@@ -1,0 +1,20 @@
+POST-MORTEM: WHAT THE CREW CAN'T SEE, RETIRED (FIGHT SCREEN 11, 12/10/26; VAMILY rules 588(b), 157 DEAD, 495). File in
+graveyard/what_the_crew_cant_see_retired_12_10_26/, its row out of gates/bohemia_gates.py (it was not on the quarantine list).
+
+WHAT IT GUARDED: rule 157 (Paolo 10/24: 'if there are tiles that our team, with their vision all together, can't see, you've gotta be
+able to tell; a different opacity, maybe a grey darkness to it'): one sight for the whole crew by Battle Brothers' Vision rules (7, the
+traits, the helmet, the night -2 unless lit, height toward lower ground); every tile none of his men saw wore a grey dark with a static;
+a man of theirs on a dark tile was not drawn; one seen and then lost left a rust ring where he was last seen.
+
+WHAT KILLED IT: rule 588(b). Paolo 12/7: 'I'm not even a big fan of the sight shit, bro. I feel like you can see everything at all
+times. I don't like the distance that you can't see enemies. Fuck it, bro, you just can see them. You don't have to make it convoluted,
+make it a whole statistic.' RULE 157 IS DEAD (newest wins): every enemy is drawn on its tile from the first frame to the last, no grey
+dark, no hidden men, no last-seen marks, no vision number anywhere a player meets it. FIGHT SCREEN 11 made FIGHT.sideSees say yes for
+every man of both sides (the cutter's lurk kept as a wait, never a hiding) and cut drawFog, fogSeen, fogStatic and the last-seen ring
+(records/BOHEMIA_FIGHT_SCREEN_ELEVEN_THE_STILL_CAMERA_AND_NO_SIGHT_12_10_26.md). Every leg of this gate asserted the opposite of the new
+rule; re-aiming it would be a different gate.
+
+WHAT HOLDS IT NOW: gates/the_fight_camera_holds_still_gate.js (THE FIGHT CAMERA HOLDS STILL): S1 no man of theirs hidden on any frame of
+an AUTO fight, no dark tile, no ring, and at night 19 tiles off behind the houses every man of theirs seen and drawn (planted: a crew
+that sees four tiles turns it red); S3 sideSees yes both sides, the water cutter drawn while he lurks; S4 no sight number in a roof's
+line or an eye wound's card. The vision function stays in the engine DORMANT for a mod (nothing in the fight reads it).

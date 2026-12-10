@@ -759,7 +759,7 @@ const FIGHT = (function () {
   function hitTheDeck(a, t) {
     if (t.flat || !onField(t) || t.stunned || t.netted || t.asleep || t.decoy || !isRanged(a.weapon) || !PK(t, 'anticipation')) return;
     const H = R('ours.perk_sees_it_coming');
-    if (dist(a, t) < H.from_tiles || dist(a, t) > vision(t, a) || !sees(t, a)) return;
+    if (dist(a, t) < H.from_tiles || !sees(t, a)) return;   /* rule 588(b): no sight number; a clear line is the whole test */
     t.flat = true; emit({ t: 'skill', id: t.id, skill: 'hits_the_deck', to: a.id });
   }
   function flatCut(a, t) { return t.flat && isRanged(a.weapon) && dist(a, t) >= R('ours.perk_sees_it_coming').from_tiles ? R('ours.perk_sees_it_coming').hit_cut : 0; }
@@ -989,10 +989,8 @@ const FIGHT = (function () {
     const eye = S.units.filter(function (u) { return u.side !== a.side && onField(u) && IMP(u, 'sees_the_flash') && sees(u, a); })[0];
     if (eye && a.flashSaid !== S.round) { a.flashSaid = S.round; emit({ t: 'skill', id: eye.id, skill: 'sees_flash', to: a.id }); }
   }
-  function flashSeen(side, t) {
-    if (!S.night || t.side === side || t.flashAt == null || S.round - t.flashAt > R('ours.perk_sees_the_flash').shown_rounds) return false;
-    return S.units.some(function (u) { return u.side === side && onField(u) && IMP(u, 'sees_the_flash') && sees(u, t); });
-  }
+  /* flashSeen (his side saw the flashing man through the eye) went with sight itself (rule 588(b), FIGHT SCREEN 11): every man is
+     seen, so the eye shows nothing more; the flash mark and its line stay, and the part's new edge is PERKS' to give */
   /* SWITCHED OFF (the cochlear implant): the processor off, he hears nothing: THE NAME THEY WHISPER's shout, COME AT ME and ON ME never
      reach him, theirs or yours (shoutHears, the taunt's targets, rallyable) */
   function deafTo(f, what) { return IMP(f, 'switched_off') && !!R('ours.perk_switched_off')['hears_no_' + what]; }
@@ -1290,15 +1288,20 @@ const FIGHT = (function () {
   /* a live lamp or burning drum lights the tiles its pool touches (COMBAT TWO's lights, ours.night_lights) */
   function litAt(x, y) { return !!(S.lit && S.lit[y] && S.lit[y][x]); }
   function darkAt(x, y) { return S.night && !litAt(x, y); }
+  /* NO SIGHT IN A FIGHT (FIGHT SCREEN 11, VAMILY rule 588(b), Paolo 12/7: 'I'm not even a big fan of the sight shit, bro. I feel like
+     you can see everything at all times. I don't like the distance that you can't see enemies. Fuck it, bro, you just can see them.
+     You don't have to make it convoluted, make it a whole statistic'; records/BOHEMIA_FIGHT_SCREEN_ELEVEN_THE_STILL_CAMERA_AND_NO_SIGHT_12_10_26.md).
+     RULE 157 IS DEAD: every man is seen by both sides from the bell to the end, wherever he stands, day or night, behind a house or
+     not (Battle Brothers' own engine has the switch: tactical_state's IsFogOfWarVisible false fills the player's visibility every
+     round). Both sides, so no vision number is left anywhere: a man of theirs does not hide and does not wait for a man he cannot
+     see. A wall still stops a SHOT (sees(), the line of fire, is a body in the way, never an eye); a night still costs a shot its
+     aim (rule 73: night is a colour, never less to see). THE CUTTER AND THE NEEDLE keep their lurk as a WAIT, never a hiding
+     (FACTIONS 11/3, bohemia_enemies.json 'lurks'): he lies still until a man of the other side stands within lurk.seen_within
+     tiles, or he strikes (AI's own, THE LION WAITS) and he is drawn the whole time. The vision function stays DORMANT for a mod: nothing in
+     the fight reads it. */
   function sideSees(side, t) {
-    if (t.side !== side && onField(t) && spotted(side)) return true;   /* __ARMORY_THREE__: the scout drone sees them all */
-    /* THE CUTTER AND THE NEEDLE (FACTIONS 11/3, bohemia_enemies.json 'lurks'): unseen until a man of the other side stands within
-       lurk.seen_within tiles, or he strikes; once seen he stays seen */
-    if (t.lurking && t.side !== side) {
-      if (S.units.some(function (u) { return u.side === side && onField(u) && dist(u, t) <= NEW('lurk').seen_within; })) t.lurking = false; else return false;
-    }
-    if (flashSeen(side, t)) return true;   /* PERKS 5: SEES THE FLASH */
-    return S.units.some(function (u) { return u.side === side && onField(u) && dist(u, t) <= vision(u, t) && sees(u, t); });
+    if (t.lurking && t.side !== side && S.units.some(function (u) { return u.side === side && onField(u) && dist(u, t) <= NEW('lurk').seen_within; })) t.lurking = false;
+    return true;   /* __NO_SIGHT_IN_THE_FIGHT__ */
   }
 
   /* ---------------- THE PEOPLE ---------------- */
@@ -4174,7 +4177,7 @@ const FIGHT = (function () {
   function startFight() { if (!S.deploy) return false; saveFormation(); S.deploy = false; S.units.forEach(function (u) { if (u.cart) cartTurn(u); }); emit({ t: 'fight' }); return true; }   /* __THE_STAFF_PUSH_A_CART__: his line set, the carts face theirs */
   /* THE ENEMY'S LINE IS VISIBLE WHILE HE SETS HIS (rule 110b; Battle Brothers shows the enemy's deployment): before FIGHT every
      man of theirs on the field is drawn; from the first turn only the men his side can see */
-  function shown(t) { return t.side === 'you' || !!S.deploy || sideSees('you', t); }
+  function shown(t) { return t.side === 'you' || !!S.deploy || sideSees('you', t); }   /* rule 588(b): every man, always */
 
   /* ---------------- THE ROUND ---------------- */
   /* THE STANDOFF ENDS (COMBAT [AUTO never wastes a turn], rule 176; TUNING 10/25 s5b point 4: a roof no club can reach made 34
@@ -7991,7 +7994,7 @@ const FIGHT = (function () {
     setPull: function (n) { FIGHT_OPTS_PULL = n === null || n === undefined ? null : +n; }, shown: shown, freeze: freeze, thaw: thaw, pieceDef: pieceDef, pieceSrc: pieceSrc, isGraveyard: isGraveyard,
     saveFormation: saveFormation, readFormation: readFormation, forgetFormation: forgetFormation, formationNow: formationNow, FORMATION_KEY: FORMATION_KEY,
     toldOf: toldOf, toldKind: toldKind, memberKind: memberKind, bandFits: bandFits,   /* BESTIARY ELEVEN (rule 554): what the door told, for the map's roll and the gate */
-    _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, /* COMBAT THIRTEEN: the job's rule, for its gate */ jobAllows: jobAllows, meleeInTwoWalks: meleeInTwoWalks, /* PERKS 5: THE PART BRINGS ITS PERK, for its gate */ IMP: IMP, kneeCarries: kneeCarries, staggers: staggers, armSlow: armSlow, holdsOn: holdsOn, flashMark: flashMark, flashSeen: flashSeen, deafTo: deafTo, heartHeld: heartHeld, heartsSettle: heartsSettle, shout: shout, sideSees: sideSees, swapCost: swapCost, spendRound: spendRound, rallyable: rallyable, skillTargets: skillTargets, burstOn: burstOn, champNamed: champNamed /* ARMORY 5: a champion's named piece of his own gun, for THE GUNS GROW UP */, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, cartThreat: cartThreat, dir8Of: dir8Of, reachUp: reachUp, /* STAFF 5: the cart turned to the gun */ neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, tierMix: tierMix, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, arcsOver: arcsOver, steadyBy: steadyBy, slips: slips, movable: movable, pushes: pushes, daze: daze, dazedMult: dazedMult, bellRings: bellRings, pickLimb: pickLimb, finish: finish, gapShare: gapShare, pullFree: pullFree, digsDeep: digsDeep, winded: winded, spendBreath: spendBreath, attention: attention, bloodUp: bloodUp, breakGuard: breakGuard, sledgeBreaks: sledgeBreaks, lightRag: lightRag, hookDoor: hookDoor, fireAt: fireAt, injure: injure, fatMax: fatMax, coverDef: coverDef,   /* PERKS 4 */ shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
+    _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, /* COMBAT THIRTEEN: the job's rule, for its gate */ jobAllows: jobAllows, meleeInTwoWalks: meleeInTwoWalks, /* PERKS 5: THE PART BRINGS ITS PERK, for its gate */ IMP: IMP, kneeCarries: kneeCarries, staggers: staggers, armSlow: armSlow, holdsOn: holdsOn, flashMark: flashMark, deafTo: deafTo, heartHeld: heartHeld, heartsSettle: heartsSettle, shout: shout, sideSees: sideSees, swapCost: swapCost, spendRound: spendRound, rallyable: rallyable, skillTargets: skillTargets, burstOn: burstOn, champNamed: champNamed /* ARMORY 5: a champion's named piece of his own gun, for THE GUNS GROW UP */, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, cartThreat: cartThreat, dir8Of: dir8Of, reachUp: reachUp, /* STAFF 5: the cart turned to the gun */ neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, tierMix: tierMix, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, arcsOver: arcsOver, steadyBy: steadyBy, slips: slips, movable: movable, pushes: pushes, daze: daze, dazedMult: dazedMult, bellRings: bellRings, pickLimb: pickLimb, finish: finish, gapShare: gapShare, pullFree: pullFree, digsDeep: digsDeep, winded: winded, spendBreath: spendBreath, attention: attention, bloodUp: bloodUp, breakGuard: breakGuard, sledgeBreaks: sledgeBreaks, lightRag: lightRag, hookDoor: hookDoor, fireAt: fireAt, injure: injure, fatMax: fatMax, coverDef: coverDef,   /* PERKS 4 */ shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
       makeUnit: makeUnit, pickPerks: pickPerks, perksByName: perksByName, perkRow: perkRow, squeezes: squeezes, bleedTick: bleedTick,
       /* COMBAT FOURTEEN (rule 591): the nerve's rules, for THE NERVE MATTERS */
       nerve: { leaderOf: leaderOf, wonDuel: wonDuel, surroundCheck: surroundCheck, outnumberCheck: outnumberCheck, sweepHeart: sweepHeart, moodOn: moodOn, moodStep: moodStep, ripple: ripple, check: check } }
@@ -9836,13 +9839,13 @@ function armName(v, arm) {
    round went into the piece he stands behind). The words are drafts for WORDS (draft:true). */
 const CLASS_SAYS = { outclass: 'OUTCLASSES YOU', dodge: 'DODGES', armour: 'ARMOUR' };   /* draft:true */
 /* WHAT A HEIGHT GIVES, IN WORDS (rule 164 item 14): on the tile he taps and in the aim; every number the rules' own */
-const HEIGHT_SAYS = { roof: 'Roof, {n} up: ', rise: 'High ground, {n} up: ', gives: '+{bonus}% to hit for each storey down, guns reach {reach} farther, sees {sight} farther',
+const HEIGHT_SAYS = { roof: 'Roof, {n} up: ', rise: 'High ground, {n} up: ', gives: '+{bonus}% to hit for each storey down, guns reach {reach} farther',   /* rule 588(b): no sight number where he meets it */
   noclub: ', no club reaches him from the street', club: ', a club beside him still swings, at -{pen}% a storey', wall: 'A wall. No way through.', house: 'A building, {n} high: its roof is high ground.', ladder: 'Climb onto it.', door: 'Walk in by its door.', above: 'From {n} up: <b>+{bonus}%</b>{reach}.', below: 'He is {n} up: <b>-{pen}%</b>.' };   /* draft:true */
 function heightSay(x, y) {
   const n = FIGHT.level(x, y); if (!n) return '';
   const st = n + (n > 1 ? ' storeys' : ' storey');
   return wfill(FIGHT.isRoof(x, y) ? HEIGHT_SAYS.roof : HEIGHT_SAYS.rise, { n: FIGHT.isRoof(x, y) ? st : n }) +
-    wfill(HEIGHT_SAYS.gives, { bonus: R('ours.height_is_accuracy').above_per_storey, reach: (function (r) { return r ? r + (r > 1 ? ' tiles' : ' tile') : 'no'; })(FIGHT.reachLevel(x, y) * R('hit_chance.height.ranged_range_per_level')), sight: n * R('ours.sight').per_level + (n * R('ours.sight').per_level > 1 ? ' tiles' : ' tile') }) +
+    wfill(HEIGHT_SAYS.gives, { bonus: R('ours.height_is_accuracy').above_per_storey, reach: (function (r) { return r ? r + (r > 1 ? ' tiles' : ' tile') : 'no'; })(FIGHT.reachLevel(x, y) * R('hit_chance.height.ranged_range_per_level')) }) +
     /* rule 321: a club always reaches the next tile, the storeys only cost it accuracy (the library's wall kept for a mod that turns it back on) */
     (R('ours.height_is_accuracy').melee_any_storey ? wfill(HEIGHT_SAYS.club, { pen: -R('ours.height_is_accuracy').below_per_storey }) : n > R('hit_chance.height.melee_max_height_gap') ? HEIGHT_SAYS.noclub : '') + '.';
 }
@@ -10857,13 +10860,13 @@ function startAnimHeard(a) {
   if (a.k === 'attack') { (UI.landDue = UI.landDue || []).push({ due: performance.now() + sd(B * 0.45), land: a.at + B * 0.45, lat: SONG.lat, lead: LEAD }); if (UI.landDue.length > 240) UI.landDue.shift(); }   /* when the landing's sound is asked for, against its place (the beat gate) */
   if (a.k === 'step') { SND.step(); SND.metal(FIGHT.byId(e.id));
     const span = [a.path[0], a.path[a.path.length - 1]];   /* the walk's two ends, so the walk itself stays on the glass */
-    if (!(gest && gest.moved) && (UI.pinched ? !framed(e.x, e.y) : !allFramed(span)) && !keepAll(a.dur * GLIDE_AHEAD, span) && UI.zoom > UI.far * 1.05) { const q = aimAt(e.x, e.y); glideTo(q[0], q[1], UI.zoom, a.dur * GLIDE_AHEAD); } }
+    if (!camHolds() && !(gest && gest.moved) && (UI.pinched ? !framed(e.x, e.y) : !allFramed(span)) && !keepAll(a.dur * GLIDE_AHEAD, span) && UI.zoom > UI.far * 1.05) { const q = aimAt(e.x, e.y); glideTo(q[0], q[1], UI.zoom, a.dur * GLIDE_AHEAD); } }
   if (a.k === 'attack') {
     const u = FIGHT.byId(e.id), t = FIGHT.byId(e.to);
     const ranged = e.shot === undefined ? FIGHT.isRanged(u.weapon) : e.shot;   /* the arm that struck: a gun's is always its shot (rule 195) */
     if (e.hit && t) t._blow = { hp: e.hp | 0, armour: e.armour | 0, head: !!e.head };   /* SND.death reads the blow that killed (rule 235) */
     /* a free swing is thrown by the man beside the mover (who is still on the next tile): the camera takes the swinger */
-    if (!(gest && gest.moved) && (UI.pinched ? e.free && !framed(u.x, u.y) : !allFramed()) && !keepAll(a.dur / (1 + 1)) && UI.zoom > UI.far * 1.05) { const q = aimAt(u.x, u.y); glideTo(q[0], q[1], UI.zoom, a.dur / (1 + 1)); }
+    if (!camHolds() && !(gest && gest.moved) && (UI.pinched ? e.free && !framed(u.x, u.y) : !allFramed()) && !keepAll(a.dur / (1 + 1)) && UI.zoom > UI.far * 1.05) { const q = aimAt(u.x, u.y); glideTo(q[0], q[1], UI.zoom, a.dur / (1 + 1)); }
     /* the shot and the swing sound on the clip's second key (the kick, the blow), a third of a beat in */
     const sling = ranged && u.weapon.class === 'throwing' && !FIGHT.isGun(u.weapon);   /* THE KIDS' SLING: a whoosh, never a gunshot */
     later(function () { if (ranged && !sling) SND.shot(bullet('fired', u, t, e)); else if (!e.sweep) SND.swing(u, e); }, B * 0.35);   /* a sweep is ONE swing: the men past the first take their blows, not three more whooshes (12/1) */
@@ -11410,6 +11413,7 @@ function tick(now) {
 /* as they close, they stay on the glass: a new round refits if any man stands off it (rule 104a); true when that glide holds
    the turn (a man off the glass) */
 function roundFit() {
+  if (camHolds()) return false;   /* rule 588(a): a new round never moves it; it never comes in as they close */
   if (UI.fitRound === FIGHT.S.round) return false;
   UI.fitRound = FIGHT.S.round; const f = fitBoth(), off = !allFramed();
   /* a man off the glass, or the lines closed enough to come in closer: the camera takes them all again (it tightens as they meet) */
@@ -11477,7 +11481,7 @@ function thinkAhead(now) {
   /* a new round is framed first (its glide holds only with a man off the glass); a man off the glass waits for the camera only
      when it has somewhere to go (follow's own test) */
   if (roundFit() || (UI.glide && UI.glide.hold)) return;
-  if (!framed(u.x, u.y) && (UI.pinched || !camThere(fitBoth()))) return;
+  if (!camHolds() && !framed(u.x, u.y) && (UI.pinched || !camThere(fitBoth()))) return;   /* rule 588(a): nothing waits on a camera that holds */
   if (!UI.auto && u.side === 'them' && !isTheirsSay(document.getElementById('say').textContent)) say(theirsSay());
   breathOnce(u);
   const before = UI.anim.length, th0 = performance.now();
@@ -11795,6 +11799,7 @@ function keptRead(o) {
 }
 function keptClear() { try { localStorage.removeItem(KEPT_KEY); } catch (_e) {} UI.keptAt = null; }
 function follow(u, every) {
+  if (camHolds()) return false;   /* rule 588(a): the camera never goes to a man's turn; it holds, and stillCam takes a man off the glass */
   if (UI.pinched) return false;   /* rule 288(c): his touch has the camera until his next man's turn; nothing waits on it */
   if (!every && UI.lastFollow === u.id + ':' + FIGHT.S.round) return false;
   UI.lastFollow = u.id + ':' + FIGHT.S.round;
@@ -11856,6 +11861,7 @@ const GLIDE_OUT = 0.5;   /* it eases out in half a beat, so a man walking off th
 function turnNow() { const S = FIGHT.S, u = FIGHT.current(); return (S.deploy ? 'set:' : '') + (u ? u.id : '-') + ':' + S.round + ':' + S.idx; }
 function camMine() { UI.pinched = true; UI.glide = null; UI.touchTurn = turnNow(); UI.touches = (UI.touches || 0) + 1; }
 function camBack() {
+  if (camHolds() && R('ours.the_still_camera').his_touch_for_the_fight) return;   /* rule 588(a): his drag and pinch always win: the camera stays where his fingers left it until the fight ends */
   if (!UI.pinched || UI.touchTurn == null || gest || FIGHT.S.deploy || FIGHT.S.over) return;
   const u = FIGHT.current(); if (!u || u.side !== 'you' || turnNow() === UI.touchTurn) return;
   UI.pinched = false; UI.touchTurn = null; UI.camBackAt = performance.now(); UI.camBackTurn = turnNow();
@@ -11871,10 +11877,48 @@ function autoFrame(now) {
   const a = UI.camAt; if (a && !UI.pinched && (Math.abs(a.z - UI.zoom) > 1e-9 || Math.abs(a.x - UI.cx) > 1e-6 || Math.abs(a.y - UI.cy) > 1e-6)) camMine();
   camBack();
   if (UI.pinched || gest || UI.drag || UI.cut) return;   /* his touch has it, a finger is down, a man is being carried to his slot, or a kill cam holds the picture still */
+  if (camHolds() && !FIGHT.S.deploy) { stillCam(now); return; }   /* rule 588(a): THE FIGHT CAMERA HOLDS STILL (below), from the bell; while he sets his line the lineup's frame stays (HIS LINE WHOLE) */
   const f = aimClamped(fitBoth()), g = UI.glide, to = g ? { z: g.tz, cx: g.tx, cy: g.ty } : { z: UI.zoom, cx: UI.cx, cy: UI.cy };
   if (Math.abs(Math.log(f.z / to.z)) < AIM_ZOOM && Math.hypot(f.cx - to.cx, f.cy - to.cy) * f.z < AIM_PX) return;
   glideTo(f.cx, f.cy, f.z, beatMs() * (f.z < to.z ? GLIDE_OUT : 1), !!(g && g.hold && now - g.t0 < g.ms), now);   /* inside a beat; a glide a turn waits on still holds it */
   UI.refits = (UI.refits || 0) + 1;
+}
+
+/* ===== THE FIGHT CAMERA HOLDS STILL (FIGHT SCREEN 11, 12/10; VAMILY rule 588(a), Paolo 12/7: 'during combat the camera be moving way
+   too much, bro'; records/BOHEMIA_FIGHT_SCREEN_ELEVEN_THE_STILL_CAMERA_AND_NO_SIGHT_12_10_26.md) =====
+   BATTLE BROTHERS FIRST: its AI calls adjustCameraToTarget before every act the player can see (the Legends copy's behaviours), so
+   its camera swings to every enemy's move unless the options' Always Focus AI Movement is off; the player's keys and wheel own it
+   otherwise. OURS IS CALMER THAN THAT: the bell frames the whole fight (fitBoth: both sides, every man, the two front lines and the
+   room behind theirs, rule 515(e)) and the camera HOLDS there. It never goes to a man's turn (follow), never comes in as the lines
+   close (roundFit), never walks with a walker or takes a swinger. It moves only when a man on the field, or a walk still to play,
+   would stand off the glass: ONE glide, out only (never closer than it is), over ours.the_still_camera.glide_out_beats of the song,
+   to the whole fight again with out_room more ground, so the next step past it does not ask again. A man running off the board is
+   not chased (he is leaving; __YOU_SEE_THEM_RUN__ draws him while he is on the glass). His drag, pinch, wheel or keys take it for
+   the rest of the fight (camBack never gives it back, rule 288(c) amended); the next fight opens framed. WHILE HE SETS HIS LINE
+   (before the bell) the lineup's frame is the one it always was (the auto-frame with HIS LINE WHOLE, moving only when he or the
+   formation moves his men); the bell starts the still camera. Nothing waits on it: its
+   glide never holds a turn. window.__CAM_FOLLOWS: the old auto-frame (rule 288(b), the tightest frame every frame), for the gate's
+   plant and a mod. UI.stillLog: every glide it asked and why, for the gate. */
+function camHolds() { return !window.__CAM_FOLLOWS; }
+function stillPoints() {
+  const men = framedMen().filter(function (v) { return FIGHT.onField(v) && campInFight(v); }), ids = {}, P = [];
+  men.forEach(function (v) { ids[v.id] = true; P.push({ x: v.x, y: v.y, id: v.id }); if (v._at) P.push({ x: v._at.x, y: v._at.y, id: v.id }); });
+  UI.anim.forEach(function (a) { if (a.k === 'step' && a.path && a.e && ids[a.e.id]) a.path.forEach(function (q) { P.push({ x: q.x, y: q.y, id: a.e.id }); }); });
+  return P;
+}
+function stillOff(P) {
+  const f = manH() * FIG_HALF;
+  return P.filter(function (v) { const b = manBox(v.x, v.y); return !(b.x - f >= OPEN.l - .5 && b.x + f <= OPEN.r + .5 && b.head >= OPEN.t - .5 && b.feet <= OPEN.b + .5); });
+}
+function stillCam(now) {
+  if (UI.glide || FIGHT.S.over) return;   /* one glide at a time, never a chase */
+  const off = stillOff(stillPoints()); if (!off.length) return;   /* everyone on the glass: it HOLDS */
+  const K = R('ours.the_still_camera'), f = fitBoth(), lo = UI.coverFar || UI.far;
+  const z = Math.max(lo, Math.min(UI.zoom, f.z * (1 - K.out_room)));   /* out only, with room */
+  const t = aimClamped({ z: z, cx: f.cx, cy: f.cy });
+  if (Math.abs(Math.log(t.z / UI.zoom)) < AIM_ZOOM && Math.hypot(t.cx - UI.cx, t.cy - UI.cy) * t.z < AIM_PX) return;   /* as far out as it goes: it holds */
+  glideTo(t.cx, t.cy, t.z, beatMs() * K.glide_out_beats, false, now);
+  if (UI.glide) (UI.stillLog = UI.stillLog || []).push({ at: Math.round(now), round: FIGHT.S.round, off: off.map(function (q) { return q.id; }).filter(function (id, i, a) { return a.indexOf(id) === i; }), fz: UI.glide.fz, tz: UI.glide.tz, ms: UI.glide.ms });
 }
 
 /* ===== THE KILL CAMS, REMADE (ANIMATION, rule 426(h), ask lines 365 and 498; Paolo 11/3: 'in the early combat you know we had kill
@@ -12223,7 +12267,7 @@ function draw(now) {
   const S = FIGHT.S, u = FIGHT.current(), tw = UI.tw * UI.zoom, th = UI.th * UI.zoom;
   const busy = UI.anim.length > 0;
   UI.ladders = [];   /* __THE_OLD_LAYOUT_THE_NEW_HOUSES__ (rule 423(d), Paolo 11/7: 'there's no ladder system, the ladder system is not realistic'): no ladders drawn (drawLadders kept for a mod) */
-  drawFog(now);   /* rule 157: what none of his men can see reads dark, under the marks so the chalk still reads */
+  /* rule 157's dark over the tiles his men could not see is gone (rule 588(b), FIGHT SCREEN 11): every tile and every man, always */
   mkOn();
   /* YOUR FORMATION: your two columns in one chalk line (where your men can go); once a man is picked, a chalk dot on every free
      tile he may stand on, and tape on his */
@@ -12442,80 +12486,10 @@ function draw(now) {
   });
   mkOff();
 }
-/* ---------------- WHAT YOUR CREW CAN'T SEE READS DARK (COMBAT [what the crew can't see reads dark], rule 157, Paolo 10/24:
-   'some enemies behind the line don't get shown; if you want a vision system in combat you have to do a lot better: if there
-   are tiles that our team, with their vision all together, can't see, you've gotta be able to tell; a different opacity, maybe
-   a grey darkness to it... it's gotta be done a lot better') ----------------
-   ONE SIGHT FOR THE WHOLE CREW: a tile is seen when any man of his on the field has it inside his vision (the rules' own, the
-   library's: his traits, his helmet, Bow Mastery, the night unless the tile is lit, the height toward lower ground) with nothing
-   that blocks sight between (the rules' sees(): the houses and the walls); FIGHT.sideSees, the same test that hides a man of
-   theirs. Every other tile wears a grey dark by opacity with a soft static over it that steps on the song's sixteenths (a dead
-   channel, analog horror; never flat black), and it lifts over a quarter beat the moment one of his sees it. A man of theirs on
-   a dark tile is not drawn (FIGHT.shown); one seen and then lost leaves a faint rust ring where he was last seen, until he is
-   seen again or falls. Nothing while he sets his line (both lines are shown then, rule 110b). The look is ours.sight. */
-function fogSeen() {
-  const S = FIGHT.S, mine = S.units.filter(function (v) { return v.side === 'you' && FIGHT.onField(v); });
-  const key = S.w + 'x' + S.h + ':' + (S.night ? 1 : 0) + ':' + S.round + ':' + mine.map(function (v) { return v.id + '@' + v.x + ',' + v.y; }).join(';');
-  if (UI.fogKey === key && UI.fogSeen) return UI.fogSeen;
-  const seen = new Uint8Array(S.w * S.h);
-  for (let y = 0; y < S.h; y++) for (let x = 0; x < S.w; x++) seen[y * S.w + x] = FIGHT.sideSees('you', { x: x, y: y }) ? 1 : 0;
-  UI.fogKey = key; UI.fogSeen = seen; return seen;
-}
-/* four frames of static, cells of two device pixels, light specks on nothing: the pattern steps one frame a sixteenth */
-function fogStatic(k) {
-  UI.fogPat = UI.fogPat || [];
-  if (!UI.fogPat[k]) {
-    const G = R('ours.sight'), c = document.createElement('canvas'), N = 64; c.width = c.height = N; const g = c.getContext('2d'), rnd = mulberry(7919 * (k + 1));
-    g.globalAlpha = G.dark_alpha; g.fillStyle = G.dark; g.fillRect(0, 0, N, N);   /* the dark and its static in one tile of pattern: one fill a frame */
-    for (let y = 0; y < N; y += 2) for (let x = 0; x < N; x += 2) { const r = rnd(); if (r < G.static_density) { const v = 150 + Math.floor(rnd() * 90); g.globalAlpha = G.static_alpha * (.35 + rnd() * .65); g.fillStyle = 'rgb(' + v + ',' + v + ',' + (v - 6) + ')'; g.fillRect(x, y, 2, 2); } }
-    UI.fogPat[k] = cx.createPattern(c, 'repeat');
-  }
-  return UI.fogPat[k];
-}
-function drawFog(now) {
-  const S = FIGHT.S; if (!S || S.deploy || !S.w) { UI.fogA = null; return; }
-  const G = R('ours.sight'), seen = fogSeen(), n = S.w * S.h;
-  if (!UI.fogA || UI.fogA.length !== n) { UI.fogA = new Float32Array(n); for (let i = 0; i < n; i++) UI.fogA[i] = seen[i] ? 0 : 1; }
-  const dt = Math.max(0, Math.min(100, now - (UI.fogT || now))); UI.fogT = now;
-  const step = dt / Math.max(1, beatMs() * G.lift_beats), slot = Math.floor((now - SONG.at) / (songBeat() / 4)), pat = fogStatic(((slot % 4) + 4) % 4);
-  let dark = 0;
-  mkOn();
-  /* the whole dark in one path (a run of dark tiles along a row is one rectangle), two fills a frame; only a tile still lifting
-     or falling is drawn on its own */
-  const full = new Path2D(), part = [], vw = W * DPR, vh = H * DPR;
-  for (let y = 0; y < S.h; y++) {
-    let run = -1;
-    for (let x = 0; x <= S.w; x++) {
-      const i = y * S.w + x; let a = 0;
-      if (x < S.w) { const want = seen[i] ? 0 : 1; a = UI.fogA[i]; a = want > a ? Math.min(want, a + step) : Math.max(want, a - step); UI.fogA[i] = a; if (a >= .01) dark++; }
-      const solid = x < S.w && a >= .999;
-      if (solid && run < 0) run = x;
-      if (!solid && run >= 0) { const A = mkTile(run, y), Bt = mkTile(x - 1, y); const X = A.x0 * MKU, Y = A.y0 * MKU, X1 = Bt.x1 * MKU, Y1 = A.y1 * MKU;
-        if (X1 > 0 && Y1 > 0 && X < vw && Y < vh) full.rect(X, Y, X1 - X, Y1 - Y); run = -1; }
-      if (x < S.w && a >= .01 && a < .999) part.push(i);
-    }
-  }
-  cx.globalAlpha = 1; cx.fillStyle = pat; cx.fill(full);
-  part.forEach(function (i) { const T = mkTile(i % S.w, Math.floor(i / S.w));
-    cx.globalAlpha = UI.fogA[i]; cx.fillRect(T.x0 * MKU, T.y0 * MKU, (T.x1 - T.x0) * MKU, (T.y1 - T.y0) * MKU); });
-  cx.globalAlpha = 1;
-  /* the last seen: a man of theirs lost from sight leaves his ring where he stood when they last saw him */
-  const lost = [];
-  S.units.forEach(function (v) {
-    if (v.side === 'you') return;
-    if (!FIGHT.onField(v)) { v._lastSeen = null; return; }
-    if (FIGHT.shown(v)) { v._lastSeen = { x: v.x, y: v.y }; v._lostAt = undefined; return; }
-    if (v._lastSeen) { if (v._lostAt === undefined) v._lostAt = now; lost.push(v); }
-  });
-  lost.forEach(function (v) {
-    const k = Math.min(1, (now - v._lostAt) / (songBeat() * G.lost_beats)), a = G.lost_alpha[0] + (G.lost_alpha[1] - G.lost_alpha[0]) * k;
-    const X = sx((v._lastSeen.x + .5) * UI.tw), Y = sy((v._lastSeen.y + .9) * UI.th), r = Math.max(5, Math.min(UI.tw * UI.zoom * .4, manH() * RING_W));
-    cx.globalAlpha = a; mkEllipse(X, Y + 1, r, r * .36, MK.ink, 'rim'); mkEllipse(X, Y, r, r * .36, MK.rust, 'rim');
-  });
-  cx.globalAlpha = 1;
-  mkOff();
-  UI.fogDark = dark; UI.fogLost = lost.length;
-}
+/* ---------------- WHAT YOUR CREW CAN'T SEE READS DARK: DEAD (VAMILY rule 588(b), Paolo 12/7: 'I'm not even a big fan of the sight
+   shit, bro... you just can see them'). Rule 157's grey dark with its static over every tile none of his men could see, and the rust
+   ring a lost man left, were cut by FIGHT SCREEN 11 (12/10); the old gate is in graveyard/what_the_crew_cant_see_retired_12_10_26/
+   with its post-mortem. Night stays a colour (rule 73). ---------------- */
 /* ---------------- THE RIG ON THE BOARD (COMBAT [the fight wears the 3D models], rule 121, Paolo 10/19: 'a full
    implementation of the 3D models, that's top priority'; 'EVERYTHING IS A 3D MODEL NOW... WTF TRYING TO COMBINE THE TWO') ----
    Every man is his rig model (slices/fight_rig, tools/bohemia_combat_the_fight_wears_the_rig.py): PORTRAIT's bodies of the
@@ -13986,7 +13960,7 @@ function layAt(v, body) {
 function layKey() {
   const S = FIGHT.S, u = FIGHT.current(), pe = UI.pend || {};
   return [UI.cx, UI.cy, UI.zoom, kickKey(), cx.canvas.width, cx.canvas.height, !!S.night, S.round, u ? u.id + '@' + u.x + ',' + u.y : '', UI.anim.length > 0, !!S.over, !!S.deploy,
-    pe.target ? pe.target.id : '', pe.path ? pe.path.length : 0, pe.sweep || '', UI.skillMode || '', UI.dsel ? UI.dsel.x + ',' + UI.dsel.y : '', !!UI.drag, UI.fogKey || '', UI.gkey || '',
+    pe.target ? pe.target.id : '', pe.path ? pe.path.length : 0, pe.sweep || '', UI.skillMode || '', UI.dsel ? UI.dsel.x + ',' + UI.dsel.y : '', !!UI.drag, UI.gkey || '',
     S.units.map(function (v) { return v.x + ',' + v.y + (v.dead ? 'd' : v.down ? 'w' : ''); }).join(';')].join('|');
 }
 function keepLayers(bodies, men) {
@@ -15853,6 +15827,7 @@ function fightNow() {
   if (!FIGHT.startFight()) return;
   UI.dsel = null; UI.drag = null; keepLine(); say(UI.auto ? '' : walkSay());
   FIGHT.S.units.forEach(function (v) { v._hpEnd = Math.max(0, v.hp); v._armEnd = v.armB + v.armH; });   /* __THE_LAST_HIT_ON_THE_CARD__: the bell is everyone's first mark */
+  if (camHolds()) { UI.pinched = false; UI.touchTurn = null; }   /* rule 588(a): the bell frames the whole fight, whatever he looked at while he set his line; from here his touch is his */
   fitNow(beatMs() * (1 + 1));   /* both teams stay on the glass (rule 104a) */
   hud();
 }
@@ -16271,6 +16246,7 @@ function start() {
     /* THE OPEN (rule 104a, amending 79's 'on your line, a pinch shows the rest'): both teams on the glass, the man at 112.
        Two beats of stillness (nothing happens in the first second). */
     const dep = FIGHT.S.deploy && !UI.auto;
+    UI.pinched = false; UI.touchTurn = null; UI.glide = null; UI.stillLog = [];   /* rule 588(a): a new fight opens on the whole fight, never on where his fingers left the last one */
     fitNow();   /* BOTH TEAMS ON ONE SCREEN (rule 104a): the open holds every man of both teams, no swipe; the man still 112 */
     UI.t0 = performance.now(); SONG.read = -1e9; songRead(UI.t0); UI.openUntil = UI.t0 + beatMs() * 4.5;
     document.getElementById('load').style.display = 'none';

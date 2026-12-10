@@ -100,3 +100,41 @@ Tool: tools/bohemia_fight_screen_the_still_camera.js (new), --before a copy of m
   may retire those legs.
 
 ## 5. AFTER (filled in by the build commit)
+
+BUILD 12/10d - THE FIGHT CAMERA HOLDS STILL, EVERY ENEMY IN SIGHT. The same tool, the same fight (seed 5, the suburb, AUTO at speed 2):
+
+| | main before | 12/10d after |
+|---|---|---|
+| glides in 9 rounds, laptop | 28 (9 coming in) | 2 (both out, two beats each, round 1 as the lines walked past the frame) |
+| glides in 9 rounds, phone upright | 100 | 2 (both out, rounds 6 and 7) |
+| frames with a man off the glass | laptop 14, phone 421 | laptop 13, phone 18, every one while a glide was taking him in |
+| snaps (a move with no glide, no touch) | 0 | 0 |
+| his touch at round 2, frames it moved after with no new touch, to round 5 | 100 (given back at his next man's turn) | 0, and still his at round 5 |
+| tiles under the dark, most | 105 | 0 |
+| frames with a man of theirs not drawn (AUTO, day) | 0 | 0 |
+| night, theirs 19 tiles off behind the houses: seen / drawn | 0 / 0 of 9 | 9 / 9 of 9 |
+| his farthest pinch: tiles on the glass | laptop 300/300, phone 180/300 | the same (the far stop was not touched) |
+
+BY HAND (seed 7, the street, the laptop): he pinched in to the near stop while setting his line and pressed FIGHT: the bell framed
+every man (allFramed true at 0.369) and took his finger's hold off once; on AUTO after it one glide out at round 2 when man c9 walked
+past the frame's edge (two beats at speed 2, 500 ms).
+
+THE PICTURES: records/target/FIGHT_SCREEN_ELEVEN_EVERY_ENEMY_IN_SIGHT_12_10.webp (the laptop at night, before above, after below: the
+east edge's nine men of theirs, and the turn strip's blanked face shown); records/target/fight_screen_eleven_12_10/ BEFORE_ and AFTER_
+for the laptop and the phone, the AUTO fight late and the night.
+
+WHILE HE SETS HIS LINE (before the bell) the lineup keeps its own frame, the old auto-frame with HIS LINE WHOLE (COMBAT FOUR 11/21),
+moving only when he or a formation moves his men: the first cut held the camera there too and broke THE FIGHT HIS LINE WHOLE legs 1 to 3
+(the frame went past the far stop and lost his line's slide); the still camera now starts at the bell. That gate's leg 4 ('centred
+between the lines') is red the same on main (-41.6 points, 515(e)'s room behind them).
+
+SAID, NOT CLAIMED: on his phone upright the farthest pinch shows 180 of the board's 300 tiles at once (12 of 20 columns): the map's
+no-black ring (his eleventh votes) holds the far stop on a tall glass. Every man is framed at the open (21 men, allFramed true), and a
+pan shows the rest. Widening it means a wider ring of the map drawn round the board (memory, rule 529): NEXT, not done.
+
+GATES: THE FIGHT CAMERA HOLDS STILL (new) green; THE PART BRINGS ITS PERK 17/0 (P4e re-aimed); THE NEW ENEMIES 11/2: THE CUTTER
+re-aimed and green; THE FOLD (factions missing old_order) and SIZED TO THE CREW red the same on clean main (that gate is FILED, ask row
+683); THE FIGHT HIS LINE WHOLE 5/1 (leg 4 red the same on main); A FAR TILE WALKS AS FAR AS HE CAN 6/0; EVERY ACTION ON THE BEAT 8/0; THE
+FORMATION IS KEPT 22/1 (red the same on main, 1 2 4 5 5); GATE REGISTRY 6/1 (main's 50 orphans); DEMO BUILD 25/0; PAGES PUBLISH 31/0;
+THE RED DEBT ONLY SHRINKS 4/0 (360 named, 293 left). Retired with post-mortems: WHAT THE CREW
+CAN'T SEE, THE FIGHT AS CLOSE AS IT CAN BE.

@@ -113,14 +113,14 @@ async function fight() {
       for (let y = 0; y < S.h && !spot; y++) for (let x = 0; x + 9 < S.w && !spot; x++) { let ok = true; for (let i = 0; i <= 9 && ok; i++) ok = T.passable(x + i, y) && !T.unitAt(x + i, y) && !T.sightBlock(x + i, y) && !T.litAt(x + i, y); if (ok) spot = { x: x, y: y }; }
       S.night = true; S.lit = S.lit || [];
       me.x = spot.x; me.y = spot.y; it.x = spot.x + 9; it.y = spot.y; it.weapon = gun; it.rounds = null; it.flashAt = null; mate.fled = true;
-      const far = T.vision(me, it) < 9, s0 = T.sideSees('you', it);
+      /* RE-AIMED 12/10 (FIGHT SCREEN 11, VAMILY rule 588(b): no sight in a fight): every man is seen, so the eye shows nothing more;
+         what stays is the flash mark at night and the page's line that the eye caught it. The part's new edge is PERKS' to give */
+      const s0 = T.sideSees('you', it);
       me.implants = ['sees_the_flash']; const n0 = S.log.length; T.spendRound(it); const s1 = T.sideSees('you', it), sd = said(n0, 'sees_flash', me.id);
-      S.round += O('perk_sees_the_flash').shown_rounds + 1; const stale = T.sideSees('you', it); S.round -= O('perk_sees_the_flash').shown_rounds + 1;
       me.implants = []; const noEye = T.sideSees('you', it);
-      me.implants = ['sees_the_flash']; it.flashAt = null; it.weapon = bow; T.spendRound(it); const bowSeen = T.sideSees('you', it);
       it.weapon = gun; it.flashAt = null; S.night = false; T.spendRound(it); const day = it.flashAt != null; S.night = was; me.implants = []; it.flashAt = null;
-      say('P4e SEES THE FLASH: at night their gun 9 houses off in the dark shows through his eye, and the page says so; gone after ' + O('perk_sees_the_flash').shown_rounds + ' round; no eye, a bow, the day: not', far && !s0 && s1 && sd && !stale && !noEye && !bowSeen && !day,
-        'unseen first ' + !s0 + ', after the flash ' + s1 + ', said ' + sd + ', later ' + stale + ', no eye ' + noEye + ', a bow ' + bowSeen + ', by day ' + day); }
+      say('P4e SEES THE FLASH (rule 588(b)): their gun 9 houses off in the dark is seen with or without the eye; the eye still marks the flash at night and the page says so; never by day', s0 && s1 && sd && noEye && !day,
+        'seen before ' + s0 + ', after the flash ' + s1 + ', said ' + sd + ', no eye ' + noEye + ', by day ' + day); }
     /* f: SWITCHED OFF */
     { fresh(me); fresh(mate); fresh(it); me.x = 2; me.y = 2; it.x = 3; it.y = 2; mate.x = 2; mate.y = 3; it.resolve = 60; me.resolve = 40; mate.resolve = 40;
       it.perks = ['fearsome', 'taunt']; const h0 = T.shoutHears(it).indexOf(me) >= 0, tt0 = T.skillTargets(it, 'taunt').some(q => q.id === me.id);

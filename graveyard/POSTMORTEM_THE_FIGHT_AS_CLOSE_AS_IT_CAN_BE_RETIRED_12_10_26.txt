@@ -1,0 +1,21 @@
+POST-MORTEM: THE FIGHT AS CLOSE AS IT CAN BE, RETIRED (FIGHT SCREEN 11, 12/10/26; VAMILY rules 588(a), 288(b)(c) amended, 495). File in
+graveyard/the_fight_as_close_as_it_can_be_retired_12_10_26/, its row out of gates/bohemia_gates.py, its quarantine line struck (it was
+FILED there since 11/21, ask row 689: 39 passed, 12 failed, red alone too).
+
+WHAT IT GUARDED: rule 288(b)(c) (Paolo 10/26: 'from the map into combat we always want everyone, the enemies to the crew, as zoomed in
+as possible until we start touching and moving the camera... as it gets smaller and smaller, it fits the screen'): the auto-frame aimed
+every frame at the tightest frame of every fighter and glided there inside a beat (leg 3, it re-fits within a beat of every walk, fall
+and act); it came in a tenth or more as the fight drew together (leg 5); his touch was given back at the start of his next man's turn
+(the touch leg); never a man off the glass (leg 2); never a snap (leg 4); the open the tightest frame (leg 1); the flip (leg 6).
+
+WHAT KILLED IT: rule 588(a). Paolo 12/7: 'during combat the camera be moving way too much, bro.' The camera frames the whole fight at
+the open and HOLDS; it moves only when something happens off the screen, once and slowly; his own drag and pinch always win. Measured
+on main 5ec8b8e59 before the change: 28 glides in 9 rounds on the laptop (9 of them coming in), 100 on the phone, and his touch taken
+back at his next man's turn. Legs 3 and 5 and the touch leg assert exactly the motion he rejected; leg 2's half-beat swing is what
+'slowly' replaced. FIGHT SCREEN 11 kept the old auto-frame only behind window.__CAM_FOLLOWS (the plant and a mod)
+(records/BOHEMIA_FIGHT_SCREEN_ELEVEN_THE_STILL_CAMERA_AND_NO_SIGHT_12_10_26.md).
+
+WHAT HOLDS IT NOW: gates/the_fight_camera_holds_still_gate.js (THE FIGHT CAMERA HOLDS STILL): C1 the open holds every man of both sides
+(this gate's leg 1, the open still the tightest frame: fitNow); C2 a glide only when a man would stand off the glass, out only, at most
+four in a fight (planted: the old auto-frame turns it red); C3 every glide two beats; C4 never a snap (this gate's leg 4); C5 his drag or
+wheel keeps the camera to the fight's end. The flip (leg 6) is no longer a move the camera makes by itself.

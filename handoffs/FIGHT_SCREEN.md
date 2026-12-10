@@ -5,6 +5,61 @@
 # the speaking cards) and the fight's opening line. NEVER EDITED BY THIS LANE: the boards, the hand-over from the map and AUTO (COMBAT
 # THREE's). UI THREE was told the fight's unit card; by rule 449 it is this lane's now.
 
+FIGHT SCREEN 11 (fight-screen-eleven-01gkdyur): 12/10 LATEST -- [still camera] [every enemy] BUILD 12/10d - THE FIGHT CAMERA HOLDS STILL,
+EVERY ENEMY IN SIGHT, BUILT, SEEN IN REAL PICTURES OF THE FIGHT PAGE AT BOTH SIZES, NOT YET IN HIS HANDS (VAMILY rule 588, Paolo 12/7:
+'during combat the camera be moving way too much, bro... I'm not even a big fan of the sight shit, bro... you just can see them'; rules
+157 DEAD, 515(e) the start, 288(b)(c) amended, 556, 499(h), 565). Both halves were this lane's by the coordinator's word (588(d) named
+COMBAT for (b)). Record: records/BOHEMIA_FIGHT_SCREEN_ELEVEN_THE_STILL_CAMERA_AND_NO_SIGHT_12_10_26.md (s1 to s4 committed before the
+build, b3da3f3de; s5 the numbers). Picture: records/target/FIGHT_SCREEN_ELEVEN_EVERY_ENEMY_IN_SIGHT_12_10.webp (before above, after below).
+BATTLE BROTHERS, READ in the Legends copy (a479c3bc8): every AI act calls adjustCameraToTarget first (its options' Always Focus AI
+Movement turns the swing off); tactical_state's IsFogOfWarVisible false fills the player's visibility every round (the no-fog switch).
+(1) MEASURED BEFORE (main 5ec8b8e59, seed 5 suburb AUTO): 28 glides in 9 rounds on the laptop (9 coming in), 100 on the phone; his touch
+    given back at his next man's turn (100 frames moved after); at night 0 of 9 men of theirs drawn 19 tiles off; dark over 105 tiles.
+(2) BUILT, THE CAMERA (slices/BOHEMIA_FIGHT.html, THE FIGHT CAMERA HOLDS STILL beside autoFrame): camHolds(); stillCam(now): the bell
+    (fightNow, and the board coming up) frames the whole fight (fitBoth, 515(e)'s room behind them) and it HOLDS; one glide, out only,
+    ours.the_still_camera.glide_out_beats (2) of the song with out_room (12%) more ground, only when a man on the field or a walk still
+    to play would stand off the glass (stillPoints, stillOff; runners not chased); follow, roundFit, the walk and free-swing follows and
+    thinkAhead's camera wait are off under it; camBack never gives his touch back (his_touch_for_the_fight); the bell takes his pinch
+    off once (the fight opens framed); a new fight opens framed. WHILE HE SETS HIS LINE (before the bell) the lineup's frame is the old
+    auto-frame with HIS LINE WHOLE, as it was. window.__CAM_FOLLOWS keeps the old auto-frame after the bell (the plant, a mod).
+    UI.stillLog: every glide it asked and who was off.
+(3) BUILT, NO SIGHT: FIGHT.sideSees says yes for every man, both sides (__NO_SIGHT_IN_THE_FIGHT__), the cutter's lurk kept as a WAIT
+    (cleared within lurk.seen_within, or by his blow); drawFog, fogSeen, fogStatic and the last-seen ring cut; flashSeen gone; Anticipation
+    (hitTheDeck) needs only a clear line; the roof's line lost 'sees n farther'; slices/bohemia_injury_card.js drops a vision loss from
+    the chips and the line (felt). vision() and traitVision() stay DORMANT (nothing in the fight reads them). ours.sight trimmed to
+    per_level (dead row, said); ours.the_still_camera new.
+(4) AFTER: 2 glides in 9 rounds on each size, every one out and two beats; touch kept to round 5 (0 frames moved); night 9 of 9 drawn;
+    0 dark tiles. By hand: pinched in while setting the line, FIGHT framed all 21. SAID: the phone upright's farthest pinch shows 180 of
+    300 tiles (the no-black ring); he pans for the rest.
+(5) GATE THE FIGHT CAMERA HOLDS STILL (new, gates/the_fight_camera_holds_still_gate.js, about 4 min; driver
+    tools/bohemia_fight_screen_the_still_camera.js laptop|phone <out> [--before <page>]; STILL_PLANT, SIGHT_PLANT, STILL_ONLY):
+    C1 to C5, S1 to S4, two plants. RETIRED with post-mortems: WHAT THE CREW CAN'T SEE (graveyard/what_the_crew_cant_see_retired_12_10_26/)
+    and THE FIGHT AS CLOSE AS IT CAN BE (graveyard/the_fight_as_close_as_it_can_be_retired_12_10_26/, its quarantine line struck, red
+    debt 361/293 -> 360/293). RE-AIMED: THE NEW ENEMIES leg 9 (THE CUTTER), THE PART BRINGS ITS PERK P4e (SEES THE FLASH).
+GATES ON THE LAST TREE: THE FIGHT CAMERA HOLDS STILL 22/0 (21/1 on the run before: S4 read a code comment; fixed), THE PART BRINGS ITS
+PERK 17/0, THE NEW ENEMIES 11/2 (THE FOLD and SIZED TO THE CREW red the same on clean main; FILED row 683), THE FIGHT HIS LINE WHOLE
+5/1 (leg 4 'centred between the lines' red the same on main, -41.6 points: 515(e)'s room behind them), A FAR TILE WALKS 6/0, GATE
+REGISTRY 6/1 (50 orphans, main's, quarantined), EVERY ACTION ON THE BEAT 8/0, THE FORMATION IS KEPT 22/1 (the line's round-1 walk,
+red the same on main: 1 2 4 5 5), DEMO BUILD 25/0, PAGES
+PUBLISH 31/0, THE RED DEBT ONLY SHRINKS 4/0. Rule 512: the fight page +0.1 KB (the fog's code out, the still camera's in).
+LESSONS: (a) a test that moves the camera and presses a button in one breath reads as a hand on the camera (camAt is kept a frame
+behind): give it a frame between; (b) a words check reads the words, never the line's comments; (c) the lineup is
+not the fight: the first cut held the camera while he set his line and broke HIS LINE WHOLE; the still camera starts at the bell.
+FOR PERKS: the implant SEES THE FLASH did one thing, show a gunman at night through the eye; with no sight that is nothing. Its flash
+mark and its line stay; its new edge is yours to give (the gate's P4e now holds only the mark and the line).
+FOR COMBAT: THE PC PLAYTEST and THE REBUILT FIGHT PLAYS still read T.vision for the dormant number (height and a lit tile); those legs
+guard a number nothing uses now: retire them when you are next in them. AUTO's targets now see every man (sideSees both sides).
+FOR FORMATIONS TWO / COMBAT FOURTEEN: the bell (fightNow) now clears his touch's hold before it frames; nothing else in the opening moved.
+NEXT, in order:
+ (1) His votes and EYES' notes on 12/10d (rule 441(b)); the numbers are ours.the_still_camera (TUNING's).
+ (2) The phone upright's far stop: the whole board at once needs a wider ring of the map round the board (memory, rule 529): measure first.
+ (3) The real demo's road fight on his phone, a picture of the held camera through a whole fight.
+ (4) FIGHT SCREEN 10's NEXT (2) to (4) stand.
+[bb Battle Brothers swings its camera to every enemy act (adjustCameraToTarget) unless 'Always Focus AI Movement' is off, and its engine
+has a no-fog switch; ours holds the whole fight and moves only to take a man back onto the glass, and has no fog at all]
+[analog horror: a security camera on a pole: it does not pan to follow you; it holds the whole lot, and when somebody walks out of frame
+it widens once, slowly, and holds again]
+
 FIGHT SCREEN 10 (fight-screen-ten-01gkdyuu): 12/7 LATEST -- [who it hits] BUILD 12/7a - WHO THE SWING HITS, BUILT, SEEN IN REAL PICTURES OF THE
 FIGHT PAGE AT BOTH SIZES, NOT YET IN HIS HANDS (VAMILY rule 573, Paolo 12/7: 'when I got this Claymore, I'm not very sure, when I do the swing,
 what I'm about to hit, bro. You need to make that fucking clear'; rules 495, 499(h), 512, 556, 565, 569). VOTE fight-screen-who-the-swing-hits-12-7.

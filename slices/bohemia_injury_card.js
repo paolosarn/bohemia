@@ -111,7 +111,11 @@
     return k;
   }
   function days(doc, n) { var d = doc.createElement('span'); d.className = 'injd'; d.dataset.days = n; d.appendChild(pixel(doc, 'clock')); d.appendChild(doc.createTextNode(n + (n === 1 ? ' DAY' : ' DAYS'))); return d; }
+  /* NO SIGHT IN A FIGHT (FIGHT SCREEN 11, VAMILY rule 588(b), Paolo 12/7): an injury that took vision (the missing eye, the grazed eye
+     socket) keeps only its other losses; the sight it took is never shown, because the fight has no sight to lose */
+  function felt(p) { return p && p.stat !== 'vision'; }
   function col(doc, list, n) {
+    list = (list || []).filter(felt);
     var c = doc.createElement('div'); c.className = 'injcol';
     var r = doc.createElement('div'); r.className = 'injrow'; list.forEach(function (p) { r.appendChild(chip(doc, p)); });
     if (!list.length) { var z = doc.createElement('span'); z.className = 'injnone'; z.textContent = 'NO PENALTY'; r.appendChild(z); }
@@ -195,7 +199,7 @@
        BohemiaInjuryCard.line(inj, id)     that line: 'Pierced chest: 6 days, wind -10%.' / 'Broken elbow joint: a scar for life.'
      Read from the same injuryOf as the clinic's card; nothing typed per injury. Words draft:true (WORDS may better them). ==== */
   function cap(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase(); }
-  function penWords(list) { return (list || []).map(function (p) { return (SAY[p.stat] || p.stat.replace(/_/g, ' ')) + ' ' + (p.value > 0 ? '+' : '') + p.value + (p.unit === '%' ? '%' : ''); }); }
+  function penWords(list) { return (list || []).filter(felt).map(function (p) { return (SAY[p.stat] || p.stat.replace(/_/g, ' ')) + ' ' + (p.value > 0 ? '+' : '') + p.value + (p.unit === '%' ? '%' : ''); }); }
   function woundName(inj) { return inj && inj.wound ? (inj.fresh ? inj.fresh.name : markName(inj.wound.mark)) : ''; }
   function line(inj, id) {
     if (!inj) return '';

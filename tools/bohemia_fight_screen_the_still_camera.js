@@ -41,6 +41,7 @@ if (process.env.SIGHT_PLANT) {
   serve['/slices/BOHEMIA_FIGHT.html'] = o;
 }
 const PLANT_CAM = !!process.env.STILL_PLANT;
+const ONLY = process.env.STILL_ONLY ? process.env.STILL_ONLY.split(',') : null, runs = (k) => !ONLY || ONLY.indexOf(k) >= 0;   /* STILL_ONLY=auto,touch,night */
 
 /* ---- in the page: the phone up in its corner, the way the shell's _paint hands it to every frame (THE FIGHT AS CLOSE AS IT CAN BE's) ---- */
 const PHONE_UP = () => {
@@ -105,7 +106,7 @@ const runFor = async (p, ms, until) => { const t = Date.now(); while (Date.now()
 (async () => {
   const R = { way: WAY, before: !!BEFORE, plant: { cam: PLANT_CAM, sight: !!process.env.SIGHT_PLANT }, seed: SEED, kind: KIND };
   /* ---- 1. AUTO, the bell to the end ---- */
-  {
+  if (runs('auto')) {
     const { d, p, errs } = await fightPage({ seed: SEED, kind: KIND, speed: SPEED, auto: true, teach: false, odds: false });
     try {
       await p.waitForFunction(() => performance.now() > FIGHT_UI.openUntil && FIGHT.S.round >= 1, null, { timeout: 60000 });
@@ -117,7 +118,7 @@ const runFor = async (p, ms, until) => { const t = Date.now(); while (Date.now()
     } finally { await d.close(); }
   }
   /* ---- 2. HIS TOUCH at the second round, then nothing moves it ---- */
-  {
+  if (runs('touch')) {
     const { d, p, errs } = await fightPage({ seed: SEED, kind: KIND, speed: SPEED, auto: true, teach: false, odds: false });
     try {
       await p.waitForFunction(() => performance.now() > FIGHT_UI.openUntil && FIGHT.S.round >= 2 && !FIGHT_UI.glide, null, { timeout: 60000 });
@@ -140,7 +141,7 @@ const runFor = async (p, ms, until) => { const t = Date.now(); while (Date.now()
     } finally { await d.close(); }
   }
   /* ---- 3. NIGHT: theirs on the far side behind the houses, every one drawn; the far stop holds the whole board ---- */
-  {
+  if (runs('night')) {
     const { d, p, errs } = await fightPage({ seed: SEED, kind: KIND, speed: 1, deploy: false, formation: null, night: true, teach: false, odds: false });
     try {
       await p.waitForFunction(() => performance.now() > FIGHT_UI.openUntil && FIGHT.S.round >= 1, null, { timeout: 60000 });

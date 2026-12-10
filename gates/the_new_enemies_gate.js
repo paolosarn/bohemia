@@ -134,10 +134,12 @@ const one = (kind, n) => setup({ party: [{ kind, count: n || 1 }] });
 
 /* 9 */
 { const S = setup({ party: [{ kind: 'water_cutter', count: 1 }] }), u = S.units.filter(x => x.kind === 'water_cutter')[0], me = S.units.filter(x => x.side === 'you')[0];
+  /* RE-AIMED 12/10 (FIGHT SCREEN 11, VAMILY rule 588(b): no sight in a fight, every enemy seen the whole fight): the cutter is SEEN
+     at any distance; his lurk is a WAIT now (he lies still until a man of the other side is within two tiles, or he strikes) */
   field(S, [u, me]); put(u, 5, 5); put(me, 5, 9); u.lurking = true;
-  const far = F.sideSees('you', u); put(me, 5, 7); const near = F.sideSees('you', u); put(me, 5, 10); const stays = F.sideSees('you', u);
+  const far = F.sideSees('you', u), waitsFar = u.lurking; put(me, 5, 7); const near = F.sideSees('you', u), waitsNear = u.lurking; put(me, 5, 10); const stays = F.sideSees('you', u);
   u.lurking = true; put(me, 5, 6); turn(S, u); F.aiStep(u); put(me, 5, 10); const struck = !u.lurking;
-  leg(!far && near && stays && struck, '*** THE CUTTER ***: unseen four tiles off, seen at two, still seen after; striking shows him', 'far ' + far + ', near ' + near + ', after ' + stays + ', shown by his blow ' + struck); }
+  leg(far && near && stays && waitsFar && !waitsNear && struck, '*** THE CUTTER ***: seen four tiles off (rule 588(b)) and lying in wait there, his wait ends at two tiles; striking ends it too', 'seen far ' + far + ', waits far ' + waitsFar + ', waits at two ' + waitsNear + ', seen after ' + stays + ', the wait ended by his blow ' + struck); }
 
 /* 10 */
 { const P = N.numbers.poison.value; let ok = false, why = 'no blood drawn in 40 tries';
