@@ -1079,3 +1079,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1046 | 'the first character you start off with, the main character, they can get one perk point through a main quest or something' | 601(c) | QUEST LINES, PERKS | LIVE (BUILD 12/10a, the Sausage Maker's cold room) |
 | 1047 | 'Dont worry about the oscar shit' | none (not the game: Oscar's roofing ad) | COORDINATOR | DONE (the ending question dropped) |
 | 1048 | 'Keep going' | 587, 588, 591, 600 | COORDINATOR | DONE (read as his go: FORMATIONS TWO replaces the stuck FORMATIONS ONE; FIGHT SCREEN ELEVEN, COMBAT FOURTEEN, SOUNDS EIGHT opened 12/10) |
+| 1049 | 'Medicine is a little too hard to acquire' | 602 (amends 585(a)) | ECONOMY, TUNING | LIVE (BUILD 12/10b: every town's stall, RUN tab) |

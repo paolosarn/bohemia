@@ -273,7 +273,8 @@
     if (rs != null && rs > hours[0] && rs <= m && rs < hours[1]) from = rs;
     var f = Math.max(0, Math.min(1, (m - from) / Math.max(1, hours[1] - hours[0])));
     var luck = 1 + num(D.spread, 0) * (seedOf(String(ctx.seed || '') + ':' + good + ':' + (ctx.day | 0)) * 2 - 1);
-    var burn = full * (1 - num(D.left_at_close, 0.25)) * f * luck * (ctx.need > 0 ? ctx.need : 1);
+    var LC = D.left_at_close, lc = (LC && LC.by_good && typeof LC.by_good[good] === 'number') ? LC.by_good[good] : num(LC, 0.25);   /* rule 602: a good may keep more at dusk (meds 0.4) */
+    var burn = full * (1 - lc) * f * luck * (ctx.need > 0 ? ctx.need : 1);
     var left = Math.max(0, Math.round(full - burn - (ctx.bought | 0)));
     var climb = 1 + num(D.climb, 1) * (1 - left / full);
     return { open: open, full: full, left: left, climb: climb, gone: left <= 0, restocked: from !== hours[0] };

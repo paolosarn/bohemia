@@ -810,9 +810,9 @@
      "fortress": 30
     },
     "meds": {
-     "camp": 2,
-     "town": 5,
-     "fortress": 10
+     "camp": 3,
+     "town": 6,
+     "fortress": 12
     },
     "rounds": {
      "camp": 3,
@@ -826,6 +826,8 @@
   },
   "left_at_close": {
    "value": 0.2,
+   "by_good": {"meds": 0.4},
+   "by_good_why": "VAMILY rule 602 (Paolo 12/10: 'Medicine is a little too hard to acquire', amending rule 585): the town's own people buy medicine down slower than food, so a calm town still has 40% of its doses at dusk instead of 20%, and a sick town (need 3) runs out after noon instead of before it. Still the scarcest thing on the shelf: food keeps 14 a day in a town against 6 doses",
    "unit": "of the dawn stock a calm day leaves at dusk, after the town's own people have bought",
    "source": "research s3: Battle Brothers' 'Raided: -50% items available' and 'Ambushed Trade Routes: -25% items available' (0054, 0888, 1626 situation files) as the size of a bad day against a calm one",
    "why": "a calm town still has a little at dusk; a short or unlucky one does not"
