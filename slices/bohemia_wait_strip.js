@@ -13,6 +13,11 @@
   'use strict';
   var doc = root.document; if (!doc) return;
   var S = { on: false, msg: null, el: null, sig: '', keys: {}, men: null };
+  /* RULE 606 (Paolo 12/11, his screenshot of this strip over the camp: 'I want this gone from the camp page asap'): OFF THE GLASS.
+     Nothing of it is drawn and the page makes no room for it; the wait itself still runs (a rest waits TILL HEALED and stops when
+     every man's hit points are back, rule 572; BREAK CAMP / LEAVE ends it). The keys and the rows stay in this file, unshown, so
+     anything he asks back is one switch. */
+  var GONE = true;
   var KEYS = [['hour', '1 HOUR'], ['morning', 'TILL MORNING'], ['healed', 'TILL HEALED']];   /* draft:true */
   function two(n) { return (n < 10 ? '0' : '') + n; }
   function hhmm(abs) { var m = ((abs % 1440) + 1440) % 1440; return two(Math.floor(m / 60)) + ':' + two(Math.floor(m % 60)); }
@@ -24,6 +29,7 @@
       + '#waitstrip{position:absolute;left:50%;top:var(--wait-top,8px);z-index:7;width:min(calc(420px * var(--u-k,1)),calc(100% - 16px));transform:translateX(-50%);'
       + 'box-sizing:border-box;padding:var(--u-s2,8px);display:none;pointer-events:none;box-shadow:0 2px 0 rgba(0,0,0,.55),0 8px 22px rgba(0,0,0,.5)}'
       + '#waitstrip.on{display:block}'
+      + (GONE ? '#waitstrip,#waitstrip.on{display:none!important}' : '')
       + '#waitstrip .u-btn{pointer-events:auto}'   /* only the keys take a finger: a pinch or a pan over the board goes through to the ground */
       + '@media (max-height:520px){#waitstrip{width:min(calc(600px * var(--u-k,1)),calc(100% - 16px))}#waitstrip .wm{grid-template-columns:repeat(auto-fill,minmax(calc(136px * var(--u-k,1)),1fr))}#waitstrip .ws{margin-top:4px}}'
       + '#waitstrip .wk{display:flex;gap:var(--u-s2,8px)}'
@@ -79,7 +85,7 @@
     try { var L = root.BohemiaCampLook, st = L && L.state ? L.state() : null, tp = st && st.tape; if (tp && tp.top && typeof tp.y === 'number') top = Math.max(top, Math.round(tp.y + (tp.h || 0) + 6)); } catch (_e) {}
     var el = S.el; if (!el) return;
     el.style.setProperty('--wait-top', top + 'px');
-    var host = el.parentNode; if (host && host.style) { host.style.setProperty('--wait-bottom', (top + el.offsetHeight) + 'px'); host.classList.toggle('waitup', S.on); }
+    var host = el.parentNode; if (host && host.style) { host.style.setProperty('--wait-bottom', (top + el.offsetHeight) + 'px'); host.classList.toggle('waitup', S.on && !GONE); }
   }
   function manBar(cv, m) {
     var dpr = Math.max(1, Math.min(3, root.devicePixelRatio || 1)), r = cv.getBoundingClientRect(), W = Math.max(20, Math.round((r.width || 100) * dpr)), H = Math.max(5, Math.round((r.height || 7) * dpr));
@@ -121,7 +127,7 @@
       var hurt = m.hp < m.hpMax - 0.5; e.textContent = m.wound ? woundWord(m) : (hurt ? Math.round(m.hp) + '/' + m.hpMax : 'OK'); e.classList.toggle('ok', !m.wound && !hurt);
       shown.push({ name: m.name, hp: m.hp, hpMax: m.hpMax, wound: m.wound ? m.wound.left : null, tag: e.textContent }); });
     place();
-    root.__WAIT_STRIP = { on: true, kind: W ? W.kind : null, running: run, stop: d.stop ? d.stop.why : null, line: said0, clock: we.textContent, keys: KEYS.map(function (k) { var b = S.keys[k[0]]; return { kind: k[0], on: b.classList.contains('on'), tag: b.querySelector('i').textContent, dead: !!b.disabled }; }), men: shown, at: Date.now() };
+    root.__WAIT_STRIP = { on: true, gone: GONE, kind: W ? W.kind : null, running: run, stop: d.stop ? d.stop.why : null, line: said0, clock: we.textContent, keys: KEYS.map(function (k) { var b = S.keys[k[0]]; return { kind: k[0], on: b.classList.contains('on'), tag: b.querySelector('i').textContent, dead: !!b.disabled }; }), men: shown, at: Date.now() };
   }
   root.addEventListener('message', function (ev) {
     var d = ev && ev.data; if (!d || d.type !== 'BOHEMIA_WAIT') return;

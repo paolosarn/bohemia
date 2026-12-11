@@ -1084,3 +1084,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1051 | 'I never just see enemies roaming in the wild, like ever, like raider groups or orc groups, undead groups, nomad, brigands... I never see anything ever in our game' | 604 | WORLD | LIVE (BUILD 12/11c, MAP) |
 | 1052 | 'you're gonna have to combine the smiley face with the armor and health for enemies and the armor for my teammate... two or three inside of the face... this is my design' | 605 | FIGHT SCREEN | IN FLIGHT (FIGHT SCREEN THIRTEEN, opened 12/11) |
 | 1053 | 'Combine face emoticon with stamina armor and health bars please' | 605(b) | FIGHT SCREEN | IN FLIGHT (FIGHT SCREEN THIRTEEN, opened 12/11) |
+| 1054 | 'I want this gone from the camp page asap u fuck' (his screenshot of the wait strip) | 606 | CAMP, UI | LIVE (BUILD 12/11d, the camp and town rest) |

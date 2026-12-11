@@ -114,7 +114,10 @@ async function run(profile) {
   const sf = () => d.page.frames().find(x => /SETTLEMENT_SCREEN/.test(x.url()));
   const strip = async () => { const f = sf(); return f ? f.evaluate(() => window.__WAIT_STRIP || null).catch(() => null) : null; };
   const tapKey = async (kind) => { const f = sf(); if (!f) return false; const sel = '#waitstrip button[data-wait=' + kind + ']';
-    const vis = await f.evaluate((sel) => { const e = document.querySelector(sel); if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }, sel).catch(() => false); if (!vis) return false;
+    const vis = await f.evaluate((sel) => { const e = document.querySelector(sel); if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }, sel).catch(() => false);
+    if (!vis) { /* rule 606: the strip is off the glass; the wait's own plans still run, so the gate drives them where the key was */
+      const gone = await f.evaluate(() => !!(window.__WAIT_STRIP && window.__WAIT_STRIP.gone)).catch(() => false); if (!gone) return false;
+      return f.evaluate((k) => { if (!window.BohemiaWaitStrip) return false; window.BohemiaWaitStrip.pick(k); return true; }, kind).catch(() => false); }
     const loc = f.locator(sel).first(); if (touch) await loc.tap(); else await loc.click(); return true; };
   try {
     await waitFor(() => fr.evaluate(() => MODE === 'city' && typeof RESTORE_ANSWERED !== 'undefined' && RESTORE_ANSWERED && window.BohemiaCondition && window.BohemiaMapCamp && window.BohemiaWait), 90000);
@@ -141,6 +144,7 @@ async function run(profile) {
     const up = await waitFor(async () => { const s = await strip(); return s && s.on && s.kind === 'healed' && s.running ? s : null; }, 8000, 100);
     await waitFor(() => fr.evaluate(() => CAMP.hours >= 2), 12000, 100); await shot('1_town_running');   /* the wait stops at the hit points now (five hours here): read it while it runs */
     const stripRun = await strip();
+    const stripBox = sf() ? await sf().evaluate(() => { const e = document.getElementById('waitstrip'); if (!e) return { w: 0, h: 0, none: true, waitup: false }; const r = e.getBoundingClientRect(); return { w: r.width, h: r.height, waitup: !!(e.parentNode && e.parentNode.classList && e.parentNode.classList.contains('waitup')) }; }).catch(() => null) : null;
     const done1 = await waitFor(() => fr.evaluate(() => (CAMP.whole ? READ() : null)), 40000, 250);
     const tag1 = up && up.keys ? (up.keys.find(k => k.kind === 'healed') || {}).tag : null;   /* TILL HEALED's own tag the moment it is lit */
     const log1 = await fr.evaluate(() => { clearInterval(window.__W1T); return window.__W1LOG || []; }), h1 = log1.find(r => r.hours === 1) || null;
@@ -163,6 +167,9 @@ async function run(profile) {
     const sm = (stripRun && stripRun.men) || [];
     ok('W6 EACH MAN\'S BAR: the strip shows ' + sm.length + ' men (' + sm.map(m => m.name + ' ' + Math.round(m.hp) + '/' + m.hpMax + ' ' + m.tag).join(', ') + ') while it runs, the wounded man\'s tag in days',
       sm.length === who.names.length && sm.some(m => /\d+D$/.test(m.tag)) && sm.every(m => m.hp <= m.hpMax), JSON.stringify(sm));
+
+    ok('W10 RULE 606, THE STRIP IS OFF THE CAMP PAGE: during the rest it is ' + (stripBox ? stripBox.w + 'x' + stripBox.h : '?') + ' on the glass and the page makes ' + (stripBox && stripBox.waitup ? 'ROOM' : 'no room') + ' for it, while the wait runs underneath',
+      !!stripBox && stripBox.w === 0 && stripBox.h === 0 && !stripBox.waitup && !!stripRun && stripRun.on && stripRun.gone === true, JSON.stringify({ stripBox }));
 
     /* ---- W3: nobody hurt, 1 HOUR ---- */
     await sleep(500);
