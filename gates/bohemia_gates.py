@@ -11692,6 +11692,21 @@ GATES = [
      "box every piece and visit; C8 EVERY MAN REACHED: each row brought whole into the list's view by a real finger drag (the wheel on "
      "the laptop) that really moves it, the list's foot saying how many are below; C7 nothing threw. PLANTED: the card put back, C1 red "
      "(records/BOHEMIA_UI_THIRTEEN_ONE_COMPARE_IN_THE_SHOP_12_7_26.md). Green at registration 90/0, about 9 minutes", True),
+    ('THE DOG FIGHTS LIKE BATTLE BROTHERS', ['node', 'gates/the_dog_fights_like_battle_brothers_gate.js'],
+     "DOGS ONE gate, 12/11, VAMILY rule 603 (Paolo 12/11: 'THE DOG ACCESORY SHIT STILL ISNT FIXED DID U EVEN DO THEIR COMBAT LIKE IN "
+     "BATTLE BROTHERS?'; records/BOHEMIA_DOGS_ONE_THE_DOG_FIGHTS_LIKE_BATTLE_BROTHERS_12_11_26.md). His whole path on the demo upright, "
+     "his finger on the glass, a picture a step with --shots: B0 the guard dog is Battle Brothers' wardog (50/50/20/25/130/40/130/12, "
+     "bite 20-35), LET GO is Unleash's 3 AP and 15 fatigue, the collar and its own nerve are sourced rows; D1 the kennel's buy in the "
+     "stash; D2 the map's CREW shows it; D3 one tap puts it in YOU's ACCESSORY; D4 the lineup says he carries it (never 'no skills') "
+     "and his turn has LET GO with its 3 AP; D5 LET GO lights the free tiles beside him, EVERY ONE ON THE GLASS (they stood off the "
+     "left edge), the dog stands next to him on his storey, AP -3, fatigue +15, the dog's turn next, the phone says it is loose; D8 "
+     "his CREW over the fight shows the COLLAR in his ACCESSORY, shut until the fight ends; D6 the dog's own turn has no button of "
+     "his and says it fights on its own, its card wears its own picture and nerve, it bites; D7 50 hits, no armour, 40 resolve, its "
+     "nerve drawn; D9 won with it alive: back in YOU's ACCESSORY; D10 a second fight, it falls: dead, nobody of his shaken, the collar "
+     "gone, nothing of it in any save; D11 DESI falls with a second dog on him: it breaks loose on his tile and takes the next turn, "
+     "after the fight on DESI or in the stash; O1 an old save's five dogs, one on YOU, LET GO, it bites; R nothing threw. "
+     "--plant camera (the lit tiles out of the still camera) and --plant phone (the dog's turn read as his) each turn a leg red; "
+     "--no-old skips O1. about 9 min", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

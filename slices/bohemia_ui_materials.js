@@ -1871,6 +1871,7 @@
         /* his gear wears its icons, the bag its icons, by the screen's own state (slot and position) */
         if (m) Array.prototype.forEach.call(document.querySelectorAll('#card .gslot'), function (g) {
           var it = m.gear && m.gear[g.dataset.slot], old = g.querySelector('.bm-icon');
+          if (g.dataset.collar === 'gone') { if (old) old.remove(); return; }   /* DOGS ONE (rule 603): over a fight, his dog was killed: the slot is empty (Battle Brothers' collar goes with it), whatever the save still holds until the fight ends */
           if (!it) { if (old) old.remove(); return; }
           if (old && old.dataset.id === it.id) return; if (old) old.remove();
           var ic = itemIcon(it, 30); ic.dataset.id = it.id; var lab = g.querySelector('i'); g.insertBefore(ic, lab ? lab.nextSibling : g.firstChild);

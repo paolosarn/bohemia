@@ -37,6 +37,17 @@
   "source": "bb_all/1033_Hounds.txt: 'If a brother is killed with the hound still equipped, the hound will be automatically unleashed on top of the dead brother.'",
   "by": "CAMP SIX 12/5 (CAMP FIVE's NEXT (1), VAMILY rule 499(f)(h)): slices/BOHEMIA_FIGHT.html dogLoose; null keeps the old way (the dog goes down with him); a dog that lives with its man dead comes home to the stash (engine/bohemia_dog_belt.js home)"
  },
+ "collar": {
+  "value": {
+   "word": "COLLAR",
+   "while": "the dog is loose and alive, until the fight ends",
+   "killed": "the slot is empty: the collar goes with the dog",
+   "slot_shut": true
+  },
+  "source": "bb_all/1033_Hounds.txt: 'Once released, the accessory slot will be filled with a collar until the hound is killed or until the battle ends.'",
+  "by": "DOGS ONE 12/11 (VAMILY rule 603): slices/BOHEMIA_ROSTER_SCREEN.html looseDog/slotEl, the crew screen his CREW opens over a fight; after the fight the dog that lived is back in the slot and a dead one is gone (engine/bohemia_dog_belt.js after)",
+  "draft": true
+ },
  "behaviour": {
   "value": {
    "rushes": [
@@ -48,9 +59,11 @@
    "men_on_him_keep_on_him": true,
    "area_hits_the_dog": true,
    "morale_when_it_dies": false,
-   "dies_for_good": true
+   "dies_for_good": true,
+   "morale_own": true
   },
-  "source": "bb_all/2174_Wardog.txt Behavior: 'Dogs rush the enemy. If they have a choice, they prioritize fleeing units, ranged units, specialists and those who is not engaged in melee'; 'When they flee or die, dogs don't cause morale checks on their allies'; Tips: 'Enemies prioritize brothers over dogs, however will still hit dogs with area attacks'. Paolo 11/30: 'they will auto aggro to hit me, not my dog'"
+  "source": "bb_all/2174_Wardog.txt Behavior: 'Dogs rush the enemy. If they have a choice, they prioritize fleeing units, ranged units, specialists and those who is not engaged in melee'; 'When they flee or die, dogs don't cause morale checks on their allies'; Tips: 'Enemies prioritize brothers over dogs, however will still hit dogs with area attacks'. Paolo 11/30: 'they will auto aggro to hit me, not my dog'",
+  "morale_source": "bb_all/1033_Hounds.txt: 'Hounds have their own separate morale from your mercenaries. A morale check on one friendly hound can cause checks on other nearby friendly hounds if passed or failed. Abilities which affect the morale of your brothers do not affect friendly hounds'; bb_all/2174_Wardog.txt not-immune list includes Morale; 'Hounds can cause morale checks and count towards surround-bonus'. DOGS ONE 12/11 (VAMILY rule 603): ours had the nerve and hid it (slices/BOHEMIA_FIGHT.html nerveFace skipped the dog), let RALLY reach it, and never let its step count for ENEMY SURROUNDS; all three now as the library says"
  },
  "shops": {
   "value": {

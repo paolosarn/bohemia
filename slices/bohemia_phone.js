@@ -394,6 +394,14 @@
     var bk = document.getElementById('bback'), live = bk && bk.style.display !== 'none' && !bk.disabled ? [bk] : [];
     return sr.concat(live, [].slice.call(sk.querySelectorAll('.sq')).filter(isAbility));
   }
+  /* __HE CARRIES THE DOG IN__ (DOGS ONE 12/11, VAMILY rule 603): the dog the row's man carries in his ACCESSORY (the fight's own man,
+     rowMan: the man he places on the lineup, else whose turn), and whether it is loose or fell; read off the fight here, since the
+     lineup's row is painted before the fight's bar is */
+  function rowDog() {
+    try { var u = typeof rowMan === 'function' ? rowMan() : null; if (!u || u.side !== 'you' || u.dog || !u.belt) return { dog: '', out: '' };
+      var d = u.dogOut && typeof FIGHT !== 'undefined' ? FIGHT.byId(u.dogOut) : null;
+      return { dog: String(u.belt.name || 'the dog').toUpperCase(), out: u.dogOut ? (d && FIGHT.onField(d) ? 'loose' : 'fell') : '' }; } catch (e) { return { dog: '', out: '' }; }
+  }
   P.abilities = function () {
     var sk = document.getElementById('skills'); if (!sk) return { key: '', list: [] };
     var list = abilityButtons(sk).map(function (b, i) {
@@ -405,7 +413,9 @@
         cross: b.classList.contains('cross') };   /* drone, cross: __THE_DRONE_ON_THE_BIG_ROW__ (FIGHT SCREEN THREE 11/27) */
     });
     var who = document.getElementById('cnm');
-    return { key: (sk.dataset.key || '') + '|' + (sk.dataset.whose || '') + '|' + list.map(function (a) { return a.on + '' + a.off + (a.cross ? 'c' : ''); }).join(''), list: list, whose: sk.dataset.whose || '',   /* whose: __NOTHING_TO_PRESS_ON_THEIR_TURN__ */
+    var rd = rowDog();
+    return { key: (sk.dataset.key || '') + '|' + (sk.dataset.whose || '') + '|' + rd.dog + rd.out + '|' + list.map(function (a) { return a.on + '' + a.off + (a.cross ? 'c' : ''); }).join(''), list: list, whose: sk.dataset.whose || '',   /* whose: __NOTHING_TO_PRESS_ON_THEIR_TURN__ */
+      dog: rowDog().dog, dogOut: rowDog().out,   /* DOGS ONE (rule 603): the dog the row's man carries, and whether it is loose or fell */
       name: who ? String(who.textContent || '').replace(/\s*\*$/, '') : '', face: document.getElementById('face'),
       row: (function () { try { var u = typeof rowMan === 'function' ? rowMan() : null; return u && u.side === 'you' ? (u.main ? '@you' : String(u.name || '')) : ''; } catch (e) { return ''; } })() };   /* '@you': his own lead, said 'You have' */   /* whose buttons these are, off the fight itself (BOHEMIA_FIGHT.html rowMan: the man he places on the lineup, else whose turn; the card can show another man: the one the finger picked) */
   };
@@ -2010,6 +2020,16 @@
   function fightPressFor(i) {
     return function () { var fw = fightWin(), P = fw && fw.BohemiaPhone && fw.BohemiaPhone.P; if (P) P.press(i); setTimeout(function () { fightPaint(true); }, 80); };
   }
+  /* __HE CARRIES THE DOG IN__ (DOGS ONE 12/11, VAMILY rule 603): the row's line for a man with a dog in his ACCESSORY: on the lineup (and
+     any turn its well is not up) that he carries it and LET GO is his on his turn; once it is loose, Battle Brothers' collar in the slot
+     (bb_all/1033_Hounds: 'the accessory slot will be filled with a collar until the hound is killed or until the battle ends'); once it
+     fell, that it is gone. draft:true */
+  function dogSays(A) {
+    var you = A.row === '@you', who = you ? 'You' : (A.row || 'He'), his = you ? 'your' : 'his';
+    if (A.dogOut === 'fell') return (you ? 'Your ' : who + '\'s ') + A.dog + ' fell. Its collar went with it.';
+    if (A.dogOut === 'loose') return (you ? 'Your ' : who + '\'s ') + A.dog + ' is loose. Its collar stays in ' + his + ' ACCESSORY until the fight ends.';
+    return who + (you ? ' carry the ' : ' carries the ') + A.dog + '. LET GO on ' + his + ' turn, onto a free tile beside ' + (you ? 'you' : 'him') + '.';
+  }
   function fightPaint(force) {
     var fw = fightWin(), F = fw && fw.BohemiaPhone && fw.BohemiaPhone.P; if (!F) return;
     manPaint(force);
@@ -2025,7 +2045,11 @@
     /* __NOTHING_TO_PRESS_ON_THEIR_TURN__ (FIGHT SCREEN THREE 11/26, a marked block, rule 449: the fight's buttons are this lane's): a row built for
        a man of THEIRS (their turn) is never his to press: no big STRIKE with their weapon on it, no 'No skills' note about their man, the
        wells stand empty and dark until his man is up */
-    var theirs = A.whose === 'them'; H.el.querySelector('.fight').classList.toggle('theirs', theirs);
+    /* __THE_DOG GOES ON ITS OWN__ (DOGS ONE 12/11, VAMILY rule 603): the dog he let go is his side's and under nobody's hand (Battle
+       Brothers, bb_all/2174_Wardog: 'You can not control Wardogs you release, they act on their own'); on its turn the phone showed
+       its bite as a STRIKE well and said 'GUARD DOG has no skills yet. A level brings a perk.' Its turn is a turn of nobody's buttons,
+       the way theirs is, and the phone says why (the fight marks its row 'dog', slices/BOHEMIA_FIGHT.html hud) */
+    var dogTurn = A.whose === 'dog', theirs = A.whose === 'them' || dogTurn; H.el.querySelector('.fight').classList.toggle('theirs', theirs);
     /* __THE_DRONE_ON_THE_BIG_ROW__ (FIGHT SCREEN THREE 11/27, rule 482; ARMORY THREE's drone, rule 490): SHOOT THE DRONE was a 24 point square among
        the skills; a drone diving on his man is the fight's most urgent press: it stands first in the big row, named, its chance on it, red on the
        beat while its lit cross is on HIS man */
@@ -2067,7 +2091,8 @@
     var rest = theirs ? 0 : A.list.length - mains.length, empty = Math.max(0, (rest ? 0 : 4));
     /* WHOSE ROW (FIGHT SCREEN 5 11/28, rule 482, measured on its side: a level 16 champion of theirs on the card, a finger on him, read 'No
        skills on this man yet. A level brings a perk.' over HIS man's buttons): the note names the man the buttons are his */
-    if (!rest && !theirs && !mains.some(function (a) { return a.kind === 'sweep' || a.kind === 'dog' || a.kind === 'gear'; })) { var n = el('div', 'none');   /* a man whose weapon or belt gives him a press is never told he has none */ n.textContent = (A.row === '@you' ? 'You have no skills yet.' : A.row ? A.row + ' has no skills yet.' : 'No skills on this man yet.') + ' A level brings a perk.'; ab.appendChild(n); }   /* draft:true */
+    if (!rest && !theirs && !mains.some(function (a) { return a.kind === 'sweep' || a.kind === 'dog' || a.kind === 'gear'; })) { var n = el('div', 'none');   /* a man whose weapon or belt gives him a press is never told he has none */ n.textContent = A.dog ? dogSays(A) : (A.row === '@you' ? 'You have no skills yet.' : A.row ? A.row + ' has no skills yet.' : 'No skills on this man yet.') + ' A level brings a perk.'; if (A.dog) n.className += ' dogcarry'; ab.appendChild(n); }   /* draft:true; DOGS ONE (rule 603): a man with a dog in his ACCESSORY is told so, never 'no skills' */
+    if (dogTurn) { var dn = el('div', 'none dogown'); dn.textContent = (A.name || 'The dog') + ' fights on its own. Once it is let go, nobody can call it back.'; ab.appendChild(dn); }   /* __THE_DOG GOES ON ITS OWN__ (bb_all/1033_Hounds: 'you do not have the ability to recall a hound once deployed'). draft:true */
     for (var k = 0; k < empty; k++) { var w = el('button', 'sk'); w.type = 'button'; w.disabled = true; w.setAttribute('aria-label', 'empty'); ab.appendChild(w); }
   }
 

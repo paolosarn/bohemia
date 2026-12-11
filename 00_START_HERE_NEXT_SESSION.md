@@ -1,3 +1,9 @@
+DOGS ONE (dogs-one-01gkdyus): 12/11 LATEST -- block handoffs/DOGS.md. BUILD 12/11a - THE DOG FIGHTS LIKE BATTLE BROTHERS (VAMILY rule 603,
+Paolo 12/11: 'THE DOG ACCESORY SHIT STILL ISNT FIXED DID U EVEN DO THEIR COMBAT LIKE IN BATTLE BROTHERS?'), BUILT, NOT YET SEEN. His whole path
+played on the demo upright (kennel, stash, ACCESSORY, fight, LET GO, its own turns, it lives, it dies, its man falls; an old save too); six
+breaks fixed: LET GO's tiles off the glass, the dog's turn showing his buttons, its hidden nerve, no collar in the slot, their red wolf on his
+dog, the lineup's 'no skills' to the man carrying it. Gate THE DOG FIGHTS LIKE BATTLE BROTHERS 14/0. Record
+records/BOHEMIA_DOGS_ONE_THE_DOG_FIGHTS_LIKE_BATTLE_BROTHERS_12_11_26.md. NEXT: the warhound and armoured dogs wait on the coordinator.
 FORMATIONS TWO (formations-two-01gkdyut): 12/10 LATEST -- block handoffs/FORMATIONS.md. BUILD 12/10e - PICK A LINE WHEN THE FIGHT OPENS,
 SEND ONLY WHO YOU WANT (VAMILY rule 600, Paolo 12/9), BUILT, NOT YET SEEN. Before turn one a strip of his saved lines sits over the bar (beside
 the docked phone in the game): EVERYONE first, up to six named lines with the men's faces in their places, + NEW, CAMP with the faces staying

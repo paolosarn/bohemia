@@ -952,9 +952,36 @@ function lineOf(m){
     used[l] = 1; if(x === m){ out = l; return true; } return false; });
   return out || m.pain;
 }
+/* ==== THE COLLAR IN THE SLOT (DOGS ONE 12/11/26; VAMILY rule 603, Paolo: 'THE DOG ACCESORY SHIT STILL ISNT FIXED DID U EVEN DO THEIR
+   COMBAT LIKE IN BATTLE BROTHERS?'). Battle Brothers, bb_all/1033_Hounds: 'Once released, the accessory slot will be filled with a collar
+   until the hound is killed or until the battle ends.' MEASURED on the demo upright: the dog let go and biting on the board, his CREW
+   on the phone opened this screen over the fight and YOU's ACCESSORY still said GUARD DOG, the dog he could take off and hand to
+   another man while it fought. NOW, while this screen lies over a fight (engine/bohemia_crew_door.js over BOHEMIA_FIGHT.html): a man
+   whose dog is loose and alive wears its COLLAR in the slot, and the slot is shut (nothing on, nothing off) until the fight ends; a
+   man whose dog was killed has an empty slot, the collar gone with it. The saved files are the fight's door's (engine/
+   bohemia_dog_belt.js after): this screen only shows what the fight has. records/target/bb/hounds.json collar. draft:true */
+function looseDog(m){
+  try { var W = window.parent, F = W && W !== window ? (W.FIGHT || W.eval('typeof FIGHT!=="undefined"?FIGHT:null')) : null;   /* the fight's FIGHT is a top-level const, never on its window (slices/bohemia_aftermath.js reads it the same way) */
+    if(!F || !F.S || !F.S.units || F.S.over || !m) return null;
+    var nm = String(m.name || '').toUpperCase(), u = F.S.units.filter(function(v){ return v.side === 'you' && !v.dog && (m.main ? v.main : String(v.name || '').toUpperCase() === nm); })[0];
+    if(!u || !u.dogOut) return null;
+    var dog = F.S.units.filter(function(v){ return v.id === u.dogOut; })[0]; if(!dog) return null;
+    return { dead: !!(dog.dead || dog.down), name: String(dog.name || 'the dog') }; } catch (e) { return null; }
+}
+function collarSay(m, L){ return L.dead ? 'The dog fell. Its collar went with it.' : 'The dog is loose. Its collar stays in ' + (m.main ? 'your' : m.name + '\'s') + ' ACCESSORY until the fight ends.'; }   /* draft:true */
 /* one of his slots around him: its name in the corner, what he wears (icon and its one number), or the dash */
 function slotEl(m, sl){
   var it = m.gear[sl], both = m.gear.main && C.twoHanded(m.gear.main), d = document.createElement('div');
+  var L0 = sl === 'belt' && it && it.kind === 'dog' ? looseDog(m) : null;
+  if(L0){   /* THE COLLAR IN THE SLOT: loose, its collar; killed, an empty slot */
+    d.className = 'gslot collar' + (L0.dead ? '' : ' full'); d.dataset.slot = sl; d.dataset.collar = L0.dead ? 'gone' : 'on';
+    d.setAttribute('aria-label', m.name + ' ' + SLOT_NAME[sl] + ': ' + (L0.dead ? 'empty, the dog fell' : 'the collar, the dog is loose'));
+    var cl = document.createElement('i'); cl.textContent = SLOT_NAME[sl]; d.appendChild(cl);
+    if(!L0.dead){ var cp = itemPic(it, 26); cp.classList.add('bm-icon'); cp.dataset.id = it.id; cp.style.filter = 'grayscale(1) brightness(.55)'; d.appendChild(cp); }   /* the dog's own picture, out of colour: the collar it left (drawn as the slot draws every piece, so the paint layer adds no second icon) */
+    var cv = document.createElement('b'); cv.className = 'v'; cv.textContent = L0.dead ? '—' : 'COLLAR'; d.appendChild(cv);
+    d.addEventListener('click', function(){ if(S.dragged) return; S.pick = null; say(collarSay(m, L0)); });
+    return d;
+  }
   var flat = sl === 'ammo';   /* CAMP FIVE: the accessory is the belt, a slot like any */
   d.className = 'gslot' + (it ? ' full' : '') + (sl === 'off' && both ? ' both' : '') + (S.pick && S.pick.man === S.sel && S.pick.slot === sl ? ' pick' : '') + (flat ? ' flat' : '');
   d.dataset.slot = sl; if(!flat){ d.dataset.drop = 'gear:' + sl; d.setAttribute('role', 'button'); }
@@ -1380,6 +1407,7 @@ function doer(m, v){ return m.main ? 'You ' + v.replace(/s$/, '') : m.name + ' '
 /* he wears it; what he wore goes back in the stash */
 function equip(bi, slot){
   var m = S.crew[S.sel], it = S.bag[bi]; if(!m || !it) return;
+  var Lq = (slot || C.slotFor(it)) === 'belt' && m.gear.belt && m.gear.belt.kind === 'dog' ? looseDog(m) : null; if(Lq){ say(collarSay(m, Lq)); return; }   /* DOGS ONE: THE COLLAR IN THE SLOT, shut while the fight lasts */
   if(it.trade){ say('Nobody wears ' + shortName(it) + '. It rides in the stash until a stall buys it.'); return; }   /* __TRADE_GOODS_CARRIED__ (draft:true) */
   var s = slot || C.slotFor(it);
   if(slot && !fits(it, slot)){ say(BAG_GEAR.indexOf(slot) >= 0 ? 'A bag slot holds a weapon or a shield.' : 'That does not go there.'); return; }
@@ -1408,6 +1436,7 @@ function twoHandsKept(){
 }
 function unequip(slot){
   var m = S.crew[S.sel], it = m && m.gear[slot]; if(!it) return;
+  var Lu = slot === 'belt' && it.kind === 'dog' ? looseDog(m) : null; if(Lu){ say(collarSay(m, Lu)); return; }   /* DOGS ONE: THE COLLAR IN THE SLOT, shut while the fight lasts */
   if(S.bag.length >= BAG_SLOTS){ say('Your stash is full.'); return; }
   if(it.keep == null) it.keep = true;   /* worn, so chosen: never sold as junk unless let go */
   m.gear[slot] = null; S.bag.push(it); S.cmp = null; S.pick = null; saveBag(); keep(); post('equip', {who:m.idx, name:m.name, slot:slot, item:null}); sfx('equip'); say(doer(m, 'puts') + ' down the ' + shortName(it) + '. It is in the stash.'); draw();

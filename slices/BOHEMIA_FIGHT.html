@@ -5208,7 +5208,7 @@ const FIGHT = (function () {
     S.units.filter(onField).forEach(function (u) {
       if (u === t || (hisOnly && u.side !== t.side)) return;   /* PERKS 4: FINISHER's second look is the dead man's side's only */
       const d = dist(u, t);
-      if (u.side === t.side && t.dog) return;   /* __THE_DOG_ON_HIS_BELT__: 'When they flee or die, dogs don't cause morale checks on their allies' (bb_all/2174_Wardog); theirs still take heart from the kill */
+      if (u.side === t.side && t.dog && !u.dog) return;   /* __THE_DOG_ON_HIS_BELT__: 'When they flee or die, dogs don't cause morale checks on their allies' (bb_all/2174_Wardog); theirs still take heart from the kill. DOGS ONE (rule 603): another dog of his still checks, 'A morale check on one friendly hound can cause checks on other nearby friendly hounds' (bb_all/1033_Hounds) */
       if (u.side === t.side && t.staff && !u.staff && !t.shakes) return;   /* __THE_STAFF_FIGHT_TOO__ (C4, the Indebted's rule, unless the camp's file says his fall shakes the line: retinue.json staff.shakes_fighters): it always shakes the other staff */
       const NM = R('ours.morale_moves'), lead = what === 'dies' && leaderOf(t);   /* __THE_NERVE_MATTERS__: the leader drops (rule 591(c)) */
       if (u.side === t.side) {
@@ -5251,7 +5251,7 @@ const FIGHT = (function () {
   /* ENEMY SURROUNDS (Battle Brothers, bb_all/1316_Morale.txt): a man of the other side steps next to him and the count of enemies next to
      him passes its highest this round (two or more): he checks at min(+10, 50 - 0.1 x that enemy's XP value) */
   function surroundCheck(m) {
-    if (!onField(m) || m.decoy || m.dog || m.morale === 'Fleeing') return;
+    if (!onField(m) || m.decoy || m.morale === 'Fleeing') return;   /* DOGS ONE (rule 603): a dog stepping in counts, 'Hounds can cause morale checks and count towards surround-bonus' (bb_all/1033_Hounds) */
     const NM = R('ours.morale_moves');
     foes(m).forEach(function (u) {
       if (!onField(u) || dist(u, m) !== 1 || u.morale === 'Fleeing') return;
@@ -6131,7 +6131,7 @@ const FIGHT = (function () {
   function rallyable(u) {
     const n = PK(u, 'rally_the_troops'); if (!n) return [];
     const st = STATES();
-    return friends(u).filter(function (f) { return dist(f, u) <= n.range_tiles && st.indexOf(f.morale) >= st.indexOf('Wavering') && !f.atEdge && !deafTo(f, 'rally'); });   /* PERKS 5: SWITCHED OFF, your ON ME too */
+    return friends(u).filter(function (f) { return dist(f, u) <= n.range_tiles && st.indexOf(f.morale) >= st.indexOf('Wavering') && !f.atEdge && !deafTo(f, 'rally') && !f.dog; });   /* PERKS 5: SWITCHED OFF, your ON ME too; DOGS ONE (rule 603): never his dog, 'Abilities which affect the morale of your brothers do not affect friendly hounds' (bb_all/1033_Hounds) */
   }
   function useSkill(u, id, target) {
     if (!canUse(u, id)) return false;
@@ -12023,7 +12023,25 @@ function stillPoints() {
   const men = framedMen().filter(function (v) { return FIGHT.onField(v) && campInFight(v); }), ids = {}, P = [];
   men.forEach(function (v) { ids[v.id] = true; P.push({ x: v.x, y: v.y, id: v.id }); if (v._at) P.push({ x: v._at.x, y: v._at.y, id: v.id }); });
   UI.anim.forEach(function (a) { if (a.k === 'step' && a.path && a.e && ids[a.e.id]) a.path.forEach(function (q) { P.push({ x: q.x, y: q.y, id: a.e.id }); }); });
-  return P;
+  return P.concat(armedTiles());
+}
+/* __THE_TILE HE MUST TAP IS ON THE GLASS__ (DOGS ONE 12/11, VAMILY rule 603, Paolo: 'THE DOG ACCESORY SHIT STILL ISNT FIXED DID U EVEN DO
+   THEIR COMBAT LIKE IN BATTLE BROTHERS?'). PLAYED on the demo upright, a crew of three, the dog in YOU's ACCESSORY, a road fight: LET GO lit
+   the three free tiles beside him and all three stood 10 points PAST THE LEFT EDGE of the glass (the bell frames the men, never the ground
+   behind his back rank, rule 515(e)), so the dog he paid for could not be let go by a finger at all. Battle Brothers draws every hex
+   Unleash may take and its camera is his. NOW a skill that is pointed at a TILE (LET GO, FOOTWORK, the DECOY: the tiles it lights) counts
+   those tiles with the men: a lit tile off the glass is one more reason for the still camera's ONE glide out (never closer, never a chase,
+   rule 588(a)), to the whole fight with those tiles in it. His own pinch or drag still owns the camera for the fight. */
+function armedTiles() {
+  const id = UI.skillMode, u = FIGHT.current();
+  if (!id || !u || FIGHT.S.over || !crewControlled(u) || ['unleash', 'footwork', 'decoy'].indexOf(id) < 0) return [];
+  return FIGHT.skillTargets(u, id).map(function (q) { return { x: q.x, y: q.y, id: '@' + id }; });
+}
+/* would a camera at t (its zoom and centre) hold every point of P on the glass: the same measure as stillOff, asked of t, then put back */
+function holdsAt(t, P) {
+  const k = [UI.cx, UI.cy, UI.zoom]; UI.cx = t.cx; UI.cy = t.cy; UI.zoom = t.z;
+  let ok = false; try { ok = !stillOff(P).length; } finally { UI.cx = k[0]; UI.cy = k[1]; UI.zoom = k[2]; }
+  return ok;
 }
 function stillOff(P) {
   const f = manH() * FIG_HALF;
@@ -12032,9 +12050,18 @@ function stillOff(P) {
 function stillCam(now) {
   if (UI.glide || FIGHT.S.over) return;   /* one glide at a time, never a chase */
   const off = stillOff(stillPoints()); if (!off.length) return;   /* everyone on the glass: it HOLDS */
-  const K = R('ours.the_still_camera'), f = fitBoth(), lo = UI.coverFar || UI.far;
+  const arm = armedTiles(), K = R('ours.the_still_camera'), f = fitBoth(arm), lo = UI.coverFar || UI.far;   /* the lit tiles he must tap ride in the fit (__THE_TILE HE MUST TAP IS ON THE GLASS__) */
   const z = Math.max(lo, Math.min(UI.zoom, f.z * (1 - K.out_room)));   /* out only, with room */
-  const t = aimClamped({ z: z, cx: f.cx, cy: f.cy });
+  let t = aimClamped({ z: z, cx: f.cx, cy: f.cy });
+  /* __THE_TILE HE MUST TAP IS ON THE GLASS__: a fight too wide for the glass even at the far stop cannot hold every man AND the tiles
+     beside his (measured: a lit tile 'off the screen' with the whole fight framed): then the frame is his man and the tiles he lit,
+     at this zoom, never closer; once he has tapped (or put it away) the men off the glass bring the whole fight back the same way */
+  if (arm.length && !holdsAt(t, arm)) {
+    const me = FIGHT.current(), P = arm.concat(me ? [{ x: me.x, y: me.y }] : []);
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    P.forEach(function (v) { const c = v.x + .5 + stagger(v.y), ft = v.y + .9; x0 = Math.min(x0, c); x1 = Math.max(x1, c); y0 = Math.min(y0, ft); y1 = Math.max(y1, ft); });
+    t = aimClamped({ z: z, cx: (x0 + x1) / (1 + 1) * UI.tw, cy: ((y0 + y1) * UI.th - manH(z) / z) / (1 + 1) });
+  }
   if (Math.abs(Math.log(t.z / UI.zoom)) < AIM_ZOOM && Math.hypot(t.cx - UI.cx, t.cy - UI.cy) * t.z < AIM_PX) return;   /* as far out as it goes: it holds */
   glideTo(t.cx, t.cy, t.z, beatMs() * K.glide_out_beats, false, now);
   if (UI.glide) (UI.stillLog = UI.stillLog || []).push({ at: Math.round(now), round: FIGHT.S.round, off: off.map(function (q) { return q.id; }).filter(function (id, i, a) { return a.indexOf(id) === i; }), fz: UI.glide.fz, tz: UI.glide.tz, ms: UI.glide.ms });
@@ -13914,7 +13941,10 @@ function nerveLine(v) {
   const why = nerveWhyLine(v), does = nerveDoes(v.morale);
   return (NERVE_WORD[v.morale] || String(v.morale || '').toUpperCase()) + (why ? ': ' + why : '') + (does ? '. ' + does : '');
 }
-function nerveFace(v) { return v && !v.decoy && !v.dog && v.resolve !== null && v.resolve !== undefined && !(v.immune && v.immune.indexOf('Morale') >= 0) ? NERVE_MARK[v.morale] || null : null; }
+/* DOGS ONE 12/11 (VAMILY rule 603): his dog's nerve shows like a man's. It always had its own (Battle Brothers, bb_all/1033_Hounds:
+   'Hounds have their own separate morale from your mercenaries'; the wardog is not immune to it, bb_all/2174_Wardog: resolve 40), and
+   it was hidden, so a dog that broke and ran did it with no mark on it */
+function nerveFace(v) { return v && !v.decoy && v.resolve !== null && v.resolve !== undefined && !(v.immune && v.immune.indexOf('Morale') >= 0) ? NERVE_MARK[v.morale] || null : null; }
 /* THE WIND OVER HIS MEN'S HEADS (FIGHT SCREEN 9, VAMILY rule 529(d); Paolo 12/6: 'in combat I want to see people's stamina, like the bars
    on top of their head, because stamina is super important too, for your team only'). BATTLE BROTHERS FIRST: its fatigue is a bar that
    counts UP what a man has spent, last of its five (head armour, body armour, hitpoints, morale, fatigue: getTooltip's progressbars, read
@@ -14301,7 +14331,13 @@ function drawPortrait(g, v, S, lit) {
   g.clearRect(0, 0, S, S);
   g.fillStyle = you ? '#2b2620' : '#2c1714'; g.fillRect(0, 0, S, S);
   const F = DB.rig.faces, fc = faceCell(v), fi = fc.fi, img = fc.img;
-  if (beastOf(v)) {
+  const dogPic = beastOf(v) && v.dog && you ? dogFace(v) : null;
+  if (dogPic) {
+    /* __HIS DOG WEARS ITS OWN FACE__ (DOGS ONE 12/11, VAMILY rule 603): the dog he let go wore THEIR red wolf head on his card and
+       the turn strip, an enemy's mark on his own dog. It wears the picture he bought it by (hounds.json look.icon, the fight's own
+       Shepherd standing side on, tools/bohemia_camp5_the_dog_icon.py), on his side's plate */
+    const pad = Math.round(S * .06); g.imageSmoothingEnabled = S < dogPic.naturalWidth; g.drawImage(dogPic, pad, pad, S - pad * 2, S - pad * 2);
+  } else if (beastOf(v)) {
     /* a beast has no face in the bank and a crop of its body is never a portrait (rule 115(h)): the turn strip shows the pen's
        wolf head (the Lone Wolf glyph's own shape) in their red */
     const u = S / 24; g.fillStyle = '#c4553f'; g.beginPath();
@@ -14335,6 +14371,14 @@ function drawPortrait(g, v, S, lit) {
   g.fillStyle = rim; g.fillRect(0, S - band, S, band);
   g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(0, S - band, S, Math.max(1, Math.round(band * .2)));
   g.strokeStyle = rim; g.lineWidth = fw; g.strokeRect(fw / 2, fw / 2, S - fw, S - fw);
+}
+/* the picture of a dog of his (its row's look.icon, under slices/), loaded once; the card and the strip are drawn again when it arrives */
+const DOG_FACE = {};
+function dogFace(v) {
+  const row = FIGHT.dogRow(v.dog), src = row && row.look && row.look.icon; if (!src) return null;
+  let im = DOG_FACE[src];
+  if (!im) { im = DOG_FACE[src] = new Image(); im.onload = function () { UI.faceKey = null; const o = document.getElementById('order'); if (o) o.dataset.key = ''; try { hud(); } catch (_e) {} }; im.src = src; }
+  return im.complete && im.naturalWidth ? im : null;
 }
 function faceCanvas(v, css, now) {
   const c = document.createElement('canvas'), d = Math.min(window.devicePixelRatio || 1, 3);
@@ -14701,7 +14745,7 @@ function hud() {
   /* __NOTHING_TO_PRESS_ON_THEIR_TURN__ (FIGHT SCREEN THREE 11/26, rule 482): whose row this is; on a man of THEIRS the phone showed his STRIKE and
      'No skills on this man yet. A level brings a perk.' (measured on AUTO, their turn: a RAIDER's flail on HIS phone). Battle Brothers' bar is
      empty on the enemy's turn */
-  put(sk, 'whose', (lineup || u) ? (lineup || u).side : '');
+  put(sk, 'whose', (lineup || u) ? ((lineup || u).dog && (lineup || u).side === 'you' ? 'dog' : (lineup || u).side) : '');   /* __THE_DOG GOES ON ITS OWN__ (DOGS ONE, rule 603): the dog he let go is his side's and nobody's hand: its turn has no buttons (slices/bohemia_phone.js) */
   const want = mine ? FIGHT.ACTIVE.filter(function (id) { return u.perks.indexOf(id) >= 0 || (id === 'recover' && FIGHT.winded(u)) || (FIGHT.GEAR_SKILLS.indexOf(id) >= 0 && !!FIGHT.skillNums(u, id)); }) : [];   /* rule 283(b): RECOVER for any winded man, by hand (AUTO never presses it, rule 231); __THE_DOG_ON_HIS_BELT__: LET GO while the dog is on his belt */
   const chance = tgt ? FIGHT.hitChance(u, tgt, UI.pend.sweep ? FIGHT.sweepSkill(u.weapon, UI.pend.sweep) : FIGHT.strikeSkill(u.weapon)).chance : null;
   /* THE EMPTY GUN SHOUTS (rule 124): his gun empty, RELOAD takes the strike square's place, one big button on the beat (the
