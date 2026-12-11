@@ -1,3 +1,9 @@
+FIGHT SCREEN 13 (fight-screen-thirteen-01gkdyuv): 12/11 LATEST -- block handoffs/FIGHT_SCREEN.md. BUILD 12/11e - THE FACE HOLDS THE BARS
+(VAMILY rule 605, Paolo 12/11: 'Combine face emoticon with stamina armor and health bars please'), BUILT, NOT YET SEEN. Over every man in a
+fight one badge: his nerve's face with the bars inside it across its middle (armour, health and stamina on his men, armour and health on
+theirs), the dog and the beasts too; the strip and the separate face are gone; the still camera frames the badges too. Gate THE FACE HOLDS
+THE BARS 9/0. Record records/BOHEMIA_FIGHT_SCREEN_THIRTEEN_THE_FACE_HOLDS_THE_BARS_12_11_26.md.
+
 DOGS ONE (dogs-one-01gkdyus): 12/11 LATEST -- block handoffs/DOGS.md. BUILD 12/11a - THE DOG FIGHTS LIKE BATTLE BROTHERS (VAMILY rule 603,
 Paolo 12/11: 'THE DOG ACCESORY SHIT STILL ISNT FIXED DID U EVEN DO THEIR COMBAT LIKE IN BATTLE BROTHERS?'), BUILT, NOT YET SEEN. His whole path
 played on the demo upright (kennel, stash, ACCESSORY, fight, LET GO, its own turns, it lives, it dies, its man falls; an old save too); six

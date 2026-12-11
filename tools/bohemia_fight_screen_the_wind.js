@@ -41,9 +41,9 @@ const SIX = ['YOU', 'DESI', 'RAUL', 'LUPE', 'CHUY', 'TEO'].map((n, i) => ({ back
     const at = (x, y) => { const X = Math.round(x * DPR), Y = Math.round(y * DPR); if (X < 0 || Y < 0 || X >= wd || Y >= cv.height) return null; const i = (Y * wd + X) * 4; return [px[i], px[i + 1], px[i + 2]]; };   /* off the glass: nothing read */
     return FIGHT.S.units.filter(v => FIGHT.onField(v)).map(v => { const b = v._bar && now - v._bar.at < 400, w = v._wind && now - v._wind.at < 400 ? v._wind : null, fm = FIGHT.fatMax(v);
       return { id: v.id, name: v.name, side: v.side, staff: !!v.staff, fat: Math.round(v.fat), fatMax: fm, wantLeft: Math.max(0, fm - v.fat), wantWinded: FIGHT.winded(v), bars: !!b,
-        wind: w ? { left: w.left, of: w.of, winded: w.winded, w: w.w, cost: w.cost, x: w.x, y: w.y } : null,
+        wind: w ? { left: w.left, of: w.of, winded: w.winded, w: w.w, cost: w.cost, x: w.x, y: w.y, wD: w.wD, bwD: w.bwD, costD: w.costD } : null,
         ink: w ? (w.w > 0 ? at(w.x + Math.max(0, Math.min(w.w - 1, w.w - w.cost - 1)) / 2, w.y + 1) : at(w.x + 4, w.y + 1)) : null,
-        bw: b ? Math.round(Math.max(18, manH() * .42)) : null, rimTop: b ? v._bar.y - 3 : null }; }); });
+        bw: w ? w.bwD : null, rimTop: b && v._badge ? v._badge.top : null }; }); });   /* FIGHT SCREEN 13 (rule 605): the bar's width in the badge, device pixels; the badge's top */
   if (PART === 'staged') {
     for (let i = 0; i < 160; i++) { if (await d.page.evaluate(() => { const u = FIGHT.current(); return !!u && crewControlled(u) && !UI.anim.length && !FIGHT.S.over; })) break; await d.page.waitForTimeout(250); }
     W.set = await d.page.evaluate(() => { const men = FIGHT.S.units.filter(v => v.side === 'you' && FIGHT.onField(v) && FIGHT.fighter(v)), out = [];
@@ -56,7 +56,7 @@ const SIX = ['YOU', 'DESI', 'RAUL', 'LUPE', 'CHUY', 'TEO'].map((n, i) => ({ back
     W.marks = await read();
     await d.page.screenshot({ path: path.join(OUT, WAY + '_staged.png') });
     /* a close crop of every man of his: his bars at the glass's own pixels */
-    const crops = await d.page.evaluate(() => FIGHT.S.units.filter(v => v.side === 'you' && v._wind && FIGHT.onField(v)).slice(0, 6).map(v => ({ name: v.name, x: v._wind.x - 14, y: v._wind.y - 34, width: Math.round(Math.max(18, manH() * .42)) + 40, height: 52 })));
+    const crops = await d.page.evaluate(() => FIGHT.S.units.filter(v => v.side === 'you' && v._wind && FIGHT.onField(v)).slice(0, 6).map(v => ({ name: v.name, x: v._wind.x - 14, y: v._wind.y - 34, width: Math.round(v._wind.bw) + 40, height: 52 })));
     W.crops = [];
     for (const c of crops) { const f = WAY + '_bars_' + c.name.toLowerCase() + '.png'; try { await d.page.screenshot({ path: path.join(OUT, f), clip: { x: Math.max(0, c.x), y: Math.max(0, c.y), width: c.width, height: c.height } }); W.crops.push(f); } catch (e) {} }
     /* the first tap on a man of theirs: the part of his wind his blow takes, lit; the current man's fatigue set so it shows */
@@ -65,7 +65,7 @@ const SIX = ['YOU', 'DESI', 'RAUL', 'LUPE', 'CHUY', 'TEO'].map((n, i) => ({ back
       if (!t) return { none: 'no man of theirs in sight' };
       UI.pend = { target: t, pv: FIGHT.preview(u, t) }; return { who: u.name, at: t.name, blow: FIGHT.strikeCost(u).fat, of: FIGHT.fatMax(u), left: FIGHT.fatMax(u) - u.fat }; });
     await d.page.waitForTimeout(500);
-    W.pendRead = await d.page.evaluate(() => { const u = FIGHT.current(), w = u && u._wind; return w ? { cost: w.cost, w: w.w, of: w.of, left: w.left, bw: Math.round(Math.max(18, manH() * .42)) } : null; });
+    W.pendRead = await d.page.evaluate(() => { const u = FIGHT.current(), w = u && u._wind; return w ? { cost: w.cost, w: w.w, of: w.of, left: w.left, costD: w.costD, wD: w.wD, bwD: w.bwD } : null; });   /* FIGHT SCREEN 13: in device pixels, as drawn */
     await d.page.screenshot({ path: path.join(OUT, WAY + '_first_tap.png') });
     /* the rounds' plate over a rifleman's bars, never over his wind: the rifleman's turn staged */
     W.plate = await d.page.evaluate(() => { const r = FIGHT.S.units.filter(v => v.side === 'you' && v.weapon && FIGHT.isRanged(v.weapon) && FIGHT.onField(v))[0]; if (!r) return { none: 'no rifleman' };
@@ -73,8 +73,8 @@ const SIX = ['YOU', 'DESI', 'RAUL', 'LUPE', 'CHUY', 'TEO'].map((n, i) => ({ back
     await d.page.waitForTimeout(500);
     W.plateRead = await d.page.evaluate(() => { const u = FIGHT.current(), m = UI.mark, now = performance.now(); if (!u || !m || !u._bar || now - m.t > 400) return { who: u && u.name, mark: !!m };
       const t = document.getElementById('turntag'), r = t && t.style.display !== 'none' ? t.getBoundingClientRect() : null;   /* his name tag over him: over the plate and the bars, never on them */
-      return { who: u.name, plateTop: Math.round(m.y * 10) / 10, plateBottom: Math.round((m.y + m.h) * 10) / 10, rimTop: u._bar.y - 3, wind: !!u._wind, tag: r ? { text: t.textContent, top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) } : null,
-        barsX: [u._bar.x, u._bar.x + Math.round(Math.max(18, manH() * .42)) + 4] }; });
+      return { who: u.name, plateTop: Math.round(m.y * 10) / 10, plateBottom: Math.round((m.y + m.h) * 10) / 10, rimTop: u._badge ? u._badge.top : u._bar.y - 3, wind: !!u._wind, tag: r ? { text: t.textContent, top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) } : null,
+        barsX: u._badge ? [u._badge.x - u._badge.rim, u._badge.x + u._badge.w + u._badge.rim] : [u._bar.x, u._bar.x + 22] }; });   /* FIGHT SCREEN 13: the badge's sides */
     await d.page.screenshot({ path: path.join(OUT, WAY + '_plate.png') });
     log('staged', WAY, JSON.stringify(W.marks.map(m => m.side[0] + ':' + m.name + ' ' + m.fat + '/' + m.fatMax + ' -> ' + (m.wind ? m.wind.w + 'px' + (m.wind.winded ? ' winded' : '') + ' ink ' + m.ink : 'none'))), JSON.stringify(W.pendRead), JSON.stringify(W.plateRead));
   } else {

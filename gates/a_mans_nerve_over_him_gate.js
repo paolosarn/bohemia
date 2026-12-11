@@ -13,6 +13,9 @@
      N4  ON THE PHONE'S CARD: the real demo upright, a road fight, his turn: the phone's card pins the same mark to his photo at each state
      errors  no page error
      planted: NERVE_PLANT (the mark never drawn): N1 red; CARD_PLANT (the card's mark never set): N3 and N4 red
+   RE-AIMED 12/11 by FIGHT SCREEN 13 (VAMILY rule 605, the face holds the bars): N2 lets a dog wear his nerve (DOGS ONE, rule 603); N4
+   reads the phone's card as soon as it carries the state, inside the same 700 ms (a man set FLEEING runs on his own, rule 516, and his
+   turn passes to the next man about 0.7 s on: one read at 700 ms raced it, red 2 runs in 3 on a loaded box).
    Run: node gates/a_mans_nerve_over_him_gate.js      (about 4 minutes)
    ========================================================================== */
 'use strict';

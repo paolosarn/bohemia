@@ -8129,7 +8129,7 @@ const cv = document.getElementById('cv'), cx = cv.getContext('2d');
 const UI = { zoom: 1, cx: 0, cy: 0, far: 1, near: 1, max: 1, sel: null, pend: null, auto: false, speed: 1,
   anim: [], pops: [], beats: 0, beat: 0, t0: 0, started: false, imgs: {}, board: null, tw: 160, th: 113, nextAI: 0, glide: null, idle: 0, drag: null };
 let W = 0, H = 0, DPR = 1, TOPH = 0, BOTH = 0;
-const NEAR_TILE = 121, BAR_PT = 3, SIDE_RIM = { you: '#d9a85a', them: '#b8452f' };   /* css px a house tile stands at the pinch's near stop (the old man's 104 at 0.86 of a tile): the ground's stop, never the man's */
+const NEAR_TILE = 121, SIDE_RIM = { you: '#d9a85a', them: '#b8452f' };   /* css px a house tile stands at the pinch's near stop (the old man's 104 at 0.86 of a tile): the ground's stop, never the man's */
 /* THE PEOPLE A LITTLE SMALLER (COMBAT [the people a little smaller], his YES on the marks on the board, 10/18: 'can the
    characters just be a little smaller'): the man is drawn MAN_DEFAULT css px tall on every fought screen (it was 104, the 112
    box's ~100 painted px of rule 21; the ground still zooms, the person still does not, at one size on every surface); a test
@@ -10140,16 +10140,18 @@ function knockOf(v, h, now) {
     x += l.dx * amp * k; y += l.dy * amp * .5 * k; }
   return { x: Math.round(x * DPR) / DPR, y: Math.round(y * DPR) / DPR };
 }
-/* the bars keep what the blow took, bright, then drain it */
-function chipOn(v, bx, by, bw, now) {
-  const q = UI.punch && UI.punch[v.id]; if (!q) return;
-  const t = now - q.at, len = q.B * R('ours.punch').chip_beats; if (t < 0 || t >= len) return;
-  const k = t < q.stop ? 1 : 1 - (t - q.stop) / Math.max(1, len - q.stop);
+/* the bars keep what the blow took, bright, then drain it (FIGHT SCREEN 13: on the badge's bars, G the badge: its bars' left and
+   width in device pixels, xD and wD, and each bar's yD and hD; drawn inside mkOn; says what it drew, css px, for the gates) */
+function chipOn(v, G, now) {
+  const q = UI.punch && UI.punch[v.id]; if (!q) return null;
+  const t = now - q.at, len = q.B * R('ours.punch').chip_beats; if (t < 0 || t >= len) return null;
+  const k = t < q.stop ? 1 : 1 - (t - q.stop) / Math.max(1, len - q.stop), out = { hp: 0, armour: 0 };
   cx.fillStyle = '#f2ead8';
   const hp0 = Math.max(0, v.hp) / v.hpMax, hpw = Math.min(1 - hp0, q.hp / v.hpMax) * k;
-  if (hpw > 0) cx.fillRect(Math.round(bx + bw * hp0), by + BAR_PT + 1, Math.max(1, Math.round(bw * hpw)), BAR_PT);
+  if (hpw > 0) { const w = Math.max(1, Math.round(G.wD * hpw)); cx.fillRect(Math.round(G.xD + G.wD * hp0), G.health.yD, w, G.health.hD); out.hp = w / DPR; }
   const am = Math.max(1, v.armBMax + v.armHMax), a0 = (v.armB + v.armH) / am, aw = Math.min(1 - a0, q.armour / am) * k;
-  if (aw > 0) cx.fillRect(Math.round(bx + bw * a0), by, Math.max(1, Math.round(bw * aw)), BAR_PT);
+  if (aw > 0) { const w = Math.max(1, Math.round(G.wD * aw)); cx.fillRect(Math.round(G.xD + G.wD * a0), G.armour.yD, w, G.armour.hD); out.armour = w / DPR; }
+  return out;
 }
 /* a shot that misses throws dust off the ground just past him, on the side away from the shooter */
 function dustAt(u, t, land, B) {
@@ -11332,7 +11334,7 @@ function tagsLaid() {
 function tagOver(el, v, gap, k) {
   /* FIGHT SCREEN 9: a tag stands over his BARS when they are drawn (their rim's top, his roof's rise in it), never on them: his name tag
      hid his armour, and with his wind under his health it hid two of his three bars (measured on the staged board, 12/6) */
-  const now = performance.now(), X = sx((dx(v) + .5) * UI.tw), feet = sy((dy(v) + .9) * UI.th), barTop = v._bar && now - v._bar.at < 120 ? v._bar.y - 3 : null;
+  const now = performance.now(), X = sx((dx(v) + .5) * UI.tw), feet = sy((dy(v) + .9) * UI.th), barTop = v._badge && now - v._badge.at < 120 ? v._badge.top : null;   /* FIGHT SCREEN 13: over the badge's ink */
   const plate = UI.mark && FIGHT.current() === v && now - UI.mark.t < 120 ? UI.mark.y : null;   /* and over his rounds' plate, the eye's first stop (rule 124) */
   const top = Math.min(barTop !== null ? barTop : feet - manH(), plate !== null ? plate : Infinity), w = el.offsetWidth, h = el.offsetHeight;
   const x = Math.round(Math.max(2, Math.min(innerWidth - w - 2, X - w / 2))), laid = tagsLaid();
@@ -12045,7 +12047,8 @@ function holdsAt(t, P) {
 }
 function stillOff(P) {
   const f = manH() * FIG_HALF;
-  return P.filter(function (v) { const b = manBox(v.x, v.y); return !(b.x - f >= OPEN.l - .5 && b.x + f <= OPEN.r + .5 && b.head >= OPEN.t - .5 && b.feet <= OPEN.b + .5); });
+  const up = badgeRise(UI.zoom);   /* FIGHT SCREEN 13: his badge over his head is his too */
+  return P.filter(function (v) { const b = manBox(v.x, v.y); return !(b.x - f >= OPEN.l - .5 && b.x + f <= OPEN.r + .5 && b.head - up >= OPEN.t - .5 && b.feet <= OPEN.b + .5); });
 }
 function stillCam(now) {
   if (UI.glide || FIGHT.S.over) return;   /* one glide at a time, never a chase */
@@ -13962,8 +13965,103 @@ function windOf(v) {
   if (!v._windC || v._windC.k !== k) { const of = FIGHT.fatMax(v); v._windC = of > 0 ? { k: k, of: of, left: Math.max(0, of - v.fat), winded: FIGHT.winded(v) } : { k: k, none: true }; }
   return v._windC.none ? null : v._windC;
 }
-/* the top of a man's bars: his wind is a third bar under his health, so his bars start one bar higher (the rounds' plate sits over them) */
-function barsTop(v, Y, h) { return Math.round(Y - h - 9) - (windOf(v) ? BAR_PT + 1 : 0); }
+/* THE FACE HOLDS THE BARS (FIGHT SCREEN 13, VAMILY rule 605; Paolo 12/11, by voice: 'combine the smiley face with the armor and health
+   for enemies and the armor for my teammate... I hated that... two or three inside of the face... this is my design so it's eternally
+   simple', then plainly: 'Combine face emoticon with stamina armor and health bars please'; research and the cooked design in
+   records/BOHEMIA_FIGHT_SCREEN_THIRTEEN_THE_FACE_HOLDS_THE_BARS_12_11_26.md).
+   MEASURED BEFORE: over every man a strip of bars and, right of it, a separate seven-cell face: two things, about 36 points wide at the
+   still frame. Battle Brothers keeps three (two thin bars over him, the morale state a sprite on him, five bars on a hover card no
+   phone has). OURS, his design: ONE BADGE. A face 13 cells a side in his nerve's colour (NERVE_MARK's inks), rounded at the corners;
+   across its middle a dark band, like a visor, holding the bars, each the band's full width on its own dark track so half reads as
+   half: ARMOUR (steel, head and body as one), HEALTH (his green, theirs red) and, on his men who tire, STAMINA (WIND's blue, amber
+   when it will not pay his blow, the track dark red when none is left); theirs wear the two, thicker. The eyes ride the row over the
+   band, the mouth the rows under it, a face row between so neither touches the bars: grin, flat, crooked, frown under raised brows,
+   the screaming mouth; a man with no nerve (the machines, the undead, a cutout) the grey face with no mouth. A rim in his side's
+   colour (gold his, rust theirs, brighter on the man acting or picked: WHO IS MINE AT A GLANCE) and the board's ink round that.
+   Kept from the face and the strip: the changed face's pop (the badge twice the size for a beat), Breaking's pulse and Fleeing's
+   blink on the beat, the damage tick (chipOn), the heal filling, the first tap's blink of what the blow takes. Dogs and beasts wear
+   it too. '#' the face, 'x' a feature (NERVE_FEATURE), 'B' the band. Colours drafts */
+const BADGE_ROWS = ['...#######...', '.###########.', '###x#####x###', '#############', '#BBBBBBBBBBB#', '#BBBBBBBBBBB#', '#BBBBBBBBBBB#', '#BBBBBBBBBBB#', '#BBBBBBBBBBB#',
+  '#############', '#############', '.###########.', '...#######...'];
+/* each state's own rows over BADGE_ROWS (row index: its cells): the brows on 1, the eyes on 2, the mouth on 10 and 11 */
+const BADGE_FACE = { Confident: { 10: '##x#######x##', 11: '.##xxxxxxx##.' }, Steady: { 10: '###xxxxxxx###' }, Wavering: { 10: '#########xx##', 11: '.##xxxxxx###.' },
+  Breaking: { 1: '.#x#######x#.', 10: '###xxxxxxx###', 11: '.#x#######x#.' }, Fleeing: { 2: '##x#######x##', 10: '####xxxxx####', 11: '.###xxxxx###.' }, None: {} };
+const BADGE = { band: [4, 8], slot: '#0d0a07', track: '#2e2620', none: '#8e8a80', armour: '#9aa6b0', hp: { you: '#8fae6a', them: '#c4553f' }, per: 36, quiet: .8 };   /* per: a man's points a cell steps up (a cell never under two pixels: 26 points a side at the still frame, a third of a close man); quiet: Steady's face toward the ink */
+const BADGE_C = {};
+function badgeShape(state) {
+  if (BADGE_C[state]) return BADGE_C[state];
+  const o = BADGE_FACE[state] || BADGE_FACE.None, rows = BADGE_ROWS.map(function (r, j) { return o[j] || r; }), runs = [], feat = [];
+  rows.forEach(function (r, j) { let a = -1, b = -1; for (let i = 0; i < r.length; i++) { if (r[i] !== '.') { if (a < 0) a = i; b = i; } if (r[i] === 'x') feat.push([i, j]); } runs.push([a, b]); });
+  return (BADGE_C[state] = { rows: rows, runs: runs, feat: feat, w: BADGE_ROWS[0].length, h: rows.length });
+}
+function badgeK(h) { return Math.max(2, Math.round(h / BADGE.per)); }
+function badgeQuiet(ink, k) { const a = parseInt(ink.slice(1), 16), b = parseInt(MK.ink.slice(1), 16), m = function (s) { return Math.round(((a >> s) & 255) * k + ((b >> s) & 255) * (1 - k)); };
+  return '#' + ((1 << 24) + (m(16) << 16) + (m(8) << 8) + m(0)).toString(16).slice(1); }
+/* the top of a man's badge (its ink's top, css px): the rounds' plate stands on it, the tags over it */
+function barsTop(v, Y, h) { const k = badgeK(h), u = Math.max(1, Math.round(DPR)); return (Math.round((Y - h - 1) * DPR / u) - BADGE_ROWS.length * k - (k >= 4 ? 2 : 1) - 1) * u / DPR; }
+/* how far a man's badge stands over his head, css px, at zoom z (rule 605(c): the still camera holds the badge as it holds the man,
+   rule 588; measured: the top man's badge 52 points off the glass on the laptop with the fight framed close) */
+function badgeRise(z) { const h = manH(z), k = badgeK(h), u = Math.max(1, Math.round(DPR)); return h > 26 ? 1 + (BADGE_ROWS.length * k + (k >= 4 ? 2 : 1) + 1) * u / DPR : 0; }
+/* the face's rows laid at a size: grow cells round it, d cells down and right (its ink under it) */
+function badgeLay(S, c0, r0, k, grow, d, col) { const R = S.runs; for (let j = 0; j < R.length; j++) { const q = R[j]; if (q[0] >= 0) mkCell(c0 + q[0] * k - grow + d, r0 + j * k - grow + d, (q[1] - q[0] + 1) * k + grow * 2, k + grow * 2, col); } }
+/* one bar in the band: its own dark track, then its amount in its own colour (device pixels; b keeps what was drawn, both ways) */
+function badgeBar(b, kind, of, now, ink, track, x, y, w, h, D) {
+  b.kind = kind; b.want = Math.round(now / Math.max(1, of) * 1000) / 1000; b.fillD = Math.round(w * Math.max(0, Math.min(1, now / Math.max(1, of)))); b.yD = y; b.hD = h;
+  cx.fillStyle = track || BADGE.track; cx.fillRect(x, y, w, h); if (b.fillD > 0) { cx.fillStyle = ink; cx.fillRect(x, y, b.fillD, h); }
+  b.x = x / D; b.y = y / D; b.w = w / D; b.h = h / D; b.fill = b.fillD / D; b.ink = track && !b.fillD ? track : ink;
+  return b;
+}
+const BADGE_QUIET = {};
+function drawBadge(v, X, Y, h, now, you, lit) {
+  const nm = nerveFace(v);   /* A MAN'S NERVE OVER HIM (FIGHT SCREEN 8); __THE_NERVE_MATTERS__: a face, every man; FIGHT SCREEN 13: the face is the badge */
+  if (nm && v._nerveShown !== v.morale) { if (v._nerveShown) v._nerveAt = now; v._nerveShown = v.morale; }
+  const state = nm ? v.morale : 'None', S = badgeShape(state), k0 = badgeK(h), snap = !!(nm && v._nerveAt && now - v._nerveAt < beatMs()), k = snap ? k0 * 2 : k0;   /* a face that just changed: the badge twice the size for a beat */
+  mkOn();
+  const u = MKU, D = DPR, rw = k0 >= 4 ? 2 : 1, c0 = mc(X) - Math.floor(S.w * k / 2), r0 = mc(Y - h - 1) - S.h * k;
+  const on = !nm || !nm.off || beatPh(now) < BLINK_ON, faceInk = !nm ? BADGE.none : !on ? nm.off : nm.dim && !snap ? (BADGE_QUIET[nm.ink] || (BADGE_QUIET[nm.ink] = badgeQuiet(nm.ink, BADGE.quiet))) : nm.ink;   /* Breaking pulses, Fleeing blinks, on the beat */
+  const rim = you ? (lit ? '#f0d296' : SIDE_RIM.you) : (lit ? '#f07a5e' : SIDE_RIM.them);
+  badgeLay(S, c0, r0, k, rw + 1, 1, MK.ink); badgeLay(S, c0, r0, k, rw + 1, 0, MK.ink);   /* the board's ink round it and a cell under it, so it reads on sand and on asphalt */
+  badgeLay(S, c0, r0, k, rw, 0, rim); badgeLay(S, c0, r0, k, 0, 0, faceInk);
+  for (let i = 0; i < S.feat.length; i++) mkCell(c0 + S.feat[i][0] * k, r0 + S.feat[i][1] * k, k, k, NERVE_FEATURE);
+  /* THE BAND: the face's middle, dark; the bars inside it, in device pixels (an amount reads to the pixel, never to the cell) */
+  const slotX = c0 + k, slotW = (S.w - 2) * k, slotH = (BADGE.band[1] - BADGE.band[0] + 1) * k;
+  const slotY = r0 + BADGE.band[0] * k;
+  mkCell(slotX, slotY, slotW, slotH, BADGE.slot);
+  const wind = windOf(v), am = Math.max(1, v.armBMax + v.armHMax), ar = v.armB + v.armH, hs = healShown(v, now);   /* BESTIARY 5: a heal fills its bar on the beat */
+  const B = v._badge || (v._badge = { bars: [] }), L = B.bars, n = wind ? 3 : 2;   /* kept on him and written over each frame: nothing new a frame (rule 512) */
+  const ix = (slotX + 1) * u, iw = (slotW - 2) * u, ih = (slotH - 2) * u, gap = u, bh = Math.floor((ih - (n - 1) * gap) / n), iy = (slotY + 1) * u + Math.floor((ih - n * bh - (n - 1) * gap) / 2);
+  while (L.length < n) L.push({}); L.length = n;
+  const A = badgeBar(L[0], 'armour', am, ar, BADGE.armour, null, ix, iy, iw, bh, D);
+  const Hb = badgeBar(L[1], 'health', v.hpMax, Math.max(0, hs ? hs.hp : v.hp), you ? BADGE.hp.you : BADGE.hp.them, null, ix, iy + bh + gap, iw, bh, D);
+  if (hs && hs.hp > hs.from) { const a = Math.round(iw * hs.from / v.hpMax); cx.fillStyle = HEAL_GREEN; cx.fillRect(ix + a, Hb.yD, Math.max(1, Hb.fillD - a), bh); }   /* the part that came back, lit green */
+  if (wind) {   /* THE WIND OVER HIS MEN'S HEADS (FIGHT SCREEN 9): his men's third, blue, amber when it will not pay his blow, the track dark red when none is left */
+    const s = badgeBar(L[2], 'stamina', wind.of, wind.left, wind.winded ? WIND.winded : WIND.ink, wind.left <= 0 ? WIND.spent : null, ix, iy + (bh + gap) * 2, iw, bh, D);
+    /* the first tap on a man of theirs: the part of his wind the blow will take blinks on the beat, as the target's bars do */
+    const cost = UI.pend && UI.pend.target && FIGHT.current() === v && crewControlled(v) ? FIGHT.strikeCost(v, UI.pend.sweep).fat : 0, costD = cost > 0 ? Math.min(s.fillD, Math.max(1, Math.round(iw * cost / wind.of))) : 0;
+    if (costD > 0) { cx.fillStyle = beatPh(now) < BLINK_ON ? '#f2ead8' : '#5c5040'; cx.fillRect(ix + s.fillD - costD, s.yD, costD, bh); }
+    const W = v._wind || (v._wind = {});   /* what was drawn, for the gates */
+    W.left = wind.left; W.of = wind.of; W.winded = wind.winded; W.w = s.fill; W.cost = costD / D; W.x = ix / D; W.y = s.y; W.bw = iw / D; W.wD = s.fillD; W.costD = costD; W.bwD = iw; W.at = now;
+  }
+  B.xD = ix; B.wD = iw; B.armour = A; B.health = Hb;
+  B.chip = chipOn(v, B, now);   /* THE PUNCH: what the blow took stays bright on his bars, then drains (the damage tick) */
+  /* WHAT THE BLOW TAKES, ON HIS BARS (one tap to see): the part of his armour and of his health one hit takes, blinking on the beat,
+     before the second tap */
+  const pv = UI.pend && UI.pend.target === v && UI.pend.pv;
+  if (pv && crewControlled(FIGHT.current())) {
+    const ta = Math.min(ar, pv.armour), th2 = Math.min(Math.max(0, v.hp), pv.hp);
+    cx.fillStyle = beatPh(now) < BLINK_ON ? '#f2ead8' : '#5c5040';
+    badgeSeg(ix, iw, (ar - ta) / am, ta / am, A); badgeSeg(ix, iw, (v.hp - th2) / v.hpMax, th2 / v.hpMax, Hb);
+  }
+  mkOff();
+  const cell = k * u / D;
+  B.x = c0 * u / D; B.y = r0 * u / D; B.w = S.w * cell; B.h = S.h * cell; B.top = (r0 - rw - 1) * u / D; B.cell = cell; B.k = k; B.rim = rw * u / D; B.snap = snap; B.lit = !!lit;
+  B.face = state; B.faceInk = faceInk; B.featInk = NERVE_FEATURE; B.at = now;   /* THE FACE HOLDS THE BARS: the whole badge as drawn, css px, for the gates (its features: badgeShape(face).feat, a cell each) */
+  const P = v._bar || (v._bar = {}); P.x = (c0 + 4 * k) * u / D; P.y = (r0 - rw) * u / D; P.lit = !!lit; P.at = now;   /* a point on its rim (the top, left of the middle: the rounds' plate stands over its ink, a man in front never reaches it), for the gates */
+  if (nm) { const N = v._nerve || (v._nerve = {}); N.state = v.morale; N.x = B.x; N.y = B.y; N.at = now; N.k = k; N.snap = snap; N.face = true; }
+  return B;
+}
+/* a part of a bar, from and len its shares (the blow's price, blinking) */
+function badgeSeg(ix, iw, from, len, b) { const a = Math.round(ix + iw * from), e = Math.round(ix + iw * (from + len)); if (e > a) cx.fillRect(a, b.yD, e - a, b.hD); }
 /* THE NERVE ON THE CARD (FIGHT SCREEN 9, FIGHT SCREEN 8's NEXT (1)): the same mark, pinned to the photo of the man on the card (the
    laptop's and the phone's, which reads it off this one), so the man he is looking at says his nerve where he looks for his blood.
    A picture made once a state from NERVE_MARK's own cells (the board's ink a cell under it, the flag's rim a cell left); the word for
@@ -14215,17 +14313,16 @@ function drawMan(v, tw, th) {
      who's on my team'; his 10/2 words, rule 67: 'health and armour bars above the people is cool'). AMENDS 67(a)'s 'only while
      he acts or is picked' (Battle Brothers' habit, the research's, not his words): every man on the field wears his bars over
      his head, as wide as the man, three points tall; his men's on a gold rim with green health, theirs on a rust rim with red;
-     the one acting and the one picked a rim brighter. Nothing on the ground (rule 46f). */
+     the one acting and the one picked a rim brighter. Nothing on the ground (rule 46f).
+     THE FACE HOLDS THE BARS (FIGHT SCREEN 13, VAMILY rule 605, Paolo 12/11): the strip and the face right of it are ONE badge now,
+     the bars inside the face (drawBadge, beside NERVE_MARK); the rim in his side's colour is the face's. The small marks below hug
+     the badge's edge as they hugged the strip's: nothing else floats over a man. */
   if (h > 26 && (FIGHT.onField(v) || (v.fled && v._outAt === undefined && stillRunning(v, now))) && (!UI.barsOff || FIGHT.current() === v) && !UI.cut) {   /* __YOU_SEE_THEM_RUN__: his bars ride his walk to the edge; THE KILL CAMS: never in the camera's picture */
-    const wind = windOf(v), nb = wind ? 3 : 2;   /* THE WIND OVER HIS MEN'S HEADS (FIGHT SCREEN 9): his men carry a third bar */
-    const bw = Math.round(Math.max(18, h * .42)), bx = Math.round(X - bw / 2), by = barsTop(v, Y, h);   /* on whole pixels: no soft edge */
     const lit = FIGHT.current() === v || (UI.pend && UI.pend.target === v);
-    cx.fillStyle = you ? (lit ? '#f0d296' : SIDE_RIM.you) : (lit ? '#f07a5e' : SIDE_RIM.them); cx.fillRect(bx - 2, by - 2, bw + 4, BAR_PT * nb + nb + 3);
-    cx.fillStyle = 'rgba(0,0,0,.82)'; cx.fillRect(bx - 1, by - 1, bw + 2, BAR_PT * nb + nb + 1);
-    v._bar = { x: bx - 2, y: by + 1, lit: lit, at: now };   /* a point on its rim (the left side: the rounds' plate sits over the middle), for the gates */
+    const B = drawBadge(v, X, Y, h, now, you, lit), bx = Math.round(B.x - B.rim), bw = Math.round(B.w + B.rim * 2), by = Math.round(B.y);   /* the badge's box, css px, for the marks round it */
     /* HOW HIGH HE STANDS (rule 164 item 14): one up-chevron a level, stacked left of his bars in his side's rim colour */
     const up = FIGHT.level(v.x, v.y);
-    if (up > 0) { mkOn(); const k = Math.max(1, Math.round(h / 46)), cx0 = mc(bx - 4) - 3 * k, cy0 = mc(by + BAR_PT) + k;
+    if (up > 0) { mkOn(); const k = Math.max(1, Math.round(h / 46)), cx0 = mc(bx - 4) - 3 * k, cy0 = mc(by + B.h * .5) + k;
       for (let i = 0; i < up; i++) upChevron(cx0, cy0 - i * 3 * k, k, you ? SIDE_RIM.you : SIDE_RIM.them); mkOff(); v._up = { n: up, x: (cx0 + k) * MKU / DPR, y: cy0 * MKU / DPR, at: now }; }
     /* THE SHIELD-COVER MARK (rule 230(c)): a man of theirs his shooter's line reaches only through a man in the way wears a small
        shield right of his bars, while that shooter aims (the cut on the shot square says by how much) */
@@ -14247,41 +14344,9 @@ function drawMan(v, tw, th) {
       TENT_MARK.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] === '#') { mkCell(c0 + i * k, r0 + j * k + k, k, k, MK.ink); } });
       TENT_MARK.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] === '#') { mkCell(c0 + i * k, r0 + j * k, k, k, CAMP_MARK); } });
       mkOff(); v._camp = { x: (c0 + k) * MKU / DPR, y: r0 * MKU / DPR, at: now }; }
-    const nm = nerveFace(v);   /* A MAN'S NERVE OVER HIM (FIGHT SCREEN 8): after the marks already right of his bars; __THE_NERVE_MATTERS__: a face, every man */
-    if (nm) { if (v._nerveShown !== v.morale) { if (v._nerveShown) v._nerveAt = now; v._nerveShown = v.morale; }
-      const km = Math.max(1, Math.round(h / 46)), k0 = Math.max(2, km), snap = v._nerveAt && now - v._nerveAt < beatMs(), k = snap ? k0 * 2 : k0;   /* a face that just changed: twice the size for a beat; never under two cells a pixel (a whole fight framed on a phone drew it at 7) */
-      const c0 = mc(bx + bw + 4) + (!you && v.champion ? 12 * km : 0) + (cc ? 7 * km : 0) + (v.walled ? 7 * km : 0) + (v.staff ? 7 * km : 0), r0 = mc(by - 1) - (snap ? 3 * k0 : 0);
-      const lit = !nm.off || beatPh(now) < BLINK_ON, ink = lit ? nm.ink : nm.off;   /* Breaking pulses, Fleeing blinks, on the beat */
-      mkOn(); if (nm.dim && !snap) cx.globalAlpha = nm.dim;
-      nm.rows.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] !== '.') { mkCell(c0 + i * k, r0 + j * k + k, k, k, MK.ink); } });   /* the board's ink a cell under it */
-      nm.rows.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] !== '.') { mkCell(c0 + i * k, r0 + j * k, k, k, row[i] === 'x' ? NERVE_FEATURE : ink); } });
-      cx.globalAlpha = 1; mkOff(); v._nerve = { state: v.morale, x: (c0 + k) * MKU / DPR, y: r0 * MKU / DPR, at: now, k: k, snap: !!snap, face: true }; }
-    cx.fillStyle = '#9aa6b0'; cx.fillRect(bx, by, bw * Math.max(0, (v.armB + v.armH) / Math.max(1, v.armBMax + v.armHMax)), BAR_PT);
-    const hs = healShown(v, now);   /* BESTIARY 5: a heal fills its bar on the beat, the part that came back lit green */
-    cx.fillStyle = you ? '#8fae6a' : '#c4553f'; cx.fillRect(bx, by + BAR_PT + 1, bw * Math.max(0, (hs ? hs.hp : v.hp) / v.hpMax), BAR_PT);
-    if (hs && hs.hp > hs.from) { cx.fillStyle = HEAL_GREEN; cx.fillRect(Math.round(bx + bw * hs.from / v.hpMax), by + BAR_PT + 1, Math.max(1, Math.round(bw * (hs.hp - hs.from) / v.hpMax)), BAR_PT); }
-    if (wind) {   /* his wind left, under his health: blue, amber when it will not pay his blow, the slot dark red when none is left */
-      const wy = by + (BAR_PT + 1) * 2, ww = Math.round(bw * Math.min(1, wind.left / wind.of));
-      if (ww <= 0) { cx.fillStyle = WIND.spent; cx.fillRect(bx, wy, bw, BAR_PT); }
-      else { cx.fillStyle = wind.winded ? WIND.winded : WIND.ink; cx.fillRect(bx, wy, ww, BAR_PT); }
-      /* the first tap on a man of theirs: the part of his wind the blow will take blinks on the beat, as the target's bars do */
-      const cost = UI.pend && UI.pend.target && FIGHT.current() === v && crewControlled(v) ? FIGHT.strikeCost(v, UI.pend.sweep).fat : 0, tw2 = cost > 0 ? Math.min(ww, Math.max(1, Math.round(bw * cost / wind.of))) : 0;
-      if (tw2 > 0) { cx.fillStyle = beatPh(now) < BLINK_ON ? '#f2ead8' : '#5c5040'; cx.fillRect(bx + ww - tw2, wy, tw2, BAR_PT); }
-      v._wind = { left: wind.left, of: wind.of, winded: wind.winded, w: ww, cost: tw2, x: bx, y: wy, at: now };   /* what was drawn, for the gates */
-    }
-    chipOn(v, bx, by, bw, now);   /* THE PUNCH: what the blow took stays bright on his bars, then drains */
-    /* WHAT THE BLOW TAKES, ON HIS BARS (one tap to see): the part of his armour and of his health one hit takes, blinking on
-       the beat, before the second tap */
-    const pv = UI.pend && UI.pend.target === v && UI.pend.pv;
-    if (pv && crewControlled(FIGHT.current())) {
-      const lit = beatPh(now) < BLINK_ON, am = Math.max(1, v.armBMax + v.armHMax), ar = v.armB + v.armH;
-      const ta = Math.min(ar, pv.armour), th2 = Math.min(Math.max(0, v.hp), pv.hp), seg = function (from, len, y) { const a = Math.round(bx + from), b = Math.round(bx + from + len); if (b > a) cx.fillRect(a, y, b - a, BAR_PT); };
-      cx.fillStyle = lit ? '#f2ead8' : '#5c5040';
-      seg(bw * (ar - ta) / am, bw * ta / am, by); seg(bw * (v.hp - th2) / v.hpMax, bw * th2 / v.hpMax, by + BAR_PT + 1);
-    }
   }
   /* THE BETTER ENEMY READS ON THE BOARD (rule 143(b)): before and during the fight, over the head of a man who outclasses you */
-  if (!you && h > 26 && FIGHT.onField(v) && !UI.cut && classOf(v).outclass) classMark(v, X, Math.round(Y - h - 12), h);   /* over the bars' rim; THE KILL CAMS: never in the camera's picture */
+  if (!you && h > 26 && FIGHT.onField(v) && !UI.cut && classOf(v).outclass) classMark(v, X, v._badge && v._badge.at === now ? Math.round(v._badge.top) - 1 : Math.round(Y - h - 12), h);   /* over the badge's rim (FIGHT SCREEN 13); THE KILL CAMS: never in the camera's picture */
 }
 /* THE ROUNDS OVER HIM (COMBAT [the reload is loud], rule 124): the man you control carries his gun's rounds as bullets on a
    black plate over his bars, brass for a full one, an empty case for a spent one, the last one amber and blinking. EMPTY, the
@@ -15950,11 +16015,11 @@ function fitBoth(more) {
   let z = Math.max(lo, Math.min(hi, UI.zoom || hi)), m = 0;
   /* his height in the world moves a hair with the zoom (his floor, his whole sizes), so the fit is weighed again at the zoom found */
   for (let i = 0; i < 4; i++) {
-    m = manH(z) / z;
-    const bw = (x1 - x0) * UI.tw + m * BODY_HALF * (1 + 1) + FRAME_TILES * UI.tw, bh = (y1 - y0) * UI.th + m + FRAME_TILES * UI.th;
+    m = (manH(z) + badgeRise(z)) / z;   /* FIGHT SCREEN 13 (rule 605(c)): his badge over his head rides in the frame */
+    const bw = (x1 - x0) * UI.tw + manH(z) / z * BODY_HALF * (1 + 1) + FRAME_TILES * UI.tw, bh = (y1 - y0) * UI.th + m + FRAME_TILES * UI.th;
     z = Math.max(lo, Math.min(hi, OPEN.w / bw, OPEN.h / bh));
   }
-  m = manH(z) / z;
+  m = (manH(z) + badgeRise(z)) / z;
   if (z < UI.far) UI.far = z;   /* the pinch's far stop never closer than every fighter */
   const f = { z: z, cx: (x0 + x1) / (1 + 1) * UI.tw, cy: ((y0 + y1) * UI.th - m) / (1 + 1) };
   return FIGHT.S.deploy ? hisLineWhole(f, x1 - x0, y1 - y0, m) : f;
@@ -15988,7 +16053,8 @@ function hisLineWhole(f, spanX, spanY, m) {
 /* every fighter's whole figure inside the open area (the auto-frame's own box, the phone's margin out) */
 function allFramed(more) {
   const f = manH() * FIG_HALF;
-  return framePoints(more).every(function (v) { const b = manBox(v.x, v.y); return b.x - f >= OPEN.l - .5 && b.x + f <= OPEN.r + .5 && b.head >= OPEN.t - .5 && b.feet <= OPEN.b + .5; });
+  const up = badgeRise(UI.zoom);   /* FIGHT SCREEN 13: his badge over his head is his too */
+  return framePoints(more).every(function (v) { const b = manBox(v.x, v.y); return b.x - f >= OPEN.l - .5 && b.x + f <= OPEN.r + .5 && b.head - up >= OPEN.t - .5 && b.feet <= OPEN.b + .5; });
 }
 function fitNow(ms) { const f = fitBoth(); if (ms) glideTo(f.cx, f.cy, f.z, ms); else { UI.zoom = f.z; UI.cx = f.cx; UI.cy = f.cy; clampCam(); camLeft(); } }
 /* FIGHT: the line is set; the camera goes in on it the way the open always did */

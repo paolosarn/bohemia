@@ -11077,6 +11077,14 @@ GATES = [
      "blue, amber when it will not pay his blow, a dark red slot when none is left, read off the glass; no man of theirs (W1); the first tap "
      "lights the blow's price on it (W2); the rounds' plate and his name tag over his bars, never on them (W3); 40 s on AUTO every frame (W4); "
      "windOf under 1 us cached (W5, rule 512). Planted: the wind never drawn, W1 red. About 2 min", True),
+    ('THE FACE HOLDS THE BARS', ['node', 'gates/the_face_holds_the_bars_gate.js'],
+     "FIGHT SCREEN 13 gate, 12/11, VAMILY rule 605 (Paolo 12/11: 'Combine face emoticon with stamina armor and health bars please'). "
+     "A staged fight, both sides hurt and tired, the nerve across every state, his dog let go, the still camera's frame; upright, sideways, "
+     "the cheap laptop, the beasts and the machines: one badge over every man, dog and beast (F1); the bars inside the face's box, under "
+     "its eyes and over its mouth (F2); armour, health and stamina on his, armour and health on theirs (F3); every bar's fill its amount, "
+     "seen on the glass (F4); the face's colour, eyes and mouth seen, the machines' face with no mouth (F5); never under 14 points and "
+     "wholly on the glass (F6); the damage tick, the changed face's pop, Breaking's pulse, the broken man's scream (F7). Planted: the bars "
+     "drawn under the face, F2 red. About 3 min", True),
     ('THE FIGHT CAMERA HOLDS STILL', ['node', 'gates/the_fight_camera_holds_still_gate.js'],
      "FIGHT SCREEN 11 gate, 12/10, VAMILY rule 588 (Paolo 12/7: 'during combat the camera be moving way too much, bro... I'm not even a "
      "big fan of the sight shit, bro... you just can see them'). The real fight page, his phone upright and the cheap laptop, AUTO from "
