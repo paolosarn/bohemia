@@ -3,7 +3,8 @@
 *** COORDINATOR NOTE 12/7 00:20 UTC (not a lane block), FOR SOUNDS SEVEN, READ BEFORE ANYTHING ELSE: VAMILY rule 576, Paolo: 'Fluorescent Dawn is a terrible song too, bro. All of these songs are supposed to be creepy, morbid vibes, like the original songs that I told you that I like, that were just dark vibes; you keep giving me bubbly Mario tracks.' The coordinator pulls FLUORESCENT DAWN itself. YOUR step 4 changes: measure EVERY song in the rotation (key, tempo, brightness, the instruments) against his originals (slices/vote/songs/three_levels, his nine) and the four he kept (new_four); every song that reads bright, bubbly or cheerful comes OUT OF THE ROTATION at once (quarantined, files kept, never deleted), and one VOTE card lists them all, each playable, for him to bring back or kill. Then make new dark songs the way his originals were made. Rule 575 (the enemies' hit sounds) stays your first job. ***
 
 SOUNDS NINE (session_01GKDyuvEsK2TKQhoTgF2rsG; the coordinator's VAMILY: rule 587 only, SOUNDS EIGHT died on a permission prompt and
-pushed nothing; this lane's file): 12/11 LATEST -- BUILD 12/11a ONE FIGHT SONG: EVERY FIGHT PLAYS TOURNIQUET, BUILT, NOT YET HEARD BY HIM.
+pushed nothing; this lane's file): 12/11 LATEST -- BUILD 12/11b ONE FIGHT SONG: EVERY FIGHT PLAYS TOURNIQUET, BUILT, NOT YET HEARD BY HIM (12/11a was
+DOGS ONE's; the build 843e19f32 and the beat fix 06d7b1ff1 carry 12/11a in their messages, the stamp says 12/11b).
 Research first (rule 556): records/BOHEMIA_SOUNDS_NINE_ONE_FIGHT_SONG_12_11_26.md (932092861, its own commit before the build). THE
 FINDING THAT PROVES US WRONG: Battle Brothers has one battle track PER ENEMY KIND (Thug Life for brigands, Bone March, the orcs' two,
 Werewolf Woods...), the same every time, which is why a brigand-heavy early game feels like one song; FFX one Normal Battle theme and a
