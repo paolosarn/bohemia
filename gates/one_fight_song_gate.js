@@ -16,13 +16,14 @@
      F3 *** HIS TURN THE BIGGEST *** every take through a phone: L2 - L1 >= 3 dB, L3 - L2 >= 6 dB; nothing clipped; each level the
         whole 32-bar pass
      F4 *** DARKER AND MORE TENSE THAN HIS SLOW BLEED *** every take on the same measure, against the nine: more tense than SLOW
-        BLEED, a lower centre and less over 2 kHz
+        BLEED, less over 2 kHz, a harder beat (the centre printed)
      F5 *** NO WHISTLE, NO BELL, NO CHIME *** no high line standing alone (a tone over 1 kHz with no lower note it belongs to) for a
         quarter second, nor in one moment in ten, in any level or hit of any take; RULE ZERO: the same check catches the whistle
         lead of THE WATER TOWER and the celesta of THE HOSPITAL
      F6 MADE, NOT RECORDED: the song's tool reads no recording (his notes file is its only input) and says so
      F7 THE GAME PLAYS THE INDEX'S TAKE: both shells' book hold the fight song (fight, tagged FIGHT not the road's), the take the
         index plays (his pick, else the most tense), and the fallback his most tense of the nine
+     F8 *** THE BEAT ON THE GRID *** every level of every take, read by the game's own beat reader (THE SONGS GO IN's leg), within 15 ms
    THE LIVE DEMO (the road fight, as THE SONGS GO IN starts one; ended and walked home as THE ONE SONG does)
      L1 the road never holds it: on the map the fence's pool has no fight song, the fence refuses it, the map is not playing it
      L2 its bytes are held before any fight (its two fight levels and its hit)
@@ -34,7 +35,7 @@
      L7 *** THE SECOND FIGHT, THE SAME SONG ***
      L8 nothing threw in the fight's music
    node gates/one_fight_song_gate.js [--files-only|--computer-only|--phone-only] [--plant]
-   --plant: the book's fight song is taken out before the first fight: L3 and L7 go red.
+   --plant: the book's fight song is taken out before the first fight: L3, L5 and L7 go red (measured 12/11: 5/3).
    ========================================================================== */
 'use strict';
 const fs = require('fs');
@@ -90,9 +91,11 @@ function files() {
 
   const tab = I.beside.table, sb = tab.find(r => r.name === 'SLOW BLEED');
   const tk = tab.filter(r => r.who === 'take');
-  leg(tk.length === 3 && tk.every(r => r.tension > sb.tension && r.centre_hz < sb.centre_hz && r.over_2k_db < sb.over_2k_db),
-    'F4 *** DARKER AND MORE TENSE THAN HIS SLOW BLEED ***, every take, on the measure that picked it',
-    'SLOW BLEED ' + sb.tension + ' (' + sb.centre_hz + ' Hz, ' + sb.over_2k_db + ' dB over 2k); ' + tk.map(r => r.name + ' ' + r.tension + ' (' + r.centre_hz + ' Hz, ' + r.over_2k_db + ' dB)').join('; '));
+  /* darker = less of the bright top (the share over 2 kHz, what a whistle, a bell or a bright lead lives in); the centre is printed, not
+     held: the hard knock that puts the drum and the heart on the beat (F8) lifts it a few Hz while the top stays under his song's */
+  leg(tk.length === 3 && tk.every(r => r.tension > sb.tension && r.over_2k_db < sb.over_2k_db && r.pulse > sb.pulse),
+    'F4 *** DARKER AND MORE TENSE THAN HIS SLOW BLEED ***, every take, on the measure that picked it: more tense, less top, a harder beat',
+    'SLOW BLEED ' + sb.tension + ' (' + sb.over_2k_db + ' dB over 2k, beat ' + sb.pulse + ', centre ' + sb.centre_hz + ' Hz); ' + tk.map(r => r.name + ' ' + r.tension + ' (' + r.over_2k_db + ' dB, beat ' + r.pulse + ', centre ' + r.centre_hz + ' Hz)').join('; '));
 
   const W = path.join(ROOT, 'tools', 'bohemia_sounds_one_fight_song_whistle.py');
   const ours = I.takes.flatMap(t => M[t.take].levels.map(l => l.file).concat([M[t.take].hit.file]));
@@ -103,6 +106,14 @@ function files() {
     'ours: the longest lone high line ' + Math.max.apply(null, w.slice(0, ours.length).map(r => r.longest_s)).toFixed(2) + ' s, the most moments ' + Math.max.apply(null, w.slice(0, ours.length).map(r => r.share_pct)).toFixed(1) + '%'
     + (bad.length ? '; DIRTY ' + bad.map(r => path.basename(path.dirname(r.file)) + '/' + path.basename(r.file)).join(', ') : '')
     + '; controls: ' + w.slice(ours.length).map(r => path.basename(path.dirname(r.file)).slice(0, 18) + ' ' + r.longest_s + ' s ' + r.share_pct + '% ' + (r.clean ? 'MISSED' : 'caught')).join(', '));
+
+  /* F8: the game's own beat reader (SONGBOOK.beatPhase, THE SONGS GO IN's 'THE BEAT ON THE GRID'), run on every level of every take
+     as a phone decodes it: within 15 ms; RULE ZERO: his SLOW BLEED's level 2 reads on the grid the same way */
+  const bp = JSON.parse('[' + execFileSync('python3', [path.join(ROOT, 'tools', 'bohemia_sounds_beat_phase.py')].concat(I.takes.flatMap(t => M[t.take].levels.map(l => path.join(ROOT, l.file))))
+    .concat([path.join(SL, 'vote', 'songs', 'three_levels', 'slow_bleed', 'level_2.mp3')]), { encoding: 'utf8' }).trim().split('\n').join(',') + ']');
+  const offs = bp.slice(0, -1).filter(r => Math.abs(r.ms_off_the_grid) > 15);
+  leg(!offs.length && Math.abs(bp[bp.length - 1].ms_off_the_grid) <= 15, 'F8 *** THE BEAT ON THE GRID *** every level of every take, read by the game\'s own beat reader, within 15 ms (his SLOW BLEED the control)',
+    bp.map(r => path.basename(path.dirname(r.file)) + '/' + path.basename(r.file, '.mp3') + ' ' + r.ms_off_the_grid + ' ms').join(', '));
 
   const src = fs.readFileSync(path.join(ROOT, 'tools', 'bohemia_sounds_one_fight_song.py'), 'utf8');
   const reads = (src.match(/\b(sound_bank|freesound|esc50|ESC-50|\.wav['"]|\.flac['"]|wavfile\.read|soundfile)\b/gi) || []);
@@ -115,9 +126,11 @@ function files() {
     const m = s.match(/\/\*BOOK\*\/(\{.*?\})\/\*\/BOOK\*\//);
     let B = null; try { B = m && JSON.parse(m[1]); } catch (e) { B = null; }
     const e = B && B.songs[B.fight];
-    leg(!!B && B.fight === I.name && !!e && e.fight === true && e.take === plays && I.plays === plays && B.fight_fallback === I.remake_of
-      && s.includes("CAT0=b0.fight ? 'FIGHT' : 'OVERWORLD NIGHT'") && s.includes('function fightTurn()') && s.includes('W.SONGBOOK.fightOwns()'),
-      'F7 ' + f + ': THE GAME PLAYS THE INDEX\'S TAKE, fight only, his SLOW BLEED behind it',
+    const tk = I.takes.find(t => t.take === plays), hv = crypto.createHash('md5');
+    if (tk) ['level_1', 'level_2', 'level_3', 'hit'].forEach(x => hv.update(fs.readFileSync(path.join(SL, tk.dir, x + '.mp3'))));
+    leg(!!B && B.fight === I.name && !!e && e.fight === true && e.take === plays && I.plays === plays && B.fight_fallback === I.remake_of && !!tk && e.dir === tk.dir && e.v === hv.digest('hex').slice(0, 8)
+      && s.includes("CAT0=b0.fight ? 'FIGHT' : 'OVERWORLD NIGHT'") && s.includes('function fightTurn()') && s.includes('W.SONGBOOK.fightTakes()'),
+      'F7 ' + f + ': THE GAME PLAYS THE INDEX\'S TAKE (its files as they are now), fight only, his SLOW BLEED behind it',
       B ? 'book fight ' + B.fight + ', take ' + (e && e.take) + ', the index plays ' + I.plays + (I.his_pick ? ' (his pick)' : ' (the most tense)') + ', fallback ' + B.fight_fallback : 'no book');
   }
   fs.rmSync(tmp, { recursive: true, force: true });

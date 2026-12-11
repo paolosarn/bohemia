@@ -21,7 +21,8 @@
         at the top of a bar); gone, back to 1
      7  A FIGHT GIVES IT BACK: a faction song playing when a fight comes up gives way to one of his overworld songs (207's levels);
         RE-AIMED 12/11 (rule 587): with the one fight song in the book, to it, on its bar, one change
-     8  NO MENU, DAY OR ROOM SONG: every song heard on the whole run is his overworld set or a faction song; through the fence,
+     8  NO MENU, DAY OR ROOM SONG: every song heard on the whole run is his overworld set or a faction song (and the one fight song,
+        rule 587, heard in leg 7's fight); through the fence,
         every song tagged only MENU, OVERWORLD DAY or OVERWORLD DUSK/DAWN and every old faction theme is refused
      9  nothing threw
    node gates/the_map_plays_the_part_of_town_gate.js [--computer-only|--phone-only] */
@@ -149,13 +150,13 @@ async function live(profile, throttle) {
     const fg = await p.evaluate(async (spot) => { return null; });
     /* RE-AIMED 12/11 (SOUNDS NINE, VAMILY rule 587: every ordinary fight plays ONE song): with the one fight song in the book the
        faction song gives way to IT, on a bar line once its levels are in (SONGBOOK's fightTurn), never first to another song; the
-       fight coming is KILLMUS.coming, as the fight's frame sets it. Without a fight song in the book the old leg stands. */
+       fight on is KILLMUS's threat, as BOHEMIA_COMBAT_STARTED sets it. Without a fight song in the book the old leg stands. */
     const fight = await p.evaluate(async () => { const c = PARTOFTOWN.songsOf('MOB')[0]; MUS.cur = c.fi; MUS.curSlot = 1; const before = SONGFENCE.now();
-      SONGFENCE.fight(); const mid = SONGFENCE.now(); const owns = !!(window.SONGBOOK && SONGBOOK.fightOwns && SONGBOOK.fightOwns());
-      let after = mid, fs = null;
-      if (owns) { fs = SONGBOOK.fightName(); KILLMUS.coming = {}; KILLMUS.apply();
-        for (let i = 0; i < 120; i++) { await new Promise(r => setTimeout(r, 100)); if (SONGBOOK.state().song === fs) break; }
-        after = SONGBOOK.state().song; try { KILLMUS.settle(); } catch (e) { KILLMUS.coming = null; } }
+      const owns = !!(window.SONGBOOK && SONGBOOK.fightOwns && SONGBOOK.fightOwns());
+      if (!owns) { SONGFENCE.fight(); return { before, after: SONGFENCE.now(), owns, faction: PARTOFTOWN.now() }; }
+      const fs = SONGBOOK.fightName(); KILLMUS.setThreat(true); SONGFENCE.fight(); const mid = SONGFENCE.now();
+      for (let i = 0; i < 120; i++) { await new Promise(r => setTimeout(r, 100)); if (SONGBOOK.state().song === fs) break; }
+      const after = SONGBOOK.state().song; try { KILLMUS.settle(); } catch (e) { KILLMUS.setThreat(false); }
       return { before, mid, after, owns, fs, faction: PARTOFTOWN.now() }; });
     leg(fight.owns ? (fight.mid === fight.before && fight.after === fight.fs) : (fight.faction === null && SET.indexOf(fight.after) >= 0),
       profile + ': *** A FIGHT GIVES IT BACK ***: a faction song playing gives way to ' + (fight.owns ? 'the one fight song (587), one change, on its bar' : 'one of his overworld songs (their recorded levels, 207)'),
@@ -169,7 +170,9 @@ async function live(profile, throttle) {
         if (!onlyQuiet) continue; out.tried++; if (SONGFENCE.allowed(i, 1)) out.let.push(L[i].n); }
       return out; });
     await new Promise(r => setTimeout(r, 1000));
-    const outside = [...heard].filter(n => SET.indexOf(n) < 0 && FSET.indexOf(n) < 0);
+    /* the one fight song (rule 587) is heard in leg 7's fight and only there: the book names it, never the road's */
+    const fightSong = await p.evaluate(() => (window.SONGBOOK && SONGBOOK.fightName) ? SONGBOOK.fightName() : null);
+    const outside = [...heard].filter(n => SET.indexOf(n) < 0 && FSET.indexOf(n) < 0 && !(fightSong && n === fightSong && fight.owns && fight.after === fightSong));
     leg(refused.tried >= 14 && !refused.let.length && !outside.length && heard.size >= 3, profile + ': *** NO MENU, DAY OR ROOM SONG ***: every song heard is his overworld set or a faction song; the fence refuses the rest',
       'heard ' + [...heard].join(', ') + '; refused ' + refused.tried + (refused.let.length ? '; LET THROUGH ' + refused.let.join(', ') : '') + (outside.length ? '; OUTSIDE ' + outside.join(', ') : ''));
     const perrs = await p.evaluate(() => PARTOFTOWN.errs.slice());

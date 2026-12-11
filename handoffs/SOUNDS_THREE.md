@@ -14,12 +14,15 @@ most tense of his nine in a fight (4.28; SLOW CREEP 3.71, PIT BOSS 3.44 ... SATE
 his form and key moves). THE SONG (tools/bohemia_sounds_one_fight_song.py render all; index): TOURNIQUET (draft name), physical models
 only, no recording, no noise (NO SAND): a bowed low string (stick-slip, his tune an octave down), struck membranes, a heart (lub, dub), a
 blade dragged on a steel plate (stick-slip through plate modes, never struck), a drone G / A flat / D flat that never resolves under his
-moving bass, his bass on a driven string, a dead clock on their turn; the held bus breathes with the heart; REPO MAN take A's tape.
+moving bass, his bass on a driven string, a dead clock on their turn; the held bus draws back before each beat and slams in on it; every
+strike has its edge on the grid (the heart's valve snap, the drum's knock, the blade's bite); REPO MAN take A's tape.
 Three takes, three levels + hit each, slices/vote/songs/one_fight_song/take_{a,b,c}/ (2.4 MB a take) and A FIGHT previews in
-fight_previews/one_fight_song/: A THE DRUMS, B THE SAW, C THE HEART. L1 -36.95 / L2 -33.35 / L3 ~-25.5 dB on a phone. Against his nine
-(index.json beside.table): C 5.11, A 4.27, B 4.02, SLOW BLEED 3.32; darker (centre 81 vs 91 Hz, -41 to -51 vs -37 dB over 2 kHz).
-SAID OUT LOUD: SLOW BLEED's beat still hits harder by the onset number (6.3 vs our 3.7 to 4.6: its level 3 compressor slams; ours holds
-a drone and a bow under the beat). Nobody's ear is claimed: numbers and the card only. THE TAKE THAT PLAYS: C (the most tense), until his
+fight_previews/one_fight_song/: A THE DRUMS, B THE SAW, C THE HEART. L1 -36.95 / L2 -33.35 / L3 -25.35 dB on a phone. Against his nine
+(index.json beside.table): C 5.98, A 5.31, B 4.56, SLOW BLEED 3.10; less top (-38.3 to -41.6 vs -37.1 dB over 2 kHz), the beat twice as
+hard (12.5 to 13.8 vs 6.3). SAID OUT LOUD: the centre sits higher than SLOW BLEED's (103 to 106 vs 91 Hz: the knocks that put the beat on
+the grid). FOUND IN THE GAME: THE SONGS GO IN's BEAT ON THE GRID read level 2 62 ms off (a low thump ripples and the reader took the
+ripple for the beat; 5 of 9 levels off); fixed in the music (records s4b), all 9 at 0 ms (tools/bohemia_sounds_beat_phase.py, gate F8).
+Nobody's ear is claimed: numbers and the card only. THE TAKE THAT PLAYS: C (the most tense), until his
 pick: set 'his_pick' in slices/vote/songs/one_fight_song/index.json (A, B or C), run the tool's index, then
 tools/bohemia_sounds_the_songs_go_in_patch.py, then node tools/bohemia_cut_the_demo.js.
 IN THE GAME (tools/bohemia_sounds_the_songs_go_in_patch.py, __THE_SONGS_GO_IN__ in the alpha, the demo cut): BOOK.fight (tagged FIGHT,
@@ -27,9 +30,10 @@ never OVERWORLD NIGHT; the fence allows it only while a fight holds it, its pool
 bytes from the first play (1.6 MB), decoded when a fight is coming; fightTurn() at the top of every booked step: the fight coming
 (KILLMUS.threat/nf/coming) and its level in -> on the next bar line MUS.cur = the fight song, MUS.step 0 (its own first bar); the fight
 over -> AFTERSONG's swap, else the street's pick on a bar; its load failing -> BOOK.fight_fallback SLOW BLEED (587(e)).
-engine/bohemia_part_of_town.js: F.fight and the warm defer to SONGBOOK.fightOwns() (a faction song hands the fight to it, one change).
+engine/bohemia_part_of_town.js: F.fight defers to SONGBOOK.fightTakes() (the rebuilt fight coming: a faction song hands it to the fight
+song, one change; the frozen fight's old door keeps the old hand-off, ONE SONG ONLY O5) and the warm to fightOwns().
 Boss fights play the same song (587(b) 'may': nothing built).
-GATES: ONE FIGHT SONG 8/0 files + 8/0 computer + 8/0 phone 4x (gates/one_fight_song_gate.js, new; --plant takes the fight out); THE
+GATES: ONE FIGHT SONG 9/0 files + 8/0 computer + 8/0 phone 4x (gates/one_fight_song_gate.js, new; --plant takes the fight out); THE
 SONGS GO IN's book-count leg re-aimed (the fight song is not a road song); THE MAP PLAYS THE PART OF TOWN leg 7 re-aimed to 587 (a faction
 song gives way to the fight song, on its bar). The rest in the build commit.
 VOTE card sounds9-one-fight-song-12-11 (TAB: VOTE; page slices/BOHEMIA_ONE_FIGHT_SONG_12_11_26.html: the three takes and BEFORE, his

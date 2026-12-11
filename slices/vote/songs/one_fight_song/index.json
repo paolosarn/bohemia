@@ -23,13 +23,13 @@
    "levels_db": [
     -36.95,
     -33.35,
-    -25.64
+    -25.35
    ],
-   "tension": 4.27,
-   "centre_hz": 82.0,
-   "over_2k_db": -45.27,
-   "under_200": 0.955,
-   "pulse": 3.921,
+   "tension": 5.31,
+   "centre_hz": 104.2,
+   "over_2k_db": -40.44,
+   "under_200": 0.906,
+   "pulse": 12.589,
    "a_fight": "vote/songs/fight_previews/one_fight_song/take_a.mp3"
   },
   {
@@ -40,13 +40,13 @@
    "levels_db": [
     -36.95,
     -33.35,
-    -25.44
+    -25.35
    ],
-   "tension": 4.02,
-   "centre_hz": 80.5,
-   "over_2k_db": -41.0,
-   "under_200": 0.955,
-   "pulse": 4.619,
+   "tension": 4.56,
+   "centre_hz": 105.7,
+   "over_2k_db": -38.33,
+   "under_200": 0.9,
+   "pulse": 12.493,
    "a_fight": "vote/songs/fight_previews/one_fight_song/take_b.mp3"
   },
   {
@@ -56,54 +56,54 @@
    "dir": "vote/songs/one_fight_song/take_c/",
    "levels_db": [
     -36.95,
-    -33.35,
-    -25.61
+    -33.34,
+    -25.35
    ],
-   "tension": 5.11,
-   "centre_hz": 80.8,
-   "over_2k_db": -50.58,
-   "under_200": 0.954,
-   "pulse": 3.74,
+   "tension": 5.98,
+   "centre_hz": 102.9,
+   "over_2k_db": -41.63,
+   "under_200": 0.905,
+   "pulse": 13.767,
    "a_fight": "vote/songs/fight_previews/one_fight_song/take_c.mp3"
   }
  ],
  "beside": {
-  "slow_bleed_tension_with_the_takes": 3.32,
+  "slow_bleed_tension_with_the_takes": 3.1,
   "table": [
    {
     "name": "TOURNIQUET (THE HEART)",
     "who": "take",
-    "tension": 5.11,
-    "centre_hz": 80.8,
-    "over_2k_db": -50.58,
-    "under_200": 0.954,
-    "pulse": 3.74,
+    "tension": 5.98,
+    "centre_hz": 102.9,
+    "over_2k_db": -41.63,
+    "under_200": 0.905,
+    "pulse": 13.767,
     "key": 2.0
    },
    {
     "name": "TOURNIQUET (THE DRUMS)",
     "who": "take",
-    "tension": 4.27,
-    "centre_hz": 82.0,
-    "over_2k_db": -45.27,
-    "under_200": 0.955,
-    "pulse": 3.921,
+    "tension": 5.31,
+    "centre_hz": 104.2,
+    "over_2k_db": -40.44,
+    "under_200": 0.906,
+    "pulse": 12.589,
     "key": 2.0
    },
    {
     "name": "TOURNIQUET (THE SAW)",
     "who": "take",
-    "tension": 4.02,
-    "centre_hz": 80.5,
-    "over_2k_db": -41.0,
-    "under_200": 0.955,
-    "pulse": 4.619,
+    "tension": 4.56,
+    "centre_hz": 105.7,
+    "over_2k_db": -38.33,
+    "under_200": 0.9,
+    "pulse": 12.493,
     "key": 2.0
    },
    {
     "name": "SLOW BLEED",
     "who": "his",
-    "tension": 3.32,
+    "tension": 3.1,
     "centre_hz": 91.1,
     "over_2k_db": -37.08,
     "under_200": 0.907,
@@ -111,19 +111,9 @@
     "key": 2.0
    },
    {
-    "name": "SLOW CREEP",
-    "who": "his",
-    "tension": 2.91,
-    "centre_hz": 106.1,
-    "over_2k_db": -35.84,
-    "under_200": 0.889,
-    "pulse": 7.137,
-    "key": 2.0
-   },
-   {
     "name": "THE PIT BOSS IS GONE",
     "who": "his",
-    "tension": 2.2,
+    "tension": 2.59,
     "centre_hz": 84.7,
     "over_2k_db": -40.15,
     "under_200": 0.917,
@@ -131,29 +121,19 @@
     "key": 0.5
    },
    {
-    "name": "THE ORGAN IN THE DROWNED CHAPEL",
+    "name": "SLOW CREEP",
     "who": "his",
-    "tension": 0.48,
-    "centre_hz": 116.0,
-    "over_2k_db": -38.17,
-    "under_200": 0.862,
-    "pulse": 6.245,
-    "key": 0.5
-   },
-   {
-    "name": "THE VAULT",
-    "who": "his",
-    "tension": 0.36,
-    "centre_hz": 98.1,
-    "over_2k_db": -37.27,
-    "under_200": 0.884,
-    "pulse": 4.929,
-    "key": 0.5
+    "tension": 2.14,
+    "centre_hz": 106.1,
+    "over_2k_db": -35.84,
+    "under_200": 0.889,
+    "pulse": 7.137,
+    "key": 2.0
    },
    {
     "name": "CAMPFIRE CONFESSION",
     "who": "his",
-    "tension": -0.47,
+    "tension": 0.8,
     "centre_hz": 97.3,
     "over_2k_db": -40.49,
     "under_200": 0.883,
@@ -161,9 +141,29 @@
     "key": 0.5
    },
    {
+    "name": "THE VAULT",
+    "who": "his",
+    "tension": 0.56,
+    "centre_hz": 98.1,
+    "over_2k_db": -37.27,
+    "under_200": 0.884,
+    "pulse": 4.929,
+    "key": 0.5
+   },
+   {
+    "name": "THE ORGAN IN THE DROWNED CHAPEL",
+    "who": "his",
+    "tension": 0.11,
+    "centre_hz": 116.0,
+    "over_2k_db": -38.17,
+    "under_200": 0.862,
+    "pulse": 6.245,
+    "key": 0.5
+   },
+   {
     "name": "REPO MAN",
     "who": "his",
-    "tension": -1.79,
+    "tension": -2.2,
     "centre_hz": 104.1,
     "over_2k_db": -28.17,
     "under_200": 0.882,
@@ -171,24 +171,24 @@
     "key": 0.5
    },
    {
-    "name": "GHOST IN THE GRID",
-    "who": "his",
-    "tension": -3.64,
-    "centre_hz": 185.2,
-    "over_2k_db": -30.84,
-    "under_200": 0.735,
-    "pulse": 8.335,
-    "key": 0.5
-   },
-   {
     "name": "SATELLITE PRAYER",
     "who": "his",
-    "tension": -4.76,
+    "tension": -4.8,
     "centre_hz": 164.7,
     "over_2k_db": -37.98,
     "under_200": 0.806,
     "pulse": 4.3,
     "key": -1.0
+   },
+   {
+    "name": "GHOST IN THE GRID",
+    "who": "his",
+    "tension": -6.13,
+    "centre_hz": 185.2,
+    "over_2k_db": -30.84,
+    "under_200": 0.735,
+    "pulse": 8.335,
+    "key": 0.5
    }
   ]
  },

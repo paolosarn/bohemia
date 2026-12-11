@@ -26548,7 +26548,7 @@
    }, "record": "records/BOHEMIA_UI_FIFTEEN_ALL_THE_UI_IS_A_VHS_TAPE_12_8_26.md", "build": "BUILD 12/8a - ALL THE UI IS A VHS TAPE", "takes": {"worn": "A", "files": "slices/bohemia_ui_standard.css"}},
   {
    "id": "sounds9-one-fight-song-12-11",
-   "thing": {"paths": ["slices/vote/songs/one_fight_song/take_a", "slices/vote/songs/one_fight_song/take_b", "slices/vote/songs/one_fight_song/take_c"], "files": 15, "hash": "fb8071f17bc559b7", "at": "12/11"},
+   "thing": {"paths": ["slices/vote/songs/one_fight_song/take_a", "slices/vote/songs/one_fight_song/take_b", "slices/vote/songs/one_fight_song/take_c"], "files": 15, "hash": "b221ecbbafb22e97", "at": "12/11"},
    "ask": "sound",
    "kind": "song",
    "lane": "sounds 9",

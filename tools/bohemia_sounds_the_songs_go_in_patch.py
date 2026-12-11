@@ -245,6 +245,9 @@ BLOCK = r'''<!-- __THE_SONGS_GO_IN__ (SOUNDS 10/25, rule 207) -->
   flog({ fight:'out', from:fn, to:nameOf(c.fi) });
  }
  R.fightOwns=function(){ return !!fightName(); };
+ /* the songbook takes THIS fight: its song exists and the fight is the rebuilt one coming (its frame in the page, or the fight on);
+    the frozen fight's old door (FIGHTMUS alone) keeps the old hand-off */
+ R.fightTakes=function(){ return !!fightName() && (fightWant() || coming()); };
  R.fightName=fightName;
  /* the fence: the fight song sounds only while a fight holds it (and its last bar after), and the road's draw never takes it */
  (function(){
@@ -367,7 +370,7 @@ BLOCK = r'''<!-- __THE_SONGS_GO_IN__ (SOUNDS 10/25, rule 207) -->
      fight is coming (its frame in the page, seconds before the board), so its first bar is the fight's first sound */
   var fn=fightName();
   if(fn && fn!==n){ var kf=keep[fn]=keep[fn]||{};
-   if(coming()){ kf.level_2=1; kf.level_3=1; kf.hit=1; } else { kf['bytes:level_2']=1; kf['bytes:level_3']=1; kf['bytes:hit']=1; } }
+   if(coming() || fightWant()){ kf.level_2=1; kf.level_3=1; kf.hit=1; } else { kf['bytes:level_2']=1; kf['bytes:level_3']=1; kf['bytes:hit']=1; } }
   if(fighting() && !R.queued) queue();
   /* the song after this one: queued (its bytes in a fight, its level 1 on the map) or just picked and about to swap in */
   [R.queued, (R.coming && Date.now()-R.coming.t<8000) ? R.coming : null].forEach(function(q){

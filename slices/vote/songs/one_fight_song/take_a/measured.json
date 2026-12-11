@@ -98,7 +98,7 @@
   "phone_db": [
    -36.95,
    -33.35,
-   -25.64
+   -25.35
   ]
  },
  "play_gain_db": 0,
@@ -107,82 +107,82 @@
    "level": 1,
    "file": "slices/vote/songs/one_fight_song/take_a/level_1.mp3",
    "bytes": 798765,
-   "mp3_md5": "3a5fed3c91e0de273dbfea3e44b615c8",
+   "mp3_md5": "4688e1b1d5f3e21e3c8ef989f7df826e",
    "fit": {
-    "gain_db": -4.17,
+    "gain_db": -6.21,
     "limiter_worst_db": 0.0,
     "limiter_mean_db": 0.0
    },
    "audio": {
     "phone_rms_db": -36.95,
-    "rms_db": -19.8,
-    "peak_db": -10.33,
-    "centre_hz": 103.6,
-    "over_2k_db": -45.77,
+    "rms_db": -21.58,
+    "peak_db": -11.38,
+    "centre_hz": 113.5,
+    "over_2k_db": -44.17,
     "over_5k_pct": 0.0001,
-    "under_200": 0.909
+    "under_200": 0.89
    }
   },
   {
    "level": 2,
    "file": "slices/vote/songs/one_fight_song/take_a/level_2.mp3",
    "bytes": 798765,
-   "mp3_md5": "ef469de25faf67caefa9f0169db7a44c",
+   "mp3_md5": "d99c0f2d9a984addd320c480d0ae1efd",
    "fit": {
-    "gain_db": -1.2,
+    "gain_db": -4.33,
     "limiter_worst_db": 0.0,
     "limiter_mean_db": 0.0
    },
    "audio": {
     "phone_rms_db": -33.35,
-    "rms_db": -13.7,
-    "peak_db": -6.19,
-    "centre_hz": 84.2,
-    "over_2k_db": -45.29,
+    "rms_db": -17.58,
+    "peak_db": -8.93,
+    "centre_hz": 107.0,
+    "over_2k_db": -40.45,
     "over_5k_pct": 0.0001,
-    "under_200": 0.95
+    "under_200": 0.903
    }
   },
   {
    "level": 3,
    "file": "slices/vote/songs/one_fight_song/take_a/level_3.mp3",
    "bytes": 798765,
-   "mp3_md5": "f5fd3a0db62df20c4a73e4e2ec0b84fe",
+   "mp3_md5": "abe9e44783f53b6fb6fe578a1d8d189b",
    "fit": {
-    "gain_db": 7.55,
-    "limiter_worst_db": -3.65,
-    "limiter_mean_db": -2.499
+    "gain_db": 2.23,
+    "limiter_worst_db": 0.0,
+    "limiter_mean_db": 0.0
    },
    "audio": {
-    "phone_rms_db": -25.64,
-    "rms_db": -4.8,
-    "peak_db": -0.8,
-    "centre_hz": 79.9,
-    "over_2k_db": -45.26,
-    "over_5k_pct": 0.0001,
-    "under_200": 0.961
+    "phone_rms_db": -25.35,
+    "rms_db": -8.82,
+    "peak_db": -2.3,
+    "centre_hz": 101.3,
+    "over_2k_db": -40.43,
+    "over_5k_pct": 0.0002,
+    "under_200": 0.909
    }
   }
  ],
  "hit": {
   "file": "slices/vote/songs/one_fight_song/take_a/hit.mp3",
   "bytes": 30765,
-  "mp3_md5": "4bbf32cc2cbc317722fe2120c774c95e",
-  "limiter_worst_db": -3.92,
+  "mp3_md5": "28b0869ea0b561fd0b823d667c6ba49e",
+  "limiter_worst_db": 0.0,
   "audio": {
-   "phone_rms_db": -30.93,
-   "rms_db": -6.46,
-   "peak_db": -0.86,
-   "centre_hz": 53.1,
-   "over_2k_db": -39.81,
-   "over_5k_pct": 0.0004,
-   "under_200": 0.988
+   "phone_rms_db": -32.73,
+   "rms_db": -13.78,
+   "peak_db": -2.33,
+   "centre_hz": 71.3,
+   "over_2k_db": -34.04,
+   "over_5k_pct": 0.0013,
+   "under_200": 0.962
   }
  },
  "a_fight": {
   "file": "slices/vote/songs/fight_previews/one_fight_song/take_a.mp3",
   "bytes": 480907,
-  "mp3_md5": "7daf4a51d779d31f0c9ecf85aedc4a6f",
+  "mp3_md5": "bb8a8c8d81e825074f3c2cc7b49c51a6",
   "run": {
    "from_bar": 9,
    "bars_each": 4,

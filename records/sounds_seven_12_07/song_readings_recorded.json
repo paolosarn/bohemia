@@ -155,8 +155,8 @@
   "onsets_s": 2.38
  },
  "TOURNIQUET": {
-  "centroid": 104,
-  "over2k_db": -50.2,
+  "centroid": 115,
+  "over2k_db": -46.5,
   "by": "SOUNDS NINE 12/11: take C level_1, a 20 Hz high-pass, 4096-point Hann over the whole file (the frozen method of 12/7 is not on file; this one reads his nine within about 5 percent)"
  }
 }

@@ -18,14 +18,18 @@ dead). Each voice is a small physical model, deterministic, from a real source's
   THE BOW (the tune):        a bowed string's stick-slip (Helmholtz) motion, a sawtooth whose cycles vary a hair (the rosin's grip),
                              through a wooden body's three resonances: a cello an octave under his lead.
   THE DRUMS:                 a struck membrane: its six modes (the circular drum's Bessel ratios) dropping in pitch as the skin
-                             relaxes, a felt mallet's soft contact, driven a little hot.
-  THE HEART:                 two low knocks a beat (lub, dub), a chest's thump.
+                             relaxes, the mallet's hard knock on the head, driven a little hot.
+  THE HEART:                 two low knocks a beat (lub, dub), a chest's thump, the valve's snap on the lub.
   THE METAL:                 a blade dragged over a steel sheet: the same stick-slip, its rate the drag's speed (gliding), its cycles
-                             irregular (the metal catches), through a plate's inharmonic modes; never struck, so it never rings.
+                             irregular (the metal catches), through a plate's inharmonic modes, a bite as the blade meets the steel
+                             (a few milliseconds); never struck, so it never rings.
   THE DRONE:                 his root and the semitone over it (G and A flat) and the tritone, held under the whole song while his
                              bass moves through his key changes: it never resolves.
   THE BASS:                  his own bass line, a driven low string.
   THE CLOCK (their turn):    a dead wall clock's tock, a damped wooden knock.
+The held voices draw back before every beat and slam in on it (a breath in), and every strike has its edge on the grid: the game's own
+beat reader (tools/bohemia_sounds_beat_phase.py, THE SONGS GO IN's 'THE BEAT ON THE GRID') reads every level within 15 ms (measured 12/11:
+a low knock alone ripples and the reader took the ripple for the beat, 62 ms off; the edges fixed it at the source).
 Then one worn tape over each level (REPO MAN's take A spec: wow 0.6 Hz, flutter 5.1 Hz, a head bump, the top rolled off at 9 kHz).
 
 THREE TAKES OF THE ONE SONG (rule 587(d): the same notes, the same form; the arrangement differs):
@@ -135,13 +139,14 @@ def bow(f, dur, amp, seed, vib=True, rel=0.14, att=0.05):
     n = ix(dur + rel)
     t = np.arange(n) / SR
     v = 1 + (0.0028 * np.sin(2 * np.pi * 5.1 * t) * np.clip((t - 0.15) / 0.2, 0, 1) if vib else np.zeros(n))
-    x = stick_slip(f * v, Grip(seed), jitter=0.007, shape=1.0)
+    k0 = int((seed * 0.754877666) % 1.0 * SR / f)          # each note's bow catches the string at its own point of the cycle
+    x = stick_slip(np.concatenate([np.full(k0, f), f * v]), Grip(seed), jitter=0.007, shape=1.0)[k0:]
     body = 0.5 * x + peak(x, 205, 3.0) + 0.7 * peak(x, 420, 3.5) + 0.2 * peak(x, 820, 4)
     y = lp(lp(body, 1050, 2), 1400, 2) * env_adsr(n, att, 0.12, 0.8, rel, ix(dur) - ix(att) - ix(0.12))
     return amp * np.tanh(1.3 * y) / 1.3
 
 
-def drum(f0, amp, decay=0.55, bend=0.45, knock=0.35):
+def drum(f0, amp, decay=0.55, bend=0.45, knock=0.8):
     """the struck membrane: six modes, the pitch dropping as the skin relaxes, a felt mallet's soft contact"""
     R = [(1.0, 1.0, 1.0), (1.594, 0.55, 0.55), (2.136, 0.38, 0.38), (2.296, 0.28, 0.32), (2.653, 0.2, 0.26), (2.918, 0.15, 0.22)]
     n = ix(decay * 3.2)
@@ -149,29 +154,38 @@ def drum(f0, amp, decay=0.55, bend=0.45, knock=0.35):
     y = np.zeros(n)
     for r, a, dk in R:
         fr = f0 * r * (1 + bend * np.exp(-t / 0.035))
-        y += a * np.exp(-t / (decay * dk)) * np.sin(2 * np.pi * np.cumsum(fr) / SR)
-    # the head's hard knock (a mallet on taut skin: one damped mode up in the mids, what a phone's speaker plays of a drum)
-    y += knock * np.exp(-t / 0.018) * np.sin(2 * np.pi * 9.5 * f0 * t)
+        y += a * np.exp(-t / (0.35 * decay * dk)) * np.sin(2 * np.pi * np.cumsum(fr) / SR)
+    # the head's hard knock (a mallet on taut skin: one damped mode up in the mids, what a phone's speaker plays of a drum, and the
+    # edge the beat is heard on)
+    y += knock * np.exp(-t / 0.008) * np.sin(2 * np.pi * 7.0 * f0 * t)
     y *= 1 - np.exp(-t / 0.0015)
     return amp * np.tanh(1.8 * y) / 1.8
 
 
 def heart(amp, f0=46.0):
     """lub and dub: a chest's two knocks, the second 0.17 s after, and the valve's knock a phone can play"""
-    def knock(f, a, tau):
+    def knock(f, a, tau, att, valve):
         n = ix(0.45)
         t = np.arange(n) / SR
         fr = f * (1 + 0.6 * np.exp(-t / 0.03))
         y = np.exp(-t / tau) * np.sin(2 * np.pi * np.cumsum(fr) / SR)
-        y += 0.35 * np.exp(-t / 0.028) * np.sin(2 * np.pi * f * 5.3 * t)
-        return a * np.tanh(2.2 * y * (1 - np.exp(-t / 0.004))) / 2.2
+        y += valve * np.exp(-t / 0.028) * np.sin(2 * np.pi * f * 5.3 * t)
+        return a * np.tanh(1.3 * y * (1 - np.exp(-t / att))) / 1.3
     out = np.zeros(ix(0.7))
-    add(out, 0, knock(f0, 1.0, 0.11))
-    add(out, 0.17, knock(f0 * 1.22, 0.5, 0.09))
+    # the lub is the beat: a hard, quick knock on the grid; the dub after it is softer and rounder, so the ear (and the game's beat
+    # reader) takes the lub as the beat
+    add(out, 0, knock(f0, 1.0, 0.055, 0.0012, 0.5))
+    add(out, 0.17, knock(f0 * 1.22, 0.32, 0.05, 0.012, 0.15))
+    # the valve's snap on the lub: two short damped modes (a valve closing, a few milliseconds, never a ring), the hard edge that
+    # puts the beat where it is; a low knock alone ripples, and the ear and the game's beat reader both want the edge
+    n = ix(0.03)
+    t = np.arange(n) / SR
+    snap = (np.exp(-t / 0.004) * np.sin(2 * np.pi * 620 * t) + 0.35 * np.exp(-t / 0.003) * np.sin(2 * np.pi * 1010 * t)) * (1 - np.exp(-t / 0.0003))
+    add(out, 0, 1.3 * snap)
     return amp * out
 
 
-def metal(dur, amp, f0, r0, r1, seed, att=0.08, rel=0.25, catch=0.6):
+def metal(dur, amp, f0, r0, r1, seed, att=0.08, rel=0.25, catch=0.6, bite=0.0, top=3200):
     """a blade dragged over a steel sheet: stick-slip at the drag's rate (r0 -> r1, gliding), the blade catching, through the
     plate's inharmonic modes; never struck, so it never rings like a bell"""
     n = ix(dur + rel)
@@ -183,7 +197,11 @@ def metal(dur, amp, f0, r0, r1, seed, att=0.08, rel=0.25, catch=0.6):
     y = 0.35 * x
     for i, (r, q) in enumerate(modes):
         y += (0.9 / (1 + 0.35 * i)) * peak(x, f0 * r, q)
-    y = lp(hp(y, 90), 3200, 2) * env_adsr(n, att, 0.1, 0.85, rel, ix(dur) - ix(att) - ix(0.1))
+    y = lp(hp(y, 90), top, 2) * env_adsr(n, att, 0.1, 0.85, rel, ix(dur) - ix(att) - ix(0.1))
+    if bite:
+        # the blade's bite as it first meets the steel: two of the plate's modes knocked, gone in a few milliseconds (a clank, never a
+        # ring), so a drag on the beat is heard on the beat and not when the plate has woken up 20 ms later
+        y += bite * (np.exp(-t / 0.006) * np.sin(2 * np.pi * f0 * 2.56 * t) + 0.5 * np.exp(-t / 0.004) * np.sin(2 * np.pi * f0 * 3.31 * t)) * (1 - np.exp(-t / 0.0003))
     return amp * np.tanh(1.6 * y) / 1.6
 
 
@@ -240,9 +258,9 @@ def legato(notes, maxd=1.0):
 # ---------------------------------------------------------------- ONE LEVEL OF ONE TAKE
 def render(take, lv, H):
     # TWO BUSES: what is held (the drone, his bass, the bow) and what strikes (the heart, the drums, the metal, the clock). The held
-    # bus breathes with the heart: on every beat it drops away (5 ms) and swells back (0.2 s), so each beat lands in a hole and the
-    # whole bed pulses like the heartbeat under it (587(c) 'a pulse like a heartbeat'; what a compressor keyed off the kick does,
-    # done on purpose: his turn the deepest)
+    # bus breathes with the heart: before every beat it draws back (a breath in, 80 ms) and on the beat it slams back in with the
+    # strike, so each beat lands out of a hole and the whole bed pulses like the heartbeat under it (587(c) 'a pulse like a
+    # heartbeat'; the game's beat reader finds the beat on the grid, THE BEAT ON THE GRID; his turn the deepest)
     bed, b = np.zeros(N), np.zeros(N)
     st = lambda bar, step: T0 + bar * BAR + step * SD
     seed = {'a': 11, 'b': 23, 'c': 37}[take] * 100 + lv
@@ -253,9 +271,10 @@ def render(take, lv, H):
         add(bed, T0 + x['t'], bass_note(x['hz'], 0.42, {1: 0.42, 2: 0.55, 3: 0.62}[lv]))
     # his tune on the bow, an octave under his lead (from bar 5, as his song)
     for k, (t, f, d) in enumerate(legato(H['tune'])):
-        add(bed, T0 + t, bow(f / 2, d, {1: 0.42, 2: 0.48, 3: 0.62}[lv], seed + k))
+        att = 0.022 if lv == 3 else 0.05                                           # his turn: the bow digs in (marcato)
+        add(bed, T0 + t, bow(f / 2, d, {1: 0.42, 2: 0.48, 3: 0.62}[lv], seed + k, att=att))
         if lv == 3:
-            add(bed, T0 + t + 0.012, bow(f / 2 * 1.003, d, 0.38, seed + 500 + k))   # a second desk, a hair sharp
+            add(bed, T0 + t + 0.012, bow(f / 2 * 1.003, d, 0.38, seed + 500 + k, att=att))   # a second desk, a hair sharp
     # his top tier's line on his turn: the bow played short and hard, an octave under (spiccato)
     if lv == 3:
         for k, x in enumerate(H['line']):
@@ -285,7 +304,7 @@ def render(take, lv, H):
         if lv == 3:
             for bar in range(BARS):
                 for s in (4, 12):                                         # where a snare would be: a short hard drag
-                    add(b, st(bar, s), metal(0.16, 0.62, 190, 95, 60, seed + bar * 16 + s, att=0.004, rel=0.12, catch=0.9))
+                    add(b, st(bar, s), metal(0.16, 0.62, 190, 95, 60, seed + bar * 16 + s, att=0.004, rel=0.12, catch=0.9, bite=0.9))
     if take == 'b':
         if lv >= 1:
             for bar in range(1, BARS, 2):
@@ -296,7 +315,7 @@ def render(take, lv, H):
                 for s in sts:                                             # the saw: push on the beat, pull on the and
                     push = (s // 2) % 2 == 0
                     add(b, st(bar, s), metal(0.21, {2: 0.32, 3: 0.55}[lv] * (1.0 if push else 0.55), 205 if push else 178,
-                                             120 if push else 70, 60 if push else 110, seed + bar * 16 + s, att=0.02, rel=0.05, catch=0.8))
+                                             120 if push else 70, 60 if push else 110, seed + bar * 16 + s, att=0.02, rel=0.05, catch=0.8, bite=1.4 if push else 0.9, top=2200))
     if take == 'c' and lv == 3:
         for bar in range(3, BARS, 4): add(b, st(bar, 8), metal(0.9, 0.42, 165, 50, 110, seed + bar, att=0.3, rel=0.1))
     # THE DRUMS
@@ -318,11 +337,13 @@ def render(take, lv, H):
                 for s, f, a in ((0, 50, 1.0), (4, 58, 0.6), (8, 54, 0.88), (12, 58, 0.6)):
                     add(b, st(bar, s), drum(f, a, decay=0.7))
             if bar % 4 == 0:
-                add(b, st(bar, 0), drum(36, 0.8, decay=1.1, bend=0.25, knock=0.0))   # the phrase's floor
+                add(b, st(bar, 0), drum(36, 0.8, decay=1.1, bend=0.25, knock=0.5))   # the phrase's floor
     t = np.arange(N) / SR
     ph = np.mod(t - T0, 0.5)
     depth = {1: 0.25, 2: 0.5, 3: 0.7}[lv]
-    pump = 1 - depth * np.where(t < T0, 0.0, np.where(ph < 0.005, ph / 0.005, np.exp(-(ph - 0.005) / 0.2)))
+    # the held bus draws back over the last 80 ms before each beat (a breath in) and slams back in on the beat with the strike
+    suck = np.where(ph >= 0.42, 0.5 - 0.5 * np.cos(np.pi * (ph - 0.42) / 0.08), np.where(ph < 0.006, 1 - ph / 0.006, 0.0))
+    pump = 1 - depth * np.where(t < T0, 0.0, suck)
     return bed * pump + b
 
 

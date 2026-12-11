@@ -82,15 +82,24 @@ network refuses battlebrothersgame.com and vgmdb.net), so what follows is what t
   drop away on every beat and swell back), so every beat lands in a hole. One worn tape over all (REPO MAN take A's spec).
 - THREE TAKES (587(d)): A THE DRUMS (low war drums lead his turn, the metal where a snare would be), B THE SAW (a blade sawing on
   steel, push and pull on the eighths), C THE HEART (the heartbeat is the drum, racing on his turn). Every take: L1 -36.95, L2 -33.35,
-  L3 about -25.5 dB through a phone (3.6 and about 7.8 dB up). Against his nine on the same measure: C 5.11, A 4.27, B 4.02, SLOW
-  BLEED 3.32 (with the takes in the table); every take darker (centre 81 to 82 Hz against 91) and with far less over 2 kHz (-41 to
-  -51 dB against -37). THE ONE THING SLOW BLEED STILL DOES HARDER: its beat (onset 6.3 against our 3.7 to 4.6): its level 3 runs
-  through a compressor that slams on every kick; ours holds a drone and a bow under the beat. Said, not hidden.
+  L3 -25.35 dB through a phone (3.6 and 8.0 dB up). Against his nine on the same measure (index.json beside.table): C 5.98, A 5.31,
+  B 4.56, SLOW BLEED 3.10. Every take has less of the bright top (-38.3 to -41.6 dB over 2 kHz against -37.1) and a beat that hits about
+  twice as hard (12.5 to 13.8 against 6.3). SAID, NOT HIDDEN: the spectral centre sits higher than SLOW BLEED's (103 to 106 Hz against
+  91), because the drums and the heart now carry a hard knock in the low mids, the edge a phone's speaker can play and the beat is
+  heard on (s4b).
+- s4b THE BEAT ON THE GRID, FOUND IN THE GAME AND FIXED AT THE SOURCE: THE SONGS GO IN's leg reads the decoded fight levels with the
+  game's own beat reader (loudness in 2.5 ms frames folded on the eighth note, the steepest rise) and read TOURNIQUET's level 2 62 ms
+  off the beat. Reproduced off the file (tools/bohemia_sounds_beat_phase.py), and five of nine levels were off: a low thump (a heart at
+  46 Hz, a drum at 52 Hz) ripples frame to frame, the same way every beat, and the ripple out-rose the beat's own edge; the held voices
+  dipping ON the beat cancelled it further. Fixed in the music, not the reader: the held voices now draw back in the 80 ms before each
+  beat and slam in on it (a breath in); the heart's lub has a valve snap (two damped modes, 4 ms); the drum's low ring is shorter and
+  its mallet knock harder; the blade bites the steel for a few milliseconds before it drags; each bow note catches the string at its own
+  point in the cycle. All nine levels now read 0 ms off (gate F8; his SLOW BLEED the control).
 - NO WHISTLE, NO BELL (tools/bohemia_sounds_one_fight_song_whistle.py): a whistle, a music box, a celesta or a bell is a high line
   with no lower note under it; the takes' longest is 0.09 s and in under 5 percent of moments; the same check catches THE WATER
   TOWER's whistle (0.28 s) and THE HOSPITAL's celesta (0.56 s, 53 percent). The first version of the check flagged every held
   note's overtones (it read the bow's harmonics as lines); the bow was darkened anyway and the check now asks the right question.
-- THE TAKE THAT PLAYS: C, the most tense. His VOTE pick writes 'his_pick' into slices/vote/songs/one_fight_song/index.json and the
+- THE TAKE THAT PLAYS: C, the most tense (5.98). His VOTE pick writes 'his_pick' into slices/vote/songs/one_fight_song/index.json and the
   songs patch puts that take in the book (587(d)).
 
 ## s5. MEASURED IN THE GAME (gates/one_fight_song_gate.js, the demo, a road fight started as THE SONGS GO IN starts one)
@@ -99,6 +108,12 @@ network refuses battlebrothersgame.com and vgmdb.net), so what follows is what t
   and his turn 3 both on it; after the fight THE WATER TOWER at level 1; the second fight TOURNIQUET again. 8 of 8.
 - Phone (CPU 4x slower): SLOW BLEED on the map, the frame at 28.1 s, TOURNIQUET in, the board at 35.6 s; never silent from the frame
   (the quietest window -41 dB); after the fight CAMPFIRE CONFESSION; the second fight TOURNIQUET. 8 of 8.
+
+- THE FINAL BUILD (after s4b): ONE FIGHT SONG 9/0 files, 8/0 phone 4x, 8/0 computer; the plant 5/3 (L3, L5, L7 red). THE SONGS GO IN
+  142/0 (its BEAT ON THE GRID green on the fight song). THE MAP PLAYS THE PART OF TOWN 10/0 (legs 7 and 8 re-aimed to 587). ONE SONG
+  ONLY 16/1 and THE ONE SONG 6/2: the same reds on main's files run here (O2b; S2, S6), not this build's. EVERY SONG IS DARK 4/0, EVERY
+  SONG IN TURN 24/0, DEMO BUILD 25/0, PAGES PUBLISH 31/0 (837 MB of 900), VOTE SHOWS ONLY HIS LOOKS 16/0; VOTE TAB red the same as main
+  (world29 kinds).
 
 ## s6. ROUTED
 
