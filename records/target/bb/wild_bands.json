@@ -1,0 +1,100 @@
+{
+ "_about": "THE WILD IS FULL OF BANDS (WORLD THIRTY-ONE, 12/11/26; VAMILY rule 604, rule 589(c), 499(h); Paolo 12/11: 'I never just see enemies roaming in the wild, like ever, like raider groups or orc groups, undead groups, nomad, brigands. That's what I see in Battle Brothers, and I never see anything ever in our game.'). The one file a modder edits for WHO lives out in the wild, WHERE their homes stand, how they look on the map and what the map says about them. Every number a player feels (how many homes, how many bands a home keeps out, how long a band is out, how far it roams, how fast it walks, how big it is, how far he sees it) is TUNING's, in records/target/bb/party_math.json 'wild'. Battle Brothers first (rule 499(h), the library: reference/library/battle_brothers/01_WORLDMAP.md 'PARTIES AT ONCE'; bb_all/0828_Game Mechanics.txt): every hostile location buys parties out of what it has and sends them out, a camp is weaker while its party is out, players report a group every one to two days, brigands roam the wild near their hidden camps and the roads where they raid, roaming parties scale with distance to civilization and time and slightly with the player, a party reads by its size words (A few 2-3, Some 4-6, Many 7-10, Lots 11-13, A plethora 14+). Ours, never theirs (the bestiary law, laws/BOHEMIA_LAW_THE_BEASTS_ARE_LAB_MADE_AND_THE_BESTIARY_FLOOR_9_29_26.md; records/target/bb/roster.json families): Battle Brothers' brigands are this valley's road crews, its nomads the water people, its barbarians the keepers, its orcs the heavies in exo-suits, its goblins the kids on bikes, its necromancer the man who keeps reviving his robots, its ancient dead the Old Order's machines still walking the last order, its cultists the Flock, its beasts the lab's animals in their lairs. Words are attempts, draft:true; the names are his to change.",
+ "draft": true,
+ "source": "records/BOHEMIA_WORLD_THIRTY_ONE_THE_WILD_IS_FULL_OF_BANDS_12_11_26.md",
+ "order": ["brigands", "water", "kids", "heavies", "keepers", "machines", "old_order", "flock", "beasts"],
+ "kinds": {
+  "brigands": {
+   "bb": "brigands", "family": "roaming_crews", "fac": "brigands", "look": "people", "flag": "#8a2f1c", "cart": true, "roads": true,
+   "name": "ROAD CREW", "names": "ROAD CREWS", "home": "HIDEOUT",
+   "home_names": ["THE CHOP SHOP", "TOLL BOOTH NINE", "THE OVERPASS CAMP", "TIRE HILL", "THE SIPHON SPOT", "DEAD END MOTEL", "THE TOW YARD", "KNIFE WASH", "THE CAR WASH", "EXIT 33", "THE TIRE FIRE", "BAD MILE", "THE DRY DOCK", "UNDER THE SIGN"],
+   "valley": ["desert", "wash", "landfill", "quarry", "boneyard", "basin", "gypsum", "freeway", "interchange", "rail"], "region": ["open", "rough"],
+   "says": "They rob whoever is on the road and sell it at the swap meet."
+  },
+  "water": {
+   "bb": "nomads", "family": "desert_road_crews", "fac": "water", "look": "people", "flag": "#2f6f86", "cart": true, "roads": true,
+   "name": "WATER CREW", "names": "WATER PEOPLE", "home": "WATER CAMP",
+   "home_names": ["THE CISTERN", "DRY LAKE CAMP", "THE STILL", "TARP WELL", "THE BLUE BARRELS", "THE SEEP", "BARREL ROW", "THE DRY SPRING"],
+   "valley": ["desert", "wash", "basin", "springs"], "region": ["open"],
+   "says": "They walk the dry lakes between the old wells, and they take water before they take anything else."
+  },
+  "kids": {
+   "bb": "goblins", "family": "kids_and_runners", "fac": "kids", "look": "people", "flag": "#b8862a", "cart": false, "roads": true,
+   "name": "KIDS", "names": "KIDS", "home": "BIKE CAMP",
+   "home_names": ["THE SKATE BOWL", "QUAD PIT", "THE BMX DITCH", "THE LITTLE KINGS", "SPRAY WALL", "THE HALF PIPE", "LITTLE DUST", "THE DIRT TRACK"],
+   "valley": ["desert", "wash", "landfill", "quarry", "boneyard", "arterial"], "region": ["open"],
+   "says": "Kids on bikes and dirt quads, slings and nets. Nobody raised them. They come fast and they run faster."
+  },
+  "heavies": {
+   "bb": "orcs", "family": "the_heavies", "fac": "heavies", "look": "people", "flag": "#5d5a52", "cart": true, "roads": false,
+   "name": "HEAVIES", "names": "HEAVIES", "home": "THE YARD",
+   "home_names": ["THE CRUSHER YARD", "IRON PIT", "THE SCALE HOUSE", "BENT RAIL", "THE WEIGH STATION", "RED IRON"],
+   "valley": ["landfill", "quarry", "boneyard", "desert", "gypsum"], "region": ["rough", "open"],
+   "says": "Men in exo-suits from the mines. They do not shoot much. They walk through you."
+  },
+  "keepers": {
+   "bb": "barbarians", "family": "lab_breakout_keepers", "fac": "keepers", "look": "people", "flag": "#6e3f6b", "cart": false, "roads": false,
+   "name": "KEEPERS", "names": "KEEPERS", "home": "THE PENS",
+   "home_names": ["THE KENNEL RIDGE", "BONE PENS", "THE DRUM CAMP", "FEED HILL", "THE KENNEL WALL", "CHAIN HILL"],
+   "valley": ["mountain", "desert", "wash"], "region": ["rough", "open"],
+   "says": "They walked out of the labs with the animals and never came back. The beast hits first."
+  },
+  "machines": {
+   "bb": "necromancer", "family": "the_mechanics", "fac": "machines", "look": "robot", "flag": "#3c6b4a", "cart": false, "roads": true, "night_sight": true,
+   "name": "THE MECHANIC", "names": "THE MECHANIC'S ROBOTS", "home": "GARAGE",
+   "home_names": ["THE SPARE PARTS", "BAY FOUR", "THE JUMPER CABLES", "LOT OF HANDS", "THE CHARGING SHED", "BAY NINE"],
+   "valley": ["boneyard", "landfill", "quarry", "desert"], "region": ["open", "rough"],
+   "says": "One man and the machines he keeps getting up. Drop him and they lie down."
+  },
+  "old_order": {
+   "bb": "ancient_dead", "family": "old_orders_machines", "fac": "old_order", "look": "robot", "flag": "#4a4f5c", "cart": false, "roads": false, "night_sight": true, "two_machines": true,
+   "name": "THE OLD ORDER", "names": "THE OLD ORDER", "home": "LAST POST",
+   "home_names": ["CHECKPOINT ZERO", "THE STANDING ORDER", "SUBSTATION GUARD", "THE LAST SHIFT", "GATE SIX", "THE NIGHT DESK"],
+   "valley": ["desert", "mountain", "basin"], "region": ["rough", "open"],
+   "says": "Security units still walking a beat for a company that is gone. They do not stop and they do not talk."
+  },
+  "flock": {
+   "bb": "cultists", "family": "the_faithful", "fac": "flock", "look": "people", "flag": "#d2cbb6", "cart": false, "roads": true,
+   "name": "THE FLOCK", "names": "THE FLOCK", "home": "THE TENT",
+   "home_names": ["THE REVIVAL TENT", "THE WASH OF SAINTS", "MILE MARKER SEVEN", "THE QUIET CAMP", "THE LONG TABLE", "SAINT NOBODY"],
+   "valley": ["desert", "wash", "basin"], "region": ["open"],
+   "says": "The people nobody counted. They walk together and they do not run."
+  },
+  "beasts": {
+   "bb": "beasts", "family": "beasts", "fac": null, "look": "beast", "flag": null, "cart": false, "roads": false, "night_sight": true,
+   "name": "BEASTS", "names": "BEASTS", "home": "LAIR",
+   "home_names": ["THE DEN", "BONE WASH", "THE DRAGGED BUS", "THE CULVERT", "WHERE THE TRUCK WENT", "THE DIG", "THE SPILLWAY", "THE GNAWED CAR", "THE SINKHOLE", "THE GULLY", "THE BONE CAR", "THE PIPE", "THE HOLLOW", "THE DRAIN", "THE COLD DEN", "THE TORN TENT", "THE OVERTURNED BUS", "THE STOCKYARD"],
+   "valley": ["desert", "wash", "basin", "landfill", "quarry", "boneyard", "gypsum", "mountain", "springs"], "region": ["open", "rough"],
+   "says": "Out of the labs when the dollar died. They hunt from the lair and drag back what they kill."
+  }
+ },
+ "beast_ground": {
+  "_why": "which beasts live in a lair: the hunt's own table by ground (records/target/BOHEMIA_JOB_KINDS.json beasts_by_ground, TUNING's weights; the giants are out of every ground's mix there, so a lair is never a giant's). A lair's ground: the board's ground of its district in the valley (records/target/BOHEMIA_BOARD_KINDS.json districts); out past the valley the open land is open desert and the rough land is the hills.",
+  "region": { "open": "open_desert", "rough": "hills" },
+  "fallback": "open_desert"
+ },
+ "beast_words": {
+  "_why": "a lair's animals by their own names on the map (the meet card names them from the band it rolled, BohemiaJobDanger.kindWord); draft",
+  "coyotes": "COYOTES", "wolves": "DIRE WOLVES", "hyenas": "CAVE HYENAS", "dogs": "FERAL DOGS", "hogs": "FERAL HOGS", "lions": "MOUNTAIN LIONS",
+  "bulls": "FERAL BULLS", "bison": "ANCIENT BISON", "horses": "ICE AGE HORSES", "teratorns": "TERATORNS", "stilts": "STILT HORSES", "llamas": "LLAMAS",
+  "goats": "MOUNTAIN GOATS", "shrub_oxen": "SHRUB-OXEN", "camels": "CAMELS", "cheetahs": "CHEETAHS", "jaguars": "JAGUARS", "longhorns": "LONGHORNS",
+  "mammoths": "MAMMOTHS", "bears": "SHORT-FACED BEARS", "sloths": "GROUND SLOTHS", "sabres": "SABRE-TOOTHS", "prides": "AMERICAN LIONS"
+ },
+ "words": {
+  "doing_roam": "ON THE ROAD",
+  "doing_raid": "LOOKING FOR A ROAD",
+  "doing_home": "GOING HOME",
+  "doing_hunt": "COMING FOR YOU",
+  "doing_flee": "KEEPING CLEAR",
+  "doing_held": "LETTING YOU GO",
+  "plate": "{word} {kind} · {doing}",
+  "home_plate": "{name} · {kind}",
+  "meet_label": "{kind} from {home}",
+  "beat_road": "{home} lost a band. Another goes out in a couple of days.",
+  "seen_road": "{word} {kind} out of {home}.",
+  "cart_left": "Their cart is still on the road.",
+  "cart_name": "THEIR CART",
+  "cart_took": "Took what was in their cart.",
+  "cart_gone": "Somebody got to the cart first."
+ }
+}

@@ -17783,6 +17783,7 @@ function advance(mins){
      TICKING (his pacing ruling) and I-MOVE-YOU-MOVE both stand: this file owns no
      timer, and the minutes handed over are minutes the world actually spent. */
   try{ partiesAdvance(mins); }catch(_e){}
+  try{ if(window.BohemiaWild) BohemiaWild.tick(mins); }catch(_e){}   /* __THE_WILD_IS_FULL_OF_BANDS__ (WORLD THIRTY-ONE, rule 604): a band that sees him comes for him or keeps clear, on the clock */
   /* __DAMAGE_STAYS__ (CAMP [the heal button, damage that stays], rule 226): AND THE COMPANY MENDS WITH THE CLOCK. Every minute the
      valley spends, the men get their hitpoints back and their armour is mended with the company's TAPE, at Battle Brothers' rates
      (records/target/bb/condition.json: 1 an hour on the map, 2 camped; 3 points a piece an hour, doubled camped, one tape for 15),
@@ -23167,6 +23168,7 @@ function mapStepWorld(walked){   /* walked: called on his own step (travelSteppe
       if(c){ var keep = TRAVEL_SPEED; travelTo(0, 0, c); if(keep > 0) travelSpeedSet(keep); }
     }
   }
+  try{ if(window.BohemiaWild && BohemiaWild.step(walked)) return; }catch(_e){}   /* __THE_WILD_IS_FULL_OF_BANDS__ (WORLD THIRTY-ONE, rule 604): a band that came for him, or the one he went after, beside him: the meet card */
   mapContact();
 }
 function mapContact(){
@@ -23370,7 +23372,17 @@ function mapSees(x, y){
   if (d <= SIGHT.ring) return true;
   var night = false; try { night = isNight(); } catch (_e) {}
   var N = om.n, meIn = city.x >= 0 && city.y >= 0 && city.x < N && city.y < N, itIn = x >= 0 && y >= 0 && x < N && y < N;
-  if (!meIn || !itIn) return dx * dx + dy * dy <= Math.pow(night ? SIGHT.openNight : SIGHT.open, 2);   /* open ground past the edge */
+  /* __THE_WILD_IS_FULL_OF_BANDS__ (WORLD THIRTY-ONE 12/11, rule 604(e): the sight rules stay, the radius measured against Battle
+     Brothers'). Battle Brothers draws ONE circle: the circle round the company that lifts the dark is the circle a party is seen in
+     (the modders who measured it: the vanilla game clears the fog at least as far as it finds things). MEASURED BEFORE: ours had two,
+     the fog lifting 9 blocks round him out past the valley's edge and 6 in it, and a party seen only 6 out there and only his own
+     block on the valley's open desert; on the first morning off the town nothing roaming was in his sight. NOW on open ground (past
+     the edge, or the valley's own desert, wash, basin, landfill, quarry, the rise of a mountain) he sees the fog's own circle round
+     him (fogRadius: 9 out past the edge, 6 in the valley, half at night, the boss's dark as it was); in the streets 151(g) stands:
+     down the street, nothing past a corner. WILD_SIGHT.on false is the before (the gate's plant). */
+  var __oc = WILD_SIGHT.on ? wildSightCircle() : 0;
+  if (!meIn || !itIn) return dx * dx + dy * dy <= Math.pow(__oc || (night ? SIGHT.openNight : SIGHT.open), 2);   /* open ground past the edge */
+  if (__oc && dx * dx + dy * dy <= __oc * __oc && (sightOpenGround(city.x, city.y) || sightOpenGround(x, y)) && sightAcrossOpen(city.x, city.y, x, y)) return true;   /* __THE_WILD_IS_FULL_OF_BANDS__: from open ground, or out across it from a road, the circle, nothing built between */
   if (dx !== 0 && dy !== 0) return false;                       /* nothing past a corner */
   if (!sightRoad(city.x, city.y)) return false;                 /* a street is seen from the street */
   var sx = Math.sign(dx), sy = Math.sign(dy);
@@ -23382,6 +23394,19 @@ function mapSees(x, y){
   return true;
 }
 try { window.mapSees = mapSees; } catch (_e) {}
+/* __THE_WILD_IS_FULL_OF_BANDS__: the one circle (the fog's own, round him) and the open ground it is seen across */
+var WILD_SIGHT = { on: true };
+function wildSightCircle(){ try { return typeof fogRadius === 'function' ? fogRadius() : 0; } catch (_e) { return 0; } }
+function sightOpenGround(x, y){ try { var t = om.at(x, y); return !!(t && (TERRAIN_GOING[t.district] || t.district === 'wash')); } catch (_e) { return false; } }
+/* his ground is open when he stands on it or on a road at its edge (a block of it beside him): the circle lifts there */
+function sightAtOpen(x, y){ if (sightOpenGround(x, y)) return true; if (!sightRoad(x, y)) return false; for (var j = -1; j <= 1; j++) for (var i = -1; i <= 1; i++) if ((i || j) && sightOpenGround(x + i, y + j)) return true; return false; }
+/* nothing built between: every block on the straight line from him to it is open ground or a road (a house, a wall, a works ends it) */
+function sightAcrossOpen(ax, ay, bx, by){
+  var dx = bx - ax, dy = by - ay, n = Math.max(Math.abs(dx), Math.abs(dy));
+  for (var k = 1; k < n; k++) { var x = Math.round(ax + dx * k / n), y = Math.round(ay + dy * k / n); if (!sightOpenGround(x, y) && !sightRoad(x, y)) return false; }
+  return true;
+}
+try { window.WILD_SIGHT = WILD_SIGHT; } catch (_e) {}
 /* WORLD 28 12/6 (rule 536(f), records/BOHEMIA_WORLD_TWENTY_EIGHT_NOTHING_LIVING_WHERE_HE_CANNOT_SEE_12_6_26.md): THE ONE SIGHT FOR THE
    LIVING. Every drawer of a person or an animal on the map asks mapShows(kind, x, y) before it draws; the answer and the frame's tally
    are slices/bohemia_map_sight.js (BohemiaMapSight.shows); `seen` hands it an answer already asked (a party's own, the Brigand's eyes). */
@@ -23480,6 +23505,10 @@ function fogNewGame(reveal){
 function fogContinue(){ if (!fogLoad()) { FOG.all = true; FOG.ready = true; } }   /* a game from before the fog keeps its map open */
 function fogRadius(){
   var inCity = city.x >= 0 && city.y >= 0 && city.x < FOG.N && city.y < FOG.N, r = inCity ? 6 : 9;
+  /* __THE_WILD_IS_FULL_OF_BANDS__ (WORLD THIRTY-ONE, rule 604(e)): on open ground the one circle is the tuning table's (party_math.json
+     wild.sight.open: the circle reaching the glass's two sides at the opening zoom, Battle Brothers' circle filling its view); in the
+     streets the city's 6 stands. It is the circle the fog lifts and the circle a party is seen in (mapSees) */
+  try { if (WILD_SIGHT.on) { var __ws = partyV('wild'), __wo = __ws && __ws.sight && +__ws.sight.open; if (__wo > 0 && (!inCity || sightAtOpen(city.x, city.y))) r = __wo; } } catch (_e) {}
   try { if (isNight() && !(window.BohemiaBosses && BohemiaBosses.lit && BohemiaBosses.lit(city.x, city.y))) r = Math.max(2, Math.round(r * 0.5)); } catch (_e) {}   /* __THE_BOSS_FIRES_LIGHT_THE_NIGHT__: by your own fire the night does not halve what you see */
   try { var dk = (window.BohemiaBosses && BohemiaBosses.dark) ? BohemiaBosses.dark(city.x, city.y) : 0; if (dk > 0) r = Math.min(r, dk); } catch (_e) {}   /* __THE_BURNS_DARK__ (BOSSES 11/10, rule 443(a)): at night on THE BURN's side, while he stands, no fire but his: the crew sees one block (slices/bohemia_bosses.js (11)) */
   return r;
@@ -32562,7 +32591,8 @@ function renderCity(){
   try { if (mapWorkDraw(ox, oy)) __partyMoving = true; } catch (_e) { try { MAP_DREW.workErr = String(_e && _e.message || _e); } catch (_e2) {} }   /* the crowd's workers and the collectors, in the parties' depth (slices/bohemia_map_work.js) */
   try { if (window.BohemiaTraffic && BohemiaTraffic.draw(ox, oy)) __partyMoving = true; } catch (_e) { try { MAP_DREW.trafficErr = String(_e && _e.message || _e); } catch (_e2) {} }   /* the roads' own trucks and wrecks (slices/bohemia_map_traffic.js) */
   try { if (window.BohemiaGangPosts) BohemiaGangPosts.draw(ox, oy); } catch (_e) { try { MAP_DREW.postsErr = String(_e && _e.message || _e); } catch (_e2) {} }   /* WORLD 27 (rule 520(b)): every gang's guards at its checkpoints and its gate (slices/bohemia_gang_posts.js) */
-  try { if (window.BohemiaEnvoys) BohemiaEnvoys.draw(ox, oy); } catch (_e) { try { MAP_DREW.envoysErr = String(_e && _e.message || _e); } catch (_e2) {} }   /* WORLD 27 (rule 527(a)): the leaders' caravans, envoys and patrols on the road between towns (slices/bohemia_envoys.js) */
+  try { if (window.BohemiaEnvoys) BohemiaEnvoys.draw(ox, oy); } catch (_e) { try { MAP_DREW.envoysErr = String(_e && _e.message || _e); } catch (_e2) {} }
+  try { if (window.BohemiaWild && BohemiaWild.draw(ox, oy)) __partyMoving = true; } catch (_e) { try { MAP_DREW.wildErr = String(_e && _e.message || _e); } catch (_e2) {} }   /* __THE_WILD_IS_FULL_OF_BANDS__ (WORLD THIRTY-ONE, rule 604): the wild's homes and their roaming bands, in his sight only (slices/bohemia_wild_bands.js) */   /* WORLD 27 (rule 527(a)): the leaders' caravans, envoys and patrols on the road between towns (slices/bohemia_envoys.js) */
   try { if (window.BohemiaRainRaft && BohemiaRainRaft.draw(ox, oy)) __partyMoving = true; } catch (_e) { try { MAP_DREW.raftErr = String(_e && _e.message || _e); } catch (_e2) {} }   /* the rain, the water in the washes, the raft and the lake boat (slices/bohemia_rain_raft.js) */
   MAP_DEPTH.ref = null;
   window.__MAP_OXY = { ox: ox, oy: oy };   /* __THE_MOMENTS_BETWEEN__: where this frame put the valley, so the fire and the dark sit on him */
@@ -72243,7 +72273,7 @@ window.BOHEMIA_SKIN = (function(){
 <script src="../engine/bohemia_renown.js"></script>  <script src="../engine/bohemia_arena.js"></script>  <!-- __THE_ARENA__ (ARENA, rule 375): the pit's purse, ranks and prizes when the fight comes home -->  <script src="../engine/bohemia_camp.js"></script>  <script src="../engine/bohemia_burn.js"></script>  <script src="../engine/bohemia_wait.js"></script>  <!-- CAMP NINE (the wait) (rule 567): how long a rest runs and why it stops -->  <!-- CAMP EIGHT (rule 564(c)): the one ledger of what the company used, the top bar's days -->  <script src="../engine/bohemia_condition.js"></script>  <script src="../engine/bohemia_hire_lock.js"></script>  <!-- A HIRE IS LOCKED IN (rule 295) -->  <script src="../engine/bohemia_camp_life.js"></script>  <script src="bohemia_camp_map.js"></script>  <!-- __CAMP_TWO__ (rules 257, 260(b), 269(b)): his camp at his spot, MAP from the camp, the compass reads -->  <script src="../engine/bohemia_long_injury.js"></script>  <!-- CAMP rule 234: the wound, its debuff and the face's stage wherever the condition is read (injuryOf) -->  <!-- CAMP [the heal button, damage that stays] (rule 226): the company's wounds and broken armour between fights, healed by the clock -->  <script src="../engine/bohemia_wages.js"></script>  <!-- RUN TWO [money teaches] (rule 151(b)): the hired are paid at nightfall -->  <!-- RUN TWO [the camp and the retinue] (rule 151(d)): CLOUT, the company's name; it opens the retinue's slots and lifts a job's pay -->
 <script src="bohemia_sheets.js"></script>  <!-- PLUMBER 14 12/4 __THE_SHEET_SHIPS_ONCE__ (rule 512): the map's beasts and their kills are drawn from the fight sheet's atlas -->
 <script src="bohemia_job_kinds.js"></script>  <!-- WORLD [every job kind] (rule 153(b)): escort, find, hunt, camp beside the one job loop -->
-<script src="bohemia_map_ambient.js"></script>  <script src="bohemia_map_work.js"></script>  <script src="bohemia_map_traffic.js"></script>  <script src="bohemia_rain_raft.js"></script>  <script src="bohemia_gate_stand.js"></script>  <script src="bohemia_gang_posts.js"></script>  <script src="bohemia_envoys.js"></script>  <!-- __WHAT_LIVES_ON_THE_MAP_HAS_A_CAP__ WORLD 12 (rule 431(b), ask line 511): every thing that moves on the map on its own asks here how many may show at once and how often (records/target/bb/map_ambient.json); a kind not in the table never shows; the vultures are at nought -->
+<script src="bohemia_map_ambient.js"></script>  <script src="bohemia_map_work.js"></script>  <script src="bohemia_map_traffic.js"></script>  <script src="bohemia_rain_raft.js"></script>  <script src="bohemia_gate_stand.js"></script>  <script src="bohemia_gang_posts.js"></script>  <script src="bohemia_envoys.js"></script>  <script src="../engine/bohemia_wild_bands.js"></script>  <script src="bohemia_wild_bands.js"></script>  <!-- __THE_WILD_IS_FULL_OF_BANDS__ WORLD THIRTY-ONE (rule 604, 589(c)): every hostile kind's camps and lairs send roaming bands, seen only in his sight, met as exactly those men (records/target/bb/wild_bands.json, party_math.json 'wild') -->  <!-- __WHAT_LIVES_ON_THE_MAP_HAS_A_CAP__ WORLD 12 (rule 431(b), ask line 511): every thing that moves on the map on its own asks here how many may show at once and how often (records/target/bb/map_ambient.json); a kind not in the table never shows; the vultures are at nought -->
 <script src="../engine/bohemia_stall_prices.js"></script>  <!-- WORLD 12 (rule 426(e)): ECONOMY's own tradeItem makes the kill's roll of HIDES, the same good the stalls buy -->
 <script src="bohemia_carcass.js"></script>  <!-- __THE_CARCASS__ __THE_VULTURES__ WORLD 12 (rule 426(e), ask line 496; it replaces WORLD 11's carcass, voted NO): a won beast fight leaves the kill on the map; one tap puts its meat and hide in the stash; the vultures circle a kill nobody took (records/target/bb/carcass.json) -->
 <script src="bohemia_road_events.js"></script>  <script src="bohemia_radio.js"></script>  <!-- CONTENT [twenty-five things on the road] (11/2): the road's events with a face and two or three choices, (records/target/BOHEMIA_ROAD_EVENTS.json); the side quests it once played were retired 12/6, rule 537 -->

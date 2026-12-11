@@ -1,5 +1,36 @@
 # WORLD (one file per lane, written only by WORLD; newest block on top)
 
+WORLD THIRTY-ONE (12/11; VAMILY rule 604 (a)-(e), 589(c), ask row 1051; Paolo 12/11: 'I never just see enemies roaming in the wild,
+like ever'). BUILD 12/11c - THE WILD IS FULL OF BANDS. SHIPPED, BUILT, NOT YET SEEN. TAB: MAP (the demo's map, out of a town).
+Record: records/BOHEMIA_WORLD_THIRTY_ONE_THE_WILD_IS_FULL_OF_BANDS_12_11_26.md.
+- THE PURE HALF engine/bohemia_wild_bands.js: homes(W, D, M, code) (every hostile kind's camps or lairs from the campaign code; the
+  valley's WORLD 7 camps and lairs adopted first), bandAt(home, slot, t, C, s) (the band a home has out; a beaten band gone, the next
+  after the wait), path(b, W, M, D) (out along walkable lines inside its roam, the same way home), posAt, word, stepFrom. No clock, no
+  dice of the page's; nothing saved but the beaten bands (localStorage 'bohemia.wild.v1', by the campaign code) and their carts.
+- THE MAP'S HALF slices/bohemia_wild_bands.js (BohemiaWild): list/draw/tap/hitAt/tick/step/contact/status; drawn only in his sight
+  (mapShows 'wild'); people kinds the 'job' pool under the kind's flag (2/3/4 men by the count words), the Mechanic his robot and him,
+  the Old Order two machines, lairs the beasts' own sheets (BohemiaJobKinds.beastPic); skulls over every band; carts (mapWagonPart) for
+  organized bands of cart_from men; homes and carts named through MAP_PLATES. Hooks in BOHEMIA_CITY_WORLD.html, all marked
+  __THE_WILD_IS_FULL_OF_BANDS__: the script tags (after the envoys), the draw (after BohemiaEnvoys.draw), the clock (after
+  partiesAdvance in advance()), the step (before mapContact in mapStepWorld), and THE SIGHT: mapSees' one circle on open ground
+  (wildSightCircle = fogRadius, sightOpenGround, sightAtOpen, sightAcrossOpen; WILD_SIGHT.on false is the before) and fogRadius reading
+  party_math.json wild.sight.open on open ground. bohemia_map_finger.js gathers BohemiaWild's hits (kind 'wild').
+- DATA: records/target/bb/wild_bands.json (kinds, homes' names, grounds, looks, beast_words, words; draft); every felt number in
+  records/target/bb/party_math.json 'wild' (homes, slots, out/rest/after-loss days, roam, leg, pause, pace, size, ring, clearances,
+  hunt share/quiet/hold/leash/lost/from_s, carts, sight open 15 / night 0.5).
+- GATE gates/the_wild_is_full_of_bands_gate.js 11/0 (F1-F4 files; W1 ten map days: open ground a band in sight on 55 in 100 blocks,
+  two or more on 36, mean 1.43, up to 10, 8 kinds; P1 the old sight 15 in 100; W2 only in sight; W3 tap, chase, the meet card's band
+  = the fight's band; W4 hunt and keep clear; W5 beaten, the cart's batteries; W6 nothing threw). Registered as THE WILD IS FULL OF
+  BANDS. Green with it: NOTHING LIVING WHERE HE CANNOT SEE 11/0, SIGHT DOWN THE STREET 6/0 (V2 re-aimed: its corner and its block in
+  the way are houses now; open desert is seen across, rule 604(e)), DEMO BUILD 25/0, PAGES PUBLISH 31/0. Rebuilt in the same commit:
+  RUN_CURRENT, MAP_CURRENT, the surface audit pair.
+- NOT MINE, NAMED: DERIVED FRESHNESS is red on main for the alpha: tools/bohemia_city_chunk_tile_bank.py would undo RUN EIGHT's hand
+  edit (rule 579, the workshop at rest warms nothing) because the maker's template never got it: RUN's to fold in. A TAP OPENS WHAT
+  HE TAPPED is red on main without this commit (14/1 on main 3d992d986 this hour: the MOB's picture -> ground, sideways) and went red
+  the same way on my tree (THE MOB MUSEUM's picture -> ground; a boss within a thumb of a place): valley-dependent, the finger's owner's.
+- NEXT ON THIS LANE (not opened): the bands' tracks (FACTIONS' prints, BohemiaTowns.tracksAt reads the seats only); a home you can
+  raze (Battle Brothers' camps, BOSSES/JOBS); 589(c)'s carts for the seats' own war parties; homes on the region's far roads.
+
 WORLD 12, ROUND 2 (11/7; rule 431(e)(f), asks 516 and 517: his B, then 'just another animal we can fight'). BUILD 11/7z - THE TERATORN,
 ONE MORE BEAST. BUILT, NOT YET SEEN. Record: records/BOHEMIA_WORLD_12_THE_TERATORN_11_7_26.md. VOTE: world-12-the-teratorn-11-7 (kind
 animation, art_kind beast, stage stand_in: a first cut, DIRECTION's golden check not run).

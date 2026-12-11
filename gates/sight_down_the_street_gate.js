@@ -33,7 +33,7 @@ const done = () => { console.log('\nSIGHT DOWN THE STREET GATE: ' + pass + ' pas
     let at = null;
     for (let y = 3; y < N - 3 && !at; y++) for (let x = 3; x < N - 9 && !at; x++) {
       let run = true; for (let k = 0; k <= 6; k++) if (!sightRoad(x + k, y)) { run = false; break; }
-      if (run && !sightRoad(x + 2, y + 2) && cityWalkable(x, y)) at = [x, y];
+      if (run && !sightRoad(x + 2, y + 2) && !(typeof sightOpenGround === 'function' && sightOpenGround(x + 2, y + 2)) && cityWalkable(x, y)) at = [x, y];   /* WORLD THIRTY-ONE 12/11 (rule 604(e)): the corner is a block of houses; open desert is seen across (the one circle) */
     }
     if (!at) return { none: true };
     const keep = [city.x, city.y], keepMin = DAY.min;
@@ -45,7 +45,7 @@ const done = () => { console.log('\nSIGHT DOWN THE STREET GATE: ' + pass + ' pas
     /* a building on the line: find one along +y from a street block */
     let past = null;
     for (let y = 3; y < N - 6 && !past; y++) for (let x = 3; x < N - 3 && !past; x++) {
-      if (sightRoad(x, y) && sightRoad(x, y + 1) && !sightRoad(x, y + 2) && cityWalkable(x, y)) past = [x, y];
+      if (sightRoad(x, y) && sightRoad(x, y + 1) && !sightRoad(x, y + 2) && !(typeof sightOpenGround === 'function' && sightOpenGround(x, y + 2)) && cityWalkable(x, y)) past = [x, y];   /* a building on the line, never open ground (WORLD THIRTY-ONE) */
     }
     if (past) { city.x = past[0]; city.y = past[1]; out.past = { at: past, beyond: mapSees(past[0], past[1] + 3), before: mapSees(past[0], past[1] + 1) }; }
     /* night, in the dark and lit */
@@ -66,7 +66,7 @@ const done = () => { console.log('\nSIGHT DOWN THE STREET GATE: ' + pass + ' pas
   });
   if (r.none) { ok('a street with six blocks ahead exists on the valley', false); return done(); }
   ok('V1 down his street by day: 1 to 4 blocks seen, 5 not', r.down.slice(0, 4).every(Boolean) && !r.down[4], r.at.join(',') + ': ' + r.down.map(v => v ? 'Y' : 'n').join(''));
-  ok('V2 a corner is not seen, nor a block past a building on the line', !r.corner && (!r.past || (!r.past.beyond && r.past.before)), 'corner ' + r.corner + (r.past ? ', past a building ' + r.past.beyond + ' (before it ' + r.past.before + ')' : ''));
+  ok('V2 a corner of houses is not seen, nor a block past a building on the line', !r.corner && (!r.past || (!r.past.beyond && r.past.before)), 'corner ' + r.corner + (r.past ? ', past a building ' + r.past.beyond + ' (before it ' + r.past.before + ')' : ''));
   ok('V3 the ring round him is always seen', r.ring.every(Boolean), r.ring.join(','));
   ok('V4 at night, the dark is the ring and a lit stretch reads as day', r.night.every(n => n.k === 1 ? n.seen : (n.seen === (n.lit && r.night.slice(0, n.k).every(m => m.lit)))) || r.night.filter(n => n.k > 1).every(n => !n.lit && !n.seen),
      r.night.map(n => n.k + (n.lit ? 'L' : 'd') + (n.seen ? 'Y' : 'n')).join(' '));

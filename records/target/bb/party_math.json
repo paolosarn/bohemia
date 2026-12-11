@@ -475,5 +475,134 @@
   "ours": true,
   "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0827_Game Guide.txt L238 ('The maximum number and type of enemies is limited by the spawn list used (the difficulty doesn't scale indefinitely)'); bb_all/0828_Game Mechanics.txt (the count words to 'A plethora', 14+)",
   "why": "BESTIARY 6 12/1 (rule 502, the coordinator's routine: 'the band's ceiling and its men's rungs must rise with it'). A band's most was 13 for every company (job.max, roaming.max), so twelve killers of level 10 met at most thirteen men and the over went into one rung: MEASURED on the live fight, thirteen marauders lost to them 100 in 100 with one man down; eighteen brigands won 25 in 100 (day 90), twenty-four 100 in 100. Now the most is the base until his company needs more: his counted men x per_man (1.75: twelve men 21, eight men 14, five and fewer 13), never past cap (21: the fight holds the grid at 36 to 40 against animals, rule 117(e); what more bodies cost on a phone is PLUMBER's to measure, rule 484). engine/bohemia_band_stands.js most. Draft: TUNING's and DIFFICULTY's."
+ },
+ "wild": {
+  "value": {
+   "homes": {
+    "brigands": 10,
+    "water": 5,
+    "kids": 5,
+    "heavies": 3,
+    "keepers": 3,
+    "machines": 3,
+    "old_order": 2,
+    "flock": 3,
+    "beasts": 12
+   },
+   "slots": {
+    "brigands": 3,
+    "water": 3,
+    "kids": 3,
+    "heavies": 2,
+    "keepers": 2,
+    "machines": 2,
+    "old_order": 2,
+    "flock": 2,
+    "beasts": 3
+   },
+   "out_days": [
+    1,
+    2.5
+   ],
+   "rest_days": [
+    0.25,
+    1
+   ],
+   "after_loss_days": 2,
+   "roam": {
+    "brigands": [
+     3,
+     14
+    ],
+    "water": [
+     4,
+     18
+    ],
+    "kids": [
+     3,
+     16
+    ],
+    "heavies": [
+     2,
+     10
+    ],
+    "keepers": [
+     2,
+     10
+    ],
+    "machines": [
+     2,
+     9
+    ],
+    "old_order": [
+     1,
+     6
+    ],
+    "flock": [
+     2,
+     10
+    ],
+    "beasts": [
+     2,
+     12
+    ]
+   },
+   "leg": [
+    2,
+    7
+   ],
+   "pause_min": [
+    15,
+    90
+   ],
+   "pace": {
+    "brigands": 1.25,
+    "water": 1.1,
+    "kids": 0.9,
+    "heavies": 1.4,
+    "keepers": 1.2,
+    "machines": 1.5,
+    "old_order": 1.6,
+    "flock": 1.3,
+    "beasts": 1.1
+   },
+   "size": {
+    "brigands": 1,
+    "water": 1,
+    "kids": 1.25,
+    "heavies": 0.8,
+    "keepers": 0.9,
+    "machines": 0.8,
+    "old_order": 1,
+    "flock": 1.2,
+    "beasts": 1
+   },
+   "ring": 24,
+   "valley_share": 0.55,
+   "from_towns": 6,
+   "from_places": 8,
+   "apart": 7,
+   "hunt": {
+    "leash_more": 6,
+    "lost_steps": 6,
+    "from_s": 60,
+    "hold_h": 6,
+    "share": 0.35,
+    "quiet_h": 8
+   },
+   "cart_from": 4,
+   "cart_keep_h": 48,
+   "cart_bats": [
+    6,
+    18
+   ],
+   "sight": {
+    "open": 15,
+    "night": 0.5
+   }
+  },
+  "ours": true,
+  "source": "reference/library/battle_brothers/01_WORLDMAP.md PARTIES AT ONCE (every location buys parties out of what it has and sends them; a camp is weaker until its party returns; a group every one to two days); reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0828_Game Mechanics.txt (roaming parties scale mostly with distance to civilization and time, slightly with the player; the count words); bb_all/0299_Brigands.txt; records/BOHEMIA_FACTIONS_HOW_FAR_A_COMPANY_SEES_ON_BATTLE_BROTHERS_MAP_10_18_26.md (no enemy sees farther than you by day; the dead and the night hunters keep their sight at night)",
+  "why": "WORLD THIRTY-ONE 12/11 (VAMILY rule 604, Paolo 12/11: 'I never just see enemies roaming in the wild, like ever'). The wild's homes and their bands (engine/bohemia_wild_bands.js, slices/bohemia_wild_bands.js, records/target/bb/wild_bands.json). homes: how many camps or lairs each hostile kind has in and around the valley (ring: within this many blocks past its edge; valley_share of them inside it; from_towns, from_places, apart: blocks kept clear). slots: how many bands one home keeps out at once (Battle Brothers: a camp is weaker while its party is out). out_days: how long a band is out (half out, half the same way home); rest_days: at home between bands; after_loss_days: how long before a home sends again after he beat its band. roam: blocks from home a band walks (Battle Brothers' roam order: a pivot on the camp and a ring round it, in tiles; a tile is about 3.5 of our blocks, records/BOHEMIA_THE_REGION_RUN_10_16_26.md). leg: blocks a band walks before it looks round again; pause_min: minutes it stands. pace: a band's minutes a block against his (1 is his on that ground; a road is half, the hills more, as for him). size: its men against the road's party math (roaming above: days, distance from a town, his strength). hunt: a band that sees him and does not fear him comes for him from from_s seconds after the door (nothing forced in the first minute, the second votes), up to leash_more blocks past its roam, gives up lost_steps steps after it loses him, and holds hold_h game hours after he fell back from it; only a share of the bands are hunters (share: the rest go by, as Battle Brothers' parties do not all turn on you), and after any meeting no band comes for him for quiet_h game hours (MEASURED on a 10 map day walk: every band that outnumbered him and saw him came, 3.3 cards a game day, about one every 40 seconds at the default speed; rule 398(a): the pop-ups fucking with his speed). cart_from: a human band of this many men or more pulls a cart (rule 589(c): organized, never animals or a loose few); a cart he wins stays on the road cart_keep_h game hours with cart_bats batteries in it. Every number ours, draft, TUNING's to move. sight: on open ground (past the valley's edge, or the valley's own desert, wash, basin, landfill, quarry, a mountain's rise) the fog lifts and a party is seen in ONE circle of open blocks round him by day (night x the night share), Battle Brothers' one circle: its radius is never printed (FACTIONS grepped 2,256 pages 10/18; this round's web search found none and the mod pages are blocked), so it is matched by the glass: at the map's opening zoom on his phone (a block 18 points across, the glass 390 wide) 15 blocks is the circle reaching the glass's two sides, as Battle Brothers' circle fills its own view; in walking time about five of its tiles (records/BOHEMIA_EYES_THE_MAPS_FOUR_NUMBERS_OURS_BESIDE_BATTLE_BROTHERS_10_17_26.md: a tile 20 to 40 minutes, a block 10.75). In the streets the street rule stands (151(g): 4 blocks down the street, nothing past a corner)."
  }
 }

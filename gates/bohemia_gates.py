@@ -8581,6 +8581,15 @@ GATES = [
      "a caravan never runs; the number in the one table, the words in data; on the demo: twelve killers of level 10 and three of the "
      "valley's bands walking at him on open ground: each turns before it reaches him, its plate KEEPING CLEAR OF YOU, the road line, his "
      "man's line when it is the band he chases; planted (the step count out) they walk to him; the recruits frighten nobody. about 2 min", True),
+    ('THE WILD IS FULL OF BANDS', ['node', 'gates/the_wild_is_full_of_bands_gate.js'],
+     "WORLD THIRTY-ONE gate, 12/11, rule 604 (Paolo: 'I never just see enemies roaming in the wild, like ever'), 589(c), 536: every "
+     "hostile kind (road crews, water people, kids, heavies, keepers, the Mechanic, the Old Order, the Flock, the lairs' beasts) has camps "
+     "or lairs from the campaign's code (engine/bohemia_wild_bands.js) that send roaming bands out on the clock, out and the same way home, "
+     "never past their roam; seen only in his sight, which on open ground is the fog's own one circle (party_math.json wild.sight); a "
+     "ten-map-day walk shows bands on open ground about as often as Battle Brothers (mean 0.75+, one or more on 40 in 100 blocks, two "
+     "or more on 20), planted (the old sight) under half; a tap reads it, a second goes after it, the meeting is the meet card with the "
+     "band the map rolled and ENGAGE stands exactly those men; a big band comes for him, a small one keeps clear; a beaten band is gone "
+     "and its cart stays on the road, one tap takes its batteries. about 6 min", True),
     ('THE WAITS STAND TOO', ['node', 'gates/the_waits_stand_too_gate.js'],
      "WORLD 21 gate, 12/4, WORLD 20's NEXT: the five other kinds that wait stand it on the map with their own look (the night watch's "
      "small hours the camp's own fire, the ambush's cut the convoy's trucks coming up the road, the stolen thing's tracks the prints read "

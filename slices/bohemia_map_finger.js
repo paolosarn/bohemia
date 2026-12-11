@@ -116,6 +116,14 @@
       var nm = 'THE ENVOYS'; try { if (EN.plate && h.e) nm = up(EN.plate(h.e)); } catch (e) {}
       if (inBox(h.box, sx, sy, 0)) add('envoy:' + h.id, 'envoy', nm, h.box, rectD(h.box, sx, sy), moduleGo(function () { return EN.tap; }, h.box), { pic: h.box });
       if (h.plate && inBox(h.plate, sx, sy, 4)) add('envoy:' + h.id, 'envoy', nm, h.plate, plateD(h.plate, sx, sy), moduleGo(function () { return EN.tap; }, h.plate), { name: true }); }); } catch (e) { MF.err = 'envoys: ' + (e && e.message || e); }
+    /* the wild's bands, their carts and their homes (slices/bohemia_wild_bands.js, WORLD THIRTY-ONE, rule 604): the first tap reads a
+       band, the second goes after it */
+    try { var WBm = root.BohemiaWild; if (WBm && WBm.hits) {
+      WBm.hits.forEach(function (h) { if (!h || !h.box) return; var nm = 'THE WILD'; try { nm = up(WBm.kindWord(h.b, WBm.menOf(h.b))); } catch (e) {}
+        if (inBox(h.box, sx, sy, 2)) add('wild:' + h.id, 'wild', nm, h.box, rectD(h.box, sx, sy), moduleGo(function () { return WBm.tap; }, h.box), { pic: h.box });
+        if (h.plate && inBox(h.plate, sx, sy, 4)) add('wild:' + h.id, 'wild', nm, h.plate, plateD(h.plate, sx, sy), moduleGo(function () { return WBm.tap; }, h.plate), { name: true }); });
+      (WBm.cartHits || []).forEach(function (h) { if (!h || !h.box || !inBox(h.box, sx, sy, 2)) return; add('wildcart:' + h.id, 'wild', 'THEIR CART', h.box, rectD(h.box, sx, sy), moduleGo(function () { return WBm.tap; }, h.box), { pic: h.box }); });
+      (WBm.homeHits || []).forEach(function (h) { if (!h || !h.box || !inBox(h.box, sx, sy, 2)) return; add('wildhome:' + h.id, 'wild', up(h.h && h.h.name), h.box, rectD(h.box, sx, sy), moduleGo(function () { return WBm.tap; }, h.box), { pic: h.box }); }); } } catch (e) { MF.err = 'wild: ' + (e && e.message || e); }
     /* a kill (slices/bohemia_carcass.js) */
     try { var CA = root.BohemiaCarcass; if (CA && CA.hits) CA.hits().forEach(function (h) { if (!h || !inBox(h, sx, sy, 0)) return;
       var b = { x: h.x, y: h.y, w: h.w, h: h.h };
