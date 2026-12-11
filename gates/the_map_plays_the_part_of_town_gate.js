@@ -19,7 +19,8 @@
      5  THE OPEN ROAD: a cell with nobody's ground within two cells plays one of his overworld songs within a phrase
      6  A CLOSING THREAT RAISES IT: a crew out to take something within three cells lifts the map to level 2 (the arrangement
         at the top of a bar); gone, back to 1
-     7  A FIGHT GIVES IT BACK: a faction song playing when a fight comes up gives way to one of his overworld songs (207's levels)
+     7  A FIGHT GIVES IT BACK: a faction song playing when a fight comes up gives way to one of his overworld songs (207's levels);
+        RE-AIMED 12/11 (rule 587): with the one fight song in the book, to it, on its bar, one change
      8  NO MENU, DAY OR ROOM SONG: every song heard on the whole run is his overworld set or a faction song; through the fence,
         every song tagged only MENU, OVERWORLD DAY or OVERWORLD DUSK/DAWN and every old faction theme is refused
      9  nothing threw
@@ -146,10 +147,19 @@ async function live(profile, throttle) {
 
     /* 7 a fight gives a faction song back */
     const fg = await p.evaluate(async (spot) => { return null; });
-    const fight = await p.evaluate(() => { const c = PARTOFTOWN.songsOf('MOB')[0]; MUS.cur = c.fi; MUS.curSlot = 1; const before = SONGFENCE.now();
-      SONGFENCE.fight(); return { before, after: SONGFENCE.now(), faction: PARTOFTOWN.now() }; });
-    leg(fight.faction === null && SET.indexOf(fight.after) >= 0, profile + ': *** A FIGHT GIVES IT BACK ***: a faction song playing gives way to one of his overworld songs (their recorded levels, 207)',
-      fight.before + ' -> ' + fight.after);
+    /* RE-AIMED 12/11 (SOUNDS NINE, VAMILY rule 587: every ordinary fight plays ONE song): with the one fight song in the book the
+       faction song gives way to IT, on a bar line once its levels are in (SONGBOOK's fightTurn), never first to another song; the
+       fight coming is KILLMUS.coming, as the fight's frame sets it. Without a fight song in the book the old leg stands. */
+    const fight = await p.evaluate(async () => { const c = PARTOFTOWN.songsOf('MOB')[0]; MUS.cur = c.fi; MUS.curSlot = 1; const before = SONGFENCE.now();
+      SONGFENCE.fight(); const mid = SONGFENCE.now(); const owns = !!(window.SONGBOOK && SONGBOOK.fightOwns && SONGBOOK.fightOwns());
+      let after = mid, fs = null;
+      if (owns) { fs = SONGBOOK.fightName(); KILLMUS.coming = {}; KILLMUS.apply();
+        for (let i = 0; i < 120; i++) { await new Promise(r => setTimeout(r, 100)); if (SONGBOOK.state().song === fs) break; }
+        after = SONGBOOK.state().song; try { KILLMUS.settle(); } catch (e) { KILLMUS.coming = null; } }
+      return { before, mid, after, owns, fs, faction: PARTOFTOWN.now() }; });
+    leg(fight.owns ? (fight.mid === fight.before && fight.after === fight.fs) : (fight.faction === null && SET.indexOf(fight.after) >= 0),
+      profile + ': *** A FIGHT GIVES IT BACK ***: a faction song playing gives way to ' + (fight.owns ? 'the one fight song (587), one change, on its bar' : 'one of his overworld songs (their recorded levels, 207)'),
+      fight.before + ' -> ' + (fight.owns ? '(kept until the bar) -> ' : '') + fight.after);
 
     /* 8 no menu, day or room song */
     const refused = await p.evaluate(() => { const L = MUS.lib(), nf = MFACTIONS.length, out = { tried: 0, let: [] };

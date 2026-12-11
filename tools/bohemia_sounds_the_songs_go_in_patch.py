@@ -126,8 +126,43 @@ def book():
     probe = os.path.join(SL, 'vote', 'songs', 'probe.mp3')
     if not os.path.exists(probe):
         die('no slices/vote/songs/probe.mp3 (the decoder-delay probe)')
-    return {'made': '10/26', 'more': '11/27', 'rule': [207, 221, 488], 'probe': 'vote/songs/probe.mp3?v=' + hashlib.md5(open(probe, 'rb').read()).hexdigest()[:8],
-            'songs': songs}
+    B = {'made': '10/26', 'more': '11/27', 'rule': [207, 221, 488], 'probe': 'vote/songs/probe.mp3?v=' + hashlib.md5(open(probe, 'rb').read()).hexdigest()[:8],
+         'songs': songs}
+    fight_song(B)
+    return B
+
+
+# THE ONE FIGHT SONG (SOUNDS NINE 12/11, VAMILY rule 587; tools/bohemia_sounds_one_fight_song.py): every ordinary fight plays ONE song,
+# the same every time. The take the index names ('plays': the most tense until his VOTE pick swaps it) goes in the book as 'fight':
+# never in the road's rotation (tagged FIGHT, not OVERWORLD NIGHT), only in a fight. Its fallback (587(e)) is the one of his nine
+# whose fight levels measure most tense (SLOW BLEED), already in the book.
+def fight_song(B):
+    f = os.path.join(SL, 'vote', 'songs', 'one_fight_song', 'index.json')
+    if not os.path.exists(f):
+        return
+    I = json.load(open(f))
+    t = next((x for x in I['takes'] if x['take'] == I['plays']), None)
+    if not t:
+        die('one fight song: the index plays take %s, which it does not list' % I['plays'])
+    d = os.path.join(SL, t['dir'])
+    M = json.load(open(os.path.join(d, 'measured.json')))
+    files = ('level_1.mp3', 'level_2.mp3', 'level_3.mp3', 'hit.mp3')
+    for x in files:
+        if not os.path.exists(os.path.join(d, x)):
+            die('one fight song: no ' + t['dir'] + x)
+    h = hashlib.md5()
+    for x in files:
+        h.update(open(os.path.join(d, x), 'rb').read())
+    e = {'dir': t['dir'], 'steps': int(M['steps']), 'gain_db': float(M.get('play_gain_db', 0)), 'hit': True, 'v': h.hexdigest()[:8],
+         'fight': True, 'take': t['take']}
+    if band_fits_24k(d, e['v']): e['b24'] = True
+    e['row'] = {'root': int(M['key']['root']), 'scale': M['key']['scale'], 'wave': 'sine', 'kick': [], 'bass': [], 'hat': [],
+                'inst': {'b': 'osc', 'l': 'pad'}, 'mel': 'longs', 'swing': 0, 'klay': 'drive', 'rendered': True, 'fight': True}
+    B['songs'][I['name']] = e
+    B['fight'] = I['name']
+    fb = I.get('fallback')
+    B['fight_fallback'] = fb if fb in B['songs'] else None
+    B['rule'] = B['rule'] + [587]
 
 
 BLOCK = r'''<!-- __THE_SONGS_GO_IN__ (SOUNDS 10/25, rule 207) -->
@@ -171,14 +206,64 @@ BLOCK = r'''<!-- __THE_SONGS_GO_IN__ (SOUNDS 10/25, rule 207) -->
  function coming(){ try{ return fighting() || !!document.getElementById('fightFrame'); }catch(e){ return false; } }
  function note(o){ o.at=+(performance.now()/1000).toFixed(3); R.switches.push(o); if(R.switches.length>80) R.switches.shift(); }
 
+ /* ---- THE ONE FIGHT SONG (SOUNDS NINE 12/11, VAMILY rule 587) ----------------------------------------------------------
+    PAOLO 12/7: 'in Battle Brothers they only had one combat song... they had one impressive combat track and that's all they needed
+    ... we need one morbid sounding, realistic, like if you don't succeed you're gonna get your limbs chopped off.'
+    Every ordinary fight plays ONE song, the same every time, so the moment it starts he knows it is a fight: BOOK.fight (TOURNIQUET,
+    his SLOW BLEED remade, tools/bohemia_sounds_one_fight_song.py). The moment a fight is coming (KILLMUS.coming: its frame in the page,
+    seconds before the board; or the fight itself) its levels decode from the bytes held since the first play, and on the next bar
+    line the transport takes it from its own first bar (MUS.step 0, the same grid: THE ONE BEAT). Until it is in, the song he walked in
+    on carries the fight's level 2, as before. The fight over (KILLMUS settles), the song after the battle (AFTERSONG) takes the next
+    of his songs on its bar; if nothing does, the street's pick comes in on the next bar line. The fence lets it sound only in a fight
+    and the road's draw never holds it. If its recording cannot load, the fight takes his most tense of the nine (587(e)). */
+ function fightName(){ var n=BOOK.fight; if(n && R.fightFailed) n=BOOK.fight_fallback; return (n && BOOK.songs[n]) ? n : null; }
+ function fightWant(){ try{ return !!(KILLMUS.threat || KILLMUS.nf || KILLMUS.coming); }catch(e){ return false; } }
+ function fiOf(n){ try{ var L=MUS.lib(); for(var i=0;i<L.length;i++) if(L[i] && L[i].n===n) return i; }catch(e){} return -1; }
+ R.fightIn=0; R.fightOut=0; R.fightLog=[];
+ function flog(o){ o.at=+(performance.now()/1000).toFixed(3); o.step=MUS.step; R.fightLog.push(o); if(R.fightLog.length>40) R.fightLog.shift(); }
+ function fightTurn(){
+  var fn=fightName(); if(!fn) return;
+  var cur=(MUS.curSlot||1)===1 ? nameOf(MUS.cur) : null;
+  if(fightWant()){
+   if(cur===fn){ R.fightOn=true; return; }
+   var S=setOf(fn);
+   if(!S.buf.level_2 && !S.buf.level_3){ if(!S.ld.level_2) plan(); return; }   /* decoding: the song he walked in on holds the fight */
+   if(MUS.step%16!==0) return;                                                    /* on the bar line */
+   var fi=fiOf(fn); if(fi<0) return;
+   MUS.cur=fi; MUS.curSlot=1; MUS.step=0; MUS.uiBar=0; R.fightOn=true; R.fightIn++; R.fightGone=0;
+   flog({ fight:'in', from:cur, to:fn });
+   return;
+  }
+  if(!R.fightOn) return;
+  if(cur!==fn){ R.fightOn=false; R.fightGone=0; return; }                         /* the song after the battle took it */
+  if(!R.fightGone) R.fightGone=Date.now();
+  try{ if(window.AFTERSONG && AFTERSONG.watch) return; }catch(e){}                 /* the song after the battle is on its way */
+  if(MUS.step%16!==0 && Date.now()-R.fightGone<4500) return;
+  var c=null; try{ c=CITYMUS.pick(); }catch(e){ c=null; }
+  if(!c || c.fi===MUS.cur) return;
+  MUS.cur=c.fi; MUS.curSlot=c.slot; MUS.step=0; MUS.uiBar=0; R.fightOn=false; R.fightOut++; R.fightGone=0;
+  flog({ fight:'out', from:fn, to:nameOf(c.fi) });
+ }
+ R.fightOwns=function(){ return !!fightName(); };
+ R.fightName=fightName;
+ /* the fence: the fight song sounds only while a fight holds it (and its last bar after), and the road's draw never takes it */
+ (function(){
+  var F=window.SONGFENCE; if(!F || !BOOK.fight) return;
+  var al0=F.allowed, po0=F.pool;
+  F.allowed=function(fi, slot){ var n=nameOf(fi);
+   if(n && BOOK.songs[n] && BOOK.songs[n].fight) return (slot||1)===1 && (fightWant() || (R.fightOn && (!R.fightGone || Date.now()-R.fightGone<6000)));
+   return al0.call(F, fi, slot); };
+  F.pool=function(){ return po0.call(F).filter(function(c){ var n=nameOf(c.fi); return !(n && BOOK.songs[n] && BOOK.songs[n].fight); }); };
+ })();
+
  /* ---- THE FOUR NEW SONGS: a row each, no notes (their notes are their recordings), in his set ---------------------- */
  try{
   for(var n0 in BOOK.songs){ var b0=BOOK.songs[n0]; if(!b0.row) continue;
    if(!MLOOPS.some(function(x){ return x.n===n0; })){ var row={ n:n0 }; for(var k0 in b0.row) row[k0]=b0.row[k0]; MLOOPS.push(row); }
-   var key=n0+'#1';
-   if(typeof CAT_DEFAULTS!=='undefined' && !CAT_DEFAULTS[key]) CAT_DEFAULTS[key]=['OVERWORLD NIGHT'];
+   var key=n0+'#1', CAT0=b0.fight ? 'FIGHT' : 'OVERWORLD NIGHT';   /* the one fight song (587): never the road's */
+   if(typeof CAT_DEFAULTS!=='undefined' && !CAT_DEFAULTS[key]) CAT_DEFAULTS[key]=[CAT0];
    if(typeof CANON_DEFAULTS!=='undefined' && CANON_DEFAULTS[key]==null) CANON_DEFAULTS[key]=2;
-   try{ if(MUS.cats && !MUS.cats[key]) MUS.cats[key]=['OVERWORLD NIGHT']; }catch(e){}
+   try{ if(MUS.cats && !MUS.cats[key]) MUS.cats[key]=[CAT0]; }catch(e){}
    try{ if(MUS.V && MUS.V[key]==null) MUS.V[key]=2; }catch(e){}
   }
  }catch(e){ R.errs.push('rows: '+e.message); }
@@ -261,7 +346,9 @@ BLOCK = r'''<!-- __THE_SONGS_GO_IN__ (SOUNDS 10/25, rule 207) -->
     /* a level the fight asked for, decoded after the turn was told: it comes in on its next beat, not the transport's */
     if(f!=='hit') setTimeout(function(){ try{ turnNow(true); }catch(e){} }, 0);
     return b; },
-   function(e){ delete s.ld[f]; R.errs.push(s.n+' '+f+': '+(e&&e.message||e)); if(R.errs.length>20) R.errs.shift(); throw e; });
+   function(e){ delete s.ld[f]; R.errs.push(s.n+' '+f+': '+(e&&e.message||e)); if(R.errs.length>20) R.errs.shift();
+    if(s.n===BOOK.fight && f!=='hit'){ R.fightFailed=(R.fightFailed||0)+1; }   /* 587(e): his most tense of the nine takes the fight */
+    throw e; });
   return s.ld[f];
  }
  /* WHAT IS HELD: the playing song's levels for where he is (on the map level 1 decoded and the fight's two levels as bytes,
@@ -276,6 +363,11 @@ BLOCK = r'''<!-- __THE_SONGS_GO_IN__ (SOUNDS 10/25, rule 207) -->
    if(coming()){ k.level_2=1; k.level_3=1; if(!s.buf.level_2) k.level_1=1; }
    else { k.level_1=1; k['bytes:level_2']=1; k['bytes:level_3']=1; }
    if(R.src && R.src.n===n && !R.src.stop) k['level_'+R.src.lv]=1; }
+  /* THE ONE FIGHT SONG (587): its two fight levels and its hit held as bytes from the first play on (1.6 MB), decoded the moment a
+     fight is coming (its frame in the page, seconds before the board), so its first bar is the fight's first sound */
+  var fn=fightName();
+  if(fn && fn!==n){ var kf=keep[fn]=keep[fn]||{};
+   if(coming()){ kf.level_2=1; kf.level_3=1; kf.hit=1; } else { kf['bytes:level_2']=1; kf['bytes:level_3']=1; kf['bytes:hit']=1; } }
   if(fighting() && !R.queued) queue();
   /* the song after this one: queued (its bytes in a fight, its level 1 on the map) or just picked and about to swap in */
   [R.queued, (R.coming && Date.now()-R.coming.t<8000) ? R.coming : null].forEach(function(q){
@@ -345,6 +437,7 @@ BLOCK = r'''<!-- __THE_SONGS_GO_IN__ (SOUNDS 10/25, rule 207) -->
   var A=live();
   if(!A || !MUS.playing) return PS.apply(MUS, arguments);   /* an offline render (the cards' recorder), or a step booked by hand
                                                     with the transport stopped (a gate's sweep): his engine, as always */
+  try{ fightTurn(); }catch(e){ R.errs.push('fight: '+e.message); }
   try{ if(window.SONGFENCE && !SONGFENCE.ok() && !(MUS._audit && MUS.userPicked)) SONGFENCE.fix('net'); }catch(e){}
   var lay=MUS.layers;                               /* reading it commits a turn's change, on its beat (COMBAT's read) */
   var pend=KILLMUS.pending ? KILLMUS.pending() : null; if(pend) lay=pend.want;   /* a turn already heard (turnNow) holds */
@@ -405,7 +498,8 @@ BLOCK = r'''<!-- __THE_SONGS_GO_IN__ (SOUNDS 10/25, rule 207) -->
  MUS.stop=function(){ try{ R.stopAll(0.06); }catch(e){} return STOP0.apply(this, arguments); };
  R.state=function(){ var c=R.src; return { song:c?c.n:null, level:c?c.lv:0, want:R.want||0, playing:!!(c && !c.stop), fighting:fighting(),
    side:KILLMUS.side?KILLMUS.side():null, delay:R.delay, rate:R.rate, decoded:R.decoded, held:Object.keys(R.sets).map(function(m){ return m+':'+Object.keys(R.sets[m].buf).join(','); }),
-   queued:R.queued?R.queued.name:null, hits:R.hits, fallback:R.fallback, resync:R.resync, errs:R.errs.slice(-5) }; };
+   queued:R.queued?R.queued.name:null, hits:R.hits, fallback:R.fallback, resync:R.resync, errs:R.errs.slice(-5),
+   fight:fightName(), fightOn:!!R.fightOn, fightIn:R.fightIn, fightOut:R.fightOut, fightFailed:R.fightFailed||0 }; };
  /* THE BEAT ON THE GRID, read off the decoded recording itself: its loudness in 2.5 ms frames, folded on the eighth note
     (0.25 s) from where the player puts step 0 (0.05 s + the decoder's delay) and averaged, then the steepest rise of that
     average: the kit's onsets on the beat and its eighths rise at phase 0. A fold first and a rise after, so a pad or a tail

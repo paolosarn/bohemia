@@ -1,0 +1,249 @@
+{
+ "made": "12/11",
+ "rule": [
+  587,
+  556,
+  580,
+  207
+ ],
+ "tool": "tools/bohemia_sounds_one_fight_song.py",
+ "name": "TOURNIQUET",
+ "remake_of": "SLOW BLEED",
+ "why_this_song": "the most tense of his nine in a fight (records/sounds_nine_12_11/the_nine_in_a_fight.json)",
+ "plays": "C",
+ "his_pick": null,
+ "best_measured": "C",
+ "fallback": "SLOW BLEED",
+ "takes": [
+  {
+   "take": "A",
+   "take_name": "THE DRUMS",
+   "name": "TOURNIQUET",
+   "dir": "vote/songs/one_fight_song/take_a/",
+   "levels_db": [
+    -36.95,
+    -33.35,
+    -25.64
+   ],
+   "tension": 4.27,
+   "centre_hz": 82.0,
+   "over_2k_db": -45.27,
+   "under_200": 0.955,
+   "pulse": 3.921,
+   "a_fight": "vote/songs/fight_previews/one_fight_song/take_a.mp3"
+  },
+  {
+   "take": "B",
+   "take_name": "THE SAW",
+   "name": "TOURNIQUET",
+   "dir": "vote/songs/one_fight_song/take_b/",
+   "levels_db": [
+    -36.95,
+    -33.35,
+    -25.44
+   ],
+   "tension": 4.02,
+   "centre_hz": 80.5,
+   "over_2k_db": -41.0,
+   "under_200": 0.955,
+   "pulse": 4.619,
+   "a_fight": "vote/songs/fight_previews/one_fight_song/take_b.mp3"
+  },
+  {
+   "take": "C",
+   "take_name": "THE HEART",
+   "name": "TOURNIQUET",
+   "dir": "vote/songs/one_fight_song/take_c/",
+   "levels_db": [
+    -36.95,
+    -33.35,
+    -25.61
+   ],
+   "tension": 5.11,
+   "centre_hz": 80.8,
+   "over_2k_db": -50.58,
+   "under_200": 0.954,
+   "pulse": 3.74,
+   "a_fight": "vote/songs/fight_previews/one_fight_song/take_c.mp3"
+  }
+ ],
+ "beside": {
+  "slow_bleed_tension_with_the_takes": 3.32,
+  "table": [
+   {
+    "name": "TOURNIQUET (THE HEART)",
+    "who": "take",
+    "tension": 5.11,
+    "centre_hz": 80.8,
+    "over_2k_db": -50.58,
+    "under_200": 0.954,
+    "pulse": 3.74,
+    "key": 2.0
+   },
+   {
+    "name": "TOURNIQUET (THE DRUMS)",
+    "who": "take",
+    "tension": 4.27,
+    "centre_hz": 82.0,
+    "over_2k_db": -45.27,
+    "under_200": 0.955,
+    "pulse": 3.921,
+    "key": 2.0
+   },
+   {
+    "name": "TOURNIQUET (THE SAW)",
+    "who": "take",
+    "tension": 4.02,
+    "centre_hz": 80.5,
+    "over_2k_db": -41.0,
+    "under_200": 0.955,
+    "pulse": 4.619,
+    "key": 2.0
+   },
+   {
+    "name": "SLOW BLEED",
+    "who": "his",
+    "tension": 3.32,
+    "centre_hz": 91.1,
+    "over_2k_db": -37.08,
+    "under_200": 0.907,
+    "pulse": 6.29,
+    "key": 2.0
+   },
+   {
+    "name": "SLOW CREEP",
+    "who": "his",
+    "tension": 2.91,
+    "centre_hz": 106.1,
+    "over_2k_db": -35.84,
+    "under_200": 0.889,
+    "pulse": 7.137,
+    "key": 2.0
+   },
+   {
+    "name": "THE PIT BOSS IS GONE",
+    "who": "his",
+    "tension": 2.2,
+    "centre_hz": 84.7,
+    "over_2k_db": -40.15,
+    "under_200": 0.917,
+    "pulse": 5.486,
+    "key": 0.5
+   },
+   {
+    "name": "THE ORGAN IN THE DROWNED CHAPEL",
+    "who": "his",
+    "tension": 0.48,
+    "centre_hz": 116.0,
+    "over_2k_db": -38.17,
+    "under_200": 0.862,
+    "pulse": 6.245,
+    "key": 0.5
+   },
+   {
+    "name": "THE VAULT",
+    "who": "his",
+    "tension": 0.36,
+    "centre_hz": 98.1,
+    "over_2k_db": -37.27,
+    "under_200": 0.884,
+    "pulse": 4.929,
+    "key": 0.5
+   },
+   {
+    "name": "CAMPFIRE CONFESSION",
+    "who": "his",
+    "tension": -0.47,
+    "centre_hz": 97.3,
+    "over_2k_db": -40.49,
+    "under_200": 0.883,
+    "pulse": 2.805,
+    "key": 0.5
+   },
+   {
+    "name": "REPO MAN",
+    "who": "his",
+    "tension": -1.79,
+    "centre_hz": 104.1,
+    "over_2k_db": -28.17,
+    "under_200": 0.882,
+    "pulse": 4.444,
+    "key": 0.5
+   },
+   {
+    "name": "GHOST IN THE GRID",
+    "who": "his",
+    "tension": -3.64,
+    "centre_hz": 185.2,
+    "over_2k_db": -30.84,
+    "under_200": 0.735,
+    "pulse": 8.335,
+    "key": 0.5
+   },
+   {
+    "name": "SATELLITE PRAYER",
+    "who": "his",
+    "tension": -4.76,
+    "centre_hz": 164.7,
+    "over_2k_db": -37.98,
+    "under_200": 0.806,
+    "pulse": 4.3,
+    "key": -1.0
+   }
+  ]
+ },
+ "songs": [
+  {
+   "name": "TOURNIQUET, TAKE A: THE DRUMS",
+   "slug": "take_a",
+   "dir": "vote/songs/one_fight_song/take_a/",
+   "a_fight": "vote/songs/fight_previews/one_fight_song/take_a.mp3",
+   "bars": 32,
+   "sub": "Take A of the one fight song, your SLOW BLEED made darker: the low war drums lead your turn, and a blade drags on steel where a snare would be.",
+   "what": {
+    "1": "1. THE DREAD: the drone that never resolves, the heart, your tune on a low string. It plays for a bar when a fight ends.",
+    "2": "2. THEIR TURN: the heart louder, a dead clock ticking, a drum on the one, metal dragged, your bass.",
+    "3": "3. YOUR TURN: everything. The low war drums lead your turn, and a blade drags on steel where a snare would be."
+   }
+  },
+  {
+   "name": "TOURNIQUET, TAKE B: THE SAW",
+   "slug": "take_b",
+   "dir": "vote/songs/one_fight_song/take_b/",
+   "a_fight": "vote/songs/fight_previews/one_fight_song/take_b.mp3",
+   "bars": 32,
+   "sub": "Take B of the one fight song, your SLOW BLEED made darker: a blade sawing on steel carries the beat, push and pull on every eighth note.",
+   "what": {
+    "1": "1. THE DREAD: the drone that never resolves, the heart, your tune on a low string. It plays for a bar when a fight ends.",
+    "2": "2. THEIR TURN: the heart louder, a dead clock ticking, a drum on the one, metal dragged, your bass.",
+    "3": "3. YOUR TURN: everything. A blade sawing on steel carries the beat, push and pull on every eighth note."
+   }
+  },
+  {
+   "name": "TOURNIQUET, TAKE C: THE HEART",
+   "slug": "take_c",
+   "dir": "vote/songs/one_fight_song/take_c/",
+   "a_fight": "vote/songs/fight_previews/one_fight_song/take_c.mp3",
+   "bars": 32,
+   "sub": "Take C of the one fight song, your SLOW BLEED made darker: the heartbeat is the drum, racing on your turn, and the low strings carry your tune. This is the take in every fight now.",
+   "what": {
+    "1": "1. THE DREAD: the drone that never resolves, the heart, your tune on a low string. It plays for a bar when a fight ends.",
+    "2": "2. THEIR TURN: the heart louder, a dead clock ticking, a drum on the one, metal dragged, your bass.",
+    "3": "3. YOUR TURN: everything. The heartbeat is the drum, racing on your turn, and the low strings carry your tune."
+   }
+  },
+  {
+   "name": "BEFORE: YOUR SLOW BLEED, AS A FIGHT PLAYED IT",
+   "slug": "slow_bleed",
+   "dir": "vote/songs/three_levels/slow_bleed/",
+   "a_fight": "vote/songs/fight_previews/three_levels/slow_bleed.mp3",
+   "bars": 32,
+   "sub": "BEFORE: a fight played whatever song you walked in on. This is your SLOW BLEED, the one the fight song is made from.",
+   "what": {
+    "1": "1. THE MAP: your SLOW BLEED as you approved it.",
+    "2": "2. THEIR TURN: your song with a heartbeat kick and the clock.",
+    "3": "3. YOUR TURN: your song with full drums and its own lead."
+   }
+  }
+ ]
+}

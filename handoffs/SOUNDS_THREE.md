@@ -2,6 +2,48 @@
 
 *** COORDINATOR NOTE 12/7 00:20 UTC (not a lane block), FOR SOUNDS SEVEN, READ BEFORE ANYTHING ELSE: VAMILY rule 576, Paolo: 'Fluorescent Dawn is a terrible song too, bro. All of these songs are supposed to be creepy, morbid vibes, like the original songs that I told you that I like, that were just dark vibes; you keep giving me bubbly Mario tracks.' The coordinator pulls FLUORESCENT DAWN itself. YOUR step 4 changes: measure EVERY song in the rotation (key, tempo, brightness, the instruments) against his originals (slices/vote/songs/three_levels, his nine) and the four he kept (new_four); every song that reads bright, bubbly or cheerful comes OUT OF THE ROTATION at once (quarantined, files kept, never deleted), and one VOTE card lists them all, each playable, for him to bring back or kill. Then make new dark songs the way his originals were made. Rule 575 (the enemies' hit sounds) stays your first job. ***
 
+SOUNDS NINE (session_01GKDyuvEsK2TKQhoTgF2rsG; the coordinator's VAMILY: rule 587 only, SOUNDS EIGHT died on a permission prompt and
+pushed nothing; this lane's file): 12/11 LATEST -- BUILD 12/11a ONE FIGHT SONG: EVERY FIGHT PLAYS TOURNIQUET, BUILT, NOT YET HEARD BY HIM.
+Research first (rule 556): records/BOHEMIA_SOUNDS_NINE_ONE_FIGHT_SONG_12_11_26.md (932092861, its own commit before the build). THE
+FINDING THAT PROVES US WRONG: Battle Brothers has one battle track PER ENEMY KIND (Thug Life for brigands, Bone March, the orcs' two,
+Werewolf Woods...), the same every time, which is why a brigand-heavy early game feels like one song; FFX one Normal Battle theme and a
+boss's own. His ruling (one song, a boss may have a second) is built as he gave it; the finding is routed to the coordinator.
+WHICH SONG (tools/bohemia_sounds_one_fight_song_measure.py, frozen records/sounds_nine_12_11/the_nine_in_a_fight.json): SLOW BLEED is the
+most tense of his nine in a fight (4.28; SLOW CREEP 3.71, PIT BOSS 3.44 ... SATELLITE PRAYER -3.87). HIS NOTES READ OFF HIS ENGINE
+(tools/bohemia_sounds_one_fight_song_notes.js -> records/sounds_nine_12_11/slow_bleed_notes.json: 40 tune, 192 top-tier line, 96 bass,
+his form and key moves). THE SONG (tools/bohemia_sounds_one_fight_song.py render all; index): TOURNIQUET (draft name), physical models
+only, no recording, no noise (NO SAND): a bowed low string (stick-slip, his tune an octave down), struck membranes, a heart (lub, dub), a
+blade dragged on a steel plate (stick-slip through plate modes, never struck), a drone G / A flat / D flat that never resolves under his
+moving bass, his bass on a driven string, a dead clock on their turn; the held bus breathes with the heart; REPO MAN take A's tape.
+Three takes, three levels + hit each, slices/vote/songs/one_fight_song/take_{a,b,c}/ (2.4 MB a take) and A FIGHT previews in
+fight_previews/one_fight_song/: A THE DRUMS, B THE SAW, C THE HEART. L1 -36.95 / L2 -33.35 / L3 ~-25.5 dB on a phone. Against his nine
+(index.json beside.table): C 5.11, A 4.27, B 4.02, SLOW BLEED 3.32; darker (centre 81 vs 91 Hz, -41 to -51 vs -37 dB over 2 kHz).
+SAID OUT LOUD: SLOW BLEED's beat still hits harder by the onset number (6.3 vs our 3.7 to 4.6: its level 3 compressor slams; ours holds
+a drone and a bow under the beat). Nobody's ear is claimed: numbers and the card only. THE TAKE THAT PLAYS: C (the most tense), until his
+pick: set 'his_pick' in slices/vote/songs/one_fight_song/index.json (A, B or C), run the tool's index, then
+tools/bohemia_sounds_the_songs_go_in_patch.py, then node tools/bohemia_cut_the_demo.js.
+IN THE GAME (tools/bohemia_sounds_the_songs_go_in_patch.py, __THE_SONGS_GO_IN__ in the alpha, the demo cut): BOOK.fight (tagged FIGHT,
+never OVERWORLD NIGHT; the fence allows it only while a fight holds it, its pool never has it); its two fight levels and hit held as
+bytes from the first play (1.6 MB), decoded when a fight is coming; fightTurn() at the top of every booked step: the fight coming
+(KILLMUS.threat/nf/coming) and its level in -> on the next bar line MUS.cur = the fight song, MUS.step 0 (its own first bar); the fight
+over -> AFTERSONG's swap, else the street's pick on a bar; its load failing -> BOOK.fight_fallback SLOW BLEED (587(e)).
+engine/bohemia_part_of_town.js: F.fight and the warm defer to SONGBOOK.fightOwns() (a faction song hands the fight to it, one change).
+Boss fights play the same song (587(b) 'may': nothing built).
+GATES: ONE FIGHT SONG 8/0 files + 8/0 computer + 8/0 phone 4x (gates/one_fight_song_gate.js, new; --plant takes the fight out); THE
+SONGS GO IN's book-count leg re-aimed (the fight song is not a road song); THE MAP PLAYS THE PART OF TOWN leg 7 re-aimed to 587 (a faction
+song gives way to the fight song, on its bar). The rest in the build commit.
+VOTE card sounds9-one-fight-song-12-11 (TAB: VOTE; page slices/BOHEMIA_ONE_FIGHT_SONG_12_11_26.html: the three takes and BEFORE, his
+SLOW BLEED as a fight played it; pictures records/target/SOUNDS_NINE_ONE_FIGHT_SONG_12_11_{phone,laptop}.webp), ask sound, A/B/C.
+NEXT (this lane, in order): (1) his pick on the card; (2) if he says it repeats: 64 bars (128 s, BB's tracks run ~5 min), +2.4 MB a
+take; (3) a boss's own song only when asked (587(b)); (4) SOUNDS SEVEN's NEXT below still stands.
+NOTED: the coordinator (rows 1014, 1015, 1020 DONE-BUILT; the BB per-enemy finding), BOSSES (a boss song would be a second 'fight' entry
+keyed by the boss), EYES (hear a fight on his phone), PLUMBER (1.6 MB held from first play; decoded only in a fight).
+PENDING Paolo: nothing blocking (his A/B/C on the card).
+[bb Battle Brothers gives every enemy kind its own battle track, the same one every time; ours gives every ordinary fight one song, his
+SLOW BLEED made darker, from its own first bar.]
+[analog horror: a drone that never resolves under a heart that will not slow down, a blade dragged on steel in a dark room, off the same
+worn tape as his songs; nothing bright, nothing that rings.]
+
 SOUNDS SEVEN (sounds-seven-01gkdyut; the coordinator's 12/7 VAMILY: rule 575 first, then rule 570(c)(e), widened by rule 576; this
 lane's file): 12/7 LATEST -- TWO BUILDS, BOTH ON MAIN, BUILT, NOT YET HEARD BY HIM.
 (1) BUILD 12/7d EVERY BLOW CRIES OUT (rule 575, ask row 1001). Research first: records/BOHEMIA_SOUNDS_SEVEN_EVERY_BLOW_CRIES_OUT_12_7_26.md

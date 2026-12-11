@@ -1,0 +1,198 @@
+{
+ "name": "TOURNIQUET",
+ "take": "C",
+ "take_name": "THE HEART",
+ "remake_of": "SLOW BLEED",
+ "made": "12/11",
+ "rule": [
+  587,
+  207,
+  556
+ ],
+ "tool": "tools/bohemia_sounds_one_fight_song.py",
+ "notes": "records/sounds_nine_12_11/slow_bleed_notes.json",
+ "bars": 32,
+ "steps": 512,
+ "bpm": 120,
+ "key": {
+  "root": 41,
+  "scale": [
+   0,
+   1,
+   5,
+   6,
+   10
+  ]
+ },
+ "form": {
+  "arr": [
+   "A",
+   "B",
+   "B",
+   "A",
+   "C",
+   "B",
+   "D",
+   "B",
+   "A",
+   "B",
+   "C",
+   "A",
+   "D",
+   "D",
+   "B",
+   "A"
+  ],
+  "rt": [
+   0,
+   0,
+   2,
+   0,
+   3,
+   2,
+   0,
+   1,
+   0,
+   2,
+   3,
+   0,
+   1,
+   2,
+   0,
+   0
+  ]
+ },
+ "his_notes_kept": {
+  "tune": 40,
+  "line": 192,
+  "bass": 96
+ },
+ "left_out": [
+  "deadsat (his high ping: no bells, rule 587(c))",
+  "tight (his hat, made metal: the drag)"
+ ],
+ "voices": [
+  "bow (stick-slip, a wooden body)",
+  "drum (a struck membrane)",
+  "heart (lub, dub)",
+  "metal (a blade dragged on steel)",
+  "drone (G, A flat, D flat: never resolves)",
+  "bass (his line, a driven low string)",
+  "tock (their turn, a dead clock)"
+ ],
+ "made_from": "physical models only: no recording, no noise (587(c) made sounds; NO SAND)",
+ "tape": {
+  "wow": 0.0008,
+  "wow_hz": 0.6,
+  "flutter": 0.00025,
+  "flutter_hz": 5.1,
+  "top_hz": 9000,
+  "bump_db": 2.5,
+  "drive": 1.6
+ },
+ "gap": {
+  "target_over_level_1_db": {
+   "2": 3.6,
+   "3": 11.6
+  },
+  "phone_db": [
+   -36.95,
+   -33.35,
+   -25.61
+  ]
+ },
+ "play_gain_db": 0,
+ "levels": [
+  {
+   "level": 1,
+   "file": "slices/vote/songs/one_fight_song/take_c/level_1.mp3",
+   "bytes": 798765,
+   "mp3_md5": "871dd3804a8fd79df3547ce404a2a437",
+   "fit": {
+    "gain_db": -4.09,
+    "limiter_worst_db": 0.0,
+    "limiter_mean_db": 0.0
+   },
+   "audio": {
+    "phone_rms_db": -36.95,
+    "rms_db": -19.74,
+    "peak_db": -10.19,
+    "centre_hz": 103.0,
+    "over_2k_db": -50.31,
+    "over_5k_pct": 0.0,
+    "under_200": 0.91
+   }
+  },
+  {
+   "level": 2,
+   "file": "slices/vote/songs/one_fight_song/take_c/level_2.mp3",
+   "bytes": 798765,
+   "mp3_md5": "820bfa4b77d59eba0746baf4522c1f42",
+   "fit": {
+    "gain_db": -0.99,
+    "limiter_worst_db": 0.0,
+    "limiter_mean_db": 0.0
+   },
+   "audio": {
+    "phone_rms_db": -33.35,
+    "rms_db": -13.86,
+    "peak_db": -6.02,
+    "centre_hz": 84.7,
+    "over_2k_db": -52.49,
+    "over_5k_pct": 0.0,
+    "under_200": 0.947
+   }
+  },
+  {
+   "level": 3,
+   "file": "slices/vote/songs/one_fight_song/take_c/level_3.mp3",
+   "bytes": 798765,
+   "mp3_md5": "f4a1a27ef19336ecea344fa572c06e4d",
+   "fit": {
+    "gain_db": 7.76,
+    "limiter_worst_db": -3.89,
+    "limiter_mean_db": -2.566
+   },
+   "audio": {
+    "phone_rms_db": -25.61,
+    "rms_db": -4.77,
+    "peak_db": -0.83,
+    "centre_hz": 76.9,
+    "over_2k_db": -48.67,
+    "over_5k_pct": 0.0,
+    "under_200": 0.961
+   }
+  }
+ ],
+ "hit": {
+  "file": "slices/vote/songs/one_fight_song/take_c/hit.mp3",
+  "bytes": 30765,
+  "mp3_md5": "807309f391d9081a62c266fdefaff971",
+  "limiter_worst_db": -4.14,
+  "audio": {
+   "phone_rms_db": -30.89,
+   "rms_db": -6.41,
+   "peak_db": -0.84,
+   "centre_hz": 53.3,
+   "over_2k_db": -40.35,
+   "over_5k_pct": 0.0003,
+   "under_200": 0.987
+  }
+ },
+ "a_fight": {
+  "file": "slices/vote/songs/fight_previews/one_fight_song/take_c.mp3",
+  "bytes": 480907,
+  "mp3_md5": "d1d93c842939385f1dec859cc5cdc4e9",
+  "run": {
+   "from_bar": 9,
+   "bars_each": 4,
+   "levels": [
+    1,
+    2,
+    3,
+    2,
+    3
+   ]
+  }
+ }
+}

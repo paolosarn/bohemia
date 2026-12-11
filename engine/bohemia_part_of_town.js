@@ -129,6 +129,9 @@
         return pool[(Math.random() * pool.length) | 0];
       };
       F.fight = function () {
+        /* THE ONE FIGHT SONG (SOUNDS NINE 12/11, rule 587): when the book holds it, the fight is its; the faction song plays on until
+           the fight song comes in on its bar (SONGBOOK's fightTurn), so a fight is one change of song, never two */
+        try { if (W.SONGBOOK && W.SONGBOOK.fightOwns && W.SONGBOOK.fightOwns()) { if (T.now()) note({ fight: 'the one fight song takes it', from: nameOf(G('MUS').cur) }); return; } } catch (e) {}
         if (T.now()) { var c = T.nextFight || T.fightSong(); T.nextFight = null; if (c) { var M = G('MUS'); note({ fight: 'faction song gives way', from: nameOf(M.cur), to: nameOf(c.fi) }); M.cur = c.fi; M.curSlot = c.slot; return; } }
         return fight0.call(F);
       };
@@ -176,10 +179,11 @@
            fight's song is sounding and its recorded levels decode before the first turn */
         /* while a faction song plays on the map, the song a fight would take is chosen now and held ready (SONGBOOK.warm) */
         var B = W.SONGBOOK;
-        if (B && T.now() && !fightOn()) {
+        var owns = false; try { owns = !!(B && B.fightOwns && B.fightOwns()); } catch (e) {}   /* 587: one fight song, nothing to warm */
+        if (B && !owns && T.now() && !fightOn()) {
           if (!T.nextFight) { T.nextFight = T.fightSong(); if (T.nextFight) note({ warm: nameOf(T.nextFight.fi) }); }
           if (T.nextFight) B.warm = [nameOf(T.nextFight.fi)];
-        } else if (B && !T.now() && B.warm && B.warm.length && !fightOn()) { B.warm = []; T.nextFight = null; }
+        } else if (B && (owns || !T.now()) && B.warm && B.warm.length && !fightOn()) { B.warm = []; T.nextFight = null; }
         var ff = W.document.getElementById('fightFrame');
         if (ff && !T.fightSwapped) { T.fightSwapped = true; if (T.now() && F) F.fight(); }
         else if (!ff) T.fightSwapped = false;

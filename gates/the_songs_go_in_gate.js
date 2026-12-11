@@ -122,9 +122,11 @@ function shells(songs) {
       const h = crypto.createHash('md5'); ['level_1', 'level_2', 'level_3'].concat(e.hit === false ? [] : ['hit']).forEach(x => h.update(fs.readFileSync(path.join(SL, S.dir, x + '.mp3'))));
       if (e.v !== h.digest('hex').slice(0, 8) || e.dir !== S.dir) stale.push(S.name);
     }
-    leg(!!B && Object.keys(B.songs).length === WANT && !stale.length && s.includes('<!-- /__THE_SONGS_GO_IN__ -->'),
+    /* the one fight song (SOUNDS NINE 12/11, rule 587) rides in the book as 'fight', never the road's: ONE FIGHT SONG holds it */
+    const road = B ? Object.keys(B.songs).filter(n => !B.songs[n].fight) : [];
+    leg(!!B && road.length === WANT && !stale.length && s.includes('<!-- /__THE_SONGS_GO_IN__ -->'),
       f + ': *** THE SONGS ARE IN THE GAME ***, the block and its book of ' + WANT + ', each song\'s files as they are now',
-      B ? Object.keys(B.songs).length + ' songs' + (stale.length ? '; stale: ' + stale.join(', ') : '') : 'no book');
+      B ? road.length + ' songs' + (B.fight ? ' and the one fight song, ' + B.fight : '') + (stale.length ? '; stale: ' + stale.join(', ') : '') : 'no book');
   }
 }
 

@@ -26545,7 +26545,36 @@
 {"id": "ui-fifteen-all-the-ui-is-a-tape-12-8", "thing": {"paths": ["slices/bohemia_ui_standard.css"], "files": 1, "hash": "1702d021f4e001f3", "at": "12/9"}, "ask": "look", "kind": "screen", "lane": "ui", "made": "12/8", "sha": "00f5c1778", "draft": true, "title": "ALL THE UI IS A VHS TAPE, IN THREE TAKES", "said": "I don't just want the top bar VHS style, I want ALL the UI VHS style", "why": "Every screen wears the tape now: white camera letters, the red REC lamp by the clock, scan lines and the viewfinder's corners; take A is in the game. You see it on every screen: the top bar, the town, the shops, the crew screen, the settings, the phone.", "options": ["A, THE CAMCORDER: keep this one (the tape's black, white letters)", "B, THE VCR'S BLUE MENU: the deck's blue screen behind everything", "C, A COPY OF A COPY: washed green and magenta, heavier lines"], "show": {"how": "image", "src": "../records/target/ui15_vhs_12_8/THE_TAPE_THREE_TAKES.webp",
     "first": "../records/target/vote_first/ui-fifteen-all-the-ui-is-a-tape-12-8.webp",
     "firstAt": [0, 0, 2436, 630]
-   }, "record": "records/BOHEMIA_UI_FIFTEEN_ALL_THE_UI_IS_A_VHS_TAPE_12_8_26.md", "build": "BUILD 12/8a - ALL THE UI IS A VHS TAPE", "takes": {"worn": "A", "files": "slices/bohemia_ui_standard.css"}}
+   }, "record": "records/BOHEMIA_UI_FIFTEEN_ALL_THE_UI_IS_A_VHS_TAPE_12_8_26.md", "build": "BUILD 12/8a - ALL THE UI IS A VHS TAPE", "takes": {"worn": "A", "files": "slices/bohemia_ui_standard.css"}},
+  {
+   "id": "sounds9-one-fight-song-12-11",
+   "thing": {"paths": ["slices/vote/songs/one_fight_song/take_a", "slices/vote/songs/one_fight_song/take_b", "slices/vote/songs/one_fight_song/take_c"], "files": 15, "hash": "fb8071f17bc559b7", "at": "12/11"},
+   "ask": "sound",
+   "kind": "song",
+   "lane": "sounds 9",
+   "sha": "pending",
+   "made": "12/11",
+   "draft": true,
+   "title": "ONE FIGHT SONG: EVERY FIGHT NOW PLAYS THE SAME ONE SONG, YOUR SLOW BLEED MADE DARKER, IN THREE TAKES",
+   "said": "We need one morbid sounding, realistic, like if you don't succeed you're gonna get your limbs chopped off... I don't want no fucking whistles and Christmas sounding bullshit going on in the background.",
+   "why": "Every fight now plays the same one song, TOURNIQUET, your SLOW BLEED made darker with low drums, a heartbeat, metal being dragged and a drone that never settles, and no whistles or bells. You hear it here in the VOTE tab, all three takes and BEFORE, and in every fight in the demo (take C plays until you pick).",
+   "options": [
+    "A, take A: the drums",
+    "B, take B: the saw",
+    "C, take C: the heart"
+   ],
+   "show": {
+    "how": "page",
+    "src": "BOHEMIA_ONE_FIGHT_SONG_12_11_26.html"
+   },
+   "before_after": {
+    "before": "a fight played whatever song you walked in on (on a gang's ground a random one of your road songs), so a fight never sounded like a fight; some of them were the bright ones you killed",
+    "after": "every fight plays TOURNIQUET from its own first bar, on the next bar line after the fight opens (before the board on a computer and a slow phone): your SLOW BLEED's own tune, bass and key, played on a low bowed string over war drums, a heartbeat, a blade dragged on steel and a drone of G and A flat that never resolves; their turn level 2, your turn level 3 with a hit; after the fight another of your songs; nothing recorded, nothing that whistles or rings",
+    "scale": "the card page at a phone upright (390 x 844) and a cheap laptop (1366 x 768): records/target/SOUNDS_NINE_ONE_FIGHT_SONG_12_11_phone.webp, records/target/SOUNDS_NINE_ONE_FIGHT_SONG_12_11_laptop.webp"
+   },
+   "record": "records/BOHEMIA_SOUNDS_NINE_ONE_FIGHT_SONG_12_11_26.md",
+   "build": "BUILD 12/11a - ONE FIGHT SONG: EVERY FIGHT PLAYS TOURNIQUET"
+  }
 ],
  "verdicts": [
   {
