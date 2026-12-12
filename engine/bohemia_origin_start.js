@@ -61,11 +61,22 @@
     return D.loading;
   }
 
-  /* Battle Brothers' talents: three of the eight, 60/30/10 (rules.json talent_star_odds) */
-  function talents(R) {
-    var O = (D.xp && D.xp.talent_star_odds && D.xp.talent_star_odds.value) || { '1': 0.6, '2': 0.3, '3': 0.1 }, pool = STATS.slice(), st = {};
-    for (var s = 0; s < 3; s++) { var k = pool.splice(Math.floor(R() * pool.length), 1)[0], q = R(); st[k] = q < O['1'] ? 1 : q < O['1'] + O['2'] ? 2 : 3; }
-    return st;
+  /* Battle Brothers' talents: three of the eight, 60/30/10 (rules.json talent_star_odds), each pick leaning to the defences by
+     rules.json talent_star_lean (RECRUITS ONE 12/12, VAMILY rule 610). THE ONE ROLL is engine/bohemia_roster.js talents(); the alpha
+     loads this file without the roster, so these lines are its copy, word for word, and gates/the_guard_stars_gate.js holds them equal */
+  var LEAN_DEF = { weights: { melee_defense: 1.22, ranged_defense: 1.22 }, best: { melee_defense: 0.65, ranged_defense: 0.28 } };
+  function lean() { var v = D.xp && D.xp.talent_star_lean && D.xp.talent_star_lean.value; return v && v.weights ? v : LEAN_DEF; }
+  function starPick(u, pool, W) {
+    var w = function (k) { var v = W && W[k]; return v != null && v >= 0 ? +v : 1; }, t = 0, i;
+    for (i = 0; i < pool.length; i++) t += w(pool[i]);
+    var x = u * t; for (i = 0; i < pool.length; i++) { x -= w(pool[i]); if (x < 0) return pool[i]; }
+    return pool[pool.length - 1];
+  }
+  function talents(R, lead) {
+    var O = (D.xp && D.xp.talent_star_odds && D.xp.talent_star_odds.value) || { '1': .6, '2': .3, '3': .1 }, W = lean().weights, pool = STATS.slice(), out = {}, s = 0;
+    if (lead && lead.k && pool.indexOf(lead.k) >= 0) { pool.splice(pool.indexOf(lead.k), 1); out[lead.k] = lead.n | 0 || 1; s = 1; }
+    for (; s < 3; s++) { var k = starPick(R(), pool, W), q = R(); pool.splice(pool.indexOf(k), 1); out[k] = q < O['1'] ? 1 : q < O['1'] + O['2'] ? 2 : 3; }
+    return out;
   }
   /* PERKS TEN (12/10, VAMILY rule 601(b)): the perk points his levels have given, the roster's own count (engine/bohemia_roster.js
      pointsAt: per_level.perk_points a level to 11, then rules.json veteran_level_rules.perk_points_at, one at 12). The alpha loads this
@@ -166,7 +177,7 @@
   /* add (or take, with a negative n) to one count; never under zero; returns the new count */
   function addSupply(k, n) { if (k === 'water') k = 'food'; var s = supplies(); if (!s) return null; s[k] = Math.max(0, (s[k] | 0) + (n | 0)); try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch (e) {} return s[k]; }
   function forget() { try { localStorage.removeItem(KEY); localStorage.removeItem(SKEY); } catch (e) {} }
-  root.BohemiaOriginStart = { KEY: KEY, SKEY: SKEY, load: load, roll: roll, pointsAt: pointsAt, company: company, forget: forget, kept: kept, talents: talents, data: D, STATS: STATS, MEN_FOR: MEN_FOR, placeName: placeName, fold: fold,
+  root.BohemiaOriginStart = { KEY: KEY, SKEY: SKEY, load: load, roll: roll, pointsAt: pointsAt, company: company, forget: forget, kept: kept, talents: talents, lean: lean, LEAN_DEF: LEAN_DEF, data: D, STATS: STATS, MEN_FOR: MEN_FOR, placeName: placeName, fold: fold,
     supplies: supplies, seedSupplies: seedSupplies, addSupply: addSupply };
   /* the data is read as the page comes up, after the door: three small files, nothing in the way of NEW GAME */
   try { if (root.fetch) setTimeout(function () { load(); }, 0); } catch (e) {}

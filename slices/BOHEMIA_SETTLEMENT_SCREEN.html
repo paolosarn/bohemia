@@ -6274,6 +6274,7 @@ function recruitsHere(){
       if(window.BohemiaUniqueName){ r.name = BohemiaUniqueName.unique(r.name, postTaken, {seed: key + ':' + i, look: r.look, sex: r.woman ? 'f' : null}); postTaken[BohemiaUniqueName.key(r.name)] = 1; }
       return r; });
   }
+  if(S.pickKey !== S.postKey && S.recruits && S.recruits.length && ceilReady()){ S.pickKey = S.postKey; hallPick(S.recruits, S.postKey); }   /* __THE_GUARD_STARS__: once a roll, before the first card (the hall waits for the calculator) */
   return (S.recruits||[]).filter(function(r){ return !S.taken[r.id]; });
 }
 var STAT_SHORT = {hp:'HP', fatigue:'FAT', resolve:'RES', initiative:'INI', melee_skill:'MSK', ranged_skill:'RSK', melee_defense:'MDF', ranged_defense:'RDF'};
@@ -6304,15 +6305,34 @@ function hireGun(r){   /* the first gun in his kit, as the fight reads a gun (it
   for(var i = 0; i < kit.length; i++){ var w = kit[i] && BB.weapons && BB.weapons.filter(function(x){ return x.id === kit[i]; })[0]; if(w && gc.indexOf(w['class']) >= 0) return w; }
   return null;
 }
-/* the three stats he is best at: where his roll sits highest in his background's own range; the post's starred stat leads */
+/* his three stars: the post's own star leads (it lifted his roll in that stat), the other two from THE ONE ROLL every door deals
+   (engine/bohemia_roster.js talents(), RECRUITS ONE 12/12, VAMILY rule 610: Battle Brothers' talents are 'completely randomly
+   assigned', leaning to the defences by rules.json talent_star_lean). MEASURED before: the two were the stats where his roll sat
+   highest in his background's range, a tie going to the stat earlier in the list, the defences last, so the hall starred ranged
+   defence on 33.6 men in 100 against the fair 37.5 (records/BOHEMIA_RECRUITS_ONE_THE_GUARD_STARS_12_12_26.md). His roll's own key,
+   the trait's (hireTrait) */
 function hireTalents(r){
   if(r.talents) return r.talents;
-  var gb = window.BohemiaGoodBros && BohemiaGoodBros.byId(r.backgroundId), K = BohemiaGoodBros.STAT_KEYS;
-  var at = function(k){ var g = gb && gb.stats[k]; return g && g[1] > g[0] ? (r.stats[k] - g[0]) / (g[1] - g[0]) : 0; };
-  var rest = K.filter(function(k){ return k !== r.starredStat; }).sort(function(a, b){ return at(b) - at(a) || K.indexOf(a) - K.indexOf(b); });
-  var out = [{k:r.starredStat, n:r.starCount}];
-  rest.slice(0, 2).forEach(function(k, i){ out.push({k:k, n:BohemiaGoodBros.starCountFor((r.refKey || S.place.name) + ':' + r.id + ':' + k + '|star-count-' + (i + 2))}); });
+  var RO = window.BohemiaRoster, key = (r.refKey || S.place.name + ':' + postWeek(buildDay())) + ':' + r.id + ':' + r.backgroundId + ':stars';
+  var st = RO.talents(RO.rngOf(key), {k:r.starredStat, n:r.starCount}), out = [{k:r.starredStat, n:st[r.starredStat]}];
+  Object.keys(st).forEach(function(k){ if(k !== r.starredStat) out.push({k:k, n:st[k]}); });
   return (r.talents = out);
+}
+/* __THE_GUARD_STARS__ (RECRUITS ONE 12/12, VAMILY rule 610: 'especially if they're gonna be the best recruit of the settlement'): one
+   roll of men, once: the man the hall puts on top (BEST, his ceiling; never a rare man, his stars are his own) gets BohemiaRoster.
+   guardPick's second chance at a star in a defence. It only ever moves a star his ceiling never counted, so he stays on top. Run on
+   the post's men before the first card and on each post of the reference roll (ceilRef), so his rank is read among men dealt the
+   same way. key: the roll's own key. */
+function hallPick(men, key){
+  var RO = window.BohemiaRoster, top = null, tv = -Infinity;
+  if(!RO || !RO.guardPick) return null;
+  men.forEach(function(r){ var c = RO.ceiling(ceilMan(r)), v = c ? c.value : -Infinity; if(v > tv){ tv = v; top = r; } });
+  if(!top || top.rare) return null;
+  var tal = hireTalents(top), m = ceilMan(top), mv = RO.guardPick(m, rng(seedOf(key + ':' + top.id + ':guard')), top.starredStat);
+  if(!mv) return null;
+  tal.forEach(function(x){ if(x.k === mv.from){ x.k = mv.to; x.n = mv.n; } });
+  delete top.ceil; delete top.kit; mv.before = tv; top.guard = mv;
+  return mv;
 }
 function hireFigure(r, gun){
   var W = 96, H = 120, k = Math.max(1, Math.round(window.devicePixelRatio || 1));
@@ -6419,7 +6439,9 @@ var CEIL_REF = null;
 function ceilRef(){
   if(CEIL_REF) return CEIL_REF; if(!ceilReady()) return null;
   var sh = BohemiaRoster.data.ceiling && BohemiaRoster.data.ceiling.shown, n = +(sh && sh.value && sh.value.sample_posts) || 400, out = [];
-  for(var p = 0; p < n; p++) BohemiaGoodBros.sixAtThePost('THE POSTS ROLL:' + p).forEach(function(r, i){ r.id = 'ref' + i; r.refKey = 'THE POSTS ROLL:' + p; out.push(BohemiaRoster.ceiling(ceilMan(r)).value); });
+  for(var p = 0; p < n; p++){ var six = BohemiaGoodBros.sixAtThePost('THE POSTS ROLL:' + p);
+    six.forEach(function(r, i){ r.id = 'ref' + i; r.refKey = 'THE POSTS ROLL:' + p; }); hallPick(six, 'THE POSTS ROLL:' + p);   /* __THE_GUARD_STARS__: the reference posts dealt as the hall deals */
+    six.forEach(function(r){ out.push(BohemiaRoster.ceiling(ceilMan(r)).value); }); }
   return (CEIL_REF = out.sort(function(a, b){ return a - b; }));
 }
 function hireCeil(r){

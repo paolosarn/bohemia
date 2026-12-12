@@ -76,11 +76,19 @@
     return 3;
   }
 
-  function starredStatFor(key) {
-    var idx = Math.floor(unit(key) * STAT_KEYS.length);
-    if (idx >= STAT_KEYS.length) idx = STAT_KEYS.length - 1;
-    return STAT_KEYS[idx];
+  // THE GUARD STARS (RECRUITS ONE 12/12, VAMILY rule 610: 'a 10 or 15% increase in people that have stars in their ranged defense
+  // and melee defense'): the post's own star leans to the defences like every other door's roll (engine/bohemia_roster.js
+  // talents(), THE ONE ROLL, which the hall calls for his other two). STAR_LEAN is rules.json experience.talent_star_lean's
+  // weights and starPick the roster's own lines, word for word; gates/the_guard_stars_gate.js holds both equal. This file reads
+  // no table (it is pure, the same post the same men before anything loads), so the numbers are built in.
+  var STAR_LEAN = { melee_defense: 1.22, ranged_defense: 1.22 };
+  function starPick(u, pool, W) {
+    var w = function (k) { var v = W && W[k]; return v != null && v >= 0 ? +v : 1; }, t = 0, i;
+    for (i = 0; i < pool.length; i++) t += w(pool[i]);
+    var x = u * t; for (i = 0; i < pool.length; i++) { x -= w(pool[i]); if (x < 0) return pool[i]; }
+    return pool[pool.length - 1];
   }
+  function starredStatFor(key) { return starPick(unit(key), STAT_KEYS, STAR_LEAN); }
 
   function rollInt(min, max, key) { return min + Math.round(unit(key) * (max - min)); }
 
@@ -123,7 +131,7 @@
   }
 
   var API = { CANDIDATES: CANDIDATES, STAT_KEYS: STAT_KEYS, byId: byId,
-    starCountFor: starCountFor, starredStatFor: starredStatFor, rollInt: rollInt,
+    starCountFor: starCountFor, starredStatFor: starredStatFor, starPick: starPick, STAR_LEAN: STAR_LEAN, rollInt: rollInt,
     generate: generate, sixAtThePost: sixAtThePost };
   if (HASREQ) module.exports = API;
   root.BohemiaGoodBros = API;

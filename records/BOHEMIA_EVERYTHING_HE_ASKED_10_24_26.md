@@ -1099,7 +1099,7 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1066 | 'there's so many things that are missing naturally and organically from Battle Brothers... look into what features were missing' | 614 | COORDINATOR, GROK | IN FLIGHT (Grok) |
 | 1067 | 'A lot of the text is like old text, watch out for elements that are part of past UI updates' | 607(b) | UI | IN FLIGHT (UI SIXTEEN) |
 | 1068 | 'if you have data to show just have some VHS horseshit behind it at a low opacity... minimalistic' | 607(b) | UI | IN FLIGHT (UI SIXTEEN) |
-| 1069 | 'a 10 or 15% increase in people that have stars in their ranged defense and melee defense, especially the best recruit of the settlement' | 610 | RECRUITS | IN FLIGHT (RECRUITS ONE) |
+| 1069 | 'a 10 or 15% increase in people that have stars in their ranged defense and melee defense, especially the best recruit of the settlement' | 610 | RECRUITS | BUILT, NOT YET SEEN (BUILD 12/12b - THE GUARD STARS: one star roll at every door, a defence star 12.7% likelier for every recruit, the hall's best man melee defence 52 -> 67 and ranged defence 26 -> 38 in 100, three stars a man; records/BOHEMIA_RECRUITS_ONE_THE_GUARD_STARS_12_12_26.md; gate THE GUARD STARS) |
 | 1070 | 'new men new stock new jobs, just say that altogether... that's a lot of writing to display on the map' | 608(b) | WORLD | IN FLIGHT (WORLD THIRTY-TWO) |
 | 1071 | 'The settlement building is so ass... people still have color on them... night vision at night... things I can get upgraded over time' | 611 | HOME BASE | IN FLIGHT (HOME BASE TEN) |
 | 1072 | 'It's really hard to keep track of the next boss that I can kill... another button that can help us track all of these things' | 613 | WORLD | IN FLIGHT (WORLD THIRTY-TWO) |

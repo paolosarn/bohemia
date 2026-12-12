@@ -84,7 +84,11 @@ function engine() {
   const seedF = str => { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
   const rngF = s => { let x = s >>> 0 || 1; return () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return ((x >>> 0) % 100000) / 100000; }; };
   const RR = rngF(seedF((def.name || 'man') + ':1')); STATS.forEach(() => RR());
-  const pool = STATS.slice(), old = {}; for (let s = 0; s < 3; s++) { const k = pool.splice(Math.floor(RR() * pool.length), 1)[0], q = RR(); old[k] = q < odds['1'] ? 1 : q < odds['1'] + odds['2'] ? 2 : 3; }
+  /* RE-AIMED 12/12 (RECRUITS ONE, VAMILY rule 610): each pick is weighed by rules.json talent_star_lean (the defences a little over
+     one); with every weight one it is the old Math.floor(R() * pool.length) exactly */
+  const LW = (rules.experience.talent_star_lean || { value: { weights: {} } }).value.weights || {}, wOf = k => (LW[k] != null && LW[k] >= 0 ? +LW[k] : 1);
+  const pickW = (u, pool) => { let x = u * pool.reduce((a, k) => a + wOf(k), 0); for (const k of pool) { x -= wOf(k); if (x < 0) return k; } return pool[pool.length - 1]; };
+  const pool = STATS.slice(), old = {}; for (let s = 0; s < 3; s++) { const k = pickW(RR(), pool), q = RR(); pool.splice(pool.indexOf(k), 1); old[k] = q < odds['1'] ? 1 : q < odds['1'] + odds['2'] ? 2 : 3; }
   ok('E2 THE ONE TALENT ROLL: always three stats, ' + (odds['1'] * 100) + '/' + (odds['2'] * 100) + '/' + (odds['3'] * 100) + ' over ' + N + ' men (roster ' + a.p.map(x => (x * 100).toFixed(1)).join('/') + ', the origin door ' + b.p.map(x => (x * 100).toFixed(1)).join('/') + '); a crew man seeded the same three as before',
     a.three === N && b.three === N && near(a) && near(b) && JSON.stringify(man.stars) === JSON.stringify(old), JSON.stringify(man.stars) + ' vs ' + JSON.stringify(old));
   /* E3 */

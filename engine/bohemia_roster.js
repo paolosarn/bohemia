@@ -187,11 +187,51 @@
      (rule 531(b)). THE ONE ROLL every door that makes a man without stars of its own calls (the crew's own men here, a man who
      joins on the road: slices/bohemia_road_events.js; an old road man mended once: engine/bohemia_hire_lock.js repair()). R: a
      function giving [0, 1). MEASURED 12/6 in play: a road man came with none and climbed on the no-star column for life. ==== */
-  function talents(R) {
-    var O = (D.xp && D.xp.talent_star_odds && D.xp.talent_star_odds.value) || { '1': .6, '2': .3, '3': .1 }, pool = STATS.slice(), out = {};
-    for (var s = 0; s < 3; s++) { var k = pool.splice(Math.floor(R() * pool.length), 1)[0], q = R(); out[k] = q < O['1'] ? 1 : q < O['1'] + O['2'] ? 2 : 3; }
+  /* ==== THE GUARD STARS (RECRUITS ONE, 12/12; VAMILY rule 610, Paolo: 'when I'm recruiting people, I wanna see like a 10 or 15%
+     increase in people that have stars in their ranged defense and melee defense category, especially if they're gonna be the best
+     recruit of the settlement'; records/BOHEMIA_RECRUITS_ONE_THE_GUARD_STARS_12_12_26.md). THE ONE ROLL: every door that deals a man
+     his three talents calls talents() (the crew's own men here, the road's joiner, an old road man mended, the hall's post with its
+     own lead star; the origin door holds a copy of these lines, gates/the_guard_stars_gate.js holds them equal). Battle Brothers deals
+     three of the eight 'completely randomly'; ours leans: each pick is weighed by rules.json experience.talent_star_lean weights (a
+     defence a little over one, every other stat one), so a star lands in melee or ranged defence about an eighth more often and every
+     other stat keeps nearly its old share. The count is still 60/30/10. lead: a star the door already dealt ({k, n}, the hall's post),
+     kept, the other two rolled beside it. The same numbers are built in (LEAN_DEF) for a page that has not read the table yet. ==== */
+  var LEAN_DEF = { weights: { melee_defense: 1.22, ranged_defense: 1.22 }, best: { melee_defense: 0.65, ranged_defense: 0.28 } };
+  function lean() { var v = D.xp && D.xp.talent_star_lean && D.xp.talent_star_lean.value; return v && v.weights ? v : LEAN_DEF; }
+  function starPick(u, pool, W) {
+    var w = function (k) { var v = W && W[k]; return v != null && v >= 0 ? +v : 1; }, t = 0, i;
+    for (i = 0; i < pool.length; i++) t += w(pool[i]);
+    var x = u * t; for (i = 0; i < pool.length; i++) { x -= w(pool[i]); if (x < 0) return pool[i]; }
+    return pool[pool.length - 1];
+  }
+  function talents(R, lead) {
+    var O = (D.xp && D.xp.talent_star_odds && D.xp.talent_star_odds.value) || { '1': .6, '2': .3, '3': .1 }, W = lean().weights, pool = STATS.slice(), out = {}, s = 0;
+    if (lead && lead.k && pool.indexOf(lead.k) >= 0) { pool.splice(pool.indexOf(lead.k), 1); out[lead.k] = lead.n | 0 || 1; s = 1; }
+    for (; s < 3; s++) { var k = starPick(R(), pool, W), q = R(); pool.splice(pool.indexOf(k), 1); out[k] = q < O['1'] ? 1 : q < O['1'] + O['2'] ? 2 : 3; }
     return out;
   }
+  /* THE TOWN'S BEST MAN GETS A SECOND CHANCE AT A GUARD STAR (rule 610, 'especially if they're gonna be the best recruit of the
+     settlement'). man: {stats, stars, level}, the man the hall puts on top (its best ceiling); keep: a stat whose star stays put
+     (the post's own lead star, which lifted his roll). For each defence he has no star in, melee first, at that defence's chance
+     (talent_star_lean best: {melee_defense, ranged_defense}), one of his stars on a stat his kind's ceiling never counts (never a
+     defence, never keep) moves there, its count kept; one move at most. Three stars still, and his ceiling never falls (the stat
+     it left counted nothing for his kind), so he stays on top. Returns {from, to, n} or null. The hall calls it once a roll of men,
+     before any card is drawn, and the same way for its reference roll. */
+  function guardPick(man, R, keep) {
+    var b = lean().best || {}, st = man && man.stars, G = ['melee_defense', 'ranged_defense'];
+    if (!st) return null;
+    var lacks = G.filter(function (k) { return !((st[k] | 0) > 0) && +b[k] > 0; });
+    if (!lacks.length) return null;   /* a star in each defence already (or no chance at all): nothing moves */
+    var plan = planFor(ceiling(man).kind), from = STATS.filter(function (k) { return (st[k] | 0) > 0 && k !== keep && G.indexOf(k) < 0 && plan.indexOf(k) < 0; });
+    if (!from.length) return null;
+    for (var i = 0; i < lacks.length; i++) if (R() < +b[lacks[i]]) {
+      var f = from[Math.floor(R() * from.length)], to = lacks[i], n = st[f];
+      delete st[f]; st[to] = n;
+      return { from: f, to: to, n: n };
+    }
+    return null;
+  }
+  /* ==== end THE GUARD STARS ==== */
   /* A BODY OF HIS OWN for a man who joins with none (PERKS SEVEN 12/6; MEASURED in play: a road man came with no look, the crew
      screen lent him a crew man's body by his place in the list, the company's hand-over carried that body and the kept record
      none, so the name fixer (engine/bohemia_unique_name.js, a man's id is his look) read him as two men and renamed him on EVERY
@@ -690,7 +730,7 @@
     return out;
   }
   /* ==== end __THE_SHOP_SAYS_WHAT_IT_DOES__ ==== */
-  var API = { talents: talents, rollRange: rollRange, freshLook: freshLook, rngOf: function (s) { return rng(seed(String(s))); }, load: load, ceiling: ceiling, worthOf: worthOf, planFor: planFor, ceilWeight: ceilWeight, rankIn: rankIn, levelUp: levelUp, armOf: armOf, nameFor: nameFor, MEN_FOR: MEN_FOR, worn: worn, wearing: wearing, weightClass: weightClass, fightWeapon: fightWeapon, rowOf: rowOf, ownName: ownName, armLine: armLine, xpFor: xpFor, levelOf: levelOf, grant: grant, pointsFor: pointsFor, pointsAt: pointsAt, extraOf: extraOf, grantPoint: grantPoint, loadXp: loadXp, EXTRA: EXTRA, raise: raise, STAT_KEY: STAT_KEY, perkChoices: perkChoices, takePerk: takePerk, perkName: perkName, perkTree: perkTree, undoPerk: undoPerk, undoWhy: undoWhy, punchPrice: punchPrice, punchOut: punchOut, punchable: punchable, giftsOf: giftsOf, spentOf: spentOf, takenOf: takenOf, mapDay: mapDay, TAKEN: TAKEN, company: company, bagKeys: bagKeys, implantPerks: implantPerks, implantLines: implantLines, fitImplant: fitImplant, partsOf: partsOf, data: D, STATS: STATS, STAT_NAME: STAT_NAME, manOf: manOf, startingCrew: startingCrew, itemOf: itemOf,
+  var API = { talents: talents, lean: lean, starPick: starPick, guardPick: guardPick, LEAN_DEF: LEAN_DEF, rollRange: rollRange, freshLook: freshLook, rngOf: function (s) { return rng(seed(String(s))); }, load: load, ceiling: ceiling, worthOf: worthOf, planFor: planFor, ceilWeight: ceilWeight, rankIn: rankIn, levelUp: levelUp, armOf: armOf, nameFor: nameFor, MEN_FOR: MEN_FOR, worn: worn, wearing: wearing, weightClass: weightClass, fightWeapon: fightWeapon, rowOf: rowOf, ownName: ownName, armLine: armLine, xpFor: xpFor, levelOf: levelOf, grant: grant, pointsFor: pointsFor, pointsAt: pointsAt, extraOf: extraOf, grantPoint: grantPoint, loadXp: loadXp, EXTRA: EXTRA, raise: raise, STAT_KEY: STAT_KEY, perkChoices: perkChoices, takePerk: takePerk, perkName: perkName, perkTree: perkTree, undoPerk: undoPerk, undoWhy: undoWhy, punchPrice: punchPrice, punchOut: punchOut, punchable: punchable, giftsOf: giftsOf, spentOf: spentOf, takenOf: takenOf, mapDay: mapDay, TAKEN: TAKEN, company: company, bagKeys: bagKeys, implantPerks: implantPerks, implantLines: implantLines, fitImplant: fitImplant, partsOf: partsOf, data: D, STATS: STATS, STAT_NAME: STAT_NAME, manOf: manOf, startingCrew: startingCrew, itemOf: itemOf,
     PAIN_POOL: PAIN_POOL, bgName: bgName, classWord: classWord, weaponName: weaponName, slotFor: slotFor, sheetSrc: sheetSrc, handsOf: handsOf, twoHanded: twoHanded, FRAME: 112, FACE: { x: 1568, y: 0, s: 64 }, SLOTS_PER_ROW: 9 };
   root.BohemiaRoster = API;
 })(typeof window !== 'undefined' ? window : this);
