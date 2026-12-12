@@ -7138,7 +7138,7 @@ function openB(k, line){
         cl.appendChild(document.createTextNode(TK.clock.text)); body.appendChild(cl); } }catch(e){}
     try{ if(window.BohemiaBoardShelf && BohemiaBoardShelf.seen && bh.length) BohemiaBoardShelf.seen(S.place.name, bh.map(function(o){ return o.id; }), buildDay()); }catch(e){}   /* __A_READ_BOARD_STAYS_READ__ (JOBS 11/14, row 610): what he reads here is the board until its time is up */
     var sl = document.createElement('div'); sl.className = 'slots';
-    sl.textContent = 'Held: '+S.held.length+' of '+SLOTS+' contracts. They show on your map.';   /* EYES [eyes: the phone line] (rule 150): the phone shows the city's two best-paying jobs (rule 148); a held job is the map's plate */
+    sl.textContent = 'Held: '+S.held.length+' of '+SLOTS+' contracts.';   /* UI SIXTEEN 12/12 (rule 607, 'old text'): 'They show on your map.' taught the map by text; the held jobs say it there themselves */   /* EYES [eyes: the phone line] (rule 150): the phone shows the city's two best-paying jobs (rule 148); a held job is the map's plate */
     body.appendChild(acts); body.appendChild(sl); return show();
   }
   else if(k==='stall'){ stallSheet(k, body, acts, line); }   /* __SELL_AT_THE_STALL__: buy and sell side by side, one tap lights, two do it */

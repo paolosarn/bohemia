@@ -35,9 +35,9 @@ const ga = (std.match(/--u-ghost-a:\s*([\d.]+)/) || [])[1];
 ok('S1 THE STANDARD carries THE GHOST and THE KEY (--u-key, --u-key-s, --u-tape-ghost, --u-ghost-a ' + ga + ' in .20 to .40, --u-tape-keyghost, .u-hit); the kit\'s board_plain is the ghost; the sweep layer planted',
   /--u-key:\s*calc\(32px/.test(std) && /--u-key-s:/.test(std) && /--u-tape-ghost:/.test(std) && ga && +ga >= 0.2 && +ga <= 0.4 && /--u-tape-keyghost:/.test(std) && /\.u-hit::after/.test(std)
   && /board_plain: \['ghost', 'ghost-edge', 1\]/.test(mat) && /function tbFit\(root\)/.test(mat) && /dressU16\(\)/.test(mat));
-const OLD = ['Tap a price to see it. Tap it twice', 'Tap a piece to see it on your men'];
+const OLD = ['Tap a price to see it. Tap it twice', 'Tap a piece to see it on your men', "contracts. They show on your map."];
 const old = OLD.filter(w => town.indexOf(w) >= 0);
-ok('S2 NO OLD WORDS on the town\'s sheets (' + OLD.length + ' lines that taught a screen by text, gone from the code)', !old.length, old.join(' | '));
+ok('S2 NO OLD WORDS on the town\'s sheets (' + OLD.length + ' lines that taught a screen by text, gone from the code: the stall\'s, the smith\'s, the board\'s)', !old.length, old.join(' | '));
 if (STATIC) { console.log(fails ? 'RED ' + fails : 'GREEN'); process.exit(fails ? 1 : 0); }
 
 /* ---------------- ON THE REAL GLASS ---------------- */

@@ -140,3 +140,26 @@ module' main's, R4 main's: mine moved phone off 220 -> 200, under 22, short 2 ->
 a press is the drawing and its ring); SETTINGS IN OUR MATERIALS 9/6, the six main carries (its THUMB leg RE-AIMED to the press; the sun
 label 2.99 on main -> 3.9); ONE HUD EVERYWHERE 57/5 = main's 57/5 (a first run on mine missed one leg by timing, the rerun matched);
 THE CLOCK UP TOP 22/0; DEMO BUILD 25/0; PAGES PUBLISH 31/0. THE TOP IS ONLY RESOURCES 65/2: its road fight, red the same on main.
+
+## 7. BUILD 12/12f: EVERY SIZE FITS, THE TREE A SLIP, NO OLD WORDS
+- THE MEASURE WAS WRONG AT THE LARGER SIZES, MINE (said plainly): the sweep read a zoomed box's client size in its own pixels and its
+  words on the glass, so at LARGE and LARGEST it counted the right tenth of every zoomed screen as cut. Fixed (tools/bohemia_ui_sixteen_sweep.js:
+  a box's client sizes times its zoom). Counted right, what was really wrong at LARGEST was THE SETTINGS IN THE NOTCH: the card fitted
+  itself to the whole height (slices/bohemia_ui_no_scroll.js settingsCard's sized()), so SETTINGS stood under the island and GAME on the
+  home bar. Now the card takes what the safe area leaves (the wrap's own padding).
+- THE CREW SCREEN: the perk tree (the widest paper left on the glass) is a slip on the ghost, the same turn as the town's rows; on a phone
+  its head says the company and the points only (the struck-out office's name was cut and drawn over '1 POINT TO SPEND'); the phone's
+  DONE the small amber key (32, pressed by 44); the phone's LEAVE in a town the dark key, not the bone tin.
+- OLD WORDS: the board's 'They show on your map.' (Held: N of M stays, drawn as its slabs); S2 holds all three out.
+- THE COUNT, every screen of the sample (the town at rest, the hall, the board, the stall, the bar, the smith, the kennel, the lot, the
+  settings), SMALL and LARGEST, upright with the island's safe area and on its side: CUT 0, OFF 0, OVER 0, FAT 0, the clock 24/24. The
+  ratchet frozen at zero (two of slack for the town's walking people).
+- PICTURES: records/target/ui16_sweep_12_12/BUILD_F_PHONE.webp (the crew screen, the settings at LARGEST, the board; BEFORE on top).
+- GATES: THE SWEEP GREEN at zero; ALL THE UI IS A TAPE 43/0; THE STANDARD 13/3, the same three as main (S3 1046 on main and on mine);
+  SETTINGS IN OUR MATERIALS 9/6, main's six; THE PHONE 258/10, every red the same on main (the fight's strip, RELOAD's size, the settings
+  icon's hit test: main 214/10 with its walk not finishing); DEMO BUILD 25/0; PAGES PUBLISH 31/0. RE-AIMED: THE ROSTER AND POSTS LOOK
+  (on the quarantine) reads the tree's ink through the turn and its ground as dark.
+- FOR THE COORDINATOR (not mine this round, rule 607(c)): the map's band line ('ANARCHISTS CAME THROUGH HERE JUST NOW. A PATROL, AND THEY
+  ARE CLOSE.') stands in a dark box mid-glass on the map (WORLD's); the camp opened on HEAL shows DESI's map hint ('Tap anywhere on the
+  map and we walk there') over a town picture, a hint in the wrong place (whoever owns the hints); the phone's RELATIONS page words are
+  6.5 to 8.5 px (UI LEAD ONE's note, still open; the phone's own pages).

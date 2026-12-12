@@ -51,14 +51,16 @@ const FIT = (o) => {
        the glass: it is below, a finger away. Only a box that HIDES what spills (hidden, clip) cuts a word */
     let away = false;
     for (let a = w.e.parentElement; a && a !== document.body && a.nodeType === 1; a = a.parentElement) { const s = getComputedStyle(a);
-      if (/(auto|scroll)/.test(s.overflowY + ' ' + s.overflowX) && (a.scrollHeight > a.clientHeight + 1 || a.scrollWidth > a.clientWidth + 1)) { const b = a.getBoundingClientRect();
-        if (w.r.bottom > b.top + a.clientTop + a.clientHeight + 1 || w.r.top < b.top - 1 || w.r.right > b.left + a.clientWidth + 1 || w.r.left < b.left - 1) away = true; break; } }
+      if (/(auto|scroll)/.test(s.overflowY + ' ' + s.overflowX) && (a.scrollHeight > a.clientHeight + 1 || a.scrollWidth > a.clientWidth + 1)) { const b = a.getBoundingClientRect(), zk = a.offsetWidth > 0 ? b.width / a.offsetWidth : 1;
+        if (w.r.bottom > b.top + (a.clientTop + a.clientHeight) * zk + 1 || w.r.top < b.top - 1 || w.r.right > b.left + a.clientWidth * zk + 1 || w.r.left < b.left - 1) away = true; break; } }
     if (away) continue;
     /* CUT: a box between the word and the page that hides what spills, and the word's line past it */
     let cut = null;
     for (let a = w.e; a && a !== document.body && a.nodeType === 1; a = a.parentElement) {
       const s = getComputedStyle(a); const hid = /(hidden|clip)/.test(s.overflowX + ' ' + s.overflowY); if (!hid) continue;
-      const b = a.getBoundingClientRect(); const bl = b.left + a.clientLeft, bt = b.top + a.clientTop, br = bl + a.clientWidth, bb = bt + a.clientHeight;
+      /* a box drawn larger by CSS zoom (the UI SIZE) keeps its client sizes in its own pixels: read them on the glass */
+      const b = a.getBoundingClientRect(), zk = a.offsetWidth > 0 ? b.width / a.offsetWidth : 1;
+      const bl = b.left + a.clientLeft * zk, bt = b.top + a.clientTop * zk, br = bl + a.clientWidth * zk, bb = bt + a.clientHeight * zk;
       const hx = /(hidden|clip)/.test(s.overflowX), hy = /(hidden|clip)/.test(s.overflowY);
       const spillX = hx && (w.r.right > br + 1.5 || w.r.left < bl - 1.5), spillY = hy && (w.r.bottom > bb + 2 || w.r.top < bt - 2);
       if (spillX || spillY) { cut = { by: nm(a), how: spillX ? 'side' : 'foot' }; break; }

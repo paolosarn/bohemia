@@ -171,10 +171,14 @@ async function roster(profile) {
            the perks are his tree on STATS, every one a small square with its picture on the county form, the words in the said line on the first
            tap; what is read on the form are its words (the row names, the form's head), each on the paper */
         const sq = [...document.querySelectorAll('#ptree .pk')].filter(b => b.getBoundingClientRect().height > 0).map(b => { const r = b.getBoundingClientRect(), im = b.querySelector('img'); return { t: b.dataset.perk, w: r.width, h: r.height, pic: !!im && im.complete && im.naturalWidth > 0 }; });
-        const words = [...document.querySelectorAll('#ptree .prow>i, #ptree .phd b, #ptree .phd em')].filter(e => e.getBoundingClientRect().height > 0).slice(0, 6).map(e => ({ t: e.textContent, ink: getComputedStyle(e).color, box: tb(e) }));
+        const words = [...document.querySelectorAll('#ptree .prow>i, #ptree .phd b, #ptree .phd em')].filter(e => e.getBoundingClientRect().height > 0).slice(0, 6).map(e => {   /* RE-AIMED 12/12 (UI SIXTEEN, rule 607): the tree is turned like a negative (filter invert + hue-rotate 180): the ink on the glass is the turned ink */
+          let ink = getComputedStyle(e).color;
+          for (let a = e; a && a.nodeType === 1; a = a.parentElement) if (/invert\(1\)/.test(getComputedStyle(a).filter)) { const c = ink.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number).map(v => 255 - v), M = [[-0.574, 1.43, 0.144], [0.426, 0.43, 0.144], [0.426, 1.43, -0.856]];
+            ink = 'rgb(' + M.map(r => Math.max(0, Math.min(255, Math.round(r[0] * c[0] + r[1] * c[1] + r[2] * c[2])))).join(', ') + ')'; }
+          return { t: e.textContent, ink, box: tb(e) }; });
         return { sq, words }; });
       ok('  a real finger opens his tree: all 51 perks small squares with their pictures, none bigger than 30 points (rule 543)', pl.sq.length === 51 && pl.sq.every(b => b.pic && b.h <= 30 && b.w <= 30), pl.sq.length + ' perks: ' + pl.sq.slice(0, 3).map(b => b.t + ' ' + Math.round(b.w)).join(', '));
-      const c2 = cPick.concat(await contrasts(p, [].concat(pl.words.map((w, i) => ({ k: 'the form ' + i + ' ' + w.t.slice(0, 12), box: w.box, ink: w.ink, dark: false })))));
+      const c2 = cPick.concat(await contrasts(p, [].concat(pl.words.map((w, i) => ({ k: 'the form ' + i + ' ' + w.t.slice(0, 12), box: w.box, ink: w.ink, dark: true })))));
       ok('  and the pick\'s and the tree\'s words pass 4.5 to 1 plain and in the sun', passes(c2), worst(c2));
     } else { ok('  a real finger opens the perks', false, 'no pick'); ok('  and the words pass', false); }
     ok('  no page error', !(d.errs && d.errs.length), (d.errs || []).slice(0, 2).join(' | '));

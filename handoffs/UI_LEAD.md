@@ -6,8 +6,9 @@
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 565, 556, 542, 512, 146(e), 127(b), 495), then continue
 # from the newest block below. THE STANDARD is slices/bohemia_ui_standard.css; the record records/BOHEMIA_UI_LEAD_ONE_THE_STANDARD_12_6_26.md.
 
-UI SIXTEEN (session_01GKDyuuuHqJooniCgxnwf6p): 12/12 LATEST -- [the sweep] VAMILY rule 607. BUILD 12/12e SHIPPED (THE CLOCK FITS, THE TAPE
-SEE-THROUGH, THE KEYS SMALL). Research records/BOHEMIA_UI_SIXTEEN_THE_SWEEP_12_12_26.md (f131266d7, first), its s5 is the whole list of what
+UI SIXTEEN (session_01GKDyuuuHqJooniCgxnwf6p): 12/12 LATEST -- [the sweep] VAMILY rule 607. BUILDS 12/12e (THE CLOCK FITS, THE TAPE
+SEE-THROUGH, THE KEYS SMALL, 11eabceb1, deployed) and 12/12f (EVERY SIZE FITS, THE TREE A SLIP, NO OLD WORDS) SHIPPED. The sweep's sample
+(the town, every building, the settings; SMALL and LARGEST; upright with the island and on its side) now reads CUT 0, OFF 0, OVER 0, FAT 0. Research records/BOHEMIA_UI_SIXTEEN_THE_SWEEP_12_12_26.md (f131266d7, first), its s5 is the whole list of what
 was wrong, its s6 the build. WHAT IS LIVE, each with its file:
 - THE GHOST and THE KEY in THE STANDARD (slices/bohemia_ui_standard.css): --u-tape-ghost (--u-ghost-a .40, his 20 to 40), --u-tape-ghost-bar,
   --u-tape-slip, --u-tape-keyghost, --u-osd-halo, --u-key 32 / --u-key-s 26 drawn, --u-hit 44 pressed (.u-ghost, .u-key, .u-hit).
@@ -22,12 +23,15 @@ was wrong, its s6 the build. WHAT IS LIVE, each with its file:
   planted); R2 keys drawn <= THE KEY x size and pressed by 44; R3 cut/off/over only shrink (gates/BOHEMIA_UI_SIXTEEN_RATCHET.json, +2 slack).
 RE-AIMED to rule 607 (rule 495(a)): ALL THE UI IS A TAPE (R1 pane may be bare, R3's plant, R4 ink through a turned row, beside each line);
 THE STANDARD (S2 the key, R4 presses = drawing + ring); SETTINGS IN OUR MATERIALS (THUMB = the press).
-NEXT for this lane, in order (the list is the record's s5):
-(1) THE HALL CUTS ITS MEN (10 words SMALL, 33 LARGEST; on its side the last row past the glass): the hall's rows at LARGE/LARGEST and sideways.
-(2) THE CREW SCREEN: the header 'CLARK COUNTY WORKFORCE OFFICE · SKILLS' cut and over '1 POINT TO SPEND'; the cream perk tree plate to the
-    ghost; DONE.
-(3) THE PHONE: RELATIONS cuts its words (CUT 8 every size); the dock's PLAY/HEAL 50 tiles and its keys to THE KEY.
-(4) The map's pack line past the glass on its side (the town's frame).
+DONE IN 12/12f: the hall (its list MOVES by rule 558: its rows below the edge are a finger away, not cut; the sweep's first count was
+wrong there and at every zoomed size, fixed), the settings in the notch at LARGEST (sized() takes the safe area), the crew screen's tree
+a slip and its head, the phone's DONE and LEAVE, the board's old line.
+NEXT for the heir, in order:
+(1) THE PHONE'S OWN PAGES: RELATIONS' words 6.5 to 8.5 px (UI LEAD ONE's (1), still open), and the dock's PLAY/HEAL 50 tiles (the phone is
+    drawn to fixed pixels: .bptwo top:116px; resize the dock as one piece, never a tile alone).
+(2) The sweep reaches the camp, a road event's card, the spoils and the level-up (it does not yet: the walk's camp opens over a town
+    picture, and no road event came while it walked); add them to the gate's R3 sample.
+(3) The roster's own #done ink (THE ROSTER AND POSTS LOOK, on the quarantine, reads it as dark ink on a light ground).
 [bb Battle Brothers: the world map's top is one thin strip of small numbers; the screens are small cells and slim keys on a parchment that lets the map be felt]
 [analog horror: the camera's letters were never on a box; the picture was always behind them]
 UI LEAD ONE (ui-lead-one-01gkdyut, session_01GKDyutgmjUhikeok68GW35): 12/6 LATEST -- [the standard] TWO BUILDS, BUILT, NOT YET SEEN BY HIM.

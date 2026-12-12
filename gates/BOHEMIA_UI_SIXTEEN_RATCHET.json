@@ -1,8 +1,8 @@
 {
- "written": "2026-12-12T19:23:50.571Z",
+ "written": "2026-12-12T19:40:39.649Z",
  "tot": {
-  "cut": 47,
-  "off": 7,
+  "cut": 0,
+  "off": 0,
   "over": 0
  },
  "stops": {
@@ -57,17 +57,17 @@
    "over": 0
   },
   "up LARGEST hall": {
-   "cut": 4,
+   "cut": 0,
    "off": 0,
    "over": 0
   },
   "up LARGEST board": {
-   "cut": 1,
+   "cut": 0,
    "off": 0,
    "over": 0
   },
   "up LARGEST stall": {
-   "cut": 1,
+   "cut": 0,
    "off": 0,
    "over": 0
   },
@@ -77,7 +77,7 @@
    "over": 0
   },
   "up LARGEST smith": {
-   "cut": 13,
+   "cut": 0,
    "off": 0,
    "over": 0
   },
@@ -92,8 +92,8 @@
    "over": 0
   },
   "up LARGEST settings": {
-   "cut": 19,
-   "off": 7,
+   "cut": 0,
+   "off": 0,
    "over": 0
   },
   "side SMALL the town": {
@@ -147,12 +147,12 @@
    "over": 0
   },
   "side LARGEST hall": {
-   "cut": 1,
+   "cut": 0,
    "off": 0,
    "over": 0
   },
   "side LARGEST board": {
-   "cut": 1,
+   "cut": 0,
    "off": 0,
    "over": 0
   },
@@ -162,22 +162,22 @@
    "over": 0
   },
   "side LARGEST bar": {
-   "cut": 1,
+   "cut": 0,
    "off": 0,
    "over": 0
   },
   "side LARGEST smith": {
-   "cut": 4,
+   "cut": 0,
    "off": 0,
    "over": 0
   },
   "side LARGEST dogs": {
-   "cut": 1,
+   "cut": 0,
    "off": 0,
    "over": 0
   },
   "side LARGEST lot": {
-   "cut": 1,
+   "cut": 0,
    "off": 0,
    "over": 0
   },

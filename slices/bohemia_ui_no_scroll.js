@@ -486,8 +486,11 @@
     try { document.fonts.addEventListener('loadingdone', function () { fontsIn++; lookAgain(w); }); } catch (e) {}
     fit(w, { box: card, levels: 3, before: mark, still: true, key: function () { return (document.body.classList.contains('setatstart') ? 'start' : '') + '|' + fontsIn; }, sized: function (z) {   /* __THE_SETTINGS_FIT_UPRIGHT__: a third step */
       if (z === 1) { card.style.removeProperty('width'); card.style.removeProperty('max-height'); return; }
-      card.style.setProperty('width', (Math.min(innerWidth - 16, 920) / z).toFixed(1) + 'px', 'important');
-      card.style.setProperty('max-height', ((innerHeight - 16) / z).toFixed(1) + 'px', 'important'); } });
+      /* UI SIXTEEN 12/12 (rule 607, 542): the glass the card may take is what the notch, the home bar and the rounded sides leave (the wrap's
+         own padding, the safe area), never the whole height: measured at LARGEST upright, SETTINGS stood under the island and GAME on the home bar */
+      var ws = getComputedStyle(w), pt = parseFloat(ws.paddingTop) || 0, pb = parseFloat(ws.paddingBottom) || 0, pl = parseFloat(ws.paddingLeft) || 0, pr = parseFloat(ws.paddingRight) || 0;
+      card.style.setProperty('width', (Math.min(innerWidth - 16 - pl - pr, 920) / z).toFixed(1) + 'px', 'important');
+      card.style.setProperty('max-height', ((innerHeight - 16 - pt - pb) / z).toFixed(1) + 'px', 'important'); } });
     /* looked at again when the card OPENS (only then: the fit's own classes on #setwrap must never wake this, or it loops): fitted again
        only if its shape changed while it was closed and nothing told the fit (the start screen's rows); else the fit it has stands */
     var was = false; try { new MutationObserver(function () { var on = w.classList.contains('on'); if (on && !was) lookAgain(w); was = on; }).observe(w, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
