@@ -107,23 +107,30 @@
   }
 
   /* ---------- (i) THE MORNING REPORT ----------
-     m: {food: days of food (a whole number), hurt: [{name, mark}], short: batteries short of the next payday (0 = covered),
+     m: {food: days of food (a whole number), hurt: [{name, mark}], short: batteries short of the next payday (0 = covered), who: the
+         man saying it (his own wound is 'I'm limping.'),
          tight: true when the purse covers the next payday and little more}. Three short sentences at most, the worst first never;
      always in the same order he learns to read: the food, the hurt, the money. */
   var NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
   /* the wound's mark (records/target/bb/condition.json, injuries.json ids), read by what it hurts: the first word that fits */
-  var MARK = [[/knee|foot|leg|ankle|hip/, '’s limping.'], [/elbow|arm|shoulder|wrist/, '’s arm is in a sling.'], [/finger|hand/, '’s hand is wrapped.'],
-    [/lung|rib|chest/, ' can’t breathe deep.'], [/eye/, '’s patched over one eye.'], [/ear|nose|cut|face|scalp/, '’s bleeding through the wrap.'],
-    [/brain|concuss|head|skull/, '’s seeing double.'], [/heart/, '’s chest won’t settle.'], [/trauma|nerve|shake/, ' won’t talk.'], [/./, '’s hurt bad.']];
-  function tailOf(mark) { var mk = String(mark || 'x').toLowerCase(); for (var i = 0; i < MARK.length; i++) if (MARK[i][0].test(mk)) return MARK[i][1]; return MARK[MARK.length - 1][1]; }
+  /* each pair: said of another man, said by the man himself (his best man may be the one hurt) */
+  var MARK = [[/knee|foot|leg|ankle|hip/, '\u2019s limping.', 'I\u2019m limping.'], [/elbow|arm|shoulder|wrist/, '\u2019s arm is in a sling.', 'My arm\u2019s in a sling.'],
+    [/finger|hand/, '\u2019s hand is wrapped.', 'My hand\u2019s wrapped.'], [/lung|rib|chest/, ' can\u2019t breathe deep.', 'I can\u2019t breathe deep.'],
+    [/eye/, '\u2019s patched over one eye.', 'I\u2019m down an eye.'], [/ear|nose|cut|face|scalp/, '\u2019s bleeding through the wrap.', 'I\u2019m bleeding through the wrap.'],
+    [/brain|concuss|head|skull/, '\u2019s seeing double.', 'I\u2019m seeing double.'], [/heart/, '\u2019s chest won\u2019t settle.', 'My chest won\u2019t settle.'],
+    [/trauma|nerve|shake/, ' won\u2019t talk.', 'I\u2019m not right.'], [/./, '\u2019s hurt bad.', 'I\u2019m hurt bad.']];
+  function rowOf(mark) { var mk = String(mark || 'x').toLowerCase(); for (var i = 0; i < MARK.length; i++) if (MARK[i][0].test(mk)) return MARK[i]; return MARK[MARK.length - 1]; }
+  function tailOf(mark) { return rowOf(mark)[1]; }
   function first(name) { var n = String(name || '').trim().split(/\s+/)[0] || ''; return n ? n.charAt(0).toUpperCase() + n.slice(1).toLowerCase() : ''; }
   function morning(m) {
     if (!m) return '';
     var out = [], d = Math.max(0, Math.floor(+m.food || 0));
     out.push(d === 0 ? 'No food left.' : d === 1 ? 'One day of food.' : (d < NUM.length ? NUM[d] : String(d)) + ' days of food.');
     var h = (m.hurt || []).filter(function (x) { return x && x.name && String(x.name).toUpperCase() !== 'YOU'; });   /* his best man talks about the men, never to him about himself */
-    if (h.length === 1) out.push(first(h[0].name) + tailOf(h[0].mark));
-    else if (h.length === 2) out.push(first(h[0].name) + ' and ' + first(h[1].name) + ' are hurt.');
+    var me = m.who ? String(m.who).toUpperCase() : null, self = function (x) { return !!me && String(x.name).toUpperCase() === me; };
+    h.sort(function (a, b) { return self(a) - self(b); });   /* the other man first, then 'I' */
+    if (h.length === 1) out.push(self(h[0]) ? rowOf(h[0].mark)[2] : first(h[0].name) + tailOf(h[0].mark));
+    else if (h.length === 2) out.push(first(h[0].name) + ' and ' + (self(h[1]) ? 'I' : first(h[1].name)) + ' are hurt.');
     else if (h.length > 2) out.push((h.length < NUM.length ? NUM[h.length] : String(h.length)) + ' of us are hurt.');
     var sh = Math.max(0, Math.round(+m.short || 0));
     if (sh > 0) out.push('We’re ' + sh + ' short for payday.');

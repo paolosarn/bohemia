@@ -1,3 +1,14 @@
+SMALL TWO (12/12 UTC): LATEST -- BUILD 12/12l - THE MORNING TEXT, THE GRAVES WHERE YOU FOUGHT, BUILT, ON MAIN, NOT YET SEEN.
+VAMILY rule 619 (i)(l). Record: records/BOHEMIA_SMALL_TWO_THE_SMALL_THINGS_12_12_26.md.
+- (i) at each map dawn (06:00) his best man texts one line through the camp's voice and the phone's FEED: 'Four days of food. Rafa's
+  limping. We're 200 short for payday.'; his own wound is 'I'm limping.' slices/bohemia_morning_report.js, ticked by advance().
+  Gate the_morning_report_gate.js GREEN (on the demo: 'Four days of food. I'm limping.', then 3, 2, 1 days over a three-day wait), plant RED.
+- (l) small crosses on the block beside a fight with deaths (his dead one each, darker; theirs one or two), 5 map days, the last fading;
+  no text; asks the map's cap ('graves' row in map_ambient.json). slices/bohemia_graves.js, ticked and drawn by the map.
+  Gate graves_where_you_fought_gate.js GREEN (318 canvas pixels theirs), plant RED. WHAT LIVES ON THE MAP HAS A CAP 5/0.
+- NEXT: (m) the boss's first silence and (n) the sound of money (build 3).
+- Gates run: DEMO BUILD 25/0, PAGES PUBLISH 31/0, ALPHA LOADS 20/0.
+
 SMALL TWO (12/12 UTC): LATEST -- BUILD 12/12k - THE DEAD'S GEAR, THE RECRUITS' WHY, THE FINE PRINT, BUILT, ON MAIN, NOT YET SEEN.
 VAMILY rule 619 (h)(j)(k) of (h) to (n). Record: records/BOHEMIA_SMALL_TWO_THE_SMALL_THINGS_12_12_26.md. Words: engine/bohemia_small_things.js (draft:true).
 - (h) loot off a body is named for who wore it ('a valet's leather padded vest', 'El Tuerto's machete'): engine/bohemia_spoils.js keeps

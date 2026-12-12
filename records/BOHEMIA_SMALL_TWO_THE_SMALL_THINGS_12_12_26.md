@@ -39,6 +39,30 @@ of what it names, so no fight roll moves and the same man says the same thing tw
   plays), so no card claims it. If he wants advances, that is a rule on pay (SMALL ONE's or ECONOMY's lane), not words.
 - Gate: gates/the_fine_print_gate.js (N1 all 39 shelf offers both ways, D1 a real job tapped on the demo; --plant red).
 
+## BUILD 12/12l: the morning text, the graves where you fought
+
+### (i) THE MORNING REPORT
+- slices/bohemia_morning_report.js, ticked by the map's advance(): when the clock crosses 06:00 (the day itself turns at 22:00
+  since the night is played, so dawn needed its own moment), his best man (BohemiaYourPlace.who, the camp's voice) texts one line
+  through BohemiaCampMoments.tell: his face on the map when the map is quiet, the phone's FEED always.
+- It reads the map's own counts: the wagon's food over the men (days), the wounded (BohemiaCondition.wounded, by the mark: 'limping',
+  'arm in a sling', 'patched over one eye'), the next nightfall's bill (wages plus the food the wagon cannot give) against the batteries.
+  'Four days of food. Rafa's limping. We're 200 short for payday.' word for word; 'Payday's covered. Barely.' when the purse covers
+  tonight but not two (small.morning_tight_nights). Never about YOU. When the best man is the hurt one he says 'I'm limping.'
+- Once a day; a wait walks the clock, so each dawn it walks through is a morning (measured: three days waited, three texts, the food
+  counting down 3, 2, 1). English only: it carries what he must know (the language gate's hard rule).
+- Gate: gates/the_morning_report_gate.js (N1 words, D1 at dawn on the demo, D2 once a day; --plant red).
+
+### (l) GRAVES WHERE YOU FOUGHT
+- slices/bohemia_graves.js: the fight's end (the shell's BOHEMIA_CITY_COMBAT_END) leaves small crosses on the block beside the fight:
+  one for each of his men newly dead (the darker wood), one more for theirs (two for four or more), at most 4. Beasts, a withdrawal and
+  the pit leave none; a man dead before this file never buried late. They stand 5 days of the map's clock, the last day fading, then go;
+  at most 8 spots (small.grave_*). No text (rule 608). Each cross asks the map's cap ('graves', records/target/bb/map_ambient.json).
+- Drawn at the map's scale like the carcass (smaller as he pulls out, gone far out), weathered pale wood with one lit edge and a low
+  mound. Measured on the demo: 318 pixels of the canvas are theirs, 254 in the wood's colour. HONEST LIMIT: while the party stands on
+  the spot its big figures cover most of them; they read once he walks off.
+- Gate: gates/graves_where_you_fought_gate.js (D1 who gets a grave, D2 on the canvas, D3 the days, D4; --plant red).
+
 ## ROUTED
 - The worn name is lost once equipped (the crew screen reads the id): CHARACTER/INVENTORY could keep `name` on the worn piece.
 - An advance ('half up front') as a real contract term: ECONOMY or SMALL ONE.

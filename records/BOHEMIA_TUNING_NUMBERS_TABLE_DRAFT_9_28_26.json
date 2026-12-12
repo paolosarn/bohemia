@@ -608,6 +608,81 @@
    ],
    "slider": false,
    "status": "live"
+  },
+  {
+   "id": "small.grave_days",
+   "const": "GRAVE_DAYS (slices/bohemia_graves.js)",
+   "unit": "map days",
+   "feel": "how long the crosses stand where people died",
+   "reason": "5: long enough to pass them again on the way back, short enough the map forgets like people do",
+   "source": "VAMILY rule 619; records/BOHEMIA_SMALL_TWO_THE_SMALL_THINGS_12_12_26.md (l)",
+   "owner": "small two",
+   "range": [
+    2,
+    10
+   ],
+   "slider": false,
+   "status": "live"
+  },
+  {
+   "id": "small.grave_fade_h",
+   "const": "GRAVE_FADE_H (slices/bohemia_graves.js)",
+   "unit": "map hours",
+   "feel": "how long the crosses take to fade at the end",
+   "reason": "24: the last day, so they thin out instead of popping off",
+   "source": "VAMILY rule 619; records/BOHEMIA_SMALL_TWO_THE_SMALL_THINGS_12_12_26.md (l)",
+   "owner": "small two",
+   "range": [
+    6,
+    48
+   ],
+   "slider": false,
+   "status": "live"
+  },
+  {
+   "id": "small.grave_most",
+   "const": "GRAVE_MOST (slices/bohemia_graves.js)",
+   "unit": "crosses a spot",
+   "feel": "the most crosses one fight leaves",
+   "reason": "4: a few, one for each of his dead and one or two for theirs; never a field of them",
+   "source": "VAMILY rule 619; records/BOHEMIA_SMALL_TWO_THE_SMALL_THINGS_12_12_26.md (l)",
+   "owner": "small two",
+   "range": [
+    2,
+    6
+   ],
+   "slider": false,
+   "status": "live"
+  },
+  {
+   "id": "small.grave_sites",
+   "const": "GRAVE_SITES (slices/bohemia_graves.js)",
+   "unit": "spots at once",
+   "feel": "how many fights' graves the map keeps at once",
+   "reason": "8: the oldest goes first; the map stays quiet (rule 608)",
+   "source": "VAMILY rule 619; records/BOHEMIA_SMALL_TWO_THE_SMALL_THINGS_12_12_26.md (l)",
+   "owner": "small two",
+   "range": [
+    4,
+    12
+   ],
+   "slider": false,
+   "status": "live"
+  },
+  {
+   "id": "small.morning_tight_nights",
+   "const": "TIGHT_NIGHTS (slices/bohemia_morning_report.js)",
+   "unit": "nights of pay",
+   "feel": "when the morning report says 'Payday's covered. Barely.'",
+   "reason": "2: the purse covers tonight's bill but not two",
+   "source": "VAMILY rule 619; records/BOHEMIA_SMALL_TWO_THE_SMALL_THINGS_12_12_26.md (i)",
+   "owner": "small two",
+   "range": [
+    1,
+    4
+   ],
+   "slider": false,
+   "status": "live"
   }
  ],
  "enemies": {
