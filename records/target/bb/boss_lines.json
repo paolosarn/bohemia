@@ -1,30 +1,130 @@
 {
   "draft": true,
   "about": "COORDINATOR 12/12/26, VAMILY rule 623 (Paolo 12/12, a screenshot of THE TAP's card saying his own line 'You got some beef? You better fucking shoot me before I stuff your fucking face in.': 'This was for the cook. Why can't you come up with witty morbid shit for the rest of the bosses.'). EVERY BOSS HAS HIS OWN MOUTH: when a boss's fight opens, the boss says one of HIS lines from here, never the shared boss.men pool. Paolo's line is THE POT's alone (his words, verbatim, never edited) and leaves the shared pool so no other boss can say it. The style is his: short, crude, funny, morbid, about the boss's own trade; never gore, never a lecture (rule 526). Each line at most 16 words (fight_reasons.json words_max). Words are attempts, draft:true; WORDS may sharpen any line but Paolo's.",
-  "his": { "boss": "THE POT", "i": 0, "card": "words-two-hw01-12-a-boss-meets-you-11-17", "as": "his own line, moved from boss.men them[1]" },
+  "his": {
+    "boss": "THE POT",
+    "i": 0,
+    "card": "words-two-hw01-12-a-boss-meets-you-11-17",
+    "as": "his own line, moved from boss.men them[1]"
+  },
   "bosses": {
-    "THE POT": ["You got some beef? You better fucking shoot me before I stuff your fucking face in.", "The last guy who touched my pot is in the stock now. Have a taste."],
-    "THE TAP": ["Thirsty? Come closer, bro. I'll fill your lungs for free.", "Water costs. You pay in jugs or you pay in sons."],
-    "THE FILTER": ["Bone char cleans water best. Thanks for bringing the bones.", "I filter everything that comes through here. Today I filter you out."],
-    "THE BURN": ["Cold out, huh? Don't worry. You'll be warm for a long time.", "Somebody's got to keep the barrel going. Tonight it's you."],
-    "THE SURVEYOR": ["I already drew you on my map. Little cross, six feet down.", "Every street has a price. Yours ends right here."],
-    "THE CLIMB": ["You want to go up? Sure. We take the fast way down.", "Twenty floors up, nobody hears you land."],
-    "THE LOCKSMITH": ["Every lock in this valley is mine. Even the box they bury you in.", "I locked my own mother out for a battery. You think I open for you?"],
-    "THE CHARGE": ["You want a door? I'll make one, right through your chest.", "Easy. When I'm done they'll find your boots. Just the boots."],
-    "THE MACHINIST": ["Every gun I make, I test on somebody. You're Tuesday.", "Pipe, a cap, a nail. Hold still, let's see if it works."],
-    "THE PLATE": ["Plate is for my men. You get a pine box.", "I press armour for men who matter. You, I just press flat."],
-    "THE TOOTH": ["Open wide. Gold fillings pay the rent.", "I take teeth for payment. From the living, mostly."],
-    "THE LENS": ["I watched you walk here for three days. You walk like a dead man.", "I see you. Smile. It's the last picture."],
-    "THE BARBER": ["Next. Fade on the sides, closed casket on top.", "Sit down. I never lost a customer. They just never got up."],
-    "THE INK": ["Hold still. I'll put your name on my arm with the others.", "Every man I drop gets a line on my skin. I'm running out of skin."],
-    "THE DOGS": ["My dogs haven't eaten since Thursday. You smell like Friday.", "Sic 'em. Leave the boots, they don't like the laces."],
-    "THE WARD": ["Medicine is for people who pay. You look more like a donor.", "Bleed slower. I'm out of bandages and patience."],
-    "THE CISTERN": ["Four months, no rain. You know you're mostly water, right?", "Die thirsty. Or don't, and I'll wring you out myself."],
-    "THE SMITH": ["Everything melts, kid. Rings, teeth, men. Burn.", "Nice armour. It'll look better as an ingot."],
-    "THE MIDWIFE": ["I brought half this valley into the world. I can take you out.", "Push, mijo. Everybody comes in screaming. Most go out the same way."],
-    "THE SOIL": ["Best fertilizer in the valley is a man who walked on my greens.", "Keep off the grass. Or under it. Your pick."],
-    "THE SEED": ["Every seed in these drawers is worth more than you. Plant him, boys.", "Not yours. Nothing grows for thieves but the grass on top of them."],
-    "THE VAT": ["The vats need feeding, and you look like a good starter.", "Eat up. Ask what's in it and you're in the next batch."],
-    "THE COLD": ["Stay cold. Meat keeps longer that way. So will you.", "Got a hook in the back with your name on it."]
-  }
+    "THE POT": [
+      "You got some beef? You better fucking shoot me before I stuff your fucking face in.",
+      "The last guy who touched my pot is in the stock now. Have a taste."
+    ],
+    "THE TAP": [
+      "Thirsty? Come closer, bro. I'll fill your lungs for free.",
+      "Water costs. You pay in jugs or you pay in sons."
+    ],
+    "THE FILTER": [
+      "Bone char cleans water best. Thanks for bringing the bones.",
+      "I filter everything that comes through here. Today I filter you out."
+    ],
+    "THE BURN": [
+      "Cold out, huh? Don't worry. You'll be warm for a long time.",
+      "Somebody's got to keep the barrel going. Tonight it's you."
+    ],
+    "THE SURVEYOR": [
+      "I already drew you on my map. Little cross, six feet down.",
+      "Every street has a price. Yours ends right here."
+    ],
+    "THE CLIMB": [
+      "You want to go up? Sure. We take the fast way down.",
+      "Twenty floors up, nobody hears you land."
+    ],
+    "THE LOCKSMITH": [
+      "Every lock in this valley is mine. Even the box they bury you in.",
+      "I locked my own mother out for a battery. You think I open for you?"
+    ],
+    "THE CHARGE": [
+      "You want a door? I'll make one, right through your chest.",
+      "Easy. When I'm done they'll find your boots. Just the boots."
+    ],
+    "THE MACHINIST": [
+      "Every gun I make, I test on somebody. You're Tuesday.",
+      "Pipe, a cap, a nail. Hold still, let's see if it works."
+    ],
+    "THE PLATE": [
+      "Plate is for my men. You get a pine box.",
+      "I press armour for men who matter. You, I just press flat."
+    ],
+    "THE TOOTH": [
+      "Open wide. Gold fillings pay the rent.",
+      "I take teeth for payment. From the living, mostly."
+    ],
+    "THE LENS": [
+      "I watched you walk here for three days. You walk like a dead man.",
+      "I see you. Smile. It's the last picture."
+    ],
+    "THE BARBER": [
+      "Next. Fade on the sides, closed casket on top.",
+      "Sit down. I never lost a customer. They just never got up."
+    ],
+    "THE INK": [
+      "Hold still. I'll put your name on my arm with the others.",
+      "Every man I drop gets a line on my skin. I'm running out of skin."
+    ],
+    "THE DOGS": [
+      "My dogs haven't eaten since Thursday. You smell like Friday.",
+      "Sic 'em. Leave the boots, they don't like the laces."
+    ],
+    "THE WARD": [
+      "Medicine is for people who pay. You look more like a donor.",
+      "Bleed slower. I'm out of bandages and patience."
+    ],
+    "THE CISTERN": [
+      "Four months, no rain. You know you're mostly water, right?",
+      "Die thirsty. Or don't, and I'll wring you out myself."
+    ],
+    "THE SMITH": [
+      "Everything melts, kid. Rings, teeth, men. Burn.",
+      "Nice armour. It'll look better as an ingot."
+    ],
+    "THE MIDWIFE": [
+      "I brought half this valley into the world. I can take you out.",
+      "Push, mijo. Everybody comes in screaming. Most go out the same way."
+    ],
+    "THE SOIL": [
+      "Best fertilizer in the valley is a man who walked on my greens.",
+      "Keep off the grass. Or under it. Your pick."
+    ],
+    "THE SEED": [
+      "Every seed in these drawers is worth more than you. Plant him, boys.",
+      "Not yours. Nothing grows for thieves but the grass on top of them."
+    ],
+    "THE VAT": [
+      "The vats need feeding, and you look like a good starter.",
+      "Eat up. Ask what's in it and you're in the next batch."
+    ],
+    "THE COLD": [
+      "Stay cold. Meat keeps longer that way. So will you.",
+      "Got a hook in the back with your name on it."
+    ]
+  },
+  "win": {
+    "THE POT": "HIS POT GOES HOME. RESTING AT YOUR PLACE, YOUR CREW HEALS TWICE AS FAST.",
+    "THE TAP": "HIS WRENCH GOES HOME. +1 WATER AND +1 BATTERY AT YOUR PLACE EVERY MORNING.",
+    "THE FILTER": "HIS FILTER GOES HOME. RESTING THERE, FRESH WOUNDS CLOSE A DAY SOONER.",
+    "THE BURN": "HIS FUEL GOES HOME. +1 BATTERY EVERY MORNING.",
+    "THE SURVEYOR": "HIS MAP GOES HOME. YOUR LOOKOUT SEES 4 BLOCKS FURTHER.",
+    "THE CLIMB": "HIS HOOK GOES HOME AND HIS PRISONERS MOVE IN. +1 BATTERY EVERY MORNING.",
+    "THE LOCKSMITH": "HIS PICKS GO HOME. +1 TAPE EVERY MORNING.",
+    "THE CHARGE": "HIS POWDER GOES HOME. +1 TAPE EVERY MORNING.",
+    "THE MACHINIST": "HIS BENCH GOES HOME. A PIPE GUN EVERY 3 DAYS.",
+    "THE PLATE": "HIS MALLET GOES HOME. A PRESSED PLATE EVERY 3 DAYS.",
+    "THE TOOTH": "HIS FORCEPS GO HOME. RESTING THERE, THE WORST WOUND COMES OUT ONCE A DAY.",
+    "THE LENS": "HIS SPYGLASS GOES HOME. YOUR LOOKOUT SEES 6 BLOCKS FURTHER.",
+    "THE BARBER": "HIS RAZOR GOES HOME. A FADE A DAY AT YOUR PLACE: +25 CLOUT.",
+    "THE INK": "HIS NEEDLES GO HOME. ONE MAN A DAY TAKES THE MARK: +50 CLOUT.",
+    "THE DOGS": "HIS DOG GOES HOME. +1 FOOD EVERY MORNING.",
+    "THE WARD": "HIS NURSE MOVES IN. RESTING THERE, SHE SEES EVERY MAN ONCE A DAY.",
+    "THE CISTERN": "HIS KEEPER MOVES IN. +2 FOOD AND WATER EVERY MORNING.",
+    "THE SMITH": "HIS APPRENTICE MOVES IN. +3 TAPE A DAY AND ARMOUR MENDED AT HOME.",
+    "THE MIDWIFE": "THE MIDWIFE MOVES IN. A BIRTH AT YOUR PLACE EVERY 5 DAYS.",
+    "THE SOIL": "HIS GREENKEEPER MOVES IN. +3 FOOD EVERY MORNING.",
+    "THE SEED": "HIS LIBRARIAN MOVES IN. +2 FOOD EVERY MORNING.",
+    "THE VAT": "HIS TECH MOVES IN. +4 FOOD EVERY MORNING.",
+    "THE COLD": "HIS ENGINEER MOVES IN. MEAT IN YOUR STASH KEEPS LONGER."
+  },
+  "win_about": "623(b): the one WIN line on the boss's fight card and the tracker's boss sheet, from BOSSES SEVEN's table (records/BOHEMIA_BOSSES_SEVEN_EVERY_BOSS_PAYS_AT_HIS_PLACE_12_12_26.md s3). Numbers are TUNING's shapes; when BOSSES SEVEN's data lands, the card reads the live number and these words stay the fallback."
 }
