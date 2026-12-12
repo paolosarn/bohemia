@@ -6743,6 +6743,7 @@ function hireCard(r){
     if(r.rare) wears = {main:r.kitSpec.main || (gun ? gun.id : null), off:r.kitSpec.off || null, body:r.kitSpec.body || null, head:r.kitSpec.head || null};   /* __THE_RARE_MAN_AT_THE_POST__: he walks in wearing his own kit */
     var def = {name:(window.BohemiaHireLock ? BohemiaHireLock.uniqueName(r.name) : r.name.toUpperCase()), hid:'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), day:S.day || null, background:r.backgroundId, jobs:[], stats:ts.stats, base:r.stats, traits:tr ? [tr.id] : [], trait:tr ? {id:tr.id, name:tr.name, says:tr.says, line:manTraitLine(tr)} : null, stars:(function(o){ tal.forEach(function(x){ o[x.k] = x.n; }); return o; })({}), look:r.look, kit:kit, gear:wears};
     if(r.rare){ def.level = r.level; def.rare = true; if(r.line) def.line = r.line; if(r.kind) def.rareKind = r.kind; if(r.perk) def.perks = [r.perk]; }   /* __FOURTEEN_RARE_MEN__: he walks in knowing his trade's perk (it took one of his level points) */
+    def.paid = price;   /* SMALL ONE (VAMILY rule 619(c)): what he cost to hire, for his bill (engine/bohemia_company_book.js bill) */
     hireIntoCompany(def);
     post('hireMan', {man:def, price:price}); shelf();
     if(r.rare) return openB('hall', r.name + ' is yours. He walks in wearing his own kit' + (kit.length > ['main','off','body','head'].filter(function(k){ return wears[k]; }).length ? ', the rest is in your bag.' : '.'));

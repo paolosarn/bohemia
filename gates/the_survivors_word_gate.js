@@ -12,7 +12,8 @@
    3. HOW IT WENT IS SAID: a man lost names him; a boss names the boss; wolves never hear about boots or pockets;
    4. SPANGLISH ON THE DIAL: the end screen's lines come out Spanglish 6 to 20 in 100;
    5. *** HIS RECORD ***: a fight's row adds one fight, his kills and the stronger of two foes (Battle Brothers' experience value);
-      a renamed man reads his old name's record; the fights still queued count on top; the line reads 'n KILLS, BEST: A ...';
+      a renamed man reads his old name's record; the fights still queued count on top; the line reads 'n KILLS IN n FIGHTS, BEST: A ...'
+      (RE-AIMED 12/12 by SMALL ONE, VAMILY rule 619(e): Battle Brothers' sheet shows his battles too, so the fights ride on the line);
    6. THE WIRES: the fight keeps the best foe at every kill and sends kills and best home; the shell's queue keeps them; the crew
       screen saves the tally in his record and shows the line; the end screen puts the survivor's word in the bar; a hold on one of
       his men in the crew screen opens his card there and nowhere else (Paolo's vote 11/2: 'Only in the crew menu not any other menu').
@@ -75,7 +76,7 @@ t = K.add(t, { dead: true, kills: 0, best: null });
 store['bohemia.climb.v1'] = JSON.stringify({ 'JOE': { level: 3, tally: t } });
 store['bohemia.fight.after.v1'] = JSON.stringify([{ rows: [{ name: 'JOE II', kills: 5, best: { name: 'HEAVY', kind: 'orc_warrior', xp: 1200 } }] }]);
 const re = K.of('JOE II', 'JOE'), ln = K.line(t);
-ok(t.fights === 4 && t.kills === 9 && t.best && t.best.name === "THE POT'S FOREMAN" && re.fights === 5 && re.kills === 14 && re.best.name === 'HEAVY' && ln === "9 KILLS, BEST: THE POT'S FOREMAN"
+ok(t.fights === 4 && t.kills === 9 && t.best && t.best.name === "THE POT'S FOREMAN" && re.fights === 5 && re.kills === 14 && re.best.name === 'HEAVY' && ln === "9 KILLS IN 4 FIGHTS, BEST: THE POT'S FOREMAN"
   && K.bestWord({ name: 'DIRE WOLF' }) === 'A DIRE WOLF' && K.line(null) === 'NO KILLS YET',
   '*** HIS RECORD ***: fights, kills and the strongest foe (experience value) add up, a renamed man reads his old record, the queue counts on top', ln + ' | ' + K.line(re));
 /* 6 */

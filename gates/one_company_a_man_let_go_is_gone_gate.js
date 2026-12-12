@@ -186,7 +186,9 @@ const LOOK = (names) => {
       road = read('slices/bohemia_road_events.js'), phone = read('slices/bohemia_phone.js'), lock = read('engine/bohemia_hire_lock.js');
     const shopFn = (settle.match(/function shopCrew\(\)\{[\s\S]*?\n\}/) || [''])[0], countFn = (cw.match(/function crewCount\(\)\{[\s\S]*?\n\}/) || [''])[0];
     const legs = {
-      'the crew screen\'s DISMISS calls the one write': /function dismiss\(i\)\{[\s\S]{0,1600}BohemiaHireLock\.dismiss\(/.test(roster),
+      /* RE-AIMED 12/12 by SMALL ONE (VAMILY rule 619(a)): dismiss takes whether he was paid off, and the payoff comes first, so the
+         one write sits further in; it is still the one write */
+      'the crew screen\'s DISMISS calls the one write': /function dismiss\(i(?:, paid)?\)\{[\s\S]{0,3600}BohemiaHireLock\.dismiss\(/.test(roster),
       'the road\'s "a man leaves" calls the one write': /function manOut\(\)[\s\S]{0,400}BohemiaHireLock\.dismiss\(/.test(road),
       'the shop\'s list reads the one company': /BohemiaHireLock\.company\(/.test(shopFn),
       'the map\'s count reads the one company': /crewMen\(\)/.test(countFn) && /BohemiaHireLock\.company\(/.test(cw),

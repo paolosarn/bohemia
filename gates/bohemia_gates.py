@@ -2497,6 +2497,20 @@ GATES = [
      'lays each stat one cell with its own stars between its letters and its number, two lines of four, the set row; the crew screen, '
      'the level-up and the fight\'s sheet in the order with no old word; six planted defects each turn their leg red '
      '(records/BOHEMIA_STATS_ONE_THE_EIGHT_SPELL_BOHEMIAN_12_12_26.md). about 6 min', True),
+    ('THE PAYOFF', ['node', 'gates/the_company_book_gate.js', '--only', 'a', '--plant'],
+     'SMALL ONE 12/12, VAMILY rule 619(a) (Paolo: \'if I dismiss someone who\'s been with my group a long time, do I have to pay compensation like Battle Brothers?\'): DISMISS offers Battle Brothers\' compensation, a battery a day he served; PAY takes it from the purse and is off when it cannot; NOTHING costs every man left 6 mood with the reason, on the crew screen at his phone\'s size; a planted defect turns it red (records/BOHEMIA_SMALL_ONE_THE_COMPANY_BOOK_12_12_26.md). about 40 s', True),
+    ('THE DEAD GET ONE LINE', ['node', 'gates/the_company_book_gate.js', '--only', 'b', '--plant'],
+     'SMALL ONE 12/12, VAMILY rule 619(b): a man who dies is written in the company book once, and the man who served beside him longest says one plain line with his name and his days on the phone\'s feed (the shell posts it when the fight ends); a planted defect turns it red. about 1 s', False),
+    ('WHAT HE COST', ['node', 'gates/the_company_book_gate.js', '--only', 'c', '--plant'],
+     'SMALL ONE 12/12, VAMILY rule 619(c): a dead man\'s bill is his hire, his pay and his food against his share of every job paid on a day he fought; a planted defect turns it red. about 1 s', False),
+    ('THE DEAD ARE COUNTED', ['node', 'gates/the_company_book_gate.js', '--only', 'd', '--plant'],
+     'SMALL ONE 12/12, VAMILY rule 619(d): THE DEAD: N under the company, nothing while nobody died; a tap lists their names, days and bills inside the glass, on the crew screen at his phone\'s size; a planted defect turns it red. about 40 s', True),
+    ('HIS KILLS AND HIS FIGHTS', ['node', 'gates/the_company_book_gate.js', '--only', 'e', '--plant'],
+     'SMALL ONE 12/12, VAMILY rule 619(e) (Battle Brothers\' sheet): his line says his kills and his fights, the crew card and the phone\'s face read it; a planted defect turns it red. about 1 s', False),
+    ('NICKNAMES EARNED', ['node', 'gates/the_company_book_gate.js', '--only', 'f', '--plant'],
+     'SMALL ONE 12/12, VAMILY rule 619(f): a boss put down, ten kills with one kind of weapon, struck down to one and lived, a hundred days: the first feat names him for life, in his name on the crew screen; never YOU; the feats a data file (records/target/bb/company_book.json); a planted defect turns it red. about 40 s', True),
+    ('THE UNPAID WALK', ['node', 'gates/the_company_book_gate.js', '--only', 'g,t', '--plant'],
+     'SMALL ONE 12/12, VAMILY rule 619(g) (Battle Brothers\' desertion): the first short night warns on the phone, the second in a row walks the least loyal man (the lowest mood, the newest on a tie, never YOU) through the hire lock\'s one write (dismissed, why deserted: rule 295 never brings him back), his line on the phone; the numbers are the table\'s; a planted defect turns it red. about 1 s', False),
     ('GET IT BACK', ['node', 'gates/get_it_back_gate.js'],
      'JOBS 2 11/30, Paolo\'s note 6 (rules 494, 500): Battle Brothers\' Return Item built (follow the tracks, the thieves, back), its two '
      'turns at its shares (a worse crowd 15, a stranger\'s offer 15: sell and the job is lost with the town), a worse crowd one time in ten on '

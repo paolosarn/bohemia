@@ -45,8 +45,10 @@
     if (b.boss || /^(THE|EL|LA|BIG|OLD)\s/.test(n) || /'S\s/.test(n)) return n;
     return (/^[AEIOU]/.test(n) ? 'AN ' : 'A ') + n;
   }
-  function line(t) { t = clean(t); var k = t.kills + (t.kills === 1 ? ' KILL' : ' KILLS');
-    return t.best ? k + ', BEST: ' + bestWord(t.best) : t.fights ? k + ' IN ' + t.fights + (t.fights === 1 ? ' FIGHT' : ' FIGHTS') : 'NO KILLS YET'; }
+  /* SMALL ONE (VAMILY rule 619(e), Battle Brothers' sheet: his battles AND his kills): the fights ride on the line every time, the
+     best foe after them ('9 KILLS IN 4 FIGHTS, BEST: THE POT'S FOREMAN'); the crew card and the phone's face read this one line */
+  function line(t) { t = clean(t); var k = t.kills + (t.kills === 1 ? ' KILL' : ' KILLS') + (t.fights ? ' IN ' + t.fights + (t.fights === 1 ? ' FIGHT' : ' FIGHTS') : '');
+    return t.best ? k + ', BEST: ' + bestWord(t.best) : t.fights ? k : 'NO KILLS YET'; }
   /* ---------- the card ---------- */
   var CSS = '.bkt-card{position:fixed;z-index:2147483000;min-width:200px;max-width:min(300px,calc(100vw - 32px));padding:8px 10px 9px;background:#1c1611;color:#efe3c8;border:1px solid #5a4630;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.6);font:12px/1.35 BohemiaROM,ui-monospace,Menlo,monospace;pointer-events:none;animation:bktin 140ms ease-out}'
     + '@keyframes bktin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}'

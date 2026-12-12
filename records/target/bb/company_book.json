@@ -1,0 +1,38 @@
+{
+  "_about": "THE COMPANY BOOK's words and feats (SMALL ONE 12/12, VAMILY rule 619 (b) (f) (g)): what a crewmate says on the phone when a man dies, what a man says when two nights go unpaid and he walks, the warning the night before, and the feats that give a man a nickname. A modder edits this file; engine/bohemia_company_book.js reads it at boot (its own copy of this file holds until it lands; THE COMPANY BOOK gate holds the two equal). Every word here is an attempt, draft:true (rule 'always make an attempt'). NPCs may speak Spanglish; the player never does. Morbid realistic (rule 526): never gore, never a lecture. The numbers (how many kills, how many days) are TUNING's, in ours.json the_company_book.",
+  "draft": true,
+  "lines": {
+    "dead": [
+      "{first}. {days} with us. He still owed me {n} batteries.",
+      "{first}. {days} with us. His name comes off the ration count tonight.",
+      "{first}. {days} with us. I took his boots. He would have taken mine.",
+      "{first}. {days} with us. Nobody here knew his mother's name. I asked.",
+      "{first}. {days} with us. Le cerramos los ojos. That was all we had for him.",
+      "{first}. {days} with us. His share goes back in the pot. That's how it works now.",
+      "{first}. {days} with us. Dug for an hour. The ground out here does not want anybody."
+    ],
+    "deserted": [
+      "Two nights, no pay. I'm gone before you wake up. Don't come looking.",
+      "Sin paga no hay lealtad, jefe. Two nights. I took my blanket and nothing else.",
+      "Nobody eats loyalty. Two nights unpaid. I'm out.",
+      "I got people waiting on me. Two nights with nothing to bring them. Lo siento."
+    ],
+    "warn": [
+      "Nobody got paid tonight. Somebody is already packing a bag.",
+      "No pay tonight. The men are counting what they're owed out loud.",
+      "Short again tonight. One more like this and somebody walks."
+    ],
+    "deserted_log": "{name} walked in the night: two nights with no pay.",
+    "paid_off": "{name} takes {pay} and shakes your hand. His wage stops.",
+    "let_go_cold": "{name} walks with nothing. The others watch him go.",
+    "skipped_why": "saw {first} let go with nothing"
+  },
+  "feats": [
+    { "id": "boss", "test": "boss_kills", "at": "nick_boss", "why": "put down a boss", "nicks": ["THE RECEIPT", "HEADSMAN", "BIG GAME"] },
+    { "id": "one_kind", "test": "kind_kills", "at": "nick_kills_one_kind", "why": "ten kills with one kind of weapon",
+      "by_kind": { "sword": "BLADE", "dagger": "SHIV", "mace": "PIPE", "hammer": "HAMMER", "axe": "HATCHET", "cleaver": "CLEAVER", "flail": "CHAIN", "spear": "PIKE", "polearm": "POLE", "bow": "STRING", "crossbow": "BOLT", "firearm": "BUCKSHOT", "throwing": "BOTTLES", "throwable_item": "BOTTLES" },
+      "nicks": ["TEN OF A KIND"] },
+    { "id": "one_hp", "test": "lived_at_one", "at": "nick_lived_at_one", "why": "struck down to one and lived", "nicks": ["NOT YET", "STILL WARM", "THE COUGH"] },
+    { "id": "hundred", "test": "days", "at": "nick_days", "why": "a hundred days with the company", "nicks": ["OLD MONEY", "FURNITURE", "THE DEPOSIT"] }
+  ]
+}

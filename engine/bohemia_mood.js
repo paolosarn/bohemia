@@ -91,6 +91,13 @@
     });
     s.night = o.day == null ? s.night : o.day; put(s); return true;
   }
+  /* SMALL ONE (VAMILY rule 619(a)): one thing every man in the list saw (a man let go with nothing, Battle Brothers' 'dismissed men
+     without compensation'); d is the table's (ours.json the_company_book), never a number of this file's */
+  function hit(names, d, what, day) {
+    if (!d || !Array.isArray(names)) return false; var s = get();
+    names.forEach(function (c) { if (c && (c.name || c.main)) moveOn(s, c.name, !!c.main, d, what, day); });
+    put(s); return true;
+  }
   function company(list) {
     (list || []).forEach(function (c) { if (c && (c.name || c.main)) c.mood = of(c.name, !!c.main); });
     return list;
@@ -115,7 +122,7 @@
     var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 8' shape-rendering='crispEdges'><path d='" + cells(0, 1) + "' fill='#0d0a07'/><path d='" + cells(0, 0, '#') + "' fill='" + f.ink + "'/><path d='" + cells(0, 0, 'x') + "' fill='#1a120c'/></svg>";
     return (URL[i] = 'data:image/svg+xml,' + encodeURIComponent(svg));
   }
-  root.BohemiaMood = { of: of, step: step, stepOf: stepOf, why: why, line: line, company: company, afterFight: afterFight, night: night, setTable: setTable, table: table,
+  root.BohemiaMood = { of: of, step: step, stepOf: stepOf, why: why, line: line, company: company, afterFight: afterFight, night: night, hit: hit, setTable: setTable, table: table,
     FACES: FACES, faceUrl: faceUrl, KEY: KEY, key: key };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.BohemiaMood;
 })(typeof window !== 'undefined' ? window : this);

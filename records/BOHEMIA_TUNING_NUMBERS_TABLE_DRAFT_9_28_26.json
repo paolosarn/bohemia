@@ -683,6 +683,141 @@
    ],
    "slider": false,
    "status": "live"
+  },
+  {
+   "id": "small.payoff_per_day",
+   "const": "ours.json the_company_book.payoff_per_day (engine/bohemia_company_book.js)",
+   "unit": "batteries a day served",
+   "feel": "what letting a long-serving man go fairly costs",
+   "reason": "1: Battle Brothers' 10 crowns a day served (unverified), crowns ten to a battery",
+   "source": "VAMILY rule 619; records/BOHEMIA_SMALL_ONE_THE_COMPANY_BOOK_12_12_26.md (a)",
+   "owner": "small one",
+   "range": [
+    0.5,
+    3
+   ],
+   "slider": false,
+   "status": "live"
+  },
+  {
+   "id": "small.payoff_min",
+   "const": "ours.json the_company_book.payoff_min (engine/bohemia_company_book.js)",
+   "unit": "batteries",
+   "feel": "the least a payoff ever is",
+   "reason": "1: never a free fair goodbye",
+   "source": "VAMILY rule 619; records/BOHEMIA_SMALL_ONE_THE_COMPANY_BOOK_12_12_26.md (a)",
+   "owner": "small one",
+   "range": [
+    0,
+    5
+   ],
+   "slider": false,
+   "status": "live"
+  },
+  {
+   "id": "small.payoff_skipped_mood",
+   "const": "ours.json the_company_book.payoff_skipped_mood (engine/bohemia_company_book.js)",
+   "unit": "mood points (0 to 100)",
+   "feel": "how hard the crew takes a man let go with nothing",
+   "reason": "-6: the same as a night unpaid; they see what their own goodbye is worth",
+   "source": "VAMILY rule 619; records/BOHEMIA_SMALL_ONE_THE_COMPANY_BOOK_12_12_26.md (a)",
+   "owner": "small one",
+   "range": [
+    -15,
+    0
+   ],
+   "slider": false,
+   "status": "live"
+  },
+  {
+   "id": "small.desert_after_unpaid_nights",
+   "const": "ours.json the_company_book.desert_after_unpaid_nights (engine/bohemia_company_book.js)",
+   "unit": "short nights in a row",
+   "feel": "how long before an unpaid man walks in the night",
+   "reason": "2: his 'a couple of days' and the dispatch's two missed paydays",
+   "source": "VAMILY rule 619; records/BOHEMIA_SMALL_ONE_THE_COMPANY_BOOK_12_12_26.md (g)",
+   "owner": "small one",
+   "range": [
+    1,
+    5
+   ],
+   "slider": false,
+   "status": "live"
+  },
+  {
+   "id": "small.warn_after_unpaid_nights",
+   "const": "ours.json the_company_book.warn_after_unpaid_nights (engine/bohemia_company_book.js)",
+   "unit": "short nights in a row",
+   "feel": "when the phone warns that somebody is packing a bag",
+   "reason": "1: the first short night, so the walk is never a surprise (rule 295)",
+   "source": "VAMILY rule 619; records/BOHEMIA_SMALL_ONE_THE_COMPANY_BOOK_12_12_26.md (g)",
+   "owner": "small one",
+   "range": [
+    1,
+    4
+   ],
+   "slider": false,
+   "status": "live"
+  },
+  {
+   "id": "small.nick_boss",
+   "const": "ours.json the_company_book.nick_boss (engine/bohemia_company_book.js)",
+   "unit": "bosses put down",
+   "feel": "when putting down a boss names a man",
+   "reason": "1: the first boss",
+   "source": "VAMILY rule 619; records/BOHEMIA_SMALL_ONE_THE_COMPANY_BOOK_12_12_26.md (f)",
+   "owner": "small one",
+   "range": [
+    1,
+    3
+   ],
+   "slider": false,
+   "status": "live"
+  },
+  {
+   "id": "small.nick_kills_one_kind",
+   "const": "ours.json the_company_book.nick_kills_one_kind (engine/bohemia_company_book.js)",
+   "unit": "kills with one kind of weapon",
+   "feel": "when a man is named after his weapon",
+   "reason": "10: the dispatch's number",
+   "source": "VAMILY rule 619; records/BOHEMIA_SMALL_ONE_THE_COMPANY_BOOK_12_12_26.md (f)",
+   "owner": "small one",
+   "range": [
+    5,
+    30
+   ],
+   "slider": false,
+   "status": "live"
+  },
+  {
+   "id": "small.nick_lived_at_one",
+   "const": "ours.json the_company_book.nick_lived_at_one (engine/bohemia_company_book.js)",
+   "unit": "times struck down and lived",
+   "feel": "when living through it names a man",
+   "reason": "1: once is enough to be talked about",
+   "source": "VAMILY rule 619; records/BOHEMIA_SMALL_ONE_THE_COMPANY_BOOK_12_12_26.md (f)",
+   "owner": "small one",
+   "range": [
+    1,
+    3
+   ],
+   "slider": false,
+   "status": "live"
+  },
+  {
+   "id": "small.nick_days",
+   "const": "ours.json the_company_book.nick_days (engine/bohemia_company_book.js)",
+   "unit": "days with the company",
+   "feel": "when long service names a man",
+   "reason": "100: the dispatch's number",
+   "source": "VAMILY rule 619; records/BOHEMIA_SMALL_ONE_THE_COMPANY_BOOK_12_12_26.md (f)",
+   "owner": "small one",
+   "range": [
+    30,
+    365
+   ],
+   "slider": false,
+   "status": "live"
   }
  ],
  "enemies": {

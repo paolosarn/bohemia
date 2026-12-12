@@ -79,6 +79,9 @@ button{font:inherit;color:inherit}
 #hurtrow{display:none;grid-template-columns:auto 1fr;column-gap:4px;align-items:center;margin-top:3px}
 #hurtrow.on{display:grid}
 #keptrow{display:none;grid-template-columns:auto 1fr;column-gap:4px;align-items:center;margin-top:3px}#keptrow.on{display:grid}   /* __THE_WHOLE_COMPANY_ON_THE_GLASS__ */
+#deadrow{display:none;margin-top:3px}#deadrow.on{display:flex;justify-content:flex-start}   /* SMALL ONE (rule 619(d)): THE DEAD: N, one small line under the company */
+#deadln{min-height:28px;padding:0 8px;background:rgba(20,10,8,.55);color:#c98a7a;border:1px solid #4a2a22;border-radius:4px;font:700 10px/1 ui-monospace,monospace;letter-spacing:.8px}
+#payoff{min-height:44px;padding:0 10px;background:#2c2414;color:#f0dca8;border:1px solid #7a6232;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.8px;flex:0 0 auto}#payoff:disabled{opacity:.45}   /* SMALL ONE (rule 619(a)): pay him off */
 #hurt.line{justify-content:flex-start}
 /* HIM */
 #man{grid-area:man;touch-action:pan-y}
@@ -228,7 +231,7 @@ canvas[data-face=fresh]{image-rendering:auto}   /* the fresh portrait is a rende
   html body #said{font-size:13px;height:56px} html body #tabs button{font-size:13px;min-height:44px} html body #tabs .n{font-size:12px} html body #bag .slot b{font-size:13px}
   html body .lugrid button{min-height:52px} html body .lugrid button small{font-size:10px} html body .lugrid button .v,html body .lugrid button .v b{font-size:16px} html body .levelup>b{font-size:14px}
   html body .stats>div{font-size:17px} html body #bar .t{font-size:15px}
-  html body .plist button{font-size:13px} html body .plist button i{font-size:11px} html body #dismiss,html body #letgo,html body #keep{font-size:13px;min-height:44px}
+  html body .plist button{font-size:13px} html body .plist button i{font-size:11px} html body #dismiss,html body #letgo,html body #keep,html body #payoff{font-size:13px;min-height:44px} html body #deadln{font-size:12px}
   .doll{grid-template-columns:76px 1fr 76px} .gslot{height:72px} .bagrow{grid-template-columns:64px 64px} .bagrow .gslot{height:64px}
   .rbody,.face.big{width:144px;height:248px}
   .stats>div{min-height:36px;font-size:14px}
@@ -396,7 +399,8 @@ html:not(#ts-a):not(#ts-b):not(#ts-c) body[data-view=man] #said{height:auto!impo
 <div id="strip">
 <div id="lines"><div class="ln">FRONT</div><div class="line" id="front"></div><div class="ln">BACK</div><div class="line" id="back"></div></div>
 <div id="hurtrow"><div class="ln" id="hurth">LAID UP</div><div class="line" id="hurt"></div></div>
-<div id="keptrow"><div class="ln" id="kepth">KEPT</div><div class="line" id="kept"></div></div>  <!-- __THE_WHOLE_COMPANY_ON_THE_GLASS__ (UI 9, rule 402 amended): the men past the line's eighteen places, Battle Brothers' reserve row; draft:true -->
+<div id="keptrow"><div class="ln" id="kepth">KEPT</div><div class="line" id="kept"></div></div>
+<div id="deadrow"><button type="button" id="deadln" data-draft="true">THE DEAD: 0</button></div>  <!-- SMALL ONE (rule 619(d)): a tap lists their names, their days and their bills -->  <!-- __THE_WHOLE_COMPANY_ON_THE_GLASS__ (UI 9, rule 402 amended): the men past the line's eighteen places, Battle Brothers' reserve row; draft:true -->
 </div>
 <div id="man"><div id="card"></div></div>
 <div id="said"></div>
@@ -406,6 +410,7 @@ html:not(#ts-a):not(#ts-b):not(#ts-c) body[data-view=man] #said{height:auto!impo
 <div id="ghost"></div>
 <script src="../engine/bohemia_roster.js"></script>
 <script src="../engine/bohemia_mood.js"></script>  <!-- __THE_NERVE_MATTERS__ (COMBAT FOURTEEN, rule 591): every man's mood, a face by his name -->
+<script src="../engine/bohemia_company_book.js"></script>  <!-- SMALL ONE (VAMILY rule 619): the payoff, the dead counted with their bills, the nickname a feat earns -->
 <script src="../engine/bohemia_home.js"></script>  <!-- __HOME_BASE_TRAINED__ (HOME BASE 11/17, rule 453): a man trained at his place's yard climbs faster from his next fights -->
 <script src="bohemia_ui_no_scroll.js"></script><script src="bohemia_ui_weapon_card.js"></script>  <!-- UI 8 (rule 397): a weapon tapped says its blows -->  <!-- __SCROLLING_IS_ILLEGAL__ (UI 8, rule 402): the stash in pages of whole rows, the card fitted to a short glass; nothing scrolls -->
 <script src="../engine/bohemia_kill_tally.js"></script>  <!-- WORDS [kills and the strongest foe] (rule 316): his fights, kills and best foe in his own record -->
@@ -467,6 +472,9 @@ function afterFight(rows){
   (rows||[]).forEach(function(r){ var m = S.crew.filter(function(x){ return x.name === r.name; })[0]; if(!m) return;
     /* WORDS [kills and the strongest foe] (rule 316): one fight more, his kills, the strongest foe he put down (the dead keep theirs) */
     if(window.BohemiaKillTally) m.tally = BohemiaKillTally.add(m.tally, r);
+    /* SMALL ONE (rule 619(f)): the fight's feats toward his nickname: a boss put down, his kills with the kind in his hand, struck
+       down to one and lived; (b)(d) a dead man in the book once (the shell already wrote him when the fight ended) */
+    try{ if(window.BohemiaBook){ if(r.dead && !m.main) BohemiaBook.died(r, { day: S.today || null }); else BohemiaBook.feat(m.name, !!m.main, r, m.gear && m.gear.main && m.gear.main.cls || null); } }catch(e){}
     if(r.dead && !m.main){ m.dead = true; hurt.push(m.name + ' is dead'); return; }
     /* STRUCK DOWN AND LIVED (COMBAT [struck down]; CAMP rule 234, Paolo 10/26: 'they're still active... they should just have
        that debuff'): ONE HITPOINT AND STILL IN THE LINE. The wiki's permanent mark for good (every one he takes, kept), and the
@@ -884,9 +892,28 @@ function draw(){
       if(waiting(m)){ var up = document.createElement('i'); up.className = 'up'; up.textContent = '+'; up.setAttribute('aria-hidden', 'true'); d.appendChild(up); }
       d.setAttribute('aria-label', m.name + ', kept out of the line'); kp.appendChild(d); });
     document.getElementById('keptrow').classList.toggle('on', kany); }
+  drawDead();
   drawCard(); drawBag(); talkOnLine();
   try{ if(window.BohemiaCrewCamp) BohemiaCrewCamp.draw(CREW_CAMP); }catch(e){}   /* STAFF 3 (rule 471(b)): the camp's row, and his card and the stash while one of the camp is picked */
 }
+/* ==== SMALL ONE __THE_DEAD_ARE_COUNTED__ (VAMILY rule 619(c)(d)): one small line under the company, THE DEAD: N, nothing while
+   nobody has died; a tap lists every one of them, his name (and the name the company gave him), his days with the company and his
+   bill: hired, paid and fed against what he brought in (engine/bohemia_company_book.js deadCard). A man the climb file kept dead from
+   before the book was opened is written into it once, with the map's day ==== */
+function deadList(){
+  if(!window.BohemiaBook) return [];
+  try{ var have = {}; BohemiaBook.dead().forEach(function(d){ have[d.k] = 1; });
+    S.crew.forEach(function(m){ if(m && m.dead && !m.main && !have[BohemiaBook.key(m.name, false)]) BohemiaBook.died({ name: m.name }, { day: S.today || null }); });
+    var pg = upFind('purseGet'), purse = null; try{ purse = typeof pg === 'function' ? pg() : null; }catch(e){}
+    return BohemiaBook.dead().map(function(d){ var o = Object.assign({}, d); o.bill = BohemiaBook.bill(d.name, false, { days: d.days, purse: purse, until: d.day }); return o; }); }catch(e){ return []; }
+}
+function drawDead(){
+  var row = document.getElementById('deadrow'), b = document.getElementById('deadln'); if(!row || !b) return;
+  var list = deadList(); row.classList.toggle('on', list.length > 0); b.textContent = 'THE DEAD: ' + list.length; b.dataset.n = list.length;
+  if(!b.dataset.wired){ b.dataset.wired = '1'; b.addEventListener('click', function(e){ e.stopPropagation(); var L = deadList(); if(!L.length) return;
+    BohemiaBook.deadCard(document, L, { x: e.clientX || innerWidth / 2, y: e.clientY || innerHeight / 2 }); sfx('equip'); }); }
+}
+/* ==== end __THE_DEAD_ARE_COUNTED__ ==== */
 /* what the camp's part of this screen (slices/bohemia_crew_camp.js) borrows of it: the one stash, a face, an item's picture, the line */
 var CREW_CAMP = { S: S, saveBag: function(){ saveBag(); }, redraw: function(){ draw(); }, say: function(t){ say(t); }, sfx: function(e){ sfx(e); },
   faceCanvas: function(m){ return faceCanvas(m); }, itemPic: function(it, px){ return itemPic(it, px); }, shortName: function(it){ return shortName(it); }, face: function(it){ return face(it); }, slots: function(){ return BAG_SLOTS; } };
@@ -1040,6 +1067,10 @@ function drawCard(){
   var who = document.createElement('div'); who.className = 'who';
   var id = document.createElement('div'); id.className = 'id';
   var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = m.name; id.appendChild(nm);
+  /* SMALL ONE (VAMILY rule 619(f)): the name a feat earned him rides in his name ('RAFA "NOT YET" REYES'; engine/bohemia_company_book.js,
+     the feats in records/target/bb/company_book.json); a tap on it says why. The phone's face reads this same line */
+  try{ var nk = window.BohemiaBook && !m.main ? BohemiaBook.nick(m.name, false, S.today || null) : null;
+    if(nk){ nm.textContent = BohemiaBook.named(m.name, nk); nm.dataset.nick = nk; var nw = BohemiaBook.nickWhy(m.name, false); if(nw){ nm.title = nw; nm.addEventListener('click', function(){ say(m.name.split(' ')[0] + ' is ' + nk + ': ' + nw + '.'); }); } } }catch(e){}
   /* EYES [eyes: you the companion] and [eyes: two cards disagree] (rule 150): YOU are the leader, no wage and no 'companion';
      what a man costs is what the map takes at nightfall, 'n a night' (records/target/bb/nightly_bill.json), never the wiki's daily wage */
   var sub = document.createElement('div'); sub.className = 'sub';
@@ -1067,14 +1098,19 @@ function drawCard(){
   /* ==== __A_DISMISS_BUTTON__ (rule 171, Paolo 10/25: 'there's not a dismiss button, bro, what if I want to dismiss people').
      One button, one confirm; YOU have none (the third votes: the main character never dies, and never leaves). ==== */
   if(!m.main && !m.dead){
-    if(S.ask === S.sel){ var ak = document.createElement('div'); ak.className = 'ask'; var q = document.createElement('b'); q.textContent = 'LET ' + m.name.split(' ')[0] + ' GO?'; ak.appendChild(q);
+    if(S.ask === S.sel){ var ak = document.createElement('div'); ak.className = 'ask'; var q = document.createElement('b'); var po = payoffOf(m); q.textContent = 'LET ' + m.name.split(' ')[0] + ' GO?' + (po ? '  ' + BohemiaBook.dayWord(po.days).toUpperCase() + ' WITH YOU' : ''); ak.appendChild(q);
       var rw = document.createElement('div'); rw.className = 'row';
-      var yes = document.createElement('button'); yes.type = 'button'; yes.id = 'letgo'; yes.textContent = 'YES'; yes.addEventListener('click', function(){ dismiss(S.sel); }); rw.appendChild(yes);
+      /* SMALL ONE (VAMILY rule 619(a)): Battle Brothers' compensation first, a battery a day he served; NOTHING is free and the
+         company sees it (their mood, the face by every name) */
+      if(po){ var pb = document.createElement('button'); pb.type = 'button'; pb.id = 'payoff'; pb.dataset.pay = po.pay; pb.textContent = 'PAY ' + BohemiaMoneyWords.bat(po.pay, 'caps'); pb.disabled = po.have < po.pay;
+        pb.addEventListener('click', function(){ dismiss(S.sel, true); }); rw.appendChild(pb); }
+      var yes = document.createElement('button'); yes.type = 'button'; yes.id = 'letgo'; yes.textContent = po ? 'NOTHING' : 'YES'; yes.addEventListener('click', function(){ dismiss(S.sel); }); rw.appendChild(yes);
       var no = document.createElement('button'); no.type = 'button'; no.id = 'keep'; no.textContent = 'KEEP HIM'; no.addEventListener('click', function(){ S.ask = null; say(''); drawCard(); }); rw.appendChild(no);
       ak.appendChild(rw); who.appendChild(ak); }
     else { var db = document.createElement('button'); db.type = 'button'; db.id = 'dismiss'; db.dataset.act = 'dismiss'; db.textContent = 'DISMISS';
-      db.addEventListener('click', function(){ S.ask = S.sel; S.cmp = null; S.pick = null; var g = gearOf(m);
-        say(m.name + ' takes his pay and walks.' + (g.length ? ' His ' + g.map(function(x){ return shortName(x.it); }).join(', ') + ' come' + (g.length === 1 ? 's' : '') + ' back to the stash.' : '') + ' His wage stops.'); draw(); });
+      db.addEventListener('click', function(){ S.ask = S.sel; S.cmp = null; S.pick = null; var g = gearOf(m), po = payoffOf(m);
+        say((po ? m.name + ' has been with you ' + BohemiaBook.dayWord(po.days) + '. Pay him off, ' + BohemiaMoneyWords.bat(po.pay) + ', or let him go with nothing and the others see it.'
+          : m.name + ' takes his pay and walks.') + (g.length ? ' His ' + g.map(function(x){ return shortName(x.it); }).join(', ') + ' come' + (g.length === 1 ? 's' : '') + ' back to the stash.' : '') + ' His wage stops.'); draw(); });   /* draft:true */
       who.appendChild(db); }
   }
   el.appendChild(who);
@@ -1461,8 +1497,24 @@ function gearOf(m){ var out = []; ['main','off','body','head','bag1','bag2','bel
 function upFind(name){ try{ for(var w = window, k = 0; w && k < 6; k++){ if(w[name]) return w[name];
   var f = w.document && w.document.getElementById('cityFrame'); if(f && f.contentWindow && f.contentWindow[name]) return f.contentWindow[name];
   if(w.parent === w) break; w = w.parent; } }catch(e){} return null; }
-function dismiss(i){
+/* SMALL ONE (VAMILY rule 619(a)): what letting him go fairly costs: his days with the company (engine/bohemia_company_book.js), a
+   battery a day (ours.json the_company_book, Battle Brothers' 10 crowns a day), and what the purse holds (the map's own) */
+function payoffOf(m){
+  if(!m || m.main || !window.BohemiaBook || !window.BohemiaMoneyWords) return null;
+  try{ var d = BohemiaBook.days(m.name, false, S.today || 1), pay = BohemiaBook.payoff(d), lb = upFind('loopBats'), have = typeof lb === 'function' ? lb() | 0 : 0;
+    return { days: d, pay: pay, have: have }; }catch(e){ return null; }
+}
+function dismiss(i, paid){
   var m = S.crew[i]; if(!m || m.main) return false;
+  /* SMALL ONE (rule 619(a)): paid off out of the purse (refused, nothing happens, when it cannot cover it); let go with nothing, every
+     man left sees it (engine/bohemia_mood.js hit: Battle Brothers' 'dismissed men without compensation') */
+  var po = payoffOf(m), payWas = 0;
+  if(paid && po){ var P = upFind('BohemiaPurse'), pg = upFind('purseGet'), rp = null;
+    try{ rp = P && typeof pg === 'function' ? P.debit(pg(), 'electricity', po.pay, 'paid off: ' + m.name, 'payoff:' + m.name, S.today || null) : null; }catch(e){ rp = null; }
+    if(!rp || !rp.applied){ say('You do not have ' + BohemiaMoneyWords.bat(po.pay) + ' to pay ' + m.name.split(' ')[0] + ' off.'); return false; }
+    payWas = po.pay; try{ var bp = upFind('__barPaintRead'); if(typeof bp === 'function') bp(); var pb = upFind('billPublish'); if(typeof pb === 'function') pb(); }catch(e){} }
+  else if(po && window.BohemiaMood && BohemiaMood.hit){ try{ BohemiaMood.hit(S.crew.filter(function(x){ return x !== m && !x.dead && !x.main; }).map(function(x){ return { name: x.name, main: false }; }),
+    BohemiaBook.table().payoff_skipped_mood, BohemiaBook.line('skipped_why', { first: BohemiaBook.first(m.name) }), S.today || null); }catch(e){} }
   var back = [], kept = [], at = order().indexOf(i);
   gearOf(m).forEach(function(g){ if(S.bag.length < BAG_SLOTS){ if(g.it.keep == null) g.it.keep = true; S.bag.push(g.it); back.push(g.it); } else kept.push(g.it); m.gear[g.slot] = null; });
   /* the line loses him, and every index past his moves down one */
@@ -1480,11 +1532,11 @@ function dismiss(i){
   var o = order(); S.sel = o.length ? o[Math.min(o.length - 1, Math.max(0, at))] : 0;   /* the man who stood next to him in the strip */
   S.ask = null; S.cmp = null; S.pick = null; S.raise = null; S.talked = null;
   saveBag(); saveClimb(); saveForm();
-  var words = m.name + ' took his pay and walked.' + (back.length ? ' His ' + back.map(shortName).join(', ') + (back.length === 1 ? ' is' : ' are') + ' in the stash.' : '') + (kept.length ? ' The stash was full: he walked off in his ' + kept.map(shortName).join(', ') + '.' : '');   /* draft:true */
-  post('dismiss', {name:m.name, back:back.map(function(x){ return x.id; }), kept:kept.map(function(x){ return x.id; })}); sfx('equip');
-  try{ var F = upFind('BOHEMIA_FEED'); if(F && F.push) F.push({ who: '@thecrew', txt: m.name + ' is out. You let him go. ' + (back.length ? 'Left his gear.' : 'Took nothing.'), kind: 'mine', draft: true }); }catch(e){}   /* the phone's feed says it (draft:true) */
+  var words = (po ? (payWas ? BohemiaBook.line('paid_off', { name: m.name, pay: BohemiaMoneyWords.bat(payWas) }) : BohemiaBook.line('let_go_cold', { name: m.name })) : m.name + ' took his pay and walked.') + (back.length ? ' His ' + back.map(shortName).join(', ') + (back.length === 1 ? ' is' : ' are') + ' in the stash.' : '') + (kept.length ? ' The stash was full: he walked off in his ' + kept.map(shortName).join(', ') + '.' : '');   /* draft:true */
+  post('dismiss', {name:m.name, back:back.map(function(x){ return x.id; }), kept:kept.map(function(x){ return x.id; }), paid:payWas}); sfx('equip');
+  try{ var F = upFind('BOHEMIA_FEED'); if(F && F.push) F.push({ who: '@thecrew', txt: m.name + ' is out. ' + (payWas ? 'Paid off, ' + BohemiaMoneyWords.bat(payWas) + '. ' : po ? 'You let him go with nothing. ' : 'You let him go. ') + (back.length ? 'Left his gear.' : 'Took nothing.'), kind: 'mine', draft: true }); }catch(e){}   /* the phone's feed says it (draft:true) */
   try{ var D = upFind('DAY'); if(D && D.happened) D.happened(m.name + ' was let go.', 'crew'); }catch(e){}
-  window.__DISMISSED = { name: m.name, back: back.length, kept: kept.length, n: (window.__DISMISSED ? window.__DISMISSED.n : 0) + 1 };
+  window.__DISMISSED = { name: m.name, back: back.length, kept: kept.length, paid: payWas, cold: !!po && !payWas, n: (window.__DISMISSED ? window.__DISMISSED.n : 0) + 1 };
   say(words); draw(); return true;
 }
 /* ==== end __A_DISMISS_BUTTON__ ==== */

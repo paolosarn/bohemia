@@ -24091,6 +24091,32 @@ function crewBillNight(){
   try{ var BMo = window.BohemiaMood || (window.parent && window.parent !== window ? window.parent.BohemiaMood : null), menMo = crewMen() || [];
     if(BMo && BMo.night) BMo.night({ names: menMo.map(function(m){ return { name: m && m.name, main: !!(m && m.main) }; }), paid: due - paid <= 0, hungry: paid < food,
       chest: (typeof window.__CHEST_STEP === 'function' ? window.__CHEST_STEP() : 0) | 0, day: loopDay() }); }catch(_e){}
+  /* ==== SMALL ONE __THE_UNPAID_WALK__ (VAMILY rule 619(g); Battle Brothers first: unpaid and unfed men lose mood, an angry one deserts
+     in the night). The night goes in the company book (engine/bohemia_company_book.js night: each man's pay and food for his bill,
+     (c)); the FIRST night the bill goes short the phone warns; the SECOND in a row the least loyal man (the lowest mood, the newest on a
+     tie; never YOU) walks: let go by the one write (engine/bohemia_hire_lock.js dismiss, why 'deserted', so rule 295's lock never brings
+     him back as a ghost), his one line on the phone with his name, his face at the foot of the map, the day's log. Nothing else walks
+     anybody (the old walk, BILL.walks, stays 0). The numbers are ours.json the_company_book ==== */
+  try{ var BKn = window.BohemiaBook || (window.parent && window.parent !== window ? window.parent.BohemiaBook : null), menK = crewMen() || [];
+    if(BKn && BKn.night && menK.length){
+      var hiredK = {}; try{ (JSON.parse(localStorage.getItem('bohemia.hired.v1') || '[]') || []).forEach(function(h){ if(h && h.name) hiredK[String(h.name).toUpperCase()] = h; }); }catch(_e){}
+      var wmK = window.BohemiaCamp ? BohemiaCamp.mult('wage') : 1, wgK = wagonGet();
+      var wageK = function(m){ if(!m || m.main) return 0; var h = hiredK[String(m.name || '').toUpperCase()]; if(h && window.BohemiaWages) return BohemiaWages.wage(h.background || m.background, m.level || h.level || 1) * wmK; return wgK && wgK.wage > 0 ? wgK.wage * wmK : 0; };
+      var nK = BKn.night({ men: menK.map(function(m){ return { name: m && m.name, main: !!(m && m.main), wage: wageK(m) }; }), food: food, share: due > 0 ? paid / due : 1, short: due - paid > 0, day: loopDay() });
+      window.__BOOK_NIGHT = nK; var FK = window.BOHEMIA_FEED;
+      if(nK.warn){ var wlK = BKn.pickLine('warn', 'warn:' + loopDay()); try{ if(FK && FK.push) FK.push({ who: '@thecrew', txt: wlK, kind: 'mine', draft: true }); }catch(_e){} try{ if(typeof DAY !== 'undefined' && DAY.happened) DAY.happened(wlK, 'bill'); }catch(_e){} }
+      if(nK.desert){ var BMk = window.BohemiaMood || (window.parent && window.parent !== window ? window.parent.BohemiaMood : null), whoK = BKn.leastLoyal(menK, BMk && BMk.of ? BMk.of : null);
+        if(whoK){ var rowK = { name: String(whoK.name), look: whoK.look || null, hired: !!(whoK.hired || hiredK[String(whoK.name).toUpperCase()]), day: loopDay() };
+          if(window.BohemiaHireLock && BohemiaHireLock.dismiss) BohemiaHireLock.dismiss(rowK, 'deserted');
+          else { var wK = crewWalked(); wK.push({ name: rowK.name, look: rowK.look, hired: rowK.hired, dismissed: true, why: 'deserted', day: rowK.day }); try{ localStorage.setItem(CREW_WALKED_KEY, JSON.stringify(wK)); }catch(_e){} }
+          BKn.deserted(whoK.name, loopDay());
+          var dlK = BKn.pickLine('deserted', whoK.name + ':' + loopDay());
+          try{ if(FK && FK.push) FK.push({ who: '@' + BKn.first(whoK.name).toLowerCase(), txt: dlK, kind: 'mine', draft: true }); }catch(_e){}
+          try{ if(typeof DAY !== 'undefined' && DAY.happened) DAY.happened(BKn.line('deserted_log', { name: whoK.name }), 'crew'); }catch(_e){}
+          try{ billSpeaks(rowK, dlK); }catch(_e){}
+          BILL.last.walked = rowK.name; BILL.last.deserted = true;
+          window.__DESERTED = { name: rowK.name, line: dlK, day: loopDay(), n: (window.__DESERTED ? window.__DESERTED.n : 0) + 1 }; } } } }catch(_e){}
+  /* ==== end __THE_UNPAID_WALK__ ==== */
   try{ setTimeout(function(){ saveNow('night'); }, 0); }catch(_e){}   /* __THE_SAVE_REMEMBERS__: the night */
   try{ if(typeof DAY !== 'undefined' && DAY.happened) DAY.happened(walked ? (walked.name + ' walked: no batteries for food.') : ('The crew ate: ' + BohemiaMoneyWords.bat(paid) + '.'), 'bill'); }catch(_e){}   /* draft:true */
   try{ if(meat && meat.line && typeof DAY !== 'undefined' && DAY.happened) DAY.happened(meat.line, 'bill'); }catch(_e){}   /* CAMP EIGHT: the meat went first, said */
@@ -24104,8 +24130,8 @@ function crewBillNight(){
    for eight beats; a tap lets it go. Nothing stops the march and nothing waits on it. No face to draw, no words on the map:
    the line is on the phone either way. */
 var BILL_FACES_ASKED = false;
-function billSpeaks(who){
-  var line = 'Sin baterías no hay comida, jefe. I’m gone.';   /* draft:true, WORDS' to overwrite */
+function billSpeaks(who, said){
+  var line = said || 'Sin baterías no hay comida, jefe. I’m gone.';   /* draft:true, WORDS' to overwrite; SMALL ONE (rule 619(g)): a deserter's own line */
   var show = function(){
     var F = window.BohemiaCrewFaces; if(!F || !who.look || !F.has(who.look)) return;
     var el = document.getElementById('billtalk');
