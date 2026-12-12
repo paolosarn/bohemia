@@ -36,25 +36,54 @@
    ========================================================================== */
 (function (root) {
   'use strict';
-  var ORDER = ['hp', 'fatigue', 'ranged_skill', 'melee_skill', 'ranged_defense', 'melee_defense', 'resolve', 'initiative'];
-  var NAME = { hp: 'HITPOINTS', fatigue: 'FATIGUE', ranged_skill: 'RANGED SKILL', melee_skill: 'MELEE SKILL',
-    ranged_defense: 'RANGED DEFENCE', melee_defense: 'MELEE DEFENCE', resolve: 'RESOLVE', initiative: 'INITIATIVE' };
+  /* ==== __BOHEMIAN__ (STATS ONE, VAMILY rule 615, Paolo 12/12, LOCKED: 'I like this a lot... This is what it was supposed to
+     be'). THE EIGHT ARE RENAMED AND ORDERED SO THEIR FIRST LETTERS SPELL BOHEMIAN, the way a word made of the stats works (the idea
+     only, never another game's names or look): B BLOCK (melee defense), O OFFENSE (melee skill), H HEALTH (hit points), E ENDURANCE
+     (fatigue), M MARKSMANSHIP (ranged skill), I INITIATIVE, A AVOIDANCE (ranged defense), N NERVE (resolve). AMENDS rule 247's order
+     (newest date wins). The DATA keys stay as they are (hp, fatigue, resolve, initiative, melee_skill, ranged_skill, melee_defense,
+     ranged_defense) and so does the dice's order (engine/bohemia_roster.js STATS): only the words he reads and their order change.
+     ONE PLACE: every screen that names a stat reads NAME (the whole word), ABBR (three letters, two for HP: one set everywhere a stat
+     shows short), WORD (in a sentence) or reword() (a line of the game's data that still says Battle Brothers' word) from here;
+     gates/bohemian_stats_gate.js holds every screen to it. ==== */
+  var ORDER = ['melee_defense', 'melee_skill', 'hp', 'fatigue', 'ranged_skill', 'initiative', 'ranged_defense', 'resolve'];
+  var NAME = { melee_defense: 'BLOCK', melee_skill: 'OFFENSE', hp: 'HEALTH', fatigue: 'ENDURANCE', ranged_skill: 'MARKSMANSHIP',
+    initiative: 'INITIATIVE', ranged_defense: 'AVOIDANCE', resolve: 'NERVE' };
+  var ABBR = { melee_defense: 'BLK', melee_skill: 'OFF', hp: 'HP', fatigue: 'END', ranged_skill: 'MRK', initiative: 'INI',
+    ranged_defense: 'AVD', resolve: 'NRV' };
+  var WORD = { melee_defense: 'Block', melee_skill: 'Offense', hp: 'Health', fatigue: 'Endurance', ranged_skill: 'Marksmanship',
+    initiative: 'Initiative', ranged_defense: 'Avoidance', resolve: 'Nerve' };
+  /* a line from the game's data (a perk, an injury, a trait, an item) still in Battle Brothers' words: the stat's old name becomes
+     its BOHEMIAN name, in the line's own case ('-20% Melee Skill' -> '-20% Offense', 'MAX FATIGUE' -> 'ENDURANCE', '15 fatigue' ->
+     '15 endurance'); every other word is left as it is */
+  var OLD = [
+    [/\b(?:max(?:imum)?\.?\s+)?fatigue\b/gi, 'fatigue'], [/\bstamina\b/gi, 'fatigue'],
+    [/\bmelee\s+skill\b/gi, 'melee_skill'], [/\branged\s+skill\b/gi, 'ranged_skill'],
+    [/\bmelee\s+def(?:en[cs]e)?\b/gi, 'melee_defense'], [/\branged\s+def(?:en[cs]e)?\b/gi, 'ranged_defense'],
+    [/\bhit\s?points\b/gi, 'hp'], [/\bresolve\b/gi, 'resolve']];
+  function caseLike(src, w) { return src === src.toUpperCase() ? w.toUpperCase() : src[0] === src[0].toUpperCase() ? w : w.toLowerCase(); }
+  function reword(t) {
+    if (t == null) return t; var s = String(t);
+    OLD.forEach(function (p) { s = s.replace(p[0], function (m) { return caseLike(m, WORD[p[1]]); }); });
+    return s;
+  }
+  /* ==== end __BOHEMIAN__ ==== */
   /* ==== __HIS_WORDS_BESIDE_THEIRS__ (CHARACTER 6, VAMILY rule 499(j), Paolo 11/30, note 11: 'stars in melee defense, melee
      offense, and health. Ideally, I would want him to have stars in fatigue'; note 1: he raises 'his stamina, his confidence...
      and his speed in battle'). The coordinator: Battle Brothers' words first, his beside them (FATIGUE = stamina, RESOLVE =
      confidence, INITIATIVE = speed); his 10/26 words for the rest (rule 247: 'ranged attack, melee attack'), 'health' his 11/30.
      ONE PLACE: every screen that names a stat in words reads say() or HIS from here; the defences carry no word of his (he says
      them as Battle Brothers does). ==== */
-  var HIS = { hp: 'health', fatigue: 'stamina', ranged_skill: 'attack', melee_skill: 'attack', ranged_defense: '', melee_defense: '',
-    resolve: 'confidence', initiative: 'speed' };
-  /* the name as it fits on a bar on his phone (the crew screen's own short forms) */
-  var SHORT = { hp: 'HITPOINTS', fatigue: 'FATIGUE', ranged_skill: 'RANGED SKILL', melee_skill: 'MELEE SKILL', ranged_defense: 'RANGED DEF',
-    melee_defense: 'MELEE DEF', resolve: 'RESOLVE', initiative: 'INITIATIVE' };
-  function say(k) { return (NAME[k] || String(k).toUpperCase()) + (HIS[k] ? ' (' + HIS[k] + ')' : ''); }
-  /* his stars in words, most stars first then his order: 'FATIGUE (stamina) 2 stars, RESOLVE (confidence) 1 star' */
+  /* STATS ONE (rule 615): his BOHEMIAN names ARE the words now, so no second word rides beside them ('FATIGUE (stamina)' is gone);
+     HIS stays, empty, for a screen that still reads it */
+  var HIS = { hp: '', fatigue: '', ranged_skill: '', melee_skill: '', ranged_defense: '', melee_defense: '', resolve: '', initiative: '' };
+  /* the name as it fits on a bar on his phone: the whole BOHEMIAN word (MARKSMANSHIP, the longest, is 12 letters; a bar too short
+     for it drops it and the icon and the stars say it, as before) */
+  var SHORT = NAME;
+  function say(k) { return NAME[k] || String(k).toUpperCase(); }
+  /* his stars in words, in the BOHEMIAN order like every list of the eight (STATS ONE, rule 615): 'BLOCK 2 stars, NERVE 1 star' */
   function starred(stars) {
     var s = stars || {};
-    return ORDER.filter(function (k) { return (s[k] | 0) > 0; }).sort(function (a, b) { return (s[b] | 0) - (s[a] | 0) || ORDER.indexOf(a) - ORDER.indexOf(b); });
+    return ORDER.filter(function (k) { return (s[k] | 0) > 0; });
   }
   function starWords(stars) {
     var ks = starred(stars);
@@ -115,7 +144,7 @@
   /* his ceiling on the bar: the number shown now (his own, or with what he wears) plus what is left to gain */
   function ceilingOf(man, k, shown) { var n = shown != null ? +shown : ((man && man.stats && man.stats[k]) || 0); return n + growth(man, k); }
 
-  var API = { ORDER: ORDER, NAME: NAME, HIS: HIS, say: say, starred: starred, starWords: starWords, RULE_KEY: RULE_KEY, DATA: DATA, compute: compute, load: load, maxOf: maxOf, fill: fill, growth: growth, ceilingOf: ceilingOf };
+  var API = { ORDER: ORDER, NAME: NAME, ABBR: ABBR, WORD: WORD, SHORT: SHORT, reword: reword, HIS: HIS, say: say, starred: starred, starWords: starWords, RULE_KEY: RULE_KEY, DATA: DATA, compute: compute, load: load, maxOf: maxOf, fill: fill, growth: growth, ceilingOf: ceilingOf };
   root.BohemiaStats = API;
   if (typeof document === 'undefined') return;
 
@@ -137,6 +166,10 @@
     + '.bst-glass{--bst-ink:#f2e4c6;--bst-track:rgba(0,0,0,.32);--bst-edge:rgba(255,236,200,.28);--bst-up:#8fd16a;--bst-dn:#f08a6c;--bst-tick:rgba(255,236,200,.7);--bst-tag:rgba(14,11,8,.7)}'
     + '.bst-row{display:grid!important;grid-template-columns:24px 23px minmax(0,1fr) 40px;align-items:center;column-gap:4px;min-height:20px;white-space:nowrap;color:var(--bst-ink)}'   /* the last column always held: nothing moves when a change shows (rule 250) */
     + '.bst-row>b.bst-chg{justify-content:flex-end}'
+    /* __BOHEMIAN__: a row that carries its three letters (o.abbr) has one column more, the letters before the stars; the first letter lit */
+    + '.bst-row.bst-abr{grid-template-columns:24px 26px 23px minmax(0,1fr) 40px}.bst-row.bst-abr.bst-noic{grid-template-columns:26px 23px minmax(0,1fr) 40px}'
+    + '.bst-row>i.bst-ab{display:inline-block;font-style:normal;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:11px;line-height:12px;letter-spacing:.5px;white-space:nowrap;color:var(--bst-ink)}'
+    + '.bst-row>i.bst-ab::first-letter{color:var(--u-gold,#d9a85a)}'
     + '.bst-row>.bst-ic{display:inline-flex;align-items:center;width:24px;height:20px;font-size:0}'
     + 'i.bst-ic{background:center/24px 24px no-repeat;image-rendering:pixelated}'
     + '.bst-st{display:flex!important;align-items:center;gap:1px;width:23px;height:9px;margin:0!important;font-style:normal;line-height:0}'
@@ -222,7 +255,9 @@
       var ic = el(o.icon === 'span' ? 'span' : 'i', 'bst-ic'); ic.setAttribute('aria-label', o.label || NAME[k]);
       if (o.icon !== 'span') { ic.style.backgroundImage = 'url(' + iconURL(k) + ')'; ic.setAttribute('role', 'img'); }
       r.appendChild(ic);
-    } else if (o.label !== false) r.appendChild(el('i', 'bst-sr', (o.label || NAME[k]) + ' '));
+    } else if (o.label !== false && !o.abbr) r.appendChild(el('i', 'bst-sr', (o.label || NAME[k]) + ' '));
+    /* __BOHEMIAN__ (rule 615): o.abbr puts the stat's three letters on its row, the first one lit, so the eight read down as the word */
+    if (o.abbr) { var ab = el('i', 'bst-ab', ABBR[k]); ab.dataset.l = ABBR[k].charAt(0); ab.title = NAME[k]; r.appendChild(ab); r.appendChild(el('i', 'bst-sr', ' ')); r.classList.add('bst-abr');   /* the space a reader hears ('BLK 9'), out of the grid */ if (o.icon === 'none') r.classList.add('bst-noic'); }
     r.appendChild(starsCol(o.stars | 0));
     r.appendChild(bar(k, { n: o.n, ceil: o.ceil, from: o.from, name: o.name === 'starred' ? (o.stars | 0) > 0 : !!o.name }));
     if (o.arrow !== false && (o.delta != null || o.from != null)) { r.appendChild(el('i', 'bst-sr', ' ')); r.appendChild(change(o.delta != null ? o.delta : (+o.n - +o.from), o)); }

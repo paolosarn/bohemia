@@ -911,7 +911,7 @@
         try { root.dispatchEvent(new CustomEvent('bohemia:condition', { detail: { bolt: took } })); } catch (e) {} }
     } catch (e) { LAST.err = String(e && e.message || e); }
     var first = !(P.hits | 0); P.hits = (P.hits | 0) + 1; save();
-    var txt = took ? fill(G.rise || '-{hp} BLOOD', { hp: took }) : (G.rise_miss || 'A BOLT MISSES');
+    var txt = took ? fill(G.rise || '-{hp} HEALTH', { hp: took })   /* STATS ONE (rule 615): HEALTH, never BLOOD */ : (G.rise_miss || 'A BOLT MISSES');
     RISES.push({ x: at[0], y: at[1], t0: performance.now(), txt: txt, col: took ? '#e0705a' : '#e6dcc4' }); tick();
     if (first && G.feed_hit) feed(G.feed_hit.who, fill(G.feed_hit.txt, { where: whereWord(at[0], at[1]) }), 'world');
     if (first && G.say_hit) say(fill(G.say_hit, { hp: took, who: who || 'nobody' }));

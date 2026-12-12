@@ -13,7 +13,7 @@
    fortress (whichever day deals the most men), the hall tapped with a real finger or mouse; on a phone upright (390 x 844) and a
    cheap laptop (1366 x 768):
      R1 every man is a row and every row is THE SET ROW (BohemiaNoScroll.HIRE_ROW): none shorter or taller by more than a pixel
-     R2 every star is the kit's 7 px, no star overlaps another, each sits over its own stat's number and inside its column
+     R2 every star is the kit's 7 px, no star overlaps another, each sits on its own stat's row before its number (rule 616, re-aimed 12/12) and inside its column
      R3 nothing on a row is cut: the name and the three set lines each whole in their own box
      R4 the list is the hall's one moving box (data-hirelist) and moves only when it is long; nothing else on the glass scrolls (the
         no-scroll sweep, rule 558's exception named); moved to its end by a real wheel or swipe, the last man's HIRE is on the glass
@@ -55,7 +55,8 @@ const READ = () => {
     h.querySelectorAll('.hstats span.bst-row').forEach(sr => { const col = R(sr), num = sr.querySelector('.bst-n'), nr = num ? R(num) : null;
       sr.querySelectorAll('.bmstar').forEach(s => { const q = R(s); stars.push(q);
         if (Math.abs(q.w - 7 * zoom) > 0.6 || Math.abs(q.h - 7 * zoom) > 0.6) bad.push('a star ' + q.w.toFixed(1) + 'x' + q.h.toFixed(1));
-        if (nr && q.b > nr.t + 0.6) bad.push('a star not over its number (' + sr.dataset.stat + ')');
+        /* RE-AIMED 12/12 BY STATS ONE (VAMILY rule 616, newest date wins): a man's stars sit ON their stat's row, before its number */
+        if (q.t < col.t - 0.6 || q.b > col.b + 0.6 || (nr && q.r > nr.l + 0.6)) bad.push('a star not on its row before its number (' + sr.dataset.stat + ')');
         if (q.l < col.l - 0.6 || q.r > col.r + 0.6) bad.push('a star out of its column (' + sr.dataset.stat + ')'); }); });
     let over = 0; for (let i = 0; i < stars.length; i++) for (let j = i + 1; j < stars.length; j++) { const a = stars[i], c = stars[j];
       if (Math.min(a.r, c.r) - Math.max(a.l, c.l) > 0.5 && Math.min(a.b, c.b) - Math.max(a.t, c.t) > 0.5) over++; }
@@ -130,7 +131,7 @@ async function demoLegs(prof) {
     const o = await sf.evaluate(READ), j = judgeRows(o), ph = await phoneIn(P, sf);
     await P.screenshot({ path: '/tmp/hire_never_scrunches_' + prof + '.png' }).catch(() => {});
     ok('R1 ' + prof + ' every man is a row and every row is the set row (' + o.n + ' men, ' + (o.set * o.zoom).toFixed(1) + ' px, ' + o.cls + ')', o.n >= 10 && o.set > 0 && !j.odd.length, j.odd.join(' | '));
-    ok('R2 ' + prof + ' every star the kit\'s 7 px, over its own number, inside its column, none on another (' + j.nstars + ' stars)', j.nstars > 0 && !j.stars.length, j.stars.slice(0, 3).join(' | '));
+    ok('R2 ' + prof + ' every star the kit\'s 7 px, on its own row before its number, inside its column, none on another (' + j.nstars + ' stars)', j.nstars > 0 && !j.stars.length, j.stars.slice(0, 3).join(' | '));
     ok('R3 ' + prof + ' nothing on a row is cut (the name and the three set lines whole)', !j.cut.length, j.cut.slice(0, 3).join(' | '));
     const heads = o.rows.filter(r => !r.head || !r.head.face || !r.head.tag || r.head.press || !r.head.cw || Math.abs(r.head.w - r.head.cw) > 0.6).map(r => r.name.trim().slice(0, 16) + (r.head ? ' ' + r.head.w.toFixed(1) + '/' + r.head.cw : ' no cell'));
     ok('R7 ' + prof + ' every man\'s head is the one picker\'s cell (BohemiaManPicker.cell: the crew screen\'s square, his face, his first name on the tag) at the picker\'s size here (' + (o.rows[0] && o.rows[0].head ? o.rows[0].head.cw : '-') + ' px), a picture, not a press', o.n > 0 && !heads.length, heads.slice(0, 3).join(' | '));

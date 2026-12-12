@@ -17,8 +17,10 @@
   'use strict';
   var D = { ours: null, backgrounds: null, armor: null, weapons: null, people: null };
   var STATS = ['hp', 'fatigue', 'resolve', 'initiative', 'melee_skill', 'ranged_skill', 'melee_defense', 'ranged_defense'];
-  var STAT_NAME = { hp: 'HITPOINTS', fatigue: 'FATIGUE', resolve: 'RESOLVE', initiative: 'INITIATIVE', melee_skill: 'MELEE SKILL',
-    ranged_skill: 'RANGED SKILL', melee_defense: 'MELEE DEF', ranged_defense: 'RANGED DEF' };
+  /* STATS ONE (VAMILY rule 615): the words he reads are the BOHEMIAN names, the one table's (engine/bohemia_stats.js NAME); the
+     keys and the dice's order above stay */
+  var STAT_NAME = { hp: 'HEALTH', fatigue: 'ENDURANCE', resolve: 'NERVE', initiative: 'INITIATIVE', melee_skill: 'OFFENSE',
+    ranged_skill: 'MARKSMANSHIP', melee_defense: 'BLOCK', ranged_defense: 'AVOIDANCE' };
   /* the job names COMBAT gave the weapon classes (ours.json weapon_jobs), and plain ones for the rest */
   var CLASSNAME = { dagger: 'pistol', mace: 'pipe', hammer: 'sledge', crossbow: 'rifle', firearm: 'shotgun', throwing: 'bottles',
     throwable_item: 'bottles', sword: 'machete', axe: 'fire axe', spear: 'rebar spear', cleaver: 'cleaver', flail: 'chain',

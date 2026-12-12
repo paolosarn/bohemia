@@ -34,7 +34,7 @@
   }
   function starLines(doc, st, stars, ks) {
     var B = root.BohemiaStats, M = root.BohemiaMaterials, ORD = B && B.ORDER ? B.ORDER : ks;
-    ks.slice().sort(function (a, b) { return (stars[b] | 0) - (stars[a] | 0) || ORD.indexOf(a) - ORD.indexOf(b); }).forEach(function (k) {
+    ks.slice().sort(function (a, b) { return ORD.indexOf(a) - ORD.indexOf(b); }).forEach(function (k) {   /* STATS ONE (rule 615): the BOHEMIAN order, like every list of the eight */
       var ln = doc.createElement('div'); ln.className = 'stl'; ln.dataset.stat = k; ln.dataset.stars = stars[k] | 0;
       var mk = null; try { mk = M && M.stars ? M.stars(stars[k] | 0, { gap: 0 }) : null; } catch (e) { mk = null; }
       if (!mk) { mk = doc.createElement('span'); mk.textContent = new Array((stars[k] | 0) + 1).join('\u2605'); }
@@ -42,7 +42,7 @@
       ln.appendChild(doc.createTextNode(B && B.say ? B.say(k) : (STAT_SHORT_WHOLE[k] || String(k).replace(/_/g, ' ').toUpperCase())));
       st.appendChild(ln); });
   }
-  var STAT_SHORT_WHOLE = { hp: 'HITPOINTS', fatigue: 'FATIGUE', resolve: 'RESOLVE', initiative: 'INITIATIVE', melee_skill: 'MELEE SKILL', ranged_skill: 'RANGED SKILL', melee_defense: 'MELEE DEFENCE', ranged_defense: 'RANGED DEFENCE' };
+  var STAT_SHORT_WHOLE = { hp: 'HEALTH', fatigue: 'ENDURANCE', resolve: 'NERVE', initiative: 'INITIATIVE', melee_skill: 'OFFENSE', ranged_skill: 'MARKSMANSHIP', melee_defense: 'BLOCK', ranged_defense: 'AVOIDANCE' };   /* STATS ONE (rule 615): the BOHEMIAN names, before the one table is in */
   /* ==== end __HIS_STARS_IN_WORDS__ ==== */
   function faces(base, cb) {
     if (root.BohemiaCrewFaces) return root.BohemiaCrewFaces.ready ? root.BohemiaCrewFaces.ready(cb) : cb();

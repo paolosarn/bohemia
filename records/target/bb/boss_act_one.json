@@ -70,11 +70,11 @@
     },
     "tip": "Your men eat hot and heal like a night's sleep. Once a day, anywhere outside a town.",
     "first": {
-     "plate": "COOKED HERE: +{healed} BLOOD",
+     "plate": "COOKED HERE: +{healed} HEALTH",
      "feed": "First hot meal. You cooked on {where}: your men got {healed} blood back, like a night's sleep. The pot cools for a day.",
      "plate_none": "COOKED HERE: NOBODY WAS HURT",
      "feed_none": "First hot meal, on {where}. Nobody was hurt, so it only filled them up. The pot cools for a day.",
-     "rise": "+{healed} BLOOD",
+     "rise": "+{healed} HEALTH",
      "rise_none": "NOBODY HURT"
     },
     "cooling": "THE POT IS COOLING",
@@ -238,7 +238,7 @@
     "length": 7,
     "bolt": 6,
     "pic": "pipe",
-    "rise": "BOLT: -{hp} BLOOD",
+    "rise": "BOLT: -{hp} HEALTH",
     "rise_miss": "A BOLT MISSES",
     "say_hit": "Bolts off the pipe! {who} is hit. His watchers sit on it all the way to the pump house.",
     "feed_hit": {
@@ -2034,13 +2034,13 @@
      "rise_none": "NOBODY HURT"
     },
     "cooling": "TREAT TOMORROW",
-    "tip": "EVERY MAN'S BLOOD BACK",
+    "tip": "EVERY MAN'S HEALTH BACK",
     "tip_cooling": "TOMORROW",
     "place_after": "bandage",
     "hand": {
      "name": "HIS NURSE",
      "pic": "hand_treat.png",
-     "line": "TREAT: OFF A TOWN, ONCE A DAY: EVERY MAN'S BLOOD BACK, EVERY FRESH WOUND HALVED.",
+     "line": "TREAT: OFF A TOWN, ONCE A DAY: EVERY MAN'S HEALTH BACK, EVERY FRESH WOUND HALVED.",
      "person": {
       "name": "THE NURSE",
       "look": "person_town_45"

@@ -82,9 +82,11 @@ const judge = (where, m) => {
     h.textContent = 'A JOB'; const a = M.stars(3), k = M.stars(2, { ink: true }); h.appendChild(a); h.appendChild(k); document.getElementById('sbody').appendChild(h);
     const one = document.querySelector('#sbody .hire .hstats .bmstar'), bg = e => getComputedStyle(e).backgroundImage;
     const r = { gold: a.querySelectorAll('.bmstar').length, ink: k.querySelectorAll('.bmstar').length, sizes: [...h.querySelectorAll('.bmstar')].map(e => Math.round(e.getBoundingClientRect().width) + 'x' + Math.round(e.getBoundingClientRect().height)),
-      sameInk: [...k.querySelectorAll('.bmstar')].every(e => bg(e) === bg(one)), label: a.getAttribute('aria-label') };
+      sameInk: [...k.querySelectorAll('.bmstar')].every(e => bg(e) === bg(one)), sameGold: [...a.querySelectorAll('.bmstar')].every(e => bg(e) === bg(one)), label: a.getAttribute('aria-label') };
     h.remove(); return r; });
-  ok('S4 THE SAME STAR A JOB USES: BohemiaMaterials.stars(n) hands n of it, 7 points, the hall\'s own ink picture', four && four.gold === 3 && four.ink === 2 && four.sizes.every(s => s === '7x7') && four.sameInk && four.label === '3 stars', JSON.stringify(four));
+  /* RE-AIMED 12/12 BY STATS ONE (rules 616 and 597(f)): the hall's eight sit on the tape now, not on paper, so the hall's star is the
+     kit's GOLD picture (the one a job's danger uses on a dark board); still the same picture as a job's, one of the two */
+  ok('S4 THE SAME STAR A JOB USES: BohemiaMaterials.stars(n) hands n of it, 7 points, the hall\'s own picture (gold on the tape)', four && four.gold === 3 && four.ink === 2 && four.sizes.every(s => s === '7x7') && (four.sameGold || four.sameInk) && four.label === '3 stars', JSON.stringify(four));
   /* a man's page */
   const q = await ctx.newPage(); q.on('pageerror', e => errs.push('crew: ' + e.message));
   await q.goto('http://127.0.0.1:' + PORT + '/slices/BOHEMIA_ROSTER_SCREEN.html', { waitUntil: 'load' });

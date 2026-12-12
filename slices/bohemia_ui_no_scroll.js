@@ -114,7 +114,7 @@
     + S + '.ns-hall .acts:has(>.hire).ns-more::after{content:"";grid-column:1 / -1;position:sticky;bottom:0;display:block;height:26px;margin-top:-26px;background:linear-gradient(rgba(15,16,19,0),rgba(15,16,19,.92));pointer-events:none;z-index:3}'   /* more below: the list's bottom edge fades, the way a list says it goes on (a strip on the edge, never a mask: a mask would hide the sort switch a short glass stands in the keeper's row) */
     + '@media not all and (min-aspect-ratio:4/3),not all and (max-height:620px){' + S + '.ns-hall .acts>.hsort{position:sticky;top:0;z-index:4;background:#16110c}}'   /* the sort switch stays over the list as it moves (on a short glass it stands in the keeper's row, as before) */
     /* THE SET ROW: five fixed lines, so the first man and the twelfth are one shape */
-    + S + ' .hire{display:grid!important;grid-template-columns:auto minmax(0,1fr) 80px;grid-template-rows:15px 15px 15px 15px 27px;grid-template-areas:none;'
+    + S + ' .hire{display:grid!important;grid-template-columns:auto minmax(0,1fr) 80px;grid-template-rows:15px 15px 15px 15px 33px;grid-template-areas:none;'
     +   'column-gap:6px;row-gap:1px;align-items:center;padding:3px 6px!important;margin-top:0!important;min-height:0!important;box-sizing:border-box}'
     + S + ' .hire::before{display:none!important}'   /* the tape: one strip of it on every row is noise at a row's size */
     + S + ' .hire canvas.hfig{display:none!important}'   /* his whole figure is his card's, a held finger away; the row wears his face */
@@ -398,7 +398,8 @@
   }
   /* THE HALL'S LIST (rule 558): the sheet holding the men is a column (ns-hall) and the list under the keeper is the one box that
      moves, marked for the sweep (data-hirelist); when there is more below than the glass shows, the last row fades (ns-more) */
-  var HIRE_ROW = 97;   /* the set row, px: 3 + 15 + 1 + 15 + 1 + 15 + 1 + 15 + 1 + 27 + 3 (the grid in TOWN_CSS's hall section) */
+  var HIRE_ROW = 103;   /* the set row, px: 3 + 15 + 1 + 15 + 1 + 15 + 1 + 15 + 1 + 33 + 3 (the grid in TOWN_CSS's hall section); STATS ONE 12/12
+                           (rule 616): his eight one cell each, two lines of four (14 px a line), so the stat line is 33, was 27 */
   function hallList(sh) {
     var acts = sh.querySelector('#sbody > .acts'), on = !!(acts && acts.querySelector(':scope > .hire'));
     sh.classList.toggle('ns-hall', on);
@@ -725,6 +726,7 @@
     }
     if (zi >= zs.length) zi = zs.length - 1;
     if (manOver() > 0) { manClear(); saidClear(); }   /* UI TEN: the last word on STATS, his rows end beside the phone */
+    if (lv < 3 && over() > 0) { b.classList.add('ns-d3'); lv = 3; saidClear(); if (manOver() > 0) { manClear(); saidClear(); } }   /* STATS ONE 12/12 (measured on his phone on its side, a level just raised): the said line laid clear of the phone AFTER the steps grew the page 5 px past the glass at the second step; measured again after it, a step more */
     var o = over(); CREW.state = { level: lv, fits: o <= 0, over: o, zoom: zs[zi] };
     return CREW.state;
   }

@@ -11232,7 +11232,7 @@ function hitInto(el, h) {
 /* THE BREATH THAT CAME BACK (COMBAT [fatigue comes back every turn], rule 285(c), Paolo 10/26: 'there's no calculations for
    stamina regeneration... if I run out of stamina in a match it's over'): as a man of his begins his turn, by hand or on AUTO,
    the wind glyph and what came back over him (+15, +30 after a rest), a beat and a half; his card's bar shows the number */
-const BREATH_SAYS = { heavy: 'TOO HEAVY TO SWING', floored: 'HEAVY KIT: BREATH HELD AT {n}' };   /* draft:true */
+const BREATH_SAYS = { heavy: 'TOO HEAVY TO SWING', floored: 'HEAVY KIT: ENDURANCE HELD AT {n}' };   /* draft:true */
 const BREATH_SVG = '<svg width="12" height="10" viewBox="0 0 12 10"><path d="M1 3h6a2 2 0 1 0-2-2M1 6h8a2 2 0 1 1-2 2M1 9h4" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>';
 function breathOnce(v) {
   const k = v.id + ':' + FIGHT.S.round; if (v.side !== 'you' || UI.breathFor === k || !(v.fatBack > 0)) return;
@@ -15170,6 +15170,9 @@ function drawer(v) {
   const sig = [v.id, v.hp, v.armH, v.armB, Math.round(v.fat), v.morale, v.nerveWhy ? v.nerveWhy.why + v.nerveWhy.round : '', v.ammo, v.loaded, v.perks.join(','), v.injuries.length, v.weapon && v.weapon.id, innerWidth, innerHeight, BOTH, UI.sheetPerk || ''].join('|');
   if (UI.sheetSig === sig && d.style.display !== 'none' && d.querySelector('.sh-head')) return;
   const r = function (a, b) { return '<div class="r"><span>' + a + '</span><span>' + b + '</span></div>'; };
+  /* STATS ONE (VAMILY rule 615): a stat's word row, in the BOHEMIAN names, marked so UI THREE's bars take its place by the mark, never
+     by its word (the stat NERVE and his nerve right now, the morale row, share a word) */
+  const rs = function (a, b) { return '<div class="r st"><span>' + a + '</span><span>' + b + '</span></div>'; };
   const w = v.weapon, own = w ? (w.of || w) : null, L = own ? FIGHT.wlineOf(w) : {}, tell = sheetTell(v), many = v.perks.length > 4;
   let wname = ''; try { wname = own ? objName(own).toUpperCase() : ''; } catch (_e) { wname = w ? String(w.name || '').toUpperCase() : ''; }
   d.className = 'sheet ' + (yours ? 'yours' : 'theirs') + (innerWidth > innerHeight ? ' wide' : '');
@@ -15177,9 +15180,9 @@ function drawer(v) {
       + '<span class="sh-sub"><i class="sh-sr"> · </i>LEVEL ' + (yours ? (v.level || 1) : lvOf(v)) + (wname ? '' : ' · ' + sheetEsc(v.job.toUpperCase().replace('_', ' '))) + (yours ? '' : sheetPlate(v)) + '</span>'   /* a man of theirs: the level his plate says (lvOf), one number for one man; his marks ride the same line, so a tight sheet grows by nothing. ONE WEAPON, ONE NAME (FIGHT SCREEN 5 11/28, ask row 796): his job is his weapon's class ('MACE' for a man of theirs, 'SWORD' for yours) and the well under it names the weapon in our words (PIPE, BLADE): the well says it, once; the job word only where no well is drawn */
       + (tell ? '<span class="sh-tell">' + sheetEsc(tell) + '</span>' : '') + sheetChamp(v) + '</div></div>'
     + '<div class="sh-slip">'
-    + r('Health', v.hp + ' / ' + v.hpMax) + r('Armour, head', cbar(v.armH, v.armHMax)) + r('Armour, body', cbar(v.armB, v.armBMax))
-    + r('Fatigue', Math.round(v.fat) + ' / ' + fm) + r('Nerve', (nerveFace(v) ? '<img class="sh-nv" alt="" src="' + nerveUrl(v.morale) + '"> ' : '') + sheetEsc(nerveLine(v))) + r('Melee skill / defence', v.mskill + ' / ' + v.mdef)
-    + r('Ranged skill / defence', v.rskill + ' / ' + v.rdef) + r('Initiative', v.initiative) + r('Resolve', v.resolve === null ? '-' : v.resolve)
+    + rs('Health', v.hp + ' / ' + v.hpMax) + r('Armour, head', cbar(v.armH, v.armHMax)) + r('Armour, body', cbar(v.armB, v.armBMax))
+    + rs('Endurance', Math.round(v.fat) + ' / ' + fm) + r('Nerve', (nerveFace(v) ? '<img class="sh-nv" alt="" src="' + nerveUrl(v.morale) + '"> ' : '') + sheetEsc(nerveLine(v))) + rs('Offense / Block', v.mskill + ' / ' + v.mdef)
+    + rs('Marksmanship / Avoidance', v.rskill + ' / ' + v.rdef) + rs('Initiative', v.initiative) + rs('Nerve', v.resolve === null ? '-' : v.resolve)
     + (v.ammo !== null ? r(v.weapon.mag ? 'Rounds left' : 'Throws left', pips(v.ammo, v.weapon.mag || v.ammo)) : '') + (FIGHT.reloadSkill(v.weapon) && !v.weapon.mag ? r('Loaded', v.loaded ? 'yes' : 'no') : '')
     + (v.injuries.length ? r('Hurt', v.injuries.map(function (j) { return j.name; }).join(', ')) : '')
     + '</div>'
@@ -15271,8 +15274,7 @@ function fightStars(name) {
 }
 function fightBars(v) {
   const B = window.BohemiaStats, d = document.getElementById('drawer'); if (!d) return;
-  const WORDS = /^(Health|Fatigue|Melee skill \/ defence|Ranged skill \/ defence|Initiative|Resolve)$/;
-  [].slice.call(d.querySelectorAll('.r')).forEach(function (r) { const sp = r.querySelector('span'); if (sp && WORDS.test(sp.textContent.trim())) r.remove(); });
+  [].slice.call(d.querySelectorAll('.r.st')).forEach(function (r) { r.remove(); });   /* STATS ONE: the stat word rows by their mark (rs in drawer) */
   const stars = fightStars(v.name), fm = FIGHT.fatMax(v), man = { level: v.level || 1, stars: stars };
   /* [now, whole]: the whole is what he walked in with (his hitpoints, his fatigue); the gap between is this fight's */
   /* the shield in his hand counts in his defences, as the crew screen shows them (rule 202(c): one number on every screen);
@@ -15316,7 +15318,7 @@ function weaponCard(v) {
   if (w.armor_ignore_pct) h += r('Straight through armour', cbar(w.armor_ignore_pct, most('armor_ignore_pct'), w.armor_ignore_pct + '%', 'pct'));
   const gun = FIGHT.isGun(w) && FIGHT.isRanged(w), lo = gun ? FIGHT._t.rangeLo(w) : 1;
   h += r('Reach', gun ? tilePips(lo, w.range_max) : !FIGHT.isRanged(w) ? tilePips(1, FIGHT.reachOf(w)) : tilePips(1, w.range_max || 1))   /* rule 170(b): a blow reaches the next tile */ + r('Hands', FIGHT._t.bothHands(own) ? 'TWO HANDS' : w.hands === 0 ? (L.hands || 'none, it bites') : 'one');   /* rule 194(b): TWO HANDS, said big */
-  if (sk) h += r(esc(sk.name), sk.ap + ' AP, ' + (sk.fatigue || 0) + ' fatigue');
+  if (sk) h += r(esc(sk.name), sk.ap + ' AP, ' + (sk.fatigue || 0) + ' endurance');   /* STATS ONE (rule 615): what a swing spends is his ENDURANCE */
   if (w.mag) h += r('Rounds', pips(w.mag, w.mag) + ' then ' + esc(rl.name) + ' ' + rl.ap + ' AP');
   else if (rl) h += r(esc(rl.name), rl.ap + ' AP');
   if (v.shield) { const S2 = DB.wlines.rows.shield || {};
@@ -15471,7 +15473,7 @@ function showOver(result) {
   if (back) html += '<p class="what">' + RETREAT_RECAP.back + '</p>';   /* rule 253: the lineup left, nothing else to count */
   else html += '<p>' + nWord(S.round, 'round', 'rounds') + ', ' + Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0') + ' of fighting. '
     + theirs.filter(function (v) { return v.dead; }).length + ' of theirs down, ' + theirs.filter(function (v) { return v.fled; }).length + ' ran.</p>';
-  html += '<table><tr><th>WHO</th><th>KILLS</th><th>BLOOD</th><th>TAKEN</th><th>XP</th><th></th></tr>';
+  html += '<table><tr><th>WHO</th><th>KILLS</th><th>DEALT</th><th>TAKEN</th><th>XP</th><th></th></tr>';   /* STATS ONE (rule 615): no BLOOD on his screen; what he dealt, what he took */
   S.units.filter(function (v) { return v.side === 'you'; }).forEach(function (v) {
     const lv0 = v.level || 1, base = FIGHT.xpAt(lv0), gained = Math.round(v.xpGained || 0), lv1 = FIGHT.levelFor(base + gained);
     const state = v.dead ? 'DEAD' : v.down ? (v.main ? 'DOWN, UP AFTER' : 'STRUCK DOWN, STILL IN' + (v.longInjury ? '<br><span class="inj">' + v.longInjury.name.toUpperCase() + '</span>' : '')) : (lv1 > lv0 ? '<span class="lv">LEVEL ' + lv1 + '</span>' : '');

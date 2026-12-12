@@ -57,7 +57,8 @@ const STAT = { Health: 'hp', Fatigue: 'fatigue', Resolve: 'resolve', Initiative:
   await p.waitForFunction(() => window.BohemiaSettlement && BohemiaSettlement.ready() && BohemiaSettlement.traitsIn(), null, { timeout: 30000 });
   const BG = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/backgrounds.json'), 'utf8')).rows;
   const excl = id => ((BG.find(r => r.id === id) || {}).traits_excluded || []).map(x => x.toLowerCase());
-  const SHORT = { hp: 'HP', fatigue: 'FAT', resolve: 'RES', initiative: 'INI', melee_skill: 'MSK', ranged_skill: 'RSK', melee_defense: 'MDF', ranged_defense: 'RDF' };
+  /* RE-AIMED 12/12 BY STATS ONE (VAMILY rule 615, newest date wins): the one short set is BOHEMIAN's (engine/bohemia_stats.js ABBR) */
+  const SHORT = { hp: 'HP', fatigue: 'END', resolve: 'NRV', initiative: 'INI', melee_skill: 'OFF', ranged_skill: 'MRK', melee_defense: 'BLK', ranged_defense: 'AVD' };
   const readPost = () => p.evaluate(() => [...document.querySelectorAll('#sbody .hire')].map(c => ({ id: c.dataset.id, trait: c.querySelector('.htrait') && c.querySelector('.htrait').dataset.trait,
     name: (c.querySelector('.htrait b') || {}).textContent, says: (c.querySelector('.htrait span') || {}).textContent, line: (c.querySelector('.htrait em') || {}).textContent,
     stats: [...c.querySelectorAll('.hstats span')].map(e => ({ k: e.dataset.stat, txt: e.textContent, cls: e.className })) })));
@@ -131,7 +132,7 @@ const STAT = { Health: 'hp', Fatigue: 'fatigue', Resolve: 'resolve', Initiative:
   const u = await f.evaluate(() => { const v = FIGHT.S.units.find(x => x.side === 'you'); return v && { hp: v.hpMax != null ? v.hpMax : v.hp, resolve: v.resolve, initiative: v.initiative, fatigue: v.fatigueMax != null ? v.fatigueMax : v.fatigue, keys: Object.keys(v).slice(0, 60) }; });
   const statsOk = u && ['hp', 'resolve', 'initiative'].every(k => u[k] === shownStats[k]);
   ok('H6 AND HE FIGHTS AS HIS CARD SAID: the fight handed that company gives him his card\'s numbers, his trait on them', statsOk,
-    u ? 'HP ' + u.hp + '/' + shownStats.hp + ', RES ' + u.resolve + '/' + shownStats.resolve + ', INI ' + u.initiative + '/' + shownStats.initiative : 'no unit');
+    u ? 'HP ' + u.hp + '/' + shownStats.hp + ', NRV ' + u.resolve + '/' + shownStats.resolve + ', INI ' + u.initiative + '/' + shownStats.initiative : 'no unit');
   /* the dice for everybody else unchanged: the same seed with the same company minus his stats deals the band the same.
      RE-AIMED 10/26 (RUN THREE): the band is read off each fight the moment it is dealt; it was read off the first fight after the second
      had loaded, seconds into a running fight, and a man with the rifle (a gun man at the post now brings one) can have shot by then */

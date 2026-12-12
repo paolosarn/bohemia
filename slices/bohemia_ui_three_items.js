@@ -55,9 +55,9 @@
   var D = { w: null, a: null, by: {}, ours: null, q: {}, wait: null };
   /* the most possible, worked from the rows on load (these are the rows' numbers as shipped 11/7, for a page not loaded yet) */
   var MAX = { damage: 120, vs_armour: 225, through_armour: 60, body: 320, head: 320, shield: 72, ap: 9, reach: 7 };
-  var NAME = { damage: 'DAMAGE', vs_armour: 'VS ARMOUR', through_armour: 'THROUGH ARMOUR', reach: 'REACH', ap: 'ACTION POINTS', breath: 'BREATH A BLOW',
-    weight: 'WEIGHT', rounds: 'ROUNDS', to_hit: 'TO HIT', head: 'HEAD', armour: 'ARMOUR', holds: 'HOLDS', melee_defense: 'MELEE DEF',
-    ranged_defense: 'RANGED DEF', initiative: 'INITIATIVE', two_hands: 'TWO HANDS' };
+  var NAME = { damage: 'DAMAGE', vs_armour: 'VS ARMOUR', through_armour: 'THROUGH ARMOUR', reach: 'REACH', ap: 'ACTION POINTS', breath: 'ENDURANCE A BLOW',
+    weight: 'WEIGHT', rounds: 'ROUNDS', to_hit: 'TO HIT', head: 'HEAD', armour: 'ARMOUR', holds: 'HOLDS', melee_defense: 'BLOCK',
+    ranged_defense: 'AVOIDANCE', initiative: 'INITIATIVE', two_hands: 'TWO HANDS' };   /* STATS ONE (rule 615): the BOHEMIAN names */
   var TINT = { damage: '200,44,34', vs_armour: '184,108,58', through_armour: '150,158,164', armour: '84,104,160' };   /* each picture's own colour, lit enough to read on the board and on the receipt */
 
   function load() {
@@ -137,12 +137,12 @@
       out.push({ k: 'melee_defense', stat: 'melee_defense', icon: 'melee_defense', change: row.melee_defense, text: (row.melee_defense > 0 ? '+' : '') + row.melee_defense });
       out.push({ k: 'ranged_defense', stat: 'ranged_defense', icon: 'ranged_defense', change: row.ranged_defense, text: (row.ranged_defense > 0 ? '+' : '') + row.ranged_defense });
       out.push({ k: 'holds', icon: 'armour', bar: { v: row.durability, max: MAX.shield }, text: String(row.durability) });
-      out.push({ k: 'weight', stat: 'fatigue', icon: 'weight', change: f, text: f ? String(f) : '0', say: 'FATIGUE' });
+      out.push({ k: 'weight', stat: 'fatigue', icon: 'weight', change: f, text: f ? String(f) : '0', say: 'ENDURANCE' });
       if (f) out.push({ k: 'initiative', stat: 'initiative', icon: 'initiative', change: f, text: String(f) });
       return out;
     }
     out.push({ k: 'armour', icon: 'armour', bar: { v: row.durability, max: MAX[kind] || MAX.body }, text: String(row.durability) });
-    out.push({ k: 'weight', stat: 'fatigue', icon: 'weight', change: f, text: f ? String(f) : '0', say: 'FATIGUE' });
+    out.push({ k: 'weight', stat: 'fatigue', icon: 'weight', change: f, text: f ? String(f) : '0', say: 'ENDURANCE' });
     out.push({ k: 'initiative', stat: 'initiative', icon: 'initiative', change: f, text: f ? String(f) : '0' });
     return out;
   }

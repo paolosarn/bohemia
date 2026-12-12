@@ -362,6 +362,14 @@ html:not(#ts-a):not(#ts-b):not(#ts-c) body .levelup.bst-lv>#raise{grid-column:2;
 html:not(#ts-a):not(#ts-b):not(#ts-c) body .levelup.bst-lv>.lugrid{grid-column:1 / 3;grid-row:2}
 html:not(#ts-a):not(#ts-b):not(#ts-c) body .lugrid.bst-col button.bst-row{grid-template-columns:24px 23px minmax(0,1fr) auto auto}
 html:not(#ts-a):not(#ts-b):not(#ts-c) body .lugrid.bst-col button.bst-row>.rng{padding-left:2px}
+/* ==== __BOHEMIAN__ (STATS ONE, VAMILY rule 615): every row carries its three BOHEMIAN letters (BLK OFF HP END MRK INI AVD NRV) after
+   the stat's picture, the first one lit, so the word reads down the card and down the level-up's picks; one column more in each
+   row, nothing else moves ==== */
+html:not(#so-a):not(#so-b):not(#so-c):not(#so-d) body .stats.bst-col>div.bst-row.bst-abr{grid-template-columns:24px 24px 23px minmax(0,1fr) 40px}
+html:not(#so-a):not(#so-b):not(#so-c):not(#so-d) body .lugrid.bst-col button.bst-row.bst-abr{grid-template-columns:24px 24px 23px minmax(0,1fr) auto auto}
+html:not(#so-a) body .bst-row.bst-abr>i.bst-ab{letter-spacing:.6px}   /* its size is the one table's (engine/bohemia_stats.js .bst-ab, 11 px) */
+html:not(#so-a):not(#so-b) body .lugrid button.on.bst-row.bst-abr>i.bst-ab::first-letter{color:#7a2408}   /* a picked row is lit gold: its letter in the dark red ink, never gold on gold */
+/* ==== end __BOHEMIAN__ ==== */
 /* the said line on STATS carries a perk's whole words (its name, its row, its line, TAP AGAIN): it grows to four or five lines, nothing
    stands under it there, and it never runs past the glass */
 html:not(#ts-a):not(#ts-b):not(#ts-c) body[data-view=man] #said{height:auto!important;min-height:30px;max-height:72px}
@@ -509,7 +517,7 @@ function syncCondition(){
     else if(m.hurt && m.hurt.days > 0){ m.hurt.days = 0; n++; }
     if(L){ var have = (m.marks || (m.mark ? [m.mark] : [])).map(function(k){ return k && k.id || k; });
       inj.marks.forEach(function(id){ if(have.indexOf(id) >= 0) return; var mk = L.byId(id); if(!mk) return;
-        var e = {id:mk.id, name:mk.name, line:(mk.effects_text || []).filter(function(x){ return !/reserve/i.test(x); }).join(', ')};
+        var e = {id:mk.id, name:mk.name, line:(mk.effects_text || []).filter(function(x){ return !/reserve/i.test(x); }).map(function(x){ return window.BohemiaStats && BohemiaStats.reword ? BohemiaStats.reword(x) : x; }).join(', ')};   /* STATS ONE (rule 615): the wiki's words in the BOHEMIAN names */
         m.marks = (m.marks || (m.mark ? [m.mark] : [])).concat([e]); m.mark = e; n++; }); }
   });
   if(n) saveClimb(); return n;
@@ -1108,7 +1116,7 @@ function drawMan(m, el){
     (window.BohemiaStats ? BohemiaStats.ORDER : C.STATS).forEach(function(k){ var b = document.createElement('button'); b.type = 'button'; b.dataset.raise = k; b.className = S.raise.keys.indexOf(k) >= 0 ? 'on' : '';
       var on = S.raise.keys.indexOf(k) >= 0, sh = shownL(k);
       b.dataset.shown = on ? sh + rl.gains[k] : sh;
-      if(window.BohemiaStats){ BohemiaStats.row(k, {into:b, icon:'span', n:on ? sh + rl.gains[k] : sh, from:on ? sh : null, delta:rl.gains[k], stars:m.stars[k] | 0, ceil:BohemiaStats.ceilingOf(m, k, sh), glass:!on, label:SAYK(k), name:true});   /* CHARACTER 6 (rule 499(j)): every pick named, so stamina, confidence and speed are found by word */
+      if(window.BohemiaStats){ BohemiaStats.row(k, {into:b, icon:'span', abbr:true, n:on ? sh + rl.gains[k] : sh, from:on ? sh : null, delta:rl.gains[k], stars:m.stars[k] | 0, ceil:BohemiaStats.ceilingOf(m, k, sh), glass:!on, label:SAYK(k), name:true});   /* CHARACTER 6 (rule 499(j)): every pick named, so stamina, confidence and speed are found by word */
       }   /* rule 569 (Paolo 12/6): the roll shows its green arrow and amount only; the star range beside it ('NO STARS: 2 TO 4') was dev knowledge and is gone */
       else { var n1 = document.createElement('span'); n1.setAttribute('aria-label', C.STAT_NAME[k]); b.appendChild(n1);
         var n0 = document.createElement('span'); n0.className = 'v'; n0.textContent = sh; var n2 = document.createElement('b'); n2.textContent = '+' + rl.gains[k]; n0.appendChild(n2); b.appendChild(n0); }
@@ -1257,7 +1265,7 @@ function wearMarks(m, it){
 function dogLine(it, m, old){   /* UI NINE: old, the dog his belt held before (to the stash) */
   var n = String(it.nums || ''), b = n.match(/bite\s+(\d+)\s*-\s*(\d+)/i), h = n.match(/hits\s+(\d+)/i), cur = m.gear.belt;
   say('<b>' + esc(shortName(it).toUpperCase()) + '</b>' + (b ? ' <i class="bst-dmgi" aria-hidden="true"></i>BITES ' + b[1] + '-' + b[2] : '') +
-      (h ? ' <i class="bst-hpi" aria-hidden="true"></i>' + h[1] + '<i class="bst-sr"> hitpoints</i>' : '') +
+      (h ? ' <i class="bst-hpi" aria-hidden="true"></i>' + h[1] + '<i class="bst-sr"> health</i>' : '') +
       '<br>' + whose(m) + ' ' + esc(SLOT_NAME.belt) + ': ' + (cur ? esc(shortName(cur).toUpperCase()) : 'nothing') + (old ? ', THE OTHER IN THE STASH' : '') +
       '<br>LET GO: IT FIGHTS ON ITS OWN.' + (S.cmp != null ? ' TAP AGAIN TO WEAR IT.' : ''), true);   /* draft:true; 51 letters at most: the line's width on an upright phone */
 }
@@ -1282,7 +1290,7 @@ function statsPreview(m){
 function SAYK(k){ return window.BohemiaStats && BohemiaStats.say ? BohemiaStats.say(k) : C.STAT_NAME[k]; }
 function statRow(r, m, k, shown, pv){
   var was = pv && pv[k] != null && pv[k] !== shown ? shown : (m.gained && m.gained[k] ? shown - m.gained[k] : null), now = pv && pv[k] != null ? pv[k] : shown;
-  r.textContent = ''; BohemiaStats.row(k, {into:r, icon:'span', n:now, from:was, stars:m.stars[k] | 0, ceil:BohemiaStats.ceilingOf(m, k, now), label:SAYK(k), name:'starred'});   /* CHARACTER 6 __HIS_WORDS_BESIDE_THEIRS__ (rule 499(j)): a starred stat says its name on its bar, Battle Brothers' word and his */
+  r.textContent = ''; BohemiaStats.row(k, {into:r, icon:'span', abbr:true, n:now, from:was, stars:m.stars[k] | 0, ceil:BohemiaStats.ceilingOf(m, k, now), label:SAYK(k), name:'starred'});   /* STATS ONE (rule 615): every row its three BOHEMIAN letters, the word read down the card */   /* CHARACTER 6 __HIS_WORDS_BESIDE_THEIRS__ (rule 499(j)): a starred stat says its name on its bar, Battle Brothers' word and his */
   r.dataset.now = now;
   var gch = !(pv && pv[k] != null) && m.gained && m.gained[k] ? r.querySelector('b.bst-chg') : null; if(gch) gch.classList.add('gain');   /* a level just taken: the green gain */
 }

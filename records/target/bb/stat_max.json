@@ -2,67 +2,79 @@
  "_about": "UI THREE 10/26/26 (VAMILY rules 223(c), 247(d); Paolo 10/26: 'I wanna see, behind the numbers, like a progress bar, how far it is from the maximum that's even possible'). THE MOST POSSIBLE, one number a stat, the same on every screen, TUNING's ruling (the one table's section Q): the top of the best background's range at the door (backgrounds.json) + the best flat trait a man can roll at the post (traits.json at_the_post) + ten level-ups (levels 2 to 11) at the best roll with three stars (rules.json experience.stat_gains_by_stars, the top of the 3-star column). Every stat bar is filled to a man's number over this; past it the bar is full. mid_roll is each column's middle roll (no star, one, two, three): a man's own ceiling, the faint tick, is his number plus every level left to 11 at his stars' middle roll (TUNING's bar.tick.own_ceiling). Written by tools/bohemia_ui_three_stat_max.js; a new ruling changes the rule in engine/bohemia_stats.js compute() and this file is written again, never by hand.",
  "source": "records/target/bb/backgrounds.json rows[].stats (top of range); records/target/bb/traits.json traits[] at_the_post flat effects; records/target/bb/rules.json experience.stat_gains_by_stars (bb_all/1926_Talents.txt); records/BOHEMIA_TUNING_THE_BARS_MAXIMA_10_26_26.md",
  "order": [
+  "melee_defense",
+  "melee_skill",
   "hp",
   "fatigue",
   "ranged_skill",
-  "melee_skill",
+  "initiative",
   "ranged_defense",
-  "melee_defense",
-  "resolve",
-  "initiative"
+  "resolve"
  ],
  "top_level": 11,
  "max": {
+  "melee_defense": 75,
+  "melee_skill": 132,
   "hp": 133,
   "fatigue": 183,
   "ranged_skill": 109,
-  "melee_skill": 132,
+  "initiative": 185,
   "ranged_defense": 68,
-  "melee_defense": 75,
-  "resolve": 120,
-  "initiative": 185
+  "resolve": 120
  },
  "base_top": {
+  "melee_defense": 20,
+  "melee_skill": 77,
   "hp": 73,
   "fatigue": 123,
   "ranged_skill": 59,
-  "melee_skill": 77,
+  "initiative": 125,
   "ranged_defense": 13,
-  "melee_defense": 20,
-  "resolve": 60,
-  "initiative": 125
+  "resolve": 60
  },
  "from_background": {
+  "melee_defense": "swordmaster",
+  "melee_skill": "swordmaster",
   "hp": "hedge_knight",
   "fatigue": "wildman",
   "ranged_skill": "hunter",
-  "melee_skill": "swordmaster",
+  "initiative": "assassin",
   "ranged_defense": "converted_crusader",
-  "melee_defense": "swordmaster",
-  "resolve": "adventurous_noble",
-  "initiative": "assassin"
+  "resolve": "adventurous_noble"
  },
  "trait_top": {
+  "melee_defense": 5,
+  "melee_skill": 5,
   "hp": 10,
   "fatigue": 10,
   "ranged_skill": 0,
-  "melee_skill": 5,
+  "initiative": 10,
   "ranged_defense": 5,
-  "melee_defense": 5,
-  "resolve": 10,
-  "initiative": 10
+  "resolve": 10
  },
  "from_trait": {
+  "melee_defense": "paranoid",
+  "melee_skill": "dexterous",
   "hp": "tough",
   "fatigue": "strong",
   "ranged_skill": null,
-  "melee_skill": "dexterous",
+  "initiative": "quick",
   "ranged_defense": "paranoid",
-  "melee_defense": "paranoid",
-  "resolve": "fearless",
-  "initiative": "quick"
+  "resolve": "fearless"
  },
  "best_roll": {
+  "melee_defense": [
+   3,
+   4,
+   4,
+   5
+  ],
+  "melee_skill": [
+   3,
+   4,
+   4,
+   5
+  ],
   "hp": [
    3,
    4,
@@ -81,7 +93,7 @@
    4,
    5
   ],
-  "melee_skill": [
+  "initiative": [
    3,
    4,
    4,
@@ -93,19 +105,7 @@
    4,
    5
   ],
-  "melee_defense": [
-   3,
-   4,
-   4,
-   5
-  ],
   "resolve": [
-   3,
-   4,
-   4,
-   5
-  ],
-  "initiative": [
    3,
    4,
    4,
@@ -113,6 +113,18 @@
   ]
  },
  "mid_roll": {
+  "melee_defense": [
+   2,
+   3.5,
+   4,
+   4.5
+  ],
+  "melee_skill": [
+   2,
+   3.5,
+   4,
+   4.5
+  ],
   "hp": [
    2,
    3.5,
@@ -131,7 +143,7 @@
    4,
    4.5
   ],
-  "melee_skill": [
+  "initiative": [
    2,
    3.5,
    4,
@@ -143,19 +155,7 @@
    4,
    4.5
   ],
-  "melee_defense": [
-   2,
-   3.5,
-   4,
-   4.5
-  ],
   "resolve": [
-   2,
-   3.5,
-   4,
-   4.5
-  ],
-  "initiative": [
    2,
    3.5,
    4,

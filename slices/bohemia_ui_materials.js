@@ -3319,8 +3319,8 @@
       + '#drawer .r>span:first-child img.bm-stat{width:18px;height:18px;margin:0 4px -4px 0;image-rendering:pixelated}';
   }
   /* the fight's drawer says its rows in words (COMBAT's file): the words name the stat */
-  var STAT_WORDS = [[/^health/i, ['hp']], [/^fatigue/i, ['fatigue']], [/^resolve/i, ['resolve']], [/^initiative/i, ['initiative']],
-    [/^melee skill/i, ['melee_skill', 'melee_defense']], [/^ranged skill/i, ['ranged_skill', 'ranged_defense']],
+  var STAT_WORDS = [[/^health/i, ['hp']], [/^(?:fatigue|endurance)/i, ['fatigue']], [/^resolve/i, ['resolve']], [/^initiative/i, ['initiative']],
+    [/^(?:melee skill|offense)/i, ['melee_skill', 'melee_defense']], [/^(?:ranged skill|marksmanship)/i, ['ranged_skill', 'ranged_defense']],   /* STATS ONE (rule 615): the BOHEMIAN words too */
     [/^damage/i, ['damage']]];   /* UI THREE [a damage icon] (rule 275(b)): the weapon card's Damage row wears damage's own picture (slices/stat_icons/damage.png) */
   function statIconsDrawer() {
     var d = document.getElementById('drawer'); if (!d || d.__bmStat) return; d.__bmStat = 1;
@@ -3381,7 +3381,7 @@
     st.__bmBars = 1;
     document.documentElement.style.setProperty('--bm-bar-well', 'url(' + barWell() + ')');
     style('bm-fight-bars', FIGHT_BARS_CSS);
-    var rows = [[hp, 'bm-hp', 'HITPOINTS'], [am, 'bm-arm', 'ARMOUR'], [ft, 'bm-fat', 'FATIGUE']];
+    var rows = [[hp, 'bm-hp', 'HEALTH'], [am, 'bm-arm', 'ARMOUR'], [ft, 'bm-fat', 'ENDURANCE']];   /* STATS ONE (rule 615): the BOHEMIAN names */
     rows.forEach(function (r) { var bar = r[0].parentNode; bar.classList.add(r[1]); bar.setAttribute('aria-label', r[2]);
       var n = document.createElement('b'); n.className = 'bm-num'; bar.appendChild(n); r.push(n); });
     var shown = function () { try { var U = window.FIGHT_UI, F = FIGHT; return (U && U.pend && U.pend.target) || F.current() || F.S.units[0]; } catch (e) { return null; } };

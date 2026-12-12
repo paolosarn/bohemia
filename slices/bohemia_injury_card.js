@@ -30,10 +30,11 @@
   /* the stats the kit has no icon for yet (UI's [the stat icons]): a short word in the icon's place */
   var WORD = { vision: 'SIGHT', extra_ap_per_tile_moved: 'STEP', action_points: 'AP', experience_gain: 'XP', damage_inflicted: 'DMG',
     all_levelable_attributes: 'ALL', hitpoints_lost_per_turn_in_combat: 'BLEED' };
-  var SAY = { melee_skill: 'melee skill', ranged_skill: 'ranged skill', melee_defense: 'melee defence', ranged_defense: 'ranged defence',
-    initiative: 'initiative', resolve: 'resolve', max_fatigue: 'wind', fatigue_recovery_per_turn: 'wind back a turn', hitpoints: 'hitpoints',
+  /* STATS ONE (VAMILY rule 615): the BOHEMIAN names, the one table's words (engine/bohemia_stats.js WORD) */
+  var SAY = { melee_skill: 'offense', ranged_skill: 'marksmanship', melee_defense: 'block', ranged_defense: 'avoidance',
+    initiative: 'initiative', resolve: 'nerve', max_fatigue: 'endurance', fatigue_recovery_per_turn: 'endurance back a turn', hitpoints: 'health',
     vision: 'sight', extra_ap_per_tile_moved: 'action points a step', action_points: 'action points', experience_gain: 'experience',
-    damage_inflicted: 'damage', all_levelable_attributes: 'every stat', hitpoints_lost_per_turn_in_combat: 'blood a turn' };
+    damage_inflicted: 'damage', all_levelable_attributes: 'every stat', hitpoints_lost_per_turn_in_combat: 'health lost a turn' };
   /* a higher number is worse for these two (a step costs more, he bleeds more) */
   var WORSE_UP = { extra_ap_per_tile_moved: 1, hitpoints_lost_per_turn_in_combat: 1 };
   function statIcon(k) { return root.BohemiaMaterials && root.BohemiaMaterials.statIcon ? root.BohemiaMaterials.statIcon(k) : 'stat_icons/' + k + '.png'; }

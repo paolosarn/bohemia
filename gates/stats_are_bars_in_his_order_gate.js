@@ -43,7 +43,9 @@
 const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.dirname(__dirname);
 const T = require(path.join(ROOT, 'tools', 'bohemia_ui_company_screen_count.js'));
-const ORDER = ['hp', 'fatigue', 'ranged_skill', 'melee_skill', 'ranged_defense', 'melee_defense', 'resolve', 'initiative'];
+/* RE-AIMED 12/12 BY STATS ONE (VAMILY rule 615, Paolo 12/12, newest date wins over rule 247's order): the BOHEMIAN order, the eight's
+   first letters spell the word (BLOCK, OFFENSE, HEALTH, ENDURANCE, MARKSMANSHIP, INITIATIVE, AVOIDANCE, NERVE); the dice's order stays */
+const ORDER = ['melee_defense', 'melee_skill', 'hp', 'fatigue', 'ranged_skill', 'initiative', 'ranged_defense', 'resolve'];
 const BB_ORDER = ['hp', 'fatigue', 'resolve', 'initiative', 'melee_skill', 'ranged_skill', 'melee_defense', 'ranged_defense'];
 const J = p => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const FILE = J('records/target/bb/stat_max.json');
@@ -88,7 +90,7 @@ const READ = sel => [...document.querySelectorAll(sel)].map(r => {
   return { k: r.dataset.stat, bar: true, n: num ? +num.textContent : NaN, max: +bar.dataset.max, inner: bar.clientWidth,
     fillW: fill ? fill.getBoundingClientRect().width : -1, alpha: a != null ? +a : 1,
     tickX: tick ? tick.getBoundingClientRect().left - left : null, litW: lit ? lit.getBoundingClientRect().width : 0, litUp: lit ? /\bup\b/.test(lit.className) : null,
-    starsX: st ? Math.round(st.getBoundingClientRect().left * 10) / 10 : null, stars: st ? st.querySelectorAll('.bmstar').length : -1,
+    starsX: st ? Math.round(st.getBoundingClientRect().left * 10) / 10 : null, stars: st ? st.querySelectorAll('.bmstar').length : -1, rowX: Math.round(r.getBoundingClientRect().left),
     chg: ch ? ch.textContent.trim() : null, chgUp: ch ? /\bup\b/.test(ch.className) : null, chgDn: ch ? /\bdn\b/.test(ch.className) : null,
     arrow: !!(arw && /url\(/.test(getComputedStyle(arw).backgroundImage)), text: r.textContent };
 });
@@ -114,6 +116,9 @@ const mid = (k, st) => { const m = String(RULES[RK[k]][Math.max(0, Math.min(3, s
 function ceilK(k, n, level, stars) { return n + Math.max(0, 11 - Math.max(1, level || 1)) * mid(k, stars); }
 const orderOf = rows => rows.map(r => r.k).join(',');
 const oneColumn = rows => { const xs = rows.map(r => r.starsX).filter(x => x != null); return xs.length === rows.length && Math.max.apply(null, xs) - Math.min.apply(null, xs) <= 1; };
+/* STATS ONE 12/12 (rule 616): the hall lays his eight as two lines of four cells (B O H E, then M I A N); in EACH of its four columns
+   his stars stand at one x, in their own cells */
+const oneColumnEach = rows => { const by = {}; rows.forEach(r => { (by[r.rowX] = by[r.rowX] || []).push(r); }); const g = Object.keys(by); return g.length >= 1 && g.length <= 4 && g.every(x => oneColumn(by[x])); };
 
 async function crew(b, prof, plant, legs) {
   const srv = await serve(plant), port = srv.address().port;
@@ -225,7 +230,7 @@ async function town(b, prof, plant, legs) {
         return { name: r.name, level: r.level || 1, st, mv, stars, rows: read('#' + id + ' [data-stat]'), spans: h.querySelectorAll('.hstats span').length, text: h.querySelector('.hstats').textContent,
           trait: tr ? (tr.effects || []).filter(e => e.flat_eight).map(e => ({ k: e.stat, n: e.n })) : [], marks, line: em ? em.textContent : null, lineShown: em ? (() => { const k = em.cloneNode(true); k.querySelectorAll('.bst-sr').forEach(x => x.remove()); return k.textContent; })() : null }; }); }, READ.toString());
     const hb = [], ho = [];
-    H.forEach(c => { if (orderOf(c.rows) !== ORDER.join(',')) ho.push(c.name + ' ' + orderOf(c.rows)); if (!oneColumn(c.rows)) ho.push(c.name + ' stars not one column'); if (c.spans !== 8) ho.push(c.name + ' ' + c.spans + ' spans');
+    H.forEach(c => { if (orderOf(c.rows) !== ORDER.join(',')) ho.push(c.name + ' ' + orderOf(c.rows)); if (!oneColumnEach(c.rows)) ho.push(c.name + ' stars not one column'); if (c.spans !== 8) ho.push(c.name + ' ' + c.spans + ' spans');
       c.rows.forEach(r => { if (r.stars !== (c.stars[r.k] | 0)) hb.push(c.name + ' ' + r.k + ' stars ' + r.stars);
         const n = c.st[r.k], m = c.mv[r.k] || 0;
         barOk(r, n, m ? n - m : null, ceilK(r.k, n, c.level, c.stars[r.k])).forEach(x => hb.push(c.name + ' ' + x));
@@ -303,13 +308,16 @@ async function dense(b, prof, plant, legs) {
       const out = cards.map(h => { const r = R.find(x => x.id === h.dataset.id) || {}, tr = S.traitOf(r), tal = S.talentsOf(r) || [];
         const st = Object.assign({}, r.stats), mv = {}; (tr && tr.effects || []).forEach(e => { if (e.flat_eight && st[e.stat] != null) { st[e.stat] += e.n; mv[e.stat] = (mv[e.stat] || 0) + e.n; } });
         const stars = {}; tal.forEach(x => { if (x && x.k) stars[x.k] = x.n; });
-        const rows = [...h.querySelectorAll('.hstats span.bst-row')].map(row => { const rr = row.getBoundingClientRect(), L = rr.left + row.clientLeft;
-          const fill = row.querySelector('.bst-fill'), lit = row.querySelector('.bst-lit'), tick = row.querySelector('.bst-tick'), num = row.querySelector('.bst-n'), a = getComputedStyle(row, '::after');
+        /* RE-AIMED 12/12 BY STATS ONE (rule 616): one CELL a stat, its bar the cell's whole width at its foot under the number; the
+           track is the bar's own (its ::before), so the fill and the tick are measured against the bar */
+        const rows = [...h.querySelectorAll('.hstats span.bst-row')].map(row => { const bar = row.querySelector('.bst-bar') || row, rr = bar.getBoundingClientRect(), L = rr.left + bar.clientLeft, rowR = row.getBoundingClientRect();
+          const fill = row.querySelector('.bst-fill'), lit = row.querySelector('.bst-lit'), tick = row.querySelector('.bst-tick'), num = row.querySelector('.bst-n'), a = getComputedStyle(bar, '::before');
           const bg = fill ? getComputedStyle(fill).backgroundColor : '', al = (bg.match(/rgba\([^)]*,\s*([\d.]+)\)/) || [])[1], tb = a.backgroundColor, ta = (tb.match(/rgba\([^)]*,\s*([\d.]+)\)/) || [])[1];
-          return { k: row.dataset.stat, n: num ? +num.textContent : NaN, max: +row.dataset.max, inner: row.clientWidth,
+          return { k: row.dataset.stat, n: num ? +num.textContent : NaN, max: +row.dataset.max, inner: bar.clientWidth,
             fillW: fill ? fill.getBoundingClientRect().width : -1, fillL: fill ? fill.getBoundingClientRect().left - L : null, fillTop: fill ? fill.getBoundingClientRect().top : null,
+            fillMid: fill ? (fill.getBoundingClientRect().top + fill.getBoundingClientRect().bottom) / 2 : null, rowT: rowR.top, rowB: rowR.bottom, numR: num ? num.getBoundingClientRect().right : null,
             litW: lit ? lit.getBoundingClientRect().width : 0, litUp: lit ? /\bup\b/.test(lit.className) : null, alpha: al != null ? +al : 1,
-            tickX: tick && getComputedStyle(tick).display !== 'none' ? tick.getBoundingClientRect().left - L : null, numBot: num ? num.getBoundingClientRect().bottom : null,
+            tickX: tick && getComputedStyle(tick).display !== 'none' ? tick.getBoundingClientRect().left - L : null, numBot: num ? num.getBoundingClientRect().bottom : null, barL: rr.left,
             track: a.content !== 'none' && a.content !== 'normal' && tb !== 'rgba(0, 0, 0, 0)' && !(ta != null && +ta === 0) ? parseFloat(a.width) : 0 }; });
         return { name: r.name, level: r.level || 1, st, mv, stars, rows }; });
       const now = boxes();
@@ -326,10 +334,11 @@ async function dense(b, prof, plant, legs) {
         barOk(r, n, m ? n - m : null, ceilK(r.k, n, c.level, c.stars[r.k])).forEach(x => db.push(c.name + ' ' + x));
         if (Math.abs(r.track - r.inner) > PX) db.push(c.name + ' ' + r.k + ' track ' + r.track + ' of ' + r.inner);
         if (r.fillL == null || Math.abs(r.fillL) > PX) db.push(c.name + ' ' + r.k + ' fill starts at ' + r.fillL);
+        if (r.fillMid == null || r.fillMid < r.rowT - PX || r.fillMid > r.rowB + PX) db.push(c.name + ' ' + r.k + ' the bar out of its cell');
         if (r.fillTop == null || r.numBot == null || r.fillTop < r.numBot - PX) db.push(c.name + ' ' + r.k + ' the bar not under the number'); }); });
     D.now.forEach((card, i) => card.forEach((q, j) => { const w = D.without[i] && D.without[i][j];
       if (!w || q.some((v, x) => Math.abs(v - w[x]) > PX)) ds.push('card ' + i + (j === 0 ? ' card' : j === 1 ? ' its eight' : ' stat ' + (j - 2)) + ' ' + q.map(Math.round) + ' was ' + (w || []).map(Math.round)); }));
-    legs.HD1 = ok(prof.name + ' HD1 THE HALL AS THE GAME LAYS IT (UI 9\'s dense row): each of the eight a track the width of its column, the fill and the tick within a pixel, under the number (' + D.cards.length + ' cards)',
+    legs.HD1 = ok(prof.name + ' HD1 THE HALL AS THE GAME LAYS IT (UI 9\'s dense row): each of the eight ITS OWN CELL (rule 616), a track the width of its cell under the number, the fill and the tick within a pixel (' + D.cards.length + ' cards)',
       D.cards.length > 0 && !db.length, db.slice(0, 4).join('; '));
     legs.HD2 = ok(prof.name + ' HD2 NOTHING CHANGES SIZE: every card, every eight and every stat\'s cell the same rectangle within a pixel with UI THREE\'s dense rules taken out (' + D.rules + ' rules)',
       D.cards.length > 0 && D.rules > 0 && !ds.length, ds.slice(0, 3).join('; '));
@@ -381,7 +390,7 @@ async function fight(b, prof, plant, legs) {
 
 const PROFILES = [{ name: 'phone', ctx: T.PROFILES.phone }, { name: 'computer', ctx: T.PROFILES.computer }];
 const PLANTS = [
-  { name: 'the order swapped', want: ['C1', 'C5', 'H1'], plant: { '/engine/bohemia_stats.js': [["var ORDER = ['hp', 'fatigue', 'ranged_skill', 'melee_skill',", "var ORDER = ['hp', 'fatigue', 'melee_skill', 'ranged_skill',"]] } },
+  { name: 'the order swapped', want: ['C1', 'C5', 'H1'], plant: { '/engine/bohemia_stats.js': [["var ORDER = ['melee_defense', 'melee_skill', 'hp',", "var ORDER = ['melee_skill', 'melee_defense', 'hp',"]] } },
   { name: 'the fill off the maximum', want: ['C3', 'H2'], plant: { '/engine/bohemia_stats.js': [["return Math.max(0, Math.min(1, (+n || 0) / maxOf(k)));", "return Math.max(0, Math.min(1, (+n || 0) / (maxOf(k) * 0.8)));"]] } },
   { name: 'the tick at the top roll, not the middle', want: ['C4', 'H2'], plant: { '/engine/bohemia_stats.js': [["DATA.mid_roll[k][Math.max(0, Math.min(3, st))]", "DATA.best_roll[k][Math.max(0, Math.min(3, st))]"]] } },
   { name: 'the change column grows when a change shows', want: ['C7'], plant: { '/engine/bohemia_stats.js': [['minmax(0,1fr) 40px;align-items', 'minmax(0,1fr) auto;align-items']] } },
@@ -392,8 +401,8 @@ const PLANTS = [
   { name: 'the damage icon taken off the shop and the fight\'s weapon card', want: ['P2', 'F2'], plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [["c.dataset.stat = 'damage'; c.insertBefore(statImg('damage'), c.firstChild);", "c.dataset.stat = 'damage';"]],
     '/slices/bohemia_ui_materials.js': [["[/^damage/i, ['damage']]];", "];"]] } },
   { name: 'X to Y put back in the shop', want: ['P1'], plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [["try{ if(box && window.BohemiaStats) shopArrows(box); }catch(e){}", ""]] } },
-  { name: 'the dense hall flattened back (a 2 px line under the number, no track, no tick)', want: ['HD1'], only: 'dense', plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [["var P = 'html body #sheet.ns-d1:not(#ui3-a):not(#ui3-b) .hire .hstats';", "var P = 'html body #sheet.ns-none:not(#ui3-a):not(#ui3-b) .hire .hstats';"]] } },
-  { name: 'the dense hall\'s bar grows its cell', want: ['HD2'], only: 'dense', plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [["span.bst-row{position:relative!important;width:100%!important;", "span.bst-row{position:relative!important;height:24px!important;min-height:24px!important;width:100%!important;"]] } }
+  { name: 'the hall\'s BOHEMIAN rows taken away (the old strip: the bar a line under the number)', want: ['HD1'], only: 'dense', plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [["var P = 'html body #sheet:not(#so-a)", "var P = 'html body #sheet-planted-away:not(#so-a)"]] } },
+  { name: 'the dense hall\'s bar grows its cell', want: ['HD2'], only: 'dense', plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [["var P = 'html body #sheet.ns-d1:not(#ui3-a):not(#ui3-b) .hire .hstats';", "var P = 'html body #sheet.ns-d1:not(#ui3-a):not(#ui3-b):not(#x1):not(#x2):not(#x3) .hire .hstats';"], ["span.bst-row{position:relative!important;width:100%!important;", "span.bst-row{position:relative!important;height:24px!important;min-height:24px!important;width:100%!important;"]] } }   /* STATS ONE: three ids more, so the planted rule outranks the BOHEMIAN rows' five */
 ];
 
 (async () => {

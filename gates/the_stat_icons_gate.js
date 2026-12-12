@@ -69,8 +69,8 @@ const STATS = ['hp', 'fatigue', 'resolve', 'initiative', 'melee_skill', 'ranged_
          in his order; the word rows the kit dressed are kept only where they still stand */
       const rows = [...document.querySelectorAll('#drawer .bst-row')].map(r => r.dataset.stat + ':' + ((r.querySelector('i.bst-ic') || { style: {} }).style.backgroundImage || '').replace(/^.*\/|\.png.*$/g, ''));
       return rows.length ? rows : [...document.querySelectorAll('#drawer .r>span:first-child')].map(sp => sp.textContent.trim() + ':' + [...sp.querySelectorAll('img.bm-stat')].map(i => i.getAttribute('src').replace(/^.*\//, '').replace('.png', '')).join('+')); }).catch(e => ['threw ' + e.message]);
-    const want = { Health: 'hp', Fatigue: 'fatigue', Resolve: 'resolve', Initiative: 'initiative', 'Melee skill / defence': 'melee_skill+melee_defense', 'Ranged skill / defence': 'ranged_skill+ranged_defense' };
-    const EIGHT = ['hp', 'fatigue', 'ranged_skill', 'melee_skill', 'ranged_defense', 'melee_defense', 'resolve', 'initiative'];
+    const want = { Health: 'hp', Endurance: 'fatigue', Nerve: 'resolve', Initiative: 'initiative', 'Offense / Block': 'melee_skill+melee_defense', 'Marksmanship / Avoidance': 'ranged_skill+ranged_defense' };
+    const EIGHT = ['melee_defense', 'melee_skill', 'hp', 'fatigue', 'ranged_skill', 'initiative', 'ranged_defense', 'resolve'];   /* RE-AIMED 12/12 BY STATS ONE (rule 615): the BOHEMIAN order and names */
     const ok = got.length === 8 && got.every((g, i) => g === EIGHT[i] + ':' + EIGHT[i]) || Object.keys(want).every(w => got.indexOf(w + ':' + want[w]) >= 0);
     leg(ok, 'I4  THE FIGHT\'S CARD: EVERY STAT WEARS ITS OWN ICON (the eight in his order as rows, rule 247)', got.join(' | '));
     errs.push(...d.errs);

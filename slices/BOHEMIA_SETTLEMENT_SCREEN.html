@@ -1271,7 +1271,7 @@ function shopRefresh(k){ var sh = document.getElementById('sheet'), sc = sh ? sh
    OF YOUR MEN, his numbers before and after, green better and red worse, read by engine/bohemia_roster.js worn(), the one
    source the crew screen and the fight's makeUnit share; his face in a strip, one tap shows it on another man; the man he
    picked stays picked, else the man it suits best. ==== */
-var STAT_WORD = {melee_defense:'MELEE DEF', ranged_defense:'RANGED DEF', fatigue:'FATIGUE', initiative:'INITIATIVE', melee_skill:'MELEE SKILL', ranged_skill:'RANGED SKILL', hp:'HITPOINTS', resolve:'RESOLVE'};
+var STAT_WORD = {melee_defense:'BLOCK', ranged_defense:'AVOIDANCE', fatigue:'ENDURANCE', initiative:'INITIATIVE', melee_skill:'OFFENSE', ranged_skill:'MARKSMANSHIP', hp:'HEALTH', resolve:'NERVE'};   /* STATS ONE (rule 615): the BOHEMIAN names, the one table's (engine/bohemia_stats.js NAME) */
 function statImg(k){ var im = document.createElement('img'); im.alt = ''; im.className = 'si'; im.dataset.stat = k;
   im.src = window.BohemiaMaterials && BohemiaMaterials.statIcon ? BohemiaMaterials.statIcon(k) : 'stat_icons/' + k + '.png'; return im; }
 function chip(k, label, val){ var c = document.createElement('span'); c.className = 'ch'; if(k){ c.appendChild(statImg(k)); c.dataset.stat = k; }
@@ -1304,10 +1304,10 @@ function itemNums(it, al){
     if(sk && sk.fatigue) d.appendChild(chip('fatigue', use, sk.fatigue));
     if(typeof r.fatigue === 'number' && r.fatigue) d.appendChild(chip('fatigue', 'WEIGHT', r.fatigue));
   } else {
-    if(it.kind === 'shield'){ d.appendChild(chip('melee_defense', 'MELEE DEF', sgn(r.melee_defense))); d.appendChild(chip('ranged_defense', 'RANGED DEF', sgn(r.ranged_defense))); }
+    if(it.kind === 'shield'){ d.appendChild(chip('melee_defense', 'BLOCK', sgn(r.melee_defense))); d.appendChild(chip('ranged_defense', 'AVOIDANCE', sgn(r.ranged_defense))); }
     d.appendChild(chip(null, it.kind === 'shield' ? 'HOLDS' : 'ARMOUR', r.durability));
     var f = typeof r.fatigue === 'number' ? r.fatigue : 0;
-    d.appendChild(chip('fatigue', 'FATIGUE', f ? sgn(f) : '0'));
+    d.appendChild(chip('fatigue', 'ENDURANCE', f ? sgn(f) : '0'));
     if(it.kind !== 'shield' || f) d.appendChild(chip('initiative', 'INITIATIVE', f ? sgn(f) : '0'));   /* armour's weight is taken off both (Battle Brothers; the fight's gearFat) */
   }
   return d;
@@ -6425,7 +6425,7 @@ function recruitsHere(){
   if(S.pickKey !== S.postKey && S.recruits && S.recruits.length && ceilReady()){ S.pickKey = S.postKey; hallPick(S.recruits, S.postKey); }   /* __THE_GUARD_STARS__: once a roll, before the first card (the hall waits for the calculator) */
   return (S.recruits||[]).filter(function(r){ return !S.taken[r.id]; });
 }
-var STAT_SHORT = {hp:'HP', fatigue:'FAT', resolve:'RES', initiative:'INI', melee_skill:'MSK', ranged_skill:'RSK', melee_defense:'MDF', ranged_defense:'RDF'};
+var STAT_SHORT = {hp:'HP', fatigue:'END', resolve:'NRV', initiative:'INI', melee_skill:'OFF', ranged_skill:'MRK', melee_defense:'BLK', ranged_defense:'AVD'};   /* STATS ONE (rule 615): the BOHEMIAN short set, the one table's (engine/bohemia_stats.js ABBR), one set everywhere */
 /* THE HIRE SHOWS THE WHOLE MAN (RUN TWO [the hire shows the whole man], 10/24, rule 121(b)(e): the 3D models on every screen
    with a person; 120(a) guns first; TUNING's change 9, 'hire what you see': 'a recruit's card shows his face, his 3 best things as
    stars, his one trait in plain words, his price and his nightly cost'). A man at the post stands on his card as his whole 3D
@@ -6765,7 +6765,7 @@ function hallBars(c, r){
   st.classList.add('bst-col');
   B.ORDER.forEach(function(k){ var e = st.querySelector('span[data-stat="' + k + '"]'); if(!e) return;
     var n = ts.stats[k], mv = ts.moved[k] || 0; e.textContent = '';
-    B.row(k, {into:e, icon:'none', label:STAT_SHORT[k], n:n, from:mv ? n - mv : null, arrow:false, stars:stars[k] | 0, ceil:B.ceilingOf(who, k, n)});
+    B.row(k, {into:e, icon:'none', label:STAT_SHORT[k], abbr:true, n:n, from:mv ? n - mv : null, arrow:false, stars:stars[k] | 0, ceil:B.ceilingOf(who, k, n)});   /* STATS ONE (rule 616): his three BOHEMIAN letters on the row */
     e.title = B.say ? B.say(k) : B.NAME[k]; st.appendChild(e); });   /* a held finger names the stat in Battle Brothers' word with his beside it,
      'FATIGUE (STAMINA)' (CHARACTER 6 11/30, rule 499(j); the one table, engine/bohemia_stats.js say) */
   if(B.starWords){ st.dataset.starWords = B.starWords(stars);   /* the sentence the crew screen says, for whoever reads the card whole */
@@ -6819,6 +6819,52 @@ function hallBars(c, r){
         + P + ' span.bst-row .bst-st .bmstar{flex:0 0 7px!important;width:7px!important;height:7px!important;margin:0!important;background-size:7px 7px!important}'; })();
   (document.head || document.documentElement).appendChild(cs); })();
 /* ==== end __UI_THREE_STATS__ ==== */
+/* ==== __STATS_ONE_THE_HALL_ROWS__ (STATS ONE, VAMILY rules 615 and 616, Paolo 12/12: 'in the settlement recruitment screen the UI
+   still sucks ass when it comes to showing the stars with their stat. I appreciate the logo that we have, we could keep that').
+   MEASURED before, his phone upright (390 x 844, the real demo through the map's door): each man's eight in ONE strip of eight
+   columns on a paper slip, the number with its icon, the stars a strip of their own floating 9 px ABOVE the number, the bar a 4 px
+   line under it; a three-star stat and the one beside it sat 13 px apart, so which number a star belonged to was a guess.
+   NOW each stat is ONE CLEAN CELL in the BOHEMIAN order (rule 615), two lines of four read across: B O H E, then M I A N, so the
+   first letters spell the word. Each cell: the stat's own picture (the logo he likes, kept), its three letters with the first one
+   lit, ITS STARS RIGHT AFTER ITS LETTERS in one fixed column (a star can only belong to the stat it sits with), the number in the
+   camera's white with its black edge at the cell's end, and under the whole cell a thin bar to the most possible with the tick at
+   his own ceiling. On the tape (rule 597(f)): a dark band at about a third (rule 607(b): data over a 20 to 40% backing, never an
+   opaque box), scan lines, the colour fringe; a starred stat's letters full white, a plain one's a step dimmer; a stat his trait
+   moved shows its number green or red. SMALL (rule 607, his 'I like it smaller than you do'): 14 px a line, the strip 33 px, the set
+   row 103 (bohemia_ui_no_scroll.js HIRE_ROW, the one number the hall's gates read). MEASURED: one row a stat in two columns of four
+   made every man 125 px and a camp's three men with its staff spilled 47 px off the list (THE HIRE SCREEN NEVER SCRUNCHES R6); two
+   lines of four keep every man on the glass. The best man is still on top (rule 216): the order of the men is untouched. Five ids
+   beat every older layer (UI THREE's 2, CHARACTER 6's 3) and UI SIXTEEN's slip (bohemia_ui_materials.js U16_ROWS) stops at this
+   strip: it is on the tape. Its letters and numbers keep the sizes the one table and the hall's fit already give them (11 px): no
+   size typed here (THE STANDARD's debt only shrinks). ==== */
+(function(){ var cs = document.createElement('style'); cs.id = 'so-hall-css';
+  var P = 'html body #sheet:not(#so-a):not(#so-b):not(#so-c):not(#so-d) .hire .hstats.bst-col';
+  var EDGE = '1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000';
+  cs.textContent = P + '{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:14px 14px!important;grid-auto-flow:row!important;'
+      + 'column-gap:6px!important;row-gap:1px!important;align-content:center;box-sizing:border-box!important;height:33px;margin:0!important;padding:2px 5px!important;filter:none!important;'
+      + 'background:repeating-linear-gradient(to bottom,transparent 0 2px,rgba(0,0,0,.22) 2px 3px),linear-gradient(rgba(10,11,14,.34),rgba(10,11,14,.34))!important;'
+      + 'box-shadow:inset 0 0 0 1px rgba(244,243,236,.10),2px 0 0 rgba(255,46,72,.10),-1px 0 0 rgba(40,200,255,.08)!important;color:var(--u-osd,#f4f3ec)!important;text-shadow:none!important}'
+    + P + ' span.bst-row{display:grid!important;grid-template-columns:11px 22px 23px minmax(0,1fr)!important;column-gap:2px!important;align-items:start!important;'
+      + 'position:relative!important;width:auto!important;height:14px!important;min-height:0!important;padding:1px 0 2px!important;margin:0!important;box-sizing:border-box!important;white-space:nowrap;color:var(--u-osd,#f4f3ec)!important}'
+    + P + ' span.bst-row::after{display:none!important;content:none!important}'   /* UI THREE's 4 px line under the cell: the bar is the cell's own now */
+    + P + ' span.bst-row[data-stat]::before{grid-column:1;width:11px!important;height:11px!important;margin:0!important;flex:none;filter:saturate(.75) contrast(1.08) drop-shadow(1px 0 0 rgba(255,46,72,.4))}'   /* his logo, worn like a tape */
+    + P + ' span.bst-row>i.bst-ab{grid-column:2;font-family:var(--u-f-label,"BohemiaCasing",ui-sans-serif,sans-serif);line-height:11px;letter-spacing:.4px;color:var(--u-osd-2,#c9c6bb);text-shadow:' + EDGE + '!important}'
+    + P + ' span.bst-row>i.bst-ab::first-letter{color:var(--u-gold,#d9a85a)}'   /* the BOHEMIAN letter, lit */
+    + P + ' span.bst-row.star>i.bst-ab{color:var(--u-osd,#f4f3ec)}'
+    + P + ' span.bst-row .bst-st{grid-column:3;position:static!important;display:flex!important;flex-direction:row!important;align-items:center;align-self:center;width:23px!important;height:7px!important;gap:1px!important;margin:0!important;top:auto!important;left:auto!important;order:0!important;z-index:1}'
+    + P + ' span.bst-row .bst-st .bmstar{flex:0 0 7px!important;width:7px!important;height:7px!important;margin:0!important;background:var(--bm-mark-star) 0 0/7px 7px no-repeat!important;image-rendering:pixelated}'   /* the kit's gold star on the tape (the ink one was for the paper) */
+    /* the bar: the cell's whole width at its foot, the track its ::before; the number stands on the bar at the cell's end */
+    + P + ' span.bst-row .bst-bar{position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;display:block!important;width:auto!important;min-width:0!important;height:2px!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important}'
+    + P + ' span.bst-row .bst-bar::before{content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:rgba(244,243,236,.16)}'   /* the track to the most possible */
+    + P + ' span.bst-row .bst-bar>.bst-fill,' + P + ' span.bst-row .bst-bar>.bst-lit{position:absolute!important;top:0!important;bottom:0!important;height:auto!important;z-index:1;filter:brightness(1.45) saturate(1.15)}'
+    + P + ' span.bst-row .bst-bar>.bst-tick{display:block!important;position:absolute!important;top:-2px!important;bottom:-1px!important;height:auto!important;width:0!important;border-left:1px solid rgba(244,243,236,.72)!important;z-index:2}'
+    + P + ' span.bst-row .bst-bar>i.bst-n{position:absolute!important;right:0!important;left:auto!important;bottom:2px!important;top:auto!important;display:block!important;margin:0!important;padding:0!important;background:none!important;transform:none!important;'
+      + 'text-align:right;font-family:var(--u-f-num,"BohemiaROM",ui-monospace,monospace)!important;line-height:11px!important;letter-spacing:0!important;color:var(--u-osd,#f4f3ec)!important;'
+      + 'text-shadow:' + EDGE + ',2px 0 0 rgba(255,46,72,.34),-2px 0 0 rgba(40,200,255,.24)!important}'
+    + P + ' span.bst-row.up .bst-bar>i.bst-n{color:var(--u-good,#8fbf6a)!important}' + P + ' span.bst-row.down .bst-bar>i.bst-n{color:var(--u-bad,#c4553f)!important}'   /* his trait moved it: the colour and the lit part, the arrow on his trait line */
+    + P + ' span.bst-row .bst-pad,' + P + ' span.bst-row b.bst-chg,' + P + ' span.bst-row>i.bst-sr{display:none!important}';
+  (document.head || document.documentElement).appendChild(cs); })();
+/* ==== end __STATS_ONE_THE_HALL_ROWS__ ==== */
 /* what he wears in: his gun in his main hand, his cloth on his back (Battle Brothers' recruits come in their own gear); the rest goes in the bag */
 function hireWears(kit, gun){
   var o = {main: gun ? gun.id : null, body: null};

@@ -75,7 +75,7 @@
     [/(\d+)% chance to stun target for (\d+) turns/i, '$1% chance to stun him for $2 turns'],
     [/(\d+)% chance to stun target/i, '$1% chance to stun him'],
     [/100% chance to daze target/i, 'dazes him'],
-    [/target gets additional (\d+) ?Fatigue/i, 'takes $1 of his breath'],
+    [/target gets additional (\d+) ?Fatigue/i, 'takes $1 of his endurance'],   /* STATS ONE (rule 615) */
     [/Direct damage to shield/i, 'breaks his shield'],
     [/counterattack missed or blocked melee attacks until next turn/i, 'strikes back at every blow that misses him until his next turn'],
     [/Moves next to target/i, 'jumps to him first'],
@@ -93,7 +93,7 @@
     var t = String(s.effect || ''), out = [];
     if (isReload(s)) return 'loads the next shot';   /* draft:true */
     PHRASES.forEach(function (p) { var m = t.match(p[0]); if (m) { var w = p[1].replace(/\$(\d)/g, function (_, i) { return m[+i]; }); if (out.indexOf(w) < 0) out.push(w); } });
-    if (!out.length) out.push(t ? t.replace(/Direct Damage/gi, 'through armour').replace(/Fatigue/g, 'breath').replace(/\s+/g, ' ').trim() : 'a plain blow');
+    if (!out.length) out.push(t ? t.replace(/Direct Damage/gi, 'through armour').replace(/Max(?:imum)? Fatigue|Fatigue/g, 'endurance').replace(/Melee Skill/g, 'offense').replace(/Ranged Skill/g, 'marksmanship').replace(/Melee Defen[cs]e/g, 'block').replace(/Ranged Defen[cs]e/g, 'avoidance').replace(/Resolve/g, 'nerve').replace(/Hit ?points/gi, 'health').replace(/\s+/g, ' ').trim() : 'a plain blow');
     var line = out.slice(0, 3).join(', ');
     return line.charAt(0).toUpperCase() + line.slice(1) + '.';
   }
@@ -118,7 +118,7 @@
       + '<div class="bwc-h">WHAT IT CAN DO</div>';   /* draft:true */
     L.forEach(function (b) {
       h += '<div class="bwc-r" data-skill="' + esc(b.name) + '"><b>' + esc(b.word) + (b.main ? ' <em>STRIKE</em>' : '') + '</b>'
-        + '<span class="bwc-n">' + (b.ap != null ? b.ap + ' AP' : '') + (b.breath ? ' · ' + b.breath + ' BREATH' : '') + (b.reach != null ? ' · ' + b.reach + (b.reach === 1 ? ' TILE' : ' TILES') : '') + '</span>'
+        + '<span class="bwc-n">' + (b.ap != null ? b.ap + ' AP' : '') + (b.breath ? ' · ' + b.breath + ' END' : '') + (b.reach != null ? ' · ' + b.reach + (b.reach === 1 ? ' TILE' : ' TILES') : '') + '</span>'
         + '<span class="bwc-s">' + esc(b.says) + '</span></div>';
     });
     if (!special(L)) h += '<div class="bwc-none">NO SPECIAL ABILITY: just its blow.</div>';   /* draft:true */

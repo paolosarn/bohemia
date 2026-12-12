@@ -29,6 +29,10 @@
    --plant: the card's name on every row; the names at 10 px; UI 9's stacked marks put back; the hall's title Battle Brothers' word
    alone; the card's words over the stat's (the nearest not answering); his stars not joined to the card's words; the close-up's
    words not from the table: each must turn its leg red.
+   RE-AIMED 12/12 BY STATS ONE (VAMILY rules 615 and 616, newest date wins): the eight are the BOHEMIAN names now (BLOCK, OFFENSE,
+   HEALTH, ENDURANCE, MARKSMANSHIP, INITIATIVE, AVOIDANCE, NERVE), his own words, so no second word rides in brackets: S holds say() to
+   the BOHEMIAN name with none; C1, C2 and L1 keep every leg but the bracket; in the hall (616) a man's stars sit ON THEIR STAT'S ROW,
+   between its letters and its number, never floating above it (H1); the close-up's lines are in the BOHEMIAN order (Q).
    Run: node gates/his_stars_plainly_gate.js [--plant] */
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
@@ -37,7 +41,8 @@ const T = require(path.join(ROOT, 'tools', 'bohemia_ui_company_screen_count.js')
 const { chromium } = require('playwright');
 let pass = 0, fail = 0;
 const ok = (m, g, x) => { g ? pass++ : fail++; console.log((g ? '  ok   ' : '  FAIL ') + m + (x !== undefined && x !== '' ? '  [' + String(x).slice(0, 400) + ']' : '')); return g; };
-const HIS = { fatigue: 'stamina', resolve: 'confidence', initiative: 'speed', hp: 'health' };
+const HIS = {};   /* STATS ONE (rule 615): no word of his beside the name; the name IS his word */
+const BOHEMIAN = { melee_defense: 'BLOCK', melee_skill: 'OFFENSE', hp: 'HEALTH', fatigue: 'ENDURANCE', ranged_skill: 'MARKSMANSHIP', initiative: 'INITIATIVE', ranged_defense: 'AVOIDANCE', resolve: 'NERVE' };
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp', '.woff2': 'font/woff2', '.ttf': 'font/ttf', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav' };
 const HOST = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
   + '<style>html,body{margin:0;height:100%;background:#120e0a}</style></head><body>'
@@ -76,10 +81,9 @@ async function crew(b, plant, L) {
     const fr = await T.openCrew(page, port);
     const man = n => fr.evaluate(n => { const S = BohemiaRosterScreen.state, i = S.crew.findIndex(m => m.name === n); return '.cell[data-man="' + i + '"]'; }, n);
     const S0 = await fr.evaluate(() => { const B = BohemiaStats; return { say: B.ORDER.map(k => [k, B.say(k)]) }; });
-    const sayOk = S0.say.every(([k, w]) => HIS[k] ? w === BohemiaStatsName(k) + ' (' + HIS[k] + ')' : true);
-    function BohemiaStatsName(k) { return { hp: 'HITPOINTS', fatigue: 'FATIGUE', resolve: 'RESOLVE', initiative: 'INITIATIVE' }[k]; }
-    const defs = S0.say.filter(([k]) => /_defense$/.test(k)).every(([k, w]) => !/\(/.test(w));
-    L.S = ok('S the one table: say() is Battle Brothers\' word with his in brackets (FATIGUE (stamina), RESOLVE (confidence), INITIATIVE (speed), HITPOINTS (health)); the defences none', sayOk && defs, S0.say.map(x => x[1]).join(' | '));
+    const sayOk = S0.say.length === 8 && S0.say.every(([k, w]) => w === BOHEMIAN[k]);
+    const defs = S0.say.every(([k, w]) => !/\(/.test(w));
+    L.S = ok('S the one table: say() is the BOHEMIAN name alone (rule 615), in the BOHEMIAN order, no word in brackets', sayOk && defs && S0.say.map(x => x[1].charAt(0)).join('') === 'BOHEMIAN', S0.say.map(x => x[1]).join(' | '));
     await fr.click('#views button[data-view="man"]'); await page.waitForTimeout(400);   /* RE-AIMED 12/6 BY UI TEN (rule 549): his eight are STATS, one tap on its tab */
     const c1 = [];
     for (const who of ['YOU', 'RAUL', 'OSO']) {
@@ -108,7 +112,7 @@ async function crew(b, plant, L) {
     if (picks.length !== 8) l1.push(picks.length + ' picks');
     picks.forEach(r => { if (!r.named) l1.push(r.k + ' not named'); else { if (r.cut) l1.push(r.k + ' cut'); if (r.px < 11) l1.push(r.k + ' ' + r.px + ' px');
       if (HIS[r.k] && r.his.toLowerCase() !== '(' + HIS[r.k] + ')') l1.push(r.k + ' his word ' + JSON.stringify(r.his)); } });
-    L.L1 = ok('L1 THE LEVEL-UP (upright): all eight picks named, whole, 11 px or more; FATIGUE (stamina), RESOLVE (confidence), INITIATIVE (speed)', !l1.length, l1.slice(0, 6).join('; ') || picks.map(r => r.text + (r.his ? ' ' + r.his : '')).join(' | '));
+    L.L1 = ok('L1 THE LEVEL-UP (upright): all eight picks named, whole, 11 px or more, in the BOHEMIAN names', !l1.length, l1.slice(0, 6).join('; ') || picks.map(r => r.text + (r.his ? ' ' + r.his : '')).join(' | '));
   } catch (e) { ok('the crew screen ran (upright)', false, e && e.message); }
   await ctx.close();
   /* on its side */
@@ -146,10 +150,10 @@ async function hall(b, plant, L) {
       const S = BohemiaSettlement, R = S.recruits(), sheet = document.getElementById('sheet'), out = { cls: sheet.className, men: [] };
       [...document.querySelectorAll('#sheet.on .hire')].forEach(h => {
         const r = R.find(x => x.id === h.dataset.id) || {}, tal = S.talentsOf(r) || [], want = {}; tal.forEach(x => { if (x && x.k) want[x.k] = x.n; });
-        const cells = [...h.querySelectorAll('.hstats span.bst-row')].map(c => { const q = c.getBoundingClientRect(), n = c.querySelector('.bst-n'), nq = n ? n.getBoundingClientRect() : null;
+        const cells = [...h.querySelectorAll('.hstats span.bst-row')].map(c => { const q = c.getBoundingClientRect(), n = c.querySelector('.bst-n'), nq = n ? n.getBoundingClientRect() : null, ab = c.querySelector('.bst-ab'), aq = ab ? ab.getBoundingClientRect() : null;
           const st = [...c.querySelectorAll('.bst-st .bmstar')].map(s => { const z = s.getBoundingClientRect(); return [z.left, z.top, z.width, z.height, z.right, z.bottom]; });
           const tip = window.BohemiaPops ? BohemiaPops.tip(document, c, q.left + 4, q.top + 4) : null;
-          return { k: c.dataset.stat, title: c.title, L: q.left, R: q.right, numTop: nq ? nq.top : null, st: st, tip: tip && { how: tip.how, head: tip.head, line: tip.line } }; });
+          return { k: c.dataset.stat, title: c.title, L: q.left, R: q.right, T: q.top, B: q.bottom, numTop: nq ? nq.top : null, numL: nq ? nq.left : null, abR: aq ? aq.right : null, st: st, tip: tip && { how: tip.how, head: tip.head, line: tip.line } }; });
         const hd = h.querySelector('.hhead') || h, hq = hd.getBoundingClientRect(), ht = window.BohemiaPops ? BohemiaPops.tip(document, hd, hq.left + 4, hq.top + 4) : null;
         out.men.push({ name: r.name, want: want, cells: cells, onHim: ht && ht.line, words: window.BohemiaStats ? BohemiaStats.starWords(want) : null });
       });
@@ -163,7 +167,10 @@ async function hall(b, plant, L) {
         if (c.st.some(s => Math.abs(s[2] - 7) > 0.5 || Math.abs(s[3] - 7) > 0.5)) h1.push(m.name + ' ' + c.k + ' a star not 7 px (' + c.st.map(s => s[2].toFixed(1) + 'x' + s[3].toFixed(1)).join(',') + ')');
         if (c.st.some(s => Math.abs(s[1] - c.st[0][1]) > 0.5)) h1.push(m.name + ' ' + c.k + ' stars stacked, not side by side');
         for (let i = 1; i < n; i++) if (c.st[i][0] < c.st[i - 1][4] - 0.5) h1.push(m.name + ' ' + c.k + ' stars overlap');
-        if (c.numTop != null && c.st.some(s => s[5] > c.numTop + 0.5)) h1.push(m.name + ' ' + c.k + ' stars over the number (bottom ' + Math.max.apply(null, c.st.map(s => s[5])).toFixed(1) + ' > ' + c.numTop.toFixed(1) + ')');
+        /* RE-AIMED 12/12 (rule 616): ON THEIR OWN ROW, between the stat's letters and its number, never floating above it */
+        if (c.st.some(s => s[1] < c.T - 0.5 || s[5] > c.B + 0.5)) h1.push(m.name + ' ' + c.k + ' stars off their row (' + c.st.map(s => s[1].toFixed(1) + '-' + s[5].toFixed(1)).join(',') + ' row ' + c.T.toFixed(1) + '-' + c.B.toFixed(1) + ')');
+        if (c.numL != null && c.st.some(s => s[4] > c.numL + 0.5)) h1.push(m.name + ' ' + c.k + ' stars over or after the number');
+        if (c.abR == null || c.st.some(s => s[0] < c.abR - 0.5)) h1.push(m.name + ' ' + c.k + ' stars not after the stat\'s letters');
         if (c.st.some(s => s[0] < c.L - 0.5 || s[4] > c.R + 0.5)) h1.push(m.name + ' ' + c.k + ' stars out of their column');
       }
       if (c.title !== H.say[c.k]) h2.push(m.name + ' ' + c.k + ' title ' + JSON.stringify(c.title));
@@ -172,7 +179,7 @@ async function hall(b, plant, L) {
     const h3 = [];
     H.men.forEach(m => { if (!m.words || !m.onHim || m.onHim.indexOf(m.words) < 0 || m.onHim.indexOf(m.words) !== m.onHim.length - m.words.length) h3.push(m.name + ': ' + JSON.stringify(m.onHim)); });
     const nStars = H.men.reduce((a, m) => a + m.cells.reduce((b2, c) => b2 + c.st.length, 0), 0);
-    L.H1 = ok('H1 THE HALL (upright, UI 9\'s fit: ' + H.cls + '): every man\'s stars the kit\'s 7 px star, side by side, above their number, in their column, as many as his talents', H.men.length > 0 && nStars > 0 && !h1.length, H.men.length + ' men, ' + nStars + ' stars; ' + h1.slice(0, 4).join('; '));
+    L.H1 = ok('H1 THE HALL (upright, UI 9\'s fit: ' + H.cls + '): every man\'s stars the kit\'s 7 px star, side by side, ON THEIR STAT\'S ROW between its letters and its number (rule 616), as many as his talents', H.men.length > 0 && nStars > 0 && !h1.length, H.men.length + ' men, ' + nStars + ' stars; ' + h1.slice(0, 4).join('; '));
     L.H2 = ok('H2 a held finger names each stat in both words (the game\'s own hold on each row: say() and what it does)', H.men.length > 0 && !h2.length, h2.slice(0, 3).join('; ') || H.men[0].cells.slice(0, 2).map(c => c.tip.head + ': ' + c.tip.line).join(' | '));
     L.H3 = ok('H3 a held finger on the man says his stars whole, after the card\'s own words', H.men.length > 0 && !h3.length, h3.slice(0, 2).join('; ') || H.men[0].onHim);
   } catch (e) { ok('the hall ran', false, e && e.message); }
@@ -194,13 +201,13 @@ async function squad(b, plant, L) {
     const Q = await p.evaluate(() => ({ lines: [...document.querySelectorAll('#squadup .stl')].map(l => ({ k: l.dataset.stat, n: +l.dataset.stars, text: l.textContent.replace(/\u2605/g, '').trim(),
       px: parseFloat(getComputedStyle(l).fontSize), drawn: l.querySelectorAll('.bmstar').length })), all: (document.querySelector('#squadup .st') || {}).textContent || '',
       say: window.BohemiaStats ? BohemiaStats.ORDER.reduce((o, k) => (o[k] = BohemiaStats.say(k), o), {}) : null }));
-    const q = [], want = ['hp', 'melee_defense', 'melee_skill'];
+    const q = [], want = ['melee_defense', 'melee_skill', 'hp'];   /* RE-AIMED 12/12 (rule 615): the BOHEMIAN order, like every list of the eight */
     if (!Q.say) q.push('the one table never loaded');
     if (Q.lines.map(l => l.k).join(',') !== want.join(',')) q.push('order ' + Q.lines.map(l => l.k + l.n).join(','));
     Q.lines.forEach(l => { if (Q.say && l.text !== Q.say[l.k]) q.push(l.k + ' says ' + JSON.stringify(l.text)); if (l.n !== STARS[l.k]) q.push(l.k + ' ' + l.n + ' stars');
       if (l.drawn && l.drawn !== STARS[l.k]) q.push(l.k + ' draws ' + l.drawn); if (l.px < 11) q.push(l.k + ' ' + l.px + ' px'); });
     if (/\b(FAT|RES|INI|MSK|RSK|MDF|RDF)\b/.test(Q.all)) q.push('letters: ' + Q.all);
-    L.Q = ok('Q THE SQUAD UP CLOSE: a line a starred stat, most stars first, the stars and Battle Brothers\' word with his (HITPOINTS (health), MELEE DEFENCE, MELEE SKILL (attack)), no letters', !q.length, q.join('; ') || Q.lines.map(l => l.n + ' ' + l.text).join(' | '));
+    L.Q = ok('Q THE SQUAD UP CLOSE: a line a starred stat in the BOHEMIAN order, the stars and the BOHEMIAN name (BLOCK, OFFENSE, HEALTH), no letters', !q.length, q.join('; ') || Q.lines.map(l => l.n + ' ' + l.text).join(' | '));
   } catch (e) { ok('the squad up close ran', false, e && e.message); }
   await ctx.close();
   L.errs = (L.errs || []).concat(errs.filter(e => !/ResizeObserver/.test(e)));
@@ -219,12 +226,12 @@ async function run(b, plant) {
 const PLANTS = [
   { name: 'the card names every row, starred or not', want: ['C1'], plant: { '/slices/BOHEMIA_ROSTER_SCREEN.html': [["label:SAYK(k), name:'starred'});", 'label:SAYK(k), name:true});']] } },
   { name: 'the names at 10 px', want: ['L1'], plant: { '/engine/bohemia_stats.js': [['font-size:11px;line-height:11px;font-weight:400;letter-spacing:.4px', 'font-size:10px;line-height:10px;font-weight:400;letter-spacing:.4px']] } },
-  { name: 'UI 9\'s stacked marks put back in the hall', want: ['H1'], plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [[":not(.ns-d3) .hire .hstats';", ":not(.ns-d3) .hire .hstats-planted-away';"]] } },
-  { name: 'the hall\'s title Battle Brothers\' word alone', want: ['H2'], plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [['e.title = B.say ? B.say(k) : B.NAME[k];', 'e.title = B.NAME[k];']] } },
+  { name: 'the hall\'s BOHEMIAN rows taken away (the stars float over the number again)', want: ['H1'], plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [["var P = 'html body #sheet:not(#so-a)", "var P = 'html body #sheet-planted-away:not(#so-a)"]] } },
+  { name: 'the hall\'s title an old word', want: ['H2'], plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [['e.title = B.say ? B.say(k) : B.NAME[k];', "e.title = ({ hp: 'HITPOINTS' })[k] || B.NAME[k];"]] } },
   { name: 'the card\'s words over the stat\'s (the nearest does not answer)', want: ['H2'], plant: { '/slices/bohemia_ui_nothing_pops.js': [['!(st && st !== c && c.contains(st) && DATA.stats', '!(false && DATA.stats']] } },
   { name: 'his stars not joined to the card\'s words', want: ['H3'], plant: { '/slices/bohemia_ui_no_scroll.js': [["'.htrait > span', '.hstarsay']", "'.htrait > span', '.hstarsay-planted-away']"]] } },
   { name: 'the close-up writes the stat\'s name without the one table', want: ['Q'], plant: { '/slices/bohemia_the_squad_up_close.js': [['B && B.say ? B.say(k) :', 'false ? 0 :']] } },
-  { name: 'his words gone from the one table', want: ['S', 'L1'], plant: { '/engine/bohemia_stats.js': [["resolve: 'confidence', initiative: 'speed' };", "resolve: '', initiative: '' };"]] } }
+  { name: 'an old word back in the one table', want: ['S'], plant: { '/engine/bohemia_stats.js': [["ranged_defense: 'AVOIDANCE', resolve: 'NERVE' };", "ranged_defense: 'AVOIDANCE', resolve: 'RESOLVE' };"]] } }
 ];
 
 (async () => {
