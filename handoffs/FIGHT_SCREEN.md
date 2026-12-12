@@ -5,6 +5,52 @@
 # the speaking cards) and the fight's opening line. NEVER EDITED BY THIS LANE: the boards, the hand-over from the map and AUTO (COMBAT
 # THREE's). UI THREE was told the fight's unit card; by rule 449 it is this lane's now.
 
+FIGHT SCREEN 14 (fight-screen-fourteen-01gkdyuvgo): 12/12 LATEST -- [the face] [no words] [says less] BUILD 12/12d - THE LITTLE FACE, NO
+WORDS ON THE BOARD, BUILT, SEEN IN REAL PICTURES OF THE FIGHT PAGE AND THE DEMO'S ROAD FIGHT, UPRIGHT AND SIDEWAYS, NOT YET IN HIS HANDS
+(VAMILY rule 605(h)(i)(k) with 607; Paolo 12/12, after 12/11e was reverted: 'have there be 2-3 rows of the data colors in there and have
+the mouth even inside of those colors doing the mouth things. Remove all the numbers and wavering bullshit ui text'; 'during combat I don't
+even wanna see anything other than the proper emoticon face with the three bars in them'). Ask rows 1056, 1057, 1062.
+Record: records/BOHEMIA_FIGHT_SCREEN_FOURTEEN_THE_FACE_12_12_26.md. Picture: records/target/FIGHT_SCREEN_FOURTEEN_THE_FACE_12_12.webp
+(12/11e, 12/12a, 12/12d side by side, upright, sideways, and the faces close at the glass's pixels).
+(1) MEASURED BEFORE: 12/12a a 25 x 13 strip and a separate 14-point face over every man; 12/11e a 30-point lime badge (52 close) with
+    three flag stripes; over the board his name, the receipt (HIT 79% -75), hurt tags, the landed number, the nerve's word, the quiet
+    turn's word, the breath, the heal, and the tiles' tape words (HIGH, COVER, ONLY 2, -10, 60%); the hint line a paper receipt.
+(2) BUILT, THE FACE (slices/BOHEMIA_FIGHT.html, drawFace beside NERVE_MARK; FACE, FACE_RUNS, FACE_SKIN, FACE_EYES, FACE_MOUTH, faceShape,
+    faceK, faceBar, faceLay, faceRise): 10 x 11 face pixels, two cells a pixel at the still frame (22 x 24 points on his phone), three at
+    most (12/11e grew to 52). Bone skin in the nerve's colour muted, a dark outline, tall eyes; its lower half a screen framed in his
+    side's colour (v._bar is on that frame: WHO IS MINE AT A GLANCE) with his men's STAMINA, ARMOUR, HEALTH (theirs ARMOUR, HEALTH), each
+    row emptying from the right, the empty part dimmed with scan lines (dead tape); the MOUTH drawn inside the rows (grin under angry
+    brows, flat, zigzag with shifty eyes, frown under worried brows, a screaming O); no nerve, no mouth. Kept: the pop, the pulse, the
+    blink, chipOn (the damage tick, now on G), the heal, the first tap's blink, the stamina price. v._faceBox holds what was drawn (NOT
+    v._face: that is the man's facing). The still camera frames the face (faceRise in fitBoth, stillOff, allFramed).
+(3) BUILT, NO WORDS (NO_WORDS, noWords, tapeSign; CSS html.nowords): #num, #breath, #winds, #heals, #hurts, #turntag, #pick never show;
+    every tag's words are still worked out and kept (UI.hurtShown, UI.pickSaid, UI.pickOn, UI.idles, UI.helds, UI.nerveTags, UI.winds,
+    UI.healLog, the feed). The tape on tiles: '^' high ground, '&' cover, '|' a tally a man who can reach him, '@' the aim's ring, '~' less
+    damage (TAPE_GLYPH). The plant /* __NO_WORDS_ON_THE_BOARD__ */ -> NO_WORDS.off = true wakes them all.
+(4) BUILT, THE FIGHT SAYS LESS (the CSS block at the end of the fight's style): #why, #vet, #call, #say, #top, #bot on a 0.30 to 0.36
+    see-through tape backing with scan lines (selectors raised over the kit's html[data-kit] body rules), letters pale with a black edge,
+    the talking cards and the hint line a size down, the bar's tape strips gone. NOT TOUCHED: the phone (bohemia_phone.js, UI SIXTEEN's
+    sweep), the canvas under the bottom bar (the board is not drawn under it, so the see-through bar shows dark there: NEXT (b)).
+(5) TOOL tools/bohemia_fight_screen_the_face.js <staged|auto|beasts|demo> <phone|side|laptop> <out> [--page <old fight page>] [--tag t]:
+    stages both sides hurt and tired, reads every face off the glass, every word over the board (the page's tags and the board canvas's
+    fillText), a real blow, a man breaking, AUTO, and the demo's road fight; FACE_PLANT, WORDS_PLANT.
+GATES ON THE LAST TREE: THE FACE, AND NO WORDS ON THE BOARD 12/0 (new, in the suite, about 4 min; both plants red); THE WIND OVER HIS
+MEN'S HEADS 7/0 (re-aimed: the face's top row, device pixels, muted inks); A MAN'S NERVE OVER HIM 7/0 (12/11e's dog and N4 fixes
+re-applied); THE NERVE MATTERS 10/0 (R7b re-aimed: the break seen on his face, kept, no word); RE-AIMED TO 605(i): SEE EVERY HIT 8/2
+(P1 to P4 read the kept words and ask no tag shows, green; S1 the skill audit and S4 the free swing are RULES-ONLY legs: the fight-data
+and fight-rules scripts are byte for byte main's, red the same there), THE HEALER IS MET all ok (B2: the health row fills green, no +N),
+THE FOURTEEN EYES FOUND --only F605 3/0 (a quiet turn kept, no word painted; plant: words woken), A BIG FIGHT READS upright 5/0 and
+plant 1/0 (B2: no name tag; the plant had thrown since DOGS ONE changed the phone's line 12/11a: repaired; sideways not run), THE WAY
+IN IS CLEAR 5/0 (W2: no tag up at all), THE PC PLAYTEST: THE FIGHT 25/2 (the hover leg re-aimed: WALK 2 AP on the button, no tag; the
+two roof-words legs red the same on main), THE FIGHT CAMERA HOLDS STILL 22/0 (faceRise in the frame), DEMO BUILD 25/0, PAGES PUBLISH
+31/0. Pre-push pass green; full suite unmeasured since this sha.
+LESSONS: (a) v._face is the man's FACING in this file: a field named for the face collided and threw 7 page errors; (b) the kit
+(bohemia_ui_materials.js) styles #bot and #say with html[data-kit] body selectors and !important: raise the fight's own to beat it;
+(c) a check that counts looks must count the looks it made, not only the ones that found something.
+NEXT: (a) his eyes on it; a second rejection of the face ends the badge (STOP PRODUCING). (b) the bottom bar on the bare page is
+see-through but the board is not drawn under it (OPEN.b stops at the bar): draw the ground under the bar if he wants it. (c) the
+card's and the phone's small nerve mark (nerveUrl, NERVE_MARK) is still the old seven-cell face: could wear the new face.
+
 FIGHT SCREEN 11 (fight-screen-eleven-01gkdyur): 12/10 LATEST -- [still camera] [every enemy] BUILD 12/10d - THE FIGHT CAMERA HOLDS STILL,
 EVERY ENEMY IN SIGHT, BUILT, SEEN IN REAL PICTURES OF THE FIGHT PAGE AT BOTH SIZES, NOT YET IN HIS HANDS (VAMILY rule 588, Paolo 12/7:
 'during combat the camera be moving way too much, bro... I'm not even a big fan of the sight shit, bro... you just can see them'; rules

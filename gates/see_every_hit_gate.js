@@ -24,8 +24,10 @@
       the second tap swings and the two are heard;
    P3 A STRIKE: a plain blow picked on one man shows his one tag;
    P4 THE WALK OUT OF THEIR REACH: the walk's line says the free swing and what a landed one does, the tile ringed; walked with
-      their man sure to land: HELD over him, he stands where he stood, the blow took at least 1, and the breath it cost said
-      over him (-N HIT);
+      their man sure to land: HELD kept (never over him: rule 605(i)), he stands where he stood, the blow took at least 1, and the
+      breath it cost kept;
+   RE-AIMED 12/12 by FIGHT SCREEN 14 (rule 605(i)): P1 to P4 read the words the tags would say (kept every frame, never drawn) and ask
+   that no tag shows on the board;
    P5 A SKILL WITH NO TARGET IS TWO TAPS: ADRENALINE's first tap fires nothing and lights him; the second fires it;
    P6 nothing threw.
    Run: node gates/see_every_hit_gate.js [--shots] [--before <an old copy of the fight page, served as BOHEMIA_FIGHT.html, for the before pictures>] */
@@ -153,7 +155,12 @@ async function phone() {
        length, which stops growing at 40 (COMBAT FOUR 11/22: P2 read 1 of the swing's 2 once the list was full, PLUMBER 8's row 679) */
     const heardN = () => p.evaluate(() => FIGHT_UI.heardAll || 0);
     const since = (n0) => p.evaluate((n) => { const L = FIGHT_UI.heard || [], k = Math.min(L.length, (FIGHT_UI.heardAll || 0) - n); return k > 0 ? L.slice(-k) : []; }, n0);
-    const hurts = () => p.evaluate(() => [...document.querySelectorAll('#hurts .hurt')].filter(e => e.offsetParent || e.getClientRects().length).map(e => ({ id: e.dataset.id, t: e.textContent, maybe: e.classList.contains('maybe') })));
+    /* RE-AIMED 12/12 by FIGHT SCREEN 14 (VAMILY rule 605(i), Paolo 12/12: 'Remove all the numbers... no one gives a fuck about the
+       numbers'): the hurt tags and the receipt are OFF THE BOARD; what each would say is still worked out every frame (FIGHT_UI.hurtShown,
+       FIGHT_UI.pickSaid: the blow's price blinks on the faces' bars instead), so these legs read the kept words, and every leg also asks
+       that none of them shows (shownTags) */
+    const hurts = () => p.evaluate(() => (FIGHT_UI.hurtShown || []).filter(h => h.id !== FIGHT_UI.pickOn).map(h => ({ id: h.id, t: h.txt || (h.chance + '% ' + (h.say || '-' + h.hp)), maybe: !h.sure })));
+    const shownTags = () => p.evaluate(() => ['hurts', 'pick', 'winds', 'num'].filter(id => { const e = document.getElementById(id); if (!e || getComputedStyle(e).display === 'none') return false; return id === 'pick' || id === 'num' ? !!e.textContent.trim() : e.children.length > 0; }));
     const settle = async () => { for (let i = 0; i < 60; i++) { if (await p.evaluate(() => !FIGHT_UI.anim.length)) break; await p.waitForTimeout(100); } await p.waitForTimeout(1200); };
     const sq = sel => p.evaluate(s => { const b = document.querySelector(s); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, sel);
     const tagOk = t => /^\d+% -[1-9]\d*$/.test(t);
@@ -169,32 +176,32 @@ async function phone() {
        picture that made him unsure); it AIMS the swing at once where it catches the most and lights exactly that swing's three. And
        ONE TAG A MAN (row 797, FIGHT SCREEN 5 11/28): the man aimed at carries his chance on the receipt (#pick), not a hurt tag, so his
        tag is read there (P2 and P3 were red on main from that day: stale, not broken) */
-    const pick = () => p.evaluate(() => { const e = document.getElementById('pick'); return e && e.style.display !== 'none' ? e.textContent : ''; });
+    const pick = () => p.evaluate(() => FIGHT_UI.pickSaid || '');
     const armed = await p.evaluate(() => ({ lit: FIGHT_UI.shapeLit, aim: FIGHT_UI.pend && FIGHT_UI.pend.target ? FIGHT_UI.pend.target.id : null, say: document.getElementById('say').innerText,
       want: FIGHT_UI.pend && FIGHT_UI.pend.target ? FIGHT.shapeTiles(FIGHT.current(), FIGHT_UI.pend.target, FIGHT.sweepSkill(FIGHT.current().weapon, 'Round Swing')).map(q => q.x + ',' + q.y).sort() : [] }));
-    const h1 = await hurts(), r1 = await pick();
+    const h1 = await hurts(), r1 = await pick(), t1 = await shownTags();
     await shot('round_swing_armed');
-    leg(!!rs && !!armed.lit && armed.lit.armed && armed.aim && JSON.stringify(armed.lit.tiles.map(q => q.x + ',' + q.y).sort()) === JSON.stringify(armed.want) && armed.lit.tiles.length === 3 && armed.lit.struck.length === 2
+    leg(t1.length === 0 && !!rs && !!armed.lit && armed.lit.armed && armed.aim && JSON.stringify(armed.lit.tiles.map(q => q.x + ',' + q.y).sort()) === JSON.stringify(armed.want) && armed.lit.tiles.length === 3 && armed.lit.struck.length === 2
       && h1.filter(h => !/SAFE/.test(h.t)).length === 1 && h1.every(h => /SAFE/.test(h.t) || (tagOk(h.t) && a.them.indexOf(h.id) >= 0 && h.id !== a.them[2])) && /^ROUND SWING \d+% -[1-9]/.test(r1),
       '*** P1 THE ROUND SWING, PICKED: AIMED AT ONCE WHERE IT CATCHES THE MOST, EXACTLY ITS THREE IN FRONT LIT (rule 333), THE TWO IT CATCHES TAGGED (THE ONE AIMED AT ON THE RECEIPT), NONE OVER THE MAN BEHIND *** (rules 312, 573)',
-      (armed.lit ? armed.lit.tiles.length + ' tiles lit, ' + armed.lit.struck.length + ' struck' : 'nothing lit') + '; tags ' + JSON.stringify(h1.map(h => h.t)) + '; receipt "' + r1 + '"');
+      (armed.lit ? armed.lit.tiles.length + ' tiles lit, ' + armed.lit.struck.length + ' struck' : 'nothing lit') + '; tags kept ' + JSON.stringify(h1.map(h => h.t)) + '; receipt kept "' + r1 + '"; shown on the board ' + JSON.stringify(t1));
     let q = await at(a.them[0]); await p.touchscreen.tap(q.x, q.y); await p.waitForTimeout(400);
     const pre = await p.evaluate(() => FIGHT_UI.pend && FIGHT_UI.pend.target ? FIGHT_UI.pend.target.id : null);
     if (pre !== a.them[0]) { q = await at(a.them[0]); await p.touchscreen.tap(q.x, q.y); await p.waitForTimeout(400); }   /* aimed elsewhere at first: the first tap turned it east */
-    const h2 = await hurts(), r2 = await pick(), k0 = await heardN();
+    const h2 = await hurts(), r2 = await pick(), k0 = await heardN(), t2 = await shownTags();
     await shot('round_swing_aimed');
     q = await at(a.them[0]); await p.touchscreen.tap(q.x, q.y); await settle();
     /* a blow a shield stops is heard as its block (wBlockSound): the two the swing catches are a hit, a miss or a block each */
     const heardSwing = await since(k0), swung = heardSwing.filter(e => /^(hit|vital|melee_hit|hurt|miss|block)$/.test(e)).length;
     const foes2 = h2.filter(h => !/SAFE/.test(h.t)), safe2 = h2.filter(h => /SAFE/.test(h.t));
-    leg(foes2.length === 1 && foes2[0].id === a.them[1] && tagOk(foes2[0].t) && /^ROUND SWING \d+% -[1-9]/.test(r2) && safe2.length === 1 && safe2[0].id === a.mine[0] && swung === 2,
+    leg(t2.length === 0 && foes2.length === 1 && foes2[0].id === a.them[1] && tagOk(foes2[0].t) && /^ROUND SWING \d+% -[1-9]/.test(r2) && safe2.length === 1 && safe2[0].id === a.mine[0] && swung === 2,
       '*** P2 AIMED EAST, THEN SWUNG: THE THREE IN FRONT: HIM (THE RECEIPT) AND THE MAN NORTH-EAST TAGGED, HIS OWN MAN SAYS SAFE, THE MAN BEHIND NONE; THE SWING CATCHES THE TWO *** (rules 333, 573)', 'tags ' + JSON.stringify(h2.map(h => h.t)) + '; receipt "' + r2 + '"; ' + swung + ' sounds after the swing (heard: ' + heardSwing.join(' ') + ')');
     /* P3 a plain blow */
     const b = await stage('knife', [[1, 0], [3, 0]]);
     await p.waitForTimeout(300);
     q = await at(b.them[0]); await p.touchscreen.tap(q.x, q.y); await p.waitForTimeout(400);
-    const h3 = await hurts(), r3 = await pick();
-    leg(h3.length === 0 && /^HIT \d+% -[1-9]/.test(r3), '*** P3 A STRIKE PICKED ON ONE MAN SHOWS HIS ONE TAG (THE RECEIPT, row 797) ***', JSON.stringify(h3) + '; receipt "' + r3 + '"');
+    const h3 = await hurts(), r3 = await pick(), t3 = await shownTags();
+    leg(t3.length === 0 && h3.length === 0 && /^HIT \d+% -[1-9]/.test(r3), '*** P3 A STRIKE PICKED ON ONE MAN SHOWS HIS ONE TAG (THE RECEIPT, row 797) ***', JSON.stringify(h3) + '; receipt "' + r3 + '"');
     await p.evaluate(() => { FIGHT_UI.pend = null; hud(); });
     /* P4 the walk out of their reach */
     const z = await stage('knife', [[-1, 0]], [], { armour: true, sure: true });
@@ -206,7 +213,7 @@ async function phone() {
     await p.touchscreen.tap(to.x, to.y);
     let stopped = null;
     for (let i = 0; i < 120 && !stopped; i++) { await p.waitForTimeout(40);
-      stopped = await p.evaluate(() => { const w = [...document.querySelectorAll('#winds .wind')].map(e => e.textContent); return w.some(t => /HELD/.test(t)) ? w : null; }); }
+      stopped = await p.evaluate((i) => (FIGHT_UI.helds || []).some(h => h.id === i) ? ['HELD (kept, never shown)'] : null, z.u); }
     await shot('zone_stop');
     await settle();
     const after = await p.evaluate(([i, c]) => { const u = FIGHT.byId(i); const sw = FIGHT.S.log.filter(e => e.t === 'attack' && e.free && e.to === i).slice(-1)[0];

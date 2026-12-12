@@ -21,7 +21,8 @@
    H5 THE ROLL KNOWS WHAT HE MET: the map's roll (bohemia_job_danger.js) hands the list to the fight's rules; NEW GAME forgets it
       (the alpha's and the demo's forget lists)
    B1 THE PAGE KEEPS WHAT HE MET: a fight begun against a bear writes 'bears' to bohemia.fight.met_kinds.v1
-   B2 THE HEAL ON THE GLASS: the hurt bear's turn on the real page puts a green +N over it (N the rules' own heal), its bar is held
+   B2 THE HEAL ON THE GLASS: the hurt bear's turn on the real page fills its face's health row green (RE-AIMED 12/12 by FIGHT SCREEN 14,
+      rule 605(i): the green +N over it is off the board; N the rules' own heal, kept in the heal log), its bar is held
       and fills (healShown between what it had and what it has), the whisper is heard, the line is in the kept feed; the frame is kept
    B3 THE THROW ON THE GLASS: the unhold's Fling Back plays its own picture (THROWN, the body landing), never the 'uses' line
    B4 nothing threw
@@ -108,11 +109,13 @@ const srv = http.createServer((rq, rs) => {
       got = await p.evaluate(() => {
         const b = FIGHT.S.units.filter(u => u.side === 'them' && u.kind === 'short_faced_bear' && FIGHT.onField(u))[0]; if (!b) return { gone: true };
         if (b.hp >= b.hpMax && !(UI.heals && UI.heals[b.id])) b.hp = Math.round(b.hpMax * 0.45);   /* hurt, so its next turn heals */
-        const el = document.querySelector('#heals .heal'), L = (UI.healLog || []).filter(h => h.id === b.id && h.seen);
-        if (!el || !L.length || el.dataset.id !== b.id) return null;
-        const r = el.getBoundingClientRect(), hs = healShown(b, performance.now()), cs = getComputedStyle(el);
-        return { text: el.textContent, hp: L[L.length - 1].hp, shown: hs, bhp: b.hp, owed: b._healOwed || 0, heard: (UI.heard || []).indexOf('ghost_whisper') >= 0,
-          feed: (UI.feedLines || []).some(f => /heals: \+\d+ health/.test(f.text)), tag: { x: r.x, y: r.y, w: r.width, h: r.height, colour: cs.color, bg: cs.backgroundColor, size: cs.fontSize } };
+        /* RE-AIMED 12/12 by FIGHT SCREEN 14 (VAMILY rule 605(i), Paolo 12/12: 'Remove all the numbers... no one gives a fuck about the
+           numbers'): the heal is SEEN on the bear's face, its health row filling green on the beat; the green +N over it is off the board */
+        const L = (UI.healLog || []).filter(h => h.id === b.id && h.seen), hs = healShown(b, performance.now());
+        if (!L.length || !hs || !(hs.hp > hs.from)) return null;
+        const box = document.getElementById('heals'), shown = box && getComputedStyle(box).display !== 'none' ? box.children.length : 0, f = b._faceBox;
+        return { hp: L[L.length - 1].hp, shown: hs, bhp: b.hp, owed: b._healOwed || 0, heard: (UI.heard || []).indexOf('ghost_whisper') >= 0, tags: shown,
+          face: !!f && performance.now() - f.at < 200 && !!f.health, feed: (UI.feedLines || []).some(f => /heals: \+\d+ health/.test(f.text)) };
       });
       if (got && got.gone) break;
       if (!got) await p.waitForTimeout(60);
@@ -120,8 +123,8 @@ const srv = http.createServer((rq, rs) => {
     if (got && !got.gone) { const dir = path.join(ROOT, 'records/target/bestiary_proof'); fs.mkdirSync(dir, { recursive: true });
       await p.screenshot({ path: path.join(dir, 'BESTIARY5_THE_HEALER_ON_THE_GLASS_11_30.png') }); }
     const g = got && !got.gone ? got : null;
-    ok('B2 THE HEAL ON THE GLASS: a green +N over the bear, N its heal (' + (g ? g.text + ' / +' + g.hp + ', ' + g.tag.size + ' ' + g.tag.colour : 'never seen in 60 s') + ')',
-      !!g && g.text === '+' + g.hp && g.hp > 0 && /^rgb\(2[0-9][0-9], 255, 2[0-9][0-9]\)$/.test(g.tag.colour) && parseFloat(g.tag.size) >= 15 && g.tag.y >= 0 && g.tag.x >= 0);
+    ok('B2 THE HEAL ON THE GLASS: the bear\'s face fills its health row green with its heal (+' + (g ? g.hp + ', ' + g.tags + ' words over the board' : '? never seen in 60 s') + '; RE-AIMED 12/12, rule 605(i): no +N over it)',
+      !!g && g.hp > 0 && g.face && g.tags === 0);
     ok('B2   its bar fills on the beat: shown ' + (g && g.shown ? Math.round(g.shown.from) + ' -> ' + Math.round(g.shown.hp) : 'none') + ' of ' + (g ? g.bhp : '?') + '; the whisper heard; the line kept',
       !!g && !!g.shown && g.shown.from < g.shown.hp + 0.01 && g.shown.hp <= g.bhp + 0.01 && g.shown.from <= g.bhp - g.hp + 1 && g.heard && g.feed);
     await c.close(); }

@@ -1086,13 +1086,13 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1053 | 'Combine face emoticon with stamina armor and health bars please' | 605(b) | FIGHT SCREEN | IN FLIGHT (FIGHT SCREEN THIRTEEN, opened 12/11) |
 | 1054 | 'I want this gone from the camp page asap u fuck' (his screenshot of the wait strip) | 606 | CAMP, UI | LIVE (BUILD 12/11d, the camp and town rest) |
 | 1055 | 'Bro are you fucking insane' (his screenshot of the big lime face with three stripes, BUILD 12/11e) | 605(f)(g) | FIGHT SCREEN | REVERTED (BUILD 12/12a); the small plate in flight (FIGHT SCREEN FOURTEEN) |
-| 1056 | 'have there be 2-3 rows of the data colors in there and have the mouth even inside of those colors doing the mouth things' | 605(h) | FIGHT SCREEN | IN FLIGHT (FIGHT SCREEN FOURTEEN, opened 12/12 on his 'full suite') |
-| 1057 | 'Remove all the numbers and wavering bullshit ui text that's flooding the whole battle too i hate it. The faces will show, no one gives a fuck about the numbers fr' | 605(i) | FIGHT SCREEN | IN FLIGHT (FIGHT SCREEN FOURTEEN) |
+| 1056 | 'have there be 2-3 rows of the data colors in there and have the mouth even inside of those colors doing the mouth things' | 605(h) | FIGHT SCREEN | BUILT (BUILD 12/12d, every fight: one small face over every man, his bars its lower half, the mouth drawn through them) |
+| 1057 | 'Remove all the numbers and wavering bullshit ui text that's flooding the whole battle too i hate it. The faces will show, no one gives a fuck about the numbers fr' | 605(i) | FIGHT SCREEN | BUILT (BUILD 12/12d, every fight: no number or word over the board; the tiles' tape in pictures) |
 | 1058 | 'I want a full suite, but I want you to organize things, clean things up, make the aesthetic of many things very similar' | 607 | UI | IN FLIGHT (UI SIXTEEN) |
 | 1059 | 'You haven't done the full VHS UI vibe when I play on my phone' | 607(b) | UI | IN FLIGHT (UI SIXTEEN) |
 | 1060 | 'the clock at the top right corner is out of space, you can literally just screenshot anything and see something that's going wrong' | 607(a) | UI | IN FLIGHT (UI SIXTEEN) |
 | 1061 | 'when I'm in the world map there's like way too much text on screen showing me the offscreen map locations' | 608 | WORLD | IN FLIGHT (WORLD THIRTY-TWO) |
-| 1062 | 'during combat I don't even wanna see anything other than the proper emoticon face with the three bars in them' | 605(k) | FIGHT SCREEN | IN FLIGHT (FIGHT SCREEN FOURTEEN) |
+| 1062 | 'during combat I don't even wanna see anything other than the proper emoticon face with the three bars in them' | 605(k) | FIGHT SCREEN | BUILT (BUILD 12/12d, every fight: the faces own the board; the cards, the hint line and the bars on a see-through tape) |
 | 1063 | 'you can always start the transition from the phone screen and pop it out' | 609 | UI | IN FLIGHT (TRANSITIONS ONE) |
 | 1064 | 'I'm on day 250, I did two endgame crises... the max benefits before I enter Civilization 5 mode would be awesome' | 612 | CRISIS, DYNASTY | IN FLIGHT (CRISIS ONE) |
 | 1065 | 'I can have Grok on that for the rest of the day as well and you can give it direction' | 614(a) | COORDINATOR | DONE (the Grok brief, 12/12) |

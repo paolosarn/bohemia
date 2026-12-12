@@ -1,3 +1,10 @@
+FIGHT SCREEN 14 (fight-screen-fourteen-01gkdyuvgo): 12/12 LATEST -- block handoffs/FIGHT_SCREEN.md. BUILD 12/12d - THE LITTLE FACE, NO WORDS
+ON THE BOARD (VAMILY rule 605(h)(i)(k) with 607, Paolo 12/12: 'have there be 2-3 rows of the data colors in there and have the mouth even
+inside of those colors doing the mouth things. Remove all the numbers and wavering bullshit ui text'), BUILT, SEEN IN PICTURES, NOT YET IN HIS
+HANDS. Over every man one small face (22 x 24 points on his phone, the old strip was 25 wide): its lower half his bars (stamina, armour,
+health; theirs armour, health), the mouth drawn through them; no number or word over the board; the fight's other pieces on a see-through
+tape. Gate THE FACE, AND NO WORDS ON THE BOARD 12/0. Record records/BOHEMIA_FIGHT_SCREEN_FOURTEEN_THE_FACE_12_12_26.md.
+
 DOGS ONE (dogs-one-01gkdyus): 12/11 LATEST -- block handoffs/DOGS.md. BUILD 12/11a - THE DOG FIGHTS LIKE BATTLE BROTHERS (VAMILY rule 603,
 Paolo 12/11: 'THE DOG ACCESORY SHIT STILL ISNT FIXED DID U EVEN DO THEIR COMBAT LIKE IN BATTLE BROTHERS?'), BUILT, NOT YET SEEN. His whole path
 played on the demo upright (kennel, stash, ACCESSORY, fight, LET GO, its own turns, it lives, it dies, its man falls; an old save too); six

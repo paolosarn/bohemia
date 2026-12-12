@@ -1,0 +1,93 @@
+#!/usr/bin/env node
+/* ============================================================================
+   GATE: THE FACE, AND NO WORDS ON THE BOARD (FIGHT SCREEN 14, 12/12/26; VAMILY rule 605(h)(i)(k) with 607; Paolo 12/12, right after
+   12/11e's big face was reverted ('Bro are you fucking insane'): 'have there be 2-3 rows of the data colors in there and have the mouth
+   even inside of those colors doing the mouth things. Remove all the numbers and wavering bullshit ui text that's flooding the whole
+   battle too i hate it. The faces will show, no one gives a fuck about the numbers fr.'; then 'during combat I don't even wanna see
+   anything other than the proper emoticon face with the three bars in them looking fun, unique, no game has had UI like this ever
+   before'). Record: records/BOHEMIA_FIGHT_SCREEN_FOURTEEN_THE_FACE_12_12_26.md.
+   Replaces THE FACE HOLDS THE BARS (12/11e's gate, reverted with its build). tools/bohemia_fight_screen_the_face.js, a staged fight (six
+   of his and his dog against six brigands, both sides hurt and tired, the nerve across every state, the still camera's own frame)
+   upright, sideways and on the cheap laptop; the beasts and the machines on the laptop; the same fight on AUTO upright:
+     F1  ONE FACE OVER EVERY MAN: every man on the field drawn wears one face, his dog too, every beast too
+     F2  THE BARS ARE ITS LOWER HALF: every bar inside the face's box, under its eyes, over its chin
+     F3  THREE ON HIS, TWO ON THEIRS: his men who tire STAMINA, ARMOUR, HEALTH, top to bottom; theirs ARMOUR, HEALTH; nobody another set
+     F4  EACH BAR READS AS AN AMOUNT: every bar's fill is its amount of its width, and the glass shows its own colour that far (to a
+         point and a half, the row the mouth crosses least)
+     F5  THE MOUTH IS INSIDE THE COLOURS: every mouth cell lies on the bars' rows, and the mouth and the eyes are seen on the glass (nine
+         faces in ten whole; sideways, where faces crowd, six in ten of every face); a man with no nerve (the machines) has no mouth
+     F6  SMALL, ABOVE HIM, ON THE GLASS: never under 14 points, never wider than the old strip of bars at his size (rule 605(h)), never
+         more than three cells a face pixel, its foot over his head (never on it), wholly on the glass
+     F7  KEPT: the damage tick (what a blow took bright on the bars), the changed face's pop (twice the size for a beat), Breaking's
+         pulse, and the broken man's scream (the shake, HIS WILL GOES)
+     W1  NO WORDS ON THE BOARD: over the staged board, the first tap, the blow landing, a man breaking, and AUTO up to nine rounds, no
+         word or number stands over the board (no tag of the page outside the bar and the cards that talk with a face; nothing written
+         on the board's canvas); the tiles' tape says HIGH, COVER, ONLY 2, the aim and the damage in pictures, never letters or figures
+     K1  THE FIGHT SAYS LESS: the hint line, the top strip, the bottom bar and the cards that talk stand on a see-through backing (alpha
+         0.4 or less, rule 607's 20 to 40), never a solid panel
+     errors  no page error
+     planted: FACE_PLANT (the bars drawn under the face): F2 red; WORDS_PLANT (the tags woken): W1 red
+   Run: node gates/the_face_and_no_words_gate.js      (about 4 minutes)
+   ========================================================================== */
+'use strict';
+const fs = require('fs'), path = require('path'), os = require('os'), { spawn } = require('child_process');
+const ROOT = path.join(__dirname, '..');
+let pass = 0, fail = 0;
+const check = (ok, name, msg) => { if (ok) pass++; else fail++; console.log((ok ? 'PASS ' : 'FAIL ') + name + '  ' + msg); return ok; };
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'face14-'));
+const run = (tag, args, env) => new Promise((res) => { const out = path.join(TMP, tag);
+  const c = spawn('node', [path.join(ROOT, 'tools/bohemia_fight_screen_the_face.js')].concat(args.slice(0, 2), [out], args.slice(2)), { env: Object.assign({}, process.env, env || {}), stdio: 'ignore' });
+  const t = setTimeout(() => { try { c.kill('SIGKILL'); } catch (e) {} }, 360000);
+  c.on('exit', () => { clearTimeout(t); let W = null; try { W = JSON.parse(fs.readFileSync(path.join(out, 'face.json'), 'utf8')); } catch (e) {} res(W); }); });
+const men = (W) => W && W.fights ? W.fights.reduce((a, f) => a.concat((f.men || []).map(m => Object.assign({ fight: f.faction }, m))), []) : [];
+const TOP = 4, DATA = 6, BX0 = 1, BX1 = 8;   /* the face's rows: brows and eyes 0..3, the screen 4..9, the chin 10; the screen's cols 1..8 */
+const inFace = (b, F) => b.x >= F.ix + BX0 * F.cell - .01 && b.x + b.w <= F.ix + (BX1 + 1) * F.cell + .01 && b.y >= F.iy + TOP * F.cell - .01 && b.y + b.h <= F.iy + (TOP + DATA) * F.cell + .01;
+const F1 = (W) => { const M = men(W); return M.length >= 10 && M.every(m => !!m.face) && (M.some(m => m.dog && m.face && m.face.face !== 'None') || M.every(m => !m.dog)); };
+const F2 = (W) => { const M = men(W); return M.length >= 10 && M.every(m => m.face && m.face.bars.length >= 2 && m.face.bars.every(b => inFace(b, m.face))); };
+const F3 = (W) => { const M = men(W); return M.length >= 10 && M.every(m => { const k = m.face ? m.face.bars.map(b => b.kind).join(',') : '';
+  return m.side === 'you' ? (m.wind ? k === 'stamina,armour,health' : k === 'armour,health') : k === 'armour,health'; }) && M.some(m => m.side === 'you' && m.wind) && M.some(m => m.side !== 'you'); };
+const barOk = (b) => Math.abs(b.fill - b.want * b.w) <= .75 && (b.want <= 0 ? b.fill === 0 : true);
+const seenOk = (b) => b.want <= .02 || b.want >= .98 ? true : Math.abs(b.seenFill - b.fill) <= 1.5;
+const F4share = (W) => { const B = men(W).reduce((a, m) => a.concat(m.face ? m.face.bars : []), []); return { n: B.length, ok: B.filter(barOk).length, seen: B.filter(seenOk).length }; };
+const F4 = (W, share) => { const s = F4share(W); return s.n >= 20 && s.ok === s.n && s.seen >= s.n * share; };
+const F5 = (W, crowd) => { const M = men(W).filter(m => m.face); if (M.length < 10) return false;
+  const whole = M.filter(m => m.face.mouthSeen === m.face.mouth && m.face.eyesSeen === m.face.eyes).length, machines = M.filter(m => m.fight === 'machines' && !m.nerve);
+  return M.every(m => m.face.mouthInRows !== false && m.face.eyesSeen >= m.face.eyes * (crowd ? .6 : .5) && m.face.mouthSeen >= m.face.mouth * (crowd ? .6 : .5)) && (crowd || whole >= M.length * .9)
+    && M.filter(m => m.face.face !== 'None').every(m => m.face.mouth >= 6) && machines.every(m => m.face.face === 'None' && m.face.mouth === 0); };
+const strip = (m) => Math.round(Math.max(18, m.man.h * .42)) + 4 + 1;   /* the old strip of bars at his size, its rim and a point of rounding */
+const F6 = (W) => { const M = men(W); return M.length >= 10 && M.every(m => m.face && m.face.w >= 14 && m.face.h >= 14 && m.face.w <= strip(m) && m.face.k <= 3 && m.face.overHead >= -1 && m.face.inGlass); };
+const F7 = (W) => { const f = W && W.fights && W.fights[0], t = f && f.tick, b = f && f.breaks; return !!t && !!t.chip && (t.chip.hp > 0 || t.chip.armour > 0)
+  && !!b && b.to === 'Breaking' && b.snapFrames > 0 && b.ks.length >= 2 && Math.max.apply(null, b.ks) === 2 * Math.min.apply(null, b.ks) && b.skins.length >= 2 && b.shakes > 0 && b.heard.indexOf('will_goes') >= 0; };
+/* every look at the board a run made: the staged frame, the first tap, the blow landing, the break, AUTO */
+const looks = (W) => { const L = []; (W && W.fights || []).forEach(f => { (f.words || []).forEach(w => L.push(w)); const b = f.blow; if (b && b.first) L.push(b.first); (b && b.land || []).forEach(w => L.push(w)); (f.breaks && f.breaks.words || []).forEach(w => L.push(w)); }); return L; };
+const said = (W) => looks(W).filter(w => (w.dom && w.dom.length) || w.canvasN);
+const tapeOk = (W) => (W && W.fights || []).every(f => (f.tape || []).every(t => !/[A-Za-z0-9]/.test(t.drawn)));
+const W1 = (W) => { const f = W && W.fights && W.fights[0]; return !!f && looks(W).length >= (f.blow ? 2 : 1) && !said(W).length && tapeOk(W) && (f.tape || []).length >= 5 && (!f.blow || f.blow.none || f.blow.picked === true); };   /* the staged frame and the first tap at least (the blow's landing, the break and AUTO add a look only when a word stood); the first tap really picked him */
+const K1 = (W) => { const q = W && W.fights && W.fights[0] && W.fights[0].quiet; return !!q && ['say', 'top', 'bot', 'why'].every(k => q[k] !== undefined && q[k] <= .4); };
+const say = (W) => { const M = men(W); if (!M.length) return 'no run';
+  return M.length + ' men: ' + M.map(m => m.side[0] + (m.dog ? 'dog' : '') + ' ' + m.morale.slice(0, 4) + '->' + (m.face ? m.face.face.slice(0, 4) + ' ' + Math.round(m.face.w) + 'x' + Math.round(m.face.h) + ' ' + m.face.bars.map(b => b.kind[0] + Math.round(b.fill) + '/' + Math.round(b.w)).join(' ') + (m.face.inGlass ? '' : ' OFF') : 'none')).join(', '); };
+const wsay = (W) => { const s = said(W); return looks(W).length + ' looks, ' + s.length + ' with words' + (s.length ? ': ' + s.slice(0, 3).map(w => (w.dom || []).map(x => x.id + '=' + x.text).join(' ') + (w.canvasN ? ' canvas ' + w.canvas.join(',') : '')).join(' | ').slice(0, 260) : '')
+  + '; tape ' + ((W && W.fights && W.fights[0] && W.fights[0].tape) || []).map(t => t.said + '>' + t.drawn).join(' ').slice(0, 160); };
+(async () => {
+  const [U, S, L, B] = await Promise.all([run('upright', ['staged', 'phone']), run('side', ['staged', 'side']), run('laptop', ['staged', 'laptop']), run('beasts', ['beasts', 'laptop'])]);
+  const [A, X, Y] = await Promise.all([run('auto', ['auto', 'phone']), run('faceplant', ['staged', 'laptop'], { FACE_PLANT: '1' }), run('wordsplant', ['staged', 'phone'], { WORDS_PLANT: '1' })]);
+  const ALL = [U, S, L, B], NAMES = ['upright', 'sideways', 'laptop', 'beasts'];
+  /* the mouth's cells on the bars' rows, from each face's own shape (rows TOP..TOP+DATA-1) */
+  ALL.forEach(W => men(W).forEach(m => { if (m.face) m.face.mouthInRows = m.face.mouthRows ? m.face.mouthRows.every(r => r >= TOP && r < TOP + DATA) : true; }));
+  check(ALL.every(F1), 'F1 one face over every man', 'upright: ' + say(U).slice(0, 700) + ' | sideways ' + men(S).filter(m => m.face).length + '/' + men(S).length + ' | laptop ' + men(L).filter(m => m.face).length + '/' + men(L).length + ' | beasts and machines ' + men(B).filter(m => m.face).length + '/' + men(B).length);
+  check(ALL.every(F2), 'F2 the bars are its lower half', ALL.map((W, i) => NAMES[i] + ' ' + men(W).filter(m => m.face && m.face.bars.every(b => inFace(b, m.face))).length + '/' + men(W).length).join(', '));
+  check(ALL.every(F3), 'F3 three on his, two on theirs', ALL.map((W, i) => NAMES[i] + ' his ' + men(W).filter(m => m.side === 'you' && m.face).map(m => m.face.bars.length).join('') + ' theirs ' + men(W).filter(m => m.side !== 'you' && m.face).map(m => m.face.bars.length).join('')).join(', '));
+  check(F4(U, 1) && F4(L, 1) && F4(B, 1) && F4(S, .85), 'F4 each bar reads as an amount', ALL.map((W, i) => { const s = F4share(W); return NAMES[i] + ' ' + s.ok + '/' + s.n + ' drawn true, ' + s.seen + '/' + s.n + ' seen on the glass'; }).join(', '));
+  check(F5(U) && F5(L) && F5(B) && F5(S, true), 'F5 the mouth is inside the colours', ALL.map((W, i) => NAMES[i] + ' mouth and eyes seen ' + men(W).filter(m => m.face).map(m => m.face.mouthSeen + '/' + m.face.mouth + ':' + m.face.eyesSeen + '/' + m.face.eyes).join(' ')).join(' | ').slice(0, 900));
+  check(ALL.every(F6), 'F6 small, above him, on the glass', ALL.map((W, i) => { const M = men(W).filter(m => m.face); return NAMES[i] + ' ' + (M.length ? Math.min.apply(null, M.map(m => Math.min(m.face.w, m.face.h))) + '..' + Math.max.apply(null, M.map(m => m.face.w)) + ' pt wide (strip ' + Math.min.apply(null, M.map(strip)) + '), k ' + Math.max.apply(null, M.map(m => m.face.k)) + ', foot over the head ' + Math.min.apply(null, M.map(m => m.face.overHead)) + ' pt at least' : 'none') + ', ' + M.filter(m => m.face.inGlass).length + '/' + men(W).length + ' on the glass'; }).join(', '));
+  check(F7(U) && F7(S) && F7(L), 'F7 the tick, the pop, the pulse, the scream', [U, S, L].map(W => { const f = W && W.fights && W.fights[0]; return f ? JSON.stringify({ tick: f.tick && f.tick.chip, pop: f.breaks && [f.breaks.snapFrames, f.breaks.ks, f.breaks.skins && f.breaks.skins.length, f.breaks.shakes, (f.breaks.heard || []).indexOf('will_goes') >= 0] }) : 'no run'; }).join(' | '));
+  check([U, S, L, A].every(W1) && (A && A.fights && A.fights[0] && A.fights[0].autoLooks >= 20), 'W1 no words on the board', 'upright ' + wsay(U) + ' || sideways ' + wsay(S).slice(0, 120) + ' || laptop ' + wsay(L).slice(0, 120) + ' || AUTO ' + (A && A.fights && A.fights[0] ? A.fights[0].autoLooks + ' looks over ' + A.fights[0].autoRounds + ' rounds, ' : '') + wsay(A).slice(0, 200));
+  check([U, S, L].every(K1), 'K1 the fight says less', [U, S, L].map((W, i) => NAMES[i] + ' ' + JSON.stringify(W && W.fights && W.fights[0] && W.fights[0].quiet)).join(' | '));
+  const errs = ALL.concat([A]).reduce((a, W) => a.concat(W && W.fights ? W.fights.reduce((b, f) => b.concat(f.errs || []), []) : ['no run']), []);
+  check(ALL.concat([A]).every(Boolean) && !errs.length, 'errors', errs.length + ' page errors' + (errs.length ? ': ' + errs.slice(0, 2).join(' | ').slice(0, 200) : ''));
+  check(!!X && men(X).length >= 10 && !F2(X), 'planted (face)', 'the bars drawn under the face: ' + men(X).filter(m => m.face && m.face.bars.every(b => inFace(b, m.face))).length + '/' + men(X).length + ' inside (red)');
+  check(!!Y && !W1(Y), 'planted (words)', 'the tags woken: ' + wsay(Y).slice(0, 300) + ' (red)');
+  try { fs.rmSync(TMP, { recursive: true, force: true }); } catch (e) {}
+  console.log('\nTHE FACE, AND NO WORDS ON THE BOARD: ' + pass + ' passed, ' + fail + ' failed');
+  process.exit(fail ? 1 : 0);
+})();

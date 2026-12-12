@@ -15,7 +15,9 @@
      R6  THE MOOD MOVES (engine/bohemia_mood.js): a fight won lifts every survivor, a brother dead drops them, his nerve breaking drops him,
          a night unpaid drops everyone, the nights drift back toward Content, the step and its why read back in plain words
      R7  ON THE GLASS (the fight page, a browser): a face over every man of both sides at every state, Steady included; one of his men
-         breaking puts BREAKING over him, shakes the glass and asks HIS WILL GOES (will_goes); the card on hold names the step and why
+         breaking pops his face (twice the size, the frown), shakes the glass and asks HIS WILL GOES (will_goes), the step kept and NO WORD
+         over him (RE-AIMED 12/12 by FIGHT SCREEN 14, rule 605(i): BREAKING over him was the word he hated); the card on hold names the
+         step and why
      errors  no page error
    Run: node gates/the_nerve_matters_gate.js        (about 2 minutes)   --fast skips R7
    ========================================================================== */
@@ -108,12 +110,18 @@ async function glass() {
   /* his man breaks: the event through the page's own door (the rules' check, a fail forced by a mod of -1000) */
   const br = await d.page.evaluate(() => new Promise(res => { const v = FIGHT.S.units.filter(x => x.side === 'you' && FIGHT.onField(x) && x.morale === 'Wavering')[0];
     const s0 = UI.shakes | 0, h0 = (UI.heard || []).length; FIGHT._t.nerve.check(v, 'neg', -1000);
-    const t0 = performance.now(), look = () => { const tag = Array.from(document.querySelectorAll('#winds .nerve')).filter(e => e.dataset.id === String(v.id))[0];
-      if ((tag && (UI.shakes | 0) > s0) || performance.now() - t0 > 6000) res({ id: v.id, name: v.name, to: v.morale, why: v.nerveWhy && v.nerveWhy.why, tag: tag ? tag.textContent : null, shakes: (UI.shakes | 0) - s0, heard: (UI.heard || []).slice(-12) });
+    /* RE-AIMED 12/12 by FIGHT SCREEN 14 (VAMILY rule 605(i), Paolo 12/12: 'Remove all the numbers and wavering bullshit ui text'): the
+       break is SEEN ON HIS FACE (it pops twice the size, the frown under worried brows, the skin pulsing) and heard, never said in a word
+       over him: the step is still kept (UI.nerveTags, the end of the fight's words) and no tag stands on the board */
+    const t0 = performance.now(), seen = { pop: 0, face: null, words: 0 }, look = () => { const f = v._faceBox, now = performance.now();
+      if (f && now - f.at < 60) { if (f.snap) seen.pop++; seen.face = f.face; }
+      seen.words += Array.from(document.querySelectorAll('#winds > *')).filter(e => getComputedStyle(e).display !== 'none' && getComputedStyle(document.getElementById('winds')).display !== 'none').length;
+      const kept = (UI.nerveTags || []).filter(t => t.id === v.id && t.state === 'Breaking').length;
+      if ((kept && seen.pop && (UI.shakes | 0) > s0 && performance.now() - t0 > 900) || performance.now() - t0 > 6000) res({ id: v.id, name: v.name, to: v.morale, why: v.nerveWhy && v.nerveWhy.why, kept: kept, pop: seen.pop, face: seen.face, words: seen.words, shakes: (UI.shakes | 0) - s0, heard: (UI.heard || []).slice(-12) });
       else requestAnimationFrame(look); }; look(); }));
   await d.page.waitForTimeout(250);
   await d.page.screenshot({ path: path.join(OUT, 'breaks_phone.png') });
-  ok(br.to === 'Breaking' && br.tag === 'BREAKING' && br.shakes > 0 && br.heard.indexOf('will_goes') >= 0, 'R7b his man breaks, he sees and hears it', JSON.stringify(br));
+  ok(br.to === 'Breaking' && br.face === 'Breaking' && br.pop > 0 && br.kept > 0 && br.words === 0 && br.shakes > 0 && br.heard.indexOf('will_goes') >= 0, 'R7b his man breaks, he sees it on his face (never a word over him) and hears it', JSON.stringify(br));
   /* the card on hold names the step and why */
   const sheet = await d.page.evaluate((id) => { const v = FIGHT.byId(id); drawer(v); const d = document.getElementById('drawer'); d.style.display = 'block';
     const r = Array.from(d.querySelectorAll('.r')).filter(x => /Nerve/.test(x.textContent))[0]; return r ? r.textContent.replace(/\s+/g, ' ').trim() : null; }, br.id);

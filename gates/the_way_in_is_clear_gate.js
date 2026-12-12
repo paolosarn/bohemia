@@ -9,7 +9,8 @@
    The walk (first second to end screen, a still at every moment, the glass read), the demo upright and on its side:
      W1  THE FIRST SENTENCE ON A CLEAR TOP: read every 100 ms for the first 7 s, the fight's first sentence is never up while the dive's
          REC overlay is on the glass, and it is said once the way in is over
-     W2  EVERY TAG OVER A MAN ON THE GLASS: the landed number, the breath, the wind, the hurt tags never off the glass
+     W2  NO TAG OVER A MAN (RE-AIMED 12/12 by FIGHT SCREEN 14, rule 605(i)): the landed number, the breath, the wind, the hurt tags are
+         never up at all (they were: never off the glass)
      W3  THE GLASS AS A WHOLE: no card cut or off the glass, no two cards on each other, none under the phone (the map's after-leave
          still not counted: the fight's page is behind the map then)
      errors  no page error, and the walk got home
@@ -30,15 +31,17 @@ const w1 = (T) => { const A = (T && T.wayIn) || []; if (A.length < 30) return { 
   const under = A.filter(x => x[1] && x[2]), said = A.some(x => x[1] && !x[2]), rec = A.filter(x => x[2]);
   return { ok: !under.length && said, say: A.length + ' samples: REC up ' + (rec.length ? rec[0][0] + ' to ' + rec[rec.length - 1][0] + ' ms' : 'never') + ', the sentence under it ' + under.length + ' times' + (under.length ? ' (' + under[0][0] + ' to ' + under[under.length - 1][0] + ' ms)' : '') + ', said on a clear top ' + said }; };
 const TAGS = ['num', 'breath', 'winds', 'hurts'];
-const w2 = (T) => { const off = []; FIGHT_STILLS(T).forEach(s => ((s.g && s.g.up) || []).forEach(c => { if (TAGS.indexOf(c.id) >= 0 && c.off) off.push(s.n + ' ' + c.id + ' ' + JSON.stringify([c.x, c.y, c.w, c.h])); }));
-  return { ok: !off.length, say: off.length ? off.join('; ') : 'every tag on the glass' }; };
+/* RE-AIMED 12/12 by FIGHT SCREEN 14 (VAMILY rule 605(i), Paolo 12/12: 'Remove all the numbers and wavering bullshit ui text that's
+   flooding the whole battle'): the tags over a man are off the board, so none may be up at all (off the glass or on it) */
+const w2 = (T) => { const up = []; FIGHT_STILLS(T).forEach(s => ((s.g && s.g.up) || []).forEach(c => { if (TAGS.indexOf(c.id) >= 0) up.push(s.n + ' ' + c.id + ' ' + JSON.stringify([c.x, c.y, c.w, c.h])); }));
+  return { ok: !!T && FIGHT_STILLS(T).length > 10 && !up.length, say: up.length ? up.join('; ') : FIGHT_STILLS(T).length + ' stills, no tag over a man' }; };
 const w3 = (T) => { const bad = []; FIGHT_STILLS(T).forEach(s => { const g = s.g; ((g.up) || []).forEach(c => { if (TAGS.indexOf(c.id) < 0 && (c.off || (c.cut && c.cut.length))) bad.push(s.n + ' ' + c.id + (c.off ? ' OFF' : ' CUT')); });
     if (g.over && g.over.length) bad.push(s.n + ' OVER ' + g.over.join(';')); if (g.underPhone && g.underPhone.length) bad.push(s.n + ' UNDER PHONE ' + g.underPhone.join(',')); });
   return { ok: !!T && FIGHT_STILLS(T).length > 10 && !bad.length, say: bad.length ? bad.join('; ') : FIGHT_STILLS(T).length + ' stills clean' }; };
 const W = [['upright', run('upright')], ['sideways', run('sideways')]];
 const each = (fn, k) => { const R = W.map(([w, T]) => [w, T ? fn(T) : { ok: false, say: 'the walk did not run' }]); check(R.every(r => r[1].ok), k[0], k[1] + ': ' + R.map(r => r[0] + ' ' + r[1].say).join(' | ')); };
 each(w1, ['W1', 'the first sentence on a clear top']);
-each(w2, ['W2', 'every tag over a man on the glass']);
+each(w2, ['W2', 'no tag over a man']);
 each(w3, ['W3', 'the glass as a whole']);
 check(W.every(([, T]) => !!T && !(T.errs || []).length && !!T.home), 'errors', W.map(([w, T]) => w + ' ' + (T ? (T.errs || []).length + ' page errors, home ' + !!T.home : 'did not run')).join(' | '));
 const PL = run('upright', { WAYIN_PLANT: '1' }), P1 = PL ? w1(PL) : { ok: true, say: 'did not run' };

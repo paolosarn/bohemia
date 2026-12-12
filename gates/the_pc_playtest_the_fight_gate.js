@@ -352,8 +352,10 @@ const red = t => /^rgba\(208, 48, 32/.test(t), green = t => /^rgba\(46, 160, 67/
     await p.mouse.down(); await p.mouse.up(); await p.waitForTimeout(1500);
     const moved = await p.evaluate((id) => { const u = FIGHT.byId(id); return [u.x, u.y]; }, q.id);
     const words = await p.evaluate(() => { say('Tap a chalk tile to walk.'); return document.getElementById('say').textContent; });
-    leg(h.hover && /WALK \d+ AP/.test(h.tag) && moved[0] === q.x && moved[1] === q.y && /^Click a chalk tile/.test(words),
-      '  the mouse over a tile shows the walk and its AP; ONE click walks; the lines say click', JSON.stringify({ hover: h, from: q.from, to: [q.x, q.y], now: moved, words }));
+    /* RE-AIMED 12/12 by FIGHT SCREEN 14 (VAMILY rule 605(i), Paolo 12/12: 'Remove all the numbers and wavering bullshit ui text that's
+       flooding the whole battle'): the walk's AP is said on the big button (WALK 2 AP), never on a tag over the board */
+    leg(h.hover && /WALK \d+ AP/.test(h.bend) && !h.tag && moved[0] === q.x && moved[1] === q.y && /^Click a chalk tile/.test(words),
+      '  the mouse over a tile shows the walk and its AP (on the button, no tag over the board); ONE click walks; the lines say click', JSON.stringify({ hover: h, from: q.from, to: [q.x, q.y], now: moved, words }));
     /* R twice ends the round */
     await mineK(); const r0 = await st(); await p.keyboard.press('r'); const r1 = await st(); await p.keyboard.press('r');
     await p.waitForFunction((r) => FIGHT.S.round > r || FIGHT.S.over, r0.round, { timeout: 30000 }).catch(() => {}); const r2 = await st();

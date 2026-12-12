@@ -9,13 +9,13 @@
    The real demo through its own front door, his company swapped for twelve men (one with the longsword: SWING and SPLIT; three with a
    guard dog on the belt: LET GO is pressed by one with a free tile beside him, as a man packed in honestly cannot let it go), a road crew of twelve met on the map's own card, FIGHT pressed by a finger; on his first turn:
      B1  THE BIG FIGHT: twelve of his on the field and ten or more of theirs
-     B2  WHOSE TURN: at every still of his turn the man acting carries his name on a tag over him (the phone card's name), on the glass,
-         lying on no talking card
+     B2  WHOSE TURN: at every still of his turn the man acting is known (the phone card's name) and NO name tag stands over him
+         (RE-AIMED 12/12 by FIGHT SCREEN 14, rule 605(i): his face's frame is lit instead; the tag was a word over the board)
      B3  THE WEAPON'S OWN AT A GLANCE: his big-blade man armed with SWING, then SPLIT, his dog man with LET GO (through the fight's own
          buttons): each is a well of the phone's big row with its word beside STRIKE, lit when armed, as tall as STRIKE's
      B4  NOTHING CUT, NOTHING OFF: every card of the glass at those stills whole and on the glass
      errors  no page error
-     planted: BIG_PLANT (the turn tag never laid; the swings and the dog kept off the big row): B2 and B3 red
+     planted: BIG_PLANT (the words woken, his name tag over him again; the swings and the dog kept off the big row): B2 and B3 red
    Run: node gates/a_big_fight_reads_gate.js      (about 12 minutes: three boots of the demo)
         or in parts, each under ten minutes (VAMILY rule 461(c)): --part=upright, --part=sideways, --part=plant
    ========================================================================== */
@@ -41,7 +41,9 @@ const b1 = (W) => !!W && !!W.big && W.big.board && W.big.board.you === 12 && W.b
 const turnRead = (W) => STILLS.map(n => { const s = at(W, n), g = s && s.g; if (!g || !g.S) return n + ' NO STILL';
   const who = String(g.S.mine || '').split(':')[1] || '', t = (g.up || []).filter(c => c.id === 'turntag')[0], lies = (g.over || []).filter(o => /turntag/.test(o));
   return { n, who, tag: t ? t.text : null, off: t ? t.off : null, lies }; });
-const b2 = (W) => turnRead(W).every(r => typeof r === 'object' && r.who && r.tag === r.who && !r.off && !r.lies.length);
+/* RE-AIMED 12/12 by FIGHT SCREEN 14 (VAMILY rule 605(i), Paolo 12/12: 'Remove all the numbers and wavering bullshit ui text that's
+   flooding the whole battle'): whose turn is his face's lit frame and the phone's card, NEVER his name on a tag over him */
+const b2 = (W) => turnRead(W).every(r => typeof r === 'object' && r.who && r.tag === null && !r.lies.length);
 const row = (W, n) => (W && W.big && W.big[n] && W.big[n].phone) || [];
 const lit = (W, n, word) => { const R = row(W, n), s = R.filter(b => /STRIKE/.test(b.w))[0], m = R.filter(b => b.w === word)[0]; return !!s && !!m && m.on && m.h >= s.h - 1; };
 const b3 = (W) => lit(W, '07c_swing', 'SWING') && row(W, '07c_swing').some(b => b.w === 'SPLIT') && lit(W, '07d_split', 'SPLIT') && lit(W, '07e_unleash', 'LET GO');
@@ -60,7 +62,7 @@ for (const way of ways) {
 }
 if (!PART || PART === 'plant') {
   const P = run('upright', { BIG_PLANT: '1' });
-  check(!!P && b1(P) && !b2(P) && !b3(P), 'planted', 'the turn tag never laid and the swings and the dog kept off the big row: B2 reads ' + say(P).slice(0, 160) + '; B3 reads ' + rows(P) + ' (both red)');
+  check(!!P && b1(P) && !b2(P) && !b3(P), 'planted', 'the words woken (his name over him) and the swings and the dog kept off the big row: B2 reads ' + say(P).slice(0, 160) + '; B3 reads ' + rows(P) + ' (both red)');
 }
 try { fs.rmSync(TMP, { recursive: true, force: true }); } catch (e) {}
 console.log('\nA BIG FIGHT READS' + (PART ? ' (' + PART + ')' : '') + ': ' + pass + ' passed, ' + fail + ' failed');

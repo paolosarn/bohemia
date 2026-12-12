@@ -36,11 +36,11 @@ const { execSync } = require('child_process');
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), a.join(' '));
 const MINE = ['slices/bohemia_phone.js', 'slices/BOHEMIA_FIGHT.html', 'slices/bohemia_fight_why.js', 'slices/bohemia_fight_opener.js', 'slices/bohemia_fight_face.js', 'slices/bohemia_fight_glass.js', 'slices/BOHEMIA_SPOILS_SCREEN.html'];
 const OLD = {}; if (process.env.BEFORE) for (const f of MINE) { try { OLD[f] = execSync('git show ' + (process.env.BEFORE_REF || 'HEAD') + ':' + f, { cwd: ROOT, maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { OLD[f] = Buffer.from('/* not on ' + (process.env.BEFORE_REF || 'HEAD') + ' */'); } }
-/* BIG_PLANT=1 (FIGHT SCREEN 5 12/1): the fight served with its turn tag never laid, the phone with the weapon's swings and the dog kept off the big
+/* BIG_PLANT=1 (FIGHT SCREEN 5 12/1; FIGHT SCREEN 14 12/12: now the fight served with its words woken, his name tag over him again), the phone with the weapon's swings and the dog kept off the big
    row (the 20-point squares as before), so the big fight's gate can see itself fail */
 if (process.env.BIG_PLANT) { const cut = (f, a, b) => { const src = (OLD[f] || fs.readFileSync(path.join(ROOT, f))).toString(); if (src.indexOf(a) < 0) throw new Error('BIG_PLANT: ' + f + ' no longer carries its line'); OLD[f] = Buffer.from(src.replace(a, b)); };
-  cut('slices/BOHEMIA_FIGHT.html', 'UI.tagsLaid = null; placeTurn();', 'UI.tagsLaid = null;');
-  cut('slices/bohemia_phone.js', "A.list.filter(function (a) { return (a.kind === 'sweep' || a.kind === 'dog') && a.word; })", 'A.list.filter(function () { return false; })'); }
+  cut('slices/BOHEMIA_FIGHT.html', '/* __NO_WORDS_ON_THE_BOARD__ */', 'NO_WORDS.off = true;');   /* RE-AIMED 12/12 by FIGHT SCREEN 14 (rule 605(i)): the plant wakes the words (his name over him again) */
+  cut('slices/bohemia_phone.js', "A.list.filter(function (a) { return (a.kind === 'sweep' || a.kind === 'dog' || a.kind === 'gear') && a.word; })", 'A.list.filter(function () { return false; })'); }   /* FIGHT SCREEN 14 12/12: the phone's line as DOGS ONE (12/11a) left it, with the car door's gear: the plant had thrown since */
 
 /* THE GLASS, READ IN THE FIGHT'S FRAME: every card of the fight's own glass that is up */
 const READ_GLASS = () => {

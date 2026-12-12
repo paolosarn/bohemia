@@ -1115,33 +1115,42 @@ async function f618(shape, plant) {
    F605 A WORD STAYS LONG ENOUGH TO READ: at 4x a turn of his that ends with nothing done puts its word over him (HOLDS) and the
         word stays on the glass a second (it stood 187 ms: MEASURED in THE POT's fight in the demo's shell, 9 quiet turns, 9 words,
         each 157 to 190 ms); at 1x the same; a second quiet turn of the same man never stacks two.
-        PLANT: the floor taken out (the old beat and a half of the fight's speed): the word is gone inside 400 ms. */
+        PLANT: the floor taken out (the old beat and a half of the fight's speed): the word is gone inside 400 ms.
+        RE-AIMED 12/12 by FIGHT SCREEN 14 (VAMILY rule 605(i), Paolo 12/12: 'Remove all the numbers and wavering bullshit ui text that's
+        flooding the whole battle'): THE WORD IS OFF THE BOARD. A quiet turn of his is still shown, never skipped (rule 435(d)): it is
+        kept (FIGHT_UI.idles, the word it would have said), its line goes to the fight's words, the ripple marks his tile; and NO word
+        stands over him (a plate made between two frames is gone before the paint, #winds never shows). At 4x and 1x; the same man
+        twice keeps two lines and shows none. PLANT: the words woken (NO_WORDS.off): the word stands on the glass, red. */
 async function f605(shape, plant) {
   const ctx = await browser.newContext(Object.assign({}, SHAPES[shape], { serviceWorkers: 'block' }));
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e && e.message || e).slice(0, 200)));
-  if (plant) await p.route(/BOHEMIA_FIGHT\.html/, async route => { const r = await route.fetch(); const b = (await r.text()).replace('const PLATE_MIN_MS = 1000;', 'const PLATE_MIN_MS = 0;'); await route.fulfill({ response: r, body: b }); });
+  if (plant) await p.route(/BOHEMIA_FIGHT\.html/, async route => { const r = await route.fetch(); const b = (await r.text()).replace('/* __NO_WORDS_ON_THE_BOARD__ */', 'NO_WORDS.off = true;'); await route.fulfill({ response: r, body: b }); });
   await p.addInitScript('window.FIGHT_OPTS=' + JSON.stringify({ seed: 5, kind: 'suburb', deploy: false, formation: null, teach: false, keep: false }) + ';');
   await p.goto(BASE + '/slices/BOHEMIA_FIGHT.html', { waitUntil: 'load', timeout: 180000 });
   await p.waitForFunction(() => typeof FIGHT_UI !== 'undefined' && FIGHT_UI.board && FIGHT.S.round, null, { timeout: 90000 });
   const one = async (speed) => {
     await p.evaluate((sp) => { const b = document.getElementById('bspeed'); for (let i = 0; i < 4 && b.textContent.trim() !== sp; i++) b.click();
-      if (!window.__W) { window.__W = []; new MutationObserver(ms => ms.forEach(m => { [].forEach.call(m.addedNodes, n => { if (n.dataset && n.dataset.why === 'idle') { n.__rec = { id: n.dataset.id, txt: n.textContent, in: performance.now(), out: null, sp: document.getElementById('bspeed').textContent.trim() }; window.__W.push(n.__rec); } });
-        [].forEach.call(m.removedNodes, n => { if (n.__rec) n.__rec.out = performance.now(); }); })).observe(document.getElementById('winds'), { childList: true }); } }, speed);
+      /* every frame: the longest any word over a man stood painted (the box shown and a plate in it, a frame after a frame) */
+      if (!window.__W) { window.__W = { seen: 0, since: null, longest: 0 }; const tick = () => { const box = document.getElementById('winds'), on = !!box && getComputedStyle(box).display !== 'none' && !!box.querySelector('.wind[data-why="idle"]'), now = performance.now();
+        if (on) { window.__W.seen++; if (window.__W.since === null) window.__W.since = now; window.__W.longest = Math.max(window.__W.longest, now - window.__W.since); } else window.__W.since = null; requestAnimationFrame(tick); }; requestAnimationFrame(tick); } }, speed);
     await p.waitForFunction(() => { const u = FIGHT.current(); return u && u.side === 'you' && crewControlled(u) && !FIGHT_UI.anim.length && !FIGHT.S.over; }, null, { timeout: 60000 });
-    const n0 = await p.evaluate(() => window.__W.length);
+    const n0 = await p.evaluate(() => (FIGHT_UI.idles || []).length), f0 = await p.evaluate(() => (FIGHT_UI.feedLines || []).length);
+    await p.evaluate(() => { window.__W.seen = 0; window.__W.longest = 0; window.__W.since = null; });
     const at = await p.evaluate(() => { FIGHT_UI.pend = null; const b = document.getElementById('bend'), q = b.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2, label: b.textContent.trim(), who: FIGHT.current().name }; });
     await p.touchscreen.tap(at.x, at.y);
-    await p.waitForFunction((n) => window.__W.length > n && window.__W[n].out != null, n0, { timeout: 6000 }).catch(() => {});
-    const w = await p.evaluate((n) => { const r = window.__W[n]; return r ? { txt: r.txt, ms: r.out == null ? null : Math.round(r.out - r.in), sp: r.sp, at: document.querySelectorAll('#winds .wind[data-why="idle"]').length } : null; }, n0);
-    return Object.assign({ pressed: at.label, who: at.who }, w || { none: true });
+    await p.waitForFunction((n) => (FIGHT_UI.idles || []).length > n, n0, { timeout: 6000 }).catch(() => {});
+    await p.waitForTimeout(1300);
+    const w = await p.evaluate(([n, f]) => { const r = (FIGHT_UI.idles || [])[n]; return { kept: r ? (IDLE_SAYS.tag[r.why] || IDLE_SAYS.tag.holds) : null, said: (FIGHT_UI.feedLines || []).length > f, frames: window.__W.seen, ms: Math.round(window.__W.longest), sp: document.getElementById('bspeed').textContent.trim() }; }, [n0, f0]);
+    return Object.assign({ pressed: at.label, who: at.who }, w);
   };
   const A = await one('4x').catch(e => ({ err: String(e.message).slice(0, 160) }));
-  if (plant) { ok('F605 ' + shape + ' PLANTED (the floor out: a beat and a half of the fight\'s speed): the leg sees the word gone inside 400 ms (' + A.ms + ' ms at ' + A.sp + ')', A.ms != null && A.ms < 400, JSON.stringify(A)); await ctx.close(); return; }
+  if (plant) { ok('F605 ' + shape + ' PLANTED (the words woken): the leg sees the word stand on the glass (' + A.ms + ' ms, ' + A.frames + ' frames)', A.frames > 0 && A.ms >= 400, JSON.stringify(A)); await ctx.close(); return; }
   const B = await one('1x').catch(e => ({ err: String(e.message).slice(0, 160) }));
-  /* the same man twice inside a second: one plate, never two */
-  const twice = await p.evaluate(() => { const u = FIGHT.S.units.filter(v => v.side === 'you' && !v.dead)[0]; idleTag(u, 'reload'); idleTag(u, 'holds'); const el = document.querySelectorAll('#winds .wind[data-why="idle"][data-id="' + u.id + '"]'); return { n: el.length, txt: el.length ? el[el.length - 1].textContent : '' }; });
-  ok('F605 ' + shape + ': a turn of his ended with nothing done (' + A.who + ', the button read ' + A.pressed + ') puts "' + A.txt + '" over him and it stays ' + A.ms + ' ms at ' + A.sp + ' and ' + B.ms + ' ms at ' + B.sp + ' (a second or more, never past two); the same man twice inside a second shows one word ("' + twice.txt + '"), not two',
-    A.txt && A.sp === '4x' && A.ms >= 900 && A.ms <= 2000 && B.txt && B.sp === '1x' && B.ms >= 900 && B.ms <= 2000 /* the watcher sees the plate a frame or three after it is put up (measured 946 on a loaded box): 900 is the leg's floor, the page's own is 1000 */ && twice.n === 1 && twice.txt === 'HOLDS' && errs.length === 0, JSON.stringify([A, B, twice]) + (errs[0] || ''));
+  /* the same man twice inside a second: both kept, nothing shown */
+  const twice = await p.evaluate(() => { const u = FIGHT.S.units.filter(v => v.side === 'you' && !v.dead)[0], n = (FIGHT_UI.idles || []).length; idleTag(u, 'reload'); idleTag(u, 'holds');
+    return new Promise(res => requestAnimationFrame(() => requestAnimationFrame(() => { const box = document.getElementById('winds'); res({ kept: (FIGHT_UI.idles || []).length - n, shown: box && getComputedStyle(box).display !== 'none' ? box.children.length : 0 }); }))); });
+  ok('F605 ' + shape + ': a turn of his ended with nothing done (' + A.who + ', the button read ' + A.pressed + ') is kept ("' + A.kept + '", its line in the fight\'s words) at ' + A.sp + ' and at ' + B.sp + ', and NO word stands over him (' + A.frames + ' and ' + B.frames + ' frames painted, rule 605(i)); the same man twice keeps ' + twice.kept + ' and shows ' + twice.shown,
+    !!A.kept && A.said && A.sp === '4x' && A.frames === 0 && !!B.kept && B.said && B.sp === '1x' && B.frames === 0 && twice.kept === 2 && twice.shown === 0 && errs.length === 0, JSON.stringify([A, B, twice]) + (errs[0] || ''));
   await ctx.close();
 }
 

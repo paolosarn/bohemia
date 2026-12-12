@@ -11086,6 +11086,16 @@ GATES = [
      "blue, amber when it will not pay his blow, a dark red slot when none is left, read off the glass; no man of theirs (W1); the first tap "
      "lights the blow's price on it (W2); the rounds' plate and his name tag over his bars, never on them (W3); 40 s on AUTO every frame (W4); "
      "windOf under 1 us cached (W5, rule 512). Planted: the wind never drawn, W1 red. About 2 min", True),
+    ('THE FACE, AND NO WORDS ON THE BOARD', ['node', 'gates/the_face_and_no_words_gate.js'],
+     "FIGHT SCREEN 14 gate, 12/12, VAMILY rule 605(h)(i)(k) with 607 (Paolo 12/12: 'have there be 2-3 rows of the data colors in there and "
+     "have the mouth even inside of those colors doing the mouth things. Remove all the numbers and wavering bullshit ui text'). A staged "
+     "fight, both sides hurt and tired, the nerve across every state, his dog let go, the still camera's frame; upright, sideways, the cheap "
+     "laptop, the beasts and the machines, and AUTO upright: one small face over every man, dog and beast (F1); its bars its lower half "
+     "(F2); stamina, armour, health on his, armour, health on theirs (F3); each bar's fill its amount, seen on the glass (F4); the mouth "
+     "inside the bars' rows, mouth and eyes seen, the machines' face with no mouth (F5); never under 14 points, never wider than the old "
+     "strip, its foot over his head, on the glass (F6); the damage tick, the pop, the pulse, the scream (F7); no word or number over the "
+     "board at any look, the tiles' tape in pictures (W1); the hint line, the top strip, the bar and the talking cards on a see-through "
+     "backing (K1). Planted: the bars under the face, F2 red; the words woken, W1 red. About 4 min", True),
     ('THE FIGHT CAMERA HOLDS STILL', ['node', 'gates/the_fight_camera_holds_still_gate.js'],
      "FIGHT SCREEN 11 gate, 12/10, VAMILY rule 588 (Paolo 12/7: 'during combat the camera be moving way too much, bro... I'm not even a "
      "big fan of the sight shit, bro... you just can see them'). The real fight page, his phone upright and the cheap laptop, AUTO from "
