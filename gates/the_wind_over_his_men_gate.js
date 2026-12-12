@@ -14,8 +14,6 @@
          10 percent of its calls on AUTO
      errors  no page error
      planted: WIND_PLANT (windOf answers nothing): W1 red
-   RE-AIMED 12/11 by FIGHT SCREEN 13 (VAMILY rule 605: the face holds the bars): his wind is the third bar INSIDE his badge now; W1 and W2
-   read its width and the blow's price in device pixels as drawn (v._wind.wD, bwD, costD), W3 the badge's top for the plate's foot.
    Run: node gates/the_wind_over_his_men_gate.js      (about 2 minutes)
    ========================================================================== */
 'use strict';
@@ -32,13 +30,13 @@ const INK = { ink: [111, 159, 207], winded: [224, 160, 64], spent: [74, 20, 14] 
 const near = (a, b) => !!a && a.every((x, i) => Math.abs(x - b[i]) <= 8);
 const want = (m) => m.wantLeft <= 0 ? 'spent' : m.wantWinded ? 'winded' : 'ink';
 const W1man = (m) => { if (!m.bars) return true; if (m.side !== 'you') return m.wind === null;
-  if (!m.wind) return false; const w = Math.round(m.wind.bwD * Math.min(1, m.wantLeft / m.fatMax));   /* FIGHT SCREEN 13 (rule 605): the bar inside the badge, in device pixels */
-  return Math.abs(m.wind.left - m.wantLeft) < 1e-6 && m.wind.of === m.fatMax && m.wind.winded === m.wantWinded && m.wind.wD === w && (m.ink === null || near(m.ink, INK[want(m)])); };
+  if (!m.wind) return false; const w = Math.round(m.bw * Math.min(1, m.wantLeft / m.fatMax));
+  return Math.abs(m.wind.left - m.wantLeft) < 1e-6 && m.wind.of === m.fatMax && m.wind.winded === m.wantWinded && m.wind.w === w && (m.ink === null || near(m.ink, INK[want(m)])); };
 const W1 = (W) => { if (!W || !W.marks) return false; const his = W.marks.filter(m => m.bars && m.side === 'you'), theirs = W.marks.filter(m => m.bars && m.side !== 'you');
   return his.length >= 5 && theirs.length >= 1 && his.some(m => want(m) === 'winded') && his.some(m => want(m) === 'spent') && his.filter(m => m.ink).length >= 4 && W.marks.every(W1man); };
-const W1say = (W) => W && W.marks ? W.marks.filter(m => m.bars).map(m => m.side[0] + ' ' + m.name + ' ' + m.fat + '/' + m.fatMax + ' -> ' + (m.wind ? m.wind.wD + '/' + m.wind.bwD + 'dp ' + want(m) + (m.ink ? ' ' + m.ink.join(',') : '') : 'none') + (W1man(m) ? '' : ' WRONG')).join('; ') : 'no run';
+const W1say = (W) => W && W.marks ? W.marks.filter(m => m.bars).map(m => m.side[0] + ' ' + m.name + ' ' + m.fat + '/' + m.fatMax + ' -> ' + (m.wind ? m.wind.w + 'px ' + want(m) + (m.ink ? ' ' + m.ink.join(',') : '') : 'none') + (W1man(m) ? '' : ' WRONG')).join('; ') : 'no run';
 const W2 = (W) => { const p = W && W.pendRead, q = W && W.pend; if (!p || !q || q.none) return false;
-  const c = Math.min(p.wD, Math.max(1, Math.round(p.bwD * q.blow / p.of))); return q.blow > 0 && p.costD === c; };   /* FIGHT SCREEN 13: device pixels */
+  const c = Math.min(p.w, Math.max(1, Math.round(p.bw * q.blow / p.of))); return q.blow > 0 && p.cost === c; };
 const W3 = (W) => { const p = W && W.plateRead; if (!p || p.plateBottom === undefined) return false;
   const t = p.tag, overlaps = t && t.left < p.barsX[1] && p.barsX[0] < t.right; return p.wind && p.plateBottom <= p.rimTop + 2 + .5 && (!overlaps || t.bottom <= p.plateTop + .5); };
 (async () => {

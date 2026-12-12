@@ -5,46 +5,6 @@
 # the speaking cards) and the fight's opening line. NEVER EDITED BY THIS LANE: the boards, the hand-over from the map and AUTO (COMBAT
 # THREE's). UI THREE was told the fight's unit card; by rule 449 it is this lane's now.
 
-FIGHT SCREEN 13 (fight-screen-thirteen-01gkdyuv): 12/11 LATEST -- [face bars] BUILD 12/11e - THE FACE HOLDS THE BARS, BUILT, SEEN IN
-REAL PICTURES OF THE FIGHT PAGE (upright, sideways, the cheap laptop) AND THE DEMO'S ROAD FIGHT, NOT YET IN HIS HANDS (VAMILY rule 605,
-Paolo 12/11: 'combine the smiley face with the armor and health for enemies and the armor for my teammate... I hated that... two or
-three inside of the face... this is my design so it's eternally simple', then 'Combine face emoticon with stamina armor and health
-bars please'; rules 591, 588, 556, 565, 512). FIGHT SCREEN TWELVE pushed nothing. Ask rows 1052, 1053.
-Record: records/BOHEMIA_FIGHT_SCREEN_THIRTEEN_THE_FACE_HOLDS_THE_BARS_12_11_26.md (s1 to s4 committed before the build; s5 the after).
-Picture: records/target/FIGHT_SCREEN_THIRTEEN_THE_FACE_HOLDS_THE_BARS_12_11.webp (before, after, his men close, the demo).
-BATTLE BROTHERS, READ in the Legends copy (a479c3bc8): player.nut getTooltip lists five hover bars (head armour, body armour,
-hitpoints, morale, fatigue); the morale state is a status sprite on the man (zombie.nut calls addDefaultStatusSprites), apart from
-the two thin board bars. Ours folds all of it into one badge.
-(1) MEASURED BEFORE (main 027f228b1): over 13 of 13 men a strip of bars and a separate seven-cell face right of it, ~36 points wide.
-(2) BUILT (slices/BOHEMIA_FIGHT.html): drawBadge with BADGE_ROWS, BADGE_FACE, BADGE beside NERVE_MARK: a 13 x 13 cell face in the
-    nerve's colour, a dark band across rows 4 to 8 holding ARMOUR, HEALTH and (his men who tire) STAMINA, theirs two thicker; eyes
-    over the band, mouth under it; 'None' (no nerve: machines, undead, a cutout) a grey face with no mouth; a 1-point rim in his
-    side's colour, the board's ink round it. badgeK: a cell steps up every 36 points of man (26 points at the still frame, 52 at a
-    close camera). Kept: the pop (badge doubled a beat), Breaking's pulse, Fleeing's blink, chipOn (the tick, now on the badge's
-    bars), the heal, the first tap's blink. The strip, the face beside it, BAR_PT are gone. barsTop = the badge's ink top (the
-    rounds' plate stands on it); tagOver reads v._badge.top; classMark over it; the chevrons, skull, shield, door, tent hug it.
-    badgeRise(z): fitBoth, stillOff and allFramed count the badge over his head (the close laptop frame had the top badge 52 points
-    off the glass). Everything kept on the man and written over each frame (rule 512: a fresh object a bar a frame read windOf at
-    1.47 us under load; now 0.54, main 0.77).
-(3) GATES ON THE LAST TREE: THE FACE HOLDS THE BARS 9/0 (new, in the suite, ~3 min, BADGE_PLANT red); THE WIND OVER HIS MEN'S HEADS
-    7/0 (re-aimed: W1 W2 in device pixels from v._wind, W3 the badge's top); A MAN'S NERVE OVER HIM 7/0 (re-aimed: a dog wears its
-    nerve; N4 reads the phone's card as soon as it shows the state: a man set FLEEING runs on his own and his turn passed on at ~0.7 s,
-    so one read at 700 ms raced it); THE NERVE MATTERS 10/0; THE FIGHT CAMERA HOLDS STILL 22/0; THE PC PLAYTEST: THE FIGHT 24/3, ITEM
-    17 (who is mine at a glance) GREEN 6/6 6/6, RED ON MAIN 4/6 (a man in front covered the old rim point; v._bar is now on the badge's
-    top rim); its two roof-words legs red the same on main and ITEM 12 (AUTO's colour on the formation, 'the read began before the
-    board') red one run in two, green the other, not mine; DEMO BUILD 25/0; PAGES PUBLISH 31/0.
-NO VOTE CARD (rule 580(d)): his own design, built to his words.
-FOR COMBAT / NERVE: v._nerve and v._badge are kept objects now (written over each frame), never replaced: read their .at.
-FOR DOGS: the dog wears the badge with three bars (it tires). FOR UI LEAD: the badge's colours are drafts in BADGE (one place).
-NEXT, in order:
- (1) His word on it in his hands (rule 441(b)); the colours and the 36-point step are drafts (BADGE, TUNING's if he names a number).
- (2) Sideways, where men stand closer than a badge is wide, a neighbour's badge covers the edge of another (7 of 11 features seen at
-     worst): measure on his phone; a draw pass after every man (badges over all bodies) is the next tool if he sees it.
- (3) FIGHT SCREEN 11's NEXT (2) to (4) stand.
-[bb Battle Brothers keeps three things about a man: two thin bars over him, the morale icon on him, five bars on a hover card no phone
-has; ours is one badge, the bars inside the face]
-[analog horror: a test card's face with a censor bar across it, and the bar is his life draining]
-
 FIGHT SCREEN 11 (fight-screen-eleven-01gkdyur): 12/10 LATEST -- [still camera] [every enemy] BUILD 12/10d - THE FIGHT CAMERA HOLDS STILL,
 EVERY ENEMY IN SIGHT, BUILT, SEEN IN REAL PICTURES OF THE FIGHT PAGE AT BOTH SIZES, NOT YET IN HIS HANDS (VAMILY rule 588, Paolo 12/7:
 'during combat the camera be moving way too much, bro... I'm not even a big fan of the sight shit, bro... you just can see them'; rules

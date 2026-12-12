@@ -44,14 +44,9 @@ const SIX = ['YOU', 'DESI', 'RAUL', 'LUPE', 'CHUY', 'TEO'].map((n, i) => ({ back
     W.card = [];
     for (const st of STATES) {
       const who = await f.evaluate((st) => { const u = FIGHT.current(); if (!u) return null; UI.pend = null; u.morale = st; hud(); return u.name; }, st);
-      /* FIGHT SCREEN 13: the card read as soon as it carries the state, inside the same 700 ms: a man set FLEEING runs on his own
-         (rule 516) and his turn passes to the next man about 0.7 s on (measured 12/11: THUG's Steady card at 800 ms), so one read at
-         700 ms raced the run */
-      let r = null;
-      for (let t = 0; t < 7; t++) { await p.waitForTimeout(100);
-        r = await p.evaluate(() => { const e = document.querySelector('#bohphone .fh .fme .nv'), n = document.querySelector('#bohphone .fh b'); if (!e) return { name: n && n.textContent, nv: null };
-          const b = e.getBoundingClientRect(); return { name: n && n.textContent, nv: e.dataset.s, pic: /data:image\/svg/.test(e.style.backgroundImage), say: e.getAttribute('aria-label'), box: [b.x, b.y, b.width, b.height].map(x => Math.round(x * 10) / 10) }; });
-        if (r && r.nv === st && r.name === who) break; }
+      await p.waitForTimeout(700);
+      const r = await p.evaluate(() => { const e = document.querySelector('#bohphone .fh .fme .nv'), n = document.querySelector('#bohphone .fh b'); if (!e) return { name: n && n.textContent, nv: null };
+        const b = e.getBoundingClientRect(); return { name: n && n.textContent, nv: e.dataset.s, pic: /data:image\/svg/.test(e.style.backgroundImage), say: e.getAttribute('aria-label'), box: [b.x, b.y, b.width, b.height].map(x => Math.round(x * 10) / 10) }; });
       W.card.push(Object.assign({ state: st, who }, r));
       if (st === 'Wavering' || st === 'Fleeing') { const ph = await p.evaluate(() => { const r = document.querySelector('#bohphone .fh').getBoundingClientRect(); return { x: r.x - 4, y: r.y - 4, width: r.width + 8, height: r.height + 8 }; }); await p.screenshot({ path: path.join(OUT, 'demo_card_' + st.toLowerCase() + '.png'), clip: ph }); }
     }
@@ -94,7 +89,7 @@ const SIX = ['YOU', 'DESI', 'RAUL', 'LUPE', 'CHUY', 'TEO'].map((n, i) => ({ back
         FIGHT.S.units.forEach(v => { if (!FIGHT.onField(v) || !v._bar || now - v._bar.at > 60) return;   /* drawn this frame with its bars */
           const m = v._nerve && now - v._nerve.at <= 60 ? v._nerve.state : null;
           /* COMBAT FOURTEEN (rule 591(c), newest wins): a Steady man wears the quiet face too; a man with no nerve (immune) none */
-          const none = v.morale === 'Unbreakable' || v.resolve === null || v.resolve === undefined || (v.immune && v.immune.indexOf('Morale') >= 0) || v.decoy;   /* DOGS ONE (rule 603) and FIGHT SCREEN 13 (rule 605(b)): a dog wears his nerve like a man */
+          const none = v.morale === 'Unbreakable' || v.resolve === null || v.resolve === undefined || (v.immune && v.immune.indexOf('Morale') >= 0) || v.decoy || v.dog;
           if (none) { if (m) bad.push([Math.round(now - t0), v.id, v.morale, m]); }
           else if (v.morale === 'Steady') { n.steady++; if (m !== 'Steady') bad.push([Math.round(now - t0), v.id, v.morale, m]); }
           else { n.marked++; n.states[v.morale] = (n.states[v.morale] | 0) + 1; if (m !== v.morale) bad.push([Math.round(now - t0), v.id, v.morale, m]); } });
