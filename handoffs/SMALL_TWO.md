@@ -1,3 +1,13 @@
+SMALL TWO (12/12 UTC): LATEST -- BUILD 12/12n - THE BOSS'S FIRST SILENCE, THE SOUND OF MONEY, BUILT, ON MAIN, NOT YET HEARD.
+VAMILY rule 619 (m)(n). ALL SEVEN OF (h) TO (n) ARE BUILT. Record: records/BOHEMIA_SMALL_TWO_THE_SMALL_THINGS_12_12_26.md.
+- (m) a boss fight holds the music on one gain after his slider (MUSVOL -> hold -> OUT) and loops a muffled heartbeat until the first
+  turn passes, then the song comes in on the bar. engine/bohemia_small_sounds.js (the shell). Gate the_boss_first_silence_gate.js GREEN
+  (THE POT on the demo: music 0.0000 held, heart 0.078, back on 'turn' after 21.6 s), plant RED.
+- (n) the nightfall bill wrapped from outside (slices/bohemia_sound_of_money.js): paid = a heavy battery clunk, short = a dry empty click,
+  physical models in engine/bohemia_small_sounds.js through playSFX. Gate the_sound_of_money_gate.js GREEN, plant RED.
+- JOB DONE. Nothing open in this lane. Routed: a worn piece loses its looted name once equipped (the crew screen reads the id); an
+  advance ('half up front') would be a pay rule (ECONOMY); two more takes of each sound for the VOTE tab (SOUNDS).
+
 SMALL TWO (12/12 UTC): LATEST -- BUILD 12/12l - THE MORNING TEXT, THE GRAVES WHERE YOU FOUGHT, BUILT, ON MAIN, NOT YET SEEN.
 VAMILY rule 619 (i)(l). Record: records/BOHEMIA_SMALL_TWO_THE_SMALL_THINGS_12_12_26.md.
 - (i) at each map dawn (06:00) his best man texts one line through the camp's voice and the phone's FEED: 'Four days of food. Rafa's

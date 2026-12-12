@@ -63,6 +63,33 @@ of what it names, so no fight roll moves and the same man says the same thing tw
   the spot its big figures cover most of them; they read once he walks off.
 - Gate: gates/graves_where_you_fought_gate.js (D1 who gets a grave, D2 on the canvas, D3 the days, D4; --plant red).
 
+## BUILD 12/12n: the boss's first silence, the sound of money
+
+### (m) THE BOSS'S FIRST SILENCE
+- engine/bohemia_small_sounds.js, loaded by the shell (the alpha and the demo cut from it): when the fight's frame comes with
+  NF.opts.boss, ONE gain after his music slider (MUSVOL -> hold -> OUT) rides the music down in 0.35 s and a muffled heartbeat loops
+  (lub-dub every 2 beats at 120, his PULSE's 0.3125 s gap, the valves' short knock so a phone's speaker carries it: 12% of its energy
+  above 150 Hz). When the first turn passes (the fight's second BOHEMIA_FIGHT_TURN) the song comes in on the bar line and the heart
+  fades. A boss fight that ends, or a first turn past 60 s, lets it in. His slider and the dialogue duck are never written.
+- Measured on the demo, THE POT through the map's own door: the music after the hold 0.0000, the heartbeat 0.078; AUTO tapped, the
+  song back (why 'turn', held 21.6 s), the hold 1.00, the heart 0, his slider unchanged. A fight that is not a boss's never holds.
+- Gate: gates/the_boss_first_silence_gate.js (N1, D0, D1, D2; --plant red).
+
+### (n) THE SOUND OF MONEY
+- Payday is the map's nightfall bill (crewBillNight: wages and the food the wagon cannot give, at 22:00). slices/bohemia_sound_of_money.js
+  wraps it FROM OUTSIDE (SMALL ONE owned the bill's inside this round, and changed it; the wrapper reads only what it returns): a night
+  with something due asks the shell's playSFX for 'payday_paid' or 'payday_short'; a night with nothing due is silent.
+- THE CLUNK: an 18 kg lead battery set down on boards: floor modes 74/131/252 Hz sagging as they ring, the case's clack 820/1350 Hz,
+  a 3 ms contact pulse, the terminals' small 3.1 kHz ring, a second knock as it settles, soft tape saturation. 0.9 s, its heart at
+  65 Hz, 22% above 150 Hz for the phone.
+- THE CLICK: a spring latch with nothing behind it: press and release ticks (1.9, 4.3 kHz) and an empty tin's thin 640 Hz hollow,
+  dry, 0.26 s.
+- Physical models only, nothing random in the file (NO SAND), no recording.
+- Measured on the demo: a night paid (6 of 6) played the clunk once; a night short (1 of 6) the click once.
+- Gate: gates/the_sound_of_money_gate.js (N1, D1, D2, D3; --plant red).
+
 ## ROUTED
+- The VOTE tab (rule 580: a sound choice is his): the clunk, the click and the boss's heartbeat are each one take; two more takes of
+  each are a SOUNDS job if he wants to pick.
 - The worn name is lost once equipped (the crew screen reads the id): CHARACTER/INVENTORY could keep `name` on the worn piece.
 - An advance ('half up front') as a real contract term: ECONOMY or SMALL ONE.

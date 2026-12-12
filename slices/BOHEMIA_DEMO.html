@@ -46,6 +46,7 @@
 <script src="../engine/bohemia_decode.js"></script>  <!-- SOUNDS FIVE 12/5 (row 869, rule 512(c)): ONE DECODER, at the rate each sound's band needs (the voices, the deaths and the songs at half the memory, the same sound), and the fight's own sounds let go after the fight -->
 <script src="../engine/bohemia_mp3_pieces.js"></script>  <!-- SOUNDS SIX 12/6 (row 869, rule 512(c)): an mp3 decoded in pieces, only the part that will play (the voices by family) -->
 <script src="../engine/bohemia_beast_cries.js"></script>  <!-- SOUNDS SEVEN 12/7 (rule 575): every beast he hits cries its own cry, a family decoded only when its beast is on the board -->
+<script src="../engine/bohemia_small_sounds.js"></script>  <!-- SMALL TWO 12/12 (VAMILY rule 619(m)(n)): the boss's first silence, the battery clunk and the empty click -->
 <script src="../engine/bohemia_now_playing.js"></script>  <!-- SOUNDS SIX 12/6 (rule 532): every song its real name, the song playing now for the phone's first line on the map, a heart on the songs he loves (they play more) -->
 <!-- __IT_GOES_ON_HIS_HOME_SCREEN__ -- IT GOES ON HIS HOME SCREEN (demo board row 6).
      iOS DOES NOT read the manifest's icons for the springboard: it reads
@@ -514,7 +515,7 @@ button.opt.on{ border-color:var(--acc); color:var(--acc); }
 }
 </script>
 <script id="demo-flag-early">window.__BOHEMIA_DEMO_BUILD = true;</script>
-<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"d26123c8a38b2b78",raw:null,wait:[],at:0,end:function(){}};</script>
+<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"93d6976cecef3f1a",raw:null,wait:[],at:0,end:function(){}};</script>
 <style id="demo-cut">
 /* THE DEMO HAS NO TAB BAR. #app is a flex column of #tabs then
    #stage{flex:1}, so hiding the bar hands the game the whole screen.
@@ -1623,7 +1624,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/12m - THE COMPANY BOOK: THE PAYOFF, THE DEAD, THE NICKNAMES, THE UNPAID WALK</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/12n - THE BOSS’S FIRST SILENCE, THE SOUND OF MONEY</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -27371,6 +27372,8 @@ try { if (window.BOH_EVERY_SONG_IN_TURN) BOH_EVERY_SONG_IN_TURN.install(window);
         try{ MUS.audio(); var _bgAC=MUS.AC; window.__barGlassPlay(sfxBus()||MUS.OUT||MUS.MAST||_bgAC.destination, _bgAC); }catch(_e){}
         return null;
       }
+      /* SMALL TWO 12/12 (VAMILY rule 619(n)): payday's battery clunk and the empty click, physical models (engine/bohemia_small_sounds.js) */
+      if(window.BohemiaSmallSounds && BohemiaSmallSounds.has(ev)){ try{ MUS.audio(); BohemiaSmallSounds.play(ev, sfxBus()||MUS.OUT||MUS.MAST||MUS.AC.destination, MUS.AC); }catch(_e){} return null; }
       if(typeof BOH_SFX==='undefined')return null;
       if(!voiceOK(ev))return null;
       var c=pick(ev); if(c==null)return null;

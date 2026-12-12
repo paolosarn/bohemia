@@ -818,6 +818,66 @@
    ],
    "slider": false,
    "status": "live"
+  },
+  {
+   "id": "small.boss_heart_beats",
+   "const": "HEART_BEATS (engine/bohemia_small_sounds.js)",
+   "unit": "beats at 120",
+   "feel": "how often the heart beats in the boss's first silence",
+   "reason": "2: one lub-dub every half bar, 60 a minute, slower than the song; dread, not panic",
+   "source": "VAMILY rule 619; records/BOHEMIA_SMALL_TWO_THE_SMALL_THINGS_12_12_26.md (m)",
+   "owner": "small two",
+   "range": [
+    1,
+    4
+   ],
+   "slider": false,
+   "status": "live"
+  },
+  {
+   "id": "small.boss_heart_level",
+   "const": "HEART_LEVEL (engine/bohemia_small_sounds.js)",
+   "unit": "gain",
+   "feel": "how loud the heartbeat is while the music is held",
+   "reason": "0.26: the only thing playing, under a footstep's crack",
+   "source": "VAMILY rule 619; records/BOHEMIA_SMALL_TWO_THE_SMALL_THINGS_12_12_26.md (m)",
+   "owner": "small two",
+   "range": [
+    0.1,
+    0.5
+   ],
+   "slider": false,
+   "status": "live"
+  },
+  {
+   "id": "small.boss_hold_max_s",
+   "const": "HOLD_MAX_S (engine/bohemia_small_sounds.js)",
+   "unit": "seconds",
+   "feel": "the longest the music waits on a first turn",
+   "reason": "60: a long first turn still gets its song",
+   "source": "VAMILY rule 619; records/BOHEMIA_SMALL_TWO_THE_SMALL_THINGS_12_12_26.md (m)",
+   "owner": "small two",
+   "range": [
+    20,
+    120
+   ],
+   "slider": false,
+   "status": "live"
+  },
+  {
+   "id": "small.money_level",
+   "const": "MONEY_LEVEL (engine/bohemia_small_sounds.js)",
+   "unit": "gain",
+   "feel": "how loud the clunk and the click are",
+   "reason": "0.9: a payday is a moment; the clunk is heavy, the click is small",
+   "source": "VAMILY rule 619; records/BOHEMIA_SMALL_TWO_THE_SMALL_THINGS_12_12_26.md (n)",
+   "owner": "small two",
+   "range": [
+    0.4,
+    1.2
+   ],
+   "slider": false,
+   "status": "live"
   }
  ],
  "enemies": {
