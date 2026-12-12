@@ -14,6 +14,13 @@
    WHERE: over the bar while the bar is on the glass; in the game, where the docked phone does the bar's job, in the room the phone
    leaves, beside it or over it (rule 542: nothing under the phone).
 
+   PHONE ONE 12/12 (VAMILY rule 238(a)(h), Paolo 12/12 with his screenshot of this strip beside the phone: 'anything that's a
+   clickable button can be in the phone, especially since there's nothing to do in the phone before I'm actually in control of the
+   guys'): IN THE GAME THE LINE-UP IS THE PHONE'S OWN SCREEN before turn one (slices/bohemia_phone.js luPaint), and this strip never
+   shows on the board. The phone draws from model() (plain words and numbers), asks picFor()/faceFor() for the pictures, and presses
+   through act(); a man dragged off the board is let go over the phone's CAMP (overCamp reads the phone's tray). The strip below is
+   the bench's alone (BOHEMIA_FIGHT.html opened on its own, COMBAT's bench, where no phone is drawn).
+
    The fight owns who stands (FIGHT.lineUse, lineNew, toCamp, fromCamp); this file owns the strip. It is mounted once by the fight with
    the few things of the fight it draws and speaks with, and holds no copy of them:
      BohemiaLinesStrip.mount(h)      h: { fight(), ui, say(s), sfx(ev), hud(), fitNow(ms), beatMs(), keepLine(), drawPortrait(g, v, px),
@@ -23,13 +30,16 @@
      BohemiaLinesStrip.overCamp(x,y) the CAMP tray under a finger;  .glow(x, y) marks it while a man is carried over it
      BohemiaLinesStrip.out(u)        a man to camp, said;  .openSay() the open's words when a saved line opened the fight, else ''
      BohemiaLinesStrip.SAYS          the words (drafts for WORDS)
+     BohemiaLinesStrip.model()       PHONE ONE: what the phone's line-up draws (plain data), null when the line is not his to set
+     BohemiaLinesStrip.picFor(id, c) a line's picture at cell c;  .faceFor(manId, css) a man's face (canvases of this page, drawn and let go)
+     BohemiaLinesStrip.act(k, a)     a press from the phone: 'use' id, 'new', 'bring' manId, 'out' (the man picked on the board), 'del' id, 'rename' [id, name]
    Gate: gates/pick_a_line_when_the_fight_opens_gate.js */
 (function (root) {
   'use strict';
   var SAYS = { everyone: 'EVERYONE', add: '+ NEW', del: 'DELETE?', none: 'DRAG A MAN HERE', camp: 'CAMP',   /* draft:true, for WORDS */
     picked: '{line}: {n} go.', all: 'Everyone goes.', cap: '{cap} is the most that fight.', you: 'You always go.', full: 'Six lines kept. Delete one to make another.',
     sent: '{name} stays at camp.', came: '{name} is in the line.', made: '{line}: just you. Tap a face at camp to bring them in.', gone: '{line} is gone.',
-    open: '{line}: {n} go. FIGHT when ready.' };
+    open: '{line}: {n} go. FIGHT when ready.', sendTo: '{name} TO CAMP' };
   var PIC = { slots: 9, cell: 12, gap: 1, face: 48, rim: 3, band: 6 };   /* the card's picture: two rows of nine, a face to a place */
   var MIN_W = 220, FACE = 36;   /* the narrowest the strip stands beside the phone; a face on CAMP, a thumb's size with its rim */
   var CSS = [
@@ -74,13 +84,21 @@
     /* a man picked on the board (tapped) and CAMP tapped: he stays back, the phone's way of the drag */
     $('lncamp').addEventListener('click', function (e) { var u = h.ui.dsel; if (u && !(e.target && e.target.dataset && e.target.dataset.man)) out(u); });
   }
-  function on() { var s = S(); return !!(h && el && F() && s && s.deploy && !h.ui.auto && !s.over && s.squad && s.squad.length && !s.arena && !h.ui.resumed); }
+  /* the line is his to set (before turn one, not on AUTO, not the pit's own picks) */
+  function live() { var s = S(); return !!(h && F() && s && s.deploy && !h.ui.auto && !s.over && s.squad && s.squad.length && !s.arena && !h.ui.resumed); }
+  /* PHONE ONE (rule 238(h)): the game's phone is up over this fight, so the line-up is its screen and the strip stays off the board */
+  function inPhone() { try { var r = root.BOH_PHONE_RECT ? root.BOH_PHONE_RECT() : null; return !!(r && r.on && r.screen === 'fight' && r.width > 0); } catch (_e) { return false; } }
+  function on() { return !!el && live() && !inPhone(); }
   function man(name) { return (S().squad || []).filter(function (u) { return u.name === name; })[0] || null; }
   /* a face for the card: the fight's own portrait of the man, drawn once and kept (the turn strip's way, __AUTO_AT_4X_NEVER_CRASHES__) */
   function faceSrc(v) {
-    var k = v.id + '|' + v.name + '|' + v.look, c = faces.get(k); if (c && c.width) return c;   /* a canvas the fight let go of after the last fight is drawn again */
-    c = root.document.createElement('canvas'); c.width = c.height = PIC.face; h.drawPortrait(c.getContext('2d'), v, PIC.face); faces.set(k, c); return c;
+    var k = v.id + '|' + v.name + '|' + v.look + '|' + (h.ui.faceGen | 0), c = faces.get(k); if (c && c.width) return c;   /* a canvas the fight let go of after the last fight is drawn again */
+    c = root.document.createElement('canvas'); c.width = c.height = PIC.face; h.drawPortrait(c.getContext('2d'), v, PIC.face);
+    if (!h.faceReady || h.faceReady(v)) faces.set(k, c);   /* PHONE ONE: a face drawn before the faces' picture came is drawn again next time, never kept */
+    return c;
   }
+  /* PHONE ONE: the faces' state, so a line-up drawn before the faces' picture came (or before a man's helmet was framed) is drawn again */
+  function faceGen() { var s = S(), r = 0; try { (s.squad || []).forEach(function (u) { if (!h.faceReady || h.faceReady(u)) r++; }); } catch (_e) {} return (h.ui.faceGen | 0) + ':' + r; }
   /* EVERYONE's places: the board's when it stands, else as he last left it, else the company's line from the door (crew indices) */
   function everyonePlaced() {
     var s = S(), fg = h.fight(); if (s.lineId === 'everyone') return fg.formationNow().placed;
@@ -90,8 +108,8 @@
     return men.map(function (u, i) { return { name: u.name, line: fg.isRanged(u.weapon) ? 1 : 0, off: i - 4 }; });
   }
   /* the card's picture: the front row on top, the back row under it, every place a pit, every man his face in his place, his own gold under the main man */
-  function pic(placed) {
-    var n = PIC.slots, c0 = PIC.cell, gp = PIC.gap, w = n * c0 + (n + 1) * gp, ht = 2 * c0 + 3 * gp, d = Math.min(root.devicePixelRatio || 1, 3);
+  function pic(placed, cell) {
+    var n = PIC.slots, c0 = cell || PIC.cell, gp = PIC.gap, w = n * c0 + (n + 1) * gp, ht = 2 * c0 + 3 * gp, d = Math.min(root.devicePixelRatio || 1, 3);
     var c = root.document.createElement('canvas'); c.width = Math.round(w * d); c.height = Math.round(ht * d); c.style.width = w + 'px'; c.style.height = ht + 'px';
     var g = c.getContext('2d'); g.scale(d, d); g.imageSmoothingEnabled = true;
     for (var r = 0; r < 2; r++) for (var k = 0; k < n; k++) { g.fillStyle = '#1a1b20'; g.fillRect(gp + k * (c0 + gp), gp + r * (c0 + gp), c0, c0); }
@@ -109,7 +127,7 @@
   function key() {
     var s = S(), st = F().read(), fg = h.fight();
     return [s.lineId, fg.standingMen().map(function (u) { return u.id + '@' + u.x + ',' + u.y; }).join(' '), s.camp.map(function (u) { return u.id; }).join(' '),
-      JSON.stringify(st.lines), del || '', edit || '', root.document.documentElement.dataset.screen || ''].join('|');
+      JSON.stringify(st.lines), del || '', edit || '', root.document.documentElement.dataset.screen || '', h.ui.dsel ? h.ui.dsel.id : '', faceGen()].join('|');
   }
   /* WHERE IT STANDS: over the bar when the bar is on the glass; else in the room the docked phone leaves (rule 542) */
   function place() {
@@ -126,7 +144,7 @@
   function hud() {
     if (!el) return;
     var o = on(); if (el.hidden === o) el.hidden = !o;
-    if (!o) { del = null; edit = null; return; }
+    if (!o) { if (!live()) { del = null; edit = null; } el.dataset.key = ''; return; }   /* PHONE ONE: the phone's line-up keeps its armed X while the strip is off */
     place();
     var k = key(); if (el.dataset.key === k) return; el.dataset.key = k;
     draw();
@@ -172,20 +190,20 @@
   function after(words) { h.ui.dsel = null; h.ui.drag = null; del = null; if (words) h.say(words); h.fitNow(h.beatMs() * 2); h.keepLine(); h.hud(); }
   function deny(words) { h.sfx('ui_deny'); h.say(words); }
   function tap(id) {
-    var s = S(), fg = h.fight(); if (!on()) return;
+    var s = S(), fg = h.fight(); if (!live()) return;
     if (id === s.lineId) { if (del) { del = null; h.hud(); } return; }
     if (!fg.lineUse(id)) return;
     h.sfx('ui_tap'); after(id === 'everyone' ? SAYS.all : fill(SAYS.picked, { line: s.lineName, n: fg.standingMen().length }));
   }
-  function add() { if (!on()) return; var l = h.fight().lineNew(); if (!l) { deny(SAYS.full); return; } h.sfx('ui_tap'); after(fill(SAYS.made, { line: l.name })); }
+  function add() { if (!live()) return; var l = h.fight().lineNew(); if (!l) { deny(SAYS.full); return; } h.sfx('ui_tap'); after(fill(SAYS.made, { line: l.name })); }
   function bring(u) {
-    if (!on()) return; var r = h.fight().fromCamp(u);
+    if (!live()) return; var r = h.fight().fromCamp(u);
     if (r === 'cap') { deny(fill(SAYS.cap, { cap: S().capN })); return; }
     if (r === 'full') { deny(SAYS.full); return; }
     if (r) { h.sfx('ui_tap'); after(fill(SAYS.came, { name: u.name })); }
   }
   function out(u) {
-    if (!on() || !u) return false;
+    if (!live() || !u) return false;
     if (u.main) { deny(SAYS.you); return false; }
     var r = h.fight().toCamp(u);
     if (r === 'full') { deny(SAYS.full); return false; }
@@ -194,16 +212,58 @@
   }
   function rename(id, name) { var f = F(), st = f.read(), l = f.rename(st, id, name); if (l) { f.write(st); if (S().lineId === id) S().lineName = l.name; } h.hud(); }
   function remove(id) {
-    var f = F(); if (!on()) return;
+    var f = F(); if (!live()) return;
     if (del !== id) { del = id; h.sfx('ui_tap'); h.hud(); return; }
     var st = f.read(), l = f.byId(st, id), nm = l ? l.name : ''; del = null;
     if (!f.remove(st, id)) return; f.write(st);
     h.fight().lineUse('everyone'); h.sfx('ui_back'); after(fill(SAYS.gone, { line: nm }));
   }
-  function overCamp(x, y) { if (!el || el.hidden) return false; var r = $('lncamp').getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; }
-  function glow(x, y) { var c = $('lncamp'); if (!c) return; var g = h && h.ui.drag ? overCamp(x, y) : false; if (c.classList.contains('drop') !== g) c.classList.toggle('drop', g); }
+  /* PHONE ONE: the phone's CAMP tray (the host page's #bohphone), and its box in this page's own pixels (BohemiaPhone.offset) */
+  function tray() { try { var B = root.BohemiaPhone, hw = B && B.host ? B.host() : null; return hw && hw.document ? hw.document.querySelector('#bohphone .fight.lu-on .lucamp') : null; } catch (_e) { return null; } }
+  function trayBox() {
+    var t = tray(); if (!t) return null; var r = t.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return null;
+    var o = { x: 0, y: 0 }; try { o = root.BohemiaPhone.offset(); } catch (_e) {}
+    return { left: r.left - o.x, top: r.top - o.y, right: r.right - o.x, bottom: r.bottom - o.y };
+  }
+  function overCamp(x, y) {
+    if (inPhone()) { if (!live()) return false; var b = trayBox(); return !!b && x >= b.left && x <= b.right && y >= b.top && y <= b.bottom; }
+    if (!el || el.hidden) return false; var r = $('lncamp').getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  }
+  function glow(x, y) {
+    var g = h && h.ui.drag ? overCamp(x, y) : false;
+    var c = inPhone() ? tray() : $('lncamp'); if (!c) return; if (c.classList.contains('drop') !== g) c.classList.toggle('drop', g);
+  }
+  /* ---- PHONE ONE: THE LINE-UP ON THE PHONE (rule 238(h)). Plain words and numbers for the phone to draw; the phone keeps none of this
+     page's things (PLUMBER 15, rule 507: a press carries an id and asks the fight that is up) ---- */
+  function model() {
+    if (!live()) return null;
+    var s = S(), f = F(), st = f.read(), fg = h.fight(), sel = h.ui.dsel && h.ui.dsel.side === 'you' && !h.ui.dsel.main ? h.ui.dsel : null;
+    var lines = [{ id: 'everyone', name: SAYS.everyone, n: s.everyone.length, on: s.lineId === 'everyone' }];
+    st.lines.forEach(function (l) { var pk = l.id === s.lineId; lines.push({ id: l.id, name: l.name, n: pk ? fg.standingMen().length : f.stand(s.squad, l, s.capN).stand.length, on: pk }); });
+    return { key: key(), fgen: faceGen(), lines: lines, add: st.lines.length < f.MAX, del: del, nameMax: f.NAME_MAX,
+      camp: s.camp.map(function (u) { return { id: String(u.id), name: u.name }; }),
+      sel: sel ? { id: String(sel.id), name: sel.name } : null,
+      says: { camp: SAYS.camp, none: SAYS.none, add: SAYS.add, del: SAYS.del, sendTo: sel ? fill(SAYS.sendTo, { name: sel.name }) : '' } };
+  }
+  function placedOf(id) {
+    var s = S(), fg = h.fight(); if (id === 'everyone') return everyonePlaced();
+    if (id === s.lineId) return fg.formationNow().placed;
+    var l = F().byId(F().read(), id); return l ? l.placed : [];
+  }
+  function picFor(id, cell) { if (!live()) return null; try { return pic(placedOf(id), cell); } catch (_e) { return null; } }
+  function faceFor(mid, css) { if (!live()) return null; var u = (S().camp || []).filter(function (v) { return String(v.id) === String(mid); })[0]; try { return u ? h.faceCanvas(u, css || FACE) : null; } catch (_e) { return null; } }
+  function act(k, a) {
+    if (!live()) return false;
+    if (k === 'use') { tap(String(a)); return true; }
+    if (k === 'new') { add(); return true; }
+    if (k === 'bring') { var u = (S().camp || []).filter(function (v) { return String(v.id) === String(a); })[0]; if (u) bring(u); return !!u; }
+    if (k === 'out') { var d = h.ui.dsel; if (!d || d.side !== 'you') { h.say(SAYS.none + '.'); return false; } return out(d); }
+    if (k === 'del') { remove(String(a)); return true; }
+    if (k === 'rename' && a && a.length === 2) { rename(String(a[0]), String(a[1])); return true; }
+    return false;
+  }
   function openSay() { var s = S(); return s && s.lineId && s.lineId !== 'everyone' && s.lineName ? fill(SAYS.open, { line: s.lineName, n: h.fight().standingMen().length }) : ''; }
-  var api = { mount: mount, hud: hud, box: box, overCamp: overCamp, glow: glow, out: out, openSay: openSay, SAYS: SAYS };
+  var api = { mount: mount, hud: hud, box: box, overCamp: overCamp, glow: glow, out: out, openSay: openSay, SAYS: SAYS, model: model, picFor: picFor, faceFor: faceFor, act: act, inPhone: inPhone };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (root) root.BohemiaLinesStrip = api;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

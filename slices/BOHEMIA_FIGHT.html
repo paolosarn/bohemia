@@ -12917,7 +12917,7 @@ function wearLie(v, p, L) {
   return k >= 1 ? ((v._face || 0) + 4) % 8 : null;
 }
 /* the faces are painted once a turn: when the helmets' portrait sheet lands after them, the bar and the strip are painted again */
-function wearFacesAgain() { UI.faceKey = null; const o = document.getElementById('order'); if (o) o.dataset.key = ''; }
+function wearFacesAgain() { UI.faceKey = null; UI.faceGen = (UI.faceGen | 0) + 1; const o = document.getElementById('order'); if (o) o.dataset.key = ''; }   /* faceGen: PHONE ONE, the line-up's faces drawn again */
 /* ==== end __THE_ARMOUR_HE_WEARS_SHOWS__ ==== */
 function idleDraw(v, p, L, gs, ox, oy, s, now) {
   const B = window.BohemiaIdles;
@@ -14784,7 +14784,8 @@ function reserveSay() {
 }
 /* the strip of his saved lines at the open (slices/bohemia_lines_strip.js, rule 600): handed the few things of the fight it draws and speaks with */
 if (window.BohemiaLinesStrip) BohemiaLinesStrip.mount({ fight: function () { return FIGHT; }, ui: UI, say: say, sfx: sfx, hud: hud, fitNow: fitNow, beatMs: beatMs, keepLine: keepLine,
-  drawPortrait: drawPortrait, faceCanvas: faceCanvas, size: function () { return { W: W, H: H }; } });
+  drawPortrait: drawPortrait, faceCanvas: faceCanvas, size: function () { return { W: W, H: H }; },
+  faceReady: function (v) { try { return !!faceCell(v).img; } catch (_e) { return true; } } });   /* PHONE ONE: a face drawn before the faces' picture came is never kept */
 /* a bag item's name in his words: a weapon by its line ('rifle', 'pipe'), any shield the car door (the fight's word for one) */
 function bagName(u, w) { return !w ? '' : FIGHT.isShield(w) ? 'car door' : armName(u, w); }
 function bagTap(i) {
@@ -15741,6 +15742,7 @@ function dragTile() { return tileAt(UI.drag.px, UI.drag.py); }
 const DRAG_EDGE = 44, DRAG_PAN = 6;
 function dragPan() {
   const d = UI.drag, step = DRAG_PAN / UI.zoom;
+  const pr = window.BOH_PHONE_RECT ? BOH_PHONE_RECT() : null; if (pr && pr.on && d.px >= pr.left && d.px <= pr.right && d.py >= pr.top && d.py <= pr.bottom) return;   /* PHONE ONE (rule 238(h)): a man carried onto the phone's CAMP does not pan the ground */
   let moved = false;
   if (d.py < TOPH + DRAG_EDGE) { UI.cy -= step; moved = true; } else if (d.py > H - BOTH - DRAG_EDGE) { UI.cy += step; moved = true; }
   if (d.px < DRAG_EDGE) { UI.cx -= step; moved = true; } else if (d.px > W - DRAG_EDGE) { UI.cx += step; moved = true; }

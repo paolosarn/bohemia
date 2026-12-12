@@ -11818,6 +11818,18 @@ GATES = [
      "M6 the card and the tracker ask the file, the site publishes it; M7 ON THE DEMO upright: THE POT's and THE TAP's cards twice, his own line from "
      "his own mouth, the WIN line in his column in the tip's type, the card fits; off the town the tracker's boss line carries his WIN; M8 on the fight's own page the bell's first sentence is "
      "the boss's own from his own mouth, and the card's words again with its note. About 3 minutes", True),
+    ('EVERY BUTTON ON THE PHONE', ['node', 'gates/every_button_on_the_phone_gate.js'],
+     "PHONE ONE gate, 12/12, VAMILY rule 238(a)(b)(e)(h), ask row 1089 (PAOLO 12/12, his screenshot of the line-up strip and CAMP beside the "
+     "phone: 'How many times have I told you anything that's a clickable button can be in the phone... you say you write these laws, but I "
+     "don't know if you're not checking them'; rule 238 had no machine gate for six weeks). The demo, a new game, real touches, upright 390 x "
+     "844 and on its side 844 x 390 (--only one); tools/bohemia_every_button_on_the_phone.js reads every thing a finger can press right now "
+     "(button, link, input, role=button, .act, onclick, a tab stop, a pointing finger), shown and really there for a finger, OUTSIDE the "
+     "phone's real box; the named allow-list: the board's tiles, the town's buildings, the map itself, the hover card. B0 PLANTED a button "
+     "beside the phone, found; B1 a town; B2 the map (WHAT IS NEXT is the phone's now); B3 the fight's opening: the line-up IS the phone's "
+     "screen, no strip on the board, no stale 'no skills' words; B6 FORMATIONS TWO's line-up whole on the phone (+ NEW, a face tapped in, a "
+     "man dragged off the board onto the phone's CAMP with a real finger, a man tapped then CAMP, the main man always goes, the name typed, "
+     "the X twice); B4 a fight turn, the phone the fight's keys again; B5 the phone one size everywhere (238(b)). --probe lists every press "
+     "outside the phone and never fails (the sweep). Record records/BOHEMIA_PHONE_ONE_EVERY_BUTTON_ON_THE_PHONE_12_12_26.md. About 4 min", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

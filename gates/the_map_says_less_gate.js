@@ -19,11 +19,12 @@
         a town with none wears none
      W3 A TAP SAYS IT: a real tap on a mark puts the town's news in words on the map's line (NEW MEN or NEW STOCK or NEW WORK) and
         does not walk him
-     W4 THE TRACKER: one small button (34 px or less) under the top bar, clear of the phone; a tap opens the list; its first line is
+     W4 THE TRACKER (re-aimed 12/12 by PHONE ONE to rule 238(h): every button on the phone): a small well in the phone's row (28 px or
+        less), inside the phone, the map's own button never on the glass; a tap opens the list on the phone's page; its first line is
         the next boss on the ladder (his map's next) with how many stand there; a MAIN line says the main quest's next step (or that
         none has come); a pin he dropped is on it; a tap on a line tracks it (the ring on its ground when it is on the glass, the
         needle turned); a second tap lets it go
-     W5 THE UI SIZE: at LARGEST the button is drawn 1.3 times
+     W5 THE PHONE NEVER GROWS (re-aimed 12/12 by rule 238(b)): at LARGEST the phone and its tracker well are the size they were
      W6 nothing threw
    node gates/the_map_says_less_gate.js        SAYS_LESS_FILES=1 the files only. About 4 minutes.
    ============================================================================ */
@@ -122,20 +123,23 @@ const FRAMES = (o) => {
          !!hit && !!w3 && /NEW (MEN|STOCK|WORK)/.test(w3.line) && w3.tap && w3.tap.what === 'news' && !w3.going && w3.at[0] === hit.at[0] && w3.at[1] === hit.at[1]);
       /* W4 the tracker */
       await fr.evaluate(() => { try { const S = BohemiaHisMap.state(); BohemiaHisMap.drop(city.x + 2, city.y + 1, 'danger'); } catch (e) {} BohemiaMapLess.tracked = null; try { localStorage.removeItem('bohemia.tracker.v1'); } catch (e) {} render(); });
-      const bt = await fr.evaluate(() => { const b = BohemiaMapLess.button(), r = b.getBoundingClientRect(), bar = document.getElementById('bmtb'), br = bar ? bar.getBoundingClientRect() : null, P = window.parent && parent.BOH_PHONE_RECT ? parent.BOH_PHONE_RECT() : (window.BOH_PHONE_RECT ? BOH_PHONE_RECT() : null);
-        const over = P && P.width > 2 ? !(r.right <= P.left || r.left >= P.right || r.bottom <= P.top || r.top >= P.bottom) : false;
-        return { x: r.left, y: r.top, w: r.width, h: r.height, barBottom: br ? br.bottom : 0, overPhone: over }; });
-      await page.touchscreen.tap(bt.x + bt.w / 2, bt.y + bt.h / 2); await page.waitForTimeout(600);
-      const L = await fr.evaluate(() => { const n = BohemiaHisMap.next(), S = BohemiaHisMap.state(), rows = [...BohemiaMapLess.list().querySelectorAll('button')].map(r => ({ id: r.dataset.id, kind: r.dataset.kind, text: r.textContent }));
-        const mq = window.BohemiaQuestLinesMap && BohemiaQuestLinesMap.tracker ? BohemiaQuestLinesMap.tracker() : null;
-        return { open: BohemiaMapLess.open && BohemiaMapLess.list().classList.contains('on'), next: n ? n.n : null, men: n && window.BohemiaBosses ? (BohemiaBosses.men(n.n) || []).length : null, rows, mq: mq ? { title: mq.title, step: mq.steps[0] ? mq.steps[0].text : null } : null }; });
+      /* PHONE ONE 12/12 (VAMILY rule 238(a)(h), newer than 613's 'under the top bar'): WHAT IS NEXT is the phone's: its well in the phone's
+         row, its list on the phone's own page; the map's own button stays drawn (its picture is the phone's) but never on the glass */
+      const bt = await page.evaluate(() => { const b = document.querySelector('#bohphone .bprow .trk'), r = b ? b.getBoundingClientRect() : null, P = document.getElementById('bohphone').getBoundingClientRect();
+        return r ? { x: r.left, y: r.top, w: r.width, h: r.height, inPhone: r.left >= P.left - 1 && r.right <= P.right + 1 && r.top >= P.top - 1 && r.bottom <= P.bottom + 1 } : null; });
+      const mapBtn = await fr.evaluate(() => { const b = BohemiaMapLess.button(); return !!b && getComputedStyle(b).display !== 'none' && b.getBoundingClientRect().width > 0; });
+      if (bt) { await page.touchscreen.tap(bt.x + bt.w / 2, bt.y + bt.h / 2); await page.waitForTimeout(700); }
+      const L = await fr.evaluate(() => { const n = BohemiaHisMap.next(), mq = window.BohemiaQuestLinesMap && BohemiaQuestLinesMap.tracker ? BohemiaQuestLinesMap.tracker() : null;
+        return { next: n ? n.n : null, men: n && window.BohemiaBosses ? (BohemiaBosses.men(n.n) || []).length : null, mq: mq ? { title: mq.title, step: mq.steps[0] ? mq.steps[0].text : null } : null }; });
+      const pg = await page.evaluate(() => { const g = document.querySelector('#bohphone .page'); return { open: !!g && g.classList.contains('on') && g.dataset.page === 'track', rows: [...document.querySelectorAll('#bohphone .page .pb .tkr')].map(r => ({ id: r.dataset.id, kind: r.dataset.kind, text: r.textContent })) }; });
+      L.open = pg.open; L.rows = pg.rows;
       const r0 = L.rows[0] || {}, mainRow = L.rows.find(r => r.kind === 'main'), pinRow = L.rows.find(r => r.kind === 'pin');
       const bossOk = !!L.next && r0.kind === 'boss' && r0.text.indexOf(String(L.next).toUpperCase()) === 0 && (L.men == null || r0.text.indexOf(L.men + ' MEN') >= 0);
       const mainOk = !!mainRow && (L.mq ? (L.mq.step ? mainRow.text.indexOf(String(L.mq.step).toUpperCase().slice(0, 20)) >= 0 : true) : /NOTHING YET/.test(mainRow.text));
-      ok(prof + ' W4a THE TRACKER: one button ' + Math.round(bt.w) + 'x' + Math.round(bt.h) + ' at ' + Math.round(bt.x) + ',' + Math.round(bt.y) + ' (the bar ends at ' + Math.round(bt.barBottom) + ', over the phone ' + bt.overPhone + '); a tap opens ' + L.open + ': ' + JSON.stringify(L.rows.map(r => r.text)) + ' (the ladder\'s next ' + L.next + ', ' + L.men + ' men; the main quest ' + JSON.stringify(L.mq) + ')',
-         bt.w <= 34 && bt.h <= 34 && bt.y >= bt.barBottom - 1 && !bt.overPhone && L.open && bossOk && mainOk && !!pinRow);
-      /* track the pin (it is on the glass, two blocks off), then the boss; a second tap lets it go */
-      const tapRow = async (kind) => { const p = await fr.evaluate((k) => { if (!BohemiaMapLess.open) BohemiaMapLess.openList(); const r = [...BohemiaMapLess.list().querySelectorAll('button')].find(b => b.dataset.kind === k); if (!r) return null; const q = r.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2 }; }, kind);
+      ok(prof + ' W4a THE TRACKER ON THE PHONE (rule 238(h)): its well ' + (bt ? Math.round(bt.w) + 'x' + Math.round(bt.h) + ' inside the phone ' + bt.inPhone : 'MISSING') + ', the map\'s own button on the glass ' + mapBtn + '; a tap opens the phone\'s page ' + L.open + ': ' + JSON.stringify(L.rows.map(r => r.text)) + ' (the ladder\'s next ' + L.next + ', ' + L.men + ' men; the main quest ' + JSON.stringify(L.mq) + ')',
+         !!bt && bt.w <= 28 && bt.h <= 30 && bt.inPhone && !mapBtn && L.open && bossOk && mainOk && !!pinRow);
+      /* track the pin (it is on the glass, two blocks off), then the boss; a second tap lets it go: on the phone's page */
+      const tapRow = async (kind) => { let p = await page.evaluate((k) => { const r = [...document.querySelectorAll('#bohphone .page.on .pb .tkr')].find(b => b.dataset.kind === k); if (!r) return null; const q = r.getBoundingClientRect(); return { x: q.left + q.width / 2, y: q.top + q.height / 2 }; }, kind);
         if (p) { await page.touchscreen.tap(p.x, p.y); await page.waitForTimeout(500); } return !!p; };
       await tapRow('pin'); await fr.evaluate(() => render());
       const t1 = await fr.evaluate(() => ({ tracked: BohemiaMapLess.tracked, ring: BohemiaMapLess.drewRing, at: BohemiaMapLess.trackAt, ang: BohemiaMapLess.ang }));
@@ -145,10 +149,11 @@ const FRAMES = (o) => {
       const t3 = await fr.evaluate(() => ({ tracked: BohemiaMapLess.tracked, at: BohemiaMapLess.trackAt, ang: BohemiaMapLess.ang, said: BohemiaMapLess.said }));
       ok(prof + ' W4b A TAP TRACKS IT: the pin ' + JSON.stringify(t1) + '; again, let go ' + JSON.stringify(t2) + '; the boss ' + JSON.stringify(t3),
          t1.tracked && t1.tracked.kind === 'pin' && t1.ring && t1.at && t1.at.on && t1.ang != null && !t2.tracked && !t2.ring && t3.tracked && t3.tracked.kind === 'boss' && (t3.at ? t3.ang != null : !!t3.said));
-      /* W5 the UI size */
-      const z = await fr.evaluate(async () => { const b = BohemiaMapLess.button(), w0 = b.getBoundingClientRect().width; let was = null; try { was = localStorage.getItem('bohemia.uisize.v1'); localStorage.setItem('bohemia.uisize.v1', '3'); } catch (e) {}
-        render(); await new Promise(r => setTimeout(r, 100)); const w1 = b.getBoundingClientRect().width; try { if (was == null) localStorage.removeItem('bohemia.uisize.v1'); else localStorage.setItem('bohemia.uisize.v1', was); } catch (e) {} render(); return { w0, w1 }; });
-      ok(prof + ' W5 THE UI SIZE: the button ' + z.w0.toFixed(1) + ' px, at LARGEST ' + z.w1.toFixed(1), Math.abs(z.w1 / z.w0 - 1.3) < 0.03);
+      /* W5 THE UI SIZE, re-aimed by rule 238(b) (THE PHONE NEVER GROWS): at LARGEST the phone and its tracker well are the size they were */
+      const z = await page.evaluate(async () => { const b = () => document.querySelector('#bohphone .bprow .trk').getBoundingClientRect(), ph = () => document.getElementById('bohphone').getBoundingClientRect();
+        const w0 = b().width, p0 = ph().width; let was = null; try { was = localStorage.getItem('bohemia.uisize.v1'); localStorage.setItem('bohemia.uisize.v1', '3'); } catch (e) {}
+        await new Promise(r => setTimeout(r, 400)); const w1 = b().width, p1 = ph().width; try { if (was == null) localStorage.removeItem('bohemia.uisize.v1'); else localStorage.setItem('bohemia.uisize.v1', was); } catch (e) {} return { w0, w1, p0, p1 }; });
+      ok(prof + ' W5 THE PHONE NEVER GROWS (rule 238(b)): the tracker well ' + z.w0.toFixed(1) + ' px, at LARGEST ' + z.w1.toFixed(1) + '; the phone ' + z.p0.toFixed(1) + ' then ' + z.p1.toFixed(1), Math.abs(z.w1 - z.w0) < 0.5 && Math.abs(z.p1 - z.p0) < 0.5);
       if (process.env.SAYS_LESS_SHOTS) { try { await fr.evaluate(() => BohemiaMapLess.openList()); await page.screenshot({ path: path.join(process.env.SAYS_LESS_SHOTS, prof + '_tracker.png') }); } catch (e) {} }
       ok(prof + ' W6 nothing threw', !errs.length && !(await fr.evaluate(() => BohemiaMapLess.err)), errs.slice(0, 2).join(' | '));
     } catch (e) { ok(prof + ' the walk [' + String(e && e.message || e).slice(0, 300) + ']', false); }

@@ -210,6 +210,7 @@
   }
   /* a step with no words and one button is a button alone beside the phone (LATER's YOUR PLACE; the way home once planted) */
   function isPill(st) { return !!st && !st.line && st.buttons.length === 1; }
+  function phoneUp() { try { return document.documentElement.classList.contains('boh-phone-on'); } catch (e) { return false; } }   /* PHONE ONE (238(i)) */
   function syl(w) { var m = String(w).toLowerCase().match(/[aeiouy]+/g); return Math.max(1, m ? m.length : 1); }
   function paint(st, man) {
     var d = box(), pill = isPill(st);
@@ -275,6 +276,11 @@
     marksShow(['good', 'bad', 'spot', 'pick'].indexOf(st.id) >= 0 && !someoneElse());
     if (st.id === 'quiet') { hide('quiet'); return out(st); }
     var other = someoneElse(); if (other) { hide(other); return out(st); }
+    /* PHONE ONE 12/12 (VAMILY rule 238(i), Paolo with his screenshot of this button beside the phone: 'why can't that be in the phone?'):
+       a step with no words and one button (LATER's YOUR PLACE, the way home) is the phone's band button while the game's phone is up
+       (slices/bohemia_phone.js: YOUR PLACE in the band, one tap presses it here); the glass draws nothing for it. Like the glass's own,
+       it waits while a card, the map's voice or a meeting holds the glass (one thing at a time) */
+    if (isPill(st) && phoneUp()) { hide('on the phone'); return out(st); }
     var man = who(); if (!man && !isPill(st)) { hide('no face'); return out(st); }
     S.who = man; S.hidden = '';
     var g = (S.picked && S.picked.g) || (c.here && c.here.g), sig = JSON.stringify([st.id, st.line, st.buttons.map(function (b) { return b.id; }), man && man.look, g && [g.water, g.power, g.road, g.danger, g.scrap, g.food, g.town && g.town.name, g.town && g.town.d, g.crew], innerWidth, innerHeight]);
@@ -285,6 +291,7 @@
   function out(st) {
     var r = null; try { if (S.el && S.el.classList.contains('on')) { var b = S.el.getBoundingClientRect(); r = { x: Math.round(b.left), y: Math.round(b.top), w: Math.round(b.width), h: Math.round(b.height) }; } } catch (e) {}
     window.__YOUR_PLACE = { step: st ? st.id : null, line: st ? st.line : '', buttons: st ? st.buttons.map(function (b) { return b.id; }) : [], shown: !!r, rect: r, hidden: S.hidden, who: S.who ? S.who.name : null,
+      phone: S.hidden === 'on the phone',   /* PHONE ONE (238(i)): the lone button is the phone's band now */
       open: S.open, later: S.later, going: S.going, asked: S.asked, presses: S.presses, said: S.log.slice(-12),
       marks: MK.el && MK.el.classList.contains('on') ? MK.list.map(function (p) { return { x: p.x, y: p.y, n: p.strength, rank: p.rank, d: p.d, walk: p.walk }; }) : [], picked: S.picked ? [S.picked.x, S.picked.y] : null };
   }

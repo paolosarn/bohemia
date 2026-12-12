@@ -33,6 +33,8 @@
        path finder; X asks once with the board's own cost in one line; a tap elsewhere keeps it; DROP drops it
      - the wallpaper is the block he stands on: the phone's picture is the map's own pixels around the crew (25 points)
      IN A FIGHT
+     - PHONE ONE 12/12 (rule 238(h)): the fight opens on the line-up, the phone's own screen before turn one; FIGHT on the phone,
+       then his man's turn, and the legs below read the fight's own keys
      - the combat animation plays at the fight's start (seen on the glass) and the abilities page opens from it with the
        man's name; the fight's own ability squares are off its bar and on the phone; a press on the phone presses the
        fight's own button (a planted ability); END TURN, AUTO and RETREAT stay on the fight's bar and are not under it
@@ -484,6 +486,15 @@ async function side(profile) {
       const FT = await p.evaluate('(' + PHONE + ')()');
       ok('[' + sd + '] the fight: combat time plays on the phone at the start (seen on the glass)', sawStrike && (await p.evaluate(() => window.__PHONE_COMBAT | 0)) > c0, 'strike seen ' + sawStrike);
       ok('  the phone in the same rectangle, the same size', FT.on && FT.screen === 'fight' && same(FT.R, M.R) && same(FT.dom, M.R) && same(await f.evaluate(() => BOH_PHONE_RECT()), M.R), fmt(FT.R));
+      /* PHONE ONE 12/12 (VAMILY rule 238(h), Paolo 12/12: 'there's nothing to do in the phone before I'm actually in control of the guys'):
+         the fight opens on the line-up, which is the phone's own screen before turn one (his lines and CAMP, rule 600); FIGHT pressed on
+         the phone, then his man's turn, and the legs below read the fight's own keys (the man's card, RELOAD and STRIKE, his abilities) */
+      { const LU = await p.evaluate(() => { const e = document.querySelector('#bohphone .fight'); return !!e && e.classList.contains('lu-on') && document.querySelectorAll('#bohphone .fight .lu .luc').length >= 2; });
+        ok('  the fight opens on the line-up: the phone\'s screen before turn one (rule 238(h))', LU);
+        const gb = await p.evaluate(() => { const b = document.querySelector('#bohphone .fight .fgo'); if (!b) return null; const r = b.getBoundingClientRect(); return r.width ? [r.x + r.width / 2, r.y + r.height / 2] : null; });
+        if (gb) await tap(gb[0], gb[1]);
+        for (let i = 0; i < 120; i++) { if (await f.evaluate(() => { try { const u = FIGHT.current(); return !FIGHT.S.deploy && !FIGHT.S.over && !!u && u.side === 'you' && !(FIGHT_UI.anim && FIGHT_UI.anim.length); } catch (e) { return false; } }).catch(() => false)) break; await p.waitForTimeout(400); }
+        await p.waitForTimeout(900); }
       const AB = await f.evaluate(() => { const vis = e => e.getBoundingClientRect().width > 0 && getComputedStyle(e).display !== 'none';
         return { name: (document.getElementById('cnm') || {}).textContent, onBar: [...document.querySelectorAll('#skills .sq')].filter(b => (b.classList.contains('bag') || b.dataset.sweep || b.dataset.skill) && vis(b)).length,
           all: [...document.querySelectorAll('#skills .sq')].filter(b => b.classList.contains('bag') || b.dataset.sweep || b.dataset.skill).length,

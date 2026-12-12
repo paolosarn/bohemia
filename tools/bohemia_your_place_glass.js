@@ -12,7 +12,7 @@ async function until(F, steps, ms) {
   const t0 = Date.now();
   for (;;) {
     const s = await state(F);
-    if (s && s.shown && (!want.length || want.indexOf(s.step) >= 0)) return s;
+    if (s && (s.shown || s.phone) && (!want.length || want.indexOf(s.step) >= 0)) return s;   /* PHONE ONE (rule 238(i)): a lone button is the phone's band */
     if (Date.now() - t0 > (ms || 30000)) return s ? Object.assign({ timedOut: true }, s) : null;
     await new Promise(r => setTimeout(r, 250));
   }
@@ -25,7 +25,19 @@ async function button(P, F, id) {
     const h = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2);
     return { cx: q.left + q.width / 2, cy: q.top + q.height / 2, w: Math.round(q.width), h: Math.round(q.height), hit: !!h && e.contains(h), in: q.left >= 0 && q.top >= 0 && q.right <= innerWidth && q.bottom <= innerHeight,
       label: (e.innerText || '').replace(/\s+/g, ' ').trim(), gold: e.classList.contains('gold') }; }, id || null).catch(() => null);
-  if (!r) return null;
+  if (!r) {
+    /* PHONE ONE 12/12 (VAMILY rule 238(i)): the step's lone button (LATER's YOUR PLACE, the way home) is the phone's band button, in the
+       top page: where it is, whether a finger lands on it, whether it lies inside the phone */
+    const ph = await F.evaluate(() => !!(window.__YOUR_PLACE && window.__YOUR_PLACE.phone)).catch(() => false);
+    if (!ph || (id && id !== 'pill' && id !== 'home')) return null;
+    /* the phone paints its band on its own beat (200 ms): give it a few to catch up with the map's step */
+    for (let i = 0; i < 10; i++) { if (await P.evaluate(() => { const e = document.querySelector('#bohphone.on .bpctx.yp .hm'); return !!e && e.getBoundingClientRect().width > 2; }).catch(() => false)) break; await new Promise(r => setTimeout(r, 150)); }
+    return P.evaluate(() => { const e = document.querySelector('#bohphone.on .bpctx.yp .hm'), P0 = document.getElementById('bohphone'); if (!e) return null; const q = e.getBoundingClientRect(); if (q.width < 2) return null;
+      const h = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2), pr = P0.getBoundingClientRect();
+      return { cx: q.left + q.width / 2, cy: q.top + q.height / 2, x: q.left + q.width / 2, y: q.top + q.height / 2, w: Math.round(q.width), h: Math.round(q.height), hit: !!h && e.contains(h),
+        in: q.left >= 0 && q.top >= 0 && q.right <= innerWidth && q.bottom <= innerHeight, label: (e.innerText || '').replace(/\s+/g, ' ').trim(), gold: false, phone: true,
+        inPhone: q.left >= pr.left - 1 && q.right <= pr.right + 1 && q.top >= pr.top - 1 && q.bottom <= pr.bottom + 1 }; }).catch(() => null);
+  }
   return Object.assign(r, { x: fb.x + r.cx, y: fb.y + r.cy });
 }
 /* press it like a thumb; returns the box pressed, or null if it was not there */

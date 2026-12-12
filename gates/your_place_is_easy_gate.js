@@ -19,7 +19,8 @@
      Y1  day 1 where he wakes and on the map: nothing of his place on the glass (never in the first minute)
      Y2  day 2 on the map: his best man's face (drawn), his name, the line in 20 px letters, LOOK FOR GROUND and LATER, every button
          44 px or more, under the finger, inside the glass, clear of the phone
-     Y3  LATER leaves one YOUR PLACE button (44 px and up); a tap on it looks at the ground again
+     Y3  LATER leaves one YOUR PLACE button, ON THE PHONE (PHONE ONE 12/12, rule 238(i): the phone's band, inside the phone; the
+         glass draws nothing); a tap on it looks at the ground again
      Y4  bad ground: the reason and the way ('This is the road. Go north-west.'), the four marks, WALK THERE; a tap walks him there
          ('Walking. I'll say when.'), and where he stops: 'This is it. Plant it.' with PLANT HERE
      Y5  PLANT HERE asks 'Are you sure? This is permanent.'; PLANT HERE again plants the block; 'Ours now. Go in and build.' GO IN
@@ -39,7 +40,8 @@
          ...'; WALK THERE walks there (Y4)
    PLAN H, THE WAY BACK (BUILD 11/28d):
      H1  engine: planted, the first build booked, on the map away from his place: one YOUR PLACE button; at his door, nothing
-     H2  on the demo after Y7: at his door the glass is quiet; walked away by the map's own travel, one YOUR PLACE button (44 px and
+     H2  on the demo after Y7: at his door the glass is quiet; walked away by the map's own travel, one YOUR PLACE button (since
+         12/12 the phone's band, rule 238(i); was 44 px and
          up, under the finger, no face, no words); a tap walks him home and opens his place
    HOME BASE 7 (12/4), PLANS F, G AND H (the stranger's walk, moments 9, 10, 11 and the record's door):
      G1  engine firstDesk(): a new game's first desk is three, food, water, a wall (flow.first_desk), all open; once a build is booked
@@ -231,8 +233,12 @@ const breathOk = (log, cues) => Array.isArray(log) && log.length >= 5 && Math.ma
     ok('Y8 one face at a time: the map\'s voice on the glass ' + y8.voice + ' samples, the panel on with it ' + y8.both + '; the offer back after it (' + (y8b && y8b.shown) + ')', !y8.none && y8.voice > 0 && y8.both === 0 && !!y8b && !y8b.timedOut, JSON.stringify([y8, y8b]));
     /* Y3 LATER, then YOUR PLACE */
     await GL.tap(P, F, 'later');
-    const y3 = await GL.until(F, 'pill', 15000), l3 = await laid(P, F);
-    ok('Y3 LATER leaves one YOUR PLACE button (' + (l3 && l3.bs.map(b => b.label + ' ' + b.w + 'x' + b.h).join()) + '), under the finger', !!y3 && !y3.timedOut && !!l3 && l3.pill && l3.thumbs && l3.bs.length === 1 && l3.bs[0].id === 'pill', JSON.stringify([y3, l3 && l3.bs]));
+    /* PHONE ONE 12/12 (VAMILY rule 238(i), Paolo with his screenshot of the map's big YOUR PLACE beside the phone: 'why can't that be in
+       the phone?'): the lone YOUR PLACE is the phone's band button, inside the phone; the glass draws nothing for it */
+    const y3 = await GL.until(F, 'pill', 15000), l3 = await laid(P, F), yb3 = await GL.button(P, F, 'pill');
+    ok('Y3 LATER leaves one YOUR PLACE button, on the phone (rule 238(i)): ' + (yb3 ? '"' + yb3.label + '" ' + yb3.w + 'x' + yb3.h + ' inside the phone ' + yb3.inPhone + (yb3.hit ? '' : ' MISSED') : 'MISSING') + '; the glass ' + (l3 ? 'STILL DRAWS ONE' : 'draws nothing'),
+       !!y3 && !y3.timedOut && y3.phone && !l3 && !!yb3 && yb3.phone && yb3.inPhone && yb3.hit && /YOUR PLACE/.test(yb3.label), JSON.stringify([y3, yb3]));
+    if (process.env.PHONE_ONE_SHOTS) await P.screenshot({ path: path.join(process.env.PHONE_ONE_SHOTS, 'your_place_on_the_phone_' + prof + '.png') }).catch(() => {});   /* PHONE ONE's after picture (rule 565) */
     await GL.tap(P, F, 'pill', 1100);
     /* Y4 bad ground: why, which way, WALK THERE; walking; there */
     const y4 = await GL.until(F, ['bad', 'none', 'good'], 20000), l4 = await laid(P, F);
@@ -280,7 +286,8 @@ const breathOk = (log, cues) => Array.isArray(log) && log.length >= 5 && Math.ma
       const d = document.getElementById('yourplace'), p = document.getElementById('packline'); if (!d || !p) return null; const b = d.getBoundingClientRect(), a = p.getBoundingClientRect(), f = d.querySelector('canvas');
       const fr = f ? f.getBoundingClientRect() : null;
       return { top: Math.round(b.top), bottom: Math.round(b.bottom), h: Math.round(b.height), H: innerHeight, line: [Math.round(a.left), Math.round(a.top), Math.round(a.right), Math.round(a.bottom)], box: [Math.round(b.left), Math.round(b.right)],
-        meets: !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom), face: fr ? Math.round(fr.top) : null, on: d.classList.contains('on') }; });
+        meets: !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom), face: fr ? Math.round(fr.top) : null, on: d.classList.contains('on'),
+        why: window.__YOUR_PLACE ? [window.__YOUR_PLACE.step, window.__YOUR_PLACE.hidden, ((document.getElementById('bmvoice') || {}).textContent || '').slice(0, 80)].join(':') : '' }; });
     const room = q => !!q && (q.line[1] - 8 - q.h >= 8 || q.line[3] + 8 + q.h <= q.H - 8 || (q.line[0] < q.box[0] && q.box[1] - q.line[2] - 8 >= 220));   /* a clear place for the panel exists */
     const whole = q => !!q && q.on && q.top >= 0 && q.bottom <= q.H && (!q.meets || !room(q)) && q.face != null && q.face >= 0;   /* off the line wherever a clear place exists; never off the glass */
     ok('Y4b (row 792) the map\'s own line at its foot while the panel shows the marks: the panel ' + (y4b ? y4b.top + ' to ' + y4b.bottom + ' of ' + y4b.H + (y4b.meets ? (room(y4b) ? ', ON the line though a clear place exists' : ', over the line: no place on this glass clears it (above, below or beside), so the panel stays whole') : ', off the line') + ', its face at y ' + y4b.face : 'missing'),
@@ -411,14 +418,15 @@ const breathOk = (log, cues) => Array.isArray(log) && log.length >= 5 && Math.ma
       for (let d = 5; d < 12; d++) for (let dy = -d; dy <= d; dy++) for (let dx = -d; dx <= d; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) !== d) continue; const x = px + dx, y = py + dy;
         if (cityWalkable(x, y) && !loopTownAt(x, y, 1) && !loopJobAt(x, y)) { travelTo(null, null, [x, y]); return [x, y]; } } return null; });   /* HOME BASE 8: a block a town is beside is its door (arriving opens it, measured: HOME CENTER), never 'away' */
     for (let i = 0; i < 80; i++) { await P.waitForTimeout(400); await F.evaluate(() => { try { if (window.BohemiaRoadEvents && BohemiaRoadEvents.up()) BohemiaRoadEvents.close(); } catch (e) {} }); if (await F.evaluate(() => !TRAVEL)) break; }
-    const h1 = await GL.until(F, 'home', 20000), lh = await laid(P, F), at2 = await F.evaluate(() => [city.x, city.y]), ff2 = await F.evaluate(() => { const f = BohemiaHomeMap.flowFacts(); f.mode = MODE; f.frame = !!(LOOP.frame && LOOP.frame.style.display === 'block'); f.open = LOOP.open && LOOP.open.name; f.meet = !!(MEET && MEET.up); f.camp = !!(CAMP && CAMP.on); f.fight = !!LOOP.fighting; return f; }).catch(e => String(e));
-    ok('H2 at his door the glass is quiet (' + (h0 && h0.step) + '); walked away to ' + at2 + ': one YOUR PLACE button (' + (lh && lh.bs.map(b => b.label + ' ' + b.w + 'x' + b.h).join()) + '), no face, no words, under the finger',
-       y7ok && !!h0 && !h0.shown && !!to2 && !!h1 && !h1.timedOut && h1.step === 'home' && !!lh && lh.pill && lh.thumbs && lh.bs.length === 1 && lh.bs[0].id === 'home' && !lh.line, JSON.stringify([ff2, h0, to2, lh && lh.bs]));
+    const h1 = await GL.until(F, 'home', 20000), lh = await laid(P, F), bh = await GL.button(P, F, 'home'), at2 = await F.evaluate(() => [city.x, city.y]), ff2 = await F.evaluate(() => { const f = BohemiaHomeMap.flowFacts(); f.mode = MODE; f.frame = !!(LOOP.frame && LOOP.frame.style.display === 'block'); f.open = LOOP.open && LOOP.open.name; f.meet = !!(MEET && MEET.up); f.camp = !!(CAMP && CAMP.on); f.fight = !!LOOP.fighting; return f; }).catch(e => String(e));
+    ok('H2 at his door the glass is quiet (' + (h0 && h0.step) + '); walked away to ' + at2 + ': one YOUR PLACE button, on the phone (rule 238(i)): ' + (bh ? '"' + bh.label + '" ' + bh.w + 'x' + bh.h + ' inside the phone ' + bh.inPhone + (bh.hit ? '' : ' MISSED') : 'MISSING') + '; the glass ' + (lh ? 'STILL DRAWS ONE' : 'draws nothing'),
+       y7ok && !!h0 && !h0.shown && !!to2 && !!h1 && !h1.timedOut && h1.step === 'home' && h1.phone && !lh && !!bh && bh.phone && bh.inPhone && bh.hit, JSON.stringify([ff2, h0, to2, bh]));
     await GL.tap(P, F, 'home', 1200);
     let home2 = null; for (let i = 0; i < 100 && !home2; i++) { await P.waitForTimeout(400); await F.evaluate(() => { try { if (window.BohemiaRoadEvents && BohemiaRoadEvents.up()) BohemiaRoadEvents.close(); } catch (e) {} });
       home2 = await F.evaluate(() => BohemiaHomeMap.flowFacts().inside ? { at: [city.x, city.y], place: LOOP.open && LOOP.open.name } : null); }
     await P.waitForTimeout(3500); const h3 = await GL.state(F);   /* the build was booked on the last visit: nothing is said again */
-    ok('H2 a tap on YOUR PLACE walks him home and opens it (' + JSON.stringify(home2) + '); inside, the glass says nothing again (' + (h3 && h3.step) + ')', !!home2 && !!h3 && h3.step === 'quiet' && !h3.shown, JSON.stringify([home2, h3]));
+    const ypPress = await P.evaluate(() => window.__PHONE_YOUR_PLACE | 0).catch(() => -1);   /* PHONE ONE: how many times the phone's band pressed it */
+    ok('H2 a tap on YOUR PLACE walks him home and opens it (' + JSON.stringify(home2) + '; the phone pressed it ' + ypPress + '); inside, the glass says nothing again (' + (h3 && h3.step) + ')', !!home2 && !!h3 && h3.step === 'quiet' && !h3.shown, JSON.stringify([home2, h3]));
     await d.close();
   }
   done();

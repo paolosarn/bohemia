@@ -181,7 +181,11 @@
       + '#mltracklist .sk{flex:0 0 auto;display:inline-flex;gap:2px}'
       + '#mltracklist button.bs{flex-wrap:wrap;row-gap:1px}#mltracklist .mlwin{flex:1 0 100%;text-decoration:none;font-weight:400;font-size:10px;line-height:1.25;color:#cdb98e;white-space:normal}'   /* BOSSES EIGHT: the boss's WIN line under his row */
       + '#mltracklist .sk canvas{width:9px;height:8px;image-rendering:pixelated}'
-      + '@media (prefers-reduced-motion:reduce){#mltrack,#mltracklist{transition:none}}';
+      + '@media (prefers-reduced-motion:reduce){#mltrack,#mltracklist{transition:none}}'
+      /* PHONE ONE 12/12 (VAMILY rule 238(a)(h): every button on the phone): while the game's phone is up, this button and its list are the
+         phone's (slices/bohemia_phone.js: WHAT IS NEXT in its row, the list on its own page); the button still paints here, the phone
+         shows its picture. On a page with no phone (a bench) it stands on the map as before */
+      + 'html.boh-phone-on #mltrack,html.boh-phone-on #mltracklist{display:none!important}';
     (document.head || document.documentElement).appendChild(st);
   }
   var SKULL = ['.XXXX.', 'XXXXXX', 'X.XX.X', 'XXXXXX', '.XXXX.', '.X..X.'];

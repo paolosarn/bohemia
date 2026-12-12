@@ -68,7 +68,7 @@
   /* COORDINATOR 11/3 (rule 357(a), Paolo again: 'remove all notes buttons everywhere, even the phone... from the top right to the
      phone, anything with the Notes button, remove it from the game'): NOTES is gone from the phone's row. */
   var APPS = ['crew', 'relations', 'settings'];
-  var LABEL = { play: 'PLAY', heal: 'HEAL', crew: 'CREW', relations: 'RELATIONS', notes: 'NOTES', settings: 'SETTINGS', leave: 'LEAVE', feed: 'THE FEED', home: 'YOUR PLACE', main: 'MAIN QUEST' };   /* draft:true */
+  var LABEL = { play: 'PLAY', heal: 'HEAL', crew: 'CREW', relations: 'RELATIONS', notes: 'NOTES', settings: 'SETTINGS', leave: 'LEAVE', feed: 'THE FEED', home: 'YOUR PLACE', main: 'MAIN QUEST', track: 'WHAT IS NEXT' };   /* draft:true */
   var KEEP = ['settings', 'crew'];   /* UI 7 (rule 368): the bar carries no crew any more, so the phone's CREW is the one door and never hides */
   /* THE HEAL RING (rule 232(b), Paolo: 'a medical icon maybe in a circle'): where the rig struck the ring's track on app_heal.png,
      as fractions of the picture (tools/bohemia_ui2_phone_apps.py measures it into phone.json app_heal.ring; read at boot) */
@@ -445,6 +445,15 @@
     b.click(); window.__PHONE_CMD = (window.__PHONE_CMD | 0) + 1; window.__PHONE_CMD_LAST = k; return true;
   };
   P.over = function () { try { return !!(typeof FIGHT !== 'undefined' && FIGHT.S && FIGHT.S.over); } catch (e) { return false; } };
+  /* PHONE ONE (12/12, VAMILY rule 238(a)(h), Paolo 12/12: 'anything that's a clickable button can be in the phone, especially since
+     there's nothing to do in the phone before I'm actually in control of the guys'): THE LINE-UP IS THE PHONE'S SCREEN before turn
+     one. Read off the fight's one formations strip (slices/bohemia_lines_strip.js model, picFor, faceFor) and pressed through it (act):
+     plain words, numbers and ids cross to the phone, never this page's men */
+  var LSx = function () { return window.BohemiaLinesStrip && window.BohemiaLinesStrip.model ? window.BohemiaLinesStrip : null; };
+  P.lineup = function () { var L = LSx(); try { return L ? L.model() : null; } catch (e) { return null; } };
+  P.linePic = function (id, cell) { var L = LSx(); try { return L ? L.picFor(id, cell) : null; } catch (e) { return null; } };
+  P.lineFace = function (mid, css) { var L = LSx(); try { return L ? L.faceFor(mid, css) : null; } catch (e) { return null; } };
+  P.lineAct = function (k, a) { var L = LSx(); try { var r = L ? L.act(k, a) : false; window.__PHONE_LINEUP_PRESS = (window.__PHONE_LINEUP_PRESS | 0) + 1; return r; } catch (e) { return false; } };
   P.press = function (i) {
     var sk = document.getElementById('skills'); if (!sk) return false;
     var b = abilityButtons(sk)[i];
@@ -725,6 +734,16 @@
       + '#bohphone .app.sm{position:relative;width:26px;height:28px}'
       + '#bohphone .app.sm img{left:1px;top:1px;width:24px;height:25.6px}'
       + '#bohphone .app.sm .lab{display:none}'
+      /* PHONE ONE (rule 238(h)): WHAT IS NEXT, the map's tracker on the phone: a small dark well with the map's own flag and needle */
+      + '#bohphone .bprow .trk{position:relative;width:26px;height:28px;padding:0;margin:0;border:0;background:none;cursor:pointer;outline:none}'
+      + '#bohphone .bprow .trk canvas{position:absolute;left:1px;top:1px;width:24px;height:25.6px;pointer-events:none;image-rendering:pixelated;background:rgba(15,16,19,.6);box-shadow:inset 0 0 0 1px rgba(232,220,192,.5),0 1px 0 rgba(0,0,0,.6)}'
+      + '#bohphone .bprow .trk.on canvas{box-shadow:inset 0 0 0 1px #f0b44c,0 1px 0 rgba(0,0,0,.6)}'
+      + '#bohphone .bprow .trk:active canvas{transform:translateY(1px)}'
+      + '#bohphone .pb .tkr{display:block;width:100%;margin:0 0 2px;padding:3px 4px;border:0;text-align:left;cursor:pointer;background:rgba(0,0,0,.42);box-shadow:inset 0 0 0 1px rgba(255,236,200,.07);color:#f4e8cc;font:6px/8px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.5px;text-shadow:0 1px 0 #000}'
+      + '#bohphone .pb .tkr b{font-weight:400;font-size:7px;color:#f0b44c;margin-right:3px}#bohphone .pb .tkr.bs b{color:#ff8a70}'
+      + '#bohphone .pb .tkr .sk{display:inline-flex;gap:1px;vertical-align:1px}#bohphone .pb .tkr .sk img{width:6px;height:6px;image-rendering:pixelated}'
+      + '#bohphone .pb .tkr i{display:block;font-style:normal;color:#e9dcbc}'
+      + '#bohphone .pb .tkr.tr{background:rgba(240,180,76,.14);box-shadow:inset 2px 0 0 #f0b44c,inset 0 0 0 1px rgba(240,180,76,.45)}'
       + '#bohphone .bpctx{position:absolute;left:3px;right:3px;top:169px;height:26px;padding:0;margin:0}'
       + '#bohphone .bpctx .lv{display:none;position:absolute;inset:0;width:100%;padding:0 6px;border:0;cursor:pointer;align-items:center;gap:6px;font:10px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:1.4px;color:#1f1710;' + kit('tin', 0.5) + '}'
       + '#bohphone .bpctx .lv img{width:22px;height:23.5px;pointer-events:none}'
@@ -747,6 +766,7 @@
       + '#bohphone .bpctx .hm i{display:block;width:14px;height:18px;flex:none;pointer-events:none;background:linear-gradient(#5a3c1c,#5a3c1c) 5px 2px/2px 16px no-repeat,linear-gradient(135deg,#a8341e 50%,transparent 50%) 7px 2px/7px 7px no-repeat}'
       + '#bohphone .bpctx .hm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
       + '#bohphone .bpctx.home .hm{display:flex}#bohphone .bpctx.home .clk{display:none}#bohphone .bpctx.verb .hm,#bohphone .bpctx.town .hm,#bohphone .bpctx.road .hm{display:none}'
+      + '#bohphone .bpctx.yp .hm{display:flex!important}#bohphone .bpctx.yp .vb,#bohphone .bpctx.yp .clk{display:none!important}'   /* PHONE ONE (238(i)): the map's YOUR PLACE carried here wins the band */
       /* __HOME_BASE__ (HOME BASE 6 11/27, rule 492(a)): the band's PLANT is gone; YOUR PLACE is on the map's glass, said by a face (slices/bohemia_your_place.js) */
       + '#bohphone .hb{display:flex;flex-direction:column;gap:2px}#bohphone .hb .hd{font:8px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:1px;color:#e2b052}'
       + '#bohphone .hb .mk{display:flex;justify-content:space-between;gap:4px}#bohphone .hb .mk b{font-weight:400;color:#e8dec8}#bohphone .hb .mk s{text-decoration:none;letter-spacing:1px;color:#d9b867}#bohphone .hb .mk.dg s{color:#d0745c}'
@@ -917,6 +937,34 @@
       + '#bohphone .home.under{visibility:hidden}'
       /* THE FIGHT: the screen lit dark red, his face and name, his abilities in the kit's pockets, small, three a row */
       + '#bohphone .fight{background:#1a0907}'
+      /* PHONE ONE (rule 238(h)): THE LINE-UP, before turn one. FIGHT and the fight's row stay on top; the man's card, the big row and the
+         skills give their room to his lines and CAMP; nothing grows (238(b)): the cards scroll inside. The tape's look (rule 597(f)): white
+         blocky letters on a low dark backing, one gold for the picked line */
+      + '#bohphone .fight .lu{display:none}'
+      + '#bohphone .fight.lu-on .fh,#bohphone .fight.lu-on .abig,#bohphone .fight.lu-on .ab{display:none}'
+      + '#bohphone .fight.lu-on.dognote .ab{display:grid;flex:0 0 auto;padding:0 3px 1px}#bohphone .fight.lu-on.dognote .ab .sk{display:none}'   /* DOGS ONE's line kept at the lineup (rule 603) */
+      + '#bohphone .fight.lu-on .lu{display:flex;flex:1 1 auto;min-height:0;flex-direction:column;gap:2px;margin:3px 3px 2px}'
+      + '#bohphone .lu .lucs{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;display:flex;flex-direction:column;gap:2px;touch-action:pan-y}'
+      + '#bohphone .lu .lucs::-webkit-scrollbar,#bohphone .lu .luf::-webkit-scrollbar{display:none}'
+      + '#bohphone .lu .luc{flex:0 0 auto;position:relative;display:flex;flex-direction:column;gap:1px;padding:2px 3px 2px;cursor:pointer;background:rgba(0,0,0,.42);box-shadow:inset 0 0 0 1px rgba(255,236,200,.07)}'
+      + '#bohphone .lu .luc:active{transform:translateY(1px)}'
+      + '#bohphone .lu .luc canvas{display:block;pointer-events:none;background:#08090b}'
+      + '#bohphone .lu .luc .nm{display:flex;align-items:baseline;gap:3px;min-height:8px;padding-right:12px;font:7px/8px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.5px;color:#f4e8cc;white-space:nowrap;text-shadow:0 1px 0 #000}'
+      + '#bohphone .lu .luc .nm b{font-weight:400;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:clip}'
+      + '#bohphone .lu .luc .nm i{flex:0 0 auto;font-style:normal;color:#c9bda4}'
+      + '#bohphone .lu .luc .nm input{flex:1 1 auto;min-width:0;width:60px;height:9px;padding:0 2px;margin:0;border:0;border-radius:1px;font:7px/9px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#111114;background:#ecebe4}'
+      + '#bohphone .lu .luc.on{box-shadow:inset 0 0 0 1px #d9a85a}#bohphone .lu .luc.on .nm b{color:#f6cf74}'
+      + '#bohphone .lu .luc .x{position:absolute;right:2px;bottom:2px;min-width:10px;height:9px;padding:0 2px;display:flex;align-items:center;justify-content:center;font:7px/9px "BohemiaCasing",ui-sans-serif,sans-serif;color:#f4e8cc;background:rgba(255,236,200,.12);cursor:pointer}'
+      + '#bohphone .lu .luc .x::after{content:"";position:absolute;left:-4px;right:-3px;top:-4px;bottom:-3px}'   /* a finger\'s reach a little past it (238(b)) */
+      + '#bohphone .lu .luc .x.arm{color:#fff;background:#c92a1a}'
+      + '#bohphone .lu .luc.add{align-items:center;justify-content:center;min-height:14px;font:7px/8px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.8px;color:#f4e8cc;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(255,236,200,.18)}'
+      + '#bohphone .lu .lucamp{flex:0 0 auto;display:flex;flex-direction:column;gap:1px;min-height:27px;padding:2px 3px;cursor:pointer;background:rgba(0,0,0,.56);box-shadow:inset 0 0 0 1px rgba(255,236,200,.07)}'
+      + '#bohphone .lu .lucamp>b{font-weight:400;font:6px/7px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.6px;color:#c9bda4;white-space:nowrap;overflow:hidden}'
+      + '#bohphone .lu .lucamp.sel{box-shadow:inset 0 0 0 1px #d9a85a}#bohphone .lu .lucamp.sel>b{color:#f6cf74}'
+      + '#bohphone .lu .lucamp.drop{box-shadow:inset 0 0 0 1px #f6cf74,inset 0 0 8px rgba(246,207,116,.35)}'
+      + '#bohphone .lu .luf{display:flex;gap:2px;min-height:16px;align-items:center;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x}'
+      + '#bohphone .lu .luf canvas{flex:0 0 16px;width:16px;height:16px;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}'
+      + '#bohphone .lu .luf .none{font:6px/7px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.5px;color:#8f8676;white-space:nowrap}'
       /* NO TURN-ORDER STRIP (UI 11/2 round 2, Paolo 11/2 note 9, ask 283: 'I don't think anyone gives a fuck about which character is
          next... as a visual I think it's just a waste'): the strip of faces is gone from the phone and from the glass; the order stays in
          the fight's code (FIGHT.S.order), and a man's sheet is a tap on him on the board */
@@ -1164,6 +1212,7 @@
       +     '<button type="button" class="fc" data-c="flee" aria-label="retreat"><img alt="" src="' + IMG('app_retreat') + '"><i></i></button>'
       +     '<button type="button" class="fc" data-c="auto" aria-label="auto"><img alt="" src="' + IMG('app_auto') + '"><span class="tint"></span><i></i></button>'
       +     '<button type="button" class="fc sp" data-c="speed" aria-label="the fight\'s speed">1x</button></div>'
+      +   '<div class="lu" aria-label="your line, before the fight"><div class="lucs" role="list"></div><div class="lucamp" role="button" tabindex="0" aria-label="camp: who stays back"><b></b><div class="luf"></div></div></div>'   /* PHONE ONE (rule 238(h)): the line-up, before turn one */
       +   '<div class="abig" role="toolbar" aria-label="reload and strike"></div><div class="ab"></div><div class="frow" role="toolbar" aria-label="your apps in the fight"></div></div>'
       + '<div class="crewp" aria-label="your company"><div class="cph"><b>YOUR COMPANY</b><em></em><span></span></div>'
       +   '<div class="cman" aria-label="who is picked"><b></b><em></em><s><i></i></s><span></span></div>'   /* UI 7 (rule 369): the man picked, his own sheet's words */
@@ -1204,6 +1253,19 @@
     });
     /* the board's pulse: one layer over the fight, under the phone, that no finger meets */
     var bb = el('div'); bb.id = 'bohbeat'; bb.setAttribute('aria-hidden', 'true'); document.body.appendChild(bb); H.bb = bb;
+    /* PHONE ONE (rule 238(h)): the line-up's presses, each carrying only an id, asked of the fight that is up (PLUMBER 15's rule) */
+    ph.querySelector('.fight .lu').addEventListener('click', function (e) {
+      var t = e.target, c = t && t.closest && t.closest('.luc, .luf canvas, .lucamp'); if (!c || (t.tagName === 'INPUT')) return;
+      var k = null, a = null, id = c.dataset && c.dataset.line;
+      if (c.classList.contains('luc') && id === 'new') k = 'new';
+      else if (c.classList.contains('luc')) {
+        if (t.closest('.x')) { k = 'del'; a = id; }
+        else if (t.closest('.nm b') && c.classList.contains('on') && id !== 'everyone') { H.luEdit = id; H.luKey = null; fightPaint(true); return; }
+        else { k = 'use'; a = id; }
+      } else if (c.tagName === 'CANVAS' && c.dataset.man) { k = 'bring'; a = c.dataset.man; }
+      else k = 'out';
+      luPress(k, a);
+    });
     /* the fight's commands press the fight's own buttons (rule 238(a)) */
     [].forEach.call(ph.querySelectorAll('.fight [data-c]'), function (b) { b.addEventListener('click', function () {
       var fw = fightWin(), F = fw && fw.BohemiaPhone && fw.BohemiaPhone.P; if (!F || !F.cmd) return;
@@ -1352,6 +1414,14 @@
     home.appendChild(ctx);
     var row = el('div', 'bprow'); row.setAttribute('role', 'toolbar'); row.setAttribute('aria-label', 'your apps');
     rowApps().forEach(function (a) { row.appendChild(appButton(a, 'sm')); });
+    /* PHONE ONE (rule 238(h)): WORLD THIRTY-TWO's WHAT IS NEXT (rule 613: the next boss, the main quest's step, his pins) moved off the
+       map's glass onto the phone: its own flag and needle (the map's own picture of it, slices/bohemia_map_says_less.js) in a small
+       dark well in the row, before SETTINGS; a tap is its list on the phone's own page; a line tapped is tracked on the map */
+    var tk = el('button', 'trk'); tk.type = 'button'; tk.dataset.press = 'track';   /* a press of the row, not one of rule 212's apps (as LEAVE and the boss's verb are presses of the band) */ tk.setAttribute('aria-label', 'what is next'); tk.title = LABEL.track;
+    tk.innerHTML = '<canvas width="28" height="28" aria-hidden="true"></canvas>';
+    tk.addEventListener('click', function () { appPress('track'); });
+    var sb = row.querySelector('.app[data-app=settings]'); if (sb && sb === row.lastChild) row.insertBefore(tk, sb); else row.appendChild(tk);
+    H.trkSig = null;
     home.appendChild(row);
     H.homeSig = null; H.jobSig = null; H.stripSig = null;
   }
@@ -1403,6 +1473,24 @@
     setTimeout(function () { try { d.remove(); } catch (e) {} }, 4000);
   }
 
+  /* PHONE ONE: a pixel glyph as a picture (the map's own skull, slices/bohemia_map_says_less.js SKULL), made once per colour */
+  var SKULL_G = ['.XXXX.', 'XXXXXX', 'X.XX.X', 'XXXXXX', '.XXXX.', '.X..X.'];
+  function glyphUrl(G, ink) {
+    var K = H.glyphs = H.glyphs || {}, k = G.join('/') + ink; if (K[k]) return K[k];
+    var d = ''; G.forEach(function (row, j) { for (var i = 0; i < row.length; i++) if (row.charAt(i) === 'X') d += 'M' + i + ' ' + j + 'h1v1h-1z'; });
+    return (K[k] = 'data:image/svg+xml,' + encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " + G[0].length + ' ' + G.length + "' shape-rendering='crispEdges'><path d='" + d + "' fill='" + ink + "'/></svg>"));
+  }
+  /* PHONE ONE: the row's WHAT IS NEXT well shows the map's own button picture (the flag; the needle toward what he tracks), copied when it turns */
+  function trackPaint() {
+    var cv = H.el && H.el.querySelector('.bprow .trk canvas'); if (!cv) return;
+    var cw = cityWin(), ML = cw && cw.BohemiaMapLess, src = null;
+    try { var bt = ML && ML.button ? ML.button() : null; src = bt ? bt.querySelector('canvas') : null; } catch (e) { src = null; }
+    var sig = ML && src ? (ML.tracked ? ML.tracked.id : '-') + '|' + (ML.ang == null ? '' : Math.round(ML.ang * 24)) : '';
+    if (sig && sig === H.trkSig) return; H.trkSig = sig;
+    var g = cv.getContext('2d'); g.clearRect(0, 0, 28, 28);
+    if (src && src.width) { g.imageSmoothingEnabled = false; try { g.drawImage(src, 0, 0, 28, 28); } catch (e) {} }
+    cv.parentNode.classList.toggle('on', !!(ML && ML.tracked));
+  }
   function appPress(a) {
     H.presses++; window.__PHONE_PRESSES = H.presses;
     try { window.postMessage({ type: 'BOHEMIA_SFX', ev: 'phone_tap' }, '*'); } catch (_e) {}   /* __THE_PUNCH_HEARD__ (SOUNDS 11/3): rule 301, a gear tooth and a click */
@@ -1418,7 +1506,11 @@
     if (a === 'verb') { var Bv = cw && cw.BohemiaBosses, v = H.verb; if (Bv && v && !v.off && scr === 'map') { Bv.use(v.id); H.homeSig = null; setTimeout(tick, 60); } return; }   /* __THE_BOSS_VERB_ON_THE_PHONE__ */
     if (a === 'heal' || a === 'camp') { if (L && (scr === 'map' || scr === 'camp' || scr === 'town')) { L.camp(); setTimeout(tick, 60); } return; }   /* CAMP [a town is safe] (rule 273(b)): HEAL in a town rests there */
     if (a === 'relations') { if (H.page === a) pageClose(); else pageOpen(a); return; }
-    if (a === 'home') { if (H.page === a) pageClose(); else pageOpen(a); return; }   /* __HOME_BASE__ */
+    if (a === 'track') { if (H.page === a) pageClose(); else pageOpen(a); window.__PHONE_TRACK_OPEN = (window.__PHONE_TRACK_OPEN | 0) + 1; return; }   /* PHONE ONE: WHAT IS NEXT */
+    if (a === 'home') {   /* __HOME_BASE__ */
+      var Yp = cw && cw.BohemiaYourPlace;   /* PHONE ONE (rule 238(i)): the map's lone YOUR PLACE, pressed here: LATER's opens the flow again, the way back walks him home */
+      if (H.ypStep && Yp && scr === 'map') { if (H.page) pageClose(); try { Yp.press(H.ypStep); } catch (e) {} window.__PHONE_YOUR_PLACE = (window.__PHONE_YOUR_PLACE | 0) + 1; H.homeSig = null; setTimeout(tick, 60); return; }
+      if (H.page === a) pageClose(); else pageOpen(a); return; }
   }
 
   /* ---- THE APPS' OWN PAGES, on the phone's own glass ---- */
@@ -1474,6 +1566,21 @@
     } else if (H.page === 'relations') {
       if (!fresh && H.relAt && performance.now() - H.relAt < 2000) return; H.relAt = performance.now();
       pb.innerHTML = relationsHtml(L);
+    } else if (H.page === 'track') {   /* PHONE ONE (rule 238(h)): WHAT IS NEXT's list, on the phone */
+      var ML = cw && cw.BohemiaMapLess, rows = [], cur = null;
+      try { rows = ML && ML.lines ? ML.lines() : []; cur = ML && ML.trackedNow ? ML.trackedNow() : null; } catch (e) { rows = []; }
+      var tsig = JSON.stringify([rows.map(function (r) { return [r.id, r.where, r.men, r.skulls]; }), cur && cur.id]);
+      if (!fresh && tsig === H.trkPage) return; H.trkPage = tsig;
+      pb.innerHTML = rows.length ? rows.map(function (r) {
+        var sk = ''; for (var i = 0; i < Math.min(5, r.skulls | 0); i++) sk += '<img alt="" src="' + glyphUrl(SKULL_G, '#ff6a55') + '">';
+        return '<button type="button" class="tkr' + (r.kind === 'boss' ? ' bs' : '') + (cur && cur.id === r.id ? ' tr' : '') + '" data-id="' + esc(r.id) + '" data-kind="' + esc(r.kind) + '">'
+          + '<b>' + esc(r.name) + '</b>' + (sk ? '<span class="sk">' + sk + '</span>' : '') + '<i>' + esc((r.kind === 'boss' && r.men ? r.men + ' MEN \u00b7 ' : '') + r.where) + '</i></button>';   /* draft:true, the map's own words */
+      }).join('') : '<div class="po"><span class="t">Nothing to track yet.</span></div>';   /* draft:true */
+      [].forEach.call(pb.querySelectorAll('.tkr'), function (b) { b.addEventListener('click', function () {
+        var c2 = cityWin(), M2 = c2 && c2.BohemiaMapLess; if (!M2 || !M2.track) return;
+        try { M2.track(b.dataset.id); } catch (e) {}
+        window.__PHONE_TRACKS = (window.__PHONE_TRACKS | 0) + 1; H.trkSig = null; trackPaint(); pagePaint(true);
+      }); });
     } else if (H.page === 'main') {   /* __THE_MAIN_QUEST_SLOT__ */
       var mt = mqRead(fresh), msig = mt ? JSON.stringify([mt.id, mt.ended, mt.story.length, mt.steps.map(function (x) { return x.beat + x.inH; }), mt.people.length]) : '';
       if (!fresh && msig === H.mainSig) return; H.mainSig = msig;
@@ -1809,6 +1916,7 @@
     var sig = [scr, running, mark, s && s.clock, s && s.day, s && s.place, s && s.camp, s && s.campWhole ? 'W' + s.campWhole.t : '', cd && [cd.hp, cd.hpMax, cd.arm, cd.armMax].join(), vh ? vh.id + vh.off : '', (function () { try { return cw && cw.BohemiaHomeMap ? (cw.BohemiaHomeMap.offer() ? 'p' : '') + (cw.BohemiaHomeMap.label() || '') : ''; } catch (e) { return ''; } })()].join('|');
     var rnd = (scr === 'town' && s && s.round) ? s.round : null;   /* UI SIX __THE_ROUND_READS__ */
     sig += '|' + (rnd ? [rnd.name, rnd.men.lit, rnd.men.txt, rnd.jobs.lit, rnd.jobs.txt, rnd.stock.lit, rnd.stock.txt, rnd.big ? rnd.big.need : '', rnd.words.join('/')].join(',') : '');
+    try { var yps = scr === 'map' && cw && cw.BohemiaYourPlace ? cw.BohemiaYourPlace.state() : null; sig += '|' + (yps && yps.phone ? yps.step : '') + (cw && cw.BohemiaHomeMap && cw.BohemiaHomeMap.rec ? (cw.BohemiaHomeMap.rec() || {}).planted ? 'P' : '' : ''); } catch (e) {}   /* PHONE ONE (238(i)): the band carries the map's YOUR PLACE the moment it is his */
     if (!force && sig === H.homeSig) return; H.homeSig = sig;
     try { roundPaint(rnd); } catch (e) {}
     H.verb = vh;
@@ -1826,8 +1934,13 @@
     if (stW.__fit !== fitK) { stW.__fit = fitK; stW.style.fontSize = ''; for (var fs = 7; stW.scrollWidth > stW.clientWidth + 0.5 && fs > 5.5;) { fs -= 0.5; stW.style.fontSize = fs + 'px'; } }
     var cx = H.el.querySelector('.home .bpctx'); if (cx) cx.classList.toggle('town', scr === 'town');   /* in a town the band is LEAVE */
     if (cx) { var hmR = null; try { hmR = scr === 'map' && cw && cw.BohemiaHomeMap ? cw.BohemiaHomeMap.rec() : null; } catch (e) { hmR = null; }   /* __HOME_BASE__ plan H (HOME BASE 7): planted, on the map, the band is YOUR PLACE */
-      var hmOn = !!(hmR && hmR.planted), hmB = cx.querySelector('.hm'); cx.classList.toggle('home', hmOn);
-      if (hmOn && hmB) { var hmN = homeWord(cw, 'CUSTOM'); if (hmB.lastChild.textContent !== hmN) { hmB.lastChild.textContent = hmN; hmB.setAttribute('aria-label', String(hmN).toLowerCase() + ': its bill and who lives there'); } } }
+      /* PHONE ONE (rule 238(i), Paolo 12/12 with his screenshot of the map's big YOUR PLACE beside the phone: 'why can't that be in the
+         phone?'): the map's lone YOUR PLACE (LATER's, before he plants; the way home once planted and away) is this band's button now,
+         the glass draws none (slices/bohemia_your_place.js); one tap does what it did */
+      var yp = null; try { yp = scr === 'map' && cw && cw.BohemiaYourPlace ? cw.BohemiaYourPlace.state() : null; } catch (e) { yp = null; }
+      var ypP = !!(yp && yp.phone && (yp.step === 'pill' || yp.step === 'home')); H.ypStep = ypP ? yp.step : null;
+      var hmOn = !!(hmR && hmR.planted) || ypP, hmB = cx.querySelector('.hm'); cx.classList.toggle('home', hmOn); cx.classList.toggle('yp', ypP);
+      if (hmOn && hmB) { var hmN = hmR && hmR.planted ? homeWord(cw, 'CUSTOM') : LABEL.home; if (hmB.lastChild.textContent !== hmN) { hmB.lastChild.textContent = hmN; hmB.setAttribute('aria-label', String(hmN).toLowerCase() + (ypP && yp.step === 'pill' ? ': look for ground of your own' : ypP ? ': walk home' : ': its bill and who lives there')); } } }
     if (cx) { var rdOn = scr === 'camp' && !!(s && s.campWhole); if (rdOn !== cx.classList.contains('road')) { cx.classList.toggle('road', rdOn); if (rdOn) { window.__PHONE_ROAD_SHOWN = (window.__PHONE_ROAD_SHOWN | 0) + 1; try { window.postMessage({ type: 'BOHEMIA_SFX', ev: 'phone_open' }, '*'); } catch (_e) {} } } }   /* CAMP FOUR __CAMP_WAITS_FOR_HIM__ (rule 472(c)): everyone whole, the band is the road */
     var k = H.el.querySelector('.home .clk');
     if (k && s) {
@@ -2030,8 +2143,70 @@
     if (A.dogOut === 'loose') return (you ? 'Your ' : who + '\'s ') + A.dog + ' is loose. Its collar stays in ' + his + ' ACCESSORY until the fight ends.';
     return who + (you ? ' carry the ' : ' carries the ') + A.dog + '. LET GO on ' + his + ' turn, onto a free tile beside ' + (you ? 'you' : 'him') + '.';
   }
+  /* ==== PHONE ONE: THE LINE-UP ON THE PHONE (12/12, VAMILY rule 238(a)(h); rule 600's lines, FORMATIONS TWO's behaviour kept whole).
+     Before turn one the phone's screen IS the line-up: FIGHT and the fight's row on top (they are the fight's own and start it), then
+     his saved lines as small cards (EVERYONE first, the last one used in gold, + NEW), each a picture of the line with every man's
+     face in his place, its name and how many go; under them CAMP, the faces of who stays back. A tap on a card stands his men in it; a
+     tap on a face at CAMP brings that man in; a man tapped on the board and CAMP tapped, or a man dragged off the board onto CAMP,
+     stays back; the picked card's name tapped renames it; its X tapped twice deletes it. The phone never grows (238(b)): the cards
+     scroll inside it. The moment FIGHT is pressed the fight's own keys come back. The press carries an id and asks the fight that is
+     up (fightWin), so no page of a fight is kept by the phone (PLUMBER 15). Words draft:true, the fight's strip's own (SAYS). ==== */
+  function luPress(k, a) {
+    var fw = fightWin(), F = fw && fw.BohemiaPhone && fw.BohemiaPhone.P; if (!F || !F.lineAct) return;
+    try { window.postMessage({ type: 'BOHEMIA_SFX', ev: 'phone_tap' }, '*'); } catch (_e) {}
+    F.lineAct(k, a); H.luKey = null; setTimeout(function () { fightPaint(true); }, 80);
+  }
+  function luFace(F, u, gen) {
+    var K = H.luFaces = H.luFaces || {}, k = u.id + '|' + u.name + '|' + (gen || ''), c = K[k];
+    if (!c) { c = document.createElement('canvas'); c.width = c.height = 48; var src = F.lineFace(u.id, 16); try { if (src && src.width) { var g = c.getContext('2d'); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, 48, 48); } } catch (e) {} if (src) src.width = src.height = 0; K[k] = c; }
+    var o = document.createElement('canvas'); o.width = o.height = 48; try { o.getContext('2d').drawImage(c, 0, 0); } catch (e) {} return o;
+  }
+  function luPaint(F, force) {
+    var fe = H.el.querySelector('.fight'), lu = fe.querySelector('.lu'), M = null;
+    try { M = F.lineup ? F.lineup() : null; } catch (e) { M = null; }
+    var on = !!M; if (fe.classList.contains('lu-on') !== on) fe.classList.toggle('lu-on', on);
+    window.__PHONE_LINEUP = on;
+    if (!on) { if (H.luKey) { H.luKey = null; H.luEdit = null; H.luFaces = null; lu.querySelector('.lucs').textContent = ''; lu.querySelector('.luf').textContent = ''; } return; }
+    var k = M.key + '#' + (H.luEdit || '');
+    if (!force && k === H.luKey) return;
+    if (H.luEdit && lu.querySelector('.lucs input')) return;   /* never under his thumbs while he types the name */
+    H.luKey = k;
+    var cs = lu.querySelector('.lucs'), keep = cs.scrollTop, picked = null; cs.textContent = '';
+    M.lines.forEach(function (l) {
+      var c = el('div', 'luc' + (l.on ? ' on' : '')); c.dataset.line = l.id; c.setAttribute('role', 'listitem'); c.setAttribute('aria-pressed', l.on ? 'true' : 'false'); c.setAttribute('aria-label', l.name);
+      var cv = document.createElement('canvas'), src = F.linePic(l.id, 9);
+      if (src && src.width) { cv.width = src.width; cv.height = src.height; cv.style.width = src.style.width; cv.style.height = src.style.height; try { cv.getContext('2d').drawImage(src, 0, 0); } catch (e) {} src.width = src.height = 0; }
+      c.appendChild(cv);
+      var nm = el('div', 'nm');
+      if (l.on && H.luEdit === l.id) {
+        var inp = document.createElement('input'); inp.type = 'text'; inp.value = l.name; inp.maxLength = M.nameMax || 14; inp.setAttribute('aria-label', 'the line\'s name');
+        inp.setAttribute('autocapitalize', 'characters'); inp.setAttribute('enterkeyhint', 'done');
+        var id = l.id, done = false, fin = function (keepIt) { if (done) return; done = true; H.luEdit = null; H.luKey = null; if (keepIt) luPress('rename', [id, inp.value]); else fightPaint(true); };
+        inp.addEventListener('keydown', function (e) { e.stopPropagation(); if (e.key === 'Enter') fin(true); else if (e.key === 'Escape') fin(false); });
+        inp.addEventListener('keyup', function (e) { e.stopPropagation(); });
+        inp.addEventListener('blur', function () { fin(true); });
+        nm.appendChild(inp); setTimeout(function () { try { inp.focus(); inp.select(); } catch (e) {} }, 0);
+      } else { var b = el('b'); b.textContent = l.name; nm.appendChild(b); }
+      var n = el('i'); n.textContent = String(l.n); nm.appendChild(n);
+      c.appendChild(nm);
+      if (l.on && l.id !== 'everyone') { var x = el('span', 'x' + (M.del === l.id ? ' arm' : '')); x.setAttribute('role', 'button'); x.setAttribute('aria-label', 'delete'); x.textContent = M.del === l.id ? M.says.del : '\u00d7'; c.appendChild(x); }
+      if (l.on) picked = c;
+      cs.appendChild(c);
+    });
+    if (M.add) { var a = el('div', 'luc add'); a.dataset.line = 'new'; a.setAttribute('role', 'button'); a.textContent = M.says.add; cs.appendChild(a); }
+    cs.scrollTop = keep;
+    var pid = picked ? picked.dataset.line : null;
+    if (picked && H.luShown !== pid) { H.luShown = pid; try { var pr = picked.offsetTop - cs.offsetTop; if (pr < cs.scrollTop || pr + picked.offsetHeight > cs.scrollTop + cs.clientHeight) cs.scrollTop = pr; } catch (e) {} }
+    var cp = lu.querySelector('.lucamp'), fc = cp.querySelector('.luf');
+    cp.classList.toggle('sel', !!M.sel); cp.querySelector('b').textContent = M.sel ? M.says.sendTo : M.says.camp;
+    fc.textContent = '';
+    if (!M.camp.length) { var no = el('span', 'none'); no.textContent = M.says.none; fc.appendChild(no); }
+    if (H.luGen !== M.fgen) { H.luGen = M.fgen; H.luFaces = null; }   /* the faces' picture came, or a helmet was framed: drawn again */
+    M.camp.forEach(function (u) { var f = luFace(F, u, M.fgen); f.dataset.man = u.id; f.title = u.name; f.setAttribute('role', 'button'); f.setAttribute('aria-label', u.name); fc.appendChild(f); });
+  }
   function fightPaint(force) {
     var fw = fightWin(), F = fw && fw.BohemiaPhone && fw.BohemiaPhone.P; if (!F) return;
+    luPaint(F, force);
     manPaint(force);
     var A = F.abilities(), C = F.cmds ? F.cmds() : null, key = A.key + '#' + (A.row || '') + '#' + (C ? JSON.stringify(C) : '');
     if (!force && key === H.fightKey) return; H.fightKey = key;
@@ -2091,7 +2266,12 @@
     var rest = theirs ? 0 : A.list.length - mains.length, empty = Math.max(0, (rest ? 0 : 4));
     /* WHOSE ROW (FIGHT SCREEN 5 11/28, rule 482, measured on its side: a level 16 champion of theirs on the card, a finger on him, read 'No
        skills on this man yet. A level brings a perk.' over HIS man's buttons): the note names the man the buttons are his */
-    if (!rest && !theirs && !mains.some(function (a) { return a.kind === 'sweep' || a.kind === 'dog' || a.kind === 'gear'; })) { var n = el('div', 'none');   /* a man whose weapon or belt gives him a press is never told he has none */ n.textContent = A.dog ? dogSays(A) : (A.row === '@you' ? 'You have no skills yet.' : A.row ? A.row + ' has no skills yet.' : 'No skills on this man yet.') + ' A level brings a perk.'; if (A.dog) n.className += ' dogcarry'; ab.appendChild(n); }   /* draft:true; DOGS ONE (rule 603): a man with a dog in his ACCESSORY is told so, never 'no skills' */
+    /* PHONE ONE 12/12 (Paolo's screenshot: 'You have no skills yet. A level brings a perk.' under STRIKE, the line-up beside the phone):
+       THE OLD WORDS GO. In the fight the phone shows what he can do and nothing about what he cannot; a man with no skills has an empty
+       row. A man with a dog in his ACCESSORY is still told how to let it go (DOGS ONE, rule 603: that is a press he has) */
+    var dogNote = !rest && !theirs && A.dog && !mains.some(function (a) { return a.kind === 'sweep' || a.kind === 'dog' || a.kind === 'gear'; });
+    if (dogNote) { var n = el('div', 'none dogcarry'); n.textContent = dogSays(A); ab.appendChild(n); }   /* draft:true */
+    H.el.querySelector('.fight').classList.toggle('dognote', !!dogNote);   /* PHONE ONE: the line-up keeps DOGS ONE's line under CAMP (rule 603: at the lineup he is told he carries it) */
     if (dogTurn) { var dn = el('div', 'none dogown'); dn.textContent = (A.name || 'The dog') + ' fights on its own. Once it is let go, nobody can call it back.'; ab.appendChild(dn); }   /* __THE_DOG GOES ON ITS OWN__ (bb_all/1033_Hounds: 'you do not have the ability to recall a hound once deployed'). draft:true */
     for (var k = 0; k < empty; k++) { var w = el('button', 'sk'); w.type = 'button'; w.disabled = true; w.setAttribute('aria-label', 'empty'); ab.appendChild(w); }
   }
@@ -2474,7 +2654,7 @@
     nowPaint(face === 'home' && scr === 'map');   /* __NOW_PLAYING__ (rule 532(a)): the map's first line only */
     if (face === 'fight') { beatStart(); if (H.el.querySelector('.fight.on')) fightPaint(false); return; }
     if (face === 'crew') { crewPaint(false); return; }
-    paintHome(false); paintWall(false); stripPaint(false);
+    paintHome(false); paintWall(false); stripPaint(false); trackPaint();   /* PHONE ONE: WHAT IS NEXT's well */
     questTrack(); questStrip(false);   /* __TAP_A_QUEST_YOUR_PEOPLE_GO__ */
     if (H.page) pagePaint(false);
   }
@@ -2483,6 +2663,7 @@
   window.BOH_PHONE_RECT = rectHere;
   window.BohemiaPhone = {
     rect: rectHere, padding: paddingHere, openCentre: openCentre, host: function () { return HOST; }, isHost: IS_HOST,
+    offset: function () { return offsetIn(window); },   /* PHONE ONE: where this page sits in the host, so a frame reads a box of the phone in its own pixels (the line-up's CAMP drop) */
     side: function () { return (LOCAL.state && LOCAL.state.side) || cfg().side; },
     setSide: function (s) { try { return HOST.BohemiaPhone && HOST.BohemiaPhone !== window.BohemiaPhone ? HOST.BohemiaPhone.setSide(s) : setSide(s); } catch (e) { return setSide(s); } },
     _paint: paintHere, P: P, APPS: APPS.slice(), name: window.BohemiaCompanyName,
