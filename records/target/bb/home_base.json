@@ -219,7 +219,10 @@
       "moved_in": "{name} moved in on day {day}. Ask {name} why, not me.",
       "short": "Night {day} the batteries ran out. We sat in the dark and nobody left.",
       "given": "{WHAT} came to us from {name} on day {day}. It stands out back.",
-      "shakes": "{name} got the shakes. Everybody knows which batch."
+      "shakes": "{name} got the shakes. Everybody knows which batch.",
+      "ranked": "{Who} made it {WHAT} on day {day}. You can see it from the road.",
+      "ranking": "Day {day} {who} paid to make it {WHAT}. We've been hammering since.",
+      "hoard": "{WHAT} came home from {name} on day {day}. We counted it twice."
     }
   },
   "builds": {
@@ -662,5 +665,100 @@
     "vat": { "by": [{ "kind": "boss", "verb": "culture" }], "short": "BEAT THE VAT", "how": "Meat walks off or it goes bad. Beat the man at the vat hall and we grow our own." },
     "coldroom": { "by": [{ "kind": "boss", "verb": "chill" }], "short": "BEAT THE COLD", "how": "Meat turns in a day out here. Beat the man at the ice house and we keep our own cold." },
     "progress": "{n} OF {of} BUILDINGS OPEN"
+  },
+  "ranks": {
+    "_about": "HOME BASE 10 12/12 (VAMILY rule 611: 'things that I can get upgraded over time'; 566(b) a base upgrade costs what it is worth; 584(c) the storehouse; research records/BOHEMIA_HOME_BASE_TEN_A_PLACE_WORTH_GOING_HOME_TO_12_12_26.md). Battle Brothers' retinue on his ground: five of his things grow from rank I (as built) to II and III. Each rank costs `cost` batteries (never under floor) and stands `days` days after he pays; what a rank gives is every key of its row and the rows under it. Read by engine/bohemia_home.js (rankOf, rankUp, rankEff, storeRoom) through the map (BohemiaHomeMap.rank*) and the place's screen. EVERY NUMBER HERE IS A FELT NUMBER: its feel line says what he feels; TUNING owns them, a modder edits them here. Words draft:true (WORDS overwrites); the player does not speak Spanglish.",
+    "draft": true,
+    "floor": {
+      "value": 100,
+      "unit": "batteries",
+      "feel": "no rank at his place costs less than this: a base upgrade is a real share of what he holds (his top bar read 564 to 648 by day 12), never pocket change (rule 566(b))"
+    },
+    "things": {
+      "yard": {
+        "of": "place",
+        "bb": "the Drill Sergeant",
+        "names": ["TRAINING YARD", "THE DRILL GROUND", "THE BARRACKS YARD"],
+        "feel": "a man trained here gets mult times the XP for his next `fights` fights",
+        "ranks": [
+          {"mult": 1.35, "fights": 3},
+          {"mult": 1.5, "fights": 4, "cost": 150, "days": 2},
+          {"mult": 1.75, "fights": 5, "cost": 400, "days": 4}
+        ],
+        "lines": ["", "+50% XP, 4 FIGHTS", "+75% XP, 5 FIGHTS"]
+      },
+      "forge": {
+        "of": "place",
+        "bb": "the Blacksmith",
+        "names": ["FORGE", "THE FORGE AND HOOD", "THE MACHINE SHOP"],
+        "feel": "the same 2 tape presses this many rounds",
+        "ranks": [
+          {"makes": {"rounds": 6}},
+          {"makes": {"rounds": 9}, "cost": 120, "days": 2},
+          {"makes": {"rounds": 12}, "cost": 350, "days": 3}
+        ],
+        "lines": ["", "2 TAPE MAKES 9 ROUNDS", "2 TAPE MAKES 12 ROUNDS"]
+      },
+      "lookout": {
+        "of": "place",
+        "bb": "the Scout",
+        "names": ["LOOKOUT", "THE TOWER", "THE TOWER AND LAMP"],
+        "feel": "how many blocks out the lookout sees who is coming",
+        "ranks": [
+          {"reach": 10},
+          {"reach": 16, "cost": 100, "days": 2},
+          {"reach": 24, "cost": 300, "days": 3}
+        ],
+        "lines": ["", "SEES 16 BLOCKS", "SEES 24 BLOCKS"]
+      },
+      "shed": {
+        "of": "build",
+        "bb": "the Quartermaster and the cart",
+        "names": ["SHED", "THE STOREHOUSE", "THE DEPOT"],
+        "feel": "how many of the company's things the shed keeps at home, off the road's stash",
+        "ranks": [
+          {"holds": 12},
+          {"holds": 30, "cost": 150, "days": 2},
+          {"holds": 72, "cost": 450, "days": 4}
+        ],
+        "lines": ["", "HOLDS 30", "HOLDS 72"]
+      },
+      "roof": {
+        "of": "build",
+        "bb": "the Surgeon",
+        "names": ["SICK BED", "THE SICK BAY", "THE WARD"],
+        "feel": "what healing a wound at home costs, against the clinic's own price",
+        "ranks": [
+          {"heal": 1},
+          {"heal": 0.6, "cost": 200, "days": 2},
+          {"heal": 0.3, "cost": 500, "days": 4}
+        ],
+        "lines": ["", "HEALING COSTS 60%", "HEALING COSTS 30%"]
+      }
+    },
+    "words": {
+      "rank": "RANK {n}",
+      "up": "MAKE IT {WHAT}",
+      "up_sub": "{n} BATTERIES · {d} DAYS · {line}",
+      "going": "GOING UP · {d} DAYS",
+      "top": "AS BIG AS IT GETS",
+      "paid": "We start tonight. {d} days.",
+      "short": "That's {n} batteries. We don't have it.",
+      "visit_hoard": "{from}'s hoard is at the gate.",
+      "take": "TAKE {n}",
+      "took": "{n} batteries. In the purse.",
+      "visit_ranked": "Look. {what}. It's done.",
+      "visit_drop": "Drop {n} things in the shed.",
+      "drop": "DROP IT OFF",
+      "visit_can": "{n} batteries grows the {what}.",
+      "store": "IN THE SHED: {n} OF {of}",
+      "dropped": "{n} things in the shed. The stash is lighter.",
+      "store_none": "Nothing in the shed.",
+      "store_full": "The shed is full. Make it bigger.",
+      "nothing_drop": "Nothing to drop. What you wear stays on you.",
+      "take_one": "TAKE",
+      "stash_full": "THE STASH IS FULL",
+      "ward": "{what}: healing here costs {p}%"
+    }
   }
 }

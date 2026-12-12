@@ -140,6 +140,7 @@
     /* the first build, booked on this visit to his place: said once he is back on his cameras (a build that was booked before he came in,
        or a game that came back with one, never hears it) */
     if (f.inside && !S.wasInside) S.entryBooked = f.booked; S.wasInside = f.inside;
+    if (!f.inside) S.visitAt = 0; else if (!f.sheet && !S.visitAt) S.visitAt = now;   /* HOME BASE 10: the visit's line is said as he walks in, about eight seconds, then the glass is quiet again (rule 492); a hoard waits until he takes it */
     if (f.inside && !f.sheet && f.booked > 0 && S.entryBooked === 0 && !S.builtAt) S.builtAt = now;
     if (!f.travelling && S.going && S.target && f.at && Math.max(Math.abs(f.at[0] - S.target[0]), Math.abs(f.at[1] - S.target[1])) > 1 && S.wasTravelling === false) S.going = false;
     S.wasTravelling = f.travelling;
@@ -147,7 +148,9 @@
     S.spots = look && HM.spots ? (HM.spots() || []) : [];
     if (S.picked && !S.spots.some(function (p) { return p.x === S.picked.x && p.y === S.picked.y; })) S.picked = null;   /* he moved: the marks are the new block's */
     return { away: f.away, picked: S.going ? null : S.picked, planted: s.planted, offer: !!s.offer, onMap: f.onMap, inside: f.inside, sheet: f.sheet, booked: f.booked, here: s.here, better: s.better, travelling: f.travelling,
-      open: S.open, later: S.later, going: S.going, target: S.target, at: f.at, asked: S.asked, built: !!S.builtAt && now - S.builtAt < 14 * BEAT, words: s.words };
+      open: S.open, later: S.later, going: S.going, target: S.target, at: f.at, asked: S.asked, built: !!S.builtAt && now - S.builtAt < 14 * BEAT, words: s.words,
+      visit: f.inside && !f.sheet && HM.visit ? (function () { var v = null; try { v = HM.visit(); } catch (e) { v = null; }
+        if (v && !v.hoard && !(S.visitAt && now - S.visitAt < 16 * BEAT)) v = null; return v; })() : null };   /* HOME BASE 10 (rule 611): the one thing worth doing when he walks in */
   }
 
   /* ---------------- THE GLASS ---------------- */
@@ -341,6 +344,8 @@
       else S.asked = true;
     }
     else if (id === 'in' || id === 'home') { try { HM.goIn(); } catch (e) {} }   /* the map's own door: beside it, it opens; further, the walk home first */
+    else if (id === 'take') { try { LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_HOME_TAKE' }, '*'); window.__YOUR_PLACE_TOOK = { asked: Date.now() }; } catch (e) { try { window.__YOUR_PLACE_TOOK = HM.hoardTake(); } catch (e2) {} } }   /* HOME BASE 10 (rule 568): the hoard at his gate; the screen holds the purse while he is inside, it takes it in */
+    else if (id === 'drop') { try { LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_HOME_DROP' }, '*'); } catch (e) {} }   /* HOME BASE 10 (584(c)): the screen holds the stash; it drops */
     S.sig = ''; tick();
   }
 

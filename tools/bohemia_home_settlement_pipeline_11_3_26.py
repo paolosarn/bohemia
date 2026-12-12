@@ -44,6 +44,11 @@ RAW = os.environ.get('BOHEMIA_HOME_RAW') or '/tmp/claude-0/home_settlement_raw' 
 # 768 x 432 sideways (slices/crashbox/feed_*: 5.8 times the PS1 size's pixels), into RAW; `post_hi` gives it the same look and
 # writes plates_hi/ and near_hi/ with the manifest's `hi` (bpy 5.3 from pip runs it: python 3.13)
 HI = os.environ.get('BOHEMIA_HOME_HI') == '1'
+# HOME BASE 10 12/12 (VAMILY rule 611(c), Paolo 12/12: 'night vision at night, maybe regular vision during the day'): BOHEMIA_HOME_DAY=1
+# renders the same one camera under the sun (no sodium heads, no infrared ring, no glow on the haze) into its own RAW (set
+# BOHEMIA_HOME_RAW to a day folder), and post_hi / post_hi_pieces with the look 'day' bake it into plates_hi_day/, near_hi_day/,
+# pieces_hi_day/ and the manifest's hi.day: the same tape at the source, in colour (the starred feeds' scene A), never a filter
+DAY = os.environ.get('BOHEMIA_HOME_DAY') == '1'
 HI_SIZES = {'tall': (432, 768), 'wide': (768, 432)}
 VENV = os.environ.get('BOHEMIA_BPY') or '/tmp/v/bin/python'   # HOME BASE 2 11/21: the venv's path from the environment when set
 SIZES = {'tall': (180, 320), 'wide': (320, 180)}   # each camera shot both ways from the same mount (rule 348), at the PS1's size
@@ -126,7 +131,8 @@ DEFAULT = {1: ('main', 'working'), 2: ('purifier', 'working'), 5: ('garden_bed',
 # ---- THE ACTS' LOOK: a setting of the same render ---------------------------------------------------------------------------------
 LOOKS = {'act1': dict(samples=24, mono=True, levels=32, snap=0.3, note='a dying system: PS1 size, night under sodium, the starred feeds\' mono CCTV tape, 32 levels'),
          'act2': dict(samples=12, mono=False, levels=64, snap=0.2, note='rebuilt: colour, steady, 64 levels'),
-         'act3': dict(samples=32, mono=False, levels=256, snap=0.1, note='modern: clean, full colour')}
+         'act3': dict(samples=32, mono=False, levels=256, snap=0.1, note='modern: clean, full colour'),
+         'day': dict(samples=24, mono=False, tape='A', levels=32, snap=0.3, note='HOME BASE 10 12/12 (rule 611(c)): his camera by day, the same PS1 size and 32 levels, the tape in colour (the feeds\' scene A: the luma soft across, the colour smeared right and washed to 0.8, warm)')}
 
 
 # ======================================================================================================================
@@ -142,7 +148,8 @@ def _scene():
 
 def _night(bpy, sc, RIG, samples, transparent):
     """the town render's light, then its night (the sun down to a cold moon, the sky dark), the sodium heads lit; Cycles, a handful of
-    samples and no denoiser: the grain is the render's own"""
+    samples and no denoiser: the grain is the render's own. HOME BASE 10 (DAY): the town render's own sun, the heads off"""
+    if DAY: return _day(bpy, sc, RIG, samples, transparent)
     sun = RIG.light_and_film(sc, dict(sun_rot=list(RIG.G['sun_rot_deg'])))
     sun.data.energy *= 0.14; sun.data.color = (0.55, 0.66, 1.0)
     bg = sc.world.node_tree.nodes['Background']; c = bg.inputs[0].default_value
@@ -154,6 +161,32 @@ def _night(bpy, sc, RIG, samples, transparent):
     sc.render.film_transparent = transparent; sc.view_settings.exposure = 0.0
     sc.cycles.samples = samples; sc.cycles.use_denoising = True;   # the starred feeds' own film (64 samples, denoised); the tape is the medium
     sc.cycles.use_adaptive_sampling = False
+    sc.cycles.max_bounces = 3; sc.cycles.diffuse_bounces = 1; sc.cycles.glossy_bounces = 0; sc.cycles.transmission_bounces = 0
+    sc.render.resolution_percentage = 100; sc.render.filter_size = 0.6
+    for m in bpy.data.materials:
+        if m.use_nodes:
+            for nd in m.node_tree.nodes:
+                if nd.type in ('AMBIENT_OCCLUSION', 'BEVEL'): nd.samples = 1
+    return sun
+
+
+def _day(bpy, sc, RIG, samples, transparent):
+    """HOME BASE 10 12/12 (rule 611(c)): the valley's afternoon, the town render's one sun and its sky fill as the rig sets them, a little
+    hazed (the desert's dust), the sodium heads dark in their glass; the same Cycles settings as the night so the grain is the same"""
+    sun = RIG.light_and_film(sc, dict(sun_rot=list(RIG.G['sun_rot_deg'])))
+    nt = sc.world.node_tree; bg = nt.nodes['Background']; c = bg.inputs[0].default_value
+    bg.inputs[0].default_value = (c[0] * 1.04, c[1] * 1.0, c[2] * 0.94, 1)
+    # what the lens sees of the sky (never what lights the block): the valley's afternoon haze, pale blue overhead, near white at the ridge
+    lp = nt.nodes.new('ShaderNodeLightPath'); tc = nt.nodes.new('ShaderNodeTexCoord'); sep = nt.nodes.new('ShaderNodeSeparateXYZ')
+    ramp = nt.nodes.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].position = 0.0; ramp.color_ramp.elements[0].color = (0.86, 0.84, 0.78, 1)
+    ramp.color_ramp.elements[1].position = 0.55; ramp.color_ramp.elements[1].color = (0.50, 0.62, 0.78, 1)
+    sky = nt.nodes.new('ShaderNodeBackground'); sky.inputs[1].default_value = 1.0
+    mix = nt.nodes.new('ShaderNodeMixShader'); out = [n for n in nt.nodes if n.type == 'OUTPUT_WORLD'][0]
+    nt.links.new(tc.outputs['Generated'], sep.inputs[0]); nt.links.new(sep.outputs['Z'], ramp.inputs[0]); nt.links.new(ramp.outputs['Color'], sky.inputs[0])
+    nt.links.new(lp.outputs['Is Camera Ray'], mix.inputs[0]); nt.links.new(bg.outputs[0], mix.inputs[1]); nt.links.new(sky.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs['Surface'])
+    sc.render.film_transparent = transparent; sc.view_settings.exposure = 0.0
+    sc.cycles.samples = samples; sc.cycles.use_denoising = True; sc.cycles.use_adaptive_sampling = False
     sc.cycles.max_bounces = 3; sc.cycles.diffuse_bounces = 1; sc.cycles.glossy_bounces = 0; sc.cycles.transmission_bounces = 0
     sc.render.resolution_percentage = 100; sc.render.filter_size = 0.6
     for m in bpy.data.materials:
@@ -217,7 +250,7 @@ def _block(bpy, rnd, K, P, V, F, life=True):
     # the poles and their heads (the light the night is lit by), the cameras' own mounts, what stands near each lens
     for (x, y, z) in LAMPS:
         P.cyl(bpy, 'lamp_pole', K.steel, 0.09, z, (x, y, z / 2), verts=10); Bx('lamp_head', K.dark, x - 0.35, x + 0.35, y - 0.15, y + 0.15, z - 0.1, z + 0.05)
-        P.box(bpy, 'lamp_glass', V.hexmat(bpy, 'sodium_glass', (255, 178, 100), 6.0), (0.5, 0.2, 0.03), (x, y, z - 0.13))
+        P.box(bpy, 'lamp_glass', V.hexmat(bpy, 'sodium_glass', (255, 178, 100), 6.0 if not DAY else 0.2), (0.5, 0.2, 0.03), (x, y, z - 0.13))
     for nm, (x, y, z0, r, h) in FOREGROUND: P.cyl(bpy, nm, K.steel if 'pole' in nm else K.wood, r, h, (x, y, z0 + h / 2), verts=10)
     Bx('sign', V.hexmat(bpy, 'sign_board', (196, 170, 120)), 2.6, 4.0, 2.35, 2.42, 1.0, 1.6)                 # a hand-painted board on the sign post
     for k in range(3): Bx('sign_paint', V.hexmat(bpy, 'sign_paint', (120, 40, 30)), 2.75, 3.85 - k * 0.12, 2.33, 2.35, 1.45 - k * 0.15, 1.5 - k * 0.15)
@@ -270,7 +303,8 @@ def plate(kind='block', look='act1'):
         bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); lo, hi = posed()
         coyote.location.x += 9.0 - (lo[0] + hi[0]) / 2; coyote.location.y += 12.0 - (lo[1] + hi[1]) / 2; coyote.location.z -= lo[2]
         print('  coyote posed', round(span, 2), 'm ->', round(max(hi[0] - lo[0], hi[1] - lo[1]), 2), 'm', flush=True)
-    _night(bpy, sc, RIG, LOOKS[look]['samples'], False); ev0 = sc.view_settings.exposure; _glow(bpy, sc)
+    _night(bpy, sc, RIG, LOOKS[look]['samples'], False); ev0 = sc.view_settings.exposure
+    if not DAY: _glow(bpy, sc)   # the city's glow on the haze is a night thing (HOME BASE 10)
     cam = _camera(bpy, sc); os.makedirs(RAW, exist_ok=True)
     for cn in CAMS:
         for sh in SIZES:
@@ -462,7 +496,7 @@ def near(look='act1'):
         ms = [o for o in _near(bpy, K, P, V, f) if o.type == 'MESH']
         RIG.source_pass(ms, float(RIG.G['wear']), 1.0, 5); RIG.dent_pass(ms, 1.0)
         _night(bpy, sc, RIG, LOOKS[look]['samples'], True)
-        for cn, C in CAMS.items():
+        for cn, C in (CAMS.items() if not DAY else []):   # HOME BASE 10: no infrared ring by day
             L = bpy.data.lights.new('ir%d' % cn, 'POINT'); L.energy = IR_W; L.shadow_soft_size = 0.05; L.color = (0.92, 0.95, 1.0)
             o = bpy.data.objects.new('ir%d' % cn, L); sc.collection.objects.link(o); o.location = C['loc']
         lo = min((o.matrix_world @ mathutils.Vector(c)).z for o in ms for c in o.bound_box)
@@ -551,6 +585,13 @@ def medium(rgb, f, look, alpha=None):
             for s in (1,): num[:, s:] += a[:, :-s] * w[:, :-s] * 0.5; num[:, :-s] += a[:, s:] * w[:, s:] * 0.5; den[:, s:] += w[:, :-s] * 0.5; den[:, :-s] += w[:, s:] * 0.5
             a = np.where(den > 0, num / np.maximum(den, 1e-6), a)
         t = FEED.tape('B', a, f, None).astype(float) if alpha is None else _cctv_no_tear(a)
+    elif Lk.get('tape'):                                           # HOME BASE 10 12/12: the same tape in colour (by day)
+        if alpha is not None:
+            w = alpha[..., None]; num = a * w; den = w.copy()
+            for s in (1,): num[:, s:] += a[:, :-s] * w[:, :-s] * 0.5; num[:, :-s] += a[:, s:] * w[:, s:] * 0.5; den[:, s:] += w[:, :-s] * 0.5; den[:, :-s] += w[:, s:] * 0.5
+            a = np.where(den > 0, num / np.maximum(den, 1e-6), a)
+        t = FEED.tape(Lk['tape'], a, f, None).astype(float) if alpha is None else _vhs_no_tear(a, Lk['tape'])
+        t[1::2] *= 0.93   # the interlace, fainter than the night's (rule 597(f): a tape, day or night); every layer sits on the plate's line parity
     else:
         t = a
     H, W = t.shape[:2]; step = 256.0 / Lk['levels']
@@ -614,6 +655,24 @@ def _cctv_no_tear(a):
     Y = 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
     Y = np.clip((Y - 6) * 1.25 + 8, 0, 255); Y[1::2] *= 0.86
     return np.stack([Y * 0.86, Y * 1.0, Y * 0.84], -1)
+
+
+def _vhs_no_tear(a, scene='A'):
+    """HOME BASE 10 12/12: the feeds' colour tape on a layer (scene A's grade, line for line with tools/bohemia_ui_the_first_minute_feeds.py
+    tape()), but for its tear (the plate carries the picture's foot): the luma soft across, the colour smeared right and washed"""
+    import numpy as np
+    Y = 0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]
+    I = 0.596 * a[..., 0] - 0.274 * a[..., 1] - 0.322 * a[..., 2]
+    Q = 0.211 * a[..., 0] - 0.523 * a[..., 1] + 0.312 * a[..., 2]
+    def hb(x, k):
+        o = x.copy(); n = 1
+        for s in range(1, k + 1): o[:, s:] += x[:, :-s]; o[:, :-s] += x[:, s:]; n += 2
+        return o / n
+    Y = 0.6 * Y + 0.4 * hb(Y, 1); I = np.roll(hb(I, 3), 2, axis=1); Q = np.roll(hb(Q, 4), 2, axis=1)
+    sat = 0.8 if scene == 'A' else 0.7; I *= sat; Q *= sat
+    o = np.stack([Y + 0.956 * I + 0.621 * Q, Y - 0.272 * I - 0.647 * Q, Y - 1.106 * I + 1.703 * Q], -1)
+    o *= (1.04, 1.0, 0.9) if scene == 'A' else (0.92, 0.98, 1.08)
+    return np.clip(o * 0.92 + 9, 0, 255)
 
 
 def _cut(pid, st, cn, sh, ln, E0, look, outdir, k=1.0):
@@ -825,6 +884,7 @@ def post_hi(look='act1'):
     import numpy as np
     from PIL import Image
     M = json.load(open(os.path.join(OUT, 'manifest.json'))); kind = 'block'
+    if DAY: return post_hi_day(M, kind)   # HOME BASE 10: the day's pictures beside the night's, never over them
     for d in ('plates_hi', 'near_hi'): os.makedirs(os.path.join(OUT, d), exist_ok=True)
     for sh in HI_SIZES:
         for f in range(3):
@@ -844,14 +904,40 @@ def post_hi(look='act1'):
     print('  post_hi', M['hi']['sizes'], 'scale', M['hi']['scale'])
 
 
+def post_hi_day(M, kind='block'):
+    """HOME BASE 10 12/12 (rule 611(c)): the one camera by day (BOHEMIA_HOME_DAY=1's renders) baked with the look 'day' into
+    plates_hi_day/ and near_hi_day/, said in the manifest's hi.day; the night's own pictures and hi keys untouched"""
+    import numpy as np
+    from PIL import Image
+    look = 'day'
+    for d in ('plates_hi_day', 'near_hi_day'): os.makedirs(os.path.join(OUT, d), exist_ok=True)
+    for sh in HI_SIZES:
+        for f in range(3):
+            a = np.asarray(Image.open(os.path.join(RAW, 'plate_%s_cam1_%s_%d.png' % (kind, sh, f))).convert('RGB'))
+            Image.fromarray(medium(a, f, look)).save(os.path.join(OUT, 'plates_hi_day', '%s_cam1_%s_%d.png' % (kind, sh, f)), optimize=True)
+        E0 = np.asarray(Image.open(os.path.join(RAW, 'empty_cam1_%s.png' % sh)).convert('RGBA'))[..., 3] / 255.0
+        for f in range(3):
+            L = np.asarray(Image.open(os.path.join(RAW, 'near_cam1_%s_%d.png' % (sh, f))).convert('RGBA')); al = L[..., 3] / 255.0
+            al = np.where(al > 0.95, al, np.clip(al - E0 - 0.04, 0, 1)); al = np.where(al > 0.12, al, 0.0)
+            q = medium(L[..., :3] * al[..., None], f, look, alpha=al)
+            o = np.zeros(L.shape[:2] + (4,), np.uint8); o[..., :3] = q; o[..., 3] = np.where(al > 0.5, 255, (al > 0.12) * 150)
+            Image.fromarray(o).save(os.path.join(OUT, 'near_hi_day', 'cam1_%s_%d.png' % (sh, f)), optimize=True)
+    D = M['hi'].setdefault('day', {}); D.update(plates='plates_hi_day', near='near_hi_day', look=look, note=LOOKS[look]['note'])
+    with open(os.path.join(OUT, 'manifest.json'), 'w') as fh: json.dump(M, fh, indent=1)
+    print('  post_hi day', HI_SIZES)
+
+
 def post_hi_pieces(pids, look='act1'):
     """HIS BUILDINGS AT THE LOADING SCREEN'S SIZE (HOME BASE 6 11/28, rule 496(d): 'as good looking as loading screens... more pixels'):
     the pieces rendered with BOHEMIA_HOME_HI=1 (the one camera, 432 x 768 and 768 x 432) baked by the same _cut into pieces_hi/, their
     pictures and xy at that size in the manifest's hi.pieces (the screen draws them one to one, never scaled up)"""
     import numpy as np
     from PIL import Image
-    mp = os.path.join(OUT, 'manifest.json'); M = json.load(open(mp)); os.makedirs(os.path.join(OUT, 'pieces_hi'), exist_ok=True)
-    H = M.setdefault('hi', {}); P = H.setdefault('pieces', {}); H['pieces_dir'] = 'pieces_hi'
+    mp = os.path.join(OUT, 'manifest.json'); M = json.load(open(mp))
+    H = M.setdefault('hi', {}); odir = 'pieces_hi'
+    if DAY:   # HOME BASE 10 12/12: the day's pieces in their own folder and the manifest's hi.day.pieces
+        look = 'day'; odir = 'pieces_hi_day'; H = H.setdefault('day', {})
+    os.makedirs(os.path.join(OUT, odir), exist_ok=True); P = H.setdefault('pieces', {}); H['pieces_dir'] = odir
     E0 = {sh: np.asarray(Image.open(os.path.join(RAW, 'empty_cam1_%s.png' % sh)).convert('RGBA'))[..., 3] / 255.0 for sh in HI_SIZES}
     for pid in pids:
         pj = json.load(open(os.path.join(RAW, 'piece_%s.json' % pid))); ent = dict(states={})
@@ -859,10 +945,10 @@ def post_hi_pieces(pids, look='act1'):
             ent['states'][st] = dict(pics={})
             for sh in HI_SIZES:
                 for ln in pj['lots']:
-                    pics, xy = _cut(pid, st, 1, sh, ln, E0[sh], look, 'pieces_hi', HI_SIZES['tall'][0] / float(PS1_SIZES['tall'][0]))
+                    pics, xy = _cut(pid, st, 1, sh, ln, E0[sh], look, odir, HI_SIZES['tall'][0] / float(PS1_SIZES['tall'][0]))
                     if pics: ent['states'][st]['pics']['1_%s_%d' % (sh, ln)] = dict(pictures=pics, xy=xy)
         P[pid] = ent; print('  post_hi_pieces', pid, {k: len(v['pics']) for k, v in ent['states'].items()}, flush=True)
-    H['note'] = ('his one camera at the loading screen\'s size (11/28, ask row 789); the pieces in hi.pieces are made at that size and drawn '
+    if not DAY: H['note'] = ('his one camera at the loading screen\'s size (11/28, ask row 789); the pieces in hi.pieces are made at that size and drawn '
                  'one to one (HOME BASE 6, rule 496(d)); a piece not in it is the PS1 one scaled')
     with open(mp, 'w') as fh: json.dump(M, fh, indent=1)
 

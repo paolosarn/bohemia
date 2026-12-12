@@ -3296,10 +3296,16 @@
     if (!S.lair) S.lair = {}; var Q = S.lair[r.n]; if (Q && Q.paid != null) return Q;
     var G = r.lair || {}, haul = G.haul | 0;
     Q = S.lair[r.n] = { paid: 0, day: day(), draft: true };
-    if (haul > 0) { try { BohemiaPurse.credit(purseGet(), 'electricity', haul, String(G.word || 'his hoard').toLowerCase(), 'boss-lair:' + r.n, day()); Q.paid = haul; }
+    /* HOME BASE 10 12/12 (VAMILY rule 568: 'Any bonuses, go to my settlement'): with a place of his own the hoard goes HOME, a crate at his
+       gate he takes into the purse when he gets there (BohemiaHomeMap.hoard, records/BOHEMIA_HOME_BASE_TEN_A_PLACE_WORTH_GOING_HOME_TO_12_12_26.md);
+       with none yet there is nothing to land in, and it is paid on the spot as before */
+    var HMh = root.BohemiaHomeMap, home = null;
+    if (haul > 0 && HMh && HMh.hoard) { try { home = HMh.hoard({ id: 'boss-lair:' + r.n, from: r.name || r.n, word: G.word || 'HIS HOARD', batteries: haul, day: day() }); } catch (e) { home = null; } }
+    if (home && home.ok) { Q.paid = haul; Q.home = true; }
+    else if (haul > 0) { try { BohemiaPurse.credit(purseGet(), 'electricity', haul, String(G.word || 'his hoard').toLowerCase(), 'boss-lair:' + r.n, day()); Q.paid = haul; }
       catch (e) { Q.paid = 0; Q.err = String(e && e.message || e); } }
-    Q.said = Q.paid > 0 ? fill(G.card || '{WORD}: +{haul} BATTERIES', { WORD: G.word || 'HIS HOARD', haul: Q.paid }) : (G.card_none || null);   /* never '+0 BATTERIES' */
-    save(); LAST.lairFell = { n: r.n, paid: Q.paid, said: Q.said, at: Date.now() };
+    Q.said = Q.paid > 0 ? fill(Q.home ? (G.card_home || '{WORD}: {haul} BATTERIES, AT YOUR PLACE') : (G.card || '{WORD}: +{haul} BATTERIES'), { WORD: G.word || 'HIS HOARD', haul: Q.paid }) : (G.card_none || null);   /* never '+0 BATTERIES' */
+    save(); LAST.lairFell = { n: r.n, paid: Q.paid, said: Q.said, home: !!Q.home, at: Date.now() };
     return Q;
   }
   root.BohemiaBosses = {

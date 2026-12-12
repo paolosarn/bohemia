@@ -11768,6 +11768,14 @@ GATES = [
      "the one table; no Battle Brothers name on his screen; on the demo SETTINGS' test door starts the war, a siege nearest him is drawn, its "
      "town's screen is UNDER SIEGE at Battle Brothers' prices, its board asks for the war first, taking it picks his side, it turns, the last "
      "fight ends it. about 2 min", True),
+    ('HOME BASE TEN, A PLACE WORTH GOING HOME TO', ['node', 'gates/home_base_ten_a_place_worth_going_home_to_gate.js'],
+     "HOME BASE 10 gate, 12/12, VAMILY rule 611 (PAOLO 12/12: 'The settlement building is so ass... When the people are on screen they still have color "
+     "on them... night vision at night, maybe regular vision during the day... things that I can get upgraded over time'), 568, 566(b), 584(c); research "
+     "records/BOHEMIA_HOME_BASE_TEN_A_PLACE_WORTH_GOING_HOME_TO_12_12_26.md. S1 five things in three ranks over the 100-battery floor; S2 the engine's ranks "
+     "(pay, wait, stand, story); S3 the storehouse; S4 the hoard home (lairFell), the visit line; S5 the people tinted in the pixels, never ctx.filter (iPhone "
+     "Safari ignores it); S6 the day footage on the disk. ON THE DEMO upright, real taps: L1 night is infrared where the people stand, L1b the check bites with "
+     "the tint off; L2 day draws the sun's plate and pieces and the ranks' lamps; L3 the hoard's TAKE IT into the purse; L4 a rank bought on the yard; L5 the "
+     "shed's DROP IT OFF and TAKE. About 5 minutes", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

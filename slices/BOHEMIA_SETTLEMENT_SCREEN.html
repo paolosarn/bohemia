@@ -1762,7 +1762,7 @@ function woundedList(){
   });
 }
 function clinicPrice(w){
-  var crowns = 20 * 1 * traitMult().buy * w.days * (1 + (w.level - 1) * 0.2);
+  var crowns = 20 * 1 * traitMult().buy * w.days * (1 + (w.level - 1) * 0.2) * (typeof homeHealMult === 'function' ? homeHealMult() : 1);   /* HOME BASE 10: the sick bay's rank at his place */
   return Math.max(1, Math.round(crowns / 10));
 }
 /* the bar's rumours live in a data file QUESTS and WORLD feed (records/target/settlement_rumours.json);
@@ -2666,8 +2666,13 @@ function homeThingSheet(k){
   line = line.replace(/\+1 food a day/, '+1 food and water a day');   /* rule 209: food and water are one count (the tank's line read 'food') */
   var t0 = performance.now(), cool = t.kind === 'build' && t.done && row && row.cool ? homeCoolSheet(row.cool, k, t0) : null;   /* __THE_COOL_PLACE__ (HOME BASE 9, rule 535(b)) */
   if(cool) line = S.homeCoolSay || (line + ' ' + cool.say); S.homeCoolSay = null;
-  body.appendChild(speak('build', line));
+  var rsay2 = S.homeRankSay; S.homeRankSay = null; try{ var HMs2 = homeHM(); if(HMs2 && HMs2.rankSeen) HMs2.rankSeen(); }catch(e){}   /* HOME BASE 10 (rule 611) */
+  var rid = t.kind === 'build' && t.done && homeRank(t.id) ? t.id : null, rnm2 = rid ? homeRankName(rid) : null;
+  if(rid === 'roof' && homeHealMult() < 1) line += ' ' + homeFill(homeRankWords().ward || '{what}: healing here costs {p}%', {what: rnm2 || 'the roof', p: Math.round(homeHealMult() * 100)}) + '.';
+  body.appendChild(speak('build', rsay2 || ((rnm2 ? rnm2.charAt(0) + rnm2.slice(1).toLowerCase() + '. ' : '') + line)));
   var acts = document.createElement('div'); acts.className = 'acts'; body.appendChild(acts);
+  if(rid){ var t1 = performance.now(), g2 = function(fn){ return function(){ if(performance.now() - t1 < 450) return; fn(); }; }, re2 = function(){ homeThingSheet(k); };
+    homeRankRow(acts, rid, g2, re2); if(rid === 'shed') homeStoreRows(acts, g2, re2); }   /* the next rank; the shed is the storehouse (584(c)) */
   var bm = act('BUILD MORE', 'the plan, what goes up', function(){ if(performance.now() - t0 < 450) return; openB('build'); }); bm.dataset.home = 'more'; acts.appendChild(bm);
   if(t.kind === 'build' && HF.on){ var cl = act('CLEAR ' + (t.lot + 1), 'it comes down, nothing back', function(){ if(performance.now() - t0 < 450) return; homeClear(t.lot); hide(); try{ homeDoors(); }catch(e){} }); cl.dataset.home = 'clear'; acts.appendChild(cl); }   /* __HIS_CAMERAS_AS_PROMISED__: the desk's CLEAR, on the thing itself (the feed picks no lot) */   /* the desk is one tap from any of his things; never the tap that opened this (measured 11/10 sideways: the sheet came up under the thumb and the same tap's click pressed BUILD MORE) */
   if(cool) cool.acts.forEach(function(b){ acts.appendChild(b); });
@@ -2830,19 +2835,22 @@ function homeClimb(name){ try{ var c = JSON.parse(localStorage.getItem('bohemia.
 function homePlaceSheet(k, t){
   var body = document.getElementById('sbody'); body.textContent = ''; var W = homeWords(), HM = homeHM(), acts = document.createElement('div'); acts.className = 'acts';
   var t0 = performance.now(), guard = function(fn){ return function(){ if(performance.now() - t0 < 450) return; fn(); }; };
+  var rsay = S.homeRankSay; S.homeRankSay = null; try{ var HMs = homeHM(); if(HMs && HMs.rankSeen) HMs.rankSeen(); }catch(e){}   /* HOME BASE 10: what a rank button just did is said once; a finished rank, seen */
+  var rnm = homeRankName(t.id), rpre = function(l){ return rsay || ((rnm ? rnm.charAt(0) + rnm.slice(1).toLowerCase() + '. ' : '') + (l || '')); };
   if(!t.done){ body.appendChild(speak('build', 'We build it tonight, and it stands tomorrow.')); }
-  else if(t.id === 'yard'){ body.appendChild(speak('build', W.yard || '')); if(innerWidth > innerHeight || HF.on) acts.className = 'acts two';   /* __THE_STATION__: upright too, under the zoomed yard */   /* __HIS_PLACE_SEEN_AS_HE_WILL_SEE_IT__: on its side his men in two columns, so the camera keeps glass to show the yard */
+  else if(t.id === 'yard'){ body.appendChild(speak('build', rpre(W.yard))); if(innerWidth > innerHeight || HF.on) acts.className = 'acts two';   /* __THE_STATION__: upright too, under the zoomed yard */   /* __HIS_PLACE_SEEN_AS_HE_WILL_SEE_IT__: on its side his men in two columns, so the camera keeps glass to show the yard */
     var tr = (S.home && S.home.trained) || {};
     shopCrew().forEach(function(m){ var on = tr[m.name] && tr[m.name].left > 0, lv = homeClimb(m.name), cost = window.parent.BohemiaHome ? window.parent.BohemiaHome.trainCost(lv) : 2;
-      var b = act(String(m.name).toUpperCase(), on ? homeFill(W.trained, {n: tr[m.name].left}) : moneyWord(cost) + '  ' + (W.train || ''), guard(function(){
+      var ye = (homeRank('yard') || {}).eff || {}, trw = ye.mult ? '+' + Math.round((ye.mult - 1) * 100) + '% XP, ' + (ye.fights | 0) + ' FIGHTS' : (W.train || '');   /* HOME BASE 10: the yard's rank */
+      var b = act(String(m.name).toUpperCase(), on ? homeFill(W.trained, {n: tr[m.name].left}) : moneyWord(cost) + '  ' + trw, guard(function(){
         if(bats() < cost) return homePlaceSheet(k, t);
         var r = HM && HM.train(m.name); if(!r) return;
         P.debit(S.purse, 'electricity', cost, 'train:' + m.name, S.place.name, buildDay()); shelf();
         window.__HOME_TRAINED = { name: m.name, cost: cost, left: r.left, mult: r.mult }; homeUsed('yard', 8000); homeRefresh(); homePlaceSheet(k, homeThingsHere().filter(function(x){ return x.key === k; })[0] || t); }), on || bats() < cost);
       b.dataset.train = m.name; acts.appendChild(b); }); }
-  else if(t.id === 'forge'){ body.appendChild(speak('build', W.forge || ''));
+  else if(t.id === 'forge'){ body.appendChild(speak('build', rpre(W.forge)));
     var F = (S.home.placeRows || {}).forge || {}, sp = homeSupplies(), short = Object.keys(F.takes || {}).some(function(g){ return (sp[g] | 0) < (F.takes[g] | 0); });
-    var pb = act(W.press || 'PRESS', homeGoodsWords(F.takes) + ' → ' + homeGoodsWords(F.makes), guard(function(){ var r = HM && HM.press(); if(!r || !r.ok) return; window.__HOME_PRESS = r; homeUsed('forge', 8000); homeRefresh(); homePlaceSheet(k, t); }), short);
+    var pb = act(W.press || 'PRESS', homeGoodsWords(F.takes) + ' → ' + homeGoodsWords(((homeRank('forge') || {}).eff || {}).makes || F.makes), guard(function(){ var r = HM && HM.press(); if(!r || !r.ok) return; window.__HOME_PRESS = r; homeUsed('forge', 8000); homeRefresh(); homePlaceSheet(k, t); }), short);
     pb.dataset.press = '1'; acts.appendChild(pb);
     homeCartRows(acts, k, t, guard); }   /* __THE_STAFF_PUSH_A_CART__ (STAFF 2, rule 471(d)): the camp's carts welded up here */
   else if(t.id === 'grinder'){   /* __THE_GRINDER__ (HOME BASE 3, rule 469): one line in a mouth, one button; nothing else is explained (466(c)) */
@@ -2853,8 +2861,9 @@ function homePlaceSheet(k, t){
       window.__HOME_GRIND = r; S.homeGround = r.food; try{ sfx('pickup', view.night ? NIGHT_TRIM : null); }catch(e){} homeUsed('grinder', 8000, (G && G.dead) | 0); homeRefresh(); homePlaceSheet(k, t); }), none);
     gb.dataset.grind = '1'; acts.appendChild(gb); }
   else if(t.id === 'lookout'){ var w = HM && HM.watch ? HM.watch() : null;
-    body.appendChild(speak('build', w && !w.none ? homeFill(W.saw, {who: w.who, n: w.d, dir: w.dir}) : homeFill(W.none, {n: (w && w.reach) || 10}))); }
+    body.appendChild(speak('build', rpre(w && !w.none ? homeFill(W.saw, {who: w.who, n: w.d, dir: w.dir}) : homeFill(W.none, {n: (w && w.reach) || 10})))); }
   body.appendChild(acts);
+  if(t.done) homeRankRow(acts, t.id, guard, function(){ homePlaceSheet(k, homeThingsHere().filter(function(x){ return x.key === k; })[0] || t); });   /* HOME BASE 10 (rule 611) */
   var bm = act('BUILD MORE', 'the plan, what goes up', guard(function(){ openB('build'); })); bm.dataset.home = 'more'; acts.appendChild(bm);
   window.__HOME_THING = { key: k, name: t.name, kind: 'place', id: t.id, done: t.done };
   show();
@@ -2880,6 +2889,53 @@ function homeCartRows(acts, k, t, guard){
     b.dataset.cart = id; b.dataset.cartNow = c.id; acts.appendChild(b); });
 }
 /* ==== /__THE_STAFF_PUSH_A_CART__ ==== */
+/* ==== __HIS_PLACE_GROWS__ (HOME BASE 10 12/12, VAMILY rule 611: 'things that I can get upgraded over time'; 584(c) the storehouse; 568
+   the hoard; research records/BOHEMIA_HOME_BASE_TEN_A_PLACE_WORTH_GOING_HOME_TO_12_12_26.md). On the sheet of the yard, the forge, the
+   lookout, the shed and the roof: one row, the next rank (its name, its batteries, its days, what it does), or GOING UP and the days
+   left, or AS BIG AS IT GETS. The shed's sheet is the storehouse: DROP IT OFF (the stash in, what he wears and the meat stay) and TAKE.
+   The rules are the engine's (BohemiaHome.rank*, store*), the purse and the save the map's (BohemiaHomeMap.rankUp, storeDrop, storeTake);
+   this draws them, and the camera shows each rank where it stands (homeFeedRanks). Words draft:true, records/target/bb/home_base.json ranks. ==== */
+function homeRank(id){ var R = S.home && S.home.ranks; return R && R[id] ? R[id] : null; }
+function homeRankWords(){ return (S.home && S.home.rankWords) || {}; }
+function homeRankName(id){ var o = homeRank(id); return o && o.stands && o.rank > 1 ? o.name : null; }
+function homeRankRow(acts, id, guard, reopen){ var o = homeRank(id); if(!o || !o.stands) return null; var W = homeRankWords(), HM = homeHM(), b;
+  if(o.up){ b = act(String(o.up.name), homeFill(W.going || 'GOING UP · {d} DAYS', {d: Math.max(1, o.up.left)}), function(){}, true); b.dataset.rank = 'going'; }
+  else if(!o.next){ b = act(String(o.name), W.top || 'AS BIG AS IT GETS', function(){}, true); b.dataset.rank = 'top'; }
+  else { var nx = o.next, short = bats() < nx.cost;
+    b = act(homeFill(W.up || 'MAKE IT {WHAT}', {what: nx.name}), homeFill(W.up_sub || '{n} BATTERIES · {d} DAYS · {line}', {n: nx.cost, d: nx.days, line: nx.line}), guard(function(){
+      if(bats() < nx.cost){ S.homeRankSay = homeFill(W.short, {n: nx.cost}); return reopen(); }
+      var r = HM && HM.rankUp ? HM.rankUp(id, bats()) : null; if(!r || !r.ok){ S.homeRankSay = homeFill(W.short, {n: nx.cost}); return reopen(); }
+      P.debit(S.purse, 'electricity', r.cost, 'his place: ' + String(r.name).toLowerCase(), S.place.name, buildDay()); post('homeRank', { id: id, to: r.to, cost: r.cost });   /* the screen is the purse's writer while open (the map takes its count from this post) */
+      window.__HOME_RANK_BOUGHT = { id: id, to: r.to, cost: r.cost, ready: r.ready, at: Date.now() };
+      S.homeRankSay = homeFill(W.paid, {d: nx.days}); try{ sfx('equip', view.night ? NIGHT_TRIM : null); }catch(e){}
+      shelf(); homeRefresh(); HF.dirty = true; reopen(); }), short);
+    b.dataset.rank = 'up'; if(short) b.dataset.short = '1'; }
+  b.classList.add('hrank'); b.dataset.rankId = id; b.dataset.rankNow = o.rank; acts.appendChild(b); return b; }
+function homeStoreKeep(it){ return !!(it && (it.kind === 'meat' || it.kind === 'dog' || it.dog || it.worn)); }
+function homeStoreRows(acts, guard, reopen){ var st = S.home && S.home.store; if(!st || !st.stands) return null; var W = homeRankWords();
+  var can = (S.stash || []).filter(function(it){ return it && !homeStoreKeep(it); }).length;
+  var d = act(W.drop || 'DROP IT OFF', homeFill(W.store || 'IN THE SHED: {n} OF {of}', {n: st.held.length, of: st.of}), guard(function(){ homeStoreDropNow(); reopen(); }), !can || !st.room);
+  d.dataset.store = 'drop'; acts.appendChild(d);
+  var seen = {}, rows = []; st.held.forEach(function(it, i){ var nm = String(it.name || 'a thing'); if(seen[nm] != null){ rows[seen[nm]].n++; return; } seen[nm] = rows.length; rows.push({ name: nm, i: i, n: 1 }); });
+  var full = (S.stash || []).length >= BAG_SLOTS;
+  rows.slice(0, 5).forEach(function(r){ var b = act(r.name.toUpperCase() + (r.n > 1 ? '  x' + r.n : ''), full ? (W.stash_full || 'THE STASH IS FULL') : (W.take_one || 'TAKE'), guard(function(){ homeStoreTakeNow(r.i); reopen(); }), full);
+    b.dataset.store = 'take'; acts.appendChild(b); });
+  return { n: st.held.length, of: st.of, can: can }; }
+function homeStoreDropNow(){ var HM = homeHM(), W = homeRankWords(); bagLoad(); var r = HM && HM.storeDrop ? HM.storeDrop((S.stash || []).slice()) : null;
+  if(r && r.ok){ S.stash = r.bag; bagSave(); try{ shelf(); }catch(e){} homeRefresh(); S.homeRankSay = homeFill(W.dropped, {n: r.n}); window.__HOME_DROPPED = { n: r.n, at: Date.now() }; HF.dirty = true;
+    try{ sfx('pickup', view.night ? NIGHT_TRIM : null); }catch(e){} return r; }
+  S.homeRankSay = r && r.why === 'FULL' ? W.store_full : W.nothing_drop; return r; }
+function homeStoreTakeNow(i){ var HM = homeHM(); bagLoad(); if((S.stash || []).length >= BAG_SLOTS) return null; var r = HM && HM.storeTake ? HM.storeTake(i, BAG_SLOTS - S.stash.length) : null;
+  if(r && r.ok){ S.stash.push(r.item); bagSave(); try{ shelf(); }catch(e){} homeRefresh(); window.__HOME_TOOK = { id: r.item && r.item.id, at: Date.now() }; } return r; }
+/* the roof's rank at his place: what healing costs here (Battle Brothers' Surgeon); 1 anywhere else */
+function homeHealMult(){ try{ if(!(S.home && S.home.planted && VAR && VAR.bare)) return 1; var o = S.home.ranks && S.home.ranks.roof; return o && o.stands && o.eff && +o.eff.heal > 0 ? +o.eff.heal : 1; }catch(e){ return 1; } }
+/* the glass's DROP IT OFF (the map's best man, slices/bohemia_your_place.js) asks the screen that holds the stash; the map's TAKE IT asks it to read again */
+window.addEventListener('message', function(e){ var d = e.data || {};
+  if(d.type === 'BOHEMIA_HOME_DROP'){ if(!(S.home && S.home.planted)) return; homeRefresh(); var r = homeStoreDropNow(); window.__HOME_GLASS_DROP = { ok: !!(r && r.ok), n: r && r.n, at: Date.now() }; try{ heard(S.homeRankSay || ''); }catch(er){} S.homeRankSay = null; }
+  else if(d.type === 'BOHEMIA_HOME_TAKE'){ if(!(S.home && S.home.planted)) return; var HM = homeHM(), r = HM && HM.hoardTake ? HM.hoardTake(true) : null; if(!r || !r.ok) return;
+    P.credit(S.purse, 'electricity', r.batteries, 'the hoard, home: ' + r.from.join(', ').toLowerCase(), S.place.name, buildDay()); shelf(); post('homeHoard', { n: r.batteries });
+    homeRefresh(); HF.dirty = true; try{ sfx('pickup', view.night ? NIGHT_TRIM : null); }catch(er){} try{ heard(homeFill(homeRankWords().took, {n: r.batteries})); }catch(er){} window.__HOME_HOARD_IN = { n: r.batteries, at: Date.now() }; } });
+/* ==== /__HIS_PLACE_GROWS__ ==== */
 /* __THE_GRINDER__: what goes in and what comes out, on the button: '2 BODIES → 52 FOOD' (a kill's meat in kilos) */
 function homeGrindWords(G){ var a = [];
   if(G.dead) a.push(G.dead + (G.dead === 1 ? ' BODY' : ' BODIES'));
@@ -3056,17 +3112,48 @@ function homeFeedPeople(){ var F = (VAR && VAR.folk) || [], M = HF.M, sh = HF.fi
    whole, every person through a colour filter, sixty times a second, for a picture that changes six times). ==== */
 var HST = { on: false, k: null, R: null, V: null, moving: false, was: false, box: null, n: null, last: 0 };
 var HFG = typeof WeakMap === 'function' ? new WeakMap() : null;   /* a person in the footage's grade, made once per size (the canvas filter is the dear part) */
-function hfGraded(im, k){ var w = Math.max(1, Math.round((im.naturalWidth || im.width) * k)), h = Math.max(1, Math.round((im.naturalHeight || im.height) * k)), key = w + 'x' + h;
+/* HOME BASE 10 12/12 (VAMILY rule 611(c), Paolo 12/12: 'When the people are on screen they still have color on them... night vision at
+   night, maybe regular vision during the day'). MEASURED: every person was tinted with the canvas `filter` property, which iPhone Safari
+   ignores (caniuse: unsupported to iOS 17.7, disabled by default 18.0 to 26.3): on his phone the men were drawn in their full clothes
+   over the green footage, while every lane's Chrome showed them green. The grade is now done in the pixels, once per picture and size:
+   by night the camera's infrared (luma only, pale, the footage's own green), by day the same colour tape the day footage was baked
+   through (tools/bohemia_home_settlement_pipeline_11_3_26.py _vhs_no_tear: the luma soft, the colour washed to 0.8, warm). */
+function hfNight(){ var n = !!view.night; try{ var M = window.parent; if(M && M !== window && typeof M.isNight === 'function') n = !!M.isNight(); }catch(e){}   /* the map's own clock (a town's open message carries the minute, never the night): dusk turns his camera to infrared while he watches */
+  return n || !hfDayPics(); }   /* no day pictures on the disk: the footage stays the night's, and so do the people */
+function hfDayPics(){ var H = hfHi(); return H && H.day && H.day.plates ? H.day : null; }
+var HF_GRADE_OFF = false;   /* the gate's proof only: the tint switched off, as his phone drew it before (a canvas filter Safari ignored) */
+window.__HOME_GRADE_OFF = function(v){ HF_GRADE_OFF = !!v; HFL = typeof WeakMap === 'function' ? new WeakMap() : null; HFG = typeof WeakMap === 'function' ? new WeakMap() : null; HF.dirty = true; return HF_GRADE_OFF; };
+function hfGradePx(c, mode, lift){ var x = c.getContext('2d'), w = c.width, h = c.height; if(!w || !h || HF_GRADE_OFF) return c; var D;
+  try{ D = x.getImageData(0, 0, w, h); }catch(e){ return c; }
+  var a = D.data, n = a.length, L = lift == null ? 1 : lift;
+  if(mode === 'ir'){ for(var i = 0; i < n; i += 4){ if(!a[i + 3]) continue; var Y = (0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2]) * L; Y = Y < 0 ? 0 : Y > 255 ? 255 : Y;
+      a[i] = Y * 0.86; a[i + 1] = Y; a[i + 2] = Y * 0.84; } }
+  else { for(var j = 0; j < n; j += 4){ if(!a[j + 3]) continue; var r = a[j], g = a[j + 1], b = a[j + 2], Y2 = 0.299 * r + 0.587 * g + 0.114 * b, I = (0.596 * r - 0.274 * g - 0.322 * b) * 0.8, Q = (0.211 * r - 0.523 * g + 0.312 * b) * 0.8;
+      var R = (Y2 + 0.956 * I + 0.621 * Q) * 1.04, G = (Y2 - 0.272 * I - 0.647 * Q), B2 = (Y2 - 1.106 * I + 1.703 * Q) * 0.9;
+      a[j] = R * 0.92 + 9; a[j + 1] = G * 0.92 + 9; a[j + 2] = B2 * 0.92 + 9; } }
+  x.putImageData(D, 0, 0); return c; }
+window.__HOME_GRADE_IN_PIXELS = true;   /* read hook: the people's tint is the pixels', never the canvas filter's */
+/* read hook for the gate: the light the camera sees by, and by night how many pixels of the frame carry any colour off the infrared */
+window.__HOME_LIGHT = function(){ var o = { night: hfNight(), dayPics: !!hfDayPics(), plate: HF.plateSrc || null, irPasses: HF.irPasses | 0, irMs: +(HF.irMs || 0).toFixed(1), dayPieces: (HF.drawn && HF.drawn.dayPieces) | 0 };
+  /* where the people stand (their boxes on the frame): how many pixels carry colour the infrared cannot (red or blue over green: skin, a red shirt, blue jeans; the night plate's own dither never does), and by day how many carry any */
+  if(HF.src && HF.src.width && HF.drawn){ try{ var K = HF.srcK || 1, W = HF.src.width, Hh = HF.src.height, off = 0, n = 0, sat = 0;
+    (HF.drawn.feet || []).concat(HF.drawn.walkers || []).forEach(function(f){ var h = f.h || 10, x0 = Math.max(0, Math.round((f.x - h * .3) * K)), x1 = Math.min(W, Math.round((f.x + h * .3) * K)), y0 = Math.max(0, Math.round((f.y - h) * K)), y1 = Math.min(Hh, Math.round(f.y * K));
+      if(x1 <= x0 || y1 <= y0) return; var d = HF.sx.getImageData(x0, y0, x1 - x0, y1 - y0).data;
+      for(var i = 0; i < d.length; i += 4){ n++; var g = d[i + 1]; if(d[i] - g > 10 || d[i + 2] - g > 10) off++; var mx = Math.max(d[i], g, d[i + 2]), mn = Math.min(d[i], g, d[i + 2]); if(mx - mn > 24) sat++; } });
+    o.peoplePx = n; o.offTint = off; o.colourful = sat; }catch(e){ o.err = String(e.message || e); } }
+  return o; };
+function hfGraded(im, k){ var w = Math.max(1, Math.round((im.naturalWidth || im.width) * k)), h = Math.max(1, Math.round((im.naturalHeight || im.height) * k)), md = hfNight() ? 'ir' : 'day', key = w + 'x' + h + md;
   var m = HFG && HFG.get(im); if(m && m[key]) return m[key];
-  var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'); x.imageSmoothingEnabled = false; x.filter = HF_GRADE; x.drawImage(im, 0, 0, w, h);
+  var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false; x.drawImage(im, 0, 0, w, h); hfGradePx(c, md, md === 'ir' ? 0.8 : 1);
   if(HFG){ if(!m){ m = {}; HFG.set(im, m); } m[key] = c; } return c; }
 /* a person on the footage: his picture (or a cell of an idle sheet) at a size, IR-pale, and a one-pixel dark edge round him; made once */
 var HF_LIT = 'grayscale(.92) sepia(.28) hue-rotate(52deg) saturate(.7) contrast(1.18) brightness(1.06)', HFL = typeof WeakMap === 'function' ? new WeakMap() : null;
-function hfLit(im, sx, sy, sw, sh, z){ var w = Math.max(1, Math.round(sw * z)), h = Math.max(1, Math.round(sh * z)), key = sx + ',' + sy + ',' + sw + ',' + sh + '@' + w + 'x' + h;
+function hfLit(im, sx, sy, sw, sh, z){ var w = Math.max(1, Math.round(sw * z)), h = Math.max(1, Math.round(sh * z)), md = hfNight() ? 'ir' : 'day', key = sx + ',' + sy + ',' + sw + ',' + sh + '@' + w + 'x' + h + md;
   var m = HFL && HFL.get(im); if(m && m[key]) return m[key];
-  var L = document.createElement('canvas'); L.width = w; L.height = h; var x = L.getContext('2d'); x.imageSmoothingEnabled = false; x.filter = HF_LIT; x.drawImage(im, sx, sy, sw, sh, 0, 0, w, h);
+  var L = document.createElement('canvas'); L.width = w; L.height = h; var x = L.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false; x.drawImage(im, sx, sy, sw, sh, 0, 0, w, h);
+  hfGradePx(L, md, md === 'ir' ? 1.12 : 1);   /* HOME BASE 10: IR-pale by night (a person reads paler than the ground), the day tape by day */
   var E = document.createElement('canvas'); E.width = w + 2; E.height = h + 2; var y = E.getContext('2d'); y.imageSmoothingEnabled = false;
-  [[0, 1], [2, 1], [1, 0], [1, 2]].forEach(function(o){ y.drawImage(L, o[0], o[1]); }); y.globalCompositeOperation = 'source-in'; y.fillStyle = 'rgba(6,9,7,.72)'; y.fillRect(0, 0, w + 2, h + 2);
+  [[0, 1], [2, 1], [1, 0], [1, 2]].forEach(function(o){ y.drawImage(L, o[0], o[1]); }); y.globalCompositeOperation = 'source-in'; y.fillStyle = md === 'ir' ? 'rgba(6,9,7,.72)' : 'rgba(20,16,12,.5)'; y.fillRect(0, 0, w + 2, h + 2);
   var r = { lit: L, edge: E }; if(HFL){ if(!m){ m = {}; HFL.set(im, m); } m[key] = r; } return r; }
 /* __IT_WORKS_WHEN_HE_WORKS_IT__ (HOME BASE 4 11/27, rule 482; rule 479(b), 'you're not being logical'): a piece with a working picture
    (the forge's coals, the grinder's smoke, the pump's water, the yard's bag swinging) showed it all the time, nobody at it. Now it works
@@ -3111,13 +3198,51 @@ var HF_CAM = 1;
 function hfHi(){ var H = HF.M && HF.M.hi; return H && +H.cam === HF.cam && H.scale > 1 ? H : null; }
 /* HIS BUILDINGS AT THE LOADING SCREEN'S SIZE (HOME BASE 6 11/28, rule 496(d)): a piece made at that size (manifest hi.pieces, the pipeline's
    post_hi_pieces) is drawn one to one; one not made yet is the PS1 picture scaled, as before. k: its pixels to one PS1 unit */
-function hfPieceAt(pid, st, key){ var HI = hfHi(), Q = HI && HI.pieces && HI.pieces[pid], E = Q && Q.states[st] && Q.states[st].pics[key];
+function hfPieceAtNight(pid, st, key){ var HI = hfHi(), Q = HI && HI.pieces && HI.pieces[pid], E = Q && Q.states[st] && Q.states[st].pics[key];
+  if(E) return { E: E, dir: (HI.pieces_dir || 'pieces_hi') + '/', k: HI.scale }; var D = HF.M.pieces[pid], E0 = D && D.states[st] && D.states[st].pics[key]; return E0 ? { E: E0, dir: 'pieces/', k: 1 } : null; }
+function hfPieceAt(pid, st, key){ var HI = hfHi(), DY = !hfNight() ? hfDayPics() : null, QD = DY && DY.pieces && DY.pieces[pid], ED = QD && QD.states[st] && QD.states[st].pics[key];
+  if(ED) return { E: ED, dir: (DY.pieces_dir || 'pieces_hi_day') + '/', k: HI.scale, day: true };   /* HOME BASE 10: by day his buildings in the sun */
+  var Q = HI && HI.pieces && HI.pieces[pid], E = Q && Q.states[st] && Q.states[st].pics[key];
   if(E) return { E: E, dir: (HI.pieces_dir || 'pieces_hi') + '/', k: HI.scale };
   var D = HF.M.pieces[pid], E0 = D && D.states[st] && D.states[st].pics[key]; return E0 ? { E: E0, dir: 'pieces/', k: 1 } : null; }
 /* a painted plate or sign (a 3 by 5 letter) at a whole number of the plate's pixels, so no letter breaks at 2.4 (11/28) */
 function hfBlit(g, c, x, y){ var K = HF.srcK || 1; if(K === 1){ g.drawImage(c, x, y); return; } var ks = Math.max(1, Math.round(K)); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false;
   g.drawImage(c, Math.round(x * K + (c.width * (K - ks)) / 2), Math.round(y * K + c.height * (K - ks)), c.width * ks, c.height * ks); g.restore(); }
 function hfPerson(g, gi, gx, gy){ g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(gi.edge, gx - 1, gy - 1); g.drawImage(gi.lit, gx, gy); g.restore(); }
+/* HOME BASE 10 (rule 611): A RANK YOU CAN SEE. Rank II hangs a work lamp on a pole beside the building and stacks crates at its foot;
+   rank III a second lamp on the far side and a pennant on a mast; going up, the site's tape round its ground and the plate GOING UP. By
+   night the lamps bloom white in the infrared, by day they are dark heads on grey poles. At the plate's own pixels. */
+function homeFeedRank(g, t, n, b, DRAWN){ if(!S.home || !S.home.ranks) return; var o = S.home.ranks[t.id]; if(!o || !o.stands) return;
+  if(t.kind === 'build'){ var first = homeThingsHere().filter(function(x){ return x.kind === 'build' && x.id === t.id && x.done; }).sort(function(a, c){ return a.lot - c.lot; })[0]; if(!first || first.key !== t.key) return; }   /* the kind's rank stands on the first of it */
+  var rk = o.rank | 0; if(rk < 2 && !o.up) return;
+  var K = HF.srcK || 1, Gq = homeFeedGround(n), mh = Math.max(9, (b[2] - b[0]) * .22), night = hfNight(), x0, x1, fy;
+  if(Gq && Gq.length > 2){ var fr2 = Gq.slice().sort(function(p, q){ return q[1] - p[1]; }).slice(0, 2).sort(function(p, q){ return p[0] - q[0]; });   /* the plot's two front corners, on its own ground */
+    x0 = fr2[0][0] + 2.5; x1 = fr2[1][0] - 2.5; fy = Math.min(fr2[0][1], fr2[1][1]) - 1.5; }
+  else { x0 = b[0] + (b[2] - b[0]) * .12; x1 = b[2] - (b[2] - b[0]) * .12; fy = b[3] - 2; }
+  var R = function(x, y, w, h, c){ g.fillStyle = c; g.fillRect(Math.round(x * K), Math.round(y * K), Math.max(1, Math.round(w * K)), Math.max(1, Math.round(h * K))); };
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  var lamp = function(px){ var top = fy - mh * 1.7; R(px, top, .7, fy - top, night ? '#a9b3a4' : '#5b5a55'); R(px - 1.2, top - .2, 2.6, 1, night ? '#cfd8c8' : '#3a3936');
+    if(night){ var cx = (px + .1) * K, cy = (top + 1) * K, rr = mh * .9 * K, gr = g.createRadialGradient(cx, cy, 0, cx, cy, rr); gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(.25, 'rgba(235,245,230,.45)'); gr.addColorStop(1, 'rgba(235,245,230,0)'); g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, rr, 0, 7); g.fill();
+      var pool = g.createRadialGradient(px * K, fy * K, 0, px * K, fy * K, mh * 1.1 * K); pool.addColorStop(0, 'rgba(230,240,225,.28)'); pool.addColorStop(1, 'rgba(230,240,225,0)'); g.fillStyle = pool; g.fillRect((px - mh * 1.2) * K, (fy - mh * .5) * K, mh * 2.4 * K, mh * .8 * K); } };
+  var crates = function(px, k){ for(var i = 0; i < k; i++){ var cx2 = px + (i % 3) * 2.3, cy2 = fy - 2 - Math.floor(i / 3) * 2; R(cx2, cy2, 2.1, 2, night ? '#7f8b7b' : '#7a6448'); R(cx2, cy2, 2.1, .5, night ? '#b8c4b2' : '#a38a66'); R(cx2 + .9, cy2, .3, 2, night ? '#3d453b' : '#4b3d2c'); } };
+  var flag = function(px){ var top = fy - mh * 2.4; R(px, top, .5, fy - top, night ? '#8e998a' : '#4d4c48'); g.fillStyle = night ? '#dfe8d8' : '#9b2f22'; g.beginPath(); g.moveTo((px + .5) * K, top * K); g.lineTo((px + 4.5) * K, (top + 1.3) * K); g.lineTo((px + .5) * K, (top + 2.6) * K); g.closePath(); g.fill(); };
+  if(o.up){ var Gp = homeFeedGround(n); if(Gp){ g.restore(); hfTape(g, Gp); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); } }   /* going up: the site's tape round it */
+  if(rk >= 2){ lamp(x1); crates(x0 + 1, rk >= 3 ? 6 : 3); }
+  if(rk >= 3){ lamp(x0); flag(x1 - 4); }
+  g.restore();
+  if(rk >= 2){ var pc = hfPlate(rk === 2 ? 'II' : 'III', 4); hfBlit(g, pc, Math.round(x1 - pc.width / 2), Math.round(fy - mh * 1.7 - pc.height - 1.5)); }   /* its rank on a small plate hung under the lamp's head; going up, the tape says it */
+  DRAWN.ranks = DRAWN.ranks || {}; DRAWN.ranks[t.id] = { rank: rk, up: !!o.up, lot: n, lamps: rk >= 3 ? 2 : rk >= 2 ? 1 : 0, flag: rk >= 3, at: [Math.round(x0), Math.round(fy)] }; }
+/* the hoard (rule 568): battery crates by the gate, a cardboard sign with whose it was, until he takes it home */
+function homeFeedHoard(g, T, DRAWN){ var H = S.home && S.home.hoard; if(!H || !H.length) return; var fr = homeFeedRows().front || []; if(fr.length < 2) return;
+  var m = Math.floor(fr.length / 2), a = T[fr[m - 1]], b = T[fr[m]]; if(!a || !b) return; var K = HF.srcK || 1, night = hfNight(), n = Math.min(6, 2 + H.length * 2);
+  var gx = (a[2] + b[0]) / 2 - 16, gy = Math.max(a[3], b[3]) + 1;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0);
+  for(var i = 0; i < n; i++){ var cx = gx + (i % 3) * 3.4, cy = gy - Math.floor(i / 3) * 2.8; g.fillStyle = 'rgba(0,0,0,.5)'; g.fillRect(Math.round(cx * K), Math.round((cy + 2.6) * K), Math.round(3.2 * K), Math.max(1, Math.round(.5 * K)));
+    g.fillStyle = night ? '#6f7d6c' : '#3f4a3a'; g.fillRect(Math.round(cx * K), Math.round(cy * K), Math.round(3.1 * K), Math.round(2.6 * K));
+    g.fillStyle = night ? '#d4dfcc' : '#c9a227'; g.fillRect(Math.round(cx * K), Math.round((cy + .9) * K), Math.round(3.1 * K), Math.max(1, Math.round(.5 * K))); }   /* a band round each: batteries, by the crate */
+  g.restore();
+  var pc = hfPlate(String(H[0].from || 'HOARD').toUpperCase(), 10); hfBlit(g, pc, Math.round(gx - 1), Math.round(gy - 6 - pc.height));
+  DRAWN.hoard = { crates: n, from: H[0].from, at: [Math.round(gx), Math.round(gy)] }; }
 function homeFeedGround(n){ var G = HF.M && HF.M.ground_px && HF.fit ? HF.M.ground_px[HF.cam + '_' + HF.fit.sh] : null; return G ? (n == null ? G : G[n] || null) : null; }
 function hfInPoly(P, x, y){ var c = false; for(var i = 0, j = P.length - 1; i < P.length; j = i++){ var a = P[i], b = P[j]; if((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
 function hfPolyGap(P, x, y){ var d = Infinity; for(var i = 0, j = P.length - 1; i < P.length; j = i++){ var a = P[j], b = P[i], vx = b[0] - a[0], vy = b[1] - a[1], L = vx * vx + vy * vy,
@@ -3211,11 +3336,12 @@ function homeFeedWalkers(now){
     var face = 'N'; if(walking != null){ var dx = (p1[0] - p0[0]) * dir, dy = (p1[1] - p0[1]) * dir, ang = Math.atan2(dy, dx) * 180 / Math.PI; face = ['E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE'][((Math.round(ang / 45) % 8) + 8) % 8]; }
     return { walker: w, look: w.look, x: x, y: y, h: h, face: face, walking: walking, working: working }; }); }
 function homeFeedPaint(now, fr){
-  var M = HF.M, f = HF.fit, cn = HF.cam, sh = f.sh, HI = hfHi(), K = HI ? HI.scale : 1, plate = hfImg(HF_BASE + (HI ? HI.plates + '/block_cam' : 'plates/block_cam') + cn + '_' + sh + '_' + fr + '.png');
-  if(!HF.src){ HF.src = document.createElement('canvas'); HF.sx = HF.src.getContext('2d'); }
+  var M = HF.M, f = HF.fit, cn = HF.cam, sh = f.sh, HI = hfHi(), K = HI ? HI.scale : 1, DY = !hfNight() ? hfDayPics() : null, plate = hfImg(HF_BASE + (HI ? (DY ? DY.plates : HI.plates) + '/block_cam' : 'plates/block_cam') + cn + '_' + sh + '_' + fr + '.png');   /* HOME BASE 10: by day the sun's footage */
+  if(!HF.src){ HF.src = document.createElement('canvas'); HF.sx = HF.src.getContext('2d', { willReadFrequently: true }); }
   var SW = Math.round(f.cw * K), SH = Math.round(f.ch * K); if(HF.src.width !== SW || HF.src.height !== SH){ HF.src.width = SW; HF.src.height = SH; } HF.srcK = K;
   var g = HF.sx; g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false;
   if(!hfReady(plate)) return false;
+  HF.plateSrc = plate.src.replace(/^.*home_settlement\//, '');   /* HOME BASE 10: which picture, for the gate */
   HF.paints = (HF.paints | 0) + 1; g.filter = 'none'; g.globalAlpha = 1; g.drawImage(plate, 0, 0);
   g.setTransform(K, 0, 0, K, 0, 0);   /* THE LOADING SCREEN'S PIXELS (11/28): the plate at its own size, everything after in the PS1 size's numbers */
   var T = M.tap_px[cn + '_' + sh] || {}, P = homeFeedPeople(), late = false;
@@ -3228,8 +3354,12 @@ function homeFeedPaint(now, fr){
       var pnt = homeLookPaint(t), dim = pnt ? hfPainted(im, pnt) : im; if(pnt){ DRAWN.painted = DRAWN.painted || {}; DRAWN.painted[t.key] = pnt.id; }   /* __HIS_PLACE_HIS_WAY__: his paint, as his night camera reads it */
       g.save(); if(A.k !== 1) g.setTransform(1, 0, 0, 1, 0, 0);   /* made at the plate's size: one to one (HOME BASE 6, rule 496(d)) */
       DRAWN.sizes = DRAWN.sizes || {}; DRAWN.sizes[t.key] = A.k !== 1 ? 'hi' : 'ps1';   /* which picture each thing of his was drawn from */
+      if(A.day) DRAWN.dayPieces = (DRAWN.dayPieces | 0) + 1;   /* HOME BASE 10: drawn from the day's own pictures */
       g.globalAlpha = t.done === false ? .72 : 1; g.drawImage(dim, E.xy[0], E.xy[1]); g.restore();   /* going up tonight: lighter than standing, inside its tape (11/28: at .45 on a night picture he could not see it took) */
-      HF.picRect[n] = [E.xy[0] / A.k, E.xy[1] / A.k, (E.xy[0] + im.naturalWidth) / A.k, (E.xy[1] + im.naturalHeight) / A.k]; (HF.picIm = HF.picIm || {})[n] = im; (HF.picK = HF.picK || {})[n] = A.k; }
+      /* HOME BASE 10: by day the sun throws long shadows over the lots in front, so what a tap finds is the thing's night shape (the same
+         building, its short shadow under the sodium): a shadow is never a door. The night picture is fetched for it; until it is in, the day's */
+      var AH = A, imH = im; if(A.day){ var A0 = hfPieceAtNight(t.pid, st, cn + '_' + sh + '_' + n), i0 = A0 && A0.E ? hfImg(HF_BASE + A0.dir + A0.E.pictures[fr % A0.E.pictures.length]) : null; if(i0 && hfReady(i0)){ AH = A0; imH = i0; } else if(i0) late = true; }
+      HF.picRect[n] = [AH.E.xy[0] / AH.k, AH.E.xy[1] / AH.k, (AH.E.xy[0] + imH.naturalWidth) / AH.k, (AH.E.xy[1] + imH.naturalHeight) / AH.k]; (HF.picIm = HF.picIm || {})[n] = imH; (HF.picK = HF.picK || {})[n] = AH.k; }
     else if(t.pic && T[n]){ var pim = hfImg(t.pic); if(!hfReady(pim)){ late = true; return; } var b = T[n];
       /* __WHAT_HE_HAS_SITS_IN_THE_GROUND__ (HOME BASE 4 11/27, rule 479(a): 'they look like they're floating on top of the map'): a boss's
          thing with no piece of its own was its icon blown up to 70 percent of the lot, a hook as tall as a house, upright to the lens, no
@@ -3241,8 +3371,10 @@ function homeFeedPaint(now, fr){
       g.save(); g.fillStyle = 'rgba(0,0,0,.55)'; g.beginPath(); g.ellipse(px + gi.width / 2, fy - 1, Math.max(3, gi.width * .55), Math.max(1.5, gi.height * .1), 0, 0, 7); g.fill(); g.restore();
       g.drawImage(gi, px, py); HF.picRect[n] = [px, py, px + gi.width, fy]; DRAWN.grounded = (DRAWN.grounded | 0) + 1; DRAWN.groundedH = Math.max(DRAWN.groundedH || 0, +(gi.height / (b[3] - b[1])).toFixed(2)); }
     if(t.kind === 'place' && t.id === 'grinder' && T[n]) homeFeedPile(g, T[n], DRAWN);
-    if(T[n]) try{ homeFeedSign(g, t, T[n], DRAWN); }catch(e){} });   /* __HIS_PLACE_HIS_WAY__: his sign at its foot, under whatever stands nearer the lens */
+    if(T[n]) try{ homeFeedSign(g, t, T[n], DRAWN); }catch(e){}   /* __HIS_PLACE_HIS_WAY__: his sign at its foot, under whatever stands nearer the lens */
+    if(T[n]) try{ homeFeedRank(g, t, +n, T[n], DRAWN); }catch(e){} });   /* HOME BASE 10 (rule 611): its rank, where it stands */
   try{ homeFeedGate(g, T, DRAWN); }catch(e){}   /* __HIS_PLACE_HIS_WAY__: his place's name on a plate at its gate */
+  try{ homeFeedHoard(g, T, DRAWN); }catch(e){}   /* HOME BASE 10 (rule 568): a boss's hoard at the gate, waiting for him */
   var B = window.BohemiaRigBodies, WK = []; try{ WK = homeFeedWalkers(now); }catch(e){ WK = []; } DRAWN.walkers = [];
   if(B && B.standing) P.concat(WK).sort(function(a, b){ return a.y - b.y; }).forEach(function(q){
     if(q.walker){ var e = B.walk(q.look); if(!e){ late = true; return; } var m = e.meta, row = Math.max(0, m.dirs.indexOf(q.face)), zw = q.h / (B.FIG_H || 108),   /* one of his place's walkers (HOME BASE 6) */
@@ -3262,12 +3394,17 @@ function homeFeedPaint(now, fr){
     /* __ONCE_AND_IN_THE_GROUND__ (rule 479(a)): a person stands ON the lot: his own shadow on its ground, in the footage's light (the
        sodium heads above and behind the lots throw it short and forward), never a figure pasted over the picture */
     g.save(); g.fillStyle = 'rgba(0,0,0,.5)'; g.beginPath(); g.ellipse(Math.round(q.x), Math.round(q.y + q.h * .02), Math.max(2, q.h * .2), Math.max(1, q.h * .06), 0, 0, 7); g.fill(); g.restore();
-    DRAWN.people[q.p.name] = (DRAWN.people[q.p.name] | 0) + 1; DRAWN.feet.push({ name: q.p.name, x: Math.round(q.x), y: Math.round(q.y), shadow: true, moves: !!fc, lot: q.n, job: !!q.job });
+    DRAWN.people[q.p.name] = (DRAWN.people[q.p.name] | 0) + 1; DRAWN.feet.push({ name: q.p.name, x: Math.round(q.x), y: Math.round(q.y), h: +q.h.toFixed(1), shadow: true, moves: !!fc, lot: q.n, job: !!q.job });
     var gi, gx, gy;
     if(fc){ gi = hfLit(fc.img, fc.x, fc.y, fc.w, fc.h, z * K); gx = Math.round((q.x - (fc.foot[0] - fc.dx) * z) * K); gy = Math.round((q.y - (fc.foot[1] - fc.dy) * z) * K); }
     else { gi = hfLit(s.im, 0, 0, s.im.naturalWidth, s.im.naturalHeight, z * K); gx = Math.round((q.x - s.mid * z) * K); gy = Math.round((q.y - s.foot * z) * K); }
     homeFeedCart(g, q, 'back'); if(gi) hfPerson(g, gi, gx, gy); homeFeedCart(g, q, 'front'); });   /* the person at the plate's own pixels (11/28) */   /* STAFF 2: his cart by him */
-  if(M.near){ var nr = hfImg(HF_BASE + (HI ? HI.near + '/cam' : 'near/cam') + cn + '_' + sh + '_' + fr + '.png'); if(hfReady(nr)){ g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(nr, 0, 0); g.restore(); } else late = true; }
+  if(M.near){ var nr = hfImg(HF_BASE + (HI ? (DY && DY.near ? DY.near : HI.near) + '/cam' : 'near/cam') + cn + '_' + sh + '_' + fr + '.png'); if(hfReady(nr)){ g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(nr, 0, 0); g.restore(); } else late = true; }
+  /* HOME BASE 10 (rule 611(c)): the light the frame was drawn in. A whole-frame infrared pass was measured at 37 ms a frame on the gate's
+     phone profile (six frames a second: a fifth of the phone's time), so the tint is made where the colour comes in instead: every
+     person, walker, cart and boss thing through hfGradePx once per size; his paint, signs, plots, lamps and crates in the camera's
+     own greens by night */
+  DRAWN.light = DY ? 'day' : 'ir';
   if(late) HF.dirty = true;   /* a picture still on its way: painted again next frame, not in a sixth of a second */
   window.__HOME_WALKERS = DRAWN.walkers;
   return true; }
@@ -3328,8 +3465,9 @@ function homeFeedOsd(c, now, fr, V){ var f = HF.fit, M = HF.M, k = f.kc || f.k,
   var w = Math.max(40, Math.round(O.W / k)), h = Math.max(30, Math.round(O.H / k));
   if(!HF.osd){ HF.osd = document.createElement('canvas'); HF.ox = HF.osd.getContext('2d'); }
   if(HF.osd.width !== w || HF.osd.height !== h){ HF.osd.width = w; HF.osd.height = h; } else HF.ox.clearRect(0, 0, w, h);
-  var g = HF.ox; g.font = '8px monospace'; g.textBaseline = 'top'; var tx = function(x, y, s){ g.fillStyle = '#0a0a0a'; g.fillText(s, x + 1, y + 1); g.fillStyle = '#e2e6de'; g.fillText(s, x, y); };
+  var g = HF.ox; g.font = '8px monospace'; g.textBaseline = 'top'; var tx = function(x, y, s){ g.fillStyle = '#0a0a0a'; [[1, 1], [-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function(o){ g.fillText(s, x + o[0], y + o[1]); }); g.fillStyle = '#e2e6de'; g.fillText(s, x, y); };   /* HOME BASE 10: the camcorder's black edge all round, so a white letter reads on a sunlit sky too */
   tx(4, 3, M.cams[HF.cam].name.replace('CAM ', 'CAM')); tx(w - 24, 3, 'REC'); if(fr !== 1){ g.fillStyle = '#c83c32'; g.fillRect(w - 32, 5, 5, 5); }
+  if(hfNight()) tx(w - 24, 13, 'IR');   /* HOME BASE 10 (rule 611(c)): the camera says when it sees by infrared */
   var t = Math.floor((now - HF.t0) / 1000) + 14, p2 = function(v){ return (v < 10 ? '0' : '') + v; };
   tx(4, h - 12, '01-01-80  ' + p2(Math.floor(t / 3600) % 24) + ':' + p2(Math.floor(t / 60) % 60) + ':' + p2(t % 60));
   tx(4, h - 22, String(S.home.name || '').toUpperCase().slice(0, 22) + '  DAY ' + buildDay());
@@ -3623,7 +3761,17 @@ function homeLookShopRow(k){ if(!homeLookOn() || !HF.on || !VAR || !VAR.bareShop
     if(id === 'move' && !homeMoveCan(t).length) b.disabled = true;
     b.addEventListener('click', function(){ if(id === 'move'){ S.open = hk; homeMoveStart(hk); } else { S.homeLookOpen = { k: hk, what: id }; openB(hk); } }); row.appendChild(b); });
   body.appendChild(row); window.__HOME_LOOK_ROW = { k: hk, shop: k, lot: n, open: null }; }
-(function(){ var ob = openB; openB = function(k){ var r = ob.apply(this, arguments); try{ homeLookShopRow(k); }catch(e){} return r; }; })();
+(function(){ var ob = openB; openB = function(k){ var r = ob.apply(this, arguments); try{ homeLookShopRow(k); }catch(e){} try{ homeRankShopRow(k); }catch(e){} return r; }; })();
+/* HOME BASE 10 (rule 611, 584(c)): a build that is a shop's door at his place (the shed's MEND, the roof's HEAL) carries its rank on that
+   shop's sheet too, and the shed's sheet is the storehouse: what a rank button did is said on the status line, the sheet drawn again */
+function homeRankShopRow(k){ if(!(S.home && S.home.planted) || !HF.on || !VAR || !VAR.bareShopOf || S.open !== k) return; var hk = null; for(var q in VAR.bareShopOf) if(VAR.bareShopOf[q] === k) hk = q; if(!hk) return;
+  var body = document.getElementById('sbody'); if(!body) return; [].forEach.call(body.querySelectorAll('.hrankrow'), function(e){ e.remove(); });
+  var n = homeStationLot(hk), t = n != null ? HF.slots[n] : null; if(!t || t.kind !== 'build' || !homeRank(t.id)) return;
+  try{ var HMs = homeHM(); if(HMs && HMs.rankSeen) HMs.rankSeen(); }catch(e){}
+  var t0 = performance.now(), guard = function(fn){ return function(){ if(performance.now() - t0 < 450) return; fn(); }; }, re = function(){ var sy = S.homeRankSay; S.homeRankSay = null; openB(k); if(sy) try{ heard(sy); }catch(e){} };
+  var acts = document.createElement('div'); acts.className = 'acts hrankrow'; var look = body.querySelector('.hlook'); if(look) body.insertBefore(acts, look); else body.appendChild(acts);
+  homeRankRow(acts, t.id, guard, re); if(t.id === 'shed') homeStoreRows(acts, guard, re);
+  window.__HOME_RANK_ROW = { k: k, thing: t.id, rows: acts.children.length }; }
 /* WHO WORKS WHAT: one who lives there, tapped on the footage: WORKS AT each standing build that takes a hand, or REST */
 function homeJobRow(p){ if(!homeLookOn() || !p || !p.resident) return; var b = buildState(); if(!b || !b.site) return; var body = document.getElementById('sbody');
   [].forEach.call(body.querySelectorAll('.hjobs, .hjobs-h'), function(e){ e.remove(); });
@@ -7209,13 +7357,13 @@ function openB(k, line){
        when he would rather pay than wait', records/BOHEMIA_CAMP_NINE_THE_WAIT_12_6_26.md s3): every man's lost blood back now, her medicine
        not his bag (engine/bohemia_condition.js patch), priced at the doses it would take him times doctor_battery_per_dose, times this
        town's price; the wounds stay the counter below (Battle Brothers' temple, the days halved) */
-    var PQ = window.BohemiaCondition && BohemiaCondition.patchQuote ? BohemiaCondition.patchQuote(traitMult().buy || 1) : null;
+    var PQ = window.BohemiaCondition && BohemiaCondition.patchQuote ? BohemiaCondition.patchQuote((traitMult().buy || 1) * homeHealMult()) : null;
     var patchSpoke = false;   /* she says one line on her sheet, never two */
     if(PQ && PQ.hp > 0 && !(S.wounded && S.wounded.length)){
       if(!CW.length){ body.appendChild(speak(k, line || "Sit them down. I'll stitch the cuts and put the blood back in them. My medicine, mijo, so it costs.")); patchSpoke = true; }   /* draft:true */
       var pr = document.createElement('div'); pr.className = 'slots'; pr.textContent = 'PATCH THEM UP: ' + PQ.hp + ' blood back on ' + PQ.men + (PQ.men === 1 ? ' man' : ' men') + ', now, her medicine. Waiting it out costs ' + PQ.doses + ' of your meds and the hours.'; acts.appendChild(pr);
       var pb = act('Patch them up: all their blood back now', moneyWord(PQ.price), function(){
-        var q = BohemiaCondition.patchQuote(traitMult().buy || 1);
+        var q = BohemiaCondition.patchQuote((traitMult().buy || 1) * homeHealMult());
         if(bats() < q.price) return openB('clinic', 'That costs ' + moneyWord(q.price) + ', and you only have ' + bats() + '.');
         P.debit(S.purse, 'electricity', q.price, 'clinic:patch', S.place.name, S.day);
         var r = BohemiaCondition.patch();

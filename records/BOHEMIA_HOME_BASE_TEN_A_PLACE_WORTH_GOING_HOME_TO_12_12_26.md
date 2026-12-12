@@ -136,3 +136,35 @@ Sources: PC Gamer 'Why Stardew Valley needs to be discovered, not beaten'; PopSc
 satisfying'; Medium 'The Harmonious MDA of Stardew Valley'; NPR 2025 on Stardew's legacy; Game Developer 'An examination of the home
 base game system'; caniuse 'CanvasRenderingContext2D API: filter' and WebKit bug 198416; Battle Brothers dev blogs #127 and #128 (the
 Retinue) and the library's CORE_WIKITEXT 'Retinue' page.
+
+## 7. BUILT (the same round; the gate's numbers on the demo, a phone held upright)
+
+- THE LOOK. Day: the one camera rendered again under the sun (tools/bohemia_home_settlement_pipeline_11_3_26.py, BOHEMIA_HOME_DAY=1:
+  the rig's own sun and sky fill, a camera-only desert sky, the sodium heads dark, no IR ring, no haze glow), baked with the new look
+  'day' (the feeds' colour tape, scene A, plus a faint interlace) into plates_hi_day/, near_hi_day/, pieces_hi_day/ and the manifest's
+  hi.day. The screen picks day or night from the MAP'S OWN CLOCK (isNight; a town's open message carries the minute only), so dusk turns
+  his camera to infrared while he watches; the camera's text says IR by night and has a black edge all round so it reads on a sunlit sky.
+- THE PEOPLE. hfLit and hfGraded tint in the pixels (hfGradePx), never the canvas filter. Measured: where the people stand, 0 of 2,389
+  pixels carry colour the infrared cannot; with the tint switched off (as his phone drew them before), 358 of 2,408 do. A whole-frame
+  infrared pass was tried and measured at 37 ms a frame on the gate's phone profile, six frames a second: dropped, the tint is made where
+  the colour comes in.
+- THE RANKS: engine/bohemia_home.js rank* (pure), records/target/bb/home_base.json ranks (every number with its feel line), the map's
+  __HIS_PLACE_GROWS__ (BohemiaHomeMap.rank, rankUp, rankSeen, rankEff), the yard's TRAIN reads its rank (mult, fights), the forge's PRESS
+  its rounds, the lookout's WATCH its reach, the clinic at his place its heal price (clinicPrice and the doctor's patch). On the screen a
+  row on the yard's, forge's and lookout's sheets and on the shed's and roof's shop sheets (MEND, HEAL): MAKE IT <next>, its batteries,
+  days and what it does; GOING UP and the days left; AS BIG AS IT GETS. On the camera: rank II a work lamp and crates, rank III a second
+  lamp and a pennant, a small plate II / III under the lamp; going up, the site's tape round its plot.
+- THE MONEY'S ONE WRITER: measured, while his place's screen is open every action it posts carries its battery count and the map takes
+  it (loopSettleBats), so a debit on the map's side was undone by the screen's next word. The rank is paid on the screen's purse, the
+  map only records it; the glass's TAKE IT asks the screen to take the hoard in.
+- THE STOREHOUSE (584(c)): the shed's shop sheet carries DROP IT OFF (the stash in, meat and a dog stay on the road, as many as its rank
+  holds: 12, 30, 72) and a TAKE row per kind held. The glass's DROP IT OFF asks the screen (the stash's one writer while open).
+- THE HOARD (568): bohemia_bosses.js lairFell hands a boss's hoard (790 to 1,150 batteries, THE PLATE to THE COLD) to his gate when he has
+  a place; the card says 'AT YOUR PLACE'; battery crates and a sign with the boss's name stand by his gate until he takes it.
+- THE VISIT: engine visit() through the glass (slices/bohemia_your_place.js): the hoard (TAKE IT), a rank that finished ('Look. THE
+  DEPOT. It's done.'), four or more things to drop (DROP IT OFF), a rank he can afford; the people tell 'made it THE DRILL GROUND on day
+  N' from the place's story.
+- EVERY BOSS'S REWARD, WHERE IT LANDS NOW (568(c), measured from records/target/bb/boss_act_one.json and the handoffs): THE POT, THE TAP,
+  THE FILTER: their verbs stand at his place as the kitchen, the main, the purifier (rule 343(b)); THE CLIMB's people move in
+  (BohemiaHomeMap.give); THE SOIL, THE SEED, THE VAT, THE COLD, THE CISTERN, THE SMITH earn his place's field, seed store, vat, cold room,
+  pump, forge (rule 497); the hoards of THE PLATE to THE COLD (14 bosses) now wait at his gate. No boss's reward is a map effect.

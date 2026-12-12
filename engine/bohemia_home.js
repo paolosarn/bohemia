@@ -324,6 +324,7 @@
     var out = function (id, buttons, vars) { return { id: id, line: id === 'quiet' ? '' : (id === 'sure' ? (W.plant_sure || says(id)) : says(id, vars)), buttons: buttons || [] }; };
     if (c.planted) {
       if (c.booked > 0) {   /* the first build is booked: the flow is done, said once, on his cameras */
+        if (c.inside && !c.sheet && c.visit) { var vz = visit(c.visit); if (vz) return vz; }   /* HOME BASE 10 (rule 611): the one thing worth doing here */
         if (c.inside && c.built && !c.sheet) return out('built');
         if (c.onMap && c.away) return out('home', [btn('home', true)]);   /* THE WAY BACK (plan H): away from his place, one button walks him home */
         return out('quiet'); }
@@ -498,13 +499,79 @@
     else { out.hear.push({ town: call.town, act: R.no || 'negotiation_fail' }); K.no[call.town] = (K.no[call.town] | 0) + 1; if (K.no[call.town] >= (+C.no_twice || 2)) { owe(K, call.town); out.crew = call.town; } }
     K.open = null; return out;
   }
+  /* ---------------- HOME BASE 10 12/12 (VAMILY rule 611, 568, 566(b), 584(c); research
+     records/BOHEMIA_HOME_BASE_TEN_A_PLACE_WORTH_GOING_HOME_TO_12_12_26.md): HIS PLACE GROWS IN RANKS ----------------
+     Battle Brothers' retinue on his ground: five of his things (the yard, the forge, the lookout, the shed, the roof) grow from rank I (as
+     built) to II and III, each paid in batteries (never under the floor, rule 566(b)) and standing days later; what a rank gives is its
+     row in home_base.json ranks (TUNING's numbers). rec.ranks[id] = { rank, up: { to, day, paid, at } }; rec.rankNews: finished, unseen.
+     THE STOREHOUSE (584(c)): the shed holds what the crew drops (rec.store, its room the shed's rank). THE HOARD (568): a boss's
+     hoard waits at his gate (rec.hoard) until he takes it home. Pure: the map pays, stands and saves. */
+  function rankData() { return (D && D.ranks) || null; }
+  function rankRow(id) { var R = rankData(); return R && R.things && id && R.things[id] ? R.things[id] : null; }
+  function rankIds() { var R = rankData(); return R && R.things ? Object.keys(R.things).filter(function (k) { return k.charAt(0) !== '_'; }) : []; }
+  function rankRec(rec, id) { if (!rec.ranks) rec.ranks = {}; return rec.ranks[id] || (rec.ranks[id] = { rank: 1, up: null }); }
+  function rankEffAt(row, n) { var o = {}; (row.ranks || []).slice(0, Math.max(1, n)).forEach(function (r) { for (var k in r) if (k !== 'cost' && k !== 'days' && k.charAt(0) !== '_') o[k] = r[k]; }); return o; }
+  /* the finished ones stand: called on every look (state, a visit, the morning) */
+  function rankSettle(rec, day) { var out = []; if (!rec || !rec.ranks) return out;
+    for (var id in rec.ranks) { var r = rec.ranks[id], row = rankRow(id); if (!r || !r.up || (day | 0) < (r.up.day | 0)) continue;
+      r.rank = r.up.to; var nm = row && row.names ? row.names[r.rank - 1] : id; out.push({ id: id, rank: r.rank, name: nm, day: r.up.day | 0 });
+      note(rec, { kind: 'ranked', what: nm, day: r.up.day | 0 }); r.up = null; }
+    if (out.length) { if (!rec.rankNews) rec.rankNews = []; out.forEach(function (x) { rec.rankNews.push(x); }); }
+    return out; }
+  function rankOf(rec, id, day) { var row = rankRow(id); if (!row) return null; var r = rec && rec.ranks && rec.ranks[id] ? rec.ranks[id] : { rank: 1, up: null };
+    var n = r.rank | 0 || 1, max = (row.ranks || []).length, nx = n < max ? row.ranks[n] : null;
+    return { id: id, rank: n, max: max, name: row.names ? row.names[n - 1] : id, of: row.of, eff: rankEffAt(row, n),
+             up: r.up ? { to: r.up.to, day: r.up.day, left: Math.max(0, (r.up.day | 0) - (day | 0)), name: row.names ? row.names[r.up.to - 1] : id } : null,
+             next: nx ? { rank: n + 1, cost: nx.cost | 0, days: nx.days | 0, name: row.names ? row.names[n] : id, eff: rankEffAt(row, n + 1), line: (row.lines || [])[n] || '' } : null }; }
+  function rankEff(rec, id) { var row = rankRow(id); if (!row) return {}; var n = rec && rec.ranks && rec.ranks[id] ? rec.ranks[id].rank | 0 || 1 : 1; return rankEffAt(row, n); }
+  /* stands: the map says the thing stands at his place (built and done); have: his batteries */
+  function rankUp(rec, id, day, have, stands) {
+    if (!planted(rec)) return { ok: false, why: 'NOT_PLANTED' };
+    var row = rankRow(id); if (!row) return { ok: false, why: 'NO_RANKS' };
+    if (!stands) return { ok: false, why: 'NOT_STANDING' };
+    rankSettle(rec, day); var r = rankRec(rec, id);
+    if (r.up) return { ok: false, why: 'GOING_UP', day: r.up.day };
+    var n = r.rank | 0 || 1, nx = (row.ranks || [])[n]; if (!nx) return { ok: false, why: 'TOP' };
+    var floor = num(rankData().floor) || 0, cost = Math.max(floor, nx.cost | 0);
+    if ((have | 0) < cost) return { ok: false, why: 'SHORT', cost: cost };
+    r.up = { to: n + 1, day: (day | 0) + Math.max(1, nx.days | 0), paid: cost, at: day | 0 };
+    note(rec, { kind: 'ranking', what: row.names ? row.names[n] : id, day: day | 0 });
+    return { ok: true, cost: cost, to: n + 1, ready: r.up.day, name: row.names ? row.names[n] : id }; }
+  function rankNews(rec, take) { var o = (rec && rec.rankNews) || []; if (take && rec) rec.rankNews = []; return o.slice(); }
+  /* THE STOREHOUSE: room is the shed's rank's holds (0 with no shed standing) */
+  function storeHeld(rec) { return (rec && rec.store) || []; }
+  function storeRoom(rec, stands) { if (!stands) return 0; var h = rankEff(rec, 'shed').holds | 0; return Math.max(0, h - storeHeld(rec).length); }
+  /* bag: the company's stash (items); keep(it) true for what stays on the road; returns what stays in the bag */
+  function storeDrop(rec, bag, stands, keep) {
+    if (!planted(rec)) return { ok: false, why: 'NOT_PLANTED' }; if (!stands) return { ok: false, why: 'NO_STORE' };
+    var room = storeRoom(rec, stands); if (!room) return { ok: false, why: 'FULL' };
+    var stay = [], down = []; (bag || []).forEach(function (it) { if (!it || (keep && keep(it)) || down.length >= room) stay.push(it); else down.push(it); });
+    if (!down.length) return { ok: false, why: 'NOTHING' };
+    rec.store = storeHeld(rec).concat(down); return { ok: true, n: down.length, bag: stay, left: storeRoom(rec, stands) }; }
+  function storeTake(rec, i, room) { var H = storeHeld(rec); i = i | 0; if (!H[i]) return { ok: false, why: 'NOTHING' }; if (!(room > 0)) return { ok: false, why: 'STASH_FULL' };
+    var it = H.splice(i, 1)[0]; rec.store = H; return { ok: true, item: it }; }
+  /* THE HOARD (568): only a planted place holds it; the purse otherwise (the caller's) */
+  function hoardAdd(rec, h) { if (!planted(rec)) return { ok: false, why: 'NOT_PLANTED' }; if (!h || !(h.batteries > 0)) return { ok: false, why: 'NOTHING' };
+    if (!rec.hoard) rec.hoard = []; if (h.id && rec.hoard.some(function (x) { return x.id === h.id; })) return { ok: true, again: true };
+    var x = { id: h.id || null, from: String(h.from || ''), word: String(h.word || 'HIS HOARD'), batteries: h.batteries | 0, day: h.day | 0 }; rec.hoard.push(x);
+    note(rec, { kind: 'hoard', what: x.word, who: x.from, day: x.day }); return { ok: true, hoard: x }; }
+  function hoardHeld(rec) { return (rec && rec.hoard) || []; }
+  function hoardTake(rec) { var H = hoardHeld(rec); if (!H.length) return { ok: false, why: 'NOTHING' }; var n = H.reduce(function (m, x) { return m + (x.batteries | 0); }, 0); rec.hoard = []; return { ok: true, batteries: n, from: H.map(function (x) { return x.from; }) }; }
+  /* THE VISIT (rule 611(b)): the one thing worth saying when he walks in; v = { hoard, news, drop, can } from the map */
+  function visit(v) { v = v || {}; var W = (rankData() && rankData().words) || {};
+    var f = function (t, o) { return String(t || '').replace(/\{(\w+)\}/g, function (m, k) { return o[k] != null ? String(o[k]) : ''; }); };
+    if (v.hoard && v.hoard.batteries > 0) return { id: 'hoard', line: f(W.visit_hoard, { from: v.hoard.from, n: v.hoard.batteries }), buttons: [{ id: 'take', label: f(W.take || 'TAKE {n}', { n: v.hoard.batteries }), gold: true }] };   /* the line inside rule 492's 40, the amount on the button */
+    if (v.news && v.news.name) return { id: 'ranked', line: f(W.visit_ranked, { what: v.news.name }), buttons: [] };
+    if (v.drop > 0) return { id: 'drop', line: f(W.visit_drop, { n: v.drop }), buttons: [{ id: 'drop', label: W.drop || 'DROP IT OFF', gold: true }] };
+    if (v.can && v.can.name) return { id: 'can_rank', line: f(W.visit_can, { what: v.can.thing, to: v.can.name, n: v.can.cost }), buttons: [] };
+    return null; }
   /* the map sends the crews it owes, once each */
   function callOwed(rec) { var K = callsOf(rec), o = K.owed.slice(); K.owed = []; return o; }
   function save(rec) { try { return JSON.stringify(rec); } catch (e) { return null; } }
   function load(txt, seed) {
     var r = null; try { r = JSON.parse(txt || 'null'); } catch (e) { r = null; }
     if (!r || r.v !== 1 || (seed != null && r.seed !== String(seed))) return make(seed);   /* a new game is a new home */
-    if (!r.residents) r.residents = []; if (!r.prizes) r.prizes = {}; if (!r.lots) r.lots = {}; if (!r.story) r.story = []; if (!r.things) r.things = []; if (!r.waiting) r.waiting = []; if (!r.places) r.places = []; if (!r.deeds) r.deeds = [];
+    if (!r.residents) r.residents = []; if (!r.ranks) r.ranks = {}; if (!r.store) r.store = []; if (!r.hoard) r.hoard = []; if (!r.prizes) r.prizes = {}; if (!r.lots) r.lots = {}; if (!r.story) r.story = []; if (!r.things) r.things = []; if (!r.waiting) r.waiting = []; if (!r.places) r.places = []; if (!r.deeds) r.deeds = [];
     return r;
   }
 
@@ -514,7 +581,9 @@
               /* STAFF 3 (rule 499): one way judged, and how far along it is, for the camp book's earned followers */ wayMet: lockMet, wayHave: wayHave,
               /* HOME BASE 7 (plan G) */ firstDesk: firstDesk,
               /* HOME BASE 9 (rule 535(b)) */ coolKinds: coolKinds, coolHere: coolHere, coolPace: coolPace, coolHeld: coolHeld, coolPut: coolPut, coolTake: coolTake, coolAge: coolAge,
-              /* HOME BASE 9 (rule 527) */ callTick: callTick, callChoices: callChoices, callAnswer: callAnswer, callOwed: callOwed, callsOf: callsOf };
+              /* HOME BASE 9 (rule 527) */ callTick: callTick, callChoices: callChoices, callAnswer: callAnswer, callOwed: callOwed, callsOf: callsOf,
+              /* HOME BASE 10 (rule 611, 568, 584(c)) */ rankIds: rankIds, rankRow: rankRow, rankOf: rankOf, rankEff: rankEff, rankUp: rankUp, rankSettle: rankSettle, rankNews: rankNews,
+              storeHeld: storeHeld, storeRoom: storeRoom, storeDrop: storeDrop, storeTake: storeTake, hoardAdd: hoardAdd, hoardHeld: hoardHeld, hoardTake: hoardTake, visit: visit };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.BohemiaHome = API;
 })(typeof window !== 'undefined' ? window : this);
