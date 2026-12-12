@@ -41,7 +41,13 @@
          refugees, the execution, the ambush), from records/target/bb/crises.json kinds[].road_events, met only while it is live */
       get('../records/target/bb/crises.json', function (c) { if (!EV || !c || !c.kinds) return; var have = {}; EV.events.forEach(function (e) { have[e.id] = 1; });
         Object.keys(c.kinds).forEach(function (k) { (c.kinds[k].road_events || []).forEach(function (e) { if (e && e.id && !have[e.id]) EV.events.push(e); }); }); }); });
+    /* EVENTS ONE 12/12 (rule 631): a foe named by Battle Brothers' faction (the war's 'noble_houses') is the side of ours that holds it
+       (records/target/bb/bohemia_enemies.json road.holds_mirror: house holds noble_houses). MEASURED: the fight has no mix for the Battle
+       Brothers name and its setup threw (Object.keys of nothing), so the war's three road fights could never stand */
+    get('../records/target/bb/bohemia_enemies.json', function (j) { var m = j && j.road && j.road.holds_mirror; if (!m) return; HELD_BY = {}; Object.keys(m).forEach(function (ours) { if (m[ours] && m[ours] !== ours) HELD_BY[m[ours]] = ours; }); });
   }
+  var HELD_BY = null;
+  function sideOf(foe) { foe = foe || 'brigands'; return HELD_BY && HELD_BY[foe] ? HELD_BY[foe] : foe; }
   /* ---------- what the road remembers (one key; a new game forgets it with the rest of the company) ---------- */
   function st() {
     var s = null; try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
@@ -268,7 +274,7 @@
   function tagOf(o, cx) {
     var fx = (o && o.fx) || {}; if (cx) fx = fillFx(fx, cx) || fx;
     var h = fx.chance ? '' : heardTag(fx.moods || fx.mood), w = function (t) { return h ? t.concat([h]).join(' \u00b7 ') : t.join(' \u00b7 '); };
-    if (fx.fight) return w(['A FIGHT']);
+    if (fx.fight) return w([(fx.fight.ours | 0) > 0 ? 'A FIGHT, ' + (fx.fight.ours | 0) + ' OF YOURS' : 'A FIGHT']);   /* __TWO_OF_YOUR_BEST__ */
     if (fx.chance) return (fx.mins ? (fx.mins >= 60 ? Math.round(fx.mins / 60) + ' H' : fx.mins + ' MIN') + ' · ' : '') + 'A CHANCE';   /* __THE_ROAD_MORE__: the hours beside a chance show; a chance's town is the roll's */
     if (fx.man && fx.man.n > 0) return w(['+1 MAN']);
     var t = [];
@@ -281,25 +287,53 @@
   }
 
   /* ---------- a fight, through the one door (the job system's own way: a band, the map's party math) ---------- */
+  /* ==== __TWO_OF_YOUR_BEST__ (EVENTS ONE 12/12/26, VAMILY rule 631; Paolo 12/12: 'me and my brother versus 2 of your best men right
+     now... and then the fight starts and it's my whole squad against 2 of his men... why weren't we able to do anything and choose, okay,
+     these are the 2 best men, because that's what the event asked for?'). MEASURED BEFORE: fx.fight carried how many of THEM (n) and
+     nothing about how many of HIS, so every event fight handed the fight his whole company. NOW f.ours (the data's number, 'only N of
+     yours') opens WHO FIGHTS on the phone (rule 238; slices/bohemia_phone.js pickMen, the one picker for men): his N best already in
+     (level, then gear), a tap swaps a man, FIGHT hands the fight ONLY those men (msg.only, the shell's __ONLY_THE_MEN_IT_NAMED__ keeps
+     them and nobody else: no follower, no dog on a belt); the rest of the company watches. BACK goes to the event's question again.
+     No phone on the glass (a checker, a page opened alone with none): his N best, at once. The win and the loss are the event's own.
+     The gate: gates/an_events_fight_is_the_fight_it_promised_gate.js. ==== */
+  function MP() { try { return root.BohemiaManPicker || (root.parent && root.parent !== root && root.parent.BohemiaManPicker) || null; } catch (e) { return root.BohemiaManPicker || null; } }
+  function bestOf(n) { var P = MP(); try { if (P && P.company && P.best) return P.best(P.company(), n); } catch (e) {} return null; }
   function fightFor(f, ctx) {
+    var k = f.ours | 0;
+    if (k > 0 && !ctx.only) {
+      var ph = null; try { ph = root.BohemiaPhone && root.BohemiaPhone.pickMen ? root.BohemiaPhone : null; } catch (e) { ph = null; }
+      FIGHT = { id: ctx.id, f: f, ctx: ctx, at: Date.now(), picking: true };
+      var go = function (names) { FIGHT = null; var c2 = {}; for (var q in ctx) c2[q] = ctx[q]; c2.only = { n: k, men: (names || []).slice(0, k) };
+        root.__ROADEV_PICKED = { id: ctx.id, n: k, men: c2.only.men.slice() };
+        if (!fightFor(f, c2)) { try { if (typeof travelGoes === 'function') travelGoes(); } catch (e) {} } };
+      var back = function () { FIGHT = null; root.__ROADEV_PICK_BACK = (root.__ROADEV_PICK_BACK | 0) + 1; if (typeof ctx.again === 'function') { try { ctx.again(); } catch (e) {} } };
+      var phoneOk = false;
+      try { phoneOk = !!(ph && !(root.navigator && root.navigator.webdriver && !root.__ROADEV_PICK_ON) && ph.pickMen({ n: k, title: 'YOUR BEST ' + k, say: String(f.label || '').toUpperCase(), go: go, back: back })); } catch (e) { phoneOk = false; }   /* draft:true */
+      if (phoneOk) return true;
+      FIGHT = null; var c3 = {}; for (var q3 in ctx) c3[q3] = ctx[q3]; c3.only = { n: k, men: (bestOf(k) || []).slice(0, k) };
+      root.__ROADEV_PICKED = { id: ctx.id, n: k, men: c3.only.men.slice(), auto: true };
+      return fightFor(f, c3);
+    }
     var w = at(); try { w = roadWhere(); } catch (e) {}
     var party = null; try { party = partyMath('job', { skulls: f.skulls || 1 }); } catch (e) { party = { count: 3, days: 1, difficulty: 1 }; }
     var n = f.n === 'party' ? party.count : ((f.n | 0) || party.count);
     party.count = Math.max(1, n); try { party.word = partyWord(party.count); } catch (e) {}
-    party.faction = f.foe || 'brigands';
+    party.faction = sideOf(f.foe);   /* EVENTS ONE: the side of ours that holds a Battle Brothers name */
     var roster = []; for (var i = 0; i < party.count; i++) roster.push({ arch: party.faction === 'beasts' ? 'beast' : 'human' });
     FIGHT = { id: ctx.id, f: f, ctx: ctx, at: Date.now() };
     var ok = false;
     try { ok = cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: f.label || 'trouble on the road', faction: null, draft: true,
       told: root.BohemiaTold ? BohemiaTold.ofFoe(party.faction) : null,   /* rule 554 (BESTIARY ELEVEN): the man who talked and his people, or the animal the words name */
       packageId: (LOOP.start && LOOP.start.pkg != null) ? LOOP.start.pkg : 1, roster: roster, party: party, street: true,
-      why: 'road:' + ctx.id, at: { gx: w[0] | 0, gy: w[1] | 0 } }); } catch (e) { ok = false; }
+      why: 'road:' + ctx.id, at: { gx: w[0] | 0, gy: w[1] | 0 },
+      only: ctx.only ? { n: ctx.only.n | 0, men: (ctx.only.men || []).slice() } : undefined,   /* __TWO_OF_YOUR_BEST__: only these of his */
+      __met: ctx.only ? true : undefined }); } catch (e) { ok = false; }   /* he saw who and picked his: the pick was the meet */
     if (!ok) { FIGHT = null; return false; }
     root.__ROADEV_FIGHTS = (root.__ROADEV_FIGHTS | 0) + 1;
     return true;
   }
   root.addEventListener && root.addEventListener('message', function (ev) {
-    var d = ev && ev.data; if (!d || d.type !== 'BOHEMIA_CITY_COMBAT_END' || !FIGHT) return;
+    var d = ev && ev.data; if (!d || d.type !== 'BOHEMIA_CITY_COMBAT_END' || !FIGHT || FIGHT.picking) return;
     try { if (LOOP.fighting) return; } catch (e) {}
     var F = FIGHT; FIGHT = null;
     var o = d.outcome || {}, won = !!(o.victory || o.result === 'win') && !((o.alive | 0) > 0 && o.withdrew);
@@ -489,14 +523,18 @@
     root.__ROADEV_MET = (root.__ROADEV_MET || []).concat([id]);
     try { if (typeof travelInterrupt === 'function') travelInterrupt('event'); } catch (e2) {}
     var who = e.who || {}, cx = ctxOf(e.needs, s) || { town: nearTown() || 'the next town' };
+    ask(e, cx);
+    return true;
+  }
+  function ask(e, cx) {   /* the event's question (fire, and again when a pick goes BACK: __TWO_OF_YOUR_BEST__) */
+    var who = e.who || {};
     card({ look: fill(who.look, cx), name: fill(who.name, cx), from: fill(who.from, cx), text: fill(e.says, cx), head: e.head ? fill(e.head, cx) : 'ON THE ROAD', opts: (e.opts || []).slice(0, 3).map(function (o) {
       return { t: fill(o.t, cx), tag: tagOf(o, cx), off: !needOk(o.need), fn: function () { chose(e, o, cx); } }; }) });
-    return true;
   }
   function chose(e, o, cx) {
     var who = { name: fill((e.who || {}).name, cx), look: fill((e.who || {}).look, cx), from: fill((e.who || {}).from, cx) }, fx = fillFx(o.fx, cx);   /* __THE_ROAD_MORE__: his man's own look */
     if (fx && fx.flag && cx) { var s0 = st(); s0.fctx = s0.fctx || {}; s0.fctx[fx.flag] = cx; put(s0); }   /* a chain remembers what the map said (the town, the faction) */
-    var r = apply(fx, { id: e.id, name: who.name, opt: (e.opts || []).indexOf(o) });
+    var r = apply(fx, { id: e.id, name: who.name, opt: (e.opts || []).indexOf(o), again: function () { ask(e, cx); } });
     var s = st(); s.log.push({ id: e.id, chose: o.t, day: day() }); s.log = s.log.slice(-60); put(s);
     root.__ROADEV_CHOSE = (root.__ROADEV_CHOSE || []).concat([{ id: e.id, t: o.t, got: r.got }]);
     happened((who.name || 'Someone') + ' on the road: ' + o.t);
@@ -512,6 +550,6 @@
   }
   root.BohemiaRoadEvents = { QUIET: QUIET, load: load, ready: function () { return !!EV; }, step: step, fire: fire, card: card, close: close, apply: apply, tagOf: tagOf, heardOf: heardOf, heardTag: heardTag,
     status: status, data: function () { return { events: EV }; }, up: function () { return !!UP; },
-    fighting: function () { return !!FIGHT; }, held: function () { return { held: !!HELD, aside: !!(UP && UP.aside) }; } };
+    fighting: function () { return !!FIGHT; }, picking: function () { return !!(FIGHT && FIGHT.picking); }, best: bestOf, held: function () { return { held: !!HELD, aside: !!(UP && UP.aside) }; } };
   load();
 })(typeof window !== 'undefined' ? window : this);

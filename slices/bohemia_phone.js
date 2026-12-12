@@ -68,7 +68,7 @@
   /* COORDINATOR 11/3 (rule 357(a), Paolo again: 'remove all notes buttons everywhere, even the phone... from the top right to the
      phone, anything with the Notes button, remove it from the game'): NOTES is gone from the phone's row. */
   var APPS = ['crew', 'relations', 'settings'];
-  var LABEL = { play: 'PLAY', heal: 'HEAL', crew: 'CREW', relations: 'RELATIONS', notes: 'NOTES', settings: 'SETTINGS', leave: 'LEAVE', feed: 'THE FEED', home: 'YOUR PLACE', main: 'MAIN QUEST', track: 'WHAT IS NEXT' };   /* draft:true */
+  var LABEL = { play: 'PLAY', heal: 'HEAL', crew: 'CREW', relations: 'RELATIONS', notes: 'NOTES', settings: 'SETTINGS', leave: 'LEAVE', feed: 'THE FEED', home: 'YOUR PLACE', main: 'MAIN QUEST', track: 'WHAT IS NEXT', pick: 'WHO FIGHTS' };   /* draft:true */
   var KEEP = ['settings', 'crew'];   /* UI 7 (rule 368): the bar carries no crew any more, so the phone's CREW is the one door and never hides */
   /* THE HEAL RING (rule 232(b), Paolo: 'a medical icon maybe in a circle'): where the rig struck the ring's track on app_heal.png,
      as fractions of the picture (tools/bohemia_ui2_phone_apps.py measures it into phone.json app_heal.ring; read at boot) */
@@ -891,6 +891,16 @@
       + '#bohphone .ph i{font-style:normal;color:#f6cf74;font-size:12px}'
       + '#bohphone .pb{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:3px 4px 6px;font-size:7.5px;line-height:9.5px;letter-spacing:.2px}'
       + '#bohphone .pb::-webkit-scrollbar{display:none}'
+      /* __TWO_OF_YOUR_BEST__ (EVENTS ONE 12/12, rule 631): the road's pick, the one picker (slices/bohemia_man_picker.js) at the phone's size */
+      + '#bohphone .page[data-page=pick] .bm-mp{gap:3px}#bohphone .page[data-page=pick] .bm-mp .mp-top{min-height:0;padding:0}'
+      + '#bohphone .page[data-page=pick] .bm-mp .mp-top b{font-size:9px;letter-spacing:.6px}#bohphone .page[data-page=pick] .bm-mp .mp-top span{font-size:8px}'
+      + '#bohphone .page[data-page=pick] .bm-mp .mp-say,#bohphone .page[data-page=pick] .bm-mp .mp-who{font-size:7.5px;line-height:9.5px}'
+      + '#bohphone .page[data-page=pick] .bm-mp .mp-body{flex-direction:column;gap:3px}#bohphone .page[data-page=pick] .bm-mp .mp-rows{column-gap:2px;row-gap:2px}'
+      + '#bohphone .page[data-page=pick] .bm-mp .ln{font-size:6.5px}#bohphone .page[data-page=pick] .bm-mp .line{--cw:25px}'
+      + 'html body #bohphone .page[data-page=pick] .bm-mp.bm-mp .cell b{font-size:6px;line-height:7px;left:1px;right:1px;bottom:1px;padding:0 1px}'
+      + '#bohphone .page[data-page=pick] .bm-mp .cell i.days,#bohphone .page[data-page=pick] .bm-mp .cell i.up{font-size:6px;line-height:7px;height:auto;width:auto}'
+      + '#bohphone .page[data-page=pick] .bm-mp .mp-go{gap:3px;margin-top:2px}#bohphone .page[data-page=pick] .bm-mp .mp-go .act{min-height:18px;padding:1px 4px;border:0;cursor:pointer;display:flex;align-items:center;font:8px/9px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.6px;color:#1f1710;' + kit('tin', 0.5) + '}'
+      + '#bohphone .page[data-page=pick] .bm-mp .mp-go .act.mp-fight{' + kit('tin_amber', 0.5) + '}#bohphone .page[data-page=pick] .bm-mp .mp-go .act:disabled{opacity:.45}'
       + '#bohphone .co{padding:4px 4px 5px;margin-bottom:4px;' + kit('receipt', 0.5) + 'color:#1f1710;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.6))}'
       /* rule 268(a): the company's name is a box he types in: the box itself is the press (a tap puts the caret in it and the phone's
          keyboard up), the same box while he types */
@@ -1529,7 +1539,7 @@
     pg.querySelector('.ph span').textContent = LABEL[which];
     pagePaint(true);
   }
-  function pageClose() { var pg = H.el.querySelector('.page'); if (H.page) try { window.postMessage({ type: 'BOHEMIA_SFX', ev: 'phone_close' }, '*'); } catch (_e) {} panel(pg, false); pg.dataset.page = ''; H.page = null; H.el.querySelector('.home').classList.remove('under'); }
+  function pageClose() { var pg = H.el.querySelector('.page'); if (H.page === 'pick') pickLeft(); if (H.page) try { window.postMessage({ type: 'BOHEMIA_SFX', ev: 'phone_close' }, '*'); } catch (_e) {} panel(pg, false); pg.dataset.page = ''; H.page = null; H.el.querySelector('.home').classList.remove('under'); }
   function pagePaint(fresh) {
     if (!H.page) return;
     var pb = H.el.querySelector('.page .pb'), cw = cityWin(), L = cw && cw.BohemiaPhone && cw.BohemiaPhone.P;
@@ -1563,6 +1573,8 @@
       var hm = cw && cw.BohemiaHomeMap, hs = hm ? hm.state() : null, hsig = JSON.stringify([hs && hs.planted, hs && hs.name, hs && hs.bill, hs && hs.waiting && hs.waiting.length, hs && hs.residents.length, hs && hs.standing]);
       if (!fresh && hsig === H.homeSig2) return; H.homeSig2 = hsig;
       pb.innerHTML = homeHtml(hs);
+    } else if (H.page === 'pick') {   /* __TWO_OF_YOUR_BEST__ */
+      if (fresh) pickPaint(pb);
     } else if (H.page === 'relations') {
       if (!fresh && H.relAt && performance.now() - H.relAt < 2000) return; H.relAt = performance.now();
       pb.innerHTML = relationsHtml(L);
@@ -1632,6 +1644,44 @@
     return h + '</div>';
   }
   /* ==== /__HOME_BASE__ ==== */
+  /* ==== __TWO_OF_YOUR_BEST__ (EVENTS ONE 12/12/26, VAMILY rule 631, rule 238: every button on the phone). Paolo 12/12: 'me and my
+     brother versus 2 of your best men right now... the fight starts and it's my whole squad against 2 of his men... why weren't we able
+     to choose, okay, these are the 2 best men, because that's what the event asked for?'. An event that asks for only some of his men
+     (the road's fight.ours) opens THIS page: WHO FIGHTS, the one picker for men (slices/bohemia_man_picker.js, rule 547) at the phone's
+     size, his best already in the places (BohemiaManPicker.best: level, then gear), a tap moves a man in or out, FIGHT hands the fight
+     only those men. The page's back arrow (or any way the page closes without FIGHT) goes back to the event's question. The caller
+     (slices/bohemia_road_events.js) owns the fight; this draws the pick. ==== */
+  function pickerReady(cb) {
+    if (window.BohemiaManPicker && window.BohemiaManPicker.company) return cb();
+    var s0 = document.getElementById('bohphone-mp'); if (s0) { s0.addEventListener('load', function () { cb(); }); return; }
+    var sc = document.createElement('script'); sc.id = 'bohphone-mp'; sc.src = BASE + 'bohemia_man_picker.js'; sc.onload = function () { cb(); }; sc.onerror = function () { cb(); }; document.head.appendChild(sc);
+  }
+  function pickAct(label, right, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'act'; b.innerHTML = '<span></span>'; b.querySelector('span').textContent = label; b.addEventListener('click', function () { fn(); }); return b; }
+  function pickPaint(pb) {
+    var o = H.pickO; pb.textContent = ''; if (!o) return;
+    var MP = window.BohemiaManPicker; if (!MP || !MP.draw) { pb.innerHTML = '<div class="po"><span class="t">...</span></div>'; return; }
+    var men = o.men || (MP.company ? MP.company() : []), n = Math.max(1, o.n | 0);
+    var picked = o.picked || (MP.best ? MP.best(men, n) : men.slice(0, n).map(function (m) { return m.name; }));
+    var pk = MP.draw(pb, { id: 'bohphone-pick', title: o.title || 'WHO FIGHTS', say: o.say || '', places: n, picked: picked,
+      men: men.map(function (m) { return { name: m.name, look: m.look, level: m.level, you: m.you, days: MP.hurt ? MP.hurt(m.name) : 0 }; }),
+      rows: ['IN', 'OUT'], none: 'NOBODY IN THE COMPANY CAN FIGHT.',   /* draft:true */
+      about: function (m) { return 'LEVEL ' + (m.level || 1); }, act: pickAct,
+      back: { label: 'BACK', fn: function () { pageClose(); } },
+      go: { label: function (k) { return k === n ? 'FIGHT' : 'PICK ' + n; }, empty: 'PICK ' + n, fn: function (names) { if (names.length !== n) return; pickGo(names); } },
+      change: function (names) { o.now = names.slice(); window.__PHONE_PICK = { n: n, picked: names.slice() }; } });
+    o.now = pk.picked(); o.pk = pk;
+    window.__PHONE_PICK = { n: n, picked: o.now.slice(), men: men.map(function (m) { return m.name; }) };
+  }
+  function pickGo(names) { var o = H.pickO; if (!o || o.done) return; o.done = true; H.pickO = null; pageClose(); try { o.go(names.slice()); } catch (e) { window.__PHONE_PICK_ERR = String(e && e.message || e); } }
+  function pickLeft() { var o = H.pickO; H.pickO = null; if (!o || o.done) return; o.done = true; setTimeout(function () { try { if (o.back) o.back(); } catch (e) {} }, 0); }
+  function pickMen(o) {
+    if (!IS_HOST || !H.el || !o || typeof o.go !== 'function') return false;
+    if (H.pickO) pickLeft();
+    H.pickO = { n: o.n | 0, title: o.title, say: o.say, men: o.men || null, picked: o.picked || null, go: o.go, back: o.back, done: false };
+    pickerReady(function () { if (!H.pickO) return; pageOpen('pick'); });
+    return true;
+  }
+  /* ==== /__TWO_OF_YOUR_BEST__ ==== */
   function renameStart() {
     var nm = H.el.querySelector('.co .nm'); if (!nm) return;
     var inp = document.createElement('input'); inp.type = 'text'; inp.maxLength = 22; inp.value = nameGet(); inp.setAttribute('aria-label', 'your company\'s name');
@@ -2676,6 +2726,8 @@
     /* for the gate: paint the wallpaper now and say what it shows */
     /* for the gate (__NOTHING_TO_PRESS_ON_THEIR_TURN__, FIGHT SCREEN THREE 11/27): the fight's card painted now, in the same task as the fight's refresh */
     fightPaint: function (force) { if (!IS_HOST || !H.el) return false; try { fightPaint(!!force); return true; } catch (e) { return false; } },
+    pickMen: function (o) { try { return IS_HOST ? pickMen(o) : (HOST.BohemiaPhone && HOST.BohemiaPhone !== window.BohemiaPhone && HOST.BohemiaPhone.pickMen ? HOST.BohemiaPhone.pickMen(o) : false); } catch (e) { return false; } },   /* __TWO_OF_YOUR_BEST__ */
+    picking: function () { return IS_HOST ? (H.pickO ? { n: H.pickO.n, picked: (H.pickO.now || []).slice() } : null) : null; },
     ring: function () { return RING; },   /* where the HEAL ring's track is on its picture (232(b)) */
     wall: function () { if (!IS_HOST || !H.el) return null; paintWall(true); var c = H.el.querySelector('.wall'); return { what: H.wallWhat, w: c.width, h: c.height }; }
   };

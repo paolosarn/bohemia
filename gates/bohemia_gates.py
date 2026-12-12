@@ -11830,6 +11830,15 @@ GATES = [
      "man dragged off the board onto the phone's CAMP with a real finger, a man tapped then CAMP, the main man always goes, the name typed, "
      "the X twice); B4 a fight turn, the phone the fight's keys again; B5 the phone one size everywhere (238(b)). --probe lists every press "
      "outside the phone and never fails (the sweep). Record records/BOHEMIA_PHONE_ONE_EVERY_BUTTON_ON_THE_PHONE_12_12_26.md. About 4 min", True),
+    ('AN EVENT\'S FIGHT IS THE FIGHT IT PROMISED', ['node', 'gates/an_events_fight_is_the_fight_it_promised_gate.js'],
+     "EVENTS ONE gate, 12/12, VAMILY rule 631, ask row 1107 (PAOLO 12/12: 'me and my brother versus 2 of your best men... and then the fight "
+     "starts and it's my whole squad against 2 of his men... why weren't we able to choose, okay, these are the 2 best men'). Every event with "
+     "a fight (the road, the crises' road, the lake), in node through the real code: W the words and the data agree (how many of his: "
+     "fight.ours; two named men n 2; a number of them the words or the other choice show; no ally the fight never stands); E the road's "
+     "door honours the numbers (their count n, his msg.only exactly ours, his best by level then gear, the pick is the meet); F the shell's "
+     "own __ONLY_THE_MEN_IT_NAMED__ block then the live fight's setup: his side the men named, theirs n, what the words name (a foe the "
+     "fight cannot deal throws, red); P PLANTED the pit fighter without ours goes red; D the demo carries it and the pick is a phone page. "
+     "About 2 s."),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

@@ -515,7 +515,7 @@ button.opt.on{ border-color:var(--acc); color:var(--acc); }
 }
 </script>
 <script id="demo-flag-early">window.__BOHEMIA_DEMO_BUILD = true;</script>
-<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"3223eaf3dbbca007",raw:null,wait:[],at:0,end:function(){}};</script>
+<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"1e10f2d40f82fe1a",raw:null,wait:[],at:0,end:function(){}};</script>
 <style id="demo-cut">
 /* THE DEMO HAS NO TAB BAR. #app is a flex column of #tabs then
    #stage{flex:1}, so hiding the bar hands the game the whole screen.
@@ -1624,7 +1624,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/12v - THE FREEWAYS ARE FREEWAYS</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/12w - TWO OF YOUR BEST, ONLY TWO</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -12632,6 +12632,26 @@ function nfOpts(d){
     window.__NF_ARENA = { men: o.arena.men, asked: d.arena.men.slice(), acc: picked.map(function(m){ return m.accOut || null; }) };
   } }catch(_e){}
   /* ==== end __THE_ARENA__ ==== */
+  /* ==== __ONLY_THE_MEN_IT_NAMED__ (EVENTS ONE 12/12/26, VAMILY rule 631; Paolo 12/12: 'me and my brother versus 2 of your best men...
+     and then the fight starts and it's my whole squad against 2 of his men'). An event that asked for only some of his men (the road's
+     fight.ours, picked on the phone's WHO FIGHTS: slices/bohemia_road_events.js __TWO_OF_YOUR_BEST__) hands d.only {n, men}: the fight
+     takes ONLY those men, in his order, as they are (wounds, gear), and nobody else: no camp follower (below), no dog on a belt (the
+     dog stays with the company, it is not one of the men he picked); the rest of the company watches. A name the company does not
+     know (an old save) is filled with his best by level, then gear, so the count the event said is the count that stands. The main
+     man is said by name (the fight's 'told'), so a pick without him never stands another man as him. ==== */
+  try{ if(d && d.only && (d.only.n | 0) > 0 && !d.arena && Array.isArray(o.company) && o.company.length){
+    var onN = d.only.n | 0, onW = (Array.isArray(d.only.men) ? d.only.men : []).map(function(n){ return String(n || '').toUpperCase(); }), onBy = {}, onTold = o.company.some(function(m){ return m && typeof m.main === 'boolean'; });
+    o.company.forEach(function(m, i){ var k = String((m && m.name) || (i === 0 ? 'YOU' : '')).toUpperCase(); if(m && k && !onBy[k]) onBy[k] = { m: m, i: i }; });
+    var onAt = onW.map(function(k){ return onBy[k]; }).filter(Boolean).slice(0, onN), onHave = onAt.map(function(x){ return x.i; });
+    if(onAt.length < onN){ o.company.map(function(m, i){ return { m: m, i: i }; }).filter(function(x){ return x.m && onHave.indexOf(x.i) < 0; })
+      .sort(function(a, b){ var g = function(m){ var q = m.gear || {}; return ['main', 'off', 'body', 'head'].filter(function(k){ return !!q[k]; }).length; }; return ((b.m.level | 0) - (a.m.level | 0)) || (g(b.m) - g(a.m)) || (a.i - b.i); })
+      .slice(0, onN - onAt.length).forEach(function(x){ onAt.push(x); }); }
+    var onMen = onAt.map(function(x){ var c = JSON.parse(JSON.stringify(x.m)); if(!onTold) c.main = x.i === 0;
+      if(c.gear && /dog|hound/i.test(String(c.gear.belt || ''))){ c.beltOut = c.gear.belt; c.gear.belt = null; } return c; });
+    if(onMen.length){ o.company = onMen; delete o.formation; o.only = { n: onN, men: onMen.map(function(m){ return m.name; }) }; }
+    window.__NF_ONLY = { n: onN, asked: onW, men: o.only ? o.only.men.slice() : [], dogsHome: onMen.filter(function(m){ return m.beltOut; }).map(function(m){ return m.name; }) };
+  } }catch(_e){}
+  /* ==== end __ONLY_THE_MEN_IT_NAMED__ ==== */
   /* __THE_CAMP_ON_THE_BOARD__ (CAMP THREE, rule 406(c), a marked line in RUN's door): a crew that found him at camp: the camp he pitched,
      each piece on its tile, goes to the fight, which stands it on the same board (the map's campFightAt sent the camp's block and die) */
   try{ if(d && d.camp && Array.isArray(d.camp.pieces)) o.camp = JSON.parse(JSON.stringify(d.camp)); }catch(_e){}
@@ -12645,12 +12665,12 @@ function nfOpts(d){
      whether this fight has the camp (engine/bohemia_camp.js inFight: on the road and at camp yes; a den, a town, inside, the pit no),
      and when it waits behind its places in the cap are his fighters' */
   try{ var BCs = nfCamp(), cw = BCs && BCs.inFight ? BCs.inFight(d) : { camp: !o.arena }; window.__NF_CAMP_IN = cw;
-    if(cw.camp && !window.__STAFF_OFF && BCs && BCs.staff){ var sf = BCs.staff(); if(sf && sf.length) o.staff = sf; } }catch(_e){}
+    if(cw.camp && !window.__STAFF_OFF && !o.only && BCs && BCs.staff){   /* __ONLY_THE_MEN_IT_NAMED__: only his picked men */ var sf = BCs.staff(); if(sf && sf.length) o.staff = sf; } }catch(_e){}
   window.__NF_STAFF = o.staff ? o.staff.map(function(p){ return p.id; }) : [];
   /* ==== end __THE_STAFF_FIGHT_TOO__ ==== */
   /* STAFF 5 12/4 (rule 499(h)): what his camp adds to the fight, handed to a page that keeps no camp book (engine/bohemia_camp.js
      fightPlus: the Bounty Hunter's share of champions, Battle Brothers' +3); the pit is the pit's own (no follower helps there) */
-  try{ if(!o.arena){ var BCp = nfCamp(), cp = BCp && BCp.fightPlus ? BCp.fightPlus() : null; if(cp) o.campPlus = cp; } }catch(_e){}
+  try{ if(!o.arena && !o.only){ var BCp = nfCamp(), cp = BCp && BCp.fightPlus ? BCp.fightPlus() : null; if(cp) o.campPlus = cp; } }catch(_e){}
   return o;
 }
 /* __THE_STAFF_FIGHT_TOO__: the camp's book, the city frame's (where the hall hires) else this page's own */

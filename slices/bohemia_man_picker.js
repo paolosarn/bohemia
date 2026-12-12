@@ -140,5 +140,37 @@
     return { el: w, picked: picked, tap: tap };
   }
 
-  root.BohemiaManPicker = { draw: draw, cell: cell, face: face, css: css };
+  /* ==== __TWO_OF_YOUR_BEST__ (EVENTS ONE 12/12/26, VAMILY rule 631; Paolo 12/12: 'me and my brother versus 2 of your best men... and
+     then the fight starts and it's my whole squad against 2 of his men... why weren't we able to choose, okay, these are the 2 best
+     men'). THE COMPANY A PICK OFFERS, and HIS BEST FIRST, written once for every place that asks only some of his men (the road's
+     challenge in the phone; the pit's own list, slices/bohemia_arena_town.js crewList, is the same read): the crew screen's hand-over,
+     the bench, the hires since, never a man who walked, was taken or died; an origin's unnamed men named the way the fight names them
+     (engine/bohemia_condition.js named), so the names the pick hands over are the names the fight finds. BEST: a fresh wound last,
+     then the higher level, then the more gear worn (weapon, off hand, body, head), then the crew screen's order. ==== */
+  function J(k, d) { try { var v = JSON.parse(root.localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } }
+  function company() {
+    var co = J('bohemia.company.v1', null), line = J('bohemia.company.line.v1', null), hired = J('bohemia.hired.v1', []) || [];
+    if (!Array.isArray(co) || !co.length) { try { var BS = root.BOH_START || (root.top && root.top.BOH_START), tp = BS && BS.picks(); if (tp && tp.company) co = tp.company; } catch (e) {} }
+    try { if (Array.isArray(co) && root.BohemiaCondition && root.BohemiaCondition.named) co = root.BohemiaCondition.named(co); } catch (e) {}
+    var walked = (J('bohemia.walked.v1', []) || []).filter(function (x) { return x && x.dismissed; }).map(function (x) { return x.name; });
+    (J('bohemia.taken.v1', []) || []).forEach(function (t) { ((t && t.names) || []).forEach(function (n) { walked.push(n); }); });
+    var dead = function (n) { try { return !!(root.BohemiaCondition && root.BohemiaCondition.isDead && root.BohemiaCondition.isDead(n)); } catch (e) { return false; } };
+    var out = [], have = {}, mm = J('bohemia.main.v1', null);
+    var add = function (m, you) { if (!m || !m.name || have[m.name] || walked.indexOf(m.name) >= 0 || dead(m.name)) return; have[m.name] = 1;
+      out.push({ name: m.name, level: m.level || 1, look: m.look || (you && mm && mm.look) || null, gear: m.gear || {}, you: !!you }); };
+    (co || []).forEach(function (m, i) { if (!m) return; var c = {}; for (var k in m) c[k] = m[k]; if (!c.name) c.name = i === 0 ? 'YOU' : 'MAN ' + (i + 1); add(c, i === 0 || m.main === true); });
+    if (line && Array.isArray(line.bench)) line.bench.forEach(function (b) { add(b && b.man, false); });
+    hired.forEach(function (h) { add(h, false); });
+    return out;
+  }
+  function hurtOf(n) { try { var c = root.BohemiaCondition && root.BohemiaCondition.condFor && root.BohemiaCondition.condFor(n); return c && c.injury && c.injury.days > 0 ? Math.ceil(c.injury.days) : (c && c.hpCut > 0.25 ? 1 : 0); } catch (e) { return 0; } }
+  function gearOf(m) { var g = (m && m.gear) || {}; return ['main', 'off', 'body', 'head'].filter(function (k) { return !!g[k]; }).length; }
+  function best(men, n) {
+    return (men || []).map(function (m, i) { return { m: m, i: i, h: hurtOf(m.name) > 0 ? 1 : 0 }; })
+      .sort(function (a, b) { return (a.h - b.h) || ((b.m.level | 0) - (a.m.level | 0)) || (gearOf(b.m) - gearOf(a.m)) || (a.i - b.i); })
+      .slice(0, Math.max(0, n | 0)).map(function (x) { return x.m.name; });
+  }
+  /* ==== /__TWO_OF_YOUR_BEST__ ==== */
+
+  root.BohemiaManPicker = { draw: draw, cell: cell, face: face, css: css, company: company, best: best, hurt: hurtOf };
 })(typeof window !== 'undefined' ? window : this);

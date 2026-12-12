@@ -378,10 +378,10 @@
      "needs": {
       "crisis": "war"
      },
-     "says": "A house patrol is coming up this road. We've got pipes and one shotgun. You in?",
+     "says": "A house patrol is coming up this road. All we've got is pipes and one shotgun, and that won't stop them. You take them. We stay down in the ditch.",
      "opts": [
       {
-       "t": "Help them.",
+       "t": "Take the patrol for them.",
        "fx": {
         "fight": {
          "foe": "noble_houses",
