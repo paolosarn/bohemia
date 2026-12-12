@@ -151,13 +151,24 @@
      money (0 broke, 1 getting by, 2 well off; -1 not a town); u, v: the texel's ground coordinates in the valley; sd: the painter's
      seed; dust: the painter's dust grey; occ: who lives in this house (0 nobody .. 3 a settlement; -1 not a house or not known); yard:
      the texel is a house lot's own ground; pool: the texel is an estate's swimming pool */
-  function vbDistrictDay(b, K, neon, win, top, roof, lift, Q, lit, ws, tag, wl, u, v, sd, dust, occ, yard, pool) {
+  function vbDistrictDay(b, K, neon, win, top, roof, lift, Q, lit, ws, tag, wl, u, v, sd, dust, occ, yard, pool, hold, bk, hq) {
     /* THE DEAD STRIP BY DAY (WORLD 15, 11/27, moved here as it was): a casino or a tower on a block with no power, the valley's state
        not on it, reads dead in daylight */
     if (!ws && !lit && (K === 1 || K === 2)) {
       if (neon || (top && K === 1)) { var k1 = 0.62; return [(b[0] * (1 - k1) + dust * k1) * 0.78, (b[1] * (1 - k1) + dust * k1) * 0.76, (b[2] * (1 - k1) + dust * k1) * 0.74]; }
       if (win) return [b[0] * 0.18 + 24, b[1] * 0.18 + 23, b[2] * 0.18 + 22];
       var k2 = 0.2; b = [(b[0] * (1 - k2) + dust * k2) * 0.84, (b[1] * (1 - k2) + dust * k2) * 0.83, (b[2] * (1 - k2) + dust * k2) * 0.82];
+    }
+    /* THE HOLDER'S COLOUR IS ON ITS BUILDINGS (CITY ONE 12/12/26, VAMILY rule 622(c), COLOUR IS TERRITORY in its new form; Paolo 12/12:
+       'I'd rather just see buildings with that settlement's color on them pretty much'). The border lines are gone; whose ground a block
+       is (hold: the holder's colour, bk: this building's one roll, 0 to 1, hq: its height) shows on its buildings: a third of the houses
+       and half of everything bigger wear the holder's paint on the roof (a painted roof, a tarp, a sheet), and a tower or a casino hangs
+       its banner down a face; worn quiet in the tape's palette (a fifth of the way to grey, rule 597(f)), never on a burned shell or a
+       frame the money left. One roll a building, so a building is the holder's whole or not at all, never a speckle. */
+    if (hold && bk >= 0 && K >= 1 && K <= 3 && ws !== 1 && ws !== 4 && bk < (K === 3 ? 0.34 : 0.5)) {
+      var hL = hold[0] * 0.3 + hold[1] * 0.59 + hold[2] * 0.11, hm = [(hL + (hold[0] - hL) * 0.8) * 0.94, (hL + (hold[1] - hL) * 0.8) * 0.94, (hL + (hold[2] - hL) * 0.8) * 0.94];
+      if (top && roof) return [b[0] * 0.3 + hm[0] * 0.7, b[1] * 0.3 + hm[1] * 0.7, b[2] * 0.3 + hm[2] * 0.7];
+      if (!top && K <= 2 && hq > 0 && lift > hq * 0.42 && lift < hq - Q * 0.5 && ((((u + v) / Q) % 6) + 6) % 6 < 1.3) return [b[0] * 0.2 + hm[0] * 0.8, b[1] * 0.2 + hm[1] * 0.8, b[2] * 0.2 + hm[2] * 0.8];
     }
     /* WHOSE STREETS: the faction's tags along the foot of the walls on its blocks, in dashes two storeys of paint high at most; not on
        a burned block or a frame (nobody tags char or bare rebar) */
@@ -168,7 +179,7 @@
     }
     /* and its colour, faded, on a share of the roofs along its street (tarps, tanks, a sheet over a hole): the way every town already
        wears its own (EVERY TOWN ITS OWN), and the one face of a building the map always shows */
-    if (tag && K >= 1 && K <= 3 && roof && ws !== 1 && ws !== 4) {
+    if (tag && !hold && K >= 1 && K <= 3 && roof && ws !== 1 && ws !== 4) {   /* (a held block's roofs are its holder's, above) */
       var hr = (Math.imul(((u / (3 * Q)) | 0) ^ 0x51ed27, 0x2c1b3c6d) ^ Math.imul((v / (3 * Q)) | 0, 0x297a2d39) ^ (sd | 0)) >>> 0;
       if (hr % 100 < 14) return [b[0] * 0.45 + tag[0] * 0.55, b[1] * 0.45 + tag[1] * 0.55, b[2] * 0.45 + tag[2] * 0.55];
     }

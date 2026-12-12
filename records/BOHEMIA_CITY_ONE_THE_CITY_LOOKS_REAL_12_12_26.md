@@ -100,7 +100,7 @@ cell the travel, the fights (rule 432's four boards) and the gates read.
 
 ## s3. WHAT WAS BUILT (filled in as each step ships)
 
-STEP 1, THE FREEWAYS ARE FREEWAYS (BUILD 12/12s; __THE_FREEWAYS_ARE_FREEWAYS__, all in vbCityCore, painted once a picture,
+STEP 1, THE FREEWAYS ARE FREEWAYS (BUILD 12/12v, 4abec0d77; __THE_FREEWAYS_ARE_FREEWAYS__, all in vbCityCore, painted once a picture,
 nothing added to a frame). inp.fwOld paints the old berm.
 - THE DECK: every freeway block stands at its height (3 T before the tall table, 9 T on the map) on STRAIGHT SIDES: the sloped berm
   banks are gone. Only a true end of the freeway ramps down, over six q (the old bank rose in one and a half).
@@ -125,8 +125,39 @@ nothing added to a frame). inp.fwOld paints the old berm.
   slab in pieces in the street below. The cars left in the lanes stay where they stopped.
 - GATE RE-AIMED: THE MAP STANDS UP U8's mutation now cuts the deck and the interchange (the old line it cut is the inp.fwOld branch).
 
-STEP 2, NO OUTLINES; THE FACTION'S COLOUR IS ON ITS BUILDINGS: next.
-STEP 3, ORGANIZED BLOCKS: next.
+STEP 2, NO OUTLINES; THE FACTION'S COLOUR IS ON ITS BUILDINGS (BUILD 12/12z, shipped with step 3: the colour needs step 3's roofs).
+- DELETED, not hidden: the territory border loop in renderCity (every holder's edges down the middle of the streets, one stroke a
+  colour since 11/26; MAP_TURF_ONE_STROKE, MAP_TURF_STROKES and window.__TURF_INK went with it). __holderInk stays: the tracks and the
+  lights are drawn in it.
+- DELETED: the coloured outline of a town's ground in slices/bohemia_town_edge.js (WORLD 28, rule 534(a)); a town under the mouse or
+  a held finger still lights the line round its name and the ring on the block a click enters by; the cursor still says it.
+- ON THE BUILDINGS: vbHoldGrid hands the painter whose ground each block is (turfGrid's own: the same territory the lines outlined,
+  8,850 of 9,216 blocks held by 13 holders on the demo's valley), as the palette's index, in the painting's key (a change of hands
+  repaints). vbDistrictDay paints a third of a holder's houses and half of its bigger buildings with its colour on the roof (a painted
+  roof, a tarp, a sheet) and a banner down a tower's or a casino's face; one roll a building; the colour a fifth of the way to grey
+  (the tape's palette, rule 597(f)); never on a burned shell or a frame the money left; an estate or a gated street keeps its own
+  pale tile (the money's enclave wears nobody's paint, and the districts keep reading apart: THE MAP STANDS UP D1 went red without it). The old roof patches (14 in 100 of 3 q squares,
+  which read as specks) give way to it on a held block; the gang tags at the foot of the walls and the neon on a gang's own wire stay.
+- THE LAW AND ITS GATE: laws/BOHEMIA_LAW_COLOUR_IS_TERRITORY_8_26_26.md amended 12/12; gates/faction_colour_gate.js re-aimed (the
+  painter run twice, with and without whose ground it is: the changed pixels per holder and their hue against the holder's; no border
+  loop and no town outline in the source; the frame publishes no border inks). Re-aimed with it: FACTION TOWNS Q5 (no border on the
+  tracks' frame), THE MAP NEVER WAITS ON THE GLASS W6 (no borders at all; the frame's strokes within the old leg's own allowance,
+  112), A TOWN'S EDGE AND WASD E1's words, WHOSE STREETS S7 (both inputs carry the same hold grid).
+
+STEP 3, ORGANIZED BLOCKS (BUILD 12/12z; the painter; every change on the valley's own rolls, so a tile and the whole painting agree).
+- ROOFS: a works or shop box's parapet was a whole q wide and a storey high, so from above every roof read as a hollow box (the roof
+  itself hidden behind it) bristling with one-texel spikes (8 in 100 roof texels lifted 1.5 T). Now a thin lip (0.4 q) a metre high and
+  the roof's plant as units a q square on 7 in 100 cells. The roof is seen, and it carries the holder's colour.
+- WALLS: a wall's window bands were one texel at every zoom, five times as many on a close tile as on the whole painting: a wavy moire
+  down every tower. Now a band a storey tall (T texels) at every zoom (VB_STOREY_BANDS), a tower's a touch softer.
+- TRACTS: a house's roof and walls were any of its theme's colours, lot by lot: confetti from above. The real valley's tract houses
+  were built a square mile at a time by one developer with two or three roof tiles; now a tract (three blocks a side) has two roof
+  colours and two stuccos from its theme, seven in ten the first.
+- THE FREEWAY'S EDGE (step 1): frontage roads and capped heights on the camera's side, so the freeway is never walled off.
+- WHAT WAS NOT DONE, AND WHY: no block changed what it is (a tower block never became a parking lot): the fight's board is cut from
+  the cell's district (THE BOARD IS THE CITY AT THAT SPOT reads the painting's lots), so turning blocks into lots on the map alone would
+  break the map-board agreement; that is a FIGHT-and-map job together. Building heights keep his 10/25 'taller taller taller'.
+
 STEP 4, RUNS BETTER.
 
 ## s7. HIS STANDING SCREEN LAWS, CHECKED

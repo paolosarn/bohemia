@@ -17,6 +17,22 @@ And in the same breath:
 
 ---
 
+## AMENDED 12/12/26 (Paolo, VAMILY rule 622(c)): ON THE MAP, THE COLOUR IS ON THE BUILDINGS, NEVER AN OUTLINE
+
+> "I'm tired of seeing the colored outline of the different settlements, that makes it look really sloppy and ugly. I'd rather
+>  just see buildings with that settlement's color on them pretty much."
+
+The law stands: a faction's colour still says WHOSE, coordinated, saturated, nobody else's, honest to its name. What changed is
+WHERE it is seen on the world map. The territory border lines that ran down the streets in each holder's ink (9/6 to 12/12) and the
+coloured ring round a town's ground (12/6) are DELETED. A holder's ground now reads through its BUILDINGS: a third of its houses and
+half of everything bigger wear its colour on the roof, its towers and casinos hang its banner down a face, worn quiet in the tape's
+palette (rule 597(f)), one roll a building so a building is the holder's whole or not at all, painted once into the map's own picture
+(slices/BOHEMIA_CITY_WORLD.html vbHoldGrid; engine/bohemia_district_look.js vbDistrictDay's hold). Its gang tags at the foot of the
+walls and its neon at night on its own wire stay. A drab faction's roofs stay drab: drabness is its statement (test 2).
+The gate moved with it: gates/faction_colour_gate.js paints the valley with and without whose ground it is and reads the holders'
+hues off the changed pixels, and refuses any border loop or town outline in the source.
+Record: records/BOHEMIA_CITY_ONE_THE_CITY_LOOKS_REAL_12_12_26.md.
+
 ## THIS AMENDS STRUCTURE-NOT-COLOR. IT DOES NOT KILL IT.
 
 The 7/19 law says a colourway is legal but never PROGRESS, and the 8/15 amendment

@@ -194,13 +194,24 @@ const done = () => { console.log('\n=== FACTION COLOUR GATE: ' + pass + ' passed
      + 'rather than checking a marker and no-opping, which is the defect the seat '
      + 'bake paid for one round ago', cityMatches);
 
-  ok('and the map draws its territory border with it', /__holderInk/.test(CITY_SRC));
+  /* ---- 5b. COLOUR IS TERRITORY IN ITS NEW FORM: ON THE BUILDINGS, NEVER AN OUTLINE (CITY ONE 12/12/26, VAMILY rule 622(c);
+     Paolo 12/12: 'I'm tired of seeing the colored outline of the different settlements, that makes it look really sloppy and ugly.
+     I'd rather just see buildings with that settlement's color on them pretty much'). Until 12/12 these two legs asked that the map
+     draw its territory border in the holder's ink and that a real canvas painted it (window.__TURF_INK). The border is deleted; the
+     holder's colour is painted into the map's own picture on a share of its buildings (vbHoldGrid in the map, vbDistrictDay's hold
+     in engine/bohemia_district_look.js). Re-aimed, the same law: the colour still says whose, now where he wanted it. */
+  const DLK_SRC = FS.readFileSync(path.join(__dirname, '../engine/bohemia_district_look.js'), 'utf8');
+  ok('and the map paints whose ground it is ON ITS BUILDINGS: the painter is handed whose ground each block is (vbHoldGrid, the '
+     + 'territory the borders outlined) and the colour module paints a share of the holder\'s roofs and banners in its colour',
+     /function vbHoldGrid\(DLP\)/.test(CITY_SRC) && /hold: HG \? HG\.grid : null/.test(CITY_SRC) && /hold && bk >= 0 && K >= 1 && K <= 3/.test(DLK_SRC));
+  ok('*** AND NO OUTLINE IS DRAWN: *** the territory border loop is gone from the map (no holder\'s edge stroked down a street) and '
+     + 'the town\'s edge no longer rings its ground',
+     !/__TG\.p\.moveTo|MAP_TURF_ONE_STROKE\b|window\.__TURF_INK = /.test(CITY_SRC)
+     && !/path\(\); g\.stroke\(\)/.test(FS.readFileSync(path.join(__dirname, '../slices/bohemia_town_edge.js'), 'utf8')));
 
-  /* *** VERIFY ON THE REAL SURFACE. *** The line above is a grep and a grep proves
-     the code exists, not that anything was painted. The border loop publishes the
-     ink it actually used per faction -- the same way this renderer already
-     publishes its label boxes, and for the same reason: counting coloured pixels
-     near a border reads the neighbour's line as yours. */
+  /* *** VERIFY ON THE REAL SURFACE. *** The page's own painter, the whole valley as he plays it, painted twice: with whose ground it
+     is and without. Every pixel that changed is a building wearing its holder's colour; read per holder (the pixel's block), its hue
+     against the holder's own, and the map's own frame for strokes. */
   const inks = await (async () => {
     const b2 = await chromium.launch();
     try {
@@ -208,24 +219,39 @@ const done = () => { console.log('\n=== FACTION COLOUR GATE: ' + pass + ' passed
       await p2.route(/^https?:/, r => r.abort());
       await p2.goto('file://' + path.join(__dirname, '../slices/BOHEMIA_CITY_WORLD.html'),
                     { waitUntil: 'load', timeout: 180000 });
-      await p2.waitForFunction(() => typeof renderCity === 'function' && typeof turfGrid === 'function',
+      await p2.waitForFunction(() => typeof renderCity === 'function' && typeof vbCityInput === 'function' && typeof turfGrid === 'function' && window.BOHEMIA_FACTION_COLOURS,
                                { timeout: 60000 });
       return await p2.evaluate(() => {
-        try { if (typeof MAPON !== 'undefined') MAPON = true; } catch (_e) {}
-        try { openMap(); } catch (_e) {}
-        for (let i = 0; i < 3; i++) { try { renderCity(); } catch (_e) {} }
-        return window.__TURF_INK || null;
+        const hsv = (r, g, b) => { r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; let h = 0;
+          if (d) { if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4; h *= 60; if (h < 0) h += 360; } return { h, s: mx ? d / mx : 0 }; };
+        const inp = vbCityInput(); if (!inp.hold || !inp.turfPal) return { err: 'no hold handed to the painter' };
+        inp.S = 12;   /* the whole valley at half the texels: the same rolls, quicker */
+        const a = vbCityCore(inp), bIn = Object.assign({}, inp, { hold: null }), b = vbCityCore(bIn);
+        const P = a.P, S = a.S, PAD = a.PAD, N = inp.N, pal = inp.turfPal, out = {};
+        for (let y = 0; y < P; y++) for (let x = 0; x < P; x++) { const o = (y * P + x) * 4;
+          if (a.day[o] === b.day[o] && a.day[o + 1] === b.day[o + 1] && a.day[o + 2] === b.day[o + 2]) continue;
+          const bx = Math.floor(x / S) - PAD, by = Math.floor(y / S) - PAD; if (bx < 0 || by < 0 || bx >= N || by >= N) continue;
+          const ix = inp.hold[by * N + bx]; if (!ix) continue; const nm = pal.names[ix - 1];
+          const q = out[nm] || (out[nm] = { n: 0, near: 0, tag: pal.tag[ix], drab: !!pal.drab[ix] });
+          q.n++; const c = hsv(a.day[o], a.day[o + 1], a.day[o + 2]), t = hsv(pal.tag[ix][0], pal.tag[ix][1], pal.tag[ix][2]);
+          const dh = Math.min(Math.abs(c.h - t.h), 360 - Math.abs(c.h - t.h)); if (dh < 40) q.near++; }
+        /* and the map's own frame: count the strokes on the glass at the whole valley */
+        let strokes = 0; const Pr = CanvasRenderingContext2D.prototype, so = Pr.stroke;
+        try { Pr.stroke = function () { if (this === g) strokes++; return so.apply(this, arguments); }; try { MAPON = true; } catch (e) {} try { openMap(); } catch (e) {} renderCity(); } catch (e) {} finally { Pr.stroke = so; }
+        return { out, strokes, turfInk: typeof window.__TURF_INK, held: inp.hold.reduce((s, v) => s + (v ? 1 : 0), 0) };
       });
     } finally { await b2.close(); }
   })();
 
-  const painted = inks ? Object.keys(inks) : [];
-  const distinct = inks ? new Set(Object.values(inks)).size : 0;
-  ok('*** AND A REAL CANVAS REALLY PAINTED THEM. *** ' + painted.length + ' factions\' '
-     + 'ground drawn in ' + distinct + ' distinct inks. Before this round the border '
-     + 'was two colours for the whole valley, yours and theirs, because there was no '
-     + 'hue to use' + (inks ? ' -- ' + painted.slice(0, 4).map(k => k + ' ' + inks[k]).join(', ') : ''),
-     painted.length >= 6 && distinct >= 4);
+  const holders = inks && inks.out ? Object.keys(inks.out).filter(k => inks.out[k].n > 0) : [];
+  const saturated = holders.filter(k => !inks.out[k].drab);
+  const true_ = saturated.filter(k => inks.out[k].near / inks.out[k].n >= 0.5);
+  ok('*** AND A REAL PAINTING REALLY WEARS THEM. *** ' + holders.length + ' holders\' ground shows on their buildings (' + (inks && inks.held) + ' blocks held); '
+     + saturated.length + ' saturated holders, ' + true_.length + ' of them painted within 40 degrees of their own hue on most changed pixels'
+     + (inks && inks.err ? ' -- ' + inks.err : '') + (inks && inks.out ? ' -- ' + saturated.slice(0, 5).map(k => k + ' ' + inks.out[k].n + 'px ' + Math.round(100 * inks.out[k].near / inks.out[k].n) + '%').join(', ') : ''),
+     holders.length >= 6 && saturated.length >= 4 && true_.length >= Math.min(4, saturated.length));
+  ok('and the map\'s own frame at the whole valley paints no border: the frame drew (' + (inks ? inks.strokes : '?') + ' strokes on the glass, the tracks and rings) '
+     + 'and never published a border\'s inks (window.__TURF_INK ' + (inks ? inks.turfInk : '?') + ')', !!inks && inks.turfInk === 'undefined');
 
   /* ---- 6. THE AUDIT THIS ROW WAS OPENED FOR, MEASURED --------------------
      "the gate holds contradictions, this row fixes them". Two were found, and

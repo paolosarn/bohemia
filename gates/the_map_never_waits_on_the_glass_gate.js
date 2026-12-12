@@ -17,9 +17,8 @@
         of them the action button, the column or the clock with the same value
      W4 THE MARKET'S HUBS ARE LISTED ONCE: 20 moves of the marker list the valley's hubs once (it listed them every beat), the nearest
         the same as the payday engine's own answer at 20 points, and a cleared key lists them again at once (the market gates' way)
-     W6 THE BORDERS, ONE STROKE A COLOUR: the territory's borders at the whole valley are stroked once a holder (they were an edge a
-        stroke: 108,000 strokes in 8 s, 19,134 canvas calls in one frame, 128,893 line draws in the GPU's batch after a new valley);
-        PLANTED (MAP_TURF_ONE_STROKE off, the old way): thousands (red)
+     W6 NO BORDERS AT ALL (re-aimed 12/12, rule 622(c)): the territory's borders are deleted, so none is stroked and the whole valley's
+        frame strokes little (they were an edge a stroke until 11/26: 108,000 strokes in 8 s; then one a holder; now none)
      W7 THE CROWD IS SEATED ONCE A FRAME (11/26, rule 482): who can be seated in a crowd is worked out once a frame for each group, not
         again for every man (1.2 ms of a 5.7 ms frame at the whole valley); the same people drawn; PLANTED (RIG_MIX_ONCE_A_FRAME off, the
         old way): the company asked many times more (red)
@@ -83,10 +82,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     /* W6 the borders */
     const W6 = await fr.evaluate(() => { const P = CanvasRenderingContext2D.prototype, o = P.stroke; let n = 0; P.stroke = function () { if (this === g) n++; return o.apply(this, arguments); };
       const run = () => { n = 0; travelStop && (() => { try { travelStop(); } catch (e) {} })(); setZoomAt(zoomBounds()[0]); try { camHold(); } catch (e) {} render(); return n; };
-      let one = 0, old = 0, ink = 0; try { one = run(); ink = Object.keys(window.__TURF_INK || {}).length; MAP_TURF_ONE_STROKE = false; old = run(); } finally { MAP_TURF_ONE_STROKE = true; P.stroke = o; }
-      return { one, old, ink }; });
-    ok('W6 THE BORDERS, ONE STROKE A COLOUR: the whole valley on the glass strokes ' + W6.one + ' times a frame for ' + W6.ink + ' holders\' borders; PLANTED (an edge a stroke, the old way): ' + W6.old + ' (red)',
-      W6.ink > 0 && W6.one <= 4 * W6.ink + 60 && W6.old > 5 * Math.max(1, W6.one));
+      let one = 0, ink = 0; try { one = run(); ink = Object.keys(window.__TURF_INK || {}).length; } finally { P.stroke = o; }
+      return { one, ink, gone: typeof MAP_TURF_ONE_STROKE === 'undefined' }; });
+    /* RE-AIMED 12/12 (CITY ONE, VAMILY rule 622(c)): the borders this leg kept to one stroke a colour are DELETED (no territory
+       outlines; a holder's ground reads through its buildings, painted once into the map's picture), so the leg holds the end state:
+       no border at all, and the whole valley's frame strokes little (the tracks, the rings) */
+    ok('W6 NO BORDERS AT ALL: the whole valley on the glass strokes ' + W6.one + ' times a frame and draws ' + W6.ink + ' holders\' borders (the borders were deleted 12/12; the one-stroke switch is gone: ' + W6.gone + ')',
+      W6.ink === 0 && W6.gone && W6.one <= 112);   /* 112: the old leg's own allowance (4 a holder for 13 holders, plus 60) with no border drawn at all */
 
     /* W7 the crowd seated once a frame */
     const W7 = await fr.evaluate(() => { const o = window.mixMine; let n = 0; window.mixMine = function () { n++; return o.apply(this, arguments); };

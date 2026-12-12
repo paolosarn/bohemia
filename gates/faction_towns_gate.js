@@ -1748,9 +1748,10 @@ const done = () => {
          + 'through rather than just that somebody did -- which is the whole row',
          new Set(MAP.later.hues).size > 1,
          new Set(MAP.later.hues).size + ' distinct hue(s) on the glass');
-      ok('Q5 and the borders are on that same frame, so the tracks are not being '
-         + 'read out of some other draw (' + MAP.later.borders + ' borders)',
-         MAP.later.borders > 0 && MAP.errs === 0,
+      ok('Q5 and that same frame draws NO territory border (CITY ONE 12/12, VAMILY rule 622(c): the holder\'s ground reads through '
+         + 'its buildings, never an outline; was: the borders on the same frame), so the tracks are the only ink on the ground ('
+         + MAP.later.borders + ' borders)',
+         MAP.later.borders === 0 && MAP.errs === 0,
          'page errors ' + MAP.errs);
     }
   }

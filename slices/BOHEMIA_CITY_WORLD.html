@@ -27347,7 +27347,7 @@ function rigFrame(img, sx, sy, sw, sh, ox, oy, W, H){ return new RigFrame(img, s
    ('read often'), so every read of them (the outline, the ink line, the armour's head) is a copy, never a wait for the GPU.
    MAP_SPRITE_MEM.on = false is the old way (a checker's plant: the sprites on the GPU again) */
 var MAP_SPRITE_MEM = { on: true };
-var MAP_TURF_ONE_STROKE = true, MAP_TURF_STROKES = { n: 0, frames: 0 };   /* __ONE_STROKE_A_COLOUR__ (the territory's borders, in renderCity) */
+/* __ONE_STROKE_A_COLOUR__'s one-stroke switch and its stroke counter went with the borders they counted (CITY ONE 12/12, rule 622(c)) */
 function mapSpriteCtx(c){ return MAP_SPRITE_MEM.on ? c.getContext('2d', { willReadFrequently: true }) : c.getContext('2d'); }
 try { window.MAP_SPRITE_MEM = MAP_SPRITE_MEM; } catch (_e) {}
 function rigCanvas(fr){
@@ -29618,6 +29618,8 @@ var VB_CS = 24, VB_CPAD = 2;   /* 24 texels a block (RUN 10/19, __THE_MAP_HE_OPE
 /* __THE_MAP_STANDS_TALLER__ (RUN 10/25, rule 196(a)): how many times its 2165008f height each kind of standing thing stands on the
    painting; houses three times, everything else at least twice, the Strip the tallest. One table, read by the painter in the
    page and in its worker (vbWorker sends it). on: false is the map as it was (a checker's before). */
+var VB_STOREY_BANDS = true;   /* CITY ONE 12/12 (rule 622(d)): a wall's window bands a storey tall at every zoom (false: one texel, the old moire) */
+window.VB_STOREY_BANDS = VB_STOREY_BANDS;
 var VB_TALL = { on: true, house: 3, trailer: 2, apartment: 3, works: 3, shop: 2.2, tower: 2, casino: 3.5, freeway: 3, tree: 2, low: 2, pylon: 2, town: 2,
   closeS: 96, closeK: { works: 1.1, shop: 1.4, casino: 2.5 } };   /* the homes (houses, trailers, apartments) and the freeway keep their far stretch up close (the_houses_stand_up_close M3, the_map_stands_taller W1, W3b) */
   /* __EACH_ZONE_LOOKS_LIKE_ITSELF__ (WORLD THIRTEEN 11/17): on the close tiles (96 and 128 texels a block, where the house models stand
@@ -30708,9 +30710,11 @@ function vbCityCore(inp){
             if (win) {
               var wbi = wtwo ? wcol : 0, wbh = (4 + Math.floor(vbHash(gx * 3 + wbi + wband * 2, gy, sd + 31) * 6)) * T;
               var wring = wsa < 0.9 || wsa >= 2.7 || wa < 0.9 || wa >= 11.1 || (wtwo && Math.abs(wa - 6) < 1.0);
-              lift = burned ? (r < 0.35 ? T : 2 * T) : wbh + (wring ? T : 0);
-              part = burned ? (r < 0.35 ? PART.hole : PART.burn) : (r < 0.08 ? PART.spot : PART.roof);
-              if (!burned && part === PART.spot) lift += 1.5 * T;
+              /* CITY ONE 12/12 (rule 622(d)): a parapet a metre high (it stood a storey, so a roof read as a hollow box) and the plant on
+                 the roof as units a q square (it was a one-texel spike on 8 in 100 texels, a carpet of needles) */
+              lift = burned ? (r < 0.35 ? T : 2 * T) : wbh + (wring ? 0.3 * T : 0);
+              part = burned ? (r < 0.35 ? PART.hole : PART.burn) : (!wring && rq < 0.07 ? PART.spot : PART.roof);
+              if (!burned && part === PART.spot) lift += 0.5 * T;
               if (!burned && wsa >= 2.7 && (Math.floor(wa) % 2) === 0) part = PART.window;   /* the loading docks on the drive */
             } else if (wband >= 0 && wsa >= 3.1) part = PART.edge;   /* the dock apron */
             else if (wband >= 0 && Q >= 4 && vbHash(Math.floor(wa), gy * 7 + wband, sd + 443) < 0.18 && wsa < 0.5) { lift = 1.0 * T; part = PART.roofL; }   /* a container along the back fence */
@@ -30726,10 +30730,13 @@ function vbCityCore(inp){
             var ax = boxAlongX ? qx : qy, bi = nBox === 1 ? 0 : Math.min(nBox - 1, Math.floor((ax - 1) * nBox / 10)), b0 = 1 + Math.ceil(bi * 10 / nBox), b1 = 1 + Math.ceil((bi + 1) * 10 / nBox) - 1;
             var gap = nBox > 1 && ((ax === b1 && bi < nBox - 1));
             if (!gap) {
-              var bh = (4 + Math.floor(vbHash(gx * 3 + bi, gy, sd + 31) * 6)) * T, ring = (qx === 1 || qx === 10 || qy === 1 || qy === 10 || ax === b0 || ax === b1 - (bi < nBox - 1 ? 1 : 0));
-              lift = burned ? (r < 0.35 ? T : 2 * T) : bh + (ring ? T : 0);
-              part = burned ? (r < 0.35 ? PART.hole : PART.burn) : (r < 0.08 ? PART.spot : PART.roof);
-              if (!burned && part === PART.spot) lift += 1.5 * T;
+              /* CITY ONE 12/12 (rule 622(d)): the parapet a thin lip a metre high round each box (it was a whole q wide and a storey high,
+                 so every roof read as a hollow box), the roof's plant as units a q square (it was a carpet of one-texel spikes) */
+              var rcu = (tx + 0.5) / Q, rcv = (ty + 0.5) / Q, rax = boxAlongX ? rcu : rcv, rend = bi < nBox - 1 ? b1 : 11;
+              var bh = (4 + Math.floor(vbHash(gx * 3 + bi, gy, sd + 31) * 6)) * T, ring = Math.min(rcu - 1, 11 - rcu, rcv - 1, 11 - rcv, rax - b0, rend - rax) < 0.4;
+              lift = burned ? (r < 0.35 ? T : 2 * T) : bh + (ring ? 0.3 * T : 0);
+              part = burned ? (r < 0.35 ? PART.hole : PART.burn) : (!ring && rq < 0.07 ? PART.spot : PART.roof);
+              if (!burned && part === PART.spot) lift += 0.5 * T;
               if (!burned && qx === 2 && qy % 2 === 0) part = PART.window;
             }
           }
@@ -30898,6 +30905,7 @@ function vbCityCore(inp){
      of its own size, a mountain is its bands by height; roads, water, trees and the burned keep the painting's own. ==== */
   var CK = inp.cook || null, THM = inp.thm || null, DUSTG = 128;
   /* WHOSE STREETS, WHETHER THEY HAVE POWER, WHAT THE PLACE CAN PAY FOR: engine/bohemia_district_look.js (WORLD 17, rule 485(a)(b)) */
+  var HOLD = inp.hold || null;   /* CITY ONE (rule 622(c)): whose ground each block is, the palette's index */
   var TURF = inp.turf || null, TPAL = inp.turfPal || null, DLD = typeof vbDistrictDay === 'function' ? vbDistrictDay : (typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.day : null),
       DLL = typeof vbDistrictLit === 'function' ? vbDistrictLit : (typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.lit : null),
       DLN = typeof vbDistrictLight === 'function' ? vbDistrictLight : (typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.light : null), OCC = inp.occ || null,
@@ -30922,8 +30930,15 @@ function vbCityCore(inp){
       /* a house is its lot's (three by three a block); a tower, a casino, a works or shop block is one building, one colour */
       var lot = cl2 === VB_CLASS.houses, ka = lot ? gx * 3 + lx : gx * 7 + 3, kb = lot ? gy * 3 + ly : gy * 7 + 5;
       var hl = vbHash(ka, kb, sd + 81);
+      /* CITY ONE 12/12 (rule 622(d)): A SUBDIVISION IS ONE DEVELOPER'S (the real valley: tract houses built a square mile at a time, two
+         or three roof tiles to a tract). A house's roof is one of its tract's two (a tract three blocks a side, the two picked from the
+         theme's own list), seven in ten the first: it was any of the theme's colours on every lot, confetti from above */
+      if (lot && TH.roof && TH.roof.length > 1) { var trh = vbHash(Math.floor(gx / 3), Math.floor(gy / 3), sd + 87), tr0 = Math.floor(trh * TH.roof.length) % TH.roof.length, tr1 = (tr0 + 1 + Math.floor(vbHash(Math.floor(gy / 3), Math.floor(gx / 3), sd + 89) * (TH.roof.length - 1))) % TH.roof.length;
+        hl = ((hl < 0.7 ? tr0 : tr1) + 0.5) / TH.roof.length; }
       if (top && TH.roof && TH.roof.length) { var rc = TH.roof[Math.floor(hl * TH.roof.length) % TH.roof.length]; return mute(part2 === PART.roofL ? [rc[0] * 0.9, rc[1] * 0.9, rc[2] * 0.9] : rc, lot ? 0.2 : 0.3); }
-      if (!top && TH.wall && TH.wall.length) return mute(TH.wall[Math.floor(vbHash(ka, kb, sd + 83) * TH.wall.length) % TH.wall.length], lot ? 0.24 : 0.36);
+      if (!top && TH.wall && TH.wall.length) { var hw = vbHash(ka, kb, sd + 83);
+        if (lot && TH.wall.length > 1) { var twh = vbHash(Math.floor(gx / 3) + 11, Math.floor(gy / 3), sd + 91), tw0 = Math.floor(twh * TH.wall.length) % TH.wall.length, tw1 = (tw0 + 1) % TH.wall.length; hw = ((hw < 0.72 ? tw0 : tw1) + 0.5) / TH.wall.length; }   /* the tract's stucco, two to a tract */
+        return mute(TH.wall[Math.floor(hw * TH.wall.length) % TH.wall.length], lot ? 0.24 : 0.36); }
       return null;
     }
     if (part2 !== PART.ground && part2 !== PART.spot && part2 !== PART.row) return null;
@@ -30975,7 +30990,7 @@ function vbCityCore(inp){
           var gu = (Math.abs(sxp - Hq) < J && Math.abs(sxm - Hq) < J) ? (sxp - sxm) * 0.5 : 0, gv = (Math.abs(syp - Hq) < J && Math.abs(sym - Hq) < J) ? (syp - sym) * 0.5 : 0;
           sh += 0.4 * Math.max(-1, Math.min(1, gu)) + 0.2 * Math.max(-1, Math.min(1, gv)); } }
       else { sh = (sxp < syp) ? 0.56 : 0.76;
-        if ((cl2 === VB_CLASS.tower || cl2 === VB_CLASS.casino || cl2 === VB_CLASS.roof || (cl2 === VB_CLASS.houses && (ci >> 10) === VB_SUB.apartment) || (cl2 === TW_K && Hq > 3.5 * T)) && liftk > 1 && (liftk % 2) === 1 && Hq - liftk > 1) sh *= cl2 === VB_CLASS.roof || cl2 === TW_K ? 0.8 : cl2 === VB_CLASS.houses ? 0.74 : 0.55; }   /* __EVERY_TOWN_ITS_OWN__: a town's box has its storeys */   /* __THE_MAP_STANDS_UP__: a storey a window band, a tower's dark like COOK's */
+        if ((cl2 === VB_CLASS.tower || cl2 === VB_CLASS.casino || cl2 === VB_CLASS.roof || (cl2 === VB_CLASS.houses && (ci >> 10) === VB_SUB.apartment) || (cl2 === TW_K && Hq > 3.5 * T)) && liftk > 1 && (VB_STOREY_BANDS ? (Math.floor(liftk / Math.max(1, T)) % 2) === 1 : (liftk % 2) === 1) && Hq - liftk > 1) sh *= cl2 === VB_CLASS.roof || cl2 === TW_K ? 0.8 : cl2 === VB_CLASS.houses ? 0.74 : (VB_STOREY_BANDS ? 0.68 : 0.55); }   /* CITY ONE 12/12 (rule 622(d)): a window band a STOREY tall (T texels, one storey at every zoom), was one texel at every zoom: five times as many bands on a close tile as on the whole painting, a wavy moire down every tower; a tower's band a touch softer */   /* __EVERY_TOWN_ITS_OWN__: a town's box has its storeys */   /* __THE_MAP_STANDS_UP__: a storey a window band, a tower's dark like COOK's */
       /* __THE_FREEWAYS_ARE_FREEWAYS__: under the deck's fascia, the dark slot under the bridge and a lit column every 4 q along its run
          (the face the camera sees runs along u when the ground beyond it is south, along v when it is east) */
       if (DECK && !top && cl2 === VB_CLASS.freeway && DECK[qo] > 0 && liftk < DECK[qo] * 0.8) {
@@ -30994,9 +31009,13 @@ function vbCityCore(inp){
       var dK = cl2 === VB_CLASS.casino ? 1 : cl2 === VB_CLASS.tower ? 2 : (cl2 === VB_CLASS.houses || cl2 === VB_CLASS.roof) ? 3 : cl2 === TW_K ? 4 : 0;
       var dmk = TURF && dbi >= 0 ? TURF[dbi] : 0, dwl = dK === 4 && TWL && TWL[ci >> 10] && TWL[ci >> 10].wl != null ? TWL[ci >> 10].wl : -1;
       var dHome = cl2 === VB_CLASS.houses, docc = dHome && OCC && dbi >= 0 ? OCC[dbi] : -1;   /* who lives in this house (-1 not a house, or not known) */
+      var hmk = HOLD && dbi >= 0 && dK && dK < 4 && !(cl2 === VB_CLASS.houses && ((ci >> 10) === VB_SUB.estate || (ci >> 10) === VB_SUB.gated)) ? HOLD[dbi] : 0, hbk = -1;   /* an estate or a gated street keeps its own pale tile: the money's enclave wears nobody's paint (and the districts read apart, THE MAP STANDS UP D1) */   /* CITY ONE (rule 622(c)): the holder of this block, and this building's one roll (a house is its lot's, three a block side; anything else its block's) */
+      if (hmk) { var hlx = Math.floor((qu - (dbx + PAD) * S) * 3 / S), hly = Math.floor((qv - (dby + PAD) * S) * 3 / S), hlot = cl2 === VB_CLASS.houses;
+        hbk = vbHash(hlot ? (dbx + X0) * 3 + hlx : (dbx + X0) * 7 + 3, hlot ? (dby + Y0) * 3 + hly : (dby + Y0) * 7 + 5, sd + 97); }
       if (dK && DLD) b = DLD(b, dK, part2 === PART.neon, part2 === PART.window, top, top && Hq >= 2 * T, liftk, Q, dbi < 0 || live[dbi] ? 1 : 0, wsv,
                              dmk && TPAL ? TPAL.tag[dmk] : null, dwl, qu + XS, qv + YS, sd, DUSTG, docc, top && part2 === PART.ground,
-                             dHome && top && (part2 === PART.row || part2 === PART.line) && (ci >> 10) > 0 && (ci >> 10) !== VB_SUB.trailer && (ci >> 10) !== VB_SUB.apartment);   /* an estate's pool */
+                             dHome && top && (part2 === PART.row || part2 === PART.line) && (ci >> 10) > 0 && (ci >> 10) !== VB_SUB.trailer && (ci >> 10) !== VB_SUB.apartment,   /* an estate's pool */
+                             hmk && TPAL ? TPAL.tag[hmk] : null, hbk, Hq);
       var o8 = (vv * P + uu) * 4, hk = 0;   /* hk: the home that wrote this texel's light last (1 its lamps, 2 a fire), 0 anything else */
       for (var z = 0; z < 3; z++) { day[o8 + z] = b[z] * sh; night[o8 + z] = b[z] * sh * NM[z]; }
       day[o8 + 3] = 255; night[o8 + 3] = 255;
@@ -31150,7 +31169,7 @@ function vbWorker(){
         + '\nvar VB_OUT=' + JSON.stringify(VB_OUT) + ';\nvar VB_COL=' + JSON.stringify(VB_COL) + ';\nvar VB_FAR_HAZE=' + VB_FAR_HAZE + ';'
         + '\nvar VB_FRONT=' + VB_FRONT + ';'
         + '\nvar VB_CLASS=' + JSON.stringify(VB_CLASS) + ';\nvar VB_CCOL=' + JSON.stringify(VB_CCOL) + ';\nvar VB_SUB=' + JSON.stringify(VB_SUB) + ';\nvar VB_LAST=null;'
-        + '\nvar VB_TALL=' + JSON.stringify(VB_TALL) + ';' + '\nvar VB_JOIN=' + JSON.stringify(VB_JOIN) + ';'   /* __THE_MAP_STANDS_TALLER__ */
+        + '\nvar VB_TALL=' + JSON.stringify(VB_TALL) + ';' + '\nvar VB_JOIN=' + JSON.stringify(VB_JOIN) + ';' + '\nvar VB_STOREY_BANDS=' + (VB_STOREY_BANDS ? 'true' : 'false') + ';'   /* __THE_MAP_STANDS_TALLER__ */   /* CITY ONE: the storey bands */
         + '\nvar VB_SHORE=' + JSON.stringify(VB_SHORE) + ';'   /* __THE_LAKE_HAS_ITS_RING__ */
         + '\nvar VB_STOREYS=' + JSON.stringify(vbStoreysTable()) + ';'   /* __FIGHT_KINDS__ */
         + '\nonmessage=function(e){ if(e.data&&e.data.kind===\'last\'){ if(e.data.L) VB_LAST=e.data.L; return; }'   /* __A_PAINTER_WITH_NOTHING_TO_DO_IS_LET_GO__: a painter made again is handed the land's heights its last bake left */
@@ -31207,6 +31226,26 @@ function vbDistrictGrids(){
         function (x, y){ return BohemiaPopulation.zoneAt(om, POWER, x, y, seed); }, function (x, y){ return BohemiaPopulation.headsAt(om, POWER, x, y, seed); }); } catch (_e) { G.occ = null; }   /* who lives where: the census */
     G.key = key; G.power = POWER; G.pal = P; G.seed = om.seed; return (VB_DL = G); } catch (_e) { return null; }
 }
+/* ==== THE HOLDER'S COLOUR IS ON ITS BUILDINGS (CITY ONE 12/12/26, VAMILY rule 622(c), COLOUR IS TERRITORY in its new form). Whose ground
+   each block is (the territory the deleted border lines outlined: turfGrid's own, his factions' ground) as the painter's palette index,
+   one array a valley; the painter paints a share of every holder's buildings in its colour, quiet, so the ground reads through the
+   city's own roofs and banners and the map stays one picture. Keyed by the territory and the palette, so a change of hands repaints. ==== */
+var VB_HOLD = { key: null, grid: null, held: 0 };
+function vbHoldGrid(DLP){
+  try {
+    if (!DLP || typeof turfGrid !== 'function') return null;
+    var tg = turfGrid(); if (!tg || !tg.own) return null;
+    var N = om.n, k = String(typeof TURF_MAP_KEY !== 'undefined' ? TURF_MAP_KEY : '') + '|' + DLP.key;
+    if (VB_HOLD.key === k && VB_HOLD.grid && VB_HOLD.grid.length === N * N) return VB_HOLD;
+    var nm = {}, norm = function (v){ return String(v || '').toUpperCase().replace(/[\s_]/g, ''); };
+    for (var i = 0; i < DLP.names.length; i++) if (DLP.tag[i + 1]) nm[norm(DLP.names[i])] = i + 1;
+    var grid = new Uint8Array(N * N), held = 0;
+    for (var c = 0; c < N * N && c < tg.own.length; c++) { var w = tg.own[c]; if (!w) continue; var ix = nm[norm(w)] | 0; if (ix) { grid[c] = ix; held++; } }
+    VB_HOLD = { key: k, grid: grid, held: held, hash: (function (t){ var h = 2166136261 >>> 0; for (var j = 0; j < t.length; j++) { h ^= t.charCodeAt(j); h = Math.imul(h, 16777619) >>> 0; } return h.toString(36); })(k) };
+    return VB_HOLD;
+  } catch (_e) { return null; }
+}
+window.vbHoldGrid = vbHoldGrid;
 function vbCityInput(){
   var N = om.n, cls = new Uint8Array(N * N), live = new Uint8Array(N * N), sub = new Uint8Array(N * N), thm = new Uint8Array(N * N), h = 0;
   var DLG = vbDistrictGrids(), DLP = DLG ? DLG.pal : null, turf = DLP ? DLG.turf : null;   /* whether each block has power, and whose street it is (engine/bohemia_district_look.js) */
@@ -31215,7 +31254,8 @@ function vbCityInput(){
   var tws = vbTownsInput();   /* __THE_TOWN_IS_PAINTED_IN__: the home bases built into the painting, and in its key */
   var lanes = vbLanesValley();   /* __A_STREET_IN_FRONT_OF_EVERY_HOUSE__ */
   var LYC = null; try { LYC = vbLayValley(); } catch (_e) { LYC = null; }   /* __THE_PLACES_ARE_LAID_OUT__ */
-  return { kind: 'city', N: N, S: VB_CS, PAD: VB_CPAD, seed: om.seed, cls: cls, live: live, sub: sub, lanes: lanes, tracks: (VB_LANES && VB_LANES.tr) || null, lay: LYC ? LYC.idx : null, layx: LYC ? LYC.lx : null, layy: LYC ? LYC.ly : null, layT: LYC ? LYC.T : null, layK: LYC ? LYC.K : null, key: om.seed + ':' + h + ':c' + VB_COOK.v + (tws ? ':t' + VB_TOWNS.key : '') + (window.__WS_KEY ? ':ws' + window.__WS_KEY : '') + (DLP ? ':' + DLP.key : ''), wst: window.__WS_CELL || null,   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */
+  var HG = vbHoldGrid(DLP);   /* THE HOLDER'S COLOUR IS ON ITS BUILDINGS */
+  return { kind: 'city', N: N, S: VB_CS, PAD: VB_CPAD, seed: om.seed, cls: cls, live: live, sub: sub, hold: HG ? HG.grid : null, lanes: lanes, tracks: (VB_LANES && VB_LANES.tr) || null, lay: LYC ? LYC.idx : null, layx: LYC ? LYC.lx : null, layy: LYC ? LYC.ly : null, layT: LYC ? LYC.T : null, layK: LYC ? LYC.K : null, key: om.seed + ':' + h + ':c' + VB_COOK.v + (tws ? ':t' + VB_TOWNS.key : '') + (window.__WS_KEY ? ':ws' + window.__WS_KEY : '') + (DLP ? ':' + DLP.key : '') + (HG ? ':h' + HG.hash : ''), wst: window.__WS_CELL || null,   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */
            thm: VB_COOK.themes ? thm : null, cook: VB_COOK.themes, towns: tws, townPal: tws ? VB_TOWNS.pal : null, turf: turf, turfPal: DLP, occ: DLG ? DLG.occ : null, own: DLG ? DLG.own : null };
 }
 var VB_CITY_ON_VB = false;   /* the old way (the painting on VB.worker, behind the land): the speed probe's --quick 0 and the gate's plant */
@@ -31362,11 +31402,12 @@ function vbBoxInput(x0, y0, n, S){
   var DLG = VB_DL && VB_DL.seed === om.seed && VB_DL.n === N ? VB_DL : vbDistrictGrids(), DLP = DLG ? DLG.pal : null, turf = DLP ? new Uint8Array(n * n) : null;   /* the same grids as the whole painting whose key the tile carries */
   var occ = DLG && DLG.occ ? new Uint8Array(n * n) : null;   /* who lives there */
   var own = DLG && DLG.own ? new Uint8Array(n * n) : null;   /* THE TIME OF NIGHT: a gang's own block */
+  var HGB = vbHoldGrid(DLP), hold = HGB ? new Uint8Array(n * n) : null;   /* THE HOLDER'S COLOUR IS ON ITS BUILDINGS: the same grid as the whole painting whose key the tile carries */
   for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) { var gx = x0 + x, gy = y0 + y, k = y * n + x;
     if (gx < 0 || gy < 0 || gx >= N || gy >= N) { cls[k] = 255; thm[k] = 255; continue; }
     var t = om.at(gx, gy); cls[k] = vbClassOf(t && t.district); sub[k] = vbSubOf(t && t.district); thm[k] = vbCookThemeOf(t && t.district);
     var lv = 0; if (DLG) lv = DLG.live[gy * N + gx]; else try { lv = POWER && POWER.at(gx, gy).live ? 1 : 0; } catch (_e) {} live[k] = lv; if (WSC) wst[k] = WSC[gy * N + gx];   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */
-    if (turf) turf[k] = DLG.turf[gy * N + gx]; if (occ) occ[k] = DLG.occ[gy * N + gx]; if (own) own[k] = DLG.own[gy * N + gx]; }
+    if (turf) turf[k] = DLG.turf[gy * N + gx]; if (occ) occ[k] = DLG.occ[gy * N + gx]; if (own) own[k] = DLG.own[gy * N + gx]; if (hold) hold[k] = HGB.grid[gy * N + gx]; }
   var jm = null, xg = null, rp = null;   /* __THE_STREETS_JOIN__: the valley's own masks for these blocks */
   try { var F = vbStreetFlagsValley(), W = F.w; jm = new Uint8Array(n * n); xg = new Uint8Array(n * n); rp = new Uint8Array(n * n);
     for (var y2 = 0; y2 < n; y2++) for (var x2 = 0; x2 < n; x2++) { var gx2 = x0 + x2, gy2 = y0 + y2; if (gx2 < 0 || gy2 < 0 || gx2 >= W || gy2 >= W) continue;
@@ -31382,7 +31423,7 @@ function vbBoxInput(x0, y0, n, S){
            lay: lay, layx: layx, layy: layy, layT: LYV ? LYV.T : null, layK: LYV ? LYV.K : null,
            thm: VB_COOK.themes ? thm : null, cook: VB_COOK.themes,
            jm: jm, xg: xg, rp: rp,
-           towns: VB_TOWNS.list, townPal: VB_TOWNS.list ? VB_TOWNS.pal : null, turf: turf, turfPal: DLP, occ: occ, own: own };   /* __THE_TOWN_IS_PAINTED_IN__: the same towns as the whole painting whose key the tile carries */
+           towns: VB_TOWNS.list, townPal: VB_TOWNS.list ? VB_TOWNS.pal : null, turf: turf, turfPal: DLP, occ: occ, own: own, hold: hold };   /* __THE_TOWN_IS_PAINTED_IN__: the same towns as the whole painting whose key the tile carries */
 }
 function vbTileLand(r){
   if (r && r.key && VBT.flying[r.key]) { var wk = VBT.flying[r.key]; delete VBT.flying[r.key]; VBT.fly = Math.max(0, VBT.fly - 1); if (wk.w) VBT.idle.push(wk.w); }   /* __THE_MAP_PAINTS_ON_EVERY_CORE__ */
@@ -32149,7 +32190,7 @@ function renderCity(){
          size. The HUE is untouched, which is the part that is his; only value and
          saturation are pushed up so a one-pixel line survives. Yours is pushed
          further, because "that one is mine" is the first thing anybody looks for. */
-      var __inkCache = {}, __drew = {};
+      var __inkCache = {};
       function __holderInk(who, mine){
         var k = who + (mine ? '|m' : '');
         if(__inkCache[k]) return __inkCache[k];
@@ -32173,74 +32214,12 @@ function renderCity(){
         } catch(_e){}
         __inkCache[k]=out; return out;
       }
-      g.save();
-      g.lineWidth = Math.max(1, Math.min(TW * 0.10, 3));
-      /* __ONE_STROKE_A_COLOUR__ (WORLD THIRTEEN 11/26, rule 480(c), row 661: the zoom-out freeze at its source). MEASURED (the demo, a
-         phone, the GPU canvas on; a Chrome trace of a new valley at the far stop): one frame waited 12 to 14 s on the GPU, and the GPU's
-         batch held 128,893 single-line draws; counted on the page, 108,000 strokes in 8 s from the two lines below, 19,134 canvas calls
-         in one frame: every border edge of every block on the glass was its own path and its own stroke, with its colour, alpha and
-         width set again each time. NOW each holder's edges (his own, or theirs) go into ONE path and are stroked once: the same edges,
-         the same ink, alpha and width; where two of one holder's edges meet, their corner is painted once instead of twice (no brighter
-         dot at the joint). MAP_TURF_ONE_STROKE = false is the old way (a checker's plant). */
-      var __grp = MAP_TURF_ONE_STROKE ? {} : null, __norm = {}, __ownOf = {}, __tmN = __tm ? __tn(__tm) : '';
-      for(var __ty = 0; __ty < __N; __ty++) for(var __tx = 0; __tx < __N; __tx++){
-        var __me = __tg.own[__ty * __N + __tx];
-        if(!__me) continue;
-        var __e = (__tg.own[__ty * __N + __tx + 1] !== __me && __tx + 1 < __N);
-        var __s = (__tg.own[(__ty + 1) * __N + __tx] !== __me && __ty + 1 < __N);
-        if(!__e && !__s) continue;
-        var __q = iso(__tx, __ty, ox, oy);
-        if(__q.sx < -60 || __q.sx > CVW + 60) continue;
-        if(__q.sy < -60 || __q.sy > CVH + 60) continue;
-        var __own = __grp ? (__tm ? (__ownOf[__me] !== undefined ? __ownOf[__me] : (__ownOf[__me] = (__tn(__me) === __tmN))) : false) : !!(__tm && __tn(__me) === __tn(__tm));   /* __ONE_STROKE_A_COLOUR__: each holder's name read once a frame, not once an edge */
-        if(__grp){ var __ik = __holderInk(__me, __own); if(!(__ik in __norm)){ g.strokeStyle = __ik; __norm[__ik] = g.strokeStyle; }
-          __drew[__me] = __norm[__ik];
-          var __gk = __ik + (__own ? '|m' : ''), __TG = __grp[__gk] || (__grp[__gk] = { ink: __ik, own: __own, p: new Path2D() });
-          if(__e){ __TG.p.moveTo(__q.sx + TW/2, __q.sy + TH/2); __TG.p.lineTo(__q.sx, __q.sy + TH); }
-          if(__s){ __TG.p.moveTo(__q.sx, __q.sy + TH); __TG.p.lineTo(__q.sx - TW/2, __q.sy + TH/2); }
-          continue; }
-        g.strokeStyle = __holderInk(__me, __own);
-        /* AND THE RENDER SAYS WHAT IT ACTUALLY DID, the same way this renderer
-           already publishes its label boxes. A source grep for the function name
-           proves the code exists; only this proves a border was painted in a
-           faction's own colour on a real canvas. */
-        __drew[__me] = g.strokeStyle;
-        /* *** "THE STREETS DON'T LOOK LIKE STREETS." (Paolo 9/13, THE FIVE
-           MINUTES.) THIS LAYER WAS A LOT OF WHY, AND IT TOOK THREE MEASUREMENTS
-           TO BE SURE OF IT. ***
-           The same CITY frame on a phone, one session, one camera, one clock, the
-           border weight the only thing moved: loud, the map is a lattice of green,
-           red and blue running along every street and the roads disappear under
-           it. Quiet, the roads read as roads, the blocks read as blocks, and the
-           lights read as lights -- and the territory is still there, still in his
-           ink, on the same seen edge.
-           AND THE CAUSE IS THIS LANE'S OWN DESIGN WORKING TOO WELL: [who holds]
-           put every border along something you can see -- a road, a freeway, a
-           rail line -- so a border IS a stripe down the middle of a street. At
-           0.62 alpha and three pixels that stops being a boundary and becomes the
-           street's paint job.
-           THE HUE IS UNTOUCHED, AND SO IS __holderInk, which the tracks share and
-           a gate pins. Only the shout comes down. Yours stays brighter than
-           theirs, which was always deliberate: "that one is mine" is the first
-           thing anybody looks for. */
-        g.globalAlpha = __own ? 0.55 : 0.26;
-        g.lineWidth = __own ? Math.max(1, Math.min(TW * 0.07, 2)) : Math.max(1, Math.min(TW * 0.05, 1.5));
-        /* THE ISO EDGE, NOT A SQUARE. A cell is a diamond here, so its east side is
-           the lower-right run and its south side the lower-left one; drawing a box
-           would put the line through the middle of the neighbouring block. */
-        if(__e){ g.beginPath(); g.moveTo(__q.sx + TW/2, __q.sy + TH/2);
-                 g.lineTo(__q.sx, __q.sy + TH); g.stroke(); }
-        if(__s){ g.beginPath(); g.moveTo(__q.sx, __q.sy + TH);
-                 g.lineTo(__q.sx - TW/2, __q.sy + TH/2); g.stroke(); }
-      }
-      if(__grp) for(var __gk2 in __grp){ var __G2 = __grp[__gk2];   /* __ONE_STROKE_A_COLOUR__: each holder's edges, stroked once */
-        g.strokeStyle = __G2.ink; g.globalAlpha = __G2.own ? 0.55 : 0.26;
-        g.lineWidth = __G2.own ? Math.max(1, Math.min(TW * 0.07, 2)) : Math.max(1, Math.min(TW * 0.05, 1.5));
-        g.stroke(__G2.p); MAP_TURF_STROKES.n++; }
-      MAP_TURF_STROKES.frames++;
-      g.restore();
-      g.globalAlpha = 1;
-      try { window.__TURF_INK = __drew; } catch(_e2){}
+      /* ==== NO TERRITORY OUTLINES (CITY ONE 12/12/26, VAMILY rule 622(c); Paolo 12/12: 'I'm tired of seeing the colored outline of the
+         different settlements, that makes it look really sloppy and ugly. I'd rather just see buildings with that settlement's color on
+         them pretty much'). The border lines that ran down the middle of every street in each holder's ink (9/6 [who holds], quieted
+         9/13, one stroke a colour 11/26) are DELETED, not hidden: a holder's ground now reads through its BUILDINGS, its colour on its
+         roofs and its banners, painted into the map's own picture (the painter's HOLD, vbHoldGrid and vbDistrictDay's hold, COLOUR IS
+         TERRITORY in its new form). __holderInk stays: the tracks and the lights below are drawn in it. ==== */
 
       /* ==== __WHOSE_FOOTPRINTS_ARE_THESE__ (9/12, [tracks read]) =============
          "every faction leaves its own tracks on the map, so a player can look at

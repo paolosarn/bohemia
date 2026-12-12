@@ -6,9 +6,9 @@
    camera (ours walks, on his ask: the arrows keep the camera, slices/bohemia_ui_materials.js __BATTLE_BROTHERS_KEYS__).
    ONE MODULE, the page only calls draw():
      THE EDGE    a town a click would open (the map's own answer, BohemiaMapFinger.which: the tap's rule, so lit means a click enters)
-                 under the mouse, under a finger held down, or the town his crew stands on or beside, lights the edge of the ground it
-                 is painted on (one pixel in its own colour over a dark one; THE BORDER IS ONE PIXEL WHERE HE SEES IT, COLOUR IS
-                 TERRITORY), a ring on the block it is entered by, and a line round its name. Never under the fog.
+                 under the mouse, under a finger held down, or the town his crew stands on or beside, lights a line round its name
+                 and (mouse or finger only) a ring on the block it is entered by. Never under the fog. (Its ground's coloured outline
+                 was deleted 12/12, rule 622(c): no settlement outlines on the map.)
      THE CURSOR  a hand over anything a click does something with (a town, a party, a post, a job's mark, a boss's door), the arrow
                  over bare ground, where a click only walks.
      WASD        on a computer W A S D walk his crew a block at a time while held (up, left, down, right on the glass; two held, the
@@ -73,13 +73,13 @@
     try { if (fogHides(t.x, t.y)) return false; } catch (e) {}
     var a = iso(f.x0, f.y0, ox, oy), b = iso(f.x0 + f.n, f.y0, ox, oy), c = iso(f.x0 + f.n, f.y0 + f.n, ox, oy), d = iso(f.x0, f.y0 + f.n, ox, oy);
     if (Math.max(a.sx, b.sx, c.sx, d.sx) < -20 || Math.min(a.sx, b.sx, c.sx, d.sx) > CVW + 20 || Math.max(a.sy, c.sy) < -20 || Math.min(a.sy, c.sy) > CVH + 20) return false;
-    var path = function () { g.beginPath(); g.moveTo(Math.round(a.sx) + 0.5, Math.round(a.sy) + 0.5); g.lineTo(Math.round(b.sx) + 0.5, Math.round(b.sy) + 0.5);
-      g.lineTo(Math.round(c.sx) + 0.5, Math.round(c.sy) + 0.5); g.lineTo(Math.round(d.sx) + 0.5, Math.round(d.sy) + 0.5); g.closePath(); };
     g.save();
-    g.lineJoin = 'miter'; g.globalAlpha = 0.8; g.strokeStyle = 'rgba(8,6,4,0.85)'; g.lineWidth = 3; path(); g.stroke();
-    g.globalAlpha = (why === 'party') ? 0.75 : 1; g.strokeStyle = colourOf(t.name); g.lineWidth = 1; path(); g.stroke();
-    /* the door it is entered by: a thin ring on that block's ground */
-    var dr = why === 'party' ? [city.x | 0, city.y | 0] : doorOf(t);
+    /* CITY ONE 12/12/26 (VAMILY rule 622(c), newer than 534(a); Paolo 12/12: 'I'm tired of seeing the colored outline of the different
+       settlements, that makes it look really sloppy and ugly'): the coloured outline of the town's ground is DELETED. What still says
+       where a click goes: the hand cursor, the line round its name, and, only under a mouse or a held finger, the thin ring on the
+       block a click enters by (never the party's own standing ring: his crew already stands in one). The foot is still measured so
+       the record below says which ground a click opens. */
+    var dr = why === 'party' ? null : doorOf(t);
     if (dr) { var q = iso(dr[0], dr[1], ox, oy), fy = q.sy + TH / 2;
       g.globalAlpha = 0.9; g.strokeStyle = 'rgba(8,6,4,0.8)'; g.lineWidth = 3; g.beginPath(); g.ellipse(q.sx, fy, Math.max(5, TW * 0.32), Math.max(2.5, TW * 0.16), 0, 0, 7); g.stroke();
       g.strokeStyle = '#f2e6c8'; g.lineWidth = 1; g.beginPath(); g.ellipse(q.sx, fy, Math.max(5, TW * 0.32), Math.max(2.5, TW * 0.16), 0, 0, 7); g.stroke(); }

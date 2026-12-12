@@ -6,7 +6,7 @@
    PAOLO 12/6: 'you're not quite sure where the territory of the clickable stuff starts... could I press WASD to move my team around'.
 
    ON HIS COMPUTER (the demo, a mouse and a keyboard):
-     E1 the mouse over a town's name lights that town's edge (its ground's outline, its door, its name) and the cursor is a hand; the
+     E1 the mouse over a town's name lights that town (its door, its name; its ground's outline deleted 12/12, rule 622(c)) and the cursor is a hand; the
         mouse over bare ground lights nothing and the cursor is the arrow; what lights is what a click would open (the finger's answer)
      E2 his crew on or beside a town's ground lights that town
      K1 D held walks his crew (blocks crossed, the clock on), the camera with him; let go, he stops within a block
@@ -52,7 +52,7 @@ const sleep = (ms) => new Promise(r => setTimeout(r, ms));
   if (bare) { await pg.mouse.move(cb.x + bare.sx * cb.k, cb.y + bare.sy * cb.k); await sleep(200); await pg.mouse.move(cb.x + bare.sx * cb.k + 1, cb.y + bare.sy * cb.k); await sleep(400); }
   const e1b = await fr.evaluate(() => ({ st: BohemiaTownEdge.status(), cursor: document.getElementById('cv').style.cursor }));
   const lit = (e1.st.drew || []).filter(q => q.why === 'mouse');
-  ok('E1 the mouse on ' + t.n + '\'s name lights its edge and door, the cursor a hand; on the bare ground nothing lights and the cursor is the arrow',
+  ok('E1 the mouse on ' + t.n + '\'s name lights its name and its door (no outline of its ground since 12/12, rule 622(c)), the cursor a hand; on the bare ground nothing lights and the cursor is the arrow',
      !!plate && e1.st.hover === t.n && lit.length === 1 && lit[0].name === t.n && !!lit[0].door && e1.cursor === 'pointer' && !!bare && !e1b.st.hover && e1b.cursor === '',
      JSON.stringify({ hover: e1.st.hover, lit: lit.map(q => q.name + (q.door ? ' door ' + q.door : '')), cursor: e1.cursor, bare: !!bare, after: e1b.st.hover, cursor2: e1b.cursor }));
   /* E2: his crew beside the town */
