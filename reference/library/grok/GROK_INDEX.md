@@ -231,3 +231,4 @@ Newest first.
 - 2026-12-12 | ASK | GROK_ASK_65_CIV5_HAPPINESS_SPECIALISTS_2026_12_12.md | Civ V happiness specialists
 - 2026-12-12 | ASK | GROK_ASK_66_BOHEMIA_ECONOMY_SWEEP_2026_12_12.md | Bohemia economy sweep
 - 2026-12-12 | ASK | GROK_ASK_67_BOHEMIA_COMBAT_FLOOR_SWEEP_2026_12_12.md | Bohemia combat floor sweep
+- 2026-12-12 | ASK | GROK_ASK_68_BOHEMIA_BATTERY_BARTER_SWEEP_2026_12_12.md | Bohemia battery barter sweep
