@@ -38,6 +38,7 @@
     + '.bm-mp .line{--cw:46px;display:flex;flex-wrap:wrap;gap:2px;min-width:0}'
     + '.bm-mp .cell{flex:0 0 var(--cw);width:var(--cw);height:var(--cw);box-sizing:border-box;position:relative;overflow:hidden;background:#16110c;border:1px solid var(--line,#4a3b2c);border-radius:3px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}'
     + '.bm-mp .cell.full{background:linear-gradient(#2e241a,#1d1610);border-color:#4a3b2c}'
+    + '.bm-mp{--ct-name:11px;--ct-name-long:11px;--ct-band:13px}'   /* ROSTER TWO 12/12: the shared tile's name keeps this sheet's 11 px floor (BohemiaNoScroll.FLOOR) */
     + '.bm-mp .cell.sel{outline:2px solid var(--gold,#f4cf7c);outline-offset:-1px}'
     + '.bm-mp .cell:not(.full){cursor:default}'
     + '.bm-mp .cell canvas.head{position:absolute;left:50%;top:0;height:100%;width:auto;aspect-ratio:1;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none}'
@@ -85,12 +86,29 @@
     if (look && F) F.ready(function () { if (!F.has(look)) return; c.width = c.height = F.SIZE; c.dataset.face = 'fresh'; F.draw(c.getContext('2d'), look, F.SIZE, dim); });
     return c;
   }
-  /* one man's cell: the crew screen's line cell, the same parts in the same places */
+  /* ROSTER TWO 12/12 (VAMILY rule 624, Paolo 12/12: the crew's tiles 'ugly and cluttered... the top of their helmets'): the crew
+     screen's tile is now ONE function, slices/bohemia_crew_tile.js (his bare face on his eyes, his name in a band, one mark), and
+     this picker draws the very same tile in its own box. A page that has not loaded it gets it here, from this file's own folder */
+  var TILE_ASKED = false;
+  function wantTile() {
+    if (root.BohemiaCrewTile || TILE_ASKED || !D) return; TILE_ASKED = true;
+    var me = D.querySelector('script[src*="bohemia_man_picker.js"]'), base = me ? me.getAttribute('src').replace(/bohemia_man_picker\.js.*$/, '') : '';
+    var a = D.createElement('script'); a.src = base + 'bohemia_crew_tile_eyes.js'; a.async = false; D.head.appendChild(a);
+    var b = D.createElement('script'); b.src = base + 'bohemia_crew_tile.js'; b.async = false; D.head.appendChild(b);
+  }
+  wantTile();
+  /* one man's cell: the crew screen's tile, the same parts in the same places */
   function cell(m, o) {
     o = o || {};
     var d = el('div', 'cell' + (m ? ' full' : ''));
     if (!m) { d.setAttribute('aria-label', 'an empty place'); return d; }
     d.dataset.pick = m.name; d.setAttribute('role', 'button'); d.tabIndex = 0;
+    if (root.BohemiaCrewTile) {
+      if (m.days > 0) d.classList.add('wounded');
+      root.BohemiaCrewTile.fill(d, { name: m.name, look: m.look }, { mark: m.days > 0 ? { kind: 'days', text: m.days + 'd' } : m.up ? { kind: 'up', text: '+' } : null });
+      d.setAttribute('aria-label', m.name + (m.days > 0 ? ', hurt ' + m.days + ' days' : ''));
+      return d;
+    }
     d.appendChild(face(m.look));
     d.appendChild(el('b', null, first(m.name)));
     if (m.up) { var up = el('i', 'up', '+'); up.setAttribute('aria-hidden', 'true'); d.appendChild(up); }

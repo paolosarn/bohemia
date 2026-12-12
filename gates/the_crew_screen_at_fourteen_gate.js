@@ -15,6 +15,9 @@
    him and his two bag slots; on the laptop Battle Brothers' shape (him at the top left, the stash beside him, the line along
    the bottom, one screen). THE CONTROL was a git object a shallow clone does not hold (red on main for that alone); it is
    now a PLANTED line of nine fixed 46-point places, which must run off the phone's glass.
+   RE-AIMED 12/12 BY ROSTER TWO (VAMILY rule 624, Paolo 12/12: 'why do the slots... change size?... clean and static'): every place
+   is one fixed grid cell, filled or empty (THE CREW SCREEN SHOWS FACES holds it), so nine across 390 is 37.7 points a face:
+   the face is 36 wide or more here, his first name whole on his tile; the plant is the grid's nine 1fr columns made 46 points.
    Run: node gates/the_crew_screen_at_fourteen_gate.js */
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http'), cp = require('child_process');
@@ -22,7 +25,7 @@ const ROOT = path.dirname(__dirname), PORT = 8899, BEFORE_SHA = '2c89a244';
 const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp' };
 let pass = 0, fail = 0;
 const ok = (m, g, x) => { g ? pass++ : fail++; console.log((g ? '  ok   ' : '  FAIL ') + m + (x !== undefined ? '  [' + x + ']' : '')); };
-const OLD = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_ROSTER_SCREEN.html'), 'utf8').replace('.cell.full{flex:0 1 var(--cw)', '.cell.full{flex:0 0 var(--cw)').replace('.cell:not(.full){flex:1 1 14px', '.cell:not(.full){flex:0 0 var(--cw)');   /* PLANTED: nine fixed places a row */
+const OLD = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_ROSTER_SCREEN.html'), 'utf8').replace('grid-template-columns:repeat(9,minmax(0,1fr))!important', 'grid-template-columns:repeat(9,46px)!important');   /* PLANTED: nine fixed 46-point places a row (RE-AIMED 12/12 BY ROSTER TWO: the line is one grid, rule 624(e)) */
 let old = false;
 const srv = http.createServer((rq, rs) => {
   const u = decodeURIComponent(rq.url.split('?')[0]);
@@ -77,7 +80,7 @@ const READ = () => {
     const r = await p.evaluate(READ);
     const living = r.crew.length, laidN = r.crew.filter(m => m.laid).length;
     ok('PHONE, ' + n + ' men: nothing on the page is wider than the glass', r.docW <= r.W, r.docW + ' of ' + r.W);
-    ok('  every man in the line and the laid-up strip is a fresh face on the glass, 44 wide, his whole name beside it', r.men.length === living && r.men.every(m => m.face === 'fresh' && m.on && m.w >= 44 && m.whole)
+    ok('  every man in the line and the laid-up strip is a fresh face on the glass, 36 wide, his whole name on it', r.men.length === living && r.men.every(m => m.face === 'fresh' && m.on && m.w >= 36 && m.whole)
        && r.crew.every(c => r.men.some(m => m.text.indexOf(c.name) >= 0)), r.men.length + ' of ' + living + (r.men.filter(m => !m.whole || !m.on).map(m => ' cut:' + m.text).join('')));
     /* RE-AIMED 10/26 (CAMP [struck down, he still fights], rule 234): nobody is laid up; a struck-down man stands in the line
        with his wound's days on his cell */

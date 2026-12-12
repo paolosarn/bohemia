@@ -69,7 +69,12 @@ const CLASSIFY = () => {
     const d = c.getContext('2d').getImageData(0, 0, n, n).data;
     let lit = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) lit++;
     if (lit < n * n * 0.3) return { k, look, from: 'blank', lit };
-    if (k === 'fresh') { for (const key of ['rest', 'A', 'E', 'O', 'M']) { const im = await load(F.src(look, key, n)); if (im && same(d, px(im, 0, 0, im.naturalWidth, im.naturalHeight, n))) return { k, look, from: 'portrait:' + key }; }
+    /* RE-AIMED 12/12 BY ROSTER TWO (VAMILY rule 624(a)): a crew tile is the same fresh portrait cropped on his eyes (data-crop, the
+       tile's own painter slices/bohemia_crew_tile.js paintCrop), so it is compared to the portrait through that crop */
+    const cr = c.dataset.crop && window.BohemiaCrewTile ? c.dataset.crop.split(',').map(Number) : null;
+    const thru = im => { if (!cr) return px(im, 0, 0, im.naturalWidth, im.naturalHeight, n); const o = document.createElement('canvas'); o.width = o.height = n; const x = o.getContext('2d');
+      x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; window.BohemiaCrewTile.paintCrop(x, im, { x: cr[0], y: cr[1], s: cr[2] }, n); return x.getImageData(0, 0, n, n).data; };
+    if (k === 'fresh') { for (const key of ['rest', 'A', 'E', 'O', 'M']) { const im = await load(F.src(look, key, cr ? 128 : n)); if (im && same(d, thru(im))) return { k, look, from: 'portrait:' + key + (cr ? ':crop' : '') }; }
       return { k, look, from: 'unknown' }; }
     if (k === 'sheet') { const im = await load(window.__sheetSrc(look)); if (im) for (const y of [0]) if (same(d, px(im, im.naturalWidth - 64, y, 64, 64, n))) return { k, look, from: 'sheet-edge' };
       return { k, look, from: 'unknown' }; }

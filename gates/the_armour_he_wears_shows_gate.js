@@ -13,7 +13,9 @@
    plate carrier'):
      C1 the crew card: his figure is drawn with both pieces (the player's count), and the figure's pixels change where his head
         and chest are against the same figure with nothing drawn
-     C2 his portrait on the company's line wears the helmet (the third votes: head gear shows in the portrait)
+     C2 RE-AIMED 12/12 BY ROSTER TWO (VAMILY rule 624(a), Paolo 12/12: 'I don't know if I want to see their helmets anymore... the top
+        of their helmets... not their full face'; it amends the third votes' 'head gear shows in the portrait' for the crew tiles): his
+        face on the company's line stays BARE with the helmet on (C1 still proves the helmet on his body; his HEAD slot shows it)
      F1 the fight: he is drawn with both, facing the glass and facing east, on the fight's own board
      F2 his face on the fight's bar and turn strip wears the helmet
      K1 the camp: the camp screen draws him at the fire with both
@@ -93,7 +95,7 @@ async function crewCard(b, base, profile, errs) {
 }
 const PUT = ([slot, id, sel]) => { const S = BohemiaRosterScreen.state, i = sel == null ? S.sel : sel, m = S.crew[i]; m.gear[slot] = id ? BohemiaRoster.itemOf(slot, id) : null; BohemiaRosterScreen.choose(i); return !!(id ? m.gear[slot] : true); };
 const FIG = () => { const c = document.querySelector('.rbody'); if (!c) return null; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let h = 0; for (let i = 0; i < d.length; i++) h = (h * 31 + d[i]) | 0; return { w: c.width, h: c.height, px: Array.from(d), hash: h }; };
-const FACEPX = () => { const c = document.querySelector('.cell.sel canvas.head') || document.querySelector('canvas.head'); if (!c) return null; return Array.from(c.getContext('2d').getImageData(0, 0, c.width, c.height).data); };
+const FACEPX = () => { if (window.BohemiaWoundFaces && BohemiaWoundFaces.still) BohemiaWoundFaces.still(true); const c = document.querySelector('.cell.sel canvas.head') || document.querySelector('canvas.head'); if (!c) return null; return Array.from(c.getContext('2d').getImageData(0, 0, c.width, c.height).data); };
 const diff = (a, b) => { if (!a || !b || a.length !== b.length) return -1; let n = 0; for (let i = 3; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) > 8 || Math.abs(a[i - 1] - b[i - 1]) > 24 || Math.abs(a[i - 3] - b[i - 3]) > 24) n++; return n; };
 
 /* --shoot: the man on this screen bare (the drawing off) and wearing it, cut around his head (BohemiaWear.at[who], in the
@@ -131,7 +133,7 @@ async function crewLegs(b, base, profile, errs) {
     ok('C1 ' + profile + ': the crew card draws him in the police riot helmet and the police vest', cOk(c, d),
       'helmet ' + (c['head:riot_helmet'] | 0) + ' frames, vest ' + (c['body:police_vest'] | 0) + ', ' + d + ' of his pixels changed');
     const f = seen.face || {}, fd = diff(faceOn, faceBare);
-    ok('C2 ' + profile + ': his portrait wears the helmet', !!f['head:riot_helmet'] && fd > 200, (f['head:riot_helmet'] | 0) + ' paints, ' + fd + ' pixels of his face changed');
+    ok('C2 ' + profile + ': his face on the company\'s line stays bare with the helmet on (rule 624(a)), the helmet on his body (C1)', fd >= 0 && fd < 60 && cOk(c, d), fd + ' pixels of his tile changed by the helmet (' + (f['head:riot_helmet'] | 0) + ' helmet paints elsewhere on the page)');
     if (profile === 'phone_portrait') {
       /* PLANTED: switched off, C1's own test on what was drawn while it was off (the frames it added, the pixels against bare) */
       const co = seenOff.crew || {}, added = {}; ['head:riot_helmet', 'body:police_vest'].forEach(k => { added[k] = (co[k] | 0) - (c[k] | 0); });

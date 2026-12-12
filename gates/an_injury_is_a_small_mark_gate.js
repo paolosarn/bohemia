@@ -15,7 +15,7 @@
      M3 one real tap on the wound's mark says one plain line (its name and its days) in the screen's line, on the glass and not
         under the phone; the tap is the mark's alone (no stat picked); a tap on a scar says it is for life
      M4 no dev text in those lines or on the marks (rule 569: no 'rule', ranges, formulas, clinic sales, 'NEXT ONE', 'FOR GOOD')
-     M5 his face on the line: the knockdown beads not over his name
+     M5 his face on the line: no knockdown beads on it (rule 624(b), 12/12), his name clear, one mark at most
      M6 nothing threw
    PLANTED (upright): the old card put back in his STATS (the injury module's own build, as the card drew it) turns M1 red.
    node gates/an_injury_is_a_small_mark_gate.js [--shots DIR] [--no-laptop] [--no-plant]
@@ -58,6 +58,7 @@ const READ = (a) => {
   const said = document.getElementById('said');
   return { view: S.view, man: m && m.name, panels, words, marks, iconMax, raise: S.raise ? S.raise.keys.slice() : null,
     beads: tag ? { box: R(tag), name: R(nm), over: ov(R(tag), R(nm)) } : null,
+    tile: cell ? { marks: cell.querySelectorAll(':scope > i').length, name: !!(nm && nm.textContent.trim()) } : null,
     said: said ? { text: (said.textContent || '').trim(), box: R(said), shown: vis(said), under: a && a.ph ? ov(R(said), a.ph) : false, off: !!R(said) && (R(said)[3] > innerHeight + 1 || R(said)[1] < -1) } : null };
 };
 
@@ -101,7 +102,9 @@ async function walk(o, errsAll) {
     ok(tag + ' M3 a tap on a scar says it is his for life ("' + (t2.said && t2.said.text) + '")', !!t2.said && /: a scar for life\.$/.test(t2.said.text));
     const lines = r.marks.map(x => x.say).concat([t1.said && t1.said.text, t2.said && t2.said.text]).filter(Boolean);
     ok(tag + ' M4 no dev text on the marks or in their lines (' + lines.length + ' lines)', lines.every(l => !DEV.test(l)) && r.marks.every(x => !DEV.test(x.text)), lines.filter(l => DEV.test(l)).join(' | '));
-    ok(tag + ' M5 his face on the line: the knockdown beads clear of his name', !!r.beads && !r.beads.over, JSON.stringify(r.beads));
+    /* RE-AIMED 12/12 BY ROSTER TWO (VAMILY rule 624(b), Paolo 12/12: 'ugly and cluttered'): the beads left his tile; it carries his face,
+       his name and at most one mark (his wound's days); the knockdowns are his HITPOINTS bar's mark (M1 to M4) */
+    ok(tag + ' M5 his face on the line: no beads on it, his name clear, at most one mark', r.tile && !r.beads && r.tile.marks <= 1 && r.tile.name, JSON.stringify(r.tile));
     /* INVENTORY: no panel there either */
     await rf.evaluate(() => { const b = [...document.querySelectorAll('[data-view]')].find(x => x.dataset.view === 'bag' && x.tagName === 'BUTTON'); if (b) b.click(); }); await k.wait(1200);
     const inv = await rf.evaluate(READ, { ph });

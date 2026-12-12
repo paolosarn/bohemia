@@ -11897,6 +11897,14 @@ GATES = [
      "seen) and it waited on the map. HOLDS on the demo, real taps on the phone's SETTINGS and SAVE: in a town the panel is what a finger meets "
      "at its middle and the card closed, upright and sideways; CLOSE puts it away and nothing waits on the map; in a road fight SAVE says SAVED "
      "and saved there and then, no hidden panel. Main's files 3/5, this build 8/0. Record #11. About 4 min", True),
+    ('THE CREW SCREEN SHOWS FACES', ['node', 'gates/the_crew_screen_shows_faces_gate.js'],
+     "ROSTER TWO gate, 12/12, VAMILY rule 624 (a) to (e) (PAOLO 12/12, two screenshots: 'ugly and cluttered and fucking tight... the top of their helmets "
+     "for some of the portraits, but not their full face'; 'why do the slots... change size?... Why isn't it just fucking clean and static'). The crew screen "
+     "opened the game's way with his screenshot's company (ten men, helmets on, two wounded, one level waiting), his phone upright, a 360 phone, on its side: "
+     "every measured face's eyes (PORTRAIT's own rendered eye frames, read here, not from the page) land in 0.34 to 0.50 of its tile, one line for every "
+     "man; every tile is the bare portrait through its crop (helmet off); no tile more than one mark (days over plus); all 18 FRONT/BACK slots one box, "
+     "filled or empty, unchanged after a real drag; tiles 36 px wide on his phone. --plant: content-sized empties, a second mark, a top-of-head crop. "
+     "About 2 minutes", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

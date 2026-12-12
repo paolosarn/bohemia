@@ -44,7 +44,7 @@ const srv = http.createServer((rq, rs) => {
   ok('  each is drawn from the fight\'s own people sheets, not a box', drawn);
   /* PORTRAITS ON THE ROSTER (his YES with a note, 104h): the line shows faces, never the tiny full body */
   const heads = await p.evaluate(() => { const cs = [].slice.call(document.querySelectorAll('.cell.full canvas')); return { n: cs.length, head: cs.filter(c => c.classList.contains('head') && c.width === c.height && c.width >= 64).length,   /* 64 the sheet's face, 128 PORTRAIT's fresh one (RUN TWO 10/18) */
-    big: cs.every(c => c.getBoundingClientRect().width >= 44) }; });
+    big: cs.every(c => { const w = c.getBoundingClientRect().width, cw = c.parentElement.getBoundingClientRect().width; return cw >= 36 && Math.abs(w - (cw - 2)) <= 1.5; }) }; });   /* RE-AIMED 12/12 BY ROSTER TWO (rule 624(c)(e)): nine fixed places across his 390 glass are 37.7 a face, the face the tile's width */
   ok('  every man on the line is his face, not his full body, the face the width of his slot', heads.n > 0 && heads.head === heads.n && heads.big, heads.head + ' of ' + heads.n + ' faces');
   /* THE FRESH PORTRAITS (RUN TWO [the fresh portraits wired in], 10/18, rule 115(h) amended; his 'I liked it when it was
      the portrait, not when you zoom in on the creepy model's face'): every face on the line, the wear rows and the card is
@@ -105,8 +105,13 @@ const srv = http.createServer((rq, rs) => {
      above and the tap-off just above should each have posted it once, zero new content. */
   const sfxLog = await p.evaluate(() => (window.__rosterLog || []).filter(x => x.act === 'sfx' && x.ev === 'equip').length);
   ok('wearing gear and taking it off both play the already-approved equip sound', sfxLog === 2, sfxLog + ' equip sfx posts');
-  const sizes = await p.evaluate(() => [].slice.call(document.querySelectorAll('.cell.full, .gslot, #bag .slot, #done'))   /* an empty place in the line is a drop spot, narrower, never a tap (UI 10/25) */.map(e => { const r = e.getBoundingClientRect(); return Math.min(r.width, r.height); }).filter(v => v < 44).length);
-  ok('every target is 44 on his phone', sizes === 0, sizes + ' small');
+  /* RE-AIMED 12/12 BY ROSTER TWO (VAMILY rule 624(e), Paolo 12/12: 'why do the slots... change size?... clean and static'; and 607,
+     'I'm tired of these fat-ass buttons, I like it smaller than you do'): every place in the line is one fixed grid cell, filled or
+     empty, nine across, so a man's tile is 36 or more on his phone (THE CREW SCREEN SHOWS FACES holds the size); the gear slots,
+     the stash and DONE stay 44 */
+  const sizes = await p.evaluate(() => [].slice.call(document.querySelectorAll('.gslot, #bag .slot, #done')).map(e => { const r = e.getBoundingClientRect(); return Math.min(r.width, r.height); }).filter(v => v < 44).length
+    + [].slice.call(document.querySelectorAll('#front > .cell, #back > .cell')).map(e => e.getBoundingClientRect().width).filter(v => v < 36).length);
+  ok('every target is 44 on his phone (a place in the line 36, rule 624)', sizes === 0, sizes + ' small');
   ok('nothing threw', errs.length === 0, errs.slice(0, 2).join(' | '));
   await b.close(); srv.close();
   console.log('\nTHE ROSTER SCREEN GATE: ' + pass + ' ok, ' + fail + ' failed');

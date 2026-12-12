@@ -15,7 +15,8 @@
       the phone on its side 844 x 390)
       B1 every man of the company is a picker cell; IN holds the card's places, the best already standing in them
       B2 the cell is the crew screen's at the same screen (measured on the crew screen beside it): its size, the face filling it, the
-         name tag's type (the family and the size)
+         name tag's type (the family and the size). RE-AIMED 12/12 BY ROSTER TWO (rule 624): the same TILE (slices/bohemia_crew_tile.js),
+         its box the screen's own
       B3 the place's rule is ONE line at the top (NO DOGS OR ACCESSORIES IN THE PIT.), above the men, and no man carries a mark
       B4 a tap on a man OUT puts him in the first empty place (else the last), a tap on a man IN takes him out and leaves his place
          empty; FIGHT WITH n follows; the buttons are the sheet's own, in capitals (BACK, FIGHT WITH n)
@@ -89,7 +90,7 @@ const readPick = p => p.evaluate(() => {
   const w = document.getElementById('ar-pick'); if (!w) return null;
   const box = e => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; };
   const cells = [...w.querySelectorAll('.cell.full[data-pick]')].map(c => { const b = c.querySelector('b'), cv = c.querySelector('canvas.head'), bs = b && getComputedStyle(b);
-    return { name: c.dataset.pick, in: !!c.closest('.mp-in'), box: box(c), face: cv ? box(cv) : null, font: bs ? [bs.fontFamily.split(',')[0].replace(/"/g, ''), bs.fontSize] : null, mark: !!c.querySelector('.ar-slot,s,.ar-acc') || /accessor/i.test(c.textContent) }; });
+    return { name: c.dataset.pick, in: !!c.closest('.mp-in'), box: box(c), face: cv ? box(cv) : null, font: bs ? [bs.fontFamily.split(',')[0].replace(/"/g, ''), bs.fontSize] : null, tile: c.classList.contains('ctile'), crop: cv ? cv.dataset.crop || null : null, helmet: cv ? cv.dataset.helmet || null : null, look: cv ? cv.dataset.look : null, marks: c.querySelectorAll(':scope > i').length, mark: !!c.querySelector('.ar-slot,s,.ar-acc') || /accessor/i.test(c.textContent) }; });
   const rule = w.querySelector('.mp-rule'), rows = w.querySelector('.mp-rows'), sh = document.getElementById('sheet');
   const btns = [...w.querySelectorAll('.mp-go .act')].map(x => ({ t: x.textContent.trim(), act: x.classList.contains('act'), fight: x.classList.contains('mp-fight'), box: box(x) }));
   return { cells, places: +w.dataset.places, empties: w.querySelectorAll('.mp-in .cell:not(.full)').length, rule: rule ? rule.textContent.trim() : null, ruleAbove: !!(rule && rows && box(rule).b <= box(rows).t + 0.5),
@@ -102,7 +103,7 @@ async function crewCell(b, PORT, W, H) {
   await p.waitForFunction(() => document.querySelectorAll('.cell.full canvas.head').length > 0, null, { timeout: 40000 }); await p.waitForTimeout(1500);
   const c = await p.evaluate(() => { const c = [...document.querySelectorAll('#kept .cell.full,#front .cell.full,#back .cell.full')].sort((a, b) => b.getBoundingClientRect().width - a.getBoundingClientRect().width)[0];
     const r = c.getBoundingClientRect(), cv = c.querySelector('canvas.head').getBoundingClientRect(), bs = getComputedStyle(c.querySelector('b'));
-    return { w: r.width, h: r.height, fw: cv.width, fh: cv.height, font: [bs.fontFamily.split(',')[0].replace(/"/g, ''), bs.fontSize] }; });
+    return { w: r.width, h: r.height, fw: cv.width, fh: cv.height, font: [bs.fontFamily.split(',')[0].replace(/"/g, ''), bs.fontSize], tile: c.classList.contains('ctile'), eyeAt: window.BohemiaCrewTile ? BohemiaCrewTile.EYE_AT : null }; });
   await ctx.close(); return c;
 }
 
@@ -119,8 +120,12 @@ async function crewCell(b, PORT, W, H) {
       const best = company(5).map((m, i) => ({ m, i })).sort((a, c) => (c.m.level - a.m.level) || (a.i - c.i)).slice(0, 3).map(x => x.m.name);
       const inNow = k ? k.cells.filter(c => c.in).map(c => c.name) : [];
       ok('B1 ' + tag + ': every man of the company is a picker cell, IN holds the card\'s three places with the best three in them', !!k && o.went && !k.oldCards && k.cells.length === 5 && k.places === 3 && inNow.join() === best.join(), k ? inNow.join(', ') + ' in; ' + k.cells.length + ' cells' : 'no pick screen');
-      const same = k && k.cells.length && k.cells.every(c => Math.abs(c.box.w - crew.w) <= 1.01 && Math.abs(c.box.h - crew.h) <= 1.01 && c.face && Math.abs(c.face.h - crew.fh) <= 1.01 && c.font && c.font[0] === crew.font[0] && c.font[1] === crew.font[1]);
-      ok('B2 ' + tag + ': the cell is the crew screen\'s at this screen (size, the face filling it, the name tag\'s type)', !!same, k && k.cells[0] ? 'picker ' + Math.round(k.cells[0].box.w) + 'x' + Math.round(k.cells[0].box.h) + ' face ' + Math.round(k.cells[0].face.h) + ' ' + k.cells[0].font.join(' ') + ' | crew ' + Math.round(crew.w) + 'x' + Math.round(crew.h) + ' face ' + Math.round(crew.fh) + ' ' + crew.font.join(' ') : 'none');
+      /* RE-AIMED 12/12 BY ROSTER TWO (VAMILY rule 624): the crew screen's man is ONE TILE drawn by slices/bohemia_crew_tile.js (his bare
+         face on his eyes, his name in a band, one mark), its box the screen's own (the crew screen's is a cell of its nine-place grid, rule
+         624(e)); so the picker's cell is the SAME TILE: the tile's own face (the crop on the eyes, the helmet off), the face as wide as its
+         box, the name in the crew's family, never two marks */
+      const same = k && k.cells.length && crew.tile && k.cells.every(c => c.tile && c.crop && c.helmet === 'off' && c.face && Math.abs(c.face.w - (c.box.w - 2)) <= 1.5 && c.font && c.font[0] === crew.font[0] && c.marks <= 1);
+      ok('B2 ' + tag + ': the cell is the crew screen\'s tile (the same face on the eyes, the helmet off, filling its box, the name\'s family, one mark at most)', !!same, k && k.cells[0] ? 'picker ' + Math.round(k.cells[0].box.w) + 'x' + Math.round(k.cells[0].box.h) + ' tile ' + k.cells[0].tile + ' crop ' + k.cells[0].crop + ' face ' + Math.round(k.cells[0].face.w) + ' ' + k.cells[0].font.join(' ') + ' | crew ' + Math.round(crew.w) + 'x' + Math.round(crew.h) + ' tile ' + crew.tile + ' ' + crew.font.join(' ') : 'none');
       ok('B3 ' + tag + ': the pit\'s rule is ONE line at the top, NO DOGS OR ACCESSORIES IN THE PIT., and no man carries a mark', !!k && k.rules === 1 && k.rule === 'NO DOGS OR ACCESSORIES IN THE PIT.' && k.ruleAbove && k.cells.every(c => !c.mark), k ? k.rule + ' | marked: ' + k.cells.filter(c => c.mark).map(c => c.name).join(' ') : '');
       /* B4: the taps, by a real finger or mouse on the cells */
       let t4 = false, w4 = '';

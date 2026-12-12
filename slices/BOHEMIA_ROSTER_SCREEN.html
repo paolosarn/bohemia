@@ -48,34 +48,25 @@ button{font:inherit;color:inherit}
 #bar .t{flex:1;font-weight:700;letter-spacing:1px;font-size:12px}
 #done{min-width:72px;min-height:44px;background:var(--plate);border:1px solid var(--line);border-radius:6px;font-weight:700}
 #cols{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"strip" "man" "said" "stash";padding:0 12px 12px;gap:4px}
-/* THE ROSTER STRIP: the line, nine places a row, every man his face */
-#strip{grid-area:strip;margin:0 -6px}
-#lines{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:4px;row-gap:3px;margin-top:6px}
+/* THE ROSTER STRIP (ROSTER TWO, VAMILY rule 624(c)(e), Paolo 12/12: 'why do the slots... change size?... Why isn't it just fucking
+   clean and static'): Battle Brothers' formation, two lines of nine (the fight reads the place a man stands in) and the reserve
+   under them. EVERY PLACE IS ONE FIXED GRID CELL, a portrait's 4:5, the same box filled or empty; nothing inside a cell sizes it,
+   so nothing moves when a man is placed, moved or taken out. The empty places are a faint outline. The tile inside is
+   slices/bohemia_crew_tile.js (his face on his eyes, his name, one mark at most). Gate: THE CREW SCREEN SHOWS FACES. */
+#strip{grid-area:strip;margin:0 -8px}
+#lines{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:4px;row-gap:4px;margin-top:6px}
 .ln{font-size:9px;letter-spacing:.5px;color:var(--dim);writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
-/* every man a full thumb (--cw, 44 points on a phone): nine 44s do not sit across 390, so an EMPTY place in the line is
-   narrower and takes what is left; the places keep their order (where a man stands is where he fights); a row of nine
-   men is the one case that shrinks them */
-.line{--cw:46px;display:flex;gap:2px;min-width:0}   /* 46 with its edge: the face inside is 44 */
-.cell.full{flex:0 1 var(--cw);min-width:0}
-.cell:not(.full){flex:1 1 14px;min-width:0}
-.cell{height:var(--cw);background:#16110c;border:1px solid var(--line);border-radius:3px;position:relative;touch-action:none;overflow:hidden}
+#front,#back,#kept,#hurt{--tmax:76px;display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:3px!important;min-width:0;max-width:calc(9 * var(--tmax) + 24px);flex-direction:row!important;max-height:none!important}
+#front>.cell,#back>.cell,#kept>.cell,#hurt>.cell{aspect-ratio:4/5;width:auto!important;height:auto!important;min-width:0;flex:none!important}
+.cell{background:rgba(22,17,12,.3);border:1px solid rgba(233,220,196,.16);border-radius:3px;position:relative;touch-action:none;overflow:hidden}
 .cell.full{background:linear-gradient(#2e241a,#1d1610);border-color:#4a3b2c}
 .cell.sel{outline:2px solid var(--gold);outline-offset:-1px}
 .cell.over{outline:2px dashed var(--gold)}
-.cell canvas.head{position:absolute;left:50%;top:0;height:100%;width:auto;aspect-ratio:1;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none}
-.cell>b{position:absolute;left:0;right:0;bottom:0;font-size:7px;line-height:9px;text-align:center;pointer-events:none;white-space:nowrap;overflow:hidden}
-.cell i.up{position:absolute;top:1px;right:1px;width:13px;height:13px;border-radius:7px;background:var(--gold);color:#120c06;font:700 11px/13px ui-monospace,monospace;text-align:center;font-style:normal;pointer-events:none}
 .cell.laid{border-color:#6e2a20}
 .cell.laid canvas.head{filter:grayscale(.8) brightness(.7)}
-.cell i.days{position:absolute;top:1px;right:1px;padding:0 2px;background:#5a1c12;color:#fbe9dc;font:700 8px/11px ui-monospace,monospace;font-style:normal;pointer-events:none}
-/* __THE_NERVE_MATTERS__ (COMBAT FOURTEEN, rule 591(c)): his mood's face, top left of his cell; on his card, the step and why */
-.cell img.mood{position:absolute;top:2px;left:2px;width:14px;height:16px;image-rendering:pixelated;pointer-events:none}
-.cell[data-mood] .injtag,.cell.wounded[data-mood] .injtag{top:19px}
 .id .moodln{display:flex;gap:5px;align-items:center;font:700 10px/13px ui-monospace,monospace;letter-spacing:.04em;color:#e8dcc0;margin-top:2px}
 .id .moodln img{width:12px;height:14px;image-rendering:pixelated;flex:none}
-.cell.wounded{border-color:#6e2a20}   /* CAMP rule 234: struck down and still in the line, his wound's days on his cell, never greyed */
-.cell.wounded i.days{right:auto;left:1px}
-.cell .injtag{right:auto;bottom:auto;left:1px;top:1px}.cell.wounded .injtag{top:13px}   /* UI THIRTEEN (rule 582): his knockdown beads under the wound's days, never over his name (the name label is the cell's own b, '.cell>b', so the beads keep their own look) */
+.cell.wounded{border-color:#6e2a20}   /* CAMP rule 234: struck down and still in the line, his wound's days his tile's one mark, never greyed */
 #hurtrow{display:none;grid-template-columns:auto 1fr;column-gap:4px;align-items:center;margin-top:3px}
 #hurtrow.on{display:grid}
 #keptrow{display:none;grid-template-columns:auto 1fr;column-gap:4px;align-items:center;margin-top:3px}#keptrow.on{display:grid}   /* __THE_WHOLE_COMPANY_ON_THE_GLASS__ */
@@ -222,11 +213,11 @@ canvas[data-face=fresh]{image-rendering:auto}   /* the fresh portrait is a rende
   #cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"man stash" "man said" "strip strip";grid-template-rows:auto 1fr auto;align-items:start;column-gap:14px}   /* the comparison line under the stash, beside the piece the mouse is on */
   #strip{margin:0}
   #bag{max-height:none;grid-template-columns:repeat(auto-fill,minmax(58px,1fr))}
-  .line{--cw:52px}
+  #strip{margin:0 -6px}
 }
 @media (min-width:1100px){
   #cols{grid-template-columns:minmax(0,560px) minmax(0,560px);justify-content:center;padding:16px 24px;column-gap:24px;row-gap:10px}
-  #strip{justify-self:center;width:min(100%,760px)} .line{--cw:72px} .cell>b{font-size:9px;line-height:11px}
+  #strip{justify-self:center;width:min(100%,760px)}
   html body .nm{font-size:20px} html body .sub,html body .trait,html body .pain{font-size:13px} html body .gslot>i{font-size:10px} html body .gslot b.v,html body .gslot b.arm{font-size:13px}
   html body #said{font-size:13px;height:56px} html body #tabs button{font-size:13px;min-height:44px} html body #tabs .n{font-size:12px} html body #bag .slot b{font-size:13px}
   html body .lugrid button{min-height:52px} html body .lugrid button small{font-size:10px} html body .lugrid button .v,html body .lugrid button .v b{font-size:16px} html body .levelup>b{font-size:14px}
@@ -419,6 +410,7 @@ html:not(#ts-a):not(#ts-b):not(#ts-c) body[data-view=man] #said{height:auto!impo
 <script src="../engine/bohemia_people_mix.js"></script>  <!-- RUN TWO [no two people alike]: a hired man is one of the valley's rolled people, his own body and face -->
 <script src="../engine/bohemia_wear.js"></script>  <!-- __THE_ARMOUR_HE_WEARS_SHOWS__ (CHARACTER, rule 272) -->
 <script src="../engine/bohemia_crew_faces.js"></script>
+<script src="bohemia_crew_tile_eyes.js"></script>  <script src="bohemia_crew_tile.js"></script>  <!-- ROSTER TWO (rule 624): ONE crew tile, his face on his eyes, the name, one mark -->
 <script src="../engine/bohemia_man_kit.js"></script>  <!-- CHARACTER TEN (rule 518): the made man, composed from his parts -->
 <script src="../engine/bohemia_rig_bodies.js"></script>  <!-- RUN TWO [the 3D models on your screens]: his whole body, the model his face came from -->
 <script src="../engine/bohemia_idles.js"></script>  <!-- __EVERYBODY_IDLES__ (ANIMATION, rule 130(a)): the man on his card breathes and idles -->
@@ -630,15 +622,17 @@ function defaultForm(){
 }
 /* RUN TWO [portraits on the roster], 10/11 (his YES with a note: 'display the portraits all the time, not the full body;
    it looks so tiny'): a man on the line is his face, never the full-body sprite */
-function headCanvas(m){ var c = faceCanvas(m); c.className = 'head'; return c; }
-/* HIS KNOCKDOWNS ON HIS PORTRAIT (INJURY, rule 304(c)): the card's own tally, a bead a knockdown (bone free, red what cost him a
-   hitpoint for good), in the corner of his head; nothing on a man never knocked down, nothing on YOU */
-/* __THE_NERVE_MATTERS__ (COMBAT FOURTEEN, VAMILY rule 591(c), Battle Brothers' roster: the mood icon by every man): his mood's face on his cell */
-function moodTag(cell, m){ if(!window.BohemiaMood || !m || m.dead) return; var st = BohemiaMood.step(m.name, !!m.main), im = document.createElement('img');
-  im.className = 'mood'; im.alt = ''; im.src = BohemiaMood.faceUrl(st.i); im.dataset.mood = st.name; cell.appendChild(im); cell.dataset.mood = st.name; }
-function scarTag(cell, m){ if(!window.BohemiaInjuryCard || !BohemiaInjuryCard.tally || !m || m.main) return;
-  var inj = window.BohemiaCondition ? BohemiaCondition.injuryOf(m.name, m.main) : null; if(!inj || !(inj.knocks > 0)) return;
-  var t = BohemiaInjuryCard.tally(document, inj); t.classList.add('injtag'); cell.appendChild(t); }   /* UI THIRTEEN (rule 582): the beads alone, off his name (the '-3 HP' laid over TOBIAS's name in his picture); his hitpoints already show it */
+/* ==== __THE_CREW_SCREEN_SHOWS_FACES__ (ROSTER TWO, VAMILY rule 624, Paolo 12/12: 'ugly and cluttered and fucking tight... the top of
+   their helmets for some of the portraits, but not their full face'): every man on the line is ONE TILE (slices/bohemia_crew_tile.js,
+   the function any screen reuses): his bare face cropped on his eyes, the same crop for every man, his name under it, and at most ONE
+   small mark (a wound's days, else a level or perk waiting). RETIRED HERE, moved to his own sheet: the mood face on the tile (rule
+   591(c); his mood line stays on his card, '.id .moodln'), the knockdown beads (rule 304(c); an injury is a mark on his HITPOINTS bar,
+   rule 582) and the helmet over the face (the 9/27 vote 'portraits head only with head gear', amended by 624(a) for these tiles; the
+   helmet shows on his body in the fight and on his gear sheet). The box is the grid's, never the tile's (624(e)). ==== */
+function tileOf(d, m, mark){ var T = window.BohemiaCrewTile;
+  if(!T){ var c = faceCanvas(m); c.className = 'head'; d.appendChild(c); var b = document.createElement('b'); b.textContent = m.name.split(' ')[0]; d.appendChild(b); return d; }
+  if(mark === undefined) mark = fresh(m) ? {kind:'days', text:m.hurt.days + 'd'} : waiting(m) ? {kind:'up', text:'+'} : null;   /* the one that matters more: the wound */
+  return T.fill(d, m, {mark: mark}); }
 /* HIS WHOLE BODY IN THE MIDDLE OF HIS SLOTS (RUN TWO [the 3D models on your screens], 10/19, rule 121(e): 'BRO EVERYTHING IS A 3D
    MODEL NOW'): the 3D model his face was rendered from (PORTRAIT's crew rig, engine/bohemia_rig_bodies.js), in his own skin, at
    one render pixel to one point on a phone and two on a computer (whole phone pixels, never a fraction); a tap turns him one
@@ -865,19 +859,15 @@ function draw(){
     S[row].forEach(function(ix, si){
       var d = document.createElement('div'); d.className = 'cell' + (ix != null ? ' full' : '') + (ix === S.sel ? ' sel' : '');
       d.dataset.drop = row + ':' + si;
-      if(ix != null){ var m = S.crew[ix]; d.dataset.drag = 'man:' + row + ':' + si; d.dataset.man = ix; d.appendChild(headCanvas(m)); scarTag(d, m); moodTag(d, m);
-        var b = document.createElement('b'); b.textContent = m.name.split(' ')[0]; d.appendChild(b); d.setAttribute('aria-label', m.name);   /* a hire's name is two words (PEOPLE [the names wired in]); the cell carries the first, his card the whole */
-        if(waiting(m)){ var up = document.createElement('i'); up.className = 'up'; up.textContent = '+'; up.setAttribute('aria-hidden', 'true'); d.appendChild(up); }   /* Battle Brothers' plus: a level waits on him */
-        if(fresh(m)){ d.classList.add('wounded'); var wd = document.createElement('i'); wd.className = 'days'; wd.textContent = m.hurt.days + 'd'; d.appendChild(wd);
-          d.setAttribute('aria-label', m.name + ', struck down, the wound ' + m.hurt.days + ' days'); } }   /* CAMP rule 234: struck down, still in the line, his wound's days on the glass */
+      if(ix != null){ var m = S.crew[ix]; d.dataset.drag = 'man:' + row + ':' + si; d.dataset.man = ix; tileOf(d, m); d.setAttribute('aria-label', m.name);   /* a hire's name is two words (PEOPLE [the names wired in]); the cell carries the first, his card the whole */
+        if(fresh(m)){ d.classList.add('wounded'); d.setAttribute('aria-label', m.name + ', struck down, the wound ' + m.hurt.days + ' days'); } }   /* CAMP rule 234: struck down, still in the line, his wound's days on the glass (the tile's one mark) */
       el.appendChild(d);
     });
   });
   var hu = document.getElementById('hurt'); hu.textContent = ''; var any = false;
   S.crew.forEach(function(m, i){ if(!laid(m)) return; any = true;
     var d = document.createElement('div'); d.className = 'cell full laid' + (i === S.sel ? ' sel' : ''); d.dataset.drag = 'man:hurt:' + i; d.dataset.hurt = i; d.dataset.man = i;
-    d.appendChild(headCanvas(m)); scarTag(d, m); moodTag(d, m); var b = document.createElement('b'); b.textContent = m.name.split(' ')[0]; d.appendChild(b);
-    var dd = document.createElement('i'); dd.className = 'days'; dd.textContent = m.hurt.days + 'd'; d.appendChild(dd);   /* his name and his days, both on the glass */
+    tileOf(d, m, {kind:'days', text:m.hurt.days + 'd'});   /* his name and his days, both on the glass (the days are his one mark) */
     d.setAttribute('aria-label', m.name + ', laid up ' + m.hurt.days + ' days'); hu.appendChild(d); });
   document.getElementById('hurtrow').classList.toggle('on', any);
   /* __THE_WHOLE_COMPANY_ON_THE_GLASS__ (UI 9 11/7, rule 402 amended, ask line 481: 'a full company of 12 with 20 kept' fits whole):
@@ -888,8 +878,7 @@ function draw(){
   if(kp){ kp.textContent = ''; var inLine = {}; S.front.concat(S.back).forEach(function(ix){ if(ix != null) inLine[ix] = 1; });
     S.crew.forEach(function(m, i){ if(m.dead || inLine[i] || laid(m)) return; kany = true;
       var d = document.createElement('div'); d.className = 'cell full kept' + (i === S.sel ? ' sel' : ''); d.dataset.drag = 'man:kept:' + i; d.dataset.man = i;
-      d.appendChild(headCanvas(m)); scarTag(d, m); moodTag(d, m); var b = document.createElement('b'); b.textContent = m.name.split(' ')[0]; d.appendChild(b);
-      if(waiting(m)){ var up = document.createElement('i'); up.className = 'up'; up.textContent = '+'; up.setAttribute('aria-hidden', 'true'); d.appendChild(up); }
+      tileOf(d, m);
       d.setAttribute('aria-label', m.name + ', kept out of the line'); kp.appendChild(d); });
     document.getElementById('keptrow').classList.toggle('on', kany); }
   drawDead();
