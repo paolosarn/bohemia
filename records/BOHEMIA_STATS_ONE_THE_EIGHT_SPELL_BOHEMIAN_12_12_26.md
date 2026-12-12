@@ -95,7 +95,8 @@ tree without this lane's change), the after on this build.
 - PLANTS RE-AIMED with their legs: HIS STARS PLAINLY's Q plant puts an old word in the close-up's own copy (its copy is the BOHEMIAN
   names now, so bypassing the table no longer changed a word); its H3 plant was stale before this round (the text it planted on,
   '.hstarsay' in a list, had become said(...) in bohemia_ui_no_scroll.js, so it never bit; it plants on the said(...) now); STATS ARE
-  BARS' C7 plant grows the change column of the crew screen's letter rows too (they lay their own columns).
+  BARS' C7 plant was stale since 12/6 (C7 measures INVENTORY's slots and stash, never the bars, so growing the bars' change column
+  could not bite); it moves a compared slot now. Plant runs: HIS STARS PLAINLY 18/0, STATS ARE BARS 47/0, BOHEMIAN 19/0.
 - GREEN ON THIS BUILD: BOHEMIAN 13/0, STATS ARE BARS IN HIS ORDER 38/0, THE STAT ICONS 5/0, HIS STARS PLAINLY 10/0, THE STARS SIT
   WITH THE WORDS, THE TRAIT BEFORE YOU HIRE, THE HIRE SCREEN NEVER SCRUNCHES, THE PERKS FIT 10/0, THE STARS LEAD THE LEVEL-UP, A STAR
   DOUBLES THE ROLL, THE GUARD STARS, THE PERKS ARE LIVE, DEMO BUILD, PAGES PUBLISH, THE SWEEP (UI SIXTEEN), ALL THE UI IS A TAPE.
