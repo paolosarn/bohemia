@@ -24327,7 +24327,7 @@ function loopPostOpen(){
     payRule: LOOP.start ? { add: LOOP.start.pay | 0, mult: LOOP.start.mult || 1 } : null,
     places: (function(){ try{ return window.BohemiaBoardShelf && BohemiaBoardShelf.mapPlaces ? BohemiaBoardShelf.mapPlaces(T.day | 0) : null; }catch(_e2){ return null; } })(),
     /* FACTIONS TWO 12/6 __THE_LEADERS_TALK__ (rule 527): the town's leader, his line, the web's situations, the gossip, the shop it opened or shut (slices/bohemia_leaders_live.js) */
-    leaders: (function(){ try{ return window.BohemiaLeadersLive ? BohemiaLeadersLive.visit(t.name) : null; }catch(_e2){ return null; } })() }, '*'); }catch(_e){}
+    leaders: (function(){ try{ var __lv = window.BohemiaLeadersLive ? BohemiaLeadersLive.visit(t.name) : null; try{ if(window.BohemiaCrisis) __lv = BohemiaCrisis.visit(t.name, __lv); }catch(_e3){} return __lv; }catch(_e2){ return null; } })() }, '*'); }catch(_e){}   /* CRISIS ONE (rule 612): the crisis's situation card (UNDER SIEGE, JUST TAKEN, RAIDED) laid beside the leaders' */
 }
 /* __NO_MINI_SETTLEMENTS__ (WORLD THIRTY B, 12/6, VAMILY rule 559(b)(d), Paolo 12/6: 'It's either a full-on settlement or not, bro.
    Wasting my time. There's nothing that it offers.'). THE LINE, held at the one door into the settlement screen: only his camp, a
@@ -25185,6 +25185,7 @@ function loopTakeContract(c){
      is and how it plays (escort, find, hunt, camp: slices/bohemia_job_kinds.js); a kind not built yet plays as this crew */
   try{ if(window.BohemiaJobKinds) BohemiaJobKinds.make(job, c, town, tg); }catch(_e){}
   LOOP.held.push(job);
+  try{ if(window.BohemiaCrisis) BohemiaCrisis.took(job); }catch(_e){}   /* CRISIS ONE (rule 612): a war job picks his side (Battle Brothers: the other side turns hostile) */
   try{ if(window.BohemiaTownClock && town && town.name && town.name !== '?') BohemiaTownClock.took(town.name, (typeof mapTierOf === 'function' && mapTierOf(town.name)) || town.tier || 'town', null, job.id); }catch(_e){}   /* JOBS 3 __THE_ROUND_OF_THE_TOWNS__ (rule 504(d)): the town handed one out; its place stays empty for the town's cooldown */
   try{ if(!(LOOP.frame && LOOP.frame.style.display === 'block')) setTimeout(function(){ try{ mapFitJobs('take'); }catch(_e){} }, 60); }catch(_e){}   /* __THE_MAP_FITS_YOUR_JOBS__: a job taken out on the map */
   try{ if(typeof DAY !== 'undefined' && DAY.happened) DAY.happened('Took a contract in ' + town.name + ': ' + job.title + '.', 'contract'); }catch(_e){}
@@ -32628,6 +32629,7 @@ function renderCity(){
   try { if (window.BohemiaGangPosts) BohemiaGangPosts.draw(ox, oy); } catch (_e) { try { MAP_DREW.postsErr = String(_e && _e.message || _e); } catch (_e2) {} }   /* WORLD 27 (rule 520(b)): every gang's guards at its checkpoints and its gate (slices/bohemia_gang_posts.js) */
   try { if (window.BohemiaEnvoys) BohemiaEnvoys.draw(ox, oy); } catch (_e) { try { MAP_DREW.envoysErr = String(_e && _e.message || _e); } catch (_e2) {} }
   try { if (window.BohemiaWild && BohemiaWild.draw(ox, oy)) __partyMoving = true; } catch (_e) { try { MAP_DREW.wildErr = String(_e && _e.message || _e); } catch (_e2) {} }   /* __THE_WILD_IS_FULL_OF_BANDS__ (WORLD THIRTY-ONE, rule 604): the wild's homes and their roaming bands, in his sight only (slices/bohemia_wild_bands.js) */   /* WORLD 27 (rule 527(a)): the leaders' caravans, envoys and patrols on the road between towns (slices/bohemia_envoys.js) */
+  try { if (window.BohemiaCrisis) BohemiaCrisis.draw(ox, oy); } catch (_e) { try { MAP_DREW.crisisErr = String(_e && _e.message || _e); } catch (_e2) {} }   /* CRISIS ONE (rule 612): a town under siege wears its camp and their flag, a town taken flies the taker's flag, a raided town smokes */
   try { if (window.BohemiaRainRaft && BohemiaRainRaft.draw(ox, oy)) __partyMoving = true; } catch (_e) { try { MAP_DREW.raftErr = String(_e && _e.message || _e); } catch (_e2) {} }   /* the rain, the water in the washes, the raft and the lake boat (slices/bohemia_rain_raft.js) */
   MAP_DEPTH.ref = null;
   window.__MAP_OXY = { ox: ox, oy: oy };   /* __THE_MOMENTS_BETWEEN__: where this frame put the valley, so the fire and the dark sit on him */
@@ -73054,5 +73056,6 @@ window.BohemiaHomeMap = { coolPut: homeCoolPut, coolTake: homeCoolTake, cool: ho
 <script src="bohemia_camp_moments.js"></script>  <!-- STAFF 4 (rule 499(h)(k)): his name's rank, a new place by the fire, a follower earned: said by his best man, on the feed -->
 <script src="../engine/bohemia_ambitions.js"></script>  <script src="bohemia_company_goals.js"></script>  <!-- JOBS 6 12/5 (rule 493(c)): the company's next goal, Battle Brothers' ambitions, said by his best man; the phone's FEED shows it -->
 <script src="bohemia_leaders_live.js"></script>  <!-- FACTIONS TWO 12/6 __THE_LEADERS_TALK__ (rule 527): the towns' leaders meet on the clock (engine/bohemia_leaders.js, records/target/bb/leaders.json, loaded after the door); the feed posts it, the town's leader says it, the bar and the stall carry it -->
+<script src="../engine/bohemia_crisis.js"></script>  <script src="bohemia_crisis.js"></script>  <!-- CRISIS ONE 12/12 (VAMILY rule 612): the late-game crisis, Battle Brothers' three in our skins; the war first (records/target/bb/crises.json, party_math.json crisis; records/BOHEMIA_CRISIS_ONE_THE_RESEARCH_FIRST_12_12_26.md) -->
 <script src="../engine/bohemia_quest_lines.js"></script>  <script src="bohemia_quest_lines_map.js"></script>  <!-- QUEST LINES ONE 12/6 (rules 525, 526): the hand-made quest lines, morbid realistic; the first is THE SAUSAGE MAKER on the Mob's stew row (records/target/BOHEMIA_QUEST_LINES.json) -->
 </body></html>

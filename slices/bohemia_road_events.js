@@ -36,7 +36,11 @@
   var EV = null, KEY = 'bohemia.roadevents.v1', T0 = Date.now(), UP = null, FIGHT = null, BG = null, WEAP = null;
   function get(url, cb) { try { fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(cb).catch(function () { cb(null); }); } catch (e) { cb(null); } }
   function load() {
-    get('../records/target/BOHEMIA_ROAD_EVENTS.json', function (j) { if (j && j.events) EV = j; });
+    get('../records/target/BOHEMIA_ROAD_EVENTS.json', function (j) { if (j && j.events) EV = j;
+      /* CRISIS ONE 12/12 (rule 612): the late-game crisis's own road (Battle Brothers' war events: conscription, the hungry hamlet,
+         refugees, the execution, the ambush), from records/target/bb/crises.json kinds[].road_events, met only while it is live */
+      get('../records/target/bb/crises.json', function (c) { if (!EV || !c || !c.kinds) return; var have = {}; EV.events.forEach(function (e) { have[e.id] = 1; });
+        Object.keys(c.kinds).forEach(function (k) { (c.kinds[k].road_events || []).forEach(function (e) { if (e && e.id && !have[e.id]) EV.events.push(e); }); }); }); });
   }
   /* ---------- what the road remembers (one key; a new game forgets it with the rest of the company) ---------- */
   function st() {
@@ -428,6 +432,7 @@
       if (e.when === 'day' && nt) return false; if (e.when === 'night' && !nt) return false;
       var n = e.needs || {};
       if (n.min_day && dn < n.min_day) return false;
+      if (n.crisis) { var CS = null; try { CS = root.BohemiaCrisis && root.BohemiaCrisis.status(); } catch (er) { CS = null; } if (!CS || CS.phase !== 'live' || CS.kind !== n.crisis) return false; }   /* CRISIS ONE: only while that crisis is live */
       if (n.flag) { if (s.flags[n.flag] == null) return false; if (n.flag_days && dn - s.flags[n.flag] < n.flag_days) return false; }
       if (n.notflag && s.flags[n.notflag] != null) return false;
       if (n.men && men() < n.men) return false; if (n.bats && bats() < n.bats) return false;

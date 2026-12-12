@@ -1,0 +1,1361 @@
+{
+ "_about": "THE LATE-GAME CRISES (CRISIS ONE, 12/12/26; VAMILY rule 612, 556, 499(h), 526). Battle Brothers' three crises in our own skins, one row a kind, a modder adds or edits a crisis here without touching code. The rules are engine/bohemia_crisis.js (pure, node and page); the map's half is slices/bohemia_crisis.js; every NUMBER is records/target/bb/party_math.json 'crisis' (the one table, TUNING's). Research and design: records/BOHEMIA_CRISIS_ONE_THE_RESEARCH_FIRST_12_12_26.md. Every word is draft, ours, plain English, no em dash; humans stay people, the beasts are lab-made, the dead are chipped bodies and machines (GROK_02 LOCKED skin), never Battle Brothers' orcs or undead by name or look. Morbid realistic (rule 526): real war, real hunger, never gore, never a lecture.",
+ "draft": true,
+ "version": 1,
+ "school": {
+  "the_page": {
+   "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1146_Late Game Crises.txt",
+   "quote": "it will be foretold around the 50th to 70th day of the campaign and start around the 80th - 100th day. There is no renown requirement for a crisis to start, but a certain amount of days need to have passed in your campaign, as well a minimum roster (determined by average level and number of men)."
+  },
+  "how_long": {
+   "source": "bb_all/1146_Late Game Crises.txt",
+   "quote": "A crisis can take from 30 to 100 days to finish although its possible to drag it even longer."
+  },
+  "next_one": {
+   "source": "bb_all/1146_Late Game Crises.txt",
+   "quote": "After finishing one crisis another can happen in the span of the next 100 days (with at least 50 days of peace). The same crisis will never happen twice in a row."
+  },
+  "first": {
+   "source": "bb_all/1146_Late Game Crises.txt",
+   "quote": "Because this crisis doesn't destroy settlements, it's currently the suggested first crisis since it'll give your company more time to build up."
+  },
+  "progress": {
+   "source": "bb_all/0541_Defeat Civil War.txt",
+   "quote": "Every army destroyed, and every contract fulfilled, will bring you closer to ending the war."
+  },
+  "with_or_without": {
+   "source": "bb_all/1146_Late Game Crises.txt",
+   "quote": "While the war will finish with or without you, beware, taking one side makes the enemy side hostile"
+  },
+  "words_not_numbers": {
+   "source": "bb_all/0541_Defeat Civil War.txt; 0543_Defeat Greenskins.txt",
+   "quote": "status of the crisis is visible: \"Just started\", \"Raging\", \"Dragging On\", \"Almost Over\" / \"Losing\", \"Undecided\", \"Winning Slightly\", \"Winning\""
+  },
+  "the_rumour": {
+   "source": "bb_all/0397_Civilwar Warnings.txt",
+   "quote": "You hear one rumor about the upcoming war between the noble houses. (You have to 5 or more tiles away from the next settlement; cooldown 3 days)"
+  },
+  "the_intro": {
+   "source": "bb_all/0390_Civilwar Intro.txt",
+   "quote": "A minstrel announces that the war of the noble houses has begun. (You received the Civilwar Warnings event ~20 days ago)"
+  },
+  "the_outro": {
+   "source": "bb_all/0391_Civilwar Outro.txt",
+   "quote": "The war has ended. You can choose to retire or continue: 'The company needs their commander!' (if your Relations are below 30 towards anyone, they will be set to 30)"
+  },
+  "the_player_post": {
+   "source": "reference/library/grok/GROK_125_CRISIS_ROSTER_2026_10_08.md (a player post via Grok, NOT the wiki)",
+   "quote": "the warning tries to start on a random day from 50 to 60, plus 5 on beginner and plus 5 on ironman, then waits 20 days. It says the warning needs 160 party strength and the crisis needs 180. It also says the crisis will not start until you have had more than 6 men at some point."
+  }
+ },
+ "first": "war",
+ "first_why": "Battle Brothers' suggested first crisis (bb_all/1146): it burns no town, so the company has time to grow into the two that do",
+ "order": [
+  "war",
+  "mines",
+  "old_order"
+ ],
+ "situations": {
+  "besieged": {
+   "name": "UNDER SIEGE",
+   "source": "bb_all/0234_Besieged (Settlement Situation).txt",
+   "quote": "+25% buying prices, +100% food prices, -25% items available, -50% recruits available",
+   "says": {
+    "stall": "Nobody in or out. Food costs double and I still might not have any tomorrow.",
+    "bar": "Half the men who would sign with you are on the wall. The other half are hiding from the ones on the wall.",
+    "board": "We're ringed. Anybody who can break the line gets paid."
+   },
+   "buy_mult": 1.25,
+   "food_buy_mult": 2.0,
+   "stock_mult": 0.75,
+   "recruits_mult": 0.5,
+   "sell_mult": 1.0
+  },
+  "conquered": {
+   "name": "JUST TAKEN",
+   "source": "bb_all/0437_Conquered (Settlement Situation).txt",
+   "quote": "+10% buying prices, -10% selling prices, -10% food, -40% items available",
+   "says": {
+    "stall": "New flags on the poles. {holder} men took what they wanted off my shelf and called it tax.",
+    "bar": "Don't say the old name too loud in here. {holder} has ears in every chair.",
+    "board": "We work for {holder} now. Same jobs, different boss."
+   },
+   "buy_mult": 1.1,
+   "sell_mult": 0.9,
+   "food_stock_mult": 0.9,
+   "stock_mult": 0.6,
+   "recruits_mult": 1.0
+  },
+  "raided": {
+   "name": "RAIDED",
+   "source": "bb_all/1626_Raided (Settlement Situation).txt",
+   "quote": "-50% items available, -50% recruits available",
+   "says": {
+    "stall": "They came through at night. What you see is what they didn't want.",
+    "bar": "We buried the ones who fought. The ones who'd sign with you are under that dirt.",
+    "board": "If they come back, we need people who can hold."
+   },
+   "stock_mult": 0.5,
+   "recruits_mult": 0.5,
+   "buy_mult": 1.0,
+   "sell_mult": 1.0
+  }
+ },
+ "kinds": {
+  "war": {
+   "bb": "War of the Noble Houses",
+   "source": "bb_all/1146_Late Game Crises.txt; 1430_Noble Houses.txt; 1793_Siege Fortification.txt; 0394_Civilwar Town Conquered.txt",
+   "shape": "war",
+   "name": "THE DAM WAR",
+   "why_real": "the canon's own valley has the dam at its corner (laws/BOHEMIA_ADDENDUM_VEGAS_GEOGRAPHY_7_4_26.md) and batteries are the money (9/4): the dam charges the batteries, so whoever holds the line to the dam holds the mint. Real wars of this kind: Lebanon's militias over the ports, Somalia's clans over the airstrips and the food aid.",
+   "sides_rule": "the two strongest houses that hold seats (their act power, then seats, then the code), never his own place; a house always keeps its last seat",
+   "town_turn": "conquered",
+   "status_words": [
+    "IT JUST STARTED",
+    "RAGING",
+    "DRAGGING ON",
+    "ALMOST OVER"
+   ],
+   "rumours": [
+    "A trucker at the pump says two of the big houses both sent men out to look at the dam. Nobody sends men to look.",
+    "A lady selling cells by the road: 'they're buying up every battery in the valley, mijo. Somebody is getting ready.'",
+    "Two boys with new rifles and no idea how to hold them. Somebody is paying for an army.",
+    "The water truck didn't come this week. The driver said the road by the dam has checkpoints now.",
+    "A man counting graves he hasn't dug yet. 'It always starts with the power,' he says."
+   ],
+   "intro_line": "It started. {a} and {b} are at war for the dam. Whoever holds it charges every battery in the valley.",
+   "siege_line": "{by} put men around {town}. Nobody gets in or out. Three days, then it falls.",
+   "turn_line": "{town} belongs to {by} now. The board has changed.",
+   "relieved_line": "We broke the siege at {town}. They'll remember who came.",
+   "climax_line": "Both sides are pulling every man they have to {town}. This is the fight that ends it.",
+   "outro_line_him": "It's over. The dam belongs to {winner} now, and everybody knows who won it for them.",
+   "outro_line_world": "It's over. The dam belongs to {winner} now. We weren't the reason, boss.",
+   "side_line": "We work for {side} now. {enemy} will shoot on sight.",
+   "jobs": [
+    {
+     "id": "convoy",
+     "bb": "Raid enemy caravans and settlements",
+     "source": "bb_all/1146 (Special War Crisis Contracts)",
+     "job": "raid",
+     "stars": 2,
+     "name": "HIT THEIR CONVOY",
+     "says": "Their batteries ride the road to the front. Take the truck, keep half."
+    },
+    {
+     "id": "relieve",
+     "bb": "Relieve a besieged settlement",
+     "source": "bb_all/1146; 0234 Besieged",
+     "job": "protect",
+     "stars": 2,
+     "name": "BREAK THE SIEGE",
+     "says": "Our people are starving behind the wall. Break the line around the town."
+    },
+    {
+     "id": "siege",
+     "bb": "Besiege enemy forts (Siege Fortification)",
+     "source": "bb_all/1793_Siege Fortification.txt",
+     "job": "raid",
+     "stars": 3,
+     "name": "TAKE THE TOWN",
+     "says": "We take the town today. You go in first, you get paid first."
+    },
+    {
+     "id": "great_battle",
+     "bb": "Take part in great battle",
+     "source": "bb_all/1146",
+     "job": "protect",
+     "stars": 3,
+     "climax": true,
+     "name": "THE LAST FIGHT FOR THE DAM",
+     "says": "Every man they have against every man we have. Stand with us and it ends today."
+    }
+   ],
+   "road_events": [
+    {
+     "id": "ev_war_conscription",
+     "bb": "Civilwar Conscription",
+     "source": "bb_all/0385_Civilwar Conscription.txt",
+     "who": {
+      "name": "A MOTHER",
+      "look": "cast_shortcoat",
+      "from": "in the doorway of her block"
+     },
+     "where": [
+      "paved"
+     ],
+     "when": "day",
+     "weight": 4,
+     "once": true,
+     "needs": {
+      "crisis": "war"
+     },
+     "says": "House men are pulling boys out of my block to carry rifles. That one is mine. He's fourteen. Por favor.",
+     "opts": [
+      {
+       "t": "Tell the house men to move on.",
+       "fx": {
+        "fight": {
+         "foe": "noble_houses",
+         "n": 3,
+         "label": "the house men with the truck",
+         "win": {
+          "say": "The boys run home. Their mothers watch you from the windows and say nothing."
+         },
+         "lose": {
+          "bats": -2,
+          "say": "They take the boys anyway, and two of your cells."
+         }
+        }
+       }
+      },
+      {
+       "t": "It isn't our fight.",
+       "fx": {
+        "say": "The truck leaves full. She stands in the road until you can't see her anymore."
+       }
+      }
+     ],
+     "draft": true
+    },
+    {
+     "id": "ev_war_hungry_block",
+     "bb": "Civilwar Hungry Hamlet",
+     "source": "bb_all/0389_Civilwar Hungry Hamlet.txt",
+     "who": {
+      "name": "THE BLOCK BOSS",
+      "look": "cast_apron",
+      "from": "with his hands up and empty"
+     },
+     "where": [
+      "any"
+     ],
+     "when": "day",
+     "weight": 4,
+     "once": true,
+     "needs": {
+      "crisis": "war"
+     },
+     "says": "The war took our food truck. Forty people on this block, twelve of them kids. Anything you can spare.",
+     "opts": [
+      {
+       "t": "Give them three nights of food.",
+       "need": {
+        "food": 3
+       },
+       "fx": {
+        "food": -3,
+        "flag": "fed_the_block",
+        "say": "He doesn't thank you. He starts handing it out, smallest first."
+       }
+      },
+      {
+       "t": "Give them ten batteries.",
+       "need": {
+        "bats": 10
+       },
+       "fx": {
+        "bats": -10,
+        "flag": "fed_the_block",
+        "say": "Ten cells buys rice at the post. He counts them twice and runs."
+       }
+      },
+      {
+       "t": "We can't feed a block.",
+       "fx": {
+        "say": "He nods like he knew. He's already looking past you at the next truck."
+       }
+      }
+     ],
+     "draft": true
+    },
+    {
+     "id": "ev_war_refugees",
+     "bb": "Civilwar Refugees",
+     "source": "bb_all/0392_Civilwar Refugees.txt",
+     "who": {
+      "name": "A FAMILY ON THE SHOULDER",
+      "look": "cast_bedroll",
+      "from": "on the freeway shoulder with two carts"
+     },
+     "where": [
+      "any"
+     ],
+     "when": "any",
+     "weight": 4,
+     "once": true,
+     "needs": {
+      "crisis": "war"
+     },
+     "says": "Everything we own is in these carts. They said the war wouldn't reach the shoulder of the freeway. It reached it.",
+     "opts": [
+      {
+       "t": "Share two nights of food.",
+       "need": {
+        "food": 2
+       },
+       "fx": {
+        "food": -2,
+        "say": "The little one eats like somebody will take it from her."
+       }
+      },
+      {
+       "t": "Search them.",
+       "fx": {
+        "bats": 8,
+        "flag": "searched_refugees",
+        "say": "Batteries sewn into the kids' coats. Eight. Nobody in the crew talks for a while."
+       }
+      },
+      {
+       "t": "Leave them be.",
+       "fx": {
+        "say": "They push the carts on. One wheel squeaks the whole way out of sight."
+       }
+      }
+     ],
+     "draft": true
+    },
+    {
+     "id": "ev_war_the_wall",
+     "bb": "Civilwar Savagery",
+     "source": "bb_all/0393_Civilwar Savagery.txt",
+     "who": {
+      "name": "A MAN AT THE WALL",
+      "look": "cast_satchel",
+      "from": "against a gas station wall"
+     },
+     "where": [
+      "paved"
+     ],
+     "when": "day",
+     "weight": 3,
+     "once": true,
+     "needs": {
+      "crisis": "war"
+     },
+     "says": "Three of us against this wall. They say we hoarded. I have the receipt for every cell. I paid for them.",
+     "opts": [
+      {
+       "t": "Stop it.",
+       "fx": {
+        "fight": {
+         "foe": "noble_houses",
+         "n": 3,
+         "label": "the firing line",
+         "win": {
+          "say": "He keeps the receipt. He folds it very small and puts it in his shoe."
+         },
+         "lose": {
+          "say": "You hear it from down the road. Three shots, close together."
+         }
+        }
+       }
+      },
+      {
+       "t": "It isn't our place.",
+       "fx": {
+        "say": "You hear it from down the road. Three shots, close together."
+       }
+      }
+     ],
+     "draft": true
+    },
+    {
+     "id": "ev_war_ambush",
+     "bb": "Civilwar Ambush",
+     "source": "bb_all/0384_Civilwar Ambush.txt",
+     "who": {
+      "name": "A KID WITH A PIPE",
+      "look": "cast_barearms",
+      "from": "flat in the ditch"
+     },
+     "where": [
+      "any"
+     ],
+     "when": "any",
+     "weight": 3,
+     "once": true,
+     "needs": {
+      "crisis": "war"
+     },
+     "says": "A house patrol is coming up this road. We've got pipes and one shotgun. You in?",
+     "opts": [
+      {
+       "t": "Help them.",
+       "fx": {
+        "fight": {
+         "foe": "noble_houses",
+         "n": 3,
+         "label": "the house patrol",
+         "win": {
+          "bats": 12,
+          "say": "They split the patrol's cells with you. Twelve. One of the kids is crying and pretending he isn't."
+         },
+         "lose": {
+          "say": "The kids scatter. One of them doesn't get up."
+         }
+        }
+       }
+      },
+      {
+       "t": "Warn the patrol.",
+       "fx": {
+        "bats": 15,
+        "say": "The sergeant pays fifteen for the warning. You don't stay to watch what they do with it."
+       }
+      },
+      {
+       "t": "Keep moving.",
+       "fx": {
+        "say": "Behind you, one shotgun blast, then a lot of rifles."
+       }
+      }
+     ],
+     "draft": true
+    }
+   ],
+   "lines_line": "On one side {a_all}. On the other {b_all}. The rest are staying out of it. Work for one and the other shoots on sight.",
+   "after_line": "We came through a war, boss. People will tell it for years. The next bad thing is already on its way, it always is.",
+   "foe": "noble_houses",
+   "foe_why": "the war's enemy is the other side's soldiers, factions.json noble_houses (THE HOUSE: Battle Brothers' footmen, billmen, arbalesters, men-at-arms in our skin)",
+   "road_events_why": "Battle Brothers' war events (bb_all/0384, 0385, 0389, 0392, 0393) in the road's own event shape (records/target/BOHEMIA_ROAD_EVENTS.json), appended by slices/bohemia_road_events.js load() and met only while this crisis is live (needs.crisis). Morbid realistic (rule 526): never gore, never a lecture."
+  },
+  "mines": {
+   "bb": "Greenskin Invasion",
+   "source": "bb_all/1146_Late Game Crises.txt; 0287_Break Greenskin Siege.txt; 0432_Confront Warlord.txt; 0554_Defend Settlement Greenskins.txt",
+   "shape": "invasion",
+   "name": "THE MINES EMPTY",
+   "why_real": "Nevada's lithium mines up north are real (Thacker Pass, Silver Peak); when the company stopped paying, the crews kept the suits. Battle Brothers' lesson stays: the heavy ones walk through your line (the HEAVIES, its orcs in our skin) and the small fast ones shoot and net (the KIDS, its goblins).",
+   "invaders": [
+    "heavies",
+    "kids"
+   ],
+   "town_turn": "raided",
+   "status_words": [
+    "WE'RE LOSING",
+    "NOBODY KNOWS",
+    "WINNING A LITTLE",
+    "WINNING"
+   ],
+   "rumours": [
+    "Truck came down the 95 empty. The driver said the mine camps up north are gone. Not closed. Gone.",
+    "A kid on a dirt bike watched us from the ridge all morning. Then forty more did.",
+    "The road crews are moving south. Road crews don't run from anybody.",
+    "Somebody heard suits walking at night. You don't forget that sound."
+   ],
+   "intro_line": "They're here. The mine crews came down in their suits and the kids came with them. They burn what they can't carry.",
+   "siege_line": "The heavies are walking on {town}. The kids are already on the roofs.",
+   "raided_line": "{town} got hit. Half the shelves are gone and the men who fought are buried.",
+   "relieved_line": "We broke them at {town}. The suits went back up the road.",
+   "climax_line": "The Foreman came down himself. He's near {town}. Kill him and they go home.",
+   "outro_line_him": "The Foreman's dead. The suits are walking north again. We did that.",
+   "outro_line_world": "They went back north with what they took. It's over, for now.",
+   "jobs": [
+    {
+     "id": "relieve",
+     "bb": "Break Greenskin Siege",
+     "source": "bb_all/0287_Break Greenskin Siege.txt",
+     "job": "protect",
+     "stars": 2,
+     "name": "BREAK THE SIEGE",
+     "says": "They're around the town. Break them before the wall goes."
+    },
+    {
+     "id": "hunt",
+     "bb": "Free Greenskin Prisoners / Defend Settlement",
+     "source": "bb_all/0814; 0554",
+     "job": "raid",
+     "stars": 2,
+     "name": "HIT THEIR CAMP",
+     "says": "They set up a camp off the road. They have our people in it."
+    },
+    {
+     "id": "foreman",
+     "bb": "Confront Warlord",
+     "source": "bb_all/0432_Confront Warlord.txt",
+     "job": "raid",
+     "stars": 3,
+     "climax": true,
+     "name": "KILL THE FOREMAN",
+     "says": "Kill enough of his and he comes out himself. Then we kill him."
+    }
+   ],
+   "after_line": "We came through that, boss. People will tell it for years. The next bad thing is already on its way, it always is.",
+   "foe": "heavies"
+  },
+  "old_order": {
+   "bb": "Undead Scourge",
+   "source": "bb_all/1146_Late Game Crises.txt; 1705_Root Out Undead.txt; 2060_Undead Intro.txt",
+   "shape": "invasion",
+   "name": "THE OLD ORDER WAKES",
+   "why_real": "somebody put power back into a dead security company's server farm, and every unit still on its network got up and walked its old beat. The chipped dead get up with them: a body with a chip still in it (GROK_02, LOCKED skin). Battle Brothers' lesson stays: kill the man who keeps them getting up (the MECHANIC, its necromancer) and they lie down.",
+   "invaders": [
+    "old_order",
+    "machines"
+   ],
+   "town_turn": "raided",
+   "status_words": [
+    "WE'RE LOSING",
+    "NOBODY KNOWS",
+    "WINNING A LITTLE",
+    "WINNING"
+   ],
+   "rumours": [
+    "The streetlights on the old campus came on last night. There's been no power there for six years.",
+    "A security drone flew the old route over the Strip, right on time, like nothing happened.",
+    "They buried a man with a chip in his neck. The grave was open in the morning.",
+    "The radio picked up a voice reading badge numbers. Same list, over and over."
+   ],
+   "intro_line": "The old company's machines are walking their beat again, and the chipped dead are walking with them. Somebody turned the server farm back on.",
+   "siege_line": "The Old Order is standing around {town}. They don't sleep and they don't talk.",
+   "raided_line": "{town} got hit. They took nothing. They just checked every door.",
+   "relieved_line": "We put them down at {town}. The ones with chips stayed down.",
+   "climax_line": "We found the farm the signal comes from, out past {town}. Pull its plug and they all lie down.",
+   "outro_line_him": "We pulled the plug. Every light on the campus went out at once. They're lying where they stood.",
+   "outro_line_world": "The power at the farm failed again on its own. They stopped. Nobody's sure for how long.",
+   "jobs": [
+    {
+     "id": "relieve",
+     "bb": "Kill the dead besieging settlements",
+     "source": "bb_all/1146",
+     "job": "protect",
+     "stars": 2,
+     "name": "CLEAR THE TOWN",
+     "says": "They're standing around the town like they own it. Clear them."
+    },
+    {
+     "id": "hunt",
+     "bb": "Root Out Undead (destroy two infested locations)",
+     "source": "bb_all/1705_Root Out Undead.txt",
+     "job": "raid",
+     "stars": 2,
+     "name": "SHUT TWO NODES",
+     "says": "Two relay boxes keep them talking. Smash both."
+    },
+    {
+     "id": "farm",
+     "bb": "Reclaim artifact to win the war",
+     "source": "bb_all/1146",
+     "job": "raid",
+     "stars": 3,
+     "climax": true,
+     "name": "PULL THE PLUG",
+     "says": "Get inside the farm and pull the plug. That's the whole job."
+    }
+   ],
+   "after_line": "We came through that, boss. People will tell it for years. The next bad thing is already on its way, it always is.",
+   "foe": "old_order"
+  }
+ },
+ "words": {
+  "_why": "every word the map's half says that is not a crisis's own line; draft, ours, plain English, no em dash",
+  "town": "the {name} town",
+  "house": "the {name}",
+  "rumour": "Heard on the road: {line}",
+  "status": "The war, the way people talk about it now: {word}.",
+  "plate_siege": "UNDER SIEGE",
+  "plate_taken": "TAKEN BY {by}",
+  "door_label": "THE LATE GAME",
+  "door_button": "START THE CRISIS NOW (TEST)",
+  "door_done": "IT STARTED. CLOSE THIS AND LOOK AT THE MAP.",
+  "door_wait": "START A GAME FIRST",
+  "plate_hit": "RAIDED"
+ },
+ "tags": {
+  "_why": "the tag over the best man's line and on the FEED, by what happened",
+  "rumour": "ON THE ROAD",
+  "intro": "IT STARTED",
+  "lines": "WHO IS WITH WHO",
+  "siege": "SIEGE",
+  "turn": "THE BOARD CHANGED",
+  "raided": "RAIDED",
+  "relieved": "WE BROKE IT",
+  "status": "THE WAR",
+  "climax": "THE LAST FIGHT",
+  "outro": "IT'S OVER",
+  "after": "IT'S OVER",
+  "side": "OUR SIDE",
+  "any": "THE WAR"
+ },
+ "inks": {
+  "_why": "a house's flag is its wardrobe's measured colour (engine/BOHEMIA_faction_colours.json); these are only the fallbacks for a house that file does not have",
+  "any": "#b8342a"
+ },
+ "side_acts": [
+  "attack_them",
+  "offensive_action"
+ ],
+ "side_acts_why": "bb_all/1146: 'taking one side makes the enemy side hostile'. Every town of the other side hears these two acts once (records/target/bb/relations.json acts: Attacking Them -30, Offensive Action -20): from the start bar of 50 that is 0, inside Hostile. records/target/bb/war.json side_makes_enemy_hostile reads the same.",
+ "board": {
+  "_why": "the crisis's work, laid on the board the way a modder adds a row (slices/bohemia_crisis.js offersIn): 'offer' is the board's offer (records/target/BOHEMIA_BOARD_SHELF.json shape; 'when' is the trait the crisis puts on a town while that work is up there, so it asks first), 'row' is its job kinds row (records/target/BOHEMIA_JOB_KINDS.json offers shape: a kind the map already plays, with its own legs so the fight is the crisis's enemy). Battle Brothers' war contracts (bb_all/1146): raid the convoys, relieve a besieged town, besiege a town, the great battle; the invasions': break the siege, hit the camp, confront the warlord (bb_all/0287, 0814, 0432), root out, reclaim (1705). The pay is the board's own 2 and 3 star money with the last fight on top, TUNING's.",
+  "rows": [
+   {
+    "id": "crisis-war-convoy-1",
+    "crisis": "war",
+    "job": "convoy",
+    "offer": {
+     "id": "crisis-war-convoy-1",
+     "kind": "ambush",
+     "title": "Hit their convoy",
+     "skulls": 2,
+     "pay": 190,
+     "tiers": [
+      "camp",
+      "town",
+      "fortress"
+     ],
+     "when": "crisis:war:convoy",
+     "client": {
+      "name": "THE QUARTERMASTER",
+      "from": "the house at war",
+      "look": null,
+      "draft": true
+     },
+     "says": "Their batteries ride the road to the front. Stop the truck, kill the guards, and {pay} batteries are yours. Keep what you can carry.",
+     "draft": true
+    },
+    "row": {
+     "kind": "ambush",
+     "legs": [
+      {
+       "go": "road",
+       "blocks": [
+        6,
+        12
+       ],
+       "act": "AMBUSH",
+       "name": "THE CUT",
+       "wait": 90,
+       "waitSay": "You lie flat by the road for an hour and a half. Then you hear the trucks.",
+       "fight": {
+        "foe": "noble_houses",
+        "n": "party",
+        "label": "the convoy's guards"
+       },
+       "say": "The convoy is stopped. The cells are ours."
+      },
+      {
+       "go": "client"
+      }
+     ],
+     "draft": true
+    }
+   },
+   {
+    "id": "crisis-war-convoy-2",
+    "crisis": "war",
+    "job": "convoy",
+    "offer": {
+     "id": "crisis-war-convoy-2",
+     "kind": "ambush",
+     "title": "Cut their supply",
+     "skulls": 2,
+     "pay": 190,
+     "tiers": [
+      "camp",
+      "town",
+      "fortress"
+     ],
+     "when": "crisis:war:convoy",
+     "client": {
+      "name": "THE QUARTERMASTER",
+      "from": "the house at war",
+      "look": null,
+      "draft": true
+     },
+     "says": "They move cells to the front at night. Lie in the cut and take the trucks. {pay} batteries when it's done.",
+     "draft": true
+    },
+    "row": {
+     "kind": "ambush",
+     "legs": [
+      {
+       "go": "road",
+       "blocks": [
+        6,
+        12
+       ],
+       "act": "AMBUSH",
+       "name": "THE CUT",
+       "wait": 90,
+       "waitSay": "You lie flat by the road for an hour and a half. Then you hear the trucks.",
+       "fight": {
+        "foe": "noble_houses",
+        "n": "party",
+        "label": "the convoy's guards"
+       },
+       "say": "The convoy is stopped. The cells are ours."
+      },
+      {
+       "go": "client"
+      }
+     ],
+     "draft": true
+    }
+   },
+   {
+    "id": "crisis-war-relieve-1",
+    "crisis": "war",
+    "job": "relieve",
+    "offer": {
+     "id": "crisis-war-relieve-1",
+     "kind": "siege",
+     "title": "Break the siege",
+     "skulls": 2,
+     "pay": 190,
+     "tiers": [
+      "camp",
+      "town",
+      "fortress"
+     ],
+     "when": "crisis:war:relieve",
+     "client": {
+      "name": "THE WALL BOSS",
+      "from": "the town under siege",
+      "look": null,
+      "draft": true
+     },
+     "says": "Our people are starving behind the wall. Break their line around the town and {pay} batteries are yours.",
+     "draft": true
+    },
+    "row": {
+     "kind": "siege",
+     "legs": [
+      {
+       "go": "road",
+       "round": true,
+       "blocks": [
+        2,
+        4
+       ],
+       "act": "BREAK",
+       "name": "THE ROAD IN",
+       "fight": {
+        "foe": "noble_houses",
+        "n": "party",
+        "share": 0.5,
+        "label": "their soldiers on the road in"
+       }
+      },
+      {
+       "go": "spot",
+       "round": true,
+       "blocks": [
+        2,
+        5
+       ],
+       "act": "BREAK",
+       "name": "THEIR CAMP",
+       "fight": {
+        "foe": "noble_houses",
+        "n": "party",
+        "share": 0.5,
+        "label": "their soldiers round the walls"
+       },
+       "clout": "place_destroyed",
+       "say": "Their camp burns. The road in is open."
+      },
+      {
+       "go": "client"
+      }
+     ],
+     "draft": true
+    }
+   },
+   {
+    "id": "crisis-war-relieve-2",
+    "crisis": "war",
+    "job": "relieve",
+    "offer": {
+     "id": "crisis-war-relieve-2",
+     "kind": "siege",
+     "title": "Get us out of this ring",
+     "skulls": 2,
+     "pay": 190,
+     "tiers": [
+      "camp",
+      "town",
+      "fortress"
+     ],
+     "when": "crisis:war:relieve",
+     "client": {
+      "name": "THE WALL BOSS",
+      "from": "the town under siege",
+      "look": null,
+      "draft": true
+     },
+     "says": "They've got us ringed. Two fights and their camp, and the road is open. {pay} batteries.",
+     "draft": true
+    },
+    "row": {
+     "kind": "siege",
+     "legs": [
+      {
+       "go": "road",
+       "round": true,
+       "blocks": [
+        2,
+        4
+       ],
+       "act": "BREAK",
+       "name": "THE ROAD IN",
+       "fight": {
+        "foe": "noble_houses",
+        "n": "party",
+        "share": 0.5,
+        "label": "their soldiers on the road in"
+       }
+      },
+      {
+       "go": "spot",
+       "round": true,
+       "blocks": [
+        2,
+        5
+       ],
+       "act": "BREAK",
+       "name": "THEIR CAMP",
+       "fight": {
+        "foe": "noble_houses",
+        "n": "party",
+        "share": 0.5,
+        "label": "their soldiers round the walls"
+       },
+       "clout": "place_destroyed",
+       "say": "Their camp burns. The road in is open."
+      },
+      {
+       "go": "client"
+      }
+     ],
+     "draft": true
+    }
+   },
+   {
+    "id": "crisis-war-siege-1",
+    "crisis": "war",
+    "job": "siege",
+    "offer": {
+     "id": "crisis-war-siege-1",
+     "kind": "siege",
+     "title": "Take the town",
+     "skulls": 3,
+     "pay": 320,
+     "tiers": [
+      "camp",
+      "town",
+      "fortress"
+     ],
+     "when": "crisis:war:siege",
+     "client": {
+      "name": "THE CAPTAIN",
+      "from": "the house at war",
+      "look": null,
+      "draft": true
+     },
+     "says": "We take their town today. You go in first, you get paid first: {pay} batteries.",
+     "draft": true
+    },
+    "row": {
+     "kind": "siege",
+     "legs": [
+      {
+       "go": "road",
+       "blocks": [
+        3,
+        6
+       ],
+       "act": "ASSAULT",
+       "name": "THEIR OUTPOST",
+       "fight": {
+        "foe": "noble_houses",
+        "n": "party",
+        "share": 0.5,
+        "label": "their outpost on the road"
+       }
+      },
+      {
+       "go": "spot",
+       "blocks": [
+        2,
+        5
+       ],
+       "act": "ASSAULT",
+       "name": "THE WALL",
+       "fight": {
+        "foe": "noble_houses",
+        "n": "party",
+        "share": 0.5,
+        "label": "the men on the wall"
+       },
+       "say": "The wall is ours. Their flag comes down."
+      },
+      {
+       "go": "client"
+      }
+     ],
+     "draft": true
+    }
+   },
+   {
+    "id": "crisis-war-siege-2",
+    "crisis": "war",
+    "job": "siege",
+    "offer": {
+     "id": "crisis-war-siege-2",
+     "kind": "siege",
+     "title": "Over the wall",
+     "skulls": 3,
+     "pay": 320,
+     "tiers": [
+      "camp",
+      "town",
+      "fortress"
+     ],
+     "when": "crisis:war:siege",
+     "client": {
+      "name": "THE CAPTAIN",
+      "from": "the house at war",
+      "look": null,
+      "draft": true
+     },
+     "says": "Their wall is thin on the east side. Get over it and the town is ours. {pay} batteries.",
+     "draft": true
+    },
+    "row": {
+     "kind": "siege",
+     "legs": [
+      {
+       "go": "road",
+       "blocks": [
+        3,
+        6
+       ],
+       "act": "ASSAULT",
+       "name": "THEIR OUTPOST",
+       "fight": {
+        "foe": "noble_houses",
+        "n": "party",
+        "share": 0.5,
+        "label": "their outpost on the road"
+       }
+      },
+      {
+       "go": "spot",
+       "blocks": [
+        2,
+        5
+       ],
+       "act": "ASSAULT",
+       "name": "THE WALL",
+       "fight": {
+        "foe": "noble_houses",
+        "n": "party",
+        "share": 0.5,
+        "label": "the men on the wall"
+       },
+       "say": "The wall is ours. Their flag comes down."
+      },
+      {
+       "go": "client"
+      }
+     ],
+     "draft": true
+    }
+   },
+   {
+    "id": "crisis-war-great-battle",
+    "crisis": "war",
+    "job": "great_battle",
+    "offer": {
+     "id": "crisis-war-great-battle",
+     "kind": "bounty",
+     "title": "The last fight for the dam",
+     "skulls": 3,
+     "pay": 620,
+     "tiers": [
+      "camp",
+      "town",
+      "fortress"
+     ],
+     "when": "crisis:war:great_battle",
+     "client": {
+      "name": "THE HOUSE",
+      "from": "the side we work for",
+      "look": null,
+      "draft": true
+     },
+     "says": "Every man they have against every man we have. Stand with us and it ends today. {pay} batteries, and the valley remembers.",
+     "draft": true
+    },
+    "row": {
+     "kind": "bounty",
+     "legs": [
+      {
+       "go": "spot",
+       "blocks": [
+        3,
+        8
+       ],
+       "act": "FIGHT",
+       "name": "THE DAM ROAD",
+       "fight": {
+        "foe": "noble_houses",
+        "n": "party",
+        "label": "every man they have left"
+       },
+       "say": "It's done. Their line broke on the dam road."
+      },
+      {
+       "go": "client"
+      }
+     ],
+     "draft": true
+    },
+    "climax": true
+   },
+   {
+    "id": "crisis-mines-relieve-1",
+    "crisis": "mines",
+    "job": "relieve",
+    "offer": {
+     "id": "crisis-mines-relieve-1",
+     "kind": "siege",
+     "title": "Break the suits' ring",
+     "skulls": 2,
+     "pay": 190,
+     "tiers": [
+      "camp",
+      "town",
+      "fortress"
+     ],
+     "when": "crisis:mines:relieve",
+     "client": {
+      "name": "THE WALL BOSS",
+      "from": "the town under siege",
+      "look": null,
+      "draft": true
+     },
+     "says": "The heavies are walking on our wall and the kids are on the roofs. Break them and {pay} batteries are yours.",
+     "draft": true
+    },
+    "row": {
+     "kind": "siege",
+     "legs": [
+      {
+       "go": "road",
+       "round": true,
+       "blocks": [
+        2,
+        4
+       ],
+       "act": "BREAK",
+       "name": "THE ROAD IN",
+       "fight": {
+        "foe": "heavies",
+        "n": "party",
+        "share": 0.5,
+        "label": "the suits on the road in"
+       }
+      },
+      {
+       "go": "spot",
+       "round": true,
+       "blocks": [
+        2,
+        5
+       ],
+       "act": "BREAK",
+       "name": "THEIR CAMP",
+       "fight": {
+        "foe": "heavies",
+        "n": "party",
+        "share": 0.5,
+        "label": "the suits round the walls"
+       },
+       "clout": "place_destroyed",
+       "say": "Their camp burns. The road in is open."
+      },
+      {
+       "go": "client"
+      }
+     ],
+     "draft": true
+    }
+   },
+   {
+    "id": "crisis-mines-hunt-1",
+    "crisis": "mines",
+    "job": "hunt",
+    "offer": {
+     "id": "crisis-mines-hunt-1",
+     "kind": "bounty",
+     "title": "Hit their camp",
+     "skulls": 2,
+     "pay": 190,
+     "tiers": [
+      "camp",
+      "town",
+      "fortress"
+     ],
+     "when": "crisis:mines:hunt",
+     "client": {
+      "name": "A MOTHER",
+      "from": "whose son they took",
+      "look": null,
+      "draft": true
+     },
+     "says": "They set up off the road and they have our people. Go get them. {pay} batteries, all we have.",
+     "draft": true
+    },
+    "row": {
+     "kind": "bounty",
+     "legs": [
+      {
+       "go": "spot",
+       "blocks": [
+        4,
+        10
+       ],
+       "act": "CLEAR",
+       "name": "THEIR CAMP",
+       "fight": {
+        "foe": "kids",
+        "n": "party",
+        "label": "the kids in the camp"
+       },
+       "say": "The camp is empty. The people they took walk home with you."
+      },
+      {
+       "go": "client"
+      }
+     ],
+     "draft": true
+    }
+   },
+   {
+    "id": "crisis-mines-foreman",
+    "crisis": "mines",
+    "job": "foreman",
+    "offer": {
+     "id": "crisis-mines-foreman",
+     "kind": "bounty",
+     "title": "Kill the Foreman",
+     "skulls": 3,
+     "pay": 620,
+     "tiers": [
+      "camp",
+      "town",
+      "fortress"
+     ],
+     "when": "crisis:mines:foreman",
+     "client": {
+      "name": "THE MAYOR",
+      "from": "who is out of men",
+      "look": null,
+      "draft": true
+     },
+     "says": "He came down himself. Kill him and they go back north. {pay} batteries.",
+     "draft": true
+    },
+    "row": {
+     "kind": "bounty",
+     "legs": [
+      {
+       "go": "spot",
+       "blocks": [
+        4,
+        10
+       ],
+       "act": "KILL",
+       "name": "THE FOREMAN",
+       "fight": {
+        "foe": "heavies",
+        "n": "party",
+        "label": "the Foreman and his crew"
+       },
+       "say": "The Foreman is down. His suit is still standing with nobody in it.",
+       "dark": true
+      },
+      {
+       "go": "client"
+      }
+     ],
+     "draft": true
+    },
+    "climax": true
+   },
+   {
+    "id": "crisis-old-relieve-1",
+    "crisis": "old_order",
+    "job": "relieve",
+    "offer": {
+     "id": "crisis-old-relieve-1",
+     "kind": "siege",
+     "title": "Clear the town",
+     "skulls": 2,
+     "pay": 190,
+     "tiers": [
+      "camp",
+      "town",
+      "fortress"
+     ],
+     "when": "crisis:old_order:relieve",
+     "client": {
+      "name": "THE WALL BOSS",
+      "from": "the town under siege",
+      "look": null,
+      "draft": true
+     },
+     "says": "They're standing around the town like they own it. Clear them. {pay} batteries.",
+     "draft": true
+    },
+    "row": {
+     "kind": "siege",
+     "legs": [
+      {
+       "go": "road",
+       "round": true,
+       "blocks": [
+        2,
+        4
+       ],
+       "act": "BREAK",
+       "name": "THE ROAD IN",
+       "fight": {
+        "foe": "old_order",
+        "n": "party",
+        "share": 0.5,
+        "label": "the units on the road in"
+       }
+      },
+      {
+       "go": "spot",
+       "round": true,
+       "blocks": [
+        2,
+        5
+       ],
+       "act": "BREAK",
+       "name": "THEIR CAMP",
+       "fight": {
+        "foe": "old_order",
+        "n": "party",
+        "share": 0.5,
+        "label": "the units round the walls"
+       },
+       "clout": "place_destroyed",
+       "say": "Their camp burns. The road in is open."
+      },
+      {
+       "go": "client"
+      }
+     ],
+     "draft": true
+    }
+   },
+   {
+    "id": "crisis-old-hunt-1",
+    "crisis": "old_order",
+    "job": "hunt",
+    "offer": {
+     "id": "crisis-old-hunt-1",
+     "kind": "bounty",
+     "title": "Smash the relay",
+     "skulls": 2,
+     "pay": 190,
+     "tiers": [
+      "camp",
+      "town",
+      "fortress"
+     ],
+     "when": "crisis:old_order:hunt",
+     "client": {
+      "name": "THE RADIO MAN",
+      "from": "who listens at night",
+      "look": null,
+      "draft": true
+     },
+     "says": "There's a relay box keeping them talking. Smash it. {pay} batteries.",
+     "draft": true
+    },
+    "row": {
+     "kind": "bounty",
+     "legs": [
+      {
+       "go": "spot",
+       "blocks": [
+        4,
+        10
+       ],
+       "act": "SMASH",
+       "name": "THE RELAY",
+       "fight": {
+        "foe": "machines",
+        "n": "party",
+        "label": "the Mechanic's machines at the relay"
+       },
+       "say": "The relay box is in pieces. The street lights out there just went dark."
+      },
+      {
+       "go": "client"
+      }
+     ],
+     "draft": true
+    }
+   },
+   {
+    "id": "crisis-old-farm",
+    "crisis": "old_order",
+    "job": "farm",
+    "offer": {
+     "id": "crisis-old-farm",
+     "kind": "bounty",
+     "title": "Pull the plug",
+     "skulls": 3,
+     "pay": 620,
+     "tiers": [
+      "camp",
+      "town",
+      "fortress"
+     ],
+     "when": "crisis:old_order:farm",
+     "client": {
+      "name": "THE ENGINEER",
+      "from": "who knows the farm",
+      "look": null,
+      "draft": true
+     },
+     "says": "Get inside the farm and pull the plug. That's the whole job. {pay} batteries.",
+     "draft": true
+    },
+    "row": {
+     "kind": "bounty",
+     "legs": [
+      {
+       "go": "spot",
+       "blocks": [
+        4,
+        10
+       ],
+       "act": "PULL",
+       "name": "THE FARM",
+       "fight": {
+        "foe": "old_order",
+        "n": "party",
+        "label": "the farm's last guard"
+       },
+       "say": "You pull the plug. Every light on the campus goes out at once.",
+       "dark": true
+      },
+      {
+       "go": "client"
+      }
+     ],
+     "draft": true
+    },
+    "climax": true
+   }
+  ]
+ }
+}

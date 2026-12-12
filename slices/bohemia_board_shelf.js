@@ -54,6 +54,7 @@
      PATROL), appended to the shelf the same way a modder adds a row; a shelf without that file is the shelf as it was */
   function withMore(doc) {
     if (!doc || !Array.isArray(doc.offers)) return doc;
+    var CRP = fetch('../records/target/bb/crises.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });   /* CRISIS ONE: asked at once, beside the rest, so it adds no wait to the board */
     return fetch('../records/target/BOHEMIA_JOB_KINDS.json').then(function (r) { return r.json(); }).then(function (k) {
       var more = (k && k.board_people && k.board_people.rows) || [], have = {};
       doc.offers.forEach(function (o) { have[o.id] = 1; });
@@ -63,6 +64,11 @@
          jobs.rows, when 'betrayed', each a kind the map plays), posted on the betrayed town's board against the town that broke its word */
       .then(function (d) { return fetch('../records/target/bb/leaders.json').then(function (r) { return r.json(); }).then(function (L) { var have2 = {};
         if (d && Array.isArray(d.offers)) { d.offers.forEach(function (o) { have2[o.id] = 1; }); ((L && L.jobs && L.jobs.rows) || []).forEach(function (o) { if (o && o.id && !have2[o.id] && /\{pay\}/.test(o.says || '')) d.offers.push(o); }); }
+        return d; }).catch(function () { return d; }); })
+      /* CRISIS ONE 12/12 (rule 612): the late-game crisis's work (records/target/bb/crises.json board.rows[].offer, each 'when' a crisis trait),
+         appended the same way, so the map, the town's screen and the phone deal it from one list; it posts only while the crisis puts its trait on a town */
+      .then(function (d) { return CRP.then(function (C) { var have3 = {};
+        if (d && Array.isArray(d.offers)) { d.offers.forEach(function (o) { have3[o.id] = 1; }); ((C && C.board && C.board.rows) || []).forEach(function (w) { var o = w && w.offer; if (o && o.id && !have3[o.id] && /\{pay\}/.test(o.says || '')) d.offers.push(JSON.parse(JSON.stringify(o))); }); }
         return d; }).catch(function () { return d; }); })
       .then(function (d) { return fetch('../records/target/bb/job_clout.json').then(function (r) { return r.json(); }).then(function (c) { if (d && c && c.needs && c.needs.value) d.clout_needs = c.needs.value; if (d && c && c.kinds && c.kinds.value) d.clout_kinds = c.kinds.value; if (d && c && c.beasts && c.beasts.value) d.clout_beasts = c.beasts.value; if (d && c && c.big_houses && c.big_houses.value) d.clout_big = c.big_houses.value; if (d && c && c.words) d.clout_words = c.words; return d; }).catch(function () { return d; }); });   /* __THE_BIG_WORK_WAITS_FOR_A_NAME__ */
   }
@@ -201,6 +207,7 @@
     var gone = function (o) { return held.indexOf(o.id) >= 0 || done.indexOf(o.id) >= 0 || (o.rival && (held.indexOf(o.rival) >= 0 || done.indexOf(o.rival) >= 0)); };
     var readFirst = order.slice().sort(function (a, b) { return (wasRead(b.name) ? 1 : 0) - (wasRead(a.name) ? 1 : 0); });   /* a board he read keeps its people before any other place's memory claims one */
     readFirst.forEach(function (p) { var pw = winOf(p.name, day), m = wasRead(p.name) ? { win: pw, camp: camp, ids: READ[p.name].ids, seen: true } : MEMO[p.name]; if (!m || m.win !== pw || m.camp !== camp) return;
+      if ((p.traits || []).some(function (t) { return /^crisis:/.test(String(t)) && !(m.ids || []).some(function (id) { return byId[id] && byId[id].when === t; }); })) return;   /* CRISIS ONE (rule 612): a siege or the war's work that came since is news, like a raid: the town deals again */
       if (m.seen) {   /* __A_READ_BOARD_STAYS_READ__: the board is what he read until its window ends; only a job he took or finished leaves it */
         (m.ids || []).forEach(function (id) { var o = byId[id]; if (!o || taken[id] || gone(o)) return; taken[id] = p.name; own[p.name].push(said(o, p.crew || opt.crew)); });
         if (own[p.name].length) { frozen[p.name] = 1; readN[p.name] = own[p.name].length; return; } }
@@ -238,7 +245,7 @@
             var kinds = mine.slice(0, w).map(function (o) { return kindOfJ(KJd, o); }), slot = mine.length < w ? mine.length : -1;
             if (slot < 0) { var j = w - 1, lk = kinds[j];
               if (pass === 0 && mine[j] && !mine[j].when && !mine[j].towns && (legsK(lk) || kinds.indexOf(lk) < j)) slot = j;
-              if (pass === 1 && mine[j] && (j > 0 || (w === 1 && mine[j].when !== 'raided' && !mine[j].towns)) && offerN(lk) >= 2) slot = j; }   /* __THE_ROUND_OF_THE_TOWNS__: a one-job board's job too (its market day or sick spell's work when that kind is up twice elsewhere), never a raid's or its own person */
+              if (pass === 1 && mine[j] && !warWork(mine[j]) && (j > 0 || (w === 1 && mine[j].when !== 'raided' && !mine[j].towns)) && offerN(lk) >= 2) slot = j; }   /* CRISIS ONE: never the war's work, it is news like a raid */   /* __THE_ROUND_OF_THE_TOWNS__: a one-job board's job too (its market day or sick spell's work when that kind is up twice elsewhere), never a raid's or its own person */
             if (slot < 0) continue;
             var got = pickOwn(p, day, { traits: p.traits || [], held: opt.held, done: opt.done, crew: p.crew || opt.crew, draft: true, kind: k }, taken, 1, [])[0];
             if (!got) continue;
@@ -254,6 +261,9 @@
     DRAFT = { key: key, own: own, want: want, frozen: frozen, dup: dup, order: order, readN: readN, ranOut: ranOut, shut: SHUT };
     return DRAFT;
   }
+  /* CRISIS ONE 12/12 (rule 612): the late-game crisis's work is posted whatever his crew (Battle Brothers' crisis contracts are; the
+     stars say how bad), so the day's floor never holds it back; it is only ever up while a crisis puts its trait on the town */
+  function warWork(o) { return !!(o && /^crisis:/.test(String(o.when || ''))); }
   function dealt(day, opt) {
     var D = draft(day, opt), FW = fitter(), key = D.key + '|' + (FW ? FW.fitVer() : '');
     if (DEAL.key === key) return DEAL.map;
@@ -263,10 +273,10 @@
     var wantOf = function (n) { return D.want[n] != null ? D.want[n] : 1; };   /* __THE_ROUND_OF_THE_TOWNS__: 0 is a town he emptied, never 1 */
     D.order.forEach(function (p) { var list = D.own[p.name] || [], w = wantOf(p.name);
       if (D.frozen[p.name] && FW) {   /* what he read stands as he read it; a job that came back to an emptied place is asked of the floor */
-        var rn = D.readN[p.name] | 0, fr = list.slice(0, rn); list.slice(rn).forEach(function (o) { if (fr.length >= Math.max(rn, w) || posted[o.id]) return; if (FW.fits(o, p.name, day, fr, w) === false) return; fr.push(o); });
+        var rn = D.readN[p.name] | 0, fr = list.slice(0, rn); list.slice(rn).forEach(function (o) { if (fr.length >= Math.max(rn, w) || posted[o.id]) return; if (!warWork(o) && FW.fits(o, p.name, day, fr, w) === false) return; fr.push(o); });
         map[p.name] = fr; mark(p.name); return; }
       if (D.frozen[p.name] || !FW) { map[p.name] = D.frozen[p.name] ? list.slice(0, Math.max(D.readN[p.name] | 0, w)) : list.slice(0, w); mark(p.name); return; }
-      var out = []; list.forEach(function (o) { if (out.length >= w || posted[o.id]) return; if (FW.fits(o, p.name, day, out, w) === false) return; out.push(o); });
+      var out = []; list.forEach(function (o) { if (out.length >= w || posted[o.id]) return; if (!warWork(o) && FW.fits(o, p.name, day, out, w) === false) return; out.push(o); });
       map[p.name] = out; mark(p.name); });
     /* 2. a place the floor left short takes, the floor asked, work no place posts (rule 255: a job under the floor is not posted, the
        place posts its next); whatever the order the reads came in, the same reads post the same boards */
@@ -282,6 +292,7 @@
     if (FW && FW.peek && FW.cfg) { var CUT = (FW.cfg().cut_one) || 0.8, redOf = function (o, n) { try { var Q = FW.peek(o, n); return !!(Q && Q.state === 'read' && +Q.clean < CUT); } catch (e) { return false; } };
       var anyRed = D.order.some(function (p) { return (map[p.name] || []).some(function (o) { return redOf(o, p.name); }); });
       if (!anyRed) D.order.some(function (p) { var w = wantOf(p.name); if (D.frozen[p.name] || D.dup[p.name] || !w) return false; var cur = map[p.name] || [];
+        if (cur.length >= w && warWork(cur[w - 1])) return false;   /* CRISIS ONE: the war's work is never the job a red one takes the place of */
         var cand = (D.own[p.name] || []).filter(function (o) { return !posted[o.id] && cur.indexOf(o) < 0; }), keep = cur.length >= w ? cur.slice(0, w - 1) : cur.slice();
         cand.slice(0, 2).forEach(function (o) { try { FW.fits(o, p.name, day, keep, w); } catch (e) {} });   /* its next two are asked for (read in the worker, never here) */
         var red = cand.filter(function (o) { return redOf(o, p.name) && FW.fits(o, p.name, day, keep, w) !== false; })[0];
@@ -440,13 +451,14 @@
     var FW = fitter(), size = countOf(tier, place.name, day);   /* WORLD __THE_BOARD_GROWS_WITH_THE_DAYS__ */
     function free(o) { return !seen[o.id] && !taken[o.id] && held.indexOf(o.id) < 0 && done.indexOf(o.id) < 0 && !(o.rival && (held.indexOf(o.rival) >= 0 || done.indexOf(o.rival) >= 0)); }   /* JOBS 11/14: a job two towns bid on is gone from both once he takes either */
     var KJ = kindsJK();   /* __EVERY_KIND_HE_MEETS__ */
-    function take(pool, n, mixOnly) {
+    function take(pool, n, mixOnly, war) {   /* war (CRISIS ONE): the crisis's work is posted whatever his crew, as Battle Brothers' crisis contracts are; its stars say how bad */
       if (upto != null) n = opt.reserve ? upto : Math.min(n, upto);
       var sh = shuffled(pool, R);
       if (KJ) { var on = {}; out.forEach(function (o) { var k = kindOfJ(KJ, o); if (k) on[k] = 1; });   /* a board mixes kinds: a kind it does not hold first */
         sh = sh.filter(function (o) { return !on[kindOfJ(KJ, o)]; }).concat(mixOnly ? [] : sh.filter(function (o) { return !!on[kindOfJ(KJ, o)]; })); }   /* the own and the short passes never a second of a kind: it waits for the board's last pass */
       sh.forEach(function (o) { if (out.length >= n || !free(o)) return;
-        if (opt.draft) { if (FW && FW.rare && FW.rare(o, place.name, day) === false) { kept.push(o); return; } }   /* __A_JOB_HAS_ONE_DOOR__: the draft asks no read, only the valley's own roll */
+        if (war) {}
+        else if (opt.draft) { if (FW && FW.rare && FW.rare(o, place.name, day) === false) { kept.push(o); return; } }   /* __A_JOB_HAS_ONE_DOOR__: the draft asks no read, only the valley's own roll */
         else if (FW && FW.fits(o, place.name, day, out, size) === false) { kept.push(o); return; }   /* under the day's floor: kept back, not lost (rule 335) */
         seen[o.id] = 1; out.push(said(o, opt.crew)); });
     }
@@ -482,6 +494,11 @@
        spell, its market day) or the valley's work. MEASURED on the demo (K7QM9X): with the camps at one job the news held a sick camp's
        board for every turn of its spell and its own person every other turn, so a camp's own people (the Trades' scrap road) and the
        valley's hunts were never posted in forty days. A board of two or three: the news first, then its own person, every turn. */
+    /* CRISIS ONE 12/12 (rule 612): the late-game crisis's work asks before anything else (a town under siege has one job: break it; Battle
+       Brothers' crisis contracts take the board while the crisis is on), one of each kind the crisis put on this town (its traits, the map's
+       places, slices/bohemia_crisis.js traitsAt); a board that ends up fuller keeps the war's work, it was dealt first */
+    traits.filter(function (t) { return /^crisis:/.test(String(t)); }).forEach(function (t) { if (out.some(function (o) { return o.when === t; })) return;   /* one of each: the deal asks a board in rounds */
+      take(all.filter(function (o) { return o.when === t && trusted(o, TR) && bossesOpen(o); }), Math.min(out.length + 1, (C.max || 4)), false, true); });   /* one of each kind of the war's work */
     var oneOwnTurn = n === 1 && own.length > 0 && win % 2 === 0;
     if (oneOwnTurn) askOwn(Math.floor(win / 2));
     ['betrayed', 'sickness', 'market_day'].forEach(function (t) {   /* what is happening here asks first (FACTIONS TWO: a betrayal first, its leader's own work) */
@@ -525,6 +542,7 @@
         try { tier = mapTierOf(name) || 'camp'; } catch (e) {}
         try { tr = BohemiaLivingMap.traitsFor(LIVING_MAP.traits, name, day).map(function (x) { return x.id; }); } catch (e) {}
         var crew; try { var LV = root.BohemiaLeadersLive, jb = LV && LV.jobsAt ? LV.jobsAt(name, day) : null; if (jb && jb.against) { tr = ['betrayed'].concat(tr); crew = jb.against; } } catch (e) {}   /* FACTIONS TWO __THE_LEADERS_TALK__ */
+        try { var CR = root.BohemiaCrisis, ct = CR && CR.traitsAt ? CR.traitsAt(name, day) : null; if (ct && ct.length) tr = ct.concat(tr); } catch (e) {}   /* CRISIS ONE (rule 612): the crisis's work up at this town (slices/bohemia_crisis.js) */
         out.push(crew ? { name: name, tier: tier, traits: tr, crew: crew } : { name: name, tier: tier, traits: tr }); });
       return out.length ? out : null; } catch (e) { return null; }
   }

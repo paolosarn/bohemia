@@ -163,7 +163,7 @@ own answer at that moment is the outro's 'retire or continue'. OURS: the same mo
   the money (9/4): whoever holds the line to the dam charges every battery, so the war is over the mint. Real: Lebanon's
   militias over the ports, Somalia's clans over the airstrips and the aid, a valley where everyone had to pick a side.
 - MORBID REALISTIC (526), never gore, never a lecture: the war's road (Battle Brothers' five war events, in crises.json
-  road_events, written, wired next round): boys pulled out of a block to carry rifles, a block boss with empty hands up, families
+  road_events, met on the road only while the war is live, through the road's own mouth card): boys pulled out of a block to carry rifles, a block boss with empty hands up, families
   on the freeway shoulder with batteries sewn into their coats, three men against a gas station wall for 'hoarding' (one still
   holding his receipt), locals with pipes waiting for a patrol. The towns' cards: 'New flags on the poles.'
 - NEVER Battle Brothers' names on his screen; the bb fields are for the machine (the gate reads every word).

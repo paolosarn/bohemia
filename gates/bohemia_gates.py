@@ -3804,7 +3804,7 @@ GATES = [
     ('THE FORMATION IS KEPT', ['node', 'gates/the_formation_is_kept_gate.js'],
      'COMBAT [formation] (rule 110b, Paolo 10/16: "the team member formation is shit"; Battle Brothers\' deployment): the enemy\'s line drawn while he sets his, a real finger drags a man into his two columns, the line is written down by name and the next fight opens with every man where he left him, AUTO starts on it and walks as a line, a clean start forgets it', True),
     ('PICK A LINE WHEN THE FIGHT OPENS', ['node', 'gates/pick_a_line_when_the_fight_opens_gate.js'],
-     'FORMATIONS TWO (VAMILY rule 600, Paolo 12/9: "at the very beginning, you can choose a template... if I just want to send out 3 people... I still want to get experience"): the saved lines (engine/bohemia_formations.js) and their strip at the fight\'s open (slices/bohemia_lines_strip.js) played with a real finger at his phone\'s size: EVERYONE first and gold, + NEW stands him alone, a face on CAMP comes in, a man dragged onto CAMP goes back, the main man never, the cap refused and said, the name typed and kept, the next fight opens on the last line, the enemy never changes, three men earn four times a man of twelve and a man at camp nothing, AUTO takes the last line, the X twice deletes it, the strip over the bar with no dev text'),
+     'FORMATIONS TWO (VAMILY rule 600, Paolo 12/9: "at the very beginning, you can choose a template... if I just want to send out 3 people... I still want to get experience"): the saved lines (engine/bohemia_formations.js) and their strip at the fight\'s open (slices/bohemia_lines_strip.js) played with a real finger at his phone\'s size: EVERYONE first and gold, + NEW stands him alone, a face on CAMP comes in, a man dragged onto CAMP goes back, the main man never, the cap refused and said, the name typed and kept, the next fight opens on the last line, the enemy never changes, three men earn four times a man of twelve and a man at camp nothing, AUTO takes the last line, the X twice deletes it, the strip over the bar with no dev text', True),   # PLUMBER pipe (CRISIS ONE 12/12): the row had no `slow` field and the runner refused every gate
     ('ONE FIGHT', ['node', 'gates/one_fight_gate.js'],
      'COMBAT [one fight] (MODS 10/9: two truths for one gun): on the baked demo the sealed old fight is never built (idle, or when the map opens a fight), every fight is slices/BOHEMIA_FIGHT.html, and it reads its guns from records/target/bb/weapons.json', True),
     ('SAVE BEFORE THE BELL', ['node', 'gates/save_before_the_bell_gate.js'],
@@ -11758,6 +11758,16 @@ GATES = [
      "after the fight on DESI or in the stash; O1 an old save's five dogs, one on YOU, LET GO, it bites; R nothing threw. "
      "--plant camera (the lit tiles out of the still camera) and --plant phone (the dog's turn read as his) each turn a leg red; "
      "--no-old skips O1. about 9 min", True),
+    ('THE CRISIS COMES', ['node', 'gates/the_crisis_comes_gate.js'],
+     "CRISIS ONE gate, 12/12, VAMILY rule 612 (Paolo: 'I'm on day 250. I did two endgame crises and it was just so much fun... I know we "
+     "don't have endgame crisis'): Battle Brothers' late-game crises in our skins (engine/bohemia_crisis.js, records/target/bb/crises.json, "
+     "party_math.json crisis): forty seeded 320-day campaigns are warned on day 50 to 60, start 20+ days after, the first is THE DAM WAR, the "
+     "last fight is posted and it ends, the next 50 to 100 days later and never the same kind; two over by day 250 (his day); never for a weak "
+     "company; untouched the war ends on its own in 100 days, worked in about 30; two lines of houses, no neutral, sieges turn towns, a relieve "
+     "breaks one, a siege job turns one, the last fight ends it at his hand; every job on the board with the crisis's enemy; every number in "
+     "the one table; no Battle Brothers name on his screen; on the demo SETTINGS' test door starts the war, a siege nearest him is drawn, its "
+     "town's screen is UNDER SIEGE at Battle Brothers' prices, its board asks for the war first, taking it picks his side, it turns, the last "
+     "fight ends it. about 2 min", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

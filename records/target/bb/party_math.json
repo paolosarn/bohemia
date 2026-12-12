@@ -604,5 +604,53 @@
   "ours": true,
   "source": "reference/library/battle_brothers/01_WORLDMAP.md PARTIES AT ONCE (every location buys parties out of what it has and sends them; a camp is weaker until its party returns; a group every one to two days); reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0828_Game Mechanics.txt (roaming parties scale mostly with distance to civilization and time, slightly with the player; the count words); bb_all/0299_Brigands.txt; records/BOHEMIA_FACTIONS_HOW_FAR_A_COMPANY_SEES_ON_BATTLE_BROTHERS_MAP_10_18_26.md (no enemy sees farther than you by day; the dead and the night hunters keep their sight at night)",
   "why": "WORLD THIRTY-ONE 12/11 (VAMILY rule 604, Paolo 12/11: 'I never just see enemies roaming in the wild, like ever'). The wild's homes and their bands (engine/bohemia_wild_bands.js, slices/bohemia_wild_bands.js, records/target/bb/wild_bands.json). homes: how many camps or lairs each hostile kind has in and around the valley (ring: within this many blocks past its edge; valley_share of them inside it; from_towns, from_places, apart: blocks kept clear). slots: how many bands one home keeps out at once (Battle Brothers: a camp is weaker while its party is out). out_days: how long a band is out (half out, half the same way home); rest_days: at home between bands; after_loss_days: how long before a home sends again after he beat its band. roam: blocks from home a band walks (Battle Brothers' roam order: a pivot on the camp and a ring round it, in tiles; a tile is about 3.5 of our blocks, records/BOHEMIA_THE_REGION_RUN_10_16_26.md). leg: blocks a band walks before it looks round again; pause_min: minutes it stands. pace: a band's minutes a block against his (1 is his on that ground; a road is half, the hills more, as for him). size: its men against the road's party math (roaming above: days, distance from a town, his strength). hunt: a band that sees him and does not fear him comes for him from from_s seconds after the door (nothing forced in the first minute, the second votes), up to leash_more blocks past its roam, gives up lost_steps steps after it loses him, and holds hold_h game hours after he fell back from it; only a share of the bands are hunters (share: the rest go by, as Battle Brothers' parties do not all turn on you), and after any meeting no band comes for him for quiet_h game hours (MEASURED on a 10 map day walk: every band that outnumbered him and saw him came, 3.3 cards a game day, about one every 40 seconds at the default speed; rule 398(a): the pop-ups fucking with his speed). cart_from: a human band of this many men or more pulls a cart (rule 589(c): organized, never animals or a loose few); a cart he wins stays on the road cart_keep_h game hours with cart_bats batteries in it. Every number ours, draft, TUNING's to move. sight: on open ground (past the valley's edge, or the valley's own desert, wash, basin, landfill, quarry, a mountain's rise) the fog lifts and a party is seen in ONE circle of open blocks round him by day (night x the night share), Battle Brothers' one circle: its radius is never printed (FACTIONS grepped 2,256 pages 10/18; this round's web search found none and the mod pages are blocked), so it is matched by the glass: at the map's opening zoom on his phone (a block 18 points across, the glass 390 wide) 15 blocks is the circle reaching the glass's two sides, as Battle Brothers' circle fills its own view; in walking time about five of its tiles (records/BOHEMIA_EYES_THE_MAPS_FOUR_NUMBERS_OURS_BESIDE_BATTLE_BROTHERS_10_17_26.md: a tile 20 to 40 minutes, a block 10.75). In the streets the street rule stands (151(g): 4 blocks down the street, nothing past a corner)."
+ },
+ "crisis": {
+  "value": {
+   "warn_day": [
+    50,
+    60
+   ],
+   "warn_day_add": {
+    "new": 5
+   },
+   "warn_strength": 160,
+   "start_strength": 180,
+   "men_more_than": 6,
+   "warn_to_start_days": 20,
+   "rumour_every_days": 3,
+   "meter_start": 100,
+   "drift_per_day": 1,
+   "credit_job": 5,
+   "credit_band": 2,
+   "climax_at": 20,
+   "word_at": [
+    75,
+    45,
+    20
+   ],
+   "first_siege_days": [
+    2,
+    4
+   ],
+   "first_siege_days_test": [
+    0,
+    0
+   ],
+   "siege_every_days": [
+    4,
+    7
+   ],
+   "siege_days": 3,
+   "sieges_at_once": 2,
+   "conquered_days": 7,
+   "raided_days": 7,
+   "peace_days": 30,
+   "peace_more_days": 50
+  },
+  "ours": true,
+  "draft": true,
+  "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1146_Late Game Crises.txt (foretold day 50 to 70, started 80 to 100, a day floor and a roster floor, 30 to 100 days long, the next within 100 days after at least 50 of peace, never the same twice running); bb_all/0397_Civilwar Warnings.txt (a rumour, cooldown 3 days); bb_all/0390_Civilwar Intro.txt (the start ~20 days after the warning); bb_all/0234_Besieged and 1793_Siege Fortification.txt (a siege's days, the town Conquered for 3 days after); reference/library/grok/GROK_125_CRISIS_ROSTER_2026_10_08.md (a PLAYER POST via Grok, not the wiki: the warning on a random day 50 to 60, +5 on beginner, then 20 days; warning at 160 party strength, the start at 180; never before more than 6 men at some point)",
+  "why": "CRISIS ONE 12/12 (VAMILY rule 612), records/BOHEMIA_CRISIS_ONE_THE_RESEARCH_FIRST_12_12_26.md s5 and s7. warn_day + warn_day_add + strength + men: Battle Brothers' own two floors, the day AND the company (our strength is its formula, roster_strength above: 160 is about nine men at level 5); measured against our company curve (tools/bohemia_world_most_jobs_fit.js: day 20 is about 84, day 50 about 162, day 90 about 288; his own day 20 was ten men, about 140): a strong company meets the strength floor by day 25 to 55, so for him the DAY decides, as in Battle Brothers. meter: 100 at the start, 1 a day of the world's own fighting ('the war will finish with or without you': about 100 days untouched, Battle Brothers' longest), 5 a crisis job he keeps and 2 a crisis band he beats ('every army destroyed, and every contract fulfilled, will bring you closer'): a company working the war hits the last fight about day 22 to 30 of it (Battle Brothers' shortest, 30); climax_at 20: the last fight posts when it is near its end, won by him it ends at his hand. word_at: the four words' cuts. sieges: one every 4 to 7 days, 3 days to break it or the town turns (Battle Brothers' Siege Fortification), 2 at once at most; a taken or raided town wears its card 7 days. peace: the next crisis's warning 30 to 80 days after the end, so it starts 50 to 100 days after (Battle Brothers: at least 50 days of peace, the next within 100). first_siege_days_test: the test door's war shows a siege at once. Every number TUNING's to move."
  }
 }
