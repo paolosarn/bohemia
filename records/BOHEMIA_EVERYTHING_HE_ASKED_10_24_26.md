@@ -1086,3 +1086,5 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1053 | 'Combine face emoticon with stamina armor and health bars please' | 605(b) | FIGHT SCREEN | IN FLIGHT (FIGHT SCREEN THIRTEEN, opened 12/11) |
 | 1054 | 'I want this gone from the camp page asap u fuck' (his screenshot of the wait strip) | 606 | CAMP, UI | LIVE (BUILD 12/11d, the camp and town rest) |
 | 1055 | 'Bro are you fucking insane' (his screenshot of the big lime face with three stripes, BUILD 12/11e) | 605(f)(g) | FIGHT SCREEN | REVERTED (BUILD 12/12a); the small plate in flight (FIGHT SCREEN FOURTEEN) |
+| 1056 | 'have there be 2-3 rows of the data colors in there and have the mouth even inside of those colors doing the mouth things' | 605(h) | FIGHT SCREEN | HELD (the lane's opening was interrupted by him 12/12; waits for his word) |
+| 1057 | 'Remove all the numbers and wavering bullshit ui text that's flooding the whole battle too i hate it. The faces will show, no one gives a fuck about the numbers fr' | 605(i) | FIGHT SCREEN | HELD (with 1056) |
