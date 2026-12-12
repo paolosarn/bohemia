@@ -26577,7 +26577,7 @@
   },
     {
      "id": "transitions-one-the-pop-12-12",
-     "thing": {"paths": ["slices/bohemia_phone_pop.js"], "files": 1, "hash": "3d382c47733c27c8", "at": "12/12"},
+     "thing": {"paths": ["slices/bohemia_phone_pop.js"], "files": 1, "hash": "0518f5f4393852bd", "at": "12/12"},
      "ask": "look",
      "kind": "animation",
      "lane": "transitions",
@@ -26597,7 +26597,7 @@
       "src": "../records/target/transitions_one_12_12/THE_POP_THREE_TAKES.webp"
      },
      "record": "records/BOHEMIA_TRANSITIONS_ONE_EVERY_SCREEN_POPS_OUT_OF_THE_PHONE_12_12_26.md",
-     "build": "BUILD 12/12c - EVERY SCREEN POPS OUT OF THE PHONE",
+     "build": "BUILD 12/12f - EVERY SCREEN POPS OUT OF THE PHONE",
      "takes": {
       "worn": "A",
       "files": "slices/bohemia_phone_pop.js",

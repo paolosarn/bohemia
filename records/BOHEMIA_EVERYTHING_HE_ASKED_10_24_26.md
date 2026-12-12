@@ -1093,7 +1093,7 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1060 | 'the clock at the top right corner is out of space, you can literally just screenshot anything and see something that's going wrong' | 607(a) | UI | IN FLIGHT (UI SIXTEEN) |
 | 1061 | 'when I'm in the world map there's like way too much text on screen showing me the offscreen map locations' | 608 | WORLD | IN FLIGHT (WORLD THIRTY-TWO) |
 | 1062 | 'during combat I don't even wanna see anything other than the proper emoticon face with the three bars in them' | 605(k) | FIGHT SCREEN | BUILT (BUILD 12/12d, every fight: the faces own the board; the cards, the hint line and the bars on a see-through tape) |
-| 1063 | 'you can always start the transition from the phone screen and pop it out' | 609 | UI | LIVE (BUILD 12/12b, TRANSITIONS ONE: every screen out of the phone's glass and back, 173 to 450 ms, the tape's band; the fight keeps its zoom) |
+| 1063 | 'you can always start the transition from the phone screen and pop it out' | 609 | UI | LIVE (BUILD 12/12f, TRANSITIONS ONE: every screen out of the phone's glass and back, 173 to 450 ms, the tape's band; the fight keeps its zoom) |
 | 1064 | 'I'm on day 250, I did two endgame crises... the max benefits before I enter Civilization 5 mode would be awesome' | 612 | CRISIS, DYNASTY | IN FLIGHT (CRISIS ONE) |
 | 1065 | 'I can have Grok on that for the rest of the day as well and you can give it direction' | 614(a) | COORDINATOR | DONE (the Grok brief, 12/12) |
 | 1066 | 'there's so many things that are missing naturally and organically from Battle Brothers... look into what features were missing' | 614 | COORDINATOR, GROK | IN FLIGHT (Grok) |

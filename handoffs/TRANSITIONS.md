@@ -3,7 +3,7 @@
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 609, 597(f), 607, 556, 565, 441, 448, 420), then continue
 # from the newest block below. THE ENGINE is slices/bohemia_phone_pop.js; the record records/BOHEMIA_TRANSITIONS_ONE_EVERY_SCREEN_POPS_OUT_OF_THE_PHONE_12_12_26.md.
 
-TRANSITIONS ONE (transitions-one-01gkdyut, session_01GKDyutRuHqvLNvf7cbf9Nd): 12/12 LATEST -- [phone pop] BUILT, NOT YET SEEN BY HIM (BUILD 12/12e - EVERY SCREEN POPS OUT OF THE PHONE). VOTE transitions-one-the-pop-12-12 (A the quiet band, worn; B clean; C the tape rolls harder).
+TRANSITIONS ONE (transitions-one-01gkdyut, session_01GKDyutRuHqvLNvf7cbf9Nd): 12/12 LATEST -- [phone pop] BUILT, NOT YET SEEN BY HIM (BUILD 12/12f - EVERY SCREEN POPS OUT OF THE PHONE). VOTE transitions-one-the-pop-12-12 (A the quiet band, worn; B clean; C the tape rolls harder).
 RESEARCH FIRST (rule 556): 55cf221e9, before any build commit.
 MEASURED BEFORE (the demo, 390 x 844, a fresh game): every screen door 556 to 1,102 ms (the town 1,102 with its 739 ms drawing, LEAVE
   764 to 826, the camp 808, the settings 651 in and 618 out, the crew screen 556), three engines (MOTION's grow/shrink/realMorph, the
