@@ -1135,4 +1135,7 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1102 | 'we can get rid of the mechanic of asking people who they are... so fucking annoying' | 627 | TOWN ONE | QUEUED |
 | 1103 | 'compare the price of everything in Battle Brothers to their currency compared to ours... it doesn't make us feel like we're scrounging' | 628 | GROK (brief), then PRICES | QUEUED |
 | 1104 | 'we had a mini game where it was the Deadshot dial, and you can go scavenging for supplies... What's up with that?' | 629 | TOWN ONE | QUEUED |
-| 1105 | 'the dogs still aren't fucking fixed yet... Why can't I have dogs yet? Why can't they just work like items do?' | 630 | DOGS TWO | QUEUED |
+| 1105 | 'the dogs still aren't fucking fixed yet... Why can't I have dogs yet? Why can't they just work like items do?' | 630 | DOGS THREE | QUEUED |
+| 1106 | 'Bro, there are kennels in the city. What the fuck are you talking about?... I've seen like 5, 4, 3 kennels' | 630 corrected | DOGS THREE | QUEUED |
+| 1107 | 'me and my brother versus 2 of your best men... the fight starts and it's my whole squad against 2 of his men... why weren't we able to choose' | 631 | EVENTS ONE | QUEUED |
+| 1108 | 'You have 500 rules. Do you need 500 more rules? I'm tired of overseeing you and all of your work chat slop' | process: a bug gets a fix and an ask row, not a new rule; nothing is called live until the coordinator has seen it work in play | COORDINATOR | DONE |
