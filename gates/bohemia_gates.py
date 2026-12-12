@@ -2511,6 +2511,15 @@ GATES = [
      'SMALL ONE 12/12, VAMILY rule 619(f): a boss put down, ten kills with one kind of weapon, struck down to one and lived, a hundred days: the first feat names him for life, in his name on the crew screen; never YOU; the feats a data file (records/target/bb/company_book.json); a planted defect turns it red. about 40 s', True),
     ('THE UNPAID WALK', ['node', 'gates/the_company_book_gate.js', '--only', 'g,t', '--plant'],
      'SMALL ONE 12/12, VAMILY rule 619(g) (Battle Brothers\' desertion): the first short night warns on the phone, the second in a row walks the least loyal man (the lowest mood, the newest on a tie, never YOU) through the hire lock\'s one write (dismissed, why deserted: rule 295 never brings him back), his line on the phone; the numbers are the table\'s; a planted defect turns it red. about 1 s', False),
+    ('THE CARD UNDER THE FINGER', ['node', 'gates/the_card_under_the_finger_gate.js'],
+     "HOVER ONE 12/12, VAMILY rule 618 (Paolo: 'Battle Brothers, when I'm on mouse and keyboard and I hover my mouse over one of my "
+     "crew members or over a settlement, it will show me shit'): ONE card (slices/bohemia_hover_card.js) on the map, the fight and the "
+     "crew screen, on THE STANDARD's ghost; the mouse resting 250 ms or a finger held still 350 ms; a town says its kind, who holds it "
+     "and how they stand with him; his company its men, food, medicine and strength; a band its count and skulls; a boss his men; his "
+     "man his eight in BOHEMIAN order and his nerve face; a piece what he wears there now and the difference; a held card is never a "
+     "tap (no walk, no pin menu, no weapon card, nothing put on), two fingers or a drift show none; LARGEST draws it bigger; never "
+     "over the thing, the phone or the top bar (records/BOHEMIA_HOVER_ONE_THE_CARD_UNDER_THE_FINGER_12_12_26.md; --plant turns R2 red). "
+     "about 4 min", True),
     ('GET IT BACK', ['node', 'gates/get_it_back_gate.js'],
      'JOBS 2 11/30, Paolo\'s note 6 (rules 494, 500): Battle Brothers\' Return Item built (follow the tracks, the thieves, back), its two '
      'turns at its shares (a worse crowd 15, a stranger\'s offer 15: sell and the job is lost with the town), a worse crowd one time in ten on '

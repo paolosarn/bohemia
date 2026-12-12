@@ -432,7 +432,7 @@ html:not(#ts-a):not(#ts-b):not(#ts-c) body[data-view=man] #said{height:auto!impo
 <script src="bohemia_crew_camp.js"></script>  <!-- STAFF 3 (rule 471(b)): the CAMP row, his card, the stash one hand only; the camp's part of this screen lives in that file -->
 <script src="../engine/bohemia_wages.js"></script>  <!-- RUN TWO [money teaches]: a hired man's night is his food and his pay -->  <!-- RUN TWO [the camp and the retinue]: the stash grows with the cart -->
 <script src="../engine/bohemia_shop_wear.js"></script>  <script src="../engine/bohemia_dog_belt.js"></script>  <script src="../engine/bohemia_stall_prices.js"></script>  <!-- UI NINE __THE_SELL_SAYS_WHAT_IT_MAKES__ (rule 528): the one sell arithmetic -->  <!-- RUN TWO __WHAT_YOU_BUY_GOES_ON_THE_MAN__ (rule 210): what the shop put on a man -->
-<script src="bohemia_ui_materials.js"></script>
+<script src="bohemia_ui_materials.js"></script>  <script src="bohemia_hover_card.js"></script>  <!-- HOVER ONE 12/12 (VAMILY rule 618): THE CARD UNDER THE FINGER; __THE_CARD_UNDER_THE_FINGER__ at the foot says what a man or a piece is -->
 <script>
 (function(){
 'use strict';
@@ -2119,6 +2119,75 @@ window.BohemiaRosterScreen = {open:open, state:S, held:HELD, camp:CAMPBG, cam:CA
 window.addEventListener('message', function(e){ var d = e.data||{}; if(d.type === 'BOHEMIA_ROSTER_OPEN'){ S.doorSpoke = true; open(d); } if(d.type === 'BOHEMIA_FIGHT_OVER' && Array.isArray(d.crew)){ afterFight(d.crew); if(dogsFell(d.dogs)){ saveClimb(); draw(); } } if(d.type === 'BOHEMIA_DAY') dayPassed(d.days || 1); });
 document.getElementById('done').addEventListener('click', function(){ post('done', {formation:formation(), company:company()}); say('Back to it.'); });
 Promise.all([C.load(), window.BohemiaStats ? BohemiaStats.load() : null]).then(function(a){ S.rules = a && a[0] && a[0].rules; LOADED = true; open(S.pending || {}); }).catch(function(err){ say('The company did not load.'); });
+/* ==== __THE_CARD_UNDER_THE_FINGER__ (HOVER ONE 12/12/26; VAMILY rule 618, ask row 1086; research
+   records/BOHEMIA_HOVER_ONE_THE_CARD_UNDER_THE_FINGER_12_12_26.md). PAOLO 12/12: 'when I'm on mouse and keyboard and I hover my mouse
+   over one of my crew members... it will show me shit'. The one card (slices/bohemia_hover_card.js) on the crew screen:
+     A MAN (his line, the wounded, the kept)   the mouse rests on him: his name and level, his mood's face and its step (rule 591), his
+                 eight in BOHEMIAN order with his stars (rule 615, the numbers the screen shows: what he wears in them, the hitpoints his
+                 knockdowns took out), his wound and its days, his scars, his kills (Battle Brothers' brother tooltip, ours). A FINGER
+                 held on a man keeps his kill card (rule 316, his own ruling 11/2): the card is the mouse's there.
+     A PIECE (the stash, his slots)   the mouse rests on it, or a finger holds still on it: its name and numbers, what he wears in
+                 that slot now, the difference and every stat it moves (rule 223(b): the arrow and the amount, engine/bohemia_roster.js
+                 wearing(), the shop's and the fight's one source). The tap still compares in the screen's line and the second puts it
+                 on; a hold that showed a card is never a tap.
+   Words draft:true. ==== */
+(function(){
+  if(!window.BohemiaHover) return;
+  var SAYS = { level:'LEVEL {n}', holds:'HOLDS', now:'NOW', change:'CHANGE', on:'ON', nothing:'NOTHING', wound:'Wound: {what}, {n} days.', down:'Struck down: {n} days.',
+    scars:'Scars: {what}.', good:'A GOOD TO SELL', dog:'A DOG', kills:'{line}', wears:'{name} wears it.' };   /* draft:true */
+  function fill(t, o){ return String(t).replace(/\{(\w+)\}/g, function(m, k){ return o[k] != null ? o[k] : m; }); }
+  function up(t){ return String(t == null ? '' : t).toUpperCase(); }
+  function markName(id){ try{ var r = window.BohemiaLongInjury && BohemiaLongInjury.byId ? BohemiaLongInjury.byId(id) : null; if(r && r.name) return String(r.name); }catch(e){} return String(id || '').replace(/_/g, ' '); }
+  function manCard(m){
+    var B = window.BohemiaStats, W = C.worn ? C.worn(m) : null, stats = null;
+    if(B && B.ORDER) stats = B.ORDER.map(function(k){ var n = W && typeof W[k] === 'number' ? W[k] : (m.stats || {})[k];
+      if(k === 'hp' && !m.main && window.BohemiaCondition){ var hc = BohemiaCondition.injuryOf(m.name, m.main); if(hc && hc.hpCut > 0) n -= hc.hpCut; }
+      return { ab: B.ABBR[k], n: n, stars: (m.stars && m.stars[k]) | 0 }; });
+    var face = null; try{ if(window.BohemiaMood && !m.dead){ var st = BohemiaMood.step(m.name, !!m.main); face = { url: BohemiaMood.faceUrl(st.i), word: up(st.name) }; } }catch(e){}
+    var rows = [], lines = [];
+    if(m.gear && m.gear.main) rows.push([SAYS.holds, up(shortName(m.gear.main)), '', true]);
+    if(fresh(m)) lines.push({ t: fill(SAYS.down, { n: m.hurt.days }), tone: 'bad' });
+    try{ var inj = injOf(m); if(inj){
+      if(inj.wound && inj.wound.left > 0) lines.push({ t: fill(SAYS.wound, { what: markName(inj.wound.mark), n: Math.ceil(inj.wound.left) }), tone: 'bad' });
+      var sc = (inj.marks || []).filter(function(k){ return !(inj.wound && k === inj.wound.mark); }).map(markName);
+      if(sc.length) lines.push({ t: fill(SAYS.scars, { what: sc.slice(0, 3).join(', ') }), tone: 'dim' }); } }catch(e){}
+    try{ if(window.BohemiaMood){ var why = BohemiaMood.why(m.name, !!m.main).map(function(x){ return x.what; }).filter(Boolean); if(why.length) lines.push({ t: why.join(', ').replace(/^./, function(c){ return c.toUpperCase(); }) + '.', tone: 'dim' }); } }catch(e){}
+    try{ var K = window.BohemiaKillTally; if(K && K.line){ var t = m.tally || (K.of ? K.of(m.name, m.was) : null); if(t) lines.push({ t: up(K.line(t)), tone: 'dim' }); } }catch(e){}
+    return { key: 'man:' + m.name, kind: 'man', title: up(m.name), tag: fill(SAYS.level, { n: m.level || 1 }), gold: !!m.main, face: face, stats: stats, rows: rows, lines: lines };
+  }
+  function itemCard(it, m, from){
+    var B = window.BohemiaStats, rows = [], lines = [], s = slotOf(it);
+    var nums = String(numsText(it) || '').replace(/\bdmg\b/gi, 'damage'); if(B && B.reword) nums = B.reword(nums);
+    if(nums) lines.push({ t: up(nums), tone: '' });
+    var tag = it.trade ? SAYS.good : it.kind === 'dog' ? SAYS.dog : (s ? SLOT_NAME[s] : up(it.kind));
+    if(from === 'gear'){ if(m) lines.push({ t: fill(SAYS.wears, { name: m.main ? 'You' : String(m.name).split(' ')[0] }), tone: 'dim' }); }
+    else if(m && s && !it.trade && it.kind !== 'dog'){
+      var cur = m.gear[s], dv = delta(it, m);
+      rows.push([SAYS.now, cur ? up(shortName(cur)) : SAYS.nothing, cur ? '' : 'dim', true]);
+      if(cur || dv) rows.push([SAYS.change, (dv > 0 ? '+' : '') + dv, dv > 0 ? 'good' : dv < 0 ? 'bad' : 'dim']);
+      try{ var w = C.wearing ? C.wearing(m, it) : null; if(w && !w.stops && B && B.ORDER) B.ORDER.forEach(function(k){ var d = (w.after[k] | 0) - (w.before[k] | 0); if(!d) return;
+        rows.push([B.NAME[k], (d > 0 ? '+' : '') + d, d > 0 ? 'good' : 'bad']); }); }catch(e){}
+    }
+    return { key: from + ':' + (it.id || it.name) + ':' + S.sel, kind: 'item', title: up(shortName(it)), tag: tag, rows: rows, lines: lines };
+  }
+  function ask(x, y, ev){
+    var t = document.elementFromPoint(x, y); if(!t || !t.closest) return null;
+    var mouse = !ev || ev.pointerType === 'mouse', out = null, box = null;
+    var bag = t.closest('#bag .slot[data-bag]'), gs = t.closest('#card .gslot[data-slot]'), man = t.closest('[data-man]');
+    var m = S.crew[S.sel];
+    if(bag){ var it = S.bag[+bag.dataset.bag]; if(it){ out = itemCard(it, m, 'bag'); box = bag; } }
+    else if(gs && m && m.gear && m.gear[gs.dataset.slot]){ out = itemCard(m.gear[gs.dataset.slot], m, 'gear'); box = gs; }
+    else if(man && mouse){ var mm = S.crew[+man.dataset.man]; if(mm && !mm.dead){ out = manCard(mm); box = man; } }   /* a finger held on a man is his kill card (rule 316) */
+    if(!out) return null;
+    var r = box.getBoundingClientRect(); out.box = { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
+    out.over = 'ui'; out.sig = out.key + '|' + JSON.stringify([out.rows, out.lines, out.stats]);
+    return out;
+  }
+  /* the screen's own keys (the tabs, SORT, DONE, the views): the card is never laid over a key */
+  function keys(){ var out = []; [].forEach.call(document.querySelectorAll('button, [role=tab]'), function(b){ var r = b.getBoundingClientRect(); if(r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < innerHeight && r.width * r.height < innerWidth * innerHeight / 6) out.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom }); }); return out; }
+  BohemiaHover.bind(document.body || document.documentElement, ask, { avoid: keys });
+  window.__ROSTER_HOVER = { ask: ask, manCard: manCard, itemCard: itemCard };
+})();
 })();
 </script>
 </body>

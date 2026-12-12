@@ -88,3 +88,29 @@ the crew screen and one in the fight (what a man or an item is). Gate: gates/the
 town, a band, a man and an item, at phone size and on a computer (records/target/hover_one_12_12/).
 [bb] the settlement, party, brother and item tooltips, the first answer to how it works.
 [analog horror] the card is the camera's own caption burnt over the tape: the world stays behind it.
+
+## 7. BUILT: BUILD 12/12o - THE CARD UNDER THE FINGER (not yet in his hands)
+- slices/bohemia_hover_card.js: the card, its look (THE STANDARD's ghost over the world; a darker tape over the game's own screens,
+  card.over 'ui', measured in the first pictures: on the crew screen the 40% ghost let the bright ALL and WEAPONS keys through and the
+  red '-2' could not be read; rule 607's low backing is for data over the world), its type (--u-t1, --u-t2 times the UI size), its
+  places (off the thing, the phone, the top bar and, on the crew screen, every key) and its triggers (250 ms, 350 ms, 10 px, a second
+  finger, the click and the long press's menu eaten after a held card).
+- slices/bohemia_hover_map.js on the map (towns, his company, bands, parties, the hunters, bosses, the other marks), asking the map's
+  own finger. The bands' module is BohemiaWild (measured: a first draft asked for BohemiaWildBands and every band card was empty).
+  Bands leave their homes on the clock: on the first morning none are out, so the gate and the pictures stand a few days on.
+- The fight and the crew screen: a block each, inside each page's own code. The crew screen keeps its data in a closed scope
+  (measured: a block beside it threw 'S is not defined'), so its block sits inside.
+- His map's pin menu yields to a held card (one line); the fight's held finger on a man is the card (the weapon card keeps the held
+  strike square); the crew screen's held finger on a man keeps his kill card (rule 316).
+PICTURES: records/target/hover_one_12_12/HOVER_ONE_THE_CARD_PHONE.webp (a town, his company, a band, a man in the fight, a piece in the
+stash, each held by a finger on 390 x 844) and HOVER_ONE_THE_CARD_COMPUTER.webp (the same and a man on the crew screen, under the
+mouse on 1366 x 768). tools/bohemia_hover_one_shots.js retakes them.
+GATE: THE CARD UNDER THE FINGER (gates/the_card_under_the_finger_gate.js, in the suite) 13/0; --plant (the click after a held card not
+eaten) turns R2 red.
+MEASURED ON THE NEIGHBOURS' GATES: HIS MAP's held finger lands on his crew's feet (its spot is off by the canvas's offset), so the first
+company card (his whole body and 6 px under his feet) took its hold and the pin box never came: the card now answers on his body head to
+knees and the ground at his feet stays the pin's; the next run its finger landed on a caravan passing by, so P1 is RE-AIMED to this
+rule: it holds a block nothing answers, placed through the canvas's own box (P1, P2, P6 green on the phone and the computer). NOTHING POPS' N3 held a man to open the weapon card: re-aimed
+to this rule (the hold is the card; the leg opens the weapon card by hand, as its kills card leg does).
+LEFT FOR THE NEXT ROUND (handoffs/HOVER.md): the crew screen's old mouse line still says the comparison too; the town's shops, the
+hire hall and the phone's crew list have no card yet; 'SHORT OF' reads the town's situations, not the economy's stall need.

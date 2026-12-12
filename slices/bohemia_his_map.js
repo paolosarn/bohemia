@@ -747,6 +747,7 @@
   }
   function held(h) {
     if (!h) return; HOLD = null;
+    try { if (h.t && root.BohemiaHover && BohemiaHover.holding && BohemiaHover.holding()) return; } catch (e) {}   /* HOVER ONE 12/12 (rule 618): a finger held on a thing shows its card; the pin menu waits for the bare ground, and the right button (h.t is the held finger, never the right button) */
     try { CB._tapStart = null; } catch (e) {}   /* RUN's tap never fires for a held finger: holding is not travelling */
     var b = blockAt(h.c); if (!b) return;
     menu(b, h.x, h.y, townUnder(h.c));

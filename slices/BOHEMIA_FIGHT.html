@@ -36,6 +36,7 @@
 <script src="../engine/bohemia_wear.js"></script>  <!-- __THE_ARMOUR_HE_WEARS_SHOWS__ (CHARACTER, rule 272): his helmet and body armour drawn on him -->
 <script src="bohemia_street_board.js"></script>  <script src="../engine/bohemia_fight_kinds.js"></script>  <!-- __THE_OLD_LAYOUT_THE_NEW_HOUSES__ (COMBAT TWO 11/7, rule 429(b)): WORLD THIRTEEN's one table, the map and the fight on one storey mix -->  <script src="bohemia_freeway_boards.js"></script>  <script src="bohemia_casino_floor.js"></script>  <script src="bohemia_flood_tunnels.js"></script>  <script src="bohemia_parking_garage.js"></script>  <script src="bohemia_big_inside.js"></script>  <!-- __THE_FLOOD_TUNNELS__ (COMBAT TWO 11/9, rule 440(a)): under the city -->  <!-- __THE_CASINO_FLOOR__ (COMBAT TWO 11/8, rule 416): the first big interior -->  <!-- __THE_FREEWAY_FIGHT__ (FREEWAY 11/7, rule 432): the deck, the overpass, the underpass, the interchange -->  <!-- __THE_BOARD_IS_THE_CITY_AT_THAT_SPOT__ (COMBAT TWO 11/6, rule 407(g) step one, ask line 450): the board laid from the map's own block -->
 <script src="bohemia_fight_face.js"></script>  <!-- __THE_FACE_SHOWS_UNDER_THE_HELMET__ (FIGHT SCREEN TWO 11/17, ask row 630): a face with head gear is framed so his eyes read -->
+<script src="bohemia_hover_card.js"></script>  <!-- HOVER ONE 12/12 (VAMILY rule 618): THE CARD UNDER THE FINGER, the one card; __THE_CARD_UNDER_THE_FINGER__ below says what a man is -->
 <script src="bohemia_boss_entrance.js"></script>  <!-- __THE_BOSS_ARRIVES__ (BOSSES 11/26, rule 482): his entrance, his name over him, his moment at half, his fall, drawn over the fight; no number changed -->
 <script src="../engine/bohemia_formations.js"></script><script src="bohemia_lines_strip.js"></script>  <!-- __PICK_A_LINE__ (FORMATIONS TWO 12/10, rule 600): his saved lines (one module) and their strip at the fight's open (one module); the fight stands the picked one -->
 <script src="../engine/bohemia_champion.js"></script>  <!-- FIGHT SCREEN 4 11/27 (rule 493(c)): what the fight says about a champion, in one place: his title, why he is dangerous (measured), the prize on him -->
@@ -15341,6 +15342,55 @@ function manAt(px, py) {
     return Math.abs(px - X) <= Math.max(hgt * .28, UI.tw * UI.zoom * .3) && py <= Yf + th * .1 && py >= Yf - hgt;
   }).sort(function (a, b) { return b.y - a.y; })[0] || null;   /* the man on the tile first (rule 104a), then a body */
 }
+/* ==== __THE_CARD_UNDER_THE_FINGER__ (HOVER ONE 12/12/26; VAMILY rule 618, ask row 1086; research
+   records/BOHEMIA_HOVER_ONE_THE_CARD_UNDER_THE_FINGER_12_12_26.md). PAOLO 12/12: 'when I'm on mouse and keyboard and I hover my mouse
+   over one of my crew members... it will show me shit'. The one card (slices/bohemia_hover_card.js) over a man on the board: the
+   mouse rests on him 250 ms, or a finger holds still on him 350 ms. Battle Brothers' unit tooltip first: his name, his nerve (the
+   fight's own face, rule 605), his armour and health (and his wind, his men only: 529(d)), his wounds; ours adds his eight in
+   BOHEMIAN order with his stars (rule 615) and what he holds, his men only (the enemy's numbers stay theirs to guess). It never
+   covers him, the fight's top or its bar. THE HOLD: a finger held on a man is the card's now; his weapon's whole card keeps its
+   other door, the held strike square (newest wins, said in the research's s5). A held card is never a tap (gest.held). Nothing on
+   the board is written (rule 605(i)): the card is beside the board, gone when the finger lifts or the mouse leaves him.
+   Words draft:true. ==== */
+const HOVER_SAYS = { level: 'LEVEL {n}', holds: 'HOLDS', armour: 'ARMOUR', health: 'HEALTH', wind: 'WIND', hurt: 'Hurt: {what}.', theirs: 'THEIRS', dog: 'YOUR DOG' };   /* draft:true */
+function hoverStats(v) {
+  const B = window.BohemiaStats; if (!B || !B.ORDER || v.side !== 'you') return null;
+  const stars = fightStars(v.name), sh = function (k) { return v.shield ? (v.shield[k] || 0) : 0; };
+  const N = { hp: v.hpMax, fatigue: FIGHT.fatMax(v), ranged_skill: v.rskill, melee_skill: v.mskill, ranged_defense: v.rdef + sh('ranged_defense'),
+    melee_defense: v.mdef + sh('melee_defense'), resolve: v.resolve, initiative: v.initiative };
+  const out = B.ORDER.filter(function (k) { return N[k] !== null && N[k] !== undefined && !isNaN(N[k]); }).map(function (k) { return { ab: B.ABBR[k], n: N[k], stars: stars[k] | 0 }; });
+  return out.length ? out : null;
+}
+function hoverCardOf(v) {
+  const mine = v.side === 'you', nf = nerveFace(v), dog = !!(v.hound || v.dog);
+  const bars = [], aOf = (v.armHMax || 0) + (v.armBMax || 0);
+  if (aOf > 0) bars.push({ word: HOVER_SAYS.armour, v: Math.max(0, (v.armH || 0) + (v.armB || 0)), of: aOf, ink: '#9aa7b4' });
+  if (v.hpMax > 0) bars.push({ word: HOVER_SAYS.health, v: Math.max(0, v.hp || 0), of: v.hpMax, ink: '#c4553f' });
+  const wd = mine ? windOf(v) : null; if (wd) bars.push({ word: HOVER_SAYS.wind, v: wd.left, of: wd.of, ink: wd.winded ? WIND.winded : WIND.ink });
+  const rows = [], lines = [];
+  if (mine && v.weapon && !v.weapon.fists) { try { rows.push([HOVER_SAYS.holds, objName(v.weapon.of || v.weapon).toUpperCase(), '', true]); } catch (_e) {} }
+  const hurt = (v.injuries || []).map(function (j) { return j && j.name; }).filter(Boolean);
+  if (hurt.length) lines.push({ t: wfill(HOVER_SAYS.hurt, { what: hurt.slice(0, 3).join(', ') }), tone: 'bad' });
+  const why = nf ? nerveWhyLine(v) : ''; if (why) lines.push({ t: why.charAt(0).toUpperCase() + why.slice(1) + '.', tone: 'dim' });
+  const champ = v.champion && (v.champRead || v.champTitle) ? String((v.champRead && v.champRead.title) || v.champTitle).toUpperCase() : '';
+  const tag = mine ? (dog ? HOVER_SAYS.dog : wfill(HOVER_SAYS.level, { n: v.level || 1 })) : (champ || HOVER_SAYS.theirs);
+  return { key: 'man:' + v.id, kind: 'man', title: String(v.name || '').toUpperCase(), tag: tag, gold: mine && !!v.main,
+    face: nf ? { url: nerveUrl(v.morale), word: NERVE_WORD[v.morale] || '' } : null, bars: bars, stats: hoverStats(v), rows: rows, lines: lines };
+}
+function hoverAsk(px, py) {
+  const S = FIGHT.S; if (!S || !S.units || !UI.board || S.over || UI.drag) return null;
+  if (py < TOPH || py > H - BOTH) return null;   /* the fight's top and its bar are not the board */
+  const v = manAt(px, py); if (!v || v.decoy || (v.side === 'them' && !FIGHT.sideSees('you', v))) return null;
+  const c = hoverCardOf(v), X = sx((v.x + .5 + stagger(v.y)) * UI.tw), Yf = sy((v.y + .9) * UI.th), hgt = manH(), hw = Math.max(hgt * .28, UI.tw * UI.zoom * .3);
+  c.box = { left: X - hw, top: Yf - hgt, right: X + hw, bottom: Yf + UI.th * UI.zoom * .1 };
+  c.sig = c.key + '|' + [v.hp, v.armH, v.armB, v.fat, v.morale, (v.injuries || []).length, v.weapon && v.weapon.id].join(',');
+  return c;
+}
+try { if (window.BohemiaHover) BohemiaHover.bind(cv, hoverAsk, {
+  took: function () { if (gest) { gest.held = true; clearTimeout(gest.hold); } },   /* the hold showed his card: no tap, no weapon card */
+  gave: function () { if (gest) gest.held = false; },                                /* the finger moved on: a pan or a carry is the fight's again */
+  avoid: function () { return [{ left: 0, top: 0, right: W, bottom: TOPH }, { left: 0, top: H - BOTH, right: W, bottom: H }]; } }); } catch (_e) {}
+/* ==== end __THE_CARD_UNDER_THE_FINGER__ ==== */
 /* a finger held on the strike square, or on the big RELOAD that took its place (rule 124), shows his weapon's card */
 ['bstrike', 'breload'].forEach(function (id) {
   const bs = document.getElementById(id); let t = null;

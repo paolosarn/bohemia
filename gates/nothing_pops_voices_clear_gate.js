@@ -84,7 +84,11 @@ async function side(profile, phoneSide, planted) {
       await p.touchscreen.tap(wb.x + 30, wb.y + 120); await p.waitForTimeout(700); }
     else ok('N4 a bare tile on the fight\'s glass to hold', false);
     const man = await fw.evaluate(() => { const u = FIGHT.S.units.find(u => u.side !== 'you' && u.hp > 0); if (!u) return null; for (let y = 60; y < innerHeight - 60; y += 6) for (let x = 20; x < innerWidth - 20; x += 6) if (manAt(x, y) === u) return [x, y]; return null; });
-    if (man) { await hold(wb.x + man[0], wb.y + man[1]); await p.waitForTimeout(400); await p.touchscreen.tap(wb.x + 30, wb.y + 120); await p.waitForTimeout(800); }
+    /* RE-AIMED 12/12 (HOVER ONE, VAMILY rule 618, newer than 10/5's held weapon card; records/BOHEMIA_HOVER_ONE_THE_CARD_UNDER_THE_FINGER_12_12_26.md s5):
+       a finger held on a man now brings the one card under the finger; the weapon's card keeps its other door, the held strike square
+       (his turn only), so the leg opens it as the kills card's leg below opens its card, and still reads it come in over frames */
+    if (man) { await hold(wb.x + man[0], wb.y + man[1]); await p.waitForTimeout(400); await p.touchscreen.tap(wb.x + 30, wb.y + 120); await p.waitForTimeout(800);
+      await fw.evaluate(() => { const u = FIGHT.S.units.find(u => u.side !== 'you' && u.hp > 0 && u.weapon); if (u) weaponCard(u); }); await p.waitForTimeout(900); await p.touchscreen.tap(wb.x + 30, wb.y + 120); await p.waitForTimeout(800); }
     await fw.evaluate(() => new Promise(r => { if (window.BohemiaKillTally) return r(); const sc = document.createElement('script'); sc.src = '../engine/bohemia_kill_tally.js'; sc.onload = r; sc.onerror = r; document.head.appendChild(sc); }));   /* the fight loads the tally when it needs it */
     await fw.evaluate(() => { BohemiaKillTally.card(document, [{ name: 'DESI', was: 'x', look: 'person_town_0' }], { x: innerWidth - 60, y: Math.round(innerHeight * 0.8) }); }); await p.waitForTimeout(800);
     const o3 = await M('(' + OVER + ')()'); ok('N2 the kills card held low by the phone stands clear of it', o3['#bkt-card'] === 0, o3['#bkt-card'] + ' sq pt under it');

@@ -234,12 +234,18 @@ async function run(prof) {
   /* ---------- (2) his pins: a held finger ---------- */
   const leftTown = await leaveTown();
   if (leftTown) await fr.evaluate(() => render());
-  const spot = await fr.evaluate(() => { const L = BohemiaHisMap.last();
+  /* RE-AIMED 12/12 (HOVER ONE, VAMILY rule 618, newer; records/BOHEMIA_HOVER_ONE_THE_CARD_UNDER_THE_FINGER_12_12_26.md s5): a finger held
+     on a THING (a town, a party, his crew) brings that thing's card now, so the pin box is the bare ground's: the spot is a block with
+     nothing a finger answers on it (the map's own BohemiaMapFinger.gather) and off his body. AND THE FINGER LANDS WHERE THE SPOT IS: it
+     was placed as if the map's canvas filled the frame from its corner, so on the phone it landed about 17 px above the spot, on his
+     crew's feet or a caravan passing by (measured twice); it is placed through the canvas's own box now (cx, cy, k) */
+  const spot = await fr.evaluate(() => { const L = BohemiaHisMap.last(), Y = MAP_DREW.you, c = document.getElementById('cv').getBoundingClientRect(), k = c.width / CVW;
+    const onHim = (sx, sy) => !!Y && Math.abs(sx - Y.x) < Math.max(30, (Y.w || 40) * 0.6) && sy > Y.y - (Y.h || 72) - 6 && sy < Y.y + 10;
     for (let r = 2; r < 6; r++) for (let a = -r; a <= r; a++) { const x = city.x + a, y = city.y + r; const p = iso(x, y, L.ox, L.oy); const sy = p.sy + TH * 0.5;
-      if (p.sx > 40 && p.sx < CVW - 40 && sy > CVH * 0.35 && sy < CVH - 120) return { x, y, sx: p.sx, sy }; } return null; });
+      if (p.sx > 40 && p.sx < CVW - 40 && sy > CVH * 0.35 && sy < CVH - 120 && !onHim(p.sx, sy) && !BohemiaMapFinger.gather(p.sx, sy).length) return { x, y, sx: p.sx, sy, cx: c.left, cy: c.top, k }; } return null; });
   let held = null;
   if (spot) {
-    const px = frameBox.x + spot.sx * frameBox.width / (await fr.evaluate(() => CVW)), py = frameBox.y + spot.sy * frameBox.height / (await fr.evaluate(() => CVH));
+    const px = frameBox.x + spot.cx + spot.sx * spot.k, py = frameBox.y + spot.cy + spot.sy * spot.k;
     if (prof === 'computer') { await page.mouse.move(px, py); await page.mouse.down(); await page.waitForTimeout(900); await page.mouse.up(); }
     else { await d.cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: px, y: py, id: 1 }] }); await page.waitForTimeout(900); await d.cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); }
     await page.waitForTimeout(700);
