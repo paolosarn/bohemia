@@ -116,8 +116,7 @@
     if (!D.getElementById('bpopcss')) {
       var st = D.createElement('style'); st.id = 'bpopcss';
       st.textContent = '#bpop,#bpop *{pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important;box-sizing:border-box}'
-        + '#bpop .bp-w{position:fixed;transform-origin:0 0;overflow:hidden;will-change:transform,opacity}'
-        + '#bpop .bp-b{position:absolute;left:-4%;width:108%;will-change:transform;opacity:.34;background-repeat:repeat;'
+        + '#bpop .bp-b{position:fixed;transform-origin:0 0;will-change:transform;opacity:.34;background-repeat:repeat;'
         +   'box-shadow:-2px -1px 0 rgba(255,46,36,.5),2px 1px 0 rgba(36,214,255,.42)}'
         + '#bpop .bp-p{position:fixed;transform-origin:0 0;overflow:hidden;will-change:transform,opacity;background:#0c0a08;border-radius:7px}'
         + '#bpop .bp-p canvas{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;filter:saturate(.55) contrast(1.05) brightness(.78)}'
@@ -144,7 +143,7 @@
     return NOISE;
   }
   function div(cls, css, parent) { var d = D.createElement('div'); d.className = cls; if (css) d.style.cssText = css; (parent || layer()).appendChild(d); return d; }
-  function gone(el) { try { var cs = el.tagName === 'CANVAS' ? [el] : el.querySelectorAll('canvas'); for (var i = 0; i < cs.length; i++) { cs[i].width = 0; cs[i].height = 0; } } catch (e) {} try { if (el.parentNode) el.parentNode.removeChild(el); } catch (e) {} }
+  function gone(el) { if (el && el.length && !el.tagName) { for (var k = 0; k < el.length; k++) gone(el[k]); return; } try { var cs = el.tagName === 'CANVAS' ? [el] : el.querySelectorAll('canvas'); for (var i = 0; i < cs.length; i++) { cs[i].width = 0; cs[i].height = 0; } } catch (e) {} try { if (el.parentNode) el.parentNode.removeChild(el); } catch (e) {} }
   /* the glass ticks: one white tracking line across the phone's screen, gone in two frames (where a move starts, and where it lands) */
   function tick(p, down) {
     if (!p || reduced()) return null;
@@ -172,22 +171,27 @@
       { offset: .62, transform: part(b, p, .55), opacity: .92, easing: 'linear' },
       { offset: 1, transform: onto(b, p), opacity: 0 }];
   }
-  /* ONE quiet tracking band rolling through the screen as it moves: a wrapper on the top glass that makes the same move as the screen
-     (so the band is only ever inside it), the band rolling down it on the way out of the phone and up it on the way back */
+  /* ONE quiet tracking band rolling through the screen as it moves. MEASURED (THE PHONE IS THE DOOR's L2, a building's sheet sideways):
+     the first cut put the band in a see-through wrapper the size of the screen making the screen's move, and that second full-screen
+     layer cost a 67 ms frame against the sheet's 17 ms with no move. Now the band is ONE small layer the width of the screen: it makes
+     the screen's own move (the same keys) and its roll is ADDED on top of it (composite 'add': the roll happens inside the moving
+     screen), so it is only ever inside the screen and nothing the size of the glass is laid for it */
   function band(B, P, dir, ms, red) {
     if (red || TAKE === 'B' || !B || B.w < 8 || B.h < 8) return null;
-    var w = div('bp-w', 'left:' + B.x.toFixed(1) + 'px;top:' + B.y.toFixed(1) + 'px;width:' + B.w.toFixed(1) + 'px;height:' + B.h.toFixed(1) + 'px');
-    var hard = TAKE === 'C', bh = Math.max(10, Math.min(46, B.h * 0.075)) * (hard ? 1.8 : 1), u = noise();
-    var b = div('bp-b', 'top:0;height:' + bh.toFixed(1) + 'px;' + (hard ? 'opacity:.52;box-shadow:-4px -1px 0 rgba(255,46,36,.6),4px 1px 0 rgba(36,214,255,.55);' : '') + (u ? 'background-image:url(' + u + ');background-size:64px ' + bh.toFixed(0) + 'px;' : 'background:rgba(214,210,198,.6);'), w);
-    var as = [];
-    if (hard) { var b2 = div('bp-b', 'top:0;height:' + (bh * 0.4).toFixed(1) + 'px;opacity:.3;' + (u ? 'background-image:url(' + u + ');background-size:64px 8px;' : ''), w);
-      try { var z0 = dir === 'in' ? -bh * 2.2 : B.h + bh, z1 = dir === 'in' ? B.h - bh : -bh * 1.5; as.push(b2.animate([{ transform: 'translate(0,' + z0.toFixed(1) + 'px)' }, { transform: 'translate(-4px,' + z1.toFixed(1) + 'px)' }], { duration: ms, easing: 'linear', fill: 'both' })); } catch (e) {} }
-    try {
-      as.push(w.animate(keys(dir, B, P, false).map(function (k) { var o = {}; for (var x in k) if (x !== 'opacity') o[x] = k[x]; return o; }), { duration: ms, fill: 'both' }));
-      var y0 = dir === 'in' ? -bh : B.h, y1 = dir === 'in' ? B.h : -bh;
-      as.push(b.animate([{ transform: 'translate(0,' + y0.toFixed(1) + 'px)' }, { transform: 'translate(3px,' + ((y0 + y1) / 2).toFixed(1) + 'px)', offset: .5 }, { transform: 'translate(0,' + y1.toFixed(1) + 'px)' }], { duration: ms, easing: 'linear', fill: 'both' }));
-    } catch (e) {}
-    return { el: w, anims: as };
+    var hard = TAKE === 'C', bh = Math.max(10, Math.min(46, B.h * 0.075)) * (hard ? 1.8 : 1), u = noise(), as = [], els = [];
+    var mk = function (h, extra) {
+      var b = div('bp-b', 'left:' + B.x.toFixed(1) + 'px;top:' + B.y.toFixed(1) + 'px;width:' + B.w.toFixed(1) + 'px;height:' + h.toFixed(1) + 'px;' + (extra || '') + (u ? 'background-image:url(' + u + ');background-size:64px ' + Math.max(8, h).toFixed(0) + 'px;' : 'background:rgba(214,210,198,.6);'));
+      els.push(b); return b; };
+    var roll = function (b, y0, y1, dx) {
+      try {
+        as.push(b.animate(keys(dir, B, P, false).map(function (k) { var o = {}; for (var x in k) if (x !== 'opacity') o[x] = k[x]; return o; }), { duration: ms, fill: 'both' }));
+        as.push(b.animate([{ transform: 'translate(0,' + y0.toFixed(1) + 'px)' }, { transform: 'translate(' + dx + 'px,' + ((y0 + y1) / 2).toFixed(1) + 'px)', offset: .5 }, { transform: 'translate(0,' + y1.toFixed(1) + 'px)' }], { duration: ms, easing: 'linear', fill: 'both', composite: 'add' }));
+      } catch (e) {}
+    };
+    var b1 = mk(bh, hard ? 'opacity:.52;box-shadow:-4px -1px 0 rgba(255,46,36,.6),4px 1px 0 rgba(36,214,255,.55);' : '');
+    roll(b1, dir === 'in' ? -bh : B.h, dir === 'in' ? B.h : -bh, 3);
+    if (hard) { var b2 = mk(bh * 0.4, 'opacity:.3;'); roll(b2, dir === 'in' ? -bh * 2.2 : B.h + bh, dir === 'in' ? B.h - bh : -bh * 1.5, -4); }
+    return { el: els.length > 1 ? els : els[0], anims: as };
   }
   /* a plate: the screen's stand-in when the screen is not drawn yet (open) or already gone (close): the tape's black, its picture graded
      like a worn tape, the scan lines, the place's name in the tape's letters */
