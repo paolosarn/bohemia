@@ -1086,5 +1086,22 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1053 | 'Combine face emoticon with stamina armor and health bars please' | 605(b) | FIGHT SCREEN | IN FLIGHT (FIGHT SCREEN THIRTEEN, opened 12/11) |
 | 1054 | 'I want this gone from the camp page asap u fuck' (his screenshot of the wait strip) | 606 | CAMP, UI | LIVE (BUILD 12/11d, the camp and town rest) |
 | 1055 | 'Bro are you fucking insane' (his screenshot of the big lime face with three stripes, BUILD 12/11e) | 605(f)(g) | FIGHT SCREEN | REVERTED (BUILD 12/12a); the small plate in flight (FIGHT SCREEN FOURTEEN) |
-| 1056 | 'have there be 2-3 rows of the data colors in there and have the mouth even inside of those colors doing the mouth things' | 605(h) | FIGHT SCREEN | HELD (the lane's opening was interrupted by him 12/12; waits for his word) |
-| 1057 | 'Remove all the numbers and wavering bullshit ui text that's flooding the whole battle too i hate it. The faces will show, no one gives a fuck about the numbers fr' | 605(i) | FIGHT SCREEN | HELD (with 1056) |
+| 1056 | 'have there be 2-3 rows of the data colors in there and have the mouth even inside of those colors doing the mouth things' | 605(h) | FIGHT SCREEN | IN FLIGHT (FIGHT SCREEN FOURTEEN, opened 12/12 on his 'full suite') |
+| 1057 | 'Remove all the numbers and wavering bullshit ui text that's flooding the whole battle too i hate it. The faces will show, no one gives a fuck about the numbers fr' | 605(i) | FIGHT SCREEN | IN FLIGHT (FIGHT SCREEN FOURTEEN) |
+| 1058 | 'I want a full suite, but I want you to organize things, clean things up, make the aesthetic of many things very similar' | 607 | UI | IN FLIGHT (UI SIXTEEN) |
+| 1059 | 'You haven't done the full VHS UI vibe when I play on my phone' | 607(b) | UI | IN FLIGHT (UI SIXTEEN) |
+| 1060 | 'the clock at the top right corner is out of space, you can literally just screenshot anything and see something that's going wrong' | 607(a) | UI | IN FLIGHT (UI SIXTEEN) |
+| 1061 | 'when I'm in the world map there's like way too much text on screen showing me the offscreen map locations' | 608 | WORLD | IN FLIGHT (WORLD THIRTY-TWO) |
+| 1062 | 'during combat I don't even wanna see anything other than the proper emoticon face with the three bars in them' | 605(k) | FIGHT SCREEN | IN FLIGHT (FIGHT SCREEN FOURTEEN) |
+| 1063 | 'you can always start the transition from the phone screen and pop it out' | 609 | UI | IN FLIGHT (TRANSITIONS ONE) |
+| 1064 | 'I'm on day 250, I did two endgame crises... the max benefits before I enter Civilization 5 mode would be awesome' | 612 | CRISIS, DYNASTY | IN FLIGHT (CRISIS ONE) |
+| 1065 | 'I can have Grok on that for the rest of the day as well and you can give it direction' | 614(a) | COORDINATOR | DONE (the Grok brief, 12/12) |
+| 1066 | 'there's so many things that are missing naturally and organically from Battle Brothers... look into what features were missing' | 614 | COORDINATOR, GROK | IN FLIGHT (Grok) |
+| 1067 | 'A lot of the text is like old text, watch out for elements that are part of past UI updates' | 607(b) | UI | IN FLIGHT (UI SIXTEEN) |
+| 1068 | 'if you have data to show just have some VHS horseshit behind it at a low opacity... minimalistic' | 607(b) | UI | IN FLIGHT (UI SIXTEEN) |
+| 1069 | 'a 10 or 15% increase in people that have stars in their ranged defense and melee defense, especially the best recruit of the settlement' | 610 | RECRUITS | IN FLIGHT (RECRUITS ONE) |
+| 1070 | 'new men new stock new jobs, just say that altogether... that's a lot of writing to display on the map' | 608(b) | WORLD | IN FLIGHT (WORLD THIRTY-TWO) |
+| 1071 | 'The settlement building is so ass... people still have color on them... night vision at night... things I can get upgraded over time' | 611 | HOME BASE | IN FLIGHT (HOME BASE TEN) |
+| 1072 | 'It's really hard to keep track of the next boss that I can kill... another button that can help us track all of these things' | 613 | WORLD | IN FLIGHT (WORLD THIRTY-TWO) |
+| 1073 | 'I'm tired of these fat ass buttons, I like it smaller than you do... in our settings we have a change UI thing for a reason' | 607(b) | UI | IN FLIGHT (UI SIXTEEN) |
+| 1074 | 'a full sweep of the whole enchilada... I need you to be creative, take initiative, be better than me at explaining it to the work bots' | 607 to 614 | COORDINATOR | DONE (seven lanes opened 12/12 with full briefs) |
