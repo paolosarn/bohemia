@@ -5,6 +5,49 @@
 # the speaking cards) and the fight's opening line. NEVER EDITED BY THIS LANE: the boards, the hand-over from the map and AUTO (COMBAT
 # THREE's). UI THREE was told the fight's unit card; by rule 449 it is this lane's now.
 
+FIGHT SCREEN 16 (fight-screen-sixteen-01gkdyusjw): 12/12 LATEST -- [face bars] BUILD 12/12s - THE FACE IS THE BARS, BUILT, JUDGED BY EYE
+ON THE FIGHT PAGE ON HIS PHONE UPRIGHT AND SIDEWAYS, EVERY STATE, BOTH SIDES, FULL, HALF AND NEARLY EMPTY, NOT YET IN HIS HANDS (VAMILY rule
+605(m); Paolo 12/12 on 12/12p's grey face: 'Why can't you just fill the square circle of this emoticon guy with only the 3 colors for my
+team and the 2 colors for the other team? You can have them at bigger thicknesses. It's okay.'). Ask row 1093.
+Record: records/BOHEMIA_FIGHT_SCREEN_SIXTEEN_THE_FACE_IS_THE_BARS_12_12_26.md. Sheet of faces (his screenshot beside it):
+records/target/FIGHT_SCREEN_SIXTEEN_THE_FACE_IS_THE_BARS_12_12.webp; the board: records/target/FIGHT_SCREEN_SIXTEEN_THE_BOARD_12_12.webp.
+(1) MEASURED BEFORE (12/12p): 12 of 23 face rows the bone grey; three thin bars of 3 rows (his) or 5 (theirs) in the middle; armour a
+    light steel grey; the lost part 55% of its colour (muddy, not dark); cream eye whites; health green his, red theirs.
+(2) BUILT (slices/BOHEMIA_FIGHT.html, the FACE block beside NERVE_MARK: FACE, FACE_ROWS, FACE_BAR, FACE_EYES, FACE_MOUTH, faceIn,
+    faceRuns, faceShape(state, n, fr) with runs [col, row, len, band], faceOutline, faceClip, faceScan, faceK, faceDim, barsTop,
+    faceRise, faceBar, drawFace, faceFeatInk): 20 x 24 face pixels; the WHOLE inside is the bands: his three of 8 rows (stamina
+    #5a8cc8, armour #c39c4a brass, health #c4473a), theirs two of 12 (armour, health): the same armour and health both sides, the shape
+    tells the side; a man of his who never tires wears a full stamina band (his side always three). Each band empties right to left to
+    DARK (its colour at a fifth over #0b0907, scan lines as one pattern); filled part lit top, shaded foot (a third of a face pixel).
+    Eyes and mouth in the dark on top (no whites); over a band's lost part a feature is drawn in that band's colour at 78% so it never
+    vanishes. Winded is pale #a9c8ea now (amber sat on the brass); WIND.spent gone (spent is the band's dark). The face is clipped to its
+    own shape. v._bar is the point at the start of the TOP band (P.kind: his stamina, their armour). B.fill names the band colours.
+    The card's small nerve face keeps its bone as NERVE_BONE (the card, not the board).
+(3) TOOLS: tools/bohemia_fight_screen_the_face.js reads every face cell off the glass (fillRead: colour left of each band's edge, dark
+    right, anything else foreign) and every feature against faceFeatInk; MOOD_PLANT re-aimed (armour in the nerve's colour, every state
+    Steady, the bands unequal); FACE_PLANT re-aimed (the bands drawn under the face). tools/bohemia_fight_screen_the_face_sheet.js: three
+    levels, FULL, HALF, NEARLY EMPTY, his 12/12p screenshot beside, and the whole board at each level.
+GATES ON THE LAST TREE: THE FACE, AND NO WORDS ON THE BOARD 16/0 (M1, R1 re-aimed; three plants red); THE WIND OVER HIS
+MEN'S HEADS 7/0 on one run (W5, a timing leg read the moment the board opens under three browsers at once, flips: 6/1 on two other runs,
+cached 0.66 to 1.22 us, fresh 3 to 27 us; the same harness alone measured windOf 2.5 us on main's page and on this one); A MAN'S NERVE
+OVER HIM 7/0; THE NERVE MATTERS 10/0; THE HEALER IS MET 14/0; THE FIGHT CAMERA HOLDS STILL 22/0; THE WAY IN IS CLEAR 5/0; THE PC
+PLAYTEST: THE FIGHT 24/3 (item 17 re-aimed and green on the phone and the computer; item 12 'AUTO wears its colour' and the two
+roof-words legs red the same on main's page, measured this round); DEMO BUILD 25/0; PAGES PUBLISH 31/0. Pre-push pass green; full suite
+unmeasured since this sha.
+RE-AIMED: THE FACE, AND NO WORDS ON THE BOARD (F2, F3, F5; M1 the fill is only the band colours; M2 no whites; R1 the bands fill the
+face and empty to dark; the plants); THE WIND OVER HIS MEN'S HEADS (winded pale, spent the band's dark); THE PC PLAYTEST item 17 (who is
+mine: the top band, his stamina blue, their armour brass).
+LESSONS: (a) a fill check that samples a cell's middle at one device pixel a face pixel lands on the band's shaded foot line on its last
+row: read a hair above the middle and count the band's own lit and shaded lines as its colour; (b) when the lost part goes truly dark, a
+dark feature over it vanishes: draw the feature in the band's own colour there (an inverse), and the dying face still reads.
+NEXT: (a) his eyes on it (rule 441(b)); a second rejection ends the badge (STOP PRODUCING). (b) FIGHT SCREEN 15's NEXT (b) stands: sideways
+the top strip's see-through backing and the hint line dim a face at the top of the glass. (c) the man's card (#stats) and HOVER ONE's card
+still wear the old bar colours (health green his, red theirs, armour grey): they could take the face's blue, brass and red.
+[bb Battle Brothers shows armour and hitpoints as thin bars over a man and morale as its own small icon; ours makes the whole face the bars
+and lets the eyes and mouth be the morale]
+[analog horror: a test card's colour bars with a face drawn over them; as a man dies the bars fall to black and only his expression is
+left, lit in what colour he has left]
+
 FIGHT SCREEN 15 (fight-screen-fifteen-01gkdyuttrc): 12/12 LATEST -- [finish face] BUILD 12/12p - THE FACE, FINISHED: THE EYES AND THE
 MOUTH TELL IT, BUILT, JUDGED BY EYE ON THE FIGHT PAGE ON HIS PHONE UPRIGHT AND SIDEWAYS, EVERY STATE, BOTH SIDES, HURT AND UNHURT, NOT YET
 IN HIS HANDS (VAMILY rule 605(l); Paolo 12/12 on 12/12d's face: 'This is not finished bro, I don't need to see the emoticon green, the

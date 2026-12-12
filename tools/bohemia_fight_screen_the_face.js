@@ -16,8 +16,12 @@
      beasts  the same against the beasts, then the machines (no nerve: the face with no mouth)
    FACE_PLANT=1: the face served with its bars outside it (drawn under the face), so the gate can see itself fail.
    WORDS_PLANT=1: the old landed-number tag served back over the board, so the words leg can see itself fail.
-   MOOD_PLANT=1 (FIGHT SCREEN 15, rule 605(l)): three faults at once, each for its own leg: the bone coloured by the nerve (the old
-   green), every state given the Steady face, the bone line between the rows gone.
+   MOOD_PLANT=1 (FIGHT SCREEN 15, rule 605(l); RE-AIMED by FIGHT SCREEN 16, rule 605(m)): three faults at once, each for its own leg:
+   the armour band coloured by the nerve (a mood colour; the machines' grey), every state given the Steady face, the bands no longer a
+   third or a half each.
+   FIGHT SCREEN 16 (rule 605(m), THE FACE IS THE BARS): every face's fill read cell by cell off the glass (each cell no feature crosses:
+   its band's colour left of the band's edge, the band's dark right of it, nothing else), every feature read against the colour the
+   page says it is drawn in (faceFeatInk: the dark over a colour, the band's own colour over its dark).
    Writes <out>/face.json and <out>/*.png.
    ========================================================================== */
 'use strict';
@@ -32,10 +36,10 @@ const { open } = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), a.join(' '));
 const serve = {};
 let src = fs.readFileSync(PAGE || path.join(ROOT, 'slices/BOHEMIA_FIGHT.html'), 'utf8'), planted = false;
-if (process.env.FACE_PLANT) { const a = 'sy0 = r0 + FACE.top * k,';
-  if (src.indexOf(a) < 0) throw new Error('FACE_PLANT: the fight no longer carries its line'); src = src.replace(a, 'sy0 = r0 + (FACE.h + 3) * k,'); planted = true; }
-if (process.env.MOOD_PLANT) { [['px(a, r, i - a, FACE.skin)', 'px(a, r, i - a, (NERVE_MARK[p[0]] || {}).ink || FACE.skin)'], ['function faceShape(state, n, fr) {', "function faceShape(state, n, fr) { state = state === 'None' ? state : 'Steady';"],
-    ['const FACE_ROWS = { 3: [[0, 3], [4, 3], [8, 3]], 2: [[0, 5], [6, 5]] };', 'const FACE_ROWS = { 3: [[0, 4], [4, 4], [8, 3]], 2: [[0, 6], [6, 5]] };']].forEach(q => {
+if (process.env.FACE_PLANT) { const a = 'const ix = c0 * u, iw = FACE.w * ku, iy = r0 * u,';
+  if (src.indexOf(a) < 0) throw new Error('FACE_PLANT: the fight no longer carries its line'); src = src.replace(a, 'const ix = c0 * u, iw = FACE.w * ku, iy = (r0 + (FACE.h + 3) * k) * u,'); planted = true; }
+if (process.env.MOOD_PLANT) { [["FACE_BAR.armour, ix, rowY(i)", "((NERVE_MARK[state] || {}).ink || '#8f897b'), ix, rowY(i)"], ['function faceShape(state, n, fr) {', "function faceShape(state, n, fr) { state = state === 'None' ? state : 'Steady';"],
+    ['const FACE_ROWS = { 3: [[0, 8], [8, 8], [16, 8]], 2: [[0, 12], [12, 12]] };', 'const FACE_ROWS = { 3: [[0, 6], [6, 6], [12, 12]], 2: [[0, 8], [8, 16]] };']].forEach(q => {
     if (src.indexOf(q[0]) < 0) throw new Error('MOOD_PLANT: the fight no longer carries ' + q[0]); src = src.replace(q[0], q[1]); }); planted = true; }
 if (process.env.WORDS_PLANT) { const a = '/* __NO_WORDS_ON_THE_BOARD__ */';
   if (src.indexOf(a) < 0) throw new Error('WORDS_PLANT: the fight no longer carries its line'); src = src.replace(a, 'NO_WORDS.off = true;'); planted = true; }
@@ -82,19 +86,25 @@ const READ = () => {
         for (let x = b.xD; x < b.xD + b.wD; x++) { if (near(at(x, yy), ink, 40)) { run = x - b.xD + 1; lit++; } }
         if (!best || lit > best.lit) best = { run, lit, yy }; }
       return { kind: b.kind, x: b.x, y: b.y, w: b.w, h: b.h, fill: b.fill, want: b.want, ink: b.ink, cell: B.cell, seenFill: Math.round((best ? best.run : 0) / DPR * 10) / 10 }; });
-    /* the mouth: its cells read off the glass (the ink where the face's rows say a mouth is; a hair left of a cell's middle: at one device
-       pixel a face pixel the middle is a pixel's edge and rounds into the next) */
-    const S = faceShape(B.face, B.n, B.fr), mouth = S.mouth.map(m => near(at((B.ix + (m[0] + .4) * B.cell) * DPR, (B.iy + (m[1] + .4) * B.cell) * DPR), hex(B.featInk), 40));
-    const eyes = S.eyes.map(m => near(at((B.ix + (m[0] + .4) * B.cell) * DPR, (B.iy + (m[1] + .4) * B.cell) * DPR), hex(B.featInk), 40));
-    /* FIGHT SCREEN 15 (rule 605(l)): the eyes' whites; the bone at the brow and both cheeks (a face pixel no state draws on); the bone
-       line between his rows at both ends (no mouth reaches a face's first or last column) */
-    const cellAt = (c, r) => at((B.ix + (c + .4) * B.cell) * DPR, (B.iy + (r + .4) * B.cell) * DPR);
-    const whites = (S.whites || []).map(m => near(cellAt(m[0], m[1]), hex(B.whiteInk || '#ffffff'), 40));
-    const bone = [[9, 0], [0, 9], [19, 9]].map(q => cellAt(q[0], q[1])), seps = (FACE_ROWS[B.n] || []).slice(1).map(q => FACE.top + q[0] - 1);
-    const sepSeen = seps.map(r => [cellAt(0, r), cellAt(FACE.w - 1, r)].filter(p => near(p, hex(FACE.skin), 30)).length);
+    /* the eyes and the mouth: every cell read off the glass against the colour the page draws it in (faceFeatInk: the dark over a band's
+       colour, the band's own colour over its lost part); a hair left of a cell's middle: at one device pixel a face pixel the middle is a
+       pixel's edge and rounds into the next */
+    const S = faceShape(B.face, B.n, B.fr), cellAt = (c, r) => at((B.ix + (c + .4) * B.cell) * DPR, (B.iy + (r + .4) * B.cell) * DPR);
+    const featOk = (m) => near(cellAt(m[0], m[1]), hex(faceFeatInk(B, m[0], m[1])), 40);
+    const mouth = S.mouth.map(featOk), eyes = S.eyes.map(featOk);
+    /* FIGHT SCREEN 16 (rule 605(m)): THE FILL IS ONLY THE BAND COLOURS, AND EACH EMPTIES AS IT IS LOST: every cell no feature crosses and
+       not on a band's edge, read a hair above its middle: its band's colour (or its own lit top or shaded foot) left of the edge, its
+       band's dark (or the dark under a scan line) right of it; anything else is foreign */
+    const feat = new Set(S.eyes.concat(S.mouth).map(m => m[0] + ',' + m[1])), RW = FACE_ROWS[B.n] || [], fill = { left: 0, leftOk: 0, right: 0, rightOk: 0, foreign: [] };
+    for (let r = 0; r < FACE.h; r++) { let bi = 0; for (let i = 0; i < RW.length; i++) if (r >= RW[i][0]) bi = i; const b = B.bars[bi]; if (!b) continue;
+      const edge = b.xD + b.fillD, dead = hex(b.dead || '#000000'), scan = dead.map(x => Math.round(x * .72)), full = hex(b.ink), litTop = hex(faceDim(b.ink, .55, '#ffffff')), foot = hex(faceDim(b.ink, .72));   /* its colour, or its own lit top and shaded foot */
+      for (let c = 0; c < FACE.w; c++) { if (!faceIn(c, r) || feat.has(c + ',' + r)) continue; const x0 = (B.ix + c * B.cell) * DPR, x1 = (B.ix + (c + 1) * B.cell) * DPR; if (x0 < edge && x1 > edge - .01) continue;
+        const p = at((B.ix + (c + .4) * B.cell) * DPR, (B.iy + (r + .4) * B.cell) * DPR); if (!p) continue;
+        if (x1 <= edge) { fill.left++; if (near(p, full, 30) || near(p, litTop, 30) || near(p, foot, 30)) fill.leftOk++; else if (fill.foreign.length < 6) fill.foreign.push(c + ',' + r + ' ' + p.join('.')); }
+        else { fill.right++; if (near(p, dead, 30) || near(p, scan, 30)) fill.rightOk++; else if (fill.foreign.length < 6) fill.foreign.push(c + ',' + r + ' ' + p.join('.')); } } }
     o.face = { x: B.x, y: B.y, w: B.w, h: B.h, ix: B.ix, iy: B.iy, face: B.face, n: B.n, cell: B.cell, k: B.k, mouthRows: S.mouth.map(m => m[1]), snap: B.snap, lit: B.lit, bars, mouthSeen: mouth.filter(Boolean).length, mouth: mouth.length,
-      eyesSeen: eyes.filter(Boolean).length, eyes: eyes.length, whitesSeen: whites.filter(Boolean).length, whites: whites.length, fr: B.fr, bone, boneOk: bone.filter(p => near(p, hex(FACE.skin), 30)).length, seps: seps.length, sepSeen,
-      barInks: B.bars.map(b => b.ink), deadInks: B.bars.map(b => b.fillD < b.wD ? at(b.xD + b.wD - 1, b.yD) : null), skin: B.skin, inGlass: B.x >= 0 && B.y >= 0 && B.x + B.w <= innerWidth && B.y + B.h <= innerHeight,
+      eyesSeen: eyes.filter(Boolean).length, eyes: eyes.length, fr: B.fr, fillRead: fill, rows: RW, bands: B.bars.map(b => ({ kind: b.kind, y: b.y, h: b.h })),
+      barInks: B.bars.map(b => b.ink), deadInks: B.bars.map(b => b.fillD < b.wD ? at(b.xD + b.wD - 1, b.yD + Math.floor(b.hD / 2)) : null), fill: B.fill, inGlass: B.x >= 0 && B.y >= 0 && B.x + B.w <= innerWidth && B.y + B.h <= innerHeight,
       overHead: Math.round(((B.head !== undefined ? B.head : o.man.head) - (B.y + B.h)) * 10) / 10, rimPx: bar ? at((v._bar.x + .5) * DPR, (v._bar.y + .5) * DPR) : null };
     return o; });
 };
@@ -161,8 +171,8 @@ const READ = () => {
     F.men = await d.page.evaluate(READ); log('read');
     /* FIGHT SCREEN 15 (rule 605(l)): every state's eyes, whites and mouth as the page lays them, both ways he wears his rows, every beat */
     F.shapes = await d.page.evaluate(() => { const o = {}; ['Confident', 'Steady', 'Wavering', 'Breaking', 'Fleeing', 'None'].forEach(st => [2, 3].forEach(n => [0, 1].forEach(fr => {
-      const S = faceShape(st, n, fr); o[st + '|' + n + '|' + fr] = { eyes: S.eyes.map(c => c.join(',')), whites: (S.whites || []).map(c => c.join(',')), mouth: S.mouth.map(c => c.join(',')), frames: S.frames }; }))); return o; });
-    F.inks = await d.page.evaluate(() => ({ skin: FACE.skin, white: FACE.white, ink: FACE.ink, bars: { stamina: WIND.ink, winded: WIND.winded, armour: FACE_BAR.armour, you: FACE_BAR.hp.you, them: FACE_BAR.hp.them }, moods: Object.keys(NERVE_MARK).map(k => NERVE_MARK[k].ink) }));
+      const S = faceShape(st, n, fr); o[st + '|' + n + '|' + fr] = { eyes: S.eyes.map(c => c.join(',')), mouth: S.mouth.map(c => c.join(',')), frames: S.frames }; }))); return o; });
+    F.inks = await d.page.evaluate(() => ({ ink: FACE.ink, dead: FACE.dead, lit: FACE.lit, h: FACE.h, w: FACE.w, rows: FACE_ROWS, bone: typeof NERVE_BONE !== 'undefined' ? NERVE_BONE : '#8f897b', bars: { stamina: WIND.ink, winded: WIND.winded, armour: FACE_BAR.armour, health: FACE_BAR.health }, moods: Object.keys(NERVE_MARK).map(k => NERVE_MARK[k].ink) }));
     F.view = await d.page.evaluate(() => ({ w: innerWidth, h: innerHeight, dpr: DPR, manH: Math.round(manH() * 10) / 10, zoom: UI.zoom }));
     /* the tile tape's signs: every label the board would tape, and the picture it draws now (tapeSign) */
     F.tape = await d.page.evaluate(() => { const L = []; if (UI.goodLit && typeof GOOD_SAYS !== 'undefined') UI.goodLit.tiles.forEach(g => L.push(g.high ? GOOD_SAYS.high : g.cover ? GOOD_SAYS.cover : wfill(GOOD_SAYS.narrow, { n: g.n })));
@@ -215,7 +225,7 @@ const READ = () => {
       F.breaks = await d.page.evaluate(() => new Promise(res => { const v = FIGHT.S.units.filter(x => x.side === 'you' && FIGHT.onField(x) && !x.dog && x.morale === 'Wavering')[0] || FIGHT.S.units.filter(x => x.side === 'you' && FIGHT.onField(x) && !x.dog && x.morale !== 'Fleeing')[0];
         if (!v) return res({ none: true }); v.morale = 'Wavering'; v._nerveShown = 'Wavering'; const s0 = UI.shakes | 0, h0 = (UI.heard || []).length; try { FIGHT._t.nerve.check(v, 'neg', -1000); take(); } catch (e) { return res({ none: String(e && e.message || e) }); }
         const t0 = performance.now(), seen = { snap: 0, k: [], skins: {}, frs: {}, words: [] }, look = () => { const b = v._faceBox, now = performance.now();
-          if (b && now - b.at < 60) { if (b.snap) seen.snap++; if (seen.k.indexOf(b.k) < 0) seen.k.push(b.k); seen.skins[b.skin] = 1; seen.frs[b.fr] = 1; }
+          if (b && now - b.at < 60) { if (b.snap) seen.snap++; if (seen.k.indexOf(b.k) < 0) seen.k.push(b.k); seen.skins[b.fill] = 1; seen.frs[b.fr] = 1; }   /* FIGHT SCREEN 16: the bands' colours, never the mood's */
           const w = window.__WORDS(); if (w.dom.length || w.canvasN) seen.words.push(w);
           if ((performance.now() - t0 > 2600 && (UI.shakes | 0) > s0) || performance.now() - t0 > 7000) res({ id: v.id, name: v.name, to: v.morale, shakes: (UI.shakes | 0) - s0, heard: (UI.heard || []).slice(h0), snapFrames: seen.snap, ks: seen.k, skins: Object.keys(seen.skins), frs: Object.keys(seen.frs), words: seen.words.slice(0, 6), wordsN: seen.words.length });
           else requestAnimationFrame(look); }; look(); }));

@@ -5,8 +5,9 @@
    MEASURED BEFORE (BUILD 12/6zv): every man carried armour and health over his head and nothing of his wind; the wind was on the card only.
    tools/bohemia_fight_screen_the_wind.js:
      W1  HIS MEN, NEVER THEIRS: the fight page, his six at fresh, half, winded, spent and two between: every man of his drawn with his bars
-         wears a third bar, its width his wind left (fatMax - fatigue), BLUE while he can swing, AMBER when it will not pay his blow, the
-         slot DARK RED when none is left, read off the glass; no man of theirs wears one (upright and on a laptop)
+         wears a third bar, its width his wind left (fatMax - fatigue), BLUE while he can swing, PALE when it will not pay his blow (AMBER
+         until FIGHT SCREEN 16), DARK when none is left (the band's own dark, rule 605(m); DARK RED until FIGHT SCREEN 16), read off the
+         glass; no man of theirs wears one (upright and on a laptop)
      W2  THE BLOW'S PRICE: the first tap on a man of theirs lights the part of his wind the blow takes (strikeCost's fat), on his own bar
      W3  NOTHING ON HIS BARS: the rounds' plate stands over his bars (its foot at the bars' top, never lower); his name tag over the plate
      W4  ON AUTO, EVERY FRAME: 40 s of a real fight: every man of his drawn with his bars wears his wind as it is (never a stale one), theirs never
@@ -20,6 +21,8 @@
    off the board, rule 605(i), so it is read only when it shows).
    RE-AIMED 12/12 by FIGHT SCREEN 15 (rule 605(l), the face finished): the row's blue is #5a8cc8 (12/12d's sat beside the armour's steel);
    the row's top line is its light now, so the colour is read on its first plain line the mouth does not cross (v._wind.inkYD).
+   RE-AIMED 12/12 by FIGHT SCREEN 16 (rule 605(m), THE FACE IS THE BARS): winded is pale #a9c8ea (the armour is brass beside it), spent is
+   the band's dark (read at the band's middle against v._wind.dead, or the dark under a scan line).
    Run: node gates/the_wind_over_his_men_gate.js      (about 2 minutes)
    ========================================================================== */
 'use strict';
@@ -32,12 +35,14 @@ const run = (tag, args, env) => new Promise((res) => { const out = path.join(TMP
   const c = spawn('node', [path.join(ROOT, 'tools/bohemia_fight_screen_the_wind.js')].concat(args, [out]), { env: Object.assign({}, process.env, env || {}), stdio: 'ignore' });
   const t = setTimeout(() => { try { c.kill('SIGKILL'); } catch (e) {} }, 300000);
   c.on('exit', () => { clearTimeout(t); let W = null; try { W = JSON.parse(fs.readFileSync(path.join(out, 'wind.json'), 'utf8')); } catch (e) {} res(W); }); });
-const INK = { ink: [90, 140, 200], winded: [201, 148, 64], spent: [74, 20, 14] };   /* FIGHT SCREEN 14: the face's muted screen (WIND); FIGHT SCREEN 15: a blue never the armour's steel */
+const INK = { ink: [90, 140, 200], winded: [169, 200, 234] };   /* FIGHT SCREEN 14: the face's muted screen (WIND); FIGHT SCREEN 15: a blue never the armour's steel; FIGHT SCREEN 16 (rule 605(m)): pale when winded (the armour is brass next to it), the band's dark when spent */
 const near = (a, b) => !!a && a.every((x, i) => Math.abs(x - b[i]) <= 8);
+const hexOf = (h) => { const n = parseInt(String(h || '#000000').slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+const spentOk = (m) => { const d = hexOf(m.dead), sc = d.map(x => Math.round(x * .72)); return !!m.dead && !!m.ink && (m.ink.every((x, i) => Math.abs(x - d[i]) <= 10) || m.ink.every((x, i) => Math.abs(x - sc[i]) <= 10)); };   /* dark, or dark under a scan line */
 const want = (m) => m.wantLeft <= 0 ? 'spent' : m.wantWinded ? 'winded' : 'ink';
 const W1man = (m) => { if (!m.bars) return true; if (m.side !== 'you') return m.wind === null;
   if (!m.wind) return false; const w = Math.round(m.wind.bwD * Math.min(1, m.wantLeft / m.fatMax));   /* FIGHT SCREEN 14 (rule 605(h)): the stamina row of the face, in device pixels */
-  return Math.abs(m.wind.left - m.wantLeft) < 1e-6 && m.wind.of === m.fatMax && m.wind.winded === m.wantWinded && m.wind.wD === w && (m.ink === null || near(m.ink, INK[want(m)])); };
+  return Math.abs(m.wind.left - m.wantLeft) < 1e-6 && m.wind.of === m.fatMax && m.wind.winded === m.wantWinded && m.wind.wD === w && (m.ink === null || (want(m) === 'spent' ? spentOk(m) : near(m.ink, INK[want(m)]))); };
 const W1 = (W) => { if (!W || !W.marks) return false; const his = W.marks.filter(m => m.bars && m.side === 'you'), theirs = W.marks.filter(m => m.bars && m.side !== 'you');
   return his.length >= 5 && theirs.length >= 1 && his.some(m => want(m) === 'winded') && his.some(m => want(m) === 'spent') && his.filter(m => m.ink).length >= 4 && W.marks.every(W1man); };
 const W1say = (W) => W && W.marks ? W.marks.filter(m => m.bars).map(m => m.side[0] + ' ' + m.name + ' ' + m.fat + '/' + m.fatMax + ' -> ' + (m.wind ? m.wind.wD + '/' + m.wind.bwD + 'dp ' + want(m) + (m.ink ? ' ' + m.ink.join(',') : '') : 'none') + (W1man(m) ? '' : ' WRONG')).join('; ') : 'no run';

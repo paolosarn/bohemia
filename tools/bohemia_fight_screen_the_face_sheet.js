@@ -2,20 +2,23 @@
 /* ============================================================================
    FIGHT SCREEN 15: THE SHEET OF FACES (12/12/26; VAMILY rule 605(l); Paolo 12/12 on 12/12d's face: 'This is not finished bro, I don't
    need to see the emoticon green, the face, the mouth and eyes tell the emotion, it's NOT DONE').
+   RE-AIMED 12/12 by FIGHT SCREEN 16 (rule 605(m), THE FACE IS THE BARS: 'just fill the square circle of this emoticon guy with only the 3
+   colors for my team and the 2 colors for the other team'): three levels now, FULL, HALF and NEARLY EMPTY (every band a different
+   amount), and his screenshot of 12/12p beside it.
    node tools/bohemia_fight_screen_the_face_sheet.js <out.png> [--page <a fight page to serve>] [--his <his screenshot>]
    The fight page itself on his phone (390 x 844 at 3x, then 844 x 390), the still camera's own frame, nothing staged but the men's
    nerve and bars: six of his and six of theirs, one each at CONFIDENT, STEADY, WAVERING, BREAKING, FLEEING and no nerve (a machine's:
-   immune to morale), first UNHURT (every bar full) then HURT (every bar part gone, a different amount each); every face cut off the
+   immune to morale), FULL (every band full), HALF (every band part gone, a different amount each) and NEARLY EMPTY; every face cut off the
    glass at the glass's own pixels (one face pixel = one point = three device pixels), on the ground he would see it on, and laid out
-   in one sheet: the states down, his and theirs, unhurt and hurt, upright and sideways across; each face pixel for pixel as his phone
-   draws it and twice that; his screenshot of 12/12d beside it. Writes <out.png> and <out>.json (what every face was drawn as).
+   in one sheet: the states down, his and theirs, full, half and nearly empty, upright and sideways across; each face pixel for pixel as
+   his phone draws it and twice that; his screenshot of 12/12p beside it. Writes <out.png> and <out>.json (what every face was drawn as).
    ========================================================================== */
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
 const ROOT = path.join(__dirname, '..');
 const argv = process.argv.slice(2), flag = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null; };
 const OUT = argv[0] && argv[0][0] !== '-' ? argv[0] : path.join(os.tmpdir(), 'face_sheet.png');
-const PAGE = flag('--page'), HIS = flag('--his') || path.join(ROOT, 'records/paolo_screens/BOHEMIA_PAOLO_THE_FACE_IS_NOT_DONE_12_12_26.jpg');
+const PAGE = flag('--page'), HIS = flag('--his') || path.join(ROOT, 'records/paolo_screens/BOHEMIA_PAOLO_THE_FACE_IS_THE_BARS_12_12_26.jpg');
 const { open } = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
 const { chromium } = require('playwright');
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), a.join(' '));
@@ -26,7 +29,8 @@ const SIX = ['YOU', 'DESI', 'RAUL', 'LUPE', 'CHUY', 'TEO'].map((n, i) => ({ back
   gear: g(['longsword', 'fighting_axe', 'hatchet', 'winged_mace', 'militia_spear', 'boar_spear'][i], i % 2 ? 'buckler' : null, 'riot_gear_jacket', 'football_helmet') }));
 /* one pass: every man's nerve and bars set, a frame let go, every face's box read and cut off the glass */
 async function pass(d, hurt, way) {
-  await d.page.evaluate((hurt) => { const HP = [.85, .3, .6, .15, .5, .7], AR = [.2, .9, .05, .55, .35, .7], FT = [.1, .55, .9, 1, .3, .65];
+  await d.page.evaluate((hurt) => { const LV = hurt === 'low' ? { HP: [.08, .05, .1, .04, .07, .06], AR: [.05, 0, .08, .03, 0, .06], FT: [.96, .9, 1, .94, .97, .92] }
+      : { HP: [.75, .4, .6, .3, .5, .65], AR: [.35, .8, .5, .25, .6, .45], FT: [.3, .55, .45, .7, .4, .6] }, HP = LV.HP, AR = LV.AR, FT = LV.FT;
     ['you', 'them'].forEach(side => FIGHT.S.units.filter(v => v.side === side && FIGHT.onField(v) && !v.staff && !v.dog).slice(0, 6).forEach((v, i) => {
       const st = ['Confident', 'Steady', 'Wavering', 'Breaking', 'Fleeing', 'None'][i];
       v.hp = hurt ? Math.max(1, Math.round(v.hpMax * HP[i])) : v.hpMax; v.armB = hurt ? Math.round(v.armBMax * AR[i]) : v.armBMax; v.armH = hurt ? Math.round(v.armHMax * AR[i]) : v.armHMax;
@@ -38,7 +42,7 @@ async function pass(d, hurt, way) {
   /* the frame of the beat the eyes rest on (the first picture), so the sheet shows each state's own face */
   await d.page.waitForFunction(() => beatPh(performance.now()) < .3, null, { timeout: 5000 }).catch(() => {});
   const boxes = await d.page.evaluate(() => { const now = performance.now(); return FIGHT.S.units.filter(v => v.__sheet && v._faceBox && now - v._faceBox.at < 200).map(v => {
-    const B = v._faceBox; return { side: v.side, st: v.__sheet, face: B.face, fr: B.fr, x: B.x, y: B.y, w: B.w, h: B.h, k: B.k, skin: B.skin, bars: B.bars.map(b => b.kind + ' ' + Math.round(b.want * 100) + '%') }; }); });
+    const B = v._faceBox; return { side: v.side, st: v.__sheet, face: B.face, fr: B.fr, x: B.x, y: B.y, w: B.w, h: B.h, k: B.k, fill: B.fill, bars: B.bars.map(b => b.kind + ' ' + Math.round(b.want * 100) + '%') }; }); });
   const out = [];
   for (const b of boxes) { const pad = 5, clip = { x: Math.max(0, b.x - pad), y: Math.max(0, b.y - pad), width: b.w + pad * 2, height: b.h + pad * 2 };
     const buf = await d.page.screenshot({ clip }); out.push(Object.assign({}, b, { way, hurt, png: buf.toString('base64'), cw: clip.width, ch: clip.height })); }
@@ -53,8 +57,7 @@ async function pass(d, hurt, way) {
     await d.page.waitForFunction(() => typeof FIGHT_UI !== 'undefined' && FIGHT_UI.board && FIGHT.S && FIGHT.S.round, null, { timeout: 90000 });
     for (let i = 0; i < 160; i++) { if (await d.page.evaluate(() => { const u = FIGHT.current(); return !!u && crewControlled(u) && !UI.anim.length && !FIGHT.S.over; })) break; await d.page.waitForTimeout(250); }
     views[way] = await d.page.evaluate(() => ({ w: innerWidth, h: innerHeight, dpr: DPR, manH: Math.round(manH() * 10) / 10 }));
-    for (const hurt of [false, true]) faces.push.apply(faces, await pass(d, hurt, way));
-    await d.page.screenshot({ path: OUT.replace(/\.png$/, '') + '_' + way + '_hurt.png' });
+    for (const hurt of [false, 'half', 'low']) { faces.push.apply(faces, await pass(d, hurt, way)); await d.page.screenshot({ path: OUT.replace(/\.png$/, '') + '_' + way + '_' + (hurt || 'full') + '.png' }); }   /* the whole board at each level */
     views[way].errs = errs; log(way, faces.filter(f => f.way === way).length, 'faces', errs.length, 'errors'); await d.close();
   }
   /* the sheet: laid out in a page of its own, every face pixel for pixel as his phone draws it and twice that */
@@ -63,16 +66,16 @@ async function pass(d, hurt, way) {
   await p.setContent('<!doctype html><html><body style="margin:0;background:#15120f"><canvas id="c"></canvas></body></html>');
   const size = await p.evaluate(async ({ faces, his, STATES, views }) => {
     const load = (b64, t) => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = 'data:image/' + (t || 'png') + ';base64,' + b64; });
-    const cols = []; ['phone_portrait', 'phone_landscape'].forEach(way => [false, true].forEach(hurt => ['you', 'them'].forEach(side => cols.push({ way, hurt, side }))));
-    const cellW = 322, cellH = 176, left = 560, top = 160, c = document.getElementById('c'), x = c.getContext('2d');
+    const cols = []; ['phone_portrait', 'phone_landscape'].forEach(way => ['you', 'them'].forEach(side => [false, 'half', 'low'].forEach(hurt => cols.push({ way, hurt, side }))));
+    const cellW = 316, cellH = 250, left = 560, top = 160, c = document.getElementById('c'), x = c.getContext('2d');
     c.width = left + cols.length * cellW + 20; c.height = top + STATES.length * cellH + 40;
     x.fillStyle = '#15120f'; x.fillRect(0, 0, c.width, c.height); x.imageSmoothingEnabled = false;
-    x.fillStyle = '#e9e2cf'; x.font = 'bold 30px monospace'; x.fillText('THE FACE, FINISHED (BUILD 12/12, FIGHT SCREEN 15): EVERY STATE, BOTH SIDES, UNHURT AND HURT, ON HIS PHONE', 20, 42);
-    x.font = '18px monospace'; x.fillStyle = '#b9b1a0'; x.fillText('each face cut off the fight page at the glass\'s own pixels: left pixel for pixel as his 3x phone draws it, right twice that. the bone is one tone on every man; the mood is the eyes and the mouth.', 20, 72);
-    if (his) { const im = await load(his, 'jpeg'); x.fillStyle = '#e9e2cf'; x.font = 'bold 20px monospace'; x.fillText('HIS SCREENSHOT OF 12/12d', 20, top + 10);
-      x.fillText('"NOT DONE"', 20, top + 34); const s = Math.min(300 / im.width, 400 / im.height); x.drawImage(im, 20, top + 50, im.width * s, im.height * s); }
+    x.fillStyle = '#e9e2cf'; x.font = 'bold 30px monospace'; x.fillText('THE FACE IS THE BARS (BUILD 12/12, FIGHT SCREEN 16): EVERY STATE, BOTH SIDES, FULL, HALF AND NEARLY EMPTY, ON HIS PHONE', 20, 42);
+    x.font = '18px monospace'; x.fillStyle = '#b9b1a0'; x.fillText('each face cut off the fight page at the glass\'s own pixels: left pixel for pixel as his 3x phone draws it, right twice that. the whole face is his bands (his: stamina blue, armour brass, health red; theirs: armour, health); the lost part goes dark; the mood is the eyes and the mouth.', 20, 72);
+    if (his) { const im = await load(his, 'jpeg'); x.fillStyle = '#e9e2cf'; x.font = 'bold 20px monospace'; x.fillText('HIS SCREENSHOT OF 12/12p', 20, top + 10);
+      x.fillText('"FILL IT WITH ONLY THE COLORS"', 20, top + 34); const s = Math.min(300 / im.width, 400 / im.height); x.drawImage(im, 20, top + 50, im.width * s, im.height * s); }
     cols.forEach((col, i) => { const X = left + i * cellW; x.fillStyle = col.side === 'you' ? '#c9d6a8' : '#e0a08a'; x.font = 'bold 17px monospace';
-      x.fillText((col.side === 'you' ? 'HIS ' : 'THEIRS ') + (col.hurt ? 'HURT' : 'UNHURT'), X + 8, top - 34); x.fillStyle = '#8f897b'; x.font = '15px monospace'; x.fillText(col.way === 'phone_portrait' ? 'phone upright' : 'phone sideways', X + 8, top - 10); });
+      x.fillText((col.side === 'you' ? 'HIS ' : 'THEIRS ') + (col.hurt === 'low' ? 'NEARLY EMPTY' : col.hurt ? 'HALF' : 'FULL'), X + 8, top - 34); x.fillStyle = '#8f897b'; x.font = '15px monospace'; x.fillText(col.way === 'phone_portrait' ? 'phone upright' : 'phone sideways', X + 8, top - 10); });
     for (let r = 0; r < STATES.length; r++) { const Y = top + r * cellH; x.fillStyle = '#e9e2cf'; x.font = 'bold 20px monospace'; x.fillText(STATES[r] === 'None' ? 'NO NERVE' : STATES[r].toUpperCase(), left - 200, Y + 60);
       x.strokeStyle = '#2a241d'; x.beginPath(); x.moveTo(left - 210, Y + cellH - 6); x.lineTo(c.width - 10, Y + cellH - 6); x.stroke();
       for (let i = 0; i < cols.length; i++) { const col = cols[i], f = faces.filter(q => q.way === col.way && q.hurt === col.hurt && q.side === col.side && q.st === STATES[r])[0]; if (!f) continue;
