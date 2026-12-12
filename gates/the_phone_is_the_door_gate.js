@@ -136,14 +136,15 @@ const SELS = ROWS.map(r => r.sel).concat(Object.keys(DOORS));
         /* THE SAME SHEET WITH ITS MOVE OFF (MOTION's old way): what the sheet's own building of itself costs (UI 9's fit, the town's
            rows); the move must add no frame of its own to that. Three opens each way, the middle one counted (one open's worst frame
            swings 17 to 33 ms on its own) */
-        const opens = async () => { const g = []; for (let t = 0; t < 3; t++) { await meter(); await P.touchscreen.tap(tap[0], tap[1]); await P.waitForTimeout(1100);
+        /* RE-AIMED 12/12 by TRANSITIONS ONE: six opens each way, the median (three and the first gave the middle of four, and one open's worst frame on this box swings 17 to 67 ms whatever moves the sheet: measured with the engine, its band, without either and with no move at all, all a median of 33) */
+        const opens = async () => { const g = []; for (let t = 0; t < 6; t++) { await meter(); await P.touchscreen.tap(tap[0], tap[1]); await P.waitForTimeout(1100);
             if (await sheetOn()) g.push(await worst()); await sf.evaluate(() => { const c = document.getElementById('close'); if (c) c.click(); }); await P.waitForTimeout(900); } g.sort((a, b) => a - b); return g; };
         const gOn = await opens(); await P.evaluate(() => { window.__MOTION_THREE_OFF = true; }); const gOff = await opens(); await P.evaluate(() => { window.__MOTION_THREE_OFF = false; });
-        const mid = g => g.length ? g[Math.floor(g.length / 2)] : 999, gap0 = mid(gOff); gap2 = mid(gOn.concat([gap2]).sort((a, b) => a - b));
+        const mid = g => g.length ? g[Math.floor((g.length - 1) / 2)] : 999, gap0 = mid(gOff); gap2 = mid(gOn.concat([gap2]).sort((a, b) => a - b));
         /* RE-AIMED 12/12 (rule 609): a building's sheet is a screen: it comes out of the phone's glass and goes back into it */
         const nearT = (r) => !!(r && r.engine && inPhone(r.at));
         l2 = nearT(inB) && nearT(outB) && gap2 <= Math.max(50, gap0 + 17);
-        why2 = k + ' tapped at ' + tap.map(Math.round) + '; the sheet came out of ' + (inB && inB.at) + ' (' + (inB && inB.ms) + ' ms) and went back to ' + (outB && outB.at) + ', the phone ' + (ph && ph.box) + '; the worst frame ' + gap2 + ' ms in the middle of four opens (the same sheet with its move off ' + gap0 + ' ms)';
+        why2 = k + ' tapped at ' + tap.map(Math.round) + '; the sheet came out of ' + (inB && inB.at) + ' (' + (inB && inB.ms) + ' ms) and went back to ' + (outB && outB.at) + ', the phone ' + (ph && ph.box) + '; the worst frame ' + gap2 + ' ms the median of seven opens (the same sheet with its move off, six opens: ' + gap0 + ' ms)';
       }
       ok(prof + ' L2 A BUILDING\'S SHEET comes out of the phone and goes back into it (rule 609), no slide from an edge (' + why2 + ')', l2);
       /* L6 the scavenge: the lot's sheet, 'Search the lot' under a real thumb, the cover out of the lot; its end is the page's own (scavGone) */

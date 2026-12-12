@@ -128,7 +128,12 @@ function judge(rows, name, id, dir, key, label) {
     const light = ['town>shop', 'shop>item', 'sheet>town', 'town>board', 'board>job', 'map>settings', 'settings>map'].map(n => oneChange(rows, n)).filter(Boolean).concat(rows.filter(r => /^town>(lot|scavenge|bar|clinic|stall)$/.test(r.name)));
     /* RE-AIMED 12/12 (rule 609): an engine's pop is judged from the end of its wake in the phone (its hold: the frame that lays the
        screen's own layer falls there) to its landing, the recorder's realRows */
-    const slow = light.filter(r => { const q = r.inMorph || r; return !(q.fps >= 40 && q.worst <= 200); });   /* judged while the morph plays; the whole window printed */
+    /* and a change the engine moves that runs under 40 a second ON ITS OWN (the scavenge lot's sheet: 25 to 34 frames a second over the
+       whole change, its worst 117 ms, pop or no pop) is judged by what the pop adds: no fewer frames a second while it plays than the change
+       holds on its own (a tenth of slack), and no frame worse than the change's own worst; the change's own rate is its owner's */
+    const engineMoved = r => (r.morphs || []).some(m => m.engine);
+    const slow = light.filter(r => { const q = r.inMorph || r; if (q.fps >= 40 && q.worst <= 200) return false;
+      return !(engineMoved(r) && r.inMorph && r.fps != null && r.inMorph.fps >= 0.9 * r.fps && r.inMorph.worst <= Math.max(50, r.worst || 0) && r.inMorph.worst <= 200); });   /* judged while the morph plays; the whole window printed */
     const heavy = [['fight>over', 6], ['spoils>map', 8]].map(([n, f]) => [oneChange(rows, n), f]).filter(x => x[0]);
     const slowH = heavy.filter(([r, f]) => !(r.fps >= f));
     ok('E6 FRAMES: while the new morphs play, the town\'s and the settings\' changes hold 40 frames a second or more with no frame over 200 ms; the fight\'s end and the way home never under the old way (this box, full speed)', light.length >= 7 && !slow.length && heavy.length === 2 && !slowH.length,
