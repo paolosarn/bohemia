@@ -5,6 +5,9 @@ VAMILY rule 619 (m)(n). ALL SEVEN OF (h) TO (n) ARE BUILT. Record: records/BOHEM
   (THE POT on the demo: music 0.0000 held, heart 0.078, back on 'turn' after 21.6 s), plant RED.
 - (n) the nightfall bill wrapped from outside (slices/bohemia_sound_of_money.js): paid = a heavy battery clunk, short = a dry empty click,
   physical models in engine/bohemia_small_sounds.js through playSFX. Gate the_sound_of_money_gate.js GREEN, plant RED.
+- Gates on the merged tree: DEMO BUILD, PAGES PUBLISH 31/0, ALPHA LOADS 20/0, HANDOFF, ONE FIGHT SONG 25/0. THE FIGHT DRIVES THE MUSIC
+  9/1: the red is MAIN'S OWN (measured on main without this build in a separate checkout: 'misses 44 heard of 42'), an ordinary fight
+  where nothing of this lane runs; a second run also missed 'the end settles on the bar' once (flaky). Owner: SOUNDS / COMBAT.
 - JOB DONE. Nothing open in this lane. Routed: a worn piece loses its looted name once equipped (the crew screen reads the id); an
   advance ('half up front') would be a pay rule (ECONOMY); two more takes of each sound for the VOTE tab (SOUNDS).
 
