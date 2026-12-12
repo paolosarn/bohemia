@@ -222,3 +222,4 @@ Newest first.
 - 2026-12-05 | ASK | GROK_ASK_56_CIV5_COMBAT_UNITS_PROMOTIONS_2026_12_05.md | Civ V combat units promotions
 - 2026-12-05 | ASK | GROK_ASK_57_CIV5_AI_DIFFICULTY_ERAS_2026_12_05.md | Civ V AI difficulty eras
 - 2026-12-12 | ASK | GROK_ASK_58_CIV5_IDEOLOGIES_TOURISM_CULTURE_2026_12_12.md | Civ V ideologies tourism culture
+- 2026-12-12 | ASK | GROK_ASK_59_CIV5_GOLD_ECONOMY_SOCIAL_POLICIES_2026_12_12.md | Civ V gold economy social policies
