@@ -14016,7 +14016,7 @@ function nerveFace(v) { return v && !v.decoy && v.resolve !== null && v.resolve 
    count-up FATIGUE with its number. Blue while he can still swing; AMBER once what is left will not pay his blow (winded: the turn he
    can only rest); the slot DARK RED when nothing is left; the part his blow will take blinks on the first tap, before the second (what
    Battle Brothers' HUD does for the skill under the mouse). A man who never tires (the undead, the machines) wears no wind. Colours drafts */
-const WIND = { ink: '#6c93ba', winded: '#c99440', spent: '#4a140e' };   /* FIGHT SCREEN 14: muted, the face's screen */
+const WIND = { ink: '#5a8cc8', winded: '#c99440', spent: '#4a140e' };   /* FIGHT SCREEN 14: muted, the face's screen; FIGHT SCREEN 15: a blue that is never the armour's steel */
 /* his wind, worked out once a change (the fight's log or his fatigue moved), never every frame (rule 512): left, of, winded */
 function windOf(v) {
   if (!v || v.side !== 'you' || v.decoy || (v.immune && v.immune.indexOf('Fatigue') >= 0)) return null;
@@ -14028,85 +14028,138 @@ function windOf(v) {
    fucking insane'): 'have there be 2-3 rows of the data colors in there and have the mouth even inside of those colors doing the mouth
    things'; then: 'during combat I don't even wanna see anything other than the proper emoticon face with the three bars in them looking
    fun, unique, no game has had UI like this ever before'. Record: records/BOHEMIA_FIGHT_SCREEN_FOURTEEN_THE_FACE_12_12_26.md).
-   ONE small face over every man, dog and beast, no wider than the old strip of bars (22 points wide and 24 tall at the still frame on
-   his phone; the strip was 25 wide, 12/11e's face 30): a bone face with a dark outline, its eyes above, and its lower half a little screen of his bars, two
-   or three rows of the data colours (his men STAMINA, ARMOUR, HEALTH; theirs ARMOUR, HEALTH), each row emptying from the right as he
-   loses it, the empty part dead tape (the colour dimmed, scan lines through it). The MOUTH is drawn INSIDE the rows, its dark pixels
-   cutting through the colours: Confident a wide grin under angry brows, Steady flat, Wavering a zigzag with shifty eyes, Breaking a frown
-   under worried brows (the face pulses on the beat), Fleeing a screaming O with wide eyes (it blinks); a man with no nerve (the machines,
-   the undead) the grey face with no mouth. The screen's frame is his side's colour (gold his, rust theirs, brighter on the man acting or
-   picked: WHO IS MINE AT A GLANCE). The skin wears the nerve's colour, muted. Kept: the changed face's pop (twice the size for a beat),
-   the damage tick, the heal filling, the first tap's blink of what the blow takes. It sits over his head, never on it. Colours drafts.
-   Face pixels: W wide; rows 0..3 the brows and the tall eyes, rows 4..9 the screen (cols 1..8), row 10 the chin */
-const FACE = { w: 10, h: 11, top: 4, data: 6, bx0: 1, bx1: 8, min: 2, max: 3, per: 32, track: .42, scan: 'rgba(8,6,4,.55)', ink: '#0d0a07' };
-const FACE_RUNS = (function () { const r = []; for (let j = 0; j < FACE.h; j++) r.push(j === 0 || j === FACE.h - 1 ? [1, 8] : [0, 9]); return r; })();
-const FACE_SKIN = { Confident: { ink: '#a6a883' }, Steady: { ink: '#a89c80' }, Wavering: { ink: '#b9a26c' }, Breaking: { ink: '#bf8250', off: '#7c4f2e' },
-  Fleeing: { ink: '#b45a44', off: '#d9ccb2' }, None: { ink: '#6f6c66' } };
-/* the eyes and brows (face pixels: col, row), and the mouth on the screen (its own cols 0..7, rows 0..5) */
-const FACE_EYES = { Confident: [[2, 1], [2, 2], [7, 1], [7, 2], [1, 0], [8, 0]], Steady: [[2, 1], [2, 2], [7, 1], [7, 2]], Wavering: [[3, 1], [3, 2], [8, 1], [8, 2]],
-  Breaking: [[2, 1], [2, 2], [7, 1], [7, 2], [3, 0], [6, 0]], Fleeing: [[2, 0], [2, 1], [2, 2], [7, 0], [7, 1], [7, 2]], None: [[2, 1], [2, 2], [7, 1], [7, 2]] };
-const FACE_MOUTH = { Confident: [[0, 1], [7, 1], [0, 2], [7, 2], [1, 3], [6, 3], [2, 4], [3, 4], [4, 4], [5, 4]],
-  Steady: [[1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [6, 3]],
-  Wavering: [[0, 3], [1, 2], [2, 3], [3, 2], [4, 3], [5, 2], [6, 3], [7, 2]],
-  Breaking: [[2, 1], [3, 1], [4, 1], [5, 1], [1, 2], [6, 2], [0, 3], [7, 3], [0, 4], [7, 4]],
-  Fleeing: [[2, 0], [3, 0], [4, 0], [5, 0], [1, 1], [6, 1], [1, 2], [6, 2], [1, 3], [6, 3], [1, 4], [6, 4], [2, 5], [3, 5], [4, 5], [5, 5]], None: [] };
-const FACE_BAR = { armour: '#9aa6b0', hp: { you: '#8fae6a', them: '#c4553f' } };
+   FINISHED BY FIGHT SCREEN 15 (VAMILY rule 605(l); Paolo 12/12 on 12/12d's face, pale green with a blue row and a green row: 'This is not
+   finished bro, I don't need to see the emoticon green, the face, the mouth and eyes tell the emotion, it's NOT DONE'. Record:
+   records/BOHEMIA_FIGHT_SCREEN_FIFTEEN_THE_FACE_FINISHED_12_12_26.md).
+   ONE small face over every man, dog and beast: 20 face pixels wide and 23 tall inside a one-pixel ink outline, the corners rounded, a
+   face pixel ONE point at the still frame on his phone (22 x 25 points, the old strip of bars was 26 wide; 12/12d's ten pixels across
+   at two points each could not hold a brow), two from a man 98 points tall, three from 147, never wider than the old strip.
+   THE FACE IS NEVER COLOURED BY THE MOOD: one dim bone tone (FACE.skin) on every man of both sides, every state, every beat.
+   THE MOOD LIVES ONLY IN THE EYES AND THE MOUTH (FACE_EYES over the bone, FACE_MOUTH cut through the rows in the ink):
+     Confident  brows down and in, a glint in the eye, a wide grin
+     Steady     level brows, plain eyes, a flat line
+     Wavering   one brow up, the whites looking off (they dart on the beat), a wobbling line
+     Breaking   brows up and in, wide eyes, a tear, a frown (the eyes drop on the beat)
+     Fleeing    brows high, huge whites (they dart on the beat), the scream: an open O
+     no nerve   (the machines, the undead) two dead dashes, no mouth
+   The mouth is a line, never a filled hole: the rows read through it and round it, so it never hides how full they are.
+   ITS LOWER HALF IS HIS BARS: two or three rows of the data colours, a line of the bone face between them (his men STAMINA blue, ARMOUR
+   steel, HEALTH green; theirs ARMOUR, HEALTH red: who is mine at a glance), each row emptying from the right as he loses it, the empty
+   part its colour dimmed with faint scan lines (dead tape), the filled part lit along its top and shaded along its foot. Nothing else on
+   the face is coloured. Kept: the changed face's pop (twice the size for a beat), the damage tick, the heal filling, the first tap's
+   blink of what the blow takes. It sits over his head, never on it. Colours drafts.
+   Face pixels: cols 0..19; rows 0..10 the brows and eyes, rows 11..21 the bars, row 22 the chin */
+const FACE = { w: 20, h: 23, top: 11, data: 11, min: 1, max: 3, per: 49, skin: '#8f897b', white: '#e9e2cf', ink: '#0b0907', dead: .55, scan: 'rgba(0,0,0,.18)', corner: [3, 1] };
+/* the rows of the bars on the face's screen (face pixel rows from its top, how tall), by how many he wears */
+const FACE_ROWS = { 3: [[0, 3], [4, 3], [8, 3]], 2: [[0, 5], [6, 5]] };
+/* each state's eyes and brows, rows 0..10 ('#' ink, 'o' the whites); a second picture is the beat's (the eyes dart, drop or dart) */
+const FACE_EYES = {
+  Confident: [['....................', '....................', '...##..........##...', '.....##......##.....', '.......#....#.......', '....................',
+    '.....#o......#o.....', '.....##......##.....', '.....##......##.....', '....................', '....................']],
+  Steady: [['....................', '....................', '....................', '....................', '....####....####....', '....................',
+    '.....##......##.....', '.....##......##.....', '.....##......##.....', '....................', '....................']],
+  Wavering: [['....................', '............###.....', '...........#...#....', '....####............', '....................', '....###......###....',
+    '....oo#......oo#....', '....oo#......oo#....', '....ooo......ooo....', '....................', '....................'],
+    ['....................', '............###.....', '...........#...#....', '....####............', '....................', '....###......###....',
+    '....#oo......#oo....', '....#oo......#oo....', '....ooo......ooo....', '....................', '....................']],
+  Breaking: [['....................', '.......#....#.......', '.....##......##.....', '...##..........##...', '....................', '....ooo......ooo....',
+    '....o#o......o#o....', '....o#o......o#o....', '....ooo......ooo....', '.....o..............', '.....o..............'],
+    ['....................', '.......#....#.......', '.....##......##.....', '...##..........##...', '....................', '....ooo......ooo....',
+    '....ooo......ooo....', '....o#o......o#o....', '....o#o......o#o....', '....................', '.....o..............']],
+  Fleeing: [['...####......####...', '..#....#....#....#..', '....................', '...oooo......oooo...', '..oooooo....oooooo..', '..ooo#oo....oo#ooo..',
+    '..ooo#oo....oo#ooo..', '..oooooo....oooooo..', '...oooo......oooo...', '....................', '....................'],
+    ['...####......####...', '..#....#....#....#..', '....................', '...oooo......oooo...', '..oooooo....oooooo..', '..oo#ooo....ooo#oo..',
+    '..oo#ooo....ooo#oo..', '..oooooo....oooooo..', '...oooo......oooo...', '....................', '....................']],
+  None: [['....................', '....................', '....................', '....................', '....................', '....................',
+    '....###......###....', '....###......###....', '....................', '....................', '....................']] };
+/* each state's mouth over the bars (rows 0..10 of the screen), by how many rows he wears: its flat runs lie inside a row, never on the
+   bone line between two, so the mouth reads as a mouth and never as the line between his bars */
+const FACE_MOUTH = {
+  3: { Confident: ['.#................#.', '.#................#.', '..#..............#..', '..#..............#..', '...#............#...', '...#............#...', '....#..........#....', '....#..........#....', '.....#........#.....', '......########......', '....................'],
+    Steady: ['....................', '....................', '....................', '....................', '....................', '....############....', '....................', '....................', '....................', '....................', '....................'],
+    Wavering: ['....................', '....................', '....................', '....................', '.....##....##.......', '....#..#..#..#..#...', '...#....##....##....', '....................', '....................', '....................', '....................'],
+    Breaking: ['....................', '....................', '....................', '....................', '....................', '......########......', '.....#........#.....', '....#..........#....', '...#............#...', '...#............#...', '..#..............#..'],
+    Fleeing: ['.......######.......', '......#......#......', '.....#........#.....', '.....#........#.....', '.....#........#.....', '.....#........#.....', '.....#........#.....', '.....#........#.....', '.....#........#.....', '......#......#......', '.......######.......'] },
+  2: { Confident: ['.#................#.', '..#..............#..', '..#..............#..', '...#............#...', '...#............#...', '....#..........#....', '.....#........#.....', '......#......#......', '.......######.......', '....................', '....................'],
+    Steady: ['....................', '....................', '....................', '....................', '....................', '....................', '....................', '....############....', '....................', '....................', '....................'],
+    Wavering: ['....................', '....................', '....................', '....................', '....................', '....................', '.....##....##.......', '....#..#..#..#..#...', '...#....##....##....', '....................', '....................'],
+    Breaking: ['....................', '....................', '....................', '......########......', '.....#........#.....', '....#..........#....', '....#..........#....', '...#............#...', '...#............#...', '..#..............#..', '..#..............#..'],
+    Fleeing: ['.......######.......', '......#......#......', '.....#........#.....', '.....#........#.....', '.....#........#.....', '.....#........#.....', '.....#........#.....', '.....#........#.....', '.....#........#.....', '......#......#......', '.......######.......'] } };
+const FACE_BAR = { armour: '#c3c9cd', hp: { you: '#7fae58', them: '#c8503a' } };
+/* the face's outline: a face pixel inside it, by its rounded corners */
+function faceIn(c, r) { const H = FACE.h, K = FACE.corner; if (r < 0 || r >= H || c < 0 || c >= FACE.w) return false; const o = r < K.length ? K[r] : r >= H - K.length ? K[H - 1 - r] : 0; return c >= o && c <= FACE.w - 1 - o; }
+/* a picture's cells as runs a row, [col, row, len] (fewer rects a frame) */
+function faceRuns(rows, ch, dy) { const out = []; (rows || []).forEach(function (row, j) { let s = -1; for (let i = 0; i <= row.length; i++) { const on = i < row.length && row[i] === ch; if (on && s < 0) s = i; if (!on && s >= 0) { out.push([s, j + (dy || 0), i - s]); s = -1; } } }); return out; }
 const FACE_C = {};
-/* a state's face, laid once: its eyes and its mouth in face pixels (col, row of the whole face), for the drawing and the gates */
-function faceShape(state) {
-  if (FACE_C[state]) return FACE_C[state];
-  const eyes = (FACE_EYES[state] || FACE_EYES.None).slice(), mouth = (FACE_MOUTH[state] || []).map(function (p) { return [FACE.bx0 + p[0], FACE.top + p[1]]; });
-  return (FACE_C[state] = { eyes: eyes, mouth: mouth, runs: FACE_RUNS, w: FACE.w, h: FACE.h });
+/* a state's face, laid once: its eyes (the ink), its whites and its mouth in face pixels (col, row of the whole face), for the drawing
+   and the gates; fr the beat's picture, n how many rows he wears */
+function faceShape(state, n, fr) {
+  const E = FACE_EYES[state] || FACE_EYES.None, f = (fr | 0) % E.length, key = state + '|' + (n === 3 ? 3 : 2) + '|' + f; if (FACE_C[key]) return FACE_C[key];
+  const cells = function (rows, ch, dy) { const o = []; rows.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] === ch) o.push([i, j + dy]); }); return o; };
+  const M = (FACE_MOUTH[n === 3 ? 3 : 2] || {})[state] || [];
+  return (FACE_C[key] = { eyes: cells(E[f], '#', 0), whites: cells(E[f], 'o', 0), mouth: cells(M, '#', FACE.top), mouthRuns: faceRuns(M, '#', FACE.top), frames: E.length, fr: f, w: FACE.w, h: FACE.h });
 }
-/* cells a face pixel at a man's size: never under two (a whole fight framed on a phone), three from a close man up and never more
-   (12/11e's grew with the man to 52 points: as big as his chest), so never wider than the old strip of bars at any zoom */
+/* the face's bone and eyes, and its outline, each laid once a size as a picture (u device pixels a face pixel): one drawImage a frame */
+const FACE_PIC = {};
+function facePic(kind, u) {
+  const key = kind + '|' + u; if (FACE_PIC[key]) return FACE_PIC[key];
+  const W = FACE.w + 2, H = FACE.h + 2, c = document.createElement('canvas'); c.width = W * u; c.height = H * u; const g = c.getContext('2d');
+  const px = function (x, y, w, col) { g.fillStyle = col; g.fillRect((x + 1) * u, (y + 1) * u, w * u, u); };
+  if (kind === 'out') { for (let r = -1; r <= FACE.h; r++) for (let i = -1; i <= FACE.w; i++) if (!faceIn(i, r) && (faceIn(i - 1, r) || faceIn(i + 1, r) || faceIn(i, r - 1) || faceIn(i, r + 1))) px(i, r, 1, FACE.ink); }
+  else { const p = kind.split(':'), E = FACE_EYES[p[0]] || FACE_EYES.None, rows = E[(+p[1] || 0) % E.length];
+    for (let r = 0; r < FACE.h; r++) { let a = -1; for (let i = 0; i <= FACE.w; i++) { const on = i < FACE.w && faceIn(i, r); if (on && a < 0) a = i; if (!on && a >= 0) { px(a, r, i - a, FACE.skin); a = -1; } } }
+    faceRuns(rows, 'o').forEach(function (q) { px(q[0], q[1], q[2], FACE.white); }); faceRuns(rows, '#').forEach(function (q) { px(q[0], q[1], q[2], FACE.ink); }); }
+  return (FACE_PIC[key] = c);
+}
+/* cells a face pixel at a man's size: one at the still frame on his phone, two from a man 98 points tall, three from 147, so never wider
+   than the old strip of bars at any zoom (12/11e's grew with the man to 52 points: as big as his chest) */
 function faceK(h) { return Math.max(FACE.min, Math.min(FACE.max, Math.floor(h / FACE.per))); }
-/* a colour toward the face's ink, for the empty part of a bar (dead tape) */
+/* a colour toward the face's ink (the empty part of a bar: dead tape) or toward white (the lit top of its filled part) */
 const FACE_DIM = {};
-function faceDim(c) { if (FACE_DIM[c]) return FACE_DIM[c]; const a = parseInt(c.slice(1), 16), b = parseInt(FACE.ink.slice(1), 16), k = FACE.track, m = function (s) { return Math.round(((a >> s) & 255) * k + ((b >> s) & 255) * (1 - k)); };
-  return (FACE_DIM[c] = '#' + ((1 << 24) + (m(16) << 16) + (m(8) << 8) + m(0)).toString(16).slice(1)); }
-/* the top of a man's face (its ink's top, css px): the rounds' plate stands on it, the tags over it */
-function barsTop(v, Y, h) { const k = faceK(h), u = Math.max(1, Math.round(DPR)); return (Math.round((Y - h + 1) * DPR / u) - 2 - FACE.h * k - 1) * u / DPR; }
+function faceDim(c, k, to) { k = k === undefined ? FACE.dead : k; const key = c + '|' + k + '|' + (to || ''); if (FACE_DIM[key]) return FACE_DIM[key]; const a = parseInt(c.slice(1), 16), b = parseInt((to || FACE.ink).slice(1), 16), m = function (s) { return Math.round(((a >> s) & 255) * k + ((b >> s) & 255) * (1 - k)); };
+  return (FACE_DIM[key] = '#' + ((1 << 24) + (m(16) << 16) + (m(8) << 8) + m(0)).toString(16).slice(1)); }
+/* the top of a man's face (its outline's top, css px): the rounds' plate stands on it, the tags over it */
+function barsTop(v, Y, h) { const k = faceK(h), u = Math.max(1, Math.round(DPR)); return (Math.round((Y - h + 1) * DPR / u) - 1 - (FACE.h + 2) * k) * u / DPR; }
 /* how far a man's face stands over his head, css px, at zoom z (rule 605(c) with 588: the still camera holds the face as it holds the man) */
-function faceRise(z) { const h = manH(z), k = faceK(h), u = Math.max(1, Math.round(DPR)); return h > 26 ? (FACE.h * k + 4) * u / DPR : 0; }
-/* one bar on the screen: its dark track of dead tape, then its amount in its own colour, in device pixels (an amount reads to the pixel) */
-function faceBar(b, kind, of, now, ink, track, x, y, w, h, D) {
-  b.kind = kind; b.want = Math.round(now / Math.max(1, of) * 1000) / 1000; b.fillD = Math.round(w * Math.max(0, Math.min(1, now / Math.max(1, of)))); b.xD = x; b.wD = w; b.yD = y; b.hD = h;
-  cx.fillStyle = track || faceDim(ink); cx.fillRect(x, y, w, h);
-  if (b.fillD < w) { cx.fillStyle = FACE.scan; const s = Math.max(1, Math.round(D / 3)); for (let yy = y + s; yy < y + h; yy += s * 2) cx.fillRect(x + b.fillD, yy, w - b.fillD, s); }   /* the dead part: scan lines */
-  if (b.fillD > 0) { cx.fillStyle = ink; cx.fillRect(x, y, b.fillD, h); }
-  b.x = x / D; b.y = y / D; b.w = w / D; b.h = h / D; b.fill = b.fillD / D; b.ink = ink;
+function faceRise(z) { const h = manH(z), k = faceK(h), u = Math.max(1, Math.round(DPR)); return h > 26 ? ((FACE.h + 2) * k + 1) * u / DPR : 0; }
+/* one bar on the face: its dead tape, then its amount in its own colour lit along the top and shaded along the foot, in device pixels
+   (an amount reads to the device pixel; the outline, drawn last, takes the corners) */
+function faceBar(b, kind, of, now, ink, track, x, y, w, h, D, least) {
+  const share = Math.max(0, Math.min(1, now / Math.max(1, of)));
+  b.kind = kind; b.want = Math.round(share * 1000) / 1000; b.fillD = Math.round(w * share); if (least && now > 0 && b.fillD < 1) b.fillD = 1; b.xD = x; b.wD = w; b.yD = y; b.hD = h;
+  if (b.fillD < w) { cx.fillStyle = track || faceDim(ink); cx.fillRect(x + b.fillD, y, w - b.fillD, h);
+    cx.fillStyle = FACE.scan; for (let yy = y + 1; yy < y + h; yy += 2) cx.fillRect(x + b.fillD, yy, w - b.fillD, 1); }   /* the dead part: faint scan lines, its first line clean */
+  if (b.fillD > 0) { cx.fillStyle = ink; cx.fillRect(x, y, b.fillD, h);
+    if (h >= 4) { cx.fillStyle = faceDim(ink, .55, '#ffffff'); cx.fillRect(x, y, b.fillD, 1); cx.fillStyle = faceDim(ink, .72); cx.fillRect(x, y + h - 1, b.fillD, 1); } }   /* lit along its top, shaded along its foot */
+  b.x = x / D; b.y = y / D; b.w = w / D; b.h = h / D; b.fill = b.fillD / D; b.ink = ink; b.inkY = y + (h >= 4 ? 1 : 0);
   return b;
 }
-/* the face's rows laid at a size: grown 'grow' cells round, d cells down and right (its ink under it) */
-function faceLay(c0, r0, k, grow, d, col) { for (let j = 0; j < FACE_RUNS.length; j++) { const q = FACE_RUNS[j]; mkCell(c0 + q[0] * k - grow + d, r0 + j * k - grow + d, (q[1] - q[0] + 1) * k + grow * 2, k + grow * 2, col); } }
 function drawFace(v, X, Y, h, now, you, lit) {
   const nm = nerveFace(v);   /* __THE_NERVE_MATTERS__: every man with a nerve wears it */
   if (nm && v._nerveShown !== v.morale) { if (v._nerveShown) v._nerveAt = now; v._nerveShown = v.morale; }
-  const state = nm && FACE_SKIN[v.morale] ? v.morale : 'None', S = faceShape(state), k0 = faceK(h), snap = !!(nm && v._nerveAt && now - v._nerveAt < beatMs()), k = snap ? k0 * 2 : k0;   /* a face that just changed: twice the size for a beat */
+  const state = nm && FACE_EYES[v.morale] ? v.morale : 'None', k0 = faceK(h), snap = !!(nm && v._nerveAt && now - v._nerveAt < beatMs()), k = snap ? k0 * 2 : k0;   /* a face that just changed: twice the size for a beat */
+  const E = FACE_EYES[state], fr = E.length > 1 && beatPh(now) >= BLINK_ON ? 1 : 0;   /* the eyes dart, drop or dart on the beat; the bone never changes */
   mkOn();
-  const u = MKU, D = DPR, c0 = mc(X) - Math.floor(FACE.w * k / 2), r0 = mc(Y - h + 1) - 2 - FACE.h * k;   /* its ink on the top of his box, as the strip sat: over his painted head, never on it */
-  const sk = FACE_SKIN[state], on = !sk.off || beatPh(now) < BLINK_ON, skin = on ? sk.ink : sk.off;   /* Breaking pulses, Fleeing blinks, on the beat */
-  const rim = you ? (lit ? '#f0d296' : SIDE_RIM.you) : (lit ? '#f07a5e' : SIDE_RIM.them);
-  faceLay(c0, r0, k, 1, 1, FACE.ink); faceLay(c0, r0, k, 1, 0, FACE.ink); faceLay(c0, r0, k, 0, 0, skin);   /* its ink round it and a cell under it, so it reads on sand and on asphalt */
-  /* THE SCREEN: its frame in his side's colour, then the bars, in device pixels */
-  const sx0 = c0 + FACE.bx0 * k, sw = (FACE.bx1 - FACE.bx0 + 1) * k, sy0 = r0 + FACE.top * k, sh = FACE.data * k;
-  mkCell(sx0 - 1, sy0 - 1, sw + 2, sh + 2, rim);
-  const wind = windOf(v), am = Math.max(1, v.armBMax + v.armHMax), ar = v.armB + v.armH, hs = healShown(v, now);   /* BESTIARY 5: a heal fills its bar on the beat */
-  const B = v._faceBox || (v._faceBox = { bars: [] }), L = B.bars, n = wind ? 3 : 2;   /* kept on him and written over each frame: nothing new a frame (rule 512) */
+  const u = MKU, D = DPR, c0 = mc(X) - Math.floor(FACE.w * k / 2), r0 = mc(Y - h + 1) - 1 - (FACE.h + 1) * k;   /* its outline's foot two cells over the top of his box, as the strip sat: over his painted head, never on it */
+  const wind = windOf(v), n = wind ? 3 : 2, S = faceShape(state, n, fr), ku = k * u;
+  cxDraw(facePic(state + ':' + fr, ku), 0, 0, (FACE.w + 2) * ku, (FACE.h + 2) * ku, (c0 - k) * u, (r0 - k) * u, (FACE.w + 2) * ku, (FACE.h + 2) * ku);   /* the bone, the brows, the eyes */
+  /* THE BARS: the face's lower half, edge to edge, in device pixels; the bone between the rows is the face's own */
+  const sx0 = c0, sw = FACE.w * k, sy0 = r0 + FACE.top * k, sh = FACE.data * k;
+  const am = Math.max(1, v.armBMax + v.armHMax), ar = v.armB + v.armH, hs = healShown(v, now);   /* BESTIARY 5: a heal fills its bar on the beat */
+  const B = v._faceBox || (v._faceBox = { bars: [] }), L = B.bars, RW = FACE_ROWS[n];   /* kept on him and written over each frame: nothing new a frame (rule 512) */
   while (L.length < n) L.push({}); L.length = n;
-  const ix = sx0 * u, iw = sw * u, rowsD = Math.floor(sh / n) * u, iy = sy0 * u;
+  const ix = sx0 * u, iw = sw * u, iy = sy0 * u, rowY = function (i) { return iy + RW[i][0] * ku; }, rowH = function (i) { return RW[i][1] * ku; };
   let i = 0, Sb = null;
   if (wind) {   /* THE WIND OVER HIS MEN'S HEADS (FIGHT SCREEN 9): his men's stamina, the top row: blue, amber when it will not pay his blow, the track dark red when none is left */
-    Sb = faceBar(L[i], 'stamina', wind.of, wind.left, wind.winded ? WIND.winded : WIND.ink, wind.left <= 0 ? WIND.spent : null, ix, iy, iw, rowsD, D); i++;
+    Sb = faceBar(L[i], 'stamina', wind.of, wind.left, wind.winded ? WIND.winded : WIND.ink, wind.left <= 0 ? WIND.spent : null, ix, rowY(i), iw, rowH(i), D); i++;
     /* the first tap on a man of theirs: the part of his wind the blow will take blinks on the beat, as the target's bars do */
     const cost = UI.pend && UI.pend.target && FIGHT.current() === v && crewControlled(v) ? FIGHT.strikeCost(v, UI.pend.sweep).fat : 0, costD = cost > 0 ? Math.min(Sb.fillD, Math.max(1, Math.round(iw * cost / wind.of))) : 0;
     if (costD > 0) { cx.fillStyle = beatPh(now) < BLINK_ON ? '#f2ead8' : '#5c5040'; cx.fillRect(ix + Sb.fillD - costD, Sb.yD, costD, Sb.hD); }
     const W = v._wind || (v._wind = {});   /* what was drawn, for the gates */
-    W.left = wind.left; W.of = wind.of; W.winded = wind.winded; W.w = Sb.fill; W.cost = costD / D; W.x = ix / D; W.y = Sb.y; W.bw = iw / D; W.wD = Sb.fillD; W.costD = costD; W.bwD = iw; W.at = now;
+    W.left = wind.left; W.of = wind.of; W.winded = wind.winded; W.w = Sb.fill; W.cost = costD / D; W.x = ix / D; W.y = Sb.y; W.bw = iw / D; W.wD = Sb.fillD; W.costD = costD; W.bwD = iw; W.inkYD = Sb.inkY; W.yD = Sb.yD; W.hD = Sb.hD; W.at = now;
   }
-  const A = faceBar(L[i], 'armour', am, ar, FACE_BAR.armour, null, ix, iy + rowsD * i, iw, rowsD, D); i++;
-  const hpH = sh * u - rowsD * i, Hb = faceBar(L[i], 'health', v.hpMax, Math.max(0, hs ? hs.hp : v.hp), you ? FACE_BAR.hp.you : FACE_BAR.hp.them, null, ix, iy + rowsD * i, iw, hpH, D);
+  const A = faceBar(L[i], 'armour', am, ar, FACE_BAR.armour, null, ix, rowY(i), iw, rowH(i), D); i++;
+  const Hb = faceBar(L[i], 'health', v.hpMax, Math.max(0, hs ? hs.hp : v.hp), you ? FACE_BAR.hp.you : FACE_BAR.hp.them, null, ix, rowY(i), iw, rowH(i), D, true);   /* a living man's health row never reads empty */
   if (hs && hs.hp > hs.from) { const a = Math.round(iw * hs.from / v.hpMax); cx.fillStyle = HEAL_GREEN; cx.fillRect(ix + a, Hb.yD, Math.max(1, Hb.fillD - a), Hb.hD); }   /* the part that came back, lit green */
   B.xD = ix; B.wD = iw; B.armour = A; B.health = Hb; B.stamina = Sb;
   B.chip = chipOn(v, B, now);   /* THE PUNCH: what the blow took stays bright on his bars, then drains (the damage tick) */
@@ -14117,14 +14170,14 @@ function drawFace(v, X, Y, h, now, you, lit) {
     cx.fillStyle = beatPh(now) < BLINK_ON ? '#f2ead8' : '#5c5040';
     faceSeg(ix, iw, (ar - ta) / am, ta / am, A); faceSeg(ix, iw, (v.hp - th2) / v.hpMax, th2 / v.hpMax, Hb);
   }
-  /* THE MOUTH, cut through the bars, and the eyes over them */
-  for (let j = 0; j < S.mouth.length; j++) mkCell(c0 + S.mouth[j][0] * k, r0 + S.mouth[j][1] * k, k, k, NERVE_FEATURE);
-  for (let j = 0; j < S.eyes.length; j++) mkCell(c0 + S.eyes[j][0] * k, r0 + S.eyes[j][1] * k, k, k, NERVE_FEATURE);
+  /* THE MOUTH, cut through the bars in the ink, a line never a hole; then the outline over all of it, so its corners are the face's */
+  const MR = S.mouthRuns; cx.fillStyle = FACE.ink; for (let j = 0; j < MR.length; j++) cx.fillRect((c0 + MR[j][0] * k) * u, (r0 + MR[j][1] * k) * u, MR[j][2] * ku, ku);
+  cxDraw(facePic('out', ku), 0, 0, (FACE.w + 2) * ku, (FACE.h + 2) * ku, (c0 - k) * u, (r0 - k) * u, (FACE.w + 2) * ku, (FACE.h + 2) * ku);
   mkOff();
   const cell = u / D;
-  B.x = (c0 - 1) * cell; B.y = (r0 - 1) * cell; B.w = (FACE.w * k + 2) * cell; B.h = (FACE.h * k + 2) * cell; B.top = B.y; B.ix = c0 * cell; B.iy = r0 * cell; B.cell = k * cell; B.k = k; B.rim = cell; B.snap = snap; B.lit = !!lit;
-  B.head = Y - h; B.n = n; B.face = state; B.skin = skin; B.featInk = NERVE_FEATURE; B.rimInk = rim; B.at = now;   /* the whole face as drawn, css px, for the gates (its features: faceShape(face), a face pixel each) */
-  const P = v._bar || (v._bar = {}); P.x = (sx0 - 1 + Math.max(1, k)) * cell; P.y = (sy0 - 1) * cell; P.lit = !!lit; P.at = now;   /* a point on the screen's frame, his side's colour (WHO IS MINE AT A GLANCE), for the gates */
+  B.x = (c0 - k) * cell; B.y = (r0 - k) * cell; B.w = (FACE.w + 2) * k * cell; B.h = (FACE.h + 2) * k * cell; B.top = B.y; B.ix = c0 * cell; B.iy = r0 * cell; B.cell = k * cell; B.k = k; B.rim = k * cell; B.snap = snap; B.lit = !!lit;
+  B.head = Y - h; B.n = n; B.face = state; B.fr = fr; B.skin = FACE.skin; B.featInk = FACE.ink; B.whiteInk = FACE.white; B.at = now;   /* the whole face as drawn, css px, for the gates (its features: faceShape(face, n, fr), a face pixel each) */
+  const P = v._bar || (v._bar = {}); P.x = (Hb.xD + .01) / D - .5; P.y = (Hb.inkY + Math.floor((Hb.hD - (Hb.inkY - Hb.yD)) / 2) + .01) / D - .5; P.ink = Hb.ink; P.lit = !!lit; P.at = now;   /* WHO IS MINE AT A GLANCE: a point at the start of his health row, green his, red theirs, for the gates */
   if (nm) { const N = v._nerve || (v._nerve = {}); N.state = v.morale; N.x = B.ix; N.y = B.iy; N.at = now; N.k = k; N.snap = snap; N.face = true; }
   return B;
 }
@@ -14133,7 +14186,8 @@ function faceSeg(ix, iw, from, len, b) { const a = Math.round(ix + iw * from), e
 /* THE NERVE ON THE CARD (FIGHT SCREEN 9, FIGHT SCREEN 8's NEXT (1)): the same mark, pinned to the photo of the man on the card (the
    laptop's and the phone's, which reads it off this one), so the man he is looking at says his nerve where he looks for his blood.
    A picture made once a state from NERVE_MARK's own cells (the board's ink a cell under it, the flag's rim a cell left); the word for
-   a reader in its label */
+   a reader in its label. FIGHT SCREEN 15 (rule 605(l)): its bone is the face's one neutral tone, never the nerve's colour; its eyes
+   and mouth say it */
 const NERVE_SAYS = { Confident: 'confident: his nerve is up', Steady: 'steady: his nerve holds', Wavering: 'wavering: his nerve is slipping', Breaking: 'breaking: about to run', Fleeing: 'fleeing: he is running' };   /* draft:true */
 const NERVE_URL = {};
 function nerveUrl(state) {
@@ -14141,7 +14195,7 @@ function nerveUrl(state) {
   const m = NERVE_MARK[state]; if (!m) return '';
   const w = m.rows[0].length + 1, h = m.rows.length + 1, cellsAt = function (dx, dy, ch) { let d = ''; m.rows.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (ch ? row[i] === ch : row[i] !== '.') d += 'M' + (i + 1 + dx) + ' ' + (j + dy) + 'h1v1h-1z'; }); return d; };
   const svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " + w + ' ' + h + "' shape-rendering='crispEdges'><path d='" + cellsAt(0, 1) + "' fill='#0d0a07'/>"
-    + (m.rim ? "<path d='" + cellsAt(-1, 0) + "' fill='" + m.rim + "'/>" : '') + "<path d='" + cellsAt(0, 0, '#') + "' fill='" + m.ink + "'/><path d='" + cellsAt(0, 0, 'x') + "' fill='" + NERVE_FEATURE + "'/></svg>";   /* __THE_NERVE_MATTERS__: the face's features */
+    + (m.rim ? "<path d='" + cellsAt(-1, 0) + "' fill='" + m.rim + "'/>" : '') + "<path d='" + cellsAt(0, 0, '#') + "' fill='" + FACE.skin + "'/><path d='" + cellsAt(0, 0, 'x') + "' fill='" + NERVE_FEATURE + "'/></svg>";   /* __THE_NERVE_MATTERS__: the face's features */
   return (NERVE_URL[state] = 'data:image/svg+xml,' + encodeURIComponent(svg));
 }
 function coverOn(v) {

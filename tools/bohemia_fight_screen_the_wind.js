@@ -42,7 +42,8 @@ const SIX = ['YOU', 'DESI', 'RAUL', 'LUPE', 'CHUY', 'TEO'].map((n, i) => ({ back
     return FIGHT.S.units.filter(v => FIGHT.onField(v)).map(v => { const b = v._bar && now - v._bar.at < 400, w = v._wind && now - v._wind.at < 400 ? v._wind : null, fm = FIGHT.fatMax(v);
       return { id: v.id, name: v.name, side: v.side, staff: !!v.staff, fat: Math.round(v.fat), fatMax: fm, wantLeft: Math.max(0, fm - v.fat), wantWinded: FIGHT.winded(v), bars: !!b,
         wind: w ? { left: w.left, of: w.of, winded: w.winded, w: w.w, cost: w.cost, x: w.x, y: w.y, wD: w.wD, bwD: w.bwD, costD: w.costD } : null,
-        ink: w ? (w.w > 0 ? at(w.x + Math.max(0, Math.min(w.w - 1, w.w - w.cost - 1)) / 2, w.y) : at(w.x + 4, w.y)) : null,
+        ink: w ? (w.w > 0 ? (() => { const x = w.x + Math.max(0, Math.min(w.w - 1, w.w - w.cost - 1)) / 2; if (w.inkYD === undefined) return at(x, w.y);
+          for (let yy = w.inkYD; yy < w.yD + w.hD - 1; yy++) { const p = at(x, (yy + .01) / DPR); if (p && p[0] + p[1] + p[2] > 60) return p; } return at(x, (w.inkYD + .01) / DPR); })() : at(w.x + 4, w.y)) : null,   /* FIGHT SCREEN 15: the row's top line is its light, the mouth may cross it: the first plain line the mouth leaves */
         bw: w ? w.bwD : null, rimTop: b && v._faceBox ? v._faceBox.top : null }; }); });   /* FIGHT SCREEN 14 (rule 605(h)): the stamina row of the face's screen, in device pixels, read on its first row (the dead part's scan lines start under it); the face's top */
   if (PART === 'staged') {
     for (let i = 0; i < 160; i++) { if (await d.page.evaluate(() => { const u = FIGHT.current(); return !!u && crewControlled(u) && !UI.anim.length && !FIGHT.S.over; })) break; await d.page.waitForTimeout(250); }

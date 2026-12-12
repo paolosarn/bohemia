@@ -135,7 +135,7 @@ const red = t => /^rgba\(208, 48, 32/.test(t), green = t => /^rgba\(46, 160, 67/
       men.forEach(v => { const b = v._bar, side = v.side === 'you' ? 'you' : 'them'; out[side][1]++;
         if (!b || now - b.at > 500) { out.bad.push(v.name + ' no bars'); return; }
         const px = g.getImageData(Math.floor((b.x + .5) * DPR), Math.floor((b.y + .5) * DPR), 1, 1).data;
-        const want = side === 'you' ? (b.lit ? '#f0d296' : SIDE_RIM.you) : (b.lit ? '#f07a5e' : SIDE_RIM.them);
+        const want = typeof FACE_BAR !== 'undefined' && b.ink ? (side === 'you' ? FACE_BAR.hp.you : FACE_BAR.hp.them) : side === 'you' ? (b.lit ? '#f0d296' : SIDE_RIM.you) : (b.lit ? '#f07a5e' : SIDE_RIM.them);   /* RE-AIMED 12/12 by FIGHT SCREEN 15 (rule 605(l): nothing on the face coloured but its bars): his face's health row green, theirs red, read at its start */
         if (near(px, want)) out[side][0]++; else out.bad.push(v.name + ' rgb(' + px[0] + ',' + px[1] + ',' + px[2] + ') not ' + want); });
       /* the strip: the band at the foot of each face */
       const faces = Array.from(document.querySelectorAll('#order canvas')), line = FIGHT.S.order.slice(FIGHT.S.idx).map(FIGHT.byId).filter(FIGHT.onField).slice(0, 9);
@@ -144,7 +144,7 @@ const red = t => /^rgba\(208, 48, 32/.test(t), green = t => /^rgba\(46, 160, 67/
       out.sides = line.map(v => v.side[0]).join('');
       return out; });
     leg(r.you[1] > 0 && r.them[1] > 0 && r.you[0] === r.you[1] && r.them[0] === r.them[1] && r.strip.length && r.strip.every(Boolean),
-      (prof === 'phone_portrait' ? '*** ITEM 17: WHO IS MINE AT A GLANCE: EVERY MAN WEARS HIS BARS, GOLD-RIMMED HIS, RUST-RIMMED THEIRS; THE STRIP\'S FACES THE SAME ***' : '  the same on a computer'),
+      (prof === 'phone_portrait' ? '*** ITEM 17: WHO IS MINE AT A GLANCE: EVERY MAN WEARS HIS FACE, ITS HEALTH ROW GREEN HIS, RED THEIRS; THE STRIP\'S FACES GOLD AND RUST ***' : '  the same on a computer'),
       prof + ': his ' + r.you[0] + '/' + r.you[1] + ', theirs ' + r.them[0] + '/' + r.them[1] + ' read off the pixels; strip ' + r.sides + ' ' + r.strip.filter(Boolean).length + '/' + r.strip.length + (r.bad.length ? '; ' + r.bad.slice(0, 3).join(', ') : ''));
     errs.push.apply(errs, d.errs); await d.close();
   }

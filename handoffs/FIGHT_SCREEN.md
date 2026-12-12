@@ -5,6 +5,47 @@
 # the speaking cards) and the fight's opening line. NEVER EDITED BY THIS LANE: the boards, the hand-over from the map and AUTO (COMBAT
 # THREE's). UI THREE was told the fight's unit card; by rule 449 it is this lane's now.
 
+FIGHT SCREEN 15 (fight-screen-fifteen-01gkdyuttrc): 12/12 LATEST -- [finish face] BUILD 12/12p - THE FACE, FINISHED: THE EYES AND THE
+MOUTH TELL IT, BUILT, JUDGED BY EYE ON THE FIGHT PAGE ON HIS PHONE UPRIGHT AND SIDEWAYS, EVERY STATE, BOTH SIDES, HURT AND UNHURT, NOT YET
+IN HIS HANDS (VAMILY rule 605(l); Paolo 12/12 on 12/12d's face: 'This is not finished bro, I don't need to see the emoticon green, the
+face, the mouth and eyes tell the emotion, it's NOT DONE'). Ask row 1088.
+Record: records/BOHEMIA_FIGHT_SCREEN_FIFTEEN_THE_FACE_FINISHED_12_12_26.md. Sheet of faces (his screenshot beside it):
+records/target/FIGHT_SCREEN_FIFTEEN_THE_FACE_FINISHED_12_12.webp; the board: records/target/FIGHT_SCREEN_FIFTEEN_THE_BOARD_ON_HIS_PHONE_12_12.webp.
+(1) MEASURED BEFORE (12/12d): 10 x 11 face pixels at two points each (no room for a brow); the skin in the nerve's colour and flashing
+    on the beat; an inset screen framed gold or rust; stamina blue 41 from the armour's steel; the empty part so dark a mouth over it
+    vanished; a doubled ink edge bottom-right.
+(2) BUILT (slices/BOHEMIA_FIGHT.html, the FACE block beside NERVE_MARK: FACE, FACE_ROWS, FACE_EYES, FACE_MOUTH, FACE_BAR, faceIn,
+    faceRuns, faceShape(state, n, fr), facePic, faceK, faceDim, barsTop, faceRise, faceBar, drawFace, faceSeg): 20 x 23 face pixels at
+    ONE point each on his phone (22 x 25 pt; two from a 98 pt man, three from 147; the pop doubles it for a beat); ONE bone #8f897b on
+    every man, never the mood's colour; the mood in FACE_EYES (brows, eyes, whites; a second picture on the beat for Wavering,
+    Breaking, Fleeing) and FACE_MOUTH (a line, never a hole, its flat runs inside a row, one set for three rows and one for two); the
+    bars edge to edge in the lower half with a bone line between rows, lit top, shaded foot, empty part 55% with faint scan lines;
+    stamina #5a8cc8 (WIND.ink), armour #c3c9cd, health #7fae58 his, #c8503a theirs; no side frame (who is mine: green or red health,
+    three rows or two); the outline is the shape grown one pixel, drawn LAST (clean round corners, nothing spills). The bone, brows
+    and eyes are one cached picture a state, beat and size; the outline another. The card's small nerve face (nerveUrl) wears the
+    bone too. v._faceBox adds fr, whiteInk; v._wind adds inkYD, yD, hD (the row's top line is its light); v._bar is now a point at
+    the start of his HEALTH row (P.ink), not the old frame.
+(3) TOOLS: tools/bohemia_fight_screen_the_face.js reads the whites, the bone at the brow and cheeks, the bone line between rows, every
+    state's shapes (F.shapes) and inks (F.inks); MOOD_PLANT; cells read a hair left of their middle (at one device pixel a face pixel
+    the middle rounds into the next). NEW tools/bohemia_fight_screen_the_face_sheet.js <out.png> [--page] [--his]: the sheet.
+GATES ON THE LAST TREE: THE FACE, AND NO WORDS ON THE BOARD 16/0 (M1 no mood colour, M2 the eyes and mouth tell it, R1 the bars read as
+bars, new; F7's pulse is the eyes' beat; F4 allows one face pixel where the mouth's line sits on a fill's edge; three plants red);
+THE FIGHT CAMERA HOLDS STILL 22/0 (faceRise is the new face's height), THE WIND OVER HIS MEN'S HEADS 7/0 (re-aimed), A MAN'S NERVE OVER
+HIM 7/0, THE NERVE MATTERS 10/0, THE HEALER IS MET 14/0, THE WAY IN IS CLEAR 5/0, THE PC PLAYTEST: THE FIGHT 25/2 (item 17 re-aimed and
+green on the phone and the computer; the two roof-words legs red the same on main, FIGHT SCREEN 14 measured), DEMO BUILD 25/0, PAGES
+PUBLISH 31/0. The real demo's road fight on his phone: every face drawn (6 of 6, every mouth seen), the card's small face in bone.
+RE-AIMED: THE WIND OVER HIS MEN'S HEADS (the new blue; the colour read on the row's first plain line the mouth leaves); THE PC PLAYTEST
+item 17 WHO IS MINE (his face's health row green, theirs red, read at its start; the strip's gold and rust unchanged).
+LESSONS: (a) a flat mouth laid on the line between two rows reads as the line, not a mouth: lay it inside a row; (b) at one device
+pixel a face pixel a probe at a cell's middle rounds into the next cell: read a hair left; (c) draw the outline last and nothing that
+paints a bar ever needs clipping to the corners.
+NEXT: (a) his eyes on it (rule 441(b)); a second rejection of the face ends the badge (STOP PRODUCING). (b) sideways, the hint line
+('Tap a chalk tile to walk.') can sit over a face at the top of the glass, and the top strip's see-through backing dims one: move the
+line off the faces' band or drop it once he has walked. (c) FIGHT SCREEN 14's NEXT (b) stands (the bottom bar's ground).
+[bb Battle Brothers shows a man's morale as its own small icon over him, a different picture for each state; ours draws the state into
+the one face's eyes and mouth]
+[analog horror: a test card's face is a grey card with the signal bars across it; the expression is drawn, never tinted]
+
 FIGHT SCREEN 14 (fight-screen-fourteen-01gkdyuvgo): 12/12 LATEST -- [the face] [no words] [says less] BUILD 12/12d - THE LITTLE FACE, NO
 WORDS ON THE BOARD, BUILT, SEEN IN REAL PICTURES OF THE FIGHT PAGE AND THE DEMO'S ROAD FIGHT, UPRIGHT AND SIDEWAYS, NOT YET IN HIS HANDS
 (VAMILY rule 605(h)(i)(k) with 607; Paolo 12/12, after 12/11e was reverted: 'have there be 2-3 rows of the data colors in there and have

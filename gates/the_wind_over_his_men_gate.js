@@ -18,6 +18,8 @@
    health); W1 and W2 read its width and the blow's price in device pixels as drawn (v._wind.wD, bwD, costD) and its colour on the row's
    first line (the dead part's scan lines start under it), the muted WIND inks; W3 the face's top for the plate's foot (the name tag is
    off the board, rule 605(i), so it is read only when it shows).
+   RE-AIMED 12/12 by FIGHT SCREEN 15 (rule 605(l), the face finished): the row's blue is #5a8cc8 (12/12d's sat beside the armour's steel);
+   the row's top line is its light now, so the colour is read on its first plain line the mouth does not cross (v._wind.inkYD).
    Run: node gates/the_wind_over_his_men_gate.js      (about 2 minutes)
    ========================================================================== */
 'use strict';
@@ -30,7 +32,7 @@ const run = (tag, args, env) => new Promise((res) => { const out = path.join(TMP
   const c = spawn('node', [path.join(ROOT, 'tools/bohemia_fight_screen_the_wind.js')].concat(args, [out]), { env: Object.assign({}, process.env, env || {}), stdio: 'ignore' });
   const t = setTimeout(() => { try { c.kill('SIGKILL'); } catch (e) {} }, 300000);
   c.on('exit', () => { clearTimeout(t); let W = null; try { W = JSON.parse(fs.readFileSync(path.join(out, 'wind.json'), 'utf8')); } catch (e) {} res(W); }); });
-const INK = { ink: [108, 147, 186], winded: [201, 148, 64], spent: [74, 20, 14] };   /* FIGHT SCREEN 14: the face's muted screen (WIND) */
+const INK = { ink: [90, 140, 200], winded: [201, 148, 64], spent: [74, 20, 14] };   /* FIGHT SCREEN 14: the face's muted screen (WIND); FIGHT SCREEN 15: a blue never the armour's steel */
 const near = (a, b) => !!a && a.every((x, i) => Math.abs(x - b[i]) <= 8);
 const want = (m) => m.wantLeft <= 0 ? 'spent' : m.wantWinded ? 'winded' : 'ink';
 const W1man = (m) => { if (!m.bars) return true; if (m.side !== 'you') return m.wind === null;
