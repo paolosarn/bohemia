@@ -224,3 +224,4 @@ Newest first.
 - 2026-12-12 | ASK | GROK_ASK_58_CIV5_IDEOLOGIES_TOURISM_CULTURE_2026_12_12.md | Civ V ideologies tourism culture
 - 2026-12-12 | ASK | GROK_ASK_59_CIV5_GOLD_ECONOMY_SOCIAL_POLICIES_2026_12_12.md | Civ V gold economy social policies
 - 2026-12-12 | ASK | GROK_ASK_60_CIV5_RELIGION_CITY_STATES_2026_12_12.md | Civ V religion city-states
+- 2026-12-12 | ASK | GROK_ASK_61_CIV5_BUILDINGS_WONDERS_2026_12_12.md | Civ V buildings wonders
