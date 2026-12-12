@@ -1128,3 +1128,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1095 | 'the city itself can look better, more organized, less AI sloppy... freeways like freeways with shadows underneath, overpasses and underpasses... tired of the colored outline of the settlements... buildings with that settlement's color... run better and look better' | 622 | CITY | IN FLIGHT (CITY ONE) |
 | 1096 | 'This was for the cook. Why can't you come up with witty morbid shit for the rest of the bosses' | 623(a) | BOSSES SEVEN (lines written by the coordinator, boss_lines.json) | QUEUED |
 | 1097 | 'Why am I even killing these bosses, what do I benefit, for me and my settlement' | 623(b) | BOSSES SEVEN | QUEUED |
+| 1098 | 'Do you see how ugly and cluttered and tight even my own crew's screen is... I don't know if I want to see their helmets anymore... the top of their helmets for some of the portraits, but not their full face' | 624 | ROSTER ONE | QUEUED |
