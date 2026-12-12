@@ -1,0 +1,50 @@
+{
+ "tag": "before",
+ "profile": "phone_portrait",
+ "planted": [
+  68,
+  26
+ ],
+ "fell": [
+  {
+   "n": "THE POT",
+   "fallen": true
+  }
+ ],
+ "spot": [
+  76,
+  15
+ ],
+ "band": {
+  "vbExists": true,
+  "shown": true,
+  "text": "COOK: HEAL YOUR MEN"
+ },
+ "verbHere": {
+  "id": "cook",
+  "word": "COOK",
+  "button": "COOK: HEAL YOUR MEN",
+  "tip": "Your men eat hot and heal like a night's sleep. Once a day, anywhere outside a town.",
+  "off": false,
+  "why": null,
+  "from": "THE POT",
+  "draft": true
+ },
+ "home": [
+  {
+   "id": "prize:cook",
+   "kind": "prize",
+   "name": "HIS POT",
+   "lot": 11,
+   "does": null
+  }
+ ],
+ "sheet": {
+  "key": "h11",
+  "name": "HIS POT",
+  "kind": "prize",
+  "line": "HIS POT, from THE POT. It feeds one person who lives here, a battery off every night's bill.",
+  "cool": null
+ },
+ "errs": []
+}
