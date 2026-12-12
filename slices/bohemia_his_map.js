@@ -417,6 +417,10 @@
   function plate(gx, t, sx, sy, col, bg) {
     gx.font = font(scale() === 3 ? 11 : 9); gx.textAlign = 'center'; gx.textBaseline = 'alphabetic';
     var w = gx.measureText(t).width + 6, h = scale() === 3 ? 13 : 11;
+    /* WORLD THIRTY-TWO 12/12 (__THE_MAP_SAYS_LESS__, rule 608(a)): a mark off the glass has no plate cut by the glass's edge; one on the
+       glass has its whole plate on it (slices/bohemia_map_says_less.js glassFit) */
+    var ML = root.BohemiaMapLess && root.BohemiaMapLess.on ? root.BohemiaMapLess : null;
+    if (ML) { var fx = ML.glassFit(sx - w / 2, sy, w, h, sx, sy); if (fx == null) { gx.textAlign = 'start'; return null; } sx = fx + w / 2; }
     gx.fillStyle = bg || 'rgba(14,11,8,0.82)'; gx.fillRect(Math.round(sx - w / 2), Math.round(sy), Math.round(w), h);
     gx.fillStyle = col || PAL.w; gx.fillText(t, Math.round(sx), Math.round(sy + h - 3));
     gx.textAlign = 'start';
@@ -698,7 +702,10 @@
       var p = ground(o.x, o.y, ox, oy);
       /* his own body stands over the town he is in: the mark steps aside, never under him */
       if (you && Math.abs(p.sx - you.sx) < 34 && p.sy - you.sy > -90 && p.sy - you.sy < 40) p = { sx: p.sx + (p.sx >= you.sx ? 44 : -44), sy: p.sy };
-      if (!onGlass(p, 0)) { if (o.rank === 1) { edgeSell(gx, p, o); drawn.push({ name: o.name, edge: true, rank: 1 }); } return; }
+      /* WORLD THIRTY-TWO 12/12 (__THE_MAP_SAYS_LESS__, VAMILY rule 608(a): 'way too much text on screen showing me the offscreen map
+         locations'): a town off the glass has no mark at the glass's edge (was: the best one's battery and 'BEST 40 PRIMM' pinned there);
+         he pulls out to see the valley's prices, the way the rest of the map is read */
+      if (!onGlass(p, 0)) { drawn.push({ name: o.name, off: true }); return; }
       if (o.unknown) { blit(gx, 'ask', p.sx, p.sy - 30); drawn.push({ name: o.name, unknown: true }); return; }
       var fade = Math.max(0.35, 1 - o.age / 30), big = 0.6 + 0.8 * (top > 0 ? o.v / top : 0);   /* a month and it is a rumour */
       var c = glyph('battery', Math.max(2, Math.round(scale() * big + 0.4)));
@@ -712,15 +719,6 @@
     plate(gx, 'WHERE ' + goodName(SELL.good) + ' SELLS', A ? (A.x0 + A.x1) / 2 : CVW / 2, (A ? A.y0 : 0) + 8, PAL.y);
     LAST.drew.sell = drawn;
   }
-  function edgeSell(gx, p, o) {
-    var A = null; try { A = typeof root.mapOpenArea === 'function' ? root.mapOpenArea() : null; } catch (e) {}
-    var x0 = A ? A.x0 : 0, y0 = A ? A.y0 : 0, x1 = A ? A.x1 : CVW, y1 = A ? A.y1 : CVH, cx = A ? A.cx : CVW / 2, cy = A ? A.cy : CVH / 2;
-    var dx = p.sx - cx, dy = p.sy - cy;
-    var tx = dx > 0 ? (x1 - 40 - cx) / dx : dx < 0 ? (x0 + 40 - cx) / dx : 1e9, ty = dy > 0 ? (y1 - 40 - cy) / dy : dy < 0 ? (y0 + 50 - cy) / dy : 1e9;
-    var t = Math.max(0, Math.min(tx, ty)), ex = cx + dx * t, ey = cy + dy * t;
-    blit(gx, 'battery', ex, ey); plate(gx, 'BEST ' + o.v + ' ' + String(o.name).toUpperCase(), ex, ey + 1, PAL.y);
-  }
-
   /* ================= THE FINGER: hold to pin ================= */
   var HOLD = null, FINGERS = {};
   function toCanvas(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * CVW / r.width, y: (e.clientY - r.top) * CVH / r.height }; }

@@ -255,7 +255,9 @@
       g.restore();
     }
     var box = { x: q.sx - 10 * u, y: fy - 14 * u, w: 20 * u, h: 16 * u };
-    if (WB.homeSel === h.id || TW >= 14) {   /* its name, through the map's own plates (a name never covers another: __NO_NAME_COVERS_ANOTHER__) */
+    /* WORLD THIRTY-TWO 12/12 (__THE_MAP_SAYS_LESS__, VAMILY rule 608(c), Battle Brothers first: a camp or a lair carries no words on its
+       map; pointing at it says what it is): its name only once he taps it (was: every home named from TW 14, 'THE LONG TABLE · THE FLOCK') */
+    if (WB.homeSel === h.id) {   /* its name, through the map's own plates (a name never covers another: __NO_NAME_COVERS_ANOTHER__) */
       var who = h.kind === 'beasts' ? kindWord({ kind: 'beasts', fac: h.fac, id: '' }, 2) : (K(h.kind).names || h.kind);
       var pb = plate(fill(Wd('home_plate'), { name: h.name, kind: String(who).toUpperCase() }), q.sx, fy - 14 * u, h.kind === 'beasts' ? '#ff8f7a' : '#efe6d2');
       if (pb) box = { x: Math.min(box.x, pb.x), y: pb.y, w: Math.max(box.w, pb.w), h: box.y + box.h - pb.y };
@@ -275,7 +277,7 @@
     var fy = q.sy + TH / 2 + 2, ok = typeof mapWagonPart === 'function' && mapWagonPart({ load: 'gear' }, 'SW', q.sx, fy, 'back');
     if (ok) mapWagonPart({ load: 'gear' }, 'SW', q.sx, fy, 'front');
     else { g.fillStyle = '#6b3b22'; g.fillRect(Math.round(q.sx - 8 * kp), Math.round(fy - 8 * kp), 16 * kp, 7 * kp); }
-    var pb = plate(Wd('cart_name'), q.sx, fy - 22 * kp, '#9fe08a'), py = pb ? pb.y : fy - 34 * kp;
+    var py = fy - 34 * kp;   /* __THE_MAP_SAYS_LESS__ (rule 608(c)): the cart is its own mark, no 'THEIR CART' over it; a tap takes it */
     return { x: q.sx - 18 * kp, y: py, w: 36 * kp, h: fy - py + 4 };
   }
 

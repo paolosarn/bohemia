@@ -70,14 +70,14 @@ async function pageRun() {
         const t = W.document.querySelector('#sheet .talk, #sheet .say, #sheet [class*="speak"]'), hallLine = t ? t.textContent : '';
         const h = W.__TOWN_CLOCK_HERE(); loopClose(); const d0 = loopDay(), say = n => n - d0 <= 1 ? 'tomorrow' : 'on day ' + n;
         const want = { men: say(C.next(F, 'men', nm, d0)), stock: say(C.next(F, 'stock', nm, d0)) }, wantMen = h.menMult && h.menMult.none ? 0 : Math.round((C.menRoll ? C.menRoll(F, h.tier, h.attached | 0, nm, h.day) : C.men(F, h.tier, 0)) * (h.menMult ? h.menMult.men : 1));   /* RE-AIMED by WORLD 24 12/4 (rule 504(a), the record s2): a town with places working beside it rolls its men between the size's and one more each (BohemiaTownClock.menRoll); with none it is the size's, as before */
-        const p0 = townPlateText(nm), nx = C.next(F, 'men', nm, d0); DAY.day = nx; const p1 = townPlateText(nm), ns = townNewSince(nm);
+        const p0 = townPlateText(nm), nx = C.next(F, 'men', nm, d0); DAY.day = nx; const p1 = townPlateText(nm), ns = townNewSince(nm), mk = townPlateNews(nm), mw = window.BohemiaMapLess ? BohemiaMapLess.words(nm, mk) : '';   /* RE-AIMED by WORLD THIRTY-TWO 12/12 (rule 608(b)): the plate is the name, the news one mark a tap says */
         BohemiaHisMap.menu([b.x | 0, b.y | 0], 200, 300); const el = document.querySelector('#hismapmenu [data-k="clock"]'), line = el ? el.textContent : null; BohemiaHisMap.close(); DAY.day = d0;
-        out.push({ nm, tier: h.tier, men: h.men, wantMen, say: h.say, want, p0, p1, ns, line, hallLine }); }
+        out.push({ nm, tier: h.tier, men: h.men, wantMen, say: h.say, want, p0, p1, ns, mk, mw, line, hallLine }); }
       return out; });
     ok('P1 a town walked into: ' + r.map(x => x.nm + ' (' + x.tier + ') ' + x.men + ' men (the clock\'s ' + x.wantMen + '), the hall says next men ' + x.say.men + ', the shops new stock ' + x.say.stock + '; the hall\'s keeper: "' + x.hallLine.replace(/^[A-Z ,]+(?=[A-Z][a-z])/, '') + '"').join('; '),
        r.length === 2 && r.every(x => x.men === x.wantMen && x.say.men === x.want.men && x.say.stock === x.want.stock && x.hallLine.indexOf(x.want.men + '.') >= 0));
-    ok('P2 the map: the plate ' + r.map(x => '"' + x.p0 + '" then, on the day the men come, "' + x.p1 + '"; a held finger: "' + x.line + '"').join('; '),
-       r.every(x => x.p0 === x.nm.toUpperCase() && x.ns.indexOf('men') >= 0 && /NEW MEN/.test(x.p1) && x.line && /NEW MEN IN/.test(x.line) && /NEW STOCK/.test(x.line)));
+    ok('P2 the map (RE-AIMED 12/12 by rule 608(b)): the plate ' + r.map(x => '"' + x.p0 + '" then, on the day the men come, "' + x.p1 + '" with its one mark ' + JSON.stringify(x.mk) + ', a tap on it: "' + x.mw + '"; a held finger: "' + x.line + '"').join('; '),
+       r.every(x => x.p0 === x.nm.toUpperCase() && x.p1 === x.nm.toUpperCase() && x.ns.indexOf('men') >= 0 && x.mk.indexOf('men') >= 0 && /NEW MEN/.test(x.mw) && x.line && /NEW MEN IN/.test(x.line) && /NEW STOCK/.test(x.line)));
     ok('P3 nothing threw', !errs.length, errs.slice(0, 2).join(' | '));
   } finally { await d.close(); }
 }

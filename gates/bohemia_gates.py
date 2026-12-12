@@ -8581,6 +8581,15 @@ GATES = [
      "a caravan never runs; the number in the one table, the words in data; on the demo: twelve killers of level 10 and three of the "
      "valley's bands walking at him on open ground: each turns before it reaches him, its plate KEEPING CLEAR OF YOU, the road line, his "
      "man's line when it is the band he chases; planted (the step count out) they walk to him; the recruits frighten nobody. about 2 min", True),
+    ('THE MAP SAYS LESS', ['node', 'gates/the_map_says_less_gate.js'],
+     "WORLD THIRTY-TWO gate, 12/12, rules 608 and 613 (Paolo: 'way too much text on screen showing me the offscreen map locations'; "
+     "'just say that altogether bro'; 'another button that can help us track all of these things'): on the demo upright and on its side, "
+     "every town walked into and day 9, at five zooms and five pans every word the map's glass draws lies wholly on the glass and no "
+     "town's plate stands for a town off it (planted, the module off: words cut by the edge in nearly every frame); no plate says NEW "
+     "MEN, NEW STOCK or NEW WORK, a town with news wears exactly one mark and a real tap on it says the news on the map's line without "
+     "walking him; the tracker is one button of 34 px or less under the top bar, clear of the phone, its list the ladder's next boss "
+     "with his men, the main quest's next step and his pins; a tap tracks (a ring on its ground, the needle turned), a second lets go; "
+     "at LARGEST the button is 1.3 times. about 4 min", True),
     ('THE WILD IS FULL OF BANDS', ['node', 'gates/the_wild_is_full_of_bands_gate.js'],
      "WORLD THIRTY-ONE gate, 12/11, rule 604 (Paolo: 'I never just see enemies roaming in the wild, like ever'), 589(c), 536: every "
      "hostile kind (road crews, water people, kids, heavies, keepers, the Mechanic, the Old Order, the Flock, the lairs' beasts) has camps "

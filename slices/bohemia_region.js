@@ -450,17 +450,23 @@
       var w = g.measureText(p.name).width + 8, ty = Math.round(n.foot - n.h - 10);
       /* a name never sits on another: nudged up a line at a time, three tries, else the place stands unnamed */
       var bx = Math.round(q.sx - w / 2), free = false;
+      /* WORLD THIRTY-TWO 12/12 (__THE_MAP_SAYS_LESS__, VAMILY rule 608(a)): a place off the glass has no name at the glass's edge (its
+         building was drawn from 60 px out and its name with it, cut by the edge); a place on the glass has its whole name on it, a job's
+         too (slices/bohemia_map_says_less.js glassFit) */
+      var ML = window.BohemiaMapLess && window.BohemiaMapLess.on ? window.BohemiaMapLess : null;
+      if (ML) { var fx = ML.glassFit(bx, ty - 10, w, 13, q.sx, n.foot - 4); if (fx == null) return; bx = Math.round(fx); }
       for (var tries = 0; tries < 4 && !free; tries++) {
         /* a name is 13 tall, from ty - 10 to ty + 3 (WORLD 10/25: the test let two overlap by up to 10, PRIMM under IVANPAH SOLAR) */
         free = boxes.every(function(b){ return bx + w <= b[0] || bx >= b[0] + b[2] || ty + 3 <= b[1] || ty - 10 >= b[1] + 13; })
           && (!window.mapNameFree || window.mapNameFree([bx, ty - 10, w, 13]));   /* RUN 10/26 (__NO_NAME_COVERS_ANOTHER__): never on a town's plate, his crew or the phone */
         if (!free) ty -= 14; }
       if (!free && !job) return;
+      if (ML && !ML.boxOn([bx, ty - 10, w, 13])) return;   /* __THE_MAP_SAYS_LESS__: stepped off the glass, it waits */
       boxes.push([bx, ty - 10, w, p.name]);
       try { if (window.mapNameTake) window.mapNameTake([bx, ty - 10, w, 13], p.name, 'place'); } catch(_e){}
       n.hit.plate = { x: bx, y: ty - 10, w: w, h: 13 };
       g.fillStyle = 'rgba(14,11,8,0.82)'; g.fillRect(bx, ty - 10, Math.round(w), 13);
-      g.fillStyle = job ? '#ffd27a' : '#e8dcc0'; g.fillText(p.name, Math.round(q.sx), ty);
+      g.fillStyle = job ? '#ffd27a' : '#e8dcc0'; g.fillText(p.name, Math.round(bx + w / 2), ty);   /* centred on its plate (slid inside the glass, 608(a)) */
       if (job) jobNamed++;
       named++;
     });

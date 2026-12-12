@@ -170,9 +170,15 @@
       else { for (var i5 = 0; i5 < 10; i5++) { px(x, u, i5 + 1, 3, (i5 >> 1) % 2 ? PAL.barHi : PAL.bar); px(x, u, i5 + 1, 4, PAL.sand); } px(x, u, 1, 5, PAL.char); px(x, u, 10, 5, PAL.char); }
     });
   }
+  /* WORLD THIRTY-TWO 12/12 (__THE_MAP_SAYS_LESS__, VAMILY rule 608(a)(c)): a camp, a lair, a legend, a road block names itself only up
+     close (Battle Brothers puts no words on its camps and ruins; was from a block 10 to 14 px, every zoom he plays at), and never from
+     off the glass (was from 60 px out, cut by the edge): slices/bohemia_map_says_less.js placeTW and glassFit */
+  function placeTW() { var M = root.BohemiaMapLess; return M && M.on && M.PLACE_TW ? M.PLACE_TW : 14; }
   function plate(gx, t, sx, sy, col) {
     gx.font = font(9); gx.textAlign = 'center'; gx.textBaseline = 'alphabetic';
     var w = gx.measureText(t).width + 6, h = 11;
+    var ML = root.BohemiaMapLess && root.BohemiaMapLess.on ? root.BohemiaMapLess : null;
+    if (ML) { var fx = ML.glassFit(sx - w / 2, sy, w, h, sx, sy); if (fx == null) { gx.textAlign = 'start'; return; } sx = fx + w / 2; }
     gx.fillStyle = 'rgba(14,11,8,0.82)'; gx.fillRect(Math.round(sx - w / 2), Math.round(sy), Math.round(w), h);
     gx.fillStyle = col || '#efe6d2'; gx.fillText(t, Math.round(sx), Math.round(sy + h - 3)); gx.textAlign = 'start';
   }
@@ -213,18 +219,18 @@
           if (lit) { gx.fillStyle = PAL.red; gx.globalAlpha = (b % 2) ? 1 : 0.45; gx.fillRect(Math.round(p.sx - u / 2), Math.round(p.sy - ms.height + u), u, u); gx.globalAlpha = 1; dr.lights = (dr.lights | 0) + 1; }
           dr.masts++;
         }
-        if (seen && tw >= 14) names.push([m.name, p.sx, p.sy + 2, m.kind === 'legend' ? '#ffd27a' : m.kind === 'lair' ? '#ff8f7a' : '#efe6d2']);
+        if (seen && tw >= placeTW()) names.push([m.name, p.sx, p.sy + 2, m.kind === 'legend' ? '#ffd27a' : m.kind === 'lair' ? '#ff8f7a' : '#efe6d2']);
       });
       WS.roads.forEach(function (r) {
         if (hidden(r.x, r.y)) return;
         var p = ground(r.x, r.y, ox, oy); if (!onGlass(p)) return;
         var rb = roadblock(r.kind, u); blitAt(gx, rb, p.sx, p.sy, rb.width / 2, rb.height - u); dr.roads++;
-        if (tw >= 14) names.push([r.name, p.sx, p.sy + 2, '#ffb36b']);
+        if (tw >= placeTW()) names.push([r.name, p.sx, p.sy + 2, '#ffb36b']);
       });
       PASS_CELLS.forEach(function (q) {
         var p = ground(q.x, q.y, ox, oy); if (!onGlass(p)) return;
         var rb = roadblock(q.kind === 'slide' ? 'slide' : 'barricade', u); blitAt(gx, rb, p.sx, p.sy, rb.width / 2, rb.height - u); dr.passes++;
-        if (tw >= 10) names.push([q.road + ': ' + q.name, p.sx, p.sy + 2, '#ffb36b']);
+        if (tw >= placeTW()) names.push([q.road + ': ' + q.name, p.sx, p.sy + 2, '#ffb36b']);
       });
       names.forEach(function (nm) { plate(gx, nm[0], nm[1], nm[2], nm[3]); dr.names++; });
     } catch (e) { LAST.err = String(e && e.message || e); }

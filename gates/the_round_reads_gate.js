@@ -48,7 +48,7 @@ const OPEN_TOWN = async (nm) => {
 const LEAVE = () => { try { loopClose(); } catch (e) {} return true; };
 /* the game's own day loop (the day turns at 22:00), and the map's T from it */
 const DAY_TO = (day) => { DAY.day = day; DAY.min = 8 * 60; daySync(); return loopDay(); };
-const CLOCK = (nm) => { const F = TOWN_CLOCK.data, C = BohemiaTownClock, d = loopDay(); return { d, men: C.next(F, 'men', nm, d) - d, stock: C.next(F, 'stock', nm, d) - d, menNext: C.next(F, 'men', nm, d), plate: townPlateText(nm) }; };
+const CLOCK = (nm) => { const F = TOWN_CLOCK.data, C = BohemiaTownClock, d = loopDay(); return { d, men: C.next(F, 'men', nm, d) - d, stock: C.next(F, 'stock', nm, d) - d, menNext: C.next(F, 'men', nm, d), plate: (function (n) { var k = townPlateNews(n), t = townPlateText(n); return k.length ? t + ' MARK ' + BohemiaMapLess.words(n, k).slice(t.length + 2) : t; })(nm) }; };   /* RE-AIMED by WORLD THIRTY-TWO 12/12 (rule 608(b)): the plate is the name and one mark, what the mark's tap says read with it */
 /* the town's board as he sees it (the sheet opened), twice: the first opening of a building can be its news, said once */
 const BOARD_PEOPLE = async () => { const W = LOOP.frame.contentWindow; if (W.BohemiaSettlement._sheet) { W.BohemiaSettlement._sheet('board'); W.BohemiaSettlement._sheet('board'); }
   await new Promise(r => setTimeout(r, 400)); return W.document.querySelectorAll('#sheet .act.client, #sbody .act.client').length; };
@@ -123,10 +123,10 @@ async function walk(page, profile, plant) {
     }
     /* ---- R4 the map names new work (he reads a board, leaves; past its next turn the plate says WORK) ---- */
     await fr.evaluate(OPEN_TOWN, town); await fr.evaluate(BOARD_PEOPLE); await fr.evaluate(LEAVE);
-    const p0 = await fr.evaluate((n) => townPlateText(n), town);
+    const p0 = await fr.evaluate((n) => (function (n) { var k = townPlateNews(n), t = townPlateText(n); return k.length ? t + ' MARK ' + BohemiaMapLess.words(n, k).slice(t.length + 2) : t; })(n), town);   /* RE-AIMED 12/12 (rule 608(b)): the name and its one mark's words */
     const turn = await fr.evaluate((n) => { const now = BohemiaTownClock.now(); return Math.ceil(BohemiaTownClock.jobsTurnsIn(n, now, (BohemiaBoardShelf.shelf() || {}).refresh_days || 3) / 1440); }, town);
     const d4 = await fr.evaluate((k) => { DAY.day = loopDay() + k; DAY.min = 8 * 60; daySync(); return loopDay(); }, turn);
-    const p1 = await fr.evaluate((n) => townPlateText(n), town), pn = never ? await fr.evaluate((n) => townPlateText(n), never) : '';
+    const p1 = await fr.evaluate((n) => (function (n) { var k = townPlateNews(n), t = townPlateText(n); return k.length ? t + ' MARK ' + BohemiaMapLess.words(n, k).slice(t.length + 2) : t; })(n), town), pn = never ? await fr.evaluate((n) => (function (n) { var k = townPlateNews(n), t = townPlateText(n); return k.length ? t + ' MARK ' + BohemiaMapLess.words(n, k).slice(t.length + 2) : t; })(n), never) : '';
     ok(tag + ' R4 THE MAP NAMES NEW WORK: read, "' + p0 + '"; day ' + d4 + ', past the board\'s turn, "' + p1 + '"; never been, "' + pn + '"',
       !/WORK/.test(p0) && /WORK/.test(p1) && (!never || pn === String(never).toUpperCase()), JSON.stringify({ p0, p1, pn }));
     if (plant) { try { await d.close(); } catch (e) {} return; }

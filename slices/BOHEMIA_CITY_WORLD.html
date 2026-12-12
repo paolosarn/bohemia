@@ -24200,8 +24200,12 @@ function townWorkNews(name){
     return (TOWN_WORK.map[name] = !!(list.length && SH.news(name, day, list.map(function(o){ return o.id; })))); } catch (_e) { return false; }
 }
 /* the town's name on the map: the name, and what came in since he was there (draft:true): 'REDS · NEW MEN', 'REDS · NEW MEN, STOCK, WORK' */
-function townPlateText(name){ var nm = String(name).toUpperCase(), ns = townNewSince(name); if (!ns.length) return nm;
-  return nm + ' \u00b7 NEW ' + ns.map(function (k) { return { men: 'MEN', stock: 'STOCK', work: 'WORK' }[k]; }).join(', '); }
+/* WORLD THIRTY-TWO 12/12 (__THE_MAP_SAYS_LESS__, VAMILY rule 608(b); Paolo 12/12: 'I don't need it to display new men, new work, new
+   stock stuff, like just say that altogether bro... that's a lot of writing to display on the map'): THE NAME ONLY. What came in since
+   he was there (townNewSince, townPlateNews) is ONE small amber diamond after the name (slices/bohemia_map_says_less.js mark), and a tap
+   on it says it in words. The line above is what it said. */
+function townPlateText(name){ return String(name).toUpperCase(); }
+function townPlateNews(name){ try { return townNewSince(name) || []; } catch (_e) { return []; } }
 /* UI SIX __THE_ROUND_READS__ (rule 504(a)(d), 506(b)): THE PHONE AT A GLANCE IN A TOWN. What the phone's top line says about the town he
    stands in, read off the same clock and the same board: a man (the hall), a pinned note (the board), a crate (the shops), each LIT when it
    came in since his last visit (what his map's plate said as he walked in: LOOP.arrived, taken before the visit is written down) or when
@@ -25974,11 +25978,15 @@ function streetRender(ox, oy, G, night){
         g.beginPath(); g.moveTo(c1.x, c1.y); g.lineTo(c2.x, c2.y); g.lineTo(c3.x, c3.y); g.lineTo(c4.x, c4.y); g.closePath(); g.stroke(); g.restore();
         var nm = townPlateText(o.name); g.font = '700 9px ' + FACE('casing'); var w = g.measureText(nm).width;   /* WORLD 19 (rule 504(a)): and what came in since he was here */
         var lk = window.BohemiaMaterials && BohemiaMaterials.plateLock ? BohemiaMaterials.plateLock(townBosses(o.name), g) : null; if (lk) w += lk.w;   /* UI SEVEN (rule 506): the bosses' padlock rides the plate */
+        var nws = townPlateNews(o.name); if (nws.length && window.BohemiaMapLess) w += BohemiaMapLess.MARK_W;   /* __THE_MAP_SAYS_LESS__ (rule 608(b)): the one news mark */
         var lit = (typeof PHONE_LIT !== 'undefined' && PHONE_LIT && String(PHONE_LIT.place).toUpperCase() === String(o.name).toUpperCase());
-        var foot = c3.y > c4.y ? c3 : c4, fx = Math.max(w / 2 + 6, Math.min(CVW - w / 2 - 6, (c3.x + c4.x) / 2)), fy = Math.max(14, Math.min(CVH - 16, Math.max(c3.y, c4.y) - 18));
+        var foot = c3.y > c4.y ? c3 : c4, fx0 = (c3.x + c4.x) / 2, fy0 = Math.max(c3.y, c4.y) - 18, fx = Math.max(w / 2 + 6, Math.min(CVW - w / 2 - 6, fx0)), fy = Math.max(14, Math.min(CVH - 16, fy0));
         var plate = { x: fx - w / 2 - 3, y: fy, w: w + 6, h: 11 };
-        MAP_TOWN_HIT.push({ name: o.name, x: o.bx, y: o.by, plate: plate, bld: { x: bx0, y: by0, w: bx1 - bx0, h: by1 - by0 }, street: true });
-        MAP_PLATES.push({ t: nm, lx: plate.x, ly: plate.y, w: w, col: lit ? '#ffd27a' : '#f2e6c8', sx: fx, cy: fy, r: 0, lock: lk });
+        /* __THE_MAP_SAYS_LESS__ (rule 608(a)): the name stands at the town's own foot; a town whose foot is off the glass has no name pinned
+           to the glass's edge (it was slid in from as far as 40 px out); its ground's edge and its tap stay */
+        var onG = fx0 >= 0 && fx0 <= CVW && fy0 >= 0 && fy0 <= CVH;
+        MAP_TOWN_HIT.push({ name: o.name, x: o.bx, y: o.by, plate: onG ? plate : null, bld: { x: bx0, y: by0, w: bx1 - bx0, h: by1 - by0 }, street: true });
+        if (onG) MAP_PLATES.push({ t: nm, lx: plate.x, ly: plate.y, w: w, col: lit ? '#ffd27a' : '#f2e6c8', sx: fx, cy: fy, r: 0, lock: lk, news: nws, town: o.name, ax: fx0, ay: fy0 });
         try { MAP_DREW.places.street = (MAP_DREW.places.street | 0) + 1; } catch (_e) {} } } catch (_e) {}
     /* the roaming parties he can see, walking at their size, their feet on the ground's own pace */
     try { var pp = partiesAll() || [];
@@ -26995,6 +27003,7 @@ var MAP_NAMES = { on: true, boxes: [], drawn: [], land: null, frame: 0, hid: 0 }
 window.MAP_NAMES = MAP_NAMES;
 function mapNamesBegin(){
   MAP_NAMES.boxes = []; MAP_NAMES.drawn = []; MAP_NAMES.land = null; MAP_NAMES.frame++; MAP_NAMES.hid = 0;
+  try { if (window.BohemiaMapLess) BohemiaMapLess.begin(); } catch (_e) {}   /* __THE_MAP_SAYS_LESS__: this frame's marks start fresh */
   if (!MAP_NAMES.on) return;
   try { var c = cv.getBoundingClientRect(); ['cityfeed', 'menubar', 'speedpad', 'bmtb'].forEach(function(id){ var e = document.getElementById(id); if (!e) return;
     var a = e.getBoundingClientRect(); if (a.width < 2 || a.height < 2) return; var st = getComputedStyle(e); if (st.display === 'none' || st.visibility === 'hidden' || +st.opacity === 0) return;
@@ -27007,6 +27016,7 @@ function mapNamesBegin(){
     if (R && R.on !== false && R.width > 2) MAP_NAMES.boxes.push({ b: [R.left - c.left - 2, R.top - c.top - 2, R.width + 4, R.height + 4], t: '#bohphone', ui: true }); } catch (_e) {}
 }
 function mapNameFree(b){
+  if (window.BohemiaMapLess && BohemiaMapLess.on && !BohemiaMapLess.boxOn(b)) { BohemiaMapLess.cut++; return false; }   /* __THE_MAP_SAYS_LESS__ (rule 608(a)): a name hanging off the glass is never free */
   if (!MAP_NAMES.on) return true;
   for (var i = 0; i < MAP_NAMES.boxes.length; i++) { var o = MAP_NAMES.boxes[i].b; if (b[0] < o[0] + o[2] && b[0] + b[2] > o[0] && b[1] < o[1] + o[3] && b[1] + b[3] > o[1]) return false; }
   return true;
@@ -27022,6 +27032,25 @@ window.mapNamesLate = function(){ var a = MAP_NAMES.land; MAP_NAMES.land = null;
 /* ==== /__NO_NAME_COVERS_ANOTHER__ ==== */
 function mapPlatesDraw(){
   if (window.__MAP_BARE) { MAP_PLATES = []; return; }   /* __THE_MEN_COME_INTO_FOCUS__ */
+  /* __THE_MAP_SAYS_LESS__ (WORLD THIRTY-TWO 12/12, VAMILY rule 608(a); Paolo 12/12: 'way too much text on screen showing me the offscreen
+     map locations'). MEASURED before, the demo on his phone upright at a middle zoom: 'NEMPLOYMENT OFFICE', 'ARK STATION', 'THE B',
+     'COLORFUL · NEW MEN,' and 'TOCK 1050' hung cut at the glass's edges, names of places whose building was off the glass (a town was
+     drawn from 40 px out, the region's places from 60, the close view slid a name in from off the glass). NOW (slices/
+     bohemia_map_says_less.js glassFit): a plate whose place is off the glass is not drawn and takes no tap; one whose place is on the
+     glass slides wholly inside it. A job's name and a lit town obey it too: a place off the glass is found by looking (rule 473) or
+     by the tracker's needle (rule 613). */
+  var __ML = window.BohemiaMapLess && BohemiaMapLess.on ? BohemiaMapLess : null;
+  if (__ML) { __ML.hits = []; __ML.marks = 0; }   /* this frame's marks only (the close view draws plates without mapNamesBegin) */
+  if (__ML) { try {
+    var __hitMove = function(x0, y0, x1, y1){ MAP_TOWN_HIT.forEach(function(T){ if (T.plate && Math.abs(T.plate.y - y0) < 0.5 && Math.abs(T.plate.x - x0) < 0.5) { if (x1 == null) T.plate = null; else { T.plate.x = x1; T.plate.y = y1; } } }); };
+    MAP_PLATES = MAP_PLATES.filter(function(P){
+      var ax = P.ax != null ? P.ax : P.sx, ay = P.ay != null ? P.ay : P.cy;
+      if (P.party && P.info) { if (!__ML.onGlass(ax, ay)) { __ML.cut++; return false; } var s0 = P.sx; P.sx = Math.max(42, Math.min(CVW - 42, P.sx)); if (P.sx !== s0 && P.box) P.box.x += P.sx - s0; return true; }
+      var nx = __ML.glassFit(P.lx, P.ly, P.w + 6, 11, ax, ay);
+      if (nx == null) { __hitMove(P.lx, P.ly, null); return false; }
+      if (nx !== P.lx) { __hitMove(P.lx, P.ly, nx, P.ly); P.sx += nx - P.lx; if (P.box) P.box.x += nx - P.lx; P.lx = nx; }
+      return true; });
+  } catch (_e) {} }
   /* __A_TAP_ON_A_TOWN_GOES_TO_THE_TOWN__: a party's plate never lies on a town's name or building; it is lifted clear above them
      (its leader line still names the party), and its tap box goes with it */
   try { for (var pi = 0; pi < MAP_PLATES.length; pi++) { var Pp = MAP_PLATES[pi]; if (!Pp.party) continue;
@@ -27069,6 +27098,7 @@ function mapPlatesDraw(){
   for (var i = 0; i < MAP_PLATES.length; i++) {
     var P = MAP_PLATES[i];
     if (__hide[i]) continue;   /* __NO_NAME_COVERS_ANOTHER__: waits for a closer zoom */
+    if (__ML && !(P.party && P.info) && !__ML.boxOn([P.lx, P.ly, P.w + 6, 11])) { __ML.cut++; try { MAP_TOWN_HIT.forEach(function(T){ if (T.plate && Math.abs(T.plate.y - P.ly) < 0.5 && Math.abs(T.plate.x - P.lx) < 0.5) T.plate = null; }); } catch (_e) {} continue; }   /* __THE_MAP_SAYS_LESS__: stepped off the glass, it waits */
     g.globalAlpha = 1;
     /* UI [the ten changes], change 3 (rule 133): a party's plate is a tin tag from the kit (how many beside a drawn man, the
        skulls, the danger in a word, where it is going), drawn by the materials; this dark strip is the fallback */
@@ -27079,10 +27109,12 @@ function mapPlatesDraw(){
     g.fillStyle = 'rgba(15,16,19,0.86)'; g.fillRect(P.lx, P.ly, P.w + 6, 11);   /* THE TAPE (UI FIFTEEN 12/8, rule 597(f)): the tape's black under the word */
     /* UI SEVEN (rule 506): a fortress whose bosses' work waits for his name carries the phone's red padlock and the FOLLOWERS after
        its name, inside the same plate (its room counted where the plate was made; BohemiaMaterials.plateLockDraw) */
-    var __tx = P.lock ? P.sx - P.lock.w / 2 : P.sx;
+    var __mk = (__ML && P.news && P.news.length) ? __ML.MARK_W : 0;   /* __THE_MAP_SAYS_LESS__ (rule 608(b)): the one news mark's room, after the name */
+    var __tx = P.sx - ((P.lock ? P.lock.w : 0) + __mk) / 2;
     g.fillStyle = 'rgba(255,46,72,.4)'; g.fillText(P.t, __tx + 1, P.ly + 8.5);   /* THE TAPE: the colour a pixel late, the camera's way (one more word drawn, no filter) */
     g.fillStyle = P.col; g.fillText(P.t, __tx, P.ly + 8.5);
-    if (P.lock && BohemiaMaterials.plateLockDraw(g, P, __tx)) try { (MAP_DREW.locks = MAP_DREW.locks || {})[P.t] = P.lock.need; } catch (_e) {}
+    if (__mk) { try { __ML.mark(g, P, Math.round(__tx + g.measureText(P.t).width / 2 + 4), Math.round(P.ly + 3)); } catch (_e) {} }   /* __THE_MAP_SAYS_LESS__: one amber diamond for NEW MEN, NEW STOCK, NEW WORK; a tap says which */
+    if (P.lock && BohemiaMaterials.plateLockDraw(g, P, __tx + __mk)) try { (MAP_DREW.locks = MAP_DREW.locks || {})[P.t] = P.lock.need; } catch (_e) {}
     /* __LOOK_BEFORE_YOU_FIGHT__: a party's plate carries its skulls after the words */
     if (P.sk) { var __tw = g.measureText(P.t).width, __kx = P.sx + __tw / 2 + 4; for (var __s = 0; __s < P.sk; __s++) mapSkull(Math.round(__kx + __s * 8), Math.round(P.ly + 2), P.col); }
     /* AND A LEADER BACK TO THE GROUND IT NAMES, once it has been nudged. */
@@ -31562,6 +31594,7 @@ function vbLabels(ox, oy, night){
     /* a name is never left on the city; a road number or a peak is never slid more than half its width
        onto the glass, while a range or a lake (it runs the whole edge) may slide to be read */
     if (!clear || (Math.abs(p.sx - sx0) > lw / 2 + 24 && l.kind !== 'range' && l.kind !== 'lake') || sy < 8 || sy > CVH - 8) continue;
+    if (window.BohemiaMapLess && BohemiaMapLess.on && (sx0 < 0 || sx0 > CVW || (l.kind === 'road' && drawn.indexOf(l.txt) >= 0))) { BohemiaMapLess.cut++; continue; }   /* and a road's number once on the glass, not at every bend */   /* __THE_MAP_SAYS_LESS__ (rule 608(a)): a range, a lake or a road whose own point is off the glass is not named at its edge */
     var box = [p.sx - lw / 2 - 3, sy - 8, p.sx + lw / 2 + 3, sy + 8], hit = false;
     for (var k = 0; k < taken.length; k++) { var b = taken[k]; if (box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]) { hit = true; break; } }
     if (hit) continue;
@@ -32495,6 +32528,7 @@ function renderCity(){
           g.textAlign = 'center';
           var __w = g.measureText(__t).width;
           var __lk = window.BohemiaMaterials && BohemiaMaterials.plateLock ? BohemiaMaterials.plateLock(townBosses(__n), g) : null; if (__lk) __w += __lk.w;   /* UI SEVEN (rule 506): the bosses' padlock rides the plate */
+          var __nw = townPlateNews(__n); if (__nw.length && window.BohemiaMapLess) __w += BohemiaMapLess.MARK_W;   /* __THE_MAP_SAYS_LESS__ (rule 608(b)): the one news mark's room */
           /* __THE_FIRST_TAP_GOES_SOMEWHERE__ (RUN 10/23, TUNING's change 2d): A TOWN'S NAME SITS ON THE GROUND, at its
              gate, under the people standing there. It floated 40 px over the building, in the air over the street the
              parties walk, so the word CHURCH sat on a moving patrol and the finger meant for the town walked the crew into
@@ -32504,12 +32538,13 @@ function renderCity(){
              a label that never lands is worse than one slightly close. */
           for(var __try=0; __try<5 && !__free(__lx, __ly, __w+6, 11); __try++)
             __ly += 12;
-          if (__lit) { var __lx0 = __lx; __lx = Math.max(2, Math.min(CVW - __w - 8, __lx)); __p = { sx: __p.sx + (__lx - __lx0), sy: __p.sy }; }   /* the lit name reads whole at the glass's edge */
+          var __ax0 = __p.sx;   /* __THE_MAP_SAYS_LESS__ (rule 608(a)): the town's own point, before any slide: off the glass, no name at all */
+          if (__lit) { var __lx0 = __lx; __lx = Math.max(2, Math.min(CVW - __w - 8, __lx)); __p = { sx: __p.sx + (__lx - __lx0), sy: __p.sy }; }   /* the lit name reads whole at the glass's edge (608(a): a lit town on the glass; one off it has none) */
           __boxes.push({ x:__lx, y:__ly, w:__w+6, h:11, t:__t });   /* the name rides with its box: a tap on it is the town's */
           try { MAP_TOWN_HIT[MAP_TOWN_HIT.length - 1].plate = { x: __lx, y: __ly, w: __w + 6, h: 11 }; } catch (_e) {}
           /* __THE_ICONS_ARE_THE_GAME'S_OWN_ART__: the plate is PAINTED LATER, after the
              parties, so a crew walking past a town can never stand on its name. */
-          MAP_PLATES.push({ t:__t, lx:__lx, ly:__ly, w:__w, col:__col, sx:__p.sx, cy:__cy, r:__r, lock:__lk });
+          MAP_PLATES.push({ t:__t, lx:__lx, ly:__ly, w:__w, col:__col, sx:__p.sx, cy:__cy, r:__r, lock:__lk, news:__nw, town:__n, ax:__ax0, ay:__cy });   /* __THE_MAP_SAYS_LESS__: its news, and the place's own point on the glass (608(a)) */
           g.textAlign = 'start';
         }
       }
@@ -32733,6 +32768,7 @@ function renderCity(){
   try { if (window.BohemiaTownEdge) BohemiaTownEdge.draw(ox, oy); } catch (_e) {}   /* WORLD 28 12/6 (rule 534(a)): the town a click enters lights its edge, its door and its name (slices/bohemia_town_edge.js) */
   if(night){ g.fillStyle='rgba(10,18,40,0.25)'; g.fillRect(0,0,CVW,CVH); try{ vbCityLightsDraw(ox,oy); }catch(_e){} } if(window.__LAMPQ){ const ga2=g.globalAlpha; g.globalAlpha=1; for(const q of window.__LAMPQ){ g.fillStyle='rgba(255,170,60,0.25)'; g.beginPath(); g.ellipse(q.sx,q.sy+TH*0.5,TW*0.55,TH*0.55,0,0,7); g.fill(); g.fillStyle='rgba(255,205,100,0.95)'; g.fillRect(q.sx-1.5,q.sy+TH*0.35,3,3); } g.globalAlpha=ga2; window.__LAMPQ=null; }
   try { if (window.BohemiaWorldStateMap && BohemiaWorldStateMap.after) BohemiaWorldStateMap.after(ox, oy, night); } catch (_e) {}   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */
+  try { if (window.BohemiaMapLess) BohemiaMapLess.draw(ox, oy); } catch (_e) {}   /* __THE_MAP_SAYS_LESS__ (WORLD THIRTY-TWO, rule 613): last, over the fog and the night: the tracked thing's ring on its ground and the tracker's needle (slices/bohemia_map_says_less.js) */
 }
 
 /* *** THE CAMERA IS THE REST OF HIS RULING (Paolo 9/15 rule 16; coordinator ruling
@@ -72267,6 +72303,7 @@ window.BOHEMIA_SKIN = (function(){
 </script>
 
 <script src="bohemia_map_finger.js"></script>  <script src="bohemia_town_edge.js"></script>  <!-- WORLD 28 12/6 (rule 534): a town's edge lights under the mouse, a finger or his crew; W A S D walk the crew -->  <!-- WHAT THE FINGER IS ON, FIXES TEN 12/6 (rule 533): the nearest drawn thing under the finger wins; too close to tell, a strip asks which one -->
+<script src="bohemia_map_says_less.js"></script>  <!-- WORLD THIRTY-TWO 12/12 (VAMILY rules 608, 613): THE MAP SAYS LESS (no name off the glass, one news mark a town) and ONE SMALL TRACKER for what is next -->
 <script src="bohemia_region.js"></script>  <!-- RUN [the map at Battle Brothers' size] (rule 109): the region around the valley, walked -->
 <script src="bohemia_real_places.js"></script>  <!-- __THE_MISSING_REAL_PLACES__ WORLD TEN (rule 409(c), ask line 458): the bank, the jobs office, the home centres, Clark Station, Shark Reef, the shelter, the two museums, Channel 8; named, tapped, opened (records/target/bb/real_places.json) -->
 <script src="bohemia_place_pieces.js"></script>  <!-- __THE_PLACES_WEAR_THEIR_OWN_PIECE__ COOK FIVE (rules 453, 408, 409(c)): a real place draws its own piece on its block (place_pieces/place_pieces.json): the bus yard, the greenhouses; one with no piece wears its kind's kit art as before -->

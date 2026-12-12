@@ -194,6 +194,10 @@
     MF.taps++;
     try { var RR = root.BohemiaRainRaft; if (RR && RR.ride) { record(sx, sy, [], 'riding'); return true; } } catch (e) {}   /* on the water nothing on the map answers a finger (the raft's own rule) */
     if (MF.open) close('a new tap');
+    /* WORLD THIRTY-TWO 12/12 (__THE_MAP_SAYS_LESS__, VAMILY rule 608(b)): a finger on a town's one news mark (the amber diamond after its
+       name, slices/bohemia_map_says_less.js) asks what is new there: the map's line says it in words; it does not walk him to the town */
+    try { var MLs = root.BohemiaMapLess, nh = MLs && MLs.hitAt ? MLs.hitAt(sx, sy) : null;
+      if (nh) { var cN = { key: 'news:' + up(nh.name), kind: 'news', name: up(nh.name), d: 0, go: function () { return MLs.tapMark(nh); } }; record(sx, sy, [cN], 'news'); return run(cN); } } catch (e) { MF.err = 'news: ' + (e && e.message || e); }
     var C = gather(sx, sy);
     if (!C.length) { record(sx, sy, C, 'ground'); return false; }   /* WORLD 28 12/6 (rule 545(c)): a land's name is not a target; the ground under it walks */
     var T = C.length > 1 ? tied(C) : [C[0]];

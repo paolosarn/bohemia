@@ -120,6 +120,10 @@
   function drawNames(){
     RP.drawn = 0; RP.named = 0;
     if (typeof MODE === 'undefined' || MODE !== 'city') return;
+    /* WORLD THIRTY-TWO 12/12 (__THE_MAP_SAYS_LESS__, VAMILY rule 608(c), Battle Brothers first: its map names its towns and puts no words
+       on a place you have not pointed at): a place names itself only up close (slices/bohemia_map_says_less.js PLACE_TW; was from a
+       block 20 px, the zoom he plays at); its picture and its tap are there at every zoom (MAP_TOWN_HIT below, unchanged) */
+    var minTW = Math.max(RP.minBlockPx, (window.BohemiaMapLess && BohemiaMapLess.on && BohemiaMapLess.PLACE_TW) || 0);
     if (!(TW >= RP.minBlockPx)) return;   /* at the far stops the valley is its towns; up close it is its buildings */
     var ox = Math.round(CVW / 2 - (city.x - city.y) * TW / 2 + panX), oy = Math.round(CVH / 2 - (city.x + city.y) * TH / 2 + panY);
     g.save();
@@ -138,6 +142,7 @@
         if (B1 && B1.w > 0 && B1.h > 0) { var x0 = Math.min(B0.x, B1.x), y0 = Math.min(B0.y, B1.y);
           hit.bld = { x: x0, y: y0, w: Math.max(B0.x + B0.w, B1.x + B1.w) - x0, h: Math.max(B0.y + B0.h, B1.y + B1.h) - y0 }; hit.piece = true; } } catch(_e){}
       try { MAP_TOWN_HIT.push(hit); } catch(_e){}
+      if (!(TW >= minTW)) return;   /* __THE_MAP_SAYS_LESS__: the tap box above stands; the name waits for the close view */
       var w = Math.ceil(g.measureText(c.name).width) + 8, ty = Math.round(q.sy - TH * 0.6), bx = Math.round(q.sx - w / 2), free = false;
       for (var tries = 0; tries < 3 && !free; tries++) {
         free = (!window.mapNameFree || window.mapNameFree([bx, ty - 10, w, 13])); if (!free) ty -= 14; }

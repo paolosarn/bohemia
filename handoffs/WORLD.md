@@ -1,5 +1,30 @@
 # WORLD (one file per lane, written only by WORLD; newest block on top)
 
+WORLD THIRTY-TWO (12/12; VAMILY rules 608 and 613, ask rows 1061, 1070, 1072; Paolo 12/12: 'way too much text on screen showing me
+the offscreen map locations'; 'just say that altogether bro'; 'another button that can help us track all of these things'). BUILD 12/12c -
+THE MAP SAYS LESS. SHIPPED, BUILT, NOT YET SEEN. TAB: MAP (the demo's map, out of a town).
+Record: records/BOHEMIA_WORLD_THIRTY_TWO_THE_MAP_SAYS_LESS_12_12_26.md. Pictures: records/target/world32/BEFORE_AND_AFTER_12_12.jpg.
+- ONE MODULE slices/bohemia_map_says_less.js (BohemiaMapLess): glassFit/boxOn/onGlass (608(a)), the news mark (mark, hitAt, tapMark,
+  words; MARK_W), PLACE_TW = 40 (a place that is not a town names itself only from a 40 px block), the tracker (button #mltrack, list
+  #mltracklist, lines(), track(), the ring and the needle in draw(ox, oy), localStorage 'bohemia.tracker.v1', UI SIZE scale).
+- HOOKS, all marked __THE_MAP_SAYS_LESS__: BOHEMIA_CITY_WORLD.html (the script tag after the finger's; townPlateText the name only and
+  townPlateNews; the town plate's news/town/ax/ay; the close view's plates only for a town whose foot is on the glass; mapPlatesDraw's
+  glass filter and the mark's paint; mapNameFree refuses a box off the glass; mapNamesBegin resets the marks; vbLabels: no range/lake/
+  road named from off the glass, a road's number once; BohemiaMapLess.draw last in the frame, after BohemiaWorldStateMap.after);
+  bohemia_region.js (places' names through glassFit, centred on their plate); bohemia_his_map.js (plate() through glassFit; edgeSell
+  deleted); bohemia_world_state_map.js (camps/lairs/legends/road blocks named from PLACE_TW, plate() through glassFit);
+  bohemia_real_places.js (named from PLACE_TW, the tap box at every zoom); bohemia_wild_bands.js (a home named on its tap only, no
+  'THEIR CART' plate); bohemia_map_finger.js (a tap on a mark answers first: the words on #packline, no walk).
+- GATE gates/the_map_says_less_gate.js (THE MAP SAYS LESS, registered) 17/0: W1 no word cut by the glass over 25 frames x 2
+  orientations, P1 planted (module off) cut in 25/25 and 24/25, W2 one mark a town, W3 a real tap says it, W4 the tracker (button 30 px,
+  boss/main/pin lines, track and let go), W5 UI SIZE 1.3x, W6 no throw. RE-AIMED to 608(b): THE ROUND OF THE TOWNS P2, THE ROUND READS
+  R2/R4 (the plate is the name, the mark's words read with it). DEMO BUILD 25/0, PAGES PUBLISH 31/0.
+- GREEN WITH IT: NO NAME COVERS ANOTHER 10/0, THE WILD IS FULL OF BANDS 11/0, THE ROUND READS (re-aimed) every real leg.
+- NOT MINE, RED ON PLAIN MAIN 3eded5f1b THE SAME HOUR (my work stashed): HIS MAP F2/F4, WHERE IT SELLS BEST W3/W4, THE BIG HOUSES SAY
+  THEIR PRICE B1/B2/B5/B6, A TAP OPENS WHAT HE TAPPED P2 (the MOB's picture). Also THE ROUND OF THE TOWNS P1 (the hall keeper's
+  'tomorrow, compa.' against a check that wants 'tomorrow.'); the phone's glass shows a copy of the map's words (UI SIXTEEN).
+- NEXT ON THIS LANE (not opened): the tracker could list held jobs; the boss line's skulls wait for BohemiaBosses.warn's read.
+
 WORLD THIRTY-ONE (12/11; VAMILY rule 604 (a)-(e), 589(c), ask row 1051; Paolo 12/11: 'I never just see enemies roaming in the wild,
 like ever'). BUILD 12/11c - THE WILD IS FULL OF BANDS. SHIPPED, BUILT, NOT YET SEEN. TAB: MAP (the demo's map, out of a town).
 Record: records/BOHEMIA_WORLD_THIRTY_ONE_THE_WILD_IS_FULL_OF_BANDS_12_11_26.md.
