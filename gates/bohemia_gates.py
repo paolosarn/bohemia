@@ -2489,6 +2489,14 @@ GATES = [
      'level-up, every name whole and 11 px or more (on its side a short bar drops the name rather than cut it); the hall as the game lays '
      'it shows a man\'s stars side by side over their stat, never stacked into an arrow, and a held finger names each stat in both words; '
      'a new game\'s close-up says each starred stat in words, never FAT or RES; six planted defects each turn their leg red (records/BOHEMIA_CHARACTER_SIX_HIS_STARS_PLAINLY_11_30_26.md). about 4 min', True),
+    ('BOHEMIAN', ['node', 'gates/bohemian_stats_gate.js', '--plant'],
+     'STATS ONE 12/12, VAMILY rules 615 (LOCKED: \'I like this a lot... This is what it was supposed to be\') and 616 (\'the UI still sucks '
+     'ass when it comes to showing the stars with their stat\'): the eight are BLOCK, OFFENSE, HEALTH, ENDURANCE, MARKSMANSHIP, '
+     'INITIATIVE, AVOIDANCE, NERVE in that order from one table (their first letters and the short set BLK OFF HP END MRK INI AVD NRV '
+     'spell BOHEMIAN), the dice untouched; every hand-kept copy is the table; no old word in the code or the data he reads; the hall '
+     'lays each stat one cell with its own stars between its letters and its number, two lines of four, the set row; the crew screen, '
+     'the level-up and the fight\'s sheet in the order with no old word; six planted defects each turn their leg red '
+     '(records/BOHEMIA_STATS_ONE_THE_EIGHT_SPELL_BOHEMIAN_12_12_26.md). about 6 min', True),
     ('GET IT BACK', ['node', 'gates/get_it_back_gate.js'],
      'JOBS 2 11/30, Paolo\'s note 6 (rules 494, 500): Battle Brothers\' Return Item built (follow the tracks, the thieves, back), its two '
      'turns at its shares (a worse crowd 15, a stranger\'s offer 15: sell and the job is lost with the town), a worse crowd one time in ten on '

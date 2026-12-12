@@ -26626,7 +26626,34 @@
    "stage": "stand_in",
    "record": "records/BOHEMIA_HOME_BASE_TEN_A_PLACE_WORTH_GOING_HOME_TO_12_12_26.md",
    "build": "BUILD 12/12i - YOUR PLACE GROWS, NIGHT VISION AT NIGHT"
-  }
+  },
+    {
+     "id": "stats-one-bohemian-12-12",
+     "kind": "screen",
+     "lane": "stats",
+     "sha": "cf221e8bb",
+     "made": "12/12",
+     "draft": true,
+     "title": "THE EIGHT SPELL BOHEMIAN, AND THE HALL SHOWS EACH STAT WITH ITS OWN STARS",
+     "said": "in the settlement recruitment screen the UI still sucks ass when it comes to showing the stars with their stat. I appreciate the logo that we have, we could keep that.",
+     "why": "The stats are BLOCK, OFFENSE, HEALTH, ENDURANCE, MARKSMANSHIP, INITIATIVE, AVOIDANCE and NERVE everywhere now, and at the hall each one is its own cell with its picture, its letters, its stars right beside them and its number, so the first letters spell BOHEMIAN across the card; take A is in the game. You see it in the RUN tab: any town, tap the hall, and on the crew screen (CREW on the phone).",
+     "options": [
+      "A, TWO LINES OF FOUR: keep this one (B O H E, then M I A N, the stars with each stat)",
+      "B, ONE ROW A STAT: two columns of four, every man a taller card, a small hall scrolls",
+      "NONE: not like this (say what)"
+     ],
+     "show": {
+      "how": "image",
+      "src": "../records/target/stats_one/STATS_ONE_HALL_BEFORE_AFTER.webp"
+     },
+     "before_after": {
+      "before": "the hall's eight in one strip of eight columns on paper, the stars floating over the numbers, no stat named; the crew screen in Battle Brothers' words with yours in brackets",
+      "after": "one cell a stat in the BOHEMIAN order, the stars right beside their stat, the letters BLK OFF HP END MRK INI AVD NRV, the whole names on the crew screen, the level-up and the fight's sheet",
+      "scale": "1:1"
+     },
+     "record": "records/BOHEMIA_STATS_ONE_THE_EIGHT_SPELL_BOHEMIAN_12_12_26.md",
+     "build": "BUILD 12/12j - THE EIGHT SPELL BOHEMIAN, EACH STAT WITH ITS STARS"
+    }
  ],
  "verdicts": [
   {
