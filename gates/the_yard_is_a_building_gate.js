@@ -21,9 +21,10 @@
         man already drilling can be picked and pays nothing
      P5 KEEPERS APART (rule 545): in every fortress no two keepers stand within a man's room (31 points, EYES' rule 150) of each other (the gun shop and the barber
         upstairs share one door)
-     P6 THE SHUT BARBER UPSTAIRS (rule 545): in every fortress with its barber shut and its gun shop open, no shutter comes down over
-        the gun shop's door (the barber is the floor over it, one street door); its own board wears the red X where COOK's signs
-        record has it (records/target/cook_town_screens/cook8/signs.json)
+     P6 THE SHUT BARBER UPSTAIRS (rule 545; RE-AIMED by WORLD 33 12/12, rule 620): in every fortress with its barber shut and its gun
+        shop open, the gun shop's door stays open and lit (the barber is the floor over it, one street door) and the barber's board
+        upstairs goes dark with the rest of its front (WORLD 26's patches); no shutter, no red X: those are deleted from the game
+        (THE TOWNS READ TRUE proves it on the glass, pixel for pixel)
      P7 NO BARE GROUND IS A DOOR (rule 545, rule 86): on somebody else's ground the BUILD spot is no door
      P8 A YARD UNDER ANOTHER PLACE'S PICTURE (the Mob upright, the pit laid over it) has no door and no keeper in the crowd there
      A town whose yard another place's picture covers (the Mob upright: the pit pasted over it, ARENA THREE's rule 548 build) is
@@ -87,9 +88,10 @@ async function pages() {
         /* P6, P7: the barber shut over an open gun shop, on somebody else's ground */
         const pl6 = { tier: 'fortress', name: t, mixFor: t, mix: ['smith', 'armourer', 'bar', 'clinic'], shops: ['armourer', 'bar', 'smith', 'clinic'], posts: [] };
         await p.evaluate(pl => BohemiaSettlement.open({ place: pl, traits: [], batteries: 400, held: false }), pl6); await p.waitForTimeout(2600);
-        const s6 = await p.evaluate(() => { const B = BohemiaSettlement; B.drawMs(1); const SH = B.shut(), b = SH.barber || null, o = B.order();
-          return { shut: Object.keys(SH), barber: b ? { up: b.upstairs || null, at: !!b.at, sign: !!b.sign } : null, smithOpen: o.indexOf('smith') >= 0, build: o.indexOf('build') >= 0 }; });
-        P6.push({ w: sz + ' ' + t, good: !!s6.barber && s6.barber.up === 'smith' && !s6.barber.at && s6.smithOpen, sign: s6.barber && s6.barber.sign, say: 'barber ' + JSON.stringify(s6.barber) + ', the gun shop open ' + s6.smithOpen });
+        let s6 = null; for (let w = 0; w < 20; w++) { s6 = await p.evaluate(() => { const B = BohemiaSettlement; B.drawMs(1); const D = B.dark(), o = B.order(), f = B._front('barber');
+          return { shut: Object.keys(D), barberDark: D.barber === true, patches: f ? f.at.length : null, smithOpen: o.indexOf('smith') >= 0, build: o.indexOf('build') >= 0, old: typeof B.shut === 'function' || typeof B.planks === 'function' }; });
+          if (s6.barberDark) break; await p.waitForTimeout(300); }
+        P6.push({ w: sz + ' ' + t, good: s6.shut.indexOf('barber') >= 0 && s6.smithOpen && !s6.old, dark: s6.barberDark && s6.patches > 0, say: 'shut ' + s6.shut.join('+') + ', the gun shop open ' + s6.smithOpen + ', the barber\'s front dark ' + s6.barberDark + ' (' + s6.patches + ' patches)' });
         P7.push({ w: sz + ' ' + t, good: !s6.build, say: 'BUILD a door ' + s6.build });
         const yard = YARDS.indexOf(t) >= 0, pl = { tier: 'fortress', name: t, mixFor: t, mix: ['smith', 'armourer', 'bar', 'barber', 'clinic'].concat(yard ? ['train'] : []), shops: ['armourer', 'bar', 'smith', 'barber', 'clinic'].concat(yard ? ['training'] : []), posts: [] };
         await p.evaluate(pl => BohemiaSettlement.open({ place: pl, traits: [], batteries: 400 }), pl); await p.waitForTimeout(2600);
@@ -154,10 +156,8 @@ async function pages() {
   all('P3 no shop from the crowd', P3);
   ok('P4 one lesson, by the man: ' + (P4 ? P4.say : 'not reached'), !!P4 && P4.good);
   ok('P5 keepers apart in every fortress: ' + P5.join(' | '), P5.length === 10 && P5.every(x => /apart$/.test(x)));
-  all('P6 the shut barber upstairs: no shutter on the open gun shop\'s door', P6);
-  const dueX = P6.filter(x => !OWED_PICTURES[x.w.split(' ')[1]]), signed = dueX.filter(x => x.sign).length;
-  P6.filter(x => OWED_PICTURES[x.w.split(' ')[1]] && !x.sign).forEach(x => owed.push('P6 ' + x.w + ' the barber\'s board: ' + OWED_PICTURES[x.w.split(' ')[1]]));
-  ok('P6 its board wears the red X (where COOK\'s signs record has it): ' + signed + ' of ' + dueX.length + (dueX.length > signed ? ' (missing: ' + dueX.filter(x => !x.sign).map(x => x.w).join(', ') + ')' : ''), dueX.length > 0 && signed === dueX.length);
+  all('P6 the shut barber upstairs: the gun shop under it open, no shutter or sign of the old look left to call', P6);
+  ok('P6 its board upstairs goes dark with its front (WORLD 26\'s patches), nothing drawn on it: ' + P6.filter(x => x.dark).length + ' of ' + P6.length + (P6.some(x => !x.dark) ? ' (not dark: ' + P6.filter(x => !x.dark).map(x => x.w).join(', ') + ')' : ''), P6.length > 0 && P6.every(x => x.dark));
   all('P7 no bare ground is a door: BUILD on somebody else\'s ground', P7);
   ok('P8 a yard another place\'s picture covers has no door and no keeper there (EYES 8 w18: Raul in the crowd by the pit): ' + (P8.map(x => x.w + ' ' + x.say).join(' | ') || 'none covered'), P8.every(x => x.good));
   return errs;

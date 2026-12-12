@@ -10726,21 +10726,22 @@ GATES = [
      "threw. About 1 min", True),
     ('THE TOWNS READ TRUE', ['node', 'gates/the_towns_read_true_gate.js'],
      "WORLD 22 gate, 12/4 (EYES 3's two fixes, ask rows 837 and 838; rules 503(c), 243, 501, 495(a)). THE HOLD ASKS WHAT THE TAP ASKS (his map's held finger "
-     "names the town a tap would call: its plate, its building over the blocks in front, its ground; slices/bohemia_his_map.js townUnder); SHUT, NOT A RUIN (a "
-     "shop the town did not roll: its steel shutter down and padlocked, its own sign dead off one hook with a red X, never the ruin's planks; drawShut); THE STREET "
+     "names the town a tap would call: its plate, its building over the blocks in front, its ground; slices/bohemia_his_map.js townUnder); A SHOP THE TOWN LACKS "
+     "IS JUST A PLAIN BUILDING (RE-AIMED by WORLD 33 12/12, VAMILY rule 620: the shutter, its dead sign and every red X deleted; its front dark, nothing over it); THE STREET "
      "FLOODS AT THE LANDING (every raft landing in the rain stands in a flooded street wider than the raft; slices/bohemia_rain_raft.js flood); the fare in "
      "words ('one battery', 'just you'). S1 to S4 static; on the demo (the stranger's game) P1 the thumb 100 in 100 (PLANTED: the old block-distance less), P2 "
-     "shut with its sign, steel not planks, a red X (PLANTED: the planks read as planks), P3 every landing's water at the map's own zoom and 2.6 (PLANTED: the "
+     "three towns with shops missing, day and night: every shut building is the town's picture with its dark front laid on, pixel for pixel, no new red; "
+     "every open front lit (PLANTED: the old shutter and X drawn back, the front left lit, an open shop drawn dark), P3 every landing's water at the map's own zoom and 2.6 (PLANTED: the "
      "flood off), P4 nothing threw. About 3 min", True),
     ('THE PLACES BESIDE A TOWN', ['node', 'gates/the_places_beside_a_town_gate.js'],
      "WORLD 24 gate, 12/4 (WORLD 22's NEXT (1) and (2); VAMILY rules 503, 504(a), 499(h), 495(b), 433, 510). Battle Brothers' attached locations: the "
      "small places outside a town (a watchtower, a smelter, a pig farm), rolled once a game to each file's cap from the record's s5 (town_mix.json "
      "attached, engine/bohemia_town_mix.js attached); each working one is one more man at the hall (rolled between the size's and that, "
      "engine/bohemia_town_clock.js menRoll), +3% on the prices (ECONOMY's attached_add), the smelter's greatsword roll (engine/bohemia_shelf_odds.js); the "
-     "keeper names them, his map's held finger lists them; a finger on a SHUT shop: a neighbour says where the nearest open one is (the map's "
-     "townMixNear). S1 the data; S2 the roll within 1.5 points, never past the cap, 8% start burned, the dog's watch the same roll; S3 the men; S4 the "
+     "keeper names them, his map's held finger lists them; a shut shop is a plain dark building, "
+     "a finger on it opens nothing (WORLD 33, rule 620; the map's townMixNear deleted). S1 the data; S2 the roll within 1.5 points, never past the cap, 8% start burned, the dog's watch the same roll; S3 the men; S4 the "
      "price and the shelf; S5 the wiring; S6 one act's day card; on the demo (the stranger's game) P1 three towns' halls and keepers and the held finger, "
-     "P2 a real finger on a shut shop (PLANTED: an open door opens), P3 the bench hands none, P4 nothing threw. About 3 min", True),
+     "P2 a real finger on every shut shop opens nothing (PLANTED: an open door opens), P3 the bench hands none, P4 nothing threw. About 3 min", True),
     ('A TAP OPENS WHAT HE TAPPED', ['node', 'gates/a_tap_opens_what_he_tapped_gate.js'],
      "FIXES TEN gate, 12/6 (VAMILY rule 533 (a) (b) (c) (e), 534(a), 495; Paolo 12/6: 'the Mob Museum, the pot and the kitchen and an "
      "animal shelter are too close to each other... it registers my click to enter the not-customized settlement of the Mob Museum'; EYES "
@@ -10807,7 +10808,7 @@ GATES = [
      "RESEARCH_AND_DESIGN_12_6_26.md). S1 one lesson (+20% next 5) drawn through the one picker; S2 every yard town's scene has the container "
      "gym (2.5 m and up); P1 to P5 on a phone and a cheap laptop, the five yard towns: the keeper on his yard's ground with nobody on him, a real "
      "finger on the building and on him opens the yard, the crowd opens no shop, the man then the one lesson pays, keepers apart; P6 the "
-     "barber shut over an open gun shop brings no shutter down on it and its board wears the red X; P7 no bare ground is a door; P8 a yard "
+     "barber shut over an open gun shop leaves its door open and its board goes dark with its front (no shutter, no red X: rule 620); P7 no bare ground is a door; P8 a yard "
      "under another place's picture has no door and no keeper. Towns still being drawn again are printed OWED with their owner.", True),
     ('THE JOBS RUN OUT', ['node', 'gates/the_jobs_run_out_gate.js'],
      "JOBS 3 gate, 12/1 (VAMILY rule 504 (d), with (a), Paolo 12/1: 'make it clear to the player that it takes a certain amount of time for quests to "

@@ -5,8 +5,10 @@
      THE HOLD ASKS WHAT THE TAP ASKS (slices/bohemia_his_map.js townUnder): his map's held finger asked 'within 3 blocks of the town's
        own block' while a tap calls the town anywhere on its plate, its building (standing over the blocks in front) or its painted
        ground; EYES 3: a hold said the shops at 75 / 84 / 100 of the points a tap called the town.
-     SHUT, NOT A RUIN (slices/BOHEMIA_SETTLEMENT_SCREEN.html drawShut): a shop the town did not roll wore the ruin's planks; now its steel
-       shutter is down and padlocked and its own sign hangs dead off one hook, a red X across the picture of what it sold.
+     A SHOP THE TOWN LACKS IS JUST A PLAIN BUILDING (RE-AIMED by WORLD 33 12/12, VAMILY rule 620; Paolo 12/12: 'all those fucked up
+       floating garages and signs with red X's over them to let me know that shops are not available in the settlement... remove all of
+       them from the game'). WORLD 22's steel shutter with its dead sign and red X (drawShut) and WORLD 29's sprayed X (shutX) are deleted;
+       a shop the town did not roll keeps its building with its front off (WORLD 26's dark patches) and nothing drawn over it.
      THE STREET FLOODS AT THE LANDING (slices/bohemia_rain_raft.js flood): the water was painted only where the channel is open to the sky,
        and under the raft and his men; EYES 3: 0 blocks of water at either landing of K7QM9X at any zoom. Now every road block within two
        of a landing stands in the flood in the rain, wider than the raft.
@@ -14,8 +16,9 @@
      STATIC (node)
      S1 the hold: held() hands the town under the finger (mapTapWhich, then townAtDoor) to the menu, which asks shopsAt and visitedAt for
         that town first; a town named answers only for itself
-     S2 the shut shop: a closed shop is drawn by drawShut with its own sign picture (a rifle, the armour bench, the meds kit, a bottle, a
-        shotgun, scissors), never by drawPlanks (the planks stay the sick town's clinic only); made once a size
+     S2 NO SHUTTER, NO RED X, ANYWHERE: no file the game loads (slices/, engine/) carries the old look's code (drawShut, shutPicture,
+        shutX, the planks, the spray's red, the shut shop's tap); the town screen's shut loop draws the dark front and nothing else; a
+        finger on it opens nothing (no shut branch in the tap); the map hands no 'nearest shop' for it; PLANTED: the old code in a string
      S3 the flood: every landing on the glass floods (open or under a street), from the road blocks within two, cut row by row by what
         stands in front, stepped on the beat
      S4 the fare in words: the module's own priceLine says 'one battery' for one, '{n} batteries' for more, 'just you' for a man alone, never
@@ -24,8 +27,11 @@
      P1 THE THUMB: three towns walked into; at every point a tap calls each town (its plate and building, every 4 px, and its painted
         ground), the hold names that town and his map says its shops: 100 in 100; the menu itself, at five of them each; PLANTED: the old
         block-distance asked at the same points reads less
-     P2 SHUT: a town with shops it did not roll: every one drawn shut with its sign (the screen's own record), its shutter steel (grey, not
-        the planks' brown), its sign carries the red X; PLANTED: the planks drawn on the same box read as planks to the same counter
+     P2 A PLAIN DARK BUILDING: three towns with shops missing (the fewest open), day and night, people and signs held off: inside every
+        shut shop's building the glass is the town's own picture with that shop's dark front laid on, pixel for pixel (nothing drawn over
+        it: no shutter, no sign), no new red, its front dark; every open shop's front is lit (the picture's, not its dark patch).
+        PLANTED: the old shutter and red X drawn over the same building are caught; window.__DEAD_SIGNS_LIT (the front left lit) is
+        caught; an open shop drawn dark is caught
      P3 THE WATER: the valley's first rain by its own clock; at every raft landing, stood there at the map's own zoom and at 2.6, the
         landing's water is painted (landWater) and the street floods round it (3+ blocks), and the glass round the raft turns flood-brown;
         PLANTED: the flood off (RR.flood = false, the way it was) and the same counter finds no new water
@@ -47,12 +53,22 @@ function statics() {
     /function shopsAt\(x, y, town\) \{[\s\S]{0,120}if \(town\) \{ var e0 = S\.shops\[town\]; return e0 && e0\.at \?/.test(hm), /function visitedAt\(x, y, town\) \{[\s\S]{0,120}if \(town\) return S\.visited\[town\]/.test(hm)];
   ok('S1 the hold asks the tap\'s town first (held -> townUnder: mapTapWhich, then townAtDoor; the menu hands it to shopsAt and visitedAt, a town named answers for itself) (' + h.join(',') + ')', h.every(Boolean));
   const body = strip(scr);
-  /* RE-AIMED 12/5 (WORLD 26, ask rows 871 and 873): the kennel and the yard have their shut pictures too, and the sick town's planks came off
-     the OPEN clinic (EYES FIVE 3(d): it read boarded beside its keeper's 'yours still come first'): no planks anywhere in play now */
-  const s2 = [/var SHUT_ICON = \{smith:'w_rifle', armourer:'b_armourer', clinic:'s_meds', bar:'w_bottles', arms:'w_shotgun', barber:null, dogs:'a_guard_dog', train:'w_pipe'\}/.test(scr),
-    /var d = drawShut\(box\(CB\[ck\]\), s, ck\); if\(d\) SH\[ck\] = d; \}/.test(scr), !/for\(var ck in CB\) drawPlanks/.test(body),
-    (body.match(/drawPlanks\(/g) || []).length === 3 && !/drawPlanks\(box\(VAR\.boxes\.clinic\), s\)/.test(body) && /planks:function\(r\)\{ drawPlanks\(r, view\.s\); \}/.test(body),   /* its definition, the gate's own hook (P2 PLANTED), the card's BEFORE (window.__SHUT_AS_PLANKS); never the open clinic */ /SHUT_PIC\[key\] = \{ cv: cv2/.test(scr), /function shutScissors\(/.test(scr)];
-  ok('S2 a shop not rolled is drawn SHUT by drawShut with its own sign picture, never the planks (no planks in play: not even the sick town\'s open clinic), made once a size (' + s2.join(',') + ')', s2.every(Boolean));
+  /* RE-AIMED 12/12 (WORLD 33, VAMILY rule 620): the shutter, its dead sign, the red X and the planks are gone from the game, not hidden */
+  const OLD = /\b(drawShut|shutPicture|shutScissors|shutUpstairs|shutX|SHUT_ICON|SHUT_PIC|SHUT_IM|drawPlanks|__SHUT_AS_PLANKS|shutTap|shutLine|SHUT_SAY|__SHUT_TAPPED|townMixNear|NEAR_SHOP)\b|Math\.round\(158\s*\*\s*dim\)/;
+  const files = [];
+  const walk = d => { for (const f of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) { const q = d + '/' + f.name;
+    if (f.isDirectory()) { if (d === 'slices' || d === 'engine') walk(q); } else if (/\.(html|js)$/.test(f.name)) files.push(q); } };
+  walk('slices'); walk('engine');
+  const hits = files.filter(f => { const t = strip(rd(f)); return OLD.test(t); });
+  const loop = /var CB = VAR\.closedBoxes \|\| \{\}, DS = Object\.keys\(CB\)\.length \? deadSignsHere\(\) : null, DK = \{\};\n  for\(var ck in CB\)\{ if\(DS\) deadSignDraw\(DS, ck, s\); DK\[ck\] = !!\(DS && DS\.e\.shops\[ck\]\); \}\n/.test(scr);
+  const tl = body.slice(body.indexOf('function drawTraitLooks(s){'), body.indexOf('function drawTraitLooks(s){') + 2400), cbUses = (tl.match(/\bCB\b/g) || []).length;
+  /* the screen's own finger on a shut shop (shutAt) is gone; THE BOSSES' map keeps a shutAt of its own for blocks, a different thing */
+  const tap = !/\bshutAt\b/.test(body) && /var k = hitAt\(e\.clientX - r\.left, e\.clientY - r\.top\);/.test(body) && /var pe = tapPerson\(e\.clientX - r\.left, e\.clientY - r\.top, !!k\);/.test(body);
+  const map = rd('slices/BOHEMIA_CITY_WORLD.html'), handsNear = /near: townMixNear/.test(map);
+  const planted = OLD.test("function drawShut(c, s, k){ var P = shutPicture(k, W, H, pw, ph, !!view.night); }") && OLD.test("x.strokeStyle = 'rgba(' + Math.round(158*dim) + ',' + Math.round(30*dim)");
+  ok('S2 no shutter and no red X anywhere: ' + files.length + ' files the game loads, the old look\'s code in ' + hits.length + (hits.length ? ' (' + hits.slice(0, 4).join(', ') + ')' : '') + '; the shut loop draws the dark front only (' + loop + ', CB read ' + cbUses + ' times); the tap has no shut branch (' + tap + '); the map hands no nearest shop (' + !handsNear + ')',
+     files.length > 50 && hits.length === 0 && loop && cbUses === 3 && tap && !handsNear);
+  ok('S2 PLANTED: the old shutter and its red X, written back as a string, are caught by the same scan', planted);
   const s3 = [/if \(RR\.flood !== false\) flood\(st, ox, oy, f, nt0, a, col, hi\);/.test(rr), /var FLOOD_R = 2, FLOOD_MAX = 6;/.test(rr), /function floodReach\(\) \{[\s\S]{0,80}manPx\(\) \* 1\.6 \/ TW/.test(rr), /function floodCells\(st, R\)[\s\S]{0,600}if \(!walk\(x, y\)\) continue;/.test(rr),
     /function floodPic\(/.test(rr) && /mapDepthRef\(P\.far\.x, P\.far\.y\)/.test(rr) && /FLOOD_PIC\.n >= 24/.test(rr), /mapArtBeat\(\)/.test(rr.slice(rr.indexOf('function flood('))), /RR\.drew\.landWater\+\+/.test(rr), !/if \(!st\.open\) diamond\(/.test(rr)];
   ok('S3 every landing floods its street (open or under a street), the road blocks within two or more (past the raft, a man\'s size at every zoom), painted once a size and kept (24 at most), cut by what stands in front, on the beat; the dark diamond gone (' + s3.join(',') + ')', s3.every(Boolean));
@@ -104,36 +120,87 @@ async function pageRun() {
     const oldSum = T.reduce((a, o) => a + o.old, 0), tapSum = T.reduce((a, o) => a + o.tap, 0);
     ok('P1 PLANTED: the old block-distance asked at the same points says the shops ' + oldSum + ' of ' + tapSum + ' (' + Object.keys(thumb).map(n => n + ' ' + thumb[n].oldPct + '%').join(', ') + '; EYES 3 measured 75 / 84 / 100)', oldSum < tapSum);
 
-    /* ---- P2 SHUT ---- */
-    const shut = await fr.evaluate(async () => { const A = townMixAll(), RL = ['smith', 'armourer', 'bar', 'barber', 'clinic'];
-      const nm = Object.keys(A).filter(n => A[n].tier !== 'camp').sort((a, b) => A[a].open.length - A[b].open.length)[0], b = ctBases()[nm];
-      try { loopClose(); } catch (e) {} loopOpenTown({ name: nm, x: b.x | 0, y: b.y | 0, tier: mapTierOf(nm) }); const W = LOOP.frame.contentWindow;
-      for (let i = 0; i < 80; i++) { await new Promise(r => setTimeout(r, 250)); if (W.__TOWN_MIX_HERE && W.__TOWN_MIX_HERE.place === nm && W.BohemiaSettlement && Object.keys(W.BohemiaSettlement.shut()).length) break; }
-      await new Promise(r => setTimeout(r, 1200));
-      const BS = W.BohemiaSettlement, C = W.document.getElementById('cv'), c = C.getContext('2d');
-      BS.still(true); BS.drawMs(1); const H = W.__TOWN_MIX_HERE || {}, SH = BS.shut();
-      const dpr = C.width / C.getBoundingClientRect().width || 1;   /* the screen draws in CSS pixels at the glass's ratio */
-      const count = (r, f) => { const x = Math.max(0, Math.round(r[0] * dpr)), y = Math.max(0, Math.round(r[1] * dpr)), w = Math.min(C.width - x, Math.round(r[2] * dpr)), h = Math.min(C.height - y, Math.round(r[3] * dpr)); if (w < 2 || h < 2) return { n: 0, of: 0 };
-        const D = c.getImageData(x, y, w, h).data; let n = 0; for (let i = 0; i < D.length; i += 4) if (f(D[i], D[i + 1], D[i + 2])) n++; return { n, of: w * h }; };
-      const plank = (r, g, b) => Math.abs(r - 107) < 22 && Math.abs(g - 82) < 22 && Math.abs(b - 54) < 22 && r - b > 35;
-      const steel = (r, g, b) => Math.max(r, g, b) - Math.min(r, g, b) < 18 && r > 35;
-      const red = (r, g, b) => r > 110 && g < 70 && b < 70 && r - g > 60;
-      /* RE-AIMED by WORLD 29 12/6 (VAMILY rule 545, 'every shop is where it looks like it is'): a shut shop over an OPEN one's door (a
-         fortress's barber over its gun shop) has no shutter of its own; its board upstairs wears the red X (s.sign, when COOK's signs
-         record has it) and the open shop's door stays open */
-      const rows = Object.keys(SH).map(k => { const s = SH[k];
-        if (s.upstairs) { const rd3 = s.sign ? count(s.sign, red) : { n: 0, of: 1 }; return { k, upstairs: s.upstairs, sign: !!s.sign, red: +(rd3.n / rd3.of).toFixed(3) }; }
-        const st = count(s.at, steel), pk = count(s.at, plank), rd2 = count(s.sign, red);
-        return { k, icon: s.icon, steel: +(st.n / st.of).toFixed(2), plank: +(pk.n / pk.of).toFixed(3), red: +(rd2.n / rd2.of).toFixed(3) }; });
-      /* PLANTED: the planks drawn on the first shut box, read by the same counter */
-      let planted = null; const k0 = Object.keys(SH).filter(k => !SH[k].upstairs)[0];
-      if (k0) { const a = SH[k0].at; c.save(); BS.planks({ x: a[0] - a[2] * .1, y: a[1] - a[3], w: a[2] * 1.2, h: a[3] * 2 }); c.restore(); const pk = count(a, plank); planted = +(pk.n / pk.of).toFixed(3); BS.drawMs(1); }
-      BS.still(false); try { loopClose(); } catch (e) {}
-      return { nm, boarded: (H.boarded || []).slice().sort(), shut: Object.keys(SH).sort(), rows, planted, rolled: A[nm].open }; });
-    const want = { smith: 'w_rifle', armourer: 'b_armourer', clinic: 's_meds', bar: 'w_bottles', barber: 'scissors', arms: 'w_shotgun' };
-    ok('P2 SHUT: ' + shut.nm + ' (rolled ' + shut.rolled.join('+') + ') stands ' + shut.shut.join(', ') + ' shut: ' + shut.rows.map(r => r.upstairs ? r.k + ' (over the open ' + r.upstairs + ', no shutter; its board ' + (r.sign ? 'red X ' + r.red : 'not in the signs record') + ')' : r.k + ' (' + r.icon + ', steel ' + r.steel + ', planks ' + r.plank + ', red X ' + r.red + ')').join('; '),
-       shut.shut.length >= 2 && shut.shut.join() === shut.boarded.join() && shut.rows.every(r => r.upstairs ? (!r.sign || r.red > 0.03) : (r.icon === want[r.k] && r.steel > 0.45 && r.plank < 0.02 && r.red > 0.03)));
-    ok('P2 PLANTED: the planks drawn over the same shutter read as planks to the same counter (' + shut.planted + ' of its pixels)', shut.planted != null && shut.planted > 0.05);
+    /* ---- P2 A PLAIN DARK BUILDING (RE-AIMED by WORLD 33 12/12, VAMILY rule 620) ----
+       Three towns with shops missing (the fewest open), day and night, walked into through the map's own door. People, signs and the
+       doors' glow are held off so the measure sees the buildings: inside each shut shop's building the glass must be the town's own
+       picture with that shop's dark front laid on (WORLD 26's patches) under the screen's vignette, pixel for pixel; nothing else is on
+       it. A shop whose building never had a painted front has no patches and is held to the same: nothing over it. */
+    const plain = async (nm, night) => fr.evaluate(async (a) => { const nm = a[0], night = a[1], sl = ms => new Promise(r => setTimeout(r, ms));
+      try { loopClose(); } catch (e) {} const b = ctBases()[nm]; loopOpenTown({ name: nm, x: b.x | 0, y: b.y | 0, tier: mapTierOf(nm) }); const W = LOOP.frame.contentWindow;
+      for (let i = 0; i < 80; i++) { await sl(250); if (W.__TOWN_MIX_HERE && W.__TOWN_MIX_HERE.place === nm && W.BohemiaSettlement && W.BohemiaSettlement.picIn()) break; }
+      const BS = W.BohemiaSettlement, H = W.__TOWN_MIX_HERE || {}, shut = (H.boarded || []).slice().sort();
+      W.postMessage({ type: 'BOHEMIA_CAMP_TIME', town: nm, night: night, hours: 0, day: 1, min: night ? 23 * 60 : 12 * 60 }, '*');   /* the town's light, as a rest in it turns it */
+      for (let i = 0; i < 80; i++) { await sl(250); if (BS.night() === night && BS.picIn() && shut.length && shut.every(k => BS._front(k))) break; }
+      await sl(600);
+      const RB = W.BohemiaRigBodies, C = W.document.getElementById('cv'), c = C.getContext('2d'), dpr = C.width / C.getBoundingClientRect().width || 1;
+      const out = { nm, night: BS.night(), shut, mix: (H.mix || []).slice(), rows: [], open: [] };
+      try {
+        BS.still(true); BS.walkers(false); BS.glow(false); BS.signs(false); W.BohemiaRigBodies = undefined;
+        const dd = (A, B, i) => Math.abs(A[i] - B[i]) + Math.abs(A[i + 1] - B[i + 1]) + Math.abs(A[i + 2] - B[i + 2]);
+        const red = (A, i) => A[i] > 110 && A[i + 1] < 70 && A[i + 2] < 70 && A[i] - A[i + 1] > 60;
+        const pics = {};
+        let v, F, opens, CW, CH, RD, RL, RO, G0, mask, agree = 1;
+        const each = (r, f) => { const x0 = Math.max(0, Math.floor(r[0] * dpr)), y0 = Math.max(0, Math.floor(r[1] * dpr)), x1 = Math.min(CW, Math.ceil((r[0] + r[2]) * dpr)), y1 = Math.min(CH, Math.ceil((r[1] + r[3]) * dpr));
+          for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) f((y * CW + x) * 4); };
+        /* one frame of the screen's own draw, read in the same breath (nothing else paints in between) */
+        const grab = (after) => { BS.drawMs(1); if (after) after(); return c.getImageData(0, 0, CW, CH).data; };
+        for (let t = 0; t < 16; t++) {   /* the town settles (its turn's glide, its light, its picture unpacked) before it is measured */
+          BS.drawMs(1); v = BS._view(); CW = C.width; CH = C.height; F = {};
+          shut.forEach(k => { F[k] = BS._front(k); }); opens = out.mix.filter(k => { const f = BS._front(k); return f && f.at.length; }); opens.forEach(k => { F[k] = BS._front(k); });
+          if (shut.some(k => !F[k] || !F[k].box)) { out.err = 'no building for ' + shut.filter(k => !F[k] || !F[k].box).join(','); await sl(500); continue; } out.err = null;
+          const url = F[shut[0]].pic; if (!pics[url]) pics[url] = await new Promise(res => { const im = new W.Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = url; });
+          const pic = pics[url]; if (!pic) { out.err = 'the picture did not load: ' + url; return out; } out.pic = url;
+          const mk = (dark) => { const R = W.document.createElement('canvas'); R.width = CW; R.height = CH; const x = R.getContext('2d');
+            x.setTransform(dpr, 0, 0, dpr, 0, 0); x.imageSmoothingEnabled = false; x.fillStyle = '#1a140f'; x.fillRect(0, 0, v.W, v.H); x.drawImage(pic, v.ox, v.oy, v.pw * v.s, v.ph * v.s);
+            dark.forEach(k => F[k].at.forEach(r => x.drawImage(F[k].im, r[4], r[5], r[6], r[7], r[0], r[1], r[2], r[3])));
+            const g = x.createRadialGradient(v.W / 2, v.H / 2, 40, v.W / 2, v.H / 2, Math.max(v.W, v.H) * 0.75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.45)'); x.fillStyle = g; x.fillRect(0, 0, v.W, v.H);
+            return x.getImageData(0, 0, CW, CH).data; };
+          RD = mk(shut); G0 = grab();
+          let n = 0, bad = 0; for (let i = 0; i < G0.length; i += 64) { n++; if (dd(G0, RD, i) > 60) bad++; } agree = bad / n;
+          if (agree < 0.03) { RL = mk([]); RO = mk(shut.concat(opens)); break; } await sl(700); }
+        out.settled = +agree.toFixed(4); out.darkRec = BS.dark();
+        if (out.err) return out;
+        if (!RL) { out.err = 'the town never settled: ' + out.settled + ' of the glass off its picture'; return out; }
+        mask = new Uint8Array(CW * CH); shut.forEach(k => F[k].at.forEach(r => each(r, i => { mask[i >> 2] = 1; })));
+        const glassBox = k => { const bx = F[k].box; return [v.ox + bx[0] * v.s, v.oy + bx[1] * v.s, (bx[2] - bx[0]) * v.s, (bx[3] - bx[1]) * v.s]; };
+        const measure = (G) => {
+          const rows = shut.map(k => { let n = 0, over = 0, nred = 0; each(glassBox(k), i => { n++; if (dd(G, RD, i) > 60) over++; if (red(G, i) && !red(RD, i)) nred++; });
+            let moves = 0, dark = 0, lit = 0; const seen = new Set();
+            F[k].at.forEach(r => each(r, i => { if (seen.has(i)) return; seen.add(i); if (dd(RL, RD, i) > 60) { moves++; if (dd(G, RD, i) <= 60) dark++; if (dd(G, RL, i) <= 60) lit++; } }));
+            return { k, px: n, over: n ? +(over / n).toFixed(4) : null, red: nred, patches: F[k].at.length, moves, dark: moves ? +(dark / moves).toFixed(3) : null, lit: moves ? +(lit / moves).toFixed(3) : null }; });
+          const open = opens.map(k => { let moves = 0, lit = 0; const seen = new Set();
+            F[k].at.forEach(r => each(r, i => { if (seen.has(i) || mask[i >> 2]) return; seen.add(i); if (dd(RL, RO, i) > 60) { moves++; if (dd(G, RL, i) <= 60) lit++; } }));
+            return { k, moves, lit: moves ? +(lit / moves).toFixed(3) : null }; });
+          return { rows, open }; };
+        const m0 = measure(G0); out.rows = m0.rows; out.open = m0.open;
+        /* PLANTED 1: the old look drawn back over the widest shut building (its steel shutter, a man tall; its sign with the red X) */
+        const k0 = shut.slice().sort((p, q) => F[q].box[2] - F[q].box[0] - (F[p].box[2] - F[p].box[0]))[0], gb = glassBox(k0);
+        out.plantOld = measure(grab(() => { c.save(); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+          const sw = gb[2] * .6, sh = Math.min(gb[3] * .45, 60), sx = gb[0] + gb[2] / 2 - sw / 2, sy = gb[1] + gb[3] - sh - 2;
+          c.fillStyle = 'rgb(116,118,116)'; c.fillRect(sx, sy, sw, sh); c.fillStyle = 'rgb(64,64,62)'; c.fillRect(sx, sy, sw, 4);
+          for (let y = sy + 4; y < sy + sh; y += 4) { c.fillStyle = 'rgba(58,60,58,.55)'; c.fillRect(sx, y + 3, sw, 1); }
+          const pw = Math.min(sw, 44), ph = pw * .8, px = gb[0] + gb[2] / 2 - pw / 2, py = sy - ph - 4; c.fillStyle = 'rgb(150,140,116)'; c.fillRect(px, py, pw, ph);
+          c.strokeStyle = 'rgba(158,30,22,.85)'; c.lineWidth = Math.max(2, pw * .07); c.lineCap = 'round'; c.beginPath(); c.moveTo(px + pw * .14, py + ph * .14); c.lineTo(px + pw * .86, py + ph * .86); c.moveTo(px + pw * .86, py + ph * .14); c.lineTo(px + pw * .14, py + ph * .86); c.stroke(); c.restore(); })).rows.filter(r => r.k === k0)[0];
+        /* PLANTED 2: the shut fronts left lit (window.__DEAD_SIGNS_LIT, the way WORLD 26 found them) */
+        W.__DEAD_SIGNS_LIT = true; out.plantLit = measure(grab()).rows.filter(r => r.moves > 0); W.__DEAD_SIGNS_LIT = false;
+        /* PLANTED 3: an open shop drawn dark */
+        if (opens.length) { const o0 = opens[0]; out.plantOpen = measure(grab(() => { c.save(); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.imageSmoothingEnabled = false;
+          F[o0].at.forEach(r => c.drawImage(F[o0].im, r[4], r[5], r[6], r[7], r[0], r[1], r[2], r[3])); c.restore(); })).open.filter(r => r.k === o0)[0]; }
+      } finally { W.BohemiaRigBodies = RB; W.__DEAD_SIGNS_LIT = false; BS.still(false); BS.walkers(true); BS.glow(true); BS.signs(true); try { loopClose(); } catch (e) {} }
+      return out; }, [nm, night]);
+    const P2T = await fr.evaluate(() => { const A = townMixAll(); return Object.keys(A).filter(n => A[n].tier !== 'camp').sort((a, b) => A[a].open.length - A[b].open.length || (a < b ? -1 : 1)).slice(0, 3); });
+    const V = []; for (const nm of P2T) for (const night of [false, true]) { const q = await plain(nm, night); q.want = night; V.push(q); }
+    const say = q => q.nm + (q.night ? ' night' : ' day') + (q.err ? ' ' + q.err : ': ' + q.rows.map(r => r.k + ' (over ' + r.over + ', new red ' + r.red + (r.patches ? ', front dark ' + r.dark + ' of ' + r.moves + ' px' : ', no painted front') + ')').join(' ') + '; open ' + q.open.map(r => r.k + ' lit ' + r.lit).join(' ') + '; settled ' + q.settled);
+    ok('P2 A PLAIN DARK BUILDING, nothing over it: ' + V.map(say).join(' | '),
+       V.length === 6 && V.every(q => !q.err && q.night === q.want && q.shut.length >= 2 && q.rows.length === q.shut.length &&
+         q.rows.every(r => r.px > 400 && r.over <= 0.01 && r.red <= 3 && (!r.patches || (r.moves > 20 && r.dark >= 0.97 && r.lit <= 0.05))) && q.rows.some(r => r.patches) &&
+         q.open.every(r => r.moves < 20 || r.lit >= 0.95)) && V.some(q => q.open.some(r => r.moves >= 20)));
+    ok('P2 PLANTED (the old look): the steel shutter and the red X drawn back over one shut building are caught: ' + V.map(q => q.nm + (q.night ? ' night ' : ' day ') + (q.plantOld ? q.plantOld.k + ' over ' + q.plantOld.over + ', new red ' + q.plantOld.red : '?')).join(', '),
+       V.every(q => q.plantOld && q.plantOld.over >= 0.05 && q.plantOld.red >= 30));
+    ok('P2 PLANTED (the front left lit): window.__DEAD_SIGNS_LIT is caught, the shut fronts read lit: ' + V.map(q => q.nm + (q.night ? ' night ' : ' day ') + (q.plantLit || []).map(r => r.k + ' dark ' + r.dark).join(' ')).join(', '),
+       V.every(q => q.plantLit && q.plantLit.length && q.plantLit.every(r => r.dark <= 0.5 && r.over > 0)));
+    ok('P2 PLANTED (an open shop drawn dark): its front no longer reads lit: ' + V.map(q => q.nm + (q.night ? ' night ' : ' day ') + (q.plantOpen ? q.plantOpen.k + ' lit ' + q.plantOpen.lit + ' of ' + q.plantOpen.moves + ' px' : 'none')).join(', '),
+       V.filter(q => q.plantOpen && q.plantOpen.moves >= 20).length >= 3 && V.every(q => !q.plantOpen || q.plantOpen.moves < 20 || q.plantOpen.lit <= 0.5));
 
     /* ---- P3 THE WATER ---- */
     const wet = await fr.evaluate(async () => { const sl = ms => new Promise(r => setTimeout(r, ms)); try { loopClose(); } catch (e) {}

@@ -29,7 +29,7 @@ async function shot(tag, town, size, focus, shut) {
     await p.evaluate(k => BohemiaSettlement.where(k), focus); await p.waitForTimeout(1500);
     const f = path.join(OUT, tag + '_' + town + '_' + size + '_' + focus + (shut ? '_shut' : '') + '.png');
     await p.screenshot({ path: f });
-    const info = await p.evaluate(() => ({ src: BohemiaSettlement.drawnSrc(), shut: BohemiaSettlement.shut() }));
+    const info = await p.evaluate(() => ({ src: BohemiaSettlement.drawnSrc(), dark: BohemiaSettlement.dark() }));
     console.log(path.basename(f), JSON.stringify(info).slice(0, 300));
     await ctx.close();
   } finally { await b.close(); srv.close(); }

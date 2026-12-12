@@ -1,5 +1,26 @@
 # WORLD (one file per lane, written only by WORLD; newest block on top)
 
+WORLD THIRTY-THREE (12/12; VAMILY rule 620, ask row 1090; Paolo 12/12: 'all those fucked up floating garages and signs with red X's
+over them to let me know that shops are not available in the settlement... remove all of them from the game'). BUILD 12/12q - NO
+SHUTTERS, NO RED X'S: A SHOP A TOWN LACKS IS JUST A DARK BUILDING. SHIPPED, BUILT, NOT YET SEEN. TAB: RUN (any town; Blues, Church,
+Reds each lack three shops). Record: records/BOHEMIA_WORLD_THIRTY_THREE_NO_SHUTTERS_NO_RED_X_12_12_26.md. Pictures:
+records/target/world33/BEFORE_AND_AFTER_12_12.jpg. Post-mortem: graveyard/the_shutters_and_the_red_x_12_12_26/POSTMORTEM.txt.
+- DELETED in slices/BOHEMIA_SETTLEMENT_SCREEN.html: WORLD 22's shutter and dead sign (drawShut, shutPicture, shutScissors, shutRand,
+  SHUT_ICON, SHUT_IM, SHUT_PIC and its let-go line), WORLD 29's sprayed X (shutUpstairs, shutX), the planks (drawPlanks,
+  __SHUT_AS_PLANKS), WORLD 24's shut answer (SHUT_SAY, shutAt, shutHours, shutLine, shutTap, __SHUT_TAPPED, the tap's shut branch,
+  S.webShut), the API's shut/planks/_shutAt. In BOHEMIA_CITY_WORLD.html: NEAR_SHOP, townMixNear, the place's 'near'. Two dead card
+  makers (world22, world24). KEPT: WORLD 26's dark front (deadSignsHere, deadSignDraw) is the only thing drawn on a shut shop.
+- NEW HOOKS: BohemiaSettlement.dark() (shut shops, front off this frame), _front(k) (its dark patches on the glass, shut or open;
+  null patches = a building with no painted front), _darkAt(k) (panned to, a spot clear of bodies).
+- GATES: THE TOWNS READ TRUE 14/0 (S2: no old-look code in any of 872 game files; P2: three towns day and night, every shut building
+  = the picture + its dark front pixel for pixel, 0 off, 0 new red, open fronts 100% lit; three plants caught). THE PLACES BESIDE A
+  TOWN 13/0 (a finger on a shut shop opens nothing). THE YARD IS A BUILDING 12/0 (P6: barber dark over the open gun shop, 10 of 10).
+  THE KENNEL AND THE YARD OPEN 12/0. NOT EVERY TOWN HAS THE SAME STUFF 13/0. DEMO BUILD 25/0. PAGES PUBLISH 31/0. THE NEXT THREE
+  CHANGE THE MAP and SHIPPED TRUTH do not read the shutter (their 'shut' is the bosses' gates and mines): untouched.
+- NOT MINE, NAMED: FACTIONS TWO's feud line for a shop a feud shut (leaders.json shop.says.shut) was only said by the deleted shut
+  answer; the feud still shuts the shop, the line is unheard (FACTIONS' to route to the bar or the feed if wanted).
+- NEXT ON THIS LANE (not opened): nothing; the job is done.
+
 WORLD THIRTY-TWO (12/12; VAMILY rules 608 and 613, ask rows 1061, 1070, 1072; Paolo 12/12: 'way too much text on screen showing me
 the offscreen map locations'; 'just say that altogether bro'; 'another button that can help us track all of these things'). BUILD 12/12c -
 THE MAP SAYS LESS. SHIPPED, BUILT, NOT YET SEEN. TAB: MAP (the demo's map, out of a town).

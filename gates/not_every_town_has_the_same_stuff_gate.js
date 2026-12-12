@@ -21,7 +21,7 @@
      ON THE PAGE (the demo, a phone upright, THE STRANGER'S GAME: fog on)
      P1 the valley's places rolled: thirteen (his own place not), none alike
      P2 three towns walked into: each opens exactly what it rolled (plus the hall, the board, the stall, the lot), a shop it did not roll
-        has no door and its building stands boarded up; the bench (fog off) opens every shop as before
+        has no door and its building stands as a plain dark building (WORLD 33, rule 620: no shutter, no X); the bench (fog off) opens every shop as before
      P3 his map remembers: after the visit a held finger on the town says what it had; a town not walked into says nothing
      P4 nothing threw
    Run: node gates/not_every_town_has_the_same_stuff_gate.js [static] */
@@ -112,7 +112,7 @@ async function pageRun() {
     }
     const same = got.length === 3 && got.every(g => g.shops.slice().sort().join() === g.rolled.slice().sort().join() && g.keeps && g.boxesGone && g.boarded.length > 0 === (g.boarded.split(',').filter(Boolean).length > 0));
     const boardedOk = got.every(g => g.boarded.split(',').filter(Boolean).every(k => g.rolled.indexOf(k) < 0));
-    ok('P2 three towns walked into (one of each size) open exactly what they rolled: ' + got.map(g => g.nm + ' ' + (g.shops.join('+') || 'nothing') + ' (rolled ' + (g.rolled.join('+') || 'nothing') + '; boarded up ' + (g.boarded || 'none') + ')').join(', ') + '; the hall, the board and the stall in each; a shop not rolled has no door and stands boarded up', same && boardedOk && got.some(g => g.boarded));
+    ok('P2 three towns walked into (one of each size) open exactly what they rolled: ' + got.map(g => g.nm + ' ' + (g.shops.join('+') || 'nothing') + ' (rolled ' + (g.rolled.join('+') || 'nothing') + '; dark ' + (g.boarded || 'none') + ')').join(', ') + '; the hall, the board and the stall in each; a shop not rolled has no door and stands dark, nothing drawn over it', same && boardedOk && got.some(g => g.boarded));
     const bench = await fr.evaluate(() => { const was = FOG.on; FOG.on = false; let v; try { v = townMixOpen('Reds'); } finally { FOG.on = was; } return v; });
     ok('P2 the bench (the checkers\' valley, fog off) opens every shop as before: the Reds hand the town ' + JSON.stringify(bench), bench === null);
     const nv = await fr.evaluate(() => { const A = townMixAll(), bs = ctBases(); for (const n in A) { if (BohemiaHisMap.state().shops[n]) continue; const b = bs[n]; BohemiaHisMap.menu([b.x | 0, b.y | 0], 200, 300); const el = document.querySelector('#hismapmenu [data-k="shops"]'); BohemiaHisMap.close(); return { n, line: el ? el.textContent : null }; } return null; });

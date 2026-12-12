@@ -5,7 +5,9 @@
    Battle Brothers builds small places OUTSIDE a settlement (its attached locations), up to its file's cap; each one that works lets one
    more man stand in the hall, adds 3% to the town's prices both ways, and changes its shops (an ore smelter gives the weaponsmith's
    greatsword a second roll at R 45). Ours now rolls them once a game from the coordinator's count of Battle Brothers' own files, and the
-   town's keeper names them. And a finger on a SHUT shop is answered: the nearest one in the street says where the nearest open one is.
+   town's keeper names them. RE-AIMED by WORLD 33 12/12 (VAMILY rule 620, 608, 545(c)): a shop the town lacks is a plain dark building,
+   not a door; the neighbour's answer on a shut shop (WORLD 24's 'the nearest one is...') and the map's nearest-shop count are deleted:
+   Battle Brothers shows a town only what it has, and a finger on what it lacks opens nothing.
      STATIC (node)
      S1 THE DATA: town_mix.json attached is the record's s5 (tools/bohemia_world24_attached_places.py check); every one of our places'
         files has a cap and its places, every place has his words; the military chances are CAMP FIVE's posts (one record, one count)
@@ -16,16 +18,15 @@
         and stays the same all of one refill's days
      S4 THE PRICE AND THE SHELF: ECONOMY's townMult reads the working ones (a fortress with three: 1.19); the greatsword at a gun shop
         with a working smelter beside it 73.5% a delivery (40.6% without, the same for a burned one or a place the map did not roll)
-     S5 THE WIRING: the map hands each town its places (with his words) and the nearest of every shop it lacks; the hall rolls its men
-        with the working places; its keeper names them; a finger with no building under it asks the shut shops; one roll, no copy
+     S5 THE WIRING: the map hands each town its places (with his words) and no nearest-shop count; the hall rolls its men with the
+        working places; its keeper names them; a finger on a shut shop has no branch (no answer, no sheet); one roll, no copy
      S6 ONE ACT (rule 510): the day card says 'since you came', never 'this generation'
      ON THE PAGE (the demo, a phone upright, the stranger's game: fog on)
      P1 THREE TOWNS WALKED INTO (a fortress, a town, a camp): what the screen holds is the map's own roll; the hall holds the clock's men
         for its working places; its keeper names every working one (the news first: a full hall keeps him to one line) and says the
         burned one burned; then his map's held finger on each names the places beside it (Battle Brothers' settlement tooltip)
-     P2 A FINGER ON A SHUT SHOP (a real pointer down and up on the glass): a face in the street answers in a sheet, naming the nearest
-        town the valley rolls that shop for (counted here apart from the map's answer), its hours on the road and the way it lies;
-        PLANTED: the same finger on an open building opens that building, not the answer
+     P2 A FINGER ON A SHUT SHOP (a real pointer down and up on its dark front, nobody's body under it): nothing opens, no sheet, nobody
+        speaks; PLANTED: the same finger on an open building opens that building
      P3 THE BENCH (fog off, what older checkers measure): no places handed, the hall at the size's men as before
      P4 nothing threw
    Run: node gates/the_places_beside_a_town_gate.js [static]   About 3 minutes. */
@@ -86,12 +87,12 @@ function statics() {
      Math.abs(withS - want2) <= 1.2 && [none, burned, unrolled].every(x => Math.abs(x - want1) <= 1.2));
 
   const map = rd('slices/BOHEMIA_CITY_WORLD.html'), scr = rd('slices/BOHEMIA_SETTLEMENT_SCREEN.html'), tm = rd('engine/bohemia_town_mix.js');
-  const w = { mapHands: /posts: townMixPosts\(t\.name\), attached: townMixAttached\(t\.name\), near: townMixNear\(t\.name\) \}/.test(map),
+  const w = { mapHands: /posts: townMixPosts\(t\.name\), attached: townMixAttached\(t\.name\) \}/.test(map) && !/townMixNear/.test(map),
     words: /BohemiaTownMix\.attachedWords\(TOWN_MIX\.data, e\.attached \|\| \[\]\)/.test(map),
     hall: /BohemiaTownClock\.menRoll\(TOWN_CLOCK, S\.place\.tier, attachedNow\(\), S\.place\.name, buildDay\(\)\)/.test(scr),
     keeper: /men\.length \? besideLead\(\) \+ ' Look them over/.test(scr) && /line = tl \+ \(k === 'hall' && !traitMult\(\)\.none \? besideSay\(\) : ''\) \+ clockTail\(k\)/.test(scr),
     heldFinger: /BohemiaHisMap\.shopsSeen\(t\.name, __mx, \[t\.x, t\.y\], townMixAttached\(t\.name\)\)/.test(map) && /be\.dataset\.k = 'beside'/.test(rd('slices/bohemia_his_map.js')),
-    shutTap: /sh = k \? null : shutAt\(e\.clientX - r\.left, e\.clientY - r\.top\)/.test(scr) && /tapPerson\(e\.clientX - r\.left, e\.clientY - r\.top, !!\(k \|\| sh\)\)/.test(scr) && /if\(sh\)\{ shutTap\(sh\); return; \}/.test(scr),
+    noShutTap: !/\b(shutAt|shutTap|shutLine|SHUT_SAY)\b/.test(scr.replace(/\/\*[\s\S]*?\*\//g, '')) && /var pe = tapPerson\(e\.clientX - r\.left, e\.clientY - r\.top, !!k\);/.test(scr),   /* WORLD 33 (rule 620): a shut shop is no door */
     shelf: /SO\.shelf\(rows\.filter\(function\(r\)\{ return held\.indexOf\(r\.id\) < 0; \}\), \{at:at, tier:tier, rnd:R0, place:S\.place/.test(scr),   /* ARMORY 7 (12/6): every shelf dealt by its list (SO.shelf), the place handed in so the smelter's roll is read */
     oneRoll: /return attached\(F, twin, seed, name\)\.filter\(function \(a\) \{ return a\.active && mil\.indexOf\(a\.id\) >= 0; \}\)/.test(tm),
     noCopy: (scr.match(/function besideSay\(/g) || []).length === 1 && !/attachedWords/.test(scr) };
@@ -129,37 +130,35 @@ async function pageRun() {
       return !!x.held2 && x.held2.indexOf('BESIDE IT: ') === 0 && up.every(n => x.held2.indexOf(n) >= 0) && (dn ? x.held2.indexOf(dn + ' BURNED') >= 0 : x.held2.indexOf('BURNED') < 0); };
     ok('P1 his map remembers: a held finger on each town he walked into names the places beside it (Battle Brothers\' tooltip): ' + walk.map(x => '"' + x.held2 + '"').join(' | '), walk.every(heldOk));
 
-    /* ---- P2 A FINGER ON A SHUT SHOP ---- */
+    /* ---- P2 A FINGER ON A SHUT SHOP (RE-AIMED by WORLD 33 12/12, VAMILY rule 620): a plain dark building, nothing opens ---- */
     const sh = await fr.evaluate(async () => {
       const A = townMixAll(), sl = ms => new Promise(r => setTimeout(r, ms)), bs = ctBases();
       const nm = Object.keys(A).filter(n => A[n].tier !== 'camp' && A[n].open.length <= 3).sort((a, b) => A[a].open.length - A[b].open.length)[0] || Object.keys(A).filter(n => A[n].tier !== 'camp')[0];
       const b = bs[nm]; try { loopClose(); } catch (e) {} loopOpenTown({ name: nm, x: b.x | 0, y: b.y | 0, tier: mapTierOf(nm) }); const W = LOOP.frame.contentWindow;
       for (let i = 0; i < 80; i++) { await sl(250); if (W.__TOWN_MIX_HERE && W.__TOWN_MIX_HERE.place === nm && (W.__TOWN_MIX_HERE.boarded || []).length) break; }
       await sl(1400);
-      const shut = (W.__TOWN_MIX_HERE.boarded || []).slice(), k = shut.filter(x => x === 'smith' || x === 'armourer')[0] || shut[0];
-      /* counted here, apart from the map: the nearest other town the valley rolls that shop for (or a camp's stall of both) */
-      const SHOPS = { smith: ['smith', 'arms'], armourer: ['armourer', 'arms'], arms: ['arms', 'smith', 'armourer'], bar: ['bar'], barber: ['barber'], clinic: ['clinic'] };
-      let best = null, bd = 1e9; for (const n in A) { if (n === nm || !bs[n] || !A[n].open.some(o => SHOPS[k].indexOf(o) >= 0)) continue; const dd = Math.hypot((bs[n].x | 0) - (b.x | 0), (bs[n].y | 0) - (b.y | 0)); if (dd < bd) { bd = dd; best = n; } }
+      /* what the town tells the map (its own log of every post: a mouth speaking, a door opened) */
+      const shut = (W.__TOWN_MIX_HERE.boarded || []).slice(), log = () => (W.__settleLog || []).map(m => String(m.act || ''));
       const tap = async (pt) => { const cv = W.document.getElementById('cv'), o = { clientX: pt.x, clientY: pt.y, pointerId: 7, bubbles: true, isPrimary: true, pointerType: 'touch' };
         cv.dispatchEvent(new W.PointerEvent('pointerdown', o)); await sl(60); W.dispatchEvent(new W.PointerEvent('pointerup', o)); await sl(900); };
-      try { W.BohemiaSettlement._hide(); } catch (e) {}
-      W.BohemiaSettlement._shutAt(k); await sl(300); const pt2 = W.BohemiaSettlement._shutAt(k);   /* pans to it, then reads it where it stands */
-      W.__SHUT_TAPPED = null; await tap(pt2);
-      const said = W.__SHUT_TAPPED, sheetOn = W.document.getElementById('sheet').classList.contains('on'), p = W.document.querySelector('#sbody .who .say p'), face = W.document.querySelector('#sbody .who canvas, #sbody .who img, #sbody .who .face');
-      const nmEl = W.document.querySelector('#sbody .who .say .nm');
-      return { nm, k, shut, best, said, sheetOn, line: p ? p.textContent : '', face: !!face, who: nmEl ? nmEl.textContent : '', pt: !!pt2 };
+      const rows = [];
+      for (const k of shut) { try { W.BohemiaSettlement._hide(); } catch (e) {} await sl(200);
+        W.BohemiaSettlement._darkAt(k); await sl(300); const pt2 = W.BohemiaSettlement._darkAt(k);   /* pans to it, then a spot of its dark front where it stands, nobody's body on it */
+        if (!pt2) { rows.push({ k, pt: false }); continue; }
+        const n0 = log().length; await tap(pt2);
+        const on = W.document.getElementById('sheet').classList.contains('on'); rows.push({ k, pt: true, sheetOn: on, who: on && !!W.document.querySelector('#sbody .who'), said: log().slice(n0).filter(a => /talk|open|person|shut/i.test(a)) }); }
+      return { nm, shut, rows };
     });
-    const ln = sh.line || '', bestT = sh.best ? sh.best.charAt(0).toUpperCase() + sh.best.slice(1) : null;
-    ok('P2 a finger on ' + sh.nm + '\'s shut ' + sh.k + ' (shut: ' + sh.shut.join(', ') + '): ' + (sh.who || 'nobody') + ' answers with a face (' + sh.face + '): "' + ln + '" (the nearest that has it, counted here: ' + sh.best + ')',
-       sh.pt && sh.sheetOn && sh.face && sh.said && sh.said.k === sh.k && ln === sh.said.line && (bestT ? ln.indexOf(bestT + ' has ') >= 0 && /(a short walk|a few hours|half a day|a day|more than a day) (north|south|east|west|north-east|north-west|south-east|south-west)\./.test(ln) : /Nobody close has/.test(ln)));
-    const pl = await fr.evaluate(async (k) => { const W = LOOP.frame.contentWindow, sl = ms => new Promise(r => setTimeout(r, ms));
+    ok('P2 a finger on ' + sh.nm + '\'s shut shops (' + sh.shut.join(', ') + '), each a plain dark building: ' + sh.rows.map(r => r.k + (r.pt ? (r.sheetOn ? ' OPENED A SHEET' : ' nothing opened') + (r.said.length ? ' and said ' + r.said.join(',') : '') : ' had no spot clear of bodies')).join(', '),
+       sh.shut.length >= 1 && sh.rows.filter(r => r.pt).length >= 1 && sh.rows.every(r => !r.pt || (!r.sheetOn && !r.who && !r.said.length)));
+    const pl = await fr.evaluate(async () => { const W = LOOP.frame.contentWindow, sl = ms => new Promise(r => setTimeout(r, ms));
       try { W.BohemiaSettlement._hide(); } catch (e) {} await sl(300);
       const kk = (W.__TOWN_MIX_HERE.order || []).filter(o => o !== 'lot' && o !== 'build' && o !== 'hall')[0]; if (!kk) return null;
       W.BohemiaSettlement._where(kk); await sl(300); const at = W.BohemiaSettlement._where(kk); if (!at) return { kk, none: true };   /* pans to the door, then reads it where it stands */
       const cv = W.document.getElementById('cv'), o = { clientX: at.x, clientY: at.y, pointerId: 8, bubbles: true, isPrimary: true, pointerType: 'touch' };
-      W.__SHUT_TAPPED = null; cv.dispatchEvent(new W.PointerEvent('pointerdown', o)); await sl(60); W.dispatchEvent(new W.PointerEvent('pointerup', o)); await sl(900);
-      return { kk, tapped: W.__SHUT_TAPPED, open: W.document.getElementById('sheet').classList.contains('on') }; }, sh.k);
-    ok('P2 PLANTED: a finger on an open building (' + (pl && pl.kk) + ') opens it and never the shut answer (' + JSON.stringify(pl) + ')', !!pl && (pl.none || (pl.tapped === null && pl.open)));
+      cv.dispatchEvent(new W.PointerEvent('pointerdown', o)); await sl(60); W.dispatchEvent(new W.PointerEvent('pointerup', o)); await sl(900);
+      return { kk, open: W.document.getElementById('sheet').classList.contains('on') }; });
+    ok('P2 PLANTED: the same finger on an open building (' + (pl && pl.kk) + ') opens it (' + JSON.stringify(pl) + ')', !!pl && !pl.none && pl.open);
     await fr.evaluate(() => { try { loopClose(); } catch (e) {} });
 
     /* ---- P3 THE BENCH ---- */
@@ -169,7 +168,7 @@ async function pageRun() {
         for (let i = 0; i < 80; i++) { await sl(250); if (W.__BESIDE_HERE && W.__BESIDE_HERE().place === nm && W.__TOWN_CLOCK_HERE && W.__TOWN_CLOCK_HERE().on) break; }
         await sl(900); const h = W.__TOWN_CLOCK_HERE(), bz = W.__BESIDE_HERE(), F = TOWN_CLOCK.data;
         const want = h.menMult && h.menMult.none ? 0 : Math.round(BohemiaTownClock.men(F, h.tier, 0) * (h.menMult ? h.menMult.men : 1));
-        loopClose(); return { nm, attached: bz.attached, working: bz.working, men: h.men, want, near: townMixNear(nm) }; } finally { FOG.on = was; } });
+        loopClose(); return { nm, attached: bz.attached, working: bz.working, men: h.men, want, near: typeof townMixNear === 'function' ? townMixNear(nm) : null }; } finally { FOG.on = was; } });
     ok('P3 the bench (fog off): ' + bench.nm + ' handed no places (' + JSON.stringify(bench.attached) + '), the hall ' + bench.men + ' men (the size\'s ' + bench.want + '), no nearest-shop answers (' + JSON.stringify(bench.near) + ')',
        bench.attached == null && bench.working === 0 && bench.men === bench.want && bench.near == null);
     ok('P4 nothing threw', !errs.length, errs.slice(0, 2).join(' | '));

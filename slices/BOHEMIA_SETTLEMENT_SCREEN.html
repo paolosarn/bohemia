@@ -592,96 +592,17 @@ function traitLine(k){
   return null;
 }
 /* THE LOOK, drawn over the painted place until COMBAT TWO's trait pictures exist: a burnt house
-   with smoke still rising, planks across the clinic's windows, a crowd round the stall. Each is
+   with smoke still rising, a crowd round the stall. Each is
    placed on a building already in that tier's picture (picked by eye). */
 var LOOKBOX = {burnt:{camp:[840,220,1000,420], town:[1600,0,2060,370], fortress:[1116,122,1631,486]}};
 function lookBox(){ var c = VAR && VAR.comp; return c && c.boxes && c.boxes.look ? c.boxes.look : (LOOKBOX.burnt[S.place.tier] || LOOKBOX.burnt.town); }
-/* planks across a building's front (the box's lower part): a sick town's clinic (a shop the town does not have stands SHUT: drawShut) */
-function drawPlanks(c, s){
-  var y0 = c.y + c.h*.62;
-  cx.fillStyle = '#6b5236'; cx.strokeStyle = '#3a2a1a'; cx.lineWidth = 1;
-  for(var k2=0;k2<5;k2++){ var px2 = c.x + c.w*(.08 + k2*.18);
-    for(var r=0;r<2;r++){ cx.save(); cx.translate(px2 + c.w*.07, y0 + r*c.h*.12); cx.rotate(r ? -.12 : .1);
-      cx.fillRect(-c.w*.08, -2.5*s*3, c.w*.16, 5*s*3); cx.strokeRect(-c.w*.08, -2.5*s*3, c.w*.16, 5*s*3); cx.restore(); } }
-}
-/* SHUT, NOT A RUIN (WORLD 22, 12/4; EYES 3 12/2, ask row 837's note: 'a shop the town did not roll stands boarded, which reads the
-   same as the ruin's boarded windows the town's picture already has: a stranger cannot tell "no gun shop here" from the screen').
-   The cause was the look itself: a shop the town never had wore the sickness's planks (drawPlanks), the ruin's own material. A shop
-   that is not here now reads as a SHOP THAT IS SHUT: its steel roll-down shutter pulled to the ground and padlocked (a material the
-   ruin's boarding never uses: corrugated steel, not wood), and over it the shop's own sign, the same dark plate the open doors hang
-   (drawSigns), dead: its tube out, hanging off one hook where the other chain broke, a red X sprayed across the picture of what it
-   sold. No words (TUNING's change 7: a sign is a picture). Battle Brothers shows a town only the buildings it has; ours keeps the
-   building in the picture and tells you, in pictures, what used to be in it. Made once a size and kept (rule 480(c): one drawImage a
-   shop a frame). draft:true (the look is DIRECTION's to golden). */
-var SHUT_ICON = {smith:'w_rifle', armourer:'b_armourer', clinic:'s_meds', bar:'w_bottles', arms:'w_shotgun', barber:null, dogs:'a_guard_dog', train:'w_pipe'}, SHUT_IM = {}, SHUT_PIC = {};   /* WORLD 26: the kennel's dog, the yard's practice pipe */
-Object.keys(SHUT_ICON).forEach(function(k){ if(!SHUT_ICON[k]) return; var im = new Image(); im.src = 'market_icons/' + SHUT_ICON[k] + '.png'; SHUT_IM[k] = im; });
-function shutRand(k, i){ var h = 2166136261; k = k + ':' + i; for(var j = 0; j < k.length; j++){ h ^= k.charCodeAt(j); h = Math.imul(h, 16777619); } return ((h >>> 0) % 1000) / 1000; }
-/* the barber has no picture in the pack: his scissors, drawn */
-function shutScissors(x, w, h){
-  x.save(); x.translate(w/2, h/2); x.rotate(-.5); var L = Math.min(w, h)*.36;
-  x.strokeStyle = '#3e4042'; x.lineCap = 'round'; x.lineWidth = Math.max(2, L*.13);
-  x.beginPath(); x.moveTo(-L*.15, -L*.2); x.lineTo(L, L*.12); x.moveTo(-L*.15, L*.2); x.lineTo(L, -L*.12); x.stroke();
-  x.lineWidth = Math.max(1.5, L*.09); x.strokeStyle = '#2a1c14';
-  x.beginPath(); x.arc(-L*.45, -L*.28, L*.24, 0, 7); x.stroke(); x.beginPath(); x.arc(-L*.45, L*.28, L*.24, 0, 7); x.stroke();
-  x.fillStyle = '#1e1e1e'; x.beginPath(); x.arc(0, 0, Math.max(1.5, L*.06), 0, 7); x.fill();
-  x.restore();
-}
-function shutPicture(k, W, H, pw, ph, night){
-  var K = Math.max(1, Math.min(3, Math.round(window.devicePixelRatio || 1)));   /* drawn at the glass's own pixels, so the sign's picture stays sharp */
-  var key = k + ':' + W + 'x' + H + ':' + pw + ':' + (night ? 1 : 0) + ':' + K; if(SHUT_PIC[key]) return SHUT_PIC[key];
-  var im = SHUT_IM[k]; if(im && !(im.complete && im.naturalWidth)) return null;   /* its picture is still on the way: the next frame */
-  var CW = Math.max(W, Math.ceil(pw*1.2)), o = Math.round((CW - W)/2);   /* a sign wider than a narrow door still fits its picture */
-  var cv2 = document.createElement('canvas'); cv2.width = CW*K; cv2.height = (H + ph + Math.round(ph*.35))*K; var x = cv2.getContext('2d');
-  x.scale(K, K); x.translate(o, 0);
-  var top = ph + Math.round(ph*.35), dim = night ? .55 : 1, col = function(r, g, b, a){ return 'rgba(' + Math.round(r*dim) + ',' + Math.round(g*dim) + ',' + Math.round(b*dim) + ',' + a + ')'; };
-  /* the shutter: its housing, its slats, the rust running down from the housing, its bottom bar, the padlock */
-  var hb = Math.max(3, Math.round(H*.09)); x.fillStyle = col(64, 64, 62, 1); x.fillRect(0, top, W, hb);
-  x.fillStyle = col(116, 118, 116, 1); x.fillRect(0, top + hb, W, H - hb);
-  var rib = Math.max(2, Math.round(H/16));
-  for(var y = top + hb; y < top + H; y += rib){ x.fillStyle = col(150, 152, 150, .55); x.fillRect(0, y, W, 1); x.fillStyle = col(58, 60, 58, .55); x.fillRect(0, y + rib - 1, W, 1); }
-  for(var r = 0; r < 4; r++){ var rx = Math.round(W*(.1 + .8*shutRand(k, r))), rw = Math.max(1, Math.round(W*.03*(1 + shutRand(k, r + 9)))), rl = H*(.25 + .6*shutRand(k, r + 4));
-    var gr = x.createLinearGradient(0, top + hb, 0, top + hb + rl); gr.addColorStop(0, col(112, 62, 34, .55)); gr.addColorStop(1, col(112, 62, 34, 0)); x.fillStyle = gr; x.fillRect(rx, top + hb, rw, rl); }
-  x.fillStyle = col(40, 40, 38, 1); x.fillRect(0, top + H - Math.max(2, Math.round(H*.06)), W, Math.max(2, Math.round(H*.06)));
-  x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(0, top + hb, Math.max(1, Math.round(W*.04)), H - hb); x.fillRect(W - Math.max(1, Math.round(W*.04)), top + hb, Math.max(1, Math.round(W*.04)), H - hb);   /* the rails */
-  var pl = Math.max(4, Math.round(H*.1)), px0 = Math.round(W/2 - pl/2), py0 = top + H - Math.round(H*.06) - pl;
-  x.strokeStyle = col(70, 70, 70, 1); x.lineWidth = Math.max(1, pl*.18); x.beginPath(); x.arc(W/2, py0, pl*.32, Math.PI, 0); x.stroke();
-  x.fillStyle = col(138, 112, 48, 1); x.fillRect(px0, py0, pl, pl*.85); x.fillStyle = col(30, 24, 12, 1); x.fillRect(Math.round(W/2) - 1, py0 + Math.round(pl*.3), 2, Math.round(pl*.3));
-  /* the dead sign: off its right hook, swung down on its left chain */
-  var sx0 = Math.round(W/2 - pw/2), hookY = 2, ang = .2 + .1*shutRand(k, 20);
-  x.strokeStyle = col(30, 26, 20, 1); x.lineWidth = Math.max(1, pw*.02);
-  x.beginPath(); x.moveTo(sx0 + pw*.08, hookY); x.lineTo(sx0 + pw*.08, hookY + ph*.12); x.moveTo(sx0 + pw*.92, hookY); x.lineTo(sx0 + pw*.95, hookY + ph*.22); x.stroke();   /* the chain that holds, and the broken one hanging */
-  x.save(); x.translate(sx0 + pw*.08, hookY + ph*.12); x.rotate(ang);
-  x.fillStyle = col(150, 140, 116, 1); x.fillRect(-pw*.06, 0, pw, ph);   /* the plate the tube lit, bleached by the sun now the tube is out */
-  for(var gi = 0; gi < 5; gi++){ x.fillStyle = col(96, 84, 64, .18 + .12*shutRand(k, 40 + gi)); x.fillRect(-pw*.06 + pw*shutRand(k, 50 + gi)*.8, ph*shutRand(k, 60 + gi)*.8, pw*.2, ph*.2); }   /* the grime */
-  x.strokeStyle = col(44, 36, 26, 1); x.lineWidth = Math.max(1, pw*.04); x.strokeRect(-pw*.06 + .5, .5, pw - 1, ph - 1);
-  var ix = -pw*.06, iw = pw, ih = ph;
-  if(im){ var f = Math.min(iw*.78/im.naturalWidth, ih*.78/im.naturalHeight), dw = im.naturalWidth*f, dh = im.naturalHeight*f;
-    x.globalAlpha = night ? .6 : .9; x.imageSmoothingEnabled = true; x.drawImage(im, ix + (iw - dw)/2, (ih - dh)/2, dw, dh); x.globalAlpha = 1; }
-  else { x.save(); x.translate(ix, 0); x.globalAlpha = night ? .65 : .95; shutScissors(x, iw, ih); x.restore(); }
-  /* the red X, sprayed: a soft overspray, then the paint */
-  var j = function(i){ return (shutRand(k, 30 + i) - .5)*pw*.08; };
-  [[Math.max(3, pw*.16), .2], [Math.max(2, pw*.07), .85]].forEach(function(p){ x.strokeStyle = 'rgba(' + Math.round(158*dim) + ',' + Math.round(30*dim) + ',' + Math.round(22*dim) + ',' + p[1] + ')'; x.lineWidth = p[0]; x.lineCap = 'round';
-    x.beginPath(); x.moveTo(ix + iw*.14 + j(0), ih*.14 + j(1)); x.lineTo(ix + iw*.86 + j(2), ih*.86 + j(3)); x.moveTo(ix + iw*.86 + j(4), ih*.14 + j(5)); x.lineTo(ix + iw*.14 + j(6), ih*.86 + j(7)); x.stroke(); });
-  x.restore();
-  SHUT_PIC[key] = { cv: cv2, top: top, o: o, w: CW, h: H + top };
-  return SHUT_PIC[key];
-}
-function drawShut(c, s, k){
-  /* the door's size is a man's (a shutter a little taller than he is), never the whole building's: a tall block keeps its upper floors */
-  var ph0 = 0; try{ ph0 = personH()*s; }catch(e){ ph0 = c.h*.3; }
-  var H = Math.round(Math.max(10, Math.min(c.h*.5, ph0*1.15))), W = Math.round(Math.max(12, Math.min(c.w*.7, H*1.5)));
-  var pw = Math.round(Math.max(14, Math.min(140, Math.max(110, c.w/s*.28))*s*.8)), ph = Math.round(pw*.8);
-  var P = shutPicture(k, W, H, pw, ph, !!view.night); if(!P) return null;
-  var x = Math.round(c.x + c.w/2 - W/2), y = Math.round(c.y + c.h - c.h*.02 - H) - P.top;
-  cx.drawImage(P.cv, x - P.o, y, P.w, P.h);
-  return { k:k, icon:SHUT_ICON[k] || 'scissors', at:[x, y + P.top, W, H], sign:[x + Math.round(W/2 - pw/2), y, pw, ph] };
-}
 /* THE SHUT SHOP GOES DARK (WORLD 26 12/5, ask row 872, EYES FIVE 3(b): 'a shut shop still wears its sign lit: a boarded clinic shows its
    green cross lit beside the red X; a boarded barber its scissors and its pole; a shut bar its cocktail glass'). COOK EIGHT's fronts are
    painted into the one picture every game shares, and which shops a town has is rolled per game. Now a shut shop's front is taken off at
    the source: tools/bohemia_world26_the_dead_signs.py kept, for every town picture, the pixels each shop's front covered, from COOK's own
    render of that picture before the fronts (slices/settlement_ground_towns/dead_signs/, one small atlas a picture); a shut shop's patches
-   are laid over the picture before its shutter and its dead sign. An open shop keeps its front. window.__DEAD_SIGNS_LIT = the way it was. */
+   are laid over the picture and that is all it gets (WORLD 33, rule 620: nothing drawn over it). An open shop keeps its front lit.
+   window.__DEAD_SIGNS_LIT = the way it was. */
 var DEAD = {list:null, asked:false, ims:{}};
 function deadSignsHere(){
   if(!VAR || !VAR.pic || window.__DEAD_SIGNS_LIT) return null;
@@ -695,35 +616,18 @@ function deadSignDraw(D, k, s){
   for(var i = 0; i < L.length; i++){ var r = L[i]; cx.drawImage(D.im, r[0], r[1], r[2], r[3], view.ox + r[4]*s, view.oy + r[5]*s, r[2]*s, r[3]*s); }
   (window.__DEAD_SIGNS_DRAWN = window.__DEAD_SIGNS_DRAWN || {})[k] = {src:D.src, n:L.length, at:Date.now()};   /* what the gate reads */
 }
-/* WORLD 29 12/6 (VAMILY rule 545 inside the towns: 'every shop is where it looks like it is'; WORLD 26's NEXT (2)). MEASURED: in all
-   five fortresses the barber is the floor over the gun shop (COOK EIGHT's two trades a building) and they share one street door, so
-   a shut barber's shutter and dead sign came down over the OPEN gun shop's door: the gun shop read shut. Now a shut shop whose door is
-   an open shop's door has no street door of its own: no shutter; its own board upstairs (where COOK hung it, the dead-signs tool's
-   'plates') is switched off and wears the red X sprayed across it. Returns the open shop it lives over, or null */
-function shutUpstairs(ck){
-  var dk = townDoor(ck); if(!dk) return null;
-  var room = personH() * .6, hit = null;
-  ORDER.forEach(function(k){ if(hit || k === ck || !VAR.boxes[k] || k === 'lot' || k === 'build') return; var d = townDoor(k);
-    if(d && Math.abs(d.x - dk.x) < room && Math.abs(d.y - dk.y) < room * .5) hit = k; });
-  return hit;
-}
-/* the red X sprayed across a board on the wall (the shut sign's own two strokes, shutPicture), r in picture pixels; its box on the glass */
-function shutX(r, s){
-  var x0 = view.ox + r[0]*s, y0 = view.oy + r[1]*s, w = (r[2]-r[0])*s, h = (r[3]-r[1])*s, dim = view.night ? .55 : 1;
-  cx.save(); cx.lineCap = 'round';
-  [[Math.max(3, w*.12), .2], [Math.max(2, w*.055), .85]].forEach(function(p){ cx.strokeStyle = 'rgba(' + Math.round(158*dim) + ',' + Math.round(30*dim) + ',' + Math.round(22*dim) + ',' + p[1] + ')'; cx.lineWidth = p[0];
-    cx.beginPath(); cx.moveTo(x0 + w*.12, y0 + h*.14); cx.lineTo(x0 + w*.88, y0 + h*.86); cx.moveTo(x0 + w*.88, y0 + h*.14); cx.lineTo(x0 + w*.12, y0 + h*.86); cx.stroke(); });
-  cx.restore();
-  return [Math.round(x0), Math.round(y0), Math.round(w), Math.round(h)];
-}
 function drawTraitLooks(s){
   if(!VAR) return;
   function box(b){ return {x:view.ox+b[0]*s, y:view.oy+b[1]*s, w:(b[2]-b[0])*s, h:(b[3]-b[1])*s}; }
-  var CB = VAR.closedBoxes || {}, SH = {}, DS = Object.keys(CB).length ? deadSignsHere() : null; for(var ck in CB){ if(window.__SHUT_AS_PLANKS){ drawPlanks(box(CB[ck]), s); continue; }   /* the way it was, for the card's BEFORE */
-    if(DS) deadSignDraw(DS, ck, s);   /* WORLD 26: its front comes off first (its sign down, its props gone), then its shutter */
-    var up = shutUpstairs(ck); if(up){ var pr = DS && DS.e.plates && DS.e.plates[ck]; SH[ck] = {k:ck, upstairs:up, sign:pr ? shutX(pr, s) : null}; continue; }   /* WORLD 29: no shutter on an open neighbour's door */
-    var d = drawShut(box(CB[ck]), s, ck); if(d) SH[ck] = d; }   /* WORLD 22: a shop this town did not roll stands SHUT (its shutter down, its dead sign), never boarded like the ruin */
-  view.shut = SH;
+  /* A SHOP THE TOWN LACKS IS JUST A PLAIN BUILDING (WORLD 33 12/12, VAMILY rule 620; Paolo 12/12: 'all those fucked up floating garages
+     and signs with red X's over them to let me know that shops are not available in the settlement... remove all of them from the game').
+     Battle Brothers shows a town only what it has. A shop this town did not roll keeps its building with its front taken off (WORLD 26's
+     patches: its sign down, its props gone, nothing lit), and NOTHING is drawn over it: no shutter, no hanging sign, no red X, no new
+     marker (rule 608). WORLD 22's shutter (drawShut, shutPicture) and WORLD 29's sprayed X (shutX) are deleted, not hidden. A shut shop
+     upstairs over an open one (a fortress's barber over its gun shop) is the same: its board is in its patches, the door below stays lit. */
+  var CB = VAR.closedBoxes || {}, DS = Object.keys(CB).length ? deadSignsHere() : null, DK = {};
+  for(var ck in CB){ if(DS) deadSignDraw(DS, ck, s); DK[ck] = !!(DS && DS.e.shops[ck]); }
+  view.dark = DK;   /* what the gate reads: every shop shut here, and whether its front came off this frame */
   if(!(S.traits||[]).length) return;
   var now = performance.now(), tier = S.place.tier;
   S.traits.forEach(function(t){
@@ -736,8 +640,8 @@ function drawTraitLooks(s){
         cx.beginPath(); cx.arc(b.x + b.w*.55 + Math.sin(j*2+now/1400)*b.w*.06, b.y - ph*b.h*.9, (6 + ph*22)*s*3, 0, 7); cx.fill(); }
     }
     /* the sickness's 'boarded' look drew planks across an OPEN clinic, the one door a sick town keeps open (EYES FIVE 3(d), ask row 873:
-       it read shut beside its keeper's 'yours still come first'); WORLD 26 took it off: an open clinic is never boarded, a shut one wears
-       its shutter (drawShut), and the town's line says which (traitLine, settlement_traits.json says.any / any_no_clinic) */
+       it read shut beside its keeper's 'yours still come first'); WORLD 26 took it off: an open clinic is never boarded, a shut one is a
+       plain dark building (rule 620), and the town's line says which (traitLine, settlement_traits.json says.any / any_no_clinic) */
   });
 }
 
@@ -4026,48 +3930,10 @@ function townMixClose(){
   var WS = S.leaders && S.leaders.shop;
   if(WS){ M = M.slice();
     for(var wi=0; wi<(WS.opens||[]).length; wi++){ var wk = WS.opens[wi]; if(M.indexOf(wk) < 0 && VAR && VAR.boxes[wk]){ M.push(wk); S.webOpened = wk; break; } }
-    for(var wj=0; wj<(WS.shuts||[]).length; wj++){ var wq = M.indexOf(WS.shuts[wj]); if(wq >= 0 && M.length > 1){ S.webShut = M.splice(wq, 1)[0]; break; } } }
-  ORDER = ORDER.filter(function(k){ if(RL.indexOf(k) >= 0 && M.indexOf(k) < 0){ VAR.closedBoxes[k] = VAR.boxes[k]; delete VAR.boxes[k]; return false; } return true; });   /* its building stands SHUT, its shutter down and its sign dead (drawShut, WORLD 22) */
+    for(var wj=0; wj<(WS.shuts||[]).length; wj++){ var wq = M.indexOf(WS.shuts[wj]); if(wq >= 0 && M.length > 1){ M.splice(wq, 1); break; } } }
+  ORDER = ORDER.filter(function(k){ if(RL.indexOf(k) >= 0 && M.indexOf(k) < 0){ VAR.closedBoxes[k] = VAR.boxes[k]; delete VAR.boxes[k]; return false; } return true; });   /* its building stands dark, a plain building with its front off and nothing over it (WORLD 26's patches; WORLD 33, rule 620) */
   window.__TOWN_MIX_HERE = { place: P.name, mix: M.slice(), order: ORDER.slice(), boxes: Object.keys(VAR.boxes), boarded: Object.keys(VAR.closedBoxes) };   /* what the gate reads */
 }
-/* ==== THE SHUT SHOP ANSWERS (WORLD 24 12/4, WORLD 22's NEXT (2); rules 503(c) 'each worth the trip', 433 a detail when he taps it,
-   9/20 'text comes from a mouth with a portrait'). MEASURED BEFORE: a finger on a shut shop (drawShut) did nothing; it was not a door.
-   NOW the nearest one in the street steps up and says, in his own mouth, where the nearest open one is (the map's townMixNear: the
-   valley's own roll, as a local knows it, the road's hours and the way it lies, and 'you know the place' when his map has been there).
-   No neighbour in the street: the line still comes, from the nearest keeper. Draft:true. ==== */
-var SHUT_SAY = {   /* draft:true: what the neighbour says about the shut one, then what is sold where */
-  smith: ["The gun shop? It's been shut since the money died.", 'guns'], armourer: ["Nobody's sold armour here in years.", 'armour'],
-  arms: ['That stall got cleaned the fuck out in the raids.', 'guns and armour'], bar: ['The bar closed when the owner died.', 'a bar'],
-  barber: ["There's no barber here. People cut their own hair.", 'a barber'], clinic: ["There's no doctor here. If you get sick, you pray.", 'a doctor'],
-  dogs: ['The kennel? The dogs ate the last of the feed, and then people ate the dogs.', 'dogs'], train: ['Nobody trains in that yard any more.', 'a yard'] };
-function shutAt(x, y){
-  if(!VAR || !VAR.closedBoxes || inPad(x, y)) return null;
-  var px = (x - view.ox)/view.s, py = (y - view.oy)/view.s, m = 22/view.s, best = null, area = Infinity;
-  for(var k in VAR.closedBoxes){ var b = VAR.closedBoxes[k]; if(!b) continue;
-    if(px >= b[0] - m && px <= b[2] + m && py >= b[1] - m && py <= b[3] + m){ var a = (b[2]-b[0])*(b[3]-b[1]); if(a < area){ area = a; best = k; } } }
-  return best;
-}
-function shutHours(h){ return h < 2 ? 'a short walk' : h < 5 ? 'a few hours' : h < 10 ? 'half a day' : h < 20 ? 'a day' : 'more than a day'; }
-function shutLine(k){
-  if(k === S.webShut && S.leaders && S.leaders.shop && S.leaders.shop.says && S.leaders.shop.says.shut) return S.leaders.shop.says.shut;   /* FACTIONS TWO: the feud shut it */
-  var w = SHUT_SAY[k] || ['That place is shut.', 'one'], n = S.place && S.place.near && S.place.near[k];
-  if(n === undefined) return w[0];
-  if(!n) return w[0] + ' Nobody close has ' + w[1] + (k === 'smith' || k === 'armourer' || k === 'arms' ? ' that I know of. Try the forts.' : ' that I know of.');
-  var tn = String(n.name).charAt(0).toUpperCase() + String(n.name).slice(1);
-  return w[0] + ' ' + tn + ' has ' + w[1] + ', ' + shutHours(+n.hours || 0) + ' ' + n.dir + '.' + (n.been ? ' You know the place.' : '');
-}
-function shutTap(k){
-  var b = VAR.closedBoxes[k], cx = (b[0] + b[2]) / 2, cy = b[3], line = shutLine(k), who = null, bd = Infinity;
-  folkList().forEach(function(p){ if(!p.crowd) return; var d = Math.abs(p.x - cx) + Math.abs(p.y - cy) * .6; if(d < bd){ bd = d; who = p; } });
-  window.__SHUT_TAPPED = { k: k, line: line, who: who ? 'crowd' + who.slot : null, near: (S.place && S.place.near && S.place.near[k]) || null };   /* what the gate reads */
-  if(who){ openPerson(who, line); return; }
-  /* WORLD 29 12/6 (VAMILY rule 545, 'every shop is where it looks like it is'): with nobody in the street the nearest keeper says it,
-     in his own mouth, and his shop does not open (a finger on the shut barber opened the HALL's sheet: another shop than the one tapped) */
-  var kk = ORDER.filter(function(o){ return VAR.boxes[o] && o !== 'lot' && o !== 'build'; })[0]; if(!kk) return;
-  S.open = 'shutsay'; var body = document.getElementById('sbody'); body.textContent = ''; body.appendChild(speak(kk, line));
-  document.getElementById('sheet').classList.add('on'); post('talk', {who:'keeper:' + kk, line:line, shut:k});
-}
-/* ==== end THE SHUT SHOP ANSWERS ==== */
 function pickVariant(onlyPic){   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: onlyPic, the flip: the picture and its boxes, never the traits or the shelf */
   if(!GROUND) return;
   var t = GROUND.tiers[S.place.tier] || GROUND.tiers.town, vs = t.variants || [t], own = townComp();
@@ -5812,9 +5678,8 @@ function townLetGo(){
   if(!OLD && window.BohemiaSheets){ BohemiaSheets.releaseAll(HIRE_IMS); BohemiaSheets.release(LEAD.im); if(BohemiaSheets.isPacked(LEAD.dusk)) BohemiaSheets.release(LEAD.dusk); }   /* __THE_SHEET_SHIPS_ONCE__: the fight sheets are handles (their atlas, or the dusk's) */
   if(!OLD){ IDLE_DUSK = {}; cv.width = 0; cv.height = 0; }   /* its own glass too: 10 MB at the phone's pixels, held under every fight (laid again when it shows, loop) */
   if(!OLD){ HIRE.figs.forEach(function(e){ e.c.width = 0; e.c.height = 0; });   /* PLUMBER 15: the men's cards, freed (a card is never laid again) */
-    for(var sk in SHUT_PIC){ if(LG) LG.canvas(SHUT_PIC[sk].cv); } SHUT_PIC = {};
     if(MEN_SIGN.cv && LG) LG.canvas(MEN_SIGN.cv); MEN_SIGN = {key:null, cv:null};   /* WORLD 26: the hall's plate of men, made again in the next town */
-    for(var da in DEAD.ims){ if(LG) LG.picture(DEAD.ims[da]); } DEAD.ims = {}; }   /* WORLD 26: the shut shops' undressed fronts, asked again in the next town */   /* PLUMBER 15: the shut shops' pictures (a cache by size and light that grew town by town: 13, 4.8 MB on the map), drawn again when a shut shop shows */
+    for(var da in DEAD.ims){ if(LG) LG.picture(DEAD.ims[da]); } DEAD.ims = {}; }   /* WORLD 26: the shut shops' undressed fronts, asked again in the next town */
   HIRE_IMS = {}; HIRE.figs = [];
   TOWN_IMS = {};   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: the other shape's pictures (the one on screen stays in PIC) */
   LEAD.im = null; LEAD.dusk = null;   /* __THE_WALK_UP__: his sheet too */
@@ -6220,12 +6085,11 @@ var HOLDK = { t: null };   /* WORDS rule 316: the hold on one of his men */
     if(S.camp && window.BohemiaCampLook && BohemiaCampLook.tap()) return;   /* __CAMP_TWO__ (rule 269(c)): a tap skips the pitch */
     var r = cv.getBoundingClientRect(), sk = signAt(e.clientX - r.left, e.clientY - r.top);
     if(sk){ openB(sk); return; }   /* the sign hangs in front of everybody: its door, one tap (TUNING's change 7) */
-    var k = hitAt(e.clientX - r.left, e.clientY - r.top), sh = k ? null : shutAt(e.clientX - r.left, e.clientY - r.top);   /* WORLD 24: a shut shop is a building under the finger too */
-    var pe = tapPerson(e.clientX - r.left, e.clientY - r.top, !!(k || sh));   /* EYES [eyes: crowd taps]: the nearest body, then the next one under the finger */
+    var k = hitAt(e.clientX - r.left, e.clientY - r.top);   /* WORLD 33 (rule 620): a shop the town lacks is a plain dark building, not a door: nothing answers a finger on it */
+    var pe = tapPerson(e.clientX - r.left, e.clientY - r.top, !!k);   /* EYES [eyes: crowd taps]: the nearest body, then the next one under the finger */
     /* a building's own tap spot beats the crowd standing in front of it, except on the man's own body (EYES [eyes: crowd taps]:
        the man under the finger is the man who answers); a keeper opens his building anyway */
     if(pe){ openPerson(pe); return; }
-    if(sh){ shutTap(sh); return; }   /* WORLD 24: the shut shop answers, from a neighbour's mouth */
     if(k) openB(k); else if(S.open) hide();
   });
 })();
@@ -7911,7 +7775,7 @@ function open(o){
   /* FACTIONS TWO 12/6 __THE_LEADERS_TALK__ (rule 527): what the leaders' web left here (the map's slices/bohemia_leaders_live.js visit()):
      the leader at the board (his face, his name), his line, the situation cards, the gossip, the shop it opened or shut */
   if(o.leaders !== undefined) S.leaders = (o.leaders && !S.camp) ? o.leaders : null; else if(o.place) S.leaders = null;
-  if(o.place){ S.webOpened = null; S.webShut = null; S.webSaid = {}; }
+  if(o.place){ S.webOpened = null; S.webSaid = {}; }
   view.cx = null; pickVariant();
   S.scav = S.scav || (window.BohemiaScavenge ? BohemiaScavenge.create({id:'lots'}) : {id:'lots', taken:{}});   /* __SEARCH_THE_LOT_ANSWERS__: one ledger, a count per place (lotKey) */
   if(typeof o.opinion === 'number') S.opinion = o.opinion; else if(o.place) S.opinion = undefined;
@@ -7929,7 +7793,13 @@ function open(o){
    re-reads the bag the roster changed */
 document.getElementById('crew').addEventListener('click', function(){ if(!window.BohemiaCrewDoor) return;
   BohemiaCrewDoor.open({ onDone: function(m){ bagLoad(); if(S.open === 'person' && S.person) openPerson(S.person); else if(S.open) openB(S.open); post('crew', {company:m.company, formation:m.formation}); } }); });
-window.BohemiaSettlement = {restock:function(){ restock(); }, shut:function(){ return view.shut || {}; }, planks:function(r){ drawPlanks(r, view.s); },   /* WORLD 22: what stands SHUT this frame (drawShut's own record), and the planks' look on a box, for the gate THE TOWNS READ TRUE */
+window.BohemiaSettlement = {restock:function(){ restock(); }, dark:function(){ return view.dark || {}; },   /* WORLD 33 (rule 620): every shop this town lacks and whether its front came off this frame; nothing else is drawn on it */
+  /* WORLD 33: a shop's front as the gate measures it: its dark patches (WORLD 26's atlas) and where each lies on the glass, shut or open,
+     in this light; read straight from the atlas list, so window.__DEAD_SIGNS_LIT (the planted lit front) still hands the rects */
+  _front:function(k){ var src = VAR && VAR.pic ? (view.night ? VAR.pic.night : VAR.pic.src) : null, e = src && DEAD.list ? DEAD.list[src] : null, L = (e && e.shops && e.shops[k]) || [], im = e && DEAD.ims[e.atlas];
+    if(!src || !e || (L.length && !(im && im.naturalWidth))) return null; var sc = view.s;   /* a shop whose building has no painted front has no patches: its building is plain as it stands */
+    return { k:k, shut:!!(VAR.closedBoxes && VAR.closedBoxes[k]), im:L.length ? im : null, pic:(VAR.pic.dir || 'settlement_ground_towns/') + src, box:VAR.closedBoxes && VAR.closedBoxes[k] ? VAR.closedBoxes[k].slice() : (VAR.boxes[k] ? VAR.boxes[k].slice() : null),
+      at:L.map(function(r){ return [view.ox + r[4]*sc, view.oy + r[5]*sc, r[2]*sc, r[3]*sc, r[0], r[1], r[2], r[3]]; }) }; },
   /* PLUMBER 13 12/4 (rule 507): the map, hiding this screen (loopClose), lets it go that moment, not on this screen's next tick (on a slowed
      phone the tick came after the map's own redraw: one town's 46 MB of pictures still alive 1.5 s after LEAVE) */
   letGo:function(){ if(TOWN_LET_GO || !townHidden()) return false; TOWN_LET_GO = true; townLetGo(); townHiddenArm(); return true; },   /* PLUMBER 15: and the hidden town is watched from here (townHiddenTimer) */
@@ -7937,10 +7807,10 @@ window.BohemiaSettlement = {restock:function(){ restock(); }, shut:function(){ r
   _valley:function(good){ var r = stallRowOf(good), p = r ? stallPrice(r) : null; return {card:stallValley(good), word:p ? p.word : null, buy:p ? p.buy : null, day:p ? p.day : null}; },   /* ECONOMY FOUR __THE_VALLEY_AT_THE_STALL__: what the valley does to this stall's line, for the gate */
   _hall:function(){ openB('hall'); return S.open === 'hall'; },
   _where:function(k){ return where(k); }, _hide:function(){ hide(); }, _covered:function(){ return (VAR && VAR.coveredBoxes) || {}; },   /* WORLD 29: a place another's picture covers */   /* WORLD 24: a door on the glass and the sheet put away, for the gate's real finger */
-  _shutAt:function(k){ var b = VAR && VAR.closedBoxes && VAR.closedBoxes[k]; if(!b) return null; var rc = document.getElementById('cv').getBoundingClientRect(); pan((b[0]+b[2])/2); panY((b[1]+b[3])/2);
+  _darkAt:function(k){ var b = VAR && VAR.closedBoxes && VAR.closedBoxes[k]; if(!b) return null; var rc = document.getElementById('cv').getBoundingClientRect(); pan((b[0]+b[2])/2); panY((b[1]+b[3])/2);
     for(var j = 0; j < 25; j++){ var fx = [.5, .3, .7, .2, .8][j % 5], fy = [.45, .3, .6, .2, .75][Math.floor(j / 5)], x = view.ox + (b[0] + (b[2]-b[0])*fx)*view.s, y = view.oy + (b[1] + (b[3]-b[1])*fy)*view.s;
       if(inPad(x, y) || signAt(x, y) || peopleAt(x, y).some(function(p){ return p.keeper || onBody(p, x, y); })) continue; return {x: rc.left + x, y: rc.top + y}; }   /* a spot of its front with nobody's body and no sign on it */
-    return null; },   /* WORLD 24: where a shut shop is on the glass, for the gate's real finger */
+    return null; },   /* WORLD 33: a shop this town lacks, panned to, and a spot of its dark front for the gate's real finger (nothing opens) */
   _offer:function(id){ var o = null; try{ o = BohemiaBoardShelf.shelf().offers.filter(function(x){ return x.id === id; })[0] || null; }catch(e){} if(!o) return null; offerSpeak(o);   /* a client's card as his tap on the board opens it, and what it says (JOBS 5's gate ONE TRUE COUNT) */
     var p = document.querySelector('#sbody .say p'); return {said:p ? p.textContent : '', asks:[].slice.call(document.querySelectorAll('#sbody .trip.asks .st')).map(function(e){ return e.textContent; }), need:S.asks ? S.asks.need : null}; },
   _sheet:function(k){ openB(k); var b = document.getElementById('sbody'); return S.open === k ? (b ? b.innerText : '') : null; },   /* UI SIX __THE_ROUND_READS__: a building's sheet as his tap opens it, and what it says, for the gate */   /* __THE_STAFF_PUSH_A_CART__ (rule 480(b)): the town hall's sheet as a tap on the hall opens it, for the phone proof */

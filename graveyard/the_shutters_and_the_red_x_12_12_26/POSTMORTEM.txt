@@ -1,0 +1,28 @@
+POSTMORTEM: THE SHUTTERS AND THE RED X'S (killed 12/12/26, VAMILY rule 620, ask row 1090)
+
+WHAT DIED
+  WORLD 22's 'SHUT, NOT A RUIN' (12/4): a steel roll-down shutter, padlocked, with the shop's sign hanging dead off one hook and a red
+  X sprayed across it, drawn over every shop a town did not roll (drawShut, shutPicture). WORLD 29's sprayed red X on the board of a
+  shut shop upstairs (shutX, 12/6). WORLD 24's neighbour who answered a finger on a shut shop (shutTap, 12/4) and the map's count
+  behind it (townMixNear). The planks before them (drawPlanks).
+
+HIS WORDS
+  'And all those fucked up floating garages and signs with red X's over them to let me know that shops are not available in the
+  settlement. You're fucking insane for that. I need you to remove all of them from the game.'
+
+WHY IT WAS WRONG
+  EYES 3 (12/2) found a stranger could not tell 'no gun shop here' from the ruin's boarding, and WORLD 22 answered by TELLING him, in
+  pictures, on top of the building: a marker for an absence. Battle Brothers never does that: a town shows only what it has, and
+  what it lacks simply is not there. WORLD 26's dark front (the sign down, nothing lit) had already answered EYES 3 at the source;
+  the shutter and the X were a second, louder answer stacked on the first, and rule 608 (the screens say less) came after both.
+  The lesson: an absence is shown by absence. If the screen has to announce that something is missing, the screen is wrong.
+
+WHAT STAYS
+  WORLD 26's dark front (deadSignsHere, deadSignDraw): a shop the town lacks is a plain dark building. Nothing is drawn over it and
+  no new marker replaces it. A finger on it opens nothing.
+
+THE GUARD
+  gates/the_towns_read_true_gate.js S2 scans every file the game loads (slices/, engine/) for the old look's code and the spray's red;
+  P2 proves on the glass, in three towns day and night, that every shut building is the town's own picture with its dark front and
+  nothing else (planted: the old shutter and X drawn back are caught).
+  GRAVEYARD IS FINAL. Do not re-add a shutter, a sign or an X for a shop a town lacks, under any name.
