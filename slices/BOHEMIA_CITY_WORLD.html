@@ -29929,6 +29929,20 @@ function vbCityCore(inp){
      glows into the texels round it. All in the painter (the worker), once a picture: nothing a frame. inp.lightsOld paints the old
      way (the gate's planted fail). */
   var LOLD = !!inp.lightsOld, POOL = null, LST = { burnTop: 0, emberCore: 0, emberLight: 0, cells: {}, pool: 0, poolLight: 0, glow: 0, heads: 0, lampTex: 0, darkLamp: 0 };
+  /* ==== __THE_FREEWAYS_ARE_FREEWAYS__ (CITY ONE 12/12/26, VAMILY rule 622(b); Paolo 12/12: 'The freeways can actually look like
+     freeways where there's shadows underneath them, and overpasses and underpasses'). MEASURED before (this painter, the demo's valley,
+     a block 40 to 85 CSS px): the freeway stood on a dirt BERM, its sides sloping down a third of a block on each side, so from above it
+     read as a raised road bed with grass-grey banks, never a bridge; the interchange was one flat concrete slab two blocks wide.
+     The real valley (records/BOHEMIA_CITY_ONE_THE_CITY_LOOKS_REAL_12_12_26.md s1): I-15 and US-95 through the middle of Las Vegas are
+     viaducts, a deck on bents of columns about 35 m apart, a concrete barrier on each edge and one down the median, 7 to 8 m of air
+     under them; in the desert sun a deck is a pale band with a hard black shadow beside it and a dark slot under it. NOW: the deck
+     stands on STRAIGHT SIDES (no bank) at its height, a parapet wall along each outer edge, and seen from the camera every face under
+     the deck's fascia is the dark slot under the bridge with a lit column every 4 q (32 m) along the run, so the sun's own sweep casts
+     its shadow on the ground beside it; only the freeway's true ends ramp down to the ground. In the ruin one span in about thirty has
+     fallen (the deck's ends broken, its slab in the street below). An interchange is decks crossing at two levels with its flyovers
+     on their own columns, the ground under it open, never one slab. inp.fwOld paints the old berm (a checker's plant). DECK holds each
+     deck texel's own surface height (after the tall table), FWD each block's run (1 along u, 2 along v, 3 an interchange). ==== */
+  var FWNEW = !inp.fwOld, DECK = FWNEW ? new Uint8Array(P * P) : null, FWD = FWNEW ? new Uint8Array(N * N) : null, FWST = { deck: 0, under: 0, pier: 0, fallen: 0, knot: 0 };
   var PART = { ground: 0, roof: 1, roofL: 2, top: 3, side: 4, line: 5, edge: 6, spot: 7, burn: 8, hole: 9, tree: 10, row: 11, neon: 12, window: 13, lampspot: 14 };
   function idx(c, p){ return c * 16 + p; }
   /* __THE_MAP_STANDS_UP__ (RUN [the map stands up], 10/23; his YES on the painted map: 'yes but it's flat, not elevated').
@@ -29992,6 +30006,7 @@ function vbCityCore(inp){
     dash: '#9a9893', yel: '#857b5f', shldF: '#6a6864', med: '#55504a', jersey: '#a19f99', crack: '#2b2927', dust: '#78736b',
     carA: '#6b6865', carB: '#5c4d45', carC: '#4b5054', char: '#2e2b29', palm: '#5e5647', sign: '#7b6b50', post: '#393735' };
   for (var sck in SC) SC[sck] = vbHex(SC[sck]);
+  var FWPIER = [150, 146, 138], FWUG = [60, 56, 51], FWUD = [22, 21, 20];   /* __THE_FREEWAYS_ARE_FREEWAYS__: a column's concrete; the shade under a deck, at the ground and up under the slab */
   if (TWL && TWP) { TWN = new Int16Array(N * N).fill(-1);
     for (var twi0 = 0; twi0 < TWL.length; twi0++) { var tw0 = TWL[twi0];
       for (var twy = tw0.y0; twy < tw0.y0 + tw0.n; twy++) for (var twx = tw0.x0; twx < tw0.x0 + tw0.n; twx++) {
@@ -30332,6 +30347,30 @@ function vbCityCore(inp){
     var bW = cl === VB_CLASS.freeway && !FWY(clsAt(cx - 1, cy)), bE = cl === VB_CLASS.freeway && !FWY(clsAt(cx + 1, cy)),
         bN = cl === VB_CLASS.freeway && !FWY(clsAt(cx, cy - 1)), bS = cl === VB_CLASS.freeway && !FWY(clsAt(cx, cy + 1));
     var knot = cl === VB_CLASS.freeway && !bW && !bE && !bN && !bS;   /* freeway on all four sides: a knot, the flyover */
+    /* __THE_FREEWAYS_ARE_FREEWAYS__: an interchange is painted across its whole knot of blocks (two at most each way, the tile's own
+       margin, so a tile and the whole painting agree), and a span that fell is chosen once for the whole width of its freeway */
+    var kX0 = cx, kX1 = cx, kY0 = cy, kY1 = cy;
+    if (FWNEW && knot) { var fKn = function (x, y){ return FWY(clsAt(x, y)) && FWY(clsAt(x - 1, y)) && FWY(clsAt(x + 1, y)) && FWY(clsAt(x, y - 1)) && FWY(clsAt(x, y + 1)); };
+      while (kX0 > cx - 2 && fKn(kX0 - 1, cy)) kX0--; while (kX1 < cx + 2 && fKn(kX1 + 1, cy)) kX1++;
+      while (kY0 > cy - 2 && fKn(cx, kY0 - 1)) kY0--; while (kY1 < cy + 2 && fKn(cx, kY1 + 1)) kY1++; FWST.knot++; }
+    if (FWD && cl === VB_CLASS.freeway) FWD[cy * N + cx] = knot ? 3 : fwW > 0 ? (fwH ? 1 : 2) : 3;
+    /* THE CITY RAISES IT, THE DESERT LETS IT DOWN (the real valley, records/BOHEMIA_CITY_ONE_THE_CITY_LOOKS_REAL_12_12_26.md s1: I-15 and
+       US-95 ride bridges and viaducts through the built city and run at grade across the open desert): a freeway block with anything
+       built round it stands at its full height; one with only open land round it lies on the ground, and the block between the two
+       ramps along its run. fwG: 1 full, 0 at grade; fwRa/fwRb the ramp's two ends along the run (1 = that end is full) */
+    var fwG = 1, fwRa = 1, fwRb = 1;
+    if (FWNEW && cl === VB_CLASS.freeway && !knot) { var fUrb = function (x, y){ for (var dy9 = -1; dy9 <= 1; dy9++) for (var dx9 = -1; dx9 <= 1; dx9++) { var c9 = clsAt(x + dx9, y + dy9);
+          if (c9 === VB_CLASS.houses || c9 === VB_CLASS.roof || c9 === VB_CLASS.tower || c9 === VB_CLASS.casino || c9 === VB_CLASS.road || c9 === VB_CLASS.blvd || c9 === VB_CLASS.green || c9 === VB_CLASS.rail) return true; } return false; };
+      if (!fUrb(cx, cy)) { var fHz = fwW > 0 ? fwH : true; fwRa = fUrb(fHz ? cx - 1 : cx, fHz ? cy : cy - 1) ? 1 : 0; fwRb = fUrb(fHz ? cx + 1 : cx, fHz ? cy : cy + 1) ? 1 : 0; fwG = 0; } }
+    /* THE FRONTAGE ROAD (the real I-15 has Dean Martin Dr and Frank Sinatra Dr running beside it): a works, shop, tower or casino block
+       on the camera's side of a freeway (the freeway west or north of it) gives the two and a half q along the freeway to a frontage
+       road and its walk, and stands no taller than the deck beyond it, so the deck's face, its columns and its shadow are seen, never a
+       wall of towers in front. Houses back onto a freeway behind their walls, as the valley's subdivisions do, and keep their lots,
+       their models and his 'taller' heights. */
+    var fwNW = (FWNEW && (cl === VB_CLASS.roof || cl === VB_CLASS.tower || cl === VB_CLASS.casino) && !thru) ? ((FWY(clsAt(cx - 1, cy)) ? 1 : 0) | (FWY(clsAt(cx, cy - 1)) ? 2 : 0)) : 0;
+    var fwBend = null;   /* a bend: freeway on two sides that meet at a corner; the curve's centre is that corner */
+    if (FWNEW && cl === VB_CLASS.freeway && !knot && fwW === 0) { var fbN = !bN, fbE = !bE, fbS = !bS, fbW = !bW;
+      if ((fbN ? 1 : 0) + (fbE ? 1 : 0) + (fbS ? 1 : 0) + (fbW ? 1 : 0) === 2 && fbN !== fbS) fwBend = [fbE ? 12 : 0, fbN ? 0 : 12]; }
     /* __THE_STREETS_JOIN__: this block's join mask and its shape (0 the old reading; 1 straight E-W, 2 straight N-S, 3 crossing,
        4 T, 5 bend, 6 end, 7 alone), the Strip's mouths, the freeway's pass (1 the street N-S under it, 2 E-W) and its ramps */
     var jm = JF ? JF.jm[cy * N + cx] : 0, xgB = JF && !knot ? JF.xg[cy * N + cx] : 0, rpB = JF && !knot ? JF.rp[cy * N + cx] : 0, shp = 0, mth = 0;
@@ -30342,6 +30381,8 @@ function vbCityCore(inp){
         if ((mth & 2) && clsAt(cx + 1, cy) === cl) mth &= ~2; if ((mth & 8) && clsAt(cx - 1, cy) === cl) mth &= ~8;
         mth |= 16 * ((fwH ? 10 : 5) & ~jm); }   /* and where its run ends unjoined, a kerb across it */
     }
+    var fwFall = FWNEW && cl === VB_CLASS.freeway && fwW > 0 && !knot && !xgB && !rpB && (fwH ? (!bW && !bE) : (!bN && !bS))
+      && vbHash(fwH ? gx : gy, (fwH ? gy : gx) - fwI, sd + 461) < 0.035;   /* __THE_FREEWAYS_ARE_FREEWAYS__: a span that fell, the whole width of its freeway */
     if (xgB === 1) { bN = false; bS = false; } else if (xgB === 2) { bW = false; bE = false; }   /* a pass: no bank on the street's sides, the deck stands on its abutments */
     /* a works block is one, two or three boxes (__THE_MAP_STANDS_UP__) */
     var nBox = h1 < 0.45 ? 1 : h1 < 0.8 ? 2 : 3, boxAlongX = h0 < 0.5, sb = inp.sub && !thru ? inp.sub[cy * N + cx] : 0;
@@ -30355,6 +30396,7 @@ function vbCityCore(inp){
       var qx = (tx / Q) | 0, qy = (ty / Q) | 0;
       var u = (cx + PAD) * S + tx, v = (cy + PAD) * S + ty, o = v * P + u, part = PART.ground, lift = 0, r = vbHash(u + XS, v + YS, sd + 5), rq = Q === 1 ? r : vbHash(((gx + HP) * 12 + qx), ((gy + HP) * 12 + qy), sd + 5);
       var clX = -1;   /* __THE_STREETS_JOIN__: a texel of another kind inside this block (the street under a freeway's deck) */
+      var dkb = 0;   /* __THE_FREEWAYS_ARE_FREEWAYS__: this texel's deck surface (before the tall table), 0 where it is no deck */
       switch (cl) {
         case VB_CLASS.road: case VB_CLASS.freeway: case VB_CLASS.blvd: {
           /* ==== __THE_STREETS_READ_AS_STREETS__ (COOK 10/25/26, rule 164 items 11, 29, 30, Paolo 10/24: 'the freeway and the
@@ -30381,7 +30423,14 @@ function vbCityCore(inp){
           if (cl === VB_CLASS.freeway) {   /* __THE_MAP_STANDS_UP__: the freeway on its berm, banked down to the ground it crosses */
             var top3 = (knot ? 6 : 3) * T, dB = 1e9;
             if (bW) dB = Math.min(dB, tx); if (bE) dB = Math.min(dB, S - 1 - tx); if (bN) dB = Math.min(dB, ty); if (bS) dB = Math.min(dB, S - 1 - ty);
-            lift = Math.min(top3, (dB + 0.5) * 1.1);
+            var fwEnd = 1e9;   /* __THE_FREEWAYS_ARE_FREEWAYS__: only a true end ramps down to the ground; the sides stand straight */
+            if (FWNEW) { top3 = 3 * T;
+              if (fwW > 0) { if (fwH) { if (bW) fwEnd = Math.min(fwEnd, tx); if (bE) fwEnd = Math.min(fwEnd, S - 1 - tx); } else { if (bN) fwEnd = Math.min(fwEnd, ty); if (bS) fwEnd = Math.min(fwEnd, S - 1 - ty); } }
+              else if ((bW ? 0 : 1) + (bE ? 0 : 1) + (bN ? 0 : 1) + (bS ? 0 : 1) <= 1) fwEnd = dB;
+              lift = Math.min(top3, (fwEnd + 0.5) * 0.25);   /* an end's approach six q long (the old bank rose in one and a half) */
+              if (!fwG) { var fga = (fwW > 0 ? fwH : true) ? (tx + 0.5) / S : (ty + 0.5) / S; lift = Math.min(lift, top3 * Math.max(fwRa * vbSm(0, 1, 1 - fga), fwRb * vbSm(0, 1, fga))); } }
+            else lift = Math.min(top3, (dB + 0.5) * 1.1);
+            dkb = lift;
             if (ac >= 0) {
               var FW = fwW * 12, FA = ac + fwI * 12, med = FW / 2, sh0 = fwW > 1 ? 1.6 : 0.8, mw = fwW > 1 ? 1.4 : 0.55;
               /* __THE_STREETS_JOIN__: at a pass and beside it the through lanes keep to the middle and the outside RW is the street
@@ -30389,18 +30438,18 @@ function vbCityCore(inp){
               var eo = Math.min(FA, FW - FA), off = (((xgB === 1 || (rpB & 10)) && fwH) || ((xgB === 2 || (rpB & 5)) && !fwH)) ? RW : 0;
               if (off && eo < RW) {
                 if (xgB) {   /* the pass: the street at the ground in front of the abutment, the deck's lip dark over it */
-                  clX = VB_CLASS.road; lift = 0; var sa3 = fwH ? cu : cvv;
+                  clX = VB_CLASS.road; lift = 0; dkb = 0; var sa3 = fwH ? cu : cvv;
                   part = eo > RW - 0.45 ? PART.burn : Math.abs(sa3 - 6) < Math.max(0.1, px * 0.6) ? 15 : (fine && (Math.abs(sa3 - 3.6) < px * 0.7 || Math.abs(sa3 - 8.4) < px * 0.7) && (Math.floor((fwH ? cvv : cu) * 1.2) & 1) === 0) ? PART.line : r < 0.01 ? PART.spot : PART.ground;
                 } else {   /* a ramp: from the deck at the far end down to the street at the pass */
                   var aR = (rpB & 2) ? 12 - cu : (rpB & 8) ? cu : (rpB & 1) ? cvv : 12 - cvv;
-                  lift = (lift > 0 ? top3 : 0) * vbSm(0.6, 11.4, aR); part = PART.ground;   /* the berm's own height, so cutting the berm cuts its ramps */
+                  lift = (lift > 0 ? top3 : 0) * vbSm(0.6, 11.4, aR); part = PART.ground; dkb = lift;   /* the berm's own height, so cutting the berm cuts its ramps */
                   if (eo < 0.22) { part = PART.row; lift += 0.45 * T; }   /* its guardrail */
                   else if (eo > RW - 0.3) part = PART.line;   /* its edge against the through lanes */
                   else if (aR > 7.5 && eo > RW - 0.3 - (12 - aR) * 0.25 && (Math.floor((aR + eo) * 1.6) & 1) === 0) part = PART.line;   /* the gore's chevrons where it leaves them */
                   else if (fine && Math.abs(eo - RW / 2) < 0.1) part = PART.side;   /* the oil line */
                   else if (r < 0.008) part = PART.spot;
                 }
-              } else if (eo < sh0 + off) { part = PART.edge; if (xgB && off && eo < RW + 0.22) { part = PART.row; lift += 0.45 * T; } else if (fine && dz > 0.66) part = PART.hole; }   /* the shoulder, sand on it; at a pass the bridge's parapet */
+              } else if (eo < sh0 + off) { part = PART.edge; if (xgB && off && eo < RW + 0.22) { part = PART.row; lift += 0.45 * T; } else if (FWNEW && !off && eo < Math.max(0.24, px * 0.9) && fwEnd > 1e8) { part = PART.row; lift += 0.45 * T; } else if (fine && dz > 0.66) part = PART.hole; }   /* the shoulder, sand on it; at a pass the bridge's parapet; __THE_FREEWAYS_ARE_FREEWAYS__: the deck's own parapet along each outer edge */
               else if (Math.abs(FA - med) < mw) { part = PART.edge;   /* the median, its Jersey barrier down the middle */
                 if (Math.abs(FA - med) < Math.max(0.17, px * 0.6)) { part = PART.row; lift += 0.45 * T; }
                 else if (fine && dz > 0.55) part = PART.hole; }
@@ -30419,6 +30468,27 @@ function vbCityCore(inp){
                 }
               }
             } else if (r < 0.01) part = PART.spot;
+            if (FWNEW && knot) {   /* __THE_FREEWAYS_ARE_FREEWAYS__: the interchange, decks at two levels and flyovers, the ground open under */
+              var kcw = kX1 - kX0 + 1, kch = kY1 - kY0 + 1, kfx = ((cx - kX0) + (tx + 0.5) / S) / kcw, kfy = ((cy - kY0) + (ty + 0.5) / S) / kch;
+              var kbw = 0.2, kbw2 = 0.27, kL1 = 3 * T, kL2 = 5.6 * T, kl = 0, kq = 0, kdx = Math.abs(kfx - 0.5), kdy = Math.abs(kfy - 0.5);
+              part = PART.ground;
+              if (kdx < kbw) { kl = kL1 + (kL2 - kL1) * vbSm(0.03, 0.3, Math.min(kfy, 1 - kfy)); kq = (kbw - kdx) * kcw * 12; if (kdx * kcw * 12 < Math.max(0.2, px * 0.6)) { part = PART.row; } }   /* the upper deck, rising off its arms; its median barrier */
+              else if (kdy < kbw2) { kl = kL1; kq = (kbw2 - kdy) * kch * 12; if (kdy * kch * 12 < Math.max(0.2, px * 0.6)) part = PART.row; }   /* the lower deck */
+              else { for (var kci = 0; kci < 4; kci++) { var kcx = kci & 1, kcy = kci >> 1, kd = Math.hypot((kfx - kcx) * kcw, (kfy - kcy) * kch) / Math.max(kcw, kch), kr = Math.abs(kd - 0.37);
+                  if (kr < 0.05) { var kt = Math.atan2(Math.abs(kfy - kcy) * kch, Math.abs(kfx - kcx) * kcw) / (Math.PI / 2); kl = kL1 + 1.7 * T * Math.sin(Math.PI * kt); kq = (0.05 - kr) * Math.max(kcw, kch) * 12; break; } } }   /* a flyover's loop in each corner */
+              if (kl > 0) { lift = kl; dkb = kl; if (kq < Math.max(0.24, px * 0.9)) part = PART.row; else if (part !== PART.row && r < 0.01) part = PART.spot; if (part === PART.row) lift += 0.45 * T; }
+              else { lift = 0; dkb = 0; clX = VB_CLASS.land; part = r < 0.07 ? PART.spot : r > 0.965 ? PART.row : PART.ground; }   /* the open ground under it, gravel and scrub */
+            }
+            if (FWNEW && fwBend && lift > 0) {   /* __THE_FREEWAYS_ARE_FREEWAYS__: a freeway that turns a corner turns on a curve, its outer corner open ground */
+              var fbd = Math.hypot(cu - fwBend[0], cvv - fwBend[1]);
+              if (fbd > 12) { lift = 0; dkb = 0; clX = VB_CLASS.land; part = r < 0.07 ? PART.spot : PART.ground; }
+              else if (fbd > 12 - Math.max(0.24, px * 0.9)) { part = PART.row; lift += 0.45 * T; } }
+            if (fwFall) {   /* __THE_FREEWAYS_ARE_FREEWAYS__: the span that fell, its two ends broken off ragged, its slab in pieces below */
+              var fa0 = fwH ? cu : cvv, faq = fwH ? cvv : cu, fjg = (vbHash(Math.floor(faq * 2) + gx * 7, gy * 5 + 1, sd + 463) - 0.5) * 0.9;
+              if (fa0 > 4.4 + fjg && fa0 < 7.6 - fjg * 0.7) { dkb = 0; FWST.fallen++;
+                var frb = vbHash(Math.floor(fa0 * 1.4) + gx * 41, Math.floor(faq * 1.4) + gy * 43, sd + 467);
+                if (frb < 0.42) { clX = -1; lift = (0.2 + vbHash(Math.floor(fa0 * 1.4), Math.floor(faq * 1.4), sd + 469) * 0.35) * T; part = frb < 0.08 ? PART.burn : PART.edge; }
+                else { clX = VB_CLASS.land; lift = 0; part = r < 0.18 ? PART.spot : PART.ground; } } }
           } else {   /* an arterial and the Strip: sidewalks, gutters, lanes */
             var strip = cl === VB_CLASS.blvd, wk = strip ? 1.6 : 1.0, gt = Math.max(0.12, px * 0.9);
             if (outer) { part = PART.top; lift = 0.12 * T; if (fine && dz > 0.72) part = PART.hole; }   /* __THE_STREETS_JOIN__: outside a bend's or an end's kerb, the walk */
@@ -30739,6 +30809,11 @@ function vbCityCore(inp){
         if (lmid) LAY_ST.checked++;
       }
       if (TALL && lift > 0) lift *= tallOf(cl, lift, sb);   /* __THE_MAP_STANDS_TALLER__ */
+      if (DECK && dkb > 0 && cl === VB_CLASS.freeway) { DECK[o] = Math.min(255, Math.round(dkb * (TALL ? tallOf(VB_CLASS.freeway, 1, 0) : 1))); FWST.deck++; }   /* __THE_FREEWAYS_ARE_FREEWAYS__ */
+      if (fwNW && twi < 0) { var fwd = Math.min((fwNW & 1) ? (tx + 0.5) / Q : 99, (fwNW & 2) ? (ty + 0.5) / Q : 99), fwAl2 = (fwNW & 1) && (tx + 0.5) / Q <= (ty + 0.5) / Q || !(fwNW & 2) ? gy * 12 + (ty + 0.5) / Q : gx * 12 + (tx + 0.5) / Q;
+        if (fwd < 2.1) { clX = VB_CLASS.road; lift = 0; part = Math.abs(fwd - 1.05) < Math.max(0.08, 0.5 / Q) && (Math.floor(fwAl2 * 1.2) & 1) === 0 ? 15 : r < 0.012 ? PART.spot : PART.ground; FWST.frontage = (FWST.frontage | 0) + 1; }   /* __THE_FREEWAYS_ARE_FREEWAYS__: the frontage road */
+        else if (fwd < 2.45) { clX = VB_CLASS.road; lift = 0.12 * T * (TALL ? 1 : 1); part = PART.top; }   /* its walk */
+        else if (lift > 0) lift = Math.min(lift, 3 * T * (TALL ? tallOf(VB_CLASS.freeway, 1, 0) : 1) * 1.1); }   /* no taller than the deck beyond it */
       var twOwn = 0;
       if (twi >= 0) { twOwn = twPaint(TWL[twi], cl, gx, gy, tx, ty, lift, part, r, horiz, vert); lift = TW_L; part = TW_P; if (TALL && twOwn === 1) lift *= TB.town; }   /* __THE_TOWN_IS_PAINTED_IN__: the town's own texel rides its index above the class */
       if (CUT && (twOwn === 2 || (!twOwn && (cl === VB_CLASS.land || STRT(cl) || (twi >= 0 && lift === 0 && TW_E < TW_W0 * (0.1 + 0.62 * TW_NZ)))))) CUTM[o] = 1;   /* __EVERY_TOWN_ITS_OWN__: the town's open ground too */   /* the land and the yard past the ragged line, cut away */
@@ -30898,6 +30973,13 @@ function vbCityCore(inp){
           sh += 0.4 * Math.max(-1, Math.min(1, gu)) + 0.2 * Math.max(-1, Math.min(1, gv)); } }
       else { sh = (sxp < syp) ? 0.56 : 0.76;
         if ((cl2 === VB_CLASS.tower || cl2 === VB_CLASS.casino || cl2 === VB_CLASS.roof || (cl2 === VB_CLASS.houses && (ci >> 10) === VB_SUB.apartment) || (cl2 === TW_K && Hq > 3.5 * T)) && liftk > 1 && (liftk % 2) === 1 && Hq - liftk > 1) sh *= cl2 === VB_CLASS.roof || cl2 === TW_K ? 0.8 : cl2 === VB_CLASS.houses ? 0.74 : 0.55; }   /* __EVERY_TOWN_ITS_OWN__: a town's box has its storeys */   /* __THE_MAP_STANDS_UP__: a storey a window band, a tower's dark like COOK's */
+      /* __THE_FREEWAYS_ARE_FREEWAYS__: under the deck's fascia, the dark slot under the bridge and a lit column every 4 q along its run
+         (the face the camera sees runs along u when the ground beyond it is south, along v when it is east) */
+      if (DECK && !top && cl2 === VB_CLASS.freeway && DECK[qo] > 0 && liftk < DECK[qo] * 0.8) {
+        var fwk0 = DECK[qo], fwAl = ((sxp < syp) ? (qv + YS) : (qu + XS)) * 12 / S;
+        if (((fwAl % 4) + 4) % 4 < Math.max(0.7, 12 / S)) { b = FWPIER; FWST.pier++; }
+        else { var fwT = liftk / (fwk0 * 0.8); b = [FWUG[0] + (FWUD[0] - FWUG[0]) * fwT, FWUG[1] + (FWUD[1] - FWUG[1]) * fwT, FWUG[2] + (FWUD[2] - FWUG[2]) * fwT]; sh = 1; FWST.under++; }
+      }
       sh = Math.round(sh * 5) / 5 * (0.92 + 0.12 * vbHash(qu + XS, qv + YS, sd + 17));
       if (top && SHD[qo] > 0) sh *= SHD[qo] >= 1 ? 0.62 : 1 - 0.38 * SHD[qo];   /* __THE_MAP_STANDS_UP__: in the shade of what stands nearer the sun */
       if (cl2 === VB_CLASS.houses || cl2 === VB_CLASS.roof || cl2 === VB_CLASS.freeway) { ST.built++; if (!top) ST.wall++; if (cl2 === VB_CLASS.houses && (ci >> 10) < VB_SUB.trailer && Hq > ST.houseMax) ST.houseMax = Hq;   /* a house, not a trailer or a slab */ if (cl2 === VB_CLASS.freeway && Hq > ST.fwyMax) ST.fwyMax = Hq; }
@@ -30960,6 +31042,7 @@ function vbCityCore(inp){
     }
   }
   ST.T = T; ST.strip = STRIP_ST;   /* __THE_STRIP_READS_AS_THE_STRIP__ */
+  ST.fwy = FWST;   /* __THE_FREEWAYS_ARE_FREEWAYS__: what the gate reads */
   ST.shore = SHORE_ST;   /* __THE_LAKE_HAS_ITS_RING__ */
   ST.lay = LAY_ST;   /* __THE_PLACES_ARE_LAID_OUT__ */
   ST.lights = { burnTop: LST.burnTop, embers: Object.keys(LST.cells).length, emberCore: LST.emberCore, emberLight: Math.round(LST.emberLight * 10) / 10, pool: LST.pool, poolLight: Math.round(LST.poolLight * 10) / 10, glow: LST.glow, lampTex: LST.lampTex, darkLamp: LST.darkLamp, old: LOLD };   /* __THE_MAP_S_LIGHTS_READ_AS_LIGHTS__ */

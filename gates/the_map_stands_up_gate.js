@@ -56,7 +56,7 @@ const holds = L => ({ U1: L.walls >= 1 / 6, U2: L.house >= 15, U3: L.fwy >= 5.5,
     const MUT = {
       sun: ['SUN_DROP = 0.78', 'SUN_DROP = 1e9'],
       flat: ['wall + 1.6 * T * (1 - dr)', 'Q', 'lwall + 1.6 * T * (1 - ldr)', 'Q'],   /* __A_STREET_IN_FRONT_OF_EVERY_HOUSE__ (WORLD THIRTEEN 11/7): a house on its street stands by its own line; both laid flat */
-      berm: ['lift = Math.min(top3, (dB + 0.5) * 1.1);', 'lift = 0;'],
+      berm: ['lift = Math.min(top3, (fwEnd + 0.5) * 0.25);', 'lift = 0;', 'if (kl > 0) { lift = kl;', 'if (kl > 0) { lift = 0;'],   /* CITY ONE 12/12 (rule 622(b)): the berm is a deck on straight sides now (__THE_FREEWAYS_ARE_FREEWAYS__); cutting it lays the deck and the interchange's flyovers flat */
     };
     const runs = await d.fr.evaluate((MUT) => {
       const inp = vbCityInput(), out = {}, src = vbCityCore.toString();
