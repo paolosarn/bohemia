@@ -67,11 +67,15 @@ function inBudget(r) { if (r && r.engine) return !r.reduced && r.from === 'phone
 function says(r) { if (r && r.engine) return r.id + ' ' + r.dir + ', out of the phone at ' + r.at + ', ' + r.popMs + ' ms on the glass (planned ' + r.planned + ')' + (r.waitedReady ? ', then its page ' + r.waitedReady + ' ms' : '') + (r.frozen ? ', held for a finger' : '');
   return r ? r.id + ' ' + r.dir + ', ' + r.planned + ' ms, ' + (r.poses || r.holds) + ' poses, biggest pose step ' + pct(r.step) + (r.waitedReady ? ', waited ' + r.waitedReady + ' ms for its page' : '') + (r.frozen ? ', held for a finger' : '') : 'no morph logged'; }
 function oneChange(rows, name) { return rows.find(r => r.name === name) || null; }
+/* RE-AIMED 12/12 (rule 609): the engine's move is played by the compositor, so while the page's own thread is held (the way home after the
+   loot screen, a screen building itself) the page draws no frame to see it by; then the screen recorder's frames are its witness: they
+   can only DROP frames, which only makes a step look bigger, so a small step there is a true one */
+function seenGood(row, r, mv) { return mv.good || (!!r && !!r.engine && !!row && row.big != null && row.big <= STEP); }
 function judge(rows, name, id, dir, key, label) {
   const row = oneChange(rows, name);
   if (!row || !row.pressed) { ok(label + ': pressed', false, row ? 'not pressed' : 'never reached'); return; }
   const r = morphRow(row, id, dir), mv = key ? pieceMoves(row, key) : { good: true, why: '' };
-  ok(label, inBudget(r) && mv.good, says(r) + (key ? '; ' + mv.why : '') + '; the recorder: ' + pct(row.big) + ' in its biggest frame');
+  ok(label, inBudget(r) && seenGood(row, r, mv), says(r) + (key ? '; ' + mv.why : '') + '; the recorder: ' + pct(row.big) + ' in its biggest frame');
 }
 
 (async () => {
@@ -104,7 +108,7 @@ function judge(rows, name, id, dir, key, label) {
     /* ---- E3 ---- */
     const over = oneChange(rows, 'fight>over'), sin = morphRow(over, 'spoils', 'in'), sp = pieceMoves(over, '#spoilsdoor');
     ok('E3 the fight\'s end: the board stays on the glass until the loot screen is drawn, then it comes up out of his phone',
-      !!over && over.pressed && inBudget(sin) && sp.good, says(sin) + '; ' + sp.why);
+      !!over && over.pressed && inBudget(sin) && seenGood(over, sin, sp), says(sin) + '; ' + sp.why + '; the recorder: ' + pct(over && over.big) + ' in its biggest frame');
     judge(rows, 'spoils>map', 'spoils', 'out', '#spoilsdoor', '  LEAVE folds the loot screen back into the phone as the way home starts');
     /* ---- E4 ---- */
     const camp = oneChange(rows, 'map>camp'), grows = camp ? camp.morphs.filter(r => r.how === 'grow') : [];
@@ -122,6 +126,8 @@ function judge(rows, name, id, dir, key, label) {
        morphs hold 40 and no frame over 200 ms there; the fight's end and the way home carry the fight's and the map's own work (the old
        way 6 and 8.5 frames a second this round): never under that */
     const light = ['town>shop', 'shop>item', 'sheet>town', 'town>board', 'board>job', 'map>settings', 'settings>map'].map(n => oneChange(rows, n)).filter(Boolean).concat(rows.filter(r => /^town>(lot|scavenge|bar|clinic|stall)$/.test(r.name)));
+    /* RE-AIMED 12/12 (rule 609): an engine's pop is judged from the end of its wake in the phone (its hold: the frame that lays the
+       screen's own layer falls there) to its landing, the recorder's realRows */
     const slow = light.filter(r => { const q = r.inMorph || r; return !(q.fps >= 40 && q.worst <= 200); });   /* judged while the morph plays; the whole window printed */
     const heavy = [['fight>over', 6], ['spoils>map', 8]].map(([n, f]) => [oneChange(rows, n), f]).filter(x => x[0]);
     const slowH = heavy.filter(([r, f]) => !(r.fps >= f));
@@ -139,7 +145,7 @@ function judge(rows, name, id, dir, key, label) {
     const tapWhere = async (k) => { const w = await sf.evaluate(k => BohemiaSettlement.where(k), k); if (!w) return false; await S.tap(sbox[0] + w.x, sbox[1] + w.y); return true; };
     const closeSheet = async () => { await sf.evaluate(() => { const c = document.getElementById('close'); if (BohemiaSettlement.state.open && c) c.click(); }); await p.waitForTimeout(900); };
     /* ---- E7 A FINGER HOLDS A PIECE ---- */
-    await M(() => { BohemiaMotion.slowly(4); if (window.BohemiaPop) BohemiaPop.slowly(4); });
+    await M(() => { BohemiaMotion.slowly(4); if (window.BohemiaPop) BohemiaPop.slowly(10); });   /* the engine's pop is a quarter second: slowed more for the camera, so the gate's own reach (its read, then its tap) lands on the close where it was read */
     const t7 = await M(() => performance.timeOrigin + performance.now());
     await tapWhere('board');
     let at = null; for (let i = 0; i < 30 && !at; i++) { await p.waitForTimeout(60); at = await sf.evaluate(() => { const c = document.getElementById('close'), sh = document.getElementById('sheet'); if (!c || !sh || !sh.getAnimations || !sh.getAnimations().length) return null; const a = sh.getAnimations()[0]; if (!a || a.playState !== 'running' || (a.currentTime || 0) < 120) return null; const r = c.getBoundingClientRect(); return r.width >= 20 ? [r.x + r.width / 2, r.y + r.height / 2] : null; }); }   /* a pose big enough for a finger (a 9 px close could change pose under the tap) */

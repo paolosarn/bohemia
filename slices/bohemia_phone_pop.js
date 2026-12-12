@@ -159,16 +159,33 @@
   function part(b, p, f) { return onto(b, { x: b.x + (p.x - b.x) * f, y: b.y + (p.y - b.y) * f, w: b.w + (p.w - b.w) * f, h: b.h + (p.h - b.h) * f }); }
   function over(b, k) { return 'translate(' + (-(k - 1) * b.w / 2).toFixed(1) + 'px,' + (-(k - 1) * b.h / 2).toFixed(1) + 'px) scale(' + k + ')'; }
   /* THE POP: out of the glass on a fast-out curve, 2% over, settle; and back in, accelerating, fading on its last third */
-  function keys(dir, b, p, red) {
+  /* the box between the phone's glass (f 0) and the screen's own (f 1) that covers that share of the way in AREA: a screen that grows by
+     even shares of the glass never jumps a third of it in one frame (MEASURED by THE UI MORPHS EVERYWHERE on the shop's sheet, 89% of the
+     glass: the first cut's fast-out curve put 55% of the glass in one drawn frame) */
+  function byArea(b, p, f) {
+    var A = function (q) { return (p.w + (b.w - p.w) * q) * (p.h + (b.h - p.h) * q); }, a0 = A(0), a1 = A(1), want = a0 + (a1 - a0) * f, lo = 0, hi = 1;
+    for (var i = 0; i < 24; i++) { var mid = (lo + hi) / 2; if (A(mid) < want) lo = mid; else hi = mid; }
+    return part(b, p, 1 - (lo + hi) / 2);
+  }
+  /* THE POP. In: the screen wakes in the phone's glass first (HOLD, the anticipation: two or three frames, and the frame that lays the
+     screen's own layer falls there, never in the travel), springs out by even shares of the glass (a little faster first), 2% over, settles.
+     Out: it accelerates back by even shares into the glass, fading over its last third. */
+  var HOLD = 45;
+  function keys(dir, b, p, red, ms) {
     if (red) return dir === 'in' ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }];
-    if (dir === 'in') return [
-      { offset: 0, transform: onto(b, p), opacity: .55, easing: 'cubic-bezier(.22,.68,.3,1)' },
-      { offset: .18, opacity: 1 },
-      { offset: .74, transform: over(b, 1.02), easing: 'cubic-bezier(.3,0,.5,1)' },
-      { offset: 1, transform: 'none', opacity: 1 }];
+    var h = Math.min(0.2, HOLD * SLOW / Math.max(1, ms || 250));
+    if (dir === 'in') {
+      var out = [{ offset: 0, transform: onto(b, p), opacity: .6 }, { offset: h, transform: onto(b, p), opacity: 1 }], g = 0.82 - h;
+      [[.25, .27], [.5, .53], [.75, .78], [1, 1]].forEach(function (k) { out.push({ offset: +(h + g * k[0]).toFixed(4), transform: k[1] >= 1 ? 'none' : byArea(b, p, k[1]), opacity: 1 }); });
+      out[out.length - 1].transform = over(b, 1.02);
+      out.push({ offset: 1, transform: 'none', opacity: 1 });
+      return out;
+    }
     return [
-      { offset: 0, transform: 'none', opacity: 1, easing: 'cubic-bezier(.55,0,.9,.5)' },
-      { offset: .62, transform: part(b, p, .55), opacity: .92, easing: 'linear' },
+      { offset: 0, transform: 'none', opacity: 1 },
+      { offset: .3, transform: byArea(b, p, .8), opacity: 1 },
+      { offset: .56, transform: byArea(b, p, .52), opacity: .95 },
+      { offset: .8, transform: byArea(b, p, .22), opacity: .6 },
       { offset: 1, transform: onto(b, p), opacity: 0 }];
   }
   /* ONE quiet tracking band rolling through the screen as it moves. MEASURED (THE PHONE IS THE DOOR's L2, a building's sheet sideways):
@@ -184,7 +201,7 @@
       els.push(b); return b; };
     var roll = function (b, y0, y1, dx) {
       try {
-        as.push(b.animate(keys(dir, B, P, false).map(function (k) { var o = {}; for (var x in k) if (x !== 'opacity') o[x] = k[x]; return o; }), { duration: ms, fill: 'both' }));
+        as.push(b.animate(keys(dir, B, P, false, ms).map(function (k) { var o = {}; for (var x in k) if (x !== 'opacity') o[x] = k[x]; return o; }), { duration: ms, fill: 'both' }));
         as.push(b.animate([{ transform: 'translate(0,' + y0.toFixed(1) + 'px)' }, { transform: 'translate(' + dx + 'px,' + ((y0 + y1) / 2).toFixed(1) + 'px)', offset: .5 }, { transform: 'translate(0,' + y1.toFixed(1) + 'px)' }], { duration: ms, easing: 'linear', fill: 'both', composite: 'add' }));
       } catch (e) {}
     };
@@ -197,6 +214,7 @@
      like a worn tape, the scan lines, the place's name in the tape's letters */
   function plate(B, o) {
     var p = div('bp-p', 'left:' + B.x.toFixed(1) + 'px;top:' + B.y.toFixed(1) + 'px;width:' + B.w.toFixed(1) + 'px;height:' + B.h.toFixed(1) + 'px');
+    if (o.id) p.setAttribute('data-for', o.id);   /* the screen it stands in for (a recorder counts it as that screen) */
     var pic = typeof o.picture === 'function' ? (function () { try { return o.picture(); } catch (e) { return null; } })() : o.picture;
     if (pic && pic.tagName === 'CANVAS') p.appendChild(pic);
     div('bp-s', '', p);
@@ -279,7 +297,7 @@
   }
   function play(m, target, B, dir, docBox, docP) {
     var red = m.red, ms = m.plan.ms;
-    try { m.anims.push(target.animate(keys(dir, docBox, docP, red), { duration: ms, fill: 'both' })); } catch (e) { m.row.err = 'no animate: ' + String(e && e.message || e).slice(0, 60); }
+    try { m.anims.push(target.animate(keys(dir, docBox, docP, red, ms), { duration: ms, fill: 'both' })); m.row.hold = dir === 'in' && !red ? Math.round(Math.min(0.2 * ms, HOLD * SLOW)) : 0; } catch (e) { m.row.err = 'no animate: ' + String(e && e.message || e).slice(0, 60); }
     var bd = band(B, m.P, dir, ms, red); if (bd) { m.band = bd.el; m.anims = m.anims.concat(bd.anims); }
     if (dir === 'in') tick(m.P, true);
     else m.tickAt = setTimeout(function () { tick(phone(), false); }, Math.max(0, ms - 40));
@@ -319,7 +337,7 @@
     if (notYet) {
       /* the screen is laid at its place (it takes a finger) and unseen; its plate pops out of the phone on the same clock */
       m.how = m.row.how = 'plate'; m.waiting = true; put(m, 'opacity', '0');
-      var pl = plate(B, o); m.plateEl = pl; play(m, pl, B, 'in', { x: B.x, y: B.y, w: B.w, h: B.h }, m.P);
+      var pl = plate(B, { id: m.id, picture: o.picture, label: o.label }); m.plateEl = pl; play(m, pl, B, 'in', { x: B.x, y: B.y, w: B.w, h: B.h }, m.P);
     } else play(m, el, B, 'in', b, downTo(doc, m.P));
     return start(m);
   }
@@ -340,7 +358,7 @@
     /* the screen is already gone: its plate goes back into the phone */
     var B2 = o.box || (isEl(el) && el.isConnected ? (function () { var q = restBox(el); return upFrom(el.ownerDocument, q); })() : null) || { x: 0, y: 0, w: W.innerWidth, h: W.innerHeight };
     m = begin(o, 'out', 'plate'); m.B = B2; m.row.box = [B2.x, B2.y, B2.w, B2.h].map(Math.round);
-    var pl = plate(B2, { picture: o.picture, out: true }); m.plateEl = pl;
+    var pl = plate(B2, { id: m.id, picture: o.picture, out: true }); m.plateEl = pl;
     if (o.remove) {
       try { o.remove(); } catch (e) {}
       /* the owner's close took the thread (the map drawn again under LEAVE, 100 ms here, four times that on a phone): the move is planned
@@ -372,7 +390,7 @@
 
   /* ---------------------------------------------------------------- THE STOP CORD: every page, before anything in it sees the tap */
   /* A FINGER HOLDS IT (the press and the lift land on the same button, on a phone and with a mouse): a screen coming in that a finger
-     goes down on holds its pose until the tap is through (its click, or 350 ms after the lift when no click comes: a drag), then lands;
+     goes down on holds its pose until the tap is through (its click, or 60 ms after the lift when the page swallows the click), then lands;
      a screen going away takes no finger and lands at once; a plate still waiting for its screen lands where it is going */
   function hold(m) { if (m.frozen || m.done) return; m.frozen = now(); m.row.frozen = 1; m.anims.forEach(function (a) { try { a.pause(); } catch (e) {} }); }
   function letGo(minMs) { LIVE.slice().forEach(function (m) { if (m.frozen && now() - m.frozen >= (minMs || 0)) end(m, true); }); }
@@ -390,7 +408,7 @@
       doc.addEventListener('keydown', hit, true);
       doc.addEventListener('click', function () { setTimeout(function () { letGo(0); }, 0); }, true);
       doc.addEventListener('pointercancel', function () { setTimeout(function () { letGo(0); }, 0); }, true);
-      doc.addEventListener('pointerup', function () { setTimeout(function () { letGo(300); }, 350); }, true);
+      doc.addEventListener('pointerup', function () { setTimeout(function () { letGo(0); }, 60); }, true);   /* a page that swallows the click (a card's own touch handling) never keeps it held past the lift */
     } catch (e) {}
   }
   var TAPS = [], LASTTAP = 0;

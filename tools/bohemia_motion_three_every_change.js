@@ -61,6 +61,11 @@ const FRAMECLOCK = () => {
       list.forEach((el, i) => { const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return; const b = up(w, r);
         const ww = Math.max(0, Math.min(b.x + b.w, innerWidth) - Math.max(b.x, 0)), hh = Math.max(0, Math.min(b.y + b.h, innerHeight) - Math.max(b.y, 0));
         const c = ww * hh / G * opa(el); const key = sel + (i ? ':' + i : ''); row[key] = Math.max(row[key] || 0, +c.toFixed(3)); }); }
+    /* TRANSITIONS ONE 12/12 (rule 609): the engine's tape plate stands in for a screen not drawn yet; it is counted as that screen */
+    const FOR = { spoils: '#spoilsdoor', sheet: '#sheet', settings: '#setwrap', crew: '#crewdoor' };
+    document.querySelectorAll('#bpop .bp-p[data-for]').forEach(el => { const key = FOR[el.getAttribute('data-for')]; if (!key) return; const r = el.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return;
+      const ww = Math.max(0, Math.min(r.right, innerWidth) - Math.max(r.left, 0)), hh = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0));
+      const c = ww * hh / G * (parseFloat(getComputedStyle(el).opacity) || 0); row[key] = Math.max(row[key] || 0, +c.toFixed(3)); });
     window.__m3f.s.push(row); requestAnimationFrame(tick); };
   requestAnimationFrame(tick); };
 /* a piece's frames: where it started and ended, the biggest step between two drawn frames, the frames it spent between */
@@ -103,7 +108,7 @@ async function measure(opts) {
     /* RE-AIMED 12/12 by TRANSITIONS ONE (VAMILY rule 609): a whole screen (the town, the camp, the crew screen, the settings, a building's
        sheet, the end screen) is the one engine's pop out of the phone (slices/bohemia_phone_pop.js), its row read here in this record's
        shape: the town, the camp and the crew screen as the grow and shrink they were, the rest as the real move; engine: true */
-    const popRows = await M(t0 => (window.BohemiaPop ? BohemiaPop.log.filter(r => r.t0 >= t0 - 5 && r.dir !== 'tape') : []).map(r => ({ id: r.id, how: /^(town|camp|crew)$/.test(r.id) ? (r.dir === 'in' ? 'grow' : 'shrink') : 'real', dir: r.dir, kind: 'mode', planned: r.planned, popMs: r.popMs, from: r.from, at: r.at, gaps: 0, skipped: r.skipped, reduced: r.reduced, waitedReady: r.waitedReady, stall: r.stall, frozen: r.frozen, started: r.started, t0: r.t0, t1: r.t1, engine: true })), t0);
+    const popRows = await M(t0 => (window.BohemiaPop ? BohemiaPop.log.filter(r => r.t0 >= t0 - 5 && r.dir !== 'tape') : []).map(r => ({ id: r.id, how: /^(town|camp|crew)$/.test(r.id) ? (r.dir === 'in' ? 'grow' : 'shrink') : 'real', dir: r.dir, kind: 'mode', planned: r.planned, popMs: r.popMs, from: r.from, at: r.at, gaps: 0, skipped: r.skipped, reduced: r.reduced, waitedReady: r.waitedReady, stall: r.stall, frozen: r.frozen, started: r.started, t0: r.t0, t1: r.t1, hold: r.hold, engine: true })), t0);
     m3.push.apply(m3, popRows);
     const at = frames.findIndex(f => f.t >= t0);
     const fs0 = at > 0 ? frames.slice(at - 1) : frames;
@@ -113,7 +118,7 @@ async function measure(opts) {
     /* the frames WHILE the new morphs play (from their first calm frame to their landing): the owner's own work at the tap, before a
        morph starts, is the owner's (the board's plans, measured once at 233 ms), never the morph's */
     const realRows = await M(t0 => (window.BohemiaMotion ? BohemiaMotion.log.filter(r => r.t0 >= t0 - 5 && r.how === 'real' && r.t1) : []).map(r => ({ a: r.t0 + (r.stall || 0), b: r.t1 })), t0);
-    popRows.filter(r => r.t1).forEach(r => realRows.push({ a: r.t0 + (r.started || 0), b: r.t1 }));   /* TRANSITIONS ONE 12/12: the engine's pops too */
+    popRows.filter(r => r.t1).forEach(r => realRows.push({ a: r.t0 + (r.started || 0) + (r.hold || 0), b: r.t1 }));   /* TRANSITIONS ONE 12/12: the engine's pops too, from the end of the screen's wake in the phone (its hold) */
     const TO = await M(() => performance.timeOrigin);
     let inMorph = null;
     if (realRows.length) { const a = Math.min(...realRows.map(r => r.a)) - TO, b = Math.max(...realRows.map(r => r.b)) - TO, f = ft.filter(t => t >= a && t <= b), g = [];

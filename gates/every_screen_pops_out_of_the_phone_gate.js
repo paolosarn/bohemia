@@ -21,7 +21,8 @@
      glass in under 500 ms (read off the animation's own clock: what the compositor shows), landing on the music's grid when the clock
      was not cut short, and no move of the old layer for the same screen in the same window
      L5 A TAP NEVER WAITS: 40 ms into the settings' pop a finger on the card where it is drawn lands on the card itself (never on a layer
-        over it), finishes the pop in that frame (the row skipped, nothing left moving) and the card stays open
+        over it), the card holds its pose under the finger and lands as the tap goes through (the row skipped, nothing moving 120 ms after
+        the tap), and the card stays open
      L6 THE TAPE: while a pop runs its tracking band is on the glass (one band, inside the screen's box), and it is gone after
      E  nothing thrown
    PLANTED (--plant, upright): P1 window.__POP_OFF (the old moves): the settings open with no row of the engine: L1's judge turns it
@@ -99,10 +100,10 @@ ok('S3 THE CLOCK: ceiling ' + CEIL + ' ms, open no sooner than ' + INMIN + ', cl
         await P.waitForTimeout(40);
         const mid = await P.evaluate(() => { const w = document.getElementById('setwrap'); if (!w) return null; const r = w.getBoundingClientRect(); const x = r.left + r.width * 0.5, y = r.top + Math.max(4, r.height * 0.02);
           const e = document.elementFromPoint(x, y); return { hits: !!(e && (e === w || w.contains(e))), x, y, w: Math.round(r.width), bands: document.querySelectorAll('#bpop .bp-b').length, live: BohemiaPop.busy() }; });
-        if (mid) await P.touchscreen.tap(mid.x, mid.y); await P.waitForTimeout(40);
+        if (mid) await P.touchscreen.tap(mid.x, mid.y); await P.waitForTimeout(120);   /* the tap through: its click, or 60 ms after the lift where the card swallows the click */
         const after = await P.evaluate(n => ({ live: BohemiaPop.busy(), rows: BohemiaPop.log.slice(n).filter(r => r.id === 'settings' && r.dir === 'in'), bands: document.querySelectorAll('#bpop .bp-b').length, tap: BohemiaPop.taps[BohemiaPop.taps.length - 1] || null, open: document.getElementById('setwrap').classList.contains('on') }), n);
         const r5 = after.rows[0];
-        ok(prof + ' L5 A TAP NEVER WAITS: 40 ms into the pop (the card ' + (mid && mid.w) + ' px wide, still growing: ' + (mid && mid.live) + ') a finger on it lands on the card (' + (mid && mid.hits) + ', the tap on the screen: ' + (after.tap && after.tap.onScreen) + '), finishes the pop in that frame (moving after: ' + after.live + ', the row skipped: ' + (r5 && r5.skipped) + ') and the card stays open (' + after.open + ')',
+        ok(prof + ' L5 A TAP NEVER WAITS: 40 ms into the pop (the card ' + (mid && mid.w) + ' px wide, still growing: ' + (mid && mid.live) + ') a finger on it lands on the card (' + (mid && mid.hits) + ', the tap on the screen: ' + (after.tap && after.tap.onScreen) + '), lands the pop as the tap goes through (moving 120 ms after the tap: ' + after.live + ', the row skipped: ' + (r5 && r5.skipped) + ') and the card stays open (' + after.open + ')',
           !!(mid && mid.hits && mid.live > 0 && after.tap && after.tap.onScreen && r5 && r5.skipped && after.live === 0 && after.open));
         ok(prof + ' L6 THE TAPE: one tracking band on the glass while the pop runs (' + (mid && mid.bands) + '), none after (' + after.bands + ')', !!(mid && mid.bands === 1 && after.bands === 0));
         await P.evaluate(() => { try { BOHEMIA_SETTINGS.close(); } catch (e) {} }); await P.waitForTimeout(800);
