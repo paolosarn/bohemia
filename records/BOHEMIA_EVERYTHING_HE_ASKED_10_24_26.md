@@ -1129,3 +1129,5 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1096 | 'This was for the cook. Why can't you come up with witty morbid shit for the rest of the bosses' | 623(a) | BOSSES SEVEN (lines written by the coordinator, boss_lines.json) | QUEUED |
 | 1097 | 'Why am I even killing these bosses, what do I benefit, for me and my settlement' | 623(b) | BOSSES SEVEN | QUEUED |
 | 1098 | 'Do you see how ugly and cluttered and tight even my own crew's screen is... I don't know if I want to see their helmets anymore... the top of their helmets for some of the portraits, but not their full face' | 624 | ROSTER ONE | QUEUED |
+| 1099 | 'You make it so fucking difficult to sell things to stores... I click it, and then like it slides back to the top of the list... I should just be able to easily double click everything' | 625 | STORE ONE | QUEUED |
+| 1100 | 'go on the hunt for everything that's super annoying... now I gotta wrestle with the game because the UI is fucked up' | 626 | HUNT ONE | QUEUED |
