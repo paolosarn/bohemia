@@ -1139,4 +1139,5 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1106 | 'Bro, there are kennels in the city. What the fuck are you talking about?... I've seen like 5, 4, 3 kennels' | 630 corrected | DOGS THREE | QUEUED |
 | 1107 | 'me and my brother versus 2 of your best men... the fight starts and it's my whole squad against 2 of his men... why weren't we able to choose' | 631 | EVENTS ONE | QUEUED |
 | 1108 | 'You have 500 rules. Do you need 500 more rules? I'm tired of overseeing you and all of your work chat slop' | process: a bug gets a fix and an ask row, not a new rule; nothing is called live until the coordinator has seen it work in play | COORDINATOR | DONE |
-| 1109 | 'my settlement system is so broken... It pretends like it's not mine. It says custom settlement... it's part of whatever I name my faction to be... go above and beyond' | 632 | HOME BASE ELEVEN | QUEUED |
+| 1109 | 'my settlement system is so broken... It pretends like it's not mine. It says custom settlement... it's part of whatever I name my faction to be... go above and beyond' | 632 | HOME BASE TWELVE | QUEUED |
+| 1110 | 'find out what makes settlement building fun and worth it and shoot me ideas or do something automatically... it's like some Frankenstein ugly shit' | 633 | HOME BASE TWELVE | QUEUED |
