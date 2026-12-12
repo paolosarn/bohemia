@@ -26574,7 +26574,36 @@
    },
    "record": "records/BOHEMIA_SOUNDS_NINE_ONE_FIGHT_SONG_12_11_26.md",
    "build": "BUILD 12/11b - ONE FIGHT SONG: EVERY FIGHT PLAYS TOURNIQUET"
-  }
+  },
+    {
+     "id": "transitions-one-the-pop-12-12",
+     "thing": {"paths": ["slices/bohemia_phone_pop.js"], "files": 1, "hash": "3d382c47733c27c8", "at": "12/12"},
+     "ask": "look",
+     "kind": "animation",
+     "lane": "transitions",
+     "made": "12/12",
+     "sha": "b01d96325",
+     "draft": true,
+     "title": "EVERY SCREEN POPS OUT OF THE PHONE, IN THREE TAKES",
+     "said": "when you're doing transitions in and out of one thing to another, when in doubt, you can always start the transition from the phone screen and pop it out",
+     "why": "Every screen now comes out of your cracked iPhone and goes back into it in under half a second: the towns, the shops, the hire hall, the crew screen, camp, the settings, the end of a fight. The three takes are how much tape you see as it pops; take A is in the game now. You see it on every screen in the demo (RUN): tap CREW or SETTINGS on the phone, or a building in a town.",
+     "options": [
+      "A, THE QUIET BAND: one soft tracking line rolls through it (keep this one)",
+      "B, CLEAN: no band, only the phone's glass flickers",
+      "C, THE TAPE ROLLS HARDER: a thick band and a second one, the colour further off"
+     ],
+     "show": {
+      "how": "image",
+      "src": "../records/target/transitions_one_12_12/THE_POP_THREE_TAKES.webp"
+     },
+     "record": "records/BOHEMIA_TRANSITIONS_ONE_EVERY_SCREEN_POPS_OUT_OF_THE_PHONE_12_12_26.md",
+     "build": "BUILD 12/12c - EVERY SCREEN POPS OUT OF THE PHONE",
+     "takes": {
+      "worn": "A",
+      "files": "slices/bohemia_phone_pop.js",
+      "switch": "BohemiaPop.take('A'|'B'|'C')"
+     }
+    }
 ],
  "verdicts": [
   {
