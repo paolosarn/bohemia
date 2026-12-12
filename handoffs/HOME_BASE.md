@@ -1,3 +1,40 @@
+HOME BASE 10 (12/12 UTC): LATEST -- BUILD 12/12i - YOUR PLACE GROWS, BUILT, ON MAIN (616b6116e), NOT YET SEEN. VAMILY rule 611 (and 568,
+566(b) for the ranks' prices, 584(c) the storehouse). Research first (rule 556): records/BOHEMIA_HOME_BASE_TEN_A_PLACE_WORTH_GOING_HOME_TO_12_12_26.md
+(6afd718b3, before the build). VOTE item home-base-ten-your-place-grows-12-12 (before/after, night and day).
+- THE BUG HE SAW, AT THE ROOT: the people on his place's camera were tinted with the canvas `filter` property (hfLit / hfGraded). iPhone
+  Safari ignores it (caniuse: unsupported to iOS 17.7, disabled by default 18.0 to 26.3), so on his phone the men were in full colour
+  while every lane's Chrome showed them green. Now hfGradePx tints in the pixels: by night the infrared, by day the day tape. Measured
+  where the people stand: 0 of 2,389 pixels off the infrared; tint off (his phone before) 358 of 2,408. A whole-frame IR pass cost
+  37 ms a frame on the phone profile: dropped. OTHER SCREENS THAT TINT WITH ctx.filter FAIL THE SAME WAY ON HIS PHONE: sweep for UI
+  SIXTEEN (grep '\.filter = ' on canvas contexts).
+- DAY AND NIGHT: the pipeline renders his one camera under the sun (BOHEMIA_HOME_DAY=1, its own RAW, a camera-only sky; look 'day' = the
+  feeds' colour tape A + a faint interlace) into plates_hi_day/, near_hi_day/, pieces_hi_day/ and manifest hi.day (18 pieces, both ways).
+  The screen picks by the MAP'S clock (isNight), not view.night (a town's open message carries the minute only). OSD says IR by night;
+  its letters have a black edge all round.
+- THE RANKS (Battle Brothers' retinue on his ground): yard (XP), forge (rounds), lookout (reach), shed -> storehouse (room), roof -> sick
+  bay (heal price), I/II/III, II 100 to 200 and III 300 to 500 batteries, 2 to 4 days (home_base.json ranks, every number with its feel
+  line; floor 100). engine rank*/store*/hoard*/visit (pure); the map's __HIS_PLACE_GROWS__; the screen's __HIS_PLACE_GROWS__ rows on the
+  place sheets and on the shed's / roof's shop sheets (homeRankShopRow, through the openB wrapper); the camera's homeFeedRank (lamps,
+  crates, pennant, a small II / III plate; going up, the tape). THE PURSE'S ONE WRITER while his place is open is the SCREEN (every post
+  carries its count, loopSettleBats): pay on S.purse, the map only records.
+- THE STOREHOUSE (584(c)): DROP IT OFF / TAKE on the shed's sheet; the glass's DROP IT OFF posts BOHEMIA_HOME_DROP to the screen.
+- THE HOARD (568): lairFell -> BohemiaHomeMap.hoard when planted (crates and a sign at his gate, the glass's TAKE IT -> BOHEMIA_HOME_TAKE
+  -> the screen's purse); unplanted, the purse as before. Every boss's reward and where it lands: the record's section 7.
+- THE VISIT: engine visit(): hoard > a finished rank > four or more to drop > a rank he can afford; the story keeps 'ranked', 'ranking',
+  'hoard' for the people to tell.
+- GATES: HOME BASE TEN, A PLACE WORTH GOING HOME TO 12/0 (new, in the suite); on the merged tree YOUR PLACE, PLANTED 254/0, HIS PLACE, HIS WAY 46/0, ONE CAMERA 23/0, DEMO BUILD green, PAGES PUBLISH 31/0 (841 of 900 MB); before the rebase YOUR PLACE IS EASY 76/0, THE COOL PLACE 19/0, THE WEB AT HIS DOOR 16/0, SHARP AND WALKING 13/0, HIS PLACE IS EARNED 26/0, CAMP AND HIS PLACE 14/0, EARNED PRICED 7/0. LIKE THE TOWNS L2 red the same on main (the desk 246 px sideways; not this build). VOTE TAB 61/4, the four the same on main without this card (TRANSITIONS ONE's card: 3 sentences and no stage; three WORLD 29 cards: no kind; the gear's VOTE reach 106x32). FOUND ON THE WAY: (a) gates that run beside the day render or another browser gate flake on the glass (the map's other voice holds it a few seconds: measured the same on main); run them alone. (b) the visit line first stayed up inside his place and covered the camera's name line (HIS WAY H4 red): it is now said for about eight seconds as he walks in. (c) by day the sun's long shadows stole taps from the lots in front (PLANTED F3, D15 red): taps read the night shape.
+- NEXT: (1) RECRUITS at his gate (Battle Brothers' Recruiter): a man asking for work every few days, the lookout's rank deciding how good;
+  (2) Pocket City 2's two holes at his place: a motor pool (transport) and a fire pit with chairs (recreation, the calm sound); (3) rule
+  566's prices for the BUILDS (still 1 battery each); (4) the ranks' dressing is drawn (lamps, crates, pennant): a rendered annex per
+  rank through the pipeline would be richer; (5) the camera sideways was not walked this round with ranks (upright only).
+  HOW TO RENDER THE DAY: uv venv + bpy 5.3.0; BOHEMIA_HOME_HI=1 BOHEMIA_HOME_DAY=1 BOHEMIA_HOME_RAW=<a day folder>; plate block, near,
+  empty, then piece <id> (--behind for the pieces whose manifest rows go behind their own), then post_hi and post_hi_pieces (they write
+  the _day folders and hi.day). About 50 minutes on 4 cores for everything.
+[bb Battle Brothers' retinue is icons round a fire: the Drill Sergeant, the Blacksmith, the Scout, the Quartermaster's cart, the Surgeon;
+ours stand on his lots and grow in ranks he pays for and waits for, and a beaten lord's hoard waits at his gate]
+[analog horror: by day a washed afternoon tape, the sky near white; at dusk the camera clicks to IR, the work lamps bloom white, the men
+go pale, a stack of battery crates by the gate under a cardboard sign that says THE TOOTH]
+
 HOME BASE 9 (12/6 UTC): LATEST -- THREE BUILDS, ALL ON MAIN, BUILT, NOT YET SEEN. Each had its rule 556 record first.
 - BUILD 12/6zzg HIS PLACE'S SHEETS ALONG THE BOTTOM, SIDEWAYS (be6c00441; VOTE home-base-sheets-along-the-bottom-12-6; record
   records/BOHEMIA_HOME_BASE_HIS_SHEETS_ALONG_THE_BOTTOM_12_6_26.md). HOME BASE 8's NEXT (1) and (3). homeStationLay: both ways the

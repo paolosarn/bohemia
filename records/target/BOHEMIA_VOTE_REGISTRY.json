@@ -26603,8 +26603,31 @@
       "files": "slices/bohemia_phone_pop.js",
       "switch": "BohemiaPop.take('A'|'B'|'C')"
      }
-    }
-],
+    },
+  {
+   "id": "home-base-ten-your-place-grows-12-12",
+   "kind": "ui",
+   "lane": "home base",
+   "sha": "616b6116e",
+   "made": "12/12",
+   "draft": true,
+   "title": "YOUR PLACE: NIGHT VISION AT NIGHT, THE SUN BY DAY, AND FIVE BUILDINGS THAT GROW",
+   "said": "The settlement building is so ass... When the people are on screen they still have color on them... night vision at night, maybe regular vision during the day... things that I can get upgraded over time.",
+   "why": "Your place's camera now shows the sun by day and night vision at night with the people matching it on your phone, and your yard, forge, lookout, shed and sick bay grow to rank II and III for batteries and days while a boss's hoard waits at your gate. You see it in the RUN tab: plant your place, go in, tap a building.",
+   "show": {
+    "how": "image",
+    "src": "../records/target/HOME_BASE_TEN_YOUR_PLACE_GROWS_12_12.webp"
+   },
+   "before_after": {
+    "before": "always night vision; on his phone the people drawn in full colour over the green; nothing at his place had a second step; a boss's hoard went to the purse",
+    "after": "the sun's footage by day, infrared by night (the map's own clock); the people tinted in the pixels both ways; five things in three ranks (lamps, crates, a pennant on the camera); the hoard's crates at his gate; the best man says the one thing worth doing",
+    "scale": "the demo on a phone held upright, his place planted with a shed, a roof, a garden, the yard, the forge and the lookout; real taps"
+   },
+   "stage": "stand_in",
+   "record": "records/BOHEMIA_HOME_BASE_TEN_A_PLACE_WORTH_GOING_HOME_TO_12_12_26.md",
+   "build": "BUILD 12/12i - YOUR PLACE GROWS, NIGHT VISION AT NIGHT"
+  }
+ ],
  "verdicts": [
   {
    "id": "people-the-one-who-walks-with-you-9-21",
