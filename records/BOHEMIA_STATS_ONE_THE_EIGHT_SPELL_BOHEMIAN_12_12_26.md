@@ -92,6 +92,10 @@ tree without this lane's change), the after on this build.
   order and words), HIS STARS, PLAINLY (S: say() the BOHEMIAN name alone; H1: the stars in their stat's cell between its letters and its number, not above the number; Q:
   the BOHEMIAN order), THE STARS SIT WITH THE WORDS (S4: the hall's star is the kit's gold picture on the tape), THE TRAIT
   BEFORE YOU HIRE (the short set), THE HIRE SCREEN NEVER SCRUNCHES (R2: the star in its stat's cell before its number).
+- PLANTS RE-AIMED with their legs: HIS STARS PLAINLY's Q plant puts an old word in the close-up's own copy (its copy is the BOHEMIAN
+  names now, so bypassing the table no longer changed a word); its H3 plant was stale before this round (the text it planted on,
+  '.hstarsay' in a list, had become said(...) in bohemia_ui_no_scroll.js, so it never bit; it plants on the said(...) now); STATS ARE
+  BARS' C7 plant grows the change column of the crew screen's letter rows too (they lay their own columns).
 - GREEN ON THIS BUILD: BOHEMIAN 13/0, STATS ARE BARS IN HIS ORDER 38/0, THE STAT ICONS 5/0, HIS STARS PLAINLY 10/0, THE STARS SIT
   WITH THE WORDS, THE TRAIT BEFORE YOU HIRE, THE HIRE SCREEN NEVER SCRUNCHES, THE PERKS FIT 10/0, THE STARS LEAD THE LEVEL-UP, A STAR
   DOUBLES THE ROLL, THE GUARD STARS, THE PERKS ARE LIVE, DEMO BUILD, PAGES PUBLISH, THE SWEEP (UI SIXTEEN), ALL THE UI IS A TAPE.

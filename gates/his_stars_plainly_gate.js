@@ -229,8 +229,8 @@ const PLANTS = [
   { name: 'the hall\'s BOHEMIAN rows taken away (the stars float over the number again)', want: ['H1'], plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [["var P = 'html body #sheet:not(#so-a)", "var P = 'html body #sheet-planted-away:not(#so-a)"]] } },
   { name: 'the hall\'s title an old word', want: ['H2'], plant: { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [['e.title = B.say ? B.say(k) : B.NAME[k];', "e.title = ({ hp: 'HITPOINTS' })[k] || B.NAME[k];"]] } },
   { name: 'the card\'s words over the stat\'s (the nearest does not answer)', want: ['H2'], plant: { '/slices/bohemia_ui_nothing_pops.js': [['!(st && st !== c && c.contains(st) && DATA.stats', '!(false && DATA.stats']] } },
-  { name: 'his stars not joined to the card\'s words', want: ['H3'], plant: { '/slices/bohemia_ui_no_scroll.js': [["'.htrait > span', '.hstarsay']", "'.htrait > span', '.hstarsay-planted-away']"]] } },
-  { name: 'the close-up writes the stat\'s name without the one table', want: ['Q'], plant: { '/slices/bohemia_the_squad_up_close.js': [['B && B.say ? B.say(k) :', 'false ? 0 :']] } },
+  { name: 'his stars not joined to the card\'s words', want: ['H3'], plant: { '/slices/bohemia_ui_no_scroll.js': [["said(h.querySelector('.hstarsay'));", "said(null);"]] } },   /* RE-AIMED 12/12 BY STATS ONE: the join is said(...) now; the old text was gone, so the plant had stopped biting */
+  { name: 'the close-up writes the stat\'s name without the one table (its own copy an old word)', want: ['Q'], plant: { '/slices/bohemia_the_squad_up_close.js': [['B && B.say ? B.say(k) :', 'false ? 0 :'], ["hp: 'HEALTH', fatigue: 'ENDURANCE'", "hp: 'HITPOINTS', fatigue: 'FATIGUE'"]] } },   /* STATS ONE: its own copy is the BOHEMIAN names now, so the plant puts an old one in it */
   { name: 'an old word back in the one table', want: ['S'], plant: { '/engine/bohemia_stats.js': [["ranged_defense: 'AVOIDANCE', resolve: 'NERVE' };", "ranged_defense: 'AVOIDANCE', resolve: 'RESOLVE' };"]] } }
 ];
 
