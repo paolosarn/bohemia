@@ -3,7 +3,7 @@
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 609, 597(f), 607, 556, 565, 441, 448, 420), then continue
 # from the newest block below. THE ENGINE is slices/bohemia_phone_pop.js; the record records/BOHEMIA_TRANSITIONS_ONE_EVERY_SCREEN_POPS_OUT_OF_THE_PHONE_12_12_26.md.
 
-TRANSITIONS ONE (transitions-one-01gkdyut, session_01GKDyutRuHqvLNvf7cbf9Nd): 12/12 LATEST -- [phone pop] BUILT, NOT YET SEEN BY HIM (BUILD 12/12f - EVERY SCREEN POPS OUT OF THE PHONE). VOTE transitions-one-the-pop-12-12 (A the quiet band, worn; B clean; C the tape rolls harder).
+TRANSITIONS ONE (transitions-one-01gkdyut, session_01GKDyutRuHqvLNvf7cbf9Nd): 12/12 LATEST -- [phone pop] BUILT, NOT YET SEEN BY HIM (BUILD 12/12g - EVERY SCREEN POPS OUT OF THE PHONE). VOTE transitions-one-the-pop-12-12 (A the quiet band, worn; B clean; C the tape rolls harder).
 RESEARCH FIRST (rule 556): 55cf221e9, before any build commit.
 MEASURED BEFORE (the demo, 390 x 844, a fresh game): every screen door 556 to 1,102 ms (the town 1,102 with its 739 ms drawing, LEAVE
   764 to 826, the camp 808, the settings 651 in and 618 out, the crew screen 556), three engines (MOTION's grow/shrink/realMorph, the
@@ -53,7 +53,9 @@ GATES: EVERY SCREEN POPS OUT OF THE PHONE (new, registered, gates/every_screen_p
   people know your name', the same with the engine off: content, not motion); THE UI MORPHS 39/11, all eleven not this lane's: the old
   phone #cityfeed is 0 x 0 now (its fold into the corner, its return, its fold into the fight's abilities and back: 8 legs, MOTION's,
   the old phone UI TWO replaced), breaking camp (filed, ask row 681, red on main before this build) and M5 the same empty board.
-  DEMO BUILD 25/0, PAGES PUBLISH 31/0, THE VOTE TAB SHOWS ONLY HIS LOOKS AND SOUNDS 16/0.
+  DEMO BUILD 25/0, PAGES PUBLISH 31/0, HANDOFF 10/0, THE VOTE TAB SHOWS ONLY HIS LOOKS AND SOUNDS 15/1: its one red is NOT this lane's,
+  named for UI SIXTEEN: its 12/12e changed slices/bohemia_ui_standard.css under UI FIFTEEN's card ui-fifteen-all-the-ui-is-a-tape-12-8
+  without --snap or --retire (red on main before this push).
 NOT DONE, SAID PLAINLY:
 - The pop-up layer's CARDS (slices/bohemia_ui_nothing_pops.js: the road card, the meet card, the day card, notes, the arrival card)
   already come out of the phone in 250 / 167 ms on held poses; they are cards over a screen, not screens, and still move by that layer,
