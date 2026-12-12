@@ -253,6 +253,28 @@
   --u-tape-raise:#22232a;             /* a plate raised off the tape's black */
   --u-tape-line:#34363e;              /* an engraved line on the tape */
   --u-tape-r:1px;
+  /* ==== THE GHOST AND THE KEY (UI SIXTEEN 12/12, VAMILY rule 607; records/BOHEMIA_UI_SIXTEEN_THE_SWEEP_12_12_26.md s3, s4). Paolo 12/12:
+     'if you have data to show, just have some VHS horseshit behind it at a low opacity, so the things behind are still around... I'm
+     tired of these fat-ass buttons, I like it smaller than you do.' The camera's OSD never stood on a box: its letters were laid on the
+     picture with a hard black edge, the background see-through. So a panel of data is THE GHOST: black at 20 to 40 percent (his
+     numbers), faint scan lines, the colour a few pixels late off its sides, the world behind it still there; every word on it the
+     camera's white with its edge. And a key is DRAWN at --u-key (32 at NORMAL) while its press reaches 44 round it (.u-hit, WCAG 2.5.8
+     and Apple's 44 are hit areas, never drawings). ==== */
+  --u-ghost-a:.40;                     /* a panel of data: his 20 to 40 percent */
+  --u-ghost-bar-a:.30;                 /* the bar at the top: lighter, it is always there */
+  --u-ghost-smear:linear-gradient(90deg,rgba(255,46,72,.07),transparent 5px,transparent calc(100% - 5px),rgba(40,200,255,.07));
+  --u-tape-ghost:var(--u-band),var(--u-scan),var(--u-ghost-smear),linear-gradient(rgba(18,19,24,calc(var(--u-ghost-a) + .06)),rgba(8,9,12,var(--u-ghost-a)));
+  --u-tape-ghost-edge:inset 0 1px 0 rgba(244,243,236,.12);
+  --u-tape-ghost-bar:var(--u-scan),var(--u-ghost-smear),linear-gradient(rgba(8,9,12,calc(var(--u-ghost-bar-a) + .14)),rgba(8,9,12,var(--u-ghost-bar-a)) 70%,rgba(8,9,12,0));
+  --u-tape-ghost-bar-edge:none;
+  --u-tape-slip:var(--u-scan),linear-gradient(rgba(244,243,236,.07),rgba(244,243,236,.03));   /* a row on the ghost: a hairline slip, never paper */
+  --u-tape-slip-edge:inset 0 0 0 1px rgba(244,243,236,.20);
+  --u-tape-keyghost:var(--u-scan),linear-gradient(rgba(14,15,19,.62),rgba(8,9,12,.62));    /* a key on the ghost: dark glass, a thin white frame */
+  --u-tape-keyghost-edge:inset 0 0 0 1px rgba(244,243,236,.58),var(--u-fringe);
+  --u-osd-halo:0 0 2px #000,0 0 4px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.75);   /* the words on the ghost: a soft dark halo under the edge */
+  --u-key:calc(32px * var(--u-k));     /* THE KEY: what is drawn; the press is --u-hit round it */
+  --u-key-s:calc(26px * var(--u-k));   /* a small key in a row (a price's BUY, a picker's arrow) */
+  --u-hit:44px;                        /* the press, a thumb's, never drawn */
 }
 /* TAKE B, THE VCR'S MENU: the deck's own blue screen with no tape in it, the white letters, the picked line amber */
 :root[data-tape="vcr"]{ --u-tape-black:#0c1a8a; --u-tape-hi:#1a2ca8; --u-tape-pit:#08125e; --u-tape-pit-full:#0f1d78; --u-tape-pit-tray:#0a1672; --u-tape-raise:#2235b4; --u-tape-line:#3a4cc8;
@@ -306,6 +328,15 @@
 .u-row.u-pick{ background:var(--u-tape-plate); box-shadow:var(--u-tape-plate-edge); text-shadow:var(--u-osd-ink-ghost) }
 .u-slot{ background:var(--u-tape-pocket); box-shadow:var(--u-tape-pocket-edge) }
 @media (prefers-reduced-motion:reduce){ .u-tear,.u-wob,.u-track.on>i{ animation:none } .u-track{ display:none!important } }
+
+/* THE GHOST'S OWN PIECES (UI SIXTEEN): a panel of data on the ghost, a key drawn small whose press reaches a thumb round it */
+.u-ghost{ background:var(--u-tape-ghost); box-shadow:var(--u-tape-ghost-edge); color:var(--u-osd); text-shadow:var(--u-osd-shadow) }
+.u-key{ position:relative; min-height:var(--u-key); height:var(--u-key); padding:0 var(--u-s2); background:var(--u-tape-keyghost); box-shadow:var(--u-tape-keyghost-edge);
+  color:var(--u-osd); text-shadow:var(--u-osd-shadow); font-size:var(--u-t1); letter-spacing:var(--u-track) }
+/* THE PRESS: a see-through ring round a key, so a 32 drawing takes a 44 thumb (it never takes a tap from a neighbour: it sits under
+   the next key, which comes later in the page) */
+.u-hit{ position:relative }
+.u-hit::after{ content:''; position:absolute; left:50%; top:50%; width:max(100%, var(--u-hit)); height:max(100%, var(--u-hit)); transform:translate(-50%,-50%); background:transparent }
 
 /* ---------- THE SAFE AREA (rule 542: the phone never covers the screen) ---------- */
 .u-safe{ padding:max(var(--u-s2), var(--u-safe-t)) max(var(--u-s3), var(--u-safe-r)) max(var(--u-s2), var(--u-safe-b)) max(var(--u-s3), var(--u-safe-l)) }

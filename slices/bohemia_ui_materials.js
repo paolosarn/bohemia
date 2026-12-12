@@ -1232,6 +1232,7 @@
   function hudEsc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function hudLay(root, parts) {
     Object.keys(parts).forEach(function (k) { var e = root.querySelector('[data-tb=' + k + ']'); if (e && e.__was !== parts[k]) { e.innerHTML = parts[k]; e.__was = parts[k]; } });
+    try { tbFit(root); } catch (_e) {}   /* UI SIXTEEN: the clock always fits (below) */
     /* the place is said once: the one on the glass is 'the place' (data-f) where the bar is one row, the presses' row's upright */
     var wide = false; try { wide = matchMedia('(orientation:landscape) and (max-height:500px),(min-width:700px)').matches; } catch (_e) {}
     var a = root.querySelector('.r2 .where'), b = root.querySelector('.r1 .wh');
@@ -2427,7 +2428,11 @@
      same selectors, the same boxes at the same sizes, the light where it was (a key stays light with dark letters: the OSD's inverted
      bar; a board stays dark with light letters: the tape's picture). The scale is the old nine-slice's and no longer reads. The
      rendered pictures stay on disk for what still reads them by name (the blood, the phone's own pieces, the spoils). ==== */
-  var TAPE_OF = { board: ['board', 'board-edge', 1], board_plain: ['board', 'board-edge', 1], board_bare: ['board-plain', 'board-edge', 1],
+  /* UI SIXTEEN 12/12 (rule 607, records/BOHEMIA_UI_SIXTEEN_THE_SWEEP_12_12_26.md s4): every board_plain (the map's bar, a town's sheet, the
+     settings, the crew screen's card, the notes, the .u-panel) is THE GHOST, the see-through tape; 'board' (the fight's own bar) is
+     FIGHT SCREEN's and stays. 'key' is the small dark key on the ghost, 'slip' a row on it (never paper), 'ghostbar' the bar's own. */
+  var TAPE_OF = { board: ['board', 'board-edge', 1], board_plain: ['ghost', 'ghost-edge', 1], board_bare: ['board-plain', 'board-edge', 1],
+    ghostbar: ['ghost-bar', 'ghost-bar-edge', 1], key: ['keyghost', 'keyghost-edge', 1], slip: ['slip', 'slip-edge', 1],
     tin: ['key', 'key-edge', 2], tin_amber: ['go', 'key-edge', 2], tin_dark: ['dim', 'dim-edge', 1], receipt: ['plate', 'plate-edge', 2],
     glass: ['glass', 'glass-edge', 1], well: ['pocket', 'pocket-edge', 0], well_full: ['pocket-full', 'pocket-edge', 0], tray: ['tray', 'tray-edge', 1],
     warn: ['warnplate', 'key-edge', 3] };
@@ -2452,29 +2457,30 @@
     ['tray', 1, ['#order'], ''],
     ['receipt', 1, ['#say', '#drawer', '#over .box'], ''],
     /* THE MAP: the bar is board, its tags tin, what you carry in a tray, the speed pad olive with the one you run at in amber */
-    ['board_plain', 1, ['#menubar.bmtb', '.bmhost', '#speedpad', '#bmtimespanel', '#bmcorner'], ''],
+    ['ghostbar', 1, ['#menubar.bmtb', '.bmhost'], ''],   /* UI SIXTEEN: the bar is the camera's OSD on the picture, a low ghost fading out at its foot */
+    ['board_plain', 1, ['#speedpad', '#bmtimespanel', '#bmcorner'], ''],
     ['tin', 0.75, ['#bmtb .t', '#menubar #bmtb #notebtn', '#bmtb #notebtn', '#bmtimes'], KIT_SHADOW],
     ['tin_amber', 0.75, ['#menubar #bmtb #notebtn.on', '#bmtb #notebtn.on'], KIT_SHADOW],
-    ['tray', 0.85, ['#bmtb .g'], ''],
+    ['tray', 0.85, ['#bmtb .g'], 'background:none!important;box-shadow:none!important;'],   /* UI SIXTEEN: no tray under the counts: the letters on the picture */
     ['warn', 0.5, ['#bmtb .s b.low'], ''],   /* THE TAPE: a count running out stands on the red plate, louder than the tape */
     ['tin_dark', 0.6, ['#speedpad .sp'], KIT_SHADOW + KIT_LIGHT],
     ['tin_amber', 0.6, ['#speedpad .sp.now'], KIT_SHADOW + 'color:#120c06!important;text-shadow:none!important;'],
     /* THE SETTLEMENT: its header and its sheet are board, CREW and LEAVE tin, what he sells printed, the slots pockets */
     ['board_plain', 1, ['html[data-bm-settle] #bar', '#sheet'], ''],
-    ['tin', 0.75, ['html[data-bm-settle] #crew', 'html[data-bm-settle] #leave'], KIT_SHADOW + KIT_INK + KIT_FACE],
+    ['key', 0.75, ['html[data-bm-settle] #crew', 'html[data-bm-settle] #leave'], KIT_LIGHT + KIT_FACE],
     ['board_plain', 0, ['html[data-bm-settle] #pname', 'html[data-bm-settle] #bat'], ''],
-    ['tin_dark', 0.55, ['#sheet #close'], KIT_SHADOW + KIT_LIGHT],
+    ['key', 0.55, ['#sheet #close'], KIT_LIGHT],
     /* THE STANDARD (UI LEAD ONE 12/6): a shop's buy is the amber key (the one thing to do there), to the stash the bone key, a buy he
        cannot make the dark key; never a paper slip of words */
     ['tin_amber', 0.75, ['#sheet .ss-acts .act:not(.tostash):not([disabled])'], KIT_SHADOW + 'color:#120c06!important;text-shadow:none!important;'],
-    ['tin', 0.75, ['#sheet .ss-acts .act.tostash:not([disabled])'], KIT_SHADOW + KIT_INK],
+    ['key', 0.75, ['#sheet .ss-acts .act.tostash:not([disabled])'], KIT_LIGHT],
     ['tin_dark', 0.75, ['#sheet .ss-acts .act[disabled]'], KIT_LIGHT],   /* THE STANDARD (UI LEAD ONE 12/6): the close is the quiet key, never the loudest thing on the sheet */
     ['receipt', 1, ['#sheet .act'], ''],
     ['well', 1, ['#sheet .slot'], ''],
     ['well_full', 1, ['#sheet .slot.full'], ''],
     /* THE CREW SCREEN: board, a man's plate is tin, the line's empty places and the bag are pockets */
     ['board_plain', 1, ['html[data-bm-roster] #bar', 'html[data-bm-roster] #card'], ''],
-    ['tin', 0.75, ['html[data-bm-roster] #done'], KIT_SHADOW + KIT_INK],
+    ['key', 0.75, ['html[data-bm-roster] #done'], KIT_LIGHT],
     /* YOUR JOBS on the phone (UI [the PC playtest: the UI's part] (5)): the held job a receipt, DROP and DROP IT tin in red ink, KEEP IT dark tin */
     ['receipt', 1, ['#bmheld .fp.held'], ''],
     ['tin', 0.5, ['#bmheld button.drop', '#bmheld button.yes'], KIT_SHADOW + 'color:#6e140c!important;text-shadow:none!important;' + KIT_FACE],
@@ -2485,9 +2491,9 @@
        screen drawn with them is the game's own board, tin and paper. The picked state is the standard's gold OUTLINE (a kit
        surface takes the box-shadow) */
     ['board_plain', 1, ['.u-panel'], ''],
-    ['tin', 0.75, ['.u-btn'], KIT_SHADOW + KIT_INK],
+    ['key', 0.75, ['.u-btn'], KIT_LIGHT],
     ['tin_amber', 0.75, ['.u-btn.u-go'], KIT_SHADOW + 'color:#120c06!important;text-shadow:none!important;'],
-    ['tin_dark', 0.75, ['.u-btn.u-quiet', '.u-x', '.u-btn[disabled]', '.u-btn.u-dead'], KIT_SHADOW + KIT_LIGHT],
+    ['key', 0.75, ['.u-btn.u-quiet', '.u-x', '.u-btn[disabled]', '.u-btn.u-dead'], KIT_LIGHT],
     ['receipt', 1, ['.u-row.u-pick'], ''],
     ['well', 1, ['.u-slot'], ''],
     ['tray', 1, manCells('.cell'), ''],   /* ONE MAN'S CELL: the crew screen's line and the one picker */
@@ -2508,7 +2514,7 @@
     /* THE SETTINGS: a sheet of board, the title printed, the buttons tin, the bars olive lit amber */
     ['board_plain', 1, ['#setcard'], ''],
     ['receipt', 1, ['#setcard .seth'], ''],
-    ['tin', 0.75, ['#setcard .setbtn'], KIT_SHADOW + KIT_INK],
+    ['key', 0.75, ['#setcard .setbtn'], KIT_LIGHT],
     ['tin_dark', 0.6, ['#setcard .setbars .vb'], ''],
     ['tin_amber', 0.6, ['#setcard .setbars .vb.lit'], ''],
     /* a browser drops a whole rule over one pseudo-element it does not know, so each engine's handle is its own rule */
@@ -2522,7 +2528,7 @@
        Same boxes, same sizes (the kit never changes one). */
     ['board_plain', 1, ['#notecard'], 'background-color:#2a2016!important'],
     ['receipt', 1, ['#notetext'], KIT_INK + 'caret-color:#6e140c!important;outline:0!important'],
-    ['tin', 0.75, ['#noterow .nb'], KIT_SHADOW + KIT_INK],   /* the presses keep their own face and tracking: a new face would widen them */
+    ['key', 0.75, ['#noterow .nb'], KIT_LIGHT],   /* the presses keep their own face and tracking: a new face would widen them */
     ['tin_amber', 0.75, ['#noterow .nb.go'], KIT_SHADOW + 'color:#120c06!important;text-shadow:none!important;']
   ];
   /* what the notes say that the kit's pieces do not carry: the hint in his empty roll in the receipt's grey, and the words printed
@@ -2584,8 +2590,118 @@
     root.setAttribute('data-kit', '1');
     return true;
   }
-  dressKit();
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', dressKit);
+  /* ======================================================================================================
+     UI SIXTEEN: THE SWEEP (12/12/26; VAMILY rule 607; research records/BOHEMIA_UI_SIXTEEN_THE_SWEEP_12_12_26.md, committed first).
+     PAOLO 12/12: 'The clock at the top right corner is out of space... I don't need things covering the screen: if you have data to
+     show, just have some VHS horseshit behind it at a low opacity... I'm tired of these fat-ass buttons, I like it smaller than you
+     do... in our settings we have a change UI thing for a reason.'
+     MEASURED FIRST (tools/bohemia_ui_sixteen_sweep.js: his iPhone upright with the island's safe area and on its side, every UI SIZE):
+     his own screenshot of 12/7 cut the clock's last figure off (21,310 batteries, 4,061 followers: the six, FOLLOWERS and the clock
+     ran 9 px past the bar); every key was drawn 44 tall (the close X, the hall's BEST tabs, the settings' 41 keys, a shop's buy); the
+     boards were the tape's OPAQUE black over the town; the sheets ran into the home bar's safe area.
+     NOW, in this one place (every page the kit is on; the fight's own board and keys are FIGHT SCREEN's and are not named here):
+     - THE BAR FITS ITSELF (tbFit): measured each time its words change length; while the clock would run past the pane it steps
+       down, one step at a time: the sun's dial goes, the gaps close, the pictures a size smaller, the figures a size smaller. The
+       clock's box never shrinks. Thinner: the pane 34 tall, its foot 6; a low ghost fading out under it (THE STANDARD's
+       --u-tape-ghost-bar), the counts the camera's white straight on the picture.
+     - THE KEY: every key on these screens drawn at THE STANDARD's --u-key (32 at NORMAL), a small key in a row at --u-key-s (26), the
+       close X a 28 mark; each press reaches 44 round its drawing (::after, see-through), so a thumb never misses.
+     - THE SAFE AREA: a town's sheet and the settings keep off the notch and the home bar (rule 542).
+     Every size here is a STANDARD token, so the settings' UI SIZE (rule 403) grows and shrinks it with everything else. ==== */
+  var U16 = 'html:not(#u16a):not(#u16b):not(#u16c):not(#u16d) body';   /* four ids: over every screen's own 44 (the fitter's two, the settings' one) */
+  function u16(sels, decl) { return sels.map(function (x) { return U16 + ' ' + x; }).join(',') + '{' + decl + '}'; }
+  var U16_HIT = 'position:relative!important;';
+  function u16Hit(sels) { return sels.map(function (x) { return U16 + ' ' + x + '::after'; }).join(',') + "{content:''!important;position:absolute!important;left:50%!important;top:50%!important;width:max(100%,44px)!important;height:max(100%,44px)!important;transform:translate(-50%,-50%)!important;background:transparent!important;border:0!important;box-shadow:none!important;pointer-events:auto}"; }
+  var U16_KEY = 'min-height:var(--u-key,32px)!important;height:var(--u-key,32px)!important;line-height:1!important;padding-top:0!important;padding-bottom:0!important;';
+  var U16_KEYS = 'min-height:var(--u-key-s,26px)!important;height:var(--u-key-s,26px)!important;line-height:1!important;padding-top:0!important;padding-bottom:0!important;';
+  var U16_TOWN_KEYS = ['#sheet .hsort button', '#sheet #buystash', '#sheet .ss-acts .act'];
+  var U16_SET_KEYS = ['#setcard .setbtn', '#setcard #setui .setbtn', '#setcard .pside button', '#setcard .setrow button', '#setphone .pa button', '#setphone .pside button'];
+  var U16_SET_BARS = ['#setcard .setbars .vb'];   /* a level's bar: drawn a slim step, pressed by 44 */
+  /* THE PAPER IS A SLIP ON THE GHOST: every printed row of a town's sheet (a job, a stall's line, a hire, an errand) was bone paper
+     with dark ink, the brightest thing on the glass, a box over the town. A hundred inks are written into those rows one by one, so
+     the row is turned the way a negative is: lightness flipped, each hue kept (invert, then the hue turned back half a circle), its
+     paper made a light see-through so the flip lands a dark see-through ghost; the pictures in it (faces, icons, the blood) are turned
+     back so they keep their own colours. One rule, every row, no ink rewritten. */
+  var U16_FLIP = 'filter:invert(1) hue-rotate(180deg)!important;';
+  var U16_ROWS = ['#sheet .act:not(.ss-acts .act):not(#buystash)', '#sheet .u-row.u-pick', '#sheet .hire .hstats'];   /* .hstats: a hire's eight on their strip */
+  var U16_ROW_PICS = []; U16_ROWS.forEach(function (r) { ['img', 'canvas', '.face', '.bm-icon', 'svg', '.bst-ic'].forEach(function (x) { U16_ROW_PICS.push(r + ' ' + x); }); U16_ROW_PICS.push(r + '::after'); });
+  var U16_CSS = ''
+    /* THE BAR */
+    + u16(['#bmtb'], 'padding-bottom:6px!important;gap:2px!important')
+    + u16(['#bmtb .r2 .g', '#bmtb .r2 .g:has(.s.clout.fol)'], 'min-height:34px!important')
+    + u16(['#bmtb .r2 .t.gear'], 'flex:0 0 34px!important;width:34px!important;min-height:34px!important;height:34px!important')
+    + u16(['#bmtb .s.clk'], 'flex:none!important')
+    + u16(['#bmtb .g.u16-f1 .s.clk img.dial'], 'display:none!important')
+    + u16(['#bmtb .g.u16-f1 .s.clk'], 'margin-left:auto!important')
+    + u16(['#bmtb .g.u16-f2', '#bmtb .g.u16-f2:has(.s.clout.fol)'], 'gap:3px!important;padding-left:4px!important;padding-right:4px!important')
+    + u16(['#bmtb .g.u16-f2 .s.six'], 'gap:1px!important')
+    + u16(['#bmtb .g.u16-f3 .s.six img'], 'width:20px!important;height:20px!important')
+    + u16(['#bmtb .g.u16-f3 .s.six[data-f=food] img'], 'width:26px!important')
+    + u16(['#bmtb .g.u16-f3 .s.clout.fol i'], 'font-size:calc(var(--u-t1,10px) * .65)!important;letter-spacing:0!important')
+    + u16(['#bmtb .g.u16-f4 .s b', '#bmtb .g.u16-f4 .s.bats b'], 'font-size:calc(var(--u-t1,10px) * 1.25)!important;min-width:0!important;letter-spacing:0!important')
+    + u16(['#bmtb .g.u16-f4 .s.clk .ct b'], 'font-size:calc(var(--u-t1,10px) * 1.35)!important;letter-spacing:0!important')
+    + u16(['#bmtb .g.u16-f4 .s.six img'], 'width:18px!important;height:18px!important')
+    + u16(['#bmtb .g.u16-f4 .s.six[data-f=food] img'], 'width:22px!important')
+    /* the last step (a 320 phone with six figures of batteries): the pane's own margins in, FOLLOWERS said by its number alone */
+    + u16(['#bmtb .g.u16-f5', '#bmtb .g.u16-f5:has(.s.clout.fol)'], 'gap:2px!important;padding-left:2px!important;padding-right:2px!important')
+    + u16(['#bmtb .g.u16-f5 .s.clout i'], 'display:none!important')
+    + u16(['#bmtb .g.u16-f5 .s.clk .ct i'], 'font-size:calc(var(--u-t1,10px) * .75)!important;letter-spacing:0!important')
+    /* THE TOWN'S SHEETS: the keys drawn small, the close a mark, the sheet off the notch and the home bar */
+    + u16(U16_TOWN_KEYS, U16_KEY + U16_HIT)
+    + u16Hit(U16_TOWN_KEYS)
+    + u16(['#sheet .hsort'], 'margin:4px 0 2px!important;gap:4px!important;border:0!important')
+    + u16(['#sheet .hsort button'], 'font-size:var(--u-t1,10px)!important;letter-spacing:var(--u-track,.1em)!important')
+    + u16(['#sheet .hsort button:not(.on)'], 'background:var(--u-tape-keyghost)!important;box-shadow:var(--u-tape-keyghost-edge)!important;color:var(--u-osd)!important;text-shadow:var(--u-osd-shadow)!important')
+    + u16(['#sheet #close'], 'min-width:28px!important;min-height:28px!important;width:28px!important;height:28px!important;padding:0!important;font-size:var(--u-t3,16.6667px)!important;line-height:1!important;' + U16_HIT)
+    + u16Hit(['#sheet #close'])
+    + u16(['#sheet'], 'padding-bottom:max(8px,env(safe-area-inset-bottom,0px))!important;padding-left:max(10px,env(safe-area-inset-left,0px))!important;padding-right:max(10px,env(safe-area-inset-right,0px))!important')
+    /* THE SETTINGS: off the notch, every key the small key, the bars thin */
+    + u16(['#setwrap'], 'padding-top:env(safe-area-inset-top,0px)!important;padding-bottom:env(safe-area-inset-bottom,0px)!important;box-sizing:border-box!important')
+    + u16(U16_SET_KEYS, U16_KEY + U16_HIT)
+    + u16Hit(U16_SET_KEYS)
+    + u16(U16_SET_BARS, 'min-height:var(--u-key-s,26px)!important;height:var(--u-key-s,26px)!important;' + U16_HIT) + u16Hit(U16_SET_BARS)
+    + u16(['#setcard .setrow'], 'min-height:var(--u-key,32px)!important')
+    + u16(['#setcard .setbtn.on', '#setcard .setbtn.lit', '#setcard #setui .setbtn.on', '#setphone .pside button.now'], 'background:var(--u-tape-go)!important;box-shadow:var(--u-tape-key-edge)!important;color:#120c06!important;text-shadow:none!important')
+    + u16(['#setphone .pa button', '#setphone .pside button:not(.now)'], 'background:var(--u-tape-keyghost)!important;box-shadow:var(--u-tape-keyghost-edge)!important;color:var(--u-osd)!important;text-shadow:var(--u-osd-shadow)!important;font-size:var(--u-t1,10px)!important')
+    + u16(['#setphone .pa button'], 'width:32px!important;min-width:32px!important') + u16(['#setphone .pa button.hide'], 'width:56px!important')
+    + u16(['#setphone .pa img'], 'width:24px!important;height:26px!important')
+    + u16(['#setphone .pa', '#setphone .setrow'], 'margin-bottom:3px!important')
+    /* THE PAPER IS A SLIP (above) */
+    + u16(U16_ROWS, U16_FLIP + 'background:var(--u-scan-lite),linear-gradient(rgba(240,240,234,.58),rgba(244,244,238,.50))!important;box-shadow:inset 0 0 0 1px rgba(12,12,16,.42)!important;'
+        + 'text-shadow:1px 0 0 rgba(255,255,255,.8),-1px 0 0 rgba(255,255,255,.8),0 1px 0 rgba(255,255,255,.8),0 -1px 0 rgba(255,255,255,.8),0 0 3px rgba(255,255,255,.95),0 0 7px rgba(255,255,255,.7)!important')
+    + u16(U16_ROWS.map(function (r) { return r + ' *'; }), 'text-shadow:inherit!important')
+    + u16(U16_ROW_PICS, U16_FLIP)
+    /* THE HALO: every word on the ghost wears the camera's edge and a soft dark halo, so the picture can show round the words and the
+       words still read 4.5 to 1 in the sun (rule 73; the broadcast caption's 'prominent outline and shadow') */
+    + u16(['#sheet #sbody>.who', '#sheet #sbody>.who *:not(canvas)', '#sheet .slots', '#sheet .gridh', '#setcard .setlab', '#setcard .seth', '#setcard>p', '#setcard .setrow>span'], 'text-shadow:var(--u-osd-shadow),var(--u-osd-halo)!important')
+    /* the one talking: a caption's soft band under his lines (the picture still there through it) */
+    + u16(['#sheet #sbody>.who'], 'background:linear-gradient(90deg,rgba(8,9,12,.42),rgba(8,9,12,.32))!important')
+    /* a shop's strip with nothing picked is no box (its old line is gone): the town shows through where it waits */
+    + u16(['#sheet .shopstrip'], 'background:var(--u-tape-ghost)!important;box-shadow:none!important;border-top-color:rgba(244,243,236,.14)!important')
+    + '';
+  /* the bar's clock always fits: measured whenever its words change length (or the glass or the UI size changes), stepped down
+     while the last thing on the pane (the clock) would run past it; never more than the five steps */
+  var U16_STEPS = ['u16-f1', 'u16-f2', 'u16-f3', 'u16-f4', 'u16-f5'];
+  function tbFit(root) {
+    var g = root && root.querySelector('.g'); if (!g || !g.isConnected) return;
+    var gr = g.getBoundingClientRect(); if (gr.width < 4) return;
+    var sig = g.textContent.length + '|' + Math.round(gr.width) + '|' + (root.style.zoom || '') + '|' + g.children.length;
+    if (g.__u16sig === sig) return;
+    U16_STEPS.forEach(function (c) { g.classList.remove(c); });
+    var over = function () { var r = g.getBoundingClientRect(), cs = getComputedStyle(g), edge = r.right - (parseFloat(cs.paddingRight) || 0) - (parseFloat(cs.borderRightWidth) || 0) + 0.5, last = r.left;
+      for (var i = 0; i < g.children.length; i++) { var c = g.children[i], cr = c.getBoundingClientRect(); if (cr.width > 0 && cr.height > 0) last = Math.max(last, cr.right); }
+      return last > edge; };
+    for (var i = 0; i < U16_STEPS.length && over(); i++) g.classList.add(U16_STEPS[i]);
+    g.__u16sig = g.textContent.length + '|' + Math.round(g.getBoundingClientRect().width) + '|' + (root.style.zoom || '') + '|' + g.children.length;
+    g.setAttribute('data-u16-fit', String(U16_STEPS.filter(function (c) { return g.classList.contains(c); }).length) + (over() ? ' over' : ''));
+  }
+  function dressU16() {
+    if (document.getElementById('bm-u16')) return;
+    var st = document.createElement('style'); st.id = 'bm-u16'; st.textContent = U16_CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+  dressKit(); dressU16();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { dressKit(); dressU16(); });
 
   /* ======================================================================================================
      THE BLOOD IS CRASHBOX  (UI [the blood is CRASHBOX] + [the job tells the truth, in blood], 10/26/26; rule 208(c), Paolo
@@ -3595,7 +3711,7 @@
   }
   /* ==== /__HIS_WEIGHT_IS_A_PICTURE__ ==== */
 
-  window.BohemiaMaterials = { apply: apply, kit: kit, dressKit: dressKit, partyPlate: partyPlate, ten: TEN, cardboard: cardboard, tape: tape, receipt: receipt, glass: glass, cardedge: cardedge, mark: mark, SKIN: SKIN,
+  window.BohemiaMaterials = { apply: apply, kit: kit, dressKit: dressKit, tbFit: tbFit, U16_STEPS: U16_STEPS, partyPlate: partyPlate, ten: TEN, cardboard: cardboard, tape: tape, receipt: receipt, glass: glass, cardedge: cardedge, mark: mark, SKIN: SKIN,
     startScreen: startScreen, dressFrontDoor: dressFrontDoor, frontJustTheFont: frontJustTheFont, groundBare: groundBare, settleTag: settleTag, dressSettlement: dressSettlement,
     manCellCss: manCellCss, MAN_CELLS: MAN_CELLS,
     itemIcon: itemIcon, itemFromRow: itemFromRow, statIcon: statIcon, STAT_ICONS: STAT_ICONS, SIX: SIX, packIcon: packIcon, supplyCounts: supplyCounts, OBJECTS: OBJECTS, supplyIcon: supplyIcon, dressMapBar: dressMapBar, topBar: topBar, topBarFacts: tbFacts, hudParts: hudParts, hudScreen: function () { return HUD.screen; }, hudNoteOpen: hudNoteOpen, fightNoTop: fightNoTop, dressPhone: dressPhone, dressRoster: dressRoster, dressPosts: dressPosts, drawStars: drawStars, stars: stars,

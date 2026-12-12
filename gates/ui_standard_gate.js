@@ -68,7 +68,8 @@ const sizes = ['10px', '13.3333px', '16.6667px', '20px', '26.6667px'].every(v =>
 ok('S1 the five sizes are thirds of ten (sharp on his 3x glass: 10, 13.33, 16.67, 20, 26.67) and a laptop is x1.2', sizes && /--u-k:1\.2/.test(css));
 const mat = read('slices/bohemia_ui_materials.js') || '';
 ok('S2 the kit dresses the pieces: the panel board, the button tin (and amber, dark), the pick paper, the slot a pocket',
-  /\['board_plain', 1, \['\.u-panel'\]/.test(mat) && /\['tin', 0\.75, \['\.u-btn'\]/.test(mat) && /'\.u-btn\.u-go'/.test(mat) && /'\.u-x'/.test(mat) && /\['receipt', 1, \['\.u-row\.u-pick'\]/.test(mat) && /'\.u-slot'/.test(mat));
+  /* RE-AIMED 12/12 (UI SIXTEEN, VAMILY rule 607, rule 495(a): the newer rule): the button is THE KEY on the ghost, drawn small and pressed by 44 */
+  /\['board_plain', 1, \['\.u-panel'\]/.test(mat) && /\['(tin|key)', 0\.75, \['\.u-btn'\]/.test(mat) && /'\.u-btn\.u-go'/.test(mat) && /'\.u-x'/.test(mat) && /\['receipt', 1, \['\.u-row\.u-pick'\]/.test(mat) && /'\.u-slot'/.test(mat));
 
 /* S3: the debt only shrinks */
 const over = [], fresh = [];
@@ -114,7 +115,10 @@ const READ = () => { const sh = document.getElementById('sheet'); if (!sh || !sh
   const w = document.createTreeWalker(sh, NodeFilter.SHOW_TEXT); let n; const seen = new Set();
   while ((n = w.nextNode())) { const t = (n.textContent || '').trim(); if (t.length < 2) continue; const e = n.parentElement; if (!e || seen.has(e) || !vis(e)) continue; seen.add(e);
     out.words.push([px(e), getComputedStyle(e).fontFamily.split(',')[0].replace(/["']/g, '').trim(), t.slice(0, 24)]); }
-  sh.querySelectorAll('button,.act,[role=button]').forEach(b => { if (!vis(b)) return; out.btn.push([Math.round(b.getBoundingClientRect().height), (b.textContent || '').trim().slice(0, 18)]); });
+  /* the PRESS, not the drawing (RE-AIMED 12/12, UI SIXTEEN, rule 607: a key is drawn at --u-key and its see-through ring, ::after,
+     takes the thumb at 44; Apple's 44 and WCAG 2.5.8 are hit areas): the taller of the box and its ring */
+  sh.querySelectorAll('button,.act,[role=button]').forEach(b => { if (!vis(b)) return; const a = getComputedStyle(b, '::after'), ring = a.content && a.content !== 'none' && a.position === 'absolute' ? parseFloat(a.height) || 0 : 0;
+    out.btn.push([Math.round(Math.max(b.getBoundingClientRect().height, ring)), (b.textContent || '').trim().slice(0, 18)]); });
   const one = (sel) => { const e = sh.querySelector(sel); return e && vis(e) ? Math.round(parseFloat(getComputedStyle(e).fontSize) * 2) / 2 : null; };   /* the frame's own: its set size (a sheet mid-morph scales its box for a beat) */
   out.frame = { nm: one('.say .nm'), say: one('.say p'), label: one('.gridh'), row: one('#sbody .acts > .act > span') };
   return out; };

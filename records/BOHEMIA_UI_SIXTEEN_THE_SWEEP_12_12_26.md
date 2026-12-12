@@ -82,5 +82,61 @@ tape's OPAQUE black (#0f1013 to #1a1b20, section 7 of its record): the tape look
 - NOTHING OLD. Words that taught a screen that has since changed come off the glass and out of the code: the lines that explain how to
   press ('Tap a price to see it. Tap it twice to buy or sell.'), the leftovers of rounds that moved on (section 5 lists each one found).
 
-## 5. THE SWEEP, MEASURED BEFORE (main 5e59cdfd3; tools/bohemia_ui_sixteen_sweep.js; pictures records/target/ui16_sweep_12_12/)
-(filled in below by the build commits, with the before and after counts)
+## 5. THE SWEEP, MEASURED BEFORE (main 5e59cdfd3; tools/bohemia_ui_sixteen_sweep.js, his iPhone upright 390 x 844 with the island's
+## safe area 59 top / 34 foot, and on its side 844 x 390, at SMALL, NORMAL, LARGE, LARGEST; plus tools/bohemia_ui_lead_walk.js)
+EVERYTHING WRONG, SCREEN BY SCREEN (his words: cut off, overlaps, fat buttons, panels over the world, old words, screens unlike the rest):
+- THE BAR (map, town, camp, the fight's top): his own screenshot of 12/7 (records/paolo_screens/BOHEMIA_PAOLO_THE_TOP_BAR_IS_A_VHS_TAPE_12_7_26.png):
+  21310 batteries, 4061 followers, DAY 34: the clock's '01:39' cut at the '9' (the six, FOLLOWERS and the clock wider than the pane;
+  nothing stepped down). The bar 60 tall with a 13 px foot; the counts on a tray inside a board: two boxes for one strip of numbers.
+- THE TOWN'S SHEETS: every board the tape's OPAQUE black (#0f1013-#1a1b20) over the town; every printed row (a job, a stall line, an
+  errand, a hire's eight) bone paper, the brightest box on the glass; the close X a 44 tile; the hall's BEST / BEST FOR THE PRICE two
+  44-tall slabs (one amber); the smith's 'Buy it' 182 x 44; the lot's 'Search the lot' a 370 x 44 slab. CUT: the hall cuts its men
+  at the foot at every size (10 words at SMALL upright, 33 at LARGEST: Esteban, his ceiling, his rifle, his trait), on its side the
+  last row (Rogelio, Esteban) runs past the glass. OFF: the hall's last row and the board's 'They show on your map.' inside the home
+  bar's safe area (the sheets did not pad for it). OLD WORDS: 'Tap a price to see it. Tap it twice to buy or sell.' (the stall) and
+  'Tap a piece to see it on your men. Tap it twice to buy it.' (the smith, the dogs): a how-to line on the glass for good, nobody's mouth.
+- THE SETTINGS: one opaque card over the whole glass; 41 keys 44 tall (FAT 41 at NORMAL); 'SLIDE UNTIL YOU CAN JUST SEE HIM' wrapped
+  four lines deep into the BRIGHT row's foot; the card's SETTINGS title inside the notch's safe area (OFF 2); the phone rows' arrows
+  44 bone tiles.
+- THE CREW SCREEN: the header 'CLARK COUNTY WORKFORCE OFFICE · SKILLS' cut and drawn over '1 POINT TO SPEND' (CUT 2, OVER 1); the perk
+  tree a bright cream plate the width of the glass; DONE a fat amber slab on the phone.
+- THE PHONE: its RELATIONS page cuts its words at the foot (NETWORK, REDS, 'never met', NEUTRAL 50: CUT 8 at every size, the page
+  taller than the phone's glass); the dock's PLAY and HEAL 50 x 50 tiles.
+- THE MAP (sideways): the pack line 'Anarchists came through here just now...' runs past the glass's left in the town's frame.
+- NOT MINE THIS ROUND, WRITTEN FOR THE COORDINATOR (rule 607(c)): the fight's board was not walked (FIGHT SCREEN FOURTEEN); the map's
+  labels and marks (WORLD THIRTY-TWO); the warm fight page's 'LOADING THE GROUND' sits 11,800 px off the glass while a town is open
+  (harmless, measured only because the sweep reads every frame).
+THE COUNTS (the gate's R3 sample: the town, every building, the settings; SMALL and LARGEST; upright and on its side; a list that MOVES, the hall's men by rule 558, is not cut where it runs on below), BEFORE on the
+same sample: cut 119, off 43, over 0, FAT 41 on the settings alone and every town key; AFTER BUILD 12/12e: cut 118, off 43, over 0,
+FAT 0 (R2), the clock fits at 24 looks with the worst numbers planted (R1). Counted honestly (a moving list's rows below its edge are a
+finger away, not cut; the first counts read them as cut), on main fed4be101 with this build: cut 47, off 7, over 0, frozen in
+gates/BOHEMIA_UI_SIXTEEN_RATCHET.json. The worst left: the smith at LARGEST (13 words cut), the hall at LARGEST (4).
+
+## 6. BUILD 12/12e: THE CLOCK FITS, THE TAPE SEE-THROUGH, THE KEYS SMALL (where the cause lived, rule 495(e))
+THE CAUSE: one function draws every surface (kit() in slices/bohemia_ui_materials.js, from THE STANDARD's tokens), so the fix is there:
+- THE GHOST (THE STANDARD: --u-tape-ghost, --u-ghost-a .40, --u-tape-ghost-bar, --u-tape-slip, --u-tape-keyghost, --u-osd-halo): every
+  board_plain the kit dresses (the map's bar, a town's sheet, the settings, the crew screen's card, the notes, .u-panel) is the
+  see-through tape now; 'board' (the fight's own bar) is FIGHT SCREEN's and was left. The words on it wear the camera's edge and a
+  soft dark halo; the one talking has a caption's band under his lines.
+- THE PAPER IS A SLIP: every printed row of a town's sheet (#sheet .act, the hall's .u-row.u-pick and each hire's eight) turned like a
+  negative (invert, hue turned back half a circle), its paper a light see-through so it lands a dark see-through slip; faces, icons
+  and the blood turned back so they keep their colours. One rule, no ink rewritten (a hundred inks live in those rows).
+- THE KEY (--u-key 32, --u-key-s 26, the press a see-through ::after ring to 44): the town's close (a 28 mark), the hall's sort, a
+  shop's buy and to-the-stash keys, the settings' keys, their level bars (26) and the phone rows' arrows; the kit's 'tin' (bone) on
+  those is the dark key with a thin white frame, the one thing to do stays amber.
+- THE BAR (TOPBAR_CSS stays; the sweep's layer over it): the tray gone (the counts the camera's white on the picture), the pane 34 tall,
+  its foot 6; tbFit() measures the pane whenever its words change length, the glass or the UI size changes, and steps down while the
+  clock would run past it: (1) the sun's dial goes, (2) the gaps close, (3) the pictures a size smaller, (4) the figures a size
+  smaller, (5) the pane's margins in and FOLLOWERS by its number alone. The clock's box never shrinks.
+- THE SAFE AREA: a town's sheet pads for the home bar and the sides; the settings' wrap for the notch and the home bar.
+- OLD WORDS GONE FROM THE CODE: the stall's and the smith's how-to lines (S2 holds them out); the calibration's four lines of words (the
+  dark figure is the instruction, its words kept as the picture's aria-label).
+PICTURES (BEFORE on top, AFTER under, NORMAL): records/target/ui16_sweep_12_12/BUILD_E_PHONE_UPRIGHT.webp (the town, the hall, the board,
+the stall, the bar, the smith, the kennel, the lot, the settings), BUILD_E_PHONE_SIDE.webp (on its side).
+GATES (rule 13): THE SWEEP (new, gates/ui_sixteen_sweep_gate.js) GREEN, planted R1 red as it must be; ALL THE UI IS A TAPE 43/0 (green on
+main too; three legs RE-AIMED to rule 607: the bar's pane may be bare, the planted kit picture outranks the sweep's layer, the ink read
+through a turned row and beside each line's end); THE STANDARD 13/3, the same three reds as main (S3 1043 = main's 1043, S3 'one new
+module' main's, R4 main's: mine moved phone off 220 -> 200, under 22, short 2 -> 0; S2 and R4's presses RE-AIMED: the button is THE KEY,
+a press is the drawing and its ring); SETTINGS IN OUR MATERIALS 9/6, the six main carries (its THUMB leg RE-AIMED to the press; the sun
+label 2.99 on main -> 3.9); ONE HUD EVERYWHERE 57/5 = main's 57/5 (a first run on mine missed one leg by timing, the rerun matched);
+THE CLOCK UP TOP 22/0; DEMO BUILD 25/0; PAGES PUBLISH 31/0. THE TOP IS ONLY RESOURCES 65/2: its road fight, red the same on main.

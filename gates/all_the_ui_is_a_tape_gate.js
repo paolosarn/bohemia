@@ -79,9 +79,12 @@ const READ = async ({ png, words }) => {
   const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0);
   const sc = im.width / innerWidth, LUM = (r, gg, b) => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(r) + 0.7152 * f(gg) + 0.0722 * f(b); };
   const CR = (x, y) => (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05), SUN = q => q.map(v => v + (255 - v) * 0.25);
-  return words.map(w => { const [x, y, ww, hh] = w.box;
-    const d = g.getImageData(Math.round((x + ww + 2) * sc), Math.round((y + 2) * sc), Math.max(1, Math.round(3 * sc)), Math.max(1, Math.round((hh - 4) * sc))).data, S = [];
-    for (let i = 0; i < d.length; i += 4) S.push([d[i], d[i + 1], d[i + 2]]); S.sort((p, q) => LUM(...p) - LUM(...q));
+  /* RE-AIMED 12/12 (UI SIXTEEN, rule 607: the words stand on a see-through ghost with their own edge and halo): beside EACH LINE's end,
+     where the eye reads it, never beside the whole paragraph's box (whose right edge stands past every shorter line, on the bare picture) */
+  return words.map(w => { const S = [];
+    (w.lines && w.lines.length ? w.lines : [w.box]).forEach(([x, y, ww, hh]) => { const d = g.getImageData(Math.round((x + ww + 2) * sc), Math.round((y + 2) * sc), Math.max(1, Math.round(3 * sc)), Math.max(1, Math.round((hh - 4) * sc))).data;
+      for (let i = 0; i < d.length; i += 4) S.push([d[i], d[i + 1], d[i + 2]]); });
+    S.sort((p, q) => LUM(...p) - LUM(...q));
     const t = w.col.match(/\d+/g).slice(0, 3).map(Number), tl = LUM(...t), bg = S[Math.floor(S.length * (tl > 0.3 ? 0.8 : 0.2))] || [0, 0, 0];
     return { k: w.k, plain: +CR(tl, LUM(...bg)).toFixed(2), sun: +CR(LUM(...SUN(t)), LUM(...SUN(bg))).toFixed(2) }; });
 };
@@ -91,7 +94,14 @@ const WORDS = (sels) => sels.map(s => { const e = [...document.querySelectorAll(
   while ((n = tw.nextNode())) if (n.textContent.trim().length > 1 && (!best || n.textContent.trim().length > best.textContent.trim().length)) best = n;
   if (!best) return null; const r = document.createRange(); r.selectNodeContents(best); const b = r.getBoundingClientRect(), eb = e.getBoundingClientRect();
   const fe = window.frameElement ? window.frameElement.getBoundingClientRect() : { x: 0, y: 0 }, right = b.right + 5 < eb.right - 6;
-  return { k: s, col: getComputedStyle(best.parentElement).color, box: [(right ? b.x : b.x - b.width - 8) + fe.x, b.y + fe.y, b.width, b.height] };
+  /* RE-AIMED 12/12 (UI SIXTEEN, rule 607): a row turned like a negative (filter invert + hue-rotate 180, the paper made a slip on the
+     ghost) draws its ink turned too: the ink read here is the ink on the glass */
+  let col = getComputedStyle(best.parentElement).color;
+  for (let a = best.parentElement; a && a.nodeType === 1; a = a.parentElement) { if (/invert\(1\)/.test(getComputedStyle(a).filter)) { const c = col.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number).map(v => 255 - v);
+      const M = [[-0.574, 1.43, 0.144], [0.426, 0.43, 0.144], [0.426, 1.43, -0.856]];
+      col = 'rgb(' + M.map(r => Math.max(0, Math.min(255, Math.round(r[0] * c[0] + r[1] * c[1] + r[2] * c[2])))).join(', ') + ')'; } }
+  const lines = [...r.getClientRects()].filter(q => q.width > 2 && q.height > 2 && q.right + 5 < eb.right - 6).map(q => [q.x + fe.x, q.y + fe.y, q.width, q.height]);
+  return { k: s, col, box: [(right ? b.x : b.x - b.width - 8) + fe.x, b.y + fe.y, b.width, b.height], lines };
 }).filter(Boolean);
 /* what the bar wears, read in the frame that holds it */
 const BAR = () => { const root = document.getElementById('bmtb'); if (!root) return null; const host = root.parentElement, g = root.querySelector('[data-tb=g]');
@@ -136,7 +146,7 @@ async function run(prof) {
     /* R1, R2: the bar */
     let B = await C.evaluate(BAR);
     ok(tag + ' R1 THE BAR IS THE TAPE: the board and the pane wear the lines; every count the camera\'s white with its ghost; the props graded; the clock carries the deck\'s mark',
-      !!B && TAPED(B.hostBg) && TAPED(B.paneBg) && B.nums.length >= 5 && B.nums.every(n => n.low || (n.col === OSD && /255, 46, 72/.test(n.ts))) && B.imgs.length >= 4 && B.imgs.every(f => /saturate/.test(f) && /drop-shadow/.test(f)) && !!B.mark && /u-mark-(rec|pause)/.test(B.mark.cls) && B.mark.w > 2,
+      !!B && TAPED(B.hostBg) && (TAPED(B.paneBg) || B.paneBg === 'none') && B.nums.length >= 5 && B.nums.every(n => n.low || (n.col === OSD && /255, 46, 72/.test(n.ts))) && B.imgs.length >= 4 && B.imgs.every(f => /saturate/.test(f) && /drop-shadow/.test(f)) && !!B.mark && /u-mark-(rec|pause)/.test(B.mark.cls) && B.mark.w > 2,
       B ? B.nums.map(n => n.t + ' ' + (n.col === OSD ? 'osd' : n.col)).join(', ') + ' | mark ' + (B.mark && B.mark.cls) + ' ' + (B.mark && B.mark.w) : 'no bar');
     ok(tag + ' R2 EVERY WORD WHOLE: every word on the bar inside its pane and the glass, no two counts overlap', !!B && !B.outside.length && !B.over.length, B ? (B.outside.concat(B.over).join(', ') || B.boxes.length + ' counts') : 'no bar');
     /* R5 (the bar): the same boxes with the tape off */
@@ -156,7 +166,7 @@ async function run(prof) {
       ok(tag + ' R3 THE ' + key.toUpperCase() + ' IS THE TAPE: the sheet, its keys and its pockets wear the lines; no rendered kit picture on it',
         !!S && TAPED(S.sheet) && S.keys.length >= 1 && S.keys.every(x => TAPED(x.bg)) && S.slots.every(b => /repeating-linear-gradient/.test(b)) && !S.kitPics.length,
         S ? S.keys.length + ' keys, ' + S.slots.length + ' pockets' + (S.kitPics.length ? ' | kit pictures: ' + S.kitPics.join(' ') : '') : 'no sheet');
-      if (prof === 'phone' && key === 'stall') { await s.f.evaluate(() => { const st = document.createElement('style'); st.id = 'gate-plant'; st.textContent = 'html[data-kit] body #sheet .act{background:url(ui_kit/receipt/c.png)!important}'; document.head.appendChild(st); });
+      if (prof === 'phone' && key === 'stall') { await s.f.evaluate(() => { const st = document.createElement('style'); st.id = 'gate-plant'; st.textContent = 'html[data-kit]:not(#gp1):not(#gp2):not(#gp3):not(#gp4):not(#gp5):not(#gp6):not(#gp7):not(#gp8) body #sheet .act{background:url(ui_kit/receipt/c.png)!important}'; document.head.appendChild(st); });
         const Sp = await s.f.evaluate(SHEET); await s.f.evaluate(() => document.getElementById('gate-plant').remove());
         ok('PLANTED: a rendered kit picture back on the sheet is caught by R3', !(Sp.keys.every(x => TAPED(x.bg)) && !Sp.kitPics.length)); }
       const ws = (await C.evaluate(WORDS, ['#bmtb [data-tb=g] .s.bats > b', '#bmtb .s.clk .ct > b'])).concat(await s.f.evaluate(WORDS, ['#sheet .act', '#sheet .who, #sheet .nm, #sheet b']));

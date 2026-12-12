@@ -11642,6 +11642,14 @@ GATES = [
      "PLANTED; R1-R5 ON THE REAL GLASS: the bare town at 390 x 844 and 1366 x 768, every building opened by a finger: every word in our three faces, the "
      "frame's own words on the scale, the laptop x1.2, each sheet's off-scale, under-floor and short-press counts only shrink, planted "
      "(records/BOHEMIA_UI_LEAD_ONE_THE_STANDARD_12_6_26.md). About 1.5 min (--static under 1 s)", True),
+    ('THE SWEEP', ['node', 'gates/ui_sixteen_sweep_gate.js'],
+     "UI SIXTEEN gate, 12/12 (VAMILY rule 607, Paolo 12/12: 'The clock at the top right corner is out of space... I'm tired of these fat-ass buttons... "
+     "in our settings we have a change UI thing for a reason'; research records/BOHEMIA_UI_SIXTEEN_THE_SWEEP_12_12_26.md). ON DISK: S1 THE STANDARD "
+     "carries THE GHOST (20 to 40 percent) and THE KEY (32 drawn, 44 pressed), the kit's boards are the ghost; S2 the town's old how-to-press lines never "
+     "come back. ON THE REAL GLASS (the demo through the door): R1 THE CLOCK FITS with the worst numbers planted at 320, 360, 375, 390, 430 upright with "
+     "the safe area and on its side, every UI SIZE (planted); R2 every key of the town's sheets and the settings drawn no taller than THE KEY times the "
+     "size and pressed by 44, SMALL and LARGEST, both ways; R3 words cut off, off the glass or in the notch, or over each other, on the town, every "
+     "building and the settings, only shrink (gates/BOHEMIA_UI_SIXTEEN_RATCHET.json).", True),
     ('ALL THE UI IS A TAPE', ['node', 'gates/all_the_ui_is_a_tape_gate.js'],
      "UI FIFTEEN gate, 12/8 (VAMILY rule 597 with (f), Paolo 12/8: 'I don't just want the top bar VHS style, I want ALL the UI VHS style'; research "
      "records/BOHEMIA_UI_FIFTEEN_ALL_THE_UI_IS_A_VHS_TAPE_12_8_26.md). ON DISK: T1 THE STANDARD carries the tape (the camera's letter, its edge and colour "

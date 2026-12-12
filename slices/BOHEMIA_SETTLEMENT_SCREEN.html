@@ -1146,7 +1146,7 @@ function shopStripFill(k, el){
   var sl = shopSelIt(k), it = sl ? sl.it : null, shelfIt = !!it && sl.from === 'shelf';
   var f = document.createElement('div'); f.className = 'ss-facts'; st.appendChild(f);
   if(S.shopSaid){ var sd = document.createElement('div'); sd.className = 'ss-said'; sd.textContent = S.shopSaid; f.appendChild(sd); }
-  if(!it){ var hn = document.createElement('div'); hn.className = 'ss-hint'; hn.textContent = S.shopSaid ? '' : 'Tap a piece to see it on your men. Tap it twice to buy it.'; f.appendChild(hn); }   /* draft:true */
+  if(!it){ }   /* UI SIXTEEN 12/12 (rule 607, 'old text'): the line that taught this strip by text is gone; the keeper's own words say what the shelf is */
   else {
     f.setAttribute('data-kind', it.kind || '');   /* UI FIVE 11/27: the narrow strip lays an armour's numbers out by its kind */
     var t = document.createElement('div'); t.className = 'ss-title';
@@ -2011,7 +2011,7 @@ function stallStripFill(el){
   var f = document.createElement('div'); f.className = 'ss-facts'; st.appendChild(f);
   var sel = S.stallSel, row = sel ? stallRowOf(sel.key) : null;
   if(S.stallSaid){ var sd = document.createElement('div'); sd.className = 'ss-said'; sd.textContent = S.stallSaid; f.appendChild(sd); }
-  if(!row){ if(!S.stallSaid){ var hn = document.createElement('div'); hn.className = 'ss-hint'; hn.textContent = 'Tap a price to see it. Tap it twice to buy or sell.'; f.appendChild(hn); } return; }   /* draft:true */
+  if(!row){ return; }   /* UI SIXTEEN 12/12 (rule 607, 'old text'): the line that taught the stall by text is gone */
   var s = stallSides(row), x = s[sel.side], w = document.createElement('div'), t; w.className = 'st-what';
   if(sel.side === 'buy') t = x.back ? 'Buy back ' + unitWord(row.good, x.k) + ' you sold: ' + moneyWord(x.p) + ', what they paid you.'
     : 'Buy ' + unitWord(row.good, x.k) + ': ' + moneyWord(x.p) + '.' + (x.off && x.p != null ? ' You have ' + moneyWord(bats()) + '.' : '');

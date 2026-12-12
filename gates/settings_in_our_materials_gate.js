@@ -66,7 +66,7 @@ async function beforeBegin(page) {
     /* RE-AIMED 11/7 (UI 9, rule 402 amended): one card again, no tabs: every control and button is read in one pass (T is 1) */
     const NS = window.BohemiaNoScroll && window.BohemiaNoScroll.settingsTab ? window.BohemiaNoScroll : null, T = NS && NS.TABS ? NS.TABS.length : 1, seen = new Set(), ctrls = [], btns = [];
     for (let tb = 0; tb < T; tb++) { if (NS) NS.settingsTab(tb);
-      Array.from(card.querySelectorAll('.vb, .setbtn')).filter(e => e.offsetParent !== null && !seen.has(e)).forEach(e => { seen.add(e); const r = e.getBoundingClientRect(); ctrls.push({ t: (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 14), w: r.width, h: r.height });
+      Array.from(card.querySelectorAll('.vb, .setbtn')).filter(e => e.offsetParent !== null && !seen.has(e)).forEach(e => { seen.add(e); const r = e.getBoundingClientRect(), af = getComputedStyle(e, '::after'), ring = af.content && af.content !== 'none' && af.position === 'absolute';   /* RE-AIMED 12/12 (UI SIXTEEN, rule 607): the PRESS, the drawing and its see-through ring */ ctrls.push({ t: (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 14), w: Math.max(r.width, ring ? parseFloat(af.width) || 0 : 0), h: Math.max(r.height, ring ? parseFloat(af.height) || 0 : 0) });
         if (!e.classList.contains('setbtn') || !e.textContent.trim()) return; const rg = document.createRange(); rg.selectNodeContents(e); const tr = rg.getBoundingClientRect();
         btns.push({ t: e.textContent.trim(), tx: Math.round(tr.left - r.left), slack: Math.round(r.width - tr.width), sh: getComputedStyle(e).boxShadow, fam: getComputedStyle(e).fontFamily.split(',')[0].replace(/["']/g, '') }); }); }
     if (NS) NS.settingsTab(0);

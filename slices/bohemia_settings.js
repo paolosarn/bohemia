@@ -118,7 +118,7 @@
     var sfx = row('EFFECTS', slider('setsfx', 'sfx', 'setEffectsVolume'));
     var bri = row('BRIGHT', bars('setbright', STEPS, function (k) { try { ls().setItem(KEY, String(k)); } catch (e) {} publish(); }));
     var cal = document.createElement('div'); cal.id = 'setcalib';
-    cal.innerHTML = '<canvas width="96" height="48"></canvas><span>SLIDE UNTIL YOU<br>CAN JUST SEE HIM</span>';
+    cal.innerHTML = '<canvas width="96" height="48" role="img" aria-label="slide until you can just see him"></canvas>';   /* UI SIXTEEN 12/12 (rule 607): the four lines of words that spilled over BRIGHT are gone; the dark figure is the instruction */
     var vol = el('setvol') ? el('setvol').parentNode : null;
     if (vol && vol.nextSibling) { card.insertBefore(mus, vol.nextSibling); card.insertBefore(amb, mus.nextSibling); card.insertBefore(sfx, amb.nextSibling); }
     else { card.appendChild(mus); card.appendChild(amb); card.appendChild(sfx); }

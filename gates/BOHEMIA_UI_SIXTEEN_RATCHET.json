@@ -1,0 +1,190 @@
+{
+ "written": "2026-12-12T19:23:50.571Z",
+ "tot": {
+  "cut": 47,
+  "off": 7,
+  "over": 0
+ },
+ "stops": {
+  "up SMALL the town": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "up SMALL hall": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "up SMALL board": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "up SMALL stall": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "up SMALL bar": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "up SMALL smith": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "up SMALL dogs": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "up SMALL lot": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "up SMALL settings": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "up LARGEST the town": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "up LARGEST hall": {
+   "cut": 4,
+   "off": 0,
+   "over": 0
+  },
+  "up LARGEST board": {
+   "cut": 1,
+   "off": 0,
+   "over": 0
+  },
+  "up LARGEST stall": {
+   "cut": 1,
+   "off": 0,
+   "over": 0
+  },
+  "up LARGEST bar": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "up LARGEST smith": {
+   "cut": 13,
+   "off": 0,
+   "over": 0
+  },
+  "up LARGEST dogs": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "up LARGEST lot": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "up LARGEST settings": {
+   "cut": 19,
+   "off": 7,
+   "over": 0
+  },
+  "side SMALL the town": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "side SMALL hall": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "side SMALL board": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "side SMALL stall": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "side SMALL bar": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "side SMALL smith": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "side SMALL dogs": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "side SMALL lot": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "side SMALL settings": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "side LARGEST the town": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "side LARGEST hall": {
+   "cut": 1,
+   "off": 0,
+   "over": 0
+  },
+  "side LARGEST board": {
+   "cut": 1,
+   "off": 0,
+   "over": 0
+  },
+  "side LARGEST stall": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  },
+  "side LARGEST bar": {
+   "cut": 1,
+   "off": 0,
+   "over": 0
+  },
+  "side LARGEST smith": {
+   "cut": 4,
+   "off": 0,
+   "over": 0
+  },
+  "side LARGEST dogs": {
+   "cut": 1,
+   "off": 0,
+   "over": 0
+  },
+  "side LARGEST lot": {
+   "cut": 1,
+   "off": 0,
+   "over": 0
+  },
+  "side LARGEST settings": {
+   "cut": 0,
+   "off": 0,
+   "over": 0
+  }
+ }
+}

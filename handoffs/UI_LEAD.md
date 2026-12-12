@@ -6,6 +6,30 @@
 # On VAMILY: pull main, re-read CLAUDE.md and the VAMILY front page (rules 565, 556, 542, 512, 146(e), 127(b), 495), then continue
 # from the newest block below. THE STANDARD is slices/bohemia_ui_standard.css; the record records/BOHEMIA_UI_LEAD_ONE_THE_STANDARD_12_6_26.md.
 
+UI SIXTEEN (session_01GKDyuuuHqJooniCgxnwf6p): 12/12 LATEST -- [the sweep] VAMILY rule 607. BUILD 12/12e SHIPPED (THE CLOCK FITS, THE TAPE
+SEE-THROUGH, THE KEYS SMALL). Research records/BOHEMIA_UI_SIXTEEN_THE_SWEEP_12_12_26.md (f131266d7, first), its s5 is the whole list of what
+was wrong, its s6 the build. WHAT IS LIVE, each with its file:
+- THE GHOST and THE KEY in THE STANDARD (slices/bohemia_ui_standard.css): --u-tape-ghost (--u-ghost-a .40, his 20 to 40), --u-tape-ghost-bar,
+  --u-tape-slip, --u-tape-keyghost, --u-osd-halo, --u-key 32 / --u-key-s 26 drawn, --u-hit 44 pressed (.u-ghost, .u-key, .u-hit).
+- THE KIT (slices/bohemia_ui_materials.js): TAPE_OF board_plain IS THE GHOST (every board the kit dresses except the fight's 'board');
+  new kinds 'key' (my screens' keys), 'slip', 'ghostbar'. THE SWEEP'S LAYER (U16_CSS, dressU16, four-id selectors so it outranks every
+  screen's own 44): the bar (tbFit, five steps, the clock never cut), the town's keys and close, the settings' keys and bars, the paper
+  rows turned into slips (U16_FLIP: invert + hue-rotate 180, pictures turned back), the halo under words on the ghost, the safe areas.
+- OLD WORDS OUT: the stall's and smith's how-to lines (BOHEMIA_SETTLEMENT_SCREEN.html), the calibration's words (bohemia_settings.js).
+- THE SWEEP (tools/bohemia_ui_sixteen_sweep.js): his iPhone upright with the island's safe area and on its side, every UI SIZE, every screen,
+  FIT = CUT / OFF+NOTCH / OVER / PHONE / FAT per frame. tools/bohemia_ui_sixteen_contact.py makes the BEFORE/AFTER sheets.
+- GATE THE SWEEP (gates/ui_sixteen_sweep_gate.js, in the suite): S1 S2 on disk; R1 the clock fits (worst numbers, 5 widths + side, 4 sizes,
+  planted); R2 keys drawn <= THE KEY x size and pressed by 44; R3 cut/off/over only shrink (gates/BOHEMIA_UI_SIXTEEN_RATCHET.json, +2 slack).
+RE-AIMED to rule 607 (rule 495(a)): ALL THE UI IS A TAPE (R1 pane may be bare, R3's plant, R4 ink through a turned row, beside each line);
+THE STANDARD (S2 the key, R4 presses = drawing + ring); SETTINGS IN OUR MATERIALS (THUMB = the press).
+NEXT for this lane, in order (the list is the record's s5):
+(1) THE HALL CUTS ITS MEN (10 words SMALL, 33 LARGEST; on its side the last row past the glass): the hall's rows at LARGE/LARGEST and sideways.
+(2) THE CREW SCREEN: the header 'CLARK COUNTY WORKFORCE OFFICE · SKILLS' cut and over '1 POINT TO SPEND'; the cream perk tree plate to the
+    ghost; DONE.
+(3) THE PHONE: RELATIONS cuts its words (CUT 8 every size); the dock's PLAY/HEAL 50 tiles and its keys to THE KEY.
+(4) The map's pack line past the glass on its side (the town's frame).
+[bb Battle Brothers: the world map's top is one thin strip of small numbers; the screens are small cells and slim keys on a parchment that lets the map be felt]
+[analog horror: the camera's letters were never on a box; the picture was always behind them]
 UI LEAD ONE (ui-lead-one-01gkdyut, session_01GKDyutgmjUhikeok68GW35): 12/6 LATEST -- [the standard] TWO BUILDS, BUILT, NOT YET SEEN BY HIM.
 (1) BUILD 12/6zzm THE STANDARD (eb0dec9c5; research 1906fd970 before it, rule 556). VOTE ui-lead-the-standard-12-6 (STAND-IN: the
     standard's own page, slices/BOHEMIA_UI_THE_STANDARD_12_6_26.html, phone and laptop).
