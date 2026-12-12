@@ -1131,3 +1131,8 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1098 | 'Do you see how ugly and cluttered and tight even my own crew's screen is... I don't know if I want to see their helmets anymore... the top of their helmets for some of the portraits, but not their full face' | 624 | ROSTER ONE | QUEUED |
 | 1099 | 'You make it so fucking difficult to sell things to stores... I click it, and then like it slides back to the top of the list... I should just be able to easily double click everything' | 625 | STORE ONE | QUEUED |
 | 1100 | 'go on the hunt for everything that's super annoying... now I gotta wrestle with the game because the UI is fucked up' | 626 | HUNT ONE | QUEUED |
+| 1101 | 'why do the slots that the characters can go into when I'm in my formation... change size? Why isn't it just fucking clean and static' | 624(e) | ROSTER TWO | QUEUED |
+| 1102 | 'we can get rid of the mechanic of asking people who they are... so fucking annoying' | 627 | TOWN ONE | QUEUED |
+| 1103 | 'compare the price of everything in Battle Brothers to their currency compared to ours... it doesn't make us feel like we're scrounging' | 628 | PRICES ONE | QUEUED |
+| 1104 | 'we had a mini game where it was the Deadshot dial, and you can go scavenging for supplies... What's up with that?' | 629 | TOWN ONE | QUEUED |
+| 1105 | 'the dogs still aren't fucking fixed yet... Why can't I have dogs yet? Why can't they just work like items do?' | 630 | DOGS TWO | QUEUED |
