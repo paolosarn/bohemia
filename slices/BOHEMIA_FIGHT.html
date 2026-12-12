@@ -15406,7 +15406,7 @@ function manAt(px, py) {
    other door, the held strike square (newest wins, said in the research's s5). A held card is never a tap (gest.held). Nothing on
    the board is written (rule 605(i)): the card is beside the board, gone when the finger lifts or the mouse leaves him.
    Words draft:true. ==== */
-const HOVER_SAYS = { level: 'LEVEL {n}', holds: 'HOLDS', armour: 'ARMOUR', health: 'HEALTH', wind: 'WIND', hurt: 'Hurt: {what}.', theirs: 'THEIRS', dog: 'YOUR DOG' };   /* draft:true */
+const HOVER_SAYS = { level: 'LEVEL {n}', holds: 'HOLDS', armour: 'ARMOUR', health: 'HEALTH', wind: 'ENDURANCE', hurt: 'Hurt: {what}.', theirs: 'THEIRS', dog: 'YOUR DOG' };   /* draft:true */
 function hoverStats(v) {
   const B = window.BohemiaStats; if (!B || !B.ORDER || v.side !== 'you') return null;
   const stars = fightStars(v.name), sh = function (k) { return v.shield ? (v.shield[k] || 0) : 0; };
