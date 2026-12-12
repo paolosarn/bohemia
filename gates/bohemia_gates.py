@@ -11808,6 +11808,16 @@ GATES = [
      "Safari ignores it); S6 the day footage on the disk. ON THE DEMO upright, real taps: L1 night is infrared where the people stand, L1b the check bites with "
      "the tint off; L2 day draws the sun's plate and pieces and the ranks' lamps; L3 the hoard's TAKE IT into the purse; L4 a rank bought on the yard; L5 the "
      "shed's DROP IT OFF and TAKE. About 5 minutes", True),
+    ('EVERY BOSS HIS OWN MOUTH', ['node', 'gates/every_boss_his_own_mouth_gate.js'],
+     "BOSSES EIGHT gate, 12/12, VAMILY rule 623 (a) and (b) (PAOLO 12/12, his screenshot of THE TAP's card saying his own POT line: 'This was for the "
+     "cook. Why can't you come up with witty morbid shit for the rest of the bosses. Why am I even killing these bosses, what do I benefit, for me and "
+     "my settlement'). M1 every boss in boss_act_one.json has his own lines and a WIN line in records/target/bb/boss_lines.json (planted: THE TAP's "
+     "out); M2 no line over 16 words, no dash; M3 his line is THE POT's alone, letter for letter his registry answer, in no rule of the why table, "
+     "both pointers find it, the picker driven with the 22 other bosses on their real bands (with and without the file) never says it (planted: back "
+     "in the pool, THE TAP says it); M4 each boss says only his own lines, each, never twice running; M5 the bell's check of the card's note holds; "
+     "M6 the card and the tracker ask the file, the site publishes it; M7 ON THE DEMO upright: THE POT's and THE TAP's cards twice, his own line from "
+     "his own mouth, the WIN line in his column in the tip's type, the card fits; off the town the tracker's boss line carries his WIN; M8 on the fight's own page the bell's first sentence is "
+     "the boss's own from his own mouth, and the card's words again with its note. About 3 minutes", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

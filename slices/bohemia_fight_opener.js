@@ -89,7 +89,9 @@
   function read(msg) {
     var p = msg && msg.party, band = p && Array.isArray(p.band) ? p.band.slice() : null;
     if (!band || !band.length) return Promise.resolve(null);
-    return engine().then(function (E) {
+    /* __EVERY_BOSS_HIS_OWN_MOUTH__ (BOSSES EIGHT 12/12, rule 623(a)): the bosses' own lines are in before a boss's card is asked */
+    var W0 = root.BohemiaFightWhy, wait = msg.boss && W0 && W0.boss && W0.boss.ready ? Promise.resolve(W0.boss.ready()).catch(function () { return null; }) : Promise.resolve(null);
+    return wait.then(function () { return engine(); }).then(function (E) {
       var JD = root.BohemiaJobDanger, W = root.BohemiaFightWhy; if (!E || !JD || !JD.doorOpts) return null;
       var at = msg.at ? (msg.at.gx != null ? [msg.at.gx | 0, msg.at.gy | 0] : msg.at.length === 2 ? [msg.at[0] | 0, msg.at[1] | 0] : null) : null;
       var o0 = JD.doorOpts({ count: band.length, band: band, faction: p.faction || 'brigands', days: p.days | 0 || 1, difficulty: p.difficulty | 0, act: p.act }, at, msg.why, msg.legGo);   /* STAFF 7 (rule 515(b)): the fight's kind, so YOU is who stands (a lair's camp waits behind) */
@@ -108,7 +110,7 @@
       var vet = mine.filter(function (u) { return !u.main; }).sort(function (a, b) { return (b.level || 1) - (a.level || 1) || (b.xp || 0) - (a.xp || 0); })[0] || mine.filter(function (u) { return u.main; })[0] || mine[0] || null;
       /* the sentence: the why table's own chooser, asked before the fight as the bell asks it */
       var P = null, last = lsGet(WHY_KEY) || {}, fx = facts(E, them, d0.ground, d0.night); try { var tr = truths(E, msg); Object.keys(tr).forEach(function (k) { fx[k] = tr[k]; }); } catch (e) { fx.outside = true; }
-      try { if (W && E.DB.why) P = W.pick({ why: msg.why || '', opts: { arena: false, camp: false, campBoard: false, boss: !!msg.boss },
+      try { if (W && E.DB.why) P = W.pick({ why: msg.why || '', opts: { arena: false, camp: false, campBoard: false, boss: !!msg.boss }, boss: msg.boss ? (msg.boss.n || msg.boss.name || null) : null,
         them: them.map(function (v) { return { kind: v.kind, beast: v.beast, ghost: v.ghost, machine: v.machine }; }),
         factions: W.factions({ tiers: E.DB.ours && E.DB.ours.enemy_tiers && E.DB.ours.enemy_tiers.value, own: E.DB.newEnemies }),
         facts: fx, last: last, alone: !!(vet && vet.main) }, E.DB.why); } catch (e) { P = null; }
@@ -118,17 +120,20 @@
         var L = (E.DB.why && E.DB.why.leaders) || [], men = them.filter(talks);
         var rank = function (u) { return (u.boss ? 4 : 0) + (L.some(function (w) { return String(u.kind || '').indexOf(w) >= 0; }) ? 2 : 0); };
         var order = men.slice().sort(function (a, b) { return rank(b) - rank(a) || b.hp - a.hp || a.i - b.i; });
-        var pick = order.filter(function (u) { return u.sure; })[0] || null;
+        var bossMan = P && P.own ? men.filter(function (u) { return u.boss; })[0] || null : null;   /* __EVERY_BOSS_HIS_OWN_MOUTH__: his own line comes out of his own mouth */
+        var pick = (bossMan && bossMan.sure ? bossMan : null) || order.filter(function (u) { return u.sure; })[0] || null;
+        if (bossMan && !bossMan.sure) pick = null;
         /* a lone man of a kind whose pool holds a carried look can be dealt it: his face is not promised */
         if (pick && !pick.boss) { var same = men.filter(function (u) { return u.kind === pick.kind; }).length, pool = null;
           try { var B = E.R('ours.bestiary'), PL = E.R('ours.people_looks').band, lp = B.look_pools[pick.kind]; pool = (lp && PL[lp]) || PL[pick.kind] || PL['default']; } catch (e) { pool = null; }
           if (same < 2 && pool && pool.some(function (l) { return !!WB[l]; })) pick = null; }
-        var head = pick || order[0] || null;
+        var head = pick || bossMan || order[0] || null;
         if (head) sp = { side: 'them', i: head.i, kind: head.kind, look: head.look, name: head.name, sure: !!pick, boss: head.boss };
       } else if (vet) sp = { side: 'ours', kind: null, look: vet.look, name: vet.name, sure: true, main: vet.main };
       if (P) { last[P.key] = P.i; if (P.said) last[P.said] = P.saidAs; lsSet(WHY_KEY, last); }
       var R = { at: Date.now(), ms: Math.round((root.performance || Date).now() - t0), longest: Math.round(busy), deals: D.length, why: String(msg.why || ''), band: band.join(','), them: them, mine: mine, speaker: sp,
-        line: P ? P.line : null, rule: P ? P.rule : null, key: P ? P.key : null, wording: P ? P.i : null, how: P ? P.how : null, who: P ? P.who : null, cls: P ? P.cls : null, reason: P ? P.reason : null, side: side, draft: true };
+        line: P ? P.line : null, rule: P ? P.rule : null, key: P ? P.key : null, wording: P ? P.i : null, how: P ? P.how : null, who: P ? P.who : null, cls: P ? P.cls : null, reason: P ? P.reason : null, side: side, draft: true,
+        boss: P && P.boss || null, own: !!(P && P.own) };   /* __EVERY_BOSS_HIS_OWN_MOUTH__: whose own line it was */
       /* THE NOTE FOR THE BELL: what the card said and whose face said it */
       if (P && sp && sp.sure) lsSet(NOTE_KEY, { at: R.at, why: R.why, band: R.band, rule: R.rule, key: R.key, i: R.wording, side: R.side, line: R.line, how: R.how, who: R.who, reason: R.reason, look: sp.look, name: sp.name });
       else try { localStorage.removeItem(NOTE_KEY); } catch (e) {}
@@ -223,6 +228,8 @@
       '.mco .mcs{margin:0!important;font:400 11px/1.25 ' + C + '!important;letter-spacing:.8px!important;color:#cdb98e!important;display:flex!important;align-items:center!important;flex-wrap:wrap;gap:2px 6px!important}',
       '.mco .mcwhy{margin:0!important;font:400 11px/1.25 ' + C + '!important}',
       '.mco .mcboss{margin:0!important}.mco .mcboss>div{font-size:11px!important;line-height:1.3!important}.mco.faced .mcboss canvas{display:none}',
+      /* __EVERY_BOSS_HIS_OWN_MOUTH__ (rule 623(b)): WHAT YOU WIN, one more line of the card's own type, no box of its own (rule 607) */
+      '.mco .mcwin{margin:2px 0 0;font:400 11px/1.3 ' + C + ';letter-spacing:.6px;color:#cdb98e;text-shadow:0 1px 0 #000;overflow-wrap:anywhere}.mco .mcwin b{font-weight:400;color:#e2b45a}',
       '.mco .mco-say{margin-top:3px;min-height:36px;font:700 14px/1.28 ' + R + ';color:#efe3cc;text-shadow:0 1px 0 #000}',
       '.mco .mco-say b{display:block;margin-bottom:1px;font:400 11px/1.3 ' + C + ';letter-spacing:.6px;color:#ff8a6a}',
       '.mco.ours .mco-say b{color:#e2b45a}',
@@ -300,6 +307,18 @@
         g0.textContent = String(g0.textContent || '').replace(/^(THE GROUND: )(.*?) \u00b7 (.+)$/, function (m, a, k, d) { return k.toUpperCase().indexOf(d.trim().toUpperCase()) >= 0 ? a + k : m; }); } mc.insertBefore(mcg, mcb); }
     var state = { at: Date.now(), why: String(msg && msg.why || ''), read: null, fit: null, typed: false, face: null };
     api.last = state; state.fit = fit(el);
+    /* __EVERY_BOSS_HIS_OWN_MOUTH__ (BOSSES EIGHT 12/12, rule 623(b); Paolo: 'Why am I even killing these bosses, what do I benefit, for me and
+       my settlement'): a boss's card says what goes home to YOUR PLACE if he falls, ONE short line under his title and tip, the card's own
+       type, inside the card (rule 607); the words are records/target/bb/boss_lines.json's 'win' (BOSSES SEVEN's table, rule 568(b)) */
+    if (msg && msg.boss) (function (n) { var W = root.BohemiaFightWhy; if (!W || !W.boss || !n) return;
+      Promise.resolve(W.boss.ready()).catch(function () { return null; }).then(function () {
+        var t = W.boss.win(n); if (!t || !el.isConnected || mc.querySelector('.mcwin')) return;
+        var d = document.createElement('div'); d.className = 'mcwin'; d.setAttribute('data-draft', 'true'); d.setAttribute('data-boss', String(n));
+        d.innerHTML = '<b>WIN:</b> ' + esc(t);
+        var col = mcboss && mcboss.isConnected ? [].filter.call(mcboss.children, function (c) { return c.tagName === 'DIV'; }).pop() : null;   /* the boss's own lines: title, tip */
+        if (col) col.appendChild(d); else who.insertBefore(d, say);
+        state.win = 'WIN: ' + t; state.fit = fit(el);
+      }); })(msg.boss.n || msg.boss.name);
     var onSize = function () { if (!el.isConnected) { root.removeEventListener('resize', onSize); return; } state.fit = fit(el); };
     root.addEventListener('resize', onSize);
     /* NEVER UNDER ANOTHER CARD (the teardown's still: the shell's lesson lay over ENGAGE): while this card stands the lesson waits

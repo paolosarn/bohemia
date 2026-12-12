@@ -17,10 +17,52 @@
                                             alone: true when he has no man but himself, rnd: a die of our own (Math.random) }
                                             -> { how, who, cls, rule, reason, side: 'them' | 'ours', line, i } or null
      BohemiaFightWhy.lines(D)               every sentence in the table with its rule, for the gate
-   The same reason is never worded the same way twice in a row: q.last holds the wording each rule used last. */
+   The same reason is never worded the same way twice in a row: q.last holds the wording each rule used last.
+
+   __EVERY_BOSS_HIS_OWN_MOUTH__ (BOSSES EIGHT 12/12/26; VAMILY rule 623 (a) and (b); Paolo 12/12, his screenshot of THE TAP's card
+   saying his own line 'You got some beef? You better fucking shoot me before I stuff your fucking face in.': 'This was for the cook.
+   Why can't you come up with witty morbid shit for the rest of the bosses. Why am I even killing these bosses, what do I benefit, for
+   me and my settlement'). His line sat in the table's shared boss.men pool, so every boss of men could say it. NOW a boss's own fight
+   opens with HIS OWN line, picked by his name (the map's word 'boss:<his name>', or q.boss), from one data file a modder edits,
+   records/target/bb/boss_lines.json; the shared boss.men pool speaks only for a boss with no lines there. Paolo's line lives only
+   at THE POT. The same file's 'win' map is the ONE line his card and the tracker show: what goes home to YOUR PLACE.
+     BohemiaFightWhy.boss.load(data)    hand the file over (a gate, a harness); a page fetches it itself once, at load
+     BohemiaFightWhy.boss.ready()       Promise of the file (null when it cannot be read: then the shared pool speaks, as before)
+     BohemiaFightWhy.boss.name(q)       whose fight it is: q.boss, else the tail of the word 'boss:<name>', else null
+     BohemiaFightWhy.boss.lines(name)   his own lines ([] for a boss with none)
+     BohemiaFightWhy.boss.win(name)     his WIN line (what goes home to your place), or null
+   A boss with two lines never says the same one twice running (q.last['boss@<NAME>/them']). Words draft:true. */
 (function (root) {
   'use strict';
   function arr(x) { return Array.isArray(x) ? x : (x === undefined || x === null ? [] : [x]); }
+
+  /* ---------- __EVERY_BOSS_HIS_OWN_MOUTH__: the bosses' own file ---------- */
+  var BOSS_URL = '../records/target/bb/boss_lines.json', BL = { data: null, wait: null };
+  function bossKey(n) { return String(n === undefined || n === null ? '' : n).trim().toUpperCase(); }
+  function bossLoad(d) { if (d && d.bosses && typeof d.bosses === 'object') BL.data = d; return BL.data; }
+  function bossReady() {
+    if (BL.data) return Promise.resolve(BL.data);
+    if (BL.wait) return BL.wait;
+    if (typeof fetch !== 'function' || typeof window === 'undefined') return Promise.resolve(null);
+    BL.wait = fetch(BOSS_URL, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(bossLoad).catch(function () { return null; })
+      .then(function (d) { if (!d) BL.wait = null; return d; });   /* a miss is asked again next time */
+    return BL.wait;
+  }
+  function bossName(q) {
+    q = q || {};
+    if (q.boss) return bossKey(typeof q.boss === 'object' ? (q.boss.n || q.boss.name) : q.boss) || null;
+    var o = q.opts && q.opts.boss; if (o && typeof o === 'object' && (o.n || o.name)) return bossKey(o.n || o.name);
+    var m = /^\s*boss\s*:\s*(.+?)\s*$/i.exec(String(q.why === undefined || q.why === null ? '' : q.why));
+    return m ? bossKey(m[1]) : null;
+  }
+  function bossLines(name, B) {
+    B = B && B.bosses ? B : BL.data; var L = B && B.bosses && B.bosses[bossKey(name)];
+    return arr(L).filter(function (s) { return typeof s === 'string' && !!s.trim(); });
+  }
+  function bossWin(name, B) {
+    B = B && B.bosses ? B : BL.data; var s = B && B.win && B.win[bossKey(name)];
+    return typeof s === 'string' && s.trim() ? s.trim() : null;
+  }
 
   /* HOW IT BEGAN: the pit and the camp are the fight's own flags; then the hand-over's word (its head, and 'caught' on its tail
      for a party that hunted him down); a boss with no word; a word nobody listed is the street; no word at all is 'met' */
@@ -117,6 +159,20 @@
     var chain = [h0], seen = {}; seen[h0] = 1;
     for (var hk = h0; D.how && D.how[hk] && D.how[hk].falls_to && !seen[D.how[hk].falls_to];) { hk = D.how[hk].falls_to; seen[hk] = 1; chain.push(hk); }
     var saidKey = '@' + h0 + '/' + (w.id || w.cls), lastSaid = q.last && q.last[saidKey];
+    /* __EVERY_BOSS_HIS_OWN_MOUTH__ (rule 623(a)): on a boss's own fight, with a man of theirs who talks, the boss says HIS OWN line first.
+       It rides on the table's own rule for a boss's fight (the first that fits and has their words, else the first boss rule that has
+       them), so the bell's check of the card's note finds a rule it knows; the wording memory is his own (boss@<NAME>/them). */
+    var bn = h0 === 'boss' ? bossName(q) : null, own = bn ? bossLines(bn, q.bossLines) : [];
+    if (own.length && talker) {
+      var host = null, hr;
+      for (hr = 0; hr < D.rules.length && !host; hr++) if (D.rules[hr].them && D.rules[hr].them.length && fits(D.rules[hr], h0, w, q.facts)) host = D.rules[hr];
+      for (hr = 0; hr < D.rules.length && !host; hr++) if (D.rules[hr].them && D.rules[hr].them.length && arr(D.rules[hr].how).indexOf(h0) >= 0) host = D.rules[hr];
+      var okey = 'boss@' + bn + '/them', prev = q.last ? q.last[okey] : undefined, idx = [];
+      for (var oi = 0; oi < own.length; oi++) if (!(own.length > 1 && prev === oi)) idx.push(oi);
+      var pi = idx[Math.min(idx.length - 1, Math.floor(rnd() * idx.length))];
+      return { how: h0, via: h0, who: w.id, cls: w.cls, name: w.name, rule: host ? host.id : 'boss.own', reason: (host && host.reason) || 'came_for_him', side: 'them', i: pi, key: okey,
+        said: saidKey, saidAs: okey + '#' + pi, needs: null, pooled: own.length, line: own[pi], boss: bn, own: true };
+    }
     for (var c = 0; c < chain.length; c++) {
       var pool = [], mouth = null;
       for (var r = 0; r < D.rules.length && pool.length < 2; r++) {
@@ -151,6 +207,8 @@
   }
 
   var api = { how: how, who: who, groupOf: groupOf, factions: factions, pick: pick, lines: lines, say: say, fits: fits, trueAt: trueAt, lineIf: lineIf, jobFacts: jobFacts, asked: asked };   /* fits: the bell asks whether the sentence the opening card said still holds (__THE_CARD_THAT_OPENS_A_FIGHT__) */
+  api.boss = { url: BOSS_URL, load: bossLoad, ready: bossReady, name: bossName, lines: bossLines, win: bossWin, key: bossKey, data: function () { return BL.data; } };   /* __EVERY_BOSS_HIS_OWN_MOUTH__ */
+  if (typeof window !== 'undefined' && typeof fetch === 'function') { try { bossReady(); } catch (e) {} }   /* the page asks for the bosses' file once, at load: it is in long before a card or a bell */
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (root) root.BohemiaFightWhy = api;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

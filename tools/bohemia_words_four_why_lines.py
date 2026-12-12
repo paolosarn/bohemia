@@ -161,7 +161,7 @@ NEW = {
  'pit.dead': {'ours': ["The Mob put the dead in the pit{boss}, and the crowd paid to see it.",
                        "The Mob threw a dead man in here for the crowd{boss}, and it wants us."]},
  'boss.men': {'them': ["You came into my place to kill me, so let's see you fucking try.",
-                       "You got some beef? You better fucking shoot me before I stuff your fucking face in."],
+                       "You came all this way to bleed on my floor, so come get it over with."],   # BOSSES EIGHT 12/12 (rule 623(a)): his line is THE POT's own, records/target/bb/boss_lines.json
               'ours': ["We came here to kill him{boss}, and he knows it.",
                        "This is his place{boss}, and the son of a bitch has been waiting for us."]},
  'boss.beasts': {'ours': ["This is the animal we came to kill{boss}, and it's killed better crews than us.",
@@ -201,7 +201,7 @@ NEW = {
 # one sentence and sixteen words; rule 449(a) asked for one sentence on 11/14, his own lines came after (11/17, 11/25), newest wins.
 HIS = [
  {'rule': 'road.house.ground', 'side': 'them', 'i': 0, 'card': 'words-two-hw01-02-the-enemy-says-why-11-17', 'as': 'his own line'},
- {'rule': 'boss.men', 'side': 'them', 'i': 1, 'card': 'words-two-hw01-12-a-boss-meets-you-11-17', 'as': 'his own line'},
+ {'file': 'records/target/bb/boss_lines.json', 'boss': 'THE POT', 'side': 'them', 'i': 0, 'card': 'words-two-hw01-12-a-boss-meets-you-11-17', 'as': "his own line, THE POT's alone: moved out of the shared boss.men pool (them[1]) to THE POT's own mouth in boss_lines.json (BOSSES EIGHT 12/12, VAMILY rule 623(a)); gates/every_boss_his_own_mouth_gate.js holds it there, verbatim"},
  {'rule': 'raid.men', 'side': 'them', 'i': 0, 'card': 'words-two-hw08-01-raiders-curse-11-22', 'as': 'his YES on our try'},
  {'rule': 'road.keepers', 'side': 'them', 'i': 1, 'card': 'words-two-hw06-05-curse-the-herds-why-11-22', 'as': 'our fix from his note'},
  {'rule': 'road.beasts.food', 'side': 'ours', 'i': 0, 'card': 'words-two-hw07-10-curse-why-the-animals-come-11-22', 'as': 'his YES on our try'},

@@ -1,0 +1,157 @@
+{
+ "tag": "after",
+ "profile": "phone_landscape",
+ "said": [
+  {
+   "n": "THE POT",
+   "shown": true,
+   "file": "after_phone_landscape_1_the_pot_card.png",
+   "state": {
+    "typed": true,
+    "line": "You got some beef? You better fucking shoot me before I stuff your fucking face in.",
+    "rule": "boss.men",
+    "boss": "THE POT",
+    "own": true,
+    "speaker": "THE POT",
+    "win": "WIN: HIS POT GOES HOME. RESTING AT YOUR PLACE, YOUR CREW HEALS TWICE AS FAST.",
+    "fit": {
+     "wide": true,
+     "step": 0,
+     "w": 640,
+     "h": 242,
+     "room": 378,
+     "fits": true,
+     "screen": [
+      844,
+      390
+     ],
+     "small": 0,
+     "box": [
+      255,
+      124,
+      508,
+      192
+     ]
+    }
+   },
+   "winOnCard": "WIN: HIS POT GOES HOME. RESTING AT YOUR PLACE, YOUR CREW HEALS TWICE AS FAST."
+  },
+  {
+   "n": "THE POT",
+   "shown": true,
+   "file": "after_phone_landscape_1b_the_pot_card_again.png",
+   "state": {
+    "typed": true,
+    "line": "The last guy who touched my pot is in the stock now. Have a taste.",
+    "rule": "boss.men",
+    "boss": "THE POT",
+    "own": true,
+    "speaker": "THE POT",
+    "win": "WIN: HIS POT GOES HOME. RESTING AT YOUR PLACE, YOUR CREW HEALS TWICE AS FAST.",
+    "fit": {
+     "wide": true,
+     "step": 0,
+     "w": 640,
+     "h": 257,
+     "room": 378,
+     "fits": true,
+     "screen": [
+      844,
+      390
+     ],
+     "small": 0,
+     "box": [
+      255,
+      118,
+      508,
+      204
+     ]
+    }
+   },
+   "winOnCard": "WIN: HIS POT GOES HOME. RESTING AT YOUR PLACE, YOUR CREW HEALS TWICE AS FAST."
+  },
+  {
+   "n": "THE TAP",
+   "shown": true,
+   "file": "after_phone_landscape_2_the_tap_card.png",
+   "state": {
+    "typed": true,
+    "line": "Water costs. You pay in jugs or you pay in sons.",
+    "rule": "boss.men",
+    "boss": "THE TAP",
+    "own": true,
+    "speaker": "THE TAP",
+    "win": "WIN: HIS WRENCH GOES HOME. +1 WATER AND +1 BATTERY AT YOUR PLACE EVERY MORNING.",
+    "fit": {
+     "wide": true,
+     "step": 0,
+     "w": 640,
+     "h": 265,
+     "room": 378,
+     "fits": true,
+     "screen": [
+      844,
+      390
+     ],
+     "small": 0,
+     "box": [
+      722,
+      221,
+      112,
+      46
+     ]
+    }
+   },
+   "winOnCard": "WIN: HIS WRENCH GOES HOME. +1 WATER AND +1 BATTERY AT YOUR PLACE EVERY MORNING."
+  },
+  {
+   "n": "THE TAP",
+   "shown": true,
+   "file": "after_phone_landscape_2b_the_tap_card_again.png",
+   "state": {
+    "typed": true,
+    "line": "Thirsty? Come closer, bro. I'll fill your lungs for free.",
+    "rule": "boss.men",
+    "boss": "THE TAP",
+    "own": true,
+    "speaker": "THE TAP",
+    "win": "WIN: HIS WRENCH GOES HOME. +1 WATER AND +1 BATTERY AT YOUR PLACE EVERY MORNING.",
+    "fit": {
+     "wide": true,
+     "step": 0,
+     "w": 640,
+     "h": 265,
+     "room": 378,
+     "fits": true,
+     "screen": [
+      844,
+      390
+     ],
+     "small": 0,
+     "box": [
+      722,
+      221,
+      112,
+      46
+     ]
+    }
+   },
+   "winOnCard": "WIN: HIS WRENCH GOES HOME. +1 WATER AND +1 BATTERY AT YOUR PLACE EVERY MORNING."
+  }
+ ],
+ "tracker": {
+  "rows": [
+   "THE POT3 MEN · A SIGN POINTS TO HIMWIN: HIS POT GOES HOME. RESTING AT YOUR PLACE, YOUR CREW HEALS TWICE AS FAST.",
+   "MAINNOTHING YET. IT COMES TO YOU"
+  ],
+  "boss": "THE POT3 MEN · A SIGN POINTS TO HIMWIN: HIS POT GOES HOME. RESTING AT YOUR PLACE, YOUR CREW HEALS TWICE AS FAST.",
+  "win": "WIN: HIS POT GOES HOME. RESTING AT YOUR PLACE, YOUR CREW HEALS TWICE AS FAST.",
+  "box": [
+   8,
+   84,
+   300,
+   87
+  ]
+ },
+ "errs": []
+}

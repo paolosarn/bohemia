@@ -113,7 +113,8 @@
     var wn = null; try { wn = root.BohemiaBosses && BohemiaBosses.warn ? BohemiaBosses.warn(n) : null; } catch (e) { wn = null; }
     var men = wn && wn.men ? wn.men : null; if (men == null) { try { var mm = root.BohemiaBosses && BohemiaBosses.men ? BohemiaBosses.men(n) : null; men = mm ? mm.length : null; } catch (e) {} }
     var at = f ? { x: f.x, y: f.y } : (sg && !hidden(sg.x, sg.y) ? { x: sg.x, y: sg.y } : null);
-    return { id: 'boss:' + n, kind: 'boss', name: up(n), men: men, skulls: wn && wn.skulls ? wn.skulls : 0, at: at,
+    var win = null; try { var FW = root.BohemiaFightWhy; win = FW && FW.boss ? FW.boss.win(n) : null; } catch (e) { win = null; }   /* BOSSES EIGHT 12/12 (rule 623(b)): what goes home to his place, the boss card's own WIN line */
+    return { id: 'boss:' + n, kind: 'boss', name: up(n), men: men, skulls: wn && wn.skulls ? wn.skulls : 0, at: at, win: win,
       where: f ? 'FOUND' : (at ? 'A SIGN POINTS TO HIM' : 'NOT FOUND YET. A SIGN TURNS UP ON YOUR ROAD') };   /* draft:true */
   }
   /* the main quest's next step (QUEST LINES' tracker, the phone's MAIN slot) and where it is (its places() on the map) */
@@ -178,6 +179,7 @@
       + '#mltracklist .bs b{color:#ff8a70}'
       + '#mltracklist i{font-style:normal;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
       + '#mltracklist .sk{flex:0 0 auto;display:inline-flex;gap:2px}'
+      + '#mltracklist button.bs{flex-wrap:wrap;row-gap:1px}#mltracklist .mlwin{flex:1 0 100%;text-decoration:none;font-weight:400;font-size:10px;line-height:1.25;color:#cdb98e;white-space:normal}'   /* BOSSES EIGHT: the boss's WIN line under his row */
       + '#mltracklist .sk canvas{width:9px;height:8px;image-rendering:pixelated}'
       + '@media (prefers-reduced-motion:reduce){#mltrack,#mltracklist{transition:none}}';
     (document.head || document.documentElement).appendChild(st);
@@ -225,6 +227,7 @@
       var b = document.createElement('b'); b.textContent = l.name; r.appendChild(b);
       if (l.kind === 'boss' && l.skulls) { var sk = document.createElement('span'); sk.className = 'sk'; for (var i = 0; i < l.skulls; i++) sk.appendChild(skullCanvas()); r.appendChild(sk); }
       var w = document.createElement('i'); w.textContent = (l.kind === 'boss' && l.men ? l.men + ' MEN · ' : '') + l.where; r.appendChild(w);   /* draft:true */
+      if (l.kind === 'boss' && l.win) { var wl = document.createElement('s'); wl.className = 'mlwin'; wl.textContent = 'WIN: ' + l.win; r.appendChild(wl); }   /* BOSSES EIGHT 12/12 (rule 623(b)): one small line, what he wins at his place */
       r.addEventListener('click', function (e) { e.stopPropagation(); track(l); });
       D.list.appendChild(r); D.rows.push({ id: l.id, kind: l.kind, text: r.textContent });
     });

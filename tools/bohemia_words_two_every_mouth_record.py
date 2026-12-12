@@ -36,7 +36,7 @@ S['rare13']=rr[13]['line']; S['rare5']=rr[5]['line']; S['rare2']=rr[2]['line']; 
 S['hit']=cv['types']['hustler']['lines']['hit']['en'][2]; S['kill_q']=cv['types']['quiet']['lines']['kill']['en'][0]; S['down_m']=cv['types']['mother']['lines']['man_down']['en'][2]
 S['worr']=cv['types']['worrier']['lines']['their_turn']['en'][0]; S['joker_miss']=cv['types']['joker']['lines']['miss']['en'][1]
 S['win_dead']=cv['types']['deadpan']['lines']['win']['en'][5]; S['win_hust']=cv['types']['hustler']['lines']['win']['lost_one']['en'][0]; S['win_old']=cv['types']['old_hand']['lines']['win']['en'][5]; S['win_joke']=cv['types']['joker']['lines']['win']['en'][6]
-S['why_house']=fr['road.house.ground']['them'][0]; S['why_kids']=fr['job.kids']['them'][0]; S['why_boss']=fr['boss.men']['them'][1]; S['why_ours']=fr['raid.dead']['ours'][1]; S['why_brig']=fr['road.brigands']['them'][0] if 'road.brigands' in fr else ''
+S['why_house']=fr['road.house.ground']['them'][0]; S['why_kids']=fr['job.kids']['them'][0]; S['why_boss']=J('records/target/bb/boss_lines.json')['bosses']['THE POT'][0]; S['why_ours']=fr['raid.dead']['ours'][1]; S['why_brig']=fr['road.brigands']['them'][0] if 'road.brigands' in fr else ''
 S['carmen']=ba[0]['lead']['asker']['says']; S['carmen_after']=ba[0]['after']['says']; S['boss_says']=[b['boss'].get('says') for b in ba if b['boss'].get('says')]
 S['meme']=fk['life_meme']['words'][6]['en']; S['ask']=fk['ask']['words'][0]['en']; S['mem']=fk['memorial']['words'][0]['en']; S['toll_page']=fk['page_brigands_notice']['words'][4]['en']
 S['far']=fw['far_prices']['words'][0]['en']; S['fall']=rl['towns']['Church']['lines'][9]['say']; S['fall2']=rl['towns']['_plain']['lines'][6]['say']

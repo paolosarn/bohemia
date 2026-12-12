@@ -1,5 +1,29 @@
 # BOSSES (written only by the BOSSES lane)
 
+## BOSSES EIGHT, 12/12/26 LATEST: EVERY BOSS HIS OWN MOUTH, AND HIS CARD SAYS WHAT YOU WIN (BUILD 12/12t): VAMILY RULE 623 (a)(b)
+Record: records/BOHEMIA_BOSSES_EIGHT_EVERY_BOSS_HIS_OWN_MOUTH_12_12_26.md. Gate EVERY BOSS HIS OWN MOUTH 14/0 (new, registered, about 3 min,
+gates/every_boss_his_own_mouth_gate.js). Pictures records/target/bosses_eight/ (before_ and after_, phone upright and sideways; the tool
+tools/bohemia_bosses_eight_shots.js <tag> [profile]). Paolo 12/12 on THE TAP's card saying his POT line: 'This was for the cook...'.
+- THE MOUTH: slices/bohemia_fight_why.js __EVERY_BOSS_HIS_OWN_MOUTH__, BohemiaFightWhy.boss {load, ready, name, lines, win}: a page fetches
+  records/target/bb/boss_lines.json at load; pick() on a boss's own fight ('boss:<his name>', the map's word, or q.boss) says HIS OWN
+  line, never twice running (last['boss@<NAME>/them']), riding on the table's boss.men rule so the fight's bell keeps the card's words.
+  The fight page is NOT edited: the name rides in the start word (measured on the page: THE TAP's own line from his mouth; the card's
+  note kept, card {line, face} true). The shared boss.men pool speaks only for a boss with no lines.
+- HIS LINE: out of fight_reasons.json boss.men them[] (verbatim, now only THE POT's in boss_lines.json); a second plain line there for a
+  boss with none ('You came all this way to bleed on my floor, so come get it over with.'); the 'his' entry for card words-two-hw01-12
+  points at boss_lines.json / THE POT / 0; homework_01.json card 12's pull and the two WORDS tools read the new place.
+- THE WIN LINE: slices/bohemia_fight_opener.js puts 'WIN: <his win>' in the boss's own column of the card (under title and tip, 11 px
+  BohemiaCasing, no box); the boss is the speaker of his own line. The tracker (slices/bohemia_map_says_less.js, one line): the boss row's
+  data carries `win`, drawn 10 px under it. Words are boss_lines.json's 'win' (BOSSES SEVEN's table, rule 568(b)).
+- FOR BOSSES SEVEN: when the rewards land in boss_act_one.json, BohemiaFightWhy.boss.win(n) is the one place to read the live number;
+  the file's words stay the fallback. FOR PHONE ONE: the tracker's button is outside the phone (238(h)); the WIN line is on the line data.
+- RED HERE AND ON PLAIN MAIN (stashed, same hour): THE OLD WORDS SHRINK O2 (a places line), THE VOICE IS HIS WORDS V6 (sheet 09's missing
+  BOHEMIA_SIDE_QUESTS.json). THE CARD THAT OPENS A FIGHT went 6/2 once beside another page gate, 8/0 alone.
+- NEXT: (1) the live reward number on the WIN line once BOSSES SEVEN's data is in; (2) a third line per boss (WORDS may sharpen any but his).
+
+[bb Battle Brothers names a legendary place's prize in its tooltip before you walk in; the card now does the same]
+[analog horror: the tape counter runs while he talks; the WIN line under him reads like the label on a rental box]
+
 ## BOSSES SIX, 12/8/26 LATEST: A BOSS IS A FIXED FIGHT, AND THE LADDER CLIMBS (BUILD 12/8d): VAMILY RULE 599
 Record (rule 556, its own commit before the build): records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md (Battle Brothers'
 legendary places: every fight a fixed list, 1 to 47, go in or fall back; Valheim's curve: a big first step, then even steps; the crew a

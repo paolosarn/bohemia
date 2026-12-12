@@ -473,17 +473,13 @@
     "look": "boss_pot_0"
    },
    "pull": {
-    "file": "records/target/bb/fight_reasons.json",
+    "file": "records/target/bb/boss_lines.json",
     "json": [
-     "rules",
-     {
-      "find": {
-       "id": "boss.men"
-      }
-     },
-     "them",
-     1
-    ]
+     "bosses",
+     "THE POT",
+     0
+    ],
+    "moved": "BOSSES EIGHT 12/12 (VAMILY rule 623(a)): his answer is THE POT's own line now, out of the shared boss.men pool (fight_reasons.json them[1])"
    },
    "teaches": "A BOSS: the biggest mouth in the game gets the same kind of line as a road thug today; how should the top dog talk",
    "n": 12,

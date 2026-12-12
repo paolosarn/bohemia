@@ -1,0 +1,157 @@
+{
+ "tag": "before",
+ "profile": "phone_portrait",
+ "said": [
+  {
+   "n": "THE POT",
+   "shown": true,
+   "file": "before_phone_portrait_1_the_pot_card.png",
+   "state": {
+    "typed": true,
+    "line": "You came into my place to kill me, so let's see you fucking try.",
+    "rule": "boss.men",
+    "boss": null,
+    "own": false,
+    "speaker": "THE POT",
+    "win": null,
+    "fit": {
+     "wide": false,
+     "step": 0,
+     "w": 374,
+     "h": 365,
+     "room": 832,
+     "fits": true,
+     "screen": [
+      390,
+      844
+     ],
+     "small": 0,
+     "box": [
+      76,
+      305,
+      312,
+      304
+     ]
+    }
+   },
+   "winOnCard": null
+  },
+  {
+   "n": "THE POT",
+   "shown": true,
+   "file": "before_phone_portrait_1b_the_pot_card_again.png",
+   "state": {
+    "typed": true,
+    "line": "You got some beef? You better fucking shoot me before I stuff your fucking face in.",
+    "rule": "boss.men",
+    "boss": null,
+    "own": false,
+    "speaker": "THE POT",
+    "win": null,
+    "fit": {
+     "wide": false,
+     "step": 0,
+     "w": 374,
+     "h": 365,
+     "room": 832,
+     "fits": true,
+     "screen": [
+      390,
+      844
+     ],
+     "small": 0,
+     "box": [
+      256,
+      626,
+      124,
+      121
+     ]
+    }
+   },
+   "winOnCard": null
+  },
+  {
+   "n": "THE TAP",
+   "shown": true,
+   "file": "before_phone_portrait_2_the_tap_card.png",
+   "state": {
+    "typed": true,
+    "line": "You came into my place to kill me, so let's see you fucking try.",
+    "rule": "boss.men",
+    "boss": null,
+    "own": false,
+    "speaker": "THE TAP",
+    "win": null,
+    "fit": {
+     "wide": false,
+     "step": 0,
+     "w": 374,
+     "h": 388,
+     "room": 832,
+     "fits": true,
+     "screen": [
+      390,
+      844
+     ],
+     "small": 0,
+     "box": [
+      76,
+      291,
+      312,
+      323
+     ]
+    }
+   },
+   "winOnCard": null
+  },
+  {
+   "n": "THE TAP",
+   "shown": true,
+   "file": "before_phone_portrait_2b_the_tap_card_again.png",
+   "state": {
+    "typed": true,
+    "line": "You got some beef? You better fucking shoot me before I stuff your fucking face in.",
+    "rule": "boss.men",
+    "boss": null,
+    "own": false,
+    "speaker": "THE TAP",
+    "win": null,
+    "fit": {
+     "wide": false,
+     "step": 0,
+     "w": 374,
+     "h": 388,
+     "room": 832,
+     "fits": true,
+     "screen": [
+      390,
+      844
+     ],
+     "small": 0,
+     "box": [
+      76,
+      291,
+      312,
+      323
+     ]
+    }
+   },
+   "winOnCard": null
+  }
+ ],
+ "tracker": {
+  "rows": [
+   "THE POT3 MEN · A SIGN POINTS TO HIM",
+   "MAINNOTHING YET. IT COMES TO YOU"
+  ],
+  "boss": "THE POT3 MEN · A SIGN POINTS TO HIM",
+  "win": null,
+  "box": [
+   8,
+   86,
+   258,
+   70
+  ]
+ },
+ "errs": []
+}
