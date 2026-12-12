@@ -1085,3 +1085,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1052 | 'you're gonna have to combine the smiley face with the armor and health for enemies and the armor for my teammate... two or three inside of the face... this is my design' | 605 | FIGHT SCREEN | IN FLIGHT (FIGHT SCREEN THIRTEEN, opened 12/11) |
 | 1053 | 'Combine face emoticon with stamina armor and health bars please' | 605(b) | FIGHT SCREEN | IN FLIGHT (FIGHT SCREEN THIRTEEN, opened 12/11) |
 | 1054 | 'I want this gone from the camp page asap u fuck' (his screenshot of the wait strip) | 606 | CAMP, UI | LIVE (BUILD 12/11d, the camp and town rest) |
+| 1055 | 'Bro are you fucking insane' (his screenshot of the big lime face with three stripes, BUILD 12/11e) | 605(f)(g) | FIGHT SCREEN | REVERTED (BUILD 12/12a); the small plate in flight (FIGHT SCREEN FOURTEEN) |
