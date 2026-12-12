@@ -184,3 +184,19 @@ Newest first.
 - 2026-09-30 | ask 5 | GROK_05_ECONOMY_TRANSLATION_2026_09_30.md | six piles, Battle Brothers spend rates translated
 - 2026-09-30 | ask 11 / OWN | GROK_OWN_WHAT_I_FOUND_2026_09_30.md | what is missing, weak, or in conflict; newer date named
 - 2026-09-30 | ask 1 | GROK_01_THE_BEAST_TABLE_2026_09_30.md | Battle Brothers beast table, wiki-sourced
+- 2026-12-12 | ASK 58 | GROK_ASK_58_CIV5_IDEOLOGIES_TOURISM_CULTURE_2026_12_12.md | civ5 ideologies tourism culture | PASSED (warning)
+- 2026-12-12 | ASK 59 | GROK_ASK_59_CIV5_GOLD_ECONOMY_SOCIAL_POLICIES_2026_12_12.md | civ5 gold economy social policies | PASSED (warning)
+- 2026-12-12 | ASK 60 | GROK_ASK_60_CIV5_RELIGION_CITY_STATES_2026_12_12.md | civ5 religion city states | PASSED (warning)
+- 2026-12-12 | ASK 61 | GROK_ASK_61_CIV5_BUILDINGS_WONDERS_2026_12_12.md | civ5 buildings wonders | PASSED (warning)
+- 2026-12-12 | ASK 62 | GROK_ASK_62_CIV5_DIPLOMACY_ESPIONAGE_2026_12_12.md | civ5 diplomacy espionage | PASSED (warning)
+- 2026-12-12 | ASK 63 | GROK_ASK_63_CIV5_GREAT_PEOPLE_2026_12_12.md | civ5 great people | PASSED (warning)
+- 2026-12-12 | ASK 64 | GROK_ASK_64_CIV5_TERRAIN_IMPROVEMENTS_2026_12_12.md | civ5 terrain improvements | PASSED (warning)
+- 2026-12-12 | ASK 65 | GROK_ASK_65_CIV5_HAPPINESS_SPECIALISTS_2026_12_12.md | civ5 happiness specialists | PASSED (warning)
+- 2026-12-12 | ASK 66 | GROK_ASK_66_BOHEMIA_ECONOMY_SWEEP_2026_12_12.md | bohemia economy sweep | PASSED (warning)
+- 2026-12-12 | ASK 67 | GROK_ASK_67_BOHEMIA_COMBAT_FLOOR_SWEEP_2026_12_12.md | bohemia combat floor sweep | FAILED
+- 2026-12-12 | ASK 68 | GROK_ASK_68_BOHEMIA_BATTERY_BARTER_SWEEP_2026_12_12.md | bohemia battery barter sweep | PASSED (warning)
+- 2026-12-12 | ASK 69 | GROK_ASK_69_BOHEMIA_ACTS_SWEEP_2026_12_12.md | bohemia acts sweep | PASSED (warning)
+- 2026-12-12 | ASK 70 | GROK_ASK_70_BOHEMIA_AGENTS_AMBITIONS_SWEEP_2026_12_12.md | bohemia agents ambitions sweep | PASSED (warning)
+- 2026-12-12 | ASK 71 | GROK_ASK_71_BOHEMIA_DAYLOOP_SWEEP_2026_12_12.md | bohemia dayloop sweep | PASSED (warning)
+- 2026-12-12 | ASK 72 | GROK_ASK_72_BOHEMIA_DAYCYCLE_SWEEP_2026_12_12.md | bohemia daycycle sweep | PASSED (warning)
+- 2026-12-12 | ASK 73 | GROK_ASK_73_BOHEMIA_PURSE_WATER_SWEEP_2026_12_12.md | bohemia purse water sweep | PASSED (warning)
