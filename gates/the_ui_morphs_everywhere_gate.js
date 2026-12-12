@@ -154,7 +154,7 @@ function judge(rows, name, id, dir, key, label) {
     const closed = await sf.evaluate(() => !BohemiaSettlement.state.open);
     const r7 = await M(t => BohemiaMotion.log.concat(window.BohemiaPop ? BohemiaPop.log : []).filter(r => r.t0 >= t && r.id === 'sheet' && r.dir === 'in').pop() || null, t7);   /* RE-AIMED 12/12 (rule 609): the engine's row */
     ok('E7 A FINGER HOLDS A PIECE: a tap on the sheet\'s close while it still grows lands on the close, and the morph held its pose for it',
-      !!at && closed && !!r7 && r7.frozen === 1 && r7.skipped === true, (at ? 'tapped mid-grow' : 'never caught it growing') + ', the sheet ' + (closed ? 'closed' : 'stayed') + ', ' + (r7 ? (r7.frozen ? 'held' : 'not held') + ', ' + (r7.skipped ? 'landed on the tap' : 'ran out') : 'no row'));
+      !!at && closed && !!r7 && r7.frozen === 1 && r7.skipped === true, (at ? 'tapped mid-grow at ' + at.slice(0, 2).map(Math.round) : 'never caught it growing') + ', the sheet ' + (closed ? 'closed' : 'stayed') + ', the finger on ' + JSON.stringify(await M(() => window.BohemiaPop ? BohemiaPop.taps.slice(-1).map(t => t.landed + (t.onScreen ? ' (on the screen)' : '')) : [])) + ', ' + (r7 ? (r7.frozen ? 'held' : 'not held') + ', ' + (r7.skipped ? 'landed on the tap' : 'ran out') : 'no row'));
     await closeSheet(); await p.waitForTimeout(600);
     /* ---- E8 REDUCED MOTION ---- */
     await M(() => BOHEMIA_SETTINGS.setMotion(true));

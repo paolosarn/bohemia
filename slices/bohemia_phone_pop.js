@@ -116,7 +116,8 @@
     if (!D.getElementById('bpopcss')) {
       var st = D.createElement('style'); st.id = 'bpopcss';
       st.textContent = '#bpop,#bpop *{pointer-events:none!important;user-select:none!important;-webkit-user-select:none!important;box-sizing:border-box}'
-        + '#bpop .bp-b{position:fixed;transform-origin:0 0;will-change:transform;opacity:.34;background-repeat:repeat;'
+        + '#bpop .bp-w{position:fixed;transform-origin:0 0;overflow:visible;will-change:transform}'
+        + '#bpop .bp-b{position:absolute;left:0;top:0;width:100%;will-change:transform;opacity:.34;background-repeat:repeat;'
         +   'box-shadow:-2px -1px 0 rgba(255,46,36,.5),2px 1px 0 rgba(36,214,255,.42)}'
         + '#bpop .bp-p{position:fixed;transform-origin:0 0;overflow:hidden;will-change:transform,opacity;background:#0c0a08;border-radius:7px}'
         + '#bpop .bp-p canvas{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;filter:saturate(.55) contrast(1.05) brightness(.78)}'
@@ -191,24 +192,22 @@
   /* ONE quiet tracking band rolling through the screen as it moves. MEASURED (THE PHONE IS THE DOOR's L2, a building's sheet sideways):
      the first cut put the band in a see-through wrapper the size of the screen making the screen's move, and that second full-screen
      layer cost a 67 ms frame against the sheet's 17 ms with no move. Now the band is ONE small layer the width of the screen: it makes
-     the screen's own move (the same keys) and its roll is ADDED on top of it (composite 'add': the roll happens inside the moving
-     screen), so it is only ever inside the screen and nothing the size of the glass is laid for it */
+     the screen's own move (the same keys) on a carrier with no height (its layer is only the band it carries) and the band rolls inside
+     it on its own animation (both the compositor's: an ADDED roll measured spikes of 50 and 83 ms, the main thread's), so it is only
+     ever inside the screen and nothing the size of the glass is laid for it */
   function band(B, P, dir, ms, red) {
     if (red || TAKE === 'B' || !B || B.w < 8 || B.h < 8) return null;
-    var hard = TAKE === 'C', bh = Math.max(10, Math.min(46, B.h * 0.075)) * (hard ? 1.8 : 1), u = noise(), as = [], els = [];
-    var mk = function (h, extra) {
-      var b = div('bp-b', 'left:' + B.x.toFixed(1) + 'px;top:' + B.y.toFixed(1) + 'px;width:' + B.w.toFixed(1) + 'px;height:' + h.toFixed(1) + 'px;' + (extra || '') + (u ? 'background-image:url(' + u + ');background-size:64px ' + Math.max(8, h).toFixed(0) + 'px;' : 'background:rgba(214,210,198,.6);'));
-      els.push(b); return b; };
-    var roll = function (b, y0, y1, dx) {
-      try {
-        as.push(b.animate(keys(dir, B, P, false, ms).map(function (k) { var o = {}; for (var x in k) if (x !== 'opacity') o[x] = k[x]; return o; }), { duration: ms, fill: 'both' }));
-        as.push(b.animate([{ transform: 'translate(0,' + y0.toFixed(1) + 'px)' }, { transform: 'translate(' + dx + 'px,' + ((y0 + y1) / 2).toFixed(1) + 'px)', offset: .5 }, { transform: 'translate(0,' + y1.toFixed(1) + 'px)' }], { duration: ms, easing: 'linear', fill: 'both', composite: 'add' }));
-      } catch (e) {}
+    var hard = TAKE === 'C', bh = Math.max(10, Math.min(46, B.h * 0.075)) * (hard ? 1.8 : 1), u = noise(), as = [];
+    /* the carrier: the screen's width, NO height (so its layer is only what it carries), making the screen's own move */
+    var w = div('bp-w', 'left:' + B.x.toFixed(1) + 'px;top:' + B.y.toFixed(1) + 'px;width:' + B.w.toFixed(1) + 'px;height:0');
+    try { as.push(w.animate(keys(dir, B, P, false, ms).map(function (k) { var o = {}; for (var x in k) if (x !== 'opacity') o[x] = k[x]; return o; }), { duration: ms, fill: 'both' })); } catch (e) {}
+    var mk = function (h, extra, y0, y1, dx) {
+      var b = div('bp-b', 'height:' + h.toFixed(1) + 'px;' + (extra || '') + (u ? 'background-image:url(' + u + ');background-size:64px ' + Math.max(8, h).toFixed(0) + 'px;' : 'background:rgba(214,210,198,.6);'), w);
+      try { as.push(b.animate([{ transform: 'translate(0,' + y0.toFixed(1) + 'px)' }, { transform: 'translate(' + dx + 'px,' + ((y0 + y1) / 2).toFixed(1) + 'px)', offset: .5 }, { transform: 'translate(0,' + y1.toFixed(1) + 'px)' }], { duration: ms, easing: 'linear', fill: 'both' })); } catch (e) {}
     };
-    var b1 = mk(bh, hard ? 'opacity:.52;box-shadow:-4px -1px 0 rgba(255,46,36,.6),4px 1px 0 rgba(36,214,255,.55);' : '');
-    roll(b1, dir === 'in' ? -bh : B.h, dir === 'in' ? B.h : -bh, 3);
-    if (hard) { var b2 = mk(bh * 0.4, 'opacity:.3;'); roll(b2, dir === 'in' ? -bh * 2.2 : B.h + bh, dir === 'in' ? B.h - bh : -bh * 1.5, -4); }
-    return { el: els.length > 1 ? els : els[0], anims: as };
+    mk(bh, hard ? 'opacity:.52;box-shadow:-4px -1px 0 rgba(255,46,36,.6),4px 1px 0 rgba(36,214,255,.55);' : '', dir === 'in' ? -bh : B.h, dir === 'in' ? B.h : -bh, 3);
+    if (hard) mk(bh * 0.4, 'opacity:.3;', dir === 'in' ? -bh * 2.2 : B.h + bh, dir === 'in' ? B.h - bh : -bh * 1.5, -4);
+    return { el: w, anims: as };
   }
   /* a plate: the screen's stand-in when the screen is not drawn yet (open) or already gone (close): the tape's black, its picture graded
      like a worn tape, the scan lines, the place's name in the tape's letters */
@@ -258,6 +257,14 @@
       /* the pop itself (the screen, or its plate, out of or into the glass) has landed: its own time, apart from any wait for a drawing,
          read off the animation's own clock (its start on the glass plus its length: what the compositor shows, however late this page's
          own frames come) */
+      if (m.pending) {
+        var ok0 = false; try { ok0 = !!m.o.ready(); } catch (e) { ok0 = true; }
+        if (!ok0 && t - m.t0 < (m.o.waitMs || READY_MAX)) return;
+        m.pending = false; m.row.waitedReady = Math.round(t - m.t0); m.t0 = t;   /* the pop's own clock starts here; its row keeps the door's time */
+        m.plan = plan(t, IN_MIN); m.row.planned = Math.round(m.plan.ms); m.row.land = Math.round(m.plan.land); m.row.beat0 = m.plan.e;
+        try { var s0 = m.saved.opacity; if (s0 && s0[0]) m.el.style.setProperty('opacity', s0[0], s0[1]); else m.el.style.removeProperty('opacity'); delete m.mine.opacity; } catch (e) {}
+        play(m, m.el, m.B, 'in', m.docBox, downTo(m.doc, m.P)); return;
+      }
       fit(m, t);
       landed(m, t);
       if (m.waiting && m.row.popMs == null) return;   /* the plate lands before the screen locks in under it: never a jump */
@@ -334,6 +341,12 @@
     var b = restBox(el); if (!(b.w > 1) || !(b.h > 1)) { end(m, true); return null; }
     var B = upFrom(doc, b); m.B = B; m.row.box = [B.x, B.y, B.w, B.h].map(Math.round);
     var notYet = false; if (o.ready) { try { notYet = !o.ready(); } catch (e) { notYet = false; } }
+    if (notYet && o.waitFirst) {
+      /* WAIT FIRST (the fight's end: no tap to answer, and the fight's own board stays on the glass): the screen is laid unseen until it is
+         drawn, then it pops out of the phone itself, in calm frames, never during the heaviest frames of the change */
+      m.pending = true; m.row.how = 'real'; put(m, 'opacity', '0'); m.docBox = b; m.doc = doc;
+      return start(m);
+    }
     if (notYet) {
       /* the screen is laid at its place (it takes a finger) and unseen; its plate pops out of the phone on the same clock */
       m.how = m.row.how = 'plate'; m.waiting = true; put(m, 'opacity', '0');
@@ -401,6 +414,7 @@
           onScreen: LIVE.some(function (m) { try { return !!(m.el && tg && (m.el === tg || m.el.contains(tg))); } catch (x) { return false; } }) }); if (TAPS.length > 100) TAPS.splice(0, TAPS.length - 100);
         if (e.type !== 'pointerdown') { finishAll('key'); return; }
         LIVE.slice().forEach(function (m) {
+          if (m.pending) return;   /* not out yet: nothing of it is on the glass to hold */
           if (m.waiting) { m.anims.forEach(function (a) { try { a.finish(); } catch (x) {} }); m.row.tapped = 1; return; }
           if (m.dir === 'in' && !m.red) hold(m); else end(m, true);
         }); };

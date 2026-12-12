@@ -709,7 +709,7 @@
   /* a real move of a whole screen becomes the engine's open or close */
   function popReal(o) {
     var P = W.BohemiaPop, done = function (sk, row) { if (o.onLand) { try { o.onLand(sk, row); } catch (e) {} } };
-    if (o.dir !== 'out') return P.open({ id: o.id, el: o.el, ready: o.ready, waitMs: o.waitMs, onEnd: done });
+    if (o.dir !== 'out') return P.open({ id: o.id, el: o.el, ready: o.ready, waitMs: o.waitMs, waitFirst: o.id === 'spoils', onEnd: done });   /* the fight's end waits on the board for its page, then pops (no tap to answer) */
     var w = null, mv = P.close({ id: o.id, el: o.el, held: true, keep: o.keep, onEnd: function (sk, row) { try { if (w && w.cancel) w.cancel(); } catch (e) {} done(sk, row); } });
     if (mv && o.with) { try { w = o.with({ holds: [0, 0, 0], ts: 0, t1: (mv.plan && mv.plan.ms) || 250 }); } catch (e) {} }
     if (!mv) done(true, null);

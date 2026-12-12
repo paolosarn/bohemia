@@ -146,3 +146,22 @@ Before: 556 to 1,102 ms, every one over the half second.
 
 THE GATE: EVERY SCREEN POPS OUT OF THE PHONE, 21 passed, 0 failed, both planted fails caught (the engine off; a clock three times as
 long). Pictures: records/transitions_one_12_12/ (each move slowed 16 times for the camera only).
+
+## 5. THE SECOND PASS, AFTER THE OLDER GATES SPOKE (the same build, BUILD 12/12e after the rebase)
+
+The older motion gates, re-aimed to rule 609, found four real things; each fixed at its root and measured:
+- A FULL-GLASS SCREEN JUMPED: the shop's sheet (89% of the glass) moved 55% of the glass in one drawn frame on the fast-out curve. The pop
+  now grows by EVEN SHARES OF THE GLASS (the box that covers 27%, 53%, 78% of the way in area, then the 2% over, then rest).
+- THE FIRST FRAME: laying the screen's own layer costs the first frame of any move. The screen now WAKES IN THE PHONE'S GLASS for 45 ms
+  (two or three frames: Disney's anticipation, and the 'physical' in the research) and that frame falls there, never in the travel.
+- THE BAND'S COST, measured five opens a way on a building's sheet: a full-screen see-through wrapper 67 ms; an added roll on the band
+  itself 33 to 83 ms (it runs on the page's thread); a carrier with NO height making the screen's move with the band rolling inside it,
+  both on the compositor: 17 to 50, median 33, the same as no move at all (17 to 33, median 33) and as the old layer (33 to 50).
+- THE FIGHT'S END: its loot page draws while the fight's heaviest frames run; a plate popped then moved 60% of the glass in one drawn
+  frame. The end screen (no tap to answer, the fight's own board still on the glass) now WAITS FIRST for its page, then pops out of the
+  phone in calm frames.
+- A HELD POSE: sideways, the settings card swallows the click under a finger, so the pose held until 350 ms after the lift; it now lets
+  go 60 ms after the lift when no click comes.
+THE VOTE CARD transitions-one-the-pop-12-12 (rule 580, his look): A the quiet band (worn), B clean (the glass ticks, no band), C the tape
+rolls harder (a thick band and a second, the colour further off). BohemiaPop.take('A'|'B'|'C'), kept on the phone. The picture:
+records/target/transitions_one_12_12/THE_POP_THREE_TAKES.webp.
