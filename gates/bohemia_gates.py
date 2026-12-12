@@ -11250,6 +11250,16 @@ GATES = [
      "conversion at that rounding, per its stretch of time, the old unit once at most and only for the man whose trade it was, a face, "
      "never the player (P4); the region generator and the visits writer write the same words (P5); six plants caught (P6); on the demo, a "
      "phone upright, the dam, Clark Station and Lenzie Station opened off the map say it in batteries (P7). A browser, about a minute", False),
+    ('EVERY SCREEN POPS OUT OF THE PHONE', ['node', 'gates/every_screen_pops_out_of_the_phone_gate.js'],
+     "TRANSITIONS ONE gate, 12/12, VAMILY rule 609 (ask row 1063; PAOLO 12/12: 'when you're doing transitions in and out of one thing to "
+     "another, when in doubt, you can always start the transition from the phone screen and pop it out'). ONE ENGINE (slices/bohemia_phone_pop.js, "
+     "loaded before the motion layer, carried by the demo's cut) (S1); every screen door goes through it: the town's open and LEAVE, the camp, "
+     "the crew screen in and out (the crew door's own close), the settings, a building's sheet and the end screen; no old grow or shrink of a "
+     "screen plays first (S2); the clock: a 450 ms ceiling, the music's grid (S3). ON THE DEMO, upright and sideways, real taps: the settings, "
+     "the crew screen, a building's sheet (the hall), a town's LEAVE and open, the camp: each ONE row of the engine's record from the phone's "
+     "glass, on the glass in under 500 ms by the animation's own clock, on the music's grid unless cut to the ceiling, no old move of the same "
+     "screen (L1 to L4); a finger on a card mid-pop lands on it and finishes the pop in that frame (L5); one tracking band while it runs, none "
+     "after (L6); nothing thrown. PLANTED (--plant): the engine off, a slow clock: both turned away. A browser, about three minutes", True),
     ('THE VOICE HOLDS', ['python3', 'gates/the_voice_holds_gate.py'],
      "WORDS THREE gate, 11/20, VAMILY rules 454(a)(d), 455, 461 (ask rows 628, 637, 643; PAOLO 11/17: 'don't do anything to fix it yet'). "
      "The gate that will hold the game to THE VOICE the day he says go, BUILT AND ASLEEP: it rewrites nothing and opens nothing. A mouth "

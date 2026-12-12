@@ -89,7 +89,7 @@ async function walk(page, profile, plant) {
       !c0.on && c0.display !== 'none' && c0.top && c0.vis === 'hidden' && c0.cv === 'hidden' && !c0.seen && !c0.hit && !c0.focus);
     /* S2 the first open, by a finger on the phone's SETTINGS */
     await P.evaluate(() => { window.__setMut = 0; window.__setMo = new MutationObserver(l => l.forEach(m => { if (m.type === 'childList' || m.type === 'characterData') window.__setMut++; })); window.__setMo.observe(document.getElementById('setcard'), { childList: true, characterData: true, subtree: true });
-      window.__setPops = BohemiaPops.log.length; window.__setMotion = BohemiaMotion.log.length; });
+      window.__setPops = BohemiaPops.log.length; window.__setMotion = BohemiaMotion.log.length; window.__setPopT = performance.timeOrigin + performance.now(); });
     const app = await phoneEl(P, '.app[data-app=settings]');
     const tapped = await tap(P, app);
     await P.waitForTimeout(1600);
@@ -125,7 +125,10 @@ async function walk(page, profile, plant) {
     if (main && scr0 === 'town' && s6 && s6.sf) { const n = (await s6.sf.evaluate(() => window.__TOWN_DRAWN | 0)) - s6.b;
       if (!plant) ok('S6 ' + tag + ' THE TOWN DRAWS AGAIN AFTER: ' + n + ' pictures in the 1.6 s after BACK', n >= 5); }
     /* S3 one grow */
-    const grew = await P.evaluate(() => ({ pops: BohemiaPops.log.slice(window.__setPops).filter(r => r.id === 'settings').map(r => r.ev), motion: BohemiaMotion.log.slice(window.__setMotion).filter(r => r.id === 'settings').map(r => r.dir) }));
+    /* RE-AIMED 12/12 by TRANSITIONS ONE (VAMILY rule 609): MOTION's settings door hands the card to the one engine (slices/bohemia_phone_pop.js),
+       so its one move in and one out are the engine's rows, counted as MOTION's door's; still none of the pop layer's */
+    const grew = await P.evaluate(() => ({ pops: BohemiaPops.log.slice(window.__setPops).filter(r => r.id === 'settings').map(r => r.ev), motion: BohemiaMotion.log.slice(window.__setMotion).filter(r => r.id === 'settings').map(r => r.dir)
+      .concat(window.BohemiaPop ? BohemiaPop.log.filter(r => r.id === 'settings' && r.t0 >= (window.__setPopT || 0)).map(r => r.dir) : []) }));
     ok('S3 ' + tag + ' ONE GROW: MOTION ' + JSON.stringify(grew.motion) + ', the pop layer ' + JSON.stringify(grew.pops), grew.pops.length === 0 && grew.motion.join(',') === 'in,out');
     /* S7 the round's words go with the phone (demo upright, in a town) */
     if (main && !plant && scr0 === 'town') {

@@ -55,9 +55,17 @@ function pieceMoves(row, key) {
   const good = p.big <= STEP && p.mid >= need;
   return { good, why: pct(p.from) + ' > ' + pct(p.to) + ' of the glass, biggest step in one drawn frame ' + pct(p.big) + ', ' + p.mid + ' frames between', p };
 }
-function morphRow(row, id, dir) { return (row && row.morphs || []).find(r => r.id === id && r.how === 'real' && (!dir || r.dir === dir)) || null; }
-function inBudget(r) { return !!r && !r.reduced && r.planned >= 230 && r.planned <= 1020 && (r.poses || r.holds) >= 4 && r.gaps === 0; }
-function says(r) { return r ? r.id + ' ' + r.dir + ', ' + r.planned + ' ms, ' + (r.poses || r.holds) + ' poses, biggest pose step ' + pct(r.step) + (r.waitedReady ? ', waited ' + r.waitedReady + ' ms for its page' : '') + (r.frozen ? ', held for a finger' : '') : 'no morph logged'; }
+/* RE-AIMED 12/12 by TRANSITIONS ONE (VAMILY rule 609, Paolo 12/12: '...start the transition from the phone screen and pop it out'; 609(a):
+   every screen opens out of the cracked iPhone and closes back into it, on the beat, under half a second): a whole screen (a building's
+   sheet, the settings, the end screen, the town, the camp, the crew screen) is the one engine's pop (slices/bohemia_phone_pop.js), drawn
+   every frame on the compositor, out of the phone and back, under 500 ms on the glass; its row (engine: true, from the recorder) is held
+   to THAT, never to this layer's 230 to 1,020 ms on held poses. A piece (the weapon card, the man strip, a page turned) is this layer's as
+   before. The drawn-frame verdict (STEP, three frames between) holds for both. */
+function morphRow(row, id, dir) { return (row && row.morphs || []).find(r => r.id === id && (r.how === 'real' || r.engine) && (!dir || r.dir === dir)) || null; }
+function inBudget(r) { if (r && r.engine) return !r.reduced && r.from === 'phone' && r.popMs != null && r.popMs < 500 && r.gaps === 0;
+  return !!r && !r.reduced && r.planned >= 230 && r.planned <= 1020 && (r.poses || r.holds) >= 4 && r.gaps === 0; }
+function says(r) { if (r && r.engine) return r.id + ' ' + r.dir + ', out of the phone at ' + r.at + ', ' + r.popMs + ' ms on the glass (planned ' + r.planned + ')' + (r.waitedReady ? ', then its page ' + r.waitedReady + ' ms' : '') + (r.frozen ? ', held for a finger' : '');
+  return r ? r.id + ' ' + r.dir + ', ' + r.planned + ' ms, ' + (r.poses || r.holds) + ' poses, biggest pose step ' + pct(r.step) + (r.waitedReady ? ', waited ' + r.waitedReady + ' ms for its page' : '') + (r.frozen ? ', held for a finger' : '') : 'no morph logged'; }
 function oneChange(rows, name) { return rows.find(r => r.name === name) || null; }
 function judge(rows, name, id, dir, key, label) {
   const row = oneChange(rows, name);
@@ -131,14 +139,14 @@ function judge(rows, name, id, dir, key, label) {
     const tapWhere = async (k) => { const w = await sf.evaluate(k => BohemiaSettlement.where(k), k); if (!w) return false; await S.tap(sbox[0] + w.x, sbox[1] + w.y); return true; };
     const closeSheet = async () => { await sf.evaluate(() => { const c = document.getElementById('close'); if (BohemiaSettlement.state.open && c) c.click(); }); await p.waitForTimeout(900); };
     /* ---- E7 A FINGER HOLDS A PIECE ---- */
-    await M(() => BohemiaMotion.slowly(4));
+    await M(() => { BohemiaMotion.slowly(4); if (window.BohemiaPop) BohemiaPop.slowly(4); });
     const t7 = await M(() => performance.timeOrigin + performance.now());
     await tapWhere('board');
     let at = null; for (let i = 0; i < 30 && !at; i++) { await p.waitForTimeout(60); at = await sf.evaluate(() => { const c = document.getElementById('close'), sh = document.getElementById('sheet'); if (!c || !sh || !sh.getAnimations || !sh.getAnimations().length) return null; const a = sh.getAnimations()[0]; if (!a || a.playState !== 'running' || (a.currentTime || 0) < 120) return null; const r = c.getBoundingClientRect(); return r.width >= 20 ? [r.x + r.width / 2, r.y + r.height / 2] : null; }); }   /* a pose big enough for a finger (a 9 px close could change pose under the tap) */
     if (at) await S.tap(sbox[0] + at[0], sbox[1] + at[1]);
-    await p.waitForTimeout(800); await M(() => BohemiaMotion.slowly(1));
+    await p.waitForTimeout(800); await M(() => { BohemiaMotion.slowly(1); if (window.BohemiaPop) BohemiaPop.slowly(1); });
     const closed = await sf.evaluate(() => !BohemiaSettlement.state.open);
-    const r7 = await M(t => BohemiaMotion.log.filter(r => r.t0 >= t && r.id === 'sheet' && r.dir === 'in').pop() || null, t7);
+    const r7 = await M(t => BohemiaMotion.log.concat(window.BohemiaPop ? BohemiaPop.log : []).filter(r => r.t0 >= t && r.id === 'sheet' && r.dir === 'in').pop() || null, t7);   /* RE-AIMED 12/12 (rule 609): the engine's row */
     ok('E7 A FINGER HOLDS A PIECE: a tap on the sheet\'s close while it still grows lands on the close, and the morph held its pose for it',
       !!at && closed && !!r7 && r7.frozen === 1 && r7.skipped === true, (at ? 'tapped mid-grow' : 'never caught it growing') + ', the sheet ' + (closed ? 'closed' : 'stayed') + ', ' + (r7 ? (r7.frozen ? 'held' : 'not held') + ', ' + (r7.skipped ? 'landed on the tap' : 'ran out') : 'no row'));
     await closeSheet(); await p.waitForTimeout(600);
@@ -146,7 +154,7 @@ function judge(rows, name, id, dir, key, label) {
     await M(() => BOHEMIA_SETTINGS.setMotion(true));
     const t8 = await M(() => performance.timeOrigin + performance.now());
     await tapWhere('board'); await p.waitForTimeout(900);
-    const r8 = await M(t => BohemiaMotion.log.filter(r => r.t0 >= t && r.id === 'sheet' && r.dir === 'in').pop() || null, t8);
+    const r8 = await M(t => BohemiaMotion.log.concat(window.BohemiaPop ? BohemiaPop.log : []).filter(r => r.t0 >= t && r.id === 'sheet' && r.dir === 'in').pop() || null, t8);   /* RE-AIMED 12/12 (rule 609): the engine's row */
     ok('E8 REDUCED MOTION: a sheet opens as a fade in place, 250 ms or less', !!r8 && r8.reduced && r8.planned <= 250, r8 ? (r8.reduced ? 'a fade, ' : 'travelled, ') + r8.planned + ' ms' : 'no row');
     await closeSheet(); await M(() => BOHEMIA_SETTINGS.setMotion(false)); await p.waitForTimeout(600);
     /* ---- P1 THE PLANTED FAILS: the old way, the same check ---- */

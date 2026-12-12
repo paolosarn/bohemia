@@ -15,6 +15,17 @@
      motion layer's own shrink stands down for a door that folded itself (data-bm-folded). Reduced motion: a two-hold fade */
   function close() {
     if (!cur) return; var w = cur.wrap; window.removeEventListener('message', cur.on); cur = null;
+    /* __EVERY_SCREEN_POPS_OUT_OF_THE_PHONE__ (TRANSITIONS ONE 12/12/26, VAMILY rule 609): DONE puts the company screen back INTO the
+       phone's glass through the one engine (slices/bohemia_phone_pop.js), on the music's eighth, under half a second, the tape's band
+       rolling up through it; the six-hold fold below is the way only when the engine is not on the page */
+    try {
+      var BP = null; try { BP = (window.top && window.top.BohemiaPop) || window.BohemiaPop; } catch (e) { BP = window.BohemiaPop; }
+      if (BP && BP.close && (!BP.on || BP.on())) {
+        w.setAttribute('data-bm-folded', '1'); w.style.pointerEvents = 'none';
+        var bye = function () { try { w.remove(); } catch (e) {} };
+        if (BP.close({ id: 'crew', el: w, held: true, onEnd: bye })) { setTimeout(bye, 1500); return; }
+      }
+    } catch (e) {}
     try {
       var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, right = true;
       try { var R = window.BOH_PHONE_RECT && BOH_PHONE_RECT(); if (R && R.side) right = R.side !== 'left'; } catch (e) {}

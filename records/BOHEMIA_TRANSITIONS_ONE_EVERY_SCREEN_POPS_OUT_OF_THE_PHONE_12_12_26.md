@@ -76,9 +76,12 @@ WHAT HE SEES, tap by tap:
    cyan the other by a pixel or two), and is gone when it lands. Quiet: no flashing, no colour inversion, no shake of the world.
 4. It LANDS ON THE MUSIC'S EIGHTH (120 BPM: an eighth is 250 ms): the first heard eighth at least 160 ms after the tap, never later
    than 450 ms. Under half a second every time, on the beat every time.
-5. A TAP NEVER WAITS: the real screen is at its real place from the first frame, so a tap during the pop lands on it; the same tap
-   finishes the pop in that frame (the stop cord) and goes through. Closing, the screen going away takes no finger; what is under it
-   is live at once.
+5. A TAP NEVER WAITS: the real screen is live from its first frame (it is the screen itself moving, never a picture of it), so a tap
+   during the pop lands on what is drawn under the finger, the moving screen where it is drawn; the same tap finishes the pop in that
+   frame (the stop cord) and goes through. Closing, the screen going away takes no finger; what is under it is live at once.
+   (CORRECTED while building, measured: the first draft said 'at its real place from the first frame'. A browser reads a moving screen
+   where it is DRAWN, not where it will land, so a tap aimed at where it will be but is not yet drawn lands on what is drawn there.
+   That is what you see is what you tap, and the gate checks exactly that.)
 6. CLOSING goes back the way it came: it shrinks into the phone's glass on an accelerating curve, fading over its last third, the band
    rolls up through it, and the phone's glass takes the tick as it lands. A little shorter than the open (NN/g: exits shorter).
 7. A SCREEN THAT IS NOT DRAWN YET (the town draws itself in about 0.7 s on this box, more on a phone): the pop does not wait for it.
@@ -106,3 +109,40 @@ beat's eighth, and a tap during an open lands; planted fails for a door that byp
 
 [bb Battle Brothers: the town is a fade and a painted window; the move is never a wait, a hundred visits never feel like a hundred]
 [analog horror: the tape loses its tracking for a quarter second every time the picture changes, and finds it again]
+
+## 4. WHAT WAS BUILT, AND WHAT IT MEASURES (BUILD 12/12b - EVERY SCREEN POPS OUT OF THE PHONE)
+
+THE ENGINE: slices/bohemia_phone_pop.js (BohemiaPop). THE DOORS: slices/bohemia_motion.js __EVERY_SCREEN_POPS_OUT_OF_THE_PHONE__ (popOr
+for the town, the camp, the crew screen; LEAVE through BohemiaPop.close; realMorph hands the settings, a building's sheet and the end
+screen to popReal), engine/bohemia_crew_door.js close() (DONE through the engine). The fight's door carries BohemiaPop.tape().
+
+CHANGED FROM THE DESIGN WHILE BUILDING, each measured:
+- THE GRID: an eighth (250 ms) made a pop land 160 to 410 ms after it started, and a screen's own work before its first frame (100 to
+  290 ms here) pushed the unlucky ones past half a second (the town 464, LEAVE 516). It lands on the music's SIXTEENTH (125 ms): 160 to
+  285 ms of motion, still the music's grid. And a move whose first frame came late is shortened on that first frame so it still lands
+  by 450 ms (at its first frame its progress is nothing, so nothing jumps).
+- THE CLOCK THAT SAYS IT LANDED: the page's own frames come late while a screen works (the crew screen's 159 ms frame, the way home's
+  567 ms), so 'when this page next drew' over-counted. The time is read off the animation's own start (startTime, set by the frame
+  that drew it) plus its length: what the compositor shows. The end screen's way back read 709 to 939 ms the first way and 357 ms
+  the honest way; 202 ms of that is LEAVE's own work before the first frame.
+- THE PLATE NEVER JUMPS: a town that finished drawing mid-pop made the plate jump to its end (the camp's 129 ms 'pop'); the real screen
+  now locks in only after the plate has landed.
+- A FINGER: the first cut finished a pop on any touch. With a mouse a click needs the press and the lift on the same button, and the
+  lift came after the screen had jumped to its place: the screen now holds its pose under a finger until the tap is through (the old
+  layer's own rule, kept), then lands. A tap lands on what is DRAWN under the finger (section 3, point 5, corrected).
+- A PHONE STEPPED OFF THE GLASS: a building's sheet slides the phone down out of the way, and the sheet went back into a phone below
+  the glass (at y 1011 of 844). A phone whose centre is off the glass is replaced by its own spot.
+
+THE NUMBERS (on the glass by the animation's own clock; this box at full speed; upright and sideways; the gate's own rows):
+| the move | in | out |
+|----------|----|-----|
+| the settings | 222 to 322 ms | 173 to 278 ms |
+| the crew screen (stats, inventory, perks) | 232 to 303 ms | 197 to 285 ms |
+| a building's sheet (the hall: hire; the smith, the board alike) | 325 to 357 ms | 189 to 221 ms |
+| a town | 220 to 290 ms (then the town draws itself: 537 to 1,136 ms more, under its plate) | 262 to 365 ms (LEAVE) |
+| the camp | 296 to 448 ms (then its drawing 334 to 464) | the same door as LEAVE |
+| the fight's end screen | 357 to 450 ms (then its page 1,249 to 2,007) | 357 ms (the old way 1,466) |
+Before: 556 to 1,102 ms, every one over the half second.
+
+THE GATE: EVERY SCREEN POPS OUT OF THE PHONE, 21 passed, 0 failed, both planted fails caught (the engine off; a clock three times as
+long). Pictures: records/transitions_one_12_12/ (each move slowed 16 times for the camera only).

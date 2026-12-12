@@ -84,7 +84,7 @@ async function measure(opts) {
   const rec = await recorder(p);
   const M = (fn, a) => p.evaluate(fn, a);
   const now = () => M(() => performance.timeOrigin + performance.now());
-  const idle = async (ms) => { for (let i = 0; i < (ms || 6000) / 100; i++) { if (!(await M(() => !!window.BohemiaMotion && BohemiaMotion.busy()))) return true; await p.waitForTimeout(100); } return false; };
+  const idle = async (ms) => { for (let i = 0; i < (ms || 6000) / 100; i++) { if (!(await M(() => (!!window.BohemiaMotion && BohemiaMotion.busy()) || (!!window.BohemiaPop && BohemiaPop.busy())))) return true; await p.waitForTimeout(100); } return false; };
   const rows = [];
   const log = (s) => { if (!opts.quiet) console.log(s); };
   /* one change: start the recorder, press, wait for it to settle, keep its numbers */
@@ -100,6 +100,11 @@ async function measure(opts) {
     const keys = [...new Set(samples.flatMap(r => Object.keys(r).filter(k => k !== 't')))];
     const pieces = {}; for (const k of keys) { const ps = pieceSteps(samples, k); if (ps && ps.moved >= 0.03) pieces[k] = ps; }
     const m3 = await M(t0 => (window.BohemiaMotion && BohemiaMotion.log ? BohemiaMotion.log.filter(r => r.t0 >= t0 - 5).map(r => ({ id: r.id, how: r.how, dir: r.dir, kind: r.kind, planned: r.planned, holds: r.holds, poses: r.poses, step: r.step, gaps: r.gaps, skipped: r.skipped, reduced: r.reduced, why: r.why, waitedReady: r.waitedReady, whyNot: r.whyNot, stall: r.stall, frozen: r.frozen, cover: r.cover })) : []), t0);
+    /* RE-AIMED 12/12 by TRANSITIONS ONE (VAMILY rule 609): a whole screen (the town, the camp, the crew screen, the settings, a building's
+       sheet, the end screen) is the one engine's pop out of the phone (slices/bohemia_phone_pop.js), its row read here in this record's
+       shape: the town, the camp and the crew screen as the grow and shrink they were, the rest as the real move; engine: true */
+    const popRows = await M(t0 => (window.BohemiaPop ? BohemiaPop.log.filter(r => r.t0 >= t0 - 5 && r.dir !== 'tape') : []).map(r => ({ id: r.id, how: /^(town|camp|crew)$/.test(r.id) ? (r.dir === 'in' ? 'grow' : 'shrink') : 'real', dir: r.dir, kind: 'mode', planned: r.planned, popMs: r.popMs, from: r.from, at: r.at, gaps: 0, skipped: r.skipped, reduced: r.reduced, waitedReady: r.waitedReady, stall: r.stall, frozen: r.frozen, started: r.started, t0: r.t0, t1: r.t1, engine: true })), t0);
+    m3.push.apply(m3, popRows);
     const at = frames.findIndex(f => f.t >= t0);
     const fs0 = at > 0 ? frames.slice(at - 1) : frames;
     const st = fs0.length > 1 ? await steps(cmp, fs0) : { steps: [], glass: 0 };
@@ -108,6 +113,7 @@ async function measure(opts) {
     /* the frames WHILE the new morphs play (from their first calm frame to their landing): the owner's own work at the tap, before a
        morph starts, is the owner's (the board's plans, measured once at 233 ms), never the morph's */
     const realRows = await M(t0 => (window.BohemiaMotion ? BohemiaMotion.log.filter(r => r.t0 >= t0 - 5 && r.how === 'real' && r.t1) : []).map(r => ({ a: r.t0 + (r.stall || 0), b: r.t1 })), t0);
+    popRows.filter(r => r.t1).forEach(r => realRows.push({ a: r.t0 + (r.started || 0), b: r.t1 }));   /* TRANSITIONS ONE 12/12: the engine's pops too */
     const TO = await M(() => performance.timeOrigin);
     let inMorph = null;
     if (realRows.length) { const a = Math.min(...realRows.map(r => r.a)) - TO, b = Math.max(...realRows.map(r => r.b)) - TO, f = ft.filter(t => t >= a && t <= b), g = [];

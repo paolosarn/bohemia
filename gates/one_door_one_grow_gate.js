@@ -27,14 +27,17 @@ const RUNS = [['demo', 'phone_portrait'], ['demo', 'phone_landscape'], ['alpha',
 const ONE = async (a) => {   /* in the shell: open and close the loot screen once, and count who moved it */
   const row = BohemiaPops.POPS.find(x => x.id === 'end screen'); if (a.plant) row.door = null;
   window.__MOTION_THREE_OFF = !!a.off;
-  const p0 = BohemiaPops.log.length, m0 = (BohemiaMotion.log || []).length;
+  /* RE-AIMED 12/12 by TRANSITIONS ONE (VAMILY rule 609): MOTION's door hands the whole screen to the one engine (slices/bohemia_phone_pop.js),
+     so its one move in and out is the engine's row; counted as MOTION's door's (it is its door that hands it over) */
+  const p0 = BohemiaPops.log.length, m0 = (BohemiaMotion.log || []).length, b0 = window.BohemiaPop ? BohemiaPop.log.length : 0;
+  const eng = () => window.BohemiaPop ? BohemiaPop.log.slice(b0).filter(x => x.id === 'spoils') : [];
   SPOILS.d = { victory: true, won: true, kills: 0, enemies: [], crew: [] }; spoilsOpen();
   await new Promise(r => setTimeout(r, 3500));
   const P = BohemiaPops.log.slice(p0).filter(x => x.id === 'end screen'), Mi = (BohemiaMotion.log || []).slice(m0).filter(x => x.id === 'spoils');
-  const out = { popIn: P.filter(x => x.ev === 'in').length, motionIn: Mi.filter(x => x.dir !== 'out').length };
+  const out = { popIn: P.filter(x => x.ev === 'in').length, motionIn: Mi.filter(x => x.dir !== 'out').length + eng().filter(x => x.dir === 'in').length };
   SPOILS.d = null; spoilsClose(); await new Promise(r => setTimeout(r, 1500));
   const P2 = BohemiaPops.log.slice(p0).filter(x => x.id === 'end screen'), M2 = (BohemiaMotion.log || []).slice(m0).filter(x => x.id === 'spoils');
-  out.popOut = P2.filter(x => x.ev === 'out').length; out.motionOut = M2.filter(x => x.dir === 'out').length; out.gone = !document.getElementById('spoilsdoor');
+  out.popOut = P2.filter(x => x.ev === 'out').length; out.motionOut = M2.filter(x => x.dir === 'out').length + eng().filter(x => x.dir === 'out').length; out.gone = !document.getElementById('spoilsdoor');
   window.__MOTION_THREE_OFF = false;
   return out;
 };

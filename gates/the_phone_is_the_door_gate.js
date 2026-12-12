@@ -47,8 +47,11 @@ const SELS = ROWS.map(r => r.sel).concat(Object.keys(DOORS));
   ok('S1 THE SWEEP: the town\'s arrival card opens from the phone and the scavenge from its own thing, the lot (arrival card:' + rowOf('arrival card').from + ', scavenge:' + rowOf('scavenge').from + ' with its place)',
     rowOf('arrival card').from === 'phone' && rowOf('arrival card').sel === '#arrive' && rowOf('scavenge').from === 'world' && /#scavcover/.test(rowOf('scavenge').sel || '') && /#scavgame/.test(rowOf('scavenge').sel || '') && /id: 'scavenge'[^\n]*at: function \(w\)[^\n]*where\('lot'\)/.test(SRC));
   const motionSrc = fs.readFileSync(path.join(ROOT, 'slices/bohemia_motion.js'), 'utf8');
-  ok('S2 MOTION\'s doors keep their things: the town from its place (townSpot), the camp from its (campSpot), the crew screen from its button on the phone (crewButton)',
-    /grow\(\{ id: 'town'[^\n]*from: sp \? sp\.top/.test(motionSrc) && /grow\(\{ id: 'camp'[^\n]*from: from/.test(motionSrc) && /var from = crewButton\(\)/.test(motionSrc));
+  /* RE-AIMED 12/12 by TRANSITIONS ONE (VAMILY rule 609, newest wins over 448(a) for whole screens: 'every screen opens out of the cracked
+     iPhone and closes back into it'): the town, the camp, the crew screen, the settings, a building's sheet and the end screen are the one
+     engine's (slices/bohemia_phone_pop.js), out of the phone's glass; the fight keeps its zoom into the ground (his 11/4, rule 420(b)) */
+  ok('S2 THE SCREENS ARE THE ONE ENGINE\'S, OUT OF THE PHONE (rule 609): the town, the camp and the crew screen (popOr), the settings, a building\'s sheet and the end screen (POP_SCREENS)',
+    /popOr\(\{ id: 'town'/.test(motionSrc) && /popOr\(\{ id: 'camp'/.test(motionSrc) && /popOr\(\{ id: 'crew'/.test(motionSrc) && /var POP_SCREENS = \{ settings: 1, sheet: 1, spoils: 1 \}/.test(motionSrc));
 
   for (const prof of ['phone_portrait', 'phone_landscape']) {
     let d; try { d = await open({ profile: prof, door: 120000, engage: true }); } catch (e) { ok(prof + ' the demo opened', false, e.message); continue; }
@@ -72,7 +75,9 @@ const SELS = ROWS.map(r => r.sel).concat(Object.keys(DOORS));
       const sb = await P.evaluate(() => { const b = [...document.querySelectorAll('#bohphone [data-app=settings]')].find(x => x.getBoundingClientRect().width > 3); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
       const near = (r, c, tol) => !!(r && r.at && c && Math.abs(r.at[0] - c[0]) <= tol && Math.abs(r.at[1] - c[1]) <= tol);
       let n0 = await nlog(); const m00 = await P.evaluate(() => (BohemiaMotion.log || []).length); await meter(); if (sb) await P.touchscreen.tap(sb.x, sb.y); await P.waitForTimeout(900); const gap1 = await worst(); await watch();
-      const mlog = () => P.evaluate(() => (BohemiaMotion.log || []).length), mrows = (n) => P.evaluate(n => (BohemiaMotion.log || []).slice(n), n);
+      /* RE-AIMED 12/12 (rule 609): a whole screen's move is the one engine's row, read here in this gate's shape */
+      const mlog = () => P.evaluate(() => { window.__pdT = performance.timeOrigin + performance.now(); return (BohemiaMotion.log || []).length; }),
+        mrows = (n) => P.evaluate(n => (BohemiaMotion.log || []).slice(n).concat(window.BohemiaPop ? BohemiaPop.log.filter(r => r.t0 >= (window.__pdT || 0) && r.dir !== 'tape').map(r => ({ id: r.id, how: 'real', dir: r.dir, at: r.at, ms: r.popMs, engine: true })) : []), n);
       const inPhone = (at) => !!(at && ph && at[0] >= ph.box[0] - 2 && at[0] <= ph.box[0] + ph.box[2] + 2 && at[1] >= ph.box[1] - 2 && at[1] <= ph.box[1] + ph.box[3] + 2);
       /* every move of the settings (the house's pop-up layer on its card, MOTION's on the whole of it: either may run first) starts on
          the phone (the pop-up layer at the phone's centre; MOTION at the phone's own SETTINGS), none anywhere else */
@@ -135,11 +140,12 @@ const SELS = ROWS.map(r => r.sel).concat(Object.keys(DOORS));
             if (await sheetOn()) g.push(await worst()); await sf.evaluate(() => { const c = document.getElementById('close'); if (c) c.click(); }); await P.waitForTimeout(900); } g.sort((a, b) => a - b); return g; };
         const gOn = await opens(); await P.evaluate(() => { window.__MOTION_THREE_OFF = true; }); const gOff = await opens(); await P.evaluate(() => { window.__MOTION_THREE_OFF = false; });
         const mid = g => g.length ? g[Math.floor(g.length / 2)] : 999, gap0 = mid(gOff); gap2 = mid(gOn.concat([gap2]).sort((a, b) => a - b));
-        const nearT = (r) => !!(r && r.at && Math.abs(r.at[0] - tap[0]) <= 70 && Math.abs(r.at[1] - tap[1]) <= 70);
+        /* RE-AIMED 12/12 (rule 609): a building's sheet is a screen: it comes out of the phone's glass and goes back into it */
+        const nearT = (r) => !!(r && r.engine && inPhone(r.at));
         l2 = nearT(inB) && nearT(outB) && gap2 <= Math.max(50, gap0 + 17);
-        why2 = k + ' tapped at ' + tap.map(Math.round) + '; the sheet came from ' + (inB && inB.at) + ' (' + (inB && inB.ms) + ' ms) and went back to ' + (outB && outB.at) + '; the worst frame ' + gap2 + ' ms in the middle of four opens (the same sheet with its move off ' + gap0 + ' ms)';
+        why2 = k + ' tapped at ' + tap.map(Math.round) + '; the sheet came out of ' + (inB && inB.at) + ' (' + (inB && inB.ms) + ' ms) and went back to ' + (outB && outB.at) + ', the phone ' + (ph && ph.box) + '; the worst frame ' + gap2 + ' ms in the middle of four opens (the same sheet with its move off ' + gap0 + ' ms)';
       }
-      ok(prof + ' L2 A BUILDING\'S SHEET grows out of the building he tapped and goes back into it, no slide from an edge (' + why2 + ')', l2);
+      ok(prof + ' L2 A BUILDING\'S SHEET comes out of the phone and goes back into it (rule 609), no slide from an edge (' + why2 + ')', l2);
       /* L6 the scavenge: the lot's sheet, 'Search the lot' under a real thumb, the cover out of the lot; its end is the page's own (scavGone) */
       if (sf) { let why6 = 'no lot', l6 = false; try {
         const fb6 = await (await sf.frameElement()).boundingBox();
@@ -174,11 +180,11 @@ const SELS = ROWS.map(r => r.sel).concat(Object.keys(DOORS));
       } catch (e) { ok(prof + ' L6 the scavenge leg ran', false, e && e.message); } }
       /* L3 the crew screen */
       const cb = await P.evaluate(() => { const b = [...document.querySelectorAll('#bohphone [data-app=crew]')].find(x => x.getBoundingClientRect().width > 3); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
-      const m0 = await P.evaluate(() => (BohemiaMotion.log || []).length);
+      const m0 = await P.evaluate(() => { window.__crewT = performance.timeOrigin + performance.now(); return (BohemiaMotion.log || []).length; });
       if (cb) await P.touchscreen.tap(cb.x, cb.y); await P.waitForTimeout(3500); await watch();
-      const crewRow = await P.evaluate(m0 => (BohemiaMotion.log || []).slice(m0).find(r => r.id === 'crew' && r.how === 'grow') || null, m0);
+      const crewRow = await P.evaluate(() => (window.BohemiaPop ? BohemiaPop.log : []).find(r => r.id === 'crew' && r.dir === 'in' && r.t0 >= (window.__crewT || 0)) || null);   /* RE-AIMED 12/12 (rule 609): the engine's pop out of the phone */
       const onPhone = !!(cb && ph && cb.x >= ph.box[0] && cb.x <= ph.box[0] + ph.box[2] && cb.y >= ph.box[1] && cb.y <= ph.box[1] + ph.box[3]);
-      ok(prof + ' L3 THE CREW SCREEN grows out of its CREW button, on the phone (' + (crewRow ? 'grow ' + crewRow.ms + ' ms' : 'no grow') + ')', !!crewRow && onPhone, JSON.stringify(crewRow || {}).slice(0, 200));
+      ok(prof + ' L3 THE CREW SCREEN comes out of the phone, from its CREW button on the phone (' + (crewRow ? 'the engine\'s pop ' + crewRow.popMs + ' ms' : 'no pop') + ')', !!crewRow && onPhone && crewRow.from === 'phone' && crewRow.popMs < 500, JSON.stringify(crewRow || {}).slice(0, 200));
       /* L4 */
       const all = [...seen].map(s => JSON.parse(s)), un = all.filter(x => !x.named);
       ok(prof + ' L4 NO SCREEN WITHOUT AN ANSWER: ' + all.length + ' screens seen on the walk, each named by the table or MOTION\'s doors', !un.length, un.map(x => x.page + ' ' + x.k).join(', '));

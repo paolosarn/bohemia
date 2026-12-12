@@ -690,6 +690,32 @@
     fly({ id: 'phone', kind: 'piece', from: cornerOf(b), node: node, to: b, hideTo: false, onLand: function () { setOp(pe, was); } });
   }
   function townFrameShown(cw) { try { return !!(cw.LOOP && cw.LOOP.frame && cw.LOOP.frame.style.display === 'block'); } catch (e) { return false; } }
+  /* ==== __EVERY_SCREEN_POPS_OUT_OF_THE_PHONE__ (TRANSITIONS ONE 12/12/26, VAMILY rule 609, ask row 1063; Paolo 12/12: 'when you're doing
+     transitions in and out of one thing to another, when in doubt, you can always start the transition from the phone screen and pop it
+     out'; research records/BOHEMIA_TRANSITIONS_ONE_EVERY_SCREEN_POPS_OUT_OF_THE_PHONE_12_12_26.md). MEASURED: every screen door here was
+     556 to 1,102 ms (this layer's own 'a screen on the first eighth past one beat', and the town's plate waiting up to 2 s), from four
+     different places. NOW every screen's door goes through THE ONE ENGINE (slices/bohemia_phone_pop.js, BohemiaPop): the town, the camp
+     and the crew screen (were grow/shrink), the settings, a building's sheet and the end screen (were realMorph) all come out of the
+     phone's glass and go back into it, on the music's eighth, under 450 ms, with the tape's tracking band. The small pieces inside a
+     screen (a weapon card, a page turned in a sheet, the man strip, a bought item, a job taken) keep this layer's piece motion: they are
+     not moves between screens. window.__POP_OFF = true: the old moves (the gate's planted fail). */
+  function popOn() { try { var P = W.BohemiaPop; return !!(P && P.open && (!P.on || P.on())); } catch (e) { return false; } }
+  var POP_SCREENS = { settings: 1, sheet: 1, spoils: 1 };
+  /* a grow becomes the engine's open: the same screen, its plate's picture and name kept for a screen not drawn yet */
+  function popOr(o) {
+    if (!popOn()) return grow(o);
+    return W.BohemiaPop.open({ id: o.id, el: o.el, ready: o.ready, picture: o.picture, label: o.label, onEnd: function (sk, row) { if (o.onLand) { try { o.onLand(sk, row); } catch (e) {} } } });
+  }
+  /* a real move of a whole screen becomes the engine's open or close */
+  function popReal(o) {
+    var P = W.BohemiaPop, done = function (sk, row) { if (o.onLand) { try { o.onLand(sk, row); } catch (e) {} } };
+    if (o.dir !== 'out') return P.open({ id: o.id, el: o.el, ready: o.ready, waitMs: o.waitMs, onEnd: done });
+    var w = null, mv = P.close({ id: o.id, el: o.el, held: true, keep: o.keep, onEnd: function (sk, row) { try { if (w && w.cancel) w.cancel(); } catch (e) {} done(sk, row); } });
+    if (mv && o.with) { try { w = o.with({ holds: [0, 0, 0], ts: 0, t1: (mv.plan && mv.plan.ms) || 250 }); } catch (e) {} }
+    if (!mv) done(true, null);
+    return mv;
+  }
+  /* ==== end __EVERY_SCREEN_POPS_OUT_OF_THE_PHONE__ helpers ==== */
   function installCity(cw) {
     AD.town = wrapFn(cw, 'loopOpenTown', function (orig) {
       return function (t) {
@@ -704,7 +730,7 @@
         var r = orig.apply(this, arguments);
         var f = cw.LOOP && cw.LOOP.frame;
         if (!was && f && townFrameShown(cw)) { hudTownNow(cw, false); phoneOut(cw, ph); }
-        if (!was && f && townFrameShown(cw)) grow({ id: 'town', kind: 'mode', el: f, from: sp ? sp.top : null, picture: pic, label: t && t.name, holes: holes(), ready: townReady(cw, t && t.name) });
+        if (!was && f && townFrameShown(cw)) popOr({ id: 'town', kind: 'mode', el: f, from: sp ? sp.top : null, picture: pic, label: t && t.name, holes: holes(), ready: townReady(cw, t && t.name) });
         return r;
       };
     });
@@ -713,6 +739,8 @@
         var self = this, args = arguments, f = cw.LOOP && cw.LOOP.frame, t = cw.LOOP && cw.LOOP.open;
         if (!f || !townFrameShown(cw)) return orig.apply(self, args);
         var r, camp = !!(t && t.camp), shape = { w: cw.innerWidth || 390, h: cw.innerHeight || 844 }, phoneWas = shown(phoneEl(cw));
+        /* __EVERY_SCREEN_POPS_OUT_OF_THE_PHONE__: LEAVE puts the place's picture back into the phone (the town hides itself at once) */
+        if (popOn()) { W.BohemiaPop.close({ id: camp ? 'camp' : 'town', box: topBox(f), picture: pictureOf(f), remove: function () { r = orig.apply(self, args); } }); phoneBack(cw, phoneWas); return r; }
         shrink({ id: camp ? 'camp' : 'town', kind: 'mode', el: f, label: camp ? 'CAMP' : (t && t.name), holes: holes(),
           to: function () { if (camp) return campSpot(cw); var s = townSpot(cw, t, shape); return s && s.top; },
           remove: function () { r = orig.apply(self, args); } });
@@ -733,7 +761,7 @@
         try { if (f && f === f0 && op0 !== null && !f.__bmHid) { f.__bmHid = 1; f.__bmRest = op0 === '0' ? '' : op0; } } catch (e) {}
         if (r && !was && f && townFrameShown(cw)) hudTownNow(cw, true);
         if (r && !was && f && townFrameShown(cw) && campHeld()) { try { if (typeof cw.btwFinish === 'function') cw.btwFinish(); } catch (e) {} if (CAMPHOLD.row) CAMPHOLD.row.made = Math.round(performance.now() - CAMPHOLD.row.t0); return r; }   /* __THE_CAMP_IS_SET_UP_WHILE_HE_WATCHES__: made under the held board, at rest at once (no grow, the moment between landed) */
-        if (r && !was && f && townFrameShown(cw)) grow({ id: 'camp', kind: 'mode', el: f, from: from, label: 'CAMP', plate: 'board_plain', holes: holes(), whyNot: function () { try { var pn = f.contentDocument && f.contentDocument.getElementById('pname'); return 'hud ' + hudLaid(cw) + ', ready ' + !!(cw.LOOP && cw.LOOP.ready) + ', name ' + (pn ? JSON.stringify(pn.textContent) : 'none'); } catch (e) { return String(e).slice(0, 60); } }, ready: (function (tr) { return function () { var ok = tr(); try { var L = f.contentWindow.BohemiaCampLook; if (!ok && cw.LOOP && cw.LOOP.ready && L && L.drawn && L.drawn()) ok = true; if (!ok && cw.LOOP && cw.LOOP.ready && hudLaid(cw)) { var pn = f.contentDocument.getElementById('pname'); if (pn && /\bDAY\s+\d/i.test(pn.textContent || '')) ok = true; } if (!ok && hudLaid(cw)) { var BS = f.contentWindow.BohemiaSettlement; if (BS && BS.ready && BS.ready() && BS.state && BS.state.camp) ok = true; } if (!ok) { var on = cw.LOOP && cw.LOOP.open; if (on && on.name && !on.camp && townReady(cw, on.name)()) ok = true; } } catch (e) {} return ok; }; })(townReady(cw, 'YOUR CAMP')) });   /* __CAMP_TWO__: the camp's name is its clock ('DAY 1  14:00', never 'YOUR CAMP'), so the camp is ready when CAMP TWO's camp has drawn a frame; before, every camp waited out READY_MAX behind the plate, the pitch under it. MOTION 3 11/8: MEASURED, BohemiaCampLook.drawn() answers false on the demo now (the camp drawn by CAMP THREE's screen), so the wait was back to the full 2 s: the camp is also ready when its clock is on its name plate (the screen has laid it), or when the settlement screen says it is ready and it is a camp, or (HEAL in a town rests there, CAMP rule 273(b): measured, the plate read 'Cartel' and waited 2 s) when the place that opened is drawn under its own name */
+        if (r && !was && f && townFrameShown(cw)) popOr({ id: 'camp', kind: 'mode', el: f, from: from, label: 'CAMP', plate: 'board_plain', holes: holes(), whyNot: function () { try { var pn = f.contentDocument && f.contentDocument.getElementById('pname'); return 'hud ' + hudLaid(cw) + ', ready ' + !!(cw.LOOP && cw.LOOP.ready) + ', name ' + (pn ? JSON.stringify(pn.textContent) : 'none'); } catch (e) { return String(e).slice(0, 60); } }, ready: (function (tr) { return function () { var ok = tr(); try { var L = f.contentWindow.BohemiaCampLook; if (!ok && cw.LOOP && cw.LOOP.ready && L && L.drawn && L.drawn()) ok = true; if (!ok && cw.LOOP && cw.LOOP.ready && hudLaid(cw)) { var pn = f.contentDocument.getElementById('pname'); if (pn && /\bDAY\s+\d/i.test(pn.textContent || '')) ok = true; } if (!ok && hudLaid(cw)) { var BS = f.contentWindow.BohemiaSettlement; if (BS && BS.ready && BS.ready() && BS.state && BS.state.camp) ok = true; } if (!ok) { var on = cw.LOOP && cw.LOOP.open; if (on && on.name && !on.camp && townReady(cw, on.name)()) ok = true; } } catch (e) {} return ok; }; })(townReady(cw, 'YOUR CAMP')) });   /* __CAMP_TWO__: the camp's name is its clock ('DAY 1  14:00', never 'YOUR CAMP'), so the camp is ready when CAMP TWO's camp has drawn a frame; before, every camp waited out READY_MAX behind the plate, the pitch under it. MOTION 3 11/8: MEASURED, BohemiaCampLook.drawn() answers false on the demo now (the camp drawn by CAMP THREE's screen), so the wait was back to the full 2 s: the camp is also ready when its clock is on its name plate (the screen has laid it), or when the settlement screen says it is ready and it is a camp, or (HEAL in a town rests there, CAMP rule 273(b): measured, the plate read 'Cartel' and waited 2 s) when the place that opened is drawn under its own name */
         return r;
       };
     });
@@ -749,6 +777,9 @@
   function installTop() {
     AD.fight = wrapFn(W, 'nfOpen', function (orig) {
       return function () {
+        /* __EVERY_SCREEN_POPS_OUT_OF_THE_PHONE__: the way into a fight keeps its zoom down into the ground (his 11/4 and rule 420(b); rule
+           609 is 'when in doubt' and here there is none), and carries the engine's tape: the phone's glass ticks, one band rolls the glass */
+        try { if (popOn() && W.BohemiaPop.tape) W.BohemiaPop.tape({ id: 'fight' }); } catch (e) {}
         var cw = cityWin(), bar = find('bar'), phone = find('phone');
         /* __NO_TOP_BAR_IN_THE_FIGHT__ (UI, a marked block in MOTION's file, NOTE on MOTION's board; rule 280, Paolo 10/26: 'in combat
            it can completely go away'): the fight has no bar, so the map's is no longer held over the clouds waiting for one (it
@@ -821,13 +852,15 @@
       list.forEach(function (mu) {
         Array.prototype.forEach.call(mu.addedNodes, function (n) {
           if (n.nodeType === 1 && n.id === 'crewdoor') { var from = crewButton(); last = { el: n, box: null };
-            grow({ id: 'crew', kind: 'mode', el: n, from: from, label: 'YOUR COMPANY', onLand: function () { last.box = topBox(n); } }); }
+            popOr({ id: 'crew', kind: 'mode', el: n, from: from, label: 'YOUR COMPANY', onLand: function () { last.box = topBox(n); } }); }   /* __EVERY_SCREEN_POPS_OUT_OF_THE_PHONE__: out of the phone */
         });
         Array.prototype.forEach.call(mu.removedNodes, function (n) {
           if (n.nodeType === 1 && n.id === 'crewdoor') {
             if (n.getAttribute('data-bm-folded')) { LIVE.filter(function (m) { return m.id === 'crew' && m.how === 'grow'; }).forEach(function (m) { land(m, true); }); last = null; return; }
             var box = (last && last.el === n && last.box) || { x: 0, y: 0, w: W.innerWidth, h: W.innerHeight };
             LIVE.filter(function (m) { return m.id === 'crew' && m.how === 'grow'; }).forEach(function (m) { land(m, true); });
+            /* __EVERY_SCREEN_POPS_OUT_OF_THE_PHONE__: a door taken away by anyone but its own close (which folds itself through the engine) */
+            if (popOn()) { W.BohemiaPop.close({ id: 'crew', box: box }); last = null; return; }
             shrink({ id: 'crew', kind: 'mode', fromBox: box, picture: null, label: 'YOUR COMPANY', to: function () { return crewButton(); } });
             last = null;
           }
@@ -2025,6 +2058,7 @@
   function coverOf(b, g) { if (!b || !g) return 0; var w = Math.max(0, Math.min(b.x + b.w, g.w) - Math.max(b.x, 0)), h = Math.max(0, Math.min(b.y + b.h, g.h) - Math.max(b.y, 0)); return w * h / Math.max(1, g.w * g.h); }
   function realMorph(o) {
     var el = o.el; if (!isEl(el) || !el.isConnected || typeof el.animate !== 'function') return null;
+    if (POP_SCREENS[o.id] && popOn()) return popReal(o);   /* __EVERY_SCREEN_POPS_OUT_OF_THE_PHONE__: a whole screen is the one engine's */
     LIVE.filter(function (x) { return x.how === 'real' && x.el === el; }).forEach(function (x) { realLand(x, true); });
     var doc = el.ownerDocument, dir = o.dir === 'out' ? 'out' : 'in';
     realSave(el);
@@ -2173,7 +2207,7 @@
       if (now) { var tp = recentTap(1500); from = gearBox() || (tp ? tp.box : null); realMorph({ id: 'settings', kind: 'piece', el: w, dir: 'in', from: from }); }
       /* UI EIGHT 12/5: closed, the card is laid out and unseen (visibility and content-visibility hidden, the shell's #setwrap rule), so
          it is kept seen, rows and all, while it folds */
-      else realMorph({ id: 'settings', kind: 'piece', el: w, dir: 'out', to: gearBox() || from, rivets: false, keep: function (el) { realMine(el, 'visibility', 'visible'); realMine(el, 'content-visibility', 'visible'); } });
+      else realMorph({ id: 'settings', kind: 'piece', el: w, dir: 'out', to: gearBox() || from, rivets: false, keep: function (el, put) { put = put || function (k, v) { realMine(el, k, v); }; put('visibility', 'visible'); put('content-visibility', 'visible'); } });
     }).observe(w, { attributes: true, attributeFilter: ['class'] });
   }
   /* ---- THE LOOT SCREEN (RUN TWO's __THE_SPOILS__ in the shell): its door was a black box over the whole glass while its page loaded

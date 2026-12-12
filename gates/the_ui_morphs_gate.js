@@ -13,6 +13,8 @@
         home, crew, buy, take)
      (THE VERDICT for "on the glass": every frame, in the page, the browser's own hit test finds the piece on top at its own
      place through every frame it sits in, the clouds counted as a cover; the recorder's pictures are kept as the witness)
+     (RE-AIMED 12/12 by TRANSITIONS ONE, rule 609: M1, M2, M3, M6, M7 and M9's town read the one engine's pop out of the phone, under
+     half a second, never this layer's grow from its place on twos; see the note at pops() below)
      M1 THE MAP TO A TOWN (the old phone is not in a town, UI [no phone in the town]: it folds into its corner, a piece in budget,
         on the glass until it lands; LEAVE brings it back out the same way): the town grows out of its place on the map (the plate's first pose is that piece of the map), on
         twos (four held poses or more), in budget (a screen change 500 to 1,000 ms, the wait for the town to be drawn under
@@ -141,7 +143,17 @@ async function side(profile) {
   const M = (fn, a) => p.evaluate(fn, a);
   const rows = (id, how, since) => M(({ id, how, since }) => BohemiaMotion.log.filter(r => r.id === id && r.how === how && r.t0 >= since), { id, how, since });
   const now = () => M(() => performance.timeOrigin + performance.now());
-  const idle = async (ms) => { for (let i = 0; i < (ms || 6000) / 100; i++) { if (!(await M(() => BohemiaMotion.busy()))) return true; await p.waitForTimeout(100); } return false; };
+  /* RE-AIMED 12/12 by TRANSITIONS ONE (VAMILY rule 609, Paolo 12/12: 'when you're doing transitions in and out of one thing to another,
+     when in doubt, you can always start the transition from the phone screen and pop it out'; 609(a): every screen opens out of the
+     cracked iPhone and closes back into it, on the beat, under half a second). A whole screen (the town, the camp, the crew screen) is
+     no longer this layer's grow from its place on twos in 500 to 1,000 ms: it is the one engine's pop (slices/bohemia_phone_pop.js,
+     BohemiaPop.log), out of the phone's glass and back, under 500 ms on the glass. M1, M2, M3, M6, M7 and M9's town read that row;
+     the pieces (the bar, the old phone, the buy, the job, the fight's fold) are this layer's as before. Held in full by EVERY SCREEN
+     POPS OUT OF THE PHONE. */
+  const pops = (id, dir, since) => M(({ id, dir, since }) => (window.BohemiaPop ? BohemiaPop.log : []).filter(r => r.id === id && r.dir === dir && r.t0 >= since), { id, dir, since });
+  const popped = r => !!r && r.from === 'phone' && r.popMs != null && r.popMs < 500;
+  const popSaid = r => r ? r.how + ' out of the phone at ' + r.at + ', ' + r.popMs + ' ms on the glass (planned ' + r.planned + (r.waitedReady != null ? ', then its drawing ' + r.waitedReady : '') + (r.skipped ? ', skipped' : '') + ')' : 'no pop logged';
+  const idle = async (ms) => { for (let i = 0; i < (ms || 6000) / 100; i++) { if (!(await M(() => BohemiaMotion.busy() + (window.BohemiaPop ? BohemiaPop.busy() : 0)))) return true; await p.waitForTimeout(100); } return false; };
   const boxOf = (id) => M(id => { const e = BohemiaMotion.find(id); const b = e && BohemiaMotion.box(e); return b ? [b.x, b.y, b.w, b.h] : null; }, id);
   const placeMask = () => fr.evaluate(() => [...document.querySelectorAll('#bmtb [data-f=place], #cityfeed .clock, #cityfeedbar')].map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }).filter(r => r[2] > 0));
   /* the bar and the phone, held to their picture on the map, in every frame of a change */
@@ -211,9 +223,8 @@ async function side(profile) {
     await fr.evaluate(n => { const bs = ctBases(); loopOpenTown({ name: n, x: bs[n].x | 0, y: bs[n].y | 0, tier: mapTierOf(n) }); }, town);
     await idle(5000); await p.waitForTimeout(300);
     let fr1 = await rec.stop();
-    let g = (await rows('town', 'grow', t0))[0];
-    ok('M1 the map to a town (' + town + '): it grows out of its place, on twos, in budget', !!g && !g.reduced && g.holds >= 4 && inBudget(g, 500, 1000) && (g.waitedReady || 0) <= 2000 && g.gaps === 0,
-      g ? 'planned ' + g.planned + ' ms, ' + g.holds + ' holds, waited for the town ' + (g.waitedReady || 0) + ' ms, ' + g.frames + ' frames, ' + g.gaps + ' empty' : 'no grow logged');
+    let g = (await pops('town', 'in', t0))[0];
+    ok('M1 the map to a town (' + town + '): it pops out of the phone (rule 609), under half a second, the wait for the town under two seconds', popped(g) && !g.reduced && (g.waitedReady || 0) <= 2000, popSaid(g));
     await steady('the town grew', fr1.slice(1), fr1[0] && fr1[0].data, [['bar', bar, masks]], g);
     /* the old phone is not in a town (UI [no phone in the town], rule 211): it leaves by folding into its corner, on the glass every
        frame until it lands there */
@@ -242,9 +253,8 @@ async function side(profile) {
     const tappedLeave = await leave();
     await idle(5000); await p.waitForTimeout(300);
     let fr3 = await rec.stop();
-    let s = (await rows('town', 'shrink', t0))[0];
-    ok('M3 the town back to the map (' + (tappedLeave ? 'his LEAVE' : 'the map\'s close') + '): it shrinks into its place, in budget', !!s && s.holds >= 4 && inBudget(s, 500, 1000) && s.gaps === 0,
-      s ? 'planned ' + s.planned + ' ms, ' + s.holds + ' holds' + (s.err ? ', threw ' + s.err : '') + (s.stall ? ', after a ' + s.stall + ' ms stall' : '') + (s.t1 ? '' : ', still flying: ' + JSON.stringify(await M(() => BohemiaMotion.live()))) : 'no shrink logged');
+    let s = (await pops('town', 'out', t0))[0];
+    ok('M3 the town back to the map (' + (tappedLeave ? 'his LEAVE' : 'the map\'s close') + '): it goes back into the phone (rule 609), under half a second', popped(s), popSaid(s) + (s && s.stall ? ', after a ' + s.stall + ' ms stall of the map\'s own' : ''));
     await steady('the town went back', fr3.slice(1), fr1[0] && fr1[0].data, [['bar', bar, masks]], s);
     const pb = (await rows('phone', 'fly', t0))[0], pbRows = pb ? phoneRun(pb.t0, Math.max(s && s.t1 || 0, pb.t1) + 300) : [];
     ok('  and the phone comes back out of its corner, on the glass in every frame from then on', !!pb && inBudget(pb, 250, 500) && pb.gaps === 0 && pbRows.length >= 2 && pbRows.every(r => r.phone),
@@ -257,18 +267,21 @@ async function side(profile) {
     const midTown = await M(() => { const cw = document.getElementById('cityFrame').contentWindow; const b = BohemiaMotion.box(cw.LOOP.frame) || { x: 0, y: 0, w: innerWidth, h: innerHeight }; return [b.x + b.w * 0.3, b.y + b.h * 0.75]; });
     /* slowed four times for this leg only (the camera's knob), so on a loaded box the tap is sure to land inside the morph;
        a skip is the same at any speed, and M1 holds the budget at speed one */
-    await M(() => BohemiaMotion.slowly(4));
+    await M(() => { BohemiaMotion.slowly(4); BohemiaPop.slowly(4); });
     await fr.evaluate(n => { const bs = ctBases(); loopOpenTown({ name: n, x: bs[n].x | 0, y: bs[n].y | 0, tier: mapTierOf(n) }); }, town);
     await p.waitForTimeout(150);
-    const busyAtTap = await M(() => BohemiaMotion.busy());
-    await tap(midTown[0], midTown[1]);
+    const busyAtTap = await M(() => BohemiaPop.busy());
+    /* RE-AIMED 12/12 (rule 609): the finger goes where the town is DRAWN now (a moving screen is read where it is drawn; its plate,
+       while the town is still drawing, stands over the town laid at its place) */
+    const midNow = await M(() => { const cw = document.getElementById('cityFrame').contentWindow, f = cw.LOOP.frame, r = f.getBoundingClientRect(), o = document.getElementById('cityFrame').getBoundingClientRect(); return [o.left + r.left + r.width * 0.5, o.top + r.top + r.height * 0.6]; });
+    await tap(midNow[0], midNow[1]);
     await p.waitForTimeout(400);
-    await M(() => BohemiaMotion.slowly(1));
+    await M(() => { BohemiaMotion.slowly(1); BohemiaPop.slowly(1); });
     const heard = await sf.evaluate(() => window.__gateHeard | 0);
-    g = (await rows('town', 'grow', t0))[0];
-    const taps = await M(t0 => BohemiaMotion.taps.filter(t => t.t >= t0), t0);
-    ok('M2 a tap ' + 150 + ' ms into the grow is never lost: the town\'s own page hears it, and the morph is skipped to its end', busyAtTap > 0 && heard >= 1 && !!g && g.skipped,
-      'busy at the tap ' + busyAtTap + ', heard ' + heard + ', ' + (g ? (g.skipped ? 'skipped at ' + g.ms + ' ms' : 'ran ' + g.ms + ' ms') : 'no grow') + ', ' + JSON.stringify(taps.slice(-1)));
+    g = (await pops('town', 'in', t0))[0];
+    const taps = await M(t0 => BohemiaPop.taps.filter(t => t.t >= t0), t0);
+    ok('M2 a tap ' + 150 + ' ms into the pop is never lost: the town\'s own page hears it, and the pop is finished in that frame', busyAtTap > 0 && heard >= 1 && !!g && (g.skipped || g.tapped),
+      'busy at the tap ' + busyAtTap + ', heard ' + heard + ', ' + popSaid(g) + ', ' + JSON.stringify(taps.slice(-1)));
     await idle(4000); await p.waitForTimeout(1500);
 
     /* ---- M4 THE SHOP'S BUY ---- */
@@ -324,17 +337,17 @@ async function side(profile) {
     if (camp) await tap(camp[0] + camp[2] / 2, camp[1] + camp[3] / 2);
     await idle(5000); await p.waitForTimeout(300);
     const fr6 = await rec.stop();
-    const c1 = (await rows('camp', 'grow', t0))[0];
+    const c1 = (await pops('camp', 'in', t0))[0];
     const why6 = camp ? '' : ' ' + JSON.stringify(await fr.evaluate(() => { const b = document.getElementById('campbtn'); let on = null; try { on = campOnMap(); } catch (e) {}
       return { btn: !!b, display: b && b.style.display, campOnMap: on, mode: typeof MODE !== 'undefined' ? MODE : '?', fighting: !!(LOOP && LOOP.fighting), town: !!(LOOP.frame && LOOP.frame.style.display === 'block'), meet: !!(MEET && MEET.up), camp: !!(CAMP && CAMP.on) }; }));
-    ok('M6 making camp: the camp grows out of ' + (camp ? 'CAMP' : 'nothing' + why6) + ', in budget', !!c1 && c1.holds >= 4 && inBudget(c1, 500, 1000) && c1.gaps === 0, c1 ? 'planned ' + c1.planned + ' ms, from ' + fmt(camp) : 'no grow logged');
+    ok('M6 making camp (' + (camp ? 'CAMP pressed' : 'nothing to press' + why6) + '): the camp pops out of the phone (rule 609), under half a second', popped(c1), popSaid(c1));
     await steady('the camp grew', fr6.slice(1), fr6[0] && fr6[0].data, [['bar', bar, masks]], c1);
     await p.waitForTimeout(1200);
     const broke = await fr.evaluate(() => window.__CAMP ? { on: __CAMP.on, why: __CAMP.why || null } : null);
     let after6 = null;
     if (broke && broke.on) { await leave(); await idle(5000); after6 = await fr.evaluate(() => ({ camp: window.__CAMP && __CAMP.on, frame: LOOP.frame && LOOP.frame.style.display, open: LOOP.open ? (LOOP.open.name || '?') : null, log: (LOOP.log || []).slice(-3) })); }
-    const c2 = c1 ? (await rows('camp', 'shrink', c1.t0))[0] : null;
-    ok('  breaking camp (' + (broke && broke.on ? 'his BREAK CAMP' : 'it broke itself: ' + (broke && broke.why)) + '): it goes back into CAMP, in budget', !!c2 && inBudget(c2, 500, 1000) && c2.gaps === 0, c2 ? 'planned ' + c2.planned + ' ms' + (c2.err ? ', threw ' + c2.err : '') : 'no shrink logged ' + JSON.stringify(after6));
+    const c2 = c1 ? (await pops('camp', 'out', c1.t0))[0] : null;
+    ok('  breaking camp (' + (broke && broke.on ? 'his BREAK CAMP' : 'it broke itself: ' + (broke && broke.why)) + '): it goes back into the phone, under half a second', popped(c2), c2 ? popSaid(c2) : 'no pop logged ' + JSON.stringify(after6));
     await p.waitForTimeout(800);
 
     await settle();
@@ -345,8 +358,8 @@ async function side(profile) {
     t0 = await now();
     if (crew) await tap(crew[0] + crew[2] / 2, crew[1] + crew[3] / 2);
     await idle(5000); await p.waitForTimeout(1500);
-    const k1 = (await rows('crew', 'grow', t0))[0];
-    ok('M7 the crew screen grows out of the bar\'s CREW, in budget', !!k1 && k1.holds >= 4 && inBudget(k1, 500, 1000) && k1.gaps === 0, k1 ? 'planned ' + k1.planned + ' ms, from ' + fmt(crew) : 'no grow logged');
+    const k1 = (await pops('crew', 'in', t0))[0];
+    ok('M7 the crew screen (CREW pressed at ' + fmt(crew) + ') pops out of the phone, under half a second', popped(k1), popSaid(k1));
     t0 = await now();
     let doneAt = null; for (let i = 0; i < 10 && !doneAt; i++) { doneAt = await crewDoorAt('done'); if (!doneAt) await p.waitForTimeout(500); }
     let how = doneAt ? 'his DONE' : 'no DONE found';
@@ -354,8 +367,8 @@ async function side(profile) {
     await p.waitForTimeout(1500);
     if (await crewDoorAt()) { how = 'DONE clicked'; await crewDoneClick(); await p.waitForTimeout(1500); }
     await idle(5000);
-    const k2 = (await rows('crew', 'shrink', t0))[0];
-    ok('  DONE: the crew screen shrinks back into CREW, in budget', !!k2 && inBudget(k2, 500, 1000) && k2.gaps === 0, k2 ? 'planned ' + k2.planned + ' ms (' + how + ')' : 'no shrink logged (' + how + ', the door ' + (await crewDoorAt() ? 'still open' : 'gone') + ')');
+    const k2 = (await pops('crew', 'out', t0))[0];
+    ok('  DONE: the crew screen goes back into the phone, under half a second', popped(k2), k2 ? popSaid(k2) + ' (' + how + ')' : 'no pop logged (' + how + ', the door ' + (await crewDoorAt() ? 'still open' : 'gone') + ')');
     await p.waitForTimeout(800);
 
     await settle();
@@ -410,23 +423,26 @@ async function side(profile) {
     ok('M9 the gear\'s MOTION button turns to LESS (reduced motion)', !!mo && lessNow.on === true && /LESS/.test(lessNow.word), JSON.stringify(lessNow) + (mo ? '' : ' (no MOTION button on the card)'));
     await M(() => { try { BOHEMIA_SETTINGS.close(); } catch (e) {} }); await p.waitForTimeout(500);
     if (!lessNow.on) await M(() => BOHEMIA_SETTINGS.setMotion(true));
-    await M(() => { window.__poses = []; const look = () => { document.querySelectorAll('#bmotion .bm-s').forEach(s => window.__poses.push(s.style.transform || 'none')); if (window.__poses.length < 400) requestAnimationFrame(look); }; requestAnimationFrame(look); });
+    await M(() => { window.__poses = []; window.__bands = 0; let n = 0; const look = () => { document.querySelectorAll('#bmotion .bm-s').forEach(s => window.__poses.push(s.style.transform || 'none')); window.__bands += document.querySelectorAll('#bpop .bp-b').length; if (++n < 200) requestAnimationFrame(look); }; requestAnimationFrame(look); });
     t0 = await now();
     const was9 = await fr.evaluate(() => ({ town: !!(LOOP.frame && LOOP.frame.style.display === 'block'), open: LOOP.open ? (LOOP.open.name || 'camp') : null, mode: typeof MODE !== 'undefined' ? MODE : '?', fighting: !!LOOP.fighting }));
     await fr.evaluate(n => { const bs = ctBases(); loopOpenTown({ name: n, x: bs[n].x | 0, y: bs[n].y | 0, tier: mapTierOf(n) }); }, town);
     await idle(5000);
-    const fz = (await rows('town', 'grow', t0))[0], poses = await M(() => window.__poses.slice());
-    const still = poses.length > 0 && poses.every(t => t === 'none' || /^translate\(0px, ?0px\) scale\(1(\.0+)?, ?1(\.0+)?\)$/.test(t));
-    ok('  then a town opens as a fade in place: nothing travels or grows, 200 ms or less', !!fz && fz.reduced && fz.planned <= 200 && still && fz.gaps === 0,
-      fz ? 'reduced ' + fz.reduced + ', planned ' + fz.planned + ' ms, ' + poses.length + ' poses seen, ' + (still ? 'none moved' : 'one moved: ' + poses.find(t => t !== 'none')) : 'no fade logged, before it ' + JSON.stringify(was9));
+    const fz = (await pops('town', 'in', t0))[0], poses = await M(() => window.__poses.slice()), bands = await M(() => window.__bands | 0);
+    /* RE-AIMED 12/12 (rule 609): the town is the engine's; under LESS its keys are opacity alone (nothing travels or grows), no band */
+    const still = poses.every(t => t === 'none' || /^translate\(0px, ?0px\) scale\(1(\.0+)?, ?1(\.0+)?\)$/.test(t)) && bands === 0;
+    ok('  then a town opens as a fade in place: nothing travels or grows, no tape band, 200 ms or less', !!fz && fz.reduced && fz.planned <= 200 && still,
+      fz ? 'reduced ' + fz.reduced + ', planned ' + fz.planned + ' ms, ' + bands + ' band frames, ' + (still ? 'nothing moved' : 'one moved: ' + poses.find(t => t !== 'none')) : 'no fade logged, before it ' + JSON.stringify(was9));
     await p.waitForTimeout(800); await leave(); await idle(3000);
     await M(() => BOHEMIA_SETTINGS.setMotion(false));
     ok('  and back to FULL', await M(() => BOHEMIA_SETTINGS.motion() === false && /FULL/.test(document.getElementById('setmotion').textContent)));
 
     /* ---- M10 ---- */
-    const all = await M(() => BohemiaMotion.log.slice());
+    const all = await M(() => BohemiaMotion.log.slice()), npop = await M(() => window.BohemiaPop ? BohemiaPop.log.filter(r => r.dir !== 'tape').length : 0);
     const gaps = all.filter(r => r.gaps > 0);
-    ok('M10 every morph\'s own count of empty frames is zero (' + all.length + ' morphs)', all.length >= 10 && gaps.length === 0, gaps.map(r => r.id + ' ' + r.how + ' ' + r.gaps).join(', '));
+    /* RE-AIMED 12/12 (rule 609): the screens are the engine's rows now, counted with this layer's (the engine moves the real screen itself:
+       there is no stand-in to go missing) */
+    ok('M10 every morph\'s own count of empty frames is zero (' + all.length + ' morphs and ' + npop + ' pops)', all.length + npop >= 10 && gaps.length === 0, gaps.map(r => r.id + ' ' + r.how + ' ' + r.gaps).join(', '));
     ok('  nothing threw (' + d.errs.length + (d.errs.length ? ': ' + String(d.errs[0]).slice(0, 140) : '') + ')', d.errs.length === 0);
   } catch (e) {
     ok(profile + ': the gate ran without throwing [' + String(e.message).slice(0, 220) + ']', false);
