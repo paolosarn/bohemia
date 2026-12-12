@@ -229,3 +229,4 @@ Newest first.
 - 2026-12-12 | ASK | GROK_ASK_63_CIV5_GREAT_PEOPLE_2026_12_12.md | Civ V Great People
 - 2026-12-12 | ASK | GROK_ASK_64_CIV5_TERRAIN_IMPROVEMENTS_2026_12_12.md | Civ V terrain improvements
 - 2026-12-12 | ASK | GROK_ASK_65_CIV5_HAPPINESS_SPECIALISTS_2026_12_12.md | Civ V happiness specialists
+- 2026-12-12 | ASK | GROK_ASK_66_BOHEMIA_ECONOMY_SWEEP_2026_12_12.md | Bohemia economy sweep
