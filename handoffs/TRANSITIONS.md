@@ -39,14 +39,21 @@ MEASURED AFTER (on the glass by the animation's own clock, this box at full spee
   173 to 278 out; the crew screen 232 to 303 in, 197 to 285 out; a building's sheet (the hall) 325 to 357 in, 189 to 221 out; LEAVE
   262 to 365 (the map's own redraw 104 ms before its first frame counted in it); the town in 220 to 290 (then its own drawing 537 to
   1,136); the camp 296 to 448 (then its drawing 334 to 464); the fight's end screen 357 to 450 in (then its page 1,249 to 2,007) and
-  357 out (it was 1,466 the old way; 202 of the 357 is LEAVE's own work before the first frame).
+  357 out (it was 1,466 the old way; 202 of the 357 is LEAVE's own work before the first frame). After the second pass the end
+  screen waits on the board for its page (309 ms here), then pops 282 ms; LEAVE 266 ms.
 FRAMES OF EVERY MOVE (rule 565, phone upright, slowed 16x for the camera only): records/transitions_one_12_12/*.jpg (settings, crew,
   a building's sheet, LEAVE, the town, the camp), shot by tools/bohemia_transitions_one_frames.js [--wide] [--slow k] [--take X].
 GATES: EVERY SCREEN POPS OUT OF THE PHONE (new, registered, gates/every_screen_pops_out_of_the_phone_gate.js, --plant): 21/0 with both
   planted fails caught, upright and sideways. RE-AIMED to rule 609 (their screen legs read the engine's rows; pieces untouched), each
   marked RE-AIMED 12/12: THE UI MORPHS (was red on main, ask row 681), THE UI MORPHS EVERYWHERE (+ its recorder
   tools/bohemia_motion_three_every_change.js), ONE DOOR ONE GROW, THE SETTINGS CARD OPENS IN ONE PAINT, THE PHONE IS THE DOOR.
-  Their results after the re-aim are in the commit message of this build. DEMO BUILD, PAGES PUBLISH, HANDOFF in the pre-push pass.
+  After the re-aim, on the rebased tree: THE PHONE IS THE DOOR 17/0 (L2 now the median of six opens each way: one open's worst
+  frame swings 17 to 67 ms here whatever moves the sheet); ONE DOOR ONE GROW 10/0; THE SETTINGS CARD OPENS IN ONE PAINT 31/0; THE UI
+  MORPHS EVERYWHERE 18/1, its one red 'a page turned on the board: not pressed' is a fresh crew's board offering no job ('Come back when
+  people know your name', the same with the engine off: content, not motion); THE UI MORPHS 39/11, all eleven not this lane's: the old
+  phone #cityfeed is 0 x 0 now (its fold into the corner, its return, its fold into the fight's abilities and back: 8 legs, MOTION's,
+  the old phone UI TWO replaced), breaking camp (filed, ask row 681, red on main before this build) and M5 the same empty board.
+  DEMO BUILD 25/0, PAGES PUBLISH 31/0, THE VOTE TAB SHOWS ONLY HIS LOOKS AND SOUNDS 16/0.
 NOT DONE, SAID PLAINLY:
 - The pop-up layer's CARDS (slices/bohemia_ui_nothing_pops.js: the road card, the meet card, the day card, notes, the arrival card)
   already come out of the phone in 250 / 167 ms on held poses; they are cards over a screen, not screens, and still move by that layer,
