@@ -7927,6 +7927,13 @@ GATES = [
      "within 4.5 points, the names that read Hispanic within 5 of the county's 33.4, every name two words, no "
      "name over 1 percent, and the name reads as the face 1,000 of 1,000; the post's fixed list is gone; the "
      "twelve on the VOTE sheet are today's roll", False),
+    ('TOWN ONE', ['node', 'gates/town_one_gate.js'],
+     "TOWN ONE 12/12, VAMILY rules 627 and 629 (Paolo 12/12: 'we can get rid of the mechanic of asking people who they are... "
+     "trying to track who you said hi to and who you asked their name... we had a mini game where it was the Deadshot dial... "
+     "What's up with that?'): no 'Who are you?' in the town screen, the alpha or the demo; a stranger reads as what he is and "
+     "his name comes out in his own line, kept on the person; no list of who you met is written or handed back; the lot hangs "
+     "a SCAVENGE plate (PICKED CLEAN when empty), pinned at the glass's edge when the lot is off it, and the camp has a lot of "
+     "its own; measured at 26 places and the camp upright and sideways, and played end to end at phone size, town and camp", False),
     ('ASK THE CROWD', ['node', 'gates/ask_the_crowd_gate.js'],
      "PEOPLE 10/19, row [ask the crowd]: a person in a place's crowd is SOMEBODY ON THE STREET until you ask (A NAME "
      "IS EARNED, NEVER GIVEN); ask and they answer from the one roll keyed by the place and their spot, the name "

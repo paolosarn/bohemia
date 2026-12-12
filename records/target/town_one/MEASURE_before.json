@@ -1,0 +1,930 @@
+{
+ "tag": "before",
+ "places": [
+  {
+   "name": "THE STRIP (Mob)",
+   "tier": "fortress",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    1330,
+    700,
+    1480,
+    830
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 1401351638,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "NELLIS GATE (Remnants)",
+   "tier": "fortress",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    1330,
+    700,
+    1480,
+    830
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 1400387849,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "THE DATAFORT (Network)",
+   "tier": "fortress",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    1330,
+    700,
+    1480,
+    830
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 3721005675,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "THE YARDS (Cartel)",
+   "tier": "fortress",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    1330,
+    700,
+    1480,
+    830
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 4063050750,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "THE TRUCK STOP (Caravans)",
+   "tier": "fortress",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    1330,
+    700,
+    1480,
+    830
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 762629220,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "THE CHAPEL (Church)",
+   "tier": "town",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    0,
+    960,
+    410,
+    1092
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 3275453738,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "DOWNTOWN (Reds)",
+   "tier": "town",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    470,
+    880,
+    760,
+    1092
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 2744507969,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "THE PARK (Blues)",
+   "tier": "town",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    470,
+    880,
+    760,
+    1092
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 3453065103,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "THE BLOCK PARTY (Anarchists)",
+   "tier": "town",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    470,
+    880,
+    760,
+    1092
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 180531233,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "THE SHOPS (Trades)",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    1290,
+    680,
+    1570,
+    800
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 1129599546,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "THE CLINIC (Volunteers)",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    1290,
+    680,
+    1570,
+    800
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 4154994763,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "THE TUNNELS (Homeless)",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    1290,
+    680,
+    1570,
+    800
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 1945121903,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "THE COLORFUL CAMP",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    1290,
+    680,
+    1570,
+    800
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 2517584086,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "YOUR OWN CAMP (Custom)",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    1290,
+    680,
+    1570,
+    800
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 179410088,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "HENDERSON",
+   "tier": "town",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    0,
+    960,
+    410,
+    1092
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 3524272776,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "BOULDER CITY",
+   "tier": "town",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    0,
+    960,
+    410,
+    1092
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 3963180670,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "HOOVER DAM",
+   "tier": "fortress",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    1330,
+    700,
+    1480,
+    830
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 3446184999,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "LAKE MEAD MARINA",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    1290,
+    680,
+    1570,
+    800
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 2885046710,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "JEAN",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    1290,
+    680,
+    1570,
+    800
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 3730394392,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "PRIMM",
+   "tier": "town",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    470,
+    880,
+    760,
+    1092
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 2441992141,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "SEARCHLIGHT",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    1290,
+    680,
+    1570,
+    800
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 1438307546,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "INDIAN SPRINGS",
+   "tier": "fortress",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    1330,
+    700,
+    1480,
+    830
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 3813597255,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "MT CHARLESTON LODGE",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    1290,
+    680,
+    1570,
+    800
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 1104074703,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "PAHRUMP",
+   "tier": "town",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    470,
+    880,
+    760,
+    1092
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 3876904743,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "MOAPA",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    1290,
+    680,
+    1570,
+    800
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 2033566582,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  },
+  {
+   "name": "MESQUITE",
+   "tier": "town",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    470,
+    880,
+    760,
+    1092
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 2896442545,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false
+   },
+   "words": [],
+   "tag": null
+  }
+ ],
+ "crowd": {
+  "slot": 0,
+  "sheet": {
+   "nm": null,
+   "line": null,
+   "buttons": [],
+   "open": null
+  },
+  "storage": []
+ },
+ "errors": [],
+ "camp": {
+  "order": [],
+  "has": false,
+  "lot": {
+   "key": 3954108143,
+   "left": 6,
+   "total": 6,
+   "dead": 0,
+   "why": null,
+   "open": false,
+   "cover": false
+  },
+  "tag": null
+ }
+}

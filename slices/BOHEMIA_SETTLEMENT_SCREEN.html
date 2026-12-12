@@ -4749,6 +4749,26 @@ function busyAt(w, now){
    The board needs none: every stranger found the Elder's desk. A tap on a sign is a tap on its building (tapBox holds it). */
 var DOOR_SIGNS = {hall:'men', bar:'w_bottles'}, SIGN_IM = {}, SIGN_AT = .58;
 Object.keys(DOOR_SIGNS).forEach(function(k){ if(DOOR_SIGNS[k] === 'men') return; var im = new Image(); im.src = 'market_icons/' + DOOR_SIGNS[k] + '.png'; SIGN_IM[k] = im; });
+/* __SCAVENGE_IN_SIGHT__ (TOWN ONE 12/12, VAMILY rule 629; Paolo 12/12: 'we had a mini game where it was the Deadshot dial, and you can
+   go scavenging for supplies and shit. What's up with that?'). MEASURED before (records/target/town_one/MEASURE_before.json): all 26
+   places carry the lot, it hung no sign and named itself only under a finger already on it, so a player who did not know never found
+   the game; the camp had no lot at all. The lot now hangs its own plate like the post and the bar, one hand-painted word, SCAVENGE,
+   flickering on the beat with the same dropout; when the lot is picked clean the same plate says so in one short line, dim and unlit.
+   A tap on it is a tap on the lot (signAt). The camp gets the same plate on open ground beside its supplies (campLot). Rule 629 is
+   newer than the 'no words on the picture' of rule 133, so this one plate carries a word; draft:true. */
+DOOR_SIGNS.lot = 'scav';
+var SCAV_SIGN = {key:null, cv:null};
+function scavSignWord(){ var l = left(), live = deadLeft() > 0 || (l.left > 0 && !!window.BohemiaScavenge); return live ? 'SCAVENGE' : 'PICKED CLEAN'; }
+function scavSign(){
+  var w = scavSignWord(); if(SCAV_SIGN.key === w && SCAV_SIGN.cv) return SCAV_SIGN.cv;
+  var W = 150, H = 120, cv = SCAV_SIGN.cv || document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d');
+  var clean = w !== 'SCAVENGE', fam = 'BohemiaCasing,ui-monospace,Menlo,monospace';
+  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = clean ? 'rgb(150,136,110)' : 'rgb(236,220,178)';
+  if(clean){ x.font = 'bold 30px ' + fam; x.fillText('PICKED', W/2, H*.36); x.fillText('CLEAN', W/2, H*.66); }
+  else { x.font = 'bold 27px ' + fam; var tw = x.measureText(w).width; if(tw > W*.96){ x.font = 'bold ' + Math.floor(27 * W*.96 / tw) + 'px ' + fam; } x.fillText(w, W/2, H*.5);
+    x.fillRect(W*.16, H*.72, W*.68, 3); }   /* a painted stroke under the word */
+  SCAV_SIGN.key = w; SCAV_SIGN.cv = cv; return cv;
+}
 /* THE HALL'S SIGN IS ITS MEN (WORLD 26 12/5, ask row 872, EYES FIVE 3(c): 'the hall's pistol now reads as a gun shop': the pistol hung
    in all thirteen towns, six with no gun shop, beside COOK EIGHT's rifle over the real one). Now the hall's plate shows three men
    standing in a row, cut from the men at its post (their own rig stills, the town's crowd when the post is thin), in the plate's bone
@@ -4770,7 +4790,7 @@ function menSign(){
   t.width = 0; t.height = 0;
   MEN_SIGN.key = key; MEN_SIGN.cv = cv; return cv;
 }
-function signIm(k){ if(DOOR_SIGNS[k] === 'men') return menSign(); var im = SIGN_IM[k]; return im && im.complete && im.naturalWidth ? im : null; }
+function signIm(k){ if(DOOR_SIGNS[k] === 'men') return menSign(); if(DOOR_SIGNS[k] === 'scav') return scavSign(); var im = SIGN_IM[k]; return im && im.complete && im.naturalWidth ? im : null; }
 function signRect(k){   /* in picture pixels: a plate over the door, the upper part of the front */
   var b = VAR && VAR.boxes[k]; if(!b || ORDER.indexOf(k) < 0) return null;
   var ck = k + ':' + Math.round(personH()) + (VAR.comp ? ':' + (folkList(), VAR.folkKey || '') : ''); if(VAR.signs && VAR.signs[ck]) return VAR.signs[ck];
@@ -4792,14 +4812,26 @@ function signRect(k){   /* in picture pixels: a plate over the door, the upper p
   var out = up ? best.concat([b[3]]) : best;   /* a fifth number: a pole down to the ground the rail stands on */
   (VAR.signs || (VAR.signs = {}))[ck] = out; return out;
 }
+/* __SCAVENGE_IN_SIGHT__: MEASURED upright (390 x 844), 18 of the 26 lots' plates hung off the glass at the fit (the town pictures are wider
+   than an upright phone). A plate wholly off the glass is drawn at that edge instead, at its own height (kept off the phone), with an
+   arrow to the lot; a tap on it pans to the lot and opens it. Sideways every plate is on the glass and this never draws. */
+function scavEdge(x, y, w, h){
+  var GW = view.W, GH = view.H, m = 6; if(!(GW > 40)) return null;
+  if(x + w > m && x < GW - m) return null;   /* some of it is on the glass: it hangs where it is */
+  var ar = x >= GW - m ? 1 : -1, ex = ar > 0 ? GW - w - m - 8 : m + 8, ey = Math.max(m + 40, Math.min(GH - h - m, y));
+  var P = FIT.phone; if(P && ex < P.right && ex + w > P.left && ey + h > P.top - 4) ey = Math.max(m + 40, P.top - h - 10);   /* never on the phone */
+  return [Math.round(ex), Math.round(ey), Math.round(w), Math.round(h), ar];
+}
 function drawSigns(s, poles){
   if(!VAR || view.noSigns) return;
   var bt = (performance.now() - t0) / 500, six = Math.floor(bt * 4);
   Object.keys(DOOR_SIGNS).forEach(function(k, i){
     var r = signRect(k), im = signIm(k); if(!r || !im) return;
     var x = view.ox + r[0]*s, y = view.oy + r[1]*s, w = (r[2]-r[0])*s, h = (r[3]-r[1])*s;
+    if(k === 'lot'){ view.lotEdge = null; var ed = scavEdge(x, y, w, h); if(ed){ if(poles) return; x = ed[0]; y = ed[1]; r = r.slice(0, 4); view.lotEdge = ed; } }   /* __SCAVENGE_IN_SIGHT__: a lot off the glass hangs its plate at the edge, pointing to it */
     var drop = ((Math.imul(six + 1, 2654435761) ^ (i * 97)) >>> 0) % 23 === 0;   /* one sixteenth in about 23 the tube drops out */
     var lit = drop ? .3 : .82 + .18*Math.max(0, Math.sin(bt*Math.PI));
+    if(k === 'lot' && SCAV_SIGN.key !== 'SCAVENGE') lit = .55;   /* __SCAVENGE_IN_SIGHT__: picked clean, the tube is off */
     if(poles){ if(r[4] != null){ cx.fillStyle = 'rgba(28,22,16,.95)'; cx.fillRect(Math.round(x + w/2 - Math.max(1, s*4)), Math.round(y + h), Math.max(2, Math.round(s*8)), Math.round(view.oy + r[4]*s - (y + h))); } return; }   /* the pole */
     cx.save();
     cx.fillStyle = 'rgba(10,8,6,.86)'; cx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
@@ -4808,6 +4840,8 @@ function drawSigns(s, poles){
     cx.globalAlpha = lit; cx.imageSmoothingEnabled = true;
     cx.drawImage(im, Math.round(x + (w-iw)/2), Math.round(y + (h-ih)/2), Math.round(iw), Math.round(ih));
     cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = lit*.25; cx.drawImage(im, Math.round(x + (w-iw)/2), Math.round(y + (h-ih)/2), Math.round(iw), Math.round(ih));   /* the tube's own light */
+    if(k === 'lot' && view.lotEdge){ var ar = view.lotEdge[4], ay = y + h/2, ax = ar > 0 ? x + w + 2 : x - 2, aw = Math.max(5, h*.22);   /* the arrow to the lot */
+      cx.globalAlpha = lit; cx.fillStyle = 'rgba(236,220,178,.9)'; cx.beginPath(); cx.moveTo(ax + ar*aw, ay); cx.lineTo(ax, ay - aw); cx.lineTo(ax, ay + aw); cx.closePath(); cx.fill(); }
     cx.restore();
   });
   view.signs = Object.keys(DOOR_SIGNS).filter(function(k){ return !!signRect(k); });
@@ -5158,12 +5192,34 @@ var CAMP_FIRE = {x:945, y:786};
 function campBoxes(){
   if(VAR.camp2 && window.BohemiaCampLook){ ORDER = BohemiaCampLook.boxes(VAR, personH()); var N2 = BohemiaCampLook.names(); for(var n2 in N2) B[n2] = N2[n2];
     if(WALK.data && WALK.data.pictures){ var bl2 = BohemiaCampLook.blocks(personH()), was2 = WALK.data.pictures[VAR.src]; if(!was2 || JSON.stringify(was2.blocks) !== JSON.stringify(bl2)){ WALK.data.pictures[VAR.src] = {blocks:bl2}; WALK.grid = null; } }   /* he walks round his own tents */
-    return; }   /* __CAMP_TWO__: every piece of his camp is a door */
+    campLot(); return; }   /* __CAMP_TWO__: every piece of his camp is a door */
   var H = VAR.hotspots || {};
   if(H.clinic) VAR.boxes.tent = H.clinic.box;
   if(H.barber) VAR.boxes.retinue = H.barber.box;
   if(H.stall) VAR.boxes.cart = H.stall.box;
   ORDER = ['tent','retinue','cart'].filter(function(k){ return VAR.boxes[k]; });
+  campLot();
+}
+/* __SCAVENGE_IN_SIGHT__ (TOWN ONE 12/12, rule 629(b) 'and the camp too'): the camp stands on a block of the map, and the scavenge game
+   already plays that block's own board (scavAsk reads S.place.block; lotKey keeps one count a block). It had no door. Now a patch of
+   open ground beside the supplies (else the cart, else the tent) is the camp's lot, its SCAVENGE plate on a pole: the first of four
+   sides that lies on no other piece, inside the picture and off the walk's blocks (a house), so nothing of it stands on a building
+   (rule 444(b)) */
+function campLot(){
+  delete VAR.boxes.lot; ORDER = ORDER.filter(function(k){ return k !== 'lot'; });
+  if(!S.camp || !Array.isArray(S.place.block)) return;
+  var a = VAR.boxes.supplies || VAR.boxes.cart || VAR.boxes.tent; if(!a) return;
+  var ph = personH(), w = Math.max(70, ph*1.2), h = Math.max(40, ph*.6), gap = ph*.45, W = picW(), H = picH();
+  var others = ORDER.map(function(k){ return VAR.boxes[k]; }).filter(Boolean);
+  var hits = function(r){ return others.some(function(q){ return r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]; }); };
+  var bl = null; try{ bl = walkBlocks(); }catch(e){}
+  var walled = function(r){ if(!bl) return false; try{ return leadBlocked((r[0]+r[2])/2, r[3] - 2) || leadBlocked(r[0] + 4, r[3] - 2) || leadBlocked(r[2] - 4, r[3] - 2); }catch(e){ return false; } };
+  var C = [[a[2] + gap, a[3] - h], [a[0] - gap - w, a[3] - h], [(a[0]+a[2])/2 - w/2, a[3] + gap], [a[2] + gap, a[3] + gap], [a[0] - gap - w, a[3] + gap]];
+  for(var i = 0; i < C.length; i++){ var r = [Math.round(C[i][0]), Math.round(C[i][1]), Math.round(C[i][0] + w), Math.round(C[i][1] + h)];
+    if(r[0] < 8 || r[1] < 8 || r[2] > W - 8 || r[3] > H - 8 || hits(r) || walled(r)) continue;
+    var was = VAR.campLot; VAR.boxes.lot = r; ORDER.push('lot'); VAR.campLot = r;
+    if(VAR.signs && (!was || was.join() !== r.join())) Object.keys(VAR.signs).forEach(function(k){ if(/^lot:/.test(k)) delete VAR.signs[k]; });   /* the plate follows its ground */
+    return; }
 }
 function campTitle(){ var c = S.campInfo || {}; if(typeof c.day !== 'number') return 'YOUR CAMP';
   var m = Math.floor(c.min || 0); return 'DAY ' + c.day + '  ' + String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0'); }   /* the clock, whole on a phone's bar (BREAK CAMP says where he is) */
@@ -5888,17 +5944,21 @@ var STREET_LINES = ["You're new here, huh? Don't drink from the wash. That shit 
   "Are you with a crew? Keep them close. Some nasty shit walks around out here at night.",
   "The stall had meds yesterday, and they were all gone by noon. God damn it.",
   "If you see a man with a chip behind his ear, walk the other way. I'm not fucking around."];
-/* WHO ARE YOU (PEOPLE [ask the crowd], 10/19): a person in the crowd is SOMEBODY ON THE STREET until you ask, the people
-   engine's own ruling (A NAME IS EARNED, NEVER GIVEN: nameOf is null for a stranger). Ask, and they answer from the one
-   roll (engine/bohemia_names.js) keyed by this place and their spot in the crowd, the name reading as the face they wear.
-   The spot, not the draw order: night halves the crowd and market day fills it, and the person at a spot keeps the same
-   look through all of it (each spot draws its own six dice), so the same tap is the same person at every visit. The
-   place remembers you asked (bohemia.met.v1, and the game is told), so next time the bubble says the name. Battle
-   Brothers names a place's few leading people and leaves everybody else nameless; here anybody you ask becomes
-   somebody you can come back to. The lines are draft:true; the player asks in English (his first votes). */
-var METKEY = 'bohemia.met.v1';
-function metRec(){ if(!S.met){ try{ S.met = JSON.parse(localStorage.getItem(METKEY) || 'null'); }catch(e){} if(!S.met || typeof S.met !== 'object') S.met = {}; } return S.met; }
-function metSave(){ try{ localStorage.setItem(METKEY, JSON.stringify(S.met)); }catch(e){} }
+/* NOBODY ASKS 'WHO ARE YOU?' (TOWN ONE 12/12, VAMILY rule 627; Paolo 12/12: 'we can get rid of the mechanic of asking people who
+   they are... obviously we don't know anyone's names. So I don't want to just like instantly like, you know who the fuck everyone is...
+   I don't know how much data that's taking up playing it live, trying to track who you said hi to and who you asked their name').
+   The 10/19 button (PEOPLE [ask the crowd]) is gone. A person in the crowd reads as what he is, by what he wears (THE COOK in the
+   apron, A SCRAPPER with his arms bare, A MAN ON THE STREET), never a name he never told you. A tap and he talks at once; now and
+   then he says his name in his own line, the natural way, and from then he wears it: the name is kept ON THE PERSON (p.told) and
+   nowhere else. No list of who you met or asked is kept or saved (bohemia.met.v1 is dead, swept off the phone below, and the game's
+   save hands nothing back). The name is the one roll (engine/bohemia_names.js) keyed by the place and his spot in the crowd, so the
+   man at a spot is the same man with the same name whenever he tells it. The words are draft:true. */
+var CROWD_IS = {cast_apron:'THE COOK', cast_barearms:'A SCRAPPER', cast_pack:'A HAULER', cast_bedroll:'A DRIFTER', cast_widebrim:'A FIELD HAND',
+  cast_satchel:'A RUNNER', cast_shortcoat:'A MECHANIC', cast_longcoat:'A TRADER', cast_poncho:'A WANDERER', cast_cape:'A TRAVELLER',
+  faction_homeless:'A MAN WITH NO HOME'};   /* draft:true */
+function crowdIs(p){ var l = String((p && p.look) || ''); if(CROWD_IS[l]) return CROWD_IS[l]; var f = /^faction_([a-z]+)$/.exec(l); return f ? 'ONE OF THE ' + f[1].toUpperCase() : 'A MAN ON THE STREET'; }
+try{ localStorage.removeItem('bohemia.met.v1'); }catch(e){}   /* the 10/19 list of who you asked, swept off the phone */
+var TELLS_NAME = .3;   /* about one stranger's line in three (the place, his spot and the day pick which) says who he is */
 function crowdKey(p){ return S.place.name + ':' + p.slot; }
 /* the name reads as the face he wears: a rolled person's beard reads as a man and his skin band picks the people the name
    comes from (rule 120(d): a name, a face and a body are one person) */
@@ -5906,22 +5966,16 @@ function crowdRoll(p){ if(!window.BohemiaNames) return null;
   var P = window.BohemiaRigBodies && BohemiaRigBodies.person && BohemiaRigBodies.person(p.look);
   if(P && !P.sex) P = Object.assign({}, P, {sex:'m'});   /* __A_FEW_WOMEN_AT_THE_POST__ (rule 203): every body on the rig is a man's until a woman's is built (sex 'f'), so a man never wears a woman's name */
   return BohemiaNames.roll('crowd:' + crowdKey(p), {sex: BohemiaNames.faceReads(p.look) || (P && P.sex), skin: P ? P.skin : undefined}); }
-function crowdName(p){ var m = metRec()[crowdKey(p)]; return m ? m.name : null; }
-var SAYS_NAME = ["{full}. I'm out here most days, by the stall.",
-  "Me? {full}. Now you know, so don't forget it.",
-  "{given}. {full}, if you're writing it down.",
-  "{full}. Ask for {given}, everybody on this street knows me.",
-  "Name's {full}. Been on this corner since the lights went out."];
+function crowdName(p){ return (p && p.told) || null; }   /* the name he told you, on him; nothing else remembers */
+var SAYS_NAME = ["Name's {full}. I'm out here most days, by the stall, if you need something.",
+  "I'm {given}. {full}. Everybody on this street knows me, so now you do too.",
+  "They call me {given}. {full}, if anybody asks who sent you.",
+  "{full}. I've been on this corner since the lights went out. Don't forget it.",
+  "I'm {full}. You're new here, huh? Keep your head down at night."];   /* draft:true: said unasked, in his own line */
 var SAYS_NAME_ES = "Soy {given}. {full}, pa' que sepas.";   /* only from somebody whose people speak it, a third of the time */
 function saysName(p, n){
   var R = rng(seedOf('says:' + crowdKey(p))), t = (n.heritage === 'hispanic' && R() < .34) ? SAYS_NAME_ES : SAYS_NAME[Math.floor(R()*SAYS_NAME.length)];
   return t.replace(/\{full\}/g, n.full).replace(/\{given\}/g, n.given);
-}
-function askCrowd(p){
-  var n = crowdRoll(p); if(!n) return;
-  metRec()[crowdKey(p)] = {name:n.full, look:p.look, day:S.day||0}; metSave();
-  post('met', {who:'settle-crowd:' + crowdKey(p), name:n.full, look:p.look, heritage:n.heritage, skin:n.skin});
-  openPerson(p, saysName(p, n));
 }
 function openPerson(p, said){
   try{ leadToPerson(p); }catch(e){}   /* __THE_WALK_UP__: he walks up to the man you tapped while the talk opens */
@@ -5935,15 +5989,14 @@ function openPerson(p, said){
   S.open = 'person'; S.person = p;
   var body = document.getElementById('sbody'); body.textContent = '';
   var r = null, line = said;
-  if(!line){ var R = rng(seedOf(S.place.name + ':said:' + p.slot + ':' + (S.day||0))); r = R() < .35 ? nextRumour() : null;
-    line = r ? r.says : STREET_LINES[Math.floor(R()*STREET_LINES.length)]; }
+  if(!line){ var R = rng(seedOf(S.place.name + ':said:' + p.slot + ':' + (S.day||0)));
+    if(!crowdName(p) && R() < TELLS_NAME){ var tn = crowdRoll(p); if(tn){ p.told = tn.full; line = saysName(p, tn); } }   /* __NOBODY_ASKS__: the name comes out in his own line */
+    if(!line){ r = R() < .35 ? nextRumour() : null; line = r ? r.says : STREET_LINES[Math.floor(R()*STREET_LINES.length)]; } }
   var who = 'settle-crowd:' + crowdKey(p), name = crowdName(p);
   var w = document.createElement('div'); w.className = 'who'; w.appendChild(mouth(face(null, who, p.look), line));
   var sy = document.createElement('div'); sy.className = 'say';
-  var n = document.createElement('div'); n.className = 'nm'; n.textContent = name ? name.toUpperCase() : 'SOMEBODY ON THE STREET'; sy.appendChild(n);   /* draft:true */
+  var n = document.createElement('div'); n.className = 'nm'; n.textContent = name ? name.toUpperCase() : crowdIs(p); sy.appendChild(n);   /* draft:true: what he is until he says who */
   var pp = document.createElement('p'); pp.textContent = line; sy.appendChild(pp); w.appendChild(sy); body.appendChild(w);
-  if(!name && window.BohemiaNames){ var acts = document.createElement('div'); acts.className = 'acts';
-    acts.appendChild(act('Who are you?', '', function(){ askCrowd(p); })); body.appendChild(acts); }
   /* EYES [eyes: crowd taps]: everybody else the finger was on stands here as a face, one tap each, so the man behind
      another is reached without a second tap on a street the sheet now covers */
   var others = (TAPPED.who || []).filter(function(q){ return q !== p && !q.post; }).slice(0, 3);
@@ -5951,7 +6004,7 @@ function openPerson(p, said){
     var lb = document.createElement('span'); lb.textContent = 'ALSO HERE'; al.appendChild(lb);   /* draft:true */
     others.forEach(function(q){ var b = document.createElement('button'); b.type = 'button'; b.className = 'alsoface'; b.dataset.who = q.keeper ? q.k : 'crowd' + q.slot;
       var f = q.keeper ? face(q.k) : face(null, 'settle-crowd:' + crowdKey(q), q.look); f.classList.add('small'); b.appendChild(f);
-      b.setAttribute('aria-label', q.keeper ? keeperName(q.k) : (crowdName(q) || 'somebody on the street'));
+      b.setAttribute('aria-label', q.keeper ? keeperName(q.k) : (crowdName(q) || crowdIs(q).toLowerCase()));
       b.addEventListener('click', function(){ TAPPED.who = [q].concat(TAPPED.who.filter(function(x){ return x !== q; })); openPerson(q); });
       al.appendChild(b); });
     body.appendChild(al); }
@@ -5961,6 +6014,7 @@ function openPerson(p, said){
 /* a sign under the finger (its plate, never under a thumb's 44 points): it hangs in front of everything, so a tap on it is its door */
 function signAt(x, y){
   if(!VAR || view.noSigns || inPad(x, y)) return null;
+  var E = view.lotEdge; if(E && ORDER.indexOf('lot') >= 0 && x >= E[0] - 10 && x <= E[0] + E[2] + 10 && y >= E[1] - 6 && y <= E[1] + E[3] + 6)return 'lot';   /* __SCAVENGE_IN_SIGHT__: the edge plate is the lot's (the tap pans to it) */
   var px = (x - view.ox)/view.s, py = (y - view.oy)/view.s, m = 22/view.s, hit = null, near = null;
   Object.keys(DOOR_SIGNS).forEach(function(k){ var r = signRect(k); if(!r) return; var cxp = (r[0]+r[2])/2, cyp = (r[1]+r[3])/2, hw = Math.max((r[2]-r[0])/2, m), hh = Math.max((r[3]-r[1])/2, m);
     if(px >= r[0] && px <= r[2] && py >= r[1] && py <= r[3]) hit = k;
@@ -6114,7 +6168,8 @@ var HOLDK = { t: null };   /* WORDS rule 316: the hold on one of his men */
     ONE_TAP.t = performance.now(); ONE_TAP.x = e.clientX; ONE_TAP.y = e.clientY;   /* __ONE_TAP_ONE_ANSWER__: the click this same touch still owes belongs to the picture */
     if(S.camp && window.BohemiaCampLook && BohemiaCampLook.tap()) return;   /* __CAMP_TWO__ (rule 269(c)): a tap skips the pitch */
     var r = cv.getBoundingClientRect(), sk = signAt(e.clientX - r.left, e.clientY - r.top);
-    if(sk){ openB(sk); return; }   /* the sign hangs in front of everybody: its door, one tap (TUNING's change 7) */
+    if(sk){ if(sk === 'lot' && view.lotEdge) try{ where('lot'); }catch(er){}   /* __SCAVENGE_IN_SIGHT__: the edge plate brings the lot onto the glass */
+      openB(sk); return; }   /* the sign hangs in front of everybody: its door, one tap (TUNING's change 7) */
     var k = hitAt(e.clientX - r.left, e.clientY - r.top);   /* WORLD 33 (rule 620): a shop the town lacks is a plain dark building, not a door: nothing answers a finger on it */
     var pe = tapPerson(e.clientX - r.left, e.clientY - r.top, !!k);   /* EYES [eyes: crowd taps]: the nearest body, then the next one under the finger */
     /* a building's own tap spot beats the crowd standing in front of it, except on the man's own body (EYES [eyes: crowd taps]:
@@ -7176,7 +7231,7 @@ function openB(k, line){
   S.open = k;
   if(/^h\d+$/.test(k)){ if(window.BohemiaHeard) BohemiaHeard.opened(k, view.night ? NIGHT_TRIM : null); homeThingSheet(k); return; }   /* __EVERYTHING_HIS_LIVES_THERE__; what stands there answers (SOUNDS THREE 11/28) */
   var hShut = homeShut(k); if(hShut){ homeShutSheet(k, hShut); return; }   /* __WHAT_YOU_BUILD_OPENS_A_DOOR__ */
-  if(S.camp){ campSheet(k); return; }   /* __THE_CAMP__ */
+  if(S.camp && k !== 'lot'){ campSheet(k); return; }   /* __THE_CAMP__ (the camp's lot is the town's lot sheet: __SCAVENGE_IN_SIGHT__) */
   if(window.BohemiaHeard){ BohemiaHeard.night(view.night); BohemiaHeard.opened(k, view.night ? NIGHT_TRIM : null); }   /* SOUNDS 10/18: the building answers with its recording */
   /* the bar's first line each visit is the free news from down the road (newsFree); here's own trait the elder already said */
   var free = (k==='bar' && !line) ? newsFree() : null;
@@ -7797,7 +7852,6 @@ function open(o){
   if(o.contracts) S.held = o.contracts.slice(0,SLOTS);
   if(Array.isArray(o.done)) S.done = o.done.slice();   /* WORLD [eyes: a done job comes back]: what he finished, never on the board again */
   if(o.hired) S.hired = o.hired;
-  if(o.met && typeof o.met === 'object'){ S.met = o.met; metSave(); }   /* PEOPLE [ask the crowd]: the game's save hands who you have asked */
   if(typeof o.crewSize === 'number') S.crewSize = o.crewSize;
   if(o.place){ S.rounds = 0; S.heardIds = {}; S.freeSaid = false; leadReset(); FIT.zoom = 1; PINCH.pts = {}; PINCH.on = null; pinchOut(1); view.cx = null; view.cy = null; }   /* __PINCH_OUT_TO_THE_MAP__: a town opens at its fit */   /* __THE_WALK_UP__: a new place, he stands in it fresh */   /* a new visit, a new night at the bar, a new free one */
   /* __THE_SPOILS__ (RUN TWO 10/24, rule 156(c)): the stash is read on EVERY visit. MEASURED: the map keeps this screen's frame
@@ -7893,7 +7947,8 @@ window.BohemiaSettlement = {restock:function(){ restock(); }, dark:function(){ r
       path:LEAD.path ? LEAD.path.map(function(q){ return {x:q.x, y:q.y}; }) : null, z:leadZ(), blocked:function(x, y){ return leadBlocked(x, y); }}; },   /* __THE_WALK_UP__ */
   pinch:function(){ return {zoom:FIT.zoom, max:zoomMax(), out:PINCH.out, on:!!PINCH.on}; }, _box:function(k){ return VAR && VAR.boxes[k] ? tapBox(k) : null; }, _raw:function(k){ return VAR && VAR.boxes[k] ? VAR.boxes[k].slice() : null; }, padPic:function(){ return FIT.padPic ? FIT.padPic.slice() : null; }, picIn:function(){ return picIn(); },   /* __NOTHING_TAPPABLE_UNDER_THE_PHONE__: the drawn box, the phone's ground in the picture, the picture on the glass */ fit:function(){ return {open:FIT.open, phone:FIT.phone, fit:FIT.fit, zoom:FIT.zoom, s:view.s, ox:view.ox, oy:view.oy, pw:picW()*view.s, ph:picH()*view.s, W:view.W, H:view.H, n:FIT.n}; }, drawnSrc:function(){ return VAR ? (VAR.pic ? VAR.pic.src : VAR.src) : null; }, night:function(){ return !!view.night; },   /* __THE_TOWN_IS_ONE_PICTURE__: which of the pair is drawn */ flip:function(){ return {on:FLIP.on, n:FLIP.n, frames:FLIP.frames, worst:Math.round(FLIP.worst), dur:FLIP.dur, reduced:!!FLIP.reduced, log:FLIP.log.slice(-6), trace:FLIP.trace || [], pairs:FLIP.pairs || 0, shape:VAR && VAR.shape || 'tier', src:VAR ? VAR.src : null, want:(townComp() || {}).src || null}; },   /* __THE_TOWN_FITS_THE_SCREEN__, __PINCH_OUT_TO_THE_MAP__, __THE_FLIP_GLIDES__ */ peopleUnder:function(x,y){ var L = peopleAt(x,y); return hitAt(x,y) ? L.filter(function(p){ return p.keeper || onBody(p,x,y); }) : L; }, onBody:function(p,x,y){ return onBody(p,x,y); }, peopleAt:function(x,y){ return peopleAt(x,y); }, tapPerson:function(x,y){ return tapPerson(x,y); }, junk:function(){ return junkSale(); }, isJunk:isJunk, sellJunk:function(){ return sellJunk(S.open); }, heardInput:function(t){ return heardInput(t == null ? performance.now() : t); }, personAt:function(x,y){ return personAt(x,y); }, scale:function(){ return {door:DOOR_PX[S.place.tier] || 136, person:personH(), s:view.s}; }, _view:function(){ return {ox:view.ox, oy:view.oy, s:view.s, W:view.W, H:view.H, pw:picW(), ph:picH()}; }, folk:function(){ return folkList(); }, walkers:function(on){ view.noBusy = on === false; }, glow:function(on){ view.noGlow = on === false; }, signs:function(on){ view.noSigns = on === false; return Object.keys(DOOR_SIGNS).map(function(k){ var r = signRect(k); return r ? {k:k, icon:DOOR_SIGNS[k], r:r} : null; }).filter(Boolean); }, still:function(on){ view.still = on !== false; },   /* off: held for a measurement (the walkers; the three doors' glow) */ busy:function(t){ var now = t == null ? performance.now() : t; return busyList().filter(function(w){ return !w.crewMan; }).map(function(w){ var a = busyAt(w, now); return {look:w.look, x:a.x, y:w.y, turn:a.turn, walking:a.walking != null, a:w.a, b:w.b}; }); }, recruits:function(){ return recruitsHere(); }, womanAt:function(key, i){ return womanAt(key, i); }, keeperName:function(k){ return keeperName(k); }, crowdRolled:function(q){ var r = crowdRoll(q); return r ? r.full : null; }, womenShare:function(){ return womenShare(); }, womenLooks:function(){ return womenLooks(); }, womenFile:function(){ return WOMEN.share; }, itemName:function(kind, id){ var L = kind === 'weapon' ? BB.weapons : kind === 'shields' ? BB.armor.shields : BB.armor[kind], r = (L || []).filter(function(x){ return x.id === id; })[0]; return !r ? null : kind === 'weapon' ? weaponItem(r).name : armourItem(kind, r).name; }, shopCrew:function(){ return shopCrew(); }, shopMark:function(it){ var b = onMan(it); return b ? b.dataset.man : null; } /* ONE COMPANY (rule 327): the shop's green 'on him' mark for a piece, the man it names */, mend:function(){ return mendList(); }, tape:function(){ return tapeOn() ? {shelf:tapeShelfNow(), sold:tapeSold(), full:BohemiaStallPrices.tapeShelf(STALLP, tapeCtx()), roll:tapeCost(1), stack:tapeCost(TAPE_STACK), period:tapePeriod()} : null; }, bats:function(){ return bats(); }, namesIn:function(){ return BB.names !== undefined; }, weaponName:function(id){ var r = BB.weapons && BB.weapons.filter(function(x){ return x.id === id; })[0]; return r ? weaponItem(r).name : null; }, weaponsReady:function(){ return !!(BB.weapons && BB.armor); }, weaponItem:function(id){ var r = BB.weapons && BB.weapons.filter(function(x){ return x.id === id; })[0]; return r ? weaponItem(r) : null; }, shotReady:function(){ return BB.pistolShot !== undefined; }, weaponTile:function(id){ var it = this.weaponItem(id), im = it && weaponPack(it); return im ? im.getAttribute('src') : null; }, rareAt:function(key, i){ return rareAt(key, i); }, rareOn:function(){ return rareOn(); }, showRare:function(kind){ S.forceRare = kind || null; S.postKey = null; if(S.open === 'hall') openB('hall'); return S.forceRare; }, rareMen:function(){ return RARE ? (RARE.men || []).map(function(m){ return {kind:m.kind, look:m.look, ready:rareLookReady(m.look), tiers:rareTiers(m)}; }) : null; }, rareChance:function(){ return rareChance(); }, rareKey:function(day){ return S.place.name + ':' + postWeek(day == null ? buildDay() : day); }, traitOf:function(r){ return hireTrait(r); }, ceilingOf:function(r){ return hireCeil(r); }, talentsOf:function(r){ return hireTalents(r); }, kitOf:function(r){ return hireKit(r); }, priceOf:function(r){ return hallPrice(r); }, whyOf:function(r){ return pricyWhy(r); }, hallParts:function(r){ return hallParts(r); }, hallMed:function(){ return S.hallMed || null; }, hallSort:function(){ return S.hallSort || 'best'; }, ceilReady:function(){ return ceilReady(); }, crewTown:function(){ CREW_T.list = null; return crewTown(); }, crewCall:function(fn){ CREW_CALL = typeof fn === 'function' ? fn : null; CREW_T.list = null; CREW_GEN++; return !!CREW_CALL; }, crewOver:function(fn){ if(fn === null) CREW_OVER = []; else if(typeof fn === 'function' && CREW_OVER.indexOf(fn) < 0) CREW_OVER.push(fn); return CREW_OVER.length; }, crewAgain:function(){ CREW_T.list = null; CREW_GEN++; return true; }, crewHere:function(){ return folkList().filter(function(p){ return p.crewMan; }).concat(busyList().filter(function(w){ return w.crewMan; })); }, crewGround:function(){ return crewGround([]); }, onGround:function(x, y){ return !leadBlocked(x, y); }, doorFronts:function(){ var h = personH(); return ORDER.filter(function(k){ return VAR && VAR.boxes[k] && k !== 'build'; }).map(function(k){ var b = VAR.boxes[k]; return {k:k, x:(b[0]+b[2])/2, y:b[3], w:Math.max(70, (b[2]-b[0])*.25), h:h * .55}; }); }, picSrc:function(){ return VAR ? VAR.src : null; }, toScreen:function(x, y){ return {x:view.ox + x*view.s, y:view.oy + y*view.s}; }, drawMs:function(n){ var t = []; for(var i = 0; i < (n || 20); i++){ var a = performance.now(); draw(); t.push(performance.now() - a); } return t; },   /* __YOUR_CREW_LIVES_IN_THE_TOWN__: the measured frame */ ceilRef:function(){ return ceilRef(); }, bargainOf:function(r){ return isBargain(r, S.hallMed); },   /* __THE_BEST_RECRUIT_AT_THE_TOP__ */ traitsIn:function(){ return !!(MEN_TRAITS && BGX); }, turnAt:function(i, ms){ var L = folkList(); return L[i] ? turnOf(L[i], ms) : null; }, crowdCount:function(){ return crowdCount(); }, traitsNow:function(){ return (S.traits||[]).map(function(t){ return t.id; }); }, bagSlots:BAG_SLOTS, where:where, lookAt:lookAt, ready:function(){ return !!(VAR && PIC.day && PIC.day.complete); }, open:open, state:S, buildings:B, tiers:TIERS, offers:OFFERS, order:function(){ return ORDER.slice(); }};
 /* __SEARCH_THE_LOT_ANSWERS__: read only, this place's lot as the button sees it (its own count, what a press will do) */
-try{ window.BohemiaSettlement.lot = function(){ var l = left(); return {key:lotKey(), left:l.left, total:l.total, dead:deadLeft(), why:lotWhyNot(), open:!!document.getElementById('scavgame'), cover:!!document.getElementById('scavcover')}; }; }catch(e){}
+try{ window.BohemiaSettlement.lot = function(){ var l = left(); return {key:lotKey(), left:l.left, total:l.total, dead:deadLeft(), why:lotWhyNot(), open:!!document.getElementById('scavgame'), cover:!!document.getElementById('scavcover'),
+    sign:(function(){ var r = ORDER.indexOf('lot') >= 0 ? signRect('lot') : null; return {word:scavSignWord(), drawn:(view.signs || []).indexOf('lot') >= 0, edge:view.lotEdge ? view.lotEdge.slice() : null, pic:r ? r.slice(0, 4) : null, glass:r ? [view.ox + r[0]*view.s, view.oy + r[1]*view.s, view.ox + r[2]*view.s, view.oy + r[3]*view.s].map(Math.round) : null}; })()}; }; }catch(e){}   /* __SCAVENGE_IN_SIGHT__: the plate, where it hangs on the glass */
 
 window.addEventListener('message', function(e){
   var d = e.data || {};

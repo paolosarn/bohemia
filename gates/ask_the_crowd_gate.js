@@ -68,30 +68,33 @@ function fn(src, name) {   /* lift one function's source out of the screen, by b
 }
 
 head('A  the screen is wired');
-var folkSrc = (fn(SCREEN, 'folkList') || '') + (fn(SCREEN, 'folkMake') || ''), openSrc   /* PLUMBER 8 11/10: re-aimed to the screen as shipped (11/8 tree): folkList now guards re-entry and hands the build to folkMake(pm, key), where the crowd is pushed */ = fn(SCREEN, 'openPerson'), askSrc = fn(SCREEN, 'askCrowd'),
+var folkSrc = (fn(SCREEN, 'folkList') || '') + (fn(SCREEN, 'folkMake') || ''), openSrc   /* PLUMBER 8 11/10: re-aimed to the screen as shipped (11/8 tree): folkList now guards re-entry and hands the build to folkMake(pm, key), where the crowd is pushed */ = fn(SCREEN, 'openPerson'),
   rollSrc = fn(SCREEN, 'crowdRoll'), keySrc = fn(SCREEN, 'crowdKey'), nameSrc = fn(SCREEN, 'crowdName'), openAll = fn(SCREEN, 'open');
 ok('a crowd person carries their spot in the crowd', !!folkSrc && /out\.push\(\{crowd:true, slot:q,/.test(folkSrc));
 ok('the sheet keys a person by place and spot, never by the draw order', !!keySrc && /S\.place\.name \+ ':' \+ p\.slot/.test(keySrc) &&
   !!openSrc && openSrc.indexOf('indexOf(p)') < 0 && /'settle-crowd:' \+ crowdKey\(p\)/.test(openSrc));
-ok('the bubble is SOMEBODY ON THE STREET until asked, the name after', !!openSrc &&
-  /n\.textContent = name \? name\.toUpperCase\(\) : 'SOMEBODY ON THE STREET'/.test(openSrc) && /name = crowdName\(p\)/.test(openSrc));
-ok('\'Who are you?\' only for a stranger, and it asks', !!openSrc && /if\(!name && window\.BohemiaNames\)/.test(openSrc) &&
-  /act\('Who are you\?', '', function\(\)\{ askCrowd\(p\); \}\)/.test(openSrc));
-ok('the answer is the one roll at the crowd key with the face\'s reading (10/23: a rolled person\'s beard and skin band read too)', !!rollSrc &&
-  /BohemiaNames\.roll\('crowd:' \+ crowdKey\(p\), \{sex: BohemiaNames\.faceReads\(p\.look\)( \|\| \(P && P\.sex\), skin: P \? P\.skin : undefined)?\}\)/.test(rollSrc) && !!askSrc && /crowdRoll\(p\)/.test(askSrc));
-ok('the place remembers, under its own key, and the game is told', /var METKEY = 'bohemia\.met\.v1'/.test(SCREEN) && !!askSrc &&
-  /metRec\(\)\[crowdKey\(p\)\] = \{name:n\.full/.test(askSrc) && /metSave\(\)/.test(askSrc) && /post\('met', \{who:'settle-crowd:' \+ crowdKey\(p\), name:n\.full/.test(askSrc) &&
-  !!nameSrc && /metRec\(\)\[crowdKey\(p\)\]/.test(nameSrc));
-ok('the game\'s save can hand the met back', !!openAll && /if\(o\.met && typeof o\.met === 'object'\)\{ S\.met = o\.met; metSave\(\); \}/.test(openAll));
+/* TOWN ONE 12/12 (VAMILY rule 627, Paolo 12/12: 'we can get rid of the mechanic of asking people who they are'): the 10/19 button
+   is gone. A stranger reads as what he is, he talks at once, and his name comes out in his own line; the name lives on the person */
+ok('rule 627: the bubble is what he is (crowdIs) until he says his name, the name after', !!openSrc &&
+  /n\.textContent = name \? name\.toUpperCase\(\) : crowdIs\(p\)/.test(openSrc) && /name = crowdName\(p\)/.test(openSrc) && /var CROWD_IS = \{cast_apron:'THE COOK', cast_barearms:'A SCRAPPER'/.test(SCREEN) &&
+  /'A MAN ON THE STREET'/.test(fn(SCREEN, 'crowdIs') || ''));
+ok('rule 627: no \'Who are you?\' and no askCrowd anywhere in the screen', !/Who are you\?'/.test(SCREEN) && !/askCrowd/.test(SCREEN));
+ok('rule 627: the name comes out in his own line, the one roll at the crowd key with the face\'s reading, and he wears it from then', !!rollSrc &&
+  /BohemiaNames\.roll\('crowd:' \+ crowdKey\(p\), \{sex: BohemiaNames\.faceReads\(p\.look\)( \|\| \(P && P\.sex\), skin: P \? P\.skin : undefined)?\}\)/.test(rollSrc) &&
+  /if\(!crowdName\(p\) && R\(\) < TELLS_NAME\)\{ var tn = crowdRoll\(p\); if\(tn\)\{ p\.told = tn\.full; line = saysName\(p, tn\); \} \}/.test(openSrc || ''));
+ok('rule 627: nothing remembers who you met but the person (no bohemia.met.v1 written, no S.met, no met post; the old list swept)', !!nameSrc &&
+  /return \(p && p\.told\) \|\| null;/.test(nameSrc) && !/setItem\([^)]*met/i.test(SCREEN) && !/S\.met\b/.test(SCREEN) && !/post\('met'/.test(SCREEN) &&
+  /localStorage\.removeItem\('bohemia\.met\.v1'\)/.test(SCREEN));
+ok('rule 627: the game\'s save hands nothing back', !!openAll && !/o\.met\b/.test(openAll));
 ok('a face handed while a person speaks reopens the person, not a building called person',
   /if\(S\.open === 'person' && S\.person\) openPerson\(S\.person\); else if\(S\.open\) openB\(S\.open\);/.test(SCREEN) &&
   !/BOHEMIA_SETTLEMENT_FACE' && d\.who\)\{ S\.faces\[d\.who\] = d\.src; if\(S\.open\) openB\(S\.open\); \}/.test(SCREEN));
 ok('the screen loads the roller before its own script', SCREEN.indexOf('../engine/bohemia_names.js') > 0 &&
-  SCREEN.indexOf('../engine/bohemia_names.js') < SCREEN.indexOf('var METKEY'));
+  SCREEN.indexOf('../engine/bohemia_names.js') < SCREEN.indexOf('var CROWD_IS'));
 /* the answer lines: English, the name in every one, Spanish only from somebody whose people speak it */
 var says = (SCREEN.match(/var SAYS_NAME = \[([\s\S]*?)\];/) || [])[1] || '';
 var lines = says.match(/"[^"]*"/g) || [];
-ok('five answer lines, each says the whole name', lines.length === 5 && lines.every(function (l) { return l.indexOf('{full}') >= 0; }), lines.length + ' lines');
+ok('five lines a stranger says his name in, each says the whole name', lines.length === 5 && lines.every(function (l) { return l.indexOf('{full}') >= 0; }), lines.length + ' lines');
 var saysSrc = fn(SCREEN, 'saysName');
 ok('the Spanish answer only from a Hispanic background, a third of the time', !!saysSrc &&
   /n\.heritage === 'hispanic' && R\(\) < \.34\) \? SAYS_NAME_ES/.test(saysSrc));
@@ -148,18 +151,12 @@ var m = REC.measured;
 ok('the record covers the 26 places', m.places === 26 && PLACES.length === 26);
 ok('most of the crowd can be reached by a finger (RUN TWO owns the rest)', m.reached >= 80 && m.unreachable.length <= 13,
   m.reached + ' of ' + m.crowd_people + ', ' + m.unreachable.length + ' covered by a nearer person');
-ok('every person reached was a stranger with \'Who are you?\' first', m.stranger_first === m.reached, m.stranger_first + ' of ' + m.reached);
-ok('every person asked answered with the roll, in their own line', m.asked >= 50 && m.answered_with_the_roll === m.asked, m.answered_with_the_roll + ' of ' + m.asked);
-ok('every name asked reads as the face', m.name_reads_as_face_sex === m.asked);
-ok('every later visit, night and market day, showed the name or the stranger', m.later_visits >= 200 && m.later_visits_right === m.later_visits,
-  m.later_visits_right + ' of ' + m.later_visits);
+/* TOWN ONE 12/12 (rule 627): the record's asking and its saved names describe the 10/19 screen and are history; what stands is the roll,
+   the look by spot and a clean walk */
 ok('the same spot wore the same look at every visit', /^(\d+) of \1$/.test(m.later_same_look), m.later_same_look);
-ok('a new session kept every name asked and every stranger', m.new_session >= 75 && m.new_session_right === m.new_session, m.new_session_right + ' of ' + m.new_session);
 ok('no page error in the whole walk', m.page_errors === 0);
 var stale = REC.people.filter(function (r) { return r.asked && N.roll('crowd:' + r.place + ':' + r.slot, { sex: N.faceReads(r.look) }).full !== r.roll; });
 ok('the record is today\'s roll', stale.length === 0, stale.length + ' stale');
-ok('the answers in the record say the name the bubble shows', REC.people.filter(function (r) { return r.asked; }).every(function (r) {
-  return r.after.nm === r.roll.toUpperCase() && r.after.line.indexOf(r.roll) >= 0 && r.after.ask === false; }));
 
 head('D  rule 120(d): the face is the body\'s, the debt can only shrink');
 var now = null;

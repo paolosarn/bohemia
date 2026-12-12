@@ -1,0 +1,1537 @@
+{
+ "tag": "after",
+ "places": [
+  {
+   "name": "THE STRIP (Mob)",
+   "tier": "fortress",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    179,
+    489,
+    284,
+    580
+   ],
+   "onGlass": true,
+   "lot": {
+    "key": 1401351638,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1350,
+      586,
+      1460,
+      674
+     ],
+     "glass": [
+      193,
+      409,
+      270,
+      471
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "NELLIS GATE (Remnants)",
+   "tier": "fortress",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    179,
+    489,
+    284,
+    580
+   ],
+   "onGlass": true,
+   "lot": {
+    "key": 1400387849,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1350,
+      586,
+      1460,
+      674
+     ],
+     "glass": [
+      193,
+      409,
+      270,
+      471
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "THE DATAFORT (Network)",
+   "tier": "fortress",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    179,
+    489,
+    284,
+    580
+   ],
+   "onGlass": true,
+   "lot": {
+    "key": 3721005675,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1350,
+      586,
+      1460,
+      674
+     ],
+     "glass": [
+      193,
+      409,
+      270,
+      471
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "THE YARDS (Cartel)",
+   "tier": "fortress",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    179,
+    489,
+    284,
+    580
+   ],
+   "onGlass": true,
+   "lot": {
+    "key": 4063050750,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1350,
+      586,
+      1460,
+      674
+     ],
+     "glass": [
+      193,
+      409,
+      270,
+      471
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "THE TRUCK STOP (Caravans)",
+   "tier": "fortress",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    179,
+    489,
+    284,
+    580
+   ],
+   "onGlass": true,
+   "lot": {
+    "key": 762629220,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1350,
+      586,
+      1460,
+      674
+     ],
+     "glass": [
+      193,
+      409,
+      270,
+      471
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "THE CHAPEL (Church)",
+   "tier": "town",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    -525,
+    671,
+    -239,
+    763
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 3275453738,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      14,
+      583,
+      80,
+      64,
+      -1
+     ],
+     "pic": [
+      147.6,
+      834.5600000000001,
+      262.4,
+      926.4000000000001
+     ],
+     "glass": [
+      -422,
+      583,
+      -342,
+      647
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "DOWNTOWN (Reds)",
+   "tier": "town",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    -197,
+    615,
+    6,
+    763
+   ],
+   "onGlass": true,
+   "lot": {
+    "key": 2744507969,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      14,
+      586,
+      77,
+      61,
+      -1
+     ],
+     "pic": [
+      560,
+      838.4,
+      670,
+      926.4
+     ],
+     "glass": [
+      -134,
+      586,
+      -57,
+      647
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "THE PARK (Blues)",
+   "tier": "town",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    -197,
+    615,
+    6,
+    763
+   ],
+   "onGlass": true,
+   "lot": {
+    "key": 3453065103,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      14,
+      586,
+      77,
+      61,
+      -1
+     ],
+     "pic": [
+      560,
+      838.4,
+      670,
+      926.4
+     ],
+     "glass": [
+      -134,
+      586,
+      -57,
+      647
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "THE BLOCK PARTY (Anarchists)",
+   "tier": "town",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    -197,
+    615,
+    6,
+    763
+   ],
+   "onGlass": true,
+   "lot": {
+    "key": 180531233,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      14,
+      586,
+      77,
+      61,
+      -1
+     ],
+     "pic": [
+      560,
+      838.4,
+      670,
+      926.4
+     ],
+     "glass": [
+      -134,
+      586,
+      -57,
+      647
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "THE SHOPS (Trades)",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    751,
+    475,
+    947,
+    559
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 1129599546,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      299,
+      385,
+      77,
+      61,
+      1
+     ],
+     "pic": [
+      1375,
+      551.2,
+      1485,
+      639.2
+     ],
+     "glass": [
+      811,
+      385,
+      888,
+      447
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "THE CLINIC (Volunteers)",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    751,
+    475,
+    947,
+    559
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 4154994763,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      299,
+      385,
+      77,
+      61,
+      1
+     ],
+     "pic": [
+      1375,
+      551.2,
+      1485,
+      639.2
+     ],
+     "glass": [
+      811,
+      385,
+      888,
+      447
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "THE TUNNELS (Homeless)",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    751,
+    475,
+    947,
+    559
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 1945121903,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      299,
+      385,
+      77,
+      61,
+      1
+     ],
+     "pic": [
+      1375,
+      551.2,
+      1485,
+      639.2
+     ],
+     "glass": [
+      811,
+      385,
+      888,
+      447
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "THE COLORFUL CAMP",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    751,
+    475,
+    947,
+    559
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 2517584086,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      299,
+      385,
+      77,
+      61,
+      1
+     ],
+     "pic": [
+      1375,
+      551.2,
+      1485,
+      639.2
+     ],
+     "glass": [
+      811,
+      385,
+      888,
+      447
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "YOUR OWN CAMP (Custom)",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    751,
+    475,
+    947,
+    559
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 179410088,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      299,
+      385,
+      77,
+      61,
+      1
+     ],
+     "pic": [
+      1375,
+      551.2,
+      1485,
+      639.2
+     ],
+     "glass": [
+      811,
+      385,
+      888,
+      447
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "HENDERSON",
+   "tier": "town",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    -525,
+    671,
+    -239,
+    763
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 3524272776,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      14,
+      583,
+      80,
+      64,
+      -1
+     ],
+     "pic": [
+      147.6,
+      834.5600000000001,
+      262.4,
+      926.4000000000001
+     ],
+     "glass": [
+      -422,
+      583,
+      -342,
+      647
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "BOULDER CITY",
+   "tier": "town",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    -525,
+    671,
+    -239,
+    763
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 3963180670,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      14,
+      583,
+      80,
+      64,
+      -1
+     ],
+     "pic": [
+      147.6,
+      834.5600000000001,
+      262.4,
+      926.4000000000001
+     ],
+     "glass": [
+      -422,
+      583,
+      -342,
+      647
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "HOOVER DAM",
+   "tier": "fortress",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    179,
+    489,
+    284,
+    580
+   ],
+   "onGlass": true,
+   "lot": {
+    "key": 3446184999,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1350,
+      586,
+      1460,
+      674
+     ],
+     "glass": [
+      193,
+      409,
+      270,
+      471
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "LAKE MEAD MARINA",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    751,
+    475,
+    947,
+    559
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 2885046710,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      299,
+      385,
+      77,
+      61,
+      1
+     ],
+     "pic": [
+      1375,
+      551.2,
+      1485,
+      639.2
+     ],
+     "glass": [
+      811,
+      385,
+      888,
+      447
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "JEAN",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    751,
+    475,
+    947,
+    559
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 3730394392,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      299,
+      385,
+      77,
+      61,
+      1
+     ],
+     "pic": [
+      1375,
+      551.2,
+      1485,
+      639.2
+     ],
+     "glass": [
+      811,
+      385,
+      888,
+      447
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "PRIMM",
+   "tier": "town",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    -197,
+    615,
+    6,
+    763
+   ],
+   "onGlass": true,
+   "lot": {
+    "key": 2441992141,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      14,
+      586,
+      77,
+      61,
+      -1
+     ],
+     "pic": [
+      560,
+      838.4,
+      670,
+      926.4
+     ],
+     "glass": [
+      -134,
+      586,
+      -57,
+      647
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "SEARCHLIGHT",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    751,
+    475,
+    947,
+    559
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 1438307546,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      299,
+      385,
+      77,
+      61,
+      1
+     ],
+     "pic": [
+      1375,
+      551.2,
+      1485,
+      639.2
+     ],
+     "glass": [
+      811,
+      385,
+      888,
+      447
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "INDIAN SPRINGS",
+   "tier": "fortress",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    179,
+    489,
+    284,
+    580
+   ],
+   "onGlass": true,
+   "lot": {
+    "key": 3813597255,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1350,
+      586,
+      1460,
+      674
+     ],
+     "glass": [
+      193,
+      409,
+      270,
+      471
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "MT CHARLESTON LODGE",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    751,
+    475,
+    947,
+    559
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 1104074703,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      299,
+      385,
+      77,
+      61,
+      1
+     ],
+     "pic": [
+      1375,
+      551.2,
+      1485,
+      639.2
+     ],
+     "glass": [
+      811,
+      385,
+      888,
+      447
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "PAHRUMP",
+   "tier": "town",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    -197,
+    615,
+    6,
+    763
+   ],
+   "onGlass": true,
+   "lot": {
+    "key": 3876904743,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      14,
+      586,
+      77,
+      61,
+      -1
+     ],
+     "pic": [
+      560,
+      838.4,
+      670,
+      926.4
+     ],
+     "glass": [
+      -134,
+      586,
+      -57,
+      647
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "MOAPA",
+   "tier": "camp",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    751,
+    475,
+    947,
+    559
+   ],
+   "onGlass": false,
+   "lot": {
+    "key": 2033566582,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      299,
+      385,
+      77,
+      61,
+      1
+     ],
+     "pic": [
+      1375,
+      551.2,
+      1485,
+      639.2
+     ],
+     "glass": [
+      811,
+      385,
+      888,
+      447
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  },
+  {
+   "name": "MESQUITE",
+   "tier": "town",
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "has": true,
+   "box": [
+    -197,
+    615,
+    6,
+    763
+   ],
+   "onGlass": true,
+   "lot": {
+    "key": 2896442545,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      14,
+      586,
+      77,
+      61,
+      -1
+     ],
+     "pic": [
+      560,
+      838.4,
+      670,
+      926.4
+     ],
+     "glass": [
+      -134,
+      586,
+      -57,
+      647
+     ]
+    }
+   },
+   "words": [],
+   "tag": "SCAVENGE",
+   "signOnGlass": true
+  }
+ ],
+ "crowd": {
+  "slot": 0,
+  "sheet": {
+   "nm": null,
+   "line": null,
+   "buttons": [],
+   "open": null
+  },
+  "storage": []
+ },
+ "errors": [],
+ "camp": {
+  "order": [
+   "fire",
+   "tent",
+   "cart",
+   "supplies",
+   "retinue",
+   "lot"
+  ],
+  "has": true,
+  "lot": {
+   "key": 258630162,
+   "left": 6,
+   "total": 6,
+   "dead": 0,
+   "why": null,
+   "open": false,
+   "cover": false,
+   "sign": {
+    "word": "SCAVENGE",
+    "drawn": true,
+    "edge": null,
+    "pic": [
+     376.5,
+     1162.2,
+     486.5,
+     1250.2
+    ],
+    "glass": [
+     126,
+     443,
+     171,
+     479
+    ]
+   }
+  },
+  "tag": "SCAVENGE",
+  "camp2": true
+ }
+}

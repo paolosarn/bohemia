@@ -26680,7 +26680,34 @@
      },
      "record": "records/BOHEMIA_SMALL_ONE_THE_COMPANY_BOOK_12_12_26.md",
      "build": "BUILD 12/12m - THE COMPANY BOOK: THE PAYOFF, THE DEAD, THE NICKNAMES, THE UNPAID WALK"
-    }
+    },
+  {
+   "id": "town-one-no-who-are-you-scavenge-in-sight-12-12",
+   "kind": "screen",
+   "lane": "town",
+   "sha": "pending",
+   "made": "12/12",
+   "draft": true,
+   "title": "NOBODY ASKS WHO ARE YOU, AND SCAVENGE IS IN SIGHT",
+   "said": "we can get rid of the mechanic of asking people who they are... And also we had a mini game where it was the Deadshot dial, and you can go scavenging for supplies and shit. What's up with that?",
+   "why": "A stranger in town now reads as what he is (A MAN ON THE STREET, THE COOK, A SCRAPPER) and talks the moment you tap him; sometimes he says his name himself, and nothing keeps a list of who you met. Every town's lot and your camp now hang a SCAVENGE sign (pinned to the edge when the lot is off screen) that opens the Dead Shot Dial scavenge game; you see it in the RUN tab, in any town or camp.",
+   "options": [
+    "A, KEEP IT: the sign and the stranger as they are",
+    "B, BIGGER SIGN: the SCAVENGE plate twice the size",
+    "NONE: not like this (say what)"
+   ],
+   "show": {
+    "how": "image",
+    "src": "../records/target/town_one/TOWN_ONE_NO_WHO_ARE_YOU_SCAVENGE_IN_SIGHT.webp"
+   },
+   "before_after": {
+    "before": "a tap on a stranger said SOMEBODY ON THE STREET with a Who are you? button, and the town remembered everyone you asked; the scavenge lot had no sign and named itself only under your finger, the camp had none",
+    "after": "the stranger is A MAN ON THE STREET (or THE COOK, A SCRAPPER) and talks at once, his name only when he says it; a SCAVENGE sign over every lot and in the camp, PICKED CLEAN when empty",
+    "scale": "1:1"
+   },
+   "record": "records/BOHEMIA_TOWN_ONE_NO_WHO_ARE_YOU_SCAVENGE_IN_SIGHT_12_12_26.md",
+   "build": "BUILD 12/12v - NO WHO ARE YOU, SCAVENGE IN SIGHT"
+  }
  ],
  "verdicts": [
   {

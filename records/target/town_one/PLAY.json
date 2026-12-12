@@ -1,0 +1,236 @@
+{
+ "runs": [
+  {
+   "tag": "HENDERSON",
+   "before": {
+    "key": 3524272776,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      14,
+      583,
+      80,
+      64,
+      -1
+     ],
+     "pic": [
+      147.6,
+      834.5600000000001,
+      262.4,
+      926.4000000000001
+     ],
+     "glass": [
+      -422,
+      583,
+      -342,
+      647
+     ]
+    }
+   },
+   "plate": {
+    "word": "SCAVENGE",
+    "edge": true,
+    "at": [
+     14,
+     583,
+     80,
+     64,
+     -1
+    ]
+   },
+   "sheet": {
+    "open": "lot",
+    "buttons": [
+     "Search the lot4 hours"
+    ],
+    "says": "We search the block for four hours: the houses, the yards and the wrecks. Keep the beat.",
+    "lotOnGlass": true
+   },
+   "spots": 6,
+   "board": {
+    "name": "works + strip + lots",
+    "w": 20,
+    "h": 15,
+    "laid": true,
+    "crew": 12
+   },
+   "game": {
+    "phase": "over",
+    "finds": [
+     "battery",
+     "medicine",
+     "battery",
+     "medicine",
+     "battery",
+     "battery"
+    ],
+    "done": null
+   },
+   "after": {
+    "lot": {
+     "key": 3524272776,
+     "left": 0,
+     "total": 6,
+     "dead": 0,
+     "why": "There's nothing left on this lot. You took it all.",
+     "open": false,
+     "cover": false,
+     "sign": {
+      "word": "PICKED CLEAN",
+      "drawn": true,
+      "edge": null,
+      "pic": [
+       147.6,
+       834.5600000000001,
+       262.4,
+       926.4000000000001
+      ],
+      "glass": [
+       103,
+       378,
+       183,
+       442
+      ]
+     }
+    },
+    "open": "lot",
+    "says": "We pulled a battery out of a dead flashlight, and it still holds a charge. And 5 more things in the bag. There's nothing left on this lot.",
+    "log": [
+     "scavenge-open",
+     "scavenge:battery",
+     "scavenge:medicine",
+     "scavenge:battery",
+     "scavenge:medicine",
+     "scavenge:battery",
+     "scavenge:battery",
+     "scavenge-done found 6"
+    ]
+   },
+   "paidRight": true
+  },
+  {
+   "tag": "CAMP",
+   "before": {
+    "key": 258630162,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      376.5,
+      1162.2,
+      486.5,
+      1250.2
+     ],
+     "glass": [
+      126,
+      443,
+      171,
+      479
+     ]
+    }
+   },
+   "plate": {
+    "word": "SCAVENGE",
+    "edge": false,
+    "at": [
+     126,
+     443,
+     171,
+     479
+    ]
+   },
+   "sheet": {
+    "open": "lot",
+    "buttons": [
+     "Search the lot4 hours"
+    ],
+    "says": "We search the block for four hours: the houses, the yards and the wrecks. Keep the beat.",
+    "lotOnGlass": true
+   },
+   "spots": 6,
+   "board": {
+    "name": "yards",
+    "w": 20,
+    "h": 15,
+    "laid": true,
+    "crew": 12
+   },
+   "game": {
+    "phase": "over",
+    "finds": [
+     "medicine",
+     "battery",
+     "battery",
+     "medicine",
+     "battery",
+     "battery"
+    ],
+    "done": null
+   },
+   "after": {
+    "lot": {
+     "key": 258630162,
+     "left": 0,
+     "total": 6,
+     "dead": 0,
+     "why": "There's nothing left on this lot. You took it all.",
+     "open": false,
+     "cover": false,
+     "sign": {
+      "word": "PICKED CLEAN",
+      "drawn": true,
+      "edge": null,
+      "pic": [
+       376.5,
+       1162.2,
+       486.5,
+       1250.2
+      ],
+      "glass": [
+       126,
+       443,
+       171,
+       479
+      ]
+     }
+    },
+    "open": "lot",
+    "says": "We found a first-aid kit with one dose still sealed. And 5 more things in the bag. There's nothing left on this lot.",
+    "log": [
+     "scavenge-open",
+     "scavenge:battery",
+     "scavenge:medicine",
+     "scavenge:battery",
+     "scavenge:medicine",
+     "scavenge:battery",
+     "scavenge:battery",
+     "scavenge-done found 6",
+     "scavenge-open",
+     "scavenge:medicine",
+     "scavenge:battery",
+     "scavenge:battery",
+     "scavenge:medicine",
+     "scavenge:battery",
+     "scavenge:battery",
+     "scavenge-done found 6"
+    ]
+   },
+   "paidRight": true
+  }
+ ],
+ "errors": []
+}
