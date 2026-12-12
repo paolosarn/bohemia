@@ -593,6 +593,21 @@
    ],
    "slider": false,
    "status": "proposed"
+  },
+  {
+   "id": "small.loot_dead_one_in",
+   "const": "DEAD_ONE_IN (engine/bohemia_small_things.js)",
+   "unit": "one piece in N",
+   "feel": "how often looted gear reads 'a dead courier's' instead of 'a courier's'",
+   "reason": "3: often enough to sting, rare enough that 'dead' still lands (SMALL TWO 12/12)",
+   "source": "VAMILY rule 619(h); records/BOHEMIA_SMALL_TWO_THE_SMALL_THINGS_12_12_26.md",
+   "owner": "small two",
+   "range": [
+    2,
+    6
+   ],
+   "slider": false,
+   "status": "live"
   }
  ],
  "enemies": {

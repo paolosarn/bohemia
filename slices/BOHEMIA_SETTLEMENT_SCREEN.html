@@ -419,6 +419,7 @@ html body #sheet .hire .hstats span.up{color:#0f2a06;font-weight:bold}html body 
 <script src="bohemia_sheets.js"></script>  <!-- PLUMBER 14 12/4 __THE_SHEET_SHIPS_ONCE__ (rule 512): a man's fight sheet is read as its atlas (the leader, the hires, the dog, the pit's foes) -->
 <script src="../engine/bohemia_idles.js"></script>  <!-- __EVERYBODY_IDLES__ (ANIMATION, rule 130(a)): every keeper and every man in the crowd breathes and idles at his spot -->
 <script src="../engine/bohemia_camp_life.js"></script>  <script src="bohemia_camp_look.js"></script>  <!-- __CAMP_TWO__ (rules 259, 260, 269): his own camp, his men at their acts, the compass, the pitch -->
+<script src="../engine/bohemia_small_things.js"></script>  <!-- SMALL TWO 12/12 (rule 619(j)(k)): a recruit's why, a job's fine print -->
 <script src="../engine/bohemia_roster.js"></script>  <!-- RUN TWO [the hire shows the whole man]: what a man's gun does in the fight, the crew screen's own line -->
 <script src="../engine/bohemia_stats.js"></script>  <!-- UI THREE [the stat order], [stats are bars and arrows] (rules 223, 247): the hall's eight in his order as bars, the shop's changes as arrows -->
 <script src="../engine/bohemia_crew_faces.js"></script>  <!-- RUN TWO [the fresh portraits wired in]: PORTRAIT's fresh portraits, never a crop of a body (rule 115h amended) -->
@@ -6749,6 +6750,25 @@ function hireCard(r){
   }, bats() < price || !!companyFull()));
   return c;
 }
+/* ==== __WHY_THEY_NEED_THE_JOB__ (SMALL TWO 12/12, VAMILY rule 619(j): 'every recruit in the hire hall says one line of why ("My kid
+   needs insulin." "Bank took the house."), drawn from his background'). A marked block over hireCard, nothing of the hall's row moved
+   (rule 558, the hall never scrunches): his line is HIS OWN WORDS ON THE CARD (.hsays, which the hall's row puts on a held finger with the
+   rest of his words), and A TAP ON HIS FACE and he says it from his own mouth (mouth(), the town's one voice), heard under the hall
+   (rule 9/20: text from a mouth with a portrait). A rare man already has his own line; he keeps it. Words engine/bohemia_small_things.js
+   why(), draft:true. ==== */
+(function(){ if(typeof hireCard !== 'function') return; var base = hireCard;
+  hireCard = function(r){ var c = base(r);
+    try{ var SM = window.BohemiaSmallThings, line = r && r.line ? r.line : (SM && SM.why ? SM.why(r) : '');
+      if(c && line){ c.dataset.why = line;
+        var t = c.querySelector('.hiret');
+        if(t && !(r && r.line)){ var ws = document.createElement('div'); ws.className = 'hsays hwhyjob'; ws.textContent = '\u201C' + line + '\u201D'; t.appendChild(ws); }
+        var hd = c.querySelector('.hhead'), fc = hd && hd.firstElementChild;
+        if(fc){ fc.classList.add('saysWhy'); fc.style.cursor = 'pointer'; fc.setAttribute('role', 'button'); fc.setAttribute('aria-label', 'what ' + (r.name || 'he') + ' says');
+          fc.addEventListener('click', function(ev){ var face = fc.matches && fc.matches('canvas') ? fc : (fc.querySelector('canvas.face') || fc.querySelector('canvas') || fc);
+            try{ mouth(face, line); }catch(e){} try{ heard((r.name || '') + ': ' + line); }catch(e){}
+            window.__HIRE_WHY_SAID = { id: r.id, name: r.name, line: line, at: Date.now() }; }); } } }catch(e){}
+    return c; }; })();
+/* ==== end __WHY_THEY_NEED_THE_JOB__ ==== */
 /* ==== __UI_THREE_STATS__ (UI THREE [the stat order], [stats are bars and arrows]; rules 223(a), 247(a)(c)(d), Paolo 10/26:
    'HP, fatigue, ranged attack, melee attack, ranged defence, melee defence, morale and initiative... I'm trying to scan the stars
    quickly... behind the numbers, like a progress bar, how far it is from the maximum that's even possible'). RUN THREE's hall card
@@ -7158,6 +7178,12 @@ function offerSpeak(o){
   try{ var VW = (!DW && window.BohemiaJobPay) ? BohemiaJobPay.violenceWord(o.id) : ''; if(VW){ var vw = document.createElement('div'); vw.className = 'trip blood'; vw.textContent = VW; sy.appendChild(vw); } }catch(e){}   /* ECONOMY 2 (rule 323 amended, ask line 321): killing work or walking pay, said */
   try{ var ST = standHere(); if(ST.word){ var sw = document.createElement('div'); sw.className = 'trip stand'; sw.textContent = ST.word; sy.appendChild(sw); } }catch(e){}   /* ECONOMY 2: the standing, said on the offer */
   try{ var ZW = DW ? '' : sizeWord(o); if(ZW){ var zw = document.createElement('div'); zw.className = 'trip blood size'; zw.textContent = ZW; sy.appendChild(zw); } }catch(e){}   /* ECONOMY FIVE: a bigger crew, paid for, said (rule 491(b)) */
+  /* __THE_FINE_PRINT__ (SMALL TWO 12/12, VAMILY rule 619(k): 'job cards read like real deals in a few words ("Pays 300. Half up front. No
+     burial.")'): the pay the card pays, when it pays (the board's own COME BACK or PAID THERE, comesBack()), one term by its danger; only
+     what is true in this build (no advance exists, so no card says half up front). Small, last, the client's terms (draft:true) */
+  try{ var SMF = window.BohemiaSmallThings, JKF = window.parent && window.parent.BohemiaJobKinds;
+    if(SMF && SMF.fine){ var FP = SMF.fine(o, payShown(o.pay, o), !!(JKF && JKF.comesBack && JKF.comesBack(o)), o.skulls);
+      if(FP){ var fp = document.createElement('div'); fp.className = 'fineprint'; fp.textContent = FP; fp.style.cssText = 'font-size:11px;letter-spacing:.3px;opacity:.78;font-style:italic;margin-top:3px'; sy.appendChild(fp); S.fine = FP; } } }catch(e){}
   w.appendChild(sy); body.appendChild(w);
   var acts = document.createElement('div'); acts.className = 'acts offer';
   var take = function(){ S.held.push(o.id); (S.heldInfo = S.heldInfo || {})[o.id] = {title:o.title, place:S.place.name};

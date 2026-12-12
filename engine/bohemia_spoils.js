@@ -75,7 +75,8 @@
        why am I not getting more duct tape for my armour'): what is left of a wrecked piece is tape, ECONOMY's rolls a piece
        (records/target/bb/tape_income.json salvage.tape_per_scrap, handed in as D.tape_income) */
     var wreck = tapePerWreck(D), kit = [];
-    spoils.bodies.forEach(function (b) {
+    spoils.bodies.forEach(function (b, bi) {
+      var i0 = out.items.length;   /* SMALL TWO (rule 619(h)): which man each piece came off, below */
       if (!b || (D.drop.only_the_dead && !b.dead)) return;
       if (no.some(function (k) { return b[k]; })) return;   /* school.beasts_carry_nothing, school.ghosts_carry_nothing */
       out.from++; kit.push(b);
@@ -106,6 +107,7 @@
       });
       if (b.machine) out.counts.batteries += C.batteries.machine_cell;
       else if (rnd() * 100 < C.batteries.pocket_chance_pct) out.counts.batteries += C.batteries.pocket;
+      for (var q = i0; q < out.items.length; q++) out.items[q].who = bi;
     });
     /* THE DEAD CARRY TAPE (RUN FOUR [tape in the loot], rule 271(a), Paolo 10/26: 'there's not enough duct tape to be bought or
        looted in the world... when my armour runs out my run's over'): every man of theirs killed (the same men whose gear is looted;
@@ -137,6 +139,11 @@
       out.champions = (out.champions || []).concat([b.name]);
     });
     out.wreckTape = out.counts.tape - (out.kitTape | 0) - out.winTape;
+    /* __LOOT_NAMED_FOR_WHO_WORE_IT__ (SMALL TWO 12/12, VAMILY rule 619(h)): each piece keeps who it came off (his kind, a champion, a
+       boss), read after every die so no roll moves; the spoils screen names it 'a lineman's boots' (engine/bohemia_small_things.js) */
+    var byName = {}; kit.forEach(function (b) { if (b && b.name && !byName[b.name]) byName[b.name] = b; });
+    out.items.forEach(function (it) { var b = typeof it.who === 'number' ? spoils.bodies[it.who] : byName[it.from]; if (!b) return; if (typeof it.who !== 'number') it.who = spoils.bodies.indexOf(b);
+      it.fromKind = b.kind || null; if (b.champion) it.fromChamp = true; if (b.boss) it.fromBoss = true; if (b.beast) it.fromBeast = true; });
     return out;
   }
   /* each man's climb, read the way the crew screen climbs him (engine/bohemia_roster.js grant: his kept XP plus the fight's,

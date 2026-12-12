@@ -317,6 +317,7 @@ html.sp-d3 .man .state .short{display:inline}
 <div id="foot"><span class="left" id="left"></span><div id="lootrow"><button id="lootall" type="button">LOOT ALL</button><button id="optimize" type="button" hidden>OPTIMIZE LOOT</button></div><button id="camp" type="button" aria-label="Make camp here: home, and camp at the fight's place to heal">MAKE CAMP<small>HEAL HERE</small></button><button id="leave" type="button">LEAVE</button></div>
 <script src="../engine/bohemia_roster.js"></script>
 <script src="../engine/bohemia_spoils.js"></script>
+<script src="../engine/bohemia_small_things.js"></script>  <!-- SMALL TWO (rule 619(h)): loot named for who wore it -->
 <script src="../engine/bohemia_money_words.js"></script>  <!-- ECONOMY NINE 12/6: before the camp book, whose words fill through it (engine/bohemia_camp.js word) -->
 <script src="../engine/bohemia_camp.js"></script>  <!-- RUN TWO [the camp and the retinue]: the stash grows with the cart -->
 <script src="../engine/bohemia_people_mix.js"></script>
@@ -569,6 +570,9 @@ function openCrew(name){
 function itemFor(f){
   var it = C.itemOf(f.kind, f.id); if(!it) return null;
   it.cond = f.cond; it.condMax = f.max; it.from = f.from; it.looted = true;
+  /* __LOOT_NAMED_FOR_WHO_WORE_IT__ (SMALL TWO 12/12, VAMILY rule 619(h)): gear off a body is named for who wore it, 'a lineman's work
+     boots', 'a dead courier's work jacket', 'El Tuerto's machete'; a named prize keeps its own name; the name rides into the bag (draft:true) */
+  try{ var SM = window.BohemiaSmallThings; if(SM && !it.named){ var own = SM.owner(f, S.found && S.found.faction); if(own){ it.wornBy = own; it.name = SM.lootName(it.name, own); } } }catch(e){}
   return it;
 }
 var PACK_ICON = {dagger:'w_pistol', mace:'w_pipe', hammer:'w_sledge', crossbow:'w_rifle', firearm:'w_shotgun', throwing:'w_bottles', throwable_item:'w_bottles',
