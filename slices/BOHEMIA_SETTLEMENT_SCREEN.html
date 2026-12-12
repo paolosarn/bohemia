@@ -94,7 +94,7 @@ html.boh-phone-on body:has(#sbody) #bmcorner{display:none!important}
 /* __HOME_BASE__ (HOME BASE 11/8, rule 437(b)): his own place's desk in BUILD: two columns so the sheet stays under half the glass (402) */
 .acts.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:4px}.acts.two .act{min-width:0;min-height:44px;padding:2px 7px;font-size:12px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
 .acts.two .act em{font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis}.acts.two .act em.hcost{overflow:visible;margin:0;padding:0}.acts.two .act:has(em.hcost){line-height:1.05;padding-top:1px;padding-bottom:1px}.acts.two .act em.hcost span{display:block;line-height:1.02;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* HOME BASE 11/11: measured sideways, a long line held its column wide and pushed the fourth column off the glass; it ends in ... inside its own column now */
-.hdesk{display:flex;gap:6px;align-items:stretch;margin-top:1px;font-size:11px;letter-spacing:.5px}.hdesk>div{flex:1;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:5px;padding:4px 6px;line-height:1.3}
+.hdesk{display:flex;gap:6px;align-items:stretch;margin-top:1px;font-size:11px;letter-spacing:.5px}.hboss{position:relative;z-index:1;margin-top:3px;font-size:10px;letter-spacing:.4px;line-height:1.3;color:#e2b45a;background:rgba(10,8,6,.62);padding:3px 6px;border-radius:5px;text-shadow:0 1px 0 #000}.hdesk>div{flex:1;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:5px;padding:4px 6px;line-height:1.3}
 .acts.two.three{grid-template-columns:repeat(3,minmax(0,1fr))}.acts.two.three .act{padding-left:4px;padding-right:3px;font-size:11px;letter-spacing:0}.acts.two.three .act em{font-size:9px;letter-spacing:0}.acts.two.three .act em.hcost span{letter-spacing:0}.acts.two.three .act>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:10px!important;letter-spacing:.5px!important}
 html body #sheet #sbody .act.hlock{box-shadow:inset 0 0 0 300px rgba(24,19,14,.7)!important;color:#b0a38c!important}html body #sheet #sbody .act.hlock span,html body #sheet #sbody .act.hlock em.hcost span{color:#a09480!important}html body #sheet #sbody .act.hlock em.hcost span:first-child{color:#ffc95a!important;font-weight:700}.hearned{font-size:11px;letter-spacing:1px;color:#e2b052;margin:2px 0 4px}   /* rule 497: a building not earned yet, its receipt darkened from inside (an inset shadow paints over the paper, under the words), its way in bright gold so it reads; the count of what is open (HOME BASE 6) */
 html body #sheet #sbody .act.hmore{box-shadow:inset 0 0 0 300px rgba(24,19,14,.55)!important;color:#ffc95a!important;align-items:center!important;justify-content:center!important}html body #sheet #sbody .act.hmore>span{color:#ffc95a!important;letter-spacing:2px;font-size:14px}html body #sheet #sbody .act.hmore em{color:#e8dec8!important}   /* plan G (HOME BASE 7): MORE reads as the way to the rest, not one more build */
@@ -2407,6 +2407,7 @@ function buildSheet(body, acts, line){
   if(fd){ acts.className = 'acts two hfirst'; fdHid = list.filter(function(e){ return fd.indexOf(e.id) < 0; }).length + ((S.home.placeRows && Object.keys(S.home.placeRows).filter(function(k){ return k.charAt(0) !== '_' && k !== 'words'; }).length) || 0);
     list = fd.map(function(id){ return list.filter(function(e){ return e.id === id; })[0]; }).filter(Boolean); }
   body.appendChild(speak('build', line || (free ? (fd ? (FW.line || 'Start with food, water and a wall.') : S.home && S.home.planted ? S.home.name + '. Any of these costs one battery and a day. What do we build?' : 'Any of these costs one battery and a day. What do we build?') : homeNoRoom())));
+  if(S.home && S.home.planted && fd){ try{ var bl0 = homeBossLine(S.home.bosses); if(bl0){ var bd0 = document.createElement('div'); bd0.className = 'hboss'; bd0.setAttribute('data-draft', 'true'); bd0.textContent = bl0; body.appendChild(bd0); window.__HOME_BOSS_LINE = bl0; } }catch(e){} }   /* BOSSES SEVEN (rule 568(b)): on the first desk too */
   if(S.home && S.home.planted && !fd){ var hpr = document.createElement('div'); hpr.className = 'hplanrow'; try{ var hcl = homeCanLine(); if(hcl) hpr.appendChild(hcl); }catch(e){} body.appendChild(hpr); homeDesk(body);
     try{ var hn = homeEarned(); if(hn) body.appendChild(hn); }catch(e){}   /* rule 497: how much of his place he has earned */   /* __WHAT_YOU_BUILD_OPENS_A_DOOR__: what his place can do; __HIS_PLACE_SEEN_AS_HE_WILL_SEE_IT__ (rule 458(c)): no top-down plan, his lots are picked in the feed above */
     var pk = S.homePick, pl = pk != null && b.site ? b.site.lots[pk+',0'] : null;
@@ -2469,7 +2470,20 @@ function homeDesk(body){
     ok.addEventListener('click', go); i.addEventListener('keydown', function(ev){ if(ev.key === 'Enter') go(); });
     w.appendChild(i); w.appendChild(ok); d.parentNode.replaceChild(w, d); i.focus(); });
   d.appendChild(c1); d.appendChild(c2); d.appendChild(nm); body.appendChild(d);
+  try{ var bl = homeBossLine(H.bosses); if(bl){ var bd = document.createElement('div'); bd.className = 'hboss'; bd.setAttribute('data-draft', 'true'); bd.textContent = bl; body.appendChild(bd); window.__HOME_BOSS_LINE = bl; } }catch(e){}   /* BOSSES SEVEN */
 }
+/* BOSSES SEVEN 12/12 (VAMILY rule 568(b); Paolo 12/12: 'when we kill bosses, I don't want their little bullshit action trophy like cook
+   food, heal quicker on my phone either'): ONE line on his desk, what the beaten bosses' things and people do here by themselves, short
+   (rule 607): how many, the morning's goods, what resting here does, what is made here, how much further the lookout sees. Each thing's
+   own sheet (a tap on it) and each person's own mouth say the long version. Words draft:true. */
+function homeBossLine(B){ if(!B || !B.list || !B.list.length) return null;
+  var parts = [], day = B.day || {}, g = ['food', 'tape', 'batteries'].filter(function(k){ return (day[k] | 0) > 0; }).map(function(k){ return '+' + (day[k] | 0) + ' ' + k; });
+  if(g.length) parts.push(g.join(', ') + ' a day');
+  var rest = []; if(B.blood > 1) rest.push('heal x' + B.blood); (B.rest || []).forEach(function(k){ var w = { wound_days: 'wounds close sooner', worst: 'the worst wound out', treat: 'the nurse', mend: 'armour mended', fade: 'a fade', mark: 'the mark', chill: 'meat on ice' }[k]; if(w) rest.push(w); });
+  if(rest.length) parts.push('resting here: ' + rest.join(', '));
+  (B.made || []).forEach(function(m){ parts.push(m.birth ? 'a birth every ' + m.every + ' days' : 'made every ' + m.every + ' days'); });
+  if((B.watch | 0) > 0) parts.push('the lookout +' + (B.watch | 0));
+  return 'FROM THE BOSSES (' + B.list.length + '): ' + parts.join('; ') + '.'; }
 /* WHO MOVED IN STANDS THERE (rule 343/347(e)): each resident at his place, by the BUILD lots, his own look; a tap and he says
    what the place remembers (rule 412), from his own mouth and face */
 function homeFolk(out, hand, R){
@@ -2562,7 +2576,7 @@ function homeThingsHere(){ var out = []; if(!S.home || !S.home.planted) return o
   if(b.site) for(var k in b.site.lots){ var L = b.site.lots[k]; out.push({ key: 'h' + (parseInt(k, 10) | 0), lot: parseInt(k, 10) | 0, kind: 'build', id: L.id, done: L.done, gift: L.gift || null,
     name: ((LB && LB.markerOf(L.id)) || {}).name || String(L.id).toUpperCase() }); }
   (S.home.things || []).forEach(function(t){ if(t.kind !== 'prize' && t.kind !== 'trophy') return; if(t.lot == null || t.lot < 0) return;
-    out.push({ key: 'h' + t.lot, lot: t.lot, kind: t.kind, id: t.id, name: t.name, pic: t.pic, from: t.from, gives: t.gives, says: t.says }); });   /* id: __HIS_CAMERAS_AS_PROMISED__ finds a prize's own piece by it */
+    out.push({ key: 'h' + t.lot, lot: t.lot, kind: t.kind, id: t.id, name: t.name, pic: t.pic, from: t.from, gives: t.gives, says: t.says, does: t.does || null }); });   /* id: __HIS_CAMERAS_AS_PROMISED__ finds a prize's own piece by it; does: BOSSES SEVEN, what it does here */
   (S.home.places || []).forEach(function(p){ if(p.id === 'board') return; out.push({ key: 'h' + p.lot, lot: p.lot, kind: 'place', id: p.id, name: p.name, piece: p.piece, done: p.done, day: p.day }); });   /* __HIS_OWN_BUILDINGS__; the cork board is dead (rule 466(b)) */
   return out; }
 function homeDoors(){
@@ -2581,7 +2595,7 @@ function homeThingSheet(k){
   var gives = t.kind === 'build' ? (row && (row.gives || row.worked) ? '+' + homeGoodsWords(row.gives || {}).toLowerCase() + ' a day' + (row.worked ? (who ? ', ' + String(who) + ' works it for ' + homeGoodsWords(row.worked).toLowerCase() + ' more' : ', more when somebody works it') : '') : (row ? row.line : ''))
                                  : (t.gives ? 'it ' + (t.gives.water ? 'waters' : 'feeds') + ' one person who lives here, a battery off every night\'s bill' : '');   /* the bill counts a prize as one battery back, and only for the people living there (BohemiaHome.bill: back is never more than they eat) */
   var line = t.kind === 'build' ? ('The ' + String(t.name).toLowerCase() + (t.gift ? ', a gift from ' + t.gift : ', we put it up') + '. ' + (t.done ? 'It stands.' : 'It goes up tonight.') + (gives ? ' ' + gives.charAt(0).toUpperCase() + gives.slice(1) + '.' : ''))
-                                : (String(t.name) + ', from ' + (t.from || 'the road') + '. ' + (gives ? gives.charAt(0).toUpperCase() + gives.slice(1) + '.' : '') + (t.says && !gives ? ' ' + t.says : ''));   /* three lines on the glass: what the verb does is said where he uses it */
+                                : (String(t.name) + ', from ' + (t.from || 'the road') + '. ' + (t.does ? t.does : (gives ? gives.charAt(0).toUpperCase() + gives.slice(1) + '.' : '') + (t.says && !gives ? ' ' + t.says : '')));   /* BOSSES SEVEN (rule 568(b)): a boss's thing says what it does HERE, by itself (it is never a button on the phone or the map) */
   line = line.replace(/\+1 food a day/, '+1 food and water a day');   /* rule 209: food and water are one count (the tank's line read 'food') */
   var t0 = performance.now(), cool = t.kind === 'build' && t.done && row && row.cool ? homeCoolSheet(row.cool, k, t0) : null;   /* __THE_COOL_PLACE__ (HOME BASE 9, rule 535(b)) */
   if(cool) line = S.homeCoolSay || (line + ' ' + cool.say); S.homeCoolSay = null;

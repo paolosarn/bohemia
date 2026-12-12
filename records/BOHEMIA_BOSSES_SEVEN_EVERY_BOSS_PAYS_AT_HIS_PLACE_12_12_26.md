@@ -128,3 +128,54 @@ there heals twice as fast. Planted fails for each leg.
 
 [bb Battle Brothers' Cook never asks you to press anything: she is at the fire and the men heal faster]
 [analog horror: the pot is on your stove now, still black from his kitchen, and somebody has written THE POT on its lid in grease pencil]
+
+## 6. BUILT (BUILD 12/12y, the same round; 12/12u, v, w and x went to PHONE ONE, CITY ONE, EVENTS ONE and HUNT ONE first; the demo, a phone upright)
+
+- THE PHONE (slices/bohemia_phone.js): the boss's verb button is gone for real: its markup, its five CSS rules, its held-finger tip,
+  its press ('verb'), its read of BohemiaBosses.verbHere and its icon. The band shows YOUR PLACE (PHONE ONE's) where it showed COOK.
+- THE BOSSES' FILE (slices/bohemia_bosses.js): (4) is a record of what his kill handed you, never a button: verbHere, bandOf, applies,
+  use, the use beat (the number rising off his men), the verb marks drawn on map blocks, the shut mains drawn near him, THE SEED's
+  plots, THE CHARGE's holes (and the walk through them), THE LENS's look, THE DOGS' trail, THE VAT's batch, THE MIDWIFE's delivery on a
+  map house: deleted, and their API entries with them (verbHere, use, icon, applies, mains, isMain, lit, wallBeside, blown, blownAt,
+  verbBand, plots, plotsTick, culture, track). THE AFTER-FALL MAP BONUSES: no stop on a tank, field, bed, feed tank, reefer or anvil
+  gives anything; THE WARD's reach heals at the plain rate; THE BURN's drums light nothing for the crew (the city's sightLit and the
+  fog's night halving no longer ask the bosses); THE SURVEYOR's fall lifts no fog and draws no lines; THE MACHINIST's swept streets are
+  plain road; a machine that fell WITH THE FILTER is a wreck and nothing more (one the crew beat while he stood is still a fight's loot);
+  THE CLIMB's people go to his place at the fall by themselves (keptHome; with no place yet they wait for it, planting places them); THE
+  POT's till and THE TOOTH's refund wait at his gate as a hoard when he has a place (homeOrPurse, HOME BASE TEN's door), the purse
+  otherwise. Her card says where it went and what it does there; TAKE IT's tag says TO YOUR PLACE; the thing flies into the phone's
+  YOUR PLACE door (fly(), kind 'home'), never onto a button.
+- (36) __AT_HIS_PLACE__ (new section): homeDoes (each thing at his place carries its line, 'does'), homeSays (a boss's person says it
+  from her own mouth), homeMorningTick (DAY goods into the wagon and the purse, the days away caught up to a month; MADE: a pipe gun or a
+  plate into the bag every 3 days, a birth at his place every 5 days with its clout, read by the milestone's births()), homeRestTick (the
+  company on his doorstep or in his screen, once a game day: the nurse, the forceps, clean water, the apprentice's anvil, the razor, the
+  needles, the compressor, through the one doors: BohemiaCondition.cure, mendAll, BohemiaRenown, BohemiaCarcass.chill), homeBlood (the
+  kitchen's x2 on the hours there, inside the condition's own elapse wrapper with his reach's holds), home() for the screen and the gate.
+  One feed post a morning and one a rest, only when something happened. API: home, homeSays, homeWatch, homeTick, homeBlood.
+- engine/bohemia_boss_home.js (new, pure, node and page): whole, gifts, sum, due, words. Data: every verb row's 'home' block (rest, day,
+  made, watch, line), hand.line = home.line, her after.says rewritten, verbs_order and every button/tip/plate/map-spot key gone, the
+  after-fall cards rewritten to what the world does (riggers' card_wait, ground's card_home, tooth's card_home). THE CLIMB's tower kinds
+  moved into his riggers' row (the verb is no map spot now).
+- HIS PLACE: the city loads the engine before the bosses' file; homeWatch adds THE SURVEYOR's 4 and THE LENS's 6 to the lookout's reach;
+  a boss's person's words are homeSays; the screen's state carries bosses: home(). The settlement screen: each prize's sheet says its
+  'does' line; the desk (and the first desk) carry ONE line, FROM THE BOSSES (n): the day's goods, what resting here does, what is made
+  here, the lookout's reach (small, 10 px, its own dark backing).
+- ECONOMY's battery table (records/target/bb/battery_table.json): the boss rows moved to the new numbers (home.day.batteries for THE
+  TAP, THE BURN, THE CLIMB; home.rest.fade.cost for THE BARBER), the fade's typed copy re-tied, the old phone sentences' prose rows out,
+  the new sentences' in. The table's check: 133 faults, exactly main's (none of them the bosses').
+
+MEASURED AFTER (the gate on the demo upright, THE POT, THE TAP and THE FILTER fallen the map's own way):
+- the phone: no .vb, no verb band, no boss verb text anywhere on the phone or the page, no verbHere or use on the API;
+- his place: HIS POT, HIS WRENCH, HIS FILTER, each saying its line ('HIS POT, from THE POT. Your kitchen now. Resting at your place,
+  the crew eats hot and heals twice as fast.');
+- a morning away: +1 food, +1 battery (the wagon and the purse moved by them);
+- resting there: 40 blood in 2 hours, 20 off it (THE POT's kitchen, x2); a fresh wound of 6 days at 5 after a day there (THE FILTER);
+- the desk: 'FROM THE BOSSES (3): +1 food, +1 batteries a day; resting here: heal x2, wounds close sooner.'
+Pictures: records/target/bosses_seven/ (before_*, after_*, gate/*, the sheet BOSSES_SEVEN_EVERY_BOSS_PAYS_AT_YOUR_PLACE.webp).
+
+GATES RE-AIMED TO 568(b) (each leg that read a phone button or a map bonus now reads its absence and the help at his place):
+THE FIRST THREE BOSSES (A5f, A6; A6a/b/c retired with the button), THE TAP CHANGES THE MAP (C1b, P3, R1), THE FILTER CHANGES THE MAP
+(C1b), THE NEXT THREE CHANGE THE MAP (every boss's V1 is atHomeLeg; THE BURN C1a/C1b/R1, THE SURVEYOR C1a/C1b/R1, THE CLIMB C1b/C1c,
+THE CHARGE R1, THE MACHINIST C1a/R1, THE PLATE R1, THE WARD C1a/R1, THE CISTERN C1a, THE SMITH C1a, THE MIDWIFE V2/A2), THE SOIL, THE
+SEED, THE VAT, THE COLD (V1, N1, R1, C1, D1 through tools/bohemia_bosses_at_home_legs.js and the whole-ladder walk's new LADDER_AFTER
+step), THE ROAD KNOWS HIS PLACE (no mains to stand a sign on), HOME BASE's D14 (the pot's sheet says what it does here).

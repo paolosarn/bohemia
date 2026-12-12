@@ -28,6 +28,13 @@
      WHEN HE FALLS, HIS OWN WAY (C1a..C1d), then R1 the same phone opens the game again and it holds
    PLANTED, each must turn its own check red: P2 the while-he-stands change undone, P3 it coming back after the fall, P4 a phone that
    forgot the save. C0 nothing threw.
+   RE-AIMED 12/12 (BOSSES SEVEN, VAMILY rule 568(b); Paolo 12/12: 'when we kill bosses, I don't want their little bullshit action trophy like
+   cook food, heal quicker on my phone either'): every V1 (a verb found where its phone button lit and used on a map block) is ONE leg now,
+   atHomeLeg: his thing or his person stands at your place saying what it does there, no boss button on the phone, no verb on the API. The
+   after-fall map bonuses are re-aimed to their absence: THE BURN's drums light nothing for the crew, THE SURVEYOR's fall lifts no fog and
+   draws no lines (his forgetting simply ends), THE CLIMB's people go home by themselves (nobody walked onto), THE CHARGE leaves no hole,
+   THE MACHINIST's road is plain road, THE PLATE leaves no plate, THE WARD's reach heals at the plain rate, THE CISTERN's tanks and THE
+   SMITH's anvils give nothing at a stop, THE MIDWIFE's births come at your place.
    Pictures: records/target/the_next_three_change_the_map/<boss>/ (BOSSES_SHOTS=0 to skip; .png ignored, the record keeps .webp).
    ============================================================================ */
 'use strict';
@@ -43,12 +50,29 @@ const LADDER = ['THE POT', 'THE TAP', 'THE FILTER', 'THE BURN', 'THE SURVEYOR', 
 const SLUG = NAME.replace(/^THE /, '').toLowerCase();
 const SHOTS = process.env.BOSSES_SHOTS === '0' ? null : path.join(ROOT, 'records', 'target', 'the_next_three_change_the_map', SLUG);
 const NIGHT = 22 * 60;
+/* BOSSES SEVEN 12/12 (VAMILY rule 568(b); Paolo 12/12: 'when we kill bosses, I don't want their little bullshit action trophy like cook
+   food, heal quicker on my phone either'). Every boss's old V1 (his verb found where its button lit, used on a map block through the phone's
+   band) is RE-AIMED to this one leg: his help is AT YOUR PLACE. His place is planted through HOME BASE's own door when it is not (its raw
+   seat, the way its gates plant); his thing or his person stands there saying his row's home line; no boss button on the phone; no verb
+   on the bosses' API. What the help does there is gates/every_boss_pays_at_his_place_gate.js's (the engine pays every one of them). */
+async function atHomeLeg(c) {
+  const { fr, page, row } = c;
+  const q = await fr.evaluate((id) => { let r = BohemiaHomeMap.rec(); if (!(r && r.planted)) { try { const rs = BohemiaHomeMap.rawSeat && BohemiaHomeMap.rawSeat(); if (rs) BohemiaHomeMap.plantAt(rs.x, rs.y); } catch (e) {} }
+    BohemiaBosses.homeTick(); r = BohemiaHomeMap.rec(); const H = BohemiaBosses.home(), t = ((r && r.things) || []).concat((r && r.waiting) || []).filter(x => x.id === 'prize:' + id)[0];
+    return { planted: !!(r && r.planted), listed: !!(H && H.list.some(g => g.verb === id)), does: t ? t.does || null : null, api: !!(BohemiaBosses.verbHere || BohemiaBosses.use || BohemiaBosses.verbBand || BohemiaBosses.applies) }; }, row.verb.id).catch(e => ({ err: String(e) }));
+  const ph = await page.evaluate(() => ({ vb: !!document.querySelector('#bohphone .vb'), band: !!document.querySelector('#bohphone .bpctx.verb') })).catch(() => ({}));
+  const want = row.verb.home && row.verb.home.line, all = Object.assign({}, q, ph);
+  const V = (x) => !!x && x.planted && x.listed && x.does === want && !x.api && !x.vb && !x.band;
+  ok('V1 RE-AIMED (BOSSES SEVEN, rule 568(b)): ' + (row.verb.hand.person ? row.verb.hand.person.name : row.verb.hand.name) + ' is at your place and says what it does there; no boss button on the phone, no verb on the bosses\' API', V(all), JSON.stringify(all));
+  ok('P5 planted: a boss button back on the phone turns V1 red', !V(Object.assign({}, all, { vb: true })), 'a .vb');
+  return all;
+}
 
 /* ---------------- THE BURN: his dark ---------------- */
 const BURN = {
   D2: (q) => !!q && q.inR === q.sight && q.inDark === q.sight && q.outR >= 2 && q.outDark === 0 && q.drawnDark > 0,
-  C1a: (q) => !!q && q.r >= 6 && q.dark === 0,
-  R1: (q, b) => !!q && q.fallen && q.drums === b.drums && q.r >= 6 && q.dark === 0 && q.lit === b.drums,
+  C1a: (q) => !!q && q.dark === 0 && q.lit === 0,   /* RE-AIMED 12/12 (BOSSES SEVEN, rule 568(b)): his dark gone, and no drum of his is a fire of yours on the map */
+  R1: (q, b) => !!q && q.fallen && q.drums === b.drums && q.dark === 0 && q.lit === 0,
   async before(c) {
     const { fr, G } = c;
     let D = await c.fr.evaluate((n) => JSON.parse(JSON.stringify(BohemiaBosses.darkness(n) || null)), NAME);
@@ -93,10 +117,10 @@ const BURN = {
   async after(c) {
     const { fr, G } = c;
     await c.goTo(c.tb); await c.night(); await fr.evaluate(() => render()); await c.page.waitForTimeout(600);
-    const q = await fr.evaluate((n) => { const D = BohemiaBosses.darkness(n); return { at: [city.x, city.y], r: fogRadius(), dark: BohemiaBosses.dark(city.x, city.y), lit: D.drums.filter(d => BohemiaBosses.lit(d.x, d.y)).length,
+    const q = await fr.evaluate((n) => { const D = BohemiaBosses.darkness(n); return { at: [city.x, city.y], r: fogRadius(), dark: BohemiaBosses.dark(city.x, city.y), lit: D.drums.filter(d => BohemiaBosses.lit && BohemiaBosses.lit(d.x, d.y)).length,
       drawn: ((BohemiaBosses.last().drew || {}).drums || []).map(d => d.key), warm: (BohemiaBosses.last().drew || {}).warm | 0, black: (BohemiaBosses.last().drew || {}).dark | 0 }; }, NAME);
-    ok('C1a at night on his side the crew sees like in the day by his drums (sight ' + q.r + '), his dark gone', BURN.C1a(q), JSON.stringify({ at: q.at, r: q.r, dark: q.dark }));
-    ok('C1b every one of his drums is a fire of yours: lit at night, ' + c.light + ' blocks round each', q.lit === c.D.drums.length, q.lit + ' of ' + c.D.drums.length + ' lit');
+    ok('C1a at night on his side his dark is gone (sight ' + q.r + ', the night\'s own) and no drum of his gives the crew sight on the map (BOSSES SEVEN, rule 568(b))', BURN.C1a(q), JSON.stringify({ at: q.at, r: q.r, dark: q.dark, lit: q.lit }));
+    ok('C1b none of his ' + c.D.drums.length + ' drums is a fire of yours on the map: his fuel runs your generator at your place', q.lit === 0, q.lit + ' of ' + c.D.drums.length + ' lit for you');
     ok('C1c painted with the neighbours warming their hands, the fires glowing, nothing black', q.drawn.length >= 1 && q.drawn.every(k => k === 'drum_after') && q.warm >= 1 && q.black === 0, q.drawn.join(' ') + ', ' + q.warm + ' glowing, ' + q.black + ' black');
     await c.shot('5_his_drums_after');
     const posts = await c.posts();
@@ -113,7 +137,7 @@ const BURN = {
     await e.fr.evaluate((t) => { try { T.min = t; } catch (x) {} render(); }, NIGHT).catch(() => {});
     await e.page.waitForTimeout(800);
     return e.fr.evaluate((n) => { const D = BohemiaBosses.darkness(n) || { drums: [] }; return { fallen: !!BohemiaHisMap.state().boss.fallen[n], drums: D.drums.length, at: [city.x, city.y],
-      r: fogRadius(), dark: BohemiaBosses.dark(city.x, city.y), lit: D.drums.filter(d => BohemiaBosses.lit(d.x, d.y)).length }; }, NAME).catch(x => ({ err: String(x) }));
+      r: fogRadius(), dark: BohemiaBosses.dark(city.x, city.y), lit: D.drums.filter(d => BohemiaBosses.lit && BohemiaBosses.lit(d.x, d.y)).length }; }, NAME).catch(x => ({ err: String(x) }));
   }
 };
 
@@ -130,8 +154,8 @@ const linesSeen = (fr, n) => fr.evaluate((n) => { const H = BohemiaBosses.hole(n
   return { towns: (L.towns || []).length, drawn: L.drawn | 0, doors, all, seen: sn, frac: all ? sn / all : 0 }; }, n);
 const SURVEYOR = {
   H2: (q) => !!q && q.nIn >= 8 && q.nOut === 0 && q.maskA >= 200 && q.snow,
-  C1a: (q) => !!q && q.all > 0 && q.seen === q.all,
-  R1: (q, b) => !!q && q.fallen && q.posts === b.posts && q.all === b.all && q.seen === q.all && q.lines.towns === b.towns && q.lines.doors === b.towns && q.lines.frac === 1,
+  C1a: (q) => !!q && q.all > 0 && q.seen >= 1 && q.seen === q.before,   /* RE-AIMED 12/12 (BOSSES SEVEN, rule 568(b)): his forgetting ends (what was seen stays seen); his fall lifts no fog */
+  R1: (q, b) => !!q && q.fallen && q.posts === b.posts && q.all === b.all && (q.lines.towns | 0) === 0,
   async before(c) {
     const { fr } = c;
     let H = null; for (let i = 0; i < 20 && !(H && H.posts.length); i++) { H = await fr.evaluate((n) => JSON.parse(JSON.stringify(BohemiaBosses.hole(n) || null)), NAME); if (!(H && H.posts.length)) await c.page.waitForTimeout(500); }
@@ -168,11 +192,10 @@ const SURVEYOR = {
   card(G, c) { return G.card.replace('{TOWNS}', c.towns + (c.towns === 1 ? ' TOWN' : ' TOWNS')); },
   async after(c) {
     const { fr, G } = c;
-    for (let i = 0; i < 80; i++) { const L = await fr.evaluate((n) => { const H = BohemiaBosses.hole(n); return H && H.lines ? [H.lines.done, H.lines.towns.length] : null; }, NAME); if (L && L[0] >= L[1]) break; await c.page.waitForTimeout(500); }
     await c.goTo(c.ob); await c.day(); await fr.evaluate(() => render()); await c.page.waitForTimeout(1000);
-    const q = await holeCount(fr, NAME), ln = await linesSeen(fr, NAME);
-    ok('C1a his side is back on the map for good: all of it seen with the crew well out of it', SURVEYOR.C1a(q), q.seen + ' of ' + q.all);
-    ok('C1b his chain lines run out to every town: the map\'s own route from his door to each, out of the fog, every town\'s door on the map', ln.towns >= 2 && ln.towns === c.towns && ln.drawn === ln.towns && ln.doors === ln.towns && ln.frac === 1, ln.towns + ' towns, ' + ln.drawn + ' lines drawn, ' + ln.doors + ' doors seen, ' + ln.seen + ' of ' + ln.all + ' route blocks seen');
+    const q0 = await holeCount(fr, NAME); await fr.evaluate(() => { BohemiaBosses.forget(); }); const q = Object.assign(await holeCount(fr, NAME), { before: q0.seen }), ln = await linesSeen(fr, NAME);
+    ok('C1a his forgetting ends: out of his side the map forgets none of it (' + q.seen + ' of ' + q.all + ' kept, as seen), and his fall lifted no fog (BOSSES SEVEN: his map hangs on your lookout)', SURVEYOR.C1a(q), q.seen + ' of ' + q.all + ', ' + q0.seen + ' before');
+    ok('C1b no chain lines run out to the towns on the map (BOSSES SEVEN, rule 568(b): no map route as a prize)', (ln.towns | 0) === 0 && (ln.drawn | 0) === 0, JSON.stringify(ln));
     await c.goTo(c.tb); await fr.evaluate(() => render()); await c.page.waitForTimeout(600);
     const dr = await fr.evaluate(() => ((BohemiaBosses.last().drew || {}).posts || []).map(q => q.key)), sn = await fr.evaluate(() => (BohemiaBosses.last().drew || {}).holeSnow | 0);
     ok('C1c his sign poles are painted with the blades back on and a fresh stake, and no dead signal is left on his side', dr.length >= 1 && dr.every(k => k === 'signpost_after') && sn === 0, dr.join(' ') + ', ' + sn + ' blocks of static');
@@ -185,7 +208,7 @@ const SURVEYOR = {
     const p3 = await fr.evaluate((n) => { const H = BohemiaBosses.hole(n), Hm = BohemiaHisMap.state(), was = H.fell, f = Hm.boss.fallen[n], snap = FOG.seen.slice(); H.fell = null; delete Hm.boss.fallen[n];
       BohemiaBosses.forget(); let all = 0, sn = 0; for (let dy = -H.radius; dy <= H.radius; dy++) for (let dx = -H.radius; dx <= H.radius; dx++) { const x = H.at[0] + dx, y = H.at[1] + dy; if (!BohemiaBosses.inHole(n, x, y)) continue; all++; if (fogSeen(x, y)) sn++; }
       H.fell = was; Hm.boss.fallen[n] = f; for (let i = 0; i < snap.length; i++) if (snap[i] && !FOG.seen[i]) { FOG.seen[i] = 1; fogClear(i % FOG.D - FOG.K, Math.floor(i / FOG.D) - FOG.K, 0.85, false); } fogSave(); return { all, seen: sn }; }, NAME);
-    ok('P3 planted: his side forgotten again after the fall turns C1a red', !SURVEYOR.C1a(p3), JSON.stringify(p3));
+    ok('P3 planted: his side forgotten again after the fall turns C1a red', !SURVEYOR.C1a(Object.assign({}, p3, { before: q.seen })), JSON.stringify(p3));
     return { posts: c.H.posts.length, all: q.all, towns: ln.towns };
   },
   async reload(e, c) {
@@ -261,34 +284,29 @@ const CLIMB = {
     const f1 = await fr.evaluate(() => ({ t: (window.__BOSS_PARTY_FIGHT || {}).t || 0, drawn: ((BohemiaBosses.last().drew || {}).riggers || []).length }));
     const qa = { party: f1.drawn > 0, fought: f1.t !== f0 };
     ok('C1a his riggers are gone: walking back into his sight, nobody comes and none is painted', CLIMB.C1a(qa) && Q.fell != null, JSON.stringify(qa));
-    /* C1b: the first one, with no place planted: she says she will come the day he plants, and does */
-    const k0 = Q.kept[0], k1 = Q.kept[1];
+    /* C1b RE-AIMED 12/12 (BOSSES SEVEN, rule 568(b)): at his fall every person he kept went to your place by themselves, nobody walks onto
+       them on the map: with no place planted yet they all wait for it (HOME BASE's one seam), and the day he plants they all move in */
     const res = () => fr.evaluate(() => { const r = BohemiaHomeMap.rec(); return { planted: !!(r && r.planted), names: ((r && r.residents) || []).map(p => p.name), waiting: ((r && r.waiting) || []).map(x => x.id) }; });
-    await c.goTo([k0.x, k0.y]); await c.page.waitForTimeout(1500);
-    const kd = c.kd || [];   /* read while her card was up, the camera on his towers (measured 11/10: from LUZ's block the others were off the screen) */
-    const r0 = await res();
-    const w0 = await fr.evaluate((n) => JSON.parse(JSON.stringify(BohemiaBosses.riggers(n).kept[0])), NAME);
+    const kd = c.kd || [];   /* read while her card was up, the camera on his towers */
+    const r0 = await res(), w0 = await fr.evaluate((n) => JSON.parse(JSON.stringify(BohemiaBosses.riggers(n).kept)), NAME);
     const pl = await fr.evaluate(() => { const r = BohemiaHomeMap.plantAt(city.x, city.y); return r && r.ok; });
-    await fr.evaluate(() => render()); await c.page.waitForTimeout(1500);
-    const r1 = await res(), w1 = await fr.evaluate((n) => JSON.parse(JSON.stringify(BohemiaBosses.riggers(n).kept[0])), NAME), hook = await fr.evaluate(() => BohemiaBosses.prizeWhere('climb'));
-    ok('C1b ' + k0.name + ', with no place planted yet, waits for it (HOME BASE\'s one seam); the day he plants she moves in, and his hook stands there', !r0.planted && w0.asked != null && w0.waiting === true && r0.waiting.indexOf('climb:kept:' + k0.name) >= 0 && r0.names.indexOf(k0.name) < 0 && pl && r1.names.indexOf(k0.name) >= 0 && hook === 'placed',
-      'before: planted ' + r0.planted + ', waiting ' + JSON.stringify(r0.waiting) + ', she ' + JSON.stringify(w0) + '; planted ' + pl + ', his hook ' + hook + '; after: ' + JSON.stringify(w1) + ', residents ' + JSON.stringify(r1.names));
-    /* the next is whoever has not come yet (measured 11/10, on its side: the walk to LUZ passed over DON ARTURO, and he came then, the game right) */
-    const left = await fr.evaluate((n) => BohemiaBosses.riggers(n).kept.findIndex(q => q.asked == null), NAME);
-    const kk = left >= 0 ? Q.kept[left] : k1;
-    if (left >= 0) { await c.goTo([kk.x, kk.y]); await c.page.waitForTimeout(1500); }
-    const r2 = await res(), w2 = await fr.evaluate((a) => JSON.parse(JSON.stringify(BohemiaBosses.riggers(a[0]).kept[a[1]])), [NAME, left >= 0 ? left : 1]);
+    await fr.evaluate(() => { render(); BohemiaBosses.homeTick(); }); await c.page.waitForTimeout(1500);
+    const r1 = await res(), hook = await fr.evaluate(() => BohemiaBosses.prizeWhere('climb'));
+    const allNames = Q.kept.map(q => q.name);
+    ok('C1b the people he kept (' + allNames.join(', ') + ') went to your place at his fall, by themselves: with no place planted they all wait for it, the day he plants they all move in, and his hook stands there',
+      !r0.planted && w0.length >= 1 && w0.every(q => q.asked != null && q.waiting === true) && !!pl && allNames.every(n => r1.names.indexOf(n) >= 0) && hook === 'placed',
+      'before: planted ' + r0.planted + ', kept ' + JSON.stringify(w0.map(q => q.name + (q.waiting ? ' waits' : ''))) + '; planted ' + pl + ', his hook ' + hook + '; residents ' + JSON.stringify(r1.names));
     const moved = await fr.evaluate(() => JSON.parse(JSON.stringify(window.__BOSS_CAME_DOWN || [])));
-    ok('C1c ' + kk.name + ', with the place planted, moves in the moment the crew reaches her; they stood painted at the foot of his towers', left >= 0 && w2.home != null && !w2.waiting && r2.names.indexOf(kk.name) >= 0 && kd.length >= 1 && kd.every(k => k === 'riggers_after'),
-      JSON.stringify(w2) + ', residents ' + JSON.stringify(r2.names) + ', painted ' + kd.join(' ') + ', came down ' + JSON.stringify(moved.map(m => m.name + (m.home ? ' home' : ' waits'))));
+    ok('C1c nobody he kept stands at the foot of his towers on the map to be walked onto (the old walk to each is gone)', kd.length === 0, 'painted ' + JSON.stringify(kd) + ', came down ' + JSON.stringify(moved.map(m => m.name + (m.home ? ' home' : ' waits'))));
+    const r2 = r1, kk = Q.kept[0], k0 = Q.kept[0];
     await c.shot('5_they_came_down');
     const posts = await c.posts();
-    ok('C1d the feed posts it: ' + G.feed.who + ', the company, and the radio', posts.some(p => p.who === G.feed.who && p.txt.indexOf(G.feed.txt.split('{')[0].trim()) === 0) && posts.some(p => p.who === G.feed_home.who && p.txt.indexOf(kk.name) === 0) && posts.some(p => p.who === '@valleyradio' && /top floors/.test(p.txt)),
+    ok('C1d the feed posts it: ' + G.feed.who + ', the company, and the radio', posts.some(p => p.who === G.feed.who && p.txt.indexOf(G.feed.txt.split('{')[0].trim()) === 0) && posts.some(p => (p.who === G.feed_home.who || p.who === '@thecrew') && p.txt.indexOf(kk.name) === 0)   /* BOSSES SEVEN: with no place yet, the crew's own post says she waits for it */ && posts.some(p => p.who === '@valleyradio' && /top floors/.test(p.txt)),
       posts.filter(p => p.who === G.feed.who || p.who === '@valleyradio' || p.who === G.feed_home.who).map(p => p.who + ': ' + p.txt.slice(0, 60)).join(' | '));
     const p3 = await fr.evaluate((n) => { const Qq = BohemiaBosses.riggers(n), Hm = BohemiaHisMap.state(), was = Qq.fell, f = Hm.boss.fallen[n]; Qq.fell = null; delete Hm.boss.fallen[n]; const pd = Qq.party.down; Qq.party.down = null;   /* a party standing at the hoist again */
       const o = { party: !!BohemiaBosses.partyUp(n), fought: false }; Qq.fell = was; Hm.boss.fallen[n] = f; Qq.party.down = pd; return o; }, NAME);
     ok('P3 planted: his riggers back after the fall turns C1a red', !CLIMB.C1a(p3), JSON.stringify(p3));
-    const names = [k0.name, kk.name];
+    const names = Q.kept.map(q => q.name);
     return { names, count: r2.names.length, home: (await fr.evaluate((n) => BohemiaBosses.riggers(n).kept.filter(q => q.home != null).length, NAME)) };
   },
   async reload(e, c) {
@@ -384,8 +402,7 @@ const MINE = {
   M1: (q) => !!q && q.seen && (q.shut || q.open) && q.drawn,
   M2: (q) => !!q && q.went >= 1 && !!q.hurt && q.wound === q.want && q.blood >= q.wantBlood,
   C1a: (q) => !!q && q.live === 0 && q.shut === 0 && q.newBang === 0,
-  V1: (q) => !!q && q.blown && q.walk && q.wayAfter === 2 && q.wayBefore >= 5,
-  R1: (q, b) => !!q && q.fallen && q.mines === b.mines && q.live === 0 && q.shut === 0 && q.hole === true,
+  R1: (q, b) => !!q && q.fallen && q.mines === b.mines && q.live === 0 && q.shut === 0,   /* BOSSES SEVEN: no hole blown through a wall to keep */
   async before(c) {
     const { fr, G } = c;
     let M = null;
@@ -449,27 +466,7 @@ const MINE = {
     const p3 = await fr.evaluate((n) => { const M = BohemiaBosses.mines(n), H = BohemiaHisMap.state(), was = M.fell, f = H.boss.fallen[n]; M.fell = null; delete H.boss.fallen[n]; BohemiaBosses.remine();
       const o = { live: M.mines.filter(m => m.went == null).length, shut: M.mines.filter(m => BohemiaBosses.mineShut(m.x, m.y)).length, newBang: 0 }; M.fell = was; H.boss.fallen[n] = f; BohemiaBosses.remine(); return o; }, NAME);
     ok('P3 planted: his mines back after the fall turns C1a red', !MINE.C1a(p3), JSON.stringify(p3));
-    /* HIS POWDER: BLOW A HOLE where a wall stands between the crew and a street on its far side */
-    await c.day();
-    const wb = await fr.evaluate(() => { const h = [city.x, city.y]; let best = null, bd = 1e9;
-      for (let dy = -12; dy <= 12; dy++) for (let dx = -12; dx <= 12; dx++) { const x = h[0] + dx, y = h[1] + dy; if (!cityWalkable(x, y) || loopTownAt(x, y, 1)) continue;
-        const d = Math.max(Math.abs(dx), Math.abs(dy)); if (d >= bd) continue; const w = BohemiaBosses.wallBeside(x, y); if (!w) continue;
-        if (['open', 'purify', 'pick'].some(id => { const a = BohemiaBosses.applies(id, x, y); return a && !a.off; })) continue;   /* the phone shows one verb, the order's first (measured 11/11: PICK took a block beside a shop) */
-        if (!cityRoute(h[0], h[1], x, y)) continue; bd = d; best = { at: [x, y], w }; } return best; });
-    let v = { found: !!wb };
-    if (wb) {
-      await c.goTo(wb.at);
-      const before = await fr.evaluate((w) => { const p = cityRoute(city.x, city.y, w.far[0], w.far[1]); return p ? p.length - 1 : 99; }, wb.w);
-      const used = await fr.evaluate(() => { const v = BohemiaBosses.verbHere(); const g = BohemiaBosses.use('blow'); return { verb: v && v.id, got: g && typeof g === 'object' ? g : null }; });
-      await fr.evaluate(() => render()); await c.page.waitForTimeout(2600);
-      v = await fr.evaluate((a) => { const w = a[0], hole = BohemiaBosses.blown().slice(-1)[0]; const p = hole ? cityRoute(city.x, city.y, w.far[0], w.far[1]) : null;
-        return { verb: a[1].verb, hole: hole ? [hole.x, hole.y] : null, blown: !!hole && BohemiaBosses.blownAt(hole.x, hole.y), walk: !!hole && cityWalkable(hole.x, hole.y), wayAfter: p ? p.length - 1 : -1,
-          rubble: (BohemiaBosses.state().marks || []).some(m => m.k === 'blow' && hole && m.x === hole.x && m.y === hole.y) }; }, [wb.w, used]);
-      v.wayBefore = before; c.hole = v.hole;
-      await c.shot('5_a_hole_you_blew');
-    }
-    ok('V1 BLOW A HOLE: beside a wall between two streets your men blow a way through for good (the walk ' + v.wayBefore + ' blocks before, ' + v.wayAfter + ' through the hole)', MINE.V1(v) && v.verb === 'blow' && v.rubble, JSON.stringify(v));
-    ok('P6 planted: a hole that did not open turns V1 red', !MINE.V1(Object.assign({}, v, { walk: false, wayAfter: v.wayBefore })), 'the wall still there');
+    await atHomeLeg(c);   /* BOSSES SEVEN 12/12 (rule 568(b)): the old V1 (his verb used on a map block through the phone's band) is RE-AIMED: his help is at your place */
     return { mines: c.M0.mines.length };
   },
   async reload(e, c) {
@@ -478,19 +475,16 @@ const MINE = {
     await e.fr.evaluate((t) => { try { T.min = t; } catch (x) {} render(); }, NIGHT).catch(() => {});
     await e.page.waitForTimeout(800);
     return e.fr.evaluate((a) => { const M = BohemiaBosses.mines(a[0]) || { mines: [] }, hole = a[1]; return { fallen: !!BohemiaHisMap.state().boss.fallen[a[0]], mines: M.mines.length,
-      live: M.fell != null ? 0 : M.mines.filter(m => m.went == null).length, shut: M.mines.filter(m => BohemiaBosses.mineShut(m.x, m.y)).length, at: [city.x, city.y],
-      hole: !!hole && BohemiaBosses.blownAt(hole[0], hole[1]) && cityWalkable(hole[0], hole[1]) }; }, [NAME, c.hole || null]).catch(x => ({ err: String(x) }));
+      live: M.fell != null ? 0 : M.mines.filter(m => m.went == null).length, shut: M.mines.filter(m => BohemiaBosses.mineShut(m.x, m.y)).length, at: [city.x, city.y] }; }, [NAME, null]).catch(x => ({ err: String(x) }));
   }
 };
 
 /* ---------------- THE MACHINIST: his nails take your time, his road gives it back (BOSSES 11/11) ---------------- */
 const stepQ = (fr, b) => fr.evaluate((b) => ({ k: BohemiaBosses.nailAt(b[0], b[1]), mins: cityStepMins(b[0], b[1]), raw: BohemiaBosses.rawStep(b[0], b[1]) }), b);
-const bagQ = (fr) => fr.evaluate(() => { try { return (JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || []).filter(i => i && i.from === 'weld').length; } catch (e) { return -1; } });
 const NAIL = {
   N1: (q) => !!q && q.k === 1 && q.raw > 0 && Math.abs(q.mins / q.raw - q.slow) < 1e-6 && q.drawn,
-  C1a: (q) => !!q && q.k === 2 && q.raw > 0 && Math.abs(q.mins / q.raw - q.fast) < 1e-6,
-  V1: (q) => !!q && q.verb === 'weld' && q.bag === q.bag0 + 1 && q.item === 'PIPE GUN' && q.cooling,
-  R1: (q, b) => !!q && q.fallen && q.blocks === b.blocks && q.k === 2 && Math.abs(q.mins / q.raw - b.fast) < 1e-6 && q.bag >= 1,
+  C1a: (q) => !!q && q.k === 0 && q.raw > 0 && q.mins === q.raw,   /* RE-AIMED 12/12 (BOSSES SEVEN, rule 568(b)): swept, plain road (no faster road as a prize) */
+  R1: (q, b) => !!q && q.fallen && q.blocks === b.blocks && q.k === 0 && q.raw > 0 && q.mins === q.raw,
   async before(c) {
     const { fr, G } = c;
     let Q = null;
@@ -530,13 +524,13 @@ const NAIL = {
     ok('P2 planted: his nails costing nothing turns N1 red', !NAIL.N1(Object.assign({}, q, { mins: q.raw })), 'plain minutes');
     return true;
   },
-  card(G, c) { const n = c.Q.blocks.length; return G.card.replace('{BLOCKS}', n + (n === 1 ? ' BLOCK' : ' BLOCKS')).replace('{fast}', String(Math.round((1 - G.fast) * 100))); },
+  card(G, c) { const n = c.Q.blocks.length; return G.card.replace('{BLOCKS}', n + (n === 1 ? ' BLOCK' : ' BLOCKS')); },
   async after(c) {
     const { fr, G } = c;
     await c.day(); await c.goTo(c.b); await fr.evaluate(() => render()); await c.page.waitForTimeout(700);
-    const q = await stepQ(fr, c.b); q.fast = G.fast;
+    const q = await stepQ(fr, c.b);
     const drawn = await fr.evaluate(() => ((BohemiaBosses.last().drew || {}).nails || []).map(d => d.key));
-    ok('C1a his nails swept: the block is his carts\' road, ' + G.fast + ' times the minutes, faster than plain ground', NAIL.C1a(q), JSON.stringify(q));
+    ok('C1a his nails swept: the block costs plain minutes again, never faster (BOSSES SEVEN, rule 568(b): no faster road as a prize)', NAIL.C1a(q), JSON.stringify(q));
     ok('C1b painted swept: a broom, a bucket of nails, a cart\'s tracks', drawn.length >= 1 && drawn.every(k => k === 'nails_after'), drawn.join(' '));
     await c.shot('5_his_road');
     const posts = await c.posts();
@@ -545,23 +539,7 @@ const NAIL = {
       const o = { k: BohemiaBosses.nailAt(a[1][0], a[1][1]), mins: cityStepMins(a[1][0], a[1][1]), raw: BohemiaBosses.rawStep(a[1][0], a[1][1]) }; Q.fell = was; H.boss.fallen[a[0]] = f; BohemiaBosses.renail(); return o; }, [NAME, c.b]);
     p3.fast = G.fast;
     ok('P3 planted: his nails back after the fall turns C1a red', !NAIL.C1a(p3), JSON.stringify(p3));
-    /* WELD A PIPE GUN beside scrap */
-    const at = await fr.evaluate(() => { const h = [city.x, city.y]; let best = null, bd = 1e9;
-      for (let dy = -16; dy <= 16; dy++) for (let dx = -16; dx <= 16; dx++) { const x = h[0] + dx, y = h[1] + dy; if (!cityWalkable(x, y)) continue; const d = Math.max(Math.abs(dx), Math.abs(dy)); if (d >= bd) continue;
-        const a = BohemiaBosses.applies('weld', x, y); if (!a || a.off) continue; if (!cityRoute(h[0], h[1], x, y)) continue; bd = d; best = [x, y]; } return best; });
-    let v = { found: !!at };
-    if (at) {
-      await c.goTo(at);
-      const bag0 = await bagQ(fr);
-      const u = await fr.evaluate(() => { const v = BohemiaBosses.verbHere(); const g = BohemiaBosses.use('weld'); return { verb: v && v.id, got: g && typeof g === 'object' ? g : null }; });
-      await c.page.waitForTimeout(2600);
-      v = await fr.evaluate((a) => { const bag = JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || [], it = bag.filter(i => i && i.from === 'weld').slice(-1)[0], ap = BohemiaBosses.applies('weld', city.x, city.y);
-        return { verb: a.verb, item: it ? it.name : null, cooling: !!(ap && ap.off), bagAll: bag.length }; }, u);
-      v.bag0 = bag0; v.bag = await bagQ(fr);
-      await c.shot('5_a_pipe_gun_welded');
-    }
-    ok('V1 WELD A PIPE GUN: beside scrap your men weld one into the company\'s bag, once a day', NAIL.V1(v), JSON.stringify(v));
-    ok('P6 planted: a weld that made nothing turns V1 red', !NAIL.V1(Object.assign({}, v, { bag: v.bag0 })), 'nothing in the bag');
+    await atHomeLeg(c);   /* BOSSES SEVEN 12/12 (rule 568(b)): the old V1 (his verb used on a map block through the phone's band) is RE-AIMED: his help is at your place */
     return { blocks: c.Q.blocks.length, fast: G.fast };
   },
   async reload(e, c) {
@@ -569,7 +547,6 @@ const NAIL = {
     await e.page.waitForTimeout(800);
     const q = await e.fr.evaluate((a) => { const Q = BohemiaBosses.nails(a[0]) || { blocks: [] }; return { fallen: !!BohemiaHisMap.state().boss.fallen[a[0]], blocks: Q.blocks.length,
       k: BohemiaBosses.nailAt(a[1][0], a[1][1]), mins: cityStepMins(a[1][0], a[1][1]), raw: BohemiaBosses.rawStep(a[1][0], a[1][1]) }; }, [NAME, c.b]).catch(x => ({ err: String(x) }));
-    q.bag = await bagQ(e.fr).catch(() => -1);
     return q;
   }
 };
@@ -582,8 +559,7 @@ const wagonTo = (fr, n, k) => fr.evaluate((a) => { const W = BohemiaBosses.wagon
 const PLATEQ = {
   W1: (q) => !!q && q.moved && q.shutNow && q.leftOpen && q.onRoad,
   C1a: (q) => !!q && q.parked && q.shut === 0,
-  V1: (q) => !!q && q.verb === 'press' && q.bag === q.bag0 + 1 && q.item === 'PRESSED PLATE' && q.cooling,
-  R1: (q, b) => !!q && q.fallen && q.path === b.path && q.shut === 0 && q.parked && q.bag >= 1
+  R1: (q, b) => !!q && q.fallen && q.path === b.path && q.shut === 0 && q.parked   /* BOSSES SEVEN: no plate pressed on the map to keep */
 };
 const PLATE = {
   R1: PLATEQ.R1,
@@ -626,25 +602,7 @@ const PLATE = {
       let shut = 0; W.path.forEach(p => { if (BohemiaBosses.wagonAt(p[0], p[1])) shut++; }); const now = BohemiaBosses.wagonNow(a[0]); W.fell = was; H.boss.fallen[a[0]] = f;
       return { parked: false, shut }; }, [NAME]);
     ok('P3 planted: his wagon rolling again after the fall turns C1a red', !PLATEQ.C1a(p3), JSON.stringify(p3));
-    /* PRESS ARMOUR beside scrap, where no verb before it in the order works */
-    const at = await fr.evaluate(() => { const h = [city.x, city.y]; let best = null, bd = 1e9;
-      for (let dy = -16; dy <= 16; dy++) for (let dx = -16; dx <= 16; dx++) { const x = h[0] + dx, y = h[1] + dy; if (!cityWalkable(x, y)) continue; const d = Math.max(Math.abs(dx), Math.abs(dy)); if (d >= bd) continue;
-        const a = BohemiaBosses.applies('press', x, y); if (!a || a.off) continue;
-        if (['open', 'purify', 'pick', 'blow'].some(id => { const b = BohemiaBosses.applies(id, x, y); return b && !b.off; })) continue;
-        if (!cityRoute(h[0], h[1], x, y)) continue; bd = d; best = [x, y]; } return best; });
-    let v = { found: !!at };
-    if (at) {
-      await c.goTo(at);
-      const bag0 = await fr.evaluate(() => (JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || []).filter(i => i && i.from === 'press').length);
-      const u = await fr.evaluate(() => { const v = BohemiaBosses.verbHere(); BohemiaBosses.use('press'); return { verb: v && v.id }; });
-      await c.page.waitForTimeout(2600);
-      v = await fr.evaluate((a) => { const bag = JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || [], it = bag.filter(i => i && i.from === 'press').slice(-1)[0], ap = BohemiaBosses.applies('press', city.x, city.y);
-        return { verb: a.verb, item: it ? it.name : null, cooling: !!(ap && ap.off), bag: bag.filter(i => i && i.from === 'press').length }; }, u);
-      v.bag0 = bag0;
-      await c.shot('5_a_plate_pressed');
-    }
-    ok('V1 PRESS ARMOUR: beside scrap your men press a plate into the company\'s bag, once a day', PLATEQ.V1(v), JSON.stringify(v));
-    ok('P6 planted: a press that made nothing turns V1 red', !PLATEQ.V1(Object.assign({}, v, { bag: v.bag0 })), 'nothing in the bag');
+    await atHomeLeg(c);   /* BOSSES SEVEN 12/12 (rule 568(b)): the old V1 (his verb used on a map block through the phone's band) is RE-AIMED: his help is at your place */
     return { path: c.W.path.length };
   },
   async reload(e, c) {
@@ -667,7 +625,6 @@ const TOOTHQ = {
   T1: (q) => !!q && q.inn && q.took === q.want && q.b0 - q.b1 === q.want && q.paid,
   T2: (q) => !!q && q.inn && q.b2 === q.b1,
   C1a: (q) => !!q && q.refund === q.took && q.inn && q.charged === 0,
-  V1: (q) => !!q && q.verb === 'fix' && q.closed && q.cooling,
   R1: (q, b) => !!q && q.fallen && q.refund === b.took && q.towns === b.towns
 };
 const TOOTH = {
@@ -712,18 +669,7 @@ const TOOTH = {
     const posts = await c.posts();
     ok('C1d the feed posts it: ' + G.feed.who, posts.some(p => p.who === G.feed.who && p.txt.indexOf(G.feed.txt.split('{')[0].trim()) === 0), posts.filter(p => p.who === G.feed.who).map(p => p.txt.slice(0, 80)).join(' | '));
     ok('P3 planted: a gate that still takes after the fall turns C1a red', !TOOTHQ.C1a(Object.assign({}, q, { charged: G.tax })), 'charged ' + G.tax);
-    /* FIX A TOOTH: the worst wound in the crew closes (a man hurt: his fight's, or the gate gives RAUL one), from a block where its button
-       is the phone's (the phone shows one verb, the order's first: measured 11/14, CLIMB and PICK held it beside a tower and a shop) */
-    const fb = await fr.evaluate(() => { const h = [city.x, city.y], ord = BohemiaBosses.data().verbs_order, before = ord.slice(0, ord.indexOf('fix')); let best = null, bd = 1e9;
-      for (let dy = -12; dy <= 12; dy++) for (let dx = -12; dx <= 12; dx++) { const x = h[0] + dx, y = h[1] + dy; if (!cityWalkable(x, y) || loopTownAt(x, y, 1)) continue; const d = Math.max(Math.abs(dx), Math.abs(dy)); if (d >= bd) continue;
-        if (before.some(id => { const b = BohemiaBosses.applies(id, x, y); return b && !b.off; }) || !cityRoute(h[0], h[1], x, y)) continue; bd = d; best = [x, y]; } return best; });
-    if (fb) await c.goTo(fb);
-    const v = await fr.evaluate(() => { const C = BohemiaCondition, s = C.get(); let w = null; for (const k in s.men) { const m = s.men[k]; if (m && m.wound && m.wound.left > 0 && (!w || m.wound.left > s.men[w].wound.left)) w = k; }
-      if (!w) { w = 'RAUL'; s.men[w] = s.men[w] || { hpMax: 60, lostHp: 0, shown: 'RAUL' }; s.men[w].wound = { mark: 'pierced_side', left: 3, of: 3, day: loopDay() }; localStorage.setItem(C.KEY, JSON.stringify(s)); }
-      const vh = BohemiaBosses.verbHere(), g = BohemiaBosses.use('fix'), s2 = C.get(), ap = BohemiaBosses.applies('fix', city.x, city.y);
-      return { verb: vh && vh.id, who: w, closed: !(s2.men[w] && s2.men[w].wound && s2.men[w].wound.left > 0), cooling: !ap || !!ap.off, got: g && typeof g === 'object' ? g : null }; });
-    ok('V1 FIX A TOOTH: the worst wound in the crew closes, once a day', TOOTHQ.V1(v), JSON.stringify(v));
-    ok('P6 planted: a fix that closed nothing turns V1 red', !TOOTHQ.V1(Object.assign({}, v, { closed: false })), 'still hurting');
+    await atHomeLeg(c);   /* BOSSES SEVEN 12/12 (rule 568(b)): the old V1 (his verb used on a map block through the phone's band) is RE-AIMED: his help is at your place */
     return { took: c.took, towns: c.Q.towns.length };
   },
   async reload(e, c) {
@@ -736,7 +682,6 @@ const TOOTH = {
 const LENSQ = {
   L1: (q) => !!q && q.inR === q.sight && q.blur === q.sight && q.outR > q.sight && q.haze > 0,
   C1a: (q) => !!q && q.r > q.sight && q.blur === 0 && q.haze === 0,
-  V1: (q) => !!q && q.verb === 'look' && q.blocks >= 1 && q.cooling,
   R1: (q, b) => !!q && q.fallen && q.blur === 0 && q.r > b.sight
 };
 const LENS = {
@@ -784,34 +729,7 @@ const LENS = {
       const o = { r: fogRadius(), blur: BohemiaBosses.blurAt(city.x, city.y), haze: 0 }; Q.fell = was; H.boss.fallen[n] = f; return o; }, NAME);
     p3.sight = G.sight;
     ok('P3 planted: his haze back after the fall turns C1a red', !LENSQ.C1a(p3), JSON.stringify(p3));
-    /* LOOK FAR from a street with fog down it, where its button is the phone's (FIX goes first while a man is hurting: he fixes first) */
-    const noon = () => fr.evaluate(() => { try { DAY.min = 12 * 60; daySync(); render(); } catch (e) {} });   /* the day's own clock (a walk syncs T from it): noon, so THE BURN's fire is not the button */
-    await noon();
-    await fr.evaluate(() => { const a = BohemiaBosses.applies('fix', city.x, city.y); if (a && !a.off) BohemiaBosses.use('fix'); });
-    /* what his spyglass sees from x,y: down each street until two blocks in a row are not a street, a block each side; how many are fog */
-    const fogIn = (x, y, far) => { let n = 0; for (const e of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { let miss = 0; for (let k = 1; k <= 12; k++) { const px = x + e[0] * k, py = y + e[1] * k; if (!cityWalkable(px, py)) { if (++miss > 1) break; continue; } miss = 0;
-        if (k >= (far | 0)) for (let a = -1; a <= 1; a++) if (!fogSeen(px + (e[1] ? a : 0), py + (e[0] ? a : 0))) n++; } } return n; };
-    /* streets with fog FAR down them (past the crew's own sight, so the walk there does not lift it), picked again from where he stands */
-    const pick = (near) => fr.evaluate(([src, near]) => { const fogIn = eval(src), h = [city.x, city.y], ord = BohemiaBosses.data().verbs_order, before = ord.slice(0, ord.indexOf('look')), out = [], far = near ? 1 : (fogRadius() | 0) + 2;
-      for (let dy = -15; dy <= 15; dy++) for (let dx = -15; dx <= 15; dx++) { const x = h[0] + dx, y = h[1] + dy; if (!cityWalkable(x, y) || loopTownAt(x, y, 1)) continue;
-        if (!BohemiaBosses.applies('look', x, y)) continue;
-        if (before.some(id => { const b = BohemiaBosses.applies(id, x, y); return b && !b.off; })) continue;
-        const f = fogIn(x, y, far); if (f < 3) continue; out.push({ at: [x, y], d: Math.max(Math.abs(dx), Math.abs(dy)), f }); }
-      out.sort((p, q) => p.d - q.d || q.f - p.f); return out.filter(o => cityRoute(h[0], h[1], o.at[0], o.at[1])).slice(0, 3).map(o => o.at); }, ['(' + fogIn.toString() + ')', !!near]);
-    let v = { found: 0, tried: 0 };
-    for (let round = 0; round < 4 && v.verb == null; round++) {
-      let cands = await pick(false); if (!cands.length) cands = await pick(true); v.found += cands.length; if (!cands.length) break;   /* no far fog in reach: any fog */
-      for (const at of cands) {   /* the walk there lifts fog too: if he arrives with none left down his streets, the next street */
-        await c.goTo(at); await noon();
-        const left = await fr.evaluate((src) => eval(src)(city.x, city.y, 1), '(' + fogIn.toString() + ')');
-        if (!left) { v.tried++; continue; }
-        v = await fr.evaluate(() => { const vh = BohemiaBosses.verbHere(), g = BohemiaBosses.use('look'), ap = BohemiaBosses.applies('look', city.x, city.y);
-          return { verb: vh && vh.id, blocks: g && typeof g === 'object' ? g.blocks | 0 : 0, cooling: !!(ap && ap.off) }; });
-        v.left = left; await c.page.waitForTimeout(2400); await c.shot('5_he_looks_far'); break;
-      }
-    }
-    ok('V1 LOOK FAR: from a street, down the four streets the fog lifts (' + (v.blocks | 0) + ' blocks), once a day', LENSQ.V1(v), JSON.stringify(v));
-    ok('P6 planted: a look that saw nothing turns V1 red', !LENSQ.V1(Object.assign({}, v, { blocks: 0 })), 'nothing seen');
+    await atHomeLeg(c);   /* BOSSES SEVEN 12/12 (rule 568(b)): the old V1 (his verb used on a map block through the phone's band) is RE-AIMED: his help is at your place */
     return { sight: G.sight };
   },
   async reload(e, c) {
@@ -836,7 +754,6 @@ const BARBQ = {
   L1: (q) => !!q && q.ring >= 2 && q.drawn >= 1,
   L2: (q) => !!q && !!q.cut && q.cut.n === NAME && q.cut.hp > 0 && q.lost > 0 && q.lost <= q.cut.hp,   /* the walk heals a little on the way (the condition's march rate) */
   C1a: (q) => !!q && !q.cut && q.lost <= 0,
-  V1: (q) => !!q && q.verb === 'fade' && q.clout > 0 && q.paid === q.cost && q.cooling,
   R1: (q, b) => !!q && q.fallen && q.down && q.would === false
 };
 const BARBER = {
@@ -877,23 +794,7 @@ const BARBER = {
     const p3 = await fr.evaluate((a) => { const Q = BohemiaBosses.line(a[0]), H = BohemiaHisMap.state(), was = Q.fell, f = H.boss.fallen[a[0]]; Q.fell = null; delete H.boss.fallen[a[0]];
       const w = BohemiaBosses.lineWould(a[1][0], a[1][1], a[2][0], a[2][1]); Q.fell = was; H.boss.fallen[a[0]] = f; return w; }, [NAME, c.out0, c.inn]);
     ok('P3 planted: his line back after the fall turns C1a red (the same crossing would cut)', p3 === true, String(p3));
-    /* FADE where its button is the phone's (FIX goes first while a man is hurting: he fixes first) */
-    await noonOf(fr);
-    await fr.evaluate(() => { const a = BohemiaBosses.applies('fix', city.x, city.y); if (a && !a.off) BohemiaBosses.use('fix'); });
-    const at = await fr.evaluate(() => { const h = [city.x, city.y], ord = BohemiaBosses.data().verbs_order, before = ord.slice(0, ord.indexOf('fade')); let best = null, bd = 1e9;
-      for (let dy = -40; dy <= 40; dy++) for (let dx = -40; dx <= 40; dx++) { const x = h[0] + dx, y = h[1] + dy, d = Math.max(Math.abs(dx), Math.abs(dy)); if (d >= bd || !cityWalkable(x, y)) continue;
-        const a = BohemiaBosses.applies('fade', x, y); if (!a || a.off) continue;
-        if (before.some(id => { const b = BohemiaBosses.applies(id, x, y); return b && !b.off; })) continue;
-        if (!cityRoute(h[0], h[1], x, y)) continue; bd = d; best = [x, y]; } return best; });
-    let v = { found: !!at };
-    if (at) {
-      await c.goTo(at); await noonOf(fr);
-      v = await fr.evaluate(() => { const bal = () => BohemiaPurse.balance(purseGet(), 'electricity') | 0, b0 = bal(), c0 = BohemiaRenown.score(), vh = BohemiaBosses.verbHere(), g = BohemiaBosses.use('fade'), ap = BohemiaBosses.applies('fade', city.x, city.y);
-        return { verb: vh && vh.id, clout: BohemiaRenown.score() - c0, paid: b0 - bal(), cost: BohemiaBosses.data().bosses.filter(b => b.verb && b.verb.id === 'fade')[0].verb.cost, cooling: !!(ap && ap.off), at: [city.x, city.y] }; });
-      await c.page.waitForTimeout(2400); await c.shot('5_he_fades');
-    }
-    ok('V1 FADE: on a town\'s doorstep a battery of bleach, and the valley\'s name for you rises (+' + (v.clout | 0) + ' CLOUT), once a day', BARBQ.V1(v), JSON.stringify(v));
-    ok('P5 planted: a fade that raised no CLOUT turns V1 red', !BARBQ.V1(Object.assign({}, v, { clout: 0 })), 'no clout');
+    await atHomeLeg(c);   /* BOSSES SEVEN 12/12 (rule 568(b)): the old V1 (his verb used on a map block through the phone's band) is RE-AIMED: his help is at your place */
     return { fallen: true };
   },
   async reload(e, c) {
@@ -922,7 +823,6 @@ const INKQ = {
   I1: (q) => !!q && q.r0 === q.start && q.r6 > q.r0 && q.towns >= 1,
   I2: (q) => !!q && q.touching && q.refused && !q.opened && q.outHeld === false,
   C1a: (q) => !!q && q.opened && !q.refused,
-  V1: (q) => !!q && q.verb === 'mark' && q.clout > 0 && q.marked >= 1 && q.cooling,
   R1: (q, b) => !!q && q.fallen && q.down && q.held === false
 };
 const INK = {
@@ -968,29 +868,7 @@ const INK = {
     const p3 = await fr.evaluate((a) => { const Q = BohemiaBosses.ink(a[0]), H = BohemiaHisMap.state(), was = Q.fell, f = H.boss.fallen[a[0]]; Q.fell = null; delete H.boss.fallen[a[0]]; BohemiaBosses.inkDirty();
       const w = !!BohemiaBosses.inkHolds(a[1]); Q.fell = was; H.boss.fallen[a[0]] = f; BohemiaBosses.inkDirty(); return w; }, [NAME, c.inT.name]);
     ok('P3 planted: his ink back after the fall turns C1a red (the town his again)', p3 === true, String(p3));
-    /* MARK on your place's doorstep: plant it the way HOME BASE's own gates do, walk there, a man takes the company's mark */
-    const home = await fr.evaluate(() => { let r = BohemiaHomeMap.rec(); if (!(r && r.planted)) { const rs = BohemiaHomeMap.rawSeat && BohemiaHomeMap.rawSeat(); if (rs) BohemiaHomeMap.plantAt(rs.x, rs.y); else BohemiaHomeMap.plantAt(city.x, city.y); }
-      r = BohemiaHomeMap.rec(); return r && r.planted ? [r.planted.x | 0, r.planted.y | 0] : null; });
-    let v = { home };
-    if (home) {
-      await noonOf(fr);
-      const at = await fr.evaluate((hm) => { const h = [city.x, city.y], ord = BohemiaBosses.data().verbs_order, before = ord.slice(0, ord.indexOf('mark')); let best = null, bd = 1e9;
-        for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const x = hm[0] + dx, y = hm[1] + dy; if (!cityWalkable(x, y)) continue; const a = BohemiaBosses.applies('mark', x, y); if (!a || a.off) continue;
-          if (before.some(id => { const b = BohemiaBosses.applies(id, x, y); return b && !b.off && id !== 'fix'; })) continue; if (!(x === h[0] && y === h[1]) && !cityRoute(h[0], h[1], x, y)) continue;
-          const d = Math.max(Math.abs(x - h[0]), Math.abs(y - h[1])); if (d < bd) { bd = d; best = [x, y]; } } return best; }, home);
-      if (at) {
-        await c.goTo(at); await c.leaveTown(); await noonOf(fr);
-        await fr.evaluate(() => { const a = BohemiaBosses.applies('fix', city.x, city.y); if (a && !a.off) BohemiaBosses.use('fix'); });
-        v = await fr.evaluate(() => { const c0 = BohemiaRenown.score(), vh = BohemiaBosses.verbHere(), g = BohemiaBosses.use('mark'), ap = BohemiaBosses.applies('mark', city.x, city.y);
-          return { verb: vh && vh.id, clout: BohemiaRenown.score() - c0, marked: ((BohemiaBosses.state().verbs.mark || {}).men || []).length, name: g && g.name, cooling: !!(ap && ap.off), at: [city.x, city.y] }; });
-        await c.page.waitForTimeout(2400); await c.shot('5_a_man_takes_the_mark');
-      } else { v.why = 'no block on your place\'s doorstep where MARK is the button';
-        v.blocks = await fr.evaluate((hm) => { const out = [], ord = BohemiaBosses.data().verbs_order, before = ord.slice(0, ord.indexOf('mark'));
-          for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const x = hm[0] + dx, y = hm[1] + dy; if (!cityWalkable(x, y)) continue;
-            const a = BohemiaBosses.applies('mark', x, y); out.push([x, y, a ? (a.off ? a.why : 'mark') : 'no', before.filter(id => { const b = BohemiaBosses.applies(id, x, y); return b && !b.off; }).join('+')]); } return out.slice(0, 8); }, home); }
-    }
-    ok('V1 MARK: on your place\'s doorstep a man takes the company\'s mark for good (' + (v.name || 'nobody') + ') and the valley reads it (+' + (v.clout | 0) + ' CLOUT), a man a day', INKQ.V1(v), JSON.stringify(v));
-    ok('P5 planted: a mark nobody took turns V1 red', !INKQ.V1(Object.assign({}, v, { marked: 0, clout: 0 })), 'no mark');
+    await atHomeLeg(c);   /* BOSSES SEVEN 12/12 (rule 568(b)): the old V1 (his verb used on a map block through the phone's band) is RE-AIMED: his help is at your place */
     return { fallen: true };
   },
   async reload(e, c) {
@@ -1005,7 +883,6 @@ const DOGQ = {
   K1: (q) => !!q && q.packs >= 1 && q.day === 0 && q.night >= 1,
   K2: (q) => !!q && !!q.bite && q.bite.n === NAME && q.bite.hp > 0 && q.lost > 0 && q.lost <= q.bite.hp * q.packs,   /* each pack bites once */
   C1a: (q) => !!q && !q.bite && q.lost <= 0 && q.out === 0,
-  V1: (q) => !!q && q.verb === 'track' && q.blocks >= 1 && q.signSeen && q.cooling,
   R1: (q, b) => !!q && q.fallen && q.down && q.out === 0
 };
 const DOGS = {
@@ -1053,32 +930,7 @@ const DOGS = {
     const p3 = await fr.evaluate((n) => { const Q = BohemiaBosses.packs(n), H = BohemiaHisMap.state(), was = Q.fell, f = H.boss.fallen[n]; Q.fell = null; delete H.boss.fallen[n]; try { render(); } catch (e) {}
       const out = ((BohemiaBosses.last().drew || {}).packs || []).filter(d => /_before$/.test(d.key)).length; Q.fell = was; H.boss.fallen[n] = f; try { render(); } catch (e) {} return out; }, NAME);
     ok('P3 planted: his packs back after the fall turn C1a red (out at night again)', p3 >= 1, String(p3));
-    /* TRACK: the next boss's sign is out; his dog finds the trail */
-    await noonOf(fr);
-    let sg = null; for (let i = 0; i < 40 && !sg; i++) { sg = await fr.evaluate((n) => { const H = BohemiaHisMap.state(), s = H.boss.sign; return s && s.n !== n && !H.boss.found[s.n] ? { n: s.n, x: s.x, y: s.y } : null; }, NAME); if (!sg) await c.page.waitForTimeout(500); }
-    let v = { sign: sg };
-    if (sg) {
-      await fr.evaluate(() => { const a = BohemiaBosses.applies('fix', city.x, city.y); if (a && !a.off) BohemiaBosses.use('fix'); });
-      /* a block where TRACK is the button, where the crew stands first, else 2 or more from the sign and not over it (a walk over the sign
-         reads it, and an unread sign is what TRACK needs; WORLD TWO places the next sign 2 to 5 blocks from where the crew stands) */
-      const pickT = () => fr.evaluate((sg) => { const h = [city.x, city.y], ord = BohemiaBosses.data().verbs_order, before = ord.slice(0, ord.indexOf('track')); let best = null, bd = 1e9;
-        for (let dy = -12; dy <= 12; dy++) for (let dx = -12; dx <= 12; dx++) { const x = h[0] + dx, y = h[1] + dy, d = Math.max(Math.abs(dx), Math.abs(dy)); if (d >= bd || !cityWalkable(x, y)) continue;
-          if (Math.max(Math.abs(x - sg.x), Math.abs(y - sg.y)) < 2) continue;
-          const a = BohemiaBosses.applies('track', x, y); if (!a || a.off) continue; if (before.some(id => { const b = BohemiaBosses.applies(id, x, y); return b && !b.off; })) continue;
-          if (!(x === h[0] && y === h[1])) { const p = cityRoute(h[0], h[1], x, y); if (!p || p.some(q => q[0] === sg.x && q[1] === sg.y)) continue; }
-          bd = d; best = [x, y]; } return best; }, sg);
-      let at = null;
-      for (let k = 0; k < 3 && !at; k++) { const c0 = await pickT(); if (!c0) break; await c.goTo(c0); await noonOf(fr);
-        const still = await fr.evaluate((n) => { const H = BohemiaHisMap.state(); return !H.boss.found[n] && !!BohemiaBosses.applies('track', city.x, city.y); }, sg.n);
-        if (still) at = c0; }
-      if (at) {
-        v = await fr.evaluate((sg) => { const s0 = fogSeen(sg.x, sg.y), vh = BohemiaBosses.verbHere(), g = BohemiaBosses.use('track'), ap = BohemiaBosses.applies('track', city.x, city.y);
-          return { verb: vh && vh.id, blocks: g && typeof g === 'object' ? g.blocks | 0 : 0, sign: sg.n, signSeen: !!fogSeen(sg.x, sg.y), seenBefore: !!s0, cooling: !!(ap && ap.off), at: [city.x, city.y] }; }, sg);
-        await c.page.waitForTimeout(2400); await c.shot('5_his_dog_tracks');
-      } else v.why = 'no block where TRACK is the button';
-    }
-    ok('V1 TRACK: with ' + (sg ? sg.n : 'the next') + '\'s sign out, his dog finds the trail (' + (v.blocks | 0) + ' blocks), the sign out of the fog, once a day', DOGQ.V1(v), JSON.stringify(v));
-    ok('P5 planted: a trail to nowhere turns V1 red', !DOGQ.V1(Object.assign({}, v, { blocks: 0, signSeen: false })), 'no trail');
+    await atHomeLeg(c);   /* BOSSES SEVEN 12/12 (rule 568(b)): the old V1 (his verb used on a map block through the phone's band) is RE-AIMED: his help is at your place */
     return { fallen: true };
   },
   async reload(e, c) {
@@ -1109,9 +961,8 @@ const seeMarks = async (c, k, key) => {
 const WARDQ = {
   W1: (q) => !!q && q.marks >= 2 && q.drawn >= 1,
   W2: (q) => !!q && q.cut > 0 && q.inGot <= 0.05 && q.hold === 0 && q.outGot >= 1,   /* in his reach the hours give nothing back; out of it they do */
-  C1a: (q) => !!q && q.cut > 0 && q.mult >= 2 && q.inGot >= q.rate * q.hours * q.mult - 0.5,
-  V1: (q) => !!q && q.verb === 'treat' && q.men >= 1 && q.healed >= 1 && q.lostAfter <= 0.05 && q.cooling,
-  R1: (q, b) => !!q && q.fallen && q.down && q.mult >= 2 && q.out === 0
+  C1a: (q) => !!q && q.cut > 0 && q.inGot >= q.rate * q.hours - 0.5 && q.inGot < q.rate * q.hours * 1.5,   /* RE-AIMED 12/12 (BOSSES SEVEN, rule 568(b)): the plain rate in his reach, no heal zone (his nurse lives at your place) */
+  R1: (q, b) => !!q && q.fallen && q.down && q.mult == null && q.out === 0
 };
 const WARD = {
   R1: WARDQ.R1, cam: true,
@@ -1148,20 +999,13 @@ const WARD = {
     const l0 = await lostOf(fr); await passHours(fr, 2); const l1 = await lostOf(fr);
     const e1 = await lastOf(fr, '__BOSS_REACH_ELAPSE');
     const q = { cut, rate: c.rate || 1, hours: 2, mult: e1 && e1.hold ? e1.hold.blood : null, inGot: Math.round((l0 - l1) * 10) / 10, out: drew.filter(k => /_before$/.test(k)).length, after: drew.filter(k => /_after$/.test(k)).length };
-    ok('C1a his clinic\'s lights are on: in his reach the blood comes back ' + q.mult + ' times as fast (' + q.inGot + ' in two hours)', WARDQ.C1a(q), JSON.stringify(q));
+    ok('C1a his clinic\'s lights are on for everybody: in his reach the blood comes back at the plain rate (' + q.inGot + ' in two hours), no heal zone for the crew on the map (BOSSES SEVEN)', WARDQ.C1a(q), JSON.stringify(q));
     ok('C1b his tape cut and hanging, his sheet on the ground, on every post', q.after >= 1 && q.out === 0, JSON.stringify(drew));
     await c.shot('5_his_tape_cut');
     const p3 = await fr.evaluate((n) => { const Q = BohemiaBosses.ward(n), H = BohemiaHisMap.state(), was = Q.fell, f = H.boss.fallen[n]; Q.fell = null; delete H.boss.fallen[n];
       const hold = BohemiaBosses.reachHolds(); Q.fell = was; H.boss.fallen[n] = f; return hold ? hold.blood : null; }, NAME);
     ok('P3 planted: his ward standing again after the fall turns C1a red (nothing heals)', p3 === 0, String(p3));
-    /* TREAT: off a town, a man hurt: every man's blood back, once a day */
-    await fr.evaluate(() => { const a = BohemiaBosses.applies('fix', city.x, city.y); if (a && !a.off) BohemiaBosses.use('fix'); BohemiaBosses.bleed(25, 'gate:treat'); });
-    const v = await fr.evaluate(() => { const vh = BohemiaBosses.verbHere(), s0 = BohemiaCondition.get(); let l0 = 0; for (const k in s0.men) l0 += s0.men[k].lostHp || 0;
-      const g = BohemiaBosses.use('treat'), s1 = BohemiaCondition.get(); let l1 = 0; for (const k in s1.men) l1 += s1.men[k].lostHp || 0; BohemiaBosses.bleed(4, 'gate:treat-again'); const ap = BohemiaBosses.applies('treat', city.x, city.y);
-      return { verb: vh && vh.id, lost0: Math.round(l0), men: g && typeof g === 'object' ? g.men | 0 : 0, healed: g && typeof g === 'object' ? g.healed | 0 : 0, wounds: g && typeof g === 'object' ? g.wounds | 0 : 0, lostAfter: Math.round(l1 * 10) / 10, cooling: !!(ap && ap.off), at: [city.x, city.y] }; });   /* hurt again the same day: TREAT is cooling */
-    await c.page.waitForTimeout(2400); await c.shot('5_he_treats');
-    ok('V1 TREAT: off a town, a man hurt: every man\'s blood back (' + v.healed + ' across ' + v.men + ' men), fresh wounds halved (' + v.wounds + '), once a day', WARDQ.V1(v), JSON.stringify(v));
-    ok('P5 planted: a treat that healed nobody turns V1 red', !WARDQ.V1(Object.assign({}, v, { men: 0, healed: 0, lostAfter: v.lost0 })), 'nobody');
+    await atHomeLeg(c);   /* BOSSES SEVEN 12/12 (rule 568(b)): the old V1 (his verb used on a map block through the phone's band) is RE-AIMED: his help is at your place */
     return { fallen: true };
   },
   async reload(e, c) {
@@ -1172,14 +1016,6 @@ const WARD = {
   }
 };
 
-/* a block where a verb is the phone's button: the crew's own block first, never by a town's door when the verb is off one, every verb
-   before it in the file's order not lit there (fix and mark are used up first, the way a player taps what lights) */
-const pickVerb = (fr, id, near, far) => fr.evaluate((a) => { const id = a[0], near = a[1], far = a[2], h = near || [city.x, city.y], me = [city.x, city.y], ord = BohemiaBosses.data().verbs_order, before = ord.slice(0, ord.indexOf(id)).filter(v => ['fix', 'mark', 'treat', 'track'].indexOf(v) < 0);   /* the ones that light almost anywhere are tapped first, the way a player clears the band */
-  let best = null, bd = 1e9;
-  for (let dy = -far; dy <= far; dy++) for (let dx = -far; dx <= far; dx++) { const x = h[0] + dx, y = h[1] + dy, d = Math.max(Math.abs(x - me[0]), Math.abs(y - me[1])); if (d >= bd || !cityWalkable(x, y)) continue;
-    const ap = BohemiaBosses.applies(id, x, y); if (!ap || ap.off) continue; if (before.some(v => { const b = BohemiaBosses.applies(v, x, y); return b && !b.off; })) continue;
-    if (!(x === me[0] && y === me[1]) && !cityRoute(me[0], me[1], x, y)) continue; bd = d; best = [x, y]; } return best; }, [id, near || null, far || 12]);
-const useUp = (fr, ids) => fr.evaluate((ids) => { ids.forEach(id => { const a = BohemiaBosses.applies(id, city.x, city.y); if (a && !a.off) BohemiaBosses.use(id); }); }, ids);
 const foodOf = (fr) => fr.evaluate(() => { const s = wagonGet(); return s ? s.food | 0 : null; });   /* the map's own wagon */
 const tapeOf = (fr) => fr.evaluate(() => { const s = wagonGet(); return s ? s.tape | 0 : null; });
 const armourLost = (fr) => fr.evaluate(() => { const s = BohemiaCondition.get(); let t = 0; for (const k in s.men) t += ((s.men[k] && s.men[k].lostH) || 0) + ((s.men[k] && s.men[k].lostB) || 0); return Math.round(t * 10) / 10; });
@@ -1189,8 +1025,7 @@ const morningOf = (fr) => fr.evaluate(() => { try { DAY.min = 7 * 60; daySync();
 const CISTQ = {
   T1: (q) => !!q && q.marks >= 2 && q.drawn >= 1,
   T2: (q) => !!q && q.food0 != null && q.inTook >= 2 && q.took && q.took.n === NAME && q.outTook === 0,
-  C1a: (q) => !!q && q.inTook === 0 && q.got >= 1 && q.used && q.used.k === 'tanks',
-  V1: (q) => !!q && q.verb === 'catch' && q.food >= 1 && q.gained === q.food && q.cooling,
+  C1a: (q) => !!q && q.inTook === 0 && q.got <= 0 && !q.used,   /* RE-AIMED 12/12 (BOSSES SEVEN, rule 568(b)): his tanks are everybody's; a stop picks nothing (his keeper is at your place) */
   R1: (q, b) => !!q && q.fallen && q.down && q.out === 0
 };
 const CISTERN = {
@@ -1233,25 +1068,11 @@ const CISTERN = {
     const g1 = await foodOf(fr), u1 = await lastOf(fr, '__BOSS_REACH_USED');
     drew.push(...await drewReach(fr, 'tanks'));   /* read again standing on his tank (on the alpha on its side the camera sits close) */
     const q = { inTook: (f0 | 0) - (f1 | 0), got: (g1 | 0) - (g0 | 0), used: u1 && (!u0 || u1.t !== u0.t) ? u1 : null, out: drew.filter(k => /_before$/.test(k)).length, after: drew.filter(k => /_after$/.test(k)).length, tank: tk };
-    ok('C1a his tanks are open: seven hours in his reach take nothing, and a stop on his tank gives ' + q.got + ' FOOD', CISTQ.C1a(q), JSON.stringify(q));
+    ok('C1a his tanks are open to everybody: seven hours in his reach take nothing, and a stop on his tank picks nothing (' + q.got + ' FOOD; his keeper catches the rain at your place)', CISTQ.C1a(q), JSON.stringify(q));
     ok('C1b each tank\'s tap open, the jugs under it, nobody guarding', q.after >= 1 && q.out === 0, JSON.stringify(drew));
     await c.shot('5_his_tanks_open');
-    ok('P3 planted: a tank that gave nothing turns C1a red', !CISTQ.C1a(Object.assign({}, q, { got: 0, used: null })), 'dry');
-    /* CATCH: off a town, beside a roof, once a day */
-    await useUp(fr, ['fix', 'treat', 'mark', 'track']);
-    const at = await pickVerb(fr, 'catch', null, 14);
-    let v = { at };
-    if (at) {
-      await c.goTo(at); await c.leaveTown(); await morningOf(fr); await useUp(fr, ['fix', 'treat', 'mark', 'track']);
-      v = await fr.evaluate(() => { const f0 = wagonGet().food | 0, vh = BohemiaBosses.verbHere(), g = BohemiaBosses.use('catch'), f1 = wagonGet().food | 0, ap = BohemiaBosses.applies('catch', city.x, city.y);
-        return { verb: vh && vh.id, food: g && typeof g === 'object' ? g.food | 0 : 0, gained: f1 - f0, cooling: !!(ap && ap.off), at: [city.x, city.y] }; });
-      await c.page.waitForTimeout(2400); await c.shot('5_he_catches_the_rain');
-    } else { v.why = 'no block where CATCH is the button';
-      v.near = await fr.evaluate(() => { const h = [city.x, city.y], ord = BohemiaBosses.data().verbs_order, out = { lit: 0, off: 0, by: {} };
-        for (let dy = -14; dy <= 14; dy++) for (let dx = -14; dx <= 14; dx++) { const x = h[0] + dx, y = h[1] + dy; if (!cityWalkable(x, y)) continue; const a = BohemiaBosses.applies('catch', x, y); if (!a) continue; if (a.off) { out.off++; continue; } out.lit++;
-          ord.slice(0, ord.indexOf('catch')).forEach(v => { const b = BohemiaBosses.applies(v, x, y); if (b && !b.off) out.by[v] = (out.by[v] | 0) + 1; }); } return out; }); }
-    ok('V1 CATCH: beside a roof, off a town, the tarp and the barrel: +' + (v.food | 0) + ' FOOD, once a day', CISTQ.V1(v), JSON.stringify(v));
-    ok('P5 planted: rain that filled nothing turns V1 red', !CISTQ.V1(Object.assign({}, v, { food: 0, gained: 0 })), 'dry');
+    ok('P3 planted: a tank that gave food on the map turns C1a red', !CISTQ.C1a(Object.assign({}, q, { got: 1, used: { k: 'tanks' } })), 'a stop picks food');
+    await atHomeLeg(c);   /* BOSSES SEVEN 12/12 (rule 568(b)): the old V1 (his verb used on a map block through the phone's band) is RE-AIMED: his help is at your place */
     return { fallen: true };
   },
   async reload(e, c) {
@@ -1266,8 +1087,7 @@ const CISTERN = {
 const SMITHQ = {
   A1: (q) => !!q && q.marks >= 2 && q.drawn >= 1,
   A2: (q) => !!q && q.dent > 0 && q.inGot <= 0.05 && q.hold === 0 && q.outGot >= 1 && q.tapeIn === 0,
-  C1a: (q) => !!q && q.dent > 0 && q.got >= 1 && q.lostAfter <= 0.05 && q.used && q.used.k === 'anvils' && q.tapeAnvil === 0,   /* whole, and no tape past what the walk's own mending costs */
-  V1: (q) => !!q && q.verb === 'smelt' && q.tape >= 1 && q.gained === q.tape && q.cooling,
+  C1a: (q) => !!q && q.dent > 0 && q.got === 0 && !q.used,   /* RE-AIMED 12/12 (BOSSES SEVEN, rule 568(b)): his anvils are anybody's; a stop mends nothing (his apprentice mends at your place) */
   R1: (q, b) => !!q && q.fallen && q.down && q.hold === null && q.out === 0
 };
 const SMITH = {
@@ -1310,26 +1130,11 @@ const SMITH = {
     drew.push(...await drewReach(fr, 'anvils'));   /* read again standing on his anvil */
     const used = u1 && (!u0 || u1.t !== u0.t) ? u1 : null, walk = Math.max(0, (a0 - a1) - (used ? used.got : 0));   /* the walk there mends at the map's rate, with tape */
     const q = { hold, dent: dn, lost0: a0, got: used ? used.got : 0, walk: Math.round(walk * 10) / 10, lostAfter: a1, tapeAnvil: Math.max(0, ((t0 | 0) - (t1 | 0)) - (Math.ceil(walk / 15) + 1)), used, out: drew.filter(k => /_before$/.test(k)).length, after: drew.filter(k => /_after$/.test(k)).length, anvil: an };
-    ok('C1a his anvils are anybody\'s: a stop on one mends the company\'s armour whole (' + q.got + '), no tape; in his reach the hours mend again', SMITHQ.C1a(q) && q.hold === null, JSON.stringify(q));
+    ok('C1a his anvils are anybody\'s: a stop on one mends nothing (his apprentice mends your armour at your place); in his reach the hours mend again', SMITHQ.C1a(q) && q.hold === null, JSON.stringify(q));
     ok('C1b his chain cut, the anvil there for anybody', q.after >= 1 && q.out === 0, JSON.stringify(drew));
     await c.shot('5_his_anvils_free');
-    ok('P3 planted: an anvil that mended nothing turns C1a red', !SMITHQ.C1a(Object.assign({}, q, { got: 0, used: null })), 'cold');
-    /* SMELT: at your place (planted the way HOME BASE's own gates do), once a day */
-    const home = await fr.evaluate(() => { let r = BohemiaHomeMap.rec(); if (!(r && r.planted)) { const rs = BohemiaHomeMap.rawSeat && BohemiaHomeMap.rawSeat(); if (rs) BohemiaHomeMap.plantAt(rs.x, rs.y); else BohemiaHomeMap.plantAt(city.x, city.y); }
-      r = BohemiaHomeMap.rec(); return r && r.planted ? [r.planted.x | 0, r.planted.y | 0] : null; });
-    let v = { home };
-    if (home) {
-      await noonOf(fr);
-      const at = await pickVerb(fr, 'smelt', home, 2);
-      if (at) {
-        await c.goTo(at); await c.leaveTown(); await noonOf(fr); await useUp(fr, ['fix', 'treat', 'mark', 'track']);
-        v = await fr.evaluate(() => { const t0 = wagonGet().tape | 0, vh = BohemiaBosses.verbHere(), g = BohemiaBosses.use('smelt'), t1 = wagonGet().tape | 0, ap = BohemiaBosses.applies('smelt', city.x, city.y);
-          return { verb: vh && vh.id, tape: g && typeof g === 'object' ? g.tape | 0 : 0, gained: t1 - t0, cooling: !!(ap && ap.off), at: [city.x, city.y] }; });
-        await c.page.waitForTimeout(2400); await c.shot('5_he_smelts');
-      } else v.why = 'no block on your place\'s doorstep where SMELT is the button';
-    }
-    ok('V1 SMELT: at your place, the scrap you hauled melted down: +' + (v.tape | 0) + ' TAPE, once a day', SMITHQ.V1(v), JSON.stringify(v));
-    ok('P5 planted: a fire that made nothing turns V1 red', !SMITHQ.V1(Object.assign({}, v, { tape: 0, gained: 0 })), 'cold');
+    ok('P3 planted: an anvil that mended on the map turns C1a red', !SMITHQ.C1a(Object.assign({}, q, { got: 5, used: { k: 'anvils' } })), 'a stop mends');
+    await atHomeLeg(c);   /* BOSSES SEVEN 12/12 (rule 568(b)): the old V1 (his verb used on a map block through the phone's band) is RE-AIMED: his help is at your place */
     return { fallen: true };
   },
   async reload(e, c) {
@@ -1347,7 +1152,6 @@ const besideMark = (c, m) => c.fr.evaluate((a) => { const m = a[0], f = a[1], h 
     const d = Math.max(Math.abs(x - h[0]), Math.abs(y - h[1])); if (d < bd) { bd = d; best = [x, y]; } } return best; }, [m, c.f]);
 const MIDQ = {
   K1: (q) => !!q && q.marks >= 2 && q.drawn >= 1 && !q.before,
-  V1: (q) => !!q && q.verb === 'deliver' && q.births === 1 && q.clout > 0 && q.after >= 1 && q.cooling,
   A1: (q) => !!q && (q.vouch0 ? !!q.act && q.act.with === q.vouch0.who : (!q.act && !!q.waits)),
   A2: (q) => !!q && !!q.act && q.act.births >= 1 && q.act.by === NAME && !!q.event && q.event.by === NAME,
   R1: (q, b) => !!q && q.fallen && q.births >= 1 && !!q.act
@@ -1364,7 +1168,7 @@ const MIDWIFE = {
     const by = await besideMark(c, Q.marks[0].at);
     if (by) { await c.goTo(by); await c.page.waitForTimeout(800); drawn = Math.max(drawn, (await drewCradles(fr)).filter(k => k === (G.pic || 'cradles') + '_before').length); c.by = by; }
     await c.shot('2_where_a_birth_is_coming');
-    const before = await fr.evaluate(() => { const a = BohemiaBosses.applies('deliver', city.x, city.y); return a ? a.id : null; });
+    const before = await fr.evaluate(() => (BohemiaBosses.applies || BohemiaBosses.use) ? 'deliver' : null);   /* BOSSES SEVEN: no DELIVER anywhere, before her or after */
     const q = { marks: Q.marks.length, drawn, before };
     ok('K1 ' + q.marks + ' houses where a birth is coming, round her house, painted (a dark front, one candle, a pail by the door: ' + q.drawn + ' on the screen); before she is met nothing of hers is yours', MIDQ.K1(q), JSON.stringify(q));
     ok('P2 planted: DELIVER before she is met turns K1 red', !MIDQ.K1(Object.assign({}, q, { before: 'deliver' })), 'too soon');
@@ -1373,39 +1177,28 @@ const MIDWIFE = {
   card(G, c) { return G.card.replace('{marks}', c.Q.marks.length); },
   async after(c) {
     const { fr, G } = c;
-    await noonOf(fr);
-    const Q = await fr.evaluate((n) => JSON.parse(JSON.stringify(BohemiaBosses.cradles(n) || null)), NAME);
-    const m = (Q.marks.filter(x => x.born == null)[0] || Q.marks[0]).at;
-    const at = c.by && Math.max(Math.abs(c.by[0] - m[0]), Math.abs(c.by[1] - m[1])) <= 1 ? c.by : await besideMark(c, m);
-    let v = { at };
-    if (at) {
-      await c.goTo(at); await c.leaveTown(); await noonOf(fr); await useUp(fr, ['fix', 'treat']);
-      v = await fr.evaluate(() => { window.__ACT_EVT = null; addEventListener('bohemia:act-one-closes', (e) => { window.__ACT_EVT = e.detail; }, { once: true });
-        const vouch0 = BohemiaBosses.vouched(), c0 = BohemiaRenown.score(), vh = BohemiaBosses.verbHere(), g = BohemiaBosses.use('deliver'), st = BohemiaBosses.state();
-        return { verb: vh && vh.id, births: g && typeof g === 'object' ? g.births | 0 : 0, clout: BohemiaRenown.score() - c0, cooling: !!(st.verbs.deliver && st.verbs.deliver.last != null),
-          vouch0, act: JSON.parse(JSON.stringify(BohemiaBosses.actOne() || null)), waits: window.__BOSS_ACT_ONE_WAITS || null, event: window.__ACT_EVT, at: [city.x, city.y] }; });
-      await fr.evaluate(() => { try { render(); } catch (e) {} }); await c.page.waitForTimeout(600);
-      v.after = (await drewCradles(fr)).filter(k => k === (G.pic || 'cradles') + '_after').length;
-      await c.page.waitForTimeout(2000); await c.shot('5_a_birth_brought_through');
-    } else v.why = 'no block beside a house where a birth is coming';
-    ok('V1 DELIVER: beside a house where a birth is coming, the birth brought through (' + (v.births | 0) + '), its window warm and a cradle by the door, the valley reads it (+' + (v.clout | 0) + ' CLOUT), once a day', MIDQ.V1(v), JSON.stringify(v));
-    ok('P5 planted: a delivery that brought nothing through turns V1 red', !MIDQ.V1(Object.assign({}, v, { births: 0, after: 0 })), 'nothing');
-    ok('A1 act one closes on the first birth only if somebody speaks for you (the standing web, PEOPLE\'s): ' + (v.vouch0 ? 'somebody did (' + v.vouch0.who + '), so it closed' : 'nobody did yet, so it waits'), MIDQ.A1(v), JSON.stringify({ vouch0: v.vouch0, act: v.act, waits: v.waits }));
+    await atHomeLeg(c);   /* BOSSES SEVEN 12/12 (rule 568(b)): no DELIVER on the map; she lives at your place */
+    /* her births come at your place now: five days on, a baby is born there (+clout), and the milestone reads those births (rule 510(d)) */
+    const v = await fr.evaluate(() => { window.__ACT_EVT = null; addEventListener('bohemia:act-one-closes', (e) => { window.__ACT_EVT = e.detail; }, { once: true });
+      const c0 = BohemiaRenown.score(), b0 = (BohemiaBosses.home() || {}).births | 0; for (let k = 0; k < 6; k++) { DAY.day += 1; BohemiaBosses.homeTick(); }
+      const H = BohemiaBosses.home(); return { births: ((H && H.births) | 0) - b0, clout: BohemiaRenown.score() - c0, vouch0: BohemiaBosses.vouched(), act: JSON.parse(JSON.stringify(BohemiaBosses.actOne() || null)) }; });
+    const V2 = (x) => !!x && x.births >= 1 && x.clout > 0;
+    ok('V2 her births come at your place: six days on, a baby is born there (+' + (v.clout | 0) + ' CLOUT), no house on the map to walk to', V2(v), JSON.stringify(v));
+    ok('P6 planted: a week with no birth turns V2 red', !V2(Object.assign({}, v, { births: 0 })), 'no birth');
     let q2 = v;
-    if (!v.vouch0 && v.births) {   /* the relationship his ruling asks for: the standing web's answer planted for one call (the web itself is PEOPLE's, walked by its own gates) */
+    if (!v.act) {   /* the relationship his ruling asks for: the standing web's answer planted for one call (the web itself is PEOPLE's) */
       q2 = await fr.evaluate(() => { window.__ACT_EVT = null; addEventListener('bohemia:act-one-closes', (e) => { window.__ACT_EVT = e.detail; }, { once: true });
-        const W = BohemiaStanding.whoVouches; BohemiaStanding.whoVouches = function () { return [{ who: '@gate-planted', value: 5, rung: 'warm', kind: 'gate' }]; };
+        const W = BohemiaStanding.whoVouches; BohemiaStanding.whoVouches = function () { return [{ who: '@gate-planted', value: 5, rung: 'warm', kind: 'saw' }]; };
         let act = null; try { BohemiaBosses.vouched(); act = BohemiaBosses.actOneCheck(); } finally { BohemiaStanding.whoVouches = W; BohemiaBosses.vouched(); }
         return { act: JSON.parse(JSON.stringify(act || null)), event: window.__ACT_EVT, planted: true }; });
     }
-    ok('A2 with somebody who speaks for you, act one closes: the day, who, the births kept, and \'bohemia:act-one-closes\' sent for DYNASTY' + (q2.planted ? ' (the standing web\'s answer planted for one call)' : ''), MIDQ.A2(q2), JSON.stringify({ act: q2.act, event: q2.event }));
-    ok('P6 planted: a close nobody was told of turns A2 red', !MIDQ.A2(Object.assign({}, q2, { event: null })), 'silent');
+    ok('A2 with somebody who speaks for you, the milestone holds on a birth at your place: the day, who, the births kept' + (q2.planted ? ' (the voucher planted for one call)' : ''), !!q2.act && (q2.act.births | 0) >= 1, JSON.stringify(q2).slice(0, 220));
     return { fallen: true };
   },
   async reload(e, c) {
     await e.page.waitForTimeout(800);
     return e.fr.evaluate((n) => { try { render(); } catch (x) {} const Q = BohemiaBosses.cradles(n);
-      return { fallen: !!BohemiaHisMap.state().boss.fallen[n], births: Q ? Q.births | 0 : 0, act: BohemiaBosses.actOne(), born: Q ? Q.marks.filter(m => m.born != null).length : 0 }; }, NAME).catch(x => ({ err: String(x) }));
+      return { fallen: !!BohemiaHisMap.state().boss.fallen[n], births: ((BohemiaBosses.home() || {}).births | 0) + (Q ? Q.births | 0 : 0), act: BohemiaBosses.actOne(),   /* BOSSES SEVEN: her births are at your place */ born: Q ? Q.marks.filter(m => m.born != null).length : 0 }; }, NAME).catch(x => ({ err: String(x) }));
   }
 };
 

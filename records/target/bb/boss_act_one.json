@@ -1,31 +1,6 @@
 {
  "draft": true,
- "about": "BOSSES lane, 11/2/26 (rule 302, Paolo 11/2: 'Battle Brothers has unique locations and bosses with themes, I want that too... each time you kill a boss you get something that helps you interact with the city'). Act one's first three bosses, in the ladder's order (records/BOHEMIA_THE_BOSS_LADDER_v7_8_7_26.md rows 1-3). WORLD TWO's boss_map.json still owns the sign, where he stands and what falls with him; this file owns his PLACE (the landmark you see from afar), his RUMOUR (the feed), his FIGHT (the man, his gear, his crew, his board, his one lesson) and his VERB (the phone's button and what it does on the grid). Read by slices/bohemia_bosses.js. Every word is a draft:true attempt; every number is a shape TUNING owns. A modder adds a boss by adding a row whose 'n' matches a boss_map.json row. ROUND 2 (BOSSES 11/2, rule 330, ask lines 328 and 329: 'each one has to have their own aesthetic, and maybe a quest or two that leads up to them... I'm so confused by what that means'): boss.look is HIS OWN look on the people's rig (tools/bohemia_bosses_the_three_men.py); place.paint names his place's pictures painted in the map's own look (slices/boss_places/, tools/bohemia_bosses_paint_their_places_11_2_26.py), before and after; lead.asker is the person who lost something to him and asks for help (a mouth card on the road, CONTENT's card), lead.thing is the clue at his sign, read out by one of your men (it tells where he is and what he does to the valley); after is the person who tells you, the moment he falls, what his verb does in plain words and numbers; verb.button is the phone's one plain line and verb.tip what a held finger on it says; verb.first is what the map and the feed say the first time. BOSSES FIX 11/3 (rule 338, ask line 346: 'we still don't know what killing them does'): after.valley is the ONE line the one who asked says the moment he falls (what it means for the valley), after.take the button; verb.hand is the thing he hands you (his pot, his wrench, his filter: slices/boss_places/hand_<verb>.png, tools/bohemia_bosses_what_they_hand_you_11_3_26.py) with its one plain line (what, where, how often, the number), shown on her card and flown into the phone; verb.first.rise is the number that rises off your men where a verb is used. after.says stays as the long form (the held finger's). BOSSES 4 11/3 (rules 330, 337, 338, ask lines 328, 345, 346): THE BURN, THE SURVEYOR and THE CLIMB, assets first (his own model through the pipe: tools/bohemia_bosses_four_to_six_11_3_26.py; his place before and after: tools/bohemia_bosses_paint_four_to_six_11_3_26.py; the thing he hands you: tools/bohemia_bosses_what_they_hand_you_11_3_26.py run with four_to_six). Three new verbs, each its own kind of place so the phone's one button never hides another: burn (at night, on a dark block off a town, once a night; the fire stays and lights its blocks at night), survey (on a road, once a day: the fog lifts round you for good), climb (beside a tower, once a tower: the floors nobody reached pay batteries). verb.place_after is the small thing the verb leaves on the block (boss_places/<key>). BOSSES 11/8 (rule 437(a), ask lines 167, 346, 522: the first boss changes the map and the world around him, and it is real): 'ground' is the streets his crew holds round his place: every street block on the ring 'radius' blocks out from his door is shut by his crew's CHECKPOINT (slices/boss_places/<pic>_<x|y>_before/after, tools/bohemia_bosses_the_pots_ground_11_8_26.py) but his front (the way the sign points), so the map's own route goes round his ground; when he falls every checkpoint is shoved to the kerb and the walk goes through, 'till' batteries pay from what he held (Battle Brothers pays a big fight with what the place held), 'feed' is the strip's post ({where}, {streets}, {n}), 'mine' your company's ({till}), 'card' the one line under the thing he hands you. Kept with the game. BOSSES 11/9 (rule 440(b): the next two, each changing the map ITS OWN WAY): 'pipe' is THE TAP's: a water main from his door toward the nearest town ('length' blocks of the map's own route); while he stands his watchers sit on it and every pipe block your crew steps onto, a bolt takes 'bolt' blood off one man ('rise' rises off the crew; 'feed_hit' and 'say_hit' the first time); when he falls the pipe is a line of taps, every block a main for his own verb, painted slices/boss_places/<pic>_<x|y>_before/after (tools/bohemia_bosses_the_taps_pipe_11_9_26.py); 'feed' the street's post ({taps}, {town}, {where}), 'card' her line under his wrench. And 'machines' is THE FILTER's: 'count' of the plant's old robots standing on street blocks 'near' to 'far' round his door; while he stands, the crew stepping beside one is met by it (its card first, the 'band' on the board) and a win drops it; when he falls every machine still standing drops where it stands; a dropped machine is a wreck the crew strips once for 'tape' (the supplies); pictures slices/boss_places/<pic>_before/after (tools/bohemia_bosses_the_filters_machines_11_9_26.py); 'feed' ({wrecks}, {where}), 'feed_strip' and 'rise_strip' ({tape}), 'card' her line under his filter. BOSSES SIX 12/8 (VAMILY rule 599, Paolo 12/7: 'those will always be a fixed amount of enemies... ascending by how difficult it is... the first boss, the pot, is like 3 enemies, and then the next one is like 9'; records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): A BOSS IS A FIXED FIGHT. His men are 'boss.kind', then 'crew', then 'lair.guards' (count each), nothing added for the company's strength (rule 502's 'rises' are gone from every row); 'fixed.days' is the day his men are dressed for, the same whatever the day he comes (it replaces lair.days); 'fixed.against' is the crew he was measured against (men, level, kit: 'start' each man's own kit, 'middle' the town shelf, 'late' the city shelf, 'endgame' its top). THE LADDER CLIMBS in this file's order: each boss who fights has as many men as the one before or more, on the same day or later (gates/a_boss_is_a_fixed_fight_gate.js holds it; THE MIDWIFE is met, never fought). 'warn' is what his map mark, the card at his sign and his rumour say before he goes: '{THEM}' his men, '{us}' the company's, as words; 'skulls' and 'rumour_skulls' the compare for one, two or three skulls (the fight played against the crew now, the job board's own reader); 'wait_ms' how long his rumour waits for that read.",
- "verbs_order": [
-  "fix",
-  "treat",
-  "deliver",
-  "mark",
-  "smelt",
-  "sow",
-  "culture",
-  "chill",
-  "seed",
-  "open",
-  "purify",
-  "pick",
-  "blow",
-  "press",
-  "weld",
-  "climb",
-  "survey",
-  "fade",
-  "burn",
-  "track",
-  "catch",
-  "look",
-  "cook"
- ],
+ "about": "BOSSES lane, 11/2/26 (rule 302, Paolo 11/2: 'Battle Brothers has unique locations and bosses with themes, I want that too... each time you kill a boss you get something that helps you interact with the city'). Act one's first three bosses, in the ladder's order (records/BOHEMIA_THE_BOSS_LADDER_v7_8_7_26.md rows 1-3). WORLD TWO's boss_map.json still owns the sign, where he stands and what falls with him; this file owns his PLACE (the landmark you see from afar), his RUMOUR (the feed), his FIGHT (the man, his gear, his crew, his board, his one lesson) and his VERB (what his kill hands you; from BOSSES SEVEN 12/12, rule 568(b), it goes HOME and pays at his place: verb.home, read by engine/bohemia_boss_home.js; never a button on the phone or the map). Read by slices/bohemia_bosses.js. Every word is a draft:true attempt; every number is a shape TUNING owns. A modder adds a boss by adding a row whose 'n' matches a boss_map.json row. ROUND 2 (BOSSES 11/2, rule 330, ask lines 328 and 329: 'each one has to have their own aesthetic, and maybe a quest or two that leads up to them... I'm so confused by what that means'): boss.look is HIS OWN look on the people's rig (tools/bohemia_bosses_the_three_men.py); place.paint names his place's pictures painted in the map's own look (slices/boss_places/, tools/bohemia_bosses_paint_their_places_11_2_26.py), before and after; lead.asker is the person who lost something to him and asks for help (a mouth card on the road, CONTENT's card), lead.thing is the clue at his sign, read out by one of your men (it tells where he is and what he does to the valley); after is the person who tells you, the moment he falls, what his verb does in plain words and numbers; verb.button is the phone's one plain line and verb.tip what a held finger on it says; verb.first is what the map and the feed say the first time. BOSSES FIX 11/3 (rule 338, ask line 346: 'we still don't know what killing them does'): after.valley is the ONE line the one who asked says the moment he falls (what it means for the valley), after.take the button; verb.hand is the thing he hands you (his pot, his wrench, his filter: slices/boss_places/hand_<verb>.png, tools/bohemia_bosses_what_they_hand_you_11_3_26.py) with its one plain line (what, where, how often, the number), shown on her card and flown into the phone; verb.first.rise is the number that rises off your men where a verb is used. after.says stays as the long form (the held finger's). BOSSES 4 11/3 (rules 330, 337, 338, ask lines 328, 345, 346): THE BURN, THE SURVEYOR and THE CLIMB, assets first (his own model through the pipe: tools/bohemia_bosses_four_to_six_11_3_26.py; his place before and after: tools/bohemia_bosses_paint_four_to_six_11_3_26.py; the thing he hands you: tools/bohemia_bosses_what_they_hand_you_11_3_26.py run with four_to_six). Three new verbs, each its own kind of place so the phone's one button never hides another: burn (at night, on a dark block off a town, once a night; the fire stays and lights its blocks at night), survey (on a road, once a day: the fog lifts round you for good), climb (beside a tower, once a tower: the floors nobody reached pay batteries). verb.place_after is the small thing the verb leaves on the block (boss_places/<key>). BOSSES 11/8 (rule 437(a), ask lines 167, 346, 522: the first boss changes the map and the world around him, and it is real): 'ground' is the streets his crew holds round his place: every street block on the ring 'radius' blocks out from his door is shut by his crew's CHECKPOINT (slices/boss_places/<pic>_<x|y>_before/after, tools/bohemia_bosses_the_pots_ground_11_8_26.py) but his front (the way the sign points), so the map's own route goes round his ground; when he falls every checkpoint is shoved to the kerb and the walk goes through, 'till' batteries pay from what he held (Battle Brothers pays a big fight with what the place held), 'feed' is the strip's post ({where}, {streets}, {n}), 'mine' your company's ({till}), 'card' the one line under the thing he hands you. Kept with the game. BOSSES 11/9 (rule 440(b): the next two, each changing the map ITS OWN WAY): 'pipe' is THE TAP's: a water main from his door toward the nearest town ('length' blocks of the map's own route); while he stands his watchers sit on it and every pipe block your crew steps onto, a bolt takes 'bolt' blood off one man ('rise' rises off the crew; 'feed_hit' and 'say_hit' the first time); when he falls the pipe is a line of taps, every block a main for his own verb, painted slices/boss_places/<pic>_<x|y>_before/after (tools/bohemia_bosses_the_taps_pipe_11_9_26.py); 'feed' the street's post ({taps}, {town}, {where}), 'card' her line under his wrench. And 'machines' is THE FILTER's: 'count' of the plant's old robots standing on street blocks 'near' to 'far' round his door; while he stands, the crew stepping beside one is met by it (its card first, the 'band' on the board) and a win drops it; when he falls every machine still standing drops where it stands; a dropped machine is a wreck the crew strips once for 'tape' (the supplies); pictures slices/boss_places/<pic>_before/after (tools/bohemia_bosses_the_filters_machines_11_9_26.py); 'feed' ({wrecks}, {where}), 'feed_strip' and 'rise_strip' ({tape}), 'card' her line under his filter. BOSSES SIX 12/8 (VAMILY rule 599, Paolo 12/7: 'those will always be a fixed amount of enemies... ascending by how difficult it is... the first boss, the pot, is like 3 enemies, and then the next one is like 9'; records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): A BOSS IS A FIXED FIGHT. His men are 'boss.kind', then 'crew', then 'lair.guards' (count each), nothing added for the company's strength (rule 502's 'rises' are gone from every row); 'fixed.days' is the day his men are dressed for, the same whatever the day he comes (it replaces lair.days); 'fixed.against' is the crew he was measured against (men, level, kit: 'start' each man's own kit, 'middle' the town shelf, 'late' the city shelf, 'endgame' its top). THE LADDER CLIMBS in this file's order: each boss who fights has as many men as the one before or more, on the same day or later (gates/a_boss_is_a_fixed_fight_gate.js holds it; THE MIDWIFE is met, never fought). 'warn' is what his map mark, the card at his sign and his rumour say before he goes: '{THEM}' his men, '{us}' the company's, as words; 'skulls' and 'rumour_skulls' the compare for one, two or three skulls (the fight played against the crew now, the job board's own reader); 'wait_ms' how long his rumour waits for that read.",
  "bosses": [
   {
    "n": "THE POT",
@@ -57,32 +32,18 @@
    "lesson": "His cooks hold while he holds. He rallies them every turn he stands; drop the man with the lid and the line breaks.",
    "verb": {
     "id": "cook",
-    "place_after": "fire",
-    "word": "COOK",
-    "button": "COOK: HEAL YOUR MEN",
-    "rule": "anywhere on the open map, never inside a town; once a day (the pot needs the day to cool)",
-    "heal_hours": 8,
-    "cooldown_days": 1,
-    "says": "Hot food on the block. The whole crew eats; they heal like a night's sleep.",
-    "feed": {
-     "who": "@valleyradio",
-     "txt": "Somebody is cooking on {where}. Real food. You can smell it from the freeway."
-    },
-    "tip": "Your men eat hot and heal like a night's sleep. Once a day, anywhere outside a town.",
-    "first": {
-     "plate": "COOKED HERE: +{healed} HEALTH",
-     "feed": "First hot meal. You cooked on {where}: your men got {healed} blood back, like a night's sleep. The pot cools for a day.",
-     "plate_none": "COOKED HERE: NOBODY WAS HURT",
-     "feed_none": "First hot meal, on {where}. Nobody was hurt, so it only filled them up. The pot cools for a day.",
-     "rise": "+{healed} HEALTH",
-     "rise_none": "NOBODY HURT"
-    },
-    "cooling": "THE POT IS COOLING",
-    "tip_cooling": "The pot is cooling. You can cook again after a day.",
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS POT",
      "pic": "hand_cook.png",
-     "line": "COOK: once a day, anywhere outside a town. Your men get 8 hours of healing and no time passes."
+     "line": "Your kitchen now. Resting at your place, the crew eats hot and heals twice as fast."
+    },
+    "home": {
+     "rest": {
+      "blood": 2
+     },
+     "line": "Your kitchen now. Resting at your place, the crew eats hot and heals twice as fast.",
+     "draft": true
     }
    },
    "fallen_art": "kitchen_lit",
@@ -107,7 +68,7 @@
     "name": "TÍA CARMEN",
     "look": "cast_skirt",
     "from": "back in her kitchen, the black fire out",
-    "says": "You did it, mijo. His pot is yours now. Here is what it does: once a day, anywhere outside a town, press COOK on your phone. Your men eat hot and heal like a night's sleep, 8 hours of healing, and no time passes. Then the pot needs a day to cool.",
+    "says": "You did it, mijo. His pot went home to your place: it is your kitchen now. Rest there and the crew eats hot and heals twice as fast.",
     "ok": "GOT IT",
     "valley": "The kitchen is open again, mijo. The whole strip eats tonight, not only his crew.",
     "take": "TAKE IT"
@@ -127,7 +88,9 @@
     "mine": "His till was under the stove: +{till} batteries.",
     "card": "HIS LINE COOKS RAN. {STREETS} OPEN ON THE MAP. HIS TILL: +{till} BATTERIES.",
     "card_none": "HIS LINE COOKS RAN. HIS TILL: +{till} BATTERIES.",
-    "note": "draft:true. The radius, the till and every word are first attempts; TUNING owns 3 blocks and 30 batteries."
+    "note": "draft:true. The radius, the till and every word are first attempts; TUNING owns 3 blocks and 30 batteries.",
+    "card_home": "HIS LINE COOKS RAN. {STREETS} OPEN ON THE MAP. HIS TILL: {till} BATTERIES, AT YOUR PLACE.",
+    "card_home_none": "HIS LINE COOKS RAN. HIS TILL: {till} BATTERIES, AT YOUR PLACE."
    },
    "fixed": {
     "days": 3,
@@ -176,33 +139,19 @@
    "lesson": "His shooters hold the pipes. Stand off and they pick you apart; close the distance and they are only two men with bows.",
    "verb": {
     "id": "open",
-    "place_after": "main_after",
-    "word": "OPEN",
-    "button": "TURN THE WATER ON",
-    "rule": "on a water main: a street block beside the valley's water works (a pump station, a treatment plant, an intake, a reservoir) or a town's own gate; once per main",
-    "main_districts": [
-     "pumpstation",
-     "watertreat",
-     "intake",
-     "reservoir"
-    ],
-    "pay_batteries": 6,
-    "says": "The main runs. People bring jugs and pay what they can.",
-    "feed": {
-     "who": "@la_vecina",
-     "txt": "Water out of the main on {where}, free, nobody guarding it. Bring two jugs, hermana."
-    },
-    "tip": "Opens a water main for good. People pay you 6 batteries. Works on a street next to the water works.",
-    "first": {
-     "plate": "WATER ON: +{paid} BATTERIES",
-     "feed": "First main opened. The water runs on {where} for good, and people paid you {paid} batteries.",
-     "rise": "+{paid} BATTERIES",
-     "rise_none": "THE WATER RUNS"
-    },
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS WRENCH",
      "pic": "hand_open.png",
-     "line": "TURN THE WATER ON: on a street next to the water works. Each main runs for good and pays you 6 batteries, once."
+     "line": "Your own main. Every morning: +1 food and water, and the neighbours pay a battery for their jugs."
+    },
+    "home": {
+     "day": {
+      "food": 1,
+      "batteries": 1
+     },
+     "line": "Your own main. Every morning: +1 food and water, and the neighbours pay a battery for their jugs.",
+     "draft": true
     }
    },
    "fallen_art": "tower_running",
@@ -227,7 +176,7 @@
     "name": "EL CHINO",
     "look": "faction_colorful",
     "from": "at the pump house, filling both jugs",
-    "says": "The water is running! Bro, you have his valve key now. Here is what it does: on a street next to the water works, press TURN THE WATER ON. That main runs for good, people bring jugs, and they pay you 6 batteries. Every main once.",
+    "says": "The water is running! Bro, his valve key went home to your place. Your own main: water every morning, and the neighbours pay for their jugs.",
     "ok": "GOT IT",
     "valley": "The water is running! My whole street drinks again, and nobody pays him for it.",
     "take": "TAKE IT"
@@ -249,7 +198,7 @@
      "who": "@la_vecina",
      "txt": "Nobody on the pipe with a crossbow any more. The pipe from the pump house to {town} has {taps} on it now, bring jugs."
     },
-    "card": "HIS PIPE WATCHERS CAME DOWN. HIS PIPE TO {TOWN} IS {TAPS}: TURN THE WATER ON AT EACH, +{pay} BATTERIES.",
+    "card": "HIS PIPE WATCHERS CAME DOWN. HIS PIPE TO {TOWN} RUNS FOR EVERYBODY NOW.",
     "card_none": "HIS PIPE WATCHERS CAME DOWN.",
     "note": "draft:true. The length, the bolt and every word are first attempts; TUNING owns 7 blocks and 6 blood."
    },
@@ -301,39 +250,18 @@
    "lesson": "He keeps the plant's robots walking. Kill the keeper and every machine of his drops where it stands.",
    "verb": {
     "id": "purify",
-    "place_after": "clean",
-    "word": "PURIFY",
-    "button": "CLEAN THE WATER",
-    "rule": "beside open water (a wash, a basin, a lake, a reservoir, the springs) or on a main you opened; once per block",
-    "water_districts": [
-     "water",
-     "reservoir",
-     "intake",
-     "springs",
-     "watertreat",
-     "wash",
-     "basin",
-     "waterpark"
-    ],
-    "wound_days": 2,
-    "says": "Clean water. Every fresh wound in the crew closes two days sooner.",
-    "feed": {
-     "who": "@doc_reyes",
-     "txt": "Clean water on {where}. Tested it myself. Boil it anyway, mija."
-    },
-    "tip": "Every fresh wound in your crew heals 2 days faster. Works next to water or on a main you opened.",
-    "first": {
-     "plate": "CLEAN WATER: {WOUNDS} HEAL FASTER",
-     "feed": "First clean water, on {where}. {wounds} in your crew will heal 2 days faster.",
-     "plate_none": "CLEAN WATER: NOBODY WOUNDED YET",
-     "feed_none": "First clean water, on {where}. Nobody is wounded right now, so it does nothing yet. Next time a man is cut, clean water here heals him 2 days faster.",
-     "rise": "{WOUNDS}: 2 DAYS FASTER",
-     "rise_none": "CLEAN WATER"
-    },
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS FILTER",
      "pic": "hand_purify.png",
-     "line": "CLEAN THE WATER: next to water or a main you opened. Every fresh wound on your men heals 2 days faster. Once a spot."
+     "line": "Clean water at home. Resting at your place, every fresh wound closes a day sooner, every day."
+    },
+    "home": {
+     "rest": {
+      "wound_days": 1
+     },
+     "line": "Clean water at home. Resting at your place, every fresh wound closes a day sooner, every day.",
+     "draft": true
     }
    },
    "fallen_art": "tanks_clean",
@@ -358,7 +286,7 @@
     "name": "DOC REYES",
     "look": "faction_volunteers",
     "from": "at the tanks, filling a bottle",
-    "says": "The tanks run clean again, and his gear is yours. Here is what it does: next to any open water, or on a main you opened, press CLEAN THE WATER. Every fresh wound in your crew heals 2 days faster. Once for each spot.",
+    "says": "The tanks run clean again, and his filter went home to your place. Rest there and every fresh wound closes a day sooner, every day.",
     "ok": "GOT IT",
     "valley": "The tanks run clean. Clean water means cuts stop going bad, all over the valley.",
     "take": "TAKE IT"
@@ -374,20 +302,21 @@
      "wiederganger",
      "wiederganger"
     ],
-    "tape": 4,
     "pic": "machine",
+    "feed": {
+     "who": "@doc_reyes",
+     "txt": "The plant's robots fell down on {where} all at once, mija, right where they stood. The kids are already pulling wire out of them."
+    },
+    "card": "HIS ROBOTS DROPPED WHERE THEY STOOD.",
+    "card_none": "HIS ROBOTS DROPPED WHERE THEY STOOD.",
+    "note": "draft:true. The count, the band, the tape and every word are first attempts; TUNING owns 3 machines, two robots a fight and 4 tape.",
+    "tape": 4,
     "rise_strip": "+{tape} TAPE",
     "feed_strip": {
      "who": "@yourcompany",
      "txt": "Stripped a dead plant robot on {where}: wire, servos and tape, +{tape} tape for the armour."
     },
-    "feed": {
-     "who": "@doc_reyes",
-     "txt": "The plant's robots fell down on {where} all at once, mija, right where they stood. The kids are already pulling wire out of them."
-    },
-    "card": "HIS ROBOTS DROPPED WHERE THEY STOOD: {WRECKS} ON THE MAP. STRIP EACH ONE FOR +{tape} TAPE.",
-    "card_none": "HIS ROBOTS DROPPED WHERE THEY STOOD.",
-    "note": "draft:true. The count, the band, the tape and every word are first attempts; TUNING owns 3 machines, two robots a fight and 4 tape."
+    "_strip": "BOSSES SEVEN 12/12 (rule 568(b)): only a machine the crew beat while he stood is stripped (a fight's loot); the ones that fell with him give nothing"
    },
    "fixed": {
     "days": 12,
@@ -438,29 +367,18 @@
    "lesson": "His fire axe swings through the three men in front of him at once. Never stand two in front of him; come at him from the sides.",
    "verb": {
     "id": "burn",
-    "word": "BURN",
-    "button": "LIGHT A FIRE",
-    "rule": "at night, on a dark block (no power) outside a town; once a night; the fire burns for good and lights the blocks round it at night",
-    "night_only": true,
-    "light_blocks": 2,
-    "says": "A fire on the block, burning for good. At night you see round it like in the day.",
-    "feed": {
-     "who": "@abuela_paz",
-     "txt": "Somebody lit a fire on {where} and nobody is charging for it. Bring the kids, it's warm."
-    },
-    "tip": "Lights a fire that burns for good. At night, 2 blocks round it, you see like in the day. Once a night, outside a town.",
-    "first": {
-     "plate": "FIRE LIT: NIGHT SIGHT HERE",
-     "feed": "First fire of your own, on {where}. It burns for good: at night, 2 blocks round it, you see like in the day.",
-     "rise": "FIRE LIT: 2 BLOCKS SEEN AT NIGHT"
-    },
-    "cooling": "THE FIRE IS LIT TONIGHT",
-    "tip_cooling": "You lit a fire tonight. Light another tomorrow night.",
-    "place_after": "barrel",
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS FUEL",
      "pic": "hand_burn.png",
-     "line": "LIGHT A FIRE: once a night, outside a town. The fire burns for good, and 2 blocks round it you see at night like in the day."
+     "line": "His fuel runs your generator. Every morning: +1 battery."
+    },
+    "home": {
+     "day": {
+      "batteries": 1
+     },
+     "line": "His fuel runs your generator. Every morning: +1 battery.",
+     "draft": true
     }
    },
    "fallen_art": "depot_lit",
@@ -485,7 +403,7 @@
     "name": "ABUELA PAZ",
     "look": "faction_homeless",
     "from": "at a burn barrel in the yard, warming her hands",
-    "says": "You did it, mijo. His fuel is yours now. At night, on a dark block outside a town, press LIGHT A FIRE. It burns for good, and 2 blocks round it you see at night like in the day. Once a night.",
+    "says": "You did it, mijo. His fuel went home to your place. It runs your generator: a battery every morning.",
     "ok": "GOT IT",
     "valley": "There are fires all down the street tonight. Nobody pays him to be warm anymore.",
     "take": "TAKE IT"
@@ -507,10 +425,10 @@
     },
     "feed": {
      "who": "@abuela_paz",
-     "txt": "His stokers walked off and left the drums burning on {where}. Everybody is warming up, mijo, and nobody charged us."
+     "txt": "His stokers walked off and left the drums on {where}. The neighbours are warming up, mijo, and nobody charged us."
     },
-    "card": "HIS {DRUMS} BURN FOR YOU NOW: AT NIGHT, {light} BLOCKS ROUND EACH, YOU SEE LIKE IN THE DAY.",
-    "card_none": "HIS DRUMS BURN FOR YOU NOW.",
+    "card": "HIS STOKERS WALKED OFF. THE NEIGHBOURS WARM UP AT HIS {DRUMS}.",
+    "card_none": "HIS STOKERS WALKED OFF.",
     "note": "draft:true. The radius, the sight, the drums and every word are first attempts; TUNING owns 5 blocks of dark, 1 block of sight and 4 drums."
    },
    "fixed": {
@@ -562,38 +480,18 @@
    "lesson": "His two spotters shoot from up high wherever the board has it, and up high a shot reaches farther and hits easier. Get to his spotters first, or keep a wall between you.",
    "verb": {
     "id": "survey",
-    "word": "SURVEY",
-    "button": "FILL IN THE MAP",
-    "rule": "standing on a road (a freeway, the Strip, a big street); once a day; the fog lifts all round you for good",
-    "road_districts": [
-     "freeway",
-     "arterial",
-     "interchange",
-     "strip",
-     "beltway",
-     "speedway"
-    ],
-    "radius": 10,
-    "cooldown_days": 1,
-    "says": "You set his tripod on the road and fill in the map all round you.",
-    "feed": {
-     "who": "@manny_trucks",
-     "txt": "Somebody is mapping the streets round {where} again. Real lines, no charge."
-    },
-    "tip": "On a road, the fog lifts 10 blocks all round you, for good. Once a day.",
-    "first": {
-     "plate": "MAPPED: +{blocks} BLOCKS",
-     "feed": "First survey, on {where}. {blocks} blocks came out of the fog for good. You can do it again tomorrow, on any road.",
-     "rise": "+{blocks} BLOCKS ON THE MAP",
-     "rise_none": "ALREADY ON THE MAP"
-    },
-    "cooling": "MAPPED TODAY",
-    "tip_cooling": "You surveyed today. Do it again tomorrow, on any road.",
-    "place_after": "stake",
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS MAP",
      "pic": "hand_survey.png",
-     "line": "FILL IN THE MAP: once a day, standing on a road. The fog lifts 10 blocks all round you, for good."
+     "line": "His map is on your lookout's wall. The lookout sees 4 blocks further."
+    },
+    "home": {
+     "watch": {
+      "reach": 4
+     },
+     "line": "His map is on your lookout's wall. The lookout sees 4 blocks further.",
+     "draft": true
     }
    },
    "fallen_art": "office_open",
@@ -618,7 +516,7 @@
     "name": "MANNY",
     "look": "faction_caravans",
     "from": "at the survey office, copying the big map",
-    "says": "You did it! His map is yours, and every town is on it now. On any road, press FILL IN THE MAP: the fog lifts 10 blocks all round you, for good. Once a day.",
+    "says": "You did it! His map went home to your place, up on the lookout's wall. Your lookout sees 4 blocks further.",
     "ok": "GOT IT",
     "valley": "The whole map is on the wall for anybody to copy. Every town is on it now, no charge.",
     "take": "TAKE IT"
@@ -639,10 +537,10 @@
     },
     "feed": {
      "who": "@manny_trucks",
-     "txt": "The street signs are back up on {where}, and his lines go out to all {n} towns. Real lines, no charge."
+     "txt": "The street signs are back up on {where}, bro. You know where you are again."
     },
-    "card": "HIS SIDE IS BACK ON THE MAP FOR GOOD, AND HIS LINES RUN OUT TO ALL {TOWNS}.",
-    "card_none": "HIS SIDE IS BACK ON THE MAP FOR GOOD.",
+    "card": "THE STREET SIGNS ARE BACK UP ON HIS SIDE.",
+    "card_none": "THE STREET SIGNS ARE BACK UP.",
     "note": "draft:true. The radius, the posts and every word are first attempts; TUNING owns 5 blocks of his side and 4 posts."
    },
    "fixed": {
@@ -695,35 +593,18 @@
    "lesson": "His hook on the chain reaches two tiles: he hits you before you reach him, the cut bleeds, and it can knock a weapon out of a hand. Close in on him fast, or shoot him.",
    "verb": {
     "id": "climb",
-    "word": "CLIMB",
-    "button": "GO UP",
-    "rule": "on a street beside a tower (a casino, a resort, a high-rise); once a tower; the floors nobody reached pay batteries",
-    "tower_districts": [
-     "highroller",
-     "casino",
-     "resort",
-     "luxor",
-     "strat",
-     "sphere"
-    ],
-    "pay_batteries": 12,
-    "says": "Your men climb the dead stairs to floors nobody reached since the power died.",
-    "feed": {
-     "who": "@nena_scraps",
-     "txt": "Somebody got to the top floors on {where}. Lights up there for the first time in years."
-    },
-    "tip": "Your men climb a tower to the floors nobody reached. 12 batteries, once a tower. Works next to a casino, a resort or a high-rise.",
-    "first": {
-     "plate": "WENT UP: +{paid} BATTERIES",
-     "feed": "First climb, on {where}. Your men reached floors nobody had touched and brought down {paid} batteries. Every tower once.",
-     "rise": "+{paid} BATTERIES FROM UP TOP",
-     "rise_none": "NOTHING LEFT UP THERE"
-    },
-    "place_after": "rope",
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS HOOK",
      "pic": "hand_climb.png",
-     "line": "GO UP: next to a tower (a casino, a resort, a high-rise). Your men climb to the floors nobody reached and bring down 12 batteries. Once a tower."
+     "line": "His hook hangs by your gate. Your people strip the dead floors: +1 battery every morning."
+    },
+    "home": {
+     "day": {
+      "batteries": 1
+     },
+     "line": "His hook hangs by your gate. Your people strip the dead floors: +1 battery every morning.",
+     "draft": true
     }
    },
    "fallen_art": "hoist_down",
@@ -748,7 +629,7 @@
     "name": "NENA",
     "look": "faction_network",
     "from": "at the bottom of the hoist, the cage come down",
-    "says": "You did it! His hook is yours. Next to any tower, a casino, a resort, a high-rise, press GO UP. Your men climb to the floors nobody reached and bring down 12 batteries. Every tower once.",
+    "says": "You did it! His hook went home to your place. Your people use it on the dead floors: a battery every morning.",
     "ok": "GOT IT",
     "valley": "The hoist runs for anybody now. The top floors are open, and the lights are on up there.",
     "take": "TAKE IT"
@@ -792,15 +673,24 @@
     "say_wait": "{name}: You don't have a place yet? The day you plant one, I'm coming.",
     "feed_home": {
      "who": "@yourcompany",
-     "txt": "{name} came down from the tower on {where} and moved in at our place."
+     "txt": "{name} came down from the tower and moved in at our place."
     },
     "feed": {
      "who": "@nena_scraps",
      "txt": "The hoist came down on {where} and the people he kept up top came down with it. They need somewhere to live."
     },
-    "card": "THE PEOPLE HE KEPT UP TOP CAME DOWN: {KEPT} AT THE FOOT OF HIS TOWERS. WALK UP AND THEY COME TO YOUR PLACE.",
+    "card": "THE PEOPLE HE KEPT UP TOP CAME DOWN: {KEPT} WENT TO YOUR PLACE.",
     "card_none": "THE PEOPLE HE KEPT UP TOP CAME DOWN.",
-    "note": "draft:true. The sight, the leash, the band, the names and every word are first attempts; TUNING owns 6 blocks of sight, 8 of leash, two riggers a fight and a day before the next party."
+    "note": "draft:true. The sight, the leash, the band, the names and every word are first attempts; TUNING owns 6 blocks of sight, 8 of leash, two riggers a fight and a day before the next party.",
+    "card_wait": "THE PEOPLE HE KEPT UP TOP CAME DOWN: {KEPT} WAIT FOR YOUR PLACE.",
+    "tower_districts": [
+     "highroller",
+     "casino",
+     "resort",
+     "luxor",
+     "strat",
+     "sphere"
+    ]
    },
    "fixed": {
     "days": 22,
@@ -852,34 +742,18 @@
    "lesson": "His chain goes over a shield and hits the head. Helmets on the men in front, and close on him from two sides so he can only swing at one.",
    "verb": {
     "id": "pick",
-    "word": "PICK",
-    "button": "PICK THE LOCK",
-    "rule": "on a street beside a locked place (a police station, a jail, a shop, a mall, a storage yard); once a door; what was locked in pays batteries",
-    "lock_districts": [
-     "policestation",
-     "jail",
-     "commercial",
-     "mall",
-     "storage"
-    ],
-    "pay_batteries": 8,
-    "says": "Your men pick a lock nobody opened since the dollar died.",
-    "feed": {
-     "who": "@dona_lupe",
-     "txt": "Somebody opened a door on {where} that was locked since the crash. Whatever was inside is out now."
-    },
-    "tip": "Your men pick a lock nobody opened since the crash. 8 batteries, once a door. Works next to a police station, a jail, a shop, a mall or a storage yard.",
-    "first": {
-     "plate": "PICKED: +{paid} BATTERIES",
-     "feed": "First lock picked, on {where}. Behind it, {paid} batteries nobody had touched since the crash. Every door once.",
-     "rise": "+{paid} BATTERIES BEHIND THE DOOR",
-     "rise_none": "NOTHING BEHIND THIS ONE"
-    },
-    "place_after": "cutlock",
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS PICK SET",
      "pic": "hand_pick.png",
-     "line": "PICK THE LOCK: next to a locked place (a police station, a jail, a shop, a mall, a storage yard). Your men open it and take 8 batteries. Once a door."
+     "line": "His picks open the lockers round your place. Every morning: +1 tape."
+    },
+    "home": {
+     "day": {
+      "tape": 1
+     },
+     "line": "His picks open the lockers round your place. Every morning: +1 tape.",
+     "draft": true
     }
    },
    "fallen_art": "lockshop_open",
@@ -904,7 +778,7 @@
     "name": "DOÑA LUPE",
     "look": "faction_church",
     "from": "at her own door, the lock cut off it",
-    "says": "You did it! His pick set is yours. Next to a locked place, a police station, a jail, a shop, a mall, a storage yard, press PICK THE LOCK. Your men open it and take 8 batteries. Every door once.",
+    "says": "You did it! His pick set went home to your place. Your people open the lockers round it: tape every morning.",
     "ok": "GOT IT",
     "valley": "His gates are cut. The streets stay open all night, and my door is mine again.",
     "take": "TAKE IT"
@@ -982,29 +856,18 @@
    "lesson": "His sledge hits up to three men beside each other and knocks them off their feet. Don't bunch up round him: spread out and hit him from the sides.",
    "verb": {
     "id": "blow",
-    "word": "BLOW",
-    "button": "BLOW A HOLE",
-    "rule": "beside a wall between two streets (a building, a fence, a block nobody walks); a hole for good where the walk through is at least 'min_saved' blocks shorter than the way round; once a day",
-    "min_saved": 3,
-    "cooldown_days": 1,
-    "says": "Your men blow a hole in the wall. A new way through, for good.",
-    "feed": {
-     "who": "@teo_cantera",
-     "txt": "A bang on {where}, then dust. There is a hole in the wall there now, and people are walking through it."
-    },
-    "tip": "Your men blow a hole in the wall beside you: a new way through, for good. Once a day. Works next to a wall between two streets.",
-    "first": {
-     "plate": "A NEW WAY: {blocks} BLOCKS SHORTER",
-     "feed": "First hole, on {where}. The walk through it is {blocks} blocks shorter than the way round, for good.",
-     "rise": "A NEW WAY: {blocks} BLOCKS SHORTER"
-    },
-    "cooling": "CHARGES DRYING: TOMORROW",
-    "tip_cooling": "Your men need a day to make the next charge.",
-    "place_after": "rubble",
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS POWDER",
      "pic": "hand_blow.png",
-     "line": "BLOW A HOLE: next to a wall between two streets. Your men blow a way through it, for good, and the walk gets shorter. Once a day."
+     "line": "His powder knocks scrap loose by your gate. Every morning: +1 tape."
+    },
+    "home": {
+     "day": {
+      "tape": 1
+     },
+     "line": "His powder knocks scrap loose by your gate. Every morning: +1 tape.",
+     "draft": true
     }
    },
    "fallen_art": "powderyard_open",
@@ -1029,7 +892,7 @@
     "name": "TEO",
     "look": "faction_trades",
     "from": "at the hole in the powder yard's wall",
-    "says": "You did it! His powder is yours. Next to a wall between two streets, press BLOW A HOLE. Your men blow a way through it for good. Once a day, the charges need to dry.",
+    "says": "You did it! His powder went home to your place. It knocks scrap loose by your gate: tape every morning.",
     "ok": "GOT IT",
     "valley": "His mines are dug up. You can walk his streets at night again.",
     "take": "TAKE IT"
@@ -1116,18 +979,7 @@
    "lesson": "His pipe gun hits from two tiles, through your men and the ones behind them, and it takes him a turn to load. Rush him the turn after he fires.",
    "verb": {
     "id": "weld",
-    "word": "WELD",
-    "button": "WELD A PIPE GUN",
-    "rule": "next to scrap (an industrial block, a storage yard, a boneyard, a dump, an arsenal); once a day; a pipe gun into the company's bag",
-    "scrap_districts": [
-     "industrial",
-     "storage",
-     "arsenal",
-     "boneyard",
-     "landfill",
-     "junkyard"
-    ],
-    "cooldown_days": 1,
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "item": {
      "id": "handgonne",
      "kind": "weapon",
@@ -1140,25 +992,18 @@
      "line": "Takes both hands, no shield with it. Welded by your own men from a water pipe and an end cap. Crude. Yours.",
      "nums": "dmg 35-75  vs armour 90%  reach 2  2 hands"
     },
-    "says": "Your men weld a pipe gun out of scrap. Crude. Yours.",
-    "feed": {
-     "who": "@la_guera_fix",
-     "txt": "Somebody's welding on {where}. Guns from pipe, like he did. The shop is open now."
-    },
-    "tip": "Your men weld a pipe gun out of scrap, into your bag. Once a day. Works next to scrap: an industrial block, a storage yard, a boneyard, a dump.",
-    "first": {
-     "plate": "WELDED: A PIPE GUN",
-     "feed": "First gun your men ever made, on {where}. A water pipe, an end cap and a nail. It's in your bag.",
-     "rise": "+1 PIPE GUN IN YOUR BAG",
-     "rise_none": "YOUR BAG IS FULL"
-    },
-    "cooling": "THE WELD IS COOLING: TOMORROW",
-    "tip_cooling": "Your men weld one gun a day.",
-    "place_after": "weldbench",
     "hand": {
      "name": "HIS PIPE GUN",
      "pic": "hand_weld.png",
-     "line": "WELD A PIPE GUN: next to scrap (an industrial block, a storage yard, a boneyard, a dump). Your men make a pipe gun for your bag. Once a day."
+     "line": "At your place they weld a pipe gun every 3 days. It goes in your bag."
+    },
+    "home": {
+     "made": {
+      "every": 3,
+      "item": true
+     },
+     "line": "At your place they weld a pipe gun every 3 days. It goes in your bag.",
+     "draft": true
     }
    },
    "fallen_art": "pipeshop_open",
@@ -1183,7 +1028,7 @@
     "name": "LA GÜERA",
     "look": "faction_anarchists",
     "from": "at the pipe shop's door, the rollup up",
-    "says": "You did it! His pipe gun is yours. Next to scrap, an industrial block, a storage yard, a boneyard, a dump, press WELD A PIPE GUN. Your men make one for your bag. Once a day.",
+    "says": "You did it! His pipe gun went home to your place. Your people weld one every 3 days, and it goes in your bag.",
     "ok": "GOT IT",
     "valley": "His nails are swept up. His street is a road now, and the pipe shop is open.",
     "take": "TAKE IT"
@@ -1194,7 +1039,6 @@
     "count": 14,
     "radius": 4,
     "slow": 3,
-    "fast": 0.6,
     "pic": "nails",
     "say": "Nails all over the street. His. Slow going.",
     "rise": "NAILS: {slow} TIMES SLOWER",
@@ -1204,9 +1048,9 @@
     },
     "feed": {
      "who": "@la_guera_fix",
-     "txt": "His nails on {where} are swept up. His carts' road is open, the fastest street round there."
+     "txt": "His nails on {where} are swept up. You can walk his streets again."
     },
-    "card": "HIS NAILS ARE SWEPT: {BLOCKS} OF HIS ROAD, {fast}% FASTER THAN THE GROUND ROUND IT.",
+    "card": "HIS NAILS ARE SWEPT: HIS STREETS ARE PLAIN ROAD AGAIN.",
     "card_none": "HIS NAILS ARE SWEPT.",
     "note": "BOSSES 11/11 (the coordinator's round 'the next three from the ladder', rule 441): THE MACHINIST changes the map with TIME. While he stands, 'count' street blocks within 'radius' of his shop (the sign's way in first) are nailed: each costs the walk 'slow' times the map's own minutes (cityStepMins wrapped), so the walk by minutes goes round where it can. When he falls they are swept and stay his carts' road: 'fast' times the minutes, for good (slices/bohemia_bosses.js (17) HIS NAILS). Pictures: slices/boss_places/nails_before, nails_after (tools/bohemia_bosses_seven_to_nine_places_11_11_26.py)."
    },
@@ -1253,18 +1097,7 @@
    "lesson": "His mallet knocks the man it hits off his feet, and his plate takes the edge off a blade: hit him with hammers and maces, not swords.",
    "verb": {
     "id": "press",
-    "word": "PRESS",
-    "button": "PRESS ARMOUR",
-    "rule": "next to scrap (a boneyard, an industrial block, a railyard, a dump, a junkyard, a storage yard); once a day; a pressed plate into the company's bag",
-    "scrap_districts": [
-     "boneyard",
-     "industrial",
-     "railyard",
-     "landfill",
-     "junkyard",
-     "storage"
-    ],
-    "cooldown_days": 1,
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "item": {
      "id": "scrap_metal_armor",
      "kind": "body",
@@ -1275,25 +1108,18 @@
      "line": "Takes hits until it is worn through. Pressed by your own men from scrap.",
      "nums": "holds 75  weight 8"
     },
-    "says": "Your men press scrap into a plate that stops something.",
-    "feed": {
-     "who": "@beto_guard",
-     "txt": "The press is running on {where}. Scrap in, armour out."
-    },
-    "tip": "Your men press scrap into armour for your bag. Once a day. Works next to scrap: a boneyard, an industrial block, a railyard, a dump.",
-    "first": {
-     "plate": "PRESSED: A PLATE",
-     "feed": "First plate your men ever pressed, on {where}. Scrap steel that stops a knife. It is in your bag.",
-     "rise": "+1 PRESSED PLATE IN YOUR BAG",
-     "rise_none": "YOUR BAG IS FULL"
-    },
-    "cooling": "THE PRESS IS COOLING: TOMORROW",
-    "tip_cooling": "Your men press one plate a day.",
-    "place_after": "pressplate",
     "hand": {
      "name": "HIS MALLET",
      "pic": "hand_press.png",
-     "line": "PRESS ARMOUR: next to scrap (a boneyard, an industrial block, a railyard, a dump). Your men press a plate for your bag. Once a day."
+     "line": "At your place they press a plate every 3 days. It goes in your bag."
+    },
+    "home": {
+     "made": {
+      "every": 3,
+      "item": true
+     },
+     "line": "At your place they press a plate every 3 days. It goes in your bag.",
+     "draft": true
     }
    },
    "fallen_art": "press_running",
@@ -1318,7 +1144,7 @@
     "name": "BETO",
     "look": "faction_reds",
     "from": "at the press, the blade up",
-    "says": "You did it! His mallet is yours. Next to scrap, a boneyard, an industrial block, a railyard, a dump, press PRESS ARMOUR. Your men press a plate for your bag. Once a day.",
+    "says": "You did it! His mallet went home to your place. Your people press a plate every 3 days, and it goes in your bag.",
     "ok": "GOT IT",
     "valley": "His wagon is stripped and parked. The press works for anybody now.",
     "take": "TAKE IT"
@@ -1415,30 +1241,18 @@
    "lesson": "His little blade goes in between the plates, so armour does not help much against him: put your toughest men on him, not your best armoured.",
    "verb": {
     "id": "fix",
-    "word": "FIX",
-    "button": "FIX A TOOTH",
-    "rule": "when one of your men is hurting (a fresh wound), once a day: the worst wound in the crew closes",
-    "cooldown_days": 1,
-    "note": "The ladder says 'fix a tooth, main-quest weight, on his ruling': until Paolo rules how big it is, it closes the crew's worst fresh wound once a day (draft).",
-    "says": "Your men hold him down and the pain comes out with the tooth.",
-    "feed": {
-     "who": "@remedios_702",
-     "txt": "Somebody on {where} pulled a bad tooth clean, with real forceps. He can stand again."
-    },
-    "tip": "When one of your men is hurting, press FIX A TOOTH: the worst wound in your crew closes. Once a day.",
-    "first": {
-     "plate": "FIXED: {NAME} CAN STAND",
-     "feed": "First tooth your men ever fixed, on {where}. {name} can stand again.",
-     "rise": "{NAME} IS FIXED",
-     "rise_none": "NOBODY NEEDS IT"
-    },
-    "cooling": "THE FORCEPS ARE BOILING: TOMORROW",
-    "tip_cooling": "One a day.",
-    "place_after": "pulled",
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS FORCEPS",
      "pic": "hand_fix.png",
-     "line": "FIX A TOOTH: when one of your men is hurting, the worst wound in your crew closes. Once a day."
+     "line": "His forceps are in your sick room. Resting at your place, the worst wound comes out once a day."
+    },
+    "home": {
+     "rest": {
+      "worst": 1
+     },
+     "line": "His forceps are in your sick room. Resting at your place, the worst wound comes out once a day.",
+     "draft": true
     }
    },
    "fallen_art": "chair_open",
@@ -1463,7 +1277,7 @@
     "name": "DOÑA REMEDIOS",
     "look": "faction_blues",
     "from": "at the chair, her scarf off",
-    "says": "You did it! His forceps are yours. When one of your men is hurting, press FIX A TOOTH. The worst wound in your crew closes. Once a day.",
+    "says": "You did it! His forceps went home to your place. Rest there and the worst wound in the crew comes out, once a day.",
     "ok": "GOT IT",
     "valley": "His collectors are gone from the gates, and what they took off you is back.",
     "take": "TAKE IT"
@@ -1487,7 +1301,8 @@
     "card": "HIS COLLECTORS ARE GONE FROM {TOWNS}: {back} BATTERIES THEY TOOK OFF YOU ARE BACK.",
     "card_free": "HIS COLLECTORS ARE GONE FROM {TOWNS}: NOBODY PAYS AT THE GATE.",
     "card_none": "HIS COLLECTORS ARE GONE.",
-    "note": "BOSSES 11/14 (the coordinator's round 'BOSSES turn up', rules 441, 447): THE TOOTH changes the map's TOWNS. While he stands his collectors sit at the gates of the 'towns' nearest his chair within 'radius' and take 'tax' batteries the first time each day the crew comes out of one (a beat after the town's screen closes: a debit while it is up is undone by the town handing the map back its purse, measured 11/14) (the purse's own debit, never more than it holds). When he falls they are gone and what they took off you is paid back once (slices/bohemia_bosses.js (19) HIS COLLECTORS). Pictures: slices/boss_places/collector_before, collector_after."
+    "note": "BOSSES 11/14 (the coordinator's round 'BOSSES turn up', rules 441, 447): THE TOOTH changes the map's TOWNS. While he stands his collectors sit at the gates of the 'towns' nearest his chair within 'radius' and take 'tax' batteries the first time each day the crew comes out of one (a beat after the town's screen closes: a debit while it is up is undone by the town handing the map back its purse, measured 11/14) (the purse's own debit, never more than it holds). When he falls they are gone and what they took off you is paid back once (slices/bohemia_bosses.js (19) HIS COLLECTORS). Pictures: slices/boss_places/collector_before, collector_after.",
+    "card_home": "HIS COLLECTORS ARE GONE FROM {TOWNS}: {back} BATTERIES THEY TOOK OFF YOU WAIT AT YOUR PLACE."
    },
    "lair": {
     "guards": [
@@ -1558,30 +1373,18 @@
    "lesson": "His bolt reaches six tiles and he sees you first: close in from cover, two at once, before he reloads.",
    "verb": {
     "id": "look",
-    "word": "LOOK",
-    "button": "LOOK FAR",
-    "rule": "on any street off a town, once a day: down the four streets 'reach' blocks the fog lifts",
-    "reach": 12,
-    "cooldown_days": 1,
-    "says": "Your men put his spyglass to their eye and look down the streets.",
-    "feed": {
-     "who": "@el_ciego",
-     "txt": "Somebody on {where} is looking down the streets with a spyglass. Clear as day."
-    },
-    "tip": "Your men look down the four streets from where you stand: 12 blocks each way come out of the fog. Once a day.",
-    "first": {
-     "plate": "LOOKED: {blocks} BLOCKS",
-     "feed": "First look through his spyglass, on {where}: {blocks} blocks out of the fog down the streets.",
-     "rise": "{blocks} BLOCKS SEEN DOWN THE STREETS",
-     "rise_none": "NOTHING NEW DOWN THE STREETS"
-    },
-    "cooling": "THE GLASS IS FOGGED: TOMORROW",
-    "tip_cooling": "One look a day.",
-    "place_after": "spyglass",
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS SPYGLASS",
      "pic": "hand_look.png",
-     "line": "LOOK FAR: from any street off a town, your men look down the four streets and 12 blocks each way come out of the fog. Once a day."
+     "line": "His spyglass is up on your lookout. It sees 6 blocks further."
+    },
+    "home": {
+     "watch": {
+      "reach": 6
+     },
+     "line": "His spyglass is up on your lookout. It sees 6 blocks further.",
+     "draft": true
     }
    },
    "fallen_art": "optician_open",
@@ -1606,7 +1409,7 @@
     "name": "EL CIEGO",
     "look": "faction_remnants",
     "from": "outside the optician, new glasses on",
-    "says": "You did it! His spyglass is yours. On any street off a town, press LOOK FAR. Your men look down the four streets and 12 blocks each way come out of the fog. Once a day.",
+    "says": "You did it! His spyglass went home to your place, up on the lookout. It sees 6 blocks further.",
     "ok": "GOT IT",
     "valley": "His haze is gone. You can see his side of the map by day again.",
     "take": "TAKE IT"
@@ -1699,26 +1502,21 @@
    "tip": "",
    "verb": {
     "id": "fade",
-    "word": "FADE",
-    "button": "FADE",
-    "quiet": true,
-    "rule": "on a town's doorstep (2 blocks out of it), once a day, 'cost' batteries of bleach: 'clout' CLOUT (BohemiaRenown, Battle Brothers' Renown)",
-    "cost": 1,
-    "clout": 25,
-    "cooldown_days": 1,
-    "first": {
-     "plate": "+{clout} CLOUT",
-     "rise": "+{clout} CLOUT",
-     "rise_none": "NO BATTERY"
-    },
-    "cooling": "FADE TOMORROW",
-    "tip": "+25 CLOUT FOR A BATTERY",
-    "tip_cooling": "TOMORROW",
-    "place_after": "fadepole",
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS RAZOR",
      "pic": "hand_fade.png",
-     "line": "FADE: ON A TOWN'S DOORSTEP, 1 BATTERY, +25 CLOUT. ONCE A DAY."
+     "line": "His razor is in your back room. Resting at your place, the crew gets a fade once a day: +25 clout for a battery."
+    },
+    "home": {
+     "rest": {
+      "fade": {
+       "clout": 25,
+       "cost": 1
+      }
+     },
+     "line": "His razor is in your back room. Resting at your place, the crew gets a fade once a day: +25 clout for a battery.",
+     "draft": true
     }
    },
    "fallen_art": "barbershop_after",
@@ -1804,25 +1602,20 @@
    "tip": "",
    "verb": {
     "id": "mark",
-    "word": "MARK",
-    "button": "MARK A MAN",
-    "quiet": true,
-    "rule": "at your place (or his), one man a day takes the company's mark for good: 'clout' CLOUT each, once a man",
-    "clout": 50,
-    "cooldown_days": 1,
-    "first": {
-     "plate": "+{clout} CLOUT",
-     "rise": "+{clout} CLOUT",
-     "rise_none": "EVERY MAN CARRIES IT"
-    },
-    "cooling": "MARK TOMORROW",
-    "tip": "A MAN TAKES THE MARK, +50 CLOUT",
-    "tip_cooling": "TOMORROW",
-    "place_after": "inkmark",
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS NEEDLES",
      "pic": "hand_mark.png",
-     "line": "MARK: AT YOUR PLACE, ONE MAN A DAY TAKES THE COMPANY'S MARK FOR GOOD. +50 CLOUT EACH."
+     "line": "His needles are at your place. Resting there, one man a day takes the company's mark: +50 clout."
+    },
+    "home": {
+     "rest": {
+      "mark": {
+       "clout": 50
+      }
+     },
+     "line": "His needles are at your place. Resting there, one man a day takes the company's mark: +50 clout.",
+     "draft": true
     }
    },
    "fallen_art": "parlor_after",
@@ -1915,24 +1708,18 @@
    "tip": "",
    "verb": {
     "id": "track",
-    "word": "TRACK",
-    "button": "TRACK",
-    "quiet": true,
-    "rule": "while a boss's sign is out and unread, off a town, once a day: the dog finds the trail (the fog lifts on the sign and along the way)",
-    "cooldown_days": 1,
-    "first": {
-     "plate": "TRAIL: {blocks} BLOCKS",
-     "rise": "TRAIL: {blocks} BLOCKS",
-     "rise_none": "NO TRAIL"
-    },
-    "cooling": "TRACK TOMORROW",
-    "tip": "THE DOG FINDS THE SIGN",
-    "tip_cooling": "TOMORROW",
-    "place_after": "pawprints",
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS DOG",
      "pic": "hand_track.png",
-     "line": "TRACK: WHEN A SIGN IS OUT, THE DOG FINDS THE TRAIL TO IT. ONCE A DAY."
+     "line": "His dog lives at your place and hunts round it. Every morning: +1 food."
+    },
+    "home": {
+     "day": {
+      "food": 1
+     },
+     "line": "His dog lives at your place and hunts round it. Every morning: +1 food.",
+     "draft": true
     }
    },
    "fallen_art": "kennel_after",
@@ -2023,28 +1810,22 @@
    "tip": "",
    "verb": {
     "id": "treat",
-    "word": "TREAT",
-    "button": "TREAT",
-    "quiet": true,
-    "rule": "off a town, once a day, when a man is hurt: every man's blood back, and every fresh wound treated the clinic's way (half its days and half its debuff, once a wound)",
-    "cooldown_days": 1,
-    "first": {
-     "plate": "TREATED: {men} MEN",
-     "rise": "+{healed}",
-     "rise_none": "NOBODY HURT"
-    },
-    "cooling": "TREAT TOMORROW",
-    "tip": "EVERY MAN'S HEALTH BACK",
-    "tip_cooling": "TOMORROW",
-    "place_after": "bandage",
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS NURSE",
      "pic": "hand_treat.png",
-     "line": "TREAT: OFF A TOWN, ONCE A DAY: EVERY MAN'S HEALTH BACK, EVERY FRESH WOUND HALVED.",
+     "line": "The nurse lives at your place. Resting there, she sees every man once a day. It takes medicine.",
      "person": {
       "name": "THE NURSE",
       "look": "person_town_45"
      }
+    },
+    "home": {
+     "rest": {
+      "treat": 1
+     },
+     "line": "The nurse lives at your place. Resting there, she sees every man once a day. It takes medicine.",
+     "draft": true
     }
    },
    "fallen_art": "clinic_after",
@@ -2060,11 +1841,10 @@
    "ward": {
     "radius": 6,
     "marks": 3,
-    "after_mult": 2,
     "pic": "wardtape",
     "told": "NO HEALING",
-    "card": "HIS CLINIC IS OPEN",
-    "card_none": "HIS CLINIC IS OPEN"
+    "card": "HIS CLINIC IS OPEN TO EVERYBODY",
+    "card_none": "HIS CLINIC IS OPEN TO EVERYBODY"
    },
    "lair": {
     "guards": [
@@ -2130,38 +1910,22 @@
    "tip": "",
    "verb": {
     "id": "catch",
-    "word": "CATCH",
-    "button": "CATCH THE RAIN",
-    "quiet": true,
-    "rule": "off a town, beside a roof, once a day: the tarp and the barrel, 'food' FOOD (food and water are one count, rule 209)",
-    "food": 2,
-    "cooldown_days": 1,
-    "roof_districts": [
-     "suburb",
-     "estate",
-     "gated",
-     "apartment",
-     "trailer",
-     "residential",
-     "ranch"
-    ],
-    "first": {
-     "plate": "+{food} FOOD",
-     "rise": "+{food} FOOD",
-     "rise_none": "NO WAGON"
-    },
-    "cooling": "CATCH TOMORROW",
-    "tip": "+2 FOOD OFF A ROOF",
-    "tip_cooling": "TOMORROW",
-    "place_after": "raintarp",
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS KEEPER",
      "pic": "hand_catch.png",
-     "line": "CATCH: BESIDE A ROOF, OFF A TOWN, ONCE A DAY: +2 FOOD.",
+     "line": "The keeper lives at your place and catches the rain. Every morning: +2 food and water.",
      "person": {
       "name": "THE KEEPER",
       "look": "person_rare_10"
      }
+    },
+    "home": {
+     "day": {
+      "food": 2
+     },
+     "line": "The keeper lives at your place and catches the rain. Every morning: +2 food and water.",
+     "draft": true
     }
    },
    "fallen_art": "rooftanks_after",
@@ -2179,13 +1943,11 @@
     "marks": 3,
     "every_mins": 180,
     "take": 1,
-    "give": 1,
     "pic": "tank",
     "told": "HIS WATER",
     "rise": "-{n} FOOD",
-    "rise_after": "+{n} FOOD",
-    "card": "{marks} TANKS OPEN",
-    "card_none": "HIS TANKS ARE OPEN"
+    "card": "HIS TANKS ARE OPEN TO EVERYBODY",
+    "card_none": "HIS TANKS ARE OPEN TO EVERYBODY"
    },
    "lair": {
     "guards": [
@@ -2255,29 +2017,25 @@
    "tip": "",
    "verb": {
     "id": "smelt",
-    "word": "SMELT",
-    "button": "SMELT",
-    "quiet": true,
-    "rule": "at your place (or his forge), once a day: the scrap you hauled melted down, 'tape' TAPE (what mends armour)",
-    "tape": 3,
-    "cooldown_days": 1,
-    "first": {
-     "plate": "+{tape} TAPE",
-     "rise": "+{tape} TAPE",
-     "rise_none": "NO WAGON"
-    },
-    "cooling": "SMELT TOMORROW",
-    "tip": "+3 TAPE AT YOUR PLACE",
-    "tip_cooling": "TOMORROW",
-    "place_after": "ingot",
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS APPRENTICE",
      "pic": "hand_smelt.png",
-     "line": "SMELT: AT YOUR PLACE, ONCE A DAY: +3 TAPE.",
+     "line": "The apprentice lives at your place. Every morning: +3 tape. Resting there, your armour is mended whole once a day.",
      "person": {
       "name": "THE APPRENTICE",
       "look": "person_trades_7"
      }
+    },
+    "home": {
+     "day": {
+      "tape": 3
+     },
+     "rest": {
+      "mend": 1
+     },
+     "line": "The apprentice lives at your place. Every morning: +3 tape. Resting there, your armour is mended whole once a day.",
+     "draft": true
     }
    },
    "fallen_art": "forge_after",
@@ -2295,9 +2053,8 @@
     "marks": 3,
     "pic": "anvil",
     "told": "NO MENDING",
-    "rise_after": "+{n} ARMOUR",
-    "card": "{marks} ANVILS ARE YOURS",
-    "card_none": "HIS ANVILS ARE YOURS"
+    "card": "HIS FORGE IS COLD AND OPEN",
+    "card_none": "HIS FORGE IS COLD AND OPEN"
    },
    "lair": {
     "guards": [
@@ -2364,29 +2121,24 @@
    "tip": "",
    "verb": {
     "id": "deliver",
-    "word": "DELIVER",
-    "button": "DELIVER",
-    "quiet": true,
-    "rule": "beside a house where a birth is coming (her marks), once a day: the birth brought through, the house's window warm and a cradle by the door for good, 'clout' CLOUT; the first birth closes act one if somebody speaks for you (the standing web's whoVouches)",
-    "clout": 25,
-    "cooldown_days": 1,
-    "first": {
-     "plate": "+{clout} CLOUT",
-     "rise": "+{clout} CLOUT",
-     "rise_none": "NO BIRTH HERE"
-    },
-    "cooling": "DELIVER TOMORROW",
-    "tip": "A BIRTH BROUGHT THROUGH",
-    "tip_cooling": "TOMORROW",
-    "place_after": "cradle",
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HER BAG",
      "pic": "hand_deliver.png",
-     "line": "DELIVER: BESIDE A HOUSE WHERE A BIRTH IS COMING, ONCE A DAY.",
+     "line": "The midwife lives at your place. Every 5 days a baby is born there: +25 clout.",
      "person": {
       "name": "THE MIDWIFE",
       "look": "person_woman_1"
      }
+    },
+    "home": {
+     "made": {
+      "every": 5,
+      "birth": true,
+      "clout": 25
+     },
+     "line": "The midwife lives at your place. Every 5 days a baby is born there: +25 clout.",
+     "draft": true
     }
    },
    "fallen_art": "birthhouse_after",
@@ -2403,8 +2155,8 @@
     "radius": 6,
     "marks": 3,
     "pic": "cradles",
-    "card": "{marks} BIRTHS TO BRING THROUGH",
-    "card_none": "BIRTHS TO BRING THROUGH"
+    "card": "SHE GOES HOME WITH YOU",
+    "card_none": "SHE GOES HOME WITH YOU"
    }
   },
   {
@@ -2436,29 +2188,22 @@
    "tip": "",
    "verb": {
     "id": "sow",
-    "word": "SOW",
-    "button": "SOW",
-    "quiet": true,
-    "rule": "at your place (or one of his fairways), once a day: what you put in the ground comes up, 'food' FOOD",
-    "food": 3,
-    "cooldown_days": 1,
-    "first": {
-     "plate": "+{food} FOOD",
-     "rise": "+{food} FOOD",
-     "rise_none": "NO WAGON"
-    },
-    "cooling": "SOW TOMORROW",
-    "tip": "+3 FOOD AT YOUR PLACE",
-    "tip_cooling": "TOMORROW",
-    "place_after": "seedtray",
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS GREENKEEPER",
      "pic": "hand_sow.png",
-     "line": "SOW: AT YOUR PLACE, ONCE A DAY: +3 FOOD.",
+     "line": "The greenkeeper lives at your place and works the rows. Every morning: +3 food.",
      "person": {
       "name": "THE GREENKEEPER",
       "look": "person_trades_0"
      }
+    },
+    "home": {
+     "day": {
+      "food": 3
+     },
+     "line": "The greenkeeper lives at your place and works the rows. Every morning: +3 food.",
+     "draft": true
     }
    },
    "fallen_art": "clubhouse_after",
@@ -2474,12 +2219,10 @@
    "fairways": {
     "radius": 6,
     "marks": 3,
-    "give": 2,
     "pic": "fairway",
     "told": "HIS GREENS",
-    "rise_after": "+{n} FOOD",
-    "card": "{marks} FAIRWAYS ARE FIELDS",
-    "card_none": "HIS GREENS ARE FIELDS"
+    "card": "HIS GREENS ARE EVERYBODY'S FIELDS",
+    "card_none": "HIS GREENS ARE EVERYBODY'S FIELDS"
    },
    "building": {
     "id": "field",
@@ -2554,44 +2297,22 @@
    "tip": "",
    "verb": {
     "id": "seed",
-    "place_after": "sprouts",
-    "word": "SEED",
-    "button": "SEED",
-    "quiet": true,
-    "rule": "off a town, on open ground (a park, a golf course, a lawn, a campus), once a day: saved seed into the ground: a plot that comes up again on its own and puts 'give' FOOD in the wagon every day wherever the company is, for good; up to 'max' plots, never two on one block",
-    "give": 1,
-    "max": 6,
-    "cooldown_days": 1,
-    "ground_districts": [
-     "park",
-     "golf",
-     "suburb",
-     "campus",
-     "estate",
-     "ranch",
-     "residential"
-    ],
-    "first": {
-     "plate": "+1 PLOT",
-     "rise": "A PLOT: +{give} FOOD A DAY",
-     "rise_none": "NO GROUND HERE"
-    },
-    "daily": {
-     "rise": "+{n} FOOD, YOUR PLOTS",
-     "catch_up_days": 3
-    },
-    "cooling": "SEED TOMORROW",
-    "full": "SIX PLOTS IN",
-    "tip": "A PLOT THAT FEEDS YOU EVERY DAY",
-    "tip_cooling": "TOMORROW",
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS LIBRARIAN",
      "pic": "hand_seed.png",
-     "line": "SEED: ON OPEN GROUND, ONCE A DAY: A PLOT THAT GIVES +1 FOOD EVERY DAY, FOR GOOD.",
+     "line": "The librarian lives at your place and keeps the seed. Every morning: +2 food.",
      "person": {
       "name": "THE LIBRARIAN",
       "look": "person_woman_3"
      }
+    },
+    "home": {
+     "day": {
+      "food": 2
+     },
+     "line": "The librarian lives at your place and keeps the seed. Every morning: +2 food.",
+     "draft": true
     }
    },
    "fallen_art": "seedlibrary_after",
@@ -2607,12 +2328,10 @@
    "beds": {
     "radius": 6,
     "marks": 3,
-    "give": 2,
     "pic": "seedbed",
     "told": "HIS SEED",
-    "rise_after": "+{n} FOOD",
-    "card": "{marks} SEED BEDS ARE YOURS",
-    "card_none": "HIS SEED BEDS ARE YOURS"
+    "card": "HIS SEED BEDS ARE OPEN TO EVERYBODY",
+    "card_none": "HIS SEED BEDS ARE OPEN TO EVERYBODY"
    },
    "building": {
     "id": "seedstore",
@@ -2695,33 +2414,22 @@
    "tip": "",
    "verb": {
     "id": "culture",
-    "place_after": "starter",
-    "word": "CULTURE",
-    "button": "CULTURE",
-    "quiet": true,
-    "rule": "at your place (or his vat hall), once a day: 'cost' batteries of power into the vat and 'food' FOOD out of it (at volume: four food a battery, the stall sells one for two); with fewer than 'cost' batteries the button says NO POWER (a batch dies with the power)",
-    "cost": 3,
-    "food": 12,
-    "cooldown_days": 1,
-    "first": {
-     "plate": "+{food} FOOD",
-     "rise": "+{food} FOOD FOR {paid} BATTERIES",
-     "rise_none": "NO POWER"
-    },
-    "cooling": "CULTURE TOMORROW",
-    "why": {
-     "no batteries": "NO POWER"
-    },
-    "tip": "3 BATTERIES IN, A DOZEN FOOD OUT",
-    "tip_cooling": "TOMORROW",
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS STARTER",
      "pic": "hand_culture.png",
-     "line": "CULTURE: AT YOUR PLACE, ONCE A DAY: 3 BATTERIES OF POWER IN, A DOZEN FOOD OUT.",
+     "line": "The tech lives at your place and keeps the culture going. Every morning: +4 food.",
      "person": {
       "name": "THE TECH",
       "look": "person_woman_2"
      }
+    },
+    "home": {
+     "day": {
+      "food": 4
+     },
+     "line": "The tech lives at your place and keeps the culture going. Every morning: +4 food.",
+     "draft": true
     }
    },
    "fallen_art": "vathall_after",
@@ -2737,12 +2445,10 @@
    "vats": {
     "radius": 6,
     "marks": 3,
-    "give": 3,
     "pic": "feedtank",
     "told": "HIS PROTEIN",
-    "rise_after": "+{n} FOOD",
-    "card": "{marks} FEED TANKS ARE YOURS",
-    "card_none": "HIS FEED TANKS ARE YOURS"
+    "card": "HIS FEED TANKS ARE OPEN TO EVERYBODY",
+    "card_none": "HIS FEED TANKS ARE OPEN TO EVERYBODY"
    },
    "building": {
     "id": "vat",
@@ -2821,35 +2527,25 @@
    "tip": "",
    "verb": {
     "id": "chill",
-    "place_after": "coldbox",
-    "word": "CHILL",
-    "button": "CHILL",
-    "quiet": true,
-    "rule": "at your place (or his ice house), once a day: 'cost' batteries of power into the compressor and every cut of meat in the stash goes back on ice: 'hours' more hours to keep, never past 'keep_max_h'; with fewer than 'cost' batteries the button says NO POWER, with no meat in the stash NOTHING TO KEEP",
-    "cost": 2,
-    "hours": 48,
-    "keep_max_h": 72,
-    "cooldown_days": 1,
-    "first": {
-     "plate": "{cuts} CUTS ON ICE",
-     "rise": "{cuts} CUTS ON ICE, {hours}H MORE",
-     "rise_none": "NOTHING TO KEEP"
-    },
-    "cooling": "CHILL TOMORROW",
-    "why": {
-     "no batteries": "NO POWER",
-     "no meat": "NOTHING TO KEEP"
-    },
-    "tip": "2 BATTERIES OF POWER, EVERY CUT KEEPS TWO DAYS MORE",
-    "tip_cooling": "TOMORROW",
+    "rule": "AT HIS PLACE (BOSSES SEVEN 12/12, VAMILY rule 568(b)): his thing or his person goes home and helps there by itself (verb.home); nothing on the phone or the map",
     "hand": {
      "name": "HIS THERMOMETER",
      "pic": "hand_chill.png",
-     "line": "CHILL: AT YOUR PLACE, ONCE A DAY: 2 BATTERIES OF POWER, EVERY CUT OF MEAT IN THE STASH KEEPS TWO DAYS MORE.",
+     "line": "The engineer lives at your place. Resting there, every cut of meat in the stash goes back on ice once a day.",
      "person": {
       "name": "THE ENGINEER",
       "look": "person_trades_1"
      }
+    },
+    "home": {
+     "rest": {
+      "chill": {
+       "hours": 48,
+       "cap": 72
+      }
+     },
+     "line": "The engineer lives at your place. Resting there, every cut of meat in the stash goes back on ice once a day.",
+     "draft": true
     }
    },
    "fallen_art": "icehouse_after",
@@ -2865,12 +2561,10 @@
    "reefers": {
     "radius": 6,
     "marks": 3,
-    "give": 2,
     "pic": "reefer",
     "told": "HIS COLD",
-    "rise_after": "+{n} FOOD",
-    "card": "{marks} REEFERS ARE YOURS",
-    "card_none": "HIS REEFERS ARE YOURS"
+    "card": "HIS REEFERS ARE OPEN TO EVERYBODY",
+    "card_none": "HIS REEFERS ARE OPEN TO EVERYBODY"
    },
    "building": {
     "id": "coldroom",

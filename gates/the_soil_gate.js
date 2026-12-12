@@ -8,9 +8,11 @@
          lair a named prize guards); YOUR FIELDS in his place's table, earned by SOW alone, its cost and give, ECONOMY's worth, the lot
          catalogue's row; his pictures on disk (his clubhouse and his fairway before and after, the seed tray, SOW's icon)
      W1  played for real on the demo upright (the nineteen before him found by their signs and felled the map's own way): found by his
-         sign, fought to LEAVE, his map changed ('FAIRWAYS ARE FIELDS' on his card), no page error
-     V1  his verb: at his place the phone's band is SOW, a tap on it puts FOOD in the wagon
-     R1  his ground: a stop on one of his fairways picks FOOD (once a day a field)
+         sign, fought to LEAVE, his map changed ('HIS GREENS ARE EVERYBODY\'S FIELDS' on his card), no page error
+     V1  RE-AIMED 12/12 (BOSSES SEVEN, VAMILY rule 568(b)): his help is AT YOUR PLACE: THE GREENKEEPER lives there and says it; a morning
+         away from it puts by his row's food, no button
+     N1  no SOW button anywhere: no boss band on the phone, no verb on the bosses' API
+     R1  RE-AIMED 12/12 (568(b)): a stop on one of his fairways picks nothing
      B1  his building: the home engine's own locks, read from the bosses beaten, open YOUR FIELDS (and it was shut before him: D1)
      H1  HIS OWN BODY (12/4): his row's look is his own model on the fight's sheet (kind 'boss', own_kit, his pieces), his face on the
          bosses' strip and in PORTRAIT's manifest, and in the walked fight the boss on the board wears it (never a crowd stand-in)
@@ -45,17 +47,22 @@ const out = fs.mkdtempSync(path.join(os.tmpdir(), 'thesoil-'));
 cp.spawnSync('node', [path.join(ROOT, 'tools/bohemia_bosses_the_whole_ladder_11_26_26.js'), 'phone_portrait', out],
   { env: Object.assign({}, process.env, { LADDER_ONLY: 'THE SOIL', LADDER_QUICK: 'read', LADDER_AFTER: '1', LADDER_CAM: '1', LADDER_THROTTLE: '1', LADDER_SPEED: '4' }), encoding: 'utf8', timeout: 540000 });
 let x = null; try { x = fs.readFileSync(path.join(out, 'ladder.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)).filter(r => r.n === 'THE SOIL' && r.ok)[0]; } catch (e) {}
-const W1 = q => !!q && q.ok.S && q.ok.F && q.ok.M && q.ok.E && (Array.isArray(q.errs) ? q.errs.length === 0 : (q.errs | 0) === 0) && /FAIRWAYS ARE FIELDS|GREENS ARE FIELDS/.test(String(q.cardText || '') + ' ' + JSON.stringify(q.cardLines || []));
-ok('W1 played for real: found by his sign, fought to LEAVE, his map changed, his card says the fairways are fields', W1(x),
+const W1 = q => !!q && q.ok.S && q.ok.F && q.ok.M && q.ok.E && (Array.isArray(q.errs) ? q.errs.length === 0 : (q.errs | 0) === 0) && /GREENS ARE EVERYBODY'S FIELDS/.test(String(q.cardText || '') + ' ' + JSON.stringify(q.cardLines || []));
+ok('W1 played for real: found by his sign, fought to LEAVE, his map changed, his card says his greens are everybody\'s fields', W1(x),
   x ? JSON.stringify({ ok: x.ok, errs: x.errs, card: (x.cardLines || []).join(' | ') }) : 'not walked');
 ok('P2 planted: a walk with no map change turns W1 red', !W1(x && Object.assign({}, x, { ok: Object.assign({}, x.ok, { M: false }) })), 'M false');
-const A = x && x.after;
-const V1 = a => !!a && a.verbHere && a.verbHere.id === 'sow' && /button/.test(String(a.tapped)) && a.verbFood > 0;
-ok('V1 his verb: the phone\'s band is SOW at his place, a real tap on it puts FOOD in the wagon', V1(A), A ? JSON.stringify({ band: A.verbHere && A.verbHere.button, tapped: A.tapped, food: A.verbFood }) : 'not walked');
-ok('P3 planted: a tap that paid nothing turns V1 red', !V1(A && Object.assign({}, A, { verbFood: 0 })), 'food 0');
-const R1 = a => !!a && a.held && a.held.marks > 0 && a.stop && a.stop.food > 0;
-ok('R1 his ground: a stop on one of his fairways picks FOOD', R1(A), A ? JSON.stringify({ held: A.held, stop: A.stop && { food: A.stop.food } }) : 'not walked');
-ok('P4 planted: a fairway that gave nothing turns R1 red', !R1(A && Object.assign({}, A, { stop: { food: 0 } })), 'food 0');
+const A = x && x.after, ROW = ROWS.filter(b => b.n === 'THE SOIL')[0] || {};
+/* RE-AIMED 12/12 (BOSSES SEVEN, VAMILY rule 568(b): 'when we kill bosses, I don't want their little bullshit action trophy... on my phone'):
+   his help is AT YOUR PLACE, by itself (tools/bohemia_bosses_at_home_legs.js, the late bosses' one reading) */
+const AH = require(path.join(ROOT, 'tools/bohemia_bosses_at_home_legs.js'));
+const V1 = a => AH.standsThere(a, ROW) && AH.dayPaid(a, ROW);
+ok('V1 at your place: THE GREENKEEPER lives there and says it; a morning away from it puts by ' + JSON.stringify((ROW.verb && ROW.verb.home && ROW.verb.home.day) || {}) + ', no button', V1(A),
+  A ? JSON.stringify({ does: A.home0 && A.home0.does, says: A.says, morning: A.morning && A.morning.last && A.morning.last.gave, wagon: A.morning && A.morning.food }) : 'not walked');
+ok('P4 planted: a morning that paid nothing turns V1 red', !V1(A && Object.assign({}, A, { morning: { last: { gave: {} }, food: 0 } })), 'nothing put by');
+ok('N1 no boss button anywhere: no band on the phone, no verb on the bosses\' API', AH.noBand(A), A ? JSON.stringify({ band: A.band, api: A.api }) : 'not walked');
+ok('P5 planted: the band back on the phone turns N1 red', !AH.noBand(A && Object.assign({}, A, { band: { vb: true, band: true } })), 'a .vb');
+ok('R1 his ground: a stop on one of his fairways picks nothing (his help is at your place)', AH.stopNothing(A), A ? JSON.stringify({ held: A.held, stop: A.stop && { food: A.stop.food } }) : 'not walked');
+ok('P6 planted: a stop that gave food turns R1 red', !AH.stopNothing(A && Object.assign({}, A, { stop: { food: 2 } })), 'food 2');
 const B1 = a => !!a && a.locks && a.locks.field && a.locks.field.open && a.locks.field.by === 'boss';
 ok('B1 his building: the home engine opens YOUR FIELDS from the bosses beaten', B1(A), A && A.locks ? JSON.stringify(A.locks.field) : 'not walked');
 ok('P5 planted: FIELDS still shut turns B1 red', !B1(A && Object.assign({}, A, { locks: { field: { open: false } } })), 'shut');

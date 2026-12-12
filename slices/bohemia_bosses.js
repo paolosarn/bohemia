@@ -49,11 +49,20 @@
      BURN   (LIGHT A FIRE) at night, on a dark block off a town, once a night: a fire that stays; at night, 2 blocks round any
             fire you lit, you see like in the day (lit(), asked by the city's sight and fog, marked __THE_BOSS_FIRES_LIGHT_THE_NIGHT__);
      SURVEY (FILL IN THE MAP) on a road, once a day: the fog lifts 10 blocks round you for good (the city's own fogReveal);
-     CLIMB  (GO UP) beside a tower, once a tower: the floors nobody reached pay 12 batteries. */
+     CLIMB  (GO UP) beside a tower, once a tower: the floors nobody reached pay 12 batteries.
+   *** BOSSES SEVEN 12/12 (VAMILY rule 568(b); Paolo 12/12, his screenshot of the map's phone showing 'COOK: HEAL YOUR MEN': 'when we
+   kill bosses, I don't want their little bullshit action trophy like cook food, heal quicker on my phone either... every time I have to
+   clean one little thing, that's something you should already know'; records/BOHEMIA_BOSSES_SEVEN_EVERY_BOSS_PAYS_AT_HIS_PLACE_12_12_26.md).
+   (4) and (7) above are DEAD: no verb is a button on the phone, nothing is used on a map block, nothing rises off his men. A beaten boss
+   sends his thing or his person HOME ((14)) and it helps there by itself, Battle Brothers' retinue's way ((36) AT HIS PLACE, the row's
+   verb.home through engine/bohemia_boss_home.js): resting there, every morning there, made there, or his lookout seeing further. Every
+   after-fall bonus the map handed out moved home with it: no stop picks food, no wreck strips, no fire gives night sight, no road is
+   faster, no heal zone, no fog lifted, no lines drawn; a till and a refund wait at his gate. The world still reacts (his menace ends,
+   his place's after picture, the feed). Gate: gates/every_boss_pays_at_his_place_gate.js. *** */
 (function (root) {
   'use strict';
   var KEY = 'bohemia.bosses.v1', DATA_URL = '../records/target/bb/boss_act_one.json', PICS_URL = 'boss_places/boss_places.json';
-  var DATA = null, S = null, MAINS = null, PICS = null, IMG = {}, DARK = {}, LAST = { drew: {}, used: [], cards: [] }, T0 = Date.now();
+  var DATA = null, S = null, PICS = null, IMG = {}, DARK = {}, LAST = { drew: {}, used: [], cards: [] }, T0 = Date.now();
   LAST.askFrom = T0 + 60000;   /* rule 560(a): the one who asks never speaks in the first minute (a gate reads when she may) */
 
   /* ---------- small things ---------- */
@@ -63,6 +72,7 @@
   function here() { try { return [city.x | 0, city.y | 0]; } catch (e) { return null; } }
   function N() { try { return (om && om.n) | 0; } catch (e) { return 0; } }
   function walk(x, y) { try { return cityWalkable(x, y); } catch (e) { return false; } }
+  function rawWalk(x, y) { try { return RAW_WALK ? !!RAW_WALK(x, y) : walk(x, y); } catch (e) { return false; } }   /* the map's own walk, before his gates and mines */
   function dist(x, y) { try { var t = om.at(x, y); return t ? t.district : null; } catch (e) { return null; } }
   function day() { try { return loopDay() | 0; } catch (e) { return 0; } }
   function bases() { try { return ctBases() || {}; } catch (e) { return {}; } }
@@ -253,7 +263,7 @@
     var L = lead(r.n); L.told = day() + 1; L.afterDue = false; save();
     var V = r.verb || {}, Hd = V.hand || null, src = null;
     var Aw = A.quiet ? mate() : A;   /* rule 454(a): a quiet row's card is one of yours, his thing and what changed, no line */
-    var ok = talk('after', r.n, { look: Aw.look, name: Aw.name, from: A.quiet ? null : A.from, head: r.meet ? 'YOU MET ' + r.n : r.n + ' IS DOWN', text: A.quiet ? '' : (A.valley || A.says), opts: [{ t: (Hd && A.take) || A.ok || 'GOT IT', tag: V.button || '',
+    var ok = talk('after', r.n, { look: Aw.look, name: Aw.name, from: A.quiet ? null : A.from, head: r.meet ? 'YOU MET ' + r.n : r.n + ' IS DOWN', text: A.quiet ? '' : (A.valley || A.says), opts: [{ t: (Hd && A.take) || A.ok || 'GOT IT', tag: Hd ? 'TO YOUR PLACE' : '',   /* BOSSES SEVEN (rule 568(b)): it goes home, never onto a phone button */
       fn: function () { src = handBox(); HUSH = Date.now() + HUSH_MS; LAST.hushTo = HUSH; closeCard(); if (Hd) fly(r, src); else camBack(); } }] });   /* the hush before the close (the close redraws, and a redraw asks) */
     if (ok && Hd) handOnCard(r, Hd);
     if (ok) groundOnCard(r);
@@ -292,29 +302,30 @@
     } catch (e) { LAST.err = String(e && e.message || e); }
   }
   function handBox() { try { var im = document.querySelector('#roadcard .rchand img'); if (!im) return null; var b = im.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; } catch (e) { return null; } }
-  /* TAKE IT: the thing flies off her card into the phone's verb button (the phone lives in the page round the map) */
+  /* TAKE IT: the thing flies off her card into the phone's door to YOUR PLACE (BOSSES SEVEN 12/12, rule 568(b): it went home; it never
+     lands on a button of its own), or into the phone itself when that door is not showing (the phone lives in the page round the map) */
   function fly(r, src) {
     var P = root.parent && root.parent !== root ? root.parent : root, pd = P.document, Hd = r.verb.hand, off = { x: 0, y: 0 };
     try { if (P !== root && root.frameElement) { var fb = root.frameElement.getBoundingClientRect(); off = { x: fb.left, y: fb.top }; } } catch (e) {}
     var W = P.innerWidth || 390, Hh = P.innerHeight || 844;
     var s = src ? { x: src.x + off.x, y: src.y + off.y, w: src.w } : { x: W / 2 - 28, y: Hh / 2 - 28, w: 56 };
-    var vb = pd.querySelector('#bohphone .bpctx .vb'), band = pd.querySelector('#bohphone .bpctx'), tgt = null, kind = 'corner';
-    try { var vr = vb && vb.getBoundingClientRect(); if (vr && vr.width > 4) { tgt = vr; kind = 'verb'; } else if (band) { var br = band.getBoundingClientRect(); if (br.width > 4) { tgt = br; kind = 'band'; } } } catch (e) {}
-    var e = tgt ? { x: tgt.left + 4, y: tgt.top + (tgt.height - 22) / 2, w: 22 } : { x: W - 60, y: Hh - 80, w: 22 };
+    var hm = pd.querySelector('#bohphone .bpctx .hm'), ph = pd.getElementById('bohphone'), tgt = null, kind = 'corner', hit = null;
+    try { var hr = hm && hm.getBoundingClientRect(); if (hr && hr.width > 4 && hr.height > 4) { tgt = hr; kind = 'home'; hit = hm; } else if (ph) { var pr = ph.getBoundingClientRect(); if (pr.width > 4) { tgt = pr; kind = 'phone'; hit = ph; } } } catch (e) {}
+    var e = tgt ? (kind === 'home' ? { x: tgt.left + 4, y: tgt.top + (tgt.height - 22) / 2, w: 22 } : { x: tgt.left + tgt.width / 2 - 11, y: tgt.top + 24, w: 22 }) : { x: W - 60, y: Hh - 80, w: 22 };
     LAST.flew = { n: r.n, kind: kind, from: [Math.round(s.x), Math.round(s.y)], to: [Math.round(e.x), Math.round(e.y)], at: Date.now(), landed: null };
     try {
       if (!pd.getElementById('bossflystyle')) { var st = pd.createElement('style'); st.id = 'bossflystyle';
-        st.textContent = '@keyframes bohVerbLand{0%{box-shadow:inset 0 0 0 1px #f2c56a,0 0 0 0 rgba(242,197,106,.95)}100%{box-shadow:inset 0 0 0 1px #f2c56a,0 0 0 12px rgba(242,197,106,0)}}'
-          + '#bohphone .bpctx .vb.landed{animation:bohVerbLand 500ms ease-out 3}'; (pd.head || pd.documentElement).appendChild(st); }
+        st.textContent = '@keyframes bohHomeLand{0%{box-shadow:0 0 0 0 rgba(242,197,106,.9)}100%{box-shadow:0 0 0 10px rgba(242,197,106,0)}}'
+          + '#bohphone .bosslanded{animation:bohHomeLand 500ms ease-out 3}'; (pd.head || pd.documentElement).appendChild(st); }
       var im = pd.createElement('img'); im.src = 'boss_places/' + String(Hd.pic).replace(/[^\w.]/g, ''); im.alt = ''; im.id = 'bossfly';
       im.style.cssText = 'position:fixed;left:0;top:0;width:' + s.w + 'px;height:' + s.w + 'px;z-index:9000;pointer-events:none;will-change:transform';
       pd.body.appendChild(im);
       var k = e.w / s.w, mx = (s.x + e.x) / 2, my = Math.min(s.y, e.y) - 90;
       var a = im.animate([{ transform: 'translate(' + s.x + 'px,' + s.y + 'px) scale(1)' }, { transform: 'translate(' + mx + 'px,' + my + 'px) scale(' + ((1 + k) / 2 + 0.15) + ') rotate(-12deg)', offset: 0.45 },
         { transform: 'translate(' + e.x + 'px,' + e.y + 'px) scale(' + k + ')' }], { duration: 760, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
-      a.onfinish = function () { try { im.remove(); } catch (x) {} var v = pd.querySelector('#bohphone .bpctx .vb');
-        if (v) { v.classList.remove('landed'); void v.offsetWidth; v.classList.add('landed'); setTimeout(function () { v.classList.remove('landed'); }, 1600); }
-        LAST.flew.landed = Date.now(); LAST.flew.button = v && v.offsetWidth ? v.textContent : null; root.__BOSS_FLEW = JSON.parse(JSON.stringify(LAST.flew)); camBack(); };
+      a.onfinish = function () { try { im.remove(); } catch (x) {} var v = hit && hit !== ph ? hit : null;
+        if (v) { v.classList.remove('bosslanded'); void v.offsetWidth; v.classList.add('bosslanded'); setTimeout(function () { v.classList.remove('bosslanded'); }, 1600); }
+        LAST.flew.landed = Date.now(); LAST.flew.button = null; root.__BOSS_FLEW = JSON.parse(JSON.stringify(LAST.flew)); camBack(); };
     } catch (x) { LAST.err = String(x && x.message || x); camBack(); }
   }
   function talkTick() {
@@ -460,263 +471,25 @@
     return true;
   }
 
-  /* ---------- (4) his verb ---------- */
+  /* ---------- (4) his verb: the record of what his kill handed him (BOSSES SEVEN 12/12, rule 568(b)). Never a button: its thing or its
+     person goes HOME ((14) prizes()) and helps there by itself ((36) AT HIS PLACE). The phone's band (verbHere, bandOf, use and the
+     applies() map spots), the blocks a verb was used on, the change played where he stood and the number rising off his men are gone. ---------- */
   function grant(r, at) {
     if (!r || !r.verb || !S || S.verbs[r.verb.id]) return;
-    MAINS = null;
-    S.verbs[r.verb.id] = { from: r.n, day: day(), x: at && at.x, y: at && at.y, last: null, uses: 0 };
+    S.verbs[r.verb.id] = { from: r.n, day: day(), x: at && at.x, y: at && at.y };
     save();
     try { root.dispatchEvent(new CustomEvent('bohemia:verb', { detail: { id: r.verb.id, from: r.n } })); } catch (e) {}
   }
-  function marked(k, x, y) { return !!S && S.marks.some(function (m) { return m.k === k && m.x === x && m.y === y; }); }
   function nearKind(x, y, kinds) {
     for (var a = -1; a <= 1; a++) for (var b = -1; b <= 1; b++) { var d = dist(x + a, y + b); if (d && kinds.indexOf(d) >= 0) return d; }
     return null;
   }
-  /* his own place always works for his verb, right where he fell (WORLD TWO may stand him on a street when none of his kinds is in reach) */
-  function hisPlace(id, x, y) { var r = verbRow(id), h = hs(); if (!r || !h) return false; var f = h.boss.found[r.n]; return !!(f && h.boss.fallen[r.n] && f.x === x && f.y === y); }
-  function isMain(x, y) { var V = verbRow('open'), pp = onPipe(x, y); if (V && pp && pp.open && walk(x, y)) return true;   /* (9) his pipe, once he is down, is a line of mains */
-    return !!V && walk(x, y) && !nearTown(x, y, 1) && (hisPlace('open', x, y) || !!nearKind(x, y, V.verb.main_districts || [])); }
-  function mains() {   /* every main in the valley, counted once (the map does not move) */
-    if (MAINS) return MAINS; var n = N(), V = verbRow('open'); if (!n || !V) return [];
-    MAINS = []; for (var y = 1; y < n - 1; y++) for (var x = 1; x < n - 1; x++) if (isMain(x, y)) MAINS.push([x, y]);
-    return MAINS;
-  }
   function night() { try { return !!isNight(); } catch (e) { return false; } }
-  function nightOf() { var d = day(); try { if (T.min < 6 * 60) d -= 1; } catch (e) {} return d; }   /* the night belongs to the day it fell on */
-  function powered(x, y) { try { return !!((POWER.at(x, y) || {}).live); } catch (e) { return false; } }
-  function roadAt(x, y, kinds) { var d = dist(x, y); return !!d && kinds.indexOf(d) >= 0; }
-  /* a tower is climbed once: the block beside it is marked, and so is every block beside the same tower block */
-  function towerOf(x, y) { var V = verbRow('climb'); if (!V) return null; var K = V.verb.tower_districts || [];
-    for (var a = -1; a <= 1; a++) for (var b = -1; b <= 1; b++) { var d = dist(x + a, y + b); if (d && K.indexOf(d) >= 0) return [x + a, y + b]; } return null; }
-  function climbed(x, y) { if (!S) return false; var t = towerOf(x, y); return S.marks.some(function (m) { return m.k === 'climb' && ((m.x === x && m.y === y) || (t && m.tx === t[0] && m.ty === t[1])); }); }
-  /* (BURN) every fire he lit lights the blocks round it at night: the city's sight down a street and its fog ask (marked
-     __THE_BOSS_FIRES_LIGHT_THE_NIGHT__ in slices/BOHEMIA_CITY_WORLD.html) */
-  function lit(x, y) {
-    if (warmAt(x, y)) return true;   /* (11) his drums, once he is down, burn for you */
-    if (!S || !S.verbs || !S.verbs.burn) return false;
-    var V = verbRow('burn'), r = (V && V.verb.light_blocks) || 2;
-    for (var i = 0; i < S.marks.length; i++) { var m = S.marks[i]; if (m.k === 'burn' && cheb(m.x, m.y, x, y) <= r) return true; }
-    return false;
-  }
-  function applies(id, x, y) {
-    if (!S || !S.verbs[id]) return null;
-    var r = verbRow(id); if (!r) return null; var V = r.verb;
-    if (!walk(x, y)) return null;
-    if (id === 'cook') {
-      if (nearTown(x, y, 1)) return null;
-      var last = S.verbs.cook.last; if (last != null && day() - last < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
-      return { id: id };
-    }
-    if (id === 'open') return (!marked('open', x, y) && isMain(x, y)) ? { id: id } : null;
-    if (id === 'purify') return (!marked('purify', x, y) && (marked('open', x, y) || hisPlace('purify', x, y) || !!nearKind(x, y, V.water_districts || []))) ? { id: id } : null;
-    /* BOSSES 4: THE BURN's fire (at night, a dark block off a town, once a night), THE SURVEYOR's map (on a road, once a day),
-       THE CLIMB's hook (beside a tower, once a tower); his own place always works for his verb */
-    if (id === 'burn') {
-      if (nearTown(x, y, 1) || marked('burn', x, y)) return null;
-      if (V.night_only && !night() && !hisPlace('burn', x, y)) return null;
-      if (powered(x, y) && !hisPlace('burn', x, y)) return null;
-      var lb = S.verbs.burn.last; if (lb != null && nightOf() === lb) return { id: id, off: true, why: 'lit tonight' };
-      return { id: id };
-    }
-    if (id === 'survey') {
-      if (!hisPlace('survey', x, y) && !roadAt(x, y, V.road_districts || [])) return null;
-      var ls = S.verbs.survey.last; if (ls != null && day() - ls < (V.cooldown_days || 1)) return { id: id, off: true, why: 'mapped today' };
-      return { id: id };
-    }
-    if (id === 'climb') return (!climbed(x, y) && (hisPlace('climb', x, y) || !!nearKind(x, y, V.tower_districts || []))) ? { id: id } : null;
-    /* BOSSES 11/11: THE LOCKSMITH's picks (beside a locked place, once a door) */
-    if (id === 'pick') return (!picked(x, y) && (hisPlace('pick', x, y) || !!nearKind(x, y, V.lock_districts || []))) ? { id: id } : null;
-    /* THE CHARGE's powder (beside a wall between two streets, a hole for good, once a day) */
-    if (id === 'blow') {
-      if (!wallBeside(x, y)) return null;
-      var lw = S.verbs.blow.last; if (lw != null && day() - lw < (V.cooldown_days || 1)) return { id: id, off: true, why: 'drying' };
-      return { id: id };
-    }
-    /* THE MACHINIST's pipe gun (next to scrap, once a day, into the company's bag) */
-    /* BOSSES 11/14: THE PLATE's press (next to scrap, once a day), THE TOOTH's forceps (when a man is hurting, once a day), THE LENS's
-       spyglass (on a street, once a day) */
-    if (id === 'press' || id === 'fix' || id === 'look') {
-      if (id === 'press' && !hisPlace('press', x, y) && !nearKind(x, y, V.scrap_districts || [])) return null;
-      if (id === 'fix' && !worstWound()) return null;
-      if (id === 'look' && nearTown(x, y, 1)) return null;
-      var lv = S.verbs[id].last; if (lv != null && day() - lv < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
-      return { id: id };
-    }
-    /* BOSSES 11/17: THE BARBER's razor (on a town's doorstep, a battery's bleach, once a day), THE INK's needles (at your place or his,
-       a man a day until every man carries it), THE DOGS' dog (while a boss's sign is out and unread, once a day) */
-    if (id === 'fade') {
-      if (!hisPlace('fade', x, y) && !(nearTown(x, y, 2) && !nearTown(x, y, 1))) return null;
-      var lf = S.verbs.fade.last; if (lf != null && day() - lf < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
-      var bal = 0; try { bal = BohemiaPurse.balance(purseGet(), 'electricity') | 0; } catch (e) {} if (bal < (V.cost | 0 || 1)) return { id: id, off: true, why: 'no batteries' };
-      return { id: id };
-    }
-    if (id === 'mark') {
-      if (!hisPlace('mark', x, y) && !homeNear(x, y)) return null;
-      if (!unmarked()) return { id: id, off: true, why: 'every man carries it' };
-      var lk = S.verbs.mark.last; if (lk != null && day() - lk < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
-      return { id: id };
-    }
-    if (id === 'track') {
-      var hh = hs(), sgn = hh && hh.boss.sign; if (!sgn || hh.boss.found[sgn.n] || nearTown(x, y, 1)) return null;
-      var lt = S.verbs.track.last; if (lt != null && day() - lt < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
-      return { id: id };
-    }
-    /* BOSSES 11/18: THE WARD's bag (off a town, when a man is hurt, once a day), THE CISTERN's tarp (off a town, beside a roof, once a
-       day), THE SMITH's fire (at your place or his forge, once a day) */
-    if (id === 'treat') {
-      if (nearTown(x, y, 1) && !hisPlace('treat', x, y)) return null;
-      if (!hurtNow()) return null;
-      var lr = S.verbs.treat.last; if (lr != null && day() - lr < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
-      return { id: id };
-    }
-    if (id === 'deliver') {   /* BOSSES 11/21: THE MIDWIFE's bag, beside a house where a birth is coming, once a day */
-      if (!cradleBeside(x, y)) return null;
-      var lv2 = S.verbs.deliver.last; if (lv2 != null && day() - lv2 < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
-      return { id: id };
-    }
-    if (id === 'catch') {
-      if ((nearTown(x, y, 1) || !nearKind(x, y, V.roof_districts || [])) && !hisPlace('catch', x, y)) return null;
-      var lq = S.verbs['catch'].last; if (lq != null && day() - lq < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
-      return { id: id };
-    }
-    if (id === 'smelt') {
-      if (!hisPlace('smelt', x, y) && !homeNear(x, y)) return null;
-      var lm = S.verbs.smelt.last; if (lm != null && day() - lm < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
-      return { id: id };
-    }
-    if (id === 'sow') {   /* BOSSES 11/29: THE SOIL's seed, at your place or his clubhouse, once a day */
-      if (!hisPlace('sow', x, y) && !homeNear(x, y)) return null;
-      var lw = S.verbs.sow.last; if (lw != null && day() - lw < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
-      return { id: id };
-    }
-    if (id === 'seed') {   /* BOSSES TWO 12/4: THE SEED's envelopes, off a town on open ground, once a day, never two plots on one block */
-      if (!hisPlace('seed', x, y) && (nearTown(x, y, 1) || !nearKind(x, y, V.ground_districts || []))) return null;
-      if (marked('seed', x, y)) return null;
-      if (plotsN() >= (V.max | 0 || 6)) return { id: id, off: true, why: 'full' };
-      var le = S.verbs.seed.last; if (le != null && day() - le < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
-      return { id: id };
-    }
-    if (id === 'culture') {   /* BOSSES THREE 12/5: THE VAT's starter, at your place or his hall, once a day, while the company has the power for it */
-      if (!hisPlace('culture', x, y) && !homeNear(x, y)) return null;
-      var lc = S.verbs.culture.last; if (lc != null && day() - lc < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
-      var bc = 0, need = V.cost | 0; try { bc = BohemiaPurse.balance(purseGet(), 'electricity') | 0; } catch (e) {} if (need < 1 || bc < need) return { id: id, off: true, why: 'no batteries' };
-      return { id: id };
-    }
-    if (id === 'chill') {   /* BOSSES FOUR 12/6: THE COLD's compressor, at your place or his ice house, once a day, with the power for it and meat to keep */
-      if (!hisPlace('chill', x, y) && !homeNear(x, y)) return null;
-      var lh = S.verbs.chill.last; if (lh != null && day() - lh < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
-      var bh = 0, needh = V.cost | 0; try { bh = BohemiaPurse.balance(purseGet(), 'electricity') | 0; } catch (e) {} if (needh < 1 || bh < needh) return { id: id, off: true, why: 'no batteries' };
-      var cuts0 = 0; try { cuts0 = root.BohemiaCarcass && BohemiaCarcass.meatCuts ? BohemiaCarcass.meatCuts() : 0; } catch (e) {} if (!cuts0) return { id: id, off: true, why: 'no meat' };
-      return { id: id };
-    }
-    if (id === 'weld') {
-      if (!hisPlace('weld', x, y) && !nearKind(x, y, V.scrap_districts || [])) return null;
-      var ld = S.verbs.weld.last; if (ld != null && day() - ld < (V.cooldown_days || 1)) return { id: id, off: true, why: 'cooling' };
-      return { id: id };
-    }
-    return null;
-  }
-  /* the phone's band: the verb that works where he stands (the order the file says), a cooling one only when nothing else does;
-     its button is one plain line and its tip what a held finger says */
-  function verbHere() {
-    if (!sync() || !DATA) return null;
-    var h = here(); if (!h) return null;
-    try { if (TRAVEL && TRAVEL.path && TRAVEL.i < TRAVEL.path.length) return null; } catch (e) {}
-    var order = (DATA.verbs_order || ['open', 'purify', 'cook']).slice(), off = null;
-    /* BOSSES 4 (measured 11/3, the six-boss gate's A5f): at a fallen boss's own place HIS verb comes first, so the thing he just
-       handed you lands on its own button (THE FILTER's place was a main too, and OPEN took the button from CLEAN THE WATER) */
-    for (var j = 0; j < order.length; j++) if (hisPlace(order[j], h[0], h[1])) { order.unshift(order.splice(j, 1)[0]); break; }
-    for (var i = 0; i < order.length; i++) {
-      var a = applies(order[i], h[0], h[1]); if (!a) continue;
-      var out = bandOf(order[i], a);
-      if (!a.off) return out; if (!off) off = out;
-    }
-    return null;   /* (7) the button lights only where it works: a cooling pot is not a grey button on every block (the feed said it cools) */
-  }
-  /* one verb's button where it applies: its word, or the row's own word for why it is off (BOSSES THREE 12/5: THE VAT's NO POWER; 'full'
-     kept for THE SEED), the cooling word last. The band above and BohemiaBosses.verbBand read it from here, so they never disagree */
-  function bandOf(id, a) {
-    var V = verbRow(id).verb;
-    var offWord = a.off ? ((V.why && V.why[a.why]) || (a.why === 'full' && V.full) || V.cooling || 'THE POT IS COOLING') : null;
-    return { id: a.id, word: V.word, button: a.off ? offWord : V.button, tip: a.off ? (V.tip_cooling || V.tip) : V.tip, off: !!a.off, why: a.off ? a.why : null, from: verbRow(id).n, draft: true };
-  }
-  /* CAMP EIGHT 12/6 (VAMILY rule 564: nobody heals without medicine): the verbs' healing goes through the condition's one door
+  /* CAMP EIGHT 12/6 (VAMILY rule 564: nobody heals without medicine): the help at his place heals through the condition's one door
      (BohemiaCondition.cure), which pays for it in the company's doses; an empty bag heals nothing and says so (noMeds) */
-  function condHeal(hours) {   /* COOK: blood only (the hours' healing at the map's own rate), never the armour, never the clock */
-    var C = root.BohemiaCondition; if (!C || !C.cure) return null;
-    var r = C.cure({ hours: hours }); return { healed: Math.round(r.healed), men: r.men, noMeds: r.noMeds };
-  }
-  function condWounds(days) {   /* PURIFY: every fresh wound closes this many days sooner */
+  function condWounds(days) {   /* THE FILTER's clean water at home: every fresh wound closes this many days sooner */
     var C = root.BohemiaCondition; if (!C || !C.cure) return null;
     var r = C.cure({ woundDays: days }); return { men: r.men, closed: r.closed, noMeds: r.noMeds };
-  }
-  /* (SURVEY) the city's own fog, lifted round him: how many blocks came out of it (the bench's open valley counts none) */
-  function mapAround(x, y, r) {
-    var n = 0, ri = Math.ceil(r);
-    try {
-      var was = []; for (var dy = -ri; dy <= ri; dy++) for (var dx = -ri; dx <= ri; dx++) { if (dx * dx + dy * dy > (r - 0.5) * (r - 0.5)) continue; was.push([x + dx, y + dy, seen(x + dx, y + dy)]); }
-      if (typeof fogReveal === 'function') fogReveal(x, y, r);
-      was.forEach(function (w) { if (!w[2] && seen(w[0], w[1])) n++; });
-      try { if (typeof fogSave === 'function') fogSave(); } catch (e) {}
-    } catch (e) { LAST.err = String(e && e.message || e); }
-    return { blocks: n };
-  }
-  function use(id) {
-    if (!sync()) return false;
-    var h = here(); if (!h) return false;
-    var a = applies(id, h[0], h[1]); if (!a || a.off) return false;
-    var r = verbRow(id), V = r.verb, w = whereWord(h[0], h[1]), got = null, first = !(S.verbs[id].uses | 0);
-    if (id === 'cook') { got = condHeal(V.heal_hours || 8); S.verbs.cook.last = day(); }
-    if (id === 'open') { got = { paid: V.pay_batteries | 0 }; try { if (got.paid > 0) BohemiaPurse.credit(purseGet(), 'electricity', got.paid, 'the main on ' + w, 'boss-verb:open:' + h[0] + ',' + h[1], day()); } catch (e) { got.paid = 0; } }
-    if (id === 'purify') got = condWounds(V.wound_days || 2);
-    if (id === 'burn') { got = { lit: true, blocks: (V.light_blocks || 2) }; S.verbs.burn.last = nightOf(); }
-    if (id === 'survey') { got = mapAround(h[0], h[1], V.radius || 10); S.verbs.survey.last = day(); }
-    if (id === 'climb') { got = { paid: V.pay_batteries | 0 }; try { if (got.paid > 0) BohemiaPurse.credit(purseGet(), 'electricity', got.paid, 'the top floors on ' + w, 'boss-verb:climb:' + h[0] + ',' + h[1], day()); } catch (e) { got.paid = 0; } }
-    if (id === 'blow') { var wb = wallBeside(h[0], h[1]); if (!S.blown) S.blown = []; if (wb) { S.blown.push({ x: wb.x, y: wb.y, day: day(), from: [h[0], h[1]], saved: wb.saved }); BLOWN = null; WALL_CACHE.k = null; }
-      got = { blocks: wb ? wb.saved : 0, at: wb ? [wb.x, wb.y] : null }; S.verbs.blow.last = day(); }
-    if (id === 'weld') { got = weldGun(V); S.verbs.weld.last = day(); }
-    if (id === 'press') { got = weldGun(V); S.verbs.press.last = day(); }
-    if (id === 'fix') { got = fixTooth(); S.verbs.fix.last = day(); }
-    if (id === 'look') { got = lookFar(h[0], h[1], V.reach || 12); S.verbs.look.last = day(); }
-    if (id === 'fade') { got = fadeUp(V); S.verbs.fade.last = day(); }
-    if (id === 'mark') { got = markMan(V); S.verbs.mark.last = day(); }
-    if (id === 'track') { got = trackSign(h); S.verbs.track.last = day(); }
-    if (id === 'treat') { got = treatAll(); S.verbs.treat.last = day(); }
-    if (id === 'catch') { got = { food: supply('food', V.food | 0 || 2) }; S.verbs['catch'].last = day(); }
-    if (id === 'smelt') { got = { tape: supply('tape', V.tape | 0 || 3) }; S.verbs.smelt.last = day(); }
-    if (id === 'sow') { got = { food: supply('food', V.food | 0 || 3) }; S.verbs.sow.last = day(); }
-    if (id === 'seed') { got = { plots: plotsN() + 1, give: V.give | 0 || 1 }; S.verbs.seed.last = day(); if (!S.plots) S.plots = { paid: day(), got: 0 }; }   /* (31) the plot is the mark below; it pays from tomorrow */
-    if (id === 'culture') { got = cultureBatch(V); S.verbs.culture.last = day(); }   /* (33) power in, food out */
-    if (id === 'chill') { got = chillAll(V); S.verbs.chill.last = day(); }   /* (35) power in, the stash's meat back on ice */
-    if (id === 'deliver') { got = deliverAt(V, h[0], h[1]); S.verbs.deliver.last = day(); }
-    if (id === 'pick') { got = { paid: V.pay_batteries | 0 }; try { if (got.paid > 0) BohemiaPurse.credit(purseGet(), 'electricity', got.paid, 'a locked door on ' + w, 'boss-verb:pick:' + h[0] + ',' + h[1], day()); } catch (e) { got.paid = 0; } }
-    var nums = { where: w, name: (got && got.name) || '', NAME: String((got && got.name) || '').toUpperCase(), healed: (got && got.healed) | 0, men: (got && got.men) | 0, paid: (got && got.paid) | 0, blocks: (got && got.blocks) | 0, clout: (got && got.clout) | 0, food: (got && got.food) | 0, tape: (got && got.tape) | 0, plots: (got && got.plots) | 0, give: (got && got.give) | 0, cuts: (got && got.cuts) | 0, hours: (got && got.hours) | 0 };
-    nums.wounds = nums.men + (nums.men === 1 ? ' wound' : ' wounds'); nums.WOUNDS = nums.wounds.toUpperCase();   /* '1 wound', never '1 wounds' */
-    var none = (id === 'chill' && !nums.cuts) || (id === 'cook' && !nums.healed) || (id === 'purify' && !nums.men) || (id === 'survey' && !nums.blocks) || ((id === 'climb' || id === 'pick') && !nums.paid) || (id === 'blow' && !nums.blocks) || ((id === 'weld' || id === 'press') && !(got && got.made)) || (id === 'fix' && !(got && got.name)) || (id === 'look' && !nums.blocks) || ((id === 'fade' || id === 'mark') && !nums.clout) || (id === 'track' && !nums.blocks) || (id === 'treat' && !nums.men) || ((id === 'catch' || id === 'sow' || id === 'culture') && !nums.food) || (id === 'smelt' && !nums.tape) || (id === 'deliver' && !(got && got.births)), F = V.first || {};   /* nothing to heal: say so plainly, never '0 blood back' */
-    var mk = { k: id, x: h[0], y: h[1], day: day(), first: first ? fill((none && F.plate_none) || F.plate, nums) : null, t: Date.now() };
-    if (id === 'climb') { var tw = towerOf(h[0], h[1]); if (tw) { mk.tx = tw[0]; mk.ty = tw[1]; } }
-    if (id === 'pick') { var dr = doorOf(h[0], h[1]); if (dr) { mk.tx = dr[0]; mk.ty = dr[1]; } }
-    if (id === 'blow' && got && got.at) { mk.x = got.at[0]; mk.y = got.at[1]; mk.from = [h[0], h[1]]; }   /* the rubble lies in the hole */
-    S.marks.push(mk);
-    S.verbs[id].uses = (S.verbs[id].uses | 0) + 1;
-    save();
-    var said = V.quiet ? '' : first && (F.feed || F.feed_none) ? fill((none && F.feed_none) || F.feed, nums)
-      : V.says + (id === 'cook' && got ? (got.men ? ' ' + got.healed + ' blood back across ' + got.men + (got.men === 1 ? ' man.' : ' men.') : ' Nobody was hurt; they eat anyway.')
-      : id === 'open' && got ? (got.paid ? ' ' + root.BohemiaMoneyWords.bat(got.paid, 'signed') + '.' : '') : id === 'purify' && got ? (got.men ? ' ' + got.men + (got.men === 1 ? ' wound' : ' wounds') + ' closing sooner.' : ' Nobody is wounded right now.')
-      : id === 'survey' && got ? ' ' + got.blocks + (got.blocks === 1 ? ' block' : ' blocks') + ' out of the fog.' : (id === 'climb' || id === 'pick') && got ? (got.paid ? ' ' + root.BohemiaMoneyWords.bat(got.paid, 'signed') + '.' : '') : id === 'blow' && got ? (got.blocks ? ' ' + got.blocks + ' blocks shorter.' : '') : id === 'weld' && got ? (got.made ? ' A pipe gun in your bag.' : ' Your bag is full.') : id === 'press' && got ? (got.made ? ' A plate in your bag.' : ' Your bag is full.') : id === 'fix' && got ? (got.name ? ' ' + got.name + ' can stand again.' : '') : id === 'look' && got ? ' ' + got.blocks + ' blocks seen down the streets.' : '');
-    if (got && got.noMeds && !V.quiet) said = (V.says ? V.says + ' ' : '') + 'The bag is empty: no medicine, nobody heals.';   /* CAMP EIGHT (rule 564): never 'nobody was hurt' when the bag is what stopped it; draft:true */
-    if (said) feed('@yourcompany', said, 'mine');   /* draft:true: the company's own post, on the phone (rule 454(a): a quiet verb posts nothing) */
-    if (V.feed) feed(V.feed.who, fill(V.feed.txt, nums), 'world');
-    var rise = fill((none && F.rise_none) || F.rise || '', nums);
-    if (got && got.noMeds) rise = 'NO MEDICINE';   /* CAMP EIGHT (rule 564) */   /* (7) the change plays where he stands, the number rises off his men */
-    if (rise) useBeat(id, id === 'blow' && got && got.at ? got.at : h, rise);
-    LAST.used.push({ id: id, x: h[0], y: h[1], got: got, first: first, said: said, rise: rise, t: Date.now() });
-    root.__BOSS_VERB_USED = LAST.used.slice(-6);
-    try { root.dispatchEvent(new CustomEvent('bohemia:verb-used', { detail: { id: id, at: h, got: got, first: first } })); } catch (e) {}
-    try { if (typeof saveNow === 'function') saveNow('verb:' + id); } catch (e) {}
-    try { if (typeof render === 'function') render(); } catch (e) {}
-    return got || true;
   }
 
   /* ---------- (8) HIS GROUND (BOSSES 11/8, rule 437(a), ask lines 167, 346, 522; records/BOHEMIA_BOSSES_THE_FIRST_BOSS_CHANGES_THE_MAP_11_8_26.md)
@@ -808,13 +581,13 @@
     var f = h && h.boss.found[r.n], w = f ? whereWord(f.x, f.y) : 'that block', nOpen = g.shut.length;
     var till = G.till | 0;
     if (till > 0 && g.paid == null) { g.paid = till; save();
-      try { BohemiaPurse.credit(purseGet(), 'electricity', till, (G.till_word || 'his till') + ' on ' + w, 'boss-till:' + r.n, day()); } catch (e) { g.paid = 0; } }
+      g.home = homeOrPurse('boss-till:' + r.n, r.n, String(G.till_word || 'his till').toUpperCase(), till, (G.till_word || 'his till') + ' on ' + w); if (g.home == null) g.paid = 0; save(); }   /* BOSSES SEVEN (rule 568(b)): at his gate when he has a place */
     save(); SHUT_DIRTY = true; shutGrid();
     var o = { where: w, n: nOpen, streets: nOpen + (nOpen === 1 ? ' street' : ' streets'), till: g.paid | 0, crew: G.crew || 'his crew' };
     o.STREETS = o.streets.toUpperCase(); o.streets = o.streets.charAt(0).toUpperCase() + o.streets.slice(1);   /* '7 STREETS' on her card, '7 streets' on the feed */
     if (G.feed) feed(G.feed.who, fill(nOpen ? G.feed.txt : (G.feed.txt_none || G.feed.txt), o), 'world');
-    if (G.mine && g.paid) feed('@yourcompany', fill(G.mine, o), 'mine');
-    g.said = fill(nOpen ? G.card : (G.card_none || G.card), o);
+    if (G.mine && g.paid) feed('@yourcompany', fill(g.home ? (G.mine_home || G.mine) : G.mine, o), 'mine');
+    g.said = fill(g.home ? (nOpen ? (G.card_home || G.card) : (G.card_home_none || G.card_home || G.card)) : (nOpen ? G.card : (G.card_none || G.card)), o);   /* BOSSES SEVEN: AT YOUR PLACE */
     save();
     LAST.groundFell = { n: r.n, open: nOpen, paid: g.paid | 0, said: g.said, at: Date.now() };
     try { root.dispatchEvent(new CustomEvent('bohemia:boss-ground', { detail: { n: r.n, open: nOpen, paid: g.paid | 0 } })); } catch (e) {}
@@ -925,8 +698,8 @@
     if (!S.pipe) S.pipe = {};
     var P = S.pipe[r.n]; if (!P) P = S.pipe[r.n] = { at: null, town: null, blocks: [], open: null, hits: 0, made: day(), draft: true };
     if (P.open != null) return P;
-    P.open = day(); MAINS = null;
-    var n = P.blocks.length, V = verbRow('open'), pay = (V && V.verb.pay_batteries) | 0, o = { n: n, N: n, town: P.town || 'the town', TOWN: String(P.town || 'the town').toUpperCase(), pay: pay,
+    P.open = day();
+    var n = P.blocks.length, o = { n: n, N: n, town: P.town || 'the town', TOWN: String(P.town || 'the town').toUpperCase(),
       taps: n + (n === 1 ? ' tap' : ' taps'), where: P.at ? whereWord(P.at[0], P.at[1]) : 'that block' };
     o.TAPS = o.taps.toUpperCase();
     if (G.feed && n) feed(G.feed.who, fill(G.feed.txt, o), 'world');
@@ -1025,8 +798,9 @@
     if (inTown() || fightUp() || MFIGHT) return;
     try { if (MEET && MEET.up) return; } catch (e) {}
     try { if (root.navigator && root.navigator.webdriver && !root.__BOSSES_TALK) return; } catch (e) {}   /* other lanes' walks never meet his machines */
-    /* the crew on a dropped machine strips it, once */
-    var w = machineAt(me[0], me[1]); if (w && w.down && !w.q.stripped) strip(w, me);
+    /* the crew on a machine it beat strips it, once (a fight's loot). BOSSES SEVEN 12/12 (rule 568(b)): the ones that fell WITH HIM are wrecks
+       and nothing more, no tape off them: his help is at your place */
+    var w = machineAt(me[0], me[1]); if (w && w.down && !w.q.stripped && w.q.how === 'fight') strip(w, me);
     var near = machineNear(me[0], me[1]); if (near && near.q.armed !== false) { near.q.armed = false; machineFight(near); }
   }
   function machineFight(near) {
@@ -1053,7 +827,7 @@
     q.down = day(); q.how = 'fight'; save();
     try { if (typeof render === 'function') render(); } catch (e) {}
   }
-  function strip(w, at) {
+  function strip(w, at) {   /* a machine the crew beat while he stood (q.how 'fight'): its scrap is the fight's loot; never one that fell with him (BOSSES SEVEN) */
     var r = machineRow(w.n), G = r.machines, n = G.tape | 0 || 4, got = 0;
     w.q.stripped = day(); save();
     try { var K = 'bohemia.supplies.v1', s = JSON.parse(root.localStorage.getItem(K) || 'null') || {}; s.tape = (s.tape | 0) + n; root.localStorage.setItem(K, JSON.stringify(s)); got = n; } catch (e) {}
@@ -1148,13 +922,6 @@
       if (cheb(D.at[0], D.at[1], x, y) <= D.radius && !nearTown(x, y, 1)) return Math.max(1, (r && r.dark.sight) | 0 || 1); }
     return 0;
   }
-  /* once he is down, his drums are fires of yours: the blocks round each are lit at night */
-  function warmAt(x, y) {
-    if (!S || !S.dark) return false; var V = verbRow('burn'), lb = (V && V.verb.light_blocks) || 2;
-    for (var k in S.dark) { var D = S.dark[k]; if (!D || !D.drums || !darkDown(k, D)) continue;
-      for (var i = 0; i < D.drums.length; i++) if (cheb(D.drums[i].x, D.drums[i].y, x, y) <= lb) return true; }
-    return false;
-  }
   function darkTick() {
     if (!DATA || !S || bench() || !N()) return;
     var h = hs(); if (!h) return;
@@ -1185,7 +952,7 @@
     var D = S.dark[r.n]; if (!D) D = S.dark[r.n] = { at: null, radius: G.radius | 0 || 5, drums: [], fell: null, told: null, made: day(), draft: true };
     if (D.fell != null) return D;
     D.fell = day();
-    var n = D.drums.length, V = verbRow('burn'), o = { n: n, drums: n + (n === 1 ? ' drum' : ' drums'), light: (V && V.verb.light_blocks) || 2, where: D.at ? whereWord(D.at[0], D.at[1]) : 'that block' };
+    var n = D.drums.length, o = { n: n, drums: n + (n === 1 ? ' drum' : ' drums'), where: D.at ? whereWord(D.at[0], D.at[1]) : 'that block' };   /* BOSSES SEVEN: the drums warm the neighbours; no night sight for the crew */
     o.DRUMS = o.drums.toUpperCase();
     if (G.feed && n) feed(G.feed.who, fill(G.feed.txt, o), 'world');
     D.said = n ? fill(G.card, o) : (G.card_none || null);
@@ -1241,7 +1008,7 @@
      walk out and it is gone. Not a wall, not a toll, not a fight, not the night: the map itself. WHEN HE FALLS his map is copied: his
      side comes out of the fog for good, the signs go back up (painted), and his chain lines run out from his door to every town in
      the valley (the map's own route to each, out of the fog, a town at a time so no frame waits). Kept after a reload. */
-  var HOLE_LAST = null, LINES_T = 0;
+  var HOLE_LAST = null;
   function holeRow(n) { var r = row(n); return r && r.hole ? r : null; }
   function holeDown(k, H) { var h = hs(); return H.fell != null || !!(h && h.boss.fallen[k]); }
   function makeHole(r, at, from) {
@@ -1296,31 +1063,9 @@
       LAST.holeTold = { n: k, at: me.slice(), forgot: n, t: Date.now() }; root.__BOSS_HOLE_TOLD = LAST.holeTold;
     }
   }
-  /* his side comes out of the fog when the kill's tape tracks in (the wipe), or at once with no beat (a reload, a fall off the map) */
-  function holeLift() {
+  function holeLift() {   /* BOSSES SEVEN 12/12: a save from before keeps nothing owed (no fog lifted, no lines) */
     if (!S || !S.hole) return;
-    for (var k in S.hole) { var H = S.hole[k]; if (!H || !H.lift || !H.at) continue;
-      if (beatOwed(k)) continue;   /* the fall's camera has not played yet: his side lifts on its tape */
-      try { if (!FOG.ready) continue; } catch (e) { continue; }
-      H.lift = false;
-      for (var dy = -H.radius; dy <= H.radius; dy++) for (var dx = -H.radius; dx <= H.radius; dx++) { var x = H.at[0] + dx, y = H.at[1] + dy; if (inHole(H, x, y)) { try { fogReveal(x, y, 1.0); } catch (e) {} } }
-      save(); try { fogSave(); } catch (e) {}
-      if (!LINES_T && H.lines && H.lines.towns.length) { var kk = k; LINES_T = setTimeout(function () { try { holeLines(kk); } catch (e) { LINES_T = 0; } }, 400); }
-      LAST.holeLift = { n: k, at: Date.now() };
-    }
-  }
-  /* his chain lines: the map's own route from his door to every town, out of the fog, one town a step (no frame waits on twenty routes) */
-  function holeLines(k) {
-    var H = S.hole && S.hole[k]; if (!H || !H.lines || H.lines.done >= H.lines.towns.length) { LINES_T = 0; return; }
-    var t = H.lines.towns[H.lines.done], d = null; try { d = townDoor(t[1], t[2]); } catch (e) {}
-    var p = null; if (d) { try { p = cityRoute(H.at[0], H.at[1], d[0], d[1]); } catch (e) { p = null; } }
-    var got = 0, path = H.lines.path || (H.lines.path = []);
-    (p || []).forEach(function (q) { var was = seen(q[0], q[1]); try { fogReveal(q[0], q[1], 1.2); } catch (e) {} if (!was && seen(q[0], q[1])) got++; path.push(q[0], q[1]); });
-    if (d) { try { fogReveal(d[0], d[1], 1.6); } catch (e) {} H.lines.doors = (H.lines.doors || []).concat([d[0], d[1]]); }   /* the line ends at the town itself (measured 11/10: the route stops beside a door) */
-    H.lines.done++; H.lines.blocks = (H.lines.blocks | 0) + got; if (p) H.lines.drawn = (H.lines.drawn | 0) + 1;
-    save();
-    if (H.lines.done >= H.lines.towns.length) { try { fogSave(); } catch (e) {} LINES_T = 0; LAST.lines = JSON.parse(JSON.stringify(H.lines)); root.__BOSS_LINES = LAST.lines; try { render(); } catch (e) {} return; }
-    LINES_T = setTimeout(function () { try { holeLines(k); } catch (e) { LAST.err = String(e && e.message || e); LINES_T = 0; } }, 90);
+    for (var k in S.hole) { var H = S.hole[k]; if (H && (H.lift || H.lines)) { H.lift = false; H.lines = null; save(); } }
   }
   function holeFell(r, h) {
     var G = r.hole; if (!G || !S) return null;
@@ -1328,14 +1073,10 @@
     var H = S.hole[r.n]; if (!H) H = S.hole[r.n] = { at: null, radius: G.radius | 0 || 5, posts: [], forgot: 0, fell: null, told: null, lines: null, made: day(), draft: true };
     if (H.fell != null) return H;
     H.fell = day();
-    var got = 0;   /* how much of his side comes back (counted now, lifted on the kill's tape: holeLift) */
-    if (H.at) for (var dy = -H.radius; dy <= H.radius; dy++) for (var dx = -H.radius; dx <= H.radius; dx++) { var x = H.at[0] + dx, y = H.at[1] + dy; if (inHole(H, x, y) && !seen(x, y)) got++; }
-    H.lift = true;
-    var bs = bases(), towns = [];
-    for (var tn in bs) { var b = bs[tn]; if (b) towns.push([tn, b.x | 0, b.y | 0]); }
-    if (H.at) towns.sort(function (a, b) { return cheb(a[1], a[2], H.at[0], H.at[1]) - cheb(b[1], b[2], H.at[0], H.at[1]) || (a[0] < b[0] ? -1 : 1); });
-    H.lines = { towns: H.at ? towns : [], done: 0, blocks: 0, drawn: 0 }; H.back = got;
-    var n = H.lines.towns.length, o = { n: n, towns: n + (n === 1 ? ' town' : ' towns'), blocks: got, where: H.at ? whereWord(H.at[0], H.at[1]) : 'that block' };
+    /* BOSSES SEVEN 12/12 (rule 568(b)): his forgetting ends, and that is all the map gets; his map hangs on your lookout's wall
+       ((36) AT HIS PLACE), so no fog is lifted and no lines run out to the towns */
+    H.lift = false; H.lines = null; H.back = 0;
+    var n = 0, o = { n: n, towns: '', blocks: 0, where: H.at ? whereWord(H.at[0], H.at[1]) : 'that block' };
     o.TOWNS = o.towns.toUpperCase();
     if (G.feed && H.at) feed(G.feed.who, fill(G.feed.txt, o), 'world');
     H.said = H.at ? fill(G.card, o) : (G.card_none || null);
@@ -1347,8 +1088,7 @@
   function holeCatchUp() {
     if (!DATA || !S || !S.hole) return; var h = hs(); if (!h) return;
     for (var k in S.hole) { var H = S.hole[k]; if (!H) continue;
-      if (H.fell == null && h.boss.fallen[k]) { var r = holeRow(k); if (r) { try { if (FOG.ready) holeFell(r, h); } catch (e) {} } }
-      else if (H.fell != null && !H.lift && H.lines && H.lines.done < H.lines.towns.length && !LINES_T) { try { if (FOG.ready) LINES_T = setTimeout(function () { try { holeLines(k); } catch (e) { LINES_T = 0; } }, 400); } catch (e) {} } }   /* a reload in the middle of his lines goes on drawing them */
+      if (H.fell == null && h.boss.fallen[k]) { var r = holeRow(k); if (r) { try { if (FOG.ready) holeFell(r, h); } catch (e) {} } } }   /* a reload in the middle of his lines goes on drawing them */
   }
   function postKey(r, down) { return (r.hole.pic || 'signpost') + (down ? '_after' : '_before'); }
   /* the hole itself, so it reads at a glance (measured 11/10 on the VOTE card: under the map's own faint fog his forgotten side looked
@@ -1405,7 +1145,7 @@
   function riggersRow(n) { var r = row(n); return r && r.riggers ? r : null; }
   function riggersDown(k, Q) { var h = hs(); return Q.fell != null || !!(h && h.boss.fallen[k]); }
   function makeRiggers(r, at, from) {
-    var G = r.riggers, V = verbRow('climb'), K = (V && V.verb.tower_districts) || [];
+    var G = r.riggers, K = G.tower_districts || [];   /* BOSSES SEVEN: the towers' kinds live in his riggers' row (the verb is no map spot now) */
     var home = spots(at, 1, 2, 1, from, 0x1b873593)[0] || { x: at[0], y: at[1] };
     var all = spots(at, Math.max(1, G.near | 0 || 2), Math.max(2, G.far | 0 || 5), 12, from, 0x7feb352d);
     var foot = all.filter(function (q) { return !!nearKind(q.x, q.y, K); }), kept = [];
@@ -1428,6 +1168,15 @@
     LAST.movedIn = (LAST.movedIn || []).concat([{ n: r.n, name: q.name, waiting: !!res.waiting, at: at ? at.slice() : null, t: Date.now() }]).slice(-8); root.__BOSS_MOVED_IN = LAST.movedIn;
     return res;
   }
+  /* BOSSES SEVEN 12/12 (rule 568(b)): every person he kept goes to his place at once (HOME BASE's seam); how many still wait for one */
+  function keptHome(r, Q) {
+    var waits = 0, G = r.riggers || {};
+    (Q.kept || []).forEach(function (q) { if (q.asked != null) { if (q.waiting) waits++; return; }
+      q.asked = day(); var res = moveIn(r, q, Q.at), home = !!(res && !res.waiting); if (!home) waits++; save();
+      if (home && G.feed_home) feed(G.feed_home.who, fill(G.feed_home.txt, { name: q.name, where: 'his tower' }), 'mine');
+      LAST.cameDown = (LAST.cameDown || []).concat([{ n: r.n, name: q.name, home: home, waiting: !!(res && res.waiting), t: Date.now() }]).slice(-8); root.__BOSS_CAME_DOWN = LAST.cameDown; });
+    return waits;
+  }
   function riggersTick() {
     if (!DATA || !S || bench() || !N()) return;
     var h = hs(); if (!h) return;
@@ -1448,15 +1197,9 @@
     for (var k in S.riggers) {
       var Q = S.riggers[k], r = riggersRow(k); if (!Q || !r || !Q.at) continue;
       var G = r.riggers;
-      if (riggersDown(k, Q)) {   /* after: the people he kept, at the foot of his towers */
+      if (riggersDown(k, Q)) {   /* after: BOSSES SEVEN 12/12 (rule 568(b)) the people he kept walked home by themselves at his fall (keptHome) */
         try { var hrec = root.BohemiaHomeMap && BohemiaHomeMap.rec && BohemiaHomeMap.rec(); if (hrec && hrec.planted) Q.kept.forEach(function (q) { if (q.waiting && (hrec.residents || []).some(function (p) { return p.name === q.name; })) { q.waiting = false; save(); } }); } catch (e) {}   /* planting placed her */
-        Q.kept.forEach(function (q) { if (q.x !== me[0] || q.y !== me[1] || q.asked != null) return;
-          q.asked = day(); save();
-          var res = moveIn(r, q, me), home = !!(res && !res.waiting), o = { name: q.name, where: whereWord(me[0], me[1]) };
-          RISES.push({ x: me[0], y: me[1], t0: performance.now(), txt: fill(home ? (G.rise_home || '+1 AT YOUR PLACE') : (G.rise_wait || '{name} WAITS FOR YOUR PLACE'), o).toUpperCase(), col: '#e6c46a' }); tick();
-          if (home && G.feed_home) feed(G.feed_home.who, fill(G.feed_home.txt, o), 'mine');
-          if (!home && G.say_wait) say(fill(G.say_wait, o));
-          LAST.cameDown = (LAST.cameDown || []).concat([{ n: k, name: q.name, home: home, waiting: !!(res && res.waiting), at: me.slice(), t: Date.now() }]).slice(-8); root.__BOSS_CAME_DOWN = LAST.cameDown; });
+        keptHome(r, Q);   /* a save from before: anybody still at the foot of his towers goes home now */
         continue;
       }
       var P = Q.party;
@@ -1512,7 +1255,8 @@
     var n = Q.kept.length, o = { n: n, kept: n + (n === 1 ? ' person' : ' people'), where: Q.at ? whereWord(Q.at[0], Q.at[1]) : 'that block' };
     o.KEPT = o.kept.toUpperCase();
     if (G.feed && n) feed(G.feed.who, fill(G.feed.txt, o), 'world');
-    Q.said = n ? fill(G.card, o) : (G.card_none || null);
+    var waits = keptHome(r, Q);   /* BOSSES SEVEN 12/12 (rule 568(b)): they go to his place now, no walk onto them on the map */
+    Q.said = n ? fill(waits ? (G.card_wait || G.card) : G.card, o) : (G.card_none || null);
     save();
     LAST.riggersFell = { n: r.n, kept: n, said: Q.said, at: Date.now() };
     try { root.dispatchEvent(new CustomEvent('bohemia:boss-riggers', { detail: { n: r.n, kept: n } })); } catch (e) {}
@@ -1699,10 +1443,6 @@
     C.gates.forEach(function (q) { var bb = rectOf(gateKey(r, true), q.x, q.y, ox, oy, 0.95, 0); if (!bb) return; wipe(x, gateKey(r, false, nt), gateKey(r, true), bb, beat, u, alpha); c++; });
     return c;
   }
-  /* (PICK) a door is picked once: the block beside it is marked, and so is every block beside the same locked block */
-  function doorOf(x, y) { var V = verbRow('pick'); if (!V) return null; var K = V.verb.lock_districts || [];
-    for (var a = -1; a <= 1; a++) for (var b = -1; b <= 1; b++) { var d = dist(x + a, y + b); if (d && K.indexOf(d) >= 0) return [x + a, y + b]; } return null; }
-  function picked(x, y) { if (!S) return false; var t = doorOf(x, y); return S.marks.some(function (m) { return m.k === 'pick' && ((m.x === x && m.y === y) || (t && m.tx === t[0] && m.ty === t[1])); }); }
 
   /* ---------- (16) HIS MINES (BOSSES 11/11, the coordinator's round 'the next three from the ladder', rule 441; ask lines 167, 522;
      records/BOHEMIA_BOSSES_SEVEN_TO_NINE_11_11_26.md). THE CHARGE, the ladder's 8th (who still has anything that goes off). WHILE HE STANDS
@@ -1842,23 +1582,6 @@
   }
   /* (BLOW) a hole for good: a wall block between where he stands and a street on its far side, never a town's, never water, the
      freeway or a mountain, only where the walk through it is at least 'min_saved' blocks shorter than the way round */
-  var BLOWN = null, WALL_CACHE = { k: null, v: null };
-  function blownAt(x, y) { if (!S || !S.blown || !S.blown.length) return false; if (!BLOWN || BLOWN._s !== S || BLOWN._n !== S.blown.length) { BLOWN = { _s: S, _n: S.blown.length }; S.blown.forEach(function (b) { BLOWN[b.y * 4096 + b.x] = 1; }); } return !!BLOWN[y * 4096 + x]; }
-  function rawWalk(x, y) { try { return RAW_WALK ? !!RAW_WALK(x, y) : walk(x, y); } catch (e) { return false; } }
-  function wallBeside(x, y) {
-    var V = verbRow('blow'), n = N(); if (!V || !n) return null;
-    var key = x + ',' + y + ',' + ((S && S.blown) || []).length + ',' + day(); if (WALL_CACHE.k === key) return WALL_CACHE.v;
-    var best = null, minS = (V.verb.min_saved | 0) || 3;
-    [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
-      var wx = x + d[0], wy = y + d[1], fx = x + 2 * d[0], fy = y + 2 * d[1];
-      if (wx < 1 || wy < 1 || wx >= n - 1 || wy >= n - 1 || rawWalk(wx, wy) || blownAt(wx, wy) || !walk(fx, fy) || nearTown(wx, wy, 2)) return;
-      var dk = dist(wx, wy); if (!dk || /lake|water|reservoir|basin|freeway|interchange|exits|mountain|dam/.test(dk)) return;
-      var p = null; try { p = cityRoute(x, y, fx, fy); } catch (e) { p = null; }
-      var saved = (p ? p.length - 1 : 60) - 2; if (saved < minS) return;
-      if (!best || saved > best.saved) best = { x: wx, y: wy, saved: saved, far: [fx, fy] };
-    });
-    WALL_CACHE = { k: key, v: best }; return best;
-  }
 
   /* ---------- (17) HIS NAILS (BOSSES 11/11, the coordinator's round 'the next three from the ladder', rule 441; ask lines 167, 522;
      records/BOHEMIA_BOSSES_SEVEN_TO_NINE_11_11_26.md). THE MACHINIST, the ladder's 9th (the pipe, the cap and the nail). WHILE HE STANDS
@@ -1868,7 +1591,7 @@
      not a toll, not the dark, not a hunt, not a mine: TIME is what he takes. WHEN HE FALLS his men sweep them up and the same streets are
      his carts' road, swept and graded: 'fast' times the minutes, faster than plain ground for good (Battle Brothers: a road is faster
      than the land round it), and WORLD TWO opens THE PIPE SHOP. Kept after a reload; WORLD TWO's fallen flag is the truth. */
-  var NAIL = null, NAIL_N = 0, NAIL_DIRTY = true, NAIL_SLOW = 3, NAIL_FAST = 0.6, RAW_STEP = null;
+  var NAIL = null, NAIL_N = 0, NAIL_DIRTY = true, NAIL_SLOW = 3, RAW_STEP = null;
   function nailsRow(n) { var r = row(n); return r && r.nails ? r : null; }
   function nailsDown(k, Q) { var h = hs(); return Q.fell != null || !!(h && h.boss.fallen[k]); }
   function makeNails(r, at, from) {
@@ -1883,8 +1606,8 @@
   }
   function nailGrid() {
     NAIL_DIRTY = false; var n = N(); NAIL = null; NAIL_N = n; if (!S || !S.nails || !n || bench()) return;
-    for (var k in S.nails) { var Q = S.nails[k], r = nailsRow(k); if (!Q || !Q.blocks) continue; var v = nailsDown(k, Q) ? 2 : 1;
-      if (r) { NAIL_SLOW = +r.nails.slow || 3; NAIL_FAST = +r.nails.fast || 0.6; }
+    for (var k in S.nails) { var Q = S.nails[k], r = nailsRow(k); if (!Q || !Q.blocks) continue; if (nailsDown(k, Q)) continue;   /* BOSSES SEVEN 12/12 (rule 568(b)): swept, his streets are plain road, never a faster one */
+      var v = 1; if (r) NAIL_SLOW = +r.nails.slow || 3;
       Q.blocks.forEach(function (b) { if (b.x >= 0 && b.y >= 0 && b.x < n && b.y < n) { NAIL = NAIL || new Uint8Array(n * n); NAIL[b.y * n + b.x] = v; } }); }
   }
   function nailAt(x, y) { return (NAIL && x >= 0 && y >= 0 && x < NAIL_N && y < NAIL_N) ? NAIL[y * NAIL_N + x] : 0; }
@@ -1952,10 +1675,8 @@
     Q.blocks.forEach(function (q) { var bb = rectOf(nailKey(r, true), q.x, q.y, ox, oy, 0.95, 0); if (!bb) return; wipe(x, nailKey(r, false), nailKey(r, true), bb, beat, u, alpha); c++; });
     return c;
   }
-  /* (WELD) a pipe gun into the company's bag, once a day, next to scrap (an industrial block, a storage yard, a boneyard, a dump) */
-  /* (FIX) the man hurting worst (the fresh wound with the most days left, never the main man's own call): his wound is closed */
-  function worstWound() { var C = root.BohemiaCondition; if (!C || !C.get) return null; var s = C.get(), best = null, bk = null;
-    for (var k in s.men) { var m = s.men[k]; if (!m || !m.wound || !(m.wound.left > 0)) continue; if (!best || m.wound.left > best.wound.left) { best = m; bk = k; } } return best ? { m: best, k: bk, s: s } : null; }
+  /* (WELD, PRESS) BOSSES SEVEN: made at his place every few days, into the company's bag ((36) homeMade) */
+  /* (FIX) BOSSES SEVEN: resting at his place, the worst fresh wound in the crew is closed, once a day ((36) homeRest) */
   function fixTooth() { var C = root.BohemiaCondition; if (!C || !C.cure) return { name: null };   /* CAMP EIGHT: through the one door */
     var r = C.cure({ worst: true }); return { name: r.name, days: r.days, noMeds: r.noMeds }; }
   function bagRoom() { var cap = 36; try { var P = root.parent && root.parent !== root ? root.parent : root; if (P.BohemiaCamp && P.BohemiaCamp.stashSlots) cap = P.BohemiaCamp.stashSlots() || cap; else if (root.BohemiaCamp && root.BohemiaCamp.stashSlots) cap = root.BohemiaCamp.stashSlots() || cap; } catch (e) {}
@@ -2112,11 +1833,11 @@
     if (Q.fell != null) return Q;
     Q.fell = day();
     var back = Q.took | 0;
-    if (Q.refund == null) { Q.refund = back; try { if (back > 0) BohemiaPurse.credit(purseGet(), 'electricity', back, 'THE TOOTH\'s box, paid back', 'boss-refund:' + r.n, day()); } catch (e) { Q.refund = 0; } }
+    if (Q.refund == null) { Q.refund = back; if (back > 0) { Q.home = homeOrPurse('boss-refund:' + r.n, r.n, 'HIS BOX, PAID BACK', back, 'THE TOOTH\'s box, paid back'); if (Q.home == null) Q.refund = 0; } }   /* BOSSES SEVEN (rule 568(b)): at his gate when he has a place */
     var o = { towns: Q.towns.length + (Q.towns.length === 1 ? ' town' : ' towns'), back: Q.refund | 0, where: Q.at ? whereWord(Q.at[0], Q.at[1]) : 'that block' };
     o.TOWNS = o.towns.toUpperCase();
     if (G.feed) feed(G.feed.who, fill(G.feed.txt, o), 'world');
-    Q.said = Q.towns.length ? fill(o.back ? G.card : (G.card_free || G.card), o) : (G.card_none || null);
+    Q.said = Q.towns.length ? fill(o.back ? (Q.home ? (G.card_home || G.card) : G.card) : (G.card_free || G.card), o) : (G.card_none || null);
     save();
     LAST.toothFell = { n: r.n, back: Q.refund, said: Q.said, at: Date.now() };
     return Q;
@@ -2217,16 +1938,6 @@
     var Q = S && S.lens && BEAT && S.lens[BEAT.n], r = BEAT && lensRow(BEAT.n); if (!Q || !r) return 0;
     var c = 0; (Q.charts || []).forEach(function (q) { var bb = rectOf(lensKey(r, true), q.x, q.y, ox, oy, 0.95, 0); if (!bb) return; wipe(x, lensKey(r, false), lensKey(r, true), bb, beat, u, alpha); c++; });
     return c;
-  }
-  /* (LOOK FAR) his spyglass: from where the crew stands, down each of the four streets 'reach' blocks, the fog lifts */
-  function lookFar(x, y, reach) {
-    var n = 0;
-    try { [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var miss = 0;
-        for (var k = 1; k <= reach; k++) { var px = x + d[0] * k, py = y + d[1] * k; if (!walk(px, py)) { if (++miss > 1) break; continue; } miss = 0;
-          for (var a = -1; a <= 1; a++) { var qx = px + (d[1] ? a : 0), qy = py + (d[0] ? a : 0); if (!seen(qx, qy)) { try { fogReveal(qx, qy, 0.6); } catch (e) {} if (seen(qx, qy)) n++; } } } });
-      try { if (typeof fogSave === 'function') fogSave(); } catch (e) {}
-    } catch (e) { LAST.err = String(e && e.message || e); }
-    return { blocks: n };
   }
 
   /* ---------- (21) HIS LINE (BOSSES 11/17, the coordinator's round 'BOSSES full sweep', rules 441, 453, 454(a); ask lines 167, 522, 571;
@@ -2548,29 +2259,28 @@
      wherever the crew has seen:
      THE WARD (the last clinic, and what is left in it). WHILE HE STANDS nothing heals in his reach: the hours there give no blood back
        (the condition's own elapse, its blood rates held at nothing while it runs, so its bar, its camp and its sums all read the truth);
-       his tape and his black cross on its posts where his reach ends. WHEN HE FALLS his clinic's lights are on: in the same blocks the
-       blood comes back 'after_mult' times as fast.
+       his tape and his black cross on its posts where his reach ends. WHEN HE FALLS his clinic's lights are on for everybody (BOSSES
+       SEVEN 12/12, rule 568(b): no heal zone for the crew on the map; THE NURSE lives at your place, (36)).
      THE CISTERN (every roof worth catching rain off). WHILE HE STANDS his men take water off the crew in his reach: 'take' FOOD (food
        and water are one count, rule 209) every 'every_mins' of the clock there; his tanks up on their stands, chained, his man by each.
-       WHEN HE FALLS each tank's tap is open: a stop on its block gives 'give' FOOD, once a day a tank.
+       WHEN HE FALLS each tank's tap is open to everybody (BOSSES SEVEN: no stop gives food; THE KEEPER catches the rain at your place).
      THE SMITH (the last forge that still lights). WHILE HE STANDS nothing is mended in his reach: the hours there mend no armour and
        spend no tape (the same elapse, its mending rate held at nothing); his anvils chained under his scrap. WHEN HE FALLS each anvil
-       is anybody's: a stop on its block mends the company's armour whole, once a day an anvil, no tape.
+       is anybody's (BOSSES SEVEN: no stop mends; THE APPRENTICE mends your armour at your place).
      Battle Brothers: a location's owners hold what is round it (its resources) until it is taken. */
   /* BOSSES 11/29: (29) HIS FAIRWAYS. THE SOIL, the ladder's 20th and act two's first (the golf courses, irrigation already in the ground).
      WHILE HE STANDS his greens are fenced, his flag up and his sprinklers running on grass nobody eats; the first time a day the crew is
-     in his reach the number says whose ground. WHEN HE FALLS each fairway is a strip-field: a stop on its block picks 'give' FOOD, once
-     a day a field (the tanks' own way). His SOW and YOUR FIELDS at your place are his verb's (home_base.json unlocks, rule 497). */
+     in his reach the number says whose ground. WHEN HE FALLS each fairway is everybody's strip-field
+     (BOSSES SEVEN: no stop picks food; THE GREENKEEPER works the rows at your place). YOUR FIELDS at your place are his (rule 497). */
   /* BOSSES TWO 12/4: (30) HIS SEED BEDS. THE SEED, the ladder's 21st (what was saved from before). WHILE HE STANDS his beds round the
      library are fenced, his envelopes staked at the row ends; the first time a day in his reach the number says HIS SEED. WHEN HE FALLS
-     each bed is anybody's: a stop on its block picks 'give' FOOD, once a day a bed (the fairways' own way). His SEED (the plots you
-     plant, (31) below) and THE SEED STORE at your place are his verb's (home_base.json unlocks, rule 497). */
+     each bed is anybody's (BOSSES SEVEN: no stop picks food, no plot on the map; THE LIBRARIAN keeps the seed at your place). THE SEED
+     STORE at your place is his (home_base.json unlocks, rule 497). */
   /* BOSSES THREE 12/5: (32) HIS FEED TANKS. THE VAT, the ladder's 22nd (the surviving bioreactors). WHILE HE STANDS his stainless tank
      trailers round the hall are chained, his stencil on each, the culture lit in their sight glasses; the first time a day in his reach the
-     number says HIS PROTEIN. WHEN HE FALLS each tank's tap is anybody's: a stop on its block picks 'give' FOOD, once a day a tank (the
-     fairways' own way, at volume: three to a bed's two). His CULTURE ((33) below) and THE VAT at your place are his verb's (rule 497). */
+     number says HIS PROTEIN. WHEN HE FALLS each tank's tap is anybody's (BOSSES SEVEN: no
+     stop picks food; THE TECH keeps the culture going at your place). THE VAT at your place is his (rule 497). */
   var REACH = ['ward', 'tanks', 'anvils', 'fairways', 'beds', 'vats', 'reefers'], REACH_SALT = { ward: 0x3c6ef372, tanks: 0x5be0cd19, anvils: 0x1f83d9ab, fairways: 0x9b05688c, beds: 0x510e527f, vats: 0x6a09e667, reefers: 0x1b873593 };
-  var REACH_FOOD = { tanks: '#7fb2e0', fairways: '#9fc46a', beds: '#b8c46a', vats: '#d8a49c', reefers: '#cfe3f0' };   /* the kinds whose held marks give FOOD after his fall, and the colour it rises in */
   function reachRow(n, k) { var r = row(n); return r && r[k] ? r : null; }
   function reachDown(n, Q) { var h = hs(); return Q.fell != null || !!(h && h.boss.fallen[n]); }
   function reachR(G) { return Math.max(3, G.radius | 0 || 6); }
@@ -2601,7 +2311,6 @@
       });
     });
     wrapElapse();
-    plotsTick();   /* (31) your plots pay once a day */
     var me = here(); if (!me || inTown() || fightUp()) return;
     try { if (MEET && MEET.up) return; } catch (e) {}
     var dirty = false, now = clockMins(), d = day();
@@ -2625,15 +2334,8 @@
           }
           continue;
         }
-        if (down && (REACH_FOOD[k] || k === 'anvils')) {   /* what he held is anybody's: a stop on its block, once a day each */
-          Q.marks.forEach(function (m) {
-            if (m.used === d || cheb(m.at[0], m.at[1], me[0], me[1]) > 0) return;
-            var got = REACH_FOOD[k] ? supply('food', G.give | 0 || 1) : mendAll();
-            m.used = d; dirty = true; if (!got) return;
-            RISES.push({ x: me[0], y: me[1], t0: performance.now(), txt: fill(G.rise_after || '+{n}', { n: got }), col: REACH_FOOD[k] || '#cfc6b0' }); tick();
-            LAST.reachUsed = { k: k, n: n, at: me.slice(), got: got, t: Date.now() }; root.__BOSS_REACH_USED = LAST.reachUsed;
-          });
-        }
+        /* BOSSES SEVEN 12/12 (rule 568(b)): after his fall a stop on his tanks, fields, beds, feed tanks, reefers or anvils gives nothing:
+           what he held is the world's again, and his keeper, greenkeeper, librarian, tech, engineer and apprentice help at your place (36) */
       }
     });
     if (dirty) save();
@@ -2657,7 +2359,7 @@
       for (var n in (S[k] || {})) { var Q = S[k][n], r = reachRow(n, k); if (!Q || !r || !Q.at) continue;
         if (cheb(me[0], me[1], Q.at[0], Q.at[1]) > reachR(r[k])) continue;
         var down = reachDown(n, Q); out = out || {};
-        if (k === 'ward') { if (!down) out.blood = 0; else if (out.blood !== 0) out.blood = Math.max(out.blood || 1, +r[k].after_mult || 2); out.ward = n; }
+        if (k === 'ward') { if (down) continue; out.blood = 0; out.ward = n; }   /* BOSSES SEVEN: no heal zone after him (his nurse lives at your place) */
         if (k === 'anvils' && !down) { out.armour = 0; out.smith = n; } }
     });
     return out && (out.blood != null || out.armour != null) ? out : null;
@@ -2668,6 +2370,8 @@
     ELAPSE_RAW = C.elapse; C.__bossReach = true;
     C.elapse = function (hours, ctx) {
       var hold = null; try { hold = reachHolds(); } catch (e) { hold = null; }
+      var hb = 1; try { hb = homeBlood(); } catch (e) { hb = 1; }   /* (36) BOSSES SEVEN: his kitchen at his place */
+      if (hb > 1 && (!hold || hold.blood == null)) { hold = hold || {}; hold.blood = hb; hold.home = true; }
       if (!hold) return ELAPSE_RAW.apply(this, arguments);
       var R = C.RATE, ks = ['hp_per_hour_march', 'hp_per_hour_camp', 'cook_hp_per_hour', 'armour_per_hour'], keep = {}, out = null;
       ks.forEach(function (k) { keep[k] = R[k]; });
@@ -2717,52 +2421,23 @@
     });
     return c;
   }
-  /* ---------- (31) YOUR PLOTS (BOSSES TWO 12/4). THE SEED's verb, the ladder's best: 'save seed, so a harvest repeats without you finding
-     one'. Each SEED is a plot on its own block (the verb's mark, drawn as its row's place_after: sprouts), kept for good. Every day the
-     map's clock turns, every plot puts its 'give' FOOD in the wagon wherever the company stands, with no stop and no tap; a company that
-     was in a town or a fight is paid when it is back on the map, up to 'catch_up_days' days. Battle Brothers keeps food in the wagon and
-     sells grain from the farms round a town (its provisions); here the farm is yours, and it is never bought. */
-  function plotsN() { return S && S.marks ? S.marks.filter(function (m) { return m.k === 'seed'; }).length : 0; }
-  function plotsTick() {
-    if (!S || !S.verbs || !S.verbs.seed || !S.plots) return null;
-    var n = plotsN(), d = day(); if (!n) return null;
-    if (S.plots.paid == null || S.plots.paid > d) { S.plots.paid = d; save(); return null; }
-    if (d <= S.plots.paid) return null;
-    var me = here(); if (!me || inTown() || fightUp()) return null;
-    try { if (MEET && MEET.up) return null; } catch (e) { return null; }
-    var V = verbRow('seed').verb, D = V.daily || {}, days = Math.min(d - S.plots.paid, Math.max(1, D.catch_up_days | 0 || 3));
-    var got = supply('food', n * (V.give | 0 || 1) * days);
-    S.plots.paid = d; S.plots.got = (S.plots.got | 0) + got; save();
-    if (got) { RISES.push({ x: me[0], y: me[1], t0: performance.now(), txt: fill(D.rise || '+{n} FOOD', { n: got, plots: n }), col: '#b8c46a' }); tick(); }
-    LAST.plotsPaid = { day: d, plots: n, days: days, got: got, at: me.slice(), t: Date.now() }; root.__BOSS_PLOTS_PAID = LAST.plotsPaid;
-    return LAST.plotsPaid;
-  }
+  /* BOSSES SEVEN 12/12 (rule 568(b)): THE SEED's plots on map blocks are gone with his verb; his librarian keeps the seed at your place */
   /* ---------- (33) CULTURE (BOSSES THREE 12/5). THE VAT's verb, the ladder's best: 'culture protein at volume: it feeds a city, and real
      meat becomes a luxury'. At your place (or his hall), once a day: 'cost' batteries of power go into the vat (the purse's own debit, the
      way THE BARBER's bleach is paid) and 'food' FOOD comes out into the wagon. At volume: four food a battery, where the stall sells one
      for two (stall_prices.json). With fewer than 'cost' batteries the band says NO POWER and nothing is taken (a batch dies with the
      power, rule 388's floor). Battle Brothers buys its food on a town's stall, meat the dearest of it, and only where a pig farm or a
      hunting lodge is round the town; here the meat is grown, on power, at your own place. */
-  function cultureBatch(V) {
-    var cost = V.cost | 0, paid = 0; if (cost < 1) return { food: 0, paid: 0 };   /* the price lives in the row alone (no typed copy for the battery table to chase) */
-    try { var p0 = BohemiaPurse.debit(purseGet(), 'electricity', cost, 'a batch in the vat', 'boss-verb:culture:' + day(), day()); paid = (p0 && p0.applied === false) ? 0 : cost; } catch (e) { paid = 0; }
-    if (!paid) return { food: 0, paid: 0 };
-    var food = supply('food', V.food | 0);
-    LAST.culture = { day: day(), paid: paid, food: food, t: Date.now() }; root.__BOSS_CULTURE = LAST.culture;
-    return { food: food, paid: paid };
-  }
   /* ---------- (35) CHILL (BOSSES FOUR 12/6). THE COLD's verb, the ladder's 23rd: 'chill meat, medicine and culture, which no granary can
      hold'. At your place (or his ice house), once a day: 'cost' batteries of power into the compressor (the purse's own debit) and every
      cut of meat in the stash goes back on ice ('hours' more to keep, never past 'keep_max_h': WORLD 27's cuts turn in a day,
      slices/bohemia_carcass.js chill). Battle Brothers' provisions spoil by the day and nothing in it keeps them; here the cold is a power
      you own. With fewer than 'cost' batteries the band says NO POWER, with no meat NOTHING TO KEEP, and nothing is taken. */
-  function chillAll(V) {
-    var cost = V.cost | 0, paid = 0, C = root.BohemiaCarcass; if (cost < 1 || !C || !C.chill) return { cuts: 0, paid: 0, hours: 0 };   /* the price lives in the row alone */
-    try { var p0 = BohemiaPurse.debit(purseGet(), 'electricity', cost, 'the compressor', 'boss-verb:chill:' + day(), day()); paid = (p0 && p0.applied === false) ? 0 : cost; } catch (e) { paid = 0; }
-    if (!paid) return { cuts: 0, paid: 0, hours: 0 };
-    var cuts = C.chill((V.hours | 0) * 60, (V.keep_max_h | 0) * 60);
-    LAST.chill = { day: day(), paid: paid, cuts: cuts, hours: V.hours | 0, t: Date.now() }; root.__BOSS_CHILL = LAST.chill;
-    return { cuts: cuts, paid: paid, hours: V.hours | 0 };
+  function chillAll(V) {   /* BOSSES SEVEN: at your place, the engineer's compressor (home.rest.chill: hours, cap); his own power, no price */
+    var C = root.BohemiaCarcass; if (!V || !(V.hours > 0) || !C || !C.chill) return { cuts: 0, hours: 0 };
+    var cuts = C.chill((V.hours | 0) * 60, (V.cap | 0 || V.hours | 0) * 60);
+    LAST.chill = { day: day(), cuts: cuts, hours: V.hours | 0, t: Date.now() }; root.__BOSS_CHILL = LAST.chill;
+    return { cuts: cuts, hours: V.hours | 0 };
   }
   /* (TREAT) his bag: off a town, once a day, when a man is hurt: every man's blood back and every fresh wound treated the clinic's way
      (the condition's own treat: half its days and half its debuff, once a wound) */
@@ -2792,7 +2467,7 @@
       if (vs && vs.length) VOUCH = { who: vs[0].who, value: vs[0].value, rung: vs[0].rung || null, kind: vs[0].kind || null }; } catch (e) { VOUCH = null; }
     return VOUCH;
   }
-  function births() { var b = 0; for (var n in (S && S.cradles) || {}) b += (S.cradles[n].births | 0); return b; }
+  function births() { var b = 0; for (var n in (S && S.cradles) || {}) b += (S.cradles[n].births | 0); return b + ((S && S.home && S.home.births) | 0); }   /* BOSSES SEVEN: the births at your place count */
   function actOneCheck(why) {
     if (!S || S.actOne || births() < 1) return S && S.actOne;
     var v = vouched(); if (!v) { LAST.actOneWaits = { births: births(), why: 'nobody speaks for you yet', t: Date.now() }; root.__BOSS_ACT_ONE_WAITS = LAST.actOneWaits; return null; }
@@ -2836,6 +2511,7 @@
     for (var k in S.cradles) {
       var Q = S.cradles[k], r = cradlesRow(k); if (!Q || !r) continue;
       var known = !!(h && h.boss.found[k]), pic = r.cradles.pic || 'cradles';
+      if (Q.fell != null) continue;   /* BOSSES SEVEN 12/12 (rule 568(b)): met, she goes home with you; the births are at your place now */
       Q.marks.forEach(function (m) {
         var q = m.at, vis = seen(q[0], q[1]); if (!vis && !known) return;
         var key = pic + (m.born != null ? '_after' : '_before'), b = paint(gx, key, q[0], q[1], ox, oy, beat, 0.95, 0, !vis);
@@ -2844,19 +2520,6 @@
   }
   function cradlesBeat() {   /* the meeting's beat glides over the houses where a birth is coming (they change when one is brought through) */
     var Q = S && S.cradles && BEAT && S.cradles[BEAT.n]; return Q ? Q.marks.filter(function (m) { return m.born == null; }).length : 0;
-  }
-  function cradleBeside(x, y) {
-    for (var k in (S && S.cradles) || {}) { var Q = S.cradles[k]; if (!Q || Q.fell == null) continue;
-      for (var i = 0; i < Q.marks.length; i++) { var m = Q.marks[i]; if (m.born == null && cheb(m.at[0], m.at[1], x, y) <= 1) return { Q: Q, m: m, n: k }; } }
-    return null;
-  }
-  function deliverAt(V, x, y) {
-    var c = cradleBeside(x, y); if (!c) return { births: 0, clout: 0 };
-    c.m.born = day(); c.Q.births = (c.Q.births | 0) + 1;
-    var got = { births: 1, at: c.m.at.slice(), clout: clout(V.clout | 0 || 25, 'a birth brought through', 'boss-deliver:' + c.m.at.join(',')) };
-    save(); got.act = actOneCheck('a birth brought through') ? true : false;
-    LAST.delivered = { at: c.m.at.slice(), births: births(), act: got.act, t: Date.now() }; root.__BOSS_DELIVERED = LAST.delivered;
-    return got;
   }
   /* (FADE) his razor and his bleach: on a town's doorstep, a battery's worth of real materials, the crew walks in looking sharp and the
      valley's name for you (CLOUT, BohemiaRenown: Battle Brothers' Renown) goes up; once a day */
@@ -2878,19 +2541,6 @@
   function markMan(V) { var u = unmarked(); if (!u) return { name: null, clout: 0 };
     if (!S.verbs.mark.men) S.verbs.mark.men = []; S.verbs.mark.men.push(u.k);
     return { name: u.name, clout: clout(V.clout | 0 || 50, 'the company\'s mark', 'boss-mark:' + u.k), men: S.verbs.mark.men.length }; }
-  /* (TRACK) his dog walks with you: while a boss's sign is out and unread, it finds the trail to it (the fog lifts on the sign and along
-     the way there); once a day */
-  function trackSign(h) {
-    var hh = hs(), sg = hh && hh.boss.sign; if (!sg) return { blocks: 0 };
-    var p = null; try { p = cityRoute(h[0], h[1], sg.x, sg.y); } catch (e) { p = null; }
-    var n0 = 0; try { if (typeof fogReveal === 'function') { var was = []; (p || []).concat([[sg.x, sg.y]]).forEach(function (q) { was.push([q[0], q[1], seen(q[0], q[1])]); });
-      fogReveal(sg.x, sg.y, 1.5); (p || []).forEach(function (q, i) { if (i % 2 === 0) fogReveal(q[0], q[1], 0.6); });
-      was.forEach(function (w) { if (!w[2] && seen(w[0], w[1])) n0++; }); }
-      if (typeof fogSave === 'function') fogSave(); } catch (e) { LAST.err = String(e && e.message || e); }
-    S.track = { n: sg.n, at: [sg.x, sg.y], day: day(), blocks: p ? p.length - 1 : cheb(h[0], h[1], sg.x, sg.y) };
-    return { blocks: S.track.blocks, at: [sg.x, sg.y], lifted: n0, n: sg.n };
-  }
-
   /* ---------- (14) WHAT HE GIVES STANDS IN YOUR SETTLEMENT (BOSSES 11/10, VAMILY rule 445, ask line 571; Paolo: 'what the bosses give us
      after they die... everything will be in our own custom settlement that we build from the ground up'). The boss still changes the map
      his own way; the thing he hands you (his verb's hand: his fuel, his map, his hook) goes to the place you planted through HOME BASE's
@@ -2925,7 +2575,7 @@
   /* the walk refuses a shut street (the map's own walk, wrapped the way WORLD 7's shut roads wrap it; nothing shut on the bench) */
   if (typeof root.cityWalkable === 'function') {
     RAW_WALK = root.cityWalkable;
-    root.cityWalkable = function (x, y) { if (shutAt(x, y) || lockAt(x, y) || mineShut(x, y) || wagonAt(x, y)) return false; if (blownAt(x, y)) return true; return RAW_WALK(x, y); };   /* (15) his gates at night, (16) a mine you spotted, and a hole you blew */
+    root.cityWalkable = function (x, y) { if (shutAt(x, y) || lockAt(x, y) || mineShut(x, y) || wagonAt(x, y)) return false; return RAW_WALK(x, y); };   /* (15) his gates at night, (16) a mine you spotted (BOSSES SEVEN: no hole blown through a wall) */
   }
 
   /* (22) a town in his ink does not open to you: the map's one door into a town (loopOpenTown, wrapped the way cityWalkable is) refuses
@@ -2938,7 +2588,7 @@
      wrapped the way cityWalkable is; the walk by minutes and the clock both read it) */
   if (typeof root.cityStepMins === 'function') {
     RAW_STEP = root.cityStepMins;
-    root.cityStepMins = function (x, y) { var m = RAW_STEP(x, y), k = nailAt(x, y); return k === 1 ? m * NAIL_SLOW : k === 2 ? m * NAIL_FAST : m; };
+    root.cityStepMins = function (x, y) { var m = RAW_STEP(x, y), k = nailAt(x, y); return k === 1 ? m * NAIL_SLOW : m; };   /* BOSSES SEVEN: no faster road after him */
   }
 
   /* ---------- (1) drawing: his place painted, what changed, the blocks you used a verb on ---------- */
@@ -2988,14 +2638,9 @@
        building beside him, and his place was painted under his own men; it stands on the block behind him (up the screen) instead */
     return [at.x - 1, at.y - 1];
   }
-  /* what a verb leaves on the block it was used on: its row's own place_after (records/target/bb/boss_act_one.json). BOSSES 12/4: this
-     was a list typed here by hand, and THE SOIL's SOW was never added to it, so every SOW drew THE FILTER's water ('clean') and not his
-     seed tray; the data is the one place now (rule 495(b)) */
-  function propOf(id) { var r = verbRow(id); return (r && r.verb && r.verb.place_after) || 'clean'; }
-  var MARK_OFF = [0.34, 0.16];
 
   /* ---------- (5) THE MOMENT HE FALLS: the camera, the change over his men, then her line ---------- */
-  var BEAT = null, UB = null, OV = null, RAF = 0, LEADCAM = null;
+  var BEAT = null, OV = null, RAF = 0, LEADCAM = null;
   var LEAD_MS = { go: 1000, hold: 1500, back: 800 }, LEAD_PH = ['go', 'hold', 'back'];
   function leadAt(ph) { return ph === 'hold' ? LEAD_MS.go : ph === 'back' ? LEAD_MS.go + LEAD_MS.hold : 0; }
   function leadCam(r, f) {
@@ -3091,9 +2736,8 @@
         if (ph !== BEAT.phase) { BEAT.phase = ph; LAST.beat.phases.push(ph); } }
       try { render(); } catch (e) {}
       if (BEAT && now - BEAT.t0 >= beatT()) beatEnd();
-      if (UB && now - UB.t0 >= UB_MS) { UB = null; LAST.useBeat.done = Date.now(); }
       if (RISES.length && RISES.every(function (q) { return now - q.t0 >= 1800; })) RISES = [];
-      if (BEAT || UB || LEADCAM || RISES.length) RAF = requestAnimationFrame(step); else { ovOff(); try { render(); } catch (e) {} }
+      if (BEAT || LEADCAM || RISES.length) RAF = requestAnimationFrame(step); else { ovOff(); try { render(); } catch (e) {} }
     });
   }
   function ov() {
@@ -3124,7 +2768,7 @@
     x.restore();
   }
   function ovPaint(ox, oy, beat) {
-    if (!BEAT && !UB && !RISES.length) return;
+    if (!BEAT && !RISES.length) return;
     var o = ov(); if (!o) return; var x = o.getContext('2d'); x.clearRect(0, 0, o.width, o.height);
     var now = performance.now();
     try { if (RISES.length) risesPaint(x, ox, oy); } catch (e) { LAST.err = String(e && e.message || e); }   /* (9) a bolt's number */
@@ -3150,50 +2794,19 @@
         try { var F = mapFocus(); LAST.beat.focus = [Math.round(F.x), Math.round(F.y)]; LAST.beat.mid = [Math.round(b.x + b.w / 2), Math.round(b.y + b.h / 2)]; } catch (e) {}
       }
     }
-    if (UB) {
-      var tu = now - UB.t0, bm = rectOf(UB.to, UB.x, UB.y, ox, oy, 0.36, 22, MARK_OFF[0], MARK_OFF[1]);
-      if (bm) wipe(x, UB.from, UB.to, bm, beat, Math.min(1, tu / 700), Math.max(0, Math.min(1, (UB_MS - tu) / 300)));
-      /* the number rises off his men, where they stand */
-      var p = iso(UB.x, UB.y, ox, oy), k = ppc(), e = Math.min(1, tu / 1600), a = tu < 1400 ? 1 : Math.max(0, (UB_MS - tu) / (UB_MS - 1400));
-      var f = 'monospace'; try { if (typeof FACE === 'function') f = FACE('casing'); } catch (er) {}
-      x.save(); x.globalAlpha = a; x.font = '400 ' + Math.round(12 * k) + 'px ' + f; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.lineJoin = 'round';
-      var ty = Math.round(p.sy - TH * 0.6 - 18 * k - e * 34 * k);
-      x.lineWidth = Math.round(4 * k); x.strokeStyle = 'rgba(10,8,6,0.9)'; x.strokeText(UB.rise, Math.round(p.sx), ty);
-      x.fillStyle = UB.id === 'cook' ? '#9fd08a' : (UB.id === 'open' || UB.id === 'climb' || UB.id === 'pick') ? '#f2c56a' : (UB.id === 'blow' || UB.id === 'weld' || UB.id === 'press') ? '#e6c46a' : UB.id === 'look' ? '#e6dcc4' : UB.id === 'burn' ? '#f2a46a' : UB.id === 'survey' ? '#e6dcc4' : '#bfeae2'; x.fillText(UB.rise, Math.round(p.sx), ty); x.restore();
-      LAST.useBeat.drawn = { rise: UB.rise, at: [Math.round(p.sx), ty], mark: bm ? [bm.x, bm.y, bm.w, bm.h] : null };
-    }
-  }
-  /* (7) a verb used: the change plays where he stands and the number rises off his men */
-  var UB_MS = 2200;
-  function useBeat(id, at, rise) {
-    UB = { id: id, x: at[0], y: at[1], t0: performance.now(), rise: rise, from: id === 'open' ? 'main_before' : null, to: propOf(id) };
-    LAST.useBeat = { id: id, at: at.slice(), rise: rise, started: Date.now(), done: null, draft: true };
-    root.__BOSS_USE_BEAT = LAST.useBeat;
-    tick();
   }
 
-  /* ---------- (1) drawing: his place painted, what changed, the blocks you used a verb on ---------- */
+  /* ---------- (1) drawing: his place painted and what changed (BOSSES SEVEN: no block a verb was used on, no verb spot) ---------- */
   function draw(ox, oy) {
     if (!sync() || !DATA) { loadData(); return; }
     if (!PICS) loadData();
     var gx = null; try { gx = g; } catch (e) { return; }
-    var h = hs(); LAST.drew = { places: [], marks: 0, mains: 0, painted: 0, pixelRows: 0, plates: 0 };
+    var h = hs(); LAST.drew = { places: [], painted: 0, pixelRows: 0, plates: 0 };
     if (bench()) return;
     try { rumours(); } catch (e) {}
     var beat = 0; try { beat = mapArtBeat(); } catch (e) {}
     gx.save();
     try {
-      /* once THE TAP is down: the shut mains he has seen, near him only (the three nearest within eight blocks, a little faded: 11/3, six
-         within twelve were more marks round him than the changed place itself), never the whole valley */
-      if (S.verbs.open) { var me = here() || [0, 0]; gx.globalAlpha = 0.8;
-        mains().filter(function (m) { return !marked('open', m[0], m[1]) && seen(m[0], m[1]) && cheb(m[0], m[1], me[0], me[1]) <= 8 && !onPipe(m[0], m[1]); })
-          .sort(function (a, b) { return cheb(a[0], a[1], me[0], me[1]) - cheb(b[0], b[1], me[0], me[1]); }).slice(0, 3)
-          .forEach(function (m) { if (paint(gx, 'main_before', m[0], m[1], ox, oy, 0, 0.32, 18, false, MARK_OFF[0], MARK_OFF[1])) LAST.drew.mains++; }); gx.globalAlpha = 1; }
-      /* the blocks a verb was used on: the thing it left, off his men's feet (the old 9-second plate is gone: the number rises off them instead) */
-      S.marks.forEach(function (m) {
-        if (UB && UB.x === m.x && UB.y === m.y && UB.to === propOf(m.k)) return;   /* still playing on his glass */
-        var b = paint(gx, propOf(m.k), m.x, m.y, ox, oy, beat, 0.36, 22, false, MARK_OFF[0], MARK_OFF[1]); if (!b) return; LAST.drew.marks++; LAST.drew.painted++;
-      });
       try { groundTick(); groundDraw(gx, ox, oy, beat); } catch (e) { LAST.err = String(e && e.message || e); }   /* (8) his checkpoints, under his place */
       try { pipeTick(); pipeDraw(gx, ox, oy, beat); } catch (e) { LAST.err = String(e && e.message || e); }   /* (9) his pipe */
       try { machinesTick(); machinesDraw(gx, ox, oy, beat); } catch (e) { LAST.err = String(e && e.message || e); }   /* (10) his machines */
@@ -3229,10 +2842,6 @@
   }
   /* WORLD TWO's lights-back-on, skull, door and place plate stand down where a painted place shows the change (his_map asks) */
   function paints(n) { var r = row(n); return !!(r && r.place && r.place.paint && PICS && PICS[r.place.paint + '_after']); }
-  /* the phone's icon for a verb: the thing he handed you (his pot, his wrench, his filter); the small thing it leaves until it loads */
-  function icon(id) { var r = verbRow(id), Hd = r && r.verb && r.verb.hand; if (Hd && Hd.pic) return 'boss_places/' + String(Hd.pic).replace(/[^\w.]/g, '');
-    var q = pic(propOf(id), 0); if (!q) return ''; try { var c = document.createElement('canvas'), P = q.P; c.width = 28; c.height = 28; var x = c.getContext('2d'), s = Math.min(28 / P.w, 28 / P.h);
-    x.drawImage(q.im, Math.round((28 - P.w * s) / 2), Math.round((28 - P.h * s) / 2), Math.round(P.w * s), Math.round(P.h * s)); return c.toDataURL(); } catch (e) { return ''; } }
 
   if (typeof document === 'undefined' || !root.addEventListener) { root.BohemiaBosses = { node: true }; return; }
   root.addEventListener('bohemia:boss-found', function (ev) {
@@ -3284,7 +2893,7 @@
     var n = 0; for (var k in h.boss.fallen) { if (WEBDONE[k]) continue; WEBDONE[k] = 1; var f = h.boss.fallen[k]; try { LV.bossFell(k, f && f.day != null ? f.day : day()); n++; } catch (e) {} }
     return n;
   }
-  setInterval(function () { try { talkTick(); } catch (e) {} try { prizes(); } catch (e) {} try { if (sync()) toothTick(); } catch (e) {} try { webSync(); } catch (e) {} }, 900);   /* (19) his collectors watch the town gates (in a town the map does not draw) */   /* (14) what he gives goes to your place */
+  setInterval(function () { try { talkTick(); } catch (e) {} try { prizes(); } catch (e) {} try { if (sync()) homeTick(); } catch (e) {} try { if (sync()) toothTick(); } catch (e) {} try { webSync(); } catch (e) {} }, 900);   /* (19) his collectors watch the town gates (in a town the map does not draw) */   /* (14) what he gives goes to your place */
   loadData();
   /* ================= (28) __THE_HARD_PLACES__ (BOSSES 11/27, rule 493(c); Paolo 11/27: 'I have five combat people [that] were
      absolute killers and there's no more challenges, nothing else to do'). Battle Brothers first (records/BOHEMIA_BOSSES_THE_HARD_PLACES_
@@ -3308,19 +2917,134 @@
     save(); LAST.lairFell = { n: r.n, paid: Q.paid, said: Q.said, home: !!Q.home, at: Date.now() };
     return Q;
   }
+  /* ================= (36) __AT_HIS_PLACE__ (BOSSES SEVEN 12/12, VAMILY rule 568(b), 599(e), 611(b), 343; research
+     records/BOHEMIA_BOSSES_SEVEN_EVERY_BOSS_PAYS_AT_HIS_PLACE_12_12_26.md). Paolo 12/12, his screenshot of the map's phone showing
+     'COOK: HEAL YOUR MEN': 'when we kill bosses, I don't want their little bullshit action trophy like cook food, heal quicker on my
+     phone either.' Rule 568: 'Any bonuses, go to my settlement.' What his kill handed him stands at his place ((14) prizes(), HOME
+     BASE's seam) and helps there BY ITSELF, Battle Brothers' retinue's way (the Cook, the Blacksmith, the Surgeon at the fire: none of
+     them a button). The numbers are the rows' verb.home (records/target/bb/boss_act_one.json), summed by engine/bohemia_boss_home.js:
+       REST   the company at his place (its doorstep or its screen), once a game day: the kitchen's blood x2 on the hours there (the
+              condition's own elapse, wrapped with his reach's), clean water's wound days, the forceps' worst wound, the nurse's visit,
+              the apprentice's anvil, the razor's fade, the needles' mark, the engineer's compressor (through the one doors: cure, the
+              carcass's chill, the renown)
+       DAY    every morning his place puts goods by into the company's supplies (the map's own wagon and purse), days he was away caught up
+       MADE   every few days a pipe gun or a plate into the bag, a birth at his place
+       WATCH  his lookout sees further (HOME BASE's homeWatch asks home().watch)
+     Said where he sees it: on the thing's sheet at his place (the thing's 'does'), from a person's own mouth (homeSays), on the desk
+     (home(), into the map's state for his screen), one feed post when a morning or a rest did something. Nothing here draws on the map
+     or the phone. Gate: gates/every_boss_pays_at_his_place_gate.js. ================= */
+  function BH() { return root.BohemiaBossHome || null; }
+  function homeRecNow() { try { return root.BohemiaHomeMap && BohemiaHomeMap.rec ? BohemiaHomeMap.rec() : null; } catch (e) { return null; } }
+  function homeSum() { var E = BH(); if (!E || !DATA || !S || !S.verbs) return null; try { return E.sum(DATA, S.verbs); } catch (e) { return null; } }
+  function homeS() { if (!S) return null; if (!S.home) S.home = { day: null, rest: null, made: {}, births: 0, last: null, restLast: null }; if (!S.home.made) S.home.made = {}; return S.home; }
+  /* the company at his place: on its doorstep on the map, or inside its screen (the map stands him on its block while it is open) */
+  function atHome() { var me = here(); return !!me && homeNear(me[0], me[1]); }
+  function placeName() { try { return root.BohemiaHome && BohemiaHome.nameOf ? BohemiaHome.nameOf(homeRecNow()) : 'YOUR PLACE'; } catch (e) { return 'YOUR PLACE'; } }
+  function placeWho() { return '@' + String(placeName() || 'yourplace').toLowerCase().replace(/[^a-z]/g, '') || '@yourplace'; }
+  /* a till, a refund: at his gate when he has a place (HOME BASE TEN's hoard, the crates he takes in when he gets there), else the purse.
+     true = at his gate, false = paid on the spot, null = neither took it */
+  function homeOrPurse(id, from, word, n, why) {
+    var M = root.BohemiaHomeMap, res = null;
+    if (n > 0 && M && M.hoard) { try { res = M.hoard({ id: id, from: from, word: word, batteries: n, day: day() }); } catch (e) { res = null; } }
+    if (res && res.ok) return true;
+    try { BohemiaPurse.credit(purseGet(), 'electricity', n, why, id, day()); return false; } catch (e) { return null; }
+  }
+  /* what each thing does at his place, on the thing itself (his screen's sheet reads 'does'); a person says it from her own mouth */
+  function homeDoes() {
+    var rec = homeRecNow(), Sm = homeSum(); if (!rec || !Sm) return 0; var by = {}, n = 0;
+    Sm.list.forEach(function (g) { by['prize:' + g.verb] = g.line; });
+    (rec.things || []).concat(rec.waiting || []).forEach(function (t) { var d = t && by[t.id]; if (d && t.does !== d) { t.does = d; n++; } });
+    return n;
+  }
+  function homeSays(name) {
+    var Sm = homeSum(); if (!Sm || !name) return null; var N0 = String(name).toUpperCase();
+    for (var i = 0; i < Sm.list.length; i++) if (Sm.list[i].person && String(Sm.list[i].name).toUpperCase() === N0) return Sm.list[i].line;
+    return null;
+  }
+  /* DAY and MADE: once a game day while his place stands, the days he was away caught up (up to a month) */
+  function homeMorningTick() {
+    var rec = homeRecNow(), H = homeS(), E = BH(); if (!rec || !rec.planted || !H || !E || bench()) return null;
+    var d = day(); if (H.day == null) { H.day = d; save(); return null; }   /* the first day his place and a beaten boss stand together: from tomorrow */
+    if (d <= H.day) return null;
+    var Sm = homeSum(); if (!Sm) return null;
+    var days = Math.min(30, d - H.day), gave = {}, made = [];
+    for (var k in Sm.day) { var n = (Sm.day[k] | 0) * days; if (n <= 0) continue;
+      if (k === 'batteries') { try { BohemiaPurse.credit(purseGet(), 'electricity', n, placeName().toLowerCase() + ': the bosses\' gifts', 'boss-home:' + d + ':' + n, d); gave.batteries = n; } catch (e) {} }
+      else { var got = supply(k, n); if (got) gave[k] = got; } }
+    Sm.made.forEach(function (m) {
+      var last = H.made[m.verb]; if (last == null) last = Math.max(m.since | 0, H.day);
+      for (var g = 0; g < 10 && E.due(m, last, d); g++) { last += m.every;
+        if (m.birth) { H.births = (H.births | 0) + 1; var c = clout(m.clout | 0 || 25, 'a birth at your place', 'boss-home-birth:' + H.births); made.push({ verb: m.verb, birth: true, clout: c }); try { actOneCheck('a birth at your place'); } catch (e) {} }
+        else if (m.item) { var w = weldGun({ item: m.item, id: m.verb }); if (w && w.made) made.push({ verb: m.verb, item: w.name }); else { made.push({ verb: m.verb, full: true }); break; } }
+      }
+      H.made[m.verb] = last; });
+    H.day = d; H.last = { day: d, days: days, gave: gave, made: made }; save();
+    LAST.homeMorning = JSON.parse(JSON.stringify(H.last)); root.__BOSS_HOME_MORNING = LAST.homeMorning;
+    var w0 = E.words(gave), things = made.filter(function (x) { return x.item; }).map(function (x) { return 'a ' + String(x.item).toLowerCase(); }), born = made.filter(function (x) { return x.birth; }).length;
+    var bits = [w0].concat(things.length ? [things.join(', ') + ' in the bag'] : []).concat(born ? [born === 1 ? 'a baby born here' : born + ' babies born here'] : []).filter(Boolean);
+    if (bits.length) feed(placeWho(), 'What the bosses left us, this morning: ' + bits.join('; ') + '.', 'mine');   /* draft:true: one post a morning, never one a gift */
+    try { if (typeof root.__barPaintRead === 'function') root.__barPaintRead(); } catch (e) {}
+    return H.last;
+  }
+  /* REST: the company at his place, once a game day */
+  function homeRestTick() {
+    var rec = homeRecNow(), H = homeS(); if (!rec || !rec.planted || !H || bench() || !atHome()) return null;
+    try { if (fightUp()) return null; } catch (e) {}
+    var d = day(); if (H.rest === d) return null;
+    var Sm = homeSum(); if (!Sm) return null;
+    var R = Sm.rest, did = [];
+    H.rest = d;
+    if (R.treat && hurtNow()) { var t = treatAll(); if (t && (t.men || t.healed)) did.push({ verb: R.treat.verb, men: t.men | 0, healed: t.healed | 0, noMeds: !!t.noMeds }); else if (t && t.noMeds) did.push({ verb: R.treat.verb, noMeds: true }); }
+    if (R.worst) { var f = fixTooth(); if (f && f.name) did.push({ verb: R.worst.verb, name: f.name }); else if (f && f.noMeds) did.push({ verb: R.worst.verb, noMeds: true }); }
+    if ((R.wound_days | 0) > 0) { var cw = condWounds(R.wound_days | 0); if (cw && cw.men) did.push({ verb: 'purify', wounds: cw.men | 0 }); }
+    if (R.mend) { var mn = mendAll(); if (mn) did.push({ verb: R.mend.verb, mended: mn }); }
+    if (R.fade) { var fv = R.fade.v || {}, bal = 0; try { bal = BohemiaPurse.balance(purseGet(), 'electricity') | 0; } catch (e) {}
+      if (bal >= (fv.cost | 0)) { var fu = fadeUp({ cost: fv.cost | 0 || 1, clout: fv.clout | 0 || 25 }); if (fu && fu.clout) did.push({ verb: R.fade.verb, clout: fu.clout }); } }
+    if (R.mark && S.verbs.mark) { var mk = markMan({ clout: (R.mark.v && R.mark.v.clout) | 0 || 50 }); if (mk && mk.name) did.push({ verb: R.mark.verb, name: mk.name, clout: mk.clout | 0 }); }
+    if (R.chill) { var ch = chillAll(R.chill.v || {}); if (ch && ch.cuts) did.push({ verb: R.chill.verb, cuts: ch.cuts, hours: ch.hours }); }
+    H.restLast = { day: d, did: did, blood: Sm.blood }; save();
+    LAST.homeRest = JSON.parse(JSON.stringify(H.restLast)); root.__BOSS_HOME_REST = LAST.homeRest;
+    var words = did.map(function (x) {
+      if (x.noMeds) return 'no medicine, nobody seen';
+      if (x.verb === 'treat') return 'the nurse saw ' + x.men + (x.men === 1 ? ' man' : ' men');
+      if (x.verb === 'fix') return String(x.name) + "'s worst wound came out";
+      if (x.verb === 'purify') return x.wounds + (x.wounds === 1 ? ' wound' : ' wounds') + ' closing sooner';
+      if (x.verb === 'smelt') return 'the armour mended whole';
+      if (x.verb === 'fade') return 'fresh fades, +' + x.clout + ' clout';
+      if (x.verb === 'mark') return String(x.name) + ' took the mark';
+      if (x.verb === 'chill') return x.cuts + (x.cuts === 1 ? ' cut' : ' cuts') + ' back on ice';
+      return ''; }).filter(Boolean);
+    if (words.length) feed(placeWho(), 'Home for the night: ' + words.join(', ') + '.', 'mine');   /* draft:true */
+    return H.restLast;
+  }
+  /* the kitchen's blood on the hours at his place (the elapse wrapper asks; his reach's holds come first) */
+  function homeBlood() { if (!atHome()) return 1; var Sm = homeSum(); return Sm && Sm.blood > 1 ? Sm.blood : 1; }
+  /* everything his place does for him now, for his screen's desk and for the gate */
+  function home() {
+    var Sm = homeSum(), H = homeS(); if (!Sm) return null;
+    return { list: Sm.list, day: Sm.day, rest: Object.keys(Sm.rest), blood: Sm.blood, made: Sm.made.map(function (m) { return { verb: m.verb, every: m.every, birth: m.birth }; }), watch: Sm.watch,
+      last: H ? H.last : null, restLast: H ? H.restLast : null, births: H ? (H.births | 0) : 0, at: atHome(), draft: true };
+  }
+  function homeTick() {
+    if (!DATA || !S || bench()) return;
+    if (!BH()) { if (!homeTick.asked) { homeTick.asked = true; try { var sc = document.createElement('script'); sc.src = '../engine/bohemia_boss_home.js'; document.head.appendChild(sc); } catch (e) {} } return; }
+    wrapElapse();
+    try { homeDoes(); } catch (e) { LAST.err = String(e && e.message || e); }
+    try { homeMorningTick(); } catch (e) { LAST.err = String(e && e.message || e); }
+    try { homeRestTick(); } catch (e) { LAST.err = String(e && e.message || e); }
+  }
   root.BohemiaBosses = {
     /* RUN's and WORLD TWO's hooks (__THE_BOSSES__) */
     draw: draw, dress: dress, onCard: onCard, paints: paints,
     /* BOSSES SIX (rule 599): his fixed men (the fight's band) and the warning the map, his sign's card and his rumour carry */
     men: function (n) { if (!DATA) return null; var r = row(n); return r ? menOf(r) : null; }, fixedDays: function (n) { var r = DATA && row(n); return r ? fixedDays(r) : 0; },
     warn: warnOf, warnRead: warnRead,
-    /* the phone (UI's band, marked __THE_BOSS_VERB_ON_THE_PHONE__) */
-    verbHere: verbHere, use: use, icon: icon,
+    /* BOSSES SEVEN 12/12 (rule 568(b)): no band, no verb used, no icon for the phone; what his place does is (36) home() */
+    home: function () { sync(); return home(); }, homeSays: function (name) { sync(); return homeSays(name); }, homeWatch: function () { sync(); var Sm = homeSum(); return Sm ? Sm.watch | 0 : 0; },
+    homeTick: function () { sync(); homeTick(); return home(); }, homeBlood: function () { sync(); return homeBlood(); },
     /* reading, for the gate */
     data: function () { return DATA; }, pictures: function () { return PICS; }, loaded: function () { var k = Object.keys(IMG); return { asked: k.length, in: k.filter(function (f) { return IMG[f].complete && IMG[f].naturalWidth; }).length, held: !!loadData.held }; }, state: function () { sync(); return S; }, last: function () { return LAST; },
-    mains: function () { return mains().slice(); }, applies: function (id, x, y) { sync(); return applies(id, x, y); }, isMain: isMain, talkTick: talkTick,
-    /* BOSSES 4: the city's night sight asks if a fire he lit lights this block (__THE_BOSS_FIRES_LIGHT_THE_NIGHT__) */
-    lit: function (x, y) { try { if (!S) sync(); return lit(x, y); } catch (e) { return false; } },
+    talkTick: talkTick,
     /* BOSSES 11/8 (rule 437(a)): his ground, for the gate (what is shut, what opened, what was paid) */
     ground: function (n) { sync(); return S && S.ground ? (n ? (S.ground[n] || null) : S.ground) : null; },
     shutAt: function (x, y) { sync(); return shutAt(x, y); },
@@ -3348,8 +3072,6 @@
     mines: function (n) { sync(); return S && S.mines ? (n ? (S.mines[n] || null) : S.mines) : null; },
     mineShut: function (x, y) { sync(); if (MINE_DIRTY) mineGrid(); return mineShut(x, y); },
     remine: function () { MINE_DIRTY = true; mineGrid(); return !!MINE_GRID; },
-    blown: function () { sync(); return (S && S.blown) ? S.blown.slice() : []; }, blownAt: function (x, y) { sync(); return blownAt(x, y); },
-    wallBeside: function (x, y) { sync(); return wallBeside(x, y); },
     /* and his nails: the blocks, whether one is nailed (1) or his road (2), and a block's minutes before his nails */
     nails: function (n) { sync(); return S && S.nails ? (n ? (S.nails[n] || null) : S.nails) : null; },
     nailAt: function (x, y) { sync(); if (NAIL_DIRTY) nailGrid(); return nailAt(x, y); },
@@ -3372,11 +3094,8 @@
     vats: function (n) { sync(); return S && S.vats ? (n ? (S.vats[n] || null) : S.vats) : null; },   /* (32) THE VAT's */
     /* BOSSES THREE 12/5: what boss n holds on the map, whatever its kind, read off REACH (the gates' walk read a hand list of three) */
     reach: function (n) { sync(); if (!S) return null; for (var i = 0; i < REACH.length; i++) { var Q = S[REACH[i]] && S[REACH[i]][n]; if (Q) return Object.assign({ kind: REACH[i] }, Q); } return null; },
-    culture: function () { return LAST.culture || null; },   /* (33) the last batch */
     chill: function () { return LAST.chill || null; },   /* (35) the last time the compressor ran */
-    verbBand: function (id) { if (!sync() || !DATA) return null; var h = here(); if (!h) return null; var a = applies(id, h[0], h[1]); return a ? bandOf(id, a) : null; },   /* one verb's own button where he stands */
-    plots: function () { sync(); return S ? { n: plotsN(), paid: S.plots ? S.plots.paid : null, got: S.plots ? (S.plots.got | 0) : 0, at: (S.marks || []).filter(function (m) { return m.k === 'seed'; }).map(function (m) { return [m.x, m.y]; }) } : null; },
-    plotsTick: function () { sync(); return plotsTick(); },   /* (31) */ reachTick: function () { sync(); return reachTick(); }, reachHolds: function () { sync(); return reachHolds(); },
+    reachTick: function () { sync(); return reachTick(); }, reachHolds: function () { sync(); return reachHolds(); },
     wrapElapse: function () { wrapElapse(); return !!(root.BohemiaCondition && root.BohemiaCondition.__bossReach); },   /* (24) (25) (26) */
     cradles: function (n) { sync(); return S && S.cradles ? (n ? (S.cradles[n] || null) : S.cradles) : null; }, actOne: function () { sync(); return S ? (S.actOne || null) : null; },
     lair: function (n) { sync(); return S && S.lair ? (n ? (S.lair[n] || null) : S.lair) : null; },
@@ -3384,7 +3103,6 @@
        WORLD TWO's) waits for the moment to finish instead of stalling a frame in the middle of the camera's move */
     busy: function () { if (BEAT || LEADCAM) return true; try { var c = root.__BOSS_CARD; return !!(c && c.kind === 'after' && document.getElementById('roadcard') && Date.now() - c.at < 120000); } catch (e) { return false; } },   /* the fall's moment only: his beat and the card after it (a rumour's or an asker's card never holds a sign back) */
     vouched: function () { VOUCH_AT = 0; return vouched(); }, actOneCheck: function () { sync(); return actOneCheck('asked'); },   /* (27) */
-    track: function () { sync(); return S ? (S.track || null) : null; },
     rawStep: function (x, y) { try { return RAW_STEP ? RAW_STEP(x, y) : cityStepMins(x, y); } catch (e) { return null; } },
     /* row 611, for the gate: whether a card may open now, and a card opened through this file's own door */
     canTalk: function () { return canTalk(); }, talkTest: function (o) { return talk('test', 'TEST', o); },

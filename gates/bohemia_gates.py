@@ -9045,6 +9045,18 @@ GATES = [
      "lairs, Battle Brothers' legendary places as the model (a fixed fight far bigger than an ordinary one, a prize no shop sells): seven "
      "of his own a tier up with a champion, about eleven round him, a hoard growing up the ladder (D1); THE PLATE played for real stands 11 "
      "(F1) and his fall pays his hoard once and says it on his card (H1). Planted: no champion, his old four, an unpaid hoard. under 10 min", True),
+    ('EVERY BOSS PAYS AT HIS PLACE', ['node', 'gates/every_boss_pays_at_his_place_gate.js'],
+     "BOSSES SEVEN gate, 12/12, VAMILY rule 568(b) (Paolo 12/12, his screenshot of the map's phone showing 'COOK: HEAL YOUR MEN': 'when "
+     "we kill bosses, I don't want their little bullshit action trophy like cook food, heal quicker on my phone either'; rule 568: 'Any "
+     "bonuses, go to my settlement'): no boss control on the phone (P1) or in the bosses' file and API (P2); every boss's verb a whole "
+     "home block, its hand saying it, no button, tip, plate or map spot, no word saying press or phone (D1); the engine pays each of the "
+     "23 alone at his place (D2); no after-fall map bonus left: no stop picks food or mends, no wreck that fell with him strips, no night "
+     "sight, no fast road, no heal zone, no fog lifted, no hole, no plot, his people walk home, a till and a refund wait at his gate (M1); "
+     "his place hears it: the engine loads first, the lookout's reach, a person's own words, his screen's state, each thing's sheet and the "
+     "desk line (H1); on the demo upright, THE POT, THE TAP and THE FILTER fallen: no boss control anywhere on the phone or the page (L1), "
+     "his place holds the three saying what they do (L2), a morning puts by THE TAP's food and battery (L3), resting there heals twice as "
+     "fast (L4), a day there closes a fresh wound a day sooner (L5), the pot's sheet and the desk say it (L6), nothing threw (C1). Planted "
+     "fails. about 4 min", True),
     ('A BOSS IS A FIXED FIGHT', ['node', 'gates/a_boss_is_a_fixed_fight_gate.js'],
      "BOSSES SIX gate, 12/8, VAMILY rule 599 (Paolo 12/7: 'those will always be a fixed amount of enemies... ascending by how difficult it "
      "is... the first boss, the pot, is like 3 enemies, and then the next one is like 9'): THE POT is 3 (L1); the ladder never goes down, "

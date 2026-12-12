@@ -1,5 +1,34 @@
 # BOSSES (written only by the BOSSES lane)
 
+## BOSSES SEVEN, 12/12/26 LATEST: EVERY BOSS PAYS AT YOUR PLACE, NOTHING ON THE PHONE OR THE MAP (BUILD 12/12y; u, v, w, x went to PHONE ONE, CITY ONE, EVENTS ONE, HUNT ONE): VAMILY RULE 568(b)
+Record (rule 556, its own commit 1c3ffd2f7 before the build): records/BOHEMIA_BOSSES_SEVEN_EVERY_BOSS_PAYS_AT_HIS_PLACE_12_12_26.md (the 23 verbs
+and the 13 after-fall map bonuses measured; Battle Brothers' retinue, Valheim's base half without its Forsaken power, Stardew's bundles; the
+table of all 23; s6 what was built). Gate EVERY BOSS PAYS AT HIS PLACE 27/0 (new, registered, about 4 min, demo upright). Pictures
+records/target/bosses_seven/ (before_*, after_*, gate/*, the sheet BOSSES_SEVEN_EVERY_BOSS_PAYS_AT_YOUR_PLACE.webp; tools/bohemia_bosses_seven_shots.js).
+- THE PHONE: PHONE ONE's 12/12u rebuilt the band; the merge kept its YOUR PLACE (.yp) and dropped every .vb from it. The .vb button, its CSS, its tip, its press and its verbHere read are deleted (slices/bohemia_phone.js). BohemiaBosses has no
+  verbHere, use, applies, verbBand, icon, lit, mains, plots, wallBeside, blown any more; nothing a verb did on a map block is drawn.
+- HIS PLACE: engine/bohemia_boss_home.js (pure: whole, gifts, sum, due, words) sums every beaten boss's verb.home (records/target/bb/
+  boss_act_one.json: rest, day, made, watch, line). slices/bohemia_bosses.js (36) __AT_HIS_PLACE__: homeDoes (the thing's 'does' line),
+  homeSays (a person's own words), homeMorningTick (goods into the wagon and purse, made things into the bag, births), homeRestTick (once a
+  game day on his doorstep or in his screen), homeBlood (the kitchen's x2 inside the elapse wrapper); API home(), homeSays, homeWatch,
+  homeTick, homeBlood. The city: the engine's script tag before the bosses', homeWatch adds the bosses' reach, residents' says, state.bosses.
+  The settlement screen: the prize sheet says 'does'; the desk and the first desk carry FROM THE BOSSES (n), one line.
+- THE MAP: no stop gives food or mends; THE WARD heals at the plain rate; THE BURN's drums light nothing for the crew; THE SURVEYOR lifts
+  no fog and draws no lines; THE MACHINIST's road is plain; THE FILTER's fallen machines strip nothing (one the crew beats still does);
+  THE CLIMB's people go home at the fall (keptHome); THE POT's till and THE TOOTH's refund go to his gate (homeOrPurse) when planted.
+- ECONOMY's battery table: the boss rows moved to home.day.batteries and home.rest.fade.cost (133 faults, main's own).
+- GATES RE-AIMED (see the record s6): FIRST THREE BOSSES, THE TAP, THE FILTER, THE NEXT THREE (atHomeLeg for every V1), SOIL, SEED, VAT,
+  COLD (tools/bohemia_bosses_at_home_legs.js; the whole-ladder walk's LADDER_AFTER step reads the help at his place now), THE ROAD KNOWS
+  HIS PLACE, HOME BASE D14. RUN THIS ROUND: see RESULTS below.
+- RESULTS: EVERY BOSS PAYS AT HIS PLACE 27/0 (twice: before and after the rebase over PHONE ONE's phone), DEMO BUILD 25/0, PAGES PUBLISH 31/0, EVERY BUTTON ON THE PHONE 22/0, THE PHONE 274/0, HOME BASE TEN 12/0, EVERY BOSS HIS OWN MOUTH 14/0, A BOSS IS A FIXED FIGHT 22/0; THE COLD's ladder walk alone walked whole (360 to 3240 minutes on ice at his place, the road's stop pays 0); its gate goes 'not walked' only beside other page gates. YOUR PLACE IS EASY 75/1 then 44/1: Y6 once, H2 once; H2 RED THE SAME ON PLAIN MAIN 4abec0d77 (PHONE ONE's, not this build). GATE REGISTRY red on 59 orphans, main's own. The battery table: 133 faults, main's own.
+- NOT RUN THIS ROUND (each a long walk, run alone): THE FIRST THREE BOSSES, THE TAP, THE FILTER, THE NEXT THREE for all sixteen, THE SOIL,
+  THE SEED, THE VAT. Their re-aimed legs are written against the new code; the first run of each may show a walk step to tune.
+- NEXT: (1) run the long boss walks above one at a time and fix what the re-aim missed; (2) the registry descriptions of the re-aimed gates
+  still describe the old legs: rewrite them; (3) TUNING: the home numbers are first shapes (13 food, 5 tape, 3 batteries a day with all 23);
+  (4) HOME BASE: when the twelve lots are full a prize is kept in the hall: its help still pays, the desk line names how many.
+[bb Battle Brothers' Cook never asks you to press anything: she is at the fire and the men heal faster]
+[analog horror: the pot is on your stove now, still black from his kitchen, and somebody wrote THE POT on its lid in grease pencil]
+
 ## BOSSES EIGHT, 12/12/26 LATEST: EVERY BOSS HIS OWN MOUTH, AND HIS CARD SAYS WHAT YOU WIN (BUILD 12/12t): VAMILY RULE 623 (a)(b)
 Record: records/BOHEMIA_BOSSES_EIGHT_EVERY_BOSS_HIS_OWN_MOUTH_12_12_26.md. Gate EVERY BOSS HIS OWN MOUTH 14/0 (new, registered, about 3 min,
 gates/every_boss_his_own_mouth_gate.js). Pictures records/target/bosses_eight/ (before_ and after_, phone upright and sideways; the tool

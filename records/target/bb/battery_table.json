@@ -573,12 +573,12 @@
   {
    "file": "records/target/bb/boss_act_one.json",
    "paths": [
-    "bosses[*].verb.pay_batteries",
+    "bosses[*].verb.home.day.batteries",
     "bosses[*].ground.till",
     "bosses[*].tooth.tax",
-    "bosses[*].verb.cost"
+    "bosses[*].verb.home.rest.fade.cost"
    ],
-   "what": "the bosses: what a verb pays a time, THE POT's till, THE TOOTH's tax a town a day, a fade, a batch in THE VAT's vat (CULTURE, BOSSES THREE 12/5)",
+   "what": "the bosses: what a beaten boss's thing puts by at his place every morning (BOSSES SEVEN 12/12, rule 568(b): THE TAP's main, THE BURN's fuel, THE CLIMB's hook), THE POT's till, THE TOOTH's tax a town a day, a fade at his place",
    "band": "the_road",
    "owner": "BOSSES"
   },
@@ -1636,8 +1636,8 @@
   {
    "file": "slices/bohemia_bosses.js",
    "find": "cost = V\\.cost \\| 0 \\|\\| (\\d+)",
-   "what": "the fade's copy of its price until boss_act_one.json lands",
-   "row": "records/target/bb/boss_act_one.json#bosses[12].verb.cost"
+   "what": "the fade's copy of its price (THE BARBER's razor at your place, BOSSES SEVEN)",
+   "row": "records/target/bb/boss_act_one.json#bosses[12].verb.home.rest.fade.cost"
   },
   {
    "file": "slices/BOHEMIA_ALPHA_0_9.html",
@@ -1900,77 +1900,6 @@
  ],
  "prose": [
   {
-   "file": "records/target/bb/boss_act_one.json",
-   "path": "bosses[1].verb.tip",
-   "nums": [
-    "records/target/bb/boss_act_one.json#bosses[1].verb.pay_batteries"
-   ]
-  },
-  {
-   "file": "records/target/bb/boss_act_one.json",
-   "path": "bosses[1].verb.hand.line",
-   "nums": [
-    "records/target/bb/boss_act_one.json#bosses[1].verb.pay_batteries"
-   ]
-  },
-  {
-   "file": "records/target/bb/boss_act_one.json",
-   "path": "bosses[1].after.says",
-   "nums": [
-    "records/target/bb/boss_act_one.json#bosses[1].verb.pay_batteries"
-   ]
-  },
-  {
-   "file": "records/target/bb/boss_act_one.json",
-   "path": "bosses[5].verb.tip",
-   "nums": [
-    "records/target/bb/boss_act_one.json#bosses[5].verb.pay_batteries"
-   ]
-  },
-  {
-   "file": "records/target/bb/boss_act_one.json",
-   "path": "bosses[5].verb.hand.line",
-   "nums": [
-    "records/target/bb/boss_act_one.json#bosses[5].verb.pay_batteries"
-   ]
-  },
-  {
-   "file": "records/target/bb/boss_act_one.json",
-   "path": "bosses[5].after.says",
-   "nums": [
-    "records/target/bb/boss_act_one.json#bosses[5].verb.pay_batteries"
-   ]
-  },
-  {
-   "file": "records/target/bb/boss_act_one.json",
-   "path": "bosses[6].verb.tip",
-   "nums": [
-    "records/target/bb/boss_act_one.json#bosses[6].verb.pay_batteries"
-   ]
-  },
-  {
-   "file": "records/target/bb/boss_act_one.json",
-   "path": "bosses[6].verb.hand.line",
-   "nums": [
-    "records/target/bb/boss_act_one.json#bosses[6].verb.pay_batteries"
-   ]
-  },
-  {
-   "file": "records/target/bb/boss_act_one.json",
-   "path": "bosses[6].after.says",
-   "nums": [
-    "records/target/bb/boss_act_one.json#bosses[6].verb.pay_batteries"
-   ]
-  },
-  {
-   "file": "records/target/bb/boss_act_one.json",
-   "path": "bosses[12].verb.hand.line",
-   "nums": [
-    "records/target/bb/boss_act_one.json#bosses[12].verb.cost",
-    25
-   ]
-  },
-  {
    "file": "records/target/bb/origins.json",
    "path": "origins[id=pit].personal.rule.says",
    "nums": [
@@ -2024,30 +1953,44 @@
   },
   {
    "file": "records/target/bb/boss_act_one.json",
-   "path": "bosses[21].verb.tip",
+   "path": "bosses[3].verb.hand.line",
    "nums": [
-    "records/target/bb/boss_act_one.json#bosses[21].verb.cost"
+    "records/target/bb/boss_act_one.json#bosses[3].verb.home.day.batteries"
    ]
   },
   {
    "file": "records/target/bb/boss_act_one.json",
-   "path": "bosses[21].verb.hand.line",
+   "path": "bosses[3].verb.home.line",
    "nums": [
-    "records/target/bb/boss_act_one.json#bosses[21].verb.cost"
+    "records/target/bb/boss_act_one.json#bosses[3].verb.home.day.batteries"
    ]
   },
   {
    "file": "records/target/bb/boss_act_one.json",
-   "path": "bosses[22].verb.tip",
+   "path": "bosses[5].verb.hand.line",
    "nums": [
-    "records/target/bb/boss_act_one.json#bosses[22].verb.cost"
+    "records/target/bb/boss_act_one.json#bosses[5].verb.home.day.batteries"
    ]
   },
   {
    "file": "records/target/bb/boss_act_one.json",
-   "path": "bosses[22].verb.hand.line",
+   "path": "bosses[5].verb.home.line",
    "nums": [
-    "records/target/bb/boss_act_one.json#bosses[22].verb.cost"
+    "records/target/bb/boss_act_one.json#bosses[5].verb.home.day.batteries"
+   ]
+  },
+  {
+   "file": "records/target/bb/boss_act_one.json",
+   "path": "bosses[12].verb.hand.line",
+   "nums": [
+    25
+   ]
+  },
+  {
+   "file": "records/target/bb/boss_act_one.json",
+   "path": "bosses[12].verb.home.line",
+   "nums": [
+    25
    ]
   }
  ],
@@ -3009,13 +2952,7 @@
   },
   "records/target/bb/boss_act_one.json": {
    "bosses[0].ground.till": 30,
-   "bosses[1].verb.pay_batteries": 6,
-   "bosses[5].verb.pay_batteries": 12,
-   "bosses[6].verb.pay_batteries": 8,
    "bosses[10].tooth.tax": 3,
-   "bosses[12].verb.cost": 1,
-   "bosses[21].verb.cost": 3,
-   "bosses[22].verb.cost": 2,
    "bosses[8].verb.item.price": 120,
    "bosses[9].verb.item.price": 13,
    "bosses[9].lair.haul": 790,
@@ -3030,7 +2967,11 @@
    "bosses[19].lair.haul": 1060,
    "bosses[20].lair.haul": 1090,
    "bosses[21].lair.haul": 1120,
-   "bosses[22].lair.haul": 1150
+   "bosses[22].lair.haul": 1150,
+   "bosses[1].verb.home.day.batteries": 1,
+   "bosses[3].verb.home.day.batteries": 1,
+   "bosses[5].verb.home.day.batteries": 1,
+   "bosses[12].verb.home.rest.fade.cost": 1
   },
   "records/target/bb/bohemia_enemies.json": {
    "numbers.champion.value.prize_batteries[0]": 6,

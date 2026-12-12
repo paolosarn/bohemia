@@ -752,21 +752,18 @@
       + '#bohphone .bpctx .rd{display:none;position:absolute;inset:0;width:100%;padding:0 6px;border:0;cursor:pointer;align-items:center;gap:6px;font:10px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:1.3px;color:#1f1710;' + kit('tin', 0.5) + '}'
       + '#bohphone .bpctx .rd img{width:22px;height:23.5px;pointer-events:none}'
       + '@keyframes bohRoadLit{0%{filter:brightness(1.45)}50%{filter:brightness(.85)}100%{filter:none}}'
-      + '#bohphone .bpctx.road .rd{display:flex;animation:bohRoadLit ' + BEAT + 'ms steps(2,end) 4}#bohphone .bpctx.road .clk,#bohphone .bpctx.road .lv,#bohphone .bpctx.road .vb{display:none}'
+      + '#bohphone .bpctx.road .rd{display:flex;animation:bohRoadLit ' + BEAT + 'ms steps(2,end) 4}#bohphone .bpctx.road .clk,#bohphone .bpctx.road .lv{display:none}'
       + '#bohphone .bpfd.road{box-shadow:inset 0 0 0 1px rgba(246,207,116,.55)}#bohphone .bpfd.road .fp b{color:#9fd08a}'
-      /* __THE_BOSS_VERB_ON_THE_PHONE__ (BOSSES 11/2, rule 302): on the map, where a verb a boss gave him works, the band is that verb */
-      + '#bohphone .bpctx .vb{display:none;position:absolute;inset:0;width:100%;padding:0 6px;border:0;cursor:pointer;align-items:center;gap:6px;font:9px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:1.1px;color:#1f1710;' + kit('tin', 0.5) + ';box-shadow:inset 0 0 0 1px #f2c56a}'
-      + '#bohphone .bpctx .vb img{width:20px;height:20px;flex:none;pointer-events:none}'   /* BOSSES FIX 11/3 (rule 338): the thing he handed you (his pot, his wrench, his filter) */
-      + '@keyframes bohVerbLit{0%{filter:brightness(1.6)}50%{filter:brightness(.8)}100%{filter:none}}#bohphone .bpctx.verb .vb{animation:bohVerbLit ' + BEAT + 'ms steps(2,end) 2}'   /* it lights where it works, a tube coming on */
-      + '#bohphone .bpctx .vb.off{opacity:.55;cursor:default}'
-      + '#bohphone .bpctx.verb .vb{display:flex}#bohphone .bpctx.verb .clk{display:none}'
-      /* PLAN H (HOME BASE 7 12/4): once planted, on the map, the band is YOUR PLACE (his place's own name), the record's door; a boss's verb
-         where it works still wins the band. The flag is the glass's own YOUR PLACE flag (slices/bohemia_your_place.js), a pennant on a pole */
+      /* BOSSES SEVEN 12/12 (VAMILY rule 568(b); Paolo 12/12: 'when we kill bosses, I don't want their little bullshit action trophy like cook food,
+         heal quicker on my phone either'): the boss's verb button (__THE_BOSS_VERB_ON_THE_PHONE__, BOSSES 11/2) is gone for good; what a beaten
+         boss gives stands at his place and helps there by itself (slices/bohemia_bosses.js (36) AT HIS PLACE) */
+      /* PLAN H (HOME BASE 7 12/4): once planted, on the map, the band is YOUR PLACE (his place's own name), the record's door (a boss's verb no
+         longer takes the band: BOSSES SEVEN 12/12). The flag is the glass's own YOUR PLACE flag (slices/bohemia_your_place.js), a pennant on a pole */
       + '#bohphone .bpctx .hm{display:none;position:absolute;inset:0;width:100%;padding:0 6px;border:0;cursor:pointer;align-items:center;gap:6px;font:10px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:1.4px;color:#1f1710;' + kit('tin', 0.5) + '}'
       + '#bohphone .bpctx .hm i{display:block;width:14px;height:18px;flex:none;pointer-events:none;background:linear-gradient(#5a3c1c,#5a3c1c) 5px 2px/2px 16px no-repeat,linear-gradient(135deg,#a8341e 50%,transparent 50%) 7px 2px/7px 7px no-repeat}'
       + '#bohphone .bpctx .hm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
-      + '#bohphone .bpctx.home .hm{display:flex}#bohphone .bpctx.home .clk{display:none}#bohphone .bpctx.verb .hm,#bohphone .bpctx.town .hm,#bohphone .bpctx.road .hm{display:none}'
-      + '#bohphone .bpctx.yp .hm{display:flex!important}#bohphone .bpctx.yp .vb,#bohphone .bpctx.yp .clk{display:none!important}'   /* PHONE ONE (238(i)): the map's YOUR PLACE carried here wins the band */
+      + '#bohphone .bpctx.home .hm{display:flex}#bohphone .bpctx.home .clk{display:none}#bohphone .bpctx.town .hm,#bohphone .bpctx.road .hm{display:none}'
+      + '#bohphone .bpctx.yp .hm{display:flex!important}#bohphone .bpctx.yp .clk{display:none!important}'   /* PHONE ONE (238(i)): the map's YOUR PLACE carried here wins the band */
       /* __HOME_BASE__ (HOME BASE 6 11/27, rule 492(a)): the band's PLANT is gone; YOUR PLACE is on the map's glass, said by a face (slices/bohemia_your_place.js) */
       + '#bohphone .hb{display:flex;flex-direction:column;gap:2px}#bohphone .hb .hd{font:8px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:1px;color:#e2b052}'
       + '#bohphone .hb .mk{display:flex;justify-content:space-between;gap:4px}#bohphone .hb .mk b{font-weight:400;color:#e8dec8}#bohphone .hb .mk s{text-decoration:none;letter-spacing:1px;color:#d9b867}#bohphone .hb .mk.dg s{color:#d0745c}'
@@ -1243,7 +1240,7 @@
     ph.querySelector('.stat .tl').addEventListener('click', function (e) { e.stopPropagation(); var cw = cityWin(); try { cw.BohemiaPhone.P.timeline(true); window.__PHONE_TIMELINE = (window.__PHONE_TIMELINE | 0) + 1; } catch (x) {} });
     /* a finger held on the home (not on an app) opens the phone's settings */
     var home = ph.querySelector('.home'), ht = 0;
-    home.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('.app, .bpfd, .lv, .vb, .jc')) return;   /* .vb: a held finger on the boss's verb says what it does (BOSSES 11/2), never the settings */ clearTimeout(ht); ht = setTimeout(settingsOpen, 600); });
+    home.addEventListener('pointerdown', function (e) { if (e.target.closest && e.target.closest('.app, .bpfd, .lv, .jc')) return; clearTimeout(ht); ht = setTimeout(settingsOpen, 600); });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (k) { home.addEventListener(k, function () { clearTimeout(ht); }); });
     homeBuild();
     /* the settings card's PHONE rows are laid with the phone (UI EIGHT 12/5): the card is laid out while it is closed, so its first open
@@ -1406,21 +1403,10 @@
     ctx.innerHTML = '<div class="clk" aria-hidden="true"><i class="g"></i></div>'   /* UI 7 (rule 368): the day and the hour are the phone's first line now (__THE_DAY_ON_THE_PHONE__), said once; the band keeps what the clock is doing */
       + '<button type="button" class="lv" aria-label="leave"><img alt="" src="' + IMG('app_leave') + '"><span>LEAVE</span></button>'   /* draft:true */
       + '<button type="button" class="rd" aria-label="pack up camp and get back on the road" data-draft="true"><img alt="" src="' + IMG('app_leave') + '"><span>HIT THE ROAD</span></button>'   /* CAMP FOUR __CAMP_WAITS_FOR_HIM__: draft:true */
-      + '<button type="button" class="vb" aria-label="use what a boss gave you"><img alt=""><span></span></button>'   /* __THE_BOSS_VERB_ON_THE_PHONE__ (BOSSES 11/2) */
       + '<button type="button" class="hm" aria-label="your place: its bill and who lives there"><i></i><span>YOUR PLACE</span></button>';   /* __HOME_BASE__ plan H (HOME BASE 7): the record's door; draft:true */
     ctx.querySelector('.lv').addEventListener('click', function () { appPress('leave'); });
     ctx.querySelector('.rd').addEventListener('click', function () { appPress('road'); });   /* CAMP FOUR __CAMP_WAITS_FOR_HIM__ */
     ctx.querySelector('.hm').addEventListener('click', function () { appPress('home'); });   /* __HOME_BASE__ plan H: his place's record, on the phone's own page */
-    /* __THE_BOSS_VERB_ON_THE_PHONE__ (BOSSES 11/2, rule 330: 'I can put the fire down, I can purify the water, I'm so confused by what that
-       means'): a held finger on it says what it does, in one plain line from the boss's file (verb.tip); a tap still uses it. UI 4's
-       long-press tooltips take this over when they land (a minimal one until then) */
-    (function (vb) {
-      var t = null, held = false;
-      vb.addEventListener('pointerdown', function () { held = false; clearTimeout(t); t = setTimeout(function () { held = true; verbTip(vb); }, 480); });
-      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (k) { vb.addEventListener(k, function () { clearTimeout(t); }); });
-      vb.addEventListener('contextmenu', function (e) { e.preventDefault(); held = true; verbTip(vb); });
-      vb.addEventListener('click', function (e) { if (held) { held = false; e.preventDefault(); return; } appPress('verb'); });
-    })(ctx.querySelector('.vb'));
     home.appendChild(ctx);
     var row = el('div', 'bprow'); row.setAttribute('role', 'toolbar'); row.setAttribute('aria-label', 'your apps');
     rowApps().forEach(function (a) { row.appendChild(appButton(a, 'sm')); });
@@ -1471,17 +1457,6 @@
     setTimeout(function () { try { d.remove(); } catch (e) {} }, 4000);
   }
 
-  function verbTip(vb) {   /* __THE_BOSS_VERB_ON_THE_PHONE__: the plain line, over the button, for a few seconds */
-    var v = H.verb; if (!v || !v.tip) return;
-    var old = document.getElementById('bohverbtip'); if (old) old.remove();
-    var r = vb.getBoundingClientRect(), d = document.createElement('div'); d.id = 'bohverbtip'; d.setAttribute('role', 'tooltip'); d.setAttribute('data-draft', 'true');
-    var w = Math.min(240, Math.max(150, (window.innerWidth || 360) - 24));
-    d.style.cssText = 'position:fixed;z-index:90;left:' + Math.round(Math.max(8, Math.min((window.innerWidth || 360) - w - 8, r.left + r.width / 2 - w / 2))) + 'px;bottom:' + Math.round((window.innerHeight || 640) - r.top + 6)
-      + 'px;width:' + w + 'px;box-sizing:border-box;padding:7px 9px;background:#e6dcc4;color:#1f1710;font:400 11px BohemiaROM,ui-monospace,monospace;line-height:1.4;box-shadow:2px 2px 0 rgba(10,6,3,.6);pointer-events:none';
-    d.innerHTML = '<b style="display:block;font:400 10px BohemiaCasing,ui-monospace,monospace;letter-spacing:.8px;margin-bottom:2px">' + String(v.button).replace(/[<>&]/g, '') + '</b>' + String(v.tip).replace(/[<>&]/g, '');
-    document.body.appendChild(d); window.__VERB_TIP = { button: v.button, tip: v.tip, at: Date.now() };
-    setTimeout(function () { try { d.remove(); } catch (e) {} }, 4000);
-  }
 
   /* PHONE ONE: a pixel glyph as a picture (the map's own skull, slices/bohemia_map_says_less.js SKULL), made once per colour */
   var SKULL_G = ['.XXXX.', 'XXXXXX', 'X.XX.X', 'XXXXXX', '.XXXX.', '.X..X.'];
@@ -1513,7 +1488,6 @@
     if (a === 'notes' || a === 'settings') { if (H.page) pageClose(); var B = barOf(scr); if (!(B && B.barPress(a === 'notes' ? 'notes' : 'gear')) && a === 'settings') settingsOpen(); return; }
     if (a === 'leave') { if (L && scr === 'town') L.leave(); setTimeout(tick, 60); return; }
     if (a === 'road') { if (L && L.road && scr === 'camp') { L.road(); H.homeSig = null; H.stripSig = null; } setTimeout(tick, 60); return; }   /* CAMP FOUR __CAMP_WAITS_FOR_HIM__ (rule 472(c)) */
-    if (a === 'verb') { var Bv = cw && cw.BohemiaBosses, v = H.verb; if (Bv && v && !v.off && scr === 'map') { Bv.use(v.id); H.homeSig = null; setTimeout(tick, 60); } return; }   /* __THE_BOSS_VERB_ON_THE_PHONE__ */
     if (a === 'heal' || a === 'camp') { if (L && (scr === 'map' || scr === 'camp' || scr === 'town')) { L.camp(); setTimeout(tick, 60); } return; }   /* CAMP [a town is safe] (rule 273(b)): HEAL in a town rests there */
     if (a === 'relations') { if (H.page === a) pageClose(); else pageOpen(a); return; }
     if (a === 'track') { if (H.page === a) pageClose(); else pageOpen(a); window.__PHONE_TRACK_OPEN = (window.__PHONE_TRACK_OPEN | 0) + 1; return; }   /* PHONE ONE: WHAT IS NEXT */
@@ -1962,18 +1936,12 @@
     jobsPaint(L, force);
     H.el.classList.toggle('tl', !!(L && L.timeline(false)));
     var cd = L ? L.condition() : null;
-    var vh = null; try { vh = scr === 'map' && cw && cw.BohemiaBosses ? cw.BohemiaBosses.verbHere() : null; } catch (e) { vh = null; }   /* __THE_BOSS_VERB_ON_THE_PHONE__ */
-    var sig = [scr, running, mark, s && s.clock, s && s.day, s && s.place, s && s.camp, s && s.campWhole ? 'W' + s.campWhole.t : '', cd && [cd.hp, cd.hpMax, cd.arm, cd.armMax].join(), vh ? vh.id + vh.off : '', (function () { try { return cw && cw.BohemiaHomeMap ? (cw.BohemiaHomeMap.offer() ? 'p' : '') + (cw.BohemiaHomeMap.label() || '') : ''; } catch (e) { return ''; } })()].join('|');
+    var sig = [scr, running, mark, s && s.clock, s && s.day, s && s.place, s && s.camp, s && s.campWhole ? 'W' + s.campWhole.t : '', cd && [cd.hp, cd.hpMax, cd.arm, cd.armMax].join(), (function () { try { return cw && cw.BohemiaHomeMap ? (cw.BohemiaHomeMap.offer() ? 'p' : '') + (cw.BohemiaHomeMap.label() || '') : ''; } catch (e) { return ''; } })()].join('|');
     var rnd = (scr === 'town' && s && s.round) ? s.round : null;   /* UI SIX __THE_ROUND_READS__ */
     sig += '|' + (rnd ? [rnd.name, rnd.men.lit, rnd.men.txt, rnd.jobs.lit, rnd.jobs.txt, rnd.stock.lit, rnd.stock.txt, rnd.big ? rnd.big.need : '', rnd.words.join('/')].join(',') : '');
     try { var yps = scr === 'map' && cw && cw.BohemiaYourPlace ? cw.BohemiaYourPlace.state() : null; sig += '|' + (yps && yps.phone ? yps.step : '') + (cw && cw.BohemiaHomeMap && cw.BohemiaHomeMap.rec ? (cw.BohemiaHomeMap.rec() || {}).planted ? 'P' : '' : ''); } catch (e) {}   /* PHONE ONE (238(i)): the band carries the map's YOUR PLACE the moment it is his */
     if (!force && sig === H.homeSig) return; H.homeSig = sig;
     try { roundPaint(rnd); } catch (e) {}
-    H.verb = vh;
-    var cxv = H.el.querySelector('.home .bpctx'), vb = cxv && cxv.querySelector('.vb');
-    if (vb) { cxv.classList.toggle('verb', !!vh && scr === 'map'); vb.classList.toggle('off', !!(vh && vh.off)); vb.dataset.verb = vh ? vh.id : '';
-      if (vh) { vb.querySelector('span').textContent = vh.button; vb.setAttribute('aria-label', vh.button.toLowerCase() + (vh.tip ? ': ' + vh.tip : '')); vb.title = vh.tip || '';
-        var vi = ''; try { vi = cw.BohemiaBosses.icon ? cw.BohemiaBosses.icon(vh.id) : ''; } catch (e) {} var im0 = vb.querySelector('img'); if (vi && im0.getAttribute('src') !== vi) im0.setAttribute('src', vi); } }
     try { if (H.page === 'home' && scr !== 'map') pageClose(); } catch (e) {}   /* __HOME_BASE__: YOUR PLACE is a map page: a town, a fight or camp closes it */
     var stW = H.el.querySelector('.stat .wh');
     if (s) stW.textContent = scr === 'camp' ? (s.campTown ? String(s.campTown).toUpperCase() : 'YOUR CAMP') : homeWord(cw, s.place || '');   /* CAMP [a town is safe]: resting in a town, the town's name */

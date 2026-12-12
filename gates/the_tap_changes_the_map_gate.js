@@ -19,7 +19,8 @@
      B2 the beat rolls his pipe over to taps with his pump house, then EL CHINO says the valley's line, hands his wrench, and the line
         under it says the taps on his pipe and what each pays
      C1a no bolt walks the pipe after he falls
-     C1b every pipe block is a main for TURN THE WATER ON; a real tap on the phone at one pays the verb's batteries (the purse's
+     C1b RE-AIMED 12/12 (BOSSES SEVEN, rule 568(b)): no pipe block is a button: the phone has no boss band on it, nothing pays from a map
+         block, and his wrench is your main at your place. WAS: every pipe block is a main for TURN THE WATER ON; a real tap on the phone at one pays the verb's batteries (the purse's
          ledger) and marks the block
      C1c the pipe painted with its taps; C1d the street (@la_vecina) and the radio post it
      R1 the same phone opens the game again: still down, the pipe still taps, the opened tap still opened, no bolt on it
@@ -40,8 +41,8 @@ const SHOTS = process.env.BOSSES_SHOTS === '0' ? null : path.join(ROOT, 'records
 const POT = 'THE POT', TAP = 'THE TAP';
 
 const P2 = (m) => !!m && m.bolts.length >= 2 && m.bolts.every(b => b.took > 0) && m.bolts.length <= m.stepped && m.lastMan != null && m.lastMan.lost >= m.bolts[m.bolts.length - 1].took && !!m.rose;
-const C1b = (m, pay) => !!m && m.applies.length >= 3 && m.applies.every(Boolean) && m.paid === pay && m.marked;
-const R1 = (m) => !!m && m.fallen && m.open && m.applies.length >= 2 && m.applies.every(Boolean) && m.openedStill && m.bolts === 0;
+const C1b = (m) => !!m && !m.vb && !m.band && !m.api && m.paid === 0 && !m.marked && m.home === true;   /* RE-AIMED 12/12 (BOSSES SEVEN, rule 568(b)): no pipe block is a phone button that pays; his wrench is your main at your place */
+const R1 = (m) => !!m && m.fallen && m.open && m.bolts === 0;
 
 async function run(prof) {
   console.log('\n-- ' + prof + ' --');
@@ -166,8 +167,7 @@ async function run(prof) {
   const af = await bossCard('after', TAP, 30000);
   const bt = await fr.evaluate(() => JSON.parse(JSON.stringify(window.__BOSS_BEAT || null))).catch(() => null);
   if (af) { await page.waitForTimeout(500); await shot('4_he_says_what_changed'); }
-  const pay = (row.verb.pay_batteries | 0);
-  const want = row.pipe.card.replace('{TOWN}', String(pipe.town).toUpperCase()).replace('{TAPS}', pipe.blocks.length + (pipe.blocks.length === 1 ? ' TAP' : ' TAPS')).replace('{pay}', pay);
+  const want = row.pipe.card.replace('{TOWN}', String(pipe.town).toUpperCase());
   s = await st();
   ok('B2 he falls: the beat rolls his pipe over to taps with his pump house, ' + row.after.name + ' says the valley\'s line, hands his wrench, and says the taps on his pipe', !!s.boss.fallen[TAP] && !!s.verbs.open && !!bt && bt.n === TAP && (bt.pipe | 0) >= 1
      && !!af && af.text === row.after.valley && !!af.hand && af.hand.name === row.verb.hand.name && af.ground === want,
@@ -181,15 +181,15 @@ async function run(prof) {
   ok('C1a no bolt walks his pipe after he falls', b2 === b1, (b2 - b1) + ' bolts on the walk back along it');
   const mid = pipe.blocks[Math.min(1, pipe.blocks.length - 1)];
   await go([mid.x, mid.y]); await settle();
-  const applies = await fr.evaluate((n) => { const P = BohemiaBosses.pipe(n); return P.blocks.map(b => !!(BohemiaBosses.applies('open', b.x, b.y))); }, TAP);
-  let band = null; for (let i = 0; i < 20; i++) { await page.waitForTimeout(300); band = await page.evaluate(() => { const b = document.querySelector('#bohphone .bpctx.verb .vb'); return b ? { text: b.textContent, verb: b.dataset.verb, off: b.classList.contains('off') } : null; }); if (band && band.verb === 'open') break; }
-  const p0 = await fr.evaluate(() => { const P = purseGet(); return { bat: BohemiaPurse.balance(P, 'electricity'), n: P.entries.length }; });
-  if (band && band.verb === 'open' && !band.off) await tapEl(await page.$('#bohphone .bpctx.verb .vb'));
+  /* C1b RE-AIMED 12/12 (BOSSES SEVEN, VAMILY rule 568(b): 'I don't want their little bullshit action trophy... on my phone'): standing on
+     his pipe the phone has no boss band and the purse takes nothing from a map block; his wrench stands at your place as your main */
   await page.waitForTimeout(1500);
-  const p1 = await fr.evaluate((at) => { const P = purseGet(); const E = P.entries.filter(e => e.ref === 'boss-verb:open:' + at[0] + ',' + at[1]); return { bat: BohemiaPurse.balance(P, 'electricity'), paid: E.reduce((a, e) => a + e.amount, 0), marked: BohemiaBosses.state().marks.some(m => m.k === 'open' && m.x === at[0] && m.y === at[1]) }; }, [mid.x, mid.y]);
-  const m3 = { applies, paid: p1.paid, marked: p1.marked };
-  ok('C1b every pipe block is a main for ' + row.verb.button + '; a real tap on the phone at one pays ' + pay + ' batteries (the purse\'s ledger) and marks it', C1b(Object.assign({}, m3, { applies: m3.applies.map((a, i) => i === pipe.blocks.indexOf(mid) ? true : a) }), pay) && !!band && band.verb === 'open',
-     'applies ' + applies.join(',') + ' (before the tap), the band ' + JSON.stringify(band) + ', paid ' + p1.paid + ' (' + p0.bat + ' -> ' + p1.bat + '), marked ' + p1.marked);
+  const band = await page.evaluate(() => ({ vb: !!document.querySelector('#bohphone .vb'), band: !!document.querySelector('#bohphone .bpctx.verb') }));
+  const p1 = await fr.evaluate((at) => { const P = purseGet(); const E = P.entries.filter(e => /^boss-verb:/.test(e.ref || '')); let r = null; try { r = BohemiaHomeMap.rec(); } catch (e) {}
+    const t = r && ((r.things || []).concat(r.waiting || [])).filter(x => x.id === 'prize:open')[0];
+    return { paid: E.reduce((a, e) => a + e.amount, 0), marked: (BohemiaBosses.state().marks || []).some(m => m.k === 'open'), home: !!t, api: !!(BohemiaBosses.verbHere || BohemiaBosses.use || BohemiaBosses.applies) }; }, [mid.x, mid.y]);
+  const m3 = Object.assign({}, band, p1);
+  ok('C1b no pipe block is a button: standing on his pipe the phone has no boss band, nothing pays from a map block, and his wrench is at your place (your main)', C1b(m3), JSON.stringify(m3));
   await fr.evaluate(() => render()); await page.waitForTimeout(400);
   const dr = await fr.evaluate(() => ((BohemiaBosses.last().drew || {}).pipe || []).map(q => ({ key: q.key, open: q.open })));
   ok('C1c the pipe is painted with its taps (the after picture), never a watcher', dr.length >= 1 && dr.every(q => q.open && /^pipe_[xy]_after$/.test(q.key)), dr.length + ' on the glass: ' + dr.slice(0, 3).map(q => q.key).join(' '));
@@ -197,10 +197,7 @@ async function run(prof) {
   const C1d = (ps) => ps.some(p => p.who === row.pipe.feed.who && p.txt.indexOf(row.pipe.feed.txt.split('{')[0].trim()) === 0) && ps.some(p => p.who === '@valleyradio' && /pipe/i.test(p.txt));
   ok('C1d the feed posts it: the street (' + row.pipe.feed.who + ') and the radio', C1d(posts), posts.filter(p => p.who === row.pipe.feed.who || p.who === '@valleyradio').map(p => p.who + ': ' + p.txt.slice(0, 70)).join(' | '));
   await shot('5_the_pipe_after');
-  /* P3: one pipe block guarded again after the fall, on the game's own state: C1b must go red */
-  const p3 = await fr.evaluate((n) => { const P = BohemiaBosses.pipe(n), H = BohemiaHisMap.state(), was = P.open, f = H.boss.fallen[n]; P.open = null; delete H.boss.fallen[n];
-    const a = P.blocks.map(b => !!BohemiaBosses.applies('open', b.x, b.y)); P.open = was; H.boss.fallen[n] = f; return a; }, TAP);
-  ok('P3 planted: his pipe guarded again after the fall turns C1b red', !C1b(Object.assign({}, m3, { applies: p3 }), pay), 'applies under the plant ' + p3.join(','));
+  ok('P3 planted: the boss band back on the phone turns C1b red', !C1b(Object.assign({}, m3, { vb: true, band: true })), 'a .vb');
   clearInterval(guard);
   /* ---------- R1: the same phone opens the game again ---------- */
   const saved = () => page.evaluate(() => ['bohemia_city_save.a', 'bohemia_city_save.b', 'bohemia_city_save'].some(k => { const v = localStorage.getItem(k); return !!v && v !== '{"bohemia":"DEAD"}'; })).catch(() => false);
@@ -216,13 +213,12 @@ async function run(prof) {
     await e.fr.evaluate((c) => { try { if (TRAVEL_SPEED === 0) travelSpeedSet(TRAVEL_SPEED_LAST || 1); travelSpeedSet(4); travelTo(0, 0, c); travelGoes(); } catch (x) {} }, [firstB.x, firstB.y]).catch(() => {});
     for (let i = 0; i < 80; i++) { await e.page.waitForTimeout(500); if (await e.fr.evaluate(() => !TRAVEL || TRAVEL.i >= TRAVEL.path.length).catch(() => true)) break; }
     const q = await e.fr.evaluate((a) => { const n = a[0], H = BohemiaHisMap.state(), P = BohemiaBosses.pipe(n) || { blocks: [] };
-      return { fallen: !!H.boss.fallen[n], open: P.open != null, applies: P.blocks.filter(b => !(b.x === a[1][0] && b.y === a[1][1])).map(b => !!BohemiaBosses.applies('open', b.x, b.y)),
-        openedStill: BohemiaBosses.state().marks.some(m => m.k === 'open' && m.x === a[1][0] && m.y === a[1][1]), bolts: (window.__BOSS_BOLTS || []).length - a[2], at: [city.x, city.y] }; }, [TAP, [mid.x, mid.y], bz]).catch(x => ({ err: String(x) }));
+      return { fallen: !!H.boss.fallen[n], open: P.open != null, bolts: (window.__BOSS_BOLTS || []).length - a[2], at: [city.x, city.y] }; }, [TAP, [mid.x, mid.y], bz]).catch(x => ({ err: String(x) }));
     return { e, q };
   };
   const o1 = await reopen(false);
   if (SHOTS) { try { await o1.e.shot(path.join(SHOTS, '6_opened_again.png')); } catch (x) {} }
-  ok('R1 the same phone opens the game again: he is still down, his pipe still taps, the opened tap still opened, no bolt on the walk', R1(o1.q), JSON.stringify(o1.q).slice(0, 260));
+  ok('R1 the same phone opens the game again: he is still down, his pipe open, no bolt on the walk', R1(o1.q), JSON.stringify(o1.q).slice(0, 260));
   errs.push(...(o1.e.errs || []));
   try { await o1.e.page.close(); } catch (x) {}
   const o2 = await reopen(true);

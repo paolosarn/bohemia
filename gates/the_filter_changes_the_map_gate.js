@@ -223,10 +223,10 @@ async function run(prof) {
   const iTwo = M.list.findIndex(q => q.x === two.x && q.y === two.y), s3 = (await stripsOf()).length; await go([two.x, two.y]); await settle();
   /* the walk can be stopped short by somebody on the road (settle ends at any card): keep walking until he is on it, then read (measured
      11/9, run 4: the strip came seconds after the first look, and the reopen showed it stripped) */
-  for (let i = 0; i < 40; i++) { const at = await fr.evaluate(() => [city.x, city.y]); if (at[0] === two.x && at[1] === two.y && (await stripsOf()).length > s3) break;
+  for (let i = 0; i < 40; i++) { const at = await fr.evaluate(() => [city.x, city.y]); if (at[0] === two.x && at[1] === two.y) { await page.waitForTimeout(1500); break; }
     await page.waitForTimeout(500); if (i % 6 === 5 && await fr.evaluate(() => !TRAVEL || TRAVEL.i >= TRAVEL.path.length).catch(() => false)) await go([two.x, two.y]); }
   const sC = (await stripsOf()).slice(s3).filter(x => x.n === FIL && x.i === iTwo), stTwo = (await mac()).list[iTwo];
-  ok('C1b a machine that dropped when he fell is stripped for its tape (+' + G.tape + ')', sC.length === 1 && sC[0].tape === G.tape && stTwo.stripped != null && stTwo.how === 'keeper', JSON.stringify(sC) + ', the machine ' + JSON.stringify(stTwo));
+  ok('C1b RE-AIMED 12/12 (BOSSES SEVEN, rule 568(b)): a machine that dropped when he fell is a wreck and nothing more: stepping onto it strips nothing (his filter is at your place)', sC.length === 0 && stTwo.stripped == null && stTwo.how === 'keeper', JSON.stringify(sC) + ', the machine ' + JSON.stringify(stTwo));
   await fr.evaluate(() => render()); await page.waitForTimeout(400);
   const dr = await fr.evaluate(() => ((BohemiaBosses.last().drew || {}).machines || []).map(q => ({ key: q.key, down: q.down, stripped: q.stripped })));
   ok('C1c his machines are painted dropped (the wreck), never standing', dr.length >= 1 && dr.every(q => q.down && q.key === 'machine_after'), dr.length + ' on the glass: ' + dr.map(q => q.key + (q.stripped ? '(stripped)' : '')).join(' '));

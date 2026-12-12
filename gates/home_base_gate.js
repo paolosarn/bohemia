@@ -363,7 +363,7 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
       for (let t = 0; t < 3; t++) { const pw14 = await fr.evaluate(() => { const w = BohemiaSettlement.where('h11'); return w ? [w.x, w.y] : null; }); if (!pw14) break;
         await P.touchscreen.tap(fb.x + pw14[0], fb.y + pw14[1]); let up = false; for (let i = 0; i < 12 && !up; i++) { await P.waitForTimeout(250); up = await fr.evaluate(() => !!window.__HOME_THING).catch(() => false); } if (up) break; }
       const th14 = await fr.evaluate(() => window.__HOME_THING || null);
-      ok('D14 a tap on the pot says what it is and who gave it ("' + (th14 && th14.line) + '")', !!th14 && /POT/.test(th14.name) && /THE POT/.test(th14.line) && /lives here, a battery off/.test(th14.line), JSON.stringify(th14));
+      ok('D14 a tap on the pot says what it is, who gave it and what it does here ("' + (th14 && th14.line) + '")', !!th14 && /POT/.test(th14.name) && /THE POT/.test(th14.line) && /Resting at your place, the crew eats hot and heals twice as fast/.test(th14.line), JSON.stringify(th14));   /* RE-AIMED 12/12 by BOSSES SEVEN (rule 568(b)): the pot's sheet says what his kitchen does at your place (it was the bill's battery) */
       await fr.evaluate(() => { const c = document.getElementById('close'); if (c && BohemiaSettlement.state.open) c.click(); }); await P.waitForTimeout(700);
       const m14 = await fr.evaluate(() => { const h = JSON.parse(JSON.stringify(window.__HOME_DESK.home)); h.things = []; window.postMessage({ type: 'BOHEMIA_HOME', home: h, plan: null }, '*'); return true; });
       await P.waitForTimeout(800); const dm14 = await fr.evaluate(() => window.__HOME_DOORS || []);

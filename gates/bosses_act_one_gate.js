@@ -14,7 +14,8 @@
         crew, his own board
      A4 the fight is won (AUTO plays it, the player's own button; if AUTO loses or stalls the checker ends it and SAYS SO)
      A5 he has fallen, his verb is his, the map shows his place changed
-     A6 standing where the verb works, the phone's band shows it, a real tap on it uses it once, and it did what it says
+     A6 RE-AIMED 12/12 (BOSSES SEVEN, rule 568(b)): no boss button on the phone, no verb on the API, his thing at your place saying what it
+        does there. WAS: standing where the verb works, the phone's band shows it, a real tap on it uses it once, and it did what it says
         (COOK: blood back or nobody hurt; OPEN: batteries in the purse; PURIFY: wounds closer or nobody wounded), the block is marked
    ROUND 2 (BOSSES 11/2, rule 330, ask lines 328 and 329: 'each one has to have their own aesthetic, and maybe a quest or two that leads
    up to them... I'm so confused by what that means'; records/BOHEMIA_BOSSES_EACH_HIS_OWN_LOOK_A_LEAD_UP_A_VERB_THAT_MAKES_SENSE_11_2_26.md):
@@ -31,7 +32,7 @@
    kill a boss'; records/BOHEMIA_BOSSES_WHAT_A_KILL_DOES_11_3_26.md):
      A5m the moment he falls the camera goes to his place and the change plays there (before, the tape tracking in, after), then she talks
      A5b (amended) she says ONE line for the valley and holds out the thing he hands you (his pot, wrench, filter) with one plain line, numbers
-     A5f TAKE IT (a real tap) flies the thing into the phone, onto the verb button that names it
+     A5f TAKE IT (a real tap) flies the thing home: into the phone's door to YOUR PLACE, never onto a button (RE-AIMED 12/12, rule 568(b))
      A5i on the map after, the changed place is the mark: no skull, no door, no plate, his men not standing on it
      A6c using the verb plays the change where he stands and the number rises off his men
      BOSSES_EVERY_SECOND=<dir>: a picture a second from the win until the thing has landed (the stranger's seconds)
@@ -194,12 +195,12 @@ async function run(prof) {
     ok('A5m ' + n + ': the moment he falls the camera goes to his place and the change plays there (before, the tape, after), then she talks', !!bt && bt.n === n && ['glide', 'hold', 'wipe', 'show'].every(p => bt.phases.indexOf(p) >= 0) && !!bt.done && !!af && af.at >= bt.done - 50 && off != null && off < cw * 0.2 && bt.rect.cssW >= 80,
        bt ? 'phases ' + bt.phases.join('>') + ', ' + (bt.done - bt.started) + ' ms, his place ' + bt.rect.cssW + ' points wide, ' + off + ' px from the open middle (' + cw + ' wide), zoom ' + (bt.cam ? bt.cam.z0.toFixed(2) + '>' + bt.cam.z1.toFixed(2) : 'none') + ', card ' + (af ? (af.at - bt.done) + ' ms after' : 'none') : 'no beat');
     /* A5b: the one who asked says ONE line for the valley, and holds out the thing he hands you with its one plain line, numbers in it */
-    ok('A5b ' + n + ': ' + row.after.name + ' says one line for the valley and hands you ' + row.verb.hand.name + ' with one plain line', !!af && af.name === row.after.name && af.text === row.after.valley && !!af.hand && af.hand.name === row.verb.hand.name && af.hand.line === row.verb.hand.line && /\d/.test(af.hand.line),
+    ok('A5b ' + n + ': ' + row.after.name + ' says one line for the valley and hands you ' + row.verb.hand.name + ' with one plain line', !!af && af.name === row.after.name && af.text === row.after.valley && !!af.hand && af.hand.name === row.verb.hand.name && af.hand.line === row.verb.hand.line && /\d|twice|sooner|further/.test(af.hand.line),
        af ? af.name + ': "' + af.text + '" + ' + (af.hand ? af.hand.name + ': "' + af.hand.line + '"' : 'NO THING') : 'no card');
     if (af) { await page.waitForTimeout(600); await shot(tag + '_d2_what_it_does'); await pressCard(0); }
     /* A5f: TAKE IT flies the thing into the phone, onto the button that names it */
     let fl = null; for (let i = 0; i < 20 && !(fl && fl.landed); i++) { await page.waitForTimeout(250); fl = await fr.evaluate(() => JSON.parse(JSON.stringify(window.__BOSS_FLEW || null))).catch(() => null); if (fl && fl.n !== n) fl = null; }
-    ok('A5f ' + n + ': TAKE IT flies ' + row.verb.hand.name + ' into the phone, onto the button that says ' + row.verb.button, !!fl && fl.kind === 'verb' && !!fl.landed && fl.button === row.verb.button,
+    ok('A5f ' + n + ': TAKE IT flies ' + row.verb.hand.name + ' home: into the phone\'s door to YOUR PLACE (or the phone), never onto a button of its own (BOSSES SEVEN, rule 568(b))', !!fl && (fl.kind === 'home' || fl.kind === 'phone') && !!fl.landed && !fl.button,
        fl ? fl.kind + ' ' + JSON.stringify(fl.from) + ' > ' + JSON.stringify(fl.to) + ', landed ' + !!fl.landed + ', the button "' + fl.button + '"' : 'no flight');
     await page.waitForTimeout(1200);
     if (EVERY) await page.waitForTimeout(1300); secStop();
@@ -211,60 +212,21 @@ async function run(prof) {
        'place ' + (mi.ours ? mi.ours.key + ' at ' + mi.ours.at.join(',') + ' (' + mi.ours.w + ' px, named ' + mi.ours.named + ')' : 'not drawn') + ', his men at ' + mi.party.join(',') + ', the old skull ' + (mi.hm ? (mi.hm.quiet ? 'stood down' : 'DRAWN') : 'off the glass') + ', plates ' + mi.plates + ', door+plate drawn ' + mi.hmPlaces);
     await shot(tag + '_d_his_place_after');
     await fr.evaluate(() => { window.__BOSSES_TALK = false; });   /* the next boss's asker waits until this verb is walked and used */
-    /* THE BURN's fire is lit at night (the verb's rule): the checker brings the clock to nine at night (a stranger waits for it) */
-    if (vid === 'burn') await fr.evaluate(() => { try { if (!isNight()) T.min = 21 * 60; render(); } catch (e) {} });
-    /* A6: where the verb works, the phone shows it; a real tap uses it */
-    /* THE BURN's fire on a block nothing lights yet (BOSSES 11/10: his own drums light his yard once he falls, the map change of
-       records/BOHEMIA_BOSSES_THE_NEXT_THREE_CHANGE_THE_MAP_11_10_26.md, so his place is no longer dark and the fire's change cannot show there) */
-    const spot = await fr.evaluate((vid) => { const dark = (x, y) => vid !== 'burn' || !BohemiaBosses.lit(x, y); const h = [city.x, city.y]; if (BohemiaBosses.applies(vid, h[0], h[1]) && dark(h[0], h[1])) return h;
-      let best = null, bd = 1e9; const n = om.n; for (let y = 1; y < n - 1; y++) for (let x = 1; x < n - 1; x++) { const a = BohemiaBosses.applies(vid, x, y); if (!a || a.off || !dark(x, y)) continue;
-        const dd = Math.max(Math.abs(x - h[0]), Math.abs(y - h[1])); if (dd < bd && !loopTownAt(x, y, 1) && cityRoute(h[0], h[1], x, y)) { bd = dd; best = [x, y]; } } return best; }, vid);
-    if (spot && (spot[0] !== s.at[0] || spot[1] !== s.at[1])) { await go(spot); await settle(); }
-    const before = await fr.evaluate(() => { const C = BohemiaCondition.get(); let hp = 0, w = 0; for (const k in C.men) { hp += C.men[k].lostHp || 0; if (C.men[k].wound && C.men[k].wound.left > 0) w += C.men[k].wound.left; }
-      let bat = null; try { bat = BohemiaPurse.balance(purseGet(), 'electricity'); } catch (e) {} return { hp, w, bat, marks: BohemiaBosses.state().marks.length, fogR: (typeof fogRadius === 'function' ? fogRadius() : null), lit: BohemiaBosses.lit(city.x, city.y) }; });
-    let band = null;
-    for (let i = 0; i < 20; i++) { await page.waitForTimeout(300); band = await page.evaluate(() => { const b = document.querySelector('#bohphone .bpctx.verb .vb'); if (!b) return null; const r = b.getBoundingClientRect();
-      return { text: b.textContent, verb: b.dataset.verb, off: b.classList.contains('off'), w: Math.round(r.width), h: Math.round(r.height) }; }); if (band && band.verb === vid) break; }
-    /* a block where two of his verbs work shows the first (a main beside the water: OPEN, then PURIFY the main he opened) */
-    let first = null;
-    if (band && band.verb && band.verb !== vid && !band.off) { first = band.verb; await tapEl(await page.$('#bohphone .bpctx.verb .vb')); await page.waitForTimeout(1200);
-      before.marks += 1;
-      for (let i = 0; i < 20; i++) { await page.waitForTimeout(300); band = await page.evaluate(() => { const b = document.querySelector('#bohphone .bpctx.verb .vb'); if (!b) return null;
-        const r = b.getBoundingClientRect(); return { text: b.textContent, verb: b.dataset.verb, off: b.classList.contains('off'), w: Math.round(r.width), h: Math.round(r.height) }; }); if (band && band.verb === vid) break; } }
-    await shot(tag + '_e_the_verb_on_the_phone');
-    /* a held finger on it: the plain line */
-    let tip = null; const vbh = await page.$('#bohphone .bpctx.verb .vb'), vbb = vbh && await vbh.boundingBox();
-    if (vbb) { await page.mouse.move(vbb.x + vbb.width / 2, vbb.y + vbb.height / 2); await page.mouse.down(); await page.waitForTimeout(800);
-      tip = await page.evaluate(() => { const d = document.getElementById('bohverbtip'); return d ? { text: d.textContent, tip: (window.__VERB_TIP || {}).tip } : null; }); await shot(tag + '_e2_held_finger'); await page.mouse.up(); await page.waitForTimeout(300); }
-    ok('A6a ' + n + ': the button says ' + row.verb.button + ' and a held finger says what it does', !!band && band.text === row.verb.button && !!tip && tip.tip === row.verb.tip,
-       'button "' + (band && band.text) + '", held: ' + JSON.stringify(tip));
-    if (band && band.verb === vid && !band.off) await tapEl(await page.$('#bohphone .bpctx.verb .vb'));
-    await page.waitForTimeout(1200);
-    const after = await fr.evaluate(() => { const C = BohemiaCondition.get(); let hp = 0, w = 0; for (const k in C.men) { hp += C.men[k].lostHp || 0; if (C.men[k].wound && C.men[k].wound.left > 0) w += C.men[k].wound.left; }
-      let bat = null; try { bat = BohemiaPurse.balance(purseGet(), 'electricity'); } catch (e) {} const u = (window.__BOSS_VERB_USED || []).slice(-1)[0];
-      /* BOSSES 4: the burn's fire lights its blocks (the city's own sight and fog ask), the survey's blocks came out of the fog */
-      let sightLitHere = null; try { sightLitHere = sightLit(city.x + 1, city.y); } catch (e) {}
-      let fogSeenFar = null; try { fogSeenFar = typeof fogSeen !== 'function' || fogSeen(city.x + 8, city.y); } catch (e) {}
-      return { hp, w, bat, marks: BohemiaBosses.state().marks.length, used: u ? JSON.parse(JSON.stringify(u)) : null, fogR: (typeof fogRadius === 'function' ? fogRadius() : null),
-        lit: BohemiaBosses.lit(city.x, city.y), sightLitHere, fogSeenFar, night: isNight() }; });
-    const did = vid === 'cook' ? (before.hp > 0 ? after.hp < before.hp : true) : (vid === 'open' || vid === 'climb') ? (after.bat != null && before.bat != null && after.bat - before.bat === row.verb.pay_batteries)
-      : vid === 'burn' ? (after.night && after.lit && after.sightLitHere === true && after.fogR != null && before.fogR != null && after.fogR > before.fogR && !before.lit)
-      : vid === 'survey' ? (!!after.used && !!after.used.got && after.used.got.blocks >= 0 && after.fogSeenFar === true)
-      : (before.w > 0 ? after.w < before.w : true);
-    ok('A6 ' + n + ': the phone shows ' + row.verb.button + ' where it works, a real tap uses it once, and it did what it says', !!band && band.verb === vid && after.marks === before.marks + 1 && !!after.used && after.used.id === vid && did,
-       (first ? first.toUpperCase() + ' first, then ' : '') + 'band ' + JSON.stringify(band) + ' at ' + JSON.stringify(spot) + '; blood lost ' + Math.round(before.hp) + ' -> ' + Math.round(after.hp) + ', wound days ' + before.w.toFixed(1) + ' -> ' + after.w.toFixed(1) + ', batteries ' + before.bat + ' -> ' + after.bat + ', got ' + JSON.stringify(after.used && after.used.got)
-         + (vid === 'burn' ? ', night ' + after.night + ', lit ' + before.lit + ' -> ' + after.lit + ', the street beside lit ' + after.sightLitHere + ', sight ' + before.fogR + ' -> ' + after.fogR + ' blocks' : '')
-         + (vid === 'survey' ? ', 8 blocks off on the map ' + after.fogSeenFar : ''));
-    await fr.evaluate(() => render()); await page.waitForTimeout(400);
-    const fu = await fr.evaluate(() => { const m = BohemiaBosses.state().marks.slice(-1)[0], P = (BOHEMIA_FEED.posts ? BOHEMIA_FEED.posts() : []).filter(p => p.who === '@yourcompany').slice(-1)[0];
-      return { plate: m && m.first, feed: P ? (P.txt || P.text || '') : null, drew: BohemiaBosses.last().drew }; });
-    ok('A6b ' + n + ': the first use says what it did over the block on the map and on the feed, in plain words', !!fu.plate && !!fu.feed && [row.verb.first.feed, row.verb.first.feed_none].filter(Boolean).some(t => fu.feed.indexOf(t.split('{')[0].trim()) === 0),
-       'map: "' + fu.plate + '", feed: "' + fu.feed + '"');
-    /* A6c (rule 338): the use plays where he stands (the fire lit, the main running, the drum filled) and the number rises off his men */
-    const ub = await fr.evaluate(() => JSON.parse(JSON.stringify(window.__BOSS_USE_BEAT || null))).catch(() => null);
-    const riseOk = !!ub && ub.id === vid && (/\d/.test(ub.rise) || ub.rise === row.verb.first.rise_none);
-    ok('A6c ' + n + ': using it plays the change where he stands and the number rises off his men', riseOk && !!ub.drawn && !!ub.drawn.mark && !!after.used && ub.at[0] === after.used.x && ub.at[1] === after.used.y,
-       ub ? ub.id + ' at ' + ub.at.join(',') + ': "' + ub.rise + '", drawn ' + JSON.stringify(ub.drawn) : 'no use beat');
+    /* A6 RE-AIMED 12/12 (BOSSES SEVEN, VAMILY rule 568(b); Paolo 12/12: 'when we kill bosses, I don't want their little bullshit action
+       trophy like cook food, heal quicker on my phone either'): no boss button on the phone anywhere on the map, no verb on the bosses'
+       API; his thing stands at your place (planted through HOME BASE's own door if it was not) saying what it does there. A6a, A6b and
+       A6c (the button's words, the first use's plate and feed, the use played where he stood) have nothing left to read: retired with it. */
+    await page.waitForTimeout(1500);
+    const ph = await page.evaluate(() => ({ vb: !!document.querySelector('#bohphone .vb'), band: !!document.querySelector('#bohphone .bpctx.verb'),
+      text: /COOK: HEAL YOUR MEN|TURN THE WATER ON|CLEAN THE WATER|LIGHT A FIRE|FILL IN THE MAP|GO UP/.test((document.getElementById('bohphone') || {}).innerText || '') }));
+    const hm = await fr.evaluate((id) => { let r = BohemiaHomeMap.rec(); if (!(r && r.planted)) { try { const rs = BohemiaHomeMap.rawSeat && BohemiaHomeMap.rawSeat(); if (rs) BohemiaHomeMap.plantAt(rs.x, rs.y); } catch (e) {} }
+      BohemiaBosses.homeTick(); r = BohemiaHomeMap.rec(); const t = ((r && r.things) || []).concat((r && r.waiting) || []).filter(x => x.id === 'prize:' + id)[0];
+      return { api: !!(BohemiaBosses.verbHere || BohemiaBosses.use || BohemiaBosses.applies), does: t ? t.does || null : null }; }, vid).catch(e => ({ err: String(e) }));
+    const A6 = (q) => !!q && !q.vb && !q.band && !q.text && !q.api && q.does === row.verb.home.line;
+    const a6 = Object.assign({}, ph, hm);
+    ok('A6 ' + n + ': no boss button on the phone, no verb on the bosses\' API; ' + row.verb.hand.name + ' is at your place and says what it does there', A6(a6), JSON.stringify(a6));
+    ok('A6x planted: the old button back on the phone turns A6 red', !A6(Object.assign({}, a6, { vb: true })), 'a .vb');
+    await shot(tag + '_e_no_button_it_is_at_your_place');
     /* P1: nothing on the map from this lane is pixel rows; WORLD TWO's lights stand down where his place is painted */
     const p1 = await fr.evaluate((n) => ({ src: !/var ART = \{/.test(String(BohemiaBosses.draw)) , places: BohemiaBosses.last().drew.places.map(p => p.painted), paints: BohemiaBosses.paints(n) }), n);
     ok('P1 ' + n + ': no pixel-row landmark: every place and mark is a painted picture, and the lights\' dots stand down here', p1.src && p1.places.length > 0 && p1.places.every(Boolean) && p1.paints, JSON.stringify(p1));

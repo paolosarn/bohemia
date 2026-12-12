@@ -6,13 +6,14 @@
      D1  his rows: WORLD TWO's map row (his sign) after THE SOIL's; his boss row (his place, his verb SEED, his seed beds, a lair a
          named prize guards: The Pruning Hook); THE SEED STORE in his place's table, earned by SEED alone, its cost and give, ECONOMY's
          worth, the lot catalogue's row; his pictures on disk (his library and his bed before and after, the plot's sprouts, SEED's icon)
-     M1  every verb's mark has its own picture: each boss row's verb names a place_after that boss_places.json holds (BOSSES TWO 12/4:
-         the map's marks were a list typed by hand and SOW was never on it, so every SOW drew THE FILTER's water)
+     M1  RE-AIMED 12/12 (BOSSES SEVEN, rule 568(b)): no verb leaves a mark on a map block any more: no place_after in any row, no mark
+         drawn, no plot (BOSSES TWO 12/4 had made every verb's mark come from its row; the marks themselves are gone now)
      W1  played for real on the demo upright (the twenty before him found by their signs and felled the map's own way): found by his
-         sign, fought to LEAVE, his map changed ('SEED BEDS ARE YOURS' on his card), no page error
-     V1  his verb: at his place the phone's band is SEED, a real tap on it plants a plot
-     Y1  the plot pays: a day on the map's own clock and the plots put FOOD in the wagon with no stop and no tap
-     R1  his ground: a stop on one of his seed beds picks FOOD
+         sign, fought to LEAVE, his map changed ('HIS SEED BEDS ARE OPEN TO EVERYBODY' on his card), no page error
+     V1  RE-AIMED 12/12 (BOSSES SEVEN, VAMILY rule 568(b)): his help is AT YOUR PLACE: THE LIBRARIAN lives there and says it; a morning
+         away from it puts by his row's food (the plots on map blocks are gone with his verb), no button
+     N1  no SEED button anywhere: no boss band on the phone, no verb on the bosses' API
+     R1  RE-AIMED 12/12 (568(b)): a stop on one of his seed beds picks nothing
      B1  his building: the home engine's own locks, read from the bosses beaten, open THE SEED STORE (and it was shut before him: D1)
      H1  his own body: his row's look is his own model on the fight's sheet (kind boss, own kit), his face on the bosses' strip and in
          PORTRAIT's manifest, and the boss on the walked board wears it
@@ -36,7 +37,7 @@ const D1 = (mapRows, rows, hb) => {
   const mi = mapRows.findIndex(b => b.n === 'THE SEED'), m = mapRows[mi], r = rows.filter(b => b.n === 'THE SEED')[0], u = hb.unlocks && hb.unlocks.seedstore;
   const prize = r && W.filter(w => w.name === r.boss.weapon)[0];
   return !!m && mi > 0 && mapRows[mi - 1].n === 'THE SOIL' && m.sign && m.sign.says && !('act' in m) && !!r && !('act' in r) && r.verb && r.verb.id === 'seed'
-    && r.beds && r.lair && (DATA.verbs_order || []).indexOf('seed') >= 0
+    && r.beds && r.lair && !!r.verb.home && !!r.verb.home.day && (r.verb.home.day.food | 0) > 0   /* BOSSES SEVEN: his help is a morning's food at your place */
     && !!prize && prize.named && prize.named.guarded_by === 'THE SEED'
     && !!u && !u.start && (u.by || []).length === 1 && u.by[0].kind === 'boss' && u.by[0].verb === 'seed' && !!hb.builds.seedstore && !!HW.seedstore && HW.seedstore.from === 'THE SEED'
     && /id: 'seedstore'/.test(LB) && pics.every(p => fs.existsSync(path.join(ROOT, p)));
@@ -45,32 +46,33 @@ ok('D1 his rows, THE SEED STORE earned by SEED alone, his prize, and his picture
 const hbOpen = JSON.parse(JSON.stringify(HB)); hbOpen.unlocks.seedstore = { start: true };
 ok('P1 planted: THE SEED STORE open from the start turns D1 red', !D1(MAP, ROWS, hbOpen), 'start: true');
 
-const M1 = rows => rows.filter(b => b.verb).every(b => !!b.verb.place_after && !!PICS[b.verb.place_after]);
-ok('M1 every verb\'s mark has its own picture (its row\'s place_after, on disk in boss_places.json)', M1(ROWS),
-  ROWS.filter(b => b.verb && !(b.verb.place_after && PICS[b.verb.place_after])).map(b => b.verb.id).join(', ') || ROWS.filter(b => b.verb).length + ' verbs');
-ok('P2 planted: SOW with no place_after (the bug: it drew THE FILTER\'s water) turns M1 red',
-  !M1(ROWS.map(b => b.verb && b.verb.id === 'sow' ? Object.assign({}, b, { verb: Object.assign({}, b.verb, { place_after: null }) }) : b)), 'sow');
+/* RE-AIMED 12/12 (BOSSES SEVEN, VAMILY rule 568(b)): no verb leaves a mark on a map block any more (no place_after, no plot); the map
+   draws nothing of a verb, from a row or from a typed list */
 const BJ = fs.readFileSync(path.join(ROOT, 'slices/bohemia_bosses.js'), 'utf8');
-ok('M2 the map draws a mark from its row, never from a list typed in the page', /function propOf\(id\)/.test(BJ) && !/var PROP = \{/.test(BJ), 'propOf');
+const M1 = (rows, src) => rows.filter(b => b.verb).every(b => !('place_after' in b.verb)) && !/function propOf\(/.test(src) && !/var PROP = \{/.test(src) && !/function plotsTick\(/.test(src);
+ok('M1 no verb leaves a mark on the map: no place_after in any row, no mark drawn, no plot', M1(ROWS, BJ), ROWS.filter(b => b.verb && 'place_after' in b.verb).map(b => b.verb.id).join(', ') || ROWS.filter(b => b.verb).length + ' verbs, none');
+ok('P2 planted: SOW\'s mark back on the map turns M1 red', !M1(ROWS.map(b => b.verb && b.verb.id === 'sow' ? Object.assign({}, b, { verb: Object.assign({}, b.verb, { place_after: 'seedtray' }) }) : b), BJ), 'sow');
 
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'theseed-'));
 cp.spawnSync('node', [path.join(ROOT, 'tools/bohemia_bosses_the_whole_ladder_11_26_26.js'), 'phone_portrait', out],
   { env: Object.assign({}, process.env, { LADDER_ONLY: 'THE SEED', LADDER_QUICK: 'read', LADDER_AFTER: '1', LADDER_CAM: '1', LADDER_THROTTLE: '1', LADDER_SPEED: '4' }), encoding: 'utf8', timeout: 540000 });
 let x = null; try { x = fs.readFileSync(path.join(out, 'ladder.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)).filter(r => r.n === 'THE SEED' && r.ok)[0]; } catch (e) {}
-const W1 = q => !!q && q.ok.S && q.ok.F && q.ok.M && q.ok.E && (Array.isArray(q.errs) ? q.errs.length === 0 : (q.errs | 0) === 0) && /SEED BEDS ARE YOURS/.test(String(q.cardText || '') + ' ' + JSON.stringify(q.cardLines || []));
-ok('W1 played for real: found by his sign, fought to LEAVE, his map changed, his card says the seed beds are yours', W1(x),
+const W1 = q => !!q && q.ok.S && q.ok.F && q.ok.M && q.ok.E && (Array.isArray(q.errs) ? q.errs.length === 0 : (q.errs | 0) === 0) && /SEED BEDS ARE OPEN TO EVERYBODY/.test(String(q.cardText || '') + ' ' + JSON.stringify(q.cardLines || []));
+ok('W1 played for real: found by his sign, fought to LEAVE, his map changed, his card says his seed beds are open to everybody', W1(x),
   x ? JSON.stringify({ ok: x.ok, errs: x.errs, card: (x.cardLines || []).join(' | ') }) : 'not walked');
 ok('P3 planted: a walk with no map change turns W1 red', !W1(x && Object.assign({}, x, { ok: Object.assign({}, x.ok, { M: false }) })), 'M false');
-const A = x && x.after;
-const V1 = a => !!a && a.verbHere && a.verbHere.id === 'seed' && /button/.test(String(a.tapped)) && !!a.used && a.used.id === 'seed' && !!a.plots && a.plots.n >= 1;
-ok('V1 his verb: the phone\'s band is SEED at his place, a real tap on it plants a plot', V1(A), A ? JSON.stringify({ band: A.verbHere && A.verbHere.button, tapped: A.tapped, plots: A.plots }) : 'not walked');
-ok('P4 planted: a tap that planted nothing turns V1 red', !V1(A && Object.assign({}, A, { plots: { n: 0 } })), 'no plot');
-const Y1 = a => !!a && a.daily && a.daily.paid && a.daily.paid.got > 0 && a.daily.paid.plots >= 1;
-ok('Y1 the plot pays: a day on the map\'s own clock and the plots put FOOD in the wagon, no stop, no tap', Y1(A), A ? JSON.stringify(A.daily) : 'not walked');
-ok('P5 planted: a day that paid nothing turns Y1 red', !Y1(A && Object.assign({}, A, { daily: { paid: { got: 0, plots: 1 } } })), 'got 0');
-const R1 = a => !!a && a.held && a.held.marks > 0 && a.stop && a.stop.food > 0;
-ok('R1 his ground: a stop on one of his seed beds picks FOOD', R1(A), A ? JSON.stringify({ held: A.held, stop: A.stop && { food: A.stop.food } }) : 'not walked');
-ok('P6 planted: a bed that gave nothing turns R1 red', !R1(A && Object.assign({}, A, { stop: { food: 0 } })), 'food 0');
+const A = x && x.after, ROW = ROWS.filter(b => b.n === 'THE SEED')[0] || {};
+/* RE-AIMED 12/12 (BOSSES SEVEN, VAMILY rule 568(b): 'when we kill bosses, I don't want their little bullshit action trophy... on my phone'):
+   his help is AT YOUR PLACE, by itself (tools/bohemia_bosses_at_home_legs.js, the late bosses' one reading) */
+const AH = require(path.join(ROOT, 'tools/bohemia_bosses_at_home_legs.js'));
+const V1 = a => AH.standsThere(a, ROW) && AH.dayPaid(a, ROW);
+ok('V1 at your place: THE LIBRARIAN lives there and says it; a morning away from it puts by ' + JSON.stringify((ROW.verb && ROW.verb.home && ROW.verb.home.day) || {}) + ', no button', V1(A),
+  A ? JSON.stringify({ does: A.home0 && A.home0.does, says: A.says, morning: A.morning && A.morning.last && A.morning.last.gave, wagon: A.morning && A.morning.food }) : 'not walked');
+ok('P4 planted: a morning that paid nothing turns V1 red', !V1(A && Object.assign({}, A, { morning: { last: { gave: {} }, food: 0 } })), 'nothing put by');
+ok('N1 no boss button anywhere: no band on the phone, no verb on the bosses\' API', AH.noBand(A), A ? JSON.stringify({ band: A.band, api: A.api }) : 'not walked');
+ok('P5 planted: the band back on the phone turns N1 red', !AH.noBand(A && Object.assign({}, A, { band: { vb: true, band: true } })), 'a .vb');
+ok('R1 his ground: a stop on one of his seed beds picks nothing (his help is at your place)', AH.stopNothing(A), A ? JSON.stringify({ held: A.held, stop: A.stop && { food: A.stop.food } }) : 'not walked');
+ok('P6 planted: a stop that gave food turns R1 red', !AH.stopNothing(A && Object.assign({}, A, { stop: { food: 2 } })), 'food 2');
 const B1 = a => !!a && a.locks && a.locks.seedstore && a.locks.seedstore.open && a.locks.seedstore.by === 'boss';
 ok('B1 his building: the home engine opens THE SEED STORE from the bosses beaten', B1(A), A && A.locks ? JSON.stringify(A.locks.seedstore) : 'not walked');
 ok('P7 planted: THE SEED STORE still shut turns B1 red', !B1(A && Object.assign({}, A, { locks: { seedstore: { open: false } } })), 'shut');

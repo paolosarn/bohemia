@@ -1,0 +1,119 @@
+{
+ "tag": "after",
+ "profile": "phone_portrait",
+ "planted": [
+  62,
+  41
+ ],
+ "fell": [
+  {
+   "n": "THE POT",
+   "fallen": true
+  },
+  {
+   "n": "THE TAP",
+   "fallen": true
+  },
+  {
+   "n": "THE FILTER",
+   "fallen": true
+  }
+ ],
+ "spot": [
+  63,
+  40
+ ],
+ "band": {
+  "vbExists": false,
+  "shown": false,
+  "text": null
+ },
+ "verbHere": "n/a",
+ "home": [
+  {
+   "id": "prize:cook",
+   "kind": "prize",
+   "name": "HIS POT",
+   "lot": 11,
+   "does": "Your kitchen now. Resting at your place, the crew eats hot and heals twice as fast."
+  },
+  {
+   "id": "prize:open",
+   "kind": "prize",
+   "name": "HIS WRENCH",
+   "lot": 10,
+   "does": "Your own main. Every morning: +1 food and water, and the neighbours pay a battery for their jugs."
+  },
+  {
+   "id": "prize:purify",
+   "kind": "prize",
+   "name": "HIS FILTER",
+   "lot": 9,
+   "does": "Clean water at home. Resting at your place, every fresh wound closes a day sooner, every day."
+  }
+ ],
+ "sheet": null,
+ "help": {
+  "list": [
+   {
+    "verb": "cook",
+    "from": "THE POT",
+    "name": "HIS POT",
+    "person": false,
+    "line": "Your kitchen now. Resting at your place, the crew eats hot and heals twice as fast.",
+    "shapes": [
+     "rest"
+    ]
+   },
+   {
+    "verb": "open",
+    "from": "THE TAP",
+    "name": "HIS WRENCH",
+    "person": false,
+    "line": "Your own main. Every morning: +1 food and water, and the neighbours pay a battery for their jugs.",
+    "shapes": [
+     "day"
+    ]
+   },
+   {
+    "verb": "purify",
+    "from": "THE FILTER",
+    "name": "HIS FILTER",
+    "person": false,
+    "line": "Clean water at home. Resting at your place, every fresh wound closes a day sooner, every day.",
+    "shapes": [
+     "rest"
+    ]
+   }
+  ],
+  "day": {
+   "food": 1,
+   "batteries": 1
+  },
+  "rest": [
+   "wound_days"
+  ],
+  "blood": 2,
+  "made": [],
+  "watch": 0,
+  "last": {
+   "day": 3,
+   "days": 1,
+   "gave": {
+    "food": 1,
+    "batteries": 1
+   },
+   "made": []
+  },
+  "restLast": {
+   "day": 3,
+   "did": [],
+   "blood": 2
+  },
+  "births": 0,
+  "at": true,
+  "draft": true
+ },
+ "deskLine": null,
+ "errs": []
+}

@@ -248,61 +248,52 @@ const say = (s) => console.log(s);
     R.dressed = await fr.evaluate(() => { const d = window.__BOSS_DRESSED; return d ? { n: d.n, men: d.band.length, days: d.days, fixed: !!d.fixed } : null; }).catch(() => null);   /* rule 599 (BOSSES SIX 12/8): his fixed men and his fixed day */
     R.cardLines = await fr.evaluate(() => [].slice.call(document.querySelectorAll('#roadcard .rcground')).map(x => x.textContent)).catch(() => null);
     R.frames = { fight: fightM, beat: beatM };
-    /* LADDER_AFTER=1 (BOSSES 11/29, rule 497): what his fall hands over, used for real on the map after it: his verb where the phone's
-       band lights it (a real tap on its button), a stop on one of what he held, and the building it opens at your place (the home
-       engine's own locks read from the bosses beaten) */
+    /* LADDER_AFTER=1 (BOSSES 11/29, rule 497; RE-AIMED 12/12 by BOSSES SEVEN, VAMILY rule 568(b): 'when we kill bosses, I don't want their
+       little bullshit action trophy like cook food, heal quicker on my phone either'): what his fall hands over pays AT HIS PLACE, by
+       itself. Read for real after the fall: no boss control on the phone (no .vb, no verb band, no verbHere or use on the bosses' API);
+       his place planted (beside the crew, the home map's own plant, if it was not); the thing or the person standing there saying what
+       it does; a morning away from it (the goods it puts by); a day resting there (what it did: the cut back on ice, the man seen, the
+       wound closed, the armour mended); the days a made thing takes (into the bag, a birth); a stop on what he held picks nothing; the
+       building it opens at your place (the home engine's own locks read from the bosses beaten) */
     if (process.env.LADDER_AFTER === '1' && R.fallen) {
       const wagon = () => fr.evaluate(() => { try { return JSON.parse(localStorage.getItem('bohemia.supplies.v1') || 'null'); } catch (e) { return null; } }).catch(() => null);
-      const A = {};
+      const A = {}, vid = row.verb && row.verb.id, HM = (row.verb && row.verb.home) || {};
       A.locks = await fr.evaluate(() => { try { const v = BohemiaBosses.state().verbs || {}; return BohemiaHome.locks({ verbs: v }); } catch (e) { return String(e); } }).catch(() => null);
-      /* BOSSES FOUR 12/6: THE COLD's CHILL keeps the stash's meat: one cut of a kill, made by the meat's own cutItem (a kill in play puts
-         it there; this walk fights no beast), turning, six hours left; what the verb did to it is read after */
+      await page.waitForTimeout(1200);   /* the phone repaints on its own beat */
+      A.band = await page.evaluate(() => ({ vb: !!document.querySelector('#bohphone .vb'), band: !!document.querySelector('#bohphone .bpctx.verb') })).catch(() => null);
+      A.api = await fr.evaluate(() => !!(BohemiaBosses.verbHere || BohemiaBosses.use || BohemiaBosses.verbBand)).catch(() => null);
+      A.planted = await fr.evaluate(() => { let r = null; try { r = BohemiaHomeMap.rec(); } catch (e) {} if (r && r.planted) return [r.planted.x | 0, r.planted.y | 0];
+        const x0 = city.x, y0 = city.y; let at = null;
+        for (let q = 2; q < 30 && !at; q++) for (let dy = -q; dy <= q && !at; dy++) for (let dx = -q; dx <= q; dx++) { const x = x0 + dx, y = y0 + dy; if (!cityWalkable(x, y)) continue; const ch = BohemiaHomeMap.choose(x, y); if (ch && ch.g && ch.g.ok) { at = [ch.x, ch.y]; break; } }
+        if (at) { BohemiaHomeMap.plantAt(at[0], at[1]); try { homeSave(); } catch (e) {} } return at; }).catch(e => String(e));
+      const home = () => fr.evaluate((vid) => { try { BohemiaBosses.homeTick(); const H = BohemiaBosses.home(), r = BohemiaHomeMap.rec(), t = (r.things || []).concat(r.waiting || []).filter(x => x.id === 'prize:' + vid)[0];
+        return { listed: !!(H && H.list.some(g => g.verb === vid)), does: t ? (t.does || null) : null, last: H && H.last, rest: H && H.restLast, births: H ? H.births : 0 }; } catch (e) { return { err: String(e) }; } }, vid).catch(() => null);
+      const day = (atHome) => fr.evaluate((atHome) => { try { const r = BohemiaHomeMap.rec(); city.x = r.planted.x + (atHome ? 0 : 7); city.y = r.planted.y + (atHome ? 0 : 7); DAY.day += 1; render(); } catch (e) {} }, atHome);   /* the day turns, no hours spent (the help, not the hours' own healing, is what is read) */
+      A.home0 = await home();
+      if (row.verb && row.verb.hand && row.verb.hand.person) A.says = await fr.evaluate((nm) => { try { return BohemiaBosses.homeSays(nm); } catch (e) { return null; } }, row.verb.hand.person.name).catch(() => null);
+      /* the conditions his help needs, set the way play leaves them: a turning cut (THE COLD), a hurt man and a fresh wound (THE WARD,
+         THE TOOTH, THE FILTER), worn armour (THE SMITH), meds in the bag (rule 564), a battery for a fade (THE BARBER) */
       const cutFresh = () => fr.evaluate(() => { try { const b = JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]').filter(x => x && x.kind === 'meat'); return b.length ? b[b.length - 1].fresh : null; } catch (e) { return null; } }).catch(() => null);
-      if (row.verb && row.verb.id === 'chill') A.cut0 = await fr.evaluate(() => { try { const it = BohemiaCarcass.cutItem('meat', 'bison', 40, 'bison'); it.fresh = 360;
+      if (HM.rest) await fr.evaluate(() => { try { const w = wagonGet() || {}; w.meds = Math.max(w.meds | 0, 100); wagonPut(w); BohemiaPurse.credit(purseGet(), 'electricity', 20, 'the walk', 'ladder:rest', null);
+        const C = BohemiaCondition, s = C.get(), k = Object.keys(s.men)[0]; if (k) { s.men[k].lostHp = Math.max(s.men[k].lostHp || 0, 12); s.men[k].wound = { mark: 'cut', left: 6, of: 6 }; s.men[k].lostH = Math.max(s.men[k].lostH || 0, 8); localStorage.setItem(C.KEY, JSON.stringify(s)); } } catch (e) {} }).catch(() => {});
+      /* a morning away from it */
+      const w0 = await wagon(); await day(false); await page.waitForTimeout(400); A.morning = (await home()) || null; const w1 = await wagon();
+      A.morning.food = w0 && w1 ? (w1.food | 0) - (w0.food | 0) : null; A.morning.tape = w0 && w1 ? (w1.tape | 0) - (w0.tape | 0) : null;
+      /* a day resting there */
+      if (HM.rest && HM.rest.chill) A.cut0 = await fr.evaluate(() => { try { const it = BohemiaCarcass.cutItem('meat', 'bison', 40, 'bison'); it.fresh = 360;
         const b = JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]'); b.push(it); localStorage.setItem('bohemia.bag.v1', JSON.stringify(b)); return it.fresh; } catch (e) { return String(e); } }).catch(() => null);
-      A.verbHere = await fr.evaluate(() => { try { return BohemiaBosses.verbHere(); } catch (e) { return String(e); } }).catch(() => null);
-      /* BOSSES THREE 12/5: where the band was read: the company, his place, your place (a home verb on the band at his door, SOW at THE
-         SEED's and SMELT at THE VAT's, 12/5, is read here, not guessed) */
-      A.where = await fr.evaluate((n) => { const f = BohemiaHisMap.state().boss.found[n]; let r = null; try { r = BohemiaHomeMap.rec(); } catch (e) {}
-        return { at: [city.x, city.y], his: f ? [f.x, f.y] : null, home: r && r.planted ? [r.planted.x | 0, r.planted.y | 0] : null, travel: !!(window.TRAVEL && TRAVEL.path && TRAVEL.i < TRAVEL.path.length) }; }, n).catch(e => String(e));
-      const w0 = await wagon();
-      if (A.verbHere && A.verbHere.id && !A.verbHere.off) {
-        await page.waitForTimeout(1200);   /* the phone's band repaints on its own beat (bohemia_phone.js __THE_BOSS_VERB_ON_THE_PHONE__) */
-        const b = await page.$('button.vb'), vis = b && await b.isVisible().catch(() => false);
-        if (vis) { await tapEl(b); A.tapped = 'the phone\'s button'; } else { A.tapped = 'use() (the band was not up)'; await fr.evaluate((id) => { try { BohemiaBosses.use(id); } catch (e) {} }, A.verbHere.id); }
-        await page.waitForTimeout(1500);
-      }
-      const w1 = await wagon(); A.verbFood = w0 && w1 ? (w1.food | 0) - (w0.food | 0) : null; A.verbTape = w0 && w1 ? (w1.tape | 0) - (w0.tape | 0) : null;
-      A.batch = await fr.evaluate(() => { try { return BohemiaBosses.culture ? BohemiaBosses.culture() : null; } catch (e) { return null; } }).catch(() => null);   /* BOSSES THREE 12/5: THE VAT's CULTURE, what it paid and made */
-      if (row.verb && row.verb.id === 'chill') { A.chill = await fr.evaluate(() => { try { return BohemiaBosses.chill ? BohemiaBosses.chill() : null; } catch (e) { return null; } }).catch(() => null); A.cut1 = await cutFresh(); }   /* BOSSES FOUR 12/6: THE COLD's CHILL */
-      A.used = await fr.evaluate(() => { try { return (BohemiaBosses.last().used || []).slice(-1)[0] || null; } catch (e) { return null; } }).catch(() => null);
-      /* BOSSES THREE 12/5: a verb whose row names its own words for why it is off (THE VAT's NO POWER): a day on the map's own clock (so
-         it is not cooling), the purse emptied, the band read where he stands, the purse put back and the band read again */
-      if (row.verb && row.verb.why && A.used && A.used.id === row.verb.id) {
-        await fr.evaluate(() => { try { advance(24 * 60); render(); } catch (e) {} }); await page.waitForTimeout(900);
-        A.why = await fr.evaluate(() => { try { const P = BohemiaPurse, bal = P.balance(purseGet(), 'electricity') | 0;
-          if (bal > 0) P.debit(purseGet(), 'electricity', bal, 'the gate empties the purse', 'gate:why:out', null);
-          const id = BohemiaBosses.last().used.slice(-1)[0].id, empty = P.balance(purseGet(), 'electricity') | 0, off = BohemiaBosses.verbBand(id), band = BohemiaBosses.verbHere();
-          if (bal > 0) P.credit(purseGet(), 'electricity', bal, 'the gate puts the purse back', 'gate:why:back', null);
-          const on = BohemiaBosses.verbBand(id);   /* his verb's own button (the band itself shows another verb that works, if one does) */
-          return { had: bal, empty: empty, off: off && { id: off.id, button: off.button, why: off.why, off: off.off }, band: band && band.button, back: on && { id: on.id, button: on.button, off: on.off } }; } catch (e) { return String(e); } }).catch(() => null);
-      }
-      /* BOSSES THREE 12/5: what he held, whatever its kind, read off the page's own REACH (BohemiaBosses.reach), not a hand list here */
+      if (HM.rest) { await day(true); await page.waitForTimeout(400); A.rest = (await home()) || null; if (HM.rest.chill) A.cut1 = await cutFresh(); }
+      /* the days a made thing takes */
+      if (HM.made) { const bag0 = await fr.evaluate(() => (JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || []).length).catch(() => null);
+        for (let k = 0; k < (HM.made.every | 0) + 1; k++) { await day(false); await page.waitForTimeout(250); await home(); }
+        const H2 = await home(), bag1 = await fr.evaluate(() => (JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || []).length).catch(() => null);
+        A.made = { bag: bag0 != null && bag1 != null ? bag1 - bag0 : null, births: H2 ? H2.births : 0, last: H2 && H2.last }; }
+      /* what he held, whatever its kind, read off the page's own REACH: a stop on it picks nothing now */
       const held = await fr.evaluate((n) => { try { const q = BohemiaBosses.reach(n); return q ? JSON.parse(JSON.stringify(q)) : null; } catch (e) { return null; } }, n).catch(() => null);
       A.held = held ? { kind: held.kind, marks: (held.marks || []).length, fell: held.fell, said: held.said } : null;
       if (held && held.marks && held.marks.length) {
         const m = held.marks[0].at, f0 = await wagon(); await go(m); await settle(); await page.waitForTimeout(1500);
-        const f1 = await wagon(); A.stop = { at: m, food: f0 && f1 ? (f1.food | 0) - (f0.food | 0) : null,
-          used: await fr.evaluate(() => { try { return BohemiaBosses.last().reachUsed || window.__BOSS_REACH_USED || null; } catch (e) { return null; } }).catch(() => null) };
-      }
-      /* BOSSES TWO 12/4: a verb that plants (THE SEED's): the plot it left, then a day on the map's own clock and what the plots paid */
-      A.plots = await fr.evaluate(() => { try { return BohemiaBosses.plots ? BohemiaBosses.plots() : null; } catch (e) { return null; } }).catch(() => null);
-      if (A.plots && A.plots.n > 0) {
-        const d0 = await wagon();
-        await fr.evaluate(() => { try { advance(24 * 60); render(); } catch (e) {} });
-        await page.waitForTimeout(1500); await fr.evaluate(() => { try { BohemiaBosses.plotsTick(); } catch (e) {} }); await page.waitForTimeout(600);
-        const d1 = await wagon();
-        A.daily = { food: d0 && d1 ? (d1.food | 0) - (d0.food | 0) : null, paid: await fr.evaluate(() => window.__BOSS_PLOTS_PAID || null).catch(() => null) };
+        const f1 = await wagon(); A.stop = { at: m, food: f0 && f1 ? (f1.food | 0) - (f0.food | 0) : null };
       }
       /* BOSSES THREE 12/5 (BOSSES TWO's NEXT 3), LADDER_CAM=1: the person his hand names moves in at your place and his place's ONE
          CAMERA has her on the glass, walked the next-three gate's own way (tools/bohemia_bosses_his_camera.js, one walk for both) */

@@ -9,12 +9,13 @@
      C1  CHILL's price lives in its row alone: the page carries no typed copy of it (ECONOMY's battery table finds a price by the first
          'cost = V.cost | 0 || n' in the page)
      W1  played for real on the demo upright (the twenty-two before him found by their signs and felled the map's own way): found by
-         his sign, fought to LEAVE, his map changed ('REEFERS ARE YOURS' on his card), no page error
-     V1  his verb: at his place the phone's band is CHILL; a real tap takes the row's batteries and puts the stash's cut back on ice
-         (the cut, six hours left, keeps the row's hours more, never past its cap)
-     N1  no power: a day on, the purse emptied, CHILL's own button at his place says NO POWER (the row's own word), and lights again
-         when the purse is back
-     R1  his ground: a stop on one of his reefers picks FOOD
+         his sign, fought to LEAVE, his map changed ('HIS REEFERS ARE OPEN TO EVERYBODY' on his card), no page error
+     V1  RE-AIMED 12/12 (BOSSES SEVEN, VAMILY rule 568(b): 'I don't want their little bullshit action trophy... on my phone'): his help
+         is AT YOUR PLACE: THE ENGINEER lives there and says what he does; a day resting there puts the stash's cut back on ice (six
+         hours left, it keeps the row's hours more, never past its cap), no price, no button
+     N1  RE-AIMED 12/12 (568(b)): no CHILL button anywhere: the phone has no boss band and the bosses' API no verb (the old NO POWER
+         band is gone with it)
+     R1  RE-AIMED 12/12 (568(b)): a stop on one of his reefers picks nothing (what he held is everybody's; his help is at your place)
      B1  his building: the home engine's own locks, read from the bosses beaten, open THE COLD ROOM (and it was shut before him: D1)
      H1  his own body: his row's look is his own model on the fight's sheet (kind boss, own kit), his face on the bosses' strip and in
          PORTRAIT's manifest, and the boss on the walked board wears it
@@ -38,8 +39,8 @@ const D1 = (mapRows, rows, hb) => {
   const mi = mapRows.findIndex(b => b.n === 'THE COLD'), m = mapRows[mi], r = rows.filter(b => b.n === 'THE COLD')[0], u = hb.unlocks && hb.unlocks.coldroom;
   const prize = r && W.filter(w => w.name === r.boss.weapon)[0];
   return !!m && mi > 0 && mapRows[mi - 1].n === 'THE VAT' && m.sign && m.sign.says && !('act' in m) && !!r && !('act' in r) && r.verb && r.verb.id === 'chill'
-    && (r.verb.cost | 0) > 0 && (r.verb.hours | 0) > 0 && (r.verb.keep_max_h | 0) >= (r.verb.hours | 0) && r.verb.why && r.verb.why['no batteries'] === 'NO POWER' && r.verb.why['no meat']
-    && r.reefers && r.lair && (DATA.verbs_order || []).indexOf('chill') >= 0
+    && !!r.verb.home && !!r.verb.home.rest && !!r.verb.home.rest.chill && (r.verb.home.rest.chill.hours | 0) > 0 && (r.verb.home.rest.chill.cap | 0) >= (r.verb.home.rest.chill.hours | 0) && !('why' in r.verb) && !('cost' in r.verb)
+    && r.reefers && r.lair
     && !!prize && prize.named && prize.named.guarded_by === 'THE COLD'
     && !!u && !u.start && (u.by || []).length === 1 && u.by[0].kind === 'boss' && u.by[0].verb === 'chill' && !!hb.builds.coldroom && !!HW.coldroom && HW.coldroom.from === 'THE COLD'
     && /id: 'coldroom'/.test(LB) && !!HEARD.coldroom && pics.every(p => fs.existsSync(path.join(ROOT, p))) && TIES.filter(t => t.boss === 'THE COLD').length === 1;
@@ -49,34 +50,32 @@ const hbOpen = JSON.parse(JSON.stringify(HB)); hbOpen.unlocks.coldroom = { start
 ok('P1 planted: THE COLD ROOM open from the start turns D1 red', !D1(MAP, ROWS, hbOpen), 'start: true');
 
 const BJ = fs.readFileSync(path.join(ROOT, 'slices/bohemia_bosses.js'), 'utf8');
-const C1 = src => { const b = (src.match(/function chillAll\(V\) \{[\s\S]*?\n  \}/) || [''])[0], a = (src.match(/if \(id === 'chill'\) \{[\s\S]*?\n    \}/) || [''])[0];
-  return !!b && !!a && !/V\.cost \| 0 \|\|/.test(b + a) && !/V\.hours \| 0 \|\|/.test(b); };
-ok('C1 CHILL\'s price and its hours live in its row alone (no typed copy in the page for the battery table to take)', C1(BJ), 'chillAll and its applies()');
-ok('P2 planted: a typed fallback in the compressor turns C1 red',
-  !C1(BJ.replace('var cost = V.cost | 0, paid = 0, C = root.BohemiaCarcass;', 'var cost = V.cost | 0 || 2, paid = 0, C = root.BohemiaCarcass;')), '|| 2');
+/* RE-AIMED 12/12 (BOSSES SEVEN, rule 568(b)): the compressor at your place takes no price, and its hours live in the row alone */
+const C1 = src => { const b = (src.match(/function chillAll\(V\) \{[\s\S]*?\n  \}/) || [''])[0];
+  return !!b && !/BohemiaPurse\.debit/.test(b) && !/V\.hours \| 0 \|\| \d/.test(b) && !/function applies\(/.test(src); };
+ok('C1 THE ENGINEER\'s compressor at your place takes no price and its hours live in its row alone (no typed copy in the page)', C1(BJ), 'chillAll');
+ok('P2 planted: a price back on the compressor turns C1 red',
+  !C1(BJ.replace("var C = root.BohemiaCarcass; if (!V || !(V.hours > 0)", "BohemiaPurse.debit(purseGet(), 'electricity', 2, 'the compressor', 'x', 0); var C = root.BohemiaCarcass; if (!V || !(V.hours > 0)")), 'a debit');
 
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'thecold-'));
 cp.spawnSync('node', [path.join(ROOT, 'tools/bohemia_bosses_the_whole_ladder_11_26_26.js'), 'phone_portrait', out],
   { env: Object.assign({}, process.env, { LADDER_ONLY: 'THE COLD', LADDER_QUICK: 'read', LADDER_AFTER: '1', LADDER_CAM: '1', LADDER_THROTTLE: '1', LADDER_SPEED: '4' }), encoding: 'utf8', timeout: 540000 });
 let x = null; try { x = fs.readFileSync(path.join(out, 'ladder.jsonl'), 'utf8').trim().split('\n').map(l => JSON.parse(l)).filter(r => r.n === 'THE COLD' && r.ok)[0]; } catch (e) {}
-const W1 = q => !!q && q.ok.S && q.ok.F && q.ok.M && q.ok.E && (Array.isArray(q.errs) ? q.errs.length === 0 : (q.errs | 0) === 0) && /REEFERS ARE YOURS/.test(String(q.cardText || '') + ' ' + JSON.stringify(q.cardLines || []));
-ok('W1 played for real: found by his sign, fought to LEAVE, his map changed, his card says the reefers are yours', W1(x),
+const W1 = q => !!q && q.ok.S && q.ok.F && q.ok.M && q.ok.E && (Array.isArray(q.errs) ? q.errs.length === 0 : (q.errs | 0) === 0) && /REEFERS ARE OPEN TO EVERYBODY/.test(String(q.cardText || '') + ' ' + JSON.stringify(q.cardLines || []));
+ok('W1 played for real: found by his sign, fought to LEAVE, his map changed, his card says his reefers are open to everybody', W1(x),
   x ? JSON.stringify({ ok: x.ok, errs: x.errs, card: (x.cardLines || []).join(' | ') }) : 'not walked');
 ok('P3 planted: a walk with no map change turns W1 red', !W1(x && Object.assign({}, x, { ok: Object.assign({}, x.ok, { M: false }) })), 'M false');
-const A = x && x.after, V = (ROWS.filter(b => b.n === 'THE COLD')[0] || {}).verb || {};
-const V1 = a => !!a && a.verbHere && a.verbHere.id === 'chill' && /button/.test(String(a.tapped)) && !!a.used && a.used.id === 'chill'
-  && !!a.chill && a.chill.paid === (V.cost | 0) && a.chill.cuts >= 1 && a.cut0 === 360 && a.cut1 === Math.min((V.keep_max_h | 0) * 60, 360 + (V.hours | 0) * 60);
-ok('V1 his verb: the phone\'s band is CHILL at his place, a real tap takes ' + V.cost + ' batteries and the stash\'s cut (six hours left) keeps ' + V.hours + ' hours more', V1(A),
-  A ? JSON.stringify({ band: A.verbHere && A.verbHere.button, tapped: A.tapped, chill: A.chill, cut: [A.cut0, A.cut1] }) : 'not walked');
-ok('P4 planted: a compressor that kept nothing turns V1 red', !V1(A && Object.assign({}, A, { chill: { paid: 0, cuts: 0 }, cut1: A.cut0 })), 'nothing kept');
-const N1 = a => !!a && a.why && typeof a.why === 'object' && a.why.had >= (V.cost | 0) && a.why.empty === 0 && !!a.why.off && a.why.off.id === 'chill' && a.why.off.off
-  && a.why.off.button === 'NO POWER' && !!a.why.back && a.why.back.id === 'chill' && !a.why.back.off;
-ok('N1 no power: a day on with the purse empty CHILL\'s button says NO POWER, and lights again with the purse back', N1(A), A ? JSON.stringify(A.why) : 'not walked');
-ok('P5 planted: a band that said the cooling word with no power (the old way) turns N1 red',
-  !N1(A && A.why && Object.assign({}, A, { why: Object.assign({}, A.why, { off: Object.assign({}, A.why.off, { button: 'CHILL TOMORROW' }) }) })), 'CHILL TOMORROW');
-const R1 = a => !!a && a.held && a.held.kind === 'reefers' && a.held.marks > 0 && a.stop && a.stop.food > 0;
-ok('R1 his ground: a stop on one of his reefers picks FOOD', R1(A), A ? JSON.stringify({ held: A.held, stop: A.stop && { food: A.stop.food } }) : 'not walked');
-ok('P6 planted: a tank that gave nothing turns R1 red', !R1(A && Object.assign({}, A, { stop: { food: 0 } })), 'food 0');
+const A = x && x.after, ROW = ROWS.filter(b => b.n === 'THE COLD')[0] || {}, V = (ROW.verb && ROW.verb.home && ROW.verb.home.rest && ROW.verb.home.rest.chill) || {};
+const AH = require(path.join(ROOT, 'tools/bohemia_bosses_at_home_legs.js'));
+const V1 = a => !!a && AH.standsThere(a, ROW) && !!a.rest && !!a.rest.rest && (a.rest.rest.did || []).some(d => d.verb === 'chill' && d.cuts >= 1)
+  && a.cut0 === 360 && a.cut1 === Math.min((V.cap | 0) * 60, 360 + (V.hours | 0) * 60);
+ok('V1 at your place: THE ENGINEER lives there and says it; a day resting there puts the stash\'s cut (six hours left) back on ice, ' + V.hours + ' hours more, no price, no button', V1(A),
+  A ? JSON.stringify({ does: A.home0 && A.home0.does, says: A.says, rest: A.rest && A.rest.rest, cut: [A.cut0, A.cut1] }) : 'not walked');
+ok('P4 planted: a compressor that kept nothing turns V1 red', !V1(A && Object.assign({}, A, { cut1: A.cut0 })), 'nothing kept');
+ok('N1 no CHILL button anywhere: no boss band on the phone, no verb on the bosses\' API', AH.noBand(A), A ? JSON.stringify({ band: A.band, api: A.api }) : 'not walked');
+ok('P5 planted: the band back on the phone turns N1 red', !AH.noBand(A && Object.assign({}, A, { band: { vb: true, band: true } })), 'a .vb');
+ok('R1 his ground: a stop on one of his reefers picks nothing (his help is at your place)', AH.stopNothing(A), A ? JSON.stringify({ held: A.held, stop: A.stop && { food: A.stop.food } }) : 'not walked');
+ok('P6 planted: a reefer that gave food turns R1 red', !AH.stopNothing(A && Object.assign({}, A, { stop: { food: 2 } })), 'food 2');
 const B1 = a => !!a && a.locks && a.locks.coldroom && a.locks.coldroom.open && a.locks.coldroom.by === 'boss';
 ok('B1 his building: the home engine opens THE COLD ROOM from the bosses beaten', B1(A), A && A.locks ? JSON.stringify(A.locks.coldroom) : 'not walked');
 ok('P7 planted: THE COLD ROOM still shut turns B1 red', !B1(A && Object.assign({}, A, { locks: { coldroom: { open: false } } })), 'shut');
