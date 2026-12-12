@@ -226,3 +226,4 @@ Newest first.
 - 2026-12-12 | ASK | GROK_ASK_60_CIV5_RELIGION_CITY_STATES_2026_12_12.md | Civ V religion city-states
 - 2026-12-12 | ASK | GROK_ASK_61_CIV5_BUILDINGS_WONDERS_2026_12_12.md | Civ V buildings wonders
 - 2026-12-12 | ASK | GROK_ASK_62_CIV5_DIPLOMACY_ESPIONAGE_2026_12_12.md | Civ V diplomacy espionage
+- 2026-12-12 | ASK | GROK_ASK_63_CIV5_GREAT_PEOPLE_2026_12_12.md | Civ V Great People
