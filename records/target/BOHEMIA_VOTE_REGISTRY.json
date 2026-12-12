@@ -26653,6 +26653,33 @@
      },
      "record": "records/BOHEMIA_STATS_ONE_THE_EIGHT_SPELL_BOHEMIAN_12_12_26.md",
      "build": "BUILD 12/12j - THE EIGHT SPELL BOHEMIAN, EACH STAT WITH ITS STARS"
+    },
+    {
+     "id": "small-one-the-company-book-12-12",
+     "kind": "screen",
+     "lane": "small",
+     "sha": "bea899b94",
+     "made": "12/12",
+     "draft": true,
+     "title": "LET A MAN GO: PAY HIM OFF OR NOT, AND THE DEAD ARE COUNTED",
+     "said": "if I dismiss someone who's been with my group a long time, do I have to pay compensation like Battle Brothers?",
+     "why": "Letting a man go costs a battery a day he served (Battle Brothers' way) or nothing, and then the crew's mood drops; the dead are counted under your company with their bills, men earn nicknames, two unpaid nights make one walk, and a crewmate says a line when a man dies; take A is in the game. You see it in the RUN tab: CREW on the phone, pick a man, DISMISS.",
+     "options": [
+      "A, KEEP IT: PAY n BATTERIES, NOTHING or KEEP HIM, and THE DEAD: N under the company",
+      "B, PAY IS HALF: half a battery a day served, letting go stays cheaper",
+      "NONE: not like this (say what)"
+     ],
+     "show": {
+      "how": "image",
+      "src": "../records/target/small_one/SMALL_ONE_THE_PAYOFF_AND_THE_DEAD.webp"
+     },
+     "before_after": {
+      "before": "DISMISS was free and nobody minded; the dead vanished from the screen with no count and no bill; nobody walked over pay; no nicknames",
+      "after": "DISMISS asks LET DESI GO? 112 DAYS WITH YOU: PAY 112 BATTERIES, NOTHING (every man left loses mood, the reason said) or KEEP HIM; THE DEAD: 1 under the company, a tap shows RAUL \"THE DEPOSIT\" 112 DAYS and his bill",
+      "scale": "1:1"
+     },
+     "record": "records/BOHEMIA_SMALL_ONE_THE_COMPANY_BOOK_12_12_26.md",
+     "build": "BUILD 12/12m - THE COMPANY BOOK: THE PAYOFF, THE DEAD, THE NICKNAMES, THE UNPAID WALK"
     }
  ],
  "verdicts": [

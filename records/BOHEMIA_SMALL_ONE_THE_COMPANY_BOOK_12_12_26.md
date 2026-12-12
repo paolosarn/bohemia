@@ -36,7 +36,7 @@ else is a short marked block on a screen that already exists. No new screen, no 
   as a ghost, and he says why with his name on the phone, his face at the foot of the map when he has one, and the day's log.
 - THE SHEET: a brother's sheet keeps his battles and his kills; ours now always says both: '9 KILLS IN 4 FIGHTS, BEST: THE POT'S FOREMAN'.
 
-## WHAT IS LIVE (BUILD 12/12k)
+## WHAT IS LIVE (BUILD 12/12m)
 (a) THE PAYOFF. DISMISS says 'RAUL has been with you 112 days. Pay him off, 112 batteries, or let him go with nothing and the others see
     it... His wage stops.' The confirm asks 'LET RAUL GO?  112 DAYS WITH YOU' with PAY 112 BATTERIES (off when the purse cannot cover
     it), NOTHING and KEEP HIM. PAY is debited from the map's purse ('paid off: RAUL'), the bar repaints; NOTHING drops every man left.
@@ -60,7 +60,7 @@ else is a short marked block on a screen that already exists. No new screen, no 
     {unpaid 2, desert}: RAUL walked, '@raul Two nights, no pay. I'm gone before you wake up. Don't come looking.', the walked list
     {RAUL, dismissed, why deserted}, the company YOU and DESI. No page error.
 
-## NUMBERS (ours.json the_company_book, TUNING owns them)
+## NUMBERS (ours.json the_company_book, where the game reads them; each also a row small.<name> in TUNING's one numbers table, records/BOHEMIA_TUNING_NUMBERS_TABLE_DRAFT_9_28_26.json; TUNING owns them)
 payoff_per_day 1, payoff_min 1, payoff_skipped_mood -6, desert_after_unpaid_nights 2, warn_after_unpaid_nights 1, nick_boss 1,
 nick_kills_one_kind 10, nick_lived_at_one 1, nick_days 100.
 
