@@ -155,6 +155,9 @@ button{font:inherit;color:inherit}
 #stash{grid-area:stash}
 #tabs{display:flex;gap:3px;align-items:center}
 #tabs .n{flex:1;font-size:9px;color:var(--dim);letter-spacing:.5px;white-space:nowrap}
+.grow{font-size:9px;line-height:1.3;color:var(--dim);letter-spacing:.3px;padding:2px 2px 0}
+#title .grow{display:block;padding:2px 0 0;font-weight:400;letter-spacing:.3px;text-transform:none} #ptree .grow{padding:0 4px 3px}   /* TEACH ONE (rule 635(b)): how the stash grows, small, no box */
+#said .tsay{display:flex;align-items:center;gap:6px;color:var(--ink)} #said .tsay canvas{width:28px;height:28px;flex:0 0 28px;border-radius:4px;image-rendering:pixelated} #said .tsay b{color:var(--gold);letter-spacing:1px;margin-right:4px}   /* TEACH ONE (rule 635(a)): his man says the way out, his face in the one line */
 #tabs button{min-height:44px;padding:0 8px;text-align:left;background:var(--plate);border:1px solid var(--line);border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.5px}
 #tabs button.on{border-color:var(--gold);color:var(--gold)}
 #tabs button.perk{background:linear-gradient(#5a4320,#3a2b16);color:var(--gold);border-color:var(--gold)}
@@ -404,7 +407,7 @@ html:not(#ts-a):not(#ts-b):not(#ts-c) body[data-view=man] #said{height:auto!impo
 </div>
 <div id="man"><div id="card"></div></div>
 <div id="said"></div>
-<div id="stash"><div id="tabs"></div><div id="bag"></div></div>
+<div id="stash"><div id="tabs"></div><div id="baggrow" class="grow" hidden></div><div id="bag"></div></div>
 <div id="tree"></div>  <!-- UI TEN __TWO_SCREENS_FOR_A_MAN__: the panel beside him holds the stash (INVENTORY) or his tree (STATS), Battle Brothers' right-hand panel; one at a time -->
 </div>
 <div id="ghost"></div>
@@ -430,6 +433,7 @@ html:not(#ts-a):not(#ts-b):not(#ts-c) body[data-view=man] #said{height:auto!impo
 <script src="bohemia_injury_card.js"></script>  <!-- CAMP (rules 234(d), 241(c)): the injury card, the town clinic's own drawing -->
 <script src="../engine/bohemia_bag_sort.js"></script>
 <script src="../engine/bohemia_camp.js"></script>
+<script src="../engine/bohemia_teach.js"></script>  <!-- TEACH ONE (rule 635): the stash full, his man says the way out; the line under STASH says how it grows -->
 <script src="bohemia_crew_camp.js"></script>  <!-- STAFF 3 (rule 471(b)): the CAMP row, his card, the stash one hand only; the camp's part of this screen lives in that file -->
 <script src="../engine/bohemia_wages.js"></script>  <!-- RUN TWO [money teaches]: a hired man's night is his food and his pay -->  <!-- RUN TWO [the camp and the retinue]: the stash grows with the cart -->
 <script src="../engine/bohemia_shop_wear.js"></script>  <script src="../engine/bohemia_dog_belt.js"></script>  <script src="../engine/bohemia_stall_prices.js"></script>  <!-- UI NINE __THE_SELL_SAYS_WHAT_IT_MAKES__ (rule 528): the one sell arithmetic -->  <!-- RUN TWO __WHAT_YOU_BUY_GOES_ON_THE_MAN__ (rule 210): what the shop put on a man -->
@@ -863,6 +867,7 @@ function draw(){
   /* __THE_STAFF_FIGHT_TOO__ (STAFF, VAMILY rule 468, C10): his camp's people are in the company's count and stand in every fight (draft:true) */
   var campN = 0; try{ campN = window.BohemiaCamp ? BohemiaCamp.retinue().length : 0; }catch(e){}
   document.getElementById('title').textContent = 'YOUR COMPANY  ' + (S.crew.filter(function(m){ return !m.dead; }).length + campN) + ' / ' + (S.cap || 20) + '   ' + (S.field || 12) + ' IN A FIGHT' + (campN ? ', ' + campN + ' CAMP' : '');
+  try{ teachCrewLine(S.crew.filter(function(m){ return !m.dead; }).length + campN, S.cap || 20); }catch(e){}   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635(b)) */
   ['front','back'].forEach(function(row){
     var el = document.getElementById(row); el.textContent = '';
     S[row].forEach(function(ix, si){
@@ -1242,6 +1247,7 @@ function drawBag(){
       say(t[0] === 'man' ? (lvWait ? ((m.rolls || []).length ? 'Pick his numbers, then a perk on his tree.' : 'A perk waits: tap one on his tree, tap it again to take it.') : '') : ''); draw(); });   /* draft:true */
     vs.appendChild(b); });
   var n = document.createElement('span'); n.className = 'n'; n.id = 'bagh'; n.textContent = 'STASH ' + S.bag.length + '/' + BAG_SLOTS; tb.appendChild(n);
+  try{ teachGrow(); }catch(e){}   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635(b)): under STASH n/N, how it grows */
   drawTree(m);
   document.getElementById('bag').dataset.view = S.view;
   if(S.view === 'man'){ document.getElementById('bag').textContent = ''; return; }
@@ -1411,6 +1417,7 @@ function drawTree(m){
   var o = document.createElement('s'); o.textContent = TREE_HEAD.old; var b = document.createElement('b'); b.textContent = TREE_HEAD.co + ' · ' + String(m.name).split(' ')[0].toUpperCase();
   var e = document.createElement('em'); e.textContent = m.points > 0 ? m.points + (m.points === 1 ? ' POINT TO SPEND' : ' POINTS TO SPEND') : 'ISSUED ' + spent;   /* draft:true */
   hd.appendChild(b); hd.appendChild(o); hd.appendChild(e); tree.appendChild(hd);
+  var pg = teachPerkLine(m); if(pg) tree.appendChild(pg);   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635(b)): how points come, under the count */
   for(var t = 1; t <= 7; t++){
     var rw = document.createElement('div'), shut = t > spent + 1; rw.className = 'prow' + (shut ? ' shut' : ''); rw.dataset.tier = t;
     var lab = document.createElement('i'); lab.textContent = 'ROW ' + t; rw.appendChild(lab);
@@ -1422,6 +1429,7 @@ function drawTree(m){
         var st2 = perkState(m, r, spent, can);
         if(!(S.pkLit && S.pkLit.id === r.id && S.pkLit.man === S.sel) || st2 !== 'can'){   /* the first tap shows it (on every glass); a perk he cannot take only ever shows */
           S.pkLit = {id:r.id, man:S.sel}; [].forEach.call(tree.querySelectorAll('.pk'), function(q){ q.classList.toggle('lit', q === x); });
+          if(st2 === 'open' && teachPerks(m)) return;   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635(a)): no point, he says how points come, once */
           say(perkSays(m, r, st2, spent), true); return; }
         S.pkLit = null;
         if(!C.takePerk(m, r.id)) return; saveClimb(); post('perk', {who:m.name, perk:r.id}); sfx('equip');
@@ -1459,7 +1467,7 @@ function equip(bi, slot){
   if(s === 'main' && C.twoHanded(it) && m.gear.off) freed = 'off';
   if(s === 'off' && m.gear.main && C.twoHanded(m.gear.main)) freed = 'main';
   var old = m.gear[s];
-  if(S.bag.length - 1 + (old ? 1 : 0) + (freed ? 1 : 0) > BAG_SLOTS){ say('Your stash is full.'); return; }
+  if(S.bag.length - 1 + (old ? 1 : 0) + (freed ? 1 : 0) > BAG_SLOTS){ say('Your stash is full.'); teachBag(); return; }
   var off = freed ? m.gear[freed] : null; if(freed) m.gear[freed] = null;
   /* a piece a man has worn is one you chose: SELL THE JUNK leaves it alone unless you let it go (RUN TWO 10/25, rule 164 item 18) */
   [it, old, off].forEach(function(x){ if(x && x.keep == null) x.keep = true; });
@@ -1476,10 +1484,39 @@ function twoHandsKept(){
   if(moved){ try{ localStorage.setItem(BAGKEY, JSON.stringify(S.bag)); }catch(e){} }
   return moved;
 }
+/* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE 12/13, VAMILY rule 635, Paolo 12/13: 'How do I grow my inventory space again? You don't make it
+   clear to the player how they can do that'): the stash full, one of his men says the way out in the screen's one line, his face and his
+   name (the cart at camp and its price; engine/bohemia_teach.js, records/target/bb/teach_limits.json), once, and again only later; under
+   STASH n/N one small line says how it grows. draft:true */
+function teachCtx(){ var T = window.BohemiaTeach, c = T ? (T.cart() || {}) : {};
+  return { key: BAG_SLOTS, more: c.more, price: c.price, word: c.word, state: c.max ? 'max' : null,
+    men: S.crew.map(function(m){ return { name: m.name, main: !!m.main, dead: !!m.dead, look: m.look || null, personality: m.personality || null }; }) }; }
+function teachSay(r){ var T = window.BohemiaTeach, el = document.getElementById('said'); if(!T || !r || !el) return;
+  el.textContent = ''; var w = document.createElement('div'); w.className = 'tsay'; w.dataset.teach = r.id;
+  var cv = document.createElement('canvas'); cv.width = 64; cv.height = 64; w.appendChild(cv);
+  var t = document.createElement('span'); var b = document.createElement('b'); b.textContent = r.who.name; t.appendChild(b); t.appendChild(document.createTextNode(r.line)); w.appendChild(t); el.appendChild(w);
+  try{ var F = window.BohemiaCrewFaces, look = F && F.has && F.has(r.who.look) ? r.who.look : 'you', x = cv.getContext('2d'); x.imageSmoothingEnabled = false;
+    if(F){ F.draw(x, look, 64); setTimeout(function(){ try{ F.talk(cv, look, r.line); }catch(e){} }, 300); } }catch(e){}
+  try{ if(!S.standalone) window.parent.postMessage({ type: 'BOHEMIA_VOICE', speaker: 'face:' + (r.who.look || 'you'), text: r.line }, '*'); }catch(e){} }
+function teachBag(){ var T = window.BohemiaTeach; if(!T) return null; var r = T.hit('bag', teachCtx()); if(r) teachSay(r); return r; }
+/* his perk points: the man himself says how they come, the first time he has none and a perk is tapped (again only later: a new perk taken
+   is a new moment); under the tree's count, one small line */
+function teachPerkCtx(m){ var mx = (m.level | 0) >= 12; return { key: m.name + ':' + (m.perks || []).length, state: mx ? 'max' : null,
+  who: m.main ? null : { name: m.name, look: m.look || null, type: window.BohemiaTeach ? BohemiaTeach.typeOf(m) : null } }; }
+function teachPerks(m){ var T = window.BohemiaTeach; if(!T || !m || m.points > 0) return null; var c = teachPerkCtx(m); if(!c.who){ var mm = null; try{ mm = JSON.parse(localStorage.getItem('bohemia.main.v1') || 'null'); }catch(e){} c.who = { name: (mm && mm.name) || m.name || 'YOU', look: 'you', you: true }; }
+  var r = T.hit('perks', c); if(r) teachSay(r); return r; }
+function teachPerkLine(m){ var T = window.BohemiaTeach; if(!T || !m) return null; var t = T.sheet('perks', teachPerkCtx(m)); if(!t) return null;
+  var g = document.createElement('div'); g.className = 'grow'; g.id = 'perkgrow'; g.textContent = t; return g; }
+/* the company's count on the bar: how many more can join, or, full, how to make room (the cap is the origin's and never grows) */
+function teachCrewLine(n, cap){ var T = window.BohemiaTeach, ti = document.getElementById('title'); if(!T || !ti || n < cap) return null;   /* only a full crew (the bar stays small; the hall says how many more) */
+  var t = T.sheet('company', { cap: cap, n: n, left: Math.max(0, cap - n), state: n >= cap ? 'full' : null }); if(!t) return null;
+  var g = document.createElement('small'); g.className = 'grow'; g.id = 'crewgrow'; g.textContent = t; ti.appendChild(g); return g; }
+function teachGrow(){ var el = document.getElementById('baggrow'), T = window.BohemiaTeach; if(!el) return; var t = T ? T.sheet('bag', teachCtx()) : ''; el.textContent = t; el.hidden = !t;
+  if(T && S.bag.length < BAG_SLOTS) T.clear('bag'); }
 function unequip(slot){
   var m = S.crew[S.sel], it = m && m.gear[slot]; if(!it) return;
   var Lu = slot === 'belt' && it.kind === 'dog' ? looseDog(m) : null; if(Lu){ say(collarSay(m, Lu)); return; }   /* DOGS ONE: THE COLLAR IN THE SLOT, shut while the fight lasts */
-  if(S.bag.length >= BAG_SLOTS){ say('Your stash is full.'); return; }
+  if(S.bag.length >= BAG_SLOTS){ say('Your stash is full.'); teachBag(); return; }
   if(it.keep == null) it.keep = true;   /* worn, so chosen: never sold as junk unless let go */
   m.gear[slot] = null; S.bag.push(it); S.cmp = null; S.pick = null; saveBag(); keep(); post('equip', {who:m.idx, name:m.name, slot:slot, item:null}); sfx('equip'); say(doer(m, 'puts') + ' down the ' + shortName(it) + '. It is in the stash.'); draw();
 }

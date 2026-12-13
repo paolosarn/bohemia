@@ -1,3 +1,10 @@
+TEACH ONE (teach-one-01gkdyuvte): 12/13 LATEST -- block handoffs/TEACH.md. VAMILY rule 635 (Paolo 12/13: 'How do I grow my inventory
+space again? You don't make it clear to the player how they can do that'). BUILD 12/13c - YOUR MEN TELL YOU HOW, BUILT, SEEN IN PICTURES, NOT YET
+IN HIS HANDS: when he hits a limit one of his men says the way out and its price with his face (the bag: the cart at camp; the company: the hall
+now shows it and how to make room; the retinue's places; perk points; where meds sell), once, and a small line under every count says how it
+grows. Gate EVERY LIMIT SAYS HOW 25/0. Record records/BOHEMIA_TEACH_ONE_EVERY_LIMIT_AND_HOW_IT_GROWS_12_13_26.md (19 limits); pictures
+records/target/teach_one/.
+
 ASSETS ONE (session_01GKDyuusp3JAKc568R4JSv2): 12/13 LATEST -- block handoffs/ASSETS.md. VAMILY rule 634(d), screen law 15 (Paolo 12/13: 'What's
 up with these old ass ugly assets, bruh? ... I see these guys load in before some of the other shit too'). BUILD 12/13b - NO OLD PEOPLE ON THE
 MAP, BUILT, SEEN IN PICTURES, NOT YET IN HIS HANDS: the wild bands, job crews, hunts and gangless parties wore the 10/19 3-D test men (box head,

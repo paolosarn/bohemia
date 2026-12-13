@@ -11904,6 +11904,19 @@ GATES = [
      "seen) and it waited on the map. HOLDS on the demo, real taps on the phone's SETTINGS and SAVE: in a town the panel is what a finger meets "
      "at its middle and the card closed, upright and sideways; CLOSE puts it away and nothing waits on the map; in a road fight SAVE says SAVED "
      "and saved there and then, no hidden panel. Main's files 3/5, this build 8/0. Record #11. About 4 min", True),
+    ('EVERY LIMIT SAYS HOW', ['node', 'gates/every_limit_says_how_gate.js'],
+     "TEACH ONE gate, 12/13, VAMILY rule 635, ask row 1115 (PAOLO 12/13: 'How do I grow my inventory space again? You don't make it clear "
+     "to the player how they can do that. It's really sad, bro. So many things that are like this'; records/BOHEMIA_TEACH_ONE_EVERY_LIMIT_AND_"
+     "HOW_IT_GROWS_12_13_26.md). MEASURED before: the bag full said 'Your stash is full.' in five places and never the cart; the hall never "
+     "showed the company's cap; the empty meds bag never said where meds sell. N1 records/target/bb/teach_limits.json and the engine's copy "
+     "(engine/bohemia_teach.js) the same; N2 the voice types the crew's own; N3 every limit has its moment line and its sheet line, wired or "
+     "routed; N4 every wired screen loads the engine, calls the moment, draws the line; N5 every line filled, no key showing, no dash, short; "
+     "N6 in node each limit FIRES when hit, once, not while he stays at it, not right after he leaves it, again later, again when it grew; N7 "
+     "one of his men says it, never the dead, never YOU while another stands; N8 NEW GAME forgets it (alpha and demo); N9 PLANTED a missing "
+     "sheet line and a broken line caught. ON THE GLASS upright and sideways, real taps: the loot screen full, LOOT ALL, his face and the cart "
+     "line in the bar and the line under YOUR STASH; the crew screen full, TAKE OFF, his face in the one line and the line under STASH; the "
+     "hall at 20 of 20, his man at the top, YOUR COMPANY 20 / 20 and the line under it; the shop full, a piece picked, the cart line "
+     "(upright); nothing threw. --node runs N1 to N9 alone. About 1 minute", True),
     ('THE CREW SCREEN SHOWS FACES', ['node', 'gates/the_crew_screen_shows_faces_gate.js'],
      "ROSTER TWO gate, 12/12, VAMILY rule 624 (a) to (e) (PAOLO 12/12, two screenshots: 'ugly and cluttered and fucking tight... the top of their helmets "
      "for some of the portraits, but not their full face'; 'why do the slots... change size?... Why isn't it just fucking clean and static'). The crew screen "

@@ -106,6 +106,10 @@ Each line: THE LIMIT | HOW IT GROWS | WHERE IT SHOWS NOW | WHAT IT SAID WHEN HIT
   (settlement bag load, crew screen load, loot screen load: '.slice(0, BAG_SLOTS)'). -> FIXES / STORE ONE.
 - A ROAD EVENT CAN ADD A MAN PAST THE COMPANY CAP (slices/bohemia_road_events.js manIn, no cap check). -> EVENTS ONE.
 - THE PAYMASTER asks for 16 men at once, so a 12-cap origin (pit, wolf) can never earn him (engine/bohemia_camp.js). -> STAFF.
+- TWO campSay FUNCTIONS IN THE TOWN/CAMP SCREEN: campSay(body, line) (RUN THREE, his own face over a sheet) and campSay(w, hook) (CAMP
+  SEVEN, the line at the top of the camp) are both top-level declarations in BOHEMIA_SETTLEMENT_SCREEN.html, so the second wins and every
+  two-argument call (the cart's 'Everything we own rides on this cart...', the retinue's 'Get our name out there first.', the tent's
+  lines) draws an empty line at the top with YOU's face and the words never show. -> CAMP / FIXES (rename one).
 
 ## ROUTED
 - HOME BASE TWELVE: storehouse, lots, ranks, staff carts (lines 6 to 9): their screen is mid-rebuild; each already says
@@ -123,3 +127,28 @@ gates/every_limit_says_how_gate.js (in the suite as EVERY LIMIT SAYS HOW): every
 moment line and its sheet line, each wired in the screens it names, each fires once in node when hit and again only
 later, no line runs long, no dash, no key left showing; on the loot and crew screens at phone size, a full bag makes one
 of his men say it with his face, and the line under the count says how it grows.
+
+## WHAT SHIPPED (BUILD 12/13c - YOUR MEN TELL YOU HOW)
+- engine/bohemia_teach.js: the one place that picks who of his men says it (never the dead, YOU only alone; his voice type the fight's own
+  pick), fills the price, and remembers (bohemia.teach.v1; once, again only after he left the limit and 20 real minutes went by, or the
+  limit grew; NEW GAME wipes it). records/target/bb/teach_limits.json: the words, draft:true, 7 limits (5 wired, 2 routed);
+  tools/bohemia_teach_bake.js copies them into the engine.
+- THE LOOT SCREEN (after a fight): the bag full, LOOT ALL or a piece tapped: one of the men from that fight says the cart and its price in
+  the bar's own mouth (where the survivor's word sits), his face and name; under YOUR STASH n / N the small line.
+- THE CREW SCREEN: TAKE OFF or a swap with the bag full: his man's face and line in the screen's one line; under STASH n/N the small line;
+  a perk tapped with no point: the man himself says how points come; under the tree's count, 'A point every level up to 11, one more at
+  12.'; a full company: the line under YOUR COMPANY n / cap.
+- THE TOWN: a piece picked in a shop with the bag full (BUY is shut): his man at the top of the place (the camp's own line) says the cart;
+  under YOUR BAG n / N the small line; THE HALL now shows YOUR COMPANY n / cap with how many more can join or, full, how to make room, and
+  his man's line when full; the people by the door with every place by the fire taken: the next place's mark and how followers come, and
+  the line under the places count (the camp's retinue sheet too).
+- THE CAMP: the empty-bag line ('Bag's empty, jefe...') now says where meds sell and the price; the tent shows MEDS 0 and where they sell
+  when men are hurt with none.
+- Gate EVERY LIMIT SAYS HOW 25/0 (new, in the suite). DEMO BUILD 25/0, PAGES PUBLISH 31/0, LOOT ALL STAYS PUT 16/0, A HIRE KEEPS HIS PLACE
+  11/0, THE CREW SCREEN SHOWS FACES 40/0, ALL THE UI IS A TAPE 43/0. THE CREW SCREEN READS THE STASH (a 38 px slot) and SETTLEMENT SCREEN
+  (the face maker, 'good claymore') are red on main without this change too, the same lines.
+- PICTURES: records/target/teach_one/before_*.png and after_*.png, phone upright 390 x 844 and on its side 844 x 390: the loot screen, the
+  crew screen (stash and perks), the hall at 20 of 20, the shop with a full bag. Checked against his standing screen laws: text from a
+  mouth with a face (8), nothing pops up and nothing takes a finger (the line fades in 6.5 to 7 s), no new box (3; the lines are 9 to 10 px
+  text under the counts), no placeholder or old art (13, 15: his men's own rendered faces). The shop sideways on the town's own bench has
+  no phone, so its sheet runs under the glass: checked upright; in the game the sheet is the phone's.

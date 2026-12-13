@@ -88,6 +88,7 @@ button{font-family:var(--rom)}
 .quote b{font:12px var(--casing);letter-spacing:1px}
 .h{margin:16px 14px 8px;font:12px/1 var(--casing);letter-spacing:2px;color:var(--dim);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .h b{color:var(--ink);font-weight:400}
+.grow{margin:-4px 14px 6px;font:10px/1.25 var(--rom);letter-spacing:.3px;color:var(--dim);text-shadow:0 1px 0 #000}   /* TEACH ONE (rule 635(b)): how the stash grows, small, no box */
 .h span:last-child{font:10px var(--rom);letter-spacing:.5px}
 #crew{margin:0 14px}
 .man{display:flex;gap:12px;align-items:flex-start;padding:10px 12px 12px;margin-bottom:8px;background:var(--plate2);border:1px solid var(--line);border-radius:6px}
@@ -310,6 +311,7 @@ html.sp-d3 .man .state .short{display:inline}
       <div id="ground" class="grid"></div>
       <div id="said"></div>
       <div class="h"><span>YOUR STASH <b id="stashn">0 / 36</b></span><span id="stashhow">TAP TWICE TO PUT IT BACK</span></div>
+      <div id="stashgrow" class="grow" hidden></div>
       <div id="stash" class="grid"></div>
     </div>
     <div id="nothing" hidden></div>
@@ -327,6 +329,7 @@ html.sp-d3 .man .state .short{display:inline}
 <script src="../engine/bohemia_crew_door.js"></script>
 <script src="../engine/bohemia_spanglish.js"></script>  <!-- WORDS: the one dial, for the survivor's word -->
 <script src="../engine/bohemia_survivor_word.js"></script>  <!-- WORDS [the survivor's word] (rule 315): one man still standing says how it went, in place of YOU WON -->
+<script src="../engine/bohemia_teach.js"></script>  <!-- TEACH ONE (rule 635): the stash full, his man says the way out; the line under the count says how it grows -->
 <script src="bohemia_ui_materials.js"></script>
 <script src="bohemia_ui_three_items.js"></script>  <!-- UI THREE [the item box] (rule 249(d)): the loot's boxes as lit wells framed by quality -->
 <script src="../engine/bohemia_idles.js"></script>  <!-- RUN FOUR: the idles, for the scene behind it when no fight stands behind (the fight's own when it does) -->
@@ -704,6 +707,7 @@ function drawStash(){
   if(older > 0){ var ot = document.createElement('div'); ot.className = 'slot older'; ot.dataset.older = older; ot.setAttribute('aria-label', older + ' more already in the bag'); ot.title = ot.getAttribute('aria-label');
     var ob = document.createElement('b'); ob.textContent = '+' + older; ot.appendChild(ob); var os = document.createElement('span'); os.textContent = 'IN THE BAG'; ot.appendChild(os); el.appendChild(ot); }
   document.getElementById('stashn').textContent = S.stash.length + ' / ' + S.cap;
+  try{ teachGrow(); }catch(e){}   /* __THE_GAME_TELLS_YOU_HOW__: the small line under the count */
   try{ spRefit(); }catch(e){}   /* FIXES 11/10: the page fits again after every take and put-back */
 }
 function draw(){ drawCrew(); drawCounts(); drawGround(); drawStash(); spFit(); }
@@ -788,10 +792,20 @@ function takeCounts(){
   post('counts', {batteries:c.batteries | 0, resources:c.rounds | 0, rounds:c.rounds | 0, tape:c.tape | 0, seq:S.seq});
   sfx('equip'); drawCounts(); drawGround(); return true;
 }
+/* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE 12/13, VAMILY rule 635, Paolo 12/13: 'How do I grow my inventory space again? You don't make it
+   clear to the player how they can do that'): the stash full, one of his men from this fight says the way out in the bar's own mouth, his
+   face and his name (the cart at camp and its price; engine/bohemia_teach.js, records/target/bb/teach_limits.json), once, and again only
+   later; under the stash's count one small line says how it grows. draft:true */
+function teachCtx(){ var T = window.BohemiaTeach, c = T ? (T.cart() || {}) : {}, f = S.fight || {};
+  return { key: S.cap, more: c.more, price: c.price, word: c.word, state: c.max ? 'max' : null,
+    men: (f.crew || []).map(function(r){ return { name: r.name, main: !!r.main, dead: !!r.dead, down: !!r.down, beast: !!r.beast, look: r.look || S.looks[r.name] || null }; }) }; }
+function teachBag(){ var T = window.BohemiaTeach; if(!T) return null; var r = T.hit('bag', teachCtx()); if(r) T.say(document, r, { into: document.getElementById('word') }); return r; }
+function teachGrow(){ var el = document.getElementById('stashgrow'), T = window.BohemiaTeach; if(!el) return; var t = T ? T.sheet('bag', teachCtx()) : ''; el.textContent = t; el.hidden = !t;
+  if(T && S.stash.length < S.cap) T.clear('bag'); }
 function takeOne(i){
   var it = S.ground[i]; if(!it) return;
   var r = SP.take(S.stash, S.ground, i, S.cap);
-  if(!r.ok){ say('Your stash is full (' + S.cap + ' of ' + S.cap + '). Put one back, or leave it.', true); return; }
+  if(!r.ok){ say('Your stash is full (' + S.cap + ' of ' + S.cap + '). Put one back, or leave it.', true); teachBag(); return; }
   it.fresh = true; S.out = S.out.filter(function(x){ return x !== it; }); S.sel = null; saveStash(); sfx('equip'); say('Took ' + it.name + (it.from ? ', off ' + titled(it.from) : '') + '.'); drawGround(); drawStash();
 }
 function putBack(i){
@@ -804,7 +818,7 @@ function lootAll(){
   S.stash.slice(S.stash.length - r.took).forEach(function(it){ it.fresh = true; }); S.out = S.out.filter(function(x){ return S.ground.indexOf(x) >= 0; }); S.sel = null;
   if(r.took) saveStash();
   if(r.took || gotCounts) sfx('equip');
-  if(r.left) say('Took ' + r.took + ' of ' + n0 + '. Your stash is full: ' + r.left + ' left on the ground.', true);
+  if(r.left){ say('Took ' + r.took + ' of ' + n0 + '. Your stash is full: ' + r.left + ' left on the ground.', true); teachBag(); }   /* __THE_GAME_TELLS_YOU_HOW__ */
   else say(r.took ? 'Took all ' + r.took + '. Stash ' + S.stash.length + ' of ' + S.cap + '.' : gotCounts ? 'Took the counts.' : 'Nothing to take.');
   drawGround(); drawStash();
   return r;
