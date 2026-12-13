@@ -7,6 +7,11 @@ tools/bohemia_combat_the_fight_poses.py into <out>/posed), filmed for the VOTE c
 His verdict on the card decides: keep, another camera, more stabs, or the zoom back (window.__FIGHT_DRONE_OFF).
 
 QUEUED, open in a turn where Paolo is present (create_session needs his approval):
+- VOTES ONE: his 12/13 VOTE export (records/BOHEMIA_PAOLO_VOTES_12_13_26.txt), ask rows 1149 to 1159, VAMILY rule 642: the church clock song out;
+  the wait menu gone and one rest button (642); the five yards back outdoors, no floating garages or 'service not here' signs; the caravans' and
+  the Mob's yards rolled before or after; the original perk icons back and a real perk tree designed; the fight song harder; the VHS UI as
+  'copy of the copy' with unimportant elements lower; the fauxhawk wolf cut wider in the middle; the green pool song out, the families line
+  rewritten. Avoid the fight screen while AUTO ONE runs.
 - AUTO ONE: VAMILY rule 640 (a) AUTO and END TURN share the big button, a tap stops auto; (b) while auto runs, a tap on a man marks
   him and auto stops at his turn; (c) auto sends the strongest man forward first, Battle Brothers' way (the main character who can
   take anything leads). Ask rows 1142 to 1144. Open it once COMBAT FIFTEEN (639(a), the same auto brain) and FIGHT SCREEN SEVENTEEN
