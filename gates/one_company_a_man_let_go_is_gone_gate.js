@@ -91,7 +91,7 @@ const LOOK = (names) => {
     await rf.waitForFunction(() => window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready, null, { timeout: 30000 });
     await p.waitForTimeout(400);
     const r = await rf.evaluate((n) => { const R = BohemiaRosterScreen, S = R.state, i = S.crew.findIndex(m => m.name === n); if (i < 0) return { found: false, n: S.crew.length };
-      R.choose(i); const d = document.getElementById('dismiss'); if (!d) return { found: true, button: false }; d.click();
+      S.view = 'man'; R.choose(i); const d = document.getElementById('dismiss');   /* RE-AIMED SWEEP THREE 12/13: DISMISS is a key of his STATS page's row */ if (!d) return { found: true, button: false }; d.click();
       const y = document.getElementById('letgo'); if (!y) return { found: true, button: true, yes: false }; y.click();
       return { found: true, button: true, yes: true, after: S.crew.map(m => m.name), n: S.crew.length, dismissed: window.__DISMISSED && window.__DISMISSED.name }; }, who);
     await rf.evaluate(() => { const d = document.getElementById('done'); if (d) d.click(); });

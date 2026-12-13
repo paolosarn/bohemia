@@ -188,6 +188,7 @@ async function run(b, name, prof, screen, quiet) {
     /* (4) dismiss the fifth man */
     await tap(await selMan(fr, T.FIFTH));
     const yesNot = await fr.evaluate(() => !document.getElementById('letgo'));
+    await tap('#views button[data-view="man"]');   /* RE-AIMED SWEEP THREE 12/13 (rule 238): DISMISS is a key of his STATS page's row, the one the phone carries */
     await tap('#dismiss');
     const asked = await fr.evaluate(n => ({ still: BohemiaRosterScreen.state.crew.some(m => m.name === n), yes: !!document.getElementById('letgo'), keep: !!document.getElementById('keep'), said: document.getElementById('said').textContent }), T.FIFTH);
     leg('confirm', yesNot && asked.still && asked.yes && asked.keep && /wage stops/i.test(asked.said), '  DISMISS asks once (he is still here; YES and KEEP HIM; the line says his gear and his wage)', asked.said);
@@ -212,7 +213,7 @@ async function run(b, name, prof, screen, quiet) {
     const feed = await page.evaluate(n => window.BOHEMIA_FEED.posts.filter(p => p.txt.indexOf(n) >= 0).map(p => p.txt), T.FIFTH);
     leg('feed', feed.length === 1, '  the phone\'s feed says it', feed[0]);
     /* the path, counted */
-    leg('taps', R.four <= BEFORE[name].four + 2 && R.taps <= R.four + 3 && R.scrolls === 0, '  THE STRANGER\'S PATH: ' + R.taps + ' taps in all, ' + R.four + ' for the first four steps, ' + R.scrolls + ' scrolls, every press on the glass (the 10/25 screen: ' + BEFORE[name].four + ' taps and ' + BEFORE[name].scrolls + ' scrolls for the first four, the fifth impossible)');
+    leg('taps', R.four <= BEFORE[name].four + 2 && R.taps <= R.four + 4 && R.scrolls === 0,   /* RE-AIMED SWEEP THREE 12/13: +1, the tap to his STATS page where DISMISS lives on the phone's row (rule 238) */ '  THE STRANGER\'S PATH: ' + R.taps + ' taps in all, ' + R.four + ' for the first four steps, ' + R.scrolls + ' scrolls, every press on the glass (the 10/25 screen: ' + BEFORE[name].four + ' taps and ' + BEFORE[name].scrolls + ' scrolls for the first four, the fifth impossible)');
     /* YOU have no DISMISS */
     await fr.evaluate(() => BohemiaRosterScreen.choose(BohemiaRosterScreen.state.crew.findIndex(m => m.main))); await page.waitForTimeout(200);
     leg('you', await fr.evaluate(() => !document.getElementById('dismiss') && BohemiaRosterScreen.dismiss(BohemiaRosterScreen.state.crew.findIndex(m => m.main)) === false), '  YOU have no DISMISS, and the call refuses him');
@@ -220,6 +221,7 @@ async function run(b, name, prof, screen, quiet) {
     await fr.evaluate(() => BohemiaRosterScreen.choose(BohemiaRosterScreen.state.crew.findIndex(m => !m.main))); await page.waitForTimeout(200);
     const k0 = await fr.evaluate(() => BohemiaRosterScreen.state.crew.length); await fr.click('#dismiss'); await page.waitForTimeout(150); await fr.click('#keep'); await page.waitForTimeout(150);
     leg('keep', await fr.evaluate(k0 => BohemiaRosterScreen.state.crew.length === k0 && !!document.getElementById('dismiss'), k0), '  KEEP HIM takes the question back, nobody leaves');
+    await fr.evaluate(() => { BohemiaRosterScreen.state.view = 'bag'; BohemiaRosterScreen.choose(BohemiaRosterScreen.state.sel); }); await page.waitForTimeout(250);   /* RE-AIMED SWEEP THREE 12/13: back to INVENTORY, where his figure stands, for the swipe */
     /* (5) a swipe on the phone, Tab and Escape on the computer */
     const o = await fr.evaluate(() => ({ order: BohemiaRosterScreen.order(), sel: BohemiaRosterScreen.state.sel }));
     const nextOf = o.order[(o.order.indexOf(o.sel) + 1) % o.order.length];

@@ -15,6 +15,9 @@
    R6 #5  a hired man's card: '... LEVEL n · N BATTERIES A NIGHT', a dot between; the line's first words (what the phone reads) carry no pay
    R7 #12 the title: '11 / 20 · 12 IN A FIGHT', a dot between the company and the fight
    R8 #6  the stat letters (B O H E M I A N) wear a dark edge
+   R10 #3 DISMISS is on the phone's row, never on the card on the glass: a hired man's card carries no button; his STATS row carries
+          DISMISS; pressed, the row carries PAY / NOTHING / KEEP HIM and the line asks 'LET <name> GO?'; KEEP HIM keeps him
+   R11 #4 his figure on INVENTORY stands alone: no man of the camp is drawn over it (the camp's men are measured where they are drawn)
    R9     nothing thrown.
    --plant serves the screen with the old ways put back (no data-own-compare, no #sweep3 look, the old two spaces, "YOU's", the old
    .pick): every leg R1 to R8 must go red.
@@ -35,6 +38,8 @@ function planted() {
   s = s.replace(/button\.pick\{display:block/, '.pick{display:block');
   s = s.split("' \\u00b7 LEVEL '").join("'  LEVEL '").split("' \\u00b7 ' + BohemiaMoneyWords").join("'  ' + BohemiaMoneyWords").split("' / ' + (S.cap || 20) + ' \\u00b7 '").join("' / ' + (S.cap || 20) + '   '");
   s = s.split("(m.main ? 'Your ' : m.name + \"'s \")").join("(m.name + \"'s \")");
+  s = s.replace('function dismissKeys(tb, m){', 'function dismissKeys(tb, m){ return;');
+  s = s.replace('if(fbx){ var ix', 'if(false){ var ix');
   return s;
 }
 
@@ -94,6 +99,23 @@ async function run(browser, tag, prof) {
     await page.waitForTimeout(400);
     const ab = await fr.evaluate(() => [...document.querySelectorAll('.stats .bst-row > i.bst-ab')].map(e => getComputedStyle(e).textShadow));
     ok(tag + ' R8: the eight BOHEMIAN letters wear a dark edge', ab.length === 8 && ab.every(t => t && t !== 'none'), ab.length + ' rows, ' + (ab[0] || 'none').slice(0, 40));
+    /* R10 */
+    const D = await fr.evaluate(async () => { const R = BohemiaRosterScreen, S = R.state, i = S.crew.findIndex(m => !m.main && !m.dead); S.view = 'man'; R.choose(i);
+      const name = S.crew[i].name, cardBtns = [...document.querySelectorAll('#card button')].map(b => b.textContent.trim()).filter(t => /DISMISS|PAY|NOTHING|KEEP|YES/.test(t));
+      const d = document.querySelector('#views #dismiss'); if (!d) return { cardBtns, key: false };
+      d.click(); await new Promise(r => setTimeout(r, 200));
+      const keys = [...document.querySelectorAll('#views button')].map(b => b.id).filter(Boolean), said = document.getElementById('said').textContent, card2 = [...document.querySelectorAll('#card button')].length, views = document.querySelectorAll('#views button[data-view]').length;
+      const k = document.querySelector('#views #keep'); if (k) k.click(); await new Promise(r => setTimeout(r, 200));
+      return { cardBtns, key: true, keys, said, card2, views, kept: S.crew.some(m => m.name === name && !m.dead), back: !!document.querySelector('#views #dismiss') }; });
+    ok(tag + ' R10: DISMISS lives on the phone\'s row (his STATS page), the confirm too; the card carries no button; KEEP HIM keeps him', D.key && D.cardBtns.length === 0 && D.card2 === 0 && D.keys.indexOf('letgo') >= 0 && D.keys.indexOf('keep') >= 0 && D.views === 0 && /^LET \S+ GO\?/.test(D.said) && D.kept && D.back,
+      JSON.stringify({ card: D.cardBtns, key: D.key, keys: D.keys, said: (D.said || '').slice(0, 30), kept: D.kept }));
+    /* R11 */
+    await fr.evaluate(() => { const R = BohemiaRosterScreen, S = R.state; S.view = 'bag'; R.choose(S.crew.findIndex(m => m.main)); });
+    await page.waitForTimeout(1800);
+    const A = await fr.evaluate(() => { const B = BohemiaRosterScreen.camp; if (!B || !B.c) return { camp: false }; const f = B.fig; if (!f) return { camp: true, fig: false, men: (B.men || []).length };
+      const over = (B.boxes || []).filter(b => { const ix = Math.max(0, Math.min(b[0] + b[2], f.r) - Math.max(b[0], f.l)), iy = Math.max(0, Math.min(b[1] + b[3], f.b) - Math.max(b[1], f.t)); return ix * iy > 0.10 * b[2] * b[3]; }).length;
+      return { camp: true, fig: true, men: (B.men || []).length, drawn: (B.boxes || []).length, over, out: (B.clear || []).length }; });
+    ok(tag + ' R11: his figure stands alone on INVENTORY: no man of the camp drawn over it', A.camp ? (A.fig && A.over === 0) : true, JSON.stringify(A));
     ok(tag + ' R9: nothing thrown', errs.length === 0, errs.slice(0, 2).join(' | '));
   } catch (e) { ok(tag + ': the crew screen opened and was read', false, String(e && e.message || e).slice(0, 200)); }
   await ctx.close();
@@ -106,6 +128,6 @@ async function run(browser, tag, prof) {
   try { await run(browser, 'up', PROFILES.up); await run(browser, 'side', PROFILES.side); }
   finally { await browser.close(); srv.close(); }
   console.log('\n' + pass + ' passed, ' + fail + ' failed');
-  if (PLANT) { const red = fail >= 12; console.log(red ? 'PLANTED: the old ways turned the legs red, as they must' : 'PLANTED BUT GREEN: the gate is blind'); process.exit(red ? 0 : 1); }
+  if (PLANT) { const red = fail >= 15; console.log(red ? 'PLANTED: the old ways turned the legs red, as they must' : 'PLANTED BUT GREEN: the gate is blind'); process.exit(red ? 0 : 1); }
   process.exit(fail ? 1 : 0);
 })();

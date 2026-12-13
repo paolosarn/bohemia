@@ -887,7 +887,7 @@
       + '#bohphone .cman b{font-weight:400;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:10px;letter-spacing:1px;color:#f6cf74;white-space:nowrap;overflow:hidden}'
       + '#bohphone .cman em,#bohphone .cman span{font-style:normal;font-size:6px;line-height:8px;color:#e6d8b6;white-space:normal;overflow:hidden;max-height:16px}'
       + '#bohphone .cman s{display:block;height:3px;background:rgba(255,236,200,.14);text-decoration:none}#bohphone .cman s i{display:block;height:100%;background:#d9a650}'
-      + '#bohphone .ctabs{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:30px;gap:3px;align-content:start;overflow:hidden}'
+      + '#bohphone .ctabs{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:29px;gap:3px;align-content:start;overflow:hidden}'   /* SWEEP THREE 12/13: 29, so three rows (ARMOUR, SORT) end inside its 95 px box instead of clipped under DONE (MEASURED: 96 of 95) */
       + '#bohphone .ctabs button{padding:0 3px;margin:0;border:0;cursor:pointer;color:#1f1710;font:8px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.8px;white-space:nowrap;overflow:hidden;' + kit('tin', 0.5) + '}'
       + '#bohphone .ctabs button.on{' + kit('tin_amber', 0.5) + '}'
       + '#bohphone .ctabs button.perk{color:#f6cf74;' + kit('well', 0.5) + '}'

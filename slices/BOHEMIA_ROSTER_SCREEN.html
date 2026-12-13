@@ -1112,22 +1112,8 @@ function drawCard(){
   who.appendChild(id);
   /* ==== __A_DISMISS_BUTTON__ (rule 171, Paolo 10/25: 'there's not a dismiss button, bro, what if I want to dismiss people').
      One button, one confirm; YOU have none (the third votes: the main character never dies, and never leaves). ==== */
-  if(!m.main && !m.dead){
-    if(S.ask === S.sel){ var ak = document.createElement('div'); ak.className = 'ask'; var q = document.createElement('b'); var po = payoffOf(m); q.textContent = 'LET ' + m.name.split(' ')[0] + ' GO?' + (po ? '  ' + BohemiaBook.dayWord(po.days).toUpperCase() + ' WITH YOU' : ''); ak.appendChild(q);
-      var rw = document.createElement('div'); rw.className = 'row';
-      /* SMALL ONE (VAMILY rule 619(a)): Battle Brothers' compensation first, a battery a day he served; NOTHING is free and the
-         company sees it (their mood, the face by every name) */
-      if(po){ var pb = document.createElement('button'); pb.type = 'button'; pb.id = 'payoff'; pb.dataset.pay = po.pay; pb.textContent = 'PAY ' + BohemiaMoneyWords.bat(po.pay, 'caps'); pb.disabled = po.have < po.pay;
-        pb.addEventListener('click', function(){ dismiss(S.sel, true); }); rw.appendChild(pb); }
-      var yes = document.createElement('button'); yes.type = 'button'; yes.id = 'letgo'; yes.textContent = po ? 'NOTHING' : 'YES'; yes.addEventListener('click', function(){ dismiss(S.sel); }); rw.appendChild(yes);
-      var no = document.createElement('button'); no.type = 'button'; no.id = 'keep'; no.textContent = 'KEEP HIM'; no.addEventListener('click', function(){ S.ask = null; say(''); drawCard(); }); rw.appendChild(no);
-      ak.appendChild(rw); who.appendChild(ak); }
-    else { var db = document.createElement('button'); db.type = 'button'; db.id = 'dismiss'; db.dataset.act = 'dismiss'; db.textContent = 'DISMISS';
-      db.addEventListener('click', function(){ S.ask = S.sel; S.cmp = null; S.pick = null; var g = gearOf(m), po = payoffOf(m);
-        say((po ? m.name + ' has been with you ' + BohemiaBook.dayWord(po.days) + '. Pay him off, ' + BohemiaMoneyWords.bat(po.pay) + ', or let him go with nothing and the others see it.'
-          : m.name + ' takes his pay and walks.') + (g.length ? ' His ' + g.map(function(x){ return shortName(x.it); }).join(', ') + ' come' + (g.length === 1 ? 's' : '') + ' back to the stash.' : '') + ' His wage stops.'); draw(); });   /* draft:true */
-      who.appendChild(db); }
-  }
+  /* SWEEP THREE 12/13 (record #3, rule 238, screen law 1): DISMISS and its PAY / NOTHING / KEEP HIM are keys of the screen's own row
+     now (dismissKeys, drawBag), which the phone carries; the card on the glass keeps his name, his trade and his words */
   el.appendChild(who);
   /* UI TEN __TWO_SCREENS_FOR_A_MAN__ (rule 549): under his name, ONE of the two screens: INVENTORY his slots (the stash beside it,
      drawBag), STATS his eight, his level-up and his tree. Never both. Battle Brothers' face is his lit cell in the line (rule 147(b): one face) */
@@ -1238,6 +1224,29 @@ var STAT_SAYS = { hp: 'How much he takes before he drops.', fatigue: 'How long h
 var TABS = [['all', 'ALL'], ['weapons', 'WEAPONS'], ['armour', 'ARMOUR']];
 function inTab(it){ if(S.pick && S.pick.man === S.sel) return fits(it, S.pick.slot);
   return S.tab === 'weapons' ? (it.kind === 'weapon' || it.kind === 'shield') : S.tab === 'armour' ? (it.kind === 'body' || it.kind === 'head') : true; }
+/* ==== SWEEP THREE 12/13 __DISMISS_ON_THE_PHONE__ (ask row 1138; records/BOHEMIA_SWEEP_THREE_THE_HALL_AND_THE_CREW_12_13_26.md #3; rule 238
+   and screen law 1: every button he presses lives on the phone; Paolo 12/12: 'anything that's a clickable button can be in the phone').
+   MEASURED on his phone upright: on every hired man's card a fat white DISMISS sat on the glass at the top right, and pressed, PAY 1
+   BATTERY / NOTHING / KEEP HIM were three more fat buttons there (the name cut to 'EVERETT CORDO...'), while the phone already carried
+   STATS, INVENTORY, the stash's tabs and DONE for this screen. NOW they are keys of the screen's own row (#views, after STATS and
+   INVENTORY; the phone carries that row first, and with no phone it is the top bar's), on his STATS page (his
+   sheet; INVENTORY's row is full with the stash's tabs, and the phone never grows): DISMISS, then, once pressed, PAY n / NOTHING (YES
+   for a man with no days to pay) / KEEP HIM, the same ids and the same handlers as before (rule 171 one button one confirm; SMALL ONE's
+   payoff, rule 619(a)); the question is the screen's one line. YOU have none (the third votes). Words draft:true ==== */
+function dismissKeys(tb, m){
+  if(!tb || !m || m.main || m.dead) return;
+  var key = function(id, txt, fn, off){ var b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'dkey'; b.textContent = txt; if(off) b.disabled = true; b.addEventListener('click', fn); tb.appendChild(b); return b; };
+  if(S.ask === S.sel){ var po = payoffOf(m);
+    if(po){ var pb = key('payoff', 'PAY ' + po.pay, function(){ dismiss(S.sel, true); }, po.have < po.pay); pb.dataset.pay = po.pay; pb.setAttribute('aria-label', 'pay ' + BohemiaMoneyWords.bat(po.pay)); }   /* 'PAY 51' fits the phone's key; the line says '51 batteries' */
+    key('letgo', po ? 'NOTHING' : 'YES', function(){ dismiss(S.sel); });
+    key('keep', 'KEEP HIM', function(){ S.ask = null; say(''); draw(); });
+    return; }
+  var db = key('dismiss', 'DISMISS', function(){ S.ask = S.sel; S.cmp = null; S.pick = null; var g = gearOf(m), po = payoffOf(m);
+    say('<b>' + esc('LET ' + m.name.split(' ')[0] + ' GO?') + '</b> ' + esc((po ? m.name + ' has been with you ' + BohemiaBook.dayWord(po.days) + '. Pay him off, ' + BohemiaMoneyWords.bat(po.pay) + ', or let him go with nothing and the others see it.'
+      : m.name + ' takes his pay and walks.') + (g.length ? ' His ' + g.map(function(x){ return shortName(x.it); }).join(', ') + ' come' + (g.length === 1 ? 's' : '') + ' back to the stash.' : '') + ' His wage stops.'), true); draw(); });   /* draft:true */
+  db.dataset.act = 'dismiss';
+}
+/* ==== end __DISMISS_ON_THE_PHONE__ ==== */
 function drawBag(){
   var m = S.crew[S.sel], tb = document.getElementById('tabs'); tb.textContent = '';
   var pickOn = S.pick && S.pick.man === S.sel;
@@ -1251,18 +1260,19 @@ function drawBag(){
   var bar = document.getElementById('bar'), vs = document.getElementById('views');
   if(!vs){ vs = document.createElement('span'); vs.id = 'views'; vs.setAttribute('role', 'tablist'); if(bar) bar.insertBefore(vs, document.getElementById('done')); }
   vs.textContent = '';
-  [['man', 'STATS', 'his stats, his level-up and his perks'], ['bag', 'INVENTORY', 'his gear and the stash']].forEach(function(t){
+  var asking = !!(m && !m.main && S.ask != null && S.ask === S.sel && S.view === 'man');   /* SWEEP THREE (record #3): while DISMISS asks, the question has the phone's row to itself (PAY, NOTHING, KEEP HIM: two rows, never clipped under DONE) */
+  if(!asking) [['man', 'STATS', 'his stats, his level-up and his perks'], ['bag', 'INVENTORY', 'his gear and the stash']].forEach(function(t){
     var b = document.createElement('button'); b.type = 'button'; b.dataset.view = t[0]; b.textContent = t[1]; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', t[2]);
     b.setAttribute('aria-selected', S.view === t[0] ? 'true' : 'false');
     b.className = (S.view === t[0] ? 'on' : '') + (t[0] === 'man' && lvWait ? ' perk' : '');
-    b.addEventListener('click', function(){ if(S.view === t[0]) return; S.view = t[0]; S.pick = null; S.cmp = null; S.pkLit = null;
+    b.addEventListener('click', function(){ if(S.view === t[0]) return; S.view = t[0]; S.pick = null; S.cmp = null; S.pkLit = null; S.ask = null;
       say(t[0] === 'man' ? (lvWait ? ((m.rolls || []).length ? 'Pick his numbers, then a perk on his tree.' : 'A perk waits: tap one on his tree, tap it again to take it.') : '') : ''); draw(); });   /* draft:true */
     vs.appendChild(b); });
   var n = document.createElement('span'); n.className = 'n'; n.id = 'bagh'; n.textContent = 'STASH ' + S.bag.length + '/' + BAG_SLOTS; tb.appendChild(n);
   try{ teachGrow(); }catch(e){}   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635(b)): under STASH n/N, how it grows */
   drawTree(m);
   document.getElementById('bag').dataset.view = S.view;
-  if(S.view === 'man'){ document.getElementById('bag').textContent = ''; return; }
+  if(S.view === 'man'){ dismissKeys(vs, m); document.getElementById('bag').textContent = ''; return; }   /* the views' row: the phone carries it first, and with no phone it stands in the screen's top bar (the stash's row is hidden on STATS) */
   /* ==== end __TWO_SCREENS_FOR_A_MAN__ (the tabs) ==== */
   TABS.forEach(function(t){ var b = document.createElement('button'); b.type = 'button'; b.dataset.tab = t[0]; b.textContent = t[1];
     b.className = !pickOn && S.tab === t[0] ? 'on' : ''; b.addEventListener('click', function(){ S.tab = t[0]; S.pick = null; S.cmp = null; say(''); draw(); }); tb.appendChild(b); });
@@ -1927,12 +1937,22 @@ function campPaint(bare){
     if(sw > 0 && sh > 0) x.drawImage(im, sx, sy, sw, sh, F.ox + sx * F.k, F.oy + sy * F.k, sw * F.k, sh * F.k); }catch(e){}
   x.imageSmoothingEnabled = false;
   var fig = campFigureOn() ? (S.crew[S.sel] || {}).name : null; CAMPBG.drawn = [];
+  /* ==== SWEEP THREE 12/13 __HE_STANDS_ALONE__ (ask row 1138; records/BOHEMIA_SWEEP_THREE_THE_HALL_AND_THE_CREW_12_13_26.md #4; rule 624
+     'clean'; screen law 3). MEASURED on his phone upright, twelve men at camp, INVENTORY: the first ring round the fire (78 x 40 picture
+     pixels) stood four or five of his men on top of the figure on his sheet, at his size, so which one was HIM had no answer. NOW while
+     his figure stands on his sheet, a man of the camp whose drawing would lie over it (with a finger's margin round it) steps out of the
+     picture; the rest of the camp stays. CAMPBG.clear names who stepped out (the gate reads it) ==== */
+  var fbx = null; CAMPBG.clear = []; CAMPBG.boxes = []; CAMPBG.fig = null;
+  if(fig){ try{ var fe0 = campFigure(), fr0 = fe0 && fe0.getBoundingClientRect(), dp0 = CAMPBG.dpr || 1;
+    if(fr0 && fr0.width > 2 && fr0.height > 2 && getComputedStyle(fe0).visibility !== 'hidden') fbx = { l: (fr0.left - 16) * dp0, r: (fr0.right + 16) * dp0, t: (fr0.top - 8) * dp0, b: (fr0.bottom + 4) * dp0 }; CAMPBG.fig = fbx; }catch(e){} }
   CAMPBG.men.forEach(function(m){
     if(fig && m.name === fig){ CAMPBG.drawn.push(m.name); return; }   /* the man picked stands in his own place as the figure on his sheet (his gear, his gun), never twice */
     var q = null; try{ q = B && B.activity ? B.activity(m.look, m.seed, now, m.f, { act: m.act, n: m.n, pair: m.pair, partner: m.partner }) : null; if(!q && B) q = B.frame(m.look, m.seed, now, m.f, { set: 'bare' }); }catch(e){ q = null; }
     if(!q) return;
     var px = F.ox + m.x * F.k, py = F.oy + m.y * F.k;
-    x.drawImage(q.img, q.x, q.y, q.w, q.h, Math.round(px - (q.foot[0] - q.dx) * s), Math.round(py - (q.foot[1] - q.dy) * s), Math.round(q.w * s), Math.round(q.h * s)); drawn++; CAMPBG.drawn.push(m.name); });
+    var X0 = Math.round(px - (q.foot[0] - q.dx) * s), Y0 = Math.round(py - (q.foot[1] - q.dy) * s), W0 = Math.round(q.w * s), H0 = Math.round(q.h * s);
+    if(fbx){ var ix = Math.max(0, Math.min(X0 + W0, fbx.r) - Math.max(X0, fbx.l)), iy = Math.max(0, Math.min(Y0 + H0, fbx.b) - Math.max(Y0, fbx.t)); if(ix * iy > 0.10 * W0 * H0){ CAMPBG.clear.push(m.name); return; } }   /* __HE_STANDS_ALONE__ */
+    x.drawImage(q.img, q.x, q.y, q.w, q.h, X0, Y0, W0, H0); drawn++; CAMPBG.drawn.push(m.name); if(fbx) CAMPBG.boxes.push([X0, Y0, W0, H0]); });
   if(CAMPBG.live) CAMPBG.drawn = campTownMen().map(function(t){ return t.name; });   /* the town draws his men itself, in its own picture */
   c.dataset.men = CAMPBG.live ? CAMPBG.drawn.length : CAMPBG.drawn.length;
   if(!bare) campLamp();
