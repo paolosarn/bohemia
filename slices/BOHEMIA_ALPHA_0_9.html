@@ -1610,7 +1610,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/13k - SCAVENGE IS ON THE PHONE</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/13l - ONE LOOK, THE PHONE IN SIGHT</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -1797,17 +1797,22 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
          tools/bohemia_cut_the_demo.js deletes every tab except RUN, so a tab would reach him
          in the workshop and never in the thing he plays. Behind the gear is also what the law
          asks for: a stranger opening the demo must not trip over the judging machinery. -->
+    <!-- __ALPHA_ONLY__ (UI SEVENTEEN 12/13, SWEEP ONE #10; the 9/20 law: THE VOTE TAB IS IN THE ALPHA ONLY, the demo has NO vote
+         tab): the VOTE door is the workshop's; tools/bohemia_cut_the_demo.js cuts every __ALPHA_ONLY__ block out of the demo -->
     <div class="setrow"><span class="setlab">NEW</span>
       <div id="setvote" class="setbtn" role="button" tabindex="0">VOTE ON WHAT IS NEW</div></div>
+    <!-- /__ALPHA_ONLY__ -->
     <div class="setrow"><span class="setlab">GAME</span>
       <div id="setsave" class="setbtn" role="button" tabindex="0">SAVE</div>
       <div id="setquit" class="setbtn" role="button" tabindex="0">QUIT</div></div>
     <div id="setclose" class="setbtn wide" role="button" tabindex="0">BACK TO THE GAME</div>
   </div></div>
+  <!-- __ALPHA_ONLY__ (UI SEVENTEEN 12/13): the VOTE surface the gear's door opens; not in the demo -->
   <div id="votewrap" aria-hidden="true">
     <div id="votebar"><div id="voteback" role="button" tabindex="0">BACK TO THE GAME</div></div>
     <iframe id="voteOver" title="vote on what is new"></iframe>
   </div>
+  <!-- /__ALPHA_ONLY__ -->
   <div id="tabs">
     <div class="tab" data-p="vote">VOTE</div>
     <div class="tab" data-p="ui">UI</div><div class="tab" data-p="looks">3D</div>

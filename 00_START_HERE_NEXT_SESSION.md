@@ -1,3 +1,13 @@
+UI SEVENTEEN (session_01GKDyuuHG9bGdknHT9raScv): 12/13 LATEST -- block handoffs/UI.md. VAMILY rule 607 with 597(f), 565, 238; SWEEP ONE
+#10 and #11, HUNT ONE #12 (Paolo 12/12: 'make the aesthetic of many things very similar... full VHS UI on my phone... smaller buttons'; 12/13:
+'these inconsistencies is really breaking my heart'). BUILD 12/13l - ONE LOOK, THE PHONE IN SIGHT, BUILT, SEEN IN PICTURES, NOT YET IN HIS
+HANDS: the settings stand beside the phone (above it held up, beside it on its side), under the top bar, the world showing through, small
+keys, slim sliders, no TEST door and no VOTE door in the demo (the alpha keeps both); the phone's own pages wear the same tape (no bone paper,
+nothing under 8 px); at camp the phone stays in its corner with a sheet open and every camp sheet speaks again (a function named twice had
+eaten their speaker and left an empty YOU card); the title's CONTINUE line reads, one line, and its camera readout keeps out of the notch.
+Gates ONE LOOK, THE PHONE IN SIGHT 34/0 and SETTINGS 19/0 (was a throw on main). Record
+records/BOHEMIA_UI_SEVENTEEN_ONE_LOOK_THE_PHONE_IN_SIGHT_12_13_26.md; pictures records/target/ui_seventeen/. TAB: RUN.
+
 SCAVENGE ONE (scavenge-one-01gkdyusd): 12/13 LATEST -- block handoffs/SCAVENGE.md. VAMILY rule 634(e) and the finds half of
 634(c), screen law 16 (Paolo 12/13: 'it doesn't have the phone in the correct place. It looks like it's a different part of the game. When
 the phone's on the screen, I don't know why we don't incorporate it more'; 'you don't even put the icons of the things that we're

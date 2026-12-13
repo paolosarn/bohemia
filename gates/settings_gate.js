@@ -34,11 +34,15 @@ let pass = 0, fail = 0;
 const ok = (m, g) => { g ? pass++ : fail++; console.log((g ? '  ok   ' : '  FAIL ') + m); };
 const done = () => { console.log('\nSETTINGS AND PAUSE: ' + pass + ' ok, ' + fail + ' failed');
                      process.exit(fail ? 1 : 0); };
-const TYPE = { '.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png',
-               '.woff2':'font/woff2','.webmanifest':'application/manifest+json' };
+const TYPE = { '.html':'text/html','.js':'text/javascript','.css':'text/css','.png':'image/png','.json':'application/json','.webp':'image/webp',
+               '.woff2':'font/woff2','.webmanifest':'application/manifest+json','.mp3':'audio/mpeg','.ogg':'audio/ogg','.wav':'audio/wav','.jpg':'image/jpeg' };
+/* RE-AIMED 12/13 by UI SEVENTEEN: the game loads from ../engine/ and ../records/target/ too (the published folders, _config.yml), so this
+   served slices/ alone and the game never came up whole (MEASURED: 'BohemiaMoneyWords is not defined', engine/bohemia_money_words.js a
+   404, and no phone). It serves the published folders from the repo's root now, as the deploy does */
+const PUBLISHED = ['slices/', 'engine/', 'records/target/'];
 function serve(){ return new Promise(r=>{ const s=http.createServer((rq,rs)=>{
-  const rel=decodeURIComponent(rq.url.split('?')[0]).replace(/^\/+/,''); const f=path.join(SLICES,rel);
-  if(!f.startsWith(SLICES)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){rs.statusCode=404;return rs.end('no');}
+  const rel=decodeURIComponent(rq.url.split('?')[0]).replace(/^\/+/,''); const f=path.join(ROOT,rel);
+  if(!PUBLISHED.some(x=>rel.startsWith(x))||!f.startsWith(ROOT)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){rs.statusCode=404;return rs.end('no');}
   rs.setHeader('content-type',TYPE[path.extname(f)]||'application/octet-stream');
   fs.createReadStream(f).pipe(rs); }); s.listen(PORT,'127.0.0.1',()=>r(s)); }); }
 const MIN = 44;
@@ -52,7 +56,7 @@ const MIN = 44;
   const ctx = await b.newContext({ viewport:{width:390,height:844}, deviceScaleFactor:2, isMobile:true, hasTouch:true });
   const p = await ctx.newPage();
   const errs = []; p.on('pageerror', e => errs.push(String(e).slice(0,130)));
-  await p.goto('http://127.0.0.1:'+PORT+'/BOHEMIA_DEMO.html',{waitUntil:'load',timeout:120000});
+  await p.goto('http://127.0.0.1:'+PORT+'/slices/BOHEMIA_DEMO.html',{waitUntil:'load',timeout:120000});
   await throughTheTitle(p);   /* __THE_START_SCREEN__: a stranger presses NEW GAME first, then meets the door as before */
   await p.waitForTimeout(1300);
 
@@ -62,58 +66,27 @@ const MIN = 44;
     return g ? getComputedStyle(g).display !== 'none' : null; });
   ok('the settings gear is NOT on the front splash -- that screen has one job', onSplash === false);
 
-  await p.mouse.click(195, 509);
-  await p.waitForTimeout(6000);
+  /* RE-AIMED 12/13 by UI SEVENTEEN: BEGIN is the door's own button (#fronttap), no longer at a fixed (195, 509); in, the phone comes up */
+  await p.evaluate(() => { const b = document.getElementById('fronttap'); if (b) b.click(); });
+  for (let i = 0; i < 120; i++) { if (await p.evaluate(() => { const a = document.querySelector('#bohphone .app[data-app=settings]'); return !!a && a.getBoundingClientRect().width > 0; })) break; await p.waitForTimeout(500); }
   try { await p.evaluate(() => { const n=document.getElementById('openNot'); if(n) n.click(); }); } catch(e) {}
   await p.waitForTimeout(1200);
 
-  const gear = await p.evaluate(() => { const g=document.getElementById('gearbtn');
-    if(!g) return null; const r=g.getBoundingClientRect();
-    return { shown: getComputedStyle(g).display !== 'none',
-             w: Math.round(r.width), h: Math.round(r.height),
-             l: Math.round(r.left), t: Math.round(r.top),
-             r: Math.round(r.right), b: Math.round(r.bottom) }; });
-  /* UI 10/22 [the top bar, the days once]: on the map the gear rides the bar (the shell's floating one steps aside while
-     the bar's can be pressed, and the bar's presses the shell's own); the gear on the glass is that one */
-  if (gear && !gear.shown) {
-    const cf = p.frames().find(f => /CITY_WORLD/.test(f.url()));
-    const bg = cf ? await cf.evaluate(() => { const g = document.querySelector('#bmtb .gear'); if (!g) return null; const r = g.getBoundingClientRect(), fe = window.frameElement.getBoundingClientRect();
-      return { shown: getComputedStyle(g).display !== 'none' && r.width > 0, w: Math.round(r.width), h: Math.round(r.height), l: Math.round(r.left + fe.left), t: Math.round(r.top + fe.top), r: Math.round(r.right + fe.left), b: Math.round(r.bottom + fe.top) }; }) : null;
-    if (bg) Object.assign(gear, bg);
-  }
-  ok('and it IS there once the game is up', !!gear && gear.shown);
-  ok('and it clears the thumb at ' + (gear ? gear.w+'x'+gear.h : '?'),
-     !!gear && gear.w >= MIN && gear.h >= MIN);
+  /* RE-AIMED 12/13 by UI SEVENTEEN (rule 495(a): a gate re-aimed to the newer rule, never deleted). The legs here were written for the
+     9/5 floating gear on the WALKED STREET: the walk is dead (9/28, the map is Battle Brothers'), and every button lives on the phone
+     (rule 238, 10/26, said again 12/12): the way in is the phone's SETTINGS app, drawn tiny and pressed with a finger's reach (238(b)).
+     The thumb is measured the way UI SIXTEEN's research measures it (WCAG 2.2 2.5.8, Apple's 44 is a tappable area, not a drawing):
+     the app's own cell at least 24 by 24; the card's controls DRAWN small and PRESSED by 44 on the glass (the drawing and its ring). */
+  const door = await p.evaluate(() => { const a = document.querySelector('#bohphone .app[data-app=settings]'); if (!a) return null; const r = a.getBoundingClientRect(), cs = getComputedStyle(a);
+    return { shown: r.width > 0 && cs.visibility !== 'hidden' && cs.display !== 'none', w: Math.round(r.width), h: Math.round(r.height) }; });
+  ok('and once the game is up the way in is ON THE PHONE: its SETTINGS app (rule 238)', !!door && door.shown, JSON.stringify(door));
+  ok('and the app\'s own cell takes a finger (at least 24 x 24, rule 238(b): tiny is fine) ' + (door ? door.w + 'x' + door.h : '?'),
+     !!door && door.w >= 24 && door.h >= 24);
 
   const city = p.frames().find(f => /CITY_WORLD/.test(f.url()));
-  ok('the walked city is up to check the gear against', !!city);
+  ok('the map is up to open the card over', !!city);
 
-  /* IT MUST COVER NOTHING, IN BOTH MODES. The first cut sat top-right at 8px and cut
-     "SUBURB . ON FOOT" off the city's own status strip. */
-  const clashIn = async () => city.evaluate((gg) => {
-    const out = [];
-    for (const id of ['hud','topbar','blstack','nav','cityfeed','mode','pad']) {
-      const n = document.getElementById(id); if (!n) continue;
-      const s = getComputedStyle(n); if (s.display==='none'||s.visibility==='hidden') continue;
-      const r = n.getBoundingClientRect();
-      const ox = Math.min(gg.r, r.right) - Math.max(gg.l, r.left);
-      const oy = Math.min(gg.b, r.bottom) - Math.max(gg.t, r.top);
-      if (ox > 1 && oy > 1) out.push(id + ' ' + Math.round(ox) + 'x' + Math.round(oy));
-    }
-    return out;
-  }, gear);
-  const humanClash = await clashIn();
-  ok('and it covers nothing on the walked street'
-     + (humanClash.length ? ' -- it sits on ' + humanClash.join(', ') : ''), humanClash.length === 0);
-  await city.evaluate(() => { if (typeof swapMode === 'function') swapMode(); });
-  await p.waitForTimeout(2500);
-  const cityClash = await clashIn();
-  ok('and covers nothing in the city view either, where the feed is on screen'
-     + (cityClash.length ? ' -- it sits on ' + cityClash.join(', ') : ''), cityClash.length === 0);
-  await city.evaluate(() => { if (typeof swapMode === 'function') swapMode(); });
-  await p.waitForTimeout(2000);
-
-  await p.evaluate(() => document.getElementById('gearbtn').click());
+  await p.evaluate(() => { const a = document.querySelector('#bohphone .app[data-app=settings]'); if (a) a.click(); else document.getElementById('gearbtn').click(); });
   await p.waitForTimeout(450);
   /* RE-AIMED 11/21 by UI FIVE (red on main, not on the red list): since rule 448 (11/14) the card grows out of the phone's spot, so at
      450 ms it was still growing (every control 0.93 of its size: 41 of 44; on main's slower fit 0.70: 31 of 44). The card is read
@@ -126,22 +99,36 @@ const MIN = 44;
      at once (UI 8's four tabs are gone); every control and word is read in one pass (the loop stays for one tab: T is 1) */
   const panel = await p.evaluate(() => {
     const w = document.getElementById('setwrap'), NS = window.BohemiaNoScroll && window.BohemiaNoScroll.settingsTab ? window.BohemiaNoScroll : null, T = NS && NS.TABS ? NS.TABS.length : 1;
+    const card = document.getElementById('setcard'), z = parseFloat(getComputedStyle(card).getPropertyValue('--ns-z')) || 1;
     const ctrls = [], seen = new Set(); let text = '';
     for (let t = 0; t < T; t++) {
       if (NS) NS.settingsTab(t);
       [...document.querySelectorAll('#setcard [role=button],#setcard .vb,#setcard .setbtn')].forEach(n => { const r = n.getBoundingClientRect();
-        if (!(r.width > 0 && r.height > 0) || seen.has(n)) return; seen.add(n); ctrls.push({ id: n.id || String(n.className), w: Math.round(r.width), h: Math.round(r.height) }); });
-      text += ' ' + (document.getElementById('setcard').innerText || '');
+        if (!(r.width > 0 && r.height > 0) || seen.has(n)) return; seen.add(n);
+        const a = getComputedStyle(n, '::after'), ring = a && a.content && a.content !== 'none' && a.position === 'absolute' ? [parseFloat(a.width) * z, parseFloat(a.height) * z] : [0, 0];
+        ctrls.push({ id: n.id || String(n.className), w: Math.round(r.width), h: Math.round(r.height), pw: Math.round(Math.max(r.width, ring[0] || 0)), ph: Math.round(Math.max(r.height, ring[1] || 0)) }); });
+      text += ' ' + (card.innerText || '');
     }
     if (NS) NS.settingsTab(0);
-    return { shown: getComputedStyle(w).display !== 'none', ctrls,
-             small: ctrls.filter(c => c.w < 44 || c.h < 44),
+    /* the card leaves THE PHONE in sight (screen laws 2 and 16, SWEEP ONE #10) and the top bar's numbers (it stood over them both) */
+    const cr = card.getBoundingClientRect(), ph = document.getElementById('bohphone'), pr = ph ? ph.getBoundingClientRect() : null, pcs = ph ? getComputedStyle(ph) : null;
+    const cross = (a, b) => !!a && !!b && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+    let bar = null; try { const f = document.getElementById('cityFrame'), b = f && f.contentDocument.getElementById('bmtb'); if (b && b.getBoundingClientRect().height > 4) { const fr = f.getBoundingClientRect(), r = b.getBoundingClientRect(); bar = { left: fr.left + r.left, top: fr.top + r.top, right: fr.left + r.right, bottom: fr.top + r.bottom }; } } catch (e) {}
+    return { shown: getComputedStyle(w).display !== 'none' && w.classList.contains('on'), ctrls,
+             small: ctrls.filter(c => c.pw < 44 || c.ph < 44),
+             phone: pr ? { seen: +pcs.opacity > 0.5 && pcs.visibility !== 'hidden' && pcs.display !== 'none', crossed: cross(cr, pr) } : null,
+             barCrossed: cross(cr, bar), card: [cr.left, cr.top, cr.right, cr.bottom].map(Math.round), place: w.getAttribute('data-u17-place'),
              text: text.replace(/\s+/g,' ').trim() };
   });
   ok('the screen opens', panel.shown);
-  ok('and every control on it clears the thumb (' + panel.ctrls.length + ' controls)'
-     + (panel.small.length ? ' -- ' + panel.small.map(c=>c.id+' '+c.w+'x'+c.h).join(', ') : ''),
+  ok('and every control on it is pressed by a thumb: its drawing and its reach at least 44 on the glass (' + panel.ctrls.length + ' controls)'
+     + (panel.small.length ? ' -- ' + panel.small.map(c=>c.id+' '+c.pw+'x'+c.ph).join(', ') : ''),
      panel.ctrls.length >= 8 && panel.small.length === 0);
+  ok('and THE PHONE stays in its corner in sight, the card clear of it (screen law 16, place ' + panel.place + ', card ' + panel.card.join(',') + ')',
+     !!panel.phone && panel.phone.seen && !panel.phone.crossed, JSON.stringify(panel.phone));
+  ok('and the card stands under the top bar, never over its numbers', !panel.barCrossed);
+  ok('and the player\'s settings carry no test door and no VOTE door (the demo; the alpha keeps both)',
+     !/\(TEST\)|VOTE ON WHAT IS NEW/.test(panel.text) && !(await p.$('#setcrisisgo')) && !(await p.$('#setvote')));
   const words = panel.text.toUpperCase();
   ok('and the row\'s four things are all on it: volume, mute, save, quit',
      /* 10/20 (SOUNDS, rule 122c): the volume is the ALL row and the MUSIC, AMBIENCE and EFFECTS sliders now; the
@@ -168,7 +155,7 @@ const MIN = 44;
 
   /* SAVE REACHES THE SAVE THAT ALREADY EXISTS. */
   await p.evaluate(() => { const w=document.getElementById('setwrap');
-    if (getComputedStyle(w).display === 'none') document.getElementById('gearbtn').click(); });
+    if (!w.classList.contains('on')) { const a = document.querySelector('#bohphone .app[data-app=settings]'); if (a) a.click(); else document.getElementById('gearbtn').click(); } });
   await p.waitForTimeout(350);
   await p.evaluate(() => document.getElementById('setsave').click());
   await p.waitForTimeout(900);
@@ -180,7 +167,7 @@ const MIN = 44;
 
   /* QUIT GOES BACK TO THE FRONT DOOR, and the door still opens. */
   await city.evaluate(() => { const n=document.getElementById('savepanel'); if(n) n.style.display='none'; });
-  await p.evaluate(() => document.getElementById('gearbtn').click());
+  await p.evaluate(() => { const a = document.querySelector('#bohphone .app[data-app=settings]'); if (a) a.click(); else document.getElementById('gearbtn').click(); });
   await p.waitForTimeout(350);
   await p.evaluate(() => document.getElementById('setquit').click());
   await p.waitForTimeout(900);
@@ -194,9 +181,10 @@ const MIN = 44;
      quit.front === true && quit.gear === true && quit.closed === true);
   /* RE-AIMED 11/21 by UI FIVE: the front door now opens on the title (NEW GAME, CONTINUE, SETTINGS; RUN [the start screen]) and its
      BEGIN is no longer at a fixed (195, 509): back in the way a stranger is, the title first, then the door's own button */
-  await throughTheTitle(p);
+  /* RE-AIMED 12/13 by UI SEVENTEEN: over a game in play the title's NEW GAME asks three times (rule 594(b)); back in is its CONTINUE */
+  for (let i = 0; i < 40; i++) { const c = await p.evaluate(() => { const b = document.querySelector('#title .bm-start [data-k=continue]') || document.querySelector('#title [data-k=cont]'); if (!b || b.disabled) return false; b.click(); return true; }); if (c) break; await p.waitForTimeout(250); }
   await p.waitForTimeout(800);
-  await p.evaluate(() => { const b = document.getElementById('fronttap'); if (b) b.click(); });
+  await p.evaluate(() => { const f = document.getElementById('front'); if (f && getComputedStyle(f).display !== 'none') { const b = document.getElementById('fronttap'); if (b) b.click(); } });
   for (let i = 0; i < 40; i++) { if (await p.evaluate(() => { const f = document.getElementById('front'); return !!f && getComputedStyle(f).display === 'none'; })) break; await p.waitForTimeout(250); }
   const backIn = await p.evaluate(() => { const f=document.getElementById('front');
     return f ? getComputedStyle(f).display === 'none' : null; });

@@ -2706,8 +2706,88 @@
     var st = document.createElement('style'); st.id = 'bm-u16'; st.textContent = U16_CSS;
     (document.head || document.documentElement).appendChild(st);
   }
-  dressKit(); dressU16();
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { dressKit(); dressU16(); });
+  /* ==== __UI_SEVENTEEN__ (12/13/26; VAMILY rules 607, 597(f), 565, 238; screen laws 2, 3, 16; SWEEP ONE #10; UI SIXTEEN's NEXT (1)).
+     Paolo 12/12: 'make the aesthetic of many things very similar... full VHS UI on my phone... if you have data to show, just have some VHS
+     horseshit behind it at a low opacity... smaller buttons'. Paolo 12/13: 'these inconsistencies is really breaking my heart.'
+     UI SIXTEEN put the town's sheets and the settings' keys on the tape (the ghost, the dark key with its thin white frame, amber for the
+     one thing picked); what it left still wore the older kit, and this layer brings it in line, in one place (after U16, the same four
+     ids, so it outranks every screen's own rule and the kit's):
+     - THE SETTINGS: no dark wall over the game (the wrap is clear; the card is the ghost); the phone stays in its corner in sight (the
+       card fits beside it: slices/bohemia_ui_no_scroll.js settingsCard); the card's two names (SETTINGS, THE PHONE) the camera's letters,
+       not paper chips; the tape strips off its corners; the sliders a thin line and a slim white handle; the level bars a thin band in
+       their press (the press stays a thumb).
+     - THE PHONE'S OWN PAGES (bohemia_phone.js draws them; only their look is here): the company's card, the crew face's tabs, the man
+       picker's keys and the scavenge page were bone tin and receipt paper: now the dark key with its thin white frame and the ghost,
+       amber only for the one thing to do; the reading words no smaller than 8 px on the phone's glass (6.5 to 7.5 before).
+     Every size is a STANDARD token or the phone's own fixed pixels (the phone never grows, rule 238(b)). ==== */
+  var U17 = 'html:not(#u17a):not(#u17b):not(#u17c):not(#u17d) body';
+  function u17(sels, decl) { return sels.map(function (x) { return U17 + ' ' + x; }).join(',') + '{' + decl + '}'; }
+  var U17_KEY = 'background:var(--u-tape-keyghost,rgba(10,11,14,.62))!important;box-shadow:var(--u-tape-keyghost-edge,inset 0 0 0 1px rgba(244,243,236,.58))!important;color:var(--u-osd,#f4f3ec)!important;text-shadow:var(--u-osd-shadow,0 1px 0 #000)!important;filter:none!important;border:0!important;border-radius:1px!important;';
+  var U17_GO = 'background:var(--u-tape-go,linear-gradient(#f8cb5e,#dc9c2c))!important;box-shadow:var(--u-tape-key-edge,inset 0 0 0 1px rgba(0,0,0,.6))!important;color:#120c06!important;text-shadow:none!important;filter:none!important;border:0!important;';
+  var U17_SLIP = 'background:rgba(8,9,12,.46)!important;box-shadow:inset 0 0 0 1px rgba(244,243,236,.2)!important;filter:none!important;color:var(--u-osd,#f4f3ec)!important;border:0!important;';
+  var U17_LABEL = 'background:none!important;filter:none!important;transform:none!important;box-shadow:none!important;padding:0 0 2px!important;color:var(--u-osd,#f4f3ec)!important;'
+    + 'text-shadow:var(--u-osd-shadow,0 1px 0 #000),var(--u-osd-halo,0 0 4px #000)!important;font-family:var(--u-f-label,"BohemiaCasing")!important;font-size:var(--u-t1,10px)!important;'
+    + 'letter-spacing:var(--u-track,.1em)!important;line-height:1.3!important;border-bottom:1px solid rgba(244,243,236,.24)!important;';
+  var U17_CSS = ''
+    /* THE SETTINGS: the world in sight, the card beside the phone */
+    + u17(['#setwrap'], 'background:rgba(4,4,6,.16)!important')
+    /* the card's glass is set by the fit (its padding: under the bar, clear of the phone, inside the safe area); every press in a card
+       drawn smaller than its size stays a thumb on the glass (44 over the card's own zoom) */
+    + U16_SET_KEYS.concat(U16_SET_BARS).map(function (x) { return U17 + ' ' + x + '::after'; }).join(',') + '{width:max(100%,calc(44px / var(--ns-z,1)))!important;height:max(100%,calc(44px / var(--ns-z,1)))!important}'
+    + u17(['#setcard::before', '#setcard::after'], 'display:none!important')
+    + u17(['#setcard .seth', '#setcard #setphone .seth'], U17_LABEL + 'display:block!important;justify-self:stretch!important')
+    + u17(['#setcard [id$=say]'], 'color:var(--u-osd-2,#dcd9cc)!important;text-shadow:var(--u-osd-shadow,0 1px 0 #000),var(--u-osd-halo,0 0 4px #000)!important')
+    /* the sliders: a thin line, the part he set lit amber, a slim white handle; the press is still the whole row's height */
+    + u17(['#setcard .setslide input::-webkit-slider-runnable-track'], 'height:4px!important;border:0!important;border-radius:0!important;box-shadow:0 0 0 1px rgba(0,0,0,.7)!important;'
+        + 'background:linear-gradient(90deg,#f8cb5e,#dc9c2c) 0 0/var(--p,50%) 100% no-repeat,rgba(244,243,236,.28)!important')
+    + u17(['#setcard .setslide input::-moz-range-track'], 'height:4px!important;border:0!important;background:rgba(244,243,236,.28)!important')
+    + u17(['#setcard .setslide input::-moz-range-progress'], 'height:4px!important;background:#e8b04a!important')
+    + u17(['#setcard .setslide input::-webkit-slider-thumb'], 'width:10px!important;height:22px!important;margin-top:-9px!important;border:0!important;border-radius:1px!important;filter:none!important;'
+        + 'background:var(--u-osd,#f4f3ec)!important;box-shadow:0 0 0 1px #000,0 0 5px rgba(0,0,0,.9)!important')
+    + u17(['#setcard .setslide input::-moz-range-thumb'], 'width:10px!important;height:22px!important;border:0!important;border-radius:1px!important;background:#f4f3ec!important;box-shadow:0 0 0 1px #000!important')
+    + u17(['#setcard .setnum'], 'color:var(--u-osd,#f4f3ec)!important;text-shadow:var(--u-osd-shadow,0 1px 0 #000)!important')
+    /* a level's bars: a thin band in the middle of each press (the press keeps its size, the drawing is the band) */
+    + u17(['#setcard .setbars .vb'], 'border:0!important;box-shadow:none!important;background:linear-gradient(transparent 36%,rgba(244,243,236,.2) 36%,rgba(244,243,236,.2) 64%,transparent 64%)!important')
+    + u17(['#setcard .setbars .vb.lit'], 'background:linear-gradient(transparent 36%,#f8cb5e 36%,#dc9c2c 64%,transparent 64%)!important')
+    /* THE PHONE stays where it is while the card is up: in sight, under the clear wrap (a tap on it closes the card, as anywhere off it) */
+    + u17(['#bohphone.behind', '#bohphone.behind.flipped'], 'opacity:1!important;transition:none!important')
+    + u17(['#bohphone.behind .app[data-app=settings]'], 'box-shadow:0 0 0 1px #f8cb5e,0 0 6px rgba(248,203,94,.55)!important')
+    /* THE PHONE'S PAGES: the company's card a slip on the ghost, its name a dark field with a thin white frame */
+    + u17(['#bohphone .co'], U17_SLIP)
+    + u17(['#bohphone .co .nm', '#bohphone .co input'], 'background:rgba(0,0,0,.5)!important;color:var(--u-osd,#f4f3ec)!important;border:1px solid rgba(244,243,236,.58)!important;box-shadow:none!important;text-shadow:var(--u-osd-shadow,0 1px 0 #000)!important')
+    + u17(['#bohphone .co .nm u'], 'color:#f8cb5e!important;font-size:calc(var(--u-t1,10px) * .8)!important')
+    + u17(['#bohphone .co .sub', '#bohphone .co .sub em'], 'color:var(--u-osd-2,#dcd9cc)!important;font-size:calc(var(--u-t1,10px) * .8)!important')
+    + u17(['#bohphone .co .sub .fol b'], 'color:var(--u-osd,#f4f3ec)!important;text-shadow:var(--u-osd-shadow,0 1px 0 #000)!important')
+    /* the feed's three filters and the crew face's tabs, the picker's keys, the scavenge page's rows and keys: the dark key; picked amber */
+    + u17(['#bohphone .kf button'], U17_KEY)
+    + u17(['#bohphone .kf button.on'], 'box-shadow:inset 0 0 0 1px #f8cb5e,0 0 4px rgba(248,203,94,.5)!important')
+    + u17(['#bohphone .ctabs button', '#bohphone .page[data-page=pick] .bm-mp .mp-go .act', '#bohphone .scv .sr', '#bohphone .scv .sgo'], U17_KEY)
+    + u17(['#bohphone .ctabs button.on', '#bohphone .ctabs button.view.on.perk', '#bohphone .page[data-page=pick] .bm-mp .mp-go .act.mp-fight', '#bohphone .scv .sr.on', '#bohphone .scv .sgo.tk'], U17_GO)
+    + u17(['#bohphone .ctabs button.perk'], 'color:#f8cb5e!important')
+    + u17(['#bohphone .scv .shl'], U17_SLIP)
+    /* the reading words on the phone's glass: never under 8 px (the phone never grows; its words were 6.5 to 7.5) */
+    + u17(['#bohphone .po .w', '#bohphone .rel .bd', '#bohphone .rel .why', '#bohphone .gol .gl', '#bohphone .gol .gn', '#bohphone .gol button', '#bohphone .scv .sbg em',
+        '#bohphone .pb .tkr', '#bohphone .pb .tkr b', '#bohphone .pb .tkr i', '#bohphone .mqp .hd', '#bohphone .mqp .sx .w'], 'font-size:calc(var(--u-t1,10px) * .8)!important;line-height:10px!important')
+    + u17(['#bohphone .pb'], 'font-size:calc(var(--u-t1,10px) * .8)!important;line-height:10px!important')
+    + u17(['#bohphone .rel .why'], 'color:#cfc6b0!important')
+    + u17(['#bohphone .ph'], 'color:var(--u-osd,#f4f3ec)!important;text-shadow:var(--u-osd-shadow,0 1px 0 #000)!important;background:rgba(0,0,0,.42)!important;box-shadow:inset 0 -1px 0 rgba(244,243,236,.16)!important')
+    /* THE TITLE's line under a choice (SWEEP ONE #11): 'the valley is still loading' under CONTINUE kept the dark ink it had on the old gold
+       slab, so with the slab gone (rule 357) it was a smudge on the night picture, and upright it wrapped into two lines. It takes the
+       menu's own bone (the dark only where the menu itself is dark), one line, under its word. Kept OUT of the start screen's own sheet
+       (slices/bohemia_ui_crashbox.js, the block rule 358 freezes): the four words, their type and their places are his and untouched */
+    + u17(['#title .bm-start.jtf .b i', '#title .bm-start.jtf:not(.saved) .b.card i', '#title .bm-start.jtf.saved .b.rec i'], 'color:#efe6d2!important;font-style:normal;font-size:var(--u-t1,10px)!important;letter-spacing:1px!important;white-space:nowrap;line-height:1.2;opacity:.86')
+    + u17(['#title .bm-start.jtf .b .tx:has(i:not(:empty))'], 'flex-direction:column!important;align-items:flex-start!important;gap:4px!important')
+    + u17(['#title .bm-start.jtf.cbxp:not(.cbxw) .b .tx:has(i:not(:empty))'], 'align-items:center!important')
+    + u17(['#title .bm-start.jtf.cbx-mdark .b i'], 'color:#17120b!important')
+    + u17(['#title .bm-start.jtf .b.armed i'], 'color:#e2bd6a!important')
+    + '';
+  function dressU17() {
+    if (document.getElementById('bm-u17')) return;
+    var st = document.createElement('style'); st.id = 'bm-u17'; st.textContent = U17_CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+  dressKit(); dressU16(); dressU17();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { dressKit(); dressU16(); dressU17(); });
 
   /* ======================================================================================================
      THE BLOOD IS CRASHBOX  (UI [the blood is CRASHBOX] + [the job tells the truth, in blood], 10/26/26; rule 208(c), Paolo

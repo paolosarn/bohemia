@@ -827,17 +827,19 @@ function hisIn(it, R) {
     execFileSync(process.execPath, [path.join(tmp, 'tools/bohemia_cut_the_demo.js')],
                  { stdio: 'pipe' });
     const cut = fs.readFileSync(path.join(tmp, 'slices/BOHEMIA_DEMO.html'), 'utf8');
-    const hasDoor = /id="setvote"/.test(cut) && /id="votewrap"/.test(cut)
-                    && cut.indexOf('BOHEMIA_VOTE_TAB.html') >= 0;
+    /* RE-AIMED 12/13 by UI SEVENTEEN (SWEEP ONE #10; the 9/20 law, laws/BOHEMIA_ADDENDUM_ONE_VOTE_TAB_AND_THE_PORTRAIT_CHAT_9_14_26.md
+       s8 and s9: 'THE VOTE TAB IS IN THE ALPHA ONLY... the demo has NO vote tab', and its 'no-door-in-the-demo leg' owed to UI): the cut
+       keeps NO gear door to the VOTE tab; the alpha keeps it (section 10 above, and 12 below opens it there) */
+    const noDoor = !/id="setvote"/.test(cut) && !/id="votewrap"/.test(cut) && !/VOTE ON WHAT IS NEW/.test(cut.replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, ''));
     const tabGone = !/class="tab(?: on)?" data-p="vote"/.test(cut);
-    cutOk = hasDoor && tabGone;
-    cutWhy = 'door ' + hasDoor + ', tab removed ' + tabGone;
+    cutOk = noDoor && tabGone;
+    cutWhy = 'no door ' + noDoor + ', tab removed ' + tabGone;
   } catch (e) {
     cutWhy = String(e.message).slice(0, 90);
   } finally {
     try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (e) {}
   }
-  ok('cutting the demo removes the VOTE tab and keeps the gear door', cutOk, cutWhy);
+  ok('cutting the demo removes the VOTE tab AND the gear\'s door to it (the 9/20 law: the vote is in the alpha only)', cutOk, cutWhy);
 
   /* ---- 12. THE DOOR ACTUALLY OPENS IT ------------------------------------- */
   /* Measured on the alpha, because it is the surface this round ships on; the cut above
@@ -968,9 +970,14 @@ function hisIn(it, R) {
        106x44 at 600 ms and still. The reach is read once the card has stopped moving, not on the morph's first frames. */
     await p4.waitForFunction(() => { const r = document.getElementById('setvote').getBoundingClientRect(), k = Math.round(r.width) + 'x' + Math.round(r.height) + '@' + Math.round(r.x) + ',' + Math.round(r.y);
       const same = window.__SETVOTE_AT === k; window.__SETVOTE_AT = k; return same && r.width > 0; }, null, { timeout: 10000, polling: 200 }).catch(() => {});
+    /* RE-AIMED 12/13 by UI SEVENTEEN (rule 607, UI SIXTEEN's finding: 'THE KEY YOU SEE AND THE KEY YOU PRESS ARE TWO SIZES', WCAG 2.2
+       2.5.8): the door is drawn small (THE KEY, 32, and the card may draw itself smaller beside the phone) and pressed by 44: the reach is
+       the drawing and its see-through ring (::after) on the glass, the card's own zoom (--ns-z) counted */
     const reach = await p4.evaluate(() => {
-      const r = document.getElementById('setvote').getBoundingClientRect();
-      return [Math.round(r.width), Math.round(r.height)];
+      const n = document.getElementById('setvote'), r = n.getBoundingClientRect(), card = document.getElementById('setcard');
+      const z = card ? (parseFloat(getComputedStyle(card).getPropertyValue('--ns-z')) || 1) : 1, a = getComputedStyle(n, '::after');
+      const ring = a && a.content && a.content !== 'none' && a.position === 'absolute' ? [parseFloat(a.width) * z, parseFloat(a.height) * z] : [0, 0];
+      return [Math.round(Math.max(r.width, ring[0] || 0)), Math.round(Math.max(r.height, ring[1] || 0))];
     });
     await p4.click('#setvote');
     await p4.waitForTimeout(500);

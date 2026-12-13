@@ -5338,7 +5338,11 @@ function campMan(p){
   S.open = null; hide();
   if(window.BohemiaCrewDoor) BohemiaCrewDoor.open({ select: p.name || p.look, onDone: function(m){ bagLoad(); post('crew', {company:m.company, formation:m.formation}); } });
 }
-function campSay(body, line){
+/* UI SEVENTEEN 12/13 (screen law 8, the camp's sheets): this was named campSay, and CAMP SEVEN's campSay(w, hook) below (the line at the
+   top of the camp) carries the same name; the later one won, so every camp sheet (the fire, a tent, the cart, the retinue) lost its
+   speaker and an empty YOU card stood at the top of the camp instead (MEASURED: the sheet's .who missing, the top card's line ''). The
+   sheet's own speaker has its own name now */
+function campSheetSay(body, line){
   var w = document.createElement('div'); w.className = 'who'; w.appendChild(mouth(face(null, 'you', mainLookOf() || 'you'), line));   /* his own face (RUN THREE, rule 263(b)) */
   var sy = document.createElement('div'); sy.className = 'say';
   var n = document.createElement('div'); n.className = 'nm'; n.textContent = (function(){ try{ var mm = JSON.parse(localStorage.getItem('bohemia.main.v1') || 'null'); return mm && mm.name || 'YOU'; }catch(e){ return 'YOU'; } })(); sy.appendChild(n);
@@ -5511,7 +5515,7 @@ function campSheet(k){
   acts.className = 'acts'; S.sheetFor = k;
   if(k === 'tent'){
     var bill = c.bill || {}, night = c.night;
-    campSay(body, night ? "The fire's low and the men are asleep. We leave when you say." : 'We rest here. Every hour we sit, the valley moves on without us.');   /* draft:true */
+    campSheetSay(body, night ? "The fire's low and the men are asleep. We leave when you say." : 'We rest here. Every hour we sit, the valley moves on without us.');   /* draft:true */
     campLine(acts, campTitle() + (night ? '   NIGHT' : '   DAY') + '   AN HOUR A BEAT WHILE YOU REST').dataset.k = 'tenttime'; S.tentKey = tentKey(c);   /* CAMP: the hour changes this line in place */
     if(bill.perNight != null) campLine(acts, 'THE NIGHT COSTS ' + moneyWord(bill.perNight).toUpperCase() + (bill.daysLeft != null ? '   ' + bill.daysLeft + ' NIGHTS LEFT LIKE THIS' : ''));   /* draft:true */
     if(c.cleared) campLine(acts, c.cleared, 'gridh warn');
@@ -5521,7 +5525,7 @@ function campSheet(k){
     if(!(window.BohemiaCampLook && BohemiaCampLook.phoneOn())) acts.appendChild(act('Break camp', '', function(){ document.getElementById('leave').click(); }));   /* __CAMP_TWO__ (rule 286(b)): the phone's HEAL is the camp's one door */
   } else if(k === 'fire'){   /* __CAMP_TWO__: the fire is the hour, and what every man is doing in it */
     var bill2 = c.bill || {}, night2 = c.night;
-    campSay(body, night2 ? "The fire's low, but somebody's always awake. We leave when you say." : 'Every hour we sit here, the valley moves on without us. But the hurt need the rest.');   /* draft:true */
+    campSheetSay(body, night2 ? "The fire's low, but somebody's always awake. We leave when you say." : 'Every hour we sit here, the valley moves on without us. But the hurt need the rest.');   /* draft:true */
     campLine(acts, campTitle() + (night2 ? '   NIGHT' : '   DAY') + '   AN HOUR A BEAT WHILE YOU REST');
     if(bill2.perNight != null) campLine(acts, 'THE NIGHT COSTS ' + moneyWord(bill2.perNight).toUpperCase());   /* draft:true */
     if(c.cleared) campLine(acts, c.cleared, 'gridh warn');
@@ -5530,7 +5534,7 @@ function campSheet(k){
     if(!(window.BohemiaCampLook && BohemiaCampLook.phoneOn())) acts.appendChild(act('Break camp', '', function(){ document.getElementById('leave').click(); }));   /* __CAMP_TWO__ (rule 286(b)) */
   } else if(k === 'retinue'){
     var sc = R ? R.score() : 0, sl = R ? R.slots() : 0, nx = R ? R.nextSlot() : null, mine = C ? C.retinue() : [], band = R ? R.band() : {word:'NOBODY'};
-    campSay(body, sl ? (mine.length < sl ? 'There\'s room for one more to travel with us. Pick who.' : 'Every place by the fire is taken. Let one go to take another.')
+    campSheetSay(body, sl ? (mine.length < sl ? 'There\'s room for one more to travel with us. Pick who.' : 'Every place by the fire is taken. Let one go to take another.')
                     : 'Nobody follows a crew nobody\'s heard of. Get our name out there first.');   /* draft:true */
     campLine(acts, (R ? R.WORD : 'FOLLOWERS') + ' ' + sc + '   ' + band.word + '   ' + mine.length + ' OF ' + sl + (sl === 1 ? ' PLACE' : ' PLACES') + (nx ? '   THE NEXT AT ' + nx.at : ''));
     teachLine(acts, 'retinue', 'retinuegrow');   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635(b)) */
@@ -5543,7 +5547,7 @@ function campSheet(k){
     var FP = OF.filter(function(f){ return f.id === pk; })[0]; if(FP) acts.appendChild(retinueCard(FP, { cls: 'retdetail', nobutton: true }));
   } else if(k === 'cart'){
     var ca = C ? C.cart() : {level:0, next:null};
-    campSay(body, ca.next ? 'Everything we own rides on this cart. More room means we carry more out of every fight.' : 'That\'s as much as we can drag around.');   /* draft:true */
+    campSheetSay(body, ca.next ? 'Everything we own rides on this cart. More room means we carry more out of every fight.' : 'That\'s as much as we can drag around.');   /* draft:true */
     campLine(acts, 'THE STASH HOLDS ' + BAG_SLOTS + (ca.now ? '   YOU HAVE ' + ca.now.word : ''));
     if(ca.next) acts.appendChild(act(ca.next.word.charAt(0) + ca.next.word.slice(1).toLowerCase() + ', ' + ca.next.slots + ' more', moneyWord(ca.next.price).toUpperCase(), function(){
       if(bats() < ca.next.price){ heard('Not enough batteries.'); return; }

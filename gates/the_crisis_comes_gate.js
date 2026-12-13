@@ -25,7 +25,7 @@
         town's screen, tells it a job was taken; the board's loader appends the crisis's offers and the map's places carry its
         traits, which ask first
    THE REAL PAGE (the demo, a phone):
-     P1 THE TEST DOOR: SETTINGS has THE LATE GAME's button; a tap starts the war on a new game: it is live, his best man said it
+     P1 NO TEST DOOR IN THE PLAYER'S SETTINGS (UI SEVENTEEN 12/13: the demo has none, the alpha keeps it); the hook starts the war on a new game: it is live, his best man said it
         started and who stands with who, a town is under siege at once and the map draws its camp and its plate
      P2 THE TOWN AND THE BOARD: the besieged town's screen gets UNDER SIEGE with Battle Brothers' prices; its board's places carry
         the crisis's trait and the board deals a crisis job there
@@ -183,14 +183,16 @@ if (process.env.CRISIS_FILES) done();
     const fr = d.fr, page = d.page, errs = [];
     page.on('pageerror', e => errs.push(String(e).slice(0, 160)));
     for (let i = 0; i < 90; i++) { await page.waitForTimeout(500); if (await fr.evaluate(() => !!(window.__FRESH_START && window.__FRESH_START.at) && !!window.BohemiaCrisis && BohemiaCrisis.ready() && !!(window.BohemiaBoardShelf && BohemiaBoardShelf.ready())).catch(() => false)) break; }
-    /* the test door, in SETTINGS: open the card the way he does (the gear), the button is there, tap it */
-    await page.evaluate(() => { const g = document.getElementById('gearbtn'); if (g) g.click(); });
-    let btn = null; for (let i = 0; i < 12 && !btn; i++) { await page.waitForTimeout(500); btn = await page.$('#setcrisisgo'); }
+    /* RE-AIMED 12/13 by UI SEVENTEEN (HUNT ONE #12, SWEEP ONE #10, rule 607): the test door is the workshop's (the alpha), never the
+       player's: the demo's settings carry NO 'START THE WAR NOW (TEST)'. Open the card the way he does and read that it is not there
+       (the door's own poll is 2.5 s: three of them waited), then start the late game the way the door did, through its one hook */
+    await page.evaluate(() => { const g = document.getElementById('gearbtn'); if (g) g.click(); try { if (window.BohemiaSettings) BohemiaSettings.open(); } catch (e) {} });
+    await page.waitForTimeout(7600);
+    const btn = await page.$('#setcrisisgo');
     const label = btn ? await btn.textContent() : null;
-    if (btn) await btn.click();
+    const after = await fr.evaluate(() => { const s = BohemiaCrisis.startNow(); return s && s.phase === 'live' ? 'STARTED (the hook)' : 'not started'; }).catch((e) => 'threw ' + String(e).slice(0, 60));
     await page.waitForTimeout(400);
-    const after = btn ? await btn.textContent() : null;
-    await page.evaluate(() => { const c = document.getElementById('setclose'); if (c) c.click(); });
+    await page.evaluate(() => { const c = document.getElementById('setclose'); if (c) c.click(); try { if (window.BOHEMIA_SETTINGS) BOHEMIA_SETTINGS.close(); } catch (e) {} });
     /* he steps out of the town (a new game starts him in one, and the map does not paint under a town's screen) */
     const tapEl = async (h) => { const b = h && await h.boundingBox(); if (!b) return false; await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); return true; };
     const inTown = () => fr.evaluate(() => { const sf = document.getElementById('settleFrame'); return !!sf && sf.style.display === 'block'; }).catch(() => false);
@@ -207,7 +209,7 @@ if (process.env.CRISIS_FILES) done();
       const R = JSON.parse(localStorage.getItem('bohemia.crisis.v1')).rec, nl = (function () { const b = ctBases(), x = city.x, y = city.y; return Object.keys(b).filter(n => n !== 'Custom').sort((p, q) => ((mapTierOf(p) === 'fortress') - (mapTierOf(q) === 'fortress')) || (Math.max(Math.abs(b[p].x - x), Math.abs(b[p].y - y)) - Math.max(Math.abs(b[q].x - x), Math.abs(b[q].y - y)))); })();
       const fit = nl.filter(t => { const s = (R.sides || []).filter(s => s.seats.indexOf(t) >= 0)[0]; return s && s.lead !== t; })[0];
       return { fogged, nearOk: Object.keys(R.towns)[0] === fit, nearList: nl.slice(0, 4).join(','), S: JSON.parse(JSON.stringify(S)), L: L.map(x => x.tag + ': ' + x.line), said: L.filter(x => x.said).length, M, towns: Object.keys((S && S.history) ? (function () { try { return JSON.parse(localStorage.getItem('bohemia.crisis.v1')).rec.towns; } catch (e) { return {}; } })() : {}) }; }, fogged);
-    ok('P1 THE TEST DOOR: SETTINGS, THE LATE GAME: "' + label + '" -> "' + after + '"', !!btn && /START/.test(label || '') && /STARTED/.test(after || ''));
+    ok('P1 NO TEST DOOR IN THE PLAYER\'S SETTINGS (the demo; the alpha keeps it), and the hook starts it: ' + (label ? '"' + label + '" is there' : 'none') + ' -> "' + after + '"', !btn && /STARTED/.test(after || ''));
     ok('P1 THE WAR IS LIVE AND HIS BEST MAN SAID IT: ' + (st.L[0] || '') + ' / ' + (st.L[1] || ''), st.S && st.S.phase === 'live' && st.S.kind === 'war' && st.said >= 2 && st.L.some(l => /at war for the dam/.test(l)) && st.L.some(l => /On one side/.test(l)), JSON.stringify(st.S).slice(0, 300));
     ok('P1 A TOWN IS UNDER SIEGE AT ONCE, THE ONE NEAREST HIM, AND THE MAP DRAWS ITS CAMP AND PLATE' + (st.fogged ? ' (it was in his fog: drawn once the fog lifts there)' : ''), st.towns.length >= 1 && st.M && st.M.drew >= 1 && st.nearOk, JSON.stringify(st.M) + ' ' + st.towns.join(',') + ' near ' + st.nearList);
     const town = st.towns[0];

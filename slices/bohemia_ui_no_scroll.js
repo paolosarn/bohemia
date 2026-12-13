@@ -473,12 +473,67 @@
     /* and the card's name takes its own row there, so the grid's filling never pulls a slider up beside it: the sound stays together
        in its order (the volume, MUSIC beside AMBIENCE, EFFECTS beside MUTE) and the light's picture stays under its own row */
     + 'html body #setwrap.ns-d1.ns-d3 #setcard>.seth{grid-column:1 / -1!important}';
+  /* UI SEVENTEEN 12/13 (SWEEP ONE #10, rule 607: 'organize things, clean things up'): the card's rows were laid in the order each lane
+     added them (the phone's rows between the sound and the light, FIGHTS after the phone, the test door beside SAVE), so the grid
+     scattered them. One order, read top to bottom: the sound, the screen, the fight, the phone, the game. A row nobody named here keeps
+     its place among the others, before the phone. Moved only when the order is wrong (a sorted card is never touched) */
+  var U17_ORDER = ['setvol', 'setmusic', 'setamb', 'setsfx', 'setmute', 'setui', 'setbright', 'setcalib', 'setflash', 'setmotion', 'setshake',
+    'setdiff', 'setdiffsay', 'setcams', 'setcamssay', 'setenc', 'setphone', 'setsave', 'setvote', 'setcrisis', 'setkeys', 'setclose'];
+  function u17Rank(n, seth) {
+    if (n === seth) return -1;
+    for (var i = 0; i < U17_ORDER.length; i++) { var id = U17_ORDER[i]; if (n.id === id || (n.querySelector && n.querySelector('#' + id))) return i; }
+    return U17_ORDER.indexOf('setphone') - 0.5;
+  }
+  function u17Order(card) {
+    var kids = [].slice.call(card.children), seth = null;
+    for (var k = 0; k < kids.length; k++) if (kids[k].classList && kids[k].classList.contains('seth')) { seth = kids[k]; break; }
+    var sorted = kids.map(function (n, i) { return { n: n, r: u17Rank(n, seth), i: i }; }).sort(function (a, b) { return a.r - b.r || a.i - b.i; });
+    for (var j = 0; j < sorted.length; j++) if (sorted[j].n !== kids[j]) { sorted.forEach(function (x) { card.appendChild(x.n); }); return true; }
+    return false;
+  }
+  /* UI SEVENTEEN 12/13: THE CARD'S GLASS. The free box the card may take: inside the notch, the home bar and the rounded sides (the safe
+     area, read off a probe of its own, never the wrap's padding, which this sets), under the game's top bar (the card stood over its
+     numbers once the wall behind it went clear), and clear of the phone (above it upright, beside it on its side). The wrap's padding is
+     set to that box, so the card centres in it; data-u17-place says which way the phone was left free (the gate reads it) */
+  function u17Safe() {
+    var p = document.getElementById('u17inset');
+    if (!p) { p = document.createElement('div'); p.id = 'u17inset'; p.setAttribute('style', 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;'
+      + 'padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'); (document.body || document.documentElement).appendChild(p); }
+    var c = getComputedStyle(p); return { t: parseFloat(c.paddingTop) || 0, r: parseFloat(c.paddingRight) || 0, b: parseFloat(c.paddingBottom) || 0, l: parseFloat(c.paddingLeft) || 0 };
+  }
+  function u17BarBottom() {
+    if (document.body.classList.contains('setatstart')) return 0;
+    var out = 0, fs = document.querySelectorAll('iframe');
+    for (var i = 0; i < fs.length; i++) { try { var f = fs[i], fr = f.getBoundingClientRect(); if (fr.width < 40 || getComputedStyle(f).display === 'none' || getComputedStyle(f).visibility === 'hidden') continue;
+      var d = f.contentDocument, b = d && d.getElementById('bmtb'); if (!b) continue; var r = b.getBoundingClientRect(), cs = d.defaultView.getComputedStyle(b);
+      if (r.height < 4 || cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.1) continue; out = Math.max(out, fr.top + r.bottom * (fr.width / (d.documentElement.clientWidth || fr.width))); } catch (e) {} }
+    return out;
+  }
+  function u17Free(w) {
+    var W = innerWidth, H = innerHeight, S = u17Safe(), ph = phoneBand(), place = 'whole';
+    var x0 = S.l + 8, x1 = W - S.r - 8, y0 = Math.max(S.t, u17BarBottom()) + 6, y1 = H - S.b - 8;
+    if (ph) {
+      if (H >= W) { y1 = Math.min(y1, ph.top - 10); place = 'up'; }
+      else if (ph.side === 'left') { x0 = Math.max(x0, ph.right + 10); place = 'right'; }
+      else { x1 = Math.min(x1, ph.left - 10); place = 'left'; }
+    }
+    if (w) { if (w.getAttribute('data-u17-place') !== place) w.setAttribute('data-u17-place', place);
+      var pad = [y0, W - x1, H - y1, x0].map(function (v) { return Math.max(0, Math.round(v)) + 'px'; }).join(' ');
+      if (w.style.getPropertyValue('padding') !== pad) w.style.setProperty('padding', pad, 'important'); }
+    return { x0: x0, x1: x1, y0: y0, y1: y1, place: place };
+  }
+  /* UI SEVENTEEN 12/13: where the phone stands on this glass while the game is up ({left, top, right, bottom, side}), else null */
+  function phoneBand() {
+    try { if (document.body.classList.contains('setatstart')) return null; var P = window.BohemiaPhone, r = P && P.rect ? P.rect() : null;
+      if (!r || !r.on || !(r.width > 4)) return null; var e = document.getElementById('bohphone'); if (!e || getComputedStyle(e).display === 'none') return null; return r; } catch (e) { return null; }
+  }
   function settingsCard() {
     var w = document.getElementById('setwrap'), card = document.getElementById('setcard'); if (!w || !card) return false;
     css(document, 'ns-set', SET_CSS);
     /* the brightness picture stays under its own row (the phone's rows were laid in between them) */
     var bri = document.getElementById('setbright'), cal = document.getElementById('setcalib');
     var mark = function () {
+      u17Order(card);
       if (bri && cal && bri.parentNode && bri.parentNode.parentNode === card && cal.parentNode === card && bri.parentNode.nextSibling !== cal) card.insertBefore(cal, bri.parentNode.nextSibling);
       var rows = [].slice.call(card.querySelectorAll('.setrow'));
       for (var i = 0; i < rows.length; i++) { var r = rows[i];
@@ -490,13 +545,19 @@
        does is opened from the start screen (a row hidden there) or a font come in late, so those are its key */
     var fontsIn = 0;   /* a font that finishes loading after the card was fitted changes its words' widths: fitted again, closed */
     try { document.fonts.addEventListener('loadingdone', function () { fontsIn++; lookAgain(w); }); } catch (e) {}
-    fit(w, { box: card, levels: 3, before: mark, still: true, key: function () { return (document.body.classList.contains('setatstart') ? 'start' : '') + '|' + fontsIn; }, sized: function (z) {   /* __THE_SETTINGS_FIT_UPRIGHT__: a third step */
-      if (z === 1) { card.style.removeProperty('width'); card.style.removeProperty('max-height'); return; }
+    fit(w, { box: card, levels: 3, before: mark, still: true, key: function () { var b = phoneBand(); return (document.body.classList.contains('setatstart') ? 'start' : '') + '|' + fontsIn + '|' + (b ? [b.side, Math.round(b.left), Math.round(b.top)].join(',') : 'nophone'); }, sized: function (z) {   /* __THE_SETTINGS_FIT_UPRIGHT__: a third step */
       /* UI SIXTEEN 12/12 (rule 607, 542): the glass the card may take is what the notch, the home bar and the rounded sides leave (the wrap's
-         own padding, the safe area), never the whole height: measured at LARGEST upright, SETTINGS stood under the island and GAME on the home bar */
-      var ws = getComputedStyle(w), pt = parseFloat(ws.paddingTop) || 0, pb = parseFloat(ws.paddingBottom) || 0, pl = parseFloat(ws.paddingLeft) || 0, pr = parseFloat(ws.paddingRight) || 0;
-      card.style.setProperty('width', (Math.min(innerWidth - 16 - pl - pr, 920) / z).toFixed(1) + 'px', 'important');
-      card.style.setProperty('max-height', ((innerHeight - 16 - pt - pb) / z).toFixed(1) + 'px', 'important'); } });
+         own padding, the safe area), never the whole height: measured at LARGEST upright, SETTINGS stood under the island and GAME on the
+         home bar */
+      /* UI SEVENTEEN 12/13 (SWEEP ONE #10, screen laws 2 and 16, rule 542: 'one game, one phone... every screen has THE phone in its one
+         place'): the card stood over the whole glass and the phone faded out under it. Now, at every size, the card takes what the phone
+         leaves: upright the glass above the phone, on its side the glass beside it (the phone's own side, read from the phone); the phone
+         stays where it always is, in sight, and a tap on it (or anywhere off the card) closes the card. With no phone on the glass (the
+         title's SETTINGS) the card takes the whole glass as before */
+      var box = u17Free(w), GW = box.x1 - box.x0, GH = box.y1 - box.y0;
+      card.style.setProperty('--ns-z', String(z));   /* the press rings read it: a thumb on the glass whatever the card's drawing */
+      card.style.setProperty('width', (Math.min(GW, 920) / z).toFixed(1) + 'px', 'important');
+      card.style.setProperty('max-height', (Math.max(120, GH) / z).toFixed(1) + 'px', 'important'); }, minZoom: 0.7 });
     /* looked at again when the card OPENS (only then: the fit's own classes on #setwrap must never wake this, or it loops): fitted again
        only if its shape changed while it was closed and nothing told the fit (the start screen's rows); else the fit it has stands */
     var was = false; try { new MutationObserver(function () { var on = w.classList.contains('on'); if (on && !was) lookAgain(w); was = on; }).observe(w, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
@@ -753,6 +814,9 @@
       if (OFF) { B.sig = null; setZoom(zoomElOf(B), 1); if (B.opts.sized) try { B.opts.sized(1); } catch (e) {} B.level = 0; B.zoom = 1; B.over = overOf(box); B.fits = B.over <= 0; return; }
       if (B.opts.before) try { B.opts.before(); } catch (e) {}
       var n = uiSize(), zs = zoomsFor(n), max = B.opts.levels || 1, start = Math.min(max, SIZES[n].lv), zEl = zoomElOf(B), lv = 1, zi = 0;
+      /* UI SEVENTEEN 12/13: a box that may go smaller than its size's own drawing when its glass is short (the settings card beside the
+         phone): after the size's steps, on down in 0.05 steps to its floor, never under it */
+      if (B.opts.minZoom) { var zz = zs[zs.length - 1]; while (zz - 0.05 >= B.opts.minZoom - 1e-6) { zz = Math.round((zz - 0.05) * 100) / 100; zs.push(zz); } }
       for (zi = 0; zi < zs.length; zi++) {
         setZoom(zEl, zs[zi]); if (B.opts.sized) try { B.opts.sized(zs[zi]); } catch (e) {} host.classList.remove('ns-d2', 'ns-d3'); host.classList.add('ns-d1'); if (box.scrollTop) box.scrollTop = 0;
         lv = 1; while (lv < start) { lv++; host.classList.add('ns-d' + lv); }

@@ -260,6 +260,18 @@
       osdText(g, w.vegas + '  ' + left + ' ' + w.mi, x, y, align);
     }
   }
+  /* the safe area in the canvas's own pixels (the probe reads env(); the canvas may be drawn at another scale than the glass) */
+  var SAFE = { k: '', v: { t: 0, r: 0, b: 0, l: 0 } };
+  function titleSafe(c, W, H) {
+    var key = innerWidth + 'x' + innerHeight + '|' + W + 'x' + H; if (SAFE.k === key) return SAFE.v;
+    var v = { t: 0, r: 0, b: 0, l: 0 };
+    try { var p = document.getElementById('cbxsafe');
+      if (!p) { p = document.createElement('div'); p.id = 'cbxsafe'; p.setAttribute('style', 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)'); document.body.appendChild(p); }
+      var cs = getComputedStyle(p), r = c.getBoundingClientRect(), kx = r.width > 1 ? W / r.width : 1, ky = r.height > 1 ? H / r.height : 1;
+      v = { t: Math.round((parseFloat(cs.paddingTop) || 0) * ky), r: Math.round((parseFloat(cs.paddingRight) || 0) * kx), b: Math.round((parseFloat(cs.paddingBottom) || 0) * ky), l: Math.round((parseFloat(cs.paddingLeft) || 0) * kx) };
+    } catch (e) {}
+    SAFE.k = key; SAFE.v = v; return v;
+  }
   function counter() { var s = Math.floor((now() - FEED.t0) / 1000); return '0:' + ('0' + Math.floor(s / 60) % 60).slice(-2) + ':' + ('0' + s % 60).slice(-2); }
   function clock() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2); }
   function paintFeed(force) {
@@ -289,11 +301,14 @@
     if (fade > 0 && old) { g.globalAlpha = fade; frameTo(g, old, o.frames, key, 0, 0, W, H, 0); g.globalAlpha = 1; }
     /* the camera's own readout, in its corners, small: the camera and the place top left with REC on two beats of four (the
        top right is his NOTES), the clock or the tape counter bottom left, the camera's reading of the load bottom right */
-    var pad = 12, top = 12, bot = H - 24, on = still() || beat % 4 < 2;
+    /* UI SEVENTEEN 12/13 (rule 542, his phone held up: the island's 59 points): the readout was painted 12 px from the picture's edge, so
+       upright the camera and REC stood under the island and the clock on the home bar; it keeps 12 px inside the safe area now */
+    var SA = titleSafe(c, W, H);
+    var pad = 12 + SA.l, top = 12 + SA.t, bot = H - 24 - SA.b, padR = 12 + SA.r, on = still() || beat % 4 < 2;
     if (o.top_left === 'rec') rec(g, pad, top, on);
     else { var w1 = osdText(g, o.cam, pad, top); rec(g, pad + Math.ceil(w1) + 14, top, on); osdText(g, o.place, pad, top + 14); }
     osdText(g, o.corner === 'clock' ? clock() : counter(), pad, bot);
-    reading(g, o.reading, W - pad, bot, P, 'right');
+    reading(g, o.reading, W - padR, bot, P, 'right');
   }
   /* RULE 357: the four words sit where this feed's picture keeps a quiet place for them (feed.options[k].words[tall|wide], measured
      on the feed's own frames by tools/bohemia_ui_the_camera_feeds.py --place); set on the title's root, changed only when the

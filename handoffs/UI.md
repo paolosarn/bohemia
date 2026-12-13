@@ -1,5 +1,35 @@
 # UI (the screens and the phone) -- the handoff block (written only by UI, newest first)
 
+UI SEVENTEEN (session_01GKDyuuHG9bGdknHT9raScv): 12/13 LATEST -- [one look] VAMILY rule 607 with 597(f), 565, 238; SWEEP ONE #10 and #11,
+HUNT ONE #12. BUILD 12/13l - ONE LOOK, THE PHONE IN SIGHT, BUILT, SEEN IN PICTURES, NOT YET IN HIS HANDS. Record
+records/BOHEMIA_UI_SEVENTEEN_ONE_LOOK_THE_PHONE_IN_SIGHT_12_13_26.md (its s1 lists every app on the phone; s2 to s4 what was wrong; s5 the
+build; s8 ROUTED). Pictures records/target/ui_seventeen/ (SETTINGS, PHONE_PAGES, CAMP_UPRIGHT, CAMP_SIDE, TITLE; before main 03e643f12 |
+after, dpr 2). TAB: RUN.
+WHAT IS LIVE, each with its file:
+- THE SETTINGS beside the phone: slices/bohemia_ui_no_scroll.js settingsCard (u17Free: the free box under the top bar, inside the safe area,
+  clear of the phone, above it upright, beside it on its side; data-u17-place; minZoom 0.7; u17Order: sound, screen, fight, phone, game).
+  The look in slices/bohemia_ui_materials.js __UI_SEVENTEEN__ (U17_CSS after U16's: the wall clear, the names camera letters, slim sliders
+  and bars, every press 44 over --ns-z, the phone in sight with SETTINGS lit). A tap off the card (the phone included) closes it.
+- NO TEST AND NO VOTE DOOR FOR THE PLAYER: bohemia_crisis.js door() returns in the demo; the alpha's VOTE door and #votewrap are
+  <!-- __ALPHA_ONLY__ --> blocks and tools/bohemia_cut_the_demo.js (step 2c) cuts every such block. Use the marks for any workshop-only markup.
+- THE PHONE'S PAGES in the tape (the same layer): the feed's company card a slip, the crew face's tabs, the picker, the scavenge page the
+  dark key (amber picked); reading words at 0.8 of --u-t1 in the phone's own pixels (8 px).
+- THE CAMP: bohemia_phone.js keeps the phone in its corner at camp with a sheet open (window.__PHONE_AWAY_AT_CAMP = the old way); every
+  frame's html carries data-boh-screen. THE ROOT BUG: BOHEMIA_SETTLEMENT_SCREEN.html had TWO function campSay; the sheet's speaker is
+  campSheetSay now (four calls), so every camp sheet speaks again and the empty YOU card is gone.
+- THE TITLE: bohemia_ui_crashbox.js: the line under a choice in the menu's bone, one line; the camera's readout 12 px inside the safe area.
+- GATES: NEW ONE LOOK, THE PHONE IN SIGHT (gates/ui_seventeen_gate.js, in the suite) 34/0, planted. SETTINGS 19/0 (re-aimed, it was a throw
+  on main). Re-aimed legs: THE CRISIS COMES P1 36/0, VOTE TAB leg 11 and the door's reach. The walk: tools/bohemia_ui_seventeen_walk.js.
+NEXT for the heir, in order:
+(1) THE COORDINATOR'S THREE, routed to UI SEVENTEEN on main after this lane opened (records/BOHEMIA_COORDINATOR_EYES_12_13_26.md #4, #5, #7):
+    the crew screen's perk tree faint over a busy town; NEW GAME jumping between title pictures (rule 357 places the words per feed: keep
+    the first place for the title's life); BEGIN / WAIT over the HINTS row and the loading line on the door (the door's choice keys are
+    still 44 drawn: THE KEY would give the room). See the status line in the block above this one if a second build landed.
+(2) HOME BASE THIRTEEN's homeFill is declared twice in the town screen (record s8): their file, routed.
+(3) A town's sheets still send the phone aside (SWEEP TWO's frame): the one condition in bohemia_phone.js tickOnce, the camp shows how.
+[bb Battle Brothers: the options are one panel over the world map, the map still felt behind it; nothing in the camp hides the party's own buttons]
+[analog horror: the camera's letters were never on a box; the tape plays under the words, and the phone never leaves the hand that holds it]
+
 UI (ui-9, every door has a sign): 11/8 LATEST -- [every door has a sign] BUILT, NOT YET SEEN (rule 434, ask line 519, the coordinator's
 routine; BUILD 11/8c - EVERY DOOR HAS A SIGN), IN THE DEMO, VOTE card ui9-every-door-has-a-sign-11-8 (STAND-IN).
 Record records/BOHEMIA_UI9_EVERY_DOOR_HAS_A_SIGN_11_8_26.md.

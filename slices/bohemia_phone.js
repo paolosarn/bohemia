@@ -182,6 +182,7 @@
     R.classList.toggle('boh-phone-on', !!st.on);
     R.classList.toggle('boh-phone-left', st.side === 'left');
     R.classList.toggle('boh-phone-right', st.side !== 'left');
+    if (R.getAttribute('data-boh-screen') !== String(st.screen || '')) R.setAttribute('data-boh-screen', String(st.screen || ''));   /* UI SEVENTEEN 12/13: which screen the game is on (camp, town, map, fight), so a frame's look can follow it */
     var set = function (k, v) { v = Math.round(v * 10) / 10 + 'px'; if (R.style.getPropertyValue(k) !== v) R.style.setProperty(k, v); };
     set('--boh-phone-left', r.left); set('--boh-phone-top', r.top); set('--boh-phone-w', r.width); set('--boh-phone-h', r.height);
     set('--boh-phone-gap-r', innerWidth - r.left); set('--boh-phone-gap-l', r.right); set('--boh-phone-gap-b', innerHeight - r.top);
@@ -2815,7 +2816,11 @@
     var away = false;
     /* UI NINE 12/6 (rule 519(a)): a company screen opened OVER a sheet (the kennel's buy opens it on the man who got the dog) keeps the
        phone: it carries that screen's DONE, so it never steps aside under it (MEASURED: the screen stood with no DONE and no way out) */
-    if (!crewUp && (scr === 'town' || scr === 'camp')) frames(window).forEach(function (w) { try { var B = w.BohemiaSettlement; if (B && B.state && B.state.open) away = true; } catch (e) {} });
+    /* UI SEVENTEEN 12/13 (screen law 16, Paolo 12/13: 'one game, one phone... When the phone's on the screen, I don't know why we don't
+       incorporate it more'): AT CAMP the phone stays in its corner while a piece's sheet is open (the fire, a tent, the cart, the
+       retinue); the camp's sheets fit beside it (slices/bohemia_ui_materials.js __UI_SEVENTEEN__). A town's sheets still send it aside
+       (the town's frame is SWEEP TWO's call this round, SWEEP ONE #5). window.__PHONE_AWAY_AT_CAMP = true: the old way */
+    if (!crewUp && (scr === 'town' || (scr === 'camp' && window.__PHONE_AWAY_AT_CAMP))) frames(window).forEach(function (w) { try { var B = w.BohemiaSettlement; if (B && B.state && B.state.open) away = true; } catch (e) {} });
     if (ph.classList.contains('away') !== away) ph.classList.toggle('away', away);
     /* the status line's tapped words go with it (UI EIGHT 12/5, UI SEVEN's NEXT (2)): a building's sheet opened under them (the phone
        steps aside) or another screen; they stood their four seconds over the sheet's keeper and his line */

@@ -11748,6 +11748,17 @@ GATES = [
      "the safe area and on its side, every UI SIZE (planted); R2 every key of the town's sheets and the settings drawn no taller than THE KEY times the "
      "size and pressed by 44, SMALL and LARGEST, both ways; R3 words cut off, off the glass or in the notch, or over each other, on the town, every "
      "building and the settings, only shrink (gates/BOHEMIA_UI_SIXTEEN_RATCHET.json).", True),
+    ('ONE LOOK, THE PHONE IN SIGHT', ['node', 'gates/ui_seventeen_gate.js'],
+     "UI SEVENTEEN gate, 12/13 (VAMILY rules 607, 597(f), 565, 238; screen laws 2, 3, 16; SWEEP ONE #10 and #11, HUNT ONE #12; Paolo 12/12: "
+     "'make the aesthetic of many things very similar... full VHS UI on my phone... smaller buttons'; 12/13: 'these inconsistencies is really "
+     "breaking my heart'; records/BOHEMIA_UI_SEVENTEEN_ONE_LOOK_THE_PHONE_IN_SIGHT_12_13_26.md). ON DISK: S1 the demo has no VOTE door (the 9/20 law) "
+     "and the alpha keeps it inside __ALPHA_ONLY__ marks the cutter removes; the late game's TEST door never builds in the demo (planted); S2 the "
+     "town screen declares campSay once (a second declaration ate every camp sheet's speaker; planted). ON THE GLASS, the demo upright with the "
+     "island's safe area and on its side: R1 the title's CONTINUE line one line in the menu's ink, clear of CONTINUE; R2 the phone's pages (feed, "
+     "relations, what is next, the main quest, his place): one font set, nothing under 8 px in the phone's own pixels, no bone tin or paper "
+     "(planted); R3 the settings: the phone in sight and clear of the card, the card under the bar, no TEST or VOTE door, keys drawn small and "
+     "pressed by 44, one font set, no bone (planted); R4 the camp: every sheet open with the phone in its corner and clear, the sheet speaking, no "
+     "empty card (planted: the phone sent away). About 4 min.", True),
     ('ALL THE UI IS A TAPE', ['node', 'gates/all_the_ui_is_a_tape_gate.js'],
      "UI FIFTEEN gate, 12/8 (VAMILY rule 597 with (f), Paolo 12/8: 'I don't just want the top bar VHS style, I want ALL the UI VHS style'; research "
      "records/BOHEMIA_UI_FIFTEEN_ALL_THE_UI_IS_A_VHS_TAPE_12_8_26.md). ON DISK: T1 THE STANDARD carries the tape (the camera's letter, its edge and colour "

@@ -248,6 +248,10 @@
   function door() {
     var P = null; try { P = window.parent && window.parent !== window ? window.parent.document : null; } catch (e) { P = null; }
     if (!P) return;
+    /* UI SEVENTEEN 12/13 (HUNT ONE #12, SWEEP ONE #10, rule 607: 'old text... elements that are part of past UI updates'): a test door is
+       the workshop's, never the player's. The demo (the game he hands a friend) has no START THE WAR NOW (TEST) in its settings; the
+       alpha keeps it. The late game still comes on its own day; a checker starts it with BohemiaCrisis.startNow() */
+    try { if (window.parent.__BOHEMIA_DEMO_BUILD || window.__BOHEMIA_DEMO_BUILD) return; } catch (e) {}
     var card = P.getElementById('setcard'); if (!card || P.getElementById('setcrisis')) return;
     var host = P.createElement('div'); host.id = 'setcrisis'; host.className = 'setrow';
     var l = P.createElement('span'); l.className = 'setlab'; l.textContent = String(W('door_label') || 'THE LATE GAME'); host.appendChild(l);

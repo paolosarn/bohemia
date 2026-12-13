@@ -179,6 +179,17 @@ function cut(src) {
   else die('the alpha opens on neither p-char nor p-city, so this '
     + 'tool cannot tell what its at-rest default has become');
 
+  /* ---- 2c. THE WORKSHOP'S OWN DOORS ARE NOT IN THE DEMO ------------------ */
+  /* UI SEVENTEEN 12/13 (SWEEP ONE #10; the 9/20 law: 'THE VOTE TAB IS IN THE ALPHA ONLY... the demo has NO vote tab, only his tiny
+     NOTES button'). The settings card carried 'VOTE ON WHAT IS NEW' into the demo a stranger plays. Every block the alpha marks
+     <!-- __ALPHA_ONLY__ ... --> ... <!-- /__ALPHA_ONLY__ --> is cut whole. A REACHABILITY change like the rest: the settings code asks
+     for #setvote and #votewrap by id and does nothing when they are not there. An opener without its closer stops the cut. */
+  const AO = /<!-- __ALPHA_ONLY__[\s\S]*?-->[\s\S]*?<!-- \/__ALPHA_ONLY__ -->\n?/g;
+  const aoOpen = (src.match(/<!-- __ALPHA_ONLY__/g) || []).length, aoClose = (src.match(/<!-- \/__ALPHA_ONLY__ -->/g) || []).length;
+  if (aoOpen !== aoClose) die('an __ALPHA_ONLY__ block opens ' + aoOpen + ' times and closes ' + aoClose + ' times');
+  notes.alphaOnly = aoOpen;
+  src = src.replace(AO, '');
+
   /* ---- 3. a name of its own --------------------------------------------- */
   if (src.indexOf('<title>BOHEMIA</title>') < 0) die('the alpha title is not <title>BOHEMIA</title>');
   src = src.replace('<title>BOHEMIA</title>', '<title>BOHEMIA</title>');
