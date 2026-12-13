@@ -10,6 +10,8 @@
      M1 the map: a boss's line ('THE FILTER is down. CLEAN WATER opens.') is not on the glass and reads in the phone's strip
      M2 the map: travel's running words ('Setting out: ...') are not posted (the phone's band says GOING)
      M0 PLANTED: with window.__LINE_ON_GLASS the map's strip is on the glass again, and M1's reading finds it (the leg can fail)
+     C1 a camp (made with the phone's HEAL): no MAP plate on the glass; MAP is the phone band's key and it shows the map
+     C2 the camp draws no 'TAP TO SKIP' plate on its ground
      F1 a fight's opening: no words on the board while the line-up stands on the phone
      F2 a fight's opening: what the setting says after a press ('Only inside the chalk.') reads on the phone's line-up page, not the board
      X  nothing threw
@@ -65,6 +67,30 @@ const ONGLASS = (sel) => { const e = document.querySelector(sel); if (!e) return
       const m0 = await fr.evaluate(async (ONG) => { window.__LINE_ON_GLASS = true; travelSay('a planted line on the glass'); await new Promise(r => setTimeout(r, 120));
         const on = (new Function('return (' + ONG + ')'))()('#packline'); window.__LINE_ON_GLASS = false; travelSay(''); await new Promise(r => setTimeout(r, 120)); return on; }, ONGLASS.toString());
       ok('M0 ' + tag + ': PLANTED, the old strip on the glass is found by M1\'s reading', m0 === true, m0 ? 'found' : 'NOT found');
+      /* a camp (BUILD 12/13h): the phone's HEAL makes camp; its MAP is the phone band's key, the plate on the glass none, no TAP TO SKIP */
+      await fr.evaluate(drive.offTheTown).catch(() => null); await p.waitForTimeout(800);   /* a camp on a town's edge is the town's bed: off its ground first */
+      const heal = await p.evaluate(() => { const b = document.querySelector('#bohphone .bptwo button[data-app="heal"]'); if (!b) return null; const r = b.getBoundingClientRect(); return r.width > 4 ? { x: r.x + r.width / 2, y: r.y + r.height / 2 } : null; });
+      if (heal) await p.touchscreen.tap(heal.x, heal.y);
+      let csf = null;
+      for (let i = 0; i < 60 && !csf; i++) { await p.waitForTimeout(500);
+        for (const f of p.frames().filter(f => /BOHEMIA_SETTLEMENT_SCREEN/.test(f.url()))) { if (await f.evaluate(() => !!document.getElementById('camppeek')).catch(() => false)) { csf = f; break; } } }
+      if (!csf) ok('C1 ' + tag + ': a camp made from the phone\'s HEAL', false, heal ? 'no camp' : 'no HEAL on the phone');
+      else {
+        await p.waitForTimeout(1200);
+        const plate = await csf.evaluate(ONGLASS, '#camppeek');
+        const key = await p.evaluate(() => { const b = document.querySelector('#bohphone .bpctx.camp .mp'); if (!b) return null; const r = b.getBoundingClientRect(), ph = document.getElementById('bohphone').getBoundingClientRect();
+          return getComputedStyle(b).display !== 'none' && r.width > 4 ? { x: r.x + r.width / 2, y: r.y + r.height / 2, inside: r.left >= ph.left - 2 && r.right <= ph.right + 2 && r.top >= ph.top - 2 && r.bottom <= ph.bottom + 2 } : null; });
+        if (key) await p.touchscreen.tap(key.x, key.y);
+        await p.waitForTimeout(1500);
+        const peek = await fr.evaluate(() => !!(window.BohemiaCampMap && BohemiaCampMap.peeking())).catch(() => false);
+        ok('C1 ' + tag + ': a camp: no MAP plate on the glass; MAP is the phone band\'s key, inside the phone, and a tap on it shows the map with the camp standing', !plate && !!key && key.inside && peek,
+          'plate on glass ' + plate + ', key ' + JSON.stringify(key) + ', peek ' + peek);
+        await fr.evaluate(() => { try { const b = document.getElementById('campback'); if (b) b.click(); } catch (e) {} }); await p.waitForTimeout(800);
+        await p.evaluate(() => { try { const b = document.querySelector('#bohphone .bpctx .rd'); if (b && getComputedStyle(b).display !== 'none') b.click(); } catch (e) {} });
+        await fr.evaluate(() => { try { if (window.BohemiaMapCamp && BohemiaMapCamp.on()) BohemiaMapCamp.break(); } catch (e) {} }); await p.waitForTimeout(2500);
+      }
+      const src = require('fs').readFileSync(path.join(ROOT, 'slices/bohemia_camp_look.js'), 'utf8');
+      ok('C2 ' + tag + ': the camp draws no \'TAP TO SKIP\' plate on its ground (a tap still skips)', src.indexOf("'TAP TO SKIP'") < 0, src.indexOf("'TAP TO SKIP'") < 0 ? 'none' : 'still drawn');
       /* the fight's opening */
       const ff = await drive.roadFightOffTheTown(d, null, 70000).catch(() => null);
       if (!ff) ok('F1 ' + tag + ': a fight opened off the town', false, 'no fight');

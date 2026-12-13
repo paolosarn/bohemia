@@ -1071,11 +1071,8 @@
         K.warned = t;
       } else K.warned = null;
     }
-    if (K.pitch && K.pitch.on) {
-      cx.save(); cx.font = '700 10px BohemiaCasing,ui-monospace,monospace'; cx.textAlign = 'center';
-      cx.fillStyle = 'rgba(14,10,7,.7)'; cx.fillRect(Math.round(W / 2 - 52), Math.round(H - 118), 104, 18);
-      cx.fillStyle = 'rgba(233,220,196,' + (0.6 + 0.4 * Math.abs(Math.sin(now / 500 * Math.PI))).toFixed(2) + ')'; cx.fillText('TAP TO SKIP', Math.round(W / 2), Math.round(H - 105)); cx.restore();   /* draft:true */
-    }
+    /* SWEEP ONE (ask row 1118; his screen laws 3 and 8; records/BOHEMIA_SWEEP_ONE_EVERYTHING_CONNECTED_12_13_26.md #7): the pulsing 'TAP TO
+       SKIP' plate the pitch drew on the camp's ground is gone; a tap still skips it (the camp's own tap), as every cut scene in the game */
   }
   /* ---------------------------------------------------------------- the pitch */
   function pitchNow() {
@@ -1224,6 +1221,9 @@
       b.setAttribute('style', 'position:fixed;right:186px;bottom:17px;z-index:80;display:none;min-width:52px;height:44px;padding:0 9px;box-sizing:border-box;align-items:center;justify-content:center;border-radius:7px;cursor:pointer;'
         + 'font:700 12px BohemiaCasing,ui-monospace,monospace;letter-spacing:1.5px;color:#e8dcc0;background:linear-gradient(#2e271b,#15110a);box-shadow:inset 0 1px 0 rgba(231,216,187,.20),inset 0 -2px 0 #0b0906,0 2px 0 rgba(0,0,0,.55),0 6px 16px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent;user-select:none;touch-action:manipulation');
       b.setAttribute('data-morph', 'campmap');
+      /* SWEEP ONE (ask row 1118; rule 238, his screen law 1; the record's #6): while the game's phone is up this plate is the phone's band
+         key (slices/bohemia_phone.js .bpctx .mp, the same peek), so the glass draws none; a page with no phone keeps the plate */
+      if (!document.getElementById('camppeek-css')) { var cs = document.createElement('style'); cs.id = 'camppeek-css'; cs.textContent = 'html.boh-phone-on #camppeek{display:none!important}'; (document.head || document.documentElement).appendChild(cs); }
       b.addEventListener('click', function (e) { try { e.stopPropagation(); } catch (x) {} peek(); });
       document.body.appendChild(b);
     }

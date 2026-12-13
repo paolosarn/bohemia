@@ -29,8 +29,8 @@ Shots: records/target/sweep_one/ (u = upright, s = sideways). Each screen checke
 | 3 | THE FIGHT'S OPENING BOARD SAYS WHAT THE PHONE SAYS. Before turn one a strip on the board: 'Your line, before the fight.', 'THE TWO: 2 go. FIGHT when ready.', 'Your line, as you left it. FIGHT when ready.', 'Kept. Drag another, or FIGHT.' The phone's own screen is the line-up then (238(h)) and already says FIGHT and the line's name. | RUN, every fight's opening | 5 x 3 = 15 | u16_fight_open.jpg | 7 and 9 (no words on the board, 605(i)(k)), 8, 1 | the fight's #say in deploy, no running lane (EVENTS ONE named the line THE TWO; its system is the event's fight, not the board's words) | FIXED 12/13g |
 | 4 | THE SPOILS IS A SCREEN WITHOUT THE PHONE. The end of every won fight covers the phone and brings its own bar of three fat buttons (LOOT ALL, MAKE CAMP, LEAVE) and its own floating line 'Tap a piece to see it. Tap it twice to take it, or LOOT ALL.' (HUNT ONE #3 listed the buttons; the line and the missing phone are this sweep's) | RUN, the end of every won fight | 5 x 4 = 20 | u18_spoils.jpg | 16, 1, 8 | the spoils screen: HUNT ONE is running in this file (its #14 is the spoils' crew panel); PHONE ONE named it as its next (b), not running | ROUTED |
 | 5 | A TOWN'S SHEETS SEND THE PHONE AWAY. The hall, the bar and the stall open as sheets and the phone leaves the glass while they are up; every other screen keeps the phone in its corner. HUNT ONE's #7 fix took 'a sheet sends the phone aside' as the rule; law 16 says the phone stays in its one place on every screen. | RUN, every building in a town | 5 x 3 = 15 | u08_hall.jpg, u09_hall_settled.jpg, u07_bar.jpg, s06_stall.jpg | 16, 2 | the settlement screen's sheets: STORE ONE owns the shop's lists, TOWN THREE the spots; the frame is shared | ROUTED (coordinator: one call for every sheet) |
-| 6 | THE CAMP'S MAP BUTTON IS OUTSIDE THE PHONE. A fat MAP plate at the bottom middle of every camp, beside the phone that already carries HIT THE ROAD; it also shows through SETTINGS when SETTINGS is open over a camp. (HUNT ONE #3 named it in a list; nobody moved it) | RUN, every camp | 4 x 3 = 12 | u19_camp.jpg, u20_camp_after.jpg, u21_settings.jpg | 1, 16 | the camp's look (slices/bohemia_camp_look.js), CAMP lanes, not running | FIX build 2 |
-| 7 | THE CAMP TALKS WITH A FLOATING 'TAP TO SKIP'. While his man's camp line plays, a pulsing 'TAP TO SKIP' sits on the camp's ground; the talk card above it is empty for its first second. | RUN, every camp | 4 x 2 = 8 | u19_camp.jpg | 8, 3 | the camp's look, not running | FIX build 2 |
+| 6 | THE CAMP'S MAP BUTTON IS OUTSIDE THE PHONE. A fat MAP plate at the bottom middle of every camp, beside the phone that already carries HIT THE ROAD; it also shows through SETTINGS when SETTINGS is open over a camp. (HUNT ONE #3 named it in a list; nobody moved it) | RUN, every camp | 4 x 3 = 12 | u19_camp.jpg, u20_camp_after.jpg, u21_settings.jpg | 1, 16 | the camp's look (slices/bohemia_camp_look.js), CAMP lanes, not running | FIXED 12/13j |
+| 7 | THE CAMP TALKS WITH A FLOATING 'TAP TO SKIP'. While his man's camp line plays, a pulsing 'TAP TO SKIP' sits on the camp's ground; the talk card above it is empty for its first second. | RUN, every camp | 4 x 2 = 8 | u19_camp.jpg | 8, 3 | the camp's look, not running | FIXED 12/13j |
 | 8 | ONE ACT, TWO WORDS. Back to the map is LEAVE on the phone in a town and HIT THE ROAD on the phone in a camp (and MAP, #6). | RUN, town and camp | 4 x 2 = 8 | u06_first_town.jpg, u20_camp_after.jpg | one word per thing | CAMP FOUR's word (hit_the_road_every_time_gate.js holds it) | ROUTED (coordinator: a word choice his lanes ruled) |
 | 9 | TWO FACES AT ONCE IN THE HALL. Opening the hall, TEACH ONE's YOU card ('No place by the fire for him. At 250 followers another opens.') stands over the keeper's own speaking card, both talking, the keeper's half hidden. Under the count, 'Hire at a town hall.' is said inside the town hall. | RUN, a town's hall | 3 x 2 = 6 | u08_hall.jpg, u09_hall_settled.jpg | 8 (one face speaks at a time, 32a) | TEACH ONE (running) | ROUTED |
 | 10 | SETTINGS IS ITS OWN SCREEN. A full-glass panel over the phone with its own close (BACK TO THE GAME), the fat yellow buttons the rest of the game left behind, a test door ('START THE CRISIS NOW (TEST)', HUNT ONE #12) and 'VOTE ON WHAT IS NEW', a door to the VOTE tab, in the demo, which has no vote tab by law. | RUN, settings | 2 x 3 = 6 | u21_settings.jpg | 3, 10, 16 | the settings card in the shell, UI SIXTEEN's look (rule 607), not running | ROUTED (coordinator) |
@@ -79,6 +79,23 @@ BUILD 12/13g - THE WORDS GO IN THE PHONE (#1, #2, #3). One way for a sentence no
 - CHECKED AGAINST HIS 16 LAWS, both sizes: nothing new outside the phone (1); the phone never grows, its line-up row has a fixed room
   (2); three floating words off the glass, none added (3, 4, 8, 9, 16); nothing else on any screen changed.
 
+BUILD 12/13j - THE CAMP'S MAP ON THE PHONE (#6, #7).
+- THE CAMP'S MAP (#6): slices/bohemia_phone.js (.bpctx .mp, appPress 'campmap', the band's 'camp' state) and slices/bohemia_camp_look.js
+  (camppeek-css). In a camp the phone's band carries a small MAP key at its right end, beside RESTING or HIT THE ROAD (one line, the
+  word fitted, its door picture dropped in a camp so it reads); one tap is the very peek the plate made (BohemiaCampMap.peek). While the
+  game's phone is up the glass draws no MAP plate (it also no longer shows through SETTINGS); a page with no phone keeps the plate.
+  Before: u19_camp.jpg, u20_camp_after.jpg (the fat MAP plate beside the phone), u21_settings.jpg (MAP through SETTINGS). After:
+  u30_camp_map_on_phone.jpg, s30_camp_map_on_phone.jpg (HIT THE ROAD | MAP in the phone, nothing on the camp's ground).
+- TAP TO SKIP (#7): slices/bohemia_camp_look.js. The pulsing plate on the camp's ground while the pitch plays is gone; a tap still skips it,
+  like every other moment in the game.
+- GATE: ONE GAME, NO FLOATING STRIP grows C1 (a camp made with the phone's HEAL: no plate on the glass, MAP inside the phone, its tap shows
+  the map with the camp standing) and C2 (no TAP TO SKIP drawn): 19/0 upright and sideways. Re-aimed: THE CAMP IS HIS OWN K8 presses the
+  phone's MAP when the phone is up (the plate on a page with no phone). Its reds are main's own: on untouched main 35/13 (K5, K6, K7, K8
+  the clock does not run while peeking, K11), on this build 37/11, the same legs and none new.
+- PRE-PUSH: DEMO BUILD 25/0, PAGES PUBLISH 31/0, EVERY BUTTON ON THE PHONE 22/0, THE PHONE 274/0 alone.
+- SEEN ON THE WAY, NOT TOUCHED: the camp's ground draws a huge blurred boulder across its lower left (u30_camp_map_on_phone.jpg), a small
+  prop stretched far past its pixels; routed to ASSETS ONE (old or wrong art) with the shot.
+
 ## ROUTED (for the coordinator and the running lanes; SWEEP ONE did not touch these)
 - #4 THE SPOILS WITHOUT THE PHONE: its three buttons and its line belong on the phone like the crew screen's DONE (PHONE ONE's named next
   (b)); HUNT ONE is running in the spoils screen now (its #14), so nobody else should cut that file this round. Coordinator: open it
@@ -92,6 +109,8 @@ BUILD 12/13g - THE WORDS GO IN THE PHONE (#1, #2, #3). One way for a sentence no
 - #10 SETTINGS: the panel in THE STANDARD's tape, small buttons, the test door off the player's settings (HUNT ONE #12), the VOTE door out
   of the demo (the alpha keeps it). Coordinator, UI.
 - #11 the title's two lines on top of each other sideways. Coordinator, RUN.
+- ASSETS ONE: the camp's huge blurred boulder (u30_camp_map_on_phone.jpg, lower left), a prop stretched far past its own pixels.
+- CITY ONE's surface, for the coordinator: map names still show through the phone's glass sideways (s30, 'ANARCH...' behind the play key; HUNT ONE #17 named it).
 
 ## THE GATE
 gates/one_game_no_floating_strip_gate.js (in the suite as ONE GAME, NO FLOATING STRIP), a leg per fix a machine can see.

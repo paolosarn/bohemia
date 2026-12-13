@@ -222,7 +222,11 @@ async function run(profile) {
     /* ---- K8 MAP ---- */
     const mapBtn = await sf.evaluate(() => { const b = document.getElementById('camppeek'); if (!b) return null; const r = b.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
     const t0 = await fr.evaluate(() => ({ t: BohemiaMapCamp.state().hours, parties: (partiesAll() || []).map(q => q.at.x + ',' + q.at.y).join(' '), drawn: (window.__CAMP_ON_MAP || {}).drawn | 0 }));
-    if (mapBtn) await press(sb.x + mapBtn[0], sb.y + mapBtn[1]);
+    /* RE-AIMED 12/13 BY SWEEP ONE (ask row 1118, rule 238, his screen law 1): while the game's phone is up the camp's MAP is the phone
+       band's own key (slices/bohemia_phone.js .bpctx .mp), the plate on the glass hidden; a page with no phone presses the plate */
+    const phMap = await p.evaluate(() => { const b = document.querySelector('#bohphone .bpctx.camp .mp'); if (!b) return null; const r = b.getBoundingClientRect(); return r.width > 4 && getComputedStyle(b).display !== 'none' ? [r.x + r.width / 2, r.y + r.height / 2] : null; }).catch(() => null);
+    if (phMap) await press(phMap[0], phMap[1]);
+    else if (mapBtn) await press(sb.x + mapBtn[0], sb.y + mapBtn[1]);
     await p.waitForTimeout(2500);
     const k8 = await fr.evaluate((t0) => { const f = LOOP.frame, b = document.getElementById('campback'), r = b && b.getBoundingClientRect(), m = window.__CAMP_ON_MAP || {};
       return { on: BohemiaMapCamp.on(), peek: BohemiaCampMap.peeking(), opacity: f.style.opacity, events: f.style.pointerEvents, hours: BohemiaMapCamp.state().hours - t0.t,
@@ -233,7 +237,7 @@ async function run(profile) {
     await p.waitForTimeout(700);
     const k8b = await fr.evaluate(() => ({ on: BohemiaMapCamp.on(), peek: BohemiaCampMap.peeking(), opacity: LOOP.frame.style.opacity, shown: LOOP.frame.style.display }));
     ok(P + 'K8 *** MAP: THE CITY GOES ON *** the camp screen steps aside, his camp stands at his spot (a tent for each two men), the clock runs, the parties walk; CAMP brings it back, still up',
-      mapBtn && k8.on && k8.peek && k8.opacity === '0' && k8.events === 'none' && k8.hours >= 2 && k8.drawn > 0 && k8.tents === Math.ceil(k8.men / 2) && k8.moved && k8.back
+      (phMap || mapBtn) && k8.on && k8.peek && k8.opacity === '0' && k8.events === 'none' && k8.hours >= 2 && k8.drawn > 0 && k8.tents === Math.ceil(k8.men / 2) && k8.moved && k8.back
         && k8b.on && !k8b.peek && k8b.opacity === '' && k8b.shown === 'block', JSON.stringify({ k8, k8b }));
     /* ---- K9 ---- */
     const k9 = await look(sf);

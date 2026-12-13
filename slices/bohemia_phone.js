@@ -767,7 +767,13 @@
       + '#bohphone .bpctx .hm i{display:block;width:14px;height:18px;flex:none;pointer-events:none;background:linear-gradient(#5a3c1c,#5a3c1c) 5px 2px/2px 16px no-repeat,linear-gradient(135deg,#a8341e 50%,transparent 50%) 7px 2px/7px 7px no-repeat}'
       + '#bohphone .bpctx .hm span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
       + '#bohphone .bpctx.home .hm{display:flex}#bohphone .bpctx.home .clk{display:none}#bohphone .bpctx.town .hm,#bohphone .bpctx.road .hm{display:none}'
-      + '#bohphone .bpctx.yp .hm{display:flex!important}#bohphone .bpctx.yp .clk{display:none!important}'   /* PHONE ONE (238(i)): the map's YOUR PLACE carried here wins the band */
+      + '#bohphone .bpctx.yp .hm{display:flex!important}#bohphone .bpctx.yp .clk{display:none!important}'
+      /* SWEEP ONE (ask row 1118; rule 238, his screen law 1; records/BOHEMIA_SWEEP_ONE_EVERYTHING_CONNECTED_12_13_26.md #6): the camp's MAP was a
+         fat plate on the glass beside the phone; it is the band's own small key at its right end in a camp, beside RESTING or HIT THE ROAD */
+      + '#bohphone .bpctx .mp{display:none;position:absolute;top:0;bottom:0;right:0;width:32px;padding:0;border:0;cursor:pointer;align-items:center;justify-content:center;gap:2px;flex-direction:column;font:6px/7px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.8px;color:#1f1710;' + kit('tin', 0.5) + '}'
+      + '#bohphone .bpctx .mp i{display:block;width:14px;height:11px;flex:none;pointer-events:none;background:linear-gradient(#1f1710,#1f1710) 4px 0/1px 11px no-repeat,linear-gradient(#1f1710,#1f1710) 9px 0/1px 11px no-repeat,linear-gradient(#1f1710,#1f1710) 0 0/14px 1px no-repeat,linear-gradient(#1f1710,#1f1710) 0 10px/14px 1px no-repeat,linear-gradient(#1f1710,#1f1710) 0 0/1px 11px no-repeat,linear-gradient(#1f1710,#1f1710) 13px 0/1px 11px no-repeat}'
+      + '#bohphone .bpctx.camp .mp{display:flex}#bohphone .bpctx.camp .rd,#bohphone .bpctx.camp .clk{right:35px;width:auto}'
+      + '#bohphone .bpctx.camp .rd{justify-content:center;gap:0;font-size:8px;letter-spacing:.6px;white-space:nowrap}#bohphone .bpctx.camp .rd img{display:none}'   /* PHONE ONE (238(i)): the map's YOUR PLACE carried here wins the band */
       /* __HOME_BASE__ (HOME BASE 6 11/27, rule 492(a)): the band's PLANT is gone; YOUR PLACE is on the map's glass, said by a face (slices/bohemia_your_place.js) */
       + '#bohphone .hb{display:flex;flex-direction:column;gap:2px}#bohphone .hb .hd{font:8px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:1px;color:#e2b052}'
       + '#bohphone .hb .mk{display:flex;justify-content:space-between;gap:4px}#bohphone .hb .mk b{font-weight:400;color:#e8dec8}#bohphone .hb .mk s{text-decoration:none;letter-spacing:1px;color:#d9b867}#bohphone .hb .mk.dg s{color:#d0745c}'
@@ -1417,10 +1423,12 @@
     ctx.innerHTML = '<div class="clk" aria-hidden="true"><i class="g"></i></div>'   /* UI 7 (rule 368): the day and the hour are the phone's first line now (__THE_DAY_ON_THE_PHONE__), said once; the band keeps what the clock is doing */
       + '<button type="button" class="lv" aria-label="leave"><img alt="" src="' + IMG('app_leave') + '"><span>LEAVE</span></button>'   /* draft:true */
       + '<button type="button" class="rd" aria-label="pack up camp and get back on the road" data-draft="true"><img alt="" src="' + IMG('app_leave') + '"><span>HIT THE ROAD</span></button>'   /* CAMP FOUR __CAMP_WAITS_FOR_HIM__: draft:true */
-      + '<button type="button" class="hm" aria-label="your place: its bill and who lives there"><i></i><span>YOUR PLACE</span></button>';   /* __HOME_BASE__ plan H (HOME BASE 7): the record's door; draft:true */
+      + '<button type="button" class="hm" aria-label="your place: its bill and who lives there"><i></i><span>YOUR PLACE</span></button>'
+      + '<button type="button" class="mp" aria-label="the map: the city goes on"><i></i><span>MAP</span></button>';   /* SWEEP ONE (rule 238, screen law 1): the camp's MAP, here and not on the glass; draft:true */   /* __HOME_BASE__ plan H (HOME BASE 7): the record's door; draft:true */
     ctx.querySelector('.lv').addEventListener('click', function () { appPress('leave'); });
     ctx.querySelector('.rd').addEventListener('click', function () { appPress('road'); });   /* CAMP FOUR __CAMP_WAITS_FOR_HIM__ */
-    ctx.querySelector('.hm').addEventListener('click', function () { appPress('home'); });   /* __HOME_BASE__ plan H: his place's record, on the phone's own page */
+    ctx.querySelector('.hm').addEventListener('click', function () { appPress('home'); });
+    ctx.querySelector('.mp').addEventListener('click', function () { appPress('campmap'); });   /* SWEEP ONE: the camp's own peek at the map */   /* __HOME_BASE__ plan H: his place's record, on the phone's own page */
     home.appendChild(ctx);
     var row = el('div', 'bprow'); row.setAttribute('role', 'toolbar'); row.setAttribute('aria-label', 'your apps');
     rowApps().forEach(function (a) { row.appendChild(appButton(a, 'sm')); });
@@ -1501,6 +1509,7 @@
        hidden under the phone's rule (no button twice, 286(b)); a fight's own bar answers in a fight */
     if (a === 'notes' || a === 'settings') { if (H.page) pageClose(); var B = barOf(scr); if (!(B && B.barPress(a === 'notes' ? 'notes' : 'gear')) && a === 'settings') settingsOpen(); return; }
     if (a === 'leave') { if (L && scr === 'town') L.leave(); setTimeout(tick, 60); return; }
+    if (a === 'campmap') { try { var CM = cw && cw.BohemiaCampMap; if (CM && CM.peek && scr === 'camp') { CM.peek(true); window.__PHONE_CAMPMAP = (window.__PHONE_CAMPMAP | 0) + 1; } } catch (e) {} setTimeout(tick, 60); return; }   /* SWEEP ONE: the camp's MAP plate's own call (slices/bohemia_camp_look.js peek) */
     if (a === 'road') { if (L && L.road && scr === 'camp') { L.road(); H.homeSig = null; H.stripSig = null; } setTimeout(tick, 60); return; }   /* CAMP FOUR __CAMP_WAITS_FOR_HIM__ (rule 472(c)) */
     if (a === 'heal' || a === 'camp') { if (L && (scr === 'map' || scr === 'camp' || scr === 'town')) { L.camp(); setTimeout(tick, 60); } return; }   /* CAMP [a town is safe] (rule 273(b)): HEAL in a town rests there */
     if (a === 'relations') { if (H.page === a) pageClose(); else pageOpen(a); return; }
@@ -1973,6 +1982,7 @@
       var ypP = !!(yp && yp.phone && (yp.step === 'pill' || yp.step === 'home')); H.ypStep = ypP ? yp.step : null;
       var hmOn = !!(hmR && hmR.planted) || ypP, hmB = cx.querySelector('.hm'); cx.classList.toggle('home', hmOn); cx.classList.toggle('yp', ypP);
       if (hmOn && hmB) { var hmN = hmR && hmR.planted ? homeWord(cw, 'CUSTOM') : LABEL.home; if (hmB.lastChild.textContent !== hmN) { hmB.lastChild.textContent = hmN; hmB.setAttribute('aria-label', String(hmN).toLowerCase() + (ypP && yp.step === 'pill' ? ': look for ground of your own' : ypP ? ': walk home' : ': its bill and who lives there')); } } }
+    if (cx && cx.classList.contains('camp') !== (scr === 'camp')) cx.classList.toggle('camp', scr === 'camp');   /* SWEEP ONE: in a camp the band keeps a small MAP at its end */
     if (cx) { var rdOn = scr === 'camp' && !!(s && s.campWhole); if (rdOn !== cx.classList.contains('road')) { cx.classList.toggle('road', rdOn); if (rdOn) { window.__PHONE_ROAD_SHOWN = (window.__PHONE_ROAD_SHOWN | 0) + 1; try { window.postMessage({ type: 'BOHEMIA_SFX', ev: 'phone_open' }, '*'); } catch (_e) {} } } }   /* CAMP FOUR __CAMP_WAITS_FOR_HIM__ (rule 472(c)): everyone whole, the band is the road */
     var k = H.el.querySelector('.home .clk');
     if (k && s) {
