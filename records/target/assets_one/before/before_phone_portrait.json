@@ -1,0 +1,377 @@
+{
+ "st": {
+  "best": {
+   "x": -4,
+   "y": 70,
+   "n": 12
+  },
+  "drew": {
+   "out": 93,
+   "places": 43,
+   "drawn": 11,
+   "hid": 81,
+   "fog": 0,
+   "kinds": {
+    "brigands": 2,
+    "water": 3,
+    "kids": 3,
+    "keepers": 3
+   },
+   "hunting": 0,
+   "carts": 0,
+   "figures": 23
+  }
+ },
+ "shots": [
+  "records/target/assets_one/before/before_phone_portrait_z0_0_brigands.png",
+  "records/target/assets_one/before/before_phone_portrait_z0_1_brigands.png",
+  "records/target/assets_one/before/before_phone_portrait_z0_2_water.png",
+  "records/target/assets_one/before/before_phone_portrait_z0_3_water.png",
+  "records/target/assets_one/before/before_phone_portrait_z0_4_water.png",
+  "records/target/assets_one/before/before_phone_portrait_z0_5_kids.png",
+  {
+   "hits": [
+    {
+     "id": "brigands:1/0/0",
+     "kind": "brigands",
+     "fac": "brigands",
+     "box": {
+      "x": 211.00000000000006,
+      "y": 203.0159708881378,
+      "w": 22,
+      "h": 45.1225
+     }
+    },
+    {
+     "id": "brigands:3/1/0",
+     "kind": "brigands",
+     "fac": "brigands",
+     "box": {
+      "x": 173.50000000000006,
+      "y": 223.4597081565857,
+      "w": 22,
+      "h": 45.1225
+     }
+    },
+    {
+     "id": "water:1/0/1",
+     "kind": "water",
+     "fac": "water",
+     "box": {
+      "x": 187.00000000000006,
+      "y": 214.91751808166504,
+      "w": 22,
+      "h": 45.1225
+     }
+    },
+    {
+     "id": "water:1/2/0",
+     "kind": "water",
+     "fac": "water",
+     "box": {
+      "x": 191.50000000000006,
+      "y": 214.87749999999997,
+      "w": 22,
+      "h": 45.1225
+     }
+    },
+    {
+     "id": "water:3/2/0",
+     "kind": "water",
+     "fac": "water",
+     "box": {
+      "x": 158.50000000000006,
+      "y": 219.3775,
+      "w": 22,
+      "h": 45.1225
+     }
+    },
+    {
+     "id": "kids:4/0/1",
+     "kind": "kids",
+     "fac": "kids",
+     "box": {
+      "x": 181.00000000000006,
+      "y": 202.1275,
+      "w": 22,
+      "h": 45.1225
+     }
+    },
+    {
+     "id": "kids:4/1/1",
+     "kind": "kids",
+     "fac": "kids",
+     "box": {
+      "x": 175.00000000000006,
+      "y": 202.1275,
+      "w": 22,
+      "h": 45.1225
+     }
+    },
+    {
+     "id": "kids:4/2/0",
+     "kind": "kids",
+     "fac": "kids",
+     "box": {
+      "x": 202.00000000000006,
+      "y": 215.1846374893188,
+      "w": 22,
+      "h": 45.1225
+     }
+    },
+    {
+     "id": "keepers:0/1/0",
+     "kind": "keepers",
+     "fac": "keepers",
+     "box": {
+      "x": 176.50000000000006,
+      "y": 222.3775,
+      "w": 22,
+      "h": 45.1225
+     }
+    },
+    {
+     "id": "keepers:1/0/1",
+     "kind": "keepers",
+     "fac": "keepers",
+     "box": {
+      "x": 196.00000000000006,
+      "y": 208.12749999999997,
+      "w": 22,
+      "h": 45.1225
+     }
+    },
+    {
+     "id": "keepers:1/1/0",
+     "kind": "keepers",
+     "fac": "keepers",
+     "box": {
+      "x": 197.50000000000006,
+      "y": 202.8775,
+      "w": 22,
+      "h": 45.1225
+     }
+    },
+    {
+     "id": "beasts:11/0/0",
+     "kind": "beasts",
+     "fac": "stilts",
+     "box": {
+      "x": 208.00000000000006,
+      "y": 219.46913787841794,
+      "w": 22,
+      "h": 29.53
+     }
+    }
+   ],
+   "drew": {
+    "out": 93,
+    "places": 43,
+    "drawn": 12,
+    "hid": 81,
+    "fog": 0,
+    "kinds": {
+     "brigands": 2,
+     "water": 3,
+     "kids": 3,
+     "keepers": 3,
+     "beasts": 1
+    },
+    "hunting": 0,
+    "carts": 0,
+    "figures": 25
+   },
+   "err": null,
+   "looks": null
+  },
+  "records/target/assets_one/before/before_phone_portrait_z1_0_brigands.png",
+  "records/target/assets_one/before/before_phone_portrait_z1_1_brigands.png",
+  "records/target/assets_one/before/before_phone_portrait_z1_2_water.png",
+  "records/target/assets_one/before/before_phone_portrait_z1_3_water.png",
+  "records/target/assets_one/before/before_phone_portrait_z1_4_water.png",
+  "records/target/assets_one/before/before_phone_portrait_z1_5_kids.png",
+  {
+   "hits": [
+    {
+     "id": "brigands:1/0/0",
+     "kind": "brigands",
+     "fac": "brigands",
+     "box": {
+      "x": 337.0000000000004,
+      "y": 128.88082532882677,
+      "w": 39.99999999999997,
+      "h": 68.94999999999996
+     }
+    },
+    {
+     "id": "brigands:3/1/0",
+     "kind": "brigands",
+     "fac": "brigands",
+     "box": {
+      "x": 112.00000000000058,
+      "y": 251.5432489395139,
+      "w": 39.99999999999997,
+      "h": 68.94999999999999
+     }
+    },
+    {
+     "id": "water:1/0/1",
+     "kind": "water",
+     "fac": "water",
+     "box": {
+      "x": 193.00000000000045,
+      "y": 200.29010848999005,
+      "w": 39.99999999999997,
+      "h": 68.94999999999996
+     }
+    },
+    {
+     "id": "water:1/2/0",
+     "kind": "water",
+     "fac": "water",
+     "box": {
+      "x": 220.00000000000045,
+      "y": 200.0499999999998,
+      "w": 39.99999999999997,
+      "h": 68.94999999999996
+     }
+    },
+    {
+     "id": "water:3/2/0",
+     "kind": "water",
+     "fac": "water",
+     "box": {
+      "x": 22.000000000000696,
+      "y": 227.04999999999976,
+      "w": 39.99999999999997,
+      "h": 68.94999999999996
+     }
+    },
+    {
+     "id": "kids:4/0/1",
+     "kind": "kids",
+     "fac": "kids",
+     "box": {
+      "x": 157.00000000000057,
+      "y": 123.54999999999987,
+      "w": 39.99999999999997,
+      "h": 68.94999999999996
+     }
+    },
+    {
+     "id": "kids:4/1/1",
+     "kind": "kids",
+     "fac": "kids",
+     "box": {
+      "x": 121.00000000000058,
+      "y": 123.54999999999987,
+      "w": 39.99999999999997,
+      "h": 68.94999999999996
+     }
+    },
+    {
+     "id": "kids:4/2/0",
+     "kind": "kids",
+     "fac": "kids",
+     "box": {
+      "x": 283.00000000000045,
+      "y": 201.8928249359129,
+      "w": 39.99999999999997,
+      "h": 68.94999999999996
+     }
+    },
+    {
+     "id": "keepers:0/1/0",
+     "kind": "keepers",
+     "fac": "keepers",
+     "box": {
+      "x": 130.00000000000057,
+      "y": 245.04999999999973,
+      "w": 39.99999999999997,
+      "h": 68.94999999999999
+     }
+    },
+    {
+     "id": "keepers:1/0/1",
+     "kind": "keepers",
+     "fac": "keepers",
+     "box": {
+      "x": 247.00000000000045,
+      "y": 159.5499999999998,
+      "w": 39.99999999999997,
+      "h": 68.94999999999996
+     }
+    },
+    {
+     "id": "keepers:1/1/0",
+     "kind": "keepers",
+     "fac": "keepers",
+     "box": {
+      "x": 256.00000000000045,
+      "y": 128.04999999999987,
+      "w": 39.99999999999997,
+      "h": 68.94999999999996
+     }
+    },
+    {
+     "id": "beasts:11/0/0",
+     "kind": "beasts",
+     "fac": "stilts",
+     "box": {
+      "x": 319.00000000000045,
+      "y": 162.39482727050765,
+      "w": 39.99999999999997,
+      "h": 40.599999999999966
+     }
+    }
+   ],
+   "drew": {
+    "out": 93,
+    "places": 11,
+    "drawn": 12,
+    "hid": 81,
+    "fog": 0,
+    "kinds": {
+     "brigands": 2,
+     "water": 3,
+     "kids": 3,
+     "keepers": 3,
+     "beasts": 1
+    },
+    "hunting": 0,
+    "carts": 0,
+    "figures": 25
+   },
+   "err": null,
+   "looks": null
+  }
+ ],
+ "who": {
+  "kinds": {
+   "beasts": 24,
+   "brigands": 24,
+   "water": 12,
+   "kids": 13,
+   "heavies": 6,
+   "keepers": 4,
+   "machines": 4,
+   "old_order": 4,
+   "flock": 2
+  },
+  "people": {
+   "RIG_PEOPLE": 2,
+   "RIG_CAST": 2,
+   "mix": [
+    "town:2",
+    "town_2:2",
+    "town_3:2",
+    "town_4:2",
+    "town_5:2",
+    "church:2",
+    "homeless:2",
+    "mob:2"
+   ]
+  }
+ },
+ "errs": []
+}

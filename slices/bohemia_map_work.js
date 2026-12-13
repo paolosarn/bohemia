@@ -237,14 +237,13 @@ function mapCaravanRaiders(job, r, ox, oy, bt, kp, n){
   try { MAP_DREW.raiders = { face: f, at: [Math.round(gq.x * 10) / 10, Math.round(gq.y * 10) / 10], block: [r.x, r.y], walking: wp != null }; } catch (_e) {}
   return { sx: s.sx, fy: fy, hh: L ? L.h : 30 * kp };
 }
-/* a gang's man for the collector: his gang's own rolled man when that sheet is already in for its parties (no sheet is fetched for him),
-   else the gang's look off the cast every map already holds */
+/* a gang's man for the collector: his gang's own rolled man. __NO_OLD_ASSET__ (ASSETS ONE 12/13, rule 634(d), screen law 15): the gang's
+   10/18 one look off BOHEMIA_RIG_CAST stood in for him until that sheet was in; now his sheet is asked and nobody walks until it is */
 function mapCollectorSet(fac, H){
-  var g0 = String(fac || '').toLowerCase(), names = RIG_MIX.index && RIG_MIX.index.pools && RIG_MIX.index.pools[g0];
-  if (names && names.length && names.every(function(n){ var S = RIG_MIX.sheets[n]; return S && S.state === 2; })) {
-    var s = rigMixFor(g0, 'collect:' + H.px + ',' + H.py, H.h0); if (s) return s;
-  }
-  return rigSetOf(fac);
+  var g0 = String(fac || '').toLowerCase(), gin = typeof mapPoolIn === 'function' ? mapPoolIn(g0) : null;
+  if (gin) return rigMixFor(g0, 'collect:' + H.px + ',' + H.py, H.h0) || null;
+  if (gin === null && typeof mapPeopleOf === 'function') return mapPeopleOf('job', H.h0 | 0);   /* no gang of its own: the fight's own men */
+  return null;
 }
 /* THE DRAW: the walkers and the collectors, in the parties' pass (their depth, their glide). Returns true while one is mid-glide */
 function mapWorkDraw(ox, oy){

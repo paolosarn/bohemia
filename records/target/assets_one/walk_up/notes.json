@@ -1,0 +1,4653 @@
+{
+ "part": "door,town,shops,crew,settings,map,phone,camp,fight",
+ "laptop": false,
+ "screens": [
+  {
+   "name": "the first town, at rest",
+   "pic": "03_the_first_town_at_rest.png",
+   "answered": true,
+   "census": {
+    "BOHEMIA_DEMO.html": {
+     "words": 9,
+     "face": {
+      "BohemiaROM": 7,
+      "BohemiaCasing": 2
+     },
+     "size": {
+      "6": 1,
+      "7": 2,
+      "10": 3,
+      "6.5": 2,
+      "7.5": 1
+     },
+     "track": {
+      "0": 4,
+      "2": 1,
+      "0.4": 1,
+      "0.2": 2,
+      "1.4": 1
+     },
+     "upper": 5,
+     "lower": 4,
+     "btn": [
+      [
+       57,
+       11,
+       "2D22D"
+      ],
+      [
+       102,
+       46,
+       "@nightshiftThis is"
+      ],
+      [
+       50,
+       50,
+       "PLAY2x"
+      ],
+      [
+       50,
+       50,
+       "HEAL"
+      ],
+      [
+       102,
+       26,
+       "LEAVE"
+      ],
+      [
+       26,
+       28,
+       "CREW"
+      ],
+      [
+       26,
+       28,
+       "RELATIONS"
+      ],
+      [
+       26,
+       28,
+       "what is next"
+      ],
+      [
+       26,
+       28,
+       "SETTINGS"
+      ]
+     ],
+     "std": true,
+     "onScale": 3,
+     "offScale": 6,
+     "frameK": 1
+    },
+    "BOHEMIA_CITY_WORLD.html": {
+     "words": 11,
+     "face": {
+      "BohemiaCasing": 11
+     },
+     "size": {
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "16": 1,
+      "16.5": 1,
+      "13.5": 4
+     },
+     "track": {
+      "0": 1,
+      "0.4": 6,
+      "0.3": 2,
+      "0.6": 1,
+      "0.5": 1
+     },
+     "upper": 10,
+     "lower": 1,
+     "btn": [],
+     "std": true,
+     "onScale": 5,
+     "offScale": 6,
+     "frameK": 1
+    },
+    "BOHEMIA_SETTLEMENT_SCREEN.html": {
+     "words": 0,
+     "face": {},
+     "size": {},
+     "track": {},
+     "upper": 0,
+     "lower": 0,
+     "btn": [
+      [
+       28,
+       28,
+       "×"
+      ]
+     ],
+     "std": true,
+     "onScale": 0,
+     "offScale": 0,
+     "frameK": 1
+    }
+   }
+  },
+  {
+   "name": "the town · hall",
+   "pic": "04_the_town_hall.png",
+   "answered": true,
+   "census": {
+    "BOHEMIA_CITY_WORLD.html": {
+     "words": 11,
+     "face": {
+      "BohemiaCasing": 11
+     },
+     "size": {
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "16": 1,
+      "16.5": 1,
+      "13.5": 4
+     },
+     "track": {
+      "0": 1,
+      "0.4": 6,
+      "0.3": 2,
+      "0.6": 1,
+      "0.5": 1
+     },
+     "upper": 10,
+     "lower": 1,
+     "btn": [],
+     "std": true,
+     "onScale": 5,
+     "offScale": 6,
+     "frameK": 1
+    },
+    "BOHEMIA_SETTLEMENT_SCREEN.html": {
+     "words": 159,
+     "face": {
+      "BohemiaCasing": 77,
+      "BohemiaBody": 47,
+      "BohemiaROM": 35
+     },
+     "size": {
+      "10": 3,
+      "11": 149,
+      "13": 6,
+      "13.5": 1
+     },
+     "track": {
+      "0": 48,
+      "1": 36,
+      "0.3": 14,
+      "0.8": 6,
+      "0.4": 44,
+      "1.3": 6,
+      "0.5": 5
+     },
+     "upper": 146,
+     "lower": 13,
+     "btn": [
+      [
+       28,
+       28,
+       "×"
+      ],
+      [
+       183,
+       32,
+       "BEST"
+      ],
+      [
+       184,
+       32,
+       "BEST FOR THE PRICE"
+      ],
+      [
+       46,
+       46,
+       "Malachi"
+      ],
+      [
+       80,
+       44,
+       "Hire253 batteries "
+      ],
+      [
+       46,
+       46,
+       "Rogelio"
+      ],
+      [
+       80,
+       44,
+       "Hire29 batteries ·"
+      ],
+      [
+       46,
+       46,
+       "Silas"
+      ],
+      [
+       80,
+       44,
+       "Hire26 batteries ·"
+      ],
+      [
+       46,
+       46,
+       "Garrett"
+      ],
+      [
+       80,
+       44,
+       "Hire17 batteries ·"
+      ],
+      [
+       46,
+       46,
+       "Jarvis"
+      ],
+      [
+       80,
+       44,
+       "Hire65 batteries ·"
+      ],
+      [
+       46,
+       46,
+       "Esteban"
+      ],
+      [
+       80,
+       44,
+       "Hire50 batteries ·"
+      ]
+     ],
+     "std": true,
+     "onScale": 4,
+     "offScale": 155,
+     "frameK": 1
+    }
+   }
+  },
+  {
+   "name": "the town · board",
+   "pic": "05_the_town_board.png",
+   "answered": true,
+   "census": {
+    "BOHEMIA_CITY_WORLD.html": {
+     "words": 11,
+     "face": {
+      "BohemiaCasing": 11
+     },
+     "size": {
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "16": 1,
+      "16.5": 1,
+      "13.5": 4
+     },
+     "track": {
+      "0": 1,
+      "0.4": 6,
+      "0.3": 2,
+      "0.6": 1,
+      "0.5": 1
+     },
+     "upper": 10,
+     "lower": 1,
+     "btn": [],
+     "std": true,
+     "onScale": 5,
+     "offScale": 6,
+     "frameK": 1
+    },
+    "BOHEMIA_SETTLEMENT_SCREEN.html": {
+     "words": 16,
+     "face": {
+      "BohemiaCasing": 7,
+      "BohemiaBody": 9
+     },
+     "size": {
+      "10": 7,
+      "13": 2,
+      "13.5": 7
+     },
+     "track": {
+      "0": 3,
+      "1": 3,
+      "0.6": 4,
+      "0.5": 2,
+      "1.3": 4
+     },
+     "upper": 13,
+     "lower": 3,
+     "btn": [
+      [
+       28,
+       28,
+       "×"
+      ],
+      [
+       370,
+       92,
+       "COME BACKClear the"
+      ],
+      [
+       370,
+       72,
+       "COME BACKCollect w"
+      ]
+     ],
+     "std": true,
+     "onScale": 14,
+     "offScale": 2,
+     "frameK": 1
+    }
+   }
+  },
+  {
+   "name": "the town · stall",
+   "pic": "06_the_town_stall.png",
+   "answered": true,
+   "census": {
+    "BOHEMIA_CITY_WORLD.html": {
+     "words": 11,
+     "face": {
+      "BohemiaCasing": 11
+     },
+     "size": {
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "16": 1,
+      "16.5": 1,
+      "13.5": 4
+     },
+     "track": {
+      "0": 1,
+      "0.4": 6,
+      "0.3": 2,
+      "0.6": 1,
+      "0.5": 1
+     },
+     "upper": 10,
+     "lower": 1,
+     "btn": [],
+     "std": true,
+     "onScale": 5,
+     "offScale": 6,
+     "frameK": 1
+    },
+    "BOHEMIA_SETTLEMENT_SCREEN.html": {
+     "words": 34,
+     "face": {
+      "BohemiaCasing": 1,
+      "BohemiaBody": 33
+     },
+     "size": {
+      "10": 4,
+      "11": 17,
+      "13": 1,
+      "15": 3,
+      "13.5": 6,
+      "10.5": 3
+     },
+     "track": {
+      "0": 13,
+      "1": 13,
+      "0.8": 6,
+      "0.4": 2
+     },
+     "upper": 26,
+     "lower": 8,
+     "btn": [
+      [
+       28,
+       28,
+       "×"
+      ],
+      [
+       370,
+       52,
+       "A stack of tape, 2"
+      ],
+      [
+       66,
+       44,
+       "BUY20"
+      ],
+      [
+       66,
+       44,
+       "SELL13"
+      ],
+      [
+       370,
+       66,
+       "Food and water, a "
+      ],
+      [
+       66,
+       44,
+       "BUY5"
+      ],
+      [
+       66,
+       44,
+       "SELL4"
+      ],
+      [
+       370,
+       52,
+       "A dose of medsYOU "
+      ],
+      [
+       66,
+       44,
+       "BUY4"
+      ],
+      [
+       66,
+       44,
+       "SELL3"
+      ],
+      [
+       370,
+       52,
+       "Six roundsYOU HAVE"
+      ],
+      [
+       66,
+       44,
+       "BUY1"
+      ],
+      [
+       66,
+       44,
+       "SELL 121"
+      ],
+      [
+       370,
+       52,
+       "A roll of tapeYOU "
+      ],
+      [
+       66,
+       44,
+       "BUY1"
+      ],
+      [
+       66,
+       44,
+       "SELL 21"
+      ],
+      [
+       370,
+       66,
+       "A bundle of mounta"
+      ],
+      [
+       66,
+       44,
+       "BUY21"
+      ],
+      [
+       66,
+       44,
+       "SELL3"
+      ]
+     ],
+     "std": true,
+     "onScale": 10,
+     "offScale": 24,
+     "frameK": 1
+    }
+   }
+  },
+  {
+   "name": "the town · bar",
+   "pic": "07_the_town_bar.png",
+   "answered": true,
+   "census": {
+    "BOHEMIA_CITY_WORLD.html": {
+     "words": 11,
+     "face": {
+      "BohemiaCasing": 11
+     },
+     "size": {
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "16": 1,
+      "16.5": 1,
+      "13.5": 4
+     },
+     "track": {
+      "0": 1,
+      "0.4": 6,
+      "0.3": 2,
+      "0.6": 1,
+      "0.5": 1
+     },
+     "upper": 10,
+     "lower": 1,
+     "btn": [],
+     "std": true,
+     "onScale": 5,
+     "offScale": 6,
+     "frameK": 1
+    },
+    "BOHEMIA_SETTLEMENT_SCREEN.html": {
+     "words": 3,
+     "face": {
+      "BohemiaCasing": 1,
+      "BohemiaBody": 2
+     },
+     "size": {
+      "10": 1,
+      "13.5": 2
+     },
+     "track": {
+      "0": 2,
+      "1": 1
+     },
+     "upper": 1,
+     "lower": 2,
+     "btn": [
+      [
+       28,
+       28,
+       "×"
+      ],
+      [
+       370,
+       44,
+       "Buy the crew a rou"
+      ]
+     ],
+     "std": true,
+     "onScale": 3,
+     "offScale": 0,
+     "frameK": 1
+    }
+   }
+  },
+  {
+   "name": "the town · smith",
+   "pic": "08_the_town_smith.png",
+   "answered": true,
+   "census": {
+    "BOHEMIA_CITY_WORLD.html": {
+     "words": 11,
+     "face": {
+      "BohemiaCasing": 11
+     },
+     "size": {
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "16": 1,
+      "16.5": 1,
+      "13.5": 4
+     },
+     "track": {
+      "0": 1,
+      "0.4": 6,
+      "0.3": 2,
+      "0.6": 1,
+      "0.5": 1
+     },
+     "upper": 10,
+     "lower": 1,
+     "btn": [],
+     "std": true,
+     "onScale": 5,
+     "offScale": 6,
+     "frameK": 1
+    },
+    "BOHEMIA_SETTLEMENT_SCREEN.html": {
+     "words": 20,
+     "face": {
+      "BohemiaCasing": 6,
+      "BohemiaBody": 2,
+      "BohemiaROM": 12
+     },
+     "size": {
+      "10": 4,
+      "11": 14,
+      "13": 1,
+      "13.5": 1
+     },
+     "track": {
+      "0": 13,
+      "1": 4,
+      "1.1": 2,
+      "1.3": 1
+     },
+     "upper": 18,
+     "lower": 2,
+     "btn": [
+      [
+       28,
+       28,
+       "×"
+      ],
+      [
+       45,
+       44,
+       "good framing hamme"
+      ],
+      [
+       45,
+       44,
+       "good sledge347▲"
+      ],
+      [
+       45,
+       44,
+       "⚔throwaway rocket3"
+      ],
+      [
+       45,
+       44,
+       "sawed-off shotgun2"
+      ],
+      [
+       45,
+       44,
+       "solid sledge260▲"
+      ],
+      [
+       45,
+       44,
+       "good machete217▲"
+      ],
+      [
+       45,
+       44,
+       "⚔beat-up scoped de"
+      ],
+      [
+       45,
+       44,
+       "tomahawk97"
+      ],
+      [
+       45,
+       44,
+       "⚔kalash83▲"
+      ],
+      [
+       45,
+       44,
+       "snub revolver66"
+      ],
+      [
+       45,
+       44,
+       "box cutter40"
+      ],
+      [
+       45,
+       44,
+       "extension cord31"
+      ],
+      [
+       370,
+       44,
+       "NO JUNK IN YOUR BA"
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       182,
+       32,
+       "Buy it"
+      ]
+     ],
+     "std": true,
+     "onScale": 5,
+     "offScale": 15,
+     "frameK": 1
+    }
+   }
+  },
+  {
+   "name": "the town · dogs",
+   "pic": "09_the_town_dogs.png",
+   "answered": true,
+   "census": {
+    "BOHEMIA_CITY_WORLD.html": {
+     "words": 11,
+     "face": {
+      "BohemiaCasing": 11
+     },
+     "size": {
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "16": 1,
+      "16.5": 1,
+      "13.5": 4
+     },
+     "track": {
+      "0": 1,
+      "0.4": 6,
+      "0.3": 2,
+      "0.6": 1,
+      "0.5": 1
+     },
+     "upper": 10,
+     "lower": 1,
+     "btn": [],
+     "std": true,
+     "onScale": 5,
+     "offScale": 6,
+     "frameK": 1
+    },
+    "BOHEMIA_SETTLEMENT_SCREEN.html": {
+     "words": 9,
+     "face": {
+      "BohemiaCasing": 6,
+      "BohemiaBody": 2,
+      "BohemiaROM": 1
+     },
+     "size": {
+      "10": 4,
+      "11": 3,
+      "13.5": 2
+     },
+     "track": {
+      "0": 2,
+      "1": 4,
+      "1.1": 2,
+      "1.3": 1
+     },
+     "upper": 7,
+     "lower": 2,
+     "btn": [
+      [
+       28,
+       28,
+       "×"
+      ],
+      [
+       45,
+       44,
+       "Guard Dog43▲"
+      ],
+      [
+       370,
+       44,
+       "NO JUNK IN YOUR BA"
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       45,
+       44,
+       ""
+      ],
+      [
+       182,
+       32,
+       "Buy it"
+      ]
+     ],
+     "std": true,
+     "onScale": 6,
+     "offScale": 3,
+     "frameK": 1
+    }
+   }
+  },
+  {
+   "name": "the town · lot",
+   "pic": "10_the_town_lot.png",
+   "answered": true,
+   "census": {
+    "BOHEMIA_CITY_WORLD.html": {
+     "words": 11,
+     "face": {
+      "BohemiaCasing": 11
+     },
+     "size": {
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "16": 1,
+      "16.5": 1,
+      "13.5": 4
+     },
+     "track": {
+      "0": 1,
+      "0.4": 6,
+      "0.3": 2,
+      "0.6": 1,
+      "0.5": 1
+     },
+     "upper": 10,
+     "lower": 1,
+     "btn": [],
+     "std": true,
+     "onScale": 5,
+     "offScale": 6,
+     "frameK": 1
+    },
+    "BOHEMIA_SETTLEMENT_SCREEN.html": {
+     "words": 4,
+     "face": {
+      "BohemiaCasing": 2,
+      "BohemiaBody": 2
+     },
+     "size": {
+      "10": 1,
+      "13": 1,
+      "13.5": 2
+     },
+     "track": {
+      "0": 2,
+      "1": 1,
+      "1.3": 1
+     },
+     "upper": 1,
+     "lower": 3,
+     "btn": [
+      [
+       28,
+       28,
+       "×"
+      ],
+      [
+       370,
+       44,
+       "Search the lot4 ho"
+      ]
+     ],
+     "std": true,
+     "onScale": 3,
+     "offScale": 1,
+     "frameK": 1
+    }
+   }
+  },
+  {
+   "name": "the crew screen (the man)",
+   "pic": "11_the_crew_screen_the_man_.png",
+   "answered": true,
+   "census": {
+    "BOHEMIA_DEMO.html": {
+     "words": 12,
+     "face": {
+      "BohemiaROM": 7,
+      "BohemiaCasing": 5
+     },
+     "size": {
+      "6": 5,
+      "8": 2,
+      "9": 1,
+      "10": 1,
+      "12": 1,
+      "6.5": 2
+     },
+     "track": {
+      "0": 4,
+      "1": 1,
+      "2": 1,
+      "0.4": 1,
+      "0.2": 4,
+      "1.2": 1
+     },
+     "upper": 12,
+     "lower": 0,
+     "btn": [
+      [
+       57,
+       11,
+       "2D22D"
+      ],
+      [
+       50,
+       30,
+       "STATS"
+      ],
+      [
+       50,
+       30,
+       "INVENTORY"
+      ],
+      [
+       102,
+       32,
+       "DONE"
+      ]
+     ],
+     "std": true,
+     "onScale": 1,
+     "offScale": 11,
+     "frameK": 1
+    },
+    "BOHEMIA_CITY_WORLD.html": {
+     "words": 11,
+     "face": {
+      "BohemiaCasing": 11
+     },
+     "size": {
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "16": 1,
+      "16.5": 1,
+      "13.5": 4
+     },
+     "track": {
+      "0": 1,
+      "0.4": 6,
+      "0.3": 2,
+      "0.6": 1,
+      "0.5": 1
+     },
+     "upper": 10,
+     "lower": 1,
+     "btn": [],
+     "std": true,
+     "onScale": 5,
+     "offScale": 6,
+     "frameK": 1
+    },
+    "BOHEMIA_ROSTER_SCREEN.html": {
+     "words": 44,
+     "face": {
+      "BohemiaCasing": 43,
+      "ui-monospace": 1
+     },
+     "size": {
+      "7": 3,
+      "9": 13,
+      "10": 3,
+      "11": 15,
+      "13": 9,
+      "15": 1
+     },
+     "track": {
+      "0": 3,
+      "0.3": 18,
+      "0.8": 1,
+      "0.4": 14,
+      "0.6": 8
+     },
+     "upper": 44,
+     "lower": 0,
+     "btn": [
+      [
+       366,
+       18,
+       "BLK 22BLOCK"
+      ],
+      [
+       366,
+       18,
+       "OFF 64"
+      ],
+      [
+       366,
+       18,
+       "HP 60"
+      ],
+      [
+       366,
+       18,
+       "END 83"
+      ],
+      [
+       366,
+       18,
+       "MRK 41"
+      ],
+      [
+       366,
+       18,
+       "INI 87INITIATIVE"
+      ],
+      [
+       366,
+       18,
+       "AVD 21AVOIDANCE"
+      ],
+      [
+       366,
+       18,
+       "NRV 41"
+      ],
+      [
+       366,
+       18,
+       "ARMOUR: LIGHT, WAL"
+      ],
+      [
+       26,
+       26,
+       "READS YOU, can tak"
+      ],
+      [
+       26,
+       26,
+       "LEAVES A MARK, can"
+      ],
+      [
+       26,
+       26,
+       "BUILT LIKE A DOOR,"
+      ],
+      [
+       26,
+       26,
+       "ALLEY CAT, can tak"
+      ],
+      [
+       26,
+       26,
+       "CARGO POCKETS, can"
+      ],
+      [
+       26,
+       26,
+       "KNOWS THE BLOCK, c"
+      ],
+      [
+       26,
+       26,
+       "FIRST OUT THE DOOR"
+      ],
+      [
+       26,
+       26,
+       "CATCH YOUR BREATH,"
+      ],
+      [
+       26,
+       26,
+       "STREET SCHOOL, can"
+      ],
+      [
+       26,
+       26,
+       "FINISHER, row clos"
+      ],
+      [
+       26,
+       26,
+       "THREADS THE NEEDLE"
+      ],
+      [
+       26,
+       26,
+       "SLIPPERY, row clos"
+      ],
+      [
+       26,
+       26,
+       "NOTHING SCARES HIM"
+      ],
+      [
+       26,
+       26,
+       "SHAKES IT OFF, row"
+      ],
+      [
+       26,
+       26,
+       "HARD HEAD, row clo"
+      ],
+      [
+       26,
+       26,
+       "QUICK HANDS, row c"
+      ],
+      [
+       26,
+       26,
+       "NATURAL, row close"
+      ],
+      [
+       26,
+       26,
+       "PILE ON, row close"
+      ],
+      [
+       26,
+       26,
+       "SEES IT COMING, ro"
+      ],
+      [
+       26,
+       26,
+       "DOOR MAN, row clos"
+      ],
+      [
+       26,
+       26,
+       "CARRIES THE WEIGHT"
+      ],
+      [
+       26,
+       26,
+       "NO QUIT, row close"
+      ],
+      [
+       26,
+       26,
+       "SWAP OUT, row clos"
+      ],
+      [
+       26,
+       26,
+       "ON ME, row closed"
+      ],
+      [
+       26,
+       26,
+       "COME AT ME, row cl"
+      ],
+      [
+       26,
+       26,
+       "DECOY, row closed"
+      ],
+      [
+       26,
+       26,
+       "PIPE WORK, row clo"
+      ],
+      [
+       26,
+       26,
+       "CHAIN WORK, row cl"
+      ],
+      [
+       26,
+       26,
+       "SLEDGE WORK, row c"
+      ],
+      [
+       26,
+       26,
+       "AXE WORK, row clos"
+      ],
+      [
+       26,
+       26,
+       "CLEAVER WORK, row "
+      ],
+      [
+       26,
+       26,
+       "SWORD WORK, row cl"
+      ],
+      [
+       26,
+       26,
+       "PISTOL WORK, row c"
+      ],
+      [
+       26,
+       26,
+       "POLE WORK, row clo"
+      ],
+      [
+       26,
+       26,
+       "SPEAR WORK, row cl"
+      ],
+      [
+       26,
+       26,
+       "RIFLE WORK, row cl"
+      ],
+      [
+       26,
+       26,
+       "BOW WORK, row clos"
+      ],
+      [
+       26,
+       26,
+       "BOTTLE WORK, row c"
+      ],
+      [
+       26,
+       26,
+       "KEEPS YOU OUT, row"
+      ],
+      [
+       26,
+       26,
+       "GETS THERE FIRST, "
+      ],
+      [
+       26,
+       26,
+       "LONE WOLF, row clo"
+      ],
+      [
+       26,
+       26,
+       "BACK TO THE WALL, "
+      ],
+      [
+       26,
+       26,
+       "SIDESTEP, row clos"
+      ],
+      [
+       26,
+       26,
+       "SEES RED, row clos"
+      ],
+      [
+       26,
+       26,
+       "HEADHUNTER, row cl"
+      ],
+      [
+       26,
+       26,
+       "LIGHT ON HIS FEET,"
+      ],
+      [
+       26,
+       26,
+       "PLATED, row closed"
+      ],
+      [
+       26,
+       26,
+       "THE NAME THEY WHIS"
+      ],
+      [
+       26,
+       26,
+       "ONE ON ONE, row cl"
+      ],
+      [
+       26,
+       26,
+       "BLOOD UP, row clos"
+      ],
+      [
+       26,
+       26,
+       "IMMOVABLE, row clo"
+      ]
+     ],
+     "std": true,
+     "onScale": 3,
+     "offScale": 41,
+     "frameK": 1
+    }
+   }
+  },
+  {
+   "name": "the settings",
+   "pic": "12_the_settings.png",
+   "answered": true,
+   "census": {
+    "BOHEMIA_DEMO.html": {
+     "words": 60,
+     "face": {
+      "BohemiaCasing": 49,
+      "BohemiaROM": 11
+     },
+     "size": {
+      "6": 1,
+      "7": 2,
+      "10": 5,
+      "11": 43,
+      "12": 3,
+      "10.5": 3,
+      "6.5": 2,
+      "7.5": 1
+     },
+     "track": {
+      "0": 6,
+      "2": 2,
+      "0.6": 18,
+      "0.4": 23,
+      "1.2": 8,
+      "0.2": 2,
+      "1.4": 1
+     },
+     "upper": 56,
+     "lower": 4,
+     "btn": [
+      [
+       55,
+       26,
+       "sound level 1"
+      ],
+      [
+       55,
+       26,
+       "sound level 2"
+      ],
+      [
+       55,
+       26,
+       "sound level 3"
+      ],
+      [
+       55,
+       26,
+       "sound level 4"
+      ],
+      [
+       55,
+       26,
+       "sound level 5"
+      ],
+      [
+       44,
+       32,
+       "OFF"
+      ],
+      [
+       55,
+       26,
+       "bright 1"
+      ],
+      [
+       55,
+       26,
+       "bright 2"
+      ],
+      [
+       55,
+       26,
+       "bright 3"
+      ],
+      [
+       55,
+       26,
+       "bright 4"
+      ],
+      [
+       55,
+       26,
+       "bright 5"
+      ],
+      [
+       55,
+       32,
+       "LEFT"
+      ],
+      [
+       55,
+       32,
+       "RIGHT"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "HIDE"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "ON"
+      ],
+      [
+       94,
+       32,
+       "AGAIN IN 3 DAYS"
+      ],
+      [
+       106,
+       32,
+       "VOTE ON WHAT IS NE"
+      ],
+      [
+       93,
+       32,
+       "NEW HERE"
+      ],
+      [
+       93,
+       32,
+       "SEEN IT"
+      ],
+      [
+       93,
+       32,
+       "OUTLIVED IT"
+      ],
+      [
+       51,
+       32,
+       "ON"
+      ],
+      [
+       51,
+       32,
+       "OFF"
+      ],
+      [
+       44,
+       32,
+       "SAVE"
+      ],
+      [
+       44,
+       32,
+       "QUIT"
+      ],
+      [
+       106,
+       32,
+       "START THE CRISIS N"
+      ],
+      [
+       170,
+       32,
+       "BACK TO THE GAME"
+      ],
+      [
+       57,
+       11,
+       "2D22D"
+      ],
+      [
+       102,
+       46,
+       "@nightshiftThis is"
+      ],
+      [
+       50,
+       50,
+       "PLAY2x"
+      ],
+      [
+       50,
+       50,
+       "HEAL"
+      ],
+      [
+       102,
+       26,
+       "LEAVE"
+      ],
+      [
+       26,
+       28,
+       "CREW"
+      ],
+      [
+       26,
+       28,
+       "RELATIONS"
+      ],
+      [
+       26,
+       28,
+       "what is next"
+      ],
+      [
+       26,
+       28,
+       "SETTINGS"
+      ]
+     ],
+     "std": true,
+     "onScale": 5,
+     "offScale": 55,
+     "frameK": 1
+    },
+    "BOHEMIA_CITY_WORLD.html": {
+     "words": 11,
+     "face": {
+      "BohemiaCasing": 11
+     },
+     "size": {
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "16": 1,
+      "16.5": 1,
+      "13.5": 4
+     },
+     "track": {
+      "0": 1,
+      "0.4": 6,
+      "0.3": 2,
+      "0.6": 1,
+      "0.5": 1
+     },
+     "upper": 10,
+     "lower": 1,
+     "btn": [],
+     "std": true,
+     "onScale": 5,
+     "offScale": 6,
+     "frameK": 1
+    }
+   }
+  },
+  {
+   "name": "LEAVE: the map",
+   "pic": "13_LEAVE_the_map.png",
+   "answered": false,
+   "census": {
+    "BOHEMIA_DEMO.html": {
+     "words": 60,
+     "face": {
+      "BohemiaCasing": 49,
+      "BohemiaROM": 11
+     },
+     "size": {
+      "6": 3,
+      "7": 1,
+      "10": 5,
+      "11": 43,
+      "12": 3,
+      "10.5": 3,
+      "6.5": 2
+     },
+     "track": {
+      "0": 6,
+      "2": 2,
+      "0.6": 18,
+      "0.4": 23,
+      "1.2": 8,
+      "0.2": 2,
+      "1.4": 1
+     },
+     "upper": 56,
+     "lower": 4,
+     "btn": [
+      [
+       55,
+       26,
+       "sound level 1"
+      ],
+      [
+       55,
+       26,
+       "sound level 2"
+      ],
+      [
+       55,
+       26,
+       "sound level 3"
+      ],
+      [
+       55,
+       26,
+       "sound level 4"
+      ],
+      [
+       55,
+       26,
+       "sound level 5"
+      ],
+      [
+       44,
+       32,
+       "OFF"
+      ],
+      [
+       55,
+       26,
+       "bright 1"
+      ],
+      [
+       55,
+       26,
+       "bright 2"
+      ],
+      [
+       55,
+       26,
+       "bright 3"
+      ],
+      [
+       55,
+       26,
+       "bright 4"
+      ],
+      [
+       55,
+       26,
+       "bright 5"
+      ],
+      [
+       55,
+       32,
+       "LEFT"
+      ],
+      [
+       55,
+       32,
+       "RIGHT"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "HIDE"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "ON"
+      ],
+      [
+       94,
+       32,
+       "AGAIN IN 3 DAYS"
+      ],
+      [
+       106,
+       32,
+       "VOTE ON WHAT IS NE"
+      ],
+      [
+       93,
+       32,
+       "NEW HERE"
+      ],
+      [
+       93,
+       32,
+       "SEEN IT"
+      ],
+      [
+       93,
+       32,
+       "OUTLIVED IT"
+      ],
+      [
+       51,
+       32,
+       "ON"
+      ],
+      [
+       51,
+       32,
+       "OFF"
+      ],
+      [
+       44,
+       32,
+       "SAVE"
+      ],
+      [
+       44,
+       32,
+       "QUIT"
+      ],
+      [
+       106,
+       32,
+       "IT STARTED. CLOSE "
+      ],
+      [
+       170,
+       32,
+       "BACK TO THE GAME"
+      ],
+      [
+       57,
+       11,
+       "2D22D"
+      ],
+      [
+       102,
+       46,
+       "@gary_mesq_cartsth"
+      ],
+      [
+       50,
+       50,
+       "PLAY2x"
+      ],
+      [
+       50,
+       50,
+       "HEAL"
+      ],
+      [
+       102,
+       26,
+       "LEAVE"
+      ],
+      [
+       26,
+       28,
+       "CREW"
+      ],
+      [
+       26,
+       28,
+       "RELATIONS"
+      ],
+      [
+       26,
+       28,
+       "what is next"
+      ],
+      [
+       26,
+       28,
+       "SETTINGS"
+      ]
+     ],
+     "std": true,
+     "onScale": 5,
+     "offScale": 55,
+     "frameK": 1
+    },
+    "BOHEMIA_CITY_WORLD.html": {
+     "words": 11,
+     "face": {
+      "BohemiaCasing": 11
+     },
+     "size": {
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "16": 1,
+      "16.5": 1,
+      "13.5": 4
+     },
+     "track": {
+      "0": 1,
+      "0.4": 6,
+      "0.3": 2,
+      "0.6": 1,
+      "0.5": 1
+     },
+     "upper": 10,
+     "lower": 1,
+     "btn": [],
+     "std": true,
+     "onScale": 5,
+     "offScale": 6,
+     "frameK": 1
+    }
+   }
+  },
+  {
+   "name": "the map, settled",
+   "pic": "14_the_map_settled.png",
+   "answered": true,
+   "census": {
+    "BOHEMIA_DEMO.html": {
+     "words": 60,
+     "face": {
+      "BohemiaCasing": 49,
+      "BohemiaROM": 11
+     },
+     "size": {
+      "6": 3,
+      "7": 1,
+      "10": 5,
+      "11": 43,
+      "12": 3,
+      "10.5": 3,
+      "6.5": 2
+     },
+     "track": {
+      "0": 6,
+      "2": 2,
+      "0.6": 18,
+      "0.4": 23,
+      "1.2": 8,
+      "0.2": 2,
+      "1.4": 1
+     },
+     "upper": 56,
+     "lower": 4,
+     "btn": [
+      [
+       55,
+       26,
+       "sound level 1"
+      ],
+      [
+       55,
+       26,
+       "sound level 2"
+      ],
+      [
+       55,
+       26,
+       "sound level 3"
+      ],
+      [
+       55,
+       26,
+       "sound level 4"
+      ],
+      [
+       55,
+       26,
+       "sound level 5"
+      ],
+      [
+       44,
+       32,
+       "OFF"
+      ],
+      [
+       55,
+       26,
+       "bright 1"
+      ],
+      [
+       55,
+       26,
+       "bright 2"
+      ],
+      [
+       55,
+       26,
+       "bright 3"
+      ],
+      [
+       55,
+       26,
+       "bright 4"
+      ],
+      [
+       55,
+       26,
+       "bright 5"
+      ],
+      [
+       55,
+       32,
+       "LEFT"
+      ],
+      [
+       55,
+       32,
+       "RIGHT"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "HIDE"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "ON"
+      ],
+      [
+       94,
+       32,
+       "AGAIN IN 3 DAYS"
+      ],
+      [
+       106,
+       32,
+       "VOTE ON WHAT IS NE"
+      ],
+      [
+       93,
+       32,
+       "NEW HERE"
+      ],
+      [
+       93,
+       32,
+       "SEEN IT"
+      ],
+      [
+       93,
+       32,
+       "OUTLIVED IT"
+      ],
+      [
+       51,
+       32,
+       "ON"
+      ],
+      [
+       51,
+       32,
+       "OFF"
+      ],
+      [
+       44,
+       32,
+       "SAVE"
+      ],
+      [
+       44,
+       32,
+       "QUIT"
+      ],
+      [
+       106,
+       32,
+       "IT STARTED. CLOSE "
+      ],
+      [
+       170,
+       32,
+       "BACK TO THE GAME"
+      ],
+      [
+       57,
+       11,
+       "2D22D"
+      ],
+      [
+       102,
+       46,
+       "@gary_mesq_cartsth"
+      ],
+      [
+       50,
+       50,
+       "PLAY2x"
+      ],
+      [
+       50,
+       50,
+       "HEAL"
+      ],
+      [
+       102,
+       26,
+       "LEAVE"
+      ],
+      [
+       26,
+       28,
+       "CREW"
+      ],
+      [
+       26,
+       28,
+       "RELATIONS"
+      ],
+      [
+       26,
+       28,
+       "what is next"
+      ],
+      [
+       26,
+       28,
+       "SETTINGS"
+      ]
+     ],
+     "std": true,
+     "onScale": 5,
+     "offScale": 55,
+     "frameK": 1
+    },
+    "BOHEMIA_CITY_WORLD.html": {
+     "words": 11,
+     "face": {
+      "BohemiaCasing": 11
+     },
+     "size": {
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "16": 1,
+      "16.5": 1,
+      "13.5": 4
+     },
+     "track": {
+      "0": 1,
+      "0.4": 6,
+      "0.3": 2,
+      "0.6": 1,
+      "0.5": 1
+     },
+     "upper": 10,
+     "lower": 1,
+     "btn": [],
+     "std": true,
+     "onScale": 5,
+     "offScale": 6,
+     "frameK": 1
+    }
+   }
+  },
+  {
+   "name": "the phone · heal",
+   "pic": "15_the_phone_heal.png",
+   "answered": true,
+   "census": {
+    "BOHEMIA_DEMO.html": {
+     "words": 60,
+     "face": {
+      "BohemiaCasing": 49,
+      "BohemiaROM": 11
+     },
+     "size": {
+      "6": 3,
+      "7": 1,
+      "10": 5,
+      "11": 43,
+      "12": 3,
+      "10.5": 3,
+      "6.5": 2
+     },
+     "track": {
+      "0": 6,
+      "2": 2,
+      "0.6": 18,
+      "0.4": 23,
+      "1.2": 8,
+      "0.2": 2,
+      "1.4": 1
+     },
+     "upper": 56,
+     "lower": 4,
+     "btn": [
+      [
+       55,
+       26,
+       "sound level 1"
+      ],
+      [
+       55,
+       26,
+       "sound level 2"
+      ],
+      [
+       55,
+       26,
+       "sound level 3"
+      ],
+      [
+       55,
+       26,
+       "sound level 4"
+      ],
+      [
+       55,
+       26,
+       "sound level 5"
+      ],
+      [
+       44,
+       32,
+       "OFF"
+      ],
+      [
+       55,
+       26,
+       "bright 1"
+      ],
+      [
+       55,
+       26,
+       "bright 2"
+      ],
+      [
+       55,
+       26,
+       "bright 3"
+      ],
+      [
+       55,
+       26,
+       "bright 4"
+      ],
+      [
+       55,
+       26,
+       "bright 5"
+      ],
+      [
+       55,
+       32,
+       "LEFT"
+      ],
+      [
+       55,
+       32,
+       "RIGHT"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "HIDE"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "ON"
+      ],
+      [
+       94,
+       32,
+       "AGAIN IN 3 DAYS"
+      ],
+      [
+       106,
+       32,
+       "VOTE ON WHAT IS NE"
+      ],
+      [
+       93,
+       32,
+       "NEW HERE"
+      ],
+      [
+       93,
+       32,
+       "SEEN IT"
+      ],
+      [
+       93,
+       32,
+       "OUTLIVED IT"
+      ],
+      [
+       51,
+       32,
+       "ON"
+      ],
+      [
+       51,
+       32,
+       "OFF"
+      ],
+      [
+       44,
+       32,
+       "SAVE"
+      ],
+      [
+       44,
+       32,
+       "QUIT"
+      ],
+      [
+       106,
+       32,
+       "IT STARTED. CLOSE "
+      ],
+      [
+       170,
+       32,
+       "BACK TO THE GAME"
+      ],
+      [
+       57,
+       11,
+       "2D22D"
+      ],
+      [
+       102,
+       46,
+       "@nightcountif you'"
+      ],
+      [
+       50,
+       50,
+       "PLAY2x"
+      ],
+      [
+       50,
+       50,
+       "HEAL"
+      ],
+      [
+       102,
+       26,
+       "LEAVE"
+      ],
+      [
+       26,
+       28,
+       "CREW"
+      ],
+      [
+       26,
+       28,
+       "RELATIONS"
+      ],
+      [
+       26,
+       28,
+       "what is next"
+      ],
+      [
+       26,
+       28,
+       "SETTINGS"
+      ]
+     ],
+     "std": true,
+     "onScale": 5,
+     "offScale": 55,
+     "frameK": 1
+    },
+    "BOHEMIA_CITY_WORLD.html": {
+     "words": 11,
+     "face": {
+      "BohemiaCasing": 11
+     },
+     "size": {
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "16": 1,
+      "16.5": 1,
+      "13.5": 4
+     },
+     "track": {
+      "0": 1,
+      "0.4": 6,
+      "0.3": 2,
+      "0.6": 1,
+      "0.5": 1
+     },
+     "upper": 10,
+     "lower": 1,
+     "btn": [],
+     "std": true,
+     "onScale": 5,
+     "offScale": 6,
+     "frameK": 1
+    }
+   }
+  },
+  {
+   "name": "the phone · relations",
+   "pic": "16_the_phone_relations.png",
+   "answered": true,
+   "census": {
+    "BOHEMIA_DEMO.html": {
+     "words": 60,
+     "face": {
+      "BohemiaCasing": 49,
+      "BohemiaROM": 11
+     },
+     "size": {
+      "6": 3,
+      "7": 1,
+      "10": 5,
+      "11": 43,
+      "12": 3,
+      "10.5": 3,
+      "6.5": 2
+     },
+     "track": {
+      "0": 6,
+      "2": 2,
+      "0.6": 18,
+      "0.4": 23,
+      "1.2": 8,
+      "0.2": 2,
+      "1.4": 1
+     },
+     "upper": 56,
+     "lower": 4,
+     "btn": [
+      [
+       55,
+       26,
+       "sound level 1"
+      ],
+      [
+       55,
+       26,
+       "sound level 2"
+      ],
+      [
+       55,
+       26,
+       "sound level 3"
+      ],
+      [
+       55,
+       26,
+       "sound level 4"
+      ],
+      [
+       55,
+       26,
+       "sound level 5"
+      ],
+      [
+       44,
+       32,
+       "OFF"
+      ],
+      [
+       55,
+       26,
+       "bright 1"
+      ],
+      [
+       55,
+       26,
+       "bright 2"
+      ],
+      [
+       55,
+       26,
+       "bright 3"
+      ],
+      [
+       55,
+       26,
+       "bright 4"
+      ],
+      [
+       55,
+       26,
+       "bright 5"
+      ],
+      [
+       55,
+       32,
+       "LEFT"
+      ],
+      [
+       55,
+       32,
+       "RIGHT"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "HIDE"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "ON"
+      ],
+      [
+       94,
+       32,
+       "AGAIN IN 3 DAYS"
+      ],
+      [
+       106,
+       32,
+       "VOTE ON WHAT IS NE"
+      ],
+      [
+       93,
+       32,
+       "NEW HERE"
+      ],
+      [
+       93,
+       32,
+       "SEEN IT"
+      ],
+      [
+       93,
+       32,
+       "OUTLIVED IT"
+      ],
+      [
+       51,
+       32,
+       "ON"
+      ],
+      [
+       51,
+       32,
+       "OFF"
+      ],
+      [
+       44,
+       32,
+       "SAVE"
+      ],
+      [
+       44,
+       32,
+       "QUIT"
+      ],
+      [
+       106,
+       32,
+       "IT STARTED. CLOSE "
+      ],
+      [
+       170,
+       32,
+       "BACK TO THE GAME"
+      ],
+      [
+       57,
+       11,
+       "2D22D"
+      ],
+      [
+       102,
+       46,
+       "@nightcountif you'"
+      ],
+      [
+       50,
+       50,
+       "PLAY2x"
+      ],
+      [
+       50,
+       50,
+       "HEAL"
+      ],
+      [
+       102,
+       26,
+       "LEAVE"
+      ],
+      [
+       26,
+       28,
+       "CREW"
+      ],
+      [
+       26,
+       28,
+       "RELATIONS"
+      ],
+      [
+       26,
+       28,
+       "what is next"
+      ],
+      [
+       26,
+       28,
+       "SETTINGS"
+      ]
+     ],
+     "std": true,
+     "onScale": 5,
+     "offScale": 55,
+     "frameK": 1
+    },
+    "BOHEMIA_CITY_WORLD.html": {
+     "words": 11,
+     "face": {
+      "BohemiaCasing": 11
+     },
+     "size": {
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "16": 1,
+      "16.5": 1,
+      "13.5": 4
+     },
+     "track": {
+      "0": 1,
+      "0.4": 6,
+      "0.3": 2,
+      "0.6": 1,
+      "0.5": 1
+     },
+     "upper": 10,
+     "lower": 1,
+     "btn": [],
+     "std": true,
+     "onScale": 5,
+     "offScale": 6,
+     "frameK": 1
+    }
+   }
+  },
+  {
+   "name": "the phone · settings",
+   "pic": "17_the_phone_settings.png",
+   "answered": true,
+   "census": {
+    "BOHEMIA_DEMO.html": {
+     "words": 60,
+     "face": {
+      "BohemiaCasing": 49,
+      "BohemiaROM": 11
+     },
+     "size": {
+      "6": 3,
+      "7": 1,
+      "10": 5,
+      "11": 43,
+      "12": 3,
+      "10.5": 3,
+      "6.5": 2
+     },
+     "track": {
+      "0": 6,
+      "2": 2,
+      "0.6": 18,
+      "0.4": 23,
+      "1.2": 8,
+      "0.2": 2,
+      "1.4": 1
+     },
+     "upper": 56,
+     "lower": 4,
+     "btn": [
+      [
+       55,
+       26,
+       "sound level 1"
+      ],
+      [
+       55,
+       26,
+       "sound level 2"
+      ],
+      [
+       55,
+       26,
+       "sound level 3"
+      ],
+      [
+       55,
+       26,
+       "sound level 4"
+      ],
+      [
+       55,
+       26,
+       "sound level 5"
+      ],
+      [
+       44,
+       32,
+       "OFF"
+      ],
+      [
+       55,
+       26,
+       "bright 1"
+      ],
+      [
+       55,
+       26,
+       "bright 2"
+      ],
+      [
+       55,
+       26,
+       "bright 3"
+      ],
+      [
+       55,
+       26,
+       "bright 4"
+      ],
+      [
+       55,
+       26,
+       "bright 5"
+      ],
+      [
+       55,
+       32,
+       "LEFT"
+      ],
+      [
+       55,
+       32,
+       "RIGHT"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "HIDE"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "ON"
+      ],
+      [
+       94,
+       32,
+       "AGAIN IN 3 DAYS"
+      ],
+      [
+       106,
+       32,
+       "VOTE ON WHAT IS NE"
+      ],
+      [
+       93,
+       32,
+       "NEW HERE"
+      ],
+      [
+       93,
+       32,
+       "SEEN IT"
+      ],
+      [
+       93,
+       32,
+       "OUTLIVED IT"
+      ],
+      [
+       51,
+       32,
+       "ON"
+      ],
+      [
+       51,
+       32,
+       "OFF"
+      ],
+      [
+       44,
+       32,
+       "SAVE"
+      ],
+      [
+       44,
+       32,
+       "QUIT"
+      ],
+      [
+       106,
+       32,
+       "IT STARTED. CLOSE "
+      ],
+      [
+       170,
+       32,
+       "BACK TO THE GAME"
+      ],
+      [
+       57,
+       11,
+       "2D22D"
+      ],
+      [
+       102,
+       46,
+       "@nightcountif you'"
+      ],
+      [
+       50,
+       50,
+       "PLAY2x"
+      ],
+      [
+       50,
+       50,
+       "HEAL"
+      ],
+      [
+       102,
+       26,
+       "LEAVE"
+      ],
+      [
+       26,
+       28,
+       "CREW"
+      ],
+      [
+       26,
+       28,
+       "RELATIONS"
+      ],
+      [
+       26,
+       28,
+       "what is next"
+      ],
+      [
+       26,
+       28,
+       "SETTINGS"
+      ]
+     ],
+     "std": true,
+     "onScale": 5,
+     "offScale": 55,
+     "frameK": 1
+    },
+    "BOHEMIA_CITY_WORLD.html": {
+     "words": 11,
+     "face": {
+      "BohemiaCasing": 11
+     },
+     "size": {
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "16": 1,
+      "16.5": 1,
+      "13.5": 4
+     },
+     "track": {
+      "0": 1,
+      "0.4": 6,
+      "0.3": 2,
+      "0.6": 1,
+      "0.5": 1
+     },
+     "upper": 10,
+     "lower": 1,
+     "btn": [],
+     "std": true,
+     "onScale": 5,
+     "offScale": 6,
+     "frameK": 1
+    }
+   }
+  },
+  {
+   "name": "the phone · settings",
+   "pic": "18_the_phone_settings.png",
+   "answered": true,
+   "census": {
+    "BOHEMIA_DEMO.html": {
+     "words": 60,
+     "face": {
+      "BohemiaCasing": 49,
+      "BohemiaROM": 11
+     },
+     "size": {
+      "6": 1,
+      "7": 2,
+      "10": 5,
+      "11": 43,
+      "12": 3,
+      "10.5": 3,
+      "6.5": 2,
+      "7.5": 1
+     },
+     "track": {
+      "0": 6,
+      "2": 2,
+      "0.6": 18,
+      "0.4": 23,
+      "1.2": 8,
+      "0.2": 2,
+      "1.4": 1
+     },
+     "upper": 56,
+     "lower": 4,
+     "btn": [
+      [
+       55,
+       26,
+       "sound level 1"
+      ],
+      [
+       55,
+       26,
+       "sound level 2"
+      ],
+      [
+       55,
+       26,
+       "sound level 3"
+      ],
+      [
+       55,
+       26,
+       "sound level 4"
+      ],
+      [
+       55,
+       26,
+       "sound level 5"
+      ],
+      [
+       44,
+       32,
+       "OFF"
+      ],
+      [
+       55,
+       26,
+       "bright 1"
+      ],
+      [
+       55,
+       26,
+       "bright 2"
+      ],
+      [
+       55,
+       26,
+       "bright 3"
+      ],
+      [
+       55,
+       26,
+       "bright 4"
+      ],
+      [
+       55,
+       26,
+       "bright 5"
+      ],
+      [
+       55,
+       32,
+       "LEFT"
+      ],
+      [
+       55,
+       32,
+       "RIGHT"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "HIDE"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "ON"
+      ],
+      [
+       94,
+       32,
+       "AGAIN IN 3 DAYS"
+      ],
+      [
+       106,
+       32,
+       "VOTE ON WHAT IS NE"
+      ],
+      [
+       93,
+       32,
+       "NEW HERE"
+      ],
+      [
+       93,
+       32,
+       "SEEN IT"
+      ],
+      [
+       93,
+       32,
+       "OUTLIVED IT"
+      ],
+      [
+       51,
+       32,
+       "ON"
+      ],
+      [
+       51,
+       32,
+       "OFF"
+      ],
+      [
+       44,
+       32,
+       "SAVE"
+      ],
+      [
+       44,
+       32,
+       "QUIT"
+      ],
+      [
+       106,
+       32,
+       "IT STARTED. CLOSE "
+      ],
+      [
+       170,
+       32,
+       "BACK TO THE GAME"
+      ],
+      [
+       57,
+       11,
+       "2D22D"
+      ],
+      [
+       102,
+       46,
+       "@nightshiftThis is"
+      ],
+      [
+       50,
+       50,
+       "PLAY2x"
+      ],
+      [
+       50,
+       50,
+       "HEAL"
+      ],
+      [
+       102,
+       26,
+       "LEAVE"
+      ],
+      [
+       26,
+       28,
+       "CREW"
+      ],
+      [
+       26,
+       28,
+       "RELATIONS"
+      ],
+      [
+       26,
+       28,
+       "what is next"
+      ],
+      [
+       26,
+       28,
+       "SETTINGS"
+      ]
+     ],
+     "std": true,
+     "onScale": 5,
+     "offScale": 55,
+     "frameK": 1
+    },
+    "BOHEMIA_CITY_WORLD.html": {
+     "words": 11,
+     "face": {
+      "BohemiaCasing": 11
+     },
+     "size": {
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "16": 1,
+      "16.5": 1,
+      "13.5": 4
+     },
+     "track": {
+      "0": 1,
+      "0.4": 6,
+      "0.3": 2,
+      "0.6": 1,
+      "0.5": 1
+     },
+     "upper": 10,
+     "lower": 1,
+     "btn": [],
+     "std": true,
+     "onScale": 5,
+     "offScale": 6,
+     "frameK": 1
+    }
+   }
+  },
+  {
+   "name": "the town · the board",
+   "pic": "19_the_town_the_board.png",
+   "answered": false,
+   "census": {
+    "BOHEMIA_DEMO.html": {
+     "words": 60,
+     "face": {
+      "BohemiaCasing": 49,
+      "BohemiaROM": 11
+     },
+     "size": {
+      "6": 1,
+      "7": 2,
+      "10": 5,
+      "11": 43,
+      "12": 3,
+      "10.5": 3,
+      "6.5": 2,
+      "7.5": 1
+     },
+     "track": {
+      "0": 6,
+      "2": 2,
+      "0.6": 18,
+      "0.4": 23,
+      "1.2": 8,
+      "0.2": 2,
+      "1.4": 1
+     },
+     "upper": 56,
+     "lower": 4,
+     "btn": [
+      [
+       55,
+       26,
+       "sound level 1"
+      ],
+      [
+       55,
+       26,
+       "sound level 2"
+      ],
+      [
+       55,
+       26,
+       "sound level 3"
+      ],
+      [
+       55,
+       26,
+       "sound level 4"
+      ],
+      [
+       55,
+       26,
+       "sound level 5"
+      ],
+      [
+       44,
+       32,
+       "OFF"
+      ],
+      [
+       55,
+       26,
+       "bright 1"
+      ],
+      [
+       55,
+       26,
+       "bright 2"
+      ],
+      [
+       55,
+       26,
+       "bright 3"
+      ],
+      [
+       55,
+       26,
+       "bright 4"
+      ],
+      [
+       55,
+       26,
+       "bright 5"
+      ],
+      [
+       55,
+       32,
+       "LEFT"
+      ],
+      [
+       55,
+       32,
+       "RIGHT"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "HIDE"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "ON"
+      ],
+      [
+       94,
+       32,
+       "AGAIN IN 3 DAYS"
+      ],
+      [
+       106,
+       32,
+       "VOTE ON WHAT IS NE"
+      ],
+      [
+       93,
+       32,
+       "NEW HERE"
+      ],
+      [
+       93,
+       32,
+       "SEEN IT"
+      ],
+      [
+       93,
+       32,
+       "OUTLIVED IT"
+      ],
+      [
+       51,
+       32,
+       "ON"
+      ],
+      [
+       51,
+       32,
+       "OFF"
+      ],
+      [
+       44,
+       32,
+       "SAVE"
+      ],
+      [
+       44,
+       32,
+       "QUIT"
+      ],
+      [
+       106,
+       32,
+       "IT STARTED. CLOSE "
+      ],
+      [
+       170,
+       32,
+       "BACK TO THE GAME"
+      ],
+      [
+       57,
+       11,
+       "2D22D"
+      ],
+      [
+       102,
+       46,
+       "@nightshiftThis is"
+      ],
+      [
+       50,
+       50,
+       "PLAY2x"
+      ],
+      [
+       50,
+       50,
+       "HEAL"
+      ],
+      [
+       102,
+       26,
+       "LEAVE"
+      ],
+      [
+       26,
+       28,
+       "CREW"
+      ],
+      [
+       26,
+       28,
+       "RELATIONS"
+      ],
+      [
+       26,
+       28,
+       "what is next"
+      ],
+      [
+       26,
+       28,
+       "SETTINGS"
+      ]
+     ],
+     "std": true,
+     "onScale": 5,
+     "offScale": 55,
+     "frameK": 1
+    },
+    "BOHEMIA_CITY_WORLD.html": {
+     "words": 11,
+     "face": {
+      "BohemiaCasing": 11
+     },
+     "size": {
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "16": 1,
+      "16.5": 1,
+      "13.5": 4
+     },
+     "track": {
+      "0": 1,
+      "0.4": 6,
+      "0.3": 2,
+      "0.6": 1,
+      "0.5": 1
+     },
+     "upper": 10,
+     "lower": 1,
+     "btn": [],
+     "std": true,
+     "onScale": 5,
+     "offScale": 6,
+     "frameK": 1
+    }
+   }
+  },
+  {
+   "name": "the board · a job offered",
+   "pic": "20_the_board_a_job_offered.png",
+   "answered": true,
+   "census": {
+    "BOHEMIA_DEMO.html": {
+     "words": 60,
+     "face": {
+      "BohemiaCasing": 49,
+      "BohemiaROM": 11
+     },
+     "size": {
+      "6": 1,
+      "7": 2,
+      "10": 5,
+      "11": 43,
+      "12": 3,
+      "10.5": 3,
+      "6.5": 2,
+      "7.5": 1
+     },
+     "track": {
+      "0": 6,
+      "2": 2,
+      "0.6": 18,
+      "0.4": 23,
+      "1.2": 8,
+      "0.2": 2,
+      "1.4": 1
+     },
+     "upper": 56,
+     "lower": 4,
+     "btn": [
+      [
+       55,
+       26,
+       "sound level 1"
+      ],
+      [
+       55,
+       26,
+       "sound level 2"
+      ],
+      [
+       55,
+       26,
+       "sound level 3"
+      ],
+      [
+       55,
+       26,
+       "sound level 4"
+      ],
+      [
+       55,
+       26,
+       "sound level 5"
+      ],
+      [
+       44,
+       32,
+       "OFF"
+      ],
+      [
+       55,
+       26,
+       "bright 1"
+      ],
+      [
+       55,
+       26,
+       "bright 2"
+      ],
+      [
+       55,
+       26,
+       "bright 3"
+      ],
+      [
+       55,
+       26,
+       "bright 4"
+      ],
+      [
+       55,
+       26,
+       "bright 5"
+      ],
+      [
+       55,
+       32,
+       "LEFT"
+      ],
+      [
+       55,
+       32,
+       "RIGHT"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "HIDE"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "ON"
+      ],
+      [
+       94,
+       32,
+       "AGAIN IN 3 DAYS"
+      ],
+      [
+       106,
+       32,
+       "VOTE ON WHAT IS NE"
+      ],
+      [
+       93,
+       32,
+       "NEW HERE"
+      ],
+      [
+       93,
+       32,
+       "SEEN IT"
+      ],
+      [
+       93,
+       32,
+       "OUTLIVED IT"
+      ],
+      [
+       51,
+       32,
+       "ON"
+      ],
+      [
+       51,
+       32,
+       "OFF"
+      ],
+      [
+       44,
+       32,
+       "SAVE"
+      ],
+      [
+       44,
+       32,
+       "QUIT"
+      ],
+      [
+       106,
+       32,
+       "IT STARTED. CLOSE "
+      ],
+      [
+       170,
+       32,
+       "BACK TO THE GAME"
+      ],
+      [
+       57,
+       11,
+       "2D22D"
+      ],
+      [
+       102,
+       46,
+       "@nightshiftThis is"
+      ],
+      [
+       50,
+       50,
+       "PLAY2x"
+      ],
+      [
+       50,
+       50,
+       "HEAL"
+      ],
+      [
+       102,
+       26,
+       "LEAVE"
+      ],
+      [
+       26,
+       28,
+       "CREW"
+      ],
+      [
+       26,
+       28,
+       "RELATIONS"
+      ],
+      [
+       26,
+       28,
+       "what is next"
+      ],
+      [
+       26,
+       28,
+       "SETTINGS"
+      ]
+     ],
+     "std": true,
+     "onScale": 5,
+     "offScale": 55,
+     "frameK": 1
+    },
+    "BOHEMIA_CITY_WORLD.html": {
+     "words": 11,
+     "face": {
+      "BohemiaCasing": 11
+     },
+     "size": {
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "16": 1,
+      "16.5": 1,
+      "13.5": 4
+     },
+     "track": {
+      "0": 1,
+      "0.4": 6,
+      "0.3": 2,
+      "0.6": 1,
+      "0.5": 1
+     },
+     "upper": 10,
+     "lower": 1,
+     "btn": [],
+     "std": true,
+     "onScale": 5,
+     "offScale": 6,
+     "frameK": 1
+    }
+   }
+  },
+  {
+   "name": "the job on his phone tapped (the road)",
+   "pic": "22_the_job_on_his_phone_tapped_the_road_.png",
+   "answered": true,
+   "census": {
+    "BOHEMIA_DEMO.html": {
+     "words": 60,
+     "face": {
+      "BohemiaCasing": 49,
+      "BohemiaROM": 11
+     },
+     "size": {
+      "6": 3,
+      "7": 1,
+      "10": 5,
+      "11": 43,
+      "12": 3,
+      "10.5": 3,
+      "6.5": 2
+     },
+     "track": {
+      "0": 6,
+      "2": 2,
+      "0.6": 18,
+      "0.4": 23,
+      "1.2": 8,
+      "0.2": 2,
+      "1.4": 1
+     },
+     "upper": 56,
+     "lower": 4,
+     "btn": [
+      [
+       55,
+       26,
+       "sound level 1"
+      ],
+      [
+       55,
+       26,
+       "sound level 2"
+      ],
+      [
+       55,
+       26,
+       "sound level 3"
+      ],
+      [
+       55,
+       26,
+       "sound level 4"
+      ],
+      [
+       55,
+       26,
+       "sound level 5"
+      ],
+      [
+       44,
+       32,
+       "OFF"
+      ],
+      [
+       55,
+       26,
+       "bright 1"
+      ],
+      [
+       55,
+       26,
+       "bright 2"
+      ],
+      [
+       55,
+       26,
+       "bright 3"
+      ],
+      [
+       55,
+       26,
+       "bright 4"
+      ],
+      [
+       55,
+       26,
+       "bright 5"
+      ],
+      [
+       55,
+       32,
+       "LEFT"
+      ],
+      [
+       55,
+       32,
+       "RIGHT"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "HIDE"
+      ],
+      [
+       32,
+       32,
+       "↑"
+      ],
+      [
+       32,
+       32,
+       "↓"
+      ],
+      [
+       56,
+       32,
+       "ALWAYS"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "FULL"
+      ],
+      [
+       44,
+       32,
+       "ON"
+      ],
+      [
+       94,
+       32,
+       "AGAIN IN 3 DAYS"
+      ],
+      [
+       106,
+       32,
+       "VOTE ON WHAT IS NE"
+      ],
+      [
+       93,
+       32,
+       "NEW HERE"
+      ],
+      [
+       93,
+       32,
+       "SEEN IT"
+      ],
+      [
+       93,
+       32,
+       "OUTLIVED IT"
+      ],
+      [
+       51,
+       32,
+       "ON"
+      ],
+      [
+       51,
+       32,
+       "OFF"
+      ],
+      [
+       44,
+       32,
+       "SAVE"
+      ],
+      [
+       44,
+       32,
+       "QUIT"
+      ],
+      [
+       106,
+       32,
+       "IT STARTED. CLOSE "
+      ],
+      [
+       170,
+       32,
+       "BACK TO THE GAME"
+      ],
+      [
+       57,
+       11,
+       "2D22D"
+      ],
+      [
+       102,
+       46,
+       "@nightcountif you'"
+      ],
+      [
+       50,
+       50,
+       "PLAY2x"
+      ],
+      [
+       50,
+       50,
+       "HEAL"
+      ],
+      [
+       102,
+       26,
+       "LEAVE"
+      ],
+      [
+       26,
+       28,
+       "CREW"
+      ],
+      [
+       26,
+       28,
+       "RELATIONS"
+      ],
+      [
+       26,
+       28,
+       "what is next"
+      ],
+      [
+       26,
+       28,
+       "SETTINGS"
+      ]
+     ],
+     "std": true,
+     "onScale": 5,
+     "offScale": 55,
+     "frameK": 1
+    },
+    "BOHEMIA_CITY_WORLD.html": {
+     "words": 11,
+     "face": {
+      "BohemiaCasing": 11
+     },
+     "size": {
+      "7": 3,
+      "9": 1,
+      "11": 1,
+      "16": 1,
+      "16.5": 1,
+      "13.5": 4
+     },
+     "track": {
+      "0": 1,
+      "0.4": 6,
+      "0.3": 2,
+      "0.6": 1,
+      "0.5": 1
+     },
+     "upper": 10,
+     "lower": 1,
+     "btn": [],
+     "std": true,
+     "onScale": 5,
+     "offScale": 6,
+     "frameK": 1
+    }
+   }
+  }
+ ],
+ "door": {
+  "title": 4.952,
+  "front": 28.529,
+  "firstTown": 44.804
+ },
+ "town": "Anarchists",
+ "order": [
+  "hall",
+  "board",
+  "stall",
+  "bar",
+  "smith",
+  "dogs",
+  "lot"
+ ],
+ "apps": [
+  "play",
+  "heal",
+  "crew",
+  "relations",
+  "settings",
+  "crew",
+  "settings"
+ ]
+}

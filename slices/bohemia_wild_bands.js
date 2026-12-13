@@ -210,11 +210,23 @@
       for (var s = sh - 1; s >= 0; s--) { var a = animal(b.fac, f, s === 0 ? fr : (moving ? 1 + ((beat + s * 2) % 6) : 0), sx + SPOTS[s][0] * kp, footY + SPOTS[s][1] * kp); if (a) { any = true; if (s === 0) top = a.h * 0.6; } }   /* a beast's frame is mostly air over its back: the skulls sit just over the animal */   /* sight: a helper: its caller asks (rule 536(f)) */
       return any ? { top: top, kind: 'beast' } : null;   /* its sheet still on the way: nothing, never a skull over nothing */
     }
-    var robot = (k.look === 'robot') && typeof mapRobotSet === 'function' ? mapRobotSet() : null;
-    var people = function (i) { try { return mapPeopleOf('job', ((idx * 7 + i) | 0)); } catch (e) { return null; } };
+    /* __NO_OLD_ASSET__ (ASSETS ONE 12/13, rule 634(d), screen law 15; Paolo 12/13: 'What's up with these old ass ugly assets, bruh?'):
+       the band's men were BOHEMIA_RIG_PEOPLE's thug, marksman and poacher, COOK THREE's first 3-D tests (10/19: the pink box head, the
+       bucket helmet, the pith helmet). Now they are the men the fight itself dresses this faction in (records/target/bb/map_looks.json:
+       the kids the kids, the water crew the water crew), and the band appears ONCE, all its men at once, never one by one and never as
+       somebody older while their sheets load (mapCrewOf: nobody until every one of them is in) */
+    var many = Math.min(show, 4), robot = null, crew = null;
+    if (k.look === 'robot') { robot = typeof mapRobotSet === 'function' ? mapRobotSet() : null; if (!robot) return null; }
+    if (!(robot && k.two_machines)) {
+      var looks = typeof mapBandLooks === 'function' ? mapBandLooks(b.fac) : null;
+      if (robot && looks) looks = looks.filter(function (l) { return l !== 'robot'; });
+      crew = typeof mapCrewOf === 'function' ? mapCrewOf(looks, 'wild:' + b.id, robot ? many - 1 : many) : null;
+      if (!crew || (!crew.length && many > (robot ? 1 : 0))) return null;   /* their sheets still on the way (or none came): nothing, never a stand-in */
+    }
+    var people = function (i) { var j = robot ? i - 1 : i; return crew && crew.length ? crew[((j % crew.length) + crew.length) % crew.length] : null; };
     var cart = k.cart && P0.cart_from > 0 && n >= P0.cart_from && typeof mapWagonPart === 'function' ? { load: ['gear', 'rounds', 'food', 'meds'][idx % 4] } : null;
     var lead = null;
-    for (var i = Math.min(show, 4) - 1; i >= 0; i--) {
+    for (var i = many - 1; i >= 0; i--) {
       var set = robot && (i === 0 || k.two_machines) ? robot : people(i);
       if (!set) continue;
       if (i === 0 && cart) mapWagonPart(cart, f, sx + SPOTS[0][0] * kp, footY + SPOTS[0][1] * kp, 'back');
@@ -290,8 +302,14 @@
     WB.homes.forEach(function (h) { try { if (typeof fogHides === 'function' && fogHides(h.x, h.y)) return; } catch (e) {} var bx = drawHome(h, ox, oy); if (bx) { dr.places++; WB.homeHits.push({ id: h.id, h: h, box: bx }); } });
     var t = now(); WB.carts = WB.carts.filter(function (c) { return c && t < c.until; });
     WB.carts.forEach(function (c) { try { if (typeof fogHides === 'function' && fogHides(c.x, c.y)) return; } catch (e) {} var bx = drawCart(c, ox, oy); if (bx) { dr.carts++; WB.cartHits.push({ id: c.id, c: c, box: bx }); } });
+    /* __NO_OLD_ASSET__ (ASSETS ONE 12/13, rule 634(d)): a band waits, invisible, until all its men are in; so the men of every band near
+       him (three times his sight) are asked before it walks into his sight, and it appears as itself the moment it does */
+    var H0 = him(), warmR = 18; try { warmR = Math.max(12, Math.round(fogRadius() * 3)); } catch (e) {}
     L.forEach(function (b, i) {
       var p = b.at;
+      try { if (b.kind !== 'beasts' && cheb(p.x, p.y, H0.x, H0.y) <= warmR && typeof mapCrewOf === 'function') { var kw = K(b.kind);
+          if (kw.look === 'robot' && typeof mapRobotSet === 'function') mapRobotSet();
+          if (!(kw.look === 'robot' && kw.two_machines)) mapCrewOf(mapBandLooks(b.fac), 'wild:' + b.id, Math.min(figures(menOf(b)), 4)); } } catch (e) {}
       try { if (typeof fogHides === 'function' && fogHides(p.x, p.y)) { dr.fog++; return; } } catch (e) {}
       var seen = heSees(b);
       if (!(typeof mapShows === 'function' ? mapShows('wild', p.x, p.y, seen) : seen)) { dr.hid++; return; }   /* rule 536: only inside his sight */

@@ -1028,7 +1028,7 @@ function aftermath(f){
   if(sc){ AM.start(cv, sc, o); return; }
   var men = (f.crew || []).map(function(r, i){ var l = ((f.spoils && f.spoils.looks) || []).filter(function(x){ return x.name === r.name; })[0];
     return { name:r.name, main:!!r.main, look:(l && l.look) || (r.main ? 'you' : 'cast_longcoat'), x:3 + (i % 3) * 2, y:4 + Math.floor(i / 3) * 2 + (i % 2), state:r.dead ? 'dead' : r.down ? 'down' : 'up', face:2 }; });
-  var dead = ((f.spoils && f.spoils.bodies) || []).filter(function(b){ return b.dead; }).map(function(b, i){ return { name:b.name, look:i % 2 ? 'tier_poacher' : 'tier_thug', x:5 + (i % 2), y:3 + i * 2, face:(i * 3) % 8 }; });
+  var dead = ((f.spoils && f.spoils.bodies) || []).filter(function(b){ return b.dead; }).map(function(b, i){ return { name:b.name, look:b.look || (i % 2 ? 'person_volunteers_0' : 'person_homeless_0'), x:5 + (i % 2), y:3 + i * 2, face:(i * 3) % 8 }; });   /* __NO_OLD_ASSET__ (ASSETS ONE 12/13, rule 634(d)): a body's own look, else the pools' current men; never the 10/19 box-head thug or pith-helmet poacher */
   AM.fromSample({ men:men.filter(function(m){ return m.state !== 'dead'; }), dead:dead.concat(men.filter(function(m){ return m.state === 'dead'; })) }).then(function(sc2){ if(sc2 && S.fight === f) AM.start(cv, sc2, o); }).catch(function(){});
 }
 /* __LEAVE_LIGHTS_ON_THE_GLASS__ (FIXES 4 11/27, ask row 747 FOUND BY JOBS 2, rule 480(b)). MEASURED on the demo upright (one road fight a

@@ -63,7 +63,7 @@ const alpha = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_ALPHA_0_9.html'), 
    person on the map is his, and it is a person, not a disc. */
 ok('A1 the map draws the player from his OWN rig, not a rolled face or a symbol',
    /* RUN 10/19, rule 121(e) ('EVERYTHING IS A 3D MODEL NOW... WTF TRYING TO COMBINE THE TWO'): his 3D body first, his old baked one only before the sheets land */
-   (/__set=PLAYER_CV&&\(PLAYER_CV\[__face\]\|\|PLAYER_CV\.S\)/.test(world) || ((/const __src=__rigYou\|\|PLAYER_CV;/.test(world) || /const __src=__rigYou\|\|\(FINAL_ONLY\?null:PLAYER_CV\);/.test(world)) && /__set=__src&&\(__src\[__face\]\|\|__src\.S\)/.test(world)))   /* RUN 10/25, rule 174: on the demo his 3D body only, never the old one */
+   (/__set=PLAYER_CV&&\(PLAYER_CV\[__face\]\|\|PLAYER_CV\.S\)/.test(world) || ((/const __src=__rigYou\|\|PLAYER_CV;/.test(world) || /const __src=__rigYou\|\|\(FINAL_ONLY\?null:PLAYER_CV\);/.test(world) || /const __src=__rigYou\|\|\(FINAL_ONLY\|\|!window\.__RIG_CAST_OFF\?null:PLAYER_CV\);/.test(world))   /* ASSETS ONE 12/13 (rule 634(d)): his old body only behind the before-picture switch, on the alpha too */ && /__set=__src&&\(__src\[__face\]\|\|__src\.S\)/.test(world)))   /* RUN 10/25, rule 174: on the demo his 3D body only, never the old one */
    && /spriteAt\(__spr,(24|32)\)/.test(world)   /* a FIXED rung, never TW: 24 drew the 56 body raw; since 10/4 (CAST_PX 112) 32 is the 112 box drawn at half, the same 56 on the glass */);
 ok('A2 *** the bridge hands the player his OWN spec and everybody else a rolled one ***',
    /_who==='you'&&typeof buildSpec==='function'\)\?buildSpec\(\):faceFor\(_who\)/.test(alpha));
@@ -260,6 +260,10 @@ ok('A6 a doused circuit still names its holder (the light went out, the claim di
 
       /* B, RE-AIMED 9/29 (see A1): HIM ON THE GLASS, measured in the box the render says it
          drew him in. A person is many colours; a disc is one or two. */
+      /* RE-AIMED 12/13 (ASSETS ONE, rule 634(d), screen law 15: nothing stands in while the real art loads): on the alpha a NEW GAME
+         holds his 3-D sheet behind the first town, and this leg used to measure his OLD baked 2-D body standing in for him in that
+         moment (how 'rig'); he now waits invisible and appears once as himself, so he is measured once his own sheet is drawn */
+      await fr.waitForFunction(() => { try { MODE = 'city'; render(); } catch (e) {} return !!(window.MAP_DREW && MAP_DREW.you && /^rig/.test(MAP_DREW.you.how || '')); }, null, { timeout: 90000, polling: 1500 }).catch(() => null);
       const me = await fr.evaluate(() => {
         MODE = 'city'; if (typeof setZoomAt === 'function') setZoomAt(1); render();
         const y = MAP_DREW && MAP_DREW.you; if (!y) return null;

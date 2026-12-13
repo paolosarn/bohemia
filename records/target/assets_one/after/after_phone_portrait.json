@@ -1,0 +1,362 @@
+{
+ "st": {
+  "best": {
+   "x": 54,
+   "y": 96,
+   "n": 10
+  },
+  "drew": {
+   "out": 87,
+   "places": 46,
+   "drawn": 0,
+   "hid": 76,
+   "fog": 0,
+   "kinds": {},
+   "hunting": 0,
+   "carts": 0,
+   "figures": 0
+  }
+ },
+ "shots": [
+  "records/target/assets_one/after/after_phone_portrait_z0_0_brigands.png",
+  "records/target/assets_one/after/after_phone_portrait_z0_1_brigands.png",
+  "records/target/assets_one/after/after_phone_portrait_z0_2_brigands.png",
+  "records/target/assets_one/after/after_phone_portrait_z0_3_brigands.png",
+  "records/target/assets_one/after/after_phone_portrait_z0_4_brigands.png",
+  "records/target/assets_one/after/after_phone_portrait_z0_5_brigands.png",
+  {
+   "hits": [
+    {
+     "id": "brigands:1/0/1",
+     "kind": "brigands",
+     "fac": "brigands",
+     "box": {
+      "x": 203.50000000000003,
+      "y": 217.9856324768066,
+      "w": 22,
+      "h": 42.565
+     }
+    },
+    {
+     "id": "brigands:1/1/0",
+     "kind": "brigands",
+     "fac": "brigands",
+     "box": {
+      "x": 187.00000000000003,
+      "y": 218.42535349488253,
+      "w": 22,
+      "h": 42.565
+     }
+    },
+    {
+     "id": "brigands:1/2/1",
+     "kind": "brigands",
+     "fac": "brigands",
+     "box": {
+      "x": 172.00000000000003,
+      "y": 211.18499999999995,
+      "w": 22,
+      "h": 42.565
+     }
+    },
+    {
+     "id": "brigands:3/0/1",
+     "kind": "brigands",
+     "fac": "brigands",
+     "box": {
+      "x": 175.00000000000003,
+      "y": 214.18499999999995,
+      "w": 22,
+      "h": 42.565
+     }
+    },
+    {
+     "id": "brigands:3/1/1",
+     "kind": "brigands",
+     "fac": "brigands",
+     "box": {
+      "x": 185.50000000000003,
+      "y": 217.5752170658111,
+      "w": 22,
+      "h": 42.565
+     }
+    },
+    {
+     "id": "brigands:3/2/0",
+     "kind": "brigands",
+     "fac": "brigands",
+     "box": {
+      "x": 215.5,
+      "y": 215.87249999999995,
+      "w": 22,
+      "h": 42.565
+     }
+    },
+    {
+     "id": "brigands:9/2/0",
+     "kind": "brigands",
+     "fac": "brigands",
+     "box": {
+      "x": 176.50000000000003,
+      "y": 208.671317962408,
+      "w": 22,
+      "h": 42.565
+     }
+    },
+    {
+     "id": "kids:2/1/0",
+     "kind": "kids",
+     "fac": "kids",
+     "box": {
+      "x": 188.50000000000003,
+      "y": 202.37249999999995,
+      "w": 22,
+      "h": 42.565
+     }
+    },
+    {
+     "id": "keepers:0/1/0",
+     "kind": "keepers",
+     "fac": "keepers",
+     "box": {
+      "x": 203.50000000000003,
+      "y": 224.41873639583582,
+      "w": 22,
+      "h": 42.565
+     }
+    },
+    {
+     "id": "beasts:7/0/1",
+     "kind": "beasts",
+     "fac": "horses",
+     "box": {
+      "x": 196.00000000000003,
+      "y": 231.11321559906,
+      "w": 22,
+      "h": 31.840000000000003
+     }
+    },
+    {
+     "id": "beasts:7/1/0",
+     "kind": "beasts",
+     "fac": "horses",
+     "box": {
+      "x": 202.00000000000003,
+      "y": 239.90999999999994,
+      "w": 22,
+      "h": 31.840000000000003
+     }
+    }
+   ],
+   "drew": {
+    "out": 87,
+    "places": 46,
+    "drawn": 11,
+    "hid": 76,
+    "fog": 0,
+    "kinds": {
+     "brigands": 7,
+     "kids": 1,
+     "keepers": 1,
+     "beasts": 2
+    },
+    "hunting": 0,
+    "carts": 0,
+    "figures": 29
+   },
+   "err": null,
+   "looks": [
+    "enemy_runner_2:2",
+    "enemy_runner_0:2",
+    "enemy_runner_1:2",
+    "enemy_keeper_thrall_1:2",
+    "enemy_keeper_thrall_2:2"
+   ]
+  },
+  "records/target/assets_one/after/after_phone_portrait_z1_0_brigands.png",
+  "records/target/assets_one/after/after_phone_portrait_z1_1_brigands.png",
+  "records/target/assets_one/after/after_phone_portrait_z1_2_brigands.png",
+  "records/target/assets_one/after/after_phone_portrait_z1_3_brigands.png",
+  "records/target/assets_one/after/after_phone_portrait_z1_4_brigands.png",
+  "records/target/assets_one/after/after_phone_portrait_z1_5_brigands.png",
+  {
+   "hits": [
+    {
+     "id": "brigands:1/0/1",
+     "kind": "brigands",
+     "fac": "brigands",
+     "box": {
+      "x": 292.0000000000002,
+      "y": 196.00379486083932,
+      "w": 39.99999999999997,
+      "h": 64.29999999999995
+     }
+    },
+    {
+     "id": "brigands:1/1/0",
+     "kind": "brigands",
+     "fac": "brigands",
+     "box": {
+      "x": 193.00000000000028,
+      "y": 198.64212096929498,
+      "w": 39.99999999999997,
+      "h": 64.29999999999995
+     }
+    },
+    {
+     "id": "brigands:1/2/1",
+     "kind": "brigands",
+     "fac": "brigands",
+     "box": {
+      "x": 103.00000000000036,
+      "y": 155.1999999999996,
+      "w": 39.99999999999997,
+      "h": 64.29999999999995
+     }
+    },
+    {
+     "id": "brigands:3/0/1",
+     "kind": "brigands",
+     "fac": "brigands",
+     "box": {
+      "x": 121.00000000000036,
+      "y": 173.1999999999996,
+      "w": 39.99999999999997,
+      "h": 64.29999999999995
+     }
+    },
+    {
+     "id": "brigands:3/1/1",
+     "kind": "brigands",
+     "fac": "brigands",
+     "box": {
+      "x": 184.00000000000028,
+      "y": 193.54130239486642,
+      "w": 39.99999999999997,
+      "h": 64.29999999999995
+     }
+    },
+    {
+     "id": "brigands:3/2/0",
+     "kind": "brigands",
+     "fac": "brigands",
+     "box": {
+      "x": 364.0000000000001,
+      "y": 183.32499999999948,
+      "w": 39.99999999999997,
+      "h": 64.29999999999995
+     }
+    },
+    {
+     "id": "brigands:9/2/0",
+     "kind": "brigands",
+     "fac": "brigands",
+     "box": {
+      "x": 130.00000000000034,
+      "y": 140.11790777444799,
+      "w": 39.99999999999997,
+      "h": 64.29999999999995
+     }
+    },
+    {
+     "id": "kids:2/1/0",
+     "kind": "kids",
+     "fac": "kids",
+     "box": {
+      "x": 202.00000000000028,
+      "y": 102.32499999999959,
+      "w": 39.99999999999997,
+      "h": 64.29999999999995
+     }
+    },
+    {
+     "id": "keepers:0/1/0",
+     "kind": "keepers",
+     "fac": "keepers",
+     "box": {
+      "x": 292.0000000000002,
+      "y": 234.60241837501474,
+      "w": 39.99999999999997,
+      "h": 64.29999999999995
+     }
+    },
+    {
+     "id": "beasts:7/0/1",
+     "kind": "beasts",
+     "fac": "horses",
+     "box": {
+      "x": 247.00000000000023,
+      "y": 229.9192935943598,
+      "w": 39.99999999999997,
+      "h": 44.79999999999998
+     }
+    },
+    {
+     "id": "beasts:7/1/0",
+     "kind": "beasts",
+     "fac": "horses",
+     "box": {
+      "x": 283.0000000000002,
+      "y": 282.6999999999995,
+      "w": 39.99999999999997,
+      "h": 44.799999999999955
+     }
+    }
+   ],
+   "drew": {
+    "out": 87,
+    "places": 12,
+    "drawn": 11,
+    "hid": 76,
+    "fog": 0,
+    "kinds": {
+     "brigands": 7,
+     "kids": 1,
+     "keepers": 1,
+     "beasts": 2
+    },
+    "hunting": 0,
+    "carts": 0,
+    "figures": 29
+   },
+   "err": null,
+   "looks": [
+    "enemy_runner_2:2",
+    "enemy_runner_0:2",
+    "enemy_runner_1:2",
+    "enemy_keeper_thrall_1:2",
+    "enemy_keeper_thrall_2:2"
+   ]
+  }
+ ],
+ "who": {
+  "kinds": {
+   "beasts": 28,
+   "brigands": 21,
+   "water": 10,
+   "kids": 11,
+   "heavies": 4,
+   "keepers": 4,
+   "machines": 5,
+   "old_order": 2,
+   "flock": 2
+  },
+  "people": {
+   "RIG_PEOPLE": 2,
+   "RIG_CAST": 2,
+   "mix": [
+    "town:2",
+    "town_2:2",
+    "town_3:2",
+    "town_4:2",
+    "town_5:2",
+    "anarchists:2",
+    "cartel:2",
+    "colorful:2",
+    "remnants:2",
+    "homeless:2"
+   ]
+  }
+ },
+ "errs": []
+}

@@ -168,7 +168,10 @@ const WALK = (fr, o) => fr.evaluate((o) => {
     /* W2: stand on the busiest open block, draw, read what the frame drew */
     const CLEAR = () => fr.evaluate(() => { try { loopClose(); } catch (e) {} try { LOOP.fighting = null; } catch (e) {} try { CITY_CONTACT_POSTED = false; } catch (e) {} try { if (MEET.up) { MEET.up.el.remove(); MEET.up = null; } } catch (e) {} try { travelStop(); } catch (e) {} });
     await CLEAR();
-    const w2 = await fr.evaluate(() => {
+    /* RE-AIMED 12/13 (ASSETS ONE, rule 634(d), screen law 15): a band now waits, invisible, until all its men are in and appears once as
+       itself (never the 10/19 test men that were always loaded first); so he stands on the block, the frame asks for their men, and
+       the leg reads the frame once they have landed (the same block: no clock moves in between) */
+    const W2F = () => fr.evaluate(() => {
       var L = BohemiaWild.list(), N = om.n, best = null, kx = city.x, ky = city.y;
       for (var y = -24; y < N + 24; y += 2) for (var x = -24; x < N + 24; x += 2) { if (!cityWalkable(x, y)) continue; var inV = x >= 0 && y >= 0 && x < N && y < N; if (inV && !sightAtOpen(x, y)) continue;
         city.x = x; city.y = y; var n = 0; L.forEach(function (b) { if (BohemiaWild.heSees(b) && !(b.at.x === b.home.x && b.at.y === b.home.y)) n++; }); if (!best || n > best.n) best = { x: x, y: y, n: n }; }
@@ -178,6 +181,9 @@ const WALK = (fr, o) => fr.evaluate((o) => {
       var bad = liv.at.filter(function (a) { return !mapSees(a[0], a[1]); }).length;
       return { at: best, drew: dr, shown: liv.shown, hid: liv.hid, bad: bad, hits: BohemiaWild.hits.length, calls: calls, err: BohemiaWild.err };
     });
+    await W2F();
+    await fr.waitForFunction(() => { try { render(); } catch (e) {} return BohemiaWild.hits.length >= 2; }, null, { timeout: 45000, polling: 1000 }).catch(() => null);
+    const w2 = await W2F();
     ok('W2 ONLY IN HIS SIGHT: at the busiest open block ' + JSON.stringify(w2.at) + ' the frame drew ' + w2.shown + ' bands, every one in his sight (' + w2.bad + ' outside), and kept ' + w2.hid + ' out of it; ' + w2.hits + ' to tap',
        w2.calls >= 1 && w2.shown >= 2 && w2.bad === 0 && w2.hid > 0 && w2.hits >= 2 && w2.hits <= w2.shown, 'drawn ' + w2.calls + ' times; a band whose picture is still loading is in sight and not yet a mark' + (w2.err ? ', ' + w2.err : ''));
     /* W3: a tap reads it, a second goes after it; beside it, the card and the fight */

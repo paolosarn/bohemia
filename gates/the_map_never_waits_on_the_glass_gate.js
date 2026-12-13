@@ -46,7 +46,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await sleep(3000);
 
     /* W1 */
-    const W1 = await fr.evaluate(() => { const one = () => { const S = RIG_CAST && RIG_CAST.sets, k = S && Object.keys(S)[0], f = k && (S[k].S || S[k][Object.keys(S[k])[0]]); const fr0 = f && (f.idle || (f.walk && f.walk[0]));
+    const W1 = await fr.evaluate(() => { const one = () => { /* RE-AIMED 12/13 (ASSETS ONE, rule 634(d)): a man the map really draws (his own sheet or a rolled one); BOHEMIA_RIG_CAST is no longer fetched */ const S0 = [window.RIG_YOU].concat(Object.keys(RIG_MIX.sheets).map(function (n) { return RIG_MIX.sheets[n]; })).filter(function (x) { return x && x.sets && Object.keys(x.sets).some(function (k) { return x.sets[k]; }); })[0]; const S = S0 && S0.sets, k = S && Object.keys(S).filter(function (kk) { return S[kk]; })[0], f = k && (S[k].S || S[k][Object.keys(S[k])[0]]); const fr0 = f && (f.idle || (f.walk && f.walk[0]));
         if (!fr0) return null; RIG_LRU.clear(); SPRITE_AT_LRU.clear(); for (const kk of Object.keys(fr0)) if (/^_k/.test(kk)) delete fr0[kk];
         const rc = rigCanvas(fr0), sp = spriteAt(fr0, 32), a = (c) => { try { return !!c.getContext('2d').getContextAttributes().willReadFrequently; } catch (e) { return null; } };
         return { rig: a(rc), sprite: a(sp), kind: fr0 instanceof RigFrame ? 'a rig frame' : 'a canvas' }; };

@@ -1,3 +1,9 @@
+ASSETS ONE (session_01GKDyuusp3JAKc568R4JSv2): 12/13 LATEST -- block handoffs/ASSETS.md. VAMILY rule 634(d), screen law 15 (Paolo 12/13: 'What's
+up with these old ass ugly assets, bruh? ... I see these guys load in before some of the other shit too'). BUILD 12/13b - NO OLD PEOPLE ON THE
+MAP, BUILT, SEEN IN PICTURES, NOT YET IN HIS HANDS: the wild bands, job crews, hunts and gangless parties wore the 10/19 3-D test men (box head,
+bucket helmet, pith helmet); now every band wears the fight's own looks of its faction and appears once, whole; no old look or COOK mark ever
+stands in while loading; the fight's brigand pools lost the same box head. Gate NO OLD ASSET. Record records/BOHEMIA_ASSETS_ONE_EVERY_OLD_ASSET_12_13_26.md. TAB: MAP.
+
 CITY ONE (session_01GKDyuw1yT3WZ6dQm3oSZJH): 12/12 LATEST -- block handoffs/CITY.md. VAMILY rule 622 (Paolo 12/12: 'the city itself can look
 better, more organized, less AI sloppy... freeways like freeways... tired of the colored outline of the settlements... just run better and look
 better'), BUILT, NOT YET SEEN. BUILD 12/12v THE FREEWAYS ARE FREEWAYS (raised decks, the slot and columns, shadows, the interchange stacked,

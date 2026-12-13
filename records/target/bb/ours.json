@@ -742,7 +742,6 @@
    ],
    "band": {
     "brigand_thug": [
-     "tier_thug",
      "person_homeless_0",
      "person_homeless_1",
      "person_homeless_2",
@@ -811,7 +810,6 @@
      "person_colorful_2"
     ],
     "brigand_poacher": [
-     "tier_poacher",
      "person_volunteers_0",
      "person_volunteers_1",
      "person_volunteers_2",

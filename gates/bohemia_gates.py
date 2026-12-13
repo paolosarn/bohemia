@@ -8637,6 +8637,13 @@ GATES = [
      "or more on 20), planted (the old sight) under half; a tap reads it, a second goes after it, the meeting is the meet card with the "
      "band the map rolled and ENGAGE stands exactly those men; a big band comes for him, a small one keeps clear; a beaten band is gone "
      "and its cart stays on the road, one tap takes its batteries. about 6 min", True),
+    ('NO OLD ASSET', ['node', 'gates/no_old_asset_gate.js'],
+     "ASSETS ONE gate, 12/13, rule 634(d), screen law 15 (Paolo: 'What's up with these old ass ugly assets, bruh? ... I see these guys "
+     "load in before some of the other shit too'): no look in records/target/BOHEMIA_DEAD_ASSETS.json stands in a pool the fight deals, "
+     "in the map's looks (records/target/bb/map_looks.json, current with the fight's data) or quoted in a live file; no draw reads the "
+     "10/19 people sheet or the 10/18 gangs' one look for a person, draws COOK's flat marks, or stands his old body in; on the demo every "
+     "person the map draws over twenty frames on the busiest open block is current (none off the dead sheets) with the wild bands among "
+     "them, and a band whose looks are let go is not drawn at all until they are in, then whole. about 3 min", True),
     ('THE WAITS STAND TOO', ['node', 'gates/the_waits_stand_too_gate.js'],
      "WORLD 21 gate, 12/4, WORLD 20's NEXT: the five other kinds that wait stand it on the map with their own look (the night watch's "
      "small hours the camp's own fire, the ambush's cut the convoy's trucks coming up the road, the stolen thing's tracks the prints read "

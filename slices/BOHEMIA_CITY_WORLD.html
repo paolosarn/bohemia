@@ -26058,7 +26058,7 @@ function streetYouDraw(gx, gy, moving, st, G){
     g.lineWidth = 1.5; g.strokeStyle = 'rgba(232,220,192,' + rp.toFixed(2) + ')'; g.beginPath(); g.ellipse(gx, gy, 26, 9, 0, 0, 7); g.stroke();
     if (!mapPartyShadow(gx, gy)) { g.fillStyle = 'rgba(14,11,8,0.6)'; g.beginPath(); g.ellipse(gx, gy, 11, 4, 0, 0, 7); g.fill(); } }
   try {
-    var rigYou = window.__RIG_CAST_OFF ? null : mapPeopleOf('you', 0), src = rigYou || (FINAL_ONLY ? null : PLAYER_CV);
+    var rigYou = window.__RIG_CAST_OFF ? null : mapPeopleOf('you', 0), src = rigYou || (FINAL_ONLY || !window.__RIG_CAST_OFF ? null : PLAYER_CV);   /* __NO_OLD_ASSET__ (rule 634(d)): on the alpha too his old baked body never stands in */
     var set = src && (src[face] || src.S), spr = set && set.idle;
     if (set && moving && st != null && set.walk && set.walk.length) spr = set.walk[Math.floor(st * set.walk.length) % set.walk.length];
     if (rigYou && !moving && spr) { var iq = mapIdleFrame(rigYou, src[face] ? face : 'S', mapArtBeat(), spr); if (iq) spr = iq; }
@@ -27511,6 +27511,10 @@ window.__mapSheetsLetGo = function(){
   try { all = [RIG_CAST, RIG_PEOPLE, RIG_YOU]; for (var k in RIG_MIX.sheets) all.push(RIG_MIX.sheets[k]); } catch (_e) {}
   all.forEach(function(S){ try { if (S && S.state === 2 && S.img && typeof S.img.close === 'function' && S.__name) {
     var im = S.img; if (RIG_CLOSED) RIG_CLOSED.set(im, S); S.img = null; S.state = 0; S.sets = {}; MAP_SHEETS_HELD.released.push(S); im.close(); n++; } } catch (_e) {} });
+  /* __NO_OLD_ASSET__ (ASSETS ONE 12/13): the fight's own looks the bands wear go too (their small pictures emptied); a band waits,
+     invisible, until they are asked again after the fight, never anybody older in its place */
+  try { Object.keys(MAP_FIGHT_LOOKS.cv).forEach(function(l){ var c = MAP_FIGHT_LOOKS.cv[l]; if (c) { MAP_FIGHT_LOOKS.bytes -= c.width * c.height * 4; c.width = 0; c.height = 0; }
+    delete MAP_FIGHT_LOOKS.cv[l]; delete MAP_FIGHT_LOOKS.sets[l]; MAP_FIGHT_LOOKS.state[l] = 0; MAP_FIGHT_LOOKS.letGo++; n++; }); } catch (_e) {}
   /* THE IDLE SHEETS WERE NOT LET GO (PLUMBER 8, 11/27, taken back the same round): the idle module's release only dropped its own
      references and the sheet's bitmap is held elsewhere too (the map's own MAP_IDLE_CV: a standing man's frame keeps the sheet it was
      cut from), so every fight fetched the sheets again beside the old ones: 71 idle bitmaps (632 MB) alive after six fights.
@@ -27748,13 +27752,13 @@ function mapYouSet(){
   if (ml) { var s1 = rigMixLook(ml); if (s1) { try { MAP_DREW.youLook = ml; } catch (_e) {} return s1; } if (!rigMixLookFailed(ml)) return null; }
   rigSheetLoad(RIG_YOU, 'BOHEMIA_RIG_YOU');
   if (RIG_YOU.state === 2) { var s2 = rigSheetSet(RIG_YOU, 'you'); if (s2) { try { MAP_DREW.youLook = 'you'; } catch (_e) {} return s2; } }
-  if (RIG_YOU.state === 3) { try { MAP_DREW.youLook = 'body'; } catch (_e) {} return rigSheetSet(RIG_PEOPLE, 'body'); }   /* his sheet failed: the old body, never nobody for good */
+  if (RIG_YOU.state === 3) { try { MAP_DREW.youLook = 'failed'; } catch (_e) {} return null; }   /* __NO_OLD_ASSET__ (rule 634(d)): his sheet failed: nobody, never the 10/19 body standing in for him */
   return null;
 }
 try { window.mapYouSet = mapYouSet; window.RIG_YOU = RIG_YOU; } catch (_e) {}
 /* ==== /__YOUR_MAIN_GUY_LEADS_THE_WALK__ ==== */
-var RIG_POOLS = { crowd: ['layered_fall', 'coil_crown', 'temple_taper'], job: ['thug', 'marksman', 'poacher'],
-                  company: ['coil_crown', 'temple_taper'], you: ['body'] };
+/* RIG_POOLS (the 10/19 sheet's pools: the barber's cuts for a crowd and his company, COOK THREE's thug, marksman and poacher for a job)
+   is gone: __NO_OLD_ASSET__ (ASSETS ONE 12/13, rule 634(d)); a crowd is the town's own people, a job the fight's own men (mapPeopleOf) */
 function rigAllReady(){
   rigCastLoad(); rigSheetLoad(RIG_PEOPLE, 'BOHEMIA_RIG_PEOPLE'); rigSheetLoad(RIG_YOU, 'BOHEMIA_RIG_YOU');   /* __YOUR_MAIN_GUY_LEADS_THE_WALK__: his own sheet with the rest */
   return RIG_CAST.state === 2 && RIG_PEOPLE.state === 2 && RIG_YOU.state >= 2 && mapCrewSheetsIn();
@@ -27885,17 +27889,155 @@ function rigMixNum(p, idx){
   for (var c = 0; c < k.length; c++) h = (h * 31 + k.charCodeAt(c)) >>> 0;
   return h % 9973;
 }
-/* one of a pool, by a number; the old cast only when the switch asks for the before picture */
+/* one of a pool, by a number; the old cast only when the switch asks for the before picture.
+   __NO_OLD_ASSET__ (ASSETS ONE 12/13, rule 634(d), screen law 15): no pool is ever BOHEMIA_RIG_PEOPLE's first 3-D tests any more.
+   'job' is the fight's own default men (records/target/bb/map_looks.json, all of them in or nobody); 'crowd' is the town's own rolled
+   people, all its sheets in or nobody (the barber's 10/19 cuts stood in until they landed); 'company' never stands in for his man */
 function mapPeopleOf(pool, i){
   if (window.__RIG_CAST_OFF) return mapCastOf(i);
   if (!rigAllReady()) return null;
-  if (pool === 'crowd') { var mx = rigMixFor('town', 'crowd:' + i, i, i === 0); if (mx) { if (MAP_DREW && MAP_DREW.art) MAP_DREW.art.rigPeople = (MAP_DREW.art.rigPeople | 0) + 1; return mx; } }
-  if (pool === 'you') { var ys = mapYouSet(); if (ys && MAP_DREW && MAP_DREW.art) MAP_DREW.art.rigPeople = (MAP_DREW.art.rigPeople | 0) + 1; return ys; }   /* __YOUR_MAIN_GUY_LEADS_THE_WALK__ */
-  var L = RIG_POOLS[pool] || RIG_POOLS.crowd, key = L[((i % L.length) + L.length) % L.length];
-  var set = rigSheetSet(RIG_PEOPLE, key);
+  var set = null;
+  if (pool === 'crowd') { if (mapPoolIn('town') === true) set = rigMixFor('town', 'crowd:' + i, i, i === 0); }
+  else if (pool === 'you') set = mapYouSet();   /* __YOUR_MAIN_GUY_LEADS_THE_WALK__ */
+  else if (pool === 'job') { var js = mapCrewOf(mapJobLooks(), 'job', 0); if (js && js.length) set = js[((i % js.length) + js.length) % js.length]; }
   if (set && MAP_DREW && MAP_DREW.art) MAP_DREW.art.rigPeople = (MAP_DREW.art.rigPeople | 0) + 1;
   return set;
 }
+/* ==== __NO_OLD_ASSET__ (ASSETS ONE, 12/13/26; VAMILY rule 634(d), his screen law 15) ====
+   PAOLO 12/13, a roaming band on the map drawn with the first 3-D test mannequins pulling a wagon: 'What's up with these old ass ugly
+   assets, bruh? ... go on a hunt for these old ass assets throughout the game too... like when we first started off with the 3D shit,
+   I see these guys load in before some of the other shit too.' MEASURED: every band of men, crew on a job, hunting crew, gang post
+   without a gang and party with no gang was drawn from BOHEMIA_RIG_PEOPLE's thug (the pink box head), marksman (the bucket helmet)
+   and poacher (the pith helmet), COOK THREE's first 3-D tests of 10/19; and every gang's party, gate crowd, post, collector and meet
+   card showed BOHEMIA_RIG_CAST's one look of its gang (10/18) until its own rolled men landed, then turned into somebody else.
+   NOW a person on the map is one of the CURRENT looks the rest of the game draws: the fight's own looks for each faction
+   (records/target/bb/map_looks.json, written from the fight's data by tools/bohemia_assets_one_map_looks.py: person_* are RUN TWO's
+   rolled people off slices/rig_mix, enemy_* and the rest are cut from the fight's own sheet through slices/bohemia_sheets.js, as the
+   robot is), a gang's own rolled men, the town's own people. AND A GROUP APPEARS ONCE, AS ITSELF: nobody is drawn until every one of
+   its men is in (mapCrewOf); a look whose sheet FAILED drops out, it is never replaced by an older one. The dead looks are named in
+   records/target/BOHEMIA_DEAD_ASSETS.json and gates/no_old_asset_gate.js holds every draw to it. ==== */
+var MAP_LOOKS = { state: 0, d: null, cap: 3 };
+try { window.MAP_LOOKS = MAP_LOOKS; } catch (_e) {}
+/* the fight's own default pool, if the data file never comes (the same looks the file lists first; current art, never a stand-in) */
+var MAP_LOOKS_DEFAULT = ['person_remnants_0', 'person_remnants_1', 'person_remnants_2', 'person_network_0', 'person_network_1', 'person_network_2'];
+function mapLooksData(){
+  if (!MAP_LOOKS.state) {
+    MAP_LOOKS.state = 1;
+    try { fetch('../records/target/bb/map_looks.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+        if (j && Array.isArray(j.job)) { MAP_LOOKS.d = j; MAP_LOOKS.cap = (j.on_the_map | 0) || MAP_LOOKS.cap; MAP_LOOKS.state = 2; try { render(); } catch (_e) {} } else MAP_LOOKS.state = 3; })
+      .catch(function(){ MAP_LOOKS.state = 3; }); } catch (_e) { MAP_LOOKS.state = 3; }
+  }
+  return MAP_LOOKS.state === 2 ? MAP_LOOKS.d : null;
+}
+function mapJobLooks(){ var d = mapLooksData(); if (d) return d.job; return MAP_LOOKS.state === 3 ? MAP_LOOKS_DEFAULT : null; }
+/* a band faction's looks on the map: the first few the fight deals it (the cap keeps a phone from decoding every sheet of a faction) */
+function mapBandLooks(fac){
+  var d = mapLooksData(); if (!d) return MAP_LOOKS.state === 3 ? MAP_LOOKS_DEFAULT : null;
+  var L = (fac && d.by_faction && d.by_faction[String(fac).toLowerCase()]) || d.job;
+  return L.slice(0, Math.max(1, MAP_LOOKS.cap));
+}
+function mapLooksOf(key){ var d = mapLooksData(); return d && d[key] ? d[key].slice(0, Math.max(1, MAP_LOOKS.cap)) : null; }
+/* a gang's own rolled people (slices/rig_mix/<gang>): null when the group has no sheets of its own, false while any is on its way, true
+   when every one of its sheets is in (a sheet that failed counts as in; nobody is drawn from it) */
+function mapPoolIn(group){
+  if (!group || !rigMixIndex()) return group ? false : null;
+  var names = RIG_MIX.index.pools[String(group).toLowerCase()]; if (!names || !names.length) return null;
+  var all = true, any = false;
+  for (var i = 0; i < names.length; i++) {
+    var S = RIG_MIX.sheets[names[i]] || (RIG_MIX.sheets[names[i]] = { state: 0, meta: null, img: null, sets: {}, drew: 0 });
+    rigSheetLoad(S, 'rig_mix/' + names[i]);
+    if (S.state === 2) any = true; else if (S.state !== 3) all = false;
+  }
+  return all && any;
+}
+try { window.mapPoolIn = mapPoolIn; } catch (_e) {}
+/* one of the fight's own looks, cut into the map's person frame (112 wide, the feet at 93 in 100) the way the robot is: only his stand and
+   his walk, eight turns, copied off the sheet (its atlas when fresh, through the one reader) into a small picture of their own, and the
+   sheet let go at once (a fight sheet is decoded 18 MB whole, 4.6 MB as its atlas; these 56 cells are a fraction of it) */
+var MAP_FIGHT_LOOKS = { ix: null, ixState: 0, sets: {}, state: {}, cv: {}, bytes: 0, letGo: 0 };
+try { window.MAP_FIGHT_LOOKS = MAP_FIGHT_LOOKS; } catch (_e) {}
+function mapFightIndex(){
+  if (!MAP_FIGHT_LOOKS.ixState) {
+    MAP_FIGHT_LOOKS.ixState = 1;
+    try { fetch('fight_rig/fight_rig.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+        if (j && j.looks) { MAP_FIGHT_LOOKS.ix = j; MAP_FIGHT_LOOKS.ixState = 2; try { render(); } catch (_e) {} } else MAP_FIGHT_LOOKS.ixState = 3; })
+      .catch(function(){ MAP_FIGHT_LOOKS.ixState = 3; }); } catch (_e) { MAP_FIGHT_LOOKS.ixState = 3; }
+  }
+  return MAP_FIGHT_LOOKS.ixState === 2 ? MAP_FIGHT_LOOKS.ix : null;
+}
+function mapFightLookSet(look){
+  var st = MAP_FIGHT_LOOKS.state[look];
+  if (st === 2) return MAP_FIGHT_LOOKS.sets[look];
+  if (st) return null;
+  if (MAP_SHEETS_HELD.on) return null;   /* __THE_MAP_LETS_ITS_SHEETS_GO_UNDER_THE_FIGHT__ */
+  var ix = mapFightIndex(); if (!ix) { if (MAP_FIGHT_LOOKS.ixState === 3) MAP_FIGHT_LOOKS.state[look] = 3; return null; }
+  var L = ix.looks[look], SH = window.BohemiaSheets;
+  if (!L || !SH) { MAP_FIGHT_LOOKS.state[look] = 3; return null; }
+  MAP_FIGHT_LOOKS.state[look] = 1;
+  var clips = ix.clips || {}, cols = [(clips.stand || [0])[0]].concat(clips.walk || [1, 2, 3, 4, 5, 6]), dirs = ix.dirs || ['S', 'SE', 'E', 'NE', 'N', 'NW', 'W', 'SW'];
+  SH.load('fight_rig/' + L.file).then(function(img){
+    if (!img) { MAP_FIGHT_LOOKS.state[look] = 3; try { render(); } catch (_e) {} return; }   /* its sheet never came: it drops out, nobody stands in */
+    try {
+      var w = L.w, h = L.h, fx = L.foot[0], fy = L.foot[1], H = 130;
+      while (Math.round(H * 0.93) < fy) H++;
+      /* each cell's box: the atlas's own trim when it is the atlas, else the whole cell */
+      var packed = SH.isPacked(img), boxes = [], pw = 0, ph = 0, rowH = 0, x = 0, y = 0, MAXW = 1024;
+      dirs.forEach(function(d, row){ cols.forEach(function(col){
+        var bx = 0, by = 0, bw = w, bh = h;
+        if (packed) { var t = (row * img.cols + col) * 6; bx = img.t[t + 2]; by = img.t[t + 3]; bw = Math.max(1, img.t[t + 4]); bh = Math.max(1, img.t[t + 5]); }
+        if (x + bw + 2 > MAXW) { x = 0; y += rowH + 2; rowH = 0; }
+        boxes.push({ d: d, row: row, col: col, bx: bx, by: by, bw: bw, bh: bh, cx: x, cy: y });
+        x += bw + 2; rowH = Math.max(rowH, bh); pw = Math.max(pw, x); ph = Math.max(ph, y + rowH);
+      }); });
+      var cv = document.createElement('canvas'); cv.width = Math.max(1, pw); cv.height = Math.max(1, ph);
+      var cx = cv.getContext('2d'); cx.imageSmoothingEnabled = false;
+      boxes.forEach(function(B){ SH.draw(cx, img, B.col * w + B.bx, B.row * h + B.by, B.bw, B.bh, B.cx, B.cy, B.bw, B.bh); });
+      var set = {};
+      boxes.forEach(function(B){
+        var fr = rigFrame(cv, B.cx, B.cy, B.bw, B.bh, 56 - fx + B.bx, Math.round(H * 0.93) - fy + B.by, 112, H);
+        var f = set[B.d] || (set[B.d] = { idle: null, walk: [] });
+        if (B.col === cols[0]) f.idle = fr; else f.walk.push(fr);
+      });
+      MAP_FIGHT_LOOKS.sets[look] = set; MAP_FIGHT_LOOKS.cv[look] = cv; MAP_FIGHT_LOOKS.state[look] = 2; MAP_FIGHT_LOOKS.bytes += cv.width * cv.height * 4;
+    } catch (e) { MAP_FIGHT_LOOKS.state[look] = 3; MAP_FIGHT_LOOKS.err = String(e && e.message || e); }
+    try { SH.release(img); } catch (_e) {}
+    try { render(); } catch (_e) {}
+  }, function(){ MAP_FIGHT_LOOKS.state[look] = 3; });
+  return null;
+}
+/* any current look by its fight name: a rolled person off his map sheet, the robot, or the fight's own sheet */
+function mapLookSet(look){
+  if (!look) return null;
+  if (/^person_/.test(look)) return rigMixLook(look);
+  if (look === 'robot') return typeof mapRobotSet === 'function' ? mapRobotSet() : null;
+  return mapFightLookSet(look);
+}
+function mapLookFailed(look){
+  if (/^person_/.test(look)) return rigMixLookFailed(look);
+  if (look === 'robot') return !!(window.MAP_ROBOT && MAP_ROBOT.state === 3);
+  return MAP_FIGHT_LOOKS.state[look] === 3;
+}
+/* THE GROUP APPEARS ONCE: n men from a list of looks (n 0: every look of it), the first picked by the group's own key so two bands of
+   one faction are not one band twice; null while any of them is on its way (nobody is drawn, never a stand-in); a look whose sheet
+   failed is dropped, never replaced by an older one. His company's own looks stand in no band while the list has others. */
+function mapCrewOf(list, key, n){
+  if (!list) return null;
+  var live = [], waiting = false;
+  for (var i = 0; i < list.length; i++) if (!mapLookFailed(list[i])) live.push(list[i]);
+  if (live.length > 1 && RIG_MIX.index) { var notMine = live.filter(function(l){ return !mixMine(l); }); if (notMine.length) live = notMine; }
+  if (!live.length) return [];
+  var want = n > 0 ? n : live.length, h = 0, k = String(key || '');
+  for (var c = 0; c < k.length; c++) h = (h * 31 + k.charCodeAt(c)) >>> 0;
+  var out = [];
+  for (var j = 0; j < want; j++) {
+    var set = mapLookSet(live[(h + j) % live.length]);
+    if (set) out.push(set); else waiting = true;
+  }
+  if (waiting) return null;
+  return out;
+}
+try { window.mapCrewOf = mapCrewOf; window.mapBandLooks = mapBandLooks; window.mapLooksOf = mapLooksOf; window.mapLookSet = mapLookSet; } catch (_e) {}
+/* ==== /__NO_OLD_ASSET__ ==== */
 /* ==== __THE_ROBOTS_ON_THE_MAP__ (ROBOT [the robots fight], ask 277, Paolo 11/2: 'you made a robot and you didn't even implement it,
    where did that robot go'). A party the road rolled as THE MECHANIC's crew (ours.road_factions 'machines': his robots and him)
    walks the map as that crew: his robot in front, DIRECTION's master-rig robot from the fight's own sheet (slices/fight_rig/robot.webp
@@ -27937,7 +28079,10 @@ function mapRobotSet(){
 }
 function mapRobotPartyDraw(p, idx, sx, footY, beat, walkPh){
   var kq = MAP_PEOPLE_K, fq = mapPartyFace(p), fac = p && p.from && p.from.faction, pn = rigMixNum(p, idx), man = null;
-  try { man = rigMixFor(fac, 'party:' + pn + ':1', pn * 2 + 1) || rigSetOf(fac) || mapPeopleOf('job', pn); } catch (_e) { man = null; }
+  try { var __gin = mapPoolIn(fac);   /* __NO_OLD_ASSET__: his gang's own rolled man, or the fight's own Mechanic; nobody until he is in */
+    if (__gin === false) return false;
+    if (__gin) man = rigMixFor(fac, 'party:' + pn + ':1', pn * 2 + 1);
+    else { var __mc = mapCrewOf(mapLooksOf('mechanic') || mapJobLooks(), 'mech:' + pn, 1); if (!__mc) return false; man = __mc[0] || null; } } catch (_e) { man = null; }
   if (man) mapPersonDraw(man, fq, beat + 1, sx + 7 * kq, footY - 2 * kq, walkPh == null ? null : walkPh + 0.5);   /* THE MECHANIC, behind */   /* sight: a helper: its caller asks (rule 536(f)) */
   var lq = mapPersonDraw(MAP_ROBOT.set, fq, beat, sx - 3 * kq, footY + kq, walkPh);   /* his robot, in front */   /* sight: a helper: its caller asks (rule 536(f)) */
   mapFlagDraw(sx - 11 * kq, footY + kq, (lq ? lq.h : 30 * kq) + 8 * kq, mapFactionColour(fac), beat, true);
@@ -27945,20 +28090,25 @@ function mapRobotPartyDraw(p, idx, sx, footY, beat, walkPh){
   return true;
 }
 /* ==== /__THE_ROBOTS_ON_THE_MAP__ ==== */
+/* __NO_OLD_ASSET__ (ASSETS ONE 12/13): true when its men stood on the glass, false when nothing was drawn (its men on their way): the
+   party pass takes a tap only for a party he can see */
 function mapPartyDraw(p, idx, sx, footY, beat, walkPh){
-  if (rigWaiting()) return true;   /* __THE_MAP_IS_ALL_RIG__: nobody until the 3D people are in */
-  if (!mapPeopleOf('job', 0)) return FINAL_ONLY;   /* __ONLY_THE_FINAL_LOOK__: on the demo a failed sheet is nobody, never COOK's old flat mark */
+  if (rigWaiting()) return false;   /* __THE_MAP_IS_ALL_RIG__: nobody until the 3D people are in */
+  if (!mapPeopleOf('job', 0)) return false;   /* __ONLY_THE_FINAL_LOOK__ + __NO_OLD_ASSET__ (rule 634(d)): on the demo AND the alpha a sheet on its way or failed is nobody, never COOK's old flat mark */
   if (p && MAP_PARTY_CREW[String(p.id)] === 'machines' && mapRobotSet()) return mapRobotPartyDraw(p, idx, sx, footY, beat, walkPh);   /* __THE_ROBOTS_ON_THE_MAP__ */
   var fac = p && p.from && p.from.faction;
-  var rig = null; try { rig = rigSetOf(fac); } catch (_e) { rig = null; }
+  var rig = null; try { rig = mapPoolIn(fac); } catch (_e) { rig = null; }   /* __NO_OLD_ASSET__: the gang's own rolled men (slices/rig_mix), never BOHEMIA_RIG_CAST's one look standing in */
+  if (rig === false) return false;   /* its men's sheet is on its way: nobody yet, then the men themselves, once */
   if (rig) {   /* __THE_GANGS_WEAR_THE_RIG__ */
     var kq = MAP_PEOPLE_K, fq = mapPartyFace(p);
     /* __NO_TWO_ALIKE__: the party's two men are two of the gang, never one man twice */
     var pn = rigMixNum(p, idx);   /* his number is the party's own, so a party keeps its two men as the list reorders */
+    var __m1 = rigMixFor(fac, 'party:' + pn + ':1', pn * 2 + 1), __m0 = rigMixFor(fac, 'party:' + pn + ':0', pn * 2);
+    if (!__m1 || !__m0) return false;
     var __wg = typeof mapWagonOf === 'function' ? mapWagonOf(p, pn) : null;   /* slices/bohemia_map_work.js: a caravan's lead pulls its wagon, full out, empty home */
-    mapPersonDraw(rigMixFor(fac, 'party:' + pn + ':1', pn * 2 + 1) || rig, fq, beat + 1, sx + 7 * kq, footY - 2 * kq, walkPh == null ? null : walkPh + 0.5);   /* sight: a helper: its caller asks (rule 536(f)) */
+    mapPersonDraw(__m1, fq, beat + 1, sx + 7 * kq, footY - 2 * kq, walkPh == null ? null : walkPh + 0.5);   /* sight: a helper: its caller asks (rule 536(f)) */
     if (__wg) mapWagonPart(__wg, fq, sx - 3 * kq, footY + kq, 'back');
-    var lq = mapPersonDraw(rigMixFor(fac, 'party:' + pn + ':0', pn * 2) || rig, fq, beat, sx - 3 * kq, footY + kq, walkPh);   /* sight: a helper: its caller asks (rule 536(f)) */
+    var lq = mapPersonDraw(__m0, fq, beat, sx - 3 * kq, footY + kq, walkPh);   /* sight: a helper: its caller asks (rule 536(f)) */
     if (__wg) mapWagonPart(__wg, fq, sx - 3 * kq, footY + kq, 'front');
     mapFlagDraw(sx - 11 * kq, footY + kq, (lq ? lq.h : 30 * kq) + 8 * kq, mapFactionColour(fac), beat, true);
     if (MAP_DREW && MAP_DREW.art) { MAP_DREW.art.partyPeople += 2; MAP_DREW.art.rigPeople = (MAP_DREW.art.rigPeople | 0) + 2; }
@@ -28160,7 +28310,7 @@ function mapCompanyMan(k){
   if (!L[k]) return null;                   /* fewer men than places beside him: nobody there */
   var set = rigMixLook(L[k]);
   if (set) { try { (MAP_DREW.crewLooks = MAP_DREW.crewLooks || [])[k] = L[k]; } catch (_e) {} return set; }
-  return rigMixLookFailed(L[k]) ? mapPeopleOf('company', k) : null;   /* the barber's man only if his own sheet never comes */
+  return null;   /* __NO_OLD_ASSET__ (rule 634(d)): his own sheet or nobody; the barber's 10/19 man never stands in for him */
 }
 /* and they stand at HIS size (rule 102(a): 'the only thing that should [scale] is you and your team'): a head under his, never
    shrinking with the zoom; they were two thirds of him and shrank again pulled out, so three men read as one man and two kids */
@@ -31900,7 +32050,7 @@ function lookRender(){
   }
   /* HIM, at his own size: the 112 box (rule 21), feet on the middle of his block */
   var you = null;
-  try { var YOU = (!window.__RIG_CAST_OFF && mapPeopleOf('you', 0)) || (FINAL_ONLY ? null : PLAYER_CV);   /* __ONLY_THE_FINAL_LOOK__ */   /* __THE_MAP_IS_ALL_RIG__: his 3D body here too */
+  try { var YOU = (!window.__RIG_CAST_OFF && mapPeopleOf('you', 0)) || (FINAL_ONLY || !window.__RIG_CAST_OFF ? null : PLAYER_CV);   /* __ONLY_THE_FINAL_LOOK__ + __NO_OLD_ASSET__: never his old body standing in, on the alpha either */   /* __THE_MAP_IS_ALL_RIG__: his 3D body here too */
     var set = YOU && (YOU.S || YOU[Object.keys(YOU)[0]]), spr = set && set.idle;
     if (spr && YOU !== PLAYER_CV) { var __q = mapIdleFrame(YOU, YOU.S ? 'S' : Object.keys(YOU)[0], mapArtBeat(), spr); if (__q) spr = __q; }   /* __EVERYBODY_IDLES__: he stands alive (ANIMATION) */
     if (spr) { var b = spriteAt(spr, 32), bw = 112, bh = b.height * (112 / b.width), fx = W / 2 + dxp, fy = H / 2 + dyp;
@@ -32505,12 +32655,9 @@ function renderCity(){
            shuffle one body a beat, planted on a dark footprint so they hold on lit blocks
            and on dark desert alike. Each crowd is on its own beat so thirteen of them do
            not shuffle in step. */
-        /* __THE_ICONS_ARE_THE_GAME'S_OWN_ART__: three of the cast; COOK's mask until they arrive */
-        if (!mapCrowdDraw(__c.sx, __my + 2, __px, __py, mapArtBeat())) {
-          g.fillStyle = 'rgba(14,11,8,0.55)';
-          g.beginPath(); g.ellipse(__c.sx, __my + 1, 14, 4, 0, 0, 7); g.fill();
-          mapArtDraw(MAP_ART.sh.CROWD, mapArtBeat() + __px * 3 + __py, MAP_ART.pal.w, __c.sx, __my + 2);   /* sight: asked above, mapShows('crowd') (rule 536(f)) */
-        }
+        /* __THE_ICONS_ARE_THE_GAME'S_OWN_ART__: three of the cast. __NO_OLD_ASSET__ (ASSETS ONE 12/13, rule 634(d), screen law 15): COOK's
+           flat CROWD mask stood in until they arrived; now nobody until the town's own people are in */
+        mapCrowdDraw(__c.sx, __my + 2, __px, __py, mapArtBeat());
         try { MAP_DREW.crowds++; } catch (_e) {}
         __drew++;
       }
@@ -32598,11 +32745,7 @@ function renderCity(){
         g.globalAlpha = 1;
         /* __THE_ICONS_ARE_THE_GAME'S_OWN_ART__: the tier's own building, flag up; COOK's mark if it is not loaded */
         var __ps = mapBaseDraw(__tier, __n, __p.sx, __cy + 6, __is, mapArtBeat());
-        if (!__ps) {
-          g.fillStyle = __is ? 'rgba(232,220,192,0.35)' : 'rgba(14,11,8,0.55)';
-          g.beginPath(); g.ellipse(__p.sx, __cy + 1, 16, 5, 0, 0, 7); g.fill();
-          __ps = mapArtDraw(__mk, mapArtBeat() + (__p.sx | 0), null, __p.sx, __cy + 2);   /* sight: a town's mark: a place, not people (rule 536(f)) */
-        }
+        if (!__ps) __ps = { width: 32, height: 30, waiting: 1 };   /* __NO_OLD_ASSET__ (rule 634(d)): COOK's flat mark stood in until the town's picture was in; now nothing is drawn, the name keeps its place */
         /* __THE_LIVING_MAP__ gate crowd (LIFE+CITY 10/9) */
         /* THE CROWD AT THE GATE: the tier's ordinary business, swelled on market day and thinned by a
            raid or a sickness, by the same multiplier that fills the stalls; standing in front of the
@@ -32612,11 +32755,11 @@ function renderCity(){
           if (__gc && __gc.count > 0 && mapPeopleOf('crowd', 0) && mapShows('gate_crowd', __b.x, __b.y, mapSeesTown(__n, __b.x | 0, __b.y | 0))) {   /* WORLD 28 12/6 (rule 536(f)): the town is a place, seen once found; the people at its gate are people, seen only in sight */
             var __gh = mapHash(String(__n).length * 17, (__b.x | 0) * 31 + (__b.y | 0));
             var __gsp = 6 * MAP_PEOPLE_K, __faces = ['S', 'SE', 'SW'];
-            var __gang = rigSetOf(__n);   /* __THE_MAP_IS_ALL_RIG__: the place's own people wear its gang, between plain folk */
-            for (var __gi = 0; __gi < __gc.count; __gi++) {
+            var __gang = mapPoolIn(__n);   /* __THE_MAP_IS_ALL_RIG__: the place's own people wear its gang, between plain folk; __NO_OLD_ASSET__: its own rolled men, nobody until they are in */
+            for (var __gi = 0; __gang !== false && __gi < __gc.count; __gi++) {
               var __gx = __p.sx + (__gi - (__gc.count - 1) / 2) * __gsp;
               var __gy = __cy + 6 + (5 + (__gi % 2) * 3) * MAP_PEOPLE_K + (__ps.gateDy || 0);   /* __THE_TOWN_IS_PAINTED_IN__: at the gate */
-              var __who = window.__RIG_CAST_OFF ? mapCastOf(__gh + __gi * 7) : ((__gang && (__gi % 2 === 0)) ? (rigMixFor(__n, 'gate:' + __gh + ':' + __gi, __gh + __gi) || __gang) : mapPeopleOf('crowd', __gh + __gi));   /* __NO_TWO_ALIKE__ */
+              var __who = window.__RIG_CAST_OFF ? mapCastOf(__gh + __gi * 7) : ((__gang && (__gi % 2 === 0)) ? rigMixFor(__n, 'gate:' + __gh + ':' + __gi, __gh + __gi) : mapPeopleOf('crowd', __gh + __gi));   /* __NO_TWO_ALIKE__ */
               mapPersonDraw(__who, __faces[(__gh + __gi) % 3], mapArtBeat() + __gi, __gx, __gy);
             }
             try { MAP_DREW.gateCrowd = MAP_DREW.gateCrowd || {}; MAP_DREW.gateCrowd[__n] = { count: __gc.count, market: __gc.market, traits: __gc.traits }; } catch (_e5) {}
@@ -32727,14 +32870,12 @@ function renderCity(){
       var __look = mapPartyLook(__q);
       var __qy = __qp.sy + TH / 2 - mapStandLift(__gq.x, __gq.y);   /* __YOU_WALK_BEHIND_IT__: on the berm when on the freeway */
       MAP_DEPTH.ref = mapDepthRef(__gq.x, __gq.y);   /* __YOU_WALK_BEHIND_IT__: this party, in depth with the city */
-      /* __THE_ICONS_ARE_THE_GAME'S_OWN_ART__: two of the cast under their flag; COOK's shape until they arrive */
-      if (!mapPartyDraw(__q, __pi2, __qp.sx, __qy + 2, mapArtBeat() + __pi2, strideOf(__gq))) {
-        g.fillStyle = 'rgba(14,11,8,0.5)';
-        g.beginPath(); g.ellipse(__qp.sx, __qy + 1, 11, 3.5, 0, 0, 7); g.fill();
-        mapArtDraw(__look.mask, mapArtBeat() + __pi2, __look.banner, __qp.sx, __qy + 2);   /* sight: asked above, the party pass (rule 536(f)) */
-      }
+      /* __THE_ICONS_ARE_THE_GAME'S_OWN_ART__: two of the cast under their flag. __NO_OLD_ASSET__ (ASSETS ONE 12/13, rule 634(d)): COOK's
+         flat shape stood in until they arrived; now nobody until they are in (mapPartyDraw draws them whole or not at all) */
+      var __stood = mapPartyDraw(__q, __pi2, __qp.sx, __qy + 2, mapArtBeat() + __pi2, strideOf(__gq));   /* sight: asked above, the party pass (rule 536(f)) */
       MAP_DEPTH.ref = null;
       MAP_DREW.parties++;
+      if (!__stood) continue;   /* __NO_OLD_ASSET__: a party whose men are still on their way is not a tap mark yet */
       /* __LOOK_BEFORE_YOU_FIGHT__ (RUN 10/23): where this party stands on the glass is what a finger is tested against,
          and the one he looked at carries its plate on its flag */
       try { var __kq = MAP_PEOPLE_K, __qid = __q.id != null ? __q.id : ('i' + __pi2);
@@ -32841,7 +32982,7 @@ function renderCity(){
       /* __THE_MAP_IS_ALL_RIG__ (rule 121(e)): HIM as CHARACTER's 3D twin of his own body, the moment the sheets are in;
          his old baked body only for the second before (nobody else is drawn then) or if a sheet failed */
       const __rigYou=window.__RIG_CAST_OFF?null:mapPeopleOf('you',0);
-      const __src=__rigYou||(FINAL_ONLY?null:PLAYER_CV);   /* __ONLY_THE_FINAL_LOOK__ (rule 174): on the demo his old body is never a stand-in */
+      const __src=__rigYou||(FINAL_ONLY||!window.__RIG_CAST_OFF?null:PLAYER_CV);   /* __ONLY_THE_FINAL_LOOK__ (rule 174) + __NO_OLD_ASSET__ (rule 634(d)): his old body is never a stand-in, on the alpha either */
       const __set=__src&&(__src[__face]||__src.S);
       let __spr=__set&&__set.idle;
       /* __THE_PARTIES_WALK__: his stride is his glide's (two steps a cycle), so his feet keep pace with the
@@ -32873,8 +33014,7 @@ function renderCity(){
         if(__how==='rig3d') mapWearOn(__marchWalk||__body, __yx, __yy, __bw/__body.width, mapFaceNow(), (typeof mapMainLook === 'function' && mapMainLook()) || 'you', __march);
         if(__march){ const __fb=spriteAt(__march.front,32); g.drawImage(__fb, __yx, __yy, __bw, __bh); } }, __yx, __yy, __bw, __bh); } finally { MAP_DEPTH.youDrawing=false; }   /* __THE_MAN_BEHIND_IS_CUT_ON_THE_GPU__: he is cut the exact way */   /* __THEY_MEND_ON_THE_MARCH__: his plate found on his walk frame, his arms over it */   /* __YOU_WALK_BEHIND_IT__: the share of him covered; __THE_ARMOUR_HE_WEARS_SHOWS__: his helmet and body armour on him */
     } else {
-      const __s=mapArtDraw(MAP_ART.mk.YOU, __moving?(mapArtBeat()%4):0, null, __gx, __gy);   /* sight: him (rule 536(f)) */
-      __bw=__s.width; __bh=__s.height;
+      __bw=28; __bh=46; __how='waiting';   /* __NO_OLD_ASSET__ (ASSETS ONE 12/13, rule 634(d), screen law 15): COOK's flat YOU mark stood in until his own sheet was in; now he waits, invisible, and appears once, as himself */
     }
     mapCompanyPass(__gx,__gy,__lift,__moving,__G,__companyNear,1);   /* facing away, his company is between him and you */
     if(__companyNear) mapCampDraw(__gx,__gy,__lift,__moving,__G);   /* __THE_STAFF_PUSH_A_CART__: facing away, his camp is nearer you than he is */
@@ -47865,13 +48005,14 @@ function meetMen(msg, n){
   var out = [], fac = msg.faction || (msg.party && msg.party.faction) || null, beasts = false;
   try { beasts = !!(msg.roster && msg.roster.length && msg.roster[0].arch === 'beast'); } catch (_e) {}
   if (beasts) return out;
-  var gang = null; try { gang = fac ? rigSetOf(fac) : null; } catch (_e) { gang = null; }
+  var gang = null; try { gang = fac ? mapPoolIn(fac) : null; } catch (_e) { gang = null; }   /* __NO_OLD_ASSET__ (rule 634(d)): their own men, never the gang's 10/18 one look or the 10/19 thug */
+  var road = null; try { road = (!gang && fac) ? mapCrewOf(mapBandLooks(fac), 'meet:' + fac, Math.min(n, 12)) : null; } catch (_e) { road = null; }   /* a road faction's men in the fight's own looks */
   for (var i = 0; i < Math.min(n, 12); i++) {   /* WORLD (rule 224): every one of them drawn, the count is the men (was six and a number) */
     var set = null;
-    try { set = gang ? (rigMixFor(fac, 'meet:' + i, i) || gang) : mapPeopleOf('job', i); } catch (_e) { set = null; }
+    try { set = gang ? rigMixFor(fac, 'meet:' + i, i) : (road && road.length ? road[i % road.length] : (gang === false ? null : mapPeopleOf('job', i))); } catch (_e) { set = null; }
     if (set) out.push(set);
   }
-  return out;
+  return out.length === Math.min(n, 12) ? out : [];   /* all of them or the eyes in the dark (the card's own 'not in yet'), never half a crew */
 }
 function meetStars(msg, n){
   var m = /^contract:([^:]+)/.exec(String(msg.why || '')), job = null;

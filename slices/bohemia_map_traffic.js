@@ -220,10 +220,13 @@
     /* WORLD 27 12/6 (rule 520(b), slices/bohemia_gang_posts.js): a gang's post hands its faction (L.faction) and its kit (L.kit): its two
        men wear the gang's own clothes (the rig, two of the gang, never one man twice) and its colours stand on a pole beside them
        (mapFlagDraw standing); without a faction they are the job's road crew as before */
-    var rig = null; try { rig = L.faction && typeof rigSetOf === 'function' ? rigSetOf(L.faction) : null; } catch (e) { rig = null; }
-    var drawMen = function () { if (typeof mapPeopleOf !== 'function' || !mapPeopleOf('job', 0)) return;
-      var b0 = rig ? (rigMixFor(L.faction, 'post:' + (n | 0) + ':1', (n | 0) * 2 + 1) || rig) : mapPeopleOf('job', 11 + (n | 0));
-      var a0 = rig ? (rigMixFor(L.faction, 'post:' + (n | 0) + ':0', (n | 0) * 2) || rig) : mapPeopleOf('job', 13 + (n | 0));
+    /* __NO_OLD_ASSET__ (ASSETS ONE 12/13, rule 634(d), screen law 15): the gang's own rolled men (mapPoolIn(L.faction)), never its 10/18
+       one look standing in while they load; nobody until both are in */
+    var rig = null; try { rig = L.faction && typeof mapPoolIn === 'function' ? mapPoolIn(L.faction) : null; } catch (e) { rig = null; }
+    var drawMen = function () { if (typeof mapPeopleOf !== 'function' || rig === false || (!rig && !mapPeopleOf('job', 0))) return;
+      var b0 = rig ? rigMixFor(L.faction, 'post:' + (n | 0) + ':1', (n | 0) * 2 + 1) : mapPeopleOf('job', 11 + (n | 0));
+      var a0 = rig ? rigMixFor(L.faction, 'post:' + (n | 0) + ':0', (n | 0) * 2) : mapPeopleOf('job', 13 + (n | 0));
+      if (!b0 || !a0) return;
       mapPersonDraw(b0, f, bt + 2, s.sx + 8 * kp - dx * 0.3, fy - 3 * kp - dy * 0.3, null);   /* sight: asked at the top of tollDraw (rule 536(f)) */
       var a = mapPersonDraw(a0, f, bt, s.sx - 6 * kp - dx * 0.3, fy - 1 * kp - dy * 0.3, null); if (a) H = a.h; men = 2;   /* sight: asked at the top of tollDraw (rule 536(f)) */
       if (L.faction && typeof mapFlagDraw === 'function') try { mapFlagDraw(s.sx - 14 * kp - dx * 0.3, fy - dy * 0.3, H + 8 * kp, mapFactionColour(L.faction), bt, false); } catch (e) {} };

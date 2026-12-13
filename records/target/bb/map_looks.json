@@ -1,0 +1,121 @@
+{
+ "_about": "ASSETS ONE (12/13/26, VAMILY rule 634(d), screen law 15): who a band, a crew on a job and a party with no gang ARE on the map, in the fight's own current looks (person_* off slices/rig_mix, the rest cut from slices/fight_rig). Written by tools/bohemia_assets_one_map_looks.py from records/target/bb/ours.json (people_looks.band, bestiary.look_pools, enemy_tiers.mix) and records/target/bb/bohemia_enemies.json (mix, rows' looks); no look in records/target/BOHEMIA_DEAD_ASSETS.json is ever listed. Edit the fight's data and run the tool again.",
+ "draft": true,
+ "on_the_map": 3,
+ "on_the_map_why": "how many of a faction's looks the map draws its bands in (the first the fight deals it): each enemy look is its own fight sheet, cut to its stand and walk on the phone, so the cap keeps the map from decoding every sheet of a faction",
+ "job": [
+  "person_remnants_0",
+  "person_remnants_1",
+  "person_remnants_2",
+  "person_network_0",
+  "person_network_1",
+  "person_network_2",
+  "person_volunteers_0"
+ ],
+ "mechanic": [
+  "enemy_mechanic_0",
+  "enemy_mechanic_1",
+  "enemy_mechanic_2"
+ ],
+ "by_faction": {
+  "brigands": [
+   "person_homeless_0",
+   "person_homeless_1",
+   "person_homeless_2",
+   "person_anarchists_0",
+   "person_anarchists_1",
+   "person_anarchists_2",
+   "person_reds_0",
+   "person_reds_1",
+   "person_trades_0",
+   "person_trades_1",
+   "person_caravans_0",
+   "person_caravans_1",
+   "person_mob_0",
+   "person_mob_1",
+   "person_mob_2",
+   "person_cartel_0",
+   "person_cartel_1",
+   "person_cartel_2",
+   "person_network_0",
+   "person_network_1",
+   "person_network_2",
+   "person_colorful_0",
+   "person_colorful_1",
+   "person_colorful_2",
+   "person_volunteers_0",
+   "person_volunteers_1",
+   "person_volunteers_2",
+   "person_remnants_0",
+   "person_remnants_1",
+   "person_remnants_2",
+   "person_blues_0",
+   "person_blues_1",
+   "person_blues_2",
+   "person_church_0",
+   "person_church_1",
+   "person_church_2",
+   "enemy_champion_road_0",
+   "enemy_champion_road_1"
+  ],
+  "water": [
+   "enemy_water_cutter_0",
+   "enemy_water_cutter_1",
+   "enemy_water_needle_0",
+   "enemy_water_needle_1",
+   "enemy_water_cutter_2",
+   "enemy_water_cutter_3",
+   "enemy_water_needle_2"
+  ],
+  "kids": [
+   "enemy_runner_0",
+   "enemy_runner_1",
+   "enemy_runner_2",
+   "enemy_runner_3",
+   "enemy_runner_4",
+   "enemy_runner_5",
+   "enemy_runner_6",
+   "enemy_runner_7",
+   "enemy_champion_kids_0",
+   "enemy_champion_kids_1"
+  ],
+  "heavies": [
+   "enemy_heavy_0",
+   "enemy_heavy_1",
+   "enemy_heavy_2",
+   "enemy_heavy_3",
+   "person_mob_0",
+   "person_mob_1",
+   "person_cartel_0",
+   "person_cartel_1",
+   "person_cartel_2",
+   "enemy_heavy_4",
+   "enemy_heavy_5",
+   "enemy_champion_heavy_0",
+   "enemy_champion_heavy_1"
+  ],
+  "keepers": [
+   "enemy_keeper_thrall_0",
+   "enemy_keeper_thrall_1",
+   "enemy_keeper_thrall_2",
+   "enemy_keeper_thrall_3"
+  ],
+  "machines": [
+   "robot",
+   "person_trades_2"
+  ],
+  "old_order": [
+   "faction_remnants",
+   "faction_blues",
+   "faction_volunteers",
+   "faction_cartel"
+  ],
+  "flock": [
+   "enemy_flock_faithful_0",
+   "enemy_flock_faithful_1",
+   "enemy_flock_faithful_2",
+   "faction_church",
+   "faction_homeless"
+  ]
+ }
+}

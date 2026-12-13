@@ -21,8 +21,10 @@ before it draws anybody, and only THEN asks for the newer sheets (RUN TWO's roll
 drawn. So the oldest people on the map were always the first people on the map; and every gang's party, gate crowd, post, collector and
 meet card showed its gang's one 10/18 look first and then turned into somebody else when its own men landed.
 
-Before (the demo, phone upright, the busiest open block, his own sight): records/target/assets_one/before/before_phone_portrait_z1_whole.png
-and the crops beside it. After: records/target/assets_one/after/.
+Before (the demo, phone upright, the busiest open block, his own sight, served the files as main had them): 
+records/target/assets_one/before/before_phone_portrait_z1_whole.jpg and the crops beside it. After (BUILD 12/13b, the same walk):
+records/target/assets_one/after/after_phone_portrait_z1_whole.jpg. Side by side: records/target/assets_one/BANDS_BEFORE_AFTER.jpg.
+Taken with tools/bohemia_assets_one_shoot_the_bands.js (BOHEMIA_SERVE_OVERLAY=<a folder of main's copies> for the before).
 
 ## 2. THE LIST, RANKED BY HOW OFTEN A PLAYER SEES IT
 
@@ -57,6 +59,9 @@ Tab names as he knows them: the MAP is the game's map (the demo and the RUN tab 
 
 ## 4. ROUTED (an old asset or stand-in inside another lane's screen or system)
 
+- TOWN THREE (was TOWN TWO, split 12/13): the signs on sticks in every place screen (the hire silhouette, the drink, SCAVENGE), rule
+  634(a), already that lane's job; seen again on the walk, records/target/assets_one/walk_up/03_the_first_town_at_rest.jpg.
+
 - SOUNDS: the music shell plays an older sound until a newer recording loads, on purpose ('never silent'): the old shot until the real
   one is in, the old fall, the 8/11 voice until the voice bank is in, TRAVELBED until the journey's recording is in, his song live until
   its recording is in (slices/BOHEMIA_ALPHA_0_9.html, the comments at 'until it is in'). Law 15 is written for pictures ('nothing shows an
@@ -72,5 +77,13 @@ phone and records every person the map draws for a stretch of real play, and fai
 
 ## 6. BUILDS
 
-- Build 1 (BUILD 12/13b): items 1 to 10.
+- Build 1 (BUILD 12/13b): items 1 to 10. With it: a party or band whose men are still on their way is not a tap mark either (the map
+  took taps on a party nobody could see); the men of every band within three times his sight are asked before it walks into his sight,
+  so it appears as itself the moment it does. Checkers re-aimed to the newer rule, each because it was reading the stand-in:
+  THE FACE ON THE MAP IS HIS B1 to B3 (on the alpha it measured his old baked 2-D body standing in for him while a NEW GAME holds his
+  3-D sheet behind the first town; it now measures him once his own sheet is drawn), THE WILD IS FULL OF BANDS W2 (it read one frame
+  the instant he landed, when the 10/19 men were always already loaded; it now reads the frame once the band's own men have landed),
+  EVERY GANG AT ITS POSTS (the post's drawer is mapPoolIn now). Measured on the demo by NO OLD ASSET P1: every person drawn over twenty
+  frames came off rig_mix (the rolled people) or the fight's own sheets (the water crew, the kids, the heavies, the keepers), none off
+  the two dead sheets, no COOK mark.
 - Build 2: items 11 to 14.

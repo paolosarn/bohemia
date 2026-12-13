@@ -69,7 +69,7 @@ const D = JSON.parse(rd('records/target/BOHEMIA_GANG_POSTS.json'));
   const hooks = /BohemiaGangPosts\.draw\(ox, oy\)/.test(P) && /root\.BohemiaGangPosts; if \(GP && GP\.hits\)/.test(FG) && /return GP\.tap;/.test(FG) && /BohemiaMapFinger\.tap\(sx, sy\)/.test(P) && /__post = BohemiaGangPosts\.step\(\)/.test(P) && /if\(moved && !__post\)/.test(P) &&
     /p\.agenda === 'patrol' && window\.BohemiaGangPosts && BohemiaGangPosts\.meet\(p\)/.test(P) && /BohemiaGangPosts\.patrolWord\(p\)/.test(P) && /<script src="bohemia_gang_posts\.js"><\/script>/.test(P);
   const TR = rd('slices/bohemia_map_traffic.js');
-  const drawer = /BohemiaTraffic\.tollDraw\(\{ x: P\.x, y: P\.y, faction: P\.town, kit: /.test(M) && /rigSetOf\(L\.faction\)/.test(TR) && /if \(L\.post\) \{ TR\.posts/.test(TR) && /L\.kit \|\|/.test(TR);
+  const drawer = /BohemiaTraffic\.tollDraw\(\{ x: P\.x, y: P\.y, faction: P\.town, kit: /.test(M) && /(rigSetOf|mapPoolIn)\(L\.faction\)/.test(TR)   /* ASSETS ONE 12/13 (rule 634(d)): the gang's own rolled men, never its one look standing in */ && /if \(L\.post\) \{ TR\.posts/.test(TR) && /L\.kit \|\|/.test(TR);
   ok('G2 ONE THING, ONE PLACE: no felt number typed in the module (' + (typed.length ? typed.join(',') : 'none') + '), every felt number read from the data (' + felt + ') and marked ours with a why (' + nums + '); the words draft and whole (' + words + ', ' + keys.length + ' keys); the page asks in one line each (' + hooks + '); the guards drawn by the one barrier drawer in the gang\'s rig, counted apart from toll crews (' + drawer + ')',
      !typed.length && felt && nums && words && hooks && drawer);
 }

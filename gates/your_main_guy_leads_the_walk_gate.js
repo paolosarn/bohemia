@@ -82,6 +82,10 @@ async function run(profile) {
   });
   ok('Y1 his map sheet is the fight\'s own YOU, cut and not redrawn', y1.frames === 56 && y1.bad === 0, y1.frames + ' frames, ' + y1.bad + ' off, the worst ' + y1.worst + ' levels');
   /* the two heads, off the sheets */
+  /* RE-AIMED 12/13 (ASSETS ONE, rule 634(d)): the map no longer fetches BOHEMIA_RIG_PEOPLE (nothing draws from it); the old 'body' is
+     asked here, for the comparison only */
+  await fr.evaluate(() => { try { rigSheetLoad(RIG_PEOPLE, 'BOHEMIA_RIG_PEOPLE'); } catch (e) {} });
+  await fr.waitForFunction(() => RIG_PEOPLE.state >= 2, null, { timeout: 60000, polling: 500 }).catch(() => null);
   const ref = await fr.evaluate(() => ({ you: __HEAD.avg(__HEAD.frame(RIG_YOU.img, 0, 0, RIG_YOU.meta.w, RIG_YOU.meta.h), RIG_YOU.meta.w, RIG_YOU.meta.h),
     body: (() => { const m = RIG_PEOPLE.meta, gi = m.gangs.indexOf('body'); const c = window.rigSheetCellCanvas ? rigSheetCellCanvas(RIG_PEOPLE, gi * 8, 0) : null;   /* CHARACTER 3 11/27: the cell at its whole size, the sheet packed or whole (__THE_MAPS_PEOPLE_ARE_PACKED__) */
       return __HEAD.avg(c ? __HEAD.frame(c, 0, 0, m.w, m.h) : __HEAD.frame(RIG_PEOPLE.img, 0, gi * 8 * m.h, m.w, m.h), m.w, m.h); })() }));
