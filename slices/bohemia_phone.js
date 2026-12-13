@@ -377,9 +377,13 @@
     var mi = document.querySelector('#card .moodln img');   /* __THE_NERVE_MATTERS__ (COMBAT FOURTEEN, rule 591): his mood, the card's own line and face */
     var man = { name: cq('.nm'), sub: cq('.sub'), tally: cq('.ktally'), trait: tr ? tr.split(/\s{2,}/)[0] : '', xp: xi ? (parseFloat(xi.style.width) || 0) / 100 : null, mood: cq('.moodln span'), moodImg: mi ? mi.src : '' };
     return { man: man, title: ti ? String(ti.textContent || '').replace(/\s+/g, ' ').trim() : '', n: n ? String(n.textContent || '').trim() : '',
-      tabs: rosterButtons(t).map(function (b, i) { return { i: i, t: String(b.textContent || '').replace(/\s+/g, ' ').trim(), on: b.classList.contains('on'), perk: b.id === 'pick' || b.classList.contains('perk'), off: !!b.disabled, view: b.dataset.view || null }; }) };
+      tabs: rosterButtons(t).map(function (b, i) { return { i: i, t: String(b.textContent || '').replace(/\s+/g, ' ').trim(), on: b.classList.contains('on'), perk: b.id === 'pick' || b.classList.contains('perk'), off: !!b.disabled, view: b.dataset.view || null }; }),
+      /* PERKS ONE (ask row 1117, rule 238): the perk he is reading on his tree, its card for the phone's crew page (slices/bohemia_perk_tree.js) */
+      perk: (function (c) { return c ? { id: c.id, name: c.name, tier: c.tier, state: c.state, short: c.short, spent: c.spent, main: !!c.main } : null; })(window.__PERK_CARD),
+      look: window.BohemiaPerkTree ? window.BohemiaPerkTree.look() : 'B' };
   };
   P.rosterPress = function (k) {
+    if (k === 'take') { try { var T = window.__PERK_TAKE, ok = !!(T && T()); window.__PHONE_PERK_TAKE = (window.__PHONE_PERK_TAKE | 0) + (ok ? 1 : 0); return ok; } catch (e) { return false; } }   /* PERKS ONE: the second press, the same door as the double tap */
     try { var d = document.getElementById('done'), t = document.getElementById('tabs');
       var b = k === 'done' ? d : (t ? rosterButtons(t)[k] : null); if (!b) return false; b.click(); window.__PHONE_ROSTER = (window.__PHONE_ROSTER | 0) + 1; return true; } catch (e) { return false; }
   };
@@ -883,6 +887,13 @@
       + '#bohphone .cdone{flex:0 0 46px;margin:0;padding:0 8px;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;color:#1f1710;' + kit('tin_amber', 0.5) + '}'
       + '#bohphone .cdone img{width:22px;height:23.5px;pointer-events:none}'
       + '#bohphone .cdone b{font-weight:400;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:12px;letter-spacing:2px}'
+      /* PERKS ONE (ask row 1117): the perk he is reading, on the phone in the man's line's place; its TAKE IT the tape's one go key */
+      + '#bohphone .crewp.perkup .ctabs{flex:0 0 auto}#bohphone .crewp.perkup .cman{display:none!important}'
+      + '#bohphone .cperk{flex:0 0 auto;padding:5px 4px 4px;background:var(--u-tape-ghost,rgba(12,13,16,.86));box-shadow:var(--u-tape-ghost-edge,inset 0 0 0 1px rgba(244,243,236,.18))}'
+      + '#bohphone .cperk .bpt-card{font-size:8px;line-height:10px;column-gap:5px}#bohphone .cperk .bpt-card p{font-size:8px;line-height:10px;margin-top:3px}'
+      + '#bohphone .cperk .bpt-card small,#bohphone .cperk .bpt-card u{font-size:7px;line-height:9px}'
+      + '#bohphone .cperk .ctake{display:block;width:100%;height:24px;margin:4px 0 0;padding:0;border:0;cursor:pointer;font:9px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:1.5px;'
+      +   'color:var(--u-osd-ink,#111114);background:var(--u-tape-go,linear-gradient(#f8cb5e,#dc9c2c));box-shadow:var(--u-tape-key-edge,none)}#bohphone .cperk .ctake:active{transform:translateY(1px)}'
       + '#bohphone .ph{flex:0 0 22px;display:flex;align-items:center;gap:4px;padding:0 5px;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:10px;'
       +   'letter-spacing:1px;color:#f4e8cc;background:rgba(0,0,0,.35);cursor:pointer}'
       + '#bohphone .ph i{font-style:normal;color:#f6cf74;font-size:12px}'
@@ -1255,6 +1266,8 @@
       F.card(); setTimeout(function () { manPaint(true); }, 80);
     });
     ph.querySelector('.crewp .cdone').addEventListener('click', function () { var R = rosterWin(); if (R) R.BohemiaPhone.P.rosterPress('done'); setTimeout(tick, 60); });
+    ph.querySelector('.crewp').addEventListener('click', function (e) { if (!(e.target && e.target.closest && e.target.closest('.ctake'))) return;   /* PERKS ONE: TAKE IT */
+      var R = rosterWin(); if (R) R.BohemiaPhone.P.rosterPress('take'); setTimeout(function () { crewPaint(true); }, 60); });
     ph.querySelector('.crewp .ctabs').addEventListener('click', function (e) {
       var b = e.target && e.target.closest && e.target.closest('.ctabs button'); if (!b) return;
       var R = rosterWin(); if (R) R.BohemiaPhone.P.rosterPress(+b.dataset.i); setTimeout(function () { crewPaint(true); }, 60);
@@ -2109,6 +2122,14 @@
       var cmi = cm.querySelector('img.mood'); if (!cmi && mn.moodImg) { cmi = document.createElement('img'); cmi.className = 'mood'; cmi.alt = ''; cmi.style.cssText = 'width:12px;height:14px;image-rendering:pixelated;vertical-align:-2px;margin-right:4px'; cm.querySelector('b').parentNode.insertBefore(cmi, cm.querySelector('b')); }
       if (cmi) { cmi.style.display = mn.moodImg ? '' : 'none'; if (mn.moodImg && cmi.src !== mn.moodImg) cmi.src = mn.moodImg; }   /* __THE_NERVE_MATTERS__: his mood's face by his name */
       var xb = cm.querySelector('s'); xb.style.display = mn.xp == null ? 'none' : ''; xb.querySelector('i').style.width = Math.round(Math.max(0, Math.min(1, mn.xp || 0)) * 100) + '%'; }
+    /* PERKS ONE (ask row 1117): the perk read on his tree, drawn by the tree's own card (the renderer of the roster's window), its TAKE IT
+       only while a point can take it; the man's line steps aside while it shows */
+    var pk = o.perk, PT = R.BohemiaPerkTree, pb = cp.querySelector('.cperk');
+    if (pk && PT) { if (!pb) { pb = el('div', 'cperk'); pb.setAttribute('aria-label', 'the perk you are reading'); cp.insertBefore(pb, cp.querySelector('.cdone')); }
+      pb.textContent = ''; pb.dataset.perk = pk.id; pb.appendChild(PT.cardEl(document, pk, o.look, 30));
+      if (pk.state === 'can') { var tk = el('button', 'ctake'); tk.type = 'button'; tk.textContent = 'TAKE IT'; tk.setAttribute('aria-label', 'take ' + String(pk.name || '').toLowerCase()); pb.appendChild(tk); }   /* draft:true */
+      pb.style.display = ''; cp.classList.add('perkup'); }
+    else { if (pb) { pb.style.display = 'none'; pb.textContent = ''; pb.removeAttribute('data-perk'); } cp.classList.remove('perkup'); }
     var tb = cp.querySelector('.ctabs'); tb.textContent = '';
     o.tabs.forEach(function (t) { var b = el('button', (t.on ? 'on' : '') + (t.perk ? ' perk' : '') + (t.view ? ' view' : '')); b.type = 'button'; b.dataset.i = t.i; b.disabled = t.off; b.textContent = t.t; b.setAttribute('aria-label', t.t.toLowerCase()); tb.appendChild(b); });
     window.__PHONE_CREW_TABS = o.tabs.length;

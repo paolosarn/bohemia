@@ -1,0 +1,211 @@
+{
+ "man": {
+  "i": 1,
+  "name": "DESI",
+  "points": 4,
+  "perks": [
+   "fast_adaptation",
+   "crippling_strikes"
+  ]
+ },
+ "G": {
+  "n": 51,
+  "tiers": 7,
+  "row4": 2,
+  "look": "B",
+  "pk": "30",
+  "notDrawn": [],
+  "odd": [],
+  "under": [],
+  "past": [],
+  "scroll": 0,
+  "had": [
+   {
+    "id": "fast_adaptation",
+    "col": 72,
+    "n": 464
+   },
+   {
+    "id": "crippling_strikes",
+    "col": 20,
+    "n": 384
+   }
+  ],
+  "can": [
+   {
+    "id": "colossus",
+    "col": 0,
+    "n": 752
+   },
+   {
+    "id": "nine_lives",
+    "col": 0,
+    "n": 728
+   },
+   {
+    "id": "bags_and_belts",
+    "col": 0,
+    "n": 624
+   },
+   {
+    "id": "pathfinder",
+    "col": 0,
+    "n": 544
+   },
+   {
+    "id": "adrenaline",
+    "col": 0,
+    "n": 352
+   },
+   {
+    "id": "recover",
+    "col": 0,
+    "n": 472
+   },
+   {
+    "id": "student",
+    "col": 0,
+    "n": 696
+   },
+   {
+    "id": "executioner",
+    "col": 0,
+    "n": 616
+   },
+   {
+    "id": "bullseye",
+    "col": 0,
+    "n": 364
+   },
+   {
+    "id": "dodge",
+    "col": 0,
+    "n": 608
+   },
+   {
+    "id": "fortified_mind",
+    "col": 0,
+    "n": 616
+   },
+   {
+    "id": "resilient",
+    "col": 0,
+    "n": 416
+   },
+   {
+    "id": "steel_brow",
+    "col": 0,
+    "n": 544
+   },
+   {
+    "id": "quick_hands",
+    "col": 0,
+    "n": 556
+   },
+   {
+    "id": "gifted",
+    "col": 0,
+    "n": 648
+   },
+   {
+    "id": "backstabber",
+    "col": 0,
+    "n": 412
+   },
+   {
+    "id": "anticipation",
+    "col": 0,
+    "n": 664
+   },
+   {
+    "id": "shield_expert",
+    "col": 0,
+    "n": 824
+   },
+   {
+    "id": "brawny",
+    "col": 0,
+    "n": 640
+   },
+   {
+    "id": "relentless",
+    "col": 0,
+    "n": 472
+   },
+   {
+    "id": "rotation",
+    "col": 0,
+    "n": 512
+   },
+   {
+    "id": "rally_the_troops",
+    "col": 0,
+    "n": 440
+   },
+   {
+    "id": "taunt",
+    "col": 0,
+    "n": 656
+   },
+   {
+    "id": "decoy",
+    "col": 0,
+    "n": 540
+   }
+  ],
+  "phone": true
+ },
+ "s0": {
+  "points": 4,
+  "perks": [
+   "fast_adaptation",
+   "crippling_strikes"
+  ],
+  "lit": null,
+  "said": ""
+ },
+ "s1": {
+  "points": 4,
+  "perks": [
+   "fast_adaptation",
+   "crippling_strikes"
+  ],
+  "lit": "colossus",
+  "said": ""
+ },
+ "s3": {
+  "points": 3,
+  "perks": [
+   "fast_adaptation",
+   "crippling_strikes",
+   "nine_lives"
+  ],
+  "lit": null,
+  "said": "DESI takes ALLEY CAT. 3 more to take."
+ },
+ "s4": {
+  "points": 2,
+  "perks": [
+   "fast_adaptation",
+   "crippling_strikes",
+   "nine_lives",
+   "bags_and_belts"
+  ],
+  "lit": null,
+  "said": "DESI takes CARGO POCKETS. 2 more to take."
+ },
+ "cans": [
+  "colossus",
+  "nine_lives",
+  "bags_and_belts"
+ ],
+ "third": "bags_and_belts",
+ "pop": [
+  {
+   "dir": "in",
+   "from": "phone",
+   "how": "real"
+  }
+ ],
+ "G9": null
+}

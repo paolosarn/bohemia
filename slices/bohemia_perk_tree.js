@@ -76,19 +76,18 @@
   }
   /* crisp: the drawing at the biggest WHOLE multiple of 16 device pixels that fits, centred (2x on a plain glass, 4x on a phone's) */
   function paint(cv, id, lk, s, css) {
-    var dpr = Math.max(1, Math.min(4, W.devicePixelRatio || 1)), dev = Math.round(css * dpr);
-    if (cv.width !== dev) { cv.width = cv.height = dev; } cv.style.width = cv.style.height = css + 'px';
+    var dpr = Math.max(1, Math.min(4, W.devicePixelRatio || 1)), k = Math.max(1, Math.floor(Math.round(css * dpr) / N)), dev = k * N;
+    if (cv.width !== dev) { cv.width = cv.height = dev; } cv.style.width = cv.style.height = (dev / dpr) + 'px'; cv.dataset.scale = k;   /* the canvas IS the drawing at k device pixels a pixel: nothing in between is ever smoothed */
     var go = function () { var sm = small(id, lk, s); if (!sm) return; var g = cv.getContext('2d'); g.clearRect(0, 0, dev, dev); g.imageSmoothingEnabled = false;
-      var k = Math.max(1, Math.floor(dev / N)), w = k * N, x = Math.floor((dev - w) / 2);
-      if (lk === 'A') { g.globalAlpha = 0.42; g.drawImage(sm, x + Math.max(1, k >> 1), x, w, w); g.globalCompositeOperation = 'source-over'; }   /* the camcorder's letters bleed a pixel late */
-      g.globalAlpha = 1; g.drawImage(sm, x, x, w, w); cv.dataset.drawn = '1'; };
+      if (lk === 'A') { g.globalAlpha = 0.42; g.drawImage(sm, Math.max(1, k >> 1), 0, dev, dev); }   /* the camcorder's letters bleed a pixel late */
+      g.globalAlpha = 1; g.drawImage(sm, 0, 0, dev, dev); cv.dataset.drawn = '1'; };
     if (PIX[id]) go(); else load(id, go);
   }
   function iconCanvas(doc, id, lk, s, css) { var cv = (doc || document).createElement('canvas'); cv.className = 'bpt-ic'; cv.dataset.icon = id; cv.setAttribute('aria-hidden', 'true'); paint(cv, id, look(lk), st(s), css || 32); return cv; }
 
   /* ---- THE CSS: THE STANDARD's tape (slices/bohemia_ui_standard.css), nothing of its own colour but the looks' inks ---- */
   var CSS = ''
-    + '.bpt{--pk:34px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:6px;padding:0;background:none!important;box-shadow:none!important;border:0;max-width:100%;box-sizing:border-box;'
+    + '.bpt{--pk:var(--bpt-pk,30px);display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:6px;padding:0;background:none!important;box-shadow:none!important;border:0;max-width:100%;box-sizing:border-box;'
     +   'font:400 10px/12px var(--u-f-label,"BohemiaCasing",ui-monospace,monospace);letter-spacing:var(--u-track,.1em);color:var(--u-osd,#f4f3ec);text-shadow:var(--u-osd-halo,0 0 2px #000)}'
     + '.bpt .phd,.bpt .prow,.bpt .grow{background:var(--u-tape-ghost);box-shadow:var(--u-tape-ghost-edge);border-radius:var(--u-tape-r,1px)}'
     + '.bpt .phd{display:flex;align-items:baseline;gap:10px;padding:3px 6px 2px;white-space:nowrap;min-width:0;max-width:100%;box-sizing:border-box}'
@@ -97,9 +96,9 @@
     + '.bpt .phd em.pts::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--u-osd-red,#ff5236);margin-right:5px;vertical-align:1px;box-shadow:0 0 0 1px #000}'
     + '.bpt .grow{padding:1px 6px 2px;font:400 9px/11px var(--u-f-say,"BohemiaBody",sans-serif);letter-spacing:0;color:var(--u-osd-2,#c9c6bb);max-width:100%;box-sizing:border-box}'
     + '.bpt .prow{position:relative;display:flex;align-items:center;gap:3px;padding:1px 5px 1px 0;min-height:var(--pk);box-sizing:content-box;flex-wrap:nowrap;overflow:visible;border-top:0}'
-    + '.bpt .prow>i{flex:0 0 16px;width:16px;position:static;transform:none;font:400 10px/1 var(--u-f-num,"BohemiaROM",monospace);font-style:normal;text-align:center;color:var(--u-osd-2,#c9c6bb)}'
+    + '.bpt .prow>i{flex:0 0 16px;width:16px;position:static;transform:none;font:400 10px/1 var(--u-f-num,"BohemiaROM",monospace);font-style:normal;text-align:center;color:var(--u-osd,#f4f3ec)}'
     + '.bpt .prow.cont>i{visibility:hidden}'
-    + '.bpt .prow.shut>i{color:var(--u-ink-3,#6b5f4f)}'
+    + '.bpt .prow.shut>i{color:var(--u-osd-2,#c9c6bb);opacity:.7}'
     + '.bpt .prow.nogate>em{display:none}'
     + '.bpt .prow>em{font-style:normal;font-size:9px;line-height:10px;white-space:nowrap;color:var(--u-osd-2,#c9c6bb);padding:0 2px 0 4px;flex:0 0 auto}'
     + '.bpt .pk{position:relative;flex:0 0 var(--pk);width:var(--pk);height:var(--pk);margin:0;padding:0;border:0;border-radius:var(--u-tape-r,1px);background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;justify-content:center;outline:0}'
@@ -136,7 +135,7 @@
     + '.bpt-card small{font:inherit;font-size:9px;color:var(--u-osd-2,#c9c6bb);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:start}'
     + '.bpt-card p{grid-column:1/-1;margin:2px 0 0;font:400 11px/13px var(--u-f-say,"BohemiaBody",sans-serif);letter-spacing:0;color:var(--u-osd,#f4f3ec)}'
     + '.bpt-card u{grid-column:1/-1;text-decoration:none;font-size:9px;color:var(--u-osd-2,#c9c6bb)}.bpt-card u.go{color:var(--u-tape-go-hi,#f8cb5e)}.bpt-card u.had{color:var(--u-tape-go-hi,#f8cb5e)}'
-    + '@media (min-width:700px){.bpt{--pk:34px}}';
+    + '';
   function css(doc) { doc = doc || document; if (doc.getElementById('bpt-css')) return; var s = doc.createElement('style'); s.id = 'bpt-css'; s.textContent = CSS; (doc.head || doc.documentElement).appendChild(s); }
 
   /* ---- THE WORDS on the card (draft:true, WORDS owns the voice) ---- */
@@ -145,7 +144,7 @@
     if (c.state === 'had') return { t: who, k: 'had' };
     if (c.state === 'shut') return { t: 'ROW ' + c.tier + ' OPENS AFTER ' + (c.tier - 1) + (c.tier === 2 ? ' PERK' : ' PERKS') + ' (' + (c.spent | 0) + ' TAKEN)', k: 'shut' };
     if (c.state === 'open') return { t: 'NO POINT TO SPEND: ONE COMES EVERY LEVEL', k: 'open' };
-    return { t: 'TAP IT AGAIN TO TAKE IT', k: 'go' };
+    return { t: 'TAP AGAIN TO TAKE IT', k: 'go' };
   }
   function cardEl(doc, c, lk, px) {
     doc = doc || document; css(doc);
@@ -161,8 +160,10 @@
   /* ---- THE TREE ---- */
   function draw(host, o) {
     if (!host) return null; o = o || {}; css(host.ownerDocument);
-    var lk = look(o.look), doc = host.ownerDocument, rows = o.rows || [], spent = o.spent | 0;
-    host.textContent = ''; host.classList.remove('ptree'); host.classList.add('bpt'); host.dataset.look = lk; host.setAttribute('role', 'group'); host.setAttribute('aria-label', 'his perks, seven rows');
+    var lk = look(o.look), doc = host.ownerDocument, rows = o.rows || [], spent = o.spent | 0, outer = host;
+    outer.textContent = ''; host = doc.createElement('div'); host.id = 'ptree'; host.className = 'ptree bpt'; host.dataset.look = lk;   /* #ptree: the box every older check of the tree reads */
+    host.setAttribute('role', 'group'); host.setAttribute('aria-label', 'his perks, seven rows'); outer.appendChild(host);
+    host.setAttribute('data-no-tip', '');   /* the tree's read is its own card on the phone: the shell's held-finger tooltip (bohemia_ui_nothing_pops.js) steps aside, one read in one place */
     var hd = doc.createElement('div'); hd.className = 'phd';
     var nm = doc.createElement('b'); nm.textContent = o.main ? 'YOUR PERKS' : String(o.name || '').split(' ')[0].toUpperCase() + "'S PERKS"; hd.appendChild(nm);
     var pts = doc.createElement('em'); if (o.points > 0) { pts.className = 'pts'; pts.textContent = o.points + (o.points === 1 ? ' POINT TO SPEND' : ' POINTS TO SPEND'); } else pts.textContent = spent + ' TAKEN';
@@ -193,7 +194,7 @@
     all.forEach(function (a) {
       a.el.addEventListener('pointerdown', function (e) { held = false; clearTimeout(ht); if (e.pointerType === 'mouse') return; ht = setTimeout(function () { held = true; light(a); }, HOLD_MS); });
       ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (k) { a.el.addEventListener(k, function () { clearTimeout(ht); }); });
-      a.el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      a.el.addEventListener('contextmenu', function (e) { e.preventDefault(); if (e.pointerType === 'mouse' || (!e.pointerType && e.button === 2 && !held)) return; clearTimeout(ht); if (!held) { held = true; light(a); } });   /* a phone's long press is the read, never the browser's menu */
       a.el.addEventListener('click', function () {
         if (held) { held = false; return; }   /* the finger that held only read */
         if (lit === a.p.id && a.p.state === 'can') { try { o.onTake && o.onTake(a.p.id, cardOf(a.p)); } catch (e) {} return; }
@@ -211,25 +212,33 @@
     var l = v('--boh-phone-left'), t = v('--boh-phone-top'), w = v('--boh-phone-w'), h = v('--boh-phone-h');
     return w > 0 && h > 0 ? { l: l, t: t, r: l + w, b: t + h } : null;
   }
-  var SIZES = [34, 32, 30, 28, 26, 24, 22];
+  /* 30 at the most (rule 543, Paolo 12/6: 'you have the UI of the perks way too big'; THE ROSTER AND THE POSTS LOOK holds it) */
+  var SIZES = [30, 28, 26, 24, 22];
   function hits(r, P, Wd, H) { return r.right > Wd - 2 || r.bottom > H - 2 || (P && r.left < P.r + 4 && r.right > P.l - 4 && r.top < P.b + 4 && r.bottom > P.t - 4); }
+  function gates(host, P, Wd, H) { [].forEach.call(host.querySelectorAll('.prow'), function (r) { r.classList.remove('nogate'); });
+    /* a shut row's gate words ('AFTER 3 PERKS') step aside where they would meet the phone or the glass's edge: the dim row says shut,
+       a tap says when it opens; the squares never shrink for words */
+    [].forEach.call(host.querySelectorAll('.prow>em'), function (e) { if (hits(e.getBoundingClientRect(), P, Wd, H)) e.parentNode.classList.add('nogate'); }); }
   function fit(host) {
     var doc = host.ownerDocument, win = doc.defaultView || W; if (!host.isConnected) return;
-    var P = phoneBox(doc), H = win.innerHeight, Wd = win.innerWidth, best = SIZES[SIZES.length - 1];
+    var P = phoneBox(doc), H = win.innerHeight, Wd = win.innerWidth, se = doc.scrollingElement || doc.documentElement, best = SIZES[SIZES.length - 1];
     for (var i = 0; i < SIZES.length; i++) {
-      host.style.setProperty('--pk', SIZES[i] + 'px');
-      [].forEach.call(host.querySelectorAll('.prow'), function (r) { r.classList.remove('nogate'); });
-      /* a shut row's gate words ('AFTER 3 PERKS') step aside where they would meet the phone or the glass's edge: the dim row says shut,
-         a tap says when it opens; the squares never shrink for words */
-      [].forEach.call(host.querySelectorAll('.prow>em'), function (e) { if (hits(e.getBoundingClientRect(), P, Wd, H)) e.parentNode.classList.add('nogate'); });
-      var ok = true, kids = host.querySelectorAll('.pk, .phd');
+      host.style.setProperty('--bpt-pk', SIZES[i] + 'px'); gates(host, P, Wd, H);
+      var ok = se.scrollHeight <= H + 1, kids = host.querySelectorAll('.pk, .phd');   /* the page never scrolls (rule 402) */
       for (var j = 0; j < kids.length && ok; j++) { var r = kids[j].getBoundingClientRect(); if (r.width >= 1 && hits(r, P, Wd, H)) ok = false; }
       if (ok) { best = SIZES[i]; break; }
     }
-    host.style.setProperty('--pk', best + 'px'); host.dataset.pk = best;
-    [].forEach.call(host.querySelectorAll('.prow'), function (r) { r.classList.remove('nogate'); });
-    [].forEach.call(host.querySelectorAll('.prow>em'), function (e) { if (hits(e.getBoundingClientRect(), P, Wd, H)) e.parentNode.classList.add('nogate'); });
-    [].forEach.call(host.querySelectorAll('.pk canvas'), function (cv) { var b = cv.parentNode; paint(cv, b.dataset.perk, host.dataset.look, b.dataset.state, best - 2); });
+    host.style.setProperty('--bpt-pk', best + 'px'); host.dataset.pk = best; gates(host, P, Wd, H);
+    repaint(host);
+    /* the crew screen's own fit may step the squares down after this (its .ns-d2 / .ns-d3, the UI SIZE's zoom): the drawings follow */
+    if (W.ResizeObserver && !host.__bptRO) { var first = host.querySelector('.pk'); if (first) { host.__bptRO = new ResizeObserver(function () { repaint(host); }); host.__bptRO.observe(first); } }
   }
-  W.BohemiaPerkTree = { draw: draw, fit: fit, cardEl: cardEl, iconCanvas: iconCanvas, look: look, LOOKS: LOOKS, DEFAULT: DEFAULT, doWhat: doWhat, preload: function (ids) { (ids || []).forEach(function (id) { load(id); }); } };
+  function repaint(host) {
+    var first = host.querySelector('.pk'); if (!first) return; var px = Math.round(first.getBoundingClientRect().width / (parseFloat(getComputedStyle(host.ownerDocument.body).zoom) || 1)) || +host.dataset.pk || 30;
+    if (host.__bptPx === px) return; host.__bptPx = px; host.dataset.px = px;
+    [].forEach.call(host.querySelectorAll('.pk canvas'), function (cv) { var b = cv.parentNode; paint(cv, b.dataset.perk, host.dataset.look, b.dataset.state, px - 2); });
+  }
+  /* his letter on the VOTE card perks-one-the-tree-12-13 (rule 580): one value, nothing rebuilt; the next draw wears it */
+  function take(x) { if (/^[ABC]$/.test(x || '')) { try { localStorage.setItem('bohemia.perks.look', x); } catch (e) {} } return look(); }
+  W.BohemiaPerkTree = { draw: draw, fit: fit, cardEl: cardEl, iconCanvas: iconCanvas, look: look, take: take, LOOKS: LOOKS, DEFAULT: DEFAULT, doWhat: doWhat, preload: function (ids) { (ids || []).forEach(function (id) { load(id); }); } };
 })();

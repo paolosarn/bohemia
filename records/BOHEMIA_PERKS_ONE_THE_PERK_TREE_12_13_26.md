@@ -128,7 +128,7 @@ All three share the SHAPE (it fixes section 2's shape faults whatever the look):
 two lines of six (no lone square), each row on ITS OWN strip of the tape's 40% ghost sized to what is on it (no box over the world,
 none under the phone: the strips step round it), the row number in the tape counter's digits, the gate words on a shut row
 ('AFTER 3 PERKS') where they fit and nowhere they would touch the phone, the squares as big as the glass allows with nothing
-under the phone (34 px upright, 28 on its side: the fit picks the biggest of 34 to 22), the header 'DESI'S PERKS' and the points
+under the phone (the mockups ran at 34 px upright and 28 on its side; the build caps it at 30, section 12), the header 'DESI'S PERKS' and the points
 in the tape's go-gold behind a REC dot, TEACH ONE's line under it.
 
 - A, THE CAMCORDER MENU. Each drawing becomes the camera's on-screen letters: white, two greys, a black edge, the colour bleeding
@@ -205,3 +205,40 @@ gates/the_perk_tree_reads_gate.js, in two halves:
 [bb Battle Brothers ships every perk twice, its painting and a black-and-white copy; the tree reads a man's build as the colour
 squares in a grey field, and so does ours now]
 [analog horror: what he has not earned is tape the colour has drained out of; the day he earns it, it comes back in colour]
+
+## 12. BUILT AND MEASURED (BUILD 12/13i - THE PERK TREE, DRAWN)
+
+The design commit (c22509473) went to main first; the build after it. What changed from section 10 while building, each measured:
+- THE SIZE: 30 px at the most, not the mockups' 34. THE ROSTER AND THE POSTS LOOK holds rule 543 (Paolo 12/6: 'you have the UI of the
+  perks way too big') at 30, and it was right to: at 30 the drawing is 3x on a plain 2x glass and 5x on his iPhone's 3x, still crisp.
+- THE FIT COOPERATES: the first build set the square size on the tree itself, which beat the crew screen's own steps (.ns-d2/.ns-d3
+  and the UI SIZE zoom), so on its side with a level waiting the page ran 33 px past the glass (THE PERKS FIT, 423 of 390). Now the
+  tree's fit writes --bpt-pk, the screen's steps still win, the page may never scroll (part of the fit), and the drawings repaint at
+  whatever size the screen settles on (a ResizeObserver), always at a whole multiple (the canvas IS the drawing: k device pixels a pixel).
+- ONE READ IN ONE PLACE: on a laptop the shell's resting-mouse tooltip (bohemia_ui_nothing_pops.js, UI 4 11/2) stood a cream box with
+  the old long words ('+25% health. Fewer bad injuries...') over rows 2 to 4 while the phone showed the card. The tree now carries
+  data-no-tip (the tooltip's own opt-out); wherever else a perk is held, the tooltip reads the short line.
+
+THE SAME MAN, BEFORE AND AFTER (records/target/perks_one/before_* and after_*, each upright 390 x 844, on its side 844 x 390, a laptop
+1366 x 768; the glass read in after_*_glass.json):
+| | before | after |
+|---|---|---|
+| the pictures | clay renders of the 3-D rig, 24 px, brown on brown | 51 drawings made for the size, 30 px squares, crisp |
+| what he has | a pale square with a 7 px dot (2) | in colour on a gold line, the rest black and white (canvases read: 80 to 288 colour pixels against 0) |
+| what he can take | 24 loud gold boxes | the tape's thin white key frame |
+| row 4 | 11 squares and a lone 12th on a line of its own | two lines of six |
+| under the phone | the tree's box ran behind it | 0 squares, 0 strips (every size) |
+| past the glass, scroll | the read line cut at the foot on its side | 0, no scroll (every size, and at the biggest UI SIZE: zoom 1.2, 0 under, 0 past) |
+| the read | 15 to 20 words in the screen's line | the phone's card: the drawing, the name, the row, ten words with the number, TAP AGAIN TO TAKE IT, TAKE IT |
+| taking it | tap, tap | tap reads; a second tap, a double tap or the phone's TAKE IT takes; a held finger only reads |
+
+THE GATE: THE PERK TREE READS, in the suite (data D1 to D5; the glass G1 to G9 at three sizes; plants P1 to P3 red).
+RE-AIMED, each with its reason written in the gate (the old tree's markup, not a rule, changed): THE PERKS FIT (a picture is the drawn
+canvas; the card is on the phone and says the short line), TWO SCREENS FOR A MAN T5 (a row counted by tier), THE ROSTER AND THE POSTS
+LOOK (canvas pictures; a word's ground read on the side of its own ink: the tape's light words on dark, not the paper's dark on light),
+ALL THE UI IS A TAPE R6 (the tree's rows are the tape, not a plate).
+MEASURED ON A CLEAN MAIN (a worktree of 6fbfc3485) WITH THE SAME REDS, so not this build's: THE COMPANY SCREEN BATTLE BROTHERS SIMPLE
+(STATS 162 and 163 over its 159 on main; 160 and 162 with this tree, so the tree lowered it), TWO SCREENS FOR A MAN (3 reds, the
+inventory's stash slots off his iPhone's glass and on its side: identical lists), THE ROSTER AND THE POSTS LOOK (the materials, the
+cells' 44 points, the stash head's contrast, the posts), ONE MORE PERK POINT (a road card's wait, 15 s), CLIMBING (line 59, named stale
+since PERKS NINE), THE PATCH LAYERS (the fight page and the alpha's counts, none of this build's files).

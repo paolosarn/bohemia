@@ -66,8 +66,10 @@ const READ = (ph) => {
   return { view: S.view, man: m && m.name, level: m && m.level, rolls: m && (m.rolls || []).length, points: m && m.points, perksHad: m && (m.perks || []).length, stars: m && m.stars,
     gains: m && m.rolls && m.rolls[0] ? m.rolls[0].gains : null,
     pieces: pieces.length, stashTabs: stashTabs.length, gear: gear.length, statRows: statRows.length, picks: picks.length, perks: perks.length,
-    tree: tree.length, treeRows: treeRows.length, treeMax: boxes.length ? Math.max(...boxes) : 0, lit, can, shut,
-    rowTiers: treeRows.map(r => r.querySelectorAll('.pk').length),
+    /* RE-AIMED 12/13 BY PERKS ONE (ask row 1117): row 4's twelve weapons stand as two lines of six (slices/bohemia_perk_tree.js), so a row is
+       counted by its tier, not by its line */
+    tree: tree.length, treeRows: new Set(treeRows.map(r => r.dataset.tier)).size, treeMax: boxes.length ? Math.max(...boxes) : 0, lit, can, shut,
+    rowTiers: [...new Set(treeRows.map(r => r.dataset.tier))].map(t => treeRows.filter(r => r.dataset.tier === t).reduce((a, r) => a + r.querySelectorAll('.pk').length, 0)),
     name: name ? name.textContent.trim() : null, nameTop: name ? R(name)[1] : null, under, off, rng,
     sh: (document.scrollingElement || document.documentElement).scrollHeight, vh: H, vw: W, said: ((document.getElementById('said') || {}).textContent || '').trim() };
 };

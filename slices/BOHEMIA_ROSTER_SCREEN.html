@@ -179,36 +179,8 @@ body[data-view=man] #stash{display:none}
 .lugrid button .rng s{text-decoration:none;color:var(--ink);opacity:.86}
 
 .lugrid button.on .rng,.lugrid button.on .rng s{color:#1d3a10}
-/* THE TREE (rule 543): the county's skills form the company kept using (default Y of rule 509's letter: the same form, his people's
-   ink; no man carries a people yet, so the company file's own ink). Seven rows, ROW 1 at the top (Battle Brothers' order); every
-   perk a square the size of a stat's icon; taken stamped, takeable bright with a gold edge, a closed row dim with its gate */
-.ptree{--pk:26px;--pkink:#2b2a3a;margin-top:6px;padding:3px 5px 4px;background:var(--u-tape-plate,#e2dac6);box-shadow:var(--u-tape-plate-edge);color:var(--u-osd-ink,#1f1710);text-shadow:var(--u-osd-ink-ghost);border-radius:var(--u-tape-r,2px);font:400 10px/12px 'BohemiaCasing',ui-monospace,monospace;letter-spacing:.3px}
-.ptree .phd{display:flex;gap:6px;align-items:baseline;white-space:nowrap;overflow:hidden;margin-bottom:1px}
-.ptree .phd s{color:#6b5c46;font-size:9px;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.ptree .phd b{color:var(--pkink);font-weight:400;flex:0 0 auto}
-.ptree .phd em{margin-left:auto;font-style:normal;color:#4a0f06;flex:0 0 auto}
-.ptree{width:max-content;max-width:100%;box-sizing:border-box}
-.ptree .prow{display:flex;align-items:center;gap:2px;border-top:1px solid rgba(43,36,26,.22);padding:1px 0;overflow:hidden}
-.ptree .prow>i{flex:0 0 28px;font-style:normal;font-size:9px;line-height:10px;text-align:left;white-space:nowrap;color:#1f1710}
-.ptree .prow.shut>i{color:#3a3024}   /* a closed row's name a little dimmer, still read on the paper in the sun */
-.ptree .pk{position:relative;flex:0 0 var(--pk);width:var(--pk);height:var(--pk);padding:0;margin:0;border:1px solid rgba(20,22,30,.35);border-radius:var(--u-tape-r,2px);background:var(--u-tape-plate-lo,#d4cab2);cursor:pointer;touch-action:manipulation}   /* THE TAPE: the tree is a printed plate on the tape (rule 597(f)) */
-.ptree .pk img{display:block;width:calc(var(--pk) - 2px);height:calc(var(--pk) - 2px);pointer-events:none;filter:grayscale(.55) contrast(.9);opacity:.8}
-.ptree .pk.had{border:2px solid var(--pkink);background:var(--u-tape-plate-hi,#f1e7cf)}
-.ptree .pk.had img{filter:none;opacity:1;width:calc(var(--pk) - 4px);height:calc(var(--pk) - 4px)}
-.ptree .pk.can{border-color:#b8861c;box-shadow:0 0 0 1px #e6c475;background:#f4ead2}
-.ptree .pk.can img{filter:none;opacity:1}
-.ptree .prow.shut .pk{background:transparent;border-style:dashed}
-.ptree .prow.shut .pk img{filter:grayscale(1) contrast(.6);opacity:.32}
-.ptree .pk.lit{outline:2px solid #d9a650;outline-offset:1px;z-index:1}
-.ptree .prow.shut>em{font-style:normal;font-size:9px;color:#3a3024;margin-left:4px;white-space:nowrap;flex:0 0 auto}
-.ptree .prow.nogate>em{display:none}   /* a full row (row 4, twelve) has no room for its gate's words: the dim says closed, a tap says when it opens */
-.ptree .pk.had::after{content:'';position:absolute;right:-3px;bottom:-3px;width:7px;height:7px;border-radius:50%;background:var(--pkink);box-shadow:0 0 0 1px #f1e7cf}   /* the stamp's ink */
-/* the coordinator 12/7 (rule 593, Paolo: 'where the fuck is the sword perk... I'm trying to look and I don't see it'): row 4 holds the twelve
-   weapon perks, wider than a phone, and .prow cut them off (overflow:hidden) with its AFTER 3 PERKS line; a long row now wraps onto a
-   second line under its own squares, so every perk is on the glass and the row says when it opens */
-.ptree .prow{flex-wrap:wrap;row-gap:2px;position:relative;padding-left:30px;padding-right:3px}
-.ptree .prow>i{position:absolute;left:0;top:50%;transform:translateY(-50%)}
-@media (min-width:700px){ .ptree{--pk:30px} }
+/* THE TREE: drawn by slices/bohemia_perk_tree.js (PERKS ONE 12/13, ask row 1117): its whole look is THE STANDARD's tape there, so nothing
+   here styles it; UI TEN's county form (the paper, the gold edges, the stamp's dot) is gone */
 /* ==== end __TWO_SCREENS_FOR_A_MAN__ (the look; the layouts per glass are at the foot of the camp's sheet) ==== */
 #bag{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:4px;max-height:40vh;overflow-y:auto;align-content:start}
 #bag .slot{position:relative;height:54px;background:linear-gradient(#2e241a,#1d1610);border:1px solid #4a3b2c;border-radius:3px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:none;cursor:pointer}
@@ -391,7 +363,6 @@ html:not(#ts-a):not(#ts-b):not(#ts-c) body[data-view=man] #said{height:auto!impo
 }
 @media (min-width:700px) and (max-width:1099px){
   html:not(#ts-a):not(#ts-b):not(#ts-c) body[data-view=man] #cols{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
-  html:not(#ts-a):not(#ts-b):not(#ts-c) body[data-view=man] .ptree{--pk:26px}
 }
 /* ==== end __TWO_SCREENS_FOR_A_MAN__ (the room) ==== */
 </style>
@@ -415,6 +386,7 @@ html:not(#ts-a):not(#ts-b):not(#ts-c) body[data-view=man] #said{height:auto!impo
 <script src="../engine/bohemia_mood.js"></script>  <!-- __THE_NERVE_MATTERS__ (COMBAT FOURTEEN, rule 591): every man's mood, a face by his name -->
 <script src="../engine/bohemia_company_book.js"></script>  <!-- SMALL ONE (VAMILY rule 619): the payoff, the dead counted with their bills, the nickname a feat earns -->
 <script src="../engine/bohemia_home.js"></script>  <!-- __HOME_BASE_TRAINED__ (HOME BASE 11/17, rule 453): a man trained at his place's yard climbs faster from his next fights -->
+<script src="bohemia_perk_tree.js"></script>  <!-- PERKS ONE (ask row 1117): the perk tree, its 51 drawn icons, its card -->
 <script src="bohemia_ui_no_scroll.js"></script><script src="bohemia_ui_weapon_card.js"></script>  <!-- UI 8 (rule 397): a weapon tapped says its blows -->  <!-- __SCROLLING_IS_ILLEGAL__ (UI 8, rule 402): the stash in pages of whole rows, the card fitted to a short glass; nothing scrolls -->
 <script src="../engine/bohemia_kill_tally.js"></script>  <!-- WORDS [kills and the strongest foe] (rule 316): his fights, kills and best foe in his own record -->
 <script src="../engine/bohemia_stats.js"></script>  <!-- UI THREE [the stat order], [stats are bars and arrows] (rules 223, 247): his eight in his order, each a bar to the most possible -->
@@ -1382,67 +1354,44 @@ function tapGood(i, it){
   window.__GOOD_TAPPED = {id:it.trade, i:i, rank:(R || []).map(function(o){ return o.unknown ? {name:o.name, unknown:true} : {name:o.name, v:o.v, rank:o.rank, src:o.src}; })};
 }
 /* ==== end __TRADE_GOODS_CARRIED__ ==== */
-/* the perks he may take now, on the PERK tab beside him. AMENDED 12/6 (PERKS 6, VAMILY rule 531(a), Paolo 12/6: 'I accidentally picked a
-   perk I didn't want... this is basically Iron Man mode so I can't go back'): THE TAP THAT TAKES IT IS NEVER ONE TAP. MEASURED: with the
-   words on the card (any glass where the nine fit) one tap took the perk; only the tight glass asked twice. Now on every glass the first
-   tap lights the card and says its words, the second takes it (the stall's way, rule 249). Gate: gates/the_perks_fit_gate.js P2 */
-/* FINISHER 11/2 (ask line 179, rule 252(c): 'I don't want a single perk without an icon'): the perk's picture, COOK's fifty from the
-   master rig (slices/perk_icons/<id>.png, one for every id of perks.json); a perk with no picture shows its words alone */
-function perkIcon(id, px){ if(!id || !/^[a-z0-9_]+$/.test(id)) return null; var im = document.createElement('img'); im.alt = ''; im.width = px; im.height = px; im.decoding = 'async';
-  im.src = 'perk_icons/' + id + '.png'; im.onerror = function(){ im.remove(); }; return im; }   /* COOK's fifty-one (rule 252(c)), one for every id of perks.json */
-/* ==== UI TEN __TWO_SCREENS_FOR_A_MAN__: THE TREE (rule 543, Paolo 12/6: 'you have the UI of the perks way too big. They don't need
-   to be that fucking big'). Battle Brothers' tree first: all 51 on one panel, seven rows by tier, ROW 1 at the top; row n opens
-   after n-1 perks (engine/bohemia_roster.js perkChoices, the wiki's own rule). Every perk a square the size of a stat's icon:
-   stamped when he has it, bright with a gold edge when a point can take it now, plain in an open row with no point waiting, dim in
-   a closed row (its gate written, Cyberpunk 2.0's lesson for the tree, rule 509: a gate you can see before you reach it). ONE tap
-   rings it and says it in the one line; the SECOND takes it (rule 531(a)). The look is default Y of rule 509's letter: the county's
-   skills form the company kept using, his people's ink (no man carries a people yet: the company file's ink) ==== */
-var TREE_HEAD = { old: 'CLARK COUNTY WORKFORCE OFFICE · SKILLS CERTIFICATION · FORM 7-B', co: 'THE COMPANY' };   /* draft:true, WORDS owns the voice */
-function perkState(m, r, spent, can){ return m.perks.indexOf(r.id) >= 0 ? 'had' : r.tier > spent + 1 ? 'shut' : can[r.id] ? 'can' : 'open'; }
-function perkSays(m, r, st, spent){
-  var who = m.main ? 'You have it' : 'He has it', nm = '<b>' + esc(String(r.name).toUpperCase()) + '</b> ';
-  if(st === 'had') return nm + esc(who + ': ' + (r.skin || ''));
-  if(st === 'shut') return nm + esc('ROW ' + r.tier + ' opens after ' + (r.tier - 1) + (r.tier === 2 ? ' perk' : ' perks') + ' (' + spent + ' taken): ' + (r.skin || ''));
-  if(st === 'open') return nm + esc('ROW ' + r.tier + ': ' + (r.skin || '') + ' No point to spend: one comes with every level.');
-  return nm + esc('ROW ' + r.tier + ': ' + (r.skin || '')) + ' <b>TAP AGAIN TO TAKE IT</b>';   /* draft:true */
+/* ==== PERKS ONE __THE_PERK_TREE__ (12/13/26, ask row 1117; Paolo 12/13: 'The perk tree is still ugly as fuck... Did you come up with
+   any solutions, bro?'; the design: records/BOHEMIA_PERKS_ONE_THE_PERK_TREE_12_13_26.md). ONE renderer draws it,
+   slices/bohemia_perk_tree.js: Battle Brothers' seven rows on the tape, every perk one thing drawn for it (slices/perk_icons_tape/,
+   tools/bohemia_perks_one_icons.py), what he HAS in colour on a gold line, the rest in black and white, what a point can take NOW in the
+   tape's white key frame, a shut row a ghost with its gate. ONE tap reads (its card on the phone with TAKE IT; no phone, in this
+   screen's line); the SECOND tap on the lit one takes it, so a double tap picks (rules 626(d), 531(a)); a held finger reads and never
+   takes; a resting mouse reads. It draws the engine's own tree (BohemiaRoster.perkTree: rows open by POINTS spent, a door's gifts open
+   none). Replaces UI TEN's county form and its two-tap line; the COOK renders stay for the screens that still read them ==== */
+function shortOf(id){ var r = ((C.data && C.data.perkRows) || []).filter(function(x){ return x.id === id; })[0]; return r ? (r.short || r.skin || '') : ''; }
+/* the card: the phone's crew page reads it (slices/bohemia_phone.js P.roster) and draws it with TAKE IT; with no phone on the glass it
+   stands in this screen's one line */
+function perkCard(c){
+  window.__PERK_CARD = c || null;
+  if(!c || document.documentElement.classList.contains('boh-phone-on') || !window.BohemiaPerkTree) return;
+  var el = document.getElementById('said'); if(!el) return; el.textContent = ''; el.appendChild(BohemiaPerkTree.cardEl(document, c));
 }
+function takePerkNow(m, id){
+  var r = ((C.data && C.data.perkRows) || []).filter(function(x){ return x.id === id; })[0] || { name: id };
+  S.pkLit = null; perkCard(null);
+  if(!C.takePerk(m, id, S.today)) return false; saveClimb(); post('perk', {who:m.name, perk:id}); sfx('equip');
+  say(doer(m, 'takes') + ' ' + r.name + '.' + (m.points > 0 ? ' ' + m.points + ' more to take.' : '')); draw(); return true;
+}
+window.__PERK_TAKE = function(){ var m = S.crew[S.sel]; if(!m || !S.pkLit || S.pkLit.man !== S.sel) return false; return takePerkNow(m, S.pkLit.id); };   /* the phone's TAKE IT */
 function drawTree(m){
-  var el = document.getElementById('tree'); if(!el) return; el.textContent = ''; el.className = 'ptree'; el.id = 'tree';
-  if(!m || S.view !== 'man'){ el.hidden = true; return; } el.hidden = false;
-  if(S.pkLit && S.pkLit.man !== S.sel) S.pkLit = null;
-  var rows = (C.data && C.data.perkRows) || [], spent = (m.perks || []).length, can = {};
-  if(m.points > 0) C.perkChoices(m).forEach(function(r){ can[r.id] = 1; });
-  var tree = document.createElement('div'); tree.id = 'ptree'; tree.setAttribute('role', 'group'); tree.setAttribute('aria-label', 'his perks, seven rows');
-  var hd = document.createElement('div'); hd.className = 'phd';
-  var o = document.createElement('s'); o.textContent = TREE_HEAD.old; var b = document.createElement('b'); b.textContent = TREE_HEAD.co + ' · ' + String(m.name).split(' ')[0].toUpperCase();
-  var e = document.createElement('em'); e.textContent = m.points > 0 ? m.points + (m.points === 1 ? ' POINT TO SPEND' : ' POINTS TO SPEND') : 'ISSUED ' + spent;   /* draft:true */
-  hd.appendChild(b); hd.appendChild(o); hd.appendChild(e); tree.appendChild(hd);
-  var pg = teachPerkLine(m); if(pg) tree.appendChild(pg);   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635(b)): how points come, under the count */
-  for(var t = 1; t <= 7; t++){
-    var rw = document.createElement('div'), shut = t > spent + 1; rw.className = 'prow' + (shut ? ' shut' : ''); rw.dataset.tier = t;
-    var lab = document.createElement('i'); lab.textContent = 'ROW ' + t; rw.appendChild(lab);
-    rows.filter(function(r){ return r.tier === t; }).forEach(function(r){
-      var st = perkState(m, r, spent, can), x = document.createElement('button'); x.type = 'button'; x.className = 'pk ' + st + (S.pkLit && S.pkLit.id === r.id ? ' lit' : '');
-      x.dataset.perk = r.id; x.setAttribute('aria-label', r.name + (st === 'had' ? ', taken' : st === 'can' ? ', can take' : st === 'shut' ? ', row closed' : ''));
-      var ic = perkIcon(r.id, 24); if(ic) x.appendChild(ic);
-      x.addEventListener('click', function(){
-        var st2 = perkState(m, r, spent, can);
-        if(!(S.pkLit && S.pkLit.id === r.id && S.pkLit.man === S.sel) || st2 !== 'can'){   /* the first tap shows it (on every glass); a perk he cannot take only ever shows */
-          S.pkLit = {id:r.id, man:S.sel}; [].forEach.call(tree.querySelectorAll('.pk'), function(q){ q.classList.toggle('lit', q === x); });
-          if(st2 === 'open' && teachPerks(m)) return;   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635(a)): no point, he says how points come, once */
-          say(perkSays(m, r, st2, spent), true); return; }
-        S.pkLit = null;
-        if(!C.takePerk(m, r.id)) return; saveClimb(); post('perk', {who:m.name, perk:r.id}); sfx('equip');
-        say(doer(m, 'takes') + ' ' + r.name + '.' + (m.points > 0 ? ' ' + m.points + ' more to take.' : '')); draw(); });
-      x.addEventListener('mouseenter', function(){ if(!S.pkLit) say(perkSays(m, r, perkState(m, r, spent, can), spent), true); });   /* a computer: the words under the mouse, Battle Brothers' tooltip */
-      rw.appendChild(x); });
-    if(shut){ var g = document.createElement('em'); g.textContent = 'AFTER ' + (t - 1) + (t === 2 ? ' PERK' : ' PERKS'); rw.appendChild(g); }   /* draft:true */
-    tree.appendChild(rw); }
-  el.appendChild(tree);
-  treeGates(tree); requestAnimationFrame(function(){ treeGates(tree); });   /* again after the fit has set the squares' size */
+  var el = document.getElementById('tree'); if(!el) return;
+  if(S.pkLit && (!m || S.pkLit.man !== S.sel)) S.pkLit = null;
+  if(!S.pkLit) perkCard(null);
+  if(!m || S.view !== 'man' || !window.BohemiaPerkTree){ el.hidden = true; el.textContent = ''; return; } el.hidden = false;
+  var T = C.perkTree(m, S.today);
+  T.rows.forEach(function(r){ r.perks.forEach(function(p){ p.short = shortOf(p.id); }); });
+  BohemiaPerkTree.draw(el, { rows: T.rows, name: m.name, main: !!m.main, points: m.points | 0, spent: T.spent, lit: S.pkLit ? S.pkLit.id : null,
+    teach: teachPerkLine(m),   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635(b)): how points come, under the count */
+    onRead: function(c){ S.pkLit = c ? { id: c.id, man: S.sel } : null; perkCard(c); if(c && c.state === 'open') teachPerks(m); },   /* TEACH ONE (rule 635(a)): no point to spend, he says how points come, once */
+    onTake: function(id){ takePerkNow(m, id); },
+    say: function(c){ perkCard(c); } });
+  if(S.pkLit){ var lit = T.rows.reduce(function(a, r){ return a.concat(r.perks); }, []).filter(function(p){ return p.id === S.pkLit.id; })[0];   /* a redraw keeps the card true (the state may have moved) */
+    if(lit) perkCard({ id: lit.id, name: lit.name, tier: lit.tier, state: lit.state === 'taken' ? 'had' : lit.state, short: lit.short, spent: T.spent, main: !!m.main, icon: 'perk_icons_tape/' + lit.id + '.png' }); }
 }
-function treeGates(tree){ if(!tree.isConnected) return; [].forEach.call(tree.querySelectorAll('.prow.shut'), function(r){ r.classList.remove('nogate'); var g = r.querySelector('em'); if(!g) return;
-  if(g.getBoundingClientRect().right > r.getBoundingClientRect().right + 0.5 || g.getBoundingClientRect().right > tree.getBoundingClientRect().right - 2) r.classList.add('nogate'); }); }
 /* ==== end __TWO_SCREENS_FOR_A_MAN__ (the roll and the tree) ==== */
 /* who does it, said right: 'You take', 'BOOKIE takes' */
 function doer(m, v){ return m.main ? 'You ' + v.replace(/s$/, '') : m.name + ' ' + v; }

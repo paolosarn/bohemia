@@ -49,8 +49,10 @@ const READ = () => {
   const de = document.scrollingElement || document.documentElement, sd = document.getElementById('said');
   const cs = getComputedStyle(document.documentElement), v = k => parseFloat(cs.getPropertyValue(k)) || 0;
   const phone = document.documentElement.classList.contains('boh-phone-on') && v('--boh-phone-w') > 0 ? [v('--boh-phone-left'), v('--boh-phone-top'), v('--boh-phone-left') + v('--boh-phone-w'), v('--boh-phone-top') + v('--boh-phone-h')].map(Math.round) : null;
-  const cards = [].map.call(document.querySelectorAll('#ptree .pk'), b => { const im = b.querySelector('img');
-    return { id: b.dataset.perk, r: R(b), can: b.classList.contains('can'), pic: !!im && im.complete && im.naturalWidth > 0 }; });
+  /* RE-AIMED 12/13 BY PERKS ONE (ask row 1117): a perk's picture is its drawing on a canvas (slices/bohemia_perk_tree.js, the 51 icons of
+     slices/perk_icons_tape/), drawn once its 16 pixels are in; the old img of a clay render is gone from the tree */
+  const cards = [].map.call(document.querySelectorAll('#ptree .pk'), b => { const im = b.querySelector('img'), cv = b.querySelector('canvas');
+    return { id: b.dataset.perk, r: R(b), can: b.classList.contains('can'), pic: (!!im && im.complete && im.naturalWidth > 0) || (!!cv && cv.dataset.drawn === '1') }; });
   return { vw: innerWidth, vh: innerHeight, sh: de.scrollHeight, said: R(sd), saidTxt: sd ? sd.textContent : '', cards, phone };
 };
 
@@ -130,11 +132,14 @@ async function side(profile) {
     }
     /* P2: a perk taken on purpose */
     const pick = (A.cards.filter(c => c.can)[Math.min(3, A.cards.filter(c => c.can).length - 1)] || {}).id;
-    const rowOf = await rf.evaluate(id => { const r = BohemiaRoster.data.perkRows.find(x => x.id === id); return r ? { name: r.name, skin: r.skin } : null; }, pick);
+    const rowOf = await rf.evaluate(id => { const r = BohemiaRoster.data.perkRows.find(x => x.id === id); return r ? { name: r.name, skin: r.short || r.skin } : null; }, pick);
     const before = await rf.evaluate(() => { const m = BohemiaRosterScreen.state.crew[BohemiaRosterScreen.state.sel]; return { perks: m.perks.slice(), pts: m.points }; });
     await tap('#ptree .pk[data-perk="' + pick + '"]');
+    /* RE-AIMED 12/13 BY PERKS ONE (ask row 1117, rule 238): the perk's card is the PHONE's (its crew page, with TAKE IT) when the phone is
+       on the glass, and the screen's own line only without one; its words are the perk's short line (ten words, its number), not the skin */
     const t1 = await rf.evaluate(id => { const m = BohemiaRosterScreen.state.crew[BohemiaRosterScreen.state.sel], b = document.querySelector('#ptree .pk[data-perk="' + id + '"]');
-      return { took: m.perks.indexOf(id) >= 0, pts: m.points, lit: !!b && b.classList.contains('lit'), said: document.getElementById('said').textContent }; }, pick);
+      let card = ''; try { const c = window.top.document.querySelector('#bohphone .cperk'); if (c && getComputedStyle(c).display !== 'none') card = c.innerText.replace(/\s+/g, ' ').trim(); } catch (e) {}
+      return { took: m.perks.indexOf(id) >= 0, pts: m.points, lit: !!b && b.classList.contains('lit'), said: card || document.getElementById('said').innerText.replace(/\s+/g, ' ').trim() }; }, pick);
     const A1 = await rf.evaluate(READ), moved = A1.cards.some((c, i) => JSON.stringify(c.r) !== JSON.stringify(A.cards[i].r)), on1 = A1.cards.filter(c => ov(A1.said, c.r)).length;
     const whole = !!rowOf && t1.said.indexOf(String(rowOf.name).toUpperCase()) === 0 && t1.said.indexOf(rowOf.skin) > 0;
     await tap('#ptree .pk[data-perk="' + pick + '"]');

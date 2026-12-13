@@ -11891,18 +11891,18 @@ GATES = [
      "door honours the numbers (their count n, his msg.only exactly ours, his best by level then gear, the pick is the meet); F the shell's "
      "own __ONLY_THE_MEN_IT_NAMED__ block then the live fight's setup: his side the men named, theirs n, what the words name (a foe the "
      "fight cannot deal throws, red); P PLANTED the pit fighter without ours goes red; D the demo carries it and the pick is a phone page. "
-     "About 2 s."),
+     "About 2 s.", False),
     ('LOOT ALL STAYS PUT', ['node', 'gates/loot_all_stays_put_gate.js'],
      "HUNT ONE gate, 12/12, VAMILY rule 626, ask row 1100 (PAOLO 12/12: 'now I gotta wrestle with the game because the UI is fucked up'). "
      "MEASURED before: LOOT ALL hid itself once the ground was empty and MAKE CAMP slid into its place, so a double tap took the loot AND made "
      "camp. HOLDS on the end screen, upright, sideways and a computer, real taps: one tap on LOOT ALL and MAKE CAMP and LEAVE do not move a "
      "pixel, LOOT ALL stays dimmed saying ALL TAKEN; a double tap makes no camp, no leave; at open LOOT ALL stands only with something to take. "
-     "Old file 11/5, this one 16/0. Record records/BOHEMIA_HUNT_ONE_EVERYTHING_ANNOYING_12_12_26.md #1. About 20 s."),
+     "Old file 11/5, this one 16/0. Record records/BOHEMIA_HUNT_ONE_EVERYTHING_ANNOYING_12_12_26.md #1. About 20 s.", False),
     ('A HIRE KEEPS HIS PLACE', ['node', 'gates/a_hire_keeps_his_place_gate.js'],
      "HUNT ONE gate, 12/12, VAMILY rule 626, ask row 1100. MEASURED before: one HIRE re-drew the hall without the man, every row jumped about "
      "97 px and the man above slid under the thumb, so a second tap hired him too. HOLDS in the hall as the game lays it, upright and "
      "sideways, real taps: the last man hired, no other HIRE moves, his row stays dimmed saying HIRED; a second tap at the spot hires nobody; "
-     "closed and opened, he is gone. Old file 6/5, this one 11/0. Record #6. About 20 s."),
+     "closed and opened, he is gone. Old file 6/5, this one 11/0. Record #6. About 20 s.", False),
     ('ONE GAME, NO FLOATING STRIP', ['node', 'gates/one_game_no_floating_strip_gate.js'],
      "SWEEP ONE gate, 12/13, ask row 1118, his screen laws 8, 9 and 16. MEASURED before: the map (#packline 'THE FILTER IS DOWN. CLEAN WATER "
      "OPENS.'), every town and camp (#heard 'THE COOK: Graciela Ochoa will work for you now...') and the fight's opening board (#say 'THE TWO: "
@@ -11941,6 +11941,17 @@ GATES = [
      "man; every tile is the bare portrait through its crop (helmet off); no tile more than one mark (days over plus); all 18 FRONT/BACK slots one box, "
      "filled or empty, unchanged after a real drag; tiles 36 px wide on his phone. --plant: content-sized empties, a second mark, a top-of-head crop. "
      "About 2 minutes", True),
+    ('THE PERK TREE READS', ['node', 'gates/the_perk_tree_reads_gate.js'],
+     "PERKS ONE gate, 12/13, ask row 1117 (Paolo 12/13: 'The perk tree is still ugly as fuck... Did you come up with any solutions, bro?'; "
+     "records/BOHEMIA_PERKS_ONE_THE_PERK_TREE_12_13_26.md). THE DATA: D1 every perk has its drawn icon (slices/perk_icons_tape/<id>.png, 16 x 16, "
+     "40+ pixels, a black edge, 3+ colours, no two alike); D2 every short line 10 words or fewer (60 characters), every name 22 characters or fewer; "
+     "D3 no old stat word (rule 615); D4 the tree draws no panel of its own (THE STANDARD's ghost, no typed colour but the looks' inks); D5 the old "
+     "paper gone (no .ptree rule, the renderer loaded with the engine's tree, no .ptree invert). THE GLASS (the demo, upright, on its side, a "
+     "laptop): G1 the crew screen out of the phone; G2 51 squares in 7 rows, row 4 two lines, every one drawn at a whole multiple, none under the "
+     "phone or past the glass, no scroll; G3 his taken perks in colour, the rest black and white (off the canvases); G4 one tap reads, the "
+     "phone's card says the name and the ten words; G5 a held finger reads, takes nothing; G6 the phone's TAKE IT takes it; G7 a double tap "
+     "takes another; G8 BOHEMIAN on the card, nothing threw. --data the data half alone (2 s); --plant P1 an icon missing, P2 an eleven-word "
+     "line, P3 the old paper back: each red. About 4 minutes (PERK_TREE_SIZES=up for one size)", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

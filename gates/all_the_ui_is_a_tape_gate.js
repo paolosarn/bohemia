@@ -181,9 +181,11 @@ async function run(prof) {
     const crew = await where(page.mainFrame(), '#bohphone .app[data-app=crew]');
     if (crew) { await tap(crew); await until(async () => { const f = k.roster(); return f && await f.evaluate(() => !!window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready).catch(() => false); }, 30000); await wait(2000);
       /* his card floats over the world on purpose (the crew screen's own look since UI TEN): what is drawn on it is held, not the card */
-      const rf = k.roster(); const R = rf ? await rf.evaluate(() => { const t = document.querySelector('.ptree'); return { tree: t ? getComputedStyle(t).backgroundImage : null,
+      /* RE-AIMED 12/13 BY PERKS ONE (ask row 1117): the tree is no printed plate any more; each of its rows floats on its own strip of the
+         tape's ghost (slices/bohemia_perk_tree.js, rule 607: data over a VHS backing, never a box), so the tape is read on a row */
+      const rf = k.roster(); const R = rf ? await rf.evaluate(() => { const t = document.querySelector('#ptree .prow') || document.querySelector('.ptree'); return { tree: t ? getComputedStyle(t).backgroundImage : null,
         kit: [...document.querySelectorAll('*')].filter(e => /ui_kit\/(tin|tin_dark|tin_amber|board|board_plain|receipt|glass|well|well_full|tray)\//.test(getComputedStyle(e).backgroundImage)).length }; }) : null;
-      ok(tag + ' R6 THE CREW SCREEN IS THE TAPE: the perk tree a printed plate with the lines, no rendered kit picture on the screen', !!R && TAPED(R.tree) && R.kit === 0, R ? (R.kit + ' kit pictures') : 'no crew screen');
+      ok(tag + ' R6 THE CREW SCREEN IS THE TAPE: the perk tree rows on the tape lines, no rendered kit picture on the screen', !!R && TAPED(R.tree) && R.kit === 0, R ? (R.kit + ' kit pictures') : 'no crew screen');
       const dn = (rf && await where(rf, 'button,.act,div', '^DONE$')) || await findText('button,.act', '^DONE$'); if (dn) { await tap(dn); await wait(2500); } }
     else ok(tag + ' R6 the phone\'s CREW is on the glass', false);
     const gear = await where(page.mainFrame(), '#bohphone .app[data-app=settings]');

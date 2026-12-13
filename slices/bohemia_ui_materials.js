@@ -2623,7 +2623,7 @@
      paper made a light see-through so the flip lands a dark see-through ghost; the pictures in it (faces, icons, the blood) are turned
      back so they keep their own colours. One rule, every row, no ink rewritten. */
   var U16_FLIP = 'filter:invert(1) hue-rotate(180deg)!important;';
-  var U16_ROWS = ['#sheet .act:not(.ss-acts .act):not(#buystash)', '#sheet .u-row.u-pick', '#sheet .hire .hstats', '.ptree'];   /* .hstats: a hire's eight on their strip; .ptree: the crew screen's perk tree, the widest paper on the glass */
+  var U16_ROWS = ['#sheet .act:not(.ss-acts .act):not(#buystash)', '#sheet .u-row.u-pick', '#sheet .hire .hstats'];   /* .hstats: a hire's eight on their strip. PERKS ONE 12/13 (ask row 1117): the crew screen's perk tree left this list; it is no paper any more (slices/bohemia_perk_tree.js draws it on the tape's ghost, his own in colour), and this rule inverted the whole tree */
   var U16_ROW_PICS = []; U16_ROWS.forEach(function (r) { ['img', 'canvas', '.face', '.bm-icon', 'svg', '.bst-ic'].forEach(function (x) { U16_ROW_PICS.push(r + ' ' + x); }); U16_ROW_PICS.push(r + '::after'); });
   var U16_CSS = ''
     /* THE BAR */
@@ -2676,9 +2676,7 @@
     + u16(['#sheet #sbody>.who', '#sheet #sbody>.who *:not(canvas)', '#sheet .slots', '#sheet .gridh', '#setcard .setlab', '#setcard .seth', '#setcard>p', '#setcard .setrow>span'], 'text-shadow:var(--u-osd-shadow),var(--u-osd-halo)!important')
     /* the one talking: a caption's soft band under his lines (the picture still there through it) */
     + u16(['#sheet #sbody>.who'], 'background:linear-gradient(90deg,rgba(8,9,12,.42),rgba(8,9,12,.32))!important')
-    /* THE CREW SCREEN: the tree's head on a phone says the company and the points; the struck-out office's name it also carried was cut
-       and drawn over '1 POINT TO SPEND' (the sweep: CUT 1, OVER 1 at every size) */
-    + '@media (max-width:699px){' + u16(['.ptree .phd s'], 'display:none!important') + '}'
+    /* THE CREW SCREEN's tree head: the struck-out office's name is gone from the tree itself (PERKS ONE 12/13), so its hiding rule went too */
     /* THE PHONE: its DONE the small key (the amber one thing to do), its press a thumb */
     + u16(['#bohphone .cdone'], 'flex:0 0 var(--u-key,32px)!important;height:var(--u-key,32px)!important;min-height:0!important;' + U16_HIT) + u16Hit(['#bohphone .cdone'])
     + u16(['#bohphone .cdone img'], 'width:16px!important;height:17px!important')

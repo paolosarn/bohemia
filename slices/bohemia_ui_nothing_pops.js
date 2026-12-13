@@ -507,7 +507,7 @@
     if ((c = el.closest('[data-tip]')) && !(st && st !== c && c.contains(st) && DATA.stats && DATA.stats[st.getAttribute('data-stat')]))
       return { head: c.getAttribute('data-tip-head') || '', line: c.getAttribute('data-tip'), how: 'data-tip' };
     if ((c = el.closest('[data-stat]'))) { var k = c.getAttribute('data-stat'), line = DATA.stats && DATA.stats[k]; if (line) return { head: up(c.title || k.replace(/_/g, ' ')), line: line, how: 'stat' }; }
-    if ((c = el.closest('[data-perk]'))) { var p = DATA.perks && DATA.perks[c.getAttribute('data-perk')]; if (p) return { head: up(p.name), line: p.skin, how: 'perk' }; }
+    if ((c = el.closest('[data-perk]'))) { var p = DATA.perks && DATA.perks[c.getAttribute('data-perk')]; if (p) return { head: up(p.name), line: p.short || p.skin, how: 'perk' }; }   /* PERKS ONE 12/13: the perk's short line (ten words, its number, the stats BOHEMIAN, rule 615) where it has one; the tree itself draws its own read */
     if ((c = el.closest('[data-trait]'))) { var tr = DATA.traits && DATA.traits[c.getAttribute('data-trait')]; if (tr && (tr.says || tr.line)) return { head: up(tr.name), line: tr.says || tr.line, how: 'trait' }; }
     if ((c = el.closest('[data-skill]'))) { var sk = DATA.perks && DATA.perks[c.getAttribute('data-skill')]; if (sk) return { head: up(sk.name), line: sk.skin, how: 'skill' }; var ts = T('fight', 'skill'); if (ts) return { head: up(c.getAttribute('aria-label') || c.textContent || 'SKILL').slice(0, 30), line: ts.line, how: 'skill' }; }
     if ((c = el.closest('[data-sweep]'))) { var tw = T('fight', 'sweep'); if (tw) return { head: up(c.getAttribute('aria-label') || c.textContent || 'SWEEP').slice(0, 30), line: tw.line, how: 'sweep' }; }

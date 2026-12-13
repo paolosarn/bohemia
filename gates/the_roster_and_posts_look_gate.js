@@ -170,7 +170,9 @@ async function roster(profile) {
       const pl = await p.evaluate(() => { const tb = el => { const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n, best = null; while ((n = tw.nextNode())) if (n.textContent.trim() && (!best || n.textContent.trim().length > best.textContent.trim().length)) best = n; const r = el.getBoundingClientRect(); if (!best) return [r.right - 7, r.top + 4, 3, r.height - 12]; const rg = document.createRange(); rg.selectNodeContents(best); const t = rg.getBoundingClientRect(); return [t.right + 2, t.top + 2, 3, Math.max(2, t.height - 4)]; }; /* RE-AIMED 12/6 BY UI TEN (VAMILY rule 543, Paolo 12/6: 'you have the UI of the perks way too big. They don't need to be that fucking big'):
            the perks are his tree on STATS, every one a small square with its picture on the county form, the words in the said line on the first
            tap; what is read on the form are its words (the row names, the form's head), each on the paper */
-        const sq = [...document.querySelectorAll('#ptree .pk')].filter(b => b.getBoundingClientRect().height > 0).map(b => { const r = b.getBoundingClientRect(), im = b.querySelector('img'); return { t: b.dataset.perk, w: r.width, h: r.height, pic: !!im && im.complete && im.naturalWidth > 0 }; });
+        /* RE-AIMED 12/13 BY PERKS ONE (ask row 1117): the tree is the tape now (slices/bohemia_perk_tree.js), each perk its drawing on a canvas
+           (slices/perk_icons_tape/), its words light on the ghost with the camera's halo: a word's ground is read on the side of its own ink */
+        const sq = [...document.querySelectorAll('#ptree .pk')].filter(b => b.getBoundingClientRect().height > 0).map(b => { const r = b.getBoundingClientRect(), im = b.querySelector('img'), cv = b.querySelector('canvas'); return { t: b.dataset.perk, w: r.width, h: r.height, pic: (!!im && im.complete && im.naturalWidth > 0) || (!!cv && cv.dataset.drawn === '1') }; });
         const words = [...document.querySelectorAll('#ptree .prow>i, #ptree .phd b, #ptree .phd em')].filter(e => e.getBoundingClientRect().height > 0).slice(0, 6).map(e => {   /* RE-AIMED 12/12 (UI SIXTEEN, rule 607): the tree is turned like a negative (filter invert + hue-rotate 180): the ink on the glass is the turned ink */
           let ink = getComputedStyle(e).color;
           for (let a = e; a && a.nodeType === 1; a = a.parentElement) if (/invert\(1\)/.test(getComputedStyle(a).filter)) { const c = ink.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number).map(v => 255 - v), M = [[-0.574, 1.43, 0.144], [0.426, 0.43, 0.144], [0.426, 1.43, -0.856]];
@@ -178,7 +180,8 @@ async function roster(profile) {
           return { t: e.textContent, ink, box: tb(e) }; });
         return { sq, words }; });
       ok('  a real finger opens his tree: all 51 perks small squares with their pictures, none bigger than 30 points (rule 543)', pl.sq.length === 51 && pl.sq.every(b => b.pic && b.h <= 30 && b.w <= 30), pl.sq.length + ' perks: ' + pl.sq.slice(0, 3).map(b => b.t + ' ' + Math.round(b.w)).join(', '));
-      const c2 = cPick.concat(await contrasts(p, [].concat(pl.words.map((w, i) => ({ k: 'the form ' + i + ' ' + w.t.slice(0, 12), box: w.box, ink: w.ink, dark: true })))));
+      const inkDark = ink => { const c = (ink.match(/\d+(\.\d+)?/g) || [0, 0, 0]).slice(0, 3).map(Number); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] < 128; };   /* dark ink on paper: its ground the light side; light ink on the tape: the dark side */
+      const c2 = cPick.concat(await contrasts(p, [].concat(pl.words.map((w, i) => ({ k: 'the form ' + i + ' ' + w.t.slice(0, 12), box: w.box, ink: w.ink, dark: inkDark(w.ink) })))));
       ok('  and the pick\'s and the tree\'s words pass 4.5 to 1 plain and in the sun', passes(c2), worst(c2));
     } else { ok('  a real finger opens the perks', false, 'no pick'); ok('  and the words pass', false); }
     ok('  no page error', !(d.errs && d.errs.length), (d.errs || []).slice(0, 2).join(' | '));
