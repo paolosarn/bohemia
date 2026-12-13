@@ -1326,7 +1326,7 @@ async function run(prof, alpha) {
   const row = await rowOf(NAME), key = Object.keys(row).filter(k => ['dark', 'hole', 'riggers', 'curfew', 'mines', 'nails', 'wagon', 'tooth', 'lens', 'line', 'ink', 'packs', 'ward', 'tanks', 'anvils', 'cradles'].indexOf(k) >= 0)[0], G = row[key];
   c.G = G; c.row = row; c.light = (row.verb && row.verb.light_blocks) || 2;
   let s = await waitSign(NAME);
-  ok('T1 ' + NAME + ': his sign (the ' + ((s.boss.sign || {}).kind || '?') + ') is in the world' + (row.quiet ? ' (rule 454(a): no rumour, no words)' : ' and his rumour is on the feed'), !!(s.boss.sign && s.boss.sign.n === NAME) && (row.quiet ? !s.rumours[NAME] : !!s.rumours[NAME]),
+  ok('T1 ' + NAME + ': his sign (the ' + ((s.boss.sign || {}).kind || '?') + ') is in the world' + (row.rumour ? ' and his rumour is on the feed' : ' (no rumour in his row)'), !!(s.boss.sign && s.boss.sign.n === NAME) && (row.rumour ? !!s.rumours[NAME] : !s.rumours[NAME]),   /* SWEEP FOUR 12/13 (rule 553(b) lifted 454(a)'s freeze; 623(c) the lead is the reason): a quiet row has a rumour and a clue now, still no asker */
      s.boss.sign ? s.boss.sign.kind + ' at ' + s.boss.sign.x + ',' + s.boss.sign.y + ', his place ' + s.boss.sign.boss.x + ',' + s.boss.sign.boss.y : 'no sign');
   await clearCards();
   if (!row.quiet) await walkPast(fr, page, NAME);   /* rule 560(a): she asks on his own walk past her */
@@ -1336,8 +1336,8 @@ async function run(prof, alpha) {
   s = await st(); if (s.boss.sign && s.boss.sign.n === NAME && !s.boss.found[NAME]) { await go([s.boss.sign.x, s.boss.sign.y]); await settle(); }
   s = await st(); const f = s.boss.found[NAME]; c.f = f;
   const th = f ? await bossCard('thing', NAME, 30000) : null;   /* MEASURED 11/18: with two phones running, the sign's card came up after 12 s and covered the map for the next leg */
-  ok('T2 ' + (row.quiet ? 'nobody asks (rule 454(a)): at ' + row.lead.thing.head.replace(/^THE /, 'the ').toLowerCase() + ' one of yours stands with no line, his place marked, one button that walks nowhere (rule 560(a))' : row.lead.asker.name + ' asks; at the ' + row.lead.thing.head.replace(/^THE /, '').toLowerCase() + ' one of yours reads it out') + '; his place is marked',
-     (row.quiet ? !ak && !!th && th.text === '' && !!th.opts && th.opts.length === 1 : !!ak && !!th && th.text === row.lead.thing.says) && !!f && !!th && th.name !== 'YOU',
+  ok('T2 ' + (row.quiet ? 'nobody asks: at ' + row.lead.thing.head.replace(/^THE /, 'the ').toLowerCase() + ' one of yours reads his clue out (SWEEP FOUR: never an empty card), his place marked, one button that walks nowhere (rule 560(a))' : row.lead.asker.name + ' asks; at the ' + row.lead.thing.head.replace(/^THE /, '').toLowerCase() + ' one of yours reads it out') + '; his place is marked',
+     (row.quiet ? !ak && !!th && !!row.lead.thing.says && th.text === row.lead.thing.says && !!th.opts && th.opts.length === 1 : !!ak && !!th && th.text === row.lead.thing.says) && !!f && !!th && th.name !== 'YOU',
      (ak ? ak.name + ' asked' : 'nobody asked') + '; ' + (th ? th.name + ': "' + th.text.slice(0, 120) + '..."' : 'no card') + '; marked ' + (f ? f.x + ',' + f.y : 'NO'));
   if (th) { await shot('1_the_sign_read_out'); await pressCard(0); await page.waitForTimeout(600); }
   if (!f) { ok('the walk reached ' + NAME, false, 'the sign was not read'); clearInterval(guard); await d.close().catch(() => {}); return; }

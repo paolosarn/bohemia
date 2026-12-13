@@ -473,7 +473,7 @@
     "look": "cast_skirt",
     "draft": true
    },
-   "says": "Nobody comes in because they do not believe there is anything here, and the basement at Sunrise has two crates. Something big lives down there, from the fossil lab, so it pays {pay} batteries.",
+   "says": "Nobody comes in because they do not believe there is anything here, and the basement at Sunrise has two crates. Something big lives down there, from the fossil lab, so I pay {pay} batteries.",
    "draft": true
   },
   {
@@ -573,7 +573,7 @@
     "look": "cast_poncho",
     "draft": true
    },
-   "says": "Thirty people died here and nobody can say all their names. The pigment is in the art store on Charleston, on sabre-tooth ground, and it pays {pay} batteries.",
+   "says": "Thirty people died here and nobody can say all their names. The pigment is in the art store on Charleston, on sabre-tooth ground, and I pay {pay} batteries.",
    "draft": true
   },
   {

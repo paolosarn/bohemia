@@ -692,7 +692,12 @@
       st.recent.push(got.txt);
       if (st.recent.length > P.no_repeat) st.recent.splice(0, st.recent.length - P.no_repeat);
       var lv = st.lastVariant[item.kindId] = (st.lastVariant[item.kindId] || []);
-      lv.push(got.vi); var hold = Math.min(2, item.words.length - 1);
+      /* SWEEP FOUR 12/13 (ask row 1126, 'all this AI slop'): MEASURED one in-game week on the demo, 103 posts: 'heard {faction} are on
+         {road} coming our way. probably nothing. bring the kids in anyway.' from four different people, two more sentences from three,
+         because a kind only skipped the last TWO sentences it used. A kind now runs through all but two of its sentences before one
+         comes back (two left to pick between, so it never reads as a list), and the word-for-word memory holds a week (FEED's rows,
+         pace.no_repeat 120 > the week's 103). Gate: gates/the_words_and_the_events_gate.js F1 */
+      lv.push(got.vi); var hold = Math.max(Math.min(2, item.words.length - 1), item.words.length - 2);
       while (lv.length > hold) lv.shift();
       st.kindAt[item.kindId] = t;
       st.lastAt = t;

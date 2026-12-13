@@ -69,8 +69,67 @@ plumbing around the words:
 
 - EVENTS (W8a): the hungry kid's offer to clean the gear (his line) wants a choice with a gear-cleaning effect.
 - FEED (W8b, W8c): a reply whose request has scrolled off the phone; the company page's 'One heavies' post.
-- PATROL ONE F6 and N11 are taken here (W1, W6): no other lane needs to.
+- PATROL ONE fixed F6's first step and N11's one line in parallel (12/13m); this sweep kept their words and did the rest (W1, W6).
+- BOSSES TEN: the fight tip ('tip', shown on the boss's fight card) of THE BARBER to THE COLD is still empty; their clue and rumour are written here.
 
 ## THE FIXES
 
-(filled build by build, each with before and after)
+### BUILD 12/13x - EVERY LINE HAS ITS MOUTH (W1, W2, W3, W4, W5, W6, W7)
+
+TAB: the MAP (the road's people, the phone's feed, the boss clues) and RUN (Wendell on the Mob's stew row, the phone's MAIN step).
+
+- W1 THE SAUSAGE MAKER SAYS HOW. PATROL ONE fixed the first step and Wendell's wait in parallel (BUILD 12/13m, 'tap the bundle they
+  leave on the map'); this build kept their words and finished the rest in the same word, 'bundle': Wendell's offer ('Every fight leaves
+  a bundle of bodies under a tarp. Bag it, an hour's work. Bring me the sacks inside a day.'), the three-sacks step and wait ('Two dead
+  make about one sack; tap every bundle you leave on the map'), the six-hours step and wait ('Fight near the Mob, tap the bundle on the
+  map, and walk straight to his stall'). PROVEN BY PLAY at 390x844: a road fight won against three, the bundle lay on the map beside it,
+  ONE REAL TAP on it, an hour went by, 2 sacks of 37 kg went into the bag ('An hour nobody talks about. 2 sacks in the stash.').
+  Shots: records/target/sweep_four/after_up_T1_the_tarp_on_the_map.jpg, after_up_T2_tapped_the_sacks_in_the_bag.jpg. The quest's own
+  gate shows the new step on the phone's MAIN slot (THE QUEST LINES 19/0, Q7f).
+- W2 THE ANSWER HAS ITS MOUTH. The road's data says who says each answer: 128 answers are told by one of HIS OWN men ('by': 'crew'),
+  7 by the person the bracket used to name (an overpass man, a Red sergeant, a neighbour on her fence, the convoy boss twice, Lupe's
+  cousin, a woman in town); the bracket stage notes are gone (11). His own two lines kept word for word, in the right mouth: 'A WOMAN IN
+  TOWN: That stranger was lost before you guys came and saved the day. What do you want, a fucking cookie?' and 'A NEIGHBOUR ON HER
+  FENCE: That little girl ran home without even saying thanks. What, you want a fucking parade?'. The engine (slices/bohemia_road_events.js
+  __THE_ANSWER_HAS_ITS_MOUTH__, mouthOf): one of his men, never the main man and never the man the line is about, the event's seed picking
+  among his three best; read on both doors (the answer's post and the fight's end). Narration that said 'you' now says 'we' where his
+  man tells it ('We took the antibiotics...', 'We got out.'). AFTER, by play with real taps: 'RAUL: She runs on into the dark.' upright
+  (after_up_E_the_water_thief_2reply.jpg), sideways (after_side_E_the_water_thief_2reply.jpg) and on the 1920x1080 laptop
+  (after_wide_E_the_water_thief_2reply.jpg, screen law 17); 'RAUL: Thirty-one doors on his street...' (the bell); '@lupescousin: You got
+  my truck back...' after a won fight (after_up_E_the_raid_wagon_4after.jpg); 'A WOMAN IN TOWN: ...cookie?' sideways.
+- W3 EVERY BOSS HAS A LEAD. THE BARBER to THE COLD each have a clue one of his men reads at the sign (where he is, what he does to the
+  map, how to walk in, 'I marked it.'), with what the sign is ('a toe tag tied to a fence'), and a rumour on the feed from a person in
+  the valley, morbid realistic ('Paid the Cold to keep my mother in one of his trailers till the ground softens. Every week he wants
+  more. I can't stop paying. I can't bury her either.'). Still no asker (their rows stay quiet). Their fight tips are BOSSES TEN's (the
+  fight card): HANDED. PROVEN BY DATA AND THE CODE THAT DRAWS IT (slices/bohemia_bosses.js thing() draws T.says): I could not raise the
+  clue card on demand on the demo in three tries (the card waits for the sign walk), so there is no shot of it; the rotation gate
+  THE BARBER CHANGES THE MAP (quarantined, 600 s) is re-aimed to want the clue instead of an empty card.
+- W4 THE FEED DOES NOT REPEAT ITSELF IN A WEEK. engine/bohemia_feedstream.js: a kind runs through all but two of its sentences before
+  one comes back (it only skipped the last two); FEED's rows: the word-for-word memory holds 120 posts (a week measured at 103); WORDS'
+  bank: a party sighting has 16 sentences (10 new: 'watched {faction} carry something long down {road}, wrapped in a tarp. four of them
+  on it. heavy.'). The file rebuilt by its own tool (tools/bohemia_feed_build.py --check same).
+- W5 SIX EVENTS AGREE WITH THEMSELVES: the preacher asks for five; Desi says 'Somebody drank from the water cans last night, and RAUL is
+  the only one of us who isn't thirsty. Sort this shit out right now, boss, or I break RAUL's face.'; the bell: 'So many people died in
+  the crash with nobody to send them off. Every night at three I ring for one street. Tonight it is this one.'; A MAN WITH A THREE-LEGGED
+  DOG talks; 'Pay the tax.'; the plasma van says no 'he'. Shots: after_up_E_the_last_canteen_1card.jpg, after_up_E_the_three_oclock_bell_*,
+  after_up_E_the_dog_*, after_side_E_the_preacher_*.
+- W6 THE LEADERS' GRAMMAR: PATROL ONE fixed 'pays us' (12/13m, kept); this build fixed the other three ('stuffs its fucking face', 'is
+  done', 'was soft').
+- W7 THE LAKE: its narration posts on his company's own page (his crew's voice), so the mouth was right; the one 'him' for {man} is gone.
+- W9 (from LEDGER ONE's list, row 707, his vote 11/22: 'you keep referring to saying it pays. What do you mean it pays? Who's paying'):
+  19 contract lines still said 'it pays {pay} batteries' (17 board people in records/target/BOHEMIA_JOB_KINDS.json, 2 shelf people in
+  records/target/BOHEMIA_BOARD_SHELF.json). Each client now says who pays: 'Bring me his red ring and I pay {pay} batteries.' THE OLD
+  WORDS SHRINK's list frozen again from the game, pin 63 -> 51 (it can only go down). Note: BOARD_SHELF.json is baked from questbook
+  designs by tools/bohemia_run2_board_shelf.py; a re-bake would bring the two 'it pays' back from the designs (HANDED: whoever re-bakes).
+- Three of this build's new answers failed THE OLD WORDS SHRINK's grammar (a sentence with no verb, a colon) and were rewritten whole
+  ('His street has thirty-one doors.', 'Inside there are forty thousand in twenties...', 'We sit four quiet hours on the pump.'); the
+  bell's shot shows the first wording.
+
+GATE: THE WORDS AND THE EVENTS (gates/the_words_and_the_events_gate.js, registered) 13/0: Q the how and the sack math, M the mouths (135
+of 241 named, no bracket) and the engine on both doors, E the six events, B all 23 bosses a clue and a rumour, F the feed's rotation,
+memory and build, L the leaders' grammar, P planted mouths out and an empty clue go red, D on the demo a real tap puts 'RAUL: She runs on
+into the dark.' on the phone. Re-aimed: THE NEXT THREE CHANGE THE MAP T1 and T2 (a quiet boss has a rumour and a clue now).
+PRE-PUSH: DEMO BUILD 25/0, PAGES PUBLISH 31/0, THE OLD WORDS SHRINK 5/0, THE QUEST LINES 19/0, PATROL ONE (data) 8/0, AN EVENT'S FIGHT 10/0, DIALOGUE CATALOGUE
+63/0, ASK HAS A MOUTH 29/0. Red and the same on untouched main (checked in a clean copy of main): LANGUAGE 105/2 (the settlement
+screen's dial; the feed's twins frozen at 171, main has 183), EVERY BOSS HIS OWN MOUTH 13/1 (M7 the tracker's size), FEED STREAM 17/2
+(B2, B3), WHO SAYS THIS 8/1 (the walked city's face), THE FEED IS ALIVE 29/2 (C5b, posts from handles not in the file).

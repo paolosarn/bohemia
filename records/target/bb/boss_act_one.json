@@ -1523,7 +1523,9 @@
    "lead": {
     "thing": {
      "head": "THE FLYER",
-     "says": ""
+     "says": "It says FRESH CUTS. ASK FOR THE BARBER. Somebody wrote under it: he cuts more than hair. His shop has the striped pole out front. He paints a red and white stripe across every street round it, and his razor men stand on it. Cross it and somebody bleeds. I marked it.",
+     "what": "a flyer on a pole, a barber's pole drawn on it",
+     "draft": true
     }
    },
    "after": {
@@ -1573,6 +1575,12 @@
     },
     "draft": true,
     "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   },
+   "rumour": {
+    "who": "@lupita_braids",
+    "txt": "Don't cross the red and white stripe on the streets by the barbershop. My cousin went in for a shave and came back with a scarf on his neck. He doesn't take it off.",
+    "draft": true,
+    "by": "SWEEP FOUR 12/13 (ask row 1126): a boss found by a sign that said nothing; the rumour the first twelve have"
    }
   },
   {
@@ -1622,7 +1630,9 @@
    "lead": {
     "thing": {
      "head": "THE WALL",
-     "says": ""
+     "says": "Fresh ink on the wall: THIS BLOCK BELONGS TO THE INK. His tag is on the gates of the towns he owns, and those gates won't open for you. Every day his ink spreads a little further. His parlor sits in the middle of it. I marked it.",
+     "what": "a wall tagged in fresh black ink",
+     "draft": true
     }
    },
    "after": {
@@ -1678,6 +1688,12 @@
     },
     "draft": true,
     "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   },
+   "rumour": {
+    "who": "@gate_watch_maria",
+    "txt": "Two more gates got his tag this week. Everybody inside has his mark on their arm now, even the kids. They say the needle doesn't hurt. They're lying.",
+    "draft": true,
+    "by": "SWEEP FOUR 12/13 (ask row 1126): a boss found by a sign that said nothing; the rumour the first twelve have"
    }
   },
   {
@@ -1726,7 +1742,9 @@
    "lead": {
     "thing": {
      "head": "THE MAN AT THE BAR",
-     "says": ""
+     "says": "The man at the bar rolls up his sleeve. Bite marks, elbow to wrist. THE DOGS keeps the last kennel. By day his packs sleep in the runs. At night they hunt the streets round it, and they smell you three blocks off. Go by day. I marked it.",
+     "what": "a man at the bar with bite marks up his arm",
+     "draft": true
     }
    },
    "after": {
@@ -1780,6 +1798,12 @@
     },
     "draft": true,
     "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   },
+   "rumour": {
+    "who": "@oscar_nightwalk",
+    "txt": "Don't walk past the old kennel after dark. First you hear chains. Then nothing. Then you hear eating.",
+    "draft": true,
+    "by": "SWEEP FOUR 12/13 (ask row 1126): a boss found by a sign that said nothing; the rumour the first twelve have"
    }
   },
   {
@@ -1832,7 +1856,9 @@
    "lead": {
     "thing": {
      "head": "THE RADIO",
-     "says": ""
+     "says": "The radio's stuck on his channel: THE CLINIC IS CLOSED TO THE UNINSURED. THE WARD holds the last clinic and everything left in it. Inside his tape nobody heals, and a night there is a night your wounds stay open. The black crosses on the posts are where his reach ends. I marked it.",
+     "what": "a radio taped to a post with a black cross on it",
+     "draft": true
     }
    },
    "after": {
@@ -1881,6 +1907,12 @@
     },
     "draft": true,
     "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   },
+   "rumour": {
+    "who": "@sister_paz_702",
+    "txt": "Carried a man with a bad leg to the clinic. The Ward looked at his boots, not his leg. Said come back when you can pay. We buried him behind the laundromat.",
+    "draft": true,
+    "by": "SWEEP FOUR 12/13 (ask row 1126): a boss found by a sign that said nothing; the rumour the first twelve have"
    }
   },
   {
@@ -1932,7 +1964,9 @@
    "lead": {
     "thing": {
      "head": "THE GUTTER",
-     "says": ""
+     "says": "Somebody padlocked the gutter. The tag on it says RAIN IS THE CISTERN'S. He chains the tanks on every roof round his place. Walk his streets and his men take water off you every few hours. Carry extra, or go around. I marked it.",
+     "what": "a cut gutter with a padlock on it",
+     "draft": true
     }
    },
    "after": {
@@ -1988,6 +2022,12 @@
     },
     "draft": true,
     "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   },
+   "rumour": {
+    "who": "@abuela_nena",
+    "txt": "Four months, no rain. The one time it rained, it all went in his tanks. We put pots out on the street. His men came and took the pots.",
+    "draft": true,
+    "by": "SWEEP FOUR 12/13 (ask row 1126): a boss found by a sign that said nothing; the rumour the first twelve have"
    }
   },
   {
@@ -2042,7 +2082,9 @@
    "lead": {
     "thing": {
      "head": "THE MAN AT THE BAR",
-     "says": ""
+     "says": "The man at the bar shows you a helmet bent like a can. THE SMITH has the last forge that still lights. Round his place nobody mends a thing, not a strap, not a plate. Get there with your armour whole. I marked it.",
+     "what": "a man at the bar with a burned hand and a helmet bent like a can",
+     "draft": true
     }
    },
    "after": {
@@ -2095,6 +2137,12 @@
     },
     "draft": true,
     "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   },
+   "rumour": {
+    "who": "@tito_scrap",
+    "txt": "The Smith melts down whatever they bring him. Pots, rings, gold teeth. A lady brought him her husband's wedding ring. He kept it and gave her a nail.",
+    "draft": true,
+    "by": "SWEEP FOUR 12/13 (ask row 1126): a boss found by a sign that said nothing; the rumour the first twelve have"
    }
   },
   {
@@ -2145,7 +2193,9 @@
    "lead": {
     "thing": {
      "head": "THE RADIO",
-     "says": ""
+     "says": "A woman on the radio reads names: the babies born this week, then the mothers who didn't make it. That's THE MIDWIFE. Every birth in the valley goes through her house. The dark houses with one candle in the window are hers. She's not one to fight. She's one to meet. I marked it.",
+     "what": "a radio with a woman's voice reading names",
+     "draft": true
     }
    },
    "after": {
@@ -2157,6 +2207,12 @@
     "pic": "cradles",
     "card": "SHE GOES HOME WITH YOU",
     "card_none": "SHE GOES HOME WITH YOU"
+   },
+   "rumour": {
+    "who": "@lourdes_sews",
+    "txt": "Three babies on our street this month and the Midwife came for every one. She doesn't take batteries. She asks who's helping you, and she writes the name in a book.",
+    "draft": true,
+    "by": "SWEEP FOUR 12/13 (ask row 1126): a boss found by a sign that said nothing; the rumour the first twelve have"
    }
   },
   {
@@ -2210,7 +2266,9 @@
    "lead": {
     "thing": {
      "head": "THE SPRINKLER",
-     "says": ""
+     "says": "A sprinkler hisses on green grass behind a fence. Nobody eats it, grows on it or walks on it. THE SOIL keeps the golf courses and the water in the pipes under them. His flag is on the clubhouse. I marked it.",
+     "what": "a sprinkler hissing on grass behind a fence",
+     "draft": true
     }
    },
    "after": {
@@ -2265,6 +2323,12 @@
     },
     "draft": true,
     "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   },
+   "rumour": {
+    "who": "@beans_on_fairway",
+    "txt": "Grass so green it looks fake, a sprinkler on it all day. A kid on our block eats boiled cardboard. The Soil says the greens are for after.",
+    "draft": true,
+    "by": "SWEEP FOUR 12/13 (ask row 1126): a boss found by a sign that said nothing; the rumour the first twelve have"
    }
   },
   {
@@ -2319,7 +2383,9 @@
    "lead": {
     "thing": {
      "head": "THE ENVELOPE",
-     "says": ""
+     "says": "A seed envelope with a library number on it. SQUASH, 1987. THE SEED keeps every seed saved from before, in the drawers of an old library. His beds round it are fenced. Whatever you grow this year, you can't grow again without him. I marked it.",
+     "what": "a seed envelope stamped with a library number",
+     "draft": true
     }
    },
    "after": {
@@ -2382,6 +2448,12 @@
     },
     "draft": true,
     "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   },
+   "rumour": {
+    "who": "@abuela_tepary",
+    "txt": "Gave the Seed's men a can of beans for one packet of squash seed. Planted it. Nothing came up. Turns out they boil them first, so you keep coming back.",
+    "draft": true,
+    "by": "SWEEP FOUR 12/13 (ask row 1126): a boss found by a sign that said nothing; the rumour the first twelve have"
    }
   },
   {
@@ -2436,7 +2508,9 @@
    "lead": {
     "thing": {
      "head": "THE TIN",
-     "says": ""
+     "says": "An empty tin, no label, licked clean. Half the valley eats out of THE VAT now and nobody asks what's in it. He grows it in tanks at the old food plant, and his feed tanks are chained. I marked it.",
+     "what": "an empty tin with no label, licked clean",
+     "draft": true
     }
    },
    "after": {
@@ -2495,6 +2569,12 @@
     },
     "draft": true,
     "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   },
+   "rumour": {
+    "who": "@chava_lunchline",
+    "txt": "The Vat's grey stuff tastes like nothing and fills you up. My son asked the man at the tank what it is. He said protein. My son asked from what. The man laughed.",
+    "draft": true,
+    "by": "SWEEP FOUR 12/13 (ask row 1126): a boss found by a sign that said nothing; the rumour the first twelve have"
    }
   },
   {
@@ -2552,7 +2632,9 @@
    "lead": {
     "thing": {
      "head": "THE TAG",
-     "says": ""
+     "says": "A toe tag on the fence, with an address on it. THE COLD has the last compressor in the valley, at the old ice house. His reefer trailers round it are chained. Meat, medicine, anything that rots, he keeps it cold and you don't. I marked it.",
+     "what": "a toe tag tied to a fence",
+     "draft": true
     }
    },
    "after": {
@@ -2611,6 +2693,12 @@
     },
     "draft": true,
     "why": "BOSSES SIX 12/8, VAMILY rule 599 (records/BOHEMIA_BOSSES_SIX_A_BOSS_IS_A_FIXED_FIGHT_12_8_26.md): a fixed fight, the same men every time, dressed for this day whatever his strength or the calendar; 'against' is the crew a player has when he is ready for this rung (men, level, kit: tools/bohemia_eyes_five_killers.js), and he is a real fight for it (THE LAIRS ARE WORTH IT O1)"
+   },
+   "rumour": {
+    "who": "@reefer_rosa",
+    "txt": "Paid the Cold to keep my mother in one of his trailers till the ground softens. Every week he wants more. I can't stop paying. I can't bury her either.",
+    "draft": true,
+    "by": "SWEEP FOUR 12/13 (ask row 1126): a boss found by a sign that said nothing; the rumour the first twelve have"
    }
   }
  ],

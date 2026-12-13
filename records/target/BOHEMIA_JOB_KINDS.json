@@ -1158,7 +1158,7 @@
           "look": "cast_longcoat",
           "draft": true
         },
-        "says": "Two pump posts on the dam road went quiet this week, and quiet out there means somebody is listening. Walk to both and back, and it pays {pay} batteries at most, part of it for every crew you stop on the way.",
+        "says": "Two pump posts on the dam road went quiet this week, and quiet out there means somebody is listening. Walk to both and back, and I pay {pay} batteries at most, part of it for every crew you stop on the way.",
         "draft": true
       },
       {
@@ -1196,7 +1196,7 @@
           "look": "faction_mob",
           "draft": true
         },
-        "says": "A convoy comes down the dry road tonight with batteries that should be ours. Wait for it at the cut and stop it, and it pays {pay} batteries.",
+        "says": "A convoy comes down the dry road tonight with batteries that should be ours. Wait for it at the cut and stop it, and I pay {pay} batteries.",
         "draft": true,
         "by": "CONTENT 11/2"
       },
@@ -1236,7 +1236,7 @@
           "look": "faction_remnants",
           "draft": true
         },
-        "says": "Chuy Lento took two of our girls' carts and only comes out after dark. Bring me his red ring and it pays {pay} batteries.",
+        "says": "Chuy Lento took two of our girls' carts and only comes out after dark. Bring me his red ring and I pay {pay} batteries.",
         "draft": true,
         "by": "CONTENT 11/2"
       },
@@ -1256,7 +1256,7 @@
           "look": "cast_poncho",
           "draft": true
         },
-        "says": "Three wells out there, and I don't know which still give water or who is sitting on them. Go look at all three and tell me, and it pays {pay} batteries.",
+        "says": "Three wells out there, and I don't know which still give water or who is sitting on them. Go look at all three and tell me, and I pay {pay} batteries.",
         "draft": true,
         "by": "CONTENT 11/2"
       },
@@ -1276,7 +1276,7 @@
           "look": "faction_anarchists",
           "draft": true
         },
-        "says": "The tire yard sells to whoever pays, and whoever pays is shooting at us. Burn it to the ground and it pays {pay} batteries.",
+        "says": "The tire yard sells to whoever pays, and whoever pays is shooting at us. Burn it to the ground and I pay {pay} batteries.",
         "draft": true,
         "by": "CONTENT 11/2"
       },
@@ -1319,7 +1319,7 @@
           "look": "cast_cape",
           "draft": true
         },
-        "says": "The lab lion sleeps on my old eighteenth hole and eats my goats. One beast, very big. Kill it and it pays {pay} batteries.",
+        "says": "The lab lion sleeps on my old eighteenth hole and eats my goats. One beast, very big. Kill it and I pay {pay} batteries.",
         "draft": true,
         "by": "CONTENT 11/2"
       },
@@ -1339,7 +1339,7 @@
           "look": "faction_network",
           "draft": true
         },
-        "says": "Every night at three a woman's voice comes on every radio in the camp, reading prices. Find what is making it, and it pays {pay} batteries.",
+        "says": "Every night at three a woman's voice comes on every radio in the camp, reading prices. Find what is making it, and I pay {pay} batteries.",
         "draft": true,
         "by": "CONTENT 11/2"
       },
@@ -1360,7 +1360,7 @@
           "look": "faction_church",
           "draft": true
         },
-        "says": "They keep our people in a dog pen and sell them to the mines. Open that pen and bring one of them home to me, and it pays {pay} batteries.",
+        "says": "They keep our people in a dog pen and sell them to the mines. Open that pen and bring one of them home to me, and I pay {pay} batteries.",
         "draft": true,
         "by": "CONTENT 11/2"
       },
@@ -1380,7 +1380,7 @@
           "look": "cast_barearms",
           "draft": true
         },
-        "says": "Something sleeps in the old water park and takes a goat every night. Find where it sleeps and clear it out, and it pays {pay} batteries.",
+        "says": "Something sleeps in the old water park and takes a goat every night. Find where it sleeps and clear it out, and I pay {pay} batteries.",
         "draft": true,
         "by": "WORLD 9 11/5"
       },
@@ -1400,7 +1400,7 @@
           "look": "cast_poncho",
           "draft": true
         },
-        "says": "My grandson eats at the stew cart every night and comes home happy. Find out what is in that stew for me, and it pays {pay} batteries.",
+        "says": "My grandson eats at the stew cart every night and comes home happy. Find out what is in that stew for me, and I pay {pay} batteries.",
         "draft": true,
         "by": "WORLD 9 11/5"
       },
@@ -1421,7 +1421,7 @@
           "look": "cast_widebrim",
           "draft": true
         },
-        "says": "The vultures have circled past the wash since morning, so something big is dead out there. Go see what it is and tell me where, and it pays {pay} batteries and a share.",
+        "says": "The vultures have circled past the wash since morning, so something big is dead out there. Go see what it is and tell me where, and I pay {pay} batteries and a share.",
         "draft": true,
         "by": "WORLD 9 11/5"
       },
@@ -1441,7 +1441,7 @@
           "look": "faction_church",
           "draft": true
         },
-        "says": "Every Thursday a man walks the drug down Boulder Highway and the clinic fills up. Follow him and tell me who he answers to, and it pays {pay} batteries.",
+        "says": "Every Thursday a man walks the drug down Boulder Highway and the clinic fills up. Follow him and tell me who he answers to, and I pay {pay} batteries.",
         "draft": true,
         "by": "WORLD 9 11/5"
       },
@@ -1482,7 +1482,7 @@
           "look": "cast_longcoat",
           "draft": true
         },
-        "says": "One of my sabre-tooths has lived in the red rocks since the fences went down, and it is very good at killing. Bring me proof it is dead and it pays {pay} batteries.",
+        "says": "One of my sabre-tooths has lived in the red rocks since the fences went down, and it is very good at killing. Bring me proof it is dead and I pay {pay} batteries.",
         "draft": true,
         "by": "WORLD 9 11/5"
       },
@@ -1504,22 +1504,22 @@
           "look": "cast_satchel",
           "draft": true
         },
-        "says": "The lab grew one ground sloth and it walked home to Tule Springs, where its bones were found, and now it flattens tents. Put it down and it pays {pay} batteries.",
+        "says": "The lab grew one ground sloth and it walked home to Tule Springs, where its bones were found, and now it flattens tents. Put it down and I pay {pay} batteries.",
         "draft": true,
         "by": "WORLD 9 11/5"
       },
       {"id": "jb-escort-tanks", "title": "Walk the propane tanks to the truck stop", "skulls": 1, "pay": 40, "tiers": ["camp", "town"], "when": null, "client": {"name": "Lalo Ferrán", "from": "who fills the tanks behind the laundromat", "look": "cast_satchel", "draft": true}, "says": "Six tanks on a cart and a road with nobody on it, which is what worries me. Walk them to the truck stop, and every tank that gets there is part of {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
       {"id": "jb-escort-seed", "title": "Bring the seed sacks up from the river", "skulls": 2, "pay": 80, "tiers": ["town", "fortress"], "when": null, "client": {"name": "Hermana Rocío", "from": "who keeps the greenhouse alive", "look": "cast_poncho", "draft": true}, "says": "The seed came up the river from Laughlin and somebody already knows it did. Bring the sacks to us whole, and {pay} batteries, less for every sack you lose.", "draft": true, "by": "JOBS 11/10"},
-      {"id": "jb-escort-clinic", "title": "Ride with the clinic's van to the hospital", "skulls": 3, "pay": 168, "tiers": ["fortress"], "when": null, "client": {"name": "Doctora Amaya", "from": "who runs the clinic out of a school", "look": "cast_longcoat", "draft": true}, "says": "The van carries every pill we have left and three crews want it. Ride with it to the hospital and keep it moving, and it pays {pay} batteries if the boxes get there.", "draft": true, "by": "JOBS 11/10"},
+      {"id": "jb-escort-clinic", "title": "Ride with the clinic's van to the hospital", "skulls": 3, "pay": 168, "tiers": ["fortress"], "when": null, "client": {"name": "Doctora Amaya", "from": "who runs the clinic out of a school", "look": "cast_longcoat", "draft": true}, "says": "The van carries every pill we have left and three crews want it. Ride with it to the hospital and keep it moving, and I pay {pay} batteries if the boxes get there.", "draft": true, "by": "JOBS 11/10"},
       {"id": "jb-hold-pumps", "title": "Hold the pump house till morning", "skulls": 1, "pay": 43, "tiers": ["camp", "town"], "when": null, "client": {"name": "Don Abel", "from": "who keeps the water running", "look": "cast_bedroll", "draft": true}, "says": "They came for the pump house last week and broke the lock. They will come again before the week is out. Stand there when they do, and {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
-      {"id": "jb-hold-market", "title": "Keep the market standing two nights", "skulls": 2, "pay": 121, "tiers": ["town", "fortress"], "when": null, "client": {"name": "Señora Quintero", "from": "who rents the stalls", "look": "cast_skirt", "draft": true}, "says": "Twice they kicked the stalls over and took the till. Keep the market standing two nights, and it pays {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
+      {"id": "jb-hold-market", "title": "Keep the market standing two nights", "skulls": 2, "pay": 121, "tiers": ["town", "fortress"], "when": null, "client": {"name": "Señora Quintero", "from": "who rents the stalls", "look": "cast_skirt", "draft": true}, "says": "Twice they kicked the stalls over and took the till. Keep the market standing two nights, and I pay {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
       {"id": "jb-hold-substation", "title": "Hold the substation three nights", "skulls": 3, "pay": 251, "tiers": ["fortress"], "when": null, "client": {"name": "Ingeniera Paz", "from": "who keeps the last lines live", "look": "cast_shortcoat", "draft": true}, "says": "The substation is the only light this side of the wash. They know it, and they keep coming. Hold it three nights, and {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
       {"id": "jb-carry-insulin", "title": "Carry the cold box to the camp", "skulls": 1, "pay": 11, "tiers": ["camp", "town", "fortress"], "when": null, "client": {"name": "Enfermera Lupe", "from": "who sleeps next to the fridge", "look": "cast_apron", "draft": true}, "says": "A cold box of insulin, and a girl at the camp who needs it by Friday. Carry it there and get it signed for, and {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
       {"id": "jb-carry-deed", "title": "Carry the deed to the courthouse", "skulls": 2, "pay": 20, "tiers": ["town", "fortress"], "when": null, "client": {"name": "Licenciado Barrera", "from": "who still files papers nobody reads", "look": "cast_cape", "draft": true}, "says": "A deed, a stamp and a man at the courthouse who will make it real. Some people would rather it never got there. Carry it, and {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
       {"id": "jb-carry-fuses", "title": "Carry the fuses over the pass", "skulls": 3, "pay": 30, "tiers": ["fortress"], "when": null, "client": {"name": "Maestro Tirado", "from": "who fixes what the grid broke", "look": "cast_barearms", "draft": true}, "says": "Twelve fuses, the last ones in the valley, and the other side of the pass is dark without them. Carry them over, and {pay} batteries when they are signed for.", "draft": true, "by": "JOBS 11/10"},
       {"id": "jb-clear-lot", "title": "Run the squatters off the car lot", "skulls": 1, "pay": 43, "tiers": ["camp", "town"], "when": null, "client": {"name": "Chuy Valdés", "from": "who wants his lot back", "look": "cast_widebrim", "draft": true}, "says": "A crew moved onto my car lot and strips the cars at night. Run them off, and {pay} batteries, and more for every one you put down.", "draft": true, "by": "JOBS 11/10"},
       {"id": "jb-clear-motel", "title": "Clear the crew out of the motel", "skulls": 2, "pay": 80, "tiers": ["town", "fortress"], "when": null, "client": {"name": "Madre Inés", "from": "who runs the soup line", "look": "cast_cape", "draft": true}, "says": "The motel by the freeway was ours, beds for the soup line. A crew took it and charges at the door. Clear them out, and {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
-      {"id": "jb-clear-yard", "title": "Take back the bus yard", "skulls": 3, "pay": 120, "tiers": ["fortress"], "when": null, "client": {"name": "Comandante Ruelas", "from": "who wants the buses running", "look": "cast_pack", "draft": true}, "says": "Forty buses and the diesel to move them, and a gang sitting on all of it. Take the yard back, and it pays {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
+      {"id": "jb-clear-yard", "title": "Take back the bus yard", "skulls": 3, "pay": 120, "tiers": ["fortress"], "when": null, "client": {"name": "Comandante Ruelas", "from": "who wants the buses running", "look": "cast_pack", "draft": true}, "says": "Forty buses and the diesel to move them, and a gang sitting on all of it. Take the yard back, and I pay {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
       {"id": "jb-collect-tito", "title": "Collect what Tito owes the bar", "skulls": 1, "pay": 35, "tiers": ["camp", "town"], "when": null, "client": {"name": "Mama Ceci", "from": "who runs the bar with no sign", "look": "faction_anarchists", "draft": true}, "says": "Tito drank a month on my tab and moved across the wash. Bring back what he owes, however you do it, and {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
       {"id": "jb-collect-rent", "title": "Collect the rent from the garage", "skulls": 2, "pay": 64, "tiers": ["town", "fortress"], "when": null, "client": {"name": "Don Ignacio", "from": "who owns the street, on paper", "look": "cast_shortcoat", "draft": true}, "says": "The garage on my street has not paid in three months and keeps the lights on with my power. Collect the rent, and {pay} batteries.", "draft": true, "by": "JOBS 11/10"},
       {"id": "jb-collect-chips", "title": "Collect the casino's markers", "skulls": 3, "pay": 93, "tiers": ["fortress"], "when": null, "client": {"name": "El Gordo Baez", "from": "who still keeps the casino's books", "look": "faction_mob", "draft": true}, "says": "A man owes the house markers from before the money died, and the house never forgets. Collect them, and {pay} batteries.", "draft": true, "by": "JOBS 11/10"},

@@ -12093,6 +12093,15 @@ GATES = [
      "bank still decoding is silent, never the old synth (the old one only if it failed); S6 no live song while its recording comes, no old "
      "steps; S7 no live take a quarter or more noise (NO SAND); S8 the demo at phone size, door to the first town: no 8/11 syllable, no live "
      "song step after first play, the street's jobs a second apart. --plant S3 to S8 red; --no-page the file legs alone (40 s). About 3 minutes", True),
+    ('THE WORDS AND THE EVENTS', ['node', 'gates/the_words_and_the_events_gate.js'],
+     "SWEEP FOUR gate, 12/13, ask rows 1138, 1126, 1000 (Paolo 12/13: 'a full sweep of all this AI slop'; row 1000: 'How am I supposed to do "
+     "this?'). Record records/BOHEMIA_SWEEP_FOUR_THE_WORDS_AND_THE_EVENTS_12_13_26.md. Q the Sausage Maker says how (the tarp, the tap, the "
+     "hour) on every beat that needs the dead, and 'two dead make about one sack' is what the code does; M the road's answers name their "
+     "mouth (no stage note in brackets, 135 or more named: 128 of his men, 7 named people), the engine reads it on both doors; E six events "
+     "agree with themselves; B every one of the 23 bosses has a clue with words and a rumour; F the feed cycles a kind's sentences and "
+     "remembers a week, the built file is the bank's and the rows'; L no singular verb after a town's name; P planted mouths out and an "
+     "empty clue go red; D on the demo upright a real tap puts 'NAME: She runs on into the dark.' under one of his men. About 40 s "
+     "(--no-drive the data alone, 1 s)", False),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

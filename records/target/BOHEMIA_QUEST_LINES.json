@@ -146,7 +146,7 @@
      "at": "stall",
      "mark": "WENDELL",
      "step": "Talk to Wendell at his sausage stall on the Mob's stew row.",
-     "says": "You're the crew fighting out on the road, right? You leave a lot of bodies out there. Bag them and bring me the meat inside a day. I pay what the stew pot pays.",
+     "says": "You're the crew fighting out on the road, right? Every fight leaves a bundle of bodies under a tarp. Bag it, an hour's work. Bring me the sacks inside a day. I pay what the stew pot pays.",
      "options": [
       {
        "t": "We'll bring them.",
@@ -257,12 +257,12 @@
      "who": "wendell",
      "at": "stall",
      "mark": "WENDELL WANTS MORE",
-     "step": "Bring Wendell three sacks at once, each inside a day of its fight.",
+     "step": "Bring Wendell three sacks at once, each inside a day of its fight. Two dead make about one sack; tap every bundle you leave on the map.",
      "needs": {
       "dead": 3,
       "fresh_h": 24
      },
-     "waits": "Three sacks, man. One sack doesn't keep my line going.",
+     "waits": "Three sacks, man. One sack doesn't keep my line going. Two dead fill a sack. Do the math and bag every one you drop.",
      "says": "Three sacks. Damn, you're good at this. The line goes round the block now.",
      "options": [
       {
@@ -301,12 +301,12 @@
      "who": "wendell",
      "at": "stall",
      "mark": "WENDELL WANTS IT FRESHER",
-     "step": "Sell Wendell meat inside six hours of the fight.",
+     "step": "Sell Wendell meat inside six hours of the fight. Fight near the Mob, tap the bundle on the map, and walk straight to his stall.",
      "needs": {
       "dead": 1,
       "fresh_h": 6
      },
-     "waits": "Six hours, I said. That one's been sitting. It tastes like the drum.",
+     "waits": "Six hours, I said. That one's been sitting. It tastes like the drum. Drop them close to here and come straight over.",
      "says": "Six hours old. That's the good stuff. People can taste the difference.",
      "options": [
       {

@@ -184,7 +184,7 @@
                     "name": "{man}",
                     "hp": 8
                   },
-                  "say": "The current takes {man}'s legs out and slams him into the rack. No pack."
+                  "say": "The current takes {man}'s legs out from under and into the rack. No pack."
                 }
               }
             }

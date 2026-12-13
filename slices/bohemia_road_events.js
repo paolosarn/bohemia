@@ -239,7 +239,7 @@
     return town;
   }
   function apply(fx, ctx) {
-    fx = fx || {}; ctx = ctx || {}; var id = ctx.id || 'road', out = { say: fx.say || '', fight: false, got: [] };
+    fx = fx || {}; ctx = ctx || {}; var id = ctx.id || 'road', out = { say: fx.say || '', by: fx.by || null, fight: false, got: [] };   /* SWEEP FOUR: who says the answer (__THE_ANSWER_HAS_ITS_MOUTH__) */
     if (fx.chance) { var b = Math.random() < (+fx.chance.p || 0.5) ? fx.chance.yes : fx.chance.no;
       /* __THE_ROAD_MORE__ (WORLD 14, 11/10): what stands BESIDE the chance is paid too (its hours, its cost), the branch laid over it.
          MEASURED: a choice of 'an hour, then a chance' took no hour, and 'three nights of water, then a chance of sickness' gave no
@@ -298,6 +298,35 @@
      The gate: gates/an_events_fight_is_the_fight_it_promised_gate.js. ==== */
   function MP() { try { return root.BohemiaManPicker || (root.parent && root.parent !== root && root.parent.BohemiaManPicker) || null; } catch (e) { return root.BohemiaManPicker || null; } }
   function bestOf(n) { var P = MP(); try { if (P && P.company && P.best) return P.best(P.company(), n); } catch (e) {} return null; }
+  /* ==== __THE_ANSWER_HAS_ITS_MOUTH__ (SWEEP FOUR 12/13/26, ask row 1126; the 9/20 law: text comes from a mouth, no narrator).
+     MEASURED: a quiet answer goes on the phone as 'NAME: words', NAME the stranger who stopped him, and 128 of the 241 answers in
+     records/target/BOHEMIA_ROAD_EVENTS.json were a narrator's line ('A WOMAN WITH TWO JUGS: She runs on into the dark.', 'A CROW ON A
+     BODY: The crow goes back to work.'); 11 more hid a second person in brackets ('DOÑA LUPE: (Lupe's cousin, out of breath) You got
+     my truck back'). NOW an answer's fx may say who says it: by 'crew' is one of HIS men telling what happened (never the main man,
+     never the man the line is about, the event's own seed picks among his three best so one man does not tell them all); by
+     { name, look } is the person the data names (the convoy boss, a neighbour on her fence); no by is the stranger, as before.
+     Only the mouth moves; the words stay the data's. Gate: gates/the_answer_has_its_mouth_gate.js ==== */
+  function seedN(str) { var h = 2166136261; str = String(str || ''); for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function teller(not, seed) {
+    var P = MP(), L = []; try { L = (P && P.company) ? P.company() : []; } catch (e) { L = []; }
+    if (!L || !L.length) { try { var RMm = root.BohemiaRoadMore && root.BohemiaRoadMore.men ? root.BohemiaRoadMore.men() : []; L = (RMm || []).map(function (m) { return { name: m.name, look: m.look || null, you: false }; }); } catch (e) { L = []; } }   /* the map's own read of his men (WORLD 14's, the one {man} comes from) when the picker is not on this page */
+    var bad = (not || []).filter(Boolean).map(function (x) { return String(x).toUpperCase(); });
+    var pool = (L || []).filter(function (m) { return m && m.name && !m.you && bad.indexOf(String(m.name).toUpperCase()) < 0; });
+    if (!pool.length) return null;
+    var order = null; try { order = P && P.best ? P.best(pool, 3) : null; } catch (e) { order = null; }
+    var names = (order && order.length) ? order : pool.slice(0, 3).map(function (m) { return m.name; });
+    var pick = names[seedN(seed) % names.length], m = null; pool.forEach(function (x) { if (x.name === pick) m = x; });
+    m = m || pool[0];
+    return { name: String(m.name).toUpperCase(), look: m.look || null, from: 'one of yours' };
+  }
+  function mouthOf(by, who, cx, seed) {
+    who = who || {};
+    if (!by) return who;
+    if (by === 'crew') return teller([cx && cx.man, cx && cx.other], seed) || who;
+    if (typeof by === 'object' && by.name) return { name: fill(String(by.name), cx || {}), look: by.look ? fill(String(by.look), cx || {}) : who.look, from: by.from ? fill(String(by.from), cx || {}) : null };
+    return who;
+  }
+  /* ==== /__THE_ANSWER_HAS_ITS_MOUTH__ ==== */
   function fightFor(f, ctx) {
     var k = f.ours | 0;
     if (k > 0 && !ctx.only) {
@@ -341,7 +370,8 @@
     if (o.withdrew || o.retreated) fx = {};   /* RUN SIX __A_RETREAT_GETS_HIM_AWAY__ (rule 413(d)): a run for the edge is no loss: the losing end does not run */
     var r = apply(fx, F.ctx);
     root.__ROADEV_FOUGHT = (root.__ROADEV_FOUGHT || []).concat([{ id: F.id, won: won }]).slice(-20);
-    var line = (F.ctx.name ? F.ctx.name + ': ' : '') + (r.say || (won ? 'They are down.' : 'You got out of it.')) + (r.got.length ? ' (' + r.got.join(', ') + ')' : '');
+    var mo = mouthOf(r.by, { name: F.ctx.name, look: F.ctx.look }, F.ctx.cx, F.id);   /* SWEEP FOUR __THE_ANSWER_HAS_ITS_MOUTH__ */
+    var line = (mo.name ? mo.name + ': ' : '') + (r.say || (won ? 'They are down.' : 'You got out of it.')) + (r.got.length ? ' (' + r.got.join(', ') + ')' : '');
     setTimeout(function () { say(line); }, 900);   /* draft:true */
     if (F.ctx.leg && typeof F.ctx.leg === 'function') { try { F.ctx.leg(won, o); } catch (e) {} }
   });
@@ -534,13 +564,14 @@
   function chose(e, o, cx) {
     var who = { name: fill((e.who || {}).name, cx), look: fill((e.who || {}).look, cx), from: fill((e.who || {}).from, cx) }, fx = fillFx(o.fx, cx);   /* __THE_ROAD_MORE__: his man's own look */
     if (fx && fx.flag && cx) { var s0 = st(); s0.fctx = s0.fctx || {}; s0.fctx[fx.flag] = cx; put(s0); }   /* a chain remembers what the map said (the town, the faction) */
-    var r = apply(fx, { id: e.id, name: who.name, opt: (e.opts || []).indexOf(o), again: function () { ask(e, cx); } });
+    var r = apply(fx, { id: e.id, name: who.name, look: who.look, cx: cx, opt: (e.opts || []).indexOf(o), again: function () { ask(e, cx); } });
+    var mo = mouthOf(r.by, who, cx, e.id);   /* SWEEP FOUR __THE_ANSWER_HAS_ITS_MOUTH__: the answer's own mouth (the stranger, one of his men, or the person the data names) */
     var s = st(); s.log.push({ id: e.id, chose: o.t, day: day() }); s.log = s.log.slice(-60); put(s);
     root.__ROADEV_CHOSE = (root.__ROADEV_CHOSE || []).concat([{ id: e.id, t: o.t, got: r.got }]);
     happened((who.name || 'Someone') + ' on the road: ' + o.t);
-    if (r.say && (r.fight || !QUIET.on)) feed('@theroad', (who.name ? who.name + ': ' : '') + r.say);   /* the quiet card below posts its own line */
+    if (r.say && (r.fight || !QUIET.on)) feed('@theroad', (mo.name ? mo.name + ': ' : '') + r.say);   /* the quiet card below posts its own line */
     if (r.fight) { close(false); return; }
-    card({ quiet: true, look: who.look, name: who.name, from: who.from, text: r.say || '...', got: r.got, head: 'ON THE ROAD', opts: [{ t: 'GO ON', fn: function () { close(); } }] });   /* __A_QUIET_EVENT_IS_A_POST__: his answer, nothing to decide */
+    card({ quiet: true, look: mo.look, name: mo.name, from: mo.from, text: r.say || '...', got: r.got, head: 'ON THE ROAD', opts: [{ t: 'GO ON', fn: function () { close(); } }] });   /* __A_QUIET_EVENT_IS_A_POST__: his answer, nothing to decide */
   }
 
   function status() {
@@ -549,7 +580,7 @@
       seen: Object.keys(s.seen), flags: s.flags, card: !!UP, fighting: !!FIGHT, firstMinuteLeftMs: Math.round(firstMinuteLeft()) };
   }
   root.BohemiaRoadEvents = { QUIET: QUIET, load: load, ready: function () { return !!EV; }, step: step, fire: fire, card: card, close: close, apply: apply, tagOf: tagOf, heardOf: heardOf, heardTag: heardTag,
-    status: status, data: function () { return { events: EV }; }, up: function () { return !!UP; },
+    status: status, mouthOf: mouthOf, data: function () { return { events: EV }; }, up: function () { return !!UP; },
     fighting: function () { return !!FIGHT; }, picking: function () { return !!(FIGHT && FIGHT.picking); }, best: bestOf, held: function () { return { held: !!HELD, aside: !!(UP && UP.aside) }; } };
   load();
 })(typeof window !== 'undefined' ? window : this);

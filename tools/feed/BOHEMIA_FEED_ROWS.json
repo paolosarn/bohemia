@@ -21,7 +21,7 @@
   "real_gap_s": 12,
   "live_jump_min": 90,
   "keep": 80,
-  "no_repeat": 40,
+  "no_repeat": 120,
   "reply_chance": 0.3,
   "big_reply_chance": 0.9,
   "title_case": [

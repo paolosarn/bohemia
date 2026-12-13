@@ -2401,8 +2401,84 @@
       "ah"
      ],
      "draft": true
+    },
+    {
+     "en": "{faction} went past the school on {road} at noon. the kids counted their guns out loud. nobody told them to stop.",
+     "tags": [
+      "saw",
+      "ah"
+     ],
+     "draft": true
+    },
+    {
+     "en": "my dog won't stop barking at {road}. {faction} walked through there an hour ago. he remembers the last time.",
+     "tags": [
+      "saw"
+     ],
+     "draft": true
+    },
+    {
+     "en": "{faction} stopped at the corner by {town} and asked who lives here. we said nobody. they wrote it down anyway.",
+     "tags": [
+      "saw",
+      "ah"
+     ],
+     "draft": true
+    },
+    {
+     "en": "watched {faction} carry something long down {road}, wrapped in a tarp. four of them on it. heavy.",
+     "tags": [
+      "saw",
+      "ah"
+     ],
+     "draft": true
+    },
+    {
+     "en": "{faction} on {road} again. third time this week, same time. that's not passing through, that's a route.",
+     "tags": [
+      "saw"
+     ],
+     "draft": true
+    },
+    {
+     "en": "heard {faction} took the long way round {town} today. something out there scares them. i'd like to meet it.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
+    },
+    {
+     "en": "{faction} camped at {place} last night. this morning the fire's out and one shoe is still in the ashes.",
+     "tags": [
+      "saw",
+      "ah"
+     ],
+     "draft": true
+    },
+    {
+     "en": "saw {faction} trade a woman two jugs for her wedding ring outside {town}. she didn't even look at the ring.",
+     "tags": [
+      "saw"
+     ],
+     "draft": true
+    },
+    {
+     "en": "{faction} walking {road} with their shirts pulled over their mouths. either it's the dust or they know something.",
+     "tags": [
+      "saw",
+      "ah"
+     ],
+     "draft": true
+    },
+    {
+     "en": "heard {faction} are sleeping in the parking garage near {town}. turn your lights off early.",
+     "tags": [
+      "heard"
+     ],
+     "draft": true
     }
-   ]
+   ],
+   "why_more": "SWEEP FOUR 12/13 (ask row 1126): sentences 7 to 16 added; with six, four people said the same sentence in one week"
   },
   {
    "id": "faction_war",
