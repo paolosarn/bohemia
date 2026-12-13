@@ -28,7 +28,8 @@ Nine across his 390 phone is 37.7 px a tile. Folding a line into 5 + 4 needs fou
 the stash upright (INVENTORY ends at 696 of 844, STATS' hint line at 741), so four rows fit only at 42 px a tile, 4 px wider than
 nine across, and a line folded in two no longer reads as one line of men. The space went to the face instead: the crop makes a
 37.7 px tile show the eyes about 15 px across, where the old 46 px tile showed them 12.6 px across under a name plate and a helmet.
-On his phone on its side the strip is 41.3 x 51.7 a tile; on a computer up to 76 px.
+Tiles: 37.7 x 45.2 on his phone upright (5:6), 41.3 x 41.3 on its side (square, so the strip is no taller than the old 87 px
+one and the stash stays on the glass), up to 76 px wide on a computer.
 
 ## What shipped (AFTER, records/target/roster_two/after_*.png)
 1. THE FACE, NOT THE HELMET (624(a)). slices/bohemia_crew_tile.js, ONE function any screen may call (`BohemiaCrewTile.fill(el,
@@ -45,16 +46,21 @@ On his phone on its side the strip is 41.3 x 51.7 a tile; on a computer up to 76
    kept on his own sheet: the mood face (his mood line on his card, rule 591(c)), the knockdown beads (an injury is a mark on his
    HITPOINTS bar, rule 582).
 4. STATIC SLOTS (624(e)): FRONT, BACK, KEPT and LAID UP are one CSS grid each, `repeat(9, minmax(0,1fr))`, every cell a portrait's
-   4:5 by `aspect-ratio`, everything inside it absolutely placed, so no content can size a box. Empty places are a faint outline.
+   5:6 by `aspect-ratio` (square on a phone on its side), everything inside it absolutely placed, so no content can size a box.
+   Empty places are a faint outline.
 5. THE GATE: gates/the_crew_screen_shows_faces_gate.js, in the suite as THE CREW SCREEN SHOWS FACES.
 
 ## Proof (gate, this round)
-THE CREW SCREEN SHOWS FACES 37 / 0 on his phone upright (390 x 844), a 360 phone and his phone on its side (844 x 390): all 174
+THE CREW SCREEN SHOWS FACES 40 / 0 on his phone upright (390 x 844), a 360 phone and his phone on its side (844 x 390): all 174
 measured portraits frame their eyes inside 0.34 to 0.50; on the glass every man's eye line at 0.42, spread 0.000; every tile the
 bare portrait through its crop (ten wear a helmet, all bare); max one mark (OSO days, TITO days, DESI plus); 18 slots one box
-(37.67 x 47.08 upright, 41.34 x 51.67 sideways), and after a REAL pointer drag from FRONT into an empty BACK place every box is
-where it was (0.0 px moved). `--plant` (content-sized empties, a second mark, a top-of-head crop) turns 7 legs red.
+(37.67 x 45.20 upright, 41.34 x 41.34 sideways), and after a REAL pointer drag from FRONT into an empty BACK place every box is
+where it was (0.0 px moved); the picked man talks on his tile and after his line it is the bare crop again (0.0% off).
+`--plant` (content-sized empties, a second mark, a top-of-head crop, the old talk) turns 8 legs red.
 A 360 px phone holds nine across at 34 px; the gate holds 36 on his 390 phone and 33 on a 360 one.
+A BUG CAUGHT ON THE WAY: the picked man's tile 'talks' (his line, the mouth on the beat), and the old talk repainted the WHOLE
+portrait with his helmet over the tile, uncropped, so the helmet came back the moment he was picked. The tile has its own talk
+now (the same four mouths, through the crop, bare-headed), and one-pass painting makes the tile exact to the portrait.
 
 ## His standing screen laws, checked line by line (records/BOHEMIA_HIS_STANDING_SCREEN_LAWS_12_12_26.md)
 1 buttons on the phone: no new button; the tiles are the line itself, pressed where they stand as before. 2 the phone never covers
@@ -70,6 +76,12 @@ The tile is the photograph on a crew list: the face, the name, nothing else; the
 - gates/no_face_from_a_body_gate.js (already QUARANTINED, STALE on other screens): its crew-screen leg compares a tile to the
   portrait THROUGH the tile's crop (rule 624(a)), still pixel for pixel, still refusing a body crop.
 - Others the batch named are in the handoff block (handoffs/ROSTER.md) with their numbers.
+
+## The old floors, named where the newer ruling replaced them
+tools/bohemia_no_scroll.js (the sweep SCROLLING IS ILLEGAL reads) gets two named exceptions, each with its ruling: the crew line's
+places are one fixed grid of nine at every glass (rule 624(e)), never under 33 x 33, in place of the 44 px press floor; and the
+first name and the one mark on a crew tile are a label and a badge (rule 624(b), 607 'I like it smaller than you do'), 6 px or more,
+in place of the 11 px word floor. The town's man picker keeps 11 px names (its sheets are held to the floor).
 
 ## Routed
 - PHONE ONE: the fight's line-up moving into the phone can draw each man with `BohemiaCrewTile.fill(el, man)` (load
