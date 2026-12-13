@@ -82,3 +82,18 @@ Picture: records/target/coordinator_eyes/wide_1920_smith_day52_12_13q.png. On th
 slots with readable prices (better). Still wrong on the laptop: L2 the bottom 300 px of the screen is still flat black; the panel is
 see-through, so the town's people and buildings show through the bag, which reads as faint lines with no slots drawn; the phone is
 still not in the shop. For WIDE ONE (queued). The phone-size check of 12/13o is the patrol's.
+
+## ROUND FOUR: HIS TWO LAPTOP COMPLAINTS, FIXED BY THE COORDINATOR (BUILD 12/13w; ask rows 1146, 1147)
+Paolo: 'on the laptop mode the top bar doesn't go all the way to the right and there's a fucking huge chunk of brown at the bottom of
+the screen when you're in the settlement going through the stores.' I had reported the band (L2) but missed the bar: my screenshots
+cut off the top 44 px (d.shot clips to the game frame). The tool now shoots the whole screen.
+- THE BROWN BAND. Measured at 1920x1080 with the smith open: the town picture fits the screen exactly (ph 1036 = H 1036) and the
+  walk-up (LEAD.lift, 'the town above the sheet') still lifted it 302 px, so 302 px of the screen's bottom had no picture. The walk-up
+  is for a sheet across the whole bottom (the phone upright); when the sheet is narrower than 90% of the screen (laptop, phone on its
+  side) the town now stays put (leadLiftWant, slices/BOHEMIA_SETTLEMENT_SCREEN.html). After: the town fills the screen at 1920x1080,
+  1366x657, 1536x730 and 844x390.
+- THE TOP BAR. The readouts sat in the left 400 px of a 1904 px bar and the clock's margin-left:auto took the rest. From 1000 px wide
+  they are bigger (38 px icons, 18 px numbers) and spread edge to edge, the clock last (slices/bohemia_ui_materials.js). Phones (390
+  upright, 844 sideways) unchanged.
+Pictures: wide_1920_BEFORE_brown_band.png, wide_1920_AFTER_12_13w.png, wide_1366_AFTER_12_13w.png, side_844_AFTER_12_13w.png.
+Still for WIDE ONE: the phone is phone-sized on the laptop (L1); the shop panel is see-through over a busy town; no phone in the shop.

@@ -1008,6 +1008,10 @@
     + '#bmtb .s.six[data-f=food] img{width:42px}'
     + '#bmtb .s.six i.hold{display:none;font-style:normal;font-size:10px;letter-spacing:.8px;color:#ddd2b8;margin-left:2px} #bmtb .g.held .s.six i.hold{display:inline}'
     + '@media (max-width:359px){#bmtb .s.six img{width:26px;height:26px} #bmtb .s.six[data-f=food] img{width:34px} #bmtb .g{gap:6px}}'
+    /* COORDINATOR 12/13 (ask row 1147; standing screen law 17; Paolo on his laptop: 'the top bar doesn't go all the way to the right'):
+       on a wide screen the readouts sat in the left 400 px of a 1904 px bar with nothing until the clock. From 1000 px wide they are
+       bigger and spread across the whole bar, the clock still last on the right; a phone (upright 390, sideways 844) does not change. */
+    + '@media (min-width:1000px){html body #bmtb .g{justify-content:space-between;gap:18px;padding:0 20px} html body #bmtb .s{font-size:18px} html body #bmtb .s.six img{width:38px;height:38px} html body #bmtb .s.six[data-f=food] img{width:50px} html body #bmtb .s.clout.fol i{font-size:9px} html body #bmtb .g > .s.clk{margin-left:0!important}}'
     + '#bmtb .s b{font-weight:normal} #bmtb .s.none b{color:var(--u-osd-2,#ddd2b8)} #bmtb .s.none img{opacity:.6}'
     + '#bmtb .s b.low{color:#fff;padding:3px 5px;background:var(--u-tape-warnplate,#c92a1a);box-shadow:0 1px 0 #000}'   /* THE TAPE: the red plate, white letters */
     + '#bmtb .where{flex:0 1 auto;min-width:0;margin-left:auto;overflow:hidden;white-space:nowrap;font-size:11px;letter-spacing:1px;color:var(--u-osd,#f2e4c6)}'
