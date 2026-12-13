@@ -51,3 +51,9 @@ round one only clicked through the opening. Round two kept one game alive and pl
   to 17,500), stall, hall, bar, kennel; THE BOARD (contracts) was not found by tapping, and nothing in the town says which
   building it is. -> SWEEP TWO / TOWN: the board must read as the board. The next coordinator round starts from a save at the
   board and plays a contract to its end.
+
+## CORRECTION (Paolo 12/13, ask row 1137: 'you couldn't even find the contract for it... I've never had an issue with that... so inefficient, wasting my tokens')
+Items 12 (could not leave the shop) and the note that THE BOARD could not be found came from the coordinator's own clumsy
+harness (blind coordinate taps on a canvas, a close button read from the wrong layer), not from the game: he closes shops and
+takes contracts without trouble. NO LANE ACTS ON THEM. They are withdrawn. The coordinator does not report a finding from its own
+play unless it is sure the game, not its harness, is at fault.
