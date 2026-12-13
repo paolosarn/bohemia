@@ -44,5 +44,11 @@ The full text of each rule is in VAMILY.md; this page is the short list, newest 
    screen, same buttons). Every screen, minigames included, has THE phone in its one place, the same phone; a
    minigame's controls and readouts live inside it. No screen gets its own panel, its own bar, or its own look.
 
-Before you ship: screenshot every screen you touched at phone size, upright and sideways, and check it against this
+17. EVERY SCREEN ON HIS PHONE AND ON HIS WIDESCREEN LAPTOP (Paolo 12/13: 'You don't know how to serve me for my
+   phone and then my widescreen laptop monitor'). Every screen is checked at three sizes before it ships: a phone held
+   upright (390x844), a phone on its side (844x390), and a widescreen laptop (1920x1080). On the laptop the game uses the
+   width: nothing stretched, nothing tiny in a corner, no phone-shaped strip in the middle of a black screen, the phone
+   in its one place and the same size it reads on the phone. If one of the three is broken, you are not done.
+
+Before you ship: screenshot every screen you touched at phone size, upright and sideways, AND on a 1920x1080 laptop, and check it against this
 list line by line. If a line is broken, you are not done.
