@@ -197,14 +197,17 @@ def build(view, posed, tvdir, board):
 
     # ---- the people: the crowd with its back to you, the bettor at the cage, the bookie behind it ----
     crowd = []
-    spots = [(-5.6, 7.4, 'raider_again'), (-3.4, 7.6, 'thug'), (-0.9, 7.3, 'marauder'), (1.6, 7.7, 'poacher_again'), (3.8, 7.5, 'marksman'),
-             (-4.6, 10.4, 'marauder'), (-2.1, 10.6, 'leader'), (0.6, 10.3, 'thug'), (2.9, 10.5, 'raider_again'), (-6.4, 4.4, 'poacher_again'),
-             (5.6, 4.2, 'thug'), (-1.8, 4.6, 'marksman')]
+    # THE GAME'S PEOPLE AS THEY ARE NOW (Paolo 12/13 of the first crowd: 'Wtf is this guy man some old ass asset man', standing screen law
+    # 15): every gang's own body built by PORTRAIT's tool from CHARACTER's looks (tools/bohemia_portrait_the_head_from_the_model.py
+    # --faction-body), posed by COMBAT's clips; the Mob runs the book, a tradesman pays his bet
+    spots = [(-5.6, 7.4, 'church'), (-3.4, 7.6, 'blues'), (-0.9, 7.3, 'cartel'), (1.6, 7.7, 'colorful'), (3.8, 7.5, 'reds'),
+             (-4.6, 10.4, 'caravans'), (-2.1, 10.6, 'remnants'), (0.6, 10.3, 'network'), (2.9, 10.5, 'anarchists'), (-6.4, 4.4, 'homeless'),
+             (5.6, 4.2, 'volunteers'), (-1.8, 4.6, 'church')]
     for (x, y, mdl) in spots:
         crowd.append(BookMan(DR, posed, mdl, x, y, 90 + rnd.uniform(-14, 14), 'Stand', 1))
     cheer = crowd[2]   # one throws up his fist when your shots land on the screen
-    bettor = BookMan(DR, posed, 'leader', 5.8, 11.0, 0 + rnd.uniform(-6, 6), 'Carry', 1)
-    bookie = BookMan(DR, posed, 'marauder', 8.3, 10.8, 180, 'Stand', 1)
+    bettor = BookMan(DR, posed, 'trades', 5.8, 11.0, 0 + rnd.uniform(-6, 6), 'Carry', 1)
+    bookie = BookMan(DR, posed, 'mob', 8.3, 10.8, 180, 'Stand', 1)
 
     cam_data = bpy.data.cameras.new('the tape'); cam_data.lens = CAM[view]['lens']; cam_data.sensor_width = 36
     cam_data.sensor_fit = 'HORIZONTAL' if view == 'wide' else 'VERTICAL'
