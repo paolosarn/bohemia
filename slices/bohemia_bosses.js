@@ -753,6 +753,8 @@
      standing drops where it stands at once (his lesson, made true on the map). A dropped machine stays on the map as a wreck; the crew
      stepping onto it strips it once for 'tape' (the company's supplies: tape is what mends armour). Kept after a reload. */
   var MFIGHT = null, MLAST = null;
+  /* __A_WON_FIGHT_STAYS_WON__ (COMBAT FIFTEEN 12/13, ask row 1132): the shell still holds a fight the last page died in */
+  function fightHeld() { try { var P0 = root.parent; return !!(P0 && P0 !== root && (P0.__FIGHT_START_WON || P0.__FIGHT_START_PENDING)); } catch (e) { return false; } }
   function machineRow(n) { var r = row(n); return r && r.machines ? r : null; }
   function machineDownFor(k, q) { var h = hs(); return q.down != null || !!(h && h.boss.fallen[k]); }
   function machineAt(x, y) {
@@ -801,6 +803,7 @@
     /* the crew on a machine it beat strips it, once (a fight's loot). BOSSES SEVEN 12/12 (rule 568(b)): the ones that fell WITH HIM are wrecks
        and nothing more, no tape off them: his help is at your place */
     var w = machineAt(me[0], me[1]); if (w && w.down && !w.q.stripped && w.q.how === 'fight') strip(w, me);
+    if (fightHeld()) return;   /* __A_WON_FIGHT_STAYS_WON__: a fight the last page died in is being handed home (or opened again) */
     var near = machineNear(me[0], me[1]); if (near && near.q.armed !== false) { near.q.armed = false; machineFight(near); }
   }
   function machineFight(near) {
@@ -1215,7 +1218,7 @@
         var b = null; try { b = cityRoute(P.x, P.y, P.home[0], P.home[1]); } catch (e) { b = null; } if (b && b.length > 1) { P.x = b[1][0]; P.y = b[1][1]; save(); }
       }
       LAST.party = { n: k, at: [P.x, P.y], moved: P.moved | 0, t: Date.now() }; root.__BOSS_PARTY = LAST.party;
-      if (P.armed !== false && cheb(P.x, P.y, me[0], me[1]) <= 1) { P.armed = false; riggersFight(k, r); return; }
+      if (P.armed !== false && cheb(P.x, P.y, me[0], me[1]) <= 1 && !fightHeld()) { P.armed = false; riggersFight(k, r); return; }
     }
   }
   function riggersFight(k, r) {

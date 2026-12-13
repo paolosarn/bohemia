@@ -46,7 +46,7 @@ const argv = process.argv, N = Number(argv[argv.indexOf('--n') + 1]) || 100;
   const bank = JSON.parse(require('fs').readFileSync(path.join(ROOT, 'banks/BOHEMIA_TUNING_AUTO_BRAIN_10_25_26.json'), 'utf8'));
   const ctx0 = await B.engineFor('today'), districts = ctx0.DB.boardKinds.districts;
   const g3 = { could: 0, skip: 0, rest: 0, better: 0 };   /* G3 by the brain's own reason (rule 332) */
-  const fights = [], abil = { skill: 0, swap: 0, sweep: 0, reloadLoaded: 0 }, errs = [], frees = { you: 0, them: 0, youRout: 0, themRout: 0 }, dances = { own: 0, rout: 0, list: [] };
+  const fights = [], abil = { skill: 0, swap: 0, sweep: 0, reloadLoaded: 0 }, errs = [], frees = { you: 0, them: 0, youRout: 0, themRout: 0, youPush: 0, themPush: 0 }, dances = { own: 0, rout: 0, list: [] };
   for (let k = 0; k < N; k++) {
     try {
       const W = B.fightOf(k, districts);
@@ -63,9 +63,10 @@ const argv = process.argv, N = Number(argv[argv.indexOf('--n') + 1]) || 100;
         const loadedShot = v.side === 'you' && v.weapon && F.isRanged(v.weapon) && F.S.units.some(t => t.side !== 'you' && F.onField(t) && F.canStrike(v, t) && F.sideSees('you', t));
         F.aiStep(v);
         if (turns[tk] && v.btWhy) turns[tk].why[v.btWhy] = true;
+        const pushed = F.S.log.slice(before).some(e => e.id === v.id && e.t === 'push');   /* COMBAT FIFTEEN 12/13: a push to a handler, rule 639(a) */
         F.S.log.slice(before).forEach(e => {
           if (e.id === v.id && e.t === 'reload' && loadedShot) abil.reloadLoaded++;
-          if (e.t === 'attack' && e.free && e.to === v.id) frees[v.side + (rout ? 'Rout' : '')]++;   /* the swings he took walking out of a ring, in a rout or by choice */
+          if (e.t === 'attack' && e.free && e.to === v.id) frees[v.side + (rout ? 'Rout' : pushed ? 'Push' : '')]++;   /* the swings he took walking out of a ring, in a rout, to a handler (rule 639(a)) or by choice */
           if (turns[tk] && e.id === v.id && e.t === 'attack') turns[tk].hit = true;
         });
         if (turns[tk]) { turns[tk].ex = v.x; turns[tk].ey = v.y; if (v.morale === 'Fleeing') turns[tk].rout = true; }
@@ -99,10 +100,14 @@ const argv = process.argv, N = Number(argv[argv.indexOf('--n') + 1]) || 100;
   leg(g3s < 0.005, 'G3 a man with a strike in reach swings ("if it\'s melee range, get in"), unless his breath says rest or the turn\'s score took a better action (rule 332; a climb or a hold for next turn, ask line 334): under 0.5% never swing for no reason',
     (100 * g3s).toFixed(2) + '% of ' + g3.could + ' (rested for his breath ' + g3.rest + ', a better action ' + g3.better + '); the bench\'s count, every reason: ' + (100 * skip).toFixed(2) + '% (the old brain ' + (100 * skipB).toFixed(2) + '%)');
   const free = sum(fights, 'you', 'freeSwingsTaken') / n, freeB = sum(before, 'you', 'freeSwingsTaken') / Math.max(1, before.length), theirs = sum(fights, 'them', 'freeSwingsTaken') / n;
-  /* G4 splits the swings a rout takes (Battle Brothers' morale: a fleeing man runs through them, kept) from AUTO's own walks out */
+  /* G4 splits the swings a rout takes (Battle Brothers' morale: a fleeing man runs through them, kept) from AUTO's own walks out.
+     AMENDED 12/13 (COMBAT FIFTEEN, VAMILY rule 639(a), Paolo 12/13: 'our team should do as much as it can do to push through,
+     especially if they have high defense, to walk through the enemies and kill the guy controlling the robots'): a push out of a ring
+     to strike a handler (the 'push' event, __KILL_THE_HANDLER__, its free swings priced by pushOk) is his ruling, counted apart and
+     said, never in AUTO's own walks out */
   const own = frees.you / n, ownThem = frees.them / n;
   leg(own <= Math.max(ownThem, 0.25), '*** G4 AUTO NEVER WALKS OUT OF A RING THROUGH THE SWINGS *** (TUNING\'s bar: no more than theirs), not counting a man in a rout',
-    own.toFixed(2) + ' a fight by choice (theirs ' + ownThem.toFixed(2) + '); in a rout ' + (frees.youRout / n).toFixed(2) + ' (theirs ' + (frees.themRout / n).toFixed(2) + '); all told ' + free.toFixed(2) + ' (the old brain ' + freeB.toFixed(2) + ', theirs ' + theirs.toFixed(2) + ')');
+    own.toFixed(2) + ' a fight by choice (theirs ' + ownThem.toFixed(2) + '); a push to a handler (rule 639(a)) ' + (frees.youPush / n).toFixed(2) + '; in a rout ' + (frees.youRout / n).toFixed(2) + ' (theirs ' + (frees.themRout / n).toFixed(2) + '); all told ' + free.toFixed(2) + ' (the old brain ' + freeB.toFixed(2) + ', theirs ' + theirs.toFixed(2) + ')');
   /* rule 328 (COMBAT 5): the roof counted is one that gives him the shot NEXT turn, on a turn with no shot open without climbing
      (the bench's roofOpt under the rule); the old brain's number beside it is its own count, before the rule */
   const roof = sum(fights, 'you', 'gunmenWithOptTook') / Math.max(1, sum(fights, 'you', 'gunmenWithOpt')), roofB = sum(before, 'you', 'gunmenWithAnyTook') / Math.max(1, sum(before, 'you', 'gunmenWithAny'));

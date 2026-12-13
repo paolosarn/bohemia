@@ -515,7 +515,7 @@ button.opt.on{ border-color:var(--acc); color:var(--acc); }
 }
 </script>
 <script id="demo-flag-early">window.__BOHEMIA_DEMO_BUILD = true;</script>
-<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"cecc672f8f61e8f4",raw:null,wait:[],at:0,end:function(){}};</script>
+<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"85133843e3598745",raw:null,wait:[],at:0,end:function(){}};</script>
 <style id="demo-cut">
 /* THE DEMO HAS NO TAB BAR. #app is a flex column of #tabs then
    #stage{flex:1}, so hiding the bar hands the game the whole screen.
@@ -1624,7 +1624,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/13za - ONE PLAN AT YOUR PLACE</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/13zb - KILL THE HANDLER, A WON BOSS STAYS WON</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -13136,6 +13136,11 @@ function nfOverIn(d, src){
   try{ var cfW = document.getElementById('cityFrame'), wW = cfW && cfW.contentWindow, nW = d ? (d.cellsBurned | 0) : 0;
     if(nW > 0 && wW && wW.BohemiaPurse && typeof wW.purseGet === 'function'){ var pW = wW.purseGet(), hasW = typeof wW.BohemiaPurse.balance === 'function' ? Math.max(0, wW.BohemiaPurse.balance(pW, 'electricity') | 0) : nW;
       if(Math.min(nW, hasW) > 0) wW.BohemiaPurse.debit(pW, 'electricity', Math.min(nW, hasW), 'the live wire: a cell a lash', null, typeof wW.loopDay === 'function' ? wW.loopDay() : (NF.day | 0)); } }catch(_e){}
+  /* __A_WON_FIGHT_STAYS_WON__ (COMBAT FIFTEEN 12/13, ask row 1132, engine/bohemia_fight_start.js won): the fight is won and everything
+     above has kept what it left (the wounds, the levels, the dead, the cells); from here a page that dies (the loot screen, the way home)
+     never puts the bell back: the map is handed this win once it is up again. A fight he lost keeps rule 233's bell.
+     window.__WON_FIGHT_REWINDS is the gate's mutation (the before), never set by the game. */
+  try{ if(won && !window.__WON_FIGHT_REWINDS && window.BohemiaFightStart && NF.startAt) window.__FIGHT_WON_KEPT = { at: NF.startAt, ok: BohemiaFightStart.won(NF.startAt, { outcome: outcome, why: (window.__FIGHT_NOW && window.__FIGHT_NOW.why) || null, at: CITYFIGHT_AT || null }), t: Date.now() }; }catch(_e){}
   try{ if (window.STING) STING.play(won ? 'win' : 'loss'); }catch(_e){}
   try{ if (window.FIGHTMUS) FIGHTMUS.leave(); }catch(_e){}
   G.combatLog.push({ t: Date.now(), outcome: won ? 'encounter-won' : 'encounter-lost', recorded: true, newFight: true });
@@ -13204,6 +13209,31 @@ window.addEventListener('message', function(ev){
   }, 500);
 })();
 /* ==== /__THE_FIGHT_SAVES_AT_ITS_START__, THE WAY BACK IN ==== */
+/* ==== __A_WON_FIGHT_STAYS_WON__, THE WAY HOME (COMBAT FIFTEEN 12/13, ask row 1132): a fight he WON and the page died before the map had
+   it (the loot screen, the way up): nothing was put back at the boot (engine/bohemia_fight_start.js restore); once the map is up the
+   same way the resume waits for it, the map is handed the win (its end-of-fight listeners: the boss falls, his machine drops, the job
+   pays), asked to save, and the record goes when the save has landed. Never the fight again. ==== */
+(function(){
+  if(!window.BohemiaFightStart || !BohemiaFightStart.wonPending || !BohemiaFightStart.wonPending()) return;
+  var t0 = Date.now(), steady = 0;
+  var iv = setInterval(function(){
+    var R = BohemiaFightStart.wonPending();
+    if(Date.now() - t0 > 900000 || !R){ clearInterval(iv); return; }
+    var cf = document.getElementById('cityFrame'), cw = cf && cf.contentWindow, up = false;
+    try{ var ti = document.getElementById('title'), fr = document.getElementById('front');
+      var mode = cw && typeof cw.mapMode === 'function' ? cw.mapMode() : null;
+      up = !!(cw && cw.RESTORE_ANSWERED && mode === 'city' && cf.offsetParent !== null && !(ti && !ti.classList.contains('gone')) && !(fr && getComputedStyle(fr).display !== 'none')); }catch(_e){ up = false; }
+    if(!up){ steady = 0; return; }
+    if(++steady < 4) return;
+    clearInterval(iv);
+    var tok = 'won:' + R.at + ':' + Date.now(); NF.clearOn = { token: tok, at: R.at };
+    window.__FIGHT_WON_SENT = { at: Date.now(), why: (R.won && R.won.why) || null, label: (R.d && R.d.label) || null };
+    try{ cw.postMessage({ type: 'BOHEMIA_FIGHT_WON_BACK', msg: R.d, won: R.won }, '*'); }catch(_e){}
+    try{ cw.postMessage({ bohemiaSaveNow: { why: 'fight:won back', token: tok } }, '*'); }catch(_e){}
+    setTimeout(function(){ try{ if(BohemiaFightStart.wonPending()) BohemiaFightStart.clear(R.at); }catch(_e){} }, 4000);   /* the fall-back, as nfHome's 2.5 s */
+  }, 500);
+})();
+/* ==== /__A_WON_FIGHT_STAYS_WON__, THE WAY HOME ==== */
 /* ===== /__THE_NEW_FIGHT_IS_THE_FIGHT__ ===== */
 /* ===== __THE_ZOOM_DOWN_INTO_THE_BOARD__ (MOTION 11/6, rule 407(g) step two, rule 417(b), ask line 450) =====
    THE CLOUDS ARE GONE (rule 405(a): the old way in is deleted in the push that replaces it). RUN's __THE_ZOOM_GOES_THROUGH_CLOUDS__
@@ -13292,7 +13322,7 @@ function cityFightHome(outcome){
     try{ if(t)t.click(); else showTabPanel('city'); } finally { window.CITY_HOME_FROM_FIGHT=false; } }catch(_e){}
   try{ const cf=document.getElementById('cityFrame');
     if(cf&&cf.contentWindow)cf.contentWindow.postMessage({type:'BOHEMIA_CITY_COMBAT_END',
-      outcome:outcome||null, at:CITYFIGHT_AT},'*'); }catch(_e){}
+      outcome:outcome||null, at:CITYFIGHT_AT, why:(window.__FIGHT_NOW&&window.__FIGHT_NOW.why)||null},'*'); }catch(_e){}   /* __A_WON_FIGHT_STAYS_WON__: which fight ended rides with its end (a boss's, a machine's), so the map never needs a flag it may have lost */
   CITYFIGHT_AT=null; return true;
 }
 function runEncounterIn(d){

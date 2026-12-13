@@ -356,6 +356,9 @@
     if (S.fighting && (root.__MEET_FELL_BACK | 0) > S.fighting.fb) S.fighting = null;   /* FALL BACK: no fight, no end */
     if (bench() || !DATA || !N()) return;
     if (S.endDue && Date.now() - (S.endDue.t || 0) > 3000) { try { endDueCatchUp(); } catch (e) {} }   /* __A_WON_FIGHT_STAYS_WON__: a win the last page never landed */
+    /* __A_WON_FIGHT_STAYS_WON__: while the shell still holds a fight the last page died in (a win being handed home, or a fight to open
+       again), no door asks: measured, the page opened again on his door put his card up two seconds before the win it had already won landed */
+    try { var P0 = root.parent; if (P0 && P0 !== root && (P0.__FIGHT_START_WON || P0.__FIGHT_START_PENDING)) return; } catch (e) {}
     var h2 = here(); if (!h2) return;
     try { if (!FOG.ready) return; } catch (e) { return; }
     /* the sign is placed off the frame (a few walks of the map's own route), never in the first second (the second votes) */
