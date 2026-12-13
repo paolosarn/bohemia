@@ -34,6 +34,10 @@ The full text of each rule is in VAMILY.md; this page is the short list, newest 
    it is not done.
 14. A FEATURE IS A DESIGN, NOT A BUTTON (rule 634(b)): who gets it, where, why, and what he sees when it pays out.
    Scavenging is a low-tier place's thing, and what you find shows as the things themselves, not words.
+15. NO OLD ASSET, NO STAND-IN WHILE LOADING (Paolo 12/13, a screenshot of a band on the map drawn with the first
+   3-D test mannequins pulling a wagon: 'What's up with these old ass ugly assets... I see these guys load in before
+   some of the other shit too'). Nothing on screen is drawn with superseded art, and nothing shows an old stand-in
+   while the real art loads: it waits, invisible, and appears once, as itself.
 
 Before you ship: screenshot every screen you touched at phone size, upright and sideways, and check it against this
 list line by line. If a line is broken, you are not done.
