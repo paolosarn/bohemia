@@ -1,0 +1,1039 @@
+{
+"sounds": [
+{
+"frame": "blank",
+"key": "file:settlement/heard_jobs/hammer_b.mp3",
+"n": 154,
+"scenes": {
+"travel": 33,
+"town": 13,
+"shop:clinic": 11,
+"shop:stall": 10,
+"shop:hall": 19,
+"shop:board": 15,
+"shop:bar": 12,
+"shop:lot": 19,
+"shop:build": 22
+},
+"loop": false,
+"dur": 0.179,
+"peak_db": -3.4,
+"chain_db_max": -1.9,
+"level_db_max": -5.4,
+"level_db_med": -5.4,
+"dense10s": 23,
+"gap_min_s": 0.0,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < playClip@bohemia_busy_heard.js:128 < http://127.0.0.1:43411/slices/bohemia_busy_heard.j@s:241"
+},
+{
+"frame": "blank",
+"key": "file:settlement/heard_jobs/hammer_a.mp3",
+"n": 95,
+"scenes": {
+"travel": 23,
+"town": 12,
+"shop:clinic": 6,
+"shop:stall": 8,
+"shop:hall": 9,
+"shop:board": 7,
+"shop:bar": 7,
+"shop:lot": 11,
+"shop:build": 12
+},
+"loop": false,
+"dur": 0.2,
+"peak_db": -3.3,
+"chain_db_max": -1.9,
+"level_db_max": -5.3,
+"level_db_med": -5.3,
+"dense10s": 12,
+"gap_min_s": 0.0,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < playClip@bohemia_busy_heard.js:128 < http://127.0.0.1:43411/slices/bohemia_busy_heard.j@s:241"
+},
+{
+"frame": "shell",
+"key": "made:stackSig@<anonymous>:9 < blip@BOHEMIA_DEMO.html:26487 < Object.say@BOHEMIA_DEMO.html:26538",
+"n": 94,
+"scenes": {
+"travel": 10,
+"shop:clinic": 8,
+"shop:stall": 12,
+"shop:hall": 24,
+"shop:board": 10,
+"shop:bar": 12,
+"fight": 18
+},
+"loop": false,
+"dur": 20.297,
+"peak_db": -5.6,
+"chain_db_max": -13.7,
+"level_db_max": -17.2,
+"level_db_med": -18.9,
+"dense10s": 36,
+"gap_min_s": 0.0,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < blip@BOHEMIA_DEMO.html:26487 < Object.say@BOHEMIA_DEMO.html:26538"
+},
+{
+"frame": "blank",
+"key": "file:settlement/heard_jobs/broom_a.mp3",
+"n": 92,
+"scenes": {
+"travel": 21,
+"town": 10,
+"shop:clinic": 9,
+"shop:stall": 9,
+"shop:hall": 6,
+"shop:board": 7,
+"shop:bar": 10,
+"shop:lot": 10,
+"shop:build": 10
+},
+"loop": false,
+"dur": 0.32,
+"peak_db": -3.7,
+"chain_db_max": -1.9,
+"level_db_max": -5.6,
+"level_db_med": -5.6,
+"dense10s": 12,
+"gap_min_s": 0.0,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < playClip@bohemia_busy_heard.js:128 < http://127.0.0.1:43411/slices/bohemia_busy_heard.j@s:241"
+},
+{
+"frame": "shell",
+"key": "made:stackSig@<anonymous>:9 < blip@BOHEMIA_DEMO.html:25356 < Object.say@BOHEMIA_DEMO.html:25500",
+"n": 77,
+"scenes": {
+"door": 77
+},
+"loop": false,
+"dur": 0.119,
+"peak_db": -0.0,
+"chain_db_max": -21.6,
+"level_db_max": -21.6,
+"level_db_med": -24.2,
+"dense10s": 52,
+"gap_min_s": 0.0,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < blip@BOHEMIA_DEMO.html:25356 < Object.say@BOHEMIA_DEMO.html:25500"
+},
+{
+"frame": "blank",
+"key": "made:stackSig@<anonymous>:9 < blip@bohemia_voice_recorded.js:479 < Object.say@bohemia_voice_recorded.js:530",
+"n": 72,
+"scenes": {
+"travel": 24,
+"town": 3,
+"shop:clinic": 8,
+"shop:stall": 4,
+"shop:hall": 6,
+"shop:board": 6,
+"shop:bar": 3,
+"shop:lot": 9,
+"shop:build": 9
+},
+"loop": false,
+"dur": null,
+"peak_db": null,
+"chain_db_max": -27.3,
+"level_db_max": null,
+"level_db_med": null,
+"dense10s": 16,
+"gap_min_s": 0.0,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < blip@bohemia_voice_recorded.js:479 < Object.say@bohemia_voice_recorded.js:530"
+},
+{
+"frame": "blank",
+"key": "file:settlement/heard_jobs/broom_b.mp3",
+"n": 61,
+"scenes": {
+"travel": 13,
+"town": 7,
+"shop:clinic": 6,
+"shop:stall": 6,
+"shop:hall": 4,
+"shop:board": 5,
+"shop:bar": 7,
+"shop:lot": 6,
+"shop:build": 7
+},
+"loop": false,
+"dur": 0.362,
+"peak_db": -3.7,
+"chain_db_max": -1.9,
+"level_db_max": -5.6,
+"level_db_med": -5.6,
+"dense10s": 8,
+"gap_min_s": 0.0,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < playClip@bohemia_busy_heard.js:128 < http://127.0.0.1:43411/slices/bohemia_busy_heard.j@s:241"
+},
+{
+"frame": "blank",
+"key": "file:settlement/heard_jobs/crate_b.mp3",
+"n": 39,
+"scenes": {
+"travel": 9,
+"town": 5,
+"shop:clinic": 4,
+"shop:stall": 3,
+"shop:hall": 3,
+"shop:board": 5,
+"shop:bar": 3,
+"shop:lot": 3,
+"shop:build": 4
+},
+"loop": false,
+"dur": 0.345,
+"peak_db": -3.3,
+"chain_db_max": -1.9,
+"level_db_max": -5.3,
+"level_db_med": -5.3,
+"dense10s": 6,
+"gap_min_s": 0.5,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < playClip@bohemia_busy_heard.js:128 < http://127.0.0.1:43411/slices/bohemia_busy_heard.j@s:241"
+},
+{
+"frame": "blank",
+"key": "file:settlement/heard_jobs/pot_a.mp3",
+"n": 38,
+"scenes": {
+"travel": 10,
+"town": 4,
+"shop:clinic": 3,
+"shop:stall": 3,
+"shop:hall": 4,
+"shop:board": 2,
+"shop:bar": 4,
+"shop:lot": 4,
+"shop:build": 4
+},
+"loop": false,
+"dur": 0.513,
+"peak_db": -2.8,
+"chain_db_max": -1.9,
+"level_db_max": -4.8,
+"level_db_med": -4.8,
+"dense10s": 4,
+"gap_min_s": 0.98,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < playClip@bohemia_busy_heard.js:128 < http://127.0.0.1:43411/slices/bohemia_busy_heard.j@s:241"
+},
+{
+"frame": "blank",
+"key": "file:settlement/heard_jobs/pot_b.mp3",
+"n": 38,
+"scenes": {
+"travel": 9,
+"town": 5,
+"shop:clinic": 2,
+"shop:stall": 4,
+"shop:hall": 3,
+"shop:board": 3,
+"shop:bar": 4,
+"shop:lot": 4,
+"shop:build": 4
+},
+"loop": false,
+"dur": 0.306,
+"peak_db": -2.3,
+"chain_db_max": -1.9,
+"level_db_max": -4.2,
+"level_db_med": -4.2,
+"dense10s": 4,
+"gap_min_s": 0.96,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < playClip@bohemia_busy_heard.js:128 < http://127.0.0.1:43411/slices/bohemia_busy_heard.j@s:241"
+},
+{
+"frame": "shell",
+"key": "made:stackSig@<anonymous>:9 < drumV@BOHEMIA_DEMO.html:15138 < Object.playStep@BOHEMIA_DEMO.html:20666",
+"n": 37,
+"scenes": {
+"door": 37
+},
+"loop": false,
+"dur": 0.05,
+"peak_db": -6.5,
+"chain_db_max": -1.9,
+"level_db_max": -8.0,
+"level_db_med": -8.2,
+"dense10s": 28,
+"gap_min_s": 0.0,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < drumV@BOHEMIA_DEMO.html:15138 < Object.playStep@BOHEMIA_DEMO.html:20666"
+},
+{
+"frame": "shell",
+"key": "made:stackSig@<anonymous>:9 < blip@BOHEMIA_DEMO.html:25315 < Object.say@BOHEMIA_DEMO.html:25500",
+"n": 32,
+"scenes": {
+"door": 32
+},
+"loop": false,
+"dur": 0.052,
+"peak_db": -0.0,
+"chain_db_max": 0.0,
+"level_db_max": -0.0,
+"level_db_med": -0.0,
+"dense10s": 21,
+"gap_min_s": 0.0,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < blip@BOHEMIA_DEMO.html:25315 < Object.say@BOHEMIA_DEMO.html:25500"
+},
+{
+"frame": "blank",
+"key": "file:settlement/heard_jobs/crate_a.mp3",
+"n": 19,
+"scenes": {
+"travel": 4,
+"town": 2,
+"shop:clinic": 1,
+"shop:stall": 2,
+"shop:hall": 1,
+"shop:board": 1,
+"shop:bar": 1,
+"shop:lot": 3,
+"shop:build": 4
+},
+"loop": false,
+"dur": 0.968,
+"peak_db": -3.5,
+"chain_db_max": -1.9,
+"level_db_max": -5.5,
+"level_db_med": -5.5,
+"dense10s": 3,
+"gap_min_s": 2.02,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < playClip@bohemia_busy_heard.js:128 < http://127.0.0.1:43411/slices/bohemia_busy_heard.j@s:241"
+},
+{
+"frame": "shell",
+"key": "made:stackSig@<anonymous>:9 < begin@BOHEMIA_DEMO.html:24266 < MUS.playStep@BOHEMIA_DEMO.html:24310",
+"n": 6,
+"scenes": {
+"town": 1,
+"shop:build": 1,
+"fight": 3,
+"after-fight": 1
+},
+"loop": false,
+"dur": 67,
+"peak_db": -19.1,
+"chain_db_max": -1.9,
+"level_db_max": -10.9,
+"level_db_med": -10.9,
+"dense10s": 1,
+"gap_min_s": 63.98,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < begin@BOHEMIA_DEMO.html:24266 < MUS.playStep@BOHEMIA_DEMO.html:24310"
+},
+{
+"frame": "shell",
+"key": "made:stackSig@<anonymous>:9 < strike@BOHEMIA_DEMO.html:32756 < Object.render@BOHEMIA_DEMO.html:32913",
+"n": 5,
+"scenes": {
+"door": 4,
+"travel": 1
+},
+"loop": false,
+"dur": 3,
+"peak_db": -0.0,
+"chain_db_max": -14.9,
+"level_db_max": -14.9,
+"level_db_med": -14.9,
+"dense10s": 4,
+"gap_min_s": 0.0,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < strike@BOHEMIA_DEMO.html:32756 < Object.render@BOHEMIA_DEMO.html:32913"
+},
+{
+"frame": "shell",
+"key": "made:stackSig@<anonymous>:9 < room@BOHEMIA_DEMO.html:32871 < Object.render@BOHEMIA_DEMO.html:32915",
+"n": 5,
+"scenes": {
+"door": 4,
+"travel": 1
+},
+"loop": false,
+"dur": 3,
+"peak_db": -0.0,
+"chain_db_max": -53.9,
+"level_db_max": -53.9,
+"level_db_med": -53.9,
+"dense10s": 4,
+"gap_min_s": 0.0,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < room@BOHEMIA_DEMO.html:32871 < Object.render@BOHEMIA_DEMO.html:32915"
+},
+{
+"frame": "blank",
+"key": "file:vote/settlement_heard/bed_day.mp3",
+"n": 5,
+"scenes": {
+"travel": 2,
+"shop:clinic": 1,
+"shop:board": 1,
+"shop:lot": 1
+},
+"loop": false,
+"dur": 23,
+"peak_db": -13.2,
+"chain_db_max": -24.9,
+"level_db_max": -38.1,
+"level_db_med": -38.1,
+"dense10s": 1,
+"gap_min_s": 21.55,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < one@bohemia_settlement_heard.js:104 < http://127.0.0.1:43411/engine/bohemia_settlement_heard.j@"
+},
+{
+"frame": "blank",
+"key": "made:stackSig@<anonymous>:9 < blip@bohemia_voice_recorded.js:479 < breath@bohemia_voice_recorded.js:493",
+"n": 5,
+"scenes": {
+"travel": 1,
+"shop:hall": 1,
+"shop:board": 1,
+"shop:lot": 1,
+"shop:build": 1
+},
+"loop": false,
+"dur": null,
+"peak_db": null,
+"chain_db_max": -28.3,
+"level_db_max": null,
+"level_db_med": null,
+"dense10s": 2,
+"gap_min_s": 7.03,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < blip@bohemia_voice_recorded.js:479 < breath@bohemia_voice_recorded.js:493"
+},
+{
+"frame": "shell",
+"key": "made:stackSig@<anonymous>:9 < blip@BOHEMIA_DEMO.html:26487 < breath@BOHEMIA_DEMO.html:26501",
+"n": 4,
+"scenes": {
+"travel": 1,
+"shop:board": 1,
+"shop:bar": 1,
+"fight": 1
+},
+"loop": false,
+"dur": 2.194,
+"peak_db": -6.5,
+"chain_db_max": -15.1,
+"level_db_max": -21.5,
+"level_db_med": -21.5,
+"dense10s": 2,
+"gap_min_s": 8.38,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < blip@BOHEMIA_DEMO.html:26487 < breath@BOHEMIA_DEMO.html:26501"
+},
+{
+"frame": "shell",
+"key": "made:stackSig@<anonymous>:9 < blip@BOHEMIA_DEMO.html:26487 < Object.say@BOHEMIA_DEMO.html:26532",
+"n": 3,
+"scenes": {
+"travel": 1,
+"fight": 2
+},
+"loop": false,
+"dur": 20.297,
+"peak_db": -5.6,
+"chain_db_max": -30.1,
+"level_db_max": -34.1,
+"level_db_med": -34.1,
+"dense10s": 2,
+"gap_min_s": 5.72,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < blip@BOHEMIA_DEMO.html:26487 < Object.say@BOHEMIA_DEMO.html:26532"
+},
+{
+"frame": "shell",
+"key": "file:crashbox/feed_e.mp3",
+"n": 2,
+"scenes": {
+"title": 1,
+"door": 1
+},
+"loop": false,
+"dur": 10,
+"peak_db": -17.6,
+"chain_db_max": -23.0,
+"level_db_max": -40.6,
+"level_db_med": -40.6,
+"dense10s": 2,
+"gap_min_s": 8.55,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < one@BOHEMIA_DEMO.html:29153 < http://127.0.0.1:43411/slices/BOHEMIA_DEMO.htm@l:29155"
+},
+{
+"frame": "shell",
+"key": "file:vote/settlement_heard/bed_day.mp3",
+"n": 2,
+"scenes": {
+"door": 1,
+"town-leave": 1
+},
+"loop": false,
+"dur": 23,
+"peak_db": -13.2,
+"chain_db_max": -26.8,
+"level_db_max": -40.0,
+"level_db_med": -40.0,
+"dense10s": 1,
+"gap_min_s": 154.18,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < one@BOHEMIA_DEMO.html:29088 < http://127.0.0.1:43411/slices/BOHEMIA_DEMO.htm@l:29090"
+},
+{
+"frame": "shell",
+"key": "made:stackSig@<anonymous>:9 < begin@BOHEMIA_DEMO.html:24266 < MUS.playStep@BOHEMIA_DEMO.html:24323",
+"n": 2,
+"scenes": {
+"door": 1,
+"fight-coming": 1
+},
+"loop": false,
+"dur": 67,
+"peak_db": -19.1,
+"chain_db_max": -1.9,
+"level_db_max": -10.9,
+"level_db_med": -10.9,
+"dense10s": 1,
+"gap_min_s": 141.02,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < begin@BOHEMIA_DEMO.html:24266 < MUS.playStep@BOHEMIA_DEMO.html:24323"
+},
+{
+"frame": "shell",
+"key": "made:stackSig@<anonymous>:9 < synthV@BOHEMIA_DEMO.html:17259 < Object.play@BOHEMIA_DEMO.html:19732",
+"n": 2,
+"scenes": {
+"fight-coming": 2
+},
+"loop": false,
+"dur": 0.02,
+"peak_db": -6.9,
+"chain_db_max": 0.0,
+"level_db_max": -6.0,
+"level_db_med": -6.0,
+"dense10s": 2,
+"gap_min_s": 0.0,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < synthV@BOHEMIA_DEMO.html:17259 < Object.play@BOHEMIA_DEMO.html:19732"
+},
+{
+"frame": "blank",
+"key": "file:vote/settlement_heard/bed_bar_murmur.mp3",
+"n": 2,
+"scenes": {
+"travel": 1,
+"shop:bar": 1
+},
+"loop": false,
+"dur": 19,
+"peak_db": -14.4,
+"chain_db_max": -21.8,
+"level_db_max": -36.2,
+"level_db_med": -36.2,
+"dense10s": 1,
+"gap_min_s": 70.07,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < one@bohemia_settlement_heard.js:104 < http://127.0.0.1:43411/engine/bohemia_settlement_heard.j@"
+},
+{
+"frame": "shell",
+"key": "made:stackSig@<anonymous>:9 < Object.start@BOHEMIA_DEMO.html:27526 < window.__pulseStart@BOHEMIA_DEMO.html:28228",
+"n": 1,
+"scenes": {
+"door": 1
+},
+"loop": true,
+"dur": 0.5,
+"peak_db": -2.0,
+"chain_db_max": -34.0,
+"level_db_max": -35.9,
+"level_db_med": -35.9,
+"dense10s": 1,
+"gap_min_s": null,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < Object.start@BOHEMIA_DEMO.html:27526 < window.__pulseStart@BOHEMIA_DEMO.html:28228"
+},
+{
+"frame": "shell",
+"key": "made:stackSig@<anonymous>:9 < Object.start@BOHEMIA_DEMO.html:27768 < window.__roomStart@BOHEMIA_DEMO.html:27792",
+"n": 1,
+"scenes": {
+"door": 1
+},
+"loop": true,
+"dur": 4,
+"peak_db": -0.0,
+"chain_db_max": -94.2,
+"level_db_max": -94.2,
+"level_db_med": -94.2,
+"dense10s": 1,
+"gap_min_s": null,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < Object.start@BOHEMIA_DEMO.html:27768 < window.__roomStart@BOHEMIA_DEMO.html:27792"
+},
+{
+"frame": "shell",
+"key": "made:stackSig@<anonymous>:9 < blip@BOHEMIA_DEMO.html:26487 < Object.say@BOHEMIA_DEMO.html:26534",
+"n": 1,
+"scenes": {
+"travel": 1
+},
+"loop": false,
+"dur": 20.297,
+"peak_db": -5.6,
+"chain_db_max": -14.1,
+"level_db_max": -19.7,
+"level_db_med": -19.7,
+"dense10s": 1,
+"gap_min_s": null,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < blip@BOHEMIA_DEMO.html:26487 < Object.say@BOHEMIA_DEMO.html:26534"
+},
+{
+"frame": "shell",
+"key": "made:stackSig@<anonymous>:9 < blip@BOHEMIA_DEMO.html:26487 < Object.say@BOHEMIA_DEMO.html:26535",
+"n": 1,
+"scenes": {
+"travel": 1
+},
+"loop": false,
+"dur": 20.297,
+"peak_db": -5.6,
+"chain_db_max": -16.1,
+"level_db_max": -21.6,
+"level_db_med": -21.6,
+"dense10s": 1,
+"gap_min_s": null,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < blip@BOHEMIA_DEMO.html:26487 < Object.say@BOHEMIA_DEMO.html:26535"
+},
+{
+"frame": "shell",
+"key": "made:stackSig@<anonymous>:9 < strike@BOHEMIA_DEMO.html:32827 < Object.render@BOHEMIA_DEMO.html:32913",
+"n": 1,
+"scenes": {
+"travel": 1
+},
+"loop": false,
+"dur": 3,
+"peak_db": -0.0,
+"chain_db_max": -53.0,
+"level_db_max": -53.0,
+"level_db_med": -53.0,
+"dense10s": 1,
+"gap_min_s": null,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < strike@BOHEMIA_DEMO.html:32827 < Object.render@BOHEMIA_DEMO.html:32913"
+},
+{
+"frame": "shell",
+"key": "made:stackSig@<anonymous>:9 < begin@BOHEMIA_DEMO.html:24266 < turnNow@BOHEMIA_DEMO.html:24340",
+"n": 1,
+"scenes": {
+"fight-coming": 1
+},
+"loop": false,
+"dur": 67,
+"peak_db": -13.5,
+"chain_db_max": -1.9,
+"level_db_max": -15.5,
+"level_db_med": -15.5,
+"dense10s": 1,
+"gap_min_s": null,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < begin@BOHEMIA_DEMO.html:24266 < turnNow@BOHEMIA_DEMO.html:24340"
+},
+{
+"frame": "blank",
+"key": "file:vote/settlement_heard/clinic_door_open.mp3",
+"n": 1,
+"scenes": {
+"shop:clinic": 1
+},
+"loop": false,
+"dur": 2.559,
+"peak_db": -1.6,
+"chain_db_max": -1.9,
+"level_db_max": -3.5,
+"level_db_med": -3.5,
+"dense10s": 1,
+"gap_min_s": null,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < http://127.0.0.1:43411/engine/bohemia_settlement_heard.j@s:75"
+},
+{
+"frame": "blank",
+"key": "file:vote/settlement_heard/clinic_door_shut.mp3",
+"n": 1,
+"scenes": {
+"shop:clinic": 1
+},
+"loop": false,
+"dur": 0.489,
+"peak_db": -1.9,
+"chain_db_max": -1.9,
+"level_db_max": -3.8,
+"level_db_med": -3.8,
+"dense10s": 1,
+"gap_min_s": null,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < http://127.0.0.1:43411/engine/bohemia_settlement_heard.j@s:75"
+},
+{
+"frame": "blank",
+"key": "file:vote/settlement_heard/stall_can.mp3",
+"n": 1,
+"scenes": {
+"shop:stall": 1
+},
+"loop": false,
+"dur": 2.119,
+"peak_db": -2.6,
+"chain_db_max": -1.9,
+"level_db_max": -4.5,
+"level_db_med": -4.5,
+"dense10s": 1,
+"gap_min_s": null,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < http://127.0.0.1:43411/engine/bohemia_settlement_heard.j@s:75"
+},
+{
+"frame": "blank",
+"key": "file:vote/settlement_heard/far_rooster.mp3",
+"n": 1,
+"scenes": {
+"shop:stall": 1
+},
+"loop": false,
+"dur": 2.5,
+"peak_db": -19.2,
+"chain_db_max": -21.8,
+"level_db_max": -41.1,
+"level_db_med": -41.1,
+"dense10s": 1,
+"gap_min_s": null,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < http://127.0.0.1:43411/engine/bohemia_settlement_heard.j@s:75"
+},
+{
+"frame": "blank",
+"key": "file:vote/settlement_heard/hall_who_wants_work.mp3",
+"n": 1,
+"scenes": {
+"shop:hall": 1
+},
+"loop": false,
+"dur": 4.95,
+"peak_db": -2.1,
+"chain_db_max": -1.9,
+"level_db_max": -4.0,
+"level_db_med": -4.0,
+"dense10s": 1,
+"gap_min_s": null,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < http://127.0.0.1:43411/engine/bohemia_settlement_heard.j@s:75"
+},
+{
+"frame": "blank",
+"key": "file:vote/settlement_heard/board_nail.mp3",
+"n": 1,
+"scenes": {
+"shop:board": 1
+},
+"loop": false,
+"dur": 1.36,
+"peak_db": -2.1,
+"chain_db_max": -1.9,
+"level_db_max": -4.1,
+"level_db_med": -4.1,
+"dense10s": 1,
+"gap_min_s": null,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < http://127.0.0.1:43411/engine/bohemia_settlement_heard.j@s:75"
+},
+{
+"frame": "blank",
+"key": "file:vote/settlement_heard/far_helicopter.mp3",
+"n": 1,
+"scenes": {
+"shop:board": 1
+},
+"loop": false,
+"dur": 2.8,
+"peak_db": -14.2,
+"chain_db_max": -21.8,
+"level_db_max": -36.0,
+"level_db_med": -36.0,
+"dense10s": 1,
+"gap_min_s": null,
+"unrouted": 0,
+"who": "stackSig@<anonymous>:9 < http://127.0.0.1:43411/engine/bohemia_settlement_heard.j@s:75"
+}
+],
+"oscs": [
+{
+"frame": "shell",
+"key": "osc:stackSig@<anonymous>:9 < blip@BOHEMIA_DEMO.html:25330 < Object.say@BOHEMIA_DEMO.html:25500",
+"kind": "osc",
+"type": "sine",
+"n": 77,
+"scenes": {
+"door": 77
+},
+"per_s_max": 33,
+"chain_db_max": null
+},
+{
+"frame": "shell",
+"key": "osc:stackSig@<anonymous>:9 < blip@BOHEMIA_DEMO.html:25358 < Object.say@BOHEMIA_DEMO.html:25500",
+"kind": "osc",
+"type": "square",
+"n": 77,
+"scenes": {
+"door": 77
+},
+"per_s_max": 33,
+"chain_db_max": 0.0
+},
+{
+"frame": "shell",
+"key": "osc:stackSig@<anonymous>:9 < synthV@BOHEMIA_DEMO.html:17054 < Object.playStep@BOHEMIA_DEMO.html:20672",
+"kind": "osc",
+"type": "sawtooth",
+"n": 31,
+"scenes": {
+"door": 31
+},
+"per_s_max": 4,
+"chain_db_max": -1.9
+},
+{
+"frame": "shell",
+"key": "osc:stackSig@<anonymous>:9 < drumV@BOHEMIA_DEMO.html:15086 < Object.playStep@BOHEMIA_DEMO.html:20664",
+"kind": "osc",
+"type": "triangle",
+"n": 28,
+"scenes": {
+"door": 28
+},
+"per_s_max": 5,
+"chain_db_max": -1.9
+},
+{
+"frame": "shell",
+"key": "osc:stackSig@<anonymous>:9 < synthV@BOHEMIA_DEMO.html:16962 < Object.playStep@BOHEMIA_DEMO.html:20672",
+"kind": "osc",
+"type": "sawtooth",
+"n": 27,
+"scenes": {
+"door": 27
+},
+"per_s_max": 9,
+"chain_db_max": -1.9
+},
+{
+"frame": "shell",
+"key": "osc:stackSig@<anonymous>:9 < synthV@BOHEMIA_DEMO.html:17013 < Object.playStep@BOHEMIA_DEMO.html:20680",
+"kind": "osc",
+"type": "sine",
+"n": 12,
+"scenes": {
+"door": 12
+},
+"per_s_max": 4,
+"chain_db_max": null
+},
+{
+"frame": "shell",
+"key": "osc:stackSig@<anonymous>:9 < strike@BOHEMIA_DEMO.html:32809 < room@BOHEMIA_DEMO.html:32851",
+"kind": "osc",
+"type": "sine",
+"n": 12,
+"scenes": {
+"travel": 12
+},
+"per_s_max": 12,
+"chain_db_max": -41.8
+},
+{
+"frame": "shell",
+"key": "osc:stackSig@<anonymous>:9 < strike@BOHEMIA_DEMO.html:32809 < Object.render@BOHEMIA_DEMO.html:32913",
+"kind": "osc",
+"type": "sine",
+"n": 10,
+"scenes": {
+"door": 6,
+"travel": 4
+},
+"per_s_max": 6,
+"chain_db_max": -18.1
+},
+{
+"frame": "shell",
+"key": "osc:stackSig@<anonymous>:9 < synthV@BOHEMIA_DEMO.html:16976 < Object.playStep@BOHEMIA_DEMO.html:20680",
+"kind": "osc",
+"type": "sine",
+"n": 8,
+"scenes": {
+"door": 8
+},
+"per_s_max": 4,
+"chain_db_max": null
+},
+{
+"frame": "shell",
+"key": "osc:stackSig@<anonymous>:9 < synthV@BOHEMIA_DEMO.html:15573 < Object.playStep@BOHEMIA_DEMO.html:20708",
+"kind": "osc",
+"type": "sawtooth",
+"n": 8,
+"scenes": {
+"door": 8
+},
+"per_s_max": 3,
+"chain_db_max": -1.9
+},
+{
+"frame": "shell",
+"key": "osc:stackSig@<anonymous>:9 < drumV@BOHEMIA_DEMO.html:15082 < Object.playStep@BOHEMIA_DEMO.html:20664",
+"kind": "osc",
+"type": "sine",
+"n": 5,
+"scenes": {
+"door": 5
+},
+"per_s_max": 2,
+"chain_db_max": -12.4
+},
+{
+"frame": "shell",
+"key": "osc:stackSig@<anonymous>:9 < synthV@BOHEMIA_DEMO.html:17013 < Object.play@BOHEMIA_DEMO.html:19732",
+"kind": "osc",
+"type": "sine",
+"n": 4,
+"scenes": {
+"door": 4
+},
+"per_s_max": 4,
+"chain_db_max": null
+},
+{
+"frame": "shell",
+"key": "osc:stackSig@<anonymous>:9 < synthV@BOHEMIA_DEMO.html:16723 < bodyInstrument@BOHEMIA_DEMO.html:32722",
+"kind": "osc",
+"type": "sawtooth",
+"n": 3,
+"scenes": {
+"door": 3
+},
+"per_s_max": 3,
+"chain_db_max": -9.5
+},
+{
+"frame": "shell",
+"key": "osc:stackSig@<anonymous>:9 < synthV@BOHEMIA_DEMO.html:17253 < Object.play@BOHEMIA_DEMO.html:19732",
+"kind": "osc",
+"type": "sine",
+"n": 2,
+"scenes": {
+"fight-coming": 2
+},
+"per_s_max": 2,
+"chain_db_max": 0.0
+}
+],
+"contexts": [
+{
+"frame": "shell",
+"n": 1,
+"who": [
+"stackSig@<anonymous>:9 < http://127.0.0.1:43411/slices/BOHEMIA_DEMO.htm@l:20544 < Object.audio@BOHEMIA_DEMO.html:20544"
+]
+},
+{
+"frame": "blank",
+"n": 0,
+"who": []
+},
+{
+"frame": "blank",
+"n": 0,
+"who": []
+},
+{
+"frame": "blank",
+"n": 0,
+"who": []
+},
+{
+"frame": "blank",
+"n": 0,
+"who": []
+},
+{
+"frame": "blank",
+"n": 0,
+"who": []
+},
+{
+"frame": "blank",
+"n": 0,
+"who": []
+},
+{
+"frame": "blank",
+"n": 0,
+"who": []
+},
+{
+"frame": "blank",
+"n": 0,
+"who": []
+},
+{
+"frame": "blank",
+"n": 0,
+"who": []
+},
+{
+"frame": "blank",
+"n": 0,
+"who": []
+},
+{
+"frame": "blank",
+"n": 0,
+"who": []
+},
+{
+"frame": "blank",
+"n": 0,
+"who": []
+},
+{
+"frame": "blank",
+"n": 1,
+"who": [
+"stackSig@<anonymous>:9 < ac@bohemia_settlement_heard.js:52 < unlock@bohemia_settlement_heard.js:215"
+]
+},
+{
+"frame": "BOHEMIA_FIGHT.html",
+"n": 0,
+"who": []
+}
+],
+"errs": []
+}

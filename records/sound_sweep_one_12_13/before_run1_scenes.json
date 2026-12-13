@@ -1,0 +1,152 @@
+[
+ {
+  "scene": "map",
+  "s": 25.1,
+  "rms": -33.4,
+  "loud400": -29.9,
+  "phone_rms": -35.6,
+  "phone_loud400": -31.2,
+  "silent_s": 0.0,
+  "lim_worst": 0
+ },
+ {
+  "scene": "travel",
+  "s": 24.1,
+  "rms": -31.0,
+  "loud400": -22.3,
+  "phone_rms": -33.4,
+  "phone_loud400": -26.0,
+  "silent_s": 0.0,
+  "lim_worst": 0
+ },
+ {
+  "scene": "town",
+  "s": 12.1,
+  "rms": -37.3,
+  "loud400": -32.9,
+  "phone_rms": -40.7,
+  "phone_loud400": -35.0,
+  "silent_s": 0.0,
+  "lim_worst": 0
+ },
+ {
+  "scene": "shop:clinic",
+  "s": 8.4,
+  "rms": -31.5,
+  "loud400": -23.8,
+  "phone_rms": -36.4,
+  "phone_loud400": -31.2,
+  "silent_s": 0.0,
+  "lim_worst": 0
+ },
+ {
+  "scene": "shop:stall",
+  "s": 8.5,
+  "rms": -29.8,
+  "loud400": -22.9,
+  "phone_rms": -34.4,
+  "phone_loud400": -28.3,
+  "silent_s": 0.0,
+  "lim_worst": 0
+ },
+ {
+  "scene": "shop:hall",
+  "s": 8.7,
+  "rms": -29.7,
+  "loud400": -22.4,
+  "phone_rms": -33.4,
+  "phone_loud400": -27.5,
+  "silent_s": 0.0,
+  "lim_worst": 0
+ },
+ {
+  "scene": "shop:board",
+  "s": 8.3,
+  "rms": -29.4,
+  "loud400": -21.8,
+  "phone_rms": -33.0,
+  "phone_loud400": -27.5,
+  "silent_s": 0.0,
+  "lim_worst": 0
+ },
+ {
+  "scene": "shop:bar",
+  "s": 8.5,
+  "rms": -29.3,
+  "loud400": -23.3,
+  "phone_rms": -33.0,
+  "phone_loud400": -28.7,
+  "silent_s": 0.0,
+  "lim_worst": 0
+ },
+ {
+  "scene": "shop:lot",
+  "s": 12.0,
+  "rms": -33.7,
+  "loud400": -29.8,
+  "phone_rms": -35.0,
+  "phone_loud400": -30.3,
+  "silent_s": 0.0,
+  "lim_worst": 0
+ },
+ {
+  "scene": "shop:build",
+  "s": 12.1,
+  "rms": -41.8,
+  "loud400": -34.5,
+  "phone_rms": -45.8,
+  "phone_loud400": -37.0,
+  "silent_s": 0.7,
+  "lim_worst": 0
+ },
+ {
+  "scene": "town-leave",
+  "s": 5.1,
+  "rms": -44.1,
+  "loud400": -40.4,
+  "phone_rms": -48.0,
+  "phone_loud400": -43.7,
+  "silent_s": 0.2,
+  "lim_worst": 0
+ },
+ {
+  "scene": "fight-coming",
+  "s": 2.8,
+  "rms": -17.0,
+  "loud400": -14.0,
+  "phone_rms": -37.0,
+  "phone_loud400": -30.7,
+  "silent_s": 0.0,
+  "lim_worst": -0.1
+ },
+ {
+  "scene": "fight",
+  "s": 251.7,
+  "rms": -16.4,
+  "loud400": -14.0,
+  "phone_rms": -32.1,
+  "phone_loud400": -28.1,
+  "silent_s": 0.0,
+  "lim_worst": 0
+ },
+ {
+  "scene": "after-fight",
+  "s": 12.0,
+  "rms": -16.9,
+  "loud400": -14.7,
+  "phone_rms": -33.5,
+  "phone_loud400": -30.6,
+  "silent_s": 0.0,
+  "lim_worst": 0
+ },
+ {
+  "scene": "end",
+  "s": 2.0,
+  "rms": -16.3,
+  "loud400": -15.3,
+  "phone_rms": -31.6,
+  "phone_loud400": -30.8,
+  "silent_s": 0.0,
+  "lim_worst": 0
+ }
+]

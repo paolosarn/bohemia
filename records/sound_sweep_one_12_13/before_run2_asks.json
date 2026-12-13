@@ -1,0 +1,425 @@
+{
+ "ready": {
+  "BULLET": [
+   67.27,
+   "door"
+  ],
+  "PUNCH": [
+   67.27,
+   "door"
+  ],
+  "SQUIGGLE": [
+   67.27,
+   "door"
+  ],
+  "DEATH": [
+   91.28,
+   "map"
+  ],
+  "CRIES": [
+   262.55,
+   "boss-coming"
+  ]
+ },
+ "song": [
+  [
+   67.27,
+   "SLOW BLEED",
+   1,
+   20,
+   true,
+   "door"
+  ],
+  [
+   210.98,
+   "THE BUFFET STILL LAYS OUT THE TRAYS",
+   1,
+   20,
+   true,
+   "shop:bar"
+  ],
+  [
+   242.3,
+   null,
+   0,
+   20,
+   false,
+   "phone:relations"
+  ],
+  [
+   257.86,
+   "THE BINGO HALL CALLS ONE MORE NUMBER",
+   1,
+   20,
+   true,
+   "payday-short"
+  ],
+  [
+   262.39,
+   "THE BINGO HALL CALLS ONE MORE NUMBER",
+   2,
+   20,
+   true,
+   "boss-coming"
+  ],
+  [
+   263.66,
+   "TOURNIQUET",
+   2,
+   20,
+   true,
+   "boss-coming"
+  ],
+  [
+   273.41,
+   "TOURNIQUET",
+   3,
+   20,
+   true,
+   "boss"
+  ],
+  [
+   275.18,
+   "TOURNIQUET",
+   2,
+   20,
+   true,
+   "boss"
+  ],
+  [
+   276.32,
+   "TOURNIQUET",
+   3,
+   20,
+   true,
+   "boss"
+  ],
+  [
+   278.66,
+   "TOURNIQUET",
+   2,
+   20,
+   true,
+   "boss"
+  ],
+  [
+   280.66,
+   "TOURNIQUET",
+   3,
+   20,
+   true,
+   "boss"
+  ],
+  [
+   281.66,
+   "TOURNIQUET",
+   2,
+   20,
+   true,
+   "boss"
+  ],
+  [
+   285.28,
+   "TOURNIQUET",
+   3,
+   20,
+   true,
+   "boss"
+  ],
+  [
+   287.16,
+   "TOURNIQUET",
+   2,
+   20,
+   true,
+   "boss"
+  ],
+  [
+   289.99,
+   "TOURNIQUET",
+   3,
+   20,
+   true,
+   "boss"
+  ],
+  [
+   292.76,
+   "TOURNIQUET",
+   2,
+   20,
+   true,
+   "boss"
+  ],
+  [
+   295.47,
+   "TOURNIQUET",
+   3,
+   20,
+   true,
+   "boss"
+  ],
+  [
+   297.66,
+   "TOURNIQUET",
+   2,
+   20,
+   true,
+   "boss"
+  ],
+  [
+   298.96,
+   "TOURNIQUET",
+   3,
+   20,
+   true,
+   "boss"
+  ],
+  [
+   301.98,
+   "TOURNIQUET",
+   2,
+   20,
+   true,
+   "boss"
+  ],
+  [
+   302.86,
+   "TOURNIQUET",
+   3,
+   20,
+   true,
+   "boss"
+  ],
+  [
+   304.99,
+   "TOURNIQUET",
+   2,
+   20,
+   true,
+   "boss-over"
+  ],
+  [
+   305.67,
+   "GHOST IN THE GRID",
+   1,
+   20,
+   true,
+   "boss-over"
+  ],
+  [
+   316.23,
+   "GHOST IN THE GRID",
+   2,
+   20,
+   true,
+   "fight-coming"
+  ],
+  [
+   317.81,
+   "TOURNIQUET",
+   2,
+   20,
+   true,
+   "fight-lineup"
+  ],
+  [
+   326.7,
+   "TOURNIQUET",
+   3,
+   20,
+   true,
+   "fight"
+  ],
+  [
+   330.49,
+   "TOURNIQUET",
+   2,
+   20,
+   true,
+   "fight"
+  ],
+  [
+   332.67,
+   "TOURNIQUET",
+   3,
+   20,
+   true,
+   "fight"
+  ],
+  [
+   335.48,
+   "TOURNIQUET",
+   2,
+   20,
+   true,
+   "fight"
+  ],
+  [
+   339.06,
+   "TOURNIQUET",
+   3,
+   20,
+   true,
+   "fight"
+  ],
+  [
+   341.17,
+   "TOURNIQUET",
+   2,
+   20,
+   true,
+   "fight"
+  ],
+  [
+   345.98,
+   "TOURNIQUET",
+   3,
+   20,
+   true,
+   "fight"
+  ],
+  [
+   346.67,
+   "TOURNIQUET",
+   2,
+   20,
+   true,
+   "fight"
+  ],
+  [
+   355.66,
+   "THE LOUNGE SINGER STILL TAKES REQUESTS",
+   1,
+   20,
+   true,
+   "after-fight"
+  ]
+ ],
+ "askN": {
+  "ui_tap": {
+   "n": 3,
+   "pool": 3,
+   "small": false,
+   "quiet": 0,
+   "scenes": {
+    "phone:heal": 1,
+    "phone:crew": 2
+   }
+  },
+  "ui_back": {
+   "n": 1,
+   "pool": 3,
+   "small": false,
+   "quiet": 0,
+   "scenes": {
+    "phone:relations": 1
+   }
+  },
+  "sleep_sink": {
+   "n": 2,
+   "pool": 5,
+   "small": false,
+   "quiet": 0,
+   "scenes": {
+    "payday": 1,
+    "payday-short": 1
+   }
+  },
+  "come_up": {
+   "n": 2,
+   "pool": 4,
+   "small": false,
+   "quiet": 0,
+   "scenes": {
+    "payday": 1,
+    "payday-short": 1
+   }
+  },
+  "payday_paid": {
+   "n": 1,
+   "pool": 0,
+   "small": true,
+   "quiet": 0,
+   "scenes": {
+    "payday-short": 1
+   }
+  },
+  "power_on": {
+   "n": 1,
+   "pool": 2,
+   "small": false,
+   "quiet": 0,
+   "scenes": {
+    "boss-first-turn": 1
+   }
+  },
+  "hurt": {
+   "n": 9,
+   "pool": 6,
+   "small": false,
+   "quiet": 0,
+   "scenes": {
+    "boss": 3,
+    "fight": 6
+   }
+  },
+  "swap": {
+   "n": 5,
+   "pool": 0,
+   "small": false,
+   "quiet": 0,
+   "scenes": {
+    "boss": 3,
+    "fight": 2
+   }
+  },
+  "shot": {
+   "n": 3,
+   "pool": 6,
+   "small": false,
+   "quiet": 0,
+   "scenes": {
+    "boss": 2,
+    "fight": 1
+   }
+  },
+  "tape_pull": {
+   "n": 1,
+   "pool": 4,
+   "small": false,
+   "quiet": 0,
+   "scenes": {
+    "boss": 1
+   }
+  },
+  "block": {
+   "n": 5,
+   "pool": 3,
+   "small": false,
+   "quiet": 0,
+   "scenes": {
+    "boss": 4,
+    "fight": 1
+   }
+  },
+  "clear": {
+   "n": 2,
+   "pool": 0,
+   "small": false,
+   "quiet": 0,
+   "scenes": {
+    "boss-over": 1,
+    "after-fight": 1
+   }
+  },
+  "wipe": {
+   "n": 1,
+   "pool": 0,
+   "small": false,
+   "quiet": 0,
+   "scenes": {
+    "after-fight": 1
+   }
+  }
+ }
+}
