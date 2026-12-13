@@ -132,6 +132,27 @@ S1 CONTINUE keeps every field (the day and hour, the batteries' ledger, every ma
 bag, the main quest, the bosses' ledger, every fog cell he had seen, his spot); A1 every man dressed after CONTINUE (SWEEP5_PLANT_WEAR=1
 goes red: all three bare); X nothing threw. Not a leg, on purpose: 'NEW GAME never moves' (his rules 357 and 358).
 
+### THE PRE-PUSH PASS (the gates that read the files in this diff; VAMILY rule 13(a))
+| gate | this build | main's own files (served from an overlay) |
+|---|---|---|
+| THE FIRST TEN MINUTES (new) | 12/0 (planted wear run red as it must be) | - |
+| DEMO BUILD | 25/0 | - |
+| PAGES PUBLISH | 31/0 | - |
+| ONLY THE FINAL LOOK | 10/0 after F2 RE-AIMED (red on main: 'a person on the glass' read 12 s after GO while the first town covers the resting map; title to GO now 7.0 s) | F2 red |
+| FIRST PLAY IS LIGHT | 4/3 (P2 files, P5 gang and idle sheets in 30 s, P6 a computer's bytes) | 1/6 (the same three, plus P1 28.7 MB, P4, P7) |
+| THE LOADING MENU IS FROZEN | 10/0 | - |
+| THE FRONT DOOR | 7/0 after D1 RE-AIMED (44 px thumb of 10/2 -> the house's small key 26, rule 607 and UI SIXTEEN's THE KEY) | - |
+| THE FRONT SCREEN, JUST THE FONT | 40/2 after J7 RE-AIMED the same way (its plant made to out-rank the fit); the 2 are J4, on the QUARANTINE | 39/3 (J4 x2, J5) |
+| THE START SCREEN | 10/2: T9 (NEW GAME over a save is three taps since the keep-aside rule; the gate taps twice) red on main too; T2 (the title's menu over where BEGIN stands) changes with the feed the title rolls, by rule 357 | 11/1 (T9) |
+| THE DOOR WAITS | 10/0 | - |
+| THE SCREEN HOLDS THE LOADING | 27/0 | - |
+| A FRESH PHONE SEES THE DOOR | 9/0 | - |
+| THEY MEND ON THE MARCH | 14/0 | - |
+| THE SAVE COMES BACK THE SAME | 26/0 | - |
+| EVERY BUTTON ON THE PHONE | 22/0 | - |
+| STOP AND COME BACK | 19/6: its own server serves slices/ only, so engine/ 404s and the map throws ('BohemiaMoneyWords is not defined'); the harness, not the build (tools/bohemia_serve_the_site.js names this class) | - |
+| THE CAMERA FEEDS | see below | - |
+
 ### SEEN WHILE FIXING (not mine, routed)
 - After CONTINUE on a spot he has barely walked from, the fog's tape (WORLD TWO's his map fogDraw) cuts across his men's chests at
   the opening zoom, their heads in the static; on a fresh start the same men stand whole over it. Seen on two CONTINUEs; the shot

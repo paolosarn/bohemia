@@ -223,7 +223,7 @@ async function walk(profile, legs) {
     await plant('html body #front[data-look="just-the-font"] #loadfill{background:linear-gradient(#b6d6a8,#4c6f42)!important}'); res.plants.gradient = await page.evaluate(READ_DEFAULTS); await unplant();
     await plant('html body #front[data-look="just-the-font"].load.ready #fronttap{box-shadow:0 0 14px rgba(150,200,150,.35)!important}'); res.plants.glow = await page.evaluate(READ_DEFAULTS); await unplant();
     await plant('html body #front[data-look="just-the-font"] #newco .row button{border-radius:6px!important}'); res.plants.corner = await page.evaluate(READ_DEFAULTS); await unplant();
-    await plant('html body #front[data-look="just-the-font"] #newco .row button{min-height:0!important;height:20px!important;overflow:hidden}'); res.plants.thumb = await page.evaluate(READ_FIT); await unplant();
+    await plant('html body #front#front#front[data-look="just-the-font"] #newco .row button{min-height:0!important;height:20px!important;overflow:hidden}');   /* the id thrice: over the door's fit (fitDoor's steps) */ res.plants.thumb = await page.evaluate(READ_FIT); await unplant();
   });
   /* ---------- sideways ---------- */
   const side = await walk('phone_landscape', async (page, res) => {
