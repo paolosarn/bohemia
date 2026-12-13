@@ -11989,6 +11989,15 @@ GATES = [
      "97 px and the man above slid under the thumb, so a second tap hired him too. HOLDS in the hall as the game lays it, upright and "
      "sideways, real taps: the last man hired, no other HIRE moves, his row stays dimmed saying HIRED; a second tap at the spot hires nobody; "
      "closed and opened, he is gone. Old file 6/5, this one 11/0. Record #6. About 20 s.", False),
+    ('THE FIRST TEN MINUTES', ['node', 'gates/the_first_ten_minutes_gate.js'],
+     "SWEEP FIVE gate, 12/13, ask row 1138; the second votes (nothing forced, nothing in the first second) and screen law 15. MEASURED "
+     "before, a stranger with real taps: BEGIN said WAIT 39, 47 and 62 s after NEW GAME (the far painting a new game does not show); the "
+     "WAIT / BEGIN box sat on the load's line and bar upright and on the HINTS keys on a shorter glass; after CONTINUE his men stood on the "
+     "map without their helmets and vests. HOLDS on the demo: NEW GAME to BEGIN inside 15 s (PLANTED __PAINTING_BEFORE_BEGIN waits again); "
+     "nothing under the box at 390 x 844, 390 x 664 and 844 x 390, every origin's name whole; GO to the first town inside 15 s; the map's "
+     "tape over a missing painting; CONTINUE keeps every field (day, batteries, men and gear, followers, supplies, bag, main quest, bosses, "
+     "fog, spot); every man dressed after CONTINUE (SWEEP5_PLANT_WEAR=1 goes red). Record: "
+     "records/BOHEMIA_SWEEP_FIVE_THE_FIRST_TEN_MINUTES_12_13_26.md. About 2 min", True),
     ('ONE GAME, NO FLOATING STRIP', ['node', 'gates/one_game_no_floating_strip_gate.js'],
      "SWEEP ONE gate, 12/13, ask row 1118, his screen laws 8, 9 and 16. MEASURED before: the map (#packline 'THE FILTER IS DOWN. CLEAN WATER "
      "OPENS.'), every town and camp (#heard 'THE COOK: Graciela Ochoa will work for you now...') and the fight's opening board (#say 'THE TWO: "

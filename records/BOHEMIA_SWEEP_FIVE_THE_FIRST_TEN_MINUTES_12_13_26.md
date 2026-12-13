@@ -53,7 +53,7 @@ stranger presses NEW GAME in two seconds, so he meets the whole wait on the setu
 | 1 | BEGIN waits 40 to 60 s for the far painting of the city (FINAL_LOOK says 'the painting', then 'the towns in the painting'; once the 60 s timer opened it). A new game opens in a town that covers the map (__FIRST_PLAY_IS_LIGHT__ already lets the people stream in behind it), so the painting is not part of the first look. The painter (vbCityCore) took 15 to 25 s a paint in this Chromium and 2.5 s in node on the same input, so the size of the wait depends on the browser; the wait itself is waste on any browser. | u02_after_new.jpg | slices/BOHEMIA_CITY_WORLD.html mapFinalLook | MINE |
 | 2 | CONTINUE: his men lose their helmets and vests on the map (data intact: every man keeps his gear). The map draws on demand; its first picture after CONTINUE lands before the armour sheet and the head reads are in (BohemiaWear: 'the rest next frame'), and the map at rest asks for no next frame. A forced redraw puts every piece back. A new game hides it only because the idles are held for the first play. | x_armour_before_after_continue_crop.jpg, n2_after_continue.jpg, x_armour_back_on_a_redraw_crop.jpg | mapWearOn (CHARACTER's block in RUN's file) | MINE |
 | 3 | Upright, the WAIT / BEGIN box covers the loading line and the loading bar on every origin (the picks end at y 741, the line and bar sit at 751 to 811, the box at 756 to 804). UI SEVENTEEN measured it over the HINTS keys on its own walk (its record s5, #7; HUNT ONE #20) and left it for the next lane with the door. | u02_after_new.jpg, u40_origin_lonewolf.jpg | the door's picks (slices/bohemia_ui_crashbox.js) | MINE |
-| 4 | CONTINUE while the valley loads: 'the valley is still loading' in near-black ink on the night picture, and CONTINUE slides left when the line appears. UI SEVENTEEN fixed the ink in BUILD 12/13l (after my first pass); I re-check it on its build. | u30_continue_3s.jpg | the title | UI SEVENTEEN (re-check) |
+| 4 | CONTINUE while the valley loads: 'the valley is still loading' in near-black ink on the night picture, and CONTINUE slides left when the line appears. UI SEVENTEEN fixed the ink in BUILD 12/13l (after my first pass); I re-check it on its build. | u30_continue_3s.jpg | the title | FIXED by UI SEVENTEEN (BUILD 12/13l), re-checked: after_continue_wait_line.jpg |
 | 5 | The first fight's door, ENGAGE / FALL BACK, is two fat buttons on the meet card, off the phone (rule 238). PATROL ONE's F2 handed the road events' and Wendell's cards; this card is the same kind. | u21_meet_card_settled.jpg | the meet card | HANDED: UI SEVENTEEN (cards onto the phone) |
 | 6 | THE LONE WOLF starts with 0 rounds and the top bar shouts GUNS DRY in red from his first second, but he carries a longsword and a rondel dagger, no gun. A red alarm for a thing that is not happening (the second votes: nothing forced in the first second). | u43_town_wolf.jpg, s05_town.jpg | the top bar (slices/bohemia_ui_materials.js, the burn ledger's stops) | HANDED: UI SEVENTEEN (the top bar) |
 | 7 | FULL SHELVES ('jobs pay 50% more') is picked by default. | u02_after_new.jpg | the door's picks | HANDED: ENDGAME ONE (the money) |
@@ -83,9 +83,59 @@ UI SEVENTEEN (the title's two lines sideways, settings, cards onto the phone), E
 and the difficulty's pay), STORE THREE, SWEEP TWO, SWEEP THREE, SWEEP FOUR, SOUND SWEEP ONE, MAP TWO, FIGHT SCREEN SEVENTEEN, COMBAT
 FIFTEEN, BOSSES TEN, WILD ONE, HOME BASE THIRTEEN and FOURTEEN, PATROL ONE, LEDGER ONE, PRICES ONE.
 
-## THE FIXES
+## THE FIXES (BUILD 12/13v - BEGIN AT ONCE, THE MEN KEEP THEIR ARMOUR)
 
-(filled as each build ships, worst first, with before and after shots)
+#4 (CONTINUE's waiting line) was fixed by UI SEVENTEEN's BUILD 12/13l while this lane played; re-checked on it: 'the valley is still
+loading' reads in bone under CONTINUE, centred, nothing slides (after_continue_wait_line.jpg). Not touched here.
+
+### FIX 1: BEGIN AT ONCE (#1)
+- WHERE: slices/BOHEMIA_CITY_WORLD.html mapFinalLook, block __A_NEW_GAME_DOES_NOT_WAIT_FOR_THE_FAR_PAINTING__.
+- WHAT: a new game with nothing to CONTINUE (mapStranger: no save on the phone; a NEW GAME over a save reloads with the save put
+  aside, so it counts too), fog on (the demo: the game opens in a town, startInTown), still held for first play: the final look asks
+  for the painting and does not wait on it. The land past the city still comes first. A phone with a save keeps the wait, because
+  CONTINUE opens on the map (rule 174(b)). window.__PAINTING_BEFORE_BEGIN is the old way.
+- AND THE RUSHED PLAYER (screen law 15): measured, a player who leaves his first town before the painting lands (about 35 s into the
+  page on this box) met the land's bare brown blur with no city on it (before_tape_bare_ground_if_rushed.jpg). Now, only on a start that
+  skipped the wait, the map's own tape covers the whole glass until the painting lands (him, his men and the names over it, as the fog
+  always draws them), and the ground comes in whole in the frame it lands (__THE_GROUND_DEVELOPS_UNDER_THE_TAPE__, fogDraw):
+  after_tape_while_painting.jpg, after_tape_ground_landed.jpg.
+- BEFORE / AFTER: NEW GAME to BEGIN lit 39, 47, 62 s -> 1.7 to 2.6 s (five runs); BEGIN to the barber about 4 s; GO to the first town's
+  LEAVE 5.9 to 6.1 s (after_begin_lit_2s.jpg, after_first_town.jpg).
+- NOT FIXED, ROUTED (PLUMBER, CITY ONE): the painter itself. vbCityCore takes 15 to 30 s a paint in this Chromium and 2.5 s in node on
+  the same input; a CPU profile puts 12 s in the garbage collector and an allocation profile 4.7 GB a paint (numbers boxed: the function
+  runs unoptimized); V8's --no-maglev alone takes it to 12 s. CONTINUE still waits for it (26 to 36 s here), as rule 174(b) asks. His
+  iPhone runs Safari's engine, so his numbers are not these; his laptop's Chrome is.
+
+### FIX 2: THE MEN KEEP THEIR ARMOUR AFTER CONTINUE (#2)
+- WHERE: slices/BOHEMIA_CITY_WORLD.html mapWearOn (CHARACTER's block in RUN's file), __THE_ARMOUR_COMES_BACK_WITH_HIM__.
+- WHAT: a man with a piece on who could not be dressed this draw (the wear sheet not in, his head not read yet) asks for one more draw
+  on the next frame, five a second at most, only while it keeps failing; a man whose piece never draws in a minute is let go.
+  window.__WEAR_NO_RETRY is the old way.
+- BEFORE / AFTER: the gate's own planted run (the old way): all three men's last picture bare; this build: all three dressed (hard
+  hat and vest). Before: x_armour_before_after_continue_crop.jpg (left as he left, right after CONTINUE).
+
+### FIX 3: NOTHING UNDER BEGIN (#3)
+- WHERE: slices/bohemia_ui_crashbox.js fitDoor (the door's picks; UI's file, the frozen title menu not touched).
+- WHAT: while the load is on the glass the door measures itself and steps the picks down until nothing the box overlaps reaches under
+  it: keys 44 -> 38 -> 34 -> 30 (the receipt line away) -> 30 with the big name letters off the door -> 26 -> the bar away (the box's
+  own WAIT says it). An origin's plate never goes under 38 (three lines of THE CREW THAT IS LEFT at 11 px).
+- BEFORE / AFTER: 390 x 844 the box over the load's line and bar (u02_after_new.jpg) -> clear at 34 px keys (after_fit_390x844.jpg);
+  390 x 664 (Safari with its bars) the box over the HINTS keys -> clear (after_fit_390x664.jpg); on its side unchanged and clear
+  (after_fit_844x390.jpg).
+- SEEN, NOT MINE: at 667 x 375 (a small phone on its side) THE CREW THAT IS LEFT is cut on its plate at the untouched size (the door's
+  sideways grid, UI).
+
+### THE GATE: THE FIRST TEN MINUTES (gates/the_first_ten_minutes_gate.js, registered), 12/0
+B0 PLANTED the painting wait comes back with the flag; B1 NEW GAME to BEGIN inside 15 s (1.7 to 2.6 s); N1 nothing under the box at
+390 x 844, 390 x 664, 844 x 390; N2 every origin's name whole; T1 GO to the first town inside 15 s; P1 the tape over a missing painting;
+S1 CONTINUE keeps every field (the day and hour, the batteries' ledger, every man's name, level, xp and gear, followers, supplies, the
+bag, the main quest, the bosses' ledger, every fog cell he had seen, his spot); A1 every man dressed after CONTINUE (SWEEP5_PLANT_WEAR=1
+goes red: all three bare); X nothing threw. Not a leg, on purpose: 'NEW GAME never moves' (his rules 357 and 358).
+
+### SEEN WHILE FIXING (not mine, routed)
+- After CONTINUE on a spot he has barely walked from, the fog's tape (WORLD TWO's his map fogDraw) cuts across his men's chests at
+  the opening zoom, their heads in the static; on a fresh start the same men stand whole over it. Seen on two CONTINUEs; the shot
+  was not kept. To see it: a new game, LEAVE the first town without walking, reload, CONTINUE. -> MAP TWO.
 
 [bb Battle Brothers' new campaign screen starts the world the moment you press Start and shows a plain loading screen for a few
 seconds; it never makes you wait for a part of the world you are not looking at]
