@@ -225,4 +225,170 @@ def make(bpy, P, IC, V, K, pl, HAND, rnd, beat=0):
             for k in range(3):
                 P.chunk(bpy, 'smoke', MX['smoke'], (0.15 + k * 0.04,) * 3, (sx1 - 0.35 + k * 0.1, sy1 - 0.35, 3.34 + k * 0.06), (0, 0, k), rnd)   # under the middle row's 3.8 m (measured: 3.86 at first)
 
-    return dict(wall=wall, stall=stall, yard=yard, shed=shed, pump=pump, forge=forge, lookout=lookout, grinder=grinder)
+    # ==== HOME BASE THIRTEEN 12/13 (VAMILY rule 633(b)(f); records/BOHEMIA_HOME_BASE_THIRTEEN_ONE_PLAN_BUILT_12_13_26.md): five more in
+    # the same hand. Realism first; analog horror at the source (one wrong quiet thing held still); morbid realistic, never gore (526).
+    #   KENNEL     middle, 2.4 m  a chain-link run on steel posts, a plywood dog house with a tin lid, steel bowls, a water bucket, a
+    #                             chew-scarred tire; working: two dogs in the run, a bulb on the post (Battle Brothers' hound, bred at home)
+    #   MEMORIAL   front, 1.9 m   a block wall whitewashed, his dead's names in black paint in rows, dead batteries left at its foot
+    #                             (people leave one each visit, 'so they have a light down there', MORBID ONE touch 10), candles in jars;
+    #                             working: the jars lit
+    #   TENTS      back, 2.2 m    where his people sleep at first: three ridge tents and a tarp lean-to, bedrolls, a fire ring with a
+    #                             pot on stones; working: the fire lit (rule 633(f): tents, then shacks, then a building taken back, lit)
+    #   SHACKS     back, 2.6 m    two scrap shacks (COOK's own), a cot row under a shade cloth, a laundry line; working: a lamp in a
+    #                             door, a burn barrel lit
+    #   RECLAIMED  back, 5.0 m    a dead block house taken back: new tin patched over its roof, panels up top, a dish, a rain barrel;
+    #                             working: its windows lit, a string of bulbs to a pole (the future gets better, the second votes)
+    MX.update(fur=hm('dog_fur', (84, 66, 48)), fur_dk=hm('dog_fur_dark', (38, 32, 28)), white=hm('whitewash', (206, 202, 190)),
+              paint_blk=hm('name_paint', (22, 20, 18)), cell=hm('dead_cell', (58, 56, 52)), cell_top=hm('cell_top', (150, 112, 60)),
+              jar=hm('candle_jar', (176, 170, 150), 0.0, 0.3), flame_on=hm('candle_lit', (236, 182, 102), 4.5),
+              canvas_a=hm('canvas_olive', (92, 94, 70)), canvas_b=hm('canvas_tan', (150, 136, 104)), canvas_c=hm('canvas_blue', V.faded('#2f5f9a', 0.5)),
+              roll=hm('bedroll', (70, 60, 48)), cloth=hm('laundry', (176, 168, 150)), win_lit=hm('window_lit', (230, 178, 102), 2.8),
+              chain=hm('chain_link', (140, 140, 134), 0.0, 0.4), gravel=hm('ring_gravel', (118, 112, 102)), panel=hm('pv_cell_roof', (42, 56, 86), 0.0, 0.4))
+
+    def kennel(x, yf, st):
+        if st == 'bare': return stakes(x, yf)
+        on = st == 'working'
+        r0, r1, ry0, ry1, h = x - 3.4, x + 0.8, yf + 0.9, yf + 4.6, 1.8
+        segs = []
+        for (a, b) in (((r0, ry0), (r1, ry0)), ((r1, ry0), (r1, ry1)), ((r1, ry1), (r0, ry1)), ((r0, ry1), (r0, ry0))):
+            L = math.dist(a, b); n = max(2, int(L / 2.0))
+            for k in range(n + 1):
+                px, py = a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n
+                P.cyl(bpy, 'run_post', MX['galv'], 0.04, h, (px, py, h / 2), verts=8)
+            P.rod(bpy, 'run_rail', MX['galv'], (a[0], a[1], h), (b[0], b[1], h), 0.025, 6)
+            m = int(L / 0.12)                                               # the chain-link: diagonals both ways, one mesh
+            for k in range(m):
+                t0, t1 = k / m, (k + 1) / m
+                p0 = (a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0); p1 = (a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1)
+                for z in (0.1, 0.55, 1.0, 1.45):
+                    segs.append(((p0[0], p0[1], z), (p1[0], p1[1], z + 0.4))); segs.append(((p0[0], p0[1], z + 0.4), (p1[0], p1[1], z)))
+        V.wires(K, 'run_mesh', MX['chain'], segs, 0.008)
+        Bx('run_floor', MX['pad'], r0, r1, ry0, ry1, 0, 0.06)
+        hx0, hx1, hy0, hy1 = x + 1.4, x + 2.9, yf + 2.6, yf + 4.0           # the dog house, outside the run's door
+        Bx('house_body', MX['ply'], hx0, hx1, hy0, hy1, 0.08, 1.0)
+        Bx('house_door', MX['black'], (hx0 + hx1) / 2 - 0.25, (hx0 + hx1) / 2 + 0.25, hy0 - 0.02, hy0, 0.08, 0.7)
+        for s in (-1, 1):
+            P.box(bpy, 'house_lid', MX['tin_rust'], (1.7, 0.86, 0.03), ((hx0 + hx1) / 2, (hy0 + hy1) / 2 + s * 0.36, 1.18), rot=(s * math.radians(28), 0, 0))
+        for k, bx_ in enumerate((x - 2.8, x - 2.3)):
+            P.cyl(bpy, 'bowl', MX['steel'], 0.14, 0.07, (bx_, ry0 + 0.4, 0.1), verts=12)
+        P.cyl(bpy, 'bucket', MX['galv'], 0.16, 0.34, (x + 0.4, ry0 + 0.4, 0.23), verts=12)
+        P.cyl(bpy, 'chew_tire', MX['tire'], 0.32, 0.18, (x - 1.4, ry1 - 0.6, 0.15), verts=16)
+        Bx('feed_sack', MX['tarp_b'], x + 1.6, x + 2.2, yf + 1.0, yf + 1.4, 0, 0.7)
+        if on:
+            def dog(dx, dy, yaw, sit=False):                                 # a shepherd's mass: barrel, deep chest, long head, ears up
+                c, s_ = math.cos(yaw), math.sin(yaw)
+                at = lambda u, v, z: (dx + u * c - v * s_, dy + u * s_ + v * c, z)
+                P.cyl(bpy, 'dog_body', MX['fur'], 0.17, 0.78, at(0, 0, 0.55 if not sit else 0.45), rot=(0, math.radians(90 if not sit else 60), yaw), verts=10)
+                P.box(bpy, 'dog_head', MX['fur_dk'], (0.34, 0.17, 0.2), at(0.52, 0, 0.78), rot=(0, 0, yaw))
+                P.box(bpy, 'dog_muzzle', MX['fur_dk'], (0.14, 0.1, 0.1), at(0.72, 0, 0.72), rot=(0, 0, yaw))
+                for v in (-0.06, 0.06): P.box(bpy, 'dog_ear', MX['fur_dk'], (0.05, 0.05, 0.12), at(0.46, v, 0.92), rot=(0, 0, yaw))
+                for (u, v) in ((0.3, -0.09), (0.3, 0.09), (-0.3, -0.09), (-0.3, 0.09)):
+                    if sit and u < 0: continue
+                    P.rod(bpy, 'dog_leg', MX['fur_dk'], at(u, v, 0.5), at(u, v, 0.0), 0.035, 6)
+                P.rod(bpy, 'dog_tail', MX['fur_dk'], at(-0.38, 0, 0.6 if not sit else 0.3), at(-0.66, 0, 0.32 if not sit else 0.05), 0.03, 6)
+            dog(x - 2.2, yf + 3.0, math.radians(20 + (12 if beat else 0)))
+            dog(x - 0.4, yf + 1.9, math.radians(200), sit=True)
+            P.box(bpy, 'post_bulb', MX['lamp_on'], (0.14, 0.14, 0.14), (r1, ry0, h + 0.3)); pl.lamps.append((r1, ry0, h + 0.3))
+        else:
+            P.box(bpy, 'post_bulb', MX['lamp_off'], (0.14, 0.14, 0.14), (r1, ry0, h + 0.3))
+
+    def memorial(x, yf, st):
+        if st == 'bare': return stakes(x, yf)
+        lit = st == 'working'
+        w0, w1, wy, h = x - 2.6, x + 2.6, yf + 2.4, 1.7
+        block_course('mem_wall', w0, w1, wy, wy + 0.2, h)
+        Bx('mem_white', MX['white'], w0 + 0.08, w1 - 0.08, wy - 0.012, wy, 0.18, h - 0.1)       # the whitewashed face toward the gate
+        for row in range(5):                                                                    # the names, black paint, rows
+            z = h - 0.32 - row * 0.27; xq = w0 + 0.3
+            while xq < w1 - 0.5:
+                ln = rnd.uniform(0.32, 0.72)
+                if rnd.random() < 0.84: Bx('mem_name', MX['paint_blk'], xq, min(w1 - 0.3, xq + ln), wy - 0.02, wy - 0.012, z, z + 0.07)
+                xq += ln + rnd.uniform(0.14, 0.3)
+        Bx('mem_cross_v', MX['wood'], x - 0.04, x + 0.04, wy - 0.12, wy - 0.04, h - 0.04, h + 0.5)
+        Bx('mem_cross_h', MX['wood'], x - 0.22, x + 0.22, wy - 0.12, wy - 0.04, h + 0.24, h + 0.31)
+        for k in range(26):                                                                     # dead batteries at its foot, a pile under the names
+            cx_, cy_ = x + rnd.gauss(0, 0.9), wy - 0.18 - abs(rnd.gauss(0, 0.16))
+            if abs(cx_ - x) > 2.4: continue
+            lay = rnd.random() < 0.55
+            P.cyl(bpy, 'dead_cell', MX['cell'], 0.035, 0.12, (cx_, cy_, 0.035 if lay else 0.06), rot=(math.radians(90) if lay else 0, 0, rnd.uniform(0, 3)), verts=8)
+            if not lay: P.cyl(bpy, 'cell_top', MX['cell_top'], 0.036, 0.012, (cx_, cy_, 0.125), verts=8)
+        for k, jx in enumerate((x - 1.7, x - 0.6, x + 0.9, x + 1.9)):                            # candles in jars along the foot
+            P.cyl(bpy, 'jar', MX['jar'], 0.06, 0.14, (jx, wy - 0.32, 0.07), verts=10)
+            if lit:
+                P.cyl(bpy, 'flame', MX['flame_on'], 0.02, 0.05, (jx, wy - 0.32, 0.16), verts=6)
+                if k % 2 == 0: pl.fires.append((jx, wy - 0.32, 0.2))
+        P.box(bpy, 'photo', MX['bone'], (0.14, 0.01, 0.18), (x + 1.2, wy - 0.02, 0.95), rot=(0, math.radians(4), 0))   # one photo taped up, held still
+
+    def tents(x, yf, st):
+        if st == 'bare': return stakes(x, yf)
+        lit = st == 'working'
+        def ridge(cx, cy, L, W, H, m, yaw=0.0):                         # a ridge tent: two sheets on a ridge pole, guys to pegs
+            s = math.atan2(H, W / 2)
+            for sd in (-1, 1):
+                P.box(bpy, 'tent_sheet', m, (L, math.hypot(W / 2, H), 0.03), (cx + sd * math.sin(yaw) * W / 4, cy + sd * math.cos(yaw) * W / 4, H / 2), rot=(sd * (math.pi / 2 - s), 0, -yaw))
+            P.rod(bpy, 'tent_pole', MX['wood'], (cx - math.cos(yaw) * L / 2, cy + math.sin(yaw) * L / 2, 0), (cx - math.cos(yaw) * L / 2, cy + math.sin(yaw) * L / 2, H + 0.08), 0.025, 6)
+            P.rod(bpy, 'tent_pole', MX['wood'], (cx + math.cos(yaw) * L / 2, cy - math.sin(yaw) * L / 2, 0), (cx + math.cos(yaw) * L / 2, cy - math.sin(yaw) * L / 2, H + 0.08), 0.025, 6)
+        # relief family tents (about 16 square metres, 2 m at the ridge: what a camp hands a family), not pup tents: they read at the back row
+        ridge(x - 2.3, yf + 3.4, 3.6, 2.8, 2.0, MX['canvas_a'], math.radians(8))
+        ridge(x + 2.4, yf + 3.9, 3.4, 2.6, 1.9, MX['canvas_c'], math.radians(-10))
+        ridge(x - 0.4, yf + 7.4, 4.0, 3.0, 2.15, MX['canvas_b'], math.radians(-4))
+        for (px, py) in ((x + 2.6, yf + 6.9), (x + 4.0, yf + 6.9)):     # the tarp lean-to on two poles
+            P.rod(bpy, 'lean_pole', MX['wood'], (px, py, 0), (px, py, 1.9), 0.035, 6)
+        P.box(bpy, 'lean_tarp', MX['tarp_a'], (1.8, 1.8, 0.02), (x + 3.3, yf + 7.5, 1.25), rot=(math.radians(-38), 0, 0))
+        for k in range(3): Bx('bedroll', MX['roll'], x + 2.7 + k * 0.45, x + 3.05 + k * 0.45, yf + 7.2, yf + 8.2, 0, 0.12)
+        fx, fy = x - 0.4, yf + 2.0                                       # the fire ring, stones round, a pot on three of them
+        for k in range(9):
+            a = k * math.tau / 9
+            P.chunk(bpy, 'ring_stone', MX['gravel'], (0.2, 0.16, 0.12), (fx + 0.45 * math.cos(a), fy + 0.45 * math.sin(a), 0.06), (0, 0, a), rnd)
+        P.cyl(bpy, 'pot', MX['black'], 0.16, 0.2, (fx, fy, 0.3), verts=12)
+        Bx('ash', MX['char'], fx - 0.3, fx + 0.3, fy - 0.3, fy + 0.3, 0, 0.03)
+        if lit:
+            Bx('coals', MX['coal_on'], fx - 0.2, fx + 0.2, fy - 0.2, fy + 0.2, 0.03, 0.12); pl.fires.append((fx, fy, 0.25))
+        for k in range(4): P.cyl(bpy, 'water_jug', MX['jug'], 0.1, 0.3, (x + 2.2 + k * 0.24, yf + 1.4, 0.15), verts=10)
+
+    def shacks(x, yf, st):
+        if st == 'bare': return stakes(x, yf)
+        lit = st == 'working'
+        V.shack(K, 'shack_a', x - 3.8, x - 0.6, yf + 3.6, D=3.0, h=2.4, tarp=MX['tarp_a'])
+        V.shack(K, 'shack_b', x + 0.4, x + 3.6, yf + 4.4, D=2.8, h=2.3, tarp=None)
+        for (px, py) in ((x - 3.6, yf + 0.8), (x - 0.2, yf + 0.8), (x - 3.6, yf + 2.8), (x - 0.2, yf + 2.8)):   # cots under a shade cloth
+            P.rod(bpy, 'shade_pole', MX['steel'], (px, py, 0), (px, py, 2.2), 0.035, 6)
+        P.box(bpy, 'shade', MX['tarp_b'], (3.8, 2.4, 0.02), (x - 1.9, yf + 1.8, 2.2), rot=(0.05, 0, 0))
+        for k in range(3):
+            cx_ = x - 3.1 + k * 1.1
+            Bx('cot', MX['roll'], cx_ - 0.35, cx_ + 0.35, yf + 1.0, yf + 2.6, 0.4, 0.48)
+            for yy in (yf + 1.1, yf + 2.5): Bx('cot_leg', MX['steel'], cx_ - 0.35, cx_ + 0.35, yy - 0.03, yy + 0.03, 0, 0.4)
+        P.rod(bpy, 'line', MX['dark'], (x + 0.6, yf + 2.0, 1.8), (x + 3.4, yf + 2.4, 1.8), 0.008, 4)       # the laundry line
+        for k in range(5): P.box(bpy, 'wash', MX['cloth'] if k % 2 else MX['canvas_b'], (0.36, 0.02, 0.5), (x + 0.9 + k * 0.55, yf + 2.04 + k * 0.08, 1.52))
+        P.cyl(bpy, 'burn_barrel', MX['tin_rust'], 0.29, 0.88, (x + 0.2, yf + 3.4, 0.44), verts=14)
+        if lit:
+            Bx('barrel_fire', MX['coal_on'], x + 0.05, x + 0.35, yf + 3.25, yf + 3.55, 0.86, 0.92); pl.fires.append((x + 0.2, yf + 3.4, 1.0))
+            P.box(bpy, 'door_lamp', MX['lamp_on'], (0.12, 0.12, 0.12), (x - 2.2, yf + 3.45, 2.0)); pl.lamps.append((x - 2.2, yf + 3.45, 2.0))
+
+    def reclaimed(x, yf, st):
+        if st == 'bare': return stakes(x, yf)
+        lit = st == 'working'
+        x0, x1, y0, D, H = x - 3.9, x + 2.8, yf + 2.6, 6.2, 3.1
+        Bx('rc_body', MX['block'], x0, x1, y0, y0 + D, 0, H)
+        Bx('rc_base', MX['pad'], x0 - 0.03, x1 + 0.03, y0 - 0.03, y0 + D, 0, 0.3)
+        for k, wx in enumerate((x0 + 1.0, x0 + 2.6, x1 - 1.0)):                                # windows: boarded once, two opened again
+            Bx('rc_win', MX['win_lit'] if (lit and k != 1) else MX['black'], wx - 0.5, wx + 0.5, y0 - 0.02, y0, 1.1, 2.1)
+            if k == 1: Bx('rc_board', MX['ply'], wx - 0.56, wx + 0.56, y0 - 0.05, y0 - 0.02, 1.05, 2.15)
+        Bx('rc_door', MX['steel'], x0 + 3.9, x0 + 4.8, y0 - 0.03, y0, 0, 2.2)
+        for k in range(5):                                                                     # new tin patched over the old roof
+            P.box(bpy, 'rc_tin', MX['tin'] if k % 2 else MX['galv'], ((x1 - x0) / 5 + 0.1, D + 0.4, 0.04), (x0 + (k + 0.5) * (x1 - x0) / 5, y0 + D / 2, H + 0.12), rot=(math.radians(4), 0, 0))
+        for k in range(3):                                                                     # panels up top on a rack, 36 degrees
+            P.box(bpy, 'rc_panel', MX['panel'], (1.0, 1.6, 0.04), (x0 + 1.2 + k * 1.15, y0 + D * 0.6, H + 0.7), rot=(math.radians(36), 0, 0))
+        V.dish(K, 'rc_dish', x1 - 0.6, y0 + D - 1.4, r=0.5)
+        P.cyl(bpy, 'rc_barrel', MX['drum_blue'], 0.3, 0.9, (x1 + 0.4, y0 + 0.5, 0.45), verts=14)
+        P.rod(bpy, 'rc_down', MX['galv'], (x1 + 0.1, y0 + 0.4, H), (x1 + 0.35, y0 + 0.45, 0.95), 0.04, 6)
+        P.rod(bpy, 'rc_pole', MX['wood'], (x + 3.6, yf + 0.6, 0), (x + 3.6, yf + 0.6, 3.0), 0.06, 6)
+        a, b = (x0 + 0.2, y0 - 0.1, H - 0.1), (x + 3.6, yf + 0.6, 2.9)                       # a string of bulbs to the pole
+        P.rod(bpy, 'rc_string', MX['dark'], a, b, 0.008, 4)
+        for k in range(1, 9):
+            t = k / 9.0; px, py, pz = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t - 0.5 * 4 * t * (1 - t)
+            P.cyl(bpy, 'rc_bulb', MX['lamp_on'] if lit else MX['lamp_off'], 0.05, 0.08, (px, py, pz - 0.06), verts=6)
+        if lit: pl.lamps.append(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2 - 0.4))
+
+    return dict(wall=wall, stall=stall, yard=yard, shed=shed, pump=pump, forge=forge, lookout=lookout, grinder=grinder,
+                kennel=kennel, memorial=memorial, tents=tents, shacks=shacks, reclaimed=reclaimed)

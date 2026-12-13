@@ -3,6 +3,8 @@
    whole desk does what a player does: a real tap on MORE, once the sheet has stopped sliding up. One place for every gate that needs it.
    const { more } = require('./bohemia_home_desk.js'); await tapPlot(n); await more(P, fr);   (fr: his place's settlement frame) */
 'use strict';
+/* HOME BASE THIRTEEN 12/13 (VAMILY rule 633(a), one plan): there is no MORE any more: the desk is three builds, SOMETHING ELSE (the next
+   three), NEXT TO EARN and HOW IT WORKS on its first tap, so this finds no .hmore and answers false (the desk is already whole) */
 /* a real tap on MORE where it stands still; true when tapped, false when the desk was already whole (or no desk) */
 async function more(P, fr, settle) {
   const fb = await (await fr.frameElement()).boundingBox();

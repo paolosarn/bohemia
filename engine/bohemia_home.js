@@ -391,6 +391,10 @@
        (f.most, e.g. { what: 'roster', n: 16 } for the Paymaster's 'Have a roster of 16 men'); { what, all: true } is every one there is
        (f.all[what], the Minstrel's 'Visit every settlement on the map'), never met while the count of all is unknown */
     if (w.kind === 'did' || w.kind === 'most') { var hv = wayHave(w, f); return hv.need > 0 && hv.have >= hv.need; }
+    /* HOME BASE THIRTEEN 12/13 (rule 633(b)): the kennel opens when the company has a dog to breed from (f.dogs, dogs in the bag or on a
+       belt); the memorial wall when one of his men has died (f.dead) */
+    if (w.kind === 'dogs') return (+f.dogs || 0) >= (w.n || 1);
+    if (w.kind === 'dead') return (+f.dead || 0) >= (w.n || 1);
     return false;
   }
   /* how far along one way is: { have, need } (the line that says how far he has come) */
@@ -401,6 +405,7 @@
     else if (w.kind === 'towns') have = +f.towns || 0; else if (w.kind === 'jobs') have = +f.jobs || 0; else if (w.kind === 'job') have = (f.plays || {})[w.plays] | 0;
     else if (w.kind === 'clout') have = +f.clout || 0; else if (w.kind === 'lives_there') have = (f.residents || []).filter(function (r) { return !w.why || (r && r.why === w.why); }).length;
     else if (w.kind === 'did' || w.kind === 'most') { have = +((w.kind === 'did' ? f.did : f.most) || {})[w.what] || 0; if (w.all) need = +((f.all || {})[w.what]) || 0; }   /* STAFF 4 (rule 499(h)) */
+    else if (w.kind === 'dogs') have = +f.dogs || 0; else if (w.kind === 'dead') have = +f.dead || 0;   /* HOME BASE THIRTEEN */
     else have = lockMet(w, f) ? need : 0;
     return { have: Math.min(have, need), need: need };
   }
@@ -423,10 +428,10 @@
      chair fixes a pain of the road), never sixteen tiles. f: { standing: [ids], booked: [ids], foodDays, wounded, bats, meat, bag, raids }.
      Every weight is home_base.json pains.urgency (TUNING's shapes); a build already standing for a pain halves that pain; ties to the
      cheaper; only builds open to him (isOpen) and not standing or going up. Returns [{ id, pain, fix, score }] (pure). */
-  function painDesk(L, f) {
+  function painDesk(L, f, all) {
     if (!D || !D.builds || !D.pains || !D.pains.rows) return null; f = f || {};
     var P = D.pains, R = P.rows, U = P.urgency || {}, have = {}, hurt = {}, pick = function (a, i, d) { return a && a[i] != null ? +a[i] : d; };
-    (f.standing || []).concat(f.booked || []).forEach(function (id) { have[id] = 1; if (R[id]) hurt[R[id].pain] = (hurt[R[id].pain] | 0) + 1; });
+    (f.standing || []).concat(f.booked || [], f.places || []).forEach(function (id) { have[id] = 1; if (R[id]) hurt[R[id].pain] = (hurt[R[id].pain] | 0) + 1; });
     var fd = f.foodDays, bt = f.bats, urg = {
       food: fd == null ? pick(U.food, 2, 1) : fd < pick(U.food_days, 0, 3) ? pick(U.food, 0, 3) : fd < pick(U.food_days, 1, 7) ? pick(U.food, 1, 2) : pick(U.food, 2, 1),
       water: hurt.water ? pick(U.water, 1, 1) : pick(U.water, 0, 2),
@@ -435,13 +440,93 @@
       batteries: bt == null ? pick(U.batteries, 1, 1.5) : bt < pick(U.bats, 0, 100) ? pick(U.batteries, 0, 2.5) : bt < pick(U.bats, 1, 300) ? pick(U.batteries, 1, 1.5) : pick(U.batteries, 2, 0.8),
       meat: (f.meat | 0) > 0 ? pick(U.meat, 0, 2.5) : pick(U.meat, 1, 0.6),
       carry: (f.bag | 0) >= (+U.bag || 4) ? pick(U.carry, 0, 1.6) : pick(U.carry, 1, 0.6),
-      trade: +U.trade || 0.5, seed: +U.seed || 0.4 };
-    var cost = function (id) { var c = (D.builds[id] || {}).cost || {}, n = 0; for (var k in c) n += c[k] | 0; return n; };
-    var out = Object.keys(R).filter(function (id) { var b = D.builds[id]; return id.charAt(0) !== '_' && b && typeof b === 'object' && !Array.isArray(b) && 'cost' in b && !have[id] && isOpen(L, id); })
-      .map(function (id) { var p = R[id].pain; return { id: id, pain: p, fix: R[id].fix, score: Math.round(100 * (urg[p] != null ? urg[p] : 0.5) / (1 + (hurt[p] | 0))) / 100 }; })
+      trade: +U.trade || 0.5, seed: +U.seed || 0.4,
+      /* HOME BASE THIRTEEN 12/13 (rule 633(a)(b)): the new pains, and his own buildings on the same desk */
+      dogs: (f.dogs | 0) > 0 ? pick(U.dogs, 1, 0.5) : pick(U.dogs, 0, 1.4),
+      grief: (f.dead | 0) > 0 ? pick(U.grief, 0, 2.6) : pick(U.grief, 1, 0),
+      xp: (f.green | 0) >= 2 ? pick(U.xp, 0, 1.8) : pick(U.xp, 1, 0.8),
+      rounds: f.rounds != null && f.rounds < (+U.rounds_low || 20) ? pick(U.rounds, 0, 1.7) : pick(U.rounds, 1, 0.6) };
+    var row = function (id) { var b = D.builds[id]; if (b && typeof b === 'object' && !Array.isArray(b) && 'cost' in b) return { kind: 'build', r: b };
+      var pl = D.places && D.places[id]; if (pl && typeof pl === 'object' && 'cost' in pl && !pl.auto) return { kind: 'place', r: pl }; return null; };
+    var cost = function (id) { var c = (row(id) || { r: {} }).r.cost || {}, n = 0; for (var k in c) n += c[k] | 0; return n; };
+    var out = Object.keys(R).filter(function (id) { return id.charAt(0) !== '_' && row(id) && !have[id] && isOpen(L, id); })
+      .map(function (id) { var p = R[id].pain, u = urg[p] != null ? urg[p] : 0.5; return { id: id, kind: row(id).kind, pain: p, fix: R[id].fix, score: Math.round(100 * u / (1 + (hurt[p] | 0))) / 100 }; })
+      .filter(function (x) { return x.score > 0; })
       .sort(function (a, b) { return (b.score - a.score) || (cost(a.id) - cost(b.id)); });
-    return out.slice(0, 3);
+    return all ? out : out.slice(0, 3);
   }
+  /* NEXT TO EARN (HOME BASE THIRTEEN 12/13, rule 497(c) inside rule 633(a)): of everything still shut, the ONE he is closest to (the best
+     of its ways, have over need), with the line that says how; the desk shows only this one, never a wall of greyed tiles. Pure. */
+  function nextEarn(L, f) {
+    var U = (D && D.unlocks) || {}, best = null; f = f || {};
+    Object.keys(U).forEach(function (id) { var u = U[id]; if (id.charAt(0) === '_' || !u || typeof u !== 'object' || Array.isArray(u) || u.start) return;
+      if (isOpen(L, id) && L && L[id]) return; if (L && !L[id]) return;
+      var r = 0; (u.by || []).forEach(function (w) { var h = wayHave(w, f); if (h.need > 0) r = Math.max(r, h.have / h.need); });
+      if (!best || r > best.r) best = { id: id, r: r, how: u.how || '', short: u.short || '' }; });
+    return best;
+  }
+  /* ---------------- PEOPLE AT HIS GATE (HOME BASE THIRTEEN 12/13, VAMILY rule 633(d); MORBID ONE's L6: a kind act has a price) ----------
+     gateTick(rec, day): every strangers.every days (the first not before first_day after planting) one of strangers.who comes and waits
+     strangers.waits days; returns { came } or { gone } (he did not answer in time) or null. gateAnswer(rec, yes, day): in, they live there
+     (a resident, why 'gate'); away, they go on (rec.turned). mouths(rec, food): what the people who live there eat this morning out of
+     food, and who leaves when they have gone hungry one.plan mouths.leave_after mornings running (the last let in). All pure. */
+  function op() { return (D && D.one_plan) || {}; }
+  function hash(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function gateTick(rec, day) {
+    var G = op().strangers; if (!G || !planted(rec) || !Array.isArray(G.who) || !G.who.length) return null; day = day | 0;
+    if (rec.gate) { if (day > (rec.gate.until | 0)) { var g0 = rec.gate; rec.gate = null; rec.gateLast = day; (rec.turned = rec.turned || []).push({ name: g0.name, day: day, how: 'gone' }); return { gone: g0 }; } return null; }
+    var since = day - ((rec.gateLast != null ? rec.gateLast : rec.planted.day) | 0);
+    if (day - (rec.planted.day | 0) < (G.first_day | 0) || since < (G.every | 0 || 4)) return null;
+    var met = {}; (rec.residents || []).forEach(function (r) { met[r.name] = 1; }); (rec.turned || []).forEach(function (t) { met[t.name] = 1; });
+    var left = G.who.filter(function (w) { return w && w.name && !met[w.name]; }); if (!left.length) return null;
+    var w = left[hash((rec.seed || '') + ':gate:' + day) % left.length];
+    rec.gate = { name: w.name, line: w.line, day: day, until: day + Math.max(1, G.waits | 0 || 2) };
+    return { came: rec.gate };
+  }
+  function gateAnswer(rec, yes, day) {
+    if (!rec || !rec.gate) return { ok: false, why: 'NOBODY' }; var g = rec.gate; rec.gate = null; rec.gateLast = day | 0;
+    if (yes) { var ok = addResident(rec, { name: g.name, why: 'gate', day: day | 0 }); return { ok: !!ok, in: true, name: g.name }; }
+    (rec.turned = rec.turned || []).push({ name: g.name, day: day | 0, how: 'away' }); return { ok: true, in: false, name: g.name };
+  }
+  function mouths(rec, food) {
+    var M = op().mouths || {}, per = +M.per_mouth || 1, n = (rec && rec.residents || []).length, want = n * per; food = Math.max(0, food | 0);
+    if (!n) { if (rec) rec.hungry = 0; return { eat: 0, n: 0, short: 0, left: null }; }
+    if (food >= want) { rec.hungry = 0; return { eat: want, n: n, short: 0, left: null }; }
+    rec.hungry = (rec.hungry | 0) + 1; var out = { eat: food, n: n, short: want - food, left: null };
+    if (rec.hungry >= (M.leave_after | 0 || 2)) { var i = rec.residents.length - 1; for (var k = rec.residents.length - 1; k >= 0; k--) if (rec.residents[k].why === 'gate') { i = k; break; }
+      out.left = rec.residents.splice(i, 1)[0].name; rec.hungry = 0; (rec.turned = rec.turned || []).push({ name: out.left, day: rec.lastDay | 0, how: 'left' }); }
+    return out;
+  }
+  /* ---------------- IT CAN BE HIT (HOME BASE THIRTEEN 12/13, VAMILY rule 633(e), rule 353's dread) ----------------
+     raidStars(f): his place's stars against a crew: the wall's rank guard (f.guard), +1 a lookout standing, +1 for every one.plan raid.per_star
+     people living there. crewStars(power): ceil(power / power_per_star), at least 1. raidHit(rec, f, crew, rnd): it is HIS, never taken: held
+     when its stars are at least the crew's; else the cheapest thing standing burns (f.standing [{ key, id, cost }]: the map takes it off its
+     lot and keeps the lot burned until REBUILD), raid.take of what is in the shed goes, and raid.dies of the time one who lives there dies.
+     rec.damage is what the first of his people to see him says when he walks in. Pure but for rnd (0..1, the map's seeded roll). */
+  function raidStars(f) { var Rd = op().raid || {}; f = f || {}; return (f.guard | 0) + (f.lookout ? 1 : 0) + Math.floor((f.residents | 0) / Math.max(1, Rd.per_star | 0 || 3)); }
+  function crewStars(power) { var Rd = op().raid || {}; return Math.max(1, Math.ceil((+power || 0) / Math.max(0.1, +Rd.power_per_star || 2))); }
+  function raidHit(rec, f, crew, rnd) {
+    var Rd = op().raid || {}; f = f || {}; crew = crew || {}; rnd = typeof rnd === 'function' ? rnd : Math.random;
+    var mine = raidStars(f), theirs = crewStars(crew.power), out = { held: mine >= theirs, stars: mine, crew: theirs, from: crew.from || '', day: crew.day | 0 };
+    if (out.held) { rec.damage = { day: out.day, from: out.from, held: true }; return out; }
+    var st = (f.standing || []).slice().sort(function (a, b) { return (a.cost | 0) - (b.cost | 0); }), b = st[0] || null;
+    if (b) { out.burn = { key: b.key, id: b.id, name: b.name || b.id }; (rec.burned = rec.burned || {})[b.key] = { id: b.id, day: out.day, name: b.name || b.id }; }
+    var H = storeHeld(rec), nTake = Math.floor(H.length * (+Rd.take || 0)); if (nTake > 0) { rec.store = H.slice(nTake); out.took = nTake; }
+    if ((rec.residents || []).length && rnd() < (+Rd.dies || 0)) { var i = Math.floor(rnd() * rec.residents.length) % rec.residents.length; out.dead = rec.residents.splice(i, 1)[0].name; note(rec, { kind: 'died', who: out.dead, day: out.day }); }
+    rec.damage = { day: out.day, from: out.from, held: false, burn: out.burn || null, took: out.took || 0, dead: out.dead || null };
+    return out;
+  }
+  function rebuilt(rec, key) { if (rec && rec.burned && rec.burned[key]) { delete rec.burned[key]; return true; } return false; }
+  /* ---------------- IT LOOKS BETTER AS IT GROWS (HOME BASE THIRTEEN 12/13, VAMILY rule 633(f)) ----------------
+     tierOf(n, roof, solar): where his people sleep: 0 tents, 1 shacks (n >= tiers.shacks), 2 the house taken back (n >= tiers.reclaimed or a
+     roof stands), 3 that house lit (2 and a solar panel stands). n: what stands at his place. Pure. */
+  function tierOf(n, roof, solar) { var T = op().tiers || {}; n = n | 0; var t = n >= (T.reclaimed | 0 || 6) || roof ? 2 : n >= (T.shacks | 0 || 3) ? 1 : 0; if (t === 2 && solar) t = 3; return t; }
+  function tierNeed(t) { var T = op().tiers || {}; return t === 0 ? (T.shacks | 0 || 3) : t === 1 ? (T.reclaimed | 0 || 6) : 0; }
+  /* ---------------- THE KENNEL (rule 633(b), rule 630): a dog every rank `every` days, kept in the run up to `holds` ---------------- */
+  function kennelTick(rec, day, eff) { eff = eff || {}; var K = rec.kennel || (rec.kennel = { since: day | 0, ready: 0 }), every = Math.max(1, eff.every | 0 || 6), holds = Math.max(1, eff.holds | 0 || 1);
+    var born = 0; while ((day | 0) - (K.since | 0) >= every) { K.since = (K.since | 0) + every; if (K.ready < holds) { K.ready++; born++; } }
+    return { ready: K.ready, born: born, next: Math.max(0, every - ((day | 0) - (K.since | 0))) }; }
+  function kennelTake(rec) { var K = rec && rec.kennel; if (!K || !(K.ready > 0)) return { ok: false, why: 'NONE' }; K.ready--; return { ok: true, left: K.ready }; }
   function firstDesk(L, booked) {
     if (!D || !D.builds || (booked | 0) > 0) return null;
     var want = (D.flow && D.flow.first_desk && D.flow.first_desk.show) || [], out = [], cost = function (id) { var c = D.builds[id].cost || {}, n = 0; for (var k in c) n += c[k] | 0; return n; };
@@ -620,7 +705,9 @@
               /* HOME BASE 9 (rule 535(b)) */ coolKinds: coolKinds, coolHere: coolHere, coolPace: coolPace, coolHeld: coolHeld, coolPut: coolPut, coolTake: coolTake, coolAge: coolAge,
               /* HOME BASE 9 (rule 527) */ callTick: callTick, callChoices: callChoices, callAnswer: callAnswer, callOwed: callOwed, callsOf: callsOf,
               /* HOME BASE 10 (rule 611, 568, 584(c)) */ rankIds: rankIds, rankRow: rankRow, rankOf: rankOf, rankEff: rankEff, rankUp: rankUp, rankSettle: rankSettle, rankNews: rankNews,
-              storeHeld: storeHeld, storeRoom: storeRoom, storeDrop: storeDrop, storeTake: storeTake, hoardAdd: hoardAdd, hoardHeld: hoardHeld, hoardTake: hoardTake, visit: visit };
+              storeHeld: storeHeld, storeRoom: storeRoom, storeDrop: storeDrop, storeTake: storeTake, hoardAdd: hoardAdd, hoardHeld: hoardHeld, hoardTake: hoardTake, visit: visit,
+              /* HOME BASE THIRTEEN (rule 633) */ nextEarn: nextEarn, gateTick: gateTick, gateAnswer: gateAnswer, mouths: mouths, raidStars: raidStars, crewStars: crewStars, raidHit: raidHit, rebuilt: rebuilt,
+              tierOf: tierOf, tierNeed: tierNeed, kennelTick: kennelTick, kennelTake: kennelTake };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.BohemiaHome = API;
 })(typeof window !== 'undefined' ? window : this);

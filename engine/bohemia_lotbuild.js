@@ -150,12 +150,21 @@
     { id: 'stall',  name: 'VENDOR STALL', piece: { kit: 'swapmeet',   code: 6 },  kind: 'market',
       makes: { clout: 1 }, six: null, fight: 'building', century: 'lot:stall',
       says: 'people start to know your name' },
+    /* HOME BASE THIRTEEN 12/13 (VAMILY rule 633(b)): two more at his place, earned (records/target/bb/home_base.json unlocks): THE KENNEL
+       breeds the towns' kennels' own dog (rule 630), the dogs eat; THE MEMORIAL WALL keeps his dead's names and lifts the men's nerve.
+       Their pieces are HOME BASE's own (tools/bohemia_home_base_his_pieces_11_21_26.py kennel, memorial) */
+    { id: 'kennel', name: 'KENNEL',      piece: { kit: 'suburb',      code: 4 },  kind: 'animals',
+      makes: null, six: null, fight: 'building', century: 'lot:kennel',
+      says: 'a run and a dog house; a dog every few days' },
+    { id: 'memorial', name: 'MEMORIAL WALL', piece: { kit: 'suburb',  code: 4 },  kind: 'grief',
+      makes: null, six: null, fight: 'wall', century: 'lot:memorial',
+      says: 'their names, in black paint' },
     { id: 'roof',   name: 'ROOF',        piece: { kit: 'suburb',      code: 2 },  kind: 'shelter',
       makes: null, houses: true, six: null, fight: 'high', century: 'suburb',
       says: 'a dead house with a roof on it is a home again' }
   ];
   var SIX = ['batteries', 'food', 'meds', 'rounds', 'tape', 'water'];   /* rule 47a, his order */
-  var KINDS = ['wall', 'water', 'stores', 'food', 'light', 'market', 'shelter'];
+  var KINDS = ['wall', 'water', 'stores', 'food', 'light', 'market', 'shelter', 'animals', 'grief'];   /* HOME BASE THIRTEEN: the kennel's and the memorial's own kinds (no rung opens them; his own place builds all it has earned) */
   var BY = {};
   for (var i = 0; i < CATALOG.length; i++) BY[CATALOG[i].id] = CATALOG[i];
 

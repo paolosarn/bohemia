@@ -131,12 +131,17 @@ const PROFS = ['phone_portrait', 'phone_landscape'].filter(p => !arg('--only') |
     const plots = []; for (let n = 1; n <= 12; n++) plots.push(Object.assign({ n }, await plot(n)));
     const feedBox = await fr.evaluate(() => { const r = document.getElementById('hfeed').getBoundingClientRect(), v = window.__HOME_FEED_VIEW(); return v ? [r.left + v.X, r.top + v.Y, r.left + v.X + v.W, r.top + v.Y + v.H] : [r.left, r.top, r.right, r.bottom]; });
     const inFeed = plots.filter(p => p.x >= feedBox[0] && p.x <= feedBox[2] && p.y >= feedBox[1] && p.y <= feedBox[3]);
-    ok('O2 THE PLOTS ON THE LAND: ' + dr.plots.length + ' empty plots painted on the footage, open ' + dr.open + ', on CAM ' + dr.cam + '; ' + inFeed.length + ' of 12 plot middles inside the footage', dr.plots.length === 12 && dr.open && dr.cam === 1 && inFeed.length === 12, JSON.stringify({ dr, feedBox, plots: plots.map(p => [p.n, Math.round(p.x), Math.round(p.y)]) }));
+    /* RE-AIMED 12/13 by HOME BASE THIRTEEN (VAMILY rule 633(f)): where his people sleep (tents first) stands on the last free back plot, so a new
+       place paints the other eleven; a tap on that one is the tents' sheet with BUILD HERE (O3) */
+    const dwell2 = (dr.slots || []).some(x => /=dwell/.test(x));
+    ok('O2 THE PLOTS ON THE LAND: ' + dr.plots.length + ' empty plots painted on the footage' + (dwell2 ? ' (and where they sleep on one)' : '') + ', open ' + dr.open + ', on CAM ' + dr.cam + '; ' + inFeed.length + ' of 12 plot middles inside the footage', dr.plots.length === (dwell2 ? 11 : 12) && dr.open && dr.cam === 1 && inFeed.length === 12, JSON.stringify({ dr, feedBox, plots: plots.map(p => [p.n, Math.round(p.x), Math.round(p.y)]) }));
     /* O3 a tap is the plot */
     const o3 = [];
     for (const p of plots) { const vis = await fr.evaluate(p => { const e = document.elementFromPoint(p.x, p.y); return !!e && e.id === 'hfeed'; }, p);
       if (!vis) { o3.push({ n: p.n, vis: false }); continue; }
-      await tapPlot(p.n); const o = await fr.evaluate(() => ({ open: BohemiaSettlement.state.open, lot: (window.__HOME_PLOTS_DRAWN() || {}).lot }));
+      await tapPlot(p.n); let o = await fr.evaluate(() => ({ open: BohemiaSettlement.state.open, lot: (window.__HOME_PLOTS_DRAWN() || {}).lot }));
+      if (o.open === 'dwell') { const bh = await fr.evaluate(() => { const e = document.querySelector('#sbody [data-home=here]'); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });   /* HOME BASE THIRTEEN: where they sleep, BUILD HERE */
+        if (bh) { await P.touchscreen.tap(fb.x + bh[0], fb.y + bh[1]); await P.waitForTimeout(1400); o = await fr.evaluate(() => ({ open: BohemiaSettlement.state.open, lot: (window.__HOME_PLAN1 || {}).lot })); } }
       o3.push({ n: p.n, vis: true, open: o.open, lot: o.lot }); await closeS(); }
     const seen3 = o3.filter(o => o.vis), right3 = seen3.filter(o => o.open === 'build' && o.lot === o.n);
     ok('O3 A TAP IS THE PLOT: ' + right3.length + ' of the ' + seen3.length + ' plots the glass shows opened BUILD for that plot (' + o3.map(o => o.n + (o.vis ? (o.open === 'build' && o.lot === o.n ? '' : '!' + o.open + '@' + o.lot) : ' under') ).join(' ') + ')',
@@ -148,14 +153,18 @@ const PROFS = ['phone_portrait', 'phone_landscape'].filter(p => !arg('--only') |
     const z4 = await view();
     const rowOf = id => { const pid = ({ garden: 'garden_bed', tank: 'water_tank', solar: 'solar_panel', roof: 'house_plain', wall: 'wall', shed: 'shed', pump: 'pump', stall: 'stall', yard: 'yard', forge: 'forge', lookout: 'lookout', grinder: 'grinder' })[id]; return pid && M.pieces[pid] ? M.pieces[pid].row : null; };
     const short4 = id => ((HB.unlocks || {})[id] || {}).short || '?';   /* rule 497: a building not earned yet says how to earn it first, wherever the plot is */
-    const fits4 = desk4.length >= 8 && desk4.every(r => r.locked ? r.em.indexOf(short4(r.id)) === 0 : rowOf(r.id) === 'front' ? !(r.dis && /FURTHER BACK|NOT ON THIS/.test(r.em)) : r.dis && r.em === 'GOES FURTHER BACK');
+    /* RE-AIMED 12/13 by HOME BASE THIRTEEN (VAMILY rule 633(a), one plan): the desk on a front plot offers only what stands on a front plot, three at
+       a time, nothing greyed (no 'GOES FURTHER BACK' tiles, no locked ones: those are NEXT TO EARN's) */
+    const fits4 = desk4.length >= 1 && desk4.length <= 3 && desk4.every(r => !r.locked && rowOf(r.id) === 'front' && !/FURTHER BACK|NOT ON THIS/.test(r.em));
     ok('O4 THE DESK FITS THE PLOT: front plot ' + front + ': open ' + desk4.filter(r => !r.dis).map(r => r.id).join(', ') + '; greyed ' + desk4.filter(r => r.dis).map(r => r.id + ' "' + r.em + '"').slice(0, 3).join(', ') + '...', fits4, JSON.stringify(desk4));
     ok('O8 THE CAMERA NEVER PUSHES IN: the desk open on plot ' + front + ', the whole picture at ' + z4.z + 'x above it', z4.z <= 1 && z4.cam === 1, JSON.stringify(z4));
     /* O5 it stands where he tapped: the yard on the front plot, the tank on a middle plot */
+    await fr.evaluate(() => { for (let i = 0; i < 8 && !document.querySelector('#sbody .act[data-place="yard"]'); i++) { const e = document.querySelector('#sbody [data-home=else]'); if (!e) break; e.click(); } });   /* HOME BASE THIRTEEN: three a page */
     const yd = await row('#sbody .act[data-place="yard"]'); if (yd && !yd.dis) { await P.touchscreen.tap(fb.x + yd.x, fb.y + yd.y); await P.waitForTimeout(1600); }
     const l5a = await fr.evaluate(() => window.__HOME_LANDED); await closeS();
     const midPlot = seen3.map(o => o.n).filter(n => n >= 5 && n <= 8).sort((a, b) => Math.abs(a - 6.5) - Math.abs(b - 6.5))[0] || 7;
-    await tapPlot(midPlot); const tk = await row('#sbody .act[data-build="tank"]'); if (tk && !tk.dis) { await P.touchscreen.tap(fb.x + tk.x, fb.y + tk.y); await P.waitForTimeout(1600); }
+    await tapPlot(midPlot); await fr.evaluate(() => { for (let i = 0; i < 8 && !document.querySelector('#sbody .act[data-build="tank"]'); i++) { const e = document.querySelector('#sbody [data-home=else]'); if (!e) break; e.click(); } });
+    const tk = await row('#sbody .act[data-build="tank"]'); if (tk && !tk.dis) { await P.touchscreen.tap(fb.x + tk.x, fb.y + tk.y); await P.waitForTimeout(1600); }
     const l5b = await fr.evaluate(() => window.__HOME_LANDED); await closeS(); await P.waitForTimeout(900);
     const dr5 = await fr.evaluate(() => { const d = window.__HOME_PLOTS_DRAWN(), f = window.__HOME_FEED_DRAWN() || {}; return { slots: d.slots, going: (f.going || []).slice() }; });
     const at5 = (id, n) => dr5.slots.indexOf(n + '=' + id + '~') >= 0 && dr5.going.indexOf(n) >= 0;

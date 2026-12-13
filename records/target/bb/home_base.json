@@ -3,188 +3,52 @@
   "draft": true,
   "grade": {
     "_about": "THE SMART SYSTEM (his 'maybe it'll be a smart system'): every block he stands on is graded on six marks (four from 11/3, SCRAP and FOOD from 12/5, plan A2), 0 to 3, by how near the nearest block of each kind is (within near[0] blocks a 3, within near[1] a 2, within near[2] a 1, else 0). DANGER reads the other way: 3 is a rival's home or a crew right on top of you. A block is a map cell (om.at), about a quarter mile.",
-    "water": {
-      "kinds": [
-        "water",
-        "wash",
-        "reservoir",
-        "watertreat",
-        "pumpstation",
-        "intake",
-        "basin",
-        "waterpark"
-      ],
-      "near": [
-        1,
-        3,
-        6
-      ],
-      "word": "WATER"
-    },
-    "power": {
-      "kinds": [
-        "solar",
-        "substation",
-        "powerplant",
-        "battery"
-      ],
-      "near": [
-        1,
-        3,
-        6
-      ],
-      "word": "POWER"
-    },
-    "road": {
-      "kinds": [
-        "arterial"
-      ],
-      "near": [
-        1,
-        2,
-        4
-      ],
-      "word": "ROAD"
-    },
-    "danger": {
-      "near": [
-        3,
-        6,
-        10
-      ],
-      "word": "DANGER",
-      "_about": "the nearest other faction's home base or roaming crew"
-    },
+    "water": {"kinds": ["water", "wash", "reservoir", "watertreat", "pumpstation", "intake", "basin", "waterpark"], "near": [1, 3, 6], "word": "WATER"},
+    "power": {"kinds": ["solar", "substation", "powerplant", "battery"], "near": [1, 3, 6], "word": "POWER"},
+    "road": {"kinds": ["arterial"], "near": [1, 2, 4], "word": "ROAD"},
+    "danger": {"near": [3, 6, 10], "word": "DANGER", "_about": "the nearest other faction's home base or roaming crew"},
     "scrap": {
-      "kinds": [
-        "industrial",
-        "warehouse",
-        "storage",
-        "railyard",
-        "boneyard",
-        "landfill",
-        "truckstop",
-        "hardware",
-        "fueldepot",
-        "robofactory",
-        "speedway",
-        "airport"
-      ],
-      "adds": [
-        "unfinished"
-      ],
-      "gone": [
-        "looted"
-      ],
+      "kinds": ["industrial", "warehouse", "storage", "railyard", "boneyard", "landfill", "truckstop", "hardware", "fueldepot", "robofactory", "speedway", "airport"],
+      "adds": ["unfinished"],
+      "gone": ["looted"],
       "within": 4,
-      "count": [
-        1,
-        3,
-        6
-      ],
+      "count": [1, 3, 6],
       "word": "SCRAP",
       "_about": "plan A2 (HOME BASE 8 12/5): how much there is to pick near a spot, counted, not guessed: the blocks within 'within' (the map's own cells, a quarter mile each) whose kind holds metal, parts and wire, plus any tower the money walked away from (the valley's 'unfinished' scar: the frame and the rebar stand), minus every block the valley's 'looted' scar has already stripped; 'count' is how many such blocks make one, two or three pips. Real salvage follows industry and freight (yards, depots, the boneyard), and a looted strip gives the next man little"
     },
     "food": {
-      "kinds": [
-        "farm",
-        "granary",
-        "reclaim",
-        "springs"
-      ],
-      "gone": [
-        "burned"
-      ],
+      "kinds": ["farm", "granary", "reclaim", "springs"],
+      "gone": ["burned"],
       "within": 4,
-      "count": [
-        1,
-        2,
-        4
-      ],
+      "count": [1, 2, 4],
       "word": "FOOD",
       "_about": "plan A2 (HOME BASE 8 12/5): how much food grows or is kept near a spot, counted the same way: farm blocks, the granary, the reclaimed wash and the springs within 'within', minus any the valley's 'burned' scar took (a burned field gives nothing this year). Food is scarcer than scrap in the desert, so fewer blocks make the pips"
     },
-    "never_on": [
-      "mountain",
-      "water",
-      "freeway",
-      "arterial",
-      "rail",
-      "wash",
-      "reservoir",
-      "dam",
-      "basin",
-      "airbase",
-      "prison",
-      "intake",
-      "quarry",
-      "gypsum",
-      "landfill"
-    ],
-    "needs": {
-      "water": 1,
-      "road": 1,
-      "_about": "nothing is planted where no water reaches or no road comes in: the people die or nothing trades"
-    },
+    "never_on": ["mountain", "water", "freeway", "arterial", "rail", "wash", "reservoir", "dam", "basin", "airbase", "prison", "intake", "quarry", "gypsum", "landfill"],
+    "needs": {"water": 1, "road": 1, "_about": "nothing is planted where no water reaches or no road comes in: the people die or nothing trades"},
     "first_day": 2,
     "_first_day_about": "never in the first minute (the second votes, 9/23: nothing forced): the PLANT button is offered from the second day of a game"
   },
   "bill": {
     "_about": "YOU RUN IT, SO YOU PAY FOR IT (347(d)): taken at nightfall beside the crew's own bill. keep = the place's own lamp, gate and pump; each person who lives there eats and drinks what a crewman does (per_man_per_night is READ from records/target/bb/nightly_bill.json, never typed here); far water costs more (the vendor's premium, ECONOMY Day 47: water carried in costs a multiple of the pipe).",
     "keep": 1,
-    "water_cost_by_mark": {
-      "3": 1,
-      "2": 1,
-      "1": 1.5
-    },
-    "power_cost_by_mark": {
-      "3": 0,
-      "2": 0,
-      "1": 1,
-      "0": 1
-    },
-    "prize_pays": {
-      "cook": {
-        "food": 1
-      },
-      "open": {
-        "water": 1
-      },
-      "purify": {
-        "water": 1
-      }
-    },
+    "water_cost_by_mark": {"3": 1, "2": 1, "1": 1.5},
+    "power_cost_by_mark": {"3": 0, "2": 0, "1": 1, "0": 1},
+    "prize_pays": {"cook": {"food": 1}, "open": {"water": 1}, "purify": {"water": 1}},
     "_prize_pays_about": "a boss's prize standing at home pays back a day: THE POT's kitchen feeds one, THE TAP's main and THE FILTER's purifier water one (343(b)); counted as batteries off the bill, one each"
   },
   "plan": {
     "_about": "THE PLACE'S OWN GROUND, in house tiles (a combat tile is a house, 9/4), top-down: R a road, L a lot, the front row is the street the map's road comes in on. EVERY LOT FRONTS A ROAD and THE ROADS ARE ONE NETWORK (rule 429(h)); gates/home_base_gate.js fails a lot cut off or a stub split from the rest. Lots open as the place grows: 'open' lots at planting, then 'grow' more each time every open lot has something standing (progress you can see, 347(g)).",
-    "rows": [
-      "RRRRRRRRRR",
-      "RLLRLLRLLR",
-      "RLLRLLRLLR",
-      "RRRRRRRRRR"
-    ],
+    "rows": ["RRRRRRRRRR", "RLLRLLRLLR", "RLLRLLRLLR", "RRRRRRRRRR"],
     "front_row": 0,
     "open": 4,
     "grow": 4
   },
   "prizes": {
     "_about": "A BOSS'S PRIZE STANDS IN YOUR SETTLEMENT (343(b)): read from BohemiaBosses' own state (the verb his kill handed you); the piece is records/target/bb/home_lots.json's, never retyped here",
-    "cook": {
-      "piece": "kitchen",
-      "name": "YOUR KITCHEN",
-      "from": "THE POT"
-    },
-    "open": {
-      "piece": "main",
-      "name": "YOUR MAIN",
-      "from": "THE TAP"
-    },
-    "purify": {
-      "piece": "purifier",
-      "name": "YOUR PURIFIER",
-      "from": "THE FILTER"
-    }
+    "cook": {"piece": "kitchen", "name": "YOUR KITCHEN", "from": "THE POT"},
+    "open": {"piece": "main", "name": "YOUR MAIN", "from": "THE TAP"},
+    "purify": {"piece": "purifier", "name": "YOUR PURIFIER", "from": "THE FILTER"}
   },
   "residents": {
     "_about": "THE JOURNEY'S PEOPLE POST UP THERE (347(e)): once a place is planted, a man who leaves the company (let go, or walked when the batteries ran out) goes to live there instead of vanishing, with his face and his name; a spared boss (BOSSES' negotiable ones) and the retinue join the same list when those lanes call add(). Each one eats from the place's bill.",
@@ -201,41 +65,56 @@
   "pains": {
     "_about": "HOME BASE TWELVE 12/13, VAMILY rule 633(a)(b): ONE PLAN. After his first build, every empty lot offers THREE builds, the ones that fix the pains he has right now on the road (Battle Brothers' retinue: each chair fixes a pain you already know; research records/BOHEMIA_HOME_BASE_TWELVE_ONE_CLEAN_PLAN_12_12_26.md), each with its price and ONE line of what it fixes; MORE is the rest, one tap away. engine painDesk: a build already standing for the same pain halves that pain; ties go to the cheaper. urgency: the shapes TUNING owns (food_days: under the first, the first weight; under the second, the second; else the third; wounds: a man hurt or not; bats: under the first, the first weight...). Words draft:true, WORDS overwrites.",
     "draft": true,
-    "line": "What goes here, boss? These three help most right now.",
+    "line": "What goes here, boss? These help most right now.",
     "more": "MORE",
     "more_sub": "{n} MORE",
-    "urgency": { "food_days": [3, 7], "food": [3, 2, 1], "water": [2, 1], "raids": [2.2, 3], "wounds": [3, 0.6], "bats": [100, 300], "batteries": [2.5, 1.5, 0.8], "meat": [2.5, 0.6], "bag": 4, "carry": [1.6, 0.6], "trade": 0.5, "seed": 0.4 },
+    "urgency": {
+      "food_days": [3, 7],
+      "food": [3, 2, 1],
+      "water": [2, 1],
+      "raids": [2.2, 3],
+      "wounds": [3, 0.6],
+      "bats": [100, 300],
+      "batteries": [2.5, 1.5, 0.8],
+      "meat": [2.5, 0.6],
+      "bag": 4,
+      "carry": [1.6, 0.6],
+      "trade": 0.5,
+      "seed": 0.4,
+      "dogs": [1.4, 0.5],
+      "grief": [2.6, 0],
+      "xp": [1.8, 0.8],
+      "rounds_low": 20,
+      "rounds": [1.7, 0.6]
+    },
     "rows": {
-      "garden": { "pain": "food", "fix": "food that grows here" },
-      "field": { "pain": "food", "fix": "food by the row" },
-      "vat": { "pain": "food", "fix": "meat from a tank" },
-      "tank": { "pain": "water", "fix": "water, no more hauling" },
-      "pump": { "pain": "water", "fix": "water from the main" },
-      "wall": { "pain": "raids", "fix": "raiders stay out" },
-      "roof": { "pain": "wounds", "fix": "a bed for the hurt" },
-      "solar": { "pain": "batteries", "fix": "a battery every day" },
-      "coldroom": { "pain": "meat", "fix": "meat stops turning" },
-      "shed": { "pain": "carry", "fix": "leave what you can't carry" },
-      "stall": { "pain": "trade", "fix": "traders come to you" },
-      "seedstore": { "pain": "seed", "fix": "seed for next year" }
-    }
+      "garden": {"pain": "food", "fix": "food that grows here"},
+      "field": {"pain": "food", "fix": "food by the row"},
+      "vat": {"pain": "food", "fix": "meat from a tank"},
+      "tank": {"pain": "water", "fix": "water, no more hauling"},
+      "pump": {"pain": "water", "fix": "water from the main"},
+      "wall": {"pain": "raids", "fix": "raiders stay out"},
+      "roof": {"pain": "wounds", "fix": "a bed for the hurt"},
+      "solar": {"pain": "batteries", "fix": "a battery every day"},
+      "coldroom": {"pain": "meat", "fix": "meat stops turning"},
+      "shed": {"pain": "carry", "fix": "leave what you can't carry"},
+      "stall": {"pain": "trade", "fix": "traders come to you"},
+      "seedstore": {"pain": "seed", "fix": "seed for next year"},
+      "kennel": {"pain": "dogs", "fix": "a dog for a man's belt"},
+      "memorial": {"pain": "grief", "fix": "the men keep their nerve"},
+      "yard": {"pain": "xp", "fix": "green men learn faster"},
+      "lookout": {"pain": "raids", "fix": "you see them coming"},
+      "forge": {"pain": "rounds", "fix": "scrap into rounds"},
+      "grinder": {"pain": "food", "fix": "nothing goes to waste"}
+    },
+    "_places": "HOME BASE THIRTEEN 12/13 (rule 633(a)): his own buildings (places: yard, lookout, forge, grinder) and the two new builds (kennel, memorial) are on the same desk, scored the same way: dogs (no dog in the company: the first weight), grief (a man of his dead: the first weight, else the second, 0: no memorial before a death), xp (two or more men under level 3: the first), rounds (under rounds_low: the first)"
   },
   "yours": {
     "_about": "HOME BASE TWELVE 12/13, VAMILY rule 632(b)(c): HIS PLACE IS ON HIS SIDE. Walking in, the torn tag is his name and HOME, never a town's card: no elder, no relation bar; one of his people (a resident if one lives there, else his best man, with a face) says one line. THE FIRST TIME he walks in, that person walks him round in these few short lines, one at a time on the beat, a tap for the next (rule 632(c): never a popup, a mouth with a portrait); after that HOW IT WORKS on the desk says them again. {title} is his place's name, {of} his company's with the 's, {next} the build that fixes the pain he has now. Words draft:true, WORDS overwrites; the people who live there may speak Spanglish, the player does not.",
     "draft": true,
     "held_by": "YOURS",
-    "tour": [
-      "Welcome home, boss. This ground is {of} now. Nobody else's.",
-      "Every morning what stands here puts something in the bags. I'll tell you what came in.",
-      "Tap an empty lot and pick what goes up. Tap a built one and it can go up a rank.",
-      "Put a boss down and what he ran comes here. It stands by the gate and works for us.",
-      "If it was me, I'd put up {next} first."
-    ],
-    "welcome": [
-      "Welcome back, boss.",
-      "Boss. Good, you're back.",
-      "You're home, boss. Sit a minute."
-    ],
+    "tour": ["Welcome home, boss. This ground is {of} now. Nobody else's.", "Every morning what stands here puts something in the bags. I'll tell you what came in.", "Tap an empty lot and pick what goes up. Tap a built one and it can go up a rank.", "Put a boss down and what he ran comes here. It stands by the gate and works for us.", "If it was me, I'd put up {next} first."],
+    "welcome": ["Welcome back, boss.", "Boss. Good, you're back.", "You're home, boss. Sit a minute."],
     "came_in": "This morning: {what}.",
     "nothing_in": "Nothing came in this morning. Put something up.",
     "lives_here": "{n} live here",
@@ -250,11 +129,7 @@
   "story": {
     "_about": "THE PLACE REMEMBERS (rule 412: 'a lot of your relations and experience with the settlements and your custom settlement will be remembered... they'll tell a story about your granddad'). Every planting, move-in, finished build, prize and name is kept on the place's record; a person who lives there tells it from his own mouth and face (rule 9/20), 'you' in the act it happened, 'your father' one act on, 'your granddad' two on. Words draft:true, WORDS overwrites; the player does not speak Spanglish, the people who live there may.",
     "max": 60,
-    "who": {
-      "zero": "you",
-      "one": "your father",
-      "two": "your granddad"
-    },
+    "who": {"zero": "you", "one": "your father", "two": "your granddad"},
     "lines": {
       "me_let_go": "{Who} let me go on day {day}. I walked here because there was nowhere else.",
       "me_came": "I came on day {day}. Somebody said this was a place.",
@@ -273,188 +148,105 @@
   },
   "builds": {
     "_about": "WHAT HE BUILDS AT HIS PLACE AND WHY IT MATTERS (rule 343: it changes because of him; rule 441: whole). Every build at his place costs the one battery and the day engine/bohemia_lotbuild.js already charges PLUS the goods below out of the company's supplies (the top bar's own counts, bohemia.supplies.v1), and every morning it stands it puts what it gives into those same supplies, so the top bar moves; a person who lives there works one build each, in lot order, and a worked build gives its 'worked' more. MEASURED FIRST (11/10, the demo): the garden, the tank, the pump and the shed paid one 'resources' a day, a purse currency no screen shows, while their lines said '+1 food/day', '+1 water/day', '+1 tape/day'. Food and water are one count (rule 209). Every number a default HOME BASE set, TUNING's to change; words draft:true.",
-    "wall": {
-      "cost": {
-        "tape": 2
-      },
-      "gives": null,
-      "worked": null,
-      "line": "keeps the hogs out"
-    },
+    "wall": {"cost": {"tape": 2}, "gives": null, "worked": null, "line": "keeps the hogs out"},
     "tank": {
-      "cost": {
-        "tape": 2
-      },
-      "gives": {
-        "food": 1
-      },
-      "worked": {
-        "food": 1
-      },
+      "cost": {"tape": 2},
+      "gives": {"food": 1},
+      "worked": {"food": 1},
       "line": "water, caught and kept",
       "cool": "cellar",
       "_cool": "HOME BASE 9 12/6 (rule 535(b)): a pit cellar dug under the tank's stand, a dead chest freezer for a box under sacking the tank's drip keeps wet (a dry hole in the valley sits near 20 C; the wet sacking is what cools, research records/BOHEMIA_HOME_BASE_THE_COOL_PLACE_12_6_26.md); meat kept down there turns at carcass.json meat_stash.cool.cellar's pace"
     },
     "shed": {
-      "cost": {
-        "tape": 3
-      },
-      "gives": {
-        "tape": 1
-      },
-      "worked": {
-        "tape": 1
-      },
+      "cost": {"tape": 3},
+      "gives": {"tape": 1},
+      "worked": {"tape": 1},
       "line": "what you drag home, mended",
       "_opens": "GUNS AND PLATE at his place (opens.arms): the bench is where gear is fitted and mended"
     },
-    "pump": {
-      "cost": {
-        "tape": 3
-      },
-      "gives": {
-        "food": 1
-      },
-      "worked": {
-        "food": 1
-      },
-      "line": "water, lifted"
-    },
-    "garden": {
-      "cost": {
-        "tape": 1
-      },
-      "gives": {
-        "food": 1
-      },
-      "worked": {
-        "food": 1
-      },
-      "line": "food, slowly"
-    },
+    "pump": {"cost": {"tape": 3}, "gives": {"food": 1}, "worked": {"food": 1}, "line": "water, lifted"},
+    "garden": {"cost": {"tape": 1}, "gives": {"food": 1}, "worked": {"food": 1}, "line": "food, slowly"},
     "field": {
-      "cost": {
-        "tape": 3
-      },
-      "gives": {
-        "food": 3
-      },
-      "worked": {
-        "food": 2
-      },
+      "cost": {"tape": 3},
+      "gives": {"food": 3},
+      "worked": {"food": 2},
       "line": "food by the row",
       "earned_by": "THE SOIL's SOW (BOSSES 11/29, rule 497: his fairways come home; the garden's kind, three times its rows)"
     },
     "seedstore": {
-      "cost": {
-        "tape": 2
-      },
-      "gives": {
-        "food": 2
-      },
-      "worked": {
-        "food": 1
-      },
+      "cost": {"tape": 2},
+      "gives": {"food": 2},
+      "worked": {"food": 1},
       "line": "last year's seed, kept dry",
       "earned_by": "THE SEED's SEED (BOSSES TWO 12/4, rule 497: his drawers come home; the garden's kind, a crop that comes up again without buying seed)"
     },
     "vat": {
-      "cost": {
-        "tape": 4
-      },
-      "gives": {
-        "food": 4
-      },
-      "worked": {
-        "food": 3
-      },
+      "cost": {"tape": 4},
+      "gives": {"food": 4},
+      "worked": {"food": 3},
       "line": "meat grown in a tank, every day",
       "earned_by": "THE VAT's CULTURE (BOSSES THREE 12/5, rule 497: his fermenters come home; the garden's kind at volume, a steel tank of culture that feeds the place more than any bed)"
     },
     "coldroom": {
-      "cost": {
-        "tape": 3
-      },
-      "gives": {
-        "food": 2
-      },
-      "worked": {
-        "food": 2
-      },
+      "cost": {"tape": 3},
+      "gives": {"food": 2},
+      "worked": {"food": 2},
       "line": "nothing turns in here",
       "cool": "coldroom",
       "_cool": "HOME BASE 9 12/6 (rule 535(b)): its line was a promise the game did not keep (it gave food and kept nothing); meat kept in here turns at meat_stash.cool.coldroom's pace",
       "earned_by": "THE COLD's CHILL (BOSSES FOUR 12/6, rule 497: his compressor comes home; the garden's kind, the meat that would have turned in a day comes to the table)"
     },
     "solar": {
-      "cost": {
-        "tape": 4
-      },
+      "cost": {"tape": 4},
       "gives": null,
-      "worked": {
-        "batteries": 1
-      },
+      "worked": {"batteries": 1},
       "line": "a battery a day",
       "_note": "the battery itself is lotbuild's (POWER); a hand on it cleans the panel for one more"
     },
     "stall": {
-      "cost": {
-        "tape": 2
-      },
+      "cost": {"tape": 2},
       "gives": null,
-      "worked": {
-        "food": 1
-      },
+      "worked": {"food": 1},
       "line": "people come to trade",
       "_note": "its clout is lotbuild's; a hand at it trades for food"
     },
     "roof": {
-      "cost": {
-        "tape": 4
-      },
+      "cost": {"tape": 4},
       "gives": null,
       "worked": null,
       "family": true,
       "line": "a family, a bed",
       "_note": "a roof finished brings a family to live there (a resident), who works the next build"
     },
-    "families": [
-      "THE ORTIZ FAMILY",
-      "THE NGUYEN FAMILY",
-      "THE BAKERS",
-      "THE SALCEDOS",
-      "THE YAZZIES",
-      "THE KOWALSKIS",
-      "THE OKAFORS",
-      "THE LUNAS"
-    ]
+    "families": ["THE ORTIZ FAMILY", "THE NGUYEN FAMILY", "THE BAKERS", "THE SALCEDOS", "THE YAZZIES", "THE KOWALSKIS", "THE OKAFORS", "THE LUNAS"],
+    "kennel": {
+      "cost": {"tape": 3},
+      "gives": null,
+      "eats": {"food": 1},
+      "worked": null,
+      "line": "dogs, bred here",
+      "_note": "HOME BASE THIRTEEN 12/13 (rule 633(b), rule 630): a chain-link run and a dog house; it breeds the towns' kennels' own dog item (records/target/bb/hounds.json, BohemiaDogStall.itemOf), one every ranks.things.kennel.every days, kept in the run until he takes it; the dogs eat a food a day (realism: a working dog eats about 1 kg a day)"
+    },
+    "memorial": {
+      "cost": {"tape": 2},
+      "gives": null,
+      "worked": null,
+      "line": "their names, kept",
+      "_note": "HOME BASE THIRTEEN 12/13 (rule 633(b), morbid realistic 526): a whitewashed block wall with his dead's names in black paint; while it stands and a name is on it, every morning each of his men's mood lifts by ranks.things.memorial.lift (bohemia_mood.js hit: the mood the fight reads for nerve, Battle Brothers' morale); people leave a dead battery under a name each visit (MORBID ONE touch 10)"
+    }
   },
   "opens": {
     "_about": "WHAT YOU BUILD OPENS A DOOR (HOME BASE 11/11, rule 445(b) it starts bare and grows by what he does, rule 343): at his planted place a door that does something stays SHUT until the build that houses it stands, and its sheet says what opens it (rule 438: no door does nothing in silence). Every other town's door is untouched. Words draft:true (WORDS overwrites); the player does not speak Spanglish.",
-    "stall": {
-      "by": "stall",
-      "can": "TRADE",
-      "shut": "Nobody trades here yet. Put up a vendor stall and people come to buy and sell."
-    },
-    "arms": {
-      "by": "shed",
-      "can": "MEND",
-      "shut": "No bench here yet. Put up a shed and your gear gets fitted and mended here."
-    },
-    "clinic": {
-      "by": "roof",
-      "can": "HEAL",
-      "shut": "No bed under a roof yet. Roof a house and your wounded heal here."
-    }
+    "stall": {"by": "stall", "can": "TRADE", "shut": "Nobody trades here yet. Put up a vendor stall and people come to buy and sell."},
+    "arms": {"by": "shed", "can": "MEND", "shut": "No bench here yet. Put up a shed and your gear gets fitted and mended here."},
+    "clinic": {"by": "roof", "can": "HEAL", "shut": "No bed under a roof yet. Roof a house and your wounded heal here."}
   },
   "places": {
     "_about": "HIS PLACE'S OWN BUILDINGS (HOME BASE 11/17, rules 445, 453): one of each, on a free open lot, a battery and the goods, standing the day after; each opens a door (rule 445(b)) and stands in the cameras (rule 451(c)). They are HOME BASE's, not lotbuild's (that list is every held part's). The piece is CAMP TWO's own (slices/camp_two/kit.json), drawn at its own man's height. Numbers are HOME BASE's defaults, TUNING's to change; words draft:true, the fewest (rule 454(a)).",
     "yard": {
       "name": "TRAINING YARD",
       "piece": "f_drill_sergeant",
-      "cost": {
-        "tape": 3
-      },
+      "cost": {"tape": 3},
       "can": "TRAIN",
       "line": "your men train here",
       "mult": 1.35,
@@ -466,28 +258,13 @@
     "forge": {
       "name": "FORGE",
       "piece": "f_blacksmith",
-      "cost": {
-        "tape": 4
-      },
+      "cost": {"tape": 4},
       "can": "CRAFT",
       "line": "scrap into rounds",
-      "takes": {
-        "tape": 2
-      },
-      "makes": {
-        "rounds": 6
-      }
+      "takes": {"tape": 2},
+      "makes": {"rounds": 6}
     },
-    "lookout": {
-      "name": "LOOKOUT",
-      "piece": "f_lookout",
-      "cost": {
-        "tape": 2
-      },
-      "can": "WATCH",
-      "line": "sees them coming",
-      "reach": 10
-    },
+    "lookout": {"name": "LOOKOUT", "piece": "f_lookout", "cost": {"tape": 2}, "can": "WATCH", "line": "sees them coming", "reach": 10},
     "words": {
       "yard": "Who trains?",
       "forge": "Scrap in, rounds out.",
@@ -505,9 +282,7 @@
     "grinder": {
       "name": "GRINDER",
       "piece": null,
-      "cost": {
-        "tape": 3
-      },
+      "cost": {"tape": 3},
       "can": "GRIND",
       "line": "nothing goes to waste",
       "_about": "HOME BASE 3 11/22 (VAMILY rule 469, rule 456(b)): one at his place, beside the forge; the dead his company brings home go in, the head first out; one tap, the sausage is in the top bar's FOOD. Its picture is the 11/3 pipeline's own piece (records/target/home_settlement/ pieces grinder_*, tools/bohemia_home_base_his_pieces_11_21_26.py grinder). Every rule under it is the grinder block below."
@@ -567,11 +342,7 @@
       "source": "ours, draft. The real record: kuru struck the Fore who ate the brain and the cord at the mortuary feasts (mostly women and children); muscle meat carries little to none (Alpers 2008, Phil. Trans. R. Soc. B 363:3707; Collinge et al. 2006, Lancet 367:2068)"
     },
     "incubation_years": {
-      "value": {
-        "mean": 12,
-        "min": 4.5,
-        "max": 50
-      },
+      "value": {"mean": 12, "min": 4.5, "max": 50},
       "unit": "years from the bad night to the first tremor (drawn per man, a long right tail)",
       "source": "kuru's incubation runs 4.5 years to over 50, the mean about 12 (Collinge et al. 2006, Lancet 367:2068; Alpers 2008). The acts are 35 years apart (engine/bohemia_acts.js, draft), so in this game it shows in a later act: the family meets what the father ground."
     },
@@ -580,10 +351,7 @@
       "unit": "years from the first tremor to death",
       "source": "kuru kills in about twelve months, in three stages: walking, sitting, lying (Alpers 2008)"
     },
-    "days_a_year": {
-      "value": 365,
-      "unit": "game days in a year, for a mark that shows inside its own act"
-    },
+    "days_a_year": {"value": 365, "unit": "game days in a year, for a mark that shows inside its own act"},
     "found_out_pct": {
       "value": 15,
       "unit": "percent that a town finds out, on one sale of food with people in it, that it was people",
@@ -607,14 +375,27 @@
     "draft": true,
     "sign_max": 12,
     "paints": [
-      { "id": "bare", "name": "BARE", "hex": null, "ir": 1.0 },
-      { "id": "lime", "name": "LIME", "hex": "#e6e1cf", "ir": 1.5 },
-      { "id": "primer", "name": "PRIMER", "hex": "#8e3b25", "ir": 1.3 },
-      { "id": "drab", "name": "DRAB", "hex": "#5d5f3c", "ir": 0.72 },
-      { "id": "tar", "name": "TAR", "hex": "#1d1b19", "ir": 0.42 }
+      {"id": "bare", "name": "BARE", "hex": null, "ir": 1.0},
+      {"id": "lime", "name": "LIME", "hex": "#e6e1cf", "ir": 1.5},
+      {"id": "primer", "name": "PRIMER", "hex": "#8e3b25", "ir": 1.3},
+      {"id": "drab", "name": "DRAB", "hex": "#5d5f3c", "ir": 0.72},
+      {"id": "tar", "name": "TAR", "hex": "#1d1b19", "ir": 0.42}
     ],
     "names": ["LAST STOP", "LA COLONIA", "DRY CREEK", "CASA NADA", "THE HOLDOUT", "GOOD WATER", "EL REFUGIO", "TWO PALMS", "LOW TIDE", "THE KEEP", "SUNRISE BLOCK", "BUENA SUERTE"],
-    "words": { "move": "MOVE", "paint": "PAINT", "sign": "SIGN", "where": "Where does it go?", "back": "BACK", "ok": "OK", "another": "ANOTHER", "call": "What do we call it?", "works": "WORKS AT", "rest": "REST", "here": "HERE", "rename": "NAME" }
+    "words": {
+      "move": "MOVE",
+      "paint": "PAINT",
+      "sign": "SIGN",
+      "where": "Where does it go?",
+      "back": "BACK",
+      "ok": "OK",
+      "another": "ANOTHER",
+      "call": "What do we call it?",
+      "works": "WORKS AT",
+      "rest": "REST",
+      "here": "HERE",
+      "rename": "NAME"
+    }
   },
   "flow": {
     "_about": "YOUR PLACE IS EASY (HOME BASE 6 11/27, VAMILY rule 492(a)): the one next step, said by his crew's best man on the map's glass (slices/bohemia_your_place.js), each line short enough to read at a glance; engine/bohemia_home.js step() picks which. Every word draft:true (WORDS overwrites). {why} is the reason the ground he stands on is no good, {dir} the way to better ground.",
@@ -633,13 +414,72 @@
       "pick": "That one. {gives}",
       "spot": "{gives}"
     },
-    "gives": { "water": "water", "road": "a road", "power": "power", "food": "food", "scrap": "scrap", "little": "not much", "raiders": "Raiders near.", "quiet": "Quiet." },
-    "why": { "far": "Nothing good near.", "on_road": "This is the road.", "on_water": "This is the water.", "on_wash": "A wash. It floods.", "on_rock": "Bare rock.", "walled": "Somebody's walls.", "dump": "The dump.", "town": "Somebody lives here.", "boss": "Somebody's place.", "water": "No water near.", "road": "No road in.", "ground": "Nothing here.", "nothing": "Nothing here." },
-    "buttons": { "look": "LOOK FOR GROUND", "later": "LATER", "pill": "YOUR PLACE", "plant": "PLANT HERE", "walk": "WALK THERE", "close": "CLOSE", "no": "NOT YET", "in": "GO IN", "home": "YOUR PLACE" },
-    "marks": { "water": "WATER", "power": "POWER", "road": "ROAD", "safe": "SAFE", "scrap": "SCRAP", "food": "FOOD" },
-    "first_desk": { "_about": "plan G (HOME BASE 7 12/4): until his first build is booked, the desk opened on a lot shows THREE, these, the ones open (engine firstDesk fills from the cheapest open if a modder shuts one), and MORE for the whole desk; after a build is bought the sheet steps aside so he sees the lot taped off; words draft", "show": ["garden", "tank", "wall"], "line": "Food, water, a wall. Start there.", "more": "MORE", "more_sub": "{n} MORE" },
-    "where": { "_about": "row 804 (HOME BASE 8 12/5, rule 497(c) 'the map can point to where'): said after a locked building's how line, the nearest way in he can meet, the way Battle Brothers' tavern tells it (who, how far, which way), from what he and the map already know (a boss only once found, never a hidden one); 'pinned' is said when his map got a pin there with the building's name; words draft", "boss": "{who} is {d} blocks {dir}.", "boss_near": "{who} is right next door.", "sign": "A sign about {who}, {d} blocks {dir}.", "hired": "{who} is in {town}'s hall this week, {d} blocks {dir}.", "met": "{who} is at {town}, {d} blocks {dir}.", "job": "{town}'s board has that work, {d} blocks {dir}.", "pinned": "On your map.", "none": "Nobody's said where yet. Ask on the road." },
-    "facts": { "town": "{town} {d} BLOCKS", "next": "{town} NEXT DOOR", "no_town": "NO TOWN NEAR", "crew": "HELD BY {crew}", "nobody": "NOBODY HOLDS IT", "jobs": "{n} JOBS", "job": "1 JOB", "no_jobs": "NO JOBS", "_about": "plan A2 (HOME BASE 6 12/1): under the marks, the nearest town and how far (its board and its market) and whose streets, in their colour; HOME BASE 8 12/5: and how many jobs that town's board holds, once he has been in it (Battle Brothers: a town's contracts are read on its board, never from far off); words draft" }
+    "gives": {
+      "water": "water",
+      "road": "a road",
+      "power": "power",
+      "food": "food",
+      "scrap": "scrap",
+      "little": "not much",
+      "raiders": "Raiders near.",
+      "quiet": "Quiet."
+    },
+    "why": {
+      "far": "Nothing good near.",
+      "on_road": "This is the road.",
+      "on_water": "This is the water.",
+      "on_wash": "A wash. It floods.",
+      "on_rock": "Bare rock.",
+      "walled": "Somebody's walls.",
+      "dump": "The dump.",
+      "town": "Somebody lives here.",
+      "boss": "Somebody's place.",
+      "water": "No water near.",
+      "road": "No road in.",
+      "ground": "Nothing here.",
+      "nothing": "Nothing here."
+    },
+    "buttons": {
+      "look": "LOOK FOR GROUND",
+      "later": "LATER",
+      "pill": "YOUR PLACE",
+      "plant": "PLANT HERE",
+      "walk": "WALK THERE",
+      "close": "CLOSE",
+      "no": "NOT YET",
+      "in": "GO IN",
+      "home": "YOUR PLACE"
+    },
+    "marks": {"water": "WATER", "power": "POWER", "road": "ROAD", "safe": "SAFE", "scrap": "SCRAP", "food": "FOOD"},
+    "first_desk": {
+      "_about": "plan G (HOME BASE 7 12/4): until his first build is booked, the desk opened on a lot shows THREE, these, the ones open (engine firstDesk fills from the cheapest open if a modder shuts one), and MORE for the whole desk; after a build is bought the sheet steps aside so he sees the lot taped off; words draft",
+      "show": ["garden", "tank", "wall"],
+      "line": "Food, water, a wall. Start there.",
+      "more": "MORE",
+      "more_sub": "{n} MORE"
+    },
+    "where": {
+      "_about": "row 804 (HOME BASE 8 12/5, rule 497(c) 'the map can point to where'): said after a locked building's how line, the nearest way in he can meet, the way Battle Brothers' tavern tells it (who, how far, which way), from what he and the map already know (a boss only once found, never a hidden one); 'pinned' is said when his map got a pin there with the building's name; words draft",
+      "boss": "{who} is {d} blocks {dir}.",
+      "boss_near": "{who} is right next door.",
+      "sign": "A sign about {who}, {d} blocks {dir}.",
+      "hired": "{who} is in {town}'s hall this week, {d} blocks {dir}.",
+      "met": "{who} is at {town}, {d} blocks {dir}.",
+      "job": "{town}'s board has that work, {d} blocks {dir}.",
+      "pinned": "On your map.",
+      "none": "Nobody's said where yet. Ask on the road."
+    },
+    "facts": {
+      "town": "{town} {d} BLOCKS",
+      "next": "{town} NEXT DOOR",
+      "no_town": "NO TOWN NEAR",
+      "crew": "HELD BY {crew}",
+      "nobody": "NOBODY HOLDS IT",
+      "jobs": "{n} JOBS",
+      "job": "1 JOB",
+      "no_jobs": "NO JOBS",
+      "_about": "plan A2 (HOME BASE 6 12/1): under the marks, the nearest town and how far (its board and its market) and whose streets, in their colour; HOME BASE 8 12/5: and how many jobs that town's board holds, once he has been in it (Battle Brothers: a town's contracts are read on its board, never from far off); words draft"
+    }
   },
   "callers": {
     "_about": "HOME BASE 9 12/6 (VAMILY rule 527): THE WEB AT HIS DOOR. When FACTIONS TWO's leaders' web acts between towns near his place, the nearer leader sends a man to his gate (engine/bohemia_home.js callTick); his answer moves the towns' bars (relations.json acts) and a side he picks, or a second NO, sends that town's crew at his place (the raid he already knows). Research records/BOHEMIA_HOME_BASE_THE_WEB_AT_HIS_DOOR_12_6_26.md. Numbers HOME BASE's defaults, TUNING's to change; words draft.",
@@ -647,8 +487,8 @@
     "near_blocks": 14,
     "wait_days": 3,
     "no_twice": 2,
-    "ask": { "feast": { "goods": { "food": 2 } }, "trade": { "goods": { "food": 2 } }, "debt_of_bodies": { "goods": { "tape": 2 } } },
-    "rel": { "side": "favor", "against": "offensive_action", "nobody": "negotiation_fail", "give": "civilian_contract_poor", "no": "negotiation_fail" },
+    "ask": {"feast": {"goods": {"food": 2}}, "trade": {"goods": {"food": 2}}, "debt_of_bodies": {"goods": {"tape": 2}}},
+    "rel": {"side": "favor", "against": "offensive_action", "nobody": "negotiation_fail", "give": "civilian_contract_poor", "no": "negotiation_fail"},
     "words": {
       "here": "A man from {town} is at your gate.",
       "name": "A MAN FROM {town}  ·  {leader} SENDS HIM",
@@ -677,7 +517,10 @@
   "cool": {
     "_about": "HOME BASE 9 12/6 (VAMILY rule 535(b)): the cool place at his place, said on the sheet of a build whose row names a 'cool' kind (the shed's cellar, the cold room). One hold at his place, the best cool place standing sets its pace (carcass.json meat_stash.cool). Words draft.",
     "draft": true,
-    "says": { "cellar": "Under it, a pit cellar. The drip keeps the sacking wet. Meat keeps {days} days down there.", "coldroom": "The compressor runs off the panel. Meat keeps {days} days in here." },
+    "says": {
+      "cellar": "Under it, a pit cellar. The drip keeps the sacking wet. Meat keeps {days} days down there.",
+      "coldroom": "The compressor runs off the panel. Meat keeps {days} days in here."
+    },
     "held": "{n} DOWN THERE, THE FIRST TURNS IN {h}H",
     "held_one": "1 DOWN THERE, IT TURNS IN {h}H",
     "none_held": "NOTHING DOWN THERE",
@@ -694,23 +537,126 @@
   "unlocks": {
     "_about": "HIS PLACE GROWS BY WHAT HE DOES (HOME BASE 6 11/28, VAMILY rule 497; research records/BOHEMIA_HOME_BASE_EARNED_BUILDINGS_11_28_26.md). A FEW BASICS AT THE START: what a crew can put up on bare ground with what it carries ('start': true). EVERYTHING ELSE IS EARNED by what he does in the world, any one of its 'by' ways: 'boss' (that boss beaten: BohemiaBosses' own verbs, the thing the man ran), 'lives_there' (people living at his place; 'why': 'let go' a man of his company he let go), 'clout' (his name known: BohemiaRenown, Battle Brothers' renown), 'job' (a job of that kind done: the deed's 'plays', fed by JOBS 2), 'hired' (that follower joined the camp: retinue.json's id, the person who would run it, Battle Brothers' retinue), 'found' (a material brought home, 'what' and 'n': the engine reads it, nothing hands one yet: SCAVENGE's finds are the six counts; the solar's panels and the roof's sheet metal are ECONOMY FIVE's, records/target/bb/home_worth.json, which prices these buildings and whose ways are folded in here: THE CISTERN's pump, the patrol's lookout). This is the one table of the ways in; home_worth.json keeps the cost and the give. 'how' is the one line his best man says on the BUILD list; 'short' is what the greyed row says. A modder's table; words draft:true.",
     "draft": true,
-    "garden": { "start": true },
-    "wall": { "start": true },
-    "tank": { "start": true },
-    "shed": { "start": true },
-    "pump": { "by": [{ "kind": "boss", "verb": "open" }, { "kind": "boss", "verb": "purify" }, { "kind": "boss", "verb": "catch" }], "short": "BEAT THE TAP", "how": "The pump crews answer to THE TAP. Beat him, or THE FILTER, or the man at the cistern, and the pump is ours." },
-    "solar": { "by": [{ "kind": "boss", "verb": "climb" }, { "kind": "boss", "verb": "pick" }, { "kind": "found", "what": "panels", "n": 2 }], "short": "BEAT THE CLIMB", "how": "The last panels are up on the towers. Beat THE CLIMB, or THE LOCKSMITH for the ones locked away." },
-    "stall": { "by": [{ "kind": "clout", "at": 100 }, { "kind": "job", "plays": "haul-caravan" }, { "kind": "hired", "who": "trader" }], "short": "100 CLOUT", "how": "Nobody trades with a crew nobody knows. Get to 100 CLOUT, run a caravan, or bring Memo the trader home." },
-    "roof": { "by": [{ "kind": "lives_there", "n": 1 }, { "kind": "found", "what": "sheet_metal", "n": 4 }], "short": "SOMEBODY LIVES HERE", "how": "A roof is for somebody. When one person comes to live here, we put one up." },
-    "yard": { "by": [{ "kind": "lives_there", "why": "let go", "n": 1 }, { "kind": "hired", "who": "drill_sergeant" }], "short": "A VETERAN LIVES HERE", "how": "Somebody has to drill the new ones. Let a man of ours go so he lives here, or take on Darnell the drill sergeant." },
-    "forge": { "by": [{ "kind": "boss", "verb": "smelt" }, { "kind": "boss", "verb": "press" }, { "kind": "boss", "verb": "weld" }, { "kind": "hired", "who": "blacksmith" }], "short": "BEAT THE SMITH", "how": "No forge without somebody who knows metal. Beat THE SMITH, THE PLATE or THE MACHINIST, or take on Walt the blacksmith." },
-    "lookout": { "by": [{ "kind": "boss", "verb": "look" }, { "kind": "boss", "verb": "survey" }, { "kind": "job", "plays": "patrol" }, { "kind": "hired", "who": "lookout" }], "short": "BEAT THE LENS", "how": "Take the glass off THE LENS or the map off THE SURVEYOR, walk the posts on a patrol, or take on Earl the lookout." },
-    "grinder": { "by": [{ "kind": "boss", "verb": "cook" }, { "kind": "job", "plays": "hunt-kind" }, { "kind": "hired", "who": "cook" }], "short": "BEAT THE POT", "how": "THE POT knows what to do with the dead. Beat him, bring home a hunt, or take on Graciela the cook." },
-    "field": { "by": [{ "kind": "boss", "verb": "sow" }], "short": "BEAT THE SOIL", "how": "Food is what stops us growing. Beat the man at the clubhouse and we plow our own rows." },
-    "seedstore": { "by": [{ "kind": "boss", "verb": "seed" }], "short": "BEAT THE SEED", "how": "Everything we eat is something we never plant again. Beat the man with the drawers and we keep our own seed." },
-    "vat": { "by": [{ "kind": "boss", "verb": "culture" }], "short": "BEAT THE VAT", "how": "Meat walks off or it goes bad. Beat the man at the vat hall and we grow our own." },
-    "coldroom": { "by": [{ "kind": "boss", "verb": "chill" }], "short": "BEAT THE COLD", "how": "Meat turns in a day out here. Beat the man at the ice house and we keep our own cold." },
-    "progress": "{n} OF {of} BUILDINGS OPEN"
+    "garden": {"start": true},
+    "wall": {"start": true},
+    "tank": {"start": true},
+    "shed": {"start": true},
+    "pump": {
+      "by": [
+        {"kind": "boss", "verb": "open"},
+        {"kind": "boss", "verb": "purify"},
+        {"kind": "boss", "verb": "catch"}
+      ],
+      "short": "BEAT THE TAP",
+      "how": "The pump crews answer to THE TAP. Beat him, or THE FILTER, or the man at the cistern, and the pump is ours."
+    },
+    "solar": {
+      "by": [
+        {"kind": "boss", "verb": "climb"},
+        {"kind": "boss", "verb": "pick"},
+        {"kind": "found", "what": "panels", "n": 2}
+      ],
+      "short": "BEAT THE CLIMB",
+      "how": "The last panels are up on the towers. Beat THE CLIMB, or THE LOCKSMITH for the ones locked away."
+    },
+    "stall": {
+      "by": [
+        {"kind": "clout", "at": 100},
+        {"kind": "job", "plays": "haul-caravan"},
+        {"kind": "hired", "who": "trader"}
+      ],
+      "short": "100 CLOUT",
+      "how": "Nobody trades with a crew nobody knows. Get to 100 CLOUT, run a caravan, or bring Memo the trader home."
+    },
+    "roof": {
+      "by": [
+        {"kind": "lives_there", "n": 1},
+        {"kind": "found", "what": "sheet_metal", "n": 4}
+      ],
+      "short": "SOMEBODY LIVES HERE",
+      "how": "A roof is for somebody. When one person comes to live here, we put one up."
+    },
+    "yard": {
+      "by": [
+        {"kind": "lives_there", "why": "let go", "n": 1},
+        {"kind": "hired", "who": "drill_sergeant"}
+      ],
+      "short": "A VETERAN LIVES HERE",
+      "how": "Somebody has to drill the new ones. Let a man of ours go so he lives here, or take on Darnell the drill sergeant."
+    },
+    "forge": {
+      "by": [
+        {"kind": "boss", "verb": "smelt"},
+        {"kind": "boss", "verb": "press"},
+        {"kind": "boss", "verb": "weld"},
+        {"kind": "hired", "who": "blacksmith"}
+      ],
+      "short": "BEAT THE SMITH",
+      "how": "No forge without somebody who knows metal. Beat THE SMITH, THE PLATE or THE MACHINIST, or take on Walt the blacksmith."
+    },
+    "lookout": {
+      "by": [
+        {"kind": "boss", "verb": "look"},
+        {"kind": "boss", "verb": "survey"},
+        {"kind": "job", "plays": "patrol"},
+        {"kind": "hired", "who": "lookout"}
+      ],
+      "short": "BEAT THE LENS",
+      "how": "Take the glass off THE LENS or the map off THE SURVEYOR, walk the posts on a patrol, or take on Earl the lookout."
+    },
+    "grinder": {
+      "by": [
+        {"kind": "boss", "verb": "cook"},
+        {"kind": "job", "plays": "hunt-kind"},
+        {"kind": "hired", "who": "cook"}
+      ],
+      "short": "BEAT THE POT",
+      "how": "THE POT knows what to do with the dead. Beat him, bring home a hunt, or take on Graciela the cook."
+    },
+    "field": {
+      "by": [
+        {"kind": "boss", "verb": "sow"}
+      ],
+      "short": "BEAT THE SOIL",
+      "how": "Food is what stops us growing. Beat the man at the clubhouse and we plow our own rows."
+    },
+    "seedstore": {
+      "by": [
+        {"kind": "boss", "verb": "seed"}
+      ],
+      "short": "BEAT THE SEED",
+      "how": "Everything we eat is something we never plant again. Beat the man with the drawers and we keep our own seed."
+    },
+    "vat": {
+      "by": [
+        {"kind": "boss", "verb": "culture"}
+      ],
+      "short": "BEAT THE VAT",
+      "how": "Meat walks off or it goes bad. Beat the man at the vat hall and we grow our own."
+    },
+    "coldroom": {
+      "by": [
+        {"kind": "boss", "verb": "chill"}
+      ],
+      "short": "BEAT THE COLD",
+      "how": "Meat turns in a day out here. Beat the man at the ice house and we keep our own cold."
+    },
+    "progress": "{n} OF {of} BUILDINGS OPEN",
+    "kennel": {
+      "by": [
+        {"kind": "dogs", "n": 1},
+        {"kind": "boss", "verb": "track"}
+      ],
+      "short": "BRING A DOG HOME",
+      "how": "You can't breed dogs without a dog. Buy one at a town's kennel and we can start a run here."
+    },
+    "memorial": {
+      "by": [
+        {"kind": "dead", "n": 1}
+      ],
+      "short": "WHEN WE LOSE ONE",
+      "how": "Nobody's died yet. When we lose one of ours, we put his name on a wall here."
+    }
   },
   "ranks": {
     "_about": "HOME BASE 10 12/12 (VAMILY rule 611: 'things that I can get upgraded over time'; 566(b) a base upgrade costs what it is worth; 584(c) the storehouse; research records/BOHEMIA_HOME_BASE_TEN_A_PLACE_WORTH_GOING_HOME_TO_12_12_26.md). Battle Brothers' retinue on his ground: five of his things grow from rank I (as built) to II and III. Each rank costs `cost` batteries (never under floor) and stands `days` days after he pays; what a rank gives is every key of its row and the rows under it. Read by engine/bohemia_home.js (rankOf, rankUp, rankEff, storeRoom) through the map (BohemiaHomeMap.rank*) and the place's screen. EVERY NUMBER HERE IS A FELT NUMBER: its feel line says what he feels; TUNING owns them, a modder edits them here. Words draft:true (WORDS overwrites); the player does not speak Spanglish.",
@@ -780,11 +726,107 @@
           {"heal": 0.3, "cost": 500, "days": 4}
         ],
         "lines": ["", "HEALING COSTS 60%", "HEALING COSTS 30%"]
+      },
+      "wall": {
+        "of": "build",
+        "bb": "Battle Brothers' stronghold walls (a base's defense)",
+        "names": ["WALL", "THE BLOCK WALL", "THE WALL AND WIRE"],
+        "feel": "how many stars his place stands with against a raid while he is away (each star the raid's power must beat)",
+        "ranks": [
+          {"guard": 1},
+          {"guard": 2, "cost": 120, "days": 2},
+          {"guard": 3, "cost": 300, "days": 3}
+        ],
+        "lines": ["", "2 STARS VS A RAID", "3 STARS VS A RAID"]
+      },
+      "tank": {
+        "of": "build",
+        "bb": "the Cook (food lasts)",
+        "names": ["WATER TANK", "THE TWO TANKS", "THE CISTERN"],
+        "feel": "food and water the tank puts by each morning on top of its own",
+        "ranks": [
+          {"more": {}},
+          {"more": {"food": 1}, "cost": 100, "days": 2},
+          {"more": {"food": 2}, "cost": 250, "days": 3}
+        ],
+        "lines": ["", "+1 FOOD A DAY", "+2 FOOD A DAY"]
+      },
+      "garden": {
+        "of": "build",
+        "bb": "the Cook (food lasts)",
+        "names": ["GARDEN BED", "THE BEDS", "THE KITCHEN GARDEN"],
+        "feel": "food the garden puts by each morning on top of its own",
+        "ranks": [
+          {"more": {}},
+          {"more": {"food": 1}, "cost": 100, "days": 2},
+          {"more": {"food": 2}, "cost": 250, "days": 4}
+        ],
+        "lines": ["", "+1 FOOD A DAY", "+2 FOOD A DAY"]
+      },
+      "pump": {
+        "of": "build",
+        "bb": "the Cook (food lasts)",
+        "names": ["PUMP HOUSE", "THE PUMP AND TROUGH", "THE WATERWORKS"],
+        "feel": "water the pump lifts each morning on top of its own",
+        "ranks": [
+          {"more": {}},
+          {"more": {"food": 1}, "cost": 120, "days": 2},
+          {"more": {"food": 2}, "cost": 300, "days": 3}
+        ],
+        "lines": ["", "+1 FOOD A DAY", "+2 FOOD A DAY"]
+      },
+      "field": {
+        "of": "build",
+        "bb": "the Cook (food lasts)",
+        "names": ["FIELDS", "THE ROWS", "THE FARM"],
+        "feel": "food the rows put by each morning on top of their own",
+        "ranks": [
+          {"more": {}},
+          {"more": {"food": 1}, "cost": 150, "days": 3},
+          {"more": {"food": 3}, "cost": 400, "days": 4}
+        ],
+        "lines": ["", "+1 FOOD A DAY", "+3 FOOD A DAY"]
+      },
+      "solar": {
+        "of": "build",
+        "bb": "the Paymaster (the money)",
+        "names": ["SOLAR PANEL", "THE PANEL RACK", "THE ARRAY"],
+        "feel": "batteries the panels charge each morning on top of their own",
+        "ranks": [
+          {"more": {}},
+          {"more": {"batteries": 1}, "cost": 150, "days": 2},
+          {"more": {"batteries": 3}, "cost": 450, "days": 4}
+        ],
+        "lines": ["", "+1 BATTERY A DAY", "+3 BATTERIES A DAY"]
+      },
+      "kennel": {
+        "of": "build",
+        "bb": "the Houndmaster (Battle Brothers sells wardogs; ours are bred)",
+        "names": ["KENNEL", "THE RUN", "THE BREEDING KENNEL"],
+        "feel": "a dog is ready every `every` days; the run keeps `holds` until he takes them",
+        "ranks": [
+          {"every": 6, "holds": 1},
+          {"every": 4, "holds": 2, "cost": 120, "days": 2},
+          {"every": 3, "holds": 3, "cost": 320, "days": 3}
+        ],
+        "lines": ["", "A DOG EVERY 4 DAYS", "A DOG EVERY 3 DAYS"]
+      },
+      "memorial": {
+        "of": "build",
+        "bb": "the morale of Battle Brothers' company (mood, and nerve in the fight)",
+        "names": ["MEMORIAL WALL", "THE NAMES WALL", "THE GARDEN OF NAMES"],
+        "feel": "how much each man's mood lifts every morning the wall stands with a name on it (the fight reads mood for nerve)",
+        "ranks": [
+          {"lift": 1.5},
+          {"lift": 2.5, "cost": 100, "days": 2},
+          {"lift": 3.5, "cost": 260, "days": 3}
+        ],
+        "lines": ["", "MORE NERVE", "THE MOST NERVE"]
       }
     },
     "words": {
       "rank": "RANK {n}",
-      "up": "MAKE IT {WHAT}",
+      "up": "NEXT: {WHAT}",
       "up_sub": "{n} BATTERIES · {d} DAYS · {line}",
       "going": "GOING UP · {d} DAYS",
       "top": "AS BIG AS IT GETS",
@@ -805,6 +847,115 @@
       "take_one": "TAKE",
       "stash_full": "THE STASH IS FULL",
       "ward": "{what}: healing here costs {p}%"
+    }
+  },
+  "one_plan": {
+    "_about": "HOME BASE THIRTEEN 12/13, VAMILY rule 633 (Paolo 12/12: 'It's like disconfigured. It's like some Frankenstein ugly shit'; research records/BOHEMIA_HOME_BASE_TWELVE_ONE_CLEAN_PLAN_12_12_26.md, the build records/BOHEMIA_HOME_BASE_THIRTEEN_ONE_PLAN_BUILT_12_13_26.md). ONE SCREEN, ONE PLAN: an empty lot offers three builds that fix the pains he has now (pains), SOMETHING ELSE shows the next three he can build, one line names the next thing he can EARN and how (rule 497(c)), HOW IT WORKS holds the walk round, who lives here, the food and NAME IT; a built lot says its rank, what it does now and its NEXT. Every number is a shape TUNING owns; words draft:true (WORDS overwrites; his people may speak Spanglish, the player does not).",
+    "draft": true,
+    "desk": {
+      "line": "What goes here, boss? These help most right now.",
+      "first": "Food, water, a wall. Start there.",
+      "else": "SOMETHING ELSE",
+      "else_sub": "{n} MORE WE CAN BUILD",
+      "earn": "NEXT TO EARN",
+      "how": "HOW IT WORKS",
+      "how_sub": "WHO LIVES HERE, THE FOOD, ITS NAME",
+      "full": "That's all the ground we can work for now. When it's built, we'll open more."
+    },
+    "lot": {
+      "now": "NOW",
+      "next": "NEXT",
+      "clear": "CLEAR",
+      "clear_sub": "IT COMES DOWN, NOTHING BACK",
+      "rebuild": "REBUILD",
+      "rebuild_sub": "{cost}",
+      "burned": "They burned it. We can put it back.",
+      "top": "AS BIG AS IT GETS",
+      "going": "GOING UP · {d} DAYS"
+    },
+    "how": {
+      "lives": "{n} live here: {who}.",
+      "nobody": "Nobody lives here yet but us.",
+      "food": "Here we eat {m} food a day. The bags hold {f}, about {d} days.",
+      "hungry": "We're short on food. Somebody leaves if it goes on.",
+      "bill": "Its keep is {b} a night.",
+      "name": "NAME IT",
+      "name_sub": "YOUR PLACE'S OWN NAME"
+    },
+    "mouths": {
+      "_about": "rule 633(d): every person who lives there eats `per_mouth` food each morning out of the company's own count (the top bar's FOOD, rule 209: food and water are one count); short a morning and they go hungry; hungry `leave_after` mornings running and the last one let in leaves in the night (or, when the place is short and hit too, the weakest dies: morbid realistic, never shown). Realism: the Sphere standard is 2,100 kcal a person a day; one food is a day's ration.",
+      "per_mouth": 1,
+      "leave_after": 2,
+      "left": "{name} took their things and went in the night. Too many mouths.",
+      "short": "We went short this morning. {n} mouths, not enough food."
+    },
+    "strangers": {
+      "_about": "rule 633(d), MORBID ONE's L6 (a kind act has a price): every `every` days (the first never before `first_day` days after planting) somebody comes to his gate and waits `waits` days. LET THEM IN: they live there (a resident), work the next build that has work, and eat. TURN THEM AWAY: they go on, and his place's feed says so (@ his company). Who comes is one of `who`, picked by the day; their line is their own; never gore, never a lecture.",
+      "every": 4,
+      "first_day": 2,
+      "waits": 2,
+      "who": [
+        {"name": "INES", "line": "We walked from Henderson. My husband didn't make it past Sunset. I can sew. I can dig. Please."},
+        {"name": "OLD TOMAS", "line": "I kept bees, before. Nobody needs bees now. I eat very little, I swear on my mother."},
+        {"name": "DARIO", "line": "Me and my sister. She's small, she doesn't eat much. I can carry anything. Anything."},
+        {"name": "NURSE ADA", "line": "I was at Sunrise when the power went. I know what to do with a wound. I don't have anything to do it with."},
+        {"name": "MARISOL", "line": "They put us out of the church shelter three days ago. I have a boy, he's eight. He's quiet."},
+        {"name": "A MAN", "line": "Don't ask where I came from. I'll stand the wall at night. I don't sleep much anyway."}
+      ],
+      "say": "There's somebody at the gate, boss.",
+      "let": "LET THEM IN",
+      "let_sub": "ONE MORE MOUTH: {m} FOOD A DAY",
+      "turn": "TURN THEM AWAY",
+      "turn_sub": "THEY GO ON",
+      "in": "{name} is in. We'll find them a bed.",
+      "away": "{name} went on toward the freeway. Nobody looked back.",
+      "feed_away": "Turned away {name} at the gate today. They went on.",
+      "feed_in": "{name} lives here now.",
+      "gone": "{name} waited at the gate two days. Then they went on."
+    },
+    "raid": {
+      "_about": "rule 633(e), rule 353's dread: a crew walks at his place while he is away (the map's raid, engine/bohemia_homebases.js). It is HIS, never taken: the place holds if its stars (the wall's rank guard, +1 a lookout standing, +1 for every `per_star` people living there) are at least the crew's stars (ceil(power / `power_per_star`), at least 1); else they get in: they burn the weakest build (its lot stands burned until REBUILD), take `take` of the things kept in the shed, and if somebody lives there one of them dies `dies` of the time. He hears it over the radio as it happens; coming home, one of his people says what it cost. Words draft:true.",
+      "per_star": 3,
+      "power_per_star": 2,
+      "take": 0.5,
+      "dies": 0.35,
+      "coming": "{who}: Boss? A crew is walking at us from {from}. Come home if you can.",
+      "held": "{who}: They tried the wall and went home. We're okay.",
+      "got_in": "{who}: They're in, boss. They're in. The {what}...",
+      "home_burned": "They came while you were gone. The {what} is ash.",
+      "home_dead": "We buried {name} behind the tank.",
+      "home_took": "They took {n} things out of the shed.",
+      "feed_held": "A crew from {from} came at the wall. The wall held.",
+      "feed_hit": "A crew from {from} got in while the boss was away. The {what} is gone."
+    },
+    "tiers": {
+      "_about": "rule 633(f), the second votes (the game starts in the ruin and the future gets better): where his people sleep is drawn on the last free back lot and grows with the place: TENTS until `shacks` things stand, SHACKS until `reclaimed` stand (or a roof does), a block house TAKEN BACK after, and the same house LIT (its windows and a string of bulbs: the working state) once a solar panel stands. A tap: one of his people says what it is and what makes it better. Pieces made by tools/bohemia_home_settlement_pipeline_11_3_26.py (tents, shacks, reclaimed).",
+      "shacks": 3,
+      "reclaimed": 6,
+      "pieces": ["tents", "shacks", "reclaimed", "reclaimed"],
+      "names": ["TENTS", "SHACKS", "THE HOUSE WE TOOK BACK", "THE HOUSE, LIT"],
+      "says": ["We sleep in tents, {n} of us. Put up {k} more and we'll knock together shacks.", "Shacks now. Better than canvas. {k} more and we take that dead house back.", "We took the house back. New tin on the roof. Get a panel up and we'll have light at night.", "Lights at night. People on the road can see we're here. That cuts both ways."]
+    },
+    "kennel": {
+      "take": "TAKE THE DOG",
+      "take_sub": "{n} READY · INTO THE BAG",
+      "none": "NO DOG READY",
+      "none_sub": "NEXT IN {d} DAYS",
+      "full": "THE BAG IS FULL",
+      "says": "Two of them in the run. They eat a food a day between them.",
+      "ready_one": "One's ready to go on a man's belt.",
+      "ready_n": "{n} are ready to go.",
+      "ready_0": "The next one's ready in {d} days.",
+      "took": "Good dog. He's in the bag. Put him on somebody's belt."
+    },
+    "memorial": {
+      "none": "No names yet. Pray it stays that way.",
+      "says": "{names}. People leave a dead battery under a name when they pass. So they have a light down there.",
+      "leave": "LEAVE A BATTERY",
+      "leave_sub": "1 BATTERY · ONCE A DAY",
+      "left": "You leave one under {name}. Nobody says anything.",
+      "done": "ALREADY LEFT ONE TODAY",
+      "lift": "stood at the wall for {name}"
     }
   }
 }

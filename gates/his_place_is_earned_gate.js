@@ -55,7 +55,7 @@ const START = ['garden', 'wall', 'tank', 'shed'];
 const verbs = {}; (BOSS.bosses || []).forEach(b => { if (b.verb && b.verb.id) verbs[b.verb.id] = b.n; });
 const fol = {}; ((RET.followers || {}).value || []).forEach(f => { fol[f.id] = f.name; });
 const built = {}; ((JK.match(/var BUILT = \{([^}]*)\}/) || [])[1] || '').replace(/'([\w-]+)'/g, (m, k) => { built[k] = 1; });
-const KINDS = ['boss', 'lives_there', 'clout', 'job', 'hired', 'found'];
+const KINDS = ['boss', 'lives_there', 'clout', 'job', 'hired', 'found', 'dogs', 'dead'];   /* HOME BASE THIRTEEN 12/13 (rule 633(b)): the kennel opens on a dog to breed from, the memorial wall on one of his dead */
 function tableBad(U) {
   const bad = [], st = real(U).filter(k => U[k].start).sort();
   if (st.join(',') !== START.slice().sort().join(',')) bad.push('start ' + st.join(','));
@@ -72,14 +72,14 @@ function tableBad(U) {
 }
 const tb = tableBad(U);
 const ways = mine.filter(id => U[id] && !U[id].start).map(id => id + ' (' + U[id].by.map(w => w.kind === 'boss' ? verbs[w.verb] : w.kind === 'hired' ? fol[w.who] : w.kind === 'job' ? w.plays : w.kind === 'clout' ? w.at + ' clout' : w.kind === 'found' ? (w.n || 1) + ' ' + w.what + ' found' : w.why || 'somebody').join(' / ') + ')');
-ok('E1 THE TABLE: ' + mine.length + ' buildings, the start ' + START.join(', ') + '; earned: ' + ways.join('; '), mine.length === 16 && tb.length === 0, JSON.stringify(tb));   /* 15 to 16: BOSSES FOUR 12/6, THE COLD ROOM joins the table; 14 to 15: BOSSES THREE 12/5, THE VAT joins the table; 13 to 14: BOSSES TWO 12/4, THE SEED's store joins the table (BOSSES 11/29 brought it 12 to 13 for THE SOIL's fields) */
+ok('E1 THE TABLE: ' + mine.length + ' buildings, the start ' + START.join(', ') + '; earned: ' + ways.join('; '), mine.length === 18 && tb.length === 0, JSON.stringify(tb));   /* 16 to 18: HOME BASE THIRTEEN 12/13 (rule 633(b)), THE KENNEL and THE MEMORIAL WALL join the table; 15 to 16: BOSSES FOUR 12/6, THE COLD ROOM joins the table; 14 to 15: BOSSES THREE 12/5, THE VAT joins the table; 13 to 14: BOSSES TWO 12/4, THE SEED's store joins the table (BOSSES 11/29 brought it 12 to 13 for THE SOIL's fields) */
 const Ubad = JSON.parse(JSON.stringify(U)); Ubad.forge.by = Ubad.forge.by.concat([{ kind: 'boss', verb: 'nobody_hands_this' }]);
 ok('P0 planted: a way naming a verb no boss hands reads red on E1', tableBad(Ubad).length > 0);
 H.setData(HB);
 const openOf = f => { const L = H.locks(f); return Object.keys(L).filter(k => L[k].open).sort(); };
 const none = openOf({});
 const factsFor = w => w.kind === 'boss' ? { verbs: { [w.verb]: 1 } } : w.kind === 'hired' ? { hired: { [w.who]: true } } : w.kind === 'job' ? { plays: { [w.plays]: w.n || 1 } }
-  : w.kind === 'clout' ? { clout: w.at } : w.kind === 'found' ? { found: { [w.what]: w.n || 1 } } : { residents: Array.from({ length: w.n || 1 }, () => ({ why: w.why || 'came' })) };
+  : w.kind === 'clout' ? { clout: w.at } : w.kind === 'found' ? { found: { [w.what]: w.n || 1 } } : w.kind === 'dogs' ? { dogs: w.n || 1 } : w.kind === 'dead' ? { dead: w.n || 1 } : { residents: Array.from({ length: w.n || 1 }, () => ({ why: w.why || 'came' })) };
 const each = []; mine.forEach(id => { if (U[id] && !U[id].start) U[id].by.forEach(w => { const o = openOf(factsFor(w)); each.push([id, w.kind, o.indexOf(id) >= 0]); }); });
 const noneOk = L => L.join(',') === START.slice().sort().join(',');
 ok('E2 THE ENGINE: nothing done opens ' + none.join(', ') + '; each of the ' + each.length + ' ways opens its building on its own (' + each.filter(e => e[2]).length + ' do)', noneOk(none) && each.length >= 8 && each.every(e => e[2]), JSON.stringify(each.filter(e => !e[2])));
@@ -120,7 +120,12 @@ const deskOk = (desk, locked) => { const L = desk.filter(r => r.locked).map(r =>
     if (!fr) { ok('his place opened on the demo', false); await d.close(); continue; }
     let fb = await (await fr.frameElement()).boundingBox();
     /* AMENDED HOME BASE 7 12/4 (plan G: until his first build the desk is three and MORE): a player who wants the whole list taps MORE */
-    const tapPlot = async n => { const p = await fr.evaluate(n => window.__HOME_PLOT_AT(n), n); if (!p) return null; await P.touchscreen.tap(fb.x + p.x, fb.y + p.y); await P.waitForTimeout(1400); await DESK.more(P, fr); return p; };
+    /* RE-AIMED 12/13 by HOME BASE THIRTEEN (VAMILY rule 633(a), one plan; rule 497(c) kept): the desk shows what he can build now, three at a
+       time; what is not earned yet is one tap off it, NEXT TO EARN, every shut building greyed there with its own short words, a tap has his own
+       say how (and where), and N OF M OPEN is read there. tapPlot(n, earn): the plot, then (earn) a real tap on NEXT TO EARN */
+    const toEarn = async () => { const b = await fr.evaluate(() => { const e = document.querySelector('#sbody .act[data-earn]'); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); if (!b) return false; await P.touchscreen.tap(fb.x + b[0], fb.y + b[1]); await P.waitForTimeout(1200); return true; };
+    const pageTo = sel => fr.evaluate(sel => { for (let i = 0; i < 8 && !document.querySelector(sel); i++) { const e = document.querySelector('#sbody [data-home=else]'); if (!e) break; e.click(); } return !!document.querySelector(sel); }, sel);
+    const tapPlot = async (n, earn) => { const p = await fr.evaluate(n => window.__HOME_PLOT_AT(n), n); if (!p) return null; await P.touchscreen.tap(fb.x + p.x, fb.y + p.y); await P.waitForTimeout(1400); await DESK.more(P, fr); if (earn !== false) await toEarn(); return p; };
     const plotFor = async () => { for (const n of [6, 7, 5, 8]) { const p = await fr.evaluate(n => window.__HOME_PLOT_AT(n), n); if (!p) continue; const vis = await fr.evaluate(p => { const e = document.elementFromPoint(p.x, p.y); return !!e && e.id === 'hfeed'; }, p); if (vis) return n; } return 6; };
     const desk = () => fr.evaluate(() => [...document.querySelectorAll('#sbody .act[data-build], #sbody .act[data-place]')].map(e => ({ id: e.dataset.build || e.dataset.place, locked: !!e.dataset.locked, grey: e.classList.contains('hlock') && /inset/.test(getComputedStyle(e).boxShadow) && (() => { const c = getComputedStyle((e.querySelector('em.hcost span') || e)).color.match(/\d+/g).map(Number); return c[0] + c[1] + c[2] > 400; })(), dis: !!e.disabled, em: ((e.querySelector('em') || {}).textContent || '').trim() })));
     const earned = () => fr.evaluate(() => { const e = document.querySelector('#sbody .hearned'); return e ? e.textContent.trim() : null; });
@@ -131,7 +136,7 @@ const deskOk = (desk, locked) => { const L = desk.filter(r => r.locked).map(r =>
     await tapPlot(mid);
     const d1 = await desk(), e1 = await earned(), o1 = await fr.evaluate(() => BohemiaSettlement.state.open);
     ok('D1 THE BUILD LIST (a real tap on plot ' + mid + ', ' + o1 + '): greyed ' + d1.filter(r => r.locked).map(r => r.id + ' "' + r.em.split(/(?=[A-Z0-9]+\/DAY|\+)/)[0].slice(0, 22) + '"').join(', ') + '; open ' + d1.filter(r => !r.locked).map(r => r.id).join(', ') + '; it reads "' + e1 + '"',
-       o1 === 'build' && deskOk(d1, LOCKED) && e1 === START.length + ' OF ' + mine.length + ' BUILDINGS OPEN', JSON.stringify({ d1, e1 }));
+       (o1 === 'build' || o1 === 'hearn') && deskOk(d1, LOCKED) && e1 === START.length + ' OF ' + mine.length + ' BUILDINGS OPEN', JSON.stringify({ d1, e1 }));
     ok('P2 planted: the old desk (nothing locked) reads red on D1', !deskOk(d1.map(r => Object.assign({}, r, { locked: false })), LOCKED));
     const before = await F.evaluate(() => ({ places: (BohemiaHomeMap.rec().places || []).map(p => p.id), tape: (wagonGet() || {}).tape | 0, bats: BohemiaPurse.balance(purseGet(), 'electricity') }));
     await tapRow('#sbody .act[data-place="forge"]');
@@ -164,12 +169,20 @@ const deskOk = (desk, locked) => { const L = desk.filter(r => r.locked).map(r =>
     fr = await openHis();
     if (!fr) { ok('D4 his place opened again', false); await d.close(); continue; }
     fb = await (await fr.frameElement()).boundingBox();
-    await tapPlot(await plotFor());
-    const d4 = await desk(), e4 = await earned(), fg = d4.filter(r => r.id === 'forge')[0] || {};
+    await tapPlot(await plotFor(), false); await pageTo('#sbody .act[data-place="forge"]');
+    const d4 = await desk(), fg = d4.filter(r => r.id === 'forge')[0] || {};
+    await fr.evaluate(() => { try { openB('build'); } catch (e) {} }); await P.waitForTimeout(500); await toEarn();
+    const dl4 = await desk(), e4 = await earned();
+    const bk4 = await fr.evaluate(() => { const e = document.querySelector('#sbody [data-home=back]'); if (!e) return null; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+    if (bk4) { await P.touchscreen.tap(fb.x + bk4[0], fb.y + bk4[1]); await P.waitForTimeout(1200); }   /* BACK, the plan: as a thumb goes back from the list */
+    const back4 = await fr.evaluate(() => BohemiaSettlement.state.open); await pageTo('#sbody .act[data-place="forge"]');
+    for (let i = 0, a = null; i < 30; i++) { const b = await fr.evaluate(() => { const e = document.querySelector('#sbody .act[data-place="forge"]'); if (!e) return null; const r = e.getBoundingClientRect(); return Math.round(r.top) + ',' + Math.round(r.left); }); if (b && b === a) break; a = b; await P.waitForTimeout(150); }   /* the sheet stops sliding first, as a thumb waits */
     const d4ok = (fg, e) => !fg.locked && !fg.dis && /^1 BATTERY/.test(fg.em) && e === (START.length + 1) + ' OF ' + mine.length + ' BUILDINGS OPEN';
+    const hit4 = await fr.evaluate(() => { const e = document.querySelector('#sbody .act[data-place="forge"]'); if (!e) return null; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { r: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)], at: h ? (h.closest('.act') || h).textContent.slice(0, 30) : null, vh: innerHeight }; });
     await tapRow('#sbody .act[data-place="forge"]');
+    const said4 = await fr.evaluate(() => ({ open: BohemiaSettlement.state.open, line: ((document.querySelector('#sbody .say p') || {}).textContent || ''), bought: window.__HOME_BOUGHT || null }));
     const up = await F.evaluate(() => (BohemiaHomeMap.rec().places || []).map(p => p.id));
-    ok('D4 EARNED: THE SMITH beaten, the forge reads "' + fg.em + '", the list "' + e4 + '"; a real tap puts it up (' + up.join(', ') + ')', d4ok(fg, e4) && up.indexOf('forge') >= 0 && deskOk(d4, LOCKED.filter(k => k !== 'forge')), JSON.stringify({ fg, e4, up, d4 }));
+    ok('D4 EARNED: THE SMITH beaten, the forge reads "' + fg.em + '", the list "' + e4 + '"; a real tap puts it up (' + up.join(', ') + ')', d4ok(fg, e4) && up.indexOf('forge') >= 0 && deskOk(dl4, LOCKED.filter(k => k !== 'forge')), JSON.stringify({ fg, e4, up, back4, hit4, said4, d4, dl4 }));
     ok('P4 planted: the forge still greyed reads red on D4', !d4ok(Object.assign({}, fg, { locked: true }), e4));
     ok('D5 no page error while he does it', errs.length === 0, JSON.stringify(errs));
     await P.screenshot({ path: path.join(require('os').tmpdir(), 'hb6_earned_' + prof + '.png') });

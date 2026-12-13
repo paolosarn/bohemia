@@ -75,7 +75,8 @@ const above = (v, s, g) => v.W >= g.W - 1 && v.Y <= 0.5 && Math.abs(v.Y + v.H - 
       const s2 = await sheetOf(fr), v2 = await fr.evaluate(() => window.__HOME_FEED_VIEW()), pl = await fr.evaluate(n => window.__HOME_PLOT_AT(n), p6.n);
       const rows = await fr.evaluate(() => [...document.querySelectorAll('#sbody .act[data-build], #sbody .act[data-place]')].map(e => { const r = e.getBoundingClientRect(); return [e.dataset.build || e.dataset.place, Math.round(r.height), Math.round(r.top), Math.round(r.bottom)]; }));
       const capH = glass.H * .7, noScroll = s2.scroll[0] <= s2.scroll[1] + 1 && s2.scroll[2] <= s2.scroll[3] + 1;
-      const l2 = (s, v) => s.open === 'build' && s.h <= capH && above(v, s, glass) && !!pl && pl.y < s.top && pl.y > 0 && noScroll && rows.length >= 12 && rows.every(r => r[1] >= 44 && r[3] <= glass.H + 1);
+      /* RE-AIMED 12/13 by HOME BASE THIRTEEN (VAMILY rule 633(a): one plan): the desk is three builds, not the old twelve-plus grid */
+      const l2 = (s, v) => s.open === 'build' && s.h <= capH && above(v, s, glass) && !!pl && pl.y < s.top && pl.y > 0 && noScroll && rows.length >= 1 && rows.length <= 3 && rows.every(r => r[1] >= 44 && r[3] <= glass.H + 1);
       ok('L2 SIDEWAYS, A REAL TAP ON PLOT ' + p6.n + ' OPENS BUILD: the sheet ' + Math.round(s2.h) + ' px (the town\'s hall ' + (town ? Math.round(town.h) : '?') + ', at most ' + Math.round(capH) + '), the footage ' + Math.round(v2.W) + ' x ' + Math.round(v2.H) + ' above it with plot ' + p6.n + ' at y ' + (pl ? Math.round(pl.y) : '?') + '; scrolls ' + (noScroll ? 'nothing' : JSON.stringify(s2.scroll)) + '; ' + rows.length + ' rows, the shortest ' + Math.min(...rows.map(r => r[1])) + ' px',
          l2(s2, v2), JSON.stringify({ s2, v2, pl, rows }));
       ok('P2 planted: the old 12 px beside a 237 px sheet reads red on L2', !l2(Object.assign({}, s2, { h: 237, top: 73 }), { X: 832, Y: 0, W: 12, H: 310 }));
@@ -85,10 +86,11 @@ const above = (v, s, g) => v.W >= g.W - 1 && v.Y <= 0.5 && Math.abs(v.Y + v.H - 
       await P.touchscreen.tap(fb.x + p6.x, fb.y + p6.y); await P.waitForTimeout(1800); await DESK.more(P, fr);   /* AMENDED HOME BASE 7 12/4 (plan G): the whole desk is a tap on MORE */
       const s3 = await sheetOf(fr), v3 = await fr.evaluate(() => window.__HOME_FEED_VIEW());
       const kids = await fr.evaluate(() => { const b = document.getElementById('sbody'); const t = q => { const e = b.querySelector(':scope>' + q); return e ? Math.round(e.getBoundingClientRect().top) : null; }; return { who: t('.who'), can: t('.hplanrow'), desk: t('.hdesk'), earned: t('.hearned'), acts: t('.acts') }; });
-      const stacked = k => k.who != null && k.who < k.can && k.can < k.desk && k.desk < k.earned && k.earned < k.acts;
+      /* RE-AIMED 12/13 by HOME BASE THIRTEEN (rule 633(a)): the chip row, the night box and N OF M OPEN are cut from the desk: his own mouth, then the plan */
+      const stacked = k => k.who != null && k.acts != null && k.who < k.acts && k.can == null && k.desk == null && k.earned == null;
       ok('L3 UPRIGHT AS IT WAS: the footage whole (' + Math.round(v1.W) + ' x ' + Math.round(v1.H) + ', fitted, not covered), BUILD on plot 6: the desk stacked (' + JSON.stringify(kids) + '), the footage above the sheet (' + Math.round(v3.H) + ' px over ' + Math.round(s3.top) + ')',
          whole && stacked(kids) && s3.open === 'build' && v3.Y + v3.H <= s3.top + 2, JSON.stringify({ v1, kids, v3, s3 }));
-      ok('P3 planted: the sideways band upright (A NIGHT beside what the place can do) reads red on L3', !stacked(Object.assign({}, kids, { desk: kids.can })));
+      ok('P3 planted: the old desk back (the night box under the mouth) reads red on L3', !stacked(Object.assign({}, kids, { desk: (kids.who || 0) + 10 })));
     }
     await P.screenshot({ path: path.join(require('os').tmpdir(), 'hb6_like_towns_' + prof + '.png') });
     await d.close();

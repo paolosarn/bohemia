@@ -11937,6 +11937,16 @@ GATES = [
      "Safari ignores it); S6 the day footage on the disk. ON THE DEMO upright, real taps: L1 night is infrared where the people stand, L1b the check bites with "
      "the tint off; L2 day draws the sun's plate and pieces and the ranks' lamps; L3 the hoard's TAKE IT into the purse; L4 a rank bought on the yard; L5 the "
      "shed's DROP IT OFF and TAKE. About 5 minutes", True),
+    ('ONE PLAN AT HIS PLACE', ['node', 'gates/one_plan_at_his_place_gate.js'],
+     "HOME BASE THIRTEEN gate, 12/13, VAMILY rule 633 (PAOLO 12/12: 'I need you to find out what makes settlement building fun and worth it... "
+     "It's like disconfigured. It's like some Frankenstein ugly shit'); the build record records/BOHEMIA_HOME_BASE_THIRTEEN_ONE_PLAN_BUILT_12_13_26.md. "
+     "S1 one homeFill in the town screen (two hoisted left every {WHAT} at his place unfilled); S2 the desk is one list (his own buildings, the kennel "
+     "and the memorial scored with the builds; never what stands, never what is shut; NEXT TO EARN one shut thing and how); S3 every pain build has its "
+     "NEXT, the kennel and the memorial are lot builds with pieces, earned by a dog and a death; S4 strangers at the gate, LET THEM IN / TURN THEM AWAY, "
+     "the mouths eat and the last let in leaves; S5 his place is never taken (held by stars or burned); S6 tents, shacks, the house taken back, lit. "
+     "ON THE DEMO upright and sideways, real taps (tools/bohemia_home_base_thirteen_shots.js): L1 the walk in after a raid says what it cost and that "
+     "somebody is at the gate, no Custom, no {word}; L2 the desk three + SOMETHING ELSE + NEXT TO EARN + HOW IT WORKS, none of the old widgets; L3 a "
+     "built lot's rank and NEXT; L4 TAKE THE DOG, LEAVE A BATTERY; L5 LET THEM IN; L6 the burned lot and where they sleep drawn. About 4 minutes", True),
     ('EVERY BOSS HIS OWN MOUTH', ['node', 'gates/every_boss_his_own_mouth_gate.js'],
      "BOSSES EIGHT gate, 12/12, VAMILY rule 623 (a) and (b) (PAOLO 12/12, his screenshot of THE TAP's card saying his own POT line: 'This was for the "
      "cook. Why can't you come up with witty morbid shit for the rest of the bosses. Why am I even killing these bosses, what do I benefit, for me and "

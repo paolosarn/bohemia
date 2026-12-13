@@ -387,15 +387,19 @@ const breathOk = (log, cues) => Array.isArray(log) && log.length >= 5 && Math.ma
       y7 = await GL.state(F);
       /* G2 PLAN G (HOME BASE 7 12/4): the first desk is three and MORE; MORE the whole desk; the lot again, three again */
       const desk = () => fr.evaluate(() => ({ open: BohemiaSettlement.state.open, line: ((document.querySelector('#sbody .say') || {}).innerText || '').replace(/\s+/g, ' ').trim(),
-        rows: [...document.querySelectorAll('#sbody .act')].map(b => b.dataset.build || b.dataset.place || (b.dataset.more != null ? 'MORE' : '?')), bill: !!document.querySelector('#sbody .hdesk'), chips: !!document.querySelector('#sbody .hcan') }));
+        rows: [...document.querySelectorAll('#sbody .act')].map(b => b.dataset.build || b.dataset.place || (b.dataset.more != null ? 'MORE' : '?')), bill: !!document.querySelector('#sbody .hdesk'), chips: !!document.querySelector('#sbody .hcan'), p1: window.__HOME_PLAN1 || null }));
       const settled = async sel => { let a = null; for (let i = 0; i < 20; i++) { const b = await fr.evaluate(q => { const e = document.querySelector(q); if (!e) return null; const r = e.getBoundingClientRect(); return r.width > 2 ? [Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2)] : null; }, sel);
         if (b && a && b[0] === a[0] && b[1] === a[1]) return b; a = b; await P.waitForTimeout(150); } return a; };   /* the sheet slides up: a thumb waits for it to stop */
       const g2a = await desk(); const mo = await settled('#sbody .act.hmore'); if (mo) { await P.touchscreen.tap(sfb.x + mo[0], sfb.y + mo[1]); await P.waitForTimeout(900); }
       const g2b = await desk(); const cl2 = await settled('#close'); if (cl2) { await P.touchscreen.tap(sfb.x + cl2[0], sfb.y + cl2[1]); await P.waitForTimeout(900); }
       const w2 = await fr.evaluate(() => { const w = BohemiaSettlement.where('build'); return w ? [w.x, w.y] : null; }); if (w2) { await P.touchscreen.tap(sfb.x + w2[0], sfb.y + w2[1]); await P.waitForTimeout(1500); }
-      const g2c = await desk(), FL = DATA.flow.first_desk, three = q => !!q && q.open === 'build' && q.rows.join() === FL.show.join() + ',MORE' && q.line.indexOf(FL.line) >= 0 && !q.bill && !q.chips;
-      ok('G2 (plan G) the first desk on the lot: ' + (g2a && g2a.rows.join(' ')) + ', "' + (g2a && g2a.line) + '", no bill or chips; MORE: ' + (g2b && g2b.rows.length) + ' rows and the bill; the lot again: ' + (g2c && g2c.rows.join(' ')),
-         three(g2a) && !!g2b && g2b.rows.length >= 12 && g2b.bill && g2b.rows.indexOf('MORE') < 0 && three(g2c), JSON.stringify([g2a, g2b, g2c]));
+      /* RE-AIMED 12/13 by HOME BASE THIRTEEN (VAMILY rule 633(a), Paolo 12/12 'Frankenstein ugly shit'; gates/one_plan_at_his_place_gate.js): the first
+         desk is still the three (food, water, a wall) said plainly, with NEXT TO EARN and HOW IT WORKS under them; the whole desk behind MORE (sixteen
+         tiles, the bill, the chips) is CUT: no MORE, never twelve rows; the lot again, the same three */
+      const g2c = await desk(), FL = DATA.flow.first_desk, OP = (DATA.one_plan || {}).desk || {}, three = q => { const b = !!q && q.rows.filter(r => r !== '?' && r !== 'MORE'), ff = (q && q.p1 && q.p1.firstFit) || FL.show;   /* the plan G three that fit the plot he tapped lead, filled to three from what fits (HOME BASE THIRTEEN) */
+        return !!q && q.open === 'build' && b.length >= 1 && b.length <= 3 && b.slice(0, ff.length).join() === ff.join() && ff.every(id => FL.show.indexOf(id) >= 0) && (q.line.indexOf(OP.first || FL.line) >= 0 || q.line.indexOf(FL.line) >= 0 || /further back/.test(q.line)) && !q.bill && !q.chips; };
+      ok('G2 (plan G, one plan) the first desk on the lot: ' + (g2a && g2a.rows.join(' ')) + ', "' + (g2a && g2a.line) + '", no bill or chips, no MORE grid (' + (g2b && g2b.rows.length) + ' rows); the lot again: ' + (g2c && g2c.rows.join(' ')),
+         three(g2a) && !!g2b && g2b.rows.length <= 6 && !g2b.bill && g2b.rows.indexOf('MORE') < 0 && three(g2c), JSON.stringify([g2a, g2b, g2c]));
       bought = await fr.evaluate(() => { const b = [...document.querySelectorAll('#sbody .act[data-build]')].filter(e => !e.disabled)[0]; if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, t: b.innerText.replace(/\s+/g, ' ').slice(0, 40), id: b.dataset.build }; });
       if (bought) { await P.touchscreen.tap(sfb.x + bought.x, sfb.y + bought.y); await P.waitForTimeout(1500); }
       /* G3 PLAN G: the sheet steps aside so he sees it go up */

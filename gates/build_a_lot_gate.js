@@ -94,6 +94,9 @@ ok('B the solar panel makes WORLD\'s ruled amount, read not typed',
 /* ---- C ---- */
 const bad = LB.CATALOG.filter(e => {
   if (e.id === 'wall') return !!e.makes || !!e.houses;
+  /* HOME BASE THIRTEEN 12/13 (VAMILY rule 633(b), newer than 7/26): two of his place's builds make a THING, not a currency: the kennel a dog
+     (the towns' own dog item, into the bag) and the memorial wall the men's nerve (their mood each morning); each says so in its row */
+  if (e.id === 'kennel' || e.id === 'memorial') return !!e.makes || !!e.houses || !e.says;
   const m = LB.makesOf(e.id), n = m ? Object.keys(m).length : 0;
   return !((e.houses && n === 0) || (!e.houses && n === 1));
 }).map(e => e.id);

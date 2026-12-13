@@ -213,7 +213,13 @@ const L1 = (o) => !!o && !o.vb && !o.band && !o.text && !o.api;
     const key = await F.evaluate(() => { const t = (BohemiaHomeMap.rec().things || []).filter(x => x.id === 'prize:cook' && x.lot != null && x.lot >= 0)[0]; return t ? 'h' + t.lot : null; });
     if (key) { const w = await fr.evaluate(k => { const x = BohemiaSettlement.where(k); return x ? { x: x.x, y: x.y } : null; }, key);
       if (w) { const fb = await (await fr.frameElement()).boundingBox(); await P.touchscreen.tap(fb.x + w.x, fb.y + w.y); await P.waitForTimeout(1500); sheet = await fr.evaluate(() => window.__HOME_THING || null); await shot('l6_the_pots_sheet');
-        const bm = await fr.evaluate(() => { const e = document.querySelector('#sbody [data-home="more"]'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+        /* RE-AIMED 12/13 by HOME BASE THIRTEEN (VAMILY rule 633(a), one plan): BUILD MORE is cut from a built lot; the line FROM THE BOSSES is said
+           on HOW IT WORKS, one tap off the desk an empty lot opens */
+        const cl = await fr.evaluate(() => { const e = document.getElementById('close'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+        if (cl) { await P.touchscreen.tap(fb.x + cl.x, fb.y + cl.y); await P.waitForTimeout(900); }
+        const el = await fr.evaluate(() => { const f = window.__HOME_FEED || {}; const n = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter(x => !(f.slots || {})[x] && window.__HOME_PLOT_AT && window.__HOME_PLOT_AT(x))[0]; const q = n ? window.__HOME_PLOT_AT(n) : null; return q ? { x: q.x, y: q.y } : null; });
+        if (el) { await P.touchscreen.tap(fb.x + el.x, fb.y + el.y); await P.waitForTimeout(1500); }
+        const bm = await fr.evaluate(() => { const e = document.querySelector('#sbody [data-home="how"]'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
         if (bm) { await P.touchscreen.tap(fb.x + bm.x, fb.y + bm.y); await P.waitForTimeout(1500); desk = await fr.evaluate(() => window.__HOME_BOSS_LINE || null); await shot('l6_the_desk'); } } }
   }
   const potLine = DATA.bosses[0].verb.home.line;

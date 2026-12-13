@@ -95,6 +95,7 @@ html.boh-phone-on body:has(#sbody) #bmcorner{display:none!important}
 .acts.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:4px}.acts.two .act{min-width:0;min-height:44px;padding:2px 7px;font-size:12px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
 .acts.two .act em{font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis}.acts.two .act em.hcost{overflow:visible;margin:0;padding:0}.acts.two .act:has(em.hcost){line-height:1.05;padding-top:1px;padding-bottom:1px}.acts.two .act em.hcost span{display:block;line-height:1.02;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}   /* HOME BASE 11/11: measured sideways, a long line held its column wide and pushed the fourth column off the glass; it ends in ... inside its own column now */
 .hdesk{display:flex;gap:6px;align-items:stretch;margin-top:1px;font-size:11px;letter-spacing:.5px}.hboss{position:relative;z-index:1;margin-top:3px;font-size:10px;letter-spacing:.4px;line-height:1.3;color:#e2b45a;background:rgba(10,8,6,.62);padding:3px 6px;border-radius:5px;text-shadow:0 1px 0 #000}.hdesk>div{flex:1;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:5px;padding:4px 6px;line-height:1.3}
+html body #sheet #sbody .acts.hplan1 .act.hearn{grid-column:1/-1;min-height:44px!important;box-shadow:inset 0 0 0 300px rgba(24,19,14,.45)!important;color:#c8b894!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important}html body #sheet #sbody .acts.hplan1 .act.hearn em{color:#a89a7c!important}   /* HOME BASE THIRTEEN: the next thing to earn, one quiet line */
 .acts.two.three{grid-template-columns:repeat(3,minmax(0,1fr))}.acts.two.three .act{padding-left:4px;padding-right:3px;font-size:11px;letter-spacing:0}.acts.two.three .act em{font-size:9px;letter-spacing:0}.acts.two.three .act em.hcost span{letter-spacing:0}.acts.two.three .act>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:10px!important;letter-spacing:.5px!important}
 html body #sheet #sbody .act.hlock{box-shadow:inset 0 0 0 300px rgba(24,19,14,.7)!important;color:#b0a38c!important}html body #sheet #sbody .act.hlock span,html body #sheet #sbody .act.hlock em.hcost span{color:#a09480!important}html body #sheet #sbody .act.hlock em.hcost span:first-child{color:#ffc95a!important;font-weight:700}.hearned{font-size:11px;letter-spacing:1px;color:#e2b052;margin:2px 0 4px}   /* rule 497: a building not earned yet, its receipt darkened from inside (an inset shadow paints over the paper, under the words), its way in bright gold so it reads; the count of what is open (HOME BASE 6) */
 html body #sheet #sbody .act.hmore{box-shadow:inset 0 0 0 300px rgba(24,19,14,.55)!important;color:#ffc95a!important;align-items:center!important;justify-content:center!important}html body #sheet #sbody .act.hmore>span{color:#ffc95a!important;letter-spacing:2px;font-size:14px}html body #sheet #sbody .act.hmore em{color:#e8dec8!important}   /* plan G (HOME BASE 7): MORE reads as the way to the rest, not one more build */
@@ -2558,6 +2559,7 @@ function buildSheet(body, acts, line){
   /* __HOME_BASE__ (HOME BASE 11/8, rule 437(b)): his outfit's camp is not his PLACE until he plants it; then BUILD is the mayor's desk */
   if(S.home && !S.home.planted){ body.appendChild(speak('build', 'This is just a camp. Find open ground with water and a road, and tap PLANT on your phone. Then we can build.'));
     body.appendChild(acts); return show(); }
+  if(S.home && S.home.planted && S.home.plan1) return homePlanDesk(body, acts, line);   /* HOME BASE THIRTEEN (rule 633(a)): one screen, one plan */
   if(S.home && S.home.planted) acts.className = 'acts two' + (S.home.placeRows ? ' three' : '');   /* __HIS_OWN_BUILDINGS__: eleven to build, three across upright, six on its side: the desk keeps its height */
   var free = buildFreeLot(), list = LB.list(b.site, S.purse, hold);
   /* PLAN G, THE FIRST DESK SHORT (HOME BASE 7 12/4; the stranger's walk, moment 10: 'a lot to read for a first build; nothing says which
@@ -2618,13 +2620,198 @@ window.addEventListener('message', function(e){ var d = e.data || {}; if(d.type 
   try{ homeDoors(); }catch(e){}   /* rule 445: every thing of his a door on this screen */
   if(S.open === 'build') openB('build'); });
 /* HOW IT WORKS (HOME BASE TWELVE 12/13, rule 632(c)): the walk round again, said by the same one of his people, never a popup; BACK is the desk */
-function homeHowSheet(){
+function homeHowSheet(pg){
   S.open = 'hhow'; var body = document.getElementById('sbody'); if(!body) return; body.textContent = '';
-  var L = homeTourLines(); body.appendChild(homeSpeak(L.join(' ')));
-  var acts = document.createElement('div'); acts.className = 'acts';
-  acts.appendChild(act('BACK', 'the plan', function(){ openB('build'); }));
-  body.appendChild(acts); window.__HOME_HOW = { lines: L, at: Date.now() }; show();
+  var L = homeTourLines(), more = []; try{ more = homeHowLines(); }catch(e){}   /* HOME BASE THIRTEEN (rule 633(a)): who lives here, the food, the keep, said by the same mouth */
+  /* a few short lines a page, NEXT for the rest (the walk round's own way), so no word is ever cut on a phone held either way (row 607) */
+  var all = L.concat(more), pages = [], cur = ''; all.forEach(function(l){ if(cur && (cur + ' ' + l).length > 110){ pages.push(cur); cur = l; } else cur = cur ? cur + ' ' + l : l; }); if(cur) pages.push(cur);
+  pg = Math.max(0, Math.min(pages.length - 1, pg | 0));
+  body.appendChild(homeSpeak(pages[pg] || ''));
+  try{ var bl = homeBossLine(S.home.bosses); if(bl){ var bd = document.createElement('div'); bd.className = 'hboss'; bd.setAttribute('data-draft', 'true'); bd.textContent = bl; body.appendChild(bd); window.__HOME_BOSS_LINE = bl; } }catch(e){}   /* BOSSES SEVEN (rule 568(b)): what the beaten bosses do here, on HOW IT WORKS since the desk is one plan (633(a)) */
+  var acts = document.createElement('div'); acts.className = 'acts two'; var H1 = (S.home && S.home.plan1 && S.home.plan1.words && S.home.plan1.words.how) || {};
+  if(pg < pages.length - 1){ var nx = act('NEXT', (pages.length - pg - 1) + ' MORE', function(){ homeHowSheet(pg + 1); }); nx.dataset.home = 'hownext'; acts.appendChild(nx); }
+  var bk = act('BACK', 'the plan', function(){ openB('build'); }); bk.dataset.home = 'back'; acts.appendChild(bk);
+  var nm = act(H1.name || 'NAME IT', H1.name_sub || "your place's own name", function(){ homeNameIt(acts, nm); }); nm.dataset.home = 'name'; acts.appendChild(nm);   /* rule 347(c): its name is his */
+  body.appendChild(acts); window.__HOME_HOW = { lines: all, pages: pages.length, page: pg, at: Date.now() }; show();
 }
+/* ==== __ONE_PLAN_AT_HIS_PLACE__ (HOME BASE THIRTEEN 12/13, VAMILY rule 633; Paolo 12/12: 'It's like disconfigured. It's like some
+   Frankenstein ugly shit'; the build record records/BOHEMIA_HOME_BASE_THIRTEEN_ONE_PLAN_BUILT_12_13_26.md). MEASURED before (records/target/
+   home_base_thirteen/before_*): an empty lot's desk was TWELVE's three, but behind MORE the old sixteen tiles with eleven greyed, a chip row,
+   a night box, a who-lives-here box and NAME IT; a built lot said BUILD MORE and its rank row read 'MAKE IT {WHAT} · {N} BATTERIES' (two
+   functions shared the name homeFill). NOW ONE PLAN: an empty lot = one of his people, THREE builds that fix the pains he has now (each its
+   price and the pain it fixes), SOMETHING ELSE (the next three he can build, in the same order), ONE line of the next thing he can EARN
+   and how (a tap pins where), HOW IT WORKS (the walk round, who lives here, the food, the keep, NAME IT). A built lot = its rank and what
+   it does now in a mouth, its NEXT (or GOING UP, or AS BIG AS IT GETS), its own use (TAKE THE DOG, LEAVE A BATTERY, train, press, the
+   shed, the cool place), CLEAR. A raid's burned lot = REBUILD. Where his people sleep stands on the last free back lot and gets better
+   as the place grows. Somebody at his gate: LET THEM IN or TURN THEM AWAY. Words draft:true (records/target/bb/home_base.json one_plan). */
+function homeP1(){ return (S.home && S.home.plan1) || {}; }
+function homeRankCase(t){ return String(t).replace(/, rank ([ivx]+)$/, function(m, r){ return ', rank ' + r.toUpperCase(); }); }   /* 'Kennel, rank I', never 'rank i' */
+/* ONE CAMERA, AND THE PLOTS ON THE LAND (11/28) inside the one plan: the desk opened on a plot offers what can stand on THAT plot (a front
+   plot holds what is low enough not to hide the plots behind); what needs a plot further back is offered on one */
+function homeFitsHere(id){ if(!HF.on || !HF.M) return true; var pid = HF_PIECE.build[id] || HF_PIECE.place[id]; if(!pid || !HF.M.pieces[pid]) return true;
+  try{ if(homeFeedRowFull(pid)) return false; return S.homeLot == null || homeFeedPidFits(pid, S.homeLot); }catch(e){ return true; } }
+function homeOPW(){ return homeP1().words || {}; }
+function homeTitleCase(n){ return String(n || '').toLowerCase().replace(/(^|\s|-)\S/g, function(c){ return c.toUpperCase(); }); }
+function homeW(t, v){ return String(t || '').replace(/\{(\w+)\}/g, function(m, k){ return v && v[k] != null ? String(v[k]) : m; }); }
+function homePlanDesk(body, acts, line){
+  var P1 = homeP1(), W = homeOPW().desk || {}, LB = window.BohemiaLotBuild, b = buildState(), hold = buildHold(), free = buildFreeLot();
+  acts.className = 'acts two hfirst hplan1'; S.homePage = S.homePage | 0;
+  /* the order: before his first build plan G's three (food, water, a wall) first, where they fit this plot; then every open build in the
+     order of his pains that fits this plot; three a page, SOMETHING ELSE for the next three */
+  var picks = (S.home.painPicks || []).slice(), first = !!P1.first, ids;
+  var fit = picks.filter(function(x){ return homeFitsHere(x.id); }).map(function(x){ return x.id; }), f3 = first ? (S.home.firstDesk || []).filter(homeFitsHere) : [];
+  var order = f3.concat(fit.filter(function(id){ return f3.indexOf(id) < 0; }));
+  var pages = Math.max(1, Math.ceil(order.length / 3)); if(S.homePage >= pages) S.homePage = 0; ids = order.slice(S.homePage * 3, S.homePage * 3 + 3);
+  var none = free && !ids.length;   /* nothing he needs fits this plot: say where it goes */
+  body.appendChild(speak('build', line || (!free ? (W.full || homeNoRoom()) : none ? (W.back || 'What we need goes further back. Tap a plot behind this one.') : first ? (W.first || 'Start with food, water and a wall.') : (W.line || 'What goes here, boss? These help most right now.'))));
+  var list = LB && b.site ? LB.list(b.site, S.purse, hold) : [], byId = {}; list.forEach(function(e){ byId[e.id] = e; });
+  if(free) ids.forEach(function(id){ var t = homeDeskTile(id, byId[id], picks.filter(function(x){ return x.id === id; })[0] || null); if(t) acts.appendChild(t); });
+  var rest = Math.max(0, order.length - 3);
+  if(free && rest > 0){ var el = act(W.else || 'SOMETHING ELSE', homeW(W.else_sub || '{n} MORE WE CAN BUILD', { n: rest }), function(){ S.homePage = (S.homePage | 0) + 1; openB('build'); }); el.dataset.rest = String(rest); el.dataset.home = 'else'; el.setAttribute('aria-label', 'something else: ' + rest + ' more we can build'); acts.appendChild(el); }
+  var en = P1.earn; if(en && en.id){ var enm = homeBuildName(en.id), er = act((W.earn || 'NEXT TO EARN') + ': ' + enm, en.short || '', function(){ homeEarnSheet(en.id); });
+    er.classList.add('hearn'); er.dataset.earn = en.id; er.setAttribute('aria-label', 'next to earn: ' + enm + ', ' + (en.short || '')); acts.appendChild(er); }
+  var hw = act(W.how || homeYours().how || 'HOW IT WORKS', W.how_sub || 'said by your people', function(){ homeHowSheet(); }); hw.classList.add('hhow'); hw.dataset.home = 'how'; acts.appendChild(hw);
+  body.appendChild(acts);
+  window.__HOME_PLAN1 = { first: first, page: S.homePage | 0, shown: ids.slice(), rest: rest, firstFit: f3.slice(), lot: S.homeLot == null ? null : +S.homeLot, earn: en ? en.id : null, free: !!free, at: Date.now() };
+  return show();
+}
+function homeBuildName(id){ var LB = window.BohemiaLotBuild, m = LB && LB.markerOf ? LB.markerOf(id) : null; if(m && m.name) return m.name; var R = S.home && S.home.placeRows; return (R && R[id] && R[id].name) || String(id).toUpperCase(); }
+function homeDeskTile(id, e, pick){
+  var hrow = S.home.builds && S.home.builds[id] && typeof S.home.builds[id] === 'object' && 'cost' in S.home.builds[id] ? S.home.builds[id] : null, prow = !hrow && S.home.placeRows ? S.home.placeRows[id] : null;
+  if(!hrow && !prow) return null; var name = e ? e.name : homeBuildName(id), cost = (hrow || prow).cost || {}, poor = bats() < 1, sp0 = homeSupplies(), short = null;
+  for(var ck in cost) if((sp0[ck] | 0) < (cost[ck] | 0)){ short = short || {}; short[ck] = cost[ck]; }   /* the company's supplies as they are now (the save), never the open message's copy */
+  var fix = pick && pick.fix ? String(pick.fix).toUpperCase() : hrow ? (hrow.gives ? '+' + homeGoodsWords(hrow.gives) + '/DAY' : String(hrow.line || '').toUpperCase()) : String(prow.line || '').toUpperCase();
+  var b = act(name, '', function(){ homeDeskBuy(id, !!prow, name); }, !!short || poor);
+  var em = b.querySelector('em') || (function(){ var x = document.createElement('em'); b.appendChild(x); return x; })(); em.textContent = ''; em.className = 'hcost';
+  ['1 BATTERY' + (Object.keys(cost).length ? ' ' + homeGoodsWords(cost) : ''), fix].forEach(function(t){ var sp = document.createElement('span'); sp.textContent = t; em.appendChild(sp); });
+  if(prow) b.dataset.place = id; else b.dataset.build = id; if(pick) b.dataset.pain = pick.pain; if(short) b.dataset.short = Object.keys(short).join(',');
+  b.setAttribute('aria-label', name.toLowerCase() + ': ' + fix.toLowerCase() + ', 1 battery' + (Object.keys(cost).length ? ' and ' + homeGoodsWords(cost).toLowerCase() : ''));
+  return b;
+}
+function homeDeskBuy(id, place, name){
+  var HM = homeMap(), LB = window.BohemiaLotBuild, b = buildState(), hold = buildHold();
+  if(bats() < 1) return openB('build', BUILD_NO.CANNOT_AFFORD);
+  if(place){ if(!HM) return; var r0 = HM.placeBuild(id); if(!r0 || !r0.ok) return openB('build', r0 && r0.locked ? r0.how : r0 && r0.why === 'SHORT' ? homeNeedLine(r0.need) + '.' : homeNoRoom());
+    P.debit(S.purse, 'electricity', 1, 'build:' + id, S.place.name, buildDay()); post('homePlace', { id: id, day: buildDay() }); shelf(); homeRefresh();   /* the post carries the purse's count to the map (loopSettleBats) */
+    try{ var pl0 = (S.home.places || []).filter(function(p){ return p.id === id; })[0]; if(pl0) homeLandOn('h' + pl0.lot, id); }catch(er){}
+  } else {
+    var lot = buildFreeLot(); if(!lot) return openB('build', homeNoRoom());
+    var hrow = S.home.builds[id], pg = HM ? HM.payGoods(id) : { ok: false };
+    if(!pg.ok) return openB('build', pg.locked ? pg.how : 'Not enough ' + Object.keys(pg.need || {}).join(' or ') + ' for that. ' + homeNeedLine(pg.need) + '.');
+    for(var gk in (hrow.cost || {})) S.home.supplies[gk] = (S.home.supplies[gk] | 0) - (hrow.cost[gk] | 0);
+    var r = LB.start(b.site, S.purse, lot, id, buildDay(), hold); if(!r.ok) return openB('build', BUILD_NO[r.why] || "It won't go up.");
+    buildSave(); post('build', {id:id, lot:lot, day:buildDay()}); shelf(); try{ homeLandOn('h' + lot.x, id); }catch(er){}
+  }
+  S.homePage = 0; window.__HOME_BOUGHT = { id: id, place: !!place, at: Date.now() };
+  heard('The ' + String(name).toLowerCase() + ' goes up. It stands tomorrow.');
+  if(HF.on){ hide(); return; } openB('build', 'We build it tonight, and it stands tomorrow.');
+}
+/* WHAT WE CAN STILL EARN (rule 497(c) inside rule 633(a)): the desk shows ONE next thing to earn; a tap opens the rest, each greyed with its
+   own short words; a tap on one has his own say how (and where: homeLockSay pins it on his map). The progress, N OF M OPEN, is here. */
+function homeEarnSheet(first, said){
+  S.open = 'hearn'; var body = document.getElementById('sbody'); if(!body) return; body.textContent = ''; var L = S.home.locks || {};
+  var ids = Object.keys(L).filter(function(k){ return L[k] && !L[k].open; }); if(first && ids.indexOf(first) > 0){ ids.splice(ids.indexOf(first), 1); ids.unshift(first); }
+  body.appendChild(speak('build', said || (first && L[first] ? homeLockSay(first, L[first]) : 'Here is what we can still earn.')));
+  var acts = document.createElement('div'); acts.className = 'acts two three'; var t0 = performance.now();
+  ids.forEach(function(id){ var lk = L[id], b = act(homeBuildName(id), '', function(){ if(performance.now() - t0 < 450) return; homeEarnSheet(id, homeLockSay(id, lk)); });
+    var em = b.querySelector('em') || (function(){ var x = document.createElement('em'); b.appendChild(x); return x; })(); em.textContent = ''; em.className = 'hcost'; var sp = document.createElement('span'); sp.textContent = lk.short || ''; em.appendChild(sp);
+    b.classList.add('hlock'); b.dataset.locked = '1'; if(S.home.builds && S.home.builds[id] && 'cost' in S.home.builds[id]) b.dataset.build = id; else b.dataset.place = id; acts.appendChild(b); });
+  var bk = act('BACK', 'the plan', function(){ openB('build'); }); bk.dataset.home = 'back'; acts.appendChild(bk);
+  body.appendChild(acts); try{ var hn = homeEarned(); if(hn) body.appendChild(hn); }catch(e){}
+  window.__HOME_EARN = { ids: ids, first: first || null, at: Date.now() }; show(); }
+/* a built lot with no ranks still says where it stands: RANK I, AS BIG AS IT GETS (rule 633(a): its rank and its NEXT) */
+function homeTopRow(acts, id){ var L1 = homeOPW().lot || {}, nm = homeBuildName(id); var b = act(nm + '  ·  I', L1.top || 'AS BIG AS IT GETS', function(){}, true); b.classList.add('hrank'); b.dataset.rank = 'top'; b.dataset.rankId = id; acts.appendChild(b); return b; }
+/* the kennel and the wall of names speak for themselves (rule 633(b)) */
+function homeOwnLine(id){ var P1 = homeP1(), W = homeOPW();
+  if(id === 'kennel'){ var K = W.kennel || {}, ke = P1.kennel || { ready: 0, next: 6 }; return (K.says || '') + ' ' + (ke.ready > 1 ? homeW(K.ready_n, { n: ke.ready }) : ke.ready === 1 ? (K.ready_one || '') : homeW(K.ready_0, { d: Math.max(1, ke.next | 0) })); }
+  if(id === 'memorial'){ var M = W.memorial || {}, dd = (P1.dead || []).map(homeTitleCase); if(!dd.length) return M.none || ''; var nm = dd.length > 6 ? dd.slice(0, 6).join(', ') + ' and ' + (dd.length - 6) + ' more' : dd.length > 1 ? dd.slice(0, -1).join(', ') + ' and ' + dd[dd.length - 1] : dd[0];
+    return homeW(M.says, { names: nm }); }
+  return null; }
+function homeOwnRows(acts, t, k, guard){ var P1 = homeP1(), W = homeOPW(), HM = homeMap();
+  if(t.id === 'kennel'){ var K = W.kennel || {}, ke = P1.kennel || { ready: 0, next: 6 }; bagLoad(); var full = (S.stash || []).length >= BAG_SLOTS, none = !(ke.ready > 0);
+    var b = act(none ? (K.none || 'NO DOG READY') : full ? (K.full || 'THE BAG IS FULL') : (K.take || 'TAKE THE DOG'), none ? homeW(K.none_sub, { d: Math.max(1, ke.next | 0) }) : homeW(K.take_sub, { n: ke.ready }), guard(function(){
+      var r = HM && HM.kennelTake ? HM.kennelTake() : null; if(!r || !r.ok) return; bagLoad(); if((S.stash || []).length >= BAG_SLOTS) return;
+      S.stash.push(r.item); bagSave(); try{ shelf(); }catch(e){} homeRefresh(); try{ sfx('pickup', view.night ? NIGHT_TRIM : null); }catch(e){}
+      window.__HOME_DOG_TAKEN = { id: r.item.id, at: Date.now() }; S.homeOwnSay = K.took || ''; homeThingSheet(k); }), none || full);
+    b.dataset.kennel = 'take'; acts.appendChild(b); }
+  if(t.id === 'memorial'){ var M = W.memorial || {}, dd = P1.dead || [], done = !!P1.memLeft;
+    var m = act(done ? (M.done || 'ALREADY LEFT ONE TODAY') : (M.leave || 'LEAVE A BATTERY'), done ? '' : (M.leave_sub || '1 BATTERY'), guard(function(){
+      if(bats() < 1) return; var r = HM && HM.memorialLeave ? HM.memorialLeave() : null; if(!r || !r.ok) return;
+      P.debit(S.purse, 'electricity', 1, 'a light for ' + String(r.name).toLowerCase(), S.place.name, buildDay()); shelf(); homeRefresh(); HF.dirty = true;
+      window.__HOME_LIGHT_LEFT = { name: r.name, at: Date.now() }; S.homeOwnSay = homeW(M.left, { name: homeTitleCase(r.name) }); homeThingSheet(k); }), done || !dd.length || bats() < 1);
+    m.dataset.memorial = 'leave'; acts.appendChild(m); }
+}
+/* (e) a burned lot: what it was, black; REBUILD for its price, through the same lot book */
+function homeBurnedSheet(k, t){
+  var body = document.getElementById('sbody'); body.textContent = ''; var L1 = homeOPW().lot || {}, hrow = S.home.builds && S.home.builds[t.id], cost = '1 BATTERY' + (hrow && hrow.cost ? ' ' + homeGoodsWords(hrow.cost) : '');
+  body.appendChild(speak('build', homeTitleCase(t.name) + '. ' + (L1.burned || 'They burned it. We can put it back.')));
+  var acts = document.createElement('div'); acts.className = 'acts'; var t0 = performance.now(), short = hrow ? homeShort(hrow) : null;
+  var rb = act(L1.rebuild || 'REBUILD', homeW(L1.rebuild_sub || '{cost}', { cost: cost }), function(){ if(performance.now() - t0 < 450) return;
+    var LB = window.BohemiaLotBuild, b = buildState(), hold = buildHold(), HM = homeMap(); if(bats() < 1) return openB(k);
+    var pg = HM ? HM.payGoods(t.id) : { ok: false }; if(!pg.ok) return homeBurnedSheet(k, t);
+    for(var gk in ((hrow && hrow.cost) || {})) S.home.supplies[gk] = (S.home.supplies[gk] | 0) - (hrow.cost[gk] | 0);
+    var r = LB.start(b.site, S.purse, { x: t.lot, y: 0 }, t.id, buildDay(), hold); if(!r.ok) return homeBurnedSheet(k, t);
+    buildSave(); post('build', { id: t.id, lot: { x: t.lot, y: 0 }, day: buildDay() }); try{ HM.rebuilt(t.lotKey); }catch(e){} shelf(); homeRefresh(); HF.dirty = true;
+    window.__HOME_REBUILT = { id: t.id, lot: t.lot, at: Date.now() }; heard('The ' + String(t.name).toLowerCase() + ' goes back up. It stands tomorrow.'); hide(); }, !!short || bats() < 1);
+  rb.dataset.home = 'rebuild'; acts.appendChild(rb); body.appendChild(acts);
+  window.__HOME_THING = { key: k, name: t.name, kind: 'burned', id: t.id }; show();
+}
+/* (f) where his people sleep: tents, shacks, the house taken back, the house lit (the engine's tierOf, the map's homeTier) */
+function homeDwell(){ var P1 = homeP1(), T = (homeOPW().tiers || {}); if(!S.home || !S.home.planted || P1.tier == null) return null;
+  var pid = (T.pieces || ['tents', 'shacks', 'reclaimed', 'reclaimed'])[P1.tier | 0]; if(!pid || !HF.M || !HF.M.pieces[pid]) return null;
+  return { key: 'dwell', kind: 'dwell', id: 'dwell', pid: pid, tier: P1.tier | 0, done: true, name: (T.names || [])[P1.tier | 0] || 'WHERE WE SLEEP' }; }
+function homeDwellSheet(){ var P1 = homeP1(), T = homeOPW().tiers || {}, t = P1.tier | 0, need = t === 0 ? (T.shacks | 0 || 3) : t === 1 ? (T.reclaimed | 0 || 6) : 0;
+  var n = ((S.home.residents || []).length) + (typeof shopCrew === 'function' ? shopCrew().length : 0), k = Math.max(1, need - (S.home.standing | 0));
+  S.open = 'dwell'; var body = document.getElementById('sbody'); body.textContent = '';
+  body.appendChild(speak('build', homeW((T.says || [])[t] || '', { n: Math.max(1, n), k: k })));
+  var acts = document.createElement('div'); acts.className = 'acts'; var t0 = performance.now(), lot = null; for(var q in HF.slots) if(HF.slots[q].kind === 'dwell') lot = +q;
+  var bh = act('BUILD HERE', 'WE SLEEP SOMEWHERE ELSE', function(){ if(performance.now() - t0 < 450) return; S.homeLot = lot; S.homePick = null; S.homePage = 0; openB('build'); }); bh.dataset.home = 'here'; acts.appendChild(bh);   /* every plot is his to build on: the tents move to the next free one */
+  body.appendChild(acts); window.__HOME_THING = { key: 'dwell', kind: 'dwell', tier: t, lot: lot, name: (T.names || [])[t] || '' }; show(); }
+/* a burned build on his night camera: its own picture gone to char and ash, a few embers (analog horror: one wrong thing, held still) */
+var HFC = (typeof WeakMap !== 'undefined') ? new WeakMap() : null;
+function hfCharred(im){ var c0 = HFC && HFC.get(im); if(c0) return c0; var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height; if(!w || !h) return im;
+  var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'); x.drawImage(im, 0, 0); var D = x.getImageData(0, 0, w, h), d = D.data, sd = 7;
+  for(var i = 0; i < d.length; i += 4){ if(!d[i + 3]) continue; var l = (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) * .22; sd = (sd * 1103515245 + 12345) & 2147483647;
+    var y = (i / 4 / w) | 0, ember = (sd % 1000) < 6 && y > h * .55; d[i] = ember ? 150 : l + 4; d[i + 1] = ember ? 70 : l + 2; d[i + 2] = ember ? 30 : l; d[i + 3] = (sd % 7 === 0 && y < h * .5) ? 0 : d[i + 3]; }
+  x.putImageData(D, 0, 0); if(HFC) HFC.set(im, c); return c; }
+/* (d) somebody at his gate: their face, their own words, LET THEM IN or TURN THEM AWAY; what happens is said by his own after */
+function homeGateTalk(p, said){
+  S.open = 'person'; S.person = p; var G = homeOPW().strangers || {}, HM = homeMap(), body = document.getElementById('sbody'); body.textContent = '';
+  if(said){ body.appendChild(homeSpeak(said)); window.__HOME_GATE_SAID = said; show(); return; }
+  var line = p.says || '';
+  var w = document.createElement('div'); w.className = 'who'; w.appendChild(mouth(face(null, 'home-gate:' + p.name, p.look), line));
+  var sy = document.createElement('div'); sy.className = 'say'; var nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = String(p.name) + '  ·  AT THE GATE'; sy.appendChild(nm);
+  var pp = document.createElement('p'); pp.textContent = line; sy.appendChild(pp); w.appendChild(sy); body.appendChild(w);
+  var acts = document.createElement('div'); acts.className = 'acts two'; var t0 = performance.now(), m = ((homeOPW().mouths || {}).per_mouth) || 1;
+  [[G.let || 'LET THEM IN', homeW(G.let_sub || 'ONE MORE MOUTH', { m: m }), true], [G.turn || 'TURN THEM AWAY', G.turn_sub || 'THEY GO ON', false]].forEach(function(c){
+    var b = act(c[0], c[1], function(){ if(performance.now() - t0 < 450) return; var r = HM && HM.gateAnswer ? HM.gateAnswer(c[2]) : null; if(!r || !r.ok) return;
+      homeRefresh(); VAR.folk = (VAR.folk || []).filter(function(q){ return !q.stranger; }); HF.dirty = true;
+      window.__HOME_GATE_ANSWER = { name: r.name, in: c[2], at: Date.now() }; homeGateTalk(p, homeW(c[2] ? G.in : G.away, { name: homeTitleCase(r.name) })); });
+    b.dataset.gate = c[2] ? 'in' : 'away'; acts.appendChild(b); });
+  body.appendChild(acts); window.__HOME_GATE_UP = { name: p.name, line: line }; show();
+}
+/* HOW IT WORKS's own lines: who lives here, the food a day and how long it lasts, the keep */
+function homeHowLines(){ var P1 = homeP1(), H1 = homeOPW().how || {}, out = [], rs = S.home.residents || [];
+  if(rs.length){ var nm = rs.slice(0, 4).map(function(r){ return homeTitleCase(r.called || r.name); }); out.push(homeW(H1.lives, { n: rs.length, who: nm.join(', ') + (rs.length > 4 ? '...' : '') })); } else if(H1.nobody) out.push(H1.nobody);
+  var m = rs.length * (((homeOPW().mouths || {}).per_mouth) || 1), f = P1.food | 0; if(m > 0) out.push(homeW(H1.food, { m: m, f: f, d: Math.floor(f / Math.max(1, m)) }));
+  if((P1.hungry | 0) > 0 && H1.hungry) out.push(H1.hungry);
+  var B = S.home.bill || {}; if((B.due | 0) > 0 && H1.bill) out.push(homeW(H1.bill, { b: moneyWord(B.due | 0) }));
+  try{ var cw = homeCanWords(); if(cw) out.push(cw); }catch(e){}   /* rule 445(b): what his place can do, said instead of the old chip row */
+  try{ var L = S.home.locks || {}, shut = Object.keys(L).filter(function(k){ return L[k] && !L[k].open; }); if(shut.length) out.push('We can still earn ' + shut.length + ' more. NEXT TO EARN says how.'); }catch(e){}
+  return out; }
+/* rule 445(b) WHAT YOU BUILD OPENS A DOOR, said (the chip row YOUR PLACE CAN is cut from the desk, rule 633(a)): what his place can do now,
+   and what opens the rest; window.__HOME_CAN keeps the old reading for the checkers */
+function homeCanWords(){ var H = S.home; if(!H || !H.opens) return null; var on = [], off = [], out = [];
+  Object.keys(H.opens).forEach(function(k){ var o = H.opens[k]; if(k.charAt(0) === '_' || !o || !o.can) return; var up = homeStands(o.by); (up ? on : off).push({ can: o.can, by: homeBuildName(o.by) }); out.push(o.can + (up ? '' : ' (shut)')); });
+  var R = H.placeRows || {}; Object.keys(R).forEach(function(id){ var o = R[id]; if(id.charAt(0) === '_' || id === 'words' || !o || !o.can) return; var up = (H.places || []).some(function(p){ return p.id === id && p.done; }); (up ? on : off).push({ can: o.can, by: o.name || id }); out.push(o.can + (up ? '' : ' (shut)')); });
+  window.__HOME_CAN = out; if(!on.length && !off.length) return null;
+  return (on.length ? 'Here we can ' + on.map(function(x){ return x.can; }).join(', ') + '.' : 'We can\'t do much here yet.') + (off.length ? ' ' + off.slice(0, 3).map(function(x){ return 'A ' + String(x.by).toLowerCase() + ' and we can ' + x.can; }).join('. ') + '.' : ''); }
+function homeNameIt(acts, btn){ var H = S.home, w = document.createElement('div'); w.className = 'hname'; var i = document.createElement('input'); i.maxLength = 22; i.value = H.own || ''; i.placeholder = H.company || ''; i.setAttribute('aria-label', 'your place\'s name');
+  var ok = document.createElement('button'); ok.type = 'button'; ok.textContent = 'OK'; ok.className = 'act'; ok.style.minHeight = '44px';
+  var go = function(){ post('home_rename', {name: i.value}); try{ window.parent.postMessage({type:'BOHEMIA_HOME_RENAME', name: i.value}, '*'); }catch(e){} };
+  ok.addEventListener('click', go); i.addEventListener('keydown', function(ev){ if(ev.key === 'Enter') go(); });
+  w.appendChild(i); w.appendChild(ok); acts.parentNode.insertBefore(w, acts.nextSibling); i.focus(); }
+/* ==== /__ONE_PLAN_AT_HIS_PLACE__ ==== */
 function homeDesk(body){
   try{ homeDoors(); }catch(e){}   /* a build that just went up is a door at once */
   var H = S.home, B = H.bill || {}, d = document.createElement('div'); d.className = 'hdesk';
@@ -2670,12 +2857,18 @@ function homeFolk(out, hand, R){
   window.__HOME_FOLK = rs.map(function(r){ return r.name; });
   var cl = S.home.call; if(cl){ var cx = (b[0] + b[2]) / 2, cy = Math.min(picH() - 4, b[3] + personH() * 1.6), cg = VAR.pic ? groundNear(cx, cy) : {x:cx, y:cy};   /* __THE_WEB_AT_HIS_DOOR__ (HOME BASE 9, rule 527): the man the web sent, at his gate */
     out.push({caller:true, name:cl.name, says:cl.line, look:(cl.look && B && B.has && B.has(cl.look)) ? cl.look : hand[(ORDER.length + 30) % hand.length], clip:'wait', face:'S', loop:['S'], beat:0, x:cg.x, y:cg.y, ph:0}); }
+  var sg = S.home.plan1 && S.home.plan1.gate; if(sg){ var sx = (b[0] + b[2]) / 2 + personH() * .6, sy = Math.min(picH() - 4, b[3] + personH() * 1.6), sgg = VAR.pic ? groundNear(sx, sy) : {x:sx, y:sy};   /* HOME BASE THIRTEEN (rule 633(d)): somebody at his gate, asking in */
+    out.push({caller:true, stranger:true, name:sg.name, says:sg.line, look:hand[(ORDER.length + 37 + String(sg.name).length) % hand.length], clip:'wait', face:'S', loop:['S'], beat:0, x:sgg.x, y:sgg.y, ph:0}); }
   try{ homeWorkers(out); }catch(e){}   /* __HIS_PLACE_SEEN_AS_HE_WILL_SEE_IT__: his men at his own buildings */
   try{ homeStaff(out); }catch(e){}   /* __THE_CAMP_WORKS_AT_HIS_PLACE__ (STAFF 2): his camp's people at their work, each with his cart */
 }
 /* read only, for the gate: where the man at his gate stands on the glass now (his middle), null when nobody is there (HOME BASE 9, rule 527) */
 window.__HOME_CALLER_AT = function(){ try{ var o = (HF.ppl || []).filter(function(q){ return q.p && q.p.caller; })[0]; if(!o || !HF.on || !HF.el) return null; var r = HF.el.getBoundingClientRect(), V = homeFeedV(), k = V.W / V.w;
   return { x: r.left + V.X + (o.x - V.x) * k, y: r.top + V.Y + (o.y - o.h * .45 - V.y) * k, name: o.p.name }; }catch(e){ return null; } };
+/* read only, for the gate (HOME BASE THIRTEEN, rule 633(d)): where the stranger at his gate stands on the glass now, null when nobody is asking in */
+window.__HOME_GATE_AT = function(){ try{ var o = (HF.ppl || []).filter(function(q){ return q.p && q.p.stranger; })[0]; if(!o || !HF.on || !HF.el) return null; var r = HF.el.getBoundingClientRect(), V = homeFeedV(), k = V.W / V.w;
+  return { x: r.left + V.X + (o.x - V.x) * k, y: r.top + V.Y + (o.y - o.h * .45 - V.y) * k, name: o.p.name }; }catch(e){ return null; } };
+window.__HOME_FOLK_NOW = function(){ try{ return { folk: ((VAR && VAR.folk) || []).filter(function(p){ return p.caller || p.stranger || p.resident; }).map(function(p){ return p.name + (p.stranger ? '*' : ''); }), ppl: (HF.ppl || []).map(function(o){ return o.p.name + (o.p.stranger ? '*' : ''); }), gate: S.home && S.home.plan1 && S.home.plan1.gate ? S.home.plan1.gate.name : null }; }catch(e){ return { err: String(e) }; } };
 /* read only, for the gate: where each resident stands on the glass now (his middle, where a finger lands) */
 window.__HOME_FOLK_AT = function(){ try{ var r = document.getElementById('scene').getBoundingClientRect(), H = personH() * view.s;
   return (VAR && VAR.folk || []).filter(function(p){ return p.resident; }).map(function(p){ return { name: p.name, x: r.left + view.ox + p.x * view.s, y: r.top + view.oy + p.y * view.s - H * .45 }; }); }catch(e){ return []; } };
@@ -2750,6 +2943,8 @@ function homeThingsHere(){ var out = []; if(!S.home || !S.home.planted) return o
   (S.home.things || []).forEach(function(t){ if(t.kind !== 'prize' && t.kind !== 'trophy') return; if(t.lot == null || t.lot < 0) return;
     out.push({ key: 'h' + t.lot, lot: t.lot, kind: t.kind, id: t.id, name: t.name, pic: t.pic, from: t.from, gives: t.gives, says: t.says, does: t.does || null }); });   /* id: __HIS_CAMERAS_AS_PROMISED__ finds a prize's own piece by it; does: BOSSES SEVEN, what it does here */
   (S.home.places || []).forEach(function(p){ if(p.id === 'board') return; out.push({ key: 'h' + p.lot, lot: p.lot, kind: 'place', id: p.id, name: p.name, piece: p.piece, done: p.done, day: p.day }); });   /* __HIS_OWN_BUILDINGS__; the cork board is dead (rule 466(b)) */
+  var BR = (S.home.plan1 && S.home.plan1.burned) || {}, have = {}; out.forEach(function(t){ have[t.lot] = 1; });   /* HOME BASE THIRTEEN (rule 633(e)): what a raid burned stands black on its lot until he rebuilds it */
+  for(var bk in BR){ var bl = parseInt(bk, 10) | 0; if(have[bl]) continue; out.push({ key: 'h' + bl, lot: bl, kind: 'burned', id: BR[bk].id, name: String(BR[bk].name || BR[bk].id).toUpperCase(), done: true, burned: true, lotKey: bk }); }
   return out; }
 function homeDoors(){
   if(!VAR || !VAR.boxes) return;
@@ -2762,6 +2957,7 @@ function homeDoors(){
 function homeThingSheet(k){
   var t = homeThingsHere().filter(function(x){ return x.key === k; })[0]; if(!t) return;
   if(t.kind === 'place'){ homePlaceSheet(k, t); return; }   /* __HIS_OWN_BUILDINGS__ */
+  if(t.kind === 'burned'){ homeBurnedSheet(k, t); return; }   /* HOME BASE THIRTEEN (rule 633(e)) */
   var body = document.getElementById('sbody'); body.textContent = '';
   var row = t.kind === 'build' && S.home.builds ? S.home.builds[t.id] : null, wk = S.home.workers || {}, who = wk[t.lot + ',0'];
   var gives = t.kind === 'build' ? (row && (row.gives || row.worked) ? '+' + homeGoodsWords(row.gives || {}).toLowerCase() + ' a day' + (row.worked ? (who ? ', ' + String(who) + ' works it for ' + homeGoodsWords(row.worked).toLowerCase() + ' more' : ', more when somebody works it') : '') : (row ? row.line : ''))
@@ -2771,14 +2967,18 @@ function homeThingSheet(k){
   line = line.replace(/\+1 food a day/, '+1 food and water a day');   /* rule 209: food and water are one count (the tank's line read 'food') */
   var t0 = performance.now(), cool = t.kind === 'build' && t.done && row && row.cool ? homeCoolSheet(row.cool, k, t0) : null;   /* __THE_COOL_PLACE__ (HOME BASE 9, rule 535(b)) */
   if(cool) line = S.homeCoolSay || (line + ' ' + cool.say); S.homeCoolSay = null;
+  var own = t.kind === 'build' && t.done ? homeOwnLine(t.id) : null; if(own) line = own; if(S.homeOwnSay){ line = S.homeOwnSay; S.homeOwnSay = null; }   /* HOME BASE THIRTEEN (rule 633(b)): the kennel's run, the wall of names */
   var rsay2 = S.homeRankSay; S.homeRankSay = null; try{ var HMs2 = homeHM(); if(HMs2 && HMs2.rankSeen) HMs2.rankSeen(); }catch(e){}   /* HOME BASE 10 (rule 611) */
   var rid = t.kind === 'build' && t.done && homeRank(t.id) ? t.id : null, rnm2 = rid ? homeRankName(rid) : null;
+  var rk1 = rid ? homeRank(rid) : null; if(rk1 && !rnm2) rnm2 = String(rk1.name || t.name) + ', RANK ' + (['I', 'II', 'III', 'IV'][(rk1.rank | 0 || 1) - 1] || rk1.rank);   /* HOME BASE THIRTEEN (rule 633(a)): a built lot says its rank */
   if(rid === 'roof' && homeHealMult() < 1) line += ' ' + homeFill(homeRankWords().ward || '{what}: healing here costs {p}%', {what: rnm2 || 'the roof', p: Math.round(homeHealMult() * 100)}) + '.';
-  body.appendChild(speak('build', rsay2 || ((rnm2 ? rnm2.charAt(0) + rnm2.slice(1).toLowerCase() + '. ' : '') + line)));
+  body.appendChild(speak('build', rsay2 || ((rnm2 ? homeRankCase(rnm2.charAt(0) + rnm2.slice(1).toLowerCase()) + '. ' : '') + line)));
   var acts = document.createElement('div'); acts.className = 'acts'; body.appendChild(acts);
   if(rid){ var t1 = performance.now(), g2 = function(fn){ return function(){ if(performance.now() - t1 < 450) return; fn(); }; }, re2 = function(){ homeThingSheet(k); };
     homeRankRow(acts, rid, g2, re2); if(rid === 'shed') homeStoreRows(acts, g2, re2); }   /* the next rank; the shed is the storehouse (584(c)) */
-  var bm = act('BUILD MORE', 'the plan, what goes up', function(){ if(performance.now() - t0 < 450) return; openB('build'); }); bm.dataset.home = 'more'; acts.appendChild(bm);
+  if(t.kind === 'build' && t.done){ var g3 = function(fn){ return function(){ if(performance.now() - t0 < 450) return; fn(); }; };
+    try{ homeOwnRows(acts, t, k, g3); }catch(e){}   /* HOME BASE THIRTEEN (rule 633(b)): TAKE THE DOG, LEAVE A BATTERY */
+    if(!rid) try{ homeTopRow(acts, t.id); }catch(e){} }   /* HOME BASE THIRTEEN (rule 633(a)): a built lot always says its rank and its next, even when there is none */
   if(t.kind === 'build' && HF.on){ var cl = act('CLEAR ' + (t.lot + 1), 'it comes down, nothing back', function(){ if(performance.now() - t0 < 450) return; homeClear(t.lot); hide(); try{ homeDoors(); }catch(e){} }); cl.dataset.home = 'clear'; acts.appendChild(cl); }   /* __HIS_CAMERAS_AS_PROMISED__: the desk's CLEAR, on the thing itself (the feed picks no lot) */   /* the desk is one tap from any of his things; never the tap that opened this (measured 11/10 sideways: the sheet came up under the thumb and the same tap's click pressed BUILD MORE) */
   if(cool) cool.acts.forEach(function(b){ acts.appendChild(b); });
   window.__HOME_THING = { key: k, name: t.name, kind: t.kind, line: line, cool: cool ? cool.kind : null };
@@ -2935,13 +3135,22 @@ function homeDrawKit(s, t){ var im = homeKitIm(), P = HKIT.j && HKIT.j.pieces &&
 function homeHM(){ return homeMap(); }   /* one accessor (rule 495(b)): homeMap is the map's own, this name kept for its callers */
 function homeRefresh(){ var HM = homeHM(); if(HM && HM.state){ var st = HM.state(); if(st){ S.home = st; window.__HOME_DESK = { home: S.home, at: Date.now() }; } } try{ homeDoors(); }catch(e){} }
 function homeWords(){ return (S.home && S.home.placeRows && S.home.placeRows.words) || {}; }
-function homeFill(t, o){ return String(t || '').replace(/\{(\w+)\}/g, function(m, k){ var v = o[k] != null ? o[k] : o[k.toLowerCase()]; if(v == null) return m; return k === k.toUpperCase() ? String(v).toUpperCase() : String(v).toLowerCase(); }); }
+/* HOME BASE THIRTEEN 12/13: ONE homeFill. HOME BASE TWELVE added a second homeFill (one argument, 'line') further down for the walk round's {of}
+   {title} {next}; a function declaration hoists, so the LAST one won and every homeFill(t, o) at his place stopped filling: the ranks read
+   'MAKE IT {WHAT} · {N} BATTERIES · {D} DAYS · {LINE}', the storehouse '{N} OF {OF}', the lookout '{who}, {n} blocks {dir}' (before shots,
+   records/target/home_base_thirteen/before_07, before_08). Now one function: o's keys first (its case rule), then his place's own
+   {of} {title} {next} (homeT), as written. Gate gates/one_plan_at_his_place_gate.js S2 (no unfilled brace on any of his sheets). */
+function homeFill(t, o){ o = (o && typeof o === 'object') ? o : {}; var T = null;
+  return String(t || '').replace(/\{(\w+)\}/g, function(m, k){ var v = o[k] != null ? o[k] : o[k.toLowerCase()];
+    if(v == null){ var kl = k.toLowerCase(); if(kl === 'of' || kl === 'title' || kl === 'next'){ T = T || homeT() || {}; return kl === 'of' ? (T.of || 'ours') : kl === 'title' ? (T.title || '') : homeNextName(); } return m; }
+    return k === k.toUpperCase() ? String(v).toUpperCase() : String(v).toLowerCase(); }); }
 function homeClimb(name){ try{ var c = JSON.parse(localStorage.getItem('bohemia.climb.v1') || '{}') || {}; return (c[name] && c[name].level) || 1; }catch(e){ return 1; } }
 function homePlaceSheet(k, t){
   var body = document.getElementById('sbody'); body.textContent = ''; var W = homeWords(), HM = homeHM(), acts = document.createElement('div'); acts.className = 'acts';
   var t0 = performance.now(), guard = function(fn){ return function(){ if(performance.now() - t0 < 450) return; fn(); }; };
   var rsay = S.homeRankSay; S.homeRankSay = null; try{ var HMs = homeHM(); if(HMs && HMs.rankSeen) HMs.rankSeen(); }catch(e){}   /* HOME BASE 10: what a rank button just did is said once; a finished rank, seen */
-  var rnm = homeRankName(t.id), rpre = function(l){ return rsay || ((rnm ? rnm.charAt(0) + rnm.slice(1).toLowerCase() + '. ' : '') + (l || '')); };
+  var rnm = homeRankName(t.id), rk0 = homeRank(t.id); if(rk0 && rk0.stands && !rnm) rnm = String(rk0.name || t.name) + ', RANK I';   /* HOME BASE THIRTEEN (rule 633(a)) */
+  var rpre = function(l){ return rsay || ((rnm ? homeRankCase(rnm.charAt(0) + rnm.slice(1).toLowerCase()) + '. ' : '') + (l || '')); };
   if(!t.done){ body.appendChild(speak('build', 'We build it tonight, and it stands tomorrow.')); }
   else if(t.id === 'yard'){ body.appendChild(speak('build', rpre(W.yard))); if(innerWidth > innerHeight || HF.on) acts.className = 'acts two';   /* __THE_STATION__: upright too, under the zoomed yard */   /* __HIS_PLACE_SEEN_AS_HE_WILL_SEE_IT__: on its side his men in two columns, so the camera keeps glass to show the yard */
     var tr = (S.home && S.home.trained) || {};
@@ -2969,7 +3178,7 @@ function homePlaceSheet(k, t){
     body.appendChild(speak('build', rpre(w && !w.none ? homeFill(W.saw, {who: w.who, n: w.d, dir: w.dir}) : homeFill(W.none, {n: (w && w.reach) || 10})))); }
   body.appendChild(acts);
   if(t.done) homeRankRow(acts, t.id, guard, function(){ homePlaceSheet(k, homeThingsHere().filter(function(x){ return x.key === k; })[0] || t); });   /* HOME BASE 10 (rule 611) */
-  var bm = act('BUILD MORE', 'the plan, what goes up', guard(function(){ openB('build'); })); bm.dataset.home = 'more'; acts.appendChild(bm);
+  if(t.done && !homeRank(t.id)) try{ homeTopRow(acts, t.id); }catch(e){}   /* HOME BASE THIRTEEN (rule 633(a)): one plan: a built lot says its rank and NEXT; the old BUILD MORE is gone (an empty lot is the desk) */
   window.__HOME_THING = { key: k, name: t.name, kind: 'place', id: t.id, done: t.done };
   show();
 }
@@ -3139,14 +3348,14 @@ window.__HOME_BARE_AT = function(){ var F = (VAR && VAR.folk) || [], W = (VAR &&
 var HF = { M: null, on: false, el: null, src: null, sx: null, cam: 1, t0: performance.now(), lastCut: performance.now(), cut: null, down: false, fit: null, slots: {}, unplaced: [], ppl: [], raf: 0, IM: {} };
 var HF_FPS = 6, HF_BASE = '../records/target/home_settlement/';
 var HF_GRADE = 'grayscale(.9) sepia(.35) hue-rotate(52deg) saturate(.8) contrast(1.15) brightness(.72)';   /* a person in the footage's own green, as the plate was baked */
-var HF_PIECE = { build: { garden: 'garden_bed', field: 'garden_bed', seedstore: 'shed', vat: 'water_tank', coldroom: 'shed', tank: 'water_tank', solar: 'solar_panel', roof: 'house_plain', wall: 'wall', shed: 'shed', pump: 'pump', stall: 'stall' },   /* field: BOSSES 11/29, THE SOIL's rows stand in the garden bed's piece until HOME BASE cuts their own; seedstore: BOSSES TWO 12/4, THE SEED's store stands in the shed's piece the same way; vat: BOSSES THREE 12/5, THE VAT's tank stands in the water tank's piece the same way */
+var HF_PIECE = { build: { kennel: 'kennel', memorial: 'memorial', garden: 'garden_bed', field: 'garden_bed', seedstore: 'shed', vat: 'water_tank', coldroom: 'shed', tank: 'water_tank', solar: 'solar_panel', roof: 'house_plain', wall: 'wall', shed: 'shed', pump: 'pump', stall: 'stall' },   /* field: BOSSES 11/29, THE SOIL's rows stand in the garden bed's piece until HOME BASE cuts their own; seedstore: BOSSES TWO 12/4, THE SEED's store stands in the shed's piece the same way; vat: BOSSES THREE 12/5, THE VAT's tank stands in the water tank's piece the same way */
                  place: { yard: 'yard', forge: 'forge', lookout: 'lookout', grinder: 'grinder' }, prize: { cook: 'kitchen', open: 'main', purify: 'purifier' } };
 try{ fetch(HF_BASE + 'manifest.json').then(function(r){ return r.json(); }).then(function(m){ HF.M = m; try{ homeFeedSync(); }catch(e){} }).catch(function(){}); }catch(e){}
 function hfImg(u){ var i = HF.IM[u]; if(!i){ i = HF.IM[u] = new Image(); i.src = u; } return i; }
 function hfReady(i){ return !!(i && i.complete && i.naturalWidth); }
 function homeFeedWant(){ return !!(S.home && S.home.planted && !S.camp && S.place && HF.M && VAR && VAR.bare); }
 function homeFeedPid(t){ var M = HF.M, pid = null;
-  if(t.kind === 'build') pid = HF_PIECE.build[t.id]; else if(t.kind === 'place') pid = HF_PIECE.place[t.id]; else if(t.kind === 'prize') pid = HF_PIECE.prize[String(t.id || '').replace(/^prize:/, '')];
+  if(t.kind === 'dwell') pid = t.pid; else if(t.kind === 'build' || t.kind === 'burned') pid = HF_PIECE.build[t.id]; else if(t.kind === 'place') pid = HF_PIECE.place[t.id]; else if(t.kind === 'prize') pid = HF_PIECE.prize[String(t.id || '').replace(/^prize:/, '')];
   return pid && M.pieces[pid] ? pid : null; }
 function homeFeedRows(){ var R = { front: [], middle: [], back: [] }; (HF.M.lots || []).forEach(function(L){ (R[L.row] = R[L.row] || []).push(L.n); }); return R; }
 /* his things on the block's lots: each piece in its own row, by the order he put them up; a picture with no piece on any free lot */
@@ -3172,6 +3381,7 @@ function homeFeedSlots(){ var M = HF.M; if(!M) return {}; var R = homeFeedRows()
   over.forEach(function(t){ var n = null; homeFeedRowsOf(t.pid).some(function(rw){ n = (R[rw] || []).filter(function(x){ return !used[x] && homeFeedHasPic(t.pid, x); })[0]; return !!n; });
     if(n){ used[n] = 1; out[n] = t; HF.over.push(t.key + '@' + n); } else un.push(t.key); });
   T.filter(function(t){ return !t.pid; }).forEach(function(t){ if(!t.pic){ un.push(t.key); return; } var n = ['front', 'middle', 'back'].map(function(r){ return R[r].filter(function(n){ return !used[n]; })[0]; }).filter(Boolean)[0]; if(n){ used[n] = 1; out[n] = t; } else un.push(t.key); });
+  try{ var dw = homeDwell(); if(dw){ var dn = (R.back || []).slice().reverse().filter(function(n){ return !used[n] && homeFeedHasPic(dw.pid, n); })[0]; if(dn){ used[dn] = 1; out[dn] = dw; } } }catch(e){}   /* HOME BASE THIRTEEN (rule 633(f)): where they sleep, on the last free back lot */
   HF.slots = out; HF.unplaced = un; return out; }
 /* a build or a building of his own needs a free lot: its row, or a row behind it has its picture for; the desk says the row is full
    only when every one of those is (__THE_OVERFLOW__) */
@@ -3196,10 +3406,10 @@ function homeFeedPeople(){ var F = (VAR && VAR.folk) || [], M = HF.M, sh = HF.fi
   var front = (homeFeedRows().front || []), ri = 0, job = homeJobLots();   /* __HIS_PLACE_HIS_WAY__: who lives there and works a build stands at it */
   F.forEach(function(p){ var n = null, side = 0, jb = false;
     if(p.works && at[p.works]) { n = at[p.works]; side = 1; } else if(p.resident && job[p.name] && T[job[p.name]]){ n = job[p.name]; side = -1; jb = true; } else if(p.resident){ n = front[ri % Math.max(1, front.length)]; side = ri < front.length ? -1 : 1; ri++; }
-    else if(p.caller){ n = front[Math.floor(front.length / 2)]; side = -1; }   /* __THE_WEB_AT_HIS_DOOR__: the man at his gate, the front row's middle */
+    else if(p.caller){ n = front[Math.floor(front.length / 2) - (p.stranger ? 1 : 0)] || front[0]; side = -1; }   /* __THE_WEB_AT_HIS_DOOR__: the man at his gate, the front row's middle; HOME BASE THIRTEEN: a stranger asking in beside him */
     if(!n || !T[n]) return; var b = T[n], hpx = Math.max(9, (b[2] - b[0]) * .22);
     var px = (side < 0 ? b[0] + (b[2] - b[0]) * .25 : b[2] - (b[2] - b[0]) * .22);
-    out.push({ p: p, n: n, x: p.caller ? (b[0] + b[2]) / 2 : px, y: b[3] - 1, h: hpx, job: jb, face: p.works ? (side > 0 ? 'NW' : 'NE') : jb ? 'NE' : (p.face || 'S') }); });   /* __THE_CAMERAS_ON_PATROL__: a man at work faces his building, up the lot */
+    out.push({ p: p, n: n, x: p.caller ? (p.stranger ? b[2] - (b[2] - b[0]) * .12 : (b[0] + b[2]) / 2) : px, y: b[3] - 1, h: hpx, job: jb, face: p.works ? (side > 0 ? 'NW' : 'NE') : jb ? 'NE' : (p.face || 'S') }); });   /* __THE_CAMERAS_ON_PATROL__: a man at work faces his building, up the lot */
   try{ homeFeedStaff(F, out, T, at, front); }catch(e){}   /* __THE_CAMP_WORKS_AT_HIS_PLACE__ (STAFF 2): his camp's people on the footage */
   HF.ppl = out; return out; }
 /* __THE_STATION__ (HOME BASE 4, 11/26, VAMILY rule 481(b), his NO on the grinder's screen: 'this has to be made for horizontal and
@@ -3267,6 +3477,9 @@ function hfLit(im, sx, sy, sw, sh, z){ var w = Math.max(1, Math.round(sw * z)), 
 var HF_USED = {}, HF_GOING = null;
 function homeUsed(id, ms, dead){ HF_USED[id] = performance.now() + (ms | 0); if(dead > 0) HF_GOING = { n: Math.min(6, dead | 0), t0: performance.now() }; HF.dirty = true; }
 function homeFeedWorks(t, now){ if(t.kind === 'prize' || t.kind === 'trophy') return true;
+  if(t.kind === 'burned') return false;
+  if(t.kind === 'dwell') return t.tier === 3 || (t.tier < 2 && hfNight());   /* HOME BASE THIRTEEN: the tents' fire and the shacks' barrel by night; the house lit once a panel stands */
+  if(t.kind === 'build' && t.id === 'kennel') return true; if(t.kind === 'build' && t.id === 'memorial') return hfNight() || !!(S.home && S.home.plan1 && S.home.plan1.memLeft);   /* the dogs are in the run; the jars lit at night or when he left a light */
   if(t.kind === 'place'){ if((HF_USED[t.id] || 0) > now) return true; for(var nm in HOME_AT) if(HOME_AT[nm] === t.id) return true; return false; }
   if(t.kind === 'build'){ var wk = (S.home && S.home.workers) || {}; return !!wk[t.lot + ',0']; }
   return false; }
@@ -3456,7 +3669,7 @@ function homeFeedPaint(now, fr){
     if(t.pid){ var D = M.pieces[t.pid], st = t.done === false ? 'built' : (D.states.working && homeFeedWorks(t, now) ? 'working' : 'built'), A = hfPieceAt(t.pid, st, cn + '_' + sh + '_' + n), E = A && A.E; if(!E) return;   /* __IT_WORKS_WHEN_HE_WORKS_IT__ */
       DRAWN.states = DRAWN.states || {}; DRAWN.states[t.key] = st + (D.states.working ? '' : '!');
       var im = hfImg(HF_BASE + A.dir + E.pictures[fr % E.pictures.length]); if(!hfReady(im)){ late = true; return; }
-      var pnt = homeLookPaint(t), dim = pnt ? hfPainted(im, pnt) : im; if(pnt){ DRAWN.painted = DRAWN.painted || {}; DRAWN.painted[t.key] = pnt.id; }   /* __HIS_PLACE_HIS_WAY__: his paint, as his night camera reads it */
+      var pnt = homeLookPaint(t), dim = t.kind === 'burned' ? hfCharred(im) : pnt ? hfPainted(im, pnt) : im;   /* HOME BASE THIRTEEN (rule 633(e)): a burned build, black on its lot */ if(pnt){ DRAWN.painted = DRAWN.painted || {}; DRAWN.painted[t.key] = pnt.id; }   /* __HIS_PLACE_HIS_WAY__: his paint, as his night camera reads it */
       g.save(); if(A.k !== 1) g.setTransform(1, 0, 0, 1, 0, 0);   /* made at the plate's size: one to one (HOME BASE 6, rule 496(d)) */
       DRAWN.sizes = DRAWN.sizes || {}; DRAWN.sizes[t.key] = A.k !== 1 ? 'hi' : 'ps1';   /* which picture each thing of his was drawn from */
       if(A.day) DRAWN.dayPieces = (DRAWN.dayPieces | 0) + 1;   /* HOME BASE 10: drawn from the day's own pictures */
@@ -4804,6 +5017,7 @@ function folkList(){
   var pm = postMen(), key = S.place.name + ':' + S.place.tier + ':' + view.night + ':' + (S.traits||[]).map(function(t){ return t.id; }).join(',') + ':' + pm.map(function(r){ return r.look; }).join(',') + ':' + Math.round(view.s * 100) + ':' + crewKey() + ':' + !!walkBlocks();   /* __YOUR_CREW_LIVES_IN_THE_TOWN__ */
   var pk = S.open && VAR.padKey != null ? VAR.padKey : (FIT.padPic ? FIT.padPic.map(function(v){ return Math.round(v / 8); }).join(',') : '') + '/' + (FIT.glassPic ? FIT.glassPic.map(function(v){ return Math.round(v / 8); }).join(',') : ''); VAR.padKey = pk; key += ':' + pk;   /* __NOTHING_TAPPABLE_UNDER_THE_PHONE__: a new side of the phone stands everybody again (never while a sheet is open) */
   key += ':home:' + (S.home && S.home.planted ? S.home.residents.map(function(r){ return r.name; }).join(',') : '');  key += ':hp:' + (S.home && S.home.planted ? 'p' + (S.home.places || []).filter(function(p){ return p.done; }).map(function(p){ return p.id + p.lot; }).join('.') : '');   /* __HIS_PLACE_SEEN_AS_HE_WILL_SEE_IT__: his place and his own buildings stand his men again */   /* __HOME_BASE__: a new face at home stands up at once */
+  key += ':gate:' + (S.home && S.home.plan1 && S.home.plan1.gate ? S.home.plan1.gate.name : '') + ':call:' + (S.home && S.home.call ? S.home.call.name : '');   /* HOME BASE THIRTEEN: somebody at his gate stands there the moment the map says so */
   if(VAR.folkKey === key) return VAR.folk;
   if(FOLK_IN) return VAR.folk || [];   /* asked again while the place is being stood up (his arrival spot asks who stands where) */
   FOLK_IN = true; try{ return folkMake(pm, key); } finally { FOLK_IN = false; }
@@ -6174,6 +6388,7 @@ function saysName(p, n){
 }
 function openPerson(p, said){
   try{ leadToPerson(p); }catch(e){}   /* __THE_WALK_UP__: he walks up to the man you tapped while the talk opens */
+  if(p.caller && p.stranger){ homeGateTalk(p); return; }   /* HOME BASE THIRTEEN (rule 633(d)): somebody at his gate, asking in */
   if(p.caller){ homeCallerTalk(p); return; }   /* __THE_WEB_AT_HIS_DOOR__ (HOME BASE 9, rule 527) */
   if(p.campMan || p.crewMan){ campMan(p); return; }   /* __THE_CAMP__ and __YOUR_CREW_LIVES_IN_THE_TOWN__: one of yours, on the crew screen */
   if(p.campFollower){ openB('f_' + p.follower); return; }   /* __THE_RETINUE__ (RETINUE 11/7): a follower by his piece opens the retinue */
@@ -7425,7 +7640,8 @@ function openB(k, line){
   if(LIT_DOORS.indexOf(k) >= 0 && !litSeen()[k]){ litSeen()[k] = 1; try{ localStorage.setItem(LITKEY, JSON.stringify(litAll())); }catch(e){} }
   if(k==='clinic' && S.open!=='clinic') sfx('door_open', view.night ? NIGHT_TRIM : null);
   S.open = k;
-  if(/^h\d+$/.test(k)){ if(window.BohemiaHeard) BohemiaHeard.opened(k, view.night ? NIGHT_TRIM : null); homeThingSheet(k); return; }   /* __EVERYTHING_HIS_LIVES_THERE__; what stands there answers (SOUNDS THREE 11/28) */
+  if(/^h\d+$/.test(k)){ if(window.BohemiaHeard) BohemiaHeard.opened(k, view.night ? NIGHT_TRIM : null); homeThingSheet(k); return; }
+  if(k === 'dwell'){ homeDwellSheet(); return; }   /* HOME BASE THIRTEEN (rule 633(f)): where his people sleep */   /* __EVERYTHING_HIS_LIVES_THERE__; what stands there answers (SOUNDS THREE 11/28) */
   var hShut = homeShut(k); if(hShut){ homeShutSheet(k, hShut); return; }   /* __WHAT_YOU_BUILD_OPENS_A_DOOR__ */
   if(S.camp && k !== 'lot'){ campSheet(k); return; }   /* __THE_CAMP__ (the camp's lot is the town's lot sheet: __SCAVENGE_IN_SIGHT__) */
   if(window.BohemiaHeard){ BohemiaHeard.night(view.night); BohemiaHeard.opened(k, view.night ? NIGHT_TRIM : null); }   /* SOUNDS 10/18: the building answers with its recording */
@@ -8016,7 +8232,9 @@ function homeVoice(){
   try{ var L = JSON.parse(localStorage.getItem('bohemia.company.v1') || 'null') || [], HB = window.parent && window.parent.BohemiaHome;
     if(!L.length){ var CD = window.parent && window.parent.CREW_DEFS, ms = (CD && CD.men) || [], lk = (CD && CD.looks) || [];   /* a new game's crew before the crew screen saves it (the glass's own fallback) */
       L = ms.map(function(m, i){ return {name:m.name, look:lk[i], level:m.level, xp:m.xp, main:i === 0 || !!m.main, dead:!!m.dead}; }); }
-    var men = L.filter(function(m){ return m && !m.dead && !m.main && has(m.look); }), m = HB && HB.bestMan ? HB.bestMan(men) : men[0];
+    var men = L.filter(function(m){ return m && !m.dead && !m.main && has(m.look); });
+    if(!men.length){ var CD2 = window.parent && window.parent.CREW_DEFS, ms2 = (CD2 && CD2.men) || [], lk2 = (CD2 && CD2.looks) || []; men = ms2.map(function(q, i){ return {name:q.name, look:lk2[i], level:q.level, xp:q.xp, main:i === 0 || !!q.main}; }).filter(function(q){ return !q.main && has(q.look); }); }   /* HOME BASE THIRTEEN: nobody living with a face in the save: the crew he started with */
+    var m = HB && HB.bestMan ? HB.bestMan(men) : men[0];
     if(m) return {name:String(m.name).toUpperCase(), look:m.look}; }catch(e){}
   return {name:'YOUR MAN', look:null};
 }
@@ -8036,8 +8254,7 @@ function homeNextName(){
   for(var i = 0; i < ids.length; i++) if(!up[ids[i]]){ var m = LB && LB.markerOf ? LB.markerOf(ids[i]) : null; return String(m && m.name || ids[i]).toLowerCase().replace(/^/, 'a '); }
   return 'a roof for a family';
 }
-function homeFill(line){ var t = homeT() || {}; return String(line || '').replace(/\{of\}/g, t.of || 'ours').replace(/\{title\}/g, t.title || '').replace(/\{next\}/g, homeNextName()); }
-function homeTourLines(){ return (homeYours().tour || []).map(homeFill); }
+function homeTourLines(){ return (homeYours().tour || []).map(function(l){ return homeFill(l); }); }   /* the one homeFill (HOME BASE THIRTEEN) */
 function homeCameIn(){ var h = homeSt() || {}, Y = homeYours(), g = h.morning && h.morning.gave;
   var ws = []; if(g) for(var q in g) if((g[q] | 0) > 0) ws.push((g[q] | 0) + ' ' + q);
   return ws.length ? String(Y.came_in || 'This morning: {what}.').replace('{what}', ws.join(', ')) : (Y.nothing_in || ''); }
@@ -8048,7 +8265,10 @@ function homeArrive(o){
   o.appendChild(arrivalTag(String(t.title).toUpperCase(), under));
   var toured = !!h.toured; try{ var M = window.parent && window.parent !== window && window.parent.BohemiaHomeMap; if(M && M.toured) toured = M.toured(false); }catch(e){}
   var W = Y.welcome || ['Welcome back, boss.'], wl = W[(buildDay() | 0) % W.length], ci = homeCameIn();
-  var lines = toured ? [wl + (ci ? ' ' + ci : '')] : homeTourLines();
+  var dmg = null; try{ var M2 = window.parent && window.parent !== window && window.parent.BohemiaHomeMap; if(toured && M2 && M2.damageSeen) dmg = M2.damageSeen(); }catch(e){}   /* HOME BASE THIRTEEN (rule 633(e)): what a raid cost is the first thing said */
+  var lines = toured ? [dmg ? homeDamageLine(dmg) : wl + (ci ? ' ' + ci : '')] : homeTourLines();
+  var P1g = (h.plan1 || {}), Gw = ((P1g.words || {}).strangers || {}); if(toured && P1g.gate && Gw.say) lines[0] += ' ' + Gw.say;   /* (d) somebody at the gate */
+  if(toured && P1g.lastLeft && P1g.lastLeft.day === buildDay() && ((P1g.words || {}).mouths || {}).left) lines[0] += ' ' + homeW(P1g.words.mouths.left, { name: homeTitleCase(P1g.lastLeft.name) });
   if(!lines.length) lines = [wl];
   var f = document.createElement('div'); f.className = 'fac yours';
   var sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = '#c8ab63'; f.appendChild(sw);
@@ -8056,6 +8276,12 @@ function homeArrive(o){
   return { lines: lines, tour: !toured, voice: v, fac: f };
 }
 window.__HOME_ARRIVE = null;   /* read hook: what the card at his place said, line by line */
+function homeDamageLine(d){ var Rd = ((homeP1().words || (homeSt() || {}).plan1 && homeSt().plan1.words || {}).raid) || {}, out = [];
+  if(d.held) return homeW(Rd.feed_held || 'They came at the wall. It held.', { from: d.from });
+  if(d.burn) out.push(homeW(Rd.home_burned, { what: String(d.burn.name || d.burn.id).toLowerCase() }));
+  if(d.dead) out.push(homeW(Rd.home_dead, { name: homeTitleCase(d.dead) }));
+  if(d.took) out.push(homeW(Rd.home_took, { n: d.took }));
+  window.__HOME_DAMAGE_SAID = out.join(' '); return out.join(' ') || homeW(Rd.feed_hit, { from: d.from, what: 'gate' }); }
 window.__HOME_YOURS = { here: function(){ return homeHere(); }, rel: function(a){ return relMove(S.place, a || 'done'); }, voice: function(){ return homeVoice(); } };   /* read hooks (the gate) */
 function arrive(){
   S.arrivePending = false;

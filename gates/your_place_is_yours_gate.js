@@ -113,11 +113,13 @@ async function words(P) { const out = []; for (const f of P.frames()) { try { ou
       bad.length === 0 && !tapes.some(t => /custom/i.test(t)) && named >= 1 && t2.pname === NAME && t2.sign === NAME);
     ok('L2b the hover card: ' + hv.title + ' ' + hv.rows.join(', ') + '; the map plates have no CUSTOM (' + plates.filter(p => /CUSTOM/i.test(p)).length + '); a job settled at his place moves his opinion: ' + JSON.stringify(rel),
       hv.title === NAME && hv.rows.indexOf('HELD BY:' + NAME) >= 0 && hv.rows.indexOf('TO YOU:YOURS') >= 0 && !plates.some(p => /CUSTOM/i.test(p)) && rel === null);
-    /* L5 ONE PLAN: an empty lot after the first build offers three, each its price and what it fixes, MORE and HOW IT WORKS; the four widgets are gone */
+    /* L5 ONE PLAN: an empty lot after the first build offers three, each its price and what it fixes, MORE and HOW IT WORKS; the four widgets are gone.
+       RE-AIMED 12/13 by HOME BASE THIRTEEN (rule 633(a), its own gate gates/one_plan_at_his_place_gate.js): the three may be his own buildings
+       (data-place) as well as builds, and MORE is SOMETHING ELSE (the next three, [data-home=else]), there only when more than three are open */
     { const lot0 = await fr.evaluate(() => { const x = BohemiaSettlement.where('build'); return x ? [x.x, x.y] : null; });
       if (lot0) { await P.touchscreen.tap(fb.x + lot0[0], fb.y + lot0[1]); await P.waitForTimeout(1600); }
-      const D = await fr.evaluate(() => { const q = s => Array.from(document.querySelectorAll(s)); return { picks: q('#sbody .act[data-build]').map(e => ({ id: e.dataset.build, pain: e.dataset.pain || null, em: e.querySelector('em') ? e.querySelector('em').textContent : '' })),
-        more: !!document.querySelector('#sbody .act.hmore'), how: !!document.querySelector('#sbody .hhow'), can: !!document.querySelector('#sbody .hcan'), desk: !!document.querySelector('#sbody .hdesk'), who: document.querySelector('#sbody .who .nm') && document.querySelector('#sbody .who .nm').textContent }; });
+      const D = await fr.evaluate(() => { const q = s => Array.from(document.querySelectorAll(s)); return { picks: q('#sbody .act[data-build], #sbody .act[data-place]').map(e => ({ id: e.dataset.build || e.dataset.place, pain: e.dataset.pain || null, em: e.querySelector('em') ? e.querySelector('em').textContent : '' })),
+        more: !!document.querySelector('#sbody .act.hmore, #sbody [data-home=else]') || ((window.__HOME_PLAN1 || {}).rest === 0), how: !!document.querySelector('#sbody .hhow'), can: !!document.querySelector('#sbody .hcan'), desk: !!document.querySelector('#sbody .hdesk'), who: document.querySelector('#sbody .who .nm') && document.querySelector('#sbody .who .nm').textContent }; });
       if (SHOTS) await P.screenshot({ path: path.join(OUT, 'gate_one_plan_' + PROF + '.jpg'), type: 'jpeg', quality: 80, scale: 'css' });
       ok('L5 one plan on an empty lot: ' + D.picks.map(x => x.id + ' (' + x.pain + ')').join(', ') + ', MORE ' + D.more + ', HOW IT WORKS ' + D.how + ', the chips ' + D.can + ', the night box ' + D.desk + ', said by ' + D.who,
         D.picks.length === 3 && D.picks.every(x => x.pain) && D.more && D.how && !D.can && !D.desk && D.who && !/^YOU$/.test(D.who));

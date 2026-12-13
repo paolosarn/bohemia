@@ -373,6 +373,12 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
       const gone15 = async () => { for (let i = 0; i < 24; i++) { if (await fr.evaluate(() => !document.getElementById('arrive') && !!(window.__HOME_DESK && window.__HOME_DESK.home && window.__HOME_DESK.home.planted)).catch(() => false)) break; await P.waitForTimeout(250); } };
       const tap15 = async (k, done) => { for (let t = 0; t < 3; t++) { const w = await fr.evaluate(k => { const x = BohemiaSettlement.where(k); return x ? [x.x, x.y] : null; }, k); if (!w) return false;
         await P.touchscreen.tap(fb.x + w[0], fb.y + w[1]); for (let i = 0; i < 12; i++) { await P.waitForTimeout(250); if (await fr.evaluate(done).catch(() => false)) return true; } } return false; };
+      /* RE-AIMED 12/13 by HOME BASE THIRTEEN (VAMILY rule 633(a), one plan; its own gate gates/one_plan_at_his_place_gate.js): the desk is
+         three at a time with SOMETHING ELSE for the next three, so a leg that wants one build pages to it as a thumb does; what his place can
+         do, its keep, who lives there and NAME IT are on HOW IT WORKS (the chip row and the night box are cut from the desk) */
+      const toDesk = sel => new Function('const sel = ' + JSON.stringify(sel) + '; const o = BohemiaSettlement.state.open || ""; if (/^h\\d+$/.test(o) || o === "hhow" || o === "hearn" || o === "dwell") { try { openB("build"); } catch (e) {} } for (let i = 0; i < 8 && !document.querySelector(sel); i++) { const e = document.querySelector("#sbody [data-home=else]"); if (!e) break; e.click(); } return !!document.querySelector(sel);');
+      const toHow = new Function('const o = BohemiaSettlement.state.open || ""; if (o === "hhow") return true; if (/^h\\d+$/.test(o)) { try { openB("build"); } catch (e) {} } const h = document.querySelector("#sbody [data-home=how]"); if (h) h.click(); return BohemiaSettlement.state.open === "hhow";');
+      const allRows = () => fr.evaluate(() => { const seen = {}, out = []; for (let i = 0; i < 8; i++) { document.querySelectorAll('#sbody .act[data-place], #sbody .act[data-build]').forEach(b => { const k = b.dataset.place || b.dataset.build; if (!seen[k]) { seen[k] = 1; out.push((b.dataset.place ? 'p:' : 'b:') + k + ':' + b.textContent); } }); const e = document.querySelector('#sbody [data-home=else]'); if (!e) break; e.click(); } try { BohemiaSettlement.state.open === 'build' && openB('build'); } catch (e) {} return out; });
       const shut15 = r => !!r.shut && !r.real && r.btn;
       const close15 = async () => { await fr.evaluate(() => { const c = document.getElementById('close'); if (c && BohemiaSettlement.state.open) c.click(); window.__HOME_SHUT = null; }); await P.waitForTimeout(600); };
       await gone15(); await close15();
@@ -433,7 +439,7 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
       await F.evaluate(() => { const bs = ctBases(), n = BohemiaBetween.mine(), t = { name: n, x: bs[n].x, y: bs[n].y, tier: mapTierOf(n) }; loopOpenTown(t); }); await P.waitForTimeout(2500); await gone15(); await close15();   /* the real message again */
       /* the desk the way he reaches it: a real tap on an empty lot's own ground (the middle of the BUILD ground may be the vendor stall
          now, a shop's door: __IT_STARTS_BARE__), else the BUILD ground */
-      const deskUp = () => { if (/^h\d+$/.test(BohemiaSettlement.state.open || '')) { const m = document.querySelector('#sbody .act[data-home="more"]'); if (m) m.click(); } return !!document.querySelector('#sbody .hcan'); };
+      const deskUp = toHow;   /* HOME BASE THIRTEEN: what his place can do is said on HOW IT WORKS */
       let d15 = false;
       for (let t = 0; t < 3 && !d15; t++) { const lp = await fr.evaluate(() => { const f = window.__HOME_FEED; if (!f || !f.on) return null; const n = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter(x => !f.slots[x])[0]; return n ? window.__HOME_FEED_AT(n) : null; });   /* an empty lot of the footage */
         if (!lp) break; await P.touchscreen.tap(fb.x + lp.x, fb.y + lp.y); await P.waitForTimeout(600); await DESK.more(P, fr);   /* AMENDED HOME BASE 7 12/4 (plan G): the whole desk is a tap on MORE until his first build */
@@ -485,9 +491,10 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
       const settle17 = async () => { for (let i = 0; i < 25; i++) { const still = await fr.evaluate(() => { const t = getComputedStyle(document.getElementById('sheet')).transform; return t === 'none' || t === 'matrix(1, 0, 0, 1, 0, 0)'; }).catch(() => true); if (still) return; await P.waitForTimeout(100); } };   /* a thumb taps the row it sees: the sheet's opening has finished (measured 11/17: a row read mid-opening, at a tenth of its size) */
       const tapQ17 = async (q, done) => { for (let t = 0; t < 3; t++) { await settle17(); const w = await sel17(q); if (!w) return false; await P.touchscreen.tap(fb.x + w[0], fb.y + w[1]); for (let i = 0; i < 12; i++) { await P.waitForTimeout(250); if (await fr.evaluate(done).catch(() => false)) return true; } } return false; };
       await F.evaluate(() => { const w = wagonGet() || {}; w.tape = 30; wagonPut(w); window.__HOME_PLACE_BUILT = null; });
-      await tap15('build', () => { if (/^h\d+$/.test(BohemiaSettlement.state.open || '')) { const m = document.querySelector('#sbody .act[data-home="more"]'); if (m) m.click(); } return !!document.querySelector('#sbody .act[data-place="yard"], #sbody .act.hmore'); });
+      await tap15('build', toDesk('#sbody .act[data-place="yard"]'));
       await DESK.more(P, fr);   /* AMENDED HOME BASE 7 12/4 (plan G): the first desk is three and MORE; his own three are behind MORE */
-      const rows17 = await fr.evaluate(() => [...document.querySelectorAll('#sbody .act[data-place]')].map(b => b.dataset.place + ':' + b.textContent));
+      const rows17 = (await allRows()).filter(x => /^p:/.test(x)).map(x => x.slice(2));   /* HOME BASE THIRTEEN: three at a time, every page */
+      await fr.evaluate(toDesk('#sbody .act[data-place="yard"]'));
       ok('D17 the desk offers his own three: ' + rows17.map(x => x.split(':')[0]).join(', '), ['yard', 'forge', 'lookout'].every(k => rows17.some(x => x.indexOf(k + ':') === 0)) && rows17.every(x => /1 BATTERY/.test(x)), JSON.stringify(rows17));
       const b17 = await F.evaluate(() => loopBats());
       await tapQ17('#sbody .act[data-place="yard"]', () => !!window.parent.__HOME_PLACE_BUILT);
@@ -520,7 +527,7 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
       const lw17 = await F.evaluate(() => window.__HOME_WATCH);
       ok('D17 the lookout says what it sees ("' + l17 + '")', lw17 && (lw17.none ? /Nobody within 10 blocks/.test(l17) : new RegExp(lw17.d + ' blocks ' + lw17.dir.toLowerCase()).test(l17)), JSON.stringify(lw17));
       await close15();
-      await tap15('build', () => { if (/^h\d+$/.test(BohemiaSettlement.state.open || '')) { const m = document.querySelector('#sbody .act[data-home="more"]'); if (m) m.click(); } return !!document.querySelector('#sbody .hcan'); });
+      await tap15('build', toHow);
       const can17 = await fr.evaluate(() => window.__HOME_CAN || []);
       ok('D17 the desk says his place can TRAIN, CRAFT and WATCH (' + can17.join(', ') + ')', ['TRAIN', 'CRAFT', 'WATCH'].every(c => can17.indexOf(c) >= 0), JSON.stringify(can17));
       await close15();
@@ -529,7 +536,7 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
          own hook, the fight's own outcome); a real tap on it, then GRIND: the food goes up by what the dead make; NOBODY TO GRIND after; a fight
          lost brings nobody (planted). At a stall, a sale of it where they find out moves that town's bar by the ladder's act and the strip says so. */
       await F.evaluate(() => { const w = wagonGet() || {}; w.tape = 30; wagonPut(w); window.__HOME_PLACE_BUILT = null; });
-      await tap15('build', () => { if (/^h\d+$/.test(BohemiaSettlement.state.open || '')) { const m = document.querySelector('#sbody .act[data-home="more"]'); if (m) m.click(); } return !!document.querySelector('#sbody .act[data-place="grinder"]'); });
+      await tap15('build', toDesk('#sbody .act[data-place="grinder"]'));
       const gr22 = await fr.evaluate(() => { const b = document.querySelector('#sbody .act[data-place="grinder"]'); return b ? b.textContent : null; });
       await tapQ17('#sbody .act[data-place="grinder"]', () => !!window.parent.__HOME_PLACE_BUILT && window.parent.__HOME_PLACE_BUILT.id === 'grinder');
       const y22 = await F.evaluate(() => ({ built: window.__HOME_PLACE_BUILT, tape: (wagonGet() || {}).tape }));
@@ -560,7 +567,7 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
         const S = [sh.left - sc.left, sh.top - sc.top, sh.right - sc.left, sh.bottom - sc.top].map(Math.round), R = v ? [v.X, v.Y, v.X + v.W, v.Y + v.H].map(Math.round) : null;
         const ov = R ? Math.max(0, Math.min(R[2], S[2]) - Math.max(R[0], S[0])) * Math.max(0, Math.min(R[3], S[3]) - Math.max(R[1], S[1])) : -1;
         const fe = document.getElementById('hfeed').getBoundingClientRect(), at = st ? window.__HOME_FEED_AT(st.lot) : null, lot = at ? [Math.round(at.x - fe.left), Math.round(at.y - fe.top)] : null;
-        return { side: sc.width > sc.height, W: Math.round(sc.width), H: Math.round(sc.height), st, z: v ? +v.z.toFixed(2) : 0, S, R, ov, lot, grind: rr(document.querySelector('#sbody .act[data-grind]')), more: rr(document.querySelector('#sbody .act[data-home="more"]')), pile: d ? d.pile : -1, v }; });
+        return { side: sc.width > sc.height, W: Math.round(sc.width), H: Math.round(sc.height), st, z: v ? +v.z.toFixed(2) : 0, S, R, ov, lot, grind: rr(document.querySelector('#sbody .act[data-grind]')), more: rr(document.querySelector('#sbody .act[data-rank]')), pile: d ? d.pile : -1, v }; });
       const good9 = (g) => { if (!g.st || !g.R || !g.grind || !g.more) return false; const on = (b) => b[0] >= 0 && b[1] >= 0 && b[2] <= g.W + 1 && b[3] <= g.H + 1 && b[3] - b[1] >= 44;
         const lotIn = !!g.lot && g.lot[0] >= g.R[0] && g.lot[0] <= g.R[2] && g.lot[1] >= g.R[1] && g.lot[1] <= g.R[3];
         const lay = g.side ? g.S[1] >= g.R[3] - 1 && g.S[2] - g.S[0] >= g.W * .9 && g.S[3] - g.S[1] <= g.H * .66 + 2 && g.st.side
@@ -635,7 +642,7 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
       /* F5 WHERE HE BUILDS: a real tap on an empty lot of the footage opens BUILD (no chalk, no plate: the lot is the camera's own ground) */
       const e20 = await fr.evaluate(() => { const f = window.__HOME_FEED; const n = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter(x => !f.slots[x])[0]; return n ? { n, at: window.__HOME_FEED_AT(n) } : null; });
       if (e20 && e20.at) { await P.touchscreen.tap(fb.x + e20.at.x, fb.y + e20.at.y); await P.waitForTimeout(1300); }
-      const t20 = await fr.evaluate(() => ({ open: BohemiaSettlement.state.open, desk: !!document.querySelector('#sbody .hdesk'), swallowed: window.__HOME_FEED_SWALLOWED | 0 }));
+      const t20 = await fr.evaluate(() => ({ open: BohemiaSettlement.state.open, desk: !!document.querySelector('#sbody [data-home=how]'), swallowed: window.__HOME_FEED_SWALLOWED | 0 }));   /* HOME BASE THIRTEEN: the one plan's desk */
       ok('F5 a real tap on empty lot ' + (e20 && e20.n) + ' of the footage (' + (e20 && e20.at && e20.at.w) + ' px wide) opens BUILD, the desk, and its click presses nothing under the thumb', !!e20 && e20.at.w >= 44 && t20.open === 'build' && t20.desk, JSON.stringify({ e20, t20 }));
       /* F6 THE BLOCK HOLDS FOUR IN A ROW (rule 354(i)): with the back row full the desk offers the roof and the lookout greyed, and says so */
       await close15();
@@ -707,13 +714,19 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
         await P.touchscreen.tap(fb.x + w[0], fb.y + w[1]);
         let up = false; for (let i = 0; i < 24 && !up; i++) { await P.waitForTimeout(250);
           await fr.evaluate(() => { if (/^h\d+$/.test(BohemiaSettlement.state.open || '')) { const m = document.querySelector('#sbody .act[data-home="more"]'); if (m) m.click(); } }).catch(() => {});   /* one of his things under the thumb: its BUILD MORE */
-          up = await fr.evaluate(() => BohemiaSettlement.state.open === 'build' && !!document.querySelector('#sbody .hdesk')).catch(() => false); }
+          up = await fr.evaluate(() => BohemiaSettlement.state.open === 'build').catch(() => false); }
         if (up || await fr.evaluate(() => !!BohemiaSettlement.state.open).catch(() => false)) break; }   /* a sheet that opened late is never pressed through */
       await P.waitForTimeout(600); await DESK.more(P, fr);   /* AMENDED HOME BASE 7 12/4 (plan G): the first desk is three and MORE; the bill and NAME IT are behind MORE until his first build */
       const dk = await fr.evaluate(() => { const b = document.getElementById('sbody'), t = b ? b.innerText : '', c = b && b.querySelector('canvas.hplan'), sh = b && b.closest('[id]');
         const press = [].slice.call(b ? b.querySelectorAll('button') : []).filter(x => x.offsetWidth).map(x => { const r = x.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height), r.bottom <= innerHeight + 0.5 && r.top >= -0.5 && r.right <= innerWidth + 0.5 && r.left >= -0.5, x.textContent.slice(0, 14)]; });   /* 11/11: its sides too (a long line pushed the fourth column of builds off the glass sideways) */
         return { t, plan: window.__HOME_PLAN || null, canvas: !!c, press, open: BohemiaSettlement.state.open, lens: window.__HOME_LENS || null, feed: !!(window.__HOME_FEED && window.__HOME_FEED.on) }; });
-      ok('D8 the desk: A NIGHT, LIVING HERE, NAME IT', dk.open === 'build' && /A NIGHT/.test(dk.t) && /LIVING HERE/.test(dk.t) && /NAME IT/.test(dk.t), dk.t.slice(0, 200).replace(/\n/g, ' '));
+      /* RE-AIMED 12/13 by HOME BASE THIRTEEN (rule 633(a)): the night's keep, who lives there and NAME IT are said on HOW IT WORKS, one tap off the desk */
+      const how8 = await fr.evaluate(() => { const h = document.querySelector('#sbody [data-home=how]'); if (!h) return null; h.click(); const b = document.getElementById('sbody'); let t = b ? b.innerText : '';
+        for (let i = 0; i < 8; i++) { const n = document.querySelector('#sbody [data-home=hownext]'); if (!n) break; n.click(); t += ' ' + (b ? b.innerText : ''); }   /* its pages, NEXT by NEXT */
+        return { open: BohemiaSettlement.state.open, t, name: !!document.querySelector('#sbody [data-home=name]') }; });
+      ok('D8 the desk: HOW IT WORKS says the keep and who lives here, with NAME IT', dk.open === 'build' && !!how8 && how8.open === 'hhow' && /keep is|live here|lives here yet/.test(how8.t) && how8.name, JSON.stringify(how8).slice(0, 300));
+      await fr.evaluate(() => { const b = document.querySelector('#sbody [data-home=back]'); if (b) b.click(); });   /* BACK, as a thumb would (openB is not reachable from outside the screen) */
+      await P.waitForTimeout(400);
       /* rule 458(c): no top-down plan on the desk; his lots on their own ground in the feed, the camera on THE LOTS, all of them in its glass */
       const plan8 = (d) => !d.canvas && d.feed === true;   /* rule 466(a): no top-down plan; the footage stays behind the desk */
       ok('D8 no top-down plan on the desk: the footage stays behind it (' + dk.feed + ')', plan8(dk), JSON.stringify({ feed: dk.feed, canvas: dk.canvas }));
@@ -722,28 +735,31 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
       const cutOf = () => fr.evaluate(() => { const out = []; document.querySelectorAll('#sbody .act[data-build] em span, #sbody .act[data-build] > span, #sbody .say p').forEach(e => { if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) out.push(e.textContent.slice(0, 30)); }); return out; });
       const cut8 = await cutOf();
       ok('D8 row 607: no word on the desk is cut (each build\'s cost and what it gives, YOU\'s line)', dk.open === 'build' && !cut8.length, JSON.stringify(cut8));
-      await fr.evaluate(() => { const e = document.querySelector('#sbody .act[data-build="solar"] em span:last-child'); if (e) { e.dataset.w = e.style.width; e.style.width = '24px'; } });
+      await fr.evaluate(() => { const e = document.querySelector('#sbody .act[data-build] em span:last-child'); if (e) { e.dataset.w = e.style.width; e.style.width = '24px'; } });   /* HOME BASE THIRTEEN: the first build on the desk (the solar panel is earned now, rule 497) */
       const cut8p = await cutOf();
-      await fr.evaluate(() => { const e = document.querySelector('#sbody .act[data-build="solar"] em span:last-child'); if (e) e.style.width = e.dataset.w || ''; });
+      await fr.evaluate(() => { const e = document.querySelector('#sbody .act[data-build] em span:last-child'); if (e) e.style.width = e.dataset.w || ''; });
       ok('D8 planted: one build\'s line squeezed, the cut is caught (' + cut8p.join(',') + ')', cut8p.length >= 1, JSON.stringify(cut8p));
       const small = dk.press.filter(p => p[1] < 44 || !p[2]);
-      ok('D8 every press 44 px tall and on the glass (' + dk.press.length + ' presses)', dk.press.length >= 9 && !small.length, JSON.stringify(small));
-      const nm = await fr.evaluate(() => { const b = [].slice.call(document.querySelectorAll('#sbody .hdesk button')).filter(x => /NAME IT/.test(x.textContent))[0]; if (!b) return false; b.click(); return true; });
+      ok('D8 every press 44 px tall and on the glass (' + dk.press.length + ' presses)', dk.press.length >= 4 && !small.length, JSON.stringify(small));
+      const nm = await fr.evaluate(() => { const h = document.querySelector('#sbody [data-home=how]'); if (h) h.click(); const b = document.querySelector('#sbody [data-home=name]'); if (!b) return false; b.click(); return true; });
       await P.waitForTimeout(400);
       await fr.evaluate(() => { const i = document.querySelector('#sbody .hname input'); if (!i) return; i.value = 'Casa Gate'; i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); });
       await P.waitForTimeout(1200);
       const named = await F.evaluate(() => BohemiaHomeMap.label());
       ok('D8 a name typed at the desk is the map\'s name for it (' + named + ')', nm && named === 'CASA GATE', named);
+      await fr.evaluate(() => { const b = document.querySelector('#sbody [data-home=back]'); if (b) b.click(); }); await P.waitForTimeout(500);   /* HOME BASE THIRTEEN: NAME IT is on HOW IT WORKS; BACK is the desk for D10 */
       await P.screenshot({ path: path.join(require('os').tmpdir(), 'home_base_gate_desk_' + prof + '.png') }).catch(() => {});   /* the proof picture, never into the repo */
       /* D10 a build from the desk goes up and stands on a lot of its row in the footage; CLEAR on its own sheet takes it down */
       const before10 = await F.evaluate(() => Object.keys(LOT_BOOK[BohemiaBetween.mine()].lots));
       const plot10 = await fr.evaluate(() => (window.__HOME_PLOTS_DRAWN() || {}).lot);   /* 11/28: the plot the desk is open for */
-      await fr.evaluate(() => { const b = [...document.querySelectorAll('#sbody .act')].find(x => /GARDEN BED/.test(x.textContent)); if (b) b.click(); }); await P.waitForTimeout(1000);
+      /* RE-AIMED 12/13 by HOME BASE THIRTEEN (rule 633(a)): one of each at his place (a second garden is the garden's next rank), so the leg buys the
+         first build the desk offers for this plot, whichever it is */
+      const bought10 = await fr.evaluate(() => { const b = [...document.querySelectorAll('#sbody .act[data-build]')].filter(x => !x.disabled)[0]; if (!b) return null; const id = b.dataset.build; b.click(); return id; }); await P.waitForTimeout(1000);
       const lots10 = await F.evaluate(() => Object.keys(LOT_BOOK[BohemiaBetween.mine()].lots)), new10 = lots10.filter(k => before10.indexOf(k) < 0)[0];
       await close15(); await fr.evaluate(() => { try { window.__HOME_FEED_AGE(0); } catch (e) {} }); await P.waitForTimeout(500);
       const s10 = await fr.evaluate(k => { const f = window.__HOME_FEED; for (const n in f.slots) if (f.slots[n].key === k) return { n: +n, pid: f.slots[n].pid, at: window.__HOME_FEED_AT(+n) }; return null; }, new10 ? 'h' + parseInt(new10, 10) : null);
       /* AMENDED 11/28 (ask row 788): it stands on the plot the desk was opened for, one it fits (was: on a lot of its own row) */
-      ok('D10 the garden from the desk goes up (lot ' + new10 + ') and stands in the footage on plot ' + (s10 && s10.n) + ', the plot the desk was opened for (' + plot10 + '), one it fits (' + (s10 && rowOfLot[s10.n]) + ')', !!new10 && !!s10 && s10.pid === 'garden_bed' && (plot10 == null || s10.n === plot10) && fitsLot('garden_bed', s10.n) && !!s10.at && s10.at.w >= 44, JSON.stringify({ new10, s10, plot10 }));
+      ok('D10 the ' + bought10 + ' from the desk goes up (lot ' + new10 + ') and stands in the footage on plot ' + (s10 && s10.n) + ', the plot the desk was opened for (' + plot10 + '), one it fits (' + (s10 && rowOfLot[s10.n]) + ')', !!new10 && !!s10 && !!s10.pid && (plot10 == null || s10.n === plot10) && fitsLot(s10.pid, s10.n) && !!s10.at && s10.at.w >= 44, JSON.stringify({ new10, s10, plot10 }));
       if (s10 && s10.at) { await P.touchscreen.tap(fb.x + s10.at.x, fb.y + s10.at.y); await P.waitForTimeout(1300); }
       const clr = await fr.evaluate(() => { const b = document.querySelector('#sbody .act[data-home="clear"]'); if (!b) return null; const r = b.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.height]; });
       const half = await fr.evaluate(() => { const b = document.getElementById('sbody'); const t = Math.min.apply(null, [].slice.call(b.querySelectorAll('*')).filter(x => x.offsetWidth).map(x => x.getBoundingClientRect().top)); return { top: t, h: innerHeight }; });
@@ -767,8 +783,10 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
         let up = false; for (let i = 0; i < 20 && !up; i++) { await P.waitForTimeout(250);
           await fr.evaluate(() => { if (/^h\d+$/.test(BohemiaSettlement.state.open || '')) { const m = document.querySelector('#sbody .act[data-home="more"]'); if (m) m.click(); } }).catch(() => {});   /* one of his things under the thumb: its BUILD MORE (rule 445: his things stand on the BUILD corner) */
           up = await fr.evaluate(() => !!document.querySelector('#sbody .act[data-build]')); } if (up) break; }
-      const offs = await fr.evaluate(() => [...document.querySelectorAll('#sbody .act[data-build]')].map(b => [b.dataset.build, b.disabled, b.dataset.short || '', !!b.dataset.locked]));
-      ok('D13 with no tape in the supplies every build that needs tape is greyed (' + offs.filter(o => o[1] || o[3]).length + ' of ' + offs.length + '; not earned yet, ' + offs.filter(o => o[3]).map(o => o[0]).join(', ') + ', greyed and a tap says how: rule 497)', offs.length >= 8 && offs.every(o => (o[1] || o[3]) && /tape/.test(o[2])), JSON.stringify(offs));
+      /* RE-AIMED 12/13 by HOME BASE THIRTEEN (rule 633(a)): the desk is three a page; every page is read (SOMETHING ELSE), and what is not earned is
+         no longer on the desk at all (it is NEXT TO EARN's list) */
+      const offs = await fr.evaluate(() => { const seen = {}, out = []; for (let i = 0; i < 8; i++) { document.querySelectorAll('#sbody .act[data-build], #sbody .act[data-place]').forEach(b => { const k = b.dataset.build || b.dataset.place; if (seen[k]) return; seen[k] = 1; out.push([k, b.disabled, b.dataset.short || '', !!b.dataset.locked]); }); const e = document.querySelector('#sbody [data-home=else]'); if (!e) break; e.click(); } return out; });
+      ok('D13 with no tape in the supplies every build that needs tape is greyed, on every page of the desk (' + offs.filter(o => o[1]).length + ' of ' + offs.length + ': ' + offs.map(o => o[0]).join(', ') + '); nothing locked on the desk', offs.length >= 3 && offs.every(o => o[1] && /tape/.test(o[2]) && !o[3]), JSON.stringify(offs));
       const m13 = await F.evaluate(() => { const w = wagonGet() || {}; w.tape = 20; wagonPut(w); const r = BohemiaHomeMap.rec(), bk = LOT_BOOK[BohemiaBetween.mine()];
         for (const k in bk.lots) bk.lots[k].done = true;   /* what went up stands */
         const f0 = (wagonGet() || {}).food | 0; DAY.day = DAY.day + 1; lotWake(); const f1 = (wagonGet() || {}).food | 0;

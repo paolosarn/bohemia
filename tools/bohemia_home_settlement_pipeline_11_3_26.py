@@ -122,6 +122,12 @@ PIECES = {
     'lookout': dict(row='back', src='his:lookout', states=['built', 'working']),
     # HOME BASE 3 11/22 (rule 469): the grinder, its smokehouse and its rail of links (the same tool, the middle row's height)
     'grinder': dict(row='middle', src='his:grinder', states=['built', 'working']),
+    # HOME BASE THIRTEEN 12/13 (rule 633(b)(f)): the kennel and the memorial wall (builds), and where his people sleep as the place grows
+    'kennel': dict(row='middle', src='his:kennel', states=['built', 'working']),
+    'memorial': dict(row='front', src='his:memorial', states=['built', 'working']),
+    'tents': dict(row='back', src='his:tents', states=['built', 'working']),
+    'shacks': dict(row='back', src='his:shacks', states=['built', 'working']),
+    'reclaimed': dict(row='back', src='his:reclaimed', states=['built', 'working']),
 }
 # the look test's block (a default layout, data, not a picture): lot -> (piece, state)
 DEFAULT = {1: ('main', 'working'), 2: ('purifier', 'working'), 5: ('garden_bed', 'working'), 6: ('water_tank', 'built'),
