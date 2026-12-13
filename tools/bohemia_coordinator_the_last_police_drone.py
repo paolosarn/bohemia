@@ -37,7 +37,8 @@ M = os.path.join(ROOT, 'reference/models/bohemia/')
 P = M + 'fight_props/'
 RIG = os.path.join(ROOT, 'records/cook3/rig/')
 KEYS = 12
-SIZE = {'wide': (768, 432), 'tall': (432, 768)}
+SIZE = {'wide': (1536, 864), 'tall': (864, 1536)}   # HD (Paolo 12/13, ask row 1162: 'not as HD as I would like'): twice the feeds' size
+GRID = {'wide': (3, 4), 'tall': (4, 3)}              # the keys laid out in a grid (cols, rows): a strip of twelve HD keys would pass the WebP limit
 S = 0.25            # every warmth is scaled by this so a muzzle flash (4.0) still fits a 16-bit PNG
 TAU = math.pi * 2
 
@@ -503,53 +504,57 @@ def post(view, out, dst):
         # the core's noise: fixed column stripes and per-key grain, and the optics' shading (the centre a touch cooler)
         yy, xx = np.mgrid[0:H, 0:W]; r = np.hypot((xx - W / 2) / (W / 2), (yy - H / 2) / (H / 2))
         y = y * (0.93 + 0.07 * np.clip(r, 0, 1)) - 0.07 * np.clip((r - 0.85) / 0.5, 0, 1) ** 2   # the optics' shading, soft to the corners
-        y = y + 0.018 * col + rnd.normal(0, 0.022, (H, W))
+        y = y + 0.014 * col + rnd.normal(0, 0.016, (H, W))
         g = np.clip(y, 0, 1)
         im = Image.fromarray((g * 255).astype(np.uint8)).convert('RGB')
         # the codec: a downlink at a low rate (real JPEG blocks)
         import io
-        buf = io.BytesIO(); im.save(buf, 'JPEG', quality=38); buf.seek(0); im = Image.open(buf).convert('RGB')
+        buf = io.BytesIO(); im.save(buf, 'JPEG', quality=62); buf.seek(0); im = Image.open(buf).convert('RGB')
         frames.append(im)
     # the reticle and the boxes (white with a black edge, the OSD's own way)
+    U = W / (768.0 if view == 'wide' else 432.0)   # the reticle grows with the picture
     for k in range(KEYS):
         im = frames[k]; d = ImageDraw.Draw(im)
-        def line(a, b, w=1):
+        def line(a, b, w=None):
+            w = w or max(1, int(round(U)))
             d.line([a, b], fill=(0, 0, 0), width=w + 2); d.line([a, b], fill=(255, 255, 255), width=w)
-        cx, cy = W // 2, H // 2; gap, arm = 6, 18
+        cx, cy = W // 2, H // 2; gap, arm = int(6 * U), int(18 * U)
         for (dx, dy) in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             line((cx + dx * gap, cy + dy * gap), (cx + dx * (gap + arm), cy + dy * (gap + arm)))
         # the four corner brackets of the field
-        m, L = (18, 22) if view == 'wide' else (16, 22)
-        for (sx, sy) in ((m, m + 30), (W - m, m + 30), (m, H - m - 40), (W - m, H - m - 40)):
+        m, L = int((18 if view == 'wide' else 16) * U), int(22 * U)
+        for (sx, sy) in ((m, m + int(30 * U)), (W - m, m + int(30 * U)), (m, H - m - int(40 * U)), (W - m, H - m - int(40 * U))):
             ex = 1 if sx < W / 2 else -1; ey = 1 if sy < H / 2 else -1
             line((sx, sy), (sx + ex * L, sy)); line((sx, sy), (sx, sy + ey * L))
         # the heading tape's ticks along the top (the drone turning a little in the wind moves them)
-        off = int(6 * math.sin(TAU * k / KEYS))
+        off = int(6 * U * math.sin(TAU * k / KEYS))
         for i in range(-12, 13):
-            x0 = cx + i * 22 + off
-            if 40 < x0 < W - 40: line((x0, 36), (x0, 36 + (8 if i % 3 == 0 else 4)))
+            x0 = cx + int(i * 22 * U) + off
+            if 40 * U < x0 < W - 40 * U: line((x0, int(36 * U)), (x0, int(36 * U) + int((8 if i % 3 == 0 else 4) * U)))
         # the boxes on the other crew: one box round the group, a small one on each man (one in three skipping a key: the tracker
         # losing and finding them)
         P = proj[str(k)]
         th = P['theirs']
         if th:
             xs = [p[0] * W for p in th] + [p[2] * W for p in th]; ys = [p[1] * H for p in th] + [p[3] * H for p in th]
-            bx0, by0, bx1, by1 = min(xs) - 10, min(ys) - 10, max(xs) + 10, max(ys) + 8
-            for (a, b) in (((bx0, by0), (bx0 + 12, by0)), ((bx0, by0), (bx0, by0 + 12)), ((bx1, by0), (bx1 - 12, by0)), ((bx1, by0), (bx1, by0 + 12)),
-                           ((bx0, by1), (bx0 + 12, by1)), ((bx0, by1), (bx0, by1 - 12)), ((bx1, by1), (bx1 - 12, by1)), ((bx1, by1), (bx1, by1 - 12))):
+            bx0, by0, bx1, by1 = min(xs) - 10 * U, min(ys) - 10 * U, max(xs) + 10 * U, max(ys) + 8 * U
+            q = 12 * U
+            for (a, b) in (((bx0, by0), (bx0 + q, by0)), ((bx0, by0), (bx0, by0 + q)), ((bx1, by0), (bx1 - q, by0)), ((bx1, by0), (bx1, by0 + q)),
+                           ((bx0, by1), (bx0 + q, by1)), ((bx0, by1), (bx0, by1 - q)), ((bx1, by1), (bx1 - q, by1)), ((bx1, by1), (bx1, by1 - q))):
                 line(a, b)
             for i, p in enumerate(th):
                 if (i + k) % 5 == 0: continue
                 hx, hy, fx, fy = p[0] * W, p[1] * H, p[2] * W, p[3] * H
-                s = max(4, (fy - hy) * 0.35)
-                d.rectangle([hx - s, hy - 2, hx + s, fy + 1], outline=(255, 255, 255))
+                s = max(4 * U, (fy - hy) * 0.35)
+                for wdt in range(max(1, int(round(U)))): d.rectangle([hx - s - wdt, hy - 2 * U - wdt, hx + s + wdt, fy + U + wdt], outline=(255, 255, 255))
         frames[k] = im
-    # one strip, the keys stacked top to bottom, the feeds' own shape
-    strip = Image.new('RGB', (W, H * KEYS))
-    for k, im in enumerate(frames): strip.paste(im, (0, H * k))
+    # the keys in a grid, left to right then down (an HD strip would pass the WebP limit); every key kept for THE BOOK's screen
+    C, R = GRID[view]
+    strip = Image.new('RGB', (W * C, H * R))
+    for k, im in enumerate(frames):
+        strip.paste(im, ((k % C) * W, (k // C) * H)); im.save(os.path.join(out, '%s_post_%02d.png' % (view, k)))
     os.makedirs(os.path.dirname(os.path.abspath(dst)), exist_ok=True)
     strip.save(dst, 'WEBP', quality=72, method=6)
-    frames[0].save(os.path.join(out, '%s_post_00.png' % view)); frames[6].save(os.path.join(out, '%s_post_06.png' % view))
     print('WROTE', dst, os.path.getsize(dst))
     # the page's words and where the other crew's box rides in each key (the label sits on its top edge), into fight_drone.json
     js = os.path.join(os.path.dirname(os.path.abspath(dst)), 'fight_drone.json')
@@ -558,6 +563,7 @@ def post(view, out, dst):
     J.setdefault('_why', 'VAMILY rule 641 (ask row 1148): THE LAST POLICE DRONE, the fight\'s own loading screen; made by '
                  'tools/bohemia_coordinator_the_last_police_drone.py; the words are draft:true attempts for WORDS (the page draws them)')
     J['keys'] = KEYS; J['beat_ms'] = 500; J['count'] = len(THEIRS)
+    J.setdefault('frame', {})[view] = [W, H]; J.setdefault('grid', {})[view] = list(GRID[view])
     J.setdefault('words', {'draft': True, 'unit': 'BOHEMIA PD  AIR 2', 'patrol': 'PATROL 0447  CONTRACT LAPSED', 'mode': 'WHT HOT',
                            'zoom': 'NFOV  4.0x', 'dispatch': 'DISPATCH: 10-71 SHOTS FIRED', 'nounits': 'NO UNITS AVAILABLE',
                            'heat': 'HEAT SIGNATURES', 'uplink': 'UPLINK', 'lost': 'SIGNAL LOST', 'batt': 'BATT', 'where': '36.1699N  115.1398W'})
@@ -565,7 +571,7 @@ def post(view, out, dst):
     for k in range(KEYS):
         th = proj[str(k)]['theirs']
         xs = [p[0] for p in th] + [p[2] for p in th]; ys = [p[1] for p in th] + [p[3] for p in th]
-        box.append([round((min(xs) + max(xs)) / 2, 4), round(min(ys) - 10.0 / H, 4)])
+        box.append([round((min(xs) + max(xs)) / 2, 4), round(min(ys) - 10.0 * U / H, 4)])
     J.setdefault('box', {})[view] = box
     json.dump(J, open(js, 'w'), indent=1)
 
