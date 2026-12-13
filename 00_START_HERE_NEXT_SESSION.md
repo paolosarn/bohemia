@@ -1,3 +1,12 @@
+WILD ONE (wild-one-01gkdyuwav): 12/13 LATEST -- block handoffs/WILD.md. VAMILY rule 637 (a)(b)(c), ask rows 1122 to 1124 (Paolo 12/13:
+'the map tile underneath us is like a bunch of like suburb houses... I'm still going around killing one cheap ass lion... or 2 of them or 3 of them').
+BUILD 12/13n - THE WILD IS WILD (2a92a91ac), BUILT, SEEN IN PICTURES, NOT YET IN HIS HANDS: every fight past the city's edge is on its own wild ground
+(13 of 13 were city boards: now the desert, Red Rock's canyon, the lodge's pass, the dam's lake ring; no concrete wash out there); the map's circle
+sees farther on open ground (20), from hills and mountains more (x1.25, x2), the fight keeps no sight (588(b)); a beast band reads his company (Red
+Rock's lion is three, the biggest the lab's named champion; the lodge's bear and the cave's sloth champions; the giants still one). Gates THE WILD
+FIGHTS ON WILD GROUND 6/0, A STRONG COMPANY NEVER MEETS A LONE WEAK BEAST 8/0. Record records/BOHEMIA_WILD_ONE_THE_WILD_FIGHTS_ON_WILD_GROUND_12_13_26.md;
+pictures records/target/wild_one/. TAB: RUN (leave the city, take a place's fight).
+
 PATROL ONE (session_01GKDyuvZyGVDWYTwoRJfing): 12/13 LATEST -- block handoffs/PATROL.md. Ask row 1126 (Paolo 12/13: 'a full sweep of all
 this AI slop... you're not helping me fight against the slop'). THE SCORECARD records/BOHEMIA_PATROL_ONE_THE_SCORECARD_12_13_26.md: ask
 rows 1000 to 1125 and his 13 newest screenshots re-played on the commit the site serves, upright and sideways, from a new game and his
