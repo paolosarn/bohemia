@@ -10542,11 +10542,18 @@ GATES = [
      "not, and their places in the cap go to his fighters (the live fight headless: 9 + 3 on the road, 12 at a lair); the door and the "
      "danger read ask the camp book; every one of the eighteen has its 'gone' line and his job's price on the end screen; the meet card "
      "says it (--plant: K1 K2 K4 red). about 10 s", True),
+    ('SAY LESS AND LET HIM SCROLL', ['node', 'gates/say_less_and_let_him_scroll_gate.js'],
+     "SAY LESS ONE gate, 12/13, VAMILY rule 643 with 642(a) (Paolo 12/13, his clinic: 'so much description for nothing a bunch of icons and "
+     "UI garbage for nothing when in doubt allow me to scroll down... for all stores for everything in the settlement'; records/"
+     "BOHEMIA_SAY_LESS_ONE_12_13_26.md). His late save at the phone upright, sideways and his 1920 x 1080: every screen of three towns and "
+     "his camp: nothing cut with '...', nothing lost under the glass (a long sheet scrolls), the keeper's one sentence whole, the clinic a "
+     "row a man (name, wound, 'N days to M', TREAT with the price) and nothing it cannot treat, the camp says less, no wait menu, no line "
+     "saying a service is not there. --plant puts the old squeeze back and goes red."),
     ('THE WAIT WORKS', ['node', 'gates/the_wait_works_gate.js'],
      "CAMP NINE gate, 12/6, VAMILY rule 567(b)(d) (Paolo 12/6: 'The mechanic of having time pass and camping in a town and healing in a "
      "town is just completely broken, bro. So fix that.'; records/BOHEMIA_CAMP_NINE_THE_WAIT_12_6_26.md); RE-AIMED 12/7 by CAMP TEN to rule "
      "572 (Paolo 12/6: 'I don't give a fuck about healing and staying in camp until the debuffs go away. Just the hp is what matters'; "
-     "records/BOHEMIA_CAMP_TEN_BACK_ON_THEIR_FEET_12_7_26.md). The module: 1 HOUR, TILL MORNING (06:00) and TILL HEALED (the hit points only: "
+     "records/BOHEMIA_CAMP_TEN_BACK_ON_THEIR_FEET_12_7_26.md). RE-AIMED 12/13 by SAY LESS ONE to rule 642 (one rest button, the strip and 1 HOUR deleted, every wait stops at the morning). The module: TILL MORNING (06:00) and TILL HEALED (the hit points only: "
      "a wound and armour never hold it; an empty bag with the hit points full is not stuck) and its math (the slowest man's hit points in "
      "hours, the doses those hours take); the demo, phone upright and a laptop, his HEAL, the strip's keys and HIT THE ROAD tapped: a company "
      "down on hit points with a two-day injury in a town: TILL HEALED stops when the hit points are full (hours, not days), the injury still "
