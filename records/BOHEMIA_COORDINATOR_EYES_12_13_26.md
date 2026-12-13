@@ -76,3 +76,9 @@ Sure findings (read straight off the screenshots, not from my taps):
 - L4 NO PHONE IN THE SHOP (already found on the phone, round one; still true at 12/13l on the laptop).
 What is good on the laptop: the map and the town both fill the whole width with no stretching and no black side bars.
 NOT checked on the laptop yet: the crew screen, the fight, an event, his place, the perk tree, scavenging.
+
+## ROUND THREE, AGAIN AFTER STORE THREE's 12/13o (on build 12/13q, the same day-52 save, 1920 x 1080, the smith only)
+Picture: records/target/coordinator_eyes/wide_1920_smith_day52_12_13q.png. On the laptop: the shelf is now a left column of big
+slots with readable prices (better). Still wrong on the laptop: L2 the bottom 300 px of the screen is still flat black; the panel is
+see-through, so the town's people and buildings show through the bag, which reads as faint lines with no slots drawn; the phone is
+still not in the shop. For WIDE ONE (queued). The phone-size check of 12/13o is the patrol's.
