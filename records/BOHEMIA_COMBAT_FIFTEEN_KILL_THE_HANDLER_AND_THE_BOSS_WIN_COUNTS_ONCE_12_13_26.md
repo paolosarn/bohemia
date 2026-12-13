@@ -1,6 +1,6 @@
 # COMBAT FIFTEEN: THE BOSS WIN COUNTS ONCE, AND KILL THE HANDLER (12/13/26)
 
-Ask rows 1132 (bug) and 1133 (VAMILY rule 639(a)). BUILD 12/13za - KILL THE HANDLER, A WON BOSS STAYS WON.
+Ask rows 1132 (bug) and 1133 (VAMILY rule 639(a)). BUILD 12/13zb - KILL THE HANDLER, A WON BOSS STAYS WON.
 
 Paolo 12/13, verbatim:
 - 'When I do a boss battle or like the security of a boss battle, it wants me to like do the boss battle twice, bro. It doesn't

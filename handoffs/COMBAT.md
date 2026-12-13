@@ -1,7 +1,7 @@
 # COMBAT (the fight) -- the handoff block (written only by COMBAT, newest first; older blocks: handoffs/COMBAT_ARCHIVE.md)
 
 COMBAT FIFTEEN (combat-fifteen; ask rows 1132 and 1133, VAMILY rule 639(a); 499(h), 495, 565): 12/13 LATEST -- DONE, SHIPPED,
-BUILD 12/13za - KILL THE HANDLER, A WON BOSS STAYS WON, NOT YET SEEN BY HIM. Record:
+BUILD 12/13zb - KILL THE HANDLER, A WON BOSS STAYS WON, NOT YET SEEN BY HIM. Record:
 records/BOHEMIA_COMBAT_FIFTEEN_KILL_THE_HANDLER_AND_THE_BOSS_WIN_COUNTS_ONCE_12_13_26.md (s1 measured, s5 the after); pictures and the
 clip in records/target/combat_fifteen/.
 (1) ROW 1132, THE BOSS WIN COUNTS ONCE. MEASURED BY PLAY (the demo upright, THE POT won on AUTO): the plain LEAVE path was sound; the hole
