@@ -47,6 +47,15 @@ let srv = null;
         lot, words, tag: lot && lot.sign && lot.sign.drawn ? lot.sign.word : null,
         signOnGlass: (!!sg && sg[2] > 0 && sg[0] < sc.width && sg[3] > 0 && sg[1] < sc.height) || !!(lot && lot.sign && lot.sign.edge) };
     });
+    /* every other door, tapped where the screen says it is: the lot's plate never takes another door's tap */
+    r.stolen = [];
+    for (const k of r.order.filter(k => k !== 'lot' && k !== 'build')) {
+      await p.evaluate(() => { const s = document.getElementById('sheet'); if (s.classList.contains('on')) document.getElementById('close').click(); }); await p.waitForTimeout(120);
+      const xy = await p.evaluate(k => BohemiaSettlement.where(k), k); if (!xy) continue; await p.waitForTimeout(100);
+      await p.mouse.click(xy.x, xy.y); await p.waitForTimeout(220);
+      if (await p.evaluate(() => BohemiaSettlement.state.open) === 'lot') r.stolen.push(k);
+    }
+    await p.evaluate(() => { const s = document.getElementById('sheet'); if (s.classList.contains('on')) document.getElementById('close').click(); });
     out.places.push(Object.assign({ name: pl.name, tier: pl.tier }, r));
     if (pl.name === 'HENDERSON' || pl.name === 'JEAN' || pl.name === 'THE STRIP (Mob)') await p.screenshot({ path: path.join(OUT, TAG + '_' + pl.name.replace(/[^A-Z]+/gi, '_') + '.png') });
   }
@@ -85,6 +94,6 @@ let srv = null;
   fs.writeFileSync(path.join(OUT, 'MEASURE_' + TAG + '.json'), JSON.stringify(out, null, 1));
   const has = out.places.filter(x => x.has), glass = has.filter(x => x.onGlass || x.signOnGlass), tagged = has.filter(x => x.tag);
   console.log(TAG + ': places ' + out.places.length + ', with a lot ' + has.length + ', lot on the glass ' + glass.length + ', SCAVENGE shown ' + tagged.length +
-    '; camp lot ' + camp.has + ' tag ' + camp.tag + '; crowd ' + JSON.stringify(crowd) + '; errors ' + errs.length);
+    ', doors stolen by the lot ' + out.places.reduce((a, x) => a + x.stolen.length, 0) + '; camp lot ' + camp.has + ' tag ' + camp.tag + '; crowd ' + JSON.stringify(crowd) + '; errors ' + errs.length);
   await b.close(); srv.kill();
 })().catch(e => { console.error(e); try { srv.kill(); } catch (x) {} process.exit(1); });

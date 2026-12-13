@@ -46,8 +46,8 @@ ok('A5 measured: a tap on a stranger opened him talking at once, named by what h
 console.log('\nB  rule 629(b): SCAVENGE in sight');
 ok('B1 the lot hangs its own plate: SCAVENGE, or PICKED CLEAN when nothing is left (the dead still count)',
   /DOOR_SIGNS\.lot = 'scav';/.test(SCREEN) && /if\(DOOR_SIGNS\[k\] === 'scav'\) return scavSign\(\);/.test(SCREEN) && /return live \? 'SCAVENGE' : 'PICKED CLEAN';/.test(fn(SCREEN, 'scavSignWord') || '') && /deadLeft\(\) > 0/.test(fn(SCREEN, 'scavSignWord') || ''));
-ok('B2 a plate off the glass is pinned at the edge, kept off the phone, and a tap there pans to the lot',
-  /if\(x \+ w > m && x < GW - m\) return null;/.test(fn(SCREEN, 'scavEdge') || '') && /FIT\.phone/.test(fn(SCREEN, 'scavEdge') || '') && /if\(sk === 'lot' && view\.lotEdge\) try\{ where\('lot'\); \}/.test(SCREEN));
+ok('B2 a plate off the glass is pinned at the edge, kept off the phone and off every other door, a tap there pans to the lot, and the plate never takes a tap off another door',
+  /if\(x \+ w > m && x < GW - m\) return null;/.test(fn(SCREEN, 'scavEdge') || '') && /FIT\.phone/.test(fn(SCREEN, 'scavEdge') || '') && /never on another door/.test(fn(SCREEN, 'scavEdge') || '') && /if\(hit === 'lot' && scavDoorsOnGlass\(\)/.test(SCREEN) && /if\(sk === 'lot' && view\.lotEdge\) try\{ where\('lot'\); \}/.test(SCREEN));
 var cl = fn(SCREEN, 'campLot') || '';
 ok('B3 the camp has its own lot on open ground (no other piece, off the walk\'s blocks), and it opens the town\'s lot sheet',
   /campLot\(\); return; \}/.test(SCREEN) && /hits\(r\) \|\| walled\(r\)/.test(cl) && /ORDER\.push\('lot'\)/.test(cl) && /if\(S\.camp && k !== 'lot'\)\{ campSheet\(k\); return; \}/.test(SCREEN));
@@ -55,6 +55,8 @@ ok('B3 the camp has its own lot on open ground (no other piece, off the walk\'s 
   var M = json(DIR + f), P = M ? M.places : [], lots = P.filter(function (x) { return x.has; }), shown = lots.filter(function (x) { return x.tag === 'SCAVENGE' && (x.onGlass || x.signOnGlass); });
   ok('B4 measured ' + (/side/.test(f) ? 'sideways' : 'upright') + ': every place with a searchable lot shows SCAVENGE on the glass, and the camp too',
     lots.length === 26 && shown.length === 26 && !!M.camp && M.camp.has && M.camp.tag === 'SCAVENGE' && M.errors.length === 0, shown.length + ' of ' + lots.length + ', camp ' + (M && M.camp && M.camp.tag));
+  var stolen = P.reduce(function (a, x) { return a.concat((x.stolen || []).map(function (k) { return x.name + ' ' + k; })); }, []), tapped = P.filter(function (x) { return Array.isArray(x.stolen); }).length;
+  ok('B5 measured ' + (/side/.test(f) ? 'sideways' : 'upright') + ': every other door tapped where the screen puts it opens itself, never the lot (the plate stole 2 of 396 before the fix)', tapped === 26 && stolen.length === 0, stolen.slice(0, 3).join('; ') || tapped + ' places');
 });
 
 console.log('\nC  rule 629(c): played end to end at phone size');
