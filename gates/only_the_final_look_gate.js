@@ -99,10 +99,16 @@ async function one(profile) {
     ok('F1 no dead file requested, title to 12 s after GO (' + d.loads.length + ' requests' + (dead.length ? '; dead: ' + [...new Set(dead.map((l) => l.url))].join(' ') : '') + ')', dead.length === 0);
     /* F2 */
     const held = await page.evaluate(() => { const f = document.getElementById('cityFrame'); let w = null; try { w = f.contentWindow; } catch (e) {}
-      return { timedOut: window.__FINAL_LOOK_TIMED_OUT || null, readyAt: w && w.FINAL_LOOK ? w.FINAL_LOOK.readyAt : null, asks: w && w.FINAL_LOOK ? w.FINAL_LOOK.asks : 0, now: w ? w.mapFinalLook && w.mapFinalLook() : null, why: w && w.FINAL_LOOK ? w.FINAL_LOOK.why : null }; });
+      return { timedOut: window.__FINAL_LOOK_TIMED_OUT || null, readyAt: w && w.FINAL_LOOK ? w.FINAL_LOOK.readyAt : null, asks: w && w.FINAL_LOOK ? w.FINAL_LOOK.asks : 0, now: w ? w.mapFinalLook && w.mapFinalLook() : null, why: w && w.FINAL_LOOK ? w.FINAL_LOOK.why : null,
+        under: !!(w && ((typeof w.mapUnderAPlace === 'function' && w.mapUnderAPlace()) || (w.LOOP && w.LOOP.open))), light: w && w.FINAL_LOOK ? (w.FINAL_LOOK.light | 0) : 0 }; });
     R.held = held;
-    ok('F2 the loading screen held GO until the final look was in (asked ' + held.asks + ' times, ready ' + (held.readyAt !== null ? 'yes' : 'no') + ', timed out: ' + (held.timedOut || 'no') + ')',
-      !held.timedOut && held.asks > 0 && held.readyAt !== null && held.now === true);
+    /* RE-AIMED 12/13 (SWEEP FIVE, ask row 1138, to the newer rules; red on main before it: 'a person on the glass'): twelve seconds after
+       GO a new game stands in its first town, and the map under a place draws nothing (MOTION 3's __THE_MAP_RESTS_UNDER_A_PLACE__, 11/9),
+       so a person on the map's glass cannot be counted there; and a stranger's new game streams the far painting in behind the town
+       (__A_NEW_GAME_DOES_NOT_WAIT_FOR_THE_FAR_PAINTING__, the map's tape covering until it lands). What GO waited for is the look it was
+       held for (readyAt, never the timer); the look 'now' is asked only of a map that is his screen. */
+    ok('F2 the loading screen held GO until the final look was in (asked ' + held.asks + ' times, ready ' + (held.readyAt !== null ? 'yes' : 'no') + ', timed out: ' + (held.timedOut || 'no') + (held.under ? '; now under a place: ' + (held.why || 'complete') : '') + ')',
+      !held.timedOut && held.asks > 0 && held.readyAt !== null && (held.now === true || held.under));
     /* F3 */
     const cen = {};
     let blocks = 0, blocksAt = null;
