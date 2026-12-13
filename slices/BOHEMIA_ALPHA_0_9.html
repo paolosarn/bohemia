@@ -34,6 +34,7 @@
      out of the phone's glass and back into it, on the music's eighth, under half a second, the tape's tracking band (slices/bohemia_phone_pop.js) -->
 <script src="bohemia_phone_pop.js"></script>
 <script src="bohemia_motion.js"></script>
+<script src="bohemia_fight_drone.js"></script>  <!-- THE COORDINATOR 12/13 (VAMILY rule 641, ask row 1148): THE FIGHT'S OWN LOADING SCREEN, THE LAST POLICE DRONE: the zoom into a fight dies -->
 <script src="bohemia_frame_meter.js"></script>  <!-- PLUMBER 4 (rule 400(a)): THE FRAME METER, every screen, off and invisible unless switched on (Shift+F, or BohemiaFrameMeter.show()) -->
 <!-- UI 4 [nothing pops, voices clear, tooltips] (rule 324, rule 316's tooltip note; asks 322, 312): every pop-up comes in and
      goes out on the beat, every box a person speaks from stands clear of the phone, a held finger shows a plain line (slices/bohemia_ui_nothing_pops.js) -->
@@ -12709,6 +12710,11 @@ function nfOpen(d){
      the fight's page is built under it (the build's stall never shows a loading picture), then the map turns into the board
      (slices/bohemia_motion.js, BohemiaMotion.dive). Without the motion layer the page is built one eighth later, as before. */
   var tok = NF.tok = (NF.tok || 0) + 1, go = function(){ if (NF.tok === tok && CITYFIGHT) nfBuild(d); };
+  /* __THE_FIGHT_HAS_ITS_OWN_LOADING_SCREEN__ (the coordinator 12/13, VAMILY rule 641, a NEW RULING over 407; Paolo: 'that overworld
+     transition zooming in stuff honestly it just looks so ugly bro. It makes people confused'): the zoom down dies; THE LAST POLICE
+     DRONE (slices/bohemia_fight_drone.js) covers the glass, the fight is built under it, and it cuts in on the one when the board is up.
+     The zoom below stays only for a page without it (window.__FIGHT_DRONE_OFF). */
+  try { if (window.BohemiaFightLoad && BohemiaFightLoad.show(d, go)) return true; } catch (_e) {}
   try { if (window.BohemiaMotion && BohemiaMotion.dive && BohemiaMotion.dive.down(d, go)) return true; } catch (_e) {}
   setTimeout(go, 250);
   return true;

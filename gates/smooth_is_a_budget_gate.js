@@ -242,6 +242,7 @@ const say = (r) => r ? r.fps + ' fps, median ' + r.p50 + ' ms, worst ' + r.max +
     try {
       await d.fr.evaluate((z) => { try { travelStop(); } catch (e) {} try { if (window.MEET) MEET.walk = 0; } catch (e) {} setZoomAt(z); try { camHold(); } catch (e) {} render(); }, stops.far);
       await sleep(4000);
+      await M(() => { window.__FIGHT_DRONE_OFF = true; });   /* rule 641: the zoom is measured where it still runs (a page without the drone screen) */
       const n0 = await M(() => BohemiaMotion.dive.log.length), g0 = await d.fr.evaluate(() => ({ z: MAP_GROUND.zoomReuses | 0, c: [city.x, city.y] }));
       await d.fr.evaluate((c) => { const pm = partyMath('job', { skulls: 1 }), roster = []; for (let i = 0; i < pm.count; i++) roster.push({ arch: 'human' });
         cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: 'A road crew', faction: null, draft: true, roster, party: pm, street: true, why: 'party:smooth-gate-4x', at: { gx: c[0] + 2, gy: c[1] + 1 } }); }, g0.c);
