@@ -1,5 +1,41 @@
 # COMBAT (the fight) -- the handoff block (written only by COMBAT, newest first; older blocks: handoffs/COMBAT_ARCHIVE.md)
 
+COMBAT FIFTEEN (combat-fifteen; ask rows 1132 and 1133, VAMILY rule 639(a); 499(h), 495, 565): 12/13 LATEST -- DONE, SHIPPED,
+BUILD 12/13za - KILL THE HANDLER, A WON BOSS STAYS WON, NOT YET SEEN BY HIM. Record:
+records/BOHEMIA_COMBAT_FIFTEEN_KILL_THE_HANDLER_AND_THE_BOSS_WIN_COUNTS_ONCE_12_13_26.md (s1 measured, s5 the after); pictures and the
+clip in records/target/combat_fifteen/.
+(1) ROW 1132, THE BOSS WIN COUNTS ONCE. MEASURED BY PLAY (the demo upright, THE POT won on AUTO): the plain LEAVE path was sound; the hole
+    was the fight's save at its start (engine/bohemia_fight_start.js, rule 233): it held the bell until the map had saved the fall, so a
+    page that died on the loot screen (or in the 400 ms after LEAVE before his fall ran) put every key back and handed THE POT's fight again
+    at turn one, his card up. The same for THE FILTER's robots and THE CLIMB's riggers (MFIGHT/RFIGHT lived in memory only), and the map
+    knew which boss had ended only from S.fighting. FIX (__A_WON_FIGHT_STAYS_WON__): BohemiaFightStart.won() turns the record into the win
+    the moment nfOverIn has kept the wounds and levels (nothing is ever put back over a won fight); the shell sends the hand-over's why with
+    every fight's end and, after a page death, hands the map the win once it is up (BOHEMIA_FIGHT_WON_BACK in the city frame, told to every
+    end listener synchronously before the save); bohemia_his_map.js reads the boss off the why and writes a won boss into the save the moment
+    the end arrives (S.endDue, caught up at load); an end naming another fight lets a stale S.fighting go (MAKE CAMP NEARBY left it);
+    bohemia_bosses.js reads its robot and riggers off the why and writes a won robot down at once; no door, robot or rigger asks while the
+    shell holds a fight. window.__WON_FIGHT_REWINDS is the gate's before. Loot left on the end screen when the page dies is lost (BB's rule).
+(2) ROW 1133, KILL THE HANDLER (__KILL_THE_HANDLER__ in slices/BOHEMIA_FIGHT.html; numbers ours.json kill_the_handler, TUNING's): MEASURED
+    his exact case headless: ringed by robots, the keeper one tile past reach, AUTO struck a robot twice; the keeper was not even named (a
+    ringed man never walked, nameFocus names only men somebody can reach). NOW handlerOf (the last mechanic while his machines stand, a
+    raiser, a drone pilot, a kind in kill_the_handler.commands) is the named man over everyone; joinFrom's PUSH lets a ringed man of ours step
+    out to him when the free swings' expected hurt is at most push_hurt_share 0.35 of his health and armour (pushOk), once a turn
+    (push_tries_a_turn), a landed free swing ends the walk (BB) and he fights where he stands; handlerBlow takes any blow on him over every
+    other; THE LANE walks a heavy man (armour 160+) toward him. AFTER: 20 FILTER fights, keeper down round 5.89 -> 5.11, fights 6.3 -> 5.5
+    rounds, won 19 and 19; the page clip (tools/bohemia_combat_fifteen_handler_clip.js): before 0 blows on the keeper and 9 on robots, now 7
+    and 0, pushed through.
+GATES: KILL THE HANDLER 14/0 (new); A WON BOSS STAYS WON 8/0 (new, the live demo at phone size, the page crashed and the game opened again; its reopen reads the dead phone's storage onto a fresh browser: a second tab after chrome://crash sometimes never commits on this box, clean main too); THE FIGHT SAVES
+AT ITS START 6/0 (S3 re-aimed to 12/13: a won fight stays won; S3b new: a lost fight on the loot screen still restarts, rule 233);
+AUTO NEVER WASTES A TURN 9/0 (G4 counts a push to a handler apart, rule 639(a); the lane holds its ground and never walks back: it had made G1 4 wasted turns); THE BIG SWING 19/0; EVERY MAN ACTS ON AUTO 22/0;
+THE BESTIARY IS NO FATTER 10/0; AUTO KNOWS ITS MAN 11/0; CLIMB OR ATTACK 6/6; THE BESTIARY 10/0; THE FIRST BOSS CHANGES THE MAP 18/0
+(before the change); AUTO KILLS ONE AT A TIME 11/1 (F9 red on clean main too, the same line); DEMO BUILD 25/0; PAGES PUBLISH 31/0.
+Pre-push pass green but for the named reds; full suite unmeasured since this sha.
+NOT DONE / NEXT: a beastmaster whose death stops his dogs (BESTIARY: then one row in kill_the_handler.commands); a place's and a road event's
+fight after a page death are never refought but their pay is not handed back; MAKE CAMP NEARBY at a boss's card leaves his flag until
+another fight ends; the loot left on the end screen when the page dies; TUNING may tune push_hurt_share and heavy_armour.
+[bb] Battle Brothers' necromancer is the fight: the dead stand while he stands; the player's plan is the lane to him through the free swings.
+[analog horror] the keeper's robots drop the frame he does, mid-step, on the same tape.
+
 COMBAT FOURTEEN (combat-fourteen; VAMILY rule 591 with 556, 499(h), 565(d)): 12/10 LATEST -- DONE, SHIPPED, BUILD 12/10c - MORALE
 MATTERS, AND YOU SEE IT, NOT YET SEEN BY HIM. Research first: records/BOHEMIA_COMBAT_FOURTEEN_MORALE_MATTERS_RESEARCH_12_10_26.md
 (e83b5d52a; s5 the after, the pictures in records/combat14/).
