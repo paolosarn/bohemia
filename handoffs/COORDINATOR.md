@@ -10,6 +10,9 @@ tools/bohemia_combat_the_fight_poses.py into <out>/posed), filmed for the VOTE c
 His verdict on the card decides: keep, another camera, more stabs, or the zoom back (window.__FIGHT_DRONE_OFF).
 
 QUEUED, open in a turn where Paolo is present (create_session needs his approval):
+- FONT ONE: ask row 1165, rule 644 (f): the three game fonts (slices/fonts/BohemiaROM, BohemiaCasing, BohemiaBody: 116 letters, English
+  only) get the Latin accents the Spanglish already uses (á é í ó ú ñ ü ¿ ¡, then the rest of Latin-1), drawn in each font's own pixel
+  style; find where the fonts are made (tools/) and extend that, never a fallback font.
 - VOTES ONE: his 12/13 VOTE export (records/BOHEMIA_PAOLO_VOTES_12_13_26.txt), ask rows 1150 and 1155 to 1159: the church clock song
   out; the original perk icons back and a real perk tree designed; the fight song harder; the VHS UI as 'copy of the copy' with unimportant
   elements lower; the fauxhawk wolf cut wider in the middle; the green pool song out, the families line rewritten. (The settlement half of
