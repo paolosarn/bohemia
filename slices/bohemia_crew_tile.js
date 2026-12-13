@@ -120,16 +120,36 @@
     + 'html body .ctile>i.mk.up{background:linear-gradient(#f4cf7c,#d9a650)!important;color:#140d05!important}';
   function css(doc) { doc = doc || document; if (doc.getElementById('crewtile-css')) return; var s = doc.createElement('style'); s.id = 'crewtile-css'; s.textContent = CSS; (doc.head || doc.documentElement).appendChild(s); }
 
-  /* fill a box the screen sized: his face, his first name, the one mark. Nothing here sets the box's size. */
+  /* __ONE_NAME_ONE_MAN__ (PATROL ONE 12/13/26, ask row 1126, the scorecard's N2). MEASURED on the live build's late save (twelve men,
+     nine hired at the Colorful and Blues posts with real taps): three tiles read RAUL (RAUL BLACKWOOD, RAUL CARRASCO and the crew's
+     own RAUL), because the tile shows a first name and the posts hire first names that repeat. Battle Brothers never lets two men
+     read the same. label(man, crew): his first name, alone when no other man in the same company shares it; when one does, his first
+     name and his surname's first letter (RAUL B., RAUL C.); when that letter is shared too, his first initial and his whole surname
+     (R. BLACKWOOD). A man with one name keeps it. crew is the company the screen draws (men or their names) */
+  function label(m, crew) {
+    var n = String((m && m.name) || '').trim(), w = n.split(/\s+/), first = w[0] || '';
+    if (!crew || !crew.length || w.length < 2) return first;
+    var last = w[w.length - 1], same = 0, sameLetter = 0;
+    for (var i = 0; i < crew.length; i++) {
+      var on = String((crew[i] && (crew[i].name || (typeof crew[i] === 'string' ? crew[i] : ''))) || '').trim(); if (!on || on === n) continue;
+      var ow = on.split(/\s+/); if (ow[0] !== first) continue;
+      same++; if (ow.length > 1 && ow[ow.length - 1].charAt(0) === last.charAt(0)) sameLetter++;
+    }
+    if (!same) return first;
+    return sameLetter ? first.charAt(0) + '. ' + last : first + ' ' + last.charAt(0) + '.';
+  }
+
+  /* fill a box the screen sized: his face, his first name (label(): never one another man in the company wears), the one mark.
+     Nothing here sets the box's size. o.crew: the company the screen draws, so two men never read the same */
   function fill(el, m, o) {
     o = o || {}; css(el.ownerDocument);
     el.classList.add('ctile');
     el.appendChild(face(m));
-    var b = el.ownerDocument.createElement('b'); b.textContent = String((m && m.name) || '').split(' ')[0]; if (b.textContent.length > 7) b.dataset.long = '1'; el.appendChild(b);
+    var b = el.ownerDocument.createElement('b'); b.textContent = label(m, o.crew); if (b.textContent.length > 7) b.dataset.long = '1'; el.appendChild(b);
     var mk = o.mark === undefined ? markOf(m) : o.mark;
     if (mk) { var i = el.ownerDocument.createElement('i'); i.className = 'mk ' + (mk.kind === 'days' ? 'days' : 'up'); i.textContent = mk.text; i.setAttribute('aria-hidden', 'true'); el.appendChild(i); el.dataset.mark = mk.kind; }
     return el;
   }
 
-  root.BohemiaCrewTile = { N: N, EYE_AT: EYE_AT, WIDE: WIDE, eyes: eyes, crop: crop, paintCrop: paintCrop, face: face, talk: talk, markOf: markOf, fill: fill, css: css };
+  root.BohemiaCrewTile = { N: N, EYE_AT: EYE_AT, WIDE: WIDE, eyes: eyes, crop: crop, paintCrop: paintCrop, face: face, talk: talk, markOf: markOf, label: label, fill: fill, css: css };
 })(typeof window !== 'undefined' ? window : this);

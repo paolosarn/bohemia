@@ -1,3 +1,12 @@
+PATROL ONE (session_01GKDyuvZyGVDWYTwoRJfing): 12/13 LATEST -- block handoffs/PATROL.md. Ask row 1126 (Paolo 12/13: 'a full sweep of all
+this AI slop... you're not helping me fight against the slop'). THE SCORECARD records/BOHEMIA_PATROL_ONE_THE_SCORECARD_12_13_26.md: ask
+rows 1000 to 1125 and his 13 newest screenshots re-played on the commit the site serves, upright and sideways, from a new game and his
+late save (day 52, 43,956 batteries, 12 men): PASS 54, FAIL 8 (the fight's face pop, handed; 7 never built), PARTLY 9, OPEN 26 (running
+lanes), NOT REPLAYED 11, NOT A SCREEN 16, SUPERSEDED 2; 12 new slop. BUILD 12/13m - THE TIP STAYS ON THE MAP, NO TWO RAULS, SEEN IN
+PLAY: DESI's map tip no longer rides into towns or over CREW's perk tree; no two men read the same name on CREW (RAUL, RAUL B., RAUL C.;
+a regression of his 11/3 'three of them are named the same'); Wendell's step says how to bag the meat (row 1000). Gate PATROL ONE 11/0.
+Every FAIL inside a running lane HANDED with its owner in the scorecard. TAB: RUN (CREW on the phone; the Mob's stew row).
+
 UI SEVENTEEN (session_01GKDyuuHG9bGdknHT9raScv): 12/13 LATEST -- block handoffs/UI.md. VAMILY rule 607 with 597(f), 565, 238; SWEEP ONE
 #10 and #11, HUNT ONE #12 (Paolo 12/12: 'make the aesthetic of many things very similar... full VHS UI on my phone... smaller buttons'; 12/13:
 'these inconsistencies is really breaking my heart'). BUILD 12/13l - ONE LOOK, THE PHONE IN SIGHT, BUILT, SEEN IN PICTURES, NOT YET IN HIS

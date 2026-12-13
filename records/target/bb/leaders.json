@@ -154,7 +154,7 @@
                         "b": ["{otherleader} fed us like kings. I didn't ask where the meat came from.", "Three days at {other}'s table. I still taste it."] },
     "debt_of_bodies": { "a": ["{other} owed us. They paid in men. They work my pits until the debt is gone.", "{otherleader} had no batteries, so he sent backs. Backs work."],
                         "b": ["We owed {other} for the water. We paid in men. Don't look at me like that, there was nothing else.", "My men are working {other}'s pits. Every one of them has a name. I wrote them down."] },
-    "threaten":       { "a": ["I told {otherleader} what happens to towns with no friends. He's paying now.", "{other} pays us to stay away. We stay away. For now."],
+    "threaten":       { "a": ["I told {otherleader} what happens to towns with no friends. He's paying now.", "Money from {other} keeps us away. We stay away. For now."],
                         "b": ["{otherleader} sent armed men to talk about our safety. We pay or we bleed.", "Ten percent to {other}, every week, or they come. You want to change that, the board is right there."] },
     "feud":           { "a": ["{other} is done. The road is cut and my men are on the wall.", "No more trucks to {other}. Not one. Let them eat their pride."],
                         "b": ["{otherleader} cut the road. My men are on the wall. If you go toward {other}, go with a gun.", "We are at war with {other}. Prices are up, the men are gone. Hire somebody else's."] },

@@ -12,8 +12,8 @@ THE COUNT, first pass (126 rows):
 
 | | rows |
 |---|---|
-| PASS (fixed, I saw it; 9 of them 'by data', from the game's own files) | 53 |
-| FAIL (still wrong: 1; never built: 8) | 9 |
+| PASS (fixed, I saw it; 9 of them 'by data', from the game's own files; 1 fixed by this lane) | 54 |
+| FAIL (still wrong: 1, handed; never built: 7) | 8 |
 | PARTLY (half fixed) | 9 |
 | OPEN (a lane is building it right now) | 26 |
 | NOT REPLAYED (a sound, or a spot I could not reach; reason on the row) | 11 |
@@ -30,8 +30,9 @@ The worst three you would hit today:
 3. In towns, the bar still has a black board with a martini on a stick, and the camp's kennel a dog silhouette on a stick. The
    camp's three signs you showed me are gone, but this kind of sign is not. Handed to SWEEP TWO.
 
-Two I fix myself (no lane owns them): Desi's map tip follows you into towns and covers the perk tree on CREW, and three of your men
-all read RAUL on the crew screen.
+Fixed by me (no lane owned them), in BUILD 12/13m: Desi's map tip no longer follows you into towns or covers the perk tree on CREW;
+your men never read the same name on CREW (RAUL, RAUL B., RAUL C.); and Wendell now says HOW to bag the meat: tap the bundle the
+fight leaves on the map.
 
 ## HOW I PLAYED (so nobody has to trust me)
 
@@ -54,9 +55,9 @@ all read RAUL on the crew screen.
 | F1 | 1055 | 'Bro are you fucking insane' (the big face) | the mood pop doubles a face for a beat; on auto, 4 faces were 3x size in one frame, covering men | up_F_t21_dead2.jpg | the fight's face (BOHEMIA_FIGHT.html FACE, 'the changed face's pop') | HANDED: FIGHT SCREEN SEVENTEEN |
 | F2 | 1092 | 'fat ass ugly button that says your place, why can't that be in the phone' | YOUR PLACE is gone, but on the map Desi's LOOK FOR GROUND and LATER are two fat buttons off the phone (and a road event's two choices, and Wendell's) | up_A_map_arrive.jpg, up_E_card.jpg, side_T_Mob_smith.jpg | slices/bohemia_your_place.js, slices/bohemia_road_events.js card | HANDED: HOME BASE THIRTEEN (the place card), UI SEVENTEEN (event and quest cards onto the phone) |
 | F3 | 1112 | 'never a black sign with a black stick' | the camp's three signs are real things now, but the bar keeps a black board with a martini on a stick (Blues, Mob) and the camp kennel a dog silhouette board on a stick | up_T_Blues_arrive.jpg, up_T_Homeless_arrive.jpg | the town frame's spot signs | HANDED: SWEEP TWO |
-| F4 | new | (law 13: no silhouette icon standing in for a thing; law 1) | Desi's map tip 'Tap anywhere on the map and we walk there' follows him into a town and lies over the perk tree on CREW | up_T_Blues_arrive.jpg, up_C_crew_open.jpg | slices/bohemia_ui_crashbox.js hints | MINE: fixed below |
-| F5 | new | (crew screen, rule 624: clean and readable) | three men read RAUL on the crew tiles (RAUL BLACKWOOD, RAUL CARRASCO and the crew's own RAUL); the tile shows only a first name | up_C_crew_open.jpg | slices/bohemia_crew_tile.js | MINE: fixed below |
-| F6 | 1000 | 'How am I supposed to do this?' | Wendell still only says 'Bag them and bring me the meat inside a day'; nothing tells him how to bag meat | side_T_Mob_smith.jpg | the Sausage Maker quest line | HANDED: the coordinator (QUEST LINES, queued) |
+| F4 | new | (laws 8 and 9: nothing pops up, nothing over what he is doing) | Desi's map tip 'Tap anywhere on the map and we walk there' follows him into a town and lies over the perk tree on CREW | up_T_Blues_arrive.jpg, up_C_crew_open.jpg | slices/bohemia_ui_crashbox.js hints | MINE: FIXED, BUILD 12/13m |
+| F5 | new | (crew screen, rule 624: clean and readable) | three men read RAUL on the crew tiles (RAUL BLACKWOOD, RAUL CARRASCO and the crew's own RAUL); the tile shows only a first name | up_C_crew_open.jpg | slices/bohemia_crew_tile.js | MINE: FIXED, BUILD 12/13m (a regression of his 11/3 complaint) |
+| F6 | 1000 | 'How am I supposed to do this?' | Wendell still only says 'Bag them and bring me the meat inside a day'; nothing tells him how to bag meat | side_T_Mob_smith.jpg | records/target/BOHEMIA_QUEST_LINES.json first_sale | MINE: FIXED, BUILD 12/13m (a won fight leaves a bundle on the map; one tap bags it; now the step says so) |
 | F7 | 1029 | '2000 batteries... make the icon like a car battery' | 43,956 still wears the small AA battery picture | up_T_Blues_arrive.jpg (top bar) | the top bar | HANDED: the coordinator (UI + COOK, never opened) |
 | F8 | 1018 | 'just a visual on the map... still in the crew' | never built (queued) | - | - | the coordinator |
 | F9 | 1019 | 'they'll have a cart of people behind them too' | never built; bands on the map have no cart | up_M2_mid.jpg | - | the coordinator |
@@ -72,7 +73,7 @@ Grades: PASS, FAIL, PARTLY, OPEN (a running lane is on it; the shot is how it lo
 
 | row | grade | what I saw | shot |
 |---|---|---|---|
-| 1000 | FAIL | see F6 | side_T_Mob_smith.jpg |
+| 1000 | PASS (fixed by PATROL ONE, BUILD 12/13m) | was FAIL (F6): the step now says to tap the bundle the fight leaves on the map | up_W_map_after_win.jpg, up_FIX_wendell_step.jpg |
 | 1001 | NOT REPLAYED | a hit sound: I cannot hear; SOUNDS' log is the only witness | - |
 | 1002 | PARTLY | Fluorescent Dawn is gone from every game file; whether the rest is creepy, not bubbly, needs his ear | - |
 | 1003 | PASS by data | a level rolls on the star column: 0 stars 1-3, 1 star 3-4, 2 stars 4, 3 stars 4-5 (rules.json). Note: 2 and 3 stars differ by one point at most, so he may still feel 'the same' (TUNING) | - |
@@ -209,8 +210,8 @@ THE_FACE_IS_NOT_DONE (1088, PASS), THE_BIG_FACE_IS_INSANE (1055, FAIL: the pop).
 
 | # | what | shot | who |
 |---|---|---|---|
-| N1 | Desi's map tip follows him into a town and over the perk tree on CREW (F4) | up_T_Blues_arrive.jpg, up_C_crew_open.jpg | MINE |
-| N2 | three men read RAUL on the crew tiles (F5) | up_C_crew_open.jpg | MINE |
+| N1 | Desi's map tip follows him into a town and over the perk tree on CREW (F4) | up_T_Blues_arrive.jpg, up_C_crew_open.jpg | MINE: FIXED 12/13m |
+| N2 | three men read RAUL on the crew tiles (F5) | up_C_crew_open.jpg | MINE: FIXED 12/13m |
 | N3 | the board shows one man with two faces: OCTAVIO PRIETO, THE SPEAKER, a bald man in goggles at the top, a long-haired face on his own job card under it (ONE ID, ONE WHOLE PERSON) | up_T_Blues_board.jpg | HANDED: SWEEP TWO |
 | N4 | every town sheet (hall, stall, smith, kennel, board, barber, pit) sends the phone away; the sheet carries its own X (law 16) | up_T_Blues_stall.jpg | HANDED: SWEEP TWO, UI SEVENTEEN |
 | N5 | after LATER, an empty DESI box (face, no words) stays on the map | up_A_map_after_later.jpg | HANDED: HOME BASE THIRTEEN |
@@ -219,9 +220,22 @@ THE_FACE_IS_NOT_DONE (1088, PASS), THE_BIG_FACE_IS_INSANE (1055, FAIL: the pop).
 | N8 | twelve faces over a tight block hide his own men; the city board is one suburb pattern repeated | up_F_turn1.jpg | HANDED: FIGHT SCREEN SEVENTEEN, WILD ONE |
 | N9 | on its side in Mob, Wendell's card eats every tap on the town until answered (no shop opens behind it) | side_T_Mob_smith.jpg | HANDED: UI SEVENTEEN (cards onto the phone) |
 | N10 | the stall's units read two ways: 'A stack of tape, 20 rolls' BUY 20, beside 'A roll of tape' SELL 2 for 1 | up_T_Blues_stall.jpg | HANDED: PRICES ONE |
-| N11 | the board: 'Anarchists pays us to stay away' (pays, not pay) | up_T_Blues_board.jpg | HANDED: WORDS (the coordinator) |
+| N11 | the board: 'Anarchists pays us to stay away' (pays, not pay) | up_T_Blues_board.jpg | MINE: FIXED 12/13m (records/target/bb/leaders.json) |
 | N12 | the kennel keeper's line ends cut: 'It's market day. Everybody's out and...' | up_T_Homeless_dogs.jpg | HANDED: SWEEP TWO |
 
 ## FIXED BY THIS LANE
 
-(filled as each build ships; a row flips to PASS only with the shot after)
+BUILD 12/13m - THE TIP STAYS ON THE MAP, NO TWO RAULS. Each re-played on the demo with his late save before it was called fixed.
+
+| # | was | now | proof (shot) | gate leg |
+|---|---|---|---|---|
+| N1 (F4) | DESI's map tip rode into towns and lay over the perk tree on CREW for its whole hold | the tip steps aside the moment the place on the glass is not the one it spoke for, or CREW is up (checked every 120 ms with the phone's own test for CREW); it never starts under CREW; cut before it was all typed, it comes back whole later | side_FIX_crew_tiles.jpg (CREW, no tip), up_FIX_hint_on_map.jpg (the tip where it belongs) | PATROL ONE N1a, N1b |
+| N2 (F5) | three tiles read RAUL on CREW. A REGRESSION: he said it 11/3 ('three of them are named the same'); the fix then made full names unique, and the 12/12 crew tile shows first names only | a tile adds a surname letter when two men share a first name: RAUL, RAUL B., RAUL C. (R. BLACKWOOD if the letter is shared too); the crew screen and the line-up picker both | up_FIX_crew_tiles.jpg, side_FIX_crew_tiles.jpg | PATROL ONE N2a, N2b, N2c |
+| 1000 (F6) | Wendell's step: 'bag the meat'; he could not tell how | the step and Wendell's wait say it: 'tap the bundle they leave on the map'. Measured first: a won fight against nine men leaves a bundle on the map (221 kg); one tap bags it; nothing ever said so | up_W_map_after_win.jpg (the bundle beside the company), up_FIX_wendell_step.jpg | PATROL ONE N3 |
+| N11 | 'Anarchists pays us to stay away' | 'Money from {other} keeps us away. We stay away. For now.' (reads right for every faction) | - | - |
+
+Row 1000 moves from FAIL to PASS on the words; the bundle itself was already in the game.
+
+Pre-push gates on this build: DEMO BUILD 25/0, PAGES PUBLISH 31/0, NO TWO MEN SHARE A NAME 9/0, THE CREW SCREEN SHOWS FACES 40/0,
+ONE WAY TO PICK YOUR MEN 19/1 (the one red reads commit 4f105f022 from git, which this shallow clone does not hold: the planted
+old pick, not the game; the same red on any shallow clone).

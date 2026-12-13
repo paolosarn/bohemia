@@ -617,7 +617,7 @@ function defaultForm(){
 function tileOf(d, m, mark){ var T = window.BohemiaCrewTile;
   if(!T){ var c = faceCanvas(m); c.className = 'head'; d.appendChild(c); var b = document.createElement('b'); b.textContent = m.name.split(' ')[0]; d.appendChild(b); return d; }
   if(mark === undefined) mark = fresh(m) ? {kind:'days', text:m.hurt.days + 'd'} : waiting(m) ? {kind:'up', text:'+'} : null;   /* the one that matters more: the wound */
-  return T.fill(d, m, {mark: mark}); }
+  return T.fill(d, m, {mark: mark, crew: S.crew}); }   /* PATROL ONE (__ONE_NAME_ONE_MAN__): the company, so two men never read the same */
 /* HIS WHOLE BODY IN THE MIDDLE OF HIS SLOTS (RUN TWO [the 3D models on your screens], 10/19, rule 121(e): 'BRO EVERYTHING IS A 3D
    MODEL NOW'): the 3D model his face was rendered from (PORTRAIT's crew rig, engine/bohemia_rig_bodies.js), in his own skin, at
    one render pixel to one point on a phone and two on a computer (whole phone pixels, never a fraction); a tap turns him one

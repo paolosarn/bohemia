@@ -851,8 +851,25 @@
     } catch (e) {}
     return '';
   }
+  /* the crew screen is up: the phone's own test (slices/bohemia_phone.js rosterWin: a page on the glass whose BohemiaPhone.P.roster()
+     answers, its frame not folded away), or the phone's YOUR COMPANY panel already on. MEASURED: the panel turns on a phone tick after
+     the roster is on the glass, so the panel alone let the plate sit on CREW for most of a second */
+  function rosterUp(w, depth) {
+    if (depth > 3) return false;
+    try { var fs = w.document.getElementsByTagName('iframe');
+      for (var i = 0; i < fs.length; i++) { var fw = null; try { fw = fs[i].contentWindow; if (!fw || !fw.document) continue; } catch (e) { continue; }
+        var r = fs[i].getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
+        try { var R = fw.BohemiaPhone && fw.BohemiaPhone.P; if (R && R.roster && R.roster() && !(fs[i].closest && fs[i].closest('[data-bm-folded]'))) return true; } catch (e) {}
+        if (rosterUp(fw, depth + 1)) return true; }
+    } catch (e) {}
+    return false;
+  }
+  function crewUp() { try { var c = document.querySelector('#bohphone .crewp'); if (c && c.classList.contains('on')) return true; } catch (e) {} return rosterUp(window, 0); }
+  /* __THE_HINT_STAYS_WHERE_IT_WAS_SAID__: the line was said for another place than the one on the glass, or CREW is up over it */
+  function elsewhere() { if (!SAY.k) return false; var st = phoneState(), scr = st && st.on ? st.screen : null; return scr !== SAY.k || crewUp(); }
   function asideIfCovered() {
-    if (SAY.busy && SAY.aside && (covered() || talkingElsewhere())) { SAY.aside(); if (SAY.el) SAY.el.style.display = 'none'; window.__HINT_ASIDE_COVERED = (window.__HINT_ASIDE_COVERED | 0) + 1; }
+    if (SAY.busy && SAY.aside && (covered() || talkingElsewhere())) { SAY.aside(); if (SAY.el) SAY.el.style.display = 'none'; window.__HINT_ASIDE_COVERED = (window.__HINT_ASIDE_COVERED | 0) + 1; return; }
+    if (SAY.busy && SAY.aside && elsewhere()) { SAY.aside(); if (SAY.el) SAY.el.style.display = 'none'; window.__HINT_ASIDE_ELSEWHERE = (window.__HINT_ASIDE_ELSEWHERE | 0) + 1; }
   }
   function hintTick() {
     if (!hintsOn()) { SAY.on = null; return; }
@@ -863,11 +880,17 @@
        the game's own screens comes over the place (the settings card, the barber's chair, the squad's tape, the title) goes at once,
        the way it goes for a building's sheet; cut before it was all typed, it comes back whole when the place is quiet again. */
     asideIfCovered();
+    /* __THE_HINT_STAYS_WHERE_IT_WAS_SAID__ (PATROL ONE 12/13/26, ask row 1126, the scorecard's N1; his screen laws 8 and 9).
+       MEASURED on the live build (BUILD 12/13k, upright): DESI's map line 'Tap anywhere on the map and we walk there' rode into a
+       town (the line was said for 'map', the town was on the glass) and lay over the perk tree on CREW for its whole hold. A line
+       belongs to the place it was said for: when the phone's place is another one, or the crew screen is up over it, the plate
+       steps aside at once (cut before it was all typed, it is not counted as said and comes back whole when that place is quiet) */
+    /* (the check itself is elsewhere() inside asideIfCovered, above: it runs on the 120 ms watcher too, so the plate goes the moment CREW or a town is up) */
     if (SAY.busy && SAY.el) placeSay(st);
     if (scr !== SAY.on) { SAY.on = scr; SAY.since = now(); return; }
     if (!scr || SAY.busy || !D.hints.lines[scr] || said()[scr]) return;
     var f = $('front'); if (f && f.style.display !== 'none') return;     /* never over the door */
-    if (covered()) { SAY.since = now(); return; }                       /* nor while a screen of the game's own is over the place (the barber's mirror, a card) */
+    if (covered() || crewUp()) { SAY.since = now(); return; }           /* nor while a screen of the game's own is over the place (the barber's mirror, a card, CREW) */
     if (talkingElsewhere()) { SAY.since = now(); return; }              /* __ONE_VOICE_AT_A_TIME__: nor while a card asks or the map's voice talks */
     if (scr === 'town' && townSheetOpen()) { SAY.since = now(); return; }   /* __THE_HINT_STEPS_ASIDE__: nor over a building's sheet */
     if (now() - SAY.since < (D.hints.quiet_ms[scr] || 8000)) return;

@@ -105,7 +105,7 @@
     d.dataset.pick = m.name; d.setAttribute('role', 'button'); d.tabIndex = 0;
     if (root.BohemiaCrewTile) {
       if (m.days > 0) d.classList.add('wounded');
-      root.BohemiaCrewTile.fill(d, { name: m.name, look: m.look }, { mark: m.days > 0 ? { kind: 'days', text: m.days + 'd' } : m.up ? { kind: 'up', text: '+' } : null });
+      root.BohemiaCrewTile.fill(d, { name: m.name, look: m.look }, { crew: o.crew, mark: m.days > 0 ? { kind: 'days', text: m.days + 'd' } : m.up ? { kind: 'up', text: '+' } : null });   /* PATROL ONE (__ONE_NAME_ONE_MAN__): two men never read the same */
       d.setAttribute('aria-label', m.name + (m.days > 0 ? ', hurt ' + m.days + ' days' : ''));
       return d;
     }
@@ -137,7 +137,7 @@
     if (o.go && o.act) { fight = o.act('', '', function () { var p = picked(); if (p.length) o.go.fn(p); }); fight.classList.add('mp-fight'); go.appendChild(fight); }
     w.appendChild(go);
     /* the same nodes every paint, so a tap never rebuilds a face (the head draws once a man) */
-    var cells = {}; men.forEach(function (m) { var c = cell(m, o); c.addEventListener('click', function () { tap(m.name); }); c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(m.name); } }); cells[m.name] = c; });
+    var cells = {}, oc = {}; for (var ok in o) oc[ok] = o[ok]; oc.crew = men; men.forEach(function (m) { var c = cell(m, oc); c.addEventListener('click', function () { tap(m.name); }); c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tap(m.name); } }); cells[m.name] = c; });
     var empties = slots.map(function () { return cell(null); });
     function picked() { return slots.filter(function (n) { return n; }); }
     function tap(n) {

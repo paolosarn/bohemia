@@ -11418,6 +11418,18 @@ GATES = [
      "ends it with exactly what he saw; S4 the demo upright: from Search the lot the shell's phone stays in its one place on the SCAVENGE "
      "page, the game draws no panel, a phone row sends a man, each find flies up to its own count in the top bar, the town pays them. "
      "Mutations: a plate put back, a dashed ring, the grid on, the crew in a column, a find with no picture: each caught. About 5 min", True),
+    ('PATROL ONE', ['node', 'gates/patrol_one_gate.js'],
+     "PATROL ONE gate, 12/13, ask row 1126 (PAOLO 12/13: 'I need you to do a full sweep of all this AI slop that is annoying me and pissing "
+     "me off... I tell you so often what's annoying, what's not working now, what's ugly, and you don't give a shit'). The patrol re-played "
+     "every complaint (ask rows 1000 to 1125) on the live build (records/BOHEMIA_PATROL_ONE_THE_SCORECARD_12_13_26.md) and fixed the two "
+     "no lane owned. N1a the tip's code: DESI's line steps aside on the 120 ms watcher when the phone's place is not the one it was said "
+     "for or CREW is up, and never starts under CREW; N1b the demo upright, his late save: the map's line up, CREW tapped, off the glass "
+     "in 700 ms; the line again, a town opened, off the glass in 700 ms. N2a no two men in a company read the same on a crew tile (three "
+     "Rauls: RAUL, RAUL B., RAUL C.); N2b the crew screen and the line-up picker hand the tile their company; N2c the demo upright from "
+     "gates/fixtures/patrol_one_late_save.json (day 52, twelve men, three RAUL), CONTINUE, CREW: every tile its own name. Planted: the "
+     "aside line out, label() back to the first name, the company not handed: each red. N3 (ask row 1000, 'How am I supposed to do this?'): "
+     "the Sausage Maker's step and Wendell's wait say to tap the bundle a fight against people leaves on the map, and carcass.json still "
+     "makes it; planted 'bag the meat' red. About 4 min (--no-real: under a second)", True),
     ('SEARCH THE LOT ANSWERS', ['node', 'gates/search_the_lot_answers_gate.js'],
      "TOWN FIX gate, 11/9, VAMILY rule 438(b) (ask line 524; PAOLO 11/8: 'I pressed search the lot, it says it'll take four hours, I press it and "
      "nothing happens'). MEASURED BEFORE: 8 of the demo's 14 places had a grey, dead lot from the first second (a park, a school, a prison under the "

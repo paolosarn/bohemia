@@ -199,12 +199,12 @@
      "who": "wendell",
      "at": "stall",
      "mark": "WENDELL WANTS MEAT",
-     "step": "Win a fight against people, bag the meat, and sell it to Wendell inside a day.",
+     "step": "Win a fight against people, tap the bundle they leave on the map to bag the meat, and sell it to Wendell inside a day.",
      "needs": {
       "dead": 1,
       "fresh_h": 24
      },
-     "waits": "You got nothing on you. Bag them after a fight. Bring the meat inside a day.",
+     "waits": "You got nothing on you. After a fight with people, tap the bundle they leave on the map. Bring the meat inside a day.",
      "says": "Good. You took the heads off, right? Heads go in the drum. Never in the grinder. Everybody knows that.",
      "options": [
       {
