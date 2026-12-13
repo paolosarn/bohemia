@@ -73,3 +73,28 @@ deal with have names, the street does not. Our stranger reads as his trade and n
 ## ROUTED
 - CITY ONE: boh.city.met and boh.city.known in slices/BOHEMIA_CITY_WORLD.html (the dead walk's met lists).
 - DIRECTION: the plate's lettering is draft (BohemiaCasing on the dark plate), to golden when it reviews town signs.
+
+## FOUND BY PLAY AFTER THE FIRST CUT, FIXED THE SAME ROUND
+- THE PLATE STOLE TWO DOORS: tapping every other door where the screen puts it (26 places, both shapes, 396 taps), 2 opened the lot
+  (the Church's hall upright, Indian Springs' clinic sideways): the tier pictures' plates were placed with no thought for the other
+  buildings, and the edge plate sat over a door near the edge. Now the lot's plate keeps off every other door in every picture, the
+  edge plate slides along the edge to a clear place (or stays over the lot itself), and a tap on the plate that lands on another door
+  goes to that door. 0 of 396 after. Gate TOWN ONE B2, B5.
+- THE NAME'S DIE MOVED THE STREET LINES: the tell roll drew from the street line's own die, so every stranger's line shifted by one; a
+  street speaker in the town got 'You're new here, huh?', whose first six sounds are all one mouth shape, and EVERY SPEAKER HAS A FACE
+  saw a still mouth. The tell now has its own die; every line that is not a name is the line it always was. EVERY SPEAKER HAS A FACE
+  10 of 10.
+
+## THE GATES RUN
+Green on the final tree: TOWN ONE 19/0, ASK THE CROWD 40/0, DEMO BUILD, PAGES PUBLISH, THE KENNEL AND THE YARD OPEN, SETTLEMENT PEOPLE,
+THE NAMES WIRED IN, THE TOWN FITS THE SCREEN, THE PHONE NEVER COVERS THE SCREEN, SETTLEMENT SIDEWAYS, THE RETINUE, THE CAMP IS PITCHED
+ON THE BOARD, CAMP HOLDS UNTIL HE ENDS IT, EVERY SPEAKER HAS A FACE 10/0.
+Red, and red the same way on main's own town screen (measured by swapping main's file in) or in another lane's code:
+- SETTLEMENT SCREEN: the barber's sheet (2 acts expected) and 'good claymore' on the shelf (main the same).
+- THE CAMP IS HIS OWN: K6 (the cook's door never joins after the hire), K7 (the compass), K8 (the map peek), main 11 red to our 9.
+- THE LOT IS BAKED WHILE HE READS W1: the press to the board 1.2 to 2.1 s against 1 s on this machine (main 2.0 s).
+- SEARCH THE LOT ANSWERS: its A4/A5 regexes want 'Nothing left' and 'Off one of the dead', the lines have said 'There's nothing left
+  on this lot' and 'We took it off one of the dead' since before this round (lotWhyNot, FIND_SAYS, untouched); it also ran out of time.
+- THE PHONE IS THE DOOR L1 (SETTINGS, PHONE ONE's); its L6 (THE SCAVENGE grows out of the lot) is green.
+- EVERY BUTTON ON THE PHONE B6 (the fight's line-up), THE SETTLEMENT LABELS (the shop's receipt lines), THE FOURTEEN EYES FOUND (the
+  jobs board, the fight's boards, and its barber leg crashed like SETTLEMENT SCREEN's).

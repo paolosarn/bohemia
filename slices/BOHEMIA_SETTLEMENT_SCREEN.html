@@ -5995,7 +5995,7 @@ function openPerson(p, said){
   var body = document.getElementById('sbody'); body.textContent = '';
   var r = null, line = said;
   if(!line){ var R = rng(seedOf(S.place.name + ':said:' + p.slot + ':' + (S.day||0)));
-    if(!crowdName(p) && R() < TELLS_NAME){ var tn = crowdRoll(p); if(tn){ p.told = tn.full; line = saysName(p, tn); } }   /* __NOBODY_ASKS__: the name comes out in his own line */
+    if(!crowdName(p) && rng(seedOf(S.place.name + ':tells:' + p.slot + ':' + (S.day||0)))() < TELLS_NAME){ var tn = crowdRoll(p); if(tn){ p.told = tn.full; line = saysName(p, tn); } }   /* __NOBODY_ASKS__: the name comes out in his own line (its own die, so every other line is the line it always was) */
     if(!line){ r = R() < .35 ? nextRumour() : null; line = r ? r.says : STREET_LINES[Math.floor(R()*STREET_LINES.length)]; } }
   var who = 'settle-crowd:' + crowdKey(p), name = crowdName(p);
   var w = document.createElement('div'); w.className = 'who'; w.appendChild(mouth(face(null, who, p.look), line));

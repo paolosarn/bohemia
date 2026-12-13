@@ -13,4 +13,7 @@
 - Record: records/BOHEMIA_TOWN_ONE_NO_WHO_ARE_YOU_SCAVENGE_IN_SIGHT_12_12_26.md. VOTE: town-one-no-who-are-you-scavenge-in-sight-12-12.
 - NOT DONE, ROUTED: CITY ONE's slices/BOHEMIA_CITY_WORLD.html still loads boh.city.met and boh.city.known (the dead walk's city
   talk: who you met, who you know). Same kind of tracking; not this lane's file.
+- Found by play and fixed: the plate stole 2 of 396 door taps (now 0); the name's die had shifted every street line (now its own die).
+- Red elsewhere, same on main (see the record's THE GATES RUN): SETTLEMENT SCREEN barber, CAMP IS HIS OWN K6-K8, LOT IS BAKED W1 timing,
+  SEARCH THE LOT ANSWERS' stale regexes ('Nothing left', 'Off one of the dead'). Not this lane's; worth a PLUMBER pass.
 - The button still reads 'Search the lot' (six gates read that text); the plate, the tag and the game's cover all say SCAVENGE.

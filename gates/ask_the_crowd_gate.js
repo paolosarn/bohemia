@@ -81,7 +81,7 @@ ok('rule 627: the bubble is what he is (crowdIs) until he says his name, the nam
 ok('rule 627: no \'Who are you?\' and no askCrowd anywhere in the screen', !/Who are you\?'/.test(SCREEN) && !/askCrowd/.test(SCREEN));
 ok('rule 627: the name comes out in his own line, the one roll at the crowd key with the face\'s reading, and he wears it from then', !!rollSrc &&
   /BohemiaNames\.roll\('crowd:' \+ crowdKey\(p\), \{sex: BohemiaNames\.faceReads\(p\.look\)( \|\| \(P && P\.sex\), skin: P \? P\.skin : undefined)?\}\)/.test(rollSrc) &&
-  /if\(!crowdName\(p\) && R\(\) < TELLS_NAME\)\{ var tn = crowdRoll\(p\); if\(tn\)\{ p\.told = tn\.full; line = saysName\(p, tn\); \} \}/.test(openSrc || ''));
+  /if\(!crowdName\(p\) && rng\(seedOf\(S\.place\.name \+ ':tells:' \+ p\.slot \+ ':' \+ \(S\.day\|\|0\)\)\)\(\) < TELLS_NAME\)\{ var tn = crowdRoll\(p\); if\(tn\)\{ p\.told = tn\.full; line = saysName\(p, tn\); \} \}/.test(openSrc || ''));
 ok('rule 627: nothing remembers who you met but the person (no bohemia.met.v1 written, no S.met, no met post; the old list swept)', !!nameSrc &&
   /return \(p && p\.told\) \|\| null;/.test(nameSrc) && !/setItem\([^)]*met/i.test(SCREEN) && !/S\.met\b/.test(SCREEN) && !/post\('met'/.test(SCREEN) &&
   /localStorage\.removeItem\('bohemia\.met\.v1'\)/.test(SCREEN));
