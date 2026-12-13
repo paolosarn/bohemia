@@ -64,20 +64,39 @@
       var u = F.src(look, 'rest', N); if (!u) return;
       image(u, function (im) {
         if (!im) return;
-        var o = document.createElement('canvas'); o.width = o.height = N; var ox = o.getContext('2d');
-        function paint(dy, life) {
-          var W = root.BohemiaWoundFaces;
-          ox.setTransform(1, 0, 0, 1, 0, 0); ox.clearRect(0, 0, N, N); ox.imageSmoothingEnabled = true; ox.imageSmoothingQuality = 'high';
-          ox.save(); if (dy) ox.translate(0, dy); ox.drawImage(im, 0, 0, N, N);
-          if (W && look) { try { if (life && W.lifeOver) W.lifeOver(ox, look, life, N); } catch (e) {}
-            try { W.over(ox, look, 'rest', N, function () { paint(dy, life); }); } catch (e) {} }
-          ox.restore();
-          x.clearRect(0, 0, N, N); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; paintCrop(x, o, cr, N);
+        /* ONE pass: the portrait straight through the crop (a scratch canvas in between shifts every soft edge by up to 32
+           levels), his marks and his breath drawn in the portrait's own 128 space under the same crop */
+        function paint(dy, life, img, key) {
+          var W = root.BohemiaWoundFaces, k = N / cr.s, pic = img || im;
+          x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, N, N); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+          x.setTransform(k, 0, 0, k, -cr.x * k, -cr.y * k); if (dy) x.translate(0, dy);
+          if (!dy) { x.setTransform(1, 0, 0, 1, 0, 0); paintCrop(x, pic, cr, N); x.setTransform(k, 0, 0, k, -cr.x * k, -cr.y * k); }
+          else x.drawImage(pic, 0, 0, N, N);
+          if (W && look) { try { if (life && !img && W.lifeOver) W.lifeOver(x, look, life, N); } catch (e) {}
+            try { W.over(x, look, key || 'rest', N, function () { paint(dy, life, img, key); }); } catch (e) {} }
+          x.setTransform(1, 0, 0, 1, 0, 0);
         }
+        c.__tileShow = function (img, key) { paint(0, null, img, key); };   /* talk() shows his mouths through the same crop */
         paint(0, null);
-        var W = root.BohemiaWoundFaces; if (W && W.live) W.live(c, look, N, function (dy, life) { paint(dy, life); });
+        var W = root.BohemiaWoundFaces; if (W && W.live) W.live(c, look, N, function (dy, life) { if (!c.__talk) paint(dy, life); });
       });
     }
+  }
+
+  /* HE SAYS HIS LINE ON HIS TILE: the crew faces' own talk (one syllable a half beat, PORTRAIT's four mouths), drawn through the
+     tile's crop and bare-headed (the old talk repainted the whole portrait with his helmet over the tile, uncropped) */
+  function talk(c, look, line) {
+    var F = root.BohemiaCrewFaces; if (!c || !F || !F.has(look) || !c.__tileShow) return F && F.talk ? F.talk(c, look, line) : false;
+    try { if (root.top && line) root.top.postMessage({ type: 'BOHEMIA_VOICE', speaker: 'face:' + look, text: String(line) }, '*'); } catch (e) {}
+    if (c.__talk) clearInterval(c.__talk);
+    var seq = F.sounds(line), k = 0, frames = {};
+    ['rest', 'A', 'E', 'O', 'M'].forEach(function (key) { var u = F.src(look, key, N); if (u) image(u, function (im) { if (im) frames[key] = im; }); });
+    function show(key) { var im = frames[key] || frames.rest; c.dataset.mouth = key; if (im) c.__tileShow(im, frames[key] ? key : 'rest'); }
+    c.__talk = setInterval(function () {
+      if (k >= seq.length || (k > 0 && !c.isConnected)) { clearInterval(c.__talk); c.__talk = null; show('rest'); c.dataset.said = '1'; return; }
+      show(seq[k++]);
+    }, F.SOUND_MS || 250);
+    return true;
   }
 
   /* the one mark, or none: a wound's days left matter more than a level waiting (he may not stand in the next fight) */
@@ -112,5 +131,5 @@
     return el;
   }
 
-  root.BohemiaCrewTile = { N: N, EYE_AT: EYE_AT, WIDE: WIDE, eyes: eyes, crop: crop, paintCrop: paintCrop, face: face, markOf: markOf, fill: fill, css: css };
+  root.BohemiaCrewTile = { N: N, EYE_AT: EYE_AT, WIDE: WIDE, eyes: eyes, crop: crop, paintCrop: paintCrop, face: face, talk: talk, markOf: markOf, fill: fill, css: css };
 })(typeof window !== 'undefined' ? window : this);

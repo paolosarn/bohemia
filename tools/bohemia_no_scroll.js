@@ -180,7 +180,7 @@ const SMALL_SRC = `(sel) => {
     if (out.minText == null || px < out.minText) out.minText = +px.toFixed(2);
     /* ROSTER TWO 12/12 (VAMILY rule 624(b) and 607, Paolo 12/12: 'I like it smaller than you do'): the first name on a crew tile is the
        tile's label under his face, sized so the whole name fits nine across (6 px or more), never a sentence to read */
-    const label = el.matches('.ctile > b') && px >= 6 - 0.01;
+    const label = el.matches('.ctile > b, .ctile > i.mk') && px >= 6 - 0.01;   /* and its one mark, a badge glyph ('+', '4d'), never a word */
     if (px < FLOOR - 0.01 && !label && out.under.length < 12) out.under.push(nm(el) + ' ' + px.toFixed(1) + 'px "' + v.slice(0, 24) + '"');
     if (/^PAGE\\s+\\d+\\s+OF\\s+\\d+$|^\\d+\\s+OF\\s+\\d+$/i.test(v) && out.pagers.length < 8) out.pagers.push('words "' + v + '" (' + nm(el) + ')'); }
   const all = sel === 'body' ? [...document.body.querySelectorAll('*')] : [b, ...b.querySelectorAll('*')];

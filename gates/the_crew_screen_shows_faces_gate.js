@@ -20,7 +20,7 @@
    (4) ROOM: every tile at least 36 x 36 px on his phone (390 wide; 33 x 33 on a 360 phone, nine across), the face as wide as its tile, the name inside it, never
        wider than the glass.
    (5) Nothing thrown.  Planted defects (--plant): the empty places content-sized again, a second mark on a tile, a crop that shows
-       only the top of the head: each must turn a leg red.
+       only the top of the head, the old talk over the tile: each must turn a leg red.
    Run: node gates/the_crew_screen_shows_faces_gate.js [--plant] */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -84,6 +84,7 @@ async function profile(browser, tag, prof, legs) {
       const st = document.createElement('style'); st.textContent = '#front>.cell:not(.full),#back>.cell:not(.full){aspect-ratio:auto!important;height:30px!important}'; document.head.appendChild(st);   /* plant 1 */
       const t = document.querySelector('#front > .cell.full[data-mark]') || document.querySelector('#front > .cell.full'); if (t) { const i = document.createElement('i'); i.className = 'up'; i.textContent = '+'; t.appendChild(i); }   /* plant 2 */
       const cv = document.querySelector('#back > .cell.full canvas.head'); if (cv) { const c = cv.dataset.crop.split(',').map(Number); c[1] += 40; cv.dataset.crop = c.join(','); }   /* plant 3 */
+      if (window.BohemiaCrewTile) BohemiaCrewTile.talk = (c, l, line) => BohemiaCrewFaces.talk(c, l, line);   /* plant 4: the old talk, the whole portrait and his helmet over the tile */
     });
     await page.waitForTimeout(400);
     const tiles = await fr.evaluate(READ);
@@ -100,6 +101,23 @@ async function profile(browser, tag, prof, legs) {
     const bare = men.filter(t => t.helmet === 'off' && t.bare != null && t.bare < 0.03);
     ok(tag + ': every tile is the bare portrait through its crop, the helmet off (' + men.filter(t => t.wearing).length + ' wear one)', bare.length === men.length,
       men.filter(t => !(t.bare < 0.03)).map(t => t.name + ' ' + (t.bare == null ? '-' : (t.bare * 100).toFixed(1) + '%')).join(', ') || 'all bare');
+    /* (1b) he talks on his tile: the picked man's line through the tile's own crop, bare-headed; when it ends the tile is the bare
+       crop again (the old talk repainted the whole portrait with his helmet over the tile) */
+    const talk = await fr.evaluate(async () => {
+      const c = document.querySelector('#front > .cell.full canvas.head'); if (!c || !window.BohemiaCrewTile) return { ok: false, why: 'no tile' };
+      const look = c.dataset.look, cr = c.dataset.crop.split(',').map(Number), n = c.width;
+      const said = BohemiaCrewTile.talk(c, look, 'Oye, vamos.');
+      for (let i = 0; i < 60 && c.dataset.said !== '1'; i++) await new Promise(r => setTimeout(r, 100));
+      const im = await new Promise(r => { const q = new Image(); q.onload = () => r(q); q.onerror = () => r(null); q.src = BohemiaCrewFaces.src(look, 'rest', 128); });
+      const t = document.createElement('canvas'); t.width = t.height = n; const x = t.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+      BohemiaCrewTile.paintCrop(x, im, { x: cr[0], y: cr[1], s: cr[2] }, n);
+      const d = c.getContext('2d').getImageData(0, 0, n, n).data, e = x.getImageData(0, 0, n, n).data; let bad = 0;
+      for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - e[i]) > 6 || Math.abs(d[i + 1] - e[i + 1]) > 6 || Math.abs(d[i + 2] - e[i + 2]) > 6 || Math.abs(d[i + 3] - e[i + 3]) > 6) bad++;
+      const src = [...document.scripts].map(s => s.textContent).join('\n');
+      return { said, done: c.dataset.said === '1', bad: bad / (n * n), viaTile: /BohemiaCrewTile\.talk\(c, m\.look, S\.line\)/.test(src) };
+    });
+    ok(tag + ': he talks on his tile through its crop, and after his line it is his bare face again (the screen talks through the tile)', talk.said && talk.done && talk.bad < 0.03 && talk.viaTile,
+      'said ' + talk.done + ', ' + ((talk.bad || 0) * 100).toFixed(1) + '% off the bare crop, the screen uses the tile\'s talk ' + talk.viaTile);
     /* (2) one mark */
     const two = tiles.filter(t => t.marks > 1);
     ok(tag + ': no tile draws more than one mark', two.length === 0, two.map(t => t.name + ' ' + t.marks).join(', ') || 'max ' + Math.max(0, ...tiles.map(t => t.marks)));
@@ -148,6 +166,6 @@ async function profile(browser, tag, prof, legs) {
     if (!PLANT) { await profile(browser, 'a small phone', S2.PROFILES.small); await profile(browser, 'his phone on its side', S2.PROFILES.side); }
   } finally { await browser.close(); srv.close(); }
   console.log('\n' + pass + ' passed, ' + fail + ' failed');
-  if (PLANT) { console.log(fail >= 3 ? 'PLANTED: the defects turned legs red, as they must' : 'PLANTED BUT GREEN: the gate is blind'); process.exit(fail >= 3 ? 0 : 1); }
+  if (PLANT) { console.log(fail >= 4 ? 'PLANTED: the defects turned legs red, as they must' : 'PLANTED BUT GREEN: the gate is blind'); process.exit(fail >= 4 ? 0 : 1); }
   process.exit(fail ? 1 : 0);
 })();

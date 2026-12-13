@@ -961,7 +961,7 @@ function talkOnLine(){
   if(S.talked === S.sel) return; S.talked = S.sel;
   var m = S.crew[S.sel], F = window.BohemiaCrewFaces; if(!m || !S.line || !F) return;
   var c = document.querySelector('.cell[data-man="' + S.sel + '"] canvas.head');
-  if(c && c.dataset.face === 'fresh') F.talk(c, m.look, S.line);
+  if(c && c.dataset.face === 'fresh'){ if(window.BohemiaCrewTile && c.dataset.crop) BohemiaCrewTile.talk(c, m.look, S.line); else F.talk(c, m.look, S.line); }   /* ROSTER TWO (rule 624(a)): he talks on his tile through its crop, bare-headed */
 }
 function stars(n){ return n ? '★'.repeat(n) : ''; }
 /* the crew's one bill, as the map takes it and the hall's card says it */
