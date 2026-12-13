@@ -1129,7 +1129,7 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1096 | 'This was for the cook. Why can't you come up with witty morbid shit for the rest of the bosses' | 623(a) | BOSSES SEVEN (lines written by the coordinator, boss_lines.json) | LIVE 12/12t (coordinator saw THE TAP card: his own line) |
 | 1097 | 'Why am I even killing these bosses, what do I benefit, for me and my settlement' | 623(b) | BOSSES SEVEN | LIVE 12/12t (WIN line on the card and tracker) |
 | 1098 | 'Do you see how ugly and cluttered and tight even my own crew's screen is... I don't know if I want to see their helmets anymore... the top of their helmets for some of the portraits, but not their full face' | 624 | ROSTER TWO | LIVE 12/12zd (seen: bare faces, one crop, one mark at most) |
-| 1099 | 'You make it so fucking difficult to sell things to stores... I click it, and then like it slides back to the top of the list... I should just be able to easily double click everything' | 625 | STORE ONE | QUEUED |
+| 1099 | 'You make it so fucking difficult to sell things to stores... I click it, and then like it slides back to the top of the list... I should just be able to easily double click everything' | 625 | STORE THREE | QUEUED |
 | 1100 | 'go on the hunt for everything that's super annoying... now I gotta wrestle with the game because the UI is fucked up' | 626 | HUNT ONE | ROUND ONE LIVE 12/12x; HUNT ONE fixing on |
 | 1101 | 'why do the slots that the characters can go into when I'm in my formation... change size? Why isn't it just fucking clean and static' | 624(e) | ROSTER TWO | LIVE 12/12zd (seen: every slot one fixed size, full or empty) |
 | 1102 | 'we can get rid of the mechanic of asking people who they are... so fucking annoying' | 627 | TOWN ONE | LIVE 12/12zc |
@@ -1155,3 +1155,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1122 | 'outside the city... I'm battling and the map tile underneath us is like a bunch of like suburb houses... I thought you had maps that were for the outside of Bohemia' | 637(a) | WILD ONE | QUEUED |
 | 1123 | 'when you're outside the city, your default visibility probably should go up... inside the city the visibility is shrunken just a little bit' | 637(b) | WILD ONE | QUEUED |
 | 1124 | 'you're not scaling the fights... I'm still going around killing one cheap ass lion... the strongest lion... or 2 of them or 3 of them' | 637(c) | WILD ONE | QUEUED |
+| 1125 | 'At the bottom... the comparison of the current weapons and armor for our team... keeps getting pushed down more and more to the bottom... we can have some scrolling elements. You're so rude' | 625(d) | STORE THREE | QUEUED |
