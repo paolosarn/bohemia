@@ -81,21 +81,61 @@
     return c;
   }
   function el(t, cls, txt){ var e = document.createElement(t); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
-  var CSS = '.ar-card{margin-top:10px;border:1px solid var(--line);border-left:3px solid #b8281c;border-radius:4px;background:#17110c;padding:8px 10px}'
-    + '.ar-h{font-size:11px;letter-spacing:1.5px;color:var(--dim);display:flex;justify-content:space-between;gap:8px}'
+  /* THE STANDARD's type (slices/bohemia_ui_standard.css, rule 565(b)): every size is one of the scale's, never a typed px */
+  var CSS = '.ar-card{margin-top:var(--u-s2,8px);border:1px solid var(--line);border-left:3px solid #b8281c;border-radius:4px;background:#17110c;padding:8px 10px}'
+    + '.ar-h{font-size:var(--u-t1,10px);letter-spacing:var(--u-track,1.5px);color:var(--dim);display:flex;justify-content:space-between;gap:8px}'
     + '.ar-h b{color:#d8c7a6;font-weight:700}'
     + '.ar-foes{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}'
     + '.ar-foe{display:flex;flex-direction:column;align-items:center;width:92px;background:#0e0a07;border:1px solid #2c231a;border-radius:4px;padding:4px 2px 5px}'
-    + '.ar-foe .n{font-size:20px;font-weight:700;color:var(--ink);line-height:1}'
-    + '.ar-foe .w{font-size:10px;letter-spacing:.5px;color:var(--dim);text-align:center;margin-top:2px}'
-    + '.ar-says{color:var(--ink);font-size:13px;margin:6px 0 2px}'
-    + '.ar-purse{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;border-top:1px dashed #3a2f24;padding-top:7px}'
-    + '.ar-purse span{font-size:11px;letter-spacing:1px;color:var(--dim)}.ar-purse b{font-size:18px;color:var(--gold)}'
-    + '.ar-prize{margin-top:6px;color:#e0c15e;font-size:12px}'
-    + '.ar-power{margin-top:6px;color:#c4553f;font-size:12px;letter-spacing:.3px}'
-    + '.ar-rules{margin-top:8px;color:var(--dim);font-size:11px;line-height:1.45}'
-    + '.ar-tag{display:inline-block;font-size:10px;letter-spacing:1px;padding:1px 5px;border:1px solid #6b2a20;color:#e9b9a8;border-radius:3px;margin-left:6px}'
-    + '#sheet.ar-picking{max-height:100%!important}';   /* the pick never scrolls (a full company of twenty fits); its men are the one picker's (slices/bohemia_man_picker.js, rule 547) */
+    + '.ar-foe .n{font-size:var(--u-t4,20px);font-weight:700;color:var(--ink);line-height:1}'
+    + '.ar-foe .w{font-size:var(--u-t1,10px);letter-spacing:.5px;color:var(--dim);text-align:center;margin-top:2px}'
+    + '.ar-says{color:var(--ink);font-size:var(--u-t2,13px);margin:6px 0 2px}'
+    + '.ar-purse{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px;border-top:1px dashed #3a2f24;padding-top:7px}'
+    + '.ar-purse span{font-size:var(--u-t1,10px);letter-spacing:1px;color:var(--dim)}.ar-purse b{font-size:var(--u-t3,16px);color:var(--gold);white-space:nowrap}'
+    + '.ar-prize{margin-top:6px;color:#e0c15e;font-size:var(--u-t1,10px);line-height:var(--u-lh-tag,1.6)}'
+    + '.ar-power{margin-top:6px;color:#c4553f;font-size:var(--u-t1,10px);letter-spacing:.3px;line-height:var(--u-lh-tag,1.6)}'
+    + '.ar-rules{margin-top:8px;color:var(--dim);font-size:var(--u-t1,10px);line-height:1.45}'
+    + '.ar-round{margin-top:6px;color:var(--ink);font-size:var(--u-t2,13px);line-height:1.35}.ar-round b{color:var(--gold);font-weight:400;white-space:nowrap}'
+    + '.ar-tag{display:inline-block;font-size:var(--u-t1,10px);letter-spacing:1px;padding:1px 5px;border:1px solid #6b2a20;color:#e9b9a8;border-radius:3px;margin-left:6px}'
+    + '#sheet.ar-picking{max-height:100%!important}'   /* the pick never scrolls (a full company of twenty fits); its men are the one picker's (slices/bohemia_man_picker.js, rule 547) */
+    /* THE PIT FITS THE GLASS (FIXES FOURTEEN 12/12, VAMILY rule 621; Paolo 12/12: 'I am trying to enter the pit... it's not letting me.
+       I can't click anything'). MEASURED on the demo: the town's sheet never scrolls (slices/bohemia_ui_no_scroll.js, rule 402: overflow
+       hidden, a scroll put back to the top), and the pit's sheet was taller than its room: on his phone upright in the tournament's week
+       (644 and 686 px against 558) PICK YOUR THREE and WALK AWAY stood under the sheet's edge, on a phone's Safari (390 x 664) WALK AWAY
+       did every night, and on its side (452 against 316) every button did, on every night. A finger cannot reach a button under a sheet
+       that never scrolls, so his taps landed on nothing. NOW the pit takes the same steps every town sheet takes (the layer's ns-d2, ns-d3,
+       added only while the sheet does not fit): the foes smaller, the words one line, the house rules on a held finger, the card laid
+       beside its foes, and ONE row of choices (the tournament's own join it) that is the last thing on the sheet. */
+    + 'html body #sheet.ns-d2 .acts.ar-acts{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}'
+    + 'html body #sheet.ns-d2 .acts.ar-acts>.act{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-width:0}'
+    + 'html body #sheet.ns-d2 .acts.ar-acts>.act>em{border-left:0!important;padding-left:0!important;margin-left:0!important;white-space:normal}'
+    + 'html body #sheet.ns-d2 .ar-card{margin-top:6px;padding:6px 8px}'
+    + 'html body #sheet.ns-d2 .ar-foes{gap:6px;margin:4px 0 2px}'
+    + 'html body #sheet.ns-d2 .ar-foe{width:64px;padding:2px 2px 3px}'
+    + 'html body #sheet.ns-d2 .ar-foe canvas.ar-body{width:52px!important;height:52px!important}'
+    + 'html body #sheet.ns-d2 .ar-foe .n{font-size:var(--u-t3,16px)}'
+    + 'html body #sheet.ns-d2 .ar-says{margin:4px 0 0}'
+    + 'html body #sheet.ns-d2 .ar-purse{margin-top:4px;padding-top:4px}'
+    + 'html body #sheet.ns-d2 .ar-rules,html body #sheet.ns-d2 .ar-prize,html body #sheet.ns-d2 .ar-power{margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+    + 'html body #sheet.ns-d2 .ar-tourney .ar-says,html body #sheet.ns-d2 .ar-round{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'
+    + 'html body #sheet.ns-d3 .ar-rules{display:none}'   /* the house rules on a held finger (the card's data-tip, bohemia_ui_nothing_pops.js) */
+    + 'html body #sheet.ns-d3 .ar-card[data-card]{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:start}'
+    + 'html body #sheet.ns-d3 .ar-card[data-card]>*{grid-column:2}'
+    + 'html body #sheet.ns-d3 .ar-card[data-card]>.ar-h{grid-column:1/-1}'
+    + 'html body #sheet.ns-d3 .ar-card[data-card]>.ar-foes{grid-column:1;grid-row:2/span 6;margin:4px 0 0}'
+    /* the last step: each foe a chip (his body, then how many and what), his words beside; each choice one line, its small print on the card */
+    + 'html body #sheet.ns-d3 .ar-foes{flex-direction:column;gap:4px}'
+    + 'html body #sheet.ns-d3 .ar-foe{flex-direction:row;align-items:center;gap:6px;width:auto;padding:2px 8px 2px 2px}'
+    + 'html body #sheet.ns-d3 .ar-foe canvas.ar-body{width:36px!important;height:36px!important}'
+    + 'html body #sheet.ns-d3 .ar-foe .w{text-align:left;margin-top:0;max-width:110px}'
+    + 'html body #sheet.ns-d3 .acts.ar-acts>.act{min-height:44px!important}'
+    + 'html body #sheet.ns-d3 .acts.ar-acts>.act>em{display:none!important}'
+    + 'html body #sheet.ns-d3 .acts.ar-acts>.act>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}'
+    + 'html body #sheet.ns-d3 .ar-tourney .ar-says,html body #sheet.ns-d3 .ar-round{-webkit-line-clamp:1}'
+    /* the tournament's box at the last step: its head and ONE line (the round, else what it is); the rest on a held finger (data-tip) */
+    + 'html body #sheet.ns-d3 .ar-tourney{margin-top:4px;padding:4px 8px}'
+    + 'html body #sheet.ns-d3 .ar-tourney:has(>.ar-round)>.ar-says,html body #sheet.ns-d3 .ar-tourney>.ar-prize,html body #sheet.ns-d3 .ar-tourney>.ar-rules{display:none}'
+    + 'html body #sheet.ns-d3 #sbody>.who{margin-bottom:0}';
   function css(){ if(document.getElementById('ar-css')) return; var s = el('style'); s.id = 'ar-css'; s.textContent = CSS; document.head.appendChild(s); }
 
   /* what the bookie says (draft:true attempts; a man who has kept a pit alive on tape and luck) */
@@ -121,7 +161,15 @@
     if(c.fifth && c.prize){ var pg = E().V('pit_gear') || {}, g = pg[c.prize]; w.appendChild(el('div', 'ar-prize', 'THE FIFTH NIGHT: the bosses watch. Win it and you walk out with ' + (g ? g.name + ' (holds ' + g.durability + ')' : c.prize) + '. Nobody sells one.')); }
     if(c.tournament && c.tournament.round === c.tournament.rounds - 1){ var tg = (E().V('pit_gear') || {})[c.tournament.prize]; w.appendChild(el('div', 'ar-prize', 'THE LAST ROUND: win it and the tournament is yours, and ' + (tg ? tg.name : 'the prize') + ' with it.')); }
     var pr = el('div', 'ar-purse'); pr.appendChild(el('span', null, c.tournament ? 'THIS ROUND PAYS, ONLY IF YOU WIN' : 'THE PURSE, ONLY IF YOU WIN')); pr.appendChild(el('b', null, bats(c.purse))); w.appendChild(pr);
-    w.appendChild(el('div', 'ar-rules', 'House rules: no collar, so whatever he wears on his belt stays outside. Nobody runs once the gate shuts. Nothing comes off the dead.'));
+    var rules = 'House rules: no collar, so whatever he wears on his belt stays outside. Nobody runs once the gate shuts. Nothing comes off the dead.';
+    w.appendChild(el('div', 'ar-rules', rules)); w.dataset.tip = rules;   /* on a held finger too, for the short glass that folds the line away */
+    return w;
+  }
+  /* a tournament round in one line (the night's card above already shows the foes' bodies; two full cards never fit a phone) */
+  function roundLine(c){
+    var w = el('div', 'ar-round'); w.dataset.round = c.id;
+    w.appendChild(document.createTextNode('ROUND ' + (c.tournament.round + 1) + ' OF ' + c.tournament.rounds + ': ' + c.lines.map(function(L){ return L.n + ' ' + name(L.id, L.n); }).join(', ') + '. Pays '));
+    w.appendChild(el('b', null, bats(c.purse))); w.appendChild(document.createTextNode(', only on a win.'));
     return w;
   }
 
@@ -131,30 +179,33 @@
     try{ document.getElementById('sheet').classList.remove('ar-picking'); }catch(e){}
     var t = Ar && Ar.ready() ? Ar.today(S.place.name, day) : null, c = t && t.card;
     body.appendChild(api.speak('arena', line || says(t || {}, c)));
+    acts.classList.add('ar-acts');   /* ONE row of choices, the last thing on the sheet (rule 621): the tournament's buttons join it */
     if(!c){ acts.appendChild(api.act('Wait for the card', '', function(){ api.openB('arena'); })); return; }
     body.appendChild(cardEl(c));
     if(t.fought) acts.appendChild(api.act('Come back tomorrow', 'one fight a day', function(){ api.hide(); }, true));
     else acts.appendChild(api.act('Pick your ' + (c.men === 3 ? 'three' : c.men), 'then FIGHT', function(){ pickSheet(api, c); }));
+    if(t.tournament) body.appendChild(tourneyBox(api, t, S, day, acts));
     acts.appendChild(api.act('Walk away', 'the card waits till morning', function(){ api.hide(); }));
-    if(t.tournament) body.appendChild(tourneyBox(api, t, S, day));
   }
   /* THE TOURNAMENT (bb_all/0133, 0131: a settlement situation for five days; five men; three rounds with no rest and no change of
      men or gear between them; quit after any round and keep what you won; the further, the tougher; win it all for the prize) */
-  function tourneyBox(api, t, S, day){
+  function tourneyBox(api, t, S, day, acts){
     var T = E().V('tournament') || {}, tr = t.tournament, box = el('div', 'ar-card ar-tourney'); box.dataset.tourney = tr.id;
     var h = el('div', 'ar-h'); h.appendChild(el('span', null, 'THE STRIP\'S TOURNAMENT')); h.appendChild(el('b', null, tr.left + (tr.left === 1 ? ' DAY LEFT' : ' DAYS LEFT'))); box.appendChild(h);
     var pg = (E().V('pit_gear') || {})[T.prize], tot = (T.purse || []).reduce(function(a, b){ return a + b; }, 0);
     if(tr.done){ box.appendChild(el('div', 'ar-says', tr.won ? 'You won it. The Strip will be talking about it for a while.' : tr.out ? 'You are out of this one. The next one is in a few weeks.' : 'You walked away with what you won. The next one is in a few weeks.')); return box; }
     var c = E().card(S.place.name, day, {tournament: {id: tr.id, round: tr.round || 0}});
+    box.dataset.tip = 'Five of yours, three rounds, each one tougher, no rest and no swapping men between them. Quit after any round and keep what you won.' + (tr.entered ? ' The same five: ' + (tr.men || []).join(', ') + '.' : '');   /* the short glass folds its lines away (rule 621): a held finger reads them */
     if(!tr.entered){
       box.appendChild(el('div', 'ar-says', 'Five of yours, three rounds, each one tougher, no rest and no swapping men between them. Quit after any round and keep what you won. Win all three: ' + bats(tot) + ' and ' + (pg ? pg.name : 'the prize') + '.'));
-      var a = api.act('Enter the tournament', 'pick your five', function(){ pickSheet(api, c); }); box.appendChild(a);
+      acts.appendChild(api.act('Enter the tournament', 'pick your five', function(){ pickSheet(api, c); }));
       return box;
     }
-    box.appendChild(cardEl(c));
+    box.appendChild(roundLine(c));
+    if(c.tournament.round === c.tournament.rounds - 1){ var lg = (E().V('pit_gear') || {})[c.tournament.prize]; box.appendChild(el('div', 'ar-prize', 'THE LAST ROUND: win it and the tournament is yours, and ' + (lg ? lg.name : 'the prize') + ' with it.')); }
     box.appendChild(el('div', 'ar-rules', 'The same five: ' + (tr.men || []).join(', ') + '. Nobody swaps in a tournament.'));
-    box.appendChild(api.act('Fight round ' + ((tr.round || 0) + 1), bats(c.purse), function(){ startWith(api, c, tr.men || []); }));
-    box.appendChild(api.act('Quit the tournament', 'keep what you won', function(){ E().quit(tr.id); api.openB('arena', 'Smart. Most people who go for round ' + ((tr.round || 0) + 1) + ' get carried out of it.'); }));
+    acts.appendChild(api.act('Fight round ' + ((tr.round || 0) + 1), bats(c.purse), function(){ startWith(api, c, tr.men || []); }));
+    acts.appendChild(api.act('Quit the tournament', 'keep what you won', function(){ E().quit(tr.id); api.openB('arena', 'Smart. Most people who go for round ' + ((tr.round || 0) + 1) + ' get carried out of it.'); }));
     return box;
   }
   function startWith(api, c, men){

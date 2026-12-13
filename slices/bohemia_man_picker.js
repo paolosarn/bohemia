@@ -55,6 +55,13 @@
     + '.bm-mp .mp-body{display:flex;flex-direction:column;gap:6px;min-width:0}'
     /* A PHONE ON ITS SIDE (390 tall): the list of who is in stands beside the rows, so the buttons stay on the glass */
     + '@media (max-height:499px){.bm-mp{gap:4px}.bm-mp .mp-body{flex-direction:row;align-items:flex-start;gap:16px}.bm-mp .mp-rows{flex:0 1 auto}.bm-mp .mp-who{flex:1 1 0;padding-top:2px}.bm-mp .mp-go{margin-top:2px}}'
+    /* THE TOWN'S LAST STEP (FIXES FOURTEEN 12/12, VAMILY rule 621): where the town's sheet still does not fit (the no-scroll layer's ns-d3),
+       the picker is tighter and, on a short wide glass, its buttons stand beside its rows, so a second row under it (the yard's punch man)
+       stays on the glass too; nothing changes on a glass where the sheet fits */
+    + 'html body #sheet.ns-d3 .bm-mp{gap:3px}html body #sheet.ns-d3 .bm-mp .mp-top{min-height:36px}'
+    + '@media (max-height:499px){html body #sheet.ns-d3 .bm-mp{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,34%);column-gap:12px;align-items:end}'
+    +   'html body #sheet.ns-d3 .bm-mp>*{grid-column:1/-1}html body #sheet.ns-d3 .bm-mp>.mp-body{grid-column:1}'
+    +   'html body #sheet.ns-d3 .bm-mp>.mp-go{grid-column:2;flex-direction:column;margin-top:0}html body #sheet.ns-d3 .bm-mp>.mp-go .act{flex:0 0 auto}}'
     + '@media (min-width:700px) and (min-height:500px){.bm-mp .line{--cw:52px}}'
     + '@media (min-width:1100px) and (min-height:600px){.bm-mp .line{--cw:72px}}';
   function css() {

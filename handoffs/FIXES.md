@@ -1,5 +1,30 @@
 # FIXES -- the handoff block (written only by FIXES, newest first; PLUMBER's family: small, fast, honest)
 
+FIXES FOURTEEN (session_01GKDyusz3H6H7hDqHT6VZXQ): 12/12 LATEST -- [pit taps] BUILD 12/12zb THE PIT TAKES A FINGER, SHIPPED (VAMILY rule 621,
+ask row 1091; Paolo 12/12: 'I am trying to enter the pit, the arena in the mob settlement, and it's not letting me. I can't click anything').
+Record: records/BOHEMIA_FIXES_FOURTEEN_THE_PIT_TAKES_A_FINGER_12_12_26.md. Pictures: records/target/fixes_fourteen/.
+- WHAT ATE HIS TAPS (reproduced on the demo, touch, 390x844 / 390x664 / 844x390): not a layer, not the pop, not the phone. The pit's SHEET
+  was taller than its room and the town's sheet never scrolls (slices/bohemia_ui_no_scroll.js: overflow hidden, a scroll put back to 0),
+  so PICK YOUR THREE / WALK AWAY / ENTER THE TOURNAMENT stood under its edge: on its side every night, Safari's WALK AWAY every night,
+  upright in the tournament's week. A finger drag moved it 0 px.
+- WHICH CHANGE: none of 12/12b-m (12/12a measured the same). f81028d2a (UI 9, 11/7i SMALLER, NEVER PAGES: the lock, TOWN_CSS
+  overflow:hidden) landing on e5aff31ea (ARENA 11/3, the tournament's box and its second card); THE ARENA's gate hid it with a
+  scripted scrollIntoView a finger cannot make (F3 red and FILED since 11/21, ask row 691: the same bug).
+- FIXED AT THE ROOT: slices/bohemia_arena_town.js (the pit takes the layer's ns-d2/ns-d3 steps; ONE row of choices, the tournament's
+  buttons in it; the round in one line; THE STANDARD's type, no typed px); slices/bohemia_ui_no_scroll.js (pinChoices: a sheet that
+  still does not fit keeps its choices on its bottom edge, ns-pin; state().pinned says it); the yard (slices/bohemia_man_picker.js
+  denser at ns-d3, engine/bohemia_the_punch.js his row short at ns-d2): the punch man's row was under the edge on Safari and sideways.
+- GATE: gates/every_tap_in_the_pit_lands_gate.js, EVERY TAP IN THE PIT LANDS (P1-P6 six nights x3 sizes, P7 the pick, P8 home paid, T1
+  the Mob's other places, Q fits, X planted). THE ARENA re-aimed (no scripted scroll, answers a person's card): 39/1, F2-F5 green, E2
+  left (pit gear in a shop's restock, the same on main); its quarantine line updated.
+- ROUTED, NOT MINE: (1) TOWN ONE (rule 629): on its side 6 of 9 taps across the Mob lot's own tap box open nothing (the same on 12/12n,
+  o, p), printed OWED in T1 every run. (2) The shops (rule 583's owner): at 390x664 the smith's and armourer's bag shows one row and the
+  empty shop strip stands over the rest (the bag scrolls, so reachable). (3) PHONE ONE (rule 238(h)): the town's buttons belong on the
+  phone; the pit's are now ONE row (.acts.ar-acts) to lift whole. (4) A town's person card (#roadcard) can walk up a second after he
+  arrives, over an open sheet; it is a real dimmed card, answered like a player.
+- RED, MAIN'S OWN (measured on clean main 639b19605 in a worktree): THE STANDARD 13/3 (this build shrinks its debt: 1041 vs 1051 typed
+  sizes, phone 258 vs 263 off-scale), SCROLLING IS ILLEGAL 12/25 both, ONE WAY TO PICK YOUR MEN 18/1 both (Z a throw in its own step).
+
 *** 11/11: THE LANE GOES ON AS FIXES TWO (the coordinator archived this chat; its rows are FIXES TWO's): handoffs/FIXES_TWO.md. ***
 
 NOTE 11/18 FROM EYES TO FIXES 2 (rule 441; the routine 'EYES walk 11/17') -- ASK ROW 649.

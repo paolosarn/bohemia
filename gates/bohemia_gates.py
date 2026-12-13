@@ -10159,6 +10159,15 @@ GATES = [
      "the phone lifted. U0 PLANTED a button where the phone stands, found; U1 the town, the phone right and left; U2 every building's sheet; "
      "U3 the pit's pick; U4 the map right and left; U5 a road event's card; U6 settings; U7 camp; U8 the fight's lineup, its end, the "
      "spoils: nothing under the phone on any. About 6 min", True),
+    ('EVERY TAP IN THE PIT LANDS', ['node', 'gates/every_tap_in_the_pit_lands_gate.js'],
+     "FIXES FOURTEEN gate, 12/12, VAMILY rule 621 (Paolo 12/12, on his phone: 'I am trying to enter the pit, the arena in the mob "
+     "settlement, and it's not letting me. I can't click anything. This UI is so fucked up'; records/BOHEMIA_FIXES_FOURTEEN_THE_PIT_"
+     "TAKES_A_FINGER_12_12_26.md). The demo through the one driver, real touches, upright 390 x 844, a phone's Safari 390 x 664 and on "
+     "its side 844 x 390; a button LANDS when it stands whole inside the sheet and the glass and is the thing under its own centre down "
+     "every frame. P1 to P6 the pit's six nights (tonight, the fifth, a dead generator, the tournament's week, its last round, already "
+     "fought): every button lands; P7 the pick by taps (every man, BACK, FIGHT; a man OUT goes IN; BACK back; the tournament's five); "
+     "P8 upright the whole path by taps, home paid; T1 every other place of the Mob's town; Q the pit's sheet fits (BohemiaNoScroll "
+     "over 0, nothing pinned); X PLANTED the pit's file before the fix (0c818ecfc) on its side: its buttons dead. About 9 min", True),
     ('ONE WAY TO PICK YOUR MEN', ['node', 'gates/one_way_to_pick_your_men_gate.js'],
      "UI ELEVEN gate, 12/6, VAMILY rule 547(e) (Paolo 12/6 with his screenshot of the pit's WHO GOES IN: 'This is so fucking ugly too... why "
      "does it look like it's not meshing with the other UI we already have for picking characters'; records/BOHEMIA_UI_ELEVEN_ONE_WAY_TO_PICK_"

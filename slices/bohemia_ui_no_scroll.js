@@ -70,6 +70,8 @@
        sheet is kept under half of it by its own small pieces */
     + S + '{overflow:hidden!important;padding:6px 10px 8px!important;scrollbar-width:none}'
     + S + '.ns-whole{max-height:calc(100% - 8px)!important}'
+    /* a box that still does not fit keeps its choices on its bottom edge (pinChoices, rule 621): words go under them, never a button */
+    + S + ' .ns-pin{position:sticky!important;bottom:0;z-index:3;background:var(--u-tape-black,rgba(15,16,19,.97));box-shadow:0 -6px 8px rgba(15,16,19,.92);padding-top:4px}'
     /* the keeper: a small face, his name, his words in three lines at most (the whole line on a held finger) */
     + S + ' #sbody>.who{gap:8px;padding-right:50px}'
     + S + ' #sbody>.who canvas.face,' + S + ' #sbody>.who .face{width:40px!important;height:40px!important;flex:0 0 40px!important}'
@@ -393,7 +395,10 @@
     var sh = document.getElementById('sheet'); if (!sh) return false;
     css(document, 'ns-town', TOWN_CSS);
     var whole = function () { var o = ''; try { o = (window.BohemiaSettlement && BohemiaSettlement.state && BohemiaSettlement.state.open) || ''; } catch (e) {} return /^(hall|smith|armourer|arms|stall)$/.test(o) || !!sh.querySelector('.hire, #shelfgrid, #baggrid, #stallstrip'); };
-    fit(sh, { levels: 3, key: function () { var o = ''; try { o = BohemiaSettlement.state.open || ''; } catch (e) {} var p = document.querySelector('#sbody .say p'); return o + '|' + (p ? p.textContent : ''); }, zoomEl: function () { return document.getElementById('sbody'); }, cap: function () { if (sh.classList.contains('ns-hall')) return hallWhole(sh); if (sh.classList.contains('ns-whole')) return true; var r = sh.getBoundingClientRect(); return r.width * r.height <= 0.5 * innerWidth * innerHeight; }, before: function () { hallRows(document); hallList(sh); shopCols(document); manHeight(document); sh.classList.toggle('ns-whole', whole()); }, after: function () { hallMore(sh); } });
+    /* the sheet's choices (rule 621): the picker's buttons on a pick, else the last row of the sheet that is only buttons */
+    var choices = function () { var b = document.getElementById('sbody'); if (!b) return null; var g = b.querySelector(':scope > .bm-mp .mp-go'); if (g) return g;
+      var a = b.querySelectorAll(':scope > .acts'); a = a[a.length - 1]; return a && a.children.length && [].every.call(a.children, function (k) { return k.tagName === 'BUTTON'; }) ? a : null; };
+    fit(sh, { levels: 3, choices: choices, key: function () { var o = ''; try { o = BohemiaSettlement.state.open || ''; } catch (e) {} var p = document.querySelector('#sbody .say p'); return o + '|' + (p ? p.textContent : ''); }, zoomEl: function () { return document.getElementById('sbody'); }, cap: function () { if (sh.classList.contains('ns-hall')) return hallWhole(sh); if (sh.classList.contains('ns-whole')) return true; var r = sh.getBoundingClientRect(); return r.width * r.height <= 0.5 * innerWidth * innerHeight; }, before: function () { hallRows(document); hallList(sh); shopCols(document); manHeight(document); sh.classList.toggle('ns-whole', whole()); }, after: function () { hallMore(sh); } });
     return true;
   }
   /* THE HALL'S LIST (rule 558): the sheet holding the men is a column (ns-hall) and the list under the keeper is the one box that
@@ -756,11 +761,25 @@
       }
       if (zi >= zs.length) zi = zs.length - 1;
       B.level = lv; B.zoom = zs[zi]; B.size = n; B.over = overOf(box); B.fits = B.over <= 0;
+      pinChoices(B);
       B.sig = sigOf(B);
       if (B.opts.after) try { B.opts.after(); } catch (e) {}
       if (!B.fits) (window.__NS_LOG = window.__NS_LOG || []).push('does not fit: ' + (box.id || box.className) + ' over by ' + B.over + ' at level ' + lv);
     } catch (e) { (window.__NS_LOG = window.__NS_LOG || []).push(String(e)); }
     finally { B.busy = false; }
+  }
+  /* A BOX THAT NEVER SCROLLS NEVER CUTS ITS OWN CHOICES (FIXES FOURTEEN 12/12, VAMILY rule 621; Paolo 12/12: 'I am trying to enter the
+     pit... it's not letting me. I can't click anything'). MEASURED: this layer locks a box (overflow hidden, a scroll put back to the
+     top) and, when even its last step did not fit, left it overflowing and only said so in state().over; the pit's sheet was such a
+     box, and its PICK YOUR THREE and WALK AWAY stood under its edge where no finger reaches. NOW the box's row of choices (opts.choices)
+     is pinned to its bottom edge while it does not fit (ns-pin: sticky, the sheet's own black behind it), so what is cut is words,
+     never a button; state().over still says it, so a gate still fails a box that does not fit. A box that fits is never touched. */
+  function pinChoices(B) {
+    var host = B.host, pinned = host.querySelectorAll('.ns-pin'); for (var i = 0; i < pinned.length; i++) pinned[i].classList.remove('ns-pin');
+    B.pinned = false;
+    if (B.fits || OFF || !B.opts.choices) return;
+    var c = null; try { c = B.opts.choices(); } catch (e) { c = null; }
+    if (c) { c.classList.add('ns-pin'); B.pinned = true; } else B.pinned = false;
   }
   /* the shape of a box, as the fit sees it: a box laid out while it is closed (opts.still) keeps its shape through its 'on' */
   function sigOf(B) { return [uiSize(), innerWidth, innerHeight, OFF, B.box.isConnected, B.box.querySelectorAll('*').length, B.opts.still ? '' : B.host.classList.contains('on'), B.box.getBoundingClientRect().width > 1, B.opts.key ? B.opts.key() : ''].join('|'); }
@@ -803,7 +822,7 @@
   window.BohemiaNoScroll = {
     FLOOR: FLOOR, TAP: TAP, fit: fit, HIRE_ROW: HIRE_ROW,   /* the hall's set row (rule 558): every man's row is this tall at NORMAL */
     state: function (el) { if (el === document.body && CREW.state) return { pages: 1, at: 0, level: CREW.state.level, fits: CREW.state.fits, over: CREW.state.over, zoom: CREW.state.zoom || 1, size: SIZES[uiSize()].say };
-      var B = boxOf(el); return B ? { pages: 1, at: 0, level: B.level, fits: B.fits, over: B.over, cuts: B.cuts || 0, zoom: B.zoom || 1, size: SIZES[B.size || 0] ? SIZES[B.size].say : 'NORMAL' } : null; },
+      var B = boxOf(el); return B ? { pages: 1, at: 0, level: B.level, fits: B.fits, over: B.over, cuts: B.cuts || 0, pinned: !!B.pinned, zoom: B.zoom || 1, size: SIZES[B.size || 0] ? SIZES[B.size].say : 'NORMAL' } : null; },
     reveal: function () { return true; },   /* nothing is ever off the glass: there is nothing to turn to */
     refresh: function () { cutAll(); if (CREW.state) fitBody(); },
     off: function (on) { OFF = !!on; cutAll(); if (/ROSTER_SCREEN/.test(location.pathname)) fitBody(); picksFit(true); chromeFit(true); return OFF; },

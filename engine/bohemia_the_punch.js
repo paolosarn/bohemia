@@ -94,7 +94,12 @@
     + '#punch .pmcard .pmtop{display:flex;align-items:center;gap:var(--u-s2)}#punch .pmcard .pmtop img{width:var(--u-icon);height:var(--u-icon);image-rendering:pixelated}'
     + '#punch .pmcard .u-name{flex:1 1 auto;min-width:0}#punch .pmcard .pmgo{color:var(--u-gold)}'
     + '#punch>.u-label{min-height:var(--u-hit);display:flex;align-items:center;padding-left:calc(var(--u-hit) + var(--u-s3))}'   /* the sheet\'s close stands at its top left, as beside every keeper */
-    + '#punchman{margin-top:var(--u-s2);width:100%;text-align:left}#punchman canvas{width:var(--u-icon-l);height:var(--u-icon-l);flex:0 0 var(--u-icon-l);image-rendering:pixelated}';
+    + '#punchman{margin-top:var(--u-s2);width:100%;text-align:left}#punchman canvas{width:var(--u-icon-l);height:var(--u-icon-l);flex:0 0 var(--u-icon-l);image-rendering:pixelated}'
+    /* FIXES FOURTEEN 12/12 (VAMILY rule 621): on a glass where the town's sheet takes its denser steps (the no-scroll layer's ns-d2), his
+       row is a short one (--u-row1, his face at --u-icon), so it stays on the glass under the yard's picker instead of under the sheet's
+       edge (measured: 52 px of row 60 px past a 316 px sheet on a phone on its side) */
+    + 'html body #sheet.ns-d2 #punchman{min-height:var(--u-row1,44px)!important;margin-top:4px;padding-top:2px!important;padding-bottom:2px!important}html body #sheet.ns-d2 #punchman canvas{width:var(--u-icon);height:var(--u-icon);flex:0 0 var(--u-icon)}'
+    + 'html body #sheet.ns-d3 #punchman .u-tag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';
   function style() { if (document.getElementById('punch-css')) return; var s = document.createElement('style'); s.id = 'punch-css'; s.textContent = CSS; (document.head || document.documentElement).appendChild(s); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function price(n, short) { var e = el('span', 'u-price' + (short ? ' u-short' : ''), String(n)); return e; }
