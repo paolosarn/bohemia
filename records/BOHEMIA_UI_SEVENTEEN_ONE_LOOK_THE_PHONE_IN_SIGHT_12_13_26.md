@@ -138,3 +138,11 @@ touched; 13 no placeholder added; 15 no old asset; 16 the phone in its one place
 - SETTINGS IN OUR MATERIALS 10/5 and THE START SCREEN 10/2 (T2 the title's menu touching BEGIN upright, T9 NEW GAME over a save): the same
   reds, the same numbers, on clean main.
 - THE STANDARD S3: red on main from other files; this build adds no typed size (its sizes are THE STANDARD's tokens).
+- EVERY BUTTON ON THE PHONE 22/0.
+- SCROLLING IS ILLEGAL 12/25, THE SAME LEGS RED ON CLEAN MAIN (N3 the sheets, N5 the crew screen, N6, N8, N9; N4 the settings card was red
+  there too: words of 10 px against its 11 floor, level bars drawn 26 against a 44 DRAWING). SAID PLAINLY, A TRADE THIS BUILD MADE: the card
+  now fits in the glass above the phone (upright 374 x 409 under the bar) by drawing itself smaller, so its smallest word went from 10 px
+  to 7.5 px upright (the card's name) and its labels to 8.3 px; on its side 8.3 px. His words chose small and the phone in sight (rule
+  607, screen laws 2 and 16); the floor of 10 to 11 px (UI 9, THE STANDARD) says otherwise. NEXT (the heir): win the height back instead of
+  the zoom: THE PHONE's three rows (CREW, RELATIONS, SETTINGS, each ↑ ↓ and a word) packed one place each, and the two explaining lines
+  (FIGHTS, KILL CAMS) under their keys at one line, should let the card draw at about 0.95.

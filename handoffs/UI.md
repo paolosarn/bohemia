@@ -25,8 +25,11 @@ NEXT for the heir, in order:
     the crew screen's perk tree faint over a busy town; NEW GAME jumping between title pictures (rule 357 places the words per feed: keep
     the first place for the title's life); BEGIN / WAIT over the HINTS row and the loading line on the door (the door's choice keys are
     still 44 drawn: THE KEY would give the room). See the status line in the block above this one if a second build landed.
-(2) HOME BASE THIRTEEN's homeFill is declared twice in the town screen (record s8): their file, routed.
-(3) A town's sheets still send the phone aside (SWEEP TWO's frame): the one condition in bohemia_phone.js tickOnce, the camp shows how.
+(2) THE SETTINGS' WORDS: beside the phone the card draws itself at about 0.83 upright, so its labels read 8.3 px and its name 7.5 (SCROLLING
+    IS ILLEGAL N4, already red on main at 10 px): win the height back (the phone's three rows one place each, the two explaining lines at
+    one line each) so it draws near 0.95 (record s9).
+(3) HOME BASE THIRTEEN's homeFill is declared twice in the town screen (record s8): their file, routed.
+(4) A town's sheets still send the phone aside (SWEEP TWO's frame): the one condition in bohemia_phone.js tickOnce, the camp shows how.
 [bb Battle Brothers: the options are one panel over the world map, the map still felt behind it; nothing in the camp hides the party's own buttons]
 [analog horror: the camera's letters were never on a box; the tape plays under the words, and the phone never leaves the hand that holds it]
 
