@@ -38,6 +38,11 @@ The full text of each rule is in VAMILY.md; this page is the short list, newest 
    3-D test mannequins pulling a wagon: 'What's up with these old ass ugly assets... I see these guys load in before
    some of the other shit too'). Nothing on screen is drawn with superseded art, and nothing shows an old stand-in
    while the real art loads: it waits, invisible, and appears once, as itself.
+16. ONE GAME, ONE PHONE (Paolo 12/13, a screenshot of the scavenge game with its own panel where the phone should be:
+   'it doesn't have the phone in the correct place. It looks like it's a different part of the game. When the
+   phone's on the screen, I don't know why we don't incorporate it more'; the first votes: one game mode, same
+   screen, same buttons). Every screen, minigames included, has THE phone in its one place, the same phone; a
+   minigame's controls and readouts live inside it. No screen gets its own panel, its own bar, or its own look.
 
 Before you ship: screenshot every screen you touched at phone size, upright and sideways, and check it against this
 list line by line. If a line is broken, you are not done.
