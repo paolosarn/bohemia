@@ -1,0 +1,32 @@
+{
+ "way": "phone_landscape",
+ "res": "won",
+ "secs": 44,
+ "st": {
+  "rounds": 5,
+  "result": "won",
+  "ceil": null,
+  "inside": null,
+  "units": 6
+ },
+ "words": {
+  "none | #load | LOADING THE GROUND": 5,
+  "none | #why > div > #whyname | THUG": 18,
+  "none | #why > div > #whyline | This": 1,
+  "none | #why > div > #whyline | This is our fucking": 1,
+  "none | #why > div > #whyline | This is our fucking road, and th": 1,
+  "none | #why > div > #whyline | This is our fucking road, and the toll is your w": 1,
+  "none | #why > div > #whyline | This is our fucking road, and the toll is your whole cart.": 14,
+  "none | #call > div > #callname | RAUL": 32,
+  "none | #call > div > #callline | That was right there!": 13,
+  "none | #call > div > #callname | DESI": 27,
+  "none | #call > div > #callline | Shit. That's money in the dirt.": 6,
+  "none | #call > div > #callline | Stop wasting rounds on him!": 6,
+  "none | #call > div > #callline | One less. Who wants it?": 7,
+  "none | #call > div > #callline | Check his pockets after.": 7,
+  "none | #call > div > #callline | Put him DOWN!": 5,
+  "none | #call > div > #callline | They're breaking!": 6,
+  "none | #call > div > #callline | Stop dancing, coward!": 7,
+  "none | #call > div > #callline | He's costing us, mano.": 2
+ }
+}

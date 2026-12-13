@@ -2728,7 +2728,8 @@ const FIGHT = (function () {
      interior of... the opacity is gonna be really low'). A board that is the inside of a building carries that building's ceiling
      (its data file's 'ceiling': a kind the fight can draw, the picture's name, how faint); the page draws it over the whole board,
      over the men, under his marks' top pass, at that alpha and never past CEILING_MOST. The picture is COOK FIVE's (the name in the
-     data file is the contract; 'have' true the day it is in the folder); until then the fight draws the kind itself (a stand-in) */
+     data file is the contract; 'have' true the day it is in the folder). FIGHT SCREEN SEVENTEEN 12/13 (rule 634(d)): every inside has its
+     picture now and the fight never draws a kind itself; a ceiling waits for its picture (__THE_CEILING_WAITS_FOR_ITS_PICTURE__) */
   const CEILING_MOST = 0.14;
   function ceilingOf(data) {
     const c = data && data.ceiling; if (!c || !(+c.alpha > 0)) return null;
@@ -9989,7 +9990,7 @@ function nameOf(id) { const u = FIGHT.byId(id); return u ? u.name : '?'; }
 const FINE = (function () { try { return matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (_e) { return false; } })();
 function forPointer(s) { return FINE && s ? s.replace(/\bTap\b/g, 'Click').replace(/\btap\b/g, 'click') : s; }
 function unsay() { say(''); }   /* for code where 'say' names the line's box */
-function say(s, wrap) { s = forPointer(s); const e = document.getElementById('say'); e.classList.toggle('aim', !!wrap); e.classList.toggle('onphone', sayOnPhone()); e.textContent = s; e.style.display = s ? 'block' : 'none';
+function say(s, wrap) { s = forPointer(s); const e = document.getElementById('say'); UI.sayAnnounced = !!UI.sayAnnounce && !!s; e.classList.toggle('aim', !!wrap); e.classList.toggle('onphone', sayOnPhone());   /* __THE_FIGHT_ANNOUNCES_NOTHING_ON_THE_BOARD__: an announced line stays the phone's until the next line (hud re-reads it) */ e.textContent = s; e.style.display = s ? 'block' : 'none';
   /* an aim or a refusal belongs to the turn it was said in (EYES [eyes: the stale line], 10/24: 'out of reach' stood through AUTO's
      next two rounds): the director clears it when the turn passes */
   UI.sayTurn = wrap && s && FIGHT.S && FIGHT.S.order ? turnKeyOf(FIGHT.current()) : null; }
@@ -11119,7 +11120,7 @@ function startAnimHeard(a) {
     /* THE CELL VEST (rule 305): the frame whites out on the beat the cells catch; the fire said over every man it touched */
     if (e.t === 'spark' && u) { UI.whiteAt = a.at; sfx('cell_vest', { side: u.side, cells: e.cells, of: e.of, how: e.how, wall: !!e.wall }); pop(u, e.how === 'switch' ? SPARK_SAYS.switchTag : SPARK_SAYS.tag, '#ff4a3a', true); }
     if (e.t === 'burn' && u) pop(u, '-' + e.hp, '#f08a3a', false);
-    if (e.t === 'flood_warn' || e.t === 'flood' || e.t === 'flood_gone') say(e.say, true);   /* __THE_FLOOD_TUNNELS__: the roar, the water, the silt */
+    if (e.t === 'flood_warn' || e.t === 'flood' || e.t === 'flood_gone') announce(e.say, true);   /* __THE_FLOOD_TUNNELS__: the roar, the water, the silt */
     /* THE DECOY (rule 367): set down and knocked over, said on the board (draft:true) */
     /* THE DOG LET GO IS PLAYED (SOUNDS THREE 12/1): 'dog' was missing from NOTE_BEATS, so take() never made it a note and this line never ran:
        no LET GO said over the dog, no sound (measured on the bare fight, the Lone Wolf letting it go: 0 let_go asked) */
@@ -11132,7 +11133,7 @@ function startAnimHeard(a) {
       if (u.side === 'them' && !u._seen) a.dur = 0;   /* a man of theirs he never saw falls where nobody watches: no beat held for it */
       if (u.side === 'them') MUSIC.kill(u);   /* rule 126: the ladder climbs on the fall he sees (unseen, it still counts) */
       if (e.t === 'dead' && u.side === 'them' && u._seen) killCut(u, e, a); }   /* THE KILL CAMS (COMBAT 7, rule 351(f)) */
-    if (e.t === 'dead' && e.unplugged) { u.seenFall = true; if (!UI.unpluggedAt) { UI.unpluggedAt = performance.now(); SND.fall(true, { side: u.side, victim: 'machine' }); say('The mechanic is down. His machines drop.'); } pop(u, '', '#7fd6c4', false, u.name + ' drops: nobody runs it now.'); }
+    if (e.t === 'dead' && e.unplugged) { u.seenFall = true; if (!UI.unpluggedAt) { UI.unpluggedAt = performance.now(); SND.fall(true, { side: u.side, victim: 'machine' }); announce('The mechanic is down. His machines drop.'); } pop(u, '', '#7fd6c4', false, u.name + ' drops: nobody runs it now.'); }
     else if (e.t === 'dead') { if (a.firstSent === undefined) SND.fall(true, SND.death(u, e)); u.seenFall = true; pop(u, u.side === 'you' ? 'dead' : 'down', '#e05a44', true); callSoon(u.side === 'you' ? 'man_down' : 'kill', u); }
     if (e.t === 'down') { if (a.firstSent === undefined) SND.fall(false, { side: u.side, victim: u.machine ? 'machine' : undefined }); u.seenFall = true; pop(u, 'struck down', '#e0a044', true); if (u.side === 'you') callSoon('man_down', u); }
     if (e.t === 'fled') { SND.flee(); if (u && !u.decoy && !u.ranOff) outStart(u, a.at);   /* __YOU_SEE_THEM_RUN__: off the glass from the edge, never a blink */
@@ -11142,7 +11143,7 @@ function startAnimHeard(a) {
       pop(u, e.to.toLowerCase(), nf ? nf.ink : '#e0c06a', !!e.brk, u.name + ' is ' + e.to.toLowerCase() + (why ? ': ' + why : '') + '.');   /* draft:true */
       if (nerveFace(u)) nerveTag(u, e.to);   /* __THE_NERVE_MATTERS__: the state's word over him, a beat and a half */
       if (e.brk) { shakeAt(a.at, R('ours.morale_moves').break_shake, B, null); sfx('will_goes', { side: 'you', to: e.to });   /* his man breaks: the glass shakes, HIS WILL GOES */
-        if (crewControlled(u)) say(u.name + ' is ' + (e.to === 'Fleeing' ? 'running' : 'breaking') + (why ? ': ' + why : '') + '.', true); UI.breaks = (UI.breaks | 0) + 1; }
+        if (crewControlled(u)) announce(u.name + ' is ' + (e.to === 'Fleeing' ? 'running' : 'breaking') + (why ? ': ' + why : '') + '.', true); UI.breaks = (UI.breaks | 0) + 1; }
       else if (e.to === 'Fleeing') sfx('will_goes', { side: u.side, to: e.to }); }
     if (e.t === 'injury') pop(u, e.name.toLowerCase(), '#e0a0d0');
     if (e.t === 'poisoned') pop(u, 'SLOWED', '#a8e07c', false, u.name + ' takes a needle: one step less, slower and half blind for 3 turns.');   /* THE NEEDLE (FACTIONS 11/3, draft:true) */
@@ -11152,14 +11153,14 @@ function startAnimHeard(a) {
       if (e.t === 'bled') pop(u, '-' + e.hp + ' blood', '#c03020', false, u.name + ' bleeds: -' + e.hp + ' health.');
       if (e.t === 'stunned') pop(u, 'STUNNED', '#9ec8ff', true, bn + "'s live wire drops " + u.name + '. He loses his next turn.');
       if (e.t === 'stunned_turn') pop(u, 'stunned', '#9ec8ff', false, u.name + ' is stunned and loses his turn.');
-      if (e.t === 'disarmed') { pop(u, 'DISARMED', '#e0c06a', true, u.name + ' cannot use his weapon on his next turn.'); if (crewControlled(u)) say(u.name + ' is disarmed: no weapon skill this turn.'); }
+      if (e.t === 'disarmed') { pop(u, 'DISARMED', '#e0c06a', true, u.name + ' cannot use his weapon on his next turn.'); if (crewControlled(u)) announce(u.name + ' is disarmed: no weapon skill this turn.'); }
       if (e.t === 'cell') pop(u, '-' + e.n + ' cell', '#9ec8ff', false, u.name + "'s live wire burns " + BohemiaMoneyWords.bat(e.n) + ' from the purse.');
       if (e.t === 'cut') pop(u, '-' + e.hp + ' hands', '#d07060', false, 'The barbed wire cuts ' + u.name + "'s hands: -" + e.hp + ' health. Gloves stop it.');
       if (e.t === 'crack') { const t2 = FIGHT.byId(e.to); if (t2) pop(t2, 'CRACK', '#f0e0b0', false, u.name + "'s bullwhip cracks over " + t2.name + '.'); } }
 
     /* THE MAG SEATS (rule 124; the approved 'mag_home': 'the beat where you cannot shoot, and the player has to HEAR it') */
     if (e.t === 'reload' && u) { if (a.firstSent === undefined) sfx('mag_home', { gun: u.job, side: u.side }); pop(u, '', '#f0d296', false, u.name + ' reloads.'); u._reloadAt = performance.now();   /* __WHAT_A_MAN_HOLDS__: he reloads on his body (ANIMATION) */
-      if (crewControlled(u)) { const r = FIGHT.rounds(u); say('Loaded' + (r && r.of > 1 ? ': ' + nWord(r.left, 'round', 'rounds') + '.' : '.')); } }   /* __EVERY_LINE_AGREES__: a reload loads only what he carries (rule 478), so one round is a line now */
+      if (crewControlled(u)) { const r = FIGHT.rounds(u); announce('Loaded' + (r && r.of > 1 ? ': ' + nWord(r.left, 'round', 'rounds') + '.' : '.')); } }   /* __EVERY_LINE_AGREES__: a reload loads only what he carries (rule 478), so one round is a line now */
     if (e.t === 'dry' && u) pop(u, 'NO ROUNDS', '#d0a070', false, u.name + (e.strapped ? ' is out of rounds: the pistol goes back in his waistband.' : ' is out of rounds: the gun goes on its sling.'));   /* rule 478, draft: a flash on him; the words go to the fight's kept feed (rule 67), never on the glass */
     /* __EVERYBODY_IS_STRAPPED__ (rule 489(a), draft): you only see it when he goes for it */
     if (e.t === 'swap' && u && u.side === 'them' && u.strappedName && e.to === u.strappedName) { const sg = [u.weapon].concat(u.bag || []).filter(function (x) { return x && x.id === u.strapped; })[0]; pop(u, 'PISTOL', '#e8b860', true, u.name + ' pulls a ' + (sg ? armName(u, sg) : 'pistol') + ' from his waistband.'); sfx('swap', { from: e.from, to: e.to, side: 'them' }); }
@@ -11175,7 +11176,7 @@ function startAnimHeard(a) {
     /* ZONE OF CONTROL (rule 314): the free swing landed and the walk failed: HELD over him, and the line says who held him */
     if (e.t === 'idle' && u) { idleTag(u, e.why); pop(u, '', '#d8c8a0', false, wfill(IDLE_SAYS.feed[e.why] || IDLE_SAYS.feed.holds, { name: u.name })); }   /* rule 435(d) */
     if (e.t === 'held' && u) { const by = FIGHT.byId(e.by); heldTag(u); pop(u, '', '#e0a070', false, wfill(HELD_SAYS.feed, { by: by ? by.name : 'their man', name: u.name }));
-      if (u.side === 'you' && crewControlled(u)) say(wfill(u.main ? HELD_SAYS.you : HELD_SAYS.him, { by: by ? by.name : 'their man', name: u.name }), true); }
+      if (u.side === 'you' && crewControlled(u)) announce(wfill(u.main ? HELD_SAYS.you : HELD_SAYS.him, { by: by ? by.name : 'their man', name: u.name }), true); }
     if (e.t === 'nine') pop(u, perkName('nine_lives'), '#f0d296', true);
     if (e.t === 'berserk') pop(u, perkName('berserk'), '#f08a70');
     /* THE SCREAM (rule 134): his approved tape_pull, the tape dragged through the heads, the Amalgamation's broadcast as act one
@@ -11187,12 +11188,12 @@ function startAnimHeard(a) {
     /* THE NET (COMBAT [bestiary], THE KIDS): thrown with a whoosh, it lands as cloth; the man under it stays put till he tears free */
     else if (e.t === 'skill' && e.skill === 'throw_net') { const t = FIGHT.byId(e.to); sfx('swing_air');
       later(function () { sfx('cloth_on', { side: t ? t.side : null }); }, B * 0.3);
-      if (t) { pop(t, '', '#c9b48a', true, u.name + ' nets ' + t.name + '. He cannot move.'); if (crewControlled(t)) say(t.name + ' is netted. He can shoot, not walk.'); }
+      if (t) { pop(t, '', '#c9b48a', true, u.name + ' nets ' + t.name + '. He cannot move.'); if (crewControlled(t)) announce(t.name + ' is netted. He can shoot, not walk.'); }
       teachSoon('kids'); }
     /* THE SHOVE (COMBAT [bestiary], THE HEAVY): the crash-bar on him (block) and his boots dragged a tile (door_drag) */
     else if (e.t === 'skill' && e.skill === 'line_breaker') { const t = FIGHT.byId(e.to); sfx('block', { side: t ? t.side : null });
       later(function () { sfx('door_drag'); }, B * 0.2);
-      if (t) { pop(t, '', '#d0a070', true, u.name + ' shoves ' + t.name + ' off his tile.'); if (crewControlled(t)) say(t.name + ' got shoved back. A wall behind you stops it.'); }
+      if (t) { pop(t, '', '#d0a070', true, u.name + ' shoves ' + t.name + ' off his tile.'); if (crewControlled(t)) announce(t.name + ' got shoved back. A wall behind you stops it.'); }
       teachSoon('heavy'); }
     else if (e.t === 'skill' && e.skill === 'raise_undead') { const t = FIGHT.byId(e.to);
       sfx('power_on', { side: 'them', who: t ? t.name : null });
@@ -15909,111 +15910,44 @@ function vestIcon(css, cells) {
 }
 /* __THE_FLOOD_TUNNELS__ (COMBAT TWO 11/9, rule 440(a)): the flash flood in the main channel: brown water in cells over every flooded
    tile, the current's streaks moving downstream on the keys (three a beat), the silt it leaves a darker wash after */
-/* __AN_INSIDE_SHOWS_ITS_CEILING__ (rule 451(a)): the ceiling as one sheet the size of the board (CEIL_PX a tile), made once a board.
-   COOK FIVE's picture repeats over it when it is in (its 'tile': how many fight tiles one picture covers); else the kind is drawn
-   here, a stand-in: 'deck' the parking deck over his head (the slab, a girder on every bay line, the tee stems between, the tube
-   lights); 'coffer' a casino's coffered ceiling (its dark grid, the warm panels, the dead can lights); 'vault' a box culvert's roof
-   (the form-work seams across the run, the stain down its crown). UI.noCeiling: the page test's switch, never the game's */
+/* __AN_INSIDE_SHOWS_ITS_CEILING__ (rule 451(a)): the ceiling as one sheet the size of the board (CEIL_PX a tile), made once a board:
+   COOK's picture repeated over it (its 'tile': how many fight tiles one picture covers). UI.noCeiling: the page test's switch, never the game's.
+   ==== __THE_CEILING_WAITS_FOR_ITS_PICTURE__ (FIGHT SCREEN SEVENTEEN 12/13, VAMILY rule 634(d), his screen law 15: 'like when we first
+   started off with the 3D shit, I see these guys load in before some of the other shit too'; ASSETS ONE's record s3 and s4,
+   records/BOHEMIA_FIGHT_SCREEN_SEVENTEEN_THE_FIGHT_HAS_ONE_LOOK_12_13_26.md). MEASURED: twelve kinds of ceiling were DRAWN here in code
+   (deck, coffer, vault, truss, dome, span, tray, joist, crane, grid, screen, sky), the page's own comment called them 'a stand-in'; ten
+   live insides had no picture at all (the justice center, the mini grand prix, the museum, the radio station, the rail shops, the shelter,
+   the speedway, storage, the TV station, the water plant: 'have' false, so they ALWAYS wore the drawn one), and a pictured ceiling whose
+   picture was not in UI.imgs the frame the sheet was first asked for (it failed, or a new board was drawn before its picture landed) wore
+   the drawn kind FOR THE WHOLE FIGHT (the sheet is kept a board). NOW every inside has its picture (tools/bohemia_fight_screen_seventeen_
+   the_ten_ceilings_12_13_26.py made the ten), the drawn kinds are gone, and the sheet WAITS: until the picture is in, no ceiling is drawn
+   (the board under it shows as it is), the picture is asked for again if it is missing, and the sheet is made from the picture the frame
+   it lands. A data file with no picture draws no ceiling, never a stand-in. ==== */
 const CEIL_PX = 40;
+function ceilLater(key) {
+  UI.ceilPend = UI.ceilPend || {}; if (UI.ceilPend[key]) return; UI.ceilPend[key] = true;
+  const got = function (i) { UI.ceilPend[key] = false; if (i && (i.width || i.naturalWidth)) UI.imgs[key] = i; else setTimeout(function () { UI.ceilPend[key] = false; }, 2000); };
+  if (typeof createImageBitmap === 'function' && typeof fetch === 'function')
+    fetch(key).then(function (r) { return r.ok ? r.blob() : null; }).then(function (b) { return b ? createImageBitmap(b) : null; })
+      .then(function (bm) { if (bm) bm.src = new URL(key, location.href).href; got(bm); }, function () { load(key).then(got); });
+  else load(key).then(got);
+}
 function ceilingSheet() {
-  const S = FIGHT.S, B = S.boardDef, C = B && B.ceiling; if (!C) return null;
+  const S = FIGHT.S, B = S.boardDef, C = B && B.ceiling; if (!C || !C.src) return null;   /* no picture: no ceiling, never a stand-in */
   if (UI.ceil && UI.ceilFor === B) return UI.ceil;
+  const key = 'fight_ground/' + C.src, im = UI.imgs[key];
+  if (!im || !(im.width || im.naturalWidth)) { UI.ceilWait = key; UI.ceilWaited = (UI.ceilWaited | 0) + 1; ceilLater(key); return null; }   /* it waits for its picture */
+  UI.ceilWait = null;
   const c = document.createElement('canvas'), tw = CEIL_PX, th = Math.round(CEIL_PX * UI.th / UI.tw) || 28; c.width = S.w * tw; c.height = S.h * th;
-  const g = c.getContext('2d'), W2 = c.width, H2 = c.height, im = C.src ? UI.imgs['fight_ground/' + C.src] : null;
-  const hash = function (i) { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
-  if (im && (im.width || im.naturalWidth)) { const pw = C.tile[0] * tw, ph = C.tile[1] * th; for (let y = 0; y < H2; y += ph) for (let x = 0; x < W2; x += pw) g.drawImage(im, x, y, pw, ph); }
-  else if (C.kind === 'coffer') {   /* coffers two and a half tiles across: a ceiling's own rhythm, never the tiles' (it must not read as his grid) */
-    g.fillStyle = '#17110e'; g.fillRect(0, 0, W2, H2); const pw = tw * 2.5, ph = th * 2.5;
-    for (let y = -ph / 2; y < H2; y += ph) for (let x = -pw / 3; x < W2; x += pw) { const k = Math.round(x * 3 + y * 7);
-      g.fillStyle = hash(k) < .5 ? '#7a5a34' : '#6b4d2c'; g.fillRect(x + 7, y + 6, pw - 14, ph - 12);
-      g.fillStyle = '#2a1e16'; g.fillRect(x + 16, y + 13, pw - 32, ph - 26);
-      g.fillStyle = hash(k + 5) < .55 ? '#4a4034' : '#e2d3a6'; g.beginPath(); g.arc(x + pw / 2, y + ph / 2, 4, 0, Math.PI * 2); g.fill(); }   /* the can lights, most of them dead */
-  } else if (C.kind === 'vault') {
-    g.fillStyle = '#8b877d'; g.fillRect(0, 0, W2, H2);
-    for (let x = 0; x < W2; x += tw * .7) { g.fillStyle = hash(x) < .5 ? '#5f5b53' : '#6c685f'; g.fillRect(x, 0, 2, H2); }   /* the form-work seams across the run */
-    for (let y = 0; y < S.h; y++) { g.fillStyle = 'rgba(40,36,30,.55)'; g.fillRect(0, y * th + th * .62 - 2, W2, 4); for (let k = 0; k < 5; k++) { const x = hash(y * 13 + k) * W2; g.fillStyle = 'rgba(30,26,22,.5)'; g.fillRect(x, y * th + th * .62, 3, th * (.3 + hash(x) * .6)); } }   /* the crown's stain, and what runs down from it */
-  } else if (C.kind === 'truss') {   /* a long-span hall: the roof deck far up, a truss every two and a half tiles with its web, the catwalks, the dead banners */
-    g.fillStyle = '#6a6862'; g.fillRect(0, 0, W2, H2); const pw = tw * 2.5;
-    for (let y = 0; y < H2; y += th * .5) { g.fillStyle = '#5a5852'; g.fillRect(0, y, W2, 2); }   /* the deck's ribs */
-    for (let x = pw * .4; x < W2; x += pw) { g.fillStyle = '#24221f'; g.fillRect(x - 6, 0, 3, H2); g.fillRect(x + 4, 0, 3, H2);
-      g.strokeStyle = '#2c2a26'; g.lineWidth = 2; g.beginPath(); for (let y = 0; y < H2; y += th * .8) { g.moveTo(x - 5, y); g.lineTo(x + 5, y + th * .4); g.lineTo(x - 5, y + th * .8); } g.stroke(); }
-    for (let y = th * 3.2; y < H2; y += th * 5.5) { g.fillStyle = '#3a3833'; g.fillRect(0, y, W2, 6); g.fillStyle = '#1d1c1a'; g.fillRect(0, y + 2, W2, 1); }   /* the catwalks */
-    for (let k = 0; k < S.w / 3; k++) { const x = hash(k + 40) * W2, y = hash(k + 71) * H2; g.fillStyle = hash(k) < .5 ? '#7d2f28' : '#2f4a6a'; g.fillRect(x, y, tw * .5, th * 1.1); g.fillStyle = '#d9d2bd'; g.fillRect(x + 3, y + 5, tw * .5 - 6, 3); }   /* the last show's banners */
-  } else if (C.kind === 'dome') {   /* a stadium's fixed roof: pale translucent panels on a net of cables, the clear ring over midfield (panes out), the dead scoreboard and its catwalk */
-    g.fillStyle = '#b4b7b0'; g.fillRect(0, 0, W2, H2);
-    for (let x = 0; x < W2; x += tw * 1.25) { g.fillStyle = '#8f928c'; g.fillRect(x, 0, 2, H2); }
-    for (let y = 0; y < H2; y += th * 1.25) { g.fillStyle = '#8f928c'; g.fillRect(0, y, W2, 2); }   /* the panels' seams */
-    g.strokeStyle = '#3b3a37'; g.lineWidth = 2; g.beginPath(); for (let k = 0; k < 16; k++) { const a0 = k * Math.PI / 8; g.moveTo(W2 / 2, H2 / 2); g.lineTo(W2 / 2 + Math.cos(a0) * W2, H2 / 2 + Math.sin(a0) * W2); } g.stroke();   /* the cables, from the ring out */
-    g.fillStyle = '#23221f'; g.beginPath(); g.ellipse(W2 / 2, H2 / 2, W2 * .22, H2 * .2, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = '#d6dacb'; g.beginPath(); g.ellipse(W2 / 2, H2 / 2, W2 * .2, H2 * .17, 0, 0, Math.PI * 2); g.fill();   /* the clear ring */
-    for (let k = 0; k < 9; k++) { g.fillStyle = '#17161a'; g.fillRect(W2 / 2 + (hash(k + 3) - .5) * W2 * .36, H2 / 2 + (hash(k + 17) - .5) * H2 * .3, tw * .5, th * .4); }   /* its panes out */
-    g.fillStyle = '#15171c'; g.fillRect(W2 * .06, H2 * .44, tw * 1.6, th * 1.6); g.fillStyle = '#7d2f28'; g.fillRect(W2 * .06 + 6, H2 * .44 + 6, tw * 1.6 - 12, 4);   /* the scoreboard, dead */
-  } else if (C.kind === 'span') {   /* a terminal's long roof: white panels far up, a rib every bay, strips of skylight along the concourse (panes out), and the dead hanging signs: gate numbers, the departures board */
-    g.fillStyle = '#a9aca8'; g.fillRect(0, 0, W2, H2);
-    for (let y = 0; y < H2; y += th * .5) { g.fillStyle = '#9a9d99'; g.fillRect(0, y, W2, 1); }
-    for (let y = th * 1.5; y < H2; y += th * 4) { g.fillStyle = '#2a2927'; g.fillRect(0, y - 3, W2, th * .7 + 6); for (let x = 0, i = 0; x < W2; x += tw * .6, i++) { g.fillStyle = hash(i * 7 + y) < .25 ? '#151412' : (hash(i + y) < .5 ? '#d9dccd' : '#c6cabb'); g.fillRect(x + 2, y, tw * .6 - 4, th * .7); } }   /* the skylight strips */
-    for (let x = 0; x <= S.w; x += C.bay) { g.fillStyle = '#3a3936'; g.fillRect(x * tw - 5, 0, 10, H2); }   /* a rib on every bay line */
-    for (let k = 0; k < S.w / 2; k++) { const x = hash(k + 13) * W2, y = hash(k + 61) * H2; g.fillStyle = '#1c2a44'; g.fillRect(x, y, tw * .9, th * .45); g.fillStyle = hash(k) < .5 ? '#d8b23a' : '#cfd3c6'; g.fillRect(x + 4, y + 4, tw * .9 - 8, 3); g.fillRect(x + 4, y + 11, tw * .5, 2); }   /* the hanging signs */
-  } else if (C.kind === 'tray') {   /* a data hall: the white slab far up, a ladder tray of cable over every row, the bus ducts across, the cold strip lights nearly all still ON (the one place with power), the smoke heads' red eyes */
-    g.fillStyle = '#b9bcba'; g.fillRect(0, 0, W2, H2);
-    for (let x = tw * .5; x < W2; x += tw * 1.5) { g.fillStyle = '#3a3d40'; g.fillRect(x - 5, 0, 10, H2); g.fillStyle = '#6a6f74'; for (let y = 0; y < H2; y += 6) g.fillRect(x - 5, y, 10, 1);
-      g.fillStyle = hash(x) < .5 ? '#2f5d8a' : '#c8a13a'; g.fillRect(x - 2, 0, 2, H2); g.fillStyle = '#8a2f2f'; g.fillRect(x + 1, 0, 1, H2); }
-    for (let y = th * 1.2; y < H2; y += th * 2.5) { g.fillStyle = '#55595c'; g.fillRect(0, y, W2, 5); }
-    for (let y = 0; y < S.h; y++) for (let x = 0; x < S.w; x += 2) { g.fillStyle = hash(x * 3 + y * 7) < .12 ? '#7c8084' : '#f4f6ee'; g.fillRect(x * tw + tw * .9, y * th + th * .5, tw * 1.1, 3); }
-    for (let k = 0; k < S.w * S.h / 10; k++) { g.fillStyle = '#d8442e'; g.fillRect(Math.floor(hash(k + 5) * S.w) * tw + tw * .5, Math.floor(hash(k + 9) * S.h) * th + th * .5, 3, 3); }
-  } else if (C.kind === 'joist') {   /* a warehouse roof: the corrugated deck far up, an open-web joist every tile and a girder every bay, strip lights most of them dead, a few clear panels where the day leaks in, the sprinkler mains */
-    g.fillStyle = '#77756e'; g.fillRect(0, 0, W2, H2);
-    for (let y = 0; y < H2; y += 4) { g.fillStyle = (y / 4) % 2 ? '#6b6963' : '#807e77'; g.fillRect(0, y, W2, 2); }   /* the deck's corrugations */
-    for (let k = 0; k < S.w * S.h / 14; k++) { const x = Math.floor(hash(k + 31) * S.w) * tw + tw * .2, y = Math.floor(hash(k + 77) * S.h) * th + th * .2; g.fillStyle = hash(k) < .5 ? '#c9ccbd' : '#aeb2a4'; g.fillRect(x, y, tw * .6, th * .55); }   /* the clear panels */
-    for (let x = tw * .5; x < W2; x += tw) { g.fillStyle = '#34322e'; g.fillRect(x - 1, 0, 2, H2); g.strokeStyle = '#3c3a35'; g.lineWidth = 1; g.beginPath(); for (let y = 0; y < H2; y += th * .5) { g.moveTo(x - 4, y); g.lineTo(x + 4, y + th * .25); g.lineTo(x - 4, y + th * .5); } g.stroke(); }   /* the joists and their webs */
-    for (let y = 0; y <= S.h; y += C.bay) { g.fillStyle = '#26241f'; g.fillRect(0, y * th - 4, W2, 8); }   /* a girder on every bay line */
-    for (let y = 0; y < S.h; y += 2) for (let x = 0; x < S.w; x += 3) { const dead = hash(x * 5 + y * 11) < .7; g.fillStyle = dead ? '#4d4b45' : '#ece6c4'; g.fillRect(x * tw + tw * .3, y * th + th * .5, tw * 1.4, 3); }   /* the strip lights */
-    for (let y = th * 2.5; y < H2; y += th * 5) { g.fillStyle = '#7d2f28'; g.fillRect(0, y, W2, 3); }   /* the sprinkler mains, red */
-  } else if (C.kind === 'crane') {   /* a powerhouse's generator hall (COMBAT FOUR 11/20): the roof far up in concrete panels, the crane runways along both long walls, two bridge cranes spanning the hall with their trolleys and hooks, the hanging lamps nearly all dead */
-    g.fillStyle = '#86837b'; g.fillRect(0, 0, W2, H2);
-    for (let y = 0; y < H2; y += th * 1.5) for (let x = 0; x < W2; x += tw * 1.5) { g.fillStyle = hash(x * 3 + y * 7) < .5 ? '#77746c' : '#7d7a72'; g.fillRect(x + 5, y + 4, tw * 1.5 - 10, th * 1.5 - 8); }   /* the roof's panels */
-    for (const ry of [th * .7, H2 - th * .7]) { g.fillStyle = '#26241f'; g.fillRect(0, ry - 5, W2, 10); g.fillStyle = '#4a4740'; g.fillRect(0, ry - 1, W2, 2); }   /* the runways, a rail on each */
-    for (const bx of [W2 * .28, W2 * .71]) { const bw = tw * .42; g.fillStyle = '#2b2924'; g.fillRect(bx - bw / 2, 0, bw, H2);
-      g.strokeStyle = '#46433b'; g.lineWidth = 2; g.beginPath(); for (let y = 0; y < H2; y += th * .45) { g.moveTo(bx - bw / 2, y); g.lineTo(bx + bw / 2, y + th * .45); } g.stroke();   /* the bridge girder and its lattice */
-      const ty = H2 * (.3 + hash(bx) * .4); g.fillStyle = '#8f7a35'; g.fillRect(bx - bw * .8, ty, bw * 1.6, th * .5); g.fillStyle = '#17160f'; g.beginPath(); g.arc(bx, ty + th * .8, 5, 0, Math.PI * 2); g.fill(); }   /* the trolley, the hook hanging */
-    for (let y = 1; y < S.h; y += 3) for (let x = 1; x < S.w; x += 3) { const dead = hash(x * 11 + y * 5) < .85; g.fillStyle = dead ? '#3d3b35' : '#ebe3bd'; g.beginPath(); g.arc(x * tw + tw * .5, y * th + th * .5, 6, 0, Math.PI * 2); g.fill(); }   /* the hanging lamps */
-  } else if (C.kind === 'grid') {   /* a hospital's dropped ceiling (COMBAT FOUR 11/20): the tile grid, tiles out where the wiring and the ducts show, the light panels dead, a stain where the roof let water in */
-    g.fillStyle = '#c3c1b8'; g.fillRect(0, 0, W2, H2); const gw = tw * .55, gh = th * .55;
-    for (let x = 0; x < W2; x += gw) { g.fillStyle = '#8d8b84'; g.fillRect(x, 0, 2, H2); }
-    for (let y = 0; y < H2; y += gh) { g.fillStyle = '#8d8b84'; g.fillRect(0, y, W2, 2); }   /* the grid's tee bars */
-    for (let i = 0, y = 0; y < H2; y += gh) for (let x = 0; x < W2; x += gw, i++) { const h = hash(i * 7 + 3);
-      if (h < .16) { g.fillStyle = '#26241f'; g.fillRect(x + 2, y + 2, gw - 2, gh - 2); g.strokeStyle = '#6b5a3a'; g.lineWidth = 1; g.beginPath(); g.moveTo(x + gw * .3, y + 2); g.quadraticCurveTo(x + gw * .5, y + gh * 1.4, x + gw * .8, y + 3); g.stroke(); }   /* a tile out: the dark above, a wire hanging */
-      else if (h > .9) { g.fillStyle = '#9aa0a3'; g.fillRect(x + 4, y + 4, gw - 8, gh - 8); } }   /* a light panel, dead */
-    for (let k = 0; k < S.w * S.h / 12; k++) { g.fillStyle = 'rgba(120,96,58,.35)'; g.beginPath(); g.ellipse(hash(k + 41) * W2, hash(k + 59) * H2, 10 + hash(k) * 24, 6 + hash(k + 1) * 14, 0, 0, Math.PI * 2); g.fill(); }   /* the water stains */
-  } else if (C.kind === 'screen') {   /* the Sphere from inside (COMBAT FOUR 11/20): the biggest screen in the world, dark: its panels in rows that curve over the bowl from the stage, panels out where the steel and the speakers behind show, a long tear where a section came down; nothing lit (who holds power is not set, rule 459(e)) */
-    g.fillStyle = '#15161a'; g.fillRect(0, 0, W2, H2);
-    const ox = W2 / 2, oy = H2 * 1.2;
-    for (let r = th; r < W2 * 1.4; r += th * .8) { g.strokeStyle = '#26282d'; g.lineWidth = 2; g.beginPath(); g.arc(ox, oy, r, Math.PI, Math.PI * 2); g.stroke(); }   /* the panels' rows, curving from the stage */
-    for (let a = 1; a < 32; a++) { const t = Math.PI + a * Math.PI / 32; g.strokeStyle = '#202227'; g.lineWidth = 1; g.beginPath(); g.moveTo(ox, oy); g.lineTo(ox + Math.cos(t) * W2 * 1.5, oy + Math.sin(t) * W2 * 1.5); g.stroke(); }   /* and their seams */
-    for (let k = 0; k < S.w * S.h / 5; k++) { const x = hash(k + 7) * W2, y = hash(k + 19) * H2, w = tw * (.35 + hash(k + 3) * .4), h = th * (.3 + hash(k + 5) * .3);
-      g.fillStyle = '#4c4a45'; g.fillRect(x, y, w, h); g.fillStyle = '#34332f'; for (let j = 3; j < h - 2; j += 5) g.fillRect(x + 2, y + j, w - 4, 2); }   /* panels out: the steel behind and the speakers' grilles */
-    g.fillStyle = '#3f3d38'; g.beginPath(); g.moveTo(W2 * .55, 0); for (let k = 0; k <= 12; k++) g.lineTo(W2 * (.55 + hash(k + 51) * .08) - k * tw * .1, H2 * k / 12); for (let k = 12; k >= 0; k--) g.lineTo(W2 * (.6 + hash(k + 71) * .06) - k * tw * .1, H2 * k / 12); g.fill();   /* the tear where a section came down */
-  } else if (C.kind === 'sky') {   /* a mall's painted sky (the Forum Shops' ceiling): a faded blue vault with its clouds, the paint let go in patches, a rib every bay, and over the middle the skylight's own grid, panes out */
-    g.fillStyle = '#6f8494'; g.fillRect(0, 0, W2, H2);
-    for (let k = 0; k < S.w * S.h / 5; k++) { const x = hash(k + 11) * W2, y = hash(k + 57) * H2, rx = tw * (.5 + hash(k + 3)), ry = th * (.25 + hash(k + 9) * .4); g.fillStyle = hash(k) < .7 ? 'rgba(214,208,190,.75)' : 'rgba(190,170,150,.6)'; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.ellipse(x + rx * .6, y + ry * .3, rx * .7, ry * .7, 0, 0, Math.PI * 2); g.fill(); }   /* the clouds, painted */
-    for (let k = 0; k < S.w * S.h / 9; k++) { g.fillStyle = 'rgba(52,46,40,.8)'; g.beginPath(); g.ellipse(hash(k + 201) * W2, hash(k + 133) * H2, 6 + hash(k + 5) * 20, 4 + hash(k + 8) * 10, 0, 0, Math.PI * 2); g.fill(); }   /* where the paint let go: the plaster under it */
-    for (let x = 0; x <= S.w; x += C.bay) { g.fillStyle = '#2c2a27'; g.fillRect(x * tw - 4, 0, 8, H2); }   /* a rib on every bay line */
-    { const y0 = Math.round(H2 * .36), y1 = Math.round(H2 * .64), pw = tw * .8, ph = th * .9; g.fillStyle = '#23211f'; g.fillRect(0, y0 - 5, W2, y1 - y0 + 10);
-      for (let y = y0, j = 0; y < y1; y += ph, j++) for (let x = 0, i = 0; x < W2; x += pw, i++) { const out = hash(i * 17 + j * 5) < .3; g.fillStyle = out ? '#14130f' : (hash(i * 3 + j) < .5 ? '#d5d8c8' : '#c2c6b6'); g.fillRect(x + 2, y + 2, pw - 4, Math.min(ph, y1 - y) - 4); } }   /* the skylight along the concourse: its grid, three panes in ten out */
-  } else {   /* 'deck' */
-    g.fillStyle = '#9a968c'; g.fillRect(0, 0, W2, H2);
-    for (let x = 0; x < W2; x += tw * .37) { g.fillStyle = '#6f6b62'; g.fillRect(x, 0, 3, H2); }   /* the double tees' stems */
-    for (let x = 0; x <= S.w; x += C.bay) { g.fillStyle = '#34312c'; g.fillRect(x * tw - 5, 0, 10, H2); }   /* a girder on every bay line (the columns' lines) */
-    for (let y = 0; y <= S.h; y += C.bay) { g.fillStyle = '#3d3a34'; g.fillRect(0, y * th - 4, W2, 8); }
-    for (let y = 0; y < S.h; y++) for (let x = 0; x < S.w; x += 2) { const dead = hash(x * 7 + y * 3) < .6; g.fillStyle = dead ? '#55524b' : '#efe9c8'; g.fillRect(x * tw + tw * .7, y * th + th * .45, tw * .9, 3); }   /* the tube lights, most of them dead */
-    for (let k = 0; k < S.w * S.h / 6; k++) { g.fillStyle = 'rgba(60,50,38,.35)'; g.beginPath(); g.ellipse(hash(k) * W2, hash(k + 99) * H2, 8 + hash(k + 7) * 22, 5 + hash(k + 3) * 12, 0, 0, Math.PI * 2); g.fill(); }   /* the water stains */
-  }
+  const g = c.getContext('2d'), pw = C.tile[0] * tw, ph = C.tile[1] * th;
+  for (let y = 0; y < c.height; y += ph) for (let x = 0; x < c.width; x += pw) g.drawImage(im, x, y, pw, ph);
   UI.ceil = c; UI.ceilFor = B; return c;
 }
 function drawCeiling() {
   const S = FIGHT.S, C = S.boardDef && S.boardDef.ceiling; UI.ceilOn = null; if (!C || UI.noCeiling || UI.cut) return;
   const sh = ceilingSheet(); if (!sh) return;
   cx.save(); cx.globalAlpha = C.alpha; cx.imageSmoothingEnabled = true; cxDraw(sh, 0, 0, sh.width, sh.height, sx(0), sy(0), S.w * UI.tw * UI.zoom, S.h * UI.th * UI.zoom); cx.restore();
-  UI.ceilOn = { kind: C.kind, alpha: C.alpha, picture: !!(C.src && UI.imgs['fight_ground/' + C.src]) };
+  UI.ceilOn = { kind: C.kind, alpha: C.alpha, picture: true, src: C.src };   /* only a picture is ever drawn (__THE_CEILING_WAITS_FOR_ITS_PICTURE__) */
 }
 /* __STANDING_WATER_IS_SWAMP__ (COMBAT FOUR 11/20, rule 59: every floor tile from Battle Brothers with its cost and its effect): a tile a board
    lays as standing water (terrain 'water': Battle Brothers' swamp, 4 AP a step, a quarter off melee and the defences of a man in it) reads as
@@ -16222,7 +16156,17 @@ const DEPLOY_STATUS = 'Your line, before the fight.';   /* draft:true: the strip
    opening's naming line is not said at all (the phone shows it), and anything the setting says after a press ('Kept.', 'Only inside the
    chalk.', the main man always goes, the cap) is drawn on the phone's line-up page under its lines (bohemia_phone.js .lusay), never on
    the board. #say keeps its words for every checker that reads them. window.__LINE_ON_GLASS = true: the old strip. ==== */
-function sayOnPhone() { try { return !window.__LINE_ON_GLASS && !!(FIGHT.S && FIGHT.S.deploy && !UI.auto && window.BohemiaLinesStrip && BohemiaLinesStrip.inPhone()); } catch (_e) { return false; } }
+function sayOnPhone() { try { return !window.__LINE_ON_GLASS && !!(FIGHT.S && (FIGHT.S.deploy && !UI.auto || UI.sayAnnounce || UI.sayAnnounced) && window.BohemiaLinesStrip && BohemiaLinesStrip.inPhone()); } catch (_e) { return false; } }
+/* ==== __THE_FIGHT_ANNOUNCES_NOTHING_ON_THE_BOARD__ (FIGHT SCREEN SEVENTEEN 12/13, VAMILY rule 605(i)(k), his screen laws 8 and 9;
+   records/BOHEMIA_FIGHT_SCREEN_SEVENTEEN_THE_FIGHT_HAS_ONE_LOOK_12_13_26.md). MEASURED on the demo, a road fight on AUTO sideways: 'They
+   are breaking. SPARE THEM, or RUN THEM DOWN.' stood on the board about five seconds while one of his men already said it with his face
+   (the call 'breaking') and the phone's own buttons asked it. NOW what the fight ANNOUNCES (a man breaking or running: a nerve word
+   605(i) bans; disarmed, netted, shoved, held, loaded; the mechanic down; the rout, the retreat, SPARE THEM, RUN THEM DOWN, the round
+   ended; the flood's warning) is never drawn on the board while the phone is up in the game: the men's faces, their calls, the
+   pictures and the phone carry it, and the words stay in #say and the fight's own log for every checker. What answers his own tap (the
+   walk's preview, a refusal) still reads where it did (ROUTED to the phone's lane, the record s6). COMBAT's bench (no phone) shows them
+   all as before; window.__LINE_ON_GLASS = true: the old strip. ==== */
+function announce(s, wrap) { UI.sayAnnounce = true; try { say(s, wrap); } finally { UI.sayAnnounce = false; } }
 function deploySay() { if (sayOnPhone()) return '';
   const ls = window.BohemiaLinesStrip ? BohemiaLinesStrip.openSay() : ''; if (ls) return ls;   /* __PICK_A_LINE__: the fight opened on a saved line */
   return FIGHT.S.formationKept ? KEPT_OPEN_SAY : faceTeaches() ? DEPLOY_STATUS : DEPLOY_SAY; }
@@ -16273,16 +16217,39 @@ function fitBoth(more) {
   if (!P.length) return { z: UI.zoom || UI.near, cx: UI.cx, cy: UI.cy };
   let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
   P.forEach(function (v) { const c = v.x + .5 + stagger(v.y), f = v.y + .9; x0 = Math.min(x0, c); x1 = Math.max(x1, c); y0 = Math.min(y0, f); y1 = Math.max(y1, f); });
-  /* rule 515(e): room behind their line, on their side of his (their rearmost man and that much ground past him) */
-  const back = roomBehindThem(); if (back) { if (back.east) x1 = Math.max(x1, back.x + back.room); else x0 = Math.min(x0, back.x - back.room); }
-  const lo = UI.coverFar || UI.far, hi = UI.near;
-  let z = Math.max(lo, Math.min(hi, UI.zoom || hi)), m = 0;
+  /* rule 515(e): room behind their line, on their side of his (their rearmost man and that much ground past him).
+     ==== __A_TILE_READS_AS_A_HOUSE__ (FIGHT SCREEN SEVENTEEN 12/13, HUNT ONE #4, the house-tile law (9/4, 9/28: 'for the combat a tile is
+     as big as a house'), rule 588(a): every man framed at the open). MEASURED on the demo, the first road fight (3 against 3): upright a
+     tile opened 37.5 x 26.5 points and the man 49 (his floor), a near miss on a 26 point row previewed the wrong house, while the glass's
+     right side and its lower third stood empty: the width went to the two tiles of ground behind their line. Sideways a tile opened 66
+     x 47 and was never short. NOW, WHILE HE SETS HIS LINE (the opening, where he drags and taps his men onto houses), that ground behind
+     them GIVES WAY FIRST, half a tile at a time, until a tile is the phone's finger (ours.the_camera_on_the_fight.open_tile_min_px, 44:
+     the smallest target a thumb hits, Apple's 44 points); every man stays framed whatever it costs (588 wins), and where the room fits
+     the floor it is all kept (sideways, a wide glass). AT THE BELL the frame takes its whole room back in the bell's own glide (fightNow,
+     two beats, as it always did): MEASURED with THE FIGHT CAMERA HOLDS STILL (21 men, upright), a fight framed without that room glided
+     five times (main: two), the room is what lets the camera hold (588(a)); so the fight's frame is main's, and his walk's second tap
+     forgives instead (__THE_SECOND_TAP_FORGIVES__). UI.fitRoom says what was kept. window.__CAM_FULL_ROOM: the old opening (a before
+     picture, a gate's plant), never set by the game. ==== */
+  const back = roomBehindThem(), lo = UI.coverFar || UI.far, hi = UI.near, ROOMS = [];
+  const floorPx = (R('ours.the_camera_on_the_fight') || {}).open_tile_min_px || 44;
+  if (back) for (let r = back.room; r > 0; r -= 0.5) ROOMS.push(r);
+  ROOMS.push(0);
+  let z = Math.max(lo, Math.min(hi, UI.zoom || hi)), m = 0, bx0 = x0, bx1 = x1;
   /* his height in the world moves a hair with the zoom (his floor, his whole sizes), so the fit is weighed again at the zoom found */
-  for (let i = 0; i < 4; i++) {
-    m = (manH(z) + faceRise(z)) / z;   /* FIGHT SCREEN 14 (rule 605(c)): his face over his head rides in the frame */
-    const bw = (x1 - x0) * UI.tw + manH(z) / z * BODY_HALF * (1 + 1) + FRAME_TILES * UI.tw, bh = (y1 - y0) * UI.th + m + FRAME_TILES * UI.th;
-    z = Math.max(lo, Math.min(hi, OPEN.w / bw, OPEN.h / bh));
+  const fitZ = function (a0, a1) { let q = Math.max(lo, Math.min(hi, UI.zoom || hi));
+    for (let i = 0; i < 4; i++) {
+      const mm = (manH(q) + faceRise(q)) / q;   /* FIGHT SCREEN 14 (rule 605(c)): his face over his head rides in the frame */
+      const bw = (a1 - a0) * UI.tw + manH(q) / q * BODY_HALF * (1 + 1) + FRAME_TILES * UI.tw, bh = (y1 - y0) * UI.th + mm + FRAME_TILES * UI.th;
+      q = Math.max(lo, Math.min(hi, OPEN.w / bw, OPEN.h / bh));
+    }
+    return q; };
+  for (let k = 0; k < ROOMS.length; k++) {
+    const r = ROOMS[k]; bx0 = x0; bx1 = x1;
+    if (back && r > 0) { if (back.east) bx1 = Math.max(x1, back.x + r); else bx0 = Math.min(x0, back.x - r); }
+    z = fitZ(bx0, bx1); UI.fitRoom = back ? r : null;
+    if (!FIGHT.S.deploy || window.__CAM_FULL_ROOM || z * UI.tw >= floorPx - 1e-6) break;
   }
+  x0 = bx0; x1 = bx1;
   m = (manH(z) + faceRise(z)) / z;
   if (z < UI.far) UI.far = z;   /* the pinch's far stop never closer than every fighter */
   const f = { z: z, cx: (x0 + x1) / (1 + 1) * UI.tw, cy: ((y0 + y1) * UI.th - m) / (1 + 1) };
@@ -16329,6 +16296,19 @@ function fightNow() {
   fitNow(beatMs() * (1 + 1));   /* both teams stay on the glass (rule 104a) */
   hud();
 }
+/* ==== __THE_SECOND_TAP_FORGIVES__ (FIGHT SCREEN SEVENTEEN 12/13, HUNT ONE #4: 'a walk is two taps on the same tile: a near miss on a 25 px
+   row previews the wrong house'). Upright the fight's house tile is about 37 x 26 points (the frame holds every man and the ground behind
+   them, rule 588(a)); a thumb is 44. NOW with a walk previewed, a tap within a finger's reach of that house (half of open_tile_min_px, 22
+   points, from its middle; never less than the tile itself) walks it, whatever row the finger landed on; a tap farther off (the next
+   house's middle is a whole row away) previews that one as before. A tap on a man is a man (never forgiven onto a tile).
+   window.__TAP_STRICT: the old way (a gate's plant), never set by the game. ==== */
+function forgiveTap(px, py, p) {
+  const P = UI.pend, t = P && P.tile; if (!t || window.__TAP_STRICT || (t.x === p.x && t.y === p.y)) return null;
+  const reach = ((R('ours.the_camera_on_the_fight') || {}).open_tile_min_px || 44) / (1 + 1);
+  const X = sx((t.x + .5) * UI.tw), Y = sy((t.y + .5) * UI.th), gx = Math.max(UI.tw * UI.zoom / (1 + 1), reach), gy = Math.max(UI.th * UI.zoom / (1 + 1), reach);
+  if (Math.abs(px - X) > gx || Math.abs(py - Y) > gy) return null;
+  UI.forgiven = (UI.forgiven | 0) + 1; return { x: t.x, y: t.y };
+}
 function tapAt(px, py) {
   if (UI.cut) { cutSkip(); return; }   /* THE KILL CAMS: a tap skips the cut */
   if (FIGHT.S.deploy && !UI.auto && !FIGHT.S.over) { deployTap(px, py); return; }
@@ -16371,6 +16351,7 @@ function tapAt(px, py) {
     hud(); return;
   }
   if (who) { UI.pend = null; return; }
+  { const fq = forgiveTap(px, py, p); if (fq) { p.x = fq.x; p.y = fq.y; } }   /* __THE_SECOND_TAP_FORGIVES__ */
   const f = FIGHT.reach(u, null, true), path = FIGHT.pathTo(u, p.x, p.y, f);
   if (!path && FIGHT.rowAt(p.x, p.y) === 'obstacles') { UI.pend = null; say(buildingSay(p.x, p.y) || HEIGHT_SAYS.wall); return; }   /* a house's wall is not 'too far': it says how high the house stands */
   /* rule 206: a tile past this turn's AP is never refused: the first tap draws the whole way and marks where he stops, the second walks it */
@@ -16524,7 +16505,7 @@ function routUp() {
   callSoon('breaking');
   /* ON AUTO TOO (COMBAT 7, row 139; EYES R6: 'on AUTO the fight decided by itself... WAIT never read RUN THEM DOWN'): the line says
      it and both buttons ask; the fight holds ours.chase_calc.ask_beats for his tap (routHolds), then the rules choose as before */
-  UI.rout = FIGHT.S.round; UI.routAt = performance.now(); UI.fleeArm = 0; document.getElementById('bflee').classList.remove('arm'); say(RETREAT_SAYS.ran); hud();
+  UI.rout = FIGHT.S.round; UI.routAt = performance.now(); UI.fleeArm = 0; document.getElementById('bflee').classList.remove('arm'); announce(RETREAT_SAYS.ran); hud();
 }
 /* the fight waits for his word while the break is asked on AUTO (nothing moves, a few beats; after that the rules choose) */
 function routHolds(now) {
@@ -16554,17 +16535,17 @@ document.getElementById('bflee').onclick = function () {
   if (S.over || S.arena) return;   /* __THE_ARENA__ */
   if (S.deploy) { UI.fleeArm = 0; b.classList.remove('arm'); UI.pend = null; UI.dsel = null; UI.drag = null;   /* rule 253: from the lineup, one press */
     /* rule 365 (COMBAT 7): never the fight ended by the button: his men run for the edge first, before any man of theirs moves */
-    if (FIGHT.retreatFromLine()) { keepLine(); say(RETREAT_SAYS.go); sfx('ui_tap'); callSoon('retreat'); take(); hud(); } return; }
+    if (FIGHT.retreatFromLine()) { keepLine(); announce(RETREAT_SAYS.go); sfx('ui_tap'); callSoon('retreat'); take(); hud(); } return; }
   if (!S.round || (S.retreat && !endIt)) return;
   if (endIt) { UI.fleeArm = 0; b.classList.remove('arm'); UI.rout = null; UI.pend = null; UI.skillMode = null; UI.back = null;   /* SPARE THEM: the choice is the press */
-    FIGHT.endFight(); say(RETREAT_SAYS.spared); sfx('ui_tap'); take(); hud(); return; }
+    FIGHT.endFight(); announce(RETREAT_SAYS.spared); sfx('ui_tap'); take(); hud(); return; }
   if (!UI.fleeArm || !askUp(ask, UI.fleeArm)) { UI.fleeArm = performance.now(); b.classList.add('arm'); say(ask); sfx('ui_tap'); return; }
   UI.fleeArm = 0; b.classList.remove('arm'); UI.pend = null; UI.skillMode = null; UI.back = null;
   if (endIt) { FIGHT.endFight(); take(); hud(); return; }
-  FIGHT.retreat(); say(RETREAT_SAYS.go); callSoon('retreat'); take(); hud();
+  FIGHT.retreat(); announce(RETREAT_SAYS.go); callSoon('retreat'); take(); hud();
 };
 document.getElementById('bwait').onclick = function () { audio();
-  if (routChoosing()) { UI.rout = null; UI.routRun = FIGHT.S.round; FIGHT.S.runDown = true; say(RETREAT_SAYS.run); sfx('ui_tap'); hud(); return; }   /* RUN THEM DOWN: the chase goes on (on AUTO too: his word, never the rules', COMBAT 7) */
+  if (routChoosing()) { UI.rout = null; UI.routRun = FIGHT.S.round; FIGHT.S.runDown = true; announce(RETREAT_SAYS.run); sfx('ui_tap'); hud(); return; }   /* RUN THEM DOWN: the chase goes on (on AUTO too: his word, never the rules', COMBAT 7) */
   const u = FIGHT.current(); if (crewControlled(u)) { UI.pend = null; UI.skillMode = null; FIGHT.wait(u); take(); } };
 document.getElementById('bend').onclick = function () { audio();
   if (FIGHT.S.deploy) { fightNow(); return; }
@@ -16608,7 +16589,7 @@ function endRound(via) {
   const S = FIGHT.S, u = FIGHT.current();
   if (S.deploy || S.over || !crewControlled(u) || UI.anim.length) return false;
   if (!roundArmed()) { UI.roundArm = performance.now(); UI.roundTurn = turnKeyOf(u); UI.roundAsk = via === 'key' ? KEY_SAYS.round : KEY_SAYS.roundTap; say(UI.roundAsk, true); sfx('ui_tap'); hud(); return false; }
-  UI.roundArm = 0; UI.roundAsk = null; UI.roundTurn = null; UI.endRound = S.round; UI.pend = null; UI.skillMode = null; UI.sweep = null; say(KEY_SAYS.rounded); FIGHT.endTurn(u); take(); hud(); return true;
+  UI.roundArm = 0; UI.roundAsk = null; UI.roundTurn = null; UI.endRound = S.round; UI.pend = null; UI.skillMode = null; UI.sweep = null; announce(KEY_SAYS.rounded); FIGHT.endTurn(u); take(); hud(); return true;
 }
 document.getElementById('bround').onclick = function () { audio(); endRound('tap'); };
 /* his sheet is on the glass (drawer() lays it as a grid, the weapon's card as a block; shut is 'none') */

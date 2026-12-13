@@ -1,0 +1,33 @@
+{
+ "way": "phone_landscape",
+ "res": "won",
+ "secs": 47,
+ "st": {
+  "rounds": 6,
+  "result": "won",
+  "ceil": null,
+  "inside": null,
+  "units": 6
+ },
+ "words": {
+  "none | #load | LOADING THE GROUND": 16,
+  "none | #why > div > #whyname | THUG": 16,
+  "none | #why > div > #whyline | This": 1,
+  "none | #why > div > #whyline | This is our fucking road": 1,
+  "none | #why > div > #whyline | This is our fucking road, and the to": 1,
+  "none | #why > div > #whyline | This is our fucking road, and the toll is your whole": 1,
+  "none | #why > div > #whyline | This is our fucking road, and the toll is your whole cart.": 12,
+  "none | #call > div > #callname | RAUL": 26,
+  "none | #call > div > #callline | Ándale, hit him again!": 7,
+  "none | #call > div > #callname | DESI": 27,
+  "none | #call > div > #callline | Ay, there goes la lana.": 6,
+  "none | #call > div > #callline | Let them come.": 6,
+  "none | #call > div > #callline | That's money.": 7,
+  "none | #call > div > #callline | Again! Hit him again!": 6,
+  "none | #call > div > #callline | Ka-ching, you piece of shit.": 7,
+  "none | #call > div > #callline | Yeah! Feel that, motherfucker?": 3,
+  "none | #say | They are breaking. SPARE THEM, or RUN THEM DOWN.": 16,
+  "none | #call > div > #callline | They broke! Do we chase?": 7,
+  "none | #call > div > #callline | Come ON.": 4
+ }
+}

@@ -17,11 +17,23 @@
                    the corner), his name struck through, 'DOWN'
    Every word shown is his row's own (name, title, tip) or one the game already says on his card ('IS DOWN'); draft:true.
    Analog horror at the source: a VHS lower third, a tracking tear, a tape stop; nothing glows, nothing is clean.
-   REFERENCE: no reference game; Battle Brothers marks a champion by name, so a boss is named on the board. */
+   REFERENCE: no reference game; Battle Brothers marks a champion by name, so a boss is named on the board.
+
+   ==== __NO_NAME_ON_THE_BOARD__ (FIGHT SCREEN SEVENTEEN 12/13, VAMILY rule 605(i)(k), HUNT ONE #18, records/BOHEMIA_FIGHT_SCREEN_SEVENTEEN_
+   THE_FIGHT_HAS_ONE_LOOK_12_13_26.md). PAOLO 12/12: 'Remove all the numbers and wavering bullshit ui text that's flooding the whole battle
+   too i hate it'; 'during combat I don't even wanna see anything other than the proper emoticon face with the three bars in them'. MEASURED
+   on the demo, THE POT upright and sideways: his name stood over his head the whole fight in red with a second blood bar under it (over
+   his face, which already holds his bars), his name and title came in as a lower third, his tip was stamped mid-board at half, and his
+   name was struck through with DOWN and a STOP word at his fall: four kinds of words on the board. NOW the fight shows only PICTURES of
+   him: the tape's tracking tear as he enters and at half, the tape stopping (the colour drains) as he falls, and their sounds. Nothing
+   written, nothing over his head but his face. His name, his title and his tip are on HIS CARD BEFORE THE FIGHT (the map's ENGAGE card,
+   slices/bohemia_bosses.js) and on his card when a tap opens it. window.__BOSS_WORDS_ON_BOARD = true: the old words (a before picture,
+   a gate's plant), never set by the game. ==== */
 (function () {
   'use strict';
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
   var BE = window.BohemiaBossEntrance = { last: { shown: [], draft: true } };
+  function words() { try { return window.__BOSS_WORDS_ON_BOARD === true; } catch (e) { return false; } }
   var ROOT = null, CARD = null, PLATE = null, TEAR = null, STAMP = null, ST = null, RAF = 0;
   function S() { try { return FIGHT && FIGHT.S; } catch (e) { return null; } }
   function him(s) { try { if (!s || !s.boss) return null; return s.units.filter(function (u) { return u.id === s.boss.id; })[0] || null; } catch (e) { return null; } }
@@ -75,6 +87,10 @@
   function entrance(s, u) {
     var O = open(); if (!O) return false;
     var b = beat(), n = (s.boss.name || u.name || '').toUpperCase(), t = s.boss.title || '';
+    if (!words()) {   /* __NO_NAME_ON_THE_BOARD__: the tape tears as he comes on, the set's sound; his name was on his card before the fight */
+      tear(2 * b); say('power_on'); mark('entrance');
+      BE.last.entrance = { name: n, title: t, words: false, beat: Math.round(b), at: Math.round(performance.now()) }; return true;
+    }
     CARD = el('be-card', '<div class="be-rec"><i></i>REC</div><div class="be-name">' + esc(n) + '</div>' + (t ? '<div class="be-title">' + esc(t) + '</div>' : ''));
     CARD.style.left = Math.round(O.l + 12) + 'px'; CARD.style.top = Math.round(O.t + O.h * 0.62) + 'px'; CARD.style.maxWidth = Math.round(O.w - 24) + 'px';
     var tot = 6 * b;
@@ -107,21 +123,22 @@
   function moment(s, u) {
     var b = beat(), tip = s.boss.tip || '';
     tear(2 * b);
-    if (tip) stamp(esc(tip), 4 * b);
+    if (tip && words()) stamp(esc(tip), 4 * b);   /* __NO_NAME_ON_THE_BOARD__: the tear alone; the tip is his card's */
     mark('moment'); BE.last.moment = { tip: tip, f: +(u.hp / (u.hpMax || u.hp || 1)).toFixed(2), at: Math.round(performance.now()) };
   }
   function fall(s, u) {
     var O = open(); if (!O) return;
-    var b = beat(), n = (s.boss.name || u.name || '').toUpperCase();
-    var stop = el('be-stop'), word = el('be-stopword', '&#9632; STOP');
-    word.style.left = Math.round(O.l + 14) + 'px'; word.style.top = Math.round(O.t + 14) + 'px';
+    var b = beat(), n = (s.boss.name || u.name || '').toUpperCase(), W = words();
+    var stop = el('be-stop'), word = W ? el('be-stopword', '&#9632; STOP') : null;   /* __NO_NAME_ON_THE_BOARD__: the tape stops (the colour drains); no word */
+    if (word) { word.style.left = Math.round(O.l + 14) + 'px'; word.style.top = Math.round(O.t + 14) + 'px'; }
     play(stop, [{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], 3 * b);
-    play(word, [{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], 3 * b);
-    stamp('<s>' + esc(n) + '</s><br>DOWN', 3 * b, 'be-down');
-    setTimeout(function () { try { stop.remove(); word.remove(); } catch (e) {} }, 3 * b + 60);
+    if (word) play(word, [{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], 3 * b);
+    if (W) stamp('<s>' + esc(n) + '</s><br>DOWN', 3 * b, 'be-down');
+    setTimeout(function () { try { stop.remove(); if (word) word.remove(); } catch (e) {} }, 3 * b + 60);
     say('tape_pull'); mark('fall'); BE.last.fall = { name: n, at: Math.round(performance.now()) };
   }
   function plate(u) {
+    if (!words()) { BE.last.plate = null; return; }   /* __NO_NAME_ON_THE_BOARD__: nothing over his head but his face (rule 605(c)) */
     try {
       if (!PLATE || !PLATE.parentNode) { PLATE = el('be-plate', '<span></span><b><i></i></b>'); }
       if (u.dead || u.fled || u._outAt !== undefined) { PLATE.style.display = 'none'; return; }

@@ -5,6 +5,42 @@
 # the speaking cards) and the fight's opening line. NEVER EDITED BY THIS LANE: the boards, the hand-over from the map and AUTO (COMBAT
 # THREE's). UI THREE was told the fight's unit card; by rule 449 it is this lane's now.
 
+FIGHT SCREEN 17 (fight-screen-seventeen-01gkdyutse): 12/13 LATEST -- [one look] BUILD 12/13q - THE FIGHT HAS ONE LOOK, BUILT, SEEN IN PICTURES ON
+THE DEMO AT PHONE SIZE UPRIGHT AND SIDEWAYS, NOT YET IN HIS HANDS (the coordinator's routed list, ask row 1121: HUNT ONE #4 and #18, ASSETS ONE
+s3 and s4, SWEEP ONE #3; VAMILY rules 605(i)(k), 634(d), 588(a), 451(a); his screen laws 7, 8, 9, 15). Paolo 12/12: 'Remove all the numbers
+and wavering bullshit ui text that's flooding the whole battle'; 12/13: 'What's up with these old ass ugly assets'.
+Record: records/BOHEMIA_FIGHT_SCREEN_SEVENTEEN_THE_FIGHT_HAS_ONE_LOOK_12_13_26.md. Shots: records/target/fight_screen_seventeen/ (before_pot_u|s and
+after_pot_u|s THE POT's fight, play_before the road fights and every word on the glass, opening_* the line-up, ceiling_radio_* an inside).
+VOTE sheet: records/target/FIGHT_SCREEN_SEVENTEEN_ONE_LOOK_12_13.webp.
+(1) NO NAME ON THE BOARD (slices/bohemia_boss_entrance.js __NO_NAME_ON_THE_BOARD__): the boss module draws only pictures (the tape's tear at his
+    entrance and at half, the tape stop at his fall, their sounds); no name card, no name or red bar over his face, no tip stamp, no struck
+    name, no STOP word. His card before the fight says it all (checked). __BOSS_WORDS_ON_BOARD: the old words. THE BOSS ARRIVES P1 re-aimed.
+(2) A TILE READS AS A HOUSE (BOHEMIA_FIGHT.html fitBoth __A_TILE_READS_AS_A_HOUSE__, forgiveTap __THE_SECOND_TAP_FORGIVES__): while he sets his
+    line the ground behind their line gives way until a tile is 44 points (ours.the_camera_on_the_fight.open_tile_min_px); upright 37.5 x 26.5
+    -> 43.9 x 31, the man 49 -> 56, every man framed; sideways keeps its room (66 x 47). At the bell the frame takes its room back (the first
+    try, the floor in the fight too, made THE FIGHT CAMERA HOLDS STILL glide five times, main two: the room is what holds the camera). In the
+    fight a second tap within 22 points of the previewed house walks it (HUNT ONE #4's own complaint).
+(3) THE TEN CEILINGS (tools/bohemia_fight_screen_seventeen_the_ten_ceilings_12_13_26.py, bpy 4.2 in a python3.11 venv): justice, minigp,
+    natmuseum, radio, railshop, shelter, speedway, storage, tvstation, watertreat, each an earlier ceiling called plus its own; 'have' true,
+    [10, 10]. MEASURED FIRST: the five the brief named (hall, stadium, terminal, data hall, warehouse) had pictures since 11/17 to 11/20.
+(4) THE CEILING WAITS FOR ITS PICTURE (ceilingSheet, ceilLater __THE_CEILING_WAITS_FOR_ITS_PICTURE__): the twelve code-drawn kinds deleted; no
+    ceiling until its picture is in; asked again if missing.
+(5) THE FIGHT ANNOUNCES NOTHING ON THE BOARD (announce(), __THE_FIGHT_ANNOUNCES_NOTHING_ON_THE_BOARD__): found playing, 'They are breaking.
+    SPARE THEM, or RUN THEM DOWN.' on the board ~5 s while a man says it with his face; every announcement (breaking, disarmed, netted, the
+    rout, the retreat words, the round ended, the flood) off the board while the phone is up, kept in #say for readers (UI.sayAnnounced keeps
+    it the phone's through hud's per-frame re-read).
+GATES ON THE LAST TREE: THE FIGHT HAS ONE LOOK 19/0 (new); THE FIGHT CAMERA HOLDS STILL 22/0; THE CAMERA ON THE MAIN FIGHT 6/0; AN INSIDE SHOWS
+ITS CEILING 6/0; THE INSIDES WEAR FINISHED ART 231/0; THE FACE, AND NO WORDS ON THE BOARD 16/0; DEMO BUILD, PAGES PUBLISH, HANDOFF: the
+pre-push run below. Pre-push pass green; full suite unmeasured
+since this sha. THE BOSS ARRIVES re-aimed (P1) and not re-run whole on this tree (10 minutes a boss): its P1 was read off the after-walks'
+ladder.jsonl (card false, plate null, entrance>moment>fall on the staged leg).
+NEXT: (a) his eyes on it. (b) ROUTED (record s6): the phone's lane takes what answers his own tap in the fight (#say during his hand turn);
+COOK the ten insides' pieces (their ceilings are done); COMBAT the first road fight's lines open seven tiles apart; CITY ONE THE KITCHEN's label.
+[bb Battle Brothers names a champion on its hover card, never over the board; our line-up opens on houses a thumb can hit and the fight keeps
+the calm frame]
+[analog horror: the boss comes on as the tape tears and goes off as the tape stops; over the insides: the empty cables of a skeleton taken
+down, one ON AIR lamp still lit, one light still on over an empty set]
+
 FIGHT SCREEN 16 (fight-screen-sixteen-01gkdyusjw): 12/12 LATEST -- [face bars] BUILD 12/12s - THE FACE IS THE BARS, BUILT, JUDGED BY EYE
 ON THE FIGHT PAGE ON HIS PHONE UPRIGHT AND SIDEWAYS, EVERY STATE, BOTH SIDES, FULL, HALF AND NEARLY EMPTY, NOT YET IN HIS HANDS (VAMILY rule
 605(m); Paolo 12/12 on 12/12p's grey face: 'Why can't you just fill the square circle of this emoticon guy with only the 3 colors for my

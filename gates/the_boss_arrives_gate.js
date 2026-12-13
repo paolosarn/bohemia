@@ -33,7 +33,10 @@ let got = [];
 try { got = fs.readFileSync(path.join(out, 'ladder.jsonl'), 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(x => THREE.indexOf(x.n) >= 0 && x.ok); } catch (e) {}
 const L1 = (x) => x && x.leadCam === 'go>hold>back';
 const E1 = (x, row) => x && x.entrance && x.entrance.entrance && x.entrance.entrance.name === row.boss.name && x.entrance.entrance.title === row.boss.title;
-const P1 = (x) => x && x.entrance && x.entrance.plate && x.entrance.plate.on && x.entrance.plate.name === x.n;
+/* RE-AIMED 12/13 by FIGHT SCREEN SEVENTEEN (VAMILY rule 605(i)(k), HUNT ONE #18; newest wins over rule 482's 'his name over his head'):
+   nothing is written over the board any more; his name, title and tip are on his card before the fight. P1 now holds that NOTHING of his
+   rides over his head and no name card stands on the board (the entrance is the tape's tear, recorded with his name and title, E1) */
+const P1 = (x) => !!x && !!x.entrance && !x.entrance.plate && !!x.cardSeen && x.cardSeen.card === false;
 /* his moment shows at half; a man killed (or run off) from above half in one blow has none, and says so (f). His fall is owed whenever the
    fight ends won, by AUTO or by the walk's checker (which ends a fight AUTO lost as won so the ladder goes on); a fight truly lost (no
    checker) shows no fall */
@@ -48,8 +51,8 @@ ok('the walk played the ' + THREE.length, got.length === THREE.length, got.map(x
 for (const n of THREE) {
   const x = got.filter(g => g.n === n)[0], row = ROWS.filter(b => b.n === n)[0];
   ok('L1 ' + n + ': his sign leads to his place (the camera goes, holds, comes back), then the card', L1(x), x && (x.leadCam || JSON.stringify(x.leadMiss || null)));
-  ok('E1 ' + n + ': his entrance, his name and his title, once the fight is on top', E1(x, row), x && JSON.stringify(x.entrance && x.entrance.entrance));
-  ok('P1 ' + n + ': his name rides over his head on the glass', P1(x), x && JSON.stringify(x.entrance && x.entrance.plate));
+  ok('E1 ' + n + ': his entrance (the tape\'s tear, nothing written), with his name and his title from his row, once the fight is on top', E1(x, row), x && JSON.stringify(x.entrance && x.entrance.entrance));
+  ok('P1 ' + n + ': no word of his on the board: nothing over his head, no name card (rule 605(i))', P1(x), x && JSON.stringify({ plate: x.entrance && x.entrance.plate, card: x.cardSeen }));
   ok('M1 ' + n + ': his moment at half with his own tip, then his fall' + (x && x.auto !== 'won' ? ' (AUTO lost him; the walk\'s checker won it, so his fall is owed)' : ''), M1(x, row), x && (x.shown + ' ' + JSON.stringify(x.entranceEnd && { moment: x.entranceEnd.moment, fall: x.entranceEnd.fall })));
   ok('N1 ' + n + ': none of it takes a tap', N1(x), x && JSON.stringify(x.layer));
   ok('W1 ' + n + ': still found by his sign, fought to LEAVE, his map changed, on the glass', W1(x), x && JSON.stringify(x.ok));
@@ -60,7 +63,8 @@ const x0 = got[0], row0 = ROWS.filter(b => b.n === (x0 && x0.n))[0] || ROWS[0];
 const bad = (o) => Object.assign({}, x0 || {}, o);
 ok('P2 planted: a sign that never led (go > back) turns L1 red', !L1(bad({ leadCam: 'go>back' })), 'go>back');
 ok('P3 planted: an entrance with another man\'s name turns E1 red', !E1(bad({ entrance: { entrance: { name: 'SOMEBODY', title: row0.boss.title } } }), row0), 'SOMEBODY');
-ok('P4 planted: a plate off the glass turns P1 red', !P1(bad({ entrance: { plate: { on: false, name: x0 && x0.n } } })), 'off');
+ok('P4 planted: his name plate over his head turns P1 red', !P1(bad({ entrance: { plate: { on: true, name: x0 && x0.n } }, cardSeen: { card: false } })), 'a plate');
+ok('P4b planted: a name card on the board turns P1 red', !P1(bad({ entrance: { plate: null }, cardSeen: { card: true } })), 'a card');
 ok('P5 planted: a won fight whose fall had no moment, though he was under half, turns M1 red', !M1(bad({ auto: 'won', shown: 'entrance>fall', entranceEnd: { f: 0.3, fall: { name: row0.boss.name } } }), row0), 'entrance>fall at 0.3');
 ok('P7 planted: a truly lost fight (no checker) that showed his fall turns M1 red', !M1(bad({ auto: 'lost', checker: null, entranceEnd: { fall: { name: row0.boss.name } } }), row0), 'a fall on a lost fight');
 ok('P8 planted: a won fight with no fall turns M1 red', !M1(bad({ auto: 'won', shown: 'entrance>moment', entranceEnd: { moment: { tip: row0.tip } } }), row0), 'no fall');

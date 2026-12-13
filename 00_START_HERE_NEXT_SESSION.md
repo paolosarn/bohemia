@@ -1,3 +1,11 @@
+FIGHT SCREEN SEVENTEEN (fight-screen-seventeen-01gkdyutse): 12/13 LATEST -- block handoffs/FIGHT_SCREEN.md. The routed list (ask row 1121: HUNT ONE
+#4 and #18, ASSETS ONE s3 and s4; VAMILY rules 605(i)(k), 634(d), 588(a), 451(a)). BUILD 12/13q - THE FIGHT HAS ONE LOOK, BUILT, SEEN IN PICTURES,
+NOT YET IN HIS HANDS: no boss name, card, tip or DOWN on the board (the tape tears and stops instead); while he sets his line a house tile is 44
+points upright (was 37.5), the fight keeps its calm frame, a near-miss second tap walks the previewed house; the ten insides that wore a
+code-drawn ceiling have their own pictures and every ceiling waits for its picture; the fight's announcements are off the board while the
+phone is up. Gate THE FIGHT HAS ONE LOOK 19/0. Record records/BOHEMIA_FIGHT_SCREEN_SEVENTEEN_THE_FIGHT_HAS_ONE_LOOK_12_13_26.md; pictures
+records/target/fight_screen_seventeen/. TAB: RUN (any fight; THE POT; a fight inside a building).
+
 STORE THREE (store-three-01gkdyusha): 12/13 LATEST -- block handoffs/STORE.md. VAMILY rule 625(a)(b)(c)(d), ask rows 1099 and 1125
 (Paolo 12/13, his smith: 'it just keeps getting pushed down more and more to the bottom... we can have some scrolling elements'; 12/12:
 'I click it, and then like it slides back to the top of the list'). BUILD 12/13o - THE SHOP IS ONE SCREEN, BUILT, SEEN IN PICTURES, NOT YET

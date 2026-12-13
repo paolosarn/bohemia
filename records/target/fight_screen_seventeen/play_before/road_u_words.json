@@ -1,0 +1,30 @@
+{
+ "way": "phone_portrait",
+ "res": "won",
+ "secs": 48,
+ "st": {
+  "rounds": 7,
+  "result": "won",
+  "ceil": null,
+  "inside": null,
+  "units": 6
+ },
+ "words": {
+  "none | #load | LOADING THE GROUND": 11,
+  "none | #why > div > #whyname | THUG": 18,
+  "none | #why > div > #whyline | We want": 1,
+  "none | #why > div > #whyline | We want your batteri": 1,
+  "none | #why > div > #whyline | We want your batteries and your guns": 1,
+  "none | #why > div > #whyline | We want your batteries and your guns, so we'll take": 1,
+  "none | #why > div > #whyline | We want your batteries and your guns, so we'll take them off your fu": 1,
+  "none | #why > div > #whyline | We want your batteries and your guns, so we'll take them off your fucking bo": 1,
+  "none | #why > div > #whyline | We want your batteries and your guns, so we'll take them off your fucking bodies.": 12,
+  "none | #call > div > #callname | DESI": 28,
+  "none | #call > div > #callline | Ka-ching, you piece of shit.": 7,
+  "none | #call > div > #callname | RAUL": 20,
+  "none | #call > div > #callline | Yeah! Feel that, motherfucker?": 7,
+  "none | #call > div > #callline | Watch your gear.": 7,
+  "none | #call > div > #callline | Put him DOWN!": 13,
+  "none | #call > div > #callline | That round cost us.": 14
+ }
+}
