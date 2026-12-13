@@ -1,5 +1,33 @@
 # SWEEP (ask row 1118, Paolo 12/13) -- written only by this lane, newest first
 
+SWEEP FOUR (sweep-four-01gkdyurwm): 12/13 LATEST -- ask rows 1138, 1126, 1000 (Paolo 12/13: 'I need you to do a full sweep of all this AI
+slop that is annoying me and pissing me off'; row 1000 'How am I supposed to do this?'). My area: road and camp events, quests and quest
+lines, the contracts' words, every line a person says, the phone's feed, boss leads and rumours. BUILD 12/13x - EVERY LINE HAS ITS MOUTH,
+BUILT, SEEN IN PICTURES, NOT YET IN HIS HANDS. No VOTE card (rule 580: fixes, not a look choice).
+Record: records/BOHEMIA_SWEEP_FOUR_THE_WORDS_AND_THE_EVENTS_12_13_26.md (how it was played, W1 to W8 ranked with shots, checked and fine,
+HANDED, THE FIXES with before and after). Shots and a week of the feed: records/target/sweep_four/ (before_ and after_; up, side, wide).
+DONE: W1 the Sausage Maker says how on every beat that needs the dead (PATROL ONE's 12/13m words kept, the rest in its word 'bundle');
+  proven by play: one real tap on the bundle, an hour, 2 sacks in the bag. W2 128 road answers told by one of his men and 7 by the person
+  the old bracket named (records/target/BOHEMIA_ROAD_EVENTS.json 'by'; slices/bohemia_road_events.js __THE_ANSWER_HAS_ITS_MOUTH__ mouthOf
+  on both doors); his two lines (the cookie, the parade) word for word in the right mouth. W3 THE BARBER to THE COLD: a clue and a rumour
+  each (records/target/bb/boss_act_one.json). W4 the feed: a kind cycles its sentences, the memory holds a week, a party sighting 16
+  sentences (engine/bohemia_feedstream.js, tools/feed/BOHEMIA_FEED_ROWS.json, banks/BOHEMIA_WORDS_THE_FEED_BANK.json, rebuilt). W5 six
+  events agree with themselves. W6 three leader lines' grammar. W7 the lake's one pronoun. W9 (LEDGER ONE row 707) 19 contract lines
+  said 'it pays'; each client now says 'I pay' (THE OLD WORDS SHRINK pin 63 -> 51).
+GATES: THE WORDS AND THE EVENTS (new, registered) 13/0; re-aimed THE NEXT THREE CHANGE THE MAP T1/T2 (a quiet boss has a clue now).
+  DEMO BUILD 25/0, PAGES PUBLISH 31/0, THE OLD WORDS SHRINK 5/0, THE QUEST LINES 19/0, PATROL ONE data 8/0, AN EVENT'S FIGHT 10/0, DIALOGUE CATALOGUE 63/0, ASK HAS
+  A MOUTH 29/0. Red the same on untouched main: LANGUAGE 105/2, EVERY BOSS HIS OWN MOUTH 13/1 (M7), FEED STREAM 17/2, WHO SAYS THIS 8/1,
+  THE FEED IS ALIVE 29/2 (C5b).
+NEXT (the sweep's own, in order): (1) the boss clue card on screen: raise THE BARBER's sign by the walk and shoot the card at three sizes
+  (I could not raise it on demand); (2) the crises' road events and the camp's own talk (retinue.json staff.words) read for the same
+  narrator-in-the-wrong-mouth pattern; (3) the company page's 'One heavies out of the crusher yard. keeping clear.' (a count and a plural;
+  its writer is the map's keep-clear post, records/target/BOHEMIA_THE_BANDS_KEEP_CLEAR.json words.road filled with faction + agenda).
+HANDED (in the record): EVENTS the hungry kid's offer to clean gear (his own line, needs an effect); FEED a reply whose request scrolled
+  off; BOSSES TEN the empty fight tips of THE BARBER to THE COLD; PRICES ONE the road's 6-battery life and base upgrade (LEDGER ONE rows
+  990, 997: the road's fx.bats); whoever re-bakes the board shelf (tools/bohemia_run2_board_shelf.py brings two 'it pays' back).
+[bb Battle Brothers' event text is a narrator; ours has no narrator, so the narrator's sentences are said by one of the company's own men by name]
+[analog horror: the answer you get is a man of yours telling you what he saw her do, after, quietly: 'She runs on into the dark.']
+
 SWEEP THREE (sweep-three-01gkdyuuiv): 12/13 LATEST -- ask row 1138 (Paolo 12/13: 'a full sweep of all this AI slop that is annoying me and
 pissing me off... the whole enchilada of the game'). AREA: the hire hall, the crew screen, a man's sheet, the bag and stash, the perk tree,
 equipping and the dog on the belt. THREE BUILDS ON MAIN, SEEN IN PICTURES, NOT YET IN HIS HANDS. No VOTE card (rule 580: fixes, not a look choice).

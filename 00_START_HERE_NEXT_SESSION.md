@@ -1,3 +1,10 @@
+SWEEP FOUR (sweep-four-01gkdyurwm): 12/13 LATEST -- block handoffs/SWEEP.md. Ask rows 1138, 1126, 1000 (Paolo 12/13: 'a full sweep of all
+this AI slop'; 'How am I supposed to do this?'). BUILD 12/13x - EVERY LINE HAS ITS MOUTH, BUILT, SEEN IN PICTURES, NOT YET IN HIS HANDS: the road's
+answers come from the right mouth (128 told by one of his men, 7 by the person named; his cookie and parade lines word for word, right mouth);
+the Sausage Maker says how on every step (tap the bundle); THE BARBER to THE COLD have a clue and a rumour; the feed stops saying the same
+sentence from four people; six events agree with themselves; every client says 'I pay'. Gate THE WORDS AND THE EVENTS 13/0. Record
+records/BOHEMIA_SWEEP_FOUR_THE_WORDS_AND_THE_EVENTS_12_13_26.md; shots records/target/sweep_four/. TAB: MAP and RUN.
+
 SWEEP THREE (sweep-three-01gkdyuuiv): 12/13 LATEST -- block handoffs/SWEEP.md. Ask row 1138 (Paolo 12/13: 'a full sweep of all this AI
 slop... the whole enchilada of the game'): the hall, the crew screen, a man's sheet, the bag and stash, the perks, equipping and the dog, played
 upright, sideways and on a laptop, new game and day 52. BUILD 12/13p THE CREW SCREEN READS, 12/13u THE CREW SCREEN, CLEAN, 12/13v THE HALL HOLDS
