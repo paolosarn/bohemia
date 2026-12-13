@@ -9,7 +9,8 @@ ID = 'perks-one-the-tree-12-13'
 s = io.open(P, encoding='utf-8').read()
 if ID in s:
     if len(sys.argv) > 1:
-        out = re.sub(r'("id": "' + re.escape(ID) + r'",\n\s*"kind": "screen",\n\s*"lane": "perks",\n\s*"sha": ")[^"]*(")', r'\g<1>' + sys.argv[1] + r'\g<2>', s, count=1)
+        i = s.index('"id": "' + ID + '"'); j = s.index('"sha": "', i); k = s.index('"', j + 8)   # the card's own sha, wherever --ask put its fields
+        out = s[:j + 8] + sys.argv[1] + s[k:]
         json.loads(out); io.open(P, 'w', encoding='utf-8', newline='').write(out); print('sha set', sys.argv[1])
     else:
         print('already there')
