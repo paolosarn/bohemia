@@ -62,7 +62,8 @@
       + '#placecard .pcwalk{align-self:stretch;margin-top:var(--u-s1)}'
       + '#placecard.wide .pc{display:flex;gap:var(--u-s4);align-items:flex-start}'
       + '#placecard.wide .pcl{flex:1 1 0;min-width:0}'
-      + '#placecard.wide .pcb{flex:0 0 42%;min-width:0;margin-top:0}';
+      + '#placecard.wide .pcb{flex:0 0 42%;min-width:0;margin-top:0}'
+      + '#placecard .pcfeed{display:block;width:100%;margin:0 0 var(--u-s2);border:1px solid var(--u-line);image-rendering:pixelated}';   /* COOK ELEVEN: the place's own camera */
     (document.head || document.documentElement).appendChild(s); } catch (e) {} })();
 
   function st() {
@@ -258,6 +259,99 @@
   }
   PV.arrive = arrive;
 
+  /* ==== COOK ELEVEN __THE_PLACES_OWN_NIGHT_WATER__ (12/13/26, VAMILY rule 617; Paolo 12/12: 'that nighttime water with like a light
+     in it, like that Lake Mead intake, is really, really good looking... we can lean into that'). A place by the water opens with its
+     own camera across the top of its card: the title's night-water feeds, one file (slices/crashbox/crashbox.json feed.places: THE
+     INTAKE its own intake, untouched; HOOVER DAM the tailrace under the powerhouse; BOULDER BEACH and CALLVILLE BAY the marina; BOHEMIA
+     BAY and ECHO BAY the shoreline the lake left; LAKE BOHEMIA the lake and its one lit window). Battle Brothers' way: a location's
+     window carries the place's picture over its words. The wide sheet, cover-fit, its pictures on the beat (twelve keys a bar at 120
+     BPM), the camera's own readout in its corners in his letters (the title's way, bohemia_ui_crashbox.js osdText). His standing law
+     15: nothing is drawn until the picture is in; its room is kept, so the choices never move under his thumb. ==== */
+  var NW = { D: null, ims: {}, shown: [] };
+  PV.nightWater = NW;
+  try { if (root.fetch) fetch('crashbox/crashbox.json').then(function (r) { return r.json(); }).then(function (j) { NW.D = j && j.feed; }).catch(function () {}); } catch (e) {}
+  function nightFeed(p) {
+    var F = NW.D; if (!F || !F.places || !p || !p.name) return null;
+    var k = F.places[String(p.name).toUpperCase()], o = k && F.options && F.options[k];
+    return o && o.wide ? { k: k, o: o } : null;
+  }
+  function nightIm(src) { var im = NW.ims[src]; if (!im) { im = NW.ims[src] = new Image(); im.decoding = 'async'; im.src = src; } return im; }
+  function nightStill() { try { return !!(root.BOHEMIA_SETTINGS && BOHEMIA_SETTINGS.motion && BOHEMIA_SETTINGS.motion()); } catch (e) { return false; } }
+  function nightText(g, s, x, y, align, font) {   /* the camera's letters: cream, a hard pixel of black round each, never a glow */
+    g.font = '10px ' + (font ? 'BohemiaROM' : 'monospace'); g.textBaseline = 'top'; g.textAlign = align || 'left';
+    g.fillStyle = '#050403'; [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function (d) { g.fillText(s, x + d[0], y + d[1]); });
+    g.fillStyle = '#efe6d2'; g.fillText(s, x, y); g.textAlign = 'left';
+    return g.measureText(s).width;
+  }
+  function nightBand(el, p) {
+    /* upright over the words; sideways over the choices (the left column is the face and its words, the right has the room) */
+    var wide = /\bwide\b/.test(el.className || ''), nf = nightFeed(p), host = el.querySelector(wide ? '.pcb' : '.pcl'), pc = el.querySelector('.pc');
+    if (!nf || !host || !pc) return null;
+    var c = document.createElement('canvas'); c.className = 'pcfeed'; c.setAttribute('aria-hidden', 'true'); c.style.visibility = 'hidden';
+    host.insertBefore(c, host.firstChild);
+    var VH = root.innerHeight || 640;
+    var cw = Math.max(120, host.clientWidth | 0), ch = Math.round(Math.min(cw * 9 / 16, VH * (wide ? 0.30 : 0.24)));
+    c.style.height = ch + 'px';
+    /* THE CHOICES WIN: the card never scrolls because of its picture. Measured now, before anything is drawn: the band gives back what
+       the card overflows by, and if that leaves it under 64 px it is not put up at all (no room, no picture; nothing stands in) */
+    /* the room is the panel's own, or, when the card cannot stand beside the phone, the room over it (THE UI's NOTHING POPS caps a
+       card there: slices/bohemia_ui_nothing_pops.js fitOne, the phone's top less three of its 8 px margins) */
+    var room = pc.clientHeight | 0, P2 = null;
+    try { P2 = root.BOH_PHONE_RECT ? root.BOH_PHONE_RECT() : null; } catch (e) { P2 = null; }
+    if (P2 && P2.on !== false && P2.width > 4) { var Rb = pc.getBoundingClientRect(), VW2 = root.innerWidth || 360;
+      var besideL = Rb.width + 16 <= P2.left, besideR = P2.right + Rb.width + 16 <= VW2, under = (root.innerHeight || 640) - P2.bottom - 24 >= pc.scrollHeight;
+      if (!besideL && !besideR && !under) room = Math.min(room, Math.floor(P2.top - 24)); }
+    var over = (pc.scrollHeight | 0) - room;
+    var mode = 'band';
+    if (over > 0) { ch -= over + 2; c.style.height = Math.max(0, ch) + 'px'; }
+    if (ch < 64) {
+      /* NO ROOM: the camera goes BEHIND the card's head instead (the place's name, the face, who and where), costing no height; dimmed
+         under the words to his 20 to 40 percent backing (standing law 3), the readout moved to the right where the name is not */
+      var head = el.querySelector('.pcl .u-head'), lab = el.querySelector('.pcl .pch'), col = el.querySelector('.pcl');
+      if (!head || !lab || !col) { c.remove(); NW.shown.push({ place: String(p.name), feed: nf.k, skipped: 'no room', over: over }); return null; }
+      if (c.parentNode !== col) col.insertBefore(c, col.firstChild);
+      col.style.position = 'relative'; lab.style.position = 'relative'; lab.style.zIndex = '1'; head.style.position = 'relative'; head.style.zIndex = '1';
+      c.style.position = 'absolute'; c.style.left = '0'; c.style.top = '0'; c.style.margin = '0'; c.style.zIndex = '0'; c.style.border = '0';
+      cw = Math.max(120, col.clientWidth | 0); ch = Math.round(head.getBoundingClientRect().bottom - col.getBoundingClientRect().top + 6);
+      c.style.width = cw + 'px'; c.style.height = ch + 'px'; mode = 'head';
+    }
+    var dpr = Math.min(2, root.devicePixelRatio || 1); c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr);
+    var o = nf.o, im = nightIm(o.wide), t0 = (root.performance ? performance.now() : Date.now()), last = '', font = false, W = cw, H = ch, n = o.frames || 6;
+    try { if (document.fonts) document.fonts.load('10px BohemiaROM').then(function () { font = true; last = ''; }); } catch (e) {}
+    var rec = { place: String(p.name), feed: nf.k, src: o.wide, w: cw, h: ch, mode: mode, drawn: 0 };
+    NW.shown.push(rec); root.__PLACE_NIGHT_WATER = rec;
+    var paint = function (key, beat) {
+      var g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingEnabled = true;
+      var fw = im.naturalWidth, fh = im.naturalHeight / n, f = Math.min(n - 1, Math.floor(key * n / 12));
+      var s = Math.max(W / fw, H / fh), sw = W / s, sh = H / s;
+      var cy = W / H > 2.2 ? 0.6 : 0.5;   /* a thin strip of a feed keeps the water and its light: they sit low in every one of these frames */
+      g.drawImage(im, (fw - sw) / 2, f * fh + Math.max(0, Math.min(fh - sh, fh * cy - sh / 2)), sw, sh, 0, 0, W, H); g.imageSmoothingEnabled = false;
+      if (mode === 'head') { g.fillStyle = 'rgba(5,4,3,0.38)'; g.fillRect(0, 0, W, H); }   /* under words: the backing, never a box */
+      var on = nightStill() || beat % 4 < 2, pad = 8, RX = mode === 'head' ? W - pad : pad, AL = mode === 'head' ? 'right' : 'left';
+      if (o.top_left === 'rec' || !o.cam) {   /* a camcorder: the red dot and REC */
+        var rx = mode === 'head' ? RX - 34 : pad;
+        g.fillStyle = '#050403'; g.fillRect(rx - 1, pad, 9, 9); g.fillStyle = on ? '#d8341f' : '#3a1a14'; g.fillRect(rx, pad + 1, 7, 7);
+        nightText(g, 'REC', rx + 13, pad, 'left', font);
+      } else { nightText(g, o.cam, RX, mode === 'head' ? pad + 14 : pad, AL, font); if (mode !== 'head') nightText(g, o.place || '', pad, pad + 13, 'left', font); }
+      var d = new Date(), clock = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2);
+      nightText(g, clock, W - pad, H - pad - 10, 'right', font);
+      rec.drawn++;
+    };
+    var tick = function () {
+      if (!el.isConnected || !c.isConnected) return;   /* while this card is on the glass (it registers itself as UP after the band starts) */
+      if (im.complete && im.naturalWidth) {
+        var beat = ((root.performance ? performance.now() : Date.now()) - t0) / 500, key = nightStill() ? 0 : Math.floor(beat * 3) % 12;
+        var sig = [Math.floor(key * n / 12), Math.floor(beat) % 4 < 2, font, Math.floor(Date.now() / 1000)].join('|');
+        if (sig !== last) { last = sig; paint(key, Math.floor(beat)); }
+        if (c.style.visibility === 'hidden') c.style.visibility = 'visible';   /* appears once, as itself */
+      }
+      (root.requestAnimationFrame || function (fn) { return setTimeout(fn, 33); })(tick);
+    };
+    tick();
+    return rec;
+  }
+  PV.nightFeed = nightFeed;
+
   /* ======================= THE CARD (THE STANDARD's pieces) ======================= */
   function close(resume) {
     var u = UP; UP = null; if (!u) return;
@@ -308,6 +402,7 @@
     });
     ['pointerdown', 'touchstart', 'touchmove', 'touchend', 'wheel'].forEach(function (tp) { el.addEventListener(tp, function (ev) { ev.stopPropagation(); }, { passive: true }); });
     document.body.appendChild(el);
+    try { nightBand(el, p); } catch (e) { PV.err = String(e && e.message || e); }   /* COOK ELEVEN: a place by the water opens on its own camera */
     if (kennelCard(p)) { try { root.BohemiaMapKennel.wire(el, p); } catch (e) { PV.err = String(e && e.message || e); } }   /* DOGS THREE: the shelf's double tap */
     var key = function (ev) { if (now0() - born < GUARD_MS) return; var kk = String(ev.key || ''), n = parseInt(kk, 10);
       if (n >= 1 && n <= opts.length) { ev.preventDefault(); ev.stopPropagation(); pick(n - 1); }

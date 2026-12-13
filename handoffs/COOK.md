@@ -1,3 +1,28 @@
+COOK ELEVEN, THE NIGHT WATER (VAMILY rule 617, ask row 1084; Paolo 12/12: 'that nighttime water with like a light in it, like that
+Lake Mead intake, is really, really good looking... we can lean into that'; 12/13: 'Go crazy'): BUILD 12/13h MORE NIGHT WATER. SHIPPED.
+Record records/BOHEMIA_COOK_ELEVEN_THE_NIGHT_WATER_12_13_26.md (the recipe written first, commit 63f41746f).
+- FOUND: the intake is the title's camera feed d (CAM 07 · INTAKE · LAKE), UI 6's tools/bohemia_ui_the_camera_feeds.py scene d (night
+  again by rule 422). UNTOUCHED: its two sheets and sound byte for byte (gate N1 holds the sha256s).
+- MADE in its recipe (tools/bohemia_cook_eleven_the_night_water.py imports the pipe, never edits it; Blender 4.2 bpy venv, Cycles CPU):
+  seven night-water feeds k to q, each a real place, one light on its water: THE MARINA (k), THE TAILRACE under Hoover's powerhouse (l),
+  THE TUNNEL, a flood channel with a lantern inside (m), THE LAKE OUT FRONT, a lamp under the Strip's dead fountain lake (n), THE POOL
+  (o), LAKE BOHEMIA (p), THE SHORELINE, a barrel and a work light on the lakebed (q). Tall 432x768 and wide 768x432, each its own
+  sound (tools/bohemia_cook_eleven_the_night_water_sounds.py, CC0, -33 dB). The marina renders with the denoiser off (GLINTS: the
+  denoiser wipes sparse glints). DROPPED after five versions: the weir and the underpass (STOP PRODUCING).
+- WIRED: the title's roll (crashbox.json feed.options k-q + the page's defaults in bohemia_ui_crashbox.js; 17 feeds, 8 night water,
+  words placed by the feeds' own placer); the water places' cards (bohemia_place_visits.js nightBand, crashbox.json feed.places: THE
+  INTAKE d, HOOVER DAM l, BOULDER BEACH and CALLVILLE BAY k, BOHEMIA BAY and ECHO BAY q, LAKE BOHEMIA p): the place's camera across the
+  card's top, sized so the choices never scroll (upright over the words, sideways over the choices; no room = behind the head, dimmed
+  38%); hidden until its picture is in (law 15).
+- PROOF: records/target/cook_eleven/ (16 title shots, 14 card shots, upright and sideways, 0 page errors; shots.json). VOTE card
+  cook-eleven-the-night-water-12-13 (kind screen, ask look, twin the intake, the sheet COOK_ELEVEN_THE_NIGHT_WATER.webp).
+- GATES: THE NIGHT WATER (new, in the suite) 13/0; THE CAMERA FEEDS 25/0; THE LOADING MENU IS FROZEN 10/0; NO MINI SETTLEMENTS 21/0;
+  DEMO BUILD 25/0; PAGES PUBLISH 31/0; REFERENCE CHECK and REUSE FIRST pass for the three tools; THE VOTE TAB 62/4 and VOTE SHOWS ONLY
+  HIS LOOKS 13/3, every red another lane's card (named in the record s9). Full suite unmeasured since this build's sha.
+NEXT: his VOTE on the card (A keep all, B some, C more). More night water only on his C.
+[bb Battle Brothers' location window carries the place's picture over its words; the water places' cards now do.]
+[analog horror: an institution's camera still recording the water at night, one light left on for nobody.]
+
 COOK GOLDEN PISTOL, PASS TWO (rule 408(b) and 421(c), ask line 464, 11/7): BUILD 11/7d THE PISTOL HELD LEVEL, ITS CARD IN THE DIRT.
 STILL A STAND-IN, NOT GOLDEN, NOT YET SEEN (rule 179). Record records/BOHEMIA_COOK_THE_GOLDEN_PISTOL_PASS_TWO_11_7_26.md.
 - THE FOUR FAULTS: (3) THE CARD FIXED: the robot's dirt at the card's scale (card_dirt_k 4) and the fight's day rim, mean value

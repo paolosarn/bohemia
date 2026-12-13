@@ -52,7 +52,16 @@
         g: { frames: 12, tall: 'crashbox/feed_g_tall.webp', wide: 'crashbox/feed_g_wide.webp', sound: 'crashbox/feed_g.mp3', top_left: 'rec', reading: 'battery', corner: 'counter' },
         h: { frames: 6, tall: 'crashbox/feed_h_tall.webp', wide: 'crashbox/feed_h_wide.webp', sound: 'crashbox/feed_h.mp3', top_left: 'cam', cam: 'CAM 01', place: 'MARKET', reading: 'signal', corner: 'clock', tear: true },
         i: { frames: 12, tall: 'crashbox/feed_i_tall.webp', wide: 'crashbox/feed_i_wide.webp', sound: 'crashbox/feed_i.mp3', top_left: 'rec', reading: 'battery', corner: 'counter' },
-        j: { frames: 6, tall: 'crashbox/feed_j_tall.webp', wide: 'crashbox/feed_j_wide.webp', sound: 'crashbox/feed_j.mp3', top_left: 'cam', cam: 'CAM 12', place: 'FOUNTAIN', reading: 'signal', corner: 'clock', tear: true } } },
+        j: { frames: 6, tall: 'crashbox/feed_j_tall.webp', wide: 'crashbox/feed_j_wide.webp', sound: 'crashbox/feed_j.mp3', top_left: 'cam', cam: 'CAM 12', place: 'FOUNTAIN', reading: 'signal', corner: 'clock', tear: true },
+        /* COOK ELEVEN 12/13 (rule 617, his 'more like nighttime water... like that Lake Mead intake'): seven night-water feeds in the
+           intake's recipe (tools/bohemia_cook_eleven_the_night_water.py), in the same roll */
+        k: { frames: 6, tall: 'crashbox/feed_k_tall.webp', wide: 'crashbox/feed_k_wide.webp', sound: 'crashbox/feed_k.mp3', top_left: 'cam', cam: 'CAM 04', place: 'MARINA \u00b7 DOCK C', reading: 'signal', corner: 'clock', tear: true },
+        l: { frames: 6, tall: 'crashbox/feed_l_tall.webp', wide: 'crashbox/feed_l_wide.webp', sound: 'crashbox/feed_l.mp3', top_left: 'cam', cam: 'GAUGE 2', place: 'TAILRACE \u00b7 RIVER', reading: 'signal', corner: 'clock', tear: true },
+        m: { frames: 12, tall: 'crashbox/feed_m_tall.webp', wide: 'crashbox/feed_m_wide.webp', sound: 'crashbox/feed_m.mp3', top_left: 'rec', reading: 'battery', corner: 'counter' },
+        n: { frames: 6, tall: 'crashbox/feed_n_tall.webp', wide: 'crashbox/feed_n_wide.webp', sound: 'crashbox/feed_n.mp3', top_left: 'cam', cam: 'CAM 31', place: 'LAKE \u00b7 NORTH', reading: 'signal', corner: 'clock', tear: true },
+        o: { frames: 6, tall: 'crashbox/feed_o_tall.webp', wide: 'crashbox/feed_o_wide.webp', sound: 'crashbox/feed_o.mp3', top_left: 'cam', cam: 'CAM 02', place: 'POOL', reading: 'signal', corner: 'clock', tear: true },
+        p: { frames: 6, tall: 'crashbox/feed_p_tall.webp', wide: 'crashbox/feed_p_wide.webp', sound: 'crashbox/feed_p.mp3', top_left: 'cam', cam: 'CAM 09', place: 'LAKE \u00b7 BOARDWALK', reading: 'signal', corner: 'clock', tear: true },
+        q: { frames: 12, tall: 'crashbox/feed_q_tall.webp', wide: 'crashbox/feed_q_wide.webp', sound: 'crashbox/feed_q.mp3', top_left: 'rec', reading: 'battery', corner: 'counter' } } },
     moves: { hold_ms: 125, door_hold_ms: 83, title_out_holds: 3, door_out_holds: 4, say_in_holds: 3, say_out_holds: 3 },
     hints: { key: 'bohemia.hints', said_key: 'bohemia.hints.said', default_on: true, quiet_ms: { map: 8000, town: 3000, camp: 3000 }, hold_beats: 8, type_per_beat: 24,
       lines: { map: 'Tap anywhere on the map and we walk there. The clock runs while we walk.', town: 'Tap a building to go in. LEAVE on the phone takes us back out.', camp: 'We heal quicker at camp. The ring on the phone breaks camp.' },

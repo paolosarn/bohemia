@@ -281,6 +281,11 @@
    "why": "the loop seam proof"
   },
   {
+   "glob": "records/target/cook_eleven/**",
+   "kind": "proof",
+   "why": "COOK ELEVEN's night-water shots (the title and the water places' cards at phone size) and its VOTE sheet, tools/bohemia_cook_eleven_shoot_the_night_water.js"
+  },
+  {
    "glob": "records/target/ui_**",
    "kind": "proof",
    "why": "UI's screenshots and before/after shots"

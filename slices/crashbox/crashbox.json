@@ -629,7 +629,396 @@
       "ok": true
      }
     }
+   },
+   "k": {
+    "name": "THE MARINA",
+    "what": "the marina's pole camera: houseboats on a dock that kept stepping down after the lake, one solar lamp at the dock's end still lit on the black water, a bass boat swamped at its slip",
+    "tall": "crashbox/feed_k_tall.webp",
+    "wide": "crashbox/feed_k_wide.webp",
+    "sound": "crashbox/feed_k.mp3",
+    "frames": 6,
+    "top_left": "cam",
+    "cam": "CAM 04",
+    "place": "MARINA · DOCK C",
+    "reading": "signal",
+    "corner": "clock",
+    "tear": true,
+    "by": "COOK ELEVEN 12/13 (rule 617): tools/bohemia_cook_eleven_the_night_water.py, the intake's recipe",
+    "words": {
+     "tall": {
+      "t": [
+       0.5,
+       0.18
+      ],
+      "m": [
+       0.5,
+       0.7
+      ],
+      "tink": "light",
+      "mink": "light",
+      "reads": [
+       11.63,
+       8.62,
+       5.64,
+       7.87
+      ],
+      "ok": true
+     },
+     "wide": {
+      "t": [
+       0.05,
+       0.12
+      ],
+      "m": [
+       0.05,
+       0.5
+      ],
+      "tink": "light",
+      "mink": "light",
+      "reads": [
+       11.56,
+       5.3,
+       4.84,
+       7.98
+      ],
+      "ok": true
+     }
+    }
+   },
+   "l": {
+    "name": "THE TAILRACE",
+    "what": "the river gauge's camera below the dam: the Colorado black and moving in the canyon, the powerhouse with one window still lit, its light torn up by the current",
+    "tall": "crashbox/feed_l_tall.webp",
+    "wide": "crashbox/feed_l_wide.webp",
+    "sound": "crashbox/feed_l.mp3",
+    "frames": 6,
+    "top_left": "cam",
+    "cam": "GAUGE 2",
+    "place": "TAILRACE · RIVER",
+    "reading": "signal",
+    "corner": "clock",
+    "tear": true,
+    "by": "COOK ELEVEN 12/13 (rule 617): tools/bohemia_cook_eleven_the_night_water.py, the intake's recipe",
+    "words": {
+     "tall": {
+      "t": [
+       0.5,
+       0.18
+      ],
+      "m": [
+       0.5,
+       0.8
+      ],
+      "tink": "light",
+      "mink": "light",
+      "reads": [
+       9.7,
+       6.81,
+       5.03,
+       7.49
+      ],
+      "ok": true
+     },
+     "wide": {
+      "t": [
+       0.05,
+       0.12
+      ],
+      "m": [
+       0.05,
+       0.5
+      ],
+      "tink": "light",
+      "mink": "light",
+      "reads": [
+       11.04,
+       8.36,
+       6.53,
+       8.56
+      ],
+      "ok": true
+     }
+    }
+   },
+   "m": {
+    "name": "THE TUNNEL",
+    "what": "a camcorder left on the flood channel's ledge: storm water running out of a culvert's mouth, one lantern on a crate in the dark of it, somebody's home",
+    "tall": "crashbox/feed_m_tall.webp",
+    "wide": "crashbox/feed_m_wide.webp",
+    "sound": "crashbox/feed_m.mp3",
+    "frames": 12,
+    "top_left": "rec",
+    "reading": "battery",
+    "corner": "counter",
+    "by": "COOK ELEVEN 12/13 (rule 617): tools/bohemia_cook_eleven_the_night_water.py, the intake's recipe",
+    "words": {
+     "tall": {
+      "t": [
+       0.5,
+       0.18
+      ],
+      "m": [
+       0.5,
+       0.78
+      ],
+      "tink": "light",
+      "mink": "bone",
+      "reads": [
+       10.61,
+       7.01,
+       4.69,
+       4.9
+      ],
+      "ok": true
+     },
+     "wide": {
+      "t": [
+       0.05,
+       0.12
+      ],
+      "m": [
+       0.05,
+       0.5
+      ],
+      "tink": "light",
+      "mink": "light",
+      "reads": [
+       10.09,
+       7.1,
+       5.15,
+       6.28
+      ],
+      "ok": true
+     }
+    }
+   },
+   "n": {
+    "name": "THE LAKE OUT FRONT",
+    "what": "a casino roof's camera over its dead fountain lake: the nozzles dead in their rows, one light still burning under the water, the dark tower across the boulevard",
+    "tall": "crashbox/feed_n_tall.webp",
+    "wide": "crashbox/feed_n_wide.webp",
+    "sound": "crashbox/feed_n.mp3",
+    "frames": 6,
+    "top_left": "cam",
+    "cam": "CAM 31",
+    "place": "LAKE · NORTH",
+    "reading": "signal",
+    "corner": "clock",
+    "tear": true,
+    "by": "COOK ELEVEN 12/13 (rule 617): tools/bohemia_cook_eleven_the_night_water.py, the intake's recipe",
+    "words": {
+     "tall": {
+      "t": [
+       0.5,
+       0.18
+      ],
+      "m": [
+       0.5,
+       0.58
+      ],
+      "tink": "light",
+      "mink": "light",
+      "reads": [
+       11.39,
+       8.38,
+       6.52,
+       5.59
+      ],
+      "ok": true
+     },
+     "wide": {
+      "t": [
+       0.05,
+       0.12
+      ],
+      "m": [
+       0.05,
+       0.5
+      ],
+      "tink": "light",
+      "mink": "light",
+      "reads": [
+       11.04,
+       8.62,
+       6.06,
+       8.22
+      ],
+      "ok": true
+     }
+    }
+   },
+   "o": {
+    "name": "THE POOL",
+    "what": "a motel's camera over its pool: the pool light still on under green water, a white chair on the bottom, the doors in a row",
+    "tall": "crashbox/feed_o_tall.webp",
+    "wide": "crashbox/feed_o_wide.webp",
+    "sound": "crashbox/feed_o.mp3",
+    "frames": 6,
+    "top_left": "cam",
+    "cam": "CAM 02",
+    "place": "POOL",
+    "reading": "signal",
+    "corner": "clock",
+    "tear": true,
+    "by": "COOK ELEVEN 12/13 (rule 617): tools/bohemia_cook_eleven_the_night_water.py, the intake's recipe",
+    "words": {
+     "tall": {
+      "t": [
+       0.5,
+       0.18
+      ],
+      "m": [
+       0.5,
+       0.7
+      ],
+      "tink": "light",
+      "mink": "light",
+      "reads": [
+       8.34,
+       6.56,
+       5.15,
+       6.83
+      ],
+      "ok": true
+     },
+     "wide": {
+      "t": [
+       0.05,
+       0.12
+      ],
+      "m": [
+       0.05,
+       0.5
+      ],
+      "tink": "light",
+      "mink": "light",
+      "reads": [
+       8.34,
+       7.18,
+       5.85,
+       6.82
+      ],
+      "ok": true
+     }
+    }
+   },
+   "p": {
+    "name": "LAKE BOHEMIA",
+    "what": "the resort's own camera on Lake Bohemia (Lake Las Vegas): the empty resort across the still water, its bridge, one window lit up there and its reflection long across the lake",
+    "tall": "crashbox/feed_p_tall.webp",
+    "wide": "crashbox/feed_p_wide.webp",
+    "sound": "crashbox/feed_p.mp3",
+    "frames": 6,
+    "top_left": "cam",
+    "cam": "CAM 09",
+    "place": "LAKE · BOARDWALK",
+    "reading": "signal",
+    "corner": "clock",
+    "tear": true,
+    "by": "COOK ELEVEN 12/13 (rule 617): tools/bohemia_cook_eleven_the_night_water.py, the intake's recipe",
+    "words": {
+     "tall": {
+      "t": [
+       0.5,
+       0.18
+      ],
+      "m": [
+       0.5,
+       0.78
+      ],
+      "tink": "light",
+      "mink": "light",
+      "reads": [
+       10.83,
+       7.59,
+       5.14,
+       6.99
+      ],
+      "ok": true
+     },
+     "wide": {
+      "t": [
+       0.05,
+       0.12
+      ],
+      "m": [
+       0.05,
+       0.5
+      ],
+      "tink": "light",
+      "mink": "light",
+      "reads": [
+       10.83,
+       7.59,
+       5.34,
+       7.5
+      ],
+      "ok": true
+     }
+    }
+   },
+   "q": {
+    "name": "THE SHORELINE",
+    "what": "a camcorder across a cove of the low lake: a rusted barrel standing in the cracked mud where the water left it, and the work light somebody left on beside it",
+    "tall": "crashbox/feed_q_tall.webp",
+    "wide": "crashbox/feed_q_wide.webp",
+    "sound": "crashbox/feed_q.mp3",
+    "frames": 12,
+    "top_left": "rec",
+    "reading": "battery",
+    "corner": "counter",
+    "by": "COOK ELEVEN 12/13 (rule 617): tools/bohemia_cook_eleven_the_night_water.py, the intake's recipe",
+    "words": {
+     "tall": {
+      "t": [
+       0.5,
+       0.18
+      ],
+      "m": [
+       0.5,
+       0.38
+      ],
+      "tink": "light",
+      "mink": "light",
+      "reads": [
+       10.62,
+       7.34,
+       5.06,
+       6.49
+      ],
+      "ok": true
+     },
+     "wide": {
+      "t": [
+       0.05,
+       0.12
+      ],
+      "m": [
+       0.05,
+       0.48
+      ],
+      "tink": "light",
+      "mink": "light",
+      "reads": [
+       10.62,
+       7.26,
+       4.89,
+       5.68
+      ],
+      "ok": true
+     }
+    }
    }
-  }
+  },
+  "places": {
+   "THE INTAKE": "d",
+   "HOOVER DAM": "l",
+   "BOULDER BEACH": "k",
+   "CALLVILLE BAY": "k",
+   "BOHEMIA BAY": "q",
+   "ECHO BAY": "q",
+   "LAKE BOHEMIA": "p"
+  },
+  "places_why": "COOK ELEVEN 12/13 (VAMILY rule 617, Paolo 12/12: 'that nighttime water with like a light in it, like that Lake Mead intake... we can lean into that'): the places by the water open with their own camera across the top of their card (slices/bohemia_place_visits.js nightBand, the Battle Brothers way: a location's window carries its picture). THE INTAKE shows the intake itself, untouched. Names are the map's own (records/target/bb/locations.json region, real_places.json)."
  }
 }

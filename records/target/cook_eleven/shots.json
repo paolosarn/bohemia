@@ -1,0 +1,521 @@
+{
+ "title": {
+  "d upright": {
+   "file": "records/target/cook_eleven/title_d_upright.jpg",
+   "loaded": true,
+   "src": "crashbox/feed_d_tall.webp"
+  },
+  "k upright": {
+   "file": "records/target/cook_eleven/title_k_upright.jpg",
+   "loaded": true,
+   "src": "crashbox/feed_k_tall.webp"
+  },
+  "l upright": {
+   "file": "records/target/cook_eleven/title_l_upright.jpg",
+   "loaded": true,
+   "src": "crashbox/feed_l_tall.webp"
+  },
+  "m upright": {
+   "file": "records/target/cook_eleven/title_m_upright.jpg",
+   "loaded": true,
+   "src": "crashbox/feed_m_tall.webp"
+  },
+  "n upright": {
+   "file": "records/target/cook_eleven/title_n_upright.jpg",
+   "loaded": true,
+   "src": "crashbox/feed_n_tall.webp"
+  },
+  "o upright": {
+   "file": "records/target/cook_eleven/title_o_upright.jpg",
+   "loaded": true,
+   "src": "crashbox/feed_o_tall.webp"
+  },
+  "p upright": {
+   "file": "records/target/cook_eleven/title_p_upright.jpg",
+   "loaded": true,
+   "src": "crashbox/feed_p_tall.webp"
+  },
+  "q upright": {
+   "file": "records/target/cook_eleven/title_q_upright.jpg",
+   "loaded": true,
+   "src": "crashbox/feed_q_tall.webp"
+  },
+  "d sideways": {
+   "file": "records/target/cook_eleven/title_d_sideways.jpg",
+   "loaded": true,
+   "src": "crashbox/feed_d_wide.webp"
+  },
+  "k sideways": {
+   "file": "records/target/cook_eleven/title_k_sideways.jpg",
+   "loaded": true,
+   "src": "crashbox/feed_k_wide.webp"
+  },
+  "l sideways": {
+   "file": "records/target/cook_eleven/title_l_sideways.jpg",
+   "loaded": true,
+   "src": "crashbox/feed_l_wide.webp"
+  },
+  "m sideways": {
+   "file": "records/target/cook_eleven/title_m_sideways.jpg",
+   "loaded": true,
+   "src": "crashbox/feed_m_wide.webp"
+  },
+  "n sideways": {
+   "file": "records/target/cook_eleven/title_n_sideways.jpg",
+   "loaded": true,
+   "src": "crashbox/feed_n_wide.webp"
+  },
+  "o sideways": {
+   "file": "records/target/cook_eleven/title_o_sideways.jpg",
+   "loaded": true,
+   "src": "crashbox/feed_o_wide.webp"
+  },
+  "p sideways": {
+   "file": "records/target/cook_eleven/title_p_sideways.jpg",
+   "loaded": true,
+   "src": "crashbox/feed_p_wide.webp"
+  },
+  "q sideways": {
+   "file": "records/target/cook_eleven/title_q_sideways.jpg",
+   "loaded": true,
+   "src": "crashbox/feed_q_wide.webp"
+  }
+ },
+ "errs": [],
+ "places": {
+  "THE INTAKE upright": {
+   "name": "THE INTAKE",
+   "ret": "card",
+   "card": true,
+   "band": [
+    90,
+    195,
+    284,
+    70
+   ],
+   "panel": [
+    79,
+    184,
+    306,
+    446
+   ],
+   "shown": "visible",
+   "nw": {
+    "place": "THE INTAKE",
+    "feed": "d",
+    "src": "crashbox/feed_d_wide.webp",
+    "w": 340,
+    "h": 84,
+    "mode": "band",
+    "drawn": 2
+   },
+   "vw": 390,
+   "vh": 844,
+   "fits": true,
+   "file": "records/target/cook_eleven/place_the_intake_upright.jpg"
+  },
+  "HOOVER DAM upright": {
+   "name": "HOOVER DAM",
+   "ret": "card",
+   "card": true,
+   "band": [
+    25,
+    45,
+    340,
+    91
+   ],
+   "panel": [
+    12,
+    32,
+    366,
+    519
+   ],
+   "shown": "visible",
+   "nw": {
+    "place": "HOOVER DAM",
+    "feed": "l",
+    "src": "crashbox/feed_l_wide.webp",
+    "w": 340,
+    "h": 91,
+    "mode": "head",
+    "drawn": 1
+   },
+   "vw": 390,
+   "vh": 844,
+   "fits": true,
+   "file": "records/target/cook_eleven/place_hoover_dam_upright.jpg"
+  },
+  "BOULDER BEACH upright": {
+   "name": "BOULDER BEACH",
+   "ret": "card",
+   "card": true,
+   "band": [
+    25,
+    168,
+    340,
+    94
+   ],
+   "panel": [
+    12,
+    155,
+    366,
+    534
+   ],
+   "shown": "visible",
+   "nw": {
+    "place": "BOULDER BEACH",
+    "feed": "k",
+    "src": "crashbox/feed_k_wide.webp",
+    "w": 340,
+    "h": 94,
+    "mode": "band",
+    "drawn": 1
+   },
+   "vw": 390,
+   "vh": 844,
+   "fits": true,
+   "file": "records/target/cook_eleven/place_boulder_beach_upright.jpg"
+  },
+  "CALLVILLE BAY upright": {
+   "name": "CALLVILLE BAY",
+   "ret": "card",
+   "card": true,
+   "band": [
+    25,
+    187,
+    340,
+    91
+   ],
+   "panel": [
+    12,
+    174,
+    366,
+    496
+   ],
+   "shown": "visible",
+   "nw": {
+    "place": "CALLVILLE BAY",
+    "feed": "k",
+    "src": "crashbox/feed_k_wide.webp",
+    "w": 340,
+    "h": 91,
+    "mode": "head",
+    "drawn": 1
+   },
+   "vw": 390,
+   "vh": 844,
+   "fits": true,
+   "file": "records/target/cook_eleven/place_callville_bay_upright.jpg"
+  },
+  "BOHEMIA BAY upright": {
+   "name": "BOHEMIA BAY",
+   "ret": "card",
+   "card": true,
+   "band": [
+    25,
+    29,
+    340,
+    106
+   ],
+   "panel": [
+    12,
+    16,
+    366,
+    534
+   ],
+   "shown": "visible",
+   "nw": {
+    "place": "BOHEMIA BAY",
+    "feed": "q",
+    "src": "crashbox/feed_q_wide.webp",
+    "w": 340,
+    "h": 106,
+    "mode": "band",
+    "drawn": 1
+   },
+   "vw": 390,
+   "vh": 844,
+   "fits": true,
+   "file": "records/target/cook_eleven/place_bohemia_bay_upright.jpg"
+  },
+  "ECHO BAY upright": {
+   "name": "ECHO BAY",
+   "ret": "card",
+   "card": true,
+   "band": [
+    25,
+    168,
+    340,
+    77
+   ],
+   "panel": [
+    12,
+    155,
+    366,
+    534
+   ],
+   "shown": "visible",
+   "nw": {
+    "place": "ECHO BAY",
+    "feed": "q",
+    "src": "crashbox/feed_q_wide.webp",
+    "w": 340,
+    "h": 77,
+    "mode": "band",
+    "drawn": 1
+   },
+   "vw": 390,
+   "vh": 844,
+   "fits": true,
+   "file": "records/target/cook_eleven/place_echo_bay_upright.jpg"
+  },
+  "LAKE BOHEMIA upright": {
+   "name": "LAKE BOHEMIA",
+   "ret": "card",
+   "card": true,
+   "band": [
+    25,
+    29,
+    340,
+    71
+   ],
+   "panel": [
+    12,
+    16,
+    366,
+    534
+   ],
+   "shown": "visible",
+   "nw": {
+    "place": "LAKE BOHEMIA",
+    "feed": "p",
+    "src": "crashbox/feed_p_wide.webp",
+    "w": 340,
+    "h": 71,
+    "mode": "band",
+    "drawn": 1
+   },
+   "vw": 390,
+   "vh": 844,
+   "fits": true,
+   "file": "records/target/cook_eleven/place_lake_bohemia_upright.jpg"
+  },
+  "THE INTAKE sideways": {
+   "name": "THE INTAKE",
+   "ret": "card",
+   "card": true,
+   "band": [
+    538,
+    80,
+    216,
+    93
+   ],
+   "panel": [
+    229,
+    69,
+    535,
+    288
+   ],
+   "shown": "visible",
+   "nw": {
+    "place": "THE INTAKE",
+    "feed": "d",
+    "src": "crashbox/feed_d_wide.webp",
+    "w": 273,
+    "h": 117,
+    "mode": "band",
+    "drawn": 1
+   },
+   "vw": 844,
+   "vh": 390,
+   "fits": true,
+   "file": "records/target/cook_eleven/place_the_intake_sideways.jpg"
+  },
+  "HOOVER DAM sideways": {
+   "name": "HOOVER DAM",
+   "ret": "card",
+   "card": true,
+   "band": [
+    428,
+    34,
+    273,
+    117
+   ],
+   "panel": [
+    38,
+    21,
+    676,
+    348
+   ],
+   "shown": "visible",
+   "nw": {
+    "place": "HOOVER DAM",
+    "feed": "l",
+    "src": "crashbox/feed_l_wide.webp",
+    "w": 273,
+    "h": 117,
+    "mode": "band",
+    "drawn": 1
+   },
+   "vw": 844,
+   "vh": 390,
+   "fits": true,
+   "file": "records/target/cook_eleven/place_hoover_dam_sideways.jpg"
+  },
+  "BOULDER BEACH sideways": {
+   "name": "BOULDER BEACH",
+   "ret": "card",
+   "card": true,
+   "band": [
+    428,
+    34,
+    273,
+    117
+   ],
+   "panel": [
+    38,
+    21,
+    676,
+    347
+   ],
+   "shown": "visible",
+   "nw": {
+    "place": "BOULDER BEACH",
+    "feed": "k",
+    "src": "crashbox/feed_k_wide.webp",
+    "w": 273,
+    "h": 117,
+    "mode": "band",
+    "drawn": 1
+   },
+   "vw": 844,
+   "vh": 390,
+   "fits": true,
+   "file": "records/target/cook_eleven/place_boulder_beach_sideways.jpg"
+  },
+  "CALLVILLE BAY sideways": {
+   "name": "CALLVILLE BAY",
+   "ret": "card",
+   "card": true,
+   "band": [
+    474,
+    29,
+    273,
+    117
+   ],
+   "panel": [
+    84,
+    16,
+    676,
+    357
+   ],
+   "shown": "visible",
+   "nw": {
+    "place": "CALLVILLE BAY",
+    "feed": "k",
+    "src": "crashbox/feed_k_wide.webp",
+    "w": 273,
+    "h": 117,
+    "mode": "band",
+    "drawn": 1
+   },
+   "vw": 844,
+   "vh": 390,
+   "fits": true,
+   "file": "records/target/cook_eleven/place_callville_bay_sideways.jpg"
+  },
+  "BOHEMIA BAY sideways": {
+   "name": "BOHEMIA BAY",
+   "ret": "card",
+   "card": true,
+   "band": [
+    428,
+    45,
+    273,
+    117
+   ],
+   "panel": [
+    38,
+    32,
+    676,
+    325
+   ],
+   "shown": "visible",
+   "nw": {
+    "place": "BOHEMIA BAY",
+    "feed": "q",
+    "src": "crashbox/feed_q_wide.webp",
+    "w": 273,
+    "h": 117,
+    "mode": "band",
+    "drawn": 1
+   },
+   "vw": 844,
+   "vh": 390,
+   "fits": true,
+   "file": "records/target/cook_eleven/place_bohemia_bay_sideways.jpg"
+  },
+  "ECHO BAY sideways": {
+   "name": "ECHO BAY",
+   "ret": "card",
+   "card": true,
+   "band": [
+    474,
+    42,
+    273,
+    117
+   ],
+   "panel": [
+    84,
+    29,
+    676,
+    331
+   ],
+   "shown": "visible",
+   "nw": {
+    "place": "ECHO BAY",
+    "feed": "q",
+    "src": "crashbox/feed_q_wide.webp",
+    "w": 273,
+    "h": 117,
+    "mode": "band",
+    "drawn": 1
+   },
+   "vw": 844,
+   "vh": 390,
+   "fits": true,
+   "file": "records/target/cook_eleven/place_echo_bay_sideways.jpg"
+  },
+  "LAKE BOHEMIA sideways": {
+   "name": "LAKE BOHEMIA",
+   "ret": "card",
+   "card": true,
+   "band": [
+    428,
+    26,
+    273,
+    117
+   ],
+   "panel": [
+    38,
+    13,
+    676,
+    363
+   ],
+   "shown": "visible",
+   "nw": {
+    "place": "LAKE BOHEMIA",
+    "feed": "p",
+    "src": "crashbox/feed_p_wide.webp",
+    "w": 273,
+    "h": 117,
+    "mode": "band",
+    "drawn": 1
+   },
+   "vw": 844,
+   "vh": 390,
+   "fits": true,
+   "file": "records/target/cook_eleven/place_lake_bohemia_sideways.jpg"
+  }
+ }
+}
