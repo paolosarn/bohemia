@@ -1,3 +1,11 @@
+MAP TWO (map-two-01gkdyuukyu): 12/13 LATEST -- block handoffs/CITY.md. The routed map items (HUNT ONE #13 #16 #17, SWEEP
+ONE's camp boulder and names through the phone's glass; rules 608, 238(b); Paolo 12/12-12/13: 'too much off-screen location text on the
+map'; 'these inconsistencies is really breaking my heart'). BUILD 12/13y - THE MAP MATCHES THE GAME (c86c0b7a9), BUILT, SEEN IN PICTURES, NOT
+YET IN HIS HANDS: no map name through the phone's glass; one name at a boss's spot at the play zoom (his count), both up close; another
+town's name never under his crew; the come-down's tape under the top bar; the camp's ground at its own pixels (515 px a tile, was 237).
+Gate THE MAP MATCHES THE GAME 31/0. Record records/BOHEMIA_MAP_TWO_THE_MAP_MATCHES_THE_GAME_12_13_26.md; pictures records/target/map_two/.
+TAB: MAP (and RUN: back from a fight, a camp).
+
 SWEEP FOUR (sweep-four-01gkdyurwm): 12/13 LATEST -- block handoffs/SWEEP.md. Ask rows 1138, 1126, 1000 (Paolo 12/13: 'a full sweep of all
 this AI slop'; 'How am I supposed to do this?'). BUILD 12/13x - EVERY LINE HAS ITS MOUTH, BUILT, SEEN IN PICTURES, NOT YET IN HIS HANDS: the road's
 answers come from the right mouth (128 told by one of his men, 7 by the person named; his cookie and parade lines word for word, right mouth);

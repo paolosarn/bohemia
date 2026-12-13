@@ -71,6 +71,11 @@ and LEAVE on the spoils, a camp made with the phone's HEAL. One tool plays it bo
   (A first try cut the dealt board to the window with the fight's own cut, rule 79; it could not reach a laid board, which is most of the
   city, and was replaced by the sharp painter before anything shipped.)
 
+## SHIPPED
+BUILD 12/13y - THE MAP MATCHES THE GAME, main c86c0b7a9 (the gate 31/0 on the rebased tree, upright and sideways). The after pictures
+were taken on the build before the rebase (12/13l, the same changes); BOSSES TEN since paints a boss's place into the city's own
+painting, which the gate waits for. VOTE card map-two-the-map-matches-12-13 (records/target/MAP_TWO_THE_MAP_MATCHES_12_13.webp).
+
 ## THE GATE
 gates/the_map_matches_the_game_gate.js (THE MAP MATCHES THE GAME), upright and sideways, each leg with a planted before where a machine
 can plant one:

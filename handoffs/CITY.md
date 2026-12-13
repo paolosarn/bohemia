@@ -1,5 +1,28 @@
 # CITY (one file per lane, written only by CITY; newest block on top)
 
+MAP TWO (12/13; the coordinator's routed list: HUNT ONE #13 #16 #17, SWEEP ONE's camp boulder and names through the phone's glass; rules
+608, 238(b), his standing screen laws 2, 3, 4, 8, 13, 15; Paolo 12/12-12/13: 'too much off-screen location text on the map'; 'these
+inconsistencies is really breaking my heart'). Session session_01GKDyuukYUfVq8QeYx46xA1. TAB: MAP (and RUN: back from a fight, a camp).
+Record: records/BOHEMIA_MAP_TWO_THE_MAP_MATCHES_THE_GAME_12_13_26.md. Pictures: records/target/map_two/ (before_* and after_*, u and s).
+- BUILD 12/13y - THE MAP MATCHES THE GAME (c86c0b7a9), BUILT, SEEN IN PICTURES, NOT YET IN HIS HANDS:
+  (1) no map name through the phone's glass: the wallpaper is copied before any name is painted (BOHEMIA_CITY_WORLD.html
+  __NO_NAME_THROUGH_THE_GLASS__ mapWallTake / window.mapWallDraw; bohemia_phone.js P.wall reads it);
+  (2) the names are drawn last, in one list: his map's plates, the bosses' place names and the camps' names go through mapLatePlate
+  (__THE_NAMES_ARE_DRAWN_LAST__), after the crew, a boss's count stands, any other name steps up or waits; the boss's place name only from
+  PLACE_TW up and slid inside the glass (bohemia_bosses.js placeNamed, glassFit): one name at his spot at the play zoom, both up close; another town's name is never stepped
+  under his crew (only the town he stands at);
+  (3) speakerless boxes: none left after SWEEP ONE's 12/13g, now held by the gate;
+  (4) the come-down's tape (REW, timecode, corners) under the top bar (bohemia_motion.js barFoot, osdOn, osdPause);
+  (5) the camp's ground at its own pixels: the window painted again by the fight's groundOn at 515 px a tile (was 237, every prop 5.9x
+  blown up), BOHEMIA_FIGHT.html __THE_CAMP_AT_ITS_OWN_PIXELS__ campSharpWindow, in the camp's section of the fight page.
+  Gate THE MAP MATCHES THE GAME (gates/the_map_matches_the_game_gate.js) 31/0 upright and sideways on the rebased tree (G1-G5, each with
+  a planted before; it ticks the map for the boss's sign and waits for BOSSES TEN's repaint of his place). Other reds read in the record's
+  PRE-PUSH, every one the same on untouched main.
+- RULE FOR WHOEVER PAINTS A NAME ON THE MAP NEXT: hand it to window.mapLatePlate(box, draw(gx, dy), {rank, stands, t}) inside the map's
+  frame, never paint words straight on the glass before mapPlatesDraw; the gate's G1 reads every word painted before the wallpaper's copy.
+- ROUTED: UI SEVENTEEN: the phone's headline ticker caught mid-word; the camp's '■ STOP  NOBODY HURT' outside the phone. MOTION (not
+  running): the come-down climb's length, if he still finds it long.
+
 CITY ONE (12/12; VAMILY rule 622, ask row 1095; Paolo 12/12: 'the city has not seen an update... more organized, less AI sloppy. The
 freeways can actually look like freeways where there's shadows underneath them, and overpasses and underpasses... I'm tired of seeing the
 colored outline of the different settlements... I'd rather just see buildings with that settlement's color on them... Just run better and
