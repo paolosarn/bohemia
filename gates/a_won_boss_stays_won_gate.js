@@ -122,7 +122,8 @@ async function thePot(planted) {
   if (SHOTS && !planted) await B.d.shot(path.join(SHOTS, '1_the_pot_won_the_loot_screen.png')).catch(() => {});
   clearInterval(guard);
   const r = await dieAndOpen(B, potCheck);
-  if (SHOTS) await r.e.shot(path.join(SHOTS, planted ? '0_before_the_pot_again_after_the_phone_died.png' : '2_after_opened_again_the_pot_is_down.png')).catch(() => {});
+  if (SHOTS && planted) { await r.e.page.waitForTimeout(6000); await r.e.page.screenshot({ path: path.join(SHOTS, '0_before_the_pot_again_after_the_phone_died.png') }).catch(() => {}); }   /* the fight's page over the map: the whole glass */
+  if (SHOTS && !planted) await r.e.shot(path.join(SHOTS, '2_after_opened_again_the_pot_is_down.png')).catch(() => {});
   let w3 = null;
   if (!planted) {
     ok('*** W2 THE PHONE DIES ON THE LOOT SCREEN; OPENED AGAIN: THE POT IS DOWN, THE WIN HANDED HOME, NO FIGHT, NO CARD, THE RECORD GONE ***', W2(r.q), JSON.stringify(r.q));

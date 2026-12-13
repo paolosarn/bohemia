@@ -101,12 +101,16 @@ the keeper; 20 seeded AUTO fights of THE FILTER's band: the keeper down in round
 BEFORE his blows on the keeper 0, on a robot 9; NOW on the keeper 7, on a robot 0, pushed through.
 records/target/combat_fifteen/COMBAT15_KILL_THE_HANDLER_BEFORE_NOW_12_13.mp4 (and _last.png).
 
-JOB 1 (gates/a_won_boss_stays_won_gate.js, the live demo at phone size, the page crashed and opened again): see the gate's own line
-in the handoff; W0 to W3 passed on its first run: on the loot screen the record is the win with no key of the bell, the phone
-dies, opened again THE POT is down, the win handed home, no fight page, no card, the record gone; off his door and back, no card.
-Pictures: records/target/combat_fifteen/0_before_the_pot_again_after_the_phone_died.png (the before, planted),
-1_the_pot_won_the_loot_screen.png, 2_after_opened_again_the_pot_is_down.png, 3_the_filters_robot_won_the_loot_screen.png,
-4_after_opened_again_the_robot_is_down.png.
+JOB 1 (gates/a_won_boss_stays_won_gate.js, the live demo at phone size, the page crashed and opened again): 8 passed, 0 failed. W0 THE
+POT won on AUTO; W1 on the loot screen the record is the win with no key of the bell; W2 the phone dies there, opened again THE POT is
+down, the win handed home, no fight page, no card, the record gone; W3 off his door and back, no card; M0 THE FILTER's robot won on AUTO
+(machine:THE FILTER:1); M1 opened again that robot is down ('fight'), beside it again no card and no fight; P1 the planted before hands
+THE POT's fight again; C0 nothing threw. THE FIGHT SAVES AT ITS START 6/0 with S3 re-aimed (a won fight stays won) and S3b new (a lost
+fight on the loot screen still restarts, rule 233 for a loss).
+Pictures (records/target/combat_fifteen/): COMBAT15_THE_POT_BEFORE_NOW_PHONE_DIED_12_13.webp (left the before: opened again, THE POT's
+fight at round 1, his line on top; right now: the map, the phone's feed 'THE POT is down. The lights are back on. THE KITCHEN opens.'),
+0_before_the_pot_again_after_the_phone_died.webp, 1_the_pot_won_the_loot_screen.webp, 2_after_opened_again_the_pot_is_down.webp,
+3_the_filters_robot_won_the_loot_screen.webp, 4_after_opened_again_the_robot_is_down.webp.
 
 THE GATE'S REOPEN: on this box a second tab on the same browser after chrome://crash sometimes never commits its navigation (clean
 main a27dddb43 hung the same way twice in three, a game with THE POT and THE TAP felled: the harness, not the game). The gate reads the
