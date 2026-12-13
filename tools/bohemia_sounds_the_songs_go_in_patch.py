@@ -455,6 +455,11 @@ BLOCK = r'''<!-- __THE_SONGS_GO_IN__ (SOUNDS 10/25, rule 207) -->
    if(c && !c.stop && c.n!==n){ end(c, t, 0.3); R.src=null; }
    if(!S.ld.level_1 && !S.ld.level_2) plan();
    if(S.b.row) return;                              /* a new song has no engine notes: it waits for its recording */
+   /* __NO_LIVE_SONG_WHILE_IT_COMES__ (SOUND SWEEP ONE 12/13, ask row 1138; records/BOHEMIA_SOUND_SWEEP_ONE_EVERY_SOUND_12_13_26.md s.2):
+      MEASURED on the demo, a new game's song played 20 steps (2.5 s) from his live engine and then swapped to its recording mid-phrase.
+      A song whose recording is on its way waits for it, silent, and comes in faded on its step; his engine plays live only a song
+      with no recording asked for (nothing fetched before first play) or one whose recording failed (its load is let go on an error). */
+   if(S.ld.level_1 || S.ld.level_2 || S.ld.level_3){ R.waited=(R.waited||0)+1; return; }
    R.fallback++; return PS.apply(MUS, arguments);   /* his song, live, until its recording is in */
   }
   var at=OFF+(R.delay||0)+k*SD;
@@ -474,7 +479,7 @@ BLOCK = r'''<!-- __THE_SONGS_GO_IN__ (SOUNDS 10/25, rule 207) -->
   }
   /* a new song, or the first sound of one: from the engine's fallback the swap waits for the beat */
   if(c && !c.stop && c.n!==n) end(c, t, 0.3);
-  else if(!c && R.steps>1 && k%4!==0 && !S.b.row && R.fallback) { R.fallback++; return PS.apply(MUS, arguments); }
+  else if(!c && R.steps>1 && k%4!==0 && !S.b.row && R.fallback) { R.waited=(R.waited||0)+1; return; }   /* __NO_LIVE_SONG_WHILE_IT_COMES__ (12/13): the recording waits for the beat in silence, never on his engine */
   begin(S, lv, k, t, c ? 0.01 : 0.02);
   note({ song:n, lv:lv, want:want, k:k, step:MUS.step, t:+t.toFixed(3), why:c?'song':'start' });
  };
@@ -501,7 +506,7 @@ BLOCK = r'''<!-- __THE_SONGS_GO_IN__ (SOUNDS 10/25, rule 207) -->
  MUS.stop=function(){ try{ R.stopAll(0.06); }catch(e){} return STOP0.apply(this, arguments); };
  R.state=function(){ var c=R.src; return { song:c?c.n:null, level:c?c.lv:0, want:R.want||0, playing:!!(c && !c.stop), fighting:fighting(),
    side:KILLMUS.side?KILLMUS.side():null, delay:R.delay, rate:R.rate, decoded:R.decoded, held:Object.keys(R.sets).map(function(m){ return m+':'+Object.keys(R.sets[m].buf).join(','); }),
-   queued:R.queued?R.queued.name:null, hits:R.hits, fallback:R.fallback, resync:R.resync, errs:R.errs.slice(-5),
+   queued:R.queued?R.queued.name:null, hits:R.hits, fallback:R.fallback, waited:R.waited||0, resync:R.resync, errs:R.errs.slice(-5),
    fight:fightName(), fightOn:!!R.fightOn, fightIn:R.fightIn, fightOut:R.fightOut, fightFailed:R.fightFailed||0 }; };
  /* THE BEAT ON THE GRID, read off the decoded recording itself: its loudness in 2.5 ms frames, folded on the eighth note
     (0.25 s) from where the player puts step 0 (0.05 s + the decoder's delay) and averaged, then the steepest rise of that

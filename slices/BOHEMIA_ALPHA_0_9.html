@@ -1610,7 +1610,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/13v - THE HALL HOLDS STILL</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/13w - EVERY SOUND SWEPT</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -22978,7 +22978,7 @@ drawLogoBig();requestAnimationFrame(loop);
           .then(function (r) { if (!r.ok) throw new Error(name + ' ' + r.status); return r.arrayBuffer(); }))
           .then(function (ab) { self.bytes[name] = ab; ab = ab.slice(0); return new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); }); })
           .then(function (b) { self.buf[name] = b; return b; })
-          .catch(function (e) { delete self.loading[name]; self.log.push({ name: name, err: String(e) }); throw e; }));
+          .catch(function (e) { delete self.loading[name]; (self.failed = self.failed || {})[name] = true; self.log.push({ name: name, err: String(e) }); throw e; }));   /* a failed gun is known (SOUND SWEEP ONE 12/13): only then may the bank's shot stand in */
       },
       /* the three YOURS voices first (the buttons), then THEIRS and the reloads */
       preload: function (AC, version) {
@@ -23194,9 +23194,12 @@ drawLogoBig();requestAnimationFrame(loop);
         if (ev === 'swing_air') { this.last = { kind: 'swing', t: t, side: shooter, gun: null }; return null; }
         if (ev === 'shot') {
           this.last = { kind: 'shot', t: t, side: shooter, gun: gun };
-          if (!o || !gun || !this.guns) return null;   /* never late, never silent: the old shot plays until the real one is in */
-          if (gun === 'mg' && !this.ready()) return null;
-          return this.fire(o, gun, shooter) ? 'done' : null;
+          if (!o || !gun || !this.guns) return null;   /* no gun recordings at all: the bank's shot is the shot */
+          if (gun === 'mg' && !this.ready()) { if (this.err) return null; this.waited = (this.waited | 0) + 1; return 'done'; }   /* __NO_OLD_FIGHT_SOUND__ (SOUND SWEEP ONE 12/13, ask row 1138; records/BOHEMIA_SOUND_SWEEP_ONE_EVERY_SOUND_12_13_26.md s.2): not in yet, so nothing (handled: the shell plays no old synth for it); the old one only if this bank failed to load */
+          if (this.fire(o, gun, shooter)) return 'done';
+          var gf = this.guns.file('shot', gun, shooter === 'them' ? 'theirs' : 'yours', 'a');
+          if (this.guns.failed && this.guns.failed[gf]) return null;   /* its recording failed to load: the bank's shot */
+          this.waited = (this.waited | 0) + 1; return 'done';   /* __NO_OLD_FIGHT_SOUND__: decoding, so nothing this once */
         }
         /* THE DRONE AND THE ROCKET (SOUNDS THREE 11/27, rule 490; ARMORY 3 owed them): the fight names them; side is who sent
            it. The whine is always near (it is coming for someone); the blast is over there when his side sent it, among his
@@ -23210,7 +23213,9 @@ drawLogoBig();requestAnimationFrame(loop);
         }
         if (ev === 'mag_home') { var rg = gunOf(m.gun); return (o && rg && this.reload(o, rg)) ? 'done' : null; }
         var ranged = !!m.gun || recent;
-        if (!o || !this.ready() || !ranged) return null;   /* a blade, a pipe, a fist: never touched */
+        if (!o || !ranged) return null;   /* a blade, a pipe, a fist: never touched */
+        if (!this.ready()) { if (!this.loading && !this.err) this.load();   /* __NO_OLD_FIGHT_SOUND__: a landing it owns waits silent; his 'that was you' plays on top as always */
+          if (this.err || !/^(hit|vital|miss|kill|went_down)$/.test(ev)) return null; this.waited = (this.waited | 0) + 1; return 'done'; }
         var g = gun || 'rifle';
         if (ev === 'hit') { this.land(o, 'them', g, m, !!m.head); return 'done'; }
         if (ev === 'vital') { this.land(o, 'them', g, m, true); return 'done'; }
@@ -23432,7 +23437,7 @@ drawLogoBig();requestAnimationFrame(loop);
         /* 12/7: a beast killed cries its own family's death, from the bank (it needs nothing of this player's own sprite) */
         var C = root.CRIES, E = m.beast && C && C.take ? C.take(m.beast, 'death') : null;
         if (E && this.voice('cry_' + E.fam + '_death', o, true, E, m.pan)) { if (m.head && this.ready()) this.voice('skull', o, true); return 'done'; }
-        if (!this.ready()) { if (!this.loading) this.load(); return null; }   /* never silent: the old fall plays until this is in */
+        if (!this.ready()) { if (!this.loading && !this.err) this.load(); if (this.err) return null; this.waited = (this.waited | 0) + 1; this.log.push({ waited: name, t: nowMs() }); return 'done'; }   /* __NO_OLD_FIGHT_SOUND__ (SOUND SWEEP ONE 12/13, ask row 1138; records/BOHEMIA_SOUND_SWEEP_ONE_EVERY_SOUND_12_13_26.md s.2): not in yet, so nothing (handled: the shell plays no old synth for it); the old one only if this bank failed to load */
         var far = !/_yours$/.test(name);
         if (!this.voice(name, o, far, null, m.pan)) return null;
         if (m.head) this.voice('skull', o, far, null, m.pan);
@@ -23666,7 +23671,9 @@ drawLogoBig();requestAnimationFrame(loop);
         if (m.ev === 'shot') { this.lastShot = nowMs(); return null; }
         var names = voicesOf(m, nowMs() - this.lastShot < NUM.WITHIN); if (!names) return null;
         var o = this.ctx(); if (!o) return null;
-        if (!this.ready()) { if (!this.loading) this.load(); return null; }   /* never silent where it was not: the old sound until this is in */
+        if (!this.ready()) { if (!this.loading && !this.err) this.load();
+          var mine = m.ev !== 'hurt' && (m.melee || !(m.ev === 'hit' || m.ev === 'vital'));   /* what it would have claimed: never his 'that was you', never a round's landing */
+          if (this.err || !mine) return null; this.waited = (this.waited | 0) + 1; return 'done'; }   /* __NO_OLD_FIGHT_SOUND__ (SOUND SWEEP ONE 12/13, ask row 1138; records/BOHEMIA_SOUND_SWEEP_ONE_EVERY_SOUND_12_13_26.md s.2): not in yet, so nothing (handled: the shell plays no old synth for it); the old one only if this bank failed to load */
         if (typeof names[0] === 'string' && /^beast_/.test(names[0]) && !this.idx.voices[names[0]]) names = [m.ev === 'hurt' ? 'hurt_body' : blowOf(m)];   /* a sprite from before the beasts: the blow it had */
         var any = false, claim = false, t = nowMs(), self = this, blows = [], cryAt = null;
         this.cried = this.cried || {};
@@ -24030,7 +24037,7 @@ drawLogoBig();requestAnimationFrame(loop);
  'use strict';
  if(window.SONGBOOK) return;
  if(typeof MUS==='undefined' || typeof KILLMUS==='undefined') return;
- var BOOK=/*BOOK*/{"made":"10/26","more":"11/27","rule":[207,221,488,587],"probe":"vote/songs/probe.mp3?v=17c599b6","songs":{"THE VAULT":{"dir":"vote/songs/three_levels/the_vault/","steps":512,"gain_db":0.0,"hit":true,"v":"ee17e16c","b24":true},"GHOST IN THE GRID":{"dir":"vote/songs/three_levels/ghost_in_the_grid/","steps":512,"gain_db":0.0,"hit":true,"v":"dfb6deca"},"SLOW BLEED":{"dir":"vote/songs/three_levels/slow_bleed/","steps":512,"gain_db":6.02,"hit":true,"v":"d2f7ae5a","b24":true},"SATELLITE PRAYER":{"dir":"vote/songs/three_levels/satellite_prayer/","steps":512,"gain_db":0.0,"hit":true,"v":"e0cb8025","b24":true},"SLOW CREEP":{"dir":"vote/songs/three_levels/slow_creep/","steps":512,"gain_db":6.02,"hit":true,"v":"3ddb84f3","b24":true},"THE PIT BOSS IS GONE":{"dir":"vote/songs/three_levels/the_pit_boss_is_gone/","steps":512,"gain_db":0.0,"hit":true,"v":"71f360d8","b24":true},"THE ORGAN IN THE DROWNED CHAPEL":{"dir":"vote/songs/three_levels/the_organ_in_the_drowned_chapel/","steps":512,"gain_db":0.0,"hit":true,"v":"67757028","b24":true},"CAMPFIRE CONFESSION":{"dir":"vote/songs/three_levels/campfire_confession/","steps":512,"gain_db":0.0,"hit":true,"v":"aa065698","b24":true},"REPO MAN":{"dir":"vote/songs/three_levels/repo_man/","steps":512,"gain_db":0.0,"hit":true,"v":"5fa24203","b24":true},"THE CHURCH CLOCK STRIKES TWELVE":{"dir":"vote/songs/new_four/the_church_clock_strikes_twelve/","steps":512,"gain_db":0.0,"hit":true,"v":"8b55974a","row":{"root":36,"scale":[0,2,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE SODA MACHINE STILL TAKES COINS":{"dir":"vote/songs/new_four/the_soda_machine_still_takes_coins/","steps":512,"gain_db":0.0,"hit":true,"v":"0b6fdb32","row":{"root":38,"scale":[0,1,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE HELICOPTER THAT NEVER LANDS":{"dir":"vote/songs/new_four/the_helicopter_that_never_lands/","steps":512,"gain_db":0.0,"hit":true,"v":"07355c25","b24":true,"row":{"root":43,"scale":[0,2,3,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE PAWN COUNTER AT FOUR IN THE MORNING":{"dir":"vote/songs/new_four/the_pawn_counter_at_four_in_the_morning/","steps":512,"gain_db":0.0,"hit":true,"v":"65806639","b24":true,"row":{"root":34,"scale":[0,2,3,5,7,8,11],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE WEDDING CHAPEL TAKES ONE MORE BOOKING":{"dir":"vote/songs/more_songs/the_wedding_chapel_takes_one_more_booking/","steps":512,"gain_db":0.0,"hit":true,"v":"fa99ee72","b24":true,"row":{"root":41,"scale":[0,2,3,5,7,8,11],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE LOUNGE SINGER STILL TAKES REQUESTS":{"dir":"vote/songs/more_songs/the_lounge_singer_still_takes_requests/","steps":512,"gain_db":0.0,"hit":true,"v":"acfd368c","row":{"root":44,"scale":[0,2,3,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"ONE SIGN IN THE BONEYARD STILL BUZZES":{"dir":"vote/songs/more_songs/one_sign_in_the_boneyard_still_buzzes/","steps":512,"gain_db":0.0,"hit":true,"v":"4fc01cac","row":{"root":38,"scale":[0,3,5,7,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"LAKE MEAD GIVES BACK WHAT IT TOOK":{"dir":"vote/songs/more_songs/lake_mead_gives_back_what_it_took/","steps":512,"gain_db":0.0,"hit":true,"v":"559ba4ef","row":{"root":43,"scale":[0,2,3,7,8],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE MONORAIL RUNS WITH NOBODY ON IT":{"dir":"vote/songs/more_songs/the_monorail_runs_with_nobody_on_it/","steps":512,"gain_db":0.0,"hit":true,"v":"c10e5fc0","b24":true,"row":{"root":40,"scale":[0,1,4,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE MOTEL SIGN SAYS VACANCY":{"dir":"vote/songs/more_songs/the_motel_sign_says_vacancy/","steps":512,"gain_db":0.0,"hit":true,"v":"bccda997","b24":true,"row":{"root":36,"scale":[0,2,3,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE WATER TOWER READS OUT NUMBERS":{"dir":"vote/songs/more_songs/the_water_tower_reads_out_numbers/","steps":512,"gain_db":0.0,"hit":true,"v":"77f5951a","b24":true,"row":{"root":45,"scale":[0,1,5,7,8],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE BUFFET STILL LAYS OUT THE TRAYS":{"dir":"vote/songs/more_songs/the_buffet_still_lays_out_the_trays/","steps":512,"gain_db":0.0,"hit":true,"v":"a4e4ded6","row":{"root":35,"scale":[0,2,3,5,7,8,11],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE HOSPITAL KEEPS ONE LIGHT ON":{"dir":"vote/songs/more_songs/the_hospital_keeps_one_light_on/","steps":512,"gain_db":0.0,"hit":true,"v":"f0896302","b24":true,"row":{"root":34,"scale":[0,2,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE POOL ON THE STRIP HAS GONE GREEN":{"dir":"vote/songs/more_songs/the_pool_on_the_strip_has_gone_green/","steps":512,"gain_db":0.0,"hit":true,"v":"f5cb360e","b24":true,"row":{"root":39,"scale":[0,2,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE NIGHT SHIFT AT THE DAM":{"dir":"vote/songs/more_songs/the_night_shift_at_the_dam/","steps":512,"gain_db":0.0,"hit":true,"v":"3aeef63c","b24":true,"row":{"root":31,"scale":[0,2,3,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE BINGO HALL CALLS ONE MORE NUMBER":{"dir":"vote/songs/more_songs/the_bingo_hall_calls_one_more_number/","steps":512,"gain_db":0.0,"hit":true,"v":"65601fc9","b24":true,"row":{"root":32,"scale":[0,2,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE LAST CAB ON THE STRIP":{"dir":"vote/songs/more_songs/the_last_cab_on_the_strip/","steps":512,"gain_db":0.0,"hit":true,"v":"8fc86f55","row":{"root":37,"scale":[0,1,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"TOURNIQUET":{"dir":"vote/songs/one_fight_song/take_c/","steps":512,"gain_db":0.0,"hit":true,"v":"9b85ad6d","fight":true,"take":"C","b24":true,"row":{"root":41,"scale":[0,1,5,6,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true,"fight":true}}},"fight":"TOURNIQUET","fight_fallback":"SLOW BLEED"}/*/BOOK*/;
+ var BOOK=/*BOOK*/{"made":"10/26","more":"11/27","rule":[207,221,488,587],"probe":"vote/songs/probe.mp3?v=17c599b6","songs":{"THE VAULT":{"dir":"vote/songs/three_levels/the_vault/","steps":512,"gain_db":0.0,"hit":true,"v":"ee17e16c","b24":true},"GHOST IN THE GRID":{"dir":"vote/songs/three_levels/ghost_in_the_grid/","steps":512,"gain_db":0.0,"hit":true,"v":"dfb6deca"},"SLOW BLEED":{"dir":"vote/songs/three_levels/slow_bleed/","steps":512,"gain_db":6.02,"hit":true,"v":"d2f7ae5a","b24":true},"SATELLITE PRAYER":{"dir":"vote/songs/three_levels/satellite_prayer/","steps":512,"gain_db":0.0,"hit":true,"v":"e0cb8025","b24":true},"SLOW CREEP":{"dir":"vote/songs/three_levels/slow_creep/","steps":512,"gain_db":6.02,"hit":true,"v":"3ddb84f3","b24":true},"THE PIT BOSS IS GONE":{"dir":"vote/songs/three_levels/the_pit_boss_is_gone/","steps":512,"gain_db":0.0,"hit":true,"v":"71f360d8","b24":true},"THE ORGAN IN THE DROWNED CHAPEL":{"dir":"vote/songs/three_levels/the_organ_in_the_drowned_chapel/","steps":512,"gain_db":0.0,"hit":true,"v":"67757028","b24":true},"CAMPFIRE CONFESSION":{"dir":"vote/songs/three_levels/campfire_confession/","steps":512,"gain_db":0.0,"hit":true,"v":"aa065698","b24":true},"REPO MAN":{"dir":"vote/songs/three_levels/repo_man/","steps":512,"gain_db":0.0,"hit":true,"v":"5fa24203","b24":true},"THE CHURCH CLOCK STRIKES TWELVE":{"dir":"vote/songs/new_four/the_church_clock_strikes_twelve/","steps":512,"gain_db":6.1,"hit":true,"v":"8b55974a","row":{"root":36,"scale":[0,2,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE SODA MACHINE STILL TAKES COINS":{"dir":"vote/songs/new_four/the_soda_machine_still_takes_coins/","steps":512,"gain_db":7.9,"hit":true,"v":"0b6fdb32","row":{"root":38,"scale":[0,1,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE HELICOPTER THAT NEVER LANDS":{"dir":"vote/songs/new_four/the_helicopter_that_never_lands/","steps":512,"gain_db":3.8,"hit":true,"v":"07355c25","b24":true,"row":{"root":43,"scale":[0,2,3,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE PAWN COUNTER AT FOUR IN THE MORNING":{"dir":"vote/songs/new_four/the_pawn_counter_at_four_in_the_morning/","steps":512,"gain_db":5.7,"hit":true,"v":"65806639","b24":true,"row":{"root":34,"scale":[0,2,3,5,7,8,11],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE WEDDING CHAPEL TAKES ONE MORE BOOKING":{"dir":"vote/songs/more_songs/the_wedding_chapel_takes_one_more_booking/","steps":512,"gain_db":7.7,"hit":true,"v":"fa99ee72","b24":true,"row":{"root":41,"scale":[0,2,3,5,7,8,11],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE LOUNGE SINGER STILL TAKES REQUESTS":{"dir":"vote/songs/more_songs/the_lounge_singer_still_takes_requests/","steps":512,"gain_db":6.8,"hit":true,"v":"acfd368c","row":{"root":44,"scale":[0,2,3,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"ONE SIGN IN THE BONEYARD STILL BUZZES":{"dir":"vote/songs/more_songs/one_sign_in_the_boneyard_still_buzzes/","steps":512,"gain_db":6.6,"hit":true,"v":"4fc01cac","row":{"root":38,"scale":[0,3,5,7,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"LAKE MEAD GIVES BACK WHAT IT TOOK":{"dir":"vote/songs/more_songs/lake_mead_gives_back_what_it_took/","steps":512,"gain_db":7.2,"hit":true,"v":"559ba4ef","row":{"root":43,"scale":[0,2,3,7,8],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE MONORAIL RUNS WITH NOBODY ON IT":{"dir":"vote/songs/more_songs/the_monorail_runs_with_nobody_on_it/","steps":512,"gain_db":5.9,"hit":true,"v":"c10e5fc0","b24":true,"row":{"root":40,"scale":[0,1,4,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE MOTEL SIGN SAYS VACANCY":{"dir":"vote/songs/more_songs/the_motel_sign_says_vacancy/","steps":512,"gain_db":7.2,"hit":true,"v":"bccda997","b24":true,"row":{"root":36,"scale":[0,2,3,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE WATER TOWER READS OUT NUMBERS":{"dir":"vote/songs/more_songs/the_water_tower_reads_out_numbers/","steps":512,"gain_db":5.9,"hit":true,"v":"77f5951a","b24":true,"row":{"root":45,"scale":[0,1,5,7,8],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE BUFFET STILL LAYS OUT THE TRAYS":{"dir":"vote/songs/more_songs/the_buffet_still_lays_out_the_trays/","steps":512,"gain_db":5.6,"hit":true,"v":"a4e4ded6","row":{"root":35,"scale":[0,2,3,5,7,8,11],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE HOSPITAL KEEPS ONE LIGHT ON":{"dir":"vote/songs/more_songs/the_hospital_keeps_one_light_on/","steps":512,"gain_db":6.0,"hit":true,"v":"f0896302","b24":true,"row":{"root":34,"scale":[0,2,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE POOL ON THE STRIP HAS GONE GREEN":{"dir":"vote/songs/more_songs/the_pool_on_the_strip_has_gone_green/","steps":512,"gain_db":5.4,"hit":true,"v":"f5cb360e","b24":true,"row":{"root":39,"scale":[0,2,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE NIGHT SHIFT AT THE DAM":{"dir":"vote/songs/more_songs/the_night_shift_at_the_dam/","steps":512,"gain_db":6.4,"hit":true,"v":"3aeef63c","b24":true,"row":{"root":31,"scale":[0,2,3,5,7,9,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE BINGO HALL CALLS ONE MORE NUMBER":{"dir":"vote/songs/more_songs/the_bingo_hall_calls_one_more_number/","steps":512,"gain_db":6.4,"hit":true,"v":"65601fc9","b24":true,"row":{"root":32,"scale":[0,2,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"THE LAST CAB ON THE STRIP":{"dir":"vote/songs/more_songs/the_last_cab_on_the_strip/","steps":512,"gain_db":7.0,"hit":true,"v":"8fc86f55","row":{"root":37,"scale":[0,1,3,5,7,8,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true}},"TOURNIQUET":{"dir":"vote/songs/one_fight_song/take_c/","steps":512,"gain_db":0.0,"hit":true,"v":"9b85ad6d","fight":true,"take":"C","b24":true,"row":{"root":41,"scale":[0,1,5,6,10],"wave":"sine","kick":[],"bass":[],"hat":[],"inst":{"b":"osc","l":"pad"},"mel":"longs","swing":0,"klay":"drive","rendered":true,"fight":true}}},"fight":"TOURNIQUET","fight_fallback":"SLOW BLEED"}/*/BOOK*/;
  var SD=0.125, OFF=0.05, TOL=0.004;
  var R=window.SONGBOOK={ book:BOOK, sets:{}, src:null, ring:[], buses:{}, delay:null, queued:null, warm:[], switches:[], hits:0,
    fallback:0, steps:0, resync:0, errs:[], decoded:0, dropped:0, rate:null };
@@ -24296,6 +24303,11 @@ drawLogoBig();requestAnimationFrame(loop);
    if(c && !c.stop && c.n!==n){ end(c, t, 0.3); R.src=null; }
    if(!S.ld.level_1 && !S.ld.level_2) plan();
    if(S.b.row) return;                              /* a new song has no engine notes: it waits for its recording */
+   /* __NO_LIVE_SONG_WHILE_IT_COMES__ (SOUND SWEEP ONE 12/13, ask row 1138; records/BOHEMIA_SOUND_SWEEP_ONE_EVERY_SOUND_12_13_26.md s.2):
+      MEASURED on the demo, a new game's song played 20 steps (2.5 s) from his live engine and then swapped to its recording mid-phrase.
+      A song whose recording is on its way waits for it, silent, and comes in faded on its step; his engine plays live only a song
+      with no recording asked for (nothing fetched before first play) or one whose recording failed (its load is let go on an error). */
+   if(S.ld.level_1 || S.ld.level_2 || S.ld.level_3){ R.waited=(R.waited||0)+1; return; }
    R.fallback++; return PS.apply(MUS, arguments);   /* his song, live, until its recording is in */
   }
   var at=OFF+(R.delay||0)+k*SD;
@@ -24315,7 +24327,7 @@ drawLogoBig();requestAnimationFrame(loop);
   }
   /* a new song, or the first sound of one: from the engine's fallback the swap waits for the beat */
   if(c && !c.stop && c.n!==n) end(c, t, 0.3);
-  else if(!c && R.steps>1 && k%4!==0 && !S.b.row && R.fallback) { R.fallback++; return PS.apply(MUS, arguments); }
+  else if(!c && R.steps>1 && k%4!==0 && !S.b.row && R.fallback) { R.waited=(R.waited||0)+1; return; }   /* __NO_LIVE_SONG_WHILE_IT_COMES__ (12/13): the recording waits for the beat in silence, never on his engine */
   begin(S, lv, k, t, c ? 0.01 : 0.02);
   note({ song:n, lv:lv, want:want, k:k, step:MUS.step, t:+t.toFixed(3), why:c?'song':'start' });
  };
@@ -24342,7 +24354,7 @@ drawLogoBig();requestAnimationFrame(loop);
  MUS.stop=function(){ try{ R.stopAll(0.06); }catch(e){} return STOP0.apply(this, arguments); };
  R.state=function(){ var c=R.src; return { song:c?c.n:null, level:c?c.lv:0, want:R.want||0, playing:!!(c && !c.stop), fighting:fighting(),
    side:KILLMUS.side?KILLMUS.side():null, delay:R.delay, rate:R.rate, decoded:R.decoded, held:Object.keys(R.sets).map(function(m){ return m+':'+Object.keys(R.sets[m].buf).join(','); }),
-   queued:R.queued?R.queued.name:null, hits:R.hits, fallback:R.fallback, resync:R.resync, errs:R.errs.slice(-5),
+   queued:R.queued?R.queued.name:null, hits:R.hits, fallback:R.fallback, waited:R.waited||0, resync:R.resync, errs:R.errs.slice(-5),
    fight:fightName(), fightOn:!!R.fightOn, fightIn:R.fightIn, fightOut:R.fightOut, fightFailed:R.fightFailed||0 }; };
  /* THE BEAT ON THE GRID, read off the decoded recording itself: its loudness in 2.5 ms frames, folded on the eighth note
     (0.25 s) from where the player puts step 0 (0.05 s + the decoder's delay) and averaged, then the steepest rise of that
@@ -26116,7 +26128,7 @@ try { if (window.BOH_EVERY_SONG_IN_TURN) BOH_EVERY_SONG_IN_TURN.install(window);
        for after any line ends, how often the top window looks for a frame he has left */
     CAP_LEAD: 12, CAP_BG: 7, QUIET_MS: 400, SWEEP_MS: 100,
     /* THE VOICES BY FAMILY (SOUNDS SIX 12/6): the families kept decoded at once (each 0.8 to 1.9 MB at 22.05 kHz), the rest let go */
-    FAMS_HELD: 8
+    FAMS_HELD: 8, LATE_MS: 900
   };
   var BREATH = '#breaths';   /* the breaths' own piece of the first sheet */
   var USE = 0;               /* the order families were last used in (a count, never the clock: two in one millisecond keep their order) */
@@ -26412,9 +26424,29 @@ try { if (window.BOH_EVERY_SONG_IN_TURN) BOH_EVERY_SONG_IN_TURN.install(window);
         var m = (mood === undefined) ? (BV && BV.moodOf ? BV.moodOf(raw) : { arousal: 0, valence: 0 }) : (mood || { arousal: 0, valence: 0 });
         var a = clamp(m.arousal || 0, -1, 1), val = clamp(m.valence || 0, -1, 1);
         var MO = this.moreOf(), pf = pickFamily(idx, v, o.sex !== undefined ? o.sex : sexOf(v.seed, o.src), !!MO);
-        /* THE VOICES BY FAMILY: his family's piece, or (while it decodes) the nearest one in by pitch */
+        /* THE VOICES BY FAMILY: his family's piece. __HIS_OWN_VOICE_OR_NONE__ (SOUND SWEEP ONE 12/13, ask row 1138, his standing screen
+           law 15 read for sound; records/BOHEMIA_SOUND_SWEEP_ONE_EVERY_SOUND_12_13_26.md): MEASURED, a man whose family was not decoded
+           yet (every family past the first, and every family let go past FAMS_HELD) said his line in the NEAREST family's voice and his
+           next line in his own: one person, two voices, every time a family came back. ONE ID, ONE WHOLE PERSON: now a line whose
+           voice is not in yet waits for it (below), never another family's. */
         var FB = this.famNow(pf.fam.id, AC);
-        if (!FB) { var nb = this.nearestIn(pf.fam); if (!nb) return null; pf = { fam: nb.fam, more: nb.more, waiting: pf.waiting || pf.fam.id }; FB = this.famNow(nb.fam.id, AC); if (!FB) return null; }
+        if (!FB) {
+          /* HIS OWN VOICE, A MOMENT LATE: his family is decoding (famNow began it; one family is a piece of the sheet, a fraction of a
+             second), so the line is said in it the moment it is in, if that is within NUM.LATE_MS; later than that, or from a frame he
+             has left, it is let go (silent). The handle answers now and becomes the real one when it speaks. */
+          this.waited = (this.waited | 0) + 1; this.log.push({ waited: pf.fam.id, t: Date.now() }); if (this.log.length > 300) this.log.shift();
+          var home = this.owner || this, lp = home.famLoad && home.famLoad[pf.fam.id], args = [].slice.call(arguments), asked = Date.now(), self = this;
+          if (!lp || o.late) return null;
+          var hl = { recorded: true, late: true, family: pf.fam.id, seconds: 0, stop: function () { hl.cancelled = true; if (hl.real && hl.real.stop) { try { hl.real.stop(); } catch (_e) {} } } };
+          lp.then(function () {
+            if (hl.cancelled || Date.now() - asked > NUM.LATE_MS) { self.lateDropped = (self.lateDropped | 0) + 1; return; }
+            try { var FL = root.BOH_VOICE_RECORDED && root.BOH_VOICE_RECORDED.floor; if (o.src && FL && FL.frameGone && FL.frameGone(o.src)) return; } catch (_e) {}
+            args[4] = null; args[6] = Object.assign({}, o, { late: true });
+            var r = self.say.apply(self, args);
+            if (r) { hl.real = r; ['start', 'seconds', 'tail', 'family', 'recorded', 'blips'].forEach(function (k) { if (r[k] !== undefined) hl[k] = r[k]; }); self.lateSaid = (self.lateSaid | 0) + 1; }
+          }, function () {});
+          return hl;
+        }
         var fam = pf.fam, clips = pf.more ? idx.more.clips[fam.id] : idx.clips[fam.id];
         buf = FB.buf;
         var shiftNow = FB.sh, BRS = this.famNow(BREATH, AC);
@@ -26573,23 +26605,28 @@ try { if (window.BOH_EVERY_SONG_IN_TURN) BOH_EVERY_SONG_IN_TURN.install(window);
     dir: 'voice_heard/', lead: true,
     clock: function () { try { return { playing: MUS.playing, nextT: MUS.nextT, step: MUS.step }; } catch (_e) { return null; } }
   });
-  /* the recorded voice when its bank is in; until then the voice he passed on 8/11, exactly as it was, never silence.
+  /* the recorded voice when its bank is in. __HIS_OWN_VOICE_OR_NONE__ (SOUND SWEEP ONE 12/13, ask row 1138; his standing screen law
+     15 read for sound, records/BOHEMIA_SOUND_SWEEP_ONE_EVERY_SOUND_12_13_26.md): MEASURED on the demo at phone size, the first 109
+     syllables he heard after NEW GAME were the 8/11 voice (superseded 10/24 by this bank), and 38 s later the same people spoke in
+     the recorded one: the switch, every new game. Until the bank is in, a line is silent (the words still show, from the mouth) and
+     the bank is asked for; never the old voice.
      src: the frame whose person said it (the message's source); a frame he has already left says nothing, and a line from
      a frame he leaves while it talks fades out the moment it hides (the floor's look) */
   window.squiggleSay = function (text, v, AC, dest, when, mood, src) {
     var F = BOH_VOICE_RECORDED.floor;
     try { if (src && F.frameGone(src)) return null; } catch (_e) {}
-    try { if (S.ready()) { var h = S.say(text, v, AC, dest, when, mood, { src: src || window }); if (h) return h; } else if (!S.loading && AC && !(window.bohemiaFirstPlayHeld && bohemiaFirstPlayHeld())) S.load(AC); } catch (_e) {}   /* __FIRST_PLAY_IS_LIGHT__ (PLUMBER 6): the bank (2 MB) never loads before first play; his 8/11 voice says it till then, as on a slow line */
-    var o = BOH_VOICE.say(text, v, AC, dest, when, mood);
-    try { F.claim(o, AC, { src: src || window, lead: true }); } catch (_e) {}
-    return o;
+    try { if (S.ready()) return S.say(text, v, AC, dest, when, mood, { src: src || window }) || null;
+          if (!S.loading && AC && !(window.bohemiaFirstPlayHeld && bohemiaFirstPlayHeld())) S.load(AC); } catch (_e) {}   /* __FIRST_PLAY_IS_LIGHT__ (PLUMBER 6): the bank never loads before first play */
+    S.silent = (S.silent | 0) + 1;   /* __HIS_OWN_VOICE_OR_NONE__: not in yet, so nothing; never the 8/11 voice */
+    return null;
   };
-  /* the bank (737 KB) loads 4 s after the music first runs: the door and its first seconds are long past */
+  /* the bank (737 KB) loads the moment first play comes (the town or the map is his screen): the door and its first seconds are long
+     past, and the first town's people speak in their own voices (__HIS_OWN_VOICE_OR_NONE__; it waited 4 s more before, 12/13) */
   var since = 0, iv = setInterval(function () {
     try {
       if (S.ready() || S.loading) { clearInterval(iv); return; }
       if (typeof MUS !== 'undefined' && MUS.AC && MUS.AC.state === 'running' && !(window.bohemiaFirstPlayHeld && bohemiaFirstPlayHeld())) { since = since || Date.now();   /* __FIRST_PLAY_IS_LIGHT__: 'the music first runs' counts from first play (the title's own tap runs it now) */
-        if (Date.now() - since > 4000) { S.load(MUS.AC); clearInterval(iv); } }
+        S.load(MUS.AC); clearInterval(iv); }
     } catch (_e) {}
   }, 1000);
 })();
@@ -26968,16 +27005,22 @@ try { if (window.BOH_EVERY_SONG_IN_TURN) BOH_EVERY_SONG_IN_TURN.install(window);
     cloth_on:   ['cloth_more']
   };      /* moment -> extra event ids that also feed it */
   window.__sfxSiblings=SIBLINGS;
+  /* __NO_SAND_IN_THE_POOL__ (SOUND SWEEP ONE 12/13, ask row 1138; the second votes, NO SAND 32e, 9/23: 'the noise RECIPE is dead...
+     every sound in the module that leans on the shared noise band is suspect until re-heard'). Measured by rendering every live take
+     as it is and with its two noise layers off (tools/bohemia_sound_sweep_one_sand.js, records/sound_sweep_one_12_13/sand.json): one
+     take is the recipe itself, 89% of its energy noise (the next worst 13%), approved 8/28 before the ruling. Out of every pool. */
+  var SAND={'hurt_more.4':0.89};
   function poolOf(ev){
     var pool=[], set=APPROVED[ev]||[], i;
-    for(i=0;i<set.length;i++) pool.push([ev,set[i]]);
+    for(i=0;i<set.length;i++) if(!SAND[ev+'.'+set[i]]) pool.push([ev,set[i]]);
     var sib=SIBLINGS[ev]||[];
     for(var s=0;s<sib.length;s++){
       var t=APPROVED[sib[s]]||[];
-      for(i=0;i<t.length;i++) pool.push([sib[s],t[i]]);
+      for(i=0;i<t.length;i++) if(!SAND[sib[s]+'.'+t[i]]) pool.push([sib[s],t[i]]);
     }
     return pool;
   }
+  window.__sfxSand=SAND;
   window.__sfxPool=function(ev){ return poolOf(ev).map(function(x){return x[0]+'.'+x[1];}); };
   function pick(ev){
     var pool=poolOf(ev); if(!pool.length)return null;   /* unjudged = silent */
@@ -28209,16 +28252,26 @@ try { if (window.BOH_EVERY_SONG_IN_TURN) BOH_EVERY_SONG_IN_TURN.install(window);
      party's footsteps on the map are SOUNDS' recordings (engine/bohemia_travel_steps.js, slices/vote/travel_steps/,
      two CC0 walks per surface, eight cuts each, on the same cadence and level as TRAVELBED), in place of the engine's
      modelled step. The file is fetched once the door is behind him (it is not needed before the first journey);
-     until it is in, or if it failed, TRAVELBED plays as it did, so a journey is never silent. */
+     until it is in, or if it failed, TRAVELBED plays as it did, so a journey is never silent.
+     __NO_OLD_STEPS__ (SOUND SWEEP ONE 12/13, ask row 1138; his standing screen law 15 read for sound): a journey begun while the
+     recording was on its way walked on the modelled TRAVELBED and switched to the recorded shoes mid-road. Now, once the recording is
+     asked for (BEGIN), a journey waits silent for it (the two surfaces are fetched with the script, so it is in long before the first
+     road); TRAVELBED walks only if the recording could not be had (the script failed). */
   window.__travelBedEnsure = function (bus, AC, surface) {
     window.__travelBedEnsureCount++;
     var st = window.__STEPS || (window.BOH_TRAVEL_STEPS && (window.__STEPS = BOH_TRAVEL_STEPS.make({ dir: 'vote/travel_steps/' })));
     if (st) { TRAVELBED.stopBed(); return st.ensure(bus, AC, surface); }
+    if (window.__stepsAsked && !window.__stepsFailed) { TRAVELBED.stopBed(); window.__stepsWaited = (window.__stepsWaited | 0) + 1; return; }   /* __NO_OLD_STEPS__: on its way: silent */
     return TRAVELBED.ensure(bus, AC, surface);
   };
   window.__stepsFetch = function () {
     if (window.BOH_TRAVEL_STEPS || window.__stepsAsked) return; window.__stepsAsked = true;
-    try { var s = document.createElement('script'); s.src = '../engine/bohemia_travel_steps.js'; s.async = true; document.head.appendChild(s); } catch (_e) {}
+    try { var s = document.createElement('script'); s.src = '../engine/bohemia_travel_steps.js'; s.async = true;
+      s.onerror = function () { window.__stepsFailed = true; };
+      /* __NO_OLD_STEPS__: both surfaces' recordings asked for the moment the script is in, so the first road already has its shoes */
+      s.onload = function () { try { var st = window.__STEPS || (window.__STEPS = BOH_TRAVEL_STEPS.make({ dir: 'vote/travel_steps/' }));
+        if (typeof MUS !== 'undefined' && MUS.AC && st.load) { st.load(MUS.AC, 'dirt').catch(function () {}); st.load(MUS.AC, 'asphalt').catch(function () {}); } } catch (_e) {} };
+      document.head.appendChild(s); } catch (_e) { window.__stepsFailed = true; }
   };
 
   window.__pulseStart    = function () { PULSE.start(); };

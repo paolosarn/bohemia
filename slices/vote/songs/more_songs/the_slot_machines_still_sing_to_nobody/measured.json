@@ -30,7 +30,7 @@
  ],
  "kit_name": "a swallow for the kick, a drink going down at the bar for the snare, a spoon in a bowl at the buffet for the hat",
  "swing": 0,
- "play_gain_db": 0,
+ "play_gain_db": 5.6,
  "mp3_kbps": 64,
  "gap": {
   "target_over_level_1_db": {
@@ -291,5 +291,6 @@
   "tune_k_db": -29.78,
   "bass_k_db": -22.84,
   "pad_k_db": -27.86
- }
+ },
+ "play_gain_why": "SOUND SWEEP ONE 12/13 (ask row 1138, FIX 1): level 1 measured -32.6 LUFS; played at -27.0, his nine's median (tools/bohemia_sound_sweep_one_song_levels.py)"
 }

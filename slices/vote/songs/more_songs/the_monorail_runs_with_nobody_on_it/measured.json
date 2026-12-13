@@ -30,7 +30,7 @@
  ],
  "kit_name": "a train for the kick, a crow on the rail for the snare, the train's rattle for the hat",
  "swing": 0,
- "play_gain_db": 0,
+ "play_gain_db": 5.9,
  "mp3_kbps": 64,
  "gap": {
   "target_over_level_1_db": {
@@ -291,5 +291,6 @@
   "tune_k_db": -27.91,
   "bass_k_db": -37.32,
   "pad_k_db": -31.07
- }
+ },
+ "play_gain_why": "SOUND SWEEP ONE 12/13 (ask row 1138, FIX 1): level 1 measured -32.9 LUFS; played at -27.0, his nine's median (tools/bohemia_sound_sweep_one_song_levels.py)"
 }

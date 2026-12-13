@@ -117,6 +117,7 @@
     if(AC.createStereoPanner){ var p = AC.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); return p; }
     var g = AC.createGain(); return g;   /* no panner on this phone: centred, never silent */
   }
+  var DUE = [], lastJobAt = -1e9, JOB_SPACING = 2 * BEAT;   /* __ONE_JOB_A_SECOND__: one job sound a second at most, town-wide */
   var PLAYING = [], MAX_AT_ONCE = 8;   /* the street's job sounds never hold more than eight voices of the phone's audio at once (rule 141(e)) */
   function playClip(k, id, when, gain, rate, pan){
     var AC = k.AC, b = BUF[id]; if(!b){ load(AC, id); return false; }   /* not in yet: this one is skipped, the next one plays */
@@ -231,17 +232,30 @@
         var next = Math.floor((now - t0) / BEAT) + 1, at = t0 + next * BEAT;
         if(at - now < AHEAD && next > st.step){ st.step = next; st.q.push({at:at, clip:next % 2 ? 'boot_a' : 'boot_b', g:.85 + R0()*.15, rate:.97 + R0()*.06}); }
       }
-      /* play what is due, on the context's clock */
+      /* what is due, on the context's clock: gathered across the whole street first, then the street's one hand chooses */
       var due = st.q.filter(function(e){ return e.at <= now + AHEAD; });
       st.q = st.q.filter(function(e){ return e.at > now + AHEAD; });
       due.forEach(function(e){
         if(e.at < now - 60) return;   /* the frame came too late for it: dropped, never played off the beat */
-        var gain = J.gain * e.g * (job === 'guard' ? 1 : trim) * levelOf(w, ctx.W), pan = panOf(w.x, ctx.W);
-        if(ONLY === 'talk') return;
-        var played = opt.dry ? true : playClip(k, e.clip, Math.max(k.AC.currentTime, k.AC.currentTime + (e.at - now) / 1000 - ONSET), gain, e.rate, pan);
-        LOG.push({t:e.at, kind:'job', job:job, clip:e.clip, look:w.look, gain:+gain.toFixed(4), pan:+pan.toFixed(2), on:w.x >= -20 && w.x <= ctx.W + 20, rate:+e.rate.toFixed(3), played:played, night:nt, beat:((e.at - t0) % BEAT + BEAT) % BEAT});
+        DUE.push({ e:e, w:w, job:job, gain:J.gain * e.g * (job === 'guard' ? 1 : trim) * levelOf(w, ctx.W), pan:panOf(w.x, ctx.W) });
       });
     });
+    /* __ONE_JOB_A_SECOND__ (SOUND SWEEP ONE 12/13, ask row 1138; records/BOHEMIA_SOUND_SWEEP_ONE_EVERY_SOUND_12_13_26.md): MEASURED on the
+       demo at phone size, every town screen, the walkers' jobs played 5.0 to 6.1 sounds a second without a break (hammer every beat,
+       the broom every beat, a crate, a pot: 600 in two minutes), under every sheet he opened. A real street is a hammer now and then.
+       THE STREET'S ONE HAND: at most one job sound every JOB_SPACING ms across the whole town, the loudest due one (the nearest man)
+       wins the slot and the rest are let go (logged, never played late); the night watchman's boots keep their beat (one man, the
+       night's only footsteps). */
+    DUE.sort(function(a, b){ return b.gain - a.gain; });
+    DUE.forEach(function(c){
+      var e = c.e, w = c.w;
+      if(ONLY === 'talk') return;
+      var spaced = c.job !== 'guard' && Math.abs(e.at - lastJobAt) < JOB_SPACING;
+      var played = spaced ? false : (opt.dry ? true : playClip(k, e.clip, Math.max(k.AC.currentTime, k.AC.currentTime + (e.at - now) / 1000 - ONSET), c.gain, e.rate, c.pan));
+      if(played && c.job !== 'guard') lastJobAt = e.at;
+      LOG.push({t:e.at, kind:'job', job:c.job, clip:e.clip, look:w.look, gain:+c.gain.toFixed(4), pan:+c.pan.toFixed(2), on:w.x >= -20 && w.x <= ctx.W + 20, rate:+e.rate.toFixed(3), played:played, spaced:spaced, night:nt, beat:((e.at - t0) % BEAT + BEAT) % BEAT});
+    });
+    DUE.length = 0;
     if(LOG.length > 3000) LOG.splice(0, LOG.length - 3000);
     /* WHO PASSES WHOM: a walker crossing another, on his lane or across the street (a word called over), or going by a man
        who stands (the crowd, or a keeper at his door: the walker says it, the keeper keeps his voice for you, b is null) */
@@ -268,7 +282,7 @@
   }
 
   window.BohemiaBusyHeard = {
-    tick:tick, jobOf:jobOf, stopEvents:stopEvents, JOBS:JOBS, BEAT:BEAT, dir:DIR,
+    tick:tick, jobOf:jobOf, stopEvents:stopEvents, JOBS:JOBS, BEAT:BEAT, dir:DIR, JOB_SPACING:JOB_SPACING,
     log:function(){ return LOG.slice(); }, clear:function(){ LOG.length = 0; },
     reset:function(){ place = null; night = null; },
     squiggle:function(){ var s = SQ; return { have:!!(s && s.ready()), borrowed:!!(s && s.borrowed), err:s ? s.err : null }; },

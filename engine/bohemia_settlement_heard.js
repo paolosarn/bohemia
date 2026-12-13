@@ -26,6 +26,10 @@
 (function(){
   'use strict';
   var DIR = 'vote/settlement_heard/';
+  /* __TAPS_AT_ONE_LEVEL__ (SOUND SWEEP ONE 12/13, ask row 1138): each recording's own correction to one level, measured off the file
+     (tools/bohemia_sound_sweep_one_trims.py): the building decides how loud the town answers, never which file it happened to be */
+  /* __TAPS_AT_ONE_LEVEL__ (tools/bohemia_sound_sweep_one_trims.py writes this line) */ var TRIM_DB = {"hall_who_wants_work":-7.9,"board_nail":1.1,"stall_can":-1.1,"barber_clippers":-0.1,"yard_drill":-1.6,"arms_counter":-1.4,"smith_saw":-5.6,"armourer_rivets":2.3,"lot_scavenge":-7.5,"build_hammer_and_saw":-0.2,"clinic_door_open":-8.5,"clinic_door_shut":0.8,"stall_buy":-0.2,"bar_round":-6.1}; /* /__TAPS_AT_ONE_LEVEL__ */
+  function trimOf(id){ var d = TRIM_DB[id]; return d ? Math.pow(10, d / 20) : 1; }
   var BED_LEVEL = 0.7;          /* -3 dB under the judge page's level: the song plays over it in the game (his sixth votes: quieter) */
   var TAPS = { hall:'hall_who_wants_work', board:'board_nail', stall:'stall_can', barber:'barber_clippers', train:'yard_drill',
                arms:'arms_counter', smith:'smith_saw', armourer:'armourer_rivets', lot:'lot_scavenge', build:'build_hammer_and_saw' };
@@ -67,7 +71,7 @@
   }
   function play(id, mul, amb, when){
     if(!ac()) return Promise.resolve(null);
-    var m = (mul == null ? 1 : mul), e = {id:id, mul:m, t:AC.currentTime, bus:amb ? 'amb' : 'fx'};
+    var m = (mul == null ? 1 : mul) * trimOf(id), e = {id:id, mul:m, t:AC.currentTime, bus:amb ? 'amb' : 'fx'};
     log.push(e);
     return load(id).then(function(b){
       var s = AC.createBufferSource(); s.buffer = b;
@@ -252,5 +256,5 @@
     sink:function(){ return (unlocked && ac()) ? { AC:AC, fx:MASTER, amb:AMBG } : null; },
     state:function(){ return { unlocked:unlocked, shown:shown, night:isNight, bed:BED.id, murmur:MURMUR.id, open:openK, vol:vol(), amb:ambVol(), all:allVol(), home:HOME.on,
       live:AC ? { fx:MASTER.gain.value, amb:AMBG.gain.value, all:OUT.gain.value, hush:HUSH ? HUSH_TO : null } : null }; },
-    dir:DIR, bedLevel:BED_LEVEL };
+    dir:DIR, bedLevel:BED_LEVEL, trim:function(){ var o = {}; for(var k in TRIM_DB) o[k] = TRIM_DB[k]; return o; } };
 })();

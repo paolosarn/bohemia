@@ -30,7 +30,7 @@
  ],
  "kit_name": "a boot on the gravel shoulder for the kick, a cough at the stop for the snare, a sip of coffee for the hat",
  "swing": 0.2,
- "play_gain_db": 0,
+ "play_gain_db": 5.9,
  "mp3_kbps": 64,
  "gap": {
   "target_over_level_1_db": {
@@ -291,5 +291,6 @@
   "tune_k_db": -23.53,
   "bass_k_db": -33.29,
   "pad_k_db": -21.05
- }
+ },
+ "play_gain_why": "SOUND SWEEP ONE 12/13 (ask row 1138, FIX 1): level 1 measured -32.9 LUFS; played at -27.0, his nine's median (tools/bohemia_sound_sweep_one_song_levels.py)"
 }

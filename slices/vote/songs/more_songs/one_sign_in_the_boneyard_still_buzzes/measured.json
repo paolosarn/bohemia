@@ -28,7 +28,7 @@
  ],
  "kit_name": "a footstep for the kick, a neon tube breaking for the snare, a crackle for the hat, half time",
  "swing": 0,
- "play_gain_db": 0,
+ "play_gain_db": 6.6,
  "mp3_kbps": 64,
  "gap": {
   "target_over_level_1_db": {
@@ -289,5 +289,6 @@
   "tune_k_db": -27.11,
   "bass_k_db": -40.52,
   "pad_k_db": -26.45
- }
+ },
+ "play_gain_why": "SOUND SWEEP ONE 12/13 (ask row 1138, FIX 1): level 1 measured -33.6 LUFS; played at -27.0, his nine's median (tools/bohemia_sound_sweep_one_song_levels.py)"
 }

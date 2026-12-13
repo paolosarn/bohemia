@@ -30,7 +30,7 @@
  ],
  "kit_name": "a boot heel for the kick, a bottle breaking for the snare, a saw stroke for the shaker, a gallop",
  "swing": 0,
- "play_gain_db": 0,
+ "play_gain_db": 7.2,
  "mp3_kbps": 64,
  "gap": {
   "target_over_level_1_db": {
@@ -291,5 +291,6 @@
   "tune_k_db": -27.59,
   "bass_k_db": -41.49,
   "pad_k_db": -34.14
- }
+ },
+ "play_gain_why": "SOUND SWEEP ONE 12/13 (ask row 1138, FIX 1): level 1 measured -34.2 LUFS; played at -27.0, his nine's median (tools/bohemia_sound_sweep_one_song_levels.py)"
 }

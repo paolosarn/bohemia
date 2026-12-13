@@ -30,7 +30,7 @@
  ],
  "kit_name": "a bass drum shell for the kick, a soda can opening for the snare, a mouse click for the hat, swung",
  "swing": 0.34,
- "play_gain_db": 0,
+ "play_gain_db": 7.9,
  "gap": {
   "target_over_level_1_db": {
    "2": 3.6,
@@ -272,5 +272,6 @@
  "kit_scale_db": -15.06,
  "tune_on_a_phone_vs_the_mix_db": -0.58,
  "beat_on_a_phone_vs_the_mix_db": -8.89,
- "beat_climbs_level_1_to_3_db": 14.07
+ "beat_climbs_level_1_to_3_db": 14.07,
+ "play_gain_why": "SOUND SWEEP ONE 12/13 (ask row 1138, FIX 1): level 1 measured -34.9 LUFS; played at -27.0, his nine's median (tools/bohemia_sound_sweep_one_song_levels.py)"
 }

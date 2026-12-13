@@ -36,23 +36,28 @@ GLUE = r"""/* ---- __THE_SQUIGGLE_RECORDED__: the glue (tools/bohemia_squiggle_p
     dir: 'voice_heard/', lead: true,
     clock: function () { try { return { playing: MUS.playing, nextT: MUS.nextT, step: MUS.step }; } catch (_e) { return null; } }
   });
-  /* the recorded voice when its bank is in; until then the voice he passed on 8/11, exactly as it was, never silence.
+  /* the recorded voice when its bank is in. __HIS_OWN_VOICE_OR_NONE__ (SOUND SWEEP ONE 12/13, ask row 1138; his standing screen law
+     15 read for sound, records/BOHEMIA_SOUND_SWEEP_ONE_EVERY_SOUND_12_13_26.md): MEASURED on the demo at phone size, the first 109
+     syllables he heard after NEW GAME were the 8/11 voice (superseded 10/24 by this bank), and 38 s later the same people spoke in
+     the recorded one: the switch, every new game. Until the bank is in, a line is silent (the words still show, from the mouth) and
+     the bank is asked for; never the old voice.
      src: the frame whose person said it (the message's source); a frame he has already left says nothing, and a line from
      a frame he leaves while it talks fades out the moment it hides (the floor's look) */
   window.squiggleSay = function (text, v, AC, dest, when, mood, src) {
     var F = BOH_VOICE_RECORDED.floor;
     try { if (src && F.frameGone(src)) return null; } catch (_e) {}
-    try { if (S.ready()) { var h = S.say(text, v, AC, dest, when, mood, { src: src || window }); if (h) return h; } else if (!S.loading && AC && !(window.bohemiaFirstPlayHeld && bohemiaFirstPlayHeld())) S.load(AC); } catch (_e) {}   /* __FIRST_PLAY_IS_LIGHT__ (PLUMBER 6): the bank (2 MB) never loads before first play; his 8/11 voice says it till then, as on a slow line */
-    var o = BOH_VOICE.say(text, v, AC, dest, when, mood);
-    try { F.claim(o, AC, { src: src || window, lead: true }); } catch (_e) {}
-    return o;
+    try { if (S.ready()) return S.say(text, v, AC, dest, when, mood, { src: src || window }) || null;
+          if (!S.loading && AC && !(window.bohemiaFirstPlayHeld && bohemiaFirstPlayHeld())) S.load(AC); } catch (_e) {}   /* __FIRST_PLAY_IS_LIGHT__ (PLUMBER 6): the bank never loads before first play */
+    S.silent = (S.silent | 0) + 1;   /* __HIS_OWN_VOICE_OR_NONE__: not in yet, so nothing; never the 8/11 voice */
+    return null;
   };
-  /* the bank (737 KB) loads 4 s after the music first runs: the door and its first seconds are long past */
+  /* the bank (737 KB) loads the moment first play comes (the town or the map is his screen): the door and its first seconds are long
+     past, and the first town's people speak in their own voices (__HIS_OWN_VOICE_OR_NONE__; it waited 4 s more before, 12/13) */
   var since = 0, iv = setInterval(function () {
     try {
       if (S.ready() || S.loading) { clearInterval(iv); return; }
       if (typeof MUS !== 'undefined' && MUS.AC && MUS.AC.state === 'running' && !(window.bohemiaFirstPlayHeld && bohemiaFirstPlayHeld())) { since = since || Date.now();   /* __FIRST_PLAY_IS_LIGHT__: 'the music first runs' counts from first play (the title's own tap runs it now) */
-        if (Date.now() - since > 4000) { S.load(MUS.AC); clearInterval(iv); } }
+        S.load(MUS.AC); clearInterval(iv); }
     } catch (_e) {}
   }, 1000);
 })();

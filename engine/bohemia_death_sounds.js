@@ -140,7 +140,7 @@
         /* 12/7: a beast killed cries its own family's death, from the bank (it needs nothing of this player's own sprite) */
         var C = root.CRIES, E = m.beast && C && C.take ? C.take(m.beast, 'death') : null;
         if (E && this.voice('cry_' + E.fam + '_death', o, true, E, m.pan)) { if (m.head && this.ready()) this.voice('skull', o, true); return 'done'; }
-        if (!this.ready()) { if (!this.loading) this.load(); return null; }   /* never silent: the old fall plays until this is in */
+        if (!this.ready()) { if (!this.loading && !this.err) this.load(); if (this.err) return null; this.waited = (this.waited | 0) + 1; this.log.push({ waited: name, t: nowMs() }); return 'done'; }   /* __NO_OLD_FIGHT_SOUND__ (SOUND SWEEP ONE 12/13, ask row 1138; records/BOHEMIA_SOUND_SWEEP_ONE_EVERY_SOUND_12_13_26.md s.2): not in yet, so nothing (handled: the shell plays no old synth for it); the old one only if this bank failed to load */
         var far = !/_yours$/.test(name);
         if (!this.voice(name, o, far, null, m.pan)) return null;
         if (m.head) this.voice('skull', o, far, null, m.pan);

@@ -171,9 +171,12 @@
         if (ev === 'swing_air') { this.last = { kind: 'swing', t: t, side: shooter, gun: null }; return null; }
         if (ev === 'shot') {
           this.last = { kind: 'shot', t: t, side: shooter, gun: gun };
-          if (!o || !gun || !this.guns) return null;   /* never late, never silent: the old shot plays until the real one is in */
-          if (gun === 'mg' && !this.ready()) return null;
-          return this.fire(o, gun, shooter) ? 'done' : null;
+          if (!o || !gun || !this.guns) return null;   /* no gun recordings at all: the bank's shot is the shot */
+          if (gun === 'mg' && !this.ready()) { if (this.err) return null; this.waited = (this.waited | 0) + 1; return 'done'; }   /* __NO_OLD_FIGHT_SOUND__ (SOUND SWEEP ONE 12/13, ask row 1138; records/BOHEMIA_SOUND_SWEEP_ONE_EVERY_SOUND_12_13_26.md s.2): not in yet, so nothing (handled: the shell plays no old synth for it); the old one only if this bank failed to load */
+          if (this.fire(o, gun, shooter)) return 'done';
+          var gf = this.guns.file('shot', gun, shooter === 'them' ? 'theirs' : 'yours', 'a');
+          if (this.guns.failed && this.guns.failed[gf]) return null;   /* its recording failed to load: the bank's shot */
+          this.waited = (this.waited | 0) + 1; return 'done';   /* __NO_OLD_FIGHT_SOUND__: decoding, so nothing this once */
         }
         /* THE DRONE AND THE ROCKET (SOUNDS THREE 11/27, rule 490; ARMORY 3 owed them): the fight names them; side is who sent
            it. The whine is always near (it is coming for someone); the blast is over there when his side sent it, among his
@@ -187,7 +190,9 @@
         }
         if (ev === 'mag_home') { var rg = gunOf(m.gun); return (o && rg && this.reload(o, rg)) ? 'done' : null; }
         var ranged = !!m.gun || recent;
-        if (!o || !this.ready() || !ranged) return null;   /* a blade, a pipe, a fist: never touched */
+        if (!o || !ranged) return null;   /* a blade, a pipe, a fist: never touched */
+        if (!this.ready()) { if (!this.loading && !this.err) this.load();   /* __NO_OLD_FIGHT_SOUND__: a landing it owns waits silent; his 'that was you' plays on top as always */
+          if (this.err || !/^(hit|vital|miss|kill|went_down)$/.test(ev)) return null; this.waited = (this.waited | 0) + 1; return 'done'; }
         var g = gun || 'rifle';
         if (ev === 'hit') { this.land(o, 'them', g, m, !!m.head); return 'done'; }
         if (ev === 'vital') { this.land(o, 'them', g, m, true); return 'done'; }

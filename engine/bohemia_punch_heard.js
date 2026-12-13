@@ -191,7 +191,9 @@
         if (m.ev === 'shot') { this.lastShot = nowMs(); return null; }
         var names = voicesOf(m, nowMs() - this.lastShot < NUM.WITHIN); if (!names) return null;
         var o = this.ctx(); if (!o) return null;
-        if (!this.ready()) { if (!this.loading) this.load(); return null; }   /* never silent where it was not: the old sound until this is in */
+        if (!this.ready()) { if (!this.loading && !this.err) this.load();
+          var mine = m.ev !== 'hurt' && (m.melee || !(m.ev === 'hit' || m.ev === 'vital'));   /* what it would have claimed: never his 'that was you', never a round's landing */
+          if (this.err || !mine) return null; this.waited = (this.waited | 0) + 1; return 'done'; }   /* __NO_OLD_FIGHT_SOUND__ (SOUND SWEEP ONE 12/13, ask row 1138; records/BOHEMIA_SOUND_SWEEP_ONE_EVERY_SOUND_12_13_26.md s.2): not in yet, so nothing (handled: the shell plays no old synth for it); the old one only if this bank failed to load */
         if (typeof names[0] === 'string' && /^beast_/.test(names[0]) && !this.idx.voices[names[0]]) names = [m.ev === 'hurt' ? 'hurt_body' : blowOf(m)];   /* a sprite from before the beasts: the blow it had */
         var any = false, claim = false, t = nowMs(), self = this, blows = [], cryAt = null;
         this.cried = this.cried || {};

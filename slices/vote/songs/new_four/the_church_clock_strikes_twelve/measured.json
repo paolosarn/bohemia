@@ -30,7 +30,7 @@
  ],
  "kit_name": "wood knocked for the kick, hands clapped for the snare, the old Yantar clock for the hat",
  "swing": 0,
- "play_gain_db": 0,
+ "play_gain_db": 6.1,
  "gap": {
   "target_over_level_1_db": {
    "2": 3.6,
@@ -275,5 +275,6 @@
  "kit_scale_db": 3.89,
  "tune_on_a_phone_vs_the_mix_db": -0.36,
  "beat_on_a_phone_vs_the_mix_db": -9.81,
- "beat_climbs_level_1_to_3_db": 11.11
+ "beat_climbs_level_1_to_3_db": 11.11,
+ "play_gain_why": "SOUND SWEEP ONE 12/13 (ask row 1138, FIX 1): level 1 measured -33.1 LUFS; played at -27.0, his nine's median (tools/bohemia_sound_sweep_one_song_levels.py)"
 }

@@ -141,7 +141,11 @@ const srv = http.createServer((rq, rs) => {
   const nlog = await F.evaluate(() => window.__heardLog.slice(-1)[0]);
   const st2 = await F.evaluate(() => BohemiaHeard.state());
   ok('by night the bed is the night bed', st2.night && st2.bed === 'bed_night', JSON.stringify(st2));
-  ok('  and a building plays at the screen\'s night trim (0.5)', nlog && nlog.mul === 0.5, JSON.stringify(nlog));
+  /* SOUND SWEEP ONE 12/13 (ask row 1138): every building's answer also carries its own file's level trim (engine TRIM_DB, the town's
+     answers at one level), so the night trim is read on top of it */
+  const trims = await F.evaluate(() => BohemiaHeard.trim ? BohemiaHeard.trim() : {});
+  const wantMul = nlog ? 0.5 * Math.pow(10, (trims[nlog.id] || 0) / 20) : null;
+  ok('  and a building plays at the screen\'s night trim (0.5, times its own file\'s level trim)', nlog && Math.abs(nlog.mul - wantMul) < 1e-9, JSON.stringify(nlog) + ' want ' + wantMul);
 
   /* hidden is silent: the map hides the frame the way loopClose() does */
   await p.evaluate(() => { document.getElementById('f').style.display = 'none'; });

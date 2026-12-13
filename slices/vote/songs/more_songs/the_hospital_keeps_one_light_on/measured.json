@@ -30,7 +30,7 @@
  ],
  "kit_name": "a soft footstep for the kick, a cough on the ward for the snare, a ventilator's breath for the hat, the heartbeat",
  "swing": 0,
- "play_gain_db": 0,
+ "play_gain_db": 6.0,
  "mp3_kbps": 64,
  "gap": {
   "target_over_level_1_db": {
@@ -291,5 +291,6 @@
   "tune_k_db": -27.74,
   "bass_k_db": -35.3,
   "pad_k_db": -37.76
- }
+ },
+ "play_gain_why": "SOUND SWEEP ONE 12/13 (ask row 1138, FIX 1): level 1 measured -33.0 LUFS; played at -27.0, his nine's median (tools/bohemia_sound_sweep_one_song_levels.py)"
 }

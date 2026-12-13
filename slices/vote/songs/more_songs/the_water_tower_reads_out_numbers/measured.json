@@ -28,7 +28,7 @@
  ],
  "kit_name": "a low snore for the kick, a cough on the microphone for the snare, a breath for the hat, the tresillo",
  "swing": 0,
- "play_gain_db": 0,
+ "play_gain_db": 5.9,
  "mp3_kbps": 64,
  "gap": {
   "target_over_level_1_db": {
@@ -289,5 +289,6 @@
   "tune_k_db": -26.07,
   "bass_k_db": -31.52,
   "pad_k_db": -46.72
- }
+ },
+ "play_gain_why": "SOUND SWEEP ONE 12/13 (ask row 1138, FIX 1): level 1 measured -32.9 LUFS; played at -27.0, his nine's median (tools/bohemia_sound_sweep_one_song_levels.py)"
 }

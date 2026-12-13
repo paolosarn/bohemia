@@ -212,8 +212,11 @@ print(json.dumps(out))`, path.join(ROOT, 'slices/voice_heard/index.json'), path.
       addEventListener('message', ev => { const m = ev.data; if (m && m.type === 'BOHEMIA_VOICE') L.msgs.push({ speaker: m.speaker, text: m.text, t: performance.now() }); });
       const real = window.speakLine;
       window.speakLine = function (speaker, text) { const h = real(speaker, text);
-        if (h) L.said.push({ speaker: String(speaker), text: String(text), t: performance.now(), recorded: !!h.recorded, family: h.family, blips: h.blips, seconds: h.seconds });
+        if (h) { L.said.push({ speaker: String(speaker), text: String(text), t: performance.now(), recorded: !!h.recorded, family: h.family, blips: h.blips, seconds: h.seconds }); (L.h = L.h || []).push(h); }
         return h; };
+      /* SOUND SWEEP ONE 12/13 (ask row 1138, __HIS_OWN_VOICE_OR_NONE__): a man whose family is still decoding is said in his own voice a
+         moment late (within NUM.LATE_MS), never in another family's; his handle fills in when he speaks, so it is read when it is read */
+      L.read = () => L.said.map((s, i) => { const h = (L.h || [])[i] || {}; return Object.assign({}, s, { family: h.family || s.family, blips: h.blips != null ? h.blips : s.blips, seconds: h.seconds || s.seconds, late: !!h.late }); });
       const an = MUS.AC.createAnalyser(); an.fftSize = 2048; (window.__SFXBUS || MUS.OUT).connect(an); const b = new Float32Array(2048);
       setInterval(() => { an.getFloatTimeDomainData(b); let s = 0; for (const v of b) s += v * v; L.rms.push({ t: performance.now(), db: 10 * Math.log10(s / b.length + 1e-20) }); }, 50); });
     await p.waitForFunction(() => SQUIGGLE.ready(), null, { timeout: 60000 });
@@ -227,12 +230,12 @@ print(json.dumps(out))`, path.join(ROOT, 'slices/voice_heard/index.json'), path.
         const bb = ww && await (await fr.frameElement()).boundingBox();
         if (ww && bb && bb.width > 0) { f = fr; w = ww; box = bb; break; } } }
     await p.waitForTimeout(4500);
-    const first = await p.evaluate(() => ({ msgs: __SQ.msgs.slice(), said: __SQ.said.slice() }));
+    const first = await p.evaluate(() => ({ msgs: __SQ.msgs.slice(), said: __SQ.read() }));
     if (box) { await p.touchscreen.tap(box.x + w.x, box.y + w.y); await p.waitForTimeout(5000); }
-    const S = await p.evaluate(() => ({ msgs: __SQ.msgs, said: __SQ.said, rms: __SQ.rms.map(r => [Math.round(r.t), +r.db.toFixed(1)]), err: SQUIGGLE.err }));
+    const S = await p.evaluate(() => ({ msgs: __SQ.msgs, said: __SQ.read(), rms: __SQ.rms.map(r => [Math.round(r.t), +r.db.toFixed(1)]), err: SQUIGGLE.err }));
     const sheet = f ? await f.evaluate(() => (document.querySelector('#sbody .say p') || {}).textContent || '').catch(() => '') : '';
     const greet = first.msgs.find(m => /^face:/.test(m.speaker)), greetSaid = greet && first.said.find(s => s.speaker === greet.speaker && s.text === greet.text);
-    const loudDuring = s => S.rms.filter(r => r[0] >= s.t && r[0] <= s.t + s.seconds * 1000 && r[1] > -45).length * 0.05;
+    const loudDuring = s => S.rms.filter(r => r[0] >= s.t && r[0] <= s.t + s.seconds * 1000 + (s.late ? 900 : 0) && r[1] > -45).length * 0.05;
     const said0 = greetSaid;
     leg(!!greet && !!greetSaid && greetSaid.recorded && (SIX.includes(greetSaid.family) || /^am-\d+$/.test(greetSaid.family)) && loudDuring(greetSaid) >= 0.4,
       '*** HE HEARS IT THE NEXT TIME SOMEBODY TALKS ***: a town opened from the map, the face that greets him speaks, the shell says his words in the recorded squiggle, the effects bus carries it',

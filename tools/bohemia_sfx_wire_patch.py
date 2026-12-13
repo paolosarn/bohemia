@@ -180,16 +180,22 @@ def parent_block(bank):
     cloth_on:   ['cloth_more']
   };      /* moment -> extra event ids that also feed it */
   window.__sfxSiblings=SIBLINGS;
+  /* __NO_SAND_IN_THE_POOL__ (SOUND SWEEP ONE 12/13, ask row 1138; the second votes, NO SAND 32e, 9/23: 'the noise RECIPE is dead...
+     every sound in the module that leans on the shared noise band is suspect until re-heard'). Measured by rendering every live take
+     as it is and with its two noise layers off (tools/bohemia_sound_sweep_one_sand.js, records/sound_sweep_one_12_13/sand.json): one
+     take is the recipe itself, 89% of its energy noise (the next worst 13%), approved 8/28 before the ruling. Out of every pool. */
+  var SAND={'hurt_more.4':0.89};
   function poolOf(ev){
     var pool=[], set=APPROVED[ev]||[], i;
-    for(i=0;i<set.length;i++) pool.push([ev,set[i]]);
+    for(i=0;i<set.length;i++) if(!SAND[ev+'.'+set[i]]) pool.push([ev,set[i]]);
     var sib=SIBLINGS[ev]||[];
     for(var s=0;s<sib.length;s++){
       var t=APPROVED[sib[s]]||[];
-      for(i=0;i<t.length;i++) pool.push([sib[s],t[i]]);
+      for(i=0;i<t.length;i++) if(!SAND[sib[s]+'.'+t[i]]) pool.push([sib[s],t[i]]);
     }
     return pool;
   }
+  window.__sfxSand=SAND;
   window.__sfxPool=function(ev){ return poolOf(ev).map(function(x){return x[0]+'.'+x[1];}); };
   function pick(ev){
     var pool=poolOf(ev); if(!pool.length)return null;   /* unjudged = silent */

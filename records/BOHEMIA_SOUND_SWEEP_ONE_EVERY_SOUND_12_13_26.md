@@ -72,18 +72,26 @@ WHY THIS AND NOT 'NEVER SILENT':
   bank is the one that was late (it waited for first play plus 4 s, and the people of the first town were already talking).
 - Silence is the law's own instrument (9/20: 'silence used as an instrument'); a wrong sound is not.
 
-WHAT THAT MEANS FOR EACH:
+WHAT THAT MEANS FOR EACH (as built, after the commit of this record; two of the first drafts were wrong and are said below):
 - THE VOICE (FIX 3): until the bank is in, a line is silent (the words still show, from the mouth) and the bank is asked for; never the
-  8/11 voice. The bank is asked the moment first play comes (it waited 4 s more), and its six families are decoded one after another as
-  soon as it is in. A man whose family is not in yet says his line silent; his family decodes; his next line is his. Never another
-  family's voice.
-- HIS SONG (FIX 5): a song whose recording is on its way waits silent for it and starts from its own first bar; the live engine plays only
-  a song with no recording, or one whose recording failed.
+  8/11 voice. The bank is asked the moment first play comes (it waited 4 s more). A man whose family is not decoded yet is said IN HIS
+  OWN VOICE A MOMENT LATE: his family decodes (one piece of the sheet, a fraction of a second) and the line plays then, if within 0.9 s
+  (NUM.LATE_MS); later, or from a frame he has left, it is let go. Never another family's voice.
+  FIRST DRAFT, WRONG: a family not in made the line silent and the six families were decoded up front. The gates caught both: THE BUSY
+  TOWN TALKS' keeper (his first line, the one that matters, came out silent) and THE VOICES BY FAMILY V3 (six families held 11.8 MB against
+  its budget of 6 for a cheap laptop). 'A moment late' answers both.
+- HIS SONG (FIX 5): from first play on, a song whose recording is on its way waits silent for it and comes in faded on its step (and on
+  the beat: the old 'wait for the beat on his engine' steps are silent too); his engine plays live only a song with no recording asked
+  for, or one whose recording failed. BEFORE FIRST PLAY nothing is fetched, on purpose (PLUMBER, rule 418(a), FIRST PLAY IS LIGHT P4:
+  no song recording before the first screen): the title's tap and the door play his song from his engine, and its recording comes in
+  with the town, the scene changing under it, never mid-phrase in the same scene.
 - THE ROAD (FIX 6): once the recorded shoes are asked for (BEGIN), a journey waits silent for them; both surfaces are fetched with the
   script, long before the first road. TRAVELBED walks only if the script failed.
-- THE FIGHT (FIX 7): the death, the blow and the gun say 'wait' when their bank is not in; the shell then plays nothing for that moment
-  instead of the old synth. The fight's banks are already asked for before the first fight (the guns and blows 25 s after the music, the
-  deaths 30 s after first play) and decoded again when a fight's frame comes up.
+- THE FIGHT (FIX 7): the death, the blow and the gun whose bank is still decoding answer 'done' (handled, counted in .waited): the shell
+  plays nothing for that moment instead of the old synth. A bank that FAILED to load (its error set; a gun file's own failure) answers as
+  before and the old sound stands. His 'that was you' (hurt) plays on top as always, and a round's landing stays the bullets'. The fight's
+  banks are asked for before the first fight (the guns and blows 25 s after the music, the deaths 30 s after first play) and decoded
+  again when a fight's frame comes up.
 
 ## 3. HANDED (another lane's system, or a sound that is his choice)
 
@@ -108,17 +116,49 @@ nine keep theirs); the three levels inside a song keep their gaps (his turn hits
 and keeps its level (s.3).
 FIX 2 ONE JOB A SECOND: slices/bohemia_busy_heard.js: the whole town's job sounds through one hand, at most one every 1000 ms (two beats),
 the loudest due one (the nearest man) wins; the watchman's boots keep their beat.
-FIX 3 HIS OWN VOICE OR NONE: engine/bohemia_voice_recorded.js (never another family's voice; the six decoded at once) and its glue in
-tools/bohemia_squiggle_patch.py (never the 8/11 voice; the bank at first play).
+FIX 3 HIS OWN VOICE OR NONE: engine/bohemia_voice_recorded.js (never another family's voice; his own a moment late, NUM.LATE_MS) and its
+glue in tools/bohemia_squiggle_patch.py (never the 8/11 voice; the bank at first play).
 FIX 4 THE TOWN'S ANSWERS AT ONE LEVEL: tools/bohemia_sound_sweep_one_trims.py writes each building answer's trim (to -20 dB through the
 phone's band; a lift stops 1 dB under the file's peak) into engine/bohemia_settlement_heard.js. His place's things keep their own
 loudness (a cold room's hum is quieter than a forge in the world too) and the camera's distance.
 FIX 5 NO LIVE SONG WHILE THE RECORDING COMES: tools/bohemia_sounds_the_songs_go_in_patch.py (playStep).
 FIX 6 NO OLD STEPS: the shell's travel glue (__NO_OLD_STEPS__).
-FIX 7 NO OLD FIGHT SOUNDS: engine/bohemia_death_sounds.js, engine/bohemia_bullet_lands.js, engine/bohemia_punch_heard.js and the shell's
-dispatch ('wait').
-FIX 8 NO SAND IN THE HURT: hurt_more.4 out of the pool.
+FIX 7 NO OLD FIGHT SOUNDS: engine/bohemia_death_sounds.js, engine/bohemia_bullet_lands.js, engine/bohemia_punch_heard.js (a bank decoding
+answers 'done'; the shell's dispatch is untouched) and engine/bohemia_guns_heard.js (a gun file that failed is remembered).
+FIX 8 NO SAND IN THE HURT: hurt_more.4 out of every pool (SAND in the shell's one dispatcher, alpha and tools/bohemia_sfx_wire_patch.py's
+template both: that tool is out of step with the alpha, re-running it rewrites 8,800 lines, so it was NOT re-run; named for PLUMBER).
 
 GATE: gates/sound_sweep_one_gate.js (in the suite as SOUND SWEEP ONE): every road song's level 1 inside a band of the target; the town's
 answers inside a band; the town's job sounds at one a second or fewer over a minute of walkers; no live take a quarter or more noise in
 the pools the game asks; no stand-in once its recording is in (the voice, the song, the steps, the fight: the code paths and the demo).
+
+## 5. BEFORE AND AFTER (measured, the same instruments)
+
+| # | What | Before | After | Held by |
+|---|---|---|---|---|
+| 1 | The road songs' level 1 as played (level + play gain), LUFS | -34.9 to -25.8 (9.1 dB apart; the files 11.0) | -28.0 to -25.8 (2.2 dB apart; his nine untouched) | SOUND SWEEP ONE S1 |
+| 2 | The town's job sounds a second | 5.0 to 6.1 (run 1, every town scene) | 1.01 over two minutes of six walkers (dry, the page's own tick); 21 in the first town's first 20 s on the demo, never closer than 1000 ms | S3, S8 |
+| 3 | 8/11 voice syllables after NEW GAME | 109 (run 1), 109 (run 2) | 0 (the demo, door to the first town's 20 s); a man whose family is decoding: his own voice within 0.9 s | S4, S8; THE VOICES BY FAMILY 12/0, THE BUSY TOWN TALKS' keeper green |
+| 4 | The town's building answers, phone band, spread | 11.5 dB (-11.5 to -23.0) | 1.9 dB (-20.0 to -21.9) | S2; SETTLEMENT HEARD 22/0 |
+| 5 | His engine's live steps after first play while a recording was on its way | 20 (2.5 s, then the swap mid-phrase) | 0 (the steps at first play = the steps 20 s into the town; 9 steps waited silent) | S8 |
+| 6 | A first road on TRAVELBED while the shoes load | possible on every new game | never once they are asked (BEGIN); TRAVELBED only on a failed script | S6 |
+| 7 | A fight's death, blow or shot on the old synth while its bank decodes | the old one, every time a bank was not in | silent and counted; the old one only on a failed load | S5 |
+| 8 | Live takes a quarter or more noise in the pools | 1 (hurt_more.4, 89%) | 0 | S7 |
+
+The fight's mix (row 5 of s.1) is unchanged by this round and handed (s.3). Not re-heard on his phone: numbers and the gate only; nobody's
+ear is claimed.
+
+## 6. THE BUILD (BUILD 12/13w - EVERY SOUND SWEPT; u was taken while it rebased) AND ITS GATES
+
+Pre-push pass on the rebased tree (main e2917a497 plus this build): SOUND SWEEP ONE 15/0 (the demo leg included; --plant 8 red), DEMO
+BUILD 25/0, PAGES PUBLISH 31/0 (846 MB of 900). The gates that read the files this build changed: THE SONGS GO IN 151/0, DEATH SOUNDS
+THAT TERRIFY 20/0, EVERY BLOW CRIES OUT 8/0, THE VOICES BY FAMILY 12/0, HIS PLACE HEARD 16/0, ONE DECODER 4/0, SETTLEMENT HEARD 22/0
+(its night-trim leg re-aimed: 0.5 times the file's own trim). Re-aimed to the newer rule: THE SQUIGGLE, CREEPIER's 'he hears it the next
+time somebody talks' reads the voice's handle when it speaks (a man is said in his own family a moment late; the leg had snapshot it at
+the call); green twice at 0.45 s over -45 dB, once 0.35 s against its 0.4 (said out loud: it sits near its bar).
+RED, AND NOT THIS BUILD'S (measured): THE BUSY TOWN TALKS' 'each strike pitched apart' (1 repeat) and 'the watchman's boots' (1 or 2 at
+the edge of a walk) are red on main's own file too; ONE SONG ONLY's O2b (the faction songs) and O10 (the settings sliders 33 px, UI
+SEVENTEEN's 12/13l) are other systems; THE SQUIGGLE, CREEPIER's Praat leg, THE PC PLAYTEST, THE SOUND, SFX WIRED and SOUND REACHABLE
+are on the quarantine list (their failing lines are not this sweep's). tools/bohemia_sounds_the_punch_patch.py no longer runs on main's
+fight file (an anchor moved under it: 'SND.fall(true, { side: u.side }); say('The mechanic'): the punch engine was checked inlined
+verbatim instead; named for SOUNDS. tools/bohemia_sfx_wire_patch.py is out of step with the alpha (s.4 FIX 8).

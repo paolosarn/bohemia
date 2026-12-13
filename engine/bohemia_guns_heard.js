@@ -51,7 +51,7 @@
           .then(function (r) { if (!r.ok) throw new Error(name + ' ' + r.status); return r.arrayBuffer(); }))
           .then(function (ab) { self.bytes[name] = ab; ab = ab.slice(0); return new Promise(function (res, rej) { AC.decodeAudioData(ab, res, rej); }); })
           .then(function (b) { self.buf[name] = b; return b; })
-          .catch(function (e) { delete self.loading[name]; self.log.push({ name: name, err: String(e) }); throw e; }));
+          .catch(function (e) { delete self.loading[name]; (self.failed = self.failed || {})[name] = true; self.log.push({ name: name, err: String(e) }); throw e; }));   /* a failed gun is known (SOUND SWEEP ONE 12/13): only then may the bank's shot stand in */
       },
       /* the three YOURS voices first (the buttons), then THEIRS and the reloads */
       preload: function (AC, version) {

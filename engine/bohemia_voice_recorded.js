@@ -112,7 +112,7 @@
        for after any line ends, how often the top window looks for a frame he has left */
     CAP_LEAD: 12, CAP_BG: 7, QUIET_MS: 400, SWEEP_MS: 100,
     /* THE VOICES BY FAMILY (SOUNDS SIX 12/6): the families kept decoded at once (each 0.8 to 1.9 MB at 22.05 kHz), the rest let go */
-    FAMS_HELD: 8
+    FAMS_HELD: 8, LATE_MS: 900
   };
   var BREATH = '#breaths';   /* the breaths' own piece of the first sheet */
   var USE = 0;               /* the order families were last used in (a count, never the clock: two in one millisecond keep their order) */
@@ -408,9 +408,29 @@
         var m = (mood === undefined) ? (BV && BV.moodOf ? BV.moodOf(raw) : { arousal: 0, valence: 0 }) : (mood || { arousal: 0, valence: 0 });
         var a = clamp(m.arousal || 0, -1, 1), val = clamp(m.valence || 0, -1, 1);
         var MO = this.moreOf(), pf = pickFamily(idx, v, o.sex !== undefined ? o.sex : sexOf(v.seed, o.src), !!MO);
-        /* THE VOICES BY FAMILY: his family's piece, or (while it decodes) the nearest one in by pitch */
+        /* THE VOICES BY FAMILY: his family's piece. __HIS_OWN_VOICE_OR_NONE__ (SOUND SWEEP ONE 12/13, ask row 1138, his standing screen
+           law 15 read for sound; records/BOHEMIA_SOUND_SWEEP_ONE_EVERY_SOUND_12_13_26.md): MEASURED, a man whose family was not decoded
+           yet (every family past the first, and every family let go past FAMS_HELD) said his line in the NEAREST family's voice and his
+           next line in his own: one person, two voices, every time a family came back. ONE ID, ONE WHOLE PERSON: now a line whose
+           voice is not in yet waits for it (below), never another family's. */
         var FB = this.famNow(pf.fam.id, AC);
-        if (!FB) { var nb = this.nearestIn(pf.fam); if (!nb) return null; pf = { fam: nb.fam, more: nb.more, waiting: pf.waiting || pf.fam.id }; FB = this.famNow(nb.fam.id, AC); if (!FB) return null; }
+        if (!FB) {
+          /* HIS OWN VOICE, A MOMENT LATE: his family is decoding (famNow began it; one family is a piece of the sheet, a fraction of a
+             second), so the line is said in it the moment it is in, if that is within NUM.LATE_MS; later than that, or from a frame he
+             has left, it is let go (silent). The handle answers now and becomes the real one when it speaks. */
+          this.waited = (this.waited | 0) + 1; this.log.push({ waited: pf.fam.id, t: Date.now() }); if (this.log.length > 300) this.log.shift();
+          var home = this.owner || this, lp = home.famLoad && home.famLoad[pf.fam.id], args = [].slice.call(arguments), asked = Date.now(), self = this;
+          if (!lp || o.late) return null;
+          var hl = { recorded: true, late: true, family: pf.fam.id, seconds: 0, stop: function () { hl.cancelled = true; if (hl.real && hl.real.stop) { try { hl.real.stop(); } catch (_e) {} } } };
+          lp.then(function () {
+            if (hl.cancelled || Date.now() - asked > NUM.LATE_MS) { self.lateDropped = (self.lateDropped | 0) + 1; return; }
+            try { var FL = root.BOH_VOICE_RECORDED && root.BOH_VOICE_RECORDED.floor; if (o.src && FL && FL.frameGone && FL.frameGone(o.src)) return; } catch (_e) {}
+            args[4] = null; args[6] = Object.assign({}, o, { late: true });
+            var r = self.say.apply(self, args);
+            if (r) { hl.real = r; ['start', 'seconds', 'tail', 'family', 'recorded', 'blips'].forEach(function (k) { if (r[k] !== undefined) hl[k] = r[k]; }); self.lateSaid = (self.lateSaid | 0) + 1; }
+          }, function () {});
+          return hl;
+        }
         var fam = pf.fam, clips = pf.more ? idx.more.clips[fam.id] : idx.clips[fam.id];
         buf = FB.buf;
         var shiftNow = FB.sh, BRS = this.famNow(BREATH, AC);

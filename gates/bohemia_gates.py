@@ -12085,6 +12085,14 @@ GATES = [
      "to 9,000 at day 52 and 4,000 to 30,000 at day 100 (was 27,018 and 96,270; now 7,680 and 24,168); P2 the crisis warns and starts by itself; P3 with the early "
      "goals kept day 52 offers late ones; P4 a fortress's hall at THE LEGEND reads the hunt. --plant clout / --plant crisis turn F1 / F4 red. "
      "LATE_FILES=1 the files alone (2 s). About 8 minutes", True),
+    ('SOUND SWEEP ONE', ['node', 'gates/sound_sweep_one_gate.js'],
+     "SOUND SWEEP ONE gate, 12/13, ask row 1138 (Paolo 12/13: 'a full sweep of all this AI slop that is annoying me... the whole "
+     "enchilada of the game'; records/BOHEMIA_SOUND_SWEEP_ONE_EVERY_SOUND_12_13_26.md). S1 every road song's level 1 within 2 dB of his "
+     "nine's (was 9.1 dB apart), the book carries each play gain; S2 the town's building answers within 3 dB (was 11.5); S3 the street's "
+     "job sounds one a second at most (was 5 to 6); S4 his own voice or none (never the nearest family, never the 8/11 voice); S5 a fight "
+     "bank still decoding is silent, never the old synth (the old one only if it failed); S6 no live song while its recording comes, no old "
+     "steps; S7 no live take a quarter or more noise (NO SAND); S8 the demo at phone size, door to the first town: no 8/11 syllable, no live "
+     "song step after first play, the street's jobs a second apart. --plant S3 to S8 red; --no-page the file legs alone (40 s). About 3 minutes", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

@@ -30,7 +30,7 @@
  ],
  "kit_name": "sneakers on the kerb for the kick, a drunk laughing in the back seat for the snare, a fast breath for the hat",
  "swing": 0.25,
- "play_gain_db": 0,
+ "play_gain_db": 7.0,
  "mp3_kbps": 64,
  "gap": {
   "target_over_level_1_db": {
@@ -291,5 +291,6 @@
   "tune_k_db": -32.37,
   "bass_k_db": -41.82,
   "pad_k_db": -25.54
- }
+ },
+ "play_gain_why": "SOUND SWEEP ONE 12/13 (ask row 1138, FIX 1): level 1 measured -34.0 LUFS; played at -27.0, his nine's median (tools/bohemia_sound_sweep_one_song_levels.py)"
 }

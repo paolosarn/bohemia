@@ -30,7 +30,7 @@
  ],
  "kit_name": "a door knock for the kick, a can opened for the snare, a wind-up clock for the hat, a broken beat",
  "swing": 0,
- "play_gain_db": 0,
+ "play_gain_db": 5.7,
  "gap": {
   "target_over_level_1_db": {
    "2": 3.6,
@@ -275,5 +275,6 @@
  "kit_scale_db": -18.18,
  "tune_on_a_phone_vs_the_mix_db": -1.35,
  "beat_on_a_phone_vs_the_mix_db": -5.58,
- "beat_climbs_level_1_to_3_db": 9.97
+ "beat_climbs_level_1_to_3_db": 9.97,
+ "play_gain_why": "SOUND SWEEP ONE 12/13 (ask row 1138, FIX 1): level 1 measured -32.7 LUFS; played at -27.0, his nine's median (tools/bohemia_sound_sweep_one_song_levels.py)"
 }
