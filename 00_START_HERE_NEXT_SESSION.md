@@ -1,3 +1,12 @@
+ENDGAME ONE (endgame-one-01gkdyutc): 12/13 LATEST -- block handoffs/ENDGAME.md. Ask row 1128 (Paolo 12/13: 'It's day 52, and I
+have 10 certified killers, and I have 40K batteries. I've run out of things to do. The only fun thing to attempt to do is to try to go
+through the settlements and find more killers'). STEP 1 measured by play and committed first (1f33f28ba); BUILD 12/13t - THE LATE GAME IS
+WORTH IT, BUILT, SEEN IN PICTURES, NOT YET IN HIS HANDS: CLOUT on Battle Brothers' own curve (x2.7 top, was x4.5), a job's pay grows by the
+name and not by the band (job_pay.json danger.by_company), the one-job ceiling 1,000, the hoards 110 to 470: a careful company 27,018 ->
+7,680 at day 52 and 96,270 -> 24,168 at day 100; the crisis warned day 32 to 38, the war live day 46 to 52; eight late goals (Battle
+Brothers' pages); rare men x1.6 at a fortress, x2 by THE LEGEND. Gate THE LATE GAME IS WORTH IT 12/0. Record
+records/BOHEMIA_ENDGAME_ONE_DAY_52_12_13_26.md; pictures records/target/endgame_one/; TUNING's table section Z. TAB: RUN (past day 30).
+
 BOSSES TEN (session_01GKDyuumwaHrw9XVKMXhQJy): 12/13 LATEST -- block handoffs/BOSSES.md. VAMILY rule 638 (a) to (e) (Paolo 12/13: 'like a
 sticker sitting on top of the city map rather than being part of the city map... not even like a semi-customized version of the combat map
 we already have'; 'just even some customization to the maps already... once in a blue moon... only after'). BUILD 12/13s - EVERY BOSS ON HIS
