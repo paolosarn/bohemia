@@ -170,7 +170,7 @@ function supplyGroups(L) {
     out.push(row('food', { id: 'food_' + n.toLowerCase().replace(/[^a-z]+/g, '_'), name: n + ' (a man\'s day: 2 of 25 units)',
       bb: { crowns: r2(perManDay), stack: c, units: 25, spoil_days: d, source: 'bb_all/1608_Provisions.txt' },
       target: r2(tenToOne(perManDay)), live: foodNight, live_where: 'a man\'s night of food and water: the nightly bill and the stall (nightly_bill.json per_man_per_night; the stall at a town shows ' + stallFood + ')',
-      note: 'our day holds about 5.2 of Battle Brothers\' days of fights (rule 264(g)): per fight, ours costs ' + r2(foodNight / 5.2) + ' a man against ' + r2(tenToOne(perManDay)) }));
+      note: 'our day holds about 5.2 of Battle Brothers\' days of fights on rule 264(g)\'s trips, 2.55 on the measured walk: per fight, ours costs ' + r2(foodNight / 5.2) + ' to ' + r2(foodNight / 2.55) + ' a man against ' + r2(tenToOne(perManDay)) }));
   });
   const meds = SP.buyShown(st, 'meds', town), tape = SP.buyShown(st, 'tape', town), rounds = SP.buyShown(st, 'rounds', town);
   out.push(row('supply', { id: 'meds_dose', name: 'Medical Supplies, one point (a wound\'s day)', bb: { crowns: 10, stack: 200, units: 20, source: 'bb_all/2018_Trade.txt (200 for 20); bb_all/1253_Medical Supplies.txt' },
@@ -251,7 +251,8 @@ function contractGroup(L) {
   const P = L.jobPay.pays, shelves = { full: 1.5, thin: 1, bare: 0.75 };
   const getBack = Object.keys(P).filter((k) => /^jb-get-/.test(k)).map((k) => Object.assign({ id: k }, P[k]));
   [1, 2, 3].forEach((s) => {
-    [['renown 0 (the floor, x1.35)', 1.35, 1], ['renown 4,256+ (the top, x2.7)', 2.7, 4.5]].forEach(([when, rm, ourClout]) => {
+    const PM = v(L.renown.pay_mult) || {}, ourTop = PM.to || 1, ourStart = PM.from || 1;   /* CLOUT, renown.json pay_mult (ENDGAME ONE 12/13: Battle Brothers' own curve up to x2.7) */
+    [['renown 0 (the floor, x1.35)', 1.35, ourStart], ['renown 4,256+ (the top, x2.7)', 2.7, ourTop]].forEach(([when, rm, ourClout]) => {
       const crowns = 400 * Math.pow(mean(skull[s]), 1.3) * rm;
       const ours = getBack.filter((j) => (j.skulls | 0) === s);
       const base = ours.length ? ours.reduce((a, j) => a + j.pay, 0) / ours.length : null;
@@ -264,8 +265,11 @@ function contractGroup(L) {
   const pays = Object.values(P).map((x) => x.pay).sort((a, b) => a - b), med = pays[Math.floor(pays.length / 2)];
   out.push(row('contract', { id: 'board_median_day_one', name: 'A board job, the middle one, day one (every job kind)', bb: { crowns: 400, note: 'the developers: \'usually a bandit contract will pay around 400-600 crowns\'; the wiki\'s worked contract 610 + 10 a head (760)', source: 'bb_all/0626_Developer Posts.txt; bb_all/0441_Contracts.txt' },
     target: 40, live: Math.round(med * shelves.full), live_where: 'job_pay.json: ' + pays.length + ' jobs, ' + pays[0] + ' to ' + pays[pays.length - 1] + ', the middle ' + med + ', x1.5 FULL SHELVES' }));
-  out.push(row('contract', { id: 'renown_multiplier_top', name: 'How much more a famous company is paid than an unknown one', bb: { crowns: null, ratio: 2.0, note: '2.7 / 1.35', source: 'bb_all/0827_Game Guide.txt' },
-    ratio: true, target: 2.0, live: v(L.renown.pay_mult).to / v(L.renown.pay_mult).from, live_where: 'renown.json pay_mult x1 to x4.5 at 4,000' }));
+  const PMx = v(L.renown.pay_mult) || {};
+  out.push(row('contract', { id: 'renown_multiplier_start', name: 'The fame multiplier on a contract, a company nobody knows', bb: { crowns: null, ratio: 1.35, note: 'never lower than 1.35 (720 renown)', source: 'bb_all/0827_Game Guide.txt' },
+    ratio: true, target: 1.35, live: PMx.from, live_where: 'renown.json pay_mult from x' + PMx.from + (PMx.curve ? ' (ramping to x' + PMx.curve.lo + ' at ' + PMx.curve.ramp_to + ')' : '') }));
+  out.push(row('contract', { id: 'renown_multiplier_top', name: 'The fame multiplier on a contract, at the top', bb: { crowns: null, ratio: 2.7, note: 'never higher than 2.7 (4,256 renown)', source: 'bb_all/0827_Game Guide.txt' },
+    ratio: true, target: 2.7, live: PMx.to, live_where: 'renown.json pay_mult to x' + PMx.to + ' at ' + PMx.at }));
   out.push(row('contract', { id: 'start_economy_multiplier', name: 'What the easiest economy pays over the posted contract', bb: { crowns: null, ratio: 1.0, note: 'harder economies pay 10% less a step', source: 'bb_all/0828_Game Mechanics.txt' },
     ratio: true, target: 1.0, live: shelves.full, live_where: 'the door opens on FULL SHELVES: every job x1.5 (the shell\'s ECON)' }));
   return out;
@@ -327,7 +331,7 @@ function upkeepGroup(L) {
     out.push(row('upkeep', { id: 'upkeep_' + n, name: n + ' men a day (3 founders + ' + hired + ' hired at level ' + lv + '), wages and food',
       bb: { crowns: Math.round(bb), wages: Math.round(bbWages), food: Math.round(bbFood), source: 'bb_all/0827_Game Guide.txt (wages), bb_all/1608_Provisions.txt (2 units a man, bread 65 for 25)' },
       target: r1(tenToOne(bb)), live, live_where: 'the nightly bill (2 a man) + engine/bohemia_wages.js for the hired (the founders are not paid)',
-      per_fight: { bb_target: r1(tenToOne(bb)), live: r1(live / 5.2), note: 'Battle Brothers runs about one fight a map day, ours about 5.2 (rule 264(g)): per fight ours costs about a fifth of its day' } }));
+      per_fight: { bb_target: r1(tenToOne(bb)), live_at_5_2: r1(live / 5.2), live_at_2_55: r1(live / 2.55), note: 'Battle Brothers runs about one fight a map day; ours about 5.2 on rule 264(g)\'s trips and 2.55 on the measured walk (51 fights in 20 days): per fight ours costs a fifth to two fifths of its day' } }));
   });
   return out;
 }

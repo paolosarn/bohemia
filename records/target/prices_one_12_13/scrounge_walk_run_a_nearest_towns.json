@@ -1,0 +1,2932 @@
+{
+ "tool": "tools/bohemia_prices_one_the_scrounge_walk.js",
+ "when": "2026-12-13T18:21:45.337Z",
+ "plan": {
+  "days": 20,
+  "speed": 4,
+  "maxSkulls": 2,
+  "fights": "every fight won (forced)",
+  "profile": "phone upright, touch"
+ },
+ "byDay": [
+  {
+   "day": 1,
+   "nights": 0,
+   "bats": 290,
+   "food": 21,
+   "crew": 3,
+   "night": 0,
+   "bill": null,
+   "jobsDone": 0,
+   "start": true
+  },
+  {
+   "day": 2,
+   "nights": 1,
+   "bats": 523,
+   "food": 18,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 1,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 3,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 3,
+   "nights": 2,
+   "bats": 644,
+   "food": 15,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 2,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 4,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 4,
+   "nights": 3,
+   "bats": 1718,
+   "food": 12,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 3,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 9,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 5,
+   "nights": 4,
+   "bats": 2208,
+   "food": 9,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 4,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 12,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 6,
+   "nights": 5,
+   "bats": 2399,
+   "food": 6,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 5,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 12,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 7,
+   "nights": 6,
+   "bats": 2348,
+   "food": 12,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 6,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 12,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 8,
+   "nights": 7,
+   "bats": 2343,
+   "food": 9,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 7,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 12,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 9,
+   "nights": 8,
+   "bats": 2544,
+   "food": 6,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 8,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 13,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 10,
+   "nights": 9,
+   "bats": 2481,
+   "food": 12,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 9,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 13,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 11,
+   "nights": 10,
+   "bats": 2476,
+   "food": 9,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 10,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 13,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  }
+ ],
+ "events": [
+  {
+   "t": "fight",
+   "why": "jk-patrol-dam",
+   "day": 1,
+   "min": 649,
+   "size": {
+    "ours": 3,
+    "theirs": 3
+   },
+   "looted": true,
+   "bats": 290
+  },
+  {
+   "t": "fight",
+   "why": "jk-patrol-wash",
+   "day": 1,
+   "min": 1166,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 378
+  },
+  {
+   "t": "fight",
+   "why": "qd-ap16",
+   "day": 1,
+   "min": 1275,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 430
+  },
+  {
+   "t": "fight",
+   "why": "road",
+   "day": 2,
+   "min": 808,
+   "size": {
+    "ours": 3,
+    "theirs": 3
+   },
+   "looted": true,
+   "bats": 523
+  },
+  {
+   "t": "fight",
+   "why": "jb-road-clinic",
+   "day": 3,
+   "min": -98,
+   "size": {
+    "ours": 3,
+    "theirs": 3
+   },
+   "looted": true,
+   "bats": 644
+  },
+  {
+   "t": "fight",
+   "why": "jb-road-clinic",
+   "day": 3,
+   "min": 26,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 644
+  },
+  {
+   "t": "fight",
+   "why": "jb-road-clinic",
+   "day": 3,
+   "min": 86,
+   "size": {
+    "ours": 3,
+    "theirs": 3
+   },
+   "looted": true,
+   "bats": 644
+  },
+  {
+   "t": "fight",
+   "why": "jb-caravan-insulin",
+   "day": 3,
+   "min": 341,
+   "size": {
+    "ours": 3,
+    "theirs": 6
+   },
+   "looted": true,
+   "bats": 871
+  },
+  {
+   "t": "fight",
+   "why": "jb-find-clerk",
+   "day": 3,
+   "min": 611,
+   "size": {
+    "ours": 3,
+    "theirs": 5
+   },
+   "looted": true,
+   "bats": 1078
+  },
+  {
+   "t": "fight",
+   "why": "qd-aq03",
+   "day": 3,
+   "min": 1013,
+   "size": {
+    "ours": 3,
+    "theirs": 5
+   },
+   "looted": true,
+   "bats": 1272
+  },
+  {
+   "t": "fight",
+   "why": "qd-r01",
+   "day": 3,
+   "min": 1154,
+   "size": {
+    "ours": 3,
+    "theirs": 1
+   },
+   "looted": true,
+   "bats": 1485
+  },
+  {
+   "t": "fight",
+   "why": "qd-r01",
+   "day": 3,
+   "min": 1214,
+   "size": {
+    "ours": 3,
+    "theirs": 3
+   },
+   "looted": true,
+   "bats": 1729
+  },
+  {
+   "t": "fight",
+   "why": "jb-clear-motel",
+   "day": 4,
+   "min": 248,
+   "size": {
+    "ours": 3,
+    "theirs": 4
+   },
+   "looted": true,
+   "bats": 1843
+  },
+  {
+   "t": "fight",
+   "why": "jb-watch-clinic",
+   "day": 4,
+   "min": 378,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 1843
+  },
+  {
+   "t": "fight",
+   "why": "jb-watch-clinic",
+   "day": 4,
+   "min": 588,
+   "size": {
+    "ours": 3,
+    "theirs": 1
+   },
+   "looted": true,
+   "bats": 1843
+  },
+  {
+   "t": "fight",
+   "why": "jb-hunt-coyotes",
+   "day": 4,
+   "min": 1255,
+   "size": {
+    "ours": 3,
+    "theirs": 1
+   },
+   "looted": true,
+   "bats": 2219
+  },
+  {
+   "t": "fight",
+   "why": "jb-hunt-coyotes",
+   "day": 5,
+   "min": 26,
+   "size": {
+    "ours": 3,
+    "theirs": 1
+   },
+   "looted": true,
+   "bats": 2208
+  },
+  {
+   "t": "fight",
+   "why": "jb-hunt-coyotes",
+   "day": 5,
+   "min": 107,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 2208
+  },
+  {
+   "t": "fight",
+   "why": "jb-hunt-coyotes",
+   "day": 5,
+   "min": 345,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 2208
+  },
+  {
+   "t": "fight",
+   "why": "jb-hunt-coyotes",
+   "day": 5,
+   "min": 512,
+   "size": {
+    "ours": 3,
+    "theirs": 1
+   },
+   "looted": true,
+   "bats": 2208
+  },
+  {
+   "t": "fight",
+   "why": "jb-hunt-coyotes",
+   "day": 5,
+   "min": 674,
+   "size": {
+    "ours": 3,
+    "theirs": 1
+   },
+   "looted": true,
+   "bats": 2208
+  },
+  {
+   "t": "fight",
+   "why": "jb-hunt-coyotes",
+   "day": 5,
+   "min": 810,
+   "size": {
+    "ours": 3,
+    "theirs": 1
+   },
+   "looted": true,
+   "bats": 2208
+  },
+  {
+   "t": "fight",
+   "why": "jb-hunt-coyotes",
+   "day": 5,
+   "min": 966,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 2208
+  },
+  {
+   "t": "fight",
+   "why": "jb-hunt-coyotes",
+   "day": 5,
+   "min": 1037,
+   "size": {
+    "ours": 3,
+    "theirs": 1
+   },
+   "looted": true,
+   "bats": 2208
+  },
+  {
+   "t": "dropped",
+   "id": {
+    "id": "jb-hunt-coyotes",
+    "ok": true
+   },
+   "day": 5
+  },
+  {
+   "t": "fight",
+   "why": "jb-stolen-seeds",
+   "day": 5,
+   "min": 1288,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 2208
+  },
+  {
+   "t": "card",
+   "who": "A STRANGER",
+   "answer": "Sell it to himMORE, AND THE TOWN NEVER FORGIVES IT",
+   "of": 2
+  },
+  {
+   "t": "fight",
+   "why": "jb-restore-chapel",
+   "day": 8,
+   "min": -85,
+   "size": {
+    "ours": 3,
+    "theirs": 3
+   },
+   "looted": true,
+   "bats": 2343
+  }
+ ],
+ "towns": [
+  {
+   "town": "Reds",
+   "day": 1,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "COME BACKWalk the two pump posts and backINGENIERO ROBLES, WHO KEEPS THE TURBINES 176 batteries · 4 H",
+    "pay": 176,
+    "job": {
+     "id": "jk-patrol-dam",
+     "title": "Walk the two pump posts and back",
+     "pay": 176,
+     "skulls": 2,
+     "plays": "patrol",
+     "stage": "patrol",
+     "from": "Reds"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THEREWalk the debt man to the next townABOGADO ERNESTO PAZ, WHO KEEPS THE REDS' BOOK OF WHO OWES 117 batt",
+     "pay": 117,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKFind the clerk who ran with the ledgersWHITFIELD AMES, WHO KEEPS THE REDS' ACCOUNTS 122 batteries · 2",
+     "pay": 122,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKWalk the two pump posts and backINGENIERO ROBLES, WHO KEEPS THE TURBINES 176 batteries · 4 H",
+     "pay": 176,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 290,
+   "batsOut": 290,
+   "foodIn": 21,
+   "foodOut": 21
+  },
+  {
+   "town": "Remnants",
+   "day": 1,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 290,
+   "batsOut": 290,
+   "foodIn": 21,
+   "foodOut": 21
+  },
+  {
+   "town": "Trades",
+   "day": 1,
+   "bought": 0,
+   "soldJunk": {
+    "at": "arms",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "COME BACKRide the wash line and backDOÑA INÉS, WHO COUNTS THE WATER 103 batteries · 5 H 50",
+    "pay": 103,
+    "job": {
+     "id": "jk-patrol-wash",
+     "title": "Ride the wash line and back",
+     "pay": 103,
+     "skulls": 1,
+     "plays": "patrol",
+     "stage": "patrol",
+     "from": "Trades"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKRide the wash line and backDOÑA INÉS, WHO COUNTS THE WATER 103 batteries · 5 H 50",
+     "pay": 103,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKBuy back the chapel bellPADRE GIL, THE PRIEST 91 batteries · 1 H 30",
+     "pay": 91,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 378,
+   "batsOut": 378,
+   "foodIn": 21,
+   "foodOut": 21
+  },
+  {
+   "town": "Reds",
+   "day": 1,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 378,
+   "batsOut": 378,
+   "foodIn": 21,
+   "foodOut": 21
+  },
+  {
+   "town": "Trades",
+   "day": 1,
+   "bought": 0,
+   "soldJunk": {
+    "at": "arms",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "COME BACKBuy back the chapel bellPADRE GIL, THE PRIEST 100 batteries · 1 H 20",
+    "pay": 100,
+    "job": {
+     "id": "qd-ap16",
+     "title": "Buy back the chapel bell",
+     "pay": 100,
+     "skulls": 1,
+     "plays": "recover-return",
+     "stage": "get",
+     "from": "Trades"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKBuy back the chapel bellPADRE GIL, THE PRIEST 100 batteries · 1 H 20",
+     "pay": 100,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 430,
+   "batsOut": 430,
+   "foodIn": 21,
+   "foodOut": 21
+  },
+  {
+   "town": "Trades",
+   "day": 1,
+   "bought": 0,
+   "soldJunk": {
+    "at": "arms",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "COME BACKBring medicine down from the lodgeSISTER AGUSTINA, THE PHARMACIST 127 batteries · 20 H",
+    "pay": 127,
+    "job": {
+     "id": "qd-ar06",
+     "title": "Bring medicine down from the lodge",
+     "pay": 127,
+     "skulls": 2,
+     "plays": "find-place",
+     "stage": "look",
+     "from": "Trades"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKBring medicine down from the lodgeSISTER AGUSTINA, THE PHARMACIST 127 batteries · 20 H",
+     "pay": 127,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 530,
+   "batsOut": 530,
+   "foodIn": 21,
+   "foodOut": 21
+  },
+  {
+   "town": "Trades",
+   "day": 2,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "COME BACKClear the road to the clinicCHEMA ROBLES, WHO DRIVES THE BLUES' CLINIC VAN 227 batteries · 2 H",
+    "pay": 227,
+    "job": {
+     "id": "jb-road-clinic",
+     "title": "Clear the road to the clinic",
+     "pay": 227,
+     "skulls": 2,
+     "plays": "road-crews",
+     "stage": "legs",
+     "from": "Blues"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THERERide the cold van to the RedsOFELIA STRAND, WHO RUNS THE BLUES' PHARMACY 194 batteries · 5 H",
+     "pay": 194,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKClear the road to the clinicCHEMA ROBLES, WHO DRIVES THE BLUES' CLINIC VAN 227 batteries · 2 H",
+     "pay": 227,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKFind the caravan four days lateOLD KASPER, THE CARAVAN MASTER 48 batteries · 5 H 10",
+     "pay": 48,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 650,
+   "batsOut": 650,
+   "foodIn": 18,
+   "foodOut": 18
+  },
+  {
+   "town": "Blues",
+   "day": 3,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "PAID THERERide the cold van to the RedsOFELIA STRAND, WHO RUNS THE BLUES' PHARMACY 207 batteries · 5 H 40",
+    "pay": 207,
+    "job": {
+     "id": "jb-caravan-insulin",
+     "title": "Ride the cold van to the Reds",
+     "pay": 207,
+     "skulls": 2,
+     "plays": "haul-caravan",
+     "stage": "haul",
+     "from": "Blues"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THERERide the cold van to the RedsOFELIA STRAND, WHO RUNS THE BLUES' PHARMACY 207 batteries · 5 H 40",
+     "pay": 207,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKFind the caravan four days lateOLD KASPER, THE CARAVAN MASTER 51 batteries · 3 H",
+     "pay": 51,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 871,
+   "batsOut": 871,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Reds",
+   "day": 3,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "COME BACKFind the clerk who ran with the ledgersWHITFIELD AMES, WHO KEEPS THE REDS' ACCOUNTS 194 batteries · 2",
+    "pay": 194,
+    "job": {
+     "id": "jb-find-clerk",
+     "title": "Find the clerk who ran with the ledgers",
+     "pay": 194,
+     "skulls": 2,
+     "plays": "find-person",
+     "stage": "look",
+     "from": "Reds"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THEREWalk the debt man to the next townABOGADO ERNESTO PAZ, WHO KEEPS THE REDS' BOOK OF WHO OWES 42 batte",
+     "pay": 42,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKFind the clerk who ran with the ledgersWHITFIELD AMES, WHO KEEPS THE REDS' ACCOUNTS 194 batteries · 2",
+     "pay": 194,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 1078,
+   "batsOut": 1078,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Remnants",
+   "day": 3,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 1272,
+   "batsOut": 1272,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Network",
+   "day": 3,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 1272,
+   "batsOut": 1272,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Church",
+   "day": 3,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "COME BACKFind the stolen battery bankSEÑORA GARZA, FROM THE TIRE SHOP 213 batteries · 30 MIN",
+    "pay": 213,
+    "job": {
+     "id": "qd-aq03",
+     "title": "Find the stolen battery bank",
+     "pay": 213,
+     "skulls": 2,
+     "plays": "recover-return",
+     "stage": "get",
+     "from": "Church"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THEREClear the crew out of the motelMADRE INÉS, WHO RUNS THE SOUP LINE 191 batteries · 2 H 30",
+     "pay": 191,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKFind the stolen battery bankSEÑORA GARZA, FROM THE TIRE SHOP 213 batteries · 30 MIN",
+     "pay": 213,
+     "stars": 0
+    },
+    {
+     "t": "PAID THEREWalk the nurse to the next townSOR LUCÍA BENET, WHO RUNS THE CHURCH'S SICK ROOM 22 batteries · 4 H 2",
+     "pay": 22,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 1272,
+   "batsOut": 1272,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Volunteers",
+   "day": 3,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "PAID THEREHold the farm tower one nightMARISOL OKAFOR, THE GROWER 244 batteries",
+    "pay": 244,
+    "job": {
+     "id": "qd-r01",
+     "title": "Hold the farm tower one night",
+     "pay": 244,
+     "skulls": 1,
+     "plays": "hold-defend",
+     "stage": "hold",
+     "from": "Volunteers"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THEREHold the farm tower one nightMARISOL OKAFOR, THE GROWER 244 batteries",
+     "pay": 244,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 1485,
+   "batsOut": 1485,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Cartel",
+   "day": 3,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 1729,
+   "batsOut": 1729,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Network",
+   "day": 4,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 1718,
+   "batsOut": 1718,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Church",
+   "day": 4,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "PAID THEREClear the crew out of the motelMADRE INÉS, WHO RUNS THE SOUP LINE 209 batteries · 1 H 30",
+    "pay": 209,
+    "job": {
+     "id": "jb-clear-motel",
+     "title": "Clear the crew out of the motel",
+     "pay": 209,
+     "skulls": 2,
+     "plays": "clear-camp",
+     "stage": "camp",
+     "from": "Church"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THEREClear the crew out of the motelMADRE INÉS, WHO RUNS THE SOUP LINE 209 batteries · 1 H 30",
+     "pay": 209,
+     "stars": 0
+    },
+    {
+     "t": "PAID THEREWalk the nurse to the next townSOR LUCÍA BENET, WHO RUNS THE CHURCH'S SICK ROOM 149 batteries · 1 H ",
+     "pay": 149,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 1718,
+   "batsOut": 1718,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Volunteers",
+   "day": 4,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "COME BACKWatch the clinic tent through the nightDR. IMANI OKOYE, WHO RUNS THE VOLUNTEERS' CLINIC TENT 207 batt",
+    "pay": 207,
+    "job": {
+     "id": "jb-watch-clinic",
+     "title": "Watch the clinic tent through the night",
+     "pay": 207,
+     "skulls": 1,
+     "plays": "night-watch",
+     "stage": "legs",
+     "from": "Volunteers"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKWatch the clinic tent through the nightDR. IMANI OKOYE, WHO RUNS THE VOLUNTEERS' CLINIC TENT 207 batt",
+     "pay": 207,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 1843,
+   "batsOut": 1843,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Volunteers",
+   "day": 4,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2050,
+   "batsOut": 2050,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Network",
+   "day": 4,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2050,
+   "batsOut": 2050,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Church",
+   "day": 4,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "PAID THEREWalk the nurse to the next townSOR LUCÍA BENET, WHO RUNS THE CHURCH'S SICK ROOM 169 batteries · 1 H ",
+    "pay": 169,
+    "job": {
+     "id": "jb-envoy-nurse",
+     "title": "Walk the nurse to the next town",
+     "pay": 169,
+     "skulls": 1,
+     "plays": "envoy",
+     "stage": "legs",
+     "from": "Church"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THEREWalk the nurse to the next townSOR LUCÍA BENET, WHO RUNS THE CHURCH'S SICK ROOM 169 batteries · 1 H ",
+     "pay": 169,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 2050,
+   "batsOut": 2050,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Network",
+   "day": 4,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2219,
+   "batsOut": 2219,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Reds",
+   "day": 4,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2219,
+   "batsOut": 2219,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Remnants",
+   "day": 4,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2219,
+   "batsOut": 2219,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Caravans",
+   "day": 4,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2219,
+   "batsOut": 2219,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Colorful",
+   "day": 4,
+   "bought": 0,
+   "soldJunk": {
+    "at": "arms",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "COME BACKRun the coyotes off the chicken pensABUELA NIEVES, WHO KEEPS THE HENS BEHIND THE LAUNDROMAT 87 batter",
+    "pay": 87,
+    "job": {
+     "id": "jb-hunt-coyotes",
+     "title": "Run the coyotes off the chicken pens",
+     "pay": 87,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Colorful"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKRun the coyotes off the chicken pensABUELA NIEVES, WHO KEEPS THE HENS BEHIND THE LAUNDROMAT 87 batter",
+     "pay": 87,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 2219,
+   "batsOut": 2219,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Homeless",
+   "day": 5,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "COME BACKGet the seed tin backJOAQUÍN PEÑA, WHO KEEPS THE GARDEN BEHIND THE WALL 132 batteries · 2 H 10",
+    "pay": 132,
+    "job": {
+     "id": "jb-stolen-seeds",
+     "title": "Get the seed tin back",
+     "pay": 132,
+     "skulls": 1,
+     "plays": "stolen",
+     "stage": "legs",
+     "from": "Homeless"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKGet the seed tin backJOAQUÍN PEÑA, WHO KEEPS THE GARDEN BEHIND THE WALL 132 batteries · 2 H 10",
+     "pay": 132,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 2208,
+   "batsOut": 2208,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Network",
+   "day": 6,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2399,
+   "batsOut": 2399,
+   "foodIn": 6,
+   "foodOut": 6
+  },
+  {
+   "town": "Volunteers",
+   "day": 6,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2399,
+   "batsOut": 2399,
+   "foodIn": 6,
+   "foodOut": 6
+  },
+  {
+   "town": "Church",
+   "day": 6,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2399,
+   "batsOut": 2399,
+   "foodIn": 6,
+   "foodOut": 6
+  },
+  {
+   "town": "Cartel",
+   "day": 6,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2399,
+   "batsOut": 2399,
+   "foodIn": 6,
+   "foodOut": 6
+  },
+  {
+   "town": "Network",
+   "day": 6,
+   "bought": 9,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2399,
+   "batsOut": 2355,
+   "foodIn": 6,
+   "foodOut": 15
+  },
+  {
+   "town": "Volunteers",
+   "day": 6,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2355,
+   "batsOut": 2355,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Church",
+   "day": 6,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2355,
+   "batsOut": 2355,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Cartel",
+   "day": 6,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2355,
+   "batsOut": 2355,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Network",
+   "day": 6,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2355,
+   "batsOut": 2355,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Volunteers",
+   "day": 6,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2355,
+   "batsOut": 2355,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Church",
+   "day": 6,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2355,
+   "batsOut": 2355,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Cartel",
+   "day": 6,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2355,
+   "batsOut": 2355,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Network",
+   "day": 6,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2355,
+   "batsOut": 2355,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Volunteers",
+   "day": 6,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2355,
+   "batsOut": 2355,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Church",
+   "day": 6,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2355,
+   "batsOut": 2355,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Cartel",
+   "day": 6,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2355,
+   "batsOut": 2355,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Network",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2348,
+   "batsOut": 2348,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Volunteers",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2348,
+   "batsOut": 2348,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Church",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2348,
+   "batsOut": 2348,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Cartel",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2348,
+   "batsOut": 2348,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Network",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2348,
+   "batsOut": 2348,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Volunteers",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2348,
+   "batsOut": 2348,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Church",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2348,
+   "batsOut": 2348,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Cartel",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2348,
+   "batsOut": 2348,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Network",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2348,
+   "batsOut": 2348,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Volunteers",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2348,
+   "batsOut": 2348,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Church",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2348,
+   "batsOut": 2348,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Cartel",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2348,
+   "batsOut": 2348,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Network",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2348,
+   "batsOut": 2348,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Volunteers",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2348,
+   "batsOut": 2348,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Church",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "COME BACKGive the chapel by the overpass backPADRE TEODORO ALCALÁ, WHO KEEPS THE CHURCH'S BOOKS 207 batteries ",
+    "pay": 207,
+    "job": {
+     "id": "jb-restore-chapel",
+     "title": "Give the chapel by the overpass back",
+     "pay": 207,
+     "skulls": 2,
+     "plays": "restore",
+     "stage": "legs",
+     "from": "Church"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKGive the chapel by the overpass backPADRE TEODORO ALCALÁ, WHO KEEPS THE CHURCH'S BOOKS 207 batteries ",
+     "pay": 207,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 2348,
+   "batsOut": 2348,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Church",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2343,
+   "batsOut": 2343,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Cartel",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2550,
+   "batsOut": 2550,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Volunteers",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2550,
+   "batsOut": 2550,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Network",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2550,
+   "batsOut": 2550,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Church",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2550,
+   "batsOut": 2550,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Cartel",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2550,
+   "batsOut": 2550,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Volunteers",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2550,
+   "batsOut": 2550,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Network",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2550,
+   "batsOut": 2550,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Church",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2550,
+   "batsOut": 2550,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Cartel",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2550,
+   "batsOut": 2550,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Volunteers",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2550,
+   "batsOut": 2550,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Network",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2550,
+   "batsOut": 2550,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Church",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2550,
+   "batsOut": 2550,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Cartel",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2550,
+   "batsOut": 2550,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Volunteers",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2550,
+   "batsOut": 2550,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Network",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2550,
+   "batsOut": 2550,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Church",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2544,
+   "batsOut": 2544,
+   "foodIn": 6,
+   "foodOut": 6
+  },
+  {
+   "town": "Cartel",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2544,
+   "batsOut": 2544,
+   "foodIn": 6,
+   "foodOut": 6
+  },
+  {
+   "town": "Volunteers",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2544,
+   "batsOut": 2544,
+   "foodIn": 6,
+   "foodOut": 6
+  },
+  {
+   "town": "Network",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2544,
+   "batsOut": 2544,
+   "foodIn": 6,
+   "foodOut": 6
+  },
+  {
+   "town": "Church",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2544,
+   "batsOut": 2544,
+   "foodIn": 6,
+   "foodOut": 6
+  },
+  {
+   "town": "Cartel",
+   "day": 9,
+   "bought": 9,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2544,
+   "batsOut": 2487,
+   "foodIn": 6,
+   "foodOut": 15
+  },
+  {
+   "town": "Volunteers",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2487,
+   "batsOut": 2487,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Network",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2487,
+   "batsOut": 2487,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Church",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2487,
+   "batsOut": 2487,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Cartel",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2487,
+   "batsOut": 2487,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Volunteers",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2487,
+   "batsOut": 2487,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Network",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2487,
+   "batsOut": 2487,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Church",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2487,
+   "batsOut": 2487,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Cartel",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2487,
+   "batsOut": 2487,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Volunteers",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2487,
+   "batsOut": 2487,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Network",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2487,
+   "batsOut": 2487,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Church",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2481,
+   "batsOut": 2481,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Cartel",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2481,
+   "batsOut": 2481,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Volunteers",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2481,
+   "batsOut": 2481,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Network",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2481,
+   "batsOut": 2481,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Church",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2481,
+   "batsOut": 2481,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Cartel",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2481,
+   "batsOut": 2481,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Volunteers",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2481,
+   "batsOut": 2481,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Network",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2481,
+   "batsOut": 2481,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Church",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2481,
+   "batsOut": 2481,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Cartel",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2481,
+   "batsOut": 2481,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Volunteers",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2481,
+   "batsOut": 2481,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Network",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2481,
+   "batsOut": 2481,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Church",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2481,
+   "batsOut": 2481,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Cartel",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2481,
+   "batsOut": 2481,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Volunteers",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2481,
+   "batsOut": 2481,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Network",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2481,
+   "batsOut": 2481,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Church",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2481,
+   "batsOut": 2481,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Cartel",
+   "day": 11,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2476,
+   "batsOut": 2476,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Volunteers",
+   "day": 11,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2476,
+   "batsOut": 2476,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Network",
+   "day": 11,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2476,
+   "batsOut": 2476,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Church",
+   "day": 11,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2476,
+   "batsOut": 2476,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Cartel",
+   "day": 11,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2476,
+   "batsOut": 2476,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Volunteers",
+   "day": 11,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2476,
+   "batsOut": 2476,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Network",
+   "day": 11,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2476,
+   "batsOut": 2476,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Church",
+   "day": 11,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2476,
+   "batsOut": 2476,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Cartel",
+   "day": 11,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2476,
+   "batsOut": 2476,
+   "foodIn": 9,
+   "foodOut": 9
+  }
+ ],
+ "jobs": [],
+ "stuck": [
+  {
+   "day": 5,
+   "min": 1118,
+   "at": [
+    5,
+    44
+   ],
+   "held": [
+    {
+     "id": "jb-hunt-coyotes",
+     "title": "Run the coyotes off the chicken pens",
+     "pay": 87,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Colorful"
+    }
+   ],
+   "dbg": {
+    "next": {
+     "name": "THE COYOTES",
+     "act": "HUNT",
+     "x": 5,
+     "y": 44
+    },
+    "packs": [
+     [
+      5,
+      44,
+      null,
+      2
+     ],
+     [
+      12,
+      27,
+      null,
+      1
+     ]
+    ],
+    "camp": null,
+    "spot": null,
+    "say": null,
+    "walk": 1,
+    "fighting": null,
+    "meet": false
+   }
+  },
+  {
+   "day": 5,
+   "min": 1118,
+   "at": [
+    5,
+    44
+   ],
+   "held": [
+    {
+     "id": "jb-hunt-coyotes",
+     "title": "Run the coyotes off the chicken pens",
+     "pay": 87,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Colorful"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 5,
+   "min": 1118,
+   "at": [
+    5,
+    44
+   ],
+   "held": [
+    {
+     "id": "jb-hunt-coyotes",
+     "title": "Run the coyotes off the chicken pens",
+     "pay": 87,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Colorful"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 5,
+   "min": 1118,
+   "at": [
+    5,
+    44
+   ],
+   "held": [
+    {
+     "id": "jb-hunt-coyotes",
+     "title": "Run the coyotes off the chicken pens",
+     "pay": 87,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Colorful"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 5,
+   "min": 1118,
+   "at": [
+    5,
+    44
+   ],
+   "held": [
+    {
+     "id": "jb-hunt-coyotes",
+     "title": "Run the coyotes off the chicken pens",
+     "pay": 87,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Colorful"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 5,
+   "min": 1118,
+   "at": [
+    5,
+    44
+   ],
+   "held": [
+    {
+     "id": "jb-hunt-coyotes",
+     "title": "Run the coyotes off the chicken pens",
+     "pay": 87,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Colorful"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 5,
+   "min": 1118,
+   "at": [
+    5,
+    44
+   ],
+   "held": [
+    {
+     "id": "jb-hunt-coyotes",
+     "title": "Run the coyotes off the chicken pens",
+     "pay": 87,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Colorful"
+    }
+   ],
+   "dbg": null
+  }
+ ],
+ "errors": [],
+ "start": {
+  "day": 1,
+  "min": 360,
+  "bats": 290,
+  "food": 21,
+  "tape": 40,
+  "rounds": 80,
+  "meds": 30,
+  "crew": 3,
+  "night": 0,
+  "held": [],
+  "at": [
+   44,
+   25
+  ],
+  "travel": false,
+  "speed": 2,
+  "open": true,
+  "openName": "Reds",
+  "nights": 0,
+  "last": null,
+  "done": 0
+ },
+ "door": {
+  "combat": "new",
+  "econ": "full",
+  "origin": "newcrew",
+  "start": 290,
+  "company": 3
+ },
+ "stamp": "DEMO - BUILD 12/13k - SCAVENGE IS ON THE PHONE",
+ "boardHtml": "<canvas width=\"128\" height=\"128\" class=\"face small\" data-look=\"person_anarchists_2\" data-who=\"settle-client:jb-envoy-ledger\" data-face=\"fresh\" data-wounds=\"\" data-life=\"|0\"></canvas><div class=\"cl\"><span><span class=\"jkpay jkpay-there\" data-pays=\"there\" style=\"display:inline-flex;align-items:center;gap:.3em;padding:.08em .4em .08em .3em;margin-right:.45em;border-radius:.25em;background:#a9c27a;color:#1f1710;line-height:1.15;letter-spacing:.04em;white-space:nowrap;vertical-align:middle;flex:none\"><svg viewBox=\"0 0 9 9.4\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" style=\"flex:none\"><path d=\"M4.5 9.2 1.3 5A3.2 3.2 0 1 1 7.7 5z\" fill=\"currentColor\"></path><circle cx=\"4.5\" cy=\"3.9\" r=\"1.2\" fill=\"#f4e8cc\"></circle></svg>PAID THERE</span>Walk the debt man to the next town</span><i class=\"cn\">ABOGADO ERNESTO PAZ, WHO KEEPS THE REDS' BOOK OF WHO OWES</i></div><em data-trip=\"155.9039978981018\" da"
+}

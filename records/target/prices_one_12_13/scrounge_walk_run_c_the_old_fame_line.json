@@ -1,0 +1,5958 @@
+{
+ "tool": "tools/bohemia_prices_one_the_scrounge_walk.js",
+ "when": "2026-12-13T19:32:33.000Z",
+ "plan": {
+  "days": 20,
+  "speed": 4,
+  "maxSkulls": 2,
+  "fights": "every fight won (forced)",
+  "profile": "phone upright, touch"
+ },
+ "byDay": [
+  {
+   "day": 1,
+   "nights": 0,
+   "bats": 290,
+   "food": 21,
+   "crew": 3,
+   "night": 0,
+   "bill": null,
+   "jobsDone": 0,
+   "start": true
+  },
+  {
+   "day": 2,
+   "nights": 1,
+   "bats": 363,
+   "food": 18,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 1,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 1,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 3,
+   "nights": 2,
+   "bats": 999,
+   "food": 15,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 2,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 4,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 4,
+   "nights": 3,
+   "bats": 1970,
+   "food": 12,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 3,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 9,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 5,
+   "nights": 4,
+   "bats": 2131,
+   "food": 9,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 4,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 10,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 6,
+   "nights": 5,
+   "bats": 2476,
+   "food": 6,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 5,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 12,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 7,
+   "nights": 6,
+   "bats": 2666,
+   "food": 12,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 6,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 14,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 8,
+   "nights": 7,
+   "bats": 2912,
+   "food": 9,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 7,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 17,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 9,
+   "nights": 8,
+   "bats": 3041,
+   "food": 6,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 8,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 18,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 10,
+   "nights": 9,
+   "bats": 3371,
+   "food": 12,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 9,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 19,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 11,
+   "nights": 10,
+   "bats": 3350,
+   "food": 9,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 10,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 19,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 12,
+   "nights": 11,
+   "bats": 3691,
+   "food": 6,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 11,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 21,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 13,
+   "nights": 12,
+   "bats": 3643,
+   "food": 12,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 12,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 21,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 14,
+   "nights": 13,
+   "bats": 3964,
+   "food": 9,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 13,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 22,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 15,
+   "nights": 14,
+   "bats": 4589,
+   "food": 6,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 14,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 24,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 16,
+   "nights": 15,
+   "bats": 5136,
+   "food": 12,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 15,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 25,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 17,
+   "nights": 16,
+   "bats": 5624,
+   "food": 9,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 16,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 27,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 18,
+   "nights": 17,
+   "bats": 5891,
+   "food": 6,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 17,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 28,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 19,
+   "nights": 18,
+   "bats": 6886,
+   "food": 12,
+   "crew": 3,
+   "night": 0,
+   "bill": {
+    "day": 18,
+    "crew": 3,
+    "due": 0,
+    "food": 0,
+    "wages": 0,
+    "paid": 0,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 3,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 31,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 20,
+   "nights": 19,
+   "bats": 7519,
+   "food": 8,
+   "crew": 4,
+   "night": 1,
+   "bill": {
+    "day": 19,
+    "crew": 4,
+    "due": 1,
+    "food": 0,
+    "wages": 1,
+    "paid": 1,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 4,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 32,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  },
+  {
+   "day": 21,
+   "nights": 20,
+   "bats": 7882,
+   "food": 16,
+   "crew": 4,
+   "night": 1,
+   "bill": {
+    "day": 20,
+    "crew": 4,
+    "due": 1,
+    "food": 0,
+    "wages": 1,
+    "paid": 1,
+    "short": 0,
+    "walked": null,
+    "ate": {
+     "food": 4,
+     "meat": 0
+    },
+    "meat": {
+     "fed": 0,
+     "cuts": 0,
+     "labels": [],
+     "line": ""
+    }
+   },
+   "jobsDone": 33,
+   "tape": 40,
+   "rounds": 80,
+   "meds": 30
+  }
+ ],
+ "events": [
+  {
+   "t": "fight",
+   "why": "qd-ap03",
+   "day": 1,
+   "min": 484,
+   "size": {
+    "ours": 3,
+    "theirs": 1
+   },
+   "looted": true,
+   "bats": 290
+  },
+  {
+   "t": "fight",
+   "why": "qd-ap03",
+   "day": 1,
+   "min": 652,
+   "size": {
+    "ours": 3,
+    "theirs": 1
+   },
+   "looted": true,
+   "bats": 290
+  },
+  {
+   "t": "phone_board",
+   "day": 1,
+   "to": "Blues",
+   "pay": 280,
+   "title": "Clear the road to the clinic",
+   "of": 15
+  },
+  {
+   "t": "phone_board",
+   "day": 1,
+   "to": "Blues",
+   "pay": 280,
+   "title": "Clear the road to the clinic",
+   "of": 15
+  },
+  {
+   "t": "fight",
+   "why": "jb-road-clinic",
+   "day": 2,
+   "min": -63,
+   "size": {
+    "ours": 3,
+    "theirs": 3
+   },
+   "looted": true,
+   "bats": 363
+  },
+  {
+   "t": "fight",
+   "why": "jb-road-clinic",
+   "day": 2,
+   "min": 24,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 363
+  },
+  {
+   "t": "fight",
+   "why": "jb-road-clinic",
+   "day": 2,
+   "min": 84,
+   "size": {
+    "ours": 3,
+    "theirs": 3
+   },
+   "looted": true,
+   "bats": 363
+  },
+  {
+   "t": "phone_board",
+   "day": 2,
+   "to": "Volunteers",
+   "pay": 180,
+   "title": "Hold the farm tower one night",
+   "of": 15
+  },
+  {
+   "t": "fight",
+   "why": "qd-r01",
+   "day": 2,
+   "min": 439,
+   "size": {
+    "ours": 3,
+    "theirs": 1
+   },
+   "looted": true,
+   "bats": 643
+  },
+  {
+   "t": "fight",
+   "why": "qd-r01",
+   "day": 2,
+   "min": 499,
+   "size": {
+    "ours": 3,
+    "theirs": 3
+   },
+   "looted": true,
+   "bats": 823
+  },
+  {
+   "t": "phone_board",
+   "day": 2,
+   "to": "Blues",
+   "pay": 189,
+   "title": "Ride the cold van to the Reds",
+   "of": 14
+  },
+  {
+   "t": "fight",
+   "why": "jb-caravan-insulin",
+   "day": 2,
+   "min": 1302,
+   "size": {
+    "ours": 3,
+    "theirs": 3
+   },
+   "looted": true,
+   "bats": 1012
+  },
+  {
+   "t": "phone_board",
+   "day": 2,
+   "to": "Reds",
+   "pay": 192,
+   "title": "Keep the market standing two nights",
+   "of": 13
+  },
+  {
+   "t": "fight",
+   "why": "jb-hold-market",
+   "day": 3,
+   "min": -78,
+   "size": {
+    "ours": 3,
+    "theirs": 1
+   },
+   "looted": true,
+   "bats": 999
+  },
+  {
+   "t": "fight",
+   "why": "jb-hold-market",
+   "day": 3,
+   "min": -18,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 1191
+  },
+  {
+   "t": "phone_board",
+   "day": 3,
+   "to": "Church",
+   "pay": 198,
+   "title": "Find the stolen battery bank",
+   "of": 11
+  },
+  {
+   "t": "fight",
+   "why": "qd-aq03",
+   "day": 3,
+   "min": 230,
+   "size": {
+    "ours": 3,
+    "theirs": 5
+   },
+   "looted": true,
+   "bats": 1191
+  },
+  {
+   "t": "fight",
+   "why": "jb-clear-motel",
+   "day": 3,
+   "min": 489,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 1582
+  },
+  {
+   "t": "phone_board",
+   "day": 3,
+   "to": "Reds",
+   "pay": 215,
+   "title": "Walk the debt man to the next town",
+   "of": 10
+  },
+  {
+   "t": "fight",
+   "why": "qd-a02",
+   "day": 3,
+   "min": 850,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 1797
+  },
+  {
+   "t": "phone_board",
+   "day": 3,
+   "to": "Reds",
+   "pay": 167,
+   "title": "Get the pump handle back",
+   "of": 8
+  },
+  {
+   "t": "fight",
+   "why": "jb-stolen-handle",
+   "day": 4,
+   "min": -13,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 1970
+  },
+  {
+   "t": "phone_board",
+   "day": 4,
+   "to": "Volunteers",
+   "pay": 204,
+   "title": "Watch the clinic tent through the night",
+   "of": 6
+  },
+  {
+   "t": "phone_board",
+   "day": 4,
+   "to": "Volunteers",
+   "pay": 204,
+   "title": "Watch the clinic tent through the night",
+   "of": 6
+  },
+  {
+   "t": "fight",
+   "why": "jb-watch-clinic",
+   "day": 4,
+   "min": 1140,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 2137
+  },
+  {
+   "t": "fight",
+   "why": "jb-watch-clinic",
+   "day": 5,
+   "min": -90,
+   "size": {
+    "ours": 3,
+    "theirs": 1
+   },
+   "looted": true,
+   "bats": 2131
+  },
+  {
+   "t": "phone_board",
+   "day": 5,
+   "to": "Trades",
+   "pay": 156,
+   "title": "Get the press die out of the old can plant",
+   "of": 4
+  },
+  {
+   "t": "card",
+   "who": "PICHÓN",
+   "answer": "Stand and fight for it.A FIGHT",
+   "of": 3
+  },
+  {
+   "t": "fight",
+   "why": "jb-get-die",
+   "day": 5,
+   "min": 287,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 2335
+  },
+  {
+   "t": "phone_board",
+   "day": 5,
+   "to": "Anarchists",
+   "pay": 87,
+   "title": "Run the coyotes off the chicken pens",
+   "of": 3
+  },
+  {
+   "t": "phone_board",
+   "day": 5,
+   "to": "Anarchists",
+   "pay": 87,
+   "title": "Run the coyotes off the chicken pens",
+   "of": 3
+  },
+  {
+   "t": "fight",
+   "why": "jb-hunt-coyotes",
+   "day": 5,
+   "min": 1094,
+   "size": {
+    "ours": 3,
+    "theirs": 1
+   },
+   "looted": true,
+   "bats": 2491
+  },
+  {
+   "t": "fight",
+   "why": "jb-hunt-coyotes",
+   "day": 6,
+   "min": -119,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 2476
+  },
+  {
+   "t": "phone_board",
+   "day": 6,
+   "to": "Blues",
+   "pay": 164,
+   "title": "Run the squatters off the car lot",
+   "of": 3
+  },
+  {
+   "t": "phone_board",
+   "day": 6,
+   "to": "Blues",
+   "pay": 164,
+   "title": "Run the squatters off the car lot",
+   "of": 4
+  },
+  {
+   "t": "fight",
+   "why": "jb-clear-lot",
+   "day": 6,
+   "min": 511,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 2678
+  },
+  {
+   "t": "phone_board",
+   "day": 6,
+   "to": "Blues",
+   "pay": 219,
+   "title": "Move the fever camp off the well",
+   "of": 4
+  },
+  {
+   "t": "fight",
+   "why": "qd-s06",
+   "day": 6,
+   "min": 1290,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 2678
+  },
+  {
+   "t": "dropped",
+   "id": {
+    "id": "qd-s06",
+    "ok": true
+   },
+   "day": 6
+  },
+  {
+   "t": "phone_board",
+   "day": 6,
+   "to": "Anarchists",
+   "pay": 27,
+   "title": "Carry the ballot box from block seven",
+   "of": 3
+  },
+  {
+   "t": "phone_board",
+   "day": 7,
+   "to": "Reds",
+   "pay": 295,
+   "title": "Find the clerk who ran with the ledgers",
+   "of": 4
+  },
+  {
+   "t": "card",
+   "who": "THE BOX",
+   "answer": "Take the tape back to the client.",
+   "of": 3
+  },
+  {
+   "t": "phone_board",
+   "day": 7,
+   "to": "Church",
+   "pay": 168,
+   "title": "Hold the pump house till morning",
+   "of": 3
+  },
+  {
+   "t": "fight",
+   "why": "jb-hold-pumps",
+   "day": 8,
+   "min": -96,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 2912
+  },
+  {
+   "t": "phone_board",
+   "day": 8,
+   "to": "Network",
+   "pay": 298,
+   "title": "Get the drive out of the dead data center",
+   "of": 7
+  },
+  {
+   "t": "card",
+   "who": null,
+   "answer": null,
+   "of": null
+  },
+  {
+   "t": "phone_board",
+   "day": 8,
+   "to": "Network",
+   "pay": 298,
+   "title": "Get the drive out of the dead data center",
+   "of": 7
+  },
+  {
+   "t": "phone_board",
+   "day": 8,
+   "to": "Network",
+   "pay": 298,
+   "title": "Get the drive out of the dead data center",
+   "of": 7
+  },
+  {
+   "t": "card",
+   "who": "DEACON",
+   "answer": "Stand and fight for it.A FIGHT",
+   "of": 3
+  },
+  {
+   "t": "fight",
+   "why": "jb-get-reels",
+   "day": 8,
+   "min": 647,
+   "size": {
+    "ours": 3,
+    "theirs": 3
+   },
+   "looted": true,
+   "bats": 2912
+  },
+  {
+   "t": "phone_board",
+   "day": 8,
+   "to": "Network",
+   "pay": 311,
+   "title": "Get the drive out of the dead data center",
+   "of": 6
+  },
+  {
+   "t": "phone_board",
+   "day": 8,
+   "to": "Network",
+   "pay": 311,
+   "title": "Get the drive out of the dead data center",
+   "of": 6
+  },
+  {
+   "t": "phone_board",
+   "day": 9,
+   "to": "Remnants",
+   "pay": 507,
+   "title": "Clear the crew off the intake deck",
+   "of": 6
+  },
+  {
+   "t": "phone_board",
+   "day": 9,
+   "to": "Caravans",
+   "pay": 298,
+   "title": "Bring the cook's man home",
+   "of": 6
+  },
+  {
+   "t": "phone_board",
+   "day": 9,
+   "to": "Caravans",
+   "pay": 298,
+   "title": "Bring the cook's man home",
+   "of": 6
+  },
+  {
+   "t": "fight",
+   "why": "jb-escort-clinic",
+   "day": 9,
+   "min": 707,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 2988
+  },
+  {
+   "t": "fight",
+   "why": "jb-escort-clinic",
+   "day": 9,
+   "min": 819,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 2988
+  },
+  {
+   "t": "phone_board",
+   "day": 9,
+   "to": "Caravans",
+   "pay": 312,
+   "title": "Bring the cook's man home",
+   "of": 5
+  },
+  {
+   "t": "dropped",
+   "id": {
+    "id": "jb-hunt-teratorns",
+    "ok": true
+   },
+   "day": 9
+  },
+  {
+   "t": "phone_board",
+   "day": 9,
+   "to": "Blues",
+   "pay": 718,
+   "title": "Thin the bison herd on the old golf course",
+   "of": 6
+  },
+  {
+   "t": "fight",
+   "why": "road",
+   "day": 10,
+   "min": 40,
+   "size": {
+    "ours": 3,
+    "theirs": 3
+   },
+   "looted": true,
+   "bats": 3371
+  },
+  {
+   "t": "phone_board",
+   "day": 10,
+   "to": "Caravans",
+   "pay": 395,
+   "title": "Stand in the hole in the wall",
+   "of": 6
+  },
+  {
+   "t": "phone_board",
+   "day": 10,
+   "to": "Anarchists",
+   "pay": 223,
+   "title": "Walk the propane tanks to the truck stop",
+   "of": 7
+  },
+  {
+   "t": "phone_board",
+   "day": 10,
+   "to": "Reds",
+   "pay": 209,
+   "title": "Clear the water plant for the Reds",
+   "of": 7
+  },
+  {
+   "t": "phone_board",
+   "day": 11,
+   "to": "Reds",
+   "pay": 209,
+   "title": "Clear the water plant for the Reds",
+   "of": 8
+  },
+  {
+   "t": "fight",
+   "why": "jb-bid-water-reds",
+   "day": 11,
+   "min": -1,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 3350
+  },
+  {
+   "t": "phone_board",
+   "day": 11,
+   "to": "Caravans",
+   "pay": 380,
+   "title": "Ride the flour truck to the Church",
+   "of": 7
+  },
+  {
+   "t": "phone_board",
+   "day": 11,
+   "to": "Caravans",
+   "pay": 380,
+   "title": "Ride the flour truck to the Church",
+   "of": 8
+  },
+  {
+   "t": "fight",
+   "why": "jb-road-scrap",
+   "day": 11,
+   "min": 849,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 3559
+  },
+  {
+   "t": "fight",
+   "why": "jb-road-scrap",
+   "day": 11,
+   "min": 957,
+   "size": {
+    "ours": 3,
+    "theirs": 1
+   },
+   "looted": true,
+   "bats": 3559
+  },
+  {
+   "t": "phone_board",
+   "day": 11,
+   "to": "Caravans",
+   "pay": 393,
+   "title": "Ride the flour truck to the Church",
+   "of": 7
+  },
+  {
+   "t": "phone_board",
+   "day": 12,
+   "to": "Caravans",
+   "pay": 393,
+   "title": "Ride the flour truck to the Church",
+   "of": 9
+  },
+  {
+   "t": "phone_board",
+   "day": 12,
+   "to": "Caravans",
+   "pay": 391,
+   "title": "Ride the flour truck to the Church",
+   "of": 9
+  },
+  {
+   "t": "fight",
+   "why": "qd-aa01",
+   "day": 12,
+   "min": 1104,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 3659
+  },
+  {
+   "t": "fight",
+   "why": "qd-aa01",
+   "day": 12,
+   "min": 1239,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 3659
+  },
+  {
+   "t": "fight",
+   "why": "qd-aa01",
+   "day": 13,
+   "min": 19,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 3643
+  },
+  {
+   "t": "fight",
+   "why": "qd-aa01",
+   "day": 13,
+   "min": 155,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 3643
+  },
+  {
+   "t": "phone_board",
+   "day": 13,
+   "to": "Remnants",
+   "pay": 450,
+   "title": "Thin out the llamas that ate the garden",
+   "of": 10
+  },
+  {
+   "t": "phone_board",
+   "day": 13,
+   "to": "Remnants",
+   "pay": 450,
+   "title": "Thin out the llamas that ate the garden",
+   "of": 11
+  },
+  {
+   "t": "fight",
+   "why": "road",
+   "day": 13,
+   "min": 731,
+   "size": {
+    "ours": 3,
+    "theirs": 5
+   },
+   "looted": true,
+   "bats": 3981
+  },
+  {
+   "t": "phone_board",
+   "day": 13,
+   "to": "Remnants",
+   "pay": 452,
+   "title": "Thin out the llamas that ate the garden",
+   "of": 12
+  },
+  {
+   "t": "fight",
+   "why": "road",
+   "day": 14,
+   "min": -47,
+   "size": {
+    "ours": 3,
+    "theirs": 5
+   },
+   "looted": true,
+   "bats": 3964
+  },
+  {
+   "t": "phone_board",
+   "day": 14,
+   "to": "Blues",
+   "pay": 564,
+   "title": "Get the clinic's boxes back",
+   "of": 14
+  },
+  {
+   "t": "phone_board",
+   "day": 14,
+   "to": "Blues",
+   "pay": 564,
+   "title": "Get the clinic's boxes back",
+   "of": 14
+  },
+  {
+   "t": "fight",
+   "why": "jb-stolen-meds",
+   "day": 14,
+   "min": 613,
+   "size": {
+    "ours": 3,
+    "theirs": 5
+   },
+   "looted": true,
+   "bats": 3964
+  },
+  {
+   "t": "fight",
+   "why": "jb-stolen-meds",
+   "day": 14,
+   "min": 673,
+   "size": {
+    "ours": 3,
+    "theirs": 3
+   },
+   "looted": true,
+   "bats": 3964
+  },
+  {
+   "t": "phone_board",
+   "day": 14,
+   "to": "Remnants",
+   "pay": 483,
+   "title": "Thin out the llamas that ate the garden",
+   "of": 13
+  },
+  {
+   "t": "phone_board",
+   "day": 15,
+   "to": "Mob",
+   "pay": 494,
+   "title": "Take back what they kept",
+   "of": 16
+  },
+  {
+   "t": "phone_board",
+   "day": 15,
+   "to": "Network",
+   "pay": 550,
+   "title": "Bring the seed sacks up from the river",
+   "of": 17
+  },
+  {
+   "t": "phone_board",
+   "day": 15,
+   "to": "Network",
+   "pay": 550,
+   "title": "Bring the seed sacks up from the river",
+   "of": 17
+  },
+  {
+   "t": "phone_board",
+   "day": 15,
+   "to": "Church",
+   "pay": 584,
+   "title": "Hold the grow house when the power is out",
+   "of": 17
+  },
+  {
+   "t": "fight",
+   "why": "jk-farm-mob",
+   "day": 15,
+   "min": 734,
+   "size": {
+    "ours": 3,
+    "theirs": 6
+   },
+   "looted": true,
+   "bats": 4564
+  },
+  {
+   "t": "fight",
+   "why": "jk-farm-mob",
+   "day": 15,
+   "min": 1140,
+   "size": {
+    "ours": 3,
+    "theirs": 3
+   },
+   "looted": true,
+   "bats": 4564
+  },
+  {
+   "t": "fight",
+   "why": "jb-bid-hall-church",
+   "day": 15,
+   "min": 1318,
+   "size": {
+    "ours": 3,
+    "theirs": 3
+   },
+   "looted": true,
+   "bats": 5148
+  },
+  {
+   "t": "phone_board",
+   "day": 16,
+   "to": "Network",
+   "pay": 587,
+   "title": "Bring the seed sacks up from the river",
+   "of": 16
+  },
+  {
+   "t": "fight",
+   "why": "jk-patrol-wash",
+   "day": 16,
+   "min": 546,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 5473
+  },
+  {
+   "t": "fight",
+   "why": "jk-patrol-wash",
+   "day": 16,
+   "min": 627,
+   "size": {
+    "ours": 3,
+    "theirs": 3
+   },
+   "looted": true,
+   "bats": 5473
+  },
+  {
+   "t": "phone_board",
+   "day": 16,
+   "to": "Network",
+   "pay": 601,
+   "title": "Bring the seed sacks up from the river",
+   "of": 15
+  },
+  {
+   "t": "phone_board",
+   "day": 16,
+   "to": "Reds",
+   "pay": 531,
+   "title": "Walk the two pump posts and back",
+   "of": 16
+  },
+  {
+   "t": "fight",
+   "why": "jk-patrol-dam",
+   "day": 16,
+   "min": 1316,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 5636
+  },
+  {
+   "t": "dropped",
+   "id": {
+    "id": "jk-patrol-dam",
+    "ok": true
+   },
+   "day": 16
+  },
+  {
+   "t": "phone_board",
+   "day": 16,
+   "to": "Anarchists",
+   "pay": 378,
+   "title": "Kill the wild bulls at the pumps",
+   "of": 15
+  },
+  {
+   "t": "phone_board",
+   "day": 17,
+   "to": "Network",
+   "pay": 489,
+   "title": "Stand in the hole in the wall",
+   "of": 15
+  },
+  {
+   "t": "phone_board",
+   "day": 17,
+   "to": "Caravans",
+   "pay": 459,
+   "title": "Ride the flour truck to the Church",
+   "of": 15
+  },
+  {
+   "t": "fight",
+   "why": "road",
+   "day": 17,
+   "min": 753,
+   "size": {
+    "ours": 3,
+    "theirs": 4
+   },
+   "looted": true,
+   "bats": 5624
+  },
+  {
+   "t": "phone_board",
+   "day": 17,
+   "to": "Caravans",
+   "pay": 461,
+   "title": "Ride the flour truck to the Church",
+   "of": 15
+  },
+  {
+   "t": "fight",
+   "why": "qd-ap19",
+   "day": 17,
+   "min": 1034,
+   "size": {
+    "ours": 3,
+    "theirs": 7
+   },
+   "looted": true,
+   "bats": 5907
+  },
+  {
+   "t": "phone_board",
+   "day": 17,
+   "to": "Caravans",
+   "pay": 476,
+   "title": "Ride the flour truck to the Church",
+   "of": 14
+  },
+  {
+   "t": "phone_board",
+   "day": 18,
+   "to": "Anarchists",
+   "pay": 262,
+   "title": "Run the hogs out of the wash camps",
+   "of": 14
+  },
+  {
+   "t": "fight",
+   "why": "jb-stolen-seeds",
+   "day": 18,
+   "min": 474,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 5891
+  },
+  {
+   "t": "phone_board",
+   "day": 18,
+   "to": "Blues",
+   "pay": 603,
+   "title": "Thin out the llamas that ate the garden",
+   "of": 14
+  },
+  {
+   "t": "fight",
+   "why": "jb-hunt-llamas",
+   "day": 18,
+   "min": 862,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 6252
+  },
+  {
+   "t": "fight",
+   "why": "jb-hunt-llamas",
+   "day": 18,
+   "min": 970,
+   "size": {
+    "ours": 3,
+    "theirs": 2
+   },
+   "looted": true,
+   "bats": 6252
+  },
+  {
+   "t": "phone_board",
+   "day": 18,
+   "to": "Caravans",
+   "pay": 507,
+   "title": "Ride the flour truck to the Church",
+   "of": 12
+  },
+  {
+   "t": "phone_board",
+   "day": 19,
+   "to": "Mob",
+   "pay": 658,
+   "title": "Get our people out of their pens",
+   "of": 11
+  },
+  {
+   "t": "card",
+   "who": "WENDELL",
+   "answer": "“We'll bring them.”",
+   "of": 2
+  },
+  {
+   "t": "phone_board",
+   "day": 19,
+   "to": "Mob",
+   "pay": 658,
+   "title": "Get our people out of their pens",
+   "of": 11
+  },
+  {
+   "t": "fight",
+   "why": "web-betrayed-free",
+   "day": 19,
+   "min": 590,
+   "size": {
+    "ours": 3,
+    "theirs": 3
+   },
+   "looted": true,
+   "bats": 6886
+  },
+  {
+   "t": "phone_board",
+   "day": 19,
+   "to": "Reds",
+   "pay": 442,
+   "title": "Get the cash box back",
+   "of": 10
+  },
+  {
+   "t": "phone_board",
+   "day": 19,
+   "to": "Caravans",
+   "pay": 518,
+   "title": "Ride the flour truck to the Church",
+   "of": 10
+  },
+  {
+   "t": "phone_board",
+   "day": 19,
+   "to": "Caravans",
+   "pay": 518,
+   "title": "Ride the flour truck to the Church",
+   "of": 10
+  },
+  {
+   "t": "fight",
+   "why": "road",
+   "day": 20,
+   "min": 43,
+   "size": {
+    "ours": 4,
+    "theirs": 6
+   },
+   "looted": true,
+   "bats": 7519
+  },
+  {
+   "t": "phone_board",
+   "day": 20,
+   "to": "Caravans",
+   "pay": 554,
+   "title": "Stand in the hole in the wall",
+   "of": 10
+  },
+  {
+   "t": "phone_board",
+   "day": 20,
+   "to": "Reds",
+   "pay": 443,
+   "title": "Get the cash box back",
+   "of": 11
+  },
+  {
+   "t": "fight",
+   "why": "jb-find-clerk",
+   "day": 20,
+   "min": 802,
+   "size": {
+    "ours": 4,
+    "theirs": 5
+   },
+   "looted": true,
+   "bats": 7510
+  },
+  {
+   "t": "phone_board",
+   "day": 20,
+   "to": "Cartel",
+   "pay": 757,
+   "title": "Clear the crew off the intake deck",
+   "of": 10
+  }
+ ],
+ "towns": [
+  {
+   "town": "Homeless",
+   "day": 1,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "COME BACKFetch the paint for the hall signMARI LUZ, THE SIGN PAINTER 86 batteries · 3 H 30 TO 6 H 10",
+    "pay": 86,
+    "job": {
+     "id": "qd-ap03",
+     "title": "Fetch the paint for the hall sign",
+     "pay": 86,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Homeless"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKBurn the still in the car washPEPE GARZA, WHO KEEPS THE HOMELESS' FIRE GOING 36 batteries · 2 H 10",
+     "pay": 36,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKFetch the paint for the hall signMARI LUZ, THE SIGN PAINTER 86 batteries · 3 H 30 TO 6 H 10",
+     "pay": 86,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 290,
+   "batsOut": 290,
+   "foodIn": 21,
+   "foodOut": 21
+  },
+  {
+   "town": "Homeless",
+   "day": 1,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [
+    {
+     "t": "COME BACKBurn the still in the car washPEPE GARZA, WHO KEEPS THE HOMELESS' FIRE GOING 36 batteries · 2 H 10",
+     "pay": 36,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 376,
+   "batsOut": 376,
+   "foodIn": 21,
+   "foodOut": 21
+  },
+  {
+   "town": "Blues",
+   "day": 1,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "COME BACKClear the road to the clinicCHEMA ROBLES, WHO DRIVES THE BLUES' CLINIC VAN 280 batteries · 2 H 30",
+    "pay": 280,
+    "job": {
+     "id": "jb-road-clinic",
+     "title": "Clear the road to the clinic",
+     "pay": 280,
+     "skulls": 2,
+     "plays": "road-crews",
+     "stage": "legs",
+     "from": "Blues"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THERERide the cold van to the RedsOFELIA STRAND, WHO RUNS THE BLUES' PHARMACY 170 batteries · 8 H 20",
+     "pay": 170,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKClear the road to the clinicCHEMA ROBLES, WHO DRIVES THE BLUES' CLINIC VAN 280 batteries · 2 H 30",
+     "pay": 280,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKFind the caravan four days lateOLD KASPER, THE CARAVAN MASTER 37 batteries · 3 H 40",
+     "pay": 37,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 376,
+   "batsOut": 376,
+   "foodIn": 21,
+   "foodOut": 21
+  },
+  {
+   "town": "Blues",
+   "day": 2,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "PAID THEREHold the farm tower one nightMARISOL OKAFOR, THE GROWER 180 batteries",
+    "pay": 180,
+    "job": {
+     "id": "qd-r01",
+     "title": "Hold the farm tower one night",
+     "pay": 180,
+     "skulls": 1,
+     "plays": "hold-defend",
+     "stage": "hold",
+     "from": "Volunteers"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THEREHold the farm tower one nightMARISOL OKAFOR, THE GROWER 180 batteries",
+     "pay": 180,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 643,
+   "batsOut": 643,
+   "foodIn": 18,
+   "foodOut": 18
+  },
+  {
+   "town": "Volunteers",
+   "day": 2,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 823,
+   "batsOut": 823,
+   "foodIn": 18,
+   "foodOut": 18
+  },
+  {
+   "town": "Blues",
+   "day": 2,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "PAID THERERide the cold van to the RedsOFELIA STRAND, WHO RUNS THE BLUES' PHARMACY 189 batteries · 8 H 50",
+    "pay": 189,
+    "job": {
+     "id": "jb-caravan-insulin",
+     "title": "Ride the cold van to the Reds",
+     "pay": 189,
+     "skulls": 2,
+     "plays": "haul-caravan",
+     "stage": "haul",
+     "from": "Blues"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THERERide the cold van to the RedsOFELIA STRAND, WHO RUNS THE BLUES' PHARMACY 189 batteries · 8 H 50",
+     "pay": 189,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKFind the caravan four days lateOLD KASPER, THE CARAVAN MASTER 47 batteries · 3 H 50",
+     "pay": 47,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 823,
+   "batsOut": 823,
+   "foodIn": 18,
+   "foodOut": 18
+  },
+  {
+   "town": "Reds",
+   "day": 2,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "PAID THEREKeep the market standing two nightsSEÑORA QUINTERO, WHO RENTS THE STALLS 192 batteries",
+    "pay": 192,
+    "job": {
+     "id": "jb-hold-market",
+     "title": "Keep the market standing two nights",
+     "pay": 192,
+     "skulls": 2,
+     "plays": "hold-defend",
+     "stage": "hold",
+     "from": "Reds"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THEREWalk the debt man to the next townABOGADO ERNESTO PAZ, WHO KEEPS THE REDS' BOOK OF WHO OWES 38 batte",
+     "pay": 38,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKGet the pump handle backDON FÉLIX RAMOS, WHO WORKS THE CAMP WELL 118 batteries · 3 H",
+     "pay": 118,
+     "stars": 0
+    },
+    {
+     "t": "PAID THEREKeep the market standing two nightsSEÑORA QUINTERO, WHO RENTS THE STALLS 192 batteries",
+     "pay": 192,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 1012,
+   "batsOut": 1012,
+   "foodIn": 18,
+   "foodOut": 18
+  },
+  {
+   "town": "Church",
+   "day": 3,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "COME BACKFind the stolen battery bankSEÑORA GARZA, FROM THE TIRE SHOP 197 batteries · 3 H 50",
+    "pay": 197,
+    "job": {
+     "id": "qd-aq03",
+     "title": "Find the stolen battery bank",
+     "pay": 197,
+     "skulls": 2,
+     "plays": "recover-return",
+     "stage": "get",
+     "from": "Church"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKFind the stolen battery bankSEÑORA GARZA, FROM THE TIRE SHOP 197 batteries · 3 H 50",
+     "pay": 197,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKFollow the man who brings the drugSOR INÉS, WHO RUNS THE CLINIC AND COUNTS THE OVERDOSES 82 batteries",
+     "pay": 82,
+     "stars": 0
+    },
+    {
+     "t": "PAID THEREClear the crew out of the motelMADRE INÉS, WHO RUNS THE SOUP LINE 177 batteries · 1 H 40",
+     "pay": 177,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 1191,
+   "batsOut": 1191,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Church",
+   "day": 3,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "PAID THEREClear the crew out of the motelMADRE INÉS, WHO RUNS THE SOUP LINE 194 batteries · 1 H 30",
+    "pay": 194,
+    "job": {
+     "id": "jb-clear-motel",
+     "title": "Clear the crew out of the motel",
+     "pay": 194,
+     "skulls": 2,
+     "plays": "clear-camp",
+     "stage": "camp",
+     "from": "Church"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKFollow the man who brings the drugSOR INÉS, WHO RUNS THE CLINIC AND COUNTS THE OVERDOSES 90 batteries",
+     "pay": 90,
+     "stars": 0
+    },
+    {
+     "t": "PAID THEREClear the crew out of the motelMADRE INÉS, WHO RUNS THE SOUP LINE 194 batteries · 1 H 30",
+     "pay": 194,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 1388,
+   "batsOut": 1388,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Reds",
+   "day": 3,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "PAID THEREWalk the debt man to the next townABOGADO ERNESTO PAZ, WHO KEEPS THE REDS' BOOK OF WHO OWES 215 batt",
+    "pay": 215,
+    "job": {
+     "id": "jb-envoy-ledger",
+     "title": "Walk the debt man to the next town",
+     "pay": 215,
+     "skulls": 2,
+     "plays": "envoy",
+     "stage": "legs",
+     "from": "Reds"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THEREWalk the debt man to the next townABOGADO ERNESTO PAZ, WHO KEEPS THE REDS' BOOK OF WHO OWES 215 batt",
+     "pay": 215,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKGet the pump handle backDON FÉLIX RAMOS, WHO WORKS THE CAMP WELL 150 batteries · 2 H 10",
+     "pay": 150,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 1582,
+   "batsOut": 1582,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Church",
+   "day": 3,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "PAID THERERide shotgun to the salt campYESENIA OCHOA, THE WELDER 180 batteries · 4 H 30",
+    "pay": 180,
+    "job": {
+     "id": "qd-a02",
+     "title": "Ride shotgun to the salt camp",
+     "pay": 180,
+     "skulls": 1,
+     "plays": "haul-caravan",
+     "stage": "haul",
+     "from": "Church"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKFollow the man who brings the drugSOR INÉS, WHO RUNS THE CLINIC AND COUNTS THE OVERDOSES 102 batterie",
+     "pay": 102,
+     "stars": 0
+    },
+    {
+     "t": "PAID THERERide shotgun to the salt campYESENIA OCHOA, THE WELDER 180 batteries · 4 H 30",
+     "pay": 180,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 1797,
+   "batsOut": 1797,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Reds",
+   "day": 3,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "COME BACKGet the pump handle backDON FÉLIX RAMOS, WHO WORKS THE CAMP WELL 167 batteries · 4 H 30",
+    "pay": 167,
+    "job": {
+     "id": "jb-stolen-handle",
+     "title": "Get the pump handle back",
+     "pay": 167,
+     "skulls": 1,
+     "plays": "stolen",
+     "stage": "legs",
+     "from": "Reds"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKGet the pump handle backDON FÉLIX RAMOS, WHO WORKS THE CAMP WELL 167 batteries · 4 H 30",
+     "pay": 167,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 1977,
+   "batsOut": 1977,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Reds",
+   "day": 4,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2137,
+   "batsOut": 2137,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Volunteers",
+   "day": 4,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "COME BACKWatch the clinic tent through the nightDR. IMANI OKOYE, WHO RUNS THE VOLUNTEERS' CLINIC TENT 204 batt",
+    "pay": 204,
+    "job": {
+     "id": "jb-watch-clinic",
+     "title": "Watch the clinic tent through the night",
+     "pay": 204,
+     "skulls": 1,
+     "plays": "night-watch",
+     "stage": "legs",
+     "from": "Volunteers"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKWatch the clinic tent through the nightDR. IMANI OKOYE, WHO RUNS THE VOLUNTEERS' CLINIC TENT 204 batt",
+     "pay": 204,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 2137,
+   "batsOut": 2137,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Volunteers",
+   "day": 5,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2335,
+   "batsOut": 2335,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Trades",
+   "day": 5,
+   "bought": 0,
+   "soldJunk": {
+    "at": "arms",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "COME BACKGet the press die out of the old can plantABUELA ROSARIO TAFOYA, WHO RUNS THE TRADES' MACHINE SHOP 15",
+    "pay": 156,
+    "job": {
+     "id": "jb-get-die",
+     "title": "Get the press die out of the old can plant",
+     "pay": 156,
+     "skulls": 1,
+     "plays": "obtain",
+     "stage": "legs",
+     "from": "Trades"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKGet the press die out of the old can plantABUELA ROSARIO TAFOYA, WHO RUNS THE TRADES' MACHINE SHOP 15",
+     "pay": 156,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 2335,
+   "batsOut": 2335,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Trades",
+   "day": 5,
+   "bought": 0,
+   "soldJunk": {
+    "at": "arms",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2491,
+   "batsOut": 2491,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Anarchists",
+   "day": 5,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "COME BACKRun the coyotes off the chicken pensABUELA NIEVES, WHO KEEPS THE HENS BEHIND THE LAUNDROMAT 87 batter",
+    "pay": 87,
+    "job": {
+     "id": "jb-hunt-coyotes",
+     "title": "Run the coyotes off the chicken pens",
+     "pay": 87,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Anarchists"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKRun the coyotes off the chicken pensABUELA NIEVES, WHO KEEPS THE HENS BEHIND THE LAUNDROMAT 87 batter",
+     "pay": 87,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKFind the singer who walked offROOK, WHO BOOKS THE ANARCHISTS' SHOWS 26 batteries · 7 H 10",
+     "pay": 26,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 2491,
+   "batsOut": 2491,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Anarchists",
+   "day": 6,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [
+    {
+     "t": "COME BACKCarry the ballot box from block sevenABUELA TONA, WHO RUNS THE COUNT 27 batteries · 3 H",
+     "pay": 27,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 2563,
+   "batsOut": 2563,
+   "foodIn": 6,
+   "foodOut": 6
+  },
+  {
+   "town": "Blues",
+   "day": 6,
+   "bought": 9,
+   "soldJunk": null,
+   "took": {
+    "offer": "PAID THERERun the squatters off the car lotCHUY VALDÉS, WHO WANTS HIS LOT BACK 164 batteries · 1 H",
+    "pay": 164,
+    "job": {
+     "id": "jb-clear-lot",
+     "title": "Run the squatters off the car lot",
+     "pay": 164,
+     "skulls": 1,
+     "plays": "clear-camp",
+     "stage": "camp",
+     "from": "Blues"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THERERun the squatters off the car lotCHUY VALDÉS, WHO WANTS HIS LOT BACK 164 batteries · 1 H",
+     "pay": 164,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 2563,
+   "batsOut": 2514,
+   "foodIn": 6,
+   "foodOut": 15
+  },
+  {
+   "town": "Network",
+   "day": 6,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2678,
+   "batsOut": 2678,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Blues",
+   "day": 6,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "PAID THEREMove the fever camp off the wellSISTER INES, THE NURSE 219 batteries · 7 H 20",
+    "pay": 219,
+    "job": {
+     "id": "qd-s06",
+     "title": "Move the fever camp off the well",
+     "pay": 219,
+     "skulls": 1,
+     "plays": "haul-caravan",
+     "stage": "haul",
+     "from": "Blues"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THEREMove the fever camp off the wellSISTER INES, THE NURSE 219 batteries · 7 H 20",
+     "pay": 219,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 2678,
+   "batsOut": 2678,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Anarchists",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "COME BACKCarry the ballot box from block sevenABUELA TONA, WHO RUNS THE COUNT 27 batteries · 2 H 10",
+    "pay": 27,
+    "job": {
+     "id": "qd-s08",
+     "title": "Carry the ballot box from block seven",
+     "pay": 27,
+     "skulls": 1,
+     "plays": "recover-return",
+     "stage": "get",
+     "from": "Anarchists"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKCarry the ballot box from block sevenABUELA TONA, WHO RUNS THE COUNT 27 batteries · 2 H 10",
+     "pay": 27,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 2666,
+   "batsOut": 2666,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Anarchists",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2693,
+   "batsOut": 2693,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Reds",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "COME BACKFind where the three a.m. voice comes fromNACHO RADIO, WHO FIXES RADIOS FOR FOOD 66 batteries · 5 H 3",
+    "pay": 66,
+    "job": {
+     "id": "jk-signal-voice",
+     "title": "Find where the three a.m. voice comes from",
+     "pay": 66,
+     "skulls": 1,
+     "plays": "signal",
+     "stage": "legs",
+     "from": "Reds"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKFind where the three a.m. voice comes fromNACHO RADIO, WHO FIXES RADIOS FOR FOOD 66 batteries · 5 H 3",
+     "pay": 66,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 2693,
+   "batsOut": 2693,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Reds",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2759,
+   "batsOut": 2759,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Church",
+   "day": 7,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "PAID THEREHold the pump house till morningDON ABEL, WHO KEEPS THE WATER RUNNING 168 batteries",
+    "pay": 168,
+    "job": {
+     "id": "jb-hold-pumps",
+     "title": "Hold the pump house till morning",
+     "pay": 168,
+     "skulls": 1,
+     "plays": "hold-defend",
+     "stage": "hold",
+     "from": "Church"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THEREHold the pump house till morningDON ABEL, WHO KEEPS THE WATER RUNNING 168 batteries",
+     "pay": 168,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 2759,
+   "batsOut": 2759,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Network",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2912,
+   "batsOut": 2912,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Mob",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2912,
+   "batsOut": 2912,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Network",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2912,
+   "batsOut": 2912,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Colorful",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": {
+    "at": "arms",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "COME BACKGet the club's film reels backMARI DUARTE, WHO RUNS THE COLORFUL'S CLUB 142 batteries · 3 H",
+    "pay": 142,
+    "job": {
+     "id": "jb-get-reels",
+     "title": "Get the club's film reels back",
+     "pay": 142,
+     "skulls": 3,
+     "plays": "obtain",
+     "stage": "legs",
+     "from": "Colorful"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKGet the club's film reels backMARI DUARTE, WHO RUNS THE COLORFUL'S CLUB 142 batteries · 3 H",
+     "pay": 142,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 2912,
+   "batsOut": 2912,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Colorful",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": {
+    "at": "arms",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 3054,
+   "batsOut": 3054,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Network",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 3054,
+   "batsOut": 3054,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Caravans",
+   "day": 8,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 3054,
+   "batsOut": 3054,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Network",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 3041,
+   "batsOut": 3041,
+   "foodIn": 6,
+   "foodOut": 6
+  },
+  {
+   "town": "Caravans",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 3041,
+   "batsOut": 3041,
+   "foodIn": 6,
+   "foodOut": 6
+  },
+  {
+   "town": "Remnants",
+   "day": 9,
+   "bought": 9,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 3041,
+   "batsOut": 2988,
+   "foodIn": 6,
+   "foodOut": 15
+  },
+  {
+   "town": "Caravans",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 2988,
+   "batsOut": 2988,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Cartel",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "PAID THERERide with the clinic's van to the hospitalDOCTORA AMAYA, WHO RUNS THE CLINIC OUT OF A SCHOOL 396 bat",
+    "pay": 396,
+    "job": {
+     "id": "jb-escort-clinic",
+     "title": "Ride with the clinic's van to the hospital",
+     "pay": 396,
+     "skulls": 3,
+     "plays": "haul-caravan",
+     "stage": "haul",
+     "from": "Cartel"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THERERide with the clinic's van to the hospitalDOCTORA AMAYA, WHO RUNS THE CLINIC OUT OF A SCHOOL 396 bat",
+     "pay": 396,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 2988,
+   "batsOut": 2988,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Caravans",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 3384,
+   "batsOut": 3384,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Homeless",
+   "day": 9,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "COME BACKBring down the big birds over the dumpNENA QUEZADA, WHO PICKS THE LANDFILL FOR COPPER 151 batteries ·",
+    "pay": 151,
+    "job": {
+     "id": "jb-hunt-teratorns",
+     "title": "Bring down the big birds over the dump",
+     "pay": 151,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Homeless"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKBring down the big birds over the dumpNENA QUEZADA, WHO PICKS THE LANDFILL FOR COPPER 151 batteries ·",
+     "pay": 151,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 3384,
+   "batsOut": 3384,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Caravans",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 3371,
+   "batsOut": 3371,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Volunteers",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 3371,
+   "batsOut": 3371,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Anarchists",
+   "day": 10,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [
+    {
+     "t": "COME BACKFind out what is in the stewDOÑA CHELO, WHOSE GRANDSON EATS AT THE STEW CART 31 batteries · 2 H 10",
+     "pay": 31,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 3371,
+   "batsOut": 3350,
+   "foodIn": 12,
+   "foodOut": 9
+  },
+  {
+   "town": "Reds",
+   "day": 11,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "COME BACKClear the water plant for the RedsWHITFIELD AMES, WHO KEEPS THE REDS' ACCOUNTS 209 batteries · 1 H",
+    "pay": 209,
+    "job": {
+     "id": "jb-bid-water-reds",
+     "title": "Clear the water plant for the Reds",
+     "pay": 209,
+     "skulls": 1,
+     "plays": "bid",
+     "stage": "legs",
+     "from": "Reds"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKClear the water plant for the RedsWHITFIELD AMES, WHO KEEPS THE REDS' ACCOUNTS 209 batteries · 1 H",
+     "pay": 209,
+     "stars": 0
+    },
+    {
+     "t": "PAID THERECarry the sealed letter over the passMR ABERNATHY, THE TOWER'S CLERK 91 batteries · 7 H",
+     "pay": 91,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 3350,
+   "batsOut": 3350,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Reds",
+   "day": 11,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 3559,
+   "batsOut": 3559,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Caravans",
+   "day": 11,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 3559,
+   "batsOut": 3559,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Trades",
+   "day": 11,
+   "bought": 0,
+   "soldJunk": {
+    "at": "arms",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "COME BACKClear the two tolls on the scrap roadRUTH DELGADO, WHO RUNS THE TRADES' SCRAP SCALE 142 batteries · 1",
+    "pay": 142,
+    "job": {
+     "id": "jb-road-scrap",
+     "title": "Clear the two tolls on the scrap road",
+     "pay": 142,
+     "skulls": 1,
+     "plays": "road-crews",
+     "stage": "legs",
+     "from": "Trades"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKClear the two tolls on the scrap roadRUTH DELGADO, WHO RUNS THE TRADES' SCRAP SCALE 142 batteries · 1",
+     "pay": 142,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 3559,
+   "batsOut": 3559,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Trades",
+   "day": 11,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 3701,
+   "batsOut": 3691,
+   "foodIn": 9,
+   "foodOut": 6
+  },
+  {
+   "town": "Caravans",
+   "day": 12,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 3691,
+   "batsOut": 3691,
+   "foodIn": 6,
+   "foodOut": 6
+  },
+  {
+   "town": "Blues",
+   "day": 12,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 3691,
+   "batsOut": 3691,
+   "foodIn": 6,
+   "foodOut": 6
+  },
+  {
+   "town": "Caravans",
+   "day": 12,
+   "bought": 9,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 3691,
+   "batsOut": 3659,
+   "foodIn": 6,
+   "foodOut": 15
+  },
+  {
+   "town": "Church",
+   "day": 12,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "COME BACKClear the dogs off the back wallDOLORES PIKE, WHO COUNTS THE CHICKENS 338 batteries · 6 H 10 TO 11 H",
+    "pay": 338,
+    "job": {
+     "id": "qd-aa01",
+     "title": "Clear the dogs off the back wall",
+     "pay": 338,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Church"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKClear the dogs off the back wallDOLORES PIKE, WHO COUNTS THE CHICKENS 338 batteries · 6 H 10 TO 11 H",
+     "pay": 338,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 3659,
+   "batsOut": 3659,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Church",
+   "day": 13,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 3981,
+   "batsOut": 3981,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Remnants",
+   "day": 13,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 3981,
+   "batsOut": 3981,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Mob",
+   "day": 13,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 3981,
+   "batsOut": 3981,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Blues",
+   "day": 14,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "COME BACKGet the clinic's boxes backENFERMERO TITO LARA, WHO COUNTS THE PILLS AT THE CLINIC 564 batteries · 4 ",
+    "pay": 564,
+    "job": {
+     "id": "jb-stolen-meds",
+     "title": "Get the clinic's boxes back",
+     "pay": 564,
+     "skulls": 2,
+     "plays": "stolen",
+     "stage": "legs",
+     "from": "Blues"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKGet the clinic's boxes backENFERMERO TITO LARA, WHO COUNTS THE PILLS AT THE CLINIC 564 batteries · 4 ",
+     "pay": 564,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 3964,
+   "batsOut": 3964,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Blues",
+   "day": 14,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "PAID THERECarry the deed to the courthouseLICENCIADO BARRERA, WHO STILL FILES PAPERS NOBODY READS 75 batteries",
+    "pay": 75,
+    "job": {
+     "id": "jb-carry-deed",
+     "title": "Carry the deed to the courthouse",
+     "pay": 75,
+     "skulls": 2,
+     "plays": "carry",
+     "stage": "carry",
+     "from": "Blues"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THERECarry the deed to the courthouseLICENCIADO BARRERA, WHO STILL FILES PAPERS NOBODY READS 75 batteries",
+     "pay": 75,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 4528,
+   "batsOut": 4528,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Remnants",
+   "day": 15,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 4589,
+   "batsOut": 4589,
+   "foodIn": 6,
+   "foodOut": 6
+  },
+  {
+   "town": "Network",
+   "day": 15,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 4589,
+   "batsOut": 4589,
+   "foodIn": 6,
+   "foodOut": 6
+  },
+  {
+   "town": "Church",
+   "day": 15,
+   "bought": 9,
+   "soldJunk": null,
+   "took": {
+    "offer": "COME BACKHold the grow house when the power is outSAL BENEDETTI, WHO RUNS THE MOB'S FARMS 584 batteries · 10 H",
+    "pay": 584,
+    "job": {
+     "id": "jk-farm-mob",
+     "title": "Hold the grow house when the power is out",
+     "pay": 584,
+     "skulls": 2,
+     "plays": "farm",
+     "stage": "legs",
+     "from": "Church"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKClear the market hall for a shelterHERMANA LUZ OCAMPO, WHO RUNS THE CHURCH'S SOUP LINE 324 batteries ",
+     "pay": 324,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKHold the grow house when the power is outSAL BENEDETTI, WHO RUNS THE MOB'S FARMS 584 batteries · 10 H",
+     "pay": 584,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 4589,
+   "batsOut": 4564,
+   "foodIn": 6,
+   "foodOut": 15
+  },
+  {
+   "town": "Church",
+   "day": 15,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "COME BACKClear the market hall for a shelterHERMANA LUZ OCAMPO, WHO RUNS THE CHURCH'S SOUP LINE 337 batteries ",
+    "pay": 337,
+    "job": {
+     "id": "jb-bid-hall-church",
+     "title": "Clear the market hall for a shelter",
+     "pay": 337,
+     "skulls": 3,
+     "plays": "bid",
+     "stage": "legs",
+     "from": "Church"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKClear the market hall for a shelterHERMANA LUZ OCAMPO, WHO RUNS THE CHURCH'S SOUP LINE 337 batteries ",
+     "pay": 337,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 5148,
+   "batsOut": 5148,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Church",
+   "day": 16,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 5473,
+   "batsOut": 5473,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Network",
+   "day": 16,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 5473,
+   "batsOut": 5473,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Colorful",
+   "day": 16,
+   "bought": 0,
+   "soldJunk": null,
+   "took": {
+    "offer": "COME BACKRide the wash line and backDOÑA INÉS, WHO COUNTS THE WATER 218 batteries · 4 H",
+    "pay": 218,
+    "job": {
+     "id": "jk-patrol-wash",
+     "title": "Ride the wash line and back",
+     "pay": 218,
+     "skulls": 1,
+     "plays": "patrol",
+     "stage": "patrol",
+     "from": "Colorful"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKRide the wash line and backDOÑA INÉS, WHO COUNTS THE WATER 218 batteries · 4 H",
+     "pay": 218,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 5473,
+   "batsOut": 5473,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Volunteers",
+   "day": 16,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 5473,
+   "batsOut": 5473,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Trades",
+   "day": 16,
+   "bought": 0,
+   "soldJunk": {
+    "at": "arms",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 5473,
+   "batsOut": 5473,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Colorful",
+   "day": 16,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 5636,
+   "batsOut": 5636,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Reds",
+   "day": 16,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "COME BACKWalk the two pump posts and backINGENIERO ROBLES, WHO KEEPS THE TURBINES 531 batteries · 3 H 50",
+    "pay": 531,
+    "job": {
+     "id": "jk-patrol-dam",
+     "title": "Walk the two pump posts and back",
+     "pay": 531,
+     "skulls": 2,
+     "plays": "patrol",
+     "stage": "patrol",
+     "from": "Reds"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THERECarry the cold box to the campENFERMERA LUPE, WHO SLEEPS NEXT TO THE FRIDGE 52 batteries · 1 H 10",
+     "pay": 52,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKWalk the two pump posts and backINGENIERO ROBLES, WHO KEEPS THE TURBINES 531 batteries · 3 H 50",
+     "pay": 531,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 5636,
+   "batsOut": 5636,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Church",
+   "day": 16,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 5636,
+   "batsOut": 5636,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Anarchists",
+   "day": 17,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 5624,
+   "batsOut": 5624,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Caravans",
+   "day": 17,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 5624,
+   "batsOut": 5624,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Cartel",
+   "day": 17,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "PAID THEREClear the dogs out of the wrecksCAPATAZ LINO, THE FOREMAN 285 batteries · 40 MIN",
+    "pay": 285,
+    "job": {
+     "id": "qd-ap19",
+     "title": "Clear the dogs out of the wrecks",
+     "pay": 285,
+     "skulls": 2,
+     "plays": "clear-camp",
+     "stage": "camp",
+     "from": "Cartel"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THEREClear the dogs out of the wrecksCAPATAZ LINO, THE FOREMAN 285 batteries · 40 MIN",
+     "pay": 285,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 5624,
+   "batsOut": 5624,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Caravans",
+   "day": 17,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 5907,
+   "batsOut": 5907,
+   "foodIn": 9,
+   "foodOut": 9
+  },
+  {
+   "town": "Homeless",
+   "day": 18,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "COME BACKGet the seed tin backJOAQUÍN PEÑA, WHO KEEPS THE GARDEN BEHIND THE WALL 386 batteries · 2 H 30",
+    "pay": 386,
+    "job": {
+     "id": "jb-stolen-seeds",
+     "title": "Get the seed tin back",
+     "pay": 386,
+     "skulls": 1,
+     "plays": "stolen",
+     "stage": "legs",
+     "from": "Anarchists"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKFind the singer who walked offROOK, WHO BOOKS THE ANARCHISTS' SHOWS 40 batteries · 7 H 20",
+     "pay": 40,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKRun the hogs out of the wash campsPANCHO LIRA, WHO SLEEPS UNDER THE BRIDGE IN THE WASH 314 batteries ",
+     "pay": 314,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKGet the seed tin backJOAQUÍN PEÑA, WHO KEEPS THE GARDEN BEHIND THE WALL 386 batteries · 2 H 30",
+     "pay": 386,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 5891,
+   "batsOut": 5891,
+   "foodIn": 6,
+   "foodOut": 6
+  },
+  {
+   "town": "Anarchists",
+   "day": 18,
+   "bought": 2,
+   "soldJunk": null,
+   "took": {
+    "offer": "COME BACKThin out the llamas that ate the gardenTOÑO VILLASEÑOR, WHO PLANTED THE COMMUNITY GARDEN 603 batterie",
+    "pay": 603,
+    "job": {
+     "id": "jb-hunt-llamas",
+     "title": "Thin out the llamas that ate the garden",
+     "pay": 603,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Blues"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKFind the caravan four days lateOLD KASPER, THE CARAVAN MASTER 115 batteries · 4 H 40",
+     "pay": 115,
+     "stars": 0
+    },
+    {
+     "t": "COME BACKThin out the llamas that ate the gardenTOÑO VILLASEÑOR, WHO PLANTED THE COMMUNITY GARDEN 603 batterie",
+     "pay": 603,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 6277,
+   "batsOut": 6252,
+   "foodIn": 6,
+   "foodOut": 8
+  },
+  {
+   "town": "Blues",
+   "day": 18,
+   "bought": 7,
+   "soldJunk": null,
+   "took": {
+    "offer": "COME BACKFind the caravan four days lateOLD KASPER, THE CARAVAN MASTER 121 batteries · 3 H 50",
+    "pay": 121,
+    "job": {
+     "id": "qd-s17",
+     "title": "Find the caravan four days late",
+     "pay": 121,
+     "skulls": 2,
+     "plays": "find-place",
+     "stage": "look",
+     "from": "Blues"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKFind the caravan four days lateOLD KASPER, THE CARAVAN MASTER 121 batteries · 3 H 50",
+     "pay": 121,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 6855,
+   "batsOut": 6779,
+   "foodIn": 8,
+   "foodOut": 15
+  },
+  {
+   "town": "Blues",
+   "day": 18,
+   "bought": 0,
+   "soldJunk": null,
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 6900,
+   "batsOut": 6900,
+   "foodIn": 15,
+   "foodOut": 15
+  },
+  {
+   "town": "Caravans",
+   "day": 19,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 6886,
+   "batsOut": 6886,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Mob",
+   "day": 19,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "COME BACKGet our people out of their pensAMAURY CISNEROS, THE BOSS, WHO WAS BETRAYED 658 batteries · 2 H 10",
+    "pay": 658,
+    "job": {
+     "id": "web-betrayed-free",
+     "title": "Get our people out of their pens",
+     "pay": 658,
+     "skulls": 2,
+     "plays": "free",
+     "stage": "legs",
+     "from": "Mob"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKGet our people out of their pensAMAURY CISNEROS, THE BOSS, WHO WAS BETRAYED 658 batteries · 2 H 10",
+     "pay": 658,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 6886,
+   "batsOut": 6886,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Mob",
+   "day": 19,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 7544,
+   "batsOut": 7544,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Caravans",
+   "day": 19,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 7544,
+   "batsOut": 7544,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Remnants",
+   "day": 19,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 7544,
+   "batsOut": 7544,
+   "foodIn": 12,
+   "foodOut": 12
+  },
+  {
+   "town": "Caravans",
+   "day": 20,
+   "bought": 0,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 7519,
+   "batsOut": 7519,
+   "foodIn": 8,
+   "foodOut": 8
+  },
+  {
+   "town": "Network",
+   "day": 20,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 7519,
+   "batsOut": 7519,
+   "foodIn": 8,
+   "foodOut": 8
+  },
+  {
+   "town": "Caravans",
+   "day": 20,
+   "bought": 3,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "COME BACKFind the clerk who ran with the ledgersWHITFIELD AMES, WHO KEEPS THE REDS' ACCOUNTS 425 batteries · 2",
+    "pay": 425,
+    "job": {
+     "id": "jb-find-clerk",
+     "title": "Find the clerk who ran with the ledgers",
+     "pay": 425,
+     "skulls": 2,
+     "plays": "find-person",
+     "stage": "look",
+     "from": "Reds"
+    }
+   },
+   "board": [
+    {
+     "t": "COME BACKFind the clerk who ran with the ledgersWHITFIELD AMES, WHO KEEPS THE REDS' ACCOUNTS 425 batteries · 2",
+     "pay": 425,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 7519,
+   "batsOut": 7510,
+   "foodIn": 8,
+   "foodOut": 11
+  },
+  {
+   "town": "Reds",
+   "day": 20,
+   "bought": 9,
+   "soldJunk": {
+    "at": "armourer",
+    "got": 0,
+    "said": null
+   },
+   "took": null,
+   "board": [],
+   "leftByCode": true,
+   "batsIn": 7935,
+   "batsOut": 7903,
+   "foodIn": 11,
+   "foodOut": 20
+  },
+  {
+   "town": "Cartel",
+   "day": 20,
+   "bought": 0,
+   "soldJunk": {
+    "at": "smith",
+    "got": 0,
+    "said": null
+   },
+   "took": {
+    "offer": "PAID THEREClear the crew off the intake deckOFELIA RUIZ, THE INTAKE FOREMAN 757 batteries · 10 H",
+    "pay": 757,
+    "job": {
+     "id": "qd-s01",
+     "title": "Clear the crew off the intake deck",
+     "pay": 757,
+     "skulls": 2,
+     "plays": "clear-camp",
+     "stage": "camp",
+     "from": "Cartel"
+    }
+   },
+   "board": [
+    {
+     "t": "PAID THEREClear the crew off the intake deckOFELIA RUIZ, THE INTAKE FOREMAN 757 batteries · 10 H",
+     "pay": 757,
+     "stars": 0
+    }
+   ],
+   "leftByCode": true,
+   "batsIn": 7903,
+   "batsOut": 7903,
+   "foodIn": 20,
+   "foodOut": 20
+  }
+ ],
+ "jobs": [],
+ "stuck": [
+  {
+   "day": 6,
+   "min": 1290,
+   "at": [
+    5,
+    110
+   ],
+   "held": [
+    {
+     "id": "qd-s06",
+     "title": "Move the fever camp off the well",
+     "pay": 219,
+     "skulls": 1,
+     "plays": "haul-caravan",
+     "stage": "haul",
+     "from": "Blues"
+    }
+   ],
+   "dbg": {
+    "next": {
+     "name": "THE OLD SCHOOL",
+     "act": "ESCORT TO",
+     "x": 5,
+     "y": 110,
+     "town": false
+    },
+    "packs": [],
+    "camp": null,
+    "spot": null,
+    "say": null,
+    "walk": true,
+    "fighting": null,
+    "meet": false
+   }
+  },
+  {
+   "day": 6,
+   "min": 1290,
+   "at": [
+    5,
+    110
+   ],
+   "held": [
+    {
+     "id": "qd-s06",
+     "title": "Move the fever camp off the well",
+     "pay": 219,
+     "skulls": 1,
+     "plays": "haul-caravan",
+     "stage": "haul",
+     "from": "Blues"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 6,
+   "min": 1290,
+   "at": [
+    5,
+    110
+   ],
+   "held": [
+    {
+     "id": "qd-s06",
+     "title": "Move the fever camp off the well",
+     "pay": 219,
+     "skulls": 1,
+     "plays": "haul-caravan",
+     "stage": "haul",
+     "from": "Blues"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 6,
+   "min": 1290,
+   "at": [
+    5,
+    110
+   ],
+   "held": [
+    {
+     "id": "qd-s06",
+     "title": "Move the fever camp off the well",
+     "pay": 219,
+     "skulls": 1,
+     "plays": "haul-caravan",
+     "stage": "haul",
+     "from": "Blues"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 6,
+   "min": 1290,
+   "at": [
+    5,
+    110
+   ],
+   "held": [
+    {
+     "id": "qd-s06",
+     "title": "Move the fever camp off the well",
+     "pay": 219,
+     "skulls": 1,
+     "plays": "haul-caravan",
+     "stage": "haul",
+     "from": "Blues"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 6,
+   "min": 1290,
+   "at": [
+    5,
+    110
+   ],
+   "held": [
+    {
+     "id": "qd-s06",
+     "title": "Move the fever camp off the well",
+     "pay": 219,
+     "skulls": 1,
+     "plays": "haul-caravan",
+     "stage": "haul",
+     "from": "Blues"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 6,
+   "min": 1290,
+   "at": [
+    5,
+    110
+   ],
+   "held": [
+    {
+     "id": "qd-s06",
+     "title": "Move the fever camp off the well",
+     "pay": 219,
+     "skulls": 1,
+     "plays": "haul-caravan",
+     "stage": "haul",
+     "from": "Blues"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 9,
+   "min": 1296,
+   "at": [
+    83,
+    36
+   ],
+   "held": [
+    {
+     "id": "jb-hunt-teratorns",
+     "title": "Bring down the big birds over the dump",
+     "pay": 151,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Homeless"
+    }
+   ],
+   "dbg": {
+    "next": {
+     "name": "THE TERATORNS",
+     "act": "HUNT",
+     "x": 83,
+     "y": 36
+    },
+    "packs": [
+     [
+      54,
+      13,
+      null,
+      2
+     ],
+     [
+      83,
+      36,
+      null,
+      2
+     ]
+    ],
+    "camp": null,
+    "spot": null,
+    "say": null,
+    "walk": 1,
+    "fighting": null,
+    "meet": false
+   }
+  },
+  {
+   "day": 9,
+   "min": 1296,
+   "at": [
+    83,
+    36
+   ],
+   "held": [
+    {
+     "id": "jb-hunt-teratorns",
+     "title": "Bring down the big birds over the dump",
+     "pay": 151,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Homeless"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 9,
+   "min": 1296,
+   "at": [
+    83,
+    36
+   ],
+   "held": [
+    {
+     "id": "jb-hunt-teratorns",
+     "title": "Bring down the big birds over the dump",
+     "pay": 151,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Homeless"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 9,
+   "min": 1296,
+   "at": [
+    83,
+    36
+   ],
+   "held": [
+    {
+     "id": "jb-hunt-teratorns",
+     "title": "Bring down the big birds over the dump",
+     "pay": 151,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Homeless"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 9,
+   "min": 1296,
+   "at": [
+    83,
+    36
+   ],
+   "held": [
+    {
+     "id": "jb-hunt-teratorns",
+     "title": "Bring down the big birds over the dump",
+     "pay": 151,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Homeless"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 9,
+   "min": 1296,
+   "at": [
+    83,
+    36
+   ],
+   "held": [
+    {
+     "id": "jb-hunt-teratorns",
+     "title": "Bring down the big birds over the dump",
+     "pay": 151,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Homeless"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 9,
+   "min": 1296,
+   "at": [
+    83,
+    36
+   ],
+   "held": [
+    {
+     "id": "jb-hunt-teratorns",
+     "title": "Bring down the big birds over the dump",
+     "pay": 151,
+     "skulls": 1,
+     "plays": "hunt-kind",
+     "stage": "hunt",
+     "from": "Homeless"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 16,
+   "min": 1316,
+   "at": [
+    46,
+    50
+   ],
+   "held": [
+    {
+     "id": "jk-patrol-dam",
+     "title": "Walk the two pump posts and back",
+     "pay": 531,
+     "skulls": 2,
+     "plays": "patrol",
+     "stage": "patrol",
+     "from": "Reds"
+    }
+   ],
+   "dbg": {
+    "next": {
+     "name": "POST 2",
+     "act": "PATROL",
+     "x": 46,
+     "y": 50,
+     "town": false
+    },
+    "packs": [],
+    "camp": null,
+    "spot": null,
+    "say": null,
+    "walk": 1,
+    "fighting": null,
+    "meet": false
+   }
+  },
+  {
+   "day": 16,
+   "min": 1316,
+   "at": [
+    46,
+    50
+   ],
+   "held": [
+    {
+     "id": "jk-patrol-dam",
+     "title": "Walk the two pump posts and back",
+     "pay": 531,
+     "skulls": 2,
+     "plays": "patrol",
+     "stage": "patrol",
+     "from": "Reds"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 16,
+   "min": 1316,
+   "at": [
+    46,
+    50
+   ],
+   "held": [
+    {
+     "id": "jk-patrol-dam",
+     "title": "Walk the two pump posts and back",
+     "pay": 531,
+     "skulls": 2,
+     "plays": "patrol",
+     "stage": "patrol",
+     "from": "Reds"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 16,
+   "min": 1316,
+   "at": [
+    46,
+    50
+   ],
+   "held": [
+    {
+     "id": "jk-patrol-dam",
+     "title": "Walk the two pump posts and back",
+     "pay": 531,
+     "skulls": 2,
+     "plays": "patrol",
+     "stage": "patrol",
+     "from": "Reds"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 16,
+   "min": 1316,
+   "at": [
+    46,
+    50
+   ],
+   "held": [
+    {
+     "id": "jk-patrol-dam",
+     "title": "Walk the two pump posts and back",
+     "pay": 531,
+     "skulls": 2,
+     "plays": "patrol",
+     "stage": "patrol",
+     "from": "Reds"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 16,
+   "min": 1316,
+   "at": [
+    46,
+    50
+   ],
+   "held": [
+    {
+     "id": "jk-patrol-dam",
+     "title": "Walk the two pump posts and back",
+     "pay": 531,
+     "skulls": 2,
+     "plays": "patrol",
+     "stage": "patrol",
+     "from": "Reds"
+    }
+   ],
+   "dbg": null
+  },
+  {
+   "day": 16,
+   "min": 1316,
+   "at": [
+    46,
+    50
+   ],
+   "held": [
+    {
+     "id": "jk-patrol-dam",
+     "title": "Walk the two pump posts and back",
+     "pay": 531,
+     "skulls": 2,
+     "plays": "patrol",
+     "stage": "patrol",
+     "from": "Reds"
+    }
+   ],
+   "dbg": null
+  }
+ ],
+ "errors": [],
+ "start": {
+  "day": 1,
+  "min": 360,
+  "bats": 290,
+  "food": 21,
+  "tape": 40,
+  "rounds": 80,
+  "meds": 30,
+  "crew": 3,
+  "night": 0,
+  "held": [],
+  "at": [
+   70,
+   26
+  ],
+  "travel": false,
+  "speed": 2,
+  "open": true,
+  "openName": "Homeless",
+  "nights": 0,
+  "last": null,
+  "done": 0
+ },
+ "door": {
+  "combat": "new",
+  "econ": "full",
+  "origin": "newcrew",
+  "start": 290,
+  "company": 3
+ },
+ "stamp": "DEMO - BUILD 12/13k - SCAVENGE IS ON THE PHONE",
+ "boardHtml": "<canvas width=\"128\" height=\"128\" class=\"face small\" data-look=\"person_town_45\" data-who=\"settle-client:jb-burn-still\" data-face=\"fresh\" data-wounds=\"\" data-life=\"|-1\"></canvas><div class=\"cl\"><span><span class=\"jkpay jkpay-back\" data-pays=\"back\" style=\"display:inline-flex;align-items:center;gap:.3em;padding:.08em .4em .08em .3em;margin-right:.45em;border-radius:.25em;background:#e0ad3a;color:#1f1710;line-height:1.15;letter-spacing:.04em;white-space:nowrap;vertical-align:middle;flex:none\"><svg viewBox=\"0 0 9 9.4\" width=\"1em\" height=\"1em\" aria-hidden=\"true\" style=\"flex:none\"><path d=\"M3.4 .6.4 3.6l3 3z\" fill=\"currentColor\"></path><path d=\"M2.6 3.6h3.6a2.4 2.4 0 0 1 0 4.8H3.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"></path></svg>COME BACK</span>Burn the still in the car wash</span><i class=\"cn\">PEPE GARZA, WHO KEEPS THE HOMELESS' FIRE GOING</i></div><em data-trip=\"129.023998260",
+ "ledger": [
+  {
+   "day": 1,
+   "n": 290,
+   "kind": "source",
+   "why": "the crew starts: A NEW CREW"
+  },
+  {
+   "day": 1,
+   "n": 86,
+   "kind": "source",
+   "why": "contract: Fetch the paint for the hall sign"
+  },
+  {
+   "day": 1,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Blues ground"
+  },
+  {
+   "day": 1,
+   "n": -4,
+   "kind": "transfer",
+   "why": "rent on Cartel ground"
+  },
+  {
+   "day": 1,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Custom ground"
+  },
+  {
+   "day": 1,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Homeless ground"
+  },
+  {
+   "day": 1,
+   "n": -3,
+   "kind": "transfer",
+   "why": "rent on Mob ground"
+  },
+  {
+   "day": 1,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Network ground"
+  },
+  {
+   "day": 1,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 2,
+   "n": 280,
+   "kind": "source",
+   "why": "contract: Clear the road to the clinic"
+  },
+  {
+   "day": 2,
+   "n": 180,
+   "kind": "source",
+   "why": "contract: Hold the farm tower one night"
+  },
+  {
+   "day": 2,
+   "n": 189,
+   "kind": "source",
+   "why": "contract: Ride the cold van to the Reds"
+  },
+  {
+   "day": 2,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Blues ground"
+  },
+  {
+   "day": 2,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Church ground"
+  },
+  {
+   "day": 2,
+   "n": -6,
+   "kind": "transfer",
+   "why": "rent on Mob ground"
+  },
+  {
+   "day": 2,
+   "n": -3,
+   "kind": "transfer",
+   "why": "rent on Network ground"
+  },
+  {
+   "day": 2,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 2,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Volunteers ground"
+  },
+  {
+   "day": 3,
+   "n": 192,
+   "kind": "source",
+   "why": "contract: Keep the market standing two nights"
+  },
+  {
+   "day": 3,
+   "n": 197,
+   "kind": "source",
+   "why": "contract: Find the stolen battery bank"
+  },
+  {
+   "day": 3,
+   "n": 194,
+   "kind": "source",
+   "why": "contract: Clear the crew out of the motel"
+  },
+  {
+   "day": 3,
+   "n": 215,
+   "kind": "source",
+   "why": "contract: Walk the debt man to the next town"
+  },
+  {
+   "day": 3,
+   "n": 180,
+   "kind": "source",
+   "why": "contract: Ride shotgun to the salt camp"
+  },
+  {
+   "day": 3,
+   "n": -4,
+   "kind": "transfer",
+   "why": "rent on Church ground"
+  },
+  {
+   "day": 3,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 3,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Trades ground"
+  },
+  {
+   "day": 4,
+   "n": 167,
+   "kind": "source",
+   "why": "contract: Get the pump handle back"
+  },
+  {
+   "day": 4,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Church ground"
+  },
+  {
+   "day": 4,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Network ground"
+  },
+  {
+   "day": 4,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 4,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Volunteers ground"
+  },
+  {
+   "day": 5,
+   "n": 204,
+   "kind": "source",
+   "why": "contract: Watch the clinic tent through the night"
+  },
+  {
+   "day": 5,
+   "n": 156,
+   "kind": "source",
+   "why": "contract: Get the press die out of the old can plant"
+  },
+  {
+   "day": 5,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Anarchists ground"
+  },
+  {
+   "day": 5,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Caravans ground"
+  },
+  {
+   "day": 5,
+   "n": -3,
+   "kind": "transfer",
+   "why": "rent on Church ground"
+  },
+  {
+   "day": 5,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Mob ground"
+  },
+  {
+   "day": 5,
+   "n": -3,
+   "kind": "transfer",
+   "why": "rent on Network ground"
+  },
+  {
+   "day": 5,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 5,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Trades ground"
+  },
+  {
+   "day": 5,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Volunteers ground"
+  },
+  {
+   "day": 6,
+   "n": 87,
+   "kind": "source",
+   "why": "contract: Run the coyotes off the chicken pens"
+  },
+  {
+   "day": 6,
+   "n": -4,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 6,
+   "n": -5,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 6,
+   "n": -5,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 6,
+   "n": -5,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 6,
+   "n": -5,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 6,
+   "n": -6,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 6,
+   "n": -6,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 6,
+   "n": -6,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 6,
+   "n": -7,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 6,
+   "n": 164,
+   "kind": "source",
+   "why": "contract: Run the squatters off the car lot"
+  },
+  {
+   "day": 6,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Anarchists ground"
+  },
+  {
+   "day": 6,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Blues ground"
+  },
+  {
+   "day": 6,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Caravans ground"
+  },
+  {
+   "day": 6,
+   "n": -5,
+   "kind": "transfer",
+   "why": "rent on Mob ground"
+  },
+  {
+   "day": 6,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Network ground"
+  },
+  {
+   "day": 6,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 7,
+   "n": 27,
+   "kind": "source",
+   "why": "contract: Carry the ballot box from block seven"
+  },
+  {
+   "day": 7,
+   "n": 66,
+   "kind": "source",
+   "why": "contract: Find where the three a.m. voice comes from"
+  },
+  {
+   "day": 7,
+   "n": 168,
+   "kind": "source",
+   "why": "contract: Hold the pump house till morning"
+  },
+  {
+   "day": 7,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Anarchists ground"
+  },
+  {
+   "day": 7,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Blues ground"
+  },
+  {
+   "day": 7,
+   "n": -5,
+   "kind": "transfer",
+   "why": "rent on Caravans ground"
+  },
+  {
+   "day": 7,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Church ground"
+  },
+  {
+   "day": 7,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Custom ground"
+  },
+  {
+   "day": 7,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Mob ground"
+  },
+  {
+   "day": 7,
+   "n": -4,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 8,
+   "n": 142,
+   "kind": "source",
+   "why": "contract: Get the club's film reels back"
+  },
+  {
+   "day": 8,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Caravans ground"
+  },
+  {
+   "day": 8,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Church ground"
+  },
+  {
+   "day": 8,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Colorful ground"
+  },
+  {
+   "day": 8,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Mob ground"
+  },
+  {
+   "day": 8,
+   "n": -4,
+   "kind": "transfer",
+   "why": "rent on Network ground"
+  },
+  {
+   "day": 8,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 8,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Trades ground"
+  },
+  {
+   "day": 8,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Volunteers ground"
+  },
+  {
+   "day": 9,
+   "n": -5,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 9,
+   "n": -5,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 9,
+   "n": -6,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 9,
+   "n": -6,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 9,
+   "n": -6,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 9,
+   "n": -6,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 9,
+   "n": -6,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 9,
+   "n": -6,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 9,
+   "n": -7,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 9,
+   "n": 396,
+   "kind": "source",
+   "why": "contract: Ride with the clinic's van to the hospital"
+  },
+  {
+   "day": 9,
+   "n": -3,
+   "kind": "transfer",
+   "why": "rent on Caravans ground"
+  },
+  {
+   "day": 9,
+   "n": -5,
+   "kind": "transfer",
+   "why": "rent on Cartel ground"
+  },
+  {
+   "day": 9,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Custom ground"
+  },
+  {
+   "day": 9,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Network ground"
+  },
+  {
+   "day": 9,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 9,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Remnants ground"
+  },
+  {
+   "day": 10,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Anarchists ground"
+  },
+  {
+   "day": 10,
+   "n": -5,
+   "kind": "transfer",
+   "why": "rent on Caravans ground"
+  },
+  {
+   "day": 10,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Cartel ground"
+  },
+  {
+   "day": 10,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Church ground"
+  },
+  {
+   "day": 10,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Custom ground"
+  },
+  {
+   "day": 10,
+   "n": -3,
+   "kind": "transfer",
+   "why": "rent on Mob ground"
+  },
+  {
+   "day": 10,
+   "n": -3,
+   "kind": "transfer",
+   "why": "rent on Network ground"
+  },
+  {
+   "day": 10,
+   "n": -4,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 10,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Volunteers ground"
+  },
+  {
+   "day": 11,
+   "n": 209,
+   "kind": "source",
+   "why": "contract: Clear the water plant for the Reds"
+  },
+  {
+   "day": 11,
+   "n": 142,
+   "kind": "source",
+   "why": "contract: Clear the two tolls on the scrap road"
+  },
+  {
+   "day": 11,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Caravans ground"
+  },
+  {
+   "day": 11,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Cartel ground"
+  },
+  {
+   "day": 11,
+   "n": -3,
+   "kind": "transfer",
+   "why": "rent on Church ground"
+  },
+  {
+   "day": 11,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Custom ground"
+  },
+  {
+   "day": 11,
+   "n": -3,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 11,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Trades ground"
+  },
+  {
+   "day": 12,
+   "n": -3,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 12,
+   "n": -3,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 12,
+   "n": -3,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 12,
+   "n": -3,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 12,
+   "n": -4,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 12,
+   "n": -4,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 12,
+   "n": -4,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 12,
+   "n": -4,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 12,
+   "n": -4,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 12,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Blues ground"
+  },
+  {
+   "day": 12,
+   "n": -4,
+   "kind": "transfer",
+   "why": "rent on Caravans ground"
+  },
+  {
+   "day": 12,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Cartel ground"
+  },
+  {
+   "day": 12,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Church ground"
+  },
+  {
+   "day": 12,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Mob ground"
+  },
+  {
+   "day": 12,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Network ground"
+  },
+  {
+   "day": 12,
+   "n": -3,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 12,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Trades ground"
+  },
+  {
+   "day": 13,
+   "n": 338,
+   "kind": "source",
+   "why": "contract: Clear the dogs off the back wall"
+  },
+  {
+   "day": 13,
+   "n": -4,
+   "kind": "transfer",
+   "why": "rent on Caravans ground"
+  },
+  {
+   "day": 13,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Cartel ground"
+  },
+  {
+   "day": 13,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Church ground"
+  },
+  {
+   "day": 13,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Custom ground"
+  },
+  {
+   "day": 13,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Mob ground"
+  },
+  {
+   "day": 13,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Network ground"
+  },
+  {
+   "day": 13,
+   "n": -3,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 13,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Remnants ground"
+  },
+  {
+   "day": 13,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Trades ground"
+  },
+  {
+   "day": 14,
+   "n": 564,
+   "kind": "source",
+   "why": "contract: Get the clinic's boxes back"
+  },
+  {
+   "day": 14,
+   "n": 75,
+   "kind": "source",
+   "why": "contract: Carry the deed to the courthouse"
+  },
+  {
+   "day": 14,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Anarchists ground"
+  },
+  {
+   "day": 14,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Blues ground"
+  },
+  {
+   "day": 14,
+   "n": -4,
+   "kind": "transfer",
+   "why": "rent on Caravans ground"
+  },
+  {
+   "day": 14,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Cartel ground"
+  },
+  {
+   "day": 14,
+   "n": -3,
+   "kind": "transfer",
+   "why": "rent on Mob ground"
+  },
+  {
+   "day": 14,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 14,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Remnants ground"
+  },
+  {
+   "day": 15,
+   "n": -2,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 15,
+   "n": -2,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 15,
+   "n": -3,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 15,
+   "n": -3,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 15,
+   "n": -3,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 15,
+   "n": -3,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 15,
+   "n": -3,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 15,
+   "n": -3,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 15,
+   "n": -3,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 15,
+   "n": 584,
+   "kind": "source",
+   "why": "contract: Hold the grow house when the power is out"
+  },
+  {
+   "day": 15,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Caravans ground"
+  },
+  {
+   "day": 15,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Church ground"
+  },
+  {
+   "day": 15,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Mob ground"
+  },
+  {
+   "day": 15,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Network ground"
+  },
+  {
+   "day": 15,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 15,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Remnants ground"
+  },
+  {
+   "day": 15,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Trades ground"
+  },
+  {
+   "day": 16,
+   "n": 337,
+   "kind": "source",
+   "why": "contract: Clear the market hall for a shelter"
+  },
+  {
+   "day": 16,
+   "n": 163,
+   "kind": "source",
+   "why": "contract: Ride the wash line and back"
+  },
+  {
+   "day": 16,
+   "n": -3,
+   "kind": "transfer",
+   "why": "rent on Church ground"
+  },
+  {
+   "day": 16,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Colorful ground"
+  },
+  {
+   "day": 16,
+   "n": -5,
+   "kind": "transfer",
+   "why": "rent on Network ground"
+  },
+  {
+   "day": 16,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 16,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Trades ground"
+  },
+  {
+   "day": 16,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Volunteers ground"
+  },
+  {
+   "day": 17,
+   "n": 283,
+   "kind": "source",
+   "why": "contract: Clear the dogs out of the wrecks"
+  },
+  {
+   "day": 17,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Anarchists ground"
+  },
+  {
+   "day": 17,
+   "n": -5,
+   "kind": "transfer",
+   "why": "rent on Caravans ground"
+  },
+  {
+   "day": 17,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Cartel ground"
+  },
+  {
+   "day": 17,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Custom ground"
+  },
+  {
+   "day": 17,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Mob ground"
+  },
+  {
+   "day": 17,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Network ground"
+  },
+  {
+   "day": 17,
+   "n": -3,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 18,
+   "n": 386,
+   "kind": "source",
+   "why": "contract: Get the seed tin back"
+  },
+  {
+   "day": 18,
+   "n": -12,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 18,
+   "n": -13,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 18,
+   "n": 603,
+   "kind": "source",
+   "why": "contract: Thin out the llamas that ate the garden"
+  },
+  {
+   "day": 18,
+   "n": -9,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 18,
+   "n": -9,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 18,
+   "n": -10,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 18,
+   "n": -11,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 18,
+   "n": -12,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 18,
+   "n": -12,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 18,
+   "n": -13,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 18,
+   "n": 121,
+   "kind": "source",
+   "why": "contract: Find the caravan four days late"
+  },
+  {
+   "day": 18,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Anarchists ground"
+  },
+  {
+   "day": 18,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Blues ground"
+  },
+  {
+   "day": 18,
+   "n": -4,
+   "kind": "transfer",
+   "why": "rent on Caravans ground"
+  },
+  {
+   "day": 18,
+   "n": -3,
+   "kind": "transfer",
+   "why": "rent on Cartel ground"
+  },
+  {
+   "day": 18,
+   "n": -3,
+   "kind": "transfer",
+   "why": "rent on Mob ground"
+  },
+  {
+   "day": 18,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 19,
+   "n": 658,
+   "kind": "source",
+   "why": "contract: Get our people out of their pens"
+  },
+  {
+   "day": 19,
+   "n": -1,
+   "kind": "drain",
+   "why": "the crew ate: 4 men, food and water; the hired were paid 1"
+  },
+  {
+   "day": 19,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Blues ground"
+  },
+  {
+   "day": 19,
+   "n": -6,
+   "kind": "transfer",
+   "why": "rent on Caravans ground"
+  },
+  {
+   "day": 19,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Cartel ground"
+  },
+  {
+   "day": 19,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Church ground"
+  },
+  {
+   "day": 19,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Custom ground"
+  },
+  {
+   "day": 19,
+   "n": -5,
+   "kind": "transfer",
+   "why": "rent on Mob ground"
+  },
+  {
+   "day": 19,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Network ground"
+  },
+  {
+   "day": 19,
+   "n": -5,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 19,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Remnants ground"
+  },
+  {
+   "day": 20,
+   "n": -3,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 20,
+   "n": -3,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 20,
+   "n": -3,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 20,
+   "n": 425,
+   "kind": "source",
+   "why": "contract: Find the clerk who ran with the ledgers"
+  },
+  {
+   "day": 20,
+   "n": -3,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 20,
+   "n": -3,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 20,
+   "n": -3,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 20,
+   "n": -3,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 20,
+   "n": -4,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 20,
+   "n": -4,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 20,
+   "n": -4,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 20,
+   "n": -4,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 20,
+   "n": -4,
+   "kind": "drain",
+   "why": "settlement: buy"
+  },
+  {
+   "day": 20,
+   "n": -1,
+   "kind": "drain",
+   "why": "the crew ate: 4 men, food and water; the hired were paid 1"
+  },
+  {
+   "day": 20,
+   "n": -4,
+   "kind": "transfer",
+   "why": "rent on Caravans ground"
+  },
+  {
+   "day": 20,
+   "n": -2,
+   "kind": "transfer",
+   "why": "rent on Cartel ground"
+  },
+  {
+   "day": 20,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Church ground"
+  },
+  {
+   "day": 20,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Custom ground"
+  },
+  {
+   "day": 20,
+   "n": -1,
+   "kind": "transfer",
+   "why": "rent on Network ground"
+  },
+  {
+   "day": 20,
+   "n": -6,
+   "kind": "transfer",
+   "why": "rent on Reds ground"
+  },
+  {
+   "day": 20,
+   "n": -5,
+   "kind": "transfer",
+   "why": "rent on Remnants ground"
+  }
+ ],
+ "end": {
+  "day": 21,
+  "min": -33,
+  "bats": 7882,
+  "food": 16,
+  "tape": 40,
+  "rounds": 80,
+  "meds": 30,
+  "crew": 4,
+  "night": 1,
+  "held": [
+   {
+    "id": "qd-s01",
+    "title": "Clear the crew off the intake deck",
+    "pay": 757,
+    "skulls": 2,
+    "plays": "clear-camp",
+    "stage": "camp",
+    "from": "Cartel"
+   }
+  ],
+  "at": [
+   108,
+   94
+  ],
+  "travel": true,
+  "speed": 4,
+  "open": false,
+  "openName": null,
+  "nights": 20,
+  "last": {
+   "day": 20,
+   "crew": 4,
+   "due": 1,
+   "food": 0,
+   "wages": 1,
+   "paid": 1,
+   "short": 0,
+   "walked": null,
+   "ate": {
+    "food": 4,
+    "meat": 0
+   },
+   "meat": {
+    "fed": 0,
+    "cuts": 0,
+    "labels": [],
+    "line": ""
+   }
+  },
+  "done": 33
+ },
+ "realMinutes": 43.4
+}

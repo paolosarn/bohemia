@@ -15,8 +15,9 @@
      - holding a job: walk to where the job says next (slices/bohemia_job_kinds.js nextOf: the crew, the pack, the camp, the client)
      - no job held: the phone's board (the best-paid jobs in the valley) names a town with a job of 2 skulls or fewer: walk there;
        else the town he has been away from longest (the round of the towns, rule 504(c))
-     - EVERY FIGHT IS WON (the fight's own end, FIGHT.S.result 'won', the way THE LOOP's gate and the first-hour walk clear one), then
-       LOOT ALL and LEAVE on the spoils screen. So this walk measures the money of a company that never loses: the floor of how rich ours
+     - EVERY FIGHT IS WON: every man of theirs falls (hp 0, dead, as the fight's own fall marks him), then the fight's own end as a
+       win (FIGHT.S.result 'won', the way THE LOOP's gate and the first-hour walk clear one), then LOOT ALL and LEAVE on the spoils
+       screen; a job that brings him back to the same fight more than five times is dropped (the phone's DROP). So this walk measures the money of a company that never loses: the floor of how rich ours
        is, not its average. The wear a real fight costs (tape, rounds, meds) is the fight's own and is NOT charged here: the record adds
        TUNING's measured cost of a won fight beside the curve, plainly marked.
      - a card on the map (ENGAGE or FALL BACK) is engaged (the driver's engage); a road event takes its first answer
@@ -72,7 +73,10 @@ const MAXSKULLS = +arg('--skulls', 2);
     for (let i = 0; i < 120 && !f; i++) { const h = await page.$('#fightFrame'); if (h) { const c = await h.contentFrame(); if (c && await c.evaluate(() => typeof FIGHT !== 'undefined' && !!FIGHT.S && !!FIGHT.S.board).catch(() => false)) f = c; } if (!f) await sleep(250); }
     let size = null;
     if (f) { size = await f.evaluate(() => { const u = FIGHT.S.units || []; return { ours: u.filter((x) => x.side !== 'them').length, theirs: u.filter((x) => x.side === 'them').length }; }).catch(() => null);
-      await f.evaluate(() => { FIGHT.S.over = true; FIGHT.S.result = 'won'; showOver('won'); }).catch(() => {}); }
+      /* every man of theirs falls first (the fight's own fall: hp 0, dead), so the job counts its heads, the hunt its kills, and the spoils
+         hold what they carried; then the fight's own end as a win */
+      await f.evaluate(() => { (FIGHT.S.units || []).forEach((u) => { if (u.side === 'them' && !u.dead) { u.hp = 0; u.dead = true; } });
+        FIGHT.S.over = true; FIGHT.S.result = 'won'; showOver('won'); }).catch(() => {}); }
     await waitFor(spoilsUp, 15000, 300);
     let loot = null;
     if (await spoilsUp()) {
@@ -219,11 +223,14 @@ const MAXSKULLS = +arg('--skulls', 2);
     await setSpeed();
     lastNights = W.start.nights;
     W.byDay.push({ day: W.start.day, nights: W.start.nights, bats: W.start.bats, food: W.start.food, crew: W.start.crew, night: W.start.night, bill: null, jobsDone: 0, start: true });
-    let lastTown = null, idle = 0, lastSig = '', visited = [], visitN = 0; const lastSeen = {};
+    let lastTown = null, idle = 0, lastSig = '', visited = [], visitN = 0; const lastSeen = {}, fightsOf = {};
     while ((Date.now() - T0) / 60000 < MINUTES) {
       const s = await dayRow();
       if (s.day > DAYS) break;
-      if (await shellFight()) { const why = await fr.evaluate(() => LOOP.fighting || 'road').catch(() => 'road'); await clearFight(why); await setSpeed(); continue; }
+      if (await shellFight()) { const why = await fr.evaluate(() => LOOP.fighting || (LOOP.held[0] && LOOP.held[0].id) || 'road').catch(() => 'road'); await clearFight(why);
+        fightsOf[why] = (fightsOf[why] | 0) + 1;
+        if (why !== 'road' && fightsOf[why] > 5) { const dr = await fr.evaluate((id) => { try { const r = BohemiaJobKinds.drop(id); return r && r.ok; } catch (e) { return false; } }, why).catch(() => false); W.events.push({ t: 'dropped_after_5_fights', id: why, ok: dr }); log('DROPPED after 5 fights', why, dr); }
+        await setSpeed(); continue; }
       if (await spoilsUp()) { await page.evaluate(() => { try { spoilsLeave(); } catch (e) {} }).catch(() => {}); await sleep(800); continue; }
       if (await roadEvent()) continue;
       if (s.open) {

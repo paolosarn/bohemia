@@ -170,14 +170,14 @@
    "live_over_target": 1.06
   },
   "contract": {
-   "rows": 9,
-   "compared": 9,
+   "rows": 10,
+   "compared": 10,
    "off": 9,
-   "over": 9,
-   "under": 0,
-   "live_sum": 1753,
-   "target_sum": 548.8,
-   "live_over_target": 3.19
+   "over": 8,
+   "under": 1,
+   "live_sum": 1212.2,
+   "target_sum": 550.9,
+   "live_over_target": 2.2
   },
   "start_purse": {
    "rows": 45,
@@ -634,7 +634,253 @@
     }
    ]
   },
-  "ours_walk": null
+  "ours_walk": {
+   "stamp": "DEMO - BUILD 12/13x - EVERY LINE HAS ITS MOUTH",
+   "door": {
+    "combat": "new",
+    "econ": "full",
+    "origin": "newcrew",
+    "start": 290,
+    "company": 3
+   },
+   "real_minutes": 45,
+   "towns": 89,
+   "stuck": 14,
+   "wear_a_fight": 16,
+   "rows": [
+    {
+     "day": 1,
+     "nights": 0,
+     "bats": 290,
+     "food": 21,
+     "crew": 3,
+     "bill": null,
+     "jobsDone": 0,
+     "fights": 0,
+     "less_wear": 290
+    },
+    {
+     "day": 2,
+     "nights": 1,
+     "bats": 816,
+     "food": 18,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 3,
+     "fights": 5,
+     "less_wear": 736
+    },
+    {
+     "day": 3,
+     "nights": 2,
+     "bats": 1375,
+     "food": 15,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 7,
+     "fights": 10,
+     "less_wear": 1215
+    },
+    {
+     "day": 4,
+     "nights": 3,
+     "bats": 1832,
+     "food": 12,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 10,
+     "fights": 16,
+     "less_wear": 1576
+    },
+    {
+     "day": 5,
+     "nights": 4,
+     "bats": 2078,
+     "food": 9,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 12,
+     "fights": 21,
+     "less_wear": 1742
+    },
+    {
+     "day": 6,
+     "nights": 5,
+     "bats": 2441,
+     "food": 6,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 14,
+     "fights": 24,
+     "less_wear": 2057
+    },
+    {
+     "day": 7,
+     "nights": 6,
+     "bats": 2593,
+     "food": 4,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 16,
+     "fights": 25,
+     "less_wear": 2193
+    },
+    {
+     "day": 8,
+     "nights": 7,
+     "bats": 2967,
+     "food": 8,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 19,
+     "fights": 29,
+     "less_wear": 2503
+    },
+    {
+     "day": 9,
+     "nights": 8,
+     "bats": 2920,
+     "food": 12,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 19,
+     "fights": 31,
+     "less_wear": 2424
+    },
+    {
+     "day": 10,
+     "nights": 9,
+     "bats": 3083,
+     "food": 9,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 20,
+     "fights": 31,
+     "less_wear": 2587
+    },
+    {
+     "day": 11,
+     "nights": 10,
+     "bats": 3063,
+     "food": 6,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 20,
+     "fights": 33,
+     "less_wear": 2535
+    },
+    {
+     "day": 12,
+     "nights": 11,
+     "bats": 3341,
+     "food": 12,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 23,
+     "fights": 38,
+     "less_wear": 2733
+    },
+    {
+     "day": 13,
+     "nights": 12,
+     "bats": 3986,
+     "food": 9,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 25,
+     "fights": 41,
+     "less_wear": 3330
+    },
+    {
+     "day": 14,
+     "nights": 13,
+     "bats": 3969,
+     "food": 6,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 25,
+     "fights": 42,
+     "less_wear": 3297
+    },
+    {
+     "day": 15,
+     "nights": 14,
+     "bats": 4674,
+     "food": 6,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 27,
+     "fights": 47,
+     "less_wear": 3922
+    },
+    {
+     "day": 16,
+     "nights": 15,
+     "bats": 5250,
+     "food": 12,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 30,
+     "fights": 50,
+     "less_wear": 4450
+    },
+    {
+     "day": 17,
+     "nights": 16,
+     "bats": 5537,
+     "food": 9,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 31,
+     "fights": 55,
+     "less_wear": 4657
+    },
+    {
+     "day": 18,
+     "nights": 17,
+     "bats": 6204,
+     "food": 6,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 32,
+     "fights": 59,
+     "less_wear": 5260
+    },
+    {
+     "day": 19,
+     "nights": 18,
+     "bats": 6421,
+     "food": 3,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 34,
+     "fights": 61,
+     "less_wear": 5445
+    },
+    {
+     "day": 20,
+     "nights": 19,
+     "bats": 7053,
+     "food": 12,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 36,
+     "fights": 63,
+     "less_wear": 6045
+    },
+    {
+     "day": 21,
+     "nights": 20,
+     "bats": 7393,
+     "food": 9,
+     "crew": 3,
+     "bill": 0,
+     "jobsDone": 37,
+     "fights": 65,
+     "less_wear": 6353
+    }
+   ]
+  }
  },
  "rows": [
   {
@@ -12056,7 +12302,7 @@
    "target": 0.4,
    "live": 2,
    "live_where": "a man's night of food and water: the nightly bill and the stall (nightly_bill.json per_man_per_night; the stall at a town shows 2)",
-   "note": "our day holds about 5.2 of Battle Brothers' days of fights (rule 264(g)): per fight, ours costs 0.38 a man against 0.4",
+   "note": "our day holds about 5.2 of Battle Brothers' days of fights on rule 264(g)'s trips, 2.55 on the measured walk: per fight, ours costs 0.38 to 0.78 a man against 0.4",
    "gap": 1.6,
    "gap_share": 4,
    "off": true
@@ -12075,7 +12321,7 @@
    "target": 0.48,
    "live": 2,
    "live_where": "a man's night of food and water: the nightly bill and the stall (nightly_bill.json per_man_per_night; the stall at a town shows 2)",
-   "note": "our day holds about 5.2 of Battle Brothers' days of fights (rule 264(g)): per fight, ours costs 0.38 a man against 0.48",
+   "note": "our day holds about 5.2 of Battle Brothers' days of fights on rule 264(g)'s trips, 2.55 on the measured walk: per fight, ours costs 0.38 to 0.78 a man against 0.48",
    "gap": 1.52,
    "gap_share": 3.17,
    "off": true
@@ -12094,7 +12340,7 @@
    "target": 0.48,
    "live": 2,
    "live_where": "a man's night of food and water: the nightly bill and the stall (nightly_bill.json per_man_per_night; the stall at a town shows 2)",
-   "note": "our day holds about 5.2 of Battle Brothers' days of fights (rule 264(g)): per fight, ours costs 0.38 a man against 0.48",
+   "note": "our day holds about 5.2 of Battle Brothers' days of fights on rule 264(g)'s trips, 2.55 on the measured walk: per fight, ours costs 0.38 to 0.78 a man against 0.48",
    "gap": 1.52,
    "gap_share": 3.17,
    "off": true
@@ -12113,7 +12359,7 @@
    "target": 0.52,
    "live": 2,
    "live_where": "a man's night of food and water: the nightly bill and the stall (nightly_bill.json per_man_per_night; the stall at a town shows 2)",
-   "note": "our day holds about 5.2 of Battle Brothers' days of fights (rule 264(g)): per fight, ours costs 0.38 a man against 0.52",
+   "note": "our day holds about 5.2 of Battle Brothers' days of fights on rule 264(g)'s trips, 2.55 on the measured walk: per fight, ours costs 0.38 to 0.78 a man against 0.52",
    "gap": 1.48,
    "gap_share": 2.85,
    "off": true
@@ -12132,7 +12378,7 @@
    "target": 0.56,
    "live": 2,
    "live_where": "a man's night of food and water: the nightly bill and the stall (nightly_bill.json per_man_per_night; the stall at a town shows 2)",
-   "note": "our day holds about 5.2 of Battle Brothers' days of fights (rule 264(g)): per fight, ours costs 0.38 a man against 0.56",
+   "note": "our day holds about 5.2 of Battle Brothers' days of fights on rule 264(g)'s trips, 2.55 on the measured walk: per fight, ours costs 0.38 to 0.78 a man against 0.56",
    "gap": 1.44,
    "gap_share": 2.57,
    "off": true
@@ -12151,7 +12397,7 @@
    "target": 0.56,
    "live": 2,
    "live_where": "a man's night of food and water: the nightly bill and the stall (nightly_bill.json per_man_per_night; the stall at a town shows 2)",
-   "note": "our day holds about 5.2 of Battle Brothers' days of fights (rule 264(g)): per fight, ours costs 0.38 a man against 0.56",
+   "note": "our day holds about 5.2 of Battle Brothers' days of fights on rule 264(g)'s trips, 2.55 on the measured walk: per fight, ours costs 0.38 to 0.78 a man against 0.56",
    "gap": 1.44,
    "gap_share": 2.57,
    "off": true
@@ -12170,7 +12416,7 @@
    "target": 0.6,
    "live": 2,
    "live_where": "a man's night of food and water: the nightly bill and the stall (nightly_bill.json per_man_per_night; the stall at a town shows 2)",
-   "note": "our day holds about 5.2 of Battle Brothers' days of fights (rule 264(g)): per fight, ours costs 0.38 a man against 0.6",
+   "note": "our day holds about 5.2 of Battle Brothers' days of fights on rule 264(g)'s trips, 2.55 on the measured walk: per fight, ours costs 0.38 to 0.78 a man against 0.6",
    "gap": 1.4,
    "gap_share": 2.33,
    "off": true
@@ -12189,7 +12435,7 @@
    "target": 0.64,
    "live": 2,
    "live_where": "a man's night of food and water: the nightly bill and the stall (nightly_bill.json per_man_per_night; the stall at a town shows 2)",
-   "note": "our day holds about 5.2 of Battle Brothers' days of fights (rule 264(g)): per fight, ours costs 0.38 a man against 0.64",
+   "note": "our day holds about 5.2 of Battle Brothers' days of fights on rule 264(g)'s trips, 2.55 on the measured walk: per fight, ours costs 0.38 to 0.78 a man against 0.64",
    "gap": 1.36,
    "gap_share": 2.13,
    "off": true
@@ -12208,7 +12454,7 @@
    "target": 0.64,
    "live": 2,
    "live_where": "a man's night of food and water: the nightly bill and the stall (nightly_bill.json per_man_per_night; the stall at a town shows 2)",
-   "note": "our day holds about 5.2 of Battle Brothers' days of fights (rule 264(g)): per fight, ours costs 0.38 a man against 0.64",
+   "note": "our day holds about 5.2 of Battle Brothers' days of fights on rule 264(g)'s trips, 2.55 on the measured walk: per fight, ours costs 0.38 to 0.78 a man against 0.64",
    "gap": 1.36,
    "gap_share": 2.13,
    "off": true
@@ -12227,7 +12473,7 @@
    "target": 0.68,
    "live": 2,
    "live_where": "a man's night of food and water: the nightly bill and the stall (nightly_bill.json per_man_per_night; the stall at a town shows 2)",
-   "note": "our day holds about 5.2 of Battle Brothers' days of fights (rule 264(g)): per fight, ours costs 0.38 a man against 0.68",
+   "note": "our day holds about 5.2 of Battle Brothers' days of fights on rule 264(g)'s trips, 2.55 on the measured walk: per fight, ours costs 0.38 to 0.78 a man against 0.68",
    "gap": 1.32,
    "gap_share": 1.94,
    "off": true
@@ -12246,7 +12492,7 @@
    "target": 0.72,
    "live": 2,
    "live_where": "a man's night of food and water: the nightly bill and the stall (nightly_bill.json per_man_per_night; the stall at a town shows 2)",
-   "note": "our day holds about 5.2 of Battle Brothers' days of fights (rule 264(g)): per fight, ours costs 0.38 a man against 0.72",
+   "note": "our day holds about 5.2 of Battle Brothers' days of fights on rule 264(g)'s trips, 2.55 on the measured walk: per fight, ours costs 0.38 to 0.78 a man against 0.72",
    "gap": 1.28,
    "gap_share": 1.78,
    "off": true
@@ -12265,7 +12511,7 @@
    "target": 0.76,
    "live": 2,
    "live_where": "a man's night of food and water: the nightly bill and the stall (nightly_bill.json per_man_per_night; the stall at a town shows 2)",
-   "note": "our day holds about 5.2 of Battle Brothers' days of fights (rule 264(g)): per fight, ours costs 0.38 a man against 0.76",
+   "note": "our day holds about 5.2 of Battle Brothers' days of fights on rule 264(g)'s trips, 2.55 on the measured walk: per fight, ours costs 0.38 to 0.78 a man against 0.76",
    "gap": 1.24,
    "gap_share": 1.63,
    "off": true
@@ -12284,7 +12530,7 @@
    "target": 0.76,
    "live": 2,
    "live_where": "a man's night of food and water: the nightly bill and the stall (nightly_bill.json per_man_per_night; the stall at a town shows 2)",
-   "note": "our day holds about 5.2 of Battle Brothers' days of fights (rule 264(g)): per fight, ours costs 0.38 a man against 0.76",
+   "note": "our day holds about 5.2 of Battle Brothers' days of fights on rule 264(g)'s trips, 2.55 on the measured walk: per fight, ours costs 0.38 to 0.78 a man against 0.76",
    "gap": 1.24,
    "gap_share": 1.63,
    "off": true
@@ -12303,7 +12549,7 @@
    "target": 0.84,
    "live": 2,
    "live_where": "a man's night of food and water: the nightly bill and the stall (nightly_bill.json per_man_per_night; the stall at a town shows 2)",
-   "note": "our day holds about 5.2 of Battle Brothers' days of fights (rule 264(g)): per fight, ours costs 0.38 a man against 0.84",
+   "note": "our day holds about 5.2 of Battle Brothers' days of fights on rule 264(g)'s trips, 2.55 on the measured walk: per fight, ours costs 0.38 to 0.78 a man against 0.84",
    "gap": 1.16,
    "gap_share": 1.38,
    "off": true
@@ -12322,7 +12568,7 @@
    "target": 0.88,
    "live": 2,
    "live_where": "a man's night of food and water: the nightly bill and the stall (nightly_bill.json per_man_per_night; the stall at a town shows 2)",
-   "note": "our day holds about 5.2 of Battle Brothers' days of fights (rule 264(g)): per fight, ours costs 0.38 a man against 0.88",
+   "note": "our day holds about 5.2 of Battle Brothers' days of fights on rule 264(g)'s trips, 2.55 on the measured walk: per fight, ours costs 0.38 to 0.78 a man against 0.88",
    "gap": 1.12,
    "gap_share": 1.27,
    "off": true
@@ -12341,7 +12587,7 @@
    "target": 1.2,
    "live": 2,
    "live_where": "a man's night of food and water: the nightly bill and the stall (nightly_bill.json per_man_per_night; the stall at a town shows 2)",
-   "note": "our day holds about 5.2 of Battle Brothers' days of fights (rule 264(g)): per fight, ours costs 0.38 a man against 1.2",
+   "note": "our day holds about 5.2 of Battle Brothers' days of fights on rule 264(g)'s trips, 2.55 on the measured walk: per fight, ours costs 0.38 to 0.78 a man against 1.2",
    "gap": 0.8,
    "gap_share": 0.67,
    "off": false
@@ -12360,7 +12606,7 @@
    "target": 0.4,
    "live": 2,
    "live_where": "a man's night of food and water: the nightly bill and the stall (nightly_bill.json per_man_per_night; the stall at a town shows 2)",
-   "note": "our day holds about 5.2 of Battle Brothers' days of fights (rule 264(g)): per fight, ours costs 0.38 a man against 0.4",
+   "note": "our day holds about 5.2 of Battle Brothers' days of fights on rule 264(g)'s trips, 2.55 on the measured walk: per fight, ours costs 0.38 to 0.78 a man against 0.4",
    "gap": 1.6,
    "gap_share": 4,
    "off": true
@@ -15820,10 +16066,10 @@
     "source": "bb_all/0827_Game Guide.txt; bb_all/0828_Game Mechanics.txt"
    },
    "target": 70.5,
-   "live": 257,
-   "live_where": "our get-it-back jobs at 1 skull (jb-get-die 38), on FULL SHELVES x1.5 (the door's pick), CLOUT x4.5",
-   "gap": 186.5,
-   "gap_share": 2.65,
+   "live": 154,
+   "live_where": "our get-it-back jobs at 1 skull (jb-get-die 38), on FULL SHELVES x1.5 (the door's pick), CLOUT x2.7",
+   "gap": 83.5,
+   "gap_share": 1.18,
    "off": true
   },
   {
@@ -15852,10 +16098,10 @@
     "source": "bb_all/0827_Game Guide.txt; bb_all/0828_Game Mechanics.txt"
    },
    "target": 108.7,
-   "live": 452,
-   "live_where": "our get-it-back jobs at 2 skulls (jb-get-drive 67), on FULL SHELVES x1.5 (the door's pick), CLOUT x4.5",
-   "gap": 343.3,
-   "gap_share": 3.16,
+   "live": 271,
+   "live_where": "our get-it-back jobs at 2 skulls (jb-get-drive 67), on FULL SHELVES x1.5 (the door's pick), CLOUT x2.7",
+   "gap": 162.3,
+   "gap_share": 1.49,
    "off": true
   },
   {
@@ -15884,10 +16130,10 @@
     "source": "bb_all/0827_Game Guide.txt; bb_all/0828_Game Mechanics.txt"
    },
    "target": 158,
-   "live": 641,
-   "live_where": "our get-it-back jobs at 3 skulls (jb-get-reels 95), on FULL SHELVES x1.5 (the door's pick), CLOUT x4.5",
-   "gap": 483,
-   "gap_share": 3.06,
+   "live": 385,
+   "live_where": "our get-it-back jobs at 3 skulls (jb-get-reels 95), on FULL SHELVES x1.5 (the door's pick), CLOUT x2.7",
+   "gap": 227,
+   "gap_share": 1.44,
    "off": true
   },
   {
@@ -15908,21 +16154,39 @@
   },
   {
    "group": "contract",
-   "id": "renown_multiplier_top",
-   "name": "How much more a famous company is paid than an unknown one",
+   "id": "renown_multiplier_start",
+   "name": "The fame multiplier on a contract, a company nobody knows",
    "bb": {
     "crowns": null,
-    "ratio": 2,
-    "note": "2.7 / 1.35",
+    "ratio": 1.35,
+    "note": "never lower than 1.35 (720 renown)",
     "source": "bb_all/0827_Game Guide.txt"
    },
    "ratio": true,
-   "target": 2,
-   "live": 4.5,
-   "live_where": "renown.json pay_mult x1 to x4.5 at 4,000",
-   "gap": 2.5,
-   "gap_share": 1.25,
+   "target": 1.35,
+   "live": 1,
+   "live_where": "renown.json pay_mult from x1 (ramping to x1.35 at 720)",
+   "gap": -0.35,
+   "gap_share": -0.26,
    "off": true
+  },
+  {
+   "group": "contract",
+   "id": "renown_multiplier_top",
+   "name": "The fame multiplier on a contract, at the top",
+   "bb": {
+    "crowns": null,
+    "ratio": 2.7,
+    "note": "never higher than 2.7 (4,256 renown)",
+    "source": "bb_all/0827_Game Guide.txt"
+   },
+   "ratio": true,
+   "target": 2.7,
+   "live": 2.7,
+   "live_where": "renown.json pay_mult to x2.7 at 4256",
+   "gap": 0,
+   "gap_share": 0,
+   "off": false
   },
   {
    "group": "contract",
@@ -16776,8 +17040,9 @@
    "live_where": "the nightly bill (2 a man) + engine/bohemia_wages.js for the hired (the founders are not paid)",
    "per_fight": {
     "bb_target": 10.7,
-    "live": 2.9,
-    "note": "Battle Brothers runs about one fight a map day, ours about 5.2 (rule 264(g)): per fight ours costs about a fifth of its day"
+    "live_at_5_2": 2.9,
+    "live_at_2_55": 5.9,
+    "note": "Battle Brothers runs about one fight a map day; ours about 5.2 on rule 264(g)'s trips and 2.55 on the measured walk (51 fights in 20 days): per fight ours costs a fifth to two fifths of its day"
    },
    "gap": 4.3,
    "gap_share": 0.4,
@@ -16798,8 +17063,9 @@
    "live_where": "the nightly bill (2 a man) + engine/bohemia_wages.js for the hired (the founders are not paid)",
    "per_fight": {
     "bb_target": 21.8,
-    "live": 6.3,
-    "note": "Battle Brothers runs about one fight a map day, ours about 5.2 (rule 264(g)): per fight ours costs about a fifth of its day"
+    "live_at_5_2": 6.3,
+    "live_at_2_55": 12.9,
+    "note": "Battle Brothers runs about one fight a map day; ours about 5.2 on rule 264(g)'s trips and 2.55 on the measured walk (51 fights in 20 days): per fight ours costs a fifth to two fifths of its day"
    },
    "gap": 11.2,
    "gap_share": 0.51,
@@ -16820,8 +17086,9 @@
    "live_where": "the nightly bill (2 a man) + engine/bohemia_wages.js for the hired (the founders are not paid)",
    "per_fight": {
     "bb_target": 39.9,
-    "live": 11,
-    "note": "Battle Brothers runs about one fight a map day, ours about 5.2 (rule 264(g)): per fight ours costs about a fifth of its day"
+    "live_at_5_2": 11,
+    "live_at_2_55": 22.4,
+    "note": "Battle Brothers runs about one fight a map day; ours about 5.2 on rule 264(g)'s trips and 2.55 on the measured walk (51 fights in 20 days): per fight ours costs a fifth to two fifths of its day"
    },
    "gap": 17.1,
    "gap_share": 0.43,

@@ -1,3 +1,11 @@
+PRICES ONE (session_01GKDyutzwPXzgTa413T6nVC): 12/13 LATEST -- block handoffs/PRICES.md. VAMILY rule 628, ask row 1103 (Paolo 12/12:
+'compare the price of everything in Battle Brothers to their currency compared to ours... It doesn't make us feel like we're scrounging').
+RESEARCH ONLY: NOTHING IN THE GAME CHANGED, NO BUILD. Every Battle Brothers price beside ours, 796 rows (records/target/bb/price_compare.json):
+the things are Battle Brothers' at ten to one almost to the battery; the money coming in is not (a job about twice, FULL SHELVES x1.5 on every
+job, 1.85 jobs a day against a contract every four days). The demo PLAYED 20 nights the careful way: three men 290 to 7,393 batteries against
+Battle Brothers' 404, 18 times; the shop's dearest armour for every man from day 5. Gate EVERY PRICE SIDE BY SIDE (reports 48 off target,
+never fails). Record records/BOHEMIA_PRICES_ONE_EVERY_PRICE_SIDE_BY_SIDE_12_13_26.md. TAB: NOT IN A TAB YET (research; TUNING owns the levers).
+
 HOME BASE THIRTEEN (home-base-thirteen): 12/13 LATEST -- block handoffs/HOME_BASE.md. VAMILY rule 633 (a) to (f) after TWELVE's step one
 (Paolo 12/12: 'It's like disconfigured. It's like some Frankenstein ugly shit... It's my settlement... go above and beyond'). BUILD 12/13za - ONE
 PLAN AT YOUR PLACE (c2fa27baa), BUILT, SEEN IN PICTURES, NOT YET IN HIS HANDS: an empty plot offers the three builds that fit it and fix his
