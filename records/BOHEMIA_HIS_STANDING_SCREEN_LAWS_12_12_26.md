@@ -26,6 +26,14 @@ The full text of each rule is in VAMILY.md; this page is the short list, newest 
 10. EVERY SCREEN OPENS OUT OF THE PHONE AND BACK INTO IT (rule 609).
 11. THE STATS SPELL BOHEMIAN, in that order, everywhere (rule 615).
 12. ANALOG HORROR FOR EVERY PIXEL AND EVERY SOUND (9/20 law); the night water he loves is the bar (617).
+13. NO PLACEHOLDER EVER (rule 634, Paolo 12/13: 'You can't just fucking put like a black sign with a black stick
+   underneath and call it a day for our game... It can never happen like this ever again, bro. Ever.'). Every spot he
+   can tap in a place is a REAL THING in that world, drawn with thought: the men looking for work, the bar, the junk
+   you can dig through, each its own object you would see on that street. Never a dark box with a word, never a
+   generic sign on a stick, never a silhouette icon standing in for a thing. If you could not show it to him proudly,
+   it is not done.
+14. A FEATURE IS A DESIGN, NOT A BUTTON (rule 634(b)): who gets it, where, why, and what he sees when it pays out.
+   Scavenging is a low-tier place's thing, and what you find shows as the things themselves, not words.
 
 Before you ship: screenshot every screen you touched at phone size, upright and sideways, and check it against this
 list line by line. If a line is broken, you are not done.

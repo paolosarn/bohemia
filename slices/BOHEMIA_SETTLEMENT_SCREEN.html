@@ -2352,7 +2352,7 @@ function buildHold(){
 }
 /* whose ground: the map always says (held in the open message); the page alone, played on its own purse
    (its header: 'Standalone it runs on its own purse with 3 batteries so it can be played'), is your place */
-function buildMine(){ return (S.mine === undefined) ? !!S.standalone : !!S.mine; }
+function buildMine(){ if(S.home && S.home.planted) return true; return (S.mine === undefined) ? !!S.standalone : !!S.mine; }   /* COORDINATOR 12/13 (Paolo's screenshot at his own place BOHEMIA, DAY 47: YOU said 'This isn't our ground. We only build where we hold the land.'): the map's 'mine' scored his planted place as somebody else's (his faction is canon's 'Custom', rule 632); a planted place is HIS, always */
 function buildDay(){ return (typeof S.mapDay === 'number') ? S.mapDay : (S.day|0); }
 function buildTick(){
   var LB = window.BohemiaLotBuild, b = buildState(); if(!LB || !b.site) return null;
