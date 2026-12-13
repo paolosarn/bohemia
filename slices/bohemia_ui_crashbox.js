@@ -727,6 +727,47 @@
     '#cbxsay b{display:block;margin-bottom:4px;font-family:"BohemiaCasing",ui-monospace,monospace;font-weight:400;font-size:10px;letter-spacing:2px;color:#e6c475}',
     '#cbxsay span{display:block;min-height:28px}'
   ].join('\n');
+  /* ---------------- NOTHING UNDER BEGIN (SWEEP FIVE 12/13/26, ask row 1138; records/BOHEMIA_SWEEP_FIVE_THE_FIRST_TEN_MINUTES_12_13_26.md
+     #3; UI SEVENTEEN's #7 and HUNT ONE #20 left it for the next lane with the door) ----------------
+     MEASURED upright at 390 x 844 on every one of the fifteen origins: the picks ran to y 741, the load's line and bar to 811, and the
+     WAIT / BEGIN box sat at 756 to 804 on top of both (the wrap keeps 92 px for it, the picks are 59 px taller than the room left);
+     on a shorter glass it climbs onto the HINTS keys. Now the door measures itself: while the load is on the glass, the picks step
+     down a size at a time (44, 38, 34, 30 with the receipt line put away, then on a short glass the name's big letters off and 26)
+     until nothing the box overlaps reaches under it, on any glass, upright or on its side. Smaller keys are his own word (rule 607: 'I'm tired of these fat-ass buttons, I like it smaller').
+     window.__DOOR_NO_FIT: the old way. */
+  var FIT = { sig: '', step: 0, fits: 0 };
+  function fitDoor() {
+    var f = $('front'), ft = $('fronttap'), lw = $('loadwrap'), nc = $('newco');
+    if (!f || !ft || !lw) return;
+    if (window.__DOOR_NO_FIT || !f.classList.contains('load') || !ft.getClientRects().length) { if (f.hasAttribute('data-cbxfit')) f.removeAttribute('data-cbxfit'); FIT.sig = ''; return; }
+    var sig = innerWidth + 'x' + innerHeight + '|' + f.className + '|' + (nc ? nc.textContent.length + ':' + nc.childElementCount : 0) + '|' + lw.childElementCount;
+    if (sig === FIT.sig) return;
+    var under = function () {
+      var t = ft.getBoundingClientRect(), worst = -1e9;
+      var look = function (k) { if (!k || !k.getClientRects().length) return; var cs = getComputedStyle(k); if (cs.position === 'absolute' || cs.position === 'fixed' || cs.visibility === 'hidden') return;
+        var r = k.getBoundingClientRect(); if (r.height <= 0 || r.right <= t.left || r.left >= t.right) return; worst = Math.max(worst, r.bottom - (t.top - 6)); };
+      for (var i = 0; i < lw.children.length; i++) look(lw.children[i]);
+      return worst;
+    };
+    var K = FIT_STEPS.length;
+    for (var k = 0; k <= K; k++) { f.setAttribute('data-cbxfit', String(k)); if (under() <= 0) break; }
+    FIT.step = k > K ? K : k; FIT.fits++; FIT.sig = sig;
+  }
+  var FITX = 'html body #front[data-look="just-the-font"].cbx.load';
+  /* the steps: the keys' height, then (a short glass: Safari with its bars) the receipt line away, then the name's big letters off the
+     door (the title before it carried them), then the keys at 26, last the bar (the box's own WAIT says it) */
+  var FIT_STEPS = [{ h: 38 }, { h: 34, tight: 1 }, { h: 30, tight: 1, line: 1 }, { h: 30, tight: 1, line: 1, mark: 1 }, { h: 26, tight: 1, line: 1, mark: 1 }, { h: 26, tight: 1, line: 1, mark: 1, bar: 1 }];
+  var FITCSS = FIT_STEPS.map(function (o, i) {
+    var s = FITX + '[data-cbxfit="' + (i + 1) + '"]';
+    var oh = Math.max(o.h, 38);   /* an origin's plate keeps three lines of its name (THE CREW THAT IS LEFT), 11 px each */
+    return s + ' #newco .row button,' + s + ' #newco .name input,' + s + ' #newco .name button{min-height:' + o.h + 'px!important;height:' + o.h + 'px!important}'
+      + s + ' #newco .strip .org{min-height:' + oh + 'px!important;height:' + oh + 'px!important}' + s + ' #newco .strip .org b{line-height:11px!important}'
+      + (o.tight ? s + ' #newco h4{margin-top:4px!important;margin-bottom:2px!important}' : '')
+      + (o.line ? s + ' #loadgl{display:none!important}' : '')
+      + (o.mark ? s + ' #loadtag .jtf-mark{display:none!important}' : '')
+      + (o.bar ? s + ' #loadrow{display:none!important}' : '');   /* the last step, the shortest glass: the box's own WAIT says it */
+  }).join('\n');
+  CSS += '\n' + FITCSS;
   function style() { if ($('cbx-css')) return; var s = document.createElement('style'); s.id = 'cbx-css'; s.textContent = CSS; (document.head || document.documentElement).appendChild(s); }
 
   /* ---------------- THE HINTS (ask 262): one line a place, the first time, from a face ---------------- */
@@ -920,6 +961,7 @@
       if (up) {
         FEED.away = false;
         if ($('newco')) watchPicks();
+        try { fitDoor(); } catch (e) {}   /* SWEEP FIVE: nothing under BEGIN */
         var root = ensureMachine();
         feedSound();
         if (root && !TITLE.leaving) { if (placeFeed(root)) paintFeed(false); }
@@ -942,6 +984,7 @@
       mini: !!(MINI.el && MINI.el.isConnected), key: keyOf(D.keys_per_bar), beat: Math.floor(beatF()), progress: P, line: newestLine(), hints: hintsOn(), said: said(),
       orient: orient(), shown: FEED.orient, fading: !!FEED.fade, cutting: !!FEED.cut, next: FEED.next, on_s: Math.round((now() - FEED.since) / 100) / 10, pool: pool().length }; },
     feedKey: feedKey,
+    fit: function () { return { step: FIT.step, fits: FIT.fits }; },   /* SWEEP FIVE: the door's fit (nothing under BEGIN) */
     /* a probe's hand on the monitor (the gate, the VOTE film): the cycle's clock wound to the cut; the game never calls it */
     cutSoon: function () { FEED.since = now() - (D.feed.cycle_s - 0.2) * 1000; FEED.next = null; FEED.lastSig = ''; }
   };

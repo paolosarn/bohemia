@@ -23583,7 +23583,24 @@ function fogTick(){
   if (FOG.last !== k) { FOG.last = k; var fr0 = fogRadius(), fp = fogFoundNear(city.x, city.y, fr0); fogReveal(city.x, city.y, fr0); fogFoundCount(fp); }
   if (FOG.reveal && !FOG.regionShown) { try { var R = window.BOH_REGION; if (R && R.ready && R.places && R.places.length) { R.places.forEach(function(p){ fogReveal(p.x, p.y, 1.6); }); FOG.regionShown = true; } } catch (_e) {} }
 }
+/* __THE_GROUND_DEVELOPS_UNDER_THE_TAPE__ (SWEEP FIVE 12/13/26, with __A_NEW_GAME_DOES_NOT_WAIT_FOR_THE_FAR_PAINTING__; screen law 15:
+   'nothing shows an old stand-in while the real art loads: it waits, invisible, and appears once'). A new game no longer waits at BEGIN
+   for the valley's painting, so a player who leaves his first town within about half a minute could meet the map before it lands, and
+   measured that ground is the land's bare brown blur with no city on it. Until it lands, the map's own tape covers the whole glass (the
+   fog's noise, him, his men and the names over it, as the fog always draws), and the ground comes in whole when the painting lands
+   (vbCityLand draws at once). Only on the start that skipped the wait (FINAL_LOOK.light), never on a CONTINUE. */
+function fogPaintingPending(){
+  try { return !!(FINAL_LOOK.light && FOG.on && !window.__PAINTING_BEFORE_BEGIN && !(VBC.day && VBC.seed === om.seed) && !VBC.err && !VB.err); } catch (_e) { return false; }
+}
 function fogDraw(ox, oy){
+  if (fogPaintingPending()) {
+    try { if (!FOG.tile) { var tc0 = document.createElement('canvas'); tc0.width = tc0.height = 64; var tx0 = tc0.getContext('2d'), ti0 = tx0.createImageData(64, 64), td0 = ti0.data, r0 = 7654321;
+        for (var q0 = 0; q0 < 64 * 64; q0++) { r0 = (r0 * 1103515245 + 12345) >>> 0; var n0 = (r0 >>> 24) & 31, s0 = ((q0 >> 6) % 2) ? 0 : 7; td0[q0 * 4] = 9 + n0 - s0; td0[q0 * 4 + 1] = 8 + (n0 * 0.9 | 0) - s0; td0[q0 * 4 + 2] = 7 + (n0 * 0.8 | 0) - s0; td0[q0 * 4 + 3] = 246; }   /* the fog's own tile, made the same way (fogDraw below) */
+        tx0.putImageData(ti0, 0, 0); FOG.tile = g.createPattern(tc0, 'repeat'); }
+      g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = '#090806'; g.fillRect(0, 0, g.canvas.width, g.canvas.height); g.fillStyle = FOG.tile; g.fillRect(0, 0, g.canvas.width, g.canvas.height); g.restore();
+      MAP_DREW.fogPending = (MAP_DREW.fogPending | 0) + 1; } catch (_e) {}
+    return;
+  }
   if (!FOG.on || !FOG.ready || FOG.all || !FOG.cv) return;
   try { fogTick(); } catch (_e) {}
   try { if (window.BohemiaHisMap && BohemiaHisMap.fogDraw && BohemiaHisMap.fogDraw(ox, oy)) { MAP_DREW.fog = (MAP_DREW.fog | 0) + 1; return; } } catch (_e) {}   /* __HIS_MAP__ (WORLD TWO, rule 243(b)1): the unseen city faint under static, its shape and not its detail (slices/bohemia_his_map.js); this dark is the fall-back */
@@ -27301,8 +27318,32 @@ function mapWearOn(fr, ox, oy, s, face, look, extra){
   var c = (typeof RigFrame !== 'undefined' && fr instanceof RigFrame) ? { img: fr.__sheet, x: fr.sx, y: fr.sy, w: fr.sw, h: fr.sh, dx: fr.ox, dy: fr.oy }
     : { img: fr, x: 0, y: 0, w: fr.width, h: fr.height, dx: 0, dy: 0 };
   var f = ['S', 'SE', 'E', 'NE', 'N', 'NW', 'W', 'SW'].indexOf(face); if (f < 0) f = 0;
-  return W.on(g, c, ox, oy, s, f, W.wearOf(look), { who: 'map:' + look, where: 'map', headAt: extra && extra.headAt || null });   /* __THEY_MEND_ON_THE_MARCH__: his helmet in his fist */
+  var wr = W.wearOf(look);
+  var ok = W.on(g, c, ox, oy, s, f, wr, { who: 'map:' + look, where: 'map', headAt: extra && extra.headAt || null });   /* __THEY_MEND_ON_THE_MARCH__: his helmet in his fist */
+  if (!ok && wr && (wr.head || wr.body)) mapWearAgain(look); else if (ok) mapWearAgain.done(look);
+  return ok;
 }
+/* __THE_ARMOUR_COMES_BACK_WITH_HIM__ (SWEEP FIVE 12/13/26, ask row 1138; records/BOHEMIA_SWEEP_FIVE_THE_FIRST_TEN_MINUTES_12_13_26.md #2).
+   MEASURED: after CONTINUE his men stood on the map bare-headed, no vest, every piece still on them in the save (the crew screen and
+   the fight had them). The map draws only when asked; its first picture after CONTINUE landed before the armour sheet and the head
+   reads were in (BohemiaWear: not ready, or 'the rest next frame'), and a party at rest asks for no next frame, so the bare picture
+   stood until something moved (a forced draw put every piece back). A man with a piece on who could not be dressed this draw now asks
+   for one more draw on the next frame, a few times a second at most and only while it keeps failing (a piece the wear sheet will never
+   have stops asking after a minute). window.__WEAR_NO_RETRY: the old way. */
+var MAP_WEAR_AGAIN = { t: 0, asked: 0, by: {}, gaveUp: 0 };
+function mapWearAgain(look){
+  if (window.__WEAR_NO_RETRY) return;
+  var now = performance.now(), m = MAP_WEAR_AGAIN.by[look] || (MAP_WEAR_AGAIN.by[look] = { since: now, n: 0 });
+  if (m.off) return;   /* this man's piece never drew in a minute of asking: let go (a success, or a new page, asks again) */
+  if (now - m.since > 60000) { m.off = true; MAP_WEAR_AGAIN.gaveUp++; return; }
+  m.n++;
+  if (now - MAP_WEAR_AGAIN.t < 200) return;   /* one draw asked for all of them, five a second at most */
+  MAP_WEAR_AGAIN.t = now; MAP_WEAR_AGAIN.asked++;
+  try { var W = window.BohemiaWear; if (W && W.ready && !W.ready() && W.load) W.load(function(){ try { vbDrawSoon(); } catch (_e) {} }); } catch (_e) {}
+  setTimeout(function(){ try { vbDrawSoon(); } catch (_e) {} }, 220);
+}
+mapWearAgain.done = function(look){ if (MAP_WEAR_AGAIN.by[look]) delete MAP_WEAR_AGAIN.by[look]; };
+window.MAP_WEAR_AGAIN = MAP_WEAR_AGAIN;
 /* ==== /__THE_ARMOUR_HE_WEARS_SHOWS__ ==== */
 /* ==== __THEY_MEND_ON_THE_MARCH__ (ANIMATION, ask line 314, Paolo 11/2: 'I like these animations, let's make this happen... it has to
    look good, that's the main thing'; records/BOHEMIA_ANIMATION_HEALING_AND_MENDING_ON_THE_MARCH_11_2_26.md). While the party walks,
@@ -27887,7 +27928,16 @@ function mapFinalLook(){
   try {
     var dead = !!(VB.err || VBC.err);   /* a painter that broke is not waited on */
     if (!vbReady() && !dead) why.push('the land');
-    if (!vbCityReady()) { if (!dead) why.push('the painting'); }
+    /* __A_NEW_GAME_DOES_NOT_WAIT_FOR_THE_FAR_PAINTING__ (SWEEP FIVE 12/13/26, ask row 1138; records/BOHEMIA_SWEEP_FIVE_THE_FIRST_TEN_
+       MINUTES_12_13_26.md #1). MEASURED on the demo upright, a stranger pressing NEW GAME at once: BEGIN said WAIT 39, 47 and 62 s (the
+       last opened by the shell's 60 s timer on 'the towns in the painting'), every second of it this one line: the whole valley's
+       painting (vbCityCore, 15 to 25 s a paint in Chromium, 2.5 s in node on the same input), asked again when the picks change the
+       valley. A new game with nothing to CONTINUE opens in a town that covers this map (startInTown: FOG on), so, like the people
+       (__FIRST_PLAY_IS_LIGHT__), the painting streams in behind the barber and the town; the land past the city (a few seconds) still
+       comes first. A phone with a save keeps the wait, since CONTINUE opens here. window.__PAINTING_BEFORE_BEGIN: the old way. */
+    var light = false; try { light = !window.__PAINTING_BEFORE_BEGIN && FOG.on && mapStranger() && mapHeldForFirstPlay(); } catch (_e) { light = false; }
+    if (light) { FINAL_LOOK.light = (FINAL_LOOK.light | 0) + 1; try { vbCityReady(); } catch (_e) {} }   /* asked, never waited on */
+    else if (!vbCityReady()) { if (!dead) why.push('the painting'); }
     else { var B = null; try { B = typeof ctBases === 'function' ? ctBases() : null; } catch (_e) {}
       if (VB_TOWNS.on && B && Object.keys(B).length && String(VBC.key || '').indexOf(':t') < 0) why.push('the towns in the painting'); }
     /* __FIRST_PLAY_IS_LIGHT__ (PLUMBER 6, rule 418(a)): while the shell holds for first play (a NEW GAME, which opens in a town
