@@ -145,8 +145,8 @@ button{font:inherit;color:inherit}
 .lugrid button small{font-size:7px;letter-spacing:.2px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lugrid button i{position:absolute;top:1px;right:2px;font-style:normal;color:var(--gold);font-size:7px;letter-spacing:-1px}
 .lugrid button.on{border-color:var(--gold);background:linear-gradient(#5a4320,#3a2b16)}
-.pick{display:block;width:100%;min-height:44px;margin-top:4px;background:linear-gradient(#5a4320,#3a2b16);color:var(--gold);border:1px solid var(--gold);border-radius:4px;font-weight:700;letter-spacing:1px}
-.pick:disabled{opacity:.55}
+button.pick{display:block;width:100%;min-height:44px;margin-top:4px;background:linear-gradient(#5a4320,#3a2b16);color:var(--gold);border:1px solid var(--gold);border-radius:4px;font-weight:700;letter-spacing:1px}
+button.pick:disabled{opacity:.55}   /* SWEEP THREE 12/13 (record #8): button.pick, so a picked SLOT (.gslot.pick) never wears the RAISE button's block, which printed 'BAGSPARE' */
 .perks{margin-top:6px;font-size:10px;color:var(--dim)}
 /* the one line: what happened, or the comparison before the second tap */
 #said{grid-area:said;height:44px;overflow:hidden;font-size:10px;line-height:1.35;color:var(--dim);padding:2px 2px 0}   /* a fixed three lines: the comparison under a mouse never moves the stash out from under it */
@@ -366,6 +366,21 @@ html:not(#ts-a):not(#ts-b):not(#ts-c) body[data-view=man] #said{height:auto!impo
 }
 /* ==== end __TWO_SCREENS_FOR_A_MAN__ (the room) ==== */
 </style>
+<style id="sweep3">
+/* ==== SWEEP THREE 12/13 (ask row 1138; records/BOHEMIA_SWEEP_THREE_THE_HALL_AND_THE_CREW_12_13_26.md; screen laws 3, 12) ====
+   __THE_LINE_READS__ (#2): the screen's one line stands on THE STANDARD's tape ghost in the camera's letters with their black edge
+   (fitSaid() above sets s3on while it speaks, s3x and its --s3h/--s3x while it reaches down over the stash's how-it-grows line, --s3up
+   when it would leave the glass). Nothing here changes the line's box while it is quiet, so the stash never moves when it speaks. Three
+   ids, over the camp's own look (html.bm-camp-live ...:not(#bm-x)) and the fit's steps (html:not(#ns-x):not(#ns-y) body.ns-d1) */
+html:not(#s3a):not(#s3b):not(#s3c) body #said.s3on{background:var(--u-tape-ghost,rgba(8,9,12,.42))!important;box-shadow:var(--u-tape-ghost-edge,none)!important;color:var(--u-osd,#f4f3ec)!important;text-shadow:var(--u-osd-shadow,1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000)!important;position:relative;z-index:6;padding-left:6px!important;padding-right:6px!important;transform:translateY(calc(-1 * var(--s3up, 0px)))}
+html:not(#s3a):not(#s3b):not(#s3c) body #said.s3on.s3tight{line-height:13px!important}   /* tighter lines, never smaller letters: 11 px is the floor (bohemia_ui_no_scroll.js FLOOR) */
+html:not(#s3a):not(#s3b):not(#s3c) body #said.s3x{height:calc(var(--s3h) + var(--s3x))!important;max-height:none!important;margin-bottom:calc(-1 * var(--s3x))!important}
+html:not(#s3a):not(#s3b):not(#s3c) body #said.s3x ~ #stash #baggrow{visibility:hidden}
+/* __THE_LETTERS_READ__ (#6): each stat's BOHEMIAN letters (rule 615) wear the camera's black edge, so the lit first letter reads over the
+   camp's light ground (MEASURED: LK, FF, P, ND, RK, NI, VD, RV on the sand, upright and on its side) */
+html:not(#s3a):not(#s3b) body .bst-row>i.bst-ab,html:not(#s3a):not(#s3b) body .bst-row>i.bst-st{text-shadow:var(--u-osd-edge,1px 0 0 #000,-1px 0 0 #000,0 1px 0 #000,0 -1px 0 #000)}   /* and his stars beside them */
+/* ==== end SWEEP THREE ==== */
+</style>
 </head>
 <body>
 <div id="bar"><span class="t" id="title">YOUR COMPANY</span><button id="done">DONE</button></div>
@@ -376,9 +391,9 @@ html:not(#ts-a):not(#ts-b):not(#ts-c) body[data-view=man] #said{height:auto!impo
 <div id="keptrow"><div class="ln" id="kepth">KEPT</div><div class="line" id="kept"></div></div>
 <div id="deadrow"><button type="button" id="deadln" data-draft="true">THE DEAD: 0</button></div>  <!-- SMALL ONE (rule 619(d)): a tap lists their names, their days and their bills -->  <!-- __THE_WHOLE_COMPANY_ON_THE_GLASS__ (UI 9, rule 402 amended): the men past the line's eighteen places, Battle Brothers' reserve row; draft:true -->
 </div>
-<div id="man"><div id="card"></div></div>
+<div id="man" data-own-compare="crew"><div id="card"></div></div>
 <div id="said"></div>
-<div id="stash"><div id="tabs"></div><div id="baggrow" class="grow" hidden></div><div id="bag"></div></div>
+<div id="stash" data-own-compare="crew"><div id="tabs"></div><div id="baggrow" class="grow" hidden></div><div id="bag"></div></div>
 <div id="tree"></div>  <!-- UI TEN __TWO_SCREENS_FOR_A_MAN__: the panel beside him holds the stash (INVENTORY) or his tree (STATS), Battle Brothers' right-hand panel; one at a time -->
 </div>
 <div id="ghost"></div>
@@ -433,7 +448,31 @@ function say(t, html){ var el = document.getElementById('said'); if(html) el.inn
   if(/\bdmg\s/.test(el.textContent)){ var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), hits = [], n; while((n = w.nextNode())) if(/\bdmg\s/.test(n.nodeValue)) hits.push(n);
     hits.forEach(function(tn){ var parts = tn.nodeValue.split(/\bdmg\s/), f = document.createDocumentFragment();
       parts.forEach(function(p, i){ if(i){ var im = document.createElement('i'); im.className = 'bst-dmgi'; im.setAttribute('aria-hidden', 'true'); f.appendChild(im); var sr = document.createElement('i'); sr.className = 'bst-sr'; sr.textContent = 'dmg '; f.appendChild(sr); } if(p) f.appendChild(document.createTextNode(p)); });
-      tn.parentNode.replaceChild(f, tn); }); } }
+      tn.parentNode.replaceChild(f, tn); }); }
+  fitSaid(el); }
+/* ==== SWEEP THREE 12/13 __THE_LINE_READS__ (ask row 1138; records/BOHEMIA_SWEEP_THREE_THE_HALL_AND_THE_CREW_12_13_26.md #2; screen laws 3
+   and 12; Paolo 12/13: 'a full sweep of all this AI slop'). MEASURED on his phone upright over the camp: the screen's one line (what a
+   piece is against what he wears, 'TAP IT AGAIN TO PUT IT ON', what a slot takes) was small light letters on bright sand with no backing,
+   and its box held three lines, so 'YOU's bag is empty... (Quick Hands: the first swap a turn is free). 20' lost 'in the stash fit.'; on its
+   side its box hung 19 px off the bottom of the glass. NOW the line stands on THE STANDARD's tape ghost (20 to 40%, rule 607) in the
+   camera's letters with their black edge, and when its words need more than its box it reaches down over the stash's how-it-grows line
+   (hidden while it speaks) and never over a piece he can press; its box never moves the stash (the extra height is given back below);
+   a box that would leave the glass lifts back onto it. The class s3on is the line speaking; s3x is the line reaching ==== */
+function fitSaid(el){ try{
+  el = el || document.getElementById('said'); if(!el) return;
+  el.classList.remove('s3x', 's3tight'); el.style.removeProperty('--s3x'); el.style.removeProperty('--s3h'); el.style.removeProperty('--s3up');
+  var on = !!String(el.textContent || '').replace(/\s+/g, ''); el.classList.toggle('s3on', on); if(!on) return;
+  var reach = function(){ var base = el.clientHeight, need = el.scrollHeight; if(need <= base + 1) return 0;
+    var r = el.getBoundingClientRect(), floor = innerHeight - 2;
+    var first = document.body.dataset.view === 'bag' ? document.querySelector('#bag > *') : null;
+    if(first){ var fb = first.getBoundingClientRect(); if(fb.height > 0 && fb.top > r.bottom) floor = Math.min(floor, fb.top - 3); }
+    var x = Math.max(0, Math.min(need - base, floor - r.bottom)); if(x < 2) return need - base;
+    el.style.setProperty('--s3h', base + 'px'); el.style.setProperty('--s3x', Math.ceil(x) + 'px'); el.classList.add('s3x'); return need - base - x; };
+  if(reach() > 1){ el.classList.remove('s3x'); el.style.removeProperty('--s3x'); el.style.removeProperty('--s3h'); el.classList.add('s3tight'); reach(); }
+  var rb = el.getBoundingClientRect(); if(rb.bottom > innerHeight - 1 && rb.height > 0) el.style.setProperty('--s3up', Math.ceil(rb.bottom - innerHeight + 3) + 'px');
+}catch(e){} }
+addEventListener('resize', function(){ fitSaid(); });
+/* ==== end __THE_LINE_READS__ ==== */
 function esc(t){ return String(t == null ? '' : t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 function saveBag(){ try{ localStorage.setItem(BAGKEY, JSON.stringify(S.bag)); }catch(e){} post('bag', {bag:S.bag.slice()}); }
 /* CLIMBING: what each man has earned, kept by name until the game's save holds it */
@@ -838,7 +877,7 @@ function draw(){
      and how many fight, named so */
   /* __THE_STAFF_FIGHT_TOO__ (STAFF, VAMILY rule 468, C10): his camp's people are in the company's count and stand in every fight (draft:true) */
   var campN = 0; try{ campN = window.BohemiaCamp ? BohemiaCamp.retinue().length : 0; }catch(e){}
-  document.getElementById('title').textContent = 'YOUR COMPANY  ' + (S.crew.filter(function(m){ return !m.dead; }).length + campN) + ' / ' + (S.cap || 20) + '   ' + (S.field || 12) + ' IN A FIGHT' + (campN ? ', ' + campN + ' CAMP' : '');
+  document.getElementById('title').textContent = 'YOUR COMPANY  ' + (S.crew.filter(function(m){ return !m.dead; }).length + campN) + ' / ' + (S.cap || 20) + ' \u00b7 ' + (S.field || 12) + ' IN A FIGHT' + (campN ? ', ' + campN + ' CAMP' : '');
   try{ teachCrewLine(S.crew.filter(function(m){ return !m.dead; }).length + campN, S.cap || 20); }catch(e){}   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635(b)) */
   ['front','back'].forEach(function(row){
     var el = document.getElementById(row); el.textContent = '';
@@ -1026,12 +1065,12 @@ function slotEl(m, sl){
 /* tap his slot: the stash is cut to what fits it; tap it again and what he wears there comes off */
 function tapSlot(sl){
   var m = S.crew[S.sel]; if(!m) return; S.cmp = null; S.ask = null; S.lit = null;
-  if(sl === 'ammo'){ S.pick = null; var a = m.gear.main && armLine(m.gear.main, true); say(a && a.rounds ? m.name + "'s " + shortName(m.gear.main) + ': ' + a.rounds + '.' : m.name + ' carries no gun that loads.'); draw(); return; }
+  if(sl === 'ammo'){ S.pick = null; var a = m.gear.main && armLine(m.gear.main, true); say(a && a.rounds ? (m.main ? 'Your ' : m.name + "'s ") + shortName(m.gear.main) + ': ' + a.rounds + '.' : (m.main ? 'You carry' : m.name + ' carries') + ' no gun that loads.'); draw(); return; }
   if(S.pick && S.pick.man === S.sel && S.pick.slot === sl){ S.pick = null; if(m.gear[sl]){ unequip(sl); return; } draw(); return; }
   S.pick = {man:S.sel, slot:sl}; S.tab = 'all';
   var n = S.bag.filter(function(it){ return fits(it, sl); }).length, it = m.gear[sl];
   var tw = sl === 'off' && m.gear.main && C.twoHanded(m.gear.main) ? ' The ' + shortName(m.gear.main) + ' takes both hands. Give him a one-hand weapon to carry a shield.' : '';   /* __TWO_HANDS__; RUN TWO rule 194(c): the words blame the weapon, never the shield */
-  say((it ? '<b>' + esc(shortName(it).toUpperCase()) + '</b> ' + esc(numsText(it)) + '. ' : esc(m.name + "'s " + SLOT_NAME[sl].toLowerCase() + ' is empty. ') + (BAG_GEAR.indexOf(sl) >= 0 && bagHow() ? esc(bagHow()) + ' ' : '')) +
+  say((it ? '<b>' + esc(shortName(it).toUpperCase()) + '</b> ' + esc(numsText(it)) + '. ' : esc((m.main ? 'Your ' : m.name + "'s ") + SLOT_NAME[sl].toLowerCase() + ' is empty. ')   /* SWEEP THREE 12/13 (record #7): his own man is 'Your', never "YOU's" */ + (BAG_GEAR.indexOf(sl) >= 0 && bagHow() ? esc(bagHow()) + ' ' : '')) +
       esc(n ? n + ' in the stash ' + (n === 1 ? 'fits' : 'fit') + '.' : 'Nothing in the stash fits.') + (it ? ' Tap the slot again to take it off.' : '') + esc(tw), true);
   draw();
 }
@@ -1049,7 +1088,8 @@ function drawCard(){
   /* EYES [eyes: you the companion] and [eyes: two cards disagree] (rule 150): YOU are the leader, no wage and no 'companion';
      what a man costs is what the map takes at nightfall, 'n a night' (records/target/bb/nightly_bill.json), never the wiki's daily wage */
   var sub = document.createElement('div'); sub.className = 'sub';
-  sub.textContent = (m.main ? 'THE LEADER' : C.bgName(m.bgId, m.background).toUpperCase()) + '  LEVEL ' + m.level + (m.main ? '' : '  ' + BohemiaMoneyWords.bat(nightOf(m), 'caps') + ' A NIGHT');   /* RUN TWO __THE_HIRED_ARE_PAID__: his food and his pay */   /* UI [eyes: four spellings], rule 150: the money is spelled one way */
+  sub.textContent = (m.main ? 'THE LEADER' : C.bgName(m.bgId, m.background).toUpperCase()) + ' \u00b7 LEVEL ' + m.level;
+  if(!m.main){ var pay = document.createElement('span'); pay.className = 'pay'; pay.textContent = ' \u00b7 ' + BohemiaMoneyWords.bat(nightOf(m), 'caps') + ' A NIGHT'; sub.appendChild(pay); }   /* SWEEP THREE 12/13 (record #5): 'ROAD KNIGHT LEVEL 9 10 BATTERIES A NIGHT' read LEVEL 910 (the two spaces fold to one); a dot between them, and the pay its own span so the phone (which reads the line's first words) says his trade and level on one line */   /* RUN TWO __THE_HIRED_ARE_PAID__: his food and his pay */   /* UI [eyes: four spellings], rule 150: the money is spelled one way */
   var a0 = C.xpFor(m.level), a1 = C.xpFor(m.level + 1), xb = document.createElement('div'); xb.className = 'xpbar'; xb.title = m.xp + ' / ' + a1 + ' XP';
   var xi = document.createElement('i'); xi.style.width = Math.max(0, Math.min(100, (m.xp - a0) / Math.max(1, a1 - a0) * 100)) + '%'; xb.appendChild(xi);
   sub.appendChild(xb); id.appendChild(sub);
@@ -1368,7 +1408,7 @@ function shortOf(id){ var r = ((C.data && C.data.perkRows) || []).filter(functio
 function perkCard(c){
   window.__PERK_CARD = c || null;
   if(!c || document.documentElement.classList.contains('boh-phone-on') || !window.BohemiaPerkTree) return;
-  var el = document.getElementById('said'); if(!el) return; el.textContent = ''; el.appendChild(BohemiaPerkTree.cardEl(document, c));
+  var el = document.getElementById('said'); if(!el) return; el.textContent = ''; el.appendChild(BohemiaPerkTree.cardEl(document, c)); fitSaid(el);
 }
 function takePerkNow(m, id){
   var r = ((C.data && C.data.perkRows) || []).filter(function(x){ return x.id === id; })[0] || { name: id };
@@ -1443,7 +1483,7 @@ function teachCtx(){ var T = window.BohemiaTeach, c = T ? (T.cart() || {}) : {};
 function teachSay(r){ var T = window.BohemiaTeach, el = document.getElementById('said'); if(!T || !r || !el) return;
   el.textContent = ''; var w = document.createElement('div'); w.className = 'tsay'; w.dataset.teach = r.id;
   var cv = document.createElement('canvas'); cv.width = 64; cv.height = 64; w.appendChild(cv);
-  var t = document.createElement('span'); var b = document.createElement('b'); b.textContent = r.who.name; t.appendChild(b); t.appendChild(document.createTextNode(r.line)); w.appendChild(t); el.appendChild(w);
+  var t = document.createElement('span'); var b = document.createElement('b'); b.textContent = r.who.name; t.appendChild(b); t.appendChild(document.createTextNode(r.line)); w.appendChild(t); el.appendChild(w); fitSaid(el);
   try{ var F = window.BohemiaCrewFaces, look = F && F.has && F.has(r.who.look) ? r.who.look : 'you', x = cv.getContext('2d'); x.imageSmoothingEnabled = false;
     if(F){ F.draw(x, look, 64); setTimeout(function(){ try{ F.talk(cv, look, r.line); }catch(e){} }, 300); } }catch(e){}
   try{ if(!S.standalone) window.parent.postMessage({ type: 'BOHEMIA_VOICE', speaker: 'face:' + (r.who.look || 'you'), text: r.line }, '*'); }catch(e){} }
@@ -2143,6 +2183,10 @@ Promise.all([C.load(), window.BohemiaStats ? BohemiaStats.load() : null]).then(f
     var B = window.BohemiaStats, rows = [], lines = [], s = slotOf(it);
     var nums = String(numsText(it) || '').replace(/\bdmg\b/gi, 'damage'); if(B && B.reword) nums = B.reword(nums);
     if(nums) lines.push({ t: up(nums), tone: '' });
+    /* SWEEP THREE 12/13 (record #1): a weapon's blows (rule 397: 'what sort of extra combat ability it gives me') live on this held card now:
+       a tap on the crew screen no longer pops the paper weapon card over his man (the screen draws its own one compare, data-own-compare) */
+    if(it.kind === 'weapon' && window.BohemiaWeaponCard && BohemiaWeaponCard.blows){ try{ BohemiaWeaponCard.blows(it.id).filter(function(b){ return b && b.word && b.word !== 'RELOAD'; }).slice(0, 3)
+      .forEach(function(b){ lines.push({ t: b.word + (b.says ? ': ' + b.says : ''), tone: b.main ? '' : 'dim' }); }); }catch(e){} }
     var tag = it.trade ? SAYS.good : it.kind === 'dog' ? SAYS.dog : (s ? SLOT_NAME[s] : up(it.kind));
     if(from === 'gear'){ if(m) lines.push({ t: fill(SAYS.wears, { name: m.main ? 'You' : String(m.name).split(' ')[0] }), tone: 'dim' }); }
     else if(m && s && !it.trade && it.kind !== 'dog'){

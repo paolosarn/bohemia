@@ -1801,7 +1801,7 @@
     + 'html[data-bm-roster] .gslot.over,html[data-bm-roster] .slot.over{outline:2px dashed #f4cf7c}'
     + 'html[data-bm-roster] .perks{font-family:"BohemiaROM",ui-monospace,monospace;color:#eadcb4}'
     /* climbing: the pick lit amber, the perks receipt tags */
-    + 'html[data-bm-roster] .pick{border:0;border-radius:2px;color:#120c06;background:linear-gradient(#f4cf7c,#d9a650);box-shadow:inset 0 1px 0 rgba(255,240,200,.6),inset 0 -2px 0 rgba(70,40,10,.55),0 1px 0 #000;'
+    + 'html[data-bm-roster] button.pick{border:0;border-radius:2px;color:#120c06;background:linear-gradient(#f4cf7c,#d9a650);box-shadow:inset 0 1px 0 rgba(255,240,200,.6),inset 0 -2px 0 rgba(70,40,10,.55),0 1px 0 #000;'
     +   'font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-weight:400;letter-spacing:.8px;text-align:left;padding:0 12px}'
     + 'html[data-bm-roster] .plist button{border:0;border-radius:0;color:#1f1710;background:#e2dac6 var(--bm-receipt) center/100% 100%;filter:drop-shadow(0 1px 0 rgba(0,0,0,.85));'
     +   'font-family:"BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.4px;padding:6px 8px 8px}'
@@ -2486,7 +2486,7 @@
     ['tin', 0.5, ['#bmheld button.drop', '#bmheld button.yes'], KIT_SHADOW + 'color:#6e140c!important;text-shadow:none!important;' + KIT_FACE],
     ['tin_dark', 0.5, ['#bmheld button.no'], KIT_SHADOW + KIT_LIGHT + KIT_FACE],
     ['receipt', 1, ['html[data-bm-roster] .plist button'], ''],   /* the perks are printed tags, a whole line of words each */
-    ['tin_amber', 0.75, ['html[data-bm-roster] .pick'], KIT_SHADOW],
+    ['tin_amber', 0.75, ['html[data-bm-roster] button.pick'], KIT_SHADOW],   /* SWEEP THREE 12/13: button.pick, so a picked slot (.gslot.pick) never wears the RAISE button's tin */
     /* THE STANDARD (UI LEAD ONE 12/6, rule 565(b); slices/bohemia_ui_standard.css): the .u- classes wear the same kit, so a
        screen drawn with them is the game's own board, tin and paper. The picked state is the standard's gold OUTLINE (a kit
        surface takes the box-shadow) */

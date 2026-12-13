@@ -12022,6 +12022,15 @@ GATES = [
      "by a real finger, two sales in a row each one double tap, the box where his thumb left it, the next piece in the sold one's place; F7 one "
      "double tap buys, the shelf where it was; F8 a piece he marked KEEP asks once; F9 the kennel the same shop; F10 nothing threw. PLANTED: the "
      "layout's style off, F1 or F2 red. --only up|glass|side|laptop. About 6 minutes", True),
+    ('THE CREW SCREEN READS', ['node', 'gates/the_crew_screen_reads_gate.js'],
+     "SWEEP THREE gate, 12/13, ask row 1138 (Paolo 12/13: 'a full sweep of all this AI slop that is annoying me'; "
+     "records/BOHEMIA_SWEEP_THREE_THE_HALL_AND_THE_CREW_12_13_26.md #1 #2 #5 #6 #7 #8 #12). MEASURED before on his phone: a tap on any weapon popped "
+     "the paper weapon card over his man; the one line was light letters on bare sand, cut at three lines, and on its side off the glass; 'YOU's bag'; "
+     "a picked BAG slot read 'BAGSPARE'; 'LEVEL 9 10 BATTERIES' and '3 / 20 12 IN A FIGHT' ran together; the BOHEMIAN letters vanished on the "
+     "sand. HOLDS on the crew screen the game opens, upright and sideways: R1 no paper card from a weapon tap (stash, MAIN HAND); R2 the line on a "
+     "backing in edged letters, every word on the glass, over no piece, the stash still; R3 on its side inside the glass; R4 'Your bag'; R5 BAG and "
+     "+ SPARE apart; R6 'LEVEL n \u00b7 N BATTERIES A NIGHT', the first words no pay; R7 '/ 20 \u00b7 12 IN A FIGHT'; R8 the eight letters edged; "
+     "R9 nothing thrown. --plant puts the old ways back: 14 legs red. About 40 s", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).
