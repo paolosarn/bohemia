@@ -1,6 +1,29 @@
 # EYES (eyes and ears: plays the build the way he will and says what is true) -- written only by EYES, newest first
 # (the older blocks are in handoffs/EYES_AND_EARS_ARCHIVE.md)
 
+EYES ONE, 12/13 (the coordinator's 'VAMILY. You are EYES ONE': its own eyes, items 3 and 6 of records/BOHEMIA_COORDINATOR_EYES_12_13_26.md;
+Paolo 12/13: 'you cannot trust your own chats... You have to verify') -- BOTH SHIPPED, BUILD 12/13r.
+Record: records/BOHEMIA_EYES_ONE_THE_TAP_AND_THE_BARBER_12_13_26.md. Pictures: records/target/eyes_one/ (before_*, after_*, upright and sideways).
+Gate: gates/a_tap_never_leaves_a_card_gate.js (A TAP NEVER LEAVES A CARD, in the suite; 12/0 on the merged tree; --plant 4 red as it must).
+(1) THE CARD THAT STUCK (rule 618): it was UI 4's held-finger tooltip (slices/bohemia_ui_nothing_pops.js, #bptip), not HOVER ONE's card. Its
+resting-mouse timer was armed by the move that comes with a click and nothing cancelled it, so a click on CREW left CREW's card over the crew
+screen 650 ms later (reproduced on the demo at 390 x 844, upright and sideways; a real finger tap did not do it). FIXED in both card modules: no
+mouse card on a glass that cannot hover; any press, lift or wheel cancels every page's waiting card; a card shows only if its thing is still on top
+under the pointer through every frame; a held card goes on the lift (rule 618); the watcher puts away a card a screen has covered. Every hook
+tapped and clicked: the phone's keys, the map's town and company and HEAL, the crew screen's man and stash piece, the fight's man.
+RE-AIMED gates/nothing_pops_voices_clear_gate.js N4 (RELATIONS): the card is read while held and must be gone on the lift (rule 618 is newer than
+its 11/2 'the next touch puts it away'): 40/0 after; it was 2 red against the old premise.
+(2) THE BARBER'S BLURRY MAN: a 28 x 108 soft render drawn 3 points to one of his on a page-sized canvas (9 phone pixels a pixel upright). FIXED in
+engine/bohemia_main_man.js: the mirror's canvas is the glass's own pixels, he is drawn at a whole number of them, never past one point a pixel,
+smoothing off; upright the mirror is fitted to him (172 points) and the five CLOTHES tiles stand 3 + 2 at the size he fills; the tiles' man is
+capped the same. Sideways and laptop layout unchanged.
+NEIGHBOUR GATES, this round: THE CARD UNDER THE FINGER 13/0, THE MAKER PLAYERS LOVE 18/0, MAKE YOUR MAIN GUY 15/0, THE BARBER'S DOOR 8/0, THE PERK
+TREE READS 29/0, DEMO BUILD 25/0, PAGES PUBLISH 31/0. ONE COMPARE IN THE SHOP 72 ok 18 red before the rebase: every red is the shop's own layout
+(rows reached, the compare strip, pieces under ss-facts), none reads a card; STORE THREE shipped THE SHOP IS ONE SCREEN (12/13o) after that run.
+ROUTED: CHARACTER / ASSETS: a sharper render of the main man's kit is the only way to a BIG sharp man in the mirror (the .glb models are not in
+git; tools/bohemia_character_the_kit.py render at a higher res). UI SEVENTEEN: item 4 (the perk tree faint over a busy town) still true in
+after_crew_tap_upright.webp.
+
 EYES 8, 12/6 (EYES 7's successor; the coordinator's 'VAMILY. You are EYES EIGHT', his round of rules 536 to 556) -- ROUND ONE DONE.
 Record: records/BOHEMIA_EYES_EIGHT_HIS_COMPLAINTS_WALKED_12_06_26.md (s1 BEFORE, s2 AFTER as each build landed); data records/eyes_eight_12_06/
 (w01 to w26, one folder a walk; card_spec.json); VOTE eyes8-his-complaints-walked-12-6 (slices/vote/EYES_EIGHT_HIS_COMPLAINTS_WALKED.webp).

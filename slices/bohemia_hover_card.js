@@ -184,6 +184,23 @@
     return true;
   }
 
+  /* ---------------- A TAP NEVER LEAVES A CARD (EYES ONE 12/13, the coordinator's eyes item 3; records/BOHEMIA_EYES_ONE_THE_TAP_AND_THE_BARBER_12_13_26.md)
+     A card waiting on its timer shows only if the surface is still the top thing under the pointer, through every frame up to the
+     glass (a screen that opened over it says no); a glass with no input that hovers (a phone) never shows the mouse's card; and a lift
+     anywhere in this page ends the finger's wait, not only a lift on the surface. ---------------- */
+  function canHover() { try { return !!root.matchMedia('(any-hover: hover)').matches; } catch (e) { return true; } }
+  function onTop(surface, x, y) {
+    try {
+      if (!surface || !surface.isConnected) return false;
+      var hit = D.elementFromPoint(x, y); if (!hit || !(hit === surface || surface.contains(hit))) return false;
+      var w = root;
+      while (w.frameElement && w.parent && w.parent !== w) { var fe = w.frameElement, r = fe.getBoundingClientRect(); x += r.left; y += r.top;
+        var ph = w.parent.document.elementFromPoint(x, y); if (!ph || !(ph === fe || fe.contains(ph))) return false; w = w.parent; }
+      return true;
+    } catch (e) { return true; }   /* a frame that cannot be read never blocks a card */
+  }
+  H.onTop = onTop;
+
   /* ---------------- THE TRIGGERS ---------------- */
   function bind(surface, ask, o) {
     if (!surface || typeof ask !== 'function' || surface.__bhBound) return false;
@@ -199,9 +216,9 @@
         if (H.how === 'mouse' && H.key) { show(c, M.x, M.y, 'mouse', avoid()); return; }   /* a card is up: the next thing swaps at once, the same one follows */
         if (M.key === c.key) return;
         M.key = c.key; clearTimeout(M.t);
-        M.t = setTimeout(function () { var c2 = asked(M.x, M.y, M.ev); if (c2 && c2.key === M.key) show(c2, M.x, M.y, 'mouse', avoid()); }, H.MOUSE_MS); };
+        M.t = setTimeout(function () { if (!onTop(surface, M.x, M.y)) return; var c2 = asked(M.x, M.y, M.ev); if (c2 && c2.key === M.key) show(c2, M.x, M.y, 'mouse', avoid()); }, H.MOUSE_MS); };
       surface.addEventListener('pointermove', function (ev) {
-        if (ev.pointerType !== 'mouse') return;
+        if (ev.pointerType !== 'mouse' || !canHover()) return;
         if (ev.buttons) { clearTimeout(M.t); M.key = null; if (H.how === 'mouse') hide('drag'); return; }
         M.x = ev.clientX; M.y = ev.clientY; M.ev = ev; if (!M.q) { M.q = true; (root.requestAnimationFrame || setTimeout)(look); }
       });
@@ -219,6 +236,7 @@
       T.id = ev.pointerId; T.x0 = ev.clientX; T.y0 = ev.clientY; T.shown = false; cancel();
       var ev0 = ev;
       T.t = setTimeout(function () { T.t = 0; if (T.id !== ev0.pointerId || Object.keys(T.fingers).length !== 1) return;
+        if (!onTop(surface, T.x0, T.y0)) { T.id = null; T.fingers = {}; return; }   /* a screen opened under the finger: no card */
         var c = asked(T.x0, T.y0, ev0); if (!c) return;
         if (show(c, T.x0, T.y0, 'touch', avoid())) { T.shown = true; holdUp = true; if (o.took) try { o.took(ev0, c); } catch (e) { H.err = 'took: ' + (e && e.message || e); } } }, H.HOLD_MS);
     });
@@ -236,6 +254,9 @@
       if (T.shown) { T.shown = false; hide('let go'); ateUntil = now() + H.EAT_MS; }
     };
     surface.addEventListener('pointerup', lift); surface.addEventListener('pointercancel', lift);
+    /* a lift anywhere in this page is the finger's lift too (a press that moved the page under it lifts somewhere else) */
+    root.addEventListener('pointerup', function (ev) { if (ev.pointerType !== 'mouse' && (ev.pointerId === T.id || T.fingers[ev.pointerId])) lift(ev); }, true);
+    root.addEventListener('pointercancel', function (ev) { if (ev.pointerType !== 'mouse' && (ev.pointerId === T.id || T.fingers[ev.pointerId])) lift(ev); }, true);
     return true;
   }
   /* a hold that showed a card is not a tap and opens no system menu (the click after it, the long press's own menu) */

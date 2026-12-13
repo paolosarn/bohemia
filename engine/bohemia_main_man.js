@@ -105,7 +105,12 @@
       + 'box-shadow:inset 0 1px 0 #fff0c4,inset 0 -2px 0 #8a6427,0 2px 0 #000,0 3px 6px rgba(0,0,0,.6);touch-action:manipulation}'
       + '#mainmaker .go:active{box-shadow:inset 0 2px 0 #8a6427,0 1px 0 #000}'
       /* the computer, the glass wider than tall: the mirror on the left, the rows on the right */
-      + '@media (min-aspect-ratio:1/1){#mainmaker .wrap{flex-direction:row;gap:12px}#mainmaker .left{flex:0 0 42%}#mainmaker .right{flex:1 1 auto;justify-content:flex-end}}';
+      + '@media (min-aspect-ratio:1/1){#mainmaker .wrap{flex-direction:row;gap:12px}#mainmaker .left{flex:0 0 42%}#mainmaker .right{flex:1 1 auto;justify-content:flex-end}}'
+      /* THE PHONE UPRIGHT (EYES ONE 12/13): he stands at his own pixels (about 110 points tall), so the mirror is as tall as he and its
+         buttons need, never a dark well over a small man; the rows below take the room it gave back */
+      + '@media (max-aspect-ratio:999/1000){#mainmaker .left{flex:0 0 auto}#mainmaker .mirror{flex:0 0 auto;height:var(--mm-h,172px)}'
+      + '#mainmaker .right{flex:1 1 auto}#mainmaker .grid{flex:1 1 0;min-height:0}}'
+      + '#mainmaker .grid.lines{justify-content:center;align-content:center}#mainmaker .grid .br{flex-basis:100%;height:0;display:block}';
     (doc.head || doc.documentElement).appendChild(st);
   }
 
@@ -166,20 +171,35 @@
       var gw = grid.clientWidth || R.clientWidth || 360, room = Math.max(120, availH()), best = 44, k = tall ? TALL : 1;
       /* a CLOTHES row stands on ONE line when it can (the mirror keeps its room on a phone) and grows on a big screen: the
          man in a tile is pixel art, drawn at a whole number of screen pixels, so a bigger tile is a sharper man, not a blur */
-      if (tall) { var one = Math.min(168, Math.floor((gw - 4 - 4 * (n - 1)) / n), Math.floor((room - 4) / k));   /* the grid's 2 px padding a side, 4 px between */ if (one >= 60) return one; }
+      if (tall && !upright()) { var one = Math.min(168, Math.floor((gw - 4 - 4 * (n - 1)) / n), Math.floor((room - 4) / k));   /* the grid's 2 px padding a side, 4 px between */ if (one >= 60) return one; }
+      /* UPRIGHT (EYES ONE 12/13): the mirror gave its room back, so the CLOTHES row takes as few lines as give the biggest tiles (the
+         man inside never grows past his own pixels: drawStill), never more than the room */
+      if (tall) { var big = 0, bestPer = n, fit = manTile();
+        for (var rows = 1; rows <= n; rows++) { var per = Math.ceil(n / rows), s2 = Math.min(168, fit, Math.floor((gw - 4 - 4 * (per - 1)) / per));
+          if (rows * (Math.round(s2 * k) + 4) <= room && s2 > big) { big = s2; bestPer = per; } }   /* the fewest even lines that give the biggest tile he fills */
+        if (big >= 60) { tilePer = bestPer; return big; } }
       for (var sz = 96; sz >= 44; sz -= 2) { var per = Math.max(1, Math.floor((gw + 4) / (sz + 4))); if (Math.ceil(n / per) * (Math.round(sz * k) + 4) <= room) { best = sz; break; } }
       return best;
     }
+    function upright() { var v = doc.defaultView || root; return v.innerWidth * 1000 <= v.innerHeight * 999; }   /* the CSS's (max-aspect-ratio:999/1000) */
+    /* the CLOTHES tile he fills standing at his own pixels (drawStill's cap): his height at that size, the canvas's 2 px inset a side
+       and drawStill's 3 px floor and air over his hair, as a tile's width (TALL) */
+    var tilePer = 0;
+    function manTile() { var d = Math.min(3, (doc.defaultView || root).devicePixelRatio || 1), dT = Math.max(1, Math.floor(d + 1e-6));
+      return Math.max(60, Math.floor((Math.ceil((FOOT[1] - TOP + 4) * dT / d) + 14) / TALL)); }
     function availH() {
       var land = (doc.defaultView || root).innerWidth >= (doc.defaultView || root).innerHeight;
       var H = (doc.defaultView || root).innerHeight;
+      if (!land && upright()) { var gh = grid.clientHeight; if (gh > 60) return gh - 4; }   /* upright the grid is the room the mirror left (its 2 px padding a side) */
       return land ? H - 44 - 34 - 48 - 24 - 40 : Math.round(H * 0.40);
     }
     function buildTab(id) {
       tab = id; S.tab = id; grid.textContent = ''; tiles = [];
       tabs.querySelectorAll('.tab').forEach(function (b) { b.classList.toggle('on', b.dataset.tab === id); b.setAttribute('aria-pressed', b.dataset.tab === id ? 'true' : 'false'); });
-      var list = ROWS[id] || [], tall = id === 'outfit', sz = tileSize(list.length, tall);
-      list.forEach(function (it) {
+      tilePer = 0; var list = ROWS[id] || [], tall = id === 'outfit', sz = tileSize(list.length, tall);
+      grid.classList.toggle('lines', tilePer > 0);
+      list.forEach(function (it, i) {
+        if (tilePer > 0 && i > 0 && i % tilePer === 0) { var br = el('i', 'br', grid); br.setAttribute('aria-hidden', 'true'); }   /* even lines, centred (EYES ONE 12/13) */
         var t = el('button', 'tile', grid); t.type = 'button'; t.style.width = sz + 'px'; t.style.height = Math.round(sz * (tall ? TALL : 1)) + 'px'; t.dataset.row = id; t.dataset.v = it.id === null ? '' : it.id;
         t.setAttribute('aria-label', it.label); t.title = it.label;
         var c = el('canvas', '', t), dpr = Math.min(3, (doc.defaultView || root).devicePixelRatio || 1);
@@ -221,6 +241,9 @@
       if (x1 < 0) return;
       var w = x1 - x0 + 1, h = y1 - y0 + 1, k = Math.min((c.width - 8) / w, (c.height - 6) / h), x = c.getContext('2d');
       if (k >= 2) k = Math.floor(k);   /* a whole number of screen pixels a pixel of him: crisp */
+      /* and never past his own pixels (EYES ONE 12/13, the 9/21 law): the tile's canvas is the glass's pixels, so no more of them
+         for one of his than the glass has for one point of the page */
+      var dT = Math.max(1, Math.floor(Math.min(3, (doc.defaultView || root).devicePixelRatio || 1) + 1e-6)); if (k > dT) k = dT;
       x.clearRect(0, 0, c.width, c.height); x.imageSmoothingEnabled = k < 1; x.imageSmoothingQuality = 'high';
       x.drawImage(st, x0, y0, w, h, Math.round((c.width - w * k) / 2), Math.round(c.height - 3 - h * k), Math.round(w * k), Math.round(h * k));
     }
@@ -266,13 +289,29 @@
       for (var y = 0; y < c.height && top === c.height; y++) for (var x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3]) { top = y; break; }
       TOP = top;
     }
+    /* HE NEVER GROWS PAST HIS OWN PIXELS (EYES ONE 12/13, the coordinator's eyes item 6, records/BOHEMIA_COORDINATOR_EYES_12_13_26.md;
+       the 9/21 law THE GROUND MAY ZOOM, THE PERSON MAY NOT). MEASURED BEFORE: his art is a soft render 28 x 108 pixels, and the
+       mirror blew it up three times on a phone upright (nine of the phone's own pixels for one of his) and the canvas was the
+       page's size, so the browser stretched it again: the smear next to the sharp face. NOW the mirror's canvas is the glass's own
+       pixels (the page's size times the device's), and he is drawn at a WHOLE number of the glass's pixels for one of his, never
+       more than one of his to one point of the page: the size his art holds, smoothing off. Smaller and sharp beats big and smeared. */
+    var DPR = 1, DZ = 1;
+    function dprOf() { var d = +((doc.defaultView || root).devicePixelRatio) || 1; return Math.max(1, Math.min(4, d)); }
     function sizeBody() {
       var K = KIT && KIT.loaded(); if (K) { BW = K.body_box[2] - K.body_box[0]; BH = K.body_box[3] - K.body_box[1]; }
-      var r = mir.getBoundingClientRect(); MW = Math.max(1, Math.floor(r.width - 4)); MH = Math.max(1, Math.floor(r.height - 4));
       var tall = Math.max(40, FOOT[1] - TOP + 10);
-      z = Math.max(1, Math.min(6, Math.floor(Math.min((MH - 10) / tall, (MW - 16) / (BW * 0.7)))));
-      bc.width = MW; bc.height = MH; bc.style.width = MW + 'px'; bc.style.height = MH + 'px'; bc.style.position = 'absolute'; bc.style.left = bc.style.top = '2px';
-      hc.width = hc.height = hdOf(); hc.style.width = hc.style.height = hdOf() + 'px'; bodyKey = ''; drawHead(); S.zoom = z;
+      DPR = dprOf();
+      DZ = Math.max(1, Math.floor(DPR + 1e-6));   /* the glass's pixels for one of his: whole, and no more than one point of the page */
+      /* upright the mirror is as tall as he is at that size (his feet 6 off its floor, a little air over his hair) and its buttons
+         (DICE, UNDO and the turn under them: 172) */
+      if (upright()) mir.style.setProperty('--mm-h', Math.max(172, Math.ceil(tall * DZ / DPR) + 30) + 'px'); else mir.style.removeProperty('--mm-h');
+      var r = mir.getBoundingClientRect(); MW = Math.max(1, Math.floor(r.width - 4)); MH = Math.max(1, Math.floor(r.height - 4));
+      while (DZ > 1 && (tall * DZ / DPR > MH - 10 || BW * 0.7 * DZ / DPR > MW - 16)) DZ--;   /* and he fits the glass */
+      z = DZ / DPR;
+      bc.width = Math.max(1, Math.round(MW * DPR)); bc.height = Math.max(1, Math.round(MH * DPR));
+      bc.style.width = MW + 'px'; bc.style.height = MH + 'px'; bc.style.position = 'absolute'; bc.style.left = bc.style.top = '2px';
+      hc.width = hc.height = hdOf(); hc.style.width = hc.style.height = hdOf() + 'px'; bodyKey = ''; drawHead(); S.zoom = +z.toFixed(3);
+      S.body = { dz: DZ, dpr: +DPR.toFixed(3), css: +z.toFixed(3), canvas: [bc.width, bc.height], page: [MW, MH], smooth: false };
     }
     function poseNow(now) {
       var K = KIT.loaded(), I = root.BohemiaIdles, at = null;
@@ -284,13 +323,15 @@
     var RIG = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
     function drawBody(now) {
       if (!KIT || !cur || !KIT.loaded()) return;
-      var d = DIRS[f % 8], K = KIT.loaded(), nm = K.idles.length ? 'IdleBare_' + d + '_k' + ('0' + poseNow(now)).slice(-2) : d, k = nm + ':' + z;   /* his breathing idle; with none in the kit, his still */
+      var d = DIRS[f % 8], K = KIT.loaded(), nm = K.idles.length ? 'IdleBare_' + d + '_k' + ('0' + poseNow(now)).slice(-2) : d, k = nm + ':' + DZ + ':' + bc.width;   /* his breathing idle; with none in the kit, his still */
       if (k === bodyKey) return;
       var c = frames[nm]; if (!c) { c = KIT.frame(cur, nm); if (!c) return; frames[nm] = c; }   /* never keep an empty answer: his pixels may still be on their way */
       bodyKey = k;
       var x = bc.getContext('2d'); x.imageSmoothingEnabled = false; x.clearRect(0, 0, bc.width, bc.height);
-      x.drawImage(c, Math.round(MW / 2 - FOOT[0] * z), Math.round(MH - 6 - FOOT[1] * z), c.width * z, c.height * z);   /* his feet on the glass's floor, his middle at its middle */
+      /* his feet on the glass's floor, his middle at its middle, in the glass's own pixels: DZ of them for one of his */
+      x.drawImage(c, Math.round(bc.width / 2 - FOOT[0] * DZ), Math.round(bc.height - 6 * DPR - FOOT[1] * DZ), c.width * DZ, c.height * DZ);
       bc.dataset.body = 'kit'; bc.dataset.facing = d; S.drew.mirror++;
+      S.body.drawn = [c.width, c.height, c.width * DZ, c.height * DZ]; S.body.smooth = !!x.imageSmoothingEnabled;
     }
     function turn(n) { f = (f + n + 8) % 8; bodyKey = ''; frames = {}; S.turned++; }
     tl.addEventListener('click', function () { if (armed() && !done) { auto = false; turn(1); } });

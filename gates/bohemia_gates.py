@@ -2520,6 +2520,15 @@ GATES = [
      "tap (no walk, no pin menu, no weapon card, nothing put on), two fingers or a drift show none; LARGEST draws it bigger; never "
      "over the thing, the phone or the top bar (records/BOHEMIA_HOVER_ONE_THE_CARD_UNDER_THE_FINGER_12_12_26.md; --plant turns R2 red). "
      "about 4 min", True),
+    ('A TAP NEVER LEAVES A CARD', ['node', 'gates/a_tap_never_leaves_a_card_gate.js'],
+     "EYES ONE 12/13, the coordinator's own eyes items 3 and 6 (Paolo 12/13: 'you cannot trust your own chats... You have to verify'), "
+     "VAMILY rule 618 and the 9/21 law THE GROUND MAY ZOOM, THE PERSON MAY NOT: on the demo at 390 x 844 on a touch glass, every phone "
+     "key tapped by a finger and clicked leaves no card in any page; a held CREW shows its card and letting go ends it with nothing "
+     "opened; on the map a town, his company and HEAL leave none; the crew screen's man and stash piece and the fight's man leave none; "
+     "a screen that opens over a thing never gets its card; the barber's man is drawn at a whole number of the glass's pixels for one "
+     "of his, never more than one point of the page, smoothing off, every block one colour, upright, sideways and on the laptop, and "
+     "upright he fills half the mirror (records/BOHEMIA_EYES_ONE_THE_TAP_AND_THE_BARBER_12_13_26.md; --plant turns K6 and B1 red). "
+     "about 4 min", True),
     ('GET IT BACK', ['node', 'gates/get_it_back_gate.js'],
      'JOBS 2 11/30, Paolo\'s note 6 (rules 494, 500): Battle Brothers\' Return Item built (follow the tracks, the thieves, back), its two '
      'turns at its shares (a worse crowd 15, a stranger\'s offer 15: sell and the job is lost with the town), a worse crowd one time in ten on '

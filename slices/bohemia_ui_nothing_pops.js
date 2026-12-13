@@ -560,11 +560,43 @@
     return el;
   }
   function phonePageOpen() { try { return !!D.querySelector('#bohphone .page.on,#bohphone .crewp.on'); } catch (e) { return false; } }
+  /* __A_TAP_NEVER_LEAVES_A_CARD__ (EYES ONE 12/13; VAMILY rule 618: 'hover on a computer, press-and-hold on the phone, gone on
+     release'; the coordinator's own eyes, item 3, records/BOHEMIA_COORDINATOR_EYES_12_13_26.md: one tap on the phone's CREW key opened
+     the crew screen AND left CREW's card sitting over the perk tree; records/BOHEMIA_EYES_ONE_THE_TAP_AND_THE_BARBER_12_13_26.md).
+     MEASURED BEFORE, in the demo at 390 x 844 on a touch glass: a click on CREW left 'CREW: Your men: their gear, their wounds, their
+     perks.' over the crew screen 1.4 s later, every time. The resting-mouse timer was armed by the move that comes with a press and
+     nothing cancelled it, so 650 ms after the screen opened the card came up over it; and the hold's timer was cancelled only by a
+     lift in its own page, so a lift that landed in a screen that had opened under the finger left it running.
+     NOW: (1) a glass that cannot hover (a phone: no input that hovers) never shows the resting-mouse card; (2) a press, a lift or
+     the wheel ANYWHERE in the game cancels every page's waiting card; (3) a card shows only if its thing is still the top thing under
+     the pointer when the wait ends, through every frame up to the glass (a screen that opened over it says no); (4) a held card goes
+     the moment the finger lifts (the lift is still not a press: the click after it is eaten as before); (5) the watcher puts away a
+     card whose thing a screen has covered since. */
+  var TIP_AT = null;   /* the card up now and what it is about ({w, el, x, y, how}); every page's waiting card rides on its own S.H, so a
+                          page that is gone takes its timers with it (PLUMBER 15's rule: no page stays in another's keeping) */
+  function canHover(w) { try { return !!(w || W).matchMedia('(any-hover: hover)').matches; } catch (e) { return true; } }
+  function stillOn(w, el, x, y) {
+    try {
+      if (!el || !el.isConnected) return false;
+      var d = w.document, hit = d.elementFromPoint(x, y);
+      if (!hit || !(hit === el || el.contains(hit) || (hit.contains(el) && hit !== d.body && hit !== d.documentElement))) return false;
+      var ww = w;
+      while (ww.frameElement && ww.parent && ww.parent !== ww) {   /* and the frame it lives in is the top thing there, up to the glass */
+        var fe = ww.frameElement, r = fe.getBoundingClientRect(); x += r.left; y += r.top;
+        var ph = ww.parent.document.elementFromPoint(x, y); if (!ph || !(ph === fe || fe.contains(ph))) return false;
+        ww = ww.parent;
+      }
+      return true;
+    } catch (e) { return true; }   /* a frame that cannot be read never blocks a card */
+  }
+  function tipsHide() { DOCS.forEach(function (o) { tipHide(o.doc); }); TIP_AT = null; }
+  function holdsCancel() { DOCS.forEach(function (o) { var h = o.H; if (h) { clearTimeout(h.t); h.t = null; clearTimeout(h.hv); h.hv = null; } }); }
   function tipArm(S) {
-    var doc = S.doc, H = { t: null, x: 0, y: 0, tg: null, held: false, at: 0, page: false };
+    var doc = S.doc, H = { t: null, hv: null, x: 0, y: 0, tg: null, held: false, at: 0, page: false };
+    S.H = H;
     var clear = function () { clearTimeout(H.t); H.t = null; };
     doc.addEventListener('pointerdown', function (e) {
-      DOCS.forEach(function (o) { tipHide(o.doc); });
+      tipsHide(); holdsCancel();   /* a press anywhere: no card stands and none is waiting, in any page */
       H.held = false; clear();
       if (OFF || e.isPrimary === false || (e.pointerType === 'mouse' && e.button !== 0)) return;
       H.x = e.clientX; H.y = e.clientY; H.tg = e.target; H.page = phonePageOpen();
@@ -573,17 +605,19 @@
         /* another hold already answered (the kills card, the fight's weapon card or its building line, the phone's own pages) */
         if (doc.getElementById('bkt-card') || (!H.page && phonePageOpen())) return;
         try { if (W.__TALLY_CARD && Date.now() - W.__TALLY_CARD.at < 600) return; } catch (x) {}
+        if (!stillOn(S.w, H.tg, H.x, H.y)) return;   /* what the finger pressed is no longer under it (a screen opened): nothing to say */
         var tip = resolve(S, H.tg, H.x, H.y); if (!tip || !tip.line) return;
         H.held = true; H.at = epochNow();
-        tipShow(S, tip, H.x, H.y);
+        tipShow(S, tip, H.x, H.y); TIP_AT = { w: S.w, el: H.tg, x: H.x, y: H.y, how: 'hold' };
       }, TIP_MS);
     }, true);
     doc.addEventListener('pointermove', function (e) {
       if (H.t && Math.abs(e.clientX - H.x) + Math.abs(e.clientY - H.y) > 10) clear();
-      if (e.pointerType === 'mouse' && !e.buttons && !OFF) {   /* a mouse resting on a thing: the Battle Brothers hover */
-        clearTimeout(H.hv); if (H.hov && Math.abs(e.clientX - H.hov.x) + Math.abs(e.clientY - H.hov.y) > 12) { tipHide(doc); H.hov = null; }
+      if (e.pointerType === 'mouse' && !e.buttons && !OFF && canHover(S.w)) {   /* a mouse resting on a thing: the Battle Brothers hover (never on a glass that cannot hover) */
+        clearTimeout(H.hv); if (H.hov && Math.abs(e.clientX - H.hov.x) + Math.abs(e.clientY - H.hov.y) > 12) { tipHide(doc); H.hov = null; TIP_AT = null; }
         var tg = e.target, x = e.clientX, y = e.clientY;
-        if (tg && tg.tagName !== 'CANVAS') H.hv = setTimeout(function () { var tip = resolve(S, tg, x, y); if (tip && tip.line) { tipShow(S, tip, x, y); H.hov = { x: x, y: y }; } }, HOVER_MS);
+        if (tg && tg.tagName !== 'CANVAS') H.hv = setTimeout(function () { H.hv = null; if (!stillOn(S.w, tg, x, y)) return;
+          var tip = resolve(S, tg, x, y); if (tip && tip.line) { tipShow(S, tip, x, y); H.hov = { x: x, y: y }; TIP_AT = { w: S.w, el: tg, x: x, y: y, how: 'hover' }; } }, HOVER_MS);
       }
     }, true);
     /* the lift that ends a hold is not also a press: a button's click is kept from it (its lift is left alone: PLAY's slider lets go there); on the town's picture the lift
@@ -598,8 +632,13 @@
       if (cv && e.type === 'pointerup') { try { S.w.dispatchEvent(new S.w.PointerEvent('pointercancel', { pointerId: e.pointerId, bubbles: true })); } catch (x) {} }
       if (e.type === 'click') H.held = false;
     };
-    doc.addEventListener('pointerup', function (e) { clear(); eat(e); }, true);
-    doc.addEventListener('pointercancel', clear, true);
+    doc.addEventListener('pointerup', function (e) {
+      clear(); holdsCancel();   /* a lift anywhere in the game: no page's card is still waiting for this finger */
+      if (e.isPrimary !== false && TIP_AT && TIP_AT.how === 'hold') tipsHide();   /* held, shown, let go: gone (rule 618) */
+      eat(e);
+    }, true);
+    doc.addEventListener('pointercancel', function (e) { clear(); holdsCancel(); if (e.isPrimary !== false && TIP_AT && TIP_AT.how === 'hold') tipsHide(); }, true);
+    doc.addEventListener('wheel', function () { holdsCancel(); }, { capture: true, passive: true });
     doc.addEventListener('click', eat, true);
     doc.addEventListener('contextmenu', function (e) { if (H.held || H.t) e.preventDefault(); }, true);
   }
@@ -607,7 +646,9 @@
   /* ---------------------------------------------------------------- the beat of the watcher */
   function boot() {
     armAll();
-    setInterval(function () { armAll(); fitAll(null); }, 250);
+    setInterval(function () { armAll(); fitAll(null);
+      /* a card whose thing a screen has covered since it came up goes (__A_TAP_NEVER_LEAVES_A_CARD__ (5)) */
+      if (TIP_AT && !stillOn(TIP_AT.w, TIP_AT.el, TIP_AT.x, TIP_AT.y)) tipsHide(); }, 250);
     W.addEventListener('resize', function () { setTimeout(function () { fitAll(null); }, 0); });
     W.addEventListener('bohemia-phone', function () { fitAll(null); });
   }

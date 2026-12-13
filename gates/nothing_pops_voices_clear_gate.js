@@ -10,7 +10,8 @@
      N3 THE FRAMES: the fight's veteran, its weapon card, its end card, the settings and the end screen come in over two or more
         frames (the first drawn frame of each is under 95% present), and the ones that leave leave a copy that shrinks
      N4 TOOLTIPS: a held finger on a town's building says its line and opens nothing (a tap after still opens it); on the phone's
-        RELATIONS it says its line and the app does not open; on the fight's bare ground it says its line and nobody moves
+        RELATIONS it says its line and the app does not open, the card clear of the phone while held and gone on the lift (rule 618,
+        RE-AIMED 12/13 by EYES ONE); on the fight's bare ground it says its line and nobody moves
      N5 PLANTED (upright): the layer switched off, the road card is under the phone again (the measure can see the defect)
      N6 no page error
    It plays the stranger's game (fog: true): a new game opens in a town, which is where the first holds are.
@@ -63,9 +64,17 @@ async function side(profile, phoneSide, planted) {
     ok('   its last choice takes a tap (the card moved on)', await fr.evaluate(b => JSON.stringify(window.__ROADEV_CARD || {}) !== b || !document.getElementById('roadcard'), before));
     await fr.evaluate(() => { try { BohemiaRoadEvents.close(); } catch (e) {} }); await p.waitForTimeout(600);
     const c = await M(() => { const e = document.querySelector('#bohphone [data-app="relations"]'); if (!e) return null; const r = e.getBoundingClientRect(); return r.width ? [r.x + r.width / 2, r.y + r.height / 2] : null; });
-    if (c) { await hold(c[0], c[1]); const t = await M(() => window.__TIP && window.__TIP.head), pg = await M(() => !!document.querySelector('#bohphone .page.on'));
+    /* RE-AIMED 12/13 (EYES ONE, VAMILY rule 618 'press-and-hold on the phone, gone on release', newer than this gate's 11/2 'the next
+       touch anywhere puts it away'; records/BOHEMIA_EYES_ONE_THE_TAP_AND_THE_BARBER_12_13_26.md): the card is read WHILE the finger
+       holds it (after the lift there is no card to measure), and the lift must take it away */
+    if (c) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: c[0], y: c[1], id: 7 }] }); await p.waitForTimeout(900);
+      const o2 = await M('(' + OVER + ')()');
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(600);
+      const t = await M(() => window.__TIP && window.__TIP.head), pg = await M(() => !!document.querySelector('#bohphone .page.on'));
       ok('N4 a held finger on the phone\'s RELATIONS says its line and the app stays shut', t === 'RELATIONS' && !pg, t + ', page ' + (pg ? 'OPENED' : 'shut'));
-      const o2 = await M('(' + OVER + ')()'); ok('   the tooltip stands clear of the phone', o2['#bptip'] === 0, o2['#bptip']); await p.touchscreen.tap(30, 120); await p.waitForTimeout(600); }
+      ok('   the tooltip stands clear of the phone (read while the finger holds it)', o2['#bptip'] === 0, o2['#bptip']);
+      const gone = await M(() => { const e = document.getElementById('bptip'); return !e || getComputedStyle(e).display === 'none'; });
+      ok('   and let go, it is gone (rule 618)', gone); await p.touchscreen.tap(30, 120); await p.waitForTimeout(600); }
     else ok('N4 the phone\'s RELATIONS is on the glass', false);
     const g = await M(() => { const e = document.querySelector('#bohphone [data-app="settings"]'); if (!e) return null; const r = e.getBoundingClientRect(); return r.width ? [r.x + r.width / 2, r.y + r.height / 2] : null; });
     if (g) { await p.touchscreen.tap(g[0], g[1]); await p.waitForTimeout(1200); await M(() => { const x = document.getElementById('setclose'); if (x) x.click(); }); await p.waitForTimeout(900); }
