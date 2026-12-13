@@ -1,0 +1,41 @@
+# SWEEP (ask row 1118, Paolo 12/13) -- written only by this lane, newest first
+
+SWEEP ONE (sweep-one-01gkdyuwe): 12/13 LATEST -- ask row 1118 (Paolo 12/13: 'I just really need you to go on a hunt to find
+things that aren't the way that they're supposed to be... so many things that need to be connected a lot better so it stops annoying me...
+these inconsistencies is really breaking my heart. Do a full sweep please'). TWO BUILDS ON MAIN, SEEN IN PICTURES, NOT YET IN HIS HANDS.
+No VOTE card (rule 580: fixes, not a look choice).
+Record: records/BOHEMIA_SWEEP_ONE_EVERYTHING_CONNECTED_12_13_26.md (how it was played, 11 inconsistencies ranked with shots and his 16
+laws, checked-and-matching, THE FIXES with before and after, ROUTED). Shots: records/target/sweep_one/ (u upright, s sideways, x after).
+HOW: the demo played on a live Playwright phone, one real tap at a time (a small HTTP 'thumb' server in the session's scratch, not in the
+repo; tools/bohemia_serve_the_site.js serves the files as Pages does), upright 390x844 and sideways 844x390.
+DONE:
+  BUILD 12/13g - THE WORDS GO IN THE PHONE (b090bb124, pages success): the map's floating line (#packline, ~50 writers: tracks, a boss's
+    'THE FILTER IS DOWN. CLEAN WATER OPENS.', contracts) and every town's and camp's last line (#heard, 31 writers: 'THE COOK: Graciela
+    Ochoa will work for you now...') are never drawn on the glass in the game; each sentence is a post on the phone's feed through
+    BohemiaFeed.mouth ('NAME: words' is NAME's post, else his crew's page; travel's running words not posted). One helper:
+    window.ctLineToPhone(txt, who) in slices/BOHEMIA_CITY_WORLD.html __THE_LINE_GOES_IN_THE_PHONE__. The fight's opening board carries
+    no words while the line-up stands on the phone (BOHEMIA_FIGHT.html sayOnPhone/deploySay); what the setting says after a press reads
+    on the phone's line-up page (bohemia_phone.js .lusay, a fixed 16 px room so CAMP never moves under a dragging finger).
+    window.__LINE_ON_GLASS = true brings the old strips back (the planted leg, a before picture).
+  BUILD 12/13j - THE CAMP'S MAP ON THE PHONE (c5fd5eeee): the camp's fat MAP plate (and its bleed through SETTINGS) is a small MAP key at
+    the end of the phone's band in a camp (bohemia_phone.js .bpctx .mp, appPress 'campmap'); HIT THE ROAD fitted to one line beside it;
+    the plate hidden while the phone is up (bohemia_camp_look.js camppeek-css). The camp's pulsing TAP TO SKIP plate is gone (a tap
+    still skips). (12/13h and 12/13i were taken by COOK ELEVEN and PERKS ONE mid-push; the stamp took the next free letter.)
+GATES: ONE GAME, NO FLOATING STRIP (new, gates/one_game_no_floating_strip_gate.js, registered) 19/0 upright and sideways: T1 T2 town,
+  M1 M2 map, M0 planted, C1 C2 camp, F1 F2 fight opening, X. Re-aimed: THE LAST LINE CLEARS THE PHONE 7/0 (the newer rule: no box on the
+  glass, the line in the phone's strip), THE CAMP IS HIS OWN K8 (presses the phone's MAP; its 11 to 13 reds are main's own, measured on
+  untouched main). DEMO BUILD 25/0, PAGES PUBLISH 31/0, EVERY BUTTON ON THE PHONE 22/0 (it caught my first .lusay cut sliding CAMP),
+  PICK A LINE 29/0, THE PHONE 274/0 alone (with other browsers beside it on this box its beat legs read late). WHO SAYS THIS 8/1, the
+  same red on untouched main (the walked city's face 'ink 0%').
+ROUTED (in the record): #4 the spoils screen covers the phone with its own LOOT ALL / MAKE CAMP / LEAVE bar and a floating 'Tap a piece...'
+  line (HUNT ONE runs in that file; PHONE ONE named it as next (b)); #5 a town's sheets (hall, bar, stall) send the phone off the glass
+  (law 16; STORE ONE and TOWN THREE run in that frame: coordinator); #8 LEAVE vs HIT THE ROAD, one act two words (coordinator; CAMP
+  FOUR's gate holds HIT THE ROAD); #9 TEACH ONE: its YOU card talks over the hall keeper, and 'Hire at a town hall.' is said inside the
+  hall; #10 SETTINGS its own full-glass panel with fat buttons, a TEST door and a VOTE door in the demo (coordinator, UI); #11 the title's
+  'still loading' words under CONTINUE sideways (RUN); ASSETS ONE: the camp's huge blurred boulder; CITY ONE's surface: map names through
+  the phone's glass sideways.
+NEXT (the sweep runs again after big builds): re-play once his running lanes land (STORE ONE, TOWN THREE, SCAVENGE ONE, HOME BASE TWELVE)
+  and check each against the 16 laws; then, in unowned systems: the spoils' foot onto the phone once HUNT ONE is out of that file, the
+  title's two lines (#11), and an EVERY BUTTON ON THE PHONE leg for a camp (its walk never makes camp, which is how the MAP plate lived).
+[bb Battle Brothers has one log for what happened (the event log under the world map) and never floats a sentence over the map; ours is the phone's feed]
+[analog horror: the valley's words come in over the cracked phone's feed, never painted on the land]

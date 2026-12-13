@@ -1,3 +1,10 @@
+SWEEP ONE (sweep-one-01gkdyuwe): 12/13 LATEST -- block handoffs/SWEEP.md. Ask row 1118 (Paolo 12/13: 'so many things that need
+to be connected a lot better so it stops annoying me... Do a full sweep please'). BUILD 12/13g - THE WORDS GO IN THE PHONE and BUILD 12/13j -
+THE CAMP'S MAP ON THE PHONE, BUILT, SEEN IN PICTURES, NOT YET IN HIS HANDS: the map's and the towns' floating lines are posts on the phone's
+feed, the fight's opening board says nothing while the line-up is on the phone, the camp's MAP is a key on the phone's band, TAP TO SKIP gone.
+Gate ONE GAME, NO FLOATING STRIP 19/0. Record records/BOHEMIA_SWEEP_ONE_EVERYTHING_CONNECTED_12_13_26.md (11 ranked, 5 fixed, the rest
+ROUTED). TAB: RUN.
+
 TEACH ONE (teach-one-01gkdyuvte): 12/13 LATEST -- block handoffs/TEACH.md. VAMILY rule 635 (Paolo 12/13: 'How do I grow my inventory
 space again? You don't make it clear to the player how they can do that'). BUILD 12/13c - YOUR MEN TELL YOU HOW, BUILT, SEEN IN PICTURES, NOT YET
 IN HIS HANDS: when he hits a limit one of his men says the way out and its price with his face (the bag: the cart at camp; the company: the hall
