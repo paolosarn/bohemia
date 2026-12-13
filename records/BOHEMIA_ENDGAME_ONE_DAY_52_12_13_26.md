@@ -155,7 +155,7 @@ Every line from reference/library/grok/wiki/PAGES_ALL.tar.gz (bb_all/<file>), re
 | legendary places with a fight and a prize | LACK (a mark and a find pay) | world_state.json |
 | great men by place, and a reason for 20 | HALF: 6% a slot by tier only, levels 2 to 3 | rare_recruits.json |
 
-## 8. STEP 2: WHAT THIS LANE BUILT (BUILD 12/13r - THE LATE GAME IS WORTH IT)
+## 8. STEP 2: WHAT THIS LANE BUILT (BUILD 12/13s - THE LATE GAME IS WORTH IT)
 
 1. THE MONEY AT BATTLE BROTHERS' CURVE (nothing a save holds is taken: every change is to what is paid from now on)
    - CLOUT on pay is Battle Brothers' own formula (renown.json pay_mult.value.curve; engine/bohemia_renown.js payMult): x1 for a
@@ -189,7 +189,7 @@ Every line from reference/library/grok/wiki/PAGES_ALL.tar.gz (bb_all/<file>), re
 ## 9. BEFORE AND AFTER (the careful company, the live board after the danger reads; records/target/endgame_one/money_curve_before.json
 ## and money_curve_after.json; node tools/bohemia_endgame_one_the_money_curve.js)
 
-| | before (main 1f33f28ba) | after (12/13r) |
+| | before (main 1f33f28ba) | after (12/13s) |
 |---|---|---|
 | batteries at day 12 | 1,387 | 1,209 |
 | batteries at day 30 | 7,232 | 2,918 |

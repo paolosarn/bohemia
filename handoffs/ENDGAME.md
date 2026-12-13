@@ -1,6 +1,6 @@
 # ENDGAME (lane ENDGAME ONE; VAMILY ask row 1128). Newest block on top. Written only by this lane.
 
-## ENDGAME ONE, 12/13, session_01GKDyutcMLZF4ZaFiMoTNLL -- BUILD 12/13r: THE LATE GAME IS WORTH IT
+## ENDGAME ONE, 12/13, session_01GKDyutcMLZF4ZaFiMoTNLL -- BUILD 12/13s: THE LATE GAME IS WORTH IT
 ASK ROW 1128 (Paolo 12/13: 'It's day 52, and I have 10 certified killers, and I have 40K batteries. I've run out of things to do. The
 only fun thing to attempt to do is to try to go through the settlements and find more killers'), with rules 612, 614, 493, 499(h), 526,
 459, 563, 568, 117. STATE: step 1 (measure by play) DONE and committed first (1f33f28ba); step 2 (a) the money, (b) things worth doing,
