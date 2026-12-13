@@ -1,5 +1,8 @@
 # COORDINATOR, the live queue (12/13, read before opening lanes)
 
+RUNNING: YOUR PLACE ONE session_01GKDyute8jispZGDYWzcpah (opened 12/13 21:11): VAMILY rule 645 (his place plays like a cozy game on the
+phone, Stardew the feel), and 639 (b)(c) food, medicine and jobs at his place; it replaced HOME BASE FOURTEEN (stopped and archived 21:11,
+mid-edit on the text build screen 645 throws out). Ask row 1166.
 RUNNING: SAY LESS ONE session_01GKDyuveU93wgMH9Hx9vtXg (opened 12/13 21:04): VAMILY rules 643 (say less, let him scroll, every store
 and settlement screen; the clinic first) and 642 (one rest button), the yards back outdoors, no floating garages; ask rows 1153, 1154, 1160.
 
