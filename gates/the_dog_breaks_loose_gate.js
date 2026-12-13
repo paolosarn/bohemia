@@ -119,8 +119,8 @@ async function page() {
     for (let i = 0; i < 40 && !(await p.evaluate(() => { try { return !!(window.BohemiaDogStall && BohemiaDogStall.ready() && window.__THE_DOG_FOR_SALE().kennel); } catch (e) { return false; } })); i++) await p.waitForTimeout(200);
     await p.evaluate(() => { let h = window.__THE_DOG_FOR_SALE(), n = 0; while (!h.dogs.length && n < 30) { h = window.__THE_DOG_FOR_SALE({ day: (h.day | 0) + 3 }); n++; } window.__THE_DOG_FOR_SALE({ cash: 300, kennel: true }); });
     await p.waitForTimeout(400);
-    await p.evaluate(() => document.querySelector('#kenneldogs .sb.buy').scrollIntoView({ block: 'center' }));
-    await p.tap('#kenneldogs .sb.buy'); await p.waitForTimeout(120); await p.tap('#kenneldogs .sb.buy'); await p.waitForTimeout(400);
+    await p.evaluate(() => { BohemiaSettlement._sheet('dogs'); document.querySelector('#shelfgrid .slot.full').scrollIntoView({ block: 'center' }); });   /* RE-AIMED DOGS THREE 12/12 (rule 630): the kennel is THE SHOP, its dog a tile on THEIR SHELF */
+    await p.tap('#shelfgrid .slot.full'); await p.waitForTimeout(500); await p.evaluate(() => document.getElementById('buystash').scrollIntoView({ block: 'center' })); await p.tap('#buystash'); await p.waitForTimeout(600);   /* DOGS THREE (rule 630): one tap shows the compare, the shop's BUY takes it (a bare page with no crew: the stash) */
     /* RE-AIMED 12/7 BY FIXES THIRTEEN (VAMILY rule 581(b), BUILD 12/7i): the buy itself opens the inventory at once, over the town, so
        the dog is met on the screen the buy opened; CREW is pressed only when no screen opened (measured: the click waited 30 s under it) */
     await p.waitForTimeout(800);

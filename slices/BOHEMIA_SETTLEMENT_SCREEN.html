@@ -1022,8 +1022,8 @@ function shopBuy(k, it, onHim){
   it.paid = it.price; it.from = S.place.name;   /* __THE_SELL_SAYS_WHAT_IT_MAKES__: a piece remembers what it cost, so its sale reads against it */
   var ix1 = S.stock[k].indexOf(it); if(ix1 >= 0) S.stock[k].splice(ix1, 1);   /* that one piece, never another (rule 364) */
   if(!fromHim){ S.sold = S.sold || {}; (S.sold[soldKey()] = S.sold[soldKey()] || []).push(k + ':' + it.id); }   /* [the shelf restocks] */
-  if(wm){ var said = wearBought(it, wm.m, wm.w); bagSave(); post('buyArms', {item:it, wornBy:wm.m.name, slot:wm.w.slot}); sfx('equip', view.night ? NIGHT_TRIM : null); shelf(); shopRedo(k, said); return; }
-  S.stash.push(it); bagSave();
+  if(wm){ var said = wearBought(it, wm.m, wm.w); bagSave(); post('buyArms', {item:it, wornBy:wm.m.name, slot:wm.w.slot}); if(it.kind === 'dog' && window.BohemiaDogStall) BohemiaDogStall.bought(it, wm.m, said); sfx('equip', view.night ? NIGHT_TRIM : null); shelf(); shopRedo(k, said); return; }
+  S.stash.push(it); bagSave(); if(it.kind === 'dog' && window.BohemiaDogStall) BohemiaDogStall.bought(it, null, "It's yours. It's in your stash now.");
   post('buyArms', {item:it}); sfx('pickup', view.night ? NIGHT_TRIM : null); shelf(); shopRedo(k, "It's yours. It's in your stash now.");
 }
 function shopSell(k, it){
@@ -1124,9 +1124,9 @@ function shopSheet(k, body, acts, line){
   hireLoad();   /* the roster's data: a gun's card reads its reach the crew screen's way */
   shelfOnTheClock();   /* a delivery that came while he stood here is on the shelf (rule 504(a)) */
   var items = S.stock[k] || [];
-  var hello = {arms:"Whatever you need, we got it. You're lucky we deal in batteries.", smith:'Everything on that wall works. I fixed every fucking piece of it myself.', armourer:'If it stops a pipe, I sell it.'}[k];
+  var hello = {arms:"Whatever you need, we got it. You're lucky we deal in batteries.", smith:'Everything on that wall works. I fixed every fucking piece of it myself.', armourer:'If it stops a pipe, I sell it.', kennel:'I breed them mean and train them to come back. Keep one on your belt and let the fucker loose when they close in.'}[k];   /* draft:true; DOGS THREE (rule 630) */
   body.appendChild(speak(k, line || (items.length ? hello : 'My shelves are empty. Come back when the new stock comes in.')));
-  mendLines(k, acts);   /* __THE_SMITH_MENDS__: his broken gear first, then the shelf */
+  if(k !== 'kennel') mendLines(k, acts);   /* DOGS THREE: a kennel mends no gear; __THE_SMITH_MENDS__: his broken gear first, then the shelf */
   if(S.shopSel && (S.shopSel.k !== k || (S.shopSel.from === 'shelf' ? items.indexOf(S.shopSel.it) < 0 : S.stash.indexOf(S.shopSel.it) < 0))) S.shopSel = null;
   var strip = document.createElement('div'); strip.className = 'shopstrip'; strip.id = 'shopstrip';   /* laid last: it stands at the foot of the sheet while the shelf and the bag scroll behind it */
   strip.dataset.ownCompare = 'shop';   /* UI THIRTEEN (rule 583): the one compare; the weapon card stands down here (bohemia_ui_weapon_card.js) */
@@ -1252,7 +1252,7 @@ function shopCrew(){
 }
 /* the lines a thing of this kind moves */
 function onLines(kind){ return kind === 'weapon' ? ['damage', 'fatigue', 'initiative', 'melee_defense', 'ranged_defense'] : kind === 'shield' ? ['melee_defense', 'ranged_defense', 'fatigue', 'initiative'] : [kind === 'head' ? 'armour_head' : 'armour_body', 'fatigue', 'initiative']; }
-function headline(w, kind){ return kind === 'weapon' ? w.dmg : kind === 'shield' ? w.after.melee_defense - w.before.melee_defense : (w.after[kind === 'head' ? 'armour_head' : 'armour_body'] - w.before[kind === 'head' ? 'armour_head' : 'armour_body']); }
+function headline(w, kind){ return kind === 'dog' ? (w.was ? 0 : 1) : kind === 'weapon' ? w.dmg : kind === 'shield' ? w.after.melee_defense - w.before.melee_defense : (w.after[kind === 'head' ? 'armour_head' : 'armour_body'] - w.before[kind === 'head' ? 'armour_head' : 'armour_body']); }
 function shopWearOn(m, it){   /* RUN TWO 10/26: named apart from CHARACTER's wearOn(look, ...) further down (__THE_ARMOUR_HE_WEARS_SHOWS__): one name for two functions let the later one win, and every shop card lost its man (a TypeError on w.after) */
   var C = window.BohemiaRoster, w = C.wearing(m, it);
   if(it.kind === 'weapon'){ var nr = C.fightWeapon(it.id), or = w.was ? C.fightWeapon(w.was) : null;
@@ -1311,7 +1311,7 @@ function onMan(it, again){
     var dd = document.createElement('span'); dd.className = 'd ' + (dv > 0 ? 'up' : dv < 0 ? 'dn' : 'eq'); dd.textContent = dv ? sgn(dv) : 'same'; ln.appendChild(dd);
     if(!dv) return;   /* __ONLY_WHAT_CHANGES__ (rule 251(a)): nothing for what does not change */
     ln.dataset.before = a; ln.dataset.after = b; ln.dataset.delta = dv; box.appendChild(ln); });
-  if(!w.stops && !box.querySelector('.ln')){ var nc = document.createElement('div'); nc.className = 'stop'; nc.style.color = 'var(--dim)'; nc.textContent = 'Nothing on him changes.'; box.appendChild(nc); }   /* draft:true */
+  if(!w.stops && !box.querySelector('.ln')){ var nc = document.createElement('div'); nc.className = 'stop'; nc.style.color = 'var(--dim)'; nc.textContent = it.kind === 'dog' ? (w.was ? 'His own dog goes to the stash. ' : '') + 'It rides in his ACCESSORY. In a fight LET GO puts it on the tile beside him and it bites on its own.' : 'Nothing on him changes.'; box.appendChild(nc); }   /* draft:true; DOGS THREE (rule 630): what a dog does to the man */
   /* __HEAVY_ARMOUR_COSTS_A_TILE__ (COMBAT 7, rule 377(5), ask line 406; labels only, the stock untouched): a body piece or a helmet
      names the class he would wear (the body and the helmet added, engine/bohemia_roster.js weightClass, the fight's own row) and
      what it does to his walk; its own class name, not .ln, so the stat arrows' pass leaves its words alone */
@@ -1351,7 +1351,8 @@ function wearTarget(it){
 }
 function manWord(m){ return m.main ? 'you' : String(m.name).charAt(0) + String(m.name).slice(1).toLowerCase(); }
 function shortOf(x){ return String((x && x.name) || '').replace(/^(a|an) /, ''); }
-function wornPiece(slot, id){ var C = window.BohemiaRoster; if(!id || !C) return null; return C.itemOf(slot === 'main' ? 'weapon' : slot === 'off' ? 'shield' : slot, id) || null; }
+function wornPiece(slot, id){ var C = window.BohemiaRoster; if(!id || !C) return null; if(slot === 'belt') return window.BohemiaDogStall && BohemiaDogStall.itemOf ? BohemiaDogStall.itemOf(id) : null;   /* DOGS THREE (rule 630): the dog on his belt, never lost when another takes it */
+  return C.itemOf(slot === 'main' ? 'weapon' : slot === 'off' ? 'shield' : slot, id) || null; }
 function wearBought(it, m, w){
   var slot = w.slot, old = wornPiece(slot, w.was), off = w.drops ? (wornPiece('off', w.drops.id) || w.drops) : null;
   [old, off].forEach(function(x){ if(x){ if(x.keep == null) x.keep = true; S.stash.push(x); } });   /* worn, so chosen: never sold as junk unless let go */
@@ -6924,6 +6925,7 @@ function face(k, who, look){
   return c;
 }
 function speak(k, line){
+  if(k === 'kennel') k = 'dogs';   /* DOGS THREE (rule 630): the kennel's shelf speaks with the kennel's keeper */
   /* WORDS [spanglish at ten percent] (rule 143a, Paolo 10/24): the keeper's line is rolled per line, his word of Spanish now and then */
   if(window.BohemiaSpanglish && typeof line === 'string' && !(KEEPERS[k] && KEEPERS[k].who === 'you')) line = BohemiaSpanglish.say('keeper:' + k + ':' + ((S.place && (S.place.id || S.place.name)) || ''), line, 'settle:' + k);
   var w = document.createElement('div'); w.className = 'who';
@@ -7165,6 +7167,7 @@ var LIT_DOORS = ['board', 'hall', 'bar', 'arena'], LITKEY = 'bohemia.litdoors.v1
 function litAll(){ if(!S.litAll){ try{ S.litAll = JSON.parse(localStorage.getItem(LITKEY) || 'null'); }catch(e){} if(!S.litAll || typeof S.litAll !== 'object') S.litAll = {}; } return S.litAll; }
 function litSeen(){ var a = litAll(), id = String(S.place.id || S.place.name); return a[id] || (a[id] = {}); }
 function openB(k, line){
+  if(k === 'kennel') k = 'dogs';   /* DOGS THREE (rule 630): the kennel's shelf is S.stock.kennel; its sheet is the 'dogs' building */
   if(k !== 'hall' || S.open !== 'hall') S.hallStay = [];   /* HUNT ONE __A_HIRE_KEEPS_HIS_PLACE__: only a hall re-drawn over itself keeps who was just hired */
   if(k !== 'lot'){ try{ scavWarmGone(); }catch(e){} }   /* __THE_LOT_IS_BAKED_WHILE_HE_READS__: only the lot's sheet keeps its copy */
   try{ leadToPlace(k); }catch(e){}   /* __THE_WALK_UP__: and up to the door of the place you tapped */
@@ -7396,7 +7399,7 @@ function openB(k, line){
     if(window.BohemiaImplantClinic) BohemiaImplantClinic.sheet(IMPLANT_CLINIC, body, acts);   /* PERKS 6 (rule 524(f)): the parts on the doctor's shelf, under the wounds */
   }
   else if(k==='train' && window.BohemiaTownYard){ BohemiaTownYard.sheet(TOWN_YARD, body, acts, line); }   /* WORLD 29 12/6 (rule 546): one lesson, the man picked through the one picker (rule 547); WORLD 26 (ask row 871): Battle Brothers' training hall (slices/bohemia_town_yard.js); the old 'swap a mastery' read a list the map never handed */
-  else if(k==='dogs' && window.BohemiaDogStall){ BohemiaDogStall.kennel(DOG_STALL, body, acts, line); }   /* WORLD 26 (ask row 871): THE KENNEL sells its war dogs (slices/bohemia_dog_stall.js kennel) */
+  else if(k==='dogs'){ shopSheet('kennel', body, acts, line); }   /* DOGS THREE 12/12 (VAMILY rule 630, Paolo 12/12: 'Why can't they just work like items do?'): THE KENNEL is a shop like any other, its dogs on THEIR SHELF beside YOUR BAG, bought and sold with the shop's own double tap (shopPick, shopBuy, shopSell), onto a man's ACCESSORY the compare shows or to the stash; the dog's roll is slices/bohemia_dog_stall.js kennelStock */
   else if(k==='build'){ return buildSheet(body, acts, line); }   /* __BUILD_ON_THE_SCREEN__ */
   else if(k==='lot'){
     var l = left();

@@ -87,29 +87,25 @@ async function ready(fr) { for (let i = 0; i < 240; i++) { if (await fr.evaluate
   if (SF) {
     await SF.evaluate(() => { __THE_DOG_FOR_SALE({ cash: 600 }); BohemiaSettlement._sheet('dogs'); }); await sleep(900);
     /* his thumb's double tap where the button is, once the town's arrival card has gone from over it */
-    for (let i = 0; i < 40; i++) { if (await SF.evaluate(() => { const b = document.querySelector('#kenneldogs .sb.buy'); if (!b) return false; const r = b.getBoundingClientRect(), t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!t && b.contains(t); })) break; await sleep(250); }
+    for (let i = 0; i < 40; i++) { if (await SF.evaluate(() => { const b = document.querySelector('#shelfgrid .slot.full'); if (!b) return false; const r = b.getBoundingClientRect(), t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!t && b.contains(t); })) break; await sleep(250); }
     /* a busy phone can land the second tap past the double tap's 450 ms: nothing bought, he taps twice again (at most three times) */
     for (let k = 1; k <= 3 && !buy; k++) {
-      const h = await SF.$('#kenneldogs .sb.buy'), bx = h && await h.boundingBox();
+      const h = await SF.$('#shelfgrid .slot.full'), bx = h && await h.boundingBox();
       if (bx) { const x = bx.x + bx.width / 2, y = bx.y + bx.height / 2; await d.page.touchscreen.tap(x, y); await sleep(150); await d.page.touchscreen.tap(x, y); }
       await sleep(1500);
       buy = await SF.evaluate(() => { const b = window.__DOG_BOUGHT; return b ? { man: String(b.man || '').toUpperCase(), main: !!b.main, said: b.said, n: b.n } : null; });
       if (buy) buy.tries = k;
     }
   }
-  /* RE-AIMED by FIXES TWELVE 12/7 (VAMILY rule 581): the buy puts the dog in the STASH and opens the inventory on it; ONE tap on it
-     there puts it on the man the screen is showing (rule 519(b)), and he is the carrier from here */
-  let RF = buy && !buy.man ? await rosterFrame(d.page) : null, s0 = -1, nobody = false, carrier = null;
-  if (RF) {
-    s0 = await stashDogs(RF); nobody = await RF.evaluate(() => BohemiaRosterScreen.state.crew.every(m => !(m.gear && m.gear.belt)));
-    const ti = await RF.evaluate(() => BohemiaRosterScreen.state.bag.findIndex(it => it && it.kind === 'dog'));
-    if (ti >= 0) { await RF.tap('#bag .slot[data-bag="' + ti + '"]'); await sleep(500); }
-    carrier = await RF.evaluate(() => { const S = BohemiaRosterScreen.state, m = S.crew[S.sel]; return m && m.gear && m.gear.belt ? String(m.name).toUpperCase() : null; });
-  }
+  /* RE-AIMED by DOGS THREE 12/12 (VAMILY rule 630): the kennel is THE SHOP; its double tap puts the dog in the ACCESSORY of the man the
+     compare shows, like any item. He opens his crew (the door the phone's CREW opens) and the dog is on that man, once */
+  if (buy && buy.man) await SF.evaluate(() => window.BohemiaCrewDoor.open({ select: (window.__DOG_BOUGHT || {}).man, slot: 'belt' })).catch(() => null);
+  let RF = buy && buy.man ? await rosterFrame(d.page) : null, s0 = -1, nobody = false, carrier = buy && buy.man ? buy.man : null;
+  if (RF) { await sleep(700); s0 = await stashDogs(RF); }
   const c1 = RF ? await cards(RF, d.page) : [], f1 = await fr.evaluate(FILES), s1 = RF ? await stashDogs(RF) : -1;
   const has1 = c1.filter(c => c.dog).map(c => c.name);
-  ok('C1 THE BUY: one dog at ' + nm + ' (double taps ' + (buy && buy.tries) + ': ' + (buy && buy.said) + '): in the stash ' + s0 + ', on nobody ' + nobody + '; ONE tap: on the crew screen ' + JSON.stringify(has1) + ', the stash ' + s1 + ', the files ' + JSON.stringify(f1) + '; every card\'s slot ' + JSON.stringify(c1.map(c => c.label)) + ', DOG written on ' + JSON.stringify(c1.filter(c => c.dogWord).map(c => c.name)),
-    !!buy && buy.n === 1 && s0 === 1 && nobody && !!carrier && one(has1, carrier) && s1 === 0 && one(f1.climb, carrier) && f1.stash === 0 && c1.length === 3 &&
+  ok('C1 THE BUY: one dog at ' + nm + ' (double taps ' + (buy && buy.tries) + ': ' + (buy && buy.said) + '): onto ' + carrier + ', the stash ' + s0 + '; his crew: on the crew screen ' + JSON.stringify(has1) + ', the stash ' + s1 + ', the files ' + JSON.stringify(f1) + '; every card\'s slot ' + JSON.stringify(c1.map(c => c.label)) + ', DOG written on ' + JSON.stringify(c1.filter(c => c.dogWord).map(c => c.name)),
+    !!buy && buy.n === 1 && s0 === 0 && !!carrier && one(has1, carrier) && s1 === 0 && one(f1.climb, carrier) && f1.stash === 0 && c1.length === 3 &&
     c1.every(c => c.label === 'ACCESSORY') && c1.every(c => c.dogWord === c.dog), JSON.stringify(c1));
   if (PLANT) {
     const caught = legs.C1 === false; if (caught) { fail--; pass++; }

@@ -158,10 +158,14 @@ async function walkNew(errsAll) {
     /* DOG: the kennel's buy */
     const kb = await building(k, 'dogs');
     if (kb) { await k.tap(kb); await k.until(async () => !!(await sheetOf(k)), 12000); await k.wait(1200); }
-    const s0 = await k.settle(); const buy = s0 && await k.where(s0.f, '#kenneldogs .sb.buy, #sbody button', 'BUY');
-    if (buy) { await k.tap(buy); await k.wait(220); await k.tap(buy); }
+    /* RE-AIMED by DOGS THREE 12/12 (VAMILY rule 630): the kennel is THE SHOP; one tap on the dog, TO THE STASH, then his crew (the door
+       the phone's CREW opens) with the dog in the stash */
+    const s0 = await k.settle(); const tile = s0 && await s0.f.$('#shelfgrid .slot.full');
+    if (tile) { await tile.evaluate(t => t.scrollIntoView({ block: 'center' })); await k.wait(300); await k.tap(await k.where(s0.f, '#shelfgrid .slot.full', '')); await k.wait(700);
+      const ts = await s0.f.$('#buystash'); if (ts) { await ts.evaluate(t => t.scrollIntoView({ block: 'center' })); await k.wait(300); await k.tap(await k.where(s0.f, '#buystash', '')); } await k.wait(1200); }
+    if (s0) await s0.f.evaluate(() => { const b = window.__DOG_BOUGHT; if (b) window.BohemiaCrewDoor.open({ select: b.opensOn, slot: 'belt' }); }).catch(() => null);
     const rf0 = await rosterReady(k, 15000);
-    if (ok(tag + ' DOG: the kennel\'s buy opens the crew screen', !!rf0)) {
+    if (ok(tag + ' DOG: the kennel\'s buy (the shop, to the stash), then his crew', !!rf0)) {
       await k.wait(1800); await door(k, rf0, tag, 'DOG', 'bag');
       /* SEEDED, said: every man one fight short of his next level (the fights before this one would), kept the screen's way */
       await rf0.evaluate(() => { const S = BohemiaRosterScreen.state, C = BohemiaRoster, o = {};

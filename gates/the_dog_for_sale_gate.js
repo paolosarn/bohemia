@@ -92,7 +92,7 @@ function statics() {
   const map = fs.readFileSync(path.join(ROOT, 'slices', 'BOHEMIA_CITY_WORLD.html'), 'utf8'), scr = fs.readFileSync(path.join(ROOT, 'slices', 'BOHEMIA_SETTLEMENT_SCREEN.html'), 'utf8'),
     ros = fs.readFileSync(path.join(ROOT, 'slices', 'BOHEMIA_ROSTER_SCREEN.html'), 'utf8'), alpha = fs.readFileSync(path.join(ROOT, 'slices', 'BOHEMIA_ALPHA_0_9.html'), 'utf8'),
     demo = fs.readFileSync(path.join(ROOT, 'slices', 'BOHEMIA_DEMO.html'), 'utf8'), look = fs.readFileSync(path.join(ROOT, 'slices', 'bohemia_camp_look.js'), 'utf8');
-  const wires = { mapHands: /mixFor: t\.name, posts: townMixPosts\(t\.name\)/.test(map), kennelOnly: /BohemiaDogStall\.kennel\(DOG_STALL/.test(scr) && !/BohemiaDogStall\.(lines|stock)\(DOG_STALL\)/.test(scr) && /<script src="bohemia_dog_stall\.js"><\/script>/.test(scr) && !/__THE_DOG_FOR_SALE__/.test(scr),
+  const wires = { mapHands: /mixFor: t\.name, posts: townMixPosts\(t\.name\)/.test(map), kennelOnly: /shopSheet\('kennel'/.test(scr) && !/BohemiaDogStall\.(lines|stock|kennel)\(DOG_STALL/.test(scr)   /* RE-AIMED DOGS THREE 12/12 (rule 630): the kennel is the shop's own sheet */ && /<script src="bohemia_dog_stall\.js"><\/script>/.test(scr) && !/__THE_DOG_FOR_SALE__/.test(scr),
     accessory: /belt:'ACCESSORY'/.test(ros) && /\['belt','off','ammo'\]/.test(ros) && !/'acc'/.test(ros), shell: [alpha, demo].every(t => /BohemiaDogBelt\.(fell|after)\(d\.dogs, d\.crew/.test(t) && /dogs: Array\.isArray\(d\.dogs\)/.test(t) && /engine\/bohemia_dog_belt\.js/.test(t)),
     crew: /dogsFell\(f\.dogs\)/.test(ros), camp: /root\.BohemiaShopWear\.apply\(men, true\)/.test(look) };
   ok('S5 the wiring: ' + JSON.stringify(wires), Object.keys(wires).every(k => wires[k]));
@@ -129,20 +129,20 @@ async function townPage() {
     await p.evaluate(pl => BohemiaSettlement.open({ place: pl, traits: [], batteries: 300 }), kennelTown);
     await p.waitForTimeout(900);
     const lit = await p.evaluate(() => { let h = window.__THE_DOG_FOR_SALE(), n = 0; while (!h.dogs.length && n < 30) { h = window.__THE_DOG_FOR_SALE({ day: (h.day | 0) + 3 }); n++; }
-      h = window.__THE_DOG_FOR_SALE({ cash: 300, kennel: true }); const el = document.getElementById('kenneldogs'), img = el && el.querySelector('img.pk');
+      h = window.__THE_DOG_FOR_SALE({ cash: 300, kennel: true }); const el = document.getElementById('shelfgrid'), img = el && el.querySelector('.slot.full img');   /* RE-AIMED DOGS THREE 12/12 (rule 630): the kennel is THE SHOP, its dog a tile on THEIR SHELF */
       const stall = (window.__THE_DOG_FOR_SALE({ stall: true }), document.getElementById('sbody')), stallDog = !!(stall && (stall.querySelector('.stdog') || /DOG/.test(stall.textContent)));
       h = window.__THE_DOG_FOR_SALE({ kennel: true });
-      return { h, deliveries: n, stallDog, text: (document.getElementById('kenneldogs') || {}).textContent || null, img: img ? img.getAttribute('src') : null }; });
+      return { h, deliveries: n, stallDog, text: document.getElementById('shelfgrid') ? 'THEIR SHELF: ' + [...document.querySelectorAll('#shelfgrid .slot.full')].map(t => t.getAttribute('aria-label')).join(', ') : null, img: img ? img.getAttribute('src') : null }; });
     await p.waitForTimeout(500);
-    const imgLoaded = await p.evaluate(() => { const i = document.querySelector('#kenneldogs img.pk'); return !!(i && i.complete && i.naturalWidth > 0); });
+    const imgLoaded = await p.evaluate(() => { const i = document.querySelector('#shelfgrid .slot.full img'); return !!(i && i.complete && i.naturalWidth > 0); });
     ok('A1 a fortress with two watches: THE STALL showed a dog ' + bare.seen + ' times in ' + bare.deliveries + ' deliveries (no kennel: ' + !bare.kennel + '); a town with a kennel and a watch: its stall ' + (lit.stallDog ? 'SHOWS A DOG' : 'no dog') + ', THE KENNEL "' + (lit.text || '').slice(0, 60) + '", its picture ' + lit.img + ' (' + imgLoaded + '), ' + (lit.h.dogs[0] ? lit.h.dogs[0].price + ' batteries' : 'no dog'),
-       bare.seen === 0 && bare.dogs === 0 && !bare.kennel && bare.open === 'stall' && !lit.stallDog && lit.h.kennel && lit.h.dogs.length >= 1 && lit.h.dogs.every(d => d.at === 'kennel') && /WAR DOGS, BRED HERE/.test(lit.text) && /Guard Dog/.test(lit.text) && imgLoaded);
+       bare.seen === 0 && bare.dogs === 0 && !bare.kennel && bare.open === 'stall' && !lit.stallDog && lit.h.kennel && lit.h.dogs.length >= 1 && lit.h.dogs.every(d => d.at === 'kennel') && /THEIR SHELF/.test(lit.text) && /Guard Dog/.test(lit.text) && imgLoaded);
     const before = await p.evaluate(() => BohemiaSettlement._bats());
-    await p.evaluate(() => document.querySelector('#kenneldogs .sb.buy').scrollIntoView({ block: 'center' }));
-    await p.tap('#kenneldogs .sb.buy'); await p.waitForTimeout(120); await p.tap('#kenneldogs .sb.buy'); await p.waitForTimeout(400);
-    const bought = await p.evaluate(() => ({ b: window.__DOG_BOUGHT || null, said: window.__THE_DOG_FOR_SALE().said, bats: BohemiaSettlement._bats(), stash: JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]').filter(i => i.kind === 'dog').map(i => i.id), kennel: (document.getElementById('kenneldogs') || {}).textContent || '' }));
+    await p.evaluate(() => { BohemiaSettlement._sheet('dogs'); document.querySelector('#shelfgrid .slot.full').scrollIntoView({ block: 'center' }); });
+    await p.tap('#shelfgrid .slot.full'); await p.waitForTimeout(500); await p.evaluate(() => document.getElementById('buystash').scrollIntoView({ block: 'center' })); await p.tap('#buystash'); await p.waitForTimeout(600);   /* DOGS THREE (rule 630): one tap shows the compare, the shop's BUY takes it (a bare page with no crew: the stash) */
+    const bought = await p.evaluate(() => ({ b: window.__DOG_BOUGHT || null, said: window.__THE_DOG_FOR_SALE().said, bats: BohemiaSettlement._bats(), stash: JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]').filter(i => i.kind === 'dog').map(i => i.id), kennel: (document.getElementById('shelfgrid') ? [...document.querySelectorAll('#shelfgrid .slot.full')].length + ' DOGS LEFT' : '') || '' }));
     ok('A2 two taps at THE KENNEL buy it (no company known on this bare page: the stash, Battle Brothers\' way): ' + before + ' -> ' + bought.bats + ' batteries, "' + bought.said + '", the stash ' + JSON.stringify(bought.stash) + '; the kennel now: "' + bought.kennel.slice(0, 50) + '"',
-       bought.b && bought.b.at === 'kennel' && before - bought.bats === bought.b.price && bought.stash.length === 1 && /stash/.test(bought.said) && /ACCESSORY/.test(bought.said) && /BOUGHT THE KENNEL'S LAST DOG/.test(bought.kennel)   /* FIXES TWELVE (rule 581): the dog man says it waits in the stash */   /* WORDS FIVE 12/6 (rule 552): 'TOOK' read as stealing */);
+       bought.b && bought.b.at === 'kennel' && before - bought.bats === bought.b.price && bought.stash.length === 1 && /stash/.test(bought.said) && /^0 DOGS LEFT/.test(bought.kennel)   /* RE-AIMED DOGS THREE 12/12 (rule 630): the shop's own line and shelf */   /* FIXES TWELVE (rule 581): the dog man says it waits in the stash */   /* WORDS FIVE 12/6 (rule 552): 'TOOK' read as stealing */);
     /* CREW */
     /* FIXES TWELVE 12/7 (rule 581): the buy opens the inventory on the dog itself; the town's CREW only when it did not */
     if (!await p.evaluate(() => !!document.getElementById('crewdoor'))) await p.click('#crew'); const R = async () => p.frames().find(f => /ROSTER_SCREEN/.test(f.url()));
@@ -202,7 +202,8 @@ async function demoPage() {
       if (!h || !h.kennel) return { nm, h };
       let n = 0; while (!h.dogs.length && n < 20) { h = W.__THE_DOG_FOR_SALE({ day: (h.day | 0) + 3 }); n++; }
       h = W.__THE_DOG_FOR_SALE({ cash: 300, kennel: true }); await new Promise(r => setTimeout(r, 300));
-      const btn = W.document.querySelector('#kenneldogs .sb.buy'); if (!btn) return { nm, h, n, nobtn: true };
+      W.BohemiaSettlement._sheet('dogs'); await new Promise(r => setTimeout(r, 400));   /* RE-AIMED DOGS THREE 12/12 (rule 630): THE SHOP's tile, its double tap */
+      const btn = W.document.querySelector('#shelfgrid .slot.full'); if (!btn) return { nm, h, n, nobtn: true };
       const dogsIn = () => (JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || []).filter(i => i && i.kind === 'dog').length, was = dogsIn();
       btn.click(); await new Promise(r => setTimeout(r, 120)); btn.click(); await new Promise(r => setTimeout(r, 300));
       const lines = JSON.parse(localStorage.getItem('bohemia.wear.v1') || '[]').filter(l => l.slot === 'belt');
@@ -210,7 +211,7 @@ async function demoPage() {
       try { loopClose(); } catch (e) {}
       return { nm, posts: h.posts, n, price: h.dogs[0] && h.dogs[0].price, bought: W.__DOG_BOUGHT || null, stash: dogsIn() - was, door, belt: lines.map(l => ({ main: l.main, id: l.item.id })) }; }, nm) : null;
     ok('B1 the map rolled the watch (' + Object.keys(all).filter(n => (all[n] || []).length).map(n => n + ' ' + all[n].join('+')).join(', ') + ') and the kennels (' + Object.keys(open).filter(n => open[n].indexOf('dogs') >= 0).join(', ') + '); THE KENNEL: ' + JSON.stringify(r),
-       Object.keys(all).length === 13 && r && r.bought && r.bought.stash && !r.bought.man && r.stash === 1 && r.belt.length === 0 && r.door);
+       Object.keys(all).length === 13 && r && r.bought && !r.bought.stash && !!r.bought.man && r.stash === 0 && r.belt.length === 1 && !r.door);   /* RE-AIMED DOGS THREE 12/12 (rule 630): like any item, onto the ACCESSORY of the man the compare shows; no screen jumps open */
   } finally { await d.close(); }
   return errs;
 }

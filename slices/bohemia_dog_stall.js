@@ -36,7 +36,7 @@
    ============================================================================ */
 (function (root) {
   'use strict';
-  var H = null, HOST = null, TAP = { i: -1, t: 0, sel: -1 }, SAID = null;
+  var H = null, HOST = null, SAID = null;
   try { fetch('../records/target/bb/hounds.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { H = j; again(); }).catch(function () {}); } catch (e) {}
   /* the dog's file arrived: the shelf is rolled again, and an open kennel drawn again */
   function again() { if (!HOST || !H) return; try { HOST.restock(); var o = HOST.S().open; if (o === 'dogs') HOST.openB(o); } catch (e) {} }
@@ -60,77 +60,29 @@
   function taker() { var crew = HOST.crew(), free = crew.filter(function (m) { return !(m.gear && m.gear.belt); }), you = function (m) { return m.main; };
     return free.filter(you)[0] || free[0] || crew.filter(you)[0] || crew[0] || null; }
   function dogsInStash() { var b = (HOST.S() || {}).stash; return Array.isArray(b) ? b.filter(function (x) { return x && x.kind === 'dog'; }).length : 0; }
-  /* what the inventory says when it opens on the bought dog (rule 581(b): where it is, how many wait there, the one tap): the one line
-     an old game's mended dogs say too (FIXES THIRTEEN 12/7, rule 581(c): engine/bohemia_dog_belt.js stashLine, one place). draft:true */
-  function tell(it, n, m) { return root.BohemiaDogBelt.stashLine(it.name, n, m); }
-  function bought() { var S = HOST.S(); return ((S.sold || {})[HOST.soldKey()] || []).some(function (x) { return /^kennel:/.test(x); }); }
-
-  /* THE KENNEL's dog lines: a heading, each dog with its picture, its words and BUY */
-  function lines(host) {
-    HOST = host || HOST; var at = 'kennel';
-    var S = HOST.S(), w = document.createElement('div'); w.className = 'stgear stdogs'; w.id = 'kenneldogs';
-    var L = (S.stock && S.stock.kennel) || [];
-    var h = document.createElement('div'); h.className = 'slots';
-    h.textContent = L.length ? 'WAR DOGS, BRED HERE' : (bought() ? 'YOU BOUGHT THE KENNEL\'S LAST DOG. ' : 'NO DOGS LEFT. ') + HOST.clockWords();   /* draft:true */
-    w.appendChild(h);
-    L.forEach(function (it, i) {
-      var ln = document.createElement('div'); ln.className = 'act stline stgline stdog'; ln.dataset.dog = it.id; ln.dataset.price = it.price; ln.dataset.at = it.at;
-      var ic = HOST.icon(it); if (ic) ln.appendChild(ic);
-      var l = document.createElement('span'); l.className = 'stl'; l.textContent = it.name;
-      var wd = document.createElement('small'); wd.textContent = 'IT GOES IN YOUR STASH. IN A MAN\'S ACCESSORY IT ATTACKS WHEN YOU LET IT GO. ' + it.nums.toUpperCase(); l.appendChild(wd); ln.appendChild(l);   /* draft:true; FIXES TWELVE (rule 581): where it lands */
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'sb buy' + (TAP.sel === i ? ' sel' : '') + (HOST.bats() < it.price ? ' poor' : ''); b.dataset.side = 'buy'; b.dataset.p = it.price;
-      var cap = document.createElement('small'); cap.textContent = 'BUY'; b.appendChild(cap);
-      var pr = document.createElement('span'); pr.className = 'sp'; var bi = document.createElement('img'); bi.src = 'supply_icons/batteries.png'; bi.alt = ''; pr.appendChild(bi); pr.appendChild(document.createTextNode(String(it.price))); b.appendChild(pr);
-      b.setAttribute('aria-label', 'Buy the ' + it.name + ', ' + HOST.money(it.price));
-      b.addEventListener('click', function (e) { tap(i, it, false, e); });
-      b.addEventListener('contextmenu', function (e) { e.preventDefault(); tap(i, it, true, null); });
-      ln.appendChild(b); w.appendChild(ln);
-    });
-    return w;
+  /* DOGS THREE 12/12 (VAMILY rule 630, Paolo 12/12: 'Why can't they just work like items do?'): THE KENNEL IS A SHOP. Its dogs sit on
+     THEIR SHELF beside YOUR BAG and are bought and sold with the shop's own double tap (slices/BOHEMIA_SETTLEMENT_SCREEN.html shopSheet
+     'kennel', shopBuy, shopSell): onto the ACCESSORY of the man the compare shows (a man with an empty one first), or to the stash. The
+     kennel's own list, two taps and its own buy (CAMP FIVE, WORLD 26, FIXES TWELVE) are deleted; what stays here is the roll, the dog
+     as an item, and the gates' door. */
+  /* a dog as an item, by its id (the dog a man already carries, sent to the stash when another takes his ACCESSORY) */
+  function itemOf(id) {
+    var d = ((H && H.dogs) || []).filter(function (x) { return x && x.id === id; })[0]; if (!d) return id ? { id: id, kind: 'dog', name: String(id).replace(/_/g, ' '), keep: true } : null;
+    var n = d.numbers || {}, b = d.bite_numbers || {};
+    return { id: d.id, kind: 'dog', name: d.name, price: (d.price && d.price.crowns) || 0, icon: (d.look && d.look.icon) || null, line: d.line, keep: true,
+             nums: 'bite ' + ((b.damage || [])[0] || 0) + '-' + ((b.damage || [])[1] || 0) + '  hits ' + (n.hp || 0) };
   }
-  /* one tap lights it and the dog man says where it goes; two buy it (rule 249, the stall's way) */
-  function tap(i, it, now1, e) {
-    var now = HOST.finger(e), twice = now1 || (TAP.i === i && now - TAP.t < 450), said;
-    TAP.i = i; TAP.t = now;
-    if (twice) { TAP.i = -1; TAP.sel = -1; said = buy(it); }
-    else { TAP.sel = i; said = 'The ' + it.name + ': ' + HOST.money(it.price) + '. It goes in your stash, and from there in any man\'s ACCESSORY. Tap it twice to buy.'; }   /* draft:true; FIXES TWELVE (rule 581) */
-    SAID = said; HOST.openB('dogs', said);   /* WORLD 26: the dog man says it, from his own mouth (rule 19) */
-  }
-  /* the buy (FIXES TWELVE, rule 581): the money, the shelf, and the dog in the STASH, one item like any other; the inventory opens on it
-     (the crew screen's INVENTORY, the man one tap gives it to, his ACCESSORY lit, the line saying how many dogs wait there: UI NINE's
-     door, rule 519(a)). A full stash refuses the buy before any money moves */
-  function buy(it) {
-    var S = HOST.S(), sk = 'kennel', live = HOST.live(sk, it); if (!live) return 'That dog is gone.';   /* draft:true; the kennel's shelf, the only door (rule 550) */
-    it = live; if (HOST.bats() < it.price) return 'That costs ' + HOST.money(it.price) + ', and you only have ' + HOST.bats() + '.';
-    if (HOST.full()) return 'Your stash is full. Make room in it and he\'s yours.';   /* draft:true */
-    HOST.pay(it.price, 'buy:' + it.id);
-    var ix = S.stock[sk].indexOf(it); if (ix >= 0) S.stock[sk].splice(ix, 1);
-    S.sold = S.sold || {}; (S.sold[HOST.soldKey()] = S.sold[HOST.soldKey()] || []).push(sk + ':' + it.id);   /* [the shelf restocks]: bought stays bought this delivery */
-    var item = { id: it.id, kind: 'dog', name: it.name, base: it.base, price: it.price, paid: it.price, from: S.place && S.place.name, icon: it.icon, line: it.line, nums: it.nums, keep: true };   /* UI NINE (rule 528): what it cost */
-    HOST.stash(item); HOST.post('buyArms', { item: item }); HOST.sfx('pickup');
-    var n = dogsInStash(), m = taker(), told = tell(item, n, m);
-    var said = n > 1 ? 'Sold. That\'s ' + n + ' of mine waiting in your stash. Put each in a man\'s ACCESSORY and let it go when they close in.' : 'Sold. He waits in your stash. Put him in a man\'s ACCESSORY and let him go when they close in.';   /* the dog man's own words. draft:true */
-    root.__DOG_BOUGHT = { id: item.id, price: item.price, man: null, stash: true, dogs: n, opensOn: m ? m.name : null, main: !!(m && m.main), said: said, told: told, at: it.at, place: S.place && S.place.name, n: ((root.__DOG_BOUGHT || {}).n | 0) + 1 };
-    HOST.shelf();
-    /* the inventory, at once: the stash with the dog in it, on the man a tap gives it to, his ACCESSORY lit (the slot opens INVENTORY,
-       rule 549(b)) */
-    if (HOST.crewOn) try { HOST.crewOn(m ? m.name : null, told, 'belt'); } catch (e) {}
-    return said;
+  /* the shop bought a dog (shopBuy calls this after the money, the shelf and the bag moved): the gates' door, what it cost and where */
+  function bought(it, man, said) {
+    if (!HOST) return;
+    var S = HOST.S(), n = dogsInStash(), m = taker();
+    SAID = said || null;
+    root.__DOG_BOUGHT = { id: it.id, price: it.price, man: man ? man.name : null, stash: !man, dogs: n, opensOn: m ? m.name : null, main: !!(man && man.main), said: said, told: said,
+                          at: 'kennel', place: S.place && S.place.name, n: ((root.__DOG_BOUGHT || {}).n | 0) + 1 };
   }
   /* the screen hands what it borrows once; the gate's door: o.day moves the map's day (a later delivery: restock), o.cash puts
-     batteries in the purse, o.kennel opens THE KENNEL (rule 550: the only door; o.stall opens THE STALL, which sells no dog) */
-  /* THE KENNEL (WORLD 26 12/5, ask row 871, EYES FIVE 3(a): 'a stranger sees dogs in runs and cannot buy one there'; rule 499(h)):
-     Battle Brothers' kennel sells war dogs every delivery (the kennel's row R 0 at 0.75, hounds.json shops.kennel, rolled by
-     engine/bohemia_shelf_odds.js dogs where the town has 'dogs': town_mix.json stations.pictured). The dog man speaks; his dogs are
-     sold the stall's way (one tap says where it goes, two buy it), and what he says after a tap comes from his mouth */
-  function kennel(host, body, acts, line) {
-    HOST = host || HOST; var S = HOST.S(), L = (S.stock && S.stock.kennel) || [];
-    body.appendChild(HOST.speak('dogs', line || (L.length ? 'I breed them mean and train them to come back. Keep one with you and let the fucker loose when they close in.' : "I sold my last one. Come back when the next litter's ready.")));   /* draft:true */
-    /* FIXES TWELVE (rule 581): no man's face says he has the dog (UI NINE's whoSays): nobody does until he puts it on one; the dog man
-       says where it is, and the inventory opens on it */
-    acts.appendChild(lines(HOST));
-    root.__THE_KENNEL = { place: S.place && S.place.name, dogs: L.map(function (d) { return { id: d.id, price: d.price, at: d.at }; }), man: (taker() || {}).name || null };
-  }
+     batteries in the purse, o.kennel opens THE KENNEL (rule 550: the only door; o.stall opens THE STALL, which sells no dog). The kennel's keeper is the shop's
+     (the town screen's speak 'dogs'); his sheet is the shop's (rule 630) */
   function attach(host) {
     HOST = host; again();
     root.__THE_DOG_FOR_SALE = function (o) { o = o || {}; var S = HOST.S();
@@ -139,9 +91,9 @@
       if (o.stall) HOST.openB('stall');
       if (o.kennel) HOST.openB('dogs');
       var m = taker(), P = S.place || {};
-      return { bats: HOST.bats(), open: S.open, said: S.open === 'dogs' ? SAID : S.stallSaid, day: S.mapDay, place: P.name, posts: P.posts,
+      return { bats: HOST.bats(), open: S.open, said: S.open === 'dogs' ? (S.shopSaid || SAID) : S.stallSaid, day: S.mapDay, place: P.name, posts: P.posts,
                kennel: Array.isArray(P.mix) && P.mix.indexOf('dogs') >= 0 && P.mixFor === P.name,
                dogs: ((S.stock && S.stock.kennel) || []).map(function (d) { return { id: d.id, price: d.price, at: d.at }; }), man: m ? m.name : null }; };
   }
-  root.BohemiaDogStall = { attach: attach, kennelStock: kennelStock, lines: lines, kennel: kennel, ready: function () { return !!H; } };
+  root.BohemiaDogStall = { attach: attach, kennelStock: kennelStock, itemOf: itemOf, bought: bought, ready: function () { return !!H; } };
 })(typeof window !== 'undefined' ? window : this);

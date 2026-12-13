@@ -60,15 +60,15 @@ const inventory = (page, RF, men) => G.inventory(page, RF, men, PROFILE), closeC
   for (let k = 1; k <= N; k++) {
     if (k > 1) { day += 7; await SF.evaluate((dd) => __THE_DOG_FOR_SALE({ day: dd }), day); }
     const b = await twoTaps(d, SF);
-    const RF = b.got ? await rosterFrame(d.page, 8000) : null;
-    let v = null, said = null;
-    let left = -1;
-    if (RF) { await sleep(700); said = await RF.evaluate(() => (document.getElementById('said') || {}).innerText || ''); if (k === 1 || k === N) await shot(d.page, 'b' + k + '_the_inventory_at_once'); v = await inventory(d.page, RF, true); await closeCrew(d.page, RF);
-      left = (await rosterFrames(d.page)).filter(x => !/hidden$/.test(x)).length; }
+    /* RE-AIMED by DOGS THREE 12/12 (VAMILY rule 630): the kennel is THE SHOP; a dog bought TO THE STASH is seen at once in YOUR BAG on the
+       same sheet, like any item (no crew screen jumps open; the crew screen is the I1/P1 legs below, his own door) */
+    const v = b.got ? await SF.evaluate(() => { const t = [...document.querySelectorAll('#baggrid .slot.full')].filter(x => x.__it && x.__it.kind === 'dog');
+      const seen = t.filter(x => { x.scrollIntoView({ block: 'center' }); const r = x.getBoundingClientRect(), e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!e && x.contains(e); }).length;
+      return { inBag: t.length, seen, said: (document.getElementById('shopstrip') || {}).innerText || '' }; }) : null;
+    if (k === 1 || k === N) await shot(d.page, 'b' + k + '_in_the_bag_at_once');
     const paid = b.before.bats - b.after.bats;
-    ok('B' + k + ' BUY ' + k + ' at ' + nm + ' (two taps x' + b.tries + '): paid ' + paid + ' of ' + (b.got && b.got.price) + ', the shelf ' + b.before.shelf + ' -> ' + b.after.shelf + '; the inventory opened at once: ' + JSON.stringify(brief(v)) + '; it said "' + said + '"',
-      !!b.got && b.got.n === k && paid === b.got.price && b.after.shelf === b.before.shelf - 1 && !!v && v.view === 'bag' && v.stashState === k && v.stash.length === k && v.seenStash === k && v.onMen.length === 0 && v.men.every(m => !m.dog) && v.total === k &&
-      new RegExp((k > 1 ? k + ' dogs' : 'Guard Dog') + ' (are|is) in your stash', 'i').test(said || '') && /ACCESSORY/.test(said || '') && left === 0, 'DONE left ' + left + ' crew screens on the glass; ' + JSON.stringify(v && v.stash.filter(s => !s.seen)));
+    ok('B' + k + ' BUY ' + k + ' at ' + nm + ' (one tap and TO THE STASH x' + b.tries + '): paid ' + paid + ' of ' + (b.got && b.got.price) + ', the shelf ' + b.before.shelf + ' -> ' + b.after.shelf + '; in YOUR BAG at once ' + JSON.stringify(v && { inBag: v.inBag, seen: v.seen }),
+      !!b.got && b.got.n === k && paid === b.got.price && b.got.stash && !b.got.man && b.after.shelf === b.before.shelf - 1 && !!v && v.inBag === k && v.seen === k && /stash/i.test(v.said));
     if (PLANT && legs['B' + k] === false) break;
   }
   if (PLANT) {
@@ -131,16 +131,16 @@ const inventory = (page, RF, men) => G.inventory(page, RF, men, PROFILE), closeC
     if (k1.SF) {
       await k1.SF.evaluate(() => __THE_DOG_FOR_SALE({ cash: 3000 }));
       const b = await twoTaps(g, k1.SF), RFx = await rosterFrame(g.page, 3000);
-      f1r = { slots, paid: b.before.bats - b.after.bats, shelf: b.before.shelf + ' -> ' + b.after.shelf, bought: !!b.got, said: b.after.said, opened: !!RFx };
-      ok('F1 A FULL STASH (' + slots + ' of ' + slots + '): ' + JSON.stringify(f1r), !b.got && f1r.paid === 0 && b.after.shelf === b.before.shelf && /stash is full/i.test(b.after.said || ''));
+      f1r = { slots, paid: b.before.bats - b.after.bats, shelf: b.before.shelf + ' -> ' + b.after.shelf, bought: !!b.got, said: b.after.said || await k1.SF.evaluate(() => (document.getElementById('shopstrip') || {}).innerText || ''), opened: !!RFx };   /* RE-AIMED DOGS THREE (rule 630): the shop's own buttons say the stash is full */
+      ok('F1 A FULL STASH (' + slots + ' of ' + slots + '): ' + JSON.stringify(f1r), !b.got && f1r.paid === 0 && b.after.shelf === b.before.shelf && /stash is full/i.test(f1r.said || ''));
       if (RFx) await closeCrew(g.page, RFx);
       await g.fr.evaluate(() => { try { loopClose(); } catch (x) {} }); await sleep(1200);
       await fill(30);
       const k2 = await openKennel(g);
       if (k2.SF) { await k2.SF.evaluate(() => __THE_DOG_FOR_SALE({ cash: 3000 }));
-        const b2 = await twoTaps(g, k2.SF), RF2 = b2.got ? await rosterFrame(g.page, 8000) : null;
-        if (RF2) { await sleep(700); f2r = await inventory(g.page, RF2, false); await shot(g.page, 'f2_a_busy_stash'); await closeCrew(g.page, RF2); }
-        ok('F2 A BUSY STASH (30 pieces): the dog bought, the inventory at once: ' + JSON.stringify(brief(f2r)), !!b2.got && !!f2r && f2r.stashState === 1 && f2r.seenStash === 1, JSON.stringify(f2r && f2r.stash));
+        const b2 = await twoTaps(g, k2.SF);   /* RE-AIMED DOGS THREE 12/12 (rule 630): the dog in YOUR BAG on the shop's sheet, seen at once */
+        if (b2.got) { f2r = await k2.SF.evaluate(() => { const t = [...document.querySelectorAll('#baggrid .slot.full')].filter(x => x.__it && x.__it.kind === 'dog'); const seen = t.filter(x => { x.scrollIntoView({ block: 'center' }); const r = x.getBoundingClientRect(), e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!e && x.contains(e); }).length; return { stashState: t.length, seenStash: seen, stash: [] }; }); await shot(g.page, 'f2_a_busy_stash'); }
+        ok('F2 A BUSY STASH (30 pieces): the dog bought, in YOUR BAG at once: ' + JSON.stringify(f2r), !!b2.got && !!f2r && f2r.stashState === 1 && f2r.seenStash === 1, JSON.stringify(f2r && f2r.stash));
       } else ok('F2 the kennel opened again', false);
     } else ok('F1 a kennel opened on the second phone', false);
   } else ok('F1 the second phone came up', false);

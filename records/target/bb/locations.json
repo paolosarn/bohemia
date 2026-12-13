@@ -24,6 +24,7 @@
    ]}
  },
  "region": {
+  "THE KENNEL": {"head": "THE KENNEL · THE RUNS THE DOGS KEPT", "who": {"name": "THE KENNEL BOY", "look": "cast_shortcoat", "from": "in the runs THE DOGS kept"}, "says": "He fed them what the fights left over. Now I feed them what I find. The pups don't know he's gone. At night they all face the gate, waiting for his truck.", "kennel": {"boss": "THE DOGS", "per_delivery": [1, 2], "head": "HIS DOGS, MINE NOW", "empty": "Every pup is spoken for. {when}.", "draft": true, "by": "DOGS THREE 12/12, VAMILY rule 630: THE DOGS' kennel sells once he falls; before that it is his (slices/bohemia_map_kennel.js)"}, "opts": [{"id": "feed", "t": "Leave meat for the runs.", "need": {"food": 2}, "every_days": 7, "fx": {"food": -2, "mood": {"act": "favor", "place": "near"}, "say": "The runs go quiet while they eat. The boy says the old ones only eat after the pups. Somebody taught them that."}}], "rest": "The runs are fed. Come back in about {days} days.", "draft": true},
   "BOULDER CITY": {"head": "BOULDER CITY · THE BARRICADE ON NEVADA WAY", "who": {"name": "THE WATER CLERK", "look": "cast_shortcoat", "from": "at the barricade of BOULDER CITY"},
    "says": "No casinos by law in this town, jefe, and no strangers by vote. We drink from the lake because our grandfathers built the dam. Now the men who hold the powerhouse send their guns up the hill every week to take a cut of our water. We pay strangers to say no for us.",
    "opts": [

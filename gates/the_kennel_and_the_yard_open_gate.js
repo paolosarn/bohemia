@@ -138,11 +138,12 @@ async function townPage() {
     /* A1 THE KENNEL */
     const AN = { tier: 'town', name: 'Anarchists', mixFor: 'Anarchists', mix: ['bar', 'dogs'], shops: ['bar', 'dogs'], posts: [] };
     await open(AN);
-    const k1 = await finger('dogs'), kn = await p.evaluate(() => window.__THE_KENNEL || null), kl = await say();
-    const bt = '#kenneldogs .sb.buy', before = await p.evaluate(() => BohemiaSettlement._bats());
+    /* RE-AIMED by DOGS THREE 12/12 (VAMILY rule 630): the kennel is THE SHOP; its dog is a tile on THEIR SHELF, bought with the shop's double tap */
+    const k1 = await finger('dogs'), kn = await p.evaluate(() => ({ dogs: window.__THE_DOG_FOR_SALE ? __THE_DOG_FOR_SALE({}).dogs : [] })), kl = await say();
+    const bt = '#shelfgrid .slot.full', before = await p.evaluate(() => BohemiaSettlement._bats());
     const coKeys = ['bohemia.company.v1', 'bohemia.company.line.v1', 'bohemia.climb.v1', 'bohemia.formation.v1'], co0 = await p.evaluate(K => K.map(k => localStorage.getItem(k)), coKeys);
-    if (await p.$(bt)) { await p.tap(bt); await p.waitForTimeout(120); await p.tap(bt); await p.waitForTimeout(500); }
-    const kb = await p.evaluate(() => ({ b: window.__DOG_BOUGHT || null, bats: BohemiaSettlement._bats(), head: (document.getElementById('kenneldogs') || {}).textContent || '', door: !!document.getElementById('crewdoor') }));
+    if (await p.$(bt)) { await p.evaluate(s => document.querySelector(s).scrollIntoView({ block: 'center' }), bt); await p.tap(bt); await p.waitForTimeout(120); await p.tap(bt); await p.waitForTimeout(500); }
+    const kb = await p.evaluate(() => ({ b: window.__DOG_BOUGHT || null, bats: BohemiaSettlement._bats(), head: (document.getElementById('shelfgrid') || {}).children ? [...document.getElementById('shelfgrid').querySelectorAll('.slot.full')].length + ' left on the shelf' : '', door: !!document.getElementById('crewdoor') }));
     /* RE-AIMED by UI NINE 12/6 (VAMILY rule 519(a)): the buy opens the crew screen on the man who has the dog (the one crew door, over
        this page); he shuts it with its DONE, as he would, before the next shop */
     if (kb.door) { try { const R = p.frameLocator('#crewdoor iframe'); await R.locator('#done').click({ timeout: 15000 }); } catch (e) {} for (let i = 0; i < 40 && await p.evaluate(() => !!document.getElementById('crewdoor')); i++) await p.waitForTimeout(100);
@@ -151,7 +152,7 @@ async function townPage() {
       await p.evaluate(([K, V]) => K.forEach((k, i) => { if (V[i] == null) localStorage.removeItem(k); else localStorage.setItem(k, V[i]); }), [coKeys, co0]); }
     const listP = kn && kn.dogs[0] ? kn.dogs[0].price : null, want = H.dogs[0].price.crowns * 0.75;
     ok('A1 THE KENNEL: a finger on it opens "' + k1 + '", ' + (kn ? kn.dogs.length : 0) + ' war dog at ' + listP + ' batteries (0.75 of its ' + Math.round(H.dogs[0].price.crowns / 10) + ', the town\'s own on top), the keeper: "' + kl.slice(0, 70) + '"; two taps: ' + before + ' -> ' + kb.bats + ', "' + kb.head + '"',
-       k1 === 'dogs' && kn && kn.dogs.length === 1 && listP >= Math.round(want / 10 * 0.95) && listP <= Math.round(want / 10 * 1.2) && kb.b && kb.b.at === 'kennel' && before - kb.bats === kb.b.price && /BOUGHT THE KENNEL/.test(kb.head)   /* WORDS FIVE 12/6 (rule 552): 'YOU BOUGHT THE KENNEL\'S LAST DOG' */ && kb.b.stash && !kb.b.man && kb.door);   /* RE-AIMED by FIXES TWELVE 12/7 (VAMILY rule 581): the dog is in the stash, on nobody, and the inventory opens on it */
+       k1 === 'dogs' && kn && kn.dogs.length === 1 && listP >= Math.round(want / 10 * 0.95) && listP <= Math.round(want / 10 * 1.2) && kb.b && kb.b.at === 'kennel' && before - kb.bats === kb.b.price && /^0 left/.test(kb.head) && !kb.door);   /* RE-AIMED by DOGS THREE 12/12 (VAMILY rule 630): bought like any item through the shop (onto the man the compare shows, or the stash), the shelf one lighter, no crew screen jumping open */
     /* A2 THE YARD */
     const RE = { tier: 'fortress', name: 'Remnants', mixFor: 'Remnants', mix: ['smith', 'armourer', 'bar', 'train'], shops: ['armourer', 'bar', 'smith', 'training'], posts: [] };
     await open(RE, [], 500);

@@ -11,7 +11,10 @@ HANDS. Over every man one small face (22 x 24 points on his phone, the old strip
 health; theirs armour, health), the mouth drawn through them; no number or word over the board; the fight's other pieces on a see-through
 tape. Gate THE FACE, AND NO WORDS ON THE BOARD 12/0. Record records/BOHEMIA_FIGHT_SCREEN_FOURTEEN_THE_FACE_12_12_26.md.
 
-DOGS ONE (dogs-one-01gkdyus): 12/11 LATEST -- block handoffs/DOGS.md. BUILD 12/11a - THE DOG FIGHTS LIKE BATTLE BROTHERS (VAMILY rule 603,
+DOGS THREE (dogs-three-01gkdyuvuq): 12/12 LATEST -- block handoffs/DOGS.md. BUILD 12/12za - THE KENNELS SELL DOGS (VAMILY rule 630): every kennel he
+sees sells dogs as items: the three town kennels are the shop (shelf, bag, double tap, onto a man's ACCESSORY), the ANIMAL SHELTER's card and THE DOGS'
+kennel (once he falls) carry a dog shelf. Gate EVERY KENNEL SELLS A DOG 9/0; the fight half re-walked (14/0). NEXT: the armoured dog.
+DOGS ONE (dogs-one-01gkdyus): 12/11 (older) -- -- block handoffs/DOGS.md. BUILD 12/11a - THE DOG FIGHTS LIKE BATTLE BROTHERS (VAMILY rule 603,
 Paolo 12/11: 'THE DOG ACCESORY SHIT STILL ISNT FIXED DID U EVEN DO THEIR COMBAT LIKE IN BATTLE BROTHERS?'), BUILT, NOT YET SEEN. His whole path
 played on the demo upright (kennel, stash, ACCESSORY, fight, LET GO, its own turns, it lives, it dies, its man falls; an old save too); six
 breaks fixed: LET GO's tiles off the glass, the dog's turn showing his buttons, its hidden nerve, no collar in the slot, their red wolf on his

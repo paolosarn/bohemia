@@ -103,21 +103,31 @@ async function openKennel(d) {
     if (SF && !await SF.evaluate((nm) => { try { const h = window.__THE_DOG_FOR_SALE && __THE_DOG_FOR_SALE(); return !!(h && h.place === nm && window.BohemiaSettlement); } catch (e) { return false; } }, nm).catch(() => false)) SF = null; }
   return { nm, SF };
 }
-/* his two taps on the kennel's BUY (a busy phone can land the second past the double tap's 450 ms: he taps twice again, three times at most) */
-async function twoTaps(d, SF, profile) {
+/* THE KENNEL IS A SHOP (DOGS THREE 12/12, rule 630): the dog is a tile on THEIR SHELF. Two ways the shop buys it, both the shop's own:
+   twoTaps: one tap on the dog, then TO THE STASH (#buystash): the dog in the stash (the gates that walk stash -> ACCESSORY);
+   doubleTap: the shop's double tap: onto the ACCESSORY of the man the compare shows (a man with an empty one first), Battle Brothers' way.
+   A busy phone can miss: he tries again, three times at most. */
+const DOG_TILE = '#shelfgrid .slot.full';
+async function dogTile(d, SF) {
   await SF.evaluate(() => { BohemiaSettlement._sheet('dogs'); }); await sleep(900);
-  for (let i = 0; i < 40; i++) { if (await SF.evaluate(() => { const b = document.querySelector('#kenneldogs .sb.buy'); if (!b) return false; const r = b.getBoundingClientRect(), t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!t && b.contains(t); })) break; await sleep(250); }
-  const before = await SF.evaluate(() => ({ n: (window.__DOG_BOUGHT || {}).n | 0, bats: BohemiaSettlement._bats(), shelf: (__THE_DOG_FOR_SALE({}).dogs || []).length }));
+  for (let i = 0; i < 40; i++) { if (await SF.evaluate((sel) => { const b = document.querySelector(sel); if (!b) return false; b.scrollIntoView({ block: 'center' }); const r = b.getBoundingClientRect(), t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!t && b.contains(t); }, DOG_TILE)) break; await sleep(250); }
+}
+async function buyDog(d, SF, profile, stash) {
+  await dogTile(d, SF);
+  const before = await SF.evaluate(() => ({ n: (window.__DOG_BOUGHT || {}).n | 0, bats: BohemiaSettlement._bats(), shelf: (__THE_DOG_FOR_SALE({}).dogs || []).length, said: __THE_DOG_FOR_SALE({}).said || null }));
   let got = null, tries = 0, answered = false;
-  /* again only while the second tap was missed: the kennel still says its one-tap line; a buy or a refusal is an answer */
   for (let k = 1; k <= 3 && !got && !answered; k++) {
-    const h = await SF.$('#kenneldogs .sb.buy'), bx = h && await h.boundingBox(); tries = k;
-    if (bx) { const x = bx.x + bx.width / 2, y = bx.y + bx.height / 2; await press(d.page, profile, x, y); await sleep(150); await press(d.page, profile, x, y); }
+    const h = await SF.$(DOG_TILE), bx = h && await h.boundingBox(); tries = k;
+    if (bx) { const x = bx.x + bx.width / 2, y = bx.y + bx.height / 2; await press(d.page, profile, x, y);
+      if (stash) { await sleep(700); await SF.evaluate(() => { const b = document.getElementById('buystash'); if (b) b.scrollIntoView({ block: 'center' }); }); const s = await SF.$('#buystash'), sb = s && await s.boundingBox(); if (sb) await press(d.page, profile, sb.x + sb.width / 2, sb.y + sb.height / 2); }
+      else { await sleep(150); await press(d.page, profile, x, y); } }
     await sleep(1500);
     got = await SF.evaluate((b0) => { const b = window.__DOG_BOUGHT; return b && b.n > b0 ? b : null; }, before.n);
-    answered = await SF.evaluate(() => !/Tap it twice to buy/.test(__THE_DOG_FOR_SALE({}).said || '')).catch(() => false);
+    answered = await SF.evaluate((s0) => { const s = __THE_DOG_FOR_SALE({}).said || null; return !!s && s !== s0; }, before.said).catch(() => false);
   }
   const after = await SF.evaluate(() => ({ bats: BohemiaSettlement._bats(), shelf: (__THE_DOG_FOR_SALE({}).dogs || []).length, said: __THE_DOG_FOR_SALE({}).said }));
   return { before, after, got, tries };
 }
-module.exports = { sleep, press, FILES, rosterFrame, rosterFrames, seen, inventory, brief, said, closeCrew, ready, openKennel, twoTaps };
+const twoTaps = (d, SF, profile) => buyDog(d, SF, profile, true);
+const doubleTap = (d, SF, profile) => buyDog(d, SF, profile, false);
+module.exports = { DOG_TILE, doubleTap, sleep, press, FILES, rosterFrame, rosterFrames, seen, inventory, brief, said, closeCrew, ready, openKennel, twoTaps };

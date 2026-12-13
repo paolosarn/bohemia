@@ -8,7 +8,7 @@
      B0 THE LIBRARY'S NUMBERS: the guard dog is Battle Brothers' wardog (50 hits, 50 melee, 20 and 25 defence, 130 fatigue, 40 resolve,
         130 initiative, 12 AP), its bite 20-35; LET GO costs Unleash's 3 AP and 15 fatigue onto a free tile next to him; a man who
         falls with it on him lets it loose where he fell; it is not immune to morale (bb_all/1033_Hounds, 2174_Wardog, 2176)
-     D1 BUY: the kennel, two taps: paid once, the dog in the stash, seen on the glass
+     D1 BUY: the kennel (a shop, rule 630), one tap and TO THE STASH: paid once, the dog in YOUR BAG on the same sheet, seen on the glass
      D2 THE STASH: the map's CREW, INVENTORY: the dog there, seen
      D3 ON THE MAN: one tap on it with YOU shown: YOU's ACCESSORY says GUARD DOG on the glass, the stash has none, the save holds it on YOU
      D4 THE FIGHT: a road fight off the town, FIGHT under his finger: YOU comes in carrying the file's dog; on his turn the phone has the
@@ -252,10 +252,15 @@ async function dogTurn(d, FF) {
     if (!SF) { ok('D1 a kennel opened', false); return; }
     await SF.evaluate(() => __THE_DOG_FOR_SALE({ cash: 3000 }));
     const b1 = await G.twoTaps(d, SF, PROFILE);
-    const RF1 = b1.got ? await G.rosterFrame(d.page, 8000) : null; let v1 = null;
-    if (RF1) { await sleep(700); v1 = await G.inventory(d.page, RF1, true, PROFILE); await RF1.evaluate(() => BohemiaRosterScreen.choose(0)); await sleep(300); await shot(d.page, 'd1_bought_in_the_stash'); await G.closeCrew(d.page, RF1, PROFILE); }
-    ok('D1 BUY at ' + nm + ': paid ' + (b1.before.bats - b1.after.bats) + ' of ' + (b1.got && b1.got.price) + '; the inventory at once ' + JSON.stringify(G.brief(v1)),
-      !!b1.got && b1.before.bats - b1.after.bats === b1.got.price && !!v1 && v1.stashState === 1 && v1.seenStash === 1 && v1.onMen.length === 0);
+    /* DOGS THREE 12/12 (rule 630): the kennel is a shop; a dog bought TO THE STASH lands in YOUR BAG on the same sheet, seen on the glass
+       at once, like any item (the crew screen no longer jumps open after a dog: rule 581(b)'s door is the shop's own bag now) */
+    const v1 = b1.got ? await SF.evaluate(() => { const t = [...document.querySelectorAll('#baggrid .slot.full')].filter(x => x.__it && x.__it.kind === 'dog');
+      const seen = t.filter(x => { x.scrollIntoView({ block: 'center' }); const r = x.getBoundingClientRect(), e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return !!e && x.contains(e); }).length;
+      return { inBag: t.length, seen }; }) : null;
+    await shot(d.page, 'd1_bought_in_the_stash');
+    ok('D1 BUY at ' + nm + ': paid ' + (b1.before.bats - b1.after.bats) + ' of ' + (b1.got && b1.got.price) + '; in the shop\'s bag at once ' + JSON.stringify(v1),
+      !!b1.got && b1.before.bats - b1.after.bats === b1.got.price && b1.got.stash && !!v1 && v1.inBag === 1 && v1.seen === 1);
+    await SF.evaluate(() => { try { BohemiaSettlement._hide(); } catch (e) {} });
     /* D2 THE STASH from the map */
     const v2 = await crewLook(d, 'd2_the_stash_from_the_map');
     ok('D2 THE STASH from the map\'s CREW: ' + JSON.stringify(G.brief(v2)), !!v2 && v2.stashState === 1 && v2.seenStash === 1);

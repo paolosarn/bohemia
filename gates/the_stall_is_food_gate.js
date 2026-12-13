@@ -152,14 +152,14 @@ async function townPage() {
     for (const k of order) {
       await p.evaluate(() => { const c = document.getElementById('close'); if (BohemiaSettlement.state.open && c) c.click(); });
       await p.evaluate(k => BohemiaSettlement._sheet(k), k); await p.waitForTimeout(250);
-      seen[k] = await p.evaluate(() => { const b = document.getElementById('sbody'); if (!b) return -1; return b.querySelectorAll('.stdog .sb.buy, [data-dog] .sb.buy').length; });
+      seen[k] = await p.evaluate(() => { const b = document.getElementById('sbody'); if (!b) return -1; return b.querySelectorAll('.stdog .sb.buy, [data-dog] .sb.buy').length + [...document.querySelectorAll('#shelfgrid .slot.full')].filter(t => t.isConnected && t.offsetParent && t.__it && t.__it.kind === 'dog').length; });   /* RE-AIMED DOGS THREE 12/12 (rule 630): the kennel's dog is a tile on the shop's shelf */
     }
     const dogAt = Object.keys(seen).filter(k => seen[k] > 0);
     ok('*** D1 DOGS ONLY AT THE KENNEL *** ' + order.length + ' buildings opened: ' + JSON.stringify(seen) + '; a dog to buy at ' + JSON.stringify(dogAt),
        order.indexOf('stall') >= 0 && order.indexOf('dogs') >= 0 && order.length >= 5 && dogAt.length === 1 && dogAt[0] === 'dogs');
     await p.evaluate(() => { const c = document.getElementById('close'); if (BohemiaSettlement.state.open && c) c.click(); });
-    const kt = await p.evaluate(() => (BohemiaSettlement._sheet('dogs'), (document.getElementById('kenneldogs') || {}).textContent || ''));
-    ok('D2 THE KENNEL sells the Guard Dog: "' + kt.slice(0, 80) + '"', /WAR DOGS, BRED HERE/.test(kt) && /Guard Dog/.test(kt));
+    const kt = await p.evaluate(() => (BohemiaSettlement._sheet('dogs'), document.getElementById('shelfgrid') ? 'THEIR SHELF: ' + [...document.querySelectorAll('#shelfgrid .slot.full')].map(t => t.getAttribute('aria-label')).join(', ') : ''));   /* RE-AIMED DOGS THREE 12/12 (rule 630): the kennel is THE SHOP */
+    ok('D2 THE KENNEL sells the Guard Dog: "' + kt.slice(0, 80) + '"', /THEIR SHELF/.test(kt) && /Guard Dog/.test(kt));
   } finally { await b.close(); srv.close(); }
   return errs;
 }

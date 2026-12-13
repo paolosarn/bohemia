@@ -11802,6 +11802,15 @@ GATES = [
      "after the fight on DESI or in the stash; O1 an old save's five dogs, one on YOU, LET GO, it bites; R nothing threw. "
      "--plant camera (the lit tiles out of the still camera) and --plant phone (the dog's turn read as his) each turn a leg red; "
      "--no-old skips O1. about 9 min", True),
+    ('EVERY KENNEL SELLS A DOG', ['node', 'gates/every_kennel_sells_a_dog_gate.js'],
+     "DOGS THREE gate, 12/12, VAMILY rule 630 as corrected (Paolo 12/12: 'Why can't they just work like items do?' and 'there are "
+     "kennels in the city... I've seen like 5, 4, 3 kennels'; records/BOHEMIA_DOGS_THREE_EVERY_KENNEL_SELLS_DOGS_12_12_26.md). The demo "
+     "upright, his finger on the glass: K0 the kennels on the map (every town whose roll has one, every place whose card is one); K1 EVERY "
+     "town kennel opened by his finger on its building is THE SHOP (their shelf, your bag) with a dog on the shelf, a picture and a price, "
+     "one kennel with no dog is red; K2 the shop's double tap buys it onto the ACCESSORY of the man the compare shows; K3 to the stash, "
+     "then a double tap in the bag sells it back onto their shelf; K4 the ANIMAL SHELTER's card shows HER DOGS and a double tap buys one "
+     "into the stash; K5 THE DOGS' kennel sells nothing while he stands, and once he falls (the map's own fall) its card sells a dog. "
+     "--plant shelter / --plant town turn K4 / K1 red. The fight half is THE DOG FIGHTS LIKE BATTLE BROTHERS. Green at registration 9/0, about 4 min", True),
     ('THE CRISIS COMES', ['node', 'gates/the_crisis_comes_gate.js'],
      "CRISIS ONE gate, 12/12, VAMILY rule 612 (Paolo: 'I'm on day 250. I did two endgame crises and it was just so much fun... I know we "
      "don't have endgame crisis'): Battle Brothers' late-game crises in our skins (engine/bohemia_crisis.js, records/target/bb/crises.json, "

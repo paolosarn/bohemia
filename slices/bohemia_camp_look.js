@@ -681,6 +681,11 @@
     var men = []; try { men = JSON.parse(root.localStorage.getItem('bohemia.company.v1') || '[]') || []; } catch (e) { men = []; }
     /* CAMP FIVE 12/4: a dog the town's stall put on a man (engine/bohemia_shop_wear.js, rule 210) is on him here before the crew screen
        has ever opened: the shop's lines over the hand-over, and with no hand-over yet the town's one company list (shopCrew) */
+    /* DOGS THREE 12/12 (rule 630): the shop puts a bought dog on a man like any item. MEASURED: with no hand-over yet (a fresh company
+       that never opened its crew screen) the fallback below asks root.shopCrew, which is not reachable from here, so no dog lay by the
+       fire. The shop's own lines (engine/bohemia_shop_wear.js read) name the man and the dog: they stand in for the hand-over */
+    try { if (!men.length && root.BohemiaShopWear && root.BohemiaShopWear.read) { var byMan = {}; (root.BohemiaShopWear.read() || []).forEach(function (l) { if (l && l.slot === slot && l.name && l.item) byMan[l.name] = l; });
+      Object.keys(byMan).forEach(function (n) { var l = byMan[n], g = {}; g[slot] = l.item.id || l.item; men.push({ name: l.name, main: !!l.main, gear: g }); }); } } catch (e) {}
     try { if (!men.length && typeof root.shopCrew === 'function') men = root.shopCrew() || []; else if (root.BohemiaShopWear) root.BohemiaShopWear.apply(men, true); } catch (e) {}
     var add = function (id, m, was) { if (DOG.rows.length >= DOGS_DRAWN || !id || !dogs[id]) return; var key = String((dogs[id].look && dogs[id].look.fight) || '').split('/').pop().replace(/\.webp$/, ''), R = D.rig.looks[key];
       if (R) DOG.rows.push({ id: id, name: dogs[id].name, owner: m ? m.name || '' : '', main: !!(m && m.main), was: was || '', look: key, R: R, rest: (DOG.rest && DOG.rest.looks[key]) || null, n: DOG.rows.length }); };

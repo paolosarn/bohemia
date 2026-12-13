@@ -160,7 +160,7 @@ async function glass(profile) {
       const screen = () => !!(LOOP.frame && LOOP.frame.style.display === 'block');
       const clear = () => { try { PV.close(false); } catch (e) {} try { BohemiaRoadEvents.close(false); } catch (e) {} try { loopClose(); } catch (e) {} };
       const at = (t) => { clear(); city.x = t.x; city.y = t.y; const ret = loopOpenTown(t); const pc = document.getElementById('placecard');
-        return { ret: ret, card: pc ? pc.getAttribute('data-place') : null, btns: pc ? [...pc.querySelectorAll('button')].map(b => b.textContent.trim()) : [], screen: screen() }; };
+        return { ret: ret, card: pc ? pc.getAttribute('data-place') : null, btns: pc ? [...pc.querySelectorAll('button[data-place-opt]')].map(b => b.textContent.trim()) : []   /* DOGS THREE 12/12 (rule 630): a kennel's card carries its dogs on a shelf; the choices are still two at most and WALK ON */, screen: screen() }; };
       try { if (loopBats() < 300) BohemiaPurse.credit(purseGet(), 'electricity', 300, 'gate', null, loopDay()); } catch (e) {}
       { const w = wagonGet() || {}; w.food = Math.max(w.food | 0, 30); wagonPut(w); }
       PV.reset();
@@ -185,7 +185,7 @@ async function glass(profile) {
       const screen = () => !!(LOOP.frame && LOOP.frame.style.display === 'block');
       const clear = () => { try { PV.close(false); } catch (e) {} try { BohemiaRoadEvents.close(false); } catch (e) {} try { loopClose(); } catch (e) {} };
       const at = (t) => { clear(); city.x = t.x; city.y = t.y; const ret = loopOpenTown(t); const pc = document.getElementById('placecard');
-        return { ret: ret, card: pc ? pc.getAttribute('data-place') : null, btns: pc ? [...pc.querySelectorAll('button')].map(b => b.textContent.trim()) : [], screen: screen() }; };
+        return { ret: ret, card: pc ? pc.getAttribute('data-place') : null, btns: pc ? [...pc.querySelectorAll('button[data-place-opt]')].map(b => b.textContent.trim()) : []   /* DOGS THREE 12/12 (rule 630): a kennel's card carries its dogs on a shelf; the choices are still two at most and WALK ON */, screen: screen() }; };
       /* R3: the dome's fight pays what its chip said; its prize once; walk on */
       PV.reset();
       const dome = BOH_REAL_PLACES.cellsNow().find(c => c.id === 'the_dome'), dt = { name: dome.name, x: dome.x, y: dome.y, real: 'the_dome' };

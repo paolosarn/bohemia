@@ -783,6 +783,13 @@
           "look": "cast_bedroll",
           "from": "in the kennel runs of the ANIMAL SHELTER"
         },
+        "kennel": {
+          "per_delivery": [1, 2],
+          "head": "HER DOGS",
+          "empty": "She has no dog to give up right now. {when}.",
+          "draft": true,
+          "by": "DOGS THREE 12/12, VAMILY rule 630 (slices/bohemia_map_kennel.js): the keeper sells one or two of her dogs a delivery on the shops' clock, at the kennel's price (hounds.json shops.value.kennel)"
+        },
         "says": "When the staff stopped coming I opened every kennel, so they would have a chance. Most of them went to the washes, those are your wild dogs now. Some came back. These ones never left, and I feed them what I find. Mira, the brindle one. He picks people. Tonight he is sitting by your boots. The intake bell still rings at nine every morning. There is nobody at the door.",
         "opts": [
           {

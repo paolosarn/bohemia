@@ -237,6 +237,8 @@
 
   function scripted() { try { return !!(root.navigator && root.navigator.webdriver) && !root.__PLACE_VISITS_ON; } catch (e) { return false; } }
   /* ---- arriving: the place's one thing, or its one resting line; never the settlement screen ---- */
+  /* DOGS THREE (rule 630): a kennel's card carries its dogs (slices/bohemia_map_kennel.js), so it shows even with its choices spent */
+  function kennelCard(p) { var K = root.BohemiaMapKennel; return !!(K && K.is && K.is(p)); }
   function arrive(t) {
     PV.arrivals = (PV.arrivals | 0) + 1;
     var p = placeOf(t); if (!p) { PV.none = (PV.none | 0) + 1; return null; }
@@ -244,7 +246,7 @@
     if (root.__PLACE_CARD_OFF || !PV.ON || scripted()) { PV.off = (PV.off | 0) + 1; return 'off'; }
     try { if (typeof travelStop === 'function') travelStop(); } catch (e) {}
     var s = st(); comeBack(p, s); s = st();
-    if (!options(p.id, t).length) {
+    if (!options(p.id, t).length && !kennelCard(p)) {
       if (s.spent[p.id] == null && spentNow(p, s)) { s.spent[p.id] = day(); put(s); }
       var C = LOC(), man = manOf(p), who = fill(p.visit.who || {}, man ? man.m : null), d = restLeft(p, st());
       var tx = fill(p.visit.rest || ((C && C.resting()) || {}).say || 'Nothing for you here right now. Come back in about {days} days.', { days: Math.max(1, d) });
@@ -269,7 +271,7 @@
   function show(t) {
     var p = placeOf(t); if (!p) return false;
     var v = p.visit, man = manOf(p), m = man ? man.m : null, who = fill(v.who || {}, m), opts = options(p.id, t);
-    if (!opts.length) return false;
+    if (!opts.length && !kennelCard(p)) return false;
     var s = st(); s.seen[p.id] = day(); put(s);
     PV.shown++; PV.last = { id: p.id, at: Date.now(), man: m ? m.name : null, opts: opts.map(function (o) { return o.id; }) };
     if (UP) close(false);
@@ -293,7 +295,7 @@
       + '<div class="u-head"><canvas class="u-face" width="128" height="128"></canvas><div class="pcwho"><div class="u-who">' + esc(who.name) + '</div>'
       + (who.from ? '<div class="u-tag">' + esc(who.from) + '</div>' : '') + '</div></div>'
       + '<p class="u-say" data-draft="true">' + esc(fill(v.says, m)) + '</p></div>'
-      + '<div class="pcb">' + opts.map(row).join('') + '<button class="u-btn u-quiet pcwalk" data-place-opt="walk">' + esc(LOC() ? LOC().walkOn() : 'Walk on.') + '</button></div></div>';
+      + '<div class="pcb">' + (kennelCard(p) ? root.BohemiaMapKennel.html(p) : '') + opts.map(row).join('') + '<button class="u-btn u-quiet pcwalk" data-place-opt="walk">' + esc(LOC() ? LOC().walkOn() : 'Walk on.') + '</button></div></div>';
     var GUARD_MS = 500, now0 = function () { return (root.performance && performance.now) ? performance.now() : Date.now(); }, born = now0();
     var pick = function (i) { if (!UP || UP.el !== el) return; if (i === 'walk') return choose(p.id, 'walk', t); var o = opts[i]; if (!o || o.off) return; choose(p.id, o.id, t); };
     var box = el.querySelector('.pcb'); box.style.opacity = '.5'; setTimeout(function () { try { box.style.opacity = '1'; } catch (e) {} }, GUARD_MS);   /* the choices light when they will answer */
@@ -306,6 +308,7 @@
     });
     ['pointerdown', 'touchstart', 'touchmove', 'touchend', 'wheel'].forEach(function (tp) { el.addEventListener(tp, function (ev) { ev.stopPropagation(); }, { passive: true }); });
     document.body.appendChild(el);
+    if (kennelCard(p)) { try { root.BohemiaMapKennel.wire(el, p); } catch (e) { PV.err = String(e && e.message || e); } }   /* DOGS THREE: the shelf's double tap */
     var key = function (ev) { if (now0() - born < GUARD_MS) return; var kk = String(ev.key || ''), n = parseInt(kk, 10);
       if (n >= 1 && n <= opts.length) { ev.preventDefault(); ev.stopPropagation(); pick(n - 1); }
       else if (n === opts.length + 1 || kk === 'Escape') { ev.preventDefault(); ev.stopPropagation(); pick('walk'); } };

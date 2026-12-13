@@ -63,20 +63,24 @@ async function buyAtTheWatch() {
     if (!h || !h.kennel) return { nm, nokennel: true };
     let n = 0; while (!h.dogs.length && n < 20) { h = W.__THE_DOG_FOR_SALE({ day: (h.day | 0) + 3 }); n++; }
     h = W.__THE_DOG_FOR_SALE({ cash: 300, kennel: true }); await new Promise(r => setTimeout(r, 300));
-    const btn = W.document.querySelector('#kenneldogs .sb.buy'); if (!btn) return { nm, nobtn: true };
+    /* RE-AIMED by DOGS THREE 12/12 (VAMILY rule 630): the kennel is THE SHOP; the dog is a tile on THEIR SHELF and the shop's double tap
+       buys it onto the ACCESSORY of the man the compare shows */
+    W.BohemiaSettlement._sheet('dogs'); await new Promise(r => setTimeout(r, 400));
+    const btn = W.document.querySelector('#shelfgrid .slot.full'); if (!btn) return { nm, nobtn: true };
     /* FIXES TWELVE 12/7: a busy box can land the second click past the double tap's 450 ms (measured: three browsers at once, nothing
        bought); he taps twice again, three times at most, as the other dog gates do */
-    for (let t = 0; t < 3 && !W.__DOG_BOUGHT; t++) { const bt = t ? W.document.querySelector('#kenneldogs .sb.buy') : btn; if (!bt) break;
+    for (let t = 0; t < 3 && !W.__DOG_BOUGHT; t++) { const bt = t ? W.document.querySelector('#shelfgrid .slot.full') : btn; if (!bt) break;
       bt.click(); await new Promise(r => setTimeout(r, 120)); bt.click(); await new Promise(r => setTimeout(r, 800)); }
-    const bb = W.__DOG_BOUGHT; return { nm, man: bb && bb.man, main: !!(bb && bb.main), said: bb && bb.said, kennelSaid: W.__THE_DOG_FOR_SALE().said, id: h.dogs[0] && h.dogs[0].id }; }, nm);
+    const bb = W.__DOG_BOUGHT; if (bb && bb.man) { try { W.BohemiaCrewDoor.open({ select: bb.man, slot: 'belt' }); } catch (e) {} }   /* DOGS THREE (rule 630): the buy put it on a man; he opens his crew to see it (the door the phone's CREW opens) */
+    return { nm, man: bb && bb.man, main: !!(bb && bb.main), said: bb && bb.said, kennelSaid: W.__THE_DOG_FOR_SALE().said, id: h.dogs[0] && h.dogs[0].id }; }, nm);
   await sleep(800);
   /* RE-AIMED by FIXES TWELVE 12/7 (VAMILY rule 581, Paolo 12/7: 'they go in the inventory slot like anything else'): the buy puts the dog
      in the STASH and opens the inventory on it; his ONE tap on it there puts it in the ACCESSORY of the man shown (rule 519(b)), and the
      phone's DONE keeps the company. That man is the buy's man from here */
   let RF = null; for (let i = 0; i < 40 && !RF; i++) { RF = d.page.frames().find(f => /ROSTER_SCREEN/.test(f.url())) || null;
     if (RF && !await RF.evaluate(() => !!(window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready && BohemiaRosterScreen.state.crew.length)).catch(() => false)) RF = null; if (!RF) await sleep(250); }
-  if (RF && r && !r.man) {
-    const ti = await RF.evaluate(() => BohemiaRosterScreen.state.bag.findIndex(it => it && it.kind === 'dog'));
+  if (RF && r) {
+    const ti = r.man ? -1 : await RF.evaluate(() => BohemiaRosterScreen.state.bag.findIndex(it => it && it.kind === 'dog'));
     if (ti >= 0) { await RF.tap('#bag .slot[data-bag="' + ti + '"]'); await sleep(500); }
     const w = await RF.evaluate(() => { const S = BohemiaRosterScreen.state, m = S.crew[S.sel]; return m && m.gear && m.gear.belt ? { man: m.name, main: !!m.main } : null; });
     if (w) { r.man = w.man; r.main = w.main; r.tapped = true; }

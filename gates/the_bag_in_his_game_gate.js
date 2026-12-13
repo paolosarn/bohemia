@@ -125,10 +125,14 @@ async function walkNew(errsAll) {
     /* D1 the kennel */
     const kb = await building(k, 'dogs');
     if (kb) { await k.tap(kb); await k.until(async () => !!(await sheetOf(k)), 12000); await k.wait(1200); }
-    const s0 = await k.settle(); const buy = s0 && await k.where(s0.f, '#kenneldogs .sb.buy, #sbody button', 'BUY');
-    if (buy) { await k.tap(buy); await k.wait(220); await k.tap(buy); }
-    const rf0 = await rosterReady(k, 15000);
+    /* RE-AIMED by DOGS THREE 12/12 (VAMILY rule 630): the kennel is THE SHOP. One tap on the dog on THEIR SHELF, then TO THE STASH: the
+       dog in YOUR BAG like any item; then he opens his crew (the crew door the phone's CREW opens) to put it on a man */
+    const s0 = await k.settle(); const tile = s0 && await s0.f.$('#shelfgrid .slot.full');
+    if (tile) { await tile.evaluate(t => t.scrollIntoView({ block: 'center' })); await k.wait(300); await k.tap(await k.where(s0.f, '#shelfgrid .slot.full', '')); await k.wait(700);
+      const ts = await s0.f.$('#buystash'); if (ts) { await ts.evaluate(t => t.scrollIntoView({ block: 'center' })); await k.wait(300); await k.tap(await k.where(s0.f, '#buystash', '')); } await k.wait(1200); }
     const bought = s0 && await s0.f.evaluate(() => window.__DOG_BOUGHT || null).catch(() => null);
+    if (bought && s0) await s0.f.evaluate((b) => { const m = { name: b.opensOn, main: b.main }; window.BohemiaCrewDoor.open({ select: b.opensOn, say: window.BohemiaDogBelt ? BohemiaDogBelt.stashLine('Guard Dog', b.dogs || 1, m) : '', slot: 'belt' }); }, bought).catch(() => null);
+    const rf0 = await rosterReady(k, 15000);
     let r0 = null, r1 = null;
     const slotNow = () => rf0.evaluate(() => { const S = BohemiaRosterScreen.state, m = S.crew[S.sel], b = document.querySelector('#card .gslot[data-slot="belt"]'), lab = b && b.querySelector('i'), i = S.bag.findIndex(x => x && x.kind === 'dog'), t = i >= 0 ? document.querySelector('#bag .slot.full[data-bag="' + i + '"]') : null;
       return { man: m && m.name, view: S.view, belt: m && m.gear.belt && m.gear.belt.kind, nobody: S.crew.every(x => !(x.gear && x.gear.belt)), inBag: S.bag.filter(x => x && x.kind === 'dog').length, bagPic: !!(t && t.querySelector('img')), label: lab && lab.textContent, labWhole: lab ? lab.scrollWidth <= lab.clientWidth + 1 : false, pic: !!(b && b.querySelector('img.bm-icon')), text: b && b.innerText.replace(/\s+/g, ' '),
@@ -160,9 +164,9 @@ async function walkNew(errsAll) {
     }
     /* D2 back at the kennel: his face says it */
     const s1 = await sheetOf(k);
-    const who = s1 && await s1.f.evaluate(() => ({ heads: [...document.querySelectorAll('#sbody .who')].map(w => ({ nm: (w.querySelector('.nm') || {}).textContent || '', p: (w.querySelector('p') || {}).textContent || '' })), kennel: (document.getElementById('kenneldogs') || {}).textContent || '' })).catch(() => null);
+    const who = s1 && await s1.f.evaluate(() => ({ heads: [...document.querySelectorAll('#sbody .who')].map(w => ({ nm: (w.querySelector('.nm') || {}).textContent || '', p: (w.querySelector('p') || {}).textContent || '' })), kennel: document.getElementById('shelfgrid') ? [...document.querySelectorAll('#shelfgrid .slot.full')].filter(t => t.__it && t.__it.kind === 'dog').length + ' DOGS LEFT' : '' })).catch(() => null);   /* RE-AIMED DOGS THREE (rule 630): the shop's shelf */
     const claims = ((who && who.heads) || []).filter(w => !/AT THE KENNEL/i.test(w.nm) && /GUARD DOG|ACCESSORY/i.test(w.p));   /* RE-AIMED FIXES TWELVE 12/7 (rule 581): no man of his says the buy gave him the dog (the kennel's own keeper says where it is) */
-    ok(tag + ' D2 DONE: back at the kennel, "' + ((who && who.kennel) || '').slice(0, 60) + '"; a man\'s face claiming the dog: ' + JSON.stringify(claims), !!who && /BOUGHT THE KENNEL/i.test(who.kennel) && claims.length === 0, JSON.stringify(who));
+    ok(tag + ' D2 DONE: back at the kennel, "' + ((who && who.kennel) || '').slice(0, 60) + '"; a man\'s face claiming the dog: ' + JSON.stringify(claims), !!who && /^0 DOGS LEFT/.test(who.kennel) && claims.length === 0, JSON.stringify(who));
     /* F1 a real fight */
     if (s1) { await k.tapIn(s1.f, '#close'); await k.wait(1500); }
     const bb = await building(k, 'board'); if (bb) { await k.tap(bb); await k.until(async () => !!(await sheetOf(k)), 15000); await k.wait(1000); }
