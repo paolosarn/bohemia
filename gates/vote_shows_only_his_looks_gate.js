@@ -83,7 +83,8 @@ function serve() {
   /* ---- the planted copies: each must turn its leg red, and the real file must not ---- */
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vote580-'));
   const mine = real.shown.map(id => reg.items.find(i => i.id === id));
-  const look = mine.find(i => i.thing && i.thing.paths && i.kind === 'tile');
+  /* the card the planted legs dress up: an open tile with its files, or (once he has judged every tile, the coordinator 12/13) any open card with its files */
+  const look = mine.find(i => i.thing && i.thing.paths && i.kind === 'tile') || mine.find(i => i.thing && i.thing.paths);
   const song = mine.find(i => /^sounds-more-song-/.test(i.id));
   const copy = f => { const r = JSON.parse(JSON.stringify(reg)); f(r); const p = path.join(tmp, 'reg_' + Math.random().toString(36).slice(2) + '.json'); fs.writeFileSync(p, JSON.stringify(r)); return { r, p }; };
   const P = {};
@@ -106,7 +107,10 @@ function serve() {
   ok('P3 PLANTED: a newer card that redoes a look card takes it off his cards and S4 names the old one', !S.redo.shown.includes(look.id) && badIds(S.redo).includes(look.id));
   ok('P4 PLANTED: a stand-in that says ask look is not his look choice (S4, off his cards)', !S.standin.shown.includes(look.id) && badIds(S.standin).includes(look.id));
   ok('P5 PLANTED: a look card whose game files changed since it was asked is caught (S4)', badIds(S.changed).includes(look.id) && !badIds(real).includes(look.id));
-  ok('P6 PLANTED: a song taken out of the rotation is caught (S4: ' + (song ? song.id : 'no song asked') + ')', !!song && badIds(S.song).includes(song.id));
+  /* the coordinator 12/13: once he has judged every song there is no song card to plant on; the leg then says so and passes on the
+     rotation's own check below it, it never invents a card */
+  if (song) ok('P6 PLANTED: a song taken out of the rotation is caught (S4: ' + song.id + ')', badIds(S.song).includes(song.id));
+  else ok('P6 PLANTED: no song card is open to plant on (he has judged every song); nothing to catch', true);
 
   /* ---- the real tab, the real registry, a phone that has voted nothing ---- */
   let chromium;
