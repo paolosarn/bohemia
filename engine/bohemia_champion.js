@@ -71,7 +71,7 @@
       var list = NP.part === 'shield' ? A.shields : A[NP.part], ar = (list || []).filter(function (r) { return r.id === NP.id; })[0] || null;
       if (ar) P = { part: NP.part, id: ar.id, named: true, name: String(ar.name || ar.id).toUpperCase(), obj: (ar.armory && ar.armory.name) || ar.name, cls: null, durability: n(ar.durability) };
     }
-    if (w && !P.part) {
+    if (w && !P.part && !(u && u.beast)) {   /* __THE_BEAST_GROWS_WITH_YOU__ (WILD ONE, rule 637(c)): an animal's bite is no prize; its batteries are */
       var own = w.of || w, row = ((opt && opt.weapons) || []).filter(function (r) { return r.id === own.id; })[0] || null;
       var nm = ''; try { nm = opt && typeof opt.nameOf === 'function' ? String(opt.nameOf(own) || '') : ''; } catch (e) { nm = ''; }
       /* a NAMED piece (ARMORY 3's champions' pieces, armory.json 'named') is said by its own name, never the plain word for its kind */

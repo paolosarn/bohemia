@@ -2005,6 +2005,50 @@ const FIGHT = (function () {
      bound to the map's by gates/the_giants_are_one_gate.js); a beast faction is one the bestiary marks beast. */
   function beastFaction(f) { const F = DB.newEnemies && DB.newEnemies.factions && DB.newEnemies.factions[f]; return !!(F && F.beast); }
   function packMax(f) { const F = DB.newEnemies && DB.newEnemies.factions && DB.newEnemies.factions[f]; return F && +F.pack_max > 0 ? +F.pack_max : 0; }
+  /* ==== __THE_BEAST_GROWS_WITH_YOU__ (WILD ONE 12/13/26, VAMILY rule 637(c); Paolo 12/13: 'I'm still going around killing one cheap ass
+     lion... have it like the strongest lion fucking humanly possible or something, or 2 of them or 3 of them... you're not scaling the
+     fights to have it be worth it for real'). MEASURED BEFORE (records/BOHEMIA_WILD_ONE_THE_WILD_FIGHTS_ON_WILD_GROUND_12_13_26.md s1, the
+     demo at phone size, six men of level 7 on day 45, strength 150): Red Rock's lion and Sandy Valley's were ONE mountain lion (110
+     hitpoints) each, the Mt Charleston lodge one bear, Gypsum Cave one sloth, every one a plain animal, though the job's own math
+     wanted eight men for that company and paid for eight. A lone animal is turned by six men in one round: the count_scale that made a
+     lion 'worth' six and a half men read its body, never the six swings it takes a turn. BATTLE BROTHERS FIRST (rule 499(h)): a beast
+     band is bought with the contract's one budget like any band, so a stronger company meets more of them (an Unhold hunt sends one
+     to a young company and four or five to a strong one), and the late game sends the bigger kind of the same animal (the Frenzied
+     Direwolf, the Frenzied Hyena: more blood, more nerve, a harder bite, its own look; bb_all/0815_Frenzied Direwolf.txt), the beasts'
+     answer to the champions it gives every non-beast faction (bb_all/0599_Dev Blog 121). OURS (bohemia_enemies.json numbers.wild_scale):
+     (1) THE PACK READS HIS COMPANY: never fewer animals than one for every men_per_beast men the math sends (what his strength buys),
+     up to the kind's pack_grown (a lion three, the cats two or three); a slow lab giant stays ONE (rule 389, Paolo 11/4); (2) THE
+     CHAMPION: when the animals still face more than champ_ratio of his men each (from champ_from_men, never in the first phase), the
+     strongest of them is its kind's champion: Battle Brothers' champion numbers (champOn), a name of its own (champions.by_faction),
+     drawn bigger (draw_x) with the champion's gold mark, and its prize; one more for each champ_ratio again, up to champ_max. No die. */
+  function wildScale() { const N = DB.newEnemies && DB.newEnemies.numbers, w = N && N.wild_scale; return w && w.value && w.value.on ? NEW('wild_scale') : null; }
+  function beastPack(f, n0, want) {
+    const W = wildScale(); if (!W || !(want > 0)) return n0;
+    const giant = (W.giants || []).indexOf(f) >= 0, grown = W.pack_grown || {};
+    const cap = giant ? Math.max(1, packMax(f) || 1) : (grown[f] != null ? +grown[f] : (packMax(f) || Infinity));
+    return Math.max(n0, Math.min(cap, Math.ceil(want / W.men_per_beast - 1e-9), Math.max(1, Math.floor(want))));
+  }
+  function beastChampN(want, n, days, difficulty) {
+    const W = wildScale(); if (!W || !(n > 0) || !(want >= W.champ_from_men)) return 0;
+    if ((W.never_in_phase || []).indexOf(tierPhase(days, difficulty)) >= 0) return 0;
+    return Math.max(0, Math.min(n, W.champ_max || n, Math.floor(want / n / W.champ_ratio + 1e-9)));
+  }
+  /* which of a beast band are champions: the strongest first, by the wiki's XP, then their place; the band and the party alone decide */
+  function beastChampsOf(band, opts) {
+    const out = new Set(); if (!Array.isArray(band) || !band.length || (opts && opts.boss) || !wildScale()) return out;
+    if (!band.every(function (k) { return !!R('ours.beast_looks')[k]; })) return out;
+    const p = opts && opts.party && !Array.isArray(opts.party) && typeof opts.party === 'object' ? opts.party : null; if (!p) return out;
+    const want = +p.want > 0 ? +p.want : (+p.count || band.length) * Math.max(1, +p.over || 1);
+    const k = beastChampN(want, band.length, p.days || S.days, p.difficulty != null ? p.difficulty : S.difficulty);
+    band.map(function (x, i) { return i; }).sort(function (a, b) { return xpOf(band[b]) - xpOf(band[a]) || a - b; }).slice(0, k).forEach(function (i) { out.add(i); });
+    return out;
+  }
+  /* the champion's own name and title: its kind's faction's (champions.by_faction), else the beasts' */
+  function beastChampRow(u) {
+    const CHN = DB.newEnemies && DB.newEnemies.champions, BF = (CHN && CHN.by_faction) || {}, r = DB.enemies.rows.filter(function (e) { return e.id === u.kind; })[0];
+    return (r && BF[r.faction]) || BF.beasts || null;
+  }
+  /* ==== /__THE_BEAST_GROWS_WITH_YOU__ ==== */
   /* the thinning a band of faction f takes (count_scale, following the phase): what the math wanted (p.count x p.over) and how many of f that is */
   function thinOf(p, f) {
     const T = R('ours.enemy_tiers'), phase = tierPhase(p.days, p.difficulty), csc0 = (T.count_scale || {})[f];
@@ -2045,7 +2089,8 @@ const FIGHT = (function () {
        itself, the only way it grows (it has no rung to climb): MEASURED BEFORE, twelve killers of level 10 met two bears on a crew the
        math wanted at 18 (13 x 0.15, capped), so a bear band never passed two whatever his company; never past the band's own count */
     /* BESTIARY 7: never more of a faction than stand together (packMax: a giant is one, a mountain lion two) */
-    const want = th.want, ah = th.ahead, count = Math.min(packMax(p.faction) || Infinity, csc ? Math.max(1, Math.min(p.count, Math.round(want * csc * ah))) : Math.max(1, Math.round(p.count * ah)));
+    const want = th.want, ah = th.ahead; let count = Math.min(packMax(p.faction) || Infinity, csc ? Math.max(1, Math.min(p.count, Math.round(want * csc * ah))) : Math.max(1, Math.round(p.count * ah)));
+    if (beastF) count = beastPack(p.faction, count, want);   /* __THE_BEAST_GROWS_WITH_YOU__ (WILD ONE 12/13, rule 637(c)): the pack reads his company */
     const overN = beastF ? 1 : Math.max(1, (csc ? want * csc : want) * ah / count);   /* ONE BUDGET A JOB: the rungs read the same budget */
     Object.keys(raw).forEach(function (k) { mix[k] = raw[k] * (AW.by_kind[k] || AW.default)[act - 1]; });
     const out = [], ids = Object.keys(mix), lead = ids.filter(function (k) { return /leader/.test(k); })[0];
@@ -2173,7 +2218,7 @@ const FIGHT = (function () {
     if (C.armour === 'top') { if (r.armor_head != null) { u.armH = rangeMax(r.armor_head); u.armHMax = u.armH; } if (r.armor_body != null) { u.armB = rangeMax(r.armor_body); u.armBMax = u.armB; } }
     const B = C.prize_batteries || [0, 0];
     u.prize = { batteries: B[0] + Math.floor(die() * (B[1] - B[0] + 1)) };
-    champPiece(u, die);
+    if (!u.beast) champPiece(u, die);   /* __THE_BEAST_GROWS_WITH_YOU__: an animal carries no named weapon, shield or helmet */
     return u;
   }
   /* HIS ONE NAMED PIECE (ARMORY 5 12/4, rule 499(h) Battle Brothers first; ARMORY 3 11/28 gave every champion the named piece of his
@@ -2822,7 +2867,7 @@ const FIGHT = (function () {
     S.storeyMix = mix ? 'table' : 'ours';
     let L = null;
     try { L = SB.fromTemplate(T, D, K, { W: S.w, H: S.h, ring: STREET_RING, bt: G.block_tiles, tile_px: G.tile_px, tile_metres: G.tile_metres, def: pieceDef,
-      seed: cx !== undefined ? (cx * 7919 + cy * 104729 + 1) >>> 0 : SEED, surround: function (bx, by) { return ringName(T, bx, by); }, libOf: libOf,
+      seed: cx !== undefined ? (cx * 7919 + cy * 104729 + 1) >>> 0 : SEED, surround: function (bx, by) { const n = ringName(T, bx, by), W = opts.wildGround && opts.wildGround.instead, p = String(n).split('|'); return W && W[p[0]] && DB.ground.blocks[W[p[0]]] ? W[p[0]] + (p[1] ? '|' + p[1] : '') : n; }, libOf: libOf,   /* __THE_WILD_FIGHTS_ON_WILD_GROUND__: the laid ring pours no concrete out there either */
       solidAt: function (x, y) { return solid[y][x]; }, storeyShare: mix || ST.share, storeyPics: DB.streetStoreys ? DB.streetStoreys.houses : null,
       roads: opts.roads === false ? null : RN, joins: opts.joins === false ? null : DB.streetJoins || null }); }
     catch (e) { S.housesErr = String(e && e.message || e); return false; }
@@ -2932,7 +2977,17 @@ const FIGHT = (function () {
     return dealt(opts, { grid: grid, fam: fam, leads: leads });
   }
   /* the dealt grid made a board: its shape, its tiles, its cover and lamps, the name on the bar */
+  /* __THE_WILD_FIGHTS_ON_WILD_GROUND__ (WILD ONE 12/13, VAMILY rule 637(a)): a fight past the valley's edge (opts.wildGround, the map's door)
+     stands the natural wash where the valley's deal put the city's concrete flood channel (records/target/bb/wild_ground.json
+     in_the_wild_instead, handed with the ground: seen on the page, Red Rock's canyon dealt THE CULVERT's concrete box); a mirrored block
+     stays mirrored; a swap to a block the library lacks is left as it was */
+  function wildBlocks(opts, grid) {
+    const W = opts && opts.wildGround && opts.wildGround.instead; if (!W || !Array.isArray(grid)) return grid;
+    const lib = blockLibrary();
+    return grid.map(function (row) { return row.map(function (n) { const p = String(n).split('|'), to = W[p[0]]; return to && lib[to] ? to + (p[1] ? '|' + p[1] : '') : n; }); });
+  }
   function dealt(opts, d) {
+    if (opts && opts.wildGround && d && d.grid) d.grid = wildBlocks(opts, d.grid);   /* __THE_WILD_FIGHTS_ON_WILD_GROUND__ */
     const G = DB.ground, bt = G.block_tiles, tm = G.tile_metres, mix = R('ours.board_mix'), grid = d.grid, fam = d.fam, leads = d.leads;
     const cols = S.w / bt, rows = S.h / bt;
     const shaped = shapeBoard(grid, fam, leads.length ? [0, rows - 1] : null);
@@ -3546,6 +3601,7 @@ const FIGHT = (function () {
     { const T = toldOf(opts.party), dealt = grave ? R('ours.graveyard').faction : (S.roadFaction || (opts.party && !Array.isArray(opts.party) && opts.party.faction) || null);
       S.told = { told: T.told, kind: T.kind, exact: T.exact, missing: T.missing, faction: dealt, kinds: band.map(memberKind), fits: T.kind ? bandFits(T.kind, band) && (!T.exact || !dealt || dealt === T.exact || Array.isArray(opts.party.band)) : null }; }
     const champAt = champRoll(band, opts);   /* rule 493(c): off the band itself, before a man of it is made */
+    const beastCh = beastChampsOf(band, opts);   /* __THE_BEAST_GROWS_WITH_YOU__ (rule 637(c)): the strongest of a beast band its kind's champion */
     LOOKS_TAKEN = new Set(crewUnits.concat(staffUnits).map(function (u) { return u.look; }));   /* NO TWO PEOPLE ALIKE: his men's faces are taken too (__THE_STAFF_FIGHT_TOO__: and his camp's) */
     const bandUnits = band.map(enemyUnit);
     /* __THE_BOSS_IS_A_MAN__ (BOSSES 11/2, rule 302; Paolo: 'unique locations and bosses with themes'): the map's hand-over names the
@@ -3573,7 +3629,7 @@ const FIGHT = (function () {
        His numbers are his champion row's own; nothing new is rolled but his name. */
     S.champions = [];
     try { const CHN = DB.newEnemies && DB.newEnemies.champions, CH = CHN && CHN.kinds;
-      if (CH) bandUnits.forEach(function (u, i) { const c = CH[u.kind] || (i === champAt ? (CHN.by_faction || {})[champFaction(opts)] : null); if (!c || u.boss || !c.names || !c.names.length) return;
+      if (CH) bandUnits.forEach(function (u, i) { const c = CH[u.kind] || (i === champAt ? (CHN.by_faction || {})[champFaction(opts)] : null) || (beastCh.has(i) ? beastChampRow(u) : null); if (!c || u.boss || !c.names || !c.names.length) return;   /* __THE_BEAST_GROWS_WITH_YOU__ */
         const used = S.champions.map(function (x) { return x.name; }), left = c.names.map(function (n) { return String(n).toUpperCase(); }).filter(function (n) { return used.indexOf(n) < 0; }), pick = left.length ? left : c.names.map(function (n) { return String(n).toUpperCase(); });   /* two in one band never share a name */
         const die = dieOf(seedOf('champion:' + band.join(',') + ':' + i));   /* rule 493(c): his name off the band, so no die of the fight moves */
         u.champion = true; u.name = pick[Math.floor(die() * pick.length)]; u.champTitle = c.title || null; u.champFac = champFaction(opts);   /* ARMORY 6: whose champion he is (his family's page, champPiece) */
@@ -3581,7 +3637,8 @@ const FIGHT = (function () {
         /* HIS OWN CLOTHES (CHARACTER 4 11/28, rule 493(c) 'a look'): a rolled man of any kind wears his faction's champion men (champions.by_faction[f].look_pool,
            a pool in ours.people_looks.band), as a boss wears his look; a swapped kind already wears them (look_pools) */
         const lp = c.look_pool && R('ours.people_looks').band[c.look_pool]; if (lp && lp.length && lp.indexOf(u.look) < 0) u.look = freeLook(lp, i, u.weapon, false);
-        S.champions.push({ id: u.id, kind: u.kind, name: u.name, title: u.champTitle, rolled: !CH[u.kind] || i === champAt, prize: u.prize }); });
+        if (beastCh.has(i)) u.beastChamp = true;   /* __THE_BEAST_GROWS_WITH_YOU__: drawn bigger (bodyK) */
+        S.champions.push({ id: u.id, kind: u.kind, name: u.name, title: u.champTitle, rolled: !CH[u.kind] || i === champAt || beastCh.has(i), prize: u.prize, beast: beastCh.has(i) }); });
     } catch (e) { S.champErr = String(e && e.message || e); }
     /* A CHAMPION READS (FIGHT SCREEN 4 11/27, rule 493(c)): each champion read once, here, against his own men on this board, by the one
        module that says it (engine/bohemia_champion.js); the card, his sheet, the bell and the spoils read u.champRead, never a second copy */
@@ -9500,6 +9557,8 @@ function surround() {
       if (k === 'shore') n = flipOf(src, (rx.f ? 'h' : '') + (ry.f ? 'v' : ''));
       else { const same = names.filter(function (m) { return m.split('.')[0] === k && m !== blockBase(src) && m !== B.lm; }); n = same.length ? same[Math.floor(h * same.length)] : (blockBase(src) === B.lm ? names.filter(function (m) { return m.split('.')[0] === k && m !== B.lm; })[0] || blockBase(src) : blockBase(src)); }   /* a place's landmark stands once, between the lines (COMBAT MAPS 3) */
     }
+    const WI = window.FIGHT_OPTS && FIGHT_OPTS.wildGround && FIGHT_OPTS.wildGround.instead, b0 = WI ? blockBase(n) : null;   /* __THE_WILD_FIGHTS_ON_WILD_GROUND__ (WILD ONE, rule 637(a)): the ring round a wild board pours no concrete either */
+    if (WI && WI[b0] && G.blocks[WI[b0]]) n = String(n).replace(b0, WI[b0]);
     out.push({ bx: bx, by: by, n: n });
   }
   UI.ring = out; UI.ringKey = key; return out;
@@ -12724,7 +12783,9 @@ function rigBeast(v) { if (!v.beast) return null; const m = DB.ours.beast_rig_lo
    little over twice a man at four metres), the herd's sizes to each other untouched. Men are never scaled (rule 21) */
 function bodyK(v) { if (!v || !v.beast) return 1; const n = DB.newEnemies && DB.newEnemies.numbers && DB.newEnemies.numbers.beast_draw; if (!n || !n.value || !(n.value.scale > 0)) return 1;
   const key = v.look_key || (DB.ours.beast_rig_looks ? DB.ours.beast_rig_looks.value[v.kind] : null), by = n.value.by_look || {};   /* 11/18: the animals whose picture stood off its height on its own number */
-  return by[key] > 0 ? by[key] : n.value.scale; }
+  const cx = v.beastChamp && n2() ? n2() : 1;   /* __THE_BEAST_GROWS_WITH_YOU__ (rule 637(c)): the champion of its kind stands bigger than the rest */
+  return (by[key] > 0 ? by[key] : n.value.scale) * cx;
+  function n2() { const w = DB.newEnemies.numbers.wild_scale; return w && w.value && +w.value.draw_x > 0 ? +w.value.draw_x : 0; } }
 function lookOf(v) { return rigBeast(v) || DB.rig.looks[v.look] || DB.rig.looks[R('ours.people_looks').crew[0]] || DB.rig.looks[Object.keys(DB.rig.looks).filter(function (k) { return DB.rig.looks[k].kind !== 'beast'; })[0]]; }
 function clipCol(name, k, L) { const c = (L && L.clips || DB.rig.clips)[name]; return c[Math.max(0, Math.min(c.length - 1, k))]; }
 /* the sheet a man is drawn from: his look's, in the night's colour where no lamp reaches him (cached per sheet) */

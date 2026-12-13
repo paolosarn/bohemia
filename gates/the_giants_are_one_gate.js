@@ -62,7 +62,11 @@ function ok(name, cond, said) { if (cond) pass++; else fail++; console.log((cond
     lionTop = Math.max(lionTop, band({ faction: 'lions', count: 13, days: 100, difficulty: 1, over: 2.5 }, s).length);
     const b = band({ faction: 'bulls', count: 13, days: 100, difficulty: 1, over: 2.5 }, s).length; bullTop = Math.max(bullTop, b); bullMin = Math.min(bullMin, b);
   }
-  ok('A2 the band', bearTop === 1 && lionTop <= 2 && bullMin > 2 && bullTop <= 13, 'asked 13 at over 2.5, day 100: bears ' + bearTop + ', mountain lions at most ' + lionTop + ', bulls ' + bullMin + ' to ' + bullTop);
+  /* RE-AIMED 12/13 by WILD ONE (VAMILY rule 637(c), Paolo 12/13: 'have it like the strongest lion... or 2 of them or 3 of them'): the giants
+     stay one (rule 389 stands), and a mountain lion's pack grows to its pack_grown (bohemia_enemies.json numbers.wild_scale, three) against a
+     company that strong, never past it */
+  const lionGrown = ((DB.newEnemies.numbers.wild_scale || {}).value || {}).pack_grown || {}, lionCap = lionGrown.lions != null ? +lionGrown.lions : 2;
+  ok('A2 the band', bearTop === 1 && lionTop <= lionCap && bullMin > 2 && bullTop <= 13, 'asked 13 at over 2.5, day 100: bears ' + bearTop + ', mountain lions at most ' + lionTop + ' (their grown pack ' + lionCap + '), bulls ' + bullMin + ' to ' + bullTop);
   /* A3 */
   const ds = DB.boardKinds.districts.filter(d => /hill|desert/.test(d.ground)).slice(0, 3).map(d => d.district);
   const beastF = f => !!(DB.newEnemies.factions[f] && DB.newEnemies.factions[f].beast), capped = f => !!(DB.newEnemies.factions[f] && DB.newEnemies.factions[f].pack_max) || f === 'bears' || f === 'lions';

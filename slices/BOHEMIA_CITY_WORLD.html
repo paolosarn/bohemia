@@ -1362,6 +1362,7 @@ body.onmap #qline{display:none !important}   /* RULE 61b (Paolo 10/1: 'the quest
 <script src="../engine/bohemia_band_stands.js"></script>
 <script src="../engine/bohemia_told.js"></script>  <!-- BESTIARY 6 12/1 (rule 502(b), 495(b)): the one line his company reads, which band comes for him and which scatters -->
 <script src="../engine/bohemia_job_pay.js"></script>
+<script src="../engine/bohemia_wild_ground.js"></script>  <!-- WILD ONE 12/13 (rule 637(a)): the ground a fight past the valley's edge is cut from (records/target/bb/wild_ground.json) -->
 <script src="../engine/bohemia_locations.js"></script>  <!-- WORLD THIRTY B (rule 559): the line (only a faction town, his own place or his camp opens the settlement screen) and what a place's one thing pays -->  <!-- ECONOMY FIVE 11/28 (rule 495(b)): the one pay sum, loaded before any page code can ask for a pay (the map's loopJobPay calls it from the first board) -->
 <script src="../engine/bohemia_place_book.js"></script>  <!-- __A_PLACE_EARNS_OR_GOES_DARK__ ECONOMY FOUR (rule 485(b)): what a place takes in, feeds its men, and whether its wires stay lit (records/target/bb/place_book.json) -->
 <script src="../engine/bohemia_district_look.js"></script>
@@ -23519,10 +23520,29 @@ function fogRadius(){
   /* __THE_WILD_IS_FULL_OF_BANDS__ (WORLD THIRTY-ONE, rule 604(e)): on open ground the one circle is the tuning table's (party_math.json
      wild.sight.open: the circle reaching the glass's two sides at the opening zoom, Battle Brothers' circle filling its view); in the
      streets the city's 6 stands. It is the circle the fog lifts and the circle a party is seen in (mapSees) */
-  try { if (WILD_SIGHT.on) { var __ws = partyV('wild'), __wo = __ws && __ws.sight && +__ws.sight.open; if (__wo > 0 && (!inCity || sightAtOpen(city.x, city.y))) r = __wo; } } catch (_e) {}
-  try { if (isNight()) r = Math.max(2, Math.round(r * 0.5)); } catch (_e) {}   /* the night halves what you see (BOSSES SEVEN 12/12, rule 568(b): no boss fire of yours lifts it on the map) */
+  var __nk = 0.5;
+  try { if (WILD_SIGHT.on) { var __ws = partyV('wild'), __wo = __ws && __ws.sight && +__ws.sight.open; if (__ws && __ws.sight && +__ws.sight.night > 0) __nk = +__ws.sight.night; if (__wo > 0 && (!inCity || sightAtOpen(city.x, city.y))) r = Math.round(__wo * wildSightGround(__ws.sight)); } } catch (_e) {}
+  try { if (isNight()) r = Math.max(2, Math.round(r * __nk)); } catch (_e) {}   /* the night halves what you see (BOSSES SEVEN 12/12, rule 568(b): no boss fire of yours lifts it on the map); WILD ONE: the table's night */
   try { var dk = (window.BohemiaBosses && BohemiaBosses.dark) ? BohemiaBosses.dark(city.x, city.y) : 0; if (dk > 0) r = Math.min(r, dk); } catch (_e) {}   /* __THE_BURNS_DARK__ (BOSSES 11/10, rule 443(a)): at night on THE BURN's side, while he stands, no fire but his: the crew sees one block (slices/bohemia_bosses.js (11)) */
   return r;
+}
+/* __THE_WILD_SEES_FARTHER__ (WILD ONE 12/13/26, VAMILY rule 637(b); Paolo 12/13: 'when you're outside the city, your default visibility
+   probably should go up because there's less buildings in the way. And maybe when you're inside the city, the visibility is shrunken just
+   a little bit because there are buildings in the way'). A FIGHT HAS NO SIGHT (rule 588(b), Paolo 12/7: 'you can see everything at all
+   times... you just can see them'): every man on the board is seen by both sides, so how far the company sees is the map's circle, and the
+   fight's open wild is open by its ground (a wild board stands no houses between his men and theirs). MEASURED BEFORE
+   (records/BOHEMIA_WILD_ONE_THE_WILD_FIGHTS_ON_WILD_GROUND_12_13_26.md s4): the circle was 15 blocks on open ground by day and the same on
+   a peak, 6 in the streets and 4 down the street. NOW (party_math.json wild.sight, TUNING's table): 20 on open ground, Battle Brothers' own
+   terrain table where he stands (bb_all/0853_Global Map.txt: hills x1.25, mountains x2), the night's cut on top; the streets as they were.
+   The ground he stands on: the region's code (2 rough: the hills and washes; 4 a peak), the valley's own hills and mountains */
+function wildSightGround(S){
+  if (!S) return 1;
+  var x = city.x | 0, y = city.y | 0, N = om.n, k = 1;
+  try {
+    if (x >= 0 && y >= 0 && x < N && y < N) { var t = om.at(x, y), d = t && (t.passWas || t.district); if (d === 'mountain') k = +S.mountain || 1; else if (d === 'springs' || d === 'gypsum' || d === 'quarry') k = +S.hills || 1; }
+    else if (window.BOH_REGION && BOH_REGION.ready) { var c = BOH_REGION.passAt(x, y); if (c === 4) k = +S.mountain || 1; else if (c === 2) k = +S.hills || 1; }
+  } catch (_e) { k = 1; }
+  return k > 0 ? k : 1;
 }
 /* STAFF 4 11/30 (VAMILY rule 499(h), Battle Brothers' Lookout: 'Discovered 10 locations on your own'): a town of the valley or a named
    place of the region whose ground was still under the fog when his own walk lifted it is a place he found himself, counted once by
@@ -48458,8 +48478,35 @@ var FIGHT_AT_PLACE = false;
    owned by the door (WORLD THIRTEEN's three stamps, moved here whole by CAMP FOUR 11/27 under rule 495(b) so nothing copies them):
    cityHandOver calls it for every fight, and the camp's board ask (campBoardAsk) calls it so the camp stands on the board a fight
    on that cell is dealt. Each stamp only where the hand-over has none. */
+/* ==== __THE_WILD_FIGHTS_ON_WILD_GROUND__ (WILD ONE 12/13/26, VAMILY rule 637(a); Paolo 12/13: 'I'm battling and the map tile underneath
+   us is like a bunch of like suburb houses, bro... I thought you had maps that were for the outside of Bohemia'). MEASURED BEFORE
+   (records/BOHEMIA_WILD_ONE_THE_WILD_FIGHTS_ON_WILD_GROUND_12_13_26.md s1): this door read the ground off om.at, which has no cell past
+   the valley's edge, so 13 fights of 13 out in the region (the roads by Boulder City and the dam, Red Rock's lion, the lodge's bear,
+   a hog band on the open desert) went to the fight with no district and were dealt the city's own blocks. NOW a cell past the edge
+   (and a road out over the rim, cut through a mountain or the desert) names its wild district here (engine/bohemia_wild_ground.js,
+   records/target/bb/wild_ground.json: the region's own land, a place's own ground near it), before anything reads the district:
+   the band's roll (who walks on that ground), the ground stamp below, the shell's kind. The wild has no drains, garages or casinos
+   under it (msg.wildGround: the shell hands the fight inside:false). A boss, a place's own board, the pit and a room keep their own.
+   window.__WILD_GROUND_OFF is the gate's plant (the before), never the game's. ==== */
+function wildGroundStamp(msg){
+  if(!msg || window.__WILD_GROUND_OFF || msg.boss || msg.template || msg.arena || msg.room || !window.BohemiaWildGround || !BohemiaWildGround.ready()) return null;
+  if(msg.wildGround && msg.wildGround.district) return msg.wildGround;
+  var a=(msg.at&&msg.at.length===2)?msg.at:(msg.at&&msg.at.gx!=null?[msg.at.gx,msg.at.gy]:(msg.at&&msg.at.x!=null?[msg.at.x,msg.at.y]:[city.x,city.y]));
+  var R=window.BOH_REGION, N=om.n, w=null;
+  try{ w=BohemiaWildGround.at(a[0]|0, a[1]|0, { n:N, tile:function(x,y){ return (x>=0&&y>=0&&x<N&&y<N)?om.at(x,y):null; },
+    pass:(R&&R.ready&&typeof R.passAt==='function')?R.passAt:null, places:(R&&R.places)||[] }); }catch(_e){ w=null; }
+  if(!w) return null;
+  var _ins=null; try{ var _wd=BohemiaWildGround.data(), _wi=_wd&&_wd.in_the_wild_instead; if(_wi){ _ins={}; Object.keys(_wi).forEach(function(k){ if(k.charAt(0)!=='_') _ins[k]=_wi[k]; }); } }catch(_e){ _ins=null; }
+  msg.wildGround={ district:w.district, from:w.from, place:w.place||null, street:w.street||null, cell:[a[0]|0,a[1]|0], instead:_ins };   /* instead: the blocks nobody poured out there, and what stands in their place */
+  msg.district=w.district;
+  if(msg.ground && msg.ground.district!==w.district) delete msg.ground;   /* a ground stamped off a block beside it is not this cell's */
+  window.__WILD_GROUND_LAST={ why:msg.why||null, cell:msg.wildGround.cell, district:w.district, from:w.from, place:w.place||null, at:Date.now() };
+  return msg.wildGround;
+}
+/* ==== /__THE_WILD_FIGHTS_ON_WILD_GROUND__ ==== */
 function doorStampsTheCell(msg){
   if(!msg) return msg;
+  try{ wildGroundStamp(msg); }catch(_e){}   /* __THE_WILD_FIGHTS_ON_WILD_GROUND__: the cell past the edge names its wild ground first */
   /* __THE_CUT__ (WORLD THIRTEEN 11/11, rules 429(a)(c), 430; ask line 504): a fight that starts on a cell of one of the 15 places
      (vbTemplateAt: the place boards the generator stood on this valley) carries that place with it: its board, the cell's own
      tiles of it under the spot it starts (the shell's nfOpts hands it to the fight as o.template; a boss's own board first). */
@@ -48469,18 +48516,19 @@ function doorStampsTheCell(msg){
      to COMBAT THREE with their ground and zone so it can cut a board there'): a fight that starts on a cell no place stands on carries
      what the map knows of it: its kind, its zone (the land-use file's), its ground and the board kind and block families the one table
      names (BohemiaFightKinds.piece), and its street (the generator's street byte: which way, which ends run on, the mouths). */
-  try{ if(!msg.template && !msg.ground && window.BohemiaFightKinds){ var _ga=(msg.at&&msg.at.length===2)?msg.at:(msg.at&&msg.at.gx!=null?[msg.at.gx,msg.at.gy]:[city.x,city.y]), _gx=_ga[0]|0, _gy=_ga[1]|0, _gt=om.at(_gx,_gy), _gd=_gt?_gt.district:null;
-    var _gr=_gd?BohemiaFightKinds.answer(_gd):null, _gp=_gd?BohemiaFightKinds.piece(_gd):null, _gl=null; try{ var _LV=vbLanesValley(); if(_LV) _gl=_LV[_gy*om.n+_gx]|0; }catch(_e2){}
+  try{ if(!msg.template && !msg.ground && window.BohemiaFightKinds){ var _ga=(msg.at&&msg.at.length===2)?msg.at:(msg.at&&msg.at.gx!=null?[msg.at.gx,msg.at.gy]:[city.x,city.y]), _gx=_ga[0]|0, _gy=_ga[1]|0, _gin=_gx>=0&&_gy>=0&&_gx<om.n&&_gy<om.n, _gt=_gin?om.at(_gx,_gy):null, _gd=(msg.wildGround&&msg.wildGround.district)||(_gt?_gt.district:null);   /* __THE_WILD_FIGHTS_ON_WILD_GROUND__ */
+    var _gr=_gd?BohemiaFightKinds.answer(_gd):null, _gp=_gd?BohemiaFightKinds.piece(_gd):null, _gl=null; try{ var _LV=_gin&&!msg.wildGround?vbLanesValley():null; if(_LV) _gl=_LV[_gy*om.n+_gx]|0; }catch(_e2){}
     if(_gr) msg.ground={ cell:[_gx,_gy], district:_gd, zone:_gr.zone||null, cls:_gr.class||null, building:_gr.building||null,
       ground:_gp&&_gp.deal?_gp.deal.ground:null, kind:_gp&&_gp.deal?_gp.deal.kind:null, families:_gp&&_gp.deal?_gp.deal.families.slice():[],
-      street:_gl?{ way:(_gl&3)===1?'ew':(_gl&3)===2?'ns':null, ends:(_gl&12)>>2, mouths:(_gl&240)>>4 }:null }; } }catch(_e){}
+      street:_gl?{ way:(_gl&3)===1?'ew':(_gl&3)===2?'ns':null, ends:(_gl&12)>>2, mouths:(_gl&240)>>4 }:(msg.wildGround&&msg.wildGround.street)?JSON.parse(JSON.stringify(msg.wildGround.street)):null }; } }catch(_e){}
   /* __EVERY_ZONE_ITS_GROUND__ (WORLD THIRTEEN 11/17, rule 453(2)): the ground's zone place, the land beside a road, its way, the track,
      the four sides (vbZoneGround, above) */
-  try{ if(msg.ground && msg.ground.cell && window.BohemiaFightKinds){ var _TRk=null; try{ _TRk=vbTracksValley(); }catch(_e3){}
+  try{ if(msg.ground && msg.ground.cell && window.BohemiaFightKinds){ var _TRk=null; try{ if(!msg.wildGround) _TRk=vbTracksValley(); }catch(_e3){}   /* __THE_WILD_FIGHTS_ON_WILD_GROUND__: a region cell reads no valley track */
     vbZoneGround(om, msg.ground, BohemiaFightKinds, _TRk); } }catch(_e){}
   return msg;
 }
 function cityHandOver(msg, skin){
+  try{ if(msg && msg.type === 'BOHEMIA_CITY_ENCOUNTER') wildGroundStamp(msg); }catch(_e){}   /* __THE_WILD_FIGHTS_ON_WILD_GROUND__ (WILD ONE, rule 637(a)): before the roll reads the district */
   try{ if(msg && msg.type === 'BOHEMIA_CITY_ENCOUNTER'){ FIGHT_STAMP = String(msg.why || 'fight') + '@' + Date.now(); FIGHT_AT_PLACE = !!msg.place; } }catch(_e){}   /* __RENOWN_AT_BATTLE_BROTHERS_PACE__ */
   /* BESTIARY 6 12/1 (VAMILY rule 502(b): 'every way into a fight sizes the enemy to his company's power', engine/bohemia_band_stands.js): ONE
      DOOR, ONE MATH. An encounter handed with only a head count and no party (the street's crews, a crew that bumps him) reached the fight

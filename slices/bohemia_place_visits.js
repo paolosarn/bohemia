@@ -496,6 +496,11 @@
     var w = [0, 0]; try { w = [city.x | 0, city.y | 0]; w = roadWhere(); } catch (e) {}
     var party = null; try { party = partyMath('job', { skulls: f.skulls || 1 }); } catch (e) { party = { count: 3, days: 1, difficulty: 1 }; }
     var n = f.n === 'party' ? party.count : ((f.n | 0) || party.count);
+    /* __THE_BEAST_GROWS_WITH_YOU__ (WILD ONE 12/13, VAMILY rule 637(c), Paolo 12/13: 'I'm still going around killing one cheap ass lion'):
+       a place's one animal (Red Rock's lion, the lodge's bear) was ONE whatever his company, though the pay below was the math's count;
+       a beast is asked at the math's count and the fight's band maker stands as many as that animal's kind does (a lion two or three,
+       a giant one) and makes the strongest its kind's champion when the company outweighs them */
+    if (beastFoe(f.foe || 'brigands') && (party.count | 0) > n) n = party.count | 0;
     party.count = Math.max(1, n | 0); try { party.word = partyWord(party.count); } catch (e) {}
     party.faction = f.foe || 'brigands';
     var beast = beastFoe(party.faction), roster = [];

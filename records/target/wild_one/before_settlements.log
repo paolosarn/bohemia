@@ -1,0 +1,9 @@
+company strength {"strength":150,"levels":132,"kit":18,"men":6,"counted":6,"armourRead":true} day 45
+1 RED ROCK lion | chip {"price":135,"danger":2,"tag":"A FIGHT · 135 BAT · +12 FOLLOWERS · REMNANTS LIKE YOU"} | board ruin + strip fam city zone  | kind ruin district  | v 1 : LION hp110 ms70 md15 arm20
+2 SANDY VALLEY trouble | chip {"price":191,"danger":2,"tag":"A FIGHT · 191 BAT · + HER HUSBAND'S RIFLE · +12 FOLLOWERS · ANARCHISTS LIKE YOU"} | board strip + ruin + lots fam city zone  | kind ruin district  | v 1 : LION hp110 ms70 md15 arm20
+3 MT CHARLESTON LODGE trouble | chip {"price":251,"danger":3,"tag":"A FIGHT · 251 BAT · + THE LODGE'S THERMAL RIFLE · +12 FOLLOWERS · REMNANTS LIKE YOU"} | board ruin + lots fam city zone  | kind ruin district  | v 1 : BEAR hp450 ms70 md10 arm0
+4 GYPSUM CAVE sloth | chip {"price":159,"danger":2,"tag":"A FIGHT · 159 BAT"} | board ruin + suburb + lots + culdesac fam city zone  | kind ruin district  | v 1 : SLOTH hp500 ms60 md5 arm0
+5 APEX LANDFILL hogs | chip {"price":105,"danger":1,"tag":"A FIGHT · 105 BAT"} | board suburb + lots + ruin + culdesac fam city zone  | kind ruin district  | v 4 : HOG hp100 ms60 md10 arm60, HOG hp100 ms60 md10 arm60, HOG hp100 ms60 md10 arm60, HOG hp100 ms60 md10 arm60
+6 GOODSPRINGS trouble | chip {"price":119,"danger":1,"tag":"A FIGHT · 119 BAT · +12 FOLLOWERS · ANARCHISTS LIKE YOU"} | board works + ruin + suburb fam city zone  | kind ruin district  | v 5 : COYOTE hp50 ms55 md15 arm0, COYOTE hp50 ms55 md15 arm0, COYOTE hp50 ms55 md15 arm0, COYOTE hp50 ms55 md15 arm0, COYOTE hp50 ms55 md15 arm0
+7 CORN CREEK trouble | chip {"price":177,"danger":2,"tag":"A FIGHT · 177 BAT · +12 FOLLOWERS · CARTEL LIKES YOU"} | board ruin + strip + lots fam city zone  | kind ruin district  | v 5 : BISON hp520 ms65 md5 arm0, BISON hp520 ms65 md5 arm0, BISON hp520 ms65 md5 arm0, BISON hp520 ms65 md5 arm0, BISON hp520 ms65 md5 arm0
+errors 0 

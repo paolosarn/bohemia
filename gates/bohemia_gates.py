@@ -11406,6 +11406,28 @@ GATES = [
      "ALPHA, a phone both ways: a town's lot (one tap opens its sheet, never the game), the shell's one beat and the playing song's notes, a "
      "spot on the beat dead centre, the town resting under the game, the find paid and said by YOU. Sixteen planted fails. green at "
      "registration, 42/0; the bench legs about 2 min, each real page 2 to 4 more (--no-real skips them)", True),
+    ('THE WILD FIGHTS ON WILD GROUND', ['node', 'gates/the_wild_fights_on_wild_ground_gate.js'],
+     "WILD ONE gate, 12/13, VAMILY rule 637(a), ask row 1122 (PAOLO 12/13: 'I'm battling and the map tile underneath us is like a bunch "
+     "of like suburb houses, bro... I thought you had maps that were for the outside of Bohemia'). Measured before: 13 fights of 13 past "
+     "the valley's edge dealt the city's blocks (the door read the cell off the valley's grid, which has no cell out there). W1 the data "
+     "(records/target/bb/wild_ground.json): every region code and every place it names maps to a wild district WORLD's list knows; W2 the "
+     "engine (engine/bohemia_wild_ground.js): a valley cell is the valley's, a road over the rim its cut ground, a place's own ground near "
+     "it, the open land past it; W3 the live fight deals every district it can name on 16 cells each, handed as the door hands it: no "
+     "block of the city or its suburbs; W3p planted: the same cells with no district deal the city (the leg bites); W4 the door names the "
+     "ground first (before the band's roll), the ground stamp reads it and no valley lane off a region cell, the alpha and the demo hand "
+     "the fight no inside. --page adds W5: the demo on a phone, road fights by four region places and Red Rock's and the lodge's own "
+     "fights, every board wild. About 40 s (the page about 4 min more)", True),
+    ('A STRONG COMPANY NEVER MEETS A LONE WEAK BEAST', ['node', 'gates/a_strong_company_never_meets_a_lone_weak_beast_gate.js'],
+     "WILD ONE gate, 12/13, VAMILY rule 637(c), ask row 1124 (PAOLO 12/13: 'I'm still going around killing one cheap ass lion... have it "
+     "like the strongest lion fucking humanly possible or something, or 2 of them or 3 of them... you're not scaling the fights to have it "
+     "be worth it for real'). Measured before: Red Rock and Sandy Valley sent one plain mountain lion, the lodge one plain bear, against six "
+     "men of level 7 the math sent eight for. C1 the data (bohemia_enemies.json numbers.wild_scale, sourced; its giants the map's own list; "
+     "the lion's grown pack three; every beast faction a champion's names); C2 the live fight, every beast faction against six of level 7 "
+     "and the endgame: no band is one plain animal, never under one a three men with no champion; C2r Red Rock's lions two or three with "
+     "the champion; C3 a young company still meets one plain lion and the first week no champion; C4 the champion beast (BB's numbers, its "
+     "own name and title, drawn bigger, no named piece on an animal, its prize); C5 the spoils pay its prize when it is dead, a place's "
+     "fight pays more for the strong company; C6 the doors carry what the math sent; C7 planted: wild_scale off, a plain lone bear and the "
+     "place's one lion again (the leg bites). About 40 s", True),
     ('THE SCAVENGE GAME IS PART OF THE GAME', ['node', 'gates/scavenge_one_part_of_the_game_gate.js'],
      "SCAVENGE ONE gate, 12/13, VAMILY rule 634(e) and the finds half of 634(c), his screen law 16 ONE GAME, ONE PHONE (PAOLO 12/13, a "
      "screenshot: 'it doesn't have the phone in the correct place. It looks like it's a different part of the game. When the phone's on the "

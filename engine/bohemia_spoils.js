@@ -138,6 +138,14 @@
       if (b.prize && b.prize.batteries > 0) { out.counts.batteries += b.prize.batteries | 0; out.prizeBatteries = (out.prizeBatteries | 0) + (b.prize.batteries | 0); }
       out.champions = (out.champions || []).concat([b.name]);
     });
+    /* __THE_BEAST_GROWS_WITH_YOU__ (WILD ONE 12/13, VAMILY rule 637(c): 'have it like the strongest lion... worth it for real'): a beast carries
+       no kit, so it is never in the list above, but the champion of its kind (the fight's beastChamp) carries its prize like any champion:
+       its batteries, paid when it is dead. After every other die, so nothing else moves */
+    spoils.bodies.forEach(function (b) {
+      if (!b || !b.beast || !b.champion || (D.drop.only_the_dead && !b.dead)) return;
+      if (b.prize && b.prize.batteries > 0) { out.counts.batteries += b.prize.batteries | 0; out.prizeBatteries = (out.prizeBatteries | 0) + (b.prize.batteries | 0); }
+      out.champions = (out.champions || []).concat([b.name]);
+    });
     out.wreckTape = out.counts.tape - (out.kitTape | 0) - out.winTape;
     /* __LOOT_NAMED_FOR_WHO_WORE_IT__ (SMALL TWO 12/12, VAMILY rule 619(h)): each piece keeps who it came off (his kind, a champion, a
        boss), read after every die so no roll moves; the spoils screen names it 'a lineman's boots' (engine/bohemia_small_things.js) */

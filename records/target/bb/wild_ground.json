@@ -1,0 +1,54 @@
+{
+  "_about": "WILD ONE 12/13/26 (VAMILY rule 637(a), Paolo 12/13: 'I'm battling and the map tile underneath us is like a bunch of like suburb houses... I thought you had maps that were for the outside of Bohemia'). THE GROUND A FIGHT PAST THE VALLEY'S EDGE IS CUT FROM. MEASURED BEFORE (records/BOHEMIA_WILD_ONE_THE_WILD_FIGHTS_ON_WILD_GROUND_12_13_26.md s1): the map's one door (cityHandOver) read the cell's district off the valley's grid (om.at), which has no cell past the valley's edge, so every fight out in the region (the roads to Boulder City and the Hoover Dam, the lion at Red Rock, the bear at the Mt Charleston lodge, a hog band on the open desert) went to the fight with no district and no ground, the shell named it 'ruin' and the fight dealt the city's own family: strip, lots, ruin, suburb houses. NOW the region's own land names the ground (by_pass, the region grid's pass codes, slices/bohemia_region.js: 0 open ground, 1 a road, 2 rough hills or a wash, 3 the lake or what cannot be crossed, 4 a peak), a place out there names its own (places, the nearest within near_place blocks), and the valley's roads out over the rim fight on the ground the road was cut through (the cell's passWas), each as one of the valley's own wild districts, so the fight deals that district's own wild board (records/target/BOHEMIA_BOARD_KINDS.json, ours.json place_boards: desert, pass, red rock, the marina, the lake shore, the wash, the landfill). A modder edits this file; engine/bohemia_wild_ground.js reads it; gates/the_wild_fights_on_wild_ground_gate.js holds it.",
+  "draft": true,
+  "lane": "WILD ONE (VAMILY rule 637(a))",
+  "record": "records/BOHEMIA_WILD_ONE_THE_WILD_FIGHTS_ON_WILD_GROUND_12_13_26.md",
+  "by_pass": {
+    "_why": "the region grid's own codes (slices/bohemia_region.js COST: 0 open ground, 1 a road, 2 rough: the hills and the washes, 3 cannot be crossed: the lake and the sheer, 4 a peak at the mountain pace) to the valley's wild district whose board stands on that ground: the open desert (and a road across it: the desert's board leans to its road blocks by the cell's street), the hills and the peaks the pass and the canyon, the lake's water the marina and the shore",
+    "0": "desert",
+    "1": "desert",
+    "2": "mountain",
+    "3": "water",
+    "4": "mountain"
+  },
+  "near_place": 5,
+  "places": {
+    "_why": "a fight within near_place blocks of a place out there is on that place's own ground, the real land under it: Red Rock, the Valley of Fire, Blue Diamond and the Spring Mountain Ranch are red sandstone (the canyon board); the Mt Charleston lodge, the Railroad Pass, Gass Peak and Gypsum Cave are in the mountains (the pass); the Hoover Dam stands over the lake's bathtub ring (the lakebed); Lake Mead's beaches and bays are the lake shore (the marina); the intake is the reservoir's mud; the Apex landfill is a landfill; Tule Springs, Corn Creek and the Muddy River's towns stand on the open desert's braided washes (the desert board's own THE WASH, never the city's concrete channel). Every other place out there is the open desert its region cell says.",
+    "RED ROCK": "springs",
+    "VALLEY OF FIRE": "springs",
+    "BLUE DIAMOND": "springs",
+    "SPRING MOUNTAIN RANCH": "springs",
+    "MT CHARLESTON LODGE": "mountain",
+    "RAILROAD PASS": "mountain",
+    "GASS PEAK": "mountain",
+    "GYPSUM CAVE": "mountain",
+    "HOOVER DAM": "dam",
+    "THE INTAKE": "reservoir",
+    "BOULDER BEACH": "water",
+    "LAKE BOHEMIA": "water",
+    "BOHEMIA BAY": "water",
+    "ECHO BAY": "water",
+    "CALLVILLE BAY": "water",
+    "APEX LANDFILL": "landfill",
+    "TULE SPRINGS": "desert",
+    "TULE SPRINGS LAB": "desert",
+    "CORN CREEK": "desert",
+    "MOAPA": "desert",
+    "GLENDALE": "desert",
+    "OVERTON": "desert"
+  },
+  "in_the_wild_instead": {
+    "_why": "the valley's wash family carries the city's flood channel: the culvert's concrete headwall (wash.2, THE CULVERT), the lined channel (wash.3, THE CHANNEL) and the bank beside it with its concrete pits (wash.4, THE BANK); out past the edge nobody poured concrete, so a fight there stands the natural desert wash in their place (wash.0, wash.1: sand, brush and the dry bed's braids). Seen on the page: Red Rock's canyon board dealt THE CULVERT's concrete box beside the slickrock",
+    "wash.2": "wash.0",
+    "wash.3": "wash.1",
+    "wash.4": "wash.0"
+  },
+  "wild_districts": {
+    "_why": "the valley's own districts whose boards are wild ground (the open desert, the hills, the canyon, the lake, the wash, the landfill): a road over the rim (a cell the region's road was cut through, its passWas) fights on the ground it was cut through when that ground is one of these",
+    "list": ["desert", "mountain", "springs", "water", "reservoir", "dam", "wash", "basin", "landfill", "gypsum", "quarry", "solar"]
+  },
+  "city_kinds": {
+    "_why": "the block families of the city and its suburbs (slices/fight_ground/fight_ground.json): no fight out past the valley's edge is dealt one of these (the gate's own list; works only on a landfill's own ground, where the dump's buildings stand)",
+    "list": ["subs", "corner", "culdesac", "suburb_stem", "lots", "strip", "casino", "main", "ruin", "yards", "blvd", "stripw", "stripe", "fremont", "trailer", "golf", "apron", "lab", "freeway", "freewayo", "works", "rail"]
+  }
+}

@@ -597,8 +597,11 @@
     18
    ],
    "sight": {
-    "open": 15,
-    "night": 0.5
+    "open": 20,
+    "night": 0.5,
+    "hills": 1.25,
+    "mountain": 2,
+    "_why": "WILD ONE 12/13 (VAMILY rule 637(b), Paolo 12/13: 'when you're outside the city, your default visibility probably should go up because there's less buildings in the way. And maybe when you're inside the city, the visibility is shrunken just a little bit'): open is the circle out on open ground, past the valley's edge and on the valley's own desert (15 to 20: up a third; the city's streets keep 6 round him and 4 down the street, nothing past a corner); Battle Brothers' own terrain table multiplies it where he stands (bb_all/0853_Global Map.txt: hills x1.25, mountains x2, every other ground x1; records/BOHEMIA_FACTIONS_HOW_FAR_A_COMPANY_SEES_ON_BATTLE_BROTHERS_MAP_10_18_26.md): the region's rough ground and the valley's hills are hills, a peak and the valley's mountains are mountains; night multiplies the whole (the map's own half, read here). TUNING's to move."
    }
   },
   "ours": true,

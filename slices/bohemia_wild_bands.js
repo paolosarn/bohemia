@@ -138,15 +138,16 @@
     var P0 = P() || {}, pm = null, n = 3;
     try { pm = partyMath('roaming', { x: b.home.x, y: b.home.y, key: 'wild:' + b.id }); n = pm.count; } catch (e) { pm = null; }
     n = Math.max(2, Math.round(n * ((P0.size && P0.size[b.kind]) || 1)));
-    try { if (b.kind === 'beasts') { var BL = WB.JK.beast_looks && WB.JK.beast_looks[b.fac]; if (BL && BL.pack_max) n = Math.min(n, BL.pack_max | 0); } } catch (e) {}
     try { var cc = crewCount(); if (loopDay() <= 1 && n > cc + 1) n = cc + 1; } catch (e) {}   /* the first day's line (every party's): the company plus one */
-    return (WB.sizes[b.id] = { n: n, pm: pm });
+    var want = n;   /* __THE_BEAST_GROWS_WITH_YOU__ (WILD ONE 12/13, rule 637(c)): what the math sends, the roll's ask; the pack is the band maker's */
+    try { if (b.kind === 'beasts') { var BL = WB.JK.beast_looks && WB.JK.beast_looks[b.fac]; if (BL && BL.pack_max) n = Math.min(n, BL.pack_max | 0); } } catch (e) {}
+    return (WB.sizes[b.id] = { n: n, pm: pm, want: want });
   }
   function rolled(b) {
     if (WB.rolls[b.id]) return WB.rolls[b.id];
     var JD = root.BohemiaJobDanger; if (!JD || !JD.ready || !JD.ready()) { try { if (JD && JD.engine) JD.engine(); } catch (e) {} return null; }
     var z = sizeOf(b), pm = z.pm || {}, r = null;
-    try { r = JD.roll({ count: z.n, faction: b.fac || 'brigands', days: pm.days || 1, difficulty: pm.difficulty | 0, over: pm.over || 1, told: b.fac || null }, { key: 'wild:' + b.id, district: districtOf(b.home) }); } catch (e) { r = null; }
+    try { r = JD.roll({ count: (b.kind === 'beasts' && z.want > z.n) ? z.want : z.n, faction: b.fac || 'brigands', days: pm.days || 1, difficulty: pm.difficulty | 0, over: pm.over || 1, told: b.fac || null }, { key: 'wild:' + b.id, district: districtOf(b.home) }); } catch (e) { r = null; }
     if (!r || !r.band || !r.band.length) return null;
     return (WB.rolls[b.id] = r);
   }
