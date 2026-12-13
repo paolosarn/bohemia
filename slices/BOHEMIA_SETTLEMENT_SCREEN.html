@@ -365,6 +365,7 @@ html body #sheet .hire .hstats span.up{color:#0f2a06;font-weight:bold}html body 
 .hire .hceil .cbar em{position:relative;display:block;text-align:center;font-style:normal;font-size:11px;line-height:16px;color:#fff3d6;text-shadow:0 1px 0 #000}
 .hire .hwhy{font-size:10px;letter-spacing:.5px;color:#e2a35a}
 #heard{min-height:20px;padding:0 12px;color:var(--dim);font-size:12px;background:var(--plate2)}
+.hire.hired{opacity:.55}.hire.hired button.act{cursor:default}   /* HUNT ONE __A_HIRE_KEEPS_HIS_PLACE__: with you, his row kept till the hall closes */
 /* THE ARRIVAL (RUN TWO 10/18, [the arrival]): the town's name on a torn tag, its tier, the elder's one line under
    his face, the town's opinion of you, its banner if it has one; two seconds over the picture, a tap skips */
 #arrive{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
@@ -2270,7 +2271,20 @@ function post(act, o){
   window.__settleLog = (window.__settleLog||[]); window.__settleLog.push(m);
   if(!S.standalone) try{ window.parent.postMessage(m,'*'); }catch(e){}
 }
-function heard(t){ document.getElementById('heard').textContent = t; }
+function heard(t){ document.getElementById('heard').textContent = t; try{ heardClear(); }catch(e){} }
+/* ==== __THE_LAST_LINE_CLEARS_THE_PHONE__ (HUNT ONE 12/12, VAMILY rule 626, ask row 1100; records/BOHEMIA_HUNT_ONE_EVERYTHING_ANNOYING_12_12_26.md
+   #7; rule 279: words never under the phone). MEASURED on the demo, upright: the town's last line ('On your map: Clear the old TV
+   station for the pirate radio, for Rook.') ran the glass's whole width and its second half sat under the phone, cut. NOW while the
+   phone stands (no sheet open: a sheet sends the phone aside) the line keeps out of its column, on the phone's side; it wraps instead.
+   Gate: gates/the_last_line_clears_the_phone_gate.js ==== */
+function heardClear(){
+  var hd = document.getElementById('heard'); if(!hd) return;
+  var ph = (S.open || S.standalone) ? null : FIT.phone, pl = 12, pr = 12;
+  if(ph && ph.width > 0){ var W = innerWidth;
+    if(ph.side === 'left') pl = Math.max(12, Math.min(W - 160, Math.round(ph.right + 8)));
+    else pr = Math.max(12, Math.min(W - 160, Math.round(W - ph.left + 8))); }
+  hd.style.paddingLeft = pl + 'px'; hd.style.paddingRight = pr + 'px'; hd.dataset.clear = ph ? (ph.side || 'right') : '';
+}
 /* THE CLINIC'S DOOR (row [the settlement's sounds], 10/5): door_open and door_shut are
    already approved, frozen bank events (bohemia_sfx.js), so this is wiring, not new
    content -- the same postMessage bridge BOHEMIA_FIGHT.html already uses, reused rather
@@ -4050,6 +4064,7 @@ function placeChrome(){
   var st = document.getElementById('run2corner'); if(!st){ st = document.createElement('style'); st.id = 'run2corner'; document.head.appendChild(st); }
   var css = ph && o.band && townLeaveUp() ? 'html body #bmcorner{bottom:' + Math.max(10, Math.round(innerHeight - ph.top + 6)) + 'px!important}' : '';
   if(st.textContent !== css) st.textContent = css;
+  try{ heardClear(); }catch(e){}   /* HUNT ONE __THE_LAST_LINE_CLEARS_THE_PHONE__ */
 }
 /* ==== __FOUR_LAYOUTS__ (the coordinator, Paolo 10/27: 'the settlement and the camp cannot be broke... create four of every settlement:
    landscape with the two phone placements and portrait with the two phone placements... it's unplayable when the settlement is fucked
@@ -6603,6 +6618,7 @@ function hireCard(r){
     if(bats() < price) return openB('hall', r.name + ' wants ' + price + '. You have ' + bats() + '.');
     P.debit(S.purse, 'electricity', price, 'hire:' + r.backgroundId, S.place.name, S.day);
     S.taken[r.id] = true;
+    if(S.open === 'hall'){ (S.hallStay || (S.hallStay = [])).push(r); S.hallThumb = { id: r.id, y: c.getBoundingClientRect().top }; }   /* HUNT ONE __A_HIRE_KEEPS_HIS_PLACE__: his row stays, under the thumb */
     var kit = hireKit(r), inHand = meleeArm(r) || gun, wears = hireWears(kit, inHand);   /* FIXES 11/9 (row 532): a front man walks in holding his melee arm */   /* __THE_BEST_RECRUIT_AT_THE_TOP__: his own kit, the rifle a gun man brings */
     if(r.rare) wears = {main:r.kitSpec.main || (gun ? gun.id : null), off:r.kitSpec.off || null, body:r.kitSpec.body || null, head:r.kitSpec.head || null};   /* __THE_RARE_MAN_AT_THE_POST__: he walks in wearing his own kit */
     var def = {name:(window.BohemiaHireLock ? BohemiaHireLock.uniqueName(r.name) : r.name.toUpperCase()), hid:'h' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), day:S.day || null, background:r.backgroundId, jobs:[], stats:ts.stats, base:r.stats, traits:tr ? [tr.id] : [], trait:tr ? {id:tr.id, name:tr.name, says:tr.says, line:manTraitLine(tr)} : null, stars:(function(o){ tal.forEach(function(x){ o[x.k] = x.n; }); return o; })({}), look:r.look, kit:kit, gear:wears};
@@ -7135,6 +7151,7 @@ var LIT_DOORS = ['board', 'hall', 'bar', 'arena'], LITKEY = 'bohemia.litdoors.v1
 function litAll(){ if(!S.litAll){ try{ S.litAll = JSON.parse(localStorage.getItem(LITKEY) || 'null'); }catch(e){} if(!S.litAll || typeof S.litAll !== 'object') S.litAll = {}; } return S.litAll; }
 function litSeen(){ var a = litAll(), id = String(S.place.id || S.place.name); return a[id] || (a[id] = {}); }
 function openB(k, line){
+  if(k !== 'hall' || S.open !== 'hall') S.hallStay = [];   /* HUNT ONE __A_HIRE_KEEPS_HIS_PLACE__: only a hall re-drawn over itself keeps who was just hired */
   if(k !== 'lot'){ try{ scavWarmGone(); }catch(e){} }   /* __THE_LOT_IS_BAKED_WHILE_HE_READS__: only the lot's sheet keeps its copy */
   try{ leadToPlace(k); }catch(e){}   /* __THE_WALK_UP__: and up to the door of the place you tapped */
   if(LIT_DOORS.indexOf(k) >= 0 && !litSeen()[k]){ litSeen()[k] = 1; try{ localStorage.setItem(LITKEY, JSON.stringify(litAll())); }catch(e){} }
@@ -7170,7 +7187,17 @@ function openB(k, line){
     body.appendChild(speak(k, line || (men.length ? besideLead() + ' Look them over. It costs nothing to look.' + (cs ? ' More come looking ' + cs + '.' : '') : RT.length ? "Nobody's at the posts today. A few people by the door want to travel with a crew, though. Go talk to them." + (cs ? ' New faces ' + cs + '.' : '') : (cs ? 'Nobody here wants work right now. New faces come ' + cs + '.' : 'Nobody here wants work right now. Come back after your next job.'))));
     /* THE POSTS (Battle Brothers' recruits, Grok's 'see the hire'): every man's card before you pay */
     /* __THE_BEST_RECRUIT_AT_THE_TOP__: the best at the absolute top, every visit; the header's one tap switches the order */
-    if(men.length && calc){ S.hallMed = hallMedians(men); if(S.hallMed) acts.appendChild(hallSortBar()); hallSorted(men).forEach(function(r){ acts.appendChild(hireCard(r)); }); }
+    /* ==== __A_HIRE_KEEPS_HIS_PLACE__ (HUNT ONE 12/12, VAMILY rule 626, ask row 1100; records/BOHEMIA_HUNT_ONE_EVERYTHING_ANNOYING_12_12_26.md #6).
+       MEASURED on the demo, upright, real touches: one HIRE re-drew the hall without the man, the sheet shrank from its top and every
+       row jumped about 97 px; the man above slid under the thumb, so a second tap hired him too. Battle Brothers keeps its HIRE in its
+       own panel, so a double click cannot hire the man behind. NOW the man just hired keeps his row, dimmed, HIRED, until the hall is
+       closed: the same rows in the same order (the hall's medians and its sort read the same men as before the hire), nothing moves.
+       Gate: gates/a_hire_keeps_his_place_gate.js ==== */
+    var stay = (S.hallStay || []).filter(function(r){ return S.taken[r.id] && men.indexOf(r) < 0; }), all = men.concat(stay);
+    if(all.length && calc){ S.hallMed = hallMedians(all); if(S.hallMed) acts.appendChild(hallSortBar()); hallSorted(all).forEach(function(r){ var hc = hireCard(r);
+      if(stay.indexOf(r) >= 0){ hc.classList.add('hired'); hc.dataset.hired = '1'; var hb = hc.querySelectorAll('button.act'); hb = hb[hb.length - 1];
+        if(hb){ hb.disabled = true; hb.textContent = ''; var hs = document.createElement('span'); hs.textContent = 'HIRED'; hb.appendChild(hs); hb.setAttribute('aria-label', r.name + ' is with you'); } }
+      acts.appendChild(hc); }); }
     else if(men.length){ var wt = document.createElement('div'); wt.className = 'gridh'; wt.textContent = 'LOOKING THEM OVER...'; acts.appendChild(wt); }
     if(RT.length){
       var hs = document.createElement('div'); hs.className = 'gridh retinueh'; hs.textContent = 'THEY WOULD TRAVEL WITH YOU   ' + retinueSlotWords(); acts.appendChild(hs);
@@ -7386,9 +7413,16 @@ function show(){
   sh.classList.add('on');
   sh.classList.toggle('shopping', /^(arms|smith|armourer)$/.test(S.open || '')); sh.classList.toggle('stalling', S.open === 'stall' && !S.camp);   /* __SELL_AT_THE_STALL__ */
   try{ placeChrome(); }catch(e){}   /* __ONE_TAP_SELECTS__: a shop's sheet stands the whole open area tall */
+  /* HUNT ONE __A_HIRE_KEEPS_HIS_PLACE__: the row he just hired from stands where his thumb is (the keeper's new line can change the
+     sheet's height; the list scrolls by what it moved) */
+  var ht = S.open === 'hall' ? S.hallThumb : null; S.hallThumb = null;
+  if(ht){ try{ var hc = sh.querySelector('.hire[data-id="' + ht.id + '"]');
+    for(var sc = hc && hc.parentElement, n = 0; hc && sc && n < 6; sc = sc.parentElement, n++){
+      var dy = hc.getBoundingClientRect().top - ht.y; if(Math.abs(dy) < 1) break;
+      if(sc.scrollHeight > sc.clientHeight + 1){ sc.scrollTop += dy; } } }catch(e){} }
 
 }
-function hide(){ S.sheetFor = null; S.homeLot = null; S.homeMore = false;   /* plan G (HOME BASE 7): MORE lasts while the desk is open */ try{ if(!S.scavOpen) scavWarmGone(); }catch(e){}   /* the desk's plot (11/28) lets go */ try{ document.getElementById('sheet').classList.remove('ar-picking'); }catch(e){}   /* __THE_ARENA__: the pick's whole-glass sheet folds back */
+function hide(){ S.sheetFor = null; S.homeLot = null; S.homeMore = false; S.hallStay = [];   /* HUNT ONE __A_HIRE_KEEPS_HIS_PLACE__: the sheet closed */ setTimeout(function(){ try{ heardClear(); }catch(e){} }, 0);   /* HUNT ONE: the phone is back, the last line steps out of its column */   /* plan G (HOME BASE 7): MORE lasts while the desk is open */ try{ if(!S.scavOpen) scavWarmGone(); }catch(e){}   /* the desk's plot (11/28) lets go */ try{ document.getElementById('sheet').classList.remove('ar-picking'); }catch(e){}   /* __THE_ARENA__: the pick's whole-glass sheet folds back */
    if(S.open==='clinic') sfx('door_shut', view.night ? NIGHT_TRIM : null); S.open = null; if(window.BohemiaHeard) BohemiaHeard.closed(); document.getElementById('sheet').classList.remove('on'); shelf(); }
 
 /* ---------- SCAVENGE: WORLD's engine, on this place's own lot ---------- */

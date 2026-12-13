@@ -1610,7 +1610,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/12w - TWO OF YOUR BEST, ONLY TWO</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/12x - THE HUNT, ROUND ONE</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -43320,16 +43320,26 @@ var st=t.querySelector(".tab[data-p=slice]");if(st)st.addEventListener("click",f
      own panel; this reaches through the frame it owns, same-origin, and clicks it.
      If that ever fails it says so on the button instead of pretending it worked --
      a save that silently did nothing is the worst button in any game. */
+  /* HUNT ONE __SAVE_SHOWS_WHERE_YOU_ARE__ (12/12, VAMILY rule 626, records/BOHEMIA_HUNT_ONE_EVERYTHING_ANNOYING_12_12_26.md #11). MEASURED
+     on the demo: SAVE in a town opened the city's save panel UNDER the town (nothing seen; it waited on the map for later). The panel
+     now stands over a town (the city page, z 61); over a fight, the spoils or the crew screen (frames above the city's) it cannot be
+     seen, so SAVE saves right there and says SAVED on the button instead of opening a panel nobody sees. */
+  function cityCoveredBy(){
+    try{ var fs=document.querySelectorAll('iframe'); for(var i=0;i<fs.length;i++){ var x=fs[i]; if(x.id==='cityFrame') continue;
+      if(!/FIGHT|SPOILS|ROSTER/.test(x.getAttribute('src')||x.src||'')) continue; var cs=getComputedStyle(x);
+      if(x.offsetWidth>40&&x.offsetHeight>40&&cs.display!=='none'&&cs.visibility!=='hidden'&&+cs.opacity>0.05) return x; } }catch(_e){}
+    return null;
+  }
   function doSave(){
-    var btn=el('setsave'); var ok=false;
+    var btn=el('setsave'); var ok=false, over=cityCoveredBy(), saved=false;
     try{
       var f=document.getElementById('cityFrame');
       var d=f&&f.contentDocument;
-      var b=d&&d.getElementById('savebtn');
-      if(b){ b.click(); ok=true; }
+      if(over){ saved=!!(f&&f.contentWindow&&f.contentWindow.saveNow&&f.contentWindow.saveNow('settings')); }
+      else { var b=d&&d.getElementById('savebtn'); if(b){ b.click(); ok=true; } }
     }catch(_e){}
     if(ok){ close(); }
-    else if(btn){ btn.textContent='NO SAVE HERE'; setTimeout(function(){ btn.textContent='SAVE'; },1600); }
+    else if(btn){ btn.textContent=over?(saved?'SAVED':'IT SAVES ITSELF'):'NO SAVE HERE'; setTimeout(function(){ btn.textContent='SAVE'; },1600); }
   }
 
   /* QUIT MEANS BACK TO THE FRONT DOOR, not a dead tab. The splash is still in the

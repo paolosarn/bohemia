@@ -11839,6 +11839,27 @@ GATES = [
      "own __ONLY_THE_MEN_IT_NAMED__ block then the live fight's setup: his side the men named, theirs n, what the words name (a foe the "
      "fight cannot deal throws, red); P PLANTED the pit fighter without ours goes red; D the demo carries it and the pick is a phone page. "
      "About 2 s."),
+    ('LOOT ALL STAYS PUT', ['node', 'gates/loot_all_stays_put_gate.js'],
+     "HUNT ONE gate, 12/12, VAMILY rule 626, ask row 1100 (PAOLO 12/12: 'now I gotta wrestle with the game because the UI is fucked up'). "
+     "MEASURED before: LOOT ALL hid itself once the ground was empty and MAKE CAMP slid into its place, so a double tap took the loot AND made "
+     "camp. HOLDS on the end screen, upright, sideways and a computer, real taps: one tap on LOOT ALL and MAKE CAMP and LEAVE do not move a "
+     "pixel, LOOT ALL stays dimmed saying ALL TAKEN; a double tap makes no camp, no leave; at open LOOT ALL stands only with something to take. "
+     "Old file 11/5, this one 16/0. Record records/BOHEMIA_HUNT_ONE_EVERYTHING_ANNOYING_12_12_26.md #1. About 20 s."),
+    ('A HIRE KEEPS HIS PLACE', ['node', 'gates/a_hire_keeps_his_place_gate.js'],
+     "HUNT ONE gate, 12/12, VAMILY rule 626, ask row 1100. MEASURED before: one HIRE re-drew the hall without the man, every row jumped about "
+     "97 px and the man above slid under the thumb, so a second tap hired him too. HOLDS in the hall as the game lays it, upright and "
+     "sideways, real taps: the last man hired, no other HIRE moves, his row stays dimmed saying HIRED; a second tap at the spot hires nobody; "
+     "closed and opened, he is gone. Old file 6/5, this one 11/0. Record #6. About 20 s."),
+    ('THE LAST LINE CLEARS THE PHONE', ['node', 'gates/the_last_line_clears_the_phone_gate.js'],
+     "HUNT ONE gate, 12/12, VAMILY rule 626, rule 279 (words never under the phone). MEASURED before: the town's last line ('On your map: "
+     "...') ran the whole glass and its second half sat under the phone. HOLDS on the demo, a new game's town, upright and sideways: not one "
+     "text box of a long last line under the phone, the whole line on the glass, 160 px or more to read in. Old file 6/1, this one 7/0. "
+     "Record #7. About 2 min", True),
+    ('SAVE SHOWS WHERE YOU ARE', ['node', 'gates/save_shows_where_you_are_gate.js'],
+     "HUNT ONE gate, 12/12, VAMILY rule 626. MEASURED before: SETTINGS > SAVE in a town opened the city's save panel UNDER the town (nothing "
+     "seen) and it waited on the map. HOLDS on the demo, real taps on the phone's SETTINGS and SAVE: in a town the panel is what a finger meets "
+     "at its middle and the card closed, upright and sideways; CLOSE puts it away and nothing waits on the map; in a road fight SAVE says SAVED "
+     "and saved there and then, no hidden panel. Main's files 3/5, this build 8/0. Record #11. About 4 min", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

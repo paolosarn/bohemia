@@ -145,9 +145,10 @@ html body #counts .count[data-count=tape]::before{background-image:url(supply_ic
 /* ONE ROW (the coordinator, Paolo 10/27: 'the loot all and the camp button, they should all be next to each other... at the end of combat,
    screen space is so important'): LOOT ALL, OPTIMIZE LOOT, MAKE CAMP and LEAVE side by side in the foot, one row */
 #lootrow{display:flex;gap:8px;margin:0;flex:1.3 1 0;min-width:0}
-.lost #lootrow,#lootrow:has(#lootall:disabled):has(#optimize[hidden]){display:none}
+.lost #lootrow,#lootrow:has(#lootall:disabled:not(.kept)):has(#optimize[hidden]){display:none}
 #lootall{display:block;flex:1 1 0;min-width:0;min-height:54px;background:var(--gold);color:#1a120a;border:0;border-radius:6px;font:17px/1 var(--casing);letter-spacing:3px}
 #lootall:disabled{color:var(--dim)}
+#lootall.kept:disabled{display:block;background:var(--plate);border:1px solid var(--line);cursor:default}   /* HUNT ONE __LOOT_ALL_STAYS_PUT__: dimmed in place, never gone */
 #optimize{flex:1 1 0;min-width:0;min-height:54px;padding:4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--gold);color:#1a120a;border:0;border-radius:6px;font:17px/1 var(--casing);letter-spacing:3px}
 #optimize[hidden]{display:none}
 #optimize small{display:flex;align-items:center;gap:4px;font:13px/1 var(--casing);letter-spacing:1px}
@@ -197,7 +198,7 @@ html.sp-asked:not(.sp-live) #leave,html.sp-asked:not(.sp-live) #camp{opacity:.7;
   #foot #camp small{font-size:9px}
   #lootrow{gap:6px}
   #lootall{min-height:50px;font-size:14px;letter-spacing:1px;padding:0 4px}
-  #lootall:disabled{display:none}
+  #lootall:disabled:not(.kept){display:none}
   #optimize{min-height:50px;font-size:13px;letter-spacing:0;padding:4px 2px}
   #said{position:fixed;z-index:6;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));height:44px;margin:0;border-radius:0;padding:4px 14px;border-top:1px solid var(--line)}
   body{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
@@ -664,6 +665,14 @@ function drawGround(){
   else { el.className = 'grid'; S.ground.forEach(function(it, i){ el.appendChild(slotFor(it, 'ground', i)); }); }
   var la = document.getElementById('lootall'), any = S.ground.length > 0 || (!S.countsTaken && hasCounts());
   la.disabled = !any; la.textContent = any ? 'LOOT ALL' : 'ALL TAKEN';
+  /* ==== __LOOT_ALL_STAYS_PUT__ (HUNT ONE 12/12, VAMILY rule 626, ask row 1100; Paolo 12/12: 'now I gotta wrestle with the game
+     because the UI is fucked up'). MEASURED on the demo, upright, real touches: LOOT ALL hid itself the moment the ground was empty
+     and MAKE CAMP slid left into its place, so a double tap on LOOT ALL took the loot AND made camp (the clock jumped an hour,
+     RESTING). Battle Brothers' loot screen never moves a button under you. NOW once LOOT ALL has stood on this screen it stays,
+     dimmed, saying ALL TAKEN, until the screen closes: MAKE CAMP and LEAVE never move while he is on it. A fight with nothing to take
+     never shows it (no tap ever changed the row). Gate: gates/loot_all_stays_put_gate.js ==== */
+  if(any) S.lootShown = true;
+  la.classList.toggle('kept', !!S.lootShown);
   document.getElementById('fromn').textContent = S.found && S.found.from ? 'OFF THEIR ' + S.found.from + ' DEAD' : '';   /* EYES [eyes: the end screen's words]: said as English */
   var lf = document.getElementById('left'); lf.textContent = S.ground.length ? S.ground.length + ' STILL ON THE GROUND' : '';
   drawOpt();
@@ -1100,7 +1109,7 @@ function open(o){
     var heads = ((f.spoils && f.spoils.bodies) || []).filter(function(b){ return b && b.dead && b.champion; }).map(function(b){ return b.name || ''; });
     var bt = BohemiaCamp.bounty(heads.length, dice((seed ^ 0xb0e7) >>> 0));
     if(bt && bt.batteries > 0){ S.counts = Object.assign({}, S.counts, {batteries: (S.counts.batteries | 0) + bt.batteries}); S.bounty = {batteries: bt.batteries, heads: heads, each: bt.each}; window.__BOUNTY_PAID = S.bounty; } } }catch(e){}
-  S.sel = null; S.undo = null; S.out = []; S.tap = {it:null, at:0};
+  S.sel = null; S.undo = null; S.out = []; S.tap = {it:null, at:0}; S.lootShown = false;   /* HUNT ONE __LOOT_ALL_STAYS_PUT__ */
   S.at = o.sell && typeof o.sell === 'object' ? { add:+o.sell.add || 0, mult:o.sell.mult != null ? +o.sell.mult : 1, town:o.sell.town != null ? +o.sell.town : 1 } : {};   /* the nearest town's standing, trait and size (rule 503), when the game hands them over */
   head(f);
   draw();
