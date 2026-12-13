@@ -86,7 +86,11 @@ the necromancer and the dead stop (ours: his machines drop where they stand, unp
 - A blow on a handler, from where he stands, after a walk or out of a ring, is the turn over every other blow (handlerBlow), never
   traded for a rest.
 - THE LANE: a heavy man of ours (body and head armour 160 or more) with no blow on the handler this turn walks toward him, out of a
-  ring on the same push rule, while he is within lane_turns (2) of his walk.
+  ring on the same push rule, while he is within lane_turns (2) of his walk. MEASURED on AUTO NEVER WASTES A TURN (100 bench fights):
+  the first lane walked two steps out and the brain below walked him two back the same turn (G1 4 wasted turns against 0 on clean
+  main), and once the brain stepped him off his tile and the lane walked him back onto it; now a man who walked the lane holds the
+  ground he took when nothing is in reach, and a lane step ends nearer the handler than his turn began and never back on that tile
+  (G1 0, G4 0.67 a fight by choice, the same as main, with the pushes to a handler, 0.26 a fight, counted apart and said).
 - Numbers: records/target/bb/ours.json kill_the_handler (TUNING's, tuned false).
 
 ## s5. AFTER
@@ -103,6 +107,11 @@ dies, opened again THE POT is down, the win handed home, no fight page, no card,
 Pictures: records/target/combat_fifteen/0_before_the_pot_again_after_the_phone_died.png (the before, planted),
 1_the_pot_won_the_loot_screen.png, 2_after_opened_again_the_pot_is_down.png, 3_the_filters_robot_won_the_loot_screen.png,
 4_after_opened_again_the_robot_is_down.png.
+
+THE GATE'S REOPEN: on this box a second tab on the same browser after chrome://crash sometimes never commits its navigation (clean
+main a27dddb43 hung the same way twice in three, a game with THE POT and THE TAP felled: the harness, not the game). The gate reads the
+phone's storage at the moment it dies, closes that browser and opens the game on a fresh one with the storage put back before any script
+runs (the driver's arm), the way his phone opens the link again.
 
 No VOTE card: rule 580 (the VOTE tab holds only his open look-and-sound choices); this is how a thing works and lives here.
 

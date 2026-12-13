@@ -88,9 +88,16 @@ async function fightTo(B, at, whyRe) {
   return { why, ff: true, by, rec };
 }
 /* the phone kills the page; the game opened again on the same phone; what it does in the first 30 s */
+/* MEASURED 12/13: on this box a second tab on the same browser after chrome://crash sometimes never commits its navigation (clean main
+   a27dddb43 too, twice in three: the harness, not the game), so the phone's storage is read at the moment it dies (everything the game
+   had written, the fight's record with it), the old browser is closed, and the game opens on a fresh one with that storage put back before
+   any script runs (the driver's arm), the way his phone opens the link again */
 async function dieAndOpen(B, check) {
+  const dump = await B.page.evaluate(() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return o; }).catch(() => ({}));
   await B.page.goto('chrome://crash').catch(() => {});
-  const e = await open({ again: B.d, fog: true });
+  await B.d.close().catch(() => {});
+  const arm = 'try { if (!localStorage.getItem("__gate_put_back")) { var o = ' + JSON.stringify(dump).replace(/</g, '\\u003c') + '; for (var k in o) localStorage.setItem(k, o[k]); localStorage.setItem("__gate_put_back", "1"); } } catch (e) {}';
+  const e = await open({ profile: 'phone_portrait', fog: true, arm });
   for (let i = 0; i < 80; i++) { await e.page.waitForTimeout(500); if (await e.fr.evaluate(() => !!window.BohemiaHisMap && !!BohemiaHisMap.data() && !!window.BohemiaBosses && !!BohemiaBosses.data() && typeof city !== 'undefined').catch(() => false)) break; }
   await e.fr.evaluate(() => { window.__BOSSES_TALK = true; }).catch(() => {});
   let q = null, fight = false;
