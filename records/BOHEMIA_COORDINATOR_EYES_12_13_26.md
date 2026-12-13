@@ -83,7 +83,7 @@ slots with readable prices (better). Still wrong on the laptop: L2 the bottom 30
 see-through, so the town's people and buildings show through the bag, which reads as faint lines with no slots drawn; the phone is
 still not in the shop. For WIDE ONE (queued). The phone-size check of 12/13o is the patrol's.
 
-## ROUND FOUR: HIS TWO LAPTOP COMPLAINTS, FIXED BY THE COORDINATOR (BUILD 12/13zb; ask rows 1146, 1147)
+## ROUND FOUR: HIS TWO LAPTOP COMPLAINTS, FIXED BY THE COORDINATOR (BUILD 12/13zd; ask rows 1146, 1147)
 Paolo: 'on the laptop mode the top bar doesn't go all the way to the right and there's a fucking huge chunk of brown at the bottom of
 the screen when you're in the settlement going through the stores.' I had reported the band (L2) but missed the bar: my screenshots
 cut off the top 44 px (d.shot clips to the game frame). The tool now shoots the whole screen.
