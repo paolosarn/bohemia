@@ -20,7 +20,7 @@
      S3 THE YARD IS BATTLE BROTHERS': RE-AIMED by WORLD 29 12/6 (VAMILY rule 546(b), Paolo: 'just 5 fights... That's the only option
         you get'): ONE lesson, Rigorous Schooling's +20% for the next 5; the course 253 crowns at level 1 and 1106 at level 10 (the wiki),
         the drill 0.952 of it, the price at the town's 1.0 within a battery; one lesson at a time; the crew screen's count pays it out
-     S4 THE SICK TOWN AGREES: the open-clinic line never says boarded, the no-clinic line exists and says no doctor; the screen asks
+     S4 THE SICK TOWN AGREES: the open-clinic line never says boarded, the no-clinic line exists and never says there is no doctor (SAY LESS ONE 12/13); the screen asks
         which; no planks on an open clinic
      S5 THE DEAD SIGNS: every town picture with a shut-able shop has its patches, every atlas on disk (the tool's check); the hall's sign
         is its men
@@ -31,7 +31,7 @@
         lesson is kept (1.2, 5 fights); his row is off while it runs; the count pays +20%
      A3 THE SHUT SHOP GOES DARK: Anarchists with its clinic and barber shut: their patches drawn, and on the glass the clinic's front is
         no longer the lit green (PLANTED: window.__DEAD_SIGNS_LIT puts it back and the green reads)
-     A4 THE SICK TOWN: sick with its clinic shut, the bar says no doctor; sick with it open, the bar never says boarded
+     A4 THE SICK TOWN: sick with its clinic shut, nobody says there is no doctor (SAY LESS ONE 12/13); sick with it open, the bar never says boarded
      A5 THE HALL'S SIGN: the post's plate is its men ('men'), painted (many colours on the glass)
      ON THE DEMO (a phone upright, the stranger's game, fog on)
      B1 the map hands Anarchists, Homeless and Trades the kennel and Caravans and the Remnants the yard; walked into through the map's own
@@ -101,7 +101,7 @@ function statics() {
   const pick = /var noDoc = !\(VAR && VAR\.boxes && VAR\.boxes\.clinic && ORDER\.indexOf\('clinic'\) >= 0\);/.test(scr) && /\(noDoc && t\.says\.any_no_clinic\) \|\| t\.says\.any/.test(scr);
   const planks = /t\.look === 'boarded' && VAR\.boxes\.clinic\) drawPlanks/.test(scr);
   ok('S4 the sick town agrees: open "' + sick.says.any + '" | none "' + sick.says.any_no_clinic + '"; the screen asks which (' + pick + '); an open clinic planked (' + planks + ')',
-     !/board/i.test(sick.says.any) && /no doctor/i.test(sick.says.any_no_clinic) && pick && !planks);
+     !/board/i.test(sick.says.any) && !/doctor|doc\b/i.test(sick.says.any_no_clinic) && pick && !planks);   /* RE-AIMED 12/13 (SAY LESS ONE; his vote 12/13, ask row 1154: 'tells me a service isnt there... Wtf'): a town with no clinic never says it has no doctor; it is simply not there */
   /* S5 */
   let chk = 1, said = ''; try { said = cp.execFileSync('python3', [path.join(ROOT, 'tools', 'bohemia_world26_the_dead_signs.py'), 'check'], { stdio: 'pipe' }).toString(); chk = 0; } catch (e) { said = String(e.stdout || e); }
   const DL = J('slices/settlement_ground_towns/dead_signs/dead_signs.json').pictures, pics = [];
@@ -193,7 +193,7 @@ async function townPage() {
     const s1 = await finger('stall').then(() => say());   /* the bar's first line is always the free news: the stall says the town's own */
     await open({ tier: 'town', name: 'Church', mixFor: 'Church', mix: ['bar', 'clinic'], shops: ['bar', 'clinic'], posts: [] }, ['sickness']);
     const s2 = await finger('stall').then(() => say());
-    ok('A4 THE SICK TOWN: no doctor, the stall: "' + s1 + '" | an open clinic, the stall: "' + s2 + '"', /no doctor/i.test(s1) && !/board/i.test(s2) && /cough/i.test(s2));
+    ok('A4 THE SICK TOWN (re-aimed 12/13, SAY LESS ONE): with no clinic the stall never says there is no doctor: "' + s1 + '" | an open clinic, the stall: "' + s2 + '"', /cough/i.test(s1) && !/doctor/i.test(s1) && !/board/i.test(s2) && /cough/i.test(s2));
     /* A5 THE HALL'S SIGN */
     await open({ tier: 'town', name: 'Reds', mixFor: 'Reds', mix: ['bar'], shops: ['bar'], posts: [] });
     await p.evaluate(() => BohemiaSettlement.where('hall')); await p.waitForTimeout(1500);

@@ -20,7 +20,7 @@
    "medicine_buy_mult": 3.0, "food_buy_mult": 2.0, "recruits_mult": 0.75, "clinic_busy": true, "draft": true,
    "numbers": "the wiki's Sickness card (page 1792, the library's own copy): +100% food prices, medicine buying +200%, recruits -25%, nothing else (ECONOMY day 71: ours had raised every price; its 'the card's only price is MEDICINE' missed the food line the page prints first, RUN TWO [the clinic's cough] 10/18). The clinic's treatment is the wiki's temple formula on the settlement's prices multiplier, which the card does not move, so the clinic keeper treats at the usual price and says so",
    "says": {"any": "Half the block is coughing. The doc has them on cots, and everybody else stays shut in at home.",
-            "any_no_clinic": "Half the block is coughing, and we have no doctor. They lock the sick houses with the people still inside.",
+            "any_no_clinic": "Half the block is coughing. They lock the sick houses with the people still inside.",
             "lot": "Nobody's out here today. They're sick or scared shitless of getting sick. More for us.",
             "hall": "Fewer people are signing on with this cough going around. The ones here aren't coughing. I checked.",
             "smith": "Keep your damn hands off my tools if you've been near the sick houses.",

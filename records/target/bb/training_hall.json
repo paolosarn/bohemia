@@ -24,9 +24,9 @@
  "town_price": "times the town's own price multiplier (engine/bohemia_stall_prices.js townMult: its size, its working places beside it, the standing), as Battle Brothers prices every building by its settlement; never under one battery",
  "words": {
   "title": "WHO DRILLS",
-  "keeper": "Pick one of your people. My veterans will drill the shit out of them, and their next five fights count for 20% more.",
-  "keeper_none": "Bring me your people and my veterans drill them.",
-  "picked": "The long drill costs {price} at level {level}, and {whose} next five fights count for 20% more.",
+  "keeper": "Pick one and my veterans will drill the shit out of him.",
+  "keeper_none": "Bring me your people.",
+  "picked": "{price} for the long drill.",
   "done": "Paid. {whose} next {fights} count for more.",
   "busy": "{whose} drill has {left} left.",
   "short": "That costs {price}, and you only have {have}.",

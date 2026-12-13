@@ -53,9 +53,8 @@
  },
  "words": {
   "value": {
-   "head": "THE DOCTOR'S SHELF: SEALED PARTS FROM BEFORE",
-   "head_none": "NO PARTS HERE. A PLACE THIS SIZE NEVER GETS THEM",
-   "idle": "Nobody is hurt, gracias a Dios. Pick a part, then who gets it.",
+   "head": "PARTS",
+   "idle": "Nobody is hurt, gracias a Dios.",
    "man": "{part} in {man}, {price}. Tap again and I start.",
    "has": "{man} already carries one. One is all anybody needs.",
    "has_short": "HAS ONE",
@@ -66,7 +65,6 @@
    "sold": "SOLD. {when}",
    "wakes_now": "It works the day it goes in.",
    "wakes_after": "{days} days before it works.",
-   "hint": "Tap a part to see what it does in a fight, what it costs to live with, and the surgery's risk.",
    "have": "You have {have}.",
    "short_by": "You are {short} short.",
    "fight_label": "IN A FIGHT",

@@ -259,12 +259,15 @@ const srv = http.createServer((rq, rs) => {
         return { x: r.left + v.ox + m.x * v.s, y: r.top + v.oy + (m.y - s.person * 0.45) * v.s }; }, m0);
       await p.touchscreen.tap(xy.x, xy.y); await p.waitForTimeout(900);
       const sheet = await p.evaluate(() => ({ open: BohemiaSettlement.state.open,
-        tiles: Array.from(document.querySelectorAll('#sbody .rett')).map(c => ({ id: c.dataset.id, with: c.classList.contains('with'), sel: c.classList.contains('sel'), face: (c.querySelector('canvas.face') || { dataset: {} }).dataset.look, btn: !!c.querySelector('button.act'), bh: Math.round((c.querySelector('button.act') || { getBoundingClientRect: () => ({ height: 0 }) }).getBoundingClientRect().height) })),
+        tiles: Array.from(document.querySelectorAll('#sbody .rett')).map(c => ({ id: c.dataset.id, with: c.classList.contains('with'), sel: c.classList.contains('sel'), face: (c.querySelector('canvas.face') || { dataset: {} }).dataset.look, btn: !!c.querySelector('button.act'), notYet: c.dataset.notYet === '1', bh: Math.round((c.querySelector('button.act') || { getBoundingClientRect: () => ({ height: 0 }) }).getBoundingClientRect().height) })),
         detail: (document.querySelector('#sbody .retdetail') || { dataset: {} }).dataset.id }));
-      const over6 = await p.evaluate(() => { const sh = document.getElementById('sheet'); return sh.scrollHeight - sh.clientHeight; });
-      ok('R6 THE CAMP\'S LIST IS ONE GLASS on the phone on its side (390 tall), all eighteen in it, no scrolling (rule 402)', over6 <= 2, over6 + ' px over');
-      ok('R6 A TAP ON HIM OPENS THE RETINUE: all eighteen, each his own face and his own 44 px button, the ones with you first, him picked and his line under them',
-        /^f_/.test(sheet.open || '') && sheet.tiles.length === 18 && sheet.tiles.every(t => t.face === BY[t.id].look && t.btn && t.bh >= 44)
+      /* RE-AIMED 12/13 (SAY LESS ONE, VAMILY rule 643(c), newest date wins over rule 402 for every screen of a settlement): the list
+         SCROLLS when it does not fit; what it may never do is cut a word with '...' or lose one under the glass where nothing scrolls */
+      const over6 = await p.evaluate(() => { const sh = document.getElementById('sheet'), cs = getComputedStyle(sh); const cut = [...sh.querySelectorAll('.rett .rrole')].filter(e => e.scrollWidth > e.clientWidth + 1 || /(\.\.\.|\u2026)$/.test(e.textContent.trim())).map(e => e.textContent);
+        return { over: sh.scrollHeight - sh.clientHeight, scrolls: /(auto|scroll)/.test(cs.overflowY), cut }; });
+      ok('R6 THE CAMP\'S LIST on the phone on its side (390 tall), all eighteen: every trade whole (never cut with ...), and the sheet scrolls when it is longer than the glass (rule 643(c))', over6.cut.length === 0 && (over6.over <= 2 || over6.scrolls), JSON.stringify(over6));
+      ok('R6 A TAP ON HIM OPENS THE RETINUE: all eighteen, each his own face, every one he can take or let go his own 44 px button (one not earned yet none: rule 643(b)), the ones with you first, him picked and his line under them',
+        /^f_/.test(sheet.open || '') && sheet.tiles.length === 18 && sheet.tiles.every(t => t.face === BY[t.id].look && (t.notYet ? !t.btn : (t.btn && t.bh >= 44)))
           && sheet.tiles.slice(0, ids.length).every(t => t.with && ids.indexOf(t.id) >= 0) && sheet.tiles.filter(t => t.sel).map(t => t.id).join() === m0.id && sheet.detail === m0.id,
         'tapped ' + m0.id + ' -> ' + sheet.open + ', ' + sheet.tiles.length + ' tiles, first ' + sheet.tiles.slice(0, 3).map(t => t.id).join(',') + ', picked ' + sheet.tiles.filter(t => t.sel).map(t => t.id) + ', line ' + sheet.detail);
       if (await p.evaluate(() => document.getElementById('sheet').classList.contains('on'))) { await p.click('#close'); await p.waitForTimeout(250); }

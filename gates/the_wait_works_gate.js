@@ -9,6 +9,12 @@
    every man's hit points are back; an injury never holds the camp, it closes by the day wherever he is, on medicine (rule 564), its
    days on the man's card; armour never holds it either. N2, W1, W2 and W8 were written for 'wounds and all' and now hold the new rule;
    W4 keeps rule 567(d)'s day on the clock (the night crossed, billed once, nothing double-counted).
+   RE-AIMED 12/13 BY SAY LESS ONE to VAMILY rule 642 (Paolo 12/13 in the VOTE tab: 'I dont like the additional camp ui bro remove that
+   1 hour til morning til healed' and 'it will stop time when ur fully healed. Click the heal button at the bottom right again and it goes
+   until next morning... it only stops every morning'): THE STRIP IS DELETED with 1 HOUR. His one heal button is the whole of it: a tap
+   rests TILL HEALED (stopped by the hit points, or the next morning, whichever first); a tap after it stopped runs TILL MORNING (TILL
+   HEALED again while a man is down); a tap while the hours run stops them. N1 is the two plans; W3 is the second tap; W4 and W5 press
+   the heal button, never a key; W6 is NO WAIT MENU; W11 is LEFT ALONE IT STOPS AT MORNING; W10 is gone with the strip.
    THE MODULE (node):
      N1 THE PLAN: 1 HOUR ends 60 minutes on, TILL MORNING at the next 06:00 (from 05:00, from 06:00, from 23:00), TILL HEALED on the
         company's own word
@@ -64,9 +70,10 @@ function ok(name, good, why) { if (good) pass++; else fail++; const id = name.sp
 function nodeLegs() {
   const W = require(path.join(ROOT, 'engine/bohemia_wait.js'));
   const at = (d, h, m) => d * 1440 + h * 60 + (m || 0);
-  const p1 = W.plan('hour', at(3, 14, 10)), p2 = W.plan('morning', at(3, 5, 0)), p3 = W.plan('morning', at(3, 6, 0)), p4 = W.plan('morning', at(3, 23, 0) - 1440 * 0);
-  ok('N1 THE PLAN: 1 HOUR ends at ' + (p1.until - p1.from) + ' minutes; TILL MORNING from 05:00 lands ' + ((p2.until - p2.from) / 60) + ' h on, from 06:00 ' + ((p3.until - p3.from) / 60) + ' h, from 23:00 ' + ((p4.until - p4.from) / 60) + ' h',
-    p1.until - p1.from === 60 && p2.until - p2.from === 60 && p3.until - p3.from === 1440 && p4.until - p4.from === 420 && W.check(p1, at(3, 15, 9), null) === null && W.check(p1, at(3, 15, 10), null).why === 'hour');
+  const p1 = W.plan('healed', at(3, 4, 10)), p2 = W.plan('morning', at(3, 5, 0)), p3 = W.plan('morning', at(3, 6, 0)), p4 = W.plan('morning', at(3, 23, 0) - 1440 * 0);
+  const hurt = { hpFull: false, stuck: false }, k1a = W.check(p1, at(3, 5, 59), hurt), k1b = W.check(p1, at(3, 6, 0), hurt);
+  ok('N1 THE TWO WAITS (rule 642): the kinds are ' + JSON.stringify(W.KINDS) + ' (no 1 HOUR); TILL HEALED from 04:10 with a man still down runs to 05:59 (' + JSON.stringify(k1a) + ') and stops at 06:00 (' + JSON.stringify(k1b) + '); TILL MORNING from 05:00 lands ' + ((p2.until - p2.from) / 60) + ' h on, from 06:00 ' + ((p3.until - p3.from) / 60) + ' h, from 23:00 ' + ((p4.until - p4.from) / 60) + ' h',
+    JSON.stringify(W.KINDS) === '["healed","morning"]' && W.plan('hour', 0).kind === 'healed' && k1a === null && !!k1b && k1b.why === 'morning' && p2.until - p2.from === 60 && p3.until - p3.from === 1440 && p4.until - p4.from === 420);
   /* the condition module in a box, a man whole in blood with a wound open */
   const vm = require('vm'), store = {}, w = { localStorage: { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; } }, setTimeout: () => 0, dispatchEvent: () => true, CustomEvent: function () {} };
   w.window = w; vm.createContext(w); vm.runInContext(fs.readFileSync(path.join(ROOT, 'engine/bohemia_condition.js'), 'utf8'), w);
@@ -112,13 +119,8 @@ async function run(profile) {
       if (await x.evaluate((sel) => { const e = document.querySelector(sel); if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !e.classList.contains('off'); }, sel).catch(() => false)) {
         const loc = x.locator(sel).first(); if (touch) await loc.tap(); else await loc.click(); return true; } } return false; };
   const sf = () => d.page.frames().find(x => /SETTLEMENT_SCREEN/.test(x.url()));
-  const strip = async () => { const f = sf(); return f ? f.evaluate(() => window.__WAIT_STRIP || null).catch(() => null) : null; };
-  const tapKey = async (kind) => { const f = sf(); if (!f) return false; const sel = '#waitstrip button[data-wait=' + kind + ']';
-    const vis = await f.evaluate((sel) => { const e = document.querySelector(sel); if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }, sel).catch(() => false);
-    if (!vis) { /* rule 606: the strip is off the glass; the wait's own plans still run, so the gate drives them where the key was */
-      const gone = await f.evaluate(() => !!(window.__WAIT_STRIP && window.__WAIT_STRIP.gone)).catch(() => false); if (!gone) return false;
-      return f.evaluate((k) => { if (!window.BohemiaWaitStrip) return false; window.BohemiaWaitStrip.pick(k); return true; }, kind).catch(() => false); }
-    const loc = f.locator(sel).first(); if (touch) await loc.tap(); else await loc.click(); return true; };
+  /* rule 642: the wait as the map runs it (the strip that drew it is deleted) */
+  const strip = async () => fr.evaluate(() => { const w = BohemiaMapCamp.wait(); return w ? { on: true, kind: w.wait && w.wait.kind, running: w.running, stop: w.stop && w.stop.why } : { on: false }; }).catch(() => null);
   try {
     await waitFor(() => fr.evaluate(() => MODE === 'city' && typeof RESTORE_ANSWERED !== 'undefined' && RESTORE_ANSWERED && window.BohemiaCondition && window.BohemiaMapCamp && window.BohemiaWait), 90000);
     if (PLANT_TAIL) await fr.evaluate(() => { window.__CLOCK_DROPS_TAIL = true; });
@@ -143,49 +145,42 @@ async function run(profile) {
     const tapped = await tapApp('heal');
     const up = await waitFor(async () => { const s = await strip(); return s && s.on && s.kind === 'healed' && s.running ? s : null; }, 8000, 100);
     await waitFor(() => fr.evaluate(() => CAMP.hours >= 2), 12000, 100); await shot('1_town_running');   /* the wait stops at the hit points now (five hours here): read it while it runs */
-    const stripRun = await strip();
-    const stripBox = sf() ? await sf().evaluate(() => { const e = document.getElementById('waitstrip'); if (!e) return { w: 0, h: 0, none: true, waitup: false }; const r = e.getBoundingClientRect(); return { w: r.width, h: r.height, waitup: !!(e.parentNode && e.parentNode.classList && e.parentNode.classList.contains('waitup')) }; }).catch(() => null) : null;
+    /* W6 (rule 642): NO WAIT MENU, read while the hours run: no 1 HOUR / TILL MORNING / TILL HEALED on any page of the game, no strip */
+    let menu = []; for (const x of d.page.frames()) { const v = await x.evaluate(() => { const out = []; if (document.getElementById('waitstrip')) out.push('#waitstrip'); if (window.BohemiaWaitStrip) out.push('BohemiaWaitStrip');
+        if ([...document.scripts].some(s => /bohemia_wait_strip/.test(s.src))) out.push('the strip script');
+        for (const e of document.querySelectorAll('button, [role=button], .u-btn, div, span')) { if (e.children.length > 2) continue; const t = (e.textContent || '').trim(); if (!/^(1 HOUR|TILL MORNING|TILL HEALED)$/i.test(t)) continue; const r = e.getBoundingClientRect(); if (r.width > 0 && r.height > 0) out.push(t); } return out; }).catch(() => []); menu = menu.concat(v); }
     const done1 = await waitFor(() => fr.evaluate(() => (CAMP.whole ? READ() : null)), 40000, 250);
-    const tag1 = up && up.keys ? (up.keys.find(k => k.kind === 'healed') || {}).tag : null;   /* TILL HEALED's own tag the moment it is lit */
     const log1 = await fr.evaluate(() => { clearInterval(window.__W1T); return window.__W1LOG || []; }), h1 = log1.find(r => r.hours === 1) || null;
     let bars1 = []; for (const x of d.page.frames()) { const v = await x.evaluate(() => { clearInterval(window.__W1BT); return window.__W1BAR || []; }).catch(() => []); if (v.length > bars1.length) bars1 = v; }
     const bc0 = bars1[0] || null, bc1 = bars1[bars1.length - 1] || null;
-    if (process.env.WAIT_DEBUG) console.log('DEBUG', JSON.stringify({ tapped, up, h1, stripRun, now: await fr.evaluate(READ), w: await fr.evaluate(() => ({ wait: CAMP.wait, on: CAMP.on, town: CAMP.town && CAMP.town.name, empty: CAMP.empty })) }).slice(0, 3000));
+    if (process.env.WAIT_DEBUG) console.log('DEBUG', JSON.stringify({ tapped, up, h1, menu, now: await fr.evaluate(READ), w: await fr.evaluate(() => ({ wait: CAMP.wait, on: CAMP.on, town: CAMP.town && CAMP.town.name, empty: CAMP.empty })) }).slice(0, 3000));
     await sleep(3000);
     const a1 = await fr.evaluate(READ); const said1 = sf() ? await sf().evaluate(() => window.__CAMP_SAID || null).catch(() => null) : null;
-    const strip1 = await strip(); await shot('2_town_healed');
+    await shot('2_town_healed');
     const hrs = a1.hours, moved = a1.abs - b1.abs, healed = b1.lost - a1.lost, gone = b1.meds - a1.meds, dosed = a1.dosed - b1.dosed, healCount = a1.healed - b1.healed;
     const want = healed / HPD + (b1.days - a1.days) * WDD;
     const slowest = Math.max(...who.names.map(k => (b1.men[k] ? b1.men[k].lost : 0))), wantHrs = Math.ceil(slowest / rate - 1e-9);
     const firstHour = h1 ? who.names.every(k => { const bl = b1.men[k] ? b1.men[k].lost : 0, hl = h1.men[k] ? h1.men[k].lost : 0; return bl <= 0 ? hl === 0 : Math.abs((bl - hl) - Math.min(bl, rate)) < 1e-6; }) : false;
-    ok('W1 *** A HURT COMPANY WITH A TWO-DAY INJURY IN ' + String(town.name).toUpperCase() + ': TILL HEALED STOPS WHEN THE HIT POINTS ARE FULL ***: ' + hrs + ' hours on the strip (' + wantHrs + ' wanted, the slowest man ' + slowest + ' at ' + rate + ' an hour; the module said "' + tag1 + '", ' + (est1 && est1.hours) + ' h), the clock ' + moved + ' minutes (DAY ' + b1.day + ' ' + b1.min + ' -> DAY ' + a1.day + ' ' + a1.min + '); '
+    ok('W1 *** A HURT COMPANY WITH A TWO-DAY INJURY IN ' + String(town.name).toUpperCase() + ': TILL HEALED STOPS WHEN THE HIT POINTS ARE FULL ***: ' + hrs + ' hours (' + wantHrs + ' wanted, the slowest man ' + slowest + ' at ' + rate + ' an hour; the module said ' + (est1 && est1.hours) + ' h), the clock ' + moved + ' minutes (DAY ' + b1.day + ' ' + b1.min + ' -> DAY ' + a1.day + ' ' + a1.min + '); '
       + Math.round(healed) + ' hit points back (the first hour ' + firstHour + '), ' + Math.round(a1.lost) + ' still lost; THE INJURY STILL OPEN ' + b1.days + ' -> ' + a1.days.toFixed(3) + ' days; the bag ' + b1.meds + ' -> ' + a1.meds + ' (' + gone + ' doses, the module ' + dosed + ', the table ' + want.toFixed(2) + '); healed counted ' + Math.round(healCount) + '; the clock then stood ' + (a1.abs === done1.abs) + '; the top bar ran "' + bc0 + '" -> "' + bc1 + '" (' + bars1.length + ' times drawn)',
-      tapped && !!up && !!done1 && !!bc0 && !!bc1 && bc0 !== bc1 && hrs === wantHrs && hrs < 24 && moved === hrs * 60 && !!est1 && est1.hours === wantHrs && /\d+ H\b/.test(String(tag1)) && a1.lost === 0 && a1.days > 1 && Math.abs((b1.days - a1.days) - moved / 1440) < 1e-6 && firstHour && gone === dosed && gone === Math.floor(want + 1e-9) && Math.abs(healCount - healed) < 1e-6 && a1.abs === done1.abs && a1.stop === 'healed',
-      JSON.stringify({ b1, h1: h1 && h1.men, a1, up: !!up, est1, tag1 }));
-    ok('W2 HIS MAN SAYS IT PLAINLY: ' + ((said1 && said1.by && (said1.by.name || said1.by.look || said1.by)) || 'nobody') + ': "' + ((said1 && said1.line) || '') + '"; the strip reads "' + (strip1 && strip1.line) + '"',
-      !!said1 && /^Everybody's back on their feet\./.test(String(said1.line)) && !!strip1 && /STOPPED/.test(String(strip1.line)) && /ON THEIR FEET/.test(String(strip1.line)) && !strip1.running, JSON.stringify({ said1, strip1: strip1 && { line: strip1.line, keys: strip1.keys } }));
-    const sm = (stripRun && stripRun.men) || [];
-    ok('W6 EACH MAN\'S BAR: the strip shows ' + sm.length + ' men (' + sm.map(m => m.name + ' ' + Math.round(m.hp) + '/' + m.hpMax + ' ' + m.tag).join(', ') + ') while it runs, the wounded man\'s tag in days',
-      sm.length === who.names.length && sm.some(m => /\d+D$/.test(m.tag)) && sm.every(m => m.hp <= m.hpMax), JSON.stringify(sm));
+      tapped && !!up && !!done1 && !!bc0 && !!bc1 && bc0 !== bc1 && hrs === wantHrs && hrs < 24 && moved === hrs * 60 && !!est1 && est1.hours === wantHrs && a1.lost === 0 && a1.days > 1 && Math.abs((b1.days - a1.days) - moved / 1440) < 1e-6 && firstHour && gone === dosed && gone === Math.floor(want + 1e-9) && Math.abs(healCount - healed) < 1e-6 && a1.abs === done1.abs && a1.stop === 'healed',
+      JSON.stringify({ b1, h1: h1 && h1.men, a1, up: !!up, est1 }));
+    const strip1 = await strip();
+    ok('W2 HIS MAN SAYS IT PLAINLY: ' + ((said1 && said1.by && (said1.by.name || said1.by.look || said1.by)) || 'nobody') + ': "' + ((said1 && said1.line) || '') + '"; the wait stopped (' + (strip1 && strip1.stop) + ')',
+      !!said1 && /^Everybody's back on their feet\./.test(String(said1.line)) && !!strip1 && strip1.stop === 'healed' && !strip1.running, JSON.stringify({ said1, strip1 }));
+    ok('W6 NO WAIT MENU (rule 642(a)): while the hours ran, nothing of 1 HOUR / TILL MORNING / TILL HEALED on any page, no strip, no strip script: ' + (menu.length ? menu.join(', ') : 'none'), menu.length === 0, JSON.stringify(menu));
 
-    ok('W10 RULE 606, THE STRIP IS OFF THE CAMP PAGE: during the rest it is ' + (stripBox ? stripBox.w + 'x' + stripBox.h : '?') + ' on the glass and the page makes ' + (stripBox && stripBox.waitup ? 'ROOM' : 'no room') + ' for it, while the wait runs underneath',
-      !!stripBox && stripBox.w === 0 && stripBox.h === 0 && !stripBox.waitup && !!stripRun && stripRun.on && stripRun.gone === true, JSON.stringify({ stripBox }));
-
-    /* ---- W3: nobody hurt, 1 HOUR ---- */
+    /* ---- W3 (rule 642(c)): everybody whole, the clock stopped: his heal button again runs on, TILL MORNING ---- */
     await sleep(500);
-    const b3 = await fr.evaluate(READ);
-    const s3a = await strip();
-    const k3 = await tapKey('hour');
-    const d3 = await waitFor(() => fr.evaluate(() => (CAMP.stop && CAMP.stop.why === 'hour' ? READ() : null)), 8000, 150);
-    await sleep(2000); const a3 = await fr.evaluate(READ); const said3 = sf() ? await sf().evaluate(() => window.__CAMP_SAID || null).catch(() => null) : null;
-    const dead = s3a && s3a.keys ? s3a.keys.find(k => k.kind === 'healed') : null;
-    ok('W3 1 HOUR: the clock ' + (a3.abs - b3.abs) + ' minutes and stood; his man: "' + ((said3 && said3.line) || '') + '"; the hit points back and the injury still open (' + b3.days.toFixed(3) + ' days): TILL HEALED reads "' + (dead && dead.tag) + '" and is ' + (dead && dead.dead ? 'grey' : 'live'),
-      k3 && !!d3 && a3.abs - b3.abs === 60 && a3.abs === d3.abs && !!said3 && /hour/i.test(said3.line) && b3.days > 1 && !!dead && dead.dead && /^ON THEIR FEET$/.test(dead.tag), JSON.stringify({ b3, a3, s3a: s3a && s3a.keys }));
-
-    /* ---- W4: till morning, across the night; the injury keeps closing after TILL HEALED ended ---- */
     await fr.evaluate(() => { if (T.min % 60 === 0) advance(17); });   /* off the hour, so the night's crossing has a tail to keep (a wait from 12:00 lands on 22:00 exactly) */
     const b4 = await fr.evaluate(READ);
-    const k4 = await tapKey('morning'); await sleep(1200); await shot('3_town_till_morning');
+    const k4 = await tapApp('heal');
+    const r3 = await waitFor(async () => { const s = await strip(); return s && s.kind === 'morning' && s.running ? s : null; }, 6000, 100);
+    const p3 = await fr.evaluate(() => window.__HEAL_PRESS || null);
+    ok('W3 THE HEAL BUTTON AGAIN RUNS TO THE NEXT MORNING (rule 642(c)): everybody whole and the clock stopped, one tap: the wait is ' + JSON.stringify(r3) + ', the press ' + JSON.stringify(p3),
+      k4 && !!r3 && !!p3 && p3.did === 'morning' && b4.stop === 'healed', JSON.stringify({ b4: { stop: b4.stop, kind: b4.kind } }));
+    /* ---- W4: till morning, across the night; the injury keeps closing after TILL HEALED ended ---- */
+    await sleep(1200); await shot('3_town_till_morning');
     const d4 = await waitFor(() => fr.evaluate(() => (CAMP.stop && CAMP.stop.why === 'morning' ? READ() : null)), 20000, 150);
     await sleep(1500); const a4 = await fr.evaluate(READ); await shot('4_town_morning');
     const mv4 = d4 ? d4.abs - b4.abs : -1, beats4 = d4 ? d4.hours - b4.hours : -1, days4 = d4 ? b4.days - d4.days : -1, gone4 = d4 ? b4.meds - d4.meds : -1, want4 = days4 * WDD + (d4 ? (b4.lost - d4.lost) / HPD : 0);
@@ -195,10 +190,11 @@ async function run(profile) {
       JSON.stringify({ b4, d4, a4 }));
 
     /* ---- W5: his tap stops it ---- */
-    const k5 = await tapKey('morning'); await waitFor(() => fr.evaluate(() => CAMP.hours >= 1 && !CAMP.whole && CAMP.wait && CAMP.wait.kind === 'morning'), 6000, 100);
-    await sleep(1100); const k5b = await tapKey('morning'); await sleep(400);
+    const h5 = await fr.evaluate(() => CAMP.hours);
+    const k5 = await tapApp('heal'); await waitFor(() => fr.evaluate((h) => CAMP.hours >= h + 1 && !CAMP.whole && CAMP.wait && CAMP.wait.kind === 'morning', h5), 6000, 100);
+    await sleep(1100); const k5b = await tapApp('heal'); await sleep(400);
     const s5 = await fr.evaluate(READ); await sleep(2500); const e5 = await fr.evaluate(READ); const st5 = await strip();
-    ok('W5 HIS TAP STOPS IT: tapped again, the clock stood at ' + s5.min + ' (' + (e5.abs - s5.abs) + ' minutes after), the strip "' + (st5 && st5.line) + '"', k5 && k5b && s5.stop === 'held' && /PAUSED/.test(String(st5 && st5.line)) && e5.abs === s5.abs && !!st5 && !st5.running, JSON.stringify({ s5, e5 }));
+    ok('W5 HIS TAP STOPS IT: the heal button while the hours run: the clock stood at ' + s5.min + ' (' + (e5.abs - s5.abs) + ' minutes after), the wait ' + JSON.stringify(st5), k5 && k5b && s5.stop === 'held' && e5.abs === s5.abs && !!st5 && !st5.running, JSON.stringify({ s5, e5 }));
 
     /* ---- W7: the doctor ---- */
     await fr.evaluate(() => { try { campBreak('left'); } catch (e) {} });
@@ -248,7 +244,16 @@ async function run(profile) {
       t8 && !!d8 && d8.hours === 0 && d8.stop === 'healed' && d8.days === 2 && !!said8 && /^Everybody's back on their feet\./.test(String(said8.line)) && !!road8 && !r8.camp && e8.abs - r8.abs === 1440 && Math.abs((r8.days - e8.days) - 1) < 1e-6 && r8.meds - e8.meds === Math.floor(r8.debt + 1 * WDD + 1e-9) && e8.lost === 0 && card0 === 2 && card1 === 1,
       JSON.stringify({ b8, d8, said8, road8, r8, e8 }));
     await fr.evaluate(CLEAN);
-    ok('W9 nothing of the wait, the camp, the strip or the clinic threw', errs.length === 0, errs.join(' | '));
+    /* ---- W11 (rule 642(d)): LEFT ALONE, IT STOPS AT MORNING: a company that needs more hours than are left before 06:00 ---- */
+    await fr.evaluate(CLEAN); await sleep(800); await fr.evaluate(D.offTheTown);
+    await fr.evaluate(() => { let n = 0; while (!(T.min >= 3 * 60 && T.min < 4 * 60) && n++ < 30) advance(60); });   /* 03:xx */
+    await fr.evaluate(HURT, { lost: [55, 50, 58], meds: 60 });
+    const b11 = await fr.evaluate(READ); const t11 = await tapApp('heal');
+    const d11 = await waitFor(() => fr.evaluate(() => (CAMP.whole ? READ() : null)), 90000, 250);
+    ok('W11 LEFT ALONE IT STOPS AT MORNING (rule 642(d)): HEAL at ' + b11.min + ' with ' + Math.round(b11.lost) + ' blood lost: it stopped at ' + (d11 && d11.min) + ' (' + (d11 && d11.stop) + '), ' + (d11 ? Math.round(d11.lost) : '?') + ' still lost',
+      t11 && !!d11 && d11.stop === 'morning' && d11.min === 360 && d11.lost > 0, JSON.stringify({ b11: { min: b11.min, lost: b11.lost }, d11 }));
+    await fr.evaluate(CLEAN);
+    ok('W9 nothing of the wait, the camp or the clinic threw', errs.length === 0, errs.join(' | '));
   } catch (e) {
     ok(P + 'the gate ran without throwing [' + String(e.stack || e.message).slice(0, 400) + ']', false);
   } finally { try { await d.close(); } catch (_e) {} }

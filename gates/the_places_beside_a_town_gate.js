@@ -90,7 +90,7 @@ function statics() {
   const w = { mapHands: /posts: townMixPosts\(t\.name\), attached: townMixAttached\(t\.name\) \}/.test(map) && !/townMixNear/.test(map),
     words: /BohemiaTownMix\.attachedWords\(TOWN_MIX\.data, e\.attached \|\| \[\]\)/.test(map),
     hall: /BohemiaTownClock\.menRoll\(TOWN_CLOCK, S\.place\.tier, attachedNow\(\), S\.place\.name, buildDay\(\)\)/.test(scr),
-    keeper: /men\.length \? besideLead\(\) \+ ' Look them over/.test(scr) && /line = tl \+ \(k === 'hall' && !traitMult\(\)\.none \? besideSay\(\) : ''\) \+ clockTail\(k\)/.test(scr),
+    keeper: /men\.length \? oneSaid\(BS\.up\.length \? 'Men from ' \+ besideList\(BS\.up\)/.test(scr) && /'more come looking ' \+ cs/.test(scr) && /besideBurned\(BS\.down\)/.test(scr) && /k !== 'hall' && !\(S\.traitSaid\|\|\{\}\)\[k\]/.test(scr),   /* RE-AIMED 12/13 (SAY LESS ONE, rule 643(d)): the hall's one sentence is who walked in from the places beside it and when more come (a place that burned its own short line); the town's news is the other keepers' */
     heldFinger: /BohemiaHisMap\.shopsSeen\(t\.name, __mx, \[t\.x, t\.y\], townMixAttached\(t\.name\)\)/.test(map) && /be\.dataset\.k = 'beside'/.test(rd('slices/bohemia_his_map.js')),
     noShutTap: !/\b(shutAt|shutTap|shutLine|SHUT_SAY)\b/.test(scr.replace(/\/\*[\s\S]*?\*\//g, '')) && /var pe = tapPerson\(e\.clientX - r\.left, e\.clientY - r\.top, !!k\);/.test(scr),   /* WORLD 33 (rule 620): a shut shop is no door */
     shelf: /SO\.shelf\(rows\.filter\(function\(r\)\{ return held\.indexOf\(r\.id\) < 0; \}\), \{at:at, tier:tier, rnd:R0, place:S\.place/.test(scr),   /* ARMORY 7 (12/6): every shelf dealt by its list (SO.shelf), the place handed in so the smelter's roll is read */

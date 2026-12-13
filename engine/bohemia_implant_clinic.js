@@ -165,12 +165,11 @@
     + '.impc .imph .impp{color:var(--gold,#f1d38a);white-space:nowrap}'
     + '.impc .imphave{font-size:11px;letter-spacing:1px;color:#9fc38f;margin:1px 0 3px 30px}.impc .imphave.short{color:#ff6a4d}'
     + '.impc p{margin:3px 0 0}.impc p i{font-style:normal;font-size:11px;letter-spacing:1px;color:var(--gold,#f1d38a);margin-right:5px}'
-    + '.impc .imphint{color:var(--dim,#a8988a)}'
     + '#sheet #partmen{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}#sheet #partmen .act{min-height:44px;padding:2px 3px;letter-spacing:0}#sheet #partmen .act>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-size:11px}';
   function style() { if (document.getElementById('impc-css')) return; var s = document.createElement('style'); s.id = 'impc-css'; s.textContent = CSS; (document.head || document.documentElement).appendChild(s); }
   function cardEl(id, have) {
     var el = document.createElement('div'); el.className = 'impc'; el.id = 'impcard';
-    if (!id) { var hn = document.createElement('p'); hn.className = 'imphint'; hn.textContent = W().hint; el.appendChild(hn); el.dataset.part = ''; return el; }
+    if (!id) return null;   /* SAY LESS ONE (rule 643(b)): no part picked, no card and no sentence telling him how to tap */
     var c = card(id), short = Math.max(0, c.price - have); el.dataset.part = id; el.dataset.price = c.price; el.dataset.short = short;
     var h = document.createElement('div'); h.className = 'imph'; h.appendChild(glyph(id));
     var t = document.createElement('b'); t.textContent = c.title; h.appendChild(t);
@@ -186,8 +185,8 @@
   function sheet(host, body, acts) {
     HOST = host || HOST; var S = HOST.S(); if (!ready() || !S || !S.place || S.camp) return 0;
     var list = carried(S.place.tier), place = S.place.name, period = HOST.period(), have = HOST.bats();
-    var h = document.createElement('div'); h.className = 'gridh'; h.textContent = list.length ? W().head : W().head_none;
-    if (!list.length) { acts.appendChild(h); return 0; }
+    if (!list.length) return 0;   /* SAY LESS ONE (his vote 12/13, ask row 1154: 'tells me a service isnt there'): a clinic with no parts shows no shelf and no sign saying so */
+    var h = document.createElement('div'); h.className = 'gridh'; h.textContent = W().head;
     style();
     if (SEL.part && !list.some(function (r) { return r.id === SEL.part; })) SEL.part = null;
     /* the sheet stands on the screen's foot and grows upward, so the shelf is laid LAST: the card and the men above it change, the
@@ -203,7 +202,7 @@
       if (SEL.part === r.id) b.classList.add('sel');
       grid.appendChild(b);
     });
-    acts.appendChild(cardEl(SEL.part, have));
+    var ce = cardEl(SEL.part, have); if (ce) acts.appendChild(ce);
     var men = [], pr = SEL.part ? row(SEL.part) : null, open = pr && inStock(place, period, pr.id) && have >= pr.price;
     if (open) {
       var ok = !HOST.load || HOST.load(), crew = ok ? HOST.crew() : [];

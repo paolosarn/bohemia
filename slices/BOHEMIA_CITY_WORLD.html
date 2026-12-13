@@ -24507,7 +24507,7 @@ function campMake(){
   CAMP.fight = null;   /* rule 406(f): a camp made from the end screen stands on the fight's own board, its dead where they fell */
   try{ var FF = CAMP.fromFight; CAMP.fromFight = null; if (FF && !inTown && !edge && Date.now() - FF.t < 60000 && FF.r && FF.r.opts) { CAMP.fight = FF.r; if (FF.r.opts.deal != null) CAMP.deal = FF.r.opts.deal >>> 0; } }catch(_e){}
   try{ var __c0 = campCondition(); CAMP.mending = !!(__c0 && !__c0.hpFull); }catch(_e){ CAMP.mending = false; }   /* CAMP __HEALING_STOPS_ITSELF__; CAMP TEN (rule 572): a man down on hit points is mending, a wound alone is not */
-  CAMP.wait = waitPlan('healed'); CAMP.stop = null;   /* CAMP NINE (the wait) (rule 567(b)): HEAL waits TILL HEALED, as it always did; the strip picks another */
+  CAMP.wait = waitPlan('healed'); CAMP.stop = null;   /* HEAL waits TILL HEALED, and at the latest the next morning (SAY LESS ONE, rule 642: his heal button runs on from there) */
   campStale();   /* CAMP __CAMP_HOLDS__: the last fight's contact flag is not an enemy */
   CAMP.town = inTown || edge || null;
   if (edge) { try{ loopOpenTown(edge); }catch(_e){} }   /* __A_TOWN_IS_SAFE__: on its edge, the town's own screen, never the street camp */
@@ -24528,7 +24528,7 @@ function campBreak(why, say){
   if (!CAMP.on) return;
   CAMP.on = false; clearInterval(CAMP.timer); CAMP.timer = null; CAMP.why = why || null; CAMP.brokeAt = Date.now();   /* CAMP THREE: a crew that broke it fights him on its board */
   CAMP.whole = null; CAMP.empty = null;   /* CAMP FOUR __CAMP_WAITS_FOR_HIM__ */
-  CAMP.wait = null; CAMP.stop = null; try{ waitPost(); }catch(_e){}   /* CAMP NINE (the wait): the strip goes with the rest */
+  CAMP.wait = null; CAMP.stop = null;
   var wasTown = CAMP.town ? CAMP.town.name : null; CAMP.town = null;   /* __A_TOWN_IS_SAFE__: a rest in a town leaves him in the town */
   try { if (typeof meetCampBroke === 'function') meetCampBroke(why || 'left'); } catch (_e) {}   /* RUN __MAKE_CAMP_NEARBY__: camped before a still enemy, he walks back into them and the card asks */
   var __btw = !!(LOOP.open && LOOP.open.camp && LOOP.frame && LOOP.frame.style.display === 'block');   /* __THE_MOMENTS_BETWEEN__ */
@@ -24650,7 +24650,6 @@ function campHour(){
     try{ if (LOOP.frame) { LOOP.frame.style.display = 'block'; mapHold('place', true); campPost(); } }catch(_e){}
     window.__CAMP_SHOWN_AGAIN = (window.__CAMP_SHOWN_AGAIN | 0) + 1; return;
   }
-  try{ waitPost(); }catch(_e){}   /* CAMP NINE (the wait): the strip is up from the first beat (sent when it changes) */
   if (campSettingUp()) return;   /* MOTION 3 __THE_CAMP_IS_SET_UP_WHILE_HE_WATCHES__ (rule 444(a)): the clock stopped while his men set it up */
   if (campStillLoading()) return;   /* PLUMBER 8 __THE_CLOCK_WAITS_FOR_THE_CAMP_TO_LOAD__ (rule 472(e)) */
   /* __A_QUESTION_STOPS_THE_CLOCK__ (FIXES 2 11/14, ask row 606, FOUND BY EYES 11/11: under Dona Mercedes' card the camp ran DAY 2
@@ -24677,7 +24676,6 @@ function campHour(){
   try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_CAMP_TIME', day: T.day, min: T.min, night: isNight(), batteries: loopBats(), bill: campBill(), hours: CAMP.hours, condition: campCondition(), warn: warn, town: CAMP.town ? CAMP.town.name : null,
     valley: (function(){ try{ return CAMP.town ? valleyFor(CAMP.town.name) : undefined; }catch(_e2){ return undefined; } })() }, '*'); }catch(_e){}   /* ECONOMY FOUR __THE_VALLEY_AT_THE_STALL__: the hours pass in the valley too */
   campDone();
-  try{ waitPost(); }catch(_e){}   /* CAMP NINE (the wait): the hour on the strip, each man's bar a step fuller */
 }
 /* ==== __HEALING_STOPS_ITSELF__ (CAMP [healing stops itself at full], rule 278(a), Paolo 10/26: 'I camp out, time speeds along, and it
    will stop, pause the game, as soon as my whole team is at 99 health and 99 armour'). The hour every living man of his is at 99
@@ -24716,7 +24714,6 @@ function campWholeNow(c){
   try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_CAMP_TIME', day: T.day, min: T.min, night: isNight(), batteries: loopBats(), bill: campBill(), hours: CAMP.hours, condition: c || campCondition(), warn: null, town: CAMP.town ? CAMP.town.name : null, whole: { line: line, who: who.name || '', rest: rest, word: CAMP.whole.word, why: CAMP.whole.why } }, '*'); }catch(_e){}
   if (!rest) try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_CAMP_SAY', line: line, by: who, tag: CAMP.whole.word, rest: !!CAMP.town }, '*'); }catch(_e){}   /* CAMP NINE (rule 567(b)): why it stopped, from his man's mouth with his face, at the top of the rest */
   try{ saveNow('camp:whole'); }catch(_e){}
-  try{ waitPost(); }catch(_e){}
   return true;
 }
 /* CAMP NINE, THE WAIT (VAMILY rule 567(b), Paolo 12/6: 'The mechanic of having time pass and camping in a town and healing in a
@@ -24737,43 +24734,31 @@ function campStopNow(st, c){
   if (st.why !== 'held') try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_CAMP_SAY', line: line, by: who, tag: word, rest: !!CAMP.town }, '*'); }catch(_e){}   /* his man says why, with his face (his own tap needs no telling) */
   try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_CAMP_TIME', day: T.day, min: T.min, night: isNight(), batteries: loopBats(), bill: campBill(), hours: CAMP.hours, condition: c || campCondition(), warn: null, town: CAMP.town ? CAMP.town.name : null, whole: { line: line, who: who.name || '', rest: CAMP.whole.rest, word: word, why: st.why } }, '*'); }catch(_e){}
   try{ saveNow('camp:stop'); }catch(_e){}
-  try{ waitPost(); }catch(_e){}
   return true;
 }
-/* his tap on a key of the strip: that wait runs from now (the clock runs again even with everyone whole); a tap on the one running stops it */
-function campWaitPick(kind){
-  if (!CAMP.on || !window.BohemiaWait || BohemiaWait.KINDS.indexOf(kind) < 0) return false;
-  var running = !CAMP.whole && !CAMP.empty && CAMP.wait && CAMP.wait.kind === kind;
-  if (running) { campStopNow({ why: 'held' }, campCondition()); window.__WAIT_PICKED = { kind: kind, stop: true, at: clockAbs() }; return true; }
+/* ==== __ONE_REST_BUTTON__ (SAY LESS ONE 12/13, VAMILY rule 642; Paolo 12/13 in the VOTE tab: 'I dont like the additional camp ui bro
+   remove that 1 hour til morning til healed' and 'it will stop time when ur fully healed. Click the heal button at the bottom right again
+   and it goes until next morning of something it only stops every morning'). THE STRIP IS DELETED: no 1 HOUR, no TILL MORNING, no TILL
+   HEALED on any screen. HIS ONE HEAL BUTTON (the phone's, bottom right; T on a keyboard) is the whole of it:
+     not resting      a tap makes camp (or rests in the town) and the hours run TILL HEALED: they stop by themselves the moment every man's
+                      hit points are back (rule 572), or at the next morning, whichever comes first (rule 642(d))
+     stopped          a tap runs on: TILL MORNING when every man is whole (642(c)), TILL HEALED again when somebody is still down
+     the hours run    a tap stops them where they are (his man says so; the phone's line is the way back to the road)
+   Left alone, every wait stops each morning (engine/bohemia_wait.js). Nothing else on the screen: no panel, no picker. ==== */
+function campHealPress(){
+  if (!CAMP.on) { var made = campMake(); window.__HEAL_PRESS = { did: made ? 'made' : 'none', at: clockAbs(), n: ((window.__HEAL_PRESS && window.__HEAL_PRESS.n) | 0) + 1 }; return made ? 'made' : false; }
+  var running = !CAMP.whole && !CAMP.empty && !!CAMP.wait;
+  if (running) { campStopNow({ why: 'held' }, campCondition()); window.__HEAL_PRESS = { did: 'held', at: clockAbs(), n: ((window.__HEAL_PRESS && window.__HEAL_PRESS.n) | 0) + 1 }; try{ campBtnPaint(); }catch(_e){} return 'held'; }
+  var c = null; try{ c = campCondition(); }catch(_e){}
+  var kind = c && !c.hpFull ? 'healed' : 'morning';
   CAMP.whole = null; CAMP.empty = null; CAMP.stop = null; window.__CAMP_WHOLE = null;
-  CAMP.wait = waitPlan(kind);
-  try{ var c = campCondition(); CAMP.mending = !!(c && !c.hpFull); }catch(_e){}
-  window.__WAIT_PICKED = { kind: kind, at: clockAbs(), until: CAMP.wait.until, n: ((window.__WAIT_PICKED && window.__WAIT_PICKED.n) | 0) + 1 };
+  CAMP.wait = waitPlan(kind); CAMP.mending = !!(c && !c.hpFull);
+  window.__HEAL_PRESS = { did: kind, at: clockAbs(), until: CAMP.wait.until, n: ((window.__HEAL_PRESS && window.__HEAL_PRESS.n) | 0) + 1 };
+  try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_CAMP_TIME', day: T.day, min: T.min, night: isNight(), batteries: loopBats(), bill: campBill(), hours: CAMP.hours, condition: c || campCondition(), warn: null, town: CAMP.town ? CAMP.town.name : null, whole: null }, '*'); }catch(_e){}   /* the camp's own screen: the stop is over */
   try{ campBtnPaint(); }catch(_e){}
-  try{ waitPost(true); }catch(_e){}
-  return true;
+  return kind;
 }
-/* what the strip draws: the wait, its stop, the clock, each man and TILL HEALED's math; sent when it changes (or asked) */
-var WAIT_SIG = '';
-function waitPost(force){
-  if (!LOOP.frame || !LOOP.ready) return;
-  var msg = { type: 'BOHEMIA_WAIT', on: !!CAMP.on };
-  if (CAMP.on) {
-    var c = null; try{ c = campCondition(); }catch(_e){}
-    var R = null; try{ R = BohemiaCondition.rates({ camped: true }); }catch(_e){}
-    var W = CAMP.wait || null, running = !!(W && !CAMP.whole && !CAMP.empty);
-    msg.wait = W ? { kind: W.kind, from: W.from, until: W.until } : null; msg.running = running; msg.now = clockAbs(); msg.day = T.day; msg.min = T.min; msg.hours = CAMP.hours; msg.town = CAMP.town ? CAMP.town.name : null;
-    msg.stop = CAMP.stop ? { why: CAMP.stop.why, word: CAMP.stop.word } : (CAMP.empty ? { why: 'empty', word: window.BohemiaWait ? BohemiaWait.word('empty') : 'NO MEDS' } : null);
-    msg.morning = window.BohemiaWait ? BohemiaWait.morning(clockAbs()) : null;
-    msg.est = (c && window.BohemiaWait) ? BohemiaWait.estimate(c, R) : null;
-    msg.men = c && c.list ? c.list.map(function(m){ return { name: m.name, hp: Math.round(m.hp * 10) / 10, hpMax: m.hpMax, arm: Math.round(m.arm * 10) / 10, armMax: m.armMax, wound: m.wound ? { mark: m.wound.mark, left: Math.round(m.wound.left * 1000) / 1000, of: m.wound.of } : null }; }) : [];
-    msg.hpFull = !!(c && c.hpFull); msg.meds = c ? c.meds : null;   /* CAMP TEN (rule 572): TILL HEALED is dead when every man's hit points are back */
-  }
-  var sig = JSON.stringify(msg); if (!force && sig === WAIT_SIG) return; WAIT_SIG = sig;
-  window.__WAIT_POSTED = { at: Date.now(), msg: msg };
-  try{ LOOP.frame.contentWindow.postMessage(msg, '*'); }catch(_e){}
-}
-/* end of CAMP NINE's wait (its keys: the message listener below) */
+/* ==== end __ONE_REST_BUTTON__ ==== */
 function campWholeTick(){ if (window.__CAMP_WHOLE) window.__CAMP_WHOLE.ticks = (window.__CAMP_WHOLE.ticks | 0) + 1; window.__CAMP_STOPPED_AT = T.day * 1440 + T.min; }
 /* CAMP EIGHT 12/6 (VAMILY rule 564, Paolo 12/6: 'anyone cannot heal unless they have medical supplies in their inventory'; records/
    BOHEMIA_CAMP_EIGHT_NO_HEALING_WITHOUT_MEDICINE_12_6_26.md s4). THE BAG IS EMPTY: men still down on hit points and no MEDS
@@ -24815,7 +24800,7 @@ function campDone(){
     if (campSettingUp()) return false;
     return campStopNow(st, c);
   }
-  if (!c.hpFull) { CAMP.mending = true; return campEmpty(c); }
+  if (!c.hpFull) { CAMP.mending = true; if (st && st.why === 'morning') { if (campSettingUp()) return false; return campStopNow(st, c); } return campEmpty(c); }   /* SAY LESS ONE (rule 642(d)): left alone, TILL HEALED stops at the morning too */
   if (!window.__CAMP_BREAKS_WHEN_WHOLE) { if (campSettingUp()) return false; return campWholeNow(c); }   /* __CAMP_WAITS_FOR_HIM__: the clock stops, the camp stays */
   if (!CAMP.mending) return false;
   var line = CAMP_DONE_LINES[(T.day + CAMP.hours) % CAMP_DONE_LINES.length], who = campSpeaker();
@@ -24831,12 +24816,6 @@ window.addEventListener('message', function(ev){
   var d = ev && ev.data; if (!d || d.type !== 'BOHEMIA_SETTLEMENT' || !LOOP.frame || ev.source !== LOOP.frame.contentWindow) return;
   if (d.act === 'retinue' || d.act === 'cart') { campSync(); try{ billPublish(); }catch(_e){} }
   if (d.act === 'leave' && CAMP.on && LOOP.open && LOOP.open.camp) campBreak('left');   /* __CAMP_HOLDS__: his tap, the beat he taps */
-});
-/* CAMP NINE (the wait): the strip's keys (slices/bohemia_wait_strip.js in the rest's screen) */
-window.addEventListener('message', function(ev){
-  var d = ev && ev.data; if (!d || !LOOP.frame || ev.source !== LOOP.frame.contentWindow) return;
-  if (d.type === 'BOHEMIA_WAIT_PICK') campWaitPick(String(d.kind || ''));
-  else if (d.type === 'BOHEMIA_WAIT_ASK') try{ waitPost(true); }catch(_e){}
 });
 /* ==== __THE_HEAL_BUTTON__ (CAMP [the heal button, damage that stays], rule 226(c)(d), Paolo 10/26: 'the camp button should be a heal
    button and that's when you set up camp... it will combine the HP and armor stats of all your people into a single HP armor bar...
@@ -24894,7 +24873,7 @@ setInterval(function(){ try{ campBtnPaint(); }catch(_e){} }, 400);
 window.addEventListener('keydown', function(e){
   if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || String(e.key || '').toLowerCase() !== 't') return;
   var tg = e.target && e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA') return;
-  if (CAMP.on) { campBreak('left'); e.preventDefault(); } else if (campMake()) e.preventDefault();
+  if (campHealPress()) e.preventDefault();   /* SAY LESS ONE (rule 642): T is the heal button's own press */
 });
 /* ==== __THE_CAMP_ON_THE_BOARD__ (CAMP THREE, rule 406, Paolo 11/4, LOCKED: 'the camp only takes place on combat grid maps... anytime you
    camp it's on the combat grid'). (a) THE BOARD HE CAMPS ON is the board a fight on his block would deal: campBoardAsk is the hand-over
@@ -24940,8 +24919,8 @@ window.BohemiaMapCamp = { make: campMake, break: function(){ campBreak('left'); 
   pitched: function(p, st){ if (CAMP.on && p) { CAMP.pitch = p; window.__CAMP_PITCH = { x: p.x, y: p.y, n: p.n, pieces: (p.pieces || []).length, board: p.board || null, sig: p.sig || null, state: st ? st.state : null, ms: st ? st.ms : null }; } return !!CAMP.pitch; }, on: function(){ return CAMP.on; }, condition: function(){ return campCondition(); }, toggle: function(){ if (CAMP.on) { campBreak('left'); return false; } return campMake(); }, state: function(){ return { on: CAMP.on, hours: CAMP.hours, why: CAMP.why, at: CAMP.at, sight: { street: SIGHT.street, open: SIGHT.open }, followers: Object.keys(CT_FOLLOWERS), whole: !!CAMP.whole, setting: CAMP.on ? campSettingUp() : false }; },
   /* CAMP FOUR __CAMP_WAITS_FOR_HIM__ (rule 472(c)): everyone whole and the clock stopped: who says it and what (the phone's line); his tap */
   whole: function(){ var w = CAMP.on && CAMP.whole; return w ? { line: w.line, who: (w.who && w.who.name) || '', look: (w.who && w.who.look) || null, rest: !!w.rest, town: w.town, t: w.t, why: w.why || null, word: w.word || null } : null; },
-  /* CAMP NINE (the wait): the wait running (or stopped) and a key's tap, as the strip's */
-  wait: function(){ return CAMP.on ? { wait: CAMP.wait, stop: CAMP.stop, running: !!(CAMP.wait && !CAMP.whole && !CAMP.empty), now: clockAbs() } : null; }, pick: function(k){ return campWaitPick(k); },
+  /* CAMP NINE (the wait): the wait running (or stopped); SAY LESS ONE (rule 642): his one heal button's press is toggle() */
+  wait: function(){ return CAMP.on ? { wait: CAMP.wait, stop: CAMP.stop, running: !!(CAMP.wait && !CAMP.whole && !CAMP.empty), now: clockAbs() } : null; }, toggle: function(){ return campHealPress(); },   /* SAY LESS ONE (rule 642): the phone's one heal button (bohemia_phone.js P.camp) */
   road: function(){ return campRoad(); },
   /* CAMP FOUR __HEAL_IS_WARM__ (rule 482): anyone still mending (the shell keeps the camp's page warm for HEAL while this is true) */
   mending: function(){ var c = campCondition(); return !!(c && !c.done); } };

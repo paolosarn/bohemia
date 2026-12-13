@@ -6,7 +6,7 @@
    THIS FILE DECIDES WHAT A WAIT IS AND WHEN IT STOPS, for the town's rest and the road's camp alike. The map's camp hour
    (slices/BOHEMIA_CITY_WORLD.html campHour/campDone) asks it every hour; nothing else decides when the clock stops. The clock it reads
    is the day loop's own, made continuous (day x 1440 + its minute, which runs from 22:00 of the night before: the night is played).
-     BohemiaWait.KINDS                      'hour', 'morning', 'healed'
+     BohemiaWait.KINDS                      'healed', 'morning' (SAY LESS ONE, rule 642: 1 HOUR went with the menu)
      BohemiaWait.plan(kind, now, sum)       a wait: { kind, from, until (a clock minute, or null for 'healed'), meds0 }
      BohemiaWait.check(plan, now, sum)      null while it runs; else { why: 'hour'|'morning'|'healed'|'empty', on } (on: what the
                                             bag is empty of, from the company's stuck list)
@@ -23,15 +23,20 @@
    the debuffs go away. Just the hp is what matters'): TILL HEALED stops the moment every man's hit points are back (the condition's
    hpFull). An injury never holds the camp: it closes by the day wherever he is, on medicine (BohemiaCondition.elapse), and its days
    stay on the man's card; armour never holds it either. CAMP NINE's 'wounds and all' (a two-day injury kept the company two days) is
-   gone with the rule it served. */
+   gone with the rule it served.
+   SAY LESS ONE 12/13 (VAMILY rule 642, Paolo 12/13 in the VOTE tab: 'I dont like the additional camp ui bro remove that 1 hour til morning
+   til healed' and 'it will stop time when ur fully healed. Click the heal button at the bottom right again and it goes until next morning
+   ... it only stops every morning'): ONE REST BUTTON, NO WAIT MENU. The strip (slices/bohemia_wait_strip.js) is deleted and 1 HOUR with
+   it. Two waits are left and his one heal button picks them (BOHEMIA_CITY_WORLD.html campHealPress): the first tap waits TILL HEALED,
+   a tap after it has stopped waits TILL MORNING. LEFT ALONE, EVERY WAIT STOPS AT THE MORNING: TILL HEALED stops when the hit points are
+   back or at the next 06:00, whichever comes first. */
 (function (root) {
   'use strict';
-  var KINDS = ['hour', 'morning', 'healed'];
+  var KINDS = ['healed', 'morning'];   /* SAY LESS ONE (rule 642): 1 HOUR is gone with the menu */
   var DAY = 1440, MORNING = 6 * 60;
   /* draft:true: what the strip says on a stopped wait, and the line one of his men says with his face */
-  var WORDS = { hour: 'AN HOUR GONE', morning: 'MORNING', healed: 'ALL ON THEIR FEET', rest: 'NOBODY HURT', empty: 'NO MEDS', held: 'PAUSED' };
+  var WORDS = { morning: 'MORNING', healed: 'ALL ON THEIR FEET', rest: 'NOBODY HURT', empty: 'NO MEDS', held: 'PAUSED' };
   var LINES = {
-    hour: ['That\'s the hour, jefe.', 'Hour\'s up. What now?'],
     morning: ['Morning, jefe. Sun\'s up.', 'Sun\'s coming up. Let\'s move.'],
     healed: ['Everybody\'s back on their feet.', 'Everybody\'s back on their feet. Road\'s waiting, jefe.']   /* rule 572(b), correct English (552) */
   };
@@ -39,7 +44,7 @@
   function plan(kind, now, sum) {
     if (KINDS.indexOf(kind) < 0) kind = 'healed';
     now = +now || 0;
-    return { kind: kind, from: now, until: kind === 'hour' ? now + 60 : kind === 'morning' ? morning(now) : null, meds0: sum && sum.meds != null ? sum.meds | 0 : null };
+    return { kind: kind, from: now, until: morning(now), meds0: sum && sum.meds != null ? sum.meds | 0 : null };   /* rule 642(d): every wait, TILL HEALED too, ends at the next morning at the latest */
   }
   function check(p, now, sum) {
     if (!p) return null;
@@ -47,6 +52,7 @@
       if (!sum) return null;
       if (sum.hpFull) return { why: 'healed' };   /* rule 572: the hit points, nothing else */
       if (sum.stuck) return { why: 'empty', on: (sum.stuckOn || []).slice() };
+      if (p.until != null && (+now || 0) >= p.until) return { why: 'morning' };   /* rule 642(d): left alone, it stops at the morning */
       return null;
     }
     if ((+now || 0) >= p.until) return { why: p.kind };
@@ -68,9 +74,7 @@
   }
   function word(why) { return WORDS[why] || WORDS.held; }
   function line(why, n) { var L = LINES[why]; return L ? L[Math.abs(n | 0) % L.length] : null; }
-  /* how long, said the plain way: '3 H', '2 DAYS', 'ABOUT 4 DAYS' (draft:true) */
-  function said(hours) { hours = Math.max(0, Math.ceil(hours || 0)); if (hours < 24) return hours + ' H'; var d = Math.round(hours / 24 * 2) / 2; return (d === 1 ? '1 DAY' : (d % 1 ? d.toFixed(1) : d) + ' DAYS'); }
-  var API = { KINDS: KINDS, plan: plan, check: check, estimate: estimate, morning: morning, word: word, line: line, said: said, WORDS: WORDS, LINES: LINES, VERSION: 'camp10-12/6/26' };
+  var API = { KINDS: KINDS, plan: plan, check: check, estimate: estimate, morning: morning, word: word, line: line, WORDS: WORDS, LINES: LINES, VERSION: 'sayless1-12/13/26' };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   root.BohemiaWait = API;
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));

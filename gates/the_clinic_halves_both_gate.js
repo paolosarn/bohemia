@@ -16,6 +16,12 @@
         a fuck'): the crew screen's card is gone; his wound is a mark on his HITPOINTS bar, so the mark carries the same days and the same
         halved penalties the clinic left (no clinic line on the crew screen, rule 582(b)); the clinic's own card above is untouched
      C5 nothing threw
+   RE-AIMED 12/13 BY SAY LESS ONE (VAMILY rule 643(a), Paolo 12/13, his clinic after one tap on the doc: 'so much description for
+   nothing a bunch of icons and UI garbage for nothing'): the whole-trade card is gone from the clinic. C1 finds his ROW (data-man);
+   C2 is THE ROW SAYS ONLY WHAT HE DECIDES ON: his name, the wound's name, '7 days to 4', TREAT with the price; nothing it cannot treat
+   (no scars, no beads, no NO PENALTY / CLINIC > boxes, no rule said); and ONE TAP on the row's words opens the one line with what the
+   wound costs him now and after (every penalty halved): the debuff halving 241(a) asked for is a tap away, never on the row.
+   C3 and C3b press the row's own TREAT; C4 compares the crew screen's mark with the halved penalties the table gives.
    node gates/the_clinic_halves_both_gate.js */
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
@@ -33,6 +39,9 @@ const srv = http.createServer((rq, rs) => {
 const MAN = 'TOMAS', MARK = 'missing_eye', DAYS = 7;
 const PROFILES = { phone_portrait: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true }, computer: { viewport: { width: 1280, height: 800 } } };
 /* the card's figures as drawn: each chip's stat and value (the hover's own words), each arrow's length, the days on its clock */
+const READ_ROW = (MAN) => { const r = document.querySelector('#sbody .clrow[data-man="' + MAN + '"]'); if (!r) return null; const b = r.querySelector('button[data-treat]'), sb = (document.getElementById('sbody') || {}).innerText || '';
+  return { text: r.innerText.replace(/\s+/g, ' ').trim(), name: (r.querySelector('.clname') || {}).textContent, wound: (r.querySelector('.clwound') || {}).textContent, days: (r.querySelector('.cld') || {}).textContent, price: b ? +b.dataset.price : null, more: (r.querySelector('.clw') || { dataset: {} }).dataset.more || null,
+    card: !!document.querySelector('#sbody .injc'), junk: (sb.match(/FOR LIFE|SCARS|cannot touch|MAX HP|NO PENALTY|CLINIC >|half the wound/gi) || []) }; };
 const READ_CARD = (sel) => { const c = document.querySelector(sel); if (!c) return null;
   const col = (w) => { const e = c.querySelector('[data-when="' + w + '"]'); return e ? { chips: [...e.querySelectorAll('.injk')].map(k => ({ stat: k.dataset.stat, value: +k.dataset.value, down: !!k.querySelector('.injar.dn'), len: parseFloat(k.querySelector('.injar').style.height), icon: !!k.querySelector('img') || !!k.querySelector('i') })), days: +(e.querySelector('[data-days]') || {}).dataset.days } : null; };
   return { head: (c.querySelector('.injh') || {}).textContent || '', drop: !!c.querySelector('canvas[data-px="drop"]'), clock: !!c.querySelector('canvas[data-px="clock"]'), now: col('now'), after: col('after'),
@@ -53,16 +62,20 @@ async function run(b, profile) {
   const tap = async (xy) => { if (PROFILES[profile].hasTouch) await q.touchscreen.tap(xy.x, xy.y); else await q.mouse.click(xy.x, xy.y); };
   const xy = await q.evaluate(() => BohemiaSettlement.where('clinic'));
   await tap(xy); await q.waitForTimeout(900);
-  const c1 = await q.evaluate((MAN) => ({ wounded: BohemiaCondition.wounded().map(w => w.name), card: !!document.querySelector('.injc[data-man="' + MAN + '"]') }), MAN);
-  ok(P + 'C1 the clinic knows he is hurt, from the company\'s own condition', c1.wounded.indexOf(MAN) >= 0 && c1.card, JSON.stringify(c1));
-  const card = await q.evaluate(READ_CARD, '.injc[data-man="' + MAN + '"]');
+  const c1 = await q.evaluate((MAN) => ({ wounded: BohemiaCondition.wounded().map(w => w.name), row: !!document.querySelector('#sbody .clrow[data-man="' + MAN + '"]') }), MAN);
+  ok(P + 'C1 the clinic knows he is hurt, from the company\'s own condition', c1.wounded.indexOf(MAN) >= 0 && c1.row, JSON.stringify(c1));
+  const row = await q.evaluate(READ_ROW, MAN);
   const fw = LI.freshNow(MARK, DAYS, DAYS), half = DAYS / 2, shown = Math.ceil(half), fh = LI.freshNow(MARK, half, DAYS);
-  const nowOk = !!card && !!card.now && card.now.days === DAYS && card.now.chips.length === Object.keys(fw.effects).length && card.now.chips.every(c => c.down && c.icon);
-  const afterOk = !!card && !!card.after && card.after.days === shown && card.after.chips.length === card.now.chips.length
-    && card.after.chips.every((c, i) => Math.abs(c.value) <= Math.ceil(Math.abs(card.now.chips[i].value) / 2) && Math.abs(c.value) >= Math.floor(Math.abs(card.now.chips[i].value) / 2) && c.len <= card.now.chips[i].len);
-  ok(P + 'C2 THE WHOLE TRADE: the wound\'s mark and word, a stat icon and a red DOWN arrow a cut, the days on a clock, the clinic\'s after beside it (days halved, every arrow halved), his for life untouched, the price',
-    !!card && card.drop && card.clock && /GRAZED EYE SOCKET/.test(card.head) && nowOk && afterOk && /FOR LIFE: MISSING EYE/.test(card.life) && /cannot touch/.test(card.life) && card.price > 0,
-    card ? 'now ' + JSON.stringify(card.now.chips.map(c => c.stat + c.value)) + ' ' + card.now.days + 'd -> after ' + JSON.stringify(card.after && card.after.chips.map(c => c.stat + c.value)) + ' ' + (card.after && card.after.days) + 'd; price ' + card.price : 'no card');
+  /* one tap on the row's words: the one line with what it costs now and after */
+  const wxy = await q.evaluate((MAN) => { const e = document.querySelector('#sbody .clrow[data-man="' + MAN + '"] .clw'); if (!e) return null; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, MAN);
+  if (wxy) { await tap(wxy); await q.waitForTimeout(400); }
+  const more = await q.evaluate((MAN) => (document.querySelector('#sbody .clrow[data-man="' + MAN + '"] .clmore') || {}).textContent || null, MAN);
+  const nowPart = more ? more.split('Treated')[0] : '', aftPart = more && more.indexOf('Treated') >= 0 ? more.split('Treated')[1] : '';
+  const halfOk = Object.keys(fw.effects).filter(k => k !== 'vision').every(k =>   /* sight is never shown (rule 588(b): the fight has no sight to lose) */ nowPart.indexOf(String(fw.effects[k])) >= 0 && aftPart.indexOf(String(fh.effects[k])) >= 0 && Math.abs(fh.effects[k]) <= Math.ceil(Math.abs(fw.effects[k]) / 2));
+  ok(P + 'C2 THE ROW SAYS ONLY WHAT HE DECIDES ON (rule 643(a)): "' + (row && row.text) + '"; nothing it cannot treat (' + (row ? row.junk.length : '?') + ' words of it, the card ' + (row && row.card ? 'there' : 'gone') + '); one tap on it: "' + more + '" (every penalty halved: ' + halfOk + ')',
+    !!row && row.name === MAN && /grazed eye socket/i.test(String(row.wound)) && new RegExp(DAYS + ' days to ' + shown).test(String(row.days)) && row.price > 0 && !row.card && row.junk.length === 0 && !!more && /^Now /.test(more) && halfOk,
+    JSON.stringify({ row, more, now: fw.effects, after: fh.effects }));
+  const card = { price: row ? row.price : 0 };
   /* C3 pay */
   const before = await q.evaluate(() => { const b = document.querySelector('.injc[data-man]'); return { bats: +document.body.innerText.match(/(\d+) BATTERIES/i)[1] }; });
   const bt = await q.evaluate((MAN) => { const e = document.querySelector('button[data-treat="' + MAN + '"]'); if (!e) return null; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, MAN);
@@ -76,10 +89,10 @@ async function run(b, profile) {
   /* C3b ONE HALVING (rule 241(b); EYES [eyes: the clinic twice]: on BUILD 10/26zq the treated card offered 'Treat DESI: 13 days to 7'
      for 26 more and the doc said 'DESI stays with me'): the sheet the press leaves says he walks out with you, shows him TREATED with
      his wound as it is now, and offers nothing more for him */
-  const again = await q.evaluate((MAN) => { const c = document.querySelector('.injc[data-man="' + MAN + '"]'), sb = (document.getElementById('sbody') || {}).innerText || '';
-    return { offer: !!document.querySelector('button[data-treat="' + MAN + '"]'), side: !!(c && c.querySelector('[data-side]')), kind: c && c.dataset.clinic, said: sb.slice(0, 400) }; }, MAN);
-  ok(P + 'C3b ONE HALVING: the doc says he walks out with you; his card says TREATED, shows the wound as it is now, and no second Treat is offered',
-    !again.offer && !again.side && again.kind === 'treated' && /walks out with you/.test(again.said) && /TREATED/.test(again.said) && !/stays with me/.test(again.said),
+  const again = await q.evaluate((MAN) => { const c = document.querySelector('#sbody .clrow[data-man="' + MAN + '"]'), sb = (document.getElementById('sbody') || {}).innerText || '';
+    return { offer: !!document.querySelector('button[data-treat="' + MAN + '"]'), kind: c && c.dataset.clinic, row: c ? c.innerText.replace(/\s+/g, ' ') : null, said: sb.slice(0, 400) }; }, MAN);
+  ok(P + 'C3b ONE HALVING: the doc says he walks out with you; his row says TREATED with the days left, and no second TREAT is offered',
+    !again.offer && again.kind === 'treated' && /walks out with you/.test(again.said) && /TREATED/.test(again.said) && new RegExp(shown + ' days').test(String(again.row)) && !/stays with me/.test(again.said),
     JSON.stringify(again));
   /* C4 the crew card matches */
   const r = await ctx.newPage(); r.on('pageerror', e => errs.push('crew: ' + e.message));
@@ -90,9 +103,10 @@ async function run(b, profile) {
     if (i < 0) { const m = S.crew.filter(x => !x.main)[0]; m.name = a.MAN; i = S.crew.indexOf(m); }
     BohemiaRosterScreen.open({ select: S.crew[i].name, view: 'man' }); const c = document.getElementById('card'), k = c.querySelector('[data-stat="hp"] .injmark[data-kind="wound"], [data-raise="hp"] .injmark[data-kind="wound"]');
     return { i, days: k ? +k.dataset.days : null, pen: k ? JSON.parse(k.dataset.pen || '[]') : null, say: k ? k.dataset.say : null, panel: !!c.querySelector('.hurtbox, .injc'), clinic: /clinic/i.test(c.textContent) }; }, { MAN });
+  const left = Object.keys(fh.effects).map(k => k.replace(/_pct$/, '') + fh.effects[k]);
   ok(P + 'C4 THE CREW SCREEN MATCHES (rule 582): his HITPOINTS mark has the same days and the same halved penalties the clinic left, no panel, no clinic line',
-    crew.days === shown && JSON.stringify(crew.pen) === JSON.stringify(card.after.chips.map(c => c.stat + c.value)) && !crew.panel && !crew.clinic,
-    JSON.stringify(crew) + ' / the clinic left ' + JSON.stringify(card.after.chips.map(c => c.stat + c.value)));
+    crew.days === shown && JSON.stringify(crew.pen) === JSON.stringify(left) && !crew.panel && !crew.clinic,
+    JSON.stringify(crew) + ' / the clinic left ' + JSON.stringify(left));
   ok(P + 'C5 nothing threw', errs.length === 0, errs.slice(0, 2).join(' | ') || 'no errors');
   await ctx.close();
 }
