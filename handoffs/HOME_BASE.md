@@ -1,3 +1,44 @@
+HOME BASE 12 (12/13 UTC): LATEST -- BUILD 12/13a - YOUR PLACE IS YOURS, BUILT, ON MAIN (a3d6e5103), NOT YET SEEN. VAMILY rules 632 (whole) and 633
+(a) one plan, (b) the pains as the picks, (c) the morning by a mouth. Research first (rule 556): records/BOHEMIA_HOME_BASE_TWELVE_ONE_CLEAN_PLAN_12_12_26.md
+(c204e12a1, before the build). VOTE item home-base-twelve-your-place-is-yours-12-13 (before/after: the walk-in card, the desk).
+- THE ROOT (632): his place walked through the towns' one door, so it wore a TOWN's arrival: the faction slot's id 'Custom' on the torn tag (a canvas,
+  which is why no text scan ever caught it), A CAMP, the town's ELDER ('New faces came into town'), WHAT THEY THINK OF YOU: NEUTRAL; the hover card
+  said HELD BY CUSTOM; the tape as the place pops out of the phone said PLAY CUSTOM; the desk's speaker was YOU; his company's name was on 0 of 7 screens.
+- NOW ONE NAME: engine titleOf(rec, company) (pure): his COMPANY's name (the door's typed name, BOH_START.picks().name, or the phone's rename,
+  bohemia.company.name.v1; kept on the home record as rec.company) over HOME; a name he gave the place on top with the company under it; 'Custom' as a
+  company reads THE CREW. The map: homeCompany(), homeTitle(), homeLabel() = the title (map plate, phone band), homeState().name/title/under/company/of/
+  own/toured/yours, homeHandle() for the feed's posts, BohemiaHomeMap.title/company/toured. The screen: homeHere() (held, planted, or the map's own key
+  for his outfit: the open can come before the BOHEMIA_HOME message), placeShown() (the title bar), homeT(). Hover card: homeCard (HELD BY his company,
+  TO YOU: YOURS, LIVING HERE, STANDING). The tape label: bohemia_motion.js placeLabel. The feed engine: his outfit's faction id said as 'the <company>'.
+- ON HIS SIDE: at his place the arrival is homeArrive: the tag his title + HOME · n LIVE HERE, YOURS · his company where the relation bar was, no elder;
+  one of his people speaks (homeVoice: a resident with a face, else his best man from the company list or CREW_DEFS; homeSpeak, Spanglish allowed);
+  relMove never moves an opinion of him at his own place; the desk's speaker at his place is his people's (speak() routes build/lot to homeSpeak).
+- THE WALK ROUND (632(c)): the first walk in of a game the same card steps through home_base.json yours.tour (5 lines, about two bars each, a tap on the
+  man's bubble for the next); the overlay lets taps through to the lots (pointer-events) and a sheet he opens ends it (show()); said once a game
+  (rec.toured); every walk home after that the card says welcome back + what came in this morning (homeCameIn, from the morning's own count). HOW IT
+  WORKS on the desk (homeHowSheet) says the walk round again from the same mouth. The glass steps aside while the card is up (someoneElse 'arrive').
+- ONE PLAN (633(a)(b)): after his first build an empty lot offers THREE: engine painDesk(locks, facts) over home_base.json pains (rows: what each
+  build fixes; urgency: TUNING's shapes) reading what the map knows (homePainFacts: food a man a day, a man hurt, batteries, meat and things in the
+  bag, what stands and goes up); a pain already fixed halves; never a locked one. Each tile: its price and what it fixes ('RAIDERS STAY OUT'). The four
+  widgets (YOUR PLACE CAN chips, A NIGHT, LIVING HERE, NAME IT) and the 16 tiles live behind MORE; HOW IT WORKS sits under the three. Before the first
+  build, HOME BASE 7's first desk (food, water, a wall) as before.
+- GATES: YOUR PLACE IS YOURS 13/0 upright, 13/0 sideways (new, in the suite: S1-S4 static, L1 first walk in, L1b the walk round by real taps, L1c
+  welcome back, L2 no Custom on any frame incl. the tape label, L2b hover card + relation, L5 one plan, L3 HOW IT WORKS by a real tap, L3b NAME IT);
+  HOME BASE TEN 12/0 (red 9/3 while the walk round held the place: fixed by letting taps through); HIS PLACE, HIS WAY 46/0; YOUR PLACE IS EASY 75/1
+  (A4, the map's marks before planting: a 'timedOut' on the glass's mark step, red/green between two runs here; not this build's screens); EVERY
+  BUTTON ON THE PHONE 22/0; FEED STREAM 17/2, the same two red on main without this build (B2, B3); DEMO BUILD 25/0; PAGES PUBLISH 31/0 (842 of 900).
+- NEXT (633, in order): (1) the training yard, forge, lookout and grinder are 'places' (BohemiaHome.buildPlace), not lot builds, so they are not in the
+  three yet: fold them into painDesk (pains rows for yard 'xp', lookout 'raids seen') and render them through the same tile; then trim MORE to the open
+  builds only (no locked tiles; the locked show as the one teaser); (2) (b) the KENNEL (breeds the towns' dog item) and the MEMORIAL WALL (his dead's
+  names from bohemia.company.v1 dead, a nerve bonus while it stands): both need a piece on the camera (tools/bohemia_home_pieces_11_3_26.py, the HOME
+  BASE 6 render steps); (3) (d) strangers at his gate asking in (HOME BASE 9's caller seam, BohemiaHomeMap.give for a person, the bill's food), turned
+  away posted by homeHandle(); (4) (e) a weak place raided while he is away, heard over the radio (the A RAID ON YOUR BASE legs); (5) (f) the look by
+  tier (tents, shacks, a reclaimed building, lit); (6) a built lot's sheet for the plain builds (garden, tank, wall) says NOW and NEXT like the ranked ones.
+  HOW TO PLAY AND PHOTOGRAPH IT: node tools/bohemia_home_base_twelve_shots.js --tag after (both ways, every visible word to after_words_*.json).
+[bb Battle Brothers' retinue is five chairs at the fire, each a man who fixes one pain of the road; his empty lot now offers the three that fix the
+pains he has, and the man who talks at his gate is one of his own]
+[analog horror: the torn tag at his gate in his own crew's letters, LOS PERROS, HOME; on the night camera Desi says what came in this morning]
+
 HOME BASE 10 (12/12 UTC): LATEST -- BUILD 12/12i - YOUR PLACE GROWS, BUILT, ON MAIN (616b6116e), NOT YET SEEN. VAMILY rule 611 (and 568,
 566(b) for the ranks' prices, 584(c) the storehouse). Research first (rule 556): records/BOHEMIA_HOME_BASE_TEN_A_PLACE_WORTH_GOING_HOME_TO_12_12_26.md
 (6afd718b3, before the build). VOTE item home-base-ten-your-place-grows-12-12 (before/after, night and day).

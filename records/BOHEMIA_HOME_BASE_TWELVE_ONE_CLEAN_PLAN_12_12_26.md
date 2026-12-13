@@ -105,5 +105,15 @@ every word draft:true.
 - BUILD C and on (633 (b) kennel and memorial, (d) people at the gate, (e) raids by radio, (f) the look grows): each its own round,
   proven by play.
 
+## 6. BUILT (12/13, BUILD 12/13d, a3d6e5103)
+
+BUILD A shipped with the first step of BUILD B: his company's name on every screen of his place (engine titleOf; the map plate, the phone's
+band, the hover card, the tape label, the title, the gate sign, the camera line, the feed); at his place the arrival is his own card (his name
+and HOME, YOURS, one of his people speaking, no elder, no relation bar); the walk round the first time, welcome back and the morning after; HOW
+IT WORKS on the desk; an empty lot after the first build offers the three builds that fix his pains now (engine painDesk, home_base.json
+pains), the old widgets behind MORE. Gate gates/your_place_is_yours_gate.js 13/0 both ways. After pictures records/target/home_base_twelve/
+after_* and gate_*. Still to build, in order: the places (yard, forge, lookout, grinder) among the three and MORE trimmed; the kennel and the
+memorial wall (each needs a piece on the camera); strangers at the gate; a raid heard over the radio; the look by tier.
+
 [bb Battle Brothers' retinue: five chairs at the fire, each a man who fixes one pain of the road, so every pick is a choice]
 [analog horror: the torn tag at his gate in his own crew's name; at night on the IR camera a man he let in says the morning's count]
