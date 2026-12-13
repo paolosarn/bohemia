@@ -1,0 +1,1496 @@
+{
+ "tag": "after",
+ "places": [
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "signs": [],
+   "spots": {
+    "hall": {
+     "kind": "hall",
+     "variant": "WORK",
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "foot": [
+      1472,
+      1089
+     ],
+     "pic": [
+      1429,
+      990,
+      1498,
+      1090
+     ],
+     "drawn": true,
+     "glass": [
+      248,
+      692,
+      297,
+      762
+     ],
+     "board": "2 KIDS"
+    },
+    "bar": {
+     "kind": "bar",
+     "variant": "",
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "foot": [
+      1907,
+      1060
+     ],
+     "pic": [
+      1761,
+      807,
+      2116,
+      1062
+     ],
+     "drawn": true,
+     "glass": [
+      480,
+      564,
+      728,
+      742
+     ],
+     "board": null
+    }
+   },
+   "night": false,
+   "lot": {
+    "key": 1401351638,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "thing": null,
+     "drawn": false,
+     "edge": null,
+     "pic": null,
+     "glass": null
+    }
+   },
+   "name": "THE STRIP (Mob)",
+   "tier": "fortress",
+   "side": false,
+   "nightAsked": false
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "signs": [],
+   "spots": {
+    "hall": {
+     "kind": "hall",
+     "variant": "WORK",
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "foot": [
+      1472,
+      1089
+     ],
+     "pic": [
+      1429,
+      990,
+      1498,
+      1090
+     ],
+     "drawn": true,
+     "glass": [
+      248,
+      692,
+      297,
+      762
+     ],
+     "board": "2 KIDS"
+    },
+    "bar": {
+     "kind": "bar",
+     "variant": "",
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "foot": [
+      1907,
+      1060
+     ],
+     "pic": [
+      1761,
+      807,
+      2116,
+      1062
+     ],
+     "drawn": true,
+     "glass": [
+      480,
+      564,
+      728,
+      742
+     ],
+     "board": null
+    }
+   },
+   "night": true,
+   "lot": {
+    "key": 1401351638,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "thing": null,
+     "drawn": false,
+     "edge": null,
+     "pic": null,
+     "glass": null
+    }
+   },
+   "name": "THE STRIP (Mob)",
+   "tier": "fortress",
+   "side": false,
+   "nightAsked": true
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [],
+   "spots": {
+    "hall": {
+     "kind": "hall",
+     "variant": "WORK",
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "foot": [
+      344,
+      1013
+     ],
+     "pic": [
+      300,
+      910,
+      371,
+      1014
+     ],
+     "drawn": true,
+     "glass": [
+      60,
+      636,
+      109,
+      709
+     ],
+     "board": "ANY WORK"
+    },
+    "bar": {
+     "kind": "bar",
+     "variant": "camp",
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "foot": [
+      1189,
+      441
+     ],
+     "pic": [
+      1039,
+      181,
+      1405,
+      444
+     ],
+     "drawn": true,
+     "glass": [
+      576,
+      126,
+      832,
+      310
+     ],
+     "board": null
+    },
+    "lot": {
+     "kind": "lot",
+     "variant": "",
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "foot": [
+      1528,
+      757
+     ],
+     "pic": [
+      1329,
+      546,
+      1723,
+      762
+     ],
+     "drawn": true,
+     "glass": [
+      779,
+      382,
+      1054,
+      532
+     ],
+     "board": null
+    }
+   },
+   "night": false,
+   "lot": {
+    "key": 1945121903,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "thing": "heap",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1329,
+      546,
+      1723,
+      762
+     ],
+     "glass": [
+      779,
+      382,
+      1054,
+      532
+     ]
+    }
+   },
+   "name": "THE TUNNELS (Homeless)",
+   "tier": "camp",
+   "side": false,
+   "nightAsked": false
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [],
+   "spots": {
+    "hall": {
+     "kind": "hall",
+     "variant": "WORK",
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "foot": [
+      344,
+      1013
+     ],
+     "pic": [
+      300,
+      910,
+      371,
+      1014
+     ],
+     "drawn": true,
+     "glass": [
+      60,
+      636,
+      109,
+      709
+     ],
+     "board": "ANY WORK"
+    },
+    "bar": {
+     "kind": "bar",
+     "variant": "camp",
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "foot": [
+      1189,
+      441
+     ],
+     "pic": [
+      1039,
+      181,
+      1405,
+      444
+     ],
+     "drawn": true,
+     "glass": [
+      576,
+      126,
+      832,
+      310
+     ],
+     "board": null
+    },
+    "lot": {
+     "kind": "lot",
+     "variant": "",
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "foot": [
+      1528,
+      757
+     ],
+     "pic": [
+      1329,
+      546,
+      1723,
+      762
+     ],
+     "drawn": true,
+     "glass": [
+      779,
+      382,
+      1054,
+      532
+     ],
+     "board": null
+    }
+   },
+   "night": true,
+   "lot": {
+    "key": 1945121903,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "thing": "heap",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1329,
+      546,
+      1723,
+      762
+     ],
+     "glass": [
+      779,
+      382,
+      1054,
+      532
+     ]
+    }
+   },
+   "name": "THE TUNNELS (Homeless)",
+   "tier": "camp",
+   "side": false,
+   "nightAsked": true
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [],
+   "spots": {
+    "hall": {
+     "kind": "hall",
+     "variant": "WORK",
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "foot": [
+      344,
+      1013
+     ],
+     "pic": [
+      300,
+      910,
+      371,
+      1014
+     ],
+     "drawn": true,
+     "glass": [
+      60,
+      636,
+      109,
+      709
+     ],
+     "board": "HAVE BOOTS"
+    },
+    "bar": {
+     "kind": "bar",
+     "variant": "camp",
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "foot": [
+      922,
+      891
+     ],
+     "pic": [
+      772,
+      631,
+      1138,
+      894
+     ],
+     "drawn": true,
+     "glass": [
+      389,
+      441,
+      645,
+      625
+     ],
+     "board": null
+    },
+    "lot": {
+     "kind": "lot",
+     "variant": "",
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "foot": [
+      1528,
+      757
+     ],
+     "pic": [
+      1329,
+      546,
+      1723,
+      762
+     ],
+     "drawn": true,
+     "glass": [
+      779,
+      382,
+      1054,
+      532
+     ],
+     "board": null
+    }
+   },
+   "night": false,
+   "lot": {
+    "key": 3730394392,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "thing": "heap",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1329,
+      546,
+      1723,
+      762
+     ],
+     "glass": [
+      779,
+      382,
+      1054,
+      532
+     ]
+    }
+   },
+   "name": "JEAN",
+   "tier": "camp",
+   "side": false,
+   "nightAsked": false
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [],
+   "spots": {
+    "hall": {
+     "kind": "hall",
+     "variant": "WORK",
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "foot": [
+      344,
+      1013
+     ],
+     "pic": [
+      300,
+      910,
+      371,
+      1014
+     ],
+     "drawn": true,
+     "glass": [
+      60,
+      636,
+      109,
+      709
+     ],
+     "board": "HAVE BOOTS"
+    },
+    "bar": {
+     "kind": "bar",
+     "variant": "camp",
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "foot": [
+      922,
+      891
+     ],
+     "pic": [
+      772,
+      631,
+      1138,
+      894
+     ],
+     "drawn": true,
+     "glass": [
+      389,
+      441,
+      645,
+      625
+     ],
+     "board": null
+    },
+    "lot": {
+     "kind": "lot",
+     "variant": "",
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "foot": [
+      1528,
+      757
+     ],
+     "pic": [
+      1329,
+      546,
+      1723,
+      762
+     ],
+     "drawn": true,
+     "glass": [
+      779,
+      382,
+      1054,
+      532
+     ],
+     "board": null
+    }
+   },
+   "night": true,
+   "lot": {
+    "key": 3730394392,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "thing": "heap",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1329,
+      546,
+      1723,
+      762
+     ],
+     "glass": [
+      779,
+      382,
+      1054,
+      532
+     ]
+    }
+   },
+   "name": "JEAN",
+   "tier": "camp",
+   "side": false,
+   "nightAsked": true
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "signs": [],
+   "spots": {
+    "hall": {
+     "kind": "hall",
+     "variant": "WORK",
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "foot": [
+      1472,
+      1089
+     ],
+     "pic": [
+      1429,
+      990,
+      1498,
+      1090
+     ],
+     "drawn": true,
+     "glass": [
+      585,
+      282,
+      614,
+      323
+     ],
+     "board": "2 KIDS"
+    },
+    "bar": {
+     "kind": "bar",
+     "variant": "",
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "foot": [
+      1907,
+      1060
+     ],
+     "pic": [
+      1761,
+      807,
+      2116,
+      1062
+     ],
+     "drawn": true,
+     "glass": [
+      721,
+      207,
+      867,
+      311
+     ],
+     "board": null
+    }
+   },
+   "night": false,
+   "lot": {
+    "key": 1401351638,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "thing": null,
+     "drawn": false,
+     "edge": null,
+     "pic": null,
+     "glass": null
+    }
+   },
+   "name": "THE STRIP (Mob)",
+   "tier": "fortress",
+   "side": true,
+   "nightAsked": false
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "signs": [],
+   "spots": {
+    "hall": {
+     "kind": "hall",
+     "variant": "WORK",
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "foot": [
+      1472,
+      1089
+     ],
+     "pic": [
+      1429,
+      990,
+      1498,
+      1090
+     ],
+     "drawn": true,
+     "glass": [
+      585,
+      282,
+      614,
+      323
+     ],
+     "board": "2 KIDS"
+    },
+    "bar": {
+     "kind": "bar",
+     "variant": "",
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "foot": [
+      1907,
+      1060
+     ],
+     "pic": [
+      1761,
+      807,
+      2116,
+      1062
+     ],
+     "drawn": true,
+     "glass": [
+      721,
+      207,
+      867,
+      311
+     ],
+     "board": null
+    }
+   },
+   "night": true,
+   "lot": {
+    "key": 1401351638,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "thing": null,
+     "drawn": false,
+     "edge": null,
+     "pic": null,
+     "glass": null
+    }
+   },
+   "name": "THE STRIP (Mob)",
+   "tier": "fortress",
+   "side": true,
+   "nightAsked": true
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [],
+   "spots": {
+    "hall": {
+     "kind": "hall",
+     "variant": "WORK",
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "foot": [
+      344,
+      1013
+     ],
+     "pic": [
+      300,
+      910,
+      371,
+      1014
+     ],
+     "drawn": true,
+     "glass": [
+      123,
+      284,
+      152,
+      326
+     ],
+     "board": "ANY WORK"
+    },
+    "bar": {
+     "kind": "bar",
+     "variant": "camp",
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "foot": [
+      1189,
+      441
+     ],
+     "pic": [
+      1039,
+      181,
+      1405,
+      444
+     ],
+     "drawn": true,
+     "glass": [
+      426,
+      -15,
+      576,
+      93
+     ],
+     "board": null
+    },
+    "lot": {
+     "kind": "lot",
+     "variant": "",
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "foot": [
+      1528,
+      757
+     ],
+     "pic": [
+      1329,
+      546,
+      1723,
+      762
+     ],
+     "drawn": true,
+     "glass": [
+      545,
+      135,
+      706,
+      223
+     ],
+     "board": null
+    }
+   },
+   "night": false,
+   "lot": {
+    "key": 1945121903,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "thing": "heap",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1329,
+      546,
+      1723,
+      762
+     ],
+     "glass": [
+      545,
+      135,
+      706,
+      223
+     ]
+    }
+   },
+   "name": "THE TUNNELS (Homeless)",
+   "tier": "camp",
+   "side": true,
+   "nightAsked": false
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [],
+   "spots": {
+    "hall": {
+     "kind": "hall",
+     "variant": "WORK",
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "foot": [
+      344,
+      1013
+     ],
+     "pic": [
+      300,
+      910,
+      371,
+      1014
+     ],
+     "drawn": true,
+     "glass": [
+      123,
+      284,
+      152,
+      326
+     ],
+     "board": "ANY WORK"
+    },
+    "bar": {
+     "kind": "bar",
+     "variant": "camp",
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "foot": [
+      1189,
+      441
+     ],
+     "pic": [
+      1039,
+      181,
+      1405,
+      444
+     ],
+     "drawn": true,
+     "glass": [
+      426,
+      -15,
+      576,
+      93
+     ],
+     "board": null
+    },
+    "lot": {
+     "kind": "lot",
+     "variant": "",
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "foot": [
+      1528,
+      757
+     ],
+     "pic": [
+      1329,
+      546,
+      1723,
+      762
+     ],
+     "drawn": true,
+     "glass": [
+      545,
+      135,
+      706,
+      223
+     ],
+     "board": null
+    }
+   },
+   "night": true,
+   "lot": {
+    "key": 1945121903,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "thing": "heap",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1329,
+      546,
+      1723,
+      762
+     ],
+     "glass": [
+      545,
+      135,
+      706,
+      223
+     ]
+    }
+   },
+   "name": "THE TUNNELS (Homeless)",
+   "tier": "camp",
+   "side": true,
+   "nightAsked": true
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [],
+   "spots": {
+    "hall": {
+     "kind": "hall",
+     "variant": "WORK",
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "foot": [
+      344,
+      1013
+     ],
+     "pic": [
+      300,
+      910,
+      371,
+      1014
+     ],
+     "drawn": true,
+     "glass": [
+      123,
+      284,
+      152,
+      326
+     ],
+     "board": "HAVE BOOTS"
+    },
+    "bar": {
+     "kind": "bar",
+     "variant": "camp",
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "foot": [
+      922,
+      891
+     ],
+     "pic": [
+      772,
+      631,
+      1138,
+      894
+     ],
+     "drawn": true,
+     "glass": [
+      316,
+      170,
+      466,
+      277
+     ],
+     "board": null
+    },
+    "lot": {
+     "kind": "lot",
+     "variant": "",
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "foot": [
+      1528,
+      757
+     ],
+     "pic": [
+      1329,
+      546,
+      1723,
+      762
+     ],
+     "drawn": true,
+     "glass": [
+      545,
+      135,
+      706,
+      223
+     ],
+     "board": null
+    }
+   },
+   "night": false,
+   "lot": {
+    "key": 3730394392,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "thing": "heap",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1329,
+      546,
+      1723,
+      762
+     ],
+     "glass": [
+      545,
+      135,
+      706,
+      223
+     ]
+    }
+   },
+   "name": "JEAN",
+   "tier": "camp",
+   "side": true,
+   "nightAsked": false
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [],
+   "spots": {
+    "hall": {
+     "kind": "hall",
+     "variant": "WORK",
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "foot": [
+      344,
+      1013
+     ],
+     "pic": [
+      300,
+      910,
+      371,
+      1014
+     ],
+     "drawn": true,
+     "glass": [
+      123,
+      284,
+      152,
+      326
+     ],
+     "board": "HAVE BOOTS"
+    },
+    "bar": {
+     "kind": "bar",
+     "variant": "camp",
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "foot": [
+      922,
+      891
+     ],
+     "pic": [
+      772,
+      631,
+      1138,
+      894
+     ],
+     "drawn": true,
+     "glass": [
+      316,
+      170,
+      466,
+      277
+     ],
+     "board": null
+    },
+    "lot": {
+     "kind": "lot",
+     "variant": "",
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "foot": [
+      1528,
+      757
+     ],
+     "pic": [
+      1329,
+      546,
+      1723,
+      762
+     ],
+     "drawn": true,
+     "glass": [
+      545,
+      135,
+      706,
+      223
+     ],
+     "board": null
+    }
+   },
+   "night": true,
+   "lot": {
+    "key": 3730394392,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "thing": "heap",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1329,
+      546,
+      1723,
+      762
+     ],
+     "glass": [
+      545,
+      135,
+      706,
+      223
+     ]
+    }
+   },
+   "name": "JEAN",
+   "tier": "camp",
+   "side": true,
+   "nightAsked": true
+  }
+ ],
+ "camp": {
+  "up": {
+   "order": [
+    "fire",
+    "tent",
+    "cart",
+    "supplies",
+    "retinue",
+    "lot"
+   ],
+   "signs": [],
+   "spots": {
+    "lot": {
+     "kind": "lot",
+     "variant": "",
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "foot": [
+      224,
+      1632
+     ],
+     "pic": [
+      24,
+      1421,
+      418,
+      1637
+     ],
+     "drawn": true,
+     "glass": [
+      -19,
+      550,
+      143,
+      638
+     ],
+     "board": null
+    }
+   },
+   "lot": {
+    "key": 258630162,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "thing": "heap",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      24,
+      1421,
+      418,
+      1637
+     ],
+     "glass": [
+      -19,
+      550,
+      143,
+      638
+     ]
+    }
+   }
+  },
+  "side": {
+   "order": [
+    "fire",
+    "tent",
+    "cart",
+    "supplies",
+    "retinue",
+    "lot"
+   ],
+   "signs": [],
+   "spots": {
+    "lot": {
+     "kind": "lot",
+     "variant": "",
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "foot": [
+      708,
+      1052
+     ],
+     "pic": [
+      508,
+      841,
+      902,
+      1057
+     ],
+     "drawn": true,
+     "glass": [
+      143,
+      225,
+      321,
+      322
+     ],
+     "board": null
+    }
+   },
+   "lot": {
+    "key": 258630162,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "thing": "heap",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      508,
+      841,
+      902,
+      1057
+     ],
+     "glass": [
+      143,
+      225,
+      321,
+      322
+     ]
+    }
+   }
+  }
+ },
+ "errors": []
+}

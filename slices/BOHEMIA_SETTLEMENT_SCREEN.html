@@ -435,6 +435,7 @@ html body #sheet .hire .hstats span.up{color:#0f2a06;font-weight:bold}html body 
 <script src="../engine/bohemia_unique_name.js"></script>  <!-- FIXES item 10 (rule 351(b)): no two men in the company share a name; the hire lock below names a taken man with a new surname -->
 <script src="../engine/bohemia_hire_lock.js"></script>  <!-- A HIRE IS LOCKED IN (rule 295): his name is his own in the company -->
 <script src="bohemia_injury_card.js"></script>  <!-- CAMP __THE_CLINIC_HALVES_BOTH__: the one card the clinic and the crew card both draw -->
+<script src="bohemia_place_spots.js"></script>  <!-- TOWN THREE 12/13 (rule 634): the hall, the bar and the scavenge ground are real things of the place (the men round a burn barrel, a plank bar, a dumpster and a gutted car), never a plate -->
 <!-- __BUILD_ON_THE_SCREEN__ scripts (LIFE+CITY 10/9) -->
 <script src="../engine/bohemia_century.js"></script>
 <script src="../engine/bohemia_housing.js"></script>
@@ -515,6 +516,7 @@ function placeTraits(){
   refugeeTraits().forEach(function(t){ if(!has(t)) S.traits.unshift(t); });
   ledgerTraits().forEach(function(t){ if(!has(t)) S.traits.unshift(t); });
   leaderTraits().forEach(function(t){ if(!has(t)) S.traits.unshift(t); });   /* FACTIONS TWO __THE_LEADERS_TALK__: what two leaders did, said first */
+  try{ lotByTier(); }catch(e){}   /* TOWN THREE (rule 634(c)): a raid that lands late opens the wrecked ground; a recovered town shuts it */
 }
 /* FACTIONS TWO 12/6 __THE_LEADERS_TALK__ (rule 527(b)): the web's situation cards (engine/bohemia_leaders.js at(): Battle Brothers' Well
    Supplied, Ambushed Trade Routes, Mustering Troops, Preparing Feast, Short on Food, Disbanded Troops...), already in this screen's card
@@ -4044,6 +4046,7 @@ function pickVariant(onlyPic){   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: onlyPic, 
     if(ix*iy > .5*(b[2]-b[0])*(b[3]-b[1])){ (VAR.coveredBoxes = VAR.coveredBoxes || {})[k] = 'arena'; delete VAR.boxes[k]; ORDER = ORDER.filter(function(o){ return o !== k; }); } });   /* __THE_ARENA__ (ARENA, rule 375): the Mob's pit, last in the order so every other door keeps its man; nobody walks into the pool */
   }
   if(!onlyPic){ placeTraits(); restock(); }
+  try{ lotByTier(); }catch(e){}   /* TOWN THREE (rule 634(c)): scavenging only on low ground */
   if(own){ var __tp = null; try{ __tp = window.top && window.top !== window && typeof window.top.bohemiaAfterFirstPlay === 'function' ? window.top.bohemiaAfterFirstPlay : null; }catch(e){ __tp = null; }
     /* __FIRST_PLAY_IS_LIGHT__ (PLUMBER 6, rule 418(a)): the shapes he is not holding (8 pictures, about 2 MB a town) come after first
        play; the one on his glass is asked by pickVariant as before, and a turn before they are in keeps the town as it was until
@@ -4591,7 +4594,7 @@ function crewGround(taken, room){
   var doors = ORDER.filter(function(k){ return VAR.boxes[k] && k !== 'build'; }).map(function(k){ var b = VAR.boxes[k]; return {x:(b[0]+b[2])/2, y:b[3], w:Math.max(70, (b[2]-b[0])*.25), k:k, b:b}; });
   /* where a finger on him would be a finger on a building or its sign (over those only a body answers, so his target would shrink) */
   var cw = Math.max(h * .17, 24 / (view.s || 1)), taps = ORDER.filter(function(k){ return VAR.boxes[k]; }).map(function(k){ return tapBox(k); })
-    .concat(Object.keys(DOOR_SIGNS).map(function(k){ return signRect(k); }).filter(Boolean));
+    .concat(spotRects());   /* TOWN THREE: and every thing of the place already laid (the barrel, the bar, the heap) */
   for(var y = Math.round(H * .25); y < H - 14; y += 24) for(var x = 50; x < W - 50; x += 28){
     if(leadBlocked(x, y, 4)) continue;
     if(bodyInPad(x, y)) continue;   /* __NOTHING_TAPPABLE_UNDER_THE_PHONE__: never on the phone's own ground */
@@ -4786,117 +4789,127 @@ function busyAt(w, now){
   if(t < 2*D + w.stop){ var u = t - D - w.stop; return {x:w.b - v*u, turn:'W', walking:u}; }
   return {x:w.a, turn:w.face, working:t - 2*D - w.stop};
 }
-/* THE DOORS NAME THEMSELVES IN PICTURES (RUN TWO [the ten changes: the town and the hire] round 2, rule 133, TUNING's change 7:
-   'a flickering sign that is a picture... still no words on the picture'; measured on the demo, 12 aimed taps found the barber, the
-   doc, the stall, the smith, the Elder at a desk and the lot, never the hiring post or the bar). The two a stranger never found
-   hang a sign over their door: a pistol over the post (men with guns, for hire), a bottle over the bar; each is COOK's own 3D
-   render of the thing (slices/market_icons, swapped in through the rig), on a dark plate, lit, flickering on the beat with a
-   dropout now and then (analog horror, never a clean neon); it stays after he has been in (a sign is a name; only the glow goes).
-   The board needs none: every stranger found the Elder's desk. A tap on a sign is a tap on its building (tapBox holds it). */
-var DOOR_SIGNS = {hall:'men', bar:'w_bottles'}, SIGN_IM = {}, SIGN_AT = .58;
-Object.keys(DOOR_SIGNS).forEach(function(k){ if(DOOR_SIGNS[k] === 'men') return; var im = new Image(); im.src = 'market_icons/' + DOOR_SIGNS[k] + '.png'; SIGN_IM[k] = im; });
-/* __SCAVENGE_IN_SIGHT__ (TOWN ONE 12/12, VAMILY rule 629; Paolo 12/12: 'we had a mini game where it was the Deadshot dial, and you can
-   go scavenging for supplies and shit. What's up with that?'). MEASURED before (records/target/town_one/MEASURE_before.json): all 26
-   places carry the lot, it hung no sign and named itself only under a finger already on it, so a player who did not know never found
-   the game; the camp had no lot at all. The lot now hangs its own plate like the post and the bar, one hand-painted word, SCAVENGE,
-   flickering on the beat with the same dropout; when the lot is picked clean the same plate says so in one short line, dim and unlit.
-   A tap on it is a tap on the lot (signAt). The camp gets the same plate on open ground beside its supplies (campLot). Rule 629 is
-   newer than the 'no words on the picture' of rule 133, so this one plate carries a word; draft:true. */
-DOOR_SIGNS.lot = 'scav';
-var SCAV_SIGN = {key:null, cv:null};
-function scavSignWord(){ var l = left(), live = deadLeft() > 0 || (l.left > 0 && !!window.BohemiaScavenge); return live ? 'SCAVENGE' : 'PICKED CLEAN'; }
-function scavSign(){
-  var w = scavSignWord(); if(SCAV_SIGN.key === w && SCAV_SIGN.cv) return SCAV_SIGN.cv;
-  var W = 150, H = 120, cv = SCAV_SIGN.cv || document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d');
-  var clean = w !== 'SCAVENGE', fam = 'BohemiaCasing,ui-monospace,Menlo,monospace';
-  x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = clean ? 'rgb(150,136,110)' : 'rgb(236,220,178)';
-  if(clean){ x.font = 'bold 30px ' + fam; x.fillText('PICKED', W/2, H*.36); x.fillText('CLEAN', W/2, H*.66); }
-  else { x.font = 'bold 27px ' + fam; var tw = x.measureText(w).width; if(tw > W*.96){ x.font = 'bold ' + Math.floor(27 * W*.96 / tw) + 'px ' + fam; } x.fillText(w, W/2, H*.5);
-    x.fillRect(W*.16, H*.72, W*.68, 3); }   /* a painted stroke under the word */
-  SCAV_SIGN.key = w; SCAV_SIGN.cv = cv; return cv;
+/* ==== __REAL_THINGS_NOT_SIGNS__ (TOWN THREE 12/13/26, VAMILY rule 634 (a)(b)(c); his standing screen laws 13 and 14. Paolo 12/13,
+   his screenshot of a camp with three dark square signs on black sticks: 'You can't just fucking put like a black sign with a black
+   stick underneath and call it a day for our game... where to recruit people, where you could get a drink to boost morale, or you can
+   scavenge. It can never happen like this ever again, bro. Ever.'). MEASURED before (records/target/town_three/SHOTS_before.json):
+   all 26 places and his camp hung the same three dark plates (the hall's three silhouettes, the bar's bottle, the lot's word
+   SCAVENGE), from one drawer (drawSigns, signRect, menSign, scavSign, scavEdge); in a camp the bar's plate hung over bare sand. That
+   drawer is DELETED. Each spot is now the real thing of that place (slices/bohemia_place_spots.js), drawn in depth with the people:
+     hall  the men who want work round a burn barrel, torn cardboard with their asks, one board on the front man's chest
+     bar   a plank on two drums, bottles, coolers, the barman behind it, a string of bulbs behind him (a tarp roof in a camp)
+     lot   an open dumpster and a gutted car; a glint on the beat; picked clean, dark and the trash pulled out
+   A tap on the thing is a tap on its door. Under his finger the thing itself catches the light (never a rectangle of picture).
+   The design: records/BOHEMIA_TOWN_THREE_REAL_THINGS_NOT_SIGNS_12_13_26.md. ==== */
+var SPOT_KINDS = ['hall', 'bar', 'lot'];
+try{ if(window.BohemiaPlaceSpots) BohemiaPlaceSpots.load(''); }catch(e){}
+function spotZ(){ return personH() / ((window.BohemiaPlaceSpots && BohemiaPlaceSpots.MAN_PX) || 98); }
+function scavLive(){ var l = left(); return deadLeft() > 0 || (l.left > 0 && !!window.BohemiaScavenge); }
+function spotVariant(k){
+  if(k === 'bar') return (S.camp || (S.place && S.place.tier === 'camp')) ? 'camp' : '';   /* a camp's bar is a tarp shebeen; a town's spills out of its door */
+  if(k === 'lot') return scavLive() ? '' : 'clean';
+  if(k === 'hall') return 'WORK';
+  return '';
 }
-/* THE HALL'S SIGN IS ITS MEN (WORLD 26 12/5, ask row 872, EYES FIVE 3(c): 'the hall's pistol now reads as a gun shop': the pistol hung
-   in all thirteen towns, six with no gun shop, beside COOK EIGHT's rifle over the real one). Now the hall's plate shows three men
-   standing in a row, cut from the men at its post (their own rig stills, the town's crowd when the post is thin), in the plate's bone
-   as one silhouette each: men waiting for work, never a gun. Built once a town and a hand of men; the plate, its flicker and its tap are
-   drawSigns' as before. draft:true (DIRECTION's to golden) */
-var MEN_SIGN = {key:null, cv:null};
-function menSignLooks(){ var L = postMen().map(function(r){ return r.look; }); if(L.length < 3) folkList().forEach(function(p){ if(L.length < 3 && p.crowd && p.look && L.indexOf(p.look) < 0) L.push(p.look); }); return L.slice(0, 3); }
-function menSign(){
-  var B = window.BohemiaRigBodies; if(!B || !B.standing || !VAR) return null;
-  var L = menSignLooks(), E = L.map(function(l){ return B.standing(l, 'S'); }), got = E.filter(function(e){ return e && e.im; }).length; if(!got) return null;
-  var key = (S.place && S.place.name) + ':' + L.join(',') + ':' + got; if(MEN_SIGN.key === key && MEN_SIGN.cv) return MEN_SIGN.cv;
-  if(MEN_SIGN.cv){ MEN_SIGN.cv.width = 0; MEN_SIGN.cv.height = 0; }   /* the last town's plate, let go */
-  var W = 150, H = 120, cv = document.createElement('canvas'); cv.width = W; cv.height = H; var x = cv.getContext('2d'), t = document.createElement('canvas'), tx = t.getContext('2d');
-  [0, 2, 1].forEach(function(i){ var e = E[i]; if(!e || !e.im) return;   /* the two at the sides first, the middle man in front */
-    var fh = (i === 1 ? .96 : .82) * H, k = fh / (B.FIG_H || 108), w = e.im.naturalWidth * k, h = e.im.naturalHeight * k, cx0 = W * [.27, .5, .73][i], foot = (e.foot || e.im.naturalHeight) * k;
-    t.width = Math.ceil(w); t.height = Math.ceil(h); tx.imageSmoothingEnabled = true; tx.drawImage(e.im, 0, 0, w, h);
-    tx.globalCompositeOperation = 'source-in'; tx.fillStyle = i === 1 ? 'rgb(236,220,178)' : 'rgb(196,180,140)'; tx.fillRect(0, 0, t.width, t.height); tx.globalCompositeOperation = 'source-over';
-    x.drawImage(t, Math.round(cx0 - (e.mid || e.im.naturalWidth / 2) * k), Math.round(H - 2 - foot)); });
-  t.width = 0; t.height = 0;
-  MEN_SIGN.key = key; MEN_SIGN.cv = cv; return cv;
+function spotArt(k){ var P = window.BohemiaPlaceSpots; return P && VAR && VAR.boxes[k] && ORDER.indexOf(k) >= 0 ? P.bake(k, spotVariant(k)) : null; }
+/* the scavenge ground: the heap laid on the lot's own ground, the first place near the lot that covers no other door, nobody's body,
+   no building (the walk's blocks) and stays inside the picture */
+function lotGround(A, z, b){
+  var W = (A.hot[2] - A.hot[0]) * z, H = (A.hot[3] - A.hot[1]) * z, cx0 = (b[0] + b[2]) / 2, PW = picW(), PH = picH(), ph = personH();
+  var doors = ORDER.filter(function(o){ return o !== 'lot' && o !== 'build' && VAR.boxes[o]; }).map(function(o){ return VAR.boxes[o]; });
+  var bodies = (VAR.folk || []).map(function(q){ return [q.x - ph*.2, q.y - ph, q.x + ph*.2, q.y]; });
+  var bl = null; try{ bl = walkBlocks(); }catch(e){}
+  var best = null, bs = Infinity;
+  [0, -.25, .25, -.5, .5, -.8, .8].forEach(function(fx){ [0, -.2, .15, -.4, .3].forEach(function(fy){
+    var fxp = cx0 + fx * W, fyp = Math.min(PH - 4, b[3] + fy * H), r = [fxp + (A.hot[0] - A.foot[0]) * z, fyp + (A.hot[1] - A.foot[1]) * z, fxp + (A.hot[2] - A.foot[0]) * z, fyp + (A.hot[3] - A.foot[1]) * z];
+    var sc = 0, ov = function(q, wgt){ var ix = Math.min(r[2], q[2]) - Math.max(r[0], q[0]), iy = Math.min(r[3], q[3]) - Math.max(r[1], q[1]); if(ix > 0 && iy > 0) sc += ix * iy * wgt; };
+    doors.forEach(function(q){ ov(q, 3); }); bodies.forEach(function(q){ ov(q, 1); });
+    if(r[0] < 4 || r[2] > PW - 4 || r[1] < 4) sc += 1e6;
+    if(bl) for(var i = 0; i < 5; i++) for(var j = 0; j < 3; j++){ var sx = r[0] + (i + .5) / 5 * (r[2] - r[0]), sy = r[3] - (j + .5) / 3 * H * .45; try{ if(leadBlocked(sx, sy)) sc += W * H * .06; }catch(e){} }   /* its feet on open ground, never on a roof */
+    sc += (Math.abs(fx) + Math.abs(fy)) * 40;
+    if(sc < bs){ bs = sc; best = {x:fxp, y:fyp}; } }); });
+  return best;
 }
-function signIm(k){ if(DOOR_SIGNS[k] === 'men') return menSign(); if(DOOR_SIGNS[k] === 'scav') return scavSign(); var im = SIGN_IM[k]; return im && im.complete && im.naturalWidth ? im : null; }
-function signRect(k){   /* in picture pixels: a plate over the door, the upper part of the front */
-  var b = VAR && VAR.boxes[k]; if(!b || ORDER.indexOf(k) < 0) return null;
-  var ck = k + ':' + Math.round(personH()) + (VAR.comp ? ':' + (folkList(), VAR.folkKey || '') : ''); if(VAR.signs && VAR.signs[ck]) return VAR.signs[ck];
-  /* over a building's front, or, where the post is a rail the men stand along, over their heads (a sign the people never cover) */
-  var w = Math.min(140, Math.max(110, (b[2]-b[0])*.28)), h = w*.8, x = (b[0]+b[2])/2 - w/2, up = personH()*1.2 + h/2 > (b[3]-b[1])*SIGN_AT;
-  var y = b[3] - Math.max((b[3]-b[1])*SIGN_AT, personH()*1.2 + h/2) - h/2;
-  /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: a composition that packs the post under the stall (COOK's tall fortresses) put the post's sign
-     on the stall's middle and its keeper, so a tap on the stall opened the post (measured 10/26 on Caravans and Mob upright). The
-     plate never lies on another building: it keeps its place when that is clear, else the nearest clear place over its own rail
-     or front, a size smaller if it must */
-  var others = (!VAR.comp && k !== 'lot') ? [] : ORDER.filter(function(o){ return o !== k && VAR.boxes[o]; }).map(function(o){ return VAR.boxes[o]; });   /* __SCAVENGE_IN_SIGHT__: the lot's plate (new 12/12) keeps off every other door in every picture */   /* the tier pictures' plates stay where they were set by eye */
-  var bodies = []; if(VAR.comp) try{ var ph = personH(); folkList().forEach(function(q){ bodies.push([q.x - ph*.2, q.y - ph, q.x + ph*.2, q.y]); }); }catch(e){}   /* never over a man's body either */
-  var over = function(r){ var a = 0; others.concat(bodies).forEach(function(q){ var ix = Math.min(r[2], q[2]) - Math.max(r[0], q[0]), iy = Math.min(r[3], q[3]) - Math.max(r[1], q[1]); if(ix > 0 && iy > 0) a += ix*iy; }); return a; };
-  var best = [x, y, x + w, y + h], bo = over(best), bd = 0;
-  if(bo > 0) [1, .82, .66].forEach(function(f){ var w2 = w*f, h2 = h*f;
-    for(var yy = b[1] - h2*1.2; yy <= b[3] - h2*.6; yy += h2/4) for(var xx = b[0] - w2*.4; xx <= b[2] - w2*.6; xx += w2/4){
-      var r = [xx, yy, xx + w2, yy + h2], o = over(r), dd = Math.hypot(xx + w2/2 - (x + w/2), yy + h2/2 - (y + h/2)) + (1 - f) * 400;
-      if(o < bo - 1 || (Math.abs(o - bo) <= 1 && dd < bd)){ best = r; bo = o; bd = dd; } } });
-  var out = up ? best.concat([b[3]]) : best;   /* a fifth number: a pole down to the ground the rail stands on */
-  (VAR.signs || (VAR.signs = {}))[ck] = out; return out;
+/* where each thing stands, in picture px: its foot, its tap rect (and the bar's back layer behind the barman) */
+function spotPlace(k){
+  if(!VAR || !VAR.boxes[k] || ORDER.indexOf(k) < 0) return null;
+  var A = spotArt(k); if(!A) return null;
+  var z = spotZ(), ck = [k, Math.round(personH()), VAR.folkKey || '', A.v, VAR.src || '', VAR.campLot ? VAR.campLot.join(',') : '', VAR.boxes[k].join(',')].join(':');
+  var C = VAR.spotAt || (VAR.spotAt = {}); if(C[k] && C[k].ck === ck) return C[k];
+  var b = VAR.boxes[k], folk = VAR.folk || [], at = null, backY = null, man = null;
+  if(k === 'hall'){   /* in the gap the men's line leaves at the door's tap spot (WORLD 19), a step in front of them: they stand round it */
+    var P = folk.filter(function(p){ return p.post; }).sort(function(a, c){ return a.x - c.x; }), tb = tapBox('hall'), mx = (tb[0] + tb[2]) / 2;
+    var Lf = P.filter(function(p){ return p.x < mx; }), Rt = P.filter(function(p){ return p.x >= mx; }), a = Lf[Lf.length - 1], c = Rt[0];
+    if(a && c){ at = {x:(a.x + c.x) / 2, y:Math.max(a.y, c.y) + 8}; man = a; }
+    else if(P.length){ at = {x:P[0].x + personH() * .45, y:P[0].y + 8}; man = P[0]; }
+    else at = {x:mx, y:Math.min(picH() - 4, b[3] + 30)};
+  } else if(k === 'bar'){   /* the counter in front of the barman, so he serves from behind it; the poles and bulbs behind him */
+    var kp = folk.filter(function(p){ return p.keeper && p.k === 'bar'; })[0];
+    if(kp){ at = {x:kp.x, y:Math.min(picH() - 2, kp.y + 24 * z)}; backY = kp.y - 3; }
+    else { at = {x:(b[0] + b[2]) / 2, y:Math.min(picH() - 4, b[3] + 20)}; backY = at.y - 26 * z; }
+  } else if(k === 'lot') at = lotGround(A, z, VAR.campLot || b);
+  if(!at) return null;
+  var r = [at.x + (A.hot[0] - A.foot[0]) * z, at.y + (A.hot[1] - A.foot[1]) * z, at.x + (A.hot[2] - A.foot[0]) * z, at.y + (A.hot[3] - A.foot[1]) * z];
+  if(A.back && backY != null){ var Bk = A.back; r = [Math.min(r[0], at.x - Bk.foot[0] * z), Math.min(r[1], backY - Bk.foot[1] * z + 20 * z), Math.max(r[2], at.x + (Bk.w - Bk.foot[0]) * z), r[3]]; }
+  var o = {k:k, ck:ck, A:A, x:at.x, y:at.y, backY:backY, r:r.map(Math.round), seed:seedOf(S.place.name + ':spot:' + k) % 97, man:man ? (man.rid != null ? man.rid : man.look) : null,
+    word:man ? BohemiaPlaceSpots.words(seedOf(S.place.name + ':board:' + (man.rid || man.look))) : null};
+  C[k] = o; return o;
 }
-/* __SCAVENGE_IN_SIGHT__: MEASURED upright (390 x 844), 18 of the 26 lots' plates hung off the glass at the fit (the town pictures are wider
-   than an upright phone). A plate wholly off the glass is drawn at that edge instead, at its own height (kept off the phone), with an
-   arrow to the lot; a tap on it pans to the lot and opens it. Sideways every plate is on the glass and this never draws. */
-function scavEdge(x, y, w, h){
-  var GW = view.W, GH = view.H, m = 6; if(!(GW > 40)) return null;
-  if(x + w > m && x < GW - m) return null;   /* some of it is on the glass: it hangs where it is */
-  var ar = x >= GW - m ? 1 : -1, ex = ar > 0 ? GW - w - m - 8 : m + 8, ey = Math.max(m + 40, Math.min(GH - h - m, y));
-  var P = FIT.phone, D = scavDoorsOnGlass(), lo = m + 40, hi = GH - h - m;
-  var clear = function(yy){ var r = [ex - 10, yy - 6, ex + w + 10, yy + h + 6];
-    if(P && r[0] < P.right && r[2] > P.left && r[3] > P.top - 4 && r[1] < P.bottom) return false;   /* never on the phone */
-    return !D.some(function(q){ return r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]; }); };   /* never on another door */
-  for(var st = 0; st < 24; st++){ var yy = ey + (st % 2 ? -1 : 1) * Math.ceil(st / 2) * (h * .5); if(yy < lo || yy > hi) continue; if(clear(yy)) return [Math.round(ex), Math.round(yy), Math.round(w), Math.round(h), ar]; }
-  return null;   /* no clear place on the edge: the plate stays over the lot itself, off the glass, and he pans to it */
+function spotRects(){ var C = (VAR && VAR.spotAt) || {}; return SPOT_KINDS.map(function(k){ return C[k] && ORDER.indexOf(k) >= 0 ? C[k].r : null; }).filter(Boolean); }   /* read only: what is already laid (the crew keeps off it) */
+function spotO(sp, s, now){ return {x:view.ox + sp.x*s, y:view.oy + sp.y*s, k:spotZ()*s, night:!!view.night, now:now, t0:t0, seed:sp.seed, dusk:function(c){ return duskOf({im:c}); },
+  backY:sp.backY != null ? view.oy + sp.backY*s : null}; }
+/* in depth with everybody: drawPeople hands its list */
+function spotItems(items, s, now){
+  view.spotsDrawn = {}; if(!VAR || view.noSigns || !window.BohemiaPlaceSpots) return;
+  SPOT_KINDS.forEach(function(k){ var sp = spotPlace(k); if(!sp) return; var o = spotO(sp, s, now);
+    items.push({y:sp.y, draw:function(){ BohemiaPlaceSpots.drawFront(cx, sp.A, o); view.spotsDrawn[k] = true; }});
+    if(sp.A.back && sp.backY != null) items.push({y:sp.backY, draw:function(){ BohemiaPlaceSpots.drawBack(cx, sp.A.back, Object.assign({}, o, {y:o.backY})); }}); });
 }
-function scavDoorsOnGlass(){ return ORDER.filter(function(k){ return k !== 'lot' && VAR.boxes[k]; }).map(function(k){ var b = tapBox(k); return [view.ox + b[0]*view.s, view.oy + b[1]*view.s, view.ox + b[2]*view.s, view.oy + b[3]*view.s]; }); }
-function drawSigns(s, poles){
-  if(!VAR || view.noSigns) return;
-  var bt = (performance.now() - t0) / 500, six = Math.floor(bt * 4);
-  Object.keys(DOOR_SIGNS).forEach(function(k, i){
-    var r = signRect(k), im = signIm(k); if(!r || !im) return;
-    var x = view.ox + r[0]*s, y = view.oy + r[1]*s, w = (r[2]-r[0])*s, h = (r[3]-r[1])*s;
-    if(k === 'lot'){ view.lotEdge = null; var ed = scavEdge(x, y, w, h); if(ed){ if(poles) return; x = ed[0]; y = ed[1]; r = r.slice(0, 4); view.lotEdge = ed; } }   /* __SCAVENGE_IN_SIGHT__: a lot off the glass hangs its plate at the edge, pointing to it */
-    var drop = ((Math.imul(six + 1, 2654435761) ^ (i * 97)) >>> 0) % 23 === 0;   /* one sixteenth in about 23 the tube drops out */
-    var lit = drop ? .3 : .82 + .18*Math.max(0, Math.sin(bt*Math.PI));
-    if(k === 'lot' && SCAV_SIGN.key !== 'SCAVENGE') lit = .55;   /* __SCAVENGE_IN_SIGHT__: picked clean, the tube is off */
-    if(poles){ if(r[4] != null){ cx.fillStyle = 'rgba(28,22,16,.95)'; cx.fillRect(Math.round(x + w/2 - Math.max(1, s*4)), Math.round(y + h), Math.max(2, Math.round(s*8)), Math.round(view.oy + r[4]*s - (y + h))); } return; }   /* the pole */
-    cx.save();
-    cx.fillStyle = 'rgba(10,8,6,.86)'; cx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
-    cx.strokeStyle = 'rgba(200,170,110,' + (.35 + .3*lit) + ')'; cx.lineWidth = Math.max(1, s*3); cx.strokeRect(Math.round(x)+.5, Math.round(y)+.5, Math.round(w)-1, Math.round(h)-1);
-    var nw = im.naturalWidth || im.width, nh = im.naturalHeight || im.height, f = Math.min(w*.8/nw, h*.8/nh), iw = nw*f, ih = nh*f;
-    cx.globalAlpha = lit; cx.imageSmoothingEnabled = true;
-    cx.drawImage(im, Math.round(x + (w-iw)/2), Math.round(y + (h-ih)/2), Math.round(iw), Math.round(ih));
-    cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = lit*.25; cx.drawImage(im, Math.round(x + (w-iw)/2), Math.round(y + (h-ih)/2), Math.round(iw), Math.round(ih));   /* the tube's own light */
-    if(k === 'lot' && view.lotEdge){ var ar = view.lotEdge[4], ay = y + h/2, ax = ar > 0 ? x + w + 2 : x - 2, aw = Math.max(5, h*.22);   /* the arrow to the lot */
-      cx.globalAlpha = lit; cx.fillStyle = 'rgba(236,220,178,.9)'; cx.beginPath(); cx.moveTo(ax + ar*aw, ay); cx.lineTo(ax, ay - aw); cx.lineTo(ax, ay + aw); cx.closePath(); cx.fill(); }
-    cx.restore();
-  });
-  view.signs = Object.keys(DOOR_SIGNS).filter(function(k){ return !!signRect(k); });
+/* the board on the front man at the barrel, drawn with him */
+function spotBoardWrap(p, fn, s, now, H){
+  var sp = VAR && VAR.spotAt && VAR.spotAt.hall; if(!p.post || !sp || sp.man == null || (p.rid != null ? p.rid : p.look) !== sp.man || view.noSigns || !window.BohemiaPlaceSpots) return fn;
+  return function(){ fn(); try{ BohemiaPlaceSpots.board(cx, view.ox + p.x*s, view.oy + p.y*s, H, sp.word, view.still ? p.face : turnOf(p, now), spotO(sp, s, now)); view.spotBoard = sp.word; }catch(e){} };
 }
+/* the light the barrel throws: on the ground before the people, on them after */
+function spotsLight(s, over){
+  if(!VAR || view.noSigns || !window.BohemiaPlaceSpots) return; var now = performance.now();
+  SPOT_KINDS.forEach(function(k){ var sp = (VAR.spotAt || {})[k]; if(!sp || ORDER.indexOf(k) < 0) return; BohemiaPlaceSpots.light(cx, sp.A, spotO(sp, s, now), over); });
+}
+function spotLit(k, s, a){ var sp = VAR && (VAR.spotAt || {})[k]; if(!sp || ORDER.indexOf(k) < 0 || !window.BohemiaPlaceSpots || !(view.spotsDrawn || {})[k]) return false; BohemiaPlaceSpots.lit(cx, sp.A, spotO(sp, s, performance.now()), a); return true; }
+/* a thing under the finger (never under a thumb's 44 points); another door's own box under the finger wins over the scavenge ground */
+function spotAt(x, y){
+  if(!VAR || view.noSigns || inPad(x, y)) return null;
+  var px = (x - view.ox)/view.s, py = (y - view.oy)/view.s, m = 22/view.s, hit = null;
+  SPOT_KINDS.forEach(function(k){ var sp = (VAR.spotAt || {})[k]; if(!sp || ORDER.indexOf(k) < 0 || !(view.spotsDrawn || {})[k]) return; var r = sp.r, cxp = (r[0]+r[2])/2, cyp = (r[1]+r[3])/2, hw = Math.max((r[2]-r[0])/2, m), hh = Math.max((r[3]-r[1])/2, m);
+    if(Math.abs(px - cxp) <= hw && Math.abs(py - cyp) <= hh && !hit) hit = k; });
+  if(hit === 'lot' && ORDER.some(function(k){ if(k === 'lot' || k === 'build' || !VAR.boxes[k]) return false; var b = tapBox(k); return px >= b[0] && px <= b[2] && py >= b[1] && py <= b[3]; })) return null;
+  return hit;
+}
+/* read only, for the gate and the shots: each thing, its art, where it stands on the glass */
+function spotsNow(){ var o = {}; SPOT_KINDS.forEach(function(k){ var sp = ORDER.indexOf(k) >= 0 ? spotPlace(k) : null; if(!sp) return;
+  o[k] = {kind:k, variant:sp.A.v, art:(BohemiaPlaceSpots.ART[k] || []).slice(), foot:[Math.round(sp.x), Math.round(sp.y)], pic:sp.r.slice(), drawn:!!(view.spotsDrawn || {})[k],
+    glass:[view.ox + sp.r[0]*view.s, view.oy + sp.r[1]*view.s, view.ox + sp.r[2]*view.s, view.oy + sp.r[3]*view.s].map(Math.round), board:k === 'hall' ? sp.word : null}; }); return o; }
+/* SCAVENGING ONLY ON LOW GROUND (rule 634(c), Paolo 12/13: 'not all settlements get the scavenging option. Probably you won't be able
+   to scavenge a part of town that's a higher tier. Probably only low tier vibes'). By the town data's own tiers: a CAMP always, his own
+   camp always; a TOWN only while it is wrecked (raided: its burnt house; until it recovers), else its own people strip anything worth
+   taking first; a FORTRESS never (its walls keep its trash and its guards strip its dead). His home is HOME BASE's and keeps its lot.
+   The fight's dead are searched on the same ground, so they follow the same rule. */
+function scavHere(){
+  if(S.camp) return true;
+  var t = S.place && S.place.tier;
+  if(t === 'camp' || t === 'home') return true;
+  if(t === 'town') return (S.traits || []).some(function(x){ return x && (x.id === 'raided' || x.look === 'burnt'); });
+  return false;
+}
+function lotByTier(){
+  if(!VAR || S.camp) return;
+  if(VAR.boxes.lot) VAR.lotHeld = VAR.boxes.lot;
+  var on = scavHere(), has = ORDER.indexOf('lot') >= 0;
+  if(!on && has){ delete VAR.boxes.lot; ORDER = ORDER.filter(function(k){ return k !== 'lot'; }); if(S.open === 'lot') try{ hide(); }catch(e){} }
+  else if(on && !has && VAR.lotHeld){ VAR.boxes.lot = VAR.lotHeld; var bi = ORDER.indexOf('build'); if(bi >= 0) ORDER.splice(bi, 0, 'lot'); else ORDER.push('lot'); }
+  window.__SCAV_HERE = {place:S.place && S.place.name, tier:S.place && S.place.tier, on:on, lot:ORDER.indexOf('lot') >= 0};
+}
+/* ==== end __REAL_THINGS_NOT_SIGNS__ ==== */
 var BENCH_IM = {};
 ['smith','armourer'].forEach(function(k){ var im = new Image(); im.src = 'market_icons/b_' + k + '.png'; BENCH_IM[k] = im; });
 function drawBenches(s){
@@ -5260,7 +5273,7 @@ function campLot(){
   delete VAR.boxes.lot; ORDER = ORDER.filter(function(k){ return k !== 'lot'; });
   if(!S.camp || !Array.isArray(S.place.block)) return;
   var a = VAR.boxes.supplies || VAR.boxes.cart || VAR.boxes.tent; if(!a) return;
-  var ph = personH(), w = Math.max(70, ph*1.2), h = Math.max(40, ph*.6), gap = ph*.45, W = picW(), H = picH();
+  var ph = personH(), w = Math.max(70, ph*3.0), h = Math.max(40, ph*1.2), gap = ph*.45, W = picW(), H = picH();   /* TOWN THREE: ground for the dumpster and the gutted car (the heap is three men wide) */
   var others = ORDER.map(function(k){ return VAR.boxes[k]; }).filter(Boolean);
   var hits = function(r){ return others.some(function(q){ return r[0] < q[2] && r[2] > q[0] && r[1] < q[3] && r[3] > q[1]; }); };
   var bl = null; try{ bl = walkBlocks(); }catch(e){}
@@ -5269,7 +5282,6 @@ function campLot(){
   for(var i = 0; i < C.length; i++){ var r = [Math.round(C[i][0]), Math.round(C[i][1]), Math.round(C[i][0] + w), Math.round(C[i][1] + h)];
     if(r[0] < 8 || r[1] < 8 || r[2] > W - 8 || r[3] > H - 8 || hits(r) || walled(r)) continue;
     var was = VAR.campLot; VAR.boxes.lot = r; ORDER.push('lot'); VAR.campLot = r;
-    if(VAR.signs && (!was || was.join() !== r.join())) Object.keys(VAR.signs).forEach(function(k){ if(/^lot:/.test(k)) delete VAR.signs[k]; });   /* the plate follows its ground */
     return; }
 }
 function campTitle(){ var c = S.campInfo || {}; if(typeof c.day !== 'number') return 'YOUR CAMP';
@@ -5630,7 +5642,7 @@ function drawPeople(s){
   L.forEach(function(p){
     if(p.camp2) return;   /* __CAMP_TWO__: drawn by the camp's own file, by what he does */
     if(!p.pre){ p.pre = 1; p.loop.forEach(function(t){ B.standing(p.look, t); }); }   /* every turn he will look, asked for once */
-    var idl = view.still ? null : idlePerson(p, now, k, s, H); if(idl){ items.push({y:p.y, draw:homeCartWrap(p, idl, s, H)}); return; }   /* __EVERYBODY_IDLES__: he breathes and idles at his post (ANIMATION) */
+    var idl = view.still ? null : idlePerson(p, now, k, s, H); if(idl){ items.push({y:p.y, draw:spotBoardWrap(p, homeCartWrap(p, idl, s, H), s, now, H)}); return; }   /* TOWN THREE: the front man at the barrel wears his board */   /* __EVERYBODY_IDLES__: he breathes and idles at his post (ANIMATION) */
     var r = (!view.still && B.standing(p.look, turnOf(p, now))) || B.standing(p.look, p.face); if(!r) return;   /* a turn not in yet: his first one (view.still: held for a measurement, his still facing the street) */
     items.push({y:p.y, draw:function(){
       var fx = view.ox + p.x*s, fy = view.oy + p.y*s, w = r.im.naturalWidth*k*s, h = r.im.naturalHeight*k*s;
@@ -5639,7 +5651,9 @@ function drawPeople(s){
       if(p.crewMan) wearOn(p.look, { img: r.im, x: 0, y: 0, w: r.im.naturalWidth, h: r.im.naturalHeight, dx: 0, dy: 0 }, fx - r.mid*k*s, fy - r.foot*k*s, k*s,
         Math.max(0, ['S','SE','E','NE','N','NW','W','SW'].indexOf(view.still ? p.face : turnOf(p, now)))); }});   /* __THE_ARMOUR_HE_WEARS_SHOWS__ */
     if(p.staffHome) items[items.length - 1].draw = homeCartWrap(p, items[items.length - 1].draw, s, H);   /* STAFF 2: his cart by him on his still too */
+    items[items.length - 1].draw = spotBoardWrap(p, items[items.length - 1].draw, s, now, H);   /* TOWN THREE: his board on his still too */
   });
+  try{ spotItems(items, s, now); }catch(e){}   /* TOWN THREE __REAL_THINGS_NOT_SIGNS__: the barrel, the bar, the heap, in depth with everybody */
   leadItem(items, s, now);   /* __THE_WALK_UP__: your lead, in depth with everybody else */
   /* THE SETTLEMENT IS BUSY: the walkers, in depth with everybody else; one not in yet is not drawn (never a stand-in look) */
   if(B.walk && !view.noBusy) busyList().forEach(function(w){
@@ -5691,9 +5705,9 @@ function draw(){
   var s = view.s;
   var sG = 0; try{ sG = flipDraw(im, s, W, H); }catch(e){ FLIP.on = false; sG = 0; }   /* __THE_FLIP_GLIDES__: the beat of a turn */
   if(sG){ var fa = FLIP.reduced ? 1 : flipEase(Math.min(1, FLIP.u || 0));
-    cx.save(); cx.globalAlpha = fa; try{ if(window.BohemiaArenaTown) BohemiaArenaTown.draw(cx, view, s, view.night, VAR); drawTraitLooks(s); drawBenches(s); drawSigns(s, true); }catch(e){} cx.restore();
+    cx.save(); cx.globalAlpha = fa; try{ if(window.BohemiaArenaTown) BohemiaArenaTown.draw(cx, view, s, view.night, VAR); drawTraitLooks(s); drawBenches(s); spotsLight(s, false); }catch(e){} cx.restore();
     try{ flipPeople(s, sG, function(z){ drawPeople(z); }); }catch(e){}
-    cx.save(); cx.globalAlpha = fa; try{ drawSigns(s); drawBuilt(s); }catch(e){} cx.restore();
+    cx.save(); cx.globalAlpha = fa; try{ spotsLight(s, true); drawBuilt(s); }catch(e){} cx.restore();
   } else {
   /* CAMP FOUR __THE_DUSK_COMES_OVER__ (rule 482 on 472(b), the coordinator 11/26: 'the time passing feels like time'): a camp's ground was
      the day's picture or the night's, swapped in one frame at six; while his men mend the hours run two a second, so evening now comes
@@ -5723,9 +5737,9 @@ function draw(){
   drawTraitLooks(s);
   try{ drawBuilt(s); }catch(e){}   /* __BUILD_ON_THE_SCREEN__ */
   try{ drawBenches(s); }catch(e){}
-  try{ drawSigns(s, true); }catch(e){}   /* a raised sign's pole, behind the men who stand along the rail */
+  try{ spotsLight(s, false); }catch(e){}   /* TOWN THREE: the barrel's light on the ground the men stand on */
   try{ drawPeople(s); }catch(e){}
-  try{ drawSigns(s); }catch(e){}   /* the post and the bar name themselves in pictures (TUNING's change 7, round 2), hung over their heads */
+  try{ spotsLight(s, true); }catch(e){}   /* TOWN THREE: and on the men round it */
   try{ drawBuilt(s); }catch(e){}   /* __BUILD_ON_THE_SCREEN__ */
   }
   /* __THE_TOWN_IS_ONE_PICTURE__ (rule 383 'no fade'): the picture covers the glass, so it has no edge on it and no fade (the four
@@ -5735,6 +5749,7 @@ function draw(){
      pixels brightened, softer than the one under his finger */
   if(!view.noGlow) try{ var seen = litSeen(), bt = (performance.now()-t0)/500; LIT_DOORS.forEach(function(k){ var b2 = VAR.boxes[k]; if(!b2 || seen[k] || k === (view.lit || S.open)) return;
     if(k === 'arena' && window.BohemiaArenaTown){ BohemiaArenaTown.lit(cx, view, s, .09 + .07*Math.max(0, Math.sin(bt*Math.PI)), VAR, view.night); return; }   /* __THE_ARENA__ */
+    if(spotLit(k, s, .09 + .07*Math.max(0, Math.sin(bt*Math.PI)))) return;   /* TOWN THREE: the barrel and the bar catch the light themselves */
     cx.save(); cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = .09 + .07*Math.max(0, Math.sin(bt*Math.PI));
     cx.drawImage(imP, b2[0], b2[1], b2[2]-b2[0], b2[3]-b2[1], view.ox + b2[0]*s, view.oy + b2[1]*s, (b2[2]-b2[0])*s, (b2[3]-b2[1])*s); cx.restore(); }); }catch(e){}   /* __THE_TOWN_IS_DRAWN_FROM_A_BITMAP__ */
   /* THE LIT ONE: the building under the finger (or open) catches light, from its own pixels */
@@ -5743,6 +5758,7 @@ function draw(){
     var x = view.ox + b[0]*s, y = view.oy + b[1]*s, w = (b[2]-b[0])*s, h = (b[3]-b[1])*s;
     var beat = ((performance.now()-t0)/500)|0, a = .22 + .05*Math.sin((performance.now()-t0)/500*Math.PI);
     cx.save(); cx.globalCompositeOperation = 'lighter'; cx.globalAlpha = a;
+    if(!spotLit(k, s, a))   /* TOWN THREE: the barrel, the bar, the heap: the thing itself catches the light, never a rectangle of picture */
     if(!(VAR.camp2 && window.BohemiaCampLook && BohemiaCampLook.lit(cx, k, {s:s, view:view, now:performance.now(), personH:personH()}, a)))   /* __CAMP_TWO__: the piece itself catches the light */
     if(!(k === 'arena' && window.BohemiaArenaTown && BohemiaArenaTown.lit(cx, view, s, a, VAR, view.night)))   /* __THE_ARENA__: the pit catches the light from its own pixels */
     cx.drawImage(imP, b[0], b[1], b[2]-b[0], b[3]-b[1], x, y, w, h); cx.restore();   /* __THE_TOWN_IS_DRAWN_FROM_A_BITMAP__ */
@@ -5817,7 +5833,6 @@ function townLetGo(){
   if(!OLD && window.BohemiaSheets){ BohemiaSheets.releaseAll(HIRE_IMS); BohemiaSheets.release(LEAD.im); if(BohemiaSheets.isPacked(LEAD.dusk)) BohemiaSheets.release(LEAD.dusk); }   /* __THE_SHEET_SHIPS_ONCE__: the fight sheets are handles (their atlas, or the dusk's) */
   if(!OLD){ IDLE_DUSK = {}; cv.width = 0; cv.height = 0; }   /* its own glass too: 10 MB at the phone's pixels, held under every fight (laid again when it shows, loop) */
   if(!OLD){ HIRE.figs.forEach(function(e){ e.c.width = 0; e.c.height = 0; });   /* PLUMBER 15: the men's cards, freed (a card is never laid again) */
-    if(MEN_SIGN.cv && LG) LG.canvas(MEN_SIGN.cv); MEN_SIGN = {key:null, cv:null};   /* WORLD 26: the hall's plate of men, made again in the next town */
     for(var da in DEAD.ims){ if(LG) LG.picture(DEAD.ims[da]); } DEAD.ims = {}; }   /* WORLD 26: the shut shops' undressed fronts, asked again in the next town */
   HIRE_IMS = {}; HIRE.figs = [];
   TOWN_IMS = {};   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: the other shape's pictures (the one on screen stays in PIC) */
@@ -6064,24 +6079,9 @@ function openPerson(p, said){
   document.getElementById('sheet').classList.add('on');
   post('talk', {who:who, look:p.look, line:line, rumour:r ? r.id : null, name:name});
 }
-/* a sign under the finger (its plate, never under a thumb's 44 points): it hangs in front of everything, so a tap on it is its door */
-function signAt(x, y){
-  if(!VAR || view.noSigns || inPad(x, y)) return null;
-  var E = view.lotEdge; if(E && ORDER.indexOf('lot') >= 0 && x >= E[0] - 10 && x <= E[0] + E[2] + 10 && y >= E[1] - 6 && y <= E[1] + E[3] + 6 && !scavDoorsOnGlass().some(function(q){ return x >= q[0] && x <= q[2] && y >= q[1] && y <= q[3]; })) return 'lot';   /* __SCAVENGE_IN_SIGHT__: the edge plate is the lot's (the tap pans to it) */
-  var px = (x - view.ox)/view.s, py = (y - view.oy)/view.s, m = 22/view.s, hit = null, near = null;
-  Object.keys(DOOR_SIGNS).forEach(function(k){ var r = signRect(k); if(!r) return; var cxp = (r[0]+r[2])/2, cyp = (r[1]+r[3])/2, hw = Math.max((r[2]-r[0])/2, m), hh = Math.max((r[3]-r[1])/2, m);
-    if(px >= r[0] && px <= r[2] && py >= r[1] && py <= r[3]) hit = k;
-    else if(Math.abs(px - cxp) <= hw && Math.abs(py - cyp) <= hh) near = k; });
-  if(hit === 'lot' && scavDoorsOnGlass().some(function(q){ return x >= q[0] && x <= q[2] && y >= q[1] && y <= q[3]; })) hit = null;   /* __SCAVENGE_IN_SIGHT__: another door under the finger wins over the lot's plate */
-  if(hit) return hit;
-  /* __THE_TOWN_FITS_THE_SCREEN__: the finger's widening round a small sign never takes another building's own ground (a fitted
-     fortress on an upright phone: the post's sign, widened to 44 points, lay over the lot and opened the post) */
-  if(near && ORDER.some(function(k){ if(k === near || !VAR.boxes[k]) return false; var b = tapBox(k); return px >= b[0] && px <= b[2] && py >= b[1] && py <= b[3]; })) return null;
-  return near;
-}
 function hitAt(x, y){
   if(!VAR || inPad(x, y)) return null;   /* __FOUR_LAYOUTS__ */
-  var sg = signAt(x, y); if(sg) return sg;
+  var sg = spotAt(x, y); if(sg) return sg;   /* TOWN THREE: the barrel, the bar, the heap: a tap on the thing is its door */
   var px = (x - view.ox)/view.s, py = (y - view.oy)/view.s, best = null, area = Infinity;
   ORDER.forEach(function(k){ if(!VAR.boxes[k]) return; var b = tapBox(k);
     if(px >= b[0] && px <= b[2] && py >= b[1] && py <= b[3]){ var a = (b[2]-b[0])*(b[3]-b[1]); if(a < area){ area = a; best = k; } } });
@@ -6221,9 +6221,8 @@ var HOLDK = { t: null };   /* WORDS rule 316: the hold on one of his men */
     if(!S.camp && !picIn()) return;   /* __NOTHING_TAPPABLE_UNDER_THE_PHONE__ (ask line 248): nothing drawn, nothing answers */
     ONE_TAP.t = performance.now(); ONE_TAP.x = e.clientX; ONE_TAP.y = e.clientY;   /* __ONE_TAP_ONE_ANSWER__: the click this same touch still owes belongs to the picture */
     if(S.camp && window.BohemiaCampLook && BohemiaCampLook.tap()) return;   /* __CAMP_TWO__ (rule 269(c)): a tap skips the pitch */
-    var r = cv.getBoundingClientRect(), sk = signAt(e.clientX - r.left, e.clientY - r.top);
-    if(sk){ if(sk === 'lot' && view.lotEdge) try{ where('lot'); }catch(er){}   /* __SCAVENGE_IN_SIGHT__: the edge plate brings the lot onto the glass */
-      openB(sk); return; }   /* the sign hangs in front of everybody: its door, one tap (TUNING's change 7) */
+    var r = cv.getBoundingClientRect(), sk = spotAt(e.clientX - r.left, e.clientY - r.top);
+    if(sk){ openB(sk); return; }   /* TOWN THREE __REAL_THINGS_NOT_SIGNS__: the barrel, the bar, the heap: its door, one tap */
     var k = hitAt(e.clientX - r.left, e.clientY - r.top);   /* WORLD 33 (rule 620): a shop the town lacks is a plain dark building, not a door: nothing answers a finger on it */
     var pe = tapPerson(e.clientX - r.left, e.clientY - r.top, !!k);   /* EYES [eyes: crowd taps]: the nearest body, then the next one under the finger */
     /* a building's own tap spot beats the crowd standing in front of it, except on the man's own body (EYES [eyes: crowd taps]:
@@ -8056,7 +8055,7 @@ window.BohemiaSettlement = {restock:function(){ restock(); }, dark:function(){ r
   _where:function(k){ return where(k); }, _hide:function(){ hide(); }, _covered:function(){ return (VAR && VAR.coveredBoxes) || {}; },   /* WORLD 29: a place another's picture covers */   /* WORLD 24: a door on the glass and the sheet put away, for the gate's real finger */
   _darkAt:function(k){ var b = VAR && VAR.closedBoxes && VAR.closedBoxes[k]; if(!b) return null; var rc = document.getElementById('cv').getBoundingClientRect(); pan((b[0]+b[2])/2); panY((b[1]+b[3])/2);
     for(var j = 0; j < 25; j++){ var fx = [.5, .3, .7, .2, .8][j % 5], fy = [.45, .3, .6, .2, .75][Math.floor(j / 5)], x = view.ox + (b[0] + (b[2]-b[0])*fx)*view.s, y = view.oy + (b[1] + (b[3]-b[1])*fy)*view.s;
-      if(inPad(x, y) || signAt(x, y) || peopleAt(x, y).some(function(p){ return p.keeper || onBody(p, x, y); })) continue; return {x: rc.left + x, y: rc.top + y}; }   /* a spot of its front with nobody's body and no sign on it */
+      if(inPad(x, y) || spotAt(x, y) || peopleAt(x, y).some(function(p){ return p.keeper || onBody(p, x, y); })) continue; return {x: rc.left + x, y: rc.top + y}; }   /* a spot of its front with nobody's body and no sign on it */
     return null; },   /* WORLD 33: a shop this town lacks, panned to, and a spot of its dark front for the gate's real finger (nothing opens) */
   _offer:function(id){ var o = null; try{ o = BohemiaBoardShelf.shelf().offers.filter(function(x){ return x.id === id; })[0] || null; }catch(e){} if(!o) return null; offerSpeak(o);   /* a client's card as his tap on the board opens it, and what it says (JOBS 5's gate ONE TRUE COUNT) */
     var p = document.querySelector('#sbody .say p'); return {said:p ? p.textContent : '', asks:[].slice.call(document.querySelectorAll('#sbody .trip.asks .st')).map(function(e){ return e.textContent; }), need:S.asks ? S.asks.need : null}; },
@@ -8087,10 +8086,10 @@ window.BohemiaSettlement = {restock:function(){ restock(); }, dark:function(){ r
   lead:function(on){ if(on === false) LEAD.hidden = true; else if(on === true) LEAD.hidden = false;
     return {look:LEAD.look, x:LEAD.x, y:LEAD.y, face:LEAD_DIRS[LEAD.face], walking:!!LEAD.walking, drawn:LEAD.drawn || null, lift:LEAD.lift, liftGoal:LEAD.liftGoal || 0, placed:LEAD.placed | 0, running:!!LEAD.running, speed:LEAD.speed || 1, noWay:LEAD.noWay | 0, src:VAR ? VAR.src : null, traced:!!walkBlocks(), goal:LEAD.goal ? {key:LEAD.goal.key, b:LEAD.goal.b, x:LEAD.goal.x, y:LEAD.goal.y} : null,
       path:LEAD.path ? LEAD.path.map(function(q){ return {x:q.x, y:q.y}; }) : null, z:leadZ(), blocked:function(x, y){ return leadBlocked(x, y); }}; },   /* __THE_WALK_UP__ */
-  pinch:function(){ return {zoom:FIT.zoom, max:zoomMax(), out:PINCH.out, on:!!PINCH.on}; }, _box:function(k){ return VAR && VAR.boxes[k] ? tapBox(k) : null; }, _raw:function(k){ return VAR && VAR.boxes[k] ? VAR.boxes[k].slice() : null; }, padPic:function(){ return FIT.padPic ? FIT.padPic.slice() : null; }, picIn:function(){ return picIn(); },   /* __NOTHING_TAPPABLE_UNDER_THE_PHONE__: the drawn box, the phone's ground in the picture, the picture on the glass */ fit:function(){ return {open:FIT.open, phone:FIT.phone, fit:FIT.fit, zoom:FIT.zoom, s:view.s, ox:view.ox, oy:view.oy, pw:picW()*view.s, ph:picH()*view.s, W:view.W, H:view.H, n:FIT.n}; }, drawnSrc:function(){ return VAR ? (VAR.pic ? VAR.pic.src : VAR.src) : null; }, night:function(){ return !!view.night; },   /* __THE_TOWN_IS_ONE_PICTURE__: which of the pair is drawn */ flip:function(){ return {on:FLIP.on, n:FLIP.n, frames:FLIP.frames, worst:Math.round(FLIP.worst), dur:FLIP.dur, reduced:!!FLIP.reduced, log:FLIP.log.slice(-6), trace:FLIP.trace || [], pairs:FLIP.pairs || 0, shape:VAR && VAR.shape || 'tier', src:VAR ? VAR.src : null, want:(townComp() || {}).src || null}; },   /* __THE_TOWN_FITS_THE_SCREEN__, __PINCH_OUT_TO_THE_MAP__, __THE_FLIP_GLIDES__ */ peopleUnder:function(x,y){ var L = peopleAt(x,y); return hitAt(x,y) ? L.filter(function(p){ return p.keeper || onBody(p,x,y); }) : L; }, onBody:function(p,x,y){ return onBody(p,x,y); }, peopleAt:function(x,y){ return peopleAt(x,y); }, tapPerson:function(x,y){ return tapPerson(x,y); }, junk:function(){ return junkSale(); }, isJunk:isJunk, sellJunk:function(){ return sellJunk(S.open); }, heardInput:function(t){ return heardInput(t == null ? performance.now() : t); }, personAt:function(x,y){ return personAt(x,y); }, scale:function(){ return {door:DOOR_PX[S.place.tier] || 136, person:personH(), s:view.s}; }, _view:function(){ return {ox:view.ox, oy:view.oy, s:view.s, W:view.W, H:view.H, pw:picW(), ph:picH()}; }, folk:function(){ return folkList(); }, walkers:function(on){ view.noBusy = on === false; }, glow:function(on){ view.noGlow = on === false; }, signs:function(on){ view.noSigns = on === false; return Object.keys(DOOR_SIGNS).map(function(k){ var r = signRect(k); return r ? {k:k, icon:DOOR_SIGNS[k], r:r} : null; }).filter(Boolean); }, still:function(on){ view.still = on !== false; },   /* off: held for a measurement (the walkers; the three doors' glow) */ busy:function(t){ var now = t == null ? performance.now() : t; return busyList().filter(function(w){ return !w.crewMan; }).map(function(w){ var a = busyAt(w, now); return {look:w.look, x:a.x, y:w.y, turn:a.turn, walking:a.walking != null, a:w.a, b:w.b}; }); }, recruits:function(){ return recruitsHere(); }, womanAt:function(key, i){ return womanAt(key, i); }, keeperName:function(k){ return keeperName(k); }, crowdRolled:function(q){ var r = crowdRoll(q); return r ? r.full : null; }, womenShare:function(){ return womenShare(); }, womenLooks:function(){ return womenLooks(); }, womenFile:function(){ return WOMEN.share; }, itemName:function(kind, id){ var L = kind === 'weapon' ? BB.weapons : kind === 'shields' ? BB.armor.shields : BB.armor[kind], r = (L || []).filter(function(x){ return x.id === id; })[0]; return !r ? null : kind === 'weapon' ? weaponItem(r).name : armourItem(kind, r).name; }, shopCrew:function(){ return shopCrew(); }, shopMark:function(it){ var b = onMan(it); return b ? b.dataset.man : null; } /* ONE COMPANY (rule 327): the shop's green 'on him' mark for a piece, the man it names */, mend:function(){ return mendList(); }, tape:function(){ return tapeOn() ? {shelf:tapeShelfNow(), sold:tapeSold(), full:BohemiaStallPrices.tapeShelf(STALLP, tapeCtx()), roll:tapeCost(1), stack:tapeCost(TAPE_STACK), period:tapePeriod()} : null; }, bats:function(){ return bats(); }, namesIn:function(){ return BB.names !== undefined; }, weaponName:function(id){ var r = BB.weapons && BB.weapons.filter(function(x){ return x.id === id; })[0]; return r ? weaponItem(r).name : null; }, weaponsReady:function(){ return !!(BB.weapons && BB.armor); }, weaponItem:function(id){ var r = BB.weapons && BB.weapons.filter(function(x){ return x.id === id; })[0]; return r ? weaponItem(r) : null; }, shotReady:function(){ return BB.pistolShot !== undefined; }, weaponTile:function(id){ var it = this.weaponItem(id), im = it && weaponPack(it); return im ? im.getAttribute('src') : null; }, rareAt:function(key, i){ return rareAt(key, i); }, rareOn:function(){ return rareOn(); }, showRare:function(kind){ S.forceRare = kind || null; S.postKey = null; if(S.open === 'hall') openB('hall'); return S.forceRare; }, rareMen:function(){ return RARE ? (RARE.men || []).map(function(m){ return {kind:m.kind, look:m.look, ready:rareLookReady(m.look), tiers:rareTiers(m)}; }) : null; }, rareChance:function(){ return rareChance(); }, rareKey:function(day){ return S.place.name + ':' + postWeek(day == null ? buildDay() : day); }, traitOf:function(r){ return hireTrait(r); }, ceilingOf:function(r){ return hireCeil(r); }, talentsOf:function(r){ return hireTalents(r); }, kitOf:function(r){ return hireKit(r); }, priceOf:function(r){ return hallPrice(r); }, whyOf:function(r){ return pricyWhy(r); }, hallParts:function(r){ return hallParts(r); }, hallMed:function(){ return S.hallMed || null; }, hallSort:function(){ return S.hallSort || 'best'; }, ceilReady:function(){ return ceilReady(); }, crewTown:function(){ CREW_T.list = null; return crewTown(); }, crewCall:function(fn){ CREW_CALL = typeof fn === 'function' ? fn : null; CREW_T.list = null; CREW_GEN++; return !!CREW_CALL; }, crewOver:function(fn){ if(fn === null) CREW_OVER = []; else if(typeof fn === 'function' && CREW_OVER.indexOf(fn) < 0) CREW_OVER.push(fn); return CREW_OVER.length; }, crewAgain:function(){ CREW_T.list = null; CREW_GEN++; return true; }, crewHere:function(){ return folkList().filter(function(p){ return p.crewMan; }).concat(busyList().filter(function(w){ return w.crewMan; })); }, crewGround:function(){ return crewGround([]); }, onGround:function(x, y){ return !leadBlocked(x, y); }, doorFronts:function(){ var h = personH(); return ORDER.filter(function(k){ return VAR && VAR.boxes[k] && k !== 'build'; }).map(function(k){ var b = VAR.boxes[k]; return {k:k, x:(b[0]+b[2])/2, y:b[3], w:Math.max(70, (b[2]-b[0])*.25), h:h * .55}; }); }, picSrc:function(){ return VAR ? VAR.src : null; }, toScreen:function(x, y){ return {x:view.ox + x*view.s, y:view.oy + y*view.s}; }, drawMs:function(n){ var t = []; for(var i = 0; i < (n || 20); i++){ var a = performance.now(); draw(); t.push(performance.now() - a); } return t; },   /* __YOUR_CREW_LIVES_IN_THE_TOWN__: the measured frame */ ceilRef:function(){ return ceilRef(); }, bargainOf:function(r){ return isBargain(r, S.hallMed); },   /* __THE_BEST_RECRUIT_AT_THE_TOP__ */ traitsIn:function(){ return !!(MEN_TRAITS && BGX); }, turnAt:function(i, ms){ var L = folkList(); return L[i] ? turnOf(L[i], ms) : null; }, crowdCount:function(){ return crowdCount(); }, traitsNow:function(){ return (S.traits||[]).map(function(t){ return t.id; }); }, bagSlots:BAG_SLOTS, where:where, lookAt:lookAt, ready:function(){ return !!(VAR && PIC.day && PIC.day.complete); }, open:open, state:S, buildings:B, tiers:TIERS, offers:OFFERS, order:function(){ return ORDER.slice(); }};
+  pinch:function(){ return {zoom:FIT.zoom, max:zoomMax(), out:PINCH.out, on:!!PINCH.on}; }, _box:function(k){ return VAR && VAR.boxes[k] ? tapBox(k) : null; }, _raw:function(k){ return VAR && VAR.boxes[k] ? VAR.boxes[k].slice() : null; }, padPic:function(){ return FIT.padPic ? FIT.padPic.slice() : null; }, picIn:function(){ return picIn(); },   /* __NOTHING_TAPPABLE_UNDER_THE_PHONE__: the drawn box, the phone's ground in the picture, the picture on the glass */ fit:function(){ return {open:FIT.open, phone:FIT.phone, fit:FIT.fit, zoom:FIT.zoom, s:view.s, ox:view.ox, oy:view.oy, pw:picW()*view.s, ph:picH()*view.s, W:view.W, H:view.H, n:FIT.n}; }, drawnSrc:function(){ return VAR ? (VAR.pic ? VAR.pic.src : VAR.src) : null; }, night:function(){ return !!view.night; },   /* __THE_TOWN_IS_ONE_PICTURE__: which of the pair is drawn */ flip:function(){ return {on:FLIP.on, n:FLIP.n, frames:FLIP.frames, worst:Math.round(FLIP.worst), dur:FLIP.dur, reduced:!!FLIP.reduced, log:FLIP.log.slice(-6), trace:FLIP.trace || [], pairs:FLIP.pairs || 0, shape:VAR && VAR.shape || 'tier', src:VAR ? VAR.src : null, want:(townComp() || {}).src || null}; },   /* __THE_TOWN_FITS_THE_SCREEN__, __PINCH_OUT_TO_THE_MAP__, __THE_FLIP_GLIDES__ */ peopleUnder:function(x,y){ var L = peopleAt(x,y); return hitAt(x,y) ? L.filter(function(p){ return p.keeper || onBody(p,x,y); }) : L; }, onBody:function(p,x,y){ return onBody(p,x,y); }, peopleAt:function(x,y){ return peopleAt(x,y); }, tapPerson:function(x,y){ return tapPerson(x,y); }, junk:function(){ return junkSale(); }, isJunk:isJunk, sellJunk:function(){ return sellJunk(S.open); }, heardInput:function(t){ return heardInput(t == null ? performance.now() : t); }, personAt:function(x,y){ return personAt(x,y); }, scale:function(){ return {door:DOOR_PX[S.place.tier] || 136, person:personH(), s:view.s}; }, _view:function(){ return {ox:view.ox, oy:view.oy, s:view.s, W:view.W, H:view.H, pw:picW(), ph:picH()}; }, folk:function(){ return folkList(); }, walkers:function(on){ view.noBusy = on === false; }, glow:function(on){ view.noGlow = on === false; }, signs:function(on){ view.noSigns = on === false; return []; }, spots:function(){ return spotsNow(); }, scavHere:function(){ return scavHere(); },   /* TOWN THREE: no plate is drawn anywhere (signs() is always empty); spots() is each thing of the place, its art and where it stands; scavHere() the tier's rule */ still:function(on){ view.still = on !== false; },   /* off: held for a measurement (the walkers; the three doors' glow) */ busy:function(t){ var now = t == null ? performance.now() : t; return busyList().filter(function(w){ return !w.crewMan; }).map(function(w){ var a = busyAt(w, now); return {look:w.look, x:a.x, y:w.y, turn:a.turn, walking:a.walking != null, a:w.a, b:w.b}; }); }, recruits:function(){ return recruitsHere(); }, womanAt:function(key, i){ return womanAt(key, i); }, keeperName:function(k){ return keeperName(k); }, crowdRolled:function(q){ var r = crowdRoll(q); return r ? r.full : null; }, womenShare:function(){ return womenShare(); }, womenLooks:function(){ return womenLooks(); }, womenFile:function(){ return WOMEN.share; }, itemName:function(kind, id){ var L = kind === 'weapon' ? BB.weapons : kind === 'shields' ? BB.armor.shields : BB.armor[kind], r = (L || []).filter(function(x){ return x.id === id; })[0]; return !r ? null : kind === 'weapon' ? weaponItem(r).name : armourItem(kind, r).name; }, shopCrew:function(){ return shopCrew(); }, shopMark:function(it){ var b = onMan(it); return b ? b.dataset.man : null; } /* ONE COMPANY (rule 327): the shop's green 'on him' mark for a piece, the man it names */, mend:function(){ return mendList(); }, tape:function(){ return tapeOn() ? {shelf:tapeShelfNow(), sold:tapeSold(), full:BohemiaStallPrices.tapeShelf(STALLP, tapeCtx()), roll:tapeCost(1), stack:tapeCost(TAPE_STACK), period:tapePeriod()} : null; }, bats:function(){ return bats(); }, namesIn:function(){ return BB.names !== undefined; }, weaponName:function(id){ var r = BB.weapons && BB.weapons.filter(function(x){ return x.id === id; })[0]; return r ? weaponItem(r).name : null; }, weaponsReady:function(){ return !!(BB.weapons && BB.armor); }, weaponItem:function(id){ var r = BB.weapons && BB.weapons.filter(function(x){ return x.id === id; })[0]; return r ? weaponItem(r) : null; }, shotReady:function(){ return BB.pistolShot !== undefined; }, weaponTile:function(id){ var it = this.weaponItem(id), im = it && weaponPack(it); return im ? im.getAttribute('src') : null; }, rareAt:function(key, i){ return rareAt(key, i); }, rareOn:function(){ return rareOn(); }, showRare:function(kind){ S.forceRare = kind || null; S.postKey = null; if(S.open === 'hall') openB('hall'); return S.forceRare; }, rareMen:function(){ return RARE ? (RARE.men || []).map(function(m){ return {kind:m.kind, look:m.look, ready:rareLookReady(m.look), tiers:rareTiers(m)}; }) : null; }, rareChance:function(){ return rareChance(); }, rareKey:function(day){ return S.place.name + ':' + postWeek(day == null ? buildDay() : day); }, traitOf:function(r){ return hireTrait(r); }, ceilingOf:function(r){ return hireCeil(r); }, talentsOf:function(r){ return hireTalents(r); }, kitOf:function(r){ return hireKit(r); }, priceOf:function(r){ return hallPrice(r); }, whyOf:function(r){ return pricyWhy(r); }, hallParts:function(r){ return hallParts(r); }, hallMed:function(){ return S.hallMed || null; }, hallSort:function(){ return S.hallSort || 'best'; }, ceilReady:function(){ return ceilReady(); }, crewTown:function(){ CREW_T.list = null; return crewTown(); }, crewCall:function(fn){ CREW_CALL = typeof fn === 'function' ? fn : null; CREW_T.list = null; CREW_GEN++; return !!CREW_CALL; }, crewOver:function(fn){ if(fn === null) CREW_OVER = []; else if(typeof fn === 'function' && CREW_OVER.indexOf(fn) < 0) CREW_OVER.push(fn); return CREW_OVER.length; }, crewAgain:function(){ CREW_T.list = null; CREW_GEN++; return true; }, crewHere:function(){ return folkList().filter(function(p){ return p.crewMan; }).concat(busyList().filter(function(w){ return w.crewMan; })); }, crewGround:function(){ return crewGround([]); }, onGround:function(x, y){ return !leadBlocked(x, y); }, doorFronts:function(){ var h = personH(); return ORDER.filter(function(k){ return VAR && VAR.boxes[k] && k !== 'build'; }).map(function(k){ var b = VAR.boxes[k]; return {k:k, x:(b[0]+b[2])/2, y:b[3], w:Math.max(70, (b[2]-b[0])*.25), h:h * .55}; }); }, picSrc:function(){ return VAR ? VAR.src : null; }, toScreen:function(x, y){ return {x:view.ox + x*view.s, y:view.oy + y*view.s}; }, drawMs:function(n){ var t = []; for(var i = 0; i < (n || 20); i++){ var a = performance.now(); draw(); t.push(performance.now() - a); } return t; },   /* __YOUR_CREW_LIVES_IN_THE_TOWN__: the measured frame */ ceilRef:function(){ return ceilRef(); }, bargainOf:function(r){ return isBargain(r, S.hallMed); },   /* __THE_BEST_RECRUIT_AT_THE_TOP__ */ traitsIn:function(){ return !!(MEN_TRAITS && BGX); }, turnAt:function(i, ms){ var L = folkList(); return L[i] ? turnOf(L[i], ms) : null; }, crowdCount:function(){ return crowdCount(); }, traitsNow:function(){ return (S.traits||[]).map(function(t){ return t.id; }); }, bagSlots:BAG_SLOTS, where:where, lookAt:lookAt, ready:function(){ return !!(VAR && PIC.day && PIC.day.complete); }, open:open, state:S, buildings:B, tiers:TIERS, offers:OFFERS, order:function(){ return ORDER.slice(); }};
 /* __SEARCH_THE_LOT_ANSWERS__: read only, this place's lot as the button sees it (its own count, what a press will do) */
 try{ window.BohemiaSettlement.lot = function(){ var l = left(); return {key:lotKey(), left:l.left, total:l.total, dead:deadLeft(), why:lotWhyNot(), open:!!document.getElementById('scavgame'), cover:!!document.getElementById('scavcover'),
-    sign:(function(){ var r = ORDER.indexOf('lot') >= 0 ? signRect('lot') : null; return {word:scavSignWord(), drawn:(view.signs || []).indexOf('lot') >= 0, edge:view.lotEdge ? view.lotEdge.slice() : null, pic:r ? r.slice(0, 4) : null, glass:r ? [view.ox + r[0]*view.s, view.oy + r[1]*view.s, view.ox + r[2]*view.s, view.oy + r[3]*view.s].map(Math.round) : null}; })()}; }; }catch(e){}   /* __SCAVENGE_IN_SIGHT__: the plate, where it hangs on the glass */
+    sign:(function(){ var sp = ORDER.indexOf('lot') >= 0 ? spotsNow().lot : null; return {word:scavLive() ? 'SCAVENGE' : 'PICKED CLEAN', thing:sp ? sp.variant || 'heap' : null, drawn:!!(sp && sp.drawn), edge:null, pic:sp ? sp.pic : null, glass:sp ? sp.glass : null}; })()}; }; }catch(e){}   /* TOWN THREE: the scavenge ground as drawn (the heap, or the heap picked clean), where it stands on the glass; no plate */
 
 window.addEventListener('message', function(e){
   var d = e.data || {};

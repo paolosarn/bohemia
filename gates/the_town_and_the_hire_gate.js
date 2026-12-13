@@ -90,35 +90,34 @@ const srv = http.createServer((rq, rs) => {
      words on the picture'; the stranger never found the post or the bar in 12 aimed taps): at a camp, a town and a fortress the
      post hangs a pistol and the bar a bottle, each COOK's own 3D render (swapped in through the rig), drawn on the screen where no
      person stands in front of it, and one tap on the sign opens that door: the hiring and a drink, one tap each */
-  const swapped = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/cook_icons_rig/swapped.json'), 'utf8'));
-  const signs = [], taps = [], covered = [], unseen = [];
+  /* RE-AIMED 12/13 (TOWN THREE, VAMILY rule 634 (a), Paolo 12/13: 'You can't just fucking put like a black sign with a black stick
+     underneath and call it a day for our game... where to recruit people, where you could get a drink... It can never happen like
+     this ever again'). The plates over the post and the bar (the men's silhouettes, the bottle icon) are dead. H4's point stands, the
+     stranger finds the post and the bar at a glance and one tap opens each, now held on the things themselves: the men round a burn
+     barrel, a plank bar with bottles and bulbs, each its own 3D-rendered art, in depth with the people (the barman behind his counter) */
+  const signs = [], taps = [], unseen = [];
   for (const t of ['camp', 'town', 'fortress']) {
     await p.evaluate(t => BohemiaSettlement.open({ place: { tier: t, name: 'SIGN ' + t.toUpperCase() }, traits: [], night: false }), t);
-    await p.waitForTimeout(400); await p.waitForFunction(() => BohemiaSettlement.ready() && BohemiaSettlement.folk().length > 0, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(400);
+    await p.waitForTimeout(400); await p.waitForFunction(() => BohemiaSettlement.ready() && BohemiaSettlement.folk().length > 0, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(700);
     for (const k of ['hall', 'bar']) {
-      const sg = await p.evaluate(k => { BohemiaSettlement.where(k); const g = BohemiaSettlement.signs(true).filter(x => x.k === k)[0]; if (!g) return null;
-        const v = BohemiaSettlement._view(), r = document.getElementById('scene').getBoundingClientRect(), s0 = BohemiaSettlement.scale(), ph = s0.person;
-        const cxp = (g.r[0] + g.r[2]) / 2, cyp = (g.r[1] + g.r[3]) / 2;
-        const under = BohemiaSettlement.folk().filter(q => q.x + ph * .17 > g.r[0] && q.x - ph * .17 < g.r[2] && q.y > g.r[1] && q.y - ph < g.r[3]).map(q => q.look);
-        return { k, icon: g.icon, x: r.left + v.ox + cxp * v.s, y: r.top + v.oy + cyp * v.s, w: (g.r[2] - g.r[0]) * v.s, under }; }, k);
-      if (!sg) { unseen.push(t + ':' + k + ' no sign'); continue; }
-      signs.push(t + ':' + k + '=' + sg.icon);
-      if (!swapped[sg.icon] && sg.icon !== 'men') unseen.push(t + ':' + k + ' ' + sg.icon + ' not a rig render');   /* RE-AIMED 12/5 (WORLD 26, ask row 872, EYES FIVE 3(c): the post's pistol read as a gun shop in six towns with none): the post's sign is its own men's rig stills ('men'), the bar's still COOK's bottle */
-      if (sg.under.length) covered.push(t + ':' + k + ' ' + sg.under.join(','));
-      const px = await p.evaluate(sg => { const c = document.getElementById('cv'), x = c.getContext('2d'), cr = c.getBoundingClientRect(), dpr = c.width / c.clientWidth, h = Math.max(4, Math.round(sg.w * .3 * dpr));
-        const d = x.getImageData(Math.round((sg.x - cr.left) * dpr) - h, Math.round((sg.y - cr.top) * dpr) - h, h * 2, h * 2).data, seen = new Set(); for (let i = 0; i < d.length; i += 4) seen.add((d[i] >> 3) + ',' + (d[i + 1] >> 3) + ',' + (d[i + 2] >> 3)); return seen.size; }, sg);
-      if (px < 12) unseen.push(t + ':' + k + ' ' + px + ' colours');
-      await p.mouse.click(sg.x, sg.y); await p.waitForTimeout(300);
+      const sg = await p.evaluate(k => { const S = BohemiaSettlement, sp = S.spots()[k]; if (!sp) return null; const r0 = sp.pic, ax = (r0[0] + r0[2]) / 2, ay = k === 'hall' ? r0[3] - (r0[3] - r0[1]) * .35 : (r0[1] + r0[3]) / 2 + (r0[3] - r0[1]) * .15; S.lookAt(ax, ay); return { ax, ay }; }, k);
+      if (!sg) { unseen.push(t + ':' + k + ' no thing'); continue; }
+      await p.waitForTimeout(450);
+      const at = await p.evaluate(a => { const S = BohemiaSettlement, v = S._view(), r = document.getElementById('cv').getBoundingClientRect(), sp = S.spots(); return { x: r.left + v.ox + a.ax * v.s, y: r.top + v.oy + a.ay * v.s, plates: S.signs().length, sp }; }, sg);
+      const sp = at.sp[k];
+      signs.push(t + ':' + k + '=' + (sp && sp.drawn ? sp.art.map(f => f.split('/').pop().replace(/\.webp$/, '')).join('+') : 'NOT DRAWN'));
+      if (!sp || !sp.drawn || at.plates) unseen.push(t + ':' + k + (at.plates ? ' a plate' : ' not drawn'));
+      await p.mouse.click(at.x, at.y); await p.waitForTimeout(300);
       const op = await p.evaluate(() => BohemiaSettlement.state.open);
       taps.push(t + ':' + k + (op === k ? '' : ' opened ' + op));
       await p.evaluate(() => { const c = document.getElementById('close'); if (c && c.offsetParent) c.click(); }); await p.waitForTimeout(250);
       await p.waitForFunction(() => Math.abs(BohemiaSettlement.lead().lift || 0) < 0.5, null, { timeout: 2000 }).catch(() => {});   /* RE-AIMED 10/26: the fitted town eases back down from over the sheet first */
     }
   }
-  ok('H4 THE DOORS NAME THEMSELVES IN PICTURES: the post its men standing in a row, the bar a bottle, 3D renders, drawn at a camp, a town and a fortress', signs.length === 6 && unseen.length === 0 && signs.every(x => /hall=men|bar=w_bottles/.test(x)), signs.join(' ') + (unseen.length ? ', red ' + unseen.join(' | ') : ''));
-  const SETTLE = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_SETTLEMENT_SCREEN.html'), 'utf8'), dp = SETTLE.indexOf('try{ drawPeople(s); }catch(e){}'), ds = SETTLE.indexOf('try{ drawSigns(s); }catch(e){}');
-  ok('  nobody stands in front of a sign: it is drawn after every person (a man behind it is behind it)', dp > 0 && ds > dp, 'people at ' + dp + ', signs at ' + ds + (covered.length ? '; behind a sign: ' + covered.join(' | ') : ''));
-  ok('  one tap on the sign opens the door: the hiring and a drink, one tap each (the stranger\'s 12 taps never found them)', taps.length === 6 && taps.every(x => !/opened/.test(x)), taps.join(' '));
+  ok('H4 THE DOORS ARE THEIR OWN THINGS (rule 634, re-aimed 12/13): the post its men round a burn barrel, the bar a plank on two drums with bottles and bulbs, 3D renders, drawn at a camp, a town and a fortress, no plate', signs.length === 6 && unseen.length === 0 && signs.every(x => /hall=light_oil_drum|bar=wh_drums\+sm_coolers/.test(x)), signs.join(' ') + (unseen.length ? ', red ' + unseen.join(' | ') : ''));
+  const SETTLE = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_SETTLEMENT_SCREEN.html'), 'utf8'), dp = SETTLE.indexOf('function drawPeople(s){'), ds = SETTLE.indexOf('try{ spotItems(items, s, now); }catch(e){}');
+  ok('  the things stand in depth with the people: a man in front covers them, the barman stands behind his counter', dp > 0 && ds > dp && SETTLE.indexOf('items.sort(function(a, b){ return a.y - b.y; })', ds) > ds, 'people ' + dp + ', things ' + ds);
+  ok('  one tap on the thing opens the door: the hiring and a drink, one tap each (the stranger\'s 12 taps never found them)', taps.length === 6 && taps.every(x => !/opened/.test(x)), taps.join(' '));
   ok('every file loads', missing.length === 0, missing.slice(0, 3).join(' '));
   ok('nothing threw', errs.length === 0, errs.slice(0, 2).join(' | '));
   await b.close(); srv.close();

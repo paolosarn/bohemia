@@ -1,5 +1,36 @@
 # TOWN (the town crowd, the scavenge door and game)
 
+## TOWN THREE, 12/13/26, BUILD 12/13e - REAL THINGS, NOT SIGNS (VAMILY rule 634 (a), (b), (c) tier; screen laws 13, 14): SHIPPED
+- THE DESIGN FIRST (edfb4eba8, before any build): records/BOHEMIA_TOWN_THREE_REAL_THINGS_NOT_SIGNS_12_13_26.md. The sweep found ONE
+  drawer (drawSigns) hanging three plates in all 26 places and his camp; in a camp the bar's plate hung over bare sand.
+- BUILT: slices/bohemia_place_spots.js (new) + the settlement screen's __REAL_THINGS_NOT_SIGNS__ block. The plate drawer is DELETED
+  (drawSigns, signRect, menSign, scavSign, scavEdge, signAt, DOOR_SIGNS...). Each spot is a real thing, in depth with the people:
+  HALL = the men round a burn barrel (the fire alive, six keys three a beat, sparks, its light on the ground and the men at night),
+  WORK on cardboard propped at the drum, the front man wearing his ask (ANY WORK, WILL FIGHT, NO PAY OK..., draft:true);
+  BAR = a plank on two rusted drums, bottles, coolers, the barman behind it, a wire of seven bulbs behind him (one dead, one that
+  drops out on the beat), in a camp a pitched blue tarp (faded, stained, duct-taped); LOT = an open dumpster and a gutted car, a
+  glint hopping on the beat, a flashlight burning in the dumpster at night; picked clean, dark and the trash pulled out.
+  Pieces are the game's own renders (fight_ground props, the camp kit's ruler personH/98); the rest drawn at their pixel.
+- 634(c) THE TIER (scavHere, lotByTier, run after the traits land): camp tier always (10 places), his camp always, a town only
+  while raided (its burnt house), a fortress never; his home untouched (HOME BASE's). The fight's dead follow the same ground.
+- MEASURED BY PLAY (tools/bohemia_town_three_play.js, records/target/town_three/PLAY.json): 26 places + a raided town + his camp,
+  upright and sideways, a real finger: tier right 56 of 56; 132 of 132 taps on the things opened their own building; nothing
+  stolen; 0 plates; picked clean works; 0 page errors. Shots: records/target/town_three/ (before_*, after_*, after_play_*, crops,
+  night). Tools: tools/bohemia_town_three_shots.js before|after [PLACE...], tools/bohemia_town_three_webp.py, the vote sheet.
+- GATES: TOWN THREE 24/0 (new, in the suite, with a live leg); RE-AIMED to 634: TOWN ONE B (16/1, the 1 = its old stamp leg, red
+  on main), THE KENNEL AND THE YARD OPEN S5/A5 (12/0), THE TOWN AND THE HIRE H4 (11/0), SETTLEMENT SCREEN's buildings leg and its
+  scavenge legs to camp ground (its other 2 reds and the shop-strip timeout are the same on plain main), SEARCH THE LOT ANSWERS,
+  SCAVENGE IS THE RHYTHM, THE LOT IS BAKED (walk into a camp now; their older reds are TOWN ONE's list); DEMO BUILD 25/0, PAGES
+  PUBLISH 31/0. VOTE: town-three-real-things-not-signs-12-13.
+- NOT DONE, ROUTED: one Blender render of each thing through COOK's settlement rig would sit one notch closer to the picture
+  (COOK / DIRECTION); upright, a thing can be off the glass (no edge plate now): the light at the edge, or TEACH ONE's line, never
+  a plate; the scavenge game's own screen and finds are SCAVENGE ONE's.
+[bb Battle Brothers paints each building of its settlement screen and you click the building; a village has fewer buildings than a
+city. Ours paints each thing: the men round the barrel, the barman behind his plank, the dumpster; a camp gets the dumpster, a
+fortress never does.]
+[analog horror: one bulb on the bar's wire is dead and one drops out on the beat; a flashlight burns in the dumpster with nobody
+holding it; the barrel's fire is the only light on the men's faces.]
+
 ## TOWN ONE, 12/12/26, BUILD 12/12zc - NO WHO ARE YOU, SCAVENGE IN SIGHT (VAMILY rules 627, 629): SHIPPED
 - 627: the town screen's 'Who are you?' is gone with askCrowd and the saved list (bohemia.met.v1, S.met, the 'met' post, the save's
   hand-back; the old key is swept on load). A stranger reads as what he wears (CROWD_IS: THE COOK, A SCRAPPER, ... A MAN ON THE STREET),

@@ -26,7 +26,7 @@ async function walk(arm, waitWarm) {
   try {
     await sleep(3000);
     await fr.evaluate(() => { try { loopClose(); } catch (e) {} }); await sleep(3000);
-    const town = await fr.evaluate(() => { const bs = ctBases(); const L = (window.MAP_TOWN_HIT || []).map(t => t.name).filter(n => bs[n]); return L[0] || Object.keys(bs)[0] || null; });
+    const town = await fr.evaluate(() => { const bs = ctBases(); const L = (window.MAP_TOWN_HIT || []).map(t => t.name).filter(n => bs[n]), C = L.concat(Object.keys(bs)).filter(n => mapTierOf(n) === 'camp'); return C[0] || L[0] || Object.keys(bs)[0] || null; });   /* RE-AIMED 12/13 (TOWN THREE, rule 634(c)): a camp, where the scavenge ground is */
     await fr.evaluate(n => { const bs = ctBases(); loopOpenTown({ name: n, x: bs[n].x | 0, y: bs[n].y | 0, tier: mapTierOf(n) }); }, town);
     const sf = await (await fr.waitForSelector('#settleFrame', { timeout: 60000 })).contentFrame();
     for (let i = 0; i < 200 && !(await sf.evaluate(() => BohemiaSettlement.ready() && !!BohemiaSettlement.state.place).catch(() => false)); i++) await sleep(300);

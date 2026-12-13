@@ -387,7 +387,7 @@ const notesOf = st => st.log.filter(l => l.t === 'note');
             await pg.waitForTimeout(1500); await throughTheTitle(pg); await pg.waitForTimeout(1800); } });
           const P = d.page; await P.waitForTimeout(3000); await d.clearCards().catch(() => {}); await P.waitForTimeout(1200);
           const bases = await cityOf(P).evaluate(() => { const bs = ctBases(); return Object.keys(bs).map(n => ({ n, t: mapTierOf(n), x: bs[n].x, y: bs[n].y })); });
-          const b = bases.find(q => q.n === 'Anarchists') || bases[0];
+          const b = bases.find(q => q.n === 'Homeless') || bases.find(q => q.t === 'camp') || bases[0];   /* RE-AIMED 12/13 (TOWN THREE, rule 634(c)): the scavenge ground is camp ground; Anarchists is a town that stands and has none */
           await cityOf(P).evaluate(b => { city.x = b.x; city.y = b.y; loopOpenTown({ name: b.n, x: b.x, y: b.y, tier: b.t }); }, b);
           let sf = null; for (let i = 0; i < 160 && !sf; i++) { await P.waitForTimeout(250);
             for (const x of townOf(P)) if (await x.evaluate(n => { try { const S = BohemiaSettlement; return S.ready() && S.state.place && S.state.place.name === n && !document.getElementById('arrive') && S.picIn(); } catch (e) { return false; } }, b.n).catch(() => false)) sf = x;

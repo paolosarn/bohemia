@@ -10,9 +10,9 @@
  *      (p.told); no list of who you met or asked is written or handed back (bohemia.met.v1 swept, no S.met, no met post); the
  *      measured tap (records/target/town_one/MEASURE_after_side.json) opened a stranger who talked at once with no button under
  *      him and nothing in the phone's storage
- *   B  RULE 629(b), SCAVENGE IN SIGHT: the lot hangs a SCAVENGE plate (PICKED CLEAN when nothing is left); a plate off the upright
- *      glass is pinned at its edge and a tap there pans to the lot; the camp has a lot of its own on open ground and its lot opens
- *      the town's lot sheet; MEASURED, all 26 places and the camp show SCAVENGE on the glass upright and sideways
+ *   B  RULE 629(b), SCAVENGE IN SIGHT, RE-AIMED 12/13 to rule 634 (TOWN THREE): the plate is dead; the scavenge ground is its own
+ *      thing (a dumpster and a gutted car), PICKED CLEAN when empty; the camp has a lot of its own on open ground and its lot opens
+ *      the town's lot sheet; MEASURED by TOWN THREE's play, every place with a scavenge ground draws it and a tap opens the lot
  *   C  RULE 629(c), PLAYED END TO END at phone size (records/target/town_one/PLAY.json): from the plate to the game and back, in a
  *      town and in the camp, the finds paid and the lot's count down by exactly what was paid, no page error
  *   D  the record, the VOTE item, the build stamp
@@ -43,21 +43,24 @@ ok('A5 measured: a tap on a stranger opened him talking at once, named by what h
   !!sh && sh.open === 'person' && !!sh.line && /^(THE |A |ONE OF THE )/.test(sh.nm || '') && sh.buttons.every(function (b) { return !/who are you/i.test(b); }) && cr.storage.length === 0,
   sh ? sh.nm + ': ' + String(sh.line).slice(0, 40) : 'no record');
 
-console.log('\nB  rule 629(b): SCAVENGE in sight');
-ok('B1 the lot hangs its own plate: SCAVENGE, or PICKED CLEAN when nothing is left (the dead still count)',
-  /DOOR_SIGNS\.lot = 'scav';/.test(SCREEN) && /if\(DOOR_SIGNS\[k\] === 'scav'\) return scavSign\(\);/.test(SCREEN) && /return live \? 'SCAVENGE' : 'PICKED CLEAN';/.test(fn(SCREEN, 'scavSignWord') || '') && /deadLeft\(\) > 0/.test(fn(SCREEN, 'scavSignWord') || ''));
-ok('B2 a plate off the glass is pinned at the edge, kept off the phone and off every other door, a tap there pans to the lot, and the plate never takes a tap off another door',
-  /if\(x \+ w > m && x < GW - m\) return null;/.test(fn(SCREEN, 'scavEdge') || '') && /FIT\.phone/.test(fn(SCREEN, 'scavEdge') || '') && /never on another door/.test(fn(SCREEN, 'scavEdge') || '') && /if\(hit === 'lot' && scavDoorsOnGlass\(\)/.test(SCREEN) && /if\(sk === 'lot' && view\.lotEdge\) try\{ where\('lot'\); \}/.test(SCREEN));
+console.log('\nB  rule 629(b): SCAVENGE in sight, RE-AIMED 12/13 to rule 634 (TOWN THREE): the plate is dead, the heap is the door');
+/* RE-AIMED (TOWN THREE 12/13, VAMILY rule 634, Paolo 12/13: 'You can't just fucking put like a black sign with a black stick underneath
+   and call it a day for our game... not all settlements get the scavenging option... Probably only low tier vibes'). The 12/12 legs here
+   held the SCAVENGE plate on a pole, pinned to the glass's edge, in all 26 places; rule 634 is newer and replaced it with the scavenge
+   ground itself (an open dumpster and a gutted car), on camp ground only. 629(b)'s point (scavenging is easy to find where you can do
+   it, and the camp has its own) is held here against the new thing; TOWN THREE's gate holds the rest. */
+var T3 = (function(){ try { return JSON.parse(fs.readFileSync('records/target/town_three/PLAY.json', 'utf8')); } catch (e) { return null; } })();
+ok('B1 the lot is a thing you can see, not a plate: the plate drawer is gone and the scavenge ground draws its own art (PICKED CLEAN when nothing is left, the dead still count)',
+  !/DOOR_SIGNS|function scavSign\(|function scavEdge\(/.test(SCREEN) && /function scavLive\(\)\{ var l = left\(\); return deadLeft\(\) > 0/.test(SCREEN) && /if\(k === 'lot'\) return scavLive\(\) \? '' : 'clean';/.test(SCREEN));
 var cl = fn(SCREEN, 'campLot') || '';
 ok('B3 the camp has its own lot on open ground (no other piece, off the walk\'s blocks), and it opens the town\'s lot sheet',
   /campLot\(\); return; \}/.test(SCREEN) && /hits\(r\) \|\| walled\(r\)/.test(cl) && /ORDER\.push\('lot'\)/.test(cl) && /if\(S\.camp && k !== 'lot'\)\{ campSheet\(k\); return; \}/.test(SCREEN));
-['MEASURE_after.json', 'MEASURE_after_side.json'].forEach(function (f) {
-  var M = json(DIR + f), P = M ? M.places : [], lots = P.filter(function (x) { return x.has; }), shown = lots.filter(function (x) { return x.tag === 'SCAVENGE' && (x.onGlass || x.signOnGlass); });
-  ok('B4 measured ' + (/side/.test(f) ? 'sideways' : 'upright') + ': every place with a searchable lot shows SCAVENGE on the glass, and the camp too',
-    lots.length === 26 && shown.length === 26 && !!M.camp && M.camp.has && M.camp.tag === 'SCAVENGE' && M.errors.length === 0, shown.length + ' of ' + lots.length + ', camp ' + (M && M.camp && M.camp.tag));
-  var stolen = P.reduce(function (a, x) { return a.concat((x.stolen || []).map(function (k) { return x.name + ' ' + k; })); }, []), tapped = P.filter(function (x) { return Array.isArray(x.stolen); }).length;
-  ok('B5 measured ' + (/side/.test(f) ? 'sideways' : 'upright') + ': every other door tapped where the screen puts it opens itself, never the lot (the plate stole 2 of 396 before the fix)', tapped === 26 && stolen.length === 0, stolen.slice(0, 3).join('; ') || tapped + ' places');
+['up', 'side'].forEach(function (o) {
+  var R = T3 ? T3.runs.filter(function (r) { return r.taps && (o === 'side') === !!r.side && r.hasLot; }) : [], seen = R.filter(function (r) { return r.taps.some(function (t) { return t.k === 'lot' && t.drawn && t.ok; }); });
+  ok('B4 measured ' + (o === 'side' ? 'sideways' : 'upright') + ' (TOWN THREE\'s play): every place with a scavenge ground draws it and a tap on it opens the lot, his camp too',
+    R.length >= 12 && seen.length === R.length && R.some(function (r) { return r.camp; }), seen.length + ' of ' + R.length);
 });
+ok('B5 measured (TOWN THREE\'s play): every other door tapped where the screen puts it opens itself, never the lot', !!T3 && T3.summary.stolen.length === 0);
 
 console.log('\nC  rule 629(c): played end to end at phone size');
 var PL = json(DIR + 'PLAY.json'), runs = PL ? PL.runs : [];

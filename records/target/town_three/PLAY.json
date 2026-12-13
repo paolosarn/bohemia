@@ -1,0 +1,3405 @@
+{
+ "at": "2026-12-13T04:24:38.230Z",
+ "runs": [
+  {
+   "name": "THE STRIP (Mob)",
+   "tier": "fortress",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      195,
+      798
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      305,
+      741
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "NELLIS GATE (Remnants)",
+   "tier": "fortress",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      195,
+      798
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      307,
+      741
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE DATAFORT (Network)",
+   "tier": "fortress",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      195,
+      798
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      284,
+      741
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE YARDS (Cartel)",
+   "tier": "fortress",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      195,
+      798
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      321,
+      741
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE TRUCK STOP (Caravans)",
+   "tier": "fortress",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      195,
+      798
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      313,
+      741
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE CHAPEL (Church)",
+   "tier": "town",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      138,
+      416
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      178,
+      278
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "DOWNTOWN (Reds)",
+   "tier": "town",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      138,
+      416
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      139,
+      278
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE PARK (Blues)",
+   "tier": "town",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      138,
+      416
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      159,
+      278
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE BLOCK PARTY (Anarchists)",
+   "tier": "town",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      138,
+      416
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      131,
+      278
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE SHOPS (Trades)",
+   "tier": "camp",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      195,
+      744
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      195,
+      621
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      195,
+      541
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE CLINIC (Volunteers)",
+   "tier": "camp",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      195,
+      744
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      195,
+      307
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      195,
+      541
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE TUNNELS (Homeless)",
+   "tier": "camp",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      195,
+      744
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      195,
+      307
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      195,
+      541
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE COLORFUL CAMP",
+   "tier": "camp",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      195,
+      744
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      195,
+      621
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      195,
+      541
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "YOUR OWN CAMP (Custom)",
+   "tier": "camp",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      195,
+      744
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      195,
+      621
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      195,
+      541
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "HENDERSON",
+   "tier": "town",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      138,
+      416
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      195,
+      278
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "BOULDER CITY",
+   "tier": "town",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      138,
+      416
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      195,
+      278
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "HOOVER DAM",
+   "tier": "fortress",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      195,
+      798
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      326,
+      741
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "LAKE MEAD MARINA",
+   "tier": "camp",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      195,
+      744
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      195,
+      621
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      195,
+      541
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "JEAN",
+   "tier": "camp",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      195,
+      744
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      195,
+      621
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      195,
+      541
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "PRIMM",
+   "tier": "town",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      138,
+      416
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      150,
+      278
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "SEARCHLIGHT",
+   "tier": "camp",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      195,
+      744
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      195,
+      621
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      195,
+      541
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "INDIAN SPRINGS",
+   "tier": "fortress",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      195,
+      798
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      291,
+      741
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "MT CHARLESTON LODGE",
+   "tier": "camp",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      195,
+      744
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      195,
+      307
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      195,
+      541
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "PAHRUMP",
+   "tier": "town",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      138,
+      416
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      137,
+      278
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "MOAPA",
+   "tier": "camp",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      195,
+      744
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      195,
+      621
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      195,
+      541
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "MESQUITE",
+   "tier": "town",
+   "side": false,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      138,
+      416
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      195,
+      278
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "HENDERSON",
+   "tier": "town",
+   "side": false,
+   "camp": false,
+   "raided": true,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      138,
+      416
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      195,
+      278
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      195,
+      771
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": [],
+   "label": "HENDERSON raided"
+  },
+  {
+   "label": "JEAN picked clean",
+   "side": false,
+   "clean": true,
+   "tap": {
+    "k": "lot",
+    "drawn": true,
+    "art": [
+     "fight_ground/cover_dumpster.webp",
+     "fight_ground/kit_cover/cover_car_burned.webp"
+    ],
+    "variant": "clean",
+    "at": [
+     195,
+     541
+    ],
+    "opened": "lot",
+    "ok": true
+   }
+  },
+  {
+   "name": "YOUR CAMP",
+   "tier": "camp",
+   "camp": true,
+   "side": false,
+   "order": [
+    "fire",
+    "tent",
+    "cart",
+    "supplies",
+    "retinue",
+    "lot"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "taps": [
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      91,
+      668
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "tierOk": true
+  },
+  {
+   "name": "THE STRIP (Mob)",
+   "tier": "fortress",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      600,
+      355
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      794,
+      322
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "NELLIS GATE (Remnants)",
+   "tier": "fortress",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      600,
+      355
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      795,
+      322
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE DATAFORT (Network)",
+   "tier": "fortress",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      600,
+      355
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      782,
+      322
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE YARDS (Cartel)",
+   "tier": "fortress",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      600,
+      355
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      803,
+      322
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE TRUCK STOP (Caravans)",
+   "tier": "fortress",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      600,
+      355
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      799,
+      322
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE CHAPEL (Church)",
+   "tier": "town",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      81,
+      216
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      104,
+      188
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "DOWNTOWN (Reds)",
+   "tier": "town",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      81,
+      216
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      82,
+      188
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE PARK (Blues)",
+   "tier": "town",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      81,
+      216
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      93,
+      188
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE BLOCK PARTY (Anarchists)",
+   "tier": "town",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      81,
+      216
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      77,
+      188
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE SHOPS (Trades)",
+   "tier": "camp",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      137,
+      324
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      385,
+      252
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      625,
+      215
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE CLINIC (Volunteers)",
+   "tier": "camp",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      137,
+      324
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      497,
+      205
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      625,
+      215
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE TUNNELS (Homeless)",
+   "tier": "camp",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      137,
+      324
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      501,
+      205
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      625,
+      215
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "THE COLORFUL CAMP",
+   "tier": "camp",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      137,
+      324
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      383,
+      252
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      625,
+      215
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "YOUR OWN CAMP (Custom)",
+   "tier": "camp",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      137,
+      324
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      398,
+      252
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      625,
+      215
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "HENDERSON",
+   "tier": "town",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      81,
+      216
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      129,
+      188
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "BOULDER CITY",
+   "tier": "town",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      81,
+      216
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      115,
+      188
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "HOOVER DAM",
+   "tier": "fortress",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      600,
+      355
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      806,
+      322
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "LAKE MEAD MARINA",
+   "tier": "camp",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      137,
+      324
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      388,
+      252
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      625,
+      215
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "JEAN",
+   "tier": "camp",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      137,
+      324
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      391,
+      252
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      625,
+      215
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "PRIMM",
+   "tier": "town",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      81,
+      216
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      88,
+      188
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "SEARCHLIGHT",
+   "tier": "camp",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      137,
+      324
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      381,
+      252
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      625,
+      215
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "INDIAN SPRINGS",
+   "tier": "fortress",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      600,
+      355
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      786,
+      322
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "MT CHARLESTON LODGE",
+   "tier": "camp",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      137,
+      324
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      499,
+      205
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      625,
+      215
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "PAHRUMP",
+   "tier": "town",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      81,
+      216
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      80,
+      188
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "MOAPA",
+   "tier": "camp",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      137,
+      324
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "camp",
+     "at": [
+      384,
+      252
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      625,
+      215
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "MESQUITE",
+   "tier": "town",
+   "side": true,
+   "camp": false,
+   "raided": false,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": false,
+   "ruleWants": false,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      81,
+      216
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      126,
+      188
+     ],
+     "opened": "bar",
+     "ok": true
+    }
+   ],
+   "stolen": []
+  },
+  {
+   "name": "HENDERSON",
+   "tier": "town",
+   "side": true,
+   "camp": false,
+   "raided": true,
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "tierOk": true,
+   "taps": [
+    {
+     "k": "hall",
+     "drawn": true,
+     "art": [
+      "fight_ground/light_oil_drum.webp"
+     ],
+     "variant": "WORK",
+     "at": [
+      81,
+      216
+     ],
+     "opened": "hall",
+     "ok": true
+    },
+    {
+     "k": "bar",
+     "drawn": true,
+     "art": [
+      "fight_ground/warehouse/wh_drums.webp",
+      "fight_ground/swapmeet/sm_coolers.webp"
+     ],
+     "variant": "",
+     "at": [
+      129,
+      188
+     ],
+     "opened": "bar",
+     "ok": true
+    },
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      124,
+      339
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "stolen": [],
+   "label": "HENDERSON raided"
+  },
+  {
+   "label": "JEAN picked clean",
+   "side": true,
+   "clean": true,
+   "tap": {
+    "k": "lot",
+    "drawn": true,
+    "art": [
+     "fight_ground/cover_dumpster.webp",
+     "fight_ground/kit_cover/cover_car_burned.webp"
+    ],
+    "variant": "clean",
+    "at": [
+     625,
+     215
+    ],
+    "opened": "lot",
+    "ok": true
+   }
+  },
+  {
+   "name": "YOUR CAMP",
+   "tier": "camp",
+   "camp": true,
+   "side": true,
+   "order": [
+    "fire",
+    "tent",
+    "cart",
+    "supplies",
+    "retinue",
+    "lot"
+   ],
+   "plates": 0,
+   "hasLot": true,
+   "ruleWants": true,
+   "taps": [
+    {
+     "k": "lot",
+     "drawn": true,
+     "art": [
+      "fight_ground/cover_dumpster.webp",
+      "fight_ground/kit_cover/cover_car_burned.webp"
+     ],
+     "variant": "",
+     "at": [
+      318,
+      320
+     ],
+     "opened": "lot",
+     "ok": true
+    }
+   ],
+   "tierOk": true
+  }
+ ],
+ "errors": [],
+ "summary": {
+  "runs": 56,
+  "tierOk": 56,
+  "plates": 0,
+  "taps": 132,
+  "tapsOk": 132,
+  "stolen": [],
+  "lotsAt": [
+   "THE SHOPS (Trades) up",
+   "THE CLINIC (Volunteers) up",
+   "THE TUNNELS (Homeless) up",
+   "THE COLORFUL CAMP up",
+   "YOUR OWN CAMP (Custom) up",
+   "LAKE MEAD MARINA up",
+   "JEAN up",
+   "SEARCHLIGHT up",
+   "MT CHARLESTON LODGE up",
+   "MOAPA up",
+   "HENDERSON raided up",
+   "YOUR CAMP up",
+   "THE SHOPS (Trades) side",
+   "THE CLINIC (Volunteers) side",
+   "THE TUNNELS (Homeless) side",
+   "THE COLORFUL CAMP side",
+   "YOUR OWN CAMP (Custom) side",
+   "LAKE MEAD MARINA side",
+   "JEAN side",
+   "SEARCHLIGHT side",
+   "MT CHARLESTON LODGE side",
+   "MOAPA side",
+   "HENDERSON raided side",
+   "YOUR CAMP side"
+  ],
+  "clean": [
+   true,
+   true
+  ],
+  "errors": 0
+ }
+}

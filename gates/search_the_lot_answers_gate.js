@@ -154,7 +154,11 @@ async function run(surf, prof) {
     await P.waitForTimeout(3000); await d.clearCards().catch(() => {}); await P.waitForTimeout(1200);
     const bases = await cityOf(P).evaluate(() => { const bs = ctBases(); return Object.keys(bs).map(n => ({ n, t: mapTierOf(n), x: bs[n].x, y: bs[n].y })); });
     /* P: every place, on the upright phone (the shape he played); the side gets the first two */
-    const walk = prof === 'phone_portrait' ? bases : bases.slice(0, 2);
+    /* RE-AIMED 12/13 (TOWN THREE, VAMILY rule 634(c), Paolo 12/13: 'not all settlements get the scavenging option... Probably only low
+       tier vibes'): only camp ground has a scavenge ground (a town only while raided, a fortress never; TOWN THREE's gate measures
+       the tiers). The lot's answers are held where there is a lot */
+    const lotBases = bases.filter(b => b.t === 'camp');
+    const walk = prof === 'phone_portrait' ? lotBases : lotBases.slice(0, 2);
     const dead = [], seen = [];
     for (const b of walk) {
       const sf = await town(P, b); if (!sf) { dead.push(b.n + ' (no town)'); continue; }
@@ -166,7 +170,7 @@ async function run(surf, prof) {
     ok(tag + ' P every place\'s lot is live and holds its six on a fresh game (' + seen.length + ' of ' + walk.length + ')', dead.length === 0, dead.length ? dead.join('; ') : seen.join(' '));
 
     /* A1-A3 at Church (a school town: dead before the fix) or the first town */
-    const at = bases.find(b => b.n === 'Church') || bases.find(b => b.t === 'town') || bases[0];
+    const at = lotBases.find(b => b.n === 'Volunteers') || lotBases[0] || bases[0];   /* RE-AIMED 12/13: a camp (Volunteers stood on a prison cell: dead before the 11/9 fix) */
     let sf = await town(P, at);
     if (!ok(tag + ' the town ' + at.n + ' came up', !!sf)) return;
     let btn = await lotSheet(P, sf);
@@ -197,7 +201,7 @@ async function run(surf, prof) {
     ok(tag + ' A4 a searched-out lot says "' + btn.face + '" on the button, a press has YOU say "' + a4.say.slice(0, 40) + '" at once, no game',
       btn && !btn.grey && btn.face === 'nothing left' && a4.acts.includes('scavenge-no') && /Nothing left/.test(a4.say) && !a4.lot.open && !a4.lot.cover, JSON.stringify(a4));
     await leaveTown(P, sf);
-    const other = bases.find(b => b.n !== at.n && b.t === 'town') || bases.find(b => b.n !== at.n);
+    const other = lotBases.find(b => b.n !== at.n) || bases.find(b => b.n !== at.n);   /* RE-AIMED 12/13: the next camp's lot */
     sf = await town(P, other);
     btn = sf ? await lotSheet(P, sf) : null;
     ok(tag + ' A4 and ' + other.n + '\'s lot is still whole (' + (btn && btn.lot && btn.lot.left) + ' left): one town never empties another', btn && btn.lot && btn.lot.left === 6 && btn.face === '4 hours', JSON.stringify(btn));

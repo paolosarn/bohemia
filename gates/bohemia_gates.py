@@ -7934,6 +7934,13 @@ GATES = [
      "his name comes out in his own line, kept on the person; no list of who you met is written or handed back; the lot hangs "
      "a SCAVENGE plate (PICKED CLEAN when empty), pinned at the glass's edge when the lot is off it, and the camp has a lot of "
      "its own; measured at 26 places and the camp upright and sideways, and played end to end at phone size, town and camp", False),
+    ('TOWN THREE', ['node', 'gates/town_three_gate.js'],
+     "TOWN THREE 12/13, VAMILY rule 634 (a)(b)(c) and his screen laws 13 and 14 (Paolo 12/13: 'You can't just fucking put like a "
+     "black sign with a black stick underneath and call it a day for our game... It can never happen like this ever again, bro. "
+     "Ever... not all settlements get the scavenging option... Probably only low tier vibes'): the plate drawer is gone; the hall is "
+     "the men round a burn barrel with cardboard, the bar a plank on two drums with bottles and bulbs, the scavenge ground an open "
+     "dumpster and a gutted car, each its own art, in depth with the people, tapped as itself; scavenging only on camp ground, his "
+     "camp and a raided town, never a fortress; measured at 26 places, a raided town and his camp, upright and sideways, and live", False),
     ('ASK THE CROWD', ['node', 'gates/ask_the_crowd_gate.js'],
      "PEOPLE 10/19, row [ask the crowd]: a person in a place's crowd is SOMEBODY ON THE STREET until you ask (A NAME "
      "IS EARNED, NEVER GIVEN); ask and they answer from the one roll keyed by the place and their spot, the name "

@@ -106,7 +106,7 @@ function statics() {
   let chk = 1, said = ''; try { said = cp.execFileSync('python3', [path.join(ROOT, 'tools', 'bohemia_world26_the_dead_signs.py'), 'check'], { stdio: 'pipe' }).toString(); chk = 0; } catch (e) { said = String(e.stdout || e); }
   const DL = J('slices/settlement_ground_towns/dead_signs/dead_signs.json').pictures, pics = [];
   for (const n in G) for (const sh of ['wide', 'tall', 'tall_left', 'tall_right']) { const cc = G[n][sh]; if (cc) [cc.src, cc.night_src].forEach(s => { if (s && pics.indexOf(s) < 0) pics.push(s); }); }
-  const covered = pics.filter(s => DL[s]).length, hallMen = /var DOOR_SIGNS = \{hall:'men', bar:'w_bottles'\}/.test(scr);
+  const covered = pics.filter(s => DL[s]).length, hallMen = /if\(k === 'hall'\)\{   \/\* in the gap the men's line leaves/.test(scr) && !/var DOOR_SIGNS/.test(scr);   /* RE-AIMED 12/13 (TOWN THREE, rule 634): the hall's plate is dead; the hall is its men round a burn barrel, never a gun */
   ok('S5 the dead signs: ' + said.trim() + '; ' + covered + ' of ' + pics.length + ' town pictures carry their shut shops\' patches; the hall\'s sign is its men (' + hallMen + ')',
      chk === 0 && covered >= pics.length - 8 && covered === Object.keys(DL).length && hallMen);
 }
@@ -197,10 +197,11 @@ async function townPage() {
     /* A5 THE HALL'S SIGN */
     await open({ tier: 'town', name: 'Reds', mixFor: 'Reds', mix: ['bar'], shops: ['bar'], posts: [] });
     await p.evaluate(() => BohemiaSettlement.where('hall')); await p.waitForTimeout(1500);
-    const sg = await p.evaluate(() => { const g = BohemiaSettlement.signs(true).filter(x => x.k === 'hall')[0]; if (!g) return null; const v = BohemiaSettlement._view(), c = document.getElementById('cv'), x = c.getContext('2d'), cr = c.getBoundingClientRect(), sc = document.getElementById('scene').getBoundingClientRect(), dpr = c.width / c.clientWidth;
-      const x0 = Math.round((sc.left - cr.left + v.ox + g.r[0] * v.s) * dpr), y0 = Math.round((sc.top - cr.top + v.oy + g.r[1] * v.s) * dpr), w = Math.max(2, Math.round((g.r[2] - g.r[0]) * v.s * dpr)), h = Math.max(2, Math.round((g.r[3] - g.r[1]) * v.s * dpr));
-      const D = x.getImageData(x0, y0, w, h).data; let bone = 0, n = 0; for (let i = 0; i < D.length; i += 4) { n++; if (D[i] > 150 && D[i + 1] > 135 && D[i + 2] > 95 && D[i] > D[i + 2] + 20) bone++; } return { icon: g.icon, bone: bone / n }; });
-    ok('A5 THE HALL\'S SIGN: the post\'s plate is ' + JSON.stringify(sg) + ' (its men in bone on the dark plate, never a gun)', sg && sg.icon === 'men' && sg.bone > 0.03);
+    /* RE-AIMED 12/13 (TOWN THREE, VAMILY rule 634: 'never a dark panel with a word, a sign on a stick, or a silhouette icon'): the hall's
+       plate of three silhouettes is dead; the hall is its men standing round a burn barrel, one wearing his ask on cardboard. Never a gun. */
+    const sg = await p.evaluate(() => { const S = BohemiaSettlement, sp = S.spots().hall; return { plates: S.signs().length, art: sp ? sp.art : null, drawn: !!(sp && sp.drawn), board: sp ? sp.board : null }; });
+    ok('A5 THE HALL IS ITS MEN: no plate (' + sg.plates + '), the men round a burn barrel (' + JSON.stringify(sg.art) + ', drawn ' + sg.drawn + '), the front man\'s cardboard says ' + sg.board + ', never a gun',
+      sg.plates === 0 && sg.drawn && !!sg.art && sg.art.join(',').indexOf('light_oil_drum') >= 0 && !!sg.board && !/gun|pistol|rifle/i.test(sg.art.join(',')));
     await p.screenshot({ path: require(path.join(ROOT, 'tools', 'bohemia_proof_shot.js')).proofShot(path.join(ROOT, 'slices/vote/WORLD26_THE_KENNEL_AND_THE_YARD_OPEN_12_5.png')) }).catch(() => {});
   } finally { await b.close(); srv.close(); }
   return errs;

@@ -131,3 +131,40 @@ city. Ours paints each thing: the men round the barrel, the barman behind his pl
 fortress never does.]
 [analog horror: one bulb on the bar's wire is dead and one drops out on the beat; at night a flashlight burns in the dumpster
 with nobody holding it; the barrel's fire is the only thing that shows you the men's faces.]
+
+## 7. BUILT (BUILD 12/13 REAL THINGS, NOT SIGNS), AND MEASURED BY PLAY
+
+- slices/bohemia_place_spots.js: the three things, baked once a kind from the game's own renders (fight_ground/light_oil_drum,
+  warehouse/wh_drums kept to the drum's own pixels, swapmeet/sm_coolers whole, cover_dumpster, kit_cover/cover_car_burned) plus
+  the parts drawn at the same pixel: the fire (six keys, three a beat), the cardboard and its marker (a 3 by 5 hand, W and M five
+  wide; the propped one at two pixels so WORK reads on a phone), the plank and its grain, the bottles (a rag in one neck, two
+  glasses), the poles and the wire of seven bulbs (one dead, one that drops out on the beat), the camp's tarp (pitched on a ridge
+  rope, sun-faded, stained, a square of duct tape, a torn bite, the hem drooping between grommets, the back corners roped out),
+  the trash bags, the tyre, the cans. Night: every piece takes the people's dusk; the fire, the bulbs and the flashlight add
+  their own light. Past twice its own pixels a thing is softened like the camp's ground (CAMP FOUR's digital zoom).
+- slices/BOHEMIA_SETTLEMENT_SCREEN.html __REAL_THINGS_NOT_SIGNS__: where each thing stands (the barrel in the gap the men's line
+  leaves at the hall's tap spot, a step in front of them; the counter in front of the barman with the poles and bulbs behind him;
+  the heap on the lot's ground, the first place near it that covers no other door, nobody's body and no roof), drawn in depth
+  with the people (drawPeople), the front man's board drawn with him, the barrel's light on the ground before the people and on
+  them after, a tap on the thing is its door (spotAt, ahead of the buildings like the plates were), the thing catches the light
+  under his finger and on the first visit (spotLit), never a rectangle of picture. scavHere and lotByTier: the tier rule, run
+  after the traits land. The camp's lot ground is three men wide for the heap. DELETED: drawSigns, signRect, menSign, scavSign,
+  scavEdge, scavDoorsOnGlass, signAt, DOOR_SIGNS, SIGN_IM, MEN_SIGN, SCAV_SIGN, the edge plate and its arrow.
+- MEASURED (tools/bohemia_town_three_play.js, records/target/town_three/PLAY.json, the run that shipped): 26 places, a raided town
+  and his camp, upright and sideways, a real finger: the tier right 56 of 56 (camps 10 of 10 with the heap, towns that stand 0 of 9,
+  fortresses 0 of 7, the raided town and his camp with it); 132 of 132 taps on the things opened their own building; every other
+  door opened itself (nothing stolen); 0 plates; picked clean dark and still the lot's door, both ways; 0 page errors. Pictures: records/target/town_three/after_* (upright and sideways, day and night, crops at three times the
+  phone's pixels, the play's own shots).
+- Re-aimed to rule 634: TOWN ONE B (the plate legs: now the heap is the door), THE KENNEL AND THE YARD OPEN S5 and A5 (the
+  hall's plate of men: now the men round the barrel), THE TOWN AND THE HIRE H4 (the post's and the bar's plates: now the things
+  themselves, tapped).
+
+## 8. WHAT IS NOT DONE, SAID OUT LOUD
+- The three things are composed from renders and hand-drawn parts on the canvas, not rendered in one Blender scene through
+  COOK's settlement rig. They sit in the same light and scale as the people, but a single render of each (the barrel with its
+  fire's light baked on the ground, the tarp bar, the heap) through tools/bohemia_cook_the_settlements_through_the_rig_10_20_26.py
+  would be one notch more of a piece with the town's own picture. Routed to COOK / DIRECTION as the next step, not blocking.
+- Upright, a place is wider than the phone, so a thing can be off the glass (the old plate was pinned to the edge with an arrow).
+  Now he drags to it like to every other building; the fire's light and the bulbs are seen at the edge first. If he misses it,
+  TEACH ONE's line or a light at the edge is the fix, never a plate.
+- The scavenge game's own screen, its phone and the finds' icons are SCAVENGE ONE's (rule 634(e)).

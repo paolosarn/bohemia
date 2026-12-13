@@ -76,7 +76,7 @@ const srv = http.createServer((rq, rs) => {
   ok('  at the phone\'s real pixels', art.w >= art.cssw * 3 - 1, art.w + ' for ' + art.cssw + ' css');
 
   const keys = await p.evaluate(() => window.BohemiaSettlement.order());
-  ok('the place is ONE painted picture (COMBAT TWO\'s), with the buildings in it: hall, board, stall, bar, smith, armourer, barber, clinic, scavenge', keys.join() === 'hall,board,stall,bar,smith,armourer,barber,clinic,lot,build', keys.join());   /* + BUILD, LIFE+CITY 10/9 [build on the screen] (rule 40b) */
+  ok('the place is ONE painted picture (COMBAT TWO\'s), with the buildings in it: hall, board, stall, bar, smith, armourer, barber, clinic (RE-AIMED 12/13, TOWN THREE, rule 634(c): no scavenge ground in a town that stands; camp ground has it, gates/town_three_gate.js measures every place)', keys.join() === 'hall,board,stall,bar,smith,armourer,barber,clinic,build', keys.join());   /* + BUILD, LIFE+CITY 10/9 [build on the screen] (rule 40b) */
   /* nothing is written on the picture until a finger is on a building (rule 71a) */
   const quiet = await p.evaluate(() => BohemiaSettlement.state.open === null);
   ok('  and no building names itself until it is touched', quiet);
@@ -405,8 +405,8 @@ const srv = http.createServer((rq, rs) => {
   ok('the hall hires the one who asked: he joins the retinue, his price taken once', !!hallCard && hired.ret.length === 1 && hired.ret[0] === hallCard.id && hallCard.b0 - hired.b1 === hallCard.price,
     JSON.stringify(hallCard) + ' -> ' + JSON.stringify(hired));
   if (await p.evaluate(() => document.getElementById('sheet').classList.contains('on'))) { await p.click('#close'); await p.waitForTimeout(300); }
-  await p.evaluate(() => { localStorage.removeItem('bohemia.camp.v1'); const S = BohemiaSettlement.state; BohemiaSettlement.open({ batteries: Math.max(0, BohemiaPurse.balance(S.purse, 'electricity') - 1000) }); });
-  await p.waitForTimeout(400);
+  await p.evaluate(() => { localStorage.removeItem('bohemia.camp.v1'); const S = BohemiaSettlement.state; BohemiaSettlement.open({ place: { tier: 'camp', name: 'THE WASH, NORTH LAS VEGAS' }, traits: [], batteries: Math.max(0, BohemiaPurse.balance(S.purse, 'electricity') - 1000) }); });   /* RE-AIMED 12/13 (TOWN THREE, rule 634(c)): the scavenge ground is camp ground; a town that stands has none */
+  await p.waitForTimeout(900);
 
   /* scavenge: one thing or nothing, and the lot runs out.
      RE-AIMED BY SCAVENGE 11/7 (rule 426(b), Paolo's YES: 'I want it to be like a fun minigame'): with no dead in the lot, 'Search the
@@ -444,7 +444,7 @@ const srv = http.createServer((rq, rs) => {
   /* his bonus: 'a recent battle: more ammo' -- every man who fell here is rounds, found for certain, until searched */
   await p.click('#close'); await p.waitForTimeout(200);
   const fight = await p.evaluate(async () => {
-    BohemiaSettlement.open({ place: { tier: 'town', name: 'THE WASH, NORTH LAS VEGAS' }, traits: [], fights: [{ day: 3, fallen: 2 }] });
+    BohemiaSettlement.open({ place: { tier: 'camp', name: 'THE WASH, NORTH LAS VEGAS' }, traits: [], fights: [{ day: 3, fallen: 2 }] })   /* RE-AIMED 12/13 (TOWN THREE, rule 634(c)): the dead are searched on camp ground; a town's own people strip them */;
     return null; });
   const fk = [];
   for (let i = 0; i < 3; i++) {
@@ -463,7 +463,7 @@ const srv = http.createServer((rq, rs) => {
     if (i === 0) await p.screenshot({ path: SHOT4 });
   }
   await p.click('#close'); await p.waitForTimeout(200);
-  await p.evaluate(() => BohemiaSettlement.open({ place: { tier: 'town', name: 'THE WASH, NORTH LAS VEGAS' }, traits: [], fights: [{ day: 3, fallen: 2 }] }));
+  await p.evaluate(() => BohemiaSettlement.open({ place: { tier: 'camp', name: 'THE WASH, NORTH LAS VEGAS' }, traits: [], fights: [{ day: 3, fallen: 2 }] })   /* RE-AIMED 12/13 (TOWN THREE, rule 634(c)): the dead are searched on camp ground; a town's own people strip them */);
   await tapB('lot'); await p.waitForTimeout(60);
   const again = await p.evaluate(() => document.querySelector('#sbody .say p').textContent);
   ok('  and where two men fell, two searches find their rounds for certain, then the picked lot again, said by YOU (a searched body stays searched)', fk[0] === 'body:ammo' && fk[1] === 'body:ammo' && fk[2] === 'nothing left' && !/bodies|body/.test(again),
