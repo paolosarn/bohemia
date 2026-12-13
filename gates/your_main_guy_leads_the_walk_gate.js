@@ -144,7 +144,9 @@ async function run(profile) {
   await fr.evaluate(() => { window.__KEEP_YOU = { state: RIG_YOU.state, sets: RIG_YOU.sets }; RIG_YOU.state = 3; RIG_YOU.sets = {}; });
   const m1 = await onGlass(2.4);
   await fr.evaluate(() => { RIG_YOU.state = __KEEP_YOU.state; RIG_YOU.sets = __KEEP_YOU.sets; render(); });
-  ok('Y6 MUTATION: his sheet failed, the old body leads and Y3 reads the other man', !!m1 && m1.look === 'body' && !nearer(m1), m1 ? m1.look + ' ' + (m1.head || []).map(Math.round) : 'none');
+  /* RE-AIMED 12/13 (ASSETS ONE, rule 634(d), screen law 15: nothing stands in for him): his sheet failed used to put CHARACTER's 10/19
+     'body' at the front; now nobody is drawn in his place (MAP_DREW.youLook 'failed', no pixels of a man where he stands) */
+  ok('Y6 MUTATION: his sheet failed, NOBODY stands in for him (never the 10/19 body): nothing of a man is drawn where he stands', !!m1 && m1.look === 'failed' && (m1.his | 0) < 30, m1 ? m1.look + ', ' + m1.his + ' pixels of a man' : 'none');
   ok('Y7 nothing threw', errs.length === 0, errs.slice(0, 2).join(' | '));
   await d.close();
 }

@@ -16,8 +16,8 @@
   "_about": "BOHEMIA_RIG_CAST (10/18): each of the thirteen gangs as ONE look. RUN TWO (10/23) replaced a gang's men on the map with every man his own roll (slices/rig_mix/<gang>), and the one look stayed as the stand-in 'until a gang's sheet is in': on every gang party, gate crowd, post, collector and meet card the old one-look man showed first and then turned into somebody else. No draw may fall back to it.",
   "calls": ["rigSetOf("]
  },
- "sheets_to_stop_loading": {
-  "_about": "Sheets no live draw needs once every caller above is off them; the map still downloads them at boot until ASSETS ONE's next build re-aims the five gates that read them (named in the record).",
+ "sheets_never_fetched": {
+  "_about": "BUILD 12/13c: no live draw needs these and the map no longer fetches or waits on them (1.4 MB at every boot, and the map held everybody back until they landed). The files stay on disk for the cooks and for one checker's before-comparison (gates/your_main_guy_leads_the_walk_gate.js asks BOHEMIA_RIG_PEOPLE itself); NO OLD ASSET F4 and P3 hold that the game never asks for them.",
   "files": ["slices/BOHEMIA_RIG_PEOPLE.png", "slices/BOHEMIA_RIG_CAST.png"]
  }
 }

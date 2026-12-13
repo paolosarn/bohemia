@@ -1376,7 +1376,13 @@ body.onmap #qline{display:none !important}   /* RULE 61b (Paolo 10/1: 'the quest
    late tile bank is not pulled, the old per-block pictures, the old flat marks and his and the crowd's old baked bodies are never
    a stand-in, and the shell holds BEGIN until mapFinalLook() says the painting and its 3-D people are in. The workshop is
    unchanged. ==== */
-var FINAL_ONLY = (function(){ try { return !!(window.parent && window.parent !== window && window.parent.__BOHEMIA_DEMO_BUILD); } catch (e) { return false; } })();
+/* __NO_OLD_ASSET__ (ASSETS ONE 12/13, rule 634(d), screen law 15; Paolo 12/13: 'I see these guys load in before some of the other shit
+   too'): the WORKSHOP's game is the same game. Inside any shell's city frame (the demo AND the alpha's RUN tab) nothing old is fetched or
+   drawn while the real art loads; only the bench's own walk (a checker's switch) and a page that opens this file on its own keep the old
+   ways. MEASURED before: the alpha's map drew the old per-block pictures and the towns' old pictures under the painting and pulled the
+   28.5 MB late tile bank behind him, every alpha boot */
+var FINAL_ONLY = (function(){ try { var P = window.parent; if (!P || P === window) return false; if (P.__BOHEMIA_DEMO_BUILD) return true;
+  return !!(window.frameElement && window.frameElement.id === 'cityFrame') && !window.__BOH_THE_BENCH_WALKS; } catch (e) { return false; } })();
 window.FINAL_ONLY = FINAL_ONLY;</script>
 <script src="BOHEMIA_CITY_TILES_01.js"></script>
 <script defer src="BOHEMIA_CITY_TILES_LATE.js"></script>
@@ -27686,7 +27692,7 @@ function rigSheetLoad(S, name){
     }).catch(function(){ S.state = 3; });
   } catch (_e) { S.state = 3; }
 }
-function rigCastLoad(){ rigSheetLoad(RIG_CAST, 'BOHEMIA_RIG_CAST'); }
+function rigCastLoad(){ return false; }   /* __NO_OLD_ASSET__ (ASSETS ONE 12/13): BOHEMIA_RIG_CAST is never fetched */
 function rigSheetSet(S, key){
   if (S.sets[key] !== undefined) return S.sets[key];
   var m = S.meta, gi = m.gangs.indexOf(key);
@@ -27707,11 +27713,8 @@ function rigSheetSet(S, key){
   }
   return (S.sets[key] = set);
 }
-function rigSetOf(fac){
-  if (!fac || window.__RIG_CAST_OFF) return null;   /* the switch is for the before-and-after picture only */
-  if (!rigAllReady()) return null;
-  return rigSheetSet(RIG_CAST, String(fac).toLowerCase());
-}
+/* rigSetOf (the thirteen gangs' one look off BOHEMIA_RIG_CAST, 10/18) is gone: __NO_OLD_ASSET__ (ASSETS ONE 12/13, rule 634(d)); a gang's
+   man is one of its own rolled men (rigMixFor, mapPoolIn) */
 /* ==== __THE_MAP_IS_ALL_RIG__ (RUN [the 3D models in the demo], rule 121(b) and (e), 10/19) ====
    PAOLO 10/19: 'we have to do a full implementation of the 3D models, that's top priority... it's just looking so
    fucking bad'; and on a card that put a painted face beside a 3D body: 'EVERYTHING IS A 3D MODEL NOW FUCK THE UGLY
@@ -27759,14 +27762,18 @@ try { window.mapYouSet = mapYouSet; window.RIG_YOU = RIG_YOU; } catch (_e) {}
 /* ==== /__YOUR_MAIN_GUY_LEADS_THE_WALK__ ==== */
 /* RIG_POOLS (the 10/19 sheet's pools: the barber's cuts for a crowd and his company, COOK THREE's thug, marksman and poacher for a job)
    is gone: __NO_OLD_ASSET__ (ASSETS ONE 12/13, rule 634(d)); a crowd is the town's own people, a job the fight's own men (mapPeopleOf) */
+/* __NO_OLD_ASSET__ (ASSETS ONE 12/13, rule 634(d)): BOHEMIA_RIG_CAST (the gangs' one look, 10/18) and BOHEMIA_RIG_PEOPLE (the 10/19
+   tests: the barber's cuts, the thug, the marksman, the poacher, the first 'body') are no longer fetched or waited on: nothing draws from
+   them (1.4 MB at every boot, and the map held everybody back until they landed). The people are in when his own sheet, the rolled
+   people's index and his men's sheets are */
 function rigAllReady(){
-  rigCastLoad(); rigSheetLoad(RIG_PEOPLE, 'BOHEMIA_RIG_PEOPLE'); rigSheetLoad(RIG_YOU, 'BOHEMIA_RIG_YOU');   /* __YOUR_MAIN_GUY_LEADS_THE_WALK__: his own sheet with the rest */
-  return RIG_CAST.state === 2 && RIG_PEOPLE.state === 2 && RIG_YOU.state >= 2 && mapCrewSheetsIn();
+  rigSheetLoad(RIG_YOU, 'BOHEMIA_RIG_YOU'); rigMixIndex(); mapLooksData();   /* __YOUR_MAIN_GUY_LEADS_THE_WALK__: his own sheet with the rest */
+  return RIG_YOU.state >= 2 && RIG_MIX.state >= 2 && mapCrewSheetsIn();
 }
 function rigWaiting(){   /* a sheet is still on its way: draw nobody rather than the old cast or COOK's flat marks */
   if (window.__RIG_CAST_OFF) return false;
   rigAllReady();
-  return RIG_CAST.state < 2 || RIG_PEOPLE.state < 2 || !mapCrewSheetsIn();
+  return RIG_MIX.state < 2 || !mapCrewSheetsIn();
 }
 /* __THE_MARKER_IS_YOUR_CREW__: his own men's sheets are part of 'the 3D people are in' (or will never come), so he never
    stands for a frame beside strangers or beside nobody */
@@ -27778,7 +27785,7 @@ function mapCrewSheetsIn(){
     return true;
   } catch (_e) { return true; }
 }
-function rigFailed(){ return RIG_CAST.state === 3 || RIG_PEOPLE.state === 3; }
+function rigFailed(){ return RIG_MIX.state === 3; }   /* __NO_OLD_ASSET__: the rolled people's index never came */
 /* ==== __ONLY_THE_FINAL_LOOK__ (RUN 10/25, rule 174(b): 'the loading screen holds until the map and its 3-D people are ready to show
    together; GO appears only then; the first frame after GO is the final look'). The shell's loading screen asks this before it lights
    BEGIN. The final look is: the land past the city and the painted city baked, with the home bases painted in; at least one 3-D person

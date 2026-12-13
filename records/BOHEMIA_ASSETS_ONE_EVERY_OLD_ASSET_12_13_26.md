@@ -42,10 +42,10 @@ Tab names as he knows them: the MAP is the game's map (the demo and the RUN tab 
 | 8 | A party on the alpha: COOK's flat party mask when its people were not in or failed | MAP (alpha) | Every boot on the alpha | Nobody until its men are in | FIXED, build 1 |
 | 9 | A town's building: COOK's flat mark when the tier's picture was not loaded | MAP | Before the painting and the pictures land | Nothing drawn; the name plate keeps its place | FIXED, build 1 |
 | 10 | The spoils screen's sample of the dead (when it cannot read the fight's own scene): every enemy body drawn as tier_thug or tier_poacher | THE FIGHT's spoils | When the fight's scene is not readable | A body's own look when it carries one, else the current pool's men | FIXED, build 1 |
-| 11 | The alpha's map before the painting lands: the old per-block pictures, the towns' old pictures (map_towns/BOHEMIA_TOWN_IN_GROUND_*, the old hero pictures), the 28.5 MB late tile bank (BOHEMIA_CITY_TILES_LATE); the demo already waits for the final look (rule 174, 10/25), the alpha's RUN tab never did ('the workshop has no such line to wait on') | MAP on the alpha | Every alpha boot | The alpha's city waits like the demo's (FINAL_ONLY inside any shell, never on the bench walk) | NEXT BUILD (build 2) |
-| 12 | The two dead sheets still downloaded at every boot: slices/BOHEMIA_RIG_PEOPLE.png (484 KB) and slices/BOHEMIA_RIG_CAST.png (937 KB), and the map waits for them before it draws anybody, though nothing draws from them after build 1 | MAP (the load) | Every boot | Not fetched; the wait drops them | NEXT BUILD (build 2): five gates still read them (the_maps_people_are_packed, the_map_never_waits_on_the_glass, your_main_guy_leads_the_walk, the_far_end_is_painted, everybody_idles) and are re-aimed in the same build |
-| 13 | The alpha still bakes and posts the old 2-D cast, crowd and his old body to the city (citySendPlayer, the cast bake), which after build 1 the map never draws | the alpha (no picture: work and memory only) | Every alpha boot | OLD_2D_GONE on the alpha too | NEXT BUILD (build 2) if no dev tab still reads the bake |
-| 14 | rigSetOf(), the 13 gangs' one look: no live call left after build 1 | code | never seen | the function goes with build 2 | NEXT BUILD |
+| 11 | The alpha's map before the painting lands: the old per-block pictures, the towns' old pictures (map_towns/BOHEMIA_TOWN_IN_GROUND_*, the old hero pictures), the 28.5 MB late tile bank (BOHEMIA_CITY_TILES_LATE); the demo already waits for the final look (rule 174, 10/25), the alpha's RUN tab never did ('the workshop has no such line to wait on') | MAP on the alpha | Every alpha boot | The alpha's city waits like the demo's (FINAL_ONLY inside any shell's city frame, never on the bench walk) | FIXED, build 2 |
+| 12 | The two dead sheets still downloaded at every boot: slices/BOHEMIA_RIG_PEOPLE.png (484 KB) and slices/BOHEMIA_RIG_CAST.png (937 KB), and the map waits for them before it draws anybody, though nothing draws from them after build 1 | MAP (the load) | Every boot | Not fetched; the wait drops them | FIXED, build 2: of the five gates that read them, two are re-aimed (the_map_never_waits_on_the_glass reads a man the map really draws; your_main_guy_leads_the_walk asks the old 'body' itself for its comparison), three need nothing (the_maps_people_are_packed skips a sheet that never came, the_far_end_is_painted and everybody_idles read files or the crowd) |
+| 13 | The alpha still bakes and posts the old 2-D cast, crowd and his old body to the city (citySendPlayer, the cast bake), which after build 1 the map never draws | the alpha (no picture: work and memory only) | Every alpha boot | OLD_2D_GONE on the alpha too | ROUTED to PLUMBER: never drawn now (build 1 and 2), only boot work and memory on the workshop; whether a dev tab still reads the bake is the workshop's question |
+| 14 | rigSetOf(), the 13 gangs' one look: no live call left after build 1 | code | never seen | gone | FIXED, build 2 |
 | 15 | The __RIG_CAST_OFF switch (the old 2-D cast everywhere, "for the before-and-after picture only") | code, a checker's switch | never by a player | kept as a switch; the gate allows it only behind the switch | KEPT (named) |
 
 ## 3. NEEDS ART (no current asset exists; nothing invented)
@@ -86,4 +86,15 @@ phone and records every person the map draws for a stretch of real play, and fai
   EVERY GANG AT ITS POSTS (the post's drawer is mapPoolIn now). Measured on the demo by NO OLD ASSET P1: every person drawn over twenty
   frames came off rig_mix (the rolled people) or the fight's own sheets (the water crew, the kids, the heavies, the keepers), none off
   the two dead sheets, no COOK mark.
-- Build 2: items 11 to 14.
+- Build 2 (BUILD 12/13f): items 11, 12 and 14. The alpha's city frame is FINAL_ONLY like the demo's (inside any shell's city frame,
+  never on the bench walk; a page that opens the map file on its own keeps the old bench for the checkers that read it): no old
+  per-block pictures, no towns' old pictures, no late tile bank, no old body on the alpha while the real art loads. BOHEMIA_RIG_PEOPLE
+  and BOHEMIA_RIG_CAST are no longer fetched or waited on (the map waits on his own sheet, the rolled people's index and his men's
+  sheets); rigSetOf is gone. NO OLD ASSET F4 (the files) and P3 (no request for either sheet from the title on) hold it.
+- Pre-existing reds met on the way, named for their owners, not this lane's: EVERY GANG AT ITS POSTS G11 (a tap at a town's door
+  answers a party standing there; red the same way on main's own files, run with BOHEMIA_SERVE_OVERLAY), THE FACE ON THE MAP IS HIS
+  A2 and A3 (on the quarantine list since 11/10; A3's 4,200-character window was already 5,743 on main); ONLY THE FINAL LOOK F2 (12 s
+  after GO on a NEW GAME, under the first town, the map's last frame holds no 3-D person, so mapFinalLook reads 'a person on the glass';
+  the same on main's files from before this lane, on build 1's and on build 2's; F3, no old layer drawn after GO, green on all three);
+  THE MAP ANSWERS AFTER BEGIN M5 (the morning offer never rings; the same on main's files from before this lane). F4 of ONLY THE FINAL
+  LOOK passed and failed on the same tree as the box's load changed (the first frame against 0.6 s later); it is a timing leg.

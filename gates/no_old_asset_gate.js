@@ -82,6 +82,14 @@ const WB = noComments(rd('slices/bohemia_wild_bands.js')), TR = noComments(rd('s
   ok('F3 THE ONE WHO SAW IT: the bands\' men are the fight\'s own looks of their faction and wait for the whole band (' + bandsNew + '); the job pool is the fight\'s own men (' + jobPool + '); the crowd waits for the town\'s people (' + crowd + '); the posts (' + posts + ') and collectors (' + coll + ') wait for their gang; the looks load through the one sheet reader (' + loads + ')',
      bandsNew && jobPool && crowd && posts && coll && loads);
 }
+/* ---------------- F4 (build 2) ---------------- */
+{
+  const loads = (M0.match(/rigSheetLoad\(\s*RIG_(PEOPLE|CAST)\b/g) || []).length + (/function rigCastLoad\(\)\{ rigSheetLoad/.test(M0) ? 1 : 0);
+  const waits = /function rigAllReady\(\)\{[^}]*RIG_(CAST|PEOPLE)\.state/.test(M0) || /function rigWaiting\(\)\{[\s\S]{0,200}RIG_(CAST|PEOPLE)\.state/.test(M0);
+  const finalAlpha = /var FINAL_ONLY = \(function\(\)\{[\s\S]{0,260}frameElement\.id === 'cityFrame'\) && !window\.__BOH_THE_BENCH_WALKS/.test(M0);
+  ok('F4 THE DEAD SHEETS ARE NEVER FETCHED, AND THE ALPHA WAITS LIKE THE DEMO: the map asks for BOHEMIA_RIG_PEOPLE or BOHEMIA_RIG_CAST ' + loads + ' times, waits on them ' + waits + '; inside any shell\'s city frame (the alpha\'s too) nothing old stands in while the real art loads (' + finalAlpha + ')',
+     loads === 0 && !waits && finalAlpha);
+}
 if (process.env.NO_OLD_FILES) done();
 
 /* ---------------- THE REAL PAGE ---------------- */
@@ -110,6 +118,7 @@ const CENSUS = `(() => {
   try { d = await drive.open({ fog: true, profile: 'phone_portrait' }); }
   catch (e) { ok('the demo boots [' + String(e.message).slice(0, 120) + ']', false); return done(); }
   const fr = d.fr, page = d.page; page.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+  const deadAsked = []; page.on('request', r => { const u = r.url(); if (/BOHEMIA_RIG_(PEOPLE|CAST)[^/]*\.(png|webp|json)/.test(u)) deadAsked.push(u.replace(/^https?:\/\/[^/]+\//, '')); });
   try {
     await fr.waitForFunction(() => window.BohemiaWild && BohemiaWild.ensure && BohemiaWild.ensure() && typeof partyMath === 'function' && window.PARTY_MATH && PARTY_MATH.loaded, null, { timeout: 300000 });
     await fr.evaluate(() => { try { loopClose(); } catch (e) {} });
@@ -137,7 +146,7 @@ const CENSUS = `(() => {
       var h = BohemiaWild.hits.filter(function (q) { return q.b.kind !== 'beasts'; })[0]; if (!h) return { none: true };
       var b = h.b, looks = mapBandLooks(b.fac), keep = {};
       /* forget every look of it, as if its sheets had never come */
-      looks.forEach(function (l) { if (/^person_/.test(l)) { var sh = RIG_MIX.index.sheets; for (var n in sh) if (sh[n].indexOf(l) >= 0 && RIG_MIX.sheets[n]) { keep[n] = RIG_MIX.sheets[n]; RIG_MIX.sheets[n] = { state: 1, meta: null, img: null, sets: {}, drew: 0 }; } }
+      looks.forEach(function (l) { if (/^person_/.test(l)) { var sh = RIG_MIX.index.sheets; for (var n in sh) if (sh[n].indexOf(l) >= 0 && RIG_MIX.sheets[n] && !(n in keep)) { keep[n] = RIG_MIX.sheets[n]; RIG_MIX.sheets[n] = { state: 1, meta: null, img: null, sets: {}, drew: 0 }; } }
         else { keep['f:' + l] = [MAP_FIGHT_LOOKS.state[l], MAP_FIGHT_LOOKS.sets[l]]; MAP_FIGHT_LOOKS.state[l] = 1; delete MAP_FIGHT_LOOKS.sets[l]; } });
       var C = window.__OLDC; C.by = {}; C.wild = 0;
       try { render(); } catch (e) {}
@@ -151,7 +160,7 @@ const CENSUS = `(() => {
     });
     ok('P2 A BAND APPEARS ONCE, AS ITSELF: ' + JSON.stringify(p2) + ': with its looks on their way it is not drawn at all (no figure, flag or skulls; its tap mark gone), and with them in it is drawn whole again',
        !p2.none && p2.gone && p2.back);
-    ok('P3 nothing threw (' + errs.length + (errs.length ? ': ' + errs[0] : '') + ')', errs.length === 0);
+    ok('P3 nothing threw (' + errs.length + (errs.length ? ': ' + errs[0] : '') + '), and no dead sheet was asked for from the title to here (' + (deadAsked.slice(0, 3).join(', ') || 'none') + ')', errs.length === 0 && deadAsked.length === 0);
   } catch (e) { ok('the page run [' + String(e.stack || e).slice(0, 300) + ']', false); }
   try { await d.close(); } catch (e) {}
   done();
