@@ -7694,12 +7694,14 @@ const FIGHT = (function () {
       });
       const KH = R('ours.kill_the_handler');
       if (!isRanged(u.weapon) && heavyMan(u) && !opts.some(function (o) { return o.push; }) && !HS.some(function (H) { return canStrike(u, H); })) {
-        const H = HS.slice().sort(function (a, b) { return dist(u, a) - dist(u, b); })[0], d0 = dist(u, H);
+        /* the lane ends nearer him than this turn began and never back on that tile (measured: a step the brain below took off it, then
+           the lane back onto it, AUTO NEVER WASTES A TURN G1) */
+        const H = HS.slice().sort(function (a, b) { return dist(u, a) - dist(u, b); })[0], T0 = u.turnFrom || { x: u.x, y: u.y }, d0 = Math.min(dist(u, H), dist(T0, H));
         if (d0 <= KH.lane_turns * stepsOf(u) + reachOf(u.weapon)) {
           const fld = reach(u); let E = null;
           Object.keys(fld.best).forEach(function (k) {
             k = Number(k); const x = k % S.w, y = Math.floor(k / S.w);
-            if ((x === u.x && y === u.y) || (fld.up && fld.up[k])) return;
+            if ((x === u.x && y === u.y) || (x === T0.x && y === T0.y) || (fld.up && fld.up[k])) return;
             const dd = Math.max(Math.abs(H.x - x), Math.abs(H.y - y));
             if (dd >= d0 || (E && (dd > E.d || (dd === E.d && fld.best[k] >= E.c)))) return;
             E = { x: x, y: y, d: dd, c: fld.best[k] };
@@ -7707,7 +7709,7 @@ const FIGHT = (function () {
           const odds = E ? (ring.length ? freeSwings(u, E.x, E.y, fld) : { pass: 1, z: 0, n: 0 }) : null;
           if (E && pushOk(u, odds)) opts.push({ kind: 'lane', t: H, deal: 0, gone: {}, pk: 0, fat: 0, E: { x: E.x, y: E.y }, lane: { pass: odds.pass, n: odds.n, to: H.id },
             value: -odds.z + odds.pass * -dangerOn(u, E.x, E.y, P, null) + (1 - odds.pass) * holdV,
-            act: function () { u.btMoves++; if (ring.length) pushed(u); emit({ t: 'push', id: u.id, x: E.x, y: E.y, to: H.id, lane: true, pass: Math.round(odds.pass * 100), swings: odds.n }); return moveTo(u, E.x, E.y); } });
+            act: function () { u.btMoves++; u.laneTurn = u.turnLog; if (ring.length) pushed(u); emit({ t: 'push', id: u.id, x: E.x, y: E.y, to: H.id, lane: true, pass: Math.round(odds.pass * 100), swings: odds.n }); return moveTo(u, E.x, E.y); } });
         }
       }
     }
@@ -7933,6 +7935,9 @@ const FIGHT = (function () {
       if (gain > 0) opts.push({ kind: 'shield', deal: gain, value: baseV + gain, gone: {}, pk: 0, fat: 0, E: here, next: 0, w: u.weapon, act: function () { u.btSwaps++; return swap(u, bagShI); } });
     }
     const hits = opts.some(function (o) { return o.deal > 0 && o.kind !== 'climb' && o.kind !== 'wall'; });
+    /* __KILL_THE_HANDLER__: a man who walked the lane this turn and has nothing to hit holds the ground he took (measured: the brain
+       below walked him back to his line the same turn, two steps out and two back, AUTO NEVER WASTES A TURN G1) */
+    if (!hits && u.side === 'you' && u.laneTurn === u.turnLog && !opts.some(function (o) { return o.kind === 'lane'; })) { u.btWhy = 'lane'; u.btSay = 'holds the lane to the handler'; if (endSpend(u, P)) return true; endTurn(u); return false; }
     if (!hits && !opts.some(function (o) { return (o.kind === 'climb' && o.value > restV) || o.kind === 'lane'; })) return null;   /* __KILL_THE_HANDLER__: the lane */
     /* OUT OF STAMINA: an action that would leave him unable to swing next turn is dropped unless it drops a man at kill_on_offer or
        better; nothing useful left, he holds (a turn with nothing spent is the rest; Recover in its place when it gives more back) */
