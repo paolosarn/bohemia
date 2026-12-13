@@ -148,6 +148,13 @@ PRE-PUSH PASS on this build (the gates that read the files in the diff), each ru
   filled the company, a sale from a full bag): that line now keeps its place to the pixel, unseen short of the limit, and a hall drawn
   again over itself keeps its list's scroll; a shop keeps room for its keeper's two lines so its compare band never moves (625(d)).
 - Full suite unmeasured since PLUMBER's line (VAMILY rule 13).
+- AFTER THE REBASE over YOUR PLACE ONE's 12/13zc and 12/13zd (488d768d7; both edited the settlement screen's home feed, none of
+  mine; the stamp moved to 12/13ze, the demo re-cut), re-run on the merged tree: SAY LESS AND LET HIM SCROLL upright 8/0 (S5 read an
+  empty camp once: the tents now come a few seconds after ready() on a busy machine; the measure waits for them), THE CLINIC HALVES
+  BOTH 12/0, DEMO BUILD 25/0, PAGES PUBLISH 31/0, DEMO IS CURRENT 16/0; YOUR PLACE ONE's own: ONE CAMERA, AND IT BUILDS 23/0, HIS
+  PLACE LAID OUT LIKE THE TOWNS 7/0, HIS PLACE IS EARNED 26/0, YOUR PLACE IS YOURS 13/0; YOUR PLACE IS EASY 72/4 and HIS PLACE HEARD
+  14/2 the same on a clean copy of 488d768d7 run beside it (Y2, P2, H2 on the map's YOUR PLACE panel, Y2 flipping upright and sideways
+  run to run; D1 the kennel and the memorial have no sound yet).
 
 ## 6. ROUTED, NOT DONE HERE
 
