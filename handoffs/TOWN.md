@@ -1,6 +1,6 @@
 # TOWN (the town crowd, the scavenge door and game)
 
-## TOWN ONE, 12/12/26, BUILD 12/12v - NO WHO ARE YOU, SCAVENGE IN SIGHT (VAMILY rules 627, 629): SHIPPED
+## TOWN ONE, 12/12/26, BUILD 12/12zc - NO WHO ARE YOU, SCAVENGE IN SIGHT (VAMILY rules 627, 629): SHIPPED
 - 627: the town screen's 'Who are you?' is gone with askCrowd and the saved list (bohemia.met.v1, S.met, the 'met' post, the save's
   hand-back; the old key is swept on load). A stranger reads as what he wears (CROWD_IS: THE COOK, A SCRAPPER, ... A MAN ON THE STREET),
   talks at once, and about one line in three says his own name unasked (the same roll); from then he wears it, on the person (p.told).

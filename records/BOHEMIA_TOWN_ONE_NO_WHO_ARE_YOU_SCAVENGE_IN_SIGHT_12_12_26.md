@@ -1,6 +1,6 @@
 # TOWN ONE: NOBODY ASKS 'WHO ARE YOU?', AND SCAVENGE IS IN SIGHT (12/12/26)
 
-VAMILY rules 627 and 629. BUILD 12/12v. Tab: RUN (any town, any camp). Gate: TOWN ONE (gates/town_one_gate.js); ASK THE CROWD re-aimed.
+VAMILY rules 627 and 629. BUILD 12/12zc. Tab: RUN (any town, any camp). Gate: TOWN ONE (gates/town_one_gate.js); ASK THE CROWD re-aimed.
 
 Paolo 12/12: "we can get rid of the mechanic of asking people who they are. You know, obviously we don't know anyone's names. So I
 don't want to just like instantly like, you know who the fuck everyone is. But yeah, like, so fucking annoying. I don't know how much
