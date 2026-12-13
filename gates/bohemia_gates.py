@@ -12000,6 +12000,12 @@ GATES = [
      "line in the bar and the line under YOUR STASH; the crew screen full, TAKE OFF, his face in the one line and the line under STASH; the "
      "hall at 20 of 20, his man at the top, YOUR COMPANY 20 / 20 and the line under it; the shop full, a piece picked, the cart line "
      "(upright); nothing threw. --node runs N1 to N9 alone. About 1 minute", True),
+    ('THE LEVEL-UP SPEAKS TO YOU', ['node', 'gates/the_level_up_speaks_to_you_gate.js'],
+     "LEDGER ONE gate, 12/13, ask row 672 (found by EYES, FILED since 11/21) and ask row 1136 (PAOLO 12/13: 'if there was feedback I gave you "
+     "a week ago, but you didn't implement it, then it's gone'; records/BOHEMIA_LEDGER_ONE_NOTHING_IS_LOST_12_13_26.md). MEASURED before: his "
+     "own level-up's picks said 'RAISE THEM puts them on him.' to YOU. L1 the old line gone from slices/BOHEMIA_ROSTER_SCREEN.html; L2 the line "
+     "branches on m.main; L3 the expression run: YOU hears 'you.', a hire is named; P PLANTED the old line put back is caught. Main's file 0/5, "
+     "this one 5/0. Under a second", True),
     ('THE CREW SCREEN SHOWS FACES', ['node', 'gates/the_crew_screen_shows_faces_gate.js'],
      "ROSTER TWO gate, 12/12, VAMILY rule 624 (a) to (e) (PAOLO 12/12, two screenshots: 'ugly and cluttered and fucking tight... the top of their helmets "
      "for some of the portraits, but not their full face'; 'why do the slots... change size?... Why isn't it just fucking clean and static'). The crew screen "

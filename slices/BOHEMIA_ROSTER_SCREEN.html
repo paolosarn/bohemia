@@ -1174,7 +1174,7 @@ function drawMan(m, el){
       b.title = SAYK(k);
       /* ==== end __UI_THREE_STATS__ ==== */
       b.addEventListener('click', function(){ var ks = S.raise.keys, i = ks.indexOf(k); if(i >= 0) ks.splice(i, 1); else { if(ks.length >= rl.pick) ks.shift(); ks.push(k); }
-        var l2 = rl.pick - ks.length; say(SAYK(k) + (ks.indexOf(k) >= 0 ? ' +' + rl.gains[k] + '.' : ' left as it is.') + (l2 > 0 ? ' Pick ' + l2 + ' more.' : ' RAISE THEM puts them on him.')); drawCard(); });
+        var l2 = rl.pick - ks.length; say(SAYK(k) + (ks.indexOf(k) >= 0 ? ' +' + rl.gains[k] + '.' : ' left as it is.') + (l2 > 0 ? ' Pick ' + l2 + ' more.' : ' RAISE THEM puts them on ' + (m.main ? 'you.' : (m.name || 'him') + '.'))); drawCard(); });   /* LEDGER ONE 12/13 (ask row 672): YOU is spoken to, never 'him'; a hire by his own name */
       lg.appendChild(b); });
     lu.appendChild(lg);
     var go = document.createElement('button'); go.type = 'button'; go.className = 'pick'; go.id = 'raise';

@@ -1,3 +1,10 @@
+LEDGER ONE (ledger-one-01gkdyuvqo): 12/13 LATEST -- block handoffs/LEDGER.md. Ask row 1136 (Paolo 12/13: 'if there was
+feedback I gave you a week ago, but you didn't implement it, then it's gone'). Every ask row 1 to 999 not already DONE (985) checked against
+the code, data, rules and PATROL ONE's live pictures: DONE 787, SUPERSEDED 78, PARTLY 78, LOST 42. Record
+records/BOHEMIA_LEDGER_ONE_NOTHING_IS_LOST_12_13_26.md (every LOST and PARTLY row by part of the game, his words first); each row's status in
+the ask list now leads with 'LEDGER ONE 12/13:'. Fixed row 672 (the crew screen's level-up line said 'him' to YOU), gate THE LEVEL-UP
+SPEAKS TO YOU 5/0. TAB: CREW (the fix); the rest NOT IN A TAB.
+
 FIGHT SCREEN SEVENTEEN (fight-screen-seventeen-01gkdyutse): 12/13 LATEST -- block handoffs/FIGHT_SCREEN.md. The routed list (ask row 1121: HUNT ONE
 #4 and #18, ASSETS ONE s3 and s4; VAMILY rules 605(i)(k), 634(d), 588(a), 451(a)). BUILD 12/13q - THE FIGHT HAS ONE LOOK, BUILT, SEEN IN PICTURES,
 NOT YET IN HIS HANDS: no boss name, card, tip or DOWN on the board (the tape tears and stops instead); while he sets his line a house tile is 44
