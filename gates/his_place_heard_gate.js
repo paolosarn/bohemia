@@ -31,6 +31,7 @@
    Run: node gates/his_place_heard_gate.js [--data]
    ========================================================================== */
 'use strict';
+const DESK = require(require('path').join(__dirname, '../tools/bohemia_home_desk.js'));   /* YOUR PLACE ONE (rule 645(b)): a picture picked, then put up */
 const path = require('path');
 const fs = require('fs');
 const crypto = require('crypto');
@@ -116,9 +117,9 @@ const { throughTheTitle } = require(path.join(ROOT, 'tools/bohemia_through_the_t
     /* buy by real taps (rule 497: four basics open at the start; the front row takes the wall, the middle the tank and the garden) */
     let front = null; for (const n of [2, 3, 1, 4]) { if (await vis(n)) { front = n; break; } }
     const mids = []; for (const n of [6, 7, 5, 8]) { if (await vis(n)) mids.push(n); } const mid = mids[0] || null, mid2 = mids[1] || null;
-    if (front) { await tapPlot(front); const yd = await row('#sbody .act[data-build="wall"]'); if (yd && !yd.dis) { await P.touchscreen.tap(fb.x + yd.x, fb.y + yd.y); await P.waitForTimeout(1600); } await closeS(); }
-    if (mid) { await tapPlot(mid); const t = await row('#sbody .act[data-build="tank"]'); if (t && !t.dis) { await P.touchscreen.tap(fb.x + t.x, fb.y + t.y); await P.waitForTimeout(1600); } await closeS(); }
-    if (mid2) { await tapPlot(mid2); const t = await row('#sbody .act[data-build="garden"]'); if (t && !t.dis) { await P.touchscreen.tap(fb.x + t.x, fb.y + t.y); await P.waitForTimeout(1600); } await closeS(); }
+    if (front) { await tapPlot(front); const yd = await row('#sbody .act[data-build="wall"]'); if (yd && !yd.dis) await DESK.buy(P, fr, '#sbody .act[data-build="wall"]'); await closeS(); }
+    if (mid) { await tapPlot(mid); const t = await row('#sbody .act[data-build="tank"]'); if (t && !t.dis) await DESK.buy(P, fr, '#sbody .act[data-build="tank"]'); await closeS(); }
+    if (mid2) { await tapPlot(mid2); const t = await row('#sbody .act[data-build="garden"]'); if (t && !t.dis) await DESK.buy(P, fr, '#sbody .act[data-build="garden"]'); await closeS(); }
     await P.waitForTimeout(900);
     const h2a = await HS();
     ok('H2 WHAT HE BUILDS IS HEARD, going up: the wall on front plot ' + front + ', the tank on ' + mid + ' and the garden on ' + mid2 + ' are ' + JSON.stringify(h2a && h2a.lots),

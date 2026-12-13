@@ -134,3 +134,28 @@ says nothing inside his place).
 - GATES RE-AIMED TO 645 (nothing else loosened): YOUR PLACE IS YOURS L1, L1b (the walk-in is a bubble, a tap puts it away); ONE
   CAMERA, AND IT BUILDS O1, O8 (CAM 1 at the zoom it opened at, never past his zoom); YOUR PLACE IS EASY G3, Y7 (nothing on the glass
   inside his place).
+
+### STEP 2 -- BUILD BY TOUCHING THE WORLD (BUILD 12/13zd - BUILD IT BY TOUCHING IT)
+Code: the same block, its __BUILD_BY_TOUCHING__ part (YB: ybStrip over homePlanDesk, ybPick, ybGhost over homeFeedHoard, ybRise in the
+piece draw, ybHoldStart/ybLiftMove/ybLiftEnd in his camera's own pointer handlers).
+- AN EMPTY PLOT TAPPED: the plot lights and the desk is ONE STRIP OF PICTURES along the bottom (the mouth's paragraph and every word gone):
+  each build that can stand on that plot drawn as itself (his camera's own picture of it, by day in its colours), its price the top
+  bar's battery and the goods' own pictures with small counts; '>' and how many more for the next three; the next thing to earn greyed
+  with a lock; '?' for how it works (a detail one tap away). Tiles 50 px upright, up to 104 px sideways and on the laptop.
+- THE GHOST: the first he can afford already stands on the plot, see-through and breathing (with a little light in it); a tap on
+  another picture stands that one there instead and outlines it gold. A tap on the picked picture again, or on the ghost on the ground,
+  puts it up (the desk's own homeDeskBuy, every price and rule as before): his man walks to it and it rises out of the ground over a
+  second and a half with dust at its foot, then stands taped off, going up tonight.
+- HOLD AND DRAG: hold a thing of his about half a second and it lifts (a buzz where the phone has one); the plots it can stand on light;
+  drag it over one and its ghost stands there; let go and it stands there (a thing standing there swaps), the same spots MOVE writes;
+  let go anywhere else and nothing moves. A drag that starts before the hold is a pan, never a lift.
+- WORD BOXES GONE THIS STEP: the desk, SOMETHING ELSE, the desk's mouth (three of fourteen; with step 1, five).
+- GATES RE-AIMED (nothing else loosened): YOUR PLACE IS YOURS L5 (pictures, no letters, a ghost); LIKE THE TOWNS L3 (the strip alone);
+  HIS PLACE IS EARNED D4 (the price is the battery picture and a 1); YOUR PLACE IS EASY G2 (no line); the shared driver
+  tools/bohemia_home_desk.js buy() (a picture picked, then put up, as his thumb does) used by ONE CAMERA O5, HEARD and EARNED.
+- PRE-PUSH: ONE PLAN 49/0, YOURS 13/0, HIS WAY 46/0, ONE CAMERA 23/0, EARNED 26/0, LIKE THE TOWNS 7/0, EASY 70/6 before G2's re-aim
+  (G2 both ways, now re-aimed; the map's glass before planting: P2, Y4b, Y4c flake when two browser gates run at once, H2 red on
+  main), HEARD 14/2 (D1: the kennel and the wall of names, HOME BASE THIRTEEN's, have no sound: red on main, step 4's), DEMO BUILD
+  25/0, PAGES PUBLISH 31/0.
+- VOTE look card your-place-one-build-by-touching-12-13 (records/target/YOUR_PLACE_ONE_BUILD_BY_TOUCHING_12_13.webp: the strip and
+  the wall's ghost, the house's ghost picked, the house rising; sideways the strip and the ghost).

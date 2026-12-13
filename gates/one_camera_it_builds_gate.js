@@ -163,11 +163,11 @@ const PROFS = ['phone_portrait', 'phone_landscape'].filter(p => !arg('--only') |
     ok('O8 THE CAMERA NEVER PUSHES IN: the desk open on plot ' + front + ', the picture at ' + z4.z + 'x above it (his own zoom ' + v0.z + 'x)', z4.z <= v0.z + .01 && z4.cam === 1, JSON.stringify(z4));   /* RE-AIMED 12/13 by YOUR PLACE ONE (rule 645(a)): never past HIS zoom (it was 1x) */
     /* O5 it stands where he tapped: the yard on the front plot, the tank on a middle plot */
     await fr.evaluate(() => { for (let i = 0; i < 8 && !document.querySelector('#sbody .act[data-place="yard"]'); i++) { const e = document.querySelector('#sbody [data-home=else]'); if (!e) break; e.click(); } });   /* HOME BASE THIRTEEN: three a page */
-    const yd = await row('#sbody .act[data-place="yard"]'); if (yd && !yd.dis) { await P.touchscreen.tap(fb.x + yd.x, fb.y + yd.y); await P.waitForTimeout(1600); }
+    const yd = await row('#sbody .act[data-place="yard"]'); if (yd && !yd.dis) await DESK.buy(P, fr, '#sbody .act[data-place="yard"]');   /* YOUR PLACE ONE (rule 645(b)): picked, then put up */
     const l5a = await fr.evaluate(() => window.__HOME_LANDED); await closeS();
     const midPlot = seen3.map(o => o.n).filter(n => n >= 5 && n <= 8).sort((a, b) => Math.abs(a - 6.5) - Math.abs(b - 6.5))[0] || 7;
     await tapPlot(midPlot); await fr.evaluate(() => { for (let i = 0; i < 8 && !document.querySelector('#sbody .act[data-build="tank"]'); i++) { const e = document.querySelector('#sbody [data-home=else]'); if (!e) break; e.click(); } });
-    const tk = await row('#sbody .act[data-build="tank"]'); if (tk && !tk.dis) { await P.touchscreen.tap(fb.x + tk.x, fb.y + tk.y); await P.waitForTimeout(1600); }
+    const tk = await row('#sbody .act[data-build="tank"]'); if (tk && !tk.dis) await DESK.buy(P, fr, '#sbody .act[data-build="tank"]');   /* YOUR PLACE ONE (rule 645(b)) */
     const l5b = await fr.evaluate(() => window.__HOME_LANDED); await closeS(); await P.waitForTimeout(900);
     const dr5 = await fr.evaluate(() => { const d = window.__HOME_PLOTS_DRAWN(), f = window.__HOME_FEED_DRAWN() || {}; return { slots: d.slots, going: (f.going || []).slice() }; });
     const at5 = (id, n) => dr5.slots.indexOf(n + '=' + id + '~') >= 0 && dr5.going.indexOf(n) >= 0;

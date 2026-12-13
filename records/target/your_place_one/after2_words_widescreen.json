@@ -1,0 +1,845 @@
+{
+ "prof": "widescreen",
+ "tag": "after2",
+ "opened": true,
+ "setup": {
+  "day": 52,
+  "lots": [
+   "6,0:garden",
+   "4,0:tank",
+   "2,0:solar",
+   "0,0:shed",
+   "5,0:kennel"
+  ],
+  "tier": 1
+ },
+ "empty": 10,
+ "drawn": {
+  "5": "build:shed",
+  "6": "build:solar_panel",
+  "7": "build:water_tank",
+  "8": "build:kennel",
+  "10": "build:house_plain",
+  "11": "dwell:shacks",
+  "12": "build:garden_bed"
+ },
+ "step1": {
+  "at_in": {
+   "on": true,
+   "z": 1.3704496788008564,
+   "cx": 170.033203125,
+   "cy": 78.66000000000001,
+   "sh": "wide",
+   "view": {
+    "x": 53.3,
+    "y": 15.7,
+    "w": 233.5,
+    "h": 126,
+    "z": 1.37
+   },
+   "man": {
+    "x": 20.5,
+    "y": 17,
+    "px": 160,
+    "py": 102,
+    "h": 11.2,
+    "face": "N",
+    "walking": false,
+    "look": "you",
+    "path": 0
+   },
+   "walk": null,
+   "bubble": {
+    "who": "DESI",
+    "goods": 3,
+    "line": null,
+    "t": 1797202461189
+   },
+   "panned": 0,
+   "shown": 0,
+   "phone": {
+    "left": 1755,
+    "top": 681,
+    "width": 155,
+    "height": 345
+   }
+  },
+  "walk": {
+   "on": true,
+   "z": 1.3704496788008564,
+   "cx": 170.033203125,
+   "cy": 78.66000000000001,
+   "sh": "wide",
+   "view": {
+    "x": 53.3,
+    "y": 15.7,
+    "w": 233.5,
+    "h": 126,
+    "z": 1.37
+   },
+   "man": {
+    "x": 20.5,
+    "y": 10.63,
+    "px": 160,
+    "py": 126,
+    "h": 14.4,
+    "face": "S",
+    "walking": true,
+    "look": "you",
+    "path": 3
+   },
+   "walk": {
+    "to": [
+     25.5,
+     15
+    ],
+    "legs": 3,
+    "t": 1797202471033
+   },
+   "bubble": {
+    "who": "DESI",
+    "goods": 3,
+    "line": null,
+    "t": 1797202461189
+   },
+   "panned": 0,
+   "shown": 0,
+   "phone": {
+    "left": 1755,
+    "top": 681,
+    "width": 155,
+    "height": 345
+   }
+  },
+  "panned": {
+   "on": true,
+   "z": 1.3704496788008564,
+   "cx": 203.25,
+   "cy": 76.22770833333338,
+   "sh": "wide",
+   "view": {
+    "x": 86.5,
+    "y": 13.2,
+    "w": 233.5,
+    "h": 126,
+    "z": 1.37
+   },
+   "man": {
+    "x": 20.5,
+    "y": 6.89,
+    "px": 160,
+    "py": 146,
+    "h": 16.7,
+    "face": "S",
+    "walking": true,
+    "look": "you",
+    "path": 3
+   },
+   "walk": {
+    "to": [
+     25.5,
+     15
+    ],
+    "legs": 3,
+    "t": 1797202471033
+   },
+   "bubble": {
+    "who": "DESI",
+    "goods": 3,
+    "line": null,
+    "t": 1797202461189
+   },
+   "panned": 1,
+   "shown": 0,
+   "phone": {
+    "left": 1755,
+    "top": 681,
+    "width": 155,
+    "height": 345
+   }
+  },
+  "out": {
+   "on": true,
+   "z": 1.1310415328365666,
+   "cx": 178.53746714434783,
+   "cy": 77.56630386301455,
+   "sh": "wide",
+   "view": {
+    "x": 37.1,
+    "y": 1.2,
+    "w": 282.9,
+    "h": 152.7,
+    "z": 1.13
+   },
+   "man": {
+    "x": 20.5,
+    "y": 5.56,
+    "px": 160,
+    "py": 154,
+    "h": 17.5,
+    "face": "S",
+    "walking": true,
+    "look": "you",
+    "path": 3
+   },
+   "walk": {
+    "to": [
+     25.5,
+     15
+    ],
+    "legs": 3,
+    "t": 1797202471033
+   },
+   "bubble": {
+    "who": "DESI",
+    "goods": 3,
+    "line": null,
+    "t": 1797202461189
+   },
+   "panned": 1,
+   "shown": 0,
+   "phone": {
+    "left": 1755,
+    "top": 681,
+    "width": 155,
+    "height": 345
+   }
+  },
+  "back": {
+   "on": true,
+   "z": 1.3704496788008562,
+   "cx": 178.53746714434783,
+   "cy": 76.2277083333334,
+   "sh": "wide",
+   "view": {
+    "x": 61.8,
+    "y": 13.2,
+    "w": 233.5,
+    "h": 126,
+    "z": 1.37
+   },
+   "man": {
+    "x": 21.74,
+    "y": 5.2,
+    "px": 171,
+    "py": 156,
+    "h": 17.8,
+    "face": "E",
+    "walking": true,
+    "look": "you",
+    "path": 2
+   },
+   "walk": {
+    "to": [
+     25.5,
+     15
+    ],
+    "legs": 3,
+    "t": 1797202471033
+   },
+   "bubble": {
+    "who": "DESI",
+    "goods": 3,
+    "line": null,
+    "t": 1797202461189
+   },
+   "panned": 1,
+   "shown": 0,
+   "phone": {
+    "left": 1755,
+    "top": 681,
+    "width": 155,
+    "height": 345
+   }
+  }
+ },
+ "step2": {
+  "strip": {
+   "n": 10,
+   "id": "wall",
+   "ids": [
+    "wall",
+    "roof",
+    "stall"
+   ],
+   "lift": null,
+   "ghost": {
+    "n": 10,
+    "pid": "wall",
+    "lifted": false
+   },
+   "rising": null,
+   "strip": true
+  },
+  "two": {
+   "n": 10,
+   "id": "roof",
+   "ids": [
+    "wall",
+    "roof",
+    "stall"
+   ],
+   "lift": null,
+   "ghost": {
+    "n": 10,
+    "pid": "house_plain",
+    "lifted": false
+   },
+   "rising": null,
+   "strip": true
+  },
+  "up": {
+   "s": {
+    "n": null,
+    "id": "roof",
+    "ids": [
+     "wall",
+     "roof",
+     "stall"
+    ],
+    "lift": null,
+    "ghost": null,
+    "rising": [
+     "h1"
+    ],
+    "strip": false
+   },
+   "built": {
+    "id": "roof",
+    "n": 10,
+    "at": 1797202482435
+   },
+   "bought": {
+    "id": "roof",
+    "place": false,
+    "at": 1797202482437
+   },
+   "landed": {
+    "key": "h1",
+    "id": "roof",
+    "lot": 10,
+    "at": 10
+   }
+  },
+  "lift": {
+   "k": "h6",
+   "from": 9,
+   "can": [
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12
+   ],
+   "at": 1797202487122
+  },
+  "carry": {
+   "n": null,
+   "id": "roof",
+   "ids": [
+    "wall",
+    "roof",
+    "stall"
+   ],
+   "lift": {
+    "from": 9,
+    "over": 12,
+    "can": [
+     5,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12
+    ]
+   },
+   "ghost": {
+    "n": 12,
+    "pid": "garden_bed",
+    "lifted": true
+   },
+   "rising": null,
+   "strip": false
+  },
+  "dropped": {
+   "d": {
+    "k": "h6",
+    "from": 9,
+    "to": 12,
+    "at": 1797202488168
+   },
+   "moved": {
+    "k": "h6",
+    "from": 9,
+    "to": 12,
+    "swap": "dwell",
+    "by": "hold"
+   }
+  }
+ },
+ "shots": [
+  "01_map",
+  "02_walk_in",
+  "03_inside",
+  "04_his_man_walks",
+  "05_panned",
+  "06_zoomed_out",
+  "07_empty_plot",
+  "08_ghost_two",
+  "09_goes_up",
+  "10_it_stands",
+  "11_carry",
+  "12_set_down",
+  "13_built_garden",
+  "14_built_kennel",
+  "15_built_tank",
+  "16_the_gate"
+ ],
+ "boxes": {
+  "02_walk_in": [
+   {
+    "id": "arrive",
+    "w": 1920,
+    "h": 1036,
+    "letters": 3,
+    "text": "2 1 2"
+   }
+  ],
+  "03_inside": [],
+  "04_his_man_walks": [],
+  "05_panned": [],
+  "06_zoomed_out": [],
+  "07_empty_plot": [
+   {
+    "id": "sheet",
+    "w": 1040,
+    "h": 120,
+    "letters": 8,
+    "text": "× 1 2 1 4 1 2 ?"
+   }
+  ],
+  "08_ghost_two": [
+   {
+    "id": "sheet",
+    "w": 1040,
+    "h": 120,
+    "letters": 8,
+    "text": "× 1 2 1 4 1 2 ?"
+   }
+  ],
+  "09_goes_up": [],
+  "10_it_stands": [],
+  "11_carry": [],
+  "12_set_down": [],
+  "13_built_garden": [
+   {
+    "id": "sheet",
+    "w": 1040,
+    "h": 167,
+    "letters": 179,
+    "text": "× DESI Garden bed, rank I. The garden bed, we put it up. It stands. +1 food and water a day, more when somebody works it. NEXT: THE BEDS 100 BATTERIES · 2 DAYS "
+   }
+  ],
+  "14_built_kennel": [
+   {
+    "id": "sheet",
+    "w": 1040,
+    "h": 191,
+    "letters": 204,
+    "text": "× DESI Kennel, rank I. Two of them in the run. They eat a food a day between them. One's ready to go on a man's belt. NEXT: THE RUN 120 BATTERIES · 2 DAYS · a d"
+   }
+  ],
+  "15_built_tank": [
+   {
+    "id": "sheet",
+    "w": 1040,
+    "h": 212,
+    "letters": 307,
+    "text": "× DESI Water tank, rank I. The water tank, we put it up. It stands. +1 food and water a day, more when somebody works it. Under it, a pit cellar. The drip keeps"
+   }
+  ],
+  "16_the_gate": [
+   {
+    "id": "sheet",
+    "w": 1040,
+    "h": 138,
+    "letters": 142,
+    "text": "× MARISOL · AT THE GATE They put us out of the church shelter three days ago. I have a boy, he's eight. He's quiet. LET THEM IN ONE MORE MOUTH: 1 FOOD A DAY TUR"
+   }
+  ]
+ },
+ "errs": [],
+ "said": {
+  "01_map": [
+   "♡",
+   "CAMPFIRE CONFESSION",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@waterline",
+   "slow afternoon. kids playing ball in the empty pool on Rainbow. that's the post.",
+   "2x",
+   "THE NIGHT SHIFT",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "02_walk_in": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@beirut_gen_man",
+   "my generator powers the whole street six hours a night. pay in cells, cigarettes or bread. beirut has done this before.",
+   "2x",
+   "LEAVE",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "2",
+   "1",
+   "2"
+  ],
+  "03_inside": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@ist_simitci",
+   "a guy at the ferry saw the flash over the gulf from his ship. he sells bread now. says he hasn't slept right since.",
+   "2x",
+   "LEAVE",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "04_his_man_walks": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@ist_simitci",
+   "a guy at the ferry saw the flash over the gulf from his ship. he sells bread now. says he hasn't slept right since.",
+   "2x",
+   "LEAVE",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "05_panned": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@mrs_port_nadia",
+   "the mistral blew for three days. no ships came in, so no news either. we just sat and waited.",
+   "2x",
+   "LEAVE",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "06_zoomed_out": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@mrs_port_nadia",
+   "the mistral blew for three days. no ships came in, so no news either. we just sat and waited.",
+   "2x",
+   "LEAVE",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "07_empty_plot": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "1",
+   "2",
+   "1",
+   "4",
+   "1",
+   "2",
+   "?"
+  ],
+  "08_ghost_two": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "1",
+   "2",
+   "1",
+   "4",
+   "1",
+   "2",
+   "?"
+  ],
+  "09_goes_up": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@nightshift",
+   "The roof goes up. It stands tomorrow.",
+   "2x",
+   "LEAVE",
+   "44597",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "10_it_stands": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@nightshift",
+   "The roof goes up. It stands tomorrow.",
+   "2x",
+   "LEAVE",
+   "44597",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "11_carry": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@waterline",
+   "slow afternoon. kids playing ball in the empty pool on Rainbow. that's the post.",
+   "2x",
+   "LEAVE",
+   "44597",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "12_set_down": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@waterline",
+   "slow afternoon. kids playing ball in the empty pool on Rainbow. that's the post.",
+   "2x",
+   "LEAVE",
+   "44597",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "13_built_garden": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "44597",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "DESI",
+   "Garden bed, rank I. The garden bed, we put it up. It stands. +1 food and water a day, more when somebody works it.",
+   "NEXT: THE BEDS",
+   "100",
+   "2 DAYS ·",
+   "1",
+   "a day",
+   "CLEAR 7",
+   "it comes down, nothing back",
+   "MOVE",
+   "PAINT",
+   "SIGN"
+  ],
+  "14_built_kennel": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "44597",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "DESI",
+   "Kennel, rank I. Two of them in the run. They eat a food a day between them. One's ready to go on a man's belt.",
+   "NEXT: THE RUN",
+   "120",
+   "2 DAYS · a dog every 4 days",
+   "TAKE THE DOG",
+   "1 READY · INTO THE BAG",
+   "CLEAR 6",
+   "it comes down, nothing back",
+   "MOVE",
+   "PAINT",
+   "SIGN"
+  ],
+  "15_built_tank": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "44597",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "DESI",
+   "Water tank, rank I. The water tank, we put it up. It stands. +1 food and water a day, more when somebody works it. Under it, a pit cellar. The drip keeps the sacking wet. Meat keeps 2 days down there.",
+   "NEXT: THE TWO TANKS",
+   "100",
+   "2 DAYS ·",
+   "1",
+   "a day",
+   "CLEAR 5",
+   "it comes down, nothing back",
+   "PUT THE MEAT IN",
+   "NO MEAT IN THE STASH",
+   "TAKE THE MEAT",
+   "NOTHING DOWN THERE",
+   "MOVE",
+   "PAINT",
+   "SIGN"
+  ],
+  "16_the_gate": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "44597",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "MARISOL  ·  AT THE GATE",
+   "They put us out of the church shelter three days ago. I have a boy, he's eight. He's quiet.",
+   "LET THEM IN",
+   "ONE MORE MOUTH:",
+   "1",
+   "A DAY",
+   "TURN THEM AWAY",
+   "THEY GO ON"
+  ]
+ }
+}

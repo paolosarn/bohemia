@@ -125,10 +125,14 @@ async function words(P) { const out = []; for (const f of P.frames()) { try { ou
     { const lot0 = await fr.evaluate(() => { const x = BohemiaSettlement.where('build'); return x ? [x.x, x.y] : null; });
       if (lot0) { await P.touchscreen.tap(fb.x + lot0[0], fb.y + lot0[1]); await P.waitForTimeout(1600); }
       const D = await fr.evaluate(() => { const q = s => Array.from(document.querySelectorAll(s)); return { picks: q('#sbody .act[data-build], #sbody .act[data-place]').map(e => ({ id: e.dataset.build || e.dataset.place, pain: e.dataset.pain || null, em: e.querySelector('em') ? e.querySelector('em').textContent : '' })),
-        more: !!document.querySelector('#sbody .act.hmore, #sbody [data-home=else]') || ((window.__HOME_PLAN1 || {}).rest === 0), how: !!document.querySelector('#sbody .hhow'), can: !!document.querySelector('#sbody .hcan'), desk: !!document.querySelector('#sbody .hdesk'), who: document.querySelector('#sbody .who .nm') && document.querySelector('#sbody .who .nm').textContent }; });
+        more: !!document.querySelector('#sbody .act.hmore, #sbody [data-home=else]') || ((window.__HOME_PLAN1 || {}).rest === 0), how: !!document.querySelector('#sbody .hhow'), can: !!document.querySelector('#sbody .hcan'), desk: !!document.querySelector('#sbody .hdesk'), who: document.querySelector('#sbody .who .nm') && document.querySelector('#sbody .who .nm').textContent,
+        pics: q('#sbody .act[data-build], #sbody .act[data-place]').every(e => { const i = e.querySelector('img.ypp'); return !!(i && i.getAttribute('src')) && !!e.querySelector('.ypc img'); }), letters: (document.getElementById('sbody').innerText || '').replace(/[^A-Za-z]/g, '').length, ghost: (window.__YB_STATE && window.__YB_STATE().ghost) || null }; });
       if (SHOTS) await P.screenshot({ path: path.join(OUT, 'gate_one_plan_' + PROF + '.jpg'), type: 'jpeg', quality: 80, scale: 'css' });
-      ok('L5 one plan on an empty lot: ' + D.picks.map(x => x.id + ' (' + x.pain + ')').join(', ') + ', MORE ' + D.more + ', HOW IT WORKS ' + D.how + ', the chips ' + D.can + ', the night box ' + D.desk + ', said by ' + D.who,
-        D.picks.length === 3 && D.picks.every(x => x.pain) && D.more && D.how && !D.can && !D.desk && D.who && !/^YOU$/.test(D.who));
+      /* RE-AIMED 12/13 by YOUR PLACE ONE (VAMILY rule 645(b)(e): a strip of PICTURES, never a list of words, a ghost on the plot): the three by pain
+         are pictures with their counts, no mouth's paragraph and no letters on the strip, and the first already stands on the plot as a ghost
+         (it was: said by one of his people) */
+      ok('L5 one plan on an empty lot: ' + D.picks.map(x => x.id + ' (' + x.pain + ')').join(', ') + ', MORE ' + D.more + ', HOW IT WORKS ' + D.how + ', the chips ' + D.can + ', the night box ' + D.desk + ', pictures ' + D.pics + ', ' + D.letters + ' letters, said by ' + D.who + ', the ghost ' + JSON.stringify(D.ghost),
+        D.picks.length === 3 && D.picks.every(x => x.pain) && D.more && D.how && !D.can && !D.desk && !D.who && D.pics && D.letters === 0 && !!D.ghost);
       const cl = await fr.evaluate(() => { const e = document.getElementById('close'); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
       if (cl) { await P.touchscreen.tap(fb.x + cl[0], fb.y + cl[1]); await P.waitForTimeout(900); } }
     /* L3 HOW IT WORKS by a real tap; NAME IT */

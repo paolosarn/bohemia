@@ -90,10 +90,12 @@ const above = (v, s, g) => v.W >= g.W - 1 && v.Y <= 0.5 && Math.abs(v.Y + v.H - 
       const s3 = await sheetOf(fr), v3 = await fr.evaluate(() => window.__HOME_FEED_VIEW());
       const kids = await fr.evaluate(() => { const b = document.getElementById('sbody'); const t = q => { const e = b.querySelector(':scope>' + q); return e ? Math.round(e.getBoundingClientRect().top) : null; }; return { who: t('.who'), can: t('.hplanrow'), desk: t('.hdesk'), earned: t('.hearned'), acts: t('.acts') }; });
       /* RE-AIMED 12/13 by HOME BASE THIRTEEN (rule 633(a)): the chip row, the night box and N OF M OPEN are cut from the desk: his own mouth, then the plan */
-      const stacked = k => k.who != null && k.acts != null && k.who < k.acts && k.can == null && k.desk == null && k.earned == null;
+      /* RE-AIMED 12/13 by YOUR PLACE ONE (VAMILY rule 645(b)(e)): the desk is one strip of pictures (no mouth's paragraph over it): the
+         strip, nothing else (it was his own mouth, then the plan) */
+      const stacked = k => k.acts != null && k.who == null && k.can == null && k.desk == null && k.earned == null;
       ok('L3 UPRIGHT AS IT WAS: the footage whole (' + Math.round(v1.W) + ' x ' + Math.round(v1.H) + ', fitted, not covered), BUILD on plot 6: the desk stacked (' + JSON.stringify(kids) + '), the footage above the sheet (' + Math.round(v3.H) + ' px over ' + Math.round(s3.top) + ')',
          whole && stacked(kids) && s3.open === 'build' && v3.Y + v3.H <= s3.top + 2, JSON.stringify({ v1, kids, v3, s3 }));
-      ok('P3 planted: the old desk back (the night box under the mouth) reads red on L3', !stacked(Object.assign({}, kids, { desk: (kids.who || 0) + 10 })));
+      ok('P3 planted: the old desk back (the night box under the mouth) reads red on L3', !stacked(Object.assign({}, kids, { desk: (kids.who || 0) + 10 })) && !stacked(Object.assign({}, kids, { who: (kids.acts || 0) - 40 })));
     }
     await P.screenshot({ path: path.join(require('os').tmpdir(), 'hb6_like_towns_' + prof + '.png') });
     await d.close();

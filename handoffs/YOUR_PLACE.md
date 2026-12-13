@@ -1,4 +1,15 @@
-YOUR PLACE ONE (12/13 UTC): LATEST -- STEP 1 PUSHED, BUILD 12/13zc - YOUR PLACE IS A PLACE. VAMILY rule 645(a)(e)(g). Record
+YOUR PLACE ONE (12/13 UTC): LATEST -- STEP 2 PUSHED, BUILD 12/13zd - BUILD IT BY TOUCHING IT. VAMILY rule 645(b)(e). Record
+records/BOHEMIA_YOUR_PLACE_ONE_12_13_26.md (STEP 2); pictures records/target/your_place_one/after2_*; VOTE look card
+your-place-one-build-by-touching-12-13. TAB: RUN (walk into his place, tap an empty plot).
+- An empty plot: a strip of PICTURES (no words), the first's GHOST on the plot, another picture moves the ghost, the picked one again
+  or the ghost itself builds it (his man walks there, it rises out of the ground). HOLD a thing half a second, drag to a lit plot, let go.
+- Drivers: tools/bohemia_home_desk.js buy(P, fr, sel) taps a picture twice when the first tap only picked it.
+- Gates re-aimed: YOURS L5, LIKE THE TOWNS L3, EARNED D4, EASY G2 (and O5/HEARD/EARNED buy through DESK.buy). HEARD D1 red on main
+  (kennel, memorial silent): step 4 gives them sound.
+- NEXT: step 3 (a built thing tapped: a bubble of what it made, a tap collects it flying to his stash; the stall sells food, water,
+  medicine as pictures; the work at his gate, rule 639(c), HOME BASE FOURTEEN's engine/bohemia_home_jobs.js and home_jobs.json).
+
+YOUR PLACE ONE (12/13 UTC): STEP 1 PUSHED, BUILD 12/13zc - YOUR PLACE IS A PLACE. VAMILY rule 645(a)(e)(g). Record
 records/BOHEMIA_YOUR_PLACE_ONE_12_13_26.md (STEP 1); pictures records/target/your_place_one/after1_* (three sizes). TAB: RUN (walk into his place).
 - THE CAMERA COMES CLOSE and is HIS (drag pans, pinch or wheel zooms 1x to 2.8x; opens framed on what he has, upright 1.6 to 1.9);
   never moves on its own; ZOOM 1.6X on the camera's text. HIS MAN stands in his yard and walks where he taps (Coons patch ground,

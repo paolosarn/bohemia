@@ -92,13 +92,33 @@ async function run(prof, o) { o = o || {}; const TAG = o.tag || TAG0, SHOTS = o.
   console.log(prof + ' step1', JSON.stringify(step1).slice(0, 900));
   const empty = await fr.evaluate(() => { const S0 = (window.__HOME_FEED || {}).slots || {}; for (const n of [6, 7, 8, 5, 10, 11, 9, 12, 1, 2, 3, 4]) if (!S0[n] && window.__HOME_PLOT_AT && window.__HOME_PLOT_AT(n)) { const p = window.__HOME_PLOT_AT(n), e = document.elementFromPoint(p.x, p.y); if (e && e.id === 'hfeed') return n; } return null; });
   const ep = empty ? await pageAt((n) => { const q = window.__HOME_PLOT_AT(n); return q ? [q.x, q.y] : null; }, empty) : null;
-  if (await tapAt(ep)) { await shot('empty_plot', fr); await close(); }
+  /* STEP 2 (rule 645(b)): the strip of pictures and the ghost; another picture; the ghost tapped puts it up; a held thing carried to a lit plot */
+  const step2 = {};
+  const sel = async (q) => pageAt((q) => { const e = document.querySelector(q); if (!e) return null; const r = e.getBoundingClientRect(); return r.width > 2 ? [r.left + r.width / 2, r.top + r.height / 2] : null; }, q);
+  if (await tapAt(ep)) { await shot('empty_plot', fr); step2.strip = await fr.evaluate(() => window.__YB_STATE ? window.__YB_STATE() : null);
+    const two = await fr.evaluate(() => { const L = [...document.querySelectorAll('#sbody .act.ypt[data-build], #sbody .act.ypt[data-place]')].filter(b => !b.disabled); return L[1] ? (L[1].dataset.build || L[1].dataset.place) : null; });
+    if (two) { await tapAt(await sel('#sbody .act.ypt[data-build="' + two + '"], #sbody .act.ypt[data-place="' + two + '"]')); await shot('ghost_two', fr); step2.two = await fr.evaluate(() => window.__YB_STATE()); }
+    const gp = await pageAt((n) => { const q = window.__HOME_PLOT_AT(n); return q ? [q.x, q.y] : null; }, empty);
+    if (gp) { if (prof === 'widescreen') await P.mouse.click(gp[0], gp[1]); else await P.touchscreen.tap(gp[0], gp[1]); await P.waitForTimeout(500); await shot('goes_up', fr); step2.up = await fr.evaluate(() => ({ s: window.__YB_STATE(), built: window.__YB_BUILT || null, bought: window.__HOME_BOUGHT || null, landed: window.__HOME_LANDED || null }));
+      await P.waitForTimeout(1800); await shot('it_stands', fr); }
+    await close(); }
+  /* hold the garden and carry it */
+  const gl = await fr.evaluate(() => { const S0 = (window.__HOME_FEED || {}).slots || {}; for (const n in S0) if (S0[n].id === 'garden') return +n; return null; });
+  if (gl) { const a = await tapLot(gl);
+    if (a) { if (cdp) await touch('touchStart', [a]); else { await P.mouse.move(a[0], a[1]); await P.mouse.down(); }
+      await P.waitForTimeout(800); step2.lift = await fr.evaluate(() => window.__YB_LIFT || null);
+      const to = step2.lift && step2.lift.can && step2.lift.can.length ? step2.lift.can[step2.lift.can.length - 1] : null;
+      const b = to ? await pageAt((n) => { const q = window.__HOME_PLOT_AT(n); return q ? [q.x, q.y] : null; }, to) : null;
+      if (b) { for (let i = 1; i <= 8; i++) { const x = a[0] + (b[0] - a[0]) * i / 8, y = a[1] + (b[1] - a[1]) * i / 8; if (cdp) await touch('touchMove', [[x, y]]); else await P.mouse.move(x, y); }
+        await P.waitForTimeout(400); await shot('carry', fr); step2.carry = await fr.evaluate(() => window.__YB_STATE()); }
+      if (cdp) await touch('touchEnd', []); else await P.mouse.up(); await P.waitForTimeout(900); step2.dropped = await fr.evaluate(() => ({ d: window.__YB_DROPPED || null, moved: window.__HOME_MOVED || null })); await shot('set_down', fr); await close(); } }
+  console.log(prof + ' step2', JSON.stringify(step2).slice(0, 1500));
   for (const id of ['garden', 'kennel', 'tank']) { const L = await fr.evaluate((id) => { const S0 = (window.__HOME_FEED || {}).slots || {}; for (const n in S0) if (S0[n].id === id) return +n; return null; }, id);
     if (L && await tapAt(await tapLot(L))) { await shot('built_' + id, fr); await close(); } }
   const gate = await pageAt(() => { const q = window.__HOME_GATE_AT && window.__HOME_GATE_AT(); return q ? [q.x, q.y] : null; });
   if (await tapAt(gate)) { await shot('the_gate', fr); await close(); }
   const drawn = await fr.evaluate(() => { const S0 = (window.__HOME_FEED || {}).slots || {}, o = {}; for (const n in S0) o[n] = (S0[n].kind || '') + ':' + (S0[n].pid || S0[n].id || ''); return o; });
-  const res = { prof, tag: TAG, opened: true, setup, empty, drawn, step1, shots: log, boxes: box, errs: errs.slice(0, 8), said };
+  const res = { prof, tag: TAG, opened: true, setup, empty, drawn, step1, step2, shots: log, boxes: box, errs: errs.slice(0, 8), said };
   if (SHOTS) fs.writeFileSync(path.join(OUT, TAG + '_words_' + prof + '.json'), JSON.stringify(res, null, 1));
   console.log(prof + ': ' + n + ' shots ' + log.join(' ') + '; errors ' + errs.length + ' ' + JSON.stringify(errs).slice(0, 300));
   console.log(prof + ' boxes', JSON.stringify(box).slice(0, 1500));

@@ -3673,7 +3673,8 @@ function homeFeedPaint(now, fr){
       g.save(); if(A.k !== 1) g.setTransform(1, 0, 0, 1, 0, 0);   /* made at the plate's size: one to one (HOME BASE 6, rule 496(d)) */
       DRAWN.sizes = DRAWN.sizes || {}; DRAWN.sizes[t.key] = A.k !== 1 ? 'hi' : 'ps1';   /* which picture each thing of his was drawn from */
       if(A.day) DRAWN.dayPieces = (DRAWN.dayPieces | 0) + 1;   /* HOME BASE 10: drawn from the day's own pictures */
-      g.globalAlpha = t.done === false ? .72 : 1; g.drawImage(dim, E.xy[0], E.xy[1]); g.restore();   /* going up tonight: lighter than standing, inside its tape (11/28: at .45 on a night picture he could not see it took) */
+      g.globalAlpha = t.done === false ? .72 : 1; var rz = ybRise(t.key, now); if(rz < 1){ var ih = dim.height || dim.naturalHeight || 0, iw = dim.width || dim.naturalWidth || 0, cut = Math.round(ih * (1 - rz)); g.beginPath(); g.rect(E.xy[0] - 2, E.xy[1] + cut, iw + 4, ih - cut + 2); g.clip(); DRAWN.rise = (DRAWN.rise || 0) + 1; }   /* YOUR PLACE ONE (rule 645(b)): just put up, it comes out of the ground */
+      g.drawImage(dim, E.xy[0], E.xy[1]); g.restore();   /* going up tonight: lighter than standing, inside its tape (11/28: at .45 on a night picture he could not see it took) */
       /* HOME BASE 10: by day the sun throws long shadows over the lots in front, so what a tap finds is the thing's night shape (the same
          building, its short shadow under the sodium): a shadow is never a door. The night picture is fetched for it; until it is in, the day's */
       var AH = A, imH = im; if(A.day){ var A0 = hfPieceAtNight(t.pid, st, cn + '_' + sh + '_' + n), i0 = A0 && A0.E ? hfImg(HF_BASE + A0.dir + A0.E.pictures[fr % A0.E.pictures.length]) : null; if(i0 && hfReady(i0)){ AH = A0; imH = i0; } else if(i0) late = true; }
@@ -4188,12 +4189,15 @@ function ypWire(){ var el = HF.el; if(!el || el.__yp) return; el.__yp = 1;
   var n = function(){ return Object.keys(YP.ptr).length; };
   el.addEventListener('pointerdown', function(e){ YP.ptr[e.pointerId] = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY };
     if(n() === 2){ var k = Object.keys(YP.ptr), a = YP.ptr[k[0]], b = YP.ptr[k[1]]; YP.pinch = { d: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)) }; YP.drag = 'pinch'; }
+    if(n() === 1) ybHoldStart(e); else ybHoldStop();   /* STEP 2: a hold on a thing of his lifts it */
     try{ el.setPointerCapture(e.pointerId); }catch(er){} }, true);
   el.addEventListener('pointermove', function(e){ var p = YP.ptr[e.pointerId]; if(!p) return; var dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if(YB.lift){ ybLiftMove(e); return; }   /* STEP 2: carrying a thing over his plots, the camera stays */
     if(YP.pinch && n() >= 2){ var k = Object.keys(YP.ptr), a = YP.ptr[k[0]], b = YP.ptr[k[1]], d = Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)); ypZoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, d / YP.pinch.d); YP.pinch.d = d; return; }
-    if(!YP.drag && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) > 9) YP.drag = 'pan';
+    if(!YP.drag && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) > 9){ YP.drag = 'pan'; ybHoldStop(); }
     if(YP.drag === 'pan' && HF.fit){ var s = HF.fit.k * (YP.z || 1); YP.cx -= dx / s; YP.cy -= dy / s; ypLive(); } }, true);
-  var up = function(e){ var was = YP.drag; delete YP.ptr[e.pointerId]; if(!n()){ YP.drag = null; YP.pinch = null; }
+  var up = function(e){ ybHoldStop(); if(YB.lift){ delete YP.ptr[e.pointerId]; YP.drag = null; YP.pinch = null; ybLiftEnd(); e.stopImmediatePropagation(); HF.down = false; HF.tapV = null; return; }   /* STEP 2: set down (or put back) */
+    var was = YP.drag; delete YP.ptr[e.pointerId]; if(!n()){ YP.drag = null; YP.pinch = null; }
     if(was){ e.stopImmediatePropagation(); HF.down = false; HF.tapV = null; window.__YP_PANNED = (window.__YP_PANNED | 0) + 1; } };   /* a drag or a pinch is never a tap */
   el.addEventListener('pointerup', up, true); el.addEventListener('pointercancel', up, true);
   el.addEventListener('wheel', function(e){ e.preventDefault(); ypZoomAt(e.clientX, e.clientY, Math.exp(-ypClamp(e.deltaY, -120, 120) * .0016)); }, { passive: false }); }
@@ -4307,8 +4311,8 @@ function ypShow(px, py, mg){ if(!HF.on || !HF.fit || HST.on) return false; var T
   try{ var Ph = FIT.phone, sc = document.getElementById('scene'), r = sc.getBoundingClientRect(), R0 = [], o = homeNameOsdBox();
     if(Ph && Ph.width) R0.push([Ph.left - r.left - 18, Ph.top - r.top - 18, Ph.left - r.left + Ph.width + 18, Ph.top - r.top + Ph.height + 18]);
     if(o && homeLookOn()) R0.push([o[0] - 6, o[1] - 10, o[2] + 6, o[3] + 6]);
-    var at = function(T3){ var a = T3.X + (px - T3.x) * s, b = T3.Y + (py - T3.y) * s; for(var q = 0; q < R0.length; q++){ var B = R0[q]; if(a > B[0] && a < B[2] && b > B[1] && b < B[3]) return { a: a, b: b, B: B }; } return null; };
-    var hit = at(T2); if(hit){ var c0 = YP.cx, c1 = YP.cy, B = hit.B, mv = [['y', hit.b - B[1]], ['x', hit.a - B[0]], ['x', -(B[2] - hit.a)], ['y', -(B[3] - hit.b)]].sort(function(a, b){ return Math.abs(a[1]) - Math.abs(b[1]); });
+    var at = function(T3){ var a = T3.X + (px - T3.x) * s, b = T3.Y + (py - T3.y) * s; if(a < 8 || b < 8 || a > HF.fit.W - 8 || b > HF.fit.H - 8) return { a: a, b: b, B: [0, 0, 0, 0], out: true }; for(var q = 0; q < R0.length; q++){ var B = R0[q]; if(a > B[0] && a < B[2] && b > B[1] && b < B[3]) return { a: a, b: b, B: B }; } return null; };   /* under the phone or the name line, or pushed off the glass: not seen */
+    var hit = at(T2); if(hit && hit.out) hit = null; if(hit){ var c0 = YP.cx, c1 = YP.cy, B = hit.B, mv = [['y', hit.b - B[1]], ['x', hit.a - B[0]], ['x', -(B[2] - hit.a)], ['y', -(B[3] - hit.b)]].sort(function(a, b){ return Math.abs(a[1]) - Math.abs(b[1]); });
       for(var i = 0; i < mv.length; i++){ YP.cx = c0; YP.cy = c1; if(mv[i][0] === 'y') YP.cy += mv[i][1] / s; else YP.cx += mv[i][1] / s; T2 = ypTarget(); if(!at(T2)) break; if(i === mv.length - 1){ YP.cx = c0; YP.cy = c1; T2 = ypTarget(); } } } }catch(e){}
   if(Math.abs(YP.cx - cx0) < .01 && Math.abs(YP.cy - cy0) < .01) return false;
   T2.z = YP.z; HST.V = Object.assign({}, T2); HF.V = HST.V; HST.moving = true; window.__YP_SHOWN = (window.__YP_SHOWN | 0) + 1; return true; }
@@ -4325,6 +4329,94 @@ function ypLotMid(n){ var G = homeFeedGround(n), T = (HF.M && HF.M.tap_px[HF.cam
   window.__YP_SHOW_PERSON = function(name){ var o = (HF.ppl || []).filter(function(q){ return q.p && q.p.name === name; })[0]; return o ? ypShow(o.x, o.y - o.h / 2) : false; }; })();
 /* for a driver: where meters (x, y) on his block are on the glass now */
 window.__YP_AT = function(mx, my){ var P = ypToPx(mx, my); if(!P || !HF.el) return null; var r = HF.el.getBoundingClientRect(), V = homeFeedV(), k = V.W / V.w; return { x: r.left + V.X + (P.x - V.x) * k, y: r.top + V.Y + (P.y - V.y) * k }; };
+/* ---- STEP 2, __BUILD_BY_TOUCHING__ (YOUR PLACE ONE 12/13, VAMILY rule 645(b)(e), Stardew's way with a building: its picture picked,
+   a see-through copy standing on the ground where it will go, a tap puts it up, picked up and set down again to move it). An empty plot
+   tapped: the plot lights, the sheet is a strip of PICTURES along the bottom (each build that can stand on THAT plot drawn as itself, his
+   camera's own picture of it by day, the battery and the goods it takes as the top bar's pictures with small counts; the next three as a
+   '>' with how many more; the next thing to earn greyed with a lock; '?' for how it works), never a list of words, never a mouth's
+   paragraph. The first he can afford is already standing on the plot as a GHOST (breathing, see-through); a tap on another picture
+   stands that one there instead; a tap on the picked picture again, or on the ghost on the ground, puts it up: his man walks to it, and
+   it rises out of the ground in front of him (taped off, going up tonight, as before). HOLD a built thing (about half a second) and it
+   lifts: the plots it can stand on light, drag it over one (its ghost stands there), let go and it stands there (a thing standing there
+   swaps); let go anywhere else and nothing moves. Read hooks: window.__YB (the strip and the ghost), window.__YB_LIFT. ---- */
+var YB = { n: null, id: null, ids: [], rise: {}, lift: null, hold: 0 };
+function ybPid(id){ return (HF_PIECE.build[id] || HF_PIECE.place[id]) || null; }
+/* the picture of a build for the strip: his camera's own picture of it on that plot, by day (its colours), else by night, else any plot */
+function ybPic(id, n){ var pid = ybPid(id); if(!pid || !HF.M || !HF.fit) return null; var HI = hfHi(), DY = hfDayPics();
+  var one = function(k){ var QD = DY && DY.pieces && DY.pieces[pid], ED = QD && QD.states && QD.states.built && QD.states.built.pics[k]; if(ED) return HF_BASE + (DY.pieces_dir || 'pieces_hi_day') + '/' + ED.pictures[0];
+    var Q = HI && HI.pieces && HI.pieces[pid], E = Q && Q.states && Q.states.built && Q.states.built.pics[k]; if(E) return HF_BASE + (HI.pieces_dir || 'pieces_hi') + '/' + E.pictures[0];
+    var D = HF.M.pieces[pid], E0 = D && D.states && D.states.built && D.states.built.pics[k]; return E0 ? HF_BASE + 'pieces/' + E0.pictures[0] : null; };
+  var pre = HF.cam + '_' + HF.fit.sh + '_', u = n != null ? one(pre + n) : null; for(var m = 1; !u && m <= 12; m++) u = one(pre + m); return u; }
+function ybCost(id){ var R = (S.home && S.home.builds && S.home.builds[id] && typeof S.home.builds[id] === 'object' && 'cost' in S.home.builds[id]) ? S.home.builds[id] : (S.home && S.home.placeRows ? S.home.placeRows[id] : null); return (R && R.cost) || {}; }
+function ybCount(b, n, cost){ var c = document.createElement('span'); c.className = 'ypc'; var add = function(src, k, v){ var im = document.createElement('img'); im.alt = ''; im.src = src; c.appendChild(im); var s = document.createElement('s'); s.textContent = v; s.dataset.good = k; c.appendChild(s); };
+  add('supply_icons/small/batteries.png', 'batteries', n == null ? 1 : n); for(var k in (cost || {})){ var g = YP_GOODS[String(k).toLowerCase()]; if(g) add('supply_icons/small/' + g + '.png', k, cost[k] | 0); else { var e = document.createElement('i'); e.textContent = String(k).slice(0, 3).toUpperCase() + (cost[k] | 0); c.appendChild(e); } }
+  b.appendChild(c); }
+function ybStrip(body){ var sh = document.getElementById('sheet'), acts = body.querySelector('.acts.hplan1'); if(!sh || !acts) return; sh.classList.add('ypstrip');
+  var n = S.homeLot != null ? +S.homeLot : ((window.__HOME_PLAN1 || {}).lot); YB.n = n == null ? null : +n;
+  var who = body.querySelector(':scope > .who'); if(who) who.remove();   /* no mouth's paragraph: the pictures are what goes here */
+  var ids = [];
+  [].forEach.call(acts.querySelectorAll('.act[data-build], .act[data-place]'), function(b){ var id = b.dataset.build || b.dataset.place, sp = b.querySelector('span'), nm = sp ? sp.textContent : id; ids.push(id);
+    b.title = nm; b.textContent = ''; b.classList.add('ypt'); var im = document.createElement('img'); im.className = 'ypp'; im.alt = nm; var u = ybPic(id, n); if(u) im.src = u; b.appendChild(im); ybCount(b, 1, ybCost(id)); });
+  var el0 = acts.querySelector('[data-home=else]'); if(el0){ var rest = el0.dataset.rest || ''; el0.textContent = ''; el0.classList.add('ypt', 'ypg'); el0.title = 'something else'; el0.innerHTML = '<b aria-hidden="true">&rsaquo;</b><span class="ypc"><s>+' + (rest | 0) + '</s></span>'; }
+  var er = acts.querySelector('.act.hearn'); if(er){ var eid = er.dataset.earn, u2 = ybPic(eid, n); er.textContent = ''; er.classList.add('ypt', 'yplk'); er.title = 'next to earn';
+    var im2 = document.createElement('img'); im2.className = 'ypp'; im2.alt = ''; if(u2) im2.src = u2; er.appendChild(im2); var lk = document.createElement('span'); lk.className = 'ypl'; lk.setAttribute('aria-hidden', 'true'); lk.innerHTML = '<svg viewBox="0 0 8 9" width="12" height="13" shape-rendering="crispEdges"><path fill="#e9dcbc" d="M2 0h4v1h1v3h1v5H0V4h1V1h1zm1 1v3h2V1z"/></svg>'; er.appendChild(lk); }
+  var hw = acts.querySelector('[data-home=how]'); if(hw){ hw.textContent = ''; hw.classList.add('ypt', 'ypg'); hw.title = 'how it works'; hw.innerHTML = '<b aria-hidden="true">?</b>'; }
+  YB.ids = ids; var first = ids.filter(function(id){ var b = acts.querySelector('.act[data-build="' + id + '"], .act[data-place="' + id + '"]'); return b && !b.disabled; })[0] || ids[0] || null;
+  ybPick(YB.id && ids.indexOf(YB.id) >= 0 && YB.n === n ? YB.id : first);
+  if(!acts.__yb){ acts.__yb = 1; acts.addEventListener('click', function(e){ var b = e.target && e.target.closest ? e.target.closest('.act.ypt[data-build], .act.ypt[data-place]') : null; if(!b || b.disabled) return; var id = b.dataset.build || b.dataset.place;
+      if(id !== YB.id){ e.stopPropagation(); e.preventDefault(); ybPick(id); return; }   /* a new picture: its ghost stands on the plot; the picked one again builds it */
+      ybBuilt(id); }, true); } }
+function ybPick(id){ YB.id = id; HF.dirty = true; [].forEach.call(document.querySelectorAll('#sbody .act.ypt'), function(b){ b.classList.toggle('on', !!id && (b.dataset.build === id || b.dataset.place === id)); b.setAttribute('aria-pressed', String(!!id && (b.dataset.build === id || b.dataset.place === id))); });
+  window.__YB = { n: YB.n, id: YB.id, ids: YB.ids.slice(), picks: (window.__YB && window.__YB.picks | 0) + 1, at: Date.now() }; }
+/* it goes up in front of him: his man walks to it and it rises out of the ground (the build itself is the desk's own homeDeskBuy) */
+function ybBuilt(id){ var n = YB.n; window.__YB_BUILT = { id: id, n: n, at: Date.now() }; if(n != null){ var L = ypLot(n); if(L){ var b = L.box_m; ypWalkTo([(b[0] + b[2]) / 2, b[1] - .7]); } } }
+(function(){ var pd = homePlanDesk; homePlanDesk = function(body, acts, line){ var r = pd.apply(this, arguments); try{ if(HF.on && S.home && S.home.planted) ybStrip(body); }catch(e){ HF.err = 'yb ' + String(e && e.message || e).slice(0, 80); } return r; }; })();
+(function(){ var hd = hide; hide = function(){ var r = hd.apply(this, arguments); try{ var sh = document.getElementById('sheet'); if(sh) sh.classList.remove('ypstrip'); YB.n = null; HF.dirty = true; }catch(e){} return r; }; })();
+(function(){ var ob = openB; openB = function(k){ try{ var sh = document.getElementById('sheet'); if(sh && k !== 'build') sh.classList.remove('ypstrip'); }catch(e){} return ob.apply(this, arguments); }; })();
+/* the ghost on the ground: tap it and it goes up */
+(function(){ var ft = homeFeedTap; homeFeedTap = function(cxp, cyp){ try{ if(S.open === 'build' && YB.n != null && YB.id && HF.on){ var q = homeFeedPx(cxp, cyp), n = q && !q.off ? homeFeedLotAt(q.x, q.y) : null;
+      if(n === YB.n && !HF.slots[n]){ var b = document.querySelector('#sbody .act.ypt[data-build="' + YB.id + '"], #sbody .act.ypt[data-place="' + YB.id + '"]'); if(b && !b.disabled){ window.__HOME_FEED_TAP = { lot: n, ghost: YB.id }; b.click(); return; } } } }catch(e){} return ft.apply(this, arguments); }; })();
+/* it rises: a thing just put up comes out of the ground over a second and a half, dust at its foot */
+(function(){ var lo = homeLandOn; homeLandOn = function(key, id){ var r = lo.apply(this, arguments); try{ if(r) YB.rise[key] = performance.now(); }catch(e){} return r; }; })();
+function ybRise(key, now){ var t0 = YB.rise[key]; if(!t0) return 1; var u = (now - t0) / 1500; if(u >= 1){ delete YB.rise[key]; return 1; } HF.dirty = true; return u <= 0 ? 0 : 1 - (1 - u) * (1 - u); }
+function ybGhost(g, now, DRAWN){ var L = YB.lift, n = null, pid = null, br = .5 + .5 * Math.cos(((now % 1000) / 1000) * 6.2832);
+  if(L && L.over != null){ n = L.over; pid = L.t.pid; } else if(S.open === 'build' && YB.n != null && YB.id && !HF.slots[YB.n]){ n = YB.n; pid = ybPid(YB.id); }
+  for(var k in YB.rise){ var nn = null; for(var q in HF.slots) if(HF.slots[q].key === k) nn = +q; var G = nn != null ? homeFeedGround(nn) : null; if(!G) continue; var bx = hfBox(G), u = Math.min(1, (now - YB.rise[k]) / 1500), a = .4 * (1 - u);
+    g.save(); g.fillStyle = hfNight() ? 'rgba(214,224,204,' + a.toFixed(3) + ')' : 'rgba(226,214,186,' + a.toFixed(3) + ')';
+    for(var i = 0; i < 4; i++){ var px = bx[0] + (bx[2] - bx[0]) * (.2 + .2 * i) + Math.sin(i * 2.1 + u * 3) * 2, py = bx[3] - (bx[3] - bx[1]) * .25 - u * 5 - (i % 2) * 1.5; g.beginPath(); g.ellipse(px, py, 1 + u * 2.5, .6 + u * 1.2, 0, 0, 7); g.fill(); }
+    g.restore(); DRAWN.rising = (DRAWN.rising || []).concat([k]); }
+  if(n == null || !pid) return; var A = hfPieceAt(pid, 'built', HF.cam + '_' + HF.fit.sh + '_' + n), E = A && A.E; if(!E) return;
+  var im = hfImg(HF_BASE + A.dir + E.pictures[0]); if(!hfReady(im)){ HF.dirty = true; return; }
+  g.save(); if(A.k !== 1) g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = .55 + .25 * br; g.drawImage(im, E.xy[0], E.xy[1]); g.globalCompositeOperation = 'lighter'; g.globalAlpha = .12 + .1 * br; g.drawImage(im, E.xy[0], E.xy[1]); g.restore();   /* see-through, and a little light in it, so it reads as not there yet */
+  DRAWN.ghost = { n: n, pid: pid, lifted: !!L }; }
+(function(){ var fh = homeFeedHoard; homeFeedHoard = function(g, T, DRAWN){ var r = fh.apply(this, arguments); try{ ybGhost(g, performance.now(), DRAWN); }catch(e){} return r; }; })();
+/* hold to lift, drag to a lit plot, let go to set it down (the same spots MOVE writes, everything else stays where it stands) */
+function ybHoldStart(e){ clearTimeout(YB.hold); YB.hold = 0; if(!HF.on || !homeLookOn() || Object.keys(YP.ptr).length !== 1) return; var q = homeFeedPx(e.clientX, e.clientY); if(!q || q.off) return;
+  var n = homeFeedLotAt(q.x, q.y), t = n ? HF.slots[n] : null; if(!t || !t.pid || t.kind === 'burned' || t.kind === 'dwell') return; var can = homeMoveCan(t); if(!can.length) return;
+  YB.hold = setTimeout(function(){ YB.hold = 0; if(YP.drag || Object.keys(YP.ptr).length !== 1) return; YB.lift = { n: n, t: t, can: can, over: null }; S.homeMove = { k: t.key, from: n, can: can }; HF.dirty = true;
+    try{ if(navigator.vibrate) navigator.vibrate(12); }catch(er){} window.__YB_LIFT = { k: t.key, from: n, can: can.map(function(c){ return c.n; }), at: Date.now() }; }, 450); }
+function ybHoldStop(){ clearTimeout(YB.hold); YB.hold = 0; }
+function ybLiftMove(e){ var L = YB.lift; if(!L) return; var q = homeFeedPx(e.clientX, e.clientY), n = q && !q.off ? homeFeedLotAt(q.x, q.y) : null, ok = L.can.some(function(c){ return c.n === n; }); var o = ok ? n : null; if(o !== L.over){ L.over = o; HF.dirty = true; } }
+function ybLiftEnd(){ var L = YB.lift; YB.lift = null; S.homeMove = null; HF.dirty = true; if(!L) return null; var n = L.over; if(n == null){ window.__YB_DROPPED = { k: L.t.key, from: L.n, to: null, at: Date.now() }; return null; }
+  var c = L.can.filter(function(x){ return x.n === n; })[0], sets = []; for(var q in HF.slots){ if(+q !== L.n && +q !== n) sets.push({ what: 'spot', key: homeLookKey(HF.slots[q]), val: +q }); }
+  sets.push({ what: 'spot', key: homeLookKey(HF.slots[L.n]), val: n }); if(c && c.swap) sets.push({ what: 'spot', key: homeLookKey(HF.slots[n]), val: L.n });
+  homeLookSend(sets); window.__HOME_MOVED = { k: L.t.key, from: L.n, to: n, swap: c ? c.swap : null, by: 'hold' }; window.__YB_DROPPED = { k: L.t.key, from: L.n, to: n, at: Date.now() }; homeFeedSlots(); HF.dirty = true;
+  try{ sfx('pickup', view.night ? NIGHT_TRIM : null); }catch(e){} return n; }
+window.__YB_STATE = function(){ return { n: YB.n, id: YB.id, ids: YB.ids.slice(), lift: YB.lift ? { from: YB.lift.n, over: YB.lift.over, can: YB.lift.can.map(function(c){ return c.n; }) } : null, ghost: HF.drawn ? HF.drawn.ghost || null : null, rising: HF.drawn ? HF.drawn.rising || null : null, strip: !!document.querySelector('#sheet.ypstrip.on') }; };
+(function(){ var st = document.createElement('style'); st.textContent =
+  '#sheet.ypstrip{padding-top:6px;padding-bottom:6px}#sheet.ypstrip #sbody{padding-right:50px}'
+  + '#sheet.ypstrip .acts.hplan1{display:flex !important;flex-direction:row !important;flex-wrap:nowrap;gap:4px;margin:0;align-items:stretch;grid-template-columns:none}'
+  + '#sheet.ypstrip .act.ypt{position:relative;flex:1 1 0;max-width:76px;min-width:0;height:60px;min-height:60px;padding:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;'
+  + 'background:rgba(8,9,7,.6);border:1px solid rgba(226,230,222,.2);border-radius:2px;overflow:hidden}'
+  + '#sheet.ypstrip .act.ypt.on{border:2px solid #f4cf7c !important;background:rgba(74,62,30,.7) !important;box-shadow:0 0 10px rgba(244,207,124,.5) !important;transform:translateY(-2px)}'
+  + '#sheet.ypstrip .act.ypt img.ypp{display:block;max-width:92%;height:38px;margin-top:3px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 1px 0 #000);pointer-events:none}'
+  + '#sheet.ypstrip .act.ypt:disabled img.ypp{opacity:.4;filter:grayscale(.6)}#sheet.ypstrip .act.ypt.yplk img.ypp{opacity:.45;filter:grayscale(1) brightness(.7)}'
+  + '#sheet.ypstrip .act.ypt .ypc{position:absolute;left:2px;right:2px;bottom:2px;display:flex;justify-content:center;gap:1px;align-items:center;font:10px/1 var(--u-f-label,monospace);color:#f0e4c4;pointer-events:none}'
+  + '#sheet.ypstrip .act.ypt .ypc{font-size:12px}#sheet.ypstrip .act.ypt .ypc img{width:14px;height:14px;image-rendering:pixelated}#sheet.ypstrip .act.ypt .ypc s{text-decoration:none;margin-right:3px;color:#f6ead0 !important;text-shadow:0 1px 0 #000,1px 0 0 #000;font-weight:700}#sheet.ypstrip .act.ypt .ypc i{font-style:normal;font-size:8px;color:#cdbd98}'
+  + '#sheet.ypstrip .act.ypt .ypl{position:absolute;right:3px;top:3px;pointer-events:none}'
+  + '#sheet.ypstrip .act.ypt.ypg{justify-content:center}#sheet.ypstrip .act.ypt.ypg b{font:24px/1 var(--u-f-label,monospace);color:#f0e4c4 !important;margin-top:-6px;text-shadow:0 1px 0 #000}'
+  + '@media (min-width:600px){#sheet.ypstrip .act.ypt{max-width:104px;height:76px;min-height:76px}#sheet.ypstrip .act.ypt img.ypp{height:52px;margin-top:4px}}';
+  document.head.appendChild(st); })();
 /* ==== /__YOUR_PLACE_IS_A_PLACE__ ==== */
 /* ==== /__HIS_CAMERAS_AS_PROMISED__ ==== */
 /* ==== __THE_GRINDER__ (HOME BASE 3, 11/22, VAMILY rule 469(c): selling it is legal nowhere and done everywhere; realism first). Any

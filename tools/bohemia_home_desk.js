@@ -17,4 +17,17 @@ async function more(P, fr, settle) {
   }
   return false;
 }
-module.exports = { more };
+/* YOUR PLACE ONE 12/13 (VAMILY rule 645(b)): the desk is a strip of PICTURES; a picture tapped stands its ghost on the plot, the picked
+   picture tapped again (or the ghost on the ground) puts it up. buy(P, fr, sel): a real tap on the picture; when that tap only picked it
+   (no purchase yet), a second real tap on it builds it, as his thumb does. true when it was tapped. */
+async function buy(P, fr, sel, wait) {
+  const fb = await (await fr.frameElement()).boundingBox();
+  const at = () => fr.evaluate(s => { const e = document.querySelector(s); if (!e || e.disabled) return null; const r = e.getBoundingClientRect(); return r.width > 2 ? [r.left + r.width / 2, r.top + r.height / 2] : null; }, sel).catch(() => null);
+  let p = await at(); if (!p) return false;
+  const was = await fr.evaluate(() => (window.__HOME_BOUGHT || {}).at || 0).catch(() => 0);
+  await P.touchscreen.tap(fb.x + p[0], fb.y + p[1]); await P.waitForTimeout(500);
+  const now = await fr.evaluate(() => (window.__HOME_BOUGHT || {}).at || 0).catch(() => 0);
+  if (now === was) { p = await at(); if (p) await P.touchscreen.tap(fb.x + p[0], fb.y + p[1]); }
+  await P.waitForTimeout(wait == null ? 1600 : wait); return true;
+}
+module.exports = { more, buy };
