@@ -23292,6 +23292,18 @@ window.addEventListener('message', function(ev){
   window.__FIGHT_RESUMED = { why: m.why || null, label: m.label || null, ctx: c, at: Date.now() };
   try{ cityHandOver(m); }catch(_e){}
 });
+/* __A_WON_FIGHT_STAYS_WON__ (COMBAT FIFTEEN 12/13, ask row 1132): a fight he WON in a page that died before this map had the win: what
+   the end listeners read is put back as the resume does, then the fight's end is told to every listener here at once (a synchronous
+   message, so it lands before the shell's save that follows), the way the way home tells it: the boss falls, his machine drops */
+window.addEventListener('message', function(ev){
+  var d = ev && ev.data; if(!d || d.type !== 'BOHEMIA_FIGHT_WON_BACK' || !d.msg || !d.won) return;
+  var m = d.msg, c = m.__ctx || {};
+  try{ if(c.fighting) LOOP.fighting = c.fighting; }catch(_e){}
+  try{ if(c.raid) RAID_FIGHTING = c.raid; if(c.taking) RAID_TAKING = c.taking; }catch(_e){}
+  try{ if(c.boss){ var hs = window.BohemiaHisMap && BohemiaHisMap.state(); if(hs) hs.fighting = c.boss; } }catch(_e){}
+  window.__FIGHT_WON_BACK = { why: d.won.why || m.why || null, label: m.label || null, at: Date.now() };
+  try{ window.dispatchEvent(new MessageEvent('message', { data: { type: 'BOHEMIA_CITY_COMBAT_END', outcome: d.won.outcome || { result: 'win', victory: true, alive: 0 }, at: d.won.at || m.at || null, why: d.won.why || m.why || null, back: true } })); }catch(_e){}
+});
 /* ==== /__THE_FIGHT_SAVES_AT_ITS_START__, THE MAP'S HALF ==== */
 /* AND THE MAP COMES HOME FROM A FIGHT AT THE SPEED HE HAD (TUNING's change 2c): PAUSE was dropped at the bell (44a, the
    valley does not run on while he fights); a fight he finished hands the pad back as he left it */

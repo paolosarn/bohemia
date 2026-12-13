@@ -6801,7 +6801,8 @@ const FIGHT = (function () {
      shooter never into a ring */
   function joinFrom(m, t, field) {
     if (canStrike(m, t)) return { x: m.x, y: m.y, cost: 0, b: blowsOn(m, t, m.ap) };
-    if (zocOn(m, m.x, m.y).length || m.netted) return null;
+    const ringed = zocOn(m, m.x, m.y).length > 0, push = ringed && m.side === 'you' && handlerOf(t) > 0;   /* __KILL_THE_HANDLER__: out of the ring to him */
+    if ((ringed && !push) || m.netted) return null;
     field = field || reach(m);
     const ranged = isRanged(m.weapon), far = ranged ? rangeOf(m) + R('hit_chance.height.ranged_range_per_level') * (1 + 1) : reachOf(m.weapon);
     const ox = m.x, oy = m.y, oap = m.ap;
@@ -6820,6 +6821,8 @@ const FIGHT = (function () {
         if (b.n > 0 && better) best = { x: x, y: y, cost: field.best[k], b: b, rings: rings, up: up };
       });
     } finally { m.x = ox; m.y = oy; m.ap = oap; }
+    /* __KILL_THE_HANDLER__: out of a ring only through free swings his health and armour carry (pushOk); the odds ride with the tile */
+    if (best && push) { const odds = freeSwings(m, best.x, best.y, field); if (!pushOk(m, odds)) return null; best.push = odds; }
     return best;
   }
   /* the men of ours still to act this round, and whether each goes before t acts again (before his turn, if he has not gone) */
@@ -6833,14 +6836,16 @@ const FIGHT = (function () {
   }
   function nameFocus0(side) {
     const fields = {}, shots = {}, margin = brain().best_shot_margin;
-    let best = null, next = null, kept = null, first = null;
+    let best = null, next = null, kept = null, first = null, handC = null;
     if (!keptStands(side, S.keep)) S.keep = null;
     S.units.filter(function (t) { return t.side !== side && onField(t) && sideSees(side, t); }).forEach(function (t) {
       const blows = [], by = [], lead1 = firstMan(t);
+      const hand = handlerOf(t) > 0;   /* __KILL_THE_HANDLER__: a man in a ring may step out of it to him (joinFrom's push) */
       stillToAct(side, t).forEach(function (q) {
         const m = q.m;
         if (!fields[m.id]) fields[m.id] = zocOn(m, m.x, m.y).length ? { best: {} } : reach(m);
-        const j = joinFrom(m, t, fields[m.id]);
+        if (hand && !fields['r' + m.id]) fields['r' + m.id] = reach(m);
+        const j = joinFrom(m, t, hand ? fields['r' + m.id] : fields[m.id]);
         if (!j || !j.b.n) return;
         /* a shooter whose shot on him is more than best_shot_margin under his best is not counted on for him (191(a)) */
         /* ...save on a man to KILL FIRST (rule 516(b)), where only 191(a)'s floor holds: never the 'lowest accuracy' shot */
@@ -6853,6 +6858,7 @@ const FIGHT = (function () {
       const o = blowsWorth(t, blows);
       const c = { id: t.id, round: S.round, idx: S.idx, by: by, kill: o.kill, score: o.score };
       if (t.id === S.keep) kept = c;
+      if (hand && (!handC || c.score > handC.score)) handC = c;   /* __KILL_THE_HANDLER__ */
       if (firstMan(t) && (!first || c.score > first.score)) first = c;
       if (!best || c.score > best.score) { next = best; best = c; } else if (!next || c.score > next.score) next = c;
     });
@@ -6860,7 +6866,9 @@ const FIGHT = (function () {
        whatever the others score; the best of the rest is the next */
     /* KILL HIM FIRST (rule 516(b)): a leader, a champion or a boss the team can reach takes the name from a kept man who is not one
        ('kill him before he has a chance to do lots of damage over time'); else the kept man keeps it */
-    const lead = first && (!kept || !firstMan(byId(kept.id))) ? first : null;
+    /* __KILL_THE_HANDLER__: a handler any man of ours can get a blow on this round is the named man over everyone, a kept man and a
+       KILL HIM FIRST man too ('we need to kill the people managing the robots immediately') */
+    const lead = handC && !(kept && handlerOf(byId(kept.id)) > 0) ? handC : first && (!kept || !firstMan(byId(kept.id))) ? first : null;
     if (lead) { if (lead !== best) next = best; best = lead; S.keep = lead.id; }
     else if (kept && kept !== best) { next = best; best = kept; }
     if (best && !S.keep) S.keep = best.id;
@@ -6883,7 +6891,49 @@ const FIGHT = (function () {
   }
   /* a man to kill first, whoever the crew keeps (rule 516(b), and rule 182's key man): a leader, a champion or a boss (KILL HIM FIRST),
      and the last mechanic whose fall drops his machines (his_machines_drop, while it would drop any) */
-  function firstMan(t) { return !!t && (lessonsOf(t).indexOf('kill_him_first') >= 0 || (lessonsOf(t).indexOf('his_machines_drop') >= 0 && LESSON.his_machines_drop(t) > 0)); }
+  function firstMan(t) { return !!t && (handlerOf(t) > 0 || lessonsOf(t).indexOf('kill_him_first') >= 0 || (lessonsOf(t).indexOf('his_machines_drop') >= 0 && LESSON.his_machines_drop(t) > 0)); }
+  /* ==== __KILL_THE_HANDLER__ (COMBAT FIFTEEN 12/13, VAMILY rule 639(a), ask row 1133; Paolo 12/13: 'if there is an enemy controlling
+     10 robots, our team should do as much as it can do to push through, especially if they have high defense, to walk through the
+     enemies and kill the guy controlling the robots... he was like one tile away. And then I pressed auto, and then he went back to
+     attack the robots... we need to kill the people managing the robots immediately'; records/BOHEMIA_COMBAT_FIFTEEN_KILL_THE_HANDLER_
+     AND_THE_BOSS_WIN_COUNTS_ONCE_12_13_26.md). MEASURED BEFORE (THE FILTER's band headless, his man with a club two tiles from the
+     keeper, five robots round him): AUTO struck a plated robot twice; the keeper was not even the named man, because a man in a ring
+     never walked (Battle Brothers' free swings) and nameFocus only names a man somebody can reach. Battle Brothers' lesson: kill the
+     necromancer and the dead stop (ours: his machines drop where they stand, unplug). NOW a HANDLER (a man of theirs whose death stops
+     others in this fight: the last mechanic while his machines stand, a raiser while what he stands up is on the field, a pilot while
+     his drones fly, a kind the data names over the kinds it commands) outranks everything: he is the named man (firstMan, over a
+     kept man and over KILL HIM FIRST); a man of ours with a blow on him takes it over any other blow (a shooter's at rule 191(a)'s own
+     floor); a man in a ring steps out of it to strike him when the free swings' expected hurt is at most push_hurt_share of his
+     health and armour; a heavy man who cannot reach him this turn walks a lane to him. Numbers: ours.kill_the_handler (TUNING's). */
+  function handlerOf(t) {
+    if (!t || !onField(t) || t.side === 'you') return 0;
+    const KH = R('ours.kill_the_handler'); if (!KH.on) return 0;
+    let n = 0;
+    const M = R('ours.bestiary').mechanic;
+    if (M.drop_when_he_falls && t.kind === M.kind && !S.units.some(function (o) { return o !== t && o.side === t.side && o.kind === M.kind && onField(o); }))
+      n = S.units.filter(function (o) { return o.side === t.side && isMachine(o) && onField(o); }).length;
+    const r = racial(t, 'raise_undead');
+    if (r) n = Math.max(n, S.units.filter(function (o) { return o.side === t.side && o !== t && r.raises.indexOf(o.kind) >= 0 && (onField(o) || (o.dead && !o.headGone && !o.unplugged)); }).length);
+    n += (S.drones || []).filter(function (d) { return d.by === t.id; }).length;
+    const cmd = (KH.commands || {})[t.kind];
+    if (cmd && cmd.length) n += S.units.filter(function (o) { return o.side === t.side && o !== t && cmd.indexOf(o.kind) >= 0 && onField(o); }).length;
+    return n;
+  }
+  /* his free swings out of the ring to a tile, priced (freeSwings: the chance none stops him, their expected hurt): a push he can take */
+  function pushOk(u, odds) { return !!odds && odds.z <= R('ours.kill_the_handler').push_hurt_share * Math.max(1, u.hp + (u.armB || 0) + (u.armH || 0)); }
+  function heavyMan(u) { return (u.armB || 0) + (u.armH || 0) >= R('ours.kill_the_handler').heavy_armour; }
+  /* a push out of a ring counted on his turn (push_tries_a_turn) */
+  function pushed(u) { if (u.pushTurn !== u.turnLog) { u.pushTurn = u.turnLog; u.pushes = 0; } u.pushes = (u.pushes | 0) + 1; }
+  /* the handlers of theirs his side sees */
+  function handlersFor(u) { return u.side !== 'you' ? [] : foes(u).filter(function (t) { return handlerOf(t) > 0 && sideSees(u.side, t); }); }
+  /* of his options this turn (planTurn's fit), the best blow that lands on a handler (the man or a sweep that catches him) */
+  function handlerBlow(u, fit, hs) {
+    if (!hs.length) return null;
+    const on = {}; hs.forEach(function (t) { on[t.id] = 1; });
+    return fit.filter(function (o) { return !!o.t && o.deal > 0 && ['climb', 'wall', 'close', 'rotation', 'rally', 'decoy', 'lane', 'shield'].indexOf(o.kind) < 0
+      && (on[o.t.id] || (!!o.caught && o.caught.some(function (id) { return on[id]; }))); }).sort(function (a, b) { return b.value - a.value; })[0] || null;
+  }
+  /* ==== /__KILL_THE_HANDLER__ (its other lines are marked in nameFocus0, joinFrom, joinFocus and planTurn) ==== */
   /* the kept man still stands and some man of ours on the field could reach him on a whole turn; a man out of sight for a moment
      stays kept (he is named again once seen: nameFocus names only men his side sees) */
   function keptStands(side, k) {
@@ -6898,7 +6948,7 @@ const FIGHT = (function () {
     const t = focusOf(u);
     if (!t || canStrike(u, t)) return null;
     if (u.joined === S.round) return 'out of reach';
-    if (zocOn(u, u.x, u.y).length) return 'in a ring';
+    if (zocOn(u, u.x, u.y).length && !(handlerOf(t) > 0)) return 'in a ring';   /* __KILL_THE_HANDLER__: out of a ring to him, on joinFrom's push */
     const j = joinFrom(u, t);
     if (!j) return 'out of reach';
     /* a shooter keeps his height (rule 176(f): the roof is worth holding): he never walks down off it to join */
@@ -7626,6 +7676,41 @@ const FIGHT = (function () {
         });
       });
     }
+    /* __KILL_THE_HANDLER__ (rule 639(a)): THE PUSH. A man of ours in a ring of theirs steps out of it to a tile he strikes a handler
+       from (joinFrom's push: the fewest other rings, his free swings priced and carried by his health and armour, pushOk), and his
+       blows there are options like any walk, worth what the free swings may stop and cost (add with their pass and hurt); the
+       handler's blow is then taken over every other (handlerBlow, below). THE LANE: a heavy man of ours (heavyMan) who has no blow
+       on a handler this turn walks toward him, out of a ring on the same push rule, while he is within lane_turns of his walk */
+    const HS = handlersFor(u), KH0 = R('ours.kill_the_handler');
+    if (HS.length && !u.netted && !u.staff && u.btMoves < B.moves_a_turn && !climbedNow(u) && (u.pushTurn !== u.turnLog || (u.pushes | 0) < KH0.push_tries_a_turn)) {   /* a push a free swing stopped is tried push_tries_a_turn times a turn, then he fights where he stands */
+      HS.forEach(function (H) {
+        if (!ring.length || canStrike(u, H)) return;
+        const j = joinFrom(u, H); if (!j || !j.push || (j.x === u.x && j.y === u.y)) return;
+        standIn(u, j.x, j.y, u.ap - j.cost, function () { return blowsHere(u, B, dw); }).forEach(function (o) {
+          if (!(o.t === H || (!!o.caught && o.caught.indexOf(H.id) >= 0))) return;
+          o.walk = true; o.push = { pass: j.push.pass, n: j.push.n, to: H.id };
+          add(o, { x: j.x, y: j.y }, j.push.pass, j.push.z, function () { u.btMoves++; pushed(u); emit({ t: 'push', id: u.id, x: j.x, y: j.y, to: H.id, pass: Math.round(j.push.pass * 100), swings: j.push.n }); return moveTo(u, j.x, j.y); });
+        });
+      });
+      const KH = R('ours.kill_the_handler');
+      if (!isRanged(u.weapon) && heavyMan(u) && !opts.some(function (o) { return o.push; }) && !HS.some(function (H) { return canStrike(u, H); })) {
+        const H = HS.slice().sort(function (a, b) { return dist(u, a) - dist(u, b); })[0], d0 = dist(u, H);
+        if (d0 <= KH.lane_turns * stepsOf(u) + reachOf(u.weapon)) {
+          const fld = reach(u); let E = null;
+          Object.keys(fld.best).forEach(function (k) {
+            k = Number(k); const x = k % S.w, y = Math.floor(k / S.w);
+            if ((x === u.x && y === u.y) || (fld.up && fld.up[k])) return;
+            const dd = Math.max(Math.abs(H.x - x), Math.abs(H.y - y));
+            if (dd >= d0 || (E && (dd > E.d || (dd === E.d && fld.best[k] >= E.c)))) return;
+            E = { x: x, y: y, d: dd, c: fld.best[k] };
+          });
+          const odds = E ? (ring.length ? freeSwings(u, E.x, E.y, fld) : { pass: 1, z: 0, n: 0 }) : null;
+          if (E && pushOk(u, odds)) opts.push({ kind: 'lane', t: H, deal: 0, gone: {}, pk: 0, fat: 0, E: { x: E.x, y: E.y }, lane: { pass: odds.pass, n: odds.n, to: H.id },
+            value: -odds.z + odds.pass * -dangerOn(u, E.x, E.y, P, null) + (1 - odds.pass) * holdV,
+            act: function () { u.btMoves++; if (ring.length) pushed(u); emit({ t: 'push', id: u.id, x: E.x, y: E.y, to: H.id, lane: true, pass: Math.round(odds.pass * 100), swings: odds.n }); return moveTo(u, E.x, E.y); } });
+        }
+      }
+    }
     /* Footwork (his perk): out of the ring without the free swings, then a blow from there (none after a climb, rule 328), or only
        out (worth what it takes off him) */
     if (ring.length && canUse(u, 'footwork') && u.btMoves < B.moves_a_turn) {
@@ -7848,12 +7933,13 @@ const FIGHT = (function () {
       if (gain > 0) opts.push({ kind: 'shield', deal: gain, value: baseV + gain, gone: {}, pk: 0, fat: 0, E: here, next: 0, w: u.weapon, act: function () { u.btSwaps++; return swap(u, bagShI); } });
     }
     const hits = opts.some(function (o) { return o.deal > 0 && o.kind !== 'climb' && o.kind !== 'wall'; });
-    if (!hits && !opts.some(function (o) { return o.kind === 'climb' && o.value > restV; })) return null;
+    if (!hits && !opts.some(function (o) { return (o.kind === 'climb' && o.value > restV) || o.kind === 'lane'; })) return null;   /* __KILL_THE_HANDLER__: the lane */
     /* OUT OF STAMINA: an action that would leave him unable to swing next turn is dropped unless it drops a man at kill_on_offer or
        better; nothing useful left, he holds (a turn with nothing spent is the rest; Recover in its place when it gives more back) */
     const fit = opts.filter(function (o) {
       if (o.kind === 'climb') return o.next > 0 && o.value > restV;   /* a roof is taken only for a shot from it next turn that beats holding */
       if (o.kind === 'close') return o.value > restV;   /* __AUTO_KNOWS_ITS_MAN__: closing in, only when it beats holding */
+      if (o.kind === 'lane') return true;   /* __KILL_THE_HANDLER__: the lane to him is walked (its free swings already passed pushOk) */
       if (o.deal <= 0) return false;
       const w = o.w || u.weapon;
       return o.kind === 'squeeze' || o.pk >= B.kill_on_offer || u.fat + o.fat - fatBack + fromThem(o.E || here) + skillFat(u, strikeSkill(w)) <= fatMax(u)
@@ -7874,8 +7960,12 @@ const FIGHT = (function () {
     /* rules 201(b) and 516(a): THE TEAM GANGS UP (gangPick) */
     /* only a man who acts this turn (his best beats holding) has his blow put where the team's is; a man the coin rests rests as before */
     u.gang = null;
-    const gp = fit[0] && fit[0].value >= restV ? gangPick(u, fit, restV, B, holdV) : null;
-    const best = gp && (gp.value >= restV || gp.t === byId(S.keep) && firstMan(gp.t)) ? gp : (u.gang = null, fit[0]);
+    /* __KILL_THE_HANDLER__: a blow on a handler (from here, after a walk, out of a ring) is the turn over every other, then the lane
+       to him; never traded for a rest ('we need to kill the people managing the robots immediately') */
+    const hb = u.side === 'you' && HS.length ? (handlerBlow(u, fit, HS) || fit.filter(function (o) { return o.kind === 'lane'; })[0] || null) : null;
+    if (hb) hb.why = hb.kind === 'lane' ? 'the lane to the handler' : 'kill the handler';
+    const gp = hb ? (u.gang = hb) : fit[0] && fit[0].value >= restV ? gangPick(u, fit, restV, B, holdV) : null;
+    const best = hb ? hb : gp && (gp.value >= restV || gp.t === byId(S.keep) && firstMan(gp.t)) ? gp : (u.gang = null, fit[0]);
     /* the pick and its reason, as ourTarget keeps it (rule 201(c): a blow off the named man says why) */
     if (u.side === 'you' && best.t && (best.kind === 'strike' || best.kind === 'sweep') && best.E === here) {
       const fid = S.focus ? S.focus.id : null;
@@ -8242,7 +8332,7 @@ const FIGHT = (function () {
     saveFormation: saveFormation, readFormation: readFormation, forgetFormation: forgetFormation, formationNow: formationNow, FORMATION_KEY: FORMATION_KEY,
     /* __PICK_A_LINE__ */ lineUse: lineUse, lineNew: lineNew, toCamp: toCamp, fromCamp: fromCamp, linesNow: linesNow, standingMen: standingMen,
     toldOf: toldOf, toldKind: toldKind, memberKind: memberKind, bandFits: bandFits,   /* BESTIARY ELEVEN (rule 554): what the door told, for the map's roll and the gate */
-    _t: { /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, /* COMBAT THIRTEEN: the job's rule, for its gate */ jobAllows: jobAllows, meleeInTwoWalks: meleeInTwoWalks, /* PERKS 5: THE PART BRINGS ITS PERK, for its gate */ IMP: IMP, kneeCarries: kneeCarries, staggers: staggers, armSlow: armSlow, holdsOn: holdsOn, flashMark: flashMark, deafTo: deafTo, heartHeld: heartHeld, heartsSettle: heartsSettle, shout: shout, sideSees: sideSees, swapCost: swapCost, spendRound: spendRound, rallyable: rallyable, skillTargets: skillTargets, burstOn: burstOn, champNamed: champNamed /* ARMORY 5: a champion's named piece of his own gun, for THE GUNS GROW UP */, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, cartThreat: cartThreat, dir8Of: dir8Of, reachUp: reachUp, /* STAFF 5: the cart turned to the gun */ neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, tierMix: tierMix, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, arcsOver: arcsOver, steadyBy: steadyBy, slips: slips, movable: movable, pushes: pushes, daze: daze, dazedMult: dazedMult, bellRings: bellRings, pickLimb: pickLimb, finish: finish, gapShare: gapShare, pullFree: pullFree, digsDeep: digsDeep, winded: winded, spendBreath: spendBreath, attention: attention, bloodUp: bloodUp, breakGuard: breakGuard, sledgeBreaks: sledgeBreaks, lightRag: lightRag, hookDoor: hookDoor, fireAt: fireAt, injure: injure, fatMax: fatMax, coverDef: coverDef,   /* PERKS 4 */ shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
+    _t: { /* COMBAT FIFTEEN: __KILL_THE_HANDLER__, for its gate */ handlerOf: handlerOf, pushOk: pushOk, heavyMan: heavyMan, freeSwings: freeSwings, /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, /* COMBAT THIRTEEN: the job's rule, for its gate */ jobAllows: jobAllows, meleeInTwoWalks: meleeInTwoWalks, /* PERKS 5: THE PART BRINGS ITS PERK, for its gate */ IMP: IMP, kneeCarries: kneeCarries, staggers: staggers, armSlow: armSlow, holdsOn: holdsOn, flashMark: flashMark, deafTo: deafTo, heartHeld: heartHeld, heartsSettle: heartsSettle, shout: shout, sideSees: sideSees, swapCost: swapCost, spendRound: spendRound, rallyable: rallyable, skillTargets: skillTargets, burstOn: burstOn, champNamed: champNamed /* ARMORY 5: a champion's named piece of his own gun, for THE GUNS GROW UP */, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, cartThreat: cartThreat, dir8Of: dir8Of, reachUp: reachUp, /* STAFF 5: the cart turned to the gun */ neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, tierMix: tierMix, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, arcsOver: arcsOver, steadyBy: steadyBy, slips: slips, movable: movable, pushes: pushes, daze: daze, dazedMult: dazedMult, bellRings: bellRings, pickLimb: pickLimb, finish: finish, gapShare: gapShare, pullFree: pullFree, digsDeep: digsDeep, winded: winded, spendBreath: spendBreath, attention: attention, bloodUp: bloodUp, breakGuard: breakGuard, sledgeBreaks: sledgeBreaks, lightRag: lightRag, hookDoor: hookDoor, fireAt: fireAt, injure: injure, fatMax: fatMax, coverDef: coverDef,   /* PERKS 4 */ shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
       makeUnit: makeUnit, pickPerks: pickPerks, perksByName: perksByName, perkRow: perkRow, squeezes: squeezes, bleedTick: bleedTick,
       /* COMBAT FOURTEEN (rule 591): the nerve's rules, for THE NERVE MATTERS */
       nerve: { leaderOf: leaderOf, wonDuel: wonDuel, surroundCheck: surroundCheck, outnumberCheck: outnumberCheck, sweepHeart: sweepHeart, moodOn: moodOn, moodStep: moodStep, ripple: ripple, check: check } }

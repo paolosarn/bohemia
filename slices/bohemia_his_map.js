@@ -224,12 +224,29 @@
     root.__BOSS_FIGHTS = (root.__BOSS_FIGHTS | 0) + 1;
     return true;
   }
-  function fightEnded(o) {
-    var f = S && S.fighting; if (!f) return;
-    S.fighting = null;
-    var won = !!(o && (o.victory || o.result === 'win')) && !((o && o.alive) | 0);
-    if (won) fell(f.n); else save();
+  /* __A_WON_FIGHT_STAYS_WON__ (COMBAT FIFTEEN 12/13, ask row 1132; Paolo: 'it wants me to like do the boss battle twice... It doesn't
+     recognize that I just won the fight'). The boss whose fight ended is read off the end itself (the shell sends the hand-over's why,
+     'boss:<his name>'), never only off S.fighting (a flag in memory, gone with a page that died), and a won one is written into the
+     save THE MOMENT the end arrives (S.endDue), before the shell's save and its clearing of the bell: his fall itself still comes 400 ms
+     later as before (after CAMP's list has the dead), and a page that dies in between finds the win due at its next load */
+  function bossOfEnd(why) { var m = /^boss:(.+)$/.exec(String(why || '')); return m ? m[1] : null; }
+  function wonEnd(o) { return !!(o && (o.victory || o.result === 'win')) && !((o && o.alive) | 0); }
+  function endDue(d) {
+    var o = (d && d.outcome) || {}, n = d && d.why ? bossOfEnd(d.why) : (S.fighting && S.fighting.n) || null;
+    if (n && wonEnd(o) && !S.boss.fallen[n]) { S.endDue = { n: n, day: day(), t: Date.now() }; save(); }
+    return n;
   }
+  function fightEnded(o, why) {
+    /* an end that names another fight (a road crew, a job) is never his fall: a flag left standing from his card (MAKE CAMP NEARBY) is
+       let go, so his door asks again the next time he stands at it */
+    var f = S && S.fighting, n = why ? bossOfEnd(why) : (f && f.n) || null;
+    if (S.endDue && S.endDue.n !== n && !S.boss.fallen[S.endDue.n]) { var due = S.endDue.n; S.endDue = null; fell(due); }   /* an older won end that never landed */
+    if (!f && !n) return;
+    S.fighting = null;
+    if (n && wonEnd(o)) { S.endDue = null; fell(n); } else { if (S.endDue && S.endDue.n === n) S.endDue = null; save(); }
+  }
+  /* at load: a won end that was written but never landed (the page died inside the 400 ms) lands now, once */
+  function endDueCatchUp() { if (!S || !S.endDue || !DATA) return; var n = S.endDue.n; S.endDue = null; if (n && !S.boss.fallen[n]) fell(n); else save(); }
   /* he fell: the row's changes, on the map the next time it is drawn */
   function fell(n) {
     var r = row(n), f = S.boss.found[n]; if (!r || !f || S.boss.fallen[n]) return null;
@@ -338,6 +355,7 @@
     try { var h = root.__LAST_HANDOVER; if (h && h !== HANDOVER_SEEN) { HANDOVER_SEEN = h; FIGHT_AT = here(); } } catch (e) {}
     if (S.fighting && (root.__MEET_FELL_BACK | 0) > S.fighting.fb) S.fighting = null;   /* FALL BACK: no fight, no end */
     if (bench() || !DATA || !N()) return;
+    if (S.endDue && Date.now() - (S.endDue.t || 0) > 3000) { try { endDueCatchUp(); } catch (e) {} }   /* __A_WON_FIGHT_STAYS_WON__: a win the last page never landed */
     var h2 = here(); if (!h2) return;
     try { if (!FOG.ready) return; } catch (e) { return; }
     /* the sign is placed off the frame (a few walks of the map's own route), never in the first second (the second votes) */
@@ -862,9 +880,10 @@
   });
   root.addEventListener('message', function (ev) {
     var d = ev && ev.data; if (!d || d.type !== 'BOHEMIA_CITY_COMBAT_END' || !S) return;
-    var o = d.outcome || {};
-    root.__HIS_MAP_LAST_END = { o: o, fighting: S.fighting ? S.fighting.n : null, at: Date.now() };   /* what the fight said, for the gate */
-    setTimeout(function () { try { deadCheck(); } catch (e) {} try { fightEnded(o); } catch (e) {} FIGHT_AT = null; }, 400);   /* after CAMP's list has the dead */
+    var o = d.outcome || {}, why = d.why || null, n0 = null;
+    try { n0 = endDue(d); } catch (e) {}   /* __A_WON_FIGHT_STAYS_WON__: a won boss is in the save at once */
+    root.__HIS_MAP_LAST_END = { o: o, fighting: S.fighting ? S.fighting.n : null, why: why, due: n0, back: !!d.back, at: Date.now() };   /* what the fight said, for the gate */
+    setTimeout(function () { try { deadCheck(); } catch (e) {} try { fightEnded(o, why); } catch (e) {} FIGHT_AT = null; }, 400);   /* after CAMP's list has the dead */
   });
 
   load(); loadData();

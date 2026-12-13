@@ -2985,6 +2985,15 @@
   });
   root.addEventListener('message', function (ev) {   /* (10) a machine's fight came home (the one door's end, the way WORLD TWO's boss fight hears it) */
     var d = ev && ev.data; if (!d || d.type !== 'BOHEMIA_CITY_COMBAT_END') return;
+    /* __A_WON_FIGHT_STAYS_WON__ (COMBAT FIFTEEN 12/13, ask row 1132: 'the security of a boss battle... it doesn't recognize that I just won
+       the fight'): which of his fights ended rides with the end (the hand-over's why, 'machine:<boss>:<i>', 'riggers:<boss>:<crew>'), so a
+       page that lost MFIGHT or RFIGHT (it died and the shell handed the win home) still drops that machine or sends that crew up; and a
+       won machine is written into the save the moment the end arrives, before the shell's save clears the bell */
+    try { var wy = String(d.why || ''), mm = /^machine:(.+):(\d+)$/.exec(wy), rm = /^riggers:(.+):\d+$/.exec(wy), oo = d.outcome || {};
+      if (mm && !MFIGHT) MFIGHT = { n: mm[1], i: +mm[2], fb: root.__MEET_FELL_BACK | 0, t: Date.now(), back: true };
+      if (rm && !RFIGHT) RFIGHT = { n: rm[1], fb: root.__MEET_FELL_BACK | 0, t: Date.now(), back: true };
+      if (mm && sync() && (oo.victory || oo.result === 'win') && !((oo.alive) | 0)) { var Mw = S.machines && S.machines[mm[1]], qw = Mw && Mw.list[+mm[2]];
+        if (qw && qw.down == null) { qw.down = day(); qw.how = 'fight'; save(); LAST.machineWon = { n: mm[1], i: +mm[2], at: Date.now() }; } } } catch (e) { LAST.err = String(e && e.message || e); }
     if (RFIGHT) { var o2 = d.outcome || {}; setTimeout(function () { try { riggersEnded(o2); } catch (e) { LAST.err = String(e && e.message || e); } }, 400); }   /* (13) his riggers' fight came home */
     if (!MFIGHT) return;
     var o = d.outcome || {}; setTimeout(function () { try { machineEnded(o); } catch (e) { LAST.err = String(e && e.message || e); } }, 400);
