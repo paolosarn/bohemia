@@ -58,6 +58,7 @@ button{font:inherit;color:inherit}
 .ln{font-size:9px;letter-spacing:.5px;color:var(--dim);writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
 #front,#back,#kept,#hurt{--tmax:76px;display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:3px!important;min-width:0;max-width:calc(9 * var(--tmax) + 24px);flex-direction:row!important;max-height:none!important}
 #front>.cell,#back>.cell,#kept>.cell,#hurt>.cell{aspect-ratio:4/5;width:auto!important;height:auto!important;min-width:0;flex:none!important}
+@media (max-height:500px){#front>.cell,#back>.cell,#kept>.cell,#hurt>.cell{aspect-ratio:10/11}}   /* a phone on its side: the same fixed boxes a little shorter, so the stash stays on the glass */
 .cell{background:rgba(22,17,12,.3);border:1px solid rgba(233,220,196,.16);border-radius:3px;position:relative;touch-action:none;overflow:hidden}
 .cell.full{background:linear-gradient(#2e241a,#1d1610);border-color:#4a3b2c}
 .cell.sel{outline:2px solid var(--gold);outline-offset:-1px}

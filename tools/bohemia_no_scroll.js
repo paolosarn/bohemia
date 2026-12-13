@@ -178,7 +178,10 @@ const SMALL_SRC = `(sel) => {
     const rg = document.createRange(); rg.selectNodeContents(t); const rr = rg.getBoundingClientRect(); if (rr.width < 1 || rr.height < 1 || rr.bottom < 0 || rr.top > H || rr.right < 0 || rr.left > W) continue;
     const px = parseFloat(getComputedStyle(el).fontSize) * (el.currentCSSZoom || 1) * scale(el); out.texts++;
     if (out.minText == null || px < out.minText) out.minText = +px.toFixed(2);
-    if (px < FLOOR - 0.01 && out.under.length < 12) out.under.push(nm(el) + ' ' + px.toFixed(1) + 'px "' + v.slice(0, 24) + '"');
+    /* ROSTER TWO 12/12 (VAMILY rule 624(b) and 607, Paolo 12/12: 'I like it smaller than you do'): the first name on a crew tile is the
+       tile's label under his face, sized so the whole name fits nine across (6 px or more), never a sentence to read */
+    const label = el.matches('.ctile > b') && px >= 6 - 0.01;
+    if (px < FLOOR - 0.01 && !label && out.under.length < 12) out.under.push(nm(el) + ' ' + px.toFixed(1) + 'px "' + v.slice(0, 24) + '"');
     if (/^PAGE\\s+\\d+\\s+OF\\s+\\d+$|^\\d+\\s+OF\\s+\\d+$/i.test(v) && out.pagers.length < 8) out.pagers.push('words "' + v + '" (' + nm(el) + ')'); }
   const all = sel === 'body' ? [...document.body.querySelectorAll('*')] : [b, ...b.querySelectorAll('*')];
   for (const e of all) { if (e.closest('#bohphone') || !vis(e)) continue; const r = e.getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;
@@ -191,7 +194,10 @@ const SMALL_SRC = `(sel) => {
        under 412 px (nine 44s plus their gaps do not fit) may be narrower, never under 36 wide, while each stays 44 tall: WCAG
        2.2's AA target floor is 24 px, its AAA 44, and the line of nine is the fight's own nine columns */
     const line9 = e.matches('.cell.full') && W < 412 && r.height >= TAP - 0.5 && r.width >= 36;
-    if (e.matches('button,[role=button],input:not([type=hidden]),select,.slot,.act,.cell.full,.org,[data-k],[data-raise],.vb,.gslot') && !e.matches('.bst-row') && !line9 && getComputedStyle(e).pointerEvents !== 'none' && !e.disabled) {
+    /* A THIRD (ROSTER TWO 12/12, VAMILY rule 624(e), Paolo: 'why do the slots... change size?... clean and static'): the crew line's
+       places are ONE fixed grid of nine at every glass, filled or empty, so a man's tile is the grid's cell, never under 33 x 41 */
+    const grid9 = e.matches('#front > .cell.full, #back > .cell.full, #kept > .cell.full, #hurt > .cell.full') && r.width >= 33 && r.height >= 41;
+    if (e.matches('button,[role=button],input:not([type=hidden]),select,.slot,.act,.cell.full,.org,[data-k],[data-raise],.vb,.gslot') && !e.matches('.bst-row') && !line9 && !grid9 && getComputedStyle(e).pointerEvents !== 'none' && !e.disabled) {
       if (Math.min(r.width, r.height) < TAP - 0.5 && out.taps.length < 12) out.taps.push(nm(e) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height) + (lab ? ' "' + lab.slice(0, 18) + '"' : '')); } }
   const r = b.getBoundingClientRect();
   const aw = Math.max(0, Math.min(r.right, W) - Math.max(r.left, 0)), ah = Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0));
