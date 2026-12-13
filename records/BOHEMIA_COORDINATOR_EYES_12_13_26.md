@@ -30,3 +30,24 @@ Screens: records/target/coordinator_eyes/.
    on top of the HINTS row. (a2) -> UI SEVENTEEN (overlap); the wait itself to the next PLUMBER/speed lane.
 8. THE MONEY: FULL SHELVES is the default ('you start with more, and jobs pay 50% more'), one reason a day-52 company holds 40K
    batteries. (a2) -> ENDGAME ONE (the money).
+
+## ROUND TWO: A LIVE GAME, PLAYED STEP BY STEP (the coordinator, 12/13 18:30)
+Paolo: "What do you mean you played the game? ... You haven't took a single contract. You haven't hired one killer." He was right:
+round one only clicked through the opening. Round two kept one game alive and played it. What was actually done and seen:
+- HIRED a man at the hall (Xiomara, 21 batteries: 290 -> 269). Hiring works. (b2_hire)
+- 9. THE HALL OPENS WITH A LINE OVER IT: on opening, YOU says 'No place by the fire for him. At 250 followers another opens...'
+  on top of the hall keeper's line, before anything was hit (a teach line firing on open). And 'Hire at a town hall.' is said
+  inside the hall. No phone in the hall (law 16). (b2_hire) -> SWEEP TWO (teach timing) and the town frame.
+- 10. THE MAP STARTS DARK (THE DARK is the default) and the town's name 'VOLUNTEERS' prints through the phone over STOPPED. (b5_map)
+  -> MAP TWO (names through the phone).
+- BOUGHT a hard hat at the armourer with BUY IT AND WEAR IT (16 batteries: 290 -> 274). (L1, L2)
+- 11. DOUBLE TAP DOES NOT BUY: it only picks the piece and opens the compare at the very bottom under 36 empty bag slots. (L2)
+  -> STORE THREE (already its job; confirmed broken on main).
+- 12. I COULD NOT LEAVE THE SHOP: the X at the top-left is painted on the town canvas (elementFromPoint = CANVAS#cv), not a
+  button; the real close button (#close) sits at y 851 in an 798-tall frame, below the screen at 390x844; a tap on it in code and
+  a tap on the strip above the sheet did nothing. It may differ on his phone's height, but at iPhone 390x844 the shop is a trap.
+  -> STORE THREE and SWEEP TWO (the sheet's close inside the screen, the phone's LEAVE always there).
+- NOT DONE: a contract, travel, a fight. Tapping every building in four towns found the smith, armourer, doctor (implants 3,000
+  to 17,500), stall, hall, bar, kennel; THE BOARD (contracts) was not found by tapping, and nothing in the town says which
+  building it is. -> SWEEP TWO / TOWN: the board must read as the board. The next coordinator round starts from a save at the
+  board and plays a contract to its end.
