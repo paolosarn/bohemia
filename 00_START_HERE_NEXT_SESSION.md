@@ -1,3 +1,9 @@
+HUNT ONE (hunt-one-01gkdyutc): 12/12 LATEST -- block handoffs/HUNT.md. BUILD 12/12x - THE HUNT, ROUND ONE (VAMILY rule 626,
+Paolo 12/12: 'go on the hunt for everything that's super annoying'), BUILT, SEEN IN PICTURES, NOT YET IN HIS HANDS. The demo played end to end
+upright and sideways with real taps; 21 frictions ranked with shots in records/BOHEMIA_HUNT_ONE_EVERYTHING_ANNOYING_12_12_26.md; four fixed
+(LOOT ALL no longer makes camp on a double tap; a hire keeps his row; the town's last line clears the phone; SAVE shows over a town), four
+gates; the rest ROUTED to their lanes in the record.
+
 FIGHT SCREEN 14 (fight-screen-fourteen-01gkdyuvgo): 12/12 LATEST -- block handoffs/FIGHT_SCREEN.md. BUILD 12/12d - THE LITTLE FACE, NO WORDS
 ON THE BOARD (VAMILY rule 605(h)(i)(k) with 607, Paolo 12/12: 'have there be 2-3 rows of the data colors in there and have the mouth even
 inside of those colors doing the mouth things. Remove all the numbers and wavering bullshit ui text'), BUILT, SEEN IN PICTURES, NOT YET IN HIS
