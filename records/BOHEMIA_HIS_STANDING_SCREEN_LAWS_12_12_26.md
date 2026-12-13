@@ -50,5 +50,10 @@ The full text of each rule is in VAMILY.md; this page is the short list, newest 
    width: nothing stretched, nothing tiny in a corner, no phone-shaped strip in the middle of a black screen, the phone
    in its one place and the same size it reads on the phone. If one of the three is broken, you are not done.
 
+18. BUILT TO BE TRANSLATED (rule 644, Paolo 12/13: 'build the UI in the right way so that way when it's time to implement... we'll be
+   able to do so'). Every word he reads comes from a words file by its id, never typed into the code; a sentence is one whole line
+   with slots, never glued from English pieces; every box grows, wraps or scrolls and must survive words 40 percent longer with
+   nothing cut; no word he must read is baked into a picture; numbers and money through one formatter.
+
 Before you ship: screenshot every screen you touched at phone size, upright and sideways, AND on a 1920x1080 laptop, and check it against this
 list line by line. If a line is broken, you are not done.
