@@ -50,15 +50,15 @@ button{font:inherit;color:inherit}
 #cols{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"strip" "man" "said" "stash";padding:0 12px 12px;gap:4px}
 /* THE ROSTER STRIP (ROSTER TWO, VAMILY rule 624(c)(e), Paolo 12/12: 'why do the slots... change size?... Why isn't it just fucking
    clean and static'): Battle Brothers' formation, two lines of nine (the fight reads the place a man stands in) and the reserve
-   under them. EVERY PLACE IS ONE FIXED GRID CELL, a portrait's 4:5, the same box filled or empty; nothing inside a cell sizes it,
+   under them. EVERY PLACE IS ONE FIXED GRID CELL (5:6 upright, square on its side), the same box filled or empty; nothing inside a cell sizes it,
    so nothing moves when a man is placed, moved or taken out. The empty places are a faint outline. The tile inside is
    slices/bohemia_crew_tile.js (his face on his eyes, his name, one mark at most). Gate: THE CREW SCREEN SHOWS FACES. */
 #strip{grid-area:strip;margin:0 -8px}
 #lines{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:4px;row-gap:4px;margin-top:6px}
 .ln{font-size:9px;letter-spacing:.5px;color:var(--dim);writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
 #front,#back,#kept,#hurt{--tmax:76px;display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:3px!important;min-width:0;max-width:calc(9 * var(--tmax) + 24px);flex-direction:row!important;max-height:none!important}
-#front>.cell,#back>.cell,#kept>.cell,#hurt>.cell{aspect-ratio:4/5;width:auto!important;height:auto!important;min-width:0;flex:none!important}
-@media (max-height:500px){#front>.cell,#back>.cell,#kept>.cell,#hurt>.cell{aspect-ratio:10/11}}   /* a phone on its side: the same fixed boxes a little shorter, so the stash stays on the glass */
+#front>.cell,#back>.cell,#kept>.cell,#hurt>.cell{aspect-ratio:5/6;width:auto!important;height:auto!important;min-width:0;flex:none!important}
+@media (max-height:500px){#front>.cell,#back>.cell,#kept>.cell,#hurt>.cell{aspect-ratio:1/1}}   /* a phone on its side: the same fixed boxes, square, so the strip is no taller than the old one and the stash stays on the glass */
 .cell{background:rgba(22,17,12,.3);border:1px solid rgba(233,220,196,.16);border-radius:3px;position:relative;touch-action:none;overflow:hidden}
 .cell.full{background:linear-gradient(#2e241a,#1d1610);border-color:#4a3b2c}
 .cell.sel{outline:2px solid var(--gold);outline-offset:-1px}

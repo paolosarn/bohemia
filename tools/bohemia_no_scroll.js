@@ -195,8 +195,8 @@ const SMALL_SRC = `(sel) => {
        2.2's AA target floor is 24 px, its AAA 44, and the line of nine is the fight's own nine columns */
     const line9 = e.matches('.cell.full') && W < 412 && r.height >= TAP - 0.5 && r.width >= 36;
     /* A THIRD (ROSTER TWO 12/12, VAMILY rule 624(e), Paolo: 'why do the slots... change size?... clean and static'): the crew line's
-       places are ONE fixed grid of nine at every glass, filled or empty, so a man's tile is the grid's cell, never under 33 x 41 */
-    const grid9 = e.matches('#front > .cell.full, #back > .cell.full, #kept > .cell.full, #hurt > .cell.full') && r.width >= 33 && r.height >= 41;
+       places are ONE fixed grid of nine at every glass, filled or empty, so a man's tile is the grid's cell, never under 33 x 33 */
+    const grid9 = e.matches('#front > .cell.full, #back > .cell.full, #kept > .cell.full, #hurt > .cell.full') && r.width >= 33 && r.height >= 33;
     if (e.matches('button,[role=button],input:not([type=hidden]),select,.slot,.act,.cell.full,.org,[data-k],[data-raise],.vb,.gslot') && !e.matches('.bst-row') && !line9 && !grid9 && getComputedStyle(e).pointerEvents !== 'none' && !e.disabled) {
       if (Math.min(r.width, r.height) < TAP - 0.5 && out.taps.length < 12) out.taps.push(nm(e) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height) + (lab ? ' "' + lab.slice(0, 18) + '"' : '')); } }
   const r = b.getBoundingClientRect();

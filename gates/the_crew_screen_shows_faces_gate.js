@@ -17,7 +17,7 @@
        the knockdown beads); the wounded man shows his days, the man with a level waiting his plus, the rest none.
    (3) STATIC SLOTS: every slot in FRONT and BACK is the same box, filled or empty (within 0.15 px); a real drag (the screen's own
        pointer path) moves a man into an empty place, and every slot's box is unchanged after (within 0.15 px).
-   (4) ROOM: every tile at least 36 px wide and 45 tall on his phone (390 wide; 33 x 41 on a 360 phone, nine across), the face as wide as its tile, the name inside it, never
+   (4) ROOM: every tile at least 36 x 36 px on his phone (390 wide; 33 x 33 on a 360 phone, nine across), the face as wide as its tile, the name inside it, never
        wider than the glass.
    (5) Nothing thrown.  Planted defects (--plant): the empty places content-sized again, a second mark on a tile, a crop that shows
        only the top of the head: each must turn a leg red.
@@ -124,8 +124,8 @@ async function profile(browser, tag, prof, legs) {
     ok(tag + ': every slot\'s box is unchanged after the move (place and size)', still, still ? 'none moved' : after.map((b, i) => b.map((v, k) => Math.abs(v - before[i][k]).toFixed(1)).join('/')).filter(s => !/^(0\.0\/)*0\.0$/.test(s)).slice(0, 3).join(' '));
     /* (4) room */
     const vw = prof.viewport.width, MINW = vw >= 390 ? 36 : 33;   /* his phone is 390 wide: 36 there; a 360 phone holds nine across at 33 */
-    ok(tag + ': every tile at least ' + MINW + ' x ' + Math.round(MINW * 1.25) + ' px, the face as wide as its tile, the name inside it, nothing past the glass',
-      line.every(t => t.box[2] >= MINW && t.box[3] >= MINW * 1.25 - 0.5 && t.box[0] >= -0.5 && t.box[0] + t.box[2] <= vw + 0.5) && men.every(t => Math.abs(t.cw - (t.box[2] - 2)) <= 1.5 && t.nameIn),
+    ok(tag + ': every tile at least ' + MINW + ' x ' + MINW + ' px, the face as wide as its tile, the name inside it, nothing past the glass',
+      line.every(t => t.box[2] >= MINW && t.box[3] >= MINW - 0.5 && t.box[0] >= -0.5 && t.box[0] + t.box[2] <= vw + 0.5) && men.every(t => Math.abs(t.cw - (t.box[2] - 2)) <= 1.5 && t.nameIn),
       Math.round(w0) + ' x ' + Math.round(h0));
     ok(tag + ': nothing thrown', errs.length === 0, errs.slice(0, 2).join(' | '));
   } catch (e) { ok(tag + ': the screen opened and was read', false, String(e && e.message || e).slice(0, 200)); }
