@@ -1,0 +1,23 @@
+{
+ "_about": "ASSETS ONE (12/13/26, VAMILY rule 634(d), his screen law 15; Paolo 12/13: 'What's up with these old ass ugly assets, bruh? ... like when we first started off with the 3D shit, I see these guys load in before some of the other shit too'). THE DEAD ASSETS: art a newer asset replaced. No live code path draws any of it, and nothing stands in with it while the real art loads. The gate gates/no_old_asset_gate.js reads this file. A line comes OFF only when the asset is made current again by a ruling; a line goes ON the moment something newer replaces it. The record: records/BOHEMIA_ASSETS_ONE_EVERY_OLD_ASSET_12_13_26.md.",
+ "draft": false,
+ "looks": {
+  "tier_thug": "COOK THREE's first 3-D thug (10/19, the pink box head): the fight's brigand pools drew him first. Replaced by RUN TWO's rolled people of the same pool (person_homeless_*, person_anarchists_*).",
+  "tier_poacher": "COOK THREE's first 3-D poacher (10/19, the pith helmet): the fight's poacher pool drew him first. Replaced by the rolled people of the same pool (person_volunteers_*, person_caravans_*).",
+  "thug": "the same box-head thug on the map's BOHEMIA_RIG_PEOPLE sheet (10/19): the wild bands, the crews on a job, the hunt, a party with no gang, the gang posts and the meet card drew him. Replaced by the fight's own looks of the band's faction (records/target/bb/map_looks.json).",
+  "marksman": "COOK THREE's first 3-D marksman (10/19, the bucket helmet) on BOHEMIA_RIG_PEOPLE: drawn where the thug was. Replaced the same way.",
+  "poacher": "the pith-helmet poacher on BOHEMIA_RIG_PEOPLE (10/19): drawn where the thug was. Replaced the same way.",
+  "layered_fall": "the barber's first 3-D man (10/19) on BOHEMIA_RIG_PEOPLE: stood in for a town's crowd until the town's own rolled people (rig_mix/town*) landed. Replaced by them, and the crowd now waits.",
+  "coil_crown": "the barber's first 3-D man (10/19): stood in for a crowd and for his own men. Replaced by rig_mix/town* and his men's own sheets.",
+  "temple_taper": "the barber's first 3-D man (10/19): the same.",
+  "body": "CHARACTER's first 3-D twin of his body (10/19): his stand-in if his own sheet failed. Replaced by BOHEMIA_RIG_YOU (the fight's own YOU) and the man he made (THE MAN IS PARTS)."
+ },
+ "gang_stand_ins": {
+  "_about": "BOHEMIA_RIG_CAST (10/18): each of the thirteen gangs as ONE look. RUN TWO (10/23) replaced a gang's men on the map with every man his own roll (slices/rig_mix/<gang>), and the one look stayed as the stand-in 'until a gang's sheet is in': on every gang party, gate crowd, post, collector and meet card the old one-look man showed first and then turned into somebody else. No draw may fall back to it.",
+  "calls": ["rigSetOf("]
+ },
+ "sheets_to_stop_loading": {
+  "_about": "Sheets no live draw needs once every caller above is off them; the map still downloads them at boot until ASSETS ONE's next build re-aims the five gates that read them (named in the record).",
+  "files": ["slices/BOHEMIA_RIG_PEOPLE.png", "slices/BOHEMIA_RIG_CAST.png"]
+ }
+}
