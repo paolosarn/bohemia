@@ -1,5 +1,50 @@
 # PERKS (research only, VAMILY rule 509, Paolo 12/2) -- written only by this lane, newest first
 
+PERKS ONE (perks-one-01gkdyuu): 12/13 LATEST -- ONE JOB, ask row 1117 (Paolo 12/13: 'The perk tree is still ugly as fuck. I know you try
+to do some research and whatnot into the design of it. Did you come up with any solutions, bro?'). DONE. BUILD 12/13i - THE PERK TREE,
+DRAWN. VOTE perks-one-the-tree-12-13 (A the camcorder menu / B colour is his, WORN / C the night camera; the sheet
+records/target/perks_one/THE_PERK_TREE_THREE_LOOKS.webp: before, the three, the game now upright and on its side).
+DESIGN FIRST (committed and pushed before the build, c22509473): records/BOHEMIA_PERKS_ONE_THE_PERK_TREE_12_13_26.md (before pictures,
+why eleven rounds never fixed the look, Battle Brothers first: colour is what he has, grey the rest; the three looks rendered on his real
+crew screen by tools/bohemia_perks_one_mockups.js; the pick B and why; s12 what was built and measured).
+DONE: THE ICONS: 51 drawn by hand at 16 x 16 for the size they are read (slices/perk_icons_tape/, tools/bohemia_perks_one_icons.py: the
+  fill one letter a pixel, the black outline the tool's), each one real thing (a work boot, a riot shield, the casino's wet-floor sign, a
+  lit molotov, the cardboard cutout of him); shown at whole multiples only (the canvas IS the drawing at k device pixels a pixel).
+  THE WORDS: every perk a 'short' line in perk_translation.json (10 words or fewer, its number, the stats BOHEMIAN; draft:true).
+  THE RENDERER slices/bohemia_perk_tree.js (the three looks, the card, the fit): seven rows, row 4 two lines of six, each row on its own
+  strip of the tape's ghost (no box, nothing under the phone), his own perks in colour on a gold line, the rest black and white, can-take
+  in the tape's white key frame, a shut row a ghost with its gate where it fits; 30 px at the most (rule 543), the biggest that clears the
+  phone and the glass with no scroll, the crew screen's own steps (.ns-d2/.ns-d3, the UI SIZE zoom) still win and the drawings follow
+  (ResizeObserver). THE HAND (rule 626(d), 531(a)): one tap reads, a second tap on the lit one takes (a double tap picks), a held finger
+  reads and takes nothing, a resting mouse reads. THE CARD on the phone's crew page (slices/bohemia_phone.js crewPaint, P.roster's
+  'perk', P.rosterPress('take')) with TAKE IT; no phone, the screen's own line. The crew screen (slices/BOHEMIA_ROSTER_SCREEN.html)
+  draws the engine's own perkTree through it; UI TEN's county form, its paper CSS, gold edges, stamp dot and the old icons on the tree
+  DELETED; slices/bohemia_ui_materials.js U16_ROWS lost '.ptree' (its invert turned the tape upside down). The look switch:
+  BohemiaPerkTree.take('A'|'B'|'C') (localStorage bohemia.perks.look).
+GATE: THE PERK TREE READS (new, in the suite) 29/0 at a phone upright, on its side and a laptop (G9 the biggest UI SIZE; G4 no second
+  box over the tree), rebased on main b090bb124 and run again green. --data the data half (2 s); --plant P1 P2 P3 each red. PRE-PUSH:
+  THE PERKS FIT 10/0, ALL THE UI IS A TAPE 43/0, DEMO BUILD 25/0, PAGES PUBLISH 31/0 (842 of 900 MB), THE MAN WHO PUNCHES IT OUT 32/0,
+  THE SPOILS 28/0; the VOTE card passes VOTE SHOWS ONLY HIS LOOKS (its 3 reds name other lanes' cards, the same with my diff stashed).
+RE-AIMED (each with its reason in the gate): THE PERKS FIT (a picture is the drawn canvas; the card on the phone, the short line),
+  TWO SCREENS FOR A MAN T5 (rows counted by tier: row 4 is two lines), THE ROSTER AND THE POSTS LOOK (canvas pictures; a word's ground read
+  on its own ink's side), ALL THE UI IS A TAPE R6 (the tree's rows are the tape, not a plate).
+PIPE FIX (not my lane, said here): gates/bohemia_gates.py had three rows of three fields (AN EVENT'S FIGHT IS THE FIGHT IT PROMISED,
+  LOOT ALL STAYS PUT, A HIRE KEEPS HIS PLACE: EVENTS ONE and HUNT ONE 12/12), so _check_table said NO GATE CAN RUN; each got ', False'.
+MAIN'S OWN REDS (measured the same on a clean worktree of 6fbfc3485): THE COMPANY SCREEN BATTLE BROTHERS SIMPLE STATS 162/163 over
+  159 on main (160/162 with the new tree: it lowered it); TWO SCREENS FOR A MAN 3 (the inventory's stash off his iPhone glass, identical);
+  THE ROSTER AND THE POSTS LOOK (materials, 44-point cells, the stash head contrast, the posts); THE BAG IN HIS GAME (F1 the fight, L1, S1);
+  ONE MORE PERK POINT (a road card's 15 s wait); CLIMBING (line 59); THE PATCH LAYERS (the fight page and the alpha); EVERY ORIGIN STARTS
+  LIKE ITSELF W2 W4 W5 W5b W10b. Load: with five browsers at once EVERY BUTTON ON THE PHONE B6 and EVERY SCREEN POPS L3 L4 L5 (town
+  timings) went red; alone, on clean main AND on this branch, both green (EVERY BUTTON ON THE PHONE 0 failed, EVERY SCREEN POPS 19/0).
+ROUTED: COOK / FINISHER: the fight's perk card (BOHEMIA_FIGHT.html perkArt) and the punch (engine punchable icon) still show the old clay
+  renders; one icon a perk everywhere would read slices/perk_icons_tape/ (pixelated, whole multiples); WORDS: the 51 short lines are
+  attempts (draft:true); TEACH ONE: its line under the points kept (the renderer's o.teach, the same ghost strip); UI: no_scroll.js's
+  '.ptree' steps still work on the new tree (the class kept on #ptree for them).
+NEXT: none for this job. If he picks A or C on the card: BohemiaPerkTree.take(letter) as the default (one value: DEFAULT in the renderer).
+[bb Battle Brothers ships every perk twice, its painting and a black-and-white copy; a man's build is the colour squares in a grey field,
+and so is ours now]
+[analog horror: what he has not earned is tape the colour has drained out of; the day he earns it, it comes back in colour]
+
 PERKS TEN (perks-ten-01gkdyuu): 12/10 LATEST -- ONE JOB, VAMILY rule 601 (Paolo 12/9: 'I think everyone should get one more perk point.
 And then maybe at some point, the first character you start off with, maybe the main character, they can get one perk point through a
 main quest or something'). DONE. BUILD 12/10a - ONE MORE PERK POINT FOR EVERYONE, AND ONE FOR YOU, PLAYED IN HIS GAME (the demo, phone
