@@ -12,11 +12,11 @@ THE COUNT, first pass (126 rows):
 
 | | rows |
 |---|---|
-| PASS (fixed, I saw it; 9 of them 'by data', from the game's own files; 1 fixed by this lane) | 54 |
+| PASS (fixed, I saw it; 9 of them 'by data', from the game's own files; 1 fixed by this lane; 3 from a second pass) | 57 |
 | FAIL (still wrong: 1, handed; never built: 7) | 8 |
-| PARTLY (half fixed) | 9 |
+| PARTLY (half fixed) | 7 |
 | OPEN (a lane is building it right now) | 26 |
-| NOT REPLAYED (a sound, or a spot I could not reach; reason on the row) | 11 |
+| NOT REPLAYED (a sound, or a spot I could not reach; reason on the row) | 10 |
 | NOT A SCREEN (a talk or a go, nothing to play) | 16 |
 | SUPERSEDED (his later word replaced it) | 2 |
 
@@ -80,7 +80,7 @@ Grades: PASS, FAIL, PARTLY, OPEN (a running lane is on it; the shot is how it lo
 | 1004 | PASS | the dead lie with their armour on them, nothing floats | up_F_t21_dead2.jpg |
 | 1005 | PASS | the alpha opens on VOTE, cards in 1.0 s, no title, no game frame | up_V_alpha_open.jpg |
 | 1006 | PASS | VOTE: 70 waiting, 'Only how things look and sound' | up_V_alpha_open.jpg |
-| 1007 | PARTLY | the kennel sells a dog onto the shelf; I did not buy one this pass | up_T_Homeless_dogs.jpg |
+| 1007 | PASS (second pass) | a double tap on the camp kennel's Guard Dog bought it (43,956 -> 43,916) and put it straight on YOUR belt (the ACCESSORY slot; saved as worn). Note: nothing on the screen says which man got it, and the bag still reads 7/36, so 'where is my dog' can still happen; handed to STORE THREE (the double tap's answer) | up_S2_kennel_bought.jpg |
 | 1008 | NOT REPLAYED | nobody in the late save was hurt | - |
 | 1009 | OPEN STORE THREE | the smith: the crew's compare sits below a 36-slot bag, off the first screen | up_T_Mob_smith.jpg |
 | 1010 | FAIL | see F10 | - |
@@ -101,7 +101,7 @@ Grades: PASS, FAIL, PARTLY, OPEN (a running lane is on it; the shot is how it lo
 | 1025 | PASS | same | up_C_crew_open.jpg |
 | 1026 | OPEN STORE THREE | see 1009 | up_T_Mob_smith.jpg |
 | 1027 | OPEN STORE THREE | see 1009 | up_T_Mob_smith.jpg |
-| 1028 | PARTLY | see 1007 | up_T_Homeless_dogs.jpg |
+| 1028 | PASS (second pass) | see 1007 | up_S2_kennel_bought.jpg |
 | 1029 | FAIL | see F7 | up_T_Blues_arrive.jpg |
 | 1030 | OPEN PRICES ONE | - | - |
 | 1031 | PASS by data | Sword Mastery is in the tree's data; sword pictures in the tree's fourth row | up_C_crew_open.jpg |
@@ -150,7 +150,7 @@ Grades: PASS, FAIL, PARTLY, OPEN (a running lane is on it; the shot is how it lo
 | 1074 | NOT A SCREEN | - | - |
 | 1075 | NOT A SCREEN | - | - |
 | 1076 | NOT A SCREEN | - | - |
-| 1077 | NOT REPLAYED | I did not dismiss a man this pass | - |
+| 1077 | PASS (second pass) | DISMISS on a man's sheet: 'LET ABEL GO? 51 DAYS WITH YOU', PAY 51 BATTERIES, NOTHING, KEEP HIM (Battle Brothers' payout by time served) | up_S2_dismiss_ask.jpg |
 | 1078 | PARTLY | the kill tally is on the phone's man card ('NO KILLS YET'); the others not met | up_C_crew_open.jpg |
 | 1079 | NOT A SCREEN | - | - |
 | 1080 | NOT A SCREEN | - | - |

@@ -5,8 +5,8 @@ HIS WORDS (12/13): 'I need you to do a full sweep of all this AI slop that is an
 what's annoying, what's not working now, what's ugly, and you don't give a shit... you're not helping me fight against the slop.'
 
 THE SCORECARD: records/BOHEMIA_PATROL_ONE_THE_SCORECARD_12_13_26.md (committed ca4245611 before any fix). Every ask row 1000 to 1125
-and his 13 newest screenshots re-played. 126 rows: PASS 53 (9 by data), FAIL 9 (1 still wrong: the fight's face pop; 8 never built),
-PARTLY 9, OPEN 26 (on running lanes), NOT REPLAYED 11, NOT A SCREEN 16, SUPERSEDED 2. New slop met while playing: 12 (N1 to N12).
+and his 13 newest screenshots re-played. 126 rows, after the fixes and a second pass: PASS 57 (9 by data), FAIL 8 (1 still wrong and handed: the fight's face pop;
+7 never built), PARTLY 7, OPEN 26 (on running lanes), NOT REPLAYED 10, NOT A SCREEN 16, SUPERSEDED 2. New slop met while playing: 12 (N1 to N12).
 Pictures: records/target/patrol_one/ (up_ upright, side_ on its side; T town, C crew, F fight, M map, E event, N new game, V vote,
 FIX the fixes re-played, scav/ the scavenge game replayed by its own gate).
 
@@ -46,6 +46,7 @@ dog-silhouette boards on sticks, one man two faces on the board (N3), sheets sen
 (1057/1062) and twelve faces over a tight block (FIGHT SCREEN SEVENTEEN, WILD ONE). Never built, for the coordinator: 1010, 1013,
 1018, 1019, 1021, 1022, 1029 (the car-battery icon past 2,000).
 
-NEXT (a second patrol): the rows NOT REPLAYED (a hurt man's sheet 1008, the dismissal payout 1077, a dog bought and in a fight
-1007/1028/1050, the hover card 1086, the crisis 1064, planting his place 1109/1113), sideways for the fight and the map, and every
+SECOND PASS (same session): the dismissal payout (1077) PASS; a dog bought at the camp kennel (1007/1028) PASS, but the double tap
+puts it straight on YOUR belt with no word of whose belt and the bag still reads 7/36 (handed to STORE THREE: the double tap's answer).
+NEXT (a second patrol): the rows NOT REPLAYED (a hurt man's sheet 1008, the dog in a fight 1050, the hover card 1086, the crisis 1064, planting his place 1109/1113), sideways for the fight and the map, and every
 OPEN row again the moment its lane says shipped.
