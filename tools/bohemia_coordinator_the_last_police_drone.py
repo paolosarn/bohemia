@@ -48,12 +48,16 @@ CAM = {
     'tall': dict(loc=(1.4, -2.0, 19.0), look=(0.0, 19.0, 0.5), lens=32.0),
 }
 # your company (facing +Y) and theirs (facing -Y): (x, y, pose, flash key or None, model)
-OURS = [(-3.4, 11.4, 'aim', 6, 'leader'), (-0.8, 10.2, 'aim', 7, 'raider_again'), (1.9, 11.0, 'aim', None, 'marksman'),
-        (4.4, 9.8, 'carry', None, 'poacher_again'), (-5.5, 8.9, 'aim', 9, 'thug')]
-THEIRS = [(-4.3, 29.4, 'aim', 0, 'marauder'), (-1.7, 30.2, 'aim', 1, 'thug'), (1.1, 29.6, 'aim', None, 'raider_again'),
-          (3.7, 30.4, 'aim', 3, 'marauder'), (5.6, 32.4, 'carry', None, 'thug'), (-6.4, 32.0, 'carry', None, 'poacher_again'),
-          (0.3, 33.4, 'aim', None, 'marksman')]
-DEAD = [(-1.9, 15.6, 30, 'raider_again', 0.42), (3.3, 22.4, 200, 'thug', 0.34)]   # x, y, heading deg, model, warmth (cooling)
+# THE GAME'S PEOPLE AS THEY ARE NOW (Paolo 12/13 of THE BOOK's first crowd: 'Wtf is this guy man some old ass asset man', screen law 15):
+# PORTRAIT's tool builds every body from CHARACTER's looks (tools/bohemia_portrait_the_head_from_the_model.py --crew-body you,
+# --faction-body <gang>), COMBAT's clips pose them. Your company: you and four of the city's own; theirs: the Mob, the cartel, the reds
+# your company (facing +Y) and theirs (facing -Y): (x, y, pose, flash key or None, model)
+OURS = [(-3.4, 11.4, 'aim', 6, 'crew_you'), (-0.8, 10.2, 'aim', 7, 'volunteers'), (1.9, 11.0, 'aim', None, 'remnants'),
+        (4.4, 9.8, 'carry', None, 'trades'), (-5.5, 8.9, 'aim', 9, 'homeless')]
+THEIRS = [(-4.3, 29.4, 'aim', 0, 'mob'), (-1.7, 30.2, 'aim', 1, 'cartel'), (1.1, 29.6, 'aim', None, 'reds'),
+          (3.7, 30.4, 'aim', 3, 'mob'), (5.6, 32.4, 'carry', None, 'cartel'), (-6.4, 32.0, 'carry', None, 'network'),
+          (0.3, 33.4, 'aim', None, 'reds')]
+DEAD = [(-1.9, 15.6, 30, 'blues', 0.42), (3.3, 22.4, 200, 'mob', 0.34)]   # x, y, heading deg, model, warmth (cooling)
 
 # the warmth of every material by its name (the game's own material names), at night in the desert: asphalt and roofs still give
 # back the day, metal and glass have gone cold, glass shows the cold sky
