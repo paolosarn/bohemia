@@ -88,15 +88,17 @@ function n3(ql, carcass) {
   const bad = [], d = JSON.parse(ql), c = JSON.parse(carcass);
   let beat = null; (function walk(o) { if (beat || !o || typeof o !== 'object') return; if (o.first_sale && o.first_sale.who === 'wendell') { beat = o.first_sale; return; } for (const k in o) walk(o[k]); })(d);
   if (!beat) return ['no first_sale beat for Wendell'];
-  if (!/tap the bundle they leave on the map/.test(beat.step || '')) bad.push('the step does not say how: ' + beat.step);
-  if (!/tap the bundle they leave on the map/.test(beat.waits || '')) bad.push('Wendell\'s wait does not say how: ' + beat.waits);
+  /* the HOW, in any words (SWEEP FOUR may rewrite them): the step and the wait each name the tap and the map */
+  const says = t => /\btap\b/i.test(t || '') && /\bmap\b/i.test(t || '');
+  if (!says(beat.step)) bad.push('the step does not say how (a tap, on the map): ' + beat.step);
+  if (!says(beat.waits)) bad.push('Wendell\'s wait does not say how (a tap, on the map): ' + beat.waits);
   const kg = c.people && (c.people.kg_a_man && c.people.kg_a_man.value != null ? c.people.kg_a_man.value : c.people.kg_a_man);
   if (!(+kg > 0)) bad.push('the people leave no bundle (carcass.json people.kg_a_man ' + kg + ')');
   return bad;
 }
 { const QL = fs.readFileSync(path.join(ROOT, 'records/target/BOHEMIA_QUEST_LINES.json'), 'utf8'), CC = fs.readFileSync(path.join(ROOT, 'records/target/bb/carcass.json'), 'utf8'), bad = n3(QL, CC);
-  ok('N3 the Sausage Maker says how: the step and Wendell\'s wait both say to tap the bundle the fight leaves on the map, and the fight still leaves it', bad.length === 0, bad.join('; ') || 'clean');
-  caught('N3, the step back to \'bag the meat\'', n3(QL.replace('tap the bundle they leave on the map to bag the meat', 'bag the meat'), CC).length === 0); }
+  ok('N3 the Sausage Maker says how: the step and Wendell\'s wait both say to tap what the fight leaves on the map, and the fight still leaves it', bad.length === 0, bad.join('; ') || 'clean');
+  caught('N3, the step back to \'bag the meat\'', n3(JSON.stringify((function (d) { (function walk(o) { if (!o || typeof o !== 'object') return; if (o.first_sale && o.first_sale.who === 'wendell') o.first_sale.step = 'Win a fight against people, bag the meat, and sell it to Wendell inside a day.'; for (const k in o) walk(o[k]); })(d); return d; })(JSON.parse(QL))), CC).length === 0); }
 
 /* ---------------------------------------------------------------- the demo legs */
 (async () => {

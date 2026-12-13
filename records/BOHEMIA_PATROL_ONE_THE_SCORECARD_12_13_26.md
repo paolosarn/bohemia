@@ -236,6 +236,10 @@ BUILD 12/13m - THE TIP STAYS ON THE MAP, NO TWO RAULS. Each re-played on the dem
 
 Row 1000 moves from FAIL to PASS on the words; the bundle itself was already in the game.
 
+FOR SWEEP FOUR (its record, 12/13, took F6 and N11 from this page's first pass, when they were handed with no lane): both are
+already fixed and live in BUILD 12/13m (a825a2359). The gate PATROL ONE N3 asks only that the step and Wendell's wait name the tap
+and the map, in any words, so a better line from SWEEP FOUR passes it.
+
 Pre-push gates on this build: DEMO BUILD 25/0, PAGES PUBLISH 31/0, NO TWO MEN SHARE A NAME 9/0, THE CREW SCREEN SHOWS FACES 40/0,
 ONE WAY TO PICK YOUR MEN 19/1 (the one red reads commit 4f105f022 from git, which this shallow clone does not hold: the planted
 old pick, not the game; the same red on any shallow clone).

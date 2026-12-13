@@ -29,6 +29,8 @@ FIXED AND RE-PLAYED (BUILD 12/13m - THE TIP STAYS ON THE MAP, NO TWO RAULS):
   one tap bags it; nothing said so. The Sausage Maker's step and Wendell's wait now say 'tap the bundle they leave on the map'
   (records/target/BOHEMIA_QUEST_LINES.json first_sale). Seen on the phone's MAIN line in Mob.
 - N11 'Anarchists pays us to stay away' -> 'Money from {other} keeps us away' (records/target/bb/leaders.json).
+- SWEEP FOUR's record (12/13) took F6 (the Sausage Maker's how) and N11 from the first scorecard: both already fixed and live in
+  12/13m; gate N3 asks only that the step and the wait name the tap and the map, so SWEEP FOUR may reword freely.
 - Gate PATROL ONE (gates/patrol_one_gate.js, registered): 11/0. Code legs, label() over hard companies, the wiring, Wendell's words,
   the demo from his late save (CREW's tiles all their own; the tip off the glass within 500 ms of CREW reaching the glass, and within
   700 ms of a town); four planted fails caught.
