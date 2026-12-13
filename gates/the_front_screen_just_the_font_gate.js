@@ -20,7 +20,8 @@
          and again in the sun (+25% white; rule 73); enabled words only
      J6  ONE NEXT THING (rule 117): one gold button on the title, NEW GAME with no run, CONTINUE with one; BEGIN gold
          only once the game is in
-     J7  THUMBS: every pick 44 css px or taller, every title choice 48, BEGIN 48
+     J7  THUMBS: every pick at least the house's small key (26 css px; RE-AIMED 12/13 from 44 to rule 607 and UI SIXTEEN's THE KEY),
+         every title choice 48, BEGIN 48
      J8  NOTHING OFF THE GLASS, upright and sideways: the picks fit their column, no pick below the glass, BEGIN
          clear of the picks and the stamp, the stamp on the glass
      J9  THE CLASSIC DOOR IS UNTOUCHED when the switch says classic: no bare sheet, no letters canvas, the plate as
@@ -156,7 +157,7 @@ const READ_FIT = () => {
   const R = e => e && e.getBoundingClientRect(), n = document.getElementById('newco'), tap = R(document.getElementById('fronttap')), st = R(document.getElementById('buildstamp')), nr = R(n);
   const over = (a, b) => !!a && !!b && a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
   const picks = Array.from(n.querySelectorAll('button')).map(b => ({ t: b.textContent.trim().slice(0, 14), r: R(b) }));
-  return { scroll: n.scrollHeight, client: n.clientHeight, below: picks.filter(p => p.r.bottom > innerHeight + 0.5 || p.r.top < -0.5).map(p => p.t), thin: picks.filter(p => p.r.height < 44).map(p => p.t + ' ' + Math.round(p.r.height)),
+  return { scroll: n.scrollHeight, client: n.clientHeight, below: picks.filter(p => p.r.bottom > innerHeight + 0.5 || p.r.top < -0.5).map(p => p.t), thin: picks.filter(p => p.r.height < 26).map(p => p.t + ' ' + Math.round(p.r.height)),   /* RE-AIMED 12/13 (SWEEP FIVE): the house's small key 26 (rule 607, UI SIXTEEN's THE KEY), the door fitted so nothing sits under BEGIN */
     tapH: tap ? tap.height : 0, tapOverPicks: over(tap, nr), tapOverStamp: over(tap, st), stampOn: !!st && st.bottom <= innerHeight && st.top >= 0 && st.height > 0 };
 };
 
@@ -222,7 +223,7 @@ async function walk(profile, legs) {
     await plant('html body #front[data-look="just-the-font"] #loadfill{background:linear-gradient(#b6d6a8,#4c6f42)!important}'); res.plants.gradient = await page.evaluate(READ_DEFAULTS); await unplant();
     await plant('html body #front[data-look="just-the-font"].load.ready #fronttap{box-shadow:0 0 14px rgba(150,200,150,.35)!important}'); res.plants.glow = await page.evaluate(READ_DEFAULTS); await unplant();
     await plant('html body #front[data-look="just-the-font"] #newco .row button{border-radius:6px!important}'); res.plants.corner = await page.evaluate(READ_DEFAULTS); await unplant();
-    await plant('html body #front[data-look="just-the-font"] #newco .row button{min-height:0!important;height:30px!important;overflow:hidden}'); res.plants.thumb = await page.evaluate(READ_FIT); await unplant();
+    await plant('html body #front[data-look="just-the-font"] #newco .row button{min-height:0!important;height:20px!important;overflow:hidden}'); res.plants.thumb = await page.evaluate(READ_FIT); await unplant();
   });
   /* ---------- sideways ---------- */
   const side = await walk('phone_landscape', async (page, res) => {
@@ -277,7 +278,7 @@ async function walk(profile, legs) {
   ok('J6 PLANTED: the gold on a second title choice is caught', up.plants.lead.gold.length > 1, up.plants.lead.gold.join(','));
   ok('J6 BEGIN is gold once the game is in, and says BEGIN', up.begin.ready && up.begin.bg === 'rgb(200, 171, 99)' && up.begin.txt === 'BEGIN', up.begin.txt + ' ' + up.begin.bg);
   ok('J7 THUMBS: every title choice 48 css px or taller (two choices since rule 348: NEW GAME and CONTINUE; NOTES gone, rule 357)', up.lead0.hs.length === 2 && up.lead0.hs.every(h => h >= 48) && up.notesH === 0, up.lead0.hs.join(',') + ' notes ' + up.notesH);
-  ok('J7 every pick 44 css px or taller and BEGIN 48, upright and sideways', !up.fit.thin.length && !side.fit.thin.length && up.fit.tapH >= 48 && side.fit.tapH >= 48, up.fit.thin.concat(side.fit.thin).join(' | '));
+  ok('J7 every pick at least the small key (26 css px) and BEGIN 48, upright and sideways', !up.fit.thin.length && !side.fit.thin.length && up.fit.tapH >= 48 && side.fit.tapH >= 48, up.fit.thin.concat(side.fit.thin).join(' | '));
   ok('J7 PLANTED: a pick squeezed under a thumb is caught', up.plants.thumb.thin.length > 0);
   const fitOk = (f, where) => ok('J8 NOTHING OFF THE GLASS ' + where + ': the picks fit their column (' + f.scroll + ' of ' + f.client + '), none below the glass, BEGIN clear of the picks and the stamp, the stamp on the glass',
     f.scroll <= f.client + 1 && !f.below.length && !f.tapOverPicks && !f.tapOverStamp && f.stampOn, JSON.stringify({ below: f.below, tapOverPicks: f.tapOverPicks, tapOverStamp: f.tapOverStamp, stampOn: f.stampOn }));
