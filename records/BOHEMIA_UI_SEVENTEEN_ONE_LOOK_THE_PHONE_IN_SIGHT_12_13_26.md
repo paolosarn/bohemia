@@ -1,5 +1,5 @@
 # UI SEVENTEEN: ONE LOOK, THE PHONE IN SIGHT (VAMILY rules 607, 597(f), 565, 238, 609, 615; screen laws 2, 3, 8, 16; SWEEP ONE #10 and #11; HUNT ONE #12)
-# BUILD 12/13l - ONE LOOK, THE PHONE IN SIGHT. TAB: RUN (the settings from the phone's SETTINGS app; any camp; the phone's pages; the title).
+# BUILD 12/13l - ONE LOOK, THE PHONE IN SIGHT (20f84722d on main; VOTE card ui-seventeen-one-look-12-13). TAB: RUN (the settings from the phone's SETTINGS app; any camp; the phone's pages; the title).
 
 ## 0. HIS WORDS
 Paolo 12/12 (the full suite): 'organize things, clean things up, make the aesthetic of many things very similar. You haven't done the full VHS
@@ -130,7 +130,7 @@ touched; 13 no placeholder added; 15 no old asset; 16 the phone in its one place
 ## 9. THE PRE-PUSH PASS, AS IT LANDED (rule 13(a); each red compared with clean main 03e643f12 in a worktree, the same gate or tool)
 - GREEN: ONE LOOK, THE PHONE IN SIGHT 34/0; SETTINGS 19/0; THE CRISIS COMES 36/0; ALL THE UI IS A TAPE 43/0; THE SETTINGS CARD OPENS IN
   ONE PAINT 31/0; THE LOADING MENU IS FROZEN 10/0; DEMO BUILD 25/0; PAGES PUBLISH 31/0.
-- VOTE TAB: its door's reach re-aimed to the press (the leg was red on main: a 32 drawn key held to 44); three reds are other lanes' cards in
+- VOTE TAB 63/3: its door's reach re-aimed to the press (green; it was red on main: a 32 drawn key held to 44); the three reds are other lanes' cards in
   the registry (world29 cards without a kind, transitions-one-the-pop-12-12 and perks-one-the-tree-12-13 over two sentences, the first
   without a stage), not this build's.
 - THE SWEEP R3: the kennel's cut, off and over (section 8), the same on clean main with the same sweep; main's own pass of the gate read
