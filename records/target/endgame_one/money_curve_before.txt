@@ -1,0 +1,13 @@
+THE MONEY CURVE (the live board, a careful company)
+day  men  str  followers  xpay  night  jobs   paid min/median/p75/max     band worth (median)
+  5    4   43        177  1.15     12    13   19/74/110/430              null
+ 12    6   75        488  1.43     22    14   58/92/139/534              null
+ 20    9  129        903  1.79     32    14   30/121/150/362             null
+ 30   11  179       1469  2.29     46    20   38/216/371/1137            null
+ 40   11  201       2082  2.82     46    22   47/546/804/1874            null
+ 52   12  243       2832  3.48     58    19   52/585/1175/1832           null
+ 70   12  291       4065   4.5     64    18   74/540/1910/2500           null
+100   13  363       6254   4.5     81    20   74/1472/2207/2500          null
+cash on hand: {"12":1046,"30":4776,"52":17751,"70":33912,"100":71486}
+all 100 days by source: {"jobs":59437,"bosses":10340,"spoils":6736,"night":5177}
+a day around day 52: {"jobs":654,"bosses":61,"spoils":76,"night":57} bosses beaten by 100: 11
