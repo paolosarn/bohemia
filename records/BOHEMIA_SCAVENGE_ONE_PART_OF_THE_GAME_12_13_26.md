@@ -103,3 +103,8 @@ song changed between two reads: the leg alone again 39/0); EVERY BUTTON ON THE P
 (its A4, A5, A7 word checks were red on main too, now read the town's words as they are; the alpha's saved-game leg S red on main the
 same, untouched); THE FOURTEEN EYES FOUND F608 3/0 (lit by its torch now); DEMO BUILD 25/0; PAGES PUBLISH 31/0; TOWN THREE 23/1 (its E4
 'the build stamp names it' goes red with any next ship, by design).
+FINAL PASS on the pushed base (f028d1932, BUILD 12/13k, after SWEEP ONE's 12/13g and 12/13j moved strip words and the camp's map onto
+the phone): THE SCAVENGE GAME IS PART OF THE GAME 12/0; SCAVENGE IS THE RHYTHM 42/0 in full (its song leg now reads both songs in one
+instant); EVERY BUTTON ON THE PHONE 22/0; ONE GAME, NO FLOATING STRIP 19/0; THE PHONE 182/0 on its phone walks (its fight legs held
+once a walk in two full runs by the map's own hand-over, a timing hold; green on the same code the next run); DEMO BUILD 25/0;
+PAGES PUBLISH 31/0. VOTE card scavenge-one-part-of-the-game-12-13.

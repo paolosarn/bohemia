@@ -26774,7 +26774,8 @@
       "files": "slices/bohemia_perk_tree.js",
       "switch": "BohemiaPerkTree.take('A'|'B'|'C')"
      }
-    }
+    },
+{"id": "scavenge-one-part-of-the-game-12-13", "kind": "screen", "lane": "scavenge", "sha": "f028d1932", "made": "12/13", "draft": true, "title": "SCAVENGE RUNS ON YOUR PHONE, AND WHAT YOU DIG UP SHOWS AS THE THING", "said": "it doesn't have the phone in the correct place. It looks like it's a different part of the game... you don't even put the icons of the things that we're scavenging. You just say it out loud.", "why": "The scavenge game now runs on your phone in its usual corner (the things to search, the beat, the bag and LEAVE), on a board with no grid, your crew standing together, each spot a real door, car or junk heap in torchlight. Every find pops out as its own picture, lands in the phone's bag, and at the end the haul lies laid out until you TAKE IT ALL; you see it in the RUN tab, at a camp's junk, Search the lot.", "show": {"how": "image", "src": "../records/target/SCAVENGE_ONE_PART_OF_THE_GAME_12_13.webp"}, "before_after": {"before": "its own SCAVENGE / HOUSE / GROUND / CAR / LEAVE box where the phone goes, a dark bar with four dots and TAP A LIT SPOT, a tile grid on the ground, dashed circles, the crew in a column, finds said as words (MEDS)", "after": "THE phone in its corner on a SCAVENGE page (a picture of each thing and how many, the beat, THE BAG, LEAVE), no grid, the crew in a knot, torchlight on a door, a car, a junk heap, each find its own picture flying into the bag, THE HAUL laid on the ground and in the phone, TAKE IT ALL", "scale": "the demo on a phone held upright, a camp's junk ground, real taps on the beat"}, "stage": "stand_in", "record": "records/BOHEMIA_SCAVENGE_ONE_PART_OF_THE_GAME_12_13_26.md", "build": "BUILD 12/13k - SCAVENGE IS ON THE PHONE"}
  ],
  "verdicts": [
   {

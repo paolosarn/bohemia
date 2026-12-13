@@ -1,3 +1,13 @@
+SCAVENGE ONE (scavenge-one-01gkdyusd): 12/13 LATEST -- block handoffs/SCAVENGE.md. VAMILY rule 634(e) and the finds half of
+634(c), screen law 16 (Paolo 12/13: 'it doesn't have the phone in the correct place. It looks like it's a different part of the game. When
+the phone's on the screen, I don't know why we don't incorporate it more'; 'you don't even put the icons of the things that we're
+scavenging'). BUILD 12/13k - SCAVENGE IS ON THE PHONE (f028d1932), BUILT, SEEN IN PICTURES, NOT YET IN HIS HANDS: the scavenge game keeps no panel of
+its own; THE phone stays in its corner on a SCAVENGE page (a picture of each thing on the block and how many, a tap sends a man; the beat;
+THE BAG; LEAVE; a pad while a spot plays); no grid, the board covers the glass, the crew stand in a knot, each spot a real door, car or junk
+heap in torchlight; every find pops out as its own supply picture into the phone's bag; THE HAUL lies on the ground and in the phone until
+TAKE IT ALL sends each up into its count in the top bar. Gate THE SCAVENGE GAME IS PART OF THE GAME. Record
+records/BOHEMIA_SCAVENGE_ONE_PART_OF_THE_GAME_12_13_26.md; pictures records/target/scavenge_one/. TAB: RUN (a camp's junk, Search the lot).
+
 SWEEP ONE (sweep-one-01gkdyuwe): 12/13 LATEST -- block handoffs/SWEEP.md. Ask row 1118 (Paolo 12/13: 'so many things that need
 to be connected a lot better so it stops annoying me... Do a full sweep please'). BUILD 12/13g - THE WORDS GO IN THE PHONE and BUILD 12/13j -
 THE CAMP'S MAP ON THE PHONE, BUILT, SEEN IN PICTURES, NOT YET IN HIS HANDS: the map's and the towns' floating lines are posts on the phone's
