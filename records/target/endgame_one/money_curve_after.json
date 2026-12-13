@@ -1,0 +1,277 @@
+{
+ "careful": {
+  "start_purse": 150,
+  "roster": [
+   [
+    1,
+    3
+   ],
+   [
+    8,
+    5
+   ],
+   [
+    12,
+    6
+   ],
+   [
+    20,
+    9
+   ],
+   [
+    30,
+    11
+   ],
+   [
+    52,
+    12
+   ],
+   [
+    100,
+    13
+   ]
+  ],
+  "level_every_days": 9,
+  "followers": [
+   [
+    1,
+    0
+   ],
+   [
+    12,
+    488
+   ],
+   [
+    25,
+    1162
+   ],
+   [
+    50,
+    2695
+   ],
+   [
+    75,
+    4408
+   ],
+   [
+    100,
+    6254
+   ]
+  ],
+  "days_a_job": 1.9,
+  "pick_pct": 0.75,
+  "fights_a_job": 1.6,
+  "boss_from_day": 20,
+  "boss_every_days": 8,
+  "loot_per_enemy": 9,
+  "enemies_a_fight": [
+   [
+    1,
+    3
+   ],
+   [
+    12,
+    5
+   ],
+   [
+    30,
+    8
+   ],
+   [
+    52,
+    10
+   ],
+   [
+    100,
+    12
+   ]
+  ]
+ },
+ "table": [
+  {
+   "day": 5,
+   "men": 4,
+   "strength": 43,
+   "followers": 177,
+   "payMult": 1.09,
+   "night": 12,
+   "jobs": 13,
+   "paid_min": 20,
+   "paid_med": 134,
+   "paid_p75": 170,
+   "paid_max": 378,
+   "worth_med": 640
+  },
+  {
+   "day": 12,
+   "men": 6,
+   "strength": 75,
+   "followers": 488,
+   "payMult": 1.24,
+   "night": 22,
+   "jobs": 14,
+   "paid_min": 37,
+   "paid_med": 95,
+   "paid_p75": 113,
+   "paid_max": 378,
+   "worth_med": 550
+  },
+  {
+   "day": 20,
+   "men": 9,
+   "strength": 129,
+   "followers": 903,
+   "payMult": 1.48,
+   "night": 32,
+   "jobs": 14,
+   "paid_min": 22,
+   "paid_med": 122,
+   "paid_p75": 147,
+   "paid_max": 180,
+   "worth_med": 1150
+  },
+  {
+   "day": 30,
+   "men": 11,
+   "strength": 179,
+   "followers": 1469,
+   "payMult": 1.78,
+   "night": 46,
+   "jobs": 20,
+   "paid_min": 27,
+   "paid_med": 117,
+   "paid_p75": 128,
+   "paid_max": 526,
+   "worth_med": 1250
+  },
+  {
+   "day": 40,
+   "men": 11,
+   "strength": 201,
+   "followers": 2082,
+   "payMult": 2.04,
+   "night": 46,
+   "jobs": 22,
+   "paid_min": 31,
+   "paid_med": 181,
+   "paid_p75": 395,
+   "paid_max": 588,
+   "worth_med": 1525
+  },
+  {
+   "day": 52,
+   "men": 12,
+   "strength": 243,
+   "followers": 2832,
+   "payMult": 2.3,
+   "night": 58,
+   "jobs": 19,
+   "paid_min": 35,
+   "paid_med": 224,
+   "paid_p75": 286,
+   "paid_max": 442,
+   "worth_med": 2355
+  },
+  {
+   "day": 70,
+   "men": 12,
+   "strength": 291,
+   "followers": 4065,
+   "payMult": 2.65,
+   "night": 64,
+   "jobs": 18,
+   "paid_min": 48,
+   "paid_med": 314,
+   "paid_p75": 755,
+   "paid_max": 1000,
+   "worth_med": 2675
+  },
+  {
+   "day": 100,
+   "men": 13,
+   "strength": 363,
+   "followers": 6254,
+   "payMult": 2.7,
+   "night": 81,
+   "jobs": 20,
+   "paid_min": 41,
+   "paid_med": 244,
+   "paid_p75": 377,
+   "paid_max": 770,
+   "worth_med": 3320
+  }
+ ],
+ "sum": {
+  "cash": {
+   "12": 1209,
+   "30": 2918,
+   "52": 7680,
+   "70": 13238,
+   "100": 24168
+  },
+  "sources": {
+   "jobs": 19599,
+   "bosses": 2860,
+   "spoils": 6736,
+   "night": 5177
+  },
+  "a_day_around_52": {
+   "jobs": 193,
+   "bosses": 15,
+   "spoils": 76,
+   "night": 57
+  },
+  "bosses_beaten": 11,
+  "job_pay": [
+   {
+    "day": 5,
+    "p75": 170
+   },
+   {
+    "day": 12,
+    "p75": 113
+   },
+   {
+    "day": 20,
+    "p75": 147
+   },
+   {
+    "day": 30,
+    "p75": 128
+   },
+   {
+    "day": 40,
+    "p75": 395
+   },
+   {
+    "day": 52,
+    "p75": 286
+   },
+   {
+    "day": 70,
+    "p75": 755
+   },
+   {
+    "day": 100,
+    "p75": 377
+   }
+  ],
+  "hauls": [
+   110,
+   140,
+   170,
+   200,
+   230,
+   260,
+   290,
+   320,
+   350,
+   380,
+   410,
+   440,
+   470
+  ]
+ },
+ "errs": [],
+ "error": null
+}

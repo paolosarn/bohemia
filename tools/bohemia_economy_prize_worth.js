@@ -42,14 +42,18 @@ function lairs() {
   const P = J(F.prize).lair.value, PAY = J(F.pay), R = J(F.renown), RS = J(F.party).roster_strength.value, B = J(F.boss).bosses;
   JP.set(PAY);
   const S = P.company.kit_strength || P.company.men * (RS.per_man + RS.per_level * (P.company.level - 1)), men = PAYT.dealt(P.skulls, S), top = R.pay_mult.value.to;
+  /* ENDGAME ONE 12/13 (ask row 1128): the hard job is paid for the company it is offered to (job_pay.json danger.by_company: past its
+     line a stronger company's bigger band is paid what the line's band is, Battle Brothers' 'renown, not the roster'), so the yard a hoard
+     beats is that job as the late company is paid it */
+  const BC = ((PAY.danger || {}).value || {}).by_company || null, cm = (BC && +BC.from_strength > 0 && S > +BC.from_strength && +BC.exp > 0) ? Math.pow(+BC.from_strength / S, +BC.exp) : 1;
   const jobs = Object.keys(PAY.pays).filter(id => PAY.pays[id].violent && PAY.pays[id].skulls === P.skulls).map(id => {
-    const z = JP.sized(PAY.pays[id].pay, id, men, P.skulls); return { id, base: PAY.pays[id].pay, sized: z.pay, paid: Math.round(z.pay * top) }; }).sort((x, y) => x.paid - y.paid);
+    const z = JP.sized(PAY.pays[id].pay, id, men, P.skulls); return { id, base: PAY.pays[id].pay, sized: z.pay, paid: Math.round(z.pay * top * cm) }; }).sort((x, y) => x.paid - y.paid);
   const mid = jobs.length % 2 ? jobs[(jobs.length - 1) / 2].paid : Math.round((jobs[jobs.length / 2 - 1].paid + jobs[jobs.length / 2].paid) / 2);
   const yard = P.yard === 'median' ? mid : jobs[jobs.length - 1].paid;
   let k = 0;
   const rows = B.map((b, i) => ({ b, i })).filter(x => x.b.lair).map(x => ({ i: x.i, name: x.b.n, now: x.b.lair.haul | 0, want: up10(yard + P.step * k++),
     champion: (x.b.lair.guards || []).filter(g => /champion/.test(g.kind)).map(g => g.kind)[0] || null }));
-  return { strength: S, men, top, jobs, yard, dearest: jobs[jobs.length - 1], rows };
+  return { strength: S, men, top, cm: Math.round(cm * 1000) / 1000, jobs, yard, dearest: jobs[jobs.length - 1], rows };
 }
 
 function weaponsText(rows) {

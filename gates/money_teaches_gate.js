@@ -9,7 +9,7 @@
      M3 the crew screen says each hired man's night the same
      M4 nightfall takes it: the bill is food plus pay
      M5 THE PAY CLIMBS WITH THE COMPANY'S NAME: the board's pay and the map's pay are the same number, x1 with no clout and
-        x(1 + 3.5 x clout / 4,000) with it (TUNING's x1 to x4.5)
+        Battle Brothers' curve with it (renown.json pay_mult: x1.35 at 720 to x2.7 at 4,256; ENDGAME ONE 12/13, was TUNING's x1 to x4.5)
      M6 the retinue's cook and paymaster take 15 percent off the food and the pay
      M7 nothing threw
    node gates/money_teaches_gate.js */
@@ -80,8 +80,12 @@ const done = () => { console.log('=== MONEY TEACHES GATE: ' + pass + ' passed, '
     const m4 = await fr.evaluate(() => { const b0 = loopBats(), due = billPerNight(); const r = crewBillNight(); return { due, paid: r.paid, food: r.food, wages: r.wages, fell: b0 - loopBats() }; });
     ok('M4 nightfall takes it: food plus pay, out of the batteries', m4.wages === m2.wages && m4.paid === m4.due && m4.fell === m4.due, JSON.stringify(m4));
     /* ---- M5 the pay climbs with clout ---- */
-    const m5 = await fr.evaluate(() => { const base = 30, a = loopJobPay(base); BohemiaRenown.add(2000, 'the gate', 'gate:money'); const b = loopJobPay(base), mult = BohemiaRenown.payMult();
-      const S = LOOP.start || {}; return { a, b, mult, want: Math.max(1, Math.round(((base) + (S.pay | 0)) * (S.mult || 1) * 2.75)) }; });
+    /* RE-AIMED 12/13 (ENDGAME ONE, ask row 1128): CLOUT is Battle Brothers' own curve now (renown.json pay_mult.value.curve, the Game
+       Guide's '(Renown x 0.3%) ^ 0.39, never under 1.35 nor over 2.7'), x2.01 at 2,000 where the straight line gave x2.75 */
+    const CV = JSON.parse(require('fs').readFileSync(path.join(ROOT, 'records/target/bb/renown.json'), 'utf8')).pay_mult.value, CC = CV.curve;
+    const at2000 = CC ? Math.round(Math.min(CC.hi, Math.max(CC.lo, Math.pow(2000 * CC.k, CC.exp))) * 100) / 100 : Math.round((CV.from + (CV.to - CV.from) * Math.min(1, 2000 / CV.at)) * 100) / 100;
+    const m5 = await fr.evaluate((at2000) => { const base = 30, a = loopJobPay(base); BohemiaRenown.add(2000, 'the gate', 'gate:money'); const b = loopJobPay(base), mult = BohemiaRenown.payMult();
+      const S = LOOP.start || {}; return { a, b, mult, want: Math.max(1, Math.round(((base) + (S.pay | 0)) * (S.mult || 1) * at2000)) }; }, at2000);
     await fr.evaluate(() => { const bs = ctBases(), n = Object.keys(bs).find(k => /church/i.test(k)) || Object.keys(bs)[0]; loopOpenTown({ name: n, x: bs[n].x, y: bs[n].y, tier: mapTierOf(n) }); });
     await p.waitForTimeout(1500);
     for (let i = 0; i < 6; i++) { if (await sf.evaluate(() => BohemiaSettlement.state.open === 'board')) break; const w = await sf.evaluate(() => BohemiaSettlement.where('board')); if (w) await p.touchscreen.tap(box.x + w.x, box.y + w.y + (i % 2 ? 30 : 0)); await p.waitForTimeout(700); }
@@ -90,7 +94,7 @@ const done = () => { console.log('=== MONEY TEACHES GATE: ' + pass + ' passed, '
       const em = b && b.querySelector('em'), n = em ? /(\d+)/.exec(em.textContent) : null; return { id, base: o && o.pay, shown: n ? +n[1] : null }; });
     const paid = board && board.base ? await fr.evaluate((base) => loopJobPay(base), board.base | 0) : null;
     ok('M5 THE PAY CLIMBS WITH THE COMPANY\'S NAME: x' + m5.mult + ' at 2,000 clout, and the board shows what the map pays',
-      m5.mult === 2.75 && m5.b === m5.want && m5.b > m5.a && !!board && paid != null && paid === board.shown,
+      m5.mult === at2000 && m5.b === m5.want && m5.b > m5.a && !!board && paid != null && paid === board.shown,
       'a 30 job pays ' + m5.a + ' with no clout, ' + m5.b + ' at 2,000; the board shows ' + (board && board.shown) + (paid != null ? ', the map pays ' + paid : ''));
     await sf.evaluate(() => { const c = document.getElementById('close'); if (c) c.click(); }); await p.waitForTimeout(300);
     const lv2 = await sf.$('#leave'); if (lv2) { const r = await lv2.boundingBox(); if (r) await p.touchscreen.tap(r.x + r.width / 2, r.y + r.height / 2); await p.waitForTimeout(600); }

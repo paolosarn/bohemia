@@ -83,9 +83,12 @@ const FITS = () => { const sh = document.getElementById('sheet'); return { sw: s
       return { n, hit, men: men.map(r => ({ bg: r.backgroundId, lv: r.level, stats: r.stats, tal: r.talents, price: null, base: r.baseCrowns })) }; });
   }
   const pct = t => Math.round(1000 * odds[t].hit / odds[t].n) / 10;
+  /* RE-AIMED 12/13 (ENDGAME ONE __THE_HUNT_FOR_KILLERS__, ask row 1128): a fortress's slot at the table's chance x rare_recruits.json
+     hunt.by_tier.fortress (Battle Brothers' citadels and forts, bb_all/0370); the gate's storage holds no name, so the name's x1 */
+  const FT = (RARE.hunt && RARE.hunt.by_tier && +RARE.hunt.by_tier.fortress) || 1;
   const VILLAGE = ['beast_slayer', 'retired_soldier', 'witchhunter', 'melee_nomad', 'barbarian'];
-  ok('*** R2 RARE ***: about ' + Math.round(CH * 100) + ' slots in 100 at a town and at a fortress (' + pct('town') + ' and ' + pct('fortress') + ' over 400 weeks of six slots); a camp only the village kinds (' + odds.camp.hit + ')',
-    Math.abs(pct('town') - CH * 100) <= 2 && Math.abs(pct('fortress') - CH * 100) <= 2 && odds.camp.men.every(m => VILLAGE.indexOf(m.bg) >= 0));
+  ok('*** R2 RARE ***: about ' + Math.round(CH * 100) + ' slots in 100 at a town and ' + Math.round(CH * 100 * FT * 10) / 10 + ' at a fortress (' + pct('town') + ' and ' + pct('fortress') + ' over 400 weeks of six slots); a camp only the village kinds (' + odds.camp.hit + ')',
+    Math.abs(pct('town') - CH * 100) <= 2 && Math.abs(pct('fortress') - CH * 100 * FT) <= 2 && odds.camp.men.every(m => VILLAGE.indexOf(m.bg) >= 0));
   const all = odds.town.men.concat(odds.fortress.men), kinds = [...new Set(all.map(m => m.bg))];
   const offTop = all.filter(m => { const row = BGS.find(r => r.id === m.bg), spec = RARE.men.find(x => x.background === m.bg);
     return !(m.lv >= 2 && m.lv <= 3) || m.tal.length !== 3 || STATS.some(k => { const r = row.stats[k], lo = r[0] + Math.ceil((r[r.length - 1] - r[0]) * RARE.stat_floor);

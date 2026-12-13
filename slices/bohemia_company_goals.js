@@ -14,6 +14,7 @@
      (the phone's count, BohemiaPhone.P.company: the hall's one company); jobs, beasts, towns, raids, discovered the camp book's deeds (BohemiaCamp.facts); towns_all the valley's
      towns (the map's ctBases, his own place not one); followers the retinue; clout his FOLLOWERS; purse the batteries he holds; named a champion's
      piece held (BohemiaCamp.heldNamed).
+   ENDGAME ONE 12/13: the late facts (bosses, champions, biggest_win, legendary, crisis_live, crisis_won, talent, named_kinds), late() below.
    API: window.BohemiaCompanyGoals = { facts(), view(), pick(id), drop(), tick(), log() }. Read hook: window.__COMPANY_GOALS (the log).
    ========================================================================================================== */
 (function () {
@@ -39,7 +40,57 @@
     try { f.purse = typeof loopBats === 'function' ? loopBats() | 0 : 0; } catch (e) {}
     try { var R = window.BohemiaRenown; if (R && R.score) f.clout = R.score(); } catch (e) {}
     try { var bs = typeof ctBases === 'function' ? ctBases() : null; if (bs) f.towns_all = Object.keys(bs).filter(function (n) { return n && n !== 'Custom'; }).length; } catch (e) {}
+    late(f, CF);
     return f;
+  }
+  /* ==== ENDGAME ONE 12/13 (ask row 1128, Paolo 12/13: 'It's day 52, and I have 10 certified killers, and I have 40K batteries. I've run out
+     of things to do. The only fun thing to attempt to do is to try to go through the settlements and find more killers'). THE LATE FACTS the
+     late goals read (ambitions.json, Battle Brothers' late ambitions in our words), each where the game already counts it:
+       bosses       the bosses he has put down (BohemiaBosses.state().verbs: a beaten boss's prize stands at his place, rule 568)
+       champions    champions beaten in won fights, biggest_win the most of theirs down in one won fight: the fight's own end
+                    (BohemiaRenown.fightEnd, its foes through wonFight), kept per campaign in bohemia.endgame.v1, each fight once
+       legendary    the valley's legendary places found on his own walk (the camp book's 'legendary' deed)
+       crisis_live  1 while a crisis is live; crisis_won the crises ended at his hand (BohemiaCrisis.status, its history 'by him')
+       talent       men in the company with three stars in three stats (Battle Brothers' Have Talent, the man's own stars)
+       named_kinds  a named weapon, body piece and helmet held (Battle Brothers' Named Item Set) ==== */
+  var EK = 'bohemia.endgame.v1';
+  function camp() { try { var TC = window.BohemiaTownClock; return TC && TC.campaign ? String(TC.campaign()) : ''; } catch (e) { return ''; } }
+  function ledger() { var m = null; try { m = JSON.parse(localStorage.getItem(EK) || 'null'); } catch (e) { m = null; } var c = camp();
+    if (!m || typeof m !== 'object' || m.camp !== c) m = { camp: c, champions: 0, biggest: 0, seen: [] }; if (!Array.isArray(m.seen)) m.seen = []; return m; }
+  function ledgerPut(m) { try { localStorage.setItem(EK, JSON.stringify(m)); } catch (e) {} }
+  /* the fight's end, heard where the followers are paid: once a fight (its stamp), a won one only (nobody of theirs still standing) */
+  function heard(o, key) {
+    try { if (!o || o.withdrew || o.result === 'withdrew' || !(o.victory || o.result === 'win') || (o.alive | 0) > 0) return;
+      var m = ledger(), k = String(key || ''); if (k && m.seen.indexOf(k) >= 0) return;
+      var foes = Array.isArray(o.foes) ? o.foes : [], R = window.BohemiaRenown, w = R && R.wonFight ? R.wonFight(foes) : { champions: 0 };
+      var down = (o.dead | 0) || foes.length;
+      m.champions = (m.champions | 0) + (w.champions | 0); if (down > (m.biggest | 0)) m.biggest = down;
+      if (k) { m.seen.push(k); if (m.seen.length > 400) m.seen.splice(0, m.seen.length - 400); }
+      ledgerPut(m); } catch (e) {}
+  }
+  function hook() { var R = window.BohemiaRenown; if (!R || !R.fightEnd || R.fightEnd.__endgame) return;
+    var f0 = R.fightEnd; R.fightEnd = function (o, key, at) { heard(o, key); return f0.apply(this, arguments); }; R.fightEnd.__endgame = true; }
+  function starsOf(m) { var S = m && m.stars, n = 0; if (!S) return 0;
+    if (Array.isArray(S)) S.forEach(function (x) { if ((x && (+x.n || +x.stars || +x)) >= 3) n++; }); else for (var k in S) if ((+S[k] || 0) >= 3) n++;
+    return n; }
+  function late(f, CF) {
+    hook();
+    f.bosses = 0; f.champions = 0; f.biggest_win = 0; f.legendary = 0; f.crisis_live = 0; f.crisis_won = 0; f.talent = 0; f.named_kinds = 0;
+    try { var B = window.BohemiaBosses, S = B && B.state ? B.state() : null; if (S && S.verbs) f.bosses = Object.keys(S.verbs).length; } catch (e) {}
+    try { var m = ledger(); f.champions = m.champions | 0; f.biggest_win = m.biggest | 0; } catch (e) {}
+    try { f.legendary = (CF && CF.did && CF.did.legendary) | 0; } catch (e) {}
+    try { var C = window.BohemiaCrisis, st = C && C.status ? C.status() : null; if (st) { f.crisis_live = st.phase === 'live' ? 1 : 0;
+      f.crisis_won = (st.history || []).filter(function (h) { return h && h.by === 'him'; }).length; } } catch (e) {}
+    try { var seen = {}, men = [];
+      ['bohemia.company.v1', 'bohemia.hired.v1'].forEach(function (k) { (JSON.parse(localStorage.getItem(k) || '[]') || []).forEach(function (x) { if (x && x.name && !seen[x.name] && !x.dead) { seen[x.name] = 1; men.push(x); } }); });
+      f.talent = men.filter(function (x) { return starsOf(x) >= 3; }).length; } catch (e) {}
+    /* named_kinds: a named weapon, body piece and helmet held (the champions' pieces, champ_* and named_*, the camp book's own rule), in the
+       stash or on his men; Battle Brothers' Named Item Set */
+    try { var K = {}, kind = function (it) { var id = String((it && (it.id || it.item || it.itemId)) || it || ''); if (!/^(champ_|named_)/.test(id)) return;
+        K[/_body_/.test(id) ? 'body' : /_head_/.test(id) ? 'head' : /_shield_/.test(id) ? 'shield' : 'weapon'] = 1; };
+      var bag = JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]'); if (Array.isArray(bag)) bag.forEach(kind);
+      var cl = JSON.parse(localStorage.getItem('bohemia.climb.v1') || '{}') || {}; Object.keys(cl).forEach(function (nm) { var m = cl[nm]; if (!m || m.dead || !m.gear) return; var g = m.gear; (Array.isArray(g) ? g : Object.keys(g).map(function (k) { return g[k]; })).forEach(kind); });
+      f.named_kinds = ['weapon', 'body', 'head'].filter(function (k) { return K[k]; }).length; } catch (e) {}
   }
   function tell(id, tag, line) {
     var M = window.BohemiaCampMoments; if (!line) return false;

@@ -204,16 +204,21 @@
      hour, the margin a killing job or a walk carries) plus the worth of the bands it deals (the map's danger read: BohemiaJobDanger.danger)
      at job_pay.json danger.price, times Battle Brothers' own skull premium (danger.skull); never under a walk's quiet floor. A job not in
      the table, or no worth handed in: null, and the caller keeps the old sum (sized) until the read is in.
-       BohemiaJobPay.fromDanger(id, worth, skulls) -> { pay, time, fight, worth, price, violent } or null */
-  function fromDanger(id, worth, skulls) {
+       BohemiaJobPay.fromDanger(id, worth, skulls, strength) -> { pay, time, fight, worth, price, violent, company } or null (strength: the
+       company's, ENDGAME ONE 12/13; none handed is a company at the line) */
+  function fromDanger(id, worth, skulls, strength) {
     var r = D && D.pays && D.pays[id], Z = v('danger', null);
     if (!r || !Z || worth == null || worth === '' || !(+worth >= 0)) return null;
     var s = sk(r.skulls || skulls), VI = v('violence', {}), violent = !!r.violent;
     var margin = violent ? v('margin', 1) : (VI.quiet_margin != null ? VI.quiet_margin : v('margin', 1));
     var time = (+r.hours || 0) * v('crew_cost_per_map_hour', 1.375) * (1 + margin);
-    var price = (+Z.price || 0) * (+((Z.skull || {})[s]) || 1), fight = +worth * price;
+    /* ENDGAME ONE 12/13 (ask row 1128): the price a point of worth falls past danger.by_company.from_strength as (from / strength) ^ exp, the
+       company's strength the read was made for (Battle Brothers grows the party with the roster, not the pay); a company at or under the line,
+       or a caller that hands no strength, is paid as before (rule 563: one day, one company, the pay is the danger) */
+    var BC = Z.by_company || null, S0 = BC ? +BC.from_strength || 0 : 0, st = +strength || 0, cm = (S0 > 0 && st > S0 && +BC.exp > 0) ? Math.pow(S0 / st, +BC.exp) : 1;
+    var price = (+Z.price || 0) * (+((Z.skull || {})[s]) || 1) * cm, fight = +worth * price;
     var floor = s * (VI.quiet_floor_per_skull != null ? VI.quiet_floor_per_skull : 10);
-    return { pay: Math.max(floor, Math.ceil(time + fight - 1e-9)), time: Math.round(time * 10) / 10, fight: Math.round(fight * 10) / 10, worth: Math.round(+worth), price: price, violent: violent };
+    return { pay: Math.max(floor, Math.ceil(time + fight - 1e-9)), time: Math.round(time * 10) / 10, fight: Math.round(fight * 10) / 10, worth: Math.round(+worth), price: price, violent: violent, company: Math.round(cm * 1000) / 1000 };
   }
   /* what the offer says about the danger (danger.words.say, draft:true), the read's own words in it; '' without them */
   function dangerWord(who) { var W = (v('danger', {}) || {}).words || {}; return who && W.say ? String(W.say).replace('{who}', String(who)) : ''; }

@@ -723,14 +723,18 @@
     var who = !sure.length ? 'NO SURE FIGHT' : same ? sure[0] + ', ' + (sure.length === 2 ? 'TWICE' : sure.length + ' TIMES') : sure.join(', THEN ');
     if (maybe.length) who += ' · MAYBE ' + maybe.join(', ');
     var ks = Object.keys(DANGER); if (ks.length > 300) ks.slice(0, ks.length - 300).forEach(function (x) { delete DANGER[x]; });
-    return (DANGER[k] = { worth: Math.round(worth), who: who, sure: sure.length, maybe: maybe.length });
+    return (DANGER[k] = { worth: Math.round(worth), who: who, sure: sure.length, maybe: maybe.length, str: strNow() });   /* ENDGAME ONE 12/13: the company it was read for (the pay's by_company line) */
   }
   /* the base a job pays from its danger ({pay, time, fight, worth, who} or null until the read is in): the worth the town's screen handed
      with the contract first (offer.danger), else this read; the map's one sum (loopJobPay) and the town's screen ask it */
+  /* ENDGAME ONE 12/13 (ask row 1128): the company's strength (Battle Brothers' roster strength, the same one the party math reads); the pay's
+     price a point of worth falls past job_pay.json danger.by_company. A contract that carries the strength it was read for is paid at it */
+  function strNow() { try { var J = root.BohemiaJobKinds, S = J && J.strength ? J.strength() : null; if (S && S.strength > 0) return Math.round(S.strength); } catch (e) {}
+    try { if (typeof root.partyRosterStrength === 'function') return Math.round(root.partyRosterStrength()); } catch (e) {} return 0; }
   function pay(offer, place) {
     var P = root.BohemiaJobPay; if (!offer || !offer.id || !P || !P.fromDanger) return null;
     var R = (offer.danger && offer.danger.worth != null && +offer.danger.worth >= 0) ? offer.danger : danger(offer, place);
-    if (!R) return null; var z = P.fromDanger(offer.id, +R.worth, offer.skulls); if (z) z.who = R.who || ''; return z;
+    if (!R) return null; var z = P.fromDanger(offer.id, +R.worth, offer.skulls, R.str != null ? +R.str : strNow()); if (z) z.who = R.who || ''; return z;
   }
   root.BohemiaJobDanger = { pay: pay, danger: danger, probe: probe, bandWorth: bandWorth, played: function () { return PLAYED; }, engine: engine, ready: function () { return !!MAIN; }, roll: roll, rollInto: rollInto, kindWord: kindWord, read: read, peek: peek, stars: stars, readParty: readParty, fightsFor: fightsFor,
     bleed: bleed, bloodOf: bloodOf, crewKey: crewKey, doorOpts: doorOpts, state: state, cfg: function () { return CFG; },

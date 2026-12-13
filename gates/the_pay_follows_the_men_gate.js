@@ -22,6 +22,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
+const J_BT = () => JSON.parse(require('fs').readFileSync(require('path').join(ROOT, 'records/target/bb/battery_table.json'), 'utf8'));
 const JP = require(path.join(ROOT, 'engine/bohemia_job_pay.js'));
 const T = require(path.join(ROOT, 'tools/bohemia_economy_job_pay.js'));
 const PAY = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/job_pay.json'), 'utf8'));
@@ -50,7 +51,7 @@ if (MODE === 'data') {
   let same = 0, n = 0, x = 11; const rnd = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648;
   for (let i = 0; i < 400; i++) { const b = Math.floor(rnd() * 300), add = Math.floor(rnd() * 20), mult = 1 + Math.floor(rnd() * 5) / 10, ren = 1 + rnd() * 3.5, st = 0.85 + rnd() * 0.3, sh = 1 + rnd() * 0.5;
     const old = Math.min(MOST, Math.max(1, Math.round((b + add) * mult * (ren * st * sh)))); n++; if (JP.offer(b, { add, mult, renown: ren, standing: st, short: sh }) === old) same++; if (old === MOST) held++; }
-  ok('Z4 the offer is the old sum, part for part, held at the ceiling ' + MOST + ': ' + same + ' of ' + n + ' the same (' + held + ' at the ceiling)', same === n && MOST === 2500);
+  ok('Z4 the offer is the old sum, part for part, held at the ceiling ' + MOST + ': ' + same + ' of ' + n + ' the same (' + held + ' at the ceiling)', same === n && MOST === ((J_BT().bands || {}).one_job || {}).max && MOST <= 1000);   /* RE-AIMED 12/13 (ENDGAME ONE, ask row 1128): the ceiling is Battle Brothers' dearest contract, 1,000, the one table's band */
   const cw = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_CITY_WORLD.html'), 'utf8'), ss = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_SETTLEMENT_SCREEN.html'), 'utf8');
   const body = (src, name) => { const i = src.indexOf('function ' + name + '('); if (i < 0) return ''; const j = src.indexOf('\nfunction ', i + 10); return strip(src.slice(i, j < 0 ? i + 4000 : j)); };
   const lj = body(cw, 'loopJobPay'), ps = body(ss, 'payShown');

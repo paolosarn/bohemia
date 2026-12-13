@@ -28,7 +28,7 @@
      BohemiaRenown.have()              what a screen says he has: the count, or '0 · FLAKES' for a name in debt (the town's line)
      BohemiaRenown.slots()             how many retinue slots the score opens (0 to 5)
      BohemiaRenown.nextSlot()          { at, n } the score the next slot opens at, or null when all five are open
-     BohemiaRenown.payMult()           what a job's pay is multiplied by at this score (x1 at 0 to x4.5 at 4,000)
+     BohemiaRenown.payMult()           what a job's pay is multiplied by at this score (x1 at 0, x1.35 at 720, Battle Brothers' curve to x2.7 at 4,256)
      BohemiaRenown.WORD                'FOLLOWERS'
    JOBS 2 11/22 __CLOUT_IS_FOLLOWERS__ (rule 470(b), Paolo on jobs-do-less-show-the-clout: 'Put followers, this was an idea at the
    very beginning where it's kind of like your reputation'): the one count is shown as the company's FOLLOWERS (his 7/21 word,
@@ -82,7 +82,8 @@
     fadeRank: 1,   /* JOBS 7 (c): the rank the day's fade starts past */
     said: null,   /* JOBS 7 (d): the feed's words, renown.json said (draft) */
     heard: { favor: 12, civilian_contract_done: 8, civilian_contract_poor: 4, negotiation_fail: 0, minor_offensive_action: -8, offensive_action: -16, attack_them: 0 },   /* JOBS 8 __A_KIND_CHOICE_GIVES_FOLLOWERS__ */
-    pay: { from: 1, to: 4.5, at: 4000 }
+    pay: { from: 1, to: 2.7, at: 4256 },
+    payCurve: { k: 0.003, exp: 0.39, lo: 1.35, hi: 2.7, ramp_to: 720 }   /* ENDGAME ONE 12/13: Battle Brothers' own curve (renown.json pay_mult.value.curve) */
   };
   try {
     if (typeof fetch !== 'undefined') {
@@ -233,7 +234,16 @@
   function have() { var s = score(); return s < 0 ? '0 \u00b7 ' + band().word : s; }   /* JOBS 5: a debt is said by its band, never a count under zero */
   function slots() { var s = score(), n = 0; D.slots.forEach(function (t) { if (s >= t[0]) n = Math.max(n, t[1]); }); return n; }
   function nextSlot() { var s = score(); for (var i = 0; i < D.slots.length; i++) if (s < D.slots[i][0]) return { at: D.slots[i][0], n: D.slots[i][1] }; return null; }
-  function payMult() { var s = Math.max(0, score()), P = D.pay;   /* JOBS 5: a debt pays what a nobody is paid (x1), never under it */ return Math.round((P.from + (P.to - P.from) * Math.min(1, s / P.at)) * 100) / 100; }
+  function payMult() { var s = Math.max(0, score()), P = D.pay;   /* JOBS 5: a debt pays what a nobody is paid (x1), never under it */
+    /* ENDGAME ONE 12/13 (ask row 1128, '40K batteries at day 52'): Battle Brothers' own curve (renown.json pay_mult.curve, the Game Guide's
+       '(Renown x 0.3%) ^ 0.39, never under 1.35 nor over 2.7'), a straight ramp from x1 to its floor under ramp_to; the straight line only
+       for a table with no curve */
+    var C = (P && P.curve) || D.payCurve;
+    if (C && C.k > 0 && C.exp > 0) { var lo = +C.lo || 1, hi = +C.hi || lo, r = +C.ramp_to || 0, m;
+      if (r > 0 && s < r) m = (+P.from || 1) + (lo - (+P.from || 1)) * s / r;
+      else m = Math.min(hi, Math.max(lo, Math.pow(s * C.k, C.exp)));
+      return Math.round(m * 100) / 100; }
+    return Math.round((P.from + (P.to - P.from) * Math.min(1, s / P.at)) * 100) / 100; }
   root.BohemiaRenown = { score: score, add: add, fromAct: fromAct, jobGain: jobGain, gain: gain, fade: fade, fadeFloor: fadeFloor, have: have, fightEnd: fightEnd, fightGain: fightGain, fightSays: fightSays,
     wonFight: wonFight, paidOf: paidOf, said: lineOf, heard: heard, heardGain: heardGain, heardPaid: heardPaid, band: band, slots: slots, nextSlot: nextSlot, payMult: payMult,
     KEY: KEY, get WORD() { return D.word; }, data: function () { return D; } };

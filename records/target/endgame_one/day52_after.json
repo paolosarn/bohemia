@@ -1,0 +1,443 @@
+{
+ "day": 52,
+ "profile": "phone_portrait",
+ "errs": [],
+ "company": {
+  "men": 12,
+  "levels": [
+   9,
+   9,
+   9,
+   9,
+   8,
+   9,
+   8,
+   8,
+   8,
+   8,
+   7,
+   7
+  ],
+  "strength": 296.7,
+  "batteries": 40000,
+  "followers": 2700,
+  "band": {
+   "word": "THE CREW EVERYBODY KNOWS",
+   "at": 2250,
+   "next": {
+    "at": 2750,
+    "word": "THEY TELL STORIES"
+   }
+  },
+  "payMult": 2.26,
+  "slots": 4,
+  "bill": {
+   "food": 0,
+   "wages": 41,
+   "night": 41
+  }
+ },
+ "work": {
+  "places": 13,
+  "jobs": [
+   {
+    "place": "Anarchists",
+    "tier": "town",
+    "id": "qd-a02",
+    "title": "Ride shotgun to the salt camp",
+    "skulls": 1,
+    "board": 38,
+    "paid": 180,
+    "read": true,
+    "worth": 3005
+   },
+   {
+    "place": "Anarchists",
+    "tier": "town",
+    "id": "jb-burn-fuel",
+    "title": "Burn the fuel dump the raiders run on",
+    "skulls": 3,
+    "board": 120,
+    "paid": 132,
+    "read": true,
+    "worth": 1900
+   },
+   {
+    "place": "Anarchists",
+    "tier": "town",
+    "id": "jk-patrol-wash",
+    "title": "Ride the wash line and back",
+    "skulls": 1,
+    "board": 41,
+    "paid": 190,
+    "read": true,
+    "worth": 3025
+   },
+   {
+    "place": "Blues",
+    "tier": "town",
+    "id": "jb-ring-gardens",
+    "title": "Break the ring round the co-op's gardens",
+    "skulls": 1,
+    "board": 86,
+    "paid": 256,
+    "read": true,
+    "worth": 4225
+   },
+   {
+    "place": "Blues",
+    "tier": "town",
+    "id": "jb-road-clinic",
+    "title": "Clear the road to the clinic",
+    "skulls": 2,
+    "board": 117,
+    "paid": 278,
+    "read": true,
+    "worth": 4950
+   },
+   {
+    "place": "Caravans",
+    "tier": "fortress",
+    "id": "qd-ap02",
+    "title": "Stand in the hole in the wall",
+    "skulls": 2,
+    "board": 121,
+    "paid": 251,
+    "read": true,
+    "worth": 3775
+   },
+   {
+    "place": "Cartel",
+    "tier": "fortress",
+    "id": "jb-carry-insulin",
+    "title": "Carry the cold box to the camp",
+    "skulls": 1,
+    "board": 11,
+    "paid": 41,
+    "read": true,
+    "worth": 500
+   },
+   {
+    "place": "Church",
+    "tier": "town",
+    "id": "jb-root-pures",
+    "title": "Close the two houses the Pures keep",
+    "skulls": 2,
+    "board": 119,
+    "paid": 261,
+    "read": true,
+    "worth": 4475
+   },
+   {
+    "place": "Church",
+    "tier": "town",
+    "id": "jb-bid-hall-church",
+    "title": "Clear the market hall for a shelter",
+    "skulls": 3,
+    "board": 90,
+    "paid": 285,
+    "read": true,
+    "worth": 4650
+   },
+   {
+    "place": "Church",
+    "tier": "town",
+    "id": "qd-s08",
+    "title": "Carry the ballot box from block seven",
+    "skulls": 1,
+    "board": 10,
+    "paid": 34,
+    "read": true,
+    "worth": 0
+   },
+   {
+    "place": "Colorful",
+    "tier": "camp",
+    "id": "qd-ar06",
+    "title": "Bring medicine down from the lodge",
+    "skulls": 2,
+    "board": 63,
+    "paid": 217,
+    "read": true,
+    "worth": 725
+   },
+   {
+    "place": "Homeless",
+    "tier": "camp",
+    "id": "jb-clear-lot",
+    "title": "Run the squatters off the car lot",
+    "skulls": 1,
+    "board": 43,
+    "paid": 85,
+    "read": true,
+    "worth": 1600
+   },
+   {
+    "place": "Mob",
+    "tier": "fortress",
+    "id": "jb-root-skims",
+    "title": "Root out the skim rooms off the Strip",
+    "skulls": 3,
+    "board": 174,
+    "paid": 332,
+    "read": true,
+    "worth": 5375
+   },
+   {
+    "place": "Network",
+    "tier": "fortress",
+    "id": "jb-hunt-bear",
+    "title": "Kill the giant bear that keeps coming back",
+    "skulls": 2,
+    "board": 80,
+    "paid": 68,
+    "read": true,
+    "worth": 450
+   },
+   {
+    "place": "Reds",
+    "tier": "town",
+    "id": "jb-escort-strongbox",
+    "title": "Walk the strongbox to the tower bank",
+    "skulls": 3,
+    "board": 168,
+    "paid": 393,
+    "read": true,
+    "worth": 6333
+   },
+   {
+    "place": "Reds",
+    "tier": "town",
+    "id": "jb-find-clerk",
+    "title": "Find the clerk who ran with the ledgers",
+    "skulls": 2,
+    "board": 22,
+    "paid": 220,
+    "read": true,
+    "worth": 3750
+   },
+   {
+    "place": "Remnants",
+    "tier": "fortress",
+    "id": "jb-envoy-truce",
+    "title": "Get the colonel to the truce",
+    "skulls": 3,
+    "board": 37,
+    "paid": 275,
+    "read": true,
+    "worth": 4575
+   },
+   {
+    "place": "Trades",
+    "tier": "camp",
+    "id": "jb-turn-panels",
+    "title": "Bring the panels down off the old school roof",
+    "skulls": 2,
+    "board": 60,
+    "paid": 119,
+    "read": true,
+    "worth": 1800
+   },
+   {
+    "place": "Volunteers",
+    "tier": "camp",
+    "id": "jb-line-volunteers",
+    "title": "Walk our colours through two towns",
+    "skulls": 1,
+    "board": 23,
+    "paid": 169,
+    "read": true,
+    "worth": 2575
+   }
+  ],
+  "by_skulls": [
+   {
+    "skulls": 1,
+    "n": 7,
+    "min": 34,
+    "median": 169,
+    "max": 256
+   },
+   {
+    "skulls": 2,
+    "n": 7,
+    "min": 68,
+    "median": 220,
+    "max": 278
+   },
+   {
+    "skulls": 3,
+    "n": 5,
+    "min": 132,
+    "median": 285,
+    "max": 393
+   }
+  ]
+ },
+ "crisis": {
+  "at_day": [
+   {
+    "day": 52,
+    "status": {
+     "phase": "warning",
+     "kind": "war",
+     "name": "THE DAM WAR",
+     "word": null,
+     "meter": 0,
+     "day0": null,
+     "sides": null,
+     "side": null,
+     "ended": 0,
+     "climax": null,
+     "warnDay": 39,
+     "history": []
+    }
+   },
+   {
+    "day": 53,
+    "status": {
+     "phase": "live",
+     "kind": "war",
+     "name": "THE DAM WAR",
+     "word": "IT JUST STARTED",
+     "meter": 100,
+     "day0": 53,
+     "sides": [
+      "Remnants",
+      "Cartel"
+     ],
+     "side": null,
+     "ended": 0,
+     "climax": null,
+     "warnDay": 39,
+     "history": []
+    }
+   }
+  ],
+  "warned_on": 32,
+  "started_on": 53,
+  "last": {
+   "phase": "live",
+   "kind": "war",
+   "name": "THE DAM WAR",
+   "word": "DRAGGING ON",
+   "meter": 23,
+   "day0": 53,
+   "sides": [
+    "Remnants",
+    "Cartel"
+   ],
+   "side": null,
+   "ended": 0,
+   "climax": null,
+   "warnDay": 39,
+   "history": []
+  }
+ },
+ "goals": {
+  "facts": {
+   "day": 52,
+   "bar": 50,
+   "razed": 0,
+   "men": 12,
+   "jobs": 0,
+   "beasts": 0,
+   "followers": 0,
+   "towns": 0,
+   "towns_all": 13,
+   "clout": 2700,
+   "raids": 0,
+   "discovered": 0,
+   "named": 0,
+   "purse": 40000,
+   "bosses": 0,
+   "champions": 0,
+   "biggest_win": 0,
+   "legendary": 0,
+   "crisis_live": 1,
+   "crisis_won": 0,
+   "talent": 0,
+   "named_kinds": 0
+  },
+  "record": {
+   "held": null,
+   "done": [],
+   "passed": [],
+   "day": null,
+   "wait": 0,
+   "dropped": null
+  },
+  "offer": [
+   {
+    "id": "allied-town",
+    "goal": "A TOWN ON OUR SIDE",
+    "says": "We need friends out here. One town on our side means better prices, more men and steady work.",
+    "have": 50,
+    "need": 70,
+    "more": false
+   },
+   {
+    "id": "end-the-war",
+    "goal": "END IT",
+    "says": "This war doesn't stop on its own, not soon. Somebody ends it. Might as well be us, and might as well get paid.",
+    "have": 0,
+    "need": 1,
+    "more": true
+   },
+   {
+    "id": "razed-own",
+    "goal": "A PLACE FOUND AND PUT DOWN",
+    "says": "Let's go find something out there nobody paid us to find, and put it down. A camp, a stash, anything.",
+    "have": 0,
+    "need": 1,
+    "more": true
+   }
+  ],
+  "held": null
+ },
+ "bosses": {
+  "api": [
+   "draw",
+   "dress",
+   "onCard",
+   "paints",
+   "men",
+   "fixedDays",
+   "warn",
+   "warnRead",
+   "home",
+   "homeSays",
+   "homeWatch",
+   "homeTick",
+   "homeBlood",
+   "data",
+   "pictures",
+   "loaded",
+   "state",
+   "last",
+   "talkTick",
+   "ground",
+   "shutAt",
+   "regrid",
+   "pipe",
+   "onPipe",
+   "machines",
+   "machineAt",
+   "dark",
+   "darkness",
+   "hole",
+   "inHole",
+   "forget",
+   "riggers",
+   "curfew",
+   "lockAt",
+   "regate",
+   "mines",
+   "mineShut",
+   "remine",
+   "nails",
+   "nailAt"
+  ],
+  "list": null
+ }
+}

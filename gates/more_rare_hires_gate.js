@@ -147,8 +147,12 @@ ok('H4 the chance is TUNING\'s: ours.json rare_at_the_post ' + (ROW && ROW.chanc
   }
   const pct = t => Math.round(1000 * odds[t].hit / odds[t].n) / 10, wk = t => Math.round(100 * odds[t].weeks / 400);
   const ch = ROW ? ROW.chance_per_slot * 100 : 0;
-  ok('H4b the screen reads TUNING\'s row (' + scr + '); a slot holds one ' + pct('town') + ' (town) and ' + pct('fortress') + ' (fortress) in 100 against ' + ch + '; a town\'s four hold one ' + wk('town') + '% of weeks (one every ' + (100 / Math.max(1, wk('town'))).toFixed(1) + ' visits), a fortress\'s six ' + wk('fortress') + '%',
-    Math.abs(scr - (ROW && ROW.chance_per_slot)) < 1e-9 && Math.abs(pct('town') - ch) <= 2 && Math.abs(pct('fortress') - ch) <= 2 && wk('town') >= 12 && wk('town') <= 40 && wk('fortress') >= 18 && wk('fortress') <= 50);
+  /* RE-AIMED 12/13 (ENDGAME ONE __THE_HUNT_FOR_KILLERS__, ask row 1128: 'go through the settlements and find more killers'): a fortress's slot
+     holds a rare man at the table's chance x rare_recruits.json hunt.by_tier.fortress (Battle Brothers' citadels and forts, bb_all/0370); a
+     nobody's town at the table's own (the gate's storage is cleared, so the name's multiplier is x1) */
+  const HT = (RARE.hunt && RARE.hunt.by_tier) || {}, chF = ch * (+HT.fortress || 1);
+  ok('H4b the screen reads TUNING\'s row (' + scr + '); a slot holds one ' + pct('town') + ' (town) and ' + pct('fortress') + ' (fortress) in 100 against ' + ch + ' and ' + Math.round(chF * 10) / 10 + ' (the hunt\'s fortress x' + (+HT.fortress || 1) + '); a town\'s four hold one ' + wk('town') + '% of weeks (one every ' + (100 / Math.max(1, wk('town'))).toFixed(1) + ' visits), a fortress\'s six ' + wk('fortress') + '%',
+    Math.abs(scr - (ROW && ROW.chance_per_slot)) < 1e-9 && Math.abs(pct('town') - ch) <= 2 && Math.abs(pct('fortress') - chF) <= 2 && wk('town') >= 12 && wk('town') <= 40 && wk('fortress') >= 18 && wk('fortress') <= 60);
   const campKinds = Object.keys(odds.camp.by), townKinds = Object.keys(odds.town.by).concat(Object.keys(odds.fortress.by));
   ok('H4c a camp holds only the village kinds (Battle Brothers\' villages: ' + campKinds.join(', ') + '), towns and fortresses deal ' + new Set(townKinds).size + ' kinds',
     odds.camp.hit > 0 && campKinds.every(k => VILLAGE.indexOf(k) >= 0) && new Set(townKinds).size >= 10);

@@ -611,8 +611,8 @@
  "crisis": {
   "value": {
    "warn_day": [
-    50,
-    60
+    32,
+    38
    ],
    "warn_day_add": {
     "new": 5
@@ -620,7 +620,7 @@
    "warn_strength": 160,
    "start_strength": 180,
    "men_more_than": 6,
-   "warn_to_start_days": 20,
+   "warn_to_start_days": 14,
    "rumour_every_days": 3,
    "meter_start": 100,
    "drift_per_day": 1,
@@ -648,9 +648,10 @@
    "sieges_at_once": 2,
    "conquered_days": 7,
    "raided_days": 7,
-   "peace_days": 30,
+   "peace_days": 36,
    "peace_more_days": 50
   },
+  "endgame_one": "ENDGAME ONE 12/13 (ask row 1128, Paolo 12/13: 'It's day 52, and I have 10 certified killers... I've run out of things to do'; the coordinator: the crisis starts on its own in the band Battle Brothers uses for its first crisis, scaled to our pace). MEASURED (tools/bohemia_endgame_one_day52.js, the live demo): on his day 52 the map was calm and nobody had said a word; this valley warned on day 58 and started the war on day 78, a month after he ran dry. OUR PACE: our fights are 2 to 4 minutes against Battle Brothers' 30 (9/29), so a day of ours is played faster, and our careful company reaches Battle Brothers' own start floor (strength 180) on day 30 of the live board (records/BOHEMIA_ENDGAME_ONE_DAY_52_12_13_26.md s5), where a Battle Brothers company meets the foretelling about day 50: x0.6. warn_day 50-60 -> 32-38 (+5 on NEW HERE, Battle Brothers' own), warn_to_start_days 20 -> 14 (its 20, the same x0.7 as the rest of its clock), so a strong company hears the rumours from day 32 and the war is live by day 46 to 52, the stretch he ran dry in; peace_days 30 -> 36 so the next crisis still comes 50 to 100 days after the last ends (Battle Brothers' own rest, the 14-day warning inside it); both strength floors (160 to warn, 180 to start) and the roster floor stay Battle Brothers' and still hold a slow company back (strength decides for it). Draft; TUNING's (the one table, section Z).",
   "ours": true,
   "draft": true,
   "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1146_Late Game Crises.txt (foretold day 50 to 70, started 80 to 100, a day floor and a roster floor, 30 to 100 days long, the next within 100 days after at least 50 of peace, never the same twice running); bb_all/0397_Civilwar Warnings.txt (a rumour, cooldown 3 days); bb_all/0390_Civilwar Intro.txt (the start ~20 days after the warning); bb_all/0234_Besieged and 1793_Siege Fortification.txt (a siege's days, the town Conquered for 3 days after); reference/library/grok/GROK_125_CRISIS_ROSTER_2026_10_08.md (a PLAYER POST via Grok, not the wiki: the warning on a random day 50 to 60, +5 on beginner, then 20 days; warning at 160 party strength, the start at 180; never before more than 6 men at some point)",

@@ -52,6 +52,13 @@ const med = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? 
 const q = (a, f) => { const s = a.slice().sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(f * s.length))]; };
 function judge(S) {
   const rows = S.rows.filter(r => r.violent && r.worth > 0); rows.forEach(r => { r.ratio = r.pay * 100 / r.worth; r.walk = r.time != null ? r.time / Math.max(1, r.pay) : null; });
+  /* RE-AIMED 12/13 (ENDGAME ONE, ask row 1128: job_pay.json danger.by_company): the price a point of worth falls with the company's strength
+     past the line (Battle Brothers: roster strength sets the difficulty, renown the reward), so rule 563 is held where it now lives, ONE DAY,
+     ONE COMPANY: each company's ratios are read against that company's own median (the survey's two companies, three men and twelve,
+     are paid at two prices by design), then pooled */
+  const coM = {}; rows.forEach(r => { (coM[r.company || '-'] = coM[r.company || '-'] || []).push(r.ratio); });
+  Object.keys(coM).forEach(k => { coM[k] = med(coM[k]); }); const all0 = med(rows.map(r => r.ratio));
+  rows.forEach(r => { const c = coM[r.company || '-']; if (c > 0) r.ratio = r.ratio / c * all0; });
   const m = med(rows.map(r => r.ratio)), mp = med(rows.map(r => r.pay)), by = {};
   rows.forEach(r => { (by[r.kind] = by[r.kind] || []).push(r); });
   const kinds = Object.keys(by).map(k => ({ k, x: med(by[k].map(r => r.ratio)) / m, walk: med(by[k].map(r => r.walk || 0)), pay: med(by[k].map(r => r.pay)), n: by[k].length }));

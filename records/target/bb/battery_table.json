@@ -129,13 +129,13 @@
   },
   "one_job": {
    "min": 1,
-   "max": 2500,
-   "say": "the most one job ever pays is ten car batteries: a crew can carry it"
+   "max": 1000,
+   "say": "the most one job ever pays is four car batteries: Battle Brothers' dearest contract at ten to one (ENDGAME ONE 12/13, ask row 1128)"
   },
   "a_hoard": {
-   "min": 300,
+   "min": 100,
    "max": 2500,
-   "say": "a boss's hoard is three or four car batteries: more than the hard job a company built for him is offered (records/target/bb/prize_worth.json lair)"
+   "say": "a boss's hoard is half a car battery to two: more than the hard job a company built for him is offered, as that company is paid it (records/target/bb/prize_worth.json lair; ENDGAME ONE 12/13, the pay by the company, job_pay.json danger.by_company)"
   },
   "a_fare": {
    "min": 1,
@@ -268,7 +268,7 @@
   },
   "kept": [
    "A JOB AGAINST A CREW'S KEEP (records/target/bb/job_pay.json): an hour on a job pays double what twelve men burn in it, and a fight pays 26 a skull. KEPT.",
-   "CLOUT (records/target/bb/renown.json pay_mult): x1 for a crew nobody knows to x4.5 at 4,000. KEPT: a man's wage grows x2.6 by level 11 and the crew grows from 3 to 12, so the keep grows about as fast as the pay; cut the one without the other and the late game cannot pay its men.",
+   "CLOUT (records/target/bb/renown.json pay_mult): x1 for a crew nobody knows, Battle Brothers' own curve from 720 followers to its top at 4,256 (ENDGAME ONE 12/13, ask row 1128: the straight line to x4.5 paid a day-52 company ten times Battle Brothers). KEPT: a man's wage grows x2.6 by level 11 and the crew grows from 3 to 12, so the keep grows about as fast as the pay; cut the one without the other and the late game cannot pay its men.",
    "TEN CROWNS TO ONE (catalogs): KEPT. It is what makes an everyday thing cost 1 to 10 and a gun cost tens.",
    "THE STALL PAYS HALF, A SHOP A SEVENTH (stall_prices.json sell_share; the settlement screen's SELL_CUT): KEPT."
   ],
@@ -2906,7 +2906,7 @@
    "crew_cost_per_map_hour.value": 1.375,
    "margin.value": 1,
    "violence.value.quiet_margin": 0.5,
-   "most.value": 2500
+   "most.value": 1000
   },
   "records/target/BOHEMIA_BOARD_SHELF.json": {
    "offers[id=qd-ae10].pay": 199,
@@ -2955,19 +2955,19 @@
    "bosses[10].tooth.tax": 3,
    "bosses[8].verb.item.price": 120,
    "bosses[9].verb.item.price": 13,
-   "bosses[9].lair.haul": 790,
-   "bosses[10].lair.haul": 820,
-   "bosses[11].lair.haul": 850,
-   "bosses[12].lair.haul": 880,
-   "bosses[13].lair.haul": 910,
-   "bosses[14].lair.haul": 940,
-   "bosses[15].lair.haul": 970,
-   "bosses[16].lair.haul": 1000,
-   "bosses[17].lair.haul": 1030,
-   "bosses[19].lair.haul": 1060,
-   "bosses[20].lair.haul": 1090,
-   "bosses[21].lair.haul": 1120,
-   "bosses[22].lair.haul": 1150,
+   "bosses[9].lair.haul": 110,
+   "bosses[10].lair.haul": 140,
+   "bosses[11].lair.haul": 170,
+   "bosses[12].lair.haul": 200,
+   "bosses[13].lair.haul": 230,
+   "bosses[14].lair.haul": 260,
+   "bosses[15].lair.haul": 290,
+   "bosses[16].lair.haul": 320,
+   "bosses[17].lair.haul": 350,
+   "bosses[19].lair.haul": 380,
+   "bosses[20].lair.haul": 410,
+   "bosses[21].lair.haul": 440,
+   "bosses[22].lair.haul": 470,
    "bosses[1].verb.home.day.batteries": 1,
    "bosses[3].verb.home.day.batteries": 1,
    "bosses[5].verb.home.day.batteries": 1,
@@ -3055,8 +3055,8 @@
   },
   "records/target/bb/renown.json": {
    "pay_mult.value.from": 1,
-   "pay_mult.value.to": 4.5,
-   "pay_mult.value.at": 4000
+   "pay_mult.value.to": 2.7,
+   "pay_mult.value.at": 4256
   },
   "records/target/BOHEMIA_HALL_PRICE.json": {
    "easier": 0.8
@@ -3120,12 +3120,12 @@
    "paid": "1 CAR BATTERY, 6 TOOL PACKS, 8 AA"
   },
   "job_at_the_top": {
-   "is": 2500,
+   "is": 1000,
    "how": "the dearest killing job (jb-ring-solar, 248) paid for the 13 men it deals a full company (x1.806 on its fights: 443), on FULL SHELVES (x1.5) at the top of CLOUT (x4.5 at 4000) in a town that calls you family (x1.15): 3447, held at the ceiling 2500",
    "paid": "10 CAR BATTERIES"
   },
   "job_short_at_the_top": {
-   "is": 2500,
+   "is": 1000,
    "how": "and the valley short of what it brings (x1.5): 5170, held at the ceiling 2500: the most one job can ever pay",
    "paid": "10 CAR BATTERIES"
   },

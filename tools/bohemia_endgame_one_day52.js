@@ -49,6 +49,13 @@ const HIRES = [
       loopSettleBats(bats, 'ENDGAME ONE: his day 52');
     }, [HIRES, DAY, BATS, FOLLOWERS]);
     await page.waitForTimeout(2500);
+    /* the danger reads first (a job's pay waits on the map's read; an unread job is the old sum) */
+    for (let t = 0; t < 24; t++) {
+      const r = await fr.evaluate((day) => { const P = BohemiaBoardShelf.mapPlaces(day) || []; let n = 0, ok = 0;
+        P.forEach(p => { (BohemiaBoardShelf.pick({ name: p.name, tier: p.tier }, day, { traits: p.traits || [], held: [], places: P }) || []).forEach(o => { n++; if (window.BohemiaJobDanger && BohemiaJobDanger.pay(o, p.name)) ok++; }); });
+        return { n, ok }; }, DAY);
+      if (r.ok >= r.n) break; await page.waitForTimeout(2500);
+    }
     out.company = await fr.evaluate(() => {
       const R = window.BohemiaRenown;
       return { men: crewCount(), levels: (window.BohemiaJobKinds && BohemiaJobKinds.rosterLevels()) || [], strength: partyRosterStrength(),
@@ -60,7 +67,8 @@ const HIRES = [
       const P = BohemiaBoardShelf.mapPlaces(day) || [], rows = [];
       P.forEach(p => { let L = []; try { L = BohemiaBoardShelf.pick({ name: p.name, tier: p.tier }, day, { traits: p.traits || [], held: [], places: P }) || []; } catch (e) {}
         L.forEach(o => { let paid = null; try { paid = loopJobPay(o.pay | 0, p.name, null, o); } catch (e) {}
-          rows.push({ place: p.name, tier: p.tier, id: o.id, title: o.title || o.name || o.id, skulls: o.skulls | 0, board: o.pay | 0, paid: paid | 0, waits: o.waits || o.clout_need || null }); }); });
+          let z = null; try { z = BohemiaJobDanger.pay(o, p.name); } catch (e) {}
+          rows.push({ place: p.name, tier: p.tier, id: o.id, title: o.title || o.name || o.id, skulls: o.skulls | 0, board: o.pay | 0, paid: paid | 0, read: !!z, worth: z ? z.worth : null }); }); });
       return { places: P.length, jobs: rows };
     }, DAY);
     const J = out.work.jobs, by = {};
@@ -72,8 +80,8 @@ const HIRES = [
       const W = []; let warned = null, started = null;
       for (let dd = Math.max(1, day - 20); dd <= 130; dd++) { DAY.day = dd; try { C.tick(); } catch (e) {}
         const s = C.status() || {}; const ph = s.phase || s.state || null;
-        if (!warned && (s.warned || ph === 'warned' || ph === 'rumour' || ph === 'rumours')) warned = dd;
-        if (!started && (s.live || ph === 'live' || ph === 'war' || s.kind && ph !== 'peace' && ph !== 'quiet' && ph !== 'warned' && ph !== 'rumours')) started = dd;
+        if (!warned && ph && ph !== 'calm') warned = dd;
+        if (!started && ph === 'live') started = dd;
         if (dd === day || dd === day + 1) W.push({ day: dd, status: JSON.parse(JSON.stringify(s)) }); }
       DAY.day = day;
       return { at_day: W, warned_on: warned, started_on: started, last: JSON.parse(JSON.stringify(C.status() || {})) };

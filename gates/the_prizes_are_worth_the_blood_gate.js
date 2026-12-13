@@ -45,7 +45,9 @@ ok('W6 sourced: ' + Object.keys(P.named_wiki.value).length + ' named worths off 
   Object.keys(P.named_wiki.value).length === 50 && /1403_Named Weapons/.test(P.named_wiki.source) && (P.twins.why || '').length > 100 && /bb_all\/0828/.test(P.lair.source || ''));
 const planted = N.rows.map((r, i) => i === 2 ? Object.assign({}, r, { want: r.plainValue * 3 }) : r);
 const was = by[N.rows[2].id].value; by[N.rows[2].id].value = N.rows[2].plainValue * 3; const red1 = w1(planted).length > 0; by[N.rows[2].id].value = was;
-const red3 = !(300 >= L.yard);
-ok('P1 planted: ' + N.rows[2].id + ' back at three times turns W1 red (' + red1 + '); a hoard of 300 under the hard job ' + L.yard + ' turns W3 red (' + red3 + ')', red1 && red3);
+/* RE-AIMED 12/13 (ENDGAME ONE, ask row 1128): the hard job is paid for the company now (job_pay.json danger.by_company), its median 102 against
+   the old 790, so 'a hoard back at 300' sits over it; the plant is a hoard ten under the hard job, which W3's own test must refuse */
+const plantHaul = Math.max(1, L.yard - 10), red3 = !(plantHaul >= L.yard && plantHaul >= band.min);
+ok('P1 planted: ' + N.rows[2].id + ' back at three times turns W1 red (' + red1 + '); a hoard of ' + plantHaul + ' under the hard job ' + L.yard + ' turns W3 red (' + red3 + ')', red1 && red3);
 console.log('\nTHE PRIZES ARE WORTH THE BLOOD: ' + pass + ' ok, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

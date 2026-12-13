@@ -1191,7 +1191,7 @@
       "count": 1
      }
     ],
-    "haul": 790,
+    "haul": 110,
     "word": "HIS WAGON’S STRONGBOX",
     "card": "{WORD}: +{haul} BATTERIES",
     "card_none": "HIS HOARD WAS ALREADY GONE",
@@ -1323,7 +1323,7 @@
       "count": 1
      }
     ],
-    "haul": 820,
+    "haul": 140,
     "word": "WHAT HIS COLLECTORS TOOK",
     "card": "{WORD}: +{haul} BATTERIES",
     "card_none": "HIS HOARD WAS ALREADY GONE",
@@ -1457,7 +1457,7 @@
       "count": 1
      }
     ],
-    "haul": 850,
+    "haul": 170,
     "word": "HIS LOOKOUT’S CACHE",
     "card": "{WORD}: +{haul} BATTERIES",
     "card_none": "HIS HOARD WAS ALREADY GONE",
@@ -1557,7 +1557,7 @@
       "count": 1
      }
     ],
-    "haul": 880,
+    "haul": 200,
     "word": "HIS CHAIR’S TAKE",
     "card": "{WORD}: +{haul} BATTERIES",
     "card_none": "HIS HOARD WAS ALREADY GONE",
@@ -1662,7 +1662,7 @@
       "count": 1
      }
     ],
-    "haul": 910,
+    "haul": 230,
     "word": "HIS PARLOR’S TAKE",
     "card": "{WORD}: +{haul} BATTERIES",
     "card_none": "HIS HOARD WAS ALREADY GONE",
@@ -1764,7 +1764,7 @@
       "count": 1
      }
     ],
-    "haul": 940,
+    "haul": 260,
     "word": "HIS KENNEL’S TAKE",
     "card": "{WORD}: +{haul} BATTERIES",
     "card_none": "HIS HOARD WAS ALREADY GONE",
@@ -1865,7 +1865,7 @@
       "count": 1
      }
     ],
-    "haul": 970,
+    "haul": 290,
     "word": "HIS CLINIC’S SAFE",
     "card": "{WORD}: +{haul} BATTERIES",
     "card_none": "HIS HOARD WAS ALREADY GONE",
@@ -1972,7 +1972,7 @@
       "count": 1
      }
     ],
-    "haul": 1000,
+    "haul": 320,
     "word": "WHAT HIS WATER BOUGHT",
     "card": "{WORD}: +{haul} BATTERIES",
     "card_none": "HIS HOARD WAS ALREADY GONE",
@@ -2079,7 +2079,7 @@
       "count": 1
      }
     ],
-    "haul": 1030,
+    "haul": 350,
     "word": "HIS FORGE’S TAKE",
     "card": "{WORD}: +{haul} BATTERIES",
     "card_none": "HIS HOARD WAS ALREADY GONE",
@@ -2249,7 +2249,7 @@
       "count": 1
      }
     ],
-    "haul": 1060,
+    "haul": 380,
     "word": "HIS PRO SHOP'S TILL",
     "card": "{WORD}: +{haul} BATTERIES",
     "card_none": "HIS HOARD WAS ALREADY GONE",
@@ -2366,7 +2366,7 @@
       "count": 1
      }
     ],
-    "haul": 1090,
+    "haul": 410,
     "word": "HIS LATE FEES",
     "card": "{WORD}: +{haul} BATTERIES",
     "card_none": "HIS HOARD WAS ALREADY GONE",
@@ -2479,7 +2479,7 @@
       "count": 1
      }
     ],
-    "haul": 1120,
+    "haul": 440,
     "word": "HIS RATION CARDS",
     "card": "{WORD}: +{haul} BATTERIES",
     "card_none": "HIS HOARD WAS ALREADY GONE",
@@ -2595,7 +2595,7 @@
       "count": 1
      }
     ],
-    "haul": 1150,
+    "haul": 470,
     "word": "HIS FREEZER LOG",
     "card": "{WORD}: +{haul} BATTERIES",
     "card_none": "HIS HOARD WAS ALREADY GONE",

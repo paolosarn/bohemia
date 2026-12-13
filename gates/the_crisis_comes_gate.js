@@ -54,11 +54,14 @@ const HOUSES = IDS.map(id => { const f = G[id] || {}, rel = {}; IDS.forEach(o =>
   return { id, power: +f.act1_power || 0, seats: [id], x: BASES[id].x, y: BASES[id].y, neutral: !!(f.protected_neutral || f.universally_respected || f.politically_neutral), rel }; });
 const NEUTRAL = HOUSES.filter(h => h.neutral).map(h => h.id);
 const say = (k, id) => id == null ? '' : (k === 'town' ? 'the ' + id + ' town' : 'the ' + id);
-/* the company as ours grows (tools/bohemia_world_most_jobs_fit.js: day 20 six men at level 3, day 50 nine at 5, day 90 twelve at 8) */
-const curve = (d) => { const pts = [[1, 3, 1], [20, 6, 3], [50, 9, 5], [90, 12, 8], [400, 12, 11]]; let a = pts[0], b = pts[pts.length - 1];
+/* the company as ours grows. RE-AIMED 12/13 (ENDGAME ONE, ask row 1128: 'It's day 52... I've run out of things to do'): the careful company
+   read off the live board (tools/bohemia_endgame_one_the_money_curve.js CAREFUL: men 3, 6 at day 12, 9 at 20, 11 at 30, 12 at 52, 13 at 100;
+   a level every nine days; its strength measured on the demo 129 at day 20, 179 at 30, 243 at 52), not the older jobs-fit guess (day 50
+   nine men at level 5, 162), which reached the strength floors a month after his company had nothing left to do */
+const curve = (d) => { const pts = [[1, 3], [8, 5], [12, 6], [20, 9], [30, 11], [52, 12], [100, 13], [400, 13]]; let a = pts[0], b = pts[pts.length - 1];
   for (let i = 0; i < pts.length - 1; i++) if (d >= pts[i][0] && d <= pts[i + 1][0]) { a = pts[i]; b = pts[i + 1]; break; }
-  const u = (d - a[0]) / Math.max(1, b[0] - a[0]), men = Math.round(a[1] + (b[1] - a[1]) * u), lv = a[2] + (b[2] - a[2]) * u;
-  return { men, strength: men * (10 + 2 * (lv - 1)) }; };
+  const u = (d - a[0]) / Math.max(1, b[0] - a[0]), men = Math.round(a[1] + (b[1] - a[1]) * u), lv = Math.min(11, 1 + Math.floor(d / 9));
+  return { men, strength: Math.min(12, men) * (10 + 2 * (lv - 1)) }; };
 function play(code, o) {
   o = o || {}; const rec = E.make(code), ev = []; let last = 0;
   for (let d = 1; d <= (o.days || 320); d++) {
@@ -89,10 +92,10 @@ const CODES = Array.from({ length: 40 }, (_, i) => 'C' + (i * 7919 + 1013).toStr
   /* F2 */
   const runs = CODES.map(cd => play(cd, { work: true, every: 4 }));
   const firstWarn = runs.map(r => (r.ev.find(e => e.kind === 'warning') || {}).day), firstStart = runs.map(r => (r.ev.find(e => e.kind === 'intro') || {}).day);
-  ok('F2 WARNED ON BATTLE BROTHERS\' DAY: the first warning on day ' + V.warn_day.join(' to ') + ' in every campaign (' + Math.min(...firstWarn) + ' to ' + Math.max(...firstWarn) + ')',
+  ok('F2 WARNED ON BATTLE BROTHERS\' DAY AT OUR PACE (ENDGAME ONE 12/13: x0.6): the first warning on day ' + V.warn_day.join(' to ') + ' in every campaign (' + Math.min(...firstWarn) + ' to ' + Math.max(...firstWarn) + ')',
     firstWarn.every(d => d >= V.warn_day[0] && d <= V.warn_day[1]), firstWarn.join(','));
-  ok('F2 STARTED ' + V.warn_to_start_days + '+ DAYS AFTER (' + Math.min(...firstStart) + ' to ' + Math.max(...firstStart) + ', Battle Brothers\' 80 to 100 band\'s low end with a strong company)',
-    firstStart.every((d, i) => d - firstWarn[i] >= V.warn_to_start_days && d <= 100), firstStart.join(','));
+  ok('F2 STARTED ' + V.warn_to_start_days + '+ DAYS AFTER (' + Math.min(...firstStart) + ' to ' + Math.max(...firstStart) + ', Battle Brothers\' 80 to 100 at our pace: the war live in the stretch he ran dry, by day 55)',
+    firstStart.every((d, i) => d - firstWarn[i] >= V.warn_to_start_days && d <= 55), firstStart.join(','));
   ok('F2 THE FIRST IS THE WAR (Battle Brothers\' suggested first: it burns no town)', runs.every(r => r.st.history[0] && r.st.history[0].kind === 'war'), runs.map(r => (r.st.history[0] || {}).kind).join(','));
   const climaxFirst = runs.every(r => { const o = r.ev.find(e => e.kind === 'outro'), c = r.ev.find(e => e.kind === 'climax'); return o && c && c.day <= o.day; });
   ok('F2 IT RUNS TO ITS END: the last fight is posted, then the outro, in every campaign', climaxFirst && runs.every(r => r.st.ended >= 1));

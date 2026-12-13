@@ -42,7 +42,7 @@ of day 52's jobs read inside 10 seconds).
 
 | thing | what is there at day 52 | what it pays |
 |---|---|---|
-| THE BOARDS | 13 places, 19 jobs dealt | 1 skull 50 / 388 / 1,233 (min / median / max); 2 skulls 111 / 796 / 2,500; 3 skulls 186 / 1,255 / 2,117. A 2-skull job hits the one-job ceiling, 2,500 |
+| THE BOARDS | 13 places, 19 jobs dealt | the careful company's day-52 board after the reads: 52 / 1,404 / 2,495 / 2,500 (min / median / p75 / max); a 1-skull job pays 1,760 and a 2-skull one hits the one-job ceiling, 2,500 |
 | THE CRISIS | NOTHING YET. This valley warns on day 58 and starts the war on day 78 (CRISIS ONE's band: warned 50 to 60, started 70 to 80, Battle Brothers' 50 to 70 / 80 to 100). At his day 52 the map is calm and nobody has said a word | the war's jobs, when it comes |
 | THE GOALS | 14 Battle Brothers ambitions. Offered at day 52: A TOWN ON OUR SIDE, A PLACE FOUND AND PUT DOWN. The list ends at 2,750 followers (Glorious). No goal points at a boss, a legendary place, the crisis, a famed set, a great man, a big fight, a bank to build | +100 followers each (250 the named piece) |
 | THE BOSSES | 23 (boss_act_one.json); 13 keep a hoard | the hoards 790 to 1,150 each, 12,500 together, and what each gives his place (rule 568) |
@@ -60,27 +60,32 @@ are never sold (rule 493(c)). Implants 3,000 to 17,500 (CLINIC ONE: an endgame p
 His place's builds cost goods, not batteries.
 
 Ten men in the best plain kit on the shelves: about 10 x (700 + 350 + 330) = 13,800. With 40,000 he buys that out on one visit
-and has 26,000 left. The careful company's day-52 income (section 5: about 790 a day) buys one man's whole best kit every 1.7
-days. Nothing on a shelf is a chase.
+and has 26,000 left. The careful company's day-52 income (section 5: about 1,320 a day net) buys one man's whole best kit every day. Nothing on a shelf is a chase.
 
 ## 5. WHERE THE MONEY COMES FROM AND WHERE IT GOES (the careful company, the live board)
 
-| day | men | strength | followers | CLOUT | the night | jobs read | paid min / median / p75 / max |
-|---|---|---|---|---|---|---|---|
-| 5 | 4 | 43 | 177 | x1.15 | 12 | 13 | 19 / 74 / 110 / 430 |
-| 12 | 6 | 75 | 488 | x1.43 | 22 | 14 | 58 / 92 / 139 / 534 |
-| 20 | 9 | 129 | 903 | x1.79 | 32 | 14 | 30 / 121 / 150 / 362 |
-| 30 | 11 | 179 | 1,469 | x2.29 | 46 | 20 | 38 / 216 / 371 / 1,137 |
-| 40 | 11 | 201 | 2,082 | x2.82 | 46 | 22 | 47 / 546 / 804 / 1,874 |
-| 52 | 12 | 243 | 2,832 | x3.48 | 58 | 19 | 52 / 585 / 1,175 / 1,832 |
-| 70 | 12 | 291 | 4,065 | x4.5 | 64 | 18 | 74 / 540 / 1,910 / 2,500 |
-| 100 | 13 | 363 | 6,254 | x4.5 | 81 | 20 | 74 / 1,472 / 2,207 / 2,500 |
+CORRECTED IN THE SAME ROUND, BEFORE ANY BUILD SHIPPED: the first reading of this table read the boards the moment a deal landed,
+before the map's danger reads were in, so every job was its OLD sum (the fallback), not the number the purse pays. Both tools now wait
+for every job's read (measured: 10 to 30 seconds a day). The table below is the true before, read on clean main (a worktree of
+1f33f28ba) after the reads: records/target/endgame_one/money_curve_before.json.
 
-CASH ON HAND (buying nothing): day 12 1,046; day 30 4,776; DAY 52 17,751; day 70 33,912; day 100 71,486.
-A DAY AROUND DAY 52: in 654 from jobs, 61 from hoards, 76 from spoils; out 57 for the night. Net about +730 a day.
-ALL 100 DAYS: jobs 59,437 (78%), hoards 10,340 (14%), spoils 6,736 (9%); the night 5,177.
+| day | men | strength | followers | CLOUT | the night | jobs read | paid min / median / p75 / max | band worth (median) |
+|---|---|---|---|---|---|---|---|---|
+| 5 | 4 | 43 | 177 | x1.15 | 12 | 13 | 21 / 141 / 179 / 398 | 640 |
+| 12 | 6 | 75 | 488 | x1.43 | 22 | 14 | 43 / 169 / 176 / 616 | 550 |
+| 20 | 9 | 129 | 903 | x1.79 | 32 | 14 | 27 / 400 / 454 / 650 | 1,150 |
+| 30 | 11 | 179 | 1,469 | x2.29 | 46 | 20 | 34 / 519 / 587 / 1,979 | 1,250 |
+| 40 | 11 | 201 | 2,082 | x2.82 | 46 | 22 | 42 / 804 / 1,079 / 2,500 | 1,525 |
+| 52 | 12 | 243 | 2,832 | x3.48 | 58 | 19 | 52 / 1,404 / 2,495 / 2,500 | 2,355 |
+| 70 | 12 | 291 | 4,065 | x4.5 | 64 | 18 | 95 / 2,295 / 2,500 / 2,500 | 3,005 |
+| 100 | 13 | 363 | 6,254 | x4.5 | 81 | 20 | 452 / 2,500 / 2,500 / 2,500 | 4,750 |
 
-His real 40,000 is twice the careful company's: he took the dearest jobs, sold what he won, and ran more fights. Either way
+CASH ON HAND (buying nothing): day 12 1,387; day 30 7,232; DAY 52 27,018; day 70 51,652; day 100 96,270.
+A DAY AROUND DAY 52: in 1,237 from jobs, 61 from hoards, 76 from spoils; out 57 for the night. Net about +1,320 a day.
+ALL 100 DAYS: jobs 84,221 (83%), hoards 10,340 (10%), spoils 6,736 (7%); the night 5,177.
+By day 70 the median job hits the one-job ceiling (2,500): every job a late company takes pays the most a job can pay.
+
+His real 40,000 is half again the careful company's 27,018: he took the dearest jobs, sold what he won, ran more fights. Either way
 the shape is the same: THE SPEND IS BATTLE BROTHERS' AND THE INCOME IS ABOUT TEN TIMES IT.
 
 - THE SPEND IS IN LINE: 57 a night for twelve at day 52 against Battle Brothers' about 53 (530 crowns: a mixed twelve's wages,
@@ -91,17 +96,17 @@ the shape is the same: THE SPEND IS BATTLE BROTHERS' AND THE INCOME IS ABOUT TEN
      under 1.35, never over 2.7 (at 4,256). Ours paid a day-52 company x3.48 where Battle Brothers pays x2.3.
   2. A job's pay grows twice with the company. Its fight part is the worth of the bands it deals (JOBS NINE, rule 563), and
      the bands grow with the company's strength (the party math, Battle Brothers' own): 3,000 to 5,400 worth at day 52 against
-     about 600 to 1,000 at day 12. Battle Brothers grows the party with the roster but NOT the pay ('Renown does not factor into
+     about 550 at day 12 (the medians above). Battle Brothers grows the party with the roster but NOT the pay ('Renown does not factor into
      contract difficulty, but it does factor heavily into contract rewards'; roster strength sets the difficulty only). So a
      late job was paid once for the name and again for the size.
   3. The one-job ceiling is 2,500 (job_pay.json most, ten car batteries). Battle Brothers' dearest contract is about 9,900
      crowns, 990 of ours.
   4. A boss's hoard (790 to 1,150) is computed at the old top of CLOUT (x4.5): each is ten of Battle Brothers' day-50 contracts.
 - BATTLE BROTHERS AT DAY 50 (the research, s1.5): a 2-skull job pays 630 to 705 crowns (63 to 71 of ours), a 3-skull 915 to
-  1,025 (92 to 103), the dearest kind 4,600 to 5,100 (460 to 510). Ours at day 52: p75 1,175, median 585.
+  1,025 (92 to 103), the dearest kind 4,600 to 5,100 (460 to 510). Ours at day 52: p75 2,495, median 1,404.
 - BATTLE BROTHERS' CASH (no source prints it; the designers' own ambition lines are the proxy, s1.6): a few thousand to
   10,000 crowns at day 50 (300 to 1,000 of ours), 10,000 to 30,000 at day 100 (1,000 to 3,000), and above 30,000 counts as rich
-  (an event raises every wage). That is a company that buys its kit. Ours, buying nothing, holds 17,751 at day 52.
+  (an event raises every wage). That is a company that buys its kit. Ours, buying nothing, holds 27,018 at day 52.
 - Battle Brothers also TAXES A HOARD: 'Player Is Rich' (over 30,000 crowns, every man's wage +4) and 'Greedy Demands Raise'
   (over 4,000, +8 a day). We have none.
 
@@ -150,14 +155,81 @@ Every line from reference/library/grok/wiki/PAGES_ALL.tar.gz (bb_all/<file>), re
 | legendary places with a fight and a prize | LACK (a mark and a find pay) | world_state.json |
 | great men by place, and a reason for 20 | HALF: 6% a slot by tier only, levels 2 to 3 | rare_recruits.json |
 
-## 8. STEP 2: WHAT THIS LANE BUILDS (in this order), AND THE AFTER NUMBERS
+## 8. STEP 2: WHAT THIS LANE BUILT (BUILD 12/13l - THE LATE GAME IS WORTH IT)
 
-1. THE MONEY: CLOUT on Battle Brothers' own curve; the fight part of a job's pay grows slower than the band (bigger bands still
-   pay more, never in a straight line); the one-job ceiling at Battle Brothers' dearest contract; the hoards re-worked through
-   their own tool. Nothing a save holds is taken.
-2. THE CRISIS ON ITS OWN, AT OUR PACE: warned and started in the band Battle Brothers uses for its first crisis, scaled to the
-   day our company reaches the same strength.
-3. GOALS THAT POINT AT THE NEXT BIG THING: Battle Brothers' late ambitions in our words, each reading a fact the game counts.
-4. THE HUNT FOR KILLERS: great men by the kind of place, more of them as the name grows, and the reason to want twenty.
+1. THE MONEY AT BATTLE BROTHERS' CURVE (nothing a save holds is taken: every change is to what is paid from now on)
+   - CLOUT on pay is Battle Brothers' own formula (renown.json pay_mult.value.curve; engine/bohemia_renown.js payMult): x1 for a
+     nobody, a ramp to x1.35 at 720 followers, then (followers x 0.003) ^ 0.39, never over x2.7. Day 52's x3.48 is x2.3; day 70's
+     x4.5 is x2.65.
+   - THE PAY GROWS BY THE NAME, NOT BY THE SIZE (job_pay.json danger.by_company: from_strength 45, exp 1.1; engine/bohemia_job_pay.js
+     fromDanger; slices/bohemia_job_danger.js hands the company's strength, and the town's screen carries it with the contract so the
+     board's number is the number paid): the price a point of danger is held for a company up to strength 45 (the start's crew) and
+     falls past it, so a stronger company's bigger band pays what the smaller company's band paid it (Battle Brothers: roster strength
+     sets the difficulty, renown the reward). On one day, for one company, a harder job still pays more (rule 563 stands).
+   - THE ONE-JOB CEILING is Battle Brothers' dearest contract at ten to one, 1,000 (was 2,500; the one table's band moved with it).
+   - THE BOSSES' HOARDS are re-worked through their own rule and tool ('at least the hard job a company built for the bosses is
+     offered', now as that company is paid it): 110 to 470 (were 790 to 1,150).
+   - THE SINKS were already Battle Brothers' at ten to one (the shelves' worth, the retinue, wages x1.1 a level, food a man a night,
+     implants at CLINIC ONE's endgame prices); with the income in line they are a chase again (s9).
+2. THE CRISIS ON ITS OWN, AT OUR PACE (party_math.json crisis): warned on day 32 to 38 (+5 on NEW HERE), the war live 14 days
+   after (day 46 to 52), the next 50 to 100 days after the last ends; both of Battle Brothers' strength floors kept, so a slow company
+   still waits. Was warned 50 to 60, live 70 to 80: his day 52 was calm. CRISIS ONE's own gate re-aimed to the careful company read
+   off the live board (it had a slower guess of our company).
+3. GOALS THAT POINT AT THE NEXT BIG THING (records/target/bb/ambitions.json, eight new rows, each a Battle Brothers ambition page in
+   the dump with its reward; slices/bohemia_company_goals.js late() hands their facts): THE NEXT BIG ONE (a boss still standing;
+   Defeat Kraken), A NAMED SET (a named weapon, coat and helmet: the champions carry them; Named Item Set), A LEGEND FOUND (Discover
+   Unique Locations), END IT (the crisis at his hand, on the list only while one is live; Defeat Civil War), TWELVE OF THEM, ALL DOWN
+   (Win Against 12, 250), A MAN WITH THE GIFT (three stars in three stats; Have Talent, day 40), FIVE THOUSAND BANKED (Have 50,000
+   Crowns), 8,000 FOLLOWERS (Invincible). The list no longer ends at 2,750 followers.
+4. THE HUNT FOR KILLERS (rare_recruits.json hunt; slices/BOHEMIA_SETTLEMENT_SCREEN.html rareHunt): a post's slot holds a rare man at
+   the table's 6 in 100 x the place (a fortress x1.6, a camp x0.6: Battle Brothers' great men stand by the kind of place) x the
+   company's name (x1 for a nobody to x2 at THE LEGEND). At THE LEGEND a fortress's slot is a rare man 19 times in 100. A MAN WITH THE
+   GIFT is the goal for it, and TWENTY MEN (already a goal) is the reason: 'the hurt can sit one out now', Battle Brothers' own.
 
-(The after numbers land below this line in the same record when the build ships.)
+## 9. BEFORE AND AFTER (the careful company, the live board after the danger reads; records/target/endgame_one/money_curve_before.json
+## and money_curve_after.json; node tools/bohemia_endgame_one_the_money_curve.js)
+
+| | before (main 1f33f28ba) | after (12/13l) |
+|---|---|---|
+| batteries at day 12 | 1,387 | 1,209 |
+| batteries at day 30 | 7,232 | 2,918 |
+| BATTERIES AT DAY 52 | 27,018 | 7,680 |
+| batteries at day 70 | 51,652 | 13,238 |
+| batteries at day 100 | 96,270 | 24,168 |
+| the p75 job at day 12 / 30 / 52 / 100 | 176 / 587 / 2,495 / 2,500 | 113 / 128 / 286 / 377 (the war's contracts 755 to 1,000 from day 46) |
+| a day around day 52, in | jobs 1,237, hoards 61, spoils 76 | jobs 193, hoards 15, spoils 76 |
+| a day around day 52, out | the night 57 | the night 57 |
+| the night against Battle Brothers' (12 men, day 50) | 57 against 53 | the same |
+
+His real 40,000 was 1.48 times the careful company's 27,018; played the same way, the same company now holds about 11,400 at day
+52. THE BAND the gate holds (TUNING's one table, section Z): day 52 2,000 to 9,000, day 100 4,000 to 30,000. Battle Brothers' careful
+company is about 2,500 at day 50 (no source prints it; the designers' own ambition lines are the proxy: Have 10,000 Crowns offered
+under 9,000 after Make Nobles Aware); ours runs a job every 1.9 days to its 3 (x1.6), the default start is FULL SHELVES (x1.5), and
+rule 117 puts ours a little easier (x1.3): about 7,800, plus the bosses' hoards; by day 100 the war's contracts carry it further.
+
+WHAT THE BATTERIES BUY NOW, AND HOW FAST: around day 52 the careful company nets about 227 a day (was about 1,320). One man's best
+plain kit (a coat about 700, a helmet about 350, a weapon about 330) is six days of it (was one); twelve men's is 73 days; an implant
+is 13 to 77 days. The shelves are a chase again, and a named set only comes off champions.
+
+THINGS LEFT TO DO AT DAY 52 (before: the boards and nothing else; the crisis not yet warned; the goals ended at 2,750):
+- the war is live (warned from day 32 to 38, live 46 to 52): sieges to break, convoys, the side he picks, the last fight;
+- the goals go on: the next boss, a named set off the champions, a legend, END IT, twelve down, a man with the gift, five thousand
+  banked, 8,000 followers (P3 of the gate: with the fourteen early goals kept, day 52 offers three of these);
+- the hunt: the forts' halls deal a rare man x1.6, and the name doubles it by THE LEGEND;
+- the money has somewhere to go: the best plain kit for twelve, implants, the retinue, his place.
+
+## 10. PICTURES, AND HIS STANDING SCREEN LAWS (records/target/endgame_one/, the demo on a phone, upright and on its side)
+
+- day52_feed_phone_portrait.png / _landscape.png: his day 52 walked there day by day from day 28 by the map's own crisis clock (a
+  company of his size, strength 297), the early goals kept. THE phone in its corner on THE FEED: WHAT DO WE GO AFTER? A NAMED SET 0 OF
+  3, TWELVE OF THEM, ALL DOWN 0 OF 12, THE NEXT BIG ONE 0 OF 1. On the way his best man told the war's rumours on his own (warned day
+  39 on NEW HERE, told on days 43, 46, 49 and 52: 'Heard on the road: Two boys with new rifles and no idea how to hold them. Somebody
+  is paying for an army.'; records/target/endgame_one/shots.json); in this picture the map's voice is held by a first-minute teach line
+  ('Tap anywhere on the map...', TEACH's, there because the picture skips his first minute), so the rumours are on the FEED below the
+  goals, not on the glass. Law 1 (every button on the phone): the goals are pressed on the phone. Law 2, law 3, law 8 (nothing pops
+  up; text from a mouth): kept. Laws 4 to 7 and 9 to 16: nothing of this build is drawn on the map, in the fight or in a minigame.
+- fortress_hall_legend_phone_portrait.png / _landscape.png: a fortress's hiring hall at THE LEGEND (4,000 followers), its slots at
+  19.2 in 100 a rare man (the table's 6 x1.6 the fortress x2 the name; was 6 in every town and fortress at every name). This week's
+  roll, a raided town's halved post of four, holds none (four slots at 19.2 is a rare man in about 57 weeks of 100); the first run of
+  the tool, on day 1's week, dealt EMMETT NOVAK, ROAD RAIDER, RARE, LEVEL 3, POLE HOOK at the same hall. The hall is the town screen's
+  own (STORE and UI lanes'); this build changed only how often a rare man stands in it.

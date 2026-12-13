@@ -59,17 +59,29 @@ async function readDays(days, opts) {
     for (const day of days) {
       const men = menAt(day), lv = levelAt(day), fol = followersAt(day);
       const H = []; for (let i = 0; i < Math.max(0, men - 3); i++) H.push({ name: 'CAREFUL ' + (i + 1), background: BGS[i % BGS.length], level: lv });
-      out.days[day] = await fr.evaluate(([H, day, lv, fol]) => {
+      await fr.evaluate(([H, day, lv, fol]) => {
         localStorage.setItem('bohemia.hired.v1', JSON.stringify(H));
         try { (LOOP.start.company || []).forEach(m => { m.level = lv; }); } catch (e) {}
         DAY.day = day;
         try { const s = BohemiaRenown.score(); if (fol - s) BohemiaRenown.add(fol - s, 'ENDGAME ONE: the careful company', 'endgame-one-curve-' + day + '-' + Math.random()); } catch (e) {}
+      }, [H, day, lv, fol]);
+      /* THE DANGER READS FIRST: a job's pay waits on the map's danger read (planned in a budget, slices/bohemia_job_danger.js); a read not
+         in yet is the old sum, so the board is read only once every job on it has its read (measured: about 10 seconds at day 52) */
+      let waited = 0;
+      for (let t = 0; t < 24; t++) {
+        const r = await fr.evaluate((day) => { const P = BohemiaBoardShelf.mapPlaces(day) || []; let n = 0, ok = 0;
+          P.forEach(p => { (BohemiaBoardShelf.pick({ name: p.name, tier: p.tier }, day, { traits: p.traits || [], held: [], places: P }) || []).forEach(o => { n++; if (BohemiaJobDanger.pay(o, p.name)) ok++; }); });
+          return { n, ok }; }, day);
+        if (r.ok >= r.n) break; await d.page.waitForTimeout(2500); waited += 2.5;
+      }
+      out.days[day] = await fr.evaluate(([H, day, lv, fol]) => {
         const P = BohemiaBoardShelf.mapPlaces(day) || [], jobs = [];
         P.forEach(p => { let L = []; try { L = BohemiaBoardShelf.pick({ name: p.name, tier: p.tier }, day, { traits: p.traits || [], held: [], places: P }) || []; } catch (e) {}
           L.forEach(o => { let paid = 0, z = null; try { paid = loopJobPay(o.pay | 0, p.name, null, o) | 0; } catch (e) {} try { z = BohemiaJobDanger.pay(o, p.name); } catch (e) {}
-            jobs.push({ place: p.name, tier: p.tier, id: o.id, skulls: o.skulls | 0, paid, worth: z ? z.worth : null, base: z ? z.pay : null }); }); });
+            jobs.push({ place: p.name, tier: p.tier, id: o.id, skulls: o.skulls | 0, paid, read: !!z, worth: z ? z.worth : null, base: z ? z.pay : null, time: z ? z.time : null, fight: z ? z.fight : null, company: z ? z.company : null }); }); });
         let night = 0, wages = 0; try { wages = billWages(); night = wages + Math.round(crewCount() * ((typeof BILL !== 'undefined' && BILL.per_man) || 2)); } catch (e) {}
-        return { day, men: crewCount(), strength: Math.round(partyRosterStrength()), followers: BohemiaRenown.score(), payMult: +BohemiaRenown.payMult().toFixed(3), wages, night, jobs };
+        let start = null; try { start = { mult: LOOP.start.mult, pay: LOOP.start.pay, origin: LOOP.start.origin }; } catch (e) {}
+        return { day, start, unread: jobs.filter(j => !j.read).length, men: crewCount(), strength: Math.round(partyRosterStrength()), followers: BohemiaRenown.score(), payMult: +BohemiaRenown.payMult().toFixed(3), wages, night, jobs };
       }, [H, day, lv, fol]);
     }
   } catch (e) { out.error = String(e && e.stack || e).slice(0, 500); }
@@ -114,13 +126,13 @@ async function run(opts) {
     const w = r.jobs.map(j => j.worth).filter(n => n != null);
     return { day: d, men: r.men, strength: r.strength, followers: r.followers, payMult: r.payMult, night: r.night, jobs: paid.length,
       paid_min: Math.min.apply(null, paid), paid_med: pct(paid, 0.5), paid_p75: pct(paid, 0.75), paid_max: Math.max.apply(null, paid), worth_med: w.length ? pct(w, 0.5) : null }; });
-  return { careful: CAREFUL, table, sum, errs: read.errs, error: read.error || null };
+  return { careful: CAREFUL, table, sum, errs: read.errs, error: read.error || null, read: opts.raw ? read.days : undefined };
 }
 
-module.exports = { run, CAREFUL };
+module.exports = { run, integrate, CAREFUL };
 if (require.main === module) (async () => {
   const i = process.argv.indexOf('--days'), days = i > 0 ? process.argv[i + 1].split(',').map(Number) : undefined;
-  const r = await run({ days });
+  const r = await run({ days, raw: process.argv.includes('--raw') });
   if (process.argv.includes('--json')) { console.log(JSON.stringify(r, null, 1)); return; }
   console.log('THE MONEY CURVE (the live board, a careful company)');
   console.log('day  men  str  followers  xpay  night  jobs   paid min/median/p75/max     band worth (median)');

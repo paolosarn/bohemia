@@ -12075,6 +12075,16 @@ GATES = [
      "(rows, the ten-to-one rule, a source on every row), R2 every live price off its target by more than the file's share (0.25, plus "
      "half a battery for rounding), the worst first, by group, and R3 every price that moved since the file was written. --all lists "
      "every off row and the pieces no shelf sells; --strict exits 1 only if the file cannot be read. About 2 seconds", True),
+    ('THE LATE GAME IS WORTH IT', ['node', 'gates/the_late_game_is_worth_it_gate.js'],
+     "ENDGAME ONE gate, 12/13, VAMILY ask row 1128 (Paolo: 'It's day 52, and I have 10 certified killers, and I have 40K batteries. I've "
+     "run out of things to do'): F1 CLOUT is Battle Brothers' curve (x1.35 at 720 to x2.7 at 4,256, the Game Guide); F2 the one-job ceiling "
+     "is its dearest contract (1,000); F3 the pay grows by the name, not by the band (job_pay.json danger.by_company), a harder job on one "
+     "day still pays more (rule 563); F4 forty careful companies are warned on day 32 to 38 and the war is live by 55, a weak one never; F5 "
+     "eight late goals (the next boss, a named set, a legend, end it, twelve down, the gift, five thousand, 8,000), each its fact and its wiki "
+     "line; F6 the hunt: a fortress x1.6, a camp x0.6, the name to x2. On the demo: P1 a careful company read off the live board holds 2,000 "
+     "to 9,000 at day 52 and 4,000 to 30,000 at day 100 (was 27,018 and 96,270; now 7,680 and 24,168); P2 the crisis warns and starts by itself; P3 with the early "
+     "goals kept day 52 offers late ones; P4 a fortress's hall at THE LEGEND reads the hunt. --plant clout / --plant crisis turn F1 / F4 red. "
+     "LATE_FILES=1 the files alone (2 s). About 8 minutes", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

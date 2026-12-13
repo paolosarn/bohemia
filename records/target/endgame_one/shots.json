@@ -1,0 +1,80 @@
+[
+ {
+  "profile": "phone_portrait",
+  "shots": [
+   "records/target/endgame_one/day52_feed_phone_portrait.png",
+   "records/target/endgame_one/fortress_hall_legend_phone_portrait.png"
+  ],
+  "errs": [],
+  "goals": {
+   "strength": 297,
+   "offer": [
+    "A NAMED SET",
+    "TWELVE OF THEM, ALL DOWN",
+    "THE NEXT BIG ONE"
+   ],
+   "crisis": {
+    "phase": "warning",
+    "name": "THE DAM WAR",
+    "warnDay": 39
+   },
+   "firstWarn": 39,
+   "said": [
+    "43: Heard on the road: A man counting graves he hasn't dug yet. 'It always starts with the power,' he says.",
+    "46: Heard on the road: The water truck didn't come this week. The driver said the road by the dam has checkpoints now.",
+    "49: Heard on the road: A lady selling cells by the road: 'they're buying up every battery in the valley, mijo. Somebody is getting ready.'",
+    "52: Heard on the road: Two boys with new rifles and no idea how to hold them. Somebody is paying for an army."
+   ]
+  },
+  "hall": {
+   "tier": "fortress",
+   "chance": 0.192,
+   "hunt": {
+    "tier": 1.6,
+    "name": 2,
+    "mult": 3.2
+   },
+   "rares": 0,
+   "men": 4
+  }
+ },
+ {
+  "profile": "phone_landscape",
+  "shots": [
+   "records/target/endgame_one/day52_feed_phone_landscape.png",
+   "records/target/endgame_one/fortress_hall_legend_phone_landscape.png"
+  ],
+  "errs": [],
+  "goals": {
+   "strength": 297,
+   "offer": [
+    "A NAMED SET",
+    "TWELVE OF THEM, ALL DOWN",
+    "THE NEXT BIG ONE"
+   ],
+   "crisis": {
+    "phase": "warning",
+    "name": "THE DAM WAR",
+    "warnDay": 39
+   },
+   "firstWarn": 39,
+   "said": [
+    "43: Heard on the road: A man counting graves he hasn't dug yet. 'It always starts with the power,' he says.",
+    "46: Heard on the road: The water truck didn't come this week. The driver said the road by the dam has checkpoints now.",
+    "49: Heard on the road: A lady selling cells by the road: 'they're buying up every battery in the valley, mijo. Somebody is getting ready.'",
+    "52: Heard on the road: Two boys with new rifles and no idea how to hold them. Somebody is paying for an army."
+   ]
+  },
+  "hall": {
+   "tier": "fortress",
+   "chance": 0.192,
+   "hunt": {
+    "tier": 1.6,
+    "name": 2,
+    "mult": 3.2
+   },
+   "rares": 0,
+   "men": 4
+  }
+ }
+]
