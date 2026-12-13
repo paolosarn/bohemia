@@ -1,0 +1,82 @@
+{
+ "size": "844x390",
+ "looks": {
+  "A": {
+   "card": {
+    "id": "colossus",
+    "name": "BUILT LIKE A DOOR",
+    "tier": 1,
+    "state": "can",
+    "short": "+25% HEALTH. Fewer bad wounds. Nothing shoves him.",
+    "spent": 2,
+    "main": false,
+    "icon": "perk_icons_tape/colossus.png"
+   },
+   "pk": "26",
+   "tree": [
+    338,
+    114,
+    494,
+    273
+   ],
+   "drawn": 51,
+   "squares": 51,
+   "pic": "03_mockup_A_sideways.png"
+  },
+  "B": {
+   "card": {
+    "id": "colossus",
+    "name": "BUILT LIKE A DOOR",
+    "tier": 1,
+    "state": "can",
+    "short": "+25% HEALTH. Fewer bad wounds. Nothing shoves him.",
+    "spent": 2,
+    "main": false,
+    "icon": "perk_icons_tape/colossus.png"
+   },
+   "pk": "26",
+   "tree": [
+    338,
+    114,
+    494,
+    273
+   ],
+   "drawn": 51,
+   "squares": 51,
+   "pic": "04_mockup_B_sideways.png"
+  },
+  "C": {
+   "card": {
+    "id": "colossus",
+    "name": "BUILT LIKE A DOOR",
+    "tier": 1,
+    "state": "can",
+    "short": "+25% HEALTH. Fewer bad wounds. Nothing shoves him.",
+    "spent": 2,
+    "main": false,
+    "icon": "perk_icons_tape/colossus.png"
+   },
+   "pk": "26",
+   "tree": [
+    338,
+    114,
+    494,
+    273
+   ],
+   "drawn": 51,
+   "squares": 51,
+   "pic": "05_mockup_C_sideways.png"
+  }
+ },
+ "man": {
+  "i": 1,
+  "name": "DESI",
+  "level": 5,
+  "points": 2,
+  "perks": [
+   "fast_adaptation",
+   "crippling_strikes"
+  ],
+  "renderer": true
+ }
+}

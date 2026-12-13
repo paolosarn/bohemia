@@ -1,0 +1,41 @@
+{
+ "size": "390x844",
+ "page": "demo",
+ "tag": "before",
+ "door": true,
+ "man": {
+  "i": 1,
+  "name": "DESI",
+  "level": 5,
+  "points": 2,
+  "perks": [
+   "fast_adaptation",
+   "crippling_strikes"
+  ]
+ },
+ "pics": [
+  "03_before_the_stats_screen.png",
+  "04_before_one_perk_read.png"
+ ],
+ "glass": {
+  "tree": {
+   "x": 12,
+   "y": 342,
+   "w": 366,
+   "h": 266
+  },
+  "squares": 51,
+  "states": {
+   "had": 2,
+   "can": 24,
+   "shut": 25
+  },
+  "noIcon": [],
+  "sizes": [
+   "26x26"
+  ],
+  "words": "THE COMPANY · DESI 2 POINTS TO SPEND A point every level up to 11, one more at 12. ROW 1 ROW 2 ROW 3 ROW 4 AFTER 3 PERKS ROW 5 AFTER 4 PERKS ROW 6 AFTER 5 PERKS ROW 7 AFTER 6 PERKS",
+  "inner": "390x844"
+ },
+ "said": "DECOY ROW 3: Once a fight (4 AP): set down a cardboard cutout of him. They go for it until it falls. TAP AGAIN TO TAKE IT"
+}
