@@ -2645,19 +2645,37 @@
     gx.imageSmoothingEnabled = b.w < q.P.w; gx.drawImage(dk ? dark(q.im) : q.im, b.x, b.y, b.w, b.h); gx.imageSmoothingEnabled = false;
     return { x: b.x, y: b.y, w: b.w, h: b.h };
   }
+  /* MAP TWO 12/13 (__THE_NAMES_ARE_DRAWN_LAST__, BOHEMIA_CITY_WORLD.html): a name is handed to the map's late pass (root.mapLatePlate),
+     painted with the towns' after everybody walking (a crewman's head cut 'THE KITCHEN' in half), stepping up or waiting when another
+     name stands there; a page without the map draws it at once, as before */
+  function late(gx, box, paint, o) { if (typeof root.mapLatePlate === 'function' && root.mapLatePlate(box, paint, o)) return; gx.save(); paint(gx, 0); gx.restore(); }
   function plate(gx, t, sx, sy, col) {
     var f = 'monospace'; try { if (typeof FACE === 'function') f = FACE('casing'); } catch (e) {}
     var k = ppc(), px = Math.round(10 * k); gx.font = '700 ' + px + 'px ' + f; var w = Math.ceil(gx.measureText(t).width) + Math.round(8 * k), hh = Math.round(14 * k);
-    gx.fillStyle = 'rgba(10,8,6,0.82)'; gx.fillRect(Math.round(sx - w / 2), Math.round(sy), w, hh);
-    gx.fillStyle = col; gx.textBaseline = 'top'; gx.fillText(t, Math.round(sx - w / 2 + 4 * k), Math.round(sy + 2 * k));
+    /* MAP TWO 12/13 (rule 608(a), slices/bohemia_map_says_less.js glassFit, the one answer every other name asks): his place on the glass,
+       its whole plate slides inside it; his place off the glass, no plate (it hung off the glass's edge up close and waited) */
+    var ML = root.BohemiaMapLess && root.BohemiaMapLess.on ? root.BohemiaMapLess : null;
+    if (ML && ML.glassFit) { var fx = ML.glassFit(sx - w / 2, sy, w, hh, sx, sy); if (fx == null) return; sx = fx + w / 2; }
+    late(gx, [Math.round(sx - w / 2), Math.round(sy), w, hh], function (x, dy) {
+      x.font = '700 ' + px + 'px ' + f;
+      x.fillStyle = 'rgba(10,8,6,0.82)'; x.fillRect(Math.round(sx - w / 2), Math.round(sy + dy), w, hh);
+      x.fillStyle = col; x.textBaseline = 'top'; x.fillText(t, Math.round(sx - w / 2 + 4 * k), Math.round(sy + dy + 2 * k));
+    }, { rank: 2, t: t });
   }
   /* (6) his place's name once he is down: no box, no colour, small and quiet under the place itself, and only when it is close */
   function quiet(gx, t, sx, sy) {
     var f = 'monospace'; try { if (typeof FACE === 'function') f = FACE('casing'); } catch (e) {}
-    var k = ppc(); gx.font = '400 ' + Math.round(9 * k) + 'px ' + f; gx.textAlign = 'center'; gx.textBaseline = 'top';
-    gx.lineJoin = 'round'; gx.lineWidth = Math.max(2, Math.round(3 * k)); gx.strokeStyle = 'rgba(10,8,6,0.8)'; gx.strokeText(t, Math.round(sx), Math.round(sy));
-    gx.fillStyle = 'rgba(232,220,196,0.72)'; gx.fillText(t, Math.round(sx), Math.round(sy)); gx.textAlign = 'start';
+    var k = ppc(), fs = Math.round(9 * k); gx.font = '400 ' + fs + 'px ' + f; var w = Math.ceil(gx.measureText(t).width) + 4;
+    late(gx, [Math.round(sx - w / 2), Math.round(sy), w, fs + 2], function (x, dy) {
+      x.font = '400 ' + fs + 'px ' + f; x.textAlign = 'center'; x.textBaseline = 'top';
+      x.lineJoin = 'round'; x.lineWidth = Math.max(2, Math.round(3 * k)); x.strokeStyle = 'rgba(10,8,6,0.8)'; x.strokeText(t, Math.round(sx), Math.round(sy + dy));
+      x.fillStyle = 'rgba(232,220,196,0.72)'; x.fillText(t, Math.round(sx), Math.round(sy + dy)); x.textAlign = 'start';
+    }, { rank: 2, t: t });
   }
+  /* MAP TWO 12/13 (rule 608(a), 'the map says less'): his place is a place that is not a town, so before he is down it names itself only
+     up close, from the block size every other place does (slices/bohemia_map_says_less.js PLACE_TW); his count on his map stands at every
+     zoom (slices/bohemia_his_map.js), so at the play zoom his spot carries ONE name */
+  function placeNamed() { var t = 0; try { t = TW; } catch (e) {} var M = root.BohemiaMapLess; return !(M && M.on && M.PLACE_TW) || t >= M.PLACE_TW; }
   /* (6) where his place is painted: the building block beside the door he fought at; a boss WORLD TWO stood on a plain street gets
      the nearest building block behind that street (up the screen first), so his own men never stand on the change */
   var NEXT = [[-1, -1], [0, -1], [-1, 0], [1, -1], [-1, 1], [1, 0], [0, 1], [1, 1]];
@@ -2892,7 +2910,7 @@
           b = blockRect(bx, by, ox, oy); var W0 = 390, H0 = 736; try { W0 = CVW; H0 = CVH; } catch (e) {} if (b.x > W0 || b.y > H0 || b.x + b.w < 0 || b.y + b.h < 0) return; }
         else { b = paint(gx, key, bx, by, ox, oy, beat, 1.3, 64, !known && !seen(bx, by)); if (!b) return; }
         LAST.drew.painted++;
-        if (known && !down) { plate(gx, (r.place && r.place.name) || r.n, b.x + b.w / 2, b.y + 2, '#ffb27a'); LAST.drew.plates++; }   /* before: his place, named */
+        if (known && !down && placeNamed()) { plate(gx, (r.place && r.place.name) || r.n, b.x + b.w / 2, b.y + 2, '#ffb27a'); LAST.drew.plates++; }   /* before: his place, named (up close, MAP TWO) */
         var named = false;
         if (down && !inBeat && b.w >= 72 * ppc()) { quiet(gx, (r.place && r.place.name) || r.n, b.x + b.w / 2, b.y - Math.round(11 * ppc())); named = true; }   /* after: the place is the mark, its name faint over it (his men stand in front) */
         LAST.drew.places.push({ n: r.n, key: key, painted: true, inCity: city2, tw: Math.round(TW * 10) / 10, x: b.x, y: b.y, w: b.w, h: b.h, at: [bx, by], known: known, down: down, named: named, beat: inBeat });

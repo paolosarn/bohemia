@@ -1,0 +1,223 @@
+{
+ "u": {
+  "boxes": {
+   "map": [],
+   "boss": [
+    [
+     "shell",
+     "<",
+     [
+      186,
+      492,
+      182,
+      14
+     ],
+     "DESI",
+     1
+    ],
+    [
+     "shell",
+     "<",
+     [
+      186,
+      510,
+      182,
+      42
+     ],
+     "Tap anywhere on the map and we walk there. The clock runs while we w",
+     1
+    ]
+   ],
+   "back": [],
+   "camp": [
+    [
+     "shell",
+     "<",
+     [
+      186,
+      492,
+      182,
+      14
+     ],
+     "DESI",
+     1
+    ],
+    [
+     "shell",
+     "<",
+     [
+      186,
+      510,
+      182,
+      28
+     ],
+     "We heal quicker at camp. The ring on the phone breaks camp.",
+     1
+    ]
+   ]
+  },
+  "m1": "/home/user/bohemia/records/target/map_two/before_u_1_map.jpg",
+  "m1g": "/home/user/bohemia/records/target/map_two/before_u_1_glass.jpg",
+  "wall1": null,
+  "boss": {
+   "n": "THE POT",
+   "at": [
+    82,
+    81
+   ],
+   "st": [
+    81,
+    83
+   ],
+   "TW": 18
+  },
+  "m2": "/home/user/bohemia/records/target/map_two/before_u_2_boss.jpg",
+  "m2g": "/home/user/bohemia/records/target/map_two/before_u_2_boss_glass.jpg",
+  "m2z2": "/home/user/bohemia/records/target/map_two/before_u_2_boss_close_2.jpg",
+  "m2z2.7": "/home/user/bohemia/records/target/map_two/before_u_2_boss_close_27.jpg",
+  "m4_1": "/home/user/bohemia/records/target/map_two/before_u_4_back_1.jpg",
+  "m4_2": "/home/user/bohemia/records/target/map_two/before_u_4_back_2.jpg",
+  "m4_3": "/home/user/bohemia/records/target/map_two/before_u_4_back_3.jpg",
+  "m4_4": "/home/user/bohemia/records/target/map_two/before_u_4_back_4.jpg",
+  "m4_end": "/home/user/bohemia/records/target/map_two/before_u_4_back_end.jpg",
+  "osd": {
+   "seen": 35,
+   "overBar": 25,
+   "first": [
+    {
+     "t": 1291,
+     "r": [
+      8,
+      8,
+      17,
+      17
+     ],
+     "bar": 46,
+     "txt": ""
+    },
+    {
+     "t": 1291,
+     "r": [
+      365,
+      8,
+      17,
+      17
+     ],
+     "bar": 46,
+     "txt": ""
+    },
+    {
+     "t": 1291,
+     "r": [
+      18,
+      16,
+      123,
+      32
+     ],
+     "bar": 46,
+     "txt": "◀◀REWD1 06:10:012345"
+    }
+   ]
+  },
+  "m5": "/home/user/bohemia/records/target/map_two/before_u_5_camp.jpg",
+  "camp": null
+ },
+ "s": {
+  "boxes": {
+   "map": [],
+   "boss": [
+    [
+     "shell",
+     "<",
+     [
+      640,
+      54,
+      182,
+      14
+     ],
+     "DESI",
+     1
+    ],
+    [
+     "shell",
+     "<",
+     [
+      640,
+      72,
+      182,
+      42
+     ],
+     "Tap anywhere on the map and we walk there. The clock runs while we wal",
+     1
+    ]
+   ],
+   "back": [],
+   "camp": []
+  },
+  "m1": "/home/user/bohemia/records/target/map_two/before_s_1_map.jpg",
+  "m1g": "/home/user/bohemia/records/target/map_two/before_s_1_glass.jpg",
+  "wall1": null,
+  "boss": {
+   "n": "THE POT",
+   "at": [
+    79,
+    72
+   ],
+   "st": [
+    76,
+    73
+   ],
+   "TW": 18
+  },
+  "m2": "/home/user/bohemia/records/target/map_two/before_s_2_boss.jpg",
+  "m2g": "/home/user/bohemia/records/target/map_two/before_s_2_boss_glass.jpg",
+  "m2z2": "/home/user/bohemia/records/target/map_two/before_s_2_boss_close_2.jpg",
+  "m2z2.7": "/home/user/bohemia/records/target/map_two/before_s_2_boss_close_27.jpg",
+  "m4_1": "/home/user/bohemia/records/target/map_two/before_s_4_back_1.jpg",
+  "m4_2": "/home/user/bohemia/records/target/map_two/before_s_4_back_2.jpg",
+  "m4_3": "/home/user/bohemia/records/target/map_two/before_s_4_back_3.jpg",
+  "m4_4": "/home/user/bohemia/records/target/map_two/before_s_4_back_4.jpg",
+  "m4_end": "/home/user/bohemia/records/target/map_two/before_s_4_back_end.jpg",
+  "osd": {
+   "seen": 56,
+   "overBar": 30,
+   "first": [
+    {
+     "t": 1762,
+     "r": [
+      8,
+      8,
+      17,
+      17
+     ],
+     "bar": 44,
+     "txt": ""
+    },
+    {
+     "t": 1762,
+     "r": [
+      819,
+      8,
+      17,
+      17
+     ],
+     "bar": 44,
+     "txt": ""
+    },
+    {
+     "t": 1762,
+     "r": [
+      18,
+      16,
+      123,
+      32
+     ],
+     "bar": 44,
+     "txt": "◀◀REWD1 06:10:012345"
+    }
+   ]
+  },
+  "m5": "/home/user/bohemia/records/target/map_two/before_s_5_camp.jpg",
+  "camp": null
+ }
+}

@@ -353,6 +353,9 @@
         ctx.drawImage(sc, Math.max(0, (sc.width - cw0) / 2), Math.max(0, (sc.height - ch0) / 2), cw0, ch0, 0, 0, w, h);
         return 'place';
       }
+      /* MAP TWO 12/13 (__NO_NAME_THROUGH_THE_GLASS__, slices/BOHEMIA_CITY_WORLD.html): the map hands the block round his crew as it was
+         before any name was painted on it, so no map name reads through the phone's glass; a map without it, the finished glass */
+      if (typeof window.mapWallDraw === 'function' && !window.__WALL_FROM_GLASS) { var mw = window.mapWallDraw(ctx, w, h);   /* __WALL_FROM_GLASS: the old copy, a checker's switch */ if (mw) { var B = window.MAP_WALL || {}, bx = B.box || [0, 0, 0, 0]; window.__PHONE_WALL = { sx: bx[0], sy: bx[1], sw: bx[2], sh: bx[3], at: B.at || [city.x, city.y], party: B.party || null, from: 'names-free' }; } return mw; }
       var cv = document.getElementById('cv'); if (!cv || !cv.width) return false;
       var p = __CITY.isoAt(city.x, city.y), d = cv.width / Math.max(1, cv.clientWidth), MAG = 2;
       var sw = w / MAG * d, sh = h / MAG * d, sx = p.sx * d - sw / 2, sy = (p.sy - (typeof TH !== 'undefined' ? TH : 9)) * d - sh / 2;

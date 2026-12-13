@@ -27043,7 +27043,7 @@ var MAP_PLATES = [];
 var MAP_NAMES = { on: true, boxes: [], drawn: [], land: null, frame: 0, hid: 0 };
 window.MAP_NAMES = MAP_NAMES;
 function mapNamesBegin(){
-  MAP_NAMES.boxes = []; MAP_NAMES.drawn = []; MAP_NAMES.land = null; MAP_NAMES.frame++; MAP_NAMES.hid = 0;
+  MAP_NAMES.boxes = []; MAP_NAMES.drawn = []; MAP_NAMES.land = null; MAP_NAMES.frame++; MAP_NAMES.hid = 0; MAP_LATE = []; MAP_LATE_OPEN = true;   /* __THE_NAMES_ARE_DRAWN_LAST__: this frame's, open until the names' pass */
   try { if (window.BohemiaMapLess) BohemiaMapLess.begin(); } catch (_e) {}   /* __THE_MAP_SAYS_LESS__: this frame's marks start fresh */
   if (!MAP_NAMES.on) return;
   try { var c = cv.getBoundingClientRect(); ['cityfeed', 'menubar', 'speedpad', 'bmtb'].forEach(function(id){ var e = document.getElementById(id); if (!e) return;
@@ -27062,7 +27062,7 @@ function mapNameFree(b){
   for (var i = 0; i < MAP_NAMES.boxes.length; i++) { var o = MAP_NAMES.boxes[i].b; if (b[0] < o[0] + o[2] && b[0] + b[2] > o[0] && b[1] < o[1] + o[3] && b[1] + b[3] > o[1]) return false; }
   return true;
 }
-function mapNameTake(b, t, kind){ var e = { b: b, t: t, kind: kind }; MAP_NAMES.boxes.push(e); if (kind !== 'crew') MAP_NAMES.drawn.push(e); }
+function mapNameTake(b, t, kind){ var e = { b: b, t: t, kind: kind }; MAP_NAMES.boxes.push(e); if (kind !== 'crew' && kind !== 'mark') MAP_NAMES.drawn.push(e); }   /* MAP TWO: a 'mark' (a boss's skull) keeps its room, it is no name */
 /* the land's names wait for the places when the region paints its places after the city (it calls mapNamesLate) */
 function mapNamesLand(ox, oy, night){
   if (window.__MAP_BARE) return;   /* __THE_MEN_COME_INTO_FOCUS__ */
@@ -27071,8 +27071,68 @@ function mapNamesLand(ox, oy, night){
 }
 window.mapNamesLate = function(){ var a = MAP_NAMES.land; MAP_NAMES.land = null; if (a) { try { vbLabels(a[0], a[1], a[2]); } catch (_e) {} } };
 /* ==== /__NO_NAME_COVERS_ANOTHER__ ==== */
+/* ==== __THE_NAMES_ARE_DRAWN_LAST__ and __NO_NAME_THROUGH_THE_GLASS__ (MAP TWO 12/13/26; HUNT ONE #17, SWEEP ONE's routed list; rules 608,
+   238(b), his standing screen laws 2 and 4; records/BOHEMIA_MAP_TWO_THE_MAP_MATCHES_THE_GAME_12_13_26.md). Paolo 12/12-12/13: 'too much
+   off-screen location text on the map'; 'these inconsistencies is really breaking my heart'.
+   MEASURED on the demo (BUILD 12/13k), upright and sideways: (1) the phone's wallpaper is the map's own picture round his crew, twice up
+   (slices/bohemia_phone.js P.wall), copied off the finished glass, names and all, so 'THE KITCHEN', 'VOLUNTEERS', 'CARAVANS' and
+   'ANARCHISTS' read through the phone's see-through keys and behind its feed (3 of 4 phone shots); (2) at his first boss two plates and
+   his men in one spot, 'THE KITCHEN' (his place's name, slices/bohemia_bosses.js) over 'THE POT · 3' (his count, slices/bohemia_his_map.js),
+   both painted BEFORE the crew, so a crewman's head cut 'THE KITCHEN' in half; the place's name came at every zoom though rule 608's own
+   number says a place that is not a town names itself only up close (BohemiaMapLess.PLACE_TW).
+   NOW: (1) THE NAMES ARE DRAWN LAST: a painter that names something on the map hands the plate to mapLatePlate(box, draw, o) (his map's
+   plates, the bosses' place names, the camps' and lairs' names); they are painted with the towns' plates, after everybody walking, in
+   one list of boxes (__NO_NAME_COVERS_ANOTHER__'s): a boss's count stands (o.stands); any other name that would sit on one already
+   placed steps up a line (three tries) or waits for a closer zoom. A page without this map (a bench) draws them at once, as before.
+   (2) NO NAME THROUGH THE GLASS: the phone's wallpaper is taken from the glass just before the names are painted (mapWallTake, in
+   mapPlatesDraw's first line, the close view's too), the night's wash laid on it; the phone draws that (window.mapWallDraw), never the
+   finished glass. One small copy a frame, only while the phone asked within five seconds. ==== */
+var MAP_LATE = [], MAP_LATE_OPEN = false, MAP_LATE_SEEN = { queued: 0, drawn: 0, stepped: 0, hid: 0 };   /* open from the frame's start to the names' pass: a plate handed outside that is painted at once */
+window.MAP_LATE_SEEN = MAP_LATE_SEEN;
+window.mapLatePlate = function(box, draw, o){
+  if (typeof draw !== 'function' || !MAP_LATE_OPEN || window.__NAMES_NOT_LATE) return false;   /* __NAMES_NOT_LATE: the old way, a checker's switch */
+  var T = null; try { T = g.getTransform(); } catch (_e) {}
+  MAP_LATE.push({ b: box && box.length === 4 ? box.slice() : null, draw: draw, o: o || {}, T: T, k: MAP_LATE.length }); MAP_LATE_SEEN.queued++;
+  return true;
+};
+function mapLateFlush(){
+  var L = MAP_LATE; MAP_LATE = []; MAP_LATE_OPEN = false; if (!L.length) return;
+  L.sort(function(a, b){ return ((a.o.rank | 0) - (b.o.rank | 0)) || a.k - b.k; });
+  L.forEach(function(q){
+    var b = q.b ? q.b.slice() : null, dy = 0;
+    if (b && MAP_NAMES.on && !q.o.stands) {
+      for (var tr = 0; tr < 3 && !mapNameFree(b); tr++) { b[1] -= 12; dy -= 12; }
+      if (!mapNameFree(b)) { MAP_NAMES.hid++; MAP_LATE_SEEN.hid++; return; }   /* waits for a closer zoom */
+      if (dy) MAP_LATE_SEEN.stepped++;
+    }
+    g.save(); try { if (q.T) g.setTransform(q.T); q.draw(g, dy); } catch (_e) {} g.restore();
+    if (q.o.kind !== 'mark') MAP_LATE_SEEN.drawn++;
+    if (b) mapNameTake(b, q.o.t || '', q.o.kind || 'plate');
+  });
+}
+var MAP_WALL = window.MAP_WALL = { c: null, want: 0, w: 0, h: 0, took: 0, frame: -1, box: null, at: null };
+function mapWallTake(){
+  if (!MAP_WALL.want || performance.now() - MAP_WALL.want > 5000 || !(MAP_WALL.w > 0 && MAP_WALL.h > 0)) return;
+  var src = g.canvas, d = src.width / Math.max(1, src.clientWidth), MAG = 2, p = __CITY.isoAt(city.x, city.y);
+  var sw = MAP_WALL.w / MAG * d, sh = MAP_WALL.h / MAG * d, sx = p.sx * d - sw / 2, sy = (p.sy - TH) * d - sh / 2;
+  var cw = Math.max(1, Math.round(sw)), ch = Math.max(1, Math.round(sh)), c = MAP_WALL.c || (MAP_WALL.c = document.createElement('canvas'));
+  if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
+  var x = c.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cw, ch); x.imageSmoothingEnabled = false;
+  x.drawImage(src, sx, sy, sw, sh, 0, 0, cw, ch);
+  if (isNight()) { x.fillStyle = 'rgba(10,18,40,0.25)'; x.fillRect(0, 0, cw, ch); }   /* the night's wash, as the glass lays it after the names */
+  MAP_WALL.took++; MAP_WALL.frame = CITY_FRAME; MAP_WALL.box = [sx, sy, sw, sh]; MAP_WALL.at = [city.x, city.y]; MAP_WALL.party = [p.sx * d, p.sy * d];
+}
+window.mapWallDraw = function(ctx, w, h){
+  MAP_WALL.want = performance.now();
+  if (MAP_WALL.w !== w || MAP_WALL.h !== h || !MAP_WALL.c) { MAP_WALL.w = w; MAP_WALL.h = h; MAP_WALL.c = null; try { render(); } catch (_e) {} }   /* the first ask, or the phone turned: drawn now */
+  var c = MAP_WALL.c; if (!c || !c.width) return false;
+  ctx.imageSmoothingEnabled = false; ctx.drawImage(c, 0, 0, c.width, c.height, 0, 0, w, h);
+  return 'block';
+};
+/* ==== /__THE_NAMES_ARE_DRAWN_LAST__ ==== */
 function mapPlatesDraw(){
-  if (window.__MAP_BARE) { MAP_PLATES = []; return; }   /* __THE_MEN_COME_INTO_FOCUS__ */
+  try { mapWallTake(); } catch (_e) {}   /* __NO_NAME_THROUGH_THE_GLASS__: the phone's wallpaper, before any name is painted */
+  if (window.__MAP_BARE) { MAP_PLATES = []; MAP_LATE = []; MAP_LATE_OPEN = false; return; }   /* __THE_MEN_COME_INTO_FOCUS__ */
   /* __THE_MAP_SAYS_LESS__ (WORLD THIRTY-TWO 12/12, VAMILY rule 608(a); Paolo 12/12: 'way too much text on screen showing me the offscreen
      map locations'). MEASURED before, the demo on his phone upright at a middle zoom: 'NEMPLOYMENT OFFICE', 'ARK STATION', 'THE B',
      'COLORFUL · NEW MEN,' and 'TOCK 1050' hung cut at the glass's edges, names of places whose building was off the glass (a town was
@@ -27112,6 +27172,12 @@ function mapPlatesDraw(){
          was stepped under HIS feet by this rule, so an enemy's count read as his own and walked with him. An enemy's count is never
          stepped under him: it stays over the enemy, where they are */
       if (Pc.foe || (Pc.party && Pc.info && Pc.info.hunt)) { try { MAP_DREW.foeKept = (MAP_DREW.foeKept | 0) + 1; } catch (_e) {} continue; }
+      /* MAP TWO 12/13 (rule 608, 'one name a spot'): MEASURED on a stranger's game at the play zoom, REDS (a town up in the fog) was stepped
+         under HIS feet one line below CARAVANS, the town he stood at: two names piled at his crew and one of them not there at all. A
+         town's name stands where its town is: only the town he stands at (and a job's or a lit name) steps under him; any other town's
+         name that would lie on him waits for a closer zoom (the names' pass below finds his crew's room taken) */
+      if (Pc.town && !Pc.job && !/^#(ffd27a|f0b44c)$/i.test(Pc.col || '')) { var __mine = null; try { __mine = townAtDoor(city.x | 0, city.y | 0); } catch (_e) {}
+        if (!__mine || __mine.name !== Pc.town) { try { MAP_DREW.platesWaitCrew = (MAP_DREW.platesWaitCrew | 0) + 1; } catch (_e) {} continue; } }
       if (Pc.party && Pc.info) { pb.x = Pc.sx - 40; pb.y = Pc.cy - 38; pb.w = 80; pb.h = 34; }
       if (pb.x < cb.x + cb.w && pb.x + pb.w > cb.x && pb.y < cb.y + cb.h && pb.y + pb.h > cb.y) {
         var ny = cb.y + cb.h + 2 + (MAP_DREW.platesUnder | 0) * 12, oy0 = Pc.ly;
@@ -27126,6 +27192,7 @@ function mapPlatesDraw(){
   /* __NO_NAME_COVERS_ANOTHER__: his crew is taken first (a name never lands on him), then each plate, a party he is looking at
      first, then the towns' and jobs' names in the order they came; one that lands on a name already placed steps up */
   try { var Yc = MAP_DREW && MAP_DREW.you; if (Yc && isFinite(Yc.x)) mapNameTake([Yc.x - 44, Yc.y - (Yc.h || 72) - 8, 88, (Yc.h || 72) + 20], 'YOU', 'crew'); } catch (_e) {}
+  try { mapLateFlush(); } catch (_e) { MAP_LATE = []; MAP_LATE_OPEN = false; }   /* __THE_NAMES_ARE_DRAWN_LAST__: his map's, the bosses' and the camps' plates, over the crew, before the towns' */
   var __ord = MAP_PLATES.map(function(P, k){ return { P: P, k: k }; }).sort(function(a, b){ return ((b.P.party && b.P.info) ? 1 : 0) - ((a.P.party && a.P.info) ? 1 : 0) || a.k - b.k; });
   var __hide = {};
   __ord.forEach(function(o){ var P = o.P, info = P.party && P.info;

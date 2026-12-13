@@ -12102,6 +12102,17 @@ GATES = [
      "remembers a week, the built file is the bank's and the rows'; L no singular verb after a town's name; P planted mouths out and an "
      "empty clue go red; D on the demo upright a real tap puts 'NAME: She runs on into the dark.' under one of his men. About 40 s "
      "(--no-drive the data alone, 1 s)", False),
+    ('THE MAP MATCHES THE GAME', ['node', 'gates/the_map_matches_the_game_gate.js'],
+     "MAP TWO gate, 12/13, HUNT ONE #13 #16 #17 and SWEEP ONE's routed list; rules 608, 238(b), his screen laws 2, 3, 4, 8, 13, 15 "
+     "(records/BOHEMIA_MAP_TWO_THE_MAP_MATCHES_THE_GAME_12_13_26.md). MEASURED before: map names through the phone's glass (its wallpaper "
+     "copied off the finished map, 3 of 4 phone shots); two names piled at the first boss at the play zoom, one cut by a crewman's head; "
+     "another town's name stepped under his crew; the tape's REW and timecode over the top bar back from every fight (25 of 35 reads); the "
+     "camp's ground baked at 237 px a tile (every prop 5.9 times blown up). HOLDS on the demo, upright and sideways: G1 no word the map "
+     "paints lies in the phone's wallpaper (off the first town, beside the boss), G1P PLANTED the old copy carries them; G2 one name at the "
+     "boss's spot at the play zoom, G2b both up close with nothing touching, G2P PLANTED the old way piles two; G2c no other town's name "
+     "under his crew; G3 no box of words over the map without a face (map, boss, back from a fight), G3P PLANTED the old floating line "
+     "found; G4 the tape under the bar on every read; G5 a HEAL camp's picture at 400+ px a tile, G5P PLANTED the whole board's bake under "
+     "300. About 6 minutes ([u|s] for one size)", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

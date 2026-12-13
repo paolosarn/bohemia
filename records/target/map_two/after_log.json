@@ -1,0 +1,139 @@
+{
+ "u": {
+  "boxes": {
+   "map": [],
+   "boss": [],
+   "back": [],
+   "camp": []
+  },
+  "m1": "/home/user/bohemia/records/target/map_two/after_u_1_map.jpg",
+  "m1g": "/home/user/bohemia/records/target/map_two/after_u_1_glass.jpg",
+  "wall1": {
+   "took": 22
+  },
+  "boss": {
+   "n": "THE POT",
+   "at": [
+    47,
+    36
+   ],
+   "st": [
+    45,
+    37
+   ],
+   "TW": 18
+  },
+  "m2": "/home/user/bohemia/records/target/map_two/after_u_2_boss.jpg",
+  "m2g": "/home/user/bohemia/records/target/map_two/after_u_2_boss_glass.jpg",
+  "m2z2": "/home/user/bohemia/records/target/map_two/after_u_2_boss_close_2.jpg",
+  "m2z2.7": "/home/user/bohemia/records/target/map_two/after_u_2_boss_close_27.jpg",
+  "m4_1": "/home/user/bohemia/records/target/map_two/after_u_4_back_1.jpg",
+  "m4_2": "/home/user/bohemia/records/target/map_two/after_u_4_back_2.jpg",
+  "m4_3": "/home/user/bohemia/records/target/map_two/after_u_4_back_3.jpg",
+  "m4_4": "/home/user/bohemia/records/target/map_two/after_u_4_back_4.jpg",
+  "m4_end": "/home/user/bohemia/records/target/map_two/after_u_4_back_end.jpg",
+  "osd": {
+   "seen": 7,
+   "overBar": 0,
+   "first": []
+  },
+  "m5": "/home/user/bohemia/records/target/map_two/after_u_5_camp.jpg",
+  "camp": {
+   "state": "in",
+   "tw": 515,
+   "laid": true,
+   "plates": [
+    {
+     "key": "T|328|1125+",
+     "ready": true,
+     "T": 1125.1,
+     "w": 500,
+     "h": 888,
+     "ms": 67
+    }
+   ]
+  }
+ },
+ "s": {
+  "boxes": {
+   "map": [],
+   "boss": [
+    [
+     "shell",
+     "<",
+     [
+      640,
+      54,
+      182,
+      14
+     ],
+     "DESI",
+     1,
+     true
+    ],
+    [
+     "shell",
+     "<",
+     [
+      640,
+      72,
+      182,
+      42
+     ],
+     "Tap anywhere on the map and we walk there. The clock runs while we wal",
+     1,
+     true
+    ]
+   ],
+   "back": [],
+   "camp": []
+  },
+  "m1": "/home/user/bohemia/records/target/map_two/after_s_1_map.jpg",
+  "m1g": "/home/user/bohemia/records/target/map_two/after_s_1_glass.jpg",
+  "wall1": {
+   "took": 22
+  },
+  "boss": {
+   "n": "THE POT",
+   "at": [
+    27,
+    27
+   ],
+   "st": [
+    25,
+    27
+   ],
+   "TW": 18
+  },
+  "m2": "/home/user/bohemia/records/target/map_two/after_s_2_boss.jpg",
+  "m2g": "/home/user/bohemia/records/target/map_two/after_s_2_boss_glass.jpg",
+  "m2z2": "/home/user/bohemia/records/target/map_two/after_s_2_boss_close_2.jpg",
+  "m2z2.7": "/home/user/bohemia/records/target/map_two/after_s_2_boss_close_27.jpg",
+  "m4_1": "/home/user/bohemia/records/target/map_two/after_s_4_back_1.jpg",
+  "m4_2": "/home/user/bohemia/records/target/map_two/after_s_4_back_2.jpg",
+  "m4_3": "/home/user/bohemia/records/target/map_two/after_s_4_back_3.jpg",
+  "m4_4": "/home/user/bohemia/records/target/map_two/after_s_4_back_4.jpg",
+  "m4_end": "/home/user/bohemia/records/target/map_two/after_s_4_back_end.jpg",
+  "osd": {
+   "seen": 21,
+   "overBar": 0,
+   "first": []
+  },
+  "m5": "/home/user/bohemia/records/target/map_two/after_s_5_camp.jpg",
+  "camp": {
+   "state": "in",
+   "tw": 515,
+   "laid": true,
+   "plates": [
+    {
+     "key": "W|0|944+",
+     "ready": true,
+     "T": 944.4,
+     "w": 1123,
+     "h": 595,
+     "ms": 18
+    }
+   ]
+  }
+ }
+}

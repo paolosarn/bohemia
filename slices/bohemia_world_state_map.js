@@ -179,8 +179,15 @@
     var w = gx.measureText(t).width + 6, h = 11;
     var ML = root.BohemiaMapLess && root.BohemiaMapLess.on ? root.BohemiaMapLess : null;
     if (ML) { var fx = ML.glassFit(sx - w / 2, sy, w, h, sx, sy); if (fx == null) { gx.textAlign = 'start'; return; } sx = fx + w / 2; }
-    gx.fillStyle = 'rgba(14,11,8,0.82)'; gx.fillRect(Math.round(sx - w / 2), Math.round(sy), Math.round(w), h);
-    gx.fillStyle = col || '#efe6d2'; gx.fillText(t, Math.round(sx), Math.round(sy + h - 3)); gx.textAlign = 'start';
+    /* MAP TWO 12/13 (__THE_NAMES_ARE_DRAWN_LAST__, BOHEMIA_CITY_WORLD.html): painted in the map's late pass with every other name, after
+       the crew; it steps up or waits when a name stands there; a page without the map paints it now, as before */
+    var fnt = gx.font, paint = function (x, dy) {
+      x.font = fnt; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+      x.fillStyle = 'rgba(14,11,8,0.82)'; x.fillRect(Math.round(sx - w / 2), Math.round(sy + dy), Math.round(w), h);
+      x.fillStyle = col || '#efe6d2'; x.fillText(t, Math.round(sx), Math.round(sy + dy + h - 3)); x.textAlign = 'start';
+    };
+    if (!(typeof root.mapLatePlate === 'function' && root.mapLatePlate([Math.round(sx - w / 2), Math.round(sy), Math.round(w), h], paint, { rank: 3, t: t }))) paint(gx, 0);
+    gx.textAlign = 'start';
   }
   function blitAt(gx, c, sx, sy, ax, ay, a) { if (!c) return; gx.globalAlpha = a == null ? 1 : a; gx.drawImage(c, Math.round(sx - ax), Math.round(sy - ay)); gx.globalAlpha = 1; }
 

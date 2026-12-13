@@ -16827,11 +16827,55 @@ function campBoardGrid() {
 /* the ground of a window of the dealt board (tiles x, y, w, h): the WHOLE board baked by this file's own bakeBoard at tw css px a tile
    (whatever kind of board it is: a template's blocks, a place's own, or a board laid from the map's block, COMBAT TWO's
    __THE_BOARD_IS_THE_CITY_AT_THAT_SPOT__), then the window cut out of it and the whole let go */
+/* ==== __THE_CAMP_AT_ITS_OWN_PIXELS__ (MAP TWO 12/13/26; SWEEP ONE's routed list: 'the camp's huge blurred boulder ... a prop stretched far
+   past its own pixels'; his standing screen laws 13 and 15; records/BOHEMIA_MAP_TWO_THE_MAP_MATCHES_THE_GAME_12_13_26.md). MEASURED on the
+   demo (HEAL on the map, phone upright, a dealt desert board and a laid arterial one): the WHOLE board (20 x 15 tiles) was baked to cut
+   out the camp's window, so CAMP_BAKE_PX held it at 237 px a tile, every prop drawn at 0.46 of its own pixels; the camp screen shows a
+   tile about 1,390 phone pixels wide, so the ground and every tree, boulder and car on it reached the glass 5.9 times blown up (a Joshua
+   tree as a smear the height of the phone). NOW the bake runs as before (it loads the board's pictures, its seams and its dead), and the
+   window the camp shows is then painted again by the fight's own sharp painter, groundOn (the close camera's: a laid board's streets and
+   houses, a dealt board's blocks, the seams, every piece, the lamps, the grid, the night's pools), through a camera that lays the window
+   on its own canvas at up to the art's own 515 px a tile under the same pixel budget: every piece at its own pixels, the glass 2.7 times
+   them at most. The camera is the page's own, set for the one draw and put back. The scavenge game (no grid) keeps the bake's window.
+   window.__CAMP_WHOLE_BOARD = the way it was. ==== */
+function campSharpTw(win) {   /* the tile the window can afford: CAMP_BAKE_PX over the window, never past the art's own pixels */
+  const ar = DB.ground.tile_px[1] / DB.ground.tile_px[0];
+  return Math.max(120, Math.min(DB.ground.tile_px[0], Math.floor(Math.sqrt(CAMP_BAKE_PX / (Math.max(1, win.w * win.h) * ar)))));
+}
+function campSharpWanted() {
+  const A = (window.FIGHT_OPTS || {}).campBoard || {};
+  return !(window.__CAMP_WHOLE_BOARD || (window.parent && window.parent.__CAMP_WHOLE_BOARD)) && A.grid !== false && typeof groundOn === 'function';
+}
+function campSharpWindow(win, twS) {
+  const z = twS / UI.tw, c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(win.w * UI.tw * z)); c.height = Math.max(1, Math.round(win.h * UI.th * z));
+  const keep = { W: W, H: H, DPR: DPR, cx: UI.cx, cy: UI.cy, zoom: UI.zoom, OX: OX, OY: OY, kick: window.__KICK_REDRAWS, mode: UI.groundMode };
+  try {
+    W = c.width; H = c.height; DPR = 1; UI.zoom = z; OX = 0; OY = 0; UI.cx = win.x * UI.tw; UI.cy = win.y * UI.th; window.__KICK_REDRAWS = false;
+    const g = c.getContext('2d'); g.fillStyle = '#2a2219'; g.fillRect(0, 0, c.width, c.height);
+    groundOn(g);
+    CAMPB.sharp = { tw: twS, w: c.width, h: c.height, mode: UI.groundMode };
+  } finally {
+    W = keep.W; H = keep.H; DPR = keep.DPR; UI.cx = keep.cx; UI.cy = keep.cy; UI.zoom = keep.zoom; OX = keep.OX; OY = keep.OY; window.__KICK_REDRAWS = keep.kick; UI.groundMode = keep.mode;
+  }
+  /* the dead where they fell, on the window's own tiles at its own size (rule 406(f)) */
+  const A = (window.FIGHT_OPTS || {}).campBoard || {}, D0 = A.dead, tw0 = UI.tw, th0 = UI.th;
+  if (Array.isArray(D0) && D0.length) {
+    A.dead = D0.map(function (d) { return Object.assign({}, d, { x: d.x - win.x, y: d.y - win.y }); });
+    UI.tw = tw0 * z; UI.th = th0 * z;
+    try { campBodies(c); } catch (_e) { CAMPB.bodyErr = String(_e && _e.message || _e); } finally { A.dead = D0; UI.tw = tw0; UI.th = th0; }
+  }
+  return c;
+}
+/* ==== /__THE_CAMP_AT_ITS_OWN_PIXELS__ ==== */
 function campWindowBake(win, tw) {
-  FIGHT.S.units = []; UI.tw = tw; CAMPB.baking = true;
+  FIGHT.S.units = []; UI.tw = tw; CAMPB.baking = true; CAMPB.bakedTw = tw; CAMPB.sharp = null;
   return bakeBoard().then(function () { return campBreath('the rest'); }).then(function () {   /* __THE_BAKE_DOES_NOT_FREEZE__: a breath before the dead */
     CAMPB.baking = false;
-    const full = UI.board, c = document.createElement('canvas');
+    const full = UI.board;
+    /* __THE_CAMP_AT_ITS_OWN_PIXELS__: the window painted again at its own pixels (the bake's window when that cannot be) */
+    if (campSharpWanted()) { try { const twS = campSharpTw(win); if (twS > tw) { const t0s = performance.now(), sc = campSharpWindow(win, twS); CAMPB.sharp.ms = Math.round(performance.now() - t0s); (CAMPB.steps = CAMPB.steps || []).push(['the sharp window', CAMPB.sharp.ms]); CAMPB.bakedTw = twS; full.width = 0; full.height = 0; UI.board = null; return sc; } } catch (_e) { CAMPB.sharpErr = String(_e && _e.message || _e); CAMPB.bakedTw = tw; } }
+    const c = document.createElement('canvas');
     try { campBodies(full); } catch (_e) { CAMPB.bodyErr = String(_e && _e.message || _e); }   /* rule 406(f): the dead where they fell */
     c.width = Math.max(1, Math.round(win.w * UI.tw)); c.height = Math.max(1, Math.round(win.h * UI.th));
     c.getContext('2d').drawImage(full, -Math.round(win.x * UI.tw), -Math.round(win.y * UI.th));
@@ -16876,10 +16920,10 @@ function campBoardBake() {
     /* the board he camps on, by the light it has now, then the same board by the other light (the camp's clock turns the night) */
     const sheets = Promise.all((Array.isArray(A.dead) ? A.dead : []).map(function (d) { return campSheet(d.file).catch(function () { return null; }); }));
     return sheets.then(function () { return campWindowBake(pitch.win, twB); }).then(function (c) {
-      out[o.night ? 'night' : 'day'] = c; out.bodies = CAMPB.bodies | 0; out.th = UI.th; t.first = Math.round(performance.now());
+      out[o.night ? 'night' : 'day'] = c; out.bodies = CAMPB.bodies | 0; out.tw = CAMPB.bakedTw || twB; out.th = out.tw * DB.ground.tile_px[1] / DB.ground.tile_px[0]; out.sharp = CAMPB.sharp; t.first = Math.round(performance.now());
       /* CAMP FOUR __THE_CAMP_COMES_UP_AT_ONCE__ (rule 472(d)): the light he camps in, said the moment it is baked (the camp stands on it while
          the other light is baked; measured on HEAL: 1.6 s of the 4.3 s before the camp's first frame was the other light) */
-      if (!window.__CAMP_BOTH_FIRST) { window.__CAMP_BOARD_FIRST = { pitch: pitch, dealt: dealt, grid: grid, tw: twB, win: pitch.win, tile_px: out.tile_px, tile_metres: out.tile_metres, t: t, bodies: out.bodies, th: UI.th, light: o.night ? 'night' : 'day', c: c };
+      if (!window.__CAMP_BOTH_FIRST) { window.__CAMP_BOARD_FIRST = { pitch: pitch, dealt: dealt, grid: grid, tw: out.tw, win: pitch.win, tile_px: out.tile_px, tile_metres: out.tile_metres, t: t, bodies: out.bodies, th: out.th, light: o.night ? 'night' : 'day', c: c };
         say({ ok: true, first: true, light: o.night ? 'night' : 'day' }); }
       return campBreath('the dead and the cut');   /* __THE_BAKE_DOES_NOT_FREEZE__: the first light done, a breath */
     }).then(function () {

@@ -414,15 +414,23 @@
     } else { c = glyph(name, scale()); gx.drawImage(c, Math.round(sx - c.width / 2), Math.round(sy - c.height)); }
     gx.globalAlpha = 1; return c;
   }
-  function plate(gx, t, sx, sy, col, bg) {
-    gx.font = font(scale() === 3 ? 11 : 9); gx.textAlign = 'center'; gx.textBaseline = 'alphabetic';
+  function plate(gx, t, sx, sy, col, bg, o) {
+    var fnt = font(scale() === 3 ? 11 : 9); gx.font = fnt; gx.textAlign = 'center'; gx.textBaseline = 'alphabetic';
     var w = gx.measureText(t).width + 6, h = scale() === 3 ? 13 : 11;
     /* WORLD THIRTY-TWO 12/12 (__THE_MAP_SAYS_LESS__, rule 608(a)): a mark off the glass has no plate cut by the glass's edge; one on the
        glass has its whole plate on it (slices/bohemia_map_says_less.js glassFit) */
     var ML = root.BohemiaMapLess && root.BohemiaMapLess.on ? root.BohemiaMapLess : null;
     if (ML) { var fx = ML.glassFit(sx - w / 2, sy, w, h, sx, sy); if (fx == null) { gx.textAlign = 'start'; return null; } sx = fx + w / 2; }
-    gx.fillStyle = bg || 'rgba(14,11,8,0.82)'; gx.fillRect(Math.round(sx - w / 2), Math.round(sy), Math.round(w), h);
-    gx.fillStyle = col || PAL.w; gx.fillText(t, Math.round(sx), Math.round(sy + h - 3));
+    /* MAP TWO 12/13 (__THE_NAMES_ARE_DRAWN_LAST__, BOHEMIA_CITY_WORLD.html): the plate is painted in the map's late pass with every other
+       name, after the crew (a boss's count stands where it is; any other steps up or waits when a name is there); a page without the
+       map paints it now, as before. The box below is where it is laid, for the finger, either way. */
+    var paint = function (x, dy) {
+      x.font = fnt; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+      x.fillStyle = bg || 'rgba(14,11,8,0.82)'; x.fillRect(Math.round(sx - w / 2), Math.round(sy + dy), Math.round(w), h);
+      x.fillStyle = col || PAL.w; x.fillText(t, Math.round(sx), Math.round(sy + dy + h - 3));
+      x.textAlign = 'start';
+    };
+    if (!(typeof root.mapLatePlate === 'function' && root.mapLatePlate([Math.round(sx - w / 2), Math.round(sy), Math.round(w), h], paint, Object.assign({ rank: 1, t: t }, o || {})))) paint(gx, 0);
     gx.textAlign = 'start';
     return { x: Math.round(sx - w / 2), y: Math.round(sy), w: Math.round(w), h: h };   /* where it went (the finger's mark, slices/bohemia_map_finger.js) */
   }
@@ -495,7 +503,9 @@
             var nk = wn && wn.skulls > 1 ? wn.skulls : 1, pt = n + (wn && wn.men ? ' \u00b7 ' + wn.men : '');
             if (!quiet) { var kx = placed ? pb.sx - 14 * scale() / 2 : pb.sx, kw = (MARKER_PT[scale()] || 26) * 0.62;
               for (var ki = 0; ki < nk; ki++) { var kxi = kx + (ki - (nk - 1) / 2) * kw; mk = boxOf(mk, blitBox(blit(gx, down ? 'dead' : 'skull', kxi, pb.sy - 2, down ? 0.9 : ((beat % 2) ? 1 : 0.8)), kxi, pb.sy - 2)); }
-              if (!placed) mk = boxOf(mk, plate(gx, pt, pb.sx, pb.sy, down ? PAL.g : '#ff6a55')); }   /* a fallen boss whose place stands there gives his plate to the place */
+              /* MAP TWO 12/13: his skull's room is kept in the names' list, so a name up close steps over it, never onto it */
+              if (mk && typeof root.mapLatePlate === 'function') root.mapLatePlate([mk.x, mk.y, mk.w, mk.h], function () {}, { rank: 0, stands: true, kind: 'mark', t: n });
+              if (!placed) mk = boxOf(mk, plate(gx, pt, pb.sx, pb.sy, down ? PAL.g : '#ff6a55', null, { rank: 0, stands: true })); }   /* MAP TWO: his count stands */   /* a fallen boss whose place stands there gives his plate to the place */
             LAST.drew.boss = LAST.drew.boss || []; LAST.drew.boss.push({ n: n, x: Math.round(pb.sx), y: Math.round(pb.sy), down: down, quiet: quiet, box: mk, skulls: down ? 0 : nk, men: wn ? wn.men : null, plate: placed ? null : pt });
           } else if (!down) offB.push({ p: pb, n: n, i: (row(n) || {}).i != null ? row(n).i : 99 });
         }
@@ -711,12 +721,12 @@
       var c = glyph('battery', Math.max(2, Math.round(scale() * big + 0.4)));
       gx.globalAlpha = fade; gx.drawImage(c, Math.round(p.sx - c.width / 2), Math.round(p.sy - 30 - c.height)); gx.globalAlpha = 1;
       if (o.rank === 1) { gx.strokeStyle = PAL.y; gx.lineWidth = 2; gx.globalAlpha = fade; gx.strokeRect(Math.round(p.sx - c.width / 2) - 3, Math.round(p.sy - 30 - c.height) - 3, c.width + 6, c.height + 6); gx.globalAlpha = 1; }
-      plate(gx, (o.rank === 1 ? 'BEST ' : '') + o.v + (o.src === 'heard' ? ' HEARD' : ''), p.sx, p.sy - 28, o.rank === 1 ? PAL.y : PAL.w);
+      plate(gx, (o.rank === 1 ? 'BEST ' : '') + o.v + (o.src === 'heard' ? ' HEARD' : ''), p.sx, p.sy - 28, o.rank === 1 ? PAL.y : PAL.w, null, { stands: true });   /* MAP TWO: the sell overlay he asked for stands */
       drawn.push({ name: o.name, v: o.v, rank: o.rank, alpha: +fade.toFixed(2), size: c.width, src: o.src });
     });
     /* the good's name, once, at the top of the open glass (never under the phone) */
     var A = null; try { A = typeof root.mapOpenArea === 'function' ? root.mapOpenArea() : null; } catch (e) {}
-    plate(gx, 'WHERE ' + goodName(SELL.good) + ' SELLS', A ? (A.x0 + A.x1) / 2 : CVW / 2, (A ? A.y0 : 0) + 8, PAL.y);
+    plate(gx, 'WHERE ' + goodName(SELL.good) + ' SELLS', A ? (A.x0 + A.x1) / 2 : CVW / 2, (A ? A.y0 : 0) + 8, PAL.y, null, { stands: true });
     LAST.drew.sell = drawn;
   }
   /* ================= THE FINGER: hold to pin ================= */

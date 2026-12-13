@@ -1286,16 +1286,27 @@
   }
   /* ---- THE TAPE (rule 420(c); analog horror at the source: the drop is a camera on a mast and this is its recording) ---- */
   var OSD_INK = '#ebe3cd', SHADOW = '#0b0907';
+  /* MAP TWO 12/13 (HUNT ONE #13, his standing screen law 3: 'nothing covers the bar'): MEASURED on the demo, back from a won fight upright
+     and sideways, the tape's REW and its timecode lay over the top bar's batteries for the whole climb (25 of 35 reads upright, 30 of 56
+     sideways: the box at 16 px down, the bar to 44). The tape's top corners and its words now start under the lowest top bar showing
+     (the map's or the fight's #bmtb), in the top glass's pixels; 0 when no bar shows */
+  function barFoot() {
+    var y = 0;
+    [cityWin(), fightWin()].forEach(function (w) { try { var b = w && w.document.getElementById('bmtb'); if (!b || !shown(b)) return; var r = b.getBoundingClientRect(); if (r.width < 8 || r.height < 8) return;
+      var q = upFrom(w.document, { x: r.left, y: r.top, w: r.width, h: r.height }); if (q && q.y < W.innerHeight / 3) y = Math.max(y, q.y + q.h); } catch (e) {} });
+    return Math.round(y);
+  }
   function osdOn(parent, clock, inMs, rew) {
     var Wg = W.innerWidth, Hg = W.innerHeight, fs = Math.max(12, Math.min(17, Math.round(Math.min(Wg, Hg) / 29))), lh = fs + 3, pad = Math.round(fs * 1.1);
+    var top = Math.max(pad, barFoot() + Math.round(fs * 0.8));   /* MAP TWO: under the bar, never over it */
     var o = divEl('osd', 'position:absolute;left:0;top:0;width:' + Wg + 'px;height:' + Hg + 'px;pointer-events:none;opacity:0;will-change:opacity;font-family:"BohemiaROM",ui-monospace,monospace;font-size:' + fs + 'px;line-height:' + lh + 'px;color:' + OSD_INK + ';letter-spacing:1px;text-shadow:1px 0 0 ' + SHADOW + ',-1px 0 0 ' + SHADOW + ',0 1px 0 ' + SHADOW + ',0 -1px 0 ' + SHADOW, parent);
     /* the camera's own frame: four corners */
     var L = Math.round(fs * 1.3), t = 2, cs = 'position:absolute;width:' + L + 'px;height:' + L + 'px;border:0 solid ' + OSD_INK + ';filter:drop-shadow(1px 1px 0 ' + SHADOW + ')';
-    divEl('', cs + ';left:' + (pad - 6) + 'px;top:' + (pad - 6) + 'px;border-left-width:' + t + 'px;border-top-width:' + t + 'px', o);
-    divEl('', cs + ';right:' + (pad - 6) + 'px;top:' + (pad - 6) + 'px;border-right-width:' + t + 'px;border-top-width:' + t + 'px', o);
+    divEl('', cs + ';left:' + (pad - 6) + 'px;top:' + (top - 6) + 'px;border-left-width:' + t + 'px;border-top-width:' + t + 'px', o);
+    divEl('', cs + ';right:' + (pad - 6) + 'px;top:' + (top - 6) + 'px;border-right-width:' + t + 'px;border-top-width:' + t + 'px', o);
     divEl('', cs + ';left:' + (pad - 6) + 'px;bottom:' + (pad - 6) + 'px;border-left-width:' + t + 'px;border-bottom-width:' + t + 'px', o);
     divEl('', cs + ';right:' + (pad - 6) + 'px;bottom:' + (pad - 6) + 'px;border-right-width:' + t + 'px;border-bottom-width:' + t + 'px', o);
-    var box = divEl('', 'position:absolute;left:' + (pad + 4) + 'px;top:' + (pad + 2) + 'px;white-space:nowrap', o);
+    var box = divEl('', 'position:absolute;left:' + (pad + 4) + 'px;top:' + (top + 2) + 'px;white-space:nowrap', o);
     /* REC on the way down; on the way out the tape rewinds (the arrows, the timecode running back) */
     var l1 = divEl('', '', box), dot = D.createElement('span'); dot.textContent = rew ? '\u25C0\u25C0' : '\u25CF'; dot.style.cssText = 'color:' + (rew ? OSD_INK : '#c8322a') + ';display:inline-block;will-change:opacity;margin-right:6px';
     l1.appendChild(dot); l1.appendChild(D.createTextNode(rew ? 'REW' : 'REC'));
@@ -1801,13 +1812,14 @@
      clock standing still): never a frozen picture with nothing to say; the clock says time is not running (rule 444(a)) */
   function osdPause(parent, clock) {
     var Wg = W.innerWidth, Hg = W.innerHeight, fs = Math.max(12, Math.min(17, Math.round(Math.min(Wg, Hg) / 29))), lh = fs + 3, pad = Math.round(fs * 1.1);
+    var top = Math.max(pad, barFoot() + Math.round(fs * 0.8));   /* MAP TWO: under the bar, never over it */
     var o = divEl('osd', 'position:absolute;left:0;top:0;width:' + Wg + 'px;height:' + Hg + 'px;pointer-events:none;opacity:0;will-change:opacity;font-family:"BohemiaROM",ui-monospace,monospace;font-size:' + fs + 'px;line-height:' + lh + 'px;color:' + OSD_INK + ';text-shadow:1px 1px 0 ' + SHADOW + ';letter-spacing:1px', parent);
     var L = Math.round(fs * 1.3), t = 2, cs = 'position:absolute;width:' + L + 'px;height:' + L + 'px;border:0 solid ' + OSD_INK + ';filter:drop-shadow(1px 1px 0 ' + SHADOW + ')';
-    divEl('', cs + ';left:' + (pad - 6) + 'px;top:' + (pad - 6) + 'px;border-left-width:' + t + 'px;border-top-width:' + t + 'px', o);
-    divEl('', cs + ';right:' + (pad - 6) + 'px;top:' + (pad - 6) + 'px;border-right-width:' + t + 'px;border-top-width:' + t + 'px', o);
+    divEl('', cs + ';left:' + (pad - 6) + 'px;top:' + (top - 6) + 'px;border-left-width:' + t + 'px;border-top-width:' + t + 'px', o);
+    divEl('', cs + ';right:' + (pad - 6) + 'px;top:' + (top - 6) + 'px;border-right-width:' + t + 'px;border-top-width:' + t + 'px', o);
     divEl('', cs + ';left:' + (pad - 6) + 'px;bottom:' + (pad - 6) + 'px;border-left-width:' + t + 'px;border-bottom-width:' + t + 'px', o);
     divEl('', cs + ';right:' + (pad - 6) + 'px;bottom:' + (pad - 6) + 'px;border-right-width:' + t + 'px;border-bottom-width:' + t + 'px', o);
-    var box = divEl('', 'position:absolute;left:' + (pad + 4) + 'px;top:' + (pad + 2) + 'px;white-space:nowrap', o), two = function (n) { return (n < 10 ? '0' : '') + n; };
+    var box = divEl('', 'position:absolute;left:' + (pad + 4) + 'px;top:' + (top + 2) + 'px;white-space:nowrap', o), two = function (n) { return (n < 10 ? '0' : '') + n; };
     var l1 = divEl('', '', box), mark = D.createElement('span'); mark.textContent = '\u258C\u258C'; mark.style.cssText = 'display:inline-block;will-change:opacity;margin-right:6px';
     l1.appendChild(mark); l1.appendChild(D.createTextNode('PAUSE'));   /* draft:true */
     play(mark, [{ opacity: 1 }, { opacity: 0 }], beatNow() * 2, { easing: 'steps(2)', iter: Infinity });
