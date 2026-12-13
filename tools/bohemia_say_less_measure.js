@@ -107,19 +107,20 @@ const MEASURE = () => {
     /* his camp, made where his crew stands (off any town), every tent of it */
     if (!ONLY || ONLY.indexOf('camp') >= 0) {
       await fr.evaluate(() => { try { loopClose(); } catch (e) {} try { campMake(); } catch (e) {} });
-      let ok = false; for (let i = 0; i < 60 && !ok; i++) { await page.waitForTimeout(500); const f = town(); try { ok = !!(f && await f.evaluate(() => window.BohemiaSettlement && BohemiaSettlement.state.camp && BohemiaSettlement.ready())); } catch (e) {} }
+      let ok = false; for (let i = 0; i < 60 && !ok; i++) { await page.waitForTimeout(500); const f = town(); try { ok = !!(f && await f.evaluate(() => window.BohemiaSettlement && BohemiaSettlement.state.camp && BohemiaSettlement.ready() && BohemiaSettlement.order().length));   /* the tents come a few seconds after ready() */ } catch (e) {} }
       if (ok) {
         await page.waitForTimeout(2500);
         const f = town(); const order = await f.evaluate(() => BohemiaSettlement.order());
         const place = { name: 'YOUR CAMP', tier: 'camp', camp: true, order, sheets: {} };
+        console.log('camp order', JSON.stringify(order));
         if (SHOTS) await d.shot(path.join(OUT, PROFILE + '_CAMP_ground.png'));
         place.ground = await f.evaluate(() => { const out = []; for (const el of document.querySelectorAll('body *')) { if (el.closest('#sheet')) continue; const s = getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity === 0) continue; if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue; const b = el.getBoundingClientRect(); if (b.width < 2 || b.bottom < 0 || b.top > innerHeight) continue; out.push(el.textContent.trim().slice(0, 40)); } return out; });
         for (const k of order) {
           if (k === 'build') continue;
-          try { await f.evaluate((k) => { BohemiaSettlement._hide(); BohemiaSettlement._sheet(k); }, k); } catch (e) { continue; }
+          try { await f.evaluate((k) => { BohemiaSettlement._hide(); BohemiaSettlement._sheet(k); }, k); } catch (e) { console.log('  camp', k, 'threw', String(e).slice(0, 200)); continue; }
           if (PLANT) await f.evaluate((c) => { if (!document.getElementById('sayless-plant')) { const st = document.createElement('style'); st.id = 'sayless-plant'; st.textContent = c; document.head.appendChild(st); } }, PLANT_CSS);
           await page.waitForTimeout(1200);
-          const m = await f.evaluate(MEASURE); if (!m) continue;
+          const m = await f.evaluate(MEASURE); if (!m) { console.log('  camp', k, 'measured nothing'); continue; }
           place.sheets[k] = m; m.shot = PROFILE + '_CAMP_' + k + '.png'; if (SHOTS) await d.shot(path.join(OUT, m.shot));
           console.log('  camp', k, 'words', m.words, 'boxes', m.boxes, 'buttons', m.buttons, 'cut', m.cut.length, 'lost', m.lostN);
           await f.evaluate(() => BohemiaSettlement._hide());
