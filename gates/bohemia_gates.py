@@ -12041,6 +12041,15 @@ GATES = [
      "backing in edged letters, every word on the glass, over no piece, the stash still; R3 on its side inside the glass; R4 'Your bag'; R5 BAG and "
      "+ SPARE apart; R6 'LEVEL n \u00b7 N BATTERIES A NIGHT', the first words no pay; R7 '/ 20 \u00b7 12 IN A FIGHT'; R8 the eight letters edged; "
      "R9 nothing thrown. --plant puts the old ways back: 14 legs red. About 40 s", True),
+    ('EVERY PRICE SIDE BY SIDE', ['node', 'gates/every_price_side_by_side_gate.js'],
+     "PRICES ONE gate, 12/13, VAMILY rule 628(c) (Paolo 12/12: 'compare the price of everything in Battle Brothers to their currency "
+     "compared to ours... all the pricing and shit is fucked up. It doesn't make us feel like we're scrounging'; "
+     "records/BOHEMIA_PRICES_ONE_EVERY_PRICE_SIDE_BY_SIDE_12_13_26.md). IT REPORTS, IT NEVER FAILS (the rule's own words: 'it reports, it "
+     "does not fail yet'). records/target/bb/price_compare.json holds every Battle Brothers price with its page and its ten-to-one target; "
+     "the gate re-derives every LIVE number from the game's files through tools/bohemia_prices_one_price_compare.js and lists R1 the file "
+     "(rows, the ten-to-one rule, a source on every row), R2 every live price off its target by more than the file's share (0.25, plus "
+     "half a battery for rounding), the worst first, by group, and R3 every price that moved since the file was written. --all lists "
+     "every off row and the pieces no shelf sells; --strict exits 1 only if the file cannot be read. About 2 seconds", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).
