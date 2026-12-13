@@ -14,7 +14,7 @@
      G2  MEASURED, the old test answered wrong: points on the plots' own ground fed to the old tallest-box test (tap_px, the smallest
          box) answer another plot or nothing, and the walk between the two middle front plots answers nothing.
    ON THE DEMO, a phone upright and sideways, a fresh place planted on day 2, EVERYTHING BY A REAL TAP:
-     O1  ONE CAMERA: forty seconds on the old cut's clock and eight on the old patrol's, CAM 1, 1x, the frame where it was.
+     O1  ONE CAMERA: forty seconds on the old cut's clock and eight on the old patrol's, CAM 1, at the zoom it opened at (his: rule 645(a), YOUR PLACE ONE 12/13), the frame where it was.
          PLANTED: a cut to CAM 2 reads red.
      O2  THE PLOTS ON THE LAND: all twelve empty plots painted on the footage, open (he can build), each plot's middle inside the
          footage on the glass.
@@ -123,7 +123,10 @@ const PROFS = ['phone_portrait', 'phone_landscape'].filter(p => !arg('--only') |
     await fr.evaluate(() => window.__HOME_FEED_AGE(21000)); await P.waitForTimeout(1500); o1.push(await view());
     await fr.evaluate(() => window.__HOME_FEED_AGE(21000)); await P.waitForTimeout(1500); o1.push(await view());
     await fr.evaluate(() => window.__HOME_FEED_TOUR_AT(8000)); await P.waitForTimeout(3800); o1.push(await view());
-    const still = vs => vs.every(v => v.cam === 1 && v.z === 1 && v.X === vs[0].X && v.Y === vs[0].Y);
+    /* RE-AIMED 12/13 by YOUR PLACE ONE (VAMILY rule 645(a), Paolo 12/13 'like Stardew Valley... on my phone', his 11/16 'some intimate shit... like
+       security cameras'): the one camera opens close on his yard and is HIS to pan and zoom; it still never cuts, never patrols and never moves
+       on its own: CAM 1, at the zoom it opened at, the frame where it was (it was CAM 1 at 1x) */
+    const still = vs => vs.every(v => v.cam === 1 && v.z === vs[0].z && v.z >= 1 && v.X === vs[0].X && v.Y === vs[0].Y);
     ok('O1 ONE CAMERA: on the old cut\'s clock twice and the old patrol\'s once, ' + o1.map(v => 'CAM ' + v.cam + ' ' + v.z + 'x').join(', ') + ', the frame where it was', still(o1), JSON.stringify(o1));
     ok('O1 planted: a cut to CAM 2 reads red on the leg above', !still(o1.concat([Object.assign({}, v0, { cam: 2 })])));
     /* O2 the plots on the land */
@@ -157,7 +160,7 @@ const PROFS = ['phone_portrait', 'phone_landscape'].filter(p => !arg('--only') |
        a time, nothing greyed (no 'GOES FURTHER BACK' tiles, no locked ones: those are NEXT TO EARN's) */
     const fits4 = desk4.length >= 1 && desk4.length <= 3 && desk4.every(r => !r.locked && rowOf(r.id) === 'front' && !/FURTHER BACK|NOT ON THIS/.test(r.em));
     ok('O4 THE DESK FITS THE PLOT: front plot ' + front + ': open ' + desk4.filter(r => !r.dis).map(r => r.id).join(', ') + '; greyed ' + desk4.filter(r => r.dis).map(r => r.id + ' "' + r.em + '"').slice(0, 3).join(', ') + '...', fits4, JSON.stringify(desk4));
-    ok('O8 THE CAMERA NEVER PUSHES IN: the desk open on plot ' + front + ', the whole picture at ' + z4.z + 'x above it', z4.z <= 1 && z4.cam === 1, JSON.stringify(z4));
+    ok('O8 THE CAMERA NEVER PUSHES IN: the desk open on plot ' + front + ', the picture at ' + z4.z + 'x above it (his own zoom ' + v0.z + 'x)', z4.z <= v0.z + .01 && z4.cam === 1, JSON.stringify(z4));   /* RE-AIMED 12/13 by YOUR PLACE ONE (rule 645(a)): never past HIS zoom (it was 1x) */
     /* O5 it stands where he tapped: the yard on the front plot, the tank on a middle plot */
     await fr.evaluate(() => { for (let i = 0; i < 8 && !document.querySelector('#sbody .act[data-place="yard"]'); i++) { const e = document.querySelector('#sbody [data-home=else]'); if (!e) break; e.click(); } });   /* HOME BASE THIRTEEN: three a page */
     const yd = await row('#sbody .act[data-place="yard"]'); if (yd && !yd.dis) { await P.touchscreen.tap(fb.x + yd.x, fb.y + yd.y); await P.waitForTimeout(1600); }
@@ -174,7 +177,7 @@ const PROFS = ['phone_portrait', 'phone_landscape'].filter(p => !arg('--only') |
     await tapPlot(midPlot);
     const mvb = await fr.evaluate(() => { const e = [...document.querySelectorAll('#sbody [data-look]')].filter(e => /^MOVE/.test((e.innerText || '').trim()))[0]; if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
     const z8 = await view();
-    ok('O8 a thing\'s sheet open (the tank): the whole picture at ' + z8.z + 'x on CAM ' + z8.cam, z8.z <= 1 && z8.cam === 1, JSON.stringify(z8));
+    ok('O8 a thing\'s sheet open (the tank): the picture at ' + z8.z + 'x on CAM ' + z8.cam + ' (his own zoom ' + v0.z + 'x)', z8.z <= v0.z + .01 && z8.cam === 1, JSON.stringify(z8));   /* RE-AIMED 12/13 by YOUR PLACE ONE (rule 645(a)) */
     let o7 = null, moved7 = null;
     if (mvb) { await P.touchscreen.tap(fb.x + mvb.x, fb.y + mvb.y); await P.waitForTimeout(1300);
       o7 = await fr.evaluate(() => ({ mv: window.__HOME_MOVE, drawn: window.__HOME_PLOTS_DRAWN().plots }));

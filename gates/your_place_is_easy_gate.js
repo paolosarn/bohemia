@@ -404,17 +404,19 @@ const breathOk = (log, cues) => Array.isArray(log) && log.length >= 5 && Math.ma
       if (bought) { await P.touchscreen.tap(sfb.x + bought.x, sfb.y + bought.y); await P.waitForTimeout(1500); }
       /* G3 PLAN G: the sheet steps aside so he sees it go up */
       const g3 = await fr.evaluate(() => { const d = __HOME_PLOTS_DRAWN(); return { open: BohemiaSettlement.state.open, going: (d && d.slots || []).filter(x => /~$/.test(x)), taped: (window.__HOME_FEED_DRAWN && __HOME_FEED_DRAWN().going) || null, cues: d && d.cues }; });
-      const g3s = await GL.until(F, 'built', 8000);
+      const g3s = await GL.state(F);   /* YOUR PLACE ONE: read, not waited for (nothing is shown inside his place) */
       ok('G3 (plan G) ' + (bought && bought.id) + ' bought: the sheet stepped aside (' + (g3 && g3.open) + '), the lot going up on his camera (' + (g3 && g3.going.join()) + '), the glass "' + (g3s && g3s.line) + '"; the lots did not breathe again (' + (g3 && g3.cues) + ' cue)',
-         !!bought && !!g3 && g3.open === null && g3.going.length === 1 && g3.going[0].indexOf('=' + bought.id + '~') > 0 && !!g3s && g3s.step === 'built' && g3.cues === 1, JSON.stringify([bought, g3, g3s]));
+         /* RE-AIMED 12/13 by YOUR PLACE ONE (VAMILY rule 645(e): no text box anywhere at his place): the glass says nothing inside his place;
+            what he bought is seen going up on his camera (it said 'It goes up tonight. Tomorrow it stands.' on a card beside the phone) */
+         !!bought && !!g3 && g3.open === null && g3.going.length === 1 && g3.going[0].indexOf('=' + bought.id + '~') > 0 && !!g3s && g3s.step === 'built' && !g3s.shown && g3.cues === 1, JSON.stringify([bought, g3, g3s]));
       const cx = await fr.evaluate(() => { const x = document.getElementById('close'); if (!x) return null; const r = x.getBoundingClientRect(); return r.width > 1 ? [r.left + r.width / 2, r.top + r.height / 2] : null; });
       if (cx) await P.touchscreen.tap(sfb.x + cx[0], sfb.y + cx[1]); await P.waitForTimeout(1200);   /* the sheet's own close, by a tap */
-      y7b = (g3s && g3s.step === 'built' && !g3s.timedOut) ? g3s : await GL.until(F, 'built', 15000);   /* G3 already heard it (it is said for seven seconds) */
+      y7b = await GL.state(F);   /* YOUR PLACE ONE (rule 645(e)): the glass says nothing inside his place */
       for (let i = 0; i < 40; i++) { await P.waitForTimeout(500); const s = await GL.state(F); if (s && s.step === 'quiet') { y7q = s; break; } }
     }
-    const y7ok = !!y7 && !y7.shown && !!bought && !!y7b && !y7b.timedOut && y7b.step === 'built' && !!y7q && !y7q.shown;
+    const y7ok = !!y7 && !y7.shown && !!bought && !!y7b && !y7b.shown && !!y7q && !y7q.shown;
     ok('Y7 a tap on the lot opened BUILD\'s desk and the glass stepped aside (' + (y7 && y7.step + (y7.shown ? ' SHOWN' : ' off')) + '); ' + (bought && bought.t) + ' bought, the desk closed: "' + (y7b && y7b.line) + '"; then quiet (' + (y7q && y7q.step) + ')',
-       !!y7 && !y7.shown && !!bought && !!y7b && !y7b.timedOut && y7b.step === 'built' && !!y7q && !y7q.shown, JSON.stringify([y7, bought, y7b, y7q]));
+       !!y7 && !y7.shown && !!bought && !!y7b && !y7b.shown && !!y7q && !y7q.shown, JSON.stringify([y7, bought, y7b, y7q]));   /* RE-AIMED 12/13 by YOUR PLACE ONE (rule 645(e)): nothing said on the glass inside his place */
     /* H2 THE WAY BACK: out of his place, at his door nothing; walked away by the map's own travel, one YOUR PLACE; a tap, home */
     await F.evaluate(() => { try { loopClose(); } catch (e) {} }); await P.waitForTimeout(1800);
     const h0 = await GL.state(F);

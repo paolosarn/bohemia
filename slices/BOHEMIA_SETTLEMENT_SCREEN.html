@@ -3757,8 +3757,8 @@ function homeDeskRegion(){ var sh = document.getElementById('sheet'); if(!sh || 
   if(top > H * .3 || (left < W * .3 && right > W * .7)) return { X: 0, Y: 0, W: W, H: Math.max(1, top) };   /* rule 498: a sheet the glass's width has the footage above it, the towns' way (sideways a tall desk left 72 px above it and the footage went into the 12 px beside it) */
   if(left > W * .3) return { X: 0, Y: 0, W: left, H: H }; return { X: right, Y: 0, W: Math.max(1, W - right), H: H }; }
 function homeStationTarget(now){ var f = HF.fit, M = HF.M, full = { x: 0, y: 0, w: f.cw, h: f.ch, X: f.x, Y: f.y, W: f.w, H: f.h };
-  var desk = !HST.on && S.open === 'build' && S.homeLot != null, R = HST.on ? HST.R : desk ? homeDeskRegion() : null; if(!R) return full;
-  var n = desk ? +S.homeLot : homeStationLot(HST.k), T = n != null ? (M.tap_px[HF.cam + '_' + f.sh] || {})[n] : null; if(!T) return full;
+  var desk = !HST.on && S.open === 'build' && S.homeLot != null, R = HST.on ? HST.R : desk ? homeDeskRegion() : null; if(!R) return ypTarget();   /* YOUR PLACE ONE (rule 645(a)): nothing open, the camera where HE pointed it */
+  var n = desk ? +S.homeLot : homeStationLot(HST.k), T = n != null ? (M.tap_px[HF.cam + '_' + f.sh] || {})[n] : null; if(!T) return ypTarget();
   var G = homeFeedGround(n), b = G ? hfBox(G) : T.slice(), pr = HF.picRect && HF.slots[n] ? HF.picRect[n] : null;
   if(pr) b = [Math.min(b[0], pr[0]), Math.min(b[1], pr[1]), Math.max(b[2], pr[2]), Math.max(b[3], pr[3])];   /* the plot's own ground and what stands on it */
   var who = !desk && /^p:/.test(HST.k || '') ? homeStationWho(HST.k) : null; if(who) b = [who.x - who.h * 1.2, who.y - who.h * 1.6, who.x + who.h * 1.2, who.y + who.h * .4];   /* __HIS_PLACE_HIS_WAY__: the person */
@@ -3768,13 +3768,14 @@ function homeStationTarget(now){ var f = HF.fit, M = HF.M, full = { x: 0, y: 0, 
   /* ONE CAMERA (Paolo 11/28): a sheet open, the glass the sheet leaves shows that part of the same picture at the same size, round the
      plot or thing he tapped (the sky above the block is what goes); never pushed in, never turned, never under the sheet (it was a push
      in of 1.6 to 3 times on the thing: the plots moved under his finger) */
-  var k = f.k, w = Math.min(f.cw, R.W / k), h = Math.min(f.ch, R.H / k), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+  var kb = Math.min(R.W / Math.max(8, (b[2] - b[0]) * 1.15), R.H / Math.max(8, (b[3] - b[1]) * 1.15)), k = Math.max(f.k, Math.min(f.k * Math.max(1, YP.z || 1), kb)), w = Math.min(f.cw, R.W / k), h = Math.min(f.ch, R.H / k), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;   /* YOUR PLACE ONE: at HIS zoom, or wider to hold what the sheet is about (MOVE's plots), never pushed past his */
   return { x: Math.max(0, Math.min(f.cw - w, cx - w / 2)), y: Math.max(0, Math.min(f.ch - h, cy - h / 2)), w: w, h: h, X: R.X + (R.W - w * k) / 2, Y: R.Y + (R.H - h * k) / 2, W: w * k, H: h * k }; }
 function homeStationView(now){ var f = HF.fit, T = homeStationTarget(now), dt = HST.moving ? Math.min(50, now - HST.last) : 16; HST.last = now;
   if(!HST.V || HST.sh !== f.sh || HST.gw !== f.W || HST.gh !== f.H){ HST.V = Object.assign({}, T); HST.sh = f.sh; HST.gw = f.W; HST.gh = f.H; }   /* a turn of the glass: no glide across two pictures */
+  var ypSnap = false; if(YP.live && !HST.on){ YP.live = false; HST.V = Object.assign({}, T); ypSnap = true; }   /* YOUR PLACE ONE: his drag and his pinch move the camera with his finger, no glide behind it */
   var a = 1 - Math.exp(-dt / (HST.on ? 75 : now - (HST.outAt || 0) < 1500 ? 110 : 160)), V = HST.V, mv = false;   /* a slide, never a push in (ONE CAMERA, 11/28) */
   ['x', 'y', 'w', 'h', 'X', 'Y', 'W', 'H'].forEach(function(q){ var d = T[q] - V[q]; if(Math.abs(d) > .3){ V[q] += d * a; mv = true; } else V[q] = T[q]; });
-  HST.moving = mv; V.z = (V.W / V.w) / f.k; HF.V = V; return V; }
+  HST.moving = mv || ypSnap; V.z = (V.W / V.w) / f.k; HF.V = V; return V; }
 function homeFeedV(){ var f = HF.fit; return HF.V || { x: 0, y: 0, w: f.cw, h: f.ch, X: f.x, Y: f.y, W: f.w, H: f.h, z: 1 }; }
 /* the camera's own text, at the footage's own pixel, on the part of the glass the footage has: the camera, REC, the clock, the place;
    zoomed in, the zoom and the tracking brackets round the lot with what stands there */
@@ -3789,6 +3790,7 @@ function homeFeedOsd(c, now, fr, V){ var f = HF.fit, M = HF.M, k = f.kc || f.k,
   var t = Math.floor((now - HF.t0) / 1000) + 14, p2 = function(v){ return (v < 10 ? '0' : '') + v; };
   tx(4, h - 12, '01-01-80  ' + p2(Math.floor(t / 3600) % 24) + ':' + p2(Math.floor(t / 60) % 60) + ':' + p2(t % 60));
   tx(4, h - 22, String(S.home.name || '').toUpperCase().slice(0, 22) + '  DAY ' + buildDay());
+  if(!HST.on && !HTOUR.k && V.z > 1.04) tx(4, 13, 'ZOOM ' + V.z.toFixed(1) + 'X');   /* YOUR PLACE ONE: his own zoom, said the camera's way */
   if((HST.on || HTOUR.k) && HST.box && V.z > 1.04){ tx(4, 13, HST.on ? 'ZOOM ' + V.z.toFixed(1) + 'X' : HTOUR.k.why === 'work' ? 'MOTION  ' + V.z.toFixed(1) + 'X' : 'AUTO  ' + V.z.toFixed(1) + 'X');
     var b = HST.box, sv = V.W / V.w, bx0 = ((b[0] - V.x) * sv - (O.X - V.X)) / k, by0 = ((b[1] - V.y) * sv - (O.Y - V.Y)) / k, bx1 = ((b[2] - V.x) * sv - (O.X - V.X)) / k, by1 = ((b[3] - V.y) * sv - (O.Y - V.Y)) / k, L = 5;
     var br = function(col, o){ g.fillStyle = col; [[bx0, by0, 1, 1], [bx1, by0, -1, 1], [bx0, by1, 1, -1], [bx1, by1, -1, -1]].forEach(function(q){ var x = Math.round(q[0]) + o, y = Math.round(q[1]) + o;
@@ -4144,6 +4146,186 @@ window.__HOME_LOOK_LUM = function(key){ var n = null; for(var m in HF.slots) if(
   try{ var K = HF.srcK || 1, w = Math.round((R[2] - R[0]) * K), h = Math.round((R[3] - R[1]) * K), c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h); var A = x.getImageData(0, 0, w, h).data, d = HF.sx.getImageData(Math.round(R[0] * K), Math.round(R[1] * K), w, h).data, s = 0, k = 0;
     for(var i = 0; i < d.length; i += 4){ if(A[i + 3] < 250) continue; s += .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]; k++; } return k ? +(s / k).toFixed(1) : null; }catch(e){ return 'err:' + String(e && e.message || e).slice(0, 80); } };   /* the mean of the thing's own pixels as the frame drew them */
 /* ==== /__HIS_PLACE_HIS_WAY__ ==== */
+/* ==== __YOUR_PLACE_IS_A_PLACE__ (YOUR PLACE ONE 12/13/26, VAMILY rule 645, Paolo 12/13: 'I want it like Stardew Valley, but on my
+   phone... take a break from all the combat... just have fucking fun... it's still like this like text box UI dog shit'; his 11/16 'it's
+   gonna be some intimate shit. It's gonna be like security cameras'; research and the fourteen word boxes it removes:
+   records/BOHEMIA_YOUR_PLACE_ONE_12_13_26.md). STEP 1, A WORLD HE IS IN (645(a)(e)(g)):
+   (1) THE CAMERA COMES CLOSE. The same camera on the same pole is a pan-tilt-zoom camera now: it opens close on his yard (upright 1.55
+       times, sideways 1.3 times: the plots and his people fill the glass, not the lamp head and the sky), and HE moves it: a drag pans, a
+       pinch (or the wheel on the laptop) zooms between the whole picture and close up (Pocket City 2's range, his 9/30 ask). It never
+       moves on its own and never under his finger (ONE CAMERA, 11/28); a sheet open keeps his zoom; the camera's text says ZOOM 1.6X.
+   (2) HIS MAN IS IN IT. The company's main man (the man he made at the barber, his own sheet, else the fight's YOU) stands at his gate
+       in his yard, on the steps between his rows, as he walks in, and walks where he taps: open ground, to it; a plot or a thing, to its street side; a person, beside him (Stardew's
+       tap to move); along the lanes in front of each row and up the middle steps, at a man's walk, on the footage's six frames a second.
+   (3) NOTHING BUT THE PHONE ON THE GLASS. The walk-in card (the torn tag, a paragraph, YOURS) is a small bubble over the one who says it:
+       his face and what came in this morning as the top bar's own pictures with small counts; the map's glass says nothing inside his
+       place (bohemia_your_place.js): what it said (a rank he can buy) is said by the thing itself in step 3.
+   Read hooks: window.__YP (the camera, his man, the bubble), window.__YP_WALK (the last walk asked). ==== */
+var YP = { z: null, cx: null, cy: null, sh: null, live: false, ptr: {}, drag: null, pinch: null, man: null, mark: null, geo: null, sheet: null, you: null, walk0: null };
+var YP_Z = { tall: 1.6, wide: 1.3, min: 1, max: 2.8 }, YP_MPS = 1.6;
+function ypClamp(v, a, b){ return v < a ? a : v > b ? b : v; }
+function ypPlots(){ var G = homeFeedGround(), b = null; if(G) for(var n in G){ var q = hfBox(G[n]); b = b ? [Math.min(b[0], q[0]), Math.min(b[1], q[1]), Math.max(b[2], q[2]), Math.max(b[3], q[3])] : q; } return b || [0, 0, HF.fit.cw, HF.fit.ch]; }
+/* where the camera points when he walks in: the middle of his yard, a little toward the gate; sideways, off the phone's side */
+function ypReset(){ var f = HF.fit, b = ypPlots(), z = YP_Z[f.sh], u = ypUsed();
+  /* close on what he has: the plots with something of his on them (and what stands on them), at the zoom that holds them, 1.3 (upright 1.6) to 1.9 times;
+     nothing built yet, the yard as a whole at the shape's own zoom */
+  if(u){ var mw = Math.max(40, u[2] - u[0]) * 1.25, mh = Math.max(40, u[3] - u[1]) * 1.35; z = ypClamp(Math.min(f.W / (mw * f.k), f.H / (mh * f.k)), f.sh === 'tall' ? 1.6 : 1.3, 1.9); b = u; }   /* upright never wider than 1.6: the lamp head and the sky stay out */
+  var s = f.k * z; YP.sh = f.sh; YP.gw = f.W; YP.gh = f.H; YP.z = z; YP.cx = (b[0] + b[2]) / 2; YP.cy = (b[1] + b[3]) / 2 + (b[3] - b[1]) * (u ? .1 : f.sh === 'tall' ? .08 : .02);
+  try{ var P = FIT.phone, sc = document.getElementById('scene'); if(f.sh === 'wide' && P && P.width && sc){ var r = sc.getBoundingClientRect(), fx0 = 0, fx1 = f.W; if(P.left + P.width / 2 - r.left > f.W / 2) fx1 = Math.max(f.W * .5, P.left - r.left); else fx0 = Math.min(f.W * .5, P.left + P.width - r.left); YP.cx -= ((fx0 + fx1) / 2 - f.W / 2) / s; } }catch(e){}
+  YP.live = true; }
+function ypUsed(){ var G = homeFeedGround(), b = null, add = function(q){ b = b ? [Math.min(b[0], q[0]), Math.min(b[1], q[1]), Math.max(b[2], q[2]), Math.max(b[3], q[3])] : q.slice(); };
+  if(!G) return null; for(var n in HF.slots){ if(G[n]) add(hfBox(G[n])); if(HF.picRect && HF.picRect[n]) add(HF.picRect[n]); } return b; }
+function ypTarget(){ var f = HF.fit; if(YP.z == null || YP.sh !== f.sh || YP.gw !== f.W || YP.gh !== f.H) ypReset();
+  var s = f.k * YP.z, w = Math.min(f.cw, f.W / s), h = Math.min(f.ch, f.H / s), x = ypClamp(YP.cx - w / 2, 0, f.cw - w), y = ypClamp(YP.cy - h / 2, 0, f.ch - h);
+  YP.cx = x + w / 2; YP.cy = y + h / 2;   /* a pan past the picture's edge stops at the edge, and nothing is owed back */
+  return { x: x, y: y, w: w, h: h, X: (f.W - w * s) / 2, Y: (f.H - h * s) / 2, W: w * s, H: h * s }; }
+function ypLive(){ YP.live = true; HST.moving = true; }
+/* a zoom about a point of the glass: what is under his fingers stays under them */
+function ypZoomAt(gx, gy, k){ if(!HF.fit) return; var f = HF.fit, V = homeFeedV(), r = HF.el.getBoundingClientRect(), lx = gx - r.left, ly = gy - r.top, px = V.x + (lx - V.X) * V.w / V.W, py = V.y + (ly - V.Y) * V.h / V.H;
+  var z = ypClamp((YP.z || 1) * k, YP_Z.min, YP_Z.max); if(z === YP.z) return; YP.z = z; var s = f.k * z, w = Math.min(f.cw, f.W / s), h = Math.min(f.ch, f.H / s), X = (f.W - w * s) / 2, Y = (f.H - h * s) / 2;
+  YP.cx = px - (lx - X) / s + w / 2; YP.cy = py - (ly - Y) / s + h / 2; ypLive(); }
+function ypWire(){ var el = HF.el; if(!el || el.__yp) return; el.__yp = 1;
+  var n = function(){ return Object.keys(YP.ptr).length; };
+  el.addEventListener('pointerdown', function(e){ YP.ptr[e.pointerId] = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY };
+    if(n() === 2){ var k = Object.keys(YP.ptr), a = YP.ptr[k[0]], b = YP.ptr[k[1]]; YP.pinch = { d: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)) }; YP.drag = 'pinch'; }
+    try{ el.setPointerCapture(e.pointerId); }catch(er){} }, true);
+  el.addEventListener('pointermove', function(e){ var p = YP.ptr[e.pointerId]; if(!p) return; var dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if(YP.pinch && n() >= 2){ var k = Object.keys(YP.ptr), a = YP.ptr[k[0]], b = YP.ptr[k[1]], d = Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)); ypZoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, d / YP.pinch.d); YP.pinch.d = d; return; }
+    if(!YP.drag && Math.hypot(e.clientX - p.x0, e.clientY - p.y0) > 9) YP.drag = 'pan';
+    if(YP.drag === 'pan' && HF.fit){ var s = HF.fit.k * (YP.z || 1); YP.cx -= dx / s; YP.cy -= dy / s; ypLive(); } }, true);
+  var up = function(e){ var was = YP.drag; delete YP.ptr[e.pointerId]; if(!n()){ YP.drag = null; YP.pinch = null; }
+    if(was){ e.stopImmediatePropagation(); HF.down = false; HF.tapV = null; window.__YP_PANNED = (window.__YP_PANNED | 0) + 1; } };   /* a drag or a pinch is never a tap */
+  el.addEventListener('pointerup', up, true); el.addEventListener('pointercancel', up, true);
+  el.addEventListener('wheel', function(e){ e.preventDefault(); ypZoomAt(e.clientX, e.clientY, Math.exp(-ypClamp(e.deltaY, -120, 120) * .0016)); }, { passive: false }); }
+(function(){ var fs = homeFeedSync; homeFeedSync = function(){ var r = fs.apply(this, arguments); try{ if(HF.on) ypWire(); else { YP.man = null; YP.z = null; YP.ptr = {}; YP.drag = null; YP.pinch = null; } }catch(e){} return r; }; })();
+
+/* ---- the ground under his feet: meters on his block (the manifest's lots, box_m) to the footage's pixels through the lens. Each plot's
+   painted ground (ground_px: 16 points, clockwise from its street-side left corner, 4 an edge) is a Coons patch, its edges straight
+   between their five points and carried on past the corners, so the 2 m lanes between the rows and the yard inside the gate are found
+   from the plot beside them ---- */
+function ypEdge(P, t){ var i = Math.max(0, Math.min(3, Math.floor(t * 4))), s = t * 4 - i; return [P[i][0] + (P[i + 1][0] - P[i][0]) * s, P[i][1] + (P[i + 1][1] - P[i][1]) * s]; }
+function ypCoons(o, u, v){ var N = ypEdge(o.N, u), F = ypEdge(o.F, u), L = ypEdge(o.W, v), R = ypEdge(o.E, v), a = o.N[0], b = o.N[4], c = o.F[0], d = o.F[4], out = [0, 0];
+  for(var k = 0; k < 2; k++) out[k] = (1 - v) * N[k] + v * F[k] + (1 - u) * L[k] + u * R[k] - ((1 - u) * (1 - v) * a[k] + u * (1 - v) * b[k] + (1 - u) * v * c[k] + u * v * d[k]); return out; }
+function ypGeo(){ if(!HF.fit || !HF.M) return null; var key = HF.cam + '_' + HF.fit.sh; if(YP.geo && YP.geo.key === key) return YP.geo; var G = homeFeedGround(); if(!G) return null;
+  var lots = {}, S0 = []; (HF.M.lots || []).forEach(function(L){ var P = G[L.n]; if(!P || P.length < 16) return; lots[L.n] = { L: L, N: [P[0], P[1], P[2], P[3], P[4]], F: [P[12], P[11], P[10], P[9], P[8]], W: [P[0], P[15], P[14], P[13], P[12]], E: [P[4], P[5], P[6], P[7], P[8]] }; });
+  for(var n in lots){ var o = lots[n], b = o.L.box_m; for(var i = -3; i <= 13; i++) for(var j = -3; j <= 13; j++){ var u = i / 10, v = j / 10, p = ypCoons(o, u, v); S0.push([p[0], p[1], b[0] + u * (b[2] - b[0]), b[1] + v * (b[3] - b[1])]); } }
+  YP.geo = { key: key, lots: lots, S: S0 }; return YP.geo; }
+/* meters to the footage: the plot nearest the point carries it (in the lane between two rows, the row nearer the gate; a man on a step
+   is on the lower terrace), and a man there is 22% of the plot's width, as the people who stand on the lots are drawn */
+function ypToPx(mx, my){ var g = ypGeo(); if(!g) return null; var best = null, bd = 1e9;
+  for(var n in g.lots){ var b = g.lots[n].L.box_m, dx = Math.max(b[0] - mx, 0, mx - b[2]), dy = Math.max(b[1] - my, 0, my - b[3]), d = dx * dx + dy * dy + b[1] * 1e-6; if(d < bd){ bd = d; best = n; } }
+  if(best == null) return null; var o = g.lots[best], b2 = o.L.box_m, u = (mx - b2[0]) / (b2[2] - b2[0]), v = (my - b2[1]) / (b2[3] - b2[1]), p = ypCoons(o, u, v), q = ypCoons(o, u + .1, v);
+  return { x: p[0], y: p[1], h: Math.max(9, Math.hypot(q[0] - p[0], q[1] - p[1]) * 10 * .22), lot: +best }; }
+function ypFromPx(px, py, tol){ var g = ypGeo(); if(!g) return null; var best = null, bd = (tol || 6) * (tol || 6);
+  g.S.forEach(function(s){ var d = (s[0] - px) * (s[0] - px) + (s[1] - py) * (s[1] - py); if(d < bd){ bd = d; best = s; } }); return best ? [best[2], best[3]] : null; }
+/* the walk: out to the lane in front of his row, along it, up or down the middle steps (the gate walk, x 20.5 m), along the next lane, in */
+var YP_LANES = [5.2, 17, 29], YP_MID = 20.5;
+function ypBand(y){ return y < 17 ? 0 : y < 29 ? 1 : 2; }
+function ypPath(a, b){ var out = [], push = function(p){ var l = out.length ? out[out.length - 1] : a; if(Math.hypot(p[0] - l[0], p[1] - l[1]) > .05) out.push(p); };
+  var ba = ypBand(a[1]), bb = ypBand(b[1]), la = YP_LANES[ba], lb = YP_LANES[bb];
+  if(ba === bb && Math.abs(a[1] - la) < .6 && Math.abs(b[1] - lb) < .6){ push(b); return out; }   /* along his own lane: straight there */
+  push([a[0], la]); if(ba !== bb){ push([YP_MID, la]); push([YP_MID, lb]); } push([b[0], lb]); push(b); return out; }
+/* his man's own sheet: the man he made (the kit's map sheet), a rolled man he picked, else the fight's YOU cut for the map (BOHEMIA_RIG_YOU) */
+function ypSheetOf(im, m, look){ return { im: im, meta: { w: m.w, h: m.h, foot: m.foot, mid: m.mid != null ? m.mid : m.w / 2, dirs: m.dirs, walk: m.walk || [1, 2, 3, 4, 5, 6], still: m.still || 0, work: [] }, look: look, tall: m.walk ? 1 : 1.1 }; }
+function ypMainLook(){ try{ var mm = JSON.parse(localStorage.getItem('bohemia.main.v1') || 'null'); if(mm && mm.look && mm.look !== 'you') return String(mm.look); }catch(e){}
+  try{ var sv = JSON.parse(localStorage.getItem('bohemia.company.v1') || 'null'); if(Array.isArray(sv)) for(var i = 0; i < sv.length; i++) if(sv[i] && sv[i].main && sv[i].look && sv[i].look !== 'you') return String(sv[i].look); }catch(e){}
+  return null; }
+function ypSheet(){ if(YP.sheet && YP.sheet.im && YP.sheet.at > performance.now() - 30000) return YP.sheet; var ml = ypMainLook(), B = window.BohemiaRigBodies, S1 = null;
+  if(ml === 'main'){ var MK = window.BohemiaManKit, mp = null; try{ mp = MK && MK.ready() && MK.map(); }catch(e){ mp = null; } if(mp && mp.img) S1 = ypSheetOf(mp.img, mp.meta, 'main'); }
+  else if(ml && B && B.canWalk && B.canWalk(ml) && YP.walk0){ var e = YP.walk0.call(B, ml); if(e && e.im) S1 = { im: e.im, meta: e.meta, look: ml, tall: 1 }; }
+  if(!S1 && (!ml || ml === 'you' || (B && B.canWalk && !B.canWalk(ml) && ml !== 'main'))){ if(!YP.you){ YP.you = { im: null };
+      try{ fetch('BOHEMIA_RIG_YOU.json').then(function(r){ return r.json(); }).then(function(m){ var im = new Image(); im.onload = function(){ YP.you.im = im; YP.you.meta = m; HF.dirty = true; }; im.src = 'BOHEMIA_RIG_YOU.png'; }).catch(function(){}); }catch(er){} }
+    if(YP.you.im) S1 = ypSheetOf(YP.you.im, YP.you.meta, 'you'); }
+  if(S1){ S1.at = performance.now(); YP.sheet = S1; } return S1; }
+(function(){ var B = window.BohemiaRigBodies; if(!B || !B.walk || B.__yp) return; B.__yp = 1; YP.walk0 = B.walk; B.walk = function(l){ return l === '__his_man' ? ypSheet() : YP.walk0.apply(this, arguments); }; })();
+function ypManStep(now){ var g = ypGeo(); if(!g) return null; var m = YP.man; if(!m || m.key !== HF.cam){ m = YP.man = { x: YP_MID, y: YP_LANES[1], path: [], face: 'N', t: now, walked: 0, moving: false, key: HF.cam, dir: [0, 1] }; }
+  var dt = Math.min(250, Math.max(0, now - m.t)), go = YP_MPS * dt / 1000; m.t = now;
+  while(go > 1e-6 && m.path.length){ var p = m.path[0], dx = p[0] - m.x, dy = p[1] - m.y, d = Math.hypot(dx, dy); if(d > 1e-6) m.dir = [dx / d, dy / d]; if(d <= go){ m.x = p[0]; m.y = p[1]; m.path.shift(); go -= d; } else { m.x += dx / d * go; m.y += dy / d * go; go = 0; } }
+  m.moving = m.path.length > 0; m.walked = m.moving ? m.walked + dt : 0; if(!m.moving && m.then){ var th = m.then; m.then = null; try{ th(); }catch(e){} } return m; }
+function ypManWalker(now){ if(!HF.on || !HF.fit || window.__YP_MAN_OFF) return null; var m = ypManStep(now); if(!m) return null; var P = ypToPx(m.x, m.y); if(!P) return null;
+  var Q = ypToPx(m.x + m.dir[0] * .6, m.y + m.dir[1] * .6), face = m.face; if(Q && (m.moving || !m.faced)){ var ang = Math.atan2(Q.y - P.y, Q.x - P.x) * 180 / Math.PI; face = ['E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE'][((Math.round(ang / 45) % 8) + 8) % 8]; if(m.moving) m.face = face; }
+  var sh = ypSheet(), k = sh && sh.tall ? sh.tall : 1;
+  window.__YP_MAN = { x: +m.x.toFixed(2), y: +m.y.toFixed(2), px: Math.round(P.x), py: Math.round(P.y), h: +P.h.toFixed(1), face: m.face, walking: m.moving, look: sh ? sh.look : null, path: m.path.length };
+  return { walker: { lane: 'him', i: -1 }, look: '__his_man', x: P.x, y: P.y, h: P.h / k, face: m.face, walking: m.moving ? m.walked : null, working: null, him: true }; }
+(function(){ var fw = homeFeedWalkers; homeFeedWalkers = function(now){ var L = fw.apply(this, arguments) || []; try{ var q = ypManWalker(now); if(q) L = L.concat([q]); }catch(e){ HF.err = 'yp ' + String(e && e.message || e).slice(0, 80); } return L; }; })();
+/* where he asked to go: a ring on the ground that fades, the footage's own pale */
+(function(){ var fp = homeFeedPlots; homeFeedPlots = function(g, now){ var r = fp.apply(this, arguments); try{ var M = YP.mark; if(M){ var a = 1 - (now - M.t0) / 900; if(a <= 0) YP.mark = null; else { var P = ypToPx(M.x, M.y); if(P){ var rr = P.h * (.5 + .25 * (1 - a));
+    g.save(); g.globalAlpha = a * .85; g.strokeStyle = hfNight() ? '#dfe8d6' : '#efe6cf'; g.lineWidth = 1; g.beginPath(); g.ellipse(P.x, P.y, rr, rr * .38, 0, 0, 7); g.stroke(); g.restore(); HF.dirty = true; } } } }catch(e){} return r; }; })();
+function ypLot(n){ return (HF.M && HF.M.lots || []).filter(function(L){ return L.n === +n; })[0] || null; }
+/* a tap: whatever it opens, his man walks there (Stardew's tap to move, tap to use) */
+function ypWalkTo(to, then){ if(!to || !YP.man) return false; to = [ypClamp(to[0], .6, 40.4), ypClamp(to[1], 1.2, 40)]; YP.man.path = ypPath([YP.man.x, YP.man.y], to); YP.man.then = then || null; YP.man.faced = false;
+  YP.mark = { x: to[0], y: to[1], t0: performance.now() }; HF.dirty = true; window.__YP_WALK = { to: [+to[0].toFixed(2), +to[1].toFixed(2)], legs: YP.man.path.length, t: Date.now() }; return true; }
+function ypTapWalk(q, T){ if(!q || q.off || !YP.man) return;
+  if(T && T.person){ var o = (HF.ppl || []).filter(function(p){ return p.p.name === T.person; })[0], mm = o ? ypFromPx(o.x + o.h * .45, o.y, 8) : null; if(mm) ypWalkTo(mm); return; }
+  if(T && T.lot){ var L = ypLot(T.lot); if(L){ var b = L.box_m; ypWalkTo([(b[0] + b[2]) / 2, b[1] - .7]); } return; }
+  var to = ypFromPx(q.x, q.y); if(to) ypWalkTo(to); }
+(function(){ var ft = homeFeedTap; homeFeedTap = function(cxp, cyp){ var q = null; try{ q = homeFeedPx(cxp, cyp); }catch(e){} window.__HOME_FEED_TAP = null; var r = ft.apply(this, arguments); try{ ypTapWalk(q, window.__HOME_FEED_TAP); }catch(e){} return r; }; })();
+
+/* ---- (3) the walk-in, a bubble over the one who says it: his face, what came in this morning as pictures with small counts (the top
+   bar's own: slices/supply_icons/small), the place's damage in his words when a raid got in (rare, said once) ---- */
+var YP_GOODS = { food: 'food', water: 'water', batteries: 'batteries', battery: 'batteries', tape: 'tape', meds: 'meds', medicine: 'meds', rounds: 'rounds', scrap: 'scrap' };
+function ypBubbleOn(){ return true; }   /* every walk in at his place (the card used to wait on nothing: the place's record can come after the card) */
+function ypBubble(HA, dmgLine){ var h = homeSt() || {}, g = h.morning && h.morning.gave, b = document.createElement('div'); b.className = 'ypbub'; b.dataset.yp = 'walkin';
+  var fc = face('home', 'home:' + HA.voice.name, HA.voice.look); fc.classList.add('ypf'); b.appendChild(fc);
+  var row = document.createElement('div'); row.className = 'ypgot'; var any = 0;
+  if(g) Object.keys(g).forEach(function(k){ var n = g[k] | 0; if(n <= 0) return; var id = YP_GOODS[String(k).toLowerCase()]; var it = document.createElement('span'); it.className = 'ypit'; it.dataset.good = k;
+    if(id){ var im = document.createElement('img'); im.alt = String(k); im.src = 'supply_icons/small/' + id + '.png'; it.appendChild(im); } else { var w0 = document.createElement('em'); w0.textContent = String(k).slice(0, 4).toUpperCase(); it.appendChild(w0); }
+    var c = document.createElement('b'); c.textContent = n; it.appendChild(c); row.appendChild(it); any++; });
+  if(any) b.appendChild(row);
+  if(dmgLine){ var p = document.createElement('p'); p.textContent = dmgLine; b.appendChild(p); }
+  window.__YP_BUBBLE = { who: HA.voice.name, goods: any, line: dmgLine || null, t: Date.now() }; return b; }
+/* the bubble rides over its speaker on the footage (one who lives there), else over his man; never under the phone */
+function ypBubbleRide(o){ if(!o || !o.isConnected){ return; } try{ var bub = o.querySelector('.ypbub'); if(bub && HF.on && HF.fit){ var V = homeFeedV(), k = V.W / V.w, who = String((window.__YP_BUBBLE || {}).who || '').toUpperCase(), at = null;
+      (HF.ppl || []).forEach(function(p){ var nm = String(homeCalled(p.p.name) || p.p.name || '').toUpperCase(); if(!at && (nm === who || String(p.p.name || '').toUpperCase() === who)) at = { x: p.x, y: p.y - p.h * 1.15 }; });
+      if(!at && YP.man){ var P = ypToPx(YP.man.x, YP.man.y); if(P) at = { x: P.x, y: P.y - P.h * 1.2 }; }
+      var sz = ypClamp(HF.fit.W / 640, 1, 1.8); if(bub.__sz !== sz){ bub.__sz = sz; bub.style.transform = 'scale(' + sz + ')'; bub.style.transformOrigin = '50% 100%'; }   /* on the laptop's wide glass the bubble is as big as the world it stands in */
+      if(at){ var bw = bub.offsetWidth || 120, bh = bub.offsetHeight || 50, x = V.X + (at.x - V.x) * k - bw / 2, y = V.Y + (at.y - V.y) * k - bh - 6, W = HF.fit.W, H = HF.fit.H;
+        var Ph = FIT.phone, sc = document.getElementById('scene'), r = sc ? sc.getBoundingClientRect() : { left: 0, top: 0 };
+        x = ypClamp(x, 8, W - bw - 8); y = ypClamp(y, 8, H - bh - 8);
+        if(Ph && Ph.width){ var px0 = Ph.left - r.left, py0 = Ph.top - r.top; if(x + bw > px0 - 6 && y + bh > py0 - 6) x = Math.max(8, px0 - bw - 10); }
+        bub.style.left = Math.round(x) + 'px'; bub.style.top = Math.round(y) + 'px'; bub.classList.add('on'); } } }catch(e){}
+  requestAnimationFrame(function(){ ypBubbleRide(o); }); }
+(function(){ var st = document.createElement('style'); st.textContent =
+  '#arrive.ypb{inset:0;background:none;padding:0;display:block;gap:0;pointer-events:none}'
+  + '#arrive.ypb .ypbub{position:absolute;left:-999px;top:-999px;display:flex;align-items:center;gap:6px;padding:5px 8px 5px 5px;max-width:260px;pointer-events:auto;cursor:pointer;'
+  + 'background:rgba(14,15,12,.78);border:1px solid rgba(226,230,222,.35);border-radius:3px;box-shadow:0 2px 0 rgba(0,0,0,.55);opacity:0;transition:opacity .15s steps(2)}'
+  + '#arrive.ypb .ypbub.on{opacity:1}#arrive.ypb .ypbub:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-5px;border:5px solid transparent;border-top-color:rgba(14,15,12,.78);border-bottom:0}'
+  + '#arrive.ypb .ypbub canvas.ypf{width:34px;height:34px;flex:0 0 34px;image-rendering:pixelated;border:1px solid rgba(0,0,0,.6)}'
+  + '#arrive.ypb .ypgot{display:flex;gap:6px;align-items:center}#arrive.ypb .ypit{display:flex;align-items:center;gap:2px;font:12px/1 "BohemiaCasing",ui-monospace,monospace;color:#f0e8d2}'
+  + '#arrive.ypb .ypit img{width:22px;height:22px;image-rendering:pixelated;filter:drop-shadow(0 1px 0 #000)}#arrive.ypb .ypit b{font-weight:400}#arrive.ypb .ypit em{font-style:normal;font-size:9px;color:#cdbd98}'
+  + '#arrive.ypb .ypbub p{margin:0;font-size:12px;line-height:15px;color:#f0e8d2;max-width:190px}';
+  document.head.appendChild(st); })();
+window.__YP = function(){ return { on: !!HF.on, z: YP.z, cx: YP.cx, cy: YP.cy, sh: YP.sh, view: HF.V ? { x: +HF.V.x.toFixed(1), y: +HF.V.y.toFixed(1), w: +HF.V.w.toFixed(1), h: +HF.V.h.toFixed(1), z: +(HF.V.z || 1).toFixed(2) } : null, man: window.__YP_MAN || null, walk: window.__YP_WALK || null, bubble: window.__YP_BUBBLE || null, panned: window.__YP_PANNED | 0, shown: window.__YP_SHOWN | 0, phone: FIT.phone ? { left: Math.round(FIT.phone.left), top: Math.round(FIT.phone.top), width: Math.round(FIT.phone.width), height: Math.round(FIT.phone.height) } : null }; };
+/* THE DRIVERS' HOOKS SEE WHAT HE WOULD SEE: a lot, a thing, a person or the gate asked for by a driver or a gate (never by the game) is
+   brought onto the glass first, the camera panned to it the way his drag would, so a tap the driver makes lands on it; nothing the game
+   does moves the camera */
+function ypShow(px, py, mg){ if(!HF.on || !HF.fit || HST.on) return false; var T = ypTarget(), m = mg == null ? .16 : mg, x0 = T.x + T.w * m, x1 = T.x + T.w * (1 - m), y0 = T.y + T.h * m, y1 = T.y + T.h * (1 - m), cx0 = YP.cx, cy0 = YP.cy;
+  YP.cx += px < x0 ? px - x0 : px > x1 ? px - x1 : 0; YP.cy += py < y0 ? py - y0 : py > y1 ? py - y1 : 0;
+  var T2 = ypTarget(), s = T2.W / T2.w, gx = T2.X + (px - T2.x) * s, gy = T2.Y + (py - T2.y) * s;   /* and never under the phone: up off it, or to its side, whichever is less */
+  /* never under the phone, and never under the camera's own name line (a tap there names the place): up off it, or to the side, or down,
+     the cheapest that the picture's edge lets happen */
+  try{ var Ph = FIT.phone, sc = document.getElementById('scene'), r = sc.getBoundingClientRect(), R0 = [], o = homeNameOsdBox();
+    if(Ph && Ph.width) R0.push([Ph.left - r.left - 18, Ph.top - r.top - 18, Ph.left - r.left + Ph.width + 18, Ph.top - r.top + Ph.height + 18]);
+    if(o && homeLookOn()) R0.push([o[0] - 6, o[1] - 10, o[2] + 6, o[3] + 6]);
+    var at = function(T3){ var a = T3.X + (px - T3.x) * s, b = T3.Y + (py - T3.y) * s; for(var q = 0; q < R0.length; q++){ var B = R0[q]; if(a > B[0] && a < B[2] && b > B[1] && b < B[3]) return { a: a, b: b, B: B }; } return null; };
+    var hit = at(T2); if(hit){ var c0 = YP.cx, c1 = YP.cy, B = hit.B, mv = [['y', hit.b - B[1]], ['x', hit.a - B[0]], ['x', -(B[2] - hit.a)], ['y', -(B[3] - hit.b)]].sort(function(a, b){ return Math.abs(a[1]) - Math.abs(b[1]); });
+      for(var i = 0; i < mv.length; i++){ YP.cx = c0; YP.cy = c1; if(mv[i][0] === 'y') YP.cy += mv[i][1] / s; else YP.cx += mv[i][1] / s; T2 = ypTarget(); if(!at(T2)) break; if(i === mv.length - 1){ YP.cx = c0; YP.cy = c1; T2 = ypTarget(); } } } }catch(e){}
+  if(Math.abs(YP.cx - cx0) < .01 && Math.abs(YP.cy - cy0) < .01) return false;
+  T2.z = YP.z; HST.V = Object.assign({}, T2); HF.V = HST.V; HST.moving = true; window.__YP_SHOWN = (window.__YP_SHOWN | 0) + 1; return true; }
+function ypLotMid(n){ var G = homeFeedGround(n), T = (HF.M && HF.M.tap_px[HF.cam + '_' + HF.fit.sh] || {})[n], b = HF.slots[n] && T ? T : G ? hfBox(G) : T; return b ? [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2] : null; }
+(function(){ var fa = window.__HOME_FEED_AT, pa = window.__HOME_PLOT_AT, ga = window.__HOME_GATE_AT, la = window.__HOME_LOOK_AT, pe = window.__HOME_FEED_PEOPLE;
+  /* a point the gate's name plate stands over is the plate's (it is nearer the lens); the driver is given the plot's ground above it */
+  var offPlate = function(q){ try{ var B = HF.namePlate; if(!q || !B || !HF.el) return q; var r = HF.el.getBoundingClientRect(), V = homeFeedV(), k = V.W / V.w, x0 = r.left + V.X + (B[0] - V.x) * k - 6, x1 = r.left + V.X + (B[2] - V.x) * k + 6, y0 = r.top + V.Y + (B[1] - V.y) * k - 6, y1 = r.top + V.Y + (B[3] - V.y) * k + 6;
+    if(q.x > x0 && q.x < x1 && q.y > y0 && q.y < y1){ var ny = y0 - 8, lo = q.box ? q.box[1] + 4 : q.y - (q.h || 30) / 2 + 4; if(ny > lo) q.y = ny; } }catch(e){} return q; };
+  if(fa) window.__HOME_FEED_AT = function(n){ try{ var m = HF.on && HF.fit ? ypLotMid(n) : null; if(m) ypShow(m[0], m[1]); }catch(e){} return offPlate(fa.apply(this, arguments)); };
+  if(pa) window.__HOME_PLOT_AT = function(n){ try{ var m = HF.on && HF.fit ? ypLotMid(n) : null; if(m) ypShow(m[0], m[1]); }catch(e){} return offPlate(pa.apply(this, arguments)); };
+  if(ga) window.__HOME_GATE_AT = function(){ try{ var o = (HF.ppl || []).filter(function(q){ return q.p && q.p.stranger; })[0]; if(o) ypShow(o.x, o.y - o.h / 2); }catch(e){} return ga.apply(this, arguments); };
+  if(la) window.__HOME_LOOK_AT = function(what, key){ try{ var B = what === 'gate' ? HF.namePlate : null; if(B) ypShow((B[0] + B[2]) / 2, (B[1] + B[3]) / 2); else if(key){ for(var m in HF.slots) if(HF.slots[m].key === key){ var c = ypLotMid(+m); if(c) ypShow(c[0], c[1]); break; } } }catch(e){} return la.apply(this, arguments); };
+  if(pe) window.__HOME_FEED_PEOPLE = function(){ try{ var L = HF.ppl || []; if(L.length === 1) ypShow(L[0].x, L[0].y - L[0].h / 2); }catch(e){} return pe.apply(this, arguments); };
+  window.__YP_SHOW_PERSON = function(name){ var o = (HF.ppl || []).filter(function(q){ return q.p && q.p.name === name; })[0]; return o ? ypShow(o.x, o.y - o.h / 2) : false; }; })();
+/* for a driver: where meters (x, y) on his block are on the glass now */
+window.__YP_AT = function(mx, my){ var P = ypToPx(mx, my); if(!P || !HF.el) return null; var r = HF.el.getBoundingClientRect(), V = homeFeedV(), k = V.W / V.w; return { x: r.left + V.X + (P.x - V.x) * k, y: r.top + V.Y + (P.y - V.y) * k }; };
+/* ==== /__YOUR_PLACE_IS_A_PLACE__ ==== */
 /* ==== /__HIS_CAMERAS_AS_PROMISED__ ==== */
 /* ==== __THE_GRINDER__ (HOME BASE 3, 11/22, VAMILY rule 469(c): selling it is legal nowhere and done everywhere; realism first). Any
    town's stall buys his sausage as food: it is food, one count (rule 209), and nothing on the stall changes. Underneath, never said:
@@ -8273,7 +8455,7 @@ function homeArrive(o){
   var f = document.createElement('div'); f.className = 'fac yours';
   var sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = '#c8ab63'; f.appendChild(sw);
   var fn = document.createElement('span'); fn.textContent = String(Y.held_by || 'YOURS') + '  ·  ' + String(t.company || '').toUpperCase(); f.appendChild(fn);
-  return { lines: lines, tour: !toured, voice: v, fac: f };
+  return { lines: lines, tour: !toured, voice: v, fac: f, dmg: toured && dmg ? lines[0] : null };
 }
 window.__HOME_ARRIVE = null;   /* read hook: what the card at his place said, line by line */
 function homeDamageLine(d){ var Rd = ((homeP1().words || (homeSt() || {}).plan1 && homeSt().plan1.words || {}).raid) || {}, out = [];
@@ -8295,6 +8477,8 @@ function arrive(){
   var HA = homeHere() ? homeArrive(o) : null, w = null;   /* HOME BASE TWELVE (rule 632): his own place is not a town's card */
   if(HA){ band = 'yours'; o.dataset.band = band; line = HA.lines[0]; w = homeSpeak(line, HA.voice); w.dataset.line = line; o.appendChild(w); o.appendChild(HA.fac);
     window.__HOME_ARRIVE = { title: o.dataset.place, tour: HA.tour, lines: HA.lines.slice(), said: [line], voice: HA.voice.name }; }
+  var YPB = !!(HA && ypBubbleOn());   /* YOUR PLACE ONE (rule 645(e)): at his place the walk-in is a bubble over the one who says it (his face, what came in as pictures), never a card */
+  if(YPB){ o.textContent = ''; o.classList.add('ypb'); HA.lines = [HA.lines[0]]; w = ypBubble(HA, HA.dmg); w.dataset.line = line; o.appendChild(w); w.addEventListener('pointerdown', function(e){ e.stopPropagation(); e.preventDefault(); if(o.__off) o.__off('tap'); }); }
   if(!HA){
   o.appendChild(arrivalTag(String(S.place.name).toUpperCase(), tw + (traits.length ? '  ·  ' + traits.join(', ').toUpperCase() : '')));
   w = speak('board', line); w.dataset.line = line; o.appendChild(w);
@@ -8316,7 +8500,7 @@ function arrive(){
      nowhere and a fade to nowhere): where the house's pop-up layer stands (bohemia_ui_nothing_pops.js, its row 'arrival card'), the card
      comes out of the phone's spot and goes back into it, so its own fade steps aside: it is whole the moment it is on the page and gone
      the moment it leaves, and the layer does the travel both ways. With no layer (this page alone) or its switch off, the old fade */
-  var byDoor = false; try{ byDoor = !S.standalone && !!window.BohemiaPops && !BohemiaPops.isOff() && BohemiaPops.POPS.some(function(r){ return r.id === 'arrival card'; }); }catch(e){}
+  var byDoor = false; try{ byDoor = !YPB && !S.standalone && !!window.BohemiaPops && !BohemiaPops.isOff() && BohemiaPops.POPS.some(function(r){ return r.id === 'arrival card'; }); }catch(e){}
   function off(how){ if(gone) return; gone = true; clearTimeout(t); if(byDoor){ o.remove(); } else { o.classList.remove('on'); setTimeout(function(){ o.remove(); }, 200); } post('arrived', {how:how}); }
   /* HOME BASE TWELVE (rule 632(c)): the walk round steps on the same card, a line a few beats (two bars at 120 BPM, longer for a long line),
      a tap for the next; the last line, or a tap on it, lets the picture in; it is said once a game (BohemiaHomeMap.toured) */
@@ -8330,7 +8514,7 @@ function arrive(){
   try{ var Ob = FIT.open; if(Ob && FIT.phone && !S.standalone){   /* __NOTHING_TAPPABLE_UNDER_THE_PHONE__ (rule 279: words never under the phone): the card in the open area; measured 11/3, upright its WHAT THEY THINK OF YOU ran under the phone ('NEUTRAI') */
     o.style.paddingBottom = Math.max(16, Math.round(view.H - Ob.y1 + 8)) + 'px'; o.style.paddingLeft = Math.max(16, Math.round(Ob.x0 + 8)) + 'px'; o.style.paddingRight = Math.max(16, Math.round(view.W - Ob.x1 + 8)) + 'px'; } }catch(e){}
   if(byDoor){ o.style.transition = 'none'; o.classList.add('on'); o.dataset.door = 'phone'; }
-  sc.appendChild(o);
+  sc.appendChild(o); if(YPB) ypBubbleRide(o);
   if(!byDoor) requestAnimationFrame(function(){ o.classList.add('on'); });
   var t = setTimeout(HA ? adv : function(){ off('time'); }, HA ? homeLineMs(line) : ARRIVE_MS);
   if(HA && HA.tour){ try{ var M2 = window.parent && window.parent !== window && window.parent.BohemiaHomeMap; if(M2 && M2.toured) M2.toured(true); }catch(e){} }

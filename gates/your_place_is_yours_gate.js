@@ -8,6 +8,7 @@
    S2 the words: the walk round 3 to 6 lines, each short, calling him boss, draft:true; HOW IT WORKS and YOURS named
    S3 the wiring: the arrival's home branch comes before the town's opinion bar; the title reads placeShown; the hover card routes his place
       to its own card; the desk's speaker at his place is his people's; the feed says his company for his outfit; the relation never moves
+   L1 (re-aimed by YOUR PLACE ONE 12/13, rule 645(e): the walk-in is a bubble of pictures over one of his people, no card)
    L1 THE DEMO, a new game, 'LOS PERROS' TYPED at the door, his place planted: the first walk in is HIS card (the tag his name, HOME, no
       relation bar, YOURS · LOS PERROS, one of his people speaking, never THE ELDER); the walk round steps by real taps through every line;
       once said it is not said again: the second walk in welcomes him back
@@ -85,18 +86,23 @@ async function words(P) { const out = []; for (const f of P.frames()) { try { ou
   let fr = await open();
   if (!fr) { ok('L1 his place opened', false); } else {
     for (let i = 0; i < 20; i++) { if (await fr.evaluate(() => !!window.__HOME_ARRIVE).catch(() => false)) break; await P.waitForTimeout(200); }
-    const A = await fr.evaluate(() => { const a = document.getElementById('arrive'), c = a && a.querySelector('canvas.tag'); return { home: a && a.dataset.home, band: a && a.dataset.band, tag: c && c.dataset.title, under: c && c.dataset.line, op: !!(a && a.querySelector('.op')),
-      fac: a && a.querySelector('.fac.yours') ? a.querySelector('.fac.yours').textContent : null, who: a && a.querySelector('.who .nm') ? a.querySelector('.who .nm').textContent : null, H: window.__HOME_ARRIVE }; });
+    /* YOUR PLACE ONE 12/13 (VAMILY rule 645(e), Paolo 12/13: 'it's still like this like text box UI dog shit'): the walk-in at his place is
+       no longer a card (the torn tag, a paragraph, YOURS); it is a small bubble over the one of his people who says it, his face and what
+       came in as pictures. L1 and L1b are re-aimed to that (nothing else of this gate is loosened): no tag, no relation bar, no YOURS row,
+       no paragraph; said by one of HIS people; a real tap on the bubble puts it away and the walk round is marked said */
+    const A = await fr.evaluate(() => { const a = document.getElementById('arrive'), b = a && a.querySelector('.ypbub'); return { home: a && a.dataset.home, band: a && a.dataset.band, ypb: !!(a && a.classList.contains('ypb')), bub: !!b,
+      tag: !!(a && a.querySelector('canvas.tag')), op: !!(a && a.querySelector('.op')), fac: !!(a && a.querySelector('.fac')), face: !!(b && b.querySelector('canvas.ypf')), para: b && b.querySelector('p') ? b.querySelector('p').textContent : null,
+      letters: a ? (a.innerText || '').replace(/[\s\d]/g, '').length : -1, who: (window.__YP_BUBBLE || {}).who || null, H: window.__HOME_ARRIVE }; });
     if (SHOTS) await P.screenshot({ path: path.join(OUT, 'gate_first_walk_in_' + PROF + '.jpg'), type: 'jpeg', quality: 80, scale: 'css' });
     const T = (HB.yours || {}).tour || [];
-    ok('L1 the first walk in is HIS card: tag ' + A.tag + ' / ' + A.under + ', ' + (A.fac || 'no YOURS row') + ', ' + (A.op ? 'A RELATION BAR' : 'no relation bar') + ', said by ' + A.who + ', the walk round ' + (A.H && A.H.tour) + ' (' + (A.H && A.H.lines.length) + ' lines)',
-      A.home === '1' && A.tag === NAME && /^HOME/.test(A.under || '') && !A.op && /YOURS/.test(A.fac || '') && (A.fac || '').indexOf(NAME) >= 0 && A.who && !/ELDER|^YOU$|^YOUR MAN$/.test(A.who) && A.H && A.H.tour === true && A.H.lines.length === T.length && /boss/i.test(A.H.lines[0]));
+    ok('L1 the first walk in is a bubble of his own, not a card: ' + (A.ypb && A.bub ? 'a bubble' : 'NO BUBBLE') + ', ' + (A.tag ? 'A TORN TAG' : 'no tag') + ', ' + (A.op ? 'A RELATION BAR' : 'no relation bar') + ', ' + (A.fac ? 'A YOURS ROW' : 'no YOURS row') + ', his face ' + A.face + ', said by ' + A.who + ', ' + A.letters + ' letters' + (A.para ? ' "' + A.para + '"' : ''),
+      A.home === '1' && A.band === 'yours' && A.ypb && A.bub && !A.tag && !A.op && !A.fac && A.face && A.who && !/ELDER|^YOU$|^YOUR MAN$/.test(A.who) && !A.para && A.letters === 0 && A.H && A.H.tour === true && A.H.lines.length === T.length);
     const fb = await (await fr.frameElement()).boundingBox();
-    for (let i = 0; i < 12; i++) { const b = await fr.evaluate(() => { const a = document.getElementById('arrive'); if (!a) return null; const r = a.querySelector('.who').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }).catch(() => null);
-      if (!b) break; await P.touchscreen.tap(fb.x + b[0], fb.y + b[1]); await P.waitForTimeout(450); }
+    const bb = await fr.evaluate(() => { const b = document.querySelector('#arrive .ypbub.on'); if (!b) return null; const r = b.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }).catch(() => null);
+    if (bb) { await P.touchscreen.tap(fb.x + bb[0], fb.y + bb[1]); await P.waitForTimeout(450); }
     const S2 = await fr.evaluate(() => ({ said: (window.__HOME_ARRIVE || {}).said || [], up: !!document.getElementById('arrive') }));
     const toured = await F.evaluate(() => BohemiaHomeMap.toured(false));
-    ok('L1b the walk round by real taps: ' + S2.said.length + ' of ' + T.length + ' lines said, the card ' + (S2.up ? 'STILL UP' : 'gone') + ', marked said ' + toured, S2.said.length === T.length && !S2.up && toured);
+    ok('L1b a real tap on the bubble puts it away: ' + (bb ? 'tapped' : 'NOTHING TO TAP') + ', the card ' + (S2.up ? 'STILL UP' : 'gone') + ', the walk round marked said ' + toured + ', ' + S2.said.length + ' line(s) said as words', !!bb && !S2.up && toured && S2.said.length === 1);
     fr = await open(); for (let i = 0; i < 20; i++) { if (await fr.evaluate(() => !!window.__HOME_ARRIVE).catch(() => false)) break; await P.waitForTimeout(200); }
     const A2 = await fr.evaluate(() => window.__HOME_ARRIVE);
     ok('L1c the second walk in welcomes him back: "' + (A2 && A2.lines[0]) + '"', A2 && A2.tour === false && A2.lines.length === 1 && /boss/i.test(A2.lines[0]));

@@ -81,7 +81,10 @@ const above = (v, s, g) => v.W >= g.W - 1 && v.Y <= 0.5 && Math.abs(v.Y + v.H - 
          l2(s2, v2), JSON.stringify({ s2, v2, pl, rows }));
       ok('P2 planted: the old 12 px beside a 237 px sheet reads red on L2', !l2(Object.assign({}, s2, { h: 237, top: 73 }), { X: 832, Y: 0, W: 12, H: 310 }));
     } else {
-      const fit = v1.W / v1.H, whole = Math.abs(fit - 180 / 320) < .02 && v1.X >= -0.5 && v1.Y >= -0.5 && v1.X + v1.W <= glass.W + .5;
+      /* RE-AIMED 12/13 by YOUR PLACE ONE (VAMILY rule 645(a), his 11/16 'some intimate shit... like security cameras'): upright the camera opens
+         close on his yard (1.6x or more) and covers the glass, never letterboxed (it was the whole picture fitted, 1x, the lamp head and the sky
+         a third of it) */
+      const whole = v1.X <= .5 && v1.Y <= .5 && v1.X + v1.W >= glass.W - .5 && v1.Y + v1.H >= glass.H - .5 && v1.z >= 1.55;
       const p6 = await fr.evaluate(() => { const p = window.__HOME_PLOT_AT(6); return p; });
       await P.touchscreen.tap(fb.x + p6.x, fb.y + p6.y); await P.waitForTimeout(1800); await DESK.more(P, fr);   /* AMENDED HOME BASE 7 12/4 (plan G): the whole desk is a tap on MORE */
       const s3 = await sheetOf(fr), v3 = await fr.evaluate(() => window.__HOME_FEED_VIEW());

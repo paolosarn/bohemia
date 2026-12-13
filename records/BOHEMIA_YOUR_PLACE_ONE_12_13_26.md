@@ -109,3 +109,28 @@ every number in home_base.json (TUNING's), the raid, the strangers, the kennel a
 
 ## STEP LOG
 (each step's build, gates and pictures are added below as it lands)
+
+### STEP 1 -- A WORLD HE IS IN (BUILD 12/13zc - YOUR PLACE IS A PLACE)
+Code: slices/BOHEMIA_SETTLEMENT_SCREEN.html block __YOUR_PLACE_IS_A_PLACE__ (after __HIS_PLACE_HIS_WAY__), three lines of
+homeStationTarget/View, one of the camera's text, the walk-in in arrive()/homeArrive(); slices/bohemia_your_place.js (the map's glass
+says nothing inside his place).
+- THE CAMERA COMES CLOSE: the one camera is a pan-tilt-zoom camera now. It opens framed on what he has (the plots with something of his
+  on them and what stands there), upright at 1.6 to 1.9 times, sideways and on the laptop at 1.3 to 1.9; the lamp head and the sky are
+  mostly out upright. A drag pans (a drag is never a tap), a pinch zooms about the fingers (the wheel on the laptop), from the whole
+  picture (1x) to 2.8x; it never moves on its own and nothing moves under his finger (ONE CAMERA 11/28 kept); a sheet open keeps his
+  zoom (or goes wider to hold what it is about, MOVE's plots), never past it. The camera's own text says ZOOM 1.6X.
+- HIS MAN IS IN IT: the company's main man (the man made at the barber through the kit's map sheet, a rolled man he picked, else the
+  fight's YOU cut for the map, BOHEMIA_RIG_YOU) stands on the steps between his rows and walks where he taps: open ground to it, a plot
+  or a thing to its street side, a person beside him; along the lane in front of each row and up the middle steps, 1.6 m a second, on
+  the footage's six frames a second, a pale ring where he is going. The ground under him is each plot's painted ground as a Coons patch
+  through the lens (16 points a plot), carried on past its corners for the lanes and the yard.
+- NOTHING BUT THE PHONE ON THE GLASS: the walk-in card (the torn tag, a paragraph, YOURS) is a small bubble over the one of his people
+  who says it (over his man when that one is not on the camera): the face and what came in this morning as the top bar's own pictures
+  with small counts (food 2, batteries 1, tape 2); a raid's damage keeps its short morbid line, said once; a tap puts it away. The
+  map's glass card ('150 batteries grows the shed', 'Tap an empty lot', 'It goes up tonight') says nothing inside his place; the
+  empty plots breathe instead. Two word boxes of fourteen gone this step (the walk-in card, the visit card).
+- THE DRIVERS' HOOKS SEE WHAT HE WOULD SEE: __HOME_FEED_AT, __HOME_PLOT_AT, __HOME_GATE_AT, __HOME_LOOK_AT pan the camera to the
+  thing first (as his drag would), off the phone and off the camera's name line; nothing the game does moves the camera.
+- GATES RE-AIMED TO 645 (nothing else loosened): YOUR PLACE IS YOURS L1, L1b (the walk-in is a bubble, a tap puts it away); ONE
+  CAMERA, AND IT BUILDS O1, O8 (CAM 1 at the zoom it opened at, never past his zoom); YOUR PLACE IS EASY G3, Y7 (nothing on the glass
+  inside his place).

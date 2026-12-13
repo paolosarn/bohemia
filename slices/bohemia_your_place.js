@@ -276,6 +276,10 @@
     if (st.id !== 'inside' && st.id !== 'quiet') S.cued = false;   /* plan F: a sheet over it is not a new line; out of his place, the next 'Tap an empty lot' breathes the lots again */
     marksShow(['good', 'bad', 'spot', 'pick'].indexOf(st.id) >= 0 && !someoneElse());
     if (st.id === 'quiet') { hide('quiet'); return out(st); }
+    /* YOUR PLACE ONE 12/13 (VAMILY rule 645(e): no text box anywhere at his place): inside his place the glass says nothing; the empty
+       plots breathe instead of 'Tap an empty lot', and a rank he can buy is said by the thing itself. A hoard (TAKE) and the storehouse
+       (DROP IT OFF) keep their one button until his place hands them over in the world */
+    if (c.inside && st.id !== 'hoard' && st.id !== 'drop') { if (st.id === 'inside' && !S.cued) { try { S.cued = !!window.BohemiaHomeMap.cue('plots', stillMotion()); } catch (e) {} } hide('his place says it in the world'); return out(st); }
     var other = someoneElse(); if (other) { hide(other); return out(st); }
     /* PHONE ONE 12/12 (VAMILY rule 238(i), Paolo with his screenshot of this button beside the phone: 'why can't that be in the phone?'):
        a step with no words and one button (LATER's YOUR PLACE, the way home) is the phone's band button while the game's phone is up

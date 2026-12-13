@@ -1,4 +1,17 @@
-YOUR PLACE ONE (12/13 UTC): LATEST -- STEP 0 DONE (research + his place measured from the late save at three sizes). VAMILY rule 645 (and 639(b)(c)).
+YOUR PLACE ONE (12/13 UTC): LATEST -- STEP 1 PUSHED, BUILD 12/13zc - YOUR PLACE IS A PLACE. VAMILY rule 645(a)(e)(g). Record
+records/BOHEMIA_YOUR_PLACE_ONE_12_13_26.md (STEP 1); pictures records/target/your_place_one/after1_* (three sizes). TAB: RUN (walk into his place).
+- THE CAMERA COMES CLOSE and is HIS (drag pans, pinch or wheel zooms 1x to 2.8x; opens framed on what he has, upright 1.6 to 1.9);
+  never moves on its own; ZOOM 1.6X on the camera's text. HIS MAN stands in his yard and walks where he taps (Coons patch ground,
+  lanes and the middle steps). The walk-in card is a bubble of pictures over the speaker; the map's glass is quiet inside his place.
+- CODE: slices/BOHEMIA_SETTLEMENT_SCREEN.html block __YOUR_PLACE_IS_A_PLACE__ (YP: ypTarget, ypWire, ypGeo/ypToPx/ypFromPx, ypPath,
+  ypSheet, ypManWalker, ypBubble/ypBubbleRide, ypShow for the drivers' hooks); slices/bohemia_your_place.js (quiet inside).
+- GATES: ONE PLAN AT HIS PLACE 49/0, YOUR PLACE IS YOURS 13/0 (L1 L1b re-aimed), HIS PLACE HIS WAY 46/0, ONE CAMERA AND IT BUILDS
+  23/0 (O1 O8 re-aimed), HIS PLACE IS EARNED 26/0, LIKE THE TOWNS 7/0 (L3 re-aimed), YOUR PLACE IS EASY 70/5 (G3 Y7 re-aimed; the five
+  red are the map's glass before planting: Y4b Y4c both ways flake when two browser gates run at once, H2 red on main), DEMO BUILD 25/0,
+  PAGES PUBLISH 31/0 (848 of 900 MB). Not run this step: YOUR PLACE PLANTED (home_base_gate, long), A RAID ON YOUR BASE, BUILD A LOT.
+- NEXT: step 2 (build by touching: the desk becomes a picture strip, a ghost on the plot, hold and drag to move; the VOTE look card).
+
+YOUR PLACE ONE (12/13 UTC): STEP 0 DONE (research + his place measured from the late save at three sizes). VAMILY rule 645 (and 639(b)(c)).
 Record records/BOHEMIA_YOUR_PLACE_ONE_12_13_26.md; pictures records/target/your_place_one/before_* (phone upright, sideways, laptop);
 player tools/bohemia_your_place_one_shots.js --tag <tag> [--only phone_portrait|phone_landscape|widescreen] (about a minute a size).
 - FOUND: fourteen kinds of word box at his place (the walk-in card, the visit card, the desk, SOMETHING ELSE, HOW IT WORKS, NEXT TO

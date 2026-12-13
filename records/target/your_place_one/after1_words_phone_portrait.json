@@ -1,0 +1,607 @@
+{
+ "prof": "phone_portrait",
+ "tag": "after1",
+ "opened": true,
+ "setup": {
+  "day": 52,
+  "lots": [
+   "6,0:garden",
+   "4,0:tank",
+   "2,0:solar",
+   "0,0:shed",
+   "5,0:kennel"
+  ],
+  "tier": 1
+ },
+ "empty": 10,
+ "drawn": {
+  "5": "build:shed",
+  "6": "build:solar_panel",
+  "7": "build:water_tank",
+  "8": "build:kennel",
+  "9": "build:garden_bed",
+  "12": "dwell:shacks"
+ },
+ "step1": {
+  "at_in": {
+   "on": true,
+   "z": 1.6,
+   "cx": 90,
+   "cy": 161.98000000000002,
+   "sh": "tall",
+   "view": {
+    "x": 33.8,
+    "y": 46.9,
+    "w": 112.5,
+    "h": 230.2,
+    "z": 1.6
+   },
+   "man": {
+    "x": 20.5,
+    "y": 17,
+    "px": 90,
+    "py": 183,
+    "h": 10.1,
+    "face": "N",
+    "walking": false,
+    "look": "you",
+    "path": 0
+   },
+   "walk": null,
+   "bubble": {
+    "who": "DESI",
+    "goods": 3,
+    "line": null,
+    "t": 1797200047753
+   },
+   "panned": 0,
+   "shown": 0,
+   "phone": {
+    "left": 256,
+    "top": 512,
+    "width": 124,
+    "height": 276
+   }
+  },
+  "walk": {
+   "on": true,
+   "z": 1.6,
+   "cx": 90,
+   "cy": 161.98000000000002,
+   "sh": "tall",
+   "view": {
+    "x": 67.5,
+    "y": 125.1,
+    "w": 112.5,
+    "h": 161.4,
+    "z": 1.6
+   },
+   "man": {
+    "x": 20.5,
+    "y": 10.33,
+    "px": 90,
+    "py": 206,
+    "h": 13.2,
+    "face": "S",
+    "walking": true,
+    "look": "you",
+    "path": 3
+   },
+   "walk": {
+    "to": [
+     25.5,
+     5.3
+    ],
+    "legs": 3,
+    "t": 1797200057710
+   },
+   "bubble": {
+    "who": "DESI",
+    "goods": 3,
+    "line": null,
+    "t": 1797200047753
+   },
+   "panned": 0,
+   "shown": 0,
+   "phone": {
+    "left": 256,
+    "top": 512,
+    "width": 124,
+    "height": 276
+   }
+  },
+  "panned": {
+   "on": true,
+   "z": 1.6,
+   "cx": 118.26923076923072,
+   "cy": 156.2107692307693,
+   "sh": "tall",
+   "view": {
+    "x": 62,
+    "y": 41.1,
+    "w": 112.5,
+    "h": 230.2,
+    "z": 1.6
+   },
+   "man": {
+    "x": 20.5,
+    "y": 6.6,
+    "px": 90,
+    "py": 224,
+    "h": 15.2,
+    "face": "S",
+    "walking": true,
+    "look": "you",
+    "path": 3
+   },
+   "walk": {
+    "to": [
+     25.5,
+     5.3
+    ],
+    "legs": 3,
+    "t": 1797200057710
+   },
+   "bubble": {
+    "who": "DESI",
+    "goods": 3,
+    "line": null,
+    "t": 1797200047753
+   },
+   "panned": 1,
+   "shown": 0,
+   "phone": {
+    "left": 256,
+    "top": 512,
+    "width": 124,
+    "height": 276
+   }
+  },
+  "out": {
+   "on": true,
+   "z": 1,
+   "cx": 90,
+   "cy": 160,
+   "sh": "tall",
+   "view": {
+    "x": 0,
+    "y": 0,
+    "w": 180,
+    "h": 320,
+    "z": 1
+   },
+   "man": {
+    "x": 20.97,
+    "y": 5.2,
+    "px": 94,
+    "py": 231,
+    "h": 16,
+    "face": "E",
+    "walking": true,
+    "look": "you",
+    "path": 2
+   },
+   "walk": {
+    "to": [
+     25.5,
+     5.3
+    ],
+    "legs": 3,
+    "t": 1797200057710
+   },
+   "bubble": {
+    "who": "DESI",
+    "goods": 3,
+    "line": null,
+    "t": 1797200047753
+   },
+   "panned": 3,
+   "shown": 0,
+   "phone": {
+    "left": 256,
+    "top": 512,
+    "width": 124,
+    "height": 276
+   }
+  },
+  "back": {
+   "on": true,
+   "z": 2.4999999999999996,
+   "cx": 90,
+   "cy": 148.92307692307688,
+   "sh": "tall",
+   "view": {
+    "x": 54,
+    "y": 75.3,
+    "w": 72,
+    "h": 147.3,
+    "z": 2.5
+   },
+   "man": {
+    "x": 23.1,
+    "y": 5.2,
+    "px": 111,
+    "py": 230,
+    "h": 15.6,
+    "face": "E",
+    "walking": true,
+    "look": "you",
+    "path": 2
+   },
+   "walk": {
+    "to": [
+     25.5,
+     5.3
+    ],
+    "legs": 3,
+    "t": 1797200057710
+   },
+   "bubble": {
+    "who": "DESI",
+    "goods": 3,
+    "line": null,
+    "t": 1797200047753
+   },
+   "panned": 5,
+   "shown": 0,
+   "phone": {
+    "left": 256,
+    "top": 512,
+    "width": 124,
+    "height": 276
+   }
+  }
+ },
+ "shots": [
+  "01_map",
+  "02_walk_in",
+  "03_inside",
+  "04_his_man_walks",
+  "05_panned",
+  "06_zoomed_out",
+  "07_empty_plot",
+  "08_built_garden",
+  "09_built_kennel",
+  "10_built_tank",
+  "11_the_gate"
+ ],
+ "boxes": {
+  "02_walk_in": [
+   {
+    "id": "arrive",
+    "w": 390,
+    "h": 798,
+    "letters": 3,
+    "text": "2 1 2"
+   }
+  ],
+  "03_inside": [],
+  "04_his_man_walks": [
+   {
+    "id": "sheet",
+    "w": 390,
+    "h": 239,
+    "letters": 184,
+    "text": "× DESI What goes here, boss? These help most right now. WALL 1 BATTERY 2 TAPE RAIDERS STAY OUT VENDOR STALL 1 BATTERY 2 TAPE TRADERS COME TO YOU NEXT TO EARN: P"
+   }
+  ],
+  "05_panned": [],
+  "06_zoomed_out": [],
+  "07_empty_plot": [
+   {
+    "id": "sheet",
+    "w": 390,
+    "h": 287,
+    "letters": 215,
+    "text": "× DESI What goes here, boss? These help most right now. WALL 1 BATTERY 2 TAPE RAIDERS STAY OUT ROOF 1 BATTERY 4 TAPE A BED FOR THE HURT VENDOR STALL 1 BATTERY 2"
+   }
+  ],
+  "08_built_garden": [
+   {
+    "id": "sheet",
+    "w": 390,
+    "h": 264,
+    "letters": 179,
+    "text": "× DESI Garden bed, rank I. The garden bed, we put it up. It stands. +1 food and water a day, more when somebody works it. NEXT: THE BEDS 100 BATTERIES · 2 DAYS "
+   }
+  ],
+  "09_built_kennel": [
+   {
+    "id": "sheet",
+    "w": 390,
+    "h": 312,
+    "letters": 204,
+    "text": "× DESI Kennel, rank I. Two of them in the run. They eat a food a day between them. One's ready to go on a man's belt. NEXT: THE RUN 120 BATTERIES · 2 DAYS · a d"
+   }
+  ],
+  "10_built_tank": [
+   {
+    "id": "sheet",
+    "w": 390,
+    "h": 395,
+    "letters": 307,
+    "text": "× DESI Water tank, rank I. The water tank, we put it up. It stands. +1 food and water a day, more when somebody works it. Under it, a pit cellar. The drip keeps"
+   }
+  ],
+  "11_the_gate": [
+   {
+    "id": "sheet",
+    "w": 390,
+    "h": 143,
+    "letters": 142,
+    "text": "× MARISOL · AT THE GATE They put us out of the church shelter three days ago. I have a boy, he's eight. He's quiet. LET THEM IN ONE MORE MOUTH: 1 FOOD A DAY TUR"
+   }
+  ]
+ },
+ "errs": [],
+ "said": {
+  "01_map": [
+   "♡",
+   "SLOW BLEED",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@valleyscanner702",
+   "Church: man down near the pump, per traffic. No name given. Please don't go stand there.",
+   "2x",
+   "THE NIGHT SHIFT",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "02_walk_in": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@reno_pawnking",
+   "a lion took a dog off the 95 outside town. not a mountain lion. the big one, from before. nobody walks the 95 now.",
+   "2x",
+   "LEAVE",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "2",
+   "1",
+   "2"
+  ],
+  "03_inside": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@mxli_border",
+   "49 in the shade and no shade. the fence is too hot to touch. nobody climbs it in august, not even the lizards.",
+   "2x",
+   "LEAVE",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "04_his_man_walks": [
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "DESI",
+   "What goes here, boss? These help most right now.",
+   "WALL",
+   "1",
+   "2",
+   "RAIDERS STAY OUT",
+   "VENDOR STALL",
+   "1",
+   "2",
+   "TRADERS COME TO YOU",
+   "NEXT TO EARN: PUMP HOUSE",
+   "BEAT THE TAP",
+   "HOW IT WORKS",
+   "WHO LIVES HERE, THE FOOD, ITS NAME"
+  ],
+  "05_panned": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@lagos_gen_boy",
+   "fuel for the generator costs more than rent now. not that anyone pays rent. haven't seen the landlord in years.",
+   "2x",
+   "LEAVE",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "06_zoomed_out": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@lagos_gen_boy",
+   "fuel for the generator costs more than rent now. not that anyone pays rent. haven't seen the landlord in years.",
+   "2x",
+   "LEAVE",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "07_empty_plot": [
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "DESI",
+   "What goes here, boss? These help most right now.",
+   "WALL",
+   "1",
+   "2",
+   "RAIDERS STAY OUT",
+   "ROOF",
+   "1",
+   "4",
+   "A BED FOR THE HURT",
+   "VENDOR STALL",
+   "1",
+   "2",
+   "TRADERS COME TO YOU",
+   "NEXT TO EARN: PUMP HOUSE",
+   "BEAT THE TAP",
+   "HOW IT WORKS",
+   "WHO LIVES HERE, THE FOOD, ITS NAME"
+  ],
+  "08_built_garden": [
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "DESI",
+   "Garden bed, rank I. The garden bed, we put it up. It stands. +1 food and water a day, more when somebody works it.",
+   "NEXT: THE BEDS",
+   "100",
+   "2 DAYS ·",
+   "1",
+   "a day",
+   "CLEAR 7",
+   "it comes down, nothing back",
+   "MOVE",
+   "PAINT",
+   "SIGN"
+  ],
+  "09_built_kennel": [
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "DESI",
+   "Kennel, rank I. Two of them in the run. They eat a food a day between them. One's ready to go on a man's belt.",
+   "NEXT: THE RUN",
+   "120",
+   "2 DAYS · a dog every 4 days",
+   "TAKE THE DOG",
+   "1 READY · INTO THE BAG",
+   "CLEAR 6",
+   "it comes down, nothing back",
+   "MOVE",
+   "PAINT",
+   "SIGN"
+  ],
+  "10_built_tank": [
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "DESI",
+   "Water tank, rank I. The water tank, we put it up. It stands. +1 food and water a day, more when somebody works it. Under it, a pit cellar. The drip keeps the sacking wet. Meat keeps 2 days down there.",
+   "NEXT: THE TWO TANKS",
+   "100",
+   "2 DAYS ·",
+   "1",
+   "a day",
+   "CLEAR 5",
+   "it comes down, nothing back",
+   "PUT THE MEAT IN",
+   "NO MEAT IN THE STASH",
+   "TAKE THE MEAT",
+   "NOTHING DOWN THERE",
+   "MOVE",
+   "PAINT",
+   "SIGN"
+  ],
+  "11_the_gate": [
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "MARISOL  ·  AT THE GATE",
+   "They put us out of the church shelter three days ago. I have a boy, he's eight. He's quiet.",
+   "LET THEM IN",
+   "ONE MORE MOUTH:",
+   "1",
+   "A DAY",
+   "TURN THEM AWAY",
+   "THEY GO ON"
+  ]
+ }
+}

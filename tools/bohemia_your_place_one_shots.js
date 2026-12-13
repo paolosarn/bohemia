@@ -74,6 +74,22 @@ async function run(prof, o) { o = o || {}; const TAG = o.tag || TAG0, SHOTS = o.
   const pageAt = async (fn, a) => { const p = await fr.evaluate(fn, a).catch(() => null); return p ? [fb.x + p[0], fb.y + p[1]] : null; };
   const close = async () => { const c = await pageAt(() => { const e = document.getElementById('close'); if (!e) return null; const r = e.getBoundingClientRect(); return r.width > 2 && getComputedStyle(e).display !== 'none' ? [r.left + r.width / 2, r.top + r.height / 2] : null; }); if (c) { await tapAt(c); } };
   const tapLot = async (n) => pageAt((n) => { const q = window.__HOME_FEED_AT && window.__HOME_FEED_AT(n); return q ? [q.x, q.y] : null; }, n);
+  /* STEP 1 (rule 645(a)): his man walks where the ground is tapped; the camera pans with a drag and zooms with a pinch (the wheel on the laptop) */
+  const yp = async () => fr.evaluate(() => window.__YP ? window.__YP() : null).catch(() => null);
+  const step1 = { at_in: await yp() };
+  const cdp = prof === 'widescreen' ? null : await P.context().newCDPSession(P);
+  const touch = async (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map((p, i) => ({ x: p[0], y: p[1], id: i + 1 })) });
+  const drag = async (a, b, n) => { n = n || 8; if (!cdp) { await P.mouse.move(a[0], a[1]); await P.mouse.down(); for (let i = 1; i <= n; i++) await P.mouse.move(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n); await P.mouse.up(); }
+    else { await touch('touchStart', [a]); for (let i = 1; i <= n; i++) await touch('touchMove', [[a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]]); await touch('touchEnd', []); } await P.waitForTimeout(400); };
+  const pinch = async (c, d0, d1) => { if (!cdp) { await P.mouse.move(c[0], c[1]); await P.mouse.wheel(0, d1 < d0 ? 400 : -400); await P.waitForTimeout(400); return; }
+    const pts = d => [[c[0] - d / 2, c[1]], [c[0] + d / 2, c[1]]]; await touch('touchStart', pts(d0)); for (let i = 1; i <= 8; i++) await touch('touchMove', pts(d0 + (d1 - d0) * i / 8)); await touch('touchEnd', []); await P.waitForTimeout(400); };
+  const lane = await pageAt(() => { const q = window.__YP_AT && window.__YP_AT(26, 17); return q ? [q.x, q.y] : null; });
+  if (lane) { await tapAt(lane); await P.waitForTimeout(2500); step1.walk = await yp(); await shot('his_man_walks', fr); await close(); }
+  const mid = [Math.round(fb.x + fb.width / 2), Math.round(fb.y + fb.height * .45)];
+  await drag(mid, [mid[0] - Math.round(fb.width * .25), mid[1] + 20]); step1.panned = await yp(); await shot('panned', fr);
+  await pinch(mid, 200, 80); await P.waitForTimeout(300); step1.out = await yp(); await shot('zoomed_out', fr);
+  await pinch(mid, 80, 200); await P.waitForTimeout(300); step1.back = await yp();
+  console.log(prof + ' step1', JSON.stringify(step1).slice(0, 900));
   const empty = await fr.evaluate(() => { const S0 = (window.__HOME_FEED || {}).slots || {}; for (const n of [6, 7, 8, 5, 10, 11, 9, 12, 1, 2, 3, 4]) if (!S0[n] && window.__HOME_PLOT_AT && window.__HOME_PLOT_AT(n)) { const p = window.__HOME_PLOT_AT(n), e = document.elementFromPoint(p.x, p.y); if (e && e.id === 'hfeed') return n; } return null; });
   const ep = empty ? await pageAt((n) => { const q = window.__HOME_PLOT_AT(n); return q ? [q.x, q.y] : null; }, empty) : null;
   if (await tapAt(ep)) { await shot('empty_plot', fr); await close(); }
@@ -82,7 +98,7 @@ async function run(prof, o) { o = o || {}; const TAG = o.tag || TAG0, SHOTS = o.
   const gate = await pageAt(() => { const q = window.__HOME_GATE_AT && window.__HOME_GATE_AT(); return q ? [q.x, q.y] : null; });
   if (await tapAt(gate)) { await shot('the_gate', fr); await close(); }
   const drawn = await fr.evaluate(() => { const S0 = (window.__HOME_FEED || {}).slots || {}, o = {}; for (const n in S0) o[n] = (S0[n].kind || '') + ':' + (S0[n].pid || S0[n].id || ''); return o; });
-  const res = { prof, tag: TAG, opened: true, setup, empty, drawn, shots: log, boxes: box, errs: errs.slice(0, 8), said };
+  const res = { prof, tag: TAG, opened: true, setup, empty, drawn, step1, shots: log, boxes: box, errs: errs.slice(0, 8), said };
   if (SHOTS) fs.writeFileSync(path.join(OUT, TAG + '_words_' + prof + '.json'), JSON.stringify(res, null, 1));
   console.log(prof + ': ' + n + ' shots ' + log.join(' ') + '; errors ' + errs.length + ' ' + JSON.stringify(errs).slice(0, 300));
   console.log(prof + ' boxes', JSON.stringify(box).slice(0, 1500));
