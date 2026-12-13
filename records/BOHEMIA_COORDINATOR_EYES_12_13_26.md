@@ -57,3 +57,22 @@ Items 12 (could not leave the shop) and the note that THE BOARD could not be fou
 harness (blind coordinate taps on a canvas, a close button read from the wrong layer), not from the game: he closes shops and
 takes contracts without trouble. NO LANE ACTS ON THEM. They are withdrawn. The coordinator does not report a finding from its own
 play unless it is sure the game, not its harness, is at fault.
+
+## ROUND THREE: HIS WIDESCREEN LAPTOP, FROM HIS DAY-52 SAVE (ask rows 1139, 1140; standing screen law 17)
+What I did, exactly: loaded the demo at 1920 x 1080 (a mouse, no touch), put the company in his late state (day 52, 44,000
+batteries, ten men at killer levels, 2,700 followers) with no new game played first, and looked at three screens: the map, the
+town (Church), and the smith. Build on screen: BUILD 12/13l. Tool: tools/bohemia_coordinator_late_save_eyes.js (anyone can rerun it).
+Pictures: records/target/coordinator_eyes/wide_1920_map_day52.png, wide_1920_town_day52.png, wide_1920_smith_day52.png.
+
+Sure findings (read straight off the screenshots, not from my taps):
+- L1 THE PHONE IS PHONE-SIZED ON A LAPTOP. On the map and in the town the phone is about 150 x 340 px in the bottom right of a
+  1920 x 1080 screen, under a tenth of the width. Its feed lines are about 6 px tall and cannot be read at arm's length. It should
+  grow with the screen (law 17: the phone reads the same on the laptop as on the phone).
+- L2 THE SHOP LEAVES A BLACK BAND. With the smith open, the town picture stops about 745 px down and the bottom 290 px of the
+  laptop screen is flat black.
+- L3 THE SHOP IS A NARROW COLUMN WITH EMPTY SPACE. The shop sits in a 1040 px middle strip: a shelf of eleven small items at the
+  top, 36 empty bag slots, then a big empty box, then BUY IT at the very bottom edge. The prices are about 9 px tall. The left and
+  right thirds of the laptop are just the town behind dark glass. (STORE THREE is rebuilding this screen under rule 625(d) right now.)
+- L4 NO PHONE IN THE SHOP (already found on the phone, round one; still true at 12/13l on the laptop).
+What is good on the laptop: the map and the town both fill the whole width with no stretching and no black side bars.
+NOT checked on the laptop yet: the crew screen, the fight, an event, his place, the perk tree, scavenging.
