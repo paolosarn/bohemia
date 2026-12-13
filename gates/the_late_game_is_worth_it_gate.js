@@ -25,7 +25,7 @@
      P2 THE CRISIS ON ITS OWN: a company of eleven at level 5 (strength about 200, the careful company's day 40) walked on by the map's own tick hears the warning inside
         the band and the war is live by day 55
      P3 THE LIST DOES NOT END: with the fourteen early goals kept, the day-52 company is offered late goals
-     P4 THE HUNT: a fortress's hall at THE LEGEND deals a rare man at the table's chance x1.6 x2
+     P4 THE HUNT: a hall at THE LEGEND (a fortress when one stands) deals a rare man at the table's chance x its tier's (a fortress x1.6) x2
    node gates/the_late_game_is_worth_it_gate.js          LATE_FILES=1 the files only.  About 7 minutes.
    --plant clout   the straight line to x4.5 is back: F1 red, P1 red
    --plant crisis  the old band (warned 50 to 60): F4 red, P2 red
@@ -172,8 +172,11 @@ if (process.env.LATE_FILES || PLANT) done();
     else {
       const p4 = await sf.evaluate(() => ({ tier: BohemiaSettlement.state.place.tier, chance: BohemiaSettlement.rareChance(), hunt: BohemiaSettlement.rareHunt() }));
       p4.table = (() => { try { return J('records/target/bb/ours.json').rare_at_the_post.value.chance_per_slot; } catch (e) { return RR.chance_per_slot; } })();
-      ok('P4 THE HUNT: the ' + p4.tier + '\'s hall at THE LEGEND deals a rare man ' + Math.round(p4.chance * 1000) / 10 + ' in 100 a slot (the table\'s ' + Math.round(p4.table * 1000) / 10 + ' x' + p4.hunt.tier + ' the place x' + p4.hunt.name + ' the name)',
-        p4.tier === 'fortress' && Math.abs(p4.chance - Math.min(1, p4.table * RR.hunt.by_tier.fortress * RR.hunt.by_name.most)) < 1e-6, JSON.stringify(p4));
+      /* a fortress when the map has one standing at this day (the big houses' seats are fortresses by the act's thirds), else the town it opened:
+         either way the hall's chance is the table's x that tier's own x the name at its most */
+      const TT = RR.hunt.by_tier[p4.tier];
+      ok('P4 THE HUNT: the ' + p4.tier + '\'s hall at THE LEGEND deals a rare man ' + Math.round(p4.chance * 1000) / 10 + ' in 100 a slot (the table\'s ' + Math.round(p4.table * 1000) / 10 + ' x' + p4.hunt.tier + ' the place x' + p4.hunt.name + ' the name; a fortress x' + RR.hunt.by_tier.fortress + ')',
+        TT != null && p4.hunt.tier === TT && p4.hunt.name === RR.hunt.by_name.most && Math.abs(p4.chance - Math.min(1, p4.table * TT * RR.hunt.by_name.most)) < 1e-6, JSON.stringify(p4));
     }
     ok('nothing threw', !errs.length, errs.slice(0, 3).join(' | '));
   } catch (e) { ok('the late game ran', false, String(e && e.stack || e).slice(0, 400)); }
