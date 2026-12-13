@@ -3,7 +3,7 @@
 SAY LESS ONE (session_01GKDyuveU93wgMH9Hx9vtXg): 12/13 LATEST -- VAMILY rules 643 and 642, ask row 1160 (Paolo 12/13, his clinic after
 one tap on the doc: 'so much description for nothing a bunch of icons and UI garbage for nothing when in doubt allow me to scroll down';
 his VOTE notes: 'remove that 1 hour til morning til healed', 'Click the heal button at the bottom right again and it goes until next
-morning'). BUILD 12/13zc - SAY LESS, ON MAIN, SEEN IN PICTURES AT THE THREE SIZES, NOT YET IN HIS HANDS. No VOTE card (rule 580: fixes).
+morning'). BUILD 12/13ze - SAY LESS, ON MAIN, SEEN IN PICTURES AT THE THREE SIZES, NOT YET IN HIS HANDS. No VOTE card (rule 580: fixes).
 Record: records/BOHEMIA_SAY_LESS_ONE_12_13_26.md (how measured, what was wrong, what changed, before/after per screen, gates, routed).
 Pictures and the word lists: records/target/say_less_one/ (before_* and after_* webp; before/ and after/ <size>.json, every word of every
 sheet). Measured on his late save (tools/bohemia_say_less_measure.js <size> <dir> [towns] [only]).
@@ -23,8 +23,15 @@ DONE:
 - 642: slices/bohemia_wait_strip.js DELETED with 1 HOUR; campHealPress (BOHEMIA_CITY_WORLD.html __ONE_REST_BUTTON__): make camp TILL
   HEALED; stopped, a tap runs TILL MORNING; running, a tap stops; left alone every wait stops at the morning (engine/bohemia_wait.js);
   a bug fixed on the way (the healed branch never asked for the morning stop: the clock crept a minute a beat past 06:00).
-GATES: SAY LESS AND LET HIM SCROLL (new, in the suite) 24/0 at the three sizes (his late save; --plant red); re-aimed: THE CLINIC HALVES BOTH 12/0, THE WAIT WORKS 23/0 (both profiles; its W11 found the morning-stop bug, fixed), THE HEAL BUTTON 18/0, CAMP HOLDS 14/0 (642: the same button runs on or stops, HIT THE ROAD takes him back), A HIRE KEEPS HIS PLACE 13/0, THE SHOP IS ONE FIXED SCREEN 110/1 (env), THE CLINIC'S COUGH 9/0, THE DOCTOR FITS THE PART 19/0, the pit's Q (re-aimed); main's own reds listed in the record s5, THE RETINUE R6,
-  THE PLACES BESIDE A TOWN 13/0, THE ROUND OF THE TOWNS 8/0, THE KENNEL AND THE YARD OPEN S4/A4.
+GATES: SAY LESS AND LET HIM SCROLL (new, in the suite) 24/0 at the three sizes (his late save; --plant red); re-aimed with reasons:
+  THE CLINIC HALVES BOTH 12/0, THE WAIT WORKS 23/0 (both profiles; its W11 found the morning-stop bug, fixed), THE HEAL BUTTON 18/0,
+  CAMP HOLDS 14/0 (642: the same button runs on or stops, HIT THE ROAD takes him back), A HIRE KEEPS HIS PLACE 13/0, THE SHOP IS ONE
+  FIXED SCREEN 110/1 (env), THE CLINIC'S COUGH 9/0, THE DOCTOR FITS THE PART 19/0, THE RETINUE R6, THE PLACES BESIDE A TOWN 13/0,
+  THE ROUND OF THE TOWNS 8/0, THE KENNEL AND THE YARD OPEN S4/A4, the pit's Q; main's own reds listed in the record s5.
+  Rebased over YOUR PLACE ONE's 12/13zc and 12/13zd (both touched the settlement screen's home feed, none of mine): the stamp moved to
+  12/13ze, the demo re-cut, the touched gates and YOUR PLACE ONE's own gates re-run on the merged tree.
+ASK ROW 1160: not on main yet when this shipped (the asks list ends at 1145); the coordinator writes it, status: SHIPPED 12/13ze,
+  643 and 642 on every settlement screen and the camp; the yards (rows 1153, 1154) are NEXT (1) below.
 NEXT (in order): (1) THE YARDS (his votes, ask rows 1153 and 1154): yard_open() beside WORLD 29's gym in
   tools/bohemia_cook8_the_shops_read_12_4_26.py (COOK EIGHT's pen, its header lines 24-25), render the Network, the Remnants and the Cartel
   open, Caravans and the Mob both and rolled per game from the save's seed (the record's section 6 has the way); (2) the hall row's

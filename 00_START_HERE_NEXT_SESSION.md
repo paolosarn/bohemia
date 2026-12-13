@@ -1,5 +1,5 @@
 SAY LESS ONE (session_01GKDyuveU93wgMH9Hx9vtXg): 12/13 LATEST -- block handoffs/SAY_LESS.md. VAMILY rules 643 and 642, ask row 1160
-(Paolo 12/13: 'so much description for nothing... when in doubt allow me to scroll down'). BUILD 12/13zc - SAY LESS, SEEN IN PICTURES AT THE
+(Paolo 12/13: 'so much description for nothing... when in doubt allow me to scroll down'). BUILD 12/13ze - SAY LESS, SEEN IN PICTURES AT THE
 THREE SIZES, NOT YET IN HIS HANDS: the clinic a row a man (name, wound, '4 days to 2', TREAT with the price; 245 words to 56, 25 lines lost to 0);
 every settlement sheet scrolls instead of losing its bottom; every keeper one sentence; the camp says less; the wait strip deleted, one heal
 button (till healed, again till morning, every wait stops at the morning). Gate SAY LESS AND LET HIM SCROLL 24/0. NEXT: the yards (his votes),
