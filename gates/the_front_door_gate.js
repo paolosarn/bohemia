@@ -13,7 +13,8 @@
 
    LEGS, on the baked demo, through the one driver (the picks are made with real touches in its
    beforeTap, then the driver opens the door as it always does):
-     D1  the door offers 3 fights, 3 shelves, 15 origins and a name, every one a thumb (44 px)
+     D1  the door offers 3 fights, 3 shelves, 15 origins and a name, every one at least the house's small key (26 px; RE-AIMED 12/13
+         from the 10/2 44 to rule 607 and UI SIXTEEN's THE KEY)
      D2  the easy end is picked already (NEW HERE, FULL SHELVES, A NEW CREW): RE-AIMED 10/23 by RUN [the first hour,
          quicker], TUNING's change 4 (rule 133): a stranger who taps BEGIN plays rule 117's start, 78 in 100, not Veteran's 46
      D3  a pick is not BEGIN: touching one changes it and the door stays up
@@ -42,7 +43,10 @@ const done = () => { console.log('THE FRONT DOOR: ' + pass + ' passed, ' + fail 
       const on = k => { const b = document.querySelector('#newco button.on[data-k="' + k + '"]'); return b ? b.getAttribute('data-v') : null; };
       return { fights: bs.filter(b => b.dataset.k === 'combat').length, shelves: bs.filter(b => b.dataset.k === 'econ').length,
         origins: bs.filter(b => b.dataset.k === 'origin').length, name: ((e) => e ? (e.value != null ? e.value : e.textContent) : '')(document.getElementById('newconame')) || '',   /* RUN TWO 10/26 [the company takes his own name]: the name is a box now */
-        small: bs.filter(b => { const r = b.getBoundingClientRect(); return r.height < 44 || r.width < 44; }).length,
+        /* RE-AIMED 12/13 (SWEEP FIVE, ask row 1138, to the newer rule): the 10/2 thumb was 44 drawn; rule 607 (Paolo 12/12: 'I'm tired of
+           these fat-ass buttons, I like it smaller than you do') and UI SIXTEEN's THE KEY (12/12: drawn 32, the small key 26, --u-key-s)
+           replaced it, and the door now steps its picks down so nothing sits under BEGIN (fitDoor). A pick under the small key is the fault */
+        small: bs.filter(b => { const r = b.getBoundingClientRect(); return r.height < 26 || r.width < 26; }).length,
         on: { combat: on('combat'), econ: on('econ'), origin: on('origin') }, front: getComputedStyle(document.getElementById('front')).display,
         began: !!window.__PLAY_BEGAN };
     });
@@ -68,7 +72,7 @@ const done = () => { console.log('THE FRONT DOOR: ' + pass + ' passed, ' + fail 
   try {
     if (!door) { ok('the door was reached with the picks on it', false); await d.close(); return done(); }
     const b = door.before, a = door.after, p = door.picks;
-    ok('*** D1 THE DOOR OFFERS THE NEW COMPANY *** (' + b.fights + ' fights, ' + b.shelves + ' shelves, ' + b.origins + ' origins, name "' + b.name + '"; ' + b.small + ' under a thumb)',
+    ok('*** D1 THE DOOR OFFERS THE NEW COMPANY *** (' + b.fights + ' fights, ' + b.shelves + ' shelves, ' + b.origins + ' origins, name "' + b.name + '"; ' + b.small + ' under the small key)',
       b.fights === 3 && b.shelves === 3 && b.origins === 15 && !!b.name && b.small === 0);
     ok('D2 the easy end is picked already (' + JSON.stringify(b.on) + ')', b.on.combat === 'new' && b.on.econ === 'full' && b.on.origin === 'newcrew');
     ok('D3 a pick is not BEGIN (' + JSON.stringify(a.on) + ', the door ' + a.front + ', play began ' + a.began + '; name "' + door.n0 + '" -> "' + a.name + '")',
