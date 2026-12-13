@@ -1,0 +1,111 @@
+# YOUR PLACE ONE (12/13/26): YOUR PLACE PLAYS LIKE A COZY GAME ON YOUR PHONE
+
+VAMILY rule 645 (builds on 133, 343, 633), with rule 639 (b)(c) (HOME BASE FOURTEEN's unfinished half: his place sells food and
+medicine, and gives jobs from the day he plants). Lane YOUR PLACE ONE, opened by the coordinator; replaces HOME BASE FOURTEEN.
+
+Paolo 12/13: 'The custom settlement shit, bro I want it like Stardew Valley, but on my phone bro take a break from all the combat and
+searching for killers and just have fucking fun and like I don't know why it's so hard for you. We've been building this settlement
+shit from the very beginning, but it's still like this like text box UI dog shit, horse shit, bro.'
+His earlier words on his place: 11/14 'Bro if its my place i want the camera angels the security cam shit!!??'; 11/16 'every time
+you show me my settlement, I wanna see the view that I'm gonna be seeing the settlement in... It's gonna be some intimate shit.
+It's gonna be like security cameras.'; 11/9 'The only place that will be mine on the map is where we decide the custom settlement
+shit is'; 11/28 'one camera angle from that angle from now on' (ONE CAMERA: never pushed in on its own, the plots never move under
+his finger); 9/30 Pocket City 2's zoom range 'how far you can zoom out and zoom in, that's really important to me'.
+
+## 0. RESEARCH FIRST (rule 556): HOW STARDEW VALLEY PLAYS ITS OWN PLACE ON A PHONE (the feel only)
+
+Stardew Valley is named for the FEEL (rule 133(c)) and for YOUR OWN PLACE THAT CHANGES BECAUSE OF YOU (rule 343(d)). Nothing of its
+art, farming, calendar, words or names comes in. What it does, and why it is fun:
+
+1. YOU ARE IN IT. The farm is not a menu: your farmer stands on it, and on a phone you TAP WHERE YOU WANT TO GO and he walks there
+   (tap-to-move is the default mobile scheme; a joystick is optional) [1][2]. Tap a thing next to you and you use it. The camera is
+   close to the ground and follows you; the whole place is never a list.
+2. THE TOOLBAR IS PICTURES. A row of slots, each the thing itself as a picture with a small count in its corner; one tap picks it,
+   the picked slot is outlined. No row of words anywhere on the play screen.
+3. A BUILDING IS PLACED WITH A GHOST ON THE GROUND. At the carpenter you page through buildings as PICTURES with their price as
+   material icons and counts; you pick one and the game shows your farm with a see-through copy of the building that follows your
+   finger or cursor, its footprint lit green where it fits and red where it does not; you tap to put it down; the carpenter then
+   builds it over the next days, and you see the frame going up [1]. Moving a building is the same: pick it up, the ghost follows,
+   put it down [1].
+4. A CRAFTED THING OR A PIECE OF FURNITURE IS PLACED THE SAME WAY, SMALLER: pick it on the toolbar, the ghost shows on the tile, tap
+   to set it; to take it back you pick it up (furniture lifts off into your hands, a machine is knocked loose with a tool).
+5. EVERYTHING YOU BUILT DOES SOMETHING YOU CAN SEE. A machine shows a little bubble with a picture of what it made when it is ready;
+   a tap takes it and the thing pops out and flies into your bag with a small +1 and its picture. Animals wander their pen, crops
+   stand in rows, a shed's door is open. The loop: walk round, see the bubbles, tap, the things fly to you.
+6. THE PLACE CHANGES OVER THE DAYS BECAUSE OF YOU. Each morning the crops are a stage bigger, a building that was a frame is
+   standing, the house you upgraded looks bigger. Waking up and walking out to SEE what changed is the reward; nothing has to be
+   read.
+7. IT IS CALM. No enemy at home, its own soft song, the sounds of the place (birds, wind, a door, a hen). The day's clock moves but
+   nothing shouts at you.
+8. WHAT IT DOES NOT DO: no panel of text to place or move a thing (the price is the one line at the carpenter's, everything after
+   is in the world); information is one tap or one hold away (hold a thing for its name and what it does), never a wall.
+
+THE LESSON FOR US: the screen at his place is the security camera's picture (his ask, kept), and EVERYTHING he does there he does
+by touching that picture: his man stands in it and walks where he taps; an empty plot tapped puts up a ghost of a building ON THE
+PLOT, the choices are PICTURES with small counts (on the phone, screen law 1: every button lives on the phone); a tap on the ghost
+builds it and it rises in front of him; held and dragged it moves; a built thing shows a bubble of what it made and a tap sends
+the things flying to his stash. No sheet of words.
+
+Sources: [1] Stardew Valley wiki, Mobile Controls, https://wiki.stardewvalley.net/Mobile_Controls (tap-to-move, the joystick, the
+building menus); [2] TouchArcade, 'Stardew Valley mobile controls update' (2018), https://toucharcade.com/2018/11/01/stardew-valley-mobile-controls-update/ ;
+PC/console placement and moving: videogameschronicle.com 'How to move the Farmhouse in Stardew Valley'.
+
+## 0b. HIS PLACE AS IT IS NOW, FROM HIS LATE SAVE, AT THE THREE SIZES (screen law 17)
+
+Played with tools/bohemia_your_place_one_shots.js --tag before: the coordinator's day-52 company (44,598 batteries, the nine hires,
+2,700 followers), his place planted near him, a garden bed, water tank, solar panel, shed and kennel up, two people living there,
+MARISOL at the gate. Pictures: records/target/your_place_one/before_*_{phone_portrait,phone_landscape,widescreen}.webp; every word
+read back in before_words_*.json.
+
+What the picture is: CAM1, a security camera on a street light, by night infrared. Upright, 37% of the glass (the top 310 px) is
+the lamp head and the dark sky, and the 12 plots are a band 290 px tall across the middle; his things are 30 to 60 px wide on it.
+Sideways the front row of plots is huge and empty and the back row, where his things stand, is small. On the 1920x1080 laptop
+the same: a big empty yard, his garden bed about 150 px wide in the middle distance. His man is NOT in the picture: the people
+there are the two who live there, the town's walkers and the stranger. Nothing to do but tap a plot or a thing and read.
+
+EVERY TEXT BOX AT HIS PLACE (what rule 645(e) removes), measured:
+
+| box | when | phone upright | sideways | laptop | letters |
+|---|---|---|---|---|---|
+| THE WALK-IN CARD (torn tag: name, HOME, N LIVE HERE; DESI's line: 'Boss. Good, you're back. This morning: 2 food, 1 batteries, 2 tape. There's somebody at the gate, boss.'; YOURS · company) | every walk in | covers 390x798 (dims the whole glass) | 844x346 | 1920x1036 | 109 |
+| THE VISIT CARD (DESI: '150 batteries grows the shed.', the map's own card at the bottom left) | after the walk in | 240x130 over the camera's text | 330x90 | | 30 |
+| THE DESK (an empty plot tapped: DESI 'What goes here, boss? These help most right now.', three word tiles WALL / ROOF / VENDOR STALL with price and a line, NEXT TO EARN, HOW IT WORKS) | tap an empty plot | 390x287 | 820x230 | 1040x195 | 215 |
+| SOMETHING ELSE (the next three as word tiles) | from the desk | same | same | same | ~200 |
+| HOW IT WORKS (a wall of 600 letters: the walk round again, who lives here, food a day, the keep, what his place can do, FROM THE BOSSES, NAME IT) | from the desk | 390x370 | | | ~600 |
+| NEXT TO EARN (greyed words, a tap says how) | from the desk | | | | ~150 |
+| A BUILT THING'S SHEET (garden: 'Garden bed, rank I. The garden bed, we put it up. It stands. +1 food and water a day...', NEXT: THE BEDS 100 BATTERIES 2 DAYS, CLEAR 7, MOVE / PAINT / SIGN) | tap a built thing | 390x264 | 820x147 | 1040x167 | 179 |
+| THE KENNEL'S SHEET (rank line, NEXT: THE RUN, TAKE THE DOG, CLEAR, MOVE PAINT SIGN) | tap the kennel | 390x312 | 820x167 | 1040x191 | 204 |
+| THE WATER TANK'S SHEET (plus the cellar's rows) | tap the tank | 390x395 | 820x202 | 1040x212 | 307 |
+| THE GATE (MARISOL's line, LET THEM IN / ONE MORE MOUTH: 1 FOOD A DAY, TURN THEM AWAY / THEY GO ON) | tap the stranger | 390x143 | 820x134 | 1040x138 | 142 |
+| one who lives there (talk, WORKS AT, the build list, REST, NAME) | tap a resident | | | | ~150 |
+| the stall, the cold room, the shed's storehouse, the forge, the yard, the roof's sick bay (each its own shop sheet of rows) | tap them | | | | 150-300 each |
+| a burned lot, where they sleep, the name (type it), PAINT, SIGN | tap them | | | | 80-150 each |
+
+That is fourteen kinds of box of words on one screen that was meant to be his home. Every one goes (or, for the few that must keep
+a word, becomes a picture with a small count and one tap for the detail).
+
+## THE PLAN (four builds, each pushed)
+
+1. A WORLD HE IS IN. The camera comes in close on his yard (a pan-tilt-zoom security camera: it frames the plots and his people, not
+   the lamp and the sky); HE pans it with a drag and zooms it with a pinch or the wheel, between the yard close up and the whole
+   picture (Pocket City 2's zoom range, his 9/30 ask); it never moves on its own, so nothing moves under his finger (11/28). HIS MAN
+   stands in his place and walks where he taps the ground (Stardew's tap-to-move); his people keep their walks and their work. The
+   walk-in card and the visit card go: what came in this morning is said as PICTURES with small counts in a bubble over the one who
+   says it, in the footage; nothing but the phone on the glass.
+2. BUILD BY TOUCHING THE WORLD. Tap an empty plot: it lights; the phone's glass shows the PICTURES of what can stand there (each the
+   building's own picture from the camera, its price a battery and a small count); the first is already standing on the plot as a
+   ghost; tap another picture, the ghost changes; tap the ghost (or its picture again) and it goes up in front of him. Hold a built
+   thing and drag it: it lifts, the plots it fits light, let go on one and it stands there. A built thing tapped: its picture on the
+   phone, its rank as pips, NEXT as a picture and a count, MOVE and CLEAR as pictures.
+3. EVERYTHING BUILT WORKS WHERE HE CAN SEE IT, AND A TAP COLLECTS. A bubble with the picture of what it made over each thing that
+   made something (the garden's food, the tank's water, the panel's batteries, the kennel's dog); tap it and the things fly to his
+   stash. His stall has somebody in it and sells food, water and medicine on the phone as pictures with prices (639(b)); the work at
+   his place is people at his gate with a mark over them, a tap is their job on the phone (639(c), HOME BASE FOURTEEN's staged engine).
+4. THE DAYS CHANGE IT, AND IT SOUNDS LIKE HOME. Things grow, wear and get better day by day where he can see it; his people keep
+   their routines; a calm sound bed and its own song (existing files first, CC0 recordings only).
+
+Kept: the one camera's look (night infrared, day tape), the bosses' prizes standing there, the planted place, the names he gave,
+every number in home_base.json (TUNING's), the raid, the strangers, the kennel and the wall of names.
+
+## STEP LOG
+(each step's build, gates and pictures are added below as it lands)
