@@ -48,4 +48,7 @@ NOT DONE / NEXT (in this order)
 3. The legendary places have a mark and a find pay but no fight and no prize behind them (Battle Brothers' Black Monolith and the rest):
    a lane of its own (WORLD or BOSSES), the biggest missing late thing after this build.
 4. His place's guard as a reason for twenty men: HOME BASE's (pointed at, not built).
-5. The careful company's band is a model: when he plays a real late game, read his purse at day 30, 52 and 100 against it.
+5. PRICES ONE's records/target/bb/price_compare.json (landed 0dd9ed729 while this built) was written against the old pay: its contract
+   rows (return_item_*_top, board_median_*) and the hoards read the new numbers when its tool runs again (node
+   tools/bohemia_prices_one_price_compare.js); its gate reports and never fails. Not re-written here (its lane's file).
+6. The careful company's band is a model: when he plays a real late game, read his purse at day 30, 52 and 100 against it.
