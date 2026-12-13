@@ -1,5 +1,42 @@
 # SWEEP (ask row 1118, Paolo 12/13) -- written only by this lane, newest first
 
+SWEEP FIVE (session_01GKDyutkJosc1FhGV6zf7y2): 12/13 LATEST -- ask row 1138 (Paolo 12/13: 'I need you to do a full sweep of all this AI
+slop that is annoying me and pissing me off'; the second votes: nothing forced, nothing in the first second). My area: the first ten
+minutes and SAVE / CONTINUE. BUILD 12/13z - BEGIN AT ONCE, THE MEN KEEP THEIR ARMOUR, SEEN IN PICTURES, NOT YET IN HIS HANDS.
+No VOTE card (rule 580: fixes, not a look choice).
+Record: records/BOHEMIA_SWEEP_FIVE_THE_FIRST_TEN_MINUTES_12_13_26.md (how it was played, every step timed, 9 problems ranked with shots,
+checked-and-not-a-defect, THE FIXES before and after, routed). Shots: records/target/sweep_five/ (u upright, s sideways, after_ / before_).
+HOW: a long-lived Playwright browser in my scratch driven one real tap at a time (a tiny HTTP 'thumb'), the demo served as Pages serves it
+(tools/bohemia_serve_the_site.js), 390x844, 390x664, 375x667, 844x390, 667x375; two full new games to the first fight, all 15 origins on
+the setup both ways, the hardest picks once, CONTINUE after a closed tab and after a reload.
+DONE (BUILD 12/13z):
+  #1 BEGIN AT ONCE: NEW GAME to BEGIN 39/47/62 s -> 1.7 to 2.6 s. mapFinalLook (BOHEMIA_CITY_WORLD.html __A_NEW_GAME_DOES_NOT_WAIT_FOR_THE_
+    FAR_PAINTING__): a phone with no save (a stranger, or NEW GAME over a save after its reload), fog on, held for first play asks the far
+    painting and does not wait on it. A rushed player who leaves the first town before it lands meets the map's own tape over the whole
+    glass, never the bare land (fogDraw __THE_GROUND_DEVELOPS_UNDER_THE_TAPE__, FINAL_LOOK.light). __PAINTING_BEFORE_BEGIN: the old way.
+  #2 THE MEN KEEP THEIR ARMOUR AFTER CONTINUE: mapWearOn __THE_ARMOUR_COMES_BACK_WITH_HIM__: a man not dressed this draw asks one more
+    draw (5 a second at most, let go after a minute). __WEAR_NO_RETRY: the old way (all three bare in the gate's planted run).
+  #3 NOTHING UNDER BEGIN: slices/bohemia_ui_crashbox.js fitDoor (the door's picks only; the frozen title menu not touched): the keys step
+    44/38/34/30, then the receipt line, the big name letters and last the bar go on a short glass; an origin plate never under 38.
+    BohemiaCrashbox.fit() says the step. __DOOR_NO_FIT: the old way.
+GATE: THE FIRST TEN MINUTES (new, gates/the_first_ten_minutes_gate.js, registered) 12/0; SWEEP5_PLANT_WEAR=1 goes red on A1.
+  RE-AIMED to the newer rules (each was red, or would be, against them): ONLY THE FINAL LOOK F2 (red on main: 'a person on the glass'
+  read under the resting first town) 10/0; THE FRONT DOOR D1 and JUST THE FONT J7 (the 10/2 44 px thumb -> the house's small key 26,
+  rule 607 and UI SIXTEEN's THE KEY) 7/0 and 40/2 (the 2 the quarantined J4). Red on main as well, not mine: FIRST PLAY IS LIGHT P2 P5 P6
+  (main 1/6, this 4/3), THE START SCREEN T9, THE CAMERA FEEDS C8, STOP AND COME BACK (its server serves slices/ only). Table in the record.
+NOT DONE, ON PURPOSE: 'NEW GAME never moves' (the coordinator's #5): his rule 357 places the words per feed and 358(b) freezes the menu
+  until his word. One line in placeWords if he says so.
+ROUTED (in the record): the painter itself (vbCityCore 15 to 30 s a paint in Chromium, 2.5 s in node, 4.7 GB boxed a paint; CONTINUE still
+  waits 26 to 36 s here) -> PLUMBER / CITY ONE; ENGAGE / FALL BACK off the phone on the first fight's meet card -> UI SEVENTEEN; GUNS DRY
+  in red from second one for THE LONE WOLF who carries no gun -> UI SEVENTEEN (top bar); FULL SHELVES default -> ENDGAME ONE; the barber's
+  blurry figure -> EYES ONE; THE WATER TRUCK 'two drivers' over three people -> WORDS; the fog's tape across his men's chests after a
+  CONTINUE on a spot barely walked -> MAP TWO; THE CREW THAT IS LEFT cut at 667x375 sideways -> UI.
+NEXT: re-play the first ten minutes after UI SEVENTEEN's cards-on-the-phone and the painter's speed land; a CONTINUE leg that also walks
+  a contract half-done (quests mid-step) once a save mid-contract is easy to make.
+[bb Battle Brothers starts the world on Start with a few seconds of plain loading; it never holds you for a part of the world you are not looking at]
+[analog horror: the map develops under the camera's own tape, the ground comes in whole, never half-drawn]
+
+
 SWEEP FOUR (sweep-four-01gkdyurwm): 12/13 LATEST -- ask rows 1138, 1126, 1000 (Paolo 12/13: 'I need you to do a full sweep of all this AI
 slop that is annoying me and pissing me off'; row 1000 'How am I supposed to do this?'). My area: road and camp events, quests and quest
 lines, the contracts' words, every line a person says, the phone's feed, boss leads and rumours. BUILD 12/13x - EVERY LINE HAS ITS MOUTH,

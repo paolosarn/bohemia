@@ -83,7 +83,7 @@ UI SEVENTEEN (the title's two lines sideways, settings, cards onto the phone), E
 and the difficulty's pay), STORE THREE, SWEEP TWO, SWEEP THREE, SWEEP FOUR, SOUND SWEEP ONE, MAP TWO, FIGHT SCREEN SEVENTEEN, COMBAT
 FIFTEEN, BOSSES TEN, WILD ONE, HOME BASE THIRTEEN and FOURTEEN, PATROL ONE, LEDGER ONE, PRICES ONE.
 
-## THE FIXES (BUILD 12/13v - BEGIN AT ONCE, THE MEN KEEP THEIR ARMOUR)
+## THE FIXES (BUILD 12/13z - BEGIN AT ONCE, THE MEN KEEP THEIR ARMOUR)
 
 #4 (CONTINUE's waiting line) was fixed by UI SEVENTEEN's BUILD 12/13l while this lane played; re-checked on it: 'the valley is still
 loading' reads in bone under CONTINUE, centred, nothing slides (after_continue_wait_line.jpg). Not touched here.
