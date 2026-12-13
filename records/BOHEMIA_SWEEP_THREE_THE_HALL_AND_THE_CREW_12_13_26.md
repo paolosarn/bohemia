@@ -39,7 +39,7 @@ I found 17 things wrong. The worst five you would hit every time you open the cr
 | # | what is wrong | how often | law broken | shot | where it lives | who |
 |---|---|---|---|---|---|---|
 | 1 | TAP A WEAPON AND A CREAM PAPER CARD POPS OVER HIS MAN. Every tap on a weapon on the crew screen, the stash or his MAIN HAND slot, the compare tap and the wear tap, opens the 'pawn ticket' card (TWO-HANDED, HITS, REACHES, STAFF CANNOT CARRY IT, MORE). It covers his figure and his slots, it is paper and brown ink in a VHS game, and it pops up. The shop already stood it down (rule 583); the crew screen never did. The held finger already shows the same facts on the dark hover card. | every weapon he looks at | screen laws 3, 8, 16 | n37_claymore_on.jpg, n37z_claymore.jpg | slices/BOHEMIA_ROSTER_SCREEN.html (a weapon on this screen answers with the screen's own compare); slices/bohemia_ui_weapon_card.js | MINE |
-| 2 | THE COMPARE LINE CANNOT BE READ. Under his slots the screen says what a piece is and what he wears there ('NOSE-GUARD RIOT HELMET holds 105... YOUR HEAD: surplus hard hat... TAP IT AGAIN TO PUT IT ON'). Upright it is small grey letters on bright sand and the camp's people, no backing; it is cut at three lines ('...the first swap a turn is free). 20' and the rest is gone); the stash's 'More room: a hand cart...' line sits half under it. On its side it has a box, but the box hangs 19 px off the bottom of the glass, its second line cut in half. | every tap on a piece or a slot | screen laws 3, 12 (data over a VHS backing that reads) | n24_helmet_tap1.jpg (and the crop in the record's s2), n39z_said.jpg, s01z_left.jpg | slices/BOHEMIA_ROSTER_SCREEN.html #said, #baggrow | MINE |
+| 2 | THE COMPARE LINE CANNOT BE READ. Under his slots the screen says what a piece is and what he wears there ('NOSE-GUARD RIOT HELMET holds 105... YOUR HEAD: surplus hard hat... TAP IT AGAIN TO PUT IT ON'). Upright it is small grey letters on bright sand and the camp's people, no backing; it is cut at three lines ('...the first swap a turn is free). 20' and the rest is gone); the stash's 'More room: a hand cart...' line sits right under it in fainter grey (re-measured: they touch, they do not overlap; the first pass called it an overlap). On its side it has a box, but the box hangs 19 px off the bottom of the glass, its second line cut in half. | every tap on a piece or a slot | screen laws 3, 12 (data over a VHS backing that reads) | n24_helmet_tap1.jpg (and the crop in the record's s2), n39z_said.jpg, s01z_left.jpg | slices/BOHEMIA_ROSTER_SCREEN.html #said, #baggrow | MINE |
 | 3 | DISMISS IS OFF THE PHONE. On every hired man's card a fat white DISMISS sits on the glass at the top right; pressed, PAY 1 BATTERY / NOTHING / KEEP HIM are three more fat buttons there, and the man's name is cut to 'EVERETT CORDO...'. The phone already carries STATS, INVENTORY, ALL, WEAPONS, ARMOUR, SORT and DONE for this screen. | every hired man he opens | screen law 1 (rule 238) | n04_desi.jpg, n33_dismiss_ask.jpg | slices/BOHEMIA_ROSTER_SCREEN.html (#dismiss, .ask), slices/bohemia_phone.js (the crew page) | MINE |
 | 4 | HIS MAN IS LOST IN A CROWD. On INVENTORY his figure stands in the middle of the camp, and the camp's people stand right there with him at the same size: with 12 men four or five figures overlap his, so 'which one is him' has no answer. | every INVENTORY with a company | screen law 3 (clean), rule 624 (clean) | n21_crew_late.jpg, n21z_doll.jpg | slices/BOHEMIA_ROSTER_SCREEN.html, slices/bohemia_crew_camp.js | MINE |
 | 5 | LEVEL AND PAY RUN TOGETHER. 'ROAD KNIGHT LEVEL 9 10 BATTERIES A NIGHT' reads LEVEL 910 (the screen's two spaces are folded to one). On the phone the line wraps to two and pushes ARMOUR and SORT 5 px under DONE. | every hired man | cut text; rule 238(b) (the phone never grows, its pieces get smaller) | n28_ramon.jpg, n28z_phone.jpg | slices/BOHEMIA_ROSTER_SCREEN.html (.sub), slices/bohemia_phone.js | MINE |
@@ -79,9 +79,44 @@ I found 17 things wrong. The worst five you would hit every time you open the cr
 - The crew screen's see-through over a busy camp (the perk rows and stats faint): UI SEVENTEEN (the coordinator's #4). My #2 and #6 are the
   two spots on this screen where the words vanish; I fix those two only.
 
-## THE FIXES (filled as each build ships; each with a before and an after shot)
+## THE FIXES (each with a before and an after shot; all upright AND on its side unless it says otherwise)
 
-## ROUTED (anything left)
+| # | build | what changed | before | after | gate leg |
+|---|---|---|---|---|---|
+| 1 | 12/13p (ba47feb49) | a tap on a weapon on the crew screen (stash, MAIN HAND) never pops the paper card: the screen draws its own one compare (data-own-compare, as the shop since rule 583); the weapon's blows (rule 397) ride on the held finger's dark card | n37_claymore_on.jpg | a03_weapon_on.jpg (no card, the line says what happened) | THE CREW SCREEN READS R1 |
+| 2 | 12/13p | the one line stands on THE STANDARD's tape ghost in the camera's edged letters; a long line reaches down over the stash's how-it-grows line (hidden while it speaks), never over a piece; the stash never moves; on its side it lifts back onto the glass; tighter lines, never letters under 11 px | n24_helmet_tap1.jpg, n39z_said.jpg, s01z_left.jpg | a02z_said.jpg, a04z_bag_slot.jpg ('...20 in the stash fit.' whole), a06_side_compare.jpg | R2, R3 |
+| 3 | 12/13u (a22363b72) | DISMISS is a key on the phone (his STATS page's row); pressed, the phone's row is the question alone (PAY 51 / NOTHING / KEEP HIM, two rows, nothing clipped under DONE); the line asks 'LET RAMON GO?' with his days and the payoff; the card on the glass carries no button | n04_desi.jpg, n33_dismiss_ask.jpg | a10_stats_dismiss_on_phone.jpg, a12z_phone_ask.jpg, a11_dismiss_ask_on_phone.jpg (the line) | R10 |
+| 4 | 12/13u | his figure on INVENTORY stands alone: a man of the camp whose drawing would lie over it steps out of the picture while the sheet is up | n21z_doll.jpg | a13z_doll.jpg | R11 |
+| 5 | 12/13p, 12/13u | 'ROAD KNIGHT · LEVEL 9 · 10 BATTERIES A NIGHT' on his card; the phone reads 'ROAD KNIGHT · LEVEL 9', one line; the phone's three key rows fit their box (29 px rows; ARMOUR and SORT were clipped 1 px under DONE) | n28_ramon.jpg, n28z_phone.jpg | a10_stats_dismiss_on_phone.jpg, a14z_phone_hired.jpg, a15z_phone_rows.jpg | R6 |
+| 6 | 12/13p | the BOHEMIAN letters and the stars wear the black edge | n22z_stats.jpg, s02_stats_side.jpg | a05z_stats.jpg | R8 |
+| 7 | 12/13p | 'Your bag is empty', 'You carry no gun that loads' | n39z_said.jpg | a04z_bag_slot.jpg | R4 |
+| 8 | 12/13p | a picked BAG slot keeps BAG and + SPARE apart (the RAISE button's .pick rule dressed it: now button.pick, in the screen and in bohemia_ui_materials.js) | n39z_said.jpg | a04z_bag_slot.jpg | R5 |
+| 12 | 12/13p | '12 / 20 · 12 IN A FIGHT' on the title and the phone | n01z_phone.jpg | a12z_phone_ask.jpg | R7 |
+| 14 | 12/13v | the hall's sort tap keeps the keeper's line (never re-rolled), so the sort bar and every man stay put | n12_hall_hire2.jpg -> n13_hall_price.jpg (18 px) | h02_hall_after_sort.jpg (measured 207, 314, 421, 528 before and after) | A HIRE KEEPS HIS PLACE H6 |
+| 11 | - | the phone's tabs: UI SEVENTEEN's 12/13l put them on the tape (on gold, off the dark key); seen after the rebase | n01z_phone.jpg | a14z_phone_hired.jpg | (UI SEVENTEEN's) |
+
+Gates: THE CREW SCREEN READS (new, registered) 21/0 upright and sideways, --plant 18 red; A HIRE KEEPS HIS PLACE 13/0 with H6 (red on the old
+hall code, 2 of 2); re-aimed to the newer screens: THE TOWN'S PART E17 (the dot; quarantined), THE COMPANY SCREEN, BATTLE BROTHERS SIMPLE
+(DISMISS on STATS: +1 tap in its path budget, back to INVENTORY for its swipe: 50/2, the same two STATS-budget reds as untouched main), ONE
+COMPANY, A MAN LET GO IS GONE (quarantined). Green with each build: THE CREW SCREEN SHOWS FACES 40/0, ROSTER SCREEN 15/0, EVERY BUTTON ON THE
+PHONE 22/0, DEMO BUILD 25/0, PAGES PUBLISH 31/0. Main's own reds, measured on untouched main: THE CREW SCREEN READS THE STASH 22/1 (its
+44 px floor against ROSTER TWO's 38 px tiles), CLIMBING (a throw at its line 59).
+
+## ROUTED (what is left, and why)
+
+- #9 THE DOG GOES ON IN ONE TAP: not changed. Rule 519(b) chose one tap for a dog on purpose (Battle Brothers' way) and three DOGS gates
+  (ONE DOG IS ONE ITEM, THE ONE DOG, EVERY DOG HE BUYS) press it once; rule 626(d) (12/12) says a double tap does the main action. Newest
+  date wins, but it is his to say whether a dog should go on like every other piece: the coordinator.
+- #10 THE FIGURE WEARS SOMETHING ELSE (an olive army helmet for the yellow hard hat, a teal spiked board for the red car door): the body's
+  wear art for the new crew's surplus pieces; an art job (the coordinator: CHARACTER / COOK).
+- #13 THE HALL'S PRICE SORT PUTS HIRED MEN FIRST: not changed; sinking them on a sort tap and keeping them in place on a hire (HUNT ONE's
+  rule) needs the hall to remember its shown order; small, next round.
+- #15 a starred stat says its name twice (MRK ** 34 MARKSMANSHIP): STATS ONE's choice under rule 615; the coordinator.
+- #16 a new game's empty stash says nothing (its line drawn 0 px tall): next round.
+- #17 the perk tree at 22 px on a new game's first open: not seen again on a second new game (30 px from the first open); not fixed.
+- #18 NEW, found on screen law 17 (his laptop, 1920 x 1080): the crew screen keeps a phone's sizes up top (slots 60 px, the stash's 44 px
+  cells, the eight's 11 px rows) and leaves the bottom half bare sand (a16_laptop_inventory.jpg, a17_laptop_stats.jpg); the crew screen's
+  widescreen layout is its own build: the coordinator (ROSTER).
 
 [bb Battle Brothers' character screen: the man stands alone on his paper doll, the item's tooltip is the one compare, right click equips anything, the dismiss is a button on the screen's own frame]
 [analog horror: the crew screen is a camcorder's playback paused on your men at the fire; its words sit on the tape's dark band, never on the sand]

@@ -6784,7 +6784,8 @@ function hallSortBar(){
   [['best', 'BEST'], ['price', 'BEST FOR THE PRICE']].forEach(function(o){
     var b = document.createElement('button'); b.type = 'button'; b.dataset.sort = o[0]; b.textContent = o[1];
     var on = (S.hallSort || 'best') === o[0]; b.className = on ? 'on' : ''; b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.addEventListener('click', function(){ if((S.hallSort || 'best') === o[0]) return; S.hallSort = o[0]; post('hallSort', {by:o[0]}); openB('hall'); });
+    b.addEventListener('click', function(){ if((S.hallSort || 'best') === o[0]) return; S.hallSort = o[0]; post('hallSort', {by:o[0]});
+      var said0 = document.querySelector('#sbody .say p'); S.keptSay = !!(said0 && said0.textContent); openB('hall', said0 && said0.textContent ? said0.textContent : undefined); S.keptSay = false; });   /* SWEEP THREE 12/13 (record #14): the keeper keeps the line he was saying, so a sort tap never re-words his line from two lines to three and moves every man 18 px */
     bar.appendChild(b); });
   return bar;
 }
@@ -7176,7 +7177,8 @@ function speak(k, line){
   if((k === 'build' || k === 'lot') && homeHere()) return homeSpeak(line);   /* HOME BASE TWELVE (rule 632(b)): at his place one of his people talks to the boss, never YOU to yourself */
   if(k === 'kennel') k = 'dogs';   /* DOGS THREE (rule 630): the kennel's shelf speaks with the kennel's keeper */
   /* WORDS [spanglish at ten percent] (rule 143a, Paolo 10/24): the keeper's line is rolled per line, his word of Spanish now and then */
-  if(window.BohemiaSpanglish && typeof line === 'string' && !(KEEPERS[k] && KEEPERS[k].who === 'you')) line = BohemiaSpanglish.say('keeper:' + k + ':' + ((S.place && (S.place.id || S.place.name)) || ''), line, 'settle:' + k);
+  var keptSay = S.keptSay; S.keptSay = false;   /* SWEEP THREE 12/13: a line kept as it was said (the hall's sort tap) is never rolled again */
+  if(window.BohemiaSpanglish && typeof line === 'string' && !keptSay && !(KEEPERS[k] && KEEPERS[k].who === 'you')) line = BohemiaSpanglish.say('keeper:' + k + ':' + ((S.place && (S.place.id || S.place.name)) || ''), line, 'settle:' + k);
   var w = document.createElement('div'); w.className = 'who';
   w.appendChild(mouth(face(k), line));
   var s = document.createElement('div'); s.className = 'say';

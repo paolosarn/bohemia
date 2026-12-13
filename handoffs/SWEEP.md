@@ -1,5 +1,32 @@
 # SWEEP (ask row 1118, Paolo 12/13) -- written only by this lane, newest first
 
+SWEEP THREE (sweep-three-01gkdyuuiv): 12/13 LATEST -- ask row 1138 (Paolo 12/13: 'a full sweep of all this AI slop that is annoying me and
+pissing me off... the whole enchilada of the game'). AREA: the hire hall, the crew screen, a man's sheet, the bag and stash, the perk tree,
+equipping and the dog on the belt. THREE BUILDS ON MAIN, SEEN IN PICTURES, NOT YET IN HIS HANDS. No VOTE card (rule 580: fixes, not a look choice).
+Record: records/BOHEMIA_SWEEP_THREE_THE_HALL_AND_THE_CREW_12_13_26.md (how it was played, 18 ranked with shots, checked-and-working, not
+reported (my harness), HANDED, THE FIXES with before and after, ROUTED). Shots: records/target/sweep_three/ (n upright, s sideways, z close-ups,
+a after, h the hall after).
+HOW: the demo on a live Playwright phone (390x844 and turned to 844x390; a 1920x1080 look for law 17), one real tap at a time, through a small
+HTTP 'thumb' server in the session's scratch (not in the repo); a new game, then his day 52 set up through the map's own functions (DAY.day,
+loopSettleBats, saveNow; hires written to bohemia.hired.v1; the stash filled with BohemiaRoster.itemOf and the kennel's dog), then CONTINUE.
+DONE:
+  BUILD 12/13p - THE CREW SCREEN READS (ba47feb49, pages success via 0267f58ce): no paper weapon card on the crew screen (data-own-compare;
+    blows on the held card); the one line on the tape ghost, whole, never over a piece, on the glass on its side (fitSaid, <style id="sweep3">);
+    'LEVEL n · N BATTERIES A NIGHT', '12 / 20 · 12 IN A FIGHT'; the BOHEMIAN letters and stars edged; 'Your bag'; no 'BAGSPARE' (button.pick).
+  BUILD 12/13u - THE CREW SCREEN, CLEAN (a22363b72): DISMISS a key on the phone (his STATS page's row, #views; the question alone: PAY n /
+    NOTHING / KEEP HIM); his figure stands alone (camp men over it step out, CAMPBG.clear); the phone's crew keys 29 px rows (three rows fit).
+  BUILD 12/13v - THE HALL HOLDS STILL: the hall's sort tap keeps the keeper's line (S.keptSay, never re-rolled), nothing moves.
+GATES: THE CREW SCREEN READS (new, registered) 21/0, --plant 18 red; A HIRE KEEPS HIS PLACE grows H6 13/0 (red 2/2 on the old hall). Re-aimed:
+  THE TOWN'S PART E17 (quarantined), THE COMPANY SCREEN BATTLE BROTHERS SIMPLE (50/2 = main's own two), ONE COMPANY A MAN LET GO (quarantined).
+  Main's own reds: THE CREW SCREEN READS THE STASH 22/1, CLIMBING (a throw at line 59).
+ROUTED (record): #9 the dog's one tap vs 626(d) (his call; three DOGS gates press once); #10 the figure's olive helmet and teal board for the
+  yellow hard hat and red car door (art); #13 the price sort puts hired men first (needs the hall to remember its shown order); #15 a starred
+  stat named twice (STATS ONE's); #16 the empty stash says nothing; #17 the 22 px first open not seen again; #18 his laptop: the crew screen
+  keeps phone sizes up top and bare sand below (law 17, its own build).
+NEXT: #13 and #16 (small, mine); replay after the next big build to the crew screen.
+[bb Battle Brothers' character screen: the man alone on his paper doll, one tooltip as the compare, dismiss on the screen's frame]
+[analog horror: the crew screen is a camcorder paused on your men at the fire; its words sit on the tape's dark band, never on the sand]
+
 SWEEP ONE (sweep-one-01gkdyuwe): 12/13 LATEST -- ask row 1118 (Paolo 12/13: 'I just really need you to go on a hunt to find
 things that aren't the way that they're supposed to be... so many things that need to be connected a lot better so it stops annoying me...
 these inconsistencies is really breaking my heart. Do a full sweep please'). TWO BUILDS ON MAIN, SEEN IN PICTURES, NOT YET IN HIS HANDS.

@@ -9,6 +9,7 @@
         button has not moved a pixel; his own row is still there, dimmed, its button disabled and saying HIRED
      H3 a second real tap at the same spot hires nobody (the purse and the hired count hold)
      H4 closed and opened again: the hired man is gone from the hall, the rest are there
+     H6 (SWEEP THREE) a tap on the other sort keeps the keeper's line: the sort bar and the first man stay put
      H5 nothing threw
    node gates/a_hire_keeps_his_place_gate.js */
 'use strict';
@@ -60,6 +61,17 @@ const TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/pn
         await p.touchscreen.tap(tx, ty); await p.waitForTimeout(700);
         const st2 = await p.evaluate(() => ({ bats: BohemiaSettlement.bats(), taken: Object.keys(BohemiaSettlement.state.taken || {}).length }));
         ok('H3 ' + name + ': a second tap at the same spot hires nobody', st2.taken === st1.taken && st2.bats === st1.bats, 'hired ' + st1.taken + '->' + st2.taken + ', purse ' + st1.bats + '->' + st2.bats);
+        /* H6 (SWEEP THREE 12/13, records/BOHEMIA_SWEEP_THREE_THE_HALL_AND_THE_CREW_12_13_26.md #14): a real tap on the other sort, right after a hire (his line is
+           'X is yours...'), keeps the keeper's line, so the sort bar and the first man stay where they were (MEASURED before: his line went from two lines to three
+           and every man moved 18 px) */
+        const at = () => p.evaluate(() => { const b = document.querySelector('#sheet.on .hsort'), h = document.querySelector('#sheet.on .hire'), l = document.querySelector('#sbody .say p');
+          return { line: l ? l.textContent : '', bar: b ? Math.round(b.getBoundingClientRect().top * 10) / 10 : null, first: h ? Math.round(h.getBoundingClientRect().top * 10) / 10 : null, sort: (BohemiaSettlement.state.hallSort || 'best') }; });
+        const s0 = await at();
+        const sb = await p.evaluate(() => { const o = document.querySelector('#sheet.on .hsort button:not(.on)'); if (!o) return null; const r = o.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+        if (sb) { await p.touchscreen.tap(sb[0], sb[1]); await p.waitForTimeout(700); }
+        const s1 = await at();
+        ok('H6 ' + name + ': a tap on the other sort keeps the keeper\'s line; the sort bar and the first man stay put', !!sb && s1.sort !== s0.sort && s1.line === s0.line && s1.bar === s0.bar && s1.first === s0.first,
+          s0.sort + '->' + s1.sort + ', bar ' + s0.bar + '->' + s1.bar + ', first ' + s0.first + '->' + s1.first + ', line kept ' + (s1.line === s0.line) + (s1.line === s0.line ? '' : ' [' + s0.line + ' | ' + s1.line + ']'));
         /* H4 close and open again */
         await p.evaluate(() => { const c = document.getElementById('close'); if (c) c.click(); }); await p.waitForTimeout(500);
         await openHall();

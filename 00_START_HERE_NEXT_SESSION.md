@@ -1,3 +1,11 @@
+SWEEP THREE (sweep-three-01gkdyuuiv): 12/13 LATEST -- block handoffs/SWEEP.md. Ask row 1138 (Paolo 12/13: 'a full sweep of all this AI
+slop... the whole enchilada of the game'): the hall, the crew screen, a man's sheet, the bag and stash, the perks, equipping and the dog, played
+upright, sideways and on a laptop, new game and day 52. BUILD 12/13p THE CREW SCREEN READS, 12/13u THE CREW SCREEN, CLEAN, 12/13v THE HALL HOLDS
+STILL, BUILT, SEEN IN PICTURES, NOT YET IN HIS HANDS: no paper weapon card over his man, the line under his slots readable and whole, DISMISS
+and its question on the phone, his figure alone on his sheet, LEVEL and pay apart, the BOHEMIAN letters edged, the hall's sort holds still.
+Gate THE CREW SCREEN READS 21/0. Record records/BOHEMIA_SWEEP_THREE_THE_HALL_AND_THE_CREW_12_13_26.md (18 ranked, 11 fixed, the rest ROUTED).
+TAB: RUN (the phone's CREW; a town's hall).
+
 ENDGAME ONE (endgame-one-01gkdyutc): 12/13 LATEST -- block handoffs/ENDGAME.md. Ask row 1128 (Paolo 12/13: 'It's day 52, and I
 have 10 certified killers, and I have 40K batteries. I've run out of things to do. The only fun thing to attempt to do is to try to go
 through the settlements and find more killers'). STEP 1 measured by play and committed first (1f33f28ba); BUILD 12/13t - THE LATE GAME IS

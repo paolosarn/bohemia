@@ -11988,7 +11988,7 @@ GATES = [
      "HUNT ONE gate, 12/12, VAMILY rule 626, ask row 1100. MEASURED before: one HIRE re-drew the hall without the man, every row jumped about "
      "97 px and the man above slid under the thumb, so a second tap hired him too. HOLDS in the hall as the game lays it, upright and "
      "sideways, real taps: the last man hired, no other HIRE moves, his row stays dimmed saying HIRED; a second tap at the spot hires nobody; "
-     "closed and opened, he is gone. Old file 6/5, this one 11/0. Record #6. About 20 s.", False),
+     "closed and opened, he is gone. Old file 6/5, this one 11/0. Record #6. H6 (SWEEP THREE 12/13, its record #14): a tap on the other sort right after a hire keeps the keeper's line, so the sort bar and the first man stay put (before: his line re-worded from two lines to three, every man 18 px down). About 20 s.", False),
     ('ONE GAME, NO FLOATING STRIP', ['node', 'gates/one_game_no_floating_strip_gate.js'],
      "SWEEP ONE gate, 12/13, ask row 1118, his screen laws 8, 9 and 16. MEASURED before: the map (#packline 'THE FILTER IS DOWN. CLEAN WATER "
      "OPENS.'), every town and camp (#heard 'THE COOK: Graciela Ochoa will work for you now...') and the fight's opening board (#say 'THE TWO: "
