@@ -68,7 +68,12 @@ async function walk(plant) {
       pg.on('pageerror', e => errs.push(String(e.message).slice(0, 160)));
       if (!plant) return;
       await pg.route(/BOHEMIA_SETTLEMENT_SCREEN\.html/, async route => { const r = await route.fetch(); let b = await r.text();
-        if (plant === 'the words at 9 px') b = b.replace('text-align:center;font-size:11px;letter-spacing:0;line-height:1.05;', 'text-align:center;font-size:9px;letter-spacing:0;line-height:1.1;').replace('#buywear>span{font-size:11px;line-height:1.05}', '#buywear>span{font-size:9px;line-height:1.1}');
+        /* RE-AIMED 12/13 (STORE THREE, rule 625(d)): on its side the compare is its own wide column now (374 px), so the 172 px strip
+           these plants were written against no longer happens by itself and none of them could bite. Each plant first puts the strip
+           back in a 172 px column (and its 62 px facts), so the narrow rules it takes away are the ones holding the words whole */
+        b = b.split('minmax(352px,1.9fr)').join('172px').split("#shopstrip>.ss-facts{height:50px!important}").join("#shopstrip>.ss-facts{height:62px!important}");
+        if (plant === 'the words at 9 px') b = b.replace('text-align:center;font-size:11px;letter-spacing:0;line-height:1.05;', 'text-align:center;font-size:9px;letter-spacing:0;line-height:1.1;').replace('#buywear>span{font-size:11px;line-height:1.05}', '#buywear>span{font-size:9px;line-height:1.1}')
+          .replace('text-align:center;font-size:11px!important;letter-spacing:0!important;line-height:1.05!important', 'text-align:center;font-size:9px!important;letter-spacing:0!important;line-height:1.1!important');   /* STORE THREE's key words too */
         if (plant === 'the shield in one row') b = b.replace(/html body #sheet #shopstrip \.ss-facts\[data-kind=shield\] \.slots\.inums\.bic-strip\{.*?\.onwho\{display:none\}/, '');
         if (plant === 'the class in its column') b = b.replace('html body #sheet #shopstrip .onman .wcls{display:block;line-height:1.25}html body #sheet #shopstrip .onman .wcls .k{min-width:0;margin-right:6px}', '');
         await route.fulfill({ response: r, body: b }); }); } });

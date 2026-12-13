@@ -1,3 +1,13 @@
+STORE THREE (store-three-01gkdyusha): 12/13 LATEST -- block handoffs/STORE.md. VAMILY rule 625(a)(b)(c)(d), ask rows 1099 and 1125
+(Paolo 12/13, his smith: 'it just keeps getting pushed down more and more to the bottom... we can have some scrolling elements'; 12/12:
+'I click it, and then like it slides back to the top of the list'). BUILD 12/13o - THE SHOP IS ONE SCREEN, BUILT, SEEN IN PICTURES, NOT YET
+IN HIS HANDS: every shop (the smith, the gun shop, the armourer, the kennel) is one fixed screen: the keeper, the compare in a band that never
+moves (see-through until a piece is picked), THEIR SHELF and YOUR BAG each in its own box that scrolls inside itself, the mend row short at
+the foot; sideways and on a laptop three columns, the compare its own; on 1920 x 1080 bigger cells. A double tap sells or buys at once, a
+piece he marked KEEP asks once, and every redraw keeps each box where his thumb left it. Gate THE SHOP IS ONE FIXED SCREEN (five sizes,
+28 to 30/0, planted red). Record records/BOHEMIA_STORE_THREE_THE_SHOP_IS_ONE_FIXED_SCREEN_12_13_26.md; pictures records/target/store_three/.
+TAB: RUN (a town's smith, gun shop, armourer or kennel).
+
 WILD ONE (wild-one-01gkdyuwav): 12/13 LATEST -- block handoffs/WILD.md. VAMILY rule 637 (a)(b)(c), ask rows 1122 to 1124 (Paolo 12/13:
 'the map tile underneath us is like a bunch of like suburb houses... I'm still going around killing one cheap ass lion... or 2 of them or 3 of them').
 BUILD 12/13n - THE WILD IS WILD (2a92a91ac), BUILT, SEEN IN PICTURES, NOT YET IN HIS HANDS: every fight past the city's edge is on its own wild ground

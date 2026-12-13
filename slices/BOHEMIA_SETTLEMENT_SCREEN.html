@@ -984,13 +984,16 @@ function shopUpFor(it){ var crew = shopCrew(); if(!crew.length || !window.Bohemi
 function shopPick(k, it, from, e){
   var now = fingerAt(e), twice = SHOPTAP.it === it && now - SHOPTAP.t < 450;
   SHOPTAP.it = it; SHOPTAP.t = now;
-  if(!(S.shopSel && S.shopSel.it === it)){ S.shopSel = {k:k, it:it, from:from}; S.shopSaid = null; if(from === 'shelf'){ var up = shopUpFor(it); if(up) S.shopMan = up.man.name; } }
+  if(!(S.shopSel && S.shopSel.it === it)){ S.shopSel = {k:k, it:it, from:from}; S.shopSaid = null; S.shopArm = null; if(from === 'shelf'){ var up = shopUpFor(it); if(up) S.shopMan = up.man.name; } }
   if(twice){ SHOPTAP.it = null; shopDo(k); return; }
   shopMark(); shopStripFill(k);
 }
 function shopMark(){ [].forEach.call(document.querySelectorAll('#shelfgrid .slot, #baggrid .slot'), function(t){ t.classList.toggle('sel', !!S.shopSel && !!t.__it && t.__it === S.shopSel.it); }); }
 /* the one action of the piece lit: buy it onto the man the strip names (or into the stash), or sell his own */
 function shopDo(k){ var sl = shopSelIt(k); if(!sl) return;
+  /* STORE THREE (rule 625(a)): a double tap sells his own piece at once; a piece HE marked KEEP asks once (the next double tap on it sells) */
+  if(sl.from !== 'shelf' && sl.it && sl.it.keep === true && S.shopArm !== sl.it){ S.shopArm = sl.it; S.shopSaid = 'Marked KEEP. Tap it twice again to sell.'; shopMark(); shopStripFill(k); return; }   /* draft:true */
+  S.shopArm = null;
   if(sl.from === 'shelf') shopBuy(k, sl.it, !sl.it.yours && !!wearTarget(sl.it)); else shopSell(k, sl.it); }
 /* the sheet drawn again after an action, where it was (the shelf and the bag at the same scroll), the result in the strip */
 function shopRedo(k, said){ var sh = document.getElementById('sheet'), sc = sh ? sh.scrollTop : 0;
@@ -1084,6 +1087,7 @@ function shopNameFits(b){
 function shopStripFill(k, el){
   var st = el || document.getElementById('shopstrip'); if(!st) return; st.textContent = '';   /* el: the strip of a sheet still being built (not in the page yet) */
   var sl = shopSelIt(k), it = sl ? sl.it : null, shelfIt = !!it && sl.from === 'shelf';
+  st.classList.toggle('sx-rest', !it);   /* STORE THREE (rule 625(d)): the band is quiet until a piece is picked; its size never changes */
   var f = document.createElement('div'); f.className = 'ss-facts'; st.appendChild(f);
   if(S.shopSaid){ var sd = document.createElement('div'); sd.className = 'ss-said'; sd.textContent = S.shopSaid; f.appendChild(sd); }
   if(!it){ }   /* UI SIXTEEN 12/12 (rule 607, 'old text'): the line that taught this strip by text is gone; the keeper's own words say what the shelf is */
@@ -1161,13 +1165,31 @@ function shopSheet(k, body, acts, line){
   var items = S.stock[k] || [];
   var hello = {arms:"Whatever you need, we got it. You're lucky we deal in batteries.", smith:'Everything on that wall works. I fixed every fucking piece of it myself.', armourer:'If it stops a pipe, I sell it.', kennel:'I breed them mean and train them to come back. Keep one on your belt and let the fucker loose when they close in.'}[k];   /* draft:true; DOGS THREE (rule 630) */
   body.appendChild(speak(k, line || (items.length ? hello : 'My shelves are empty. Come back when the new stock comes in.')));
-  if(k !== 'kennel') mendLines(k, acts);   /* DOGS THREE: a kennel mends no gear; __THE_SMITH_MENDS__: his broken gear first, then the shelf */
+  /* ==== __THE_SHOP_IS_ONE_FIXED_SCREEN__ (STORE THREE 12/13, VAMILY rule 625(c)(d), ask rows 1099 and 1125; Paolo 12/13, his screenshot
+     of Bishop Rucker, the smith: 'At the bottom, I can tell that's where you have the comparison of the current weapons and armor for our
+     team. But it just keeps getting pushed down more and more to the bottom. The more items I have in my shit and the more items that the
+     store has in their shit... we can have some scrolling elements'). MEASURED on the demo (records/BOHEMIA_STORE_THREE_THE_SHOP_IS_ONE_
+     FIXED_SCREEN_12_13_26.md): a shelf of 34 at 390 x 844 left the compare 5 px tall at the very foot, its contents under the glass, with a
+     bag of 8, 20 or 36 alike; on its side the shelf, BUY IT and the headers drew over each other and the bag fell off the bottom. Every
+     piece was one column of the sheet and the compare was whatever was left. NOW the shop is one fixed screen, Battle Brothers' market
+     (two grids, the compare of the piece in hand) our way: the keeper's line; the COMPARE in a band of its own height that never moves
+     (quiet until a piece is picked); THEIR SHELF in a box of its own that scrolls inside itself; YOUR BAG the same; the mend row short at
+     the foot. Sideways the compare is its own column. The sheet never scrolls; nothing a list holds moves anything else. ==== */
+  var box = document.createElement('div'); box.id = 'shopbox'; box.dataset.store3 = '625';
+  var band = document.createElement('div'); band.className = 'sx-cmp'; band.id = 'shopband';
+  var shelfS = document.createElement('div'); shelfS.className = 'sx-sec sx-shelf';
+  var bagS = document.createElement('div'); bagS.className = 'sx-sec sx-bag';
+  var tools = document.createElement('div'); tools.className = 'sx-tools'; tools.id = 'shoptools'; tools.dataset.shopbox = 'mend';
+  box.appendChild(band); box.appendChild(shelfS); box.appendChild(bagS); box.appendChild(tools); acts.appendChild(box);
+  if(k !== 'kennel') mendLines(k, tools);   /* DOGS THREE: a kennel mends no gear; __THE_SMITH_MENDS__: his broken gear, a short row at the foot */
   if(S.shopSel && (S.shopSel.k !== k || (S.shopSel.from === 'shelf' ? items.indexOf(S.shopSel.it) < 0 : S.stash.indexOf(S.shopSel.it) < 0))) S.shopSel = null;
-  var strip = document.createElement('div'); strip.className = 'shopstrip'; strip.id = 'shopstrip';   /* laid last: it stands at the foot of the sheet while the shelf and the bag scroll behind it */
+  var strip = document.createElement('div'); strip.className = 'shopstrip'; strip.id = 'shopstrip';   /* the compare: its own band, one size, never pushed */
   strip.dataset.ownCompare = 'shop';   /* UI THIRTEEN (rule 583): the one compare; the weapon card stands down here (bohemia_ui_weapon_card.js) */
-  var h1 = document.createElement('div'); h1.className = 'gridh'; h1.textContent = 'THEIR SHELF'; acts.appendChild(h1);
+  var sh1 = document.createElement('div'); sh1.className = 'sx-head'; shelfS.appendChild(sh1);
+  var h1 = document.createElement('div'); h1.className = 'gridh'; h1.textContent = 'THEIR SHELF'; sh1.appendChild(h1);
   var ck = shopClockNow(), nw = document.createElement('span'); nw.className = 'newstock' + (ck.today ? ' fresh' : ''); nw.id = 'newstock'; nw.dataset.left = ck.left; nw.textContent = shopClockWords(ck); h1.appendChild(nw);   /* the shops' clock (rule 504(a)) */
-  var shelfG = document.createElement('div'); shelfG.className = 'grid'; shelfG.id = 'shelfgrid'; shelfG.dataset.ownCompare = 'shop'; acts.appendChild(shelfG);
+  var shelfBox = document.createElement('div'); shelfBox.className = 'sx-scroll'; shelfBox.id = 'shelfbox'; shelfBox.dataset.shopbox = 'shelf'; shelfS.appendChild(shelfBox);
+  var shelfG = document.createElement('div'); shelfG.className = 'grid'; shelfG.id = 'shelfgrid'; shelfG.dataset.ownCompare = 'shop'; shelfBox.appendChild(shelfG);
   shelfView(k).forEach(function(it){
     if(!it){ var gone = iconTile(null); gone.className += ' gone'; shelfG.appendChild(gone); return; }   /* bought this visit: its place stays */
     var tile = shopTile(k, it, 'shelf', it.price, true);
@@ -1176,15 +1198,17 @@ function shopSheet(k, body, acts, line){
     var up = shopUpFor(it); if(up){ tile.classList.add('up'); tile.dataset.up = up.man.name; var gm = document.createElement('b'); gm.className = 'upm'; gm.textContent = '▲'; gm.setAttribute('aria-hidden', 'true'); tile.appendChild(gm); }   /* rule 282(a): better for one of his men */
     shelfG.appendChild(tile);
   });
-  var h2 = document.createElement('div'); h2.className = 'gridh'; h2.textContent = 'YOUR BAG  ' + S.stash.length + ' / ' + BAG_SLOTS; acts.appendChild(h2);
-  teachGrow(acts);   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635(b)): under YOUR BAG n / N, how it grows */
-  /* SELL THE JUNK: one tap, its count and its price on the button (rule 164 item 18) */
+  var sh2 = document.createElement('div'); sh2.className = 'sx-head'; bagS.appendChild(sh2);
+  var h2 = document.createElement('div'); h2.className = 'gridh'; h2.textContent = 'YOUR BAG  ' + S.stash.length + ' / ' + BAG_SLOTS; sh2.appendChild(h2);
+  /* SELL THE JUNK: one tap, its count and its price on the button (rule 164 item 18); STORE THREE: a small key on the bag's own line */
   var J = junkSale(), sj = act(J.items.length ? 'SELL THE JUNK, ' + J.items.length + (J.items.length === 1 ? ' PIECE' : ' PIECES') : 'NO JUNK IN YOUR BAG', J.items.length ? '+' + moneyWord(J.got) : 'what you keep says KEEP', function(){ sellJunk(k); }, !J.items.length);
-  sj.id = 'selljunk'; acts.appendChild(sj); dressJunk();
-  if(S.soldNote){ var sn = document.createElement('div'); sn.className = 'sold'; sn.textContent = S.soldNote; acts.appendChild(sn); S.soldNote = null; }
+  sj.id = 'selljunk'; sh2.appendChild(sj); dressJunk();
   /* RUN TWO [the bag sorts]: Battle Brothers' sort button, one shared function (engine/bohemia_bag_sort.js) */
-  if(window.BohemiaBagSort && S.stash.length > 1){ var sortB = act('Sort the bag', 'by kind', function(){ S.stash = BohemiaBagSort.sort(S.stash); bagSave(); post('sort', {bag:S.stash.map(function(i){ return i.id; })}); openB(k); }); sortB.id = 'sortbag'; acts.appendChild(sortB); }
-  var bagG = document.createElement('div'); bagG.className = 'grid bag'; bagG.id = 'baggrid'; bagG.dataset.ownCompare = 'shop'; acts.appendChild(bagG);
+  if(window.BohemiaBagSort && S.stash.length > 1){ var sortB = act('Sort the bag', 'by kind', function(){ S.stash = BohemiaBagSort.sort(S.stash); bagSave(); post('sort', {bag:S.stash.map(function(i){ return i.id; })}); openB(k); }); sortB.id = 'sortbag'; sh2.appendChild(sortB); }
+  teachGrow(bagS);   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635(b)): under YOUR BAG n / N, how it grows */
+  if(S.soldNote){ var sn = document.createElement('div'); sn.className = 'sold'; sn.textContent = S.soldNote; band.appendChild(sn); S.soldNote = null; }   /* STORE THREE: said in the quiet compare, never a row that pushes */
+  var bagBox = document.createElement('div'); bagBox.className = 'sx-scroll'; bagBox.id = 'bagbox'; bagBox.dataset.shopbox = 'bag'; bagS.appendChild(bagBox);
+  var bagG = document.createElement('div'); bagG.className = 'grid bag'; bagG.id = 'baggrid'; bagG.dataset.ownCompare = 'shop'; bagBox.appendChild(bagG);
   var bagShow = dearFirst(S.stash.filter(Boolean), sellBack);   /* __DEAREST_FIRST__: what he sells, by what it fetches here, highest first */
   for(var si = 0; si < BAG_SLOTS; si++){
     (function(it){
@@ -1198,12 +1222,97 @@ function shopSheet(k, body, acts, line){
       bagG.appendChild(tile);
     })(bagShow[si] || null);
   }
-  acts.appendChild(strip); shopStripFill(k, strip);
+  band.insertBefore(strip, band.firstChild); shopStripFill(k, strip);
+  box.classList.toggle('sx-nomend', !tools.querySelector('.act'));   /* nothing to mend: the row is not on the glass at all (rule 569) */
   S.cardAgain = HIRE.roster ? null : {k:k, id:null, fn:function(){ shopRefresh(k); }};   /* the roster's files still on their way: the marks and the strip fill in when they land */
 }
 /* the sheet again in place, what he lit still lit (the roster's files landing, a KEEP) */
 function shopRefresh(k){ var sh = document.getElementById('sheet'), sc = sh ? sh.scrollTop : 0, sel = S.shopSel, said = S.shopSaid;
   openB(k); if(sel && (sel.from === 'shelf' ? (S.stock[k] || []).indexOf(sel.it) >= 0 : S.stash.indexOf(sel.it) >= 0)){ S.shopSel = sel; S.shopSaid = said; shopMark(); shopStripFill(k); } if(sh) sh.scrollTop = sc; }
+/* ==== __THE_SHOP_IS_ONE_FIXED_SCREEN__, ITS LOOK AND ITS LISTS (STORE THREE 12/13, VAMILY rule 625(b)(c)(d)). THE LOOK: the sheet is as
+   tall as its frame lets it (SWEEP TWO's frame: where it sits, its top, its close are untouched) and never scrolls; inside it the keeper,
+   then #shopbox: upright the compare band (its height from the glass alone, never from a list), THEIR SHELF's box, YOUR BAG's box (each
+   half of what is left, each scrolling inside itself), the mend row; on its side (and a laptop) the shelf, the bag and the compare stand
+   in three columns, the compare its own. Every rule here names #sheet, #sbody and #shopbox, so the older dense steps of the shop (UI 9,
+   UI THIRTEEN, FIXES 3) that sized a one-column sheet cannot reach in. THE LISTS (rule 625(b), Paolo 12/12: 'I click it, and then like it
+   slides back to the top of the list'): every action that draws the shop again (a sale, a buy, a KEEP, SELL THE JUNK, a sort, a mend,
+   the roster landing) keeps each box where his thumb left it: the shelf, the bag and the mend row are read before the sheet is drawn
+   again and put back after, so the next piece slides up into the sold one's place under his finger. ==== */
+(function(){
+  var P = 'html body #sheet #sbody #shopbox', X = 'html body #sheet.on:has(>#sbody>.acts>#shopbox)';   /* every shop with the box: the smith, the gun shop, the armourer, the kennel */
+  var css = ''
+    + X + '{height:100%!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;scroll-padding:0!important}'
+    + X + '>#sbody{flex:1 1 0!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}'
+    + X + '>#sbody>.who{flex:none!important}'
+    + X + '>#sbody>.acts{flex:1 1 0!important;min-height:0!important;display:flex!important;flex-direction:column!important;grid-template-columns:none!important;margin-top:4px!important;overflow:hidden!important}'
+    + P + '{flex:1 1 0;min-height:0;display:grid;gap:4px;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--sx-cmp) minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"cmp" "shelf" "bag" "tools";--sx-cmp:clamp(250px,34vh,280px)}'
+    + P + '>.sx-cmp{grid-area:cmp;position:relative;min-height:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:3px;background:rgba(8,9,11,.35)}'
+    + P + '>.sx-shelf{grid-area:shelf}' + P + '>.sx-bag{grid-area:bag}'
+    + P + '>.sx-sec{min-height:0;min-width:0;display:flex;flex-direction:column;gap:2px}'
+    + P + ' .sx-head{flex:none;display:flex;align-items:center;gap:4px;min-width:0}'
+    + P + ' .sx-head>.gridh{flex:1 1 auto;min-width:0;margin:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+    + P + ' .sx-head>.act{flex:0 0 auto;width:auto!important;min-width:0!important;min-height:44px!important;height:44px!important;margin:0!important;padding:0 8px!important;gap:6px!important}'   /* small words, a thumb's height (THE BAG SORTS: 44) */
+    + P + ' .sx-head>.act>span,' + P + ' .sx-head>.act>em{font-size:11px!important;letter-spacing:0!important;line-height:13px!important;white-space:nowrap!important}'
+    + P + ' .sx-head>#selljunk{flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:0!important}'   /* its words over its price (UI FIVE's half-row junk key): the bag's line never cuts YOUR BAG n / N */
+    + P + ' .sx-head>#selljunk>em{border-left:0!important;padding-left:0!important;margin:0!important}'
+    + P + ' .sx-head>#sortbag>em{display:none!important}'
+    + P + ' .sx-head>#selljunk:disabled{display:none!important}'   /* no junk: nothing to press, so no key (rule 569; the button keeps its words for the checkers) */
+    + P + ' .grow{flex:none;margin:0!important;font-size:11px;line-height:13px}'
+    + P + ' .sx-scroll{flex:1 1 0;min-height:46px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#e0ad3a transparent}'
+    + P + ' .sx-scroll>.grid{margin:0!important}'
+    + P + ' #baggrid>.slot:not(.full){opacity:.32}'   /* the bag's empty room reads as room, quiet, never as 36 boxes (the coordinator's eyes 12/13, item 2) */
+    + P + '>.sx-tools{grid-area:tools;min-width:0;display:flex;flex-wrap:nowrap;align-items:stretch;gap:4px;overflow-x:auto;overflow-y:hidden;overscroll-behavior:contain;touch-action:pan-x;scrollbar-width:thin;scrollbar-color:#e0ad3a transparent}'
+    + P + '>.sx-tools>.gridh,' + P + '>.sx-tools>#mendnone{display:none!important}'
+    + P + '.sx-nomend>.sx-tools{display:none!important}'
+    + P + '>.sx-tools>.act{flex:0 0 auto!important;width:auto!important;min-width:0!important;min-height:36px!important;height:36px!important;margin:0!important;padding:0 8px!important;gap:6px!important;grid-column:auto!important}'
+    + P + '>.sx-tools>.act>span{font-size:11px!important;line-height:13px!important;white-space:nowrap!important;letter-spacing:0!important}'
+    + P + '>.sx-tools>.act .pk{width:20px!important;height:20px!important}'
+    + P + '>.sx-tools>.mendman .mbars{flex:0 0 30px;display:flex;flex-direction:column;gap:2px}'
+    /* the compare: one band, one size; its men a list that moves inside it (583(e)), its two keys always at its foot */
+    + P + '>.sx-cmp>#shopstrip{flex:1 1 0!important;min-height:0!important;margin:0!important;padding:4px 6px!important;border:0!important;box-shadow:none!important;position:static!important;display:flex!important;flex-direction:column!important;gap:3px!important;background:transparent!important}'
+    + P + ' #shopstrip>.ss-facts{flex:none!important;height:50px!important}'   /* the name beside ONE- or TWO-HANDED and its numbers under: two lines */
+    + P + ' #shopstrip>.onman.ss-man{flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;display:flex!important;flex-direction:column!important;padding:0 2px!important}'
+    + P + ' #shopstrip>.onman.ss-man>.fstrip.cmpmen{flex:1 1 0!important;min-height:91px!important;padding:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;touch-action:pan-y;align-content:start}'
+    + P + ' #shopstrip>.onman.ss-man>.lns{flex:none!important}'
+    + P + ' #shopstrip>.ss-acts{flex:none!important;height:44px!important;flex-wrap:nowrap!important}'
+    /* every key its words over its price, two lines at most, whole (UI THIRTEEN's three keys, now for a sale and KEEP too: 'Let it go
+       with the junk' was cut to its price beside SELL IT) */
+    + P + ' #shopstrip>.ss-acts>.act{flex:1 1 0!important;min-width:0!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;padding:1px 4px!important}'
+    + P + ' #shopstrip>.ss-acts>.act>span{flex:none!important;max-width:100%;white-space:normal!important;text-align:center;font-size:11px!important;letter-spacing:0!important;line-height:1.05!important;overflow:hidden;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical}'
+    + P + ' #shopstrip>.ss-acts>.act>em{border-left:0!important;padding-left:0!important;margin:0!important;white-space:nowrap!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:11px!important;line-height:1.1!important}'
+    + P + ' #shopstrip.sx-rest>.ss-acts{visibility:hidden!important}'
+    + P + ' #shopstrip.sx-rest .ss-said{white-space:normal!important;overflow:visible!important;line-height:15px}'   /* at rest the last thing said reads whole ('Sold for 24 batteries... buy it back for the same.') */   /* quiet until a piece is picked (rule 625(d)): no dead BUY IT at rest */
+    + P + '>.sx-cmp:has(>#shopstrip.sx-rest){border-color:transparent;background:transparent}'   /* at rest the band is the town behind the tape, not an empty box (the coordinator's eyes 12/13, item 2); its place never moves */
+    + P + '>.sx-cmp>.sold{position:absolute;left:8px;right:8px;bottom:6px;margin:0;font-size:12px;line-height:15px;color:#9fc38f}'
+    + P + '>.sx-cmp:has(>#shopstrip:not(.sx-rest))>.sold{display:none}'
+    /* on its side, and a laptop: three columns, the compare its own (rule 625(d)) */
+    + '@media (min-aspect-ratio:1/1){'
+    +   P + '{grid-template-columns:minmax(190px,1fr) minmax(190px,1fr) minmax(352px,1.9fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"shelf bag cmp" "tools tools cmp";column-gap:14px}'
+    +   P + '>.sx-bag{border-left:1px solid var(--line);padding-left:8px;margin-left:-8px}'   /* the two grids' words never run together */
+    +   P + ' #shopstrip>.ss-facts{height:50px!important}'   /* a wide column: the name beside ONE- or TWO-HANDED, one line */
+    +   P + ' .sx-bag>.sx-head{flex-wrap:wrap;row-gap:2px}' + P + ' .sx-bag>.sx-head>.gridh{flex:1 0 100%}'
+    + '}'
+    + '@media (min-aspect-ratio:1/1) and (min-width:1000px){' + P + '{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(380px,1.1fr)}}'   /* a laptop: the grids get the room, the compare its two men a row */
+    /* his widescreen laptop (standing screen law 17, Paolo 12/13: 'You don't know how to serve me for my phone and then my widescreen
+       laptop monitor'; the coordinator's eyes round three, L3: 'The prices are about 9 px tall'): a big glass draws the pieces bigger */
+    + '@media (min-width:1600px) and (min-height:900px){' + P + ' .grid{grid-template-columns:repeat(auto-fill,minmax(60px,1fr))!important;gap:3px!important}'
+    +   P + ' .slot{height:60px!important;min-height:60px!important}' + P + ' .slot img.pk{height:34px!important}'
+    +   P + ' .slot em,' + P + ' .grid.bag .slot em{font-size:14px!important;line-height:15px!important}' + P + ' .slot em.money::before{width:12px!important;height:12px!important}'
+    +   P + ' .sx-head>.gridh,' + P + ' .grow{font-size:13px!important}}';
+  var st = document.createElement('style'); st.id = 'store3-css'; st.textContent = css; (document.head || document.documentElement).appendChild(st);
+})();
+function shopScrolls(){ var o = {}; ['shelfbox', 'bagbox', 'shoptools'].forEach(function(id){ var e = document.getElementById(id); if(e) o[id] = [e.scrollTop, e.scrollLeft]; }); return o; }
+function shopScrollsBack(o){ if(!o) return;
+  var put = function(){ Object.keys(o).forEach(function(id){ var e = document.getElementById(id); if(!e) return; if(Math.abs(e.scrollTop - o[id][0]) > 1) e.scrollTop = o[id][0]; if(Math.abs(e.scrollLeft - o[id][1]) > 1) e.scrollLeft = o[id][1]; }); };
+  put(); requestAnimationFrame(function(){ put(); requestAnimationFrame(put); });
+  window.__SHOP_KEPT = { at: Date.now(), o: o, n: ((window.__SHOP_KEPT || {}).n | 0) + 1 }; }   /* a checker's look */
+if(typeof openB === 'function'){ (function(){ var base = openB;
+  openB = function(k, line){ var keep = null;
+    try{ if(document.getElementById('shopbox') && S.open === (k === 'kennel' ? 'dogs' : k)) keep = shopScrolls(); else if(S.open !== (k === 'kennel' ? 'dogs' : k)){ S.shopSaid = null; S.shopArm = null; } }catch(e){}   /* the same shop drawn again: keep its lists; walking into another: its compare starts quiet (the smith's 'Sold for...' never follows him into the kennel) */
+    var r = base(k, line);
+    try{ if(keep && document.getElementById('shopbox')) shopScrollsBack(keep); }catch(e){}
+    return r; }; })(); }
+/* ==== end __THE_SHOP_IS_ONE_FIXED_SCREEN__ ==== */
 /* ==== end __ONE_TAP_SELECTS__ ==== */
 /* ==== __THE_SHOP_SAYS_WHAT_IT_DOES__ (RUN TWO [the shop says what it does to your man], rule 202, Paolo 10/25: 'in the shop you
    cannot just say how many batteries it costs without saying the stat it does, how much it helps your stats... when you wear

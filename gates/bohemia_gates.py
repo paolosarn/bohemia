@@ -12009,6 +12009,19 @@ GATES = [
      "phone's card says the name and the ten words; G5 a held finger reads, takes nothing; G6 the phone's TAKE IT takes it; G7 a double tap "
      "takes another; G8 BOHEMIAN on the card, nothing threw. --data the data half alone (2 s); --plant P1 an icon missing, P2 an eleven-word "
      "line, P3 the old paper back: each red. About 4 minutes (PERK_TREE_SIZES=up for one size)", True),
+    ('THE SHOP IS ONE FIXED SCREEN', ['node', 'gates/the_shop_is_one_fixed_screen_gate.js'],
+     "STORE THREE gate, 12/13, VAMILY rule 625(a)(b)(c)(d), ask rows 1099 and 1125 (Paolo 12/13, his smith: 'it just keeps getting pushed "
+     "down more and more to the bottom. The more items I have in my shit and the more items that the store has in their shit... we can have "
+     "some scrolling elements'; 12/12: 'I click it, and then like it slides back to the top of the list... I should just be able to easily "
+     "double click everything'). MEASURED BEFORE: a shelf of 34 left the compare 5 px tall at the foot of an upright phone, its words under the "
+     "glass, with a bag of 8, 20 or 36; on its side the shelf, BUY IT and the headers drew over each other (records/BOHEMIA_STORE_THREE_THE_"
+     "SHOP_IS_ONE_FIXED_SCREEN_12_13_26.md). The demo, the first town's smith, real taps, upright, his glass 390 x 664, on its side and a cheap "
+     "laptop with a mouse: F1 the compare band and its keys on the glass with a shelf of 34 and a bag of 36, picked or not; F2 its box the same "
+     "within a pixel for a shelf of 8 / bag of 2 and a shelf of 34 / bags of 8, 20, 36 and a piece picked; F3 the sheet, its body and the frame "
+     "never scroll; F4 the shelf and the bag each in its own box that scrolls; F5 one tap picks and fills the compare; F6 the bag scrolled down "
+     "by a real finger, two sales in a row each one double tap, the box where his thumb left it, the next piece in the sold one's place; F7 one "
+     "double tap buys, the shelf where it was; F8 a piece he marked KEEP asks once; F9 the kennel the same shop; F10 nothing threw. PLANTED: the "
+     "layout's style off, F1 or F2 red. --only up|glass|side|laptop. About 6 minutes", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

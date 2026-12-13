@@ -148,7 +148,7 @@ const SMITH = () => { const sh = document.getElementById('sheet'), sb = document
   const R = e => e.getBoundingClientRect(), parts = j ? [...j.children].filter(c => R(c).width > 1) : [];
   const broken = parts.filter(c => { const words = c.textContent.trim().split(/\s+/).length, lh = parseFloat(getComputedStyle(c).lineHeight) || 14; return c.scrollWidth > c.clientWidth + 1 || (R(c).height > lh * 1.6 && words > 1 && R(c).height / lh >= words - 0.5); }).map(c => c.textContent.trim());
   return { open: BohemiaSettlement.state.open, cls: sh.className, over: Math.max(sh.scrollHeight - sh.clientHeight, sb.scrollHeight - sb.clientHeight), bag: (JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || []).length,
-    line: p ? p.textContent.trim() : '', lineCut: !!p && p.scrollHeight > p.clientHeight + 1, junkH: j ? Math.round(R(j).height) : 0, sortBeside: !!(j && so && Math.abs(R(j).top - R(so).top) < 6), broken, junk: j ? j.textContent.replace(/\s+/g, ' ').trim() : '' }; };
+    line: p ? p.textContent.trim() : '', lineCut: !!p && p.scrollHeight > p.clientHeight + 1, junkH: j ? Math.round(R(j).height) : 0, sortBeside: !!(j && so && Math.abs(R(j).top - R(so).top) < 6), broken, bagHeadCut: (() => { const h = [...document.querySelectorAll('#sheet .gridh')].find(g => /YOUR BAG/.test(g.textContent)); return !!h && h.scrollWidth > h.clientWidth + 1; })(), junk: j ? j.textContent.replace(/\s+/g, ' ').trim() : '' }; };
 async function smithWalk(b, prof, plant) {
   const srv = await serve(plant), port = srv.address().port;
   /* the town's frame as the demo lays it upright: under the top bar the frame is 781 of the 844 glass (measured on the demo 11/21) */
@@ -156,6 +156,10 @@ async function smithWalk(b, prof, plant) {
   const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: 2, hasTouch: true, isMobile: true }), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
   const T = require(path.join(ROOT, 'tools', 'bohemia_ui_company_screen_count.js')), bag = [];
   for (let i = 0; i < 30; i++) { const it = Object.assign({}, T.STASH[i % T.STASH.length]); if (i % 3 === 0) it.cond = 0.4; bag.push(it); }
+  /* RE-AIMED 12/13 (STORE THREE, rule 625(d) with 569): with nothing to sell as junk the shop draws no junk key at all (it said 'NO JUNK IN
+     YOUR BAG' to a thumb that could not press it); so the bag carries junk (every fifth piece looted, not kept) and the key measured
+     beside SORT is the live one, 'SELL THE JUNK, N PIECES' over its price */
+  bag.forEach((it, i) => { if (i % 5 === 2) { it.looted = true; delete it.keep; } });
   await p.addInitScript(bg => { try { localStorage.setItem('bohemia.bag.v1', JSON.stringify(bg)); } catch (e) {} }, bag);
   let o = {}; try {
     await p.goto('http://127.0.0.1:' + port + '/slices/BOHEMIA_SETTLEMENT_SCREEN.html', { waitUntil: 'load' });
@@ -171,10 +175,12 @@ async function smithWalk(b, prof, plant) {
 }
 function judgeSmith(o) { const bad = []; if (o.err || o.open !== 'smith') return { good: false, bad: [o.err || 'the tap opened ' + o.open], said: '' };
   if (o.bag < 30) bad.push('the bag holds ' + o.bag); if (!o.sortBeside) bad.push('SORT is not beside the junk button'); if (o.lineCut) bad.push('his line is cut: "' + o.line.slice(0, 40) + '"');
-  if (o.broken.length) bad.push('broken or cut on the junk button: ' + o.broken.join(' | ')); if (o.junkH > 48) bad.push('the junk button is ' + o.junkH + ' px tall'); if (o.over > 1) bad.push('the sheet runs ' + o.over + ' px past its box');
+  if (o.broken.length) bad.push('broken or cut on the junk button: ' + o.broken.join(' | ')); if (o.bagHeadCut) bad.push('YOUR BAG n / N cut beside the junk button');   /* STORE THREE 12/13: the keys stand on the bag's own line, so a junk key too wide cuts the count */ if (o.junkH > 48) bad.push('the junk button is ' + o.junkH + ' px tall'); if (o.over > 1) bad.push('the sheet runs ' + o.over + ' px past its box');
   return { good: !bad.length, bad, said: 'a bag of ' + o.bag + ', the sheet ' + String(o.cls).replace(/^on /, '') + ', the junk button ' + o.junkH + ' px: "' + o.junk + '"' }; }
 const PLANT6 = { '/slices/bohemia_ui_no_scroll.js': [["#selljunk:has(~#sortbag){flex-direction:column!important", "#selljunk:has(~#sortbag~#nothing){flex-direction:column!important"],
-  ["#selljunk:has(~#sortbag)>", "#selljunk:has(~#sortbag~#nothing)>"]] };   /* all three of the step's rules off: the two parts side by side as before */
+  ["#selljunk:has(~#sortbag)>", "#selljunk:has(~#sortbag~#nothing)>"]],
+  /* RE-AIMED 12/13 (STORE THREE, rule 625(d)): the junk key stands on the bag's own line now and STORE THREE's rule stacks its two parts */
+  '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [["' .sx-head>#selljunk{flex-direction:column!important", "' .sx-head>#selljunk~#nothing{flex-direction:column!important"]] };   /* all the step's rules off: the two parts side by side as before */
 const PLANT4 = { '/slices/BOHEMIA_SETTLEMENT_SCREEN.html': [["if (!sh.classList.contains(TIGHT)) { sh.classList.add(TIGHT);", "if (false) { sh.classList.add(TIGHT);"]] };
 /* RE-AIMED 12/6 (UI TWELVE, rule 558): the hall's one more step is retired; what keeps the fullest hall reachable is its list moving. PLANTED:
    the list locked (it cannot move), so the men under its edge are out of reach: L4 goes red */

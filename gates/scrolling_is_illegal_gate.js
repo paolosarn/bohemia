@@ -84,6 +84,16 @@ const HALL_REACH = `() => { const sh = document.getElementById('sheet'), L = sh 
     return !!lr && h.parentElement === L && r.left >= lr.left - 1 && r.right <= lr.right + 1; }).length;
   return { n: rows.length, on, moves: !!L && L.scrollHeight > L.clientHeight + 1 }; }`;
 const hallReach = fr => fr.evaluate('(' + HALL_REACH + ')()').catch(() => ({ n: 0, on: 0 }));
+/* RE-AIMED 12/13 by STORE THREE to VAMILY rule 625(d) (Paolo 12/13: 'it just keeps getting pushed down more and more to the bottom... we
+   can have some scrolling elements'; newest wins over rule 402 for the shops): a shop is one fixed screen, the compare in a band that
+   never moves, THEIR SHELF and YOUR BAG each in its own box that moves (data-shopbox). A piece is reached when it is wholly on the glass,
+   or it stands in its shop box whole across it (the box moves it into view); the boxes moving is said, never a fault. */
+const SHOP_REACH = `() => { const W = innerWidth, H = innerHeight, ts = [...document.querySelectorAll('#sheet .grid .slot')];
+  const on = ts.filter(t => { const r = t.getBoundingClientRect(); if (r.width < 1 || r.height < 1) return false; const bx = t.closest('#shopbox [data-shopbox]'), br = bx ? bx.getBoundingClientRect() : null;
+    if (r.left >= -1 && r.top >= -1 && r.right <= W + 1 && r.bottom <= H + 1 && (!br || (r.top >= br.top - 1 && r.bottom <= br.bottom + 1))) return true;
+    return !!br && /(auto|scroll)/.test(getComputedStyle(bx).overflowY) && r.left >= br.left - 1 && r.right <= br.right + 1 && br.top >= -1 && br.bottom <= H + 1; }).length;
+  return { n: ts.length, on }; }`;
+const shopReach = fr => fr.evaluate('(' + SHOP_REACH + ')()').catch(() => ({ n: 0, on: 0 }));
 
 async function demoLegs(prof) {
   console.log('-- ' + prof);
@@ -130,7 +140,7 @@ async function demoLegs(prof) {
       if (cr.length) bad.push(say(cr));
       if (!rows.some(r => r.url === 'BOHEMIA_SETTLEMENT_SCREEN.html')) bad.push('the town was not on the glass');
       bad.push(...NS.faults(m, { half: !WHOLE.test(k) }));
-      const list = k === 'hall' ? await hallReach(sf) : /smith|armourer|arms/.test(k) ? await onGlass(sf, '#sheet .grid .slot') : null;   /* the hall: rule 558 (HALL_REACH) */
+      const list = k === 'hall' ? await hallReach(sf) : /smith|armourer|arms/.test(k) ? await shopReach(sf) : null;   /* the hall: rule 558 (HALL_REACH); a shop: rule 625(d) (SHOP_REACH) */
       if (list && list.on !== list.n) bad.push(list.on + ' of ' + list.n + ' on the glass');
       s3.push({ k, bad, area: m && m.area, min: m && m.minText, list });
     }
@@ -224,7 +234,7 @@ async function fullHall(b, port, prof, PV, size) {
     const x2 = shop ? await p.evaluate(k => BohemiaSettlement.where(k), shop) : null; let sm = null;   /* where the shop is with the hall's sheet down */
     if (x2) { await p.mouse.click(x2.x, x2.y); await p.waitForTimeout(2200);
       if (await p.evaluate(() => BohemiaSettlement.state.open) !== shop) { await p.mouse.click(x2.x, x2.y); await p.waitForTimeout(1800); }
-      sm = { l: await onGlass(p.mainFrame(), '#sheet .grid .slot'), m: await NS.small(p.mainFrame(), '#sheet'), cr: NS.crimes(await NS.sweepAll(p)), st: await p.evaluate(() => BohemiaNoScroll.state(document.getElementById('sheet'))) }; }
+      sm = { l: await shopReach(p.mainFrame()), m: await NS.small(p.mainFrame(), '#sheet'), cr: NS.crimes(await NS.sweepAll(p)), st: await p.evaluate(() => BohemiaNoScroll.state(document.getElementById('sheet'))) }; }
     await ctx.close();
     return { hall: { on: l.on, n: l.n, faults: f.concat(cr.map(NS.line)), zoom: st && st.zoom, level: st && st.level, min: m && m.minText },
       smith: sm ? { on: sm.l.on, n: sm.l.n, faults: NS.faults(sm.m).concat(sm.cr.map(NS.line)), zoom: sm.st && sm.st.zoom, min: sm.m && sm.m.minText } : null, errs };
