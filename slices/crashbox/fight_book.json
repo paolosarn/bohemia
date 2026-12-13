@@ -1,0 +1,30 @@
+{
+ "_why": "VAMILY rule 641 (ask row 1163): THE BOOK, the fight's second loading screen; made by tools/bohemia_coordinator_the_book.py; the words are draft:true attempts for WORDS (the page draws them; the slate is the world's own sign, rule 644 (d))",
+ "keys": 12,
+ "beat_ms": 500,
+ "frame": {
+  "wide": [
+   1536,
+   864
+  ],
+  "tall": [
+   864,
+   1536
+  ]
+ },
+ "grid": {
+  "wide": [
+   3,
+   4
+  ],
+  "tall": [
+   4,
+   3
+  ]
+ },
+ "words": {
+  "draft": true,
+  "bets": "BETS IN",
+  "closed": "BOOK CLOSED"
+ }
+}
