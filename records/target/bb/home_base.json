@@ -193,7 +193,53 @@
   "names": {
     "_about": "the place's name until he types his own (draft:true, WORDS); the player does not speak Spanglish, a place's name may",
     "before": "YOUR CAMP",
-    "default": "YOUR PLACE"
+    "default": "YOUR PLACE",
+    "home": "HOME",
+    "company_none": "THE CREW",
+    "_yours": "HOME BASE TWELVE 12/13 (rule 632(a)): his place wears his company's name (engine titleOf); a name he gives it goes on top, the company under it; 'Custom' (the faction slot's id) is never shown"
+  },
+  "pains": {
+    "_about": "HOME BASE TWELVE 12/13, VAMILY rule 633(a)(b): ONE PLAN. After his first build, every empty lot offers THREE builds, the ones that fix the pains he has right now on the road (Battle Brothers' retinue: each chair fixes a pain you already know; research records/BOHEMIA_HOME_BASE_TWELVE_ONE_CLEAN_PLAN_12_12_26.md), each with its price and ONE line of what it fixes; MORE is the rest, one tap away. engine painDesk: a build already standing for the same pain halves that pain; ties go to the cheaper. urgency: the shapes TUNING owns (food_days: under the first, the first weight; under the second, the second; else the third; wounds: a man hurt or not; bats: under the first, the first weight...). Words draft:true, WORDS overwrites.",
+    "draft": true,
+    "line": "What goes here, boss? These three help most right now.",
+    "more": "MORE",
+    "more_sub": "{n} MORE",
+    "urgency": { "food_days": [3, 7], "food": [3, 2, 1], "water": [2, 1], "raids": [2.2, 3], "wounds": [3, 0.6], "bats": [100, 300], "batteries": [2.5, 1.5, 0.8], "meat": [2.5, 0.6], "bag": 4, "carry": [1.6, 0.6], "trade": 0.5, "seed": 0.4 },
+    "rows": {
+      "garden": { "pain": "food", "fix": "food that grows here" },
+      "field": { "pain": "food", "fix": "food by the row" },
+      "vat": { "pain": "food", "fix": "meat from a tank" },
+      "tank": { "pain": "water", "fix": "water, no more hauling" },
+      "pump": { "pain": "water", "fix": "water from the main" },
+      "wall": { "pain": "raids", "fix": "raiders stay out" },
+      "roof": { "pain": "wounds", "fix": "a bed for the hurt" },
+      "solar": { "pain": "batteries", "fix": "a battery every day" },
+      "coldroom": { "pain": "meat", "fix": "meat stops turning" },
+      "shed": { "pain": "carry", "fix": "leave what you can't carry" },
+      "stall": { "pain": "trade", "fix": "traders come to you" },
+      "seedstore": { "pain": "seed", "fix": "seed for next year" }
+    }
+  },
+  "yours": {
+    "_about": "HOME BASE TWELVE 12/13, VAMILY rule 632(b)(c): HIS PLACE IS ON HIS SIDE. Walking in, the torn tag is his name and HOME, never a town's card: no elder, no relation bar; one of his people (a resident if one lives there, else his best man, with a face) says one line. THE FIRST TIME he walks in, that person walks him round in these few short lines, one at a time on the beat, a tap for the next (rule 632(c): never a popup, a mouth with a portrait); after that HOW IT WORKS on the desk says them again. {title} is his place's name, {of} his company's with the 's, {next} the build that fixes the pain he has now. Words draft:true, WORDS overwrites; the people who live there may speak Spanglish, the player does not.",
+    "draft": true,
+    "held_by": "YOURS",
+    "tour": [
+      "Welcome home, boss. This ground is {of} now. Nobody else's.",
+      "Every morning what stands here puts something in the bags. I'll tell you what came in.",
+      "Tap an empty lot and pick what goes up. Tap a built one and it can go up a rank.",
+      "Put a boss down and what he ran comes here. It stands by the gate and works for us.",
+      "If it was me, I'd put up {next} first."
+    ],
+    "welcome": [
+      "Welcome back, boss.",
+      "Boss. Good, you're back.",
+      "You're home, boss. Sit a minute."
+    ],
+    "came_in": "This morning: {what}.",
+    "nothing_in": "Nothing came in this morning. Put something up.",
+    "lives_here": "{n} live here",
+    "how": "HOW IT WORKS"
   },
   "words": {
     "plant_sure": "Are you sure? This is permanent.",

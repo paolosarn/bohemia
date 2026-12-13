@@ -72811,7 +72811,8 @@ function homeState(){
   try { homeSeeBuilt(); } catch (_e) {}
   r.lastAct = homeAct(); r.lastDay = homeDay();
   var B = homeBillNow(), standing = homeStanding(), actNow = homeAct(), dayNow = homeDay();
-  return { planted: !!r.planted, at: r.planted ? [r.planted.x, r.planted.y] : null, day: r.planted ? r.planted.day : null, name: BohemiaHome.nameOf(r),
+  var TT = homeTitle() || {}, DP = r.planted ? homeDeskPicks() : null;   /* HOME BASE TWELVE (rule 632): his company's name; (633) the three an empty lot offers */
+  return { planted: !!r.planted, at: r.planted ? [r.planted.x, r.planted.y] : null, day: r.planted ? r.planted.day : null, name: TT.title || BohemiaHome.nameOf(r), title: TT.title || null, under: TT.under || null, company: TT.company || null, of: TT.of || null, own: r.name || null, toured: !!r.toured, yours: (HOME.data && HOME.data.yours) || null,
            offer: homeOffer(), here: here, better: better, bill: B, prizes: homePrizes(),
            residents: r.residents.map(function(p){ var bs = null; try { bs = window.BohemiaBosses && BohemiaBosses.homeSays ? BohemiaBosses.homeSays(p.name) : null; } catch (_e) {} return { name: p.name, called: (!HOME.lookOff && r.look && r.look.called && r.look.called[p.name]) || null, look: p.look, why: p.why, day: p.day, says: bs || BohemiaHome.tell(r, p.name, actNow, dayNow) }; }),   /* BOSSES SEVEN: a boss's person says what she does here */   /* called: what he renamed them (HOME BASE 5) */
            act: actNow, story: (r.story || []).slice(-8), builds: HOME.data.builds || null, supplies: homeSupplies(), workers: homeWorkers(), morning: r.lastMorning || null,
@@ -72820,7 +72821,7 @@ function homeState(){
            opens: D.opens || null, places: BohemiaHome.placesOf(r, homeDay()), placeRows: D.places || null, deeds: (r.deeds || []).slice(-40), trained: homeTrainedAll(),
            look: HOME.lookOff ? null : JSON.parse(JSON.stringify(BohemiaHome.lookOf(r))), lookRows: D.look || null,
            locks: homeLocks(), lockWords: (D.unlocks && D.unlocks.progress) || null,
-           firstDesk: r.planted ? BohemiaHome.firstDesk(homeLocks(), homeFlowFacts().booked) : null, firstWords: (D.flow && D.flow.first_desk) || null,
+           firstDesk: DP ? DP.ids : null, firstWords: DP ? DP.words : null, painPicks: DP ? DP.picks : null,
            cool: homeCoolState(), call: homeCallState(),
            ranks: homeRanks(), store: homeStore(), hoard: BohemiaHome.hoardHeld ? BohemiaHome.hoardHeld(r).slice() : [], rankWords: (D.ranks && D.ranks.words) || null,
            bosses: (function(){ try { return window.BohemiaBosses && BohemiaBosses.home ? BohemiaBosses.home() : null; } catch (_e) { return null; } })() };   /* BOSSES SEVEN (rule 568(b)): what the beaten bosses do here, for the desk */   /* HOME BASE 10 (rule 611, 568, 584(c)) */   /* HOME BASE 9 (rule 535(b)): the cool place and what it holds; (rule 527) the man at his gate */   /* plan G (HOME BASE 7): until his first build is booked the desk shows three and MORE */   /* rule 497: what he has earned and how the rest is earned */   /* __HIS_PLACE_HIS_WAY__: what he changed, and the paints and words */   /* WHAT YOU BUILD OPENS A DOOR (rule 445(b)): which build opens which of his place's doors */
@@ -72936,7 +72937,42 @@ function homeBillNight(){
   return r.lastBill;
 }
 /* the name on the map: CUSTOM is canon's word for his outfit, never his place's name */
-function homeLabel(){ var r = homeRec(); return r && HOME.data ? BohemiaHome.nameOf(r) : null; }
+function homeLabel(){ var t = homeTitle(); return t ? t.title : null; }
+/* __YOUR_PLACE_IS_YOURS__ (HOME BASE TWELVE 12/13, VAMILY rule 632, Paolo 12/12: 'It pretends like it's not mine. It says custom settlement...
+   it's part of whatever I name my faction to be'). MEASURED (records/BOHEMIA_HOME_BASE_TWELVE_ONE_CLEAN_PLAN_12_12_26.md): his company's name
+   was on 0 of 7 screens of his place; the faction slot's id 'Custom' reached him on the arrival tag and the hover card. NOW one name: his
+   COMPANY's (what he typed at the door, BOH_START.picks().name, or renamed on the phone, bohemia.company.name.v1), kept on his place's record
+   so a CONTINUE keeps it; BohemiaHome.titleOf decides the title and the line under it. The map plate, the phone's band, the hover card, the
+   settlement screen's title, tag, gate sign and camera line, and the feed all read homeTitle(). */
+function homeCompany(){
+  var n = null; try { n = localStorage.getItem('bohemia.company.name.v1'); } catch (_e) {}
+  [window.top, window.parent].forEach(function(w){ if (n) return; try { var p = w && w.BOH_START && w.BOH_START.picks(); if (p && p.name) n = p.name; } catch (_e) {} });
+  var r = homeRec(); if (!n && r && r.company) n = r.company;
+  if (n && r && r.company !== String(n).toUpperCase()) { r.company = String(n).toUpperCase(); try { homeSave(); } catch (_e) {} }
+  return n ? String(n).toUpperCase() : null;
+}
+function homeTitle(){ var r = homeRec(); return r && HOME.data && BohemiaHome.titleOf ? BohemiaHome.titleOf(r, homeCompany()) : null; }
+function homeToured(set){ var r = homeRec(); if (!r) return false; if (set && !r.toured) { r.toured = homeDay() || 1; try { homeSave(); } catch (_e) {} } return !!r.toured; }   /* rule 632(c): the walk round is said once a game */
+/* __ONE_CLEAN_PLAN__ (HOME BASE TWELVE 12/13, VAMILY rule 633(a)(b)): which three an empty lot offers. Before his first build the first
+   desk (food, water, a wall: HOME BASE 7's plan G); after it, the three that fix the pains he has NOW (engine painDesk), read off what
+   the map knows: the food in the wagon a man a day, a man hurt, the batteries, meat and things in the bag, what stands and goes up. */
+function homePainFacts(){
+  var f = { standing: homeStandingIds(), booked: [] };
+  try { var bk = LOT_BOOK[homeMine()]; if (bk) for (var k in bk.lots) if (!bk.lots[k].done && bk.lots[k].id) f.booked.push(bk.lots[k].id); } catch (_e) {}
+  try { var w = wagonGet() || {}, men = Math.max(1, (typeof crewCount === 'function' ? crewCount() : 0) | 0); f.foodDays = Math.floor((w.food | 0) / men); } catch (_e) {}
+  try { f.bats = BohemiaPurse.balance(purseGet(), 'electricity'); } catch (_e) {}
+  try { var bag = window.BohemiaCarcass && BohemiaCarcass.bag ? BohemiaCarcass.bag() : []; f.bag = bag.length; f.meat = bag.filter(function(it){ return it && it.kind === 'meat'; }).length; } catch (_e) {}
+  try { var co = JSON.parse(localStorage.getItem('bohemia.company.v1') || '[]') || []; f.wounded = co.filter(function(m){ return m && !m.dead && (m.injury || m.injuries && m.injuries.length || m.hurt || (m.hp != null && m.hpMax && m.hp < m.hpMax)); }).length; } catch (_e) {}
+  return f;
+}
+function homeDeskPicks(){
+  var r = homeRec(), D = HOME.data, L = homeLocks(), booked = homeFlowFacts().booked;
+  if (!r || !D) return { ids: null, words: null, picks: null };
+  if (!(booked | 0) || !BohemiaHome.painDesk || !D.pains) return { ids: BohemiaHome.firstDesk(L, booked), words: (D.flow && D.flow.first_desk) || null, picks: null };
+  var P = BohemiaHome.painDesk(L, homePainFacts()) || [];
+  return { ids: P.length ? P.map(function(x){ return x.id; }) : null, words: { line: D.pains.line, more: D.pains.more, more_sub: D.pains.more_sub, pains: true }, picks: P };
+}
+function homeHandle(){ var t = homeTitle(); return '@' + String(t ? t.company : 'yourplace').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 (function(){
   var mpd = mapPlatesDraw, meas = null;
   mapPlatesDraw = function(){
@@ -73071,7 +73107,7 @@ function homeMorning(){
   if (bats > 0) { try { BohemiaPurse.credit(purseGet(), 'electricity', bats, 'your place: worked panels', 'home-morning:' + day, day); } catch (_e) {} }
   r.lastMorning = { day: day, gave: gave }; homeSave(); window.__HOME_MORNING = r.lastMorning;
   var words = Object.keys(gave).map(function(q){ return gave[q] + ' ' + (q === 'batteries' ? 'batteries' : q); });
-  if (words.length) { try { if (window.BOHEMIA_FEED) window.BOHEMIA_FEED.push({ who: '@' + String(BohemiaHome.nameOf(r)).toLowerCase().replace(/[^a-z]/g, ''), txt: 'This morning we put by ' + words.join(', ') + '.', kind: 'mine', draft: true }); } catch (_e) {} }
+  if (words.length) { try { if (window.BOHEMIA_FEED) window.BOHEMIA_FEED.push({ who: homeHandle(), txt: 'This morning we put by ' + words.join(', ') + '.', kind: 'mine', draft: true }); } catch (_e) {} }
   try { if (typeof window.__barPaintRead === 'function') window.__barPaintRead(); } catch (_e) {}
   return r.lastMorning;
 }
@@ -73101,8 +73137,8 @@ function homeGive(t){
   if (res.ok && !res.again && t.kind === 'deed') { homeSave(); window.__HOME_GIVEN = (window.__HOME_GIVEN || []).concat([{ id: t.id, waiting: !!res.waiting, deed: true }]); return res; }   /* a deed: pinned on the cork board, no post */
   if (res.ok && !res.again) {
     if (res.placed && res.thing.kind === 'build') homeStandBuild(res.thing);
-    var nm = BohemiaHome.nameOf(r), who = t.from ? ' from ' + t.from : '';
-    try { if (window.BOHEMIA_FEED) window.BOHEMIA_FEED.push({ who: '@thecrew', kind: 'mine', draft: true,
+    var nm = homeLabel() || BohemiaHome.nameOf(r), who = t.from ? ' from ' + t.from : '';
+    try { if (window.BOHEMIA_FEED) window.BOHEMIA_FEED.push({ who: homeHandle(), kind: 'mine', draft: true,
       txt: res.waiting ? (res.thing.name + who + ' is ours. It waits until we have a place to put it.') : (res.thing.name + who + ' stands at ' + nm + ' now.') }); } catch (_e) {}
     homeSave(); window.__HOME_GIVEN = (window.__HOME_GIVEN || []).concat([{ id: t.id, waiting: !!res.waiting, lot: res.thing.lot }]);
   }
@@ -73360,7 +73396,7 @@ function homeGoIn(){ var r = homeRec(); if (!r || !r.planted) return false; try 
    cue to the screen that draws the plots (it owns them); nothing is drawn here */
 function homeCue(what, still){ var o = { what: String(what || ''), t: Math.round(performance.now()), sent: false }; HOME.cues = (HOME.cues || []).concat([o]).slice(-6);   /* read hook: BohemiaHomeMap.cues() */
   try { if (!homeFlowFacts().inside) { o.why = 'not inside'; return false; } LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_HOME_CUE', what: o.what, still: !!still }, '*'); o.sent = true; return true; } catch (_e) { o.why = String(_e && _e.message || _e).slice(0, 80); return false; } }
-window.BohemiaHomeMap = { coolPut: homeCoolPut, coolTake: homeCoolTake, cool: homeCoolState, callAnswer: homeCallAnswer, call: homeCallState, townJobs: homeTownJobs, earnWhere: homeEarnWhere, placeBuild: homePlaceBuild, press: homePress, watch: homeWatch, train: homeTrain, trainedAll: homeTrainedAll, give: homeGive, bossGifts: homeBossGifts, state: homeState, plant: homePlant, rawSeat: homeRawSeat, plantAt: homePlantAt, payGoods: homePayGoods, morning: homeMorning, workers: homeWorkers, choose: homeChoose, rename: homeRename, go: homeGo, probe: homeProbe, offer: homeOffer, billNight: homeBillNight, rec: homeRec, label: homeLabel, grind: homeGrind, grinder: homeGrinderNow, grinderState: function(){ return grindReady() ? grindSt() : null; }, grinderShows: grindShows, grinderFight: grindFightHome,
+window.BohemiaHomeMap = { title: homeTitle, company: homeCompany, toured: homeToured, coolPut: homeCoolPut, coolTake: homeCoolTake, cool: homeCoolState, callAnswer: homeCallAnswer, call: homeCallState, townJobs: homeTownJobs, earnWhere: homeEarnWhere, placeBuild: homePlaceBuild, press: homePress, watch: homeWatch, train: homeTrain, trainedAll: homeTrainedAll, give: homeGive, bossGifts: homeBossGifts, state: homeState, plant: homePlant, rawSeat: homeRawSeat, plantAt: homePlantAt, payGoods: homePayGoods, morning: homeMorning, workers: homeWorkers, choose: homeChoose, rename: homeRename, go: homeGo, probe: homeProbe, offer: homeOffer, billNight: homeBillNight, rec: homeRec, label: homeLabel, grind: homeGrind, grinder: homeGrinderNow, grinderState: function(){ return grindReady() ? grindSt() : null; }, grinderShows: grindShows, grinderFight: grindFightHome,
   rank: function(id){ var R = homeRanks(); return id ? R[id] || null : R; }, rankUp: homeRankUp, rankSeen: homeRankSeen, store: homeStore, storeDrop: homeStoreDrop, storeTake: homeStoreTake, hoard: homeHoard, hoardTake: homeHoardTake, visit: homeVisit, rankEff: homeRankEff,   /* HOME BASE 10 (rule 611, 568, 584(c)) */
   setLook: homeSetLook, lookOff: function(v){ HOME.lookOff = !!v; return HOME.lookOff; }, flowFacts: homeFlowFacts, goIn: homeGoIn, cue: homeCue, cues: function(){ return (HOME.cues || []).slice(); }, spots: homeSpots, screenOf: homeScreenOf, locks: homeLocks, lockFacts: homeLockFacts };   /* __THE_GRINDER__ (HOME BASE 3): grind, grinder (what the pile makes now), grinderState for gates; __HIS_PLACE_HIS_WAY__ (HOME BASE 5): setLook, and lookOff for the gate's planted legs only */
 /* ==== /__HOME_BASE__ ==== */

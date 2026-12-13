@@ -113,6 +113,7 @@
   /* ---------------- ONE FACE AT A TIME: a card that asks, the map's voice, the hint plate, a setting card ---------------- */
   function someoneElse() {
     try { if (window.BohemiaRoadEvents && BohemiaRoadEvents.up && BohemiaRoadEvents.up()) return 'card'; } catch (e) {}
+    try { var sf = document.getElementById('settleFrame'), sd = sf && sf.contentDocument; if (sd && sd.getElementById('arrive')) return 'arrive'; } catch (e) {}   /* HOME BASE TWELVE: his man at the gate card talks first */
     try { var v = document.getElementById('bmvoice'); if (v && v.classList.contains('on') && v.offsetWidth > 0) return 'voice'; } catch (e) {}
     try { var T = window.top.document, h = T.getElementById('cbxsay'); if (h && h.style.display !== 'none' && h.offsetWidth > 0) return 'hint';
       var sw = T.getElementById('setwrap'); if (sw && sw.classList.contains('on')) return 'settings';

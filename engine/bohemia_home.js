@@ -106,6 +106,19 @@
     if (!planted(rec)) return D.names.before;
     return (rec.name && String(rec.name).trim()) ? String(rec.name).trim().toUpperCase().slice(0, 22) : D.names['default'];
   }
+  /* __YOUR_PLACE_IS_YOURS__ (HOME BASE TWELVE 12/13, VAMILY rule 632(a), Paolo 12/12: 'It says custom settlement. Bro, it's my settlement.
+     Like, it's part of whatever I name my faction to be'). ONE OWNER: his place wears his COMPANY's name (what he typed at the door or
+     renamed on the phone, the map hands it in); a name he gave the place goes on top with the company under it. The faction slot's
+     id ('Custom', canon's player slot) is a key, never a word he reads. Every screen of his place reads this one call. */
+  function possessive(n) { n = String(n || '').trim(); return n ? (/S$/i.test(n) ? n + "'" : n + "'S") : n; }
+  function companyOf(c) { var s = String(c == null ? '' : c).replace(/[<>&"]/g, '').replace(/\s+/g, ' ').trim().toUpperCase().slice(0, 22);
+    return s && s !== 'CUSTOM' ? s : ((D && D.names && D.names.company_none) || 'THE CREW'); }
+  function titleOf(rec, company) {
+    if (!D) return null;
+    var co = companyOf(company), own = rec && rec.name && String(rec.name).trim() ? String(rec.name).trim().toUpperCase().slice(0, 22) : null, N = D.names || {};
+    if (!planted(rec)) return { title: co, under: N.before || 'YOUR CAMP', company: co, named: false, of: possessive(co) };
+    return own && own !== co ? { title: own, under: co, company: co, named: true, of: possessive(co) } : { title: co, under: N.home || 'HOME', company: co, named: false, of: possessive(co) };
+  }
   function rename(rec, nm) {
     if (!rec || !planted(rec)) return false;
     var s = String(nm == null ? '' : nm).replace(/[<>&"]/g, '').trim().slice(0, 22);
@@ -405,6 +418,30 @@
      firstDesk(L, booked): until his first build is booked (booked: the map's own count, homeFlowFacts), the desk shows THREE, the ones
      flow.first_desk names (food, water, a wall: what a crew puts up first on bare ground) that are open (locks L), filled from the
      cheapest open builds if a modder's table shuts one; then MORE. null once anything is booked: the whole desk from then on. Pure. */
+  /* __ONE_CLEAN_PLAN__ (HOME BASE TWELVE 12/13, VAMILY rule 633(a)(b), Paolo 12/12: 'It's like disconfigured. It's like some Frankenstein
+     ugly shit'). After his first build an empty lot offers THREE: the builds that fix the pains he has now (Battle Brothers' retinue: each
+     chair fixes a pain of the road), never sixteen tiles. f: { standing: [ids], booked: [ids], foodDays, wounded, bats, meat, bag, raids }.
+     Every weight is home_base.json pains.urgency (TUNING's shapes); a build already standing for a pain halves that pain; ties to the
+     cheaper; only builds open to him (isOpen) and not standing or going up. Returns [{ id, pain, fix, score }] (pure). */
+  function painDesk(L, f) {
+    if (!D || !D.builds || !D.pains || !D.pains.rows) return null; f = f || {};
+    var P = D.pains, R = P.rows, U = P.urgency || {}, have = {}, hurt = {}, pick = function (a, i, d) { return a && a[i] != null ? +a[i] : d; };
+    (f.standing || []).concat(f.booked || []).forEach(function (id) { have[id] = 1; if (R[id]) hurt[R[id].pain] = (hurt[R[id].pain] | 0) + 1; });
+    var fd = f.foodDays, bt = f.bats, urg = {
+      food: fd == null ? pick(U.food, 2, 1) : fd < pick(U.food_days, 0, 3) ? pick(U.food, 0, 3) : fd < pick(U.food_days, 1, 7) ? pick(U.food, 1, 2) : pick(U.food, 2, 1),
+      water: hurt.water ? pick(U.water, 1, 1) : pick(U.water, 0, 2),
+      raids: f.raids ? pick(U.raids, 1, 3) : pick(U.raids, 0, 2.2),
+      wounds: (f.wounded | 0) > 0 ? pick(U.wounds, 0, 3) : pick(U.wounds, 1, 0.6),
+      batteries: bt == null ? pick(U.batteries, 1, 1.5) : bt < pick(U.bats, 0, 100) ? pick(U.batteries, 0, 2.5) : bt < pick(U.bats, 1, 300) ? pick(U.batteries, 1, 1.5) : pick(U.batteries, 2, 0.8),
+      meat: (f.meat | 0) > 0 ? pick(U.meat, 0, 2.5) : pick(U.meat, 1, 0.6),
+      carry: (f.bag | 0) >= (+U.bag || 4) ? pick(U.carry, 0, 1.6) : pick(U.carry, 1, 0.6),
+      trade: +U.trade || 0.5, seed: +U.seed || 0.4 };
+    var cost = function (id) { var c = (D.builds[id] || {}).cost || {}, n = 0; for (var k in c) n += c[k] | 0; return n; };
+    var out = Object.keys(R).filter(function (id) { var b = D.builds[id]; return id.charAt(0) !== '_' && b && typeof b === 'object' && !Array.isArray(b) && 'cost' in b && !have[id] && isOpen(L, id); })
+      .map(function (id) { var p = R[id].pain; return { id: id, pain: p, fix: R[id].fix, score: Math.round(100 * (urg[p] != null ? urg[p] : 0.5) / (1 + (hurt[p] | 0))) / 100 }; })
+      .sort(function (a, b) { return (b.score - a.score) || (cost(a.id) - cost(b.id)); });
+    return out.slice(0, 3);
+  }
   function firstDesk(L, booked) {
     if (!D || !D.builds || (booked | 0) > 0) return null;
     var want = (D.flow && D.flow.first_desk && D.flow.first_desk.show) || [], out = [], cost = function (id) { var c = D.builds[id].cost || {}, n = 0; for (var k in c) n += c[k] | 0; return n; };
@@ -575,7 +612,7 @@
     return r;
   }
 
-  var API = { setData: setData, data: data, grade: grade, best: best, make: make, planted: planted, plant: plant, nameOf: nameOf, rename: rename,
+  var API = { setData: setData, data: data, grade: grade, best: best, make: make, planted: planted, plant: plant, nameOf: nameOf, titleOf: titleOf, companyOf: companyOf, painDesk: painDesk, possessive: possessive, rename: rename,
               addResident: addResident, prizesFrom: prizesFrom, note: note, tell: tell, whoFor: whoFor, give: give, placeWaiting: placeWaiting, buildPlace: buildPlace, placesOf: placesOf, trainCost: trainCost, train: train, trained: trained, bill: bill, plan: plan, roadCheck: roadCheck, lotsOpen: lotsOpen, save: save, load: load,
               lookOf: lookOf, setLook: setLook, signText: signText, step: step, bestMan: bestMan, spots: spots, gives: gives, locks: locks, isOpen: isOpen,
               /* STAFF 3 (rule 499): one way judged, and how far along it is, for the camp book's earned followers */ wayMet: lockMet, wayHave: wayHave,

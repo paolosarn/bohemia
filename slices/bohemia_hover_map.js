@@ -71,7 +71,24 @@
     try { var cl = townClockLine(name); if (cl) return { t: cl, tone: 'dim' }; } catch (e) {}
     return null;
   }
+  /* HOME BASE TWELVE 12/13 (VAMILY rule 632(a)(b)): HIS OWN PLACE is never a town of somebody's: the faction slot's id ('Custom') never
+     reaches the card, it says his company's name, HELD BY his company and TO YOU: YOURS, and who lives there (draft:true) */
+  function homeCard(t, key, box) {
+    var HM = root.BohemiaHomeMap, T = HM && HM.title ? HM.title() : null, st = HM && HM.state ? HM.state() : null, rows = [], lines = [];
+    var Y = (st && st.yours) || {};
+    var co = (T && T.company) || 'THE CREW';
+    rows.push(['HELD BY', co, 'gold', true]); rows.push(['TO YOU', Y.held_by || 'YOURS', 'gold', true]);
+    var n = st && st.residents ? st.residents.length : 0; if (n) rows.push(['LIVING HERE', String(n), '', true]);
+    try { var bk = root.lotBookFor(root.BohemiaBetween.mine()), b = 0; for (var k in bk.lots) if (bk.lots[k].done) b++; if (b) rows.push(['STANDING', b + (b === 1 ? ' BUILDING' : ' BUILDINGS'), '', true]); } catch (e) {}
+    if (T && T.named) lines.push({ t: up(T.of) + ' PLACE', tone: 'dim' });
+    return { key: key, kind: 'town', title: (T && T.title) || co, tag: (T && T.under && !T.named) ? T.under : 'HOME', rows: rows, lines: lines, box: box, gold: true };
+  }
+  function homeIs(name) {
+    try { var m = root.BohemiaBetween && BohemiaBetween.mine(); if (m && String(name).toUpperCase().replace(/[\s_]/g, '') === String(m).toUpperCase().replace(/[\s_]/g, '')) return true; } catch (e) {}
+    try { return typeof root.lotIsMine === 'function' && !!root.lotIsMine(name); } catch (e) { return false; }
+  }
   function townCard(t, key, box) {
+    if (homeIs(t && t.name)) return homeCard(t, key, box);
     var name = String(t.name || ''), tier = t.tier || null; if (!tier) { try { tier = mapTierOf(name); } catch (e) { tier = null; } }
     var seen = visited(name), rows = [], lines = [], tr = trouble(name);
     var holder = t.faction || t.owner || t.by || (t.real ? null : name);

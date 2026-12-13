@@ -53,7 +53,8 @@ async function run(prof) {
   await F.evaluate(() => { const bs = ctBases(), n = BohemiaBetween.mine(), t = { name: n, x: bs[n].x, y: bs[n].y, tier: mapTierOf(n) }; city.x = t.x; city.y = t.y; loopOpenTown(t); });
   let fr = null; for (let i = 0; i < 80 && !fr; i++) { await P.waitForTimeout(400); for (const x of P.frames()) if (/SETTLEMENT/.test(x.url()) && await x.evaluate(() => { try { return BohemiaSettlement.ready(); } catch (e) { return false; } }).catch(() => false)) { fr = x; break; } }
   if (!fr) { console.log(prof + ': his place did not open'); await d.browser.close(); return; }
-  await P.waitForTimeout(700); await shot('walk_in');
+  for (let i = 0; i < 40; i++) { const up = await fr.evaluate(() => !!document.getElementById('arrive')).catch(() => false), tape = await P.evaluate(() => !!document.querySelector('.bp-p, .bp-w')).catch(() => false); if (up && !tape) break; await P.waitForTimeout(150); }
+  await P.waitForTimeout(300); await shot('walk_in');
   for (let i = 0; i < 40; i++) { if (await fr.evaluate(() => { const a = document.getElementById('arrive'); return !(a && a.classList.contains('on')); }).catch(() => false)) break; await P.waitForTimeout(250); }
   await P.waitForTimeout(3500); await shot('inside');
   for (let i = 0; i < 12; i++) { await P.waitForTimeout(1500); } await shot('inside_later');
@@ -64,7 +65,7 @@ async function run(prof) {
   const keys = await fr.evaluate(() => { try { return (BohemiaSettlement.keys ? BohemiaSettlement.keys() : []).slice(0, 12); } catch (e) { return []; } });
   const H = await F.evaluate(() => { const H = BohemiaHomeMap.state(); return (H.places || []).map(p => ({ id: p.id, lot: p.lot })); });
   for (const p of H.slice(0, 2)) { if (p.lot == null) continue; if (await tapKey('h' + p.lot)) { await shot('sheet_' + p.id); await close(); } }
-  const bk = await F.evaluate(() => { const bk = lotBookFor(BohemiaBetween.mine()), o = []; for (const k in bk.lots) o.push({ k: +k, id: bk.lots[k].id }); return o; });
+  const bk = await F.evaluate(() => { const bk = lotBookFor(BohemiaBetween.mine()), o = []; for (const k in bk.lots) o.push({ k: parseInt(k, 10), id: bk.lots[k].id }); return o; });
   for (const p of bk.slice(0, 2)) { if (await tapKey('h' + p.k)) { await shot('sheet_' + p.id); await close(); } }
   const how = await fr.evaluate(() => { const e = document.querySelector('[data-k=how], .how, #how'); if (!e) return null; const r = e.getBoundingClientRect(); return r.width > 2 ? [r.left + r.width / 2, r.top + r.height / 2] : null; });
   if (how) { await P.touchscreen.tap(fb.x + how[0], fb.y + how[1]); await P.waitForTimeout(1500); await shot('how_it_works'); await close(); }

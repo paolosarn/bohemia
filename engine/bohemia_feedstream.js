@@ -503,8 +503,11 @@
     function names(d) {
       var says = F.says || {};
       if (d.faction_id == null && d.faction != null && says[d.faction]) d.faction_id = d.faction;
-      if (d.faction_id != null) d.faction = says[d.faction_id] || d.faction_name || String(d.faction_id);
-      if (d.enemy_faction != null && says[d.enemy_faction]) d.enemy = says[d.enemy_faction];
+      /* HOME BASE TWELVE 12/13 (VAMILY rule 632(a)): his own outfit (the faction slot 'Custom') is said by his company's name, never the slot */
+      var mineId = function (id) { return String(id) === 'Custom' && ctx.company && ctx.company !== 'the company'; };
+      if (d.faction_id != null) d.faction = mineId(d.faction_id) ? 'the ' + String(ctx.company).replace(/^the\s+/i, '') : (says[d.faction_id] || d.faction_name || String(d.faction_id));
+      if (d.enemy_faction != null && mineId(d.enemy_faction)) d.enemy = 'the ' + String(ctx.company).replace(/^the\s+/i, '');
+      else if (d.enemy_faction != null && says[d.enemy_faction]) d.enemy = says[d.enemy_faction];
       if (d.district != null && d.place == null && F.places[d.district]) d.place = F.places[d.district];
       return d;
     }

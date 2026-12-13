@@ -56,6 +56,9 @@
    gate reads these AND watches the glass itself. */
 (function () {
   'use strict';
+  /* HOME BASE TWELVE 12/13 (VAMILY rule 632(a)): the tape's label names his own place by his company's name, never the faction slot's id 'Custom' */
+  function placeLabel(cw, t) { var n = t && t.name; try { var B = cw && cw.BohemiaBetween, M = cw && cw.BohemiaHomeMap, k = function (v) { return String(v || '').toUpperCase().replace(/[\s_]/g, ''); };
+    if (n && B && M && M.title && k(B.mine()) === k(n)) { var T = M.title(); if (T && T.title) return T.title; } } catch (e) {} return n; }
   /* ONE LAYER: a frame that loads this file uses the top document's layer */
   try { if (window.top !== window && window.top.BohemiaMotion) { window.BohemiaMotion = window.top.BohemiaMotion; return; } } catch (e) {}
   if (window.BohemiaMotion) return;
@@ -730,7 +733,7 @@
         var r = orig.apply(this, arguments);
         var f = cw.LOOP && cw.LOOP.frame;
         if (!was && f && townFrameShown(cw)) { hudTownNow(cw, false); phoneOut(cw, ph); }
-        if (!was && f && townFrameShown(cw)) popOr({ id: 'town', kind: 'mode', el: f, from: sp ? sp.top : null, picture: pic, label: t && t.name, holes: holes(), ready: townReady(cw, t && t.name) });
+        if (!was && f && townFrameShown(cw)) popOr({ id: 'town', kind: 'mode', el: f, from: sp ? sp.top : null, picture: pic, label: placeLabel(cw, t), holes: holes(), ready: townReady(cw, t && t.name) });
         return r;
       };
     });
@@ -741,7 +744,7 @@
         var r, camp = !!(t && t.camp), shape = { w: cw.innerWidth || 390, h: cw.innerHeight || 844 }, phoneWas = shown(phoneEl(cw));
         /* __EVERY_SCREEN_POPS_OUT_OF_THE_PHONE__: LEAVE puts the place's picture back into the phone (the town hides itself at once) */
         if (popOn()) { W.BohemiaPop.close({ id: camp ? 'camp' : 'town', box: topBox(f), picture: pictureOf(f), remove: function () { r = orig.apply(self, args); } }); phoneBack(cw, phoneWas); return r; }
-        shrink({ id: camp ? 'camp' : 'town', kind: 'mode', el: f, label: camp ? 'CAMP' : (t && t.name), holes: holes(),
+        shrink({ id: camp ? 'camp' : 'town', kind: 'mode', el: f, label: camp ? 'CAMP' : placeLabel(cw, t), holes: holes(),
           to: function () { if (camp) return campSpot(cw); var s = townSpot(cw, t, shape); return s && s.top; },
           remove: function () { r = orig.apply(self, args); } });
         phoneBack(cw, phoneWas);

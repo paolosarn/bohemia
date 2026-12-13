@@ -383,6 +383,7 @@ html body #sheet .hire .hstats span.up{color:#0f2a06;font-weight:bold}html body 
 #campwarn.on{opacity:1}
 #campwarn .who{max-width:340px;width:100%;background:rgba(15,16,19,.92);border:1px solid var(--line);border-left:3px solid #b8281c;border-radius:4px;padding:8px}
 #arrive .fac{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:1px;color:var(--dim)}
+#arrive .fac.yours{color:var(--gold)}
 #arrive .fac .sw{width:22px;height:22px;border:1px solid #000;box-shadow:inset 0 0 0 1px rgba(255,235,200,.15)}
 #arrive .fac img{width:40px;height:40px;image-rendering:pixelated;border:1px solid var(--line)}
 </style>
@@ -2440,7 +2441,7 @@ function buildSheet(body, acts, line){
   var fd = S.home && S.home.planted && !S.homeMore && S.home.firstDesk && S.home.firstDesk.length ? S.home.firstDesk : null, FW = (S.home && S.home.firstWords) || {}, fdHid = 0;
   if(fd){ acts.className = 'acts two hfirst'; fdHid = list.filter(function(e){ return fd.indexOf(e.id) < 0; }).length + ((S.home.placeRows && Object.keys(S.home.placeRows).filter(function(k){ return k.charAt(0) !== '_' && k !== 'words'; }).length) || 0);
     list = fd.map(function(id){ return list.filter(function(e){ return e.id === id; })[0]; }).filter(Boolean); }
-  body.appendChild(speak('build', line || (free ? (fd ? (FW.line || 'Start with food, water and a wall.') : S.home && S.home.planted ? S.home.name + '. Any of these costs one battery and a day. What do we build?' : 'Any of these costs one battery and a day. What do we build?') : homeNoRoom())));
+  body.appendChild(speak('build', line || (free ? (fd ? (FW.line || 'Start with food, water and a wall.') : S.home && S.home.planted ? 'Boss, what goes up? Any of these costs one battery and a day.' : 'Any of these costs one battery and a day. What do we build?') : homeNoRoom())));
   if(S.home && S.home.planted && fd){ try{ var bl0 = homeBossLine(S.home.bosses); if(bl0){ var bd0 = document.createElement('div'); bd0.className = 'hboss'; bd0.setAttribute('data-draft', 'true'); bd0.textContent = bl0; body.appendChild(bd0); window.__HOME_BOSS_LINE = bl0; } }catch(e){} }   /* BOSSES SEVEN (rule 568(b)): on the first desk too */
   if(S.home && S.home.planted && !fd){ var hpr = document.createElement('div'); hpr.className = 'hplanrow'; try{ var hcl = homeCanLine(); if(hcl) hpr.appendChild(hcl); }catch(e){} body.appendChild(hpr); homeDesk(body);
     try{ var hn = homeEarned(); if(hn) body.appendChild(hn); }catch(e){}   /* rule 497: how much of his place he has earned */   /* __WHAT_YOU_BUILD_OPENS_A_DOOR__: what his place can do; __HIS_PLACE_SEEN_AS_HE_WILL_SEE_IT__ (rule 458(c)): no top-down plan, his lots are picked in the feed above */
@@ -2465,6 +2466,7 @@ function buildSheet(body, acts, line){
     }, !lk && (!free || !e.affordable || !!short));
     if(hrow){ row.dataset.build = e.id; if(short) row.dataset.short = Object.keys(short).join(','); if(lk){ row.classList.add('hlock'); row.dataset.locked = '1'; }
       var hem = row.querySelector('em'); if(hem){ var hc = lk ? lk.short : '1 BATTERY' + (hrow.cost ? ' ' + homeGoodsWords(hrow.cost) : ''), hg = hrow.gives ? '+' + homeGoodsWords(hrow.gives) + '/DAY' : String(hrow.line || '').toUpperCase();
+        var pp = fd && S.home.painPicks ? S.home.painPicks.filter(function(x){ return x.id === e.id; })[0] : null; if(pp && pp.fix){ hg = String(pp.fix).toUpperCase(); row.dataset.pain = pp.pain; }   /* HOME BASE TWELVE (rule 633(b)): what it fixes on the road */
         hem.textContent = ''; hem.className = 'hcost'; [hc, hg].forEach(function(t){ var sp = document.createElement('span'); sp.textContent = t; hem.appendChild(sp); }); } }   /* row 607 (EYES 11/11): what it costs on one line, what it gives on the next, never cut on a phone upright */
     acts.appendChild(row);
   });
@@ -2472,6 +2474,7 @@ function buildSheet(body, acts, line){
   if(acts.classList.contains('three') && acts.children.length > 12) acts.classList.add('seven');   /* HOME BASE 7: two rows on its side; eight across since HOME BASE 9 12/6, so up to sixteen */
   if(fd){ var mo = act(FW.more || 'MORE', String(FW.more_sub || '{n} MORE').replace('{n}', fdHid), function(){ S.homeMore = true; openB('build'); }); mo.dataset.more = String(fdHid); mo.classList.add('hmore');
     mo.setAttribute('aria-label', 'more: ' + fdHid + ' more to build'); acts.appendChild(mo); }   /* plan G: the whole desk is one tap away */
+  if(fd && FW.pains){ var hw2 = act(homeYours().how || 'HOW IT WORKS', 'said by your people', function(){ homeHowSheet(); }); hw2.classList.add('hhow'); acts.appendChild(hw2); }   /* HOME BASE TWELVE (rule 632(c), 633(a)): one plan, and how it works one tap away */
   var sl = document.createElement('div'); sl.className = 'slots';
   var up = [], going = [];
   for(var k in b.site.lots){ var L = b.site.lots[k], nm = (LB.markerOf(L.id) || {}).name || L.id; (L.done ? up : going).push(nm); }
@@ -2489,6 +2492,14 @@ window.addEventListener('message', function(e){ var d = e.data || {}; if(d.type 
   S.home = d.home || null; S.homePlan = d.plan || null; window.__HOME_DESK = { home: S.home, at: Date.now() };
   try{ homeDoors(); }catch(e){}   /* rule 445: every thing of his a door on this screen */
   if(S.open === 'build') openB('build'); });
+/* HOW IT WORKS (HOME BASE TWELVE 12/13, rule 632(c)): the walk round again, said by the same one of his people, never a popup; BACK is the desk */
+function homeHowSheet(){
+  S.open = 'hhow'; var body = document.getElementById('sbody'); if(!body) return; body.textContent = '';
+  var L = homeTourLines(); body.appendChild(homeSpeak(L.join(' ')));
+  var acts = document.createElement('div'); acts.className = 'acts';
+  acts.appendChild(act('BACK', 'the plan', function(){ openB('build'); }));
+  body.appendChild(acts); window.__HOME_HOW = { lines: L, at: Date.now() }; show();
+}
 function homeDesk(body){
   try{ homeDoors(); }catch(e){}   /* a build that just went up is a door at once */
   var H = S.home, B = H.bill || {}, d = document.createElement('div'); d.className = 'hdesk';
@@ -2498,12 +2509,14 @@ function homeDesk(body){
       return String(r.called || r.name).replace(/[<>&]/g, '') + (L ? ' (' + String(L.id).toUpperCase() + ')' : ''); }).join(', ') + (H.residents.length > 2 ? '...' : '') : ' yet');   /* who works what */
   if(H.morning && H.morning.gave && Object.keys(H.morning.gave).length) c1.innerHTML += '<br>+' + homeGoodsWords(H.morning.gave).toLowerCase() + ' a day';
   var nm = document.createElement('button'); nm.type = 'button'; nm.textContent = 'NAME IT'; nm.setAttribute('aria-label', 'name your place');
-  nm.addEventListener('click', function(){ var w = document.createElement('div'); w.className = 'hname'; var i = document.createElement('input'); i.maxLength = 22; i.value = H.name || ''; i.setAttribute('aria-label', 'your place\'s name');
+  nm.addEventListener('click', function(){ var w = document.createElement('div'); w.className = 'hname'; var i = document.createElement('input'); i.maxLength = 22; i.value = H.own || ''; i.placeholder = H.company || ''; i.setAttribute('aria-label', 'your place\'s name');
     var ok = document.createElement('button'); ok.type = 'button'; ok.textContent = 'OK'; ok.className = 'act'; ok.style.minHeight = '44px';
     var go = function(){ post('home_rename', {name: i.value}); try{ window.parent.postMessage({type:'BOHEMIA_HOME_RENAME', name: i.value}, '*'); }catch(e){} };
     ok.addEventListener('click', go); i.addEventListener('keydown', function(ev){ if(ev.key === 'Enter') go(); });
     w.appendChild(i); w.appendChild(ok); d.parentNode.replaceChild(w, d); i.focus(); });
-  d.appendChild(c1); d.appendChild(c2); d.appendChild(nm); body.appendChild(d);
+  var hw = document.createElement('button'); hw.type = 'button'; hw.className = 'hhow'; hw.textContent = homeYours().how || 'HOW IT WORKS'; hw.setAttribute('aria-label', 'how your place works');   /* HOME BASE TWELVE (rule 632(c)) */
+  hw.addEventListener('click', function(){ homeHowSheet(); });
+  d.appendChild(c1); d.appendChild(c2); d.appendChild(nm); d.appendChild(hw); body.appendChild(d);
   try{ var bl = homeBossLine(H.bosses); if(bl){ var bd = document.createElement('div'); bd.className = 'hboss'; bd.setAttribute('data-draft', 'true'); bd.textContent = bl; body.appendChild(bd); window.__HOME_BOSS_LINE = bl; } }catch(e){}   /* BOSSES SEVEN */
 }
 /* BOSSES SEVEN 12/12 (VAMILY rule 568(b); Paolo 12/12: 'when we kill bosses, I don't want their little bullshit action trophy like cook
@@ -6221,7 +6234,7 @@ var HOLDK = { t: null };   /* WORDS rule 316: the hold on one of his men */
 })();
 function shelf(){
   document.getElementById('bat').textContent = bats()+' BATTER'+(bats()===1?'Y':'IES');
-  document.getElementById('pname').textContent = S.camp ? campTitle() : S.place.name;   /* __THE_CAMP__: the camp's clock runs in its name */
+  document.getElementById('pname').textContent = S.camp ? campTitle() : placeShown();   /* HOME BASE TWELVE (rule 632): his place wears his name */   /* __THE_CAMP__: the camp's clock runs in its name */
   document.getElementById('leave').textContent = S.camp ? 'BREAK CAMP' : 'LEAVE';
 }
 function sub(k){
@@ -7021,6 +7034,7 @@ function face(k, who, look){
   return c;
 }
 function speak(k, line){
+  if((k === 'build' || k === 'lot') && homeHere()) return homeSpeak(line);   /* HOME BASE TWELVE (rule 632(b)): at his place one of his people talks to the boss, never YOU to yourself */
   if(k === 'kennel') k = 'dogs';   /* DOGS THREE (rule 630): the kennel's shelf speaks with the kennel's keeper */
   /* WORDS [spanglish at ten percent] (rule 143a, Paolo 10/24): the keeper's line is rolled per line, his word of Spanish now and then */
   if(window.BohemiaSpanglish && typeof line === 'string' && !(KEEPERS[k] && KEEPERS[k].who === 'you')) line = BohemiaSpanglish.say('keeper:' + k + ':' + ((S.place && (S.place.id || S.place.name)) || ''), line, 'settle:' + k);
@@ -7520,6 +7534,7 @@ function openB(k, line){
   show();
 }
 function show(){
+  try{ var ha = document.getElementById('arrive'); if(ha && ha.dataset.home === '1' && ha.__off) ha.__off('sheet'); }catch(e){}   /* HOME BASE TWELVE: a sheet he opened ends the man's talk at the gate */
   /* EYES [eyes: the sheet opens halfway] (rule 150): a sheet opened for a building opens at its top (it kept the last sheet's
      scroll: the smith opened 195 px down, his face, his line and the close off the glass); the same building's sheet
      redrawn after a buy keeps where he was */
@@ -7780,6 +7795,7 @@ function relRec(){ if(!S.rel){ try{ S.rel = JSON.parse(localStorage.getItem(RELK
 function relSave(){ try{ localStorage.setItem(RELKEY, JSON.stringify(S.rel)); }catch(e){} }
 function relId(p){ return String((p && (p.id || p.name)) || S.place.id || S.place.name); }
 function relMove(place, act){
+  try{ if(homeHere() && relId(place) === relId()) return null; }catch(e){}   /* HOME BASE TWELVE (rule 632(b)): his own place keeps no opinion of him */
   if(!window.BohemiaRelations || !REL){ REL_WAIT.push([place, act]); return null; }   /* JOBS 11/17: kept, not lost */
   var r = BohemiaRelations.apply(relRec(), relId(place), act); if(r.applied){ relSave(); post('relation', {place:relId(place), act:act, before:r.before, after:r.after, band:r.band}); } return r;
 }
@@ -7833,6 +7849,73 @@ function arrivalTag(title, line){
   c.dataset.title = title; c.dataset.line = line;
   return c;
 }
+/* ---------- __YOUR_PLACE_IS_YOURS__ (HOME BASE TWELVE 12/13, VAMILY rule 632, Paolo 12/12: 'It pretends like it's not mine. It says custom
+   settlement. Bro, it's my settlement'). MEASURED (records/BOHEMIA_HOME_BASE_TWELVE_ONE_CLEAN_PLAN_12_12_26.md): his place walked through the
+   towns' door and wore a town's arrival: the faction slot's id CUSTOM on the torn tag, A CAMP, a town's ELDER ('New faces came into town'),
+   and WHAT THEY THINK OF YOU: NEUTRAL. NOW at his place: the tag is his COMPANY's name (or the name he gave it, his company under it) and
+   HOME; no elder and no relation bar (his own place is not one more faction's opinion of him); one of HIS people (a resident with a face,
+   else his best man) says the line and calls him boss; the FIRST time, that person walks him round in a few short lines on the same card,
+   one at a time on the beat, a tap for the next (never a popup: a mouth with a portrait); after that, what came in this morning; HOW IT
+   WORKS on the desk says the walk round again. The title, the camera's line and the gate sign read the same name (homeT). ---------- */
+function homeLineMs(ln){ return Math.max(ARRIVE_MS + 1000, Math.min(6000, 2000 + String(ln || '').length * 40)); }   /* about two bars, a long line longer */
+function homeSt(){ if(S.home) return S.home; try{ var M = window.parent && window.parent !== window && window.parent.BohemiaHomeMap; return M && M.state ? M.state() : null; }catch(e){ return null; } }
+function homeHere(){ if(S.camp || !S.place) return false; if(S.place.held) return true; var h = S.home; if(h && h.planted) return true;
+  /* the map's own key for his outfit: the open can come before the BOHEMIA_HOME message (measured: the first walk in wore CUSTOM) */
+  try{ var W = window.parent, n = function(v){ return String(v || '').toUpperCase().replace(/[\s_]/g, ''); };
+    if(W && W !== window && W.BohemiaBetween && n(W.BohemiaBetween.mine()) === n(S.place.name)) return true; }catch(e){}
+  return false; }
+function homeT(){ var h = homeSt(); if(h && h.title) return {title:h.title, under:h.under, company:h.company, of:h.of, named:!!(h.own)};
+  try{ var M = window.parent && window.parent !== window && window.parent.BohemiaHomeMap; if(M && M.title){ var t = M.title(); if(t) return t; } }catch(e){} return null; }
+function placeShown(){ if(homeHere()){ var t = homeT(); if(t && t.title) return t.title; } return S.place.name; }
+function homeYours(){ var h = homeSt(); return (h && h.yours) || {tour:[], welcome:['Welcome back, boss.'], held_by:'YOURS', how:'HOW IT WORKS'}; }
+function homeVoice(){
+  var h = homeSt() || {}, F = window.BohemiaCrewFaces, out = null, has = function(l){ return !!l && (!F || !F.has || F.has(l)); };
+  (h.residents || []).some(function(p){ if(p && has(p.look)){ out = {name:String(p.called || p.name).toUpperCase(), look:p.look}; return true; } return false; });
+  if(out) return out;
+  try{ var L = JSON.parse(localStorage.getItem('bohemia.company.v1') || 'null') || [], HB = window.parent && window.parent.BohemiaHome;
+    if(!L.length){ var CD = window.parent && window.parent.CREW_DEFS, ms = (CD && CD.men) || [], lk = (CD && CD.looks) || [];   /* a new game's crew before the crew screen saves it (the glass's own fallback) */
+      L = ms.map(function(m, i){ return {name:m.name, look:lk[i], level:m.level, xp:m.xp, main:i === 0 || !!m.main, dead:!!m.dead}; }); }
+    var men = L.filter(function(m){ return m && !m.dead && !m.main && has(m.look); }), m = HB && HB.bestMan ? HB.bestMan(men) : men[0];
+    if(m) return {name:String(m.name).toUpperCase(), look:m.look}; }catch(e){}
+  return {name:'YOUR MAN', look:null};
+}
+function homeSpeak(line, v){
+  v = v || homeVoice();
+  if(window.BohemiaSpanglish && typeof line === 'string') line = BohemiaSpanglish.say('home:' + v.name, line, 'settle:home');   /* the people who live there may; the player does not */
+  var w = document.createElement('div'); w.className = 'who'; w.dataset.home = '1';
+  w.appendChild(mouth(face('home', 'home:' + v.name, v.look), line));
+  var s2 = document.createElement('div'); s2.className = 'say';
+  var n = document.createElement('div'); n.className = 'nm'; n.textContent = v.name; s2.appendChild(n);
+  var p = document.createElement('p'); p.textContent = line; s2.appendChild(p); w.appendChild(s2); return w;
+}
+function homeNextName(){
+  var LB = window.BohemiaLotBuild, b = null; try{ b = buildState(); }catch(e){}
+  var up = {}; try{ for(var k in (b && b.site && b.site.lots) || {}) up[b.site.lots[k].id] = 1; }catch(e){}
+  var ids = ['garden', 'tank', 'wall', 'shed', 'roof'];
+  for(var i = 0; i < ids.length; i++) if(!up[ids[i]]){ var m = LB && LB.markerOf ? LB.markerOf(ids[i]) : null; return String(m && m.name || ids[i]).toLowerCase().replace(/^/, 'a '); }
+  return 'a roof for a family';
+}
+function homeFill(line){ var t = homeT() || {}; return String(line || '').replace(/\{of\}/g, t.of || 'ours').replace(/\{title\}/g, t.title || '').replace(/\{next\}/g, homeNextName()); }
+function homeTourLines(){ return (homeYours().tour || []).map(homeFill); }
+function homeCameIn(){ var h = homeSt() || {}, Y = homeYours(), g = h.morning && h.morning.gave;
+  var ws = []; if(g) for(var q in g) if((g[q] | 0) > 0) ws.push((g[q] | 0) + ' ' + q);
+  return ws.length ? String(Y.came_in || 'This morning: {what}.').replace('{what}', ws.join(', ')) : (Y.nothing_in || ''); }
+function homeArrive(o){
+  var t = homeT() || {title:'HOME', under:'HOME'}, Y = homeYours(), h = homeSt() || {}, v = homeVoice();
+  var nres = (h.residents || []).length, under = String(t.under || 'HOME') + (nres ? '  ·  ' + String(Y.lives_here || '{n} live here').replace('{n}', nres).toUpperCase() : '');
+  o.dataset.home = '1'; o.dataset.place = t.title;
+  o.appendChild(arrivalTag(String(t.title).toUpperCase(), under));
+  var toured = !!h.toured; try{ var M = window.parent && window.parent !== window && window.parent.BohemiaHomeMap; if(M && M.toured) toured = M.toured(false); }catch(e){}
+  var W = Y.welcome || ['Welcome back, boss.'], wl = W[(buildDay() | 0) % W.length], ci = homeCameIn();
+  var lines = toured ? [wl + (ci ? ' ' + ci : '')] : homeTourLines();
+  if(!lines.length) lines = [wl];
+  var f = document.createElement('div'); f.className = 'fac yours';
+  var sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = '#c8ab63'; f.appendChild(sw);
+  var fn = document.createElement('span'); fn.textContent = String(Y.held_by || 'YOURS') + '  ·  ' + String(t.company || '').toUpperCase(); f.appendChild(fn);
+  return { lines: lines, tour: !toured, voice: v, fac: f };
+}
+window.__HOME_ARRIVE = null;   /* read hook: what the card at his place said, line by line */
+window.__HOME_YOURS = { here: function(){ return homeHere(); }, rel: function(a){ return relMove(S.place, a || 'done'); }, voice: function(){ return homeVoice(); } };   /* read hooks (the gate) */
 function arrive(){
   S.arrivePending = false;
   var sc = document.getElementById('scene'), old = document.getElementById('arrive'); if(old) old.remove();
@@ -7842,14 +7925,19 @@ function arrive(){
   var band = bandOf(op), line = arrivalLine();
   try{ localStorage.setItem(FIRSTKEY, S.place.name); }catch(e){}
   var o = document.createElement('div'); o.id = 'arrive'; o.dataset.place = S.place.name; o.dataset.tier = tier; o.dataset.band = band;
+  var HA = homeHere() ? homeArrive(o) : null, w = null;   /* HOME BASE TWELVE (rule 632): his own place is not a town's card */
+  if(HA){ band = 'yours'; o.dataset.band = band; line = HA.lines[0]; w = homeSpeak(line, HA.voice); w.dataset.line = line; o.appendChild(w); o.appendChild(HA.fac);
+    window.__HOME_ARRIVE = { title: o.dataset.place, tour: HA.tour, lines: HA.lines.slice(), said: [line], voice: HA.voice.name }; }
+  if(!HA){
   o.appendChild(arrivalTag(String(S.place.name).toUpperCase(), tw + (traits.length ? '  ·  ' + traits.join(', ').toUpperCase() : '')));
-  var w = speak('board', line); w.dataset.line = line; o.appendChild(w);
+  w = speak('board', line); w.dataset.line = line; o.appendChild(w);
   var opd = document.createElement('div'); opd.className = 'op';
   opd.innerHTML = 'WHAT THEY THINK OF YOU: <span class="bandw"></span><div class="rail"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>';
   opd.querySelector('.bandw').textContent = band.replace(/_/g, ' ').toUpperCase();
   opd.querySelector('.rail b').style.left = op + '%';
   o.appendChild(opd);
-  if(S.faction && S.faction.name){
+  }
+  if(!HA && S.faction && S.faction.name){
     var f = document.createElement('div'); f.className = 'fac';
     if(S.faction.face){ var im = document.createElement('img'); im.alt = ''; im.src = S.faction.face; f.appendChild(im); }
     var sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = S.faction.hex || '#6d5c42'; f.appendChild(sw);
@@ -7863,13 +7951,22 @@ function arrive(){
      the moment it leaves, and the layer does the travel both ways. With no layer (this page alone) or its switch off, the old fade */
   var byDoor = false; try{ byDoor = !S.standalone && !!window.BohemiaPops && !BohemiaPops.isOff() && BohemiaPops.POPS.some(function(r){ return r.id === 'arrival card'; }); }catch(e){}
   function off(how){ if(gone) return; gone = true; clearTimeout(t); if(byDoor){ o.remove(); } else { o.classList.remove('on'); setTimeout(function(){ o.remove(); }, 200); } post('arrived', {how:how}); }
-  o.addEventListener('pointerdown', function(e){ e.preventDefault(); e.stopPropagation(); off('tap'); });
+  /* HOME BASE TWELVE (rule 632(c)): the walk round steps on the same card, a line a few beats (two bars at 120 BPM, longer for a long line),
+     a tap for the next; the last line, or a tap on it, lets the picture in; it is said once a game (BohemiaHomeMap.toured) */
+  var hi = 0, step = function(){ if(!HA || hi >= HA.lines.length - 1) return false; hi++; var ln = HA.lines[hi], nw = homeSpeak(ln, HA.voice); nw.dataset.line = ln; nw.style.pointerEvents = 'auto'; o.replaceChild(nw, w); w = nw;
+    if(window.__HOME_ARRIVE) window.__HOME_ARRIVE.said.push(ln); clearTimeout(t); t = setTimeout(adv, homeLineMs(ln)); return true; };
+  var adv = function(){ if(!step()) off(HA && HA.tour ? 'tour' : 'time'); };
+  /* at his place the card does not hold the place: the overlay lets taps through to the lots (he can start at once) and only the man's
+     bubble takes a tap (the next line); a sheet he opens ends it (show) */
+  if(HA){ o.style.pointerEvents = 'none'; w.style.pointerEvents = 'auto'; o.__off = function(how){ off(how); }; }
+  o.addEventListener('pointerdown', function(e){ if(HA && !(e.target && e.target.closest && e.target.closest('.who'))) return; e.preventDefault(); e.stopPropagation(); if(!step()) off(HA && HA.tour ? 'tour' : 'tap'); });
   try{ var Ob = FIT.open; if(Ob && FIT.phone && !S.standalone){   /* __NOTHING_TAPPABLE_UNDER_THE_PHONE__ (rule 279: words never under the phone): the card in the open area; measured 11/3, upright its WHAT THEY THINK OF YOU ran under the phone ('NEUTRAI') */
     o.style.paddingBottom = Math.max(16, Math.round(view.H - Ob.y1 + 8)) + 'px'; o.style.paddingLeft = Math.max(16, Math.round(Ob.x0 + 8)) + 'px'; o.style.paddingRight = Math.max(16, Math.round(view.W - Ob.x1 + 8)) + 'px'; } }catch(e){}
   if(byDoor){ o.style.transition = 'none'; o.classList.add('on'); o.dataset.door = 'phone'; }
   sc.appendChild(o);
   if(!byDoor) requestAnimationFrame(function(){ o.classList.add('on'); });
-  var t = setTimeout(function(){ off('time'); }, ARRIVE_MS);
+  var t = setTimeout(HA ? adv : function(){ off('time'); }, HA ? homeLineMs(line) : ARRIVE_MS);
+  if(HA && HA.tour){ try{ var M2 = window.parent && window.parent !== window && window.parent.BohemiaHomeMap; if(M2 && M2.toured) M2.toured(true); }catch(e){} }
   /* no sound of its own: SOUNDS' arrival cue already fires once per new town on the map (cf9b7d8b) */
   post('arrive', {tier:tier, traits:(S.traits||[]).map(function(t){ return t.id; }), opinion:op, band:band, faction:S.faction ? S.faction.name : null, line:line});
   try{ (function tell(n){ if(!STALLP || !window.BohemiaStallPrices){ if(n < 40) setTimeout(function(){ tell(n + 1); }, 100); return; } var g = {}; ((STALLP.trade && STALLP.trade.goods) || []).forEach(function(x){ var v = tradeSellHere(x.id); if(v != null) g[x.id] = v; }); post('prices', {day:buildDay(), goods:g}); })(0); }catch(e){}   /* __HIS_MAP__ WORLD TWO [where it sells best] (rule 266(b)): what this stall pays for each trade good today, so the map knows it */
@@ -7936,7 +8033,8 @@ function open(o){
   if(window.BohemiaHeard) BohemiaHeard.night(view.night);   /* SOUNDS 10/18: the bed follows the screen's own hour */
   /* THE ARRIVAL: once per new place, before the picture is touched. It plays when the GAME sends a place (the
      BOHEMIA_SETTLEMENT_OPEN message, arrival:false skips it); the page's own open() is the screen at rest */
-  if(o.place && o.arrival === true && S.arrivedAt !== S.place.name){ S.arrivedAt = S.place.name; S.arriveTries = 0; arriveWhenReady(); campDeed('town', S.place.name); }   /* STAFF 3 (rule 499): a town stood in */
+  if(o.place && o.arrival === true && (S.arrivedAt !== S.place.name || homeHere())){   /* HOME BASE TWELVE (rule 633(c)): every walk home is met by one of his people */
+    S.arrivedAt = S.place.name; S.arriveTries = 0; arriveWhenReady(); campDeed('town', S.place.name); }   /* STAFF 3 (rule 499): a town stood in */
 }
 /* THE CREW BUTTON (RUN TWO [equip from the stash]): the company screen over the place, the stash as its bag; closing it
    re-reads the bag the roster changed */
