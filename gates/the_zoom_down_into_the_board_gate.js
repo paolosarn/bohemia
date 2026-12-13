@@ -98,7 +98,10 @@ const SAMPLER = () => {
 
 async function fight(d, label, mutate) {
   const M = (fn, a) => d.page.evaluate(fn, a);
-  await M((m) => { window.__DIVE_MUTATE = m || null; }, mutate || null);
+  /* RULE 641 (the coordinator 12/13, a NEW RULING over 407): the fight has its own loading screen now (THE LAST POLICE DRONE, gated by
+     gates/the_fight_has_its_own_loading_screen_gate.js); the zoom stays as the way in for a page without it, and this gate keeps it honest
+     there, by switching the drone off for its own run */
+  await M((m) => { window.__DIVE_MUTATE = m || null; window.__FIGHT_DRONE_OFF = true; }, mutate || null);
   await M(SAMPLER);
   const z0 = await d.fr.evaluate(() => ({ z: CZOOM, camf: CAMF.on, city: [city.x, city.y] }));
   const at = { gx: z0.city[0] + 2, gy: z0.city[1] + 1 };

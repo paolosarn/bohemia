@@ -84,7 +84,9 @@ async function offs(cmp, ref, frames, rect, masks, after) {
 const WATCH = () => {
   /* RE-AIMED 11/6 BY MOTION (__THE_ZOOM_DOWN_INTO_THE_BOARD__, rule 407(g) step two; the clouds are deleted, rule 405(a)): the cover
      at a fight's door is now the zoom's own frame of the map (or the board), #bmdive, counted as the clouds were while it is up */
-  const thick = () => { const c = document.getElementById('bmdive'); return !!c && [...c.querySelectorAll('canvas')].some(k => k.className !== 'grid' && (parseFloat(getComputedStyle(k).opacity) || 0) >= 0.3); };
+  /* rule 641 (the coordinator 12/13): the fight's own loading screen, THE LAST POLICE DRONE (#fdrone), is the door's cover now, counted
+     the same way while it is up */
+  const thick = () => { if (document.getElementById('fdrone')) return true; const c = document.getElementById('bmdive'); return !!c && [...c.querySelectorAll('canvas')].some(k => k.className !== 'grid' && (parseFloat(getComputedStyle(k).opacity) || 0) >= 0.3); };
   const docs = () => { const out = []; const v = (w, d) => { if (d > 4) return; try { if (w.document) out.push(w.document); for (let i = 0; i < w.frames.length; i++) v(w.frames[i], d + 1); } catch (e) {} }; v(window, 0); return out; };
   const onTop = (el) => {
     if (!el || !el.isConnected) return false;
