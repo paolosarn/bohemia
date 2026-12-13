@@ -52,7 +52,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "NELLIS GATE (Remnants)",
@@ -105,7 +106,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "THE DATAFORT (Network)",
@@ -158,7 +160,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "THE YARDS (Cartel)",
@@ -211,7 +214,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "THE TRUCK STOP (Caravans)",
@@ -264,7 +268,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "THE CHAPEL (Church)",
@@ -302,7 +307,7 @@
      "drawn": true,
      "edge": [
       14,
-      583,
+      647,
       80,
       64,
       -1
@@ -323,7 +328,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "DOWNTOWN (Reds)",
@@ -361,7 +367,7 @@
      "drawn": true,
      "edge": [
       14,
-      586,
+      647,
       77,
       61,
       -1
@@ -382,7 +388,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "THE PARK (Blues)",
@@ -420,7 +427,7 @@
      "drawn": true,
      "edge": [
       14,
-      586,
+      647,
       77,
       61,
       -1
@@ -441,7 +448,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "THE BLOCK PARTY (Anarchists)",
@@ -479,7 +487,7 @@
      "drawn": true,
      "edge": [
       14,
-      586,
+      647,
       77,
       61,
       -1
@@ -500,7 +508,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "THE SHOPS (Trades)",
@@ -537,7 +546,7 @@
      "drawn": true,
      "edge": [
       299,
-      385,
+      293,
       77,
       61,
       1
@@ -558,7 +567,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "THE CLINIC (Volunteers)",
@@ -595,7 +605,7 @@
      "drawn": true,
      "edge": [
       299,
-      385,
+      416,
       77,
       61,
       1
@@ -616,7 +626,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "THE TUNNELS (Homeless)",
@@ -653,7 +664,7 @@
      "drawn": true,
      "edge": [
       299,
-      385,
+      416,
       77,
       61,
       1
@@ -674,7 +685,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "THE COLORFUL CAMP",
@@ -711,7 +723,7 @@
      "drawn": true,
      "edge": [
       299,
-      385,
+      293,
       77,
       61,
       1
@@ -732,7 +744,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "YOUR OWN CAMP (Custom)",
@@ -769,7 +782,7 @@
      "drawn": true,
      "edge": [
       299,
-      385,
+      293,
       77,
       61,
       1
@@ -790,7 +803,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "HENDERSON",
@@ -828,7 +842,7 @@
      "drawn": true,
      "edge": [
       14,
-      583,
+      647,
       80,
       64,
       -1
@@ -849,7 +863,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "BOULDER CITY",
@@ -887,7 +902,7 @@
      "drawn": true,
      "edge": [
       14,
-      583,
+      647,
       80,
       64,
       -1
@@ -908,7 +923,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "HOOVER DAM",
@@ -961,7 +977,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "LAKE MEAD MARINA",
@@ -998,7 +1015,7 @@
      "drawn": true,
      "edge": [
       299,
-      385,
+      293,
       77,
       61,
       1
@@ -1019,7 +1036,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "JEAN",
@@ -1056,7 +1074,7 @@
      "drawn": true,
      "edge": [
       299,
-      385,
+      293,
       77,
       61,
       1
@@ -1077,7 +1095,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "PRIMM",
@@ -1115,7 +1134,7 @@
      "drawn": true,
      "edge": [
       14,
-      586,
+      647,
       77,
       61,
       -1
@@ -1136,7 +1155,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "SEARCHLIGHT",
@@ -1173,7 +1193,7 @@
      "drawn": true,
      "edge": [
       299,
-      385,
+      293,
       77,
       61,
       1
@@ -1194,7 +1214,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "INDIAN SPRINGS",
@@ -1247,7 +1268,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "MT CHARLESTON LODGE",
@@ -1284,7 +1306,7 @@
      "drawn": true,
      "edge": [
       299,
-      385,
+      416,
       77,
       61,
       1
@@ -1305,7 +1327,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "PAHRUMP",
@@ -1343,7 +1366,7 @@
      "drawn": true,
      "edge": [
       14,
-      586,
+      647,
       77,
       61,
       -1
@@ -1364,7 +1387,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "MOAPA",
@@ -1401,7 +1425,7 @@
      "drawn": true,
      "edge": [
       299,
-      385,
+      293,
       77,
       61,
       1
@@ -1422,7 +1446,8 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   },
   {
    "name": "MESQUITE",
@@ -1460,7 +1485,7 @@
      "drawn": true,
      "edge": [
       14,
-      586,
+      647,
       77,
       61,
       -1
@@ -1481,15 +1506,21 @@
    },
    "words": [],
    "tag": "SCAVENGE",
-   "signOnGlass": true
+   "signOnGlass": true,
+   "stolen": []
   }
  ],
  "crowd": {
   "slot": 0,
   "sheet": {
-   "nm": null,
-   "line": null,
-   "buttons": [],
+   "nm": "KWAME RUCKER, THE DOC",
+   "line": "Nobody is hurt, thank God. Pick a part, then who gets it.",
+   "buttons": [
+    "PACEMAKER3000",
+    "EAR IMPLANT6000",
+    "POWERED ARM7500",
+    "POWERED KNEE9000"
+   ],
    "open": null
   },
   "storage": []
