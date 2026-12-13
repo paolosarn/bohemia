@@ -68,7 +68,7 @@
   /* COORDINATOR 11/3 (rule 357(a), Paolo again: 'remove all notes buttons everywhere, even the phone... from the top right to the
      phone, anything with the Notes button, remove it from the game'): NOTES is gone from the phone's row. */
   var APPS = ['crew', 'relations', 'settings'];
-  var LABEL = { play: 'PLAY', heal: 'HEAL', crew: 'CREW', relations: 'RELATIONS', notes: 'NOTES', settings: 'SETTINGS', leave: 'LEAVE', feed: 'THE FEED', home: 'YOUR PLACE', main: 'MAIN QUEST', track: 'WHAT IS NEXT', pick: 'WHO FIGHTS' };   /* draft:true */
+  var LABEL = { play: 'PLAY', heal: 'HEAL', crew: 'CREW', relations: 'RELATIONS', notes: 'NOTES', settings: 'SETTINGS', leave: 'LEAVE', feed: 'THE FEED', home: 'YOUR PLACE', main: 'MAIN QUEST', track: 'WHAT IS NEXT', pick: 'WHO FIGHTS', scav: 'SCAVENGE' };   /* draft:true */
   var KEEP = ['settings', 'crew'];   /* UI 7 (rule 368): the bar carries no crew any more, so the phone's CREW is the one door and never hides */
   /* THE HEAL RING (rule 232(b), Paolo: 'a medical icon maybe in a circle'): where the rig struck the ring's track on app_heal.png,
      as fractions of the picture (tools/bohemia_ui2_phone_apps.py measures it into phone.json app_heal.ring; read at boot) */
@@ -97,6 +97,7 @@
   /* ---- WHO DRAWS IT: the topmost page of the game (a parent that wears the HUD too), else this one ---- */
   function hostOf() {
     var w = window;
+    if (window.__BOH_PHONE_HOST_HERE) return w;   /* __THE_SCAVENGE_ON_THE_PHONE__ (SCAVENGE ONE 12/13): the scavenge game's bench, opened alone, draws its own phone */
     for (var i = 0; i < 8; i++) {
       var p = null;
       try { p = w.parent; if (!p || p === w || !p.document) break;
@@ -643,6 +644,7 @@
     /* a fight inside the game (the shell's clouds, nf-on); the fight's page opened on its own is COMBAT's bench, not the game: no
        phone there (it is what COMBAT's own gates open, and the bench keeps its own bar and pace) */
     if (fw && document.body.classList.contains('nf-on')) return 'fight';
+    if (scavWin()) return 'scavenge';   /* __THE_SCAVENGE_ON_THE_PHONE__ (SCAVENGE ONE 12/13, rule 634(e), screen law 16): the scavenge game is on the glass */
     var cw = cityWin(); if (!cw) return null;
     var s = mapRead(cw.BohemiaPhone.P);   /* once a tick (mapRead) */
     if (s.sky) return null;
@@ -915,6 +917,26 @@
       + '#bohphone .page[data-page=pick] .bm-mp .cell i.days,#bohphone .page[data-page=pick] .bm-mp .cell i.up{font-size:6px;line-height:7px;height:auto;width:auto}'
       + '#bohphone .page[data-page=pick] .bm-mp .mp-go{gap:3px;margin-top:2px}#bohphone .page[data-page=pick] .bm-mp .mp-go .act{min-height:18px;padding:1px 4px;border:0;cursor:pointer;display:flex;align-items:center;font:8px/9px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.6px;color:#1f1710;' + kit('tin', 0.5) + '}'
       + '#bohphone .page[data-page=pick] .bm-mp .mp-go .act.mp-fight{' + kit('tin_amber', 0.5) + '}#bohphone .page[data-page=pick] .bm-mp .mp-go .act:disabled{opacity:.45}'
+      /* __THE_SCAVENGE_ON_THE_PHONE__ (SCAVENGE ONE 12/13, rule 634(e), screen law 16): the scavenge game's controls, on the phone's own glass */
+      + '#bohphone .page[data-page=scav] .pb{overflow:hidden;padding:3px 4px 4px}'
+      + '#bohphone .scv{height:100%;display:flex;flex-direction:column;gap:3px}#bohphone .scv.pad{touch-action:none;cursor:pointer}'
+      + '#bohphone .scv .scb{flex:0 0 30px;width:100%;height:30px;display:block;background:rgba(0,0,0,.42);box-shadow:inset 0 0 0 1px rgba(255,236,200,.07)}'
+      + '#bohphone .scv .srw{display:flex;flex-direction:column;gap:2px}'
+      + '#bohphone .scv .sr{display:flex;align-items:center;gap:4px;width:100%;height:33px;margin:0;padding:1px 5px 1px 1px;border:0;cursor:pointer;color:#1f1710;font:9px/10px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.6px;' + kit('tin', 0.5) + '}'
+      + '#bohphone .scv .sr.on{' + kit('tin_amber', 0.5) + '}#bohphone .scv .sr:disabled{opacity:.5;cursor:default}#bohphone .scv .sr:active{transform:translateY(1px)}'
+      + '#bohphone .scv .sr img{flex:0 0 46px;width:46px;height:31px;object-fit:cover;outline:1px solid rgba(20,14,8,.85);pointer-events:none}'
+      + '#bohphone .scv .sr b{flex:1;font-weight:400;text-align:left;white-space:nowrap;overflow:hidden}#bohphone .scv .sr s{text-decoration:none;font-size:11px}'
+      + '#bohphone .scv .sbg{display:flex;flex-wrap:wrap;align-items:center;gap:3px;min-height:34px;padding:2px 3px;background:rgba(0,0,0,.42);box-shadow:inset 0 0 0 1px rgba(255,236,200,.07)}'
+      + '#bohphone .scv .sbg em{font-style:normal;font-size:6.5px;line-height:8px;letter-spacing:.5px;color:#cdbd98;margin-right:2px}'
+      + '#bohphone .scv .sbg img{height:24px;width:auto;filter:drop-shadow(0 1px 0 #000);pointer-events:none}#bohphone .scv .sbg img.nw{animation:scvIn 500ms steps(4,end) both}'
+      + '@keyframes scvIn{0%{transform:translateY(-10px) scale(1.7);opacity:0}50%{transform:translateY(-3px) scale(1.25);opacity:1}100%{transform:none;opacity:1}}'
+      + '#bohphone .scv .shd{display:flex;justify-content:space-between;align-items:baseline;font:9px/10px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:1px;color:#f6cf74;padding:1px 1px 0}#bohphone .scv .shd s{text-decoration:none;color:#e9dcbc;font-size:8px}'
+      + '#bohphone .scv .shl{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:4px;' + kit('receipt', 0.5) + '}'
+      + '#bohphone .scv .shl i{display:flex;align-items:center;justify-content:center;height:32px;' + kit('well', 0.5) + '}#bohphone .scv .shl img{max-height:25px;max-width:27px;filter:drop-shadow(0 1px 0 #000);pointer-events:none}'
+      + '#bohphone .scv .shl i.gone img{opacity:0;transition:opacity .25s steps(2,end)}'
+      + '#bohphone .scv .sno{font-size:7.5px;line-height:10px;color:#e9dcbc;padding:2px}'
+      + '#bohphone .scv .sgo{margin-top:auto;flex:0 0 28px;display:flex;align-items:center;justify-content:center;gap:5px;width:100%;border:0;cursor:pointer;color:#1f1710;font:10px/11px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:1.4px;' + kit('tin', 0.5) + '}'
+      + '#bohphone .scv .sgo.tk{' + kit('tin_amber', 0.5) + '}#bohphone .scv .sgo:disabled{opacity:.5}#bohphone .scv .sgo img{width:15px;height:16px;pointer-events:none}#bohphone .scv .sgo:active{transform:translateY(1px)}'
       + '#bohphone .co{padding:4px 4px 5px;margin-bottom:4px;' + kit('receipt', 0.5) + 'color:#1f1710;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.6))}'
       /* rule 268(a): the company's name is a box he types in: the box itself is the press (a tap puts the caret in it and the phone's
          keyboard up), the same box while he types */
@@ -1253,7 +1275,7 @@
     document.body.appendChild(ph);
     H.el = ph; H.scr = ph.querySelector('.scr');
     ph.querySelector('.page .ph').addEventListener('click', function () { pageClose(); });
-    ph.querySelector('.stat').addEventListener('click', function () { if (H.page) pageClose(); });
+    ph.querySelector('.stat').addEventListener('click', function () { if (H.page && H.page !== 'scav') pageClose(); });   /* __THE_SCAVENGE_ON_THE_PHONE__: the status line never ends the game */
     ph.querySelector('.stat .np').addEventListener('click', function (e) { e.stopPropagation(); nowLove(); });   /* __NOW_PLAYING__ (rule 532(b)) */
     ph.querySelector('.stat .tl').addEventListener('click', function (e) { e.stopPropagation(); var cw = cityWin(); try { cw.BohemiaPhone.P.timeline(true); window.__PHONE_TIMELINE = (window.__PHONE_TIMELINE | 0) + 1; } catch (x) {} });
     /* a finger held on the home (not on an app) opens the phone's settings */
@@ -1536,7 +1558,8 @@
     pg.querySelector('.ph span').textContent = LABEL[which];
     pagePaint(true);
   }
-  function pageClose() { var pg = H.el.querySelector('.page'); if (H.page === 'pick') pickLeft(); if (H.page) try { window.postMessage({ type: 'BOHEMIA_SFX', ev: 'phone_close' }, '*'); } catch (_e) {} panel(pg, false); pg.dataset.page = ''; H.page = null; H.el.querySelector('.home').classList.remove('under'); }
+  function pageClose() { var pg = H.el.querySelector('.page'); if (H.page === 'scav' && !H.scavForce) { if (scavOn()) scavAct(H.scavV && H.scavV.haul ? 'take' : 'leave'); return; }   /* __THE_SCAVENGE_ON_THE_PHONE__: the page's back arrow is LEAVE (at THE HAUL, TAKE IT ALL: nothing found is ever left behind) */
+    if (H.page === 'pick') pickLeft(); if (H.page) try { window.postMessage({ type: 'BOHEMIA_SFX', ev: 'phone_close' }, '*'); } catch (_e) {} panel(pg, false); pg.dataset.page = ''; H.page = null; H.el.querySelector('.home').classList.remove('under'); }
   function pagePaint(fresh) {
     if (!H.page) return;
     var pb = H.el.querySelector('.page .pb'), cw = cityWin(), L = cw && cw.BohemiaPhone && cw.BohemiaPhone.P;
@@ -1572,6 +1595,8 @@
       pb.innerHTML = homeHtml(hs);
     } else if (H.page === 'pick') {   /* __TWO_OF_YOUR_BEST__ */
       if (fresh) pickPaint(pb);
+    } else if (H.page === 'scav') {   /* __THE_SCAVENGE_ON_THE_PHONE__ */
+      if (fresh) { H.scavSig = null; scavPaint(pb); }
     } else if (H.page === 'relations') {
       if (!fresh && H.relAt && performance.now() - H.relAt < 2000) return; H.relAt = performance.now();
       pb.innerHTML = relationsHtml(L);
@@ -1679,6 +1704,110 @@
     return true;
   }
   /* ==== /__TWO_OF_YOUR_BEST__ ==== */
+  /* ==== __THE_SCAVENGE_ON_THE_PHONE__ (SCAVENGE ONE 12/13/26, VAMILY rule 634(e), screen law 16 'ONE GAME, ONE PHONE', rule 238).
+     Paolo 12/13, a screenshot of the scavenge game hanging its own SCAVENGE / HOUSE / GROUND / CAR / LEAVE panel where the phone should
+     be: 'it doesn't have the phone in the correct place. It looks like it's a different part of the game. When the phone's on the
+     screen, I don't know why we don't incorporate it more'. The scavenge game (slices/BOHEMIA_SCAVENGE.html) keeps no panel of its own:
+     THIS page is its controls, added the way WHO FIGHTS was. The game asks for the page (BohemiaPhone.scavenge(o)) and hands it what
+     to show (h.set(view)): the things on this block to search (a picture of each cut from this very board and how many are left; a
+     tap sends the nearest free man to the nearest one, the same as a tap on it on the board), the beat (a small glass the game draws
+     on every frame: the four lamps, the combo, the phrase's lamps, its cue), the bag (each find as its own icon, the top bar's own
+     pictures), LEAVE (the phone's own leave icon; the page's back arrow is LEAVE too). While a spot plays the page is a pad: a press
+     on it is a beat, judged like a press on the board, on its own time stamp. At the end THE HAUL (Battle Brothers' loot screen
+     first: the finds laid out in slots, one press takes them all). The phone never steps aside for the game: whichScreen says
+     'scavenge' while it is on the glass. The game owns every rule and every number; this draws its page. Words draft:true. ==== */
+  function scavWin() {
+    var hit = null;
+    frames(window).forEach(function (w) { if (hit) return; try {
+      var S = w.SCAV; if (!S || !S.phone || !/^(baking|play|over|empty|haul)$/.test(S.phase)) return;
+      var fe = null; try { fe = w.frameElement; } catch (e) { fe = null; }
+      if (fe && fe.id === 'scavwarm') return;   /* the copy that bakes the board while he reads the lot's sheet is not the game */
+      hit = w;
+    } catch (e) {} });
+    /* the press is answered at once: from 'Search the lot' (the town's cover and the game's frame up, the page still loading) the phone
+       stays in its corner on the game's page, never stepping aside and back */
+    if (!hit) frames(window).forEach(function (w) { if (hit) return; try { var d = w.document; if (d.getElementById('scavgame') || d.getElementById('scavcover')) hit = w; } catch (e) {} });
+    return hit;
+  }
+  function scavOn() { return !!(H.scavO && !H.scavO.done); }
+  function scavOpen(o) {
+    if (!IS_HOST || !o) return null;
+    if (!H.el) build(); if (!H.el) return null;
+    if (H.scavO && H.scavO !== o) H.scavO.done = true;
+    H.scavO = o; o.done = false; H.scavV = o.view || null; H.scavHad = 0; H.scavSig = null;
+    if (!H.scavCv) { H.scavCv = document.createElement('canvas'); H.scavCv.className = 'scb'; H.scavCv.setAttribute('aria-hidden', 'true'); }
+    if (H.page !== 'scav') pageOpen('scav'); else pagePaint(true);
+    window.__PHONE_SCAV_OPEN = (window.__PHONE_SCAV_OPEN | 0) + 1;
+    var h = {
+      set: function (v) { if (o.done) return false; H.scavV = v; if (H.page === 'scav') scavPaint(H.el.querySelector('.page .pb')); return true; },
+      canvas: function () { return H.page === 'scav' && !o.done ? H.scavCv : null; },
+      scale: function () { var g = H.state && H.state.rect; return (g && g.scale) || 1; },
+      dpr: function () { return window.devicePixelRatio || 1; },
+      /* where a find lands on the glass, in the host's pixels: the bag's next place, or THE HAUL's well i */
+      at: function (i) { var pb = H.el && H.el.querySelector('.page[data-page=scav] .pb'); if (!pb) return null;
+        var e = i != null ? pb.querySelectorAll('.shl i')[i] : pb.querySelector('.sbg'); if (!e) return null; var r = e.getBoundingClientRect();
+        return i != null ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : { x: Math.min(r.right - 10, r.left + 42 + 21 * (H.scavHad | 0)), y: r.top + r.height / 2 }; },
+      gone: function (i) { var e = H.el && H.el.querySelectorAll('.page[data-page=scav] .shl i')[i]; if (e) e.classList.add('gone'); },
+      close: function () { scavShut(o); }
+    };
+    o.h = h; return h;
+  }
+  function scavShut(o) {
+    if (!o || o.done) return; o.done = true;
+    if (H.scavO !== o) return;
+    H.scavO = null; H.scavV = null; H.scavSig = null;
+    if (H.page === 'scav') { H.scavForce = true; try { pageClose(); } finally { H.scavForce = false; } }
+  }
+  function scavAct(what, a, b) {
+    var o = H.scavO; if (!o || o.done) return false;
+    try { if (what === 'leave' && o.leave) o.leave(); else if (what === 'take' && o.take) o.take(); else if (what === 'send' && o.send) o.send(a);
+      else if (what === 'pad' && o.pad) o.pad(a, b, performance.timeOrigin); } catch (e) { window.__PHONE_SCAV_ERR = String(e && e.message || e); }
+    window.__PHONE_SCAV_PRESS = (window.__PHONE_SCAV_PRESS | 0) + 1;
+    return true;
+  }
+  function scavPaint(pb) {
+    if (!pb) return;
+    if (!H.scavO) {   /* the game's page is still loading: its page, the beat at rest, nothing to press yet */
+      if (pb.querySelector('.scv.wait')) return; H.scavSig = null; pb.textContent = '';
+      var w0 = el('div', 'scv wait'); if (!H.scavCv) { H.scavCv = document.createElement('canvas'); H.scavCv.className = 'scb'; H.scavCv.setAttribute('aria-hidden', 'true'); } w0.appendChild(H.scavCv);
+      var g0 = el('button', 'sgo'); g0.type = 'button'; g0.disabled = true; g0.innerHTML = '<img alt="" src="' + IMG('app_leave') + '"><b>LEAVE</b>'; w0.appendChild(g0); pb.appendChild(w0); return; }
+    var v = H.scavV || {}, cv = H.scavCv, rows = v.rows || [], finds = v.finds || [];
+    var sig = JSON.stringify([v.phase, rows, finds.map(function (f) { return f.got; }), !!v.haul, !!v.act, v.taking, v.word]);
+    if (sig === H.scavSig && pb.querySelector('.scv')) return; H.scavSig = sig;
+    var had = H.scavHad | 0; H.scavHad = finds.length;
+    pb.textContent = '';
+    var w = el('div', 'scv' + (v.act ? ' pad' : '') + (v.haul ? ' haul' : ''));
+    if (v.haul) {
+      w.appendChild(el('div', 'shd', '<span>' + esc(v.haulWord || 'THE HAUL') + '</span><s>' + finds.length + '</s>'));
+      if (finds.length) { var g = el('div', 'shl'); finds.forEach(function (f, i) { var c = el('i', v.taken && v.taken[i] ? 'gone' : ''); c.title = f.name || f.got; c.innerHTML = '<img alt="' + esc(f.name || f.got) + '" src="' + esc(f.icon) + '">'; g.appendChild(c); }); w.appendChild(g); }
+      else w.appendChild(el('div', 'sno', esc(v.noneWord || 'NOTHING. NOT ONE THING.')));
+    } else {
+      if (cv) w.appendChild(cv);
+      var rw = el('div', 'srw');
+      rows.forEach(function (r) {
+        if (!r.all) return;
+        var b = el('button', 'sr' + (r.on ? ' on' : '')); b.type = 'button'; b.dataset.k = r.k; b.disabled = !!v.act || !r.left || v.phase !== 'play';
+        b.setAttribute('aria-label', (r.name || r.k) + ': ' + r.left + ' left');
+        b.innerHTML = (r.thumb ? '<img alt="" src="' + esc(r.thumb) + '">' : '') + '<b>' + esc(r.name || r.k) + '</b><s>' + (r.left | 0) + '</s>';
+        b.addEventListener('click', function () { scavAct('send', r.k); });
+        rw.appendChild(b);
+      });
+      w.appendChild(rw);
+      var bg = el('div', 'sbg'); bg.innerHTML = '<em>' + esc(v.bagWord || 'THE BAG') + '</em>';
+      finds.forEach(function (f, i) { var im = document.createElement('img'); im.alt = f.name || f.got; im.src = f.icon; if (i >= had) im.className = 'nw'; bg.appendChild(im); });
+      w.appendChild(bg);
+    }
+    var go = el('button', 'sgo' + (v.haul && finds.length ? ' tk' : '')); go.type = 'button';
+    go.innerHTML = '<img alt="" src="' + IMG('app_leave') + '"><b>' + esc(v.haul && finds.length ? (v.takeWord || 'TAKE IT ALL') : (v.leaveWord || 'LEAVE')) + '</b>';
+    go.disabled = !!v.taking;
+    go.addEventListener('click', function () { scavAct(v.haul && finds.length ? 'take' : 'leave'); });
+    w.appendChild(go);
+    /* the pad: while a spot plays, a press anywhere on the page but its button is a beat */
+    var padOf = function (kind) { return function (e) { if (!H.scavV || !H.scavV.act) return; if (e.target && e.target.closest && e.target.closest('.sgo')) return; if (kind === 'down') e.preventDefault(); scavAct('pad', kind, e.timeStamp); }; };
+    w.addEventListener('pointerdown', padOf('down')); w.addEventListener('pointerup', padOf('up')); w.addEventListener('pointercancel', padOf('up'));
+    pb.appendChild(w);
+  }
+  /* ==== /__THE_SCAVENGE_ON_THE_PHONE__ ==== */
   function renameStart() {
     var nm = H.el.querySelector('.co .nm'); if (!nm) return;
     var inp = document.createElement('input'); inp.type = 'text'; inp.maxLength = 22; inp.value = nameGet(); inp.setAttribute('aria-label', 'your company\'s name');
@@ -2707,6 +2836,9 @@
     nowPaint(face === 'home' && scr === 'map');   /* __NOW_PLAYING__ (rule 532(a)): the map's first line only */
     if (face === 'fight') { beatStart(); if (H.el.querySelector('.fight.on')) fightPaint(false); return; }
     if (face === 'crew') { crewPaint(false); return; }
+    /* __THE_SCAVENGE_ON_THE_PHONE__: on the scavenge game the phone's face is the game's page; off it, the page goes with the game */
+    if (scr === 'scavenge') { if (H.page !== 'scav') pageOpen('scav'); return; }
+    if (H.page === 'scav') { if (H.scavO) H.scavO.done = true; H.scavO = null; H.scavV = null; H.scavForce = true; try { pageClose(); } finally { H.scavForce = false; } }
     paintHome(false); paintWall(false); stripPaint(false); trackPaint();   /* PHONE ONE: WHAT IS NEXT's well */
     questTrack(); questStrip(false);   /* __TAP_A_QUEST_YOUR_PEOPLE_GO__ */
     if (H.page) pagePaint(false);
@@ -2731,6 +2863,8 @@
     fightPaint: function (force) { if (!IS_HOST || !H.el) return false; try { fightPaint(!!force); return true; } catch (e) { return false; } },
     pickMen: function (o) { try { return IS_HOST ? pickMen(o) : (HOST.BohemiaPhone && HOST.BohemiaPhone !== window.BohemiaPhone && HOST.BohemiaPhone.pickMen ? HOST.BohemiaPhone.pickMen(o) : false); } catch (e) { return false; } },   /* __TWO_OF_YOUR_BEST__ */
     picking: function () { return IS_HOST ? (H.pickO ? { n: H.pickO.n, picked: (H.pickO.now || []).slice() } : null) : null; },
+    scavenge: function (o) { try { return IS_HOST ? scavOpen(o) : (HOST.BohemiaPhone && HOST.BohemiaPhone !== window.BohemiaPhone && HOST.BohemiaPhone.scavenge ? HOST.BohemiaPhone.scavenge(o) : null); } catch (e) { return null; } },   /* __THE_SCAVENGE_ON_THE_PHONE__ */
+    scavState: function () { return IS_HOST ? { page: H.page, open: H.page === 'scav' && !!H.scavO, view: H.scavV ? JSON.parse(JSON.stringify(H.scavV)) : null, screen: H.state.screen, away: !!(H.el && H.el.classList.contains('away')), on: !!(H.el && H.el.classList.contains('on')) } : null; },
     ring: function () { return RING; },   /* where the HEAL ring's track is on its picture (232(b)) */
     wall: function () { if (!IS_HOST || !H.el) return null; paintWall(true); var c = H.el.querySelector('.wall'); return { what: H.wallWhat, w: c.width, h: c.height }; }
   };

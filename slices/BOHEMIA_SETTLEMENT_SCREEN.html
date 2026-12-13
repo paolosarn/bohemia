@@ -7667,9 +7667,9 @@ function scavCover(){
   c = document.createElement('div'); c.id = 'scavcover'; c.setAttribute('aria-live', 'polite');
   c.style.cssText = 'position:fixed;inset:0;z-index:9499;background:#2a2219;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;'
     + 'font:15px BohemiaCasing,ui-monospace,monospace;color:#ece4d0;letter-spacing:1px;touch-action:none';
-  c.innerHTML = '<div style="background:#ece4d0;color:#2a2520;padding:7px 10px 6px;border-radius:3px;font-size:16px">SCAVENGE</div>'
-    + '<div style="opacity:.8">' + String(S.place.name || 'THE LOT').toUpperCase() + ', THE LOT</div>'
-    + '<b style="width:14px;height:14px;border-radius:50%;background:#e6a84a;opacity:.6;animation:scvp .5s infinite alternate"></b>'
+  /* SCAVENGE ONE 12/13 (rule 634(e), screen law 16 ONE GAME, ONE PHONE): the cover keeps no plate of its own (its cream SCAVENGE box and
+     the place's line were a panel of their own look); THE phone says SCAVENGE from this press, on its own page; the pulse stays */
+  c.innerHTML = '<b style="width:14px;height:14px;border-radius:50%;background:#e6a84a;opacity:.6;animation:scvp .5s infinite alternate"></b>'
     + '<style>@keyframes scvp{to{opacity:1}}</style>';
   document.body.appendChild(c); return c;
 }

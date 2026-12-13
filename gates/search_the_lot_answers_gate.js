@@ -133,13 +133,16 @@ async function gameOpened(P, sf, ms) {
   }
   return { ok: false, why: 'no game in ' + ms + ' ms: ' + JSON.stringify(last), st: last };
 }
-/* LEAVE with a real finger on the game's own button; the town answers with YOU's line */
+/* LEAVE with a real finger on the game's own button; the town answers with YOU's line. SCAVENGE ONE 12/13 (rule 634(e), screen law 16):
+   the game's LEAVE is THE phone's (its SCAVENGE page, the top page's phone); a visit with a find lays out THE HAUL and the same button
+   says TAKE IT ALL, pressed too, so the visit goes home */
 async function leaveGame(P, sf) {
-  const r = await sf.evaluate(() => { const f = document.getElementById('scavgame'); if (!f) return null; const b = f.contentWindow.document.getElementById('leave'), fr = f.getBoundingClientRect(), q = b.getBoundingClientRect();
-    return { x: fr.x + q.x + q.width / 2, y: fr.y + q.y + q.height / 2 }; }).catch(() => null);
+  const btn = () => P.evaluate(() => { const e = document.querySelector('#bohphone.on .scv .sgo'); if (!e || e.disabled) return null; const q = e.getBoundingClientRect(); return { x: q.x + q.width / 2, y: q.y + q.height / 2, t: e.textContent }; }).catch(() => null);
+  if (!(await sf.evaluate(() => !!document.getElementById('scavgame')).catch(() => false))) return { left: false };
+  let r = null; for (let i = 0; i < 30 && !r; i++) { r = await btn(); if (!r) await P.waitForTimeout(100); }
   if (!r) return { left: false };
-  const fb = await (await sf.frameElement()).boundingBox();
-  await P.touchscreen.tap(fb.x + r.x, fb.y + r.y); await P.waitForTimeout(900);
+  await P.touchscreen.tap(r.x, r.y); await P.waitForTimeout(900);
+  const t2 = await btn(); if (t2 && /TAKE/.test(t2.t)) { await P.touchscreen.tap(t2.x, t2.y); await P.waitForTimeout(2600); }
   return sf.evaluate(() => ({ left: !document.getElementById('scavgame') && !document.getElementById('scavcover'), say: ((document.querySelector('#sbody .say p') || {}).textContent || '').slice(0, 120),
     done: (window.__settleLog || []).slice((window.__lotT || {}).n0 || 0).filter(m => m.act === 'scavenge-done').length })).catch(e => ({ err: e.message }));
 }
@@ -199,7 +202,7 @@ async function run(surf, prof) {
     await press(P, sf, btn); await P.waitForTimeout(300);
     const a4 = await answer(sf);
     ok(tag + ' A4 a searched-out lot says "' + btn.face + '" on the button, a press has YOU say "' + a4.say.slice(0, 40) + '" at once, no game',
-      btn && !btn.grey && btn.face === 'nothing left' && a4.acts.includes('scavenge-no') && /Nothing left/.test(a4.say) && !a4.lot.open && !a4.lot.cover, JSON.stringify(a4));
+      btn && !btn.grey && btn.face === 'nothing left' && a4.acts.includes('scavenge-no') && /nothing left/i.test(a4.say) && !a4.lot.open && !a4.lot.cover, JSON.stringify(a4));
     await leaveTown(P, sf);
     const other = lotBases.find(b => b.n !== at.n) || bases.find(b => b.n !== at.n);   /* RE-AIMED 12/13: the next camp's lot */
     sf = await town(P, other);
@@ -213,7 +216,7 @@ async function run(surf, prof) {
       btn = await lotSheet(P, sf);
       await press(P, sf, btn); await P.waitForTimeout(300);
       const a5 = await answer(sf);
-      ok(tag + ' A5 a body on the lot: the press searches it at once ("' + a5.say.slice(0, 60) + '")', a5.acts.includes('scavenge') && /Off one of the dead/.test(a5.say) && !a5.lot.open, JSON.stringify(a5));
+      ok(tag + ' A5 a body on the lot: the press searches it at once ("' + a5.say.slice(0, 60) + '")', a5.acts.includes('scavenge') && /off one of the dead/i.test(a5.say) && !a5.lot.open, JSON.stringify(a5));
       btn = await lotSheet(P, sf);
       await press(P, sf, btn); await P.waitForTimeout(250);
       const a5b = await answer(sf), g5 = await gameOpened(P, sf, 90000);
@@ -245,7 +248,7 @@ async function run(surf, prof) {
       await d.ctx.unroute(GAME_PAGE);
       ok(tag + ' A7 PLANTED the game\'s page missing: this gate\'s game check goes RED with a line ("' + g7.why + '")', !g7.ok && /did not load|did not answer/.test(g7.why), g7.why);
       ok(tag + ' A7 and the press still answered: the cover ' + a7.coverMs + ' ms after the click (at 250 ms the glass\'s middle: ' + m7 + '), then YOU: "' + a7.say.slice(0, 70) + '", the four hours spent once (day ' + day0 + ' -> ' + day1 + ')',
-        a7.coverMs != null && a7.coverMs < 50 && a7.acts.includes('scavenge-fallback') && /would not come up/.test(a7.say) && !a7.lot.open && !a7.lot.cover && day1 === day0 + 1, JSON.stringify(a7));
+        a7.coverMs != null && a7.coverMs < 50 && a7.acts.includes('scavenge-fallback') && /(would not|wouldn't) come up/i.test(a7.say) && !a7.lot.open && !a7.lot.cover && day1 === day0 + 1, JSON.stringify(a7));
       await leaveTown(P, sf);
     }
 

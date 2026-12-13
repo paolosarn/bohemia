@@ -958,7 +958,7 @@ async function f608(shape, plant) {
   if (plant) { ok('F608 ' + shape + ' PLANTED (a word plank put back over every spot): the leg sees it (' + r.cream + ' cream pixels)', r.cream > 500, JSON.stringify(r)); await ctx.close(); return; }
   let started = null;
   if (r.at && r.at[0] != null) { await p.touchscreen.tap(r.at[0], r.at[1]); await p.waitForFunction(() => SCAV.act && SCAV.act.phase, null, { timeout: 15000 }).catch(() => {}); started = await p.evaluate(() => SCAV.act ? SCAV.act.phase : null); }
-  ok('F608 ' + shape + ': the scavenge spots float no word: 0 plank pixels over the board (' + r.cream + '), every open spot lit by its own outline (' + r.open + ' spots, ' + r.amber + ' lit pixels), a thumb on one starts it (' + started + ')',
+  ok('F608 ' + shape + ': the scavenge spots float no word: 0 plank pixels over the board (' + r.cream + '), every open spot lit by its own torch (SCAVENGE ONE 12/13, rule 634(e): a warm pool of light, never an outline; ' + r.open + ' spots, ' + r.amber + ' lit pixels), a thumb on one starts it (' + started + ')',
     r.phase === 'play' && r.cream === 0 && r.open >= 3 && r.amber > 800 && !!started && errs.length === 0, JSON.stringify(r) + (errs[0] || ''));
   await ctx.close();
 }

@@ -11406,6 +11406,18 @@ GATES = [
      "ALPHA, a phone both ways: a town's lot (one tap opens its sheet, never the game), the shell's one beat and the playing song's notes, a "
      "spot on the beat dead centre, the town resting under the game, the find paid and said by YOU. Sixteen planted fails. green at "
      "registration, 42/0; the bench legs about 2 min, each real page 2 to 4 more (--no-real skips them)", True),
+    ('THE SCAVENGE GAME IS PART OF THE GAME', ['node', 'gates/scavenge_one_part_of_the_game_gate.js'],
+     "SCAVENGE ONE gate, 12/13, VAMILY rule 634(e) and the finds half of 634(c), his screen law 16 ONE GAME, ONE PHONE (PAOLO 12/13, a "
+     "screenshot: 'it doesn't have the phone in the correct place. It looks like it's a different part of the game. When the phone's on the "
+     "screen, I don't know why we don't incorporate it more'; and 'you don't even put the icons of the things that we're scavenging. You "
+     "just say it out loud'). S1 the scavenge page has no plate, no LEAVE of its own, no strip, no dashed outline, asks THE phone for its "
+     "SCAVENGE page, draws the supply pictures, asks the board with no grid and the fight honours it; S2 on the bench (upright, on its side) "
+     "THE phone is on its SCAVENGE page in its one rectangle with the rows (each its thing's picture), the beat and LEAVE inside, no panel "
+     "of the page's own, the grid off, the crew a knot never a column, nobody on a heap; S3 a spot played on the beat pops its find as its "
+     "own supply picture on the board and in the phone's bag, LEAVE lays out THE HAUL on the board and in the phone's wells, TAKE IT ALL "
+     "ends it with exactly what he saw; S4 the demo upright: from Search the lot the shell's phone stays in its one place on the SCAVENGE "
+     "page, the game draws no panel, a phone row sends a man, each find flies up to its own count in the top bar, the town pays them. "
+     "Mutations: a plate put back, a dashed ring, the grid on, the crew in a column, a find with no picture: each caught. About 5 min", True),
     ('SEARCH THE LOT ANSWERS', ['node', 'gates/search_the_lot_answers_gate.js'],
      "TOWN FIX gate, 11/9, VAMILY rule 438(b) (ask line 524; PAOLO 11/8: 'I pressed search the lot, it says it'll take four hours, I press it and "
      "nothing happens'). MEASURED BEFORE: 8 of the demo's 14 places had a grey, dead lot from the first second (a park, a school, a prison under the "

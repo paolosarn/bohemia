@@ -28,7 +28,8 @@
         it is at the track's end; the crew's drawing changes inside every beat; with the audio taken away the block plays the same.
      P5 THE SOUND IS BOOKED ON THE PICTURE: every sound booked ahead is booked for the audio clock time that is HEARD at its beat
         (read back through the context's own output stamp), none late.
-     B5 THE GLASS: upright, on its side, a laptop: nothing scrolls, spots on the glass and clear of the plate, LEAVE a thumb box,
+     B5 THE GLASS: upright, on its side, a laptop: nothing scrolls, spots on the glass and clear of the phone (SCAVENGE ONE: the page's
+        plate is gone, the game is on THE phone), LEAVE the phone's own button inside it,
         the man the fight's ~100 pt man; and the dial's middle and its coming-in end are on the glass for every spot.
      F1 SIXTY FRAMES: a block played at 1x and at a phone-shaped CPU (4x): the page's own work a frame (the budget is 16.7 ms).
      B6 ON THE REAL PAGE, THE DEMO AND THE ALPHA, A PHONE BOTH WAYS: a town's lot, 'Search the lot', the game on the block's own
@@ -210,12 +211,18 @@ function spotsRight(st, board) {
   return bad;
 }
 async function glassRight(p) {
-  return p.evaluate(() => { const de = document.documentElement, P = document.getElementById('plate').getBoundingClientRect(), L = document.getElementById('leave').getBoundingClientRect(), st = SCAV.state();
+  /* SCAVENGE ONE 12/13 (rule 634(e), screen law 16): the page's own plate is gone; LEAVE and the rows live on THE phone (the bench draws
+     its own), so 'the plate' below is the phone's box and LEAVE is the phone's (a phone button: small by rule 238(b), a finger's reach) */
+  await p.waitForFunction(() => !!document.querySelector('#bohphone.on .scv .sgo'), null, { timeout: 30000 }).catch(() => {});
+  await p.waitForTimeout(900);   /* the phone's own entrance (bphIn, half a second) is over: its box is where it stands */
+  return p.evaluate(() => { const de = document.documentElement, ph = document.getElementById('bohphone'), lv = document.querySelector('#bohphone .scv .sgo'), st = SCAV.state();
+    if (!ph || !lv) return ['no phone with the game\'s page on the glass'];
+    const P = ph.getBoundingClientRect(), L = lv.getBoundingClientRect();
     const bad = []; if (de.scrollHeight > innerHeight + 1 || de.scrollWidth > innerWidth + 1 || document.body.scrollHeight > innerHeight + 1) bad.push('the page scrolls ' + de.scrollWidth + 'x' + de.scrollHeight);
-    [...document.querySelectorAll('*')].forEach(el => { const cs = getComputedStyle(el); if (/(auto|scroll)/.test(cs.overflowY + cs.overflowX) && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)) bad.push('scroller ' + (el.id || el.tagName)); });
+    [...document.querySelectorAll('body > :not(#bohphone), body > :not(#bohphone) *, #bohphone .page[data-page=scav] *')].forEach(el => { const cs = getComputedStyle(el); if (/(auto|scroll)/.test(cs.overflowY + cs.overflowX) && (el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1)) bad.push('scroller ' + (el.id || el.className || el.tagName)); });
     if (P.right > innerWidth + 0.5 || P.bottom > innerHeight + 0.5 || P.left < 0 || P.top < 0) bad.push('the plate off the glass');
-    if (L.height < 44) bad.push('LEAVE ' + Math.round(L.height) + ' tall');
-    st.spots.forEach(s => { if (s.px < 0 || s.py < 0 || s.px > innerWidth || s.py > innerHeight) bad.push(s.id + ' off the glass'); if (s.px > P.left - 20 && s.py > P.top - 40) bad.push(s.id + ' under the plate');
+    if (L.height < 24 || L.width < 44 || L.left < P.left || L.right > P.right || L.bottom > P.bottom) bad.push('LEAVE ' + Math.round(L.width) + 'x' + Math.round(L.height) + ', not a phone button inside the phone');
+    st.spots.forEach(s => { if (s.px < 0 || s.py < 0 || s.px > innerWidth || s.py > innerHeight) bad.push(s.id + ' off the glass'); if (s.px > P.left - 20 && s.px < P.right + 20 && s.py > P.top - 40 && s.py < P.bottom + 40) bad.push(s.id + ' under the phone');
       const G = SCAV.geoAt(s.id); [['the dial\'s middle', G.mid], ['the end the beats come in at', G.end]].forEach(q => { if (q[1].x < 6 || q[1].y < 6 || q[1].x > innerWidth - 6 || q[1].y > innerHeight - 6) bad.push(s.id + ' ' + q[0] + ' off the glass'); }); });
     return bad; });
 }
@@ -359,7 +366,7 @@ const notesOf = st => st.log.filter(l => l.t === 'note');
       if (nm === 'phone upright' && kind === 'suburb') { await B.p.evaluate(() => { const d = document.createElement('div'); d.style.height = '3000px'; d.style.position = 'relative'; document.body.appendChild(d); document.documentElement.style.overflow = 'auto'; document.body.style.overflow = 'auto'; });
         caught('B5, a page that scrolls', (await glassRight(B.p)).length === 0); }
       await B.ctx.close(); }
-    ok('B5 the glass: upright, on its side and a laptop, nothing scrolls, every spot on the glass and clear of the plate, LEAVE a thumb box, the man the fight\'s ~100 pt man, the dial\'s middle and its coming-in end on the glass for every spot',
+    ok('B5 the glass: upright, on its side and a laptop, nothing scrolls, every spot on the glass and clear of the phone, LEAVE the phone\'s own button, the man the fight\'s ~100 pt man, the dial\'s middle and its coming-in end on the glass for every spot',
       gl.every(x => /clean/.test(x)) && /MAN = 100 \/ 98/.test(PAGE), gl.join(' | '));
     const side = await run('suburb', () => 0, { spots: 3, ctx: { viewport: { width: 844, height: 390 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }, shot: 'rhythm_on_its_side.png' });
     ok('B5 played on its side with a finger on the beat: every note DEAD ON', onRight(side) && !side.errs.length, side.st.finds.map(f => f.kind + ':' + f.word).join(' '));
@@ -409,19 +416,29 @@ const notesOf = st => st.log.filter(l => l.t === 'note');
           const drift = phase.drift;
           const gb = await (await gf.frameElement()).boundingBox(), cdp = await d.ctx.newCDPSession(P), F = await finger(cdp, gf, await gf.evaluate(() => performance.timeOrigin));
           const s = st.spots.find(q => q.kind === 'house') || st.spots[0];
-          const a = await playSpot(F, gf, s, { x: Math.round(gb.x + gb.width * 0.42), y: Math.round(gb.y + gb.height * 0.6), off: { x: gb.x, y: gb.y } }, () => 0);
+          /* SCAVENGE ONE 12/13: the song the phrase plays and the song the shell plays, read in ONE instant as the phrase opens (the
+             shell's music follows the part of town on a phrase line, rule 237(c), and this gate moves the party, so two reads seconds
+             apart can straddle a change: measured twice, the page on the camp's DEAD MANS SLIDE, the shell already on the road's set) */
+          let snap = null;
+          const hooks = { opened: async () => { snap = await gf.evaluate(() => { let f = null; try { f = window.top.eval('(function () { var f = MUS.fac(); return f ? { name: f.n || null, root: f.root, scale: Array.prototype.slice.call(f.scale) } : null; })()'); } catch (e) { f = null; }
+            return { page: SCAV.state().song, shell: f }; }).catch(() => null); } };
+          const a = await playSpot(F, gf, s, { x: Math.round(gb.x + gb.width * 0.42), y: Math.round(gb.y + gb.height * 0.6), off: { x: gb.x, y: gb.y } }, () => 0, hooks);
           if (SHOTS) await P.screenshot({ path: path.join(SHOTS, 'rhythm_in_the_' + surf + '_' + prof + '.png') });
           const mid = await gf.evaluate(() => SCAV.state()), f0 = mid.finds[0], nn = notesOf(mid);
           const rest0 = await sf.evaluate(() => window.__TOWN_RESTED | 0); await P.waitForTimeout(600); const rest1 = await sf.evaluate(() => window.__TOWN_RESTED | 0);
-          const lv = await gf.evaluate(() => { const r = document.getElementById('leave').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
-          await P.waitForTimeout(900); await P.touchscreen.tap(gb.x + lv.x, gb.y + lv.y); await P.waitForTimeout(900);
+          /* SCAVENGE ONE: LEAVE is the phone's (the shell's phone, its SCAVENGE page); with a find it lays out THE HAUL and the same
+             button says TAKE IT ALL; the haul goes home when he takes it */
+          const phoneGo = () => P.evaluate(() => { const e = document.querySelector('#bohphone.on .scv .sgo'); if (!e || e.disabled) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, t: e.textContent }; });
+          await P.waitForTimeout(900); const lv = await phoneGo(); if (!lv) throw new Error('no LEAVE on the phone while the game is up');
+          await P.touchscreen.tap(lv.x, lv.y); await P.waitForTimeout(1300);
+          const tk = await phoneGo(); if (tk && /TAKE/.test(tk.t)) { await P.touchscreen.tap(tk.x, tk.y); await P.waitForTimeout(2600); } else await P.waitForTimeout(900);
           const after = await sf.evaluate(() => { const logs = (window.__settleLog || []).filter(m => m.act === 'scavenge'); const say = document.querySelector('#sbody .say p');
             return { frame: !!document.getElementById('scavgame'), paid: logs.map(m => m.kind), say: say ? say.textContent : '', done: (window.__settleLog || []).filter(m => m.act === 'scavenge-done').length, rested: window.__TOWN_RESTED | 0 }; });
           await P.waitForTimeout(500); const rest3 = await sf.evaluate(() => window.__TOWN_RESTED | 0);
           const townRests = rest0 > 0 && rest1 > rest0 && rest3 === after.rested;   /* under the game the town draws nothing; the game gone, it draws again */
-          const songIsHis = mid.song && mid.song.root === shell.root && JSON.stringify(mid.song.scale) === JSON.stringify(shell.scale), clockIsHis = phase.src !== 'own' && drift < 12 && phase.bar === phase.shellBar;
+          const songIsHis = !!(snap && snap.page && snap.shell && snap.page.root === snap.shell.root && JSON.stringify(snap.page.scale) === JSON.stringify(snap.shell.scale)), clockIsHis = phase.src !== 'own' && drift < 12 && phase.bar === phase.shellBar;
           const good = a && nn.length === a.notes.length && nn.every(l => l.zone === 'kill') && f0 && f0.zone === 'kill' && songIsHis && clockIsHis && townRests && !after.frame && after.done === 1 && after.paid.length === 1 && after.paid[0] === f0.got && after.say.length > 12;
-          note = b.n + ': board ' + mid.board.name + (mid.board.laid ? ' (laid from the map)' : '') + ', ' + mid.spots.length + ' spots; the clock the shell\'s (' + phase.src + ', ' + drift.toFixed(1) + ' ms from its beat, beat ' + (phase.bar + 1) + ' of the bar against the shell\'s ' + (phase.shellBar + 1) + '); the song ' + shell.name + ' root ' + shell.root + ' [' + shell.scale + ']' + (songIsHis ? '' : ' NOT the page\'s ' + JSON.stringify(mid.song)) +
+          note = b.n + ': board ' + mid.board.name + (mid.board.laid ? ' (laid from the map)' : '') + ', ' + mid.spots.length + ' spots; the clock the shell\'s (' + phase.src + ', ' + drift.toFixed(1) + ' ms from its beat, beat ' + (phase.bar + 1) + ' of the bar against the shell\'s ' + (phase.shellBar + 1) + '); the song ' + (snap && snap.shell ? snap.shell.name + ' root ' + snap.shell.root + ' [' + snap.shell.scale + ']' : 'not read') + ' as the phrase opened' + (songIsHis ? '' : ' NOT the page\'s ' + JSON.stringify(snap && snap.page)) +
             '; played ' + s.kind + ' ' + (a ? a.row || JSON.stringify(a.holds) : '') + ' -> ' + nn.map(l => l.word).join(',') + ' -> ' + (f0 ? f0.word + ':' + f0.got : 'none') + '; the town ' + (townRests ? 'rested under the game and drew again after it' : 'DID NOT REST under the game (' + [rest0, rest1, after.rested, rest3] + ')') + ', paid ' + (after.paid.join(',') || 'nothing') + ' and YOU said "' + after.say.slice(0, 60) + '"';
           ok(tag + ': a town\'s lot opens the game on the block\'s board; its clock is the shell\'s one beat and its notes the playing song\'s; a spot played on the beat is dead centre; the town draws nothing under the game; LEAVE; the find paid and said by YOU', !!good, note);
         } catch (e) { ok(tag + ': the real page plays a spot on the beat', false, String(e && e.message || e) + ' | ' + note); }

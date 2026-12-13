@@ -8787,10 +8787,14 @@ function bakeBoard() {
         const im = UI.imgs[FIGHT.pieceSrc(cv2.piece)];
         if (im) g.drawImage(im, cv2.x_m * pxm * k, cv2.y_m * pym * k, im.width * k, im.height * k);
       });
-      /* the grid, faint: what is two tiles away is always obvious (37f) */
-      g.strokeStyle = 'rgba(0,0,0,.28)'; g.lineWidth = 1;
+      /* the grid, faint: what is two tiles away is always obvious (37f). SCAVENGE ONE 12/13 (rule 634(e), 'no seams, no tile grid'): a
+         page that bakes this board for a game with no moves to count asks it without (FIGHT_OPTS.campBoard.grid === false: only the
+         scavenge game does); the fight and the camp keep it */
+      const noGrid = campBoardWanted() && window.FIGHT_OPTS.campBoard.grid === false;
+      if (!noGrid) { g.strokeStyle = 'rgba(0,0,0,.28)'; g.lineWidth = 1;
       for (let x = 0; x <= FIGHT.S.w; x++) { g.beginPath(); g.moveTo(x * UI.tw + .5, 0); g.lineTo(x * UI.tw + .5, c.height); g.stroke(); }
-      for (let y = 0; y <= FIGHT.S.h; y++) { g.beginPath(); g.moveTo(0, y * UI.th + .5); g.lineTo(c.width, y * UI.th + .5); g.stroke(); }
+      for (let y = 0; y <= FIGHT.S.h; y++) { g.beginPath(); g.moveTo(0, y * UI.th + .5); g.lineTo(c.width, y * UI.th + .5); g.stroke(); } }
+      else CAMPB.noGrid = true;
       /* the lamps and the drums stand on the ground by day and by night, bottom-centred on their foot */
       (B.lights || []).forEach(function (l) {
         const im = UI.imgs['fight_ground/' + l.src]; if (!im) return;
@@ -16793,6 +16797,7 @@ function campBoardBake() {
       return campWindowBake(pitch.win, twB);
     }).then(function (c) {
       out[o.night ? 'day' : 'night'] = c; t.second = Math.round(performance.now()); t.steps = (CAMPB.steps || []).concat([['the dead and the cut', Math.round(performance.now() - (CAMPB.stepT || performance.now()))]]);
+      out.grid = CAMPB.noGrid ? false : true;   /* SCAVENGE ONE: says whether the tile lines were left out */
       window.__CAMP_BOARD = out; say({ ok: true, name: dealt.name, pitch: { x: pitch.x, y: pitch.y, n: pitch.n } }); return out;
     }).catch(function (e) { CAMPB.err = String(e && e.message || e); window.__CAMP_BOARD = { err: CAMPB.err, dealt: dealt }; say({ ok: false, err: CAMPB.err }); return null; });
   } catch (e) { CAMPB.err = String(e && e.message || e); window.__CAMP_BOARD = { err: CAMPB.err }; say({ ok: false, err: CAMPB.err }); return Promise.resolve(null); }

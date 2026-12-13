@@ -49,7 +49,7 @@ async function walk(arm, waitWarm) {
       if (st && ['play', 'empty', 'failed'].includes(st.phase)) break; await sleep(40); }
     R.ms = Date.now() - t0; R.st = st;
     /* W2: the game left by its own LEAVE, the lot's sheet again (its copy made), then another place's sheet over it: the copy goes */
-    try { const h = await sf.$('#scavgame'), f = h && await h.contentFrame(); if (f) await f.evaluate(() => { const l = document.getElementById('leave'); if (l) l.click(); }); } catch (e) {}
+    try { const h = await sf.$('#scavgame'), f = h && await h.contentFrame(); if (f) await f.evaluate(() => { const l = window.top.document.querySelector('#bohphone .scv .sgo'); if (l && !l.disabled) l.click(); }); } catch (e) {}   /* SCAVENGE ONE: the game's LEAVE is the phone's */
     for (let i = 0; i < 40 && (await sf.evaluate(() => !!document.getElementById('scavgame'))); i++) await sleep(250);
     await sf.evaluate(() => { const c = document.getElementById('close'); if (BohemiaSettlement.state.open && c) c.click(); }); await sleep(600);
     await openLot(); await sleep(900);
