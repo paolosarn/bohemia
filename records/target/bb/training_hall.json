@@ -26,7 +26,7 @@
   "title": "WHO DRILLS",
   "keeper": "Pick one and my veterans will drill the shit out of him.",
   "keeper_none": "Bring me your people.",
-  "picked": "{price} for the long drill.",
+  "picked": "{price} for {whose} long drill.",
   "done": "Paid. {whose} next {fights} count for more.",
   "busy": "{whose} drill has {left} left.",
   "short": "That costs {price}, and you only have {have}.",

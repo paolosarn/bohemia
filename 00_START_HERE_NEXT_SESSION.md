@@ -1,3 +1,10 @@
+SAY LESS ONE (session_01GKDyuveU93wgMH9Hx9vtXg): 12/13 LATEST -- block handoffs/SAY_LESS.md. VAMILY rules 643 and 642, ask row 1160
+(Paolo 12/13: 'so much description for nothing... when in doubt allow me to scroll down'). BUILD 12/13zc - SAY LESS, SEEN IN PICTURES AT THE
+THREE SIZES, NOT YET IN HIS HANDS: the clinic a row a man (name, wound, '4 days to 2', TREAT with the price; 245 words to 56, 25 lines lost to 0);
+every settlement sheet scrolls instead of losing its bottom; every keeper one sentence; the camp says less; the wait strip deleted, one heal
+button (till healed, again till morning, every wait stops at the morning). Gate SAY LESS AND LET HIM SCROLL 24/0. NEXT: the yards (his votes),
+routed with the way in the record. Record records/BOHEMIA_SAY_LESS_ONE_12_13_26.md. TAB: RUN.
+
 PRICES ONE (session_01GKDyutzwPXzgTa413T6nVC): 12/13 LATEST -- block handoffs/PRICES.md. VAMILY rule 628, ask row 1103 (Paolo 12/12:
 'compare the price of everything in Battle Brothers to their currency compared to ours... It doesn't make us feel like we're scrounging').
 RESEARCH ONLY: NOTHING IN THE GAME CHANGED, NO BUILD. Every Battle Brothers price beside ours, 796 rows (records/target/bb/price_compare.json):

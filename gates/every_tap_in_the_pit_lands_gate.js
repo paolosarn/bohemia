@@ -102,7 +102,7 @@ async function landing(d, sf, sel) {
     let g = null, hit = false, under = 'off the glass';
     for (const at of ['as it stands', 'mid', 'top', 'bottom']) {   /* a button in a list that scrolls by design: where a finger can scroll it to */
       g = await sf.evaluate(([i, at]) => { const a = document.querySelector('[data-landing="' + i + '"]'), sh = document.getElementById('sheet'); let sc = false;
-        let p = a.parentElement; while (p && p !== sh) { const cs = getComputedStyle(p); if (/(auto|scroll)/.test(cs.overflowY) && p.scrollHeight > p.clientHeight + 1) { sc = true; const q = a.getBoundingClientRect(), pr = p.getBoundingClientRect();
+        let p = a.parentElement; while (p && p !== sh.parentElement) { const cs = getComputedStyle(p); if (/(auto|scroll)/.test(cs.overflowY) && p.scrollHeight > p.clientHeight + 1) { sc = true;   /* RE-AIMED 12/13 (SAY LESS ONE, rule 643(c)): the sheet itself scrolls when its rows do not fit, so it is one of the boxes a finger scrolls */ const q = a.getBoundingClientRect(), pr = p.getBoundingClientRect();
           if (at === 'mid') p.scrollTop += (q.top - pr.top) - (pr.height - q.height) / 2; else if (at === 'top') p.scrollTop += q.top - pr.top - 6; else if (at === 'bottom') p.scrollTop += q.bottom - pr.bottom + 6; break; } p = p.parentElement; }
         const q = a.getBoundingClientRect(), sr = sh.getBoundingClientRect();
         return { sc, x: q.x + q.width / 2, y: q.y + q.height / 2, whole: q.top >= sr.top - 0.5 && q.bottom <= sr.bottom + 0.5 && q.left >= sr.left - 0.5 && q.right <= sr.right + 0.5 && q.top >= -0.5 && q.bottom <= innerHeight + 0.5 && q.left >= -0.5 && q.right <= innerWidth + 0.5, off: !!a.disabled }; }, [b.i, at]);
@@ -204,7 +204,10 @@ async function legSize(key, P) {
     }
     ok('P7 ' + tag + ': PICK YOUR THREE opens WHO GOES IN by a tap; every man, BACK and FIGHT land; a man OUT tapped goes IN; BACK goes back to the card', !!pk && LP.dead.length === 0 && LP.list.length >= 10 && moved && back, pk ? 'men ' + pk.join(' ') + ' | moved ' + moved + ' | back ' + back + ' | ' + said(LP) : 'no pick screen');
     ok('P7b ' + tag + ': ENTER THE TOURNAMENT opens the pick of five by a tap, every man and both buttons land', !!P.five && P.five.ok, P.five && P.five.w);
-    ok('Q ' + tag + ': every pit state fits its sheet (BohemiaNoScroll.state over 0, nothing pinned)', Q.every(q => /"over":0,/.test(q) && /"pinned":false/.test(q)), Q.join('; '));
+    /* RE-AIMED 12/13 BY SAY LESS ONE (VAMILY rule 643(c), newest date wins over rule 402 for every screen of a settlement): a pit state
+       that does not fit its sheet SCROLLS, its choices pinned to its edge (rule 621), never a step that takes words off; what Q holds now
+       is that no state is shrunk past the first dress (level 1) and that a state that does not fit keeps its choices pinned in reach */
+    ok('Q ' + tag + ': every pit state fits its sheet or scrolls with its choices pinned (level 1, never shrunk past it; rule 643(c))', Q.length > 0 && Q.every(q => /"level":1,/.test(q) && (/"over":0,/.test(q) || /"pinned":true/.test(q))), Q.join('; '));
     /* T1: every other place of the Mob's town */
     let sfT = await night(d, 'tonight'); const order = await sfT.evaluate(() => BohemiaSettlement.order());
     const bad = [], seen = [], byMan = [], owed = [];

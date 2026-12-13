@@ -199,7 +199,7 @@ html body #sheet.hside.hstation.on #sbody:has(> .hpaint) > .acts,html body #shee
 #sheet.hside .who{gap:8px}
 #sheet.hside .face{width:48px;height:48px;flex:0 0 48px}
 /* the shelf and the bag: square slots, Battle Brothers' stash grid */
-.grow{margin:-2px 0 4px;font-size:9px;line-height:1.3;letter-spacing:.3px;color:var(--dim)}   /* TEACH ONE (rule 635(b)): how a limit grows, small, under its count, no box */
+.grow{margin:-2px 0 4px;font-size:9px;line-height:1.3;letter-spacing:.3px;color:var(--dim)}.grow.quiet{visibility:hidden}   /* TEACH ONE (rule 635(b)): how a limit grows, small, under its count, no box */
 .gridh{margin:10px 0 4px;font-size:11px;letter-spacing:1px;color:var(--dim)}.gridh .newstock{float:right;letter-spacing:1px;color:var(--dim)}.gridh .newstock.fresh{color:var(--gold)}   /* the shops' clock (ECONOMY SIX, rule 504(a)) */
 .campf{margin:8px 0;padding:8px 8px 2px;border:1px solid var(--line);background:rgba(255,235,200,.03)}.campf b{display:block;font-size:12px;letter-spacing:1px;color:var(--gold)}.campf p{margin:4px 0 6px;font-size:11px;line-height:1.4;color:var(--ink)}.gridh.warn{color:#e2a35a}   /* __THE_CAMP__ */
 .retf{display:grid;grid-template-columns:40px minmax(0,1fr) 80px;grid-template-areas:"face nm act" "face does act" "more more more";gap:0 8px;padding:5px 6px;margin:4px 0;align-items:start}
@@ -1051,16 +1051,23 @@ function teachMeds(d){ var T = window.BohemiaTeach; if(!T || !d) return d; var l
 /* SAY LESS ONE (rule 643(b), with 635(b)'s own examples, 'the bag's 36/36, a full crew'): the line under a limit is said when he is AT the
    limit; at 12 of 20 or a bag of 0 of 36 it was description for nothing ('8 more can join. Hire at a town hall.' in the hall itself) */
 function teachAtLimit(id){ try{
+  if(S.open === 'hall' && (id === 'company' || id === 'retinue')){ S.hallTeach = S.hallTeach || {}; if(id in S.hallTeach) return S.hallTeach[id]; return (S.hallTeach[id] = teachAtLimitNow(id)); }   /* a hall stays as it opened while it is open (rule 626: a hire moves nothing) */
+  return teachAtLimitNow(id); }catch(e){} return true; }
+function teachAtLimitNow(id){ try{
   if(id === 'bag') return S.stash.length >= BAG_SLOTS;
   if(id === 'company'){ var co = companyNow(); return co.all >= co.cap; }
   if(id === 'retinue'){ var R = window.BohemiaRenown, C = window.BohemiaCamp; return !!(R && C) && C.retinue().length >= R.slots(); }
   }catch(e){} return true; }
-function teachLine(acts, id, elId){ var T = window.BohemiaTeach; if(!T || !acts || !teachAtLimit(id)) return null; var t = T.sheet(id, teachCtx(id)); if(!t) return null;
-  var g = document.createElement('div'); g.className = 'grow'; g.id = elId; g.textContent = t; acts.appendChild(g); return g; }
+function teachLine(acts, id, elId){ var T = window.BohemiaTeach; if(!T || !acts) return null; var t = T.sheet(id, teachCtx(id)); if(!t) return null;
+  var g = document.createElement('div'); g.className = 'grow'; g.id = elId; acts.appendChild(g);
+  g.textContent = t; if(!teachAtLimit(id)){ g.classList.add('quiet'); g.setAttribute('aria-hidden', 'true'); }   /* SAY LESS ONE: unseen short of the limit, its place kept to the pixel, so a hire or a sale that reaches the limit never moves the list (rules 625(b), 626) */
+  return g; }
 function teachSay(r){ if(!r) return null; try{ campSay({ line: r.line, by: { look: r.who.look || 'you', name: r.who.name }, tag: 'TEACH', who: r.id }, 'said'); var o = document.getElementById('campwarn'); if(o) o.dataset.teach = r.id; }catch(e){} window.__TEACH_SHOWN = { id: r.id, line: r.line, by: r.who.name, at: Date.now(), n: ((window.__TEACH_SHOWN || {}).n | 0) + 1 }; return r; }
 function teachBag(){ var T = window.BohemiaTeach; if(!T) return null; return teachSay(T.hit('bag', teachCtx('bag'))); }
-function teachGrow(acts){ var T = window.BohemiaTeach; if(!T || !acts) return null; var t = T.sheet('bag', teachCtx('bag')); if(S.stash.length < BAG_SLOTS) T.clear('bag'); if(!t || !teachAtLimit('bag')) return null;
-  var g = document.createElement('div'); g.className = 'grow'; g.id = 'baggrow'; g.textContent = t; acts.appendChild(g); return g; }
+function teachGrow(acts){ var T = window.BohemiaTeach; if(!T || !acts) return null; var t = T.sheet('bag', teachCtx('bag')); if(S.stash.length < BAG_SLOTS) T.clear('bag'); if(!t) return null;
+  var g = document.createElement('div'); g.className = 'grow'; g.id = 'baggrow'; acts.appendChild(g);
+  g.textContent = t; if(!teachAtLimit('bag')){ g.classList.add('quiet'); g.setAttribute('aria-hidden', 'true'); }   /* SAY LESS ONE: unseen short of the limit, its place kept (the bag never moves, rule 625(b)) */
+  return g; }
 /* ==== end __THE_GAME_TELLS_YOU_HOW__ ==== */
 function shopBuy(k, it, onHim){
   var live = shelfLive(k, it); if(!live){ shopRedo(k, 'That one is not on the shelf any more.'); return; }   /* draft:true */
@@ -7399,7 +7406,7 @@ function hireCard(r){
     var bar = document.createElement('span'); bar.className = 'cbar'; bar.setAttribute('role', 'meter'); bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', '100'); bar.setAttribute('aria-valuenow', String(sc)); bar.setAttribute('aria-label', ce.title);
     var fill = document.createElement('i'); fill.className = 'cfill'; fill.style.width = sc + '%'; bar.appendChild(fill);
     var num = document.createElement('em'); num.textContent = sc; bar.appendChild(num); ce.appendChild(bar);   /* the number on the bar, the fill behind it (rule 223(a)) */
-    /* SAY LESS ONE (rule 643(b)): 'MELEE' / 'GUN' beside the ceiling said again what his weapon on the next line shows; gone (the kind stays in data-kind) */
+    var ck = document.createElement('span'); ck.className = 'kind'; ck.textContent = cl.kind === 'gun' ? 'GUN' : 'MELEE'; ce.appendChild(ck);   /* the role his ceiling is ranked in (THE BEST RECRUIT AT THE TOP) */
     var cpr = document.createElement('span'); cpr.className = 'cprice'; cpr.textContent = moneyWord(cp).toUpperCase(); ce.appendChild(cpr);
     var bargain = isBargain(r, MED);
     if(bargain){ var bg = document.createElement('i'); bg.className = 'bargain'; bg.textContent = 'BARGAIN'; ce.appendChild(bg); c.classList.add('isbargain'); }
@@ -7975,7 +7982,8 @@ function litAll(){ if(!S.litAll){ try{ S.litAll = JSON.parse(localStorage.getIte
 function litSeen(){ var a = litAll(), id = String(S.place.id || S.place.name); return a[id] || (a[id] = {}); }
 function openB(k, line){
   if(k === 'kennel') k = 'dogs';   /* DOGS THREE (rule 630): the kennel's shelf is S.stock.kennel; its sheet is the 'dogs' building */
-  if(k !== 'hall' || S.open !== 'hall') S.hallStay = [];   /* HUNT ONE __A_HIRE_KEEPS_HIS_PLACE__: only a hall re-drawn over itself keeps who was just hired */
+  S.hallKeep = null; if(k === 'hall' && S.open === 'hall'){ var hl = document.querySelector('#sheet.on #sbody > .acts'); if(hl && hl.querySelector(':scope > .hire')) S.hallKeep = hl.scrollTop; }   /* SAY LESS ONE (rule 626): a hall drawn again over itself (a sort, a hire) keeps its list where his thumb left it */
+  if(k !== 'hall' || S.open !== 'hall'){ S.hallStay = []; S.hallTeach = {}; }   /* HUNT ONE __A_HIRE_KEEPS_HIS_PLACE__: only a hall re-drawn over itself keeps who was just hired */
   if(k !== 'lot'){ try{ scavWarmGone(); }catch(e){} }   /* __THE_LOT_IS_BAKED_WHILE_HE_READS__: only the lot's sheet keeps its copy */
   try{ leadToPlace(k); }catch(e){}   /* __THE_WALK_UP__: and up to the door of the place you tapped */
   if(LIT_DOORS.indexOf(k) >= 0 && !litSeen()[k]){ litSeen()[k] = 1; try{ localStorage.setItem(LITKEY, JSON.stringify(litAll())); }catch(e){} }
@@ -8227,6 +8235,7 @@ function show(){
   try{ placeChrome(); }catch(e){}   /* __ONE_TAP_SELECTS__: a shop's sheet stands the whole open area tall */
   /* HUNT ONE __A_HIRE_KEEPS_HIS_PLACE__: the row he just hired from stands where his thumb is (the keeper's new line can change the
      sheet's height; the list scrolls by what it moved) */
+  if(S.open === 'hall' && S.hallKeep != null){ var hk = sh.querySelector('#sbody > .acts'); if(hk && hk.querySelector(':scope > .hire')) hk.scrollTop = S.hallKeep; } S.hallKeep = null;
   var ht = S.open === 'hall' ? S.hallThumb : null; S.hallThumb = null;
   if(ht){ try{ var hc = sh.querySelector('.hire[data-id="' + ht.id + '"]');
     for(var sc = hc && hc.parentElement, n = 0; hc && sc && n < 6; sc = sc.parentElement, n++){

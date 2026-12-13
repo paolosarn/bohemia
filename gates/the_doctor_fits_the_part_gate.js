@@ -131,7 +131,7 @@ async function page() {
     await open(MOB, 40000);
     const k1 = await finger('clinic'), s1 = await say(), c1 = await IC();
     const prices = c1 ? c1.parts.map(x => x.id + ':' + x.price).join(' ') : '';
-    leg(k1 === 'clinic' && c1 && c1.parts.length === 5 && prices === PRICES && c1.parts.every(x => x.stock) && /pick a part/i.test(s1) && !/come back when/i.test(s1),
+    leg(k1 === 'clinic' && c1 && c1.parts.length === 5 && prices === PRICES && c1.parts.every(x => x.stock) && /nobody is hurt/i.test(s1) && !/come back when/i.test(s1),   /* RE-AIMED 12/13 (SAY LESS ONE, rule 643(b)(d)): the idle line is one sentence, no 'pick a part' instruction */
       'A1 a fortress\'s clinic on a real finger: ' + prices + '; the doctor: "' + s1.slice(0, 60) + '"');
     /* A2 */
     await p.tap('#sbody [data-part="camera_eye"]'); await p.waitForTimeout(900);
@@ -152,7 +152,7 @@ async function page() {
     await p.evaluate(() => { BohemiaImplantClinic.data.ours = { implant_fitting: { value: { goes_wrong: 1, debuff_days: 15 } } }; });
     await p.tap('#sbody [data-part="powered_arm"]'); await p.waitForTimeout(700);
     const arm = '#sbody button.act[data-fit="RAUL"]'; await p.tap(arm); await p.waitForTimeout(300); await p.tap(arm); await p.waitForTimeout(1000);
-    const s4 = await say(), card = await p.evaluate(() => { const c = document.querySelector('#sbody [data-man="RAUL"][data-clinic="card"]'), t = document.querySelector('#sbody button[data-treat="RAUL"]'); return { card: !!c, treat: t ? t.textContent : null }; });
+    const s4 = await say(), card = await p.evaluate(() => { const c = document.querySelector('#sbody [data-man="RAUL"][data-clinic="card"]'), t = document.querySelector('#sbody button[data-treat="RAUL"]'); return { card: !!c, treat: t ? (c ? (c.querySelector('.cld') || {}).textContent || '' : '') + ' ' + t.textContent : null }; });   /* RE-AIMED 12/13 (SAY LESS ONE, rule 643(a)): his row's days, then its TREAT */
     if (SHOT) { await p.evaluate(() => { document.getElementById('sheet').scrollTop = 0; }); await p.waitForTimeout(200); await p.screenshot({ path: SHOT + '_bad.png', fullPage: false }); }
     const b4 = await p.evaluate(() => BohemiaSettlement._bats());
     if (card.treat) { await p.tap('#sbody button[data-treat="RAUL"]'); await p.waitForTimeout(900); }

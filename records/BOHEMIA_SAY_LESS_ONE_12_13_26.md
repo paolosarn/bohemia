@@ -62,7 +62,7 @@ RULE 643 (slices/BOHEMIA_SETTLEMENT_SCREEN.html, slices/bohemia_ui_no_scroll.js,
   drill the shit out of him.'; the stall 'I buy and I sell, no haggling, mijo.'; a shop its first sentence, 'My shelves are empty.'
 - NO EXPLANATION (643(b)): the bar's 'The crew's spirits come up a step. X likes you a little more.' after a round; the stall's 'TRADE
   GOODS: BUY WHERE IT IS MADE, SELL WHERE IT IS NOT' (now 'TRADE GOODS') and 'More in the back, dearer.'; the barber's mirror's
-  'your skin, your cut, your colour, your beard'; the hall's 'MELEE' / 'GUN' beside a weapon that says it. The limit line under a
+  'your skin, your cut, your colour, your beard'. The limit line under a
   limit is said only AT the limit (a full bag, a full company, every follower's place taken), which is 635(b)'s own example.
 - THE RETINUE (the hall's and the camp's): a follower's row says one thing (one not earned yet his count, '0 OF 4 CARAVANS'; one earned
   the first thing he does, 'The crew eats for less'); all of it is a tap on his face away. The camp's grid: wide enough that every trade
@@ -84,7 +84,37 @@ RULE 642 (engine/bohemia_wait.js, slices/BOHEMIA_CITY_WORLD.html __ONE_REST_BUTT
 
 ## 4. BEFORE AND AFTER (words / boxes / lines cut / lines lost under the glass)
 
-AFTER_TABLE
+Each cell: words / boxes / lines cut with '...' / lines lost under the glass. His late save, three men struck down.
+
+| screen | upright before | upright after | sideways before | sideways after | laptop before | laptop after |
+|---|---|---|---|---|---|---|
+| Church hall | 356 / 25 / 0 / 0 | 270 / 25 / 0 / 0 | 356 / 24 / 0 / 0 | 270 / 24 / 0 / 0 | 356 / 25 / 0 / 0 | 270 / 25 / 0 / 0 |
+| Church board | 98 / 4 / 0 / 0 | 90 / 4 / 0 / 0 | 98 / 4 / 0 / 0 | 90 / 4 / 0 / 0 | 98 / 4 / 0 / 0 | 90 / 4 / 0 / 0 |
+| Church stall | 134 / 8 / 0 / 0 | 108 / 8 / 0 / 0 | 134 / 7 / 0 / 0 | 108 / 7 / 0 / 0 | 134 / 8 / 0 / 0 | 108 / 8 / 0 / 0 |
+| Church bar | 27 / 1 / 0 / 0 | 18 / 1 / 0 / 0 | 27 / 1 / 0 / 0 | 18 / 1 / 0 / 0 | 27 / 1 / 0 / 0 | 18 / 1 / 0 / 0 |
+| Church smith | 55 / 4 / 0 / 0 | 32 / 4 / 0 / 0 | 55 / 4 / 0 / 0 | 32 / 4 / 0 / 0 | 55 / 4 / 0 / 0 | 32 / 4 / 0 / 0 |
+| Church armourer | 48 / 4 / 0 / 0 | 32 / 4 / 0 / 0 | 48 / 4 / 0 / 0 | 32 / 4 / 0 / 0 | 48 / 4 / 0 / 0 | 32 / 4 / 0 / 0 |
+| Church barber | 25 / 1 / 0 / 0 | 18 / 1 / 0 / 0 | 25 / 1 / 0 / 0 | 18 / 1 / 0 / 0 | 26 / 1 / 0 / 0 | 18 / 1 / 0 / 0 |
+| Church clinic | 244 / 15 / 1 / 25 | 55 / 2 / 0 / 0 | 245 / 15 / 0 / 34 | 55 / 2 / 0 / 0 | 244 / 15 / 1 / 12 | 55 / 2 / 0 / 0 |
+| Caravans clinic | 261 / 15 / 1 / 26 | 57 / 2 / 0 / 0 | 261 / 15 / 0 / 35 | 57 / 2 / 0 / 0 | 261 / 15 / 1 / 13 | 57 / 2 / 0 / 0 |
+| Caravans train | 45 / 5 / 0 / 0 | 34 / 5 / 0 / 0 | 45 / 5 / 0 / 0 | 35 / 5 / 0 / 0 | 45 / 5 / 0 / 0 | 34 / 5 / 0 / 0 |
+| Colorful clinic | 226 / 14 / 1 / 20 | 55 / 1 / 0 / 0 | 226 / 14 / 0 / 29 | 55 / 1 / 0 / 0 | 227 / 14 / 1 / 7 | 61 / 1 / 0 / 0 |
+| Colorful lot | 21 / 1 / 0 / 0 | 10 / 1 / 0 / 0 | 21 / 1 / 0 / 0 | 10 / 1 / 0 / 0 | 21 / 1 / 0 / 0 | 10 / 1 / 0 / 0 |
+| Anarchists dogs | 48 / 4 / 0 / 0 | 20 / 4 / 0 / 0 | 49 / 4 / 0 / 0 | 19 / 4 / 0 / 0 | 48 / 4 / 0 / 0 | 19 / 4 / 0 / 0 |
+| YOUR CAMP fire | 56 / 6 / 0 / 0 | 18 / 3 / 0 / 0 | 56 / 6 / 0 / 0 | 18 / 3 / 0 / 0 | - | 18 / 3 / 0 / 0 |
+| YOUR CAMP tent | 41 / 4 / 0 / 0 | 21 / 4 / 0 / 0 | 41 / 4 / 0 / 0 | 21 / 4 / 0 / 0 | - | 21 / 4 / 0 / 0 |
+| YOUR CAMP tent_2 | 40 / 4 / 0 / 0 | 20 / 4 / 0 / 0 | 40 / 4 / 0 / 0 | 20 / 4 / 0 / 0 | - | 20 / 4 / 0 / 0 |
+| YOUR CAMP cart | 32 / 2 / 0 / 0 | 22 / 2 / 0 / 0 | 32 / 2 / 0 / 0 | 22 / 2 / 0 / 0 | - | 22 / 2 / 0 / 0 |
+| YOUR CAMP supplies | 32 / 2 / 0 / 0 | 22 / 2 / 0 / 0 | 32 / 2 / 0 / 0 | 22 / 2 / 0 / 0 | - | 22 / 2 / 0 / 0 |
+| YOUR CAMP retinue | 133 / 21 / 11 / 0 | 52 / 21 / 0 / 0 | 113 / 21 / 0 / 1 | 32 / 21 / 0 / 0 | - | 52 / 21 / 0 / 0 |
+| YOUR CAMP lot | 23 / 1 / 0 / 0 | 10 / 1 / 0 / 0 | 23 / 1 / 0 / 0 | 10 / 1 / 0 / 0 | - | 10 / 1 / 0 / 0 |
+
+- ALL 58 SHEETS, phone_portrait: words 6040 -> 3634; boxes 397 -> 316; lines cut 17 -> 0; lines lost under the glass 147 -> 0; keeper lines cut 7 -> 0
+- ALL 58 SHEETS, phone_landscape: words 6022 -> 3612; boxes 385 -> 304; lines cut 0 -> 0; lines lost under the glass 202 -> 0; keeper lines cut 0 -> 0
+- ALL 51 SHEETS, widescreen: words 5684 -> 3643; boxes 357 -> 316; lines cut 6 -> 0; lines lost under the glass 69 -> 0; keeper lines cut 6 -> 0
+
+The hall's words fell by a fifth (its keeper, the follower paragraphs, the limit line); its boxes are its men's rows and stay (section 6). The board's are its clients (section 6).
+Pictures (the same screens, before and after, at the three sizes): records/target/say_less_one/before_<size>_<town>_<screen>.webp and after_<size>_<town>_<screen>.webp.
 
 ## 5. GATES
 
@@ -96,7 +126,28 @@ AFTER_TABLE
   morning, W10 gone), THE RETINUE R6 (the list scrolls, never a trade cut; no dead button), THE PLACES BESIDE A TOWN and THE ROUND OF THE
   TOWNS (their source checks of the hall's one sentence; 13/0, 8/0), THE KENNEL AND THE YARD OPEN S4/A4 (no 'no doctor').
 
-GATES_LINE
+PRE-PUSH PASS on this build (the gates that read the files in the diff), each run alone on the rebased tree:
+- GREEN: SAY LESS AND LET HIM SCROLL 24/0 (the three sizes; --plant: S1 and S3 red), THE CLINIC HALVES BOTH 12/0, THE WAIT WORKS 23/0
+  (both profiles, W11 included), THE HEAL BUTTON 18/0, CAMP HOLDS UNTIL HE ENDS IT 14/0, THE CAMP WAITS FOR HIM green, THE RETINUE 29/0,
+  A HIRE KEEPS HIS PLACE 13/0, THE HIRE SCREEN NEVER SCRUNCHES 23/0, THE TRAIT BEFORE YOU HIRE 12/0, THE HIRE SHOWS THE WHOLE MAN 10/0,
+  EVERY LIMIT SAYS HOW 25/0, THE SHOP IS ONE FIXED SCREEN 110/1 (the one: his widescreen's door never reached the first town, an
+  environment fail seen on clean main too), AN IMPLANT IS AN ENDGAME PRICE 13/0, THE DOCTOR FITS THE PART 19/0, THE PART BRINGS ITS PERK
+  17/0, THE CLINIC'S COUGH 9/0, THE KENNEL AND THE YARD OPEN 12/0, THE NARROW STRIP READS WHOLE 7/0, THE PLACES BESIDE A TOWN 13/0, THE ROUND
+  OF THE TOWNS 8/0, DEMO BUILD 25/0, DEMO IS CURRENT 16/0, PAGES PUBLISH 31/0.
+- RED, THE SAME ON A CLEAN COPY OF MAIN 1b4ec7f5c (not this build's): THE WEIGHT S1 (the site 847.8 MB over its 840 line, same number on
+  main), THE BATTERY IS REAL 44/10 (identical on main: the deleted side-quests file, the scrap mill's price, the crew screen's C1, the clout
+  bar's L6), EVERY SPEAKER HAS A FACE 8/2 (identical), THE YARD IS A BUILDING P3 (identical; P4 was mine, the yard keeper names the man
+  again: green), THE BEST RECRUIT AT THE TOP C6 (identical), NO LINE CUT WHILE THERE IS GLASS sideways L5 (identical), ONE WAY TO PICK YOUR
+  MEN P1 (it reads a commit from before main's history was squashed), EVERY TAP IN THE PIT LANDS 27/7 (main 20/15; all seven of mine are
+  among main's).
+- RE-AIMED in this round with the reason in each file: the seven in section 5, and THE HEAL BUTTON H6 (642: the same button runs on or stops;
+  HIT THE ROAD takes him back), CAMP HOLDS UNTIL HE ENDS IT H4 (the same), THE CLINIC'S COUGH (the row), THE DOCTOR FITS THE PART A1 A4 (the
+  idle line, the row's days), EVERY TAP IN THE PIT LANDS Q and its landing (the sheet scrolls), SCROLLING IS ILLEGAL N3 (quarantined; the
+  sheet may scroll, tools/bohemia_no_scroll.js reads data-scrolls).
+- FOUND ON THE WAY AND FIXED: the hall and the shop drifted 7 to 9 px when the 'how it grows' line came and went at the limit (a hire that
+  filled the company, a sale from a full bag): that line now keeps its place to the pixel, unseen short of the limit, and a hall drawn
+  again over itself keeps its list's scroll; a shop keeps room for its keeper's two lines so its compare band never moves (625(d)).
+- Full suite unmeasured since PLUMBER's line (VAMILY rule 13).
 
 ## 6. ROUTED, NOT DONE HERE
 
@@ -116,6 +167,9 @@ GATES_LINE
 - THE BOARD's client rows ('COME BACK', 'PAID THERE', the client's long title 'WHO RUNS THE CHURCH'S SOUP LINE') and 'Held: 0 of 2
   contracts.' (read by nine gates): JOBS.
 - HIS PLACE: YOUR PLACE ONE is rebuilding it now (rule 645); not touched.
+- THE LAPTOP (law 17): on 1920 x 1080 every sheet is the phone's narrow column at the phone's size in the middle of the glass, its words
+  small. That is the frame's scale, WIDE ONE's (queued by the coordinator, records/BOHEMIA_COORDINATOR_EYES_12_13_26.md L1 to L3); the
+  sheets themselves are whole there (S1 to S8 green at 1920 x 1080).
 
 [bb Battle Brothers' temple: a list of the wounded, each a portrait, the injury and its price, one button; its market and its hiring
 screen a short list of pictures and prices you scroll. Nothing explains itself on the row; a held finger shows the tooltip.]

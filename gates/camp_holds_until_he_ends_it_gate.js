@@ -109,7 +109,14 @@ async function run(profile) {
     const tapHeal = async () => { for (const x of d.page.frames()) { const sel = '#bohphone .app[data-app=heal]';
         if (await x.evaluate((sel) => { const e = document.querySelector(sel); if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }, sel).catch(() => false)) return await tapIn(x, sel); }
       return false; };
+    /* RE-AIMED 12/13 BY SAY LESS ONE (VAMILY rule 642(c)): the phone's HEAL no longer breaks camp: while the hours run it stops them and
+       the camp stands; his way out is the phone's HIT THE ROAD (the line the stop puts up), or LEAVE in a town */
+    const tapRoad = async () => { for (let k = 0; k < 15; k++) { for (const x of d.page.frames()) { const sel = '#bohphone .bpctx.road .rd';
+          if (await x.evaluate((sel) => { const e = document.querySelector(sel); if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }, sel).catch(() => false)) return await tapIn(x, sel); }
+        await d.page.waitForTimeout(300); } return false; };
     let h4 = { phone: await tapHeal() };
+    await d.page.waitForTimeout(900); h4.held = await d.fr.evaluate(() => ({ on: BohemiaMapCamp.on(), did: (window.__HEAL_PRESS || {}).did || null }));
+    h4.road = await tapRoad();
     await d.page.waitForTimeout(900); h4 = Object.assign(h4, await state());
     /* and the camp's own BREAK CAMP: on the glass only when the phone is not up (UI TWO, rule 286(b): no button twice; with the phone
        up its HEAL is the camp's break) */
@@ -118,10 +125,10 @@ async function run(profile) {
     if (cf4) { const phoneOn = await d.page.evaluate(() => document.documentElement.classList.contains('boh-phone-on'));
       const shown = await cf4.evaluate(() => { const b = document.getElementById('leave'), r = b && b.getBoundingClientRect(); return !!b && r.width > 0 && r.height > 0 && getComputedStyle(b).visibility !== 'hidden'; });
       h4b.phoneOn = phoneOn; h4b.breakCampShown = shown;
-      h4b.leave = phoneOn ? (!shown && await tapHeal()) : await tapIn(cf4, '#leave');
+      h4b.leave = phoneOn ? (!shown && await tapHeal() && await tapRoad()) : await tapIn(cf4, '#leave');
       await d.page.waitForTimeout(900); h4b = Object.assign(h4b, await state()); }
-    ok(P + 'H4 HIS TAP ENDS IT: the phone\'s HEAL app, tapped, breaks camp and he is on the map, and again a camp later (the camp\'s own BREAK CAMP is off the glass while the phone is up, rule 286(b); without the phone it breaks it)',
-      h4.phone && h4.on === false && h4.why === 'left' && h4.frame === 'none' && h4b.leave && h4b.on === false && h4b.why === 'left' && h4b.frame === 'none', JSON.stringify({ heal: h4, again: h4b }));
+    ok(P + 'H4 HIS TAP ENDS IT (re-aimed to rule 642): the phone\'s HEAL, tapped while the hours run, stops them and the camp stands; HIT THE ROAD then puts him on the map, and again a camp later (the camp\'s own BREAK CAMP is off the glass while the phone is up, rule 286(b); without the phone it breaks it)',
+      h4.phone && h4.held && h4.held.on && h4.held.did === 'held' && h4.road && h4.on === false && /^(left|road)$/.test(h4.why) && h4.frame === 'none' && h4b.leave && h4b.on === false && /^(left|road)$/.test(h4b.why) && h4b.frame === 'none', JSON.stringify({ heal: h4, again: h4b }));
     /* ---- H5 a travel ends it ---- */
     await d.fr.evaluate(REST); await d.page.waitForTimeout(500);
     const h5 = await d.fr.evaluate(async () => { const made = BohemiaMapCamp.make(); await new Promise(r => setTimeout(r, 1200));

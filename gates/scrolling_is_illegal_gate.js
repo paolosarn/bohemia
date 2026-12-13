@@ -24,6 +24,9 @@
    LEGS, on the phone upright, the phone on its side and the laptop:
      N1 the title and the new game's picks: nothing scrolls; ALL FIFTEEN ORIGINS ON THE GLASS AT ONCE; no pager; the floors
      N2 where the game starts, at rest: nothing scrolls
+     N3 RE-AIMED 12/13 BY SAY LESS ONE (VAMILY rule 643(c), newest date wins for every screen of a settlement: 'when in doubt allow me
+        to scroll down'): a building's sheet whose rows do not fit SCROLLS up and down (marked data-scrolls, said like the hall's list,
+        never a crime); everything else below holds.
      N3 *** EVERY BUILDING'S SHEET *** (the demo's own town, every building): nothing scrolls, every press on the glass at
         once, no pager or tab, no word under the floor, no press under the thumb, and a sheet that is not the screen's whole
         job (the hall, a shop, the stall) under half the glass

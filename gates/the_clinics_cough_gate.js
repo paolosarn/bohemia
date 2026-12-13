@@ -64,8 +64,11 @@ const srv = http.createServer((rq, rs) => {
     return p.evaluate(() => new Promise(res => { const w = document.querySelector('#sheet.on .who'), c = w && w.querySelector('canvas.face'), seen = new Set(), t0 = performance.now();
       const iv = setInterval(() => { if (c && c.dataset.mouth) seen.add(c.dataset.mouth); if (performance.now() - t0 > 1200) { clearInterval(iv);
         res({ line: w ? (w.querySelector('.say p') || {}).textContent : '', face: c ? c.dataset.face : 'NOFACE', mouths: [...seen].filter(m => m !== 'rest').length,
+              rows: [...document.querySelectorAll('#sheet.on .clrow')].map(r => { const b = r.querySelector('button[data-treat]'); return { man: r.dataset.man, l: (r.querySelector('.cld') || {}).textContent || '', r: b ? ((b.querySelector('em') || {}).textContent || '') : '', off: b ? b.disabled : true }; }),
               acts: [...document.querySelectorAll('#sheet.on .acts .act')].map(x => ({ t: x.textContent.replace(/\s+/g, ' ').trim() + (x.dataset.buy ? ' ' + x.dataset.buy + ' batteries' : ''), l: (x.querySelector('span') || {}).textContent || '', r: (x.querySelector('em') || {}).textContent || '', off: x.disabled })) }); } }, 40); })); };
-  const treat = r => r.acts.find(a => /^Treat Tavo/.test(a.t)) || null;
+  /* RE-AIMED 12/13 BY SAY LESS ONE (VAMILY rule 643(a)): the clinic's row is the man, the wound, 'N days to M' and TREAT with the price;
+     the days are read off his row, the price off its TREAT */
+  const treat = r => (r.rows || []).find(a => a.man === 'Tavo') || null;
   const priceOf = a => a ? +((a.r.match(/(\d+) batt/) || [])[1]) : null, daysTo = a => a ? +((a.l.match(/days to (\d+)/) || [])[1]) : null;
   await visit([]); const well = await tap('clinic'); const wellStall = await tap('stall');
   await visit(['sickness']); const ill = await tap('clinic'); const illStall = await tap('stall');
@@ -75,9 +78,9 @@ const srv = http.createServer((rq, rs) => {
   ok('  in the sick town the keeper says it first, under a fresh talking face: the cots are full of the cough, yours still come first', /cough/i.test(ill.line) && /first/i.test(ill.line) && ill.face === 'fresh' && ill.mouths >= 2, ill.line + ' | ' + ill.face);
   ok('  and never that there is no room, while the treat button stands open', !NO_ROOM.test(ill.line) && ts && !ts.off, ill.line);
   await tap('clinic');
-  await p.evaluate(() => { const b = [...document.querySelectorAll('#sheet.on .acts .act')].find(x => /^Treat Tavo/.test(x.textContent.trim())); if (b) b.click(); }); await p.waitForTimeout(250);
-  const after = await p.evaluate(() => (document.querySelector('#sheet.on .who .say p') || {}).textContent || '');
-  ok('  and treating works: he stays, the days halved', /Tavo stays with me/.test(after) && /6 days instead of 12/.test(after), after);
+  await p.evaluate(() => { const b = document.querySelector('#sheet.on .clrow[data-man="Tavo"] button[data-treat]'); if (b) b.click(); }); await p.waitForTimeout(250);
+  const after = await p.evaluate(() => ((document.querySelector('#sheet.on .who .say p') || {}).textContent || '') + ' | ' + ((document.querySelector('#sheet.on .clrow[data-man="Tavo"]') || {}).innerText || '').replace(/\s+/g, ' '));
+  ok('  and treating works: he walks out with you, the days halved (re-aimed 12/13, rule 643: the row says it)', /Tavo walks out with you/.test(after) && /6 days/.test(after) && /TREATED/.test(after), after);
   /* RE-AIMED 10/26 BY RUN TWO ([sell at the stall]; rule 209 made food and water one good, a night for one man at 2): the line's buy */
   const food = s => +((s.acts.find(a => /food and water|ration of food/i.test(a.t)) || { t: '' }).t.match(/(\d+) batter/) || [])[1], meds = s => +((s.acts.find(a => /dose of meds/i.test(a.t)) || { t: '' }).t.match(/(\d+) batter/) || [])[1];
   ok('the stall reads the card: sick, a night of food 4 and the dose 3; well, 2 and 1', food(illStall) === 4 && meds(illStall) === 3 && food(wellStall) === 2 && meds(wellStall) === 1,

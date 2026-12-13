@@ -72,6 +72,7 @@
        'scrolling is illegal', 11/4, for every screen of a settlement): the sheet is never locked; when its rows do not fit, it scrolls.
        Nothing is shrunk to fit and no line is cut (the town's sheet takes no step past the first, townSheet) */
     + S + '{overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;padding:6px 10px 8px!important}'
+    + S + '.ns-hall,' + S + '.shopping{overflow-y:hidden!important}'   /* the hall's list (rule 558) and a shop's shelf and bag (rule 625(d)) are their own movers in a sheet that stands still */
     + S + '.ns-whole{max-height:calc(100% - 8px)!important}'
     /* a box that still does not fit keeps its choices on its bottom edge (pinChoices, rule 621): words go under them, never a button */
     + S + ' .ns-pin{position:sticky!important;bottom:0;z-index:3;background:var(--u-tape-black,rgba(15,16,19,.97));box-shadow:0 -6px 8px rgba(15,16,19,.92);padding-top:4px}'
@@ -80,6 +81,7 @@
     + S + ' #sbody>.who canvas.face,' + S + ' #sbody>.who .face{width:40px!important;height:40px!important;flex:0 0 40px!important}'
     + S + ' #sbody>.who .say .nm{font-size:var(--u-t1,11px);letter-spacing:var(--u-track,.8px)}'   /* THE STANDARD (UI LEAD ONE 12/6): dense steps go DOWN THE SCALE, never to a typed size */
     + S + ' #sbody>.who .say p{font-size:var(--u-t2,13px);line-height:1.3;margin:2px 0 0}'   /* SAY LESS ONE (rule 643(c)(d)): the keeper's line is whole, never clamped with '...' */
+    + S + '.shopping #sbody>.who .say p{min-height:2.6em}'   /* SAY LESS ONE: a shop keeps room for a keeper's two lines, so the compare band never moves whatever he says (rule 625(d)) */
     + S + ' .acts{gap:4px;margin-top:6px}'
     + S + ' .act{min-height:44px!important;padding:4px 10px!important}'
     + S + ' .gridh{margin:4px 0 2px;font-size:var(--u-t1,11px);line-height:var(--u-lh-tag,1.35)}'
@@ -264,6 +266,7 @@
     +   S + '{max-height:calc(100% - 8px)!important}'
     +   S + ' #sbody:has(>.who){display:block!important;padding-right:0!important}'
     +   S + ' #sbody>.who{flex-direction:row!important;align-items:flex-start}'
+    +   S + '.shopping #sbody>.who .say p{min-height:0}'   /* on its side the keeper is one line across the top */
     +   S + ' #sbody>.who .say{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline}' + S + ' #sbody>.who .say p{margin:0}'
     /* RETIRED 12/6 (UI TWELVE, rule 558): the hall's last-step layouts on a short glass (FIXES 11/10, FIXES 2 11/17, FIXES NINE 12/5:
        three columns of men, the followers in sixths, the opened man at two thirds) went with the hall's steps; the hall never steps
@@ -396,12 +399,13 @@
      it SCROLLS (opts.scrolls: its scroll is his, never put back to the top), never a word taken off, never a line cut */
   function townSheet() {
     var sh = document.getElementById('sheet'); if (!sh) return false;
+    sh.setAttribute('data-scrolls', '643');   /* SAY LESS ONE (rule 643(c)): the sheet may move up and down; the sweeps read this mark */
     css(document, 'ns-town', TOWN_CSS);
     var whole = function () { var o = ''; try { o = (window.BohemiaSettlement && BohemiaSettlement.state && BohemiaSettlement.state.open) || ''; } catch (e) {} return /^(hall|smith|armourer|arms|stall)$/.test(o) || !!sh.querySelector('.hire, #shelfgrid, #baggrid, #stallstrip'); };
     /* the sheet's choices (rule 621): the picker's buttons on a pick, else the last row of the sheet that is only buttons */
     var choices = function () { var b = document.getElementById('sbody'); if (!b) return null; var g = b.querySelector(':scope > .bm-mp .mp-go'); if (g) return g;
       var a = b.querySelectorAll(':scope > .acts'); a = a[a.length - 1]; return a && a.children.length && [].every.call(a.children, function (k) { return k.tagName === 'BUTTON'; }) ? a : null; };
-    fit(sh, { levels: 1, scrolls: true, choices: choices, key: function () { var o = ''; try { o = BohemiaSettlement.state.open || ''; } catch (e) {} var p = document.querySelector('#sbody .say p'); return o + '|' + (p ? p.textContent : ''); }, zoomEl: function () { return document.getElementById('sbody'); }, cap: function () { if (sh.classList.contains('ns-hall')) return hallWhole(sh); if (sh.classList.contains('ns-whole')) return true; var r = sh.getBoundingClientRect(); return r.width * r.height <= 0.5 * innerWidth * innerHeight; }, before: function () { hallRows(document); hallList(sh); shopCols(document); manHeight(document); sh.classList.toggle('ns-whole', whole()); }, after: function () { hallMore(sh); } });
+    fit(sh, { levels: 1, scrolls: function () { return !sh.classList.contains('ns-hall') && !sh.classList.contains('shopping'); }, choices: choices, key: function () { var o = ''; try { o = BohemiaSettlement.state.open || ''; } catch (e) {} var p = document.querySelector('#sbody .say p'); return o + '|' + (p ? p.textContent : ''); }, zoomEl: function () { return document.getElementById('sbody'); }, cap: function () { if (sh.classList.contains('ns-hall')) return hallWhole(sh); if (sh.classList.contains('ns-whole')) return true; var r = sh.getBoundingClientRect(); return r.width * r.height <= 0.5 * innerWidth * innerHeight; }, before: function () { hallRows(document); hallList(sh); shopCols(document); manHeight(document); sh.classList.toggle('ns-whole', whole()); }, after: function () { hallMore(sh); } });
     return true;
   }
   /* THE HALL'S LIST (rule 558): the sheet holding the men is a column (ns-hall) and the list under the keeper is the one box that
@@ -821,7 +825,7 @@
          phone): after the size's steps, on down in 0.05 steps to its floor, never under it */
       if (B.opts.minZoom) { var zz = zs[zs.length - 1]; while (zz - 0.05 >= B.opts.minZoom - 1e-6) { zz = Math.round((zz - 0.05) * 100) / 100; zs.push(zz); } }
       for (zi = 0; zi < zs.length; zi++) {
-        setZoom(zEl, zs[zi]); if (B.opts.sized) try { B.opts.sized(zs[zi]); } catch (e) {} host.classList.remove('ns-d2', 'ns-d3'); host.classList.add('ns-d1'); if (box.scrollTop && !B.opts.scrolls) box.scrollTop = 0;
+        setZoom(zEl, zs[zi]); if (B.opts.sized) try { B.opts.sized(zs[zi]); } catch (e) {} host.classList.remove('ns-d2', 'ns-d3'); host.classList.add('ns-d1'); if (box.scrollTop && !scrollsNow(B)) box.scrollTop = 0;
         lv = 1; while (lv < start) { lv++; host.classList.add('ns-d' + lv); }
         while (overOf(box) > 0 && lv < max) { lv++; host.classList.add('ns-d' + lv); }
         if (overOf(box) <= 0 && (!B.opts.cap || zs[zi] === 1 || B.opts.cap())) break;   /* a larger size, too, keeps a small sheet under half the glass */
@@ -853,6 +857,9 @@
   /* what grows: the box's own contents (its insets and width stay the glass's; a zoomed box's own width would be in its own
      larger units and stand past the edge), or the box itself with its geometry set again in its own units (sized) */
   function zoomElOf(B) { var z = B.opts.zoomEl; return typeof z === 'function' ? z() : (z || B.box); }
+  /* SAY LESS ONE (rule 643(c)): does this box scroll for him right now (a function: the town's sheet scrolls, unless it is the hall or a shop,
+     whose own lists move inside a sheet that stands still) */
+  function scrollsNow(B) { var s = B.opts.scrolls; return typeof s === 'function' ? !!s() : !!s; }
   function soon(B) { if (B.t) return; B.t = (window.requestAnimationFrame || setTimeout)(function () { B.t = 0; cut(B); }); }
   function lookAgain(el) { for (var i = 0; i < BOXES.length; i++) if (BOXES[i].host === el || BOXES[i].box === el) cut(BOXES[i]); }   /* fitted again only if its shape changed */
   function cutAll() { BOXES.forEach(function (B) { B.force = true; cut(B); }); }
@@ -863,7 +870,7 @@
     host.setAttribute('data-ns-fit', '1');
     try { new MutationObserver(function () { if (!B.busy) soon(B); }).observe(box, { childList: true, subtree: true }); } catch (e) {}
     try { new ResizeObserver(function () { if (!B.busy) soon(B); }).observe(host.ownerDocument.documentElement); } catch (e) {}
-    box.addEventListener('scroll', function () { if (!OFF && box.scrollTop && !B.opts.scrolls) box.scrollTop = 0; }, { passive: true });   /* SAY LESS ONE (rule 643(c)): a box that scrolls keeps his scroll */
+    box.addEventListener('scroll', function () { if (!OFF && box.scrollTop && !scrollsNow(B)) box.scrollTop = 0; }, { passive: true });   /* SAY LESS ONE (rule 643(c)): a box that scrolls keeps his scroll */
     soon(B); return B;
   }
 

@@ -26,7 +26,7 @@
             "smith": "Keep your damn hands off my tools if you've been near the sick houses.",
             "armourer": "I'm not touching anybody's armour until this cough clears. I'm not dying for a fucking vest.",
             "barber": "No haircuts while the cough is going around. I'm not catching it off your collar.",
-            "clinic": "Half the block is on my cots, coughing. Your people still come first if you can pay.",
+            "clinic": "Half the block is on my cots coughing, but your people still come first.",
             "board": "Nobody wants a job that takes them near the sick houses. I don't blame them."}},
   {"id": "market_day", "bb": "Seasonal Fair", "name": "MARKET DAY", "look": "crowd", "variant": "market_day",
    "buy_mult": 1.25, "sell_mult": 1.25, "stock_mult": 1.25, "recruits_mult": 1.25, "draft": true,

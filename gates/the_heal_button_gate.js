@@ -18,7 +18,8 @@
         the hitpoints healed and the armour mended equal the rates times the hours (or what was missing, or what the tape could
         pay for), and the company's tape goes down by what was mended (RE-AIMED by CAMP to rule 278: the camp may stop itself when every man
         is at 99 percent; the button is read while it stands, and a camp that stopped itself at full counts as the camp working)
-     H6 BREAK CAMP (a real press on the same button): the camp is gone, the HEAL button is back on the map, and no more camp hours
+     H6 RE-AIMED 12/13 (SAY LESS ONE, rule 642): H6a the same button again runs on (stopped) or stops the hours (running), the camp
+        standing; H6 the phone's HIT THE ROAD: the camp is gone, the HEAL button is back on the map, and no more camp hours
         are run: the clock stops racing and the bar stops filling
      H7 NEW GAME forgets it (the door's forget list carries bohemia.condition.v1), and nothing threw
    node gates/the_heal_button_gate.js [--profile phone_portrait|computer]   (no flag: both) */
@@ -259,14 +260,29 @@ async function run(profile) {
       else { const r2 = await sf.evaluate(() => { const b = document.getElementById('healbtn'), r = b && b.getBoundingClientRect(); return r ? [r.x + r.width / 2, r.y + r.height / 2] : null; }); if (r2) hb = Object.assign({}, hb, { at: r2 }); }
     }
     const sb = hb.phone ? { x: 0, y: 0 } : await (await sf.frameElement()).boundingBox();   /* the phone is the shell's: its own pixels */
+    /* RE-AIMED 12/13 BY SAY LESS ONE (VAMILY rule 642(b)(c), Paolo 12/13: 'Click the heal button at the bottom right again and it goes until
+       next morning'): the same button no longer breaks camp. Stopped, a press runs on (TILL MORNING with every man whole); while the hours
+       run, a press stops them where they are; the way back to the map is the phone's HIT THE ROAD (BohemiaMapCamp.road), checked last */
+    const w0 = await d.fr.evaluate(() => ({ on: BohemiaMapCamp.on(), w: BohemiaMapCamp.wait(), t: T.day * 1440 + T.min }));
     await press(d, sb.x + hb.at[0], sb.y + hb.at[1]);
+    await d.page.waitForTimeout(900);
+    const w1 = await d.fr.evaluate(() => ({ on: BohemiaMapCamp.on(), w: BohemiaMapCamp.wait(), press: window.__HEAL_PRESS || null, t: T.day * 1440 + T.min }));
+    await press(d, sb.x + hb.at[0], sb.y + hb.at[1]);
+    await d.page.waitForTimeout(600);
+    const w2 = await d.fr.evaluate(() => ({ on: BohemiaMapCamp.on(), w: BohemiaMapCamp.wait(), press: window.__HEAL_PRESS || null, t: T.day * 1440 + T.min }));
+    await d.page.waitForTimeout(2000);
+    const w3 = await d.fr.evaluate(() => ({ t: T.day * 1440 + T.min }));
+    ok(P + 'H6a THE SAME BUTTON AGAIN (rule 642(c)): stopped, a press runs on and the camp stays (' + JSON.stringify(w1.press && w1.press.did) + '); a press while the hours run stops them (' + JSON.stringify(w2.press && w2.press.did) + '), the clock standing (+' + (w3.t - w2.t) + ' min in 2 s)',
+      w0.on && w1.on && !!w1.press && (w1.press.did === 'morning' || w1.press.did === 'healed') && w2.on && !!w2.press && w2.press.did === 'held' && !!w2.w && !w2.w.running && w3.t === w2.t,
+      JSON.stringify({ w0, w1, w2, w3 }));
+    await d.fr.evaluate(() => BohemiaMapCamp.road());
     await d.page.waitForTimeout(900);
     const br0 = await d.fr.evaluate(() => ({ on: BohemiaMapCamp.on(), campHours: BohemiaCondition.get().campHours, healed: BohemiaCondition.get().healed, t: T.day * 1440 + T.min,
       shown: (function () { const b = document.getElementById('campbtn'); return !!b && getComputedStyle(b).display !== 'none'; })() }));
     if (PH) { const h = await healReady(d, 'map'); br0.shown = !!h && h.shown && h.screen === 'map' && h.mark && /^heal/i.test(h.label); }
     await d.page.waitForTimeout(3000);
     const br1 = await d.fr.evaluate(() => ({ campHours: BohemiaCondition.get().campHours, healed: BohemiaCondition.get().healed, t: T.day * 1440 + T.min }));
-    ok(P + 'H6 BREAK CAMP (a press on the same button): the camp is gone, HEAL is back on the map, no more camp hours, the clock stops racing',
+    ok(P + 'H6 BACK ON THE ROAD (the phone\'s HIT THE ROAD, rule 642): the camp is gone, HEAL is back on the map, no more camp hours, the clock stops racing',
       !br0.on && br0.shown && br1.campHours === br0.campHours && (br1.t - br0.t) < 60 && br1.healed - br0.healed <= ((br1.t - br0.t) / 60) * (V('hp_per_hour_march') + V('cook_hp_per_hour')) * 25 + 0.01,
       'camp ' + (br0.on ? 'still up' : 'broken') + ', button ' + (br0.shown ? 'back' : 'gone') + '; camp hours ' + br0.campHours.toFixed(1) + ' -> ' + br1.campHours.toFixed(1) + '; clock +' + (br1.t - br0.t) + ' min in 3 s');
 

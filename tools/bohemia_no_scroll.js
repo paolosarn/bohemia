@@ -60,7 +60,8 @@ const SWEEP_SRC = `(() => {
   /* RULE 625(d) (Paolo 12/13, STORE THREE: 'we can have some scrolling elements'): a shop is one fixed screen; THEIR SHELF, YOUR BAG and the
      mend row each move inside their own box (data-shopbox) so the compare never moves; said like the hall's list, never a fault */
   const HIRELIST = el => (el.matches('#sheet .acts[data-hirelist]') && !!el.querySelector(':scope > .hire')) || (el.matches('#sheet .ns-bag[data-bagmoves]') && !!el.querySelector(':scope > #baggrid'))
-    || (el.matches('#sheet #shopbox [data-shopbox]') && !!el.querySelector(':scope > #baggrid, :scope > #shelfgrid, :scope > .act'));
+    || (el.matches('#sheet #shopbox [data-shopbox]') && !!el.querySelector(':scope > #baggrid, :scope > #shelfgrid, :scope > .act'))
+    || el.matches('#sheet[data-scrolls]:not(.ns-hall):not(.shopping)');   /* RULE 643(c) (Paolo 12/13, SAY LESS ONE: 'when in doubt allow me to scroll down'): a settlement's sheet whose rows do not fit scrolls, up and down; marked by the town's fit (slices/bohemia_ui_no_scroll.js townSheet) */
   const scrollsY = (el, cs) => /(auto|scroll|overlay)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1;
   const scrollsX = (el, cs) => /(auto|scroll|overlay)/.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 1;
   /* THE PAGE: the viewport takes the root's overflow, or the body's when the root's is visible */
@@ -98,7 +99,7 @@ const SWEEP_SRC = `(() => {
     if (!pressable(el) || !shown(el) || !live(el)) continue;
     npress++;
     const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, q = clipOf(el);
-    if (cx < q.l - 1 || cx > q.r + 1 || cy < q.t - 1 || cy > q.b + 1) off.push({ el: path(el), say: said(el), at: [Math.round(cx), Math.round(cy)], hire: (() => { const l = el.closest('#sheet .acts[data-hirelist], #sheet .ns-bag[data-bagmoves], #sheet #shopbox [data-shopbox]'); if (!l || !HIRELIST(l)) return false; const r2 = l.getBoundingClientRect(); return cx >= r2.left - 1 && cx <= r2.right + 1; })() });
+    if (cx < q.l - 1 || cx > q.r + 1 || cy < q.t - 1 || cy > q.b + 1) off.push({ el: path(el), say: said(el), at: [Math.round(cx), Math.round(cy)], hire: (() => { const l = el.closest('#sheet .acts[data-hirelist], #sheet .ns-bag[data-bagmoves], #sheet #shopbox [data-shopbox]') || el.closest('#sheet[data-scrolls]'); if (!l || !HIRELIST(l)) return false; const r2 = l.getBoundingClientRect(); return cx >= r2.left - 1 && cx <= r2.right + 1; })() });
   }
   return { url: location.pathname.split('/').pop(), glass: [W, H], page, boxes, off, presses: npress };
 })()`;
