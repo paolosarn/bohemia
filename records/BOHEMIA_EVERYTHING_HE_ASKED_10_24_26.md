@@ -1145,3 +1145,4 @@ Status: SHIPPED (on main and live), RUNNING (a lane is on it now), QUEUED (on a 
 | 1112 | 'You can't just fucking put like a black sign with a black stick underneath and call it a day... look at these three... It can never happen like this ever again' | 634(a)(b), screen law 13 and 14 | TOWN TWO; every lane | QUEUED |
 | 1113 | (screenshot at his own place BOHEMIA: YOU say 'This isn't our ground. We only build where we hold the land.') | bug, 632 | COORDINATOR fixed it (12/13a): a planted place is always his | BUILT |
 | 1114 | 'What's up with these old ass ugly assets... go on a hunt for these old ass assets throughout the game too... I see these guys load in before some of the other shit' | 634(d), screen law 15 | ASSETS ONE | QUEUED |
+| 1115 | 'How do I grow my inventory space again? You don't make it clear to the player how they can do that... So many things that are like this' | 635 | TEACH ONE | QUEUED |
