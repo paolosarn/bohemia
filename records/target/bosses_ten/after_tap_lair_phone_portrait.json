@@ -1,0 +1,348 @@
+{
+ "tag": "lair4",
+ "boss": "THE TAP",
+ "profile": "phone_portrait",
+ "map": [
+  {
+   "zoom": 0.3,
+   "tw": 5.4,
+   "place": {
+    "n": "THE TAP",
+    "key": "tower_before",
+    "painted": true,
+    "inCity": true,
+    "tw": 5.4,
+    "x": 189,
+    "y": 332,
+    "w": 5,
+    "h": 6,
+    "at": [
+     95,
+     65
+    ],
+    "known": true,
+    "down": false,
+    "named": false,
+    "beat": false
+   },
+   "plates": 1,
+   "cssPerCanvas": 1,
+   "lair": {
+    "key": "THE POT@77,44:kitchen:1;THE TAP@95,65:tower:0",
+    "painted": true,
+    "vbcKeyHasIt": true
+   },
+   "file": "lair4_tap_phone_portrait_1_lair_far.png",
+   "which": "far"
+  },
+  {
+   "zoom": 1.6,
+   "tw": 28.8,
+   "place": {
+    "n": "THE TAP",
+    "key": "tower_before",
+    "painted": true,
+    "inCity": true,
+    "tw": 28.8,
+    "x": 167,
+    "y": 319,
+    "w": 29,
+    "h": 30,
+    "at": [
+     95,
+     65
+    ],
+    "known": true,
+    "down": false,
+    "named": false,
+    "beat": false
+   },
+   "plates": 1,
+   "cssPerCanvas": 1,
+   "lair": {
+    "key": "THE POT@77,44:kitchen:1;THE TAP@95,65:tower:0",
+    "painted": true,
+    "vbcKeyHasIt": true
+   },
+   "file": "lair4_tap_phone_portrait_2_lair_mid.png",
+   "which": "mid"
+  },
+  {
+   "zoom": 4.2,
+   "tw": 75.6,
+   "place": {
+    "n": "THE TAP",
+    "key": "tower_before",
+    "painted": true,
+    "inCity": true,
+    "tw": 75.6,
+    "x": 119,
+    "y": 294,
+    "w": 76,
+    "h": 79,
+    "at": [
+     95,
+     65
+    ],
+    "known": true,
+    "down": false,
+    "named": false,
+    "beat": false
+   },
+   "plates": 1,
+   "cssPerCanvas": 1,
+   "lair": {
+    "key": "THE POT@77,44:kitchen:1;THE TAP@95,65:tower:0",
+    "painted": true,
+    "vbcKeyHasIt": true
+   },
+   "file": "lair4_tap_phone_portrait_3_lair_close.png",
+   "which": "close"
+  },
+  {
+   "zoom": 4.736,
+   "tw": 85.2,
+   "place": {
+    "n": "THE TAP",
+    "key": "tower_before",
+    "painted": true,
+    "inCity": true,
+    "tw": 75.6,
+    "x": 119,
+    "y": 294,
+    "w": 76,
+    "h": 79,
+    "at": [
+     95,
+     65
+    ],
+    "known": true,
+    "down": false,
+    "named": false,
+    "beat": false
+   },
+   "plates": 1,
+   "cssPerCanvas": 1,
+   "lair": {
+    "key": "THE POT@77,44:kitchen:1;THE TAP@95,65:tower:0",
+    "painted": true,
+    "vbcKeyHasIt": true
+   },
+   "file": "lair4_tap_phone_portrait_3b_lair_bare.png",
+   "which": "max"
+  },
+  {
+   "zoom": 4.2,
+   "tw": 75.6,
+   "place": {
+    "n": "THE TAP",
+    "key": "tower_before",
+    "painted": true,
+    "inCity": true,
+    "tw": 75.6,
+    "x": 119,
+    "y": 293,
+    "w": 76,
+    "h": 79,
+    "at": [
+     95,
+     65
+    ],
+    "known": true,
+    "down": false,
+    "named": false,
+    "beat": false
+   },
+   "plates": 1,
+   "cssPerCanvas": 1,
+   "lair": {
+    "key": "THE POT@77,44:kitchen:1;THE TAP@95,65:tower:0",
+    "painted": true,
+    "vbcKeyHasIt": true
+   },
+   "file": "lair4_tap_phone_portrait_3c_lair_back.png",
+   "which": "close"
+  },
+  {
+   "zoom": 0.3,
+   "tw": 5.4,
+   "place": {
+    "n": "THE TAP",
+    "key": "tower_after",
+    "painted": true,
+    "inCity": true,
+    "tw": 5.4,
+    "x": 190,
+    "y": 333,
+    "w": 5,
+    "h": 6,
+    "at": [
+     95,
+     65
+    ],
+    "known": true,
+    "down": true,
+    "named": false,
+    "beat": false
+   },
+   "plates": 0,
+   "cssPerCanvas": 1,
+   "lair": {
+    "key": "THE POT@77,44:kitchen:1;THE TAP@95,65:tower:1",
+    "painted": true,
+    "vbcKeyHasIt": true
+   },
+   "file": "lair4_tap_phone_portrait_7_after_far.png",
+   "which": "far"
+  },
+  {
+   "zoom": 1.6,
+   "tw": 28.8,
+   "place": {
+    "n": "THE TAP",
+    "key": "tower_after",
+    "painted": true,
+    "inCity": true,
+    "tw": 28.8,
+    "x": 167,
+    "y": 320,
+    "w": 29,
+    "h": 30,
+    "at": [
+     95,
+     65
+    ],
+    "known": true,
+    "down": true,
+    "named": false,
+    "beat": false
+   },
+   "plates": 0,
+   "cssPerCanvas": 1,
+   "lair": {
+    "key": "THE POT@77,44:kitchen:1;THE TAP@95,65:tower:1",
+    "painted": true,
+    "vbcKeyHasIt": true
+   },
+   "file": "lair4_tap_phone_portrait_8_after_mid.png",
+   "which": "mid"
+  },
+  {
+   "zoom": 4.2,
+   "tw": 75.6,
+   "place": {
+    "n": "THE TAP",
+    "key": "tower_after",
+    "painted": true,
+    "inCity": true,
+    "tw": 75.6,
+    "x": 120,
+    "y": 293,
+    "w": 76,
+    "h": 79,
+    "at": [
+     95,
+     65
+    ],
+    "known": true,
+    "down": true,
+    "named": true,
+    "beat": false
+   },
+   "plates": 0,
+   "cssPerCanvas": 1,
+   "lair": {
+    "key": "THE POT@77,44:kitchen:1;THE TAP@95,65:tower:1",
+    "painted": true,
+    "vbcKeyHasIt": true
+   },
+   "file": "lair4_tap_phone_portrait_9_after_close.png",
+   "which": "close"
+  },
+  {
+   "zoom": 4.736,
+   "tw": 85.2,
+   "place": {
+    "n": "THE TAP",
+    "key": "tower_after",
+    "painted": true,
+    "inCity": true,
+    "tw": 75.6,
+    "x": 120,
+    "y": 293,
+    "w": 76,
+    "h": 79,
+    "at": [
+     95,
+     65
+    ],
+    "known": true,
+    "down": true,
+    "named": true,
+    "beat": false
+   },
+   "plates": 0,
+   "cssPerCanvas": 1,
+   "lair": {
+    "key": "THE POT@77,44:kitchen:1;THE TAP@95,65:tower:1",
+    "painted": true,
+    "vbcKeyHasIt": true
+   },
+   "file": "lair4_tap_phone_portrait_9b_after_bare.png",
+   "which": "max"
+  },
+  {
+   "zoom": 4.2,
+   "tw": 75.6,
+   "place": {
+    "n": "THE TAP",
+    "key": "tower_after",
+    "painted": true,
+    "inCity": true,
+    "tw": 75.6,
+    "x": 119,
+    "y": 294,
+    "w": 76,
+    "h": 79,
+    "at": [
+     95,
+     65
+    ],
+    "known": true,
+    "down": true,
+    "named": true,
+    "beat": false
+   },
+   "plates": 0,
+   "cssPerCanvas": 1,
+   "lair": {
+    "key": "THE POT@77,44:kitchen:1;THE TAP@95,65:tower:1",
+    "painted": true,
+    "vbcKeyHasIt": true
+   },
+   "file": "lair4_tap_phone_portrait_9c_after_back.png",
+   "which": "close"
+  }
+ ],
+ "fight": null,
+ "errs": [],
+ "reached": {
+  "fell": [
+   "THE POT"
+  ],
+  "found": {
+   "x": 95,
+   "y": 64,
+   "bx": 95,
+   "by": 64,
+   "dk": "arterial"
+  }
+ },
+ "near": [
+  94,
+  62
+ ],
+ "paintedAfterMs": 25134,
+ "natural": 1,
+ "afterOnly": true
+}

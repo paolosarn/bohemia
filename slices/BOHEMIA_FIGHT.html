@@ -37,7 +37,7 @@
 <script src="bohemia_street_board.js"></script>  <script src="../engine/bohemia_fight_kinds.js"></script>  <!-- __THE_OLD_LAYOUT_THE_NEW_HOUSES__ (COMBAT TWO 11/7, rule 429(b)): WORLD THIRTEEN's one table, the map and the fight on one storey mix -->  <script src="bohemia_freeway_boards.js"></script>  <script src="bohemia_casino_floor.js"></script>  <script src="bohemia_flood_tunnels.js"></script>  <script src="bohemia_parking_garage.js"></script>  <script src="bohemia_big_inside.js"></script>  <!-- __THE_FLOOD_TUNNELS__ (COMBAT TWO 11/9, rule 440(a)): under the city -->  <!-- __THE_CASINO_FLOOR__ (COMBAT TWO 11/8, rule 416): the first big interior -->  <!-- __THE_FREEWAY_FIGHT__ (FREEWAY 11/7, rule 432): the deck, the overpass, the underpass, the interchange -->  <!-- __THE_BOARD_IS_THE_CITY_AT_THAT_SPOT__ (COMBAT TWO 11/6, rule 407(g) step one, ask line 450): the board laid from the map's own block -->
 <script src="bohemia_fight_face.js"></script>  <!-- __THE_FACE_SHOWS_UNDER_THE_HELMET__ (FIGHT SCREEN TWO 11/17, ask row 630): a face with head gear is framed so his eyes read -->
 <script src="bohemia_hover_card.js"></script>  <!-- HOVER ONE 12/12 (VAMILY rule 618): THE CARD UNDER THE FINGER, the one card; __THE_CARD_UNDER_THE_FINGER__ below says what a man is -->
-<script src="bohemia_boss_entrance.js"></script>  <!-- __THE_BOSS_ARRIVES__ (BOSSES 11/26, rule 482): his entrance, his name over him, his moment at half, his fall, drawn over the fight; no number changed -->
+<script src="bohemia_boss_entrance.js"></script>  <script src="bohemia_boss_boards.js"></script>  <!-- __HIS_GROUND_DRESSED__ (BOSSES TEN 12/13, rule 638(d)(e)): the board the fight deals, dressed for the boss from records/target/bb/boss_boards.json; after he falls only, now and then an ordinary fight near his old place wears it -->  <!-- __THE_BOSS_ARRIVES__ (BOSSES 11/26, rule 482): his entrance, his name over him, his moment at half, his fall, drawn over the fight; no number changed -->
 <script src="../engine/bohemia_formations.js"></script><script src="bohemia_lines_strip.js"></script>  <!-- __PICK_A_LINE__ (FORMATIONS TWO 12/10, rule 600): his saved lines (one module) and their strip at the fight's open (one module); the fight stands the picked one -->
 <script src="../engine/bohemia_champion.js"></script>  <!-- FIGHT SCREEN 4 11/27 (rule 493(c)): what the fight says about a champion, in one place: his title, why he is dangerous (measured), the prize on him -->
 <script src="bohemia_fight_why.js"></script>  <!-- __THE_WHY_LINE__ (FIGHT SCREEN 11/14, rule 449(a)): the chooser of the fight's one opening sentence; its table is records/target/bb/fight_reasons.json -->
@@ -663,7 +663,11 @@ function loadAll() {
     /* __EVERY_SHOT_IS_FELT__ (FIGHT SCREEN 11/14, rule 450(b)(c), ask row 622): the flash's own numbers, one file a modder edits; a fight
        without it plays as before with no flash (gates/every_shot_is_felt_gate.js holds the file) */
     .then(function () { return fetch('../records/target/bb/fight_shot.json', FRESH).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); })
-    .then(function (k) { DB.shot = k && k.white && k.barrel ? k : null; });
+    .then(function (k) { DB.shot = k && k.white && k.barrel ? k : null; })
+    /* __HIS_GROUND_DRESSED__ (BOSSES TEN 12/13, rule 638(d)(e)): every boss's dressing, one file a modder edits; a fight without it
+       deals his board plain, as before */
+    .then(function () { return fetch('../records/target/bb/boss_boards.json', FRESH).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); })
+    .then(function (k) { DB.bossBoards = k && k.bosses ? k : null; });
 }
 /* COMBAT FOUR 11/26 (rule 480(c), the brain's long moves): the path's pieces are worked out once a path, never split again (R was a tenth
    of all of AUTO's thinking); the rows are still walked fresh every call, so a row a mod, a slider or a gate changes is read as it is now */
@@ -3248,6 +3252,50 @@ const FIGHT = (function () {
     d.handCols = S.cols ? S.cols.slice() : null;
     return { boardDef: d, w: S.w, h: S.h, cols: d.handCols, night: !!S.night, power: !!S.power, name: B.name || null, seed: SEED >>> 0 };
   }
+  /* ==== __HIS_GROUND_DRESSED__ (BOSSES TEN 12/13, VAMILY rule 638 (a)(d)(e); Paolo 12/13: 'it's not even like a semi-customized
+     version of the combat map we already have... Each boss doesn't need its own fight map. Just even some customization to the maps
+     already'). MEASURED BEFORE (records/target/bosses_ten/before_*): THE POT dealt 'suburb + lots + main', THE TAP 'strip + suburb +
+     lots', nothing of a kitchen or a pump house on either. NOW the board this fight deals (whatever dealt it) is dressed for the boss
+     whose fight it is (opts.boss.n), or, after he fell only, for the boss whose old place this ordinary fight is near (opts.echo, the
+     map's roll, slices/bohemia_bosses.js): his things across his front and behind his line, his raised thing as high ground, his fires,
+     his lamps (slices/bohemia_boss_boards.js dress, records/target/bb/boss_boards.json). Nothing of the deal's dice moves (the dressing
+     rolls on the board's own blocks). A blocking piece that would cut the two lines apart is taken back. S.boardDef.dress says what
+     was done, for the gate and the camp's board after (a board handed whole keeps its dressing and is never dressed twice). ==== */
+  function bossDress(opts) {
+    const BB = typeof window !== 'undefined' ? window.BohemiaBossBoards : null, D = DB.bossBoards, B = S.boardDef;
+    if (!BB || !D || !B || !Array.isArray(B.terrain) || B.dress || S.handed) return null;
+    const echo = !opts.boss && opts.echo && opts.echo.fallen === true ? opts.echo : null;   /* rule 638(e): the map rolls it, only for a boss who fell */
+    const n = opts.boss ? (opts.boss.n || opts.boss.name) : echo ? echo.n : null, row = n ? BB.rowOf(D, n) : null;
+    if (!row || row.fight === false) return null;
+    const G = DB.ground, tm = G.tile_metres;
+    B.terrain = B.terrain.map(function (r) { return r.slice(); }); B.cover = (B.cover || []).slice(); B.lights = (B.lights || []).map(function (l) { return Object.assign({}, l); });
+    let out = null;
+    try { out = BB.dress({ w: S.w, h: S.h, cols: (S.cols || R('ours.start_cols')).slice(), mid: S.rowMid != null ? S.rowMid : (S.h - 1) / 2, terrain: B.terrain, cover: B.cover, lights: B.lights,
+      tm: tm, pxm: G.px_per_metre, pym: G.tile_px[1] / tm, def: pieceDef, seed: JSON.stringify(B.blocks || B.name || '') + ':' + S.w + 'x' + S.h, row: row, echo: !!echo }); }
+    catch (e) { S.dressErr = String(e && e.message || e); return null; }
+    /* nearer the camera drawn later: the board's pieces by their row (a stable sort keeps each row's own order) */
+    const rowOf = function (c) { return c.ty != null ? c.ty : Math.floor(c.y_m / tm); };
+    B.cover = B.cover.map(function (c, i) { return { c: c, i: i }; }).sort(function (a, b) { return rowOf(a.c) - rowOf(b.c) || a.i - b.i; }).map(function (q) { return q.c; });
+    applyBoard(B);
+    let back = 0;
+    while (!connected() && back < 12) {   /* never two halves: his blocking things come off, the last laid first */
+      let k = -1; for (let i = B.cover.length - 1; i >= 0; i--) if (B.cover[i].boss && B.cover[i].blocking) { k = i; break; }
+      if (k < 0) break; B.cover.splice(k, 1); back++; applyBoard(B);
+    }
+    B.dress = { n: n, his: row.his || null, echo: !!echo, walks: connected(), placed: out.placed.length, swapped: out.placed.filter(function (p) { return p.swapped; }).length, high: out.high.length,
+      fires: out.fires, lamps: out.lamps, takenBack: back, pieces: B.cover.filter(function (c) { return c.boss; }).map(function (c) { return c.piece; }), skipped: out.skipped,
+      at: B.cover.filter(function (c) { return c.boss; }).map(function (c) { return c.piece + '@' + c.tx + ',' + c.ty + ':' + c.zone; }), highAt: out.high.filter(function (t) { return B.terrain[t[1]][t[0]] === 'height'; }) };
+    return B.dress;
+  }
+  function bossDressCrew(band, ours, opts) {
+    const BB = typeof window !== 'undefined' ? window.BohemiaBossBoards : null, Dr = S.boardDef && S.boardDef.dress;
+    if (!BB || !Dr || Dr.echo || !opts.boss || !DB.bossBoards) return null;
+    const row = BB.rowOf(DB.bossBoards, Dr.n); if (!row) return null;
+    const all = ours.concat(band);
+    const free = function (x, y) { return passable(x, y) && meets(x, y) && !all.some(function (u) { return u.x === x && u.y === y; }); };
+    try { Dr.crew = BB.crew(row, band, S.cols[1], S.w, S.h, free, function (x, y) { return level(x, y) > 0; }, Dr.highAt || []); } catch (e) { S.dressErr = String(e && e.message || e); }
+    return Dr.crew || null;
+  }
   function boardHanded(B) {
     if (!B || !Array.isArray(B.terrain) || !B.terrain.length || !Array.isArray(B.terrain[0])) { S.handErr = 'no board'; return false; }
     const was = [S.w, S.h, S.cols, S.crop];
@@ -3519,6 +3567,7 @@ const FIGHT = (function () {
       if (fromMap && !opts.flat && !S.boardDef.own) S.boardDef.groundFit = fitCover(S.ground.ground);   /* a place's own board is built, never thinned or filled */
       if (!opts.flat && opts.houses !== false) housesIn(opts, cx, cy);   /* __THE_OLD_LAYOUT_THE_NEW_HOUSES__: the template's layout, the new houses in it */
     }
+    if (!opts.flat) bossDress(opts);   /* __HIS_GROUND_DRESSED__: his board dressed for him (or an echo of him, after he fell) */
     if (seeded) SEED = dice;
     S.fire = []; S.smoke = []; S.sparkSeen = {}; S.calls = []; S.drones = []; S.spot = {}; S.dronesSent = 0;   /* __ARMORY_THREE__ */   /* BESTIARY 11/20: a spotter's called ground never outlives its fight */   /* THE CELL VEST: the burning ground, the smoke, who has seen one go off */
     /* GROUND THAT IS ALREADY BURNING (COMBAT MAPS 3, rule 341: the landfill's gas): a piece whose def says burning stands on a
@@ -3712,6 +3761,7 @@ const FIGHT = (function () {
     S.formation = formationNow();
     if ((st === 'camp' || st === 'pincer') && S.boardDef.camp) { placeOwnStart(bandUnits, st, S.boardDef.camp); placeBack(bandUnits); }   /* __ROOM_TO_RUN__: the camp and the pincer keep the head start too (measured: 145 of 753 dire wolves in 200 beast fights stood on the gap's line, columns 11 and 12) */
     else { place(bandUnits, S.cols[1], 1); placeBack(bandUnits); }   /* rule 256(a): the fast ones start back by their extra run */
+    bossDressCrew(bandUnits, crewUnits.concat(staffUnits), opts);   /* __HIS_GROUND_DRESSED__: his men where his lesson plays (up high, or him behind his line) */
     /* __THE_PARKING_GARAGE__: THEY HOLD THE GALLERY (COMBAT THREE 11/11; measured: with both lines on the low bay nobody of either
        side stood on the high bay in the first three rounds of 12 AUTO fights, half the board unused). A board whose start is
        'gallery' is somebody's ground: the band's shooters and its back line, and men enough to make a third of the band (the

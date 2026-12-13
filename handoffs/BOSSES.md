@@ -1,5 +1,33 @@
 # BOSSES (written only by the BOSSES lane)
 
+## BOSSES TEN, 12/13/26 LATEST: EVERY BOSS ON HIS OWN GROUND, AND HIS LAIR IS PART OF THE CITY (BUILD 12/13s): VAMILY RULE 638 (a) TO (e)
+Record: records/BOHEMIA_BOSSES_TEN_HIS_GROUND_DRESSED_12_13_26.md. Gate HIS GROUND, DRESSED 24/0 (new, registered, about 4 min:
+gates/his_ground_dressed_gate.js). Pictures records/target/bosses_ten/ (before_pot_*, before_tap_*: the lair at three zooms, his door,
+his board; after_*; the tools tools/bohemia_bosses_ten_shots.js <tag> '<boss>' [profile] (AFTER=1 adds his fall) and
+tools/bohemia_bosses_ten_boards.js <tag> '<bosses>' (PLAIN=1 the same boards undressed)).
+- HIS GROUND (a)(d): records/target/bb/boss_boards.json, a row a boss (all 23; THE MIDWIFE fight:false): front, back, deco, high,
+  fires, lamps, crew, colour. slices/bohemia_boss_boards.js dress/crew (pure); slices/BOHEMIA_FIGHT.html __HIS_GROUND_DRESSED__:
+  DB.bossBoards at load, bossDress(opts) at the end of dealBoard (opts.boss.n, or opts.echo with fallen:true), bossDressCrew after
+  place(bandUnits). S.boardDef.dress {n, echo, walks, placed, swapped, high, fires, lamps, at, highAt, crew, skipped}. Only finished
+  insides' kit pieces (86 kinds), litter swapped first, blocking ones taken back if the board would split.
+- THE ECHO (e): slices/bohemia_bosses.js (37) wraps cityHandOver: msg.echo from BohemiaBossBoards.echoFor (the fallen list only, the
+  cell and the day, one in echo.one_in within echo.near_blocks, never his day); BOHEMIA_ALPHA_0_9.html nfOpts passes d.echo (one line).
+  BohemiaBosses.last().echo is the last roll.
+- THE LAIR (b): BOHEMIA_CITY_WORLD.html vbLairShape (a pure helper in vbWorker's list; 23 shapes before/after), the twLand case
+  'lair', vbLairsInput (found bosses as one-block town-painter places, key ':L'), vbTownsAndLairs (city and tiles), window.VB_LAIRS
+  .painted(n). slices/bohemia_bosses.js lairs() (a fall before its beat's wipe is still before), repaint() (asks vbCityReady now, waits
+  out one in flight), placeAt passes over blocks the painter cannot build (water, freeway, rail, road), draw() lays no picture where
+  VB_LAIRS exists (waiting entries until the painting lands), wipeLive() for the beat. The old pictures stay for a map with no painter.
+- RE-AIMED: BOSSES ACT ONE A2 takes pl.waiting (his place is being painted). RUN THIS ROUND: HIS GROUND, DRESSED 24/0, DEMO BUILD 25/0,
+  PAGES PUBLISH 31/0, THE MAP STANDS UP 13/0, A BOSS IS A FIXED FIGHT 22/0 alone, VOTE TAB 63/3 (others' cards). RED, NOT MINE: EVERY
+  BOSS HIS OWN MOUTH M7 (the tracker line, red the same on clean main 8d6b9b15e), FACTION TOWNS (quarantined stale).
+- NOT RUN (long solo walks): BOSSES ACT ONE, THE FIRST BOSS CHANGES THE MAP, THE TAP/FILTER/NEXT THREE, EVERY BOSS HOLDS ITS FRAMES.
+- NEXT: (1) run the long walks one at a time (A2 and A5i read drew.places, which now waits for the painting); (2) PLUMBER: the
+  painting's land time after a find on a phone; (3) denser dressing where a board is mostly buildings (THE POT on the strip: his
+  things fit only the open rows); (4) TUNING: echo one_in 20, near 6.
+[bb Battle Brothers' legendary places are fought on the world's own terrain with the place's own set pieces stood on it]
+[analog horror: the kitchen is still on the map after he is dead, the stack cold, and the tables on his street are still set]
+
 ## BOSSES SEVEN, 12/12/26 LATEST: EVERY BOSS PAYS AT YOUR PLACE, NOTHING ON THE PHONE OR THE MAP (BUILD 12/12y; u, v, w, x went to PHONE ONE, CITY ONE, EVENTS ONE, HUNT ONE): VAMILY RULE 568(b)
 Record (rule 556, its own commit 1c3ffd2f7 before the build): records/BOHEMIA_BOSSES_SEVEN_EVERY_BOSS_PAYS_AT_HIS_PLACE_12_12_26.md (the 23 verbs
 and the 13 after-fall map bonuses measured; Battle Brothers' retinue, Valheim's base half without its Forsaken power, Stardew's bundles; the

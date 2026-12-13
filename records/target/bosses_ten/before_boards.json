@@ -1,0 +1,122 @@
+{
+ "tag": "before",
+ "profile": "phone_portrait",
+ "kept": true,
+ "boards": [
+  {
+   "board": "strip + main + lots",
+   "size": [
+    20,
+    15
+   ],
+   "cols": [
+    5,
+    11
+   ],
+   "dress": null,
+   "his": {},
+   "him": [
+    11,
+    7
+   ],
+   "n": "THE POT",
+   "file": "before_board_pot.png"
+  },
+  {
+   "board": "scrub + landfill + wash",
+   "size": [
+    20,
+    15
+   ],
+   "cols": [
+    5,
+    11
+   ],
+   "dress": null,
+   "his": {},
+   "him": [
+    11,
+    7
+   ],
+   "n": "THE TAP",
+   "file": "before_board_tap.png"
+  },
+  {
+   "board": "shore + landfill + scrub",
+   "size": [
+    20,
+    15
+   ],
+   "cols": [
+    5,
+    11
+   ],
+   "dress": null,
+   "his": {},
+   "him": [
+    11,
+    7
+   ],
+   "n": "THE FILTER",
+   "file": "before_board_filter.png"
+  },
+  {
+   "board": "scrub + landfill + wash",
+   "size": [
+    20,
+    15
+   ],
+   "cols": [
+    5,
+    11
+   ],
+   "dress": null,
+   "his": {},
+   "him": [
+    11,
+    7
+   ],
+   "n": "THE BURN",
+   "file": "before_board_burn.png"
+  },
+  {
+   "board": "strip + ruin + main + lots",
+   "size": [
+    20,
+    15
+   ],
+   "cols": [
+    5,
+    11
+   ],
+   "dress": null,
+   "his": {},
+   "him": [
+    11,
+    7
+   ],
+   "n": "THE SURVEYOR",
+   "file": "before_board_surveyor.png"
+  },
+  {
+   "board": "strip + main",
+   "size": [
+    20,
+    15
+   ],
+   "cols": [
+    5,
+    11
+   ],
+   "dress": null,
+   "his": {},
+   "him": [
+    11,
+    7
+   ],
+   "n": "THE CLIMB",
+   "file": "before_board_climb.png"
+  }
+ ],
+ "errs": []
+}

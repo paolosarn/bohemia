@@ -1,0 +1,581 @@
+{
+ "tag": "after",
+ "profile": "phone_portrait",
+ "kept": true,
+ "boards": [
+  {
+   "board": "strip + main + lots",
+   "size": [
+    20,
+    15
+   ],
+   "cols": [
+    5,
+    11
+   ],
+   "dress": {
+    "n": "THE POT",
+    "his": "THE KITCHEN LINE",
+    "echo": false,
+    "walks": true,
+    "placed": 14,
+    "swapped": 2,
+    "high": 0,
+    "fires": 2,
+    "lamps": 0,
+    "takenBack": 0,
+    "pieces": [
+     "mall_tables",
+     "sm_coolers",
+     "bp_condiments",
+     "ts_hotcase",
+     "st_supplies",
+     "bp_condiments",
+     "fh_kitchen",
+     "mall_tables",
+     "ts_cooler",
+     "sm_coolers",
+     "sm_picnic",
+     "ts_water",
+     "sm_picnic",
+     "sm_foodstand"
+    ],
+    "skipped": [],
+    "at": [
+     "mall_tables@10,4:front",
+     "sm_coolers@11,4:deco",
+     "bp_condiments@10,5:front",
+     "ts_hotcase@13,5:back",
+     "st_supplies@11,5:deco",
+     "bp_condiments@14,5:deco",
+     "fh_kitchen@13,7:back",
+     "mall_tables@10,7:front",
+     "ts_cooler@14,7:back",
+     "sm_coolers@11,7:deco",
+     "sm_picnic@12,7:deco",
+     "ts_water@9,8:deco",
+     "sm_picnic@9,8:front",
+     "sm_foodstand@13,9:back"
+    ],
+    "highAt": [],
+    "crew": [
+     {
+      "kind": "militia_captain",
+      "boss": true,
+      "from": [
+       11,
+       7
+      ],
+      "to": [
+       12,
+       7
+      ],
+      "why": "behind his line"
+     }
+    ]
+   },
+   "his": {
+    "mall_tables": 2,
+    "sm_coolers": 2,
+    "bp_condiments": 2,
+    "ts_hotcase": 1,
+    "st_supplies": 1,
+    "fh_kitchen": 1,
+    "ts_cooler": 1,
+    "sm_picnic": 2,
+    "ts_water": 1,
+    "sm_foodstand": 1
+   },
+   "him": [
+    12,
+    7
+   ],
+   "n": "THE POT",
+   "file": "after_board_pot.png"
+  },
+  {
+   "board": "scrub + landfill + wash",
+   "size": [
+    20,
+    15
+   ],
+   "cols": [
+    5,
+    11
+   ],
+   "dress": {
+    "n": "THE TAP",
+    "his": "THE PUMP HOUSE",
+    "echo": false,
+    "walks": true,
+    "placed": 15,
+    "swapped": 2,
+    "high": 2,
+    "fires": 0,
+    "lamps": 0,
+    "takenBack": 0,
+    "pieces": [
+     "st_rig",
+     "ts_water",
+     "fd_valves",
+     "fd_daytank",
+     "fd_valves",
+     "fd_pipes",
+     "fd_pump",
+     "ts_water",
+     "fd_cans",
+     "fd_cans",
+     "fd_pipes",
+     "fd_manifold",
+     "wh_drums",
+     "ts_water",
+     "st_rig"
+    ],
+    "skipped": [],
+    "at": [
+     "st_rig@11,4:high",
+     "ts_water@10,5:deco",
+     "fd_valves@10,6:front",
+     "fd_daytank@13,6:back",
+     "fd_valves@14,6:deco",
+     "fd_pipes@10,7:front",
+     "fd_pump@13,7:back",
+     "ts_water@14,7:back",
+     "fd_cans@11,7:deco",
+     "fd_cans@12,7:deco",
+     "fd_pipes@10,8:front",
+     "fd_manifold@13,9:back",
+     "wh_drums@10,9:deco",
+     "ts_water@14,9:deco",
+     "st_rig@11,10:high"
+    ],
+    "highAt": [
+     [
+      11,
+      4
+     ],
+     [
+      11,
+      10
+     ]
+    ],
+    "crew": [
+     {
+      "kind": "brigand_poacher",
+      "boss": false,
+      "from": [
+       12,
+       7
+      ],
+      "to": [
+       11,
+       4
+      ],
+      "why": "up high, where his lesson plays"
+     },
+     {
+      "kind": "brigand_poacher",
+      "boss": false,
+      "from": [
+       12,
+       6
+      ],
+      "to": [
+       11,
+       10
+      ],
+      "why": "up high, where his lesson plays"
+     }
+    ]
+   },
+   "his": {
+    "st_rig": 2,
+    "ts_water": 3,
+    "fd_valves": 2,
+    "fd_daytank": 1,
+    "fd_pipes": 2,
+    "fd_pump": 1,
+    "fd_cans": 2,
+    "fd_manifold": 1,
+    "wh_drums": 1
+   },
+   "him": [
+    11,
+    7
+   ],
+   "n": "THE TAP",
+   "file": "after_board_tap.png"
+  },
+  {
+   "board": "shore + landfill + scrub",
+   "size": [
+    20,
+    15
+   ],
+   "cols": [
+    5,
+    11
+   ],
+   "dress": {
+    "n": "THE FILTER",
+    "his": "THE SETTLING TANKS",
+    "echo": false,
+    "walks": true,
+    "placed": 11,
+    "swapped": 2,
+    "high": 0,
+    "fires": 0,
+    "lamps": 0,
+    "takenBack": 0,
+    "pieces": [
+     "wh_drums",
+     "fd_valves",
+     "pw_rotor",
+     "fd_valves",
+     "fd_pipes",
+     "pw_unit",
+     "cp_hoods",
+     "fd_pipes",
+     "nb_transformers",
+     "bt_cooling",
+     "wh_drums"
+    ],
+    "skipped": [],
+    "at": [
+     "wh_drums@10,5:deco",
+     "fd_valves@10,6:front",
+     "pw_rotor@13,6:back",
+     "fd_valves@14,6:deco",
+     "fd_pipes@10,7:front",
+     "pw_unit@13,7:back",
+     "cp_hoods@14,7:back",
+     "fd_pipes@11,7:deco",
+     "nb_transformers@12,7:deco",
+     "bt_cooling@13,9:back",
+     "wh_drums@14,9:deco"
+    ],
+    "highAt": [],
+    "crew": [
+     {
+      "kind": "necromancer",
+      "boss": true,
+      "from": [
+       11,
+       7
+      ],
+      "to": [
+       12,
+       7
+      ],
+      "why": "behind his line"
+     }
+    ]
+   },
+   "his": {
+    "wh_drums": 2,
+    "fd_valves": 2,
+    "pw_rotor": 1,
+    "fd_pipes": 2,
+    "pw_unit": 1,
+    "cp_hoods": 1,
+    "nb_transformers": 1,
+    "bt_cooling": 1
+   },
+   "him": [
+    12,
+    7
+   ],
+   "n": "THE FILTER",
+   "file": "after_board_filter.png"
+  },
+  {
+   "board": "scrub + landfill + wash",
+   "size": [
+    20,
+    15
+   ],
+   "cols": [
+    5,
+    11
+   ],
+   "dress": {
+    "n": "THE BURN",
+    "his": "THE FUEL YARD",
+    "echo": false,
+    "walks": true,
+    "placed": 13,
+    "swapped": 2,
+    "high": 1,
+    "fires": 3,
+    "lamps": 0,
+    "takenBack": 0,
+    "pieces": [
+     "fd_berm",
+     "ts_drums",
+     "fd_cans",
+     "fd_daytank",
+     "fd_cans",
+     "fd_drums",
+     "fd_tanker",
+     "fd_cans",
+     "fd_drums",
+     "ar_drums",
+     "fd_arm",
+     "wh_drums",
+     "ar_drums"
+    ],
+    "skipped": [],
+    "at": [
+     "fd_berm@11,4:high",
+     "ts_drums@10,5:deco",
+     "fd_cans@10,6:front",
+     "fd_daytank@13,6:back",
+     "fd_cans@14,6:deco",
+     "fd_drums@10,7:front",
+     "fd_tanker@13,7:back",
+     "fd_cans@11,7:deco",
+     "fd_drums@14,7:deco",
+     "ar_drums@10,8:front",
+     "fd_arm@13,9:back",
+     "wh_drums@10,9:deco",
+     "ar_drums@14,9:deco"
+    ],
+    "highAt": [
+     [
+      11,
+      4
+     ]
+    ],
+    "crew": []
+   },
+   "his": {
+    "fd_berm": 1,
+    "ts_drums": 1,
+    "fd_cans": 3,
+    "fd_daytank": 1,
+    "fd_drums": 2,
+    "fd_tanker": 1,
+    "ar_drums": 2,
+    "fd_arm": 1,
+    "wh_drums": 1
+   },
+   "him": [
+    11,
+    7
+   ],
+   "n": "THE BURN",
+   "file": "after_board_burn.png"
+  },
+  {
+   "board": "strip + ruin + main + lots",
+   "size": [
+    20,
+    15
+   ],
+   "cols": [
+    5,
+    11
+   ],
+   "dress": {
+    "n": "THE SURVEYOR",
+    "his": "THE SURVEY OFFICE",
+    "echo": false,
+    "walks": true,
+    "placed": 11,
+    "swapped": 2,
+    "high": 2,
+    "fires": 0,
+    "lamps": 0,
+    "takenBack": 0,
+    "pieces": [
+     "hg_stairs",
+     "ch_files",
+     "ch_cameras",
+     "ch_files",
+     "lb_bookcart",
+     "jo_desks",
+     "lb_table",
+     "jo_desks",
+     "ch_files",
+     "lb_bookcart",
+     "hg_stairs"
+    ],
+    "skipped": [],
+    "at": [
+     "hg_stairs@11,2:high",
+     "ch_files@10,6:front",
+     "ch_cameras@13,6:back",
+     "ch_files@11,6:deco",
+     "lb_bookcart@14,6:deco",
+     "jo_desks@10,7:front",
+     "lb_table@13,7:back",
+     "jo_desks@14,7:deco",
+     "ch_files@13,8:back",
+     "lb_bookcart@10,8:deco",
+     "hg_stairs@11,10:high"
+    ],
+    "highAt": [
+     [
+      11,
+      2
+     ],
+     [
+      11,
+      10
+     ]
+    ],
+    "crew": [
+     {
+      "kind": "bounty_hunter_marksman",
+      "boss": false,
+      "from": [
+       11,
+       6
+      ],
+      "to": [
+       11,
+       2
+      ],
+      "why": "up high, where his lesson plays"
+     },
+     {
+      "kind": "bounty_hunter_marksman",
+      "boss": false,
+      "from": [
+       11,
+       8
+      ],
+      "to": [
+       11,
+       10
+      ],
+      "why": "up high, where his lesson plays"
+     }
+    ]
+   },
+   "his": {
+    "hg_stairs": 2,
+    "ch_files": 3,
+    "ch_cameras": 1,
+    "lb_bookcart": 2,
+    "jo_desks": 2,
+    "lb_table": 1
+   },
+   "him": [
+    11,
+    7
+   ],
+   "n": "THE SURVEYOR",
+   "file": "after_board_surveyor.png"
+  },
+  {
+   "board": "strip + main",
+   "size": [
+    20,
+    15
+   ],
+   "cols": [
+    5,
+    11
+   ],
+   "dress": {
+    "n": "THE CLIMB",
+    "his": "THE HOIST",
+    "echo": false,
+    "walks": true,
+    "placed": 13,
+    "swapped": 1,
+    "high": 2,
+    "fires": 0,
+    "lamps": 0,
+    "takenBack": 0,
+    "pieces": [
+     "st_rig",
+     "wh_pallets",
+     "wh_cage",
+     "wh_pallets",
+     "wh_pallets",
+     "pw_hook",
+     "pw_cable",
+     "pw_spares",
+     "pw_cable",
+     "pw_spares",
+     "pw_cable",
+     "hall_container",
+     "hg_stairs"
+    ],
+    "skipped": [],
+    "at": [
+     "st_rig@11,4:high",
+     "wh_pallets@10,5:front",
+     "wh_cage@13,5:back",
+     "wh_pallets@11,5:deco",
+     "wh_pallets@14,5:deco",
+     "pw_hook@13,7:back",
+     "pw_cable@10,7:front",
+     "pw_spares@14,7:back",
+     "pw_cable@11,7:deco",
+     "pw_spares@12,7:deco",
+     "pw_cable@14,8:deco",
+     "hall_container@13,9:back",
+     "hg_stairs@11,11:high"
+    ],
+    "highAt": [
+     [
+      11,
+      4
+     ],
+     [
+      11,
+      11
+     ]
+    ],
+    "crew": [
+     {
+      "kind": "brigand_marksman",
+      "boss": false,
+      "from": [
+       12,
+       7
+      ],
+      "to": [
+       11,
+       4
+      ],
+      "why": "up high, where his lesson plays"
+     },
+     {
+      "kind": "brigand_marksman",
+      "boss": false,
+      "from": [
+       12,
+       5
+      ],
+      "to": [
+       11,
+       11
+      ],
+      "why": "up high, where his lesson plays"
+     }
+    ]
+   },
+   "his": {
+    "st_rig": 1,
+    "wh_pallets": 3,
+    "wh_cage": 1,
+    "pw_hook": 1,
+    "pw_cable": 3,
+    "pw_spares": 2,
+    "hall_container": 1,
+    "hg_stairs": 1
+   },
+   "him": [
+    11,
+    7
+   ],
+   "n": "THE CLIMB",
+   "file": "after_board_climb.png"
+  }
+ ],
+ "errs": []
+}

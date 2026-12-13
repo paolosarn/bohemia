@@ -1,0 +1,586 @@
+{
+ "draft": true,
+ "about": "BOSSES TEN 12/13 (VAMILY rule 638 (a)(d)(e)): each boss's fight is the board the fight already deals, DRESSED for him from this row: front (his trade's things in a row across his front, cover for his men), back (his place behind his line, one cluster), deco (the small things of his trade, each on an open tile beside one of his things, else in among it, one to a tile at most: the sixth votes' 'one car some, three cars more' holds), high (a raised thing whose tile is high ground), fires (his fires, live all night), lamps (his side's lamps all live or all dead), crew (who starts up high, whether he stands behind his line). Every piece is a finished piece of the insides' kits (slices/fight_ground/<inside>/, slices/fight_ground/insides.json); the litter nearest each spot is swapped for it first. A modder adds or changes a row here; the fight reads it at load (slices/bohemia_boss_boards.js). Rows are first attempts, draft:true; TUNING owns the echo's shape. colour: his own, faded (rule 159), the accent of his place where the city's painter builds it into the map (rule 638(b), BOHEMIA_CITY_WORLD.html vbLairShape) and of his flag, pot or sign there.",
+ "echo": {
+  "one_in": 20,
+  "near_blocks": 6,
+  "after_only": true,
+  "note": "638(e): after he falls only, an ordinary fight within near_blocks of his old place is dealt dressed like his, one fight in one_in, rolled on the fight's cell and day; never before he dies, never the day he falls. TUNING owns the numbers."
+ },
+ "bosses": {
+  "THE POT": {
+   "n": "THE POT",
+   "his": "THE KITCHEN LINE",
+   "colour": "#9a5a32",
+   "front": [
+    "mall_tables",
+    "bp_condiments",
+    "sm_picnic",
+    "mall_tables"
+   ],
+   "back": [
+    "fh_kitchen",
+    "ts_hotcase",
+    "sm_foodstand",
+    "ts_cooler"
+   ],
+   "deco": [
+    "sm_coolers",
+    "st_supplies",
+    "ts_water",
+    "sm_coolers",
+    "sm_picnic",
+    "bp_condiments"
+   ],
+   "fires": 2,
+   "crew": {
+    "boss": "back"
+   },
+   "why": "his cooks hold the serving line, tables across his front; he stands behind it at the stove with the lid; two cook fires burn all night"
+  },
+  "THE TAP": {
+   "n": "THE TAP",
+   "his": "THE PUMP HOUSE",
+   "colour": "#8e3a30",
+   "front": [
+    "fd_pipes",
+    "fd_valves",
+    "fd_pipes"
+   ],
+   "back": [
+    "fd_pump",
+    "fd_daytank",
+    "fd_manifold",
+    "ts_water"
+   ],
+   "deco": [
+    "fd_cans",
+    "ts_water",
+    "wh_drums",
+    "fd_cans",
+    "fd_valves",
+    "ts_water"
+   ],
+   "high": [
+    "st_rig",
+    "st_rig"
+   ],
+   "lamps": "dead",
+   "crew": {
+    "high": [
+     "brigand_poacher"
+    ]
+   },
+   "why": "his two shooters start up on the tower's legs, the pipes and valves in front of his men; the pump and the tank behind; the lamps dead"
+  },
+  "THE FILTER": {
+   "n": "THE FILTER",
+   "his": "THE SETTLING TANKS",
+   "colour": "#6f8a3c",
+   "front": [
+    "fd_pipes",
+    "fd_valves"
+   ],
+   "back": [
+    "pw_unit",
+    "pw_rotor",
+    "bt_cooling",
+    "cp_hoods"
+   ],
+   "deco": [
+    "fd_pipes",
+    "wh_drums",
+    "nb_transformers",
+    "fd_valves",
+    "wh_drums"
+   ],
+   "lamps": "live",
+   "crew": {
+    "boss": "back"
+   },
+   "why": "the keeper stands back among his tanks and his machines walk in front; the plant still has power, every lamp on his side lit"
+  },
+  "THE BURN": {
+   "n": "THE BURN",
+   "his": "THE FUEL YARD",
+   "colour": "#b0602a",
+   "front": [
+    "fd_drums",
+    "fd_cans",
+    "ar_drums"
+   ],
+   "back": [
+    "fd_tanker",
+    "fd_daytank",
+    "fd_arm"
+   ],
+   "deco": [
+    "fd_cans",
+    "ts_drums",
+    "wh_drums",
+    "fd_drums",
+    "fd_cans",
+    "ar_drums"
+   ],
+   "high": [
+    "fd_berm"
+   ],
+   "fires": 3,
+   "lamps": "dead",
+   "why": "drums and jerry cans across his front, the tanker and the tank behind a berm; his three burn barrels are the only light"
+  },
+  "THE SURVEYOR": {
+   "n": "THE SURVEYOR",
+   "his": "THE SURVEY OFFICE",
+   "colour": "#a58a3a",
+   "front": [
+    "jo_desks",
+    "ch_files"
+   ],
+   "back": [
+    "lb_table",
+    "ch_cameras",
+    "ch_files"
+   ],
+   "deco": [
+    "lb_bookcart",
+    "ch_files",
+    "jo_desks",
+    "lb_bookcart"
+   ],
+   "high": [
+    "hg_stairs",
+    "hg_stairs"
+   ],
+   "crew": {
+    "high": [
+     "bounty_hunter_marksman"
+    ]
+   },
+   "why": "his two spotters start up the stairs where a shot reaches farther; his desks and files in front, the tripods behind"
+  },
+  "THE CLIMB": {
+   "n": "THE CLIMB",
+   "his": "THE HOIST",
+   "colour": "#9c8240",
+   "front": [
+    "pw_cable",
+    "wh_pallets"
+   ],
+   "back": [
+    "pw_hook",
+    "wh_cage",
+    "hall_container",
+    "pw_spares"
+   ],
+   "deco": [
+    "pw_cable",
+    "wh_pallets",
+    "pw_spares",
+    "wh_pallets",
+    "pw_cable"
+   ],
+   "high": [
+    "st_rig",
+    "hg_stairs"
+   ],
+   "crew": {
+    "high": [
+     "brigand_marksman"
+    ]
+   },
+   "why": "the hook, the cage and the container behind him; his marksmen up the rig; cable reels in front"
+  },
+  "THE LOCKSMITH": {
+   "n": "THE LOCKSMITH",
+   "his": "THE LOCK SHOP",
+   "colour": "#9a8048",
+   "front": [
+    "bk_safes",
+    "ts_toolchest"
+   ],
+   "back": [
+    "bk_vaultdoor",
+    "bk_cage",
+    "pd_lockers",
+    "bk_safes"
+   ],
+   "deco": [
+    "bk_safes",
+    "ts_toolchest",
+    "hg_toolbox",
+    "bk_safes"
+   ],
+   "why": "safes and his tool chest across his front; the vault door, the cash cage and the lockers behind"
+  },
+  "THE CHARGE": {
+   "n": "THE CHARGE",
+   "his": "THE POWDER YARD",
+   "colour": "#963832",
+   "front": [
+    "ar_sandbags",
+    "ar_barricade",
+    "hall_sandbags"
+   ],
+   "back": [
+    "ar_ammo",
+    "hg_munitions",
+    "ar_drums"
+   ],
+   "deco": [
+    "ar_drums",
+    "ar_sandbags",
+    "wh_drums",
+    "ar_sandbags",
+    "hg_munitions"
+   ],
+   "high": [
+    "fd_berm"
+   ],
+   "why": "sandbags and a barricade across his front, the powder and the munitions behind, a berm on his flank"
+  },
+  "THE MACHINIST": {
+   "n": "THE MACHINIST",
+   "his": "THE PIPE SHOP",
+   "colour": "#4d6c8c",
+   "front": [
+    "fd_pipes",
+    "ts_toolchest"
+   ],
+   "back": [
+    "wh_rack_ew",
+    "hg_toolbox",
+    "pw_spares",
+    "hg_enginestand"
+   ],
+   "deco": [
+    "fd_pipes",
+    "pw_spares",
+    "ts_drums",
+    "hg_toolbox",
+    "fd_pipes"
+   ],
+   "fires": 1,
+   "why": "pipe and his tool chest in front, the racks and the spares behind; one weld fire burns"
+  },
+  "THE PLATE": {
+   "n": "THE PLATE",
+   "his": "THE PRESS",
+   "colour": "#6c7178",
+   "front": [
+    "wh_pallets",
+    "pw_spares"
+   ],
+   "back": [
+    "ts_lift",
+    "hg_enginestand",
+    "wh_forklift",
+    "pw_cable"
+   ],
+   "deco": [
+    "pw_spares",
+    "wh_pallets",
+    "ts_drums",
+    "ts_toolchest",
+    "wh_pallets"
+   ],
+   "why": "pallets and crated spares in front, the press raised behind him, the forklift and the cable"
+  },
+  "THE TOOTH": {
+   "n": "THE TOOTH",
+   "his": "THE CHAIR",
+   "colour": "#8fa0a8",
+   "front": [
+    "hs_chairs",
+    "hs_gurney"
+   ],
+   "back": [
+    "hs_carts",
+    "hs_pharmacy",
+    "hs_station"
+   ],
+   "deco": [
+    "hs_gurney",
+    "hs_carts",
+    "hs_chairs",
+    "hs_carts"
+   ],
+   "why": "the waiting room's chairs and a gurney across his front, his carts and the cage of pills behind"
+  },
+  "THE LENS": {
+   "n": "THE LENS",
+   "his": "THE OPTICIAN",
+   "colour": "#5a7a96",
+   "front": [
+    "mall_counter",
+    "mall_kiosk"
+   ],
+   "back": [
+    "pd_glass",
+    "mall_mannequins"
+   ],
+   "deco": [
+    "mall_counter",
+    "sm_booth",
+    "mall_counter"
+   ],
+   "high": [
+    "hg_stairs"
+   ],
+   "crew": {
+    "boss": "high"
+   },
+   "why": "he starts up the stairs where he sees you first; the counter and the kiosk in front, the glass behind"
+  },
+  "THE BARBER": {
+   "n": "THE BARBER",
+   "his": "THE BARBERSHOP",
+   "colour": "#a04040",
+   "front": [
+    "hs_chairs",
+    "mall_counter"
+   ],
+   "back": [
+    "mall_mannequins",
+    "mall_kiosk",
+    "sm_booth"
+   ],
+   "deco": [
+    "hs_chairs",
+    "sm_booth",
+    "hs_chairs"
+   ],
+   "why": "the chairs and the counter in front, the heads on their stands and the striped kiosk behind"
+  },
+  "THE INK": {
+   "n": "THE INK",
+   "his": "THE PARLOR",
+   "colour": "#8a4a7a",
+   "front": [
+    "mall_counter",
+    "hs_chairs"
+   ],
+   "back": [
+    "nb_signs",
+    "nb_tubes",
+    "hs_gurney"
+   ],
+   "deco": [
+    "hs_chairs",
+    "nb_crates",
+    "mall_counter"
+   ],
+   "lamps": "live",
+   "why": "his counter and chairs in front, the dead neon on end and the tube glass behind; his lamps lit"
+  },
+  "THE DOGS": {
+   "n": "THE DOGS",
+   "his": "THE KENNEL",
+   "colour": "#7a5236",
+   "front": [
+    "pd_barrier",
+    "wh_drums"
+   ],
+   "back": [
+    "pd_cages",
+    "bp_cages",
+    "wh_cage"
+   ],
+   "deco": [
+    "wh_drums",
+    "sm_coolers",
+    "pd_barrier",
+    "wh_drums",
+    "sm_coolers"
+   ],
+   "why": "a barrier and drums in front, the cages behind him where the dogs were kept"
+  },
+  "THE WARD": {
+   "n": "THE WARD",
+   "his": "THE CLINIC",
+   "colour": "#b0b0a8",
+   "front": [
+    "hs_gurney",
+    "hs_beds"
+   ],
+   "back": [
+    "hs_bay",
+    "hs_station",
+    "hs_pharmacy",
+    "hall_cots_a"
+   ],
+   "deco": [
+    "hs_carts",
+    "hs_gurney",
+    "hall_cots_a",
+    "hs_beds",
+    "hs_gurney"
+   ],
+   "lamps": "live",
+   "why": "the gurneys and the ward beds across his front, the bays, the station and the pills behind; the clinic keeps its lights"
+  },
+  "THE CISTERN": {
+   "n": "THE CISTERN",
+   "his": "THE ROOF TANKS",
+   "colour": "#4f6f82",
+   "front": [
+    "ts_water",
+    "fd_pipes"
+   ],
+   "back": [
+    "fd_daytank",
+    "gr_bin",
+    "fd_valves"
+   ],
+   "deco": [
+    "ts_water",
+    "fd_cans",
+    "fd_pipes",
+    "ts_water",
+    "fd_valves"
+   ],
+   "high": [
+    "st_rig"
+   ],
+   "crew": {
+    "high": [
+     "nomad_slinger"
+    ]
+   },
+   "why": "water stacked in front, the tanks behind; his slingers start up on the tank stand"
+  },
+  "THE SMITH": {
+   "n": "THE SMITH",
+   "his": "THE FORGE",
+   "colour": "#a2502c",
+   "front": [
+    "ts_toolchest",
+    "wh_pallets"
+   ],
+   "back": [
+    "ar_racks",
+    "hg_toolbox",
+    "pw_spares"
+   ],
+   "deco": [
+    "hg_toolbox",
+    "pw_spares",
+    "ts_drums",
+    "ts_toolchest",
+    "wh_pallets"
+   ],
+   "fires": 2,
+   "why": "the tool chest and pallets in front, the racks of what he made behind; the forge's two fires"
+  },
+  "THE MIDWIFE": {
+   "n": "THE MIDWIFE",
+   "his": "THE BIRTH HOUSE",
+   "colour": "#a07070",
+   "front": [
+    "hall_cots_a"
+   ],
+   "back": [
+    "hs_beds",
+    "hs_station"
+   ],
+   "deco": [
+    "hall_cots_a"
+   ],
+   "lamps": "live",
+   "fight": false,
+   "why": "she is met, never fought: her row is here so every boss has one; no fight deals it"
+  },
+  "THE SOIL": {
+   "n": "THE SOIL",
+   "his": "THE CLUBHOUSE",
+   "colour": "#5e7040",
+   "front": [
+    "hc_plants",
+    "gr_sacks"
+   ],
+   "back": [
+    "hc_lumber",
+    "gr_sacks",
+    "st_supplies"
+   ],
+   "deco": [
+    "hc_plants",
+    "gr_sacks",
+    "gr_seed",
+    "gr_sacks",
+    "hc_plants"
+   ],
+   "why": "dead plants and sacks of soil across his front, the lumber and the supplies behind"
+  },
+  "THE SEED": {
+   "n": "THE SEED",
+   "his": "THE SEED LIBRARY",
+   "colour": "#6a7a3a",
+   "front": [
+    "lb_bookcart",
+    "gr_seed"
+   ],
+   "back": [
+    "lb_stacks",
+    "gr_seed",
+    "gr_racking"
+   ],
+   "deco": [
+    "gr_seed",
+    "lb_bookcart",
+    "gr_sacks",
+    "gr_seed",
+    "lb_bookcart"
+   ],
+   "why": "a book cart and seed crates in front, the stacks and the racking behind"
+  },
+  "THE VAT": {
+   "n": "THE VAT",
+   "his": "THE VAT HALL",
+   "colour": "#9a9440",
+   "front": [
+    "fd_pipes",
+    "wh_drums"
+   ],
+   "back": [
+    "gr_bin",
+    "bt_cooling",
+    "cp_hoods",
+    "fd_daytank"
+   ],
+   "deco": [
+    "wh_drums",
+    "fd_pipes",
+    "ts_drums",
+    "fd_pipes",
+    "wh_drums"
+   ],
+   "lamps": "live",
+   "why": "pipe and drums in front, the vats, the cooling and the hoods behind; the hall keeps its power"
+  },
+  "THE COLD": {
+   "n": "THE COLD",
+   "his": "THE ICE HOUSE",
+   "colour": "#8aa6b4",
+   "front": [
+    "sm_coolers",
+    "wh_pallets"
+   ],
+   "back": [
+    "gr_plant",
+    "gr_coldwall",
+    "ts_cooler",
+    "gr_vault"
+   ],
+   "deco": [
+    "sm_coolers",
+    "wh_pallets",
+    "st_supplies",
+    "sm_coolers",
+    "wh_pallets"
+   ],
+   "lamps": "live",
+   "why": "coolers and pallets in front, the compressor, the cold room's wall and the walk-in behind; the last compressor has power"
+  }
+ }
+}

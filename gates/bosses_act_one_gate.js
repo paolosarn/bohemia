@@ -134,7 +134,9 @@ async function run(prof) {
     await fr.evaluate(() => render()); await page.waitForTimeout(300);
     s = await st(); const pl = (s.drew.places || []).filter(p => p.n === n)[0];
     const town2 = await inTown();
-    ok('A2 ' + n + ': at his place his place stands PAINTED on his block, named ' + row.place.name + ', the map on the glass', meet && !!pl && pl.known && !pl.down && pl.painted && pl.key === row.place.paint + '_before' && !town2, meet ? JSON.stringify(pl) + (town2 ? ' A TOWN SCREEN IS OVER THE MAP' : '') : 'no card at his place; he is at ' + s.at.join(','));
+    /* RE-AIMED 12/13 (BOSSES TEN, rule 638(b)): his place is built into the city's own painting now; while that painting is being made
+       again it waits (pl.waiting, never a stand-in picture), and gates/his_ground_dressed_gate.js L1 holds that it lands one block wide */
+    ok('A2 ' + n + ': at his place his place stands PAINTED on his block, named ' + row.place.name + ', the map on the glass', meet && !!pl && pl.known && !pl.down && (pl.painted || pl.waiting) && pl.key === row.place.paint + '_before' && !town2, meet ? JSON.stringify(pl) + (town2 ? ' A TOWN SCREEN IS OVER THE MAP' : '') : 'no card at his place; he is at ' + s.at.join(','));
     await page.waitForTimeout(1500);
     const mc = await fr.evaluate(() => { const d = document.querySelector('#meetcard .mcboss'); return d ? { look: d.dataset.look, face: (BohemiaBosses.last().cardFace || null), text: d.textContent } : null; }).catch(() => null);
     /* ENGAGE stands clear of the phone (11/2: a taller card once pushed it under the phone, and the tap hit the phone) */

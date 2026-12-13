@@ -1,3 +1,12 @@
+BOSSES TEN (session_01GKDyuumwaHrw9XVKMXhQJy): 12/13 LATEST -- block handoffs/BOSSES.md. VAMILY rule 638 (a) to (e) (Paolo 12/13: 'like a
+sticker sitting on top of the city map rather than being part of the city map... not even like a semi-customized version of the combat map
+we already have'; 'just even some customization to the maps already... once in a blue moon... only after'). BUILD 12/13s - EVERY BOSS ON HIS
+OWN GROUND, BUILT, SEEN IN PICTURES, NOT YET IN HIS HANDS: every boss's fight is the board it already deals, dressed with his trade from
+records/target/bb/boss_boards.json (his things in front and behind, his raised things as high ground with his shooters up, his fires, his
+lamps; all 23 rows, 22 fights); after he falls only, one ordinary fight in 20 within 6 blocks of his old place wears his things; his place on
+the map is built into the city's own painting on his block, one block wide at every zoom (was 71 px on 5 px blocks), changed when he falls.
+Gate HIS GROUND, DRESSED 24/0. Record records/BOHEMIA_BOSSES_TEN_HIS_GROUND_DRESSED_12_13_26.md; pictures records/target/bosses_ten/. TAB: RUN.
+
 LEDGER ONE (ledger-one-01gkdyuvqo): 12/13 LATEST -- block handoffs/LEDGER.md. Ask row 1136 (Paolo 12/13: 'if there was
 feedback I gave you a week ago, but you didn't implement it, then it's gone'). Every ask row 1 to 999 not already DONE (985) checked against
 the code, data, rules and PATROL ONE's live pictures: DONE 787, SUPERSEDED 78, PARTLY 78, LOST 42. Record

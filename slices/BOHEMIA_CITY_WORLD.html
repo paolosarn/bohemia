@@ -29008,6 +29008,35 @@ function vbTownsInput(){
   VB_TOWNS.list = out; VB_TOWNS.key = VB_TOWN_V + '/' + out.map(function (o) { return o.x0 + ',' + o.y0 + ',' + o.n + ',' + o.tier + (o.wl != null && o.wl !== 1 ? ',w' + o.wl : ''); }).join(';');
   return out;
 }
+/* ==== __THE_LAIR_IS_PART_OF_THE_CITY__ (BOSSES TEN 12/13, rule 638(b)): every found boss's place handed to the painter as a one-block
+   place of the town painter (vbLairShape draws it), in the painting's key (':L' and the list), so the painting is made again when a
+   boss is found or falls. VB_LAIRS.list is what the last painting was asked with; VB_LAIRS.painted(n) whether the painting on the glass
+   has his place in it (slices/bohemia_bosses.js reads it: nothing is laid on top) ==== */
+var VB_LAIRS = { list: [], key: '', err: null };
+window.VB_LAIRS = VB_LAIRS;
+VB_LAIRS.painted = function (n) {
+  if (!VB_LAIRS.key || typeof VBC === 'undefined' || !VBC.day || !VBC.key || VBC.key.indexOf(':L' + VB_LAIRS.key) < 0) return false;
+  return VB_LAIRS.list.some(function (l) { return l.boss === n; });
+};
+function vbLairsInput(){
+  var L = [];
+  try { L = (window.BohemiaBosses && BohemiaBosses.lairs) ? BohemiaBosses.lairs() || [] : []; } catch (_e) { VB_LAIRS.err = String(_e && _e.message || _e); L = []; }
+  var out = [], N = om.n;
+  if (L.length && !VB_TOWNS.pal) { VB_TOWNS.pal = []; for (var p = 0; p < 16; p++) VB_TOWNS.pal.push(VB_TOWN_PAL[p] ? vbHex(VB_TOWN_PAL[p]) : null); }
+  L.forEach(function (l) {
+    if (!l || l.x == null || l.x < 0 || l.y < 0 || l.x >= N || l.y >= N) return;
+    var acc = l.acc ? vbHex(l.acc) : [119, 115, 110], seed = vbTownHash('lair:' + l.n + ':' + om.seed), Lq = 12, g = new Int16Array(Lq * Lq).fill(0);
+    var lot = { x0: 0, y0: 0, x1: Lq, y1: Lq, k: 99, mk: 'lair', lr: String(l.art || 'kitchen'), v: l.down ? 1 : 0, h: 0, m: 2, ax: 1, s: seed % 1000000, f: 0, acc: 0, b: 0 };
+    var u = 0.5; try { u = vbTownWhere(l.x, l.y).u; } catch (_e) {}
+    out.push({ name: 'lair:' + l.n, boss: l.n, bx: l.x, by: l.y, x0: l.x, y0: l.y, n: 1, tier: 3, acc: acc, trade: 'lair', u: u, lair: true,
+               plan: { L: Lq, g: g, b: [lot], road: [0], IN: 0 }, pal: vbTownPal(u, acc, seed, 'lair') });
+  });
+  VB_LAIRS.list = out;
+  VB_LAIRS.key = out.map(function (o) { return o.boss + '@' + o.x0 + ',' + o.y0 + ':' + o.plan.b[0].lr + ':' + o.plan.b[0].v; }).join(';');
+  return out;
+}
+/* the towns the painter builds in, and the bosses' places after them (a town's own block is never a lair's: TWN keeps the first) */
+function vbTownsAndLairs(tws){ var l = VB_LAIRS.list || []; return l.length ? (tws || []).concat(l) : tws; }
 /* THE REGION'S PLACES (bohemia_region.js: Primm, Jean, Boulder City, the Hoover Dam...) stand on the far land, which the
    land's own painter paints at two texels a block, too coarse to hold a town. So each is painted as its own small patch by
    the same painter (its tier's town, 4, 3 or 2 blocks, in the house or works family's colours, the region's road through it)
@@ -30112,6 +30141,132 @@ function vbHoldRoll(qu, qv, dbx, dby, PAD, S, X0, Y0, lot, sd){
   var lx = Math.floor((qu - (dbx + PAD) * S) * 3 / S), ly = Math.floor((qv - (dby + PAD) * S) * 3 / S);
   return vbHash(lot ? (dbx + X0) * 3 + lx : (dbx + X0) * 7 + 3, lot ? (dby + Y0) * 3 + ly : (dby + Y0) * 7 + 5, sd + 97);
 }
+/* ==== __THE_LAIR_IS_PART_OF_THE_CITY__ (BOSSES TEN 12/13, VAMILY rule 638(b); Paolo 12/13: 'It feels like all I do is like pull up to
+   some fucked up part of the map where it's like a sticker sitting on top of the city map rather than being part of the city map').
+   MEASURED BEFORE (tools/bohemia_bosses_ten_shots.js, records/target/bosses_ten/before_*): THE POT's kitchen and THE TAP's tower were
+   rendered pictures with their own pale ground slab, drawn over the finished map (slices/bohemia_bosses.js paint): never under 64 CSS
+   px wide, so at the far zoom THE KITCHEN stood 71 px on blocks 5 px wide (thirteen blocks), at the middle zoom 2.5 blocks; the block's
+   own buildings still stood round and behind it; another light, another style, a name box on top. NOW a found boss's place is PAINTED
+   INTO THE CITY by the city's own painter, on his real block, as a one-block place of the town painter (twPaint, the same way every
+   home base is built in): its plan is one lot the size of the block, its landmark this shape (a height in T and a part at each q of
+   the block's 10 x 10 frame, the landmarks' own grammar), its accent his colour; the block's houses give way to his yard, his
+   building stands in the map's light, height, shadow and night, a landmark seen from afar; when he falls the painting is made again
+   with his place AFTER (v 1: his fire out, his lights on, his cage down). slices/bohemia_bosses.js lairs() says which blocks; vbLairsInput
+   hands them to the painter beside the towns, in the painting's key. A pure helper (the painter's workers get it in vbWorker's list):
+   lr the place's paint key (records/target/bb/boss_act_one.json place.paint), v 0 before 1 after, (A, C) in the frame, r the texel's
+   roll, P the painter's parts. Answers [height in T, part] or null (his open yard). ==== */
+function vbLairShape(lr, v, A, C, r, P){
+  var o = null;
+  var bx = function (x0, y0, x1, y1, H, p){ if (o || A < x0 || A >= x1 || C < y0 || C >= y1) return false; o = [H, p]; return true; };
+  var rd = function (cx, cy, rad, H, dome, p){ if (o) return false; var d = Math.hypot(A - cx, C - cy) / rad; if (d >= 1) return false; o = [H + dome * Math.sqrt(1 - d * d), p]; return true; };
+  var gb = function (x0, y0, x1, y1, H, R, p, alX){ if (o || A < x0 || A >= x1 || C < y0 || C >= y1) return false; var f = alX ? (C - y0) / (y1 - y0) : (A - x0) / (x1 - x0); o = [H + R * (1 - Math.abs(f - 0.5) * 2), p]; return true; };
+  var rim = function (x0, y0, x1, y1){ return Math.min(A - x0, x1 - A, C - y0, y1 - C); };
+  var junk = function (k){ if (!o && r < (k || 0.05)) o = [0.35, P.side]; };
+  switch (lr) {
+    case 'kitchen':   /* the restaurant, the copper pot on its roof, the black stack, the serving line of tables, the cook fire */
+      rd(3.2, 3.6, 0.9, 3.4, 0.6, P.top); bx(6.2, 2.2, 7.1, 3.1, 8.5, P.edge);
+      if (bx(1, 1.6, 7.6, 6.2, 2.6, P.roofL) && v && rim(1, 1.6, 7.6, 6.2) < 0.35 && C > 5.8) o = [2.6, P.neon];   /* after: the windows lit */
+      if (!o && C > 7 && C < 8.2 && A > 1 && A < 7.4 && (A % 1.6) < 1.1) o = [0.8, 15];
+      if (!o && Math.hypot(A - 8.6, C - 8.6) < 0.5) o = [0.4, v ? P.burn : P.window];
+      junk(); break;
+    case 'tower':   /* the water tower over the block, its legs, the pump house, the main along the street, the valve wheel in his red */
+      rd(5.2, 3.8, 1.9, 8.2, 0.7, P.roofL);
+      bx(3.6, 5.6, 4.1, 6.1, 6.4, P.edge) || bx(6.4, 5.6, 6.9, 6.1, 6.4, P.edge) || bx(3.6, 1.6, 4.1, 2.1, 6.4, P.edge) || bx(6.4, 1.6, 6.9, 2.1, 6.4, P.edge);
+      bx(1, 6.6, 4.6, 9.2, 2.2, P.roof); rd(6.2, 8, 0.45, 1.1, 0, v ? P.neon : P.top);
+      if (!o && Math.abs(C - 9.6) < 0.18 && A > 0.5) o = [0.7, P.edge];
+      junk(); break;
+    case 'tanks':   /* two round settling tanks gone a sick green, the pipe between, a little stack */
+      rd(3, 3.4, 2.2, 2.4, 0.3, v ? P.roofL : P.top); rd(7.2, 6.8, 2.1, 2.4, 0.3, v ? P.roofL : P.top);
+      bx(8.2, 1.2, 8.9, 1.9, 6.5, P.edge);
+      if (!o && Math.abs((A - C) - 0.2) < 0.25 && A > 4 && A < 6.5) o = [1.1, P.edge];
+      bx(0.8, 7.2, 3.6, 9.4, 2, P.roof); junk(); break;
+    case 'depot':   /* two fuel tanks behind a berm, the yard's one big fire */
+      rd(2.6, 2.8, 1.7, 3.4, 0.5, P.roofL); rd(6.4, 2.6, 1.6, 3.2, 0.5, P.roofL);
+      if (!o && C > 4.8 && C < 5.6 && A > 0.8 && A < 9.2) o = [1.2, P.side];
+      if (!o && Math.hypot(A - 5.4, C - 7.8) < 0.9) o = [0.6, v ? P.burn : P.window];
+      if (!o && Math.hypot(A - 5.4, C - 7.8) < 1.8) o = [0.05, P.hole];
+      junk(0.08); break;
+    case 'office':   /* the county office, the survey tripod on its roof, one window lit */
+      if (bx(1, 1.4, 8.4, 6.6, 3.4, P.roof)) { if (rim(1, 1.4, 8.4, 6.6) < 0.3 && C > 6.2 && (v ? (A % 1.4) < 0.5 : Math.abs(A - 6) < 0.4)) o = [3.4, P.neon]; }
+      if (!o && Math.hypot(A - 6.2, C - 3) < 0.35) o = [5.4, P.edge];
+      bx(1.2, 7.6, 5, 9, 0.6, P.line); junk(); break;
+    case 'hoist':   /* a dead casino tower, the work hoist up its side, the cage at the top (after: down at the foot) */
+      if (A >= 2 && A < 7 && C >= 1.6 && C < 6.6) { var et = rim(2, 1.6, 7, 6.6); o = [et < 0.5 ? 13 : 14.5, et < 0.5 ? P.roof : P.top]; }
+      bx(7.2, 3.2, 7.8, 3.8, 15.5, P.edge);
+      if (v) bx(7.9, 6.8, 9.1, 8, 1.4, P.line); else bx(7.9, 3.1, 8.9, 4.1, 15, P.line);
+      bx(1, 7.2, 6.4, 9.4, 1.6, P.roofL); junk(); break;
+    case 'lockshop':   /* the brick shop, its steel shutter chained (after: cut), the key sign on its pole */
+      if (bx(1.2, 2, 7.4, 6.8, 2.8, P.roofL) && rim(1.2, 2, 7.4, 6.8) < 0.3 && C > 6.4 && A > 3 && A < 5.4) o = [v ? 0.1 : 2.8, v ? P.hole : P.edge];
+      bx(8, 6.8, 8.4, 7.2, 4.4, P.line); bx(7.6, 7.2, 8.8, 7.6, 4.4, v ? P.neon : P.top); junk(); break;
+    case 'powderyard':   /* the quarry magazine behind a wall of concrete barriers, the red flag on its pole (after: the wall blown) */
+      bx(3, 3, 7, 6.4, 1.8, P.side); bx(7.6, 1.6, 8, 2, 7, P.line); bx(8, 1.6, 9, 2.2, 7, P.top);
+      if (!o && rim(0.8, 0.8, 9.2, 9.2) < 0.6 && rim(0.8, 0.8, 9.2, 9.2) >= 0 && !(v && C > 8 && A > 4 && A < 6.6)) o = [1, P.edge];
+      if (!o && v && C > 8 && A > 4 && A < 6.6) o = [0.1, P.burn];
+      junk(); break;
+    case 'pipeshop':   /* the corrugated steel shop, the pipe rack out front, the weld's blue light under the door */
+      gb(1, 1.2, 8, 6.2, 2.4, 1.2, P.roofL, 1);
+      if (!o && C > 7 && C < 9.2 && A > 1 && A < 8.6 && (C % 0.7) < 0.32) o = [0.9, P.edge];
+      if (!o && C >= 6.2 && C < 6.7 && A > 3.4 && A < 5) o = [0.2, v ? P.neon : P.window];
+      junk(); break;
+    case 'press':   /* the scrap yard, the last press brake under its steel roof, the heaps */
+      bx(3.6, 2.6, 6.4, 5, 3.8, P.side); bx(1.4, 1.6, 8.6, 6, 3, P.roofL);
+      if (!o && C > 6.6) { var hp = Math.max(0, Math.sin(A * 1.3) * Math.cos(C * 1.7)); if (hp > 0.35) o = [hp * 1.6, r < 0.5 ? P.side : P.burn]; }
+      junk(); break;
+    case 'chair':   /* the dentist in a dead strip mall, the tooth sign, the line of chairs outside */
+      bx(0.4, 1, 9.6, 5.4, 2.4, P.roofL); bx(7.2, 6, 7.6, 6.4, 4.6, P.line); bx(6.8, 6.4, 8, 7.2, 4.6, P.top);
+      if (!o && C > 6 && C < 6.6 && A > 0.8 && A < 6 && (A % 0.9) < 0.45) o = [0.7, v ? P.line : P.edge];
+      junk(); break;
+    case 'optician':   /* the glasses shop, the big eye on its sign, the windows sprayed over */
+      if (bx(1, 1.6, 8, 6.4, 2.6, P.roofL) && rim(1, 1.6, 8, 6.4) < 0.3 && C > 6) o = [2.6, v ? P.neon : P.line];
+      rd(8.6, 7.4, 0.8, 4.6, 0.3, P.top); bx(8.4, 8.2, 8.8, 8.6, 3.8, P.line); junk(); break;
+    case 'barbershop':   /* the barbershop, the striped pole at its door */
+      bx(1.2, 2, 7.6, 6.6, 2.4, P.roofL); bx(7.9, 6.4, 8.4, 6.9, 3.6, v ? P.neon : P.top);
+      bx(1.6, 7.4, 6, 8.2, 0.6, P.line); junk(); break;
+    case 'parlor':   /* the tattoo parlor, its neon in the windows */
+      if (bx(1.2, 1.8, 7.8, 6.6, 2.4, P.roofL) && rim(1.2, 1.8, 7.8, 6.6) < 0.35 && C > 6 && (A % 1.6) < 0.9) o = [2.4, v ? P.line : P.neon];
+      bx(8.2, 3, 8.6, 3.4, 4.2, P.neon); junk(); break;
+    case 'kennel':   /* the kennel runs in rows under their fences, the shed */
+      gb(0.8, 0.8, 4, 4, 2, 1, P.roofL, 0);
+      if (!o && C > 4.8 && C < 9.4 && A > 0.8 && A < 9.2) { var kr = (C - 4.8) % 1.5; o = kr < 0.15 ? [0.9, P.line] : kr < 0.9 && (A % 1.4) < 1.2 ? [v ? 0.05 : 1, v ? P.ground : P.side] : null; }
+      junk(); break;
+    case 'clinic':   /* the clinic, two wings in a cross, its lights kept */
+      if (bx(1, 3.8, 9, 6.2, 3, P.roofL) || bx(3.8, 1, 6.2, 9, 3, P.roofL)) { if (v && rim(1, 3.8, 9, 6.2) < 0.3 && C > 5.9) o = [3, P.neon]; }
+      if (!o && Math.hypot(A - 2, C - 8) < 1.1) o = [0.1, P.lampspot]; junk(); break;
+    case 'rooftanks':   /* the apartment block, the three water tanks on its roof */
+      rd(3, 3, 0.9, 7.6, 0.3, P.top); rd(5.6, 3, 0.9, 7.6, 0.3, P.top); rd(8, 3.2, 0.8, 7.4, 0.3, P.top);
+      if (bx(1, 1.4, 9.2, 7, 5.6, P.roof) && v && rim(1, 1.4, 9.2, 7) < 0.3 && C > 6.6 && (A % 1.3) < 0.5) o = [5.6, P.neon];
+      junk(); break;
+    case 'forge':   /* the brick forge, its chimney, the fire in its mouth */
+      gb(1, 1.6, 7, 6, 2.6, 1.2, P.roofL, 0); bx(5.4, 2, 6.2, 2.8, 6.6, P.side);
+      if (!o && Math.hypot(A - 4, C - 6.6) < 0.55) o = [0.5, v ? P.burn : P.window];
+      if (!o && A > 7.6 && A < 9.2 && C > 2 && C < 8.6 && (C % 1.2) < 0.6) o = [1.4, P.edge];
+      junk(); break;
+    case 'birthhouse':   /* the birth house, its window lit, the yard and its beds */
+      gb(1.6, 1.6, 7.4, 6, 2.4, 1.6, P.roof, 1);
+      if (!o && Math.hypot(A - 5, C - 6.2) < 0.35) o = [1.4, P.neon];
+      if (!o && C > 7 && C < 9.4 && A > 1.4 && A < 8 && (C % 1.1) < 0.6) o = [0.2, P.hole]; break;
+    case 'clubhouse':   /* the golf club's lodge, the dead fairway's sacks of soil stacked */
+      gb(1, 1, 8.6, 5.6, 2.6, 2, P.roof, 1);
+      if (!o && C > 6.6 && C < 9.2 && A > 1 && A < 8.6 && (A % 1.3) < 0.8 && (C % 1.2) < 0.7) o = [0.6, v ? P.tree : P.side];
+      junk(0.03); break;
+    case 'seedlibrary':   /* the library, its columns, the seed beds in rows */
+      bx(1.4, 1.4, 8.6, 5.6, 3.4, P.roof);
+      if (!o && C >= 5.6 && C < 6.2 && A > 1.6 && A < 8.4 && (A % 1.2) < 0.4) o = [3.2, P.line];
+      if (!o && C > 7 && C < 9.4 && A > 1 && A < 9 && (C % 1) < 0.5) o = [0.2, v ? P.tree : P.hole]; break;
+    case 'vathall':   /* the vat hall, three vats behind it, its stack */
+      rd(2.6, 2.4, 1.2, 5.6, 0.4, P.side); rd(5.2, 2.4, 1.2, 5.6, 0.4, P.side); rd(7.8, 2.4, 1.2, 5.6, 0.4, P.side);
+      if (bx(1, 4.2, 9, 8.4, 3.6, P.roofL) && v && rim(1, 4.2, 9, 8.4) < 0.3 && C > 8) o = [3.6, P.neon];
+      bx(8.4, 8.6, 9.1, 9.3, 8.4, P.edge); junk(); break;
+    case 'icehouse':   /* the ice house, its compressor and fans, a reefer trailer at the dock */
+      bx(1, 1.2, 6.6, 6.4, 3.2, P.roofL);
+      if (!o && A >= 7 && A < 9.2 && C >= 1.4 && C < 4.4) o = [3.8, (Math.hypot((A - 7) % 1.1 - 0.55, (C - 1.4) % 1.5 - 0.75) < 0.4) ? P.edge : P.side];
+      bx(1.4, 7.2, 7.4, 8.6, 1.8, P.top);
+      if (!o && v && A > 7.2 && A < 9 && C > 5 && C < 6) o = [0.6, P.neon]; junk(); break;
+    default:
+      bx(1.4, 1.4, 8.6, 7.2, 3, P.roofL); junk();
+  }
+  return o;
+}
 function vbCityCore(inp){
   var t0 = performance.now();
   var N = inp.N, S = inp.S, PAD = inp.PAD, D = N + 2 * PAD, P = D * S, sd = ((inp.seed | 0) ^ 0x7c1d) >>> 0;
@@ -30530,6 +30685,7 @@ function vbCityCore(inp){
       case 'hangars':
         if (A > 0.8 && A < 9.2 && ((C > 1 && C < 4.4) || (C > 5.6 && C < 9))) { var cc = C < 5 ? (C - 1) / 3.4 : (C - 5.6) / 3.4, dh = Math.abs(cc - 0.5) * 2; TW_L = 3.2 * Math.sqrt(Math.max(0, 1 - dh * dh)) * T + 0.3 * T; TW_P = PART.roofL; return 1; }
         return 0;
+      case 'lair': { var lq = vbLairShape(bk.lr, bk.v | 0, A, C, r, PART); if (lq) { TW_L = lq[0] * T; TW_P = lq[1]; return 1; } return 0; }   /* __THE_LAIR_IS_PART_OF_THE_CITY__ (BOSSES TEN, rule 638(b)): a boss's place, his own shape (vbLairShape) */
     }
     return 0;
   }
@@ -31385,7 +31541,7 @@ setInterval(function () { try { vbRest(); } catch (_e) {} }, 2000);
 /* ==== end __A_PAINTER_WITH_NOTHING_TO_DO_IS_LET_GO__ ==== */
 /* ONE WORKER BAKES BOTH PICTURES: the land past the map, and the city painted for the far end */
 function vbWorker(){
-      var src = [vbHash, vbNoise, vbFbm, vbSm, vbHex, vbCore, vbFwBlock, vbFwEnd, vbFwGrade, vbFwKnot, vbFwFallen, vbFwFront, vbFwUnder, vbHoldRoll, vbCityCore, vbView, vbThruOf, vbPassAxis, vbRampOf, vbJoinMask, vbStreetFlags, vbMixStorey].concat(typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.WORKER : []).map(String).join('\n')
+      var src = [vbHash, vbNoise, vbFbm, vbSm, vbHex, vbCore, vbFwBlock, vbFwEnd, vbFwGrade, vbFwKnot, vbFwFallen, vbFwFront, vbFwUnder, vbHoldRoll, vbLairShape, vbCityCore, vbView, vbThruOf, vbPassAxis, vbRampOf, vbJoinMask, vbStreetFlags, vbMixStorey].concat(typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.WORKER : []).map(String).join('\n')
         + '\nvar VB_OUT=' + JSON.stringify(VB_OUT) + ';\nvar VB_COL=' + JSON.stringify(VB_COL) + ';\nvar VB_FAR_HAZE=' + VB_FAR_HAZE + ';'
         + '\nvar VB_FRONT=' + VB_FRONT + ';'
         + '\nvar VB_CLASS=' + JSON.stringify(VB_CLASS) + ';\nvar VB_CCOL=' + JSON.stringify(VB_CCOL) + ';\nvar VB_SUB=' + JSON.stringify(VB_SUB) + ';\nvar VB_LAST=null;'
@@ -31472,11 +31628,12 @@ function vbCityInput(){
   for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) { var t = om.at(x, y); cls[y * N + x] = vbClassOf(t && t.district); sub[y * N + x] = vbSubOf(t && t.district); thm[y * N + x] = vbCookThemeOf(t && t.district);
     var lv = 0; if (DLG) lv = DLG.live[y * N + x]; else try { lv = POWER && POWER.at(x, y).live ? 1 : 0; } catch (_e) {} live[y * N + x] = lv; h = (Math.imul(h, 31) + lv * (x * 131 + y + 1)) | 0; }
   var tws = vbTownsInput();   /* __THE_TOWN_IS_PAINTED_IN__: the home bases built into the painting, and in its key */
+  vbLairsInput();   /* __THE_LAIR_IS_PART_OF_THE_CITY__: the bosses' places, after the towns, in the key (':L') */
   var lanes = vbLanesValley();   /* __A_STREET_IN_FRONT_OF_EVERY_HOUSE__ */
   var LYC = null; try { LYC = vbLayValley(); } catch (_e) { LYC = null; }   /* __THE_PLACES_ARE_LAID_OUT__ */
   var HG = vbHoldGrid(DLP);   /* THE HOLDER'S COLOUR IS ON ITS BUILDINGS */
-  return { kind: 'city', N: N, S: VB_CS, PAD: VB_CPAD, seed: om.seed, cls: cls, live: live, sub: sub, hold: HG ? HG.grid : null, lanes: lanes, tracks: (VB_LANES && VB_LANES.tr) || null, lay: LYC ? LYC.idx : null, layx: LYC ? LYC.lx : null, layy: LYC ? LYC.ly : null, layT: LYC ? LYC.T : null, layK: LYC ? LYC.K : null, key: om.seed + ':' + h + ':c' + VB_COOK.v + (tws ? ':t' + VB_TOWNS.key : '') + (window.__WS_KEY ? ':ws' + window.__WS_KEY : '') + (DLP ? ':' + DLP.key : '') + (HG ? ':h' + HG.hash : ''), wst: window.__WS_CELL || null,   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */
-           thm: VB_COOK.themes ? thm : null, cook: VB_COOK.themes, towns: tws, townPal: tws ? VB_TOWNS.pal : null, turf: turf, turfPal: DLP, occ: DLG ? DLG.occ : null, own: DLG ? DLG.own : null };
+  return { kind: 'city', N: N, S: VB_CS, PAD: VB_CPAD, seed: om.seed, cls: cls, live: live, sub: sub, hold: HG ? HG.grid : null, lanes: lanes, tracks: (VB_LANES && VB_LANES.tr) || null, lay: LYC ? LYC.idx : null, layx: LYC ? LYC.lx : null, layy: LYC ? LYC.ly : null, layT: LYC ? LYC.T : null, layK: LYC ? LYC.K : null, key: om.seed + ':' + h + ':c' + VB_COOK.v + (tws ? ':t' + VB_TOWNS.key : '') + (VB_LAIRS.key ? ':L' + VB_LAIRS.key : '') + (window.__WS_KEY ? ':ws' + window.__WS_KEY : '') + (DLP ? ':' + DLP.key : '') + (HG ? ':h' + HG.hash : ''), wst: window.__WS_CELL || null,   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */
+           thm: VB_COOK.themes ? thm : null, cook: VB_COOK.themes, towns: vbTownsAndLairs(tws), townPal: (tws || VB_LAIRS.list.length) ? VB_TOWNS.pal : null, turf: turf, turfPal: DLP, occ: DLG ? DLG.occ : null, own: DLG ? DLG.own : null };
 }
 var VB_CITY_ON_VB = false;   /* the old way (the painting on VB.worker, behind the land): the speed probe's --quick 0 and the gate's plant */
 function vbCityLand(r){
@@ -31643,7 +31800,7 @@ function vbBoxInput(x0, y0, n, S){
            lay: lay, layx: layx, layy: layy, layT: LYV ? LYV.T : null, layK: LYV ? LYV.K : null,
            thm: VB_COOK.themes ? thm : null, cook: VB_COOK.themes,
            jm: jm, xg: xg, rp: rp,
-           towns: VB_TOWNS.list, townPal: VB_TOWNS.list ? VB_TOWNS.pal : null, turf: turf, turfPal: DLP, occ: occ, own: own, hold: hold };   /* __THE_TOWN_IS_PAINTED_IN__: the same towns as the whole painting whose key the tile carries */
+           towns: vbTownsAndLairs(VB_TOWNS.list), townPal: (VB_TOWNS.list || VB_LAIRS.list.length) ? VB_TOWNS.pal : null, turf: turf, turfPal: DLP, occ: occ, own: own, hold: hold };   /* __THE_TOWN_IS_PAINTED_IN__: the same towns as the whole painting whose key the tile carries */
 }
 function vbTileLand(r){
   if (r && r.key && VBT.flying[r.key]) { var wk = VBT.flying[r.key]; delete VBT.flying[r.key]; VBT.fly = Math.max(0, VBT.fly - 1); if (wk.w) VBT.idle.push(wk.w); }   /* __THE_MAP_PAINTS_ON_EVERY_CORE__ */

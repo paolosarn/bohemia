@@ -11947,6 +11947,16 @@ GATES = [
      "M6 the card and the tracker ask the file, the site publishes it; M7 ON THE DEMO upright: THE POT's and THE TAP's cards twice, his own line from "
      "his own mouth, the WIN line in his column in the tip's type, the card fits; off the town the tracker's boss line carries his WIN; M8 on the fight's own page the bell's first sentence is "
      "the boss's own from his own mouth, and the card's words again with its note. About 3 minutes", True),
+    ('HIS GROUND, DRESSED', ['node', 'gates/his_ground_dressed_gate.js'],
+     "BOSSES TEN gate, 12/13, VAMILY rule 638 (a) to (e) (PAOLO 12/13: 'like a sticker sitting on top of the city map rather than being part "
+     "of the city map... it's not even like a semi-customized version of the combat map we already have... Not even a fucking little bit would "
+     "go a long way'; 'Each boss doesn't need its own fight map. Just even some customization... once in a blue moon... only after'). D1 every "
+     "boss has a dressing row in records/target/bb/boss_boards.json; D2 every piece a finished kit piece; D3 nothing across his front blocks; D4 "
+     "the echo's shape; E1 never before he dies (planted: a roll that ignores the fallen list); E2 one in one_in near his old place after; E3 "
+     "never the day he fell; E4 the met one never; M1 the city's painter builds the lairs (vbLairShape in the workers, ':L' in the key); M2 every "
+     "place its own shape, a landmark; M3 no picture laid over the city; F1 every boss's board on the fight's page dressed for him, his raised "
+     "things high, his shooters up, the board walks; F2 an ordinary fight plain; F3 an echo not rolled on a fall plain; F4 a rolled echo dressed, "
+     "no crew; F5 no file plain; L1 ON THE DEMO upright THE POT's place in the city's own painting, one block wide at three zooms. About 4 minutes", True),
     ('EVERY BUTTON ON THE PHONE', ['node', 'gates/every_button_on_the_phone_gate.js'],
      "PHONE ONE gate, 12/12, VAMILY rule 238(a)(b)(e)(h), ask row 1089 (PAOLO 12/12, his screenshot of the line-up strip and CAMP beside the "
      "phone: 'How many times have I told you anything that's a clickable button can be in the phone... you say you write these laws, but I "

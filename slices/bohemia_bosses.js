@@ -2584,6 +2584,38 @@
     var RAW_OPEN = root.loopOpenTown;
     root.loopOpenTown = function (t) { try { if (t && inkRefuses(t)) return false; } catch (e) {} return RAW_OPEN.apply(this, arguments); };
   }
+  /* (37) __HIS_GROUND_DRESSED__ (BOSSES TEN 12/13, VAMILY rule 638(e); Paolo 12/13: 'maybe once in a blue moon, you'll see some similar
+     map from an old boss after you kill the boss. Just to keep the game fresh, but not before you kill the boss, only after'). The map's
+     one door (cityHandOver, wrapped the way loopOpenTown is): an ordinary fight (no boss, no pit, no room) near the old place of a boss
+     who FELL is now and then handed his dressing (msg.echo), rolled once a fight on its cell and day by the one roll
+     (slices/bohemia_boss_boards.js echoFor: records/target/bb/boss_boards.json echo, TUNING's shape). Only the map's fallen list is read,
+     so a boss who still stands is never echoed; the fight dresses it (BOHEMIA_FIGHT.html bossDress) and the shell passes it on
+     (BOHEMIA_ALPHA_0_9.html nfOpts). LAST.echo: the last roll, for the gate */
+  var ECHO = { data: null, asked: false };
+  function echoLoad() {
+    if (ECHO.asked) return; ECHO.asked = true;
+    try { if (!root.BohemiaBossBoards && root.document) { var sc = root.document.createElement('script'); sc.src = 'bohemia_boss_boards.js'; root.document.head.appendChild(sc); } } catch (e) {}
+    try { fetch('../records/target/bb/boss_boards.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (k) { ECHO.data = k && k.echo ? k : null; }).catch(function () {}); } catch (e) {}
+  }
+  function echoOf(msg) {
+    var BB = root.BohemiaBossBoards, h = hs(); if (!BB || !ECHO.data || !h || !h.boss) return null;
+    if (!msg || msg.type !== 'BOHEMIA_CITY_ENCOUNTER' || msg.boss || msg.arena || msg.room || /^boss:/.test(String(msg.why || ''))) return null;
+    var fallen = {}; Object.keys(h.boss.fallen || {}).forEach(function (n) { var F = h.boss.fallen[n], f = h.boss.found[n] || F; if (!F || !f) return;
+      fallen[n] = { x: f.bx != null ? f.bx : f.x, y: f.by != null ? f.by : f.y, day: F.day }; });
+    var at = null; try { at = msg.at && msg.at.gx != null ? [msg.at.gx | 0, msg.at.gy | 0] : [city.x, city.y]; } catch (e) { at = null; }
+    if (!at) return null;
+    var e = BB.echoFor({ at: at, day: day(), fallen: fallen, data: ECHO.data });
+    LAST.echo = { at: at, day: day(), fallen: Object.keys(fallen), echo: e, t: Date.now() };
+    return e;
+  }
+  if (typeof root.cityHandOver === 'function') {
+    var RAW_HAND = root.cityHandOver;
+    echoLoad();
+    root.cityHandOver = function (msg) {
+      try { if (msg && msg.echo === undefined) { var e = echoOf(msg); msg.echo = e || null; } } catch (e2) {}
+      return RAW_HAND.apply(this, arguments);
+    };
+  }
   /* (17) the map's own minutes a block costs: his nails three times, his road after him faster than plain ground (cityStepMins
      wrapped the way cityWalkable is; the walk by minutes and the clock both read it) */
   if (typeof root.cityStepMins === 'function') {
@@ -2630,9 +2662,18 @@
      the nearest building block behind that street (up the screen first), so his own men never stand on the change */
   var NEXT = [[-1, -1], [0, -1], [-1, 0], [1, -1], [-1, 1], [1, 0], [0, 1], [1, 1]];
   function placeAt(at) {
-    if (at.bx != null && (at.bx !== at.x || at.by !== at.y)) return [at.bx, at.by];
     /* FIXES TEN 12/6 (rule 533(c)): never on another place's own block (MEASURED: THE POT's painting on THE MOB MUSEUM's block) */
     var onPlace = function (x, y) { try { return !!(typeof root.loopTownAt === 'function' && root.loopTownAt(x, y, 0)); } catch (e) { return false; } };
+    /* BOSSES TEN 12/13 (__THE_LAIR_IS_PART_OF_THE_CITY__, rule 638(b)): his place is built by the city's painter, so it stands on a block
+       the painter builds on (MEASURED: THE TAP's place on the reservoir's water and THE POT's under a freeway deck were never drawn);
+       the block beside his door first, then one or two out; the old rule after */
+    var builds = function (x, y) { try { if (typeof root.vbClassOf !== 'function' || !root.VB_CLASS) return true; var c = root.vbClassOf(dist(x, y)), K = root.VB_CLASS;
+      return c !== K.freeway && c !== K.water && c !== K.mountain && c !== K.dam && c !== K.rail && c !== K.road && c !== K.blvd; } catch (e) { return true; } };
+    var own = at.bx != null && (at.bx !== at.x || at.by !== at.y);   /* his own district's block, where WORLD TWO stood him */
+    if (own && builds(at.bx, at.by)) return [at.bx, at.by];
+    var c0 = own ? [at.bx, at.by] : [at.x, at.y];
+    for (var rr = 1; rr <= 3; rr++) for (var i2 = 0; i2 < NEXT.length; i2++) { var x2 = c0[0] + NEXT[i2][0] * rr, y2 = c0[1] + NEXT[i2][1] * rr; if (!walk(x2, y2) && dist(x2, y2) && !onPlace(x2, y2) && builds(x2, y2)) return [x2, y2]; }
+    if (own) return [at.bx, at.by];
     for (var i = 0; i < NEXT.length; i++) { var x = at.x + NEXT[i][0], y = at.y + NEXT[i][1]; if (!walk(x, y) && dist(x, y) && !onPlace(x, y)) return [x, y]; }
     /* BOSSES 4 (measured 11/3, the six-boss gate, A5i): a boss WORLD TWO stood past the valley's edge (THE FILTER at 51,-6) has no
        building beside him, and his place was painted under his own men; it stands on the block behind him (up the screen) instead */
@@ -2733,7 +2774,7 @@
            next phase only, and the beat's clock is set to that phase's start, so a slow phone sees every phase, a little later */
         var i0 = BEAT_PH.indexOf(BEAT.phase), i1 = BEAT_PH.indexOf(ph);
         if (i1 > i0 + 1) { i1 = i0 + 1; ph = BEAT_PH[i1]; BEAT.t0 = now - beatAt(ph); BEAT.caught = (BEAT.caught | 0) + 1; LAST.beat.caught = BEAT.caught; }
-        if (ph !== BEAT.phase) { BEAT.phase = ph; LAST.beat.phases.push(ph); } }
+        if (ph !== BEAT.phase) { BEAT.phase = ph; LAST.beat.phases.push(ph); if (ph === 'wipe') repaint(); } }   /* __THE_LAIR_IS_PART_OF_THE_CITY__: the tape tracks in and the city's painting is made again with his place after */
       try { render(); } catch (e) {}
       if (BEAT && now - BEAT.t0 >= beatT()) beatEnd();
       if (RISES.length && RISES.every(function (q) { return now - q.t0 >= 1800; })) RISES = [];
@@ -2767,13 +2808,28 @@
     }
     x.restore();
   }
+  /* __THE_LAIR_IS_PART_OF_THE_CITY__ (BOSSES TEN, rule 638(b)): his place is the city's own painting, so the tape tracks in over the
+     map itself: a band of the glass's own rows over his block slipped sideways and one pale scanline, rolling down it while the
+     painting is made again with his place after (repaint at the wipe); no picture of his place is laid over the city */
+  function wipeLive(x, b, beat, u, alpha) {
+    if (!(u > 0 && u < 1)) return;
+    var src = null; try { src = cv; } catch (e) { return; } if (!src) return;
+    var k = ppc(), band = Math.max(4, Math.round(7 * k)), cut = Math.round(b.h * u), sx = src.width / Math.max(1, CVW);
+    x.save(); x.globalAlpha = alpha; x.imageSmoothingEnabled = false;
+    for (var i = 0; i < band; i++) {
+      var yy = b.y + cut + i, j = ((i * 7 + beat * 3) % 5 - 2) * Math.round(2 * k);
+      try { x.drawImage(src, Math.max(0, b.x) * sx, Math.max(0, yy) * sx, b.w * sx, sx, b.x + j, yy, b.w, 1); } catch (e) {}
+    }
+    x.globalAlpha = alpha * 0.55; x.fillStyle = '#d8d0bc'; x.fillRect(b.x - Math.round(3 * k), b.y + cut, b.w + Math.round(6 * k), Math.max(1, Math.round(k)));
+    x.restore();
+  }
   function ovPaint(ox, oy, beat) {
     if (!BEAT && !RISES.length) return;
     var o = ov(); if (!o) return; var x = o.getContext('2d'); x.clearRect(0, 0, o.width, o.height);
     var now = performance.now();
     try { if (RISES.length) risesPaint(x, ox, oy); } catch (e) { LAST.err = String(e && e.message || e); }   /* (9) a bolt's number */
     if (BEAT) {
-      var t = now - BEAT.t0, M = BEAT_MS, r = BEAT.r, b = rectOf(paintKey(r, true), BEAT.x, BEAT.y, ox, oy, 1.3, 64);
+      var t = now - BEAT.t0, M = BEAT_MS, r = BEAT.r, live = !!root.VB_LAIRS, b = live ? blockRect(BEAT.x, BEAT.y, ox, oy) : rectOf(paintKey(r, true), BEAT.x, BEAT.y, ox, oy, 1.3, 64);   /* __THE_LAIR_IS_PART_OF_THE_CITY__: his block itself */
       if (b) {
         var u = Math.max(0, Math.min(1, (t - M.glide - M.hold) / M.wipe)), fade = Math.max(0, Math.min(1, (beatT() - t) / 500));
         try { LAST.beat.checkpoints = groundBeat(x, ox, oy, beat, u, fade); } catch (e) { LAST.err = String(e && e.message || e); }
@@ -2789,7 +2845,7 @@
         try { LAST.beat.line = lineBeat(x, ox, oy, beat, u, fade); LAST.beat.ink = inkBeat(x, ox, oy, beat, u, fade); LAST.beat.packs = packsBeat(x, ox, oy, beat, u, fade); } catch (e) { LAST.err = String(e && e.message || e); }   /* (21) (22) (23) */
         try { LAST.beat.reach = reachBeat(x, ox, oy, beat, u, fade); } catch (e) { LAST.err = String(e && e.message || e); }   /* (24) (25) (26) */
         try { LAST.beat.cradles = cradlesBeat(); } catch (e) { LAST.err = String(e && e.message || e); }   /* (27) */
-        wipe(x, paintKey(r, false), paintKey(r, true), b, beat, u, fade);
+        if (live) wipeLive(x, b, beat, u, fade); else wipe(x, paintKey(r, false), paintKey(r, true), b, beat, u, fade);
         LAST.beat.rect = { x: b.x, y: b.y, w: b.w, h: b.h, cssW: Math.round(b.w / ppc()) }; LAST.beat.u = Math.round(u * 100) / 100;
         try { var F = mapFocus(); LAST.beat.focus = [Math.round(F.x), Math.round(F.y)]; LAST.beat.mid = [Math.round(b.x + b.w / 2), Math.round(b.y + b.h / 2)]; } catch (e) {}
       }
@@ -2828,12 +2884,18 @@
         var f = h.boss.found[r.n], sg = (h.boss.sign && h.boss.sign.n === r.n) ? h.boss.sign.boss : null, at = f || sg; if (!at) return;
         var pa = placeAt(at), bx = pa[0], by = pa[1];
         var down = !!h.boss.fallen[r.n], known = !!f, inBeat = !!(BEAT && BEAT.n === r.n), key = paintKey(r, down && !inBeat);
-        var b = paint(gx, key, bx, by, ox, oy, beat, 1.3, 64, !known && !seen(bx, by)); if (!b) return;
+        /* __THE_LAIR_IS_PART_OF_THE_CITY__ (BOSSES TEN, rule 638(b)): a found boss's place is in the city's own painting; nothing is laid
+           on top (no picture, no slab); while the painting is being made again it waits, never an old stand-in (screen law 15). The
+           picture stays only where the city has no painter (window.VB_LAIRS missing: an old map) */
+        var b = null, city2 = !!root.VB_LAIRS;
+        if (city2) { if (!known || !inCity(r.n)) { if (known) LAST.drew.places.push({ n: r.n, key: key, painted: false, waiting: true, at: [bx, by], known: known, down: down }); return; }
+          b = blockRect(bx, by, ox, oy); var W0 = 390, H0 = 736; try { W0 = CVW; H0 = CVH; } catch (e) {} if (b.x > W0 || b.y > H0 || b.x + b.w < 0 || b.y + b.h < 0) return; }
+        else { b = paint(gx, key, bx, by, ox, oy, beat, 1.3, 64, !known && !seen(bx, by)); if (!b) return; }
         LAST.drew.painted++;
         if (known && !down) { plate(gx, (r.place && r.place.name) || r.n, b.x + b.w / 2, b.y + 2, '#ffb27a'); LAST.drew.plates++; }   /* before: his place, named */
         var named = false;
         if (down && !inBeat && b.w >= 72 * ppc()) { quiet(gx, (r.place && r.place.name) || r.n, b.x + b.w / 2, b.y - Math.round(11 * ppc())); named = true; }   /* after: the place is the mark, its name faint over it (his men stand in front) */
-        LAST.drew.places.push({ n: r.n, key: key, painted: true, x: b.x, y: b.y, w: b.w, h: b.h, at: [bx, by], known: known, down: down, named: named, beat: inBeat });
+        LAST.drew.places.push({ n: r.n, key: key, painted: true, inCity: city2, tw: Math.round(TW * 10) / 10, x: b.x, y: b.y, w: b.w, h: b.h, at: [bx, by], known: known, down: down, named: named, beat: inBeat });
       });
     } catch (e) { LAST.err = String(e && e.message || e); }
     gx.restore();
@@ -2842,15 +2904,46 @@
   }
   /* WORLD TWO's lights-back-on, skull, door and place plate stand down where a painted place shows the change (his_map asks) */
   function paints(n) { var r = row(n); return !!(r && r.place && r.place.paint && PICS && PICS[r.place.paint + '_after']); }
+  /* __THE_LAIR_IS_PART_OF_THE_CITY__ (BOSSES TEN 12/13, VAMILY rule 638(b)): the found bosses' places for the city's painter
+     (BOHEMIA_CITY_WORLD.html vbLairsInput, vbLairShape): his block (placeAt), his place's shape (place.paint), after he fell (a fall
+     whose beat has not reached its wipe is still before, so the camera finds him as he was), his colour (boss_boards.json colour) */
+  function lairs() {
+    var h = hs(); if (!DATA || !h || !h.boss) return [];
+    var C = ECHO.data && ECHO.data.bosses, out = [];
+    DATA.bosses.forEach(function (r) {
+      var f = h.boss.found[r.n]; if (!f || !r.place) return;
+      var at = placeAt(f), down = !!h.boss.fallen[r.n];
+      if (down && BEAT && BEAT.n === r.n && (BEAT.phase === 'glide' || BEAT.phase === 'hold')) down = false;
+      out.push({ n: r.n, art: r.place.paint || r.place.art || 'kitchen', x: at[0], y: at[1], down: down, acc: (C && C[r.n] && C[r.n].colour) || null });
+    });
+    return out;
+  }
+  /* the city's painting asked again now (its own door, vbCityReady), not at its next five-second look: that look runs only when the
+     map's ground is laid again (a still camera reuses it), so a boss found while he stands still waited for his next step. One already
+     in flight is asked again the moment it lands (vbCityLand lays the ground again, and the look is due) */
+  var REPAINT_T = 0;
+  function repaint(n) {
+    n = n | 0; clearTimeout(REPAINT_T);
+    var V = root.VBC; if (!V || typeof vbCityReady !== 'function') return;
+    if (V.busy && n < 240) { REPAINT_T = setTimeout(function () { repaint(n + 1); }, 500); return; }   /* the one in flight lands first (up to two minutes) */
+    try { V.checked = 0; vbCityReady(); } catch (e) { LAST.err = String(e && e.message || e); }
+    try { if (typeof MAP_GROUND !== 'undefined') MAP_GROUND.key = ''; if (typeof vbDrawSoon === 'function') vbDrawSoon(); } catch (e) {}
+    LAST.repaint = { t: Date.now(), waited: n, asked: !!V.busy };
+  }
+  function inCity(n) { try { return !!(root.VB_LAIRS && root.VB_LAIRS.painted && root.VB_LAIRS.painted(n)); } catch (e) { return false; } }
+  /* the block's own box on the glass (his place stands up to about half a block over its ground) */
+  function blockRect(x, y, ox, oy) { var p = iso(x, y, ox, oy); return { x: Math.round(p.sx - TW / 2), y: Math.round(p.sy - TW * 0.55), w: Math.round(TW), h: Math.round(TH + TW * 0.55) }; }
 
   if (typeof document === 'undefined' || !root.addEventListener) { root.BohemiaBosses = { node: true }; return; }
   root.addEventListener('bohemia:boss-found', function (ev) {
     var d = ev && ev.detail; if (!d || !sync()) return; var r = row(d.n); if (!r) return;
+    repaint();   /* __THE_LAIR_IS_PART_OF_THE_CITY__: his place goes into the city's painting now */
     var L = lead(r.n); if (!L.asked) L.asked = 'read first'; L.thingDue = true; save();
     setTimeout(function () { try { talkTick(); } catch (e) {} }, 400);
   });
   root.addEventListener('bohemia:boss-fell', function (ev) {
     var d = ev && ev.detail; if (!d || !sync()) return; var r = row(d.n), h = hs(); if (!r) return;
+    repaint();   /* __THE_LAIR_IS_PART_OF_THE_CITY__: no beat for him (no camera), his place after goes in now; with a beat, at its wipe */
     grant(r, h && h.boss.found[d.n]);
     if (r.ground) groundFell(r, h);   /* (8) his ground: the checkpoints down, the till, the feed (sync() may already have done it) */
     if (r.pipe) pipeFell(r, h);       /* (9) his pipe: the watchers down, the taps */
@@ -3035,7 +3128,7 @@
   }
   root.BohemiaBosses = {
     /* RUN's and WORLD TWO's hooks (__THE_BOSSES__) */
-    draw: draw, dress: dress, onCard: onCard, paints: paints,
+    draw: draw, dress: dress, onCard: onCard, paints: paints, lairs: lairs, inCity: inCity,
     /* BOSSES SIX (rule 599): his fixed men (the fight's band) and the warning the map, his sign's card and his rumour carry */
     men: function (n) { if (!DATA) return null; var r = row(n); return r ? menOf(r) : null; }, fixedDays: function (n) { var r = DATA && row(n); return r ? fixedDays(r) : 0; },
     warn: warnOf, warnRead: warnRead,

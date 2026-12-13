@@ -1,0 +1,318 @@
+{
+ "tag": "before",
+ "boss": "THE TAP",
+ "profile": "phone_portrait",
+ "map": [
+  {
+   "zoom": 0.3,
+   "tw": 5.4,
+   "place": {
+    "n": "THE TAP",
+    "key": "tower_before",
+    "painted": true,
+    "x": 159,
+    "y": 276,
+    "w": 71,
+    "h": 79,
+    "at": [
+     87,
+     60
+    ],
+    "known": true,
+    "down": false,
+    "named": false,
+    "beat": false
+   },
+   "plates": 1,
+   "cssPerCanvas": 1,
+   "lair": null,
+   "file": "before_tap_phone_portrait_1_lair_far.png",
+   "which": "far"
+  },
+  {
+   "zoom": 1.6,
+   "tw": 28.8,
+   "place": {
+    "n": "THE TAP",
+    "key": "tower_before",
+    "painted": true,
+    "x": 160,
+    "y": 277,
+    "w": 71,
+    "h": 79,
+    "at": [
+     87,
+     60
+    ],
+    "known": true,
+    "down": false,
+    "named": false,
+    "beat": false
+   },
+   "plates": 1,
+   "cssPerCanvas": 1,
+   "lair": null,
+   "file": "before_tap_phone_portrait_2_lair_mid.png",
+   "which": "mid"
+  },
+  {
+   "zoom": 4.2,
+   "tw": 75.6,
+   "place": {
+    "n": "THE TAP",
+    "key": "tower_before",
+    "painted": true,
+    "x": 141,
+    "y": 245,
+    "w": 109,
+    "h": 121,
+    "at": [
+     87,
+     60
+    ],
+    "known": true,
+    "down": false,
+    "named": false,
+    "beat": false
+   },
+   "plates": 1,
+   "cssPerCanvas": 1,
+   "lair": null,
+   "file": "before_tap_phone_portrait_3_lair_close.png",
+   "which": "close"
+  }
+ ],
+ "fight": {
+  "name": "strip + suburb + lots",
+  "kinds": [
+   "strip",
+   "suburb_stem",
+   "lots"
+  ],
+  "family": "city",
+  "place": null,
+  "kind": "landfill",
+  "size": [
+   20,
+   15
+  ],
+  "cover": {
+   "car_lane": 12,
+   "car_kerb": 16,
+   "car_drive": 4,
+   "wall": 14,
+   "wall_broken": 8,
+   "wall_corner": 5,
+   "shed": 5,
+   "rubble_9": 3,
+   "rubble_0": 2,
+   "rubble_11": 5,
+   "rubble_10": 2,
+   "rubble_1": 2,
+   "rubble_8": 2
+  },
+  "pieces": 80,
+  "high": 17,
+  "lights": [
+   "lamp",
+   "lamp",
+   "lamp",
+   "lamp",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp",
+   "lamp(dead)",
+   "lamp",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp",
+   "lamp",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp",
+   "lamp(dead)",
+   "lamp",
+   "lamp",
+   "lamp",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp",
+   "lamp",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp",
+   "lamp",
+   "lamp(dead)",
+   "lamp",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp",
+   "lamp(dead)",
+   "lamp",
+   "lamp",
+   "lamp(dead)",
+   "lamp",
+   "lamp",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp",
+   "lamp",
+   "lamp",
+   "lamp",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp",
+   "lamp",
+   "lamp(dead)",
+   "lamp",
+   "lamp",
+   "lamp",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp",
+   "lamp",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp",
+   "lamp(dead)",
+   "lamp",
+   "lamp",
+   "lamp",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp",
+   "lamp(dead)",
+   "lamp",
+   "lamp",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp",
+   "lamp",
+   "lamp(dead)",
+   "lamp(dead)",
+   "lamp"
+  ],
+  "night": false,
+  "dress": null,
+  "boss": {
+   "name": "THE TAP",
+   "kind": "brigand_leader"
+  },
+  "them": [
+   {
+    "kind": "brigand_leader",
+    "x": 11,
+    "y": 7,
+    "boss": true
+   },
+   {
+    "kind": "brigand_thug",
+    "x": 11,
+    "y": 6,
+    "boss": false
+   },
+   {
+    "kind": "brigand_thug",
+    "x": 11,
+    "y": 8,
+    "boss": false
+   },
+   {
+    "kind": "brigand_thug",
+    "x": 11,
+    "y": 5,
+    "boss": false
+   },
+   {
+    "kind": "brigand_thug",
+    "x": 11,
+    "y": 9,
+    "boss": false
+   },
+   {
+    "kind": "brigand_thug",
+    "x": 11,
+    "y": 4,
+    "boss": false
+   },
+   {
+    "kind": "brigand_thug",
+    "x": 11,
+    "y": 10,
+    "boss": false
+   },
+   {
+    "kind": "brigand_poacher",
+    "x": 12,
+    "y": 7,
+    "boss": false
+   },
+   {
+    "kind": "brigand_poacher",
+    "x": 12,
+    "y": 6,
+    "boss": false
+   }
+  ]
+ },
+ "errs": [],
+ "reached": {
+  "fell": [
+   "THE POT"
+  ],
+  "found": {
+   "x": 86,
+   "y": 59,
+   "bx": 87,
+   "by": 60,
+   "dk": "reservoir"
+  }
+ },
+ "near": [
+  84,
+  60
+ ],
+ "natural": 1,
+ "meet": true
+}
