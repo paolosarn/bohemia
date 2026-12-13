@@ -1,16 +1,18 @@
-/* BOHEMIA -- THE FIGHT'S OWN LOADING SCREEN: THE LAST POLICE DRONE (the coordinator, VAMILY rule 641, ask row 1148).
+/* BOHEMIA -- THE FIGHT'S OWN LOADING SCREEN (the coordinator, VAMILY rule 641, ask rows 1148, 1161 to 1163).
 
    PAOLO 12/13: 'right now that overworld transition zooming in stuff honestly it just looks so ugly bro. It makes people confused
    like what's going on... rather than a proper just still of a loading screen, maybe even kind of GIF like we have for the loading
-   screens... the coolest combat loading screen to really capture the feeling of Bohemia, its combat and its world and the economic
-   apocalypse.'
+   screens... the coolest combat loading screen to really capture the feeling of Bohemia.' Then, of THE LAST POLICE DRONE: 'the
+   combat loading page is decent. I like it... try to make one more in a completely different direction.'
 
-   THE ZOOM DIES (rule 641 (a), a NEW RULING over 407): between the map and the fight stands this one screen. The city's last patrol
-   drone, still flying its route for a dispatch that stopped answering, films the fight in thermal (the loop is
-   slices/crashbox/fight_drone_<tall|wide>.webp, twelve keys a bar at 120 BPM, made by tools/bohemia_coordinator_the_last_police_drone.py
-   from the game's own models). The fight is built under it; the UPLINK bar is the build's real steps (the fight's page made, its
-   files read, its board drawn), never a timer (rule 641 (b)); when the board is up it holds to the end of the bar and cuts in on the
-   one, through one key of the drone losing its signal. The words are slices/crashbox/fight_drone.json (draft:true, WORDS' to change).
+   THE ZOOM DIES (rule 641 (a), a NEW RULING over 407): between the map and the fight stands one loading screen, a REEL: a looping
+   picture made from the game's own models (twelve keys a bar at 120 BPM, tall and wide, HD, laid out in a grid), its own quiet sound,
+   and the words its world would show. Two reels roll, never the same twice running (window.__FIGHT_LOAD_REEL holds one):
+     drone  THE LAST POLICE DRONE: the city's last patrol drone films the fight in thermal for a dispatch that stopped answering
+     book   THE BOOK: a dead casino's sportsbook still takes bets on real fights, and tonight it is yours
+   The fight is built under it; its bar is the build's real steps (the fight's page made, its fight running, its board drawn), never a
+   timer (rule 641 (b)); when the board is up it holds to the end of the bar and cuts in on the one. The words are
+   slices/crashbox/fight_<reel>.json (draft:true, WORDS' to change).
 
    BohemiaFightLoad.show(d, go) -> true when it took the hand-over (go() builds the fight), false when it could not (the zoom runs).
    window.__FIGHT_DRONE_OFF = true: the old zoom. BohemiaFightLoad.state(): 'off' | 'up' | 'cut'. */
@@ -18,28 +20,42 @@
   'use strict';
   var W = window, D = document;
   var KEYS = 12, BEAT = 500, KEY_MS = BEAT * 4 / KEYS;
-  var ST = { state: 'off', el: null, raf: 0, t0: 0, ready: false, readyAt: 0, steps: 0, words: null, audio: null, r: null };
-  var WORDS = {   /* the page's own copy if the file is late (the file wins) */
-    draft: true, unit: 'BOHEMIA PD  AIR 2', patrol: 'PATROL 0447  CONTRACT LAPSED', mode: 'WHT HOT', zoom: 'NFOV  4.0x',
-    dispatch: 'DISPATCH: 10-71 SHOTS FIRED', nounits: 'NO UNITS AVAILABLE', heat: 'HEAT SIGNATURES', uplink: 'UPLINK',
-    lost: 'SIGNAL LOST', batt: 'BATT', where: '36.1699N  115.1398W'
+  var REELS = ['drone', 'book'];
+  var ST = { state: 'off', el: null, raf: 0, t0: 0, ready: false, readyAt: 0, steps: 0, audio: null, r: null, F: null, reel: null };
+  var WORDS = {   /* the page's own copy if a file is late (the file wins) */
+    drone: { draft: true, unit: 'BOHEMIA PD  AIR 2', patrol: 'PATROL 0447  CONTRACT LAPSED', mode: 'WHT HOT', zoom: 'NFOV  4.0x',
+      dispatch: 'DISPATCH: 10-71 SHOTS FIRED', nounits: 'NO UNITS AVAILABLE', heat: 'HEAT SIGNATURES', uplink: 'UPLINK',
+      lost: 'SIGNAL LOST', batt: 'BATT', where: '36.1699N  115.1398W' },
+    book: { draft: true, bets: 'BETS IN', closed: 'BOOK CLOSED' }
   };
-  var DATA = null;
-  try {
-    var x = new XMLHttpRequest(); x.open('GET', 'crashbox/fight_drone.json', true);
-    x.onload = function () { try { DATA = JSON.parse(x.responseText); if (DATA.words) for (var k in DATA.words) WORDS[k] = DATA.words[k]; } catch (e) {} };
-    x.send();
-  } catch (e) {}
-  /* the loop's pictures, asked for at once so the first fight never waits on them */
-  var PICS = {};
-  ['tall', 'wide'].forEach(function (v) { var im = new Image(); im.decoding = 'async'; im.src = 'crashbox/fight_drone_' + v + '.webp'; PICS[v] = im; });
+  var DATA = {};
+  REELS.forEach(function (n) {
+    try {
+      var x = new XMLHttpRequest(); x.open('GET', 'crashbox/fight_' + n + '.json', true);
+      x.onload = function () { try { var j = JSON.parse(x.responseText); DATA[n] = j; if (j.words) for (var k in j.words) WORDS[n][k] = j.words[k]; } catch (e) {} };
+      x.send();
+    } catch (e) {}
+  });
+  function lastReel() { try { return W.localStorage.getItem('bohemia.fightload.last'); } catch (e) { return null; } }
+  function pickReel() {
+    if (W.__FIGHT_LOAD_REEL && REELS.indexOf(W.__FIGHT_LOAD_REEL) >= 0) return W.__FIGHT_LOAD_REEL;
+    var last = lastReel(), pool = REELS.filter(function (n) { return n !== last; });
+    return pool[Math.floor(Math.random() * pool.length)] || REELS[0];
+  }
+  /* the next reel's picture asked for ahead (only the one the next fight will show, only its shape for this glass) */
+  var NEXT = pickReel(), PICS = {};
+  function view() { return W.innerWidth >= W.innerHeight ? 'wide' : 'tall'; }
+  function srcOf(n, v) { return 'crashbox/fight_' + n + '_' + v + '.webp'; }
+  function warm(n) { var v = view(), k = n + v; if (PICS[k]) return; var im = new Image(); im.decoding = 'async'; im.src = srcOf(n, v); PICS[k] = im; }
+  setTimeout(function () { try { warm(NEXT); } catch (e) {} }, 6000);
 
   function css() {
     if (D.getElementById('fdroneCss')) return;
     var s = D.createElement('style'); s.id = 'fdroneCss';
     s.textContent = "@font-face{font-family:'BohemiaROM';src:url(fonts/BohemiaROM-Regular.woff2) format('woff2');font-display:block}"
+      + "@font-face{font-family:'BohemiaCasing';src:url(fonts/BohemiaCasing-Regular.woff2) format('woff2');font-display:block}"
       + '#fdrone{position:fixed;inset:0;z-index:2147482000;background:#000;overflow:hidden;cursor:default;touch-action:none;-webkit-user-select:none;user-select:none}'
-      + '#fdrone .pic{position:absolute;left:50%;top:50%;image-rendering:auto;background-repeat:no-repeat;will-change:background-position}'
+      + '#fdrone .pic{position:absolute;left:50%;top:50%;background-repeat:no-repeat;will-change:background-position}'
       + '#fdrone .osd{position:absolute;color:#f4f4f0;font-family:BohemiaROM,ui-monospace,Menlo,monospace;letter-spacing:1px;line-height:1.35;'
       + 'text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000,0 0 3px #000;white-space:nowrap;pointer-events:none}'
       + '#fdrone .tl{left:max(14px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top))}'
@@ -48,28 +64,33 @@
       + '#fdrone .br{right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));text-align:right}'
       + '#fdrone .mid{left:0;right:0;text-align:center}'
       + '#fdrone .no{color:#fff;background:#b8281c;padding:1px 6px;box-shadow:0 1px 0 #000;text-shadow:none}'
-      + '#fdrone .tag{position:absolute;transform:translate(-50%,-100%);font-size:11px}'
+      + '#fdrone .tag{position:absolute;transform:translate(-50%,-100%)}'
       + '#fdrone .bar i{display:inline-block;width:9px;height:9px;margin-left:3px;border:1px solid #f4f4f0;box-shadow:0 0 0 1px #000;vertical-align:-1px}'
       + '#fdrone .bar i.on{background:#f4f4f0}'
-      + '#fdrone .tear{position:absolute;inset:0;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.9) 0 2px,rgba(0,0,0,.0) 2px 5px),#7a7a76;mix-blend-mode:normal}'
-      + '#fdrone .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e0392b;margin-right:6px;box-shadow:0 0 0 1px #000}';
+      + '#fdrone .tear{position:absolute;inset:0;pointer-events:none;opacity:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.9) 0 2px,rgba(0,0,0,0) 2px 5px),#7a7a76}'
+      + '#fdrone .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e0392b;margin-right:6px;box-shadow:0 0 0 1px #000}'
+      /* THE BOOK's words are chalk: the tally of bets coming in, struck through five at a time, then the book closed */
+      + '#fdrone .chalk{font-family:BohemiaCasing,BohemiaROM,ui-monospace,monospace;color:#ece6d6;letter-spacing:2px;text-shadow:0 0 2px rgba(0,0,0,.9),0 1px 3px #000}'
+      + '#fdrone .tally i{display:inline-block;width:3px;margin-left:5px;background:#ece6d6;opacity:.18;vertical-align:-3px;transform:rotate(4deg);box-shadow:0 0 2px #000}'
+      + '#fdrone .tally i.on{opacity:1}'
+      + '#fdrone .stamp{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) rotate(-6deg);color:#d23b2a;border:3px solid #d23b2a;padding:4px 14px;'
+      + 'font-family:BohemiaCasing,BohemiaROM,monospace;letter-spacing:3px;opacity:0;text-shadow:none;background:rgba(0,0,0,.25)}';
     D.head.appendChild(s);
   }
   function el(tag, cls, parent, txt) { var e = D.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; parent.appendChild(e); return e; }
 
-  function view() { return W.innerWidth >= W.innerHeight ? 'wide' : 'tall'; }
-  /* the loop covers the glass, the middle kept (the subject sits in the middle of every frame, like the feeds) */
-  function fit(pic, v) {
-    var w0 = v === 'wide' ? 768 : 432, h0 = v === 'wide' ? 432 : 768;
-    var k = Math.max(W.innerWidth / w0, W.innerHeight / h0), w = Math.ceil(w0 * k), h = Math.ceil(h0 * k);
+  /* the loop covers the glass, the middle kept; its keys sit in a grid (cols x rows), one key a frame */
+  function fit(pic, n, v) {
+    var J = DATA[n] || {}, fr = (J.frame && J.frame[v]) || (v === 'wide' ? [768, 432] : [432, 768]), gr = (J.grid && J.grid[v]) || [1, KEYS];
+    var k = Math.max(W.innerWidth / fr[0], W.innerHeight / fr[1]), w = Math.ceil(fr[0] * k), h = Math.ceil(fr[1] * k);
     pic.style.width = w + 'px'; pic.style.height = h + 'px'; pic.style.marginLeft = (-w / 2) + 'px'; pic.style.marginTop = (-h / 2) + 'px';
-    pic.style.backgroundImage = 'url(crashbox/fight_drone_' + v + '.webp)';
-    pic.style.backgroundSize = w + 'px ' + (h * KEYS) + 'px';
-    return { k: k, w: w, h: h, v: v };
+    pic.style.backgroundImage = 'url(' + srcOf(n, v) + ')';
+    pic.style.backgroundSize = (w * gr[0]) + 'px ' + (h * gr[1]) + 'px';
+    return { k: k, w: w, h: h, v: v, c: gr[0] };
   }
   function pad(n, w) { n = String(n); while (n.length < w) n = '0' + n; return n; }
   function gameDay() {
-    try { var cw = D.getElementById('cityFrame').contentWindow; if (cw && cw.DAY && cw.DAY.day) return cw.DAY.day | 0; } catch (e) {}
+    try { var cw = D.getElementById('cityFrame').contentWindow; var d = cw && (cw.DAY || (cw.eval && cw.eval('typeof DAY!=="undefined"?DAY:null'))); if (d && d.day) return d.day | 0; } catch (e) {}
     return null;
   }
   function fightWin() { try { var f = D.getElementById('fightFrame'); return f && f.contentWindow && f.contentWindow.document ? f.contentWindow : null; } catch (e) { return null; } }
@@ -83,36 +104,73 @@
     return n;
   }
 
+  /* each reel's own words on the glass; each returns what the clock moves (progress, the beat, the key, the cut) */
+  var OVER = {
+    drone: function (root, fs, r) {
+      var w = WORDS.drone;
+      var tl = el('div', 'osd tl', root); tl.style.fontSize = fs + 'px';
+      var u = el('div', '', tl); el('span', 'dot', u); u.appendChild(D.createTextNode(w.unit));
+      el('div', '', tl, w.patrol);
+      var tr = el('div', 'osd tr', root); tr.style.fontSize = fs + 'px';
+      el('div', '', tr, w.mode); el('div', '', tr, w.zoom);
+      var bl = el('div', 'osd bl', root); bl.style.fontSize = fs + 'px';
+      el('div', '', bl, w.where);
+      var clock = el('div', '', bl, '');
+      var br = el('div', 'osd br', root); br.style.fontSize = fs + 'px';
+      var bar = el('div', 'bar', br); bar.appendChild(D.createTextNode(w.uplink));
+      var cells = []; for (var i = 0; i < 6; i++) cells.push(el('i', '', bar));
+      el('div', '', br, w.batt + ' 11%');
+      var mid = el('div', 'osd mid', root); mid.style.fontSize = (fs + 1) + 'px';
+      /* the dispatch: on a tall glass in the empty road below the men; on a wide one on the bottom edge between the corner words, off the men */
+      mid.style.bottom = (r.view === 'tall' ? Math.round(W.innerHeight * 0.17) : Math.max(14, Math.round(W.innerHeight * 0.03))) + 'px';
+      el('div', '', mid, w.dispatch);
+      var nou = el('span', 'no', el('div', '', mid)); nou.textContent = w.nounits;
+      var tag = el('div', 'osd tag', root); tag.style.fontSize = Math.max(10, fs - 2) + 'px';
+      var day = gameDay();
+      return {
+        steps: function (n) { for (var j = 0; j < cells.length; j++) cells[j].className = j < Math.round(n / 3 * cells.length) ? 'on' : ''; },
+        tick: function (t, k, F) {
+          var secs = Math.floor(t / 1000);
+          clock.textContent = (day ? 'D' + day + '  ' : '') + '03:' + pad(14 + Math.floor(secs / 60), 2) + ':' + pad(22 + secs % 60, 2);
+          nou.style.visibility = (Math.floor(t / BEAT) % 2) ? 'hidden' : 'visible';
+          var J = DATA.drone, boxes = J && J.box && J.box[F.v];
+          if (boxes && boxes[k]) {
+            var bx = boxes[k];
+            tag.style.left = (W.innerWidth / 2 + (bx[0] - 0.5) * F.w) + 'px'; tag.style.top = (W.innerHeight / 2 + (bx[1] - 0.5) * F.h - 4) + 'px';
+            tag.textContent = w.heat + ' ' + ((J && J.count) || 7);
+          }
+        },
+        cut: function () { mid.style.visibility = 'hidden'; var lost = el('div', 'osd mid', root, w.lost); lost.style.top = '46%'; lost.style.fontSize = (fs + 4) + 'px'; return true; }
+      };
+    },
+    book: function (root, fs, r) {
+      var w = WORDS.book;
+      var br = el('div', 'osd br chalk', root); br.style.fontSize = (fs + 3) + 'px';
+      var bar = el('div', 'tally', br); bar.appendChild(D.createTextNode(w.bets));
+      var marks = []; for (var i = 0; i < 6; i++) { var m = el('i', '', bar); m.style.height = Math.round(fs * 1.3) + 'px'; marks.push(m); }
+      var stamp = el('div', 'stamp', root, w.closed); stamp.style.fontSize = Math.round(fs * 2.2) + 'px';
+      return {
+        steps: function (n) { for (var j = 0; j < marks.length; j++) marks[j].className = j < Math.round(n / 3 * marks.length) ? 'on' : ''; },
+        tick: function () {},
+        cut: function () { stamp.style.opacity = '1'; return false; }   /* the book closes: a stamp, no tear */
+      };
+    }
+  };
+
   function show(d, go) {
     if (W.__FIGHT_DRONE_OFF) return false;
     if (ST.state !== 'off') end();
     css();
-    var r = ST.r = { t0: performance.now(), steps: [], view: view() };
-    var root = ST.el = el('div', '', D.body); root.id = 'fdrone';
-    var pic = el('div', 'pic', root); ST.F = fit(pic, r.view);
+    var reel = ST.reel = (W.__FIGHT_LOAD_REEL && REELS.indexOf(W.__FIGHT_LOAD_REEL) >= 0) ? W.__FIGHT_LOAD_REEL : NEXT;
+    try { W.localStorage.setItem('bohemia.fightload.last', reel); } catch (e) {}
+    var r = ST.r = { t0: performance.now(), steps: [], view: view(), reel: reel };
+    var root = ST.el = el('div', '', D.body); root.id = 'fdrone'; root.setAttribute('data-reel', reel);
+    var pic = el('div', 'pic', root); ST.F = fit(pic, reel, r.view);
     var fs = Math.max(11, Math.min(22, Math.round(Math.min(W.innerWidth, W.innerHeight) / 34)));   /* 11 on a phone, 22 on his laptop (screen law 17) */
-    var tl = el('div', 'osd tl', root); tl.style.fontSize = fs + 'px';
-    var u = el('div', '', tl); el('span', 'dot', u); u.appendChild(D.createTextNode(WORDS.unit));
-    el('div', '', tl, WORDS.patrol);
-    var tr = el('div', 'osd tr', root); tr.style.fontSize = fs + 'px';
-    el('div', '', tr, WORDS.mode); el('div', '', tr, WORDS.zoom);
-    var bl = el('div', 'osd bl', root); bl.style.fontSize = fs + 'px';
-    el('div', '', bl, WORDS.where);
-    var clock = el('div', '', bl, '');
-    var br = el('div', 'osd br', root); br.style.fontSize = fs + 'px';
-    var bar = el('div', 'bar', br); bar.appendChild(D.createTextNode(WORDS.uplink));
-    var cells = []; for (var i = 0; i < 6; i++) cells.push(el('i', '', bar));
-    var batt = el('div', '', br, WORDS.batt + ' 11%');
-    var mid = el('div', 'osd mid', root); mid.style.fontSize = (fs + 1) + 'px';
-    /* the dispatch: on a tall glass in the empty road below the men; on a wide one on the bottom edge between the corner words, off the men */
-    mid.style.bottom = (r.view === 'tall' ? Math.round(W.innerHeight * 0.17) : Math.max(14, Math.round(W.innerHeight * 0.03))) + 'px';
-    el('div', '', mid, WORDS.dispatch);
-    var nou = el('span', 'no', el('div', '', mid)); nou.textContent = WORDS.nounits;
-    var tag = el('div', 'osd tag', root); tag.style.fontSize = Math.max(10, fs - 2) + 'px';
+    var O = OVER[reel](root, fs, r);
     var tear = el('div', 'tear', root);
-    var day = gameDay();
-    /* the sound: the drone's own rotors over the street and the fight far below it, quiet (the feeds sit at -33 dB) */
-    try { if (!W.__FIGHT_DRONE_MUTE) { var a = ST.audio = new Audio('crashbox/fight_drone.mp3'); a.loop = true; a.volume = 0.55; var p = a.play(); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
+    /* the reel's sound, quiet (the feeds sit at -33 dB, the fight's reels at -30) */
+    try { if (!W.__FIGHT_DRONE_MUTE) { var a = ST.audio = new Audio('crashbox/fight_' + reel + '.mp3'); a.loop = true; a.volume = 0.55; var p = a.play(); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
     try { if (!W.NFC) W.NFC = { state: 'off' }; W.NFC.state = 'in'; W.NFC.since = performance.now(); } catch (e) {}
     ST.state = 'up'; ST.t0 = performance.now(); ST.ready = false; ST.steps = 0;
     var built = false;
@@ -123,18 +181,9 @@
     var tick = function () {
       if (ST.state === 'off') return;
       var now = performance.now(), t = now - ST.t0, kf = Math.floor(t / KEY_MS), k = kf % KEYS;
-      var F = ST.F; pic.style.backgroundPosition = '0px ' + (-k * F.h) + 'px';
+      var F = ST.F; pic.style.backgroundPosition = (-(k % F.c) * F.w) + 'px ' + (-Math.floor(k / F.c) * F.h) + 'px';
       var n = stepsNow(); if (n > ST.steps) { ST.steps = n; r.steps.push([n, Math.round(t)]); }
-      for (var j = 0; j < cells.length; j++) cells[j].className = j < Math.round(ST.steps / 3 * cells.length) ? 'on' : '';
-      var secs = Math.floor(t / 1000);
-      clock.textContent = (day ? 'D' + day + '  ' : '') + '03:' + pad(14 + Math.floor(secs / 60), 2) + ':' + pad(22 + secs % 60, 2);
-      nou.style.visibility = (Math.floor(t / BEAT) % 2) ? 'hidden' : 'visible';
-      var boxes = DATA && DATA.box && DATA.box[F.v];
-      if (boxes && boxes[k]) {
-        var bx = boxes[k];
-        tag.style.left = (W.innerWidth / 2 + (bx[0] - 0.5) * F.w) + 'px'; tag.style.top = (W.innerHeight / 2 + (bx[1] - 0.5) * F.h - 4) + 'px';
-        tag.textContent = WORDS.heat + ' ' + (DATA.count || 7);
-      }
+      O.steps(ST.steps); O.tick(t, k, F);
       if (!ST.ready && ST.steps >= 3) { ST.ready = true; ST.readyAt = now; r.readyMs = Math.round(t); }
       var timedOut = t > 22000;   /* the zoom's own limit: a fight that never says it is up is shown anyway */
       if ((ST.ready || timedOut) && !cutAt) {
@@ -142,15 +191,15 @@
         var bars = Math.max(1, Math.ceil(t / (KEYS * KEY_MS)));
         cutAt = ST.t0 + bars * KEYS * KEY_MS; r.timedOut = !ST.ready;
       }
-      if (cutAt && now >= cutAt - KEY_MS && ST.state === 'up') {   /* the last key: the signal goes */
-        ST.state = 'cut'; tear.style.opacity = '1'; mid.style.visibility = 'hidden';
-        var lost = el('div', 'osd mid', root, WORDS.lost); lost.style.top = '46%'; lost.style.fontSize = (fs + 4) + 'px';
+      if (cutAt && now >= cutAt - KEY_MS && ST.state === 'up') {   /* the last key: the reel's own end (the signal goes, or the book closes) */
+        ST.state = 'cut'; if (O.cut()) tear.style.opacity = '1';
       }
       if (cutAt && now >= cutAt) { r.cutMs = Math.round(t); end(); return; }
       ST.raf = W.requestAnimationFrame(tick);
     };
     ST.raf = W.requestAnimationFrame(tick);
     W.__FIGHT_DRONE_LAST = r;
+    NEXT = pickReel(); setTimeout(function () { try { warm(NEXT); } catch (e) {} }, 4000);
     return true;
   }
   function end() {
@@ -160,6 +209,6 @@
     try { if (W.NFC) { W.NFC.state = 'off'; W.NFC.since = performance.now(); } } catch (e) {}
     ST.el = null; ST.audio = null; ST.state = 'off';
   }
-  W.addEventListener('resize', function () { try { if (ST.el && ST.state !== 'off') { var p = ST.el.querySelector('.pic'); if (p) ST.F = fit(p, view()); } } catch (e) {} });
-  W.BohemiaFightLoad = { show: show, end: end, state: function () { return ST.state; }, last: function () { return ST.r; } };
+  W.addEventListener('resize', function () { try { if (ST.el && ST.state !== 'off') { var p = ST.el.querySelector('.pic'); if (p) ST.F = fit(p, ST.reel, view()); } } catch (e) {} });
+  W.BohemiaFightLoad = { show: show, end: end, state: function () { return ST.state; }, last: function () { return ST.r; }, reels: REELS.slice() };
 })();
