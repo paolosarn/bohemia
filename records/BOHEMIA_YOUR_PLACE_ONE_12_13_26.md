@@ -159,3 +159,37 @@ piece draw, ybHoldStart/ybLiftMove/ybLiftEnd in his camera's own pointer handler
   25/0, PAGES PUBLISH 31/0.
 - VOTE look card your-place-one-build-by-touching-12-13 (records/target/YOUR_PLACE_ONE_BUILD_BY_TOUCHING_12_13.webp: the strip and
   the wall's ghost, the house's ghost picked, the house rising; sideways the strip and the ghost).
+
+### STEP 3 -- EVERYTHING BUILT WORKS WHERE HE SEES IT, AND A TAP TAKES IT (BUILD 12/13zf - IT MAKES THINGS AND YOU TAKE THEM)
+Code: the map (slices/BOHEMIA_CITY_WORLD.html) homeMorning and block __YOUR_PLACE_SHELVES_STALL_AND_WORK__ (homeCollect, homeStallState,
+homeStallBuy, homeJobsNow, homeJobTake; BohemiaHomeMap.collect/stall/stallBuy/jobs/jobTake; homeState().ready/stall/jobs); the screen's
+__IT_WORKS_AND_A_TAP_TAKES_IT__ part (YC: ycPeople, ycDraw, ycTake, ycFly, ycStallOpen, ycJobOpen, ycSay); records/target/bb/home_base.json
+your_place (draft, TUNING's numbers); engine/bohemia_home_jobs.js now loaded on the map.
+- WHAT IT MADE WAITS ON IT (645(c), Stardew's ready bubble): the morning no longer pours his buildings' goods into the wagon and the purse
+  unseen; each build's goods wait on its own shelf (three mornings' worth at most, then it stops piling). His people eat off the shelves
+  first (the garden's food is theirs before it is his), then out of the store, as before. Over each thing with something waiting, a small
+  paper bubble in the footage with the goods' own pictures and counts (the kennel's dog too); a tap on the bubble or on the thing takes it:
+  the pictures fly up to the top bar with +N, the goods go into the store, the batteries into his purse (the screen is the purse's writer
+  while he is there), his man walks over. A thing with nothing waiting opens its detail as before.
+- HIS STALL (639(b)): from the day he plants, one of his own people stands at a crate in front of his gate with a can of food and a box
+  of medicine on it; a tap is the stall's strip of pictures (food 4 batteries, medicine 9, how many are left today; four food and two
+  medicine a day, two more of each once the vendor stall stands); a tap on a picture buys one and it flies to his stash.
+- THE WORK AT HIS GATE (639(c)): HOME BASE FOURTEEN's engine and table (nine jobs, one open the day he plants, more as his place grows or
+  a boss falls): the people who bring it stand at the far end of his front row with a mark over them; a tap is their strip: their face,
+  the danger as skulls, the pay as the battery and a count, a hand to take it (the board's own contract, loopTakeContract); their face
+  tapped says the job from their own mouth in a bubble over them (morbid realistic, rule 526: 'Bring him down so I can bury him').
+- WORD BOXES GONE THIS STEP: the shed's/garden's/tank's 'it gives a day' lines are now a bubble you take; the stall and the work are pictures.
+- GATES RE-AIMED: YOUR PLACE PLANTED D13 (the morning puts it on the shelf; taken, it is in the supplies); the ONE PLAN player
+  (tools/bohemia_home_base_thirteen_shots.js): the kennel's dog taken by its bubble is TAKE THE DOG's, a second tap opens its detail.
+  HOME BASE FOURTEEN's staged gate (gates/his_place_tells_the_truth_gate.js, BUY rows and 'Take it' in words) is the 645 way here instead;
+  it stays out of the suite as staged.
+- PRE-PUSH (step 3's build): ONE PLAN 49/0, YOURS 13/0, HIS WAY 46/0 (alone; H7 'never choppy' flakes when two browser gates share the
+  box), ONE CAMERA 23/0, EARNED 26/0, LIKE THE TOWNS 7/0, HEARD 14/2 (D1 only: the kennel and the wall of names silent, red on main, step
+  4), YOUR PLACE PLANTED 234/20 alone: D1, D14, D17, D22, F6 and D13's garden red on main as HOME BASE THIRTEEN listed them; D8's plant
+  and D13's picture row re-aimed after that run (the squeeze reaches the count; the garden stood already, so the first build that takes
+  tape); DEMO BUILD 25/0, PAGES PUBLISH 31/0. A take answers with the thing's own recording (HEARD H5).
+- AFTER THE REBASE over SAY LESS ONE (0207678be; their stamp 12/13ze, so this build is 12/13zf): re-run on the merged tree ONE PLAN 49/0,
+  YOURS 13/0, ONE CAMERA 23/0; HIS PLACE, HIS WAY 43/3: H6, H2, H8 (the paint swatches below the fold of the now-scrolling sheet, so PAINT
+  is never pressed) are RED THE SAME ON MAIN'S OWN FILES (run here with main's settlement screen, map and demo: 43/3, the same three):
+  SAY LESS ONE's scrolling sheet (rule 643) against HOME BASE 5's PAINT row. Routed to SAY LESS / the coordinator; a scroll-into-view
+  tried here did not move the measure and was taken back out.

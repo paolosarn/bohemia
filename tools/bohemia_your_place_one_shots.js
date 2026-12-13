@@ -70,6 +70,7 @@ async function run(prof, o) { o = o || {}; const TAG = o.tag || TAG0, SHOTS = o.
   for (let i = 0; i < 40; i++) { if (await fr.evaluate(() => { const a = document.getElementById('arrive'); return !(a && a.classList.contains('on')); }).catch(() => false)) break; await P.waitForTimeout(250); }
   await P.waitForTimeout(3500); await shot('inside', fr);
   const fb = await (await fr.frameElement()).boundingBox();
+  const tapAt0 = async (pt) => { if (!pt) return false; if (prof === 'widescreen') await P.mouse.click(pt[0], pt[1]); else await P.touchscreen.tap(pt[0], pt[1]); return true; };
   const tapAt = async (pt) => { if (!pt) return false; if (prof === 'widescreen') await P.mouse.click(pt[0], pt[1]); else await P.touchscreen.tap(pt[0], pt[1]); await P.waitForTimeout(1500); return true; };
   const pageAt = async (fn, a) => { const p = await fr.evaluate(fn, a).catch(() => null); return p ? [fb.x + p[0], fb.y + p[1]] : null; };
   const close = async () => { const c = await pageAt(() => { const e = document.getElementById('close'); if (!e) return null; const r = e.getBoundingClientRect(); return r.width > 2 && getComputedStyle(e).display !== 'none' ? [r.left + r.width / 2, r.top + r.height / 2] : null; }); if (c) { await tapAt(c); } };
@@ -113,12 +114,37 @@ async function run(prof, o) { o = o || {}; const TAG = o.tag || TAG0, SHOTS = o.
         await P.waitForTimeout(400); await shot('carry', fr); step2.carry = await fr.evaluate(() => window.__YB_STATE()); }
       if (cdp) await touch('touchEnd', []); else await P.mouse.up(); await P.waitForTimeout(900); step2.dropped = await fr.evaluate(() => ({ d: window.__YB_DROPPED || null, moved: window.__HOME_MOVED || null })); await shot('set_down', fr); await close(); } }
   console.log(prof + ' step2', JSON.stringify(step2).slice(0, 1500));
+  /* STEP 3 (rule 645(c), 639(b)(c)): what each thing made waits on it as a bubble; a tap takes it (it flies to the stash); his stall sells
+     food and medicine; the people with work stand at his gate */
+  const step3 = {}; const yc = () => fr.evaluate(() => window.__YC ? window.__YC() : null).catch(() => null);
+  step3.at = await yc(); await shot('bubbles', fr);
+  const ycAt = async (w, id) => pageAt(([w, id]) => { const q = window.__YC_AT && window.__YC_AT(w, id); return q ? [q.x, q.y] : null; }, [w, id]);
+  const bub = await ycAt('bubble', null);
+  if (bub) { await tapAt0(bub); await P.waitForTimeout(260); await shot('it_flies', fr); await P.waitForTimeout(900); step3.took = await fr.evaluate(() => ({ taken: window.__YC_TAKEN || null, flew: window.__YC_FLEW || null })); step3.after = await yc(); }
+  const st = await ycAt('stall');
+  if (st) { await tapAt(st); await shot('his_stall', fr); step3.stall = await fr.evaluate(() => window.__YC_STALL || null);
+    const fd = await sel('#sbody .act.ypt[data-stall="food"]'); if (fd) { await tapAt0(fd); await P.waitForTimeout(250); await shot('bought_food', fr); await P.waitForTimeout(900); step3.bought = await fr.evaluate(() => window.__YC_BOUGHT || null); }
+    await close(); }
+  const jb = await ycAt('job');
+  if (jb) { await tapAt(jb); await shot('work_at_the_gate', fr); step3.job = await fr.evaluate(() => window.__YC_JOBOPEN || null);
+    const fc = await sel('#sbody .act.ypt.ypface'); if (fc) { await tapAt(fc); await shot('he_says_it', fr); step3.said = await fr.evaluate(() => window.__YC_SAID || null); }
+    const tk = await sel('#sbody .act.ypt.yptake'); if (tk) { await tapAt(tk); step3.taken = await fr.evaluate(() => window.__YC_JOB || null); await shot('work_taken', fr); }
+    await close(); }
+  console.log(prof + ' step3', JSON.stringify(step3).slice(0, 1500));
+  /* STEP 4 (rule 645(d)(f)): his people round the fire at night, the garden's crop by what waits on it; its own song; every thing heard */
+  const step4 = {};
+  step4.yd = await fr.evaluate(() => window.__YD ? window.__YD() : null).catch(() => null);
+  const fire = step4.yd && step4.yd.fire ? await pageAt(() => { const f = window.__YD && window.__YD().fire; if (!f) return null; const q = window.__YP_AT ? null : null; return null; }) : null;
+  step4.song = await P.evaluate(() => { try { const c = CITYMUS.candidates(); return { home: window.__YP_SONG || null, candidates: c.map(x => (MLOOPS[x.fi - MFACTIONS.length] || {}).n) }; } catch (e) { return { err: String(e).slice(0, 120) }; } }).catch(() => null);
+  step4.heard = await fr.evaluate(() => { try { return window.BohemiaHeard && BohemiaHeard.homeIds ? BohemiaHeard.homeIds() : null; } catch (e) { return null; } }).catch(() => null);
+  await shot('the_fire', fr);
+  console.log(prof + ' step4', JSON.stringify(step4).slice(0, 900));
   for (const id of ['garden', 'kennel', 'tank']) { const L = await fr.evaluate((id) => { const S0 = (window.__HOME_FEED || {}).slots || {}; for (const n in S0) if (S0[n].id === id) return +n; return null; }, id);
     if (L && await tapAt(await tapLot(L))) { await shot('built_' + id, fr); await close(); } }
   const gate = await pageAt(() => { const q = window.__HOME_GATE_AT && window.__HOME_GATE_AT(); return q ? [q.x, q.y] : null; });
   if (await tapAt(gate)) { await shot('the_gate', fr); await close(); }
   const drawn = await fr.evaluate(() => { const S0 = (window.__HOME_FEED || {}).slots || {}, o = {}; for (const n in S0) o[n] = (S0[n].kind || '') + ':' + (S0[n].pid || S0[n].id || ''); return o; });
-  const res = { prof, tag: TAG, opened: true, setup, empty, drawn, step1, step2, shots: log, boxes: box, errs: errs.slice(0, 8), said };
+  const res = { prof, tag: TAG, opened: true, setup, empty, drawn, step1, step2, step3, step4, shots: log, boxes: box, errs: errs.slice(0, 8), said };
   if (SHOTS) fs.writeFileSync(path.join(OUT, TAG + '_words_' + prof + '.json'), JSON.stringify(res, null, 1));
   console.log(prof + ': ' + n + ' shots ' + log.join(' ') + '; errors ' + errs.length + ' ' + JSON.stringify(errs).slice(0, 300));
   console.log(prof + ' boxes', JSON.stringify(box).slice(0, 1500));

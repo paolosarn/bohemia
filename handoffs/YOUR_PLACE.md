@@ -1,4 +1,18 @@
-YOUR PLACE ONE (12/13 UTC): LATEST -- STEP 2 PUSHED, BUILD 12/13zd - BUILD IT BY TOUCHING IT. VAMILY rule 645(b)(e). Record
+YOUR PLACE ONE (12/13 UTC): LATEST -- STEP 3 PUSHED, BUILD 12/13zf - IT MAKES THINGS AND YOU TAKE THEM. VAMILY rule 645(c), 639(b)(c).
+Record records/BOHEMIA_YOUR_PLACE_ONE_12_13_26.md (STEP 3); pictures records/target/your_place_one/after3_*. TAB: RUN (walk into his place).
+- THE SHELVES: the map's homeMorning puts each build's goods on its own shelf (home record r.ready, three mornings at most; his people
+  eat off the shelves first); a bubble of pictures over each thing; a tap takes it (BohemiaHomeMap.collect: goods to the wagon, the
+  batteries handed to the screen's purse), the pictures fly to the top bar. The kennel's dog is a bubble too.
+- HIS STALL (639(b)): one of his own people at a crate in front of his gate from the day he plants; the strip of pictures sells food (4)
+  and medicine (9), four and two a day (home_base.json your_place, TUNING's numbers; +2 each once the vendor stall stands).
+- THE WORK (639(c)): HOME BASE FOURTEEN's engine/bohemia_home_jobs.js now loaded on the map; the people with work stand at the far end of
+  the front row with a mark; their strip: face (a tap says it), skulls, pay, a hand (loopTakeContract).
+- GATES RE-AIMED: YOUR PLACE PLANTED D13 (shelf then taken), D13 rows (the price as pictures), D10 (a picture picked, then put up), D9 (where
+  the man stands now), F2/F9/F10 (his zoom, not 1x); the ONE PLAN player (the kennel's dog by its bubble). HOME BASE FOURTEEN's staged gate
+  his_place_tells_the_truth_gate.js stays staged (its L legs want BUY rows and 'Take it' in words: the 645 way replaces them).
+- NEXT: step 4 (the days: crops by the shelf, the fire at night; the kennel's and the wall's sounds; his place's own song).
+
+YOUR PLACE ONE (12/13 UTC): STEP 2 PUSHED, BUILD 12/13zd - BUILD IT BY TOUCHING IT. VAMILY rule 645(b)(e). Record
 records/BOHEMIA_YOUR_PLACE_ONE_12_13_26.md (STEP 2); pictures records/target/your_place_one/after2_*; VOTE look card
 your-place-one-build-by-touching-12-13. TAB: RUN (walk into his place, tap an empty plot).
 - An empty plot: a strip of PICTURES (no words), the first's GHOST on the plot, another picture moves the ghost, the picked one again

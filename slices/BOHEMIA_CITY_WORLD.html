@@ -72971,7 +72971,7 @@ window.BOHEMIA_SKIN = (function(){
 <script src="bohemia_fight_face.js"></script>  <script src="bohemia_fight_why.js"></script>  <script src="bohemia_fight_opener.js"></script>  <!-- __THE_CARD_THAT_OPENS_A_FIGHT__ FIGHT SCREEN TWO (rule 450(a), ask row 621): the meet card dressed as a finished piece: their leader's face as the fight will stand him, the one WHY sentence (the why table's own chooser), their men against his as two rows of faces -->
 <script defer src="../engine/bohemia_idles.js"></script>
 <script defer src="../engine/bohemia_wear.js"></script>  <script defer src="../engine/bohemia_march_acts.js"></script>  <!-- __THEY_MEND_ON_THE_MARCH__ (ANIMATION, ask line 314) -->  <!-- __THE_ARMOUR_HE_WEARS_SHOWS__ (CHARACTER, rule 272): his helmet and body armour on him on the map -->  <!-- __EVERYBODY_IDLES__ (ANIMATION, rule 130(a)): a person standing on the map breathes and idles -->
-<script src="../engine/bohemia_home.js"></script>  <!-- __HOME_BASE__ HOME BASE (rule 437(b), ask lines 356, 522): your settlement, planted where you choose -->
+<script src="../engine/bohemia_home.js"></script><script src="../engine/bohemia_home_jobs.js"></script>  <!-- YOUR PLACE ONE 12/13 (rule 639(c)): HOME BASE FOURTEEN's work at his gate -->  <!-- __HOME_BASE__ HOME BASE (rule 437(b), ask lines 356, 522): your settlement, planted where you choose -->
 <script src="../engine/bohemia_grinder.js"></script>  <!-- __THE_GRINDER__ HOME BASE 3 (rule 469): the dead come home and go in the grinder at his place -->
 <script>
 /* ==== __HOME_BASE__ (HOME BASE 11/8/26, VAMILY rule 437(b), ask lines 356 and 522; rules 347, 343, 412, 429(h), 434) ====
@@ -73210,6 +73210,7 @@ function homeState(){
              food: (homeSupplies().food | 0), kennel: r.kennel ? { ready: r.kennel.ready | 0, next: Math.max(0, ((BohemiaHome.rankEff(r, 'kennel') || {}).every | 0 || 6) - (homeDay() - (r.kennel.since | 0))) } : null,
              dead: homeDeadNames(), memLeft: r.memLeft === homeDay(), damage: r.damage || null, burned: r.burned || {}, tier: homeTier(), lastLeft: r.lastLeft || null } : null,
            cool: homeCoolState(), call: homeCallState(),
+           ready: r.planted ? JSON.parse(JSON.stringify(r.ready || {})) : null, stall: r.planted ? homeStallState() : null, jobs: r.planted ? homeJobsNow() : [],   /* YOUR PLACE ONE (rule 645(c), 639(b)(c)): the shelves, his stall, the work at his gate */
            ranks: homeRanks(), store: homeStore(), hoard: BohemiaHome.hoardHeld ? BohemiaHome.hoardHeld(r).slice() : [], rankWords: (D.ranks && D.ranks.words) || null,
            bosses: (function(){ try { return window.BohemiaBosses && BohemiaBosses.home ? BohemiaBosses.home() : null; } catch (_e) { return null; } })() };   /* BOSSES SEVEN (rule 568(b)): what the beaten bosses do here, for the desk */   /* HOME BASE 10 (rule 611, 568, 584(c)) */   /* HOME BASE 9 (rule 535(b)): the cool place and what it holds; (rule 527) the man at his gate */   /* plan G (HOME BASE 7): until his first build is booked the desk shows three and MORE */   /* rule 497: what he has earned and how the rest is earned */   /* __HIS_PLACE_HIS_WAY__: what he changed, and the paints and words */   /* WHAT YOU BUILD OPENS A DOOR (rule 445(b)): which build opens which of his place's doors */
 }
@@ -73501,14 +73502,22 @@ function homeMorning(){
   var r = homeRec(); if (!r || !r.planted || !HOME.data) return null;
   var bk = null; try { bk = LOT_BOOK[homeMine()]; } catch (_e) {} if (!bk) return null;
   var day = homeDay(); if (r.lastMorning && r.lastMorning.day === day) return r.lastMorning;
-  var wk = homeWorkers(), gave = {}, w = wagonGet() || {}, bats = 0;
+  var wk = homeWorkers(), gave = {}, w = wagonGet() || {}, bats = 0, SH = r.ready = r.ready || {}, cap = ((HOME.data && HOME.data.your_place) || {}).shelf_mornings || 3;
   for (var k in bk.lots) { var L = bk.lots[k], row = homeBuildRow(L.id); if (!L.done || !row) continue;
     var more = null; try { more = (BohemiaHome.rankEff(r, L.id) || {}).more || null; } catch (_e) {}   /* HOME BASE THIRTEEN (rule 633(a)): a build's rank puts more by */
-    [row.gives, wk[k] ? row.worked : null, more].forEach(function(g){ if (!g) return; for (var q in g) { if (q === 'batteries') bats += g[q] | 0; else { w[q] = Math.max(0, (w[q] | 0) + (g[q] | 0)); } gave[q] = (gave[q] | 0) + (g[q] | 0); } });
+    /* YOUR PLACE ONE 12/13 (VAMILY rule 645(c), Stardew's ready bubble): what a build makes waits ON IT, its shelf, until he taps it at
+       his place and it flies to his stash; a shelf holds three mornings' worth (home_base.json your_place.shelf_mornings), then it stops
+       piling (it used to go straight into the wagon and the purse, unseen) */
+    var dly = {}; [row.gives, wk[k] ? row.worked : null, more].forEach(function(g){ if (!g) return; for (var q in g) { dly[q] = (dly[q] | 0) + (g[q] | 0); } });
+    for (var dq in dly) { var n0 = dly[dq] | 0; if (n0 <= 0) continue; var s0 = SH[k] = SH[k] || {}; s0[dq] = Math.min((s0[dq] | 0) + n0, n0 * cap); gave[dq] = (gave[dq] | 0) + n0; }
     if (row.eats) for (var qe in row.eats) w[qe] = Math.max(0, (w[qe] | 0) - (row.eats[qe] | 0)); }   /* HOME BASE THIRTEEN: what a build eats (the kennel's dogs, a food a day) */
+  /* his people eat off the shelves first (the garden's food is theirs before it is his), then out of the company's store */
+  var sf = 0; for (var sk in SH) sf += (SH[sk].food | 0); var w0 = w.food | 0; w.food = w0 + sf;
   try { homeMorningPeople(r, w, gave, day); } catch (_e) {}   /* HOME BASE THIRTEEN (rule 633(b)(d)): the mouths, the gate, the kennel, the wall of names */
+  var ate = Math.max(0, w0 + sf - (w.food | 0)), offShelf = Math.min(ate, sf); w.food = Math.max(0, w0 - Math.max(0, ate - sf));
+  for (var sk2 in SH) { if (offShelf <= 0) break; var tk = Math.min(offShelf, SH[sk2].food | 0); if (tk > 0) { SH[sk2].food -= tk; offShelf -= tk; if (!SH[sk2].food) delete SH[sk2].food; } if (!Object.keys(SH[sk2]).length) delete SH[sk2]; }
   wagonPut(w);
-  if (bats > 0) { try { BohemiaPurse.credit(purseGet(), 'electricity', bats, 'your place: worked panels', 'home-morning:' + day, day); } catch (_e) {} }
+  window.__HOME_SHELVES = JSON.parse(JSON.stringify(SH));
   r.lastMorning = { day: day, gave: gave }; homeSave(); window.__HOME_MORNING = r.lastMorning;
   var words = Object.keys(gave).filter(function(q){ return (gave[q] | 0) > 0; }).map(function(q){ return gave[q] + ' ' + (q === 'batteries' ? 'batteries' : q); });   /* HOME BASE THIRTEEN: what came in, never what was eaten */
   if (words.length) { try { if (window.BOHEMIA_FEED) window.BOHEMIA_FEED.push({ who: homeHandle(), txt: 'This morning we put by ' + words.join(', ') + '.', kind: 'mine', draft: true }); } catch (_e) {} }
@@ -73548,6 +73557,37 @@ function homeMorningPeople(r, w, gave, day){
     window.__HOME_MEMORIAL = { day: day, lift: lift, men: names.length, for: who };
   }
 }
+/* ==== __YOUR_PLACE_SHELVES_STALL_AND_WORK__ (YOUR PLACE ONE 12/13/26, VAMILY rule 645(c), 639(b)(c); records/BOHEMIA_YOUR_PLACE_ONE_12_13_26.md).
+   THE SHELVES: what a build made waits on it (homeMorning above); a tap on it at his place collects it: the goods into the company's
+   store, the batteries handed to the screen (while his place is open the screen is the purse's one writer, HOME BASE 10).
+   HIS STALL (639(b)): his place sells food and medicine from the day he plants, at fair prices, a few a day (home_base.json
+   your_place.stall: TUNING owns the numbers; the vendor stall built adds stock); the screen pays, the store gets the good.
+   THE WORK AT HIS GATE (639(c)): HOME BASE FOURTEEN's engine (engine/bohemia_home_jobs.js, records/target/bb/home_jobs.json): who
+   stands at his gate with what job, taken as any town's contract (loopTakeContract). ==== */
+try { fetch('../records/target/bb/home_jobs.json').then(function(r){ return r.json(); }).then(function(d){ if (window.BohemiaHomeJobs) BohemiaHomeJobs.setData(d); }).catch(function(){}); } catch (_e) {}
+function homeCollect(key){ var r = homeRec(); if (!r || !r.planted || !r.ready) return { ok: false, why: 'NOTHING' };
+  var k = /^h\d+$/.test(String(key)) ? String(key).slice(1) + ',0' : String(key), s = r.ready[k]; if (!s) return { ok: false, why: 'NOTHING' };
+  var w = wagonGet() || {}, goods = {}, bats = 0; for (var q in s) { var n = s[q] | 0; if (n <= 0) continue; if (q === 'batteries') bats += n; else { w[q] = (w[q] | 0) + n; goods[q] = n; } }
+  delete r.ready[k]; wagonPut(w); homeSave(); try { if (typeof window.__barPaintRead === 'function') window.__barPaintRead(); } catch (_e) {}
+  window.__HOME_COLLECTED = { key: k, goods: goods, batteries: bats, at: Date.now() }; return { ok: true, key: k, goods: goods, batteries: bats }; }
+function homeStallData(){ return ((HOME.data && HOME.data.your_place) || {}).stall || { goods: [{ id: 'food', price: 4, stock: 4 }, { id: 'meds', price: 9, stock: 2 }] }; }
+function homeStallState(){ var r = homeRec(); if (!r || !r.planted) return null; var S0 = homeStallData(), day = homeDay(), more = 0;
+  try { var st = (homeStandingIds() || []).indexOf('stall') >= 0; more = st ? ((BohemiaHome.rankEff(r, 'stall') || {}).stock | 0) || (S0.built_more | 0) || 2 : 0; } catch (_e) {}
+  if (!r.stall || r.stall.day !== day) { r.stall = { day: day, stock: {} }; (S0.goods || []).forEach(function(g){ r.stall.stock[g.id] = (g.stock | 0) + more; }); }
+  return { day: day, goods: (S0.goods || []).map(function(g){ return { id: g.id, price: g.price | 0, left: r.stall.stock[g.id] | 0 }; }), more: more }; }
+function homeStallBuy(id){ var r = homeRec(), st = homeStallState(); if (!st) return { ok: false, why: 'NOT_PLANTED' }; var g = st.goods.filter(function(x){ return x.id === id; })[0];
+  if (!g) return { ok: false, why: 'NO_SUCH' }; if (g.left <= 0) return { ok: false, why: 'NONE_LEFT' };
+  var w = wagonGet() || {}; w[id] = (w[id] | 0) + 1; wagonPut(w); r.stall.stock[id] = g.left - 1; homeSave(); try { if (typeof window.__barPaintRead === 'function') window.__barPaintRead(); } catch (_e) {}
+  window.__HOME_STALL_BOUGHT = { id: id, price: g.price, left: g.left - 1, at: Date.now() }; return { ok: true, id: id, price: g.price, left: g.left - 1 }; }
+function homeJobFacts(){ var r = homeRec(), ranks = 0, verbs = {}; try { var R = homeRanks(); for (var id in R) ranks += Math.max(0, ((R[id] && R[id].rank) | 0) - 1); } catch (_e) {}
+  try { verbs = (window.BohemiaBosses && BohemiaBosses.state && BohemiaBosses.state().verbs) || {}; } catch (_e) {}
+  return { standing: homeStanding() | 0, ranks: ranks, verbs: verbs }; }
+function homeJobsNow(){ var r = homeRec(); if (!r || !r.planted || !window.BohemiaHomeJobs || !BohemiaHomeJobs.data()) return []; var held = [];
+  try { held = (LOOP.held || []).map(function(j){ return j && j.id; }).filter(Boolean); } catch (_e) {}
+  try { return BohemiaHomeJobs.deal(homeJobFacts(), homeDay(), { held: held, done: r.jobsDone || [] }); } catch (_e) { return []; } }
+function homeJobTake(id){ var o = homeJobsNow().filter(function(j){ return j.id === id; })[0]; if (!o) return { ok: false, why: 'GONE' };
+  var took = false; try { took = !!loopTakeContract(o); } catch (_e) { took = false; } window.__HOME_JOB_TAKEN = { id: id, took: took, at: Date.now() }; return { ok: took, id: id, title: o.title, pay: o.pay }; }
+/* ==== /__YOUR_PLACE_SHELVES_STALL_AND_WORK__ ==== */
 /* (d) he answers at his gate: in (a resident who works and eats) or away (the feed) */
 function homeGateAnswer(yes){ var r = homeRec(); if (!r || !r.gate) return { ok: false, why: 'NOBODY' }; var G = homeOP().strangers || {};
   var res = BohemiaHome.gateAnswer(r, !!yes, homeDay()); homeSave();
@@ -73881,7 +73921,7 @@ function homeGoIn(){ var r = homeRec(); if (!r || !r.planted) return false; try 
    cue to the screen that draws the plots (it owns them); nothing is drawn here */
 function homeCue(what, still){ var o = { what: String(what || ''), t: Math.round(performance.now()), sent: false }; HOME.cues = (HOME.cues || []).concat([o]).slice(-6);   /* read hook: BohemiaHomeMap.cues() */
   try { if (!homeFlowFacts().inside) { o.why = 'not inside'; return false; } LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_HOME_CUE', what: o.what, still: !!still }, '*'); o.sent = true; return true; } catch (_e) { o.why = String(_e && _e.message || _e).slice(0, 80); return false; } }
-window.BohemiaHomeMap = { title: homeTitle, company: homeCompany, toured: homeToured, coolPut: homeCoolPut, coolTake: homeCoolTake, cool: homeCoolState, callAnswer: homeCallAnswer, call: homeCallState, townJobs: homeTownJobs, earnWhere: homeEarnWhere, placeBuild: homePlaceBuild, press: homePress, watch: homeWatch, train: homeTrain, trainedAll: homeTrainedAll, give: homeGive, bossGifts: homeBossGifts, state: homeState, plant: homePlant, rawSeat: homeRawSeat, plantAt: homePlantAt, payGoods: homePayGoods, morning: homeMorning, workers: homeWorkers, choose: homeChoose, rename: homeRename, go: homeGo, probe: homeProbe, offer: homeOffer, billNight: homeBillNight, rec: homeRec, label: homeLabel, grind: homeGrind, grinder: homeGrinderNow, grinderState: function(){ return grindReady() ? grindSt() : null; }, grinderShows: grindShows, grinderFight: grindFightHome,
+window.BohemiaHomeMap = { collect: homeCollect, stall: homeStallState, stallBuy: homeStallBuy, jobs: homeJobsNow, jobTake: homeJobTake, title: homeTitle, company: homeCompany, toured: homeToured, coolPut: homeCoolPut, coolTake: homeCoolTake, cool: homeCoolState, callAnswer: homeCallAnswer, call: homeCallState, townJobs: homeTownJobs, earnWhere: homeEarnWhere, placeBuild: homePlaceBuild, press: homePress, watch: homeWatch, train: homeTrain, trainedAll: homeTrainedAll, give: homeGive, bossGifts: homeBossGifts, state: homeState, plant: homePlant, rawSeat: homeRawSeat, plantAt: homePlantAt, payGoods: homePayGoods, morning: homeMorning, workers: homeWorkers, choose: homeChoose, rename: homeRename, go: homeGo, probe: homeProbe, offer: homeOffer, billNight: homeBillNight, rec: homeRec, label: homeLabel, grind: homeGrind, grinder: homeGrinderNow, grinderState: function(){ return grindReady() ? grindSt() : null; }, grinderShows: grindShows, grinderFight: grindFightHome,
   rank: function(id){ var R = homeRanks(); return id ? R[id] || null : R; }, rankUp: homeRankUp, rankSeen: homeRankSeen, store: homeStore, storeDrop: homeStoreDrop, storeTake: homeStoreTake, hoard: homeHoard, hoardTake: homeHoardTake, visit: homeVisit, rankEff: homeRankEff,   /* HOME BASE 10 (rule 611, 568, 584(c)) */
   gateAnswer: homeGateAnswer, kennelTake: homeKennelTake, memorialLeave: homeMemorialLeave, rebuilt: homeRebuilt, damageSeen: homeDamageSeen, tier: homeTier, raidResolve: homeRaidResolve, dogs: homeDogs, deadNames: homeDeadNames,   /* HOME BASE THIRTEEN (rule 633) */
   setLook: homeSetLook, lookOff: function(v){ HOME.lookOff = !!v; return HOME.lookOff; }, flowFacts: homeFlowFacts, goIn: homeGoIn, cue: homeCue, cues: function(){ return (HOME.cues || []).slice(); }, spots: homeSpots, screenOf: homeScreenOf, locks: homeLocks, lockFacts: homeLockFacts };   /* __THE_GRINDER__ (HOME BASE 3): grind, grinder (what the pile makes now), grinderState for gates; __HIS_PLACE_HIS_WAY__ (HOME BASE 5): setLook, and lookOff for the gate's planted legs only */

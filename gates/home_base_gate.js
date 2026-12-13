@@ -467,7 +467,7 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
       /* F2 AMENDED 11/28 (Paolo, ask row 788: 'one camera angle from that angle from now on'): ONE CAMERA. Forty seconds on the old clock
          (two of the old 20-second cuts) the camera is still CAM 1 and has not zoomed. PLANTED: the old cycle CAM 1 -> 2 -> 3 reads red. */
       const cam2 = await fr.evaluate(async () => { const z = () => { const v = window.__HOME_FEED_VIEW(); return v ? +v.z.toFixed(2) : 1; }; const c0 = [window.__HOME_FEED.cam, z()]; window.__HOME_FEED_AGE(21000); await new Promise(r => setTimeout(r, 1200)); const c1 = [window.__HOME_FEED.cam, z()]; window.__HOME_FEED_AGE(21000); await new Promise(r => setTimeout(r, 1200)); const c2 = [window.__HOME_FEED.cam, z()]; return [c0, c1, c2]; });
-      const oneCam = cs => cs.every(c => c[0] === 1 && c[1] === 1);
+      const oneCam = cs => cs.every(c => c[0] === 1 && c[1] >= 1 && c[1] === cs[0][1]);   /* RE-AIMED 12/13 by YOUR PLACE ONE (rule 645(a)): CAM 1 at the zoom it opened at (his, close), never cut, never pushed (it was 1x) */
       ok('F2 ONE CAMERA: forty seconds on, CAM ' + cam2.map(c => c[0] + ' at ' + c[1] + 'x').join(' -> ') + ' (he never sees a cut or a push in)', oneCam(cam2), JSON.stringify(cam2));
       ok('F2 planted: the old cycle CAM 1 -> 2 -> 3 reads red on the leg above', !oneCam([[1, 1], [2, 1], [3, 1]]));
       await fr.evaluate(() => { window.__HOME_THING = null; });
@@ -567,12 +567,12 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
         const S = [sh.left - sc.left, sh.top - sc.top, sh.right - sc.left, sh.bottom - sc.top].map(Math.round), R = v ? [v.X, v.Y, v.X + v.W, v.Y + v.H].map(Math.round) : null;
         const ov = R ? Math.max(0, Math.min(R[2], S[2]) - Math.max(R[0], S[0])) * Math.max(0, Math.min(R[3], S[3]) - Math.max(R[1], S[1])) : -1;
         const fe = document.getElementById('hfeed').getBoundingClientRect(), at = st ? window.__HOME_FEED_AT(st.lot) : null, lot = at ? [Math.round(at.x - fe.left), Math.round(at.y - fe.top)] : null;
-        return { side: sc.width > sc.height, W: Math.round(sc.width), H: Math.round(sc.height), st, z: v ? +v.z.toFixed(2) : 0, S, R, ov, lot, grind: rr(document.querySelector('#sbody .act[data-grind]')), more: rr(document.querySelector('#sbody .act[data-rank]')), pile: d ? d.pile : -1, v }; });
+        return { side: sc.width > sc.height, W: Math.round(sc.width), H: Math.round(sc.height), st, z: v ? +v.z.toFixed(2) : 0, yz: window.__YP ? +(window.__YP().z || 1) : 1, S, R, ov, lot, grind: rr(document.querySelector('#sbody .act[data-grind]')), more: rr(document.querySelector('#sbody .act[data-rank]')), pile: d ? d.pile : -1, v }; });
       const good9 = (g) => { if (!g.st || !g.R || !g.grind || !g.more) return false; const on = (b) => b[0] >= 0 && b[1] >= 0 && b[2] <= g.W + 1 && b[3] <= g.H + 1 && b[3] - b[1] >= 44;
         const lotIn = !!g.lot && g.lot[0] >= g.R[0] && g.lot[0] <= g.R[2] && g.lot[1] >= g.R[1] && g.lot[1] <= g.R[3];
         const lay = g.side ? g.S[1] >= g.R[3] - 1 && g.S[2] - g.S[0] >= g.W * .9 && g.S[3] - g.S[1] <= g.H * .66 + 2 && g.st.side
                            : g.S[1] >= g.R[3] - 1 && g.S[3] - g.S[1] <= g.H * .55 && !g.st.side;
-        return g.ov <= g.W && g.z <= 1 && lotIn && lay && on(g.grind) && on(g.more); };   /* AMENDED 11/28 (ONE CAMERA, ask row 788): the whole picture steps back above the sheet, never pushed in (was z >= 1.5) */
+        return g.ov <= g.W && g.z <= (g.yz || 1) + .01 && lotIn && lay && on(g.grind) && on(g.more); };   /* RE-AIMED 12/13 by YOUR PLACE ONE (rule 645(a)): never pushed past HIS zoom (it was 1x) */   /* AMENDED 11/28 (ONE CAMERA, ask row 788): the whole picture steps back above the sheet, never pushed in (was z >= 1.5) */
       const g9 = await geo9(), dead9 = await F.evaluate(() => BohemiaHomeMap.grinder().dead | 0);
       ok('F9 THE STATION (' + (g9.side ? 'sideways' : 'upright') + '): the one camera\'s whole picture at ' + g9.z + 'x, the grinder\'s plot ' + (g9.st && g9.st.lot) + ' on it, the footage ' + JSON.stringify(g9.R) + ' and the sheet ' + JSON.stringify(g9.S) + ' overlap ' + g9.ov + ' px, ' + (g9.side ? 'the sheet along the bottom the glass wide, two thirds at most' : 'the sheet under the footage, under 55 percent of the glass') + ', GRIND and BUILD MORE 44 px and on the glass',
         good9(g9), JSON.stringify(g9));
@@ -592,8 +592,8 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
       /* F9 the camera glides back out when the sheet shuts, the pile ground away; and the footage, a six-frame-a-second picture, is painted
          six times a second while nothing moves (rule 480(c); it was painted every frame). PLANTED: painted every frame, red. */
       await P.waitForTimeout(900);
-      const z9 = await fr.evaluate(() => ({ v: window.__HOME_FEED_VIEW(), st: window.__HOME_STATION, pile: (window.__HOME_FEED_DRAWN() || {}).pile }));
-      ok('F9 the sheet shut, the camera is back on the whole block (zoom ' + (z9.v && z9.v.z.toFixed(2)) + ') and the ground pile is gone (' + z9.pile + ' bundles)', !!z9.v && Math.abs(z9.v.z - 1) < .02 && !z9.v.on && !z9.st && z9.pile === 0, JSON.stringify(z9));
+      const z9 = await fr.evaluate(() => ({ v: window.__HOME_FEED_VIEW(), yz: window.__YP ? +(window.__YP().z || 1) : 1, st: window.__HOME_STATION, pile: (window.__HOME_FEED_DRAWN() || {}).pile }));
+      ok('F9 the sheet shut, the camera is back where he had it (zoom ' + (z9.v && z9.v.z.toFixed(2)) + ') and the ground pile is gone (' + z9.pile + ' bundles)', !!z9.v && Math.abs(z9.v.z - (z9.yz || 1)) < .02 && !z9.v.on && !z9.st && z9.pile === 0, JSON.stringify(z9));   /* RE-AIMED 12/13 by YOUR PLACE ONE (rule 645(a)): back at HIS zoom (it was 1x) */
       const idle9 = async (always) => fr.evaluate(async (always) => { window.__HOME_FEED_ALWAYS(always); window.__HOME_FEED_AGE(-60000); await new Promise(r => setTimeout(r, 300));
         const a = window.__HOME_FEED_VIEW(); await new Promise(r => setTimeout(r, 2000)); const b = window.__HOME_FEED_VIEW(); window.__HOME_FEED_ALWAYS(false);
         let fr = 0; await new Promise(r => { const t0 = performance.now(); const f = () => { fr++; if (performance.now() - t0 < 500) requestAnimationFrame(f); else r(); }; requestAnimationFrame(f); });
@@ -605,9 +605,9 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
          Eight seconds into what was a patrol round the camera has not pushed in on anything (1x, no tour), and his people on the footage
          still move (an idle or his work). PLANTED: the old push in (1.8x on his man at work) reads red. */
       const tour10 = async () => { await fr.evaluate(() => window.__HOME_FEED_TOUR_AT(8000)); await P.waitForTimeout(3600);
-        return fr.evaluate(() => { const t = window.__HOME_FEED_TOUR(), v = window.__HOME_FEED_VIEW(), d = window.__HOME_FEED_DRAWN() || {}; return { t, z: v ? +v.z.toFixed(2) : 1, feet: (d.feet || []).map(f => f.name + ':' + (f.moves ? 'moves' : 'still')) }; }); };
+        return fr.evaluate(() => { const t = window.__HOME_FEED_TOUR(), v = window.__HOME_FEED_VIEW(), d = window.__HOME_FEED_DRAWN() || {}; return { t, z: v ? +v.z.toFixed(2) : 1, yz: window.__YP ? +(+(window.__YP().z || 1)).toFixed(2) : 1, feet: (d.feet || []).map(f => f.name + ':' + (f.moves ? 'moves' : 'still')) }; }); };
       const t10 = await tour10();
-      const still10 = (x) => !x.t && x.z === 1;
+      const still10 = (x) => !x.t && x.z === (x.yz || 1);   /* RE-AIMED 12/13 by YOUR PLACE ONE (rule 645(a)): at HIS zoom, never pushed on its own (it was 1x) */
       ok('F10 NO PATROL: eight seconds on the camera is at ' + t10.z + 'x on ' + (t10.t ? t10.t.why : 'nothing') + '; his people on the footage: ' + t10.feet.join(', '),
         still10(t10) && t10.feet.length >= 1 && t10.feet.some(f => /moves$/.test(f)), JSON.stringify(t10));
       ok('F10 planted: the old push in (1.8x on his man at work) reads red on the leg above', !still10({ t: { why: 'work', n: 5 }, z: 1.8 }));
@@ -735,9 +735,9 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
       const cutOf = () => fr.evaluate(() => { const out = []; document.querySelectorAll('#sbody .act[data-build] em span, #sbody .act[data-build] > span, #sbody .say p').forEach(e => { if (e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1) out.push(e.textContent.slice(0, 30)); }); return out; });
       const cut8 = await cutOf();
       ok('D8 row 607: no word on the desk is cut (each build\'s cost and what it gives, YOU\'s line)', dk.open === 'build' && !cut8.length, JSON.stringify(cut8));
-      await fr.evaluate(() => { const e = document.querySelector('#sbody .act[data-build] em span:last-child'); if (e) { e.dataset.w = e.style.width; e.style.width = '24px'; } });   /* HOME BASE THIRTEEN: the first build on the desk (the solar panel is earned now, rule 497) */
+      await fr.evaluate(() => { const e = document.querySelector('#sbody .act[data-build] em span:last-child') || document.querySelector('#sbody .act[data-build] > span.ypc'); if (e) { e.dataset.w = e.style.width; e.dataset.r = e.style.right; e.style.right = 'auto'; e.style.width = e.classList.contains('ypc') ? '6px' : '24px'; } });   /* YOUR PLACE ONE (rule 645(e)): on the strip of pictures the count is what can be squeezed */   /* HOME BASE THIRTEEN: the first build on the desk (the solar panel is earned now, rule 497) */
       const cut8p = await cutOf();
-      await fr.evaluate(() => { const e = document.querySelector('#sbody .act[data-build] em span:last-child'); if (e) e.style.width = e.dataset.w || ''; });
+      await fr.evaluate(() => { const e = document.querySelector('#sbody .act[data-build] em span:last-child') || document.querySelector('#sbody .act[data-build] > span.ypc'); if (e) { e.style.width = e.dataset.w || ''; e.style.right = e.dataset.r || ''; } });
       ok('D8 planted: one build\'s line squeezed, the cut is caught (' + cut8p.join(',') + ')', cut8p.length >= 1, JSON.stringify(cut8p));
       const small = dk.press.filter(p => p[1] < 44 || !p[2]);
       ok('D8 every press 44 px tall and on the glass (' + dk.press.length + ' presses)', dk.press.length >= 4 && !small.length, JSON.stringify(small));
@@ -754,7 +754,7 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
       const plot10 = await fr.evaluate(() => (window.__HOME_PLOTS_DRAWN() || {}).lot);   /* 11/28: the plot the desk is open for */
       /* RE-AIMED 12/13 by HOME BASE THIRTEEN (rule 633(a)): one of each at his place (a second garden is the garden's next rank), so the leg buys the
          first build the desk offers for this plot, whichever it is */
-      const bought10 = await fr.evaluate(() => { const b = [...document.querySelectorAll('#sbody .act[data-build]')].filter(x => !x.disabled)[0]; if (!b) return null; const id = b.dataset.build; b.click(); return id; }); await P.waitForTimeout(1000);
+      const bought10 = await fr.evaluate(() => { const b = [...document.querySelectorAll('#sbody .act[data-build]')].filter(x => !x.disabled)[0]; if (!b) return null; const id = b.dataset.build, t0 = (window.__HOME_BOUGHT || {}).at || 0; b.click(); if (((window.__HOME_BOUGHT || {}).at || 0) === t0) b.click(); return id; }); await P.waitForTimeout(1000);   /* YOUR PLACE ONE (rule 645(b)): a picture picked, then put up */
       const lots10 = await F.evaluate(() => Object.keys(LOT_BOOK[BohemiaBetween.mine()].lots)), new10 = lots10.filter(k => before10.indexOf(k) < 0)[0];
       await close15(); await fr.evaluate(() => { try { window.__HOME_FEED_AGE(0); } catch (e) {} }); await P.waitForTimeout(500);
       const s10 = await fr.evaluate(k => { const f = window.__HOME_FEED; for (const n in f.slots) if (f.slots[n].key === k) return { n: +n, pid: f.slots[n].pid, at: window.__HOME_FEED_AT(+n) }; return null; }, new10 ? 'h' + parseInt(new10, 10) : null);
@@ -770,9 +770,13 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
       { const e10 = await fr.evaluate(() => BohemiaSettlement.where('build'));   /* 11/28: the empty plot readers are pointed to (the back row first: every build fits it) */
         if (e10) { await P.touchscreen.tap(fb.x + e10.x, fb.y + e10.y); await P.waitForTimeout(1300); } }   /* the desk again, by an empty lot, for the rows below */
       /* D13 each build whole */
-      const rows13 = await fr.evaluate(() => [...document.querySelectorAll('#sbody .act[data-build]')].map(b => ({ id: b.dataset.build, t: b.textContent, off: b.disabled })));
-      const g13 = rows13.filter(r => r.id === 'garden')[0];
-      ok('D13 his place\'s rows say their battery, their goods and what they give (' + (g13 && g13.t) + ')', rows13.length >= 8 && g13 && /1 BATTERY/.test(g13.t) && /TAPE/.test(g13.t) && /\+1 FOOD\/DAY/.test(g13.t), JSON.stringify(rows13).slice(0, 300));
+      /* RE-AIMED 12/13 by YOUR PLACE ONE (VAMILY rule 645(b)(e)): the desk is pictures, so a build's price is its battery and goods as pictures with
+         counts (it was the words '1 BATTERY 1 TAPE +1 FOOD/DAY'); what it gives is seen on its shelf once it stands. Every page of the desk is read. */
+      const rows13 = await fr.evaluate(() => { const seen = {}, out = []; for (let i = 0; i < 8; i++) { document.querySelectorAll('#sbody .act[data-build]').forEach(b => { if (seen[b.dataset.build]) return; seen[b.dataset.build] = 1;
+          out.push({ id: b.dataset.build, t: b.textContent, off: b.disabled, pic: !!(b.querySelector('img.ypp') || {}).src, goods: [...b.querySelectorAll('.ypc s')].map(s => (s.dataset.good || '') + ':' + s.textContent) }); });
+        const e = document.querySelector('#sbody [data-home=else]'); if (!e) break; e.click(); } return out; });
+      const g13 = rows13.filter(r => r.id === 'garden')[0] || rows13.filter(r => r.goods.some(x => /^tape:/.test(x)))[0];   /* the garden, or (it stands already) the first that takes tape */
+      ok('D13 his place\'s rows show their battery and their goods as pictures with counts (' + (g13 && g13.goods.join(' ')) + ')', rows13.length >= 3 && g13 && g13.pic && g13.goods.indexOf('batteries:1') >= 0 && g13.goods.some(x => /^tape:\d/.test(x)), JSON.stringify(rows13).slice(0, 300));
       const before13 = await F.evaluate(() => (wagonGet() || {}).tape | 0);
       await fr.evaluate(() => { const b = document.querySelector('#sbody .act[data-build="garden"]'); if (b && !b.disabled) b.click(); }); await P.waitForTimeout(1200);
       const after13 = await F.evaluate(() => ({ tape: (wagonGet() || {}).tape | 0, cost: BohemiaHome.data().builds.garden.cost.tape, lots: Object.keys(LOT_BOOK[BohemiaBetween.mine()].lots) }));
@@ -789,7 +793,9 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
       ok('D13 with no tape in the supplies every build that needs tape is greyed, on every page of the desk (' + offs.filter(o => o[1]).length + ' of ' + offs.length + ': ' + offs.map(o => o[0]).join(', ') + '); nothing locked on the desk', offs.length >= 3 && offs.every(o => o[1] && /tape/.test(o[2]) && !o[3]), JSON.stringify(offs));
       const m13 = await F.evaluate(() => { const w = wagonGet() || {}; w.tape = 20; wagonPut(w); const r = BohemiaHomeMap.rec(), bk = LOT_BOOK[BohemiaBetween.mine()];
         for (const k in bk.lots) bk.lots[k].done = true;   /* what went up stands */
-        const f0 = (wagonGet() || {}).food | 0; DAY.day = DAY.day + 1; lotWake(); const f1 = (wagonGet() || {}).food | 0;
+        /* RE-AIMED 12/13 by YOUR PLACE ONE (VAMILY rule 645(c)): the morning puts what stands ON ITS SHELF at his place, and a tap there takes it into
+           the company's supplies (it went straight into the supplies, unseen); the shelves are taken here the way his taps take them */
+        const f0 = (wagonGet() || {}).food | 0; DAY.day = DAY.day + 1; lotWake(); const shelf13 = JSON.parse(JSON.stringify(BohemiaHomeMap.rec().ready || {})); for (const k in shelf13) BohemiaHomeMap.collect(k); const f1 = (wagonGet() || {}).food | 0;
         const wk = BohemiaHomeMap.workers(), gave = (window.__HOME_MORNING || {}).gave || {};
         /* planted: the morning hook taken out */
         const keep = homeMorning; homeMorning = function () { return null; }; DAY.day = DAY.day + 1; const g0 = (wagonGet() || {}).food | 0; lotWake(); const g1 = (wagonGet() || {}).food | 0; homeMorning = keep;
@@ -797,8 +803,8 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
         const P0 = purseGet(); BohemiaPurse.credit(P0, 'electricity', 2, 'gate', 'gate', DAY.day);
         const free = [0,1,2,3].find(i => !bk.lots[i + ',0']); const st = BohemiaLotBuild.start(bk, P0, { x: free, y: 0 }, 'roof', DAY.day, lotHoldFor(BohemiaBetween.mine()));
         DAY.day = DAY.day + 1; lotWake(); bk.lots[free + ',0'] && (bk.lots[free + ',0'].done = true); DAY.day = DAY.day + 1; lotWake();
-        return { f0, f1, gave, wk, g0, g1, roof: st.ok, res: BohemiaHomeMap.state().residents.map(p => p.name + ':' + p.why) }; });
-      ok('D13 the morning puts what stands into the company\'s supplies (food ' + m13.f0 + ' -> ' + m13.f1 + ', gave ' + JSON.stringify(m13.gave) + ')', m13.f1 > m13.f0 && (m13.gave.food | 0) >= 1, JSON.stringify(m13));
+        return { f0, f1, shelf13, gave, wk, g0, g1, roof: st.ok, res: BohemiaHomeMap.state().residents.map(p => p.name + ':' + p.why) }; });
+      ok('D13 the morning puts what stands on its shelf, and taken it is in the company\'s supplies (food ' + m13.f0 + ' -> ' + m13.f1 + ', gave ' + JSON.stringify(m13.gave) + ', on the shelves ' + JSON.stringify(m13.shelf13) + ')', m13.f1 > m13.f0 && (m13.gave.food | 0) >= 1 && Object.keys(m13.shelf13 || {}).length >= 1, JSON.stringify(m13));
       ok('D13 a resident works a build and it gives more (' + JSON.stringify(m13.wk) + ')', Object.keys(m13.wk).length >= 1 && (m13.gave.food | 0) >= 2, JSON.stringify(m13));
       ok('D13 planted: with the morning hook taken out nothing comes in (food ' + m13.g0 + ' -> ' + m13.g1 + ')', m13.g1 === m13.g0, JSON.stringify(m13));
       ok('D13 a roof finished brings a family to live there (' + m13.res.filter(r => /roof/.test(r)).join(', ') + ')', m13.roof && m13.res.some(r => /FAMILY|THE /.test(r) && /roof/.test(r)), JSON.stringify(m13.res));
@@ -809,7 +815,7 @@ async function phoneText(P) { return P.evaluate(() => { const e = document.query
       const bw = await fr.evaluate(() => { const w = BohemiaSettlement.where('build'); return w ? [w.x, w.y] : null; });
       ok('D9 the BUILD door is under none of them (the nearest ' + (bw && folk.length ? Math.round(Math.min.apply(null, folk.map(f => Math.hypot(f.x - bw[0], f.y - bw[1])))) : '-') + ' px away)', !!bw && folk.every(f => Math.hypot(f.x - bw[0], f.y - bw[1]) > 30));
       const gr = folk.filter(f => f.name === 'GATE RUIZ')[0];
-      if (gr) { await P.touchscreen.tap(fb.x + gr.x, fb.y + gr.y); await P.waitForTimeout(1300); }
+      if (gr) { const g2 = await fr.evaluate(() => { try { if (window.__YP_SHOW_PERSON) window.__YP_SHOW_PERSON('GATE RUIZ'); } catch (e) {} return (window.__HOME_FEED_PEOPLE() || []).filter(p => p.name === 'GATE RUIZ')[0] || null; }); const gg = g2 || gr; await P.touchscreen.tap(fb.x + gg.x, fb.y + gg.y); await P.waitForTimeout(1300); }   /* YOUR PLACE ONE (rule 645(a)): where he stands on the glass now (the camera can have moved for the BUILD door) */
       const talk = await fr.evaluate(() => ({ t: window.__HOME_TALK || null, txt: (document.getElementById('sbody') || {}).innerText || '' }));
       ok('D9 a tap on him: his face, LIVES HERE, a line of the place\'s story ("' + (talk.t && talk.t.line) + '")', !!talk.t && talk.t.name === 'GATE RUIZ' && /LIVES HERE/.test(talk.txt) && /day \d+/.test(talk.t.line), JSON.stringify(talk).slice(0, 300));
       const planted9 = await fr.evaluate(() => { const h = JSON.parse(JSON.stringify(window.__HOME_DESK.home)); h.residents = []; window.postMessage({ type: 'BOHEMIA_HOME', home: h, plan: null }, '*'); return true; });

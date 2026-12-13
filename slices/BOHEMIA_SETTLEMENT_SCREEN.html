@@ -4487,6 +4487,123 @@ window.__YB_STATE = function(){ return { n: YB.n, id: YB.id, ids: YB.ids.slice()
   + '#sheet.ypstrip .act.ypt.ypg{justify-content:center}#sheet.ypstrip .act.ypt.ypg b{font:24px/1 var(--u-f-label,monospace);color:#f0e4c4 !important;margin-top:-6px;text-shadow:0 1px 0 #000}'
   + '@media (min-width:600px){#sheet.ypstrip .act.ypt{max-width:104px;height:76px;min-height:76px}#sheet.ypstrip .act.ypt img.ypp{height:52px;margin-top:4px}}';
   document.head.appendChild(st); })();
+/* ---- STEP 3, __IT_WORKS_AND_A_TAP_TAKES_IT__ (YOUR PLACE ONE 12/13, VAMILY rule 645(c)(e), 639(b)(c); Stardew's ready bubble, its
+   shop and its help-wanted, the feel only). WHAT IT MADE WAITS ON IT: over each thing of his with something on its shelf (the map's
+   homeMorning puts it there now, three mornings at most) a small paper bubble with the goods' own pictures and counts (the kennel's dog
+   too); a tap on the bubble or on the thing takes it: the pictures fly up to his stash, the goods into the company's store, the
+   batteries into his purse, and his man walks over. A thing with nothing waiting opens its detail as before. HIS STALL (639(b)): from
+   the day he plants somebody stands at a crate by his gate with food and medicine on it; a tap is the stall's strip of pictures (each
+   good, its price as the battery and a count, how many are left), a tap on a picture buys one. THE WORK AT HIS GATE (639(c)): the
+   people who bring work stand by the gate with a mark over them; a tap is their strip: their face, the danger as skulls, the pay as
+   the battery and a count, and a hand to take it (the board's own contract); their face tapped says it from their mouth. Read hooks:
+   window.__YC (bubbles, the stall, the work), window.__YC_FLEW. ---- */
+var YC = { bub: [], fly: 0, stall: null, jobs: [] };
+var YC_ICON = { food: 'supply_icons/small/food.png', water: 'supply_icons/small/water.png', batteries: 'supply_icons/small/batteries.png', battery: 'supply_icons/small/batteries.png', tape: 'supply_icons/small/tape.png', meds: 'supply_icons/small/meds.png', rounds: 'supply_icons/small/rounds.png', scrap: 'supply_icons/scrap.png', dog: 'market_icons/a_guard_dog.png' };
+var YC_BIG = { food: 'supply_icons/food.png', meds: 'supply_icons/meds.png', water: 'supply_icons/water.png', tape: 'supply_icons/tape.png', rounds: 'supply_icons/rounds.png', batteries: 'supply_icons/batteries.png' };
+function ycReady(t){ if(!t || !S.home || !S.home.planted) return null; var R = S.home.ready || {}, m = /^h(\d+)$/.exec(t.key || ''), out = null;
+  if(m){ var s = R[m[1] + ',0']; if(s) for(var q in s) if((s[q] | 0) > 0){ out = out || {}; out[q] = s[q] | 0; } }
+  if(t.id === 'kennel'){ var ke = (S.home.plan1 || {}).kennel; if(ke && (ke.ready | 0) > 0){ out = out || {}; out.dog = ke.ready | 0; } }
+  return out; }
+function ycFront(){ var fr = homeFeedRows().front || [], T = (HF.M.tap_px[HF.cam + '_' + HF.fit.sh] || {}); return fr.map(function(n){ return T[n] ? { n: n, b: T[n] } : null; }).filter(Boolean).sort(function(a, b){ return a.b[0] - b.b[0]; }); }
+/* the stall-keeper and the people with work, stood on the footage with the rest of his people (they can be tapped, they stand still),
+   in the yard just in front of the front row, never over a thing of his */
+(function(){ var hp = homeFeedPeople; homeFeedPeople = function(){ var out = hp.apply(this, arguments); try{ ycPeople(out); }catch(e){ HF.err = 'yc ' + String(e && e.message || e).slice(0, 60); } return out; }; })();
+function ycPeople(out){ YC.stall = null; YC.jobs = []; if(!S.home || !S.home.planted || !HF.M) return; var F = ycFront(); if(!F.length) return;
+  var pool = []; try{ pool = busyPool() || []; }catch(e){ pool = []; } var drawn = function(l){ var B = window.BohemiaRigBodies, I = window.BohemiaIdles; return !!l && !!((I && I.has && I.has(l)) || (B && B.person && B.person(l))); };   /* only a body the footage can draw (a stand-in never: rule 634(d)) */
+  var first = F[0], b = first.b, h = Math.max(9, (b[2] - b[0]) * .22), rs = (S.home.residents || []).map(function(r){ return r.look; }).filter(drawn), look0 = rs[0] || pool[pool.length - 1] || null;   /* his own people keep his stall */
+  if(S.home.stall && look0){ var sp = { p: { name: '__stall', look: look0, stall: true }, n: first.n, x: b[0] + (b[2] - b[0]) * .16, y: b[3] + 3, h: h, face: 'SE', yc: 'stall' }; out.push(sp); YC.stall = sp; }
+  var J = (S.home.jobs || []).slice(0, 3), mid = F[F.length - 1], mb = mid.b, mh = Math.max(9, (mb[2] - mb[0]) * .22);   /* the far end of the front row: the gate's middle is the stranger's and the caller's */
+  J.forEach(function(j, i){ var c = j.client || {}, lk = drawn(c.look) ? c.look : pool[Math.max(0, pool.length - 2 - i)]; if(!lk) return; var q = { p: { name: '__job:' + j.id, look: lk, job: j }, n: mid.n, x: mb[0] + (mb[2] - mb[0]) * (.42 + .2 * i), y: mb[3] + 3 - i * .5, h: mh, face: 'S', yc: 'job' }; out.push(q); YC.jobs.push(q); }); }
+/* the paper bubble over a thing, the crate at the stall, the mark over a man with work: in the footage, under the people */
+function ycDraw(g, now, DRAWN){ YC.bub = []; if(!HF.on || !S.home || !S.home.planted) return;
+  var pill = function(x, y, w, h){ g.beginPath(); g.moveTo(x + 2, y); g.lineTo(x + w - 2, y); g.quadraticCurveTo(x + w, y, x + w, y + 2); g.lineTo(x + w, y + h - 2); g.quadraticCurveTo(x + w, y + h, x + w - 2, y + h); g.lineTo(x + 2, y + h); g.quadraticCurveTo(x, y + h, x, y + h - 2); g.lineTo(x, y + 2); g.quadraticCurveTo(x, y, x + 2, y); g.closePath(); };
+  for(var n in HF.slots){ var t = HF.slots[n]; if(t.done === false || t.kind === 'burned') continue; var R = ycReady(t); if(!R) continue; var pr = HF.picRect && HF.picRect[n], T = (HF.M.tap_px[HF.cam + '_' + HF.fit.sh] || {})[n], bx = pr || T; if(!bx) continue;
+    var ks = Object.keys(R).slice(0, 3), iw = 7, w = ks.length * 13 + 3, h = 10, cx = (bx[0] + bx[2]) / 2, y0 = Math.round(bx[1] - h - 4 + Math.sin(now / 420 + +n) * .8), x0 = Math.round(cx - w / 2);
+    g.save(); g.fillStyle = 'rgba(0,0,0,.45)'; pill(x0 + 1, y0 + 1, w, h); g.fill(); g.fillStyle = 'rgba(242,238,222,.95)'; pill(x0, y0, w, h); g.fill();
+    g.beginPath(); g.moveTo(cx - 2, y0 + h); g.lineTo(cx, y0 + h + 3); g.lineTo(cx + 2, y0 + h); g.closePath(); g.fill();
+    g.font = '6px monospace'; g.textBaseline = 'middle'; g.fillStyle = '#1f1710';
+    ks.forEach(function(q, i){ var im = hfImg(YC_ICON[q] || YC_ICON.batteries), x = x0 + 2 + i * 13; if(hfReady(im)){ var r0 = im.naturalWidth / im.naturalHeight, ww = r0 >= 1 ? iw : iw * r0, hh = r0 >= 1 ? iw / r0 : iw; g.drawImage(im, x + (iw - ww) / 2, y0 + 1.5 + (iw - hh) / 2, ww, hh); } else HF.dirty = true;
+      g.fillText(String(R[q]), x + iw + .5, y0 + h / 2 + .5); });
+    g.restore(); YC.bub.push({ n: +n, key: t.key, id: t.id, r: [x0 - 2, y0 - 2, x0 + w + 2, y0 + h + 5], goods: R }); }
+  if(YC.stall){ var s = YC.stall, cw = s.h * .9, cx0 = s.x + s.h * .25, cy0 = s.y - s.h * .32;   /* a crate at his elbow, a can of food and a box of medicine on it */
+    g.save(); g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(cx0, s.y - 1, cw, 1.5); g.fillStyle = hfNight() ? '#5d6a58' : '#6b5134'; g.fillRect(cx0, cy0, cw, s.y - cy0 - .5); g.fillStyle = hfNight() ? '#788a72' : '#8a6a44'; g.fillRect(cx0, cy0, cw, 1);
+    [['food', 0], ['meds', .5]].forEach(function(q){ var im = hfImg(YC_ICON[q[0]]); if(hfReady(im)) g.drawImage(im, cx0 + cw * q[1], cy0 - cw * .5, cw * .5, cw * .5); else HF.dirty = true; }); g.restore(); }
+  YC.jobs.forEach(function(q){ var y = q.y - q.h * 1.25 + Math.sin(now / 300 + q.x) * .6; g.save(); g.fillStyle = '#000'; g.fillRect(q.x - 1, y - 3, 3, 5); g.fillRect(q.x - 1, y + 3, 3, 2); g.fillStyle = '#f4cf7c'; g.fillRect(q.x - .5, y - 2.5, 2, 4); g.fillRect(q.x - .5, y + 3.5, 2, 1); g.restore(); });
+  DRAWN.bubbles = YC.bub.map(function(b){ return { n: b.n, id: b.id, goods: b.goods }; }); DRAWN.stall = !!YC.stall; DRAWN.jobs = YC.jobs.length; }
+(function(){ var fh = homeFeedHoard; homeFeedHoard = function(g, T, DRAWN){ var r = fh.apply(this, arguments); try{ ycDraw(g, performance.now(), DRAWN); }catch(e){} return r; }; })();
+/* where a good lands: the top bar's own reading for it (the map's #barread), in this frame's pixels; else straight up */
+function ycBarAt(good){ try{ var W = window.parent, fe = window.frameElement; if(!W || W === window || !fe) return null; var R = W.document.getElementById('barread'); if(!R) return null;
+    var e = R.querySelector('[data-k="' + good + '"]') || [].filter.call(R.querySelectorAll('img'), function(i){ return (i.getAttribute('src') || '').indexOf(good) >= 0; })[0] || R; var a = e.getBoundingClientRect(), f = fe.getBoundingClientRect();
+    return { x: a.left + a.width / 2 - f.left, y: a.top + a.height / 2 - f.top }; }catch(e){ return null; } }
+function ycFly(goods, gx, gy){ var sc = document.getElementById('scene'); if(!sc) return; var i = 0;
+  Object.keys(goods || {}).forEach(function(q){ var n = goods[q] | 0; if(n <= 0) return; var to = ycBarAt(q === 'dog' ? 'bag' : q) || { x: gx, y: -30 }, im = document.createElement('img'); im.className = 'ycfly'; im.alt = ''; im.src = YC_BIG[q] || YC_ICON[q] || YC_ICON.batteries;
+    var d = i++ * 90; im.style.left = Math.round(gx - 14 + i * 6) + 'px'; im.style.top = Math.round(gy - 16) + 'px'; sc.appendChild(im);
+    var tag = document.createElement('b'); tag.className = 'ycplus'; tag.textContent = '+' + n; tag.style.left = Math.round(gx + 4 + i * 6) + 'px'; tag.style.top = Math.round(gy - 26) + 'px'; sc.appendChild(tag);
+    setTimeout(function(){ im.style.transform = 'translate(' + Math.round(to.x - gx) + 'px,' + Math.round(to.y - gy) + 'px) scale(.55)'; im.style.opacity = '.2'; tag.style.transform = 'translateY(-16px)'; tag.style.opacity = '0'; }, 30 + d);
+    setTimeout(function(){ im.remove(); tag.remove(); }, 900 + d); });
+  YC.fly++; window.__YC_FLEW = { goods: goods, n: YC.fly, at: Date.now() }; }
+function ycGlass(px, py){ var r = HF.el.getBoundingClientRect(), sr = document.getElementById('scene').getBoundingClientRect(), V = homeFeedV(), k = V.W / V.w; return { x: r.left - sr.left + V.X + (px - V.x) * k, y: r.top - sr.top + V.Y + (py - V.y) * k }; }
+/* a tap on a bubble or on a thing with something waiting: it is taken */
+function ycTake(b){ var t = HF.slots[b.n]; if(!t) return false; var HM = homeMap(), got = {}, R = b.goods || {};
+  if(R.dog){ var r0 = HM && HM.kennelTake ? HM.kennelTake() : null; bagLoad(); if(r0 && r0.ok && (S.stash || []).length < BAG_SLOTS){ S.stash.push(r0.item); bagSave(); got.dog = 1; window.__HOME_DOG_TAKEN = { id: r0.item.id, at: Date.now() }; } }
+  var keys = Object.keys(R).filter(function(q){ return q !== 'dog'; });
+  if(keys.length){ var r = HM && HM.collect ? HM.collect(t.key) : null; if(r && r.ok){ for(var q in r.goods) got[q] = r.goods[q];
+      if(r.batteries > 0){ try{ P.credit(S.purse, 'electricity', r.batteries, 'your place: ' + t.id, S.place.name, buildDay()); }catch(e){} got.batteries = r.batteries; }
+      post('homeCollect', { key: r.key, goods: r.goods, got: r.batteries | 0 }); } }
+  if(!Object.keys(got).length) return false;
+  try{ shelf(); }catch(e){} homeRefresh(); HF.dirty = true;
+  try{ if(window.BohemiaHeard && BohemiaHeard.opened){ BohemiaHeard.opened(t.key, view.night ? NIGHT_TRIM : null); if(BohemiaHeard.closed) BohemiaHeard.closed(); } else sfx('pickup', view.night ? NIGHT_TRIM : null); }catch(e){}   /* the thing answers the tap that takes from it, up close (SOUNDS THREE's recordings) */
+  var c = ycGlass((b.r[0] + b.r[2]) / 2, b.r[1]); ycFly(got, c.x, c.y);
+  var L = ypLot(b.n); if(L){ var bm = L.box_m; ypWalkTo([(bm[0] + bm[2]) / 2, bm[1] - .7]); }
+  window.__YC_TAKEN = { n: b.n, id: t.id, got: got, at: Date.now() }; return true; }
+/* the strip for his stall and for a man with work: the same strip of pictures the desk is */
+function ycStrip(kind){ var body = document.getElementById('sbody'); if(!body) return null; S.open = kind; body.textContent = ''; var acts = document.createElement('div'); acts.className = 'acts two hplan1'; body.appendChild(acts);
+  var sh = document.getElementById('sheet'); if(sh) sh.classList.add('ypstrip'); return acts; }
+function ycTile(acts, cls, title){ var b = document.createElement('button'); b.type = 'button'; b.className = 'act ypt ' + (cls || ''); b.title = title || ''; b.setAttribute('aria-label', title || ''); acts.appendChild(b); return b; }
+function ycStallOpen(said){ var st = S.home && S.home.stall; if(!st) return false; var acts = ycStrip('hstall'); if(!acts) return false;
+  var fc = ycTile(acts, 'ypface', 'the stall'); fc.appendChild(face('home', 'home:stall', YC.stall ? YC.stall.p.look : null)); fc.addEventListener('click', function(){ ycSay(YC.stall, (homeOPW().stall_say) || null); });
+  (st.goods || []).forEach(function(g){ var b = ycTile(acts, '', g.id); b.dataset.stall = g.id; var im = document.createElement('img'); im.className = 'ypp'; im.alt = g.id; im.src = YC_BIG[g.id] || YC_ICON[g.id] || ''; b.appendChild(im);
+    var c = document.createElement('span'); c.className = 'ypc'; c.innerHTML = '<img alt="" src="supply_icons/small/batteries.png"><s>' + (g.price | 0) + '</s>'; b.appendChild(c);
+    var l = document.createElement('span'); l.className = 'ypn'; l.textContent = '×' + (g.left | 0); b.appendChild(l);
+    b.disabled = !(g.left > 0) || bats() < (g.price | 0);
+    b.addEventListener('click', function(){ ycStallBuy(g.id, b); }); });
+  window.__YC_STALL = { open: true, goods: (st.goods || []).map(function(g){ return g.id + ':' + g.price + 'x' + g.left; }), at: Date.now() }; return show(); }
+function ycStallBuy(id, b){ var HM = homeMap(), st = S.home && S.home.stall, g = st ? (st.goods || []).filter(function(x){ return x.id === id; })[0] : null; if(!g || bats() < (g.price | 0)) return;
+  var r = HM && HM.stallBuy ? HM.stallBuy(id) : null; if(!r || !r.ok) return; try{ P.debit(S.purse, 'electricity', r.price | 0, 'your stall: ' + id, S.place.name, buildDay()); }catch(e){}
+  post('homeStall', { id: id, price: r.price | 0 }); try{ shelf(); }catch(e){} homeRefresh(); try{ sfx('pickup', view.night ? NIGHT_TRIM : null); }catch(e){}
+  var rr = b.getBoundingClientRect(), sr = document.getElementById('scene').getBoundingClientRect(), got = {}; got[id] = 1; ycFly(got, rr.left - sr.left + rr.width / 2, rr.top - sr.top);
+  window.__YC_BOUGHT = { id: id, price: r.price, left: r.left, at: Date.now() }; ycStallOpen(); }
+function ycJobOpen(q){ var j = q && q.p && q.p.job; if(!j) return false; var acts = ycStrip('hjob'); if(!acts) return false; var c = j.client || {};
+  var fc = ycTile(acts, 'ypface', c.name || 'work'); fc.appendChild(face('home', 'home:' + (c.name || j.id), c.look || null)); fc.addEventListener('click', function(){ ycSay(q, String(j.says || '').replace('{pay}', j.pay)); });
+  var sk = ycTile(acts, 'ypsk', (j.skulls | 0) + ' skulls'); sk.disabled = true; var sv = ''; for(var i = 0; i < Math.min(5, j.skulls | 0 || 1); i++) sv += '<svg viewBox="0 0 7 7" width="12" height="12" shape-rendering="crispEdges"><path fill="#e9dcbc" d="M1 0h5v1h1v3H6v1H5v2H2V5H1V4H0V1h1zm1 2v1h1V2zm3 0v1h1V2z"/></svg>'; sk.innerHTML = '<span class="ypsks">' + sv + '</span>';
+  var pay = ycTile(acts, 'yppay', (j.pay | 0) + ' batteries'); pay.disabled = true; pay.innerHTML = '<img class="ypp" alt="" src="supply_icons/batteries.png"><span class="ypc"><s>' + (j.pay | 0) + '</s></span>';
+  var tk = ycTile(acts, 'yptake', 'take it'); tk.dataset.job = j.id; tk.innerHTML = '<svg viewBox="0 0 12 12" width="30" height="30" shape-rendering="crispEdges" aria-hidden="true"><path fill="#f4cf7c" d="M4 1h1v4h1V2h1v3h1V3h1v3h1v3H9v2H4V9H3V8H2V6h1v1h1z"/></svg>';
+  tk.addEventListener('click', function(){ var HM = homeMap(), r = HM && HM.jobTake ? HM.jobTake(j.id) : null; window.__YC_JOB = { id: j.id, ok: !!(r && r.ok), at: Date.now() }; if(r && r.ok){ try{ sfx('pickup', view.night ? NIGHT_TRIM : null); }catch(e){} homeRefresh(); HF.dirty = true; hide(); } });
+  window.__YC_JOBOPEN = { id: j.id, client: c.name || null, skulls: j.skulls, pay: j.pay, at: Date.now() }; return show(); }
+/* a face tapped says it, from that mouth, in a bubble over him on the footage (a detail one tap away) */
+function ycSay(q, line){ if(!q || !line) return; var old = document.getElementById('ycsay'); if(old) old.remove(); var sc = document.getElementById('scene'), b = document.createElement('div'); b.id = 'ycsay'; b.className = 'ycsay'; b.textContent = line; sc.appendChild(b);
+  var c = ycGlass(q.x, q.y - q.h * 1.3), w = b.offsetWidth || 200; b.style.left = Math.round(Math.max(8, Math.min(HF.fit.W - w - 8, c.x - w / 2))) + 'px'; b.style.top = Math.round(Math.max(8, c.y - b.offsetHeight - 6)) + 'px';
+  clearTimeout(YC.sayT); YC.sayT = setTimeout(function(){ b.remove(); }, Math.min(9000, 2500 + line.length * 45)); window.__YC_SAID = { line: line, at: Date.now() }; }
+(function(){ var ft = homeFeedTap; homeFeedTap = function(cxp, cyp){ try{ if(HF.on && HF.fit && S.home && S.home.planted){ var q = homeFeedPx(cxp, cyp); if(q && !q.off){
+      for(var i = 0; i < YC.bub.length; i++){ var B = YC.bub[i]; if(q.x >= B.r[0] && q.x <= B.r[2] && q.y >= B.r[1] && q.y <= B.r[3]){ if(ycTake(B)){ window.__HOME_FEED_TAP = { took: B.n }; return; } } }
+      var near = function(o){ var w = Math.max(o.h * .4, 22 / (HF.fit.k * Math.max(1, homeFeedV().z || 1))); return Math.abs(q.x - o.x) <= w && q.y <= o.y + 2 && q.y >= o.y - o.h - 2; };
+      if(YC.stall && near(YC.stall)){ window.__HOME_FEED_TAP = { stall: true }; ycStallOpen(); return; }
+      for(var j = 0; j < YC.jobs.length; j++) if(near(YC.jobs[j])){ window.__HOME_FEED_TAP = { job: YC.jobs[j].p.job.id }; ycJobOpen(YC.jobs[j]); return; }
+      var n = homeFeedLotAt(q.x, q.y), B2 = n != null ? YC.bub.filter(function(b){ return b.n === +n; })[0] : null; if(B2 && ycTake(B2)){ window.__HOME_FEED_TAP = { took: B2.n }; return; } } } }catch(e){ HF.err = 'yc tap ' + String(e && e.message || e).slice(0, 60); }
+  return ft.apply(this, arguments); }; })();
+window.__YC = function(){ return { bubbles: YC.bub.map(function(b){ return { n: b.n, id: b.id, goods: b.goods }; }), stall: !!YC.stall, jobs: YC.jobs.map(function(q){ return q.p.job.id; }), ready: S.home ? S.home.ready || null : null, stallGoods: S.home && S.home.stall ? S.home.stall.goods : null, fly: YC.fly }; };
+window.__YC_AT = function(what, id){ if(!HF.on || !HF.el) return null; var o = what === 'stall' ? YC.stall : what === 'job' ? YC.jobs.filter(function(q){ return !id || q.p.job.id === id; })[0] : null, pt = null;
+  if(o){ ypShow(o.x, o.y - o.h / 2); pt = [o.x, o.y - o.h * .5]; } else if(what === 'bubble'){ var B = YC.bub.filter(function(b){ return id == null || b.id === id || b.n === id; })[0]; if(B){ ypShow((B.r[0] + B.r[2]) / 2, (B.r[1] + B.r[3]) / 2); pt = [(B.r[0] + B.r[2]) / 2, (B.r[1] + B.r[3]) / 2]; } }
+  if(!pt) return null; var r = HF.el.getBoundingClientRect(), V = homeFeedV(), k = V.W / V.w; return { x: r.left + V.X + (pt[0] - V.x) * k, y: r.top + V.Y + (pt[1] - V.y) * k }; };
+(function(){ var st = document.createElement('style'); st.textContent =
+  '.ycfly{position:absolute;z-index:40;width:28px;height:auto;max-height:34px;object-fit:contain;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6));transition:transform .75s cubic-bezier(.5,-0.3,.8,.6),opacity .75s ease-in}'
+  + '.ycplus{position:absolute;z-index:41;font:13px/1 var(--u-f-label,monospace);color:#f6ead0;text-shadow:0 1px 0 #000,1px 0 0 #000;pointer-events:none;transition:transform .7s ease-out,opacity .7s ease-in}'
+  + '.ycsay{position:absolute;z-index:30;max-width:240px;padding:6px 8px;background:rgba(14,15,12,.82);border:1px solid rgba(226,230,222,.35);border-radius:3px;font-size:12px;line-height:15px;color:#f0e8d2;pointer-events:none}'
+  + '#sheet.ypstrip .act.ypt.ypface{flex:0 0 52px;max-width:52px;justify-content:center;background:rgba(8,9,7,.85)}#sheet.ypstrip .act.ypt.ypface canvas{width:44px;height:44px;image-rendering:pixelated;margin-top:6px}'
+  + '#sheet.ypstrip .act.ypt .ypn{position:absolute;right:3px;top:2px;font:11px/1 var(--u-f-label,monospace);color:#f6ead0;text-shadow:0 1px 0 #000}'
+  + '#sheet.ypstrip .act.ypt.ypsk,#sheet.ypstrip .act.ypt.yppay{opacity:1 !important;justify-content:center}#sheet.ypstrip .act.ypt .ypsks{display:flex;gap:2px;margin-top:22px}'
+  + '#sheet.ypstrip .act.ypt.yptake{justify-content:center;border-color:#f4cf7c;background:rgba(74,62,30,.7)}#sheet.ypstrip .act.ypt.yptake svg{margin-top:14px}';
+  document.head.appendChild(st); })();
 /* ==== /__YOUR_PLACE_IS_A_PLACE__ ==== */
 /* ==== /__HIS_CAMERAS_AS_PROMISED__ ==== */
 /* ==== __THE_GRINDER__ (HOME BASE 3, 11/22, VAMILY rule 469(c): selling it is legal nowhere and done everywhere; realism first). Any

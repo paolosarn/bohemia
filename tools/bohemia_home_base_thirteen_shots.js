@@ -88,9 +88,16 @@ async function run(prof, o) { o = o || {}; const TAG = o.tag || TAG0, RAID = o.r
     await close(); }
   const sheets = {};
   for (const id of ['kennel', 'memorial', 'wall', 'garden']) { const L = await fr.evaluate((id) => { const S0 = (window.__HOME_FEED || {}).slots || {}; for (const n in S0) if (S0[n].id === id && S0[n].kind === 'build') return +n; return null; }, id);
-    if (L && await tapAt(await tapLot(L))) { await shot('lot_' + id); sheets[id] = await fr.evaluate(() => { const s = document.getElementById('sbody'); return s ? s.innerText.slice(0, 400) : null; });
+    const yc0 = await fr.evaluate(() => (window.__YC_TAKEN || {}).at || 0);
+    if (L && await tapAt(await tapLot(L))) {
+      /* YOUR PLACE ONE 12/13 (VAMILY rule 645(c)): a thing with something waiting on it is TAKEN by the tap (its bubble: the kennel's dog
+         into the bag, a shelf's goods into the store); the next tap opens its detail. The kennel's dog taken that way is TAKE THE DOG's */
+      const took = await fr.evaluate((t0) => { const T = window.__YC_TAKEN; return T && T.at !== t0 ? T : null; }, yc0);
+      if (took) { if (id === 'kennel' && took.got && took.got.dog) { await shot('lot_kennel_took'); sheets.kennelTook = await fr.evaluate(() => ({ took: window.__HOME_DOG_TAKEN || null, by: 'bubble', dogs: (JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || []).filter(x => x && x.kind === 'dog').length })); }
+        await tapAt(await tapLot(L)); }
+      await shot('lot_' + id); sheets[id] = await fr.evaluate(() => { const s = document.getElementById('sbody'); return s ? s.innerText.slice(0, 400) : null; });
       sheets[id + '_rank'] = await fr.evaluate(() => { const b = document.getElementById('sbody'); return b ? [...b.querySelectorAll('[data-rank]')].map(e => e.dataset.rank + ':' + e.innerText.replace(/\s+/g, ' ')) : []; });
-      if (id === 'kennel' && await tapAt(await btn('[data-kennel=take]'))) { await shot('lot_kennel_took'); sheets.kennelTook = await fr.evaluate(() => ({ took: window.__HOME_DOG_TAKEN || null, dogs: (JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || []).filter(x => x && x.kind === 'dog').length })); }
+      if (id === 'kennel' && !sheets.kennelTook && await tapAt(await btn('[data-kennel=take]'))) { await shot('lot_kennel_took'); sheets.kennelTook = await fr.evaluate(() => ({ took: window.__HOME_DOG_TAKEN || null, dogs: (JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]') || []).filter(x => x && x.kind === 'dog').length })); }
       if (id === 'memorial' && await tapAt(await btn('[data-memorial=leave]'))) { await shot('lot_memorial_left'); sheets.light = await fr.evaluate(() => window.__HOME_LIGHT_LEFT || null); }
       await close(); } }
   const yard = await fr.evaluate(() => { const S0 = (window.__HOME_FEED || {}).slots || {}; for (const n in S0) if (S0[n].id === 'yard') return +n; return null; });
