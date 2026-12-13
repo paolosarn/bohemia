@@ -163,7 +163,7 @@ const SAME = async (a) => { const s = a.s, cells = a.cells, night = a.night;
       if (typeof meetWalk === 'function') meetWalk(go); else go(); }, at);
     await sleep(3000);
     await d.fr.evaluate(() => { try { MEET_DONE(true); } catch (e) {} });
-    for (let i = 0; i < 300; i++) { const ok_ = await d.page.evaluate(() => { try { return !!document.getElementById('fightFrame') && BohemiaMotion.dive.state() === 'off'; } catch (e) { return false; } }); if (ok_) break; await sleep(200); }
+    for (let i = 0; i < 300; i++) { const ok_ = await d.page.evaluate(() => { try { return !!document.getElementById('fightFrame') && BohemiaMotion.dive.state() === 'off' && (!window.BohemiaFightLoad || BohemiaFightLoad.state() === 'off'); } catch (e) { return false; } }); if (ok_) break; await sleep(200); }
     await sleep(6000);
     const fr = await (await d.page.$('#fightFrame')).contentFrame();
     /* the men's pictures: their body, gun and face sheets and every held and melee sheet (the ground stays for MAKE CAMP's board) */

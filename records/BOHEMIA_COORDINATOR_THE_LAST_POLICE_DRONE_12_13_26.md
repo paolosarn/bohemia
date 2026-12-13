@@ -1,0 +1,65 @@
+# THE LAST POLICE DRONE: THE FIGHT'S OWN LOADING SCREEN (the coordinator, 12/13/26)
+
+VAMILY rule 641 (a NEW RULING over rule 407), ask row 1148. His words:
+
+> 'we have the loading screens right? They look really good but it's kind of like chill vibes a little bit. What if I needed you to
+> create the coolest loading screen but this would be the transition from the worlds into the actual combat... right now that
+> overworld transition zooming in stuff honestly it just looks so ugly bro. It makes people confused like what's going on... rather
+> than a proper just still of a loading screen, maybe even kind of GIF like we have for the loading screens... the coolest combat
+> loading screen to really capture the feeling of Bohemia, its combat and its world and the economic apocalypse. What would you do?
+> I want to see you take one stab at it and I want you to really try to impress me.'
+
+(On 11/4 he had asked for the zoom instead: 'I don't want even a real loading transition between combat, I low-key just wanna see
+it zoom in'. Newest wins; rule 641 says so in its own words.)
+
+## WHAT IT IS
+
+The city stopped paying its police in the crash. One patrol drone still flies its route over the valley, filming for a dispatch
+that stopped answering. It finds your fight before you do.
+
+- **The picture:** a thermal camera, white-hot, 17 m up behind your company. A suburb street of the game's own ranch houses behind
+  block walls, dead palms, dead streetlights, cars left at the curb when the gas ran out. Your five men in the street below, backs
+  to the camera, aiming. The other crew's seven behind a burning car, a concrete barrier, sandbags and a wall of shopping carts, a
+  drum fire behind them. A pallet of car batteries in the road between the two (the money they are about to kill each other for).
+  Two men already down, one each side, gone grey as they cool (morbid, never gore). One house up the street has warm windows:
+  somebody still lives there, hiding.
+- **On the beat:** twelve keys a bar at 120 BPM. Their guns flash on keys 0, 1 and 3 (the one), yours on 6, 7 and 9 (the three),
+  each with a streak of tracer; the camera's auto gain dips the whole street for a key when a flash fills its window. The drone holds
+  station in the wind (a small loop, a little roll), the fire flickers, the loop never shows its seam.
+- **The medium, baked in (the feeds' way, analog horror at the source):** every surface an emitter at its own warmth (asphalt and
+  walls still giving back the day, roofs cold because they face the night sky, glass showing the cold sky, metal cold, people
+  white), the warmth falling off at a grazing angle the way emissivity does; the thermal core's halo round anything hot, its column
+  stripes, its grain, the optics' shading, and the downlink's real JPEG blocks.
+- **The drone's own screen:** the reticle, the four corner brackets, the heading tape that drifts as it turns in the wind, and boxes
+  riding the other crew (one in five dropping a key: the tracker losing and finding them), baked into the picture. The words drawn by
+  the page in the game's ROM font, from slices/crashbox/fight_drone.json (draft:true, WORDS' to change): BOHEMIA PD AIR 2, PATROL
+  0447 CONTRACT LAPSED, WHT HOT, NFOV 4.0x, the place, the day and the clock, HEAT SIGNATURES over the other crew,
+  DISPATCH: 10-71 SHOTS FIRED and NO UNITS AVAILABLE blinking on the beat, BATT 11%, and the UPLINK bar.
+- **The sound:** real CC0 recordings only (the feeds' rule): a helicopter recording sped up into a small drone's rotors, the Free
+  Firearm Sound Library's far shots laid exactly on the keys the picture flashes on, the slap of the walls off each one, a fire and
+  the wind on the mic, at -30 dB (three over the feeds, because this is the fight, still under the music).
+
+## HOW IT PLAYS
+
+The map's zoom into the fight is gone. The moment a fight is handed over, the drone covers the glass and the fight is built under it.
+The UPLINK bar is the build's real steps (the fight's page made, its fight running, its board drawn), never a timer. When the board is
+up the screen holds to the end of the bar (never less than one whole bar), the last key is the drone losing its signal, and it cuts
+into the fight on the one. If a fight never says it is up, the zoom's own 22-second limit shows it anyway. On a phone upright it uses
+the tall loop; sideways and on the laptop the wide one, cover-fit, the fight kept in the middle.
+
+## THE FILES
+
+- slices/bohemia_fight_drone.js: the screen (BohemiaFightLoad.show(d, go); window.__FIGHT_DRONE_OFF brings the zoom back)
+- slices/crashbox/fight_drone_wide.webp (768 x 432 x 12), fight_drone_tall.webp (432 x 768 x 12), fight_drone.mp3, fight_drone.json
+- tools/bohemia_coordinator_the_last_police_drone.py: the render (Blender 4.2, Cycles on the CPU) and the medium (numpy, Pillow)
+- tools/bohemia_coordinator_the_last_police_drone_sound.py: the sound
+- tools/bohemia_coordinator_the_last_police_drone_card.js: the screen filmed at his three sizes for the VOTE card
+- gates/the_fight_has_its_own_loading_screen_gate.js: THE FIGHT HAS ITS OWN LOADING SCREEN (F1 to F5, three planted mutations)
+- the hook: slices/BOHEMIA_ALPHA_0_9.html, __THE_FIGHT_HAS_ITS_OWN_LOADING_SCREEN__, before the zoom
+- the old zoom's gates (THE ZOOM DOWN INTO THE BOARD, SMOOTH IS A BUDGET) now measure the zoom where it still runs (the drone off for
+  their own run); THE FIGHT HOLDS WHAT IT SHOWS waits for the drone to leave; THE UI MORPHS counts the drone as the door's cover
+
+## THE REFERENCE CHECK
+
+Beside the feeds it joins (THE ROAD IN, THE INTAKE): the same craft (the game's own models, the medium baked, twelve keys, tall and
+wide, its own quiet sound), harder, because this one is the fight. No reference game.

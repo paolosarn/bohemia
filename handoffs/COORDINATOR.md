@@ -1,5 +1,11 @@
 # COORDINATOR, the live queue (12/13, read before opening lanes)
 
+IN FLIGHT (the coordinator itself): THE LAST POLICE DRONE, the fight's own loading screen (VAMILY rule 641, ask row 1148;
+records/BOHEMIA_COORDINATOR_THE_LAST_POLICE_DRONE_12_13_26.md). Rendered by tools/bohemia_coordinator_the_last_police_drone.py (Blender 4.2
+in a python3.11 venv: python3.11 -m venv v && v/bin/pip install bpy==4.2.0 numpy pillow; the men posed first by
+tools/bohemia_combat_the_fight_poses.py into <out>/posed), filmed for the VOTE card by tools/bohemia_coordinator_the_last_police_drone_card.js.
+His verdict on the card decides: keep, another camera, more stabs, or the zoom back (window.__FIGHT_DRONE_OFF).
+
 QUEUED, open in a turn where Paolo is present (create_session needs his approval):
 - AUTO ONE: VAMILY rule 640 (a) AUTO and END TURN share the big button, a tap stops auto; (b) while auto runs, a tap on a man marks
   him and auto stops at his turn; (c) auto sends the strongest man forward first, Battle Brothers' way (the main character who can

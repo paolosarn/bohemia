@@ -2176,6 +2176,12 @@ GATES = [
      'and the street-only HOLD TO WALK lesson is not shown on the map where the pad is speed. The '
      'phone\'s own cracked glass over its own feed is the ruled look and is named, not counted. '
      'Mutations: line not fitted -> 4 red; lesson on the map -> 1 red; line under the gear -> 2 red.', True),
+    ('THE FIGHT HAS ITS OWN LOADING SCREEN', ['node', 'gates/the_fight_has_its_own_loading_screen_gate.js'],
+     'THE COORDINATOR 12/13, VAMILY rule 641, ask row 1148, a NEW RULING over rule 407 (PAOLO 12/13: "that overworld transition zooming in '
+     'stuff honestly it just looks so ugly bro... the coolest combat loading screen to really capture the feeling of Bohemia"). THE LAST '
+     'POLICE DRONE: F1 the shell hands the fight to it before the zoom; F2 its loop is twelve keys, tall and wide; F3 its words draft:true '
+     'and the box in every key; F4 the UPLINK bar is the build\'s real steps, never a clock; F5 live on the demo, a road fight: up at the '
+     'hand-over, the picture moving, the fight built under it, the cut on the bar after the board. Three planted mutations.', True),
     ('THE ZOOM DOWN INTO THE BOARD', ['node', 'gates/the_zoom_down_into_the_board_gate.js'],
      'MOTION 11/6, rule 407(g) STEP TWO, rule 417(b), ask line 450 (PAOLO 11/4: "I don\'t want even a real loading transition between '
      'combat, I low-key just wanna see it zoom in... as you zoom in that\'s what starts to unfold"). REPLACES THE ZOOM GOES THROUGH '
