@@ -5791,6 +5791,11 @@ function leadLiftWant(){
   var sh = document.getElementById('sheet');
   if(!S.open || !LEAD.goal || LEAD.x == null || LEAD.hidden || !sh || !sh.classList.contains('on')){ LEAD.liftFor = null; return (LEAD.liftGoal = 0); }
   if(LEAD.liftFor === LEAD.goal.key) return LEAD.liftGoal;
+  /* COORDINATOR 12/13 (ask row 1146, Paolo on his laptop: 'a fucking huge chunk of brown at the bottom of the screen when you're in the
+     settlement going through the stores'): the walk-up is for a sheet that rises across the whole bottom (the phone upright). When the
+     sheet is a panel narrower than the screen (his laptop, the phone on its side) the town shows beside it and lifting it only pulled the
+     picture 302 px off its own bottom edge (measured at 1920x1080: ph 1036 = H, lift 302), the brown void. There the town stays put. */
+  if(sh.offsetWidth < view.W * 0.9){ LEAD.liftFor = LEAD.goal.key; return (LEAD.liftGoal = 0); }
   var top = view.H - (parseFloat(sh.style.bottom) || 0) - sh.offsetHeight - 10, base = view.oy + LEAD.lift   /* __THE_TOWN_FITS_THE_SCREEN__: the sheet stands above the phone's band */, s = view.s, ys = [LEAD.y, LEAD.goal.y].concat((LEAD.path || []).map(function(q){ return q.y; }));
   var feet = base + Math.max.apply(null, ys) * s, head = base + (Math.min.apply(null, ys) - personH()) * s;
   LEAD.liftFor = LEAD.goal.key;
