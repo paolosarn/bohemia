@@ -154,12 +154,46 @@ STEP 3, ORGANIZED BLOCKS (BUILD 12/12z; the painter; every change on the valley'
   were built a square mile at a time by one developer with two or three roof tiles; now a tract (three blocks a side) has two roof
   colours and two stuccos from its theme, seven in ten the first.
 - THE FREEWAY'S EDGE (step 1): frontage roads and capped heights on the camera's side, so the freeway is never walled off.
+- CAUGHT AFTER IT SHIPPED (12/12z), FIXED IN 12/12ze: THE MAP STANDS TALLER H2 went red (a shop stood 1.51 times its 2165008f height,
+  the law says at least twice): its storey-high parapet and its spikes had carried that height. The shop's box now carries it
+  (VB_TALL.shop 2.2 -> 2.9; 2.0 times). Steps 2 and 3 had not been run against that gate before they shipped; they are now.
 - WHAT WAS NOT DONE, AND WHY: no block changed what it is (a tower block never became a parking lot): the fight's board is cut from
   the cell's district (THE BOARD IS THE CITY AT THAT SPOT reads the painting's lots), so turning blocks into lots on the map alone would
   break the map-board agreement; that is a FIGHT-and-map job together. Building heights keep his 10/25 'taller taller taller'.
 
-STEP 4, RUNS BETTER.
+STEP 4, RUNS BETTER (BUILD 12/12ze, THE CITY PAINTS FAST AGAIN).
+- THE FINDING: steps 1 to 3 grew vbCityCore past the size the script engine (V8) will optimize. MEASURED in node on the demo's whole
+  valley (96 x 96 blocks, 24 texels a block), steady state after the first paint: the painter before CITY ONE 2.16 s; as shipped in
+  12/12v and 12/12z 10.9 s (every texel run unoptimized, the cost the same whatever was switched off: freeways off 10.6 s, the holders'
+  colour off 9.8 s), and 2.4 s once the size limit is lifted by hand. The painters' workers were busy five times as long on his phone,
+  which competes with the frame on a phone's few cores.
+- THE FIX: every freeway and holder addition moved OUT of vbCityCore into small pure helpers the painters' workers are handed with it
+  (vbFwBlock, vbFwEnd, vbFwGrade, vbFwKnot, vbFwFallen, vbFwFront, vbFwUnder, vbHoldRoll). The painter is optimized again: 2.38 s
+  steady (first paint, with the engine's compile, 4.46 s against 4.48 s before). Pixel for pixel the same pictures (the whole valley
+  and three close tiles compared byte for byte against the inline code run with the limit lifted: identical).
+- THE BORDER LOOP that went with step 2 ran every frame over all 9,216 blocks and stroked one path per holder; the frame at the whole
+  valley now strokes 106 times (main had 128 with the borders, THE MAP NEVER WAITS ON THE GLASS W6).
+- TRIED AND TAKEN BACK: the far painting kept at half and quarter size (a mip chain, 7 MB). Measured head to head in one page
+  (15 repaints each, three times, switch on and off): no difference at a block 1.9, 7.3 and 18 px, about 5 ms faster at 4.1 px. Not
+  worth 7 MB of a phone's memory (rule 512), so it is not shipped.
+- THE FRAME, BEFORE AND AFTER (the demo at 390 x 844, this box's software canvas, render() timed in the page, a forced repaint of the
+  ground, median of 12): before (main bd866a5a4) 55.8 / 53.6 / 22.4 ms at a block 1.9 / 7.3 / 85 px; after (12/12ze) 59.4 / 60.6 /
+  25.2 ms. Within this box's run-to-run spread (the same build measured 56 to 67 ms at the far stop across runs); NOT a frame-time win.
+  The honest summary: the city now paints a raised freeway, its shadow, the holders' colours and tidier blocks at the old cost, and
+  the bug that made it five times slower is fixed; the frame itself is no faster.
+- THE NEXT REAL LEVER (named, not built, PLUMBER's ground): under a block 27 px the map repaints its ground at the phone's full
+  device pixels (a 2,400-texel painting drawn on its diamond, half of a repaint's time in the profile at the opening zoom) although
+  the painting's texels are already 2.25 device px; a ground picture at half the device pixels there would cut a repaint about four
+  times, but it loses the whole-pixel slide (PLUMBER 7's 7.6 ms to 0.07 ms copy while panning) unless the slide is kept at that size.
 
-## s7. HIS STANDING SCREEN LAWS, CHECKED
+## s7. HIS STANDING SCREEN LAWS, CHECKED (records/BOHEMIA_HIS_STANDING_SCREEN_LAWS_12_12_26.md), on the MAP, upright and sideways
 
-(filled in at the end)
+Pictures: records/target/city1/ BEFORE_*, AFTER_* (upright, three zooms, day and night), BEFORE_SIDEWAYS_*, AFTER_SIDEWAYS_* (844 x 390,
+the opening zoom, day and night), BEFORE_AND_AFTER_12_12.jpg (the six side by side).
+1. Every button on the phone: no button added anywhere; the town's outline under a mouse was not a button. Holds.
+2. The phone never covers the screen: untouched. Holds.
+3. Small, clean, one VHS look: the holders' colours are worn a fifth of the way to grey on a share of roofs and banners, never a box
+   over the world; the old UI (the border lines, the town ring) DELETED, not hidden. Holds.
+4. The map says less: two layers of lines gone, no label added. Holds.
+5 to 11 (bosses, shutters, the fight face, pop-ups, the fight screen, screens out of the phone, the stats): not touched by this job.
+12. Analog horror: the ruin carries it (a fallen span, the cars left in the lanes, the dark slot under the deck, the colour worn).

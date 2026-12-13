@@ -1,3 +1,10 @@
+CITY ONE (session_01GKDyuw1yT3WZ6dQm3oSZJH): 12/12 LATEST -- block handoffs/CITY.md. VAMILY rule 622 (Paolo 12/12: 'the city itself can look
+better, more organized, less AI sloppy... freeways like freeways... tired of the colored outline of the settlements... just run better and look
+better'), BUILT, NOT YET SEEN. BUILD 12/12v THE FREEWAYS ARE FREEWAYS (raised decks, the slot and columns, shadows, the interchange stacked,
+frontage roads, a fallen span), 12/12z NO OUTLINES, THE COLOUR IS ON THE BUILDINGS (border lines and town ring deleted; holders' roofs and
+banners; tidy roofs, storey bands, tract palettes), 12/12ze THE CITY PAINTS FAST AGAIN (the painter back under V8's optimizing size:
+10.9 s to 2.4 s, pixel-identical). TAB: MAP. Record records/BOHEMIA_CITY_ONE_THE_CITY_LOOKS_REAL_12_12_26.md; pictures records/target/city1/.
+
 HUNT ONE (hunt-one-01gkdyutc): 12/12 LATEST -- block handoffs/HUNT.md. BUILD 12/12x - THE HUNT, ROUND ONE (VAMILY rule 626,
 Paolo 12/12: 'go on the hunt for everything that's super annoying'), BUILT, SEEN IN PICTURES, NOT YET IN HIS HANDS. The demo played end to end
 upright and sideways with real taps; 21 frictions ranked with shots in records/BOHEMIA_HUNT_ONE_EVERYTHING_ANNOYING_12_12_26.md; four fixed
