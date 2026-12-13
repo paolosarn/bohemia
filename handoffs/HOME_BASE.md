@@ -1,3 +1,39 @@
+HOME BASE 13 (12/13 UTC): LATEST -- BUILD 12/13za - ONE PLAN AT YOUR PLACE, BUILT, ON MAIN (c2fa27baa), SEEN IN PICTURES, NOT YET IN HIS HANDS. VAMILY rule 633 (a) to (f),
+after HOME BASE TWELVE's step one. Record records/BOHEMIA_HOME_BASE_THIRTEEN_ONE_PLAN_BUILT_12_13_26.md (the design per piece, rule 634(b)); pictures
+records/target/home_base_thirteen/ (before_*, after_*); VOTE look card home-base-thirteen-one-plan-12-13 (the five new pieces, day and night: records/target/HOME_BASE_THIRTEEN_FIVE_PIECES_12_13.webp). TAB: RUN (plant your place, walk in).
+- FOUND AND FIXED FIRST: TWELVE's second `function homeFill(line)` hoisted over the first, so every fill-in at his place was broken ('MAKE IT {WHAT} · {N}
+  BATTERIES · {D} DAYS', 'IN THE SHED: {N} OF {OF}', the lookout's '{who}, {n} blocks'): one homeFill now (o's keys, then {of} {title} {next}). A raid
+  nobody answered could TAKE his planted place (raidSettle wrote it to the crew): never now. The raid line said 'walking at Custom': now his own on the radio.
+- (a) ONE PLAN: an empty lot = his own person, THREE that fix his pains now and fit THAT plot (engine painDesk scores builds AND his own buildings, the
+  kennel, the memorial; homeFitsHere), SOMETHING ELSE (the next three), NEXT TO EARN (one line; a tap opens what can still be earned, greyed, a tap says
+  how and pins where: rule 497(c) kept, N OF M OPEN there), HOW IT WORKS (walk round, who lives here, food a day and days left, the keep, what his place
+  can do, FROM THE BOSSES, NAME IT). Cut: the chip row, the night box, the who-lives box, the 16 tiles, MORE, BUILD MORE. A built lot says 'Kennel, rank
+  I.' and its NEXT; ranks on wall (guard = raid stars), tank, garden, pump, fields, solar (more each morning), kennel, memorial; the rest AS BIG AS IT GETS.
+- (b) KENNEL (earned: a dog in the company, or THE DOGS' track): a dog every 6/4/3 days, the towns' guard_dog item, TAKE THE DOG into the bag; eats a food a
+  day. MEMORIAL WALL (earned: one of his dead): names in paint, each morning every man's mood +1.5/2.5/3.5 (bohemia_mood.js hit: the fight's nerve),
+  LEAVE A BATTERY once a day. Both in lotbuild's catalog with their own kinds (animals, grief).
+- (d) every 4 days somebody waits 2 days at his gate (six people, home_base.json one_plan.strangers), on his camera; LET THEM IN (a resident, works, eats)
+  or TURN THEM AWAY (feed). Mouths eat the company's FOOD each morning; 2 hungry mornings and the last let in leaves (feed).
+- (e) his place's stars vs the crew's: held, or the cheapest thing burns (black on its lot, REBUILD), half the shed taken, 35% one resident dies; heard
+  over the radio from his own (BohemiaRadio.under static); walking home: 'They came while you were gone. The garden bed is ash. We buried Lupe behind the tank.'
+- (f) where they sleep on the last free back lot: tents (<3 standing), shacks (<6), the house taken back, lit (a solar panel). Five new 3-D pieces (kennel,
+  memorial, tents, shacks, reclaimed) through the 11/3 pipeline, PS1 size and the loading screen's size, night and day.
+- GATES: ONE PLAN AT HIS PLACE 49/0 both ways (new, in the suite; tools/bohemia_home_base_thirteen_shots.js is its player). Re-aimed to 633's cut (nothing else
+  loosened): A RAID ON YOUR BASE 19/0, YOUR PLACE IS YOURS 13/0, BUILD A LOT 62/0, YOUR PLACE IS EASY G2, HIS PLACE IS EARNED 15/0 both ways (D4 by a real BACK tap), LIKE THE TOWNS L2 L3, EVERY BOSS PAYS L6, ONE CAMERA 23/0,
+  YOUR PLACE PLANTED 285/16 vs main 220/34 (D8 and D10 by a real BACK tap off HOW IT WORKS; every red left is one main has: D1, D13 the old desk, D14 the
+  pot, D17 the lookout wants 10 blocks and reach is 16, D22 selling, F6; one D3 planting flake). HOME BASE TEN L5, EASY H2, EVERY BOSS PAYS L6,
+  LIKE THE TOWNS L1 are red on clean main too. CAMP AND HIS PLACE THE IPHONE'S WAY B1 (sideways memory) was not compared on main: check it first.
+  The new gate writes its pictures only with --shots (tmp otherwise), so a suite run leaves the tree clean.
+- HOW TO RENDER A PIECE: uv venv --python 3.13 + pip bpy==5.3.0 pillow numpy scipy; BOHEMIA_BPY=<venv python>; per piece: piece <id> [--behind] (PS1), then
+  post_add; BOHEMIA_HOME_HI=1 (empty first, then piece, then post_hi_pieces); and with BOHEMIA_HOME_DAY=1 too. The PS1 manifest entry must exist first or
+  the hi render draws the whole frame (4x slower). About 35 minutes for five pieces on 4 cores.
+- NEXT: strangers with their own faces (PORTRAIT); a burned lot smoking a day; the memorial's names legible at the hi size; medicine at the sick bay
+  (rule 602); TUNING owns every one_plan number. HOME BASE FOURTEEN builds rule 639(b)(c) (the stall and jobs at his place) on top of this.
+[bb Battle Brothers' retinue: five chairs, each fixes one pain of the road; his empty lot offers the three that fix his pains, his own buildings on the
+same list, and the next thing to earn is one line, never a wall of grey]
+[analog horror: a black husk where the garden bed stood, one ember; a woman and a boy at the gate under the street light, not moving; dead batteries at
+the foot of a white wall of names]
+
 HOME BASE 12 (12/13 UTC): LATEST -- BUILD 12/13a - YOUR PLACE IS YOURS, BUILT, ON MAIN (a3d6e5103), NOT YET SEEN. VAMILY rules 632 (whole) and 633
 (a) one plan, (b) the pains as the picks, (c) the morning by a mouth. Research first (rule 556): records/BOHEMIA_HOME_BASE_TWELVE_ONE_CLEAN_PLAN_12_12_26.md
 (c204e12a1, before the build). VOTE item home-base-twelve-your-place-is-yours-12-13 (before/after: the walk-in card, the desk).

@@ -7,7 +7,7 @@ need you to go above and beyond. Do some good shit, bro."
 The research is HOME BASE TWELVE's (records/BOHEMIA_HOME_BASE_TWELVE_ONE_CLEAN_PLAN_12_12_26.md: Stardew Valley's one obvious next,
 Battle Brothers' retinue where every chair fixes a pain of the road, Valheim's boss drop that opens the next tier, Pocket City 2's
 checklist, the Sphere standard and real camps growing tents to shacks to buildings to light). This round built the rest of it.
-Before pictures: records/target/home_base_thirteen/before_*; after: after_*; the checker's: gate_*.
+Before pictures: records/target/home_base_thirteen/before_*; after: after_*. The checker saves its own pictures only with --shots.
 
 ## 1. MEASURED BEFORE, BY PLAY (records/target/home_base_thirteen/before_*, a new game, LOS PERROS typed at the door)
 
@@ -134,3 +134,7 @@ them a bed.'). 0 Custom, 0 unfilled {word}, 0 page errors, both ways.
 fix the pains he has now, and his own buildings sit on the same list]
 [analog horror: on the night camera a black husk where the garden bed stood, one ember; a woman and a boy at the gate under the street
 light, not moving; dead batteries at the foot of a white wall of names]
+
+SHIPPED: BUILD 12/13za on main c2fa27baa (rebased twice over MAP TWO 12/13y and SWEEP FIVE 12/13z; ONE PLAN AT HIS PLACE 49/0, A RAID ON YOUR BASE 19/0,
+DEMO BUILD green, PAGES PUBLISH 31/0 on the merged tree). VOTE look card home-base-thirteen-one-plan-12-13: the five new pieces by day and on the night
+camera, records/target/HOME_BASE_THIRTEEN_FIVE_PIECES_12_13.webp.

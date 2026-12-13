@@ -1,3 +1,12 @@
+HOME BASE THIRTEEN (home-base-thirteen): 12/13 LATEST -- block handoffs/HOME_BASE.md. VAMILY rule 633 (a) to (f) after TWELVE's step one
+(Paolo 12/12: 'It's like disconfigured. It's like some Frankenstein ugly shit... It's my settlement... go above and beyond'). BUILD 12/13za - ONE
+PLAN AT YOUR PLACE (c2fa27baa), BUILT, SEEN IN PICTURES, NOT YET IN HIS HANDS: an empty plot offers the three builds that fit it and fix his
+pains, NEXT TO EARN one row, HOW IT WORKS; a built lot says its rank and NEXT; a kennel (the towns' guard dog, TAKE THE DOG) and a wall of his
+dead's names (nerve) as new 3-D pieces; strangers at the gate (LET THEM IN, they work and eat; hungry mouths leave; turned away in the feed);
+a raid on his place on the radio, held by the wall's stars or one build burns (REBUILD), never taken; tents, shacks, a house taken back as it
+grows. TWELVE's double homeFill ('MAKE IT {WHAT}') and 'Custom' in raid lines fixed. Gate ONE PLAN AT HIS PLACE 49/0. Record
+records/BOHEMIA_HOME_BASE_THIRTEEN_ONE_PLAN_BUILT_12_13_26.md; pictures records/target/home_base_thirteen/. TAB: RUN (plant your place, walk in).
+
 MAP TWO (map-two-01gkdyuukyu): 12/13 LATEST -- block handoffs/CITY.md. The routed map items (HUNT ONE #13 #16 #17, SWEEP
 ONE's camp boulder and names through the phone's glass; rules 608, 238(b); Paolo 12/12-12/13: 'too much off-screen location text on the
 map'; 'these inconsistencies is really breaking my heart'). BUILD 12/13y - THE MAP MATCHES THE GAME (c86c0b7a9), BUILT, SEEN IN PICTURES, NOT
