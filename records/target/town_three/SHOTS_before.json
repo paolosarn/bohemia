@@ -1,0 +1,1432 @@
+{
+ "tag": "before",
+ "places": [
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [
+    {
+     "k": "hall",
+     "icon": "men",
+     "r": [
+      1416.5,
+      803,
+      1526.5,
+      891,
+      1047
+     ]
+    },
+    {
+     "k": "bar",
+     "icon": "w_bottles",
+     "r": [
+      1850,
+      786,
+      1960,
+      874,
+      1030
+     ]
+    },
+    {
+     "k": "lot",
+     "icon": "scav",
+     "r": [
+      1350,
+      586,
+      1460,
+      674,
+      830
+     ]
+    }
+   ],
+   "spots": null,
+   "night": false,
+   "lot": {
+    "key": 1401351638,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1350,
+      586,
+      1460,
+      674
+     ],
+     "glass": [
+      193,
+      409,
+      270,
+      471
+     ]
+    }
+   },
+   "name": "THE STRIP (Mob)",
+   "tier": "fortress",
+   "side": false,
+   "nightAsked": false
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [
+    {
+     "k": "hall",
+     "icon": "men",
+     "r": [
+      1416.5,
+      803,
+      1526.5,
+      891,
+      1047
+     ]
+    },
+    {
+     "k": "bar",
+     "icon": "w_bottles",
+     "r": [
+      1850,
+      786,
+      1960,
+      874,
+      1030
+     ]
+    },
+    {
+     "k": "lot",
+     "icon": "scav",
+     "r": [
+      1350,
+      586,
+      1460,
+      674,
+      830
+     ]
+    }
+   ],
+   "spots": null,
+   "night": true,
+   "lot": {
+    "key": 1401351638,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1350,
+      586,
+      1460,
+      674
+     ],
+     "glass": [
+      193,
+      409,
+      270,
+      471
+     ]
+    }
+   },
+   "name": "THE STRIP (Mob)",
+   "tier": "fortress",
+   "side": false,
+   "nightAsked": true
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [
+    {
+     "k": "hall",
+     "icon": "men",
+     "r": [
+      273.5,
+      698.2,
+      413.5,
+      810.2,
+      971
+     ]
+    },
+    {
+     "k": "bar",
+     "icon": "w_bottles",
+     "r": [
+      1125,
+      161.20000000000002,
+      1235,
+      249.20000000000002,
+      410
+     ]
+    },
+    {
+     "k": "lot",
+     "icon": "scav",
+     "r": [
+      1375,
+      551.2,
+      1485,
+      639.2,
+      800
+     ]
+    }
+   ],
+   "spots": null,
+   "night": false,
+   "lot": {
+    "key": 1945121903,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      299,
+      416,
+      77,
+      61,
+      1
+     ],
+     "pic": [
+      1375,
+      551.2,
+      1485,
+      639.2
+     ],
+     "glass": [
+      811,
+      385,
+      888,
+      447
+     ]
+    }
+   },
+   "name": "THE TUNNELS (Homeless)",
+   "tier": "camp",
+   "side": false,
+   "nightAsked": false
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [
+    {
+     "k": "hall",
+     "icon": "men",
+     "r": [
+      273.5,
+      698.2,
+      413.5,
+      810.2,
+      971
+     ]
+    },
+    {
+     "k": "bar",
+     "icon": "w_bottles",
+     "r": [
+      1125,
+      161.20000000000002,
+      1235,
+      249.20000000000002,
+      410
+     ]
+    },
+    {
+     "k": "lot",
+     "icon": "scav",
+     "r": [
+      1375,
+      551.2,
+      1485,
+      639.2,
+      800
+     ]
+    }
+   ],
+   "spots": null,
+   "night": true,
+   "lot": {
+    "key": 1945121903,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      299,
+      416,
+      77,
+      61,
+      1
+     ],
+     "pic": [
+      1375,
+      551.2,
+      1485,
+      639.2
+     ],
+     "glass": [
+      811,
+      385,
+      888,
+      447
+     ]
+    }
+   },
+   "name": "THE TUNNELS (Homeless)",
+   "tier": "camp",
+   "side": false,
+   "nightAsked": true
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [
+    {
+     "k": "hall",
+     "icon": "men",
+     "r": [
+      150.5,
+      248.39999999999998,
+      260.5,
+      336.4,
+      502
+     ]
+    },
+    {
+     "k": "bar",
+     "icon": "w_bottles",
+     "r": [
+      158.39999999999998,
+      105.84,
+      281.6,
+      204.40000000000003,
+      370
+     ]
+    },
+    {
+     "k": "lot",
+     "icon": "scav",
+     "r": [
+      147.6,
+      834.5600000000001,
+      262.4,
+      926.4000000000001,
+      1092
+     ]
+    }
+   ],
+   "spots": null,
+   "night": false,
+   "lot": {
+    "key": 3524272776,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      14,
+      647,
+      80,
+      64,
+      -1
+     ],
+     "pic": [
+      147.6,
+      834.5600000000001,
+      262.4,
+      926.4000000000001
+     ],
+     "glass": [
+      -422,
+      583,
+      -342,
+      647
+     ]
+    }
+   },
+   "name": "HENDERSON",
+   "tier": "town",
+   "side": false,
+   "nightAsked": false
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [
+    {
+     "k": "hall",
+     "icon": "men",
+     "r": [
+      150.5,
+      248.39999999999998,
+      260.5,
+      336.4,
+      502
+     ]
+    },
+    {
+     "k": "bar",
+     "icon": "w_bottles",
+     "r": [
+      158.39999999999998,
+      105.84,
+      281.6,
+      204.40000000000003,
+      370
+     ]
+    },
+    {
+     "k": "lot",
+     "icon": "scav",
+     "r": [
+      147.6,
+      834.5600000000001,
+      262.4,
+      926.4000000000001,
+      1092
+     ]
+    }
+   ],
+   "spots": null,
+   "night": true,
+   "lot": {
+    "key": 3524272776,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      14,
+      647,
+      80,
+      64,
+      -1
+     ],
+     "pic": [
+      147.6,
+      834.5600000000001,
+      262.4,
+      926.4000000000001
+     ],
+     "glass": [
+      -422,
+      583,
+      -342,
+      647
+     ]
+    }
+   },
+   "name": "HENDERSON",
+   "tier": "town",
+   "side": false,
+   "nightAsked": true
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [
+    {
+     "k": "hall",
+     "icon": "men",
+     "r": [
+      273.5,
+      698.2,
+      413.5,
+      810.2,
+      971
+     ]
+    },
+    {
+     "k": "bar",
+     "icon": "w_bottles",
+     "r": [
+      860,
+      611.2,
+      970,
+      699.2,
+      860
+     ]
+    },
+    {
+     "k": "lot",
+     "icon": "scav",
+     "r": [
+      1375,
+      551.2,
+      1485,
+      639.2,
+      800
+     ]
+    }
+   ],
+   "spots": null,
+   "night": false,
+   "lot": {
+    "key": 3730394392,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      299,
+      293,
+      77,
+      61,
+      1
+     ],
+     "pic": [
+      1375,
+      551.2,
+      1485,
+      639.2
+     ],
+     "glass": [
+      811,
+      385,
+      888,
+      447
+     ]
+    }
+   },
+   "name": "JEAN",
+   "tier": "camp",
+   "side": false,
+   "nightAsked": false
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [
+    {
+     "k": "hall",
+     "icon": "men",
+     "r": [
+      273.5,
+      698.2,
+      413.5,
+      810.2,
+      971
+     ]
+    },
+    {
+     "k": "bar",
+     "icon": "w_bottles",
+     "r": [
+      860,
+      611.2,
+      970,
+      699.2,
+      860
+     ]
+    },
+    {
+     "k": "lot",
+     "icon": "scav",
+     "r": [
+      1375,
+      551.2,
+      1485,
+      639.2,
+      800
+     ]
+    }
+   ],
+   "spots": null,
+   "night": true,
+   "lot": {
+    "key": 3730394392,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": [
+      299,
+      293,
+      77,
+      61,
+      1
+     ],
+     "pic": [
+      1375,
+      551.2,
+      1485,
+      639.2
+     ],
+     "glass": [
+      811,
+      385,
+      888,
+      447
+     ]
+    }
+   },
+   "name": "JEAN",
+   "tier": "camp",
+   "side": false,
+   "nightAsked": true
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [
+    {
+     "k": "hall",
+     "icon": "men",
+     "r": [
+      1416.5,
+      803,
+      1526.5,
+      891,
+      1047
+     ]
+    },
+    {
+     "k": "bar",
+     "icon": "w_bottles",
+     "r": [
+      1850,
+      786,
+      1960,
+      874,
+      1030
+     ]
+    },
+    {
+     "k": "lot",
+     "icon": "scav",
+     "r": [
+      1350,
+      586,
+      1460,
+      674,
+      830
+     ]
+    }
+   ],
+   "spots": null,
+   "night": false,
+   "lot": {
+    "key": 1401351638,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1350,
+      586,
+      1460,
+      674
+     ],
+     "glass": [
+      553,
+      116,
+      598,
+      152
+     ]
+    }
+   },
+   "name": "THE STRIP (Mob)",
+   "tier": "fortress",
+   "side": true,
+   "nightAsked": false
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [
+    {
+     "k": "hall",
+     "icon": "men",
+     "r": [
+      1416.5,
+      803,
+      1526.5,
+      891,
+      1047
+     ]
+    },
+    {
+     "k": "bar",
+     "icon": "w_bottles",
+     "r": [
+      1850,
+      786,
+      1960,
+      874,
+      1030
+     ]
+    },
+    {
+     "k": "lot",
+     "icon": "scav",
+     "r": [
+      1350,
+      586,
+      1460,
+      674,
+      830
+     ]
+    }
+   ],
+   "spots": null,
+   "night": true,
+   "lot": {
+    "key": 1401351638,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1350,
+      586,
+      1460,
+      674
+     ],
+     "glass": [
+      553,
+      116,
+      598,
+      152
+     ]
+    }
+   },
+   "name": "THE STRIP (Mob)",
+   "tier": "fortress",
+   "side": true,
+   "nightAsked": true
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [
+    {
+     "k": "hall",
+     "icon": "men",
+     "r": [
+      273.5,
+      698.2,
+      413.5,
+      810.2,
+      971
+     ]
+    },
+    {
+     "k": "bar",
+     "icon": "w_bottles",
+     "r": [
+      1125,
+      161.20000000000002,
+      1235,
+      249.20000000000002,
+      410
+     ]
+    },
+    {
+     "k": "lot",
+     "icon": "scav",
+     "r": [
+      1375,
+      551.2,
+      1485,
+      639.2,
+      800
+     ]
+    }
+   ],
+   "spots": null,
+   "night": false,
+   "lot": {
+    "key": 1945121903,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1375,
+      551.2,
+      1485,
+      639.2
+     ],
+     "glass": [
+      563,
+      137,
+      608,
+      173
+     ]
+    }
+   },
+   "name": "THE TUNNELS (Homeless)",
+   "tier": "camp",
+   "side": true,
+   "nightAsked": false
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [
+    {
+     "k": "hall",
+     "icon": "men",
+     "r": [
+      273.5,
+      698.2,
+      413.5,
+      810.2,
+      971
+     ]
+    },
+    {
+     "k": "bar",
+     "icon": "w_bottles",
+     "r": [
+      1125,
+      161.20000000000002,
+      1235,
+      249.20000000000002,
+      410
+     ]
+    },
+    {
+     "k": "lot",
+     "icon": "scav",
+     "r": [
+      1375,
+      551.2,
+      1485,
+      639.2,
+      800
+     ]
+    }
+   ],
+   "spots": null,
+   "night": true,
+   "lot": {
+    "key": 1945121903,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1375,
+      551.2,
+      1485,
+      639.2
+     ],
+     "glass": [
+      563,
+      137,
+      608,
+      173
+     ]
+    }
+   },
+   "name": "THE TUNNELS (Homeless)",
+   "tier": "camp",
+   "side": true,
+   "nightAsked": true
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [
+    {
+     "k": "hall",
+     "icon": "men",
+     "r": [
+      150.5,
+      248.39999999999998,
+      260.5,
+      336.4,
+      502
+     ]
+    },
+    {
+     "k": "bar",
+     "icon": "w_bottles",
+     "r": [
+      158.39999999999998,
+      105.84,
+      281.6,
+      204.40000000000003,
+      370
+     ]
+    },
+    {
+     "k": "lot",
+     "icon": "scav",
+     "r": [
+      147.6,
+      834.5600000000001,
+      262.4,
+      926.4000000000001,
+      1092
+     ]
+    }
+   ],
+   "spots": null,
+   "night": false,
+   "lot": {
+    "key": 3524272776,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      147.6,
+      834.5600000000001,
+      262.4,
+      926.4000000000001
+     ],
+     "glass": [
+      60,
+      268,
+      108,
+      306
+     ]
+    }
+   },
+   "name": "HENDERSON",
+   "tier": "town",
+   "side": true,
+   "nightAsked": false
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "smith",
+    "armourer",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [
+    {
+     "k": "hall",
+     "icon": "men",
+     "r": [
+      150.5,
+      248.39999999999998,
+      260.5,
+      336.4,
+      502
+     ]
+    },
+    {
+     "k": "bar",
+     "icon": "w_bottles",
+     "r": [
+      158.39999999999998,
+      105.84,
+      281.6,
+      204.40000000000003,
+      370
+     ]
+    },
+    {
+     "k": "lot",
+     "icon": "scav",
+     "r": [
+      147.6,
+      834.5600000000001,
+      262.4,
+      926.4000000000001,
+      1092
+     ]
+    }
+   ],
+   "spots": null,
+   "night": true,
+   "lot": {
+    "key": 3524272776,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      147.6,
+      834.5600000000001,
+      262.4,
+      926.4000000000001
+     ],
+     "glass": [
+      60,
+      268,
+      108,
+      306
+     ]
+    }
+   },
+   "name": "HENDERSON",
+   "tier": "town",
+   "side": true,
+   "nightAsked": true
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [
+    {
+     "k": "hall",
+     "icon": "men",
+     "r": [
+      273.5,
+      698.2,
+      413.5,
+      810.2,
+      971
+     ]
+    },
+    {
+     "k": "bar",
+     "icon": "w_bottles",
+     "r": [
+      860,
+      611.2,
+      970,
+      699.2,
+      860
+     ]
+    },
+    {
+     "k": "lot",
+     "icon": "scav",
+     "r": [
+      1375,
+      551.2,
+      1485,
+      639.2,
+      800
+     ]
+    }
+   ],
+   "spots": null,
+   "night": false,
+   "lot": {
+    "key": 3730394392,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1375,
+      551.2,
+      1485,
+      639.2
+     ],
+     "glass": [
+      563,
+      137,
+      608,
+      173
+     ]
+    }
+   },
+   "name": "JEAN",
+   "tier": "camp",
+   "side": true,
+   "nightAsked": false
+  },
+  {
+   "order": [
+    "hall",
+    "board",
+    "stall",
+    "bar",
+    "arms",
+    "barber",
+    "clinic",
+    "lot",
+    "build"
+   ],
+   "signs": [
+    {
+     "k": "hall",
+     "icon": "men",
+     "r": [
+      273.5,
+      698.2,
+      413.5,
+      810.2,
+      971
+     ]
+    },
+    {
+     "k": "bar",
+     "icon": "w_bottles",
+     "r": [
+      860,
+      611.2,
+      970,
+      699.2,
+      860
+     ]
+    },
+    {
+     "k": "lot",
+     "icon": "scav",
+     "r": [
+      1375,
+      551.2,
+      1485,
+      639.2,
+      800
+     ]
+    }
+   ],
+   "spots": null,
+   "night": true,
+   "lot": {
+    "key": 3730394392,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      1375,
+      551.2,
+      1485,
+      639.2
+     ],
+     "glass": [
+      563,
+      137,
+      608,
+      173
+     ]
+    }
+   },
+   "name": "JEAN",
+   "tier": "camp",
+   "side": true,
+   "nightAsked": true
+  }
+ ],
+ "camp": {
+  "up": {
+   "order": [
+    "fire",
+    "tent",
+    "cart",
+    "supplies",
+    "retinue",
+    "lot"
+   ],
+   "signs": [
+    {
+     "k": "lot",
+     "icon": "scav",
+     "r": [
+      376.5,
+      1162.2,
+      486.5,
+      1250.2,
+      1411
+     ]
+    }
+   ],
+   "spots": null,
+   "lot": {
+    "key": 258630162,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      376.5,
+      1162.2,
+      486.5,
+      1250.2
+     ],
+     "glass": [
+      126,
+      443,
+      171,
+      479
+     ]
+    }
+   }
+  },
+  "side": {
+   "order": [
+    "fire",
+    "tent",
+    "cart",
+    "supplies",
+    "retinue",
+    "lot"
+   ],
+   "signs": [
+    {
+     "k": "lot",
+     "icon": "scav",
+     "r": [
+      860.5,
+      582.2,
+      970.5,
+      670.2,
+      831
+     ]
+    }
+   ],
+   "spots": null,
+   "lot": {
+    "key": 258630162,
+    "left": 6,
+    "total": 6,
+    "dead": 0,
+    "why": null,
+    "open": false,
+    "cover": false,
+    "sign": {
+     "word": "SCAVENGE",
+     "drawn": true,
+     "edge": null,
+     "pic": [
+      860.5,
+      582.2,
+      970.5,
+      670.2
+     ],
+     "glass": [
+      303,
+      108,
+      352,
+      148
+     ]
+    }
+   }
+  }
+ },
+ "errors": []
+}
