@@ -968,6 +968,7 @@
       + '#bohphone .lu .lucamp{flex:0 0 auto;display:flex;flex-direction:column;gap:1px;min-height:27px;padding:2px 3px;cursor:pointer;background:rgba(0,0,0,.56);box-shadow:inset 0 0 0 1px rgba(255,236,200,.07)}'
       + '#bohphone .lu .lucamp>b{font-weight:400;font:6px/7px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.6px;color:#c9bda4;white-space:nowrap;overflow:hidden}'
       + '#bohphone .lu .lucamp.sel{box-shadow:inset 0 0 0 1px #d9a85a}#bohphone .lu .lucamp.sel>b{color:#f6cf74}'
+      + '#bohphone .lu .lusay{flex:0 0 16px;height:16px;overflow:hidden;padding:0 2px;font:6.5px/8px "BohemiaROM",ui-monospace,monospace;letter-spacing:.3px;color:#ecdfc2}'   /* SWEEP ONE __THE_LINE_GOES_IN_THE_PHONE__: what the setting says, here and never on the board; its two lines kept even when empty, so CAMP never moves under a finger carrying a man */
       + '#bohphone .lu .lucamp.drop{box-shadow:inset 0 0 0 1px #f6cf74,inset 0 0 8px rgba(246,207,116,.35)}'
       + '#bohphone .lu .luf{display:flex;gap:2px;min-height:16px;align-items:center;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x}'
       + '#bohphone .lu .luf canvas{flex:0 0 16px;width:16px;height:16px;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}'
@@ -1219,7 +1220,7 @@
       +     '<button type="button" class="fc" data-c="flee" aria-label="retreat"><img alt="" src="' + IMG('app_retreat') + '"><i></i></button>'
       +     '<button type="button" class="fc" data-c="auto" aria-label="auto"><img alt="" src="' + IMG('app_auto') + '"><span class="tint"></span><i></i></button>'
       +     '<button type="button" class="fc sp" data-c="speed" aria-label="the fight\'s speed">1x</button></div>'
-      +   '<div class="lu" aria-label="your line, before the fight"><div class="lucs" role="list"></div><div class="lucamp" role="button" tabindex="0" aria-label="camp: who stays back"><b></b><div class="luf"></div></div></div>'   /* PHONE ONE (rule 238(h)): the line-up, before turn one */
+      +   '<div class="lu" aria-label="your line, before the fight"><div class="lucs" role="list"></div><div class="lusay" aria-live="polite"></div><div class="lucamp" role="button" tabindex="0" aria-label="camp: who stays back"><b></b><div class="luf"></div></div></div>'   /* PHONE ONE (rule 238(h)): the line-up, before turn one */
       +   '<div class="abig" role="toolbar" aria-label="reload and strike"></div><div class="ab"></div><div class="frow" role="toolbar" aria-label="your apps in the fight"></div></div>'
       + '<div class="crewp" aria-label="your company"><div class="cph"><b>YOUR COMPANY</b><em></em><span></span></div>'
       +   '<div class="cman" aria-label="who is picked"><b></b><em></em><s><i></i></s><span></span></div>'   /* UI 7 (rule 369): the man picked, his own sheet's words */
@@ -2185,6 +2186,9 @@
     var on = !!M; if (fe.classList.contains('lu-on') !== on) fe.classList.toggle('lu-on', on);
     window.__PHONE_LINEUP = on;
     if (!on) { if (H.luKey) { H.luKey = null; H.luEdit = null; H.luFaces = null; lu.querySelector('.lucs').textContent = ''; lu.querySelector('.luf').textContent = ''; } return; }
+    /* SWEEP ONE __THE_LINE_GOES_IN_THE_PHONE__ (ask row 1118): the fight's own words while he sets his line (its #say, kept off the board
+       while this page stands: BOHEMIA_FIGHT.html sayOnPhone) read here, under the lines, two short lines at most */
+    var sy = lu.querySelector('.lusay'); if (sy) { var st = ''; try { var fw0 = fightWin(), se = fw0 && fw0.document.getElementById('say'); st = se && se.classList.contains('onphone') ? (se.textContent || '').trim() : ''; } catch (e) { st = ''; } if (sy.textContent !== st) sy.textContent = st; }
     var k = M.key + '#' + (H.luEdit || '');
     if (!force && k === H.luKey) return;
     if (H.luEdit && lu.querySelector('.lucs input')) return;   /* never under his thumbs while he types the name */

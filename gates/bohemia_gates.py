@@ -11901,6 +11901,13 @@ GATES = [
      "97 px and the man above slid under the thumb, so a second tap hired him too. HOLDS in the hall as the game lays it, upright and "
      "sideways, real taps: the last man hired, no other HIRE moves, his row stays dimmed saying HIRED; a second tap at the spot hires nobody; "
      "closed and opened, he is gone. Old file 6/5, this one 11/0. Record #6. About 20 s."),
+    ('ONE GAME, NO FLOATING STRIP', ['node', 'gates/one_game_no_floating_strip_gate.js'],
+     "SWEEP ONE gate, 12/13, ask row 1118, his screen laws 8, 9 and 16. MEASURED before: the map (#packline 'THE FILTER IS DOWN. CLEAN WATER "
+     "OPENS.'), every town and camp (#heard 'THE COOK: Graciela Ochoa will work for you now...') and the fight's opening board (#say 'THE TWO: "
+     "2 go. FIGHT when ready.') each carried a floating line with no mouth. HOLDS on the demo, upright and sideways: a town's line never on "
+     "the glass and a post on the phone (the cook's); the map's line never on the glass and in the phone's strip; travel's running words not "
+     "posted; PLANTED the old strip found; no words on the fight's board while the line-up stands on the phone; the setting's words on the "
+     "phone's line-up page. Records: records/BOHEMIA_SWEEP_ONE_EVERYTHING_CONNECTED_12_13_26.md. About 3 min", True),
     ('THE LAST LINE CLEARS THE PHONE', ['node', 'gates/the_last_line_clears_the_phone_gate.js'],
      "HUNT ONE gate, 12/12, VAMILY rule 626, rule 279 (words never under the phone). MEASURED before: the town's last line ('On your map: "
      "...') ran the whole glass and its second half sat under the phone. HOLDS on the demo, a new game's town, upright and sideways: not one "

@@ -70919,6 +70919,60 @@ window.BOHEMIA_FEED = (function(){
 })();
 /* ==== /__A_QUIET_EVENT_IS_A_POST__ ==== */
 
+/* ==== __THE_LINE_GOES_IN_THE_PHONE__ (SWEEP ONE 12/13, ask row 1118; his standing screen laws 8 and 16, the 9/20 law 19(a)(c);
+   records/BOHEMIA_SWEEP_ONE_EVERYTHING_CONNECTED_12_13_26.md #1 and #2. Paolo 12/13: 'so many things that need to be connected a lot
+   better... these inconsistencies is really breaking my heart'). MEASURED on the demo, upright and sideways: the map carried a strip
+   of its own over the land, bottom left, with no mouth ('REDS CAME THROUGH HERE JUST NOW. A PATROL, AND THEY ARE CLOSE.', a boss's
+   'THE FILTER IS DOWN. CLEAN WATER OPENS.', 'Contract from ...', 'Setting out: ...'), about fifty writers into one element
+   (#packline); every town and camp carried another along its bottom (the settlement's #heard: 'THE COOK: Graciela Ochoa will work for
+   you now. Find her in a town's hall.'). NOW, in the game (the demo and the alpha's map, never the bench): the map's line is never drawn
+   on the glass; every sentence it is handed is a post on the phone's feed (the strip under the phone's screen and the FEED app), in
+   the feed's own shape, through the feed's mouth: 'NAME: words' is NAME's post, anything else his crew's own page (what you did). The
+   town's last line comes here the same way (the settlement screen calls ctLineToPhone). Travel's own running words ('Setting out',
+   'Arrived', 'Stopped.', 'You are standing there.') are not posted: the phone's band already says GOING and STOPPED. The same words
+   twice in a minute post once. The element keeps its words for every writer and checker that reads them; only its surface moved.
+   window.__LINE_ON_GLASS = true (a checker's switch): the old strip, for the before picture. Gate gates/one_game_no_floating_strip_gate.js ==== */
+(function(){
+  var SKIP = /^(setting out:|arrived:|stopped\.?$|you are standing there\.?$|you head back out to the map\.?$|you go to their gate\.?$)/i;
+  var LAST = {}, POSTED = [];
+  function companyHandle(){
+    try { var c = window.BohemiaFeed && BohemiaFeed.company ? BohemiaFeed.company({ limit: 1 }) : null; if (c && c[0] && c[0].handle) return String(c[0].handle); } catch(_e){}
+    var n = ''; try { n = String(LOOP.start.name || ''); } catch(_e){}
+    try { var rn = window.BohemiaCompanyName && localStorage.getItem(BohemiaCompanyName.KEY); if (rn) n = String(rn); } catch(_e){}
+    n = n.replace(/^\s*the\s+/i, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+    return '@' + (n || 'yourcrew');
+  }
+  function handleOf(name){ var h = String(name || '').toLowerCase().replace(/^\s*the\s+/, '').replace(/[^a-z0-9]+/g, ''); return h ? '@' + h : companyHandle(); }
+  window.ctLineToPhone = function(txt, who){
+    var t = String(txt == null ? '' : txt).replace(/\s+/g, ' ').trim(); if (!t || SKIP.test(t)) return null;
+    var h = who ? handleOf(who) : null, m = !h && t.match(/^([A-Z][A-Za-z' .-]{1,30}?):\s+(.{2,})$/);
+    if (m) { h = handleOf(m[1]); t = m[2]; }
+    if (!h) h = companyHandle();
+    var k = h + '|' + t, now = Date.now(); if (LAST[k] && now - LAST[k] < 60000) return null; LAST[k] = now;
+    var post = null;
+    try { if (window.BohemiaFeed && BohemiaFeed.mouth) post = BohemiaFeed.mouth({ who: h, txt: t, kind: 'mine' }); else if (window.BOHEMIA_FEED) window.BOHEMIA_FEED.push({ who: h, txt: t, kind: 'mine', draft: true }); } catch(_e){}
+    POSTED.push({ who: h, txt: t, at: now }); if (POSTED.length > 40) POSTED.shift(); window.__LINE_TO_PHONE = POSTED.slice();
+    return post || { who: h, txt: t };
+  };
+  function inGame(){ try { return typeof ctTheMapIsTheGame === 'function' && ctTheMapIsTheGame() && !window.__LINE_ON_GLASS; } catch(_e){ return false; } }
+  function mount(){
+    var l = document.getElementById('packline'); if (!l) return;
+    var css = document.createElement('style'); css.id = 'line-goes-in-the-phone';
+    css.textContent = 'html.line-in-phone #packline{position:absolute!important;left:0!important;top:0!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;opacity:0!important;pointer-events:none!important}';
+    document.head.appendChild(css);
+    var said = '';
+    var look = function(){
+      var g = inGame(); document.documentElement.classList.toggle('line-in-phone', g);
+      var t = (l.textContent || '').trim(); if (!g || !t || t === said) { if (!t) said = ''; return; }
+      said = t; window.ctLineToPhone(t);
+    };
+    try { new MutationObserver(look).observe(l, { childList: true, characterData: true, subtree: true }); } catch(_e){}
+    look();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
+})();
+/* ==== /__THE_LINE_GOES_IN_THE_PHONE__ ==== */
+
 /* ============================================================================
    __FIRST_RUN_TEACHING__  (9/6, UI lane 11, VAMILY [first teaching])
    Row: FIRST-RUN-TEACHING -- the pad, the phone, DROP IN; nothing exists;

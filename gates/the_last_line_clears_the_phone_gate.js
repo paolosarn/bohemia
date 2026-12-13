@@ -35,6 +35,16 @@ const LINE = 'On your map: Clear the old TV station for the pirate radio, for Ro
         await sf.evaluate(() => { try { if (BohemiaSettlement.state.open) document.getElementById('close').click(); } catch (e) {} });
         await p.waitForTimeout(300);
         await sf.evaluate((t) => { document.getElementById('heard').textContent = t; }, LINE); await p.waitForTimeout(250);   /* the screen's own code is closed over; the line's words are what the town would say */
+        /* RE-AIMED 12/13 BY SWEEP ONE (ask row 1118, his screen laws 8 and 16, records/BOHEMIA_SWEEP_ONE_EVERYTHING_CONNECTED_12_13_26.md #1):
+           the newer rule takes the town's last line off the glass entirely; it is the phone's post (__THE_LINE_GOES_IN_THE_PHONE__). So
+           L2 holds when the line has no box on the glass at all, and L3 reads the whole line in the phone's strip. */
+        const inPhone = await sf.evaluate(() => document.documentElement.classList.contains('heard-in-phone') && getComputedStyle(document.getElementById('heard')).display === 'none');
+        if (inPhone) {
+          ok('L2 ' + name + ': not one letter of the town\'s last line is under the phone (it is not on the glass: the phone\'s post, SWEEP ONE)', true, 'no box on the glass');
+          await sf.evaluate((t) => { window.parent.ctLineToPhone(t); }, LINE);
+          let st = ''; for (let i = 0; i < 16; i++) { st = await p.evaluate(() => ((document.querySelector('#bohphone .home .bpfd') || {}).textContent || '').replace(/\s+/g, ' ')); if (/Clear the old TV station/.test(st)) break; await p.waitForTimeout(250); }
+          ok('L3 ' + name + ': the whole line reads in the phone\'s strip', /Clear the old TV station/.test(st), st.slice(0, 100));
+        } else {
         const fo = await (await sf.frameElement()).boundingBox();
         const r = await sf.evaluate(() => { const hd = document.getElementById('heard'); const rg = document.createRange(); rg.selectNodeContents(hd);
           const rs = [].map.call(rg.getClientRects(), q => ({ l: q.left, t: q.top, r: q.right, b: q.bottom })).filter(q => q.r - q.l > 0.5);
@@ -47,6 +57,7 @@ const LINE = 'On your map: Clear the old TV station for the pirate radio, for Ro
         const lastB = rs.length ? Math.max.apply(null, rs.map(q => q.b)) : 0, vh = await p.evaluate(() => innerHeight);
         ok('L3 ' + name + ': the whole line is on the glass and has room to read (160 px or more wide)', rs.length > 0 && lastB <= vh + 0.5 && r.w >= 160,
           'last letter at ' + Math.round(lastB) + ' of ' + vh + ', text width ' + Math.round(r.w));
+        }
       }
     } catch (e) { ok(name + ': the town ran', false, e && e.message); }
     await d.close();

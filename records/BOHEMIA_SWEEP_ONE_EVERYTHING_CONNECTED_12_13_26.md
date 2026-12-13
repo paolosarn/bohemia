@@ -24,9 +24,9 @@ Shots: records/target/sweep_one/ (u = upright, s = sideways). Each screen checke
 
 | # | What does not match | Where (tab) | Often x breaks | Shot | Laws | Owner | State |
 |---|---|---|---|---|---|---|---|
-| 1 | THE TOWN'S FLOATING LINE. Every town and camp carries a strip along its bottom with no mouth: 'THE COOK: Graciela Ochoa will work for you now. Find her in a town's hall.' (it sat there for the whole visit, and came back on the camp). 31 writers share it: the hall's hires, the builds, the mirror, 'Not enough batteries.', 'On your map: ...', 'You head back out to the map.' | RUN, every town and camp | 5 x 4 = 20 | u13_road_desi.jpg, u14_camp_settled.jpg | 8 (nothing pops up, text from a mouth), 3 (leftover UI), 16 | settlement screen's last line (#heard), no running lane | FIX build 1 |
-| 2 | THE MAP'S FLOATING LINE. The map carries the same kind of strip over the land, bottom left, no mouth: 'REDS CAME THROUGH HERE JUST NOW. A PATROL, AND THEY ARE CLOSE.'; a boss's 'THE FILTER IS DOWN. CLEAN WATER OPENS.'; 'Contract from ...'; 'Setting out: 5 blocks, about 1.2 h.'; 'Stopped.'; 'Arrived: ...'. About 50 writers share one element (#packline). HUNT ONE #16 named four of them; this is the whole surface. | RUN, the map | 5 x 4 = 20 | u11_map.jpg | 8, 4 (the map says less), 3 | the map's line (#packline), CITY ONE's surface, not running | FIX build 1 |
-| 3 | THE FIGHT'S OPENING BOARD SAYS WHAT THE PHONE SAYS. Before turn one a strip on the board: 'Your line, before the fight.', 'THE TWO: 2 go. FIGHT when ready.', 'Your line, as you left it. FIGHT when ready.', 'Kept. Drag another, or FIGHT.' The phone's own screen is the line-up then (238(h)) and already says FIGHT and the line's name. | RUN, every fight's opening | 5 x 3 = 15 | u16_fight_open.jpg | 7 and 9 (no words on the board, 605(i)(k)), 8, 1 | the fight's #say in deploy, no running lane (EVENTS ONE named the line THE TWO; its system is the event's fight, not the board's words) | FIX build 1 |
+| 1 | THE TOWN'S FLOATING LINE. Every town and camp carries a strip along its bottom with no mouth: 'THE COOK: Graciela Ochoa will work for you now. Find her in a town's hall.' (it sat there for the whole visit, and came back on the camp). 31 writers share it: the hall's hires, the builds, the mirror, 'Not enough batteries.', 'On your map: ...', 'You head back out to the map.' | RUN, every town and camp | 5 x 4 = 20 | u13_road_desi.jpg, u14_camp_settled.jpg | 8 (nothing pops up, text from a mouth), 3 (leftover UI), 16 | settlement screen's last line (#heard), no running lane | FIXED 12/13g |
+| 2 | THE MAP'S FLOATING LINE. The map carries the same kind of strip over the land, bottom left, no mouth: 'REDS CAME THROUGH HERE JUST NOW. A PATROL, AND THEY ARE CLOSE.'; a boss's 'THE FILTER IS DOWN. CLEAN WATER OPENS.'; 'Contract from ...'; 'Setting out: 5 blocks, about 1.2 h.'; 'Stopped.'; 'Arrived: ...'. About 50 writers share one element (#packline). HUNT ONE #16 named four of them; this is the whole surface. | RUN, the map | 5 x 4 = 20 | u11_map.jpg | 8, 4 (the map says less), 3 | the map's line (#packline), CITY ONE's surface, not running | FIXED 12/13g |
+| 3 | THE FIGHT'S OPENING BOARD SAYS WHAT THE PHONE SAYS. Before turn one a strip on the board: 'Your line, before the fight.', 'THE TWO: 2 go. FIGHT when ready.', 'Your line, as you left it. FIGHT when ready.', 'Kept. Drag another, or FIGHT.' The phone's own screen is the line-up then (238(h)) and already says FIGHT and the line's name. | RUN, every fight's opening | 5 x 3 = 15 | u16_fight_open.jpg | 7 and 9 (no words on the board, 605(i)(k)), 8, 1 | the fight's #say in deploy, no running lane (EVENTS ONE named the line THE TWO; its system is the event's fight, not the board's words) | FIXED 12/13g |
 | 4 | THE SPOILS IS A SCREEN WITHOUT THE PHONE. The end of every won fight covers the phone and brings its own bar of three fat buttons (LOOT ALL, MAKE CAMP, LEAVE) and its own floating line 'Tap a piece to see it. Tap it twice to take it, or LOOT ALL.' (HUNT ONE #3 listed the buttons; the line and the missing phone are this sweep's) | RUN, the end of every won fight | 5 x 4 = 20 | u18_spoils.jpg | 16, 1, 8 | the spoils screen: HUNT ONE is running in this file (its #14 is the spoils' crew panel); PHONE ONE named it as its next (b), not running | ROUTED |
 | 5 | A TOWN'S SHEETS SEND THE PHONE AWAY. The hall, the bar and the stall open as sheets and the phone leaves the glass while they are up; every other screen keeps the phone in its corner. HUNT ONE's #7 fix took 'a sheet sends the phone aside' as the rule; law 16 says the phone stays in its one place on every screen. | RUN, every building in a town | 5 x 3 = 15 | u08_hall.jpg, u09_hall_settled.jpg, u07_bar.jpg, s06_stall.jpg | 16, 2 | the settlement screen's sheets: STORE ONE owns the shop's lists, TOWN THREE the spots; the frame is shared | ROUTED (coordinator: one call for every sheet) |
 | 6 | THE CAMP'S MAP BUTTON IS OUTSIDE THE PHONE. A fat MAP plate at the bottom middle of every camp, beside the phone that already carries HIT THE ROAD; it also shows through SETTINGS when SETTINGS is open over a camp. (HUNT ONE #3 named it in a list; nobody moved it) | RUN, every camp | 4 x 3 = 12 | u19_camp.jpg, u20_camp_after.jpg, u21_settings.jpg | 1, 16 | the camp's look (slices/bohemia_camp_look.js), CAMP lanes, not running | FIX build 2 |
@@ -48,7 +48,36 @@ Shots: records/target/sweep_one/ (u = upright, s = sideways). Each screen checke
 - The crew screen opens with the phone holding STATS, INVENTORY and DONE (u10).
 
 ## THE FIXES (a build at a time, highest rank first, each with a gate)
-(filled in below as each build lands)
+
+BUILD 12/13g - THE WORDS GO IN THE PHONE (#1, #2, #3). One way for a sentence nobody's face says: a post on the phone.
+- THE MAP (#2): slices/BOHEMIA_CITY_WORLD.html __THE_LINE_GOES_IN_THE_PHONE__. In the game (the demo and the alpha's map, never the
+  bench) the map's line (#packline) is never drawn on the glass; every sentence its ~50 writers hand it becomes a post on the phone's
+  feed through the feed's own mouth (BohemiaFeed.mouth): 'NAME: words' is NAME's post, anything else his crew's own page (@nightshift).
+  Travel's running words (Setting out, Arrived, Stopped., You are standing there.) are not posted: the phone's band already says GOING
+  and STOPPED. The same words twice in a minute post once. One helper, window.ctLineToPhone(txt, who), for every frame.
+  Before: u11_map.jpg ('REDS CAME THROUGH HERE JUST NOW...' over the land). After: x02_map_filter_in_phone.jpg (a boss's 'THE FILTER is
+  down. CLEAN WATER opens.' in the phone's strip, nothing on the land).
+- THE TOWN (#1): slices/BOHEMIA_SETTLEMENT_SCREEN.html heard() -> heardToPhone. In the game the town's last line (#heard) is never drawn
+  (no empty band along the bottom either, the picture runs to the glass's foot); each line is the phone's post the same way.
+  Before: u13_road_desi.jpg, u14_camp_settled.jpg ('THE COOK: Graciela Ochoa will work for you now...' along the bottom). After:
+  x04_town_cook_in_phone.jpg (@cook in the phone's strip, the town clean to the bottom).
+- THE FIGHT'S OPENING (#3): slices/BOHEMIA_FIGHT.html sayOnPhone and deploySay, slices/bohemia_phone.js .lusay. While the line-up stands
+  on the phone the board carries no words: the opening's naming line ('Your line, before the fight.', 'THE TWO: 2 go. FIGHT when
+  ready.') is not said at all (the phone's line-up shows the line in gold and its count); what the setting says after a press ('YOU:
+  tap a chalk dot, or drag him.', 'Only inside the chalk.', 'You always go.', the cap) reads on the phone's line-up page, two small
+  lines above CAMP whose room is kept even when empty, so CAMP never moves under a finger carrying a man (EVERY BUTTON ON THE PHONE B6
+  caught the first cut, which grew the row and slid CAMP 16 px mid-drag). COMBAT's bench (no phone) keeps the old words on its board.
+  Before: u16_fight_open.jpg. After: x05_fight_open_after.jpg (the board clean), x06_fight_setting_on_phone.jpg (the line on the phone).
+- Each element keeps its words for every writer and checker that reads them; only the surface moved. window.__LINE_ON_GLASS = true is
+  the old strip on all three, for a before picture and the gate's planted leg.
+- GATE gates/one_game_no_floating_strip_gate.js (ONE GAME, NO FLOATING STRIP) 15/0, upright and sideways: T1 T2 the town, M1 M2 the map,
+  M0 planted (the old strip on the glass is found), F1 F2 the fight's opening, X. Re-aimed: THE LAST LINE CLEARS THE PHONE (HUNT ONE's
+  L2/L3 now hold the newer rule: no box on the glass, the whole line read in the phone's strip) 7/0.
+- PRE-PUSH: DEMO BUILD 25/0, PAGES PUBLISH 31/0, EVERY BUTTON ON THE PHONE 22/0, PICK A LINE WHEN THE FIGHT OPENS 29/0, THE PHONE 274/0
+  alone (with three other browsers beside it on this box its beat legs read late; alone green), WHO SAYS THIS 8/1 with the same red on
+  untouched main (the walked city's face 'ink 0%', not this build's).
+- CHECKED AGAINST HIS 16 LAWS, both sizes: nothing new outside the phone (1); the phone never grows, its line-up row has a fixed room
+  (2); three floating words off the glass, none added (3, 4, 8, 9, 16); nothing else on any screen changed.
 
 ## ROUTED (for the coordinator and the running lanes; SWEEP ONE did not touch these)
 - #4 THE SPOILS WITHOUT THE PHONE: its three buttons and its line belong on the phone like the crew screen's DONE (PHONE ONE's named next

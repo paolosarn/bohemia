@@ -366,6 +366,7 @@ html body #sheet .hire .hstats span.up{color:#0f2a06;font-weight:bold}html body 
 .hire .hceil .cbar em{position:relative;display:block;text-align:center;font-style:normal;font-size:11px;line-height:16px;color:#fff3d6;text-shadow:0 1px 0 #000}
 .hire .hwhy{font-size:10px;letter-spacing:.5px;color:#e2a35a}
 #heard{min-height:20px;padding:0 12px;color:var(--dim);font-size:12px;background:var(--plate2)}
+html.heard-in-phone #heard{display:none}   /* SWEEP ONE __THE_LINE_GOES_IN_THE_PHONE__: in the game the line is the phone's post */
 .hire.hired{opacity:.55}.hire.hired button.act{cursor:default}   /* HUNT ONE __A_HIRE_KEEPS_HIS_PLACE__: with you, his row kept till the hall closes */
 /* THE ARRIVAL (RUN TWO 10/18, [the arrival]): the town's name on a torn tag, its tier, the elder's one line under
    his face, the town's opinion of you, its banner if it has one; two seconds over the picture, a tap skips */
@@ -2308,7 +2309,20 @@ function post(act, o){
   window.__settleLog = (window.__settleLog||[]); window.__settleLog.push(m);
   if(!S.standalone) try{ window.parent.postMessage(m,'*'); }catch(e){}
 }
-function heard(t){ document.getElementById('heard').textContent = t; try{ heardClear(); }catch(e){} }
+function heard(t){ document.getElementById('heard').textContent = t; try{ heardClear(); }catch(e){} try{ heardToPhone(t); }catch(e){} }
+/* ==== __THE_LINE_GOES_IN_THE_PHONE__ (SWEEP ONE 12/13, ask row 1118; his standing screen laws 8 and 16; records/BOHEMIA_SWEEP_ONE_
+   EVERYTHING_CONNECTED_12_13_26.md #1). MEASURED: every town and camp carried a strip along its bottom with no mouth ('THE COOK:
+   Graciela Ochoa will work for you now. Find her in a town's hall.' stood the whole visit), 31 writers into this one line. NOW in the
+   game (a frame of the map's, never this file on its own) the strip is never drawn: each line is a post on the phone's feed through the
+   map's ctLineToPhone ('NAME: words' is NAME's post, else his crew's page), so it reads in the phone's strip and the FEED app like every
+   other thing the valley says. The element keeps its words for the checkers that read them. Gate gates/one_game_no_floating_strip_gate.js ==== */
+function heardInPhone(){ try{ return !S.standalone && !window.__LINE_ON_GLASS && typeof window.parent.ctLineToPhone === 'function'; }catch(e){ return false; } }
+function heardToPhone(t){
+  var on = heardInPhone(); document.documentElement.classList.toggle('heard-in-phone', on);
+  if(on && t) window.parent.ctLineToPhone(t);
+}
+try{ heardToPhone(''); }catch(e){}   /* from the first frame: no empty band along the bottom either */
+/* ==== /__THE_LINE_GOES_IN_THE_PHONE__ ==== */
 /* ==== __THE_LAST_LINE_CLEARS_THE_PHONE__ (HUNT ONE 12/12, VAMILY rule 626, ask row 1100; records/BOHEMIA_HUNT_ONE_EVERYTHING_ANNOYING_12_12_26.md
    #7; rule 279: words never under the phone). MEASURED on the demo, upright: the town's last line ('On your map: Clear the old TV
    station for the pirate radio, for Rook.') ran the glass's whole width and its second half sat under the phone, cut. NOW while the
