@@ -66,6 +66,7 @@ const CLASSIFY = () => {
     return bad <= a.length / 4 * 0.01; };
   window.__whence = async c => {
     const F = window.BohemiaCrewFaces, look = c.dataset.look, k = c.dataset.face, n = c.width;
+    if (window.BohemiaWoundFaces && BohemiaWoundFaces.still) BohemiaWoundFaces.still(true);   /* ROSTER TWO 12/12: the breath held (a face rises a pixel every eight beats), so the pixels compared are the source's, never a breath */
     const d = c.getContext('2d').getImageData(0, 0, n, n).data;
     let lit = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) lit++;
     if (lit < n * n * 0.3) return { k, look, from: 'blank', lit };

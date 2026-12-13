@@ -56,8 +56,16 @@ button{font:inherit;color:inherit}
 #strip{grid-area:strip;margin:0 -8px}
 #lines{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:4px;row-gap:4px;margin-top:6px}
 .ln{font-size:9px;letter-spacing:.5px;color:var(--dim);writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
-#front,#back,#kept,#hurt{--tmax:76px;display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:3px!important;min-width:0;max-width:calc(9 * var(--tmax) + 24px);flex-direction:row!important;max-height:none!important}
-#front>.cell,#back>.cell,#kept>.cell,#hurt>.cell{aspect-ratio:5/6;width:auto!important;height:auto!important;min-width:0;flex:none!important}
+.line{display:flex;gap:3px;min-width:0}
+.line>.cell{flex:0 0 var(--tw,40px);width:var(--tw,40px);aspect-ratio:5/6}   /* any other row of people (the camp's staff, bohemia_crew_camp.js) at the same tile size */
+.cell canvas.head{position:absolute;left:50%;top:0;height:100%;width:auto;aspect-ratio:1;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none}
+.cell>b{position:absolute;left:0;right:0;bottom:0;font-size:7px;line-height:9px;text-align:center;pointer-events:none;white-space:nowrap;overflow:hidden}   /* the old cell's face and name, for a row not drawn by the tile yet; a crew tile's own rules (bohemia_crew_tile.js) win */
+#front,#back{--tmax:76px;display:grid!important;grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:3px!important;min-width:0;max-width:calc(9 * var(--tmax) + 24px)}
+#front>.cell,#back>.cell{aspect-ratio:5/6;width:auto!important;height:auto!important;min-width:0;flex:none!important}
+#kept,#hurt{display:flex;flex-wrap:wrap;gap:3px;min-width:0}   /* KEPT and LAID UP keep their own flow (beside the line on a phone on its side), their tiles a fixed size from the glass, never measured off FRONT (that fed back: the column beside the line moved FRONT, FRONT moved the column) */
+#strip{--tw:calc((100vw - 51px) / 9)}   /* upright, a FRONT tile's own width */
+@media (min-width:700px){#strip{--tw:44px}} @media (min-width:1100px){#strip{--tw:64px}}
+#kept>.cell,#hurt>.cell{aspect-ratio:5/6;flex:0 0 var(--tw,40px)!important;width:var(--tw,40px)!important;height:auto!important;min-width:0}
 @media (max-height:500px){#front>.cell,#back>.cell,#kept>.cell,#hurt>.cell{aspect-ratio:1/1}}   /* a phone on its side: the same fixed boxes, square, so the strip is no taller than the old one and the stash stays on the glass */
 .cell{background:rgba(22,17,12,.3);border:1px solid rgba(233,220,196,.16);border-radius:3px;position:relative;touch-action:none;overflow:hidden}
 .cell.full{background:linear-gradient(#2e241a,#1d1610);border-color:#4a3b2c}
