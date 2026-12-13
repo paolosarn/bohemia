@@ -1,6 +1,6 @@
 # BOSSES (written only by the BOSSES lane)
 
-## BOSSES TEN, 12/13/26 LATEST: EVERY BOSS ON HIS OWN GROUND, AND HIS LAIR IS PART OF THE CITY (BUILD 12/13s): VAMILY RULE 638 (a) TO (e)
+## BOSSES TEN, 12/13/26 LATEST: EVERY BOSS ON HIS OWN GROUND, AND HIS LAIR IS PART OF THE CITY (BUILD 12/13s, 51496a081): VAMILY RULE 638 (a) TO (e)
 Record: records/BOHEMIA_BOSSES_TEN_HIS_GROUND_DRESSED_12_13_26.md. Gate HIS GROUND, DRESSED 24/0 (new, registered, about 4 min:
 gates/his_ground_dressed_gate.js). Pictures records/target/bosses_ten/ (before_pot_*, before_tap_*: the lair at three zooms, his door,
 his board; after_*; the tools tools/bohemia_bosses_ten_shots.js <tag> '<boss>' [profile] (AFTER=1 adds his fall) and
