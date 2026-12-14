@@ -557,7 +557,26 @@ function hisIn(it, R) {
     let withFirst = firstOf(onFront);
     if (!withFirst) { await p.evaluate(() => { const f = document.getElementById('fold'); if (f && !f.hidden && document.getElementById('more').hidden) f.click(); }); await p.waitForTimeout(120); withFirst = firstOf(await live()); }
     const plain = onFront.map(id => regItems.find(i => i.id === id)).find(i => i && i.show && i.show.how === 'image' && !i.show.first);
-    if (!withFirst) ok('FULL SIZE: a card he can open carries a first picture to measure', false, 'none on the front or behind MORE');
+    /* THE VIEWER IS MEASURED WHEN HE HAS JUDGED EVERY SHEET (the coordinator 12/14): his 12/13 export judged the last open card with a
+       first picture, so the leg read red with the viewer untouched, the same class as SOUNDS THREE's 11/29 note above. When no open
+       card carries one, the gate plants a copy of a real card that does (a new id, ask look, marked golden so 408(c) shows it, nothing on it retired or redone), served
+       to this page only through a route, measures the viewer on it, and takes the route away at the block's end. Said, never quiet. */
+    let planted = null;
+    if (!withFirst) {
+      const src = regItems.find(i => i && i.show && i.show.how === 'image' && i.show.first && i.show.firstAt);
+      if (src) {
+        planted = JSON.parse(JSON.stringify(src));
+        ['retired', 'redoOf', 'made_from'].forEach(k => delete planted[k]);
+        Object.assign(planted, { id: '__plant-first-picture', ask: 'look', stage: 'golden' });   /* an art card shows only with its mark (408(c)) */
+        const copy = JSON.parse(rawReg); copy.items.push(planted);
+        await ctx.route('**/BOHEMIA_VOTE_REGISTRY.json*', r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(copy) }));
+        await open(); regItems.push(planted);
+        withFirst = firstOf(await live());
+        if (!withFirst) { await p.evaluate(() => { const f = document.getElementById('fold'); if (f && !f.hidden && document.getElementById('more').hidden) f.click(); }); await p.waitForTimeout(120); withFirst = firstOf(await live()); }
+        console.log('  note FULL SIZE: no open card carries a first picture (he has judged them all); measured on a planted copy of ' + src.id);
+      }
+    }
+    if (!withFirst) ok('FULL SIZE: a card he can open carries a first picture to measure', false, 'none on the front or behind MORE' + (planted ? ', not even the planted copy' : ''));
     else {
       const sel = '.row[data-id="' + withFirst.id + '"]';
       const st = await lookAt(withFirst.id);
@@ -629,6 +648,7 @@ function hisIn(it, R) {
     }
     ok('  every card\'s first picture is one thing: it fits one screen of his phone (' + bound.length + ' cards: his first screen and every card from 10/19)', bound.length > 0 && tall.length === 0, tall.slice(0, 3).join('; ') || 'all fit');
     await cdp.detach().catch(() => {});
+    if (planted) { await ctx.unroute('**/BOHEMIA_VOTE_REGISTRY.json*').catch(() => {}); const k = regItems.indexOf(planted); if (k >= 0) regItems.splice(k, 1); }
     await open(); rows = await live();
   }
 
