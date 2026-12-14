@@ -193,3 +193,39 @@ your_place (draft, TUNING's numbers); engine/bohemia_home_jobs.js now loaded on 
   is never pressed) are RED THE SAME ON MAIN'S OWN FILES (run here with main's settlement screen, map and demo: 43/3, the same three):
   SAY LESS ONE's scrolling sheet (rule 643) against HOME BASE 5's PAINT row. Routed to SAY LESS / the coordinator; a scroll-into-view
   tried here did not move the measure and was taken back out.
+
+### STEP 4 -- THE DAYS CHANGE IT, AND IT SOUNDS LIKE HOME (BUILD 12/13zg - HOME CHANGES WITH THE DAYS)
+Code: the screen's __THE_DAYS_CHANGE_IT__ part (YD: ydStage/ydCrops, ydEvening/ydFire); the shell's __YOUR_PLACE_HAS_ITS_SONG__
+(slices/BOHEMIA_ALPHA_0_9.html, re-cut into the demo); tools/bohemia_his_place_heard.py (kennel, memorial; --only); the two new files
+in slices/vote/his_place_heard/ and their manifest rows; engine/bohemia_settlement_heard.js HOME_IDS.
+- WHAT HE PLANTED GROWS WHERE HE SEES IT (645(d), Stardew's crop a stage taller each morning): a garden bed or a field shows its crop
+  by what waits on its shelf: just taken it is bare dirt with seedlings; a morning on it, a row of green; two, taller with heads on;
+  three, heavy and gold. Take it and it is seedlings again. In the camera's own light (pale on the infrared, green by day).
+- HIS PEOPLE KEEP THEIR HOURS: by day at their work or along the front as before; by night the ones not at a job stand round a fire in
+  a barrel in the yard in front of his gate, facing it, its light flickering on the infrared at the footage's own six frames a second.
+- IT SOUNDS LIKE HOME (645(f)): the camera's own day and night beds stay (wind, one far dog, a cricket, the lamp's ballast); every
+  thing he can stand now answers, the two that were silent too (HIS PLACE HEARD D1, red since the kennel and the wall of names came):
+  THE KENNEL (a real dog barking twice in the run, his chain on the fence) and THE WALL OF NAMES (a real winter wind along it, a dead
+  battery set down under a name), both from the bank's real CC0 recordings (ESC-50 via freesound: 2-117271-A-0 Dog, 1-103995-A-30,
+  3-117504-A-16 Wind, 5-252248-A-34) through the camera's tiny mic, never a synthesised noise.
+- ITS OWN SONG: while he is at his own place the road's shuffle plays one song of its own, at the next phrase after he walks in (THE
+  MOTEL SIGN SAYS VACANCY, a sign that never went off and every room open: already one of his songs, recorded, in the rotation); the
+  shuffle comes back at the next phrase after he leaves.
+- A LINE SAID OVER SOMEBODY never sits under the phone, and goes when the camera moves off him or the strip closes.
+- PRE-PUSH (step 4's build, BUILD 12/13zg): HIS PLACE HEARD 16/0 (D1 green: every thing he can stand has its sound), ONE PLAN 49/0,
+  YOURS 13/0, ONE CAMERA 23/0, EARNED 26/0, LIKE THE TOWNS 7/0, HIS WAY 43/3 (H6, H2, H8 upright: main's, SAY LESS ONE's scrolling
+  sheet, above; the fire's glow was first wide enough to light a roof beside it and tip sideways H2, so it was made smaller and the barrel
+  stands further into the yard), DEMO BUILD 25/0, PAGES PUBLISH 31/0 (848 of 900 MB). The song measured at his place: the road's
+  candidates are THE MOTEL SIGN SAYS VACANCY alone while he is home (window.__YP_SONG).
+- PICTURES: records/target/your_place_one/after4_* (the three sizes; 19_the_fire).
+
+## WHAT IS LEFT (for the next lane at his place)
+- A built thing tapped with nothing waiting still opens its sheet of words (rank, NEXT, CLEAR, MOVE, PAINT, SIGN, the cool rows): the
+  next round makes it the same strip of pictures (its rank as pips, NEXT as a picture and a count, MOVE as the hand, CLEAR as a hammer).
+- Who lives there, the gate's stranger, HOW IT WORKS and NEXT TO EARN are still a mouth's sheet (a detail one tap away, as 645(e) allows,
+  but long). The walk-in tour's five lines are no longer said: the plots breathe instead.
+- HIS PLACE, HIS WAY H6, H2, H8 red on main since SAY LESS ONE's scrolling sheet (routed above).
+- Crops read the shelf; a garden whose food his people eat every morning stays seedlings: TUNING may want the garden to give more than
+  two mouths eat.
+- His man walks his yard but is drawn over what stands nearer the lens (the people layer comes after the pieces): the footage's own
+  depth order for walkers is the next piece of the walk.

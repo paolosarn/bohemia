@@ -1,4 +1,13 @@
-YOUR PLACE ONE (12/13 UTC): LATEST -- STEP 3 PUSHED, BUILD 12/13zf - IT MAKES THINGS AND YOU TAKE THEM. VAMILY rule 645(c), 639(b)(c).
+YOUR PLACE ONE (12/13 UTC): LATEST -- ALL FOUR STEPS PUSHED; STEP 4 = BUILD 12/13zg - HOME CHANGES WITH THE DAYS. VAMILY rule 645(d)(f).
+Record records/BOHEMIA_YOUR_PLACE_ONE_12_13_26.md (STEP 4 and WHAT IS LEFT); pictures records/target/your_place_one/after4_*. TAB: RUN.
+- The garden's crop shows what waits on its shelf (seedlings, green, heads, heavy); by night everybody who lives there stands round a
+  fire in a barrel in front of his gate; the kennel (a real dog) and the wall of names (the wind, a battery set down) answer like every
+  other thing (tools/bohemia_his_place_heard.py --only kennel,memorial; HEARD 16/0); while he is home the road's shuffle plays one song
+  of its own, THE MOTEL SIGN SAYS VACANCY (home_base.json your_place.song; the shell's __YOUR_PLACE_HAS_ITS_SONG__).
+- Open: a built thing's own sheet is still words (next round: the same strip of pictures); HIS WAY H6 H2 H8 red on main (SAY LESS's
+  scrolling sheet hides the paint row; routed); his man is drawn over nearer pieces.
+
+YOUR PLACE ONE (12/13 UTC): STEP 3 PUSHED, BUILD 12/13zf - IT MAKES THINGS AND YOU TAKE THEM. VAMILY rule 645(c), 639(b)(c).
 Record records/BOHEMIA_YOUR_PLACE_ONE_12_13_26.md (STEP 3); pictures records/target/your_place_one/after3_*. TAB: RUN (walk into his place).
 - THE SHELVES: the map's homeMorning puts each build's goods on its own shelf (home record r.ready, three mornings at most; his people
   eat off the shelves first); a bubble of pictures over each thing; a tap takes it (BohemiaHomeMap.collect: goods to the wagon, the

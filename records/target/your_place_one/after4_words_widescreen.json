@@ -1,0 +1,1145 @@
+{
+ "prof": "widescreen",
+ "tag": "after4",
+ "opened": true,
+ "setup": {
+  "day": 52,
+  "lots": [
+   "6,0:garden",
+   "4,0:tank",
+   "2,0:solar",
+   "0,0:shed",
+   "5,0:kennel"
+  ],
+  "tier": 1
+ },
+ "empty": 10,
+ "drawn": {
+  "5": "build:shed",
+  "6": "build:solar_panel",
+  "7": "build:water_tank",
+  "8": "build:kennel",
+  "11": "dwell:shacks",
+  "12": "build:garden_bed"
+ },
+ "step1": {
+  "at_in": {
+   "on": true,
+   "z": 1.3704496788008564,
+   "cx": 170.033203125,
+   "cy": 78.66000000000001,
+   "sh": "wide",
+   "view": {
+    "x": 53.3,
+    "y": 15.7,
+    "w": 233.5,
+    "h": 126,
+    "z": 1.37
+   },
+   "man": {
+    "x": 20.5,
+    "y": 17,
+    "px": 160,
+    "py": 102,
+    "h": 11.2,
+    "face": "N",
+    "walking": false,
+    "look": "you",
+    "path": 0
+   },
+   "walk": null,
+   "bubble": {
+    "who": "DESI",
+    "goods": 3,
+    "line": null,
+    "t": 1797208313837
+   },
+   "panned": 0,
+   "shown": 0,
+   "phone": {
+    "left": 1755,
+    "top": 681,
+    "width": 155,
+    "height": 345
+   }
+  },
+  "walk": {
+   "on": true,
+   "z": 1.3704496788008564,
+   "cx": 170.033203125,
+   "cy": 78.66000000000001,
+   "sh": "wide",
+   "view": {
+    "x": 53.3,
+    "y": 15.7,
+    "w": 233.5,
+    "h": 126,
+    "z": 1.37
+   },
+   "man": {
+    "x": 20.5,
+    "y": 10.6,
+    "px": 160,
+    "py": 126,
+    "h": 14.5,
+    "face": "S",
+    "walking": true,
+    "look": "you",
+    "path": 3
+   },
+   "walk": {
+    "to": [
+     25.5,
+     15
+    ],
+    "legs": 3,
+    "t": 1797208323756
+   },
+   "bubble": {
+    "who": "DESI",
+    "goods": 3,
+    "line": null,
+    "t": 1797208313837
+   },
+   "panned": 0,
+   "shown": 0,
+   "phone": {
+    "left": 1755,
+    "top": 681,
+    "width": 155,
+    "height": 345
+   }
+  },
+  "panned": {
+   "on": true,
+   "z": 1.3704496788008564,
+   "cx": 203.25,
+   "cy": 76.22770833333338,
+   "sh": "wide",
+   "view": {
+    "x": 86.5,
+    "y": 13.2,
+    "w": 233.5,
+    "h": 126,
+    "z": 1.37
+   },
+   "man": {
+    "x": 20.5,
+    "y": 7.13,
+    "px": 160,
+    "py": 145,
+    "h": 16.5,
+    "face": "S",
+    "walking": true,
+    "look": "you",
+    "path": 3
+   },
+   "walk": {
+    "to": [
+     25.5,
+     15
+    ],
+    "legs": 3,
+    "t": 1797208323756
+   },
+   "bubble": {
+    "who": "DESI",
+    "goods": 3,
+    "line": null,
+    "t": 1797208313837
+   },
+   "panned": 1,
+   "shown": 0,
+   "phone": {
+    "left": 1755,
+    "top": 681,
+    "width": 155,
+    "height": 345
+   }
+  },
+  "out": {
+   "on": true,
+   "z": 1.1310415328365666,
+   "cx": 178.53746714434783,
+   "cy": 77.56630386301455,
+   "sh": "wide",
+   "view": {
+    "x": 37.1,
+    "y": 1.2,
+    "w": 282.9,
+    "h": 152.7,
+    "z": 1.13
+   },
+   "man": {
+    "x": 20.5,
+    "y": 5.53,
+    "px": 160,
+    "py": 154,
+    "h": 17.6,
+    "face": "S",
+    "walking": true,
+    "look": "you",
+    "path": 3
+   },
+   "walk": {
+    "to": [
+     25.5,
+     15
+    ],
+    "legs": 3,
+    "t": 1797208323756
+   },
+   "bubble": {
+    "who": "DESI",
+    "goods": 3,
+    "line": null,
+    "t": 1797208313837
+   },
+   "panned": 1,
+   "shown": 0,
+   "phone": {
+    "left": 1755,
+    "top": 681,
+    "width": 155,
+    "height": 345
+   }
+  },
+  "back": {
+   "on": true,
+   "z": 1.3704496788008562,
+   "cx": 178.53746714434783,
+   "cy": 76.2277083333334,
+   "sh": "wide",
+   "view": {
+    "x": 61.8,
+    "y": 13.2,
+    "w": 233.5,
+    "h": 126,
+    "z": 1.37
+   },
+   "man": {
+    "x": 21.5,
+    "y": 5.2,
+    "px": 169,
+    "py": 156,
+    "h": 17.8,
+    "face": "E",
+    "walking": true,
+    "look": "you",
+    "path": 2
+   },
+   "walk": {
+    "to": [
+     25.5,
+     15
+    ],
+    "legs": 3,
+    "t": 1797208323756
+   },
+   "bubble": {
+    "who": "DESI",
+    "goods": 3,
+    "line": null,
+    "t": 1797208313837
+   },
+   "panned": 1,
+   "shown": 0,
+   "phone": {
+    "left": 1755,
+    "top": 681,
+    "width": 155,
+    "height": 345
+   }
+  }
+ },
+ "step2": {
+  "strip": {
+   "n": null,
+   "id": null,
+   "ids": [],
+   "lift": null,
+   "ghost": null,
+   "rising": null,
+   "strip": false
+  },
+  "up": {
+   "s": {
+    "n": 10,
+    "id": "wall",
+    "ids": [
+     "wall",
+     "roof",
+     "stall"
+    ],
+    "lift": null,
+    "ghost": {
+     "n": 10,
+     "pid": "wall",
+     "lifted": false
+    },
+    "rising": null,
+    "strip": true
+   },
+   "built": null,
+   "bought": null,
+   "landed": null
+  },
+  "lift": {
+   "k": "h6",
+   "from": 9,
+   "can": [
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12
+   ],
+   "at": 1797208338046
+  },
+  "carry": {
+   "n": null,
+   "id": "wall",
+   "ids": [
+    "wall",
+    "roof",
+    "stall"
+   ],
+   "lift": {
+    "from": 9,
+    "over": 12,
+    "can": [
+     5,
+     6,
+     7,
+     8,
+     10,
+     11,
+     12
+    ]
+   },
+   "ghost": {
+    "n": 12,
+    "pid": "garden_bed",
+    "lifted": true
+   },
+   "rising": null,
+   "strip": false
+  },
+  "dropped": {
+   "d": {
+    "k": "h6",
+    "from": 9,
+    "to": 12,
+    "at": 1797208339087
+   },
+   "moved": {
+    "k": "h6",
+    "from": 9,
+    "to": 12,
+    "swap": "dwell",
+    "by": "hold"
+   }
+  }
+ },
+ "step3": {
+  "at": {
+   "bubbles": [
+    {
+     "n": 5,
+     "id": "shed",
+     "goods": {
+      "tape": 4
+     }
+    },
+    {
+     "n": 8,
+     "id": "kennel",
+     "goods": {
+      "dog": 1
+     }
+    }
+   ],
+   "stall": true,
+   "jobs": [
+    "home-hector-w17",
+    "home-the-store-debt-w17"
+   ],
+   "ready": {
+    "0,0": {
+     "tape": 4
+    }
+   },
+   "stallGoods": [
+    {
+     "id": "food",
+     "price": 4,
+     "left": 4
+    },
+    {
+     "id": "meds",
+     "price": 9,
+     "left": 2
+    }
+   ],
+   "fly": 1
+  },
+  "took": {
+   "taken": {
+    "n": 5,
+    "id": "shed",
+    "got": {
+     "tape": 4
+    },
+    "at": 1797208341747
+   },
+   "flew": {
+    "goods": {
+     "tape": 4
+    },
+    "n": 2,
+    "at": 1797208341747
+   }
+  },
+  "after": {
+   "bubbles": [
+    {
+     "n": 8,
+     "id": "kennel",
+     "goods": {
+      "dog": 1
+     }
+    }
+   ],
+   "stall": true,
+   "jobs": [
+    "home-hector-w17",
+    "home-the-store-debt-w17"
+   ],
+   "ready": {},
+   "stallGoods": [
+    {
+     "id": "food",
+     "price": 4,
+     "left": 4
+    },
+    {
+     "id": "meds",
+     "price": 9,
+     "left": 2
+    }
+   ],
+   "fly": 2
+  },
+  "stall": {
+   "open": true,
+   "goods": [
+    "food:4x4",
+    "meds:9x2"
+   ],
+   "at": 1797208343031
+  },
+  "bought": {
+   "id": "food",
+   "price": 4,
+   "left": 3,
+   "at": 1797208344655
+  },
+  "job": {
+   "id": "home-hector-w17",
+   "client": "Dona Ines",
+   "skulls": 2,
+   "pay": 112,
+   "at": 1797208347464
+  },
+  "said": {
+   "line": "Hector went to trade at the overpass and he is still up there; I can see his jacket from the roof. Bring him down so I can bury him, and take the 112 batteries he was carrying.",
+   "at": 1797208349101
+  },
+  "taken": {
+   "id": "home-hector-w17",
+   "ok": true,
+   "at": 1797208350772
+  }
+ },
+ "step4": {
+  "yd": {
+   "crops": [
+    {
+     "n": 12,
+     "id": "garden",
+     "stage": 0
+    }
+   ],
+   "fire": {
+    "x": 93,
+    "y": 160
+   },
+   "night": true,
+   "around": [
+    "RAMON",
+    "LUPE"
+   ]
+  },
+  "song": {
+   "home": {
+    "home": true,
+    "want": "THE MOTEL SIGN SAYS VACANCY",
+    "found": true,
+    "at": 1797208312958
+   },
+   "candidates": [
+    "THE MOTEL SIGN SAYS VACANCY"
+   ]
+  },
+  "heard": null
+ },
+ "shots": [
+  "01_map",
+  "02_walk_in",
+  "03_inside",
+  "04_his_man_walks",
+  "05_panned",
+  "06_zoomed_out",
+  "07_empty_plot",
+  "08_goes_up",
+  "09_it_stands",
+  "10_carry",
+  "11_set_down",
+  "12_bubbles",
+  "13_it_flies",
+  "14_his_stall",
+  "15_bought_food",
+  "16_work_at_the_gate",
+  "17_he_says_it",
+  "18_work_taken",
+  "19_the_fire",
+  "20_built_garden",
+  "21_built_kennel",
+  "22_built_tank",
+  "23_the_gate"
+ ],
+ "boxes": {
+  "02_walk_in": [
+   {
+    "id": "arrive",
+    "w": 1920,
+    "h": 1036,
+    "letters": 3,
+    "text": "2 1 2"
+   }
+  ],
+  "03_inside": [],
+  "04_his_man_walks": [],
+  "05_panned": [],
+  "06_zoomed_out": [],
+  "07_empty_plot": [],
+  "08_goes_up": [
+   {
+    "id": "sheet",
+    "w": 1040,
+    "h": 120,
+    "letters": 8,
+    "text": "× 1 2 1 4 1 2 ?"
+   }
+  ],
+  "09_it_stands": [
+   {
+    "id": "sheet",
+    "w": 1040,
+    "h": 120,
+    "letters": 8,
+    "text": "× 1 2 1 4 1 2 ?"
+   }
+  ],
+  "10_carry": [],
+  "11_set_down": [],
+  "12_bubbles": [],
+  "13_it_flies": [],
+  "14_his_stall": [
+   {
+    "id": "sheet",
+    "w": 1040,
+    "h": 120,
+    "letters": 7,
+    "text": "× 4 ×4 9 ×2"
+   }
+  ],
+  "15_bought_food": [
+   {
+    "id": "sheet",
+    "w": 1040,
+    "h": 120,
+    "letters": 7,
+    "text": "× 4 ×3 9 ×2"
+   }
+  ],
+  "16_work_at_the_gate": [
+   {
+    "id": "sheet",
+    "w": 1040,
+    "h": 120,
+    "letters": 4,
+    "text": "× 112"
+   }
+  ],
+  "17_he_says_it": [
+   {
+    "id": "sheet",
+    "w": 1040,
+    "h": 120,
+    "letters": 4,
+    "text": "× 112"
+   }
+  ],
+  "18_work_taken": [],
+  "19_the_fire": [],
+  "20_built_garden": [
+   {
+    "id": "sheet",
+    "w": 1040,
+    "h": 167,
+    "letters": 179,
+    "text": "× DESI Garden bed, rank I. The garden bed, we put it up. It stands. +1 food and water a day, more when somebody works it. NEXT: THE BEDS 100 BATTERIES · 2 DAYS "
+   }
+  ],
+  "21_built_kennel": [],
+  "22_built_tank": [
+   {
+    "id": "sheet",
+    "w": 1040,
+    "h": 212,
+    "letters": 307,
+    "text": "× DESI Water tank, rank I. The water tank, we put it up. It stands. +1 food and water a day, more when somebody works it. Under it, a pit cellar. The drip keeps"
+   }
+  ],
+  "23_the_gate": [
+   {
+    "id": "sheet",
+    "w": 1040,
+    "h": 138,
+    "letters": 142,
+    "text": "× MARISOL · AT THE GATE They put us out of the church shelter three days ago. I have a boy, he's eight. He's quiet. LET THEM IN ONE MORE MOUTH: 1 FOOD A DAY TUR"
+   }
+  ]
+ },
+ "errs": [],
+ "said": {
+  "01_map": [
+   "♡",
+   "THE PIT BOSS IS GONE",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@pilar_rn_moapa",
+   "the casino sign on Rainbow lit up for a minute. i saw a steak dinner at the old price. then dark.",
+   "2x",
+   "THE NIGHT SHIFT",
+   "44596",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "02_walk_in": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@reno_pawnking",
+   "a cell says the texas thing falls apart by spring. two says it does not. i am a pawn shop, i take both sides.",
+   "2x",
+   "LEAVE",
+   "44596",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "2",
+   "1",
+   "2"
+  ],
+  "03_inside": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@mnl_jeepney_ed",
+   "a lot of us worked in the gulf city. a lot. every family here has a picture on the wall they do not take down.",
+   "2x",
+   "LEAVE",
+   "44596",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "04_his_man_walks": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@mnl_jeepney_ed",
+   "a lot of us worked in the gulf city. a lot. every family here has a picture on the wall they do not take down.",
+   "2x",
+   "LEAVE",
+   "44596",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "05_panned": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@mnl_jeepney_ed",
+   "a lot of us worked in the gulf city. a lot. every family here has a picture on the wall they do not take down.",
+   "2x",
+   "LEAVE",
+   "44596",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "06_zoomed_out": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@mnl_jeepney_ed",
+   "a lot of us worked in the gulf city. a lot. every family here has a picture on the wall they do not take down.",
+   "2x",
+   "LEAVE",
+   "44596",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "07_empty_plot": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@esteban_goats",
+   "saving this. somebody here might know. my neighbour talks to everybody at the standpipe.",
+   "2x",
+   "LEAVE",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "08_goes_up": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "1",
+   "2",
+   "1",
+   "4",
+   "1",
+   "2",
+   "?"
+  ],
+  "09_it_stands": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "1",
+   "2",
+   "1",
+   "4",
+   "1",
+   "2",
+   "?"
+  ],
+  "10_carry": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@valleyscanner702",
+   "UPDATE Church: the fire's out. One family out of their house. They need blankets, message the page.",
+   "2x",
+   "LEAVE",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "11_set_down": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@valleyscanner702",
+   "UPDATE Church: the fire's out. One family out of their house. They need blankets, message the page.",
+   "2x",
+   "LEAVE",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "12_bubbles": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@valleyscanner702",
+   "UPDATE Church: the fire's out. One family out of their house. They need blankets, message the page.",
+   "2x",
+   "LEAVE",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "80",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "13_it_flies": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "@lagos_gen_boy",
+   "my uncle went to houston for oil work in 49. he says texas is the future. he says it every year.",
+   "2x",
+   "LEAVE",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "+4"
+  ],
+  "14_his_stall": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "44598",
+   "99+ DAYS",
+   "18",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "4",
+   "×4",
+   "9",
+   "×2"
+  ],
+  "15_bought_food": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "44594",
+   "99+ DAYS",
+   "19",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "4",
+   "×3",
+   "9",
+   "×2",
+   "+1"
+  ],
+  "16_work_at_the_gate": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "44594",
+   "99+ DAYS",
+   "19",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "112"
+  ],
+  "17_he_says_it": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "44594",
+   "99+ DAYS",
+   "19",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "112",
+   "Hector went to trade at the overpass and he is still up there; I can see his jacket from the roof. Bring him down so I can bury him, and take the 112 batteries he was carrying."
+  ],
+  "18_work_taken": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "Bring Hector down from the overpass",
+   "· CUSTOM",
+   "BACK",
+   "★★",
+   "2H50",
+   "@contractfromcustom",
+   "get it back, south-east, a short walk. About 15 are on it.",
+   "2x",
+   "LEAVE",
+   "44594",
+   "99+ DAYS",
+   "19",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "19_the_fire": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "Bring Hector down from the overpass",
+   "· CUSTOM",
+   "BACK",
+   "★★",
+   "2H50",
+   "@waterline",
+   "ya. whoever's paying the Night Shift, i hope it's enough. they took the hard one off the The Night Shift board.",
+   "2x",
+   "LEAVE",
+   "44594",
+   "99+ DAYS",
+   "19",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "20_built_garden": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "44594",
+   "99+ DAYS",
+   "19",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "DESI",
+   "Garden bed, rank I. The garden bed, we put it up. It stands. +1 food and water a day, more when somebody works it.",
+   "NEXT: THE BEDS",
+   "100",
+   "2 DAYS ·",
+   "1",
+   "a day",
+   "CLEAR 7",
+   "it comes down, nothing back",
+   "MOVE",
+   "PAINT",
+   "SIGN"
+  ],
+  "21_built_kennel": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "Bring Hector down from the overpass",
+   "· CUSTOM",
+   "BACK",
+   "★★",
+   "2H50",
+   "@waterline",
+   "ya. whoever's paying the Night Shift, i hope it's enough. they took the hard one off the The Night Shift board.",
+   "2x",
+   "LEAVE",
+   "44594",
+   "99+ DAYS",
+   "19",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00"
+  ],
+  "22_built_tank": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "44594",
+   "99+ DAYS",
+   "19",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "DESI",
+   "Water tank, rank I. The water tank, we put it up. It stands. +1 food and water a day, more when somebody works it. Under it, a pit cellar. The drip keeps the sacking wet. Meat keeps 2 days down there.",
+   "NEXT: THE TWO TANKS",
+   "100",
+   "2 DAYS ·",
+   "1",
+   "a day",
+   "CLEAR 5",
+   "it comes down, nothing back",
+   "PUT THE MEAT IN",
+   "NO MEAT IN THE STASH",
+   "TAKE THE MEAT",
+   "NOTHING DOWN THERE",
+   "MOVE",
+   "PAINT",
+   "SIGN"
+  ],
+  "23_the_gate": [
+   "THE NIGHT SHIFT",
+   "MAIN",
+   "THE SAUSAGE MAKER · Talk to Wendell at his sausage stall on the Mob's stew row.",
+   "44594",
+   "99+ DAYS",
+   "19",
+   "1 DAY",
+   "84",
+   "30",
+   "80",
+   "FOLLOWERS",
+   "2700",
+   "DAY 1",
+   "21:00",
+   "×",
+   "MARISOL  ·  AT THE GATE",
+   "They put us out of the church shelter three days ago. I have a boy, he's eight. He's quiet.",
+   "LET THEM IN",
+   "ONE MORE MOUTH:",
+   "1",
+   "A DAY",
+   "TURN THEM AWAY",
+   "THEY GO ON"
+  ]
+ }
+}

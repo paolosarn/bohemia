@@ -4250,7 +4250,7 @@ function ypTarget(){ var f = HF.fit; if(YP.z == null || YP.sh !== f.sh || YP.gw 
   var s = f.k * YP.z, w = Math.min(f.cw, f.W / s), h = Math.min(f.ch, f.H / s), x = ypClamp(YP.cx - w / 2, 0, f.cw - w), y = ypClamp(YP.cy - h / 2, 0, f.ch - h);
   YP.cx = x + w / 2; YP.cy = y + h / 2;   /* a pan past the picture's edge stops at the edge, and nothing is owed back */
   return { x: x, y: y, w: w, h: h, X: (f.W - w * s) / 2, Y: (f.H - h * s) / 2, W: w * s, H: h * s }; }
-function ypLive(){ YP.live = true; HST.moving = true; }
+function ypLive(){ YP.live = true; HST.moving = true; var sy = document.getElementById('ycsay'); if(sy) sy.remove(); }   /* a line said over somebody goes when the camera moves off him */
 /* a zoom about a point of the glass: what is under his fingers stays under them */
 function ypZoomAt(gx, gy, k){ if(!HF.fit) return; var f = HF.fit, V = homeFeedV(), r = HF.el.getBoundingClientRect(), lx = gx - r.left, ly = gy - r.top, px = V.x + (lx - V.X) * V.w / V.W, py = V.y + (ly - V.Y) * V.h / V.H;
   var z = ypClamp((YP.z || 1) * k, YP_Z.min, YP_Z.max); if(z === YP.z) return; YP.z = z; var s = f.k * z, w = Math.min(f.cw, f.W / s), h = Math.min(f.ch, f.H / s), X = (f.W - w * s) / 2, Y = (f.H - h * s) / 2;
@@ -4441,7 +4441,7 @@ function ybPick(id){ YB.id = id; HF.dirty = true; [].forEach.call(document.query
 /* it goes up in front of him: his man walks to it and it rises out of the ground (the build itself is the desk's own homeDeskBuy) */
 function ybBuilt(id){ var n = YB.n; window.__YB_BUILT = { id: id, n: n, at: Date.now() }; if(n != null){ var L = ypLot(n); if(L){ var b = L.box_m; ypWalkTo([(b[0] + b[2]) / 2, b[1] - .7]); } } }
 (function(){ var pd = homePlanDesk; homePlanDesk = function(body, acts, line){ var r = pd.apply(this, arguments); try{ if(HF.on && S.home && S.home.planted) ybStrip(body); }catch(e){ HF.err = 'yb ' + String(e && e.message || e).slice(0, 80); } return r; }; })();
-(function(){ var hd = hide; hide = function(){ var r = hd.apply(this, arguments); try{ var sh = document.getElementById('sheet'); if(sh) sh.classList.remove('ypstrip'); YB.n = null; HF.dirty = true; }catch(e){} return r; }; })();
+(function(){ var hd = hide; hide = function(){ var r = hd.apply(this, arguments); try{ var sh = document.getElementById('sheet'); if(sh) sh.classList.remove('ypstrip'); YB.n = null; HF.dirty = true; var sy = document.getElementById('ycsay'); if(sy) sy.remove(); }catch(e){} return r; }; })();
 (function(){ var ob = openB; openB = function(k){ try{ var sh = document.getElementById('sheet'); if(sh && k !== 'build') sh.classList.remove('ypstrip'); }catch(e){} return ob.apply(this, arguments); }; })();
 /* the ghost on the ground: tap it and it goes up */
 (function(){ var ft = homeFeedTap; homeFeedTap = function(cxp, cyp){ try{ if(S.open === 'build' && YB.n != null && YB.id && HF.on){ var q = homeFeedPx(cxp, cyp), n = q && !q.off ? homeFeedLotAt(q.x, q.y) : null;
@@ -4582,7 +4582,9 @@ function ycJobOpen(q){ var j = q && q.p && q.p.job; if(!j) return false; var act
   window.__YC_JOBOPEN = { id: j.id, client: c.name || null, skulls: j.skulls, pay: j.pay, at: Date.now() }; return show(); }
 /* a face tapped says it, from that mouth, in a bubble over him on the footage (a detail one tap away) */
 function ycSay(q, line){ if(!q || !line) return; var old = document.getElementById('ycsay'); if(old) old.remove(); var sc = document.getElementById('scene'), b = document.createElement('div'); b.id = 'ycsay'; b.className = 'ycsay'; b.textContent = line; sc.appendChild(b);
-  var c = ycGlass(q.x, q.y - q.h * 1.3), w = b.offsetWidth || 200; b.style.left = Math.round(Math.max(8, Math.min(HF.fit.W - w - 8, c.x - w / 2))) + 'px'; b.style.top = Math.round(Math.max(8, c.y - b.offsetHeight - 6)) + 'px';
+  var c = ycGlass(q.x, q.y - q.h * 1.3), w = b.offsetWidth || 200, bh = b.offsetHeight || 40, x = Math.max(8, Math.min(HF.fit.W - w - 8, c.x - w / 2)), y = Math.max(8, c.y - bh - 6);
+  try{ var Ph = FIT.phone, sr = document.getElementById('scene').getBoundingClientRect(); if(Ph && Ph.width){ var p0 = Ph.left - sr.left, q0 = Ph.top - sr.top; if(x + w > p0 - 6 && y + bh > q0 - 6 && x < p0 + Ph.width) x = Math.max(8, p0 - w - 10); } }catch(e){}   /* never under the phone */
+  b.style.left = Math.round(x) + 'px'; b.style.top = Math.round(y) + 'px';
   clearTimeout(YC.sayT); YC.sayT = setTimeout(function(){ b.remove(); }, Math.min(9000, 2500 + line.length * 45)); window.__YC_SAID = { line: line, at: Date.now() }; }
 (function(){ var ft = homeFeedTap; homeFeedTap = function(cxp, cyp){ try{ if(HF.on && HF.fit && S.home && S.home.planted){ var q = homeFeedPx(cxp, cyp); if(q && !q.off){
       for(var i = 0; i < YC.bub.length; i++){ var B = YC.bub[i]; if(q.x >= B.r[0] && q.x <= B.r[2] && q.y >= B.r[1] && q.y <= B.r[3]){ if(ycTake(B)){ window.__HOME_FEED_TAP = { took: B.n }; return; } } }
@@ -4604,6 +4606,41 @@ window.__YC_AT = function(what, id){ if(!HF.on || !HF.el) return null; var o = w
   + '#sheet.ypstrip .act.ypt.ypsk,#sheet.ypstrip .act.ypt.yppay{opacity:1 !important;justify-content:center}#sheet.ypstrip .act.ypt .ypsks{display:flex;gap:2px;margin-top:22px}'
   + '#sheet.ypstrip .act.ypt.yptake{justify-content:center;border-color:#f4cf7c;background:rgba(74,62,30,.7)}#sheet.ypstrip .act.ypt.yptake svg{margin-top:14px}';
   document.head.appendChild(st); })();
+/* ---- STEP 4, __THE_DAYS_CHANGE_IT__ (YOUR PLACE ONE 12/13, VAMILY rule 645(d)(f); Stardew's crops a stage taller each morning and its
+   evenings, the feel only). WHAT HE PLANTED GROWS WHERE HE SEES IT: a garden bed or a field shows its crop by what waits on its shelf:
+   just taken it is bare dirt with seedlings, a morning on it is a row of green, three mornings on it stands tall and heavy (take it and it
+   is seedlings again). HIS PEOPLE KEEP THEIR HOURS: by day at their work or along the front, by night (the work stopped) around a fire in a barrel in the
+   yard in front of his gate, the barrel's light flickering on the infrared, all of them facing it. Its sound: the camera's own beds, and
+   now every thing he can stand answers (the kennel's dog, the wind along the wall of names: tools/bohemia_his_place_heard.py); its song:
+   the shell plays one song of its own while he is home (BOHEMIA_ALPHA_0_9.html __YOUR_PLACE_HAS_ITS_SONG__). Read hook window.__YD. ---- */
+var YD = { fire: null, crops: [] };
+function ydStage(t){ if(!t || !S.home) return null; var m = /^h(\d+)$/.exec(t.key || ''); if(!m) return null; var s = (S.home.ready || {})[m[1] + ',0'] || {}, f = s.food | 0;
+  var row = S.home.builds && S.home.builds[t.id], d = row && row.gives ? (row.gives.food | 0) : 1, cap = Math.max(1, d) * 3; return f <= 0 ? 0 : f >= cap ? 3 : 1 + Math.floor(2 * f / cap); }
+function ydCrops(g, now){ YD.crops = []; var night = hfNight();
+  for(var n in HF.slots){ var t = HF.slots[n]; if(t.done === false || t.kind === 'burned' || (t.id !== 'garden' && t.id !== 'field')) continue; var R = HF.picRect && HF.picRect[n]; if(!R) continue;
+    var st = ydStage(t); if(st == null) continue; YD.crops.push({ n: +n, id: t.id, stage: st });
+    var x0 = R[0] + (R[2] - R[0]) * .18, x1 = R[2] - (R[2] - R[0]) * .18, yB = R[3] - (R[3] - R[1]) * .28, rows = 3, per = 5 + st * 2, hgt = [.8, 1.6, 2.6, 3.6][st];
+    g.save(); for(var r = 0; r < rows; r++){ var y = yB - r * ((R[3] - R[1]) * .14), sk = 1 - r * .12;
+      for(var i = 0; i < per; i++){ var x = x0 + (x1 - x0) * (i + .5) / per + (r % 2 ? .6 : 0), sw = Math.sin(now / 900 + i * 1.7 + r) * .25 * st, h = hgt * sk;
+        g.fillStyle = night ? 'rgba(206,222,196,.85)' : (st >= 3 ? '#7c9a3c' : '#5f8a3a'); g.fillRect(x + sw * .5, y - h, .7, h);
+        if(st >= 2){ g.fillStyle = night ? 'rgba(232,240,222,.9)' : (st >= 3 ? '#c9a43a' : '#86b04e'); g.fillRect(x - .4 + sw, y - h - .5, 1.5, .9); } } }
+    g.restore(); } }
+/* by night his people stand round a fire in a barrel in front of his gate (by day as before: at their work, along the front) */
+(function(){ var hp = homeFeedPeople; homeFeedPeople = function(){ var out = hp.apply(this, arguments); try{ ydEvening(out); }catch(e){} return out; }; })();
+function ydEvening(out){ YD.fire = null; if(!HF.on || !HF.M || !S.home || !S.home.planted || !hfNight()) return; var F = ycFront(); if(F.length < 2) return;
+  var a = F[0].b, b = F[1].b, x = (a[2] + b[0]) / 2, y = Math.max(a[3], b[3]) + 9, h = Math.max(9, (a[2] - a[0]) * .22); YD.fire = { x: x, y: y, h: h };
+  var who = out.filter(function(o){ return o.p && o.p.resident; }).slice(0, 4),   /* by night the work stops: everybody who lives there comes to the fire */ ring = [[-1.05, -.25], [1.05, -.15], [-.55, .55], [.6, .6]];
+  who.forEach(function(o, i){ var r = ring[i]; o.x = x + r[0] * h * .95; o.y = y + r[1] * h * .35; o.face = r[0] < 0 ? (r[1] > 0 ? 'NE' : 'E') : (r[1] > 0 ? 'NW' : 'W'); o.night = true; }); }
+function ydFire(g, now){ var f = YD.fire; if(!f) return; var fl = .75 + .25 * Math.sin(now / 90) * Math.sin(now / 37 + 1.3), w = f.h * .42, hh = f.h * .5;
+  g.save(); var gr = g.createRadialGradient(f.x, f.y - hh, 0, f.x, f.y - hh, f.h * 1.3); gr.addColorStop(0, 'rgba(245,250,236,' + (.28 * fl).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(245,250,236,0)');
+  g.fillStyle = gr; g.fillRect(f.x - f.h * 1.3, f.y - hh - f.h * 1.3, f.h * 2.6, f.h * 2.6);   /* the light falls on them and the ground round the barrel, not on his buildings */
+  g.fillStyle = 'rgba(0,0,0,.5)'; g.beginPath(); g.ellipse(f.x, f.y + .3, w * .8, w * .25, 0, 0, 7); g.fill();
+  g.fillStyle = '#2b302a'; g.fillRect(f.x - w / 2, f.y - hh, w, hh); g.fillStyle = '#4a5246'; g.fillRect(f.x - w / 2, f.y - hh, w, .8); g.fillRect(f.x - w / 2, f.y - hh * .45, w, .5);
+  g.fillStyle = 'rgba(250,252,244,' + (.8 * fl).toFixed(3) + ')'; for(var i = 0; i < 3; i++){ var fx = f.x - w * .3 + i * w * .3, fh = (1.2 + Math.sin(now / 70 + i * 2) * .6) * fl; g.fillRect(fx, f.y - hh - fh, w * .22, fh); }
+  g.restore(); }   /* at the footage's six frames a second: the flicker is the camera's, never a repaint every frame */
+(function(){ var fh = homeFeedHoard; homeFeedHoard = function(g, T, DRAWN){ var r = fh.apply(this, arguments); try{ var now = performance.now(); ydCrops(g, now); ydFire(g, now); DRAWN.crops = YD.crops.slice(); DRAWN.fire = !!YD.fire; }catch(e){} return r; }; })();
+window.__YD_SHOW = function(){ var f = YD.fire; if(!f || !HF.on) return null; ypShow(f.x, f.y - f.h); var r = HF.el.getBoundingClientRect(), V = homeFeedV(), k = V.W / V.w; return { x: r.left + V.X + (f.x - V.x) * k, y: r.top + V.Y + (f.y - V.y) * k }; };   /* for a driver: the fire brought onto the glass */
+window.__YD = function(){ return { crops: YD.crops.slice(), fire: YD.fire ? { x: Math.round(YD.fire.x), y: Math.round(YD.fire.y) } : null, night: hfNight(), around: (HF.ppl || []).filter(function(o){ return o.night; }).map(function(o){ return o.p.name; }) }; };
 /* ==== /__YOUR_PLACE_IS_A_PLACE__ ==== */
 /* ==== /__HIS_CAMERAS_AS_PROMISED__ ==== */
 /* ==== __THE_GRINDER__ (HOME BASE 3, 11/22, VAMILY rule 469(c): selling it is legal nowhere and done everywhere; realism first). Any

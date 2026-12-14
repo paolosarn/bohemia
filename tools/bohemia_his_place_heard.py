@@ -25,6 +25,7 @@ cheap camera mic has), then the footage's tape (rule 354's PS1 tape: its saturat
 
   python3 tools/bohemia_his_place_heard.py            render everything into slices/vote/his_place_heard/, write the manifest
   python3 tools/bohemia_his_place_heard.py --check    re-read the files and check them against the manifest
+  python3 tools/bohemia_his_place_heard.py --only kennel,memorial [--out DIR]   render those things alone and add them to the manifest (YOUR PLACE ONE)
 """
 import json, os, sys, math, hashlib
 import numpy as np
@@ -119,6 +120,11 @@ THINGS = [
        layers=[L('5-207811-A-35', (0.5, 3.4), spd=0.5, lo=80, hi=1800), L('3-164594-A-15', 'auto', spd=1.4, db=-7, at=0.6, lo=400), L('5-252248-A-34', 'auto', spd=0.9, db=-5, at=2.2)]),
   dict(id='coldroom', title='THE COLD ROOM: A COMPRESSOR AND A HEAVY DOOR', what='a real spin cycle slowed far down into a compressor\'s hum, a real wooden door knocked slow into a freezer door\'s heavy seal, and the hum again (THE COLD\'s room, BOSSES FOUR 12/6)',
        layers=[L('5-207811-A-35', (0.5, 3.6), spd=0.35, lo=60, hi=900), L('1-103999-A-30', 'auto', spd=0.6, db=-3, at=1.4, lo=90, hi=2200)]),
+  # YOUR PLACE ONE 12/13 (VAMILY rule 645(f), HIS PLACE HEARD D1: HOME BASE THIRTEEN's kennel and wall of names stood silent): every thing answers
+  dict(id='kennel', title='THE KENNEL: A DOG IN THE RUN', what='a real dog barking twice in the run, and a real drum shell\'s ticks quickened into his chain on the fence',
+       layers=[L('2-117271-A-0', (0.9, 1.6), db=-2), L('1-103995-A-30', 'auto', spd=1.4, db=-12, at=0.5, lo=400), L('2-117271-A-0', (0.9, 1.6), spd=0.96, db=-5, at=1.3)]),
+  dict(id='memorial', title='THE WALL OF NAMES: THE WIND ALONG IT, A BATTERY SET DOWN', what='a real winter wind along the painted wall, and a real can set down small under a name: a dead battery left for one of them',
+       layers=[L('3-117504-A-16', (0.5, 3.4), db=-4, hi=3000), L('5-252248-A-34', 'auto', spd=1.25, db=-6, at=2.2)]),
   dict(id='building', title='A PLOT BEING BUILT: A SAW AND A HAMMER', what='a real saw and real wood knocks: what he paid for going up',
        layers=[L('3-96606-A-49', (0.0, 2.4), db=-5), L('1-103999-A-30', 'auto', at=0.4), L('1-103999-A-30', 'auto', db=-2, at=1.5)]),
 ]
@@ -234,5 +240,27 @@ def check():
     sys.exit(1 if bad else 0)
 
 
+def only(ids, out_dir):
+    """YOUR PLACE ONE 12/13: render the named things alone (the rest of the bank's files stay byte for byte) and write their manifest rows."""
+    man_p = os.path.join(OUT, 'manifest.json'); man = json.load(open(man_p))
+    specs = [s for s in THINGS if s['id'] in ids]
+    stems = sorted({Lr['stem'] for s in specs for Lr in s['layers']}); src = FR.freeze_sources(stems)
+    os.makedirs(out_dir, exist_ok=True)
+    for spec in specs:
+        y, wins = render_thing(spec)
+        e = write(os.path.join(out_dir, spec['id'] + '.mp3'), y)
+        e['file'] = os.path.relpath(os.path.join(OUT, spec['id'] + '.mp3'), ROOT)
+        e.update(title=spec['title'], what=spec['what'], room=spec.get('room'), wet=spec.get('wet', 0.0),
+                 layers=[dict(stem=Lr['stem'], win=list(w), speed=Lr['spd'], db=Lr['db'], at=Lr['at']) for Lr, w in zip(spec['layers'], wins)])
+        man['things'][spec['id']] = e
+        print('  %-10s %5.2f s  rms %6.2f  peak %6.2f  %6d B' % (spec['id'], e['seconds'], e['rms_db'], e['peak_db'], e['bytes']))
+    for s in stems: man['sources'][s] = src[s]
+    json.dump(man, open(os.path.join(out_dir, 'manifest.json'), 'w'), indent=1)
+
+
 if __name__ == '__main__':
-    check() if '--check' in sys.argv else main()
+    if '--only' in sys.argv:
+        o = sys.argv[sys.argv.index('--only') + 1].split(',')
+        only(o, sys.argv[sys.argv.index('--out') + 1] if '--out' in sys.argv else OUT)
+    else:
+        check() if '--check' in sys.argv else main()

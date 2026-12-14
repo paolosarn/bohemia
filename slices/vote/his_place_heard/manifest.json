@@ -856,6 +856,84 @@
      "at": 1.5
     }
    ]
+  },
+  "kennel": {
+   "file": "slices/vote/his_place_heard/kennel.mp3",
+   "bytes": 14490,
+   "md5": "daa03ab5fb9fa18ac99faa484b6ab81f",
+   "peak_db": -10.42,
+   "rms_db": -27.47,
+   "seconds": 2.329,
+   "title": "THE KENNEL: A DOG IN THE RUN",
+   "what": "a real dog barking twice in the run, and a real drum shell's ticks quickened into his chain on the fence",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "2-117271-A-0",
+     "win": [
+      0.9,
+      1.6
+     ],
+     "speed": 1.0,
+     "db": -2,
+     "at": 0.0
+    },
+    {
+     "stem": "1-103995-A-30",
+     "win": [
+      0.0,
+      1.75
+     ],
+     "speed": 1.4,
+     "db": -12,
+     "at": 0.5
+    },
+    {
+     "stem": "2-117271-A-0",
+     "win": [
+      0.9,
+      1.6
+     ],
+     "speed": 0.96,
+     "db": -5,
+     "at": 1.3
+    }
+   ]
+  },
+  "memorial": {
+   "file": "slices/vote/his_place_heard/memorial.mp3",
+   "bytes": 22170,
+   "md5": "679b6e001bf09dec41115a98cb3e2a6a",
+   "peak_db": -14.46,
+   "rms_db": -27.46,
+   "seconds": 3.62,
+   "title": "THE WALL OF NAMES: THE WIND ALONG IT, A BATTERY SET DOWN",
+   "what": "a real winter wind along the painted wall, and a real can set down small under a name: a dead battery left for one of them",
+   "room": null,
+   "wet": 0.0,
+   "layers": [
+    {
+     "stem": "3-117504-A-16",
+     "win": [
+      0.5,
+      3.4
+     ],
+     "speed": 1.0,
+     "db": -4,
+     "at": 0.0
+    },
+    {
+     "stem": "5-252248-A-34",
+     "win": [
+      0.0,
+      1.4
+     ],
+     "speed": 1.25,
+     "db": -6,
+     "at": 2.2
+    }
+   ]
   }
  },
  "far": {

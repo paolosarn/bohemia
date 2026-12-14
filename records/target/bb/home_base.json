@@ -962,6 +962,7 @@
     "_about": "YOUR PLACE ONE 12/13 (VAMILY rule 645(c), 639(b)): what a build makes waits on its shelf (shelf_mornings mornings of it at most), and his own stall sells food and medicine from the day he plants (goods: price in batteries, stock a day; built_more: more a day once the vendor stall stands, until its ranks say). TUNING owns every number. draft:true",
     "draft": true,
     "shelf_mornings": 3,
+    "song": "THE MOTEL SIGN SAYS VACANCY",
     "stall": { "goods": [ { "id": "food", "price": 4, "stock": 4 }, { "id": "meds", "price": 9, "stock": 2 } ], "built_more": 2 }
   }
 }

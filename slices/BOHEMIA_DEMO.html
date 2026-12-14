@@ -515,7 +515,7 @@ button.opt.on{ border-color:var(--acc); color:var(--acc); }
 }
 </script>
 <script id="demo-flag-early">window.__BOHEMIA_DEMO_BUILD = true;</script>
-<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"c332fbfb48d1d233",raw:null,wait:[],at:0,end:function(){}};</script>
+<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"7a2b64c8069a9d03",raw:null,wait:[],at:0,end:function(){}};</script>
 <style id="demo-cut">
 /* THE DEMO HAS NO TAB BAR. #app is a flex column of #tabs then
    #stage{flex:1}, so hiding the bar hands the game the whole screen.
@@ -1624,7 +1624,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/13zf - IT MAKES THINGS AND YOU TAKE THEM</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/13zg - HOME CHANGES WITH THE DAYS</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -24690,6 +24690,30 @@ drawLogoBig();requestAnimationFrame(loop);
 try { if (window.BOH_PART_OF_TOWN && window.SONGFENCE && window.CITYMUS) BOH_PART_OF_TOWN.install(window); } catch (e) { window.__PART_OF_TOWN_ERR = String(e && e.message || e); }
 </script>
 <!-- /__THE_PART_OF_TOWN__ -->
+<!-- __YOUR_PLACE_HAS_ITS_SONG__ (YOUR PLACE ONE 12/13/26, VAMILY rule 645(f): 'calm sound, its own song') -->
+<script>
+/* While he is at his own place the road's shuffle plays ONE song of its own, from the next phrase after he walks in (the 8-bar turn the
+   clock's phase change already uses), and the shuffle is the road's again at the next phrase after he leaves. The song is one of his
+   own, recorded and in the rotation: THE MOTEL SIGN SAYS VACANCY (a sign that never once went off, every room open), named in
+   records/target/bb/home_base.json your_place.song (draft; his to change). Nothing else of the music is touched. Read hook window.__YP_SONG. */
+(function(){
+ 'use strict';
+ if(typeof CITYMUS==='undefined' || typeof MLOOPS==='undefined' || typeof MFACTIONS==='undefined') return;
+ var SONG='THE MOTEL SIGN SAYS VACANCY', was=false;
+ try{ fetch('../records/target/bb/home_base.json').then(function(r){ return r.json(); }).then(function(d){ var s=d && d.your_place && d.your_place.song; if(s) SONG=String(s); }).catch(function(){}); }catch(e){}
+ function home(){ try{ var cf=document.getElementById('cityFrame'), W=cf && cf.contentWindow; if(!W || !W.LOOP || !W.LOOP.open || !W.BohemiaBetween) return false;
+   var fe=W.LOOP.frame; if(!fe || fe.style.display!=='block') return false; var n=function(v){ return String(v||'').toUpperCase().replace(/[\s_]/g,''); };
+   return n(W.LOOP.open.name)===n(W.BohemiaBetween.mine()); }catch(e){ return false; } }
+ function mine(){ for(var mi=0; mi<MLOOPS.length; mi++) if(MLOOPS[mi].n===SONG) return { fi:MFACTIONS.length+mi, slot:1 }; return null; }
+ var c0=CITYMUS.candidates;
+ CITYMUS.candidates=function(){ var out=c0.apply(this, arguments); try{ if(home()){ var m=mine(); if(m) return [m]; } }catch(e){} return out; };
+ setInterval(function(){ var h=home(); if(h===was) return; was=h;
+   try{ if(window.SONGBOOK) SONGBOOK.queued=null; }catch(e){}   /* a song chosen a phrase early for the road is not his place's */
+   try{ if(CITYMUS.on){ CITYMUS.pend=true; CITYMUS.pendAt=null; } }catch(e){}
+   window.__YP_SONG={ home:h, want:SONG, found:!!mine(), at:Date.now() }; }, 1000);
+})();
+</script>
+<!-- /__YOUR_PLACE_HAS_ITS_SONG__ -->
 <!-- __EVERY_SONG_IN_TURN__ (SOUNDS THREE 11/27, rule 488) -->
 <script>
 /* ==== inlined verbatim from engine/bohemia_every_song_in_turn.js (the gate holds it byte for byte) ==== */

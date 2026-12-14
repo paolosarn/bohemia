@@ -137,7 +137,7 @@ async function run(prof, o) { o = o || {}; const TAG = o.tag || TAG0, SHOTS = o.
   const fire = step4.yd && step4.yd.fire ? await pageAt(() => { const f = window.__YD && window.__YD().fire; if (!f) return null; const q = window.__YP_AT ? null : null; return null; }) : null;
   step4.song = await P.evaluate(() => { try { const c = CITYMUS.candidates(); return { home: window.__YP_SONG || null, candidates: c.map(x => (MLOOPS[x.fi - MFACTIONS.length] || {}).n) }; } catch (e) { return { err: String(e).slice(0, 120) }; } }).catch(() => null);
   step4.heard = await fr.evaluate(() => { try { return window.BohemiaHeard && BohemiaHeard.homeIds ? BohemiaHeard.homeIds() : null; } catch (e) { return null; } }).catch(() => null);
-  await shot('the_fire', fr);
+  await close(); await fr.evaluate(() => window.__YD_SHOW ? window.__YD_SHOW() : null).catch(() => null); await P.waitForTimeout(700); await shot('the_fire', fr);
   console.log(prof + ' step4', JSON.stringify(step4).slice(0, 900));
   for (const id of ['garden', 'kennel', 'tank']) { const L = await fr.evaluate((id) => { const S0 = (window.__HOME_FEED || {}).slots || {}; for (const n in S0) if (S0[n].id === id) return +n; return null; }, id);
     if (L && await tapAt(await tapLot(L))) { await shot('built_' + id, fr); await close(); } }
