@@ -99,6 +99,10 @@ const FIGHT_WALK = async (args) => {
   if (args.mutate === 'sword') delete MELEE.meta.two_by_class.sword;
   if (args.mutate === 'small_pistol') { const M = ownGunMeta(); if (M) Object.keys(M.by_row).forEach(r => { if (M.by_row[r] === 'dagger') delete M.by_row[r]; }); }
   S.night = false; UI.anim = [];
+  /* MEMORY ONE 12/14: this walk names a thing by its cell's place on its FILE; the fight now holds the held, melee and idle sheets as their
+     facings' cells at places of their own (__THE_FIGHT_HOLDS_WHAT_IT_DRAWS__, the same pixels: gates/the_fight_holds_what_it_draws_gate.js
+     G3), so the walk draws from the whole sheets, the way it was written to read */
+  window.__SHEETS_HELD_WHOLE = true;
   const ours = S.units.filter(v => v.side === 'you' && FIGHT.onField(v) && !v.beast && !v.machine && !v.ghost);
   let carries = {}; try { carries = R('ours.model_carries').looks || {}; } catch (e) {}
   const men = [], seen = {};

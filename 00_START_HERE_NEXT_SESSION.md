@@ -21,11 +21,12 @@ cell, so no screen moves. Gate EVERY LETTER HAS OUR FACE 35/0 (every character i
 records/BOHEMIA_FONT_ONE_THE_LETTERS_THE_PEOPLE_SPEAK_12_14_26.md. TAB: RUN (the road card's '¡Ayúdame!', DOÑA PILI).
 
 MEMORY ONE (memory-one): session_01GKDyuv6Y1b1y4z3E4UDR6k, 12/14 LATEST -- block handoffs/MEMORY.md. Ask rows 1170 and 1176 (Paolo 12/14:
-'when i use the formation that people like showed up invisible'; on his laptop: 'look at this invisible guy after the formation template').
-BUILD 12/14d - THE MEN FROM CAMP ARE DRAWN, BUILT, SEEN IN PICTURES AT THE THREE SIZES, NOT YET IN HIS HANDS: a fight that opened on a saved line
-loaded only that line's men; EVERYONE or a face from CAMP stood men with no body (11 of 12). Now every man who stands has his sheet asked for.
-Gate THE MEN FROM CAMP ARE DRAWN 6/0, planted red. NEXT: the memory half (240 MB of sheets held for 17 MB drawn). Record
-records/BOHEMIA_MEMORY_ONE_THE_MEN_FROM_CAMP_12_14_26.md. TAB: RUN (a fight).
+'when i use the formation that people like showed up invisible'). BUILD 12/14d - THE MEN FROM CAMP ARE DRAWN (the cause: a fight opened on a
+saved line loaded only that line's men; EVERYONE or a face from CAMP stood men with no body), then BUILD 12/14m - THE FIGHT HOLDS WHAT IT
+DRAWS, SEEN IN PICTURES AT THE THREE SIZES, NOT YET IN HIS HANDS: the held, idle and melee sheets held as only the facings a man is drawn in;
+a full company's road fight holds 166 MB of people's pictures against 333 the old way, the same pixels. Gates THE MEN FROM CAMP ARE DRAWN
+6/0 and THE FIGHT HOLDS WHAT IT DRAWS 6/0, planted red. NEXT: the body sheets by facing. Records
+records/BOHEMIA_MEMORY_ONE_THE_FIGHT_HOLDS_WHAT_IT_DRAWS_12_14_26.md and ..._THE_MEN_FROM_CAMP_12_14_26.md. TAB: RUN (a fight).
 
 SAY LESS ONE (say-less-one): session_01GKDyuveU93wgMH9Hx9vtXg, 12/13 LATEST -- block handoffs/SAY_LESS.md. VAMILY rules 643 and 642, ask row 1160
 (Paolo 12/13: 'so much description for nothing... when in doubt allow me to scroll down'). BUILD 12/13ze - SAY LESS, SEEN IN PICTURES AT THE

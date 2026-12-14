@@ -113,7 +113,8 @@ const brief = s => s ? JSON.stringify({ over: s.over, result: s.result, rounds: 
       const d = await pa.open({ file: 'BOHEMIA_FIGHT.html', bare: true, profile: 'phone_portrait', arm: 'window.FIGHT_OPTS=' + JSON.stringify({ seed: 7, kind: 'suburb', night: true, deploy: false, formation: null, auto: true, company, cap: 6, band, party: { band, count: 4, rolled: true } }) });
       try {
         await d.page.waitForFunction(() => typeof FIGHT_UI !== 'undefined' && FIGHT_UI.board && FIGHT.S.round, null, { timeout: 120000 });
-        await d.page.waitForFunction(() => Object.keys(HOLD.ims).some(k => /^rig_hold\//.test(k) && !/_guns/.test(k) && HOLD.ims[k].b), null, { timeout: 30000 }).catch(() => {});
+        /* MEMORY ONE 12/14: a held sheet is held as its facings' cells (__THE_FIGHT_HOLDS_WHAT_IT_DRAWS__, window.__CELLS) where the fight holds them so */
+        await d.page.waitForFunction(() => Object.keys(HOLD.ims).some(k => /^rig_hold\//.test(k) && !/_guns/.test(k) && HOLD.ims[k].b) || Object.keys((window.__CELLS || { by: {} }).by).some(k => /^rig_hold\//.test(k) && !/_guns/.test(k) && window.__CELLS.by[k].P), null, { timeout: 30000 }).catch(() => {});
         r = await d.page.evaluate(() => {
           const out = [], lifts = [MAN_MOON, MOON_SHADE, MAN_MOONLIT, MAN_MOONLIT2];
           const cmp = (img, rects) => lifts.forEach(lift => rects.forEach(q => {
@@ -125,6 +126,9 @@ const brief = s => s ? JSON.stringify({ over: s.over, result: s.result, rounds: 
           cmp(body, [[0, 0, L.w, L.h], [3 * L.w, 2 * L.h, L.w, L.h], [7 * L.w, 5 * L.h, L.w, L.h]]);
           const hk = Object.keys(HOLD.ims).find(k => /^rig_hold\//.test(k) && HOLD.ims[k].b && !/_guns/.test(k)); let held = 0;
           if (hk) { const look = hk.split('/')[1].replace('.webp', ''), dd = HOLD.looks[look] && HOLD.looks[look].d; if (dd) { cmp(HOLD.ims[hk].b, [dd.sheet.cells[0], dd.sheet.cells[40], dd.sheet.cells[200]].map(c => c.slice(0, 4))); held = 1; } }
+          else if (window.__CELLS) {   /* the held sheet as its facings' cells: three of the cells it holds, at their places on it */
+            const ck = Object.keys(window.__CELLS.by).find(k => /^rig_hold\//.test(k) && !/_guns/.test(k) && window.__CELLS.by[k].P), E = ck && window.__CELLS.by[ck];
+            if (E) { const ix = []; for (let i = 0; i < E.n && ix.length < 3; i++) if (E.held[i]) ix.push(i); if (ix.length) { cmp(E.P, ix.map(i => cellsV(E, i).slice(0, 4))); held = 1; } } }
           const lum = lifts.map(l => { nightWhole(body, l); return UI.darkOf.get(body)['lum' + l] === nightLum(body, l); });
           return { cells: out.length, worst: Math.max(...out.map(o => o.max)), figure: out.every(o => o.fig > 200), held, lum: lum.every(Boolean) };
         });

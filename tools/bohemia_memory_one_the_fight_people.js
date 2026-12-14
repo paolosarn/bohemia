@@ -23,7 +23,7 @@ const { ARM } = require(path.join(__dirname, 'bohemia_run_the_crash_hunt.js'));
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i > 0 ? process.argv[i + 1] : d; };
 const PROFILE = arg('profile', 'phone_portrait'), BAND = +arg('band', 0), MEN = +arg('men', 12), AUTO_S = +arg('auto', 15);
 const OUT = arg('out', path.join(ROOT, 'records/target/memory_one/fight_people_' + PROFILE + '.json'));
-const EXTRA = arg('arm', '');   /* a line of page code armed before the game (a gate's plant) */
+const EXTRA = arg('arm', '') + (process.argv.indexOf('--whole') > 0 ? '\nwindow.__SHEETS_HELD_WHOLE = true;' : '');   /* a line of page code armed before the game (a gate's plant); --whole: the sheets held whole, the old way */
 const HIRES = [['THE ROAD KNIGHT','hedge_knight',9],['THE BLADE','swordmaster',8],['THE GUN FOR HIRE','sellsword',9],['OLD SARGE','retired_soldier',8],['WILD ONE','wildman',8],['THE PIT','gladiator',8],['THE HUNTER','hunter',8],['THE BUTCHER','butcher',7],['THE MASON','mason',7],['THE BRAWLER','brawler',7],['THE MILLER','miller',6]];
 
 function procTree(rootPid) {
@@ -141,6 +141,20 @@ const CANVAS_READ = () => {
     R.fightAfterGc = { rss: rss(), held: await ff.evaluate(FIGHT_HELD), frames: await snapFrames() };
     /* a few rounds on AUTO: the aim, the swing, the hit and the fall decode (a night copy, a man struck) */
     await ff.evaluate(USE_ARM).catch(() => {});
+    /* the held cells' misses: when, and how long a facing waited from its first miss to its first draw */
+    await ff.evaluate(() => { if (typeof cellGet !== 'function' || window.__MEM1_MISS) return; const M = window.__MEM1_MISS = { t0: performance.now(), bySec: {}, open: {}, waits: [] }; const cg = cellGet;
+      cellGet = function (url, cells, i) { const r = cg.apply(this, arguments); const D = window.__CELLS.dirs[url], k = url + ':' + (D && D[i] >= 0 ? D[i] : 'c' + i), now = performance.now();
+        if (!r) { const s_ = Math.floor((now - M.t0) / 1000); M.bySec[s_] = (M.bySec[s_] || 0) + 1; if (M.open[k] === undefined) M.open[k] = now; }
+        else if (M.open[k] !== undefined) { M.waits.push(Math.round(now - M.open[k])); delete M.open[k]; }
+        return r; };
+      M.fell = M.fell || {}; M.held = M.held || {};
+      if (window.__SHEETS_HELD_WHOLE) {   /* the old way's own falls: a held or melee sheet not in, an idle's sheet not in */
+        const hi = holdImg; holdImg = function (file, dir) { const o = hi.apply(this, arguments); if (!o && (!dir || dir === 'rig_hold/' || dir === 'rig_melee/')) { const s_ = Math.floor((performance.now() - M.t0) / 1000); M.fell[s_] = (M.fell[s_] || 0) + 1; } return o; };
+        const B = window.BohemiaIdles; if (B) { ['frame', 'gun'].forEach((n) => { const f0 = B[n]; B[n] = function (look) { const o = f0.apply(this, arguments); if (!o && B.has(look)) { const s_ = Math.floor((performance.now() - M.t0) / 1000); M.fell[s_] = (M.fell[s_] || 0) + 1; } return o; }; }); } }
+      if (typeof cellsMan === 'function' && !window.__SHEETS_HELD_WHOLE) { const cm = cellsMan;
+        cellsMan = function (url, r) { const o = cm.apply(this, arguments), s_ = Math.floor((performance.now() - M.t0) / 1000);
+          if (!r && !o) { M.fell[s_] = (M.fell[s_] || 0) + 1; if (s_ >= 6) { const v = UI.manNow, k = String(url).split('/')[0] + ':' + (v ? (v._cm === 'hit' ? 'after-a-new-layer' : 'no-last') : 'no-man'); M.why = M.why || {}; M.why[k] = (M.why[k] || 0) + 1; } }
+          else if (!r && o) M.held[s_] = (M.held[s_] || 0) + 1; return o; }; } }).catch(() => {});
     R.autoOn = await ff.evaluate(() => { let w = ''; try { if (FIGHT.S.deploy && FIGHT.startFight) { FIGHT.startFight(); w += 'start '; } } catch (_e) {} try { UI.auto = true; w += 'auto'; } catch (_e) {} return w; }).catch((e) => String(e));
     R.peak = { total: 0, at: 0 }; R.curve = [];
     for (let t = 0; t < AUTO_S; t += 3) { await page.waitForTimeout(3000);
@@ -149,6 +163,10 @@ const CANVAS_READ = () => {
       const all = h.total + (c ? c.canvas.MB + c.bitmaps.MB * 0 : 0);
       R.curve.push({ s: t + 3, held: h.total, by: h.by, canvasMB: c && c.canvas.MB, bitmapsMB: c && c.bitmaps.MB, alive: await ff.evaluate(() => FIGHT.S.units.filter((v) => !v.dead).length).catch(() => -1) });
       if (c && c.bitmaps.MB + c.canvas.MB > R.peak.total) R.peak = { total: +(c.bitmaps.MB + c.canvas.MB).toFixed(1), bitmaps: c.bitmaps.MB, canvas: c.canvas.MB, at: t + 3 }; }
+    R.cells = await ff.evaluate(() => { const C = window.__CELLS; if (!C) return null; let n = 0, mb = 0; Object.keys(C.by).forEach((u) => { const E = C.by[u]; if (E.P && E.P.atlas && E.P.atlas.width) { n++; mb += E.P.atlas.width * E.P.atlas.height * 4 / 1048576; } });
+      return { sheets: n, heldMB: +mb.toFixed(1), heldBack: C.heldBack, built: C.built, hit: C.hit, missed: C.missed, failed: C.failed, swept: C.swept, missRate: +(C.missed / Math.max(1, C.hit + C.missed)).toFixed(4) }; }).catch(() => null);
+    R.misses = await ff.evaluate(() => { const M = window.__MEM1_MISS; if (!M) return null; const w = M.waits.slice().sort((a, b) => a - b), q = (p) => w.length ? w[Math.min(w.length - 1, Math.floor(p * w.length))] : 0;
+      return { why: M.why, fell: M.fell, held: M.held, bySec: M.bySec, waits: w.length, p50: q(.5), p90: q(.9), max: w.length ? w[w.length - 1] : 0, stillOpen: Object.keys(M.open).length }; }).catch(() => null);
     R.use = await ff.evaluate(USE_READ).catch(() => null);
     R.canvases = await ff.evaluate(CANVAS_READ).catch(() => null);
     await gc();
@@ -161,6 +179,8 @@ const CANVAS_READ = () => {
   console.log('map before:', JSON.stringify(R.mapBefore && R.mapBefore.rss));
   if (s.held) console.log('fight holds', s.held.total, 'MB in', s.held.n, 'pictures', JSON.stringify(s.held.by), 'men', JSON.stringify(s.held.men), 'packed', JSON.stringify(s.held.packed));
   if (s.rss) console.log('rss standing', JSON.stringify(s.rss));
+  console.log('peak', JSON.stringify(R.peak), 'cells', JSON.stringify(R.cells));
+  console.log('misses', JSON.stringify(R.misses));
   console.log('wrote', OUT, R.err || '');
   await d.close();
 })();

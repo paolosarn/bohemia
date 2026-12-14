@@ -1,0 +1,455 @@
+{
+ "when": "2026-12-14T18:26:38.762Z",
+ "held": {
+  "curve": [
+   {
+    "mb": 108.9,
+    "n": 35,
+    "by": {
+     "fight_rig": 108.8
+    }
+   },
+   {
+    "mb": 102.7,
+    "n": 35,
+    "by": {
+     "fight_rig": 102.6
+    }
+   },
+   {
+    "mb": 119.1,
+    "n": 67,
+    "by": {
+     "fight_rig": 99.8,
+     "rig_hold cells": 11.3,
+     "rig_idles cells": 7.7
+    }
+   },
+   {
+    "mb": 130.7,
+    "n": 83,
+    "by": {
+     "fight_rig": 99.2,
+     "rig_hold cells": 13.7,
+     "rig_idles cells": 10,
+     "rig_melee cells": 7.2
+    }
+   },
+   {
+    "mb": 148.9,
+    "n": 97,
+    "by": {
+     "fight_rig": 98.4,
+     "rig_hold cells": 29.4,
+     "rig_idles cells": 13,
+     "rig_melee cells": 7.5
+    }
+   },
+   {
+    "mb": 155.8,
+    "n": 97,
+    "by": {
+     "fight_rig": 97.5,
+     "rig_hold cells": 34.5,
+     "rig_idles cells": 15.7,
+     "rig_melee cells": 7.5
+    }
+   },
+   {
+    "mb": 161.2,
+    "n": 97,
+    "by": {
+     "fight_rig": 97.5,
+     "rig_hold cells": 38.3,
+     "rig_idles cells": 16.5,
+     "rig_melee cells": 8.2
+    }
+   },
+   {
+    "mb": 164.1,
+    "n": 98,
+    "by": {
+     "fight_rig": 97.7,
+     "rig_hold cells": 39.8,
+     "rig_idles cells": 17.4,
+     "rig_melee cells": 8.6
+    }
+   },
+   {
+    "mb": 166.7,
+    "n": 96,
+    "by": {
+     "fight_rig": 97.7,
+     "rig_hold cells": 42.4,
+     "rig_idles cells": 17.5,
+     "rig_melee cells": 8.6
+    }
+   },
+   {
+    "mb": 162.1,
+    "n": 91,
+    "by": {
+     "fight_rig": 97.7,
+     "rig_hold cells": 38.3,
+     "rig_idles cells": 17.1,
+     "rig_melee cells": 8.6
+    }
+   },
+   {
+    "mb": 162.9,
+    "n": 91,
+    "by": {
+     "fight_rig": 97.7,
+     "rig_idles cells": 17.5,
+     "rig_melee cells": 10.8,
+     "rig_hold cells": 36.4
+    }
+   },
+   {
+    "mb": 164.2,
+    "n": 89,
+    "by": {
+     "fight_rig": 97.7,
+     "rig_idles cells": 17.6,
+     "rig_melee cells": 11.4,
+     "rig_hold cells": 37
+    }
+   },
+   {
+    "mb": 170.2,
+    "n": 91,
+    "by": {
+     "fight_rig": 97.7,
+     "rig_idles cells": 17.6,
+     "rig_melee cells": 14.9,
+     "rig_hold cells": 39.6
+    }
+   },
+   {
+    "mb": 178.6,
+    "n": 93,
+    "by": {
+     "fight_rig": 97.7,
+     "rig_idles cells": 18.1,
+     "rig_hold cells": 44.6,
+     "rig_melee cells": 17.9
+    }
+   },
+   {
+    "mb": 174.7,
+    "n": 92,
+    "by": {
+     "fight_rig": 97.7,
+     "rig_idles cells": 16.5,
+     "rig_hold cells": 42.3,
+     "rig_melee cells": 17.9
+    }
+   },
+   {
+    "mb": 170.2,
+    "n": 90,
+    "by": {
+     "fight_rig": 93.8,
+     "rig_hold cells": 43,
+     "rig_idles cells": 15.2,
+     "rig_melee cells": 17.9
+    }
+   },
+   {
+    "mb": 166.2,
+    "n": 90,
+    "by": {
+     "fight_rig": 90,
+     "rig_hold cells": 44.1,
+     "rig_idles cells": 14,
+     "rig_melee cells": 17.9
+    }
+   },
+   {
+    "mb": 161.9,
+    "n": 87,
+    "by": {
+     "fight_rig": 90,
+     "rig_hold cells": 41.5,
+     "rig_idles cells": 12.3,
+     "rig_melee cells": 17.9
+    }
+   },
+   {
+    "mb": 156.2,
+    "n": 84,
+    "by": {
+     "fight_rig": 86,
+     "rig_hold cells": 40.1,
+     "rig_idles cells": 12.1,
+     "rig_melee cells": 17.8
+    }
+   },
+   {
+    "mb": 149.8,
+    "n": 83,
+    "by": {
+     "fight_rig": 82.1,
+     "rig_hold cells": 37.5,
+     "rig_idles cells": 12.1,
+     "rig_melee cells": 17.8
+    }
+   }
+  ],
+  "men": 23,
+  "nothing": 0,
+  "peak": {
+   "mb": 178.6,
+   "n": 93,
+   "by": {
+    "fight_rig": 97.7,
+    "rig_idles cells": 18.1,
+    "rig_hold cells": 44.6,
+    "rig_melee cells": 17.9
+   }
+  },
+  "fell": {
+   "after": 74,
+   "secs": 33,
+   "held": 167
+  },
+  "cells": {
+   "built": 283,
+   "failed": 0,
+   "copyMs": 631,
+   "copyMaxMs": 28.7,
+   "heldBack": 224
+  },
+  "same": {
+   "ours": true,
+   "px": 2962440,
+   "noise": 5375,
+   "diff": 0,
+   "frac": 0
+  },
+  "errs": []
+ },
+ "whole": {
+  "curve": [
+   {
+    "mb": 108.9,
+    "n": 35,
+    "by": {
+     "fight_rig": 108.8
+    }
+   },
+   {
+    "mb": 102.7,
+    "n": 35,
+    "by": {
+     "fight_rig": 102.6
+    }
+   },
+   {
+    "mb": 255.8,
+    "n": 76,
+    "by": {
+     "fight_rig": 99.8,
+     "rig_idles": 74.4,
+     "rig_hold": 58.5,
+     "rig_melee": 22.7
+    }
+   },
+   {
+    "mb": 264,
+    "n": 78,
+    "by": {
+     "fight_rig": 99.2,
+     "rig_idles": 77,
+     "rig_hold": 64.8,
+     "rig_melee": 22.7
+    }
+   },
+   {
+    "mb": 272.9,
+    "n": 81,
+    "by": {
+     "fight_rig": 98.4,
+     "rig_idles": 79.6,
+     "rig_hold": 71.1,
+     "rig_melee": 23.6
+    }
+   },
+   {
+    "mb": 272.1,
+    "n": 81,
+    "by": {
+     "fight_rig": 97.5,
+     "rig_idles": 79.6,
+     "rig_hold": 71.1,
+     "rig_melee": 23.6
+    }
+   },
+   {
+    "mb": 281.8,
+    "n": 84,
+    "by": {
+     "fight_rig": 97.5,
+     "rig_idles": 82.2,
+     "rig_hold": 78.2,
+     "rig_melee": 23.6
+    }
+   },
+   {
+    "mb": 285.1,
+    "n": 86,
+    "by": {
+     "fight_rig": 97.5,
+     "rig_idles": 84.8,
+     "rig_hold": 78.9,
+     "rig_melee": 23.6
+    }
+   },
+   {
+    "mb": 291.6,
+    "n": 88,
+    "by": {
+     "fight_rig": 97.7,
+     "rig_idles": 84.8,
+     "rig_hold": 85.3,
+     "rig_melee": 23.6
+    }
+   },
+   {
+    "mb": 292.9,
+    "n": 89,
+    "by": {
+     "fight_rig": 97.7,
+     "rig_idles": 84.8,
+     "rig_hold": 85.3,
+     "rig_melee": 24.9
+    }
+   },
+   {
+    "mb": 308.2,
+    "n": 92,
+    "by": {
+     "fight_rig": 97.7,
+     "rig_idles": 87.4,
+     "rig_hold": 97.9,
+     "rig_melee": 24.9
+    }
+   },
+   {
+    "mb": 326.9,
+    "n": 97,
+    "by": {
+     "fight_rig": 97.7,
+     "rig_idles": 92.6,
+     "rig_hold": 110.6,
+     "rig_melee": 25.8
+    }
+   },
+   {
+    "mb": 323.1,
+    "n": 97,
+    "by": {
+     "fight_rig": 97.7,
+     "rig_idles": 95.2,
+     "rig_hold": 104.2,
+     "rig_melee": 25.8
+    }
+   },
+   {
+    "mb": 323.1,
+    "n": 97,
+    "by": {
+     "fight_rig": 97.7,
+     "rig_idles": 95.2,
+     "rig_hold": 104.2,
+     "rig_melee": 25.8
+    }
+   },
+   {
+    "mb": 323.1,
+    "n": 97,
+    "by": {
+     "fight_rig": 97.7,
+     "rig_idles": 95.2,
+     "rig_hold": 104.2,
+     "rig_melee": 25.8
+    }
+   },
+   {
+    "mb": 319,
+    "n": 97,
+    "by": {
+     "fight_rig": 93.7,
+     "rig_idles": 95.2,
+     "rig_hold": 104.2,
+     "rig_melee": 25.8
+    }
+   },
+   {
+    "mb": 319,
+    "n": 97,
+    "by": {
+     "fight_rig": 93.7,
+     "rig_idles": 95.2,
+     "rig_hold": 104.2,
+     "rig_melee": 25.8
+    }
+   },
+   {
+    "mb": 315.3,
+    "n": 97,
+    "by": {
+     "fight_rig": 89.9,
+     "rig_idles": 95.2,
+     "rig_hold": 104.2,
+     "rig_melee": 25.8
+    }
+   },
+   {
+    "mb": 315.3,
+    "n": 97,
+    "by": {
+     "fight_rig": 89.9,
+     "rig_idles": 95.2,
+     "rig_hold": 104.2,
+     "rig_melee": 25.8
+    }
+   },
+   {
+    "mb": 308.8,
+    "n": 96,
+    "by": {
+     "fight_rig": 89.9,
+     "rig_idles": 95.2,
+     "rig_hold": 97.7,
+     "rig_melee": 25.8
+    }
+   }
+  ],
+  "men": 23,
+  "nothing": 0,
+  "peak": {
+   "mb": 326.9,
+   "n": 97,
+   "by": {
+    "fight_rig": 97.7,
+    "rig_idles": 92.6,
+    "rig_hold": 110.6,
+    "rig_melee": 25.8
+   }
+  },
+  "fell": {
+   "after": 94,
+   "secs": 18,
+   "held": 0
+  },
+  "cells": {
+   "built": 0,
+   "failed": 0,
+   "copyMs": 0,
+   "copyMaxMs": 0,
+   "heldBack": 0
+  },
+  "errs": []
+ }
+}

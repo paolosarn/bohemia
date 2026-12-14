@@ -8835,6 +8835,7 @@ function sheetsHeldSweep(now, resting) {
 function sheetsRest(now) {
   if (window.__SHEETS_WHOLE) return;
   if (!UI.restLetGo) { UI.restLetGo = true; try { poseSweep(now, 0); } catch (_e) {} }
+  try { cellsSweep(now, true); } catch (_e) {}   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__: a facing that was on its way when the end screen came up goes as it lands */
   sheetsHeldSweep(now, true);
 }
 /* ==== /__THE_SHEETS_ARE_PACKED__ ==== */
@@ -9617,8 +9618,9 @@ window.FIGHT_PICS = function () {
   let body = 0, ground = 0, pose = 0, whole = 0, wholeN = 0;
   Object.keys(UI.imgs || {}).forEach(function (k) { if (/^fight_rig\//.test(k)) body += px(UI.imgs[k]); else ground += px(UI.imgs[k]); });
   Object.keys(HOLD.ims).forEach(function (k) { pose += px(HOLD.ims[k].b); });
+  let cells = 0; Object.keys(CELLS.by).forEach(function (k) { const E = CELLS.by[k]; if (E.P) { pose += px(E.P); cells++; } });   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__: the held sheets as their facings' cells */
   if (UI.darkOf) UI.darkOf.forEach(function (m) { Object.keys(m).forEach(function (k) { if (!/^lum/.test(k)) { whole += px(m[k]); wholeN++; } }); });
-  const out = { body: mb(body), pose: mb(pose), poseSheets: Object.keys(HOLD.ims).length, poseLetGo: UI.poseLetGo || 0, night: +(NIGHT.bytes / 1048576).toFixed(1), nightCells: NIGHT.cells.size,
+  const out = { body: mb(body), pose: mb(pose), poseSheets: Object.keys(HOLD.ims).length + cells, cellSheets: cells, poseLetGo: UI.poseLetGo || 0, night: +(NIGHT.bytes / 1048576).toFixed(1), nightCells: NIGHT.cells.size,
     hurt: +(HURT.bytes / 1048576).toFixed(1), hurtCells: HURT.cells.size,
     nightWhole: mb(whole), nightWholeN: wholeN, ground: mb(ground), faces: UI.facePool ? UI.facePool.size : 0, cuts: UI.sheetCuts | 0, back: UI.sheetsBack | 0 };
   out.held = +(out.body + out.pose + out.night + out.nightWhole + out.hurt).toFixed(1);   /* the decoded bitmaps a phone cannot purge */
@@ -13392,7 +13394,7 @@ function holdLook(L) {
   if (L._key === undefined) L._key = Object.keys(DB.rig.looks).filter(function (k) { return DB.rig.looks[k] === L; })[0] || null;
   const e = L._key && M.looks[L._key]; if (!e) return null;
   let d = HOLD.looks[L._key];
-  if (!d) { d = HOLD.looks[L._key] = { d: null }; fetch('rig_hold/' + e.json, FRESH).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { d.d = j; }, function () {}); }
+  if (!d) { d = HOLD.looks[L._key] = { d: null }; fetch('rig_hold/' + e.json, FRESH).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { cellsFacingsHold(j); d.d = j; }, function () {}); }   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__: its cells' facings read once */
   return d.d;
 }
 /* a sheet, decoded once and held as an ImageBitmap (as the rig sheets are) */
@@ -13416,6 +13418,178 @@ function holdImg(file, dir) {
   e.at = performance.now();   /* __AUTO_AT_4X_NEVER_CRASHES__: drawn now (the clock, never the frame's: a draw outside the frames counts) */
   return e.b;
 }
+/* ==== __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__ (MEMORY ONE 12/14/26, ask row 1170; Paolo 12/14: 'when i use the formation that people like
+   showed up invisible'; the coordinator's brief: 'only the moves a man uses in a fight... never decode what is not on the glass').
+   MEASURED (tools/bohemia_memory_one_the_fight_people.js, his late save, twelve of his against the road's band, 23 men, 60 s on AUTO,
+   every draw of a sheet read through sheetDraw; records/BOHEMIA_MEMORY_ONE_THE_MEN_FROM_CAMP_12_14_26.md s4): the fight's frame held
+   406 MB of pictures at its peak; the held, idle and melee sheets were 210 MB of it and the men drew from 12 MB of their cells. Each of
+   those sheets is EIGHT FACINGS of every move a look has; a man in a fight faces two or three ways. NOW those sheets are held as packed
+   sheets of only the FACINGS a man of that look has been drawn in (every move in a facing, so a new move in a facing he holds is
+   there): a sheet's file is decoded off the glass, the cells of its wanted facings copied into a small atlas, the file's picture let
+   go. Each cell keeps one place on the sheet for the fight (its own slot of a grid), so every reader that knows a packed sheet (the
+   night, the hurt, his armour's line, the finish, the red flash) reads it the same as the main sheets. A cell of a facing not held yet
+   is not drawn from it: the caller draws him AS BEFORE (his still, his carry, the fight sheet's own clip), the way every man was drawn
+   until these sheets were first in, and the facing is added off the glass (six decodes at a time). A facing not drawn for
+   CELLS_KEEP_MS goes at its sheet's next decode; a sheet not drawn for CELLS_SHEET_MS goes whole (poseSweep). The sheets are the same pixels: nothing is
+   resized. window.__SHEETS_HELD_WHOLE: the old way (whole sheets, a gate's plant). ==== */
+const CELLS = { by: {}, dirs: {}, q: [], qa: [], ms: 0, msMax: 0, busy: 0, built: 0, failed: 0, hit: 0, missed: 0, swept: 0, heldBack: 0 };
+window.__CELLS = CELLS;
+const CELLS_COLS = 32, CELLS_AT_ONCE = 6, CELLS_KEEP_MS = 10000, CELLS_SHEET_MS = 12000;   /* a facing not drawn in CELLS_KEEP_MS goes at its sheet's next decode; a sheet not drawn in CELLS_SHEET_MS goes */
+/* which facing each cell of a sheet is drawn in: read off the look's own tables (any list of eight cell numbers is one per facing) */
+function cellsWalk8(x, cb) {
+  if (!x || typeof x !== 'object') return;
+  if (Array.isArray(x) && x.length === 8 && x.every(function (n) { return n === null || typeof n === 'number'; })) { cb(x); return; }
+  if (Array.isArray(x)) { x.forEach(function (y) { cellsWalk8(y, cb); }); return; }
+  Object.keys(x).forEach(function (k) { cellsWalk8(x[k], cb); });
+}
+function cellsFacings(url, n, tables) {
+  let D = CELLS.dirs[url];
+  if (!D) { D = CELLS.dirs[url] = new Int8Array(n); D.fill(-1); }
+  tables.forEach(function (t) { cellsWalk8(t, function (a) { for (let f = 0; f < 8; f++) { const i = a[f]; if (typeof i === 'number' && i >= 0 && i < D.length && D[i] < 0) D[i] = f; } }); });
+  return D;
+}
+/* a held look's tables (slices/rig_hold/<look>.json), a melee look's (slices/rig_melee/<look>.json) */
+function cellsFacingsHold(j) {
+  try { if (j && j.sheet && j.sheet.cells) cellsFacings('rig_hold/' + j.sheet.file, j.sheet.cells.length, [j.clips]);
+    if (j && j.guns && j.guns.cells) cellsFacings('rig_hold/' + j.guns.file, j.guns.cells.length, [j.guns.clips]); } catch (_e) {}
+}
+function cellsFacingsMelee(j) {
+  try {
+    if (!j) return;
+    Object.keys(j.clips || {}).forEach(function (n) { const c = j.clips[n], sh = c && j.sheets && j.sheets[c.g]; if (sh && sh.cells) cellsFacings('rig_melee/' + sh.file, sh.cells.length, [c.k]); });
+    const P = j.props; if (!P || !P.by) return;
+    Object.keys(P.by).forEach(function (q) { Object.keys(P.by[q]).forEach(function (clip) { const pk = P.by[q][clip], ps = pk && P.sheets && P.sheets[pk.l];
+      if (ps && ps.cells) cellsFacings('rig_melee/' + ps.file, ps.cells.length, [pk.k]); }); });
+  } catch (_e) {}
+}
+/* cell i of a sheet at its own place for the fight: its slot of the grid, its offsets as the file's */
+function cellsGrid(cells) {
+  let cw = 1, ch = 1; cells.forEach(function (c) { if (c) { cw = Math.max(cw, c[2] | 0); ch = Math.max(ch, c[3] | 0); } });
+  return { cw: cw, ch: ch, cols: CELLS_COLS, rows: Math.max(1, Math.ceil(cells.length / CELLS_COLS)) };
+}
+function cellsV(E, i) { const c = E.cells[i], G = E.grid; return [(i % G.cols) * G.cw, Math.floor(i / G.cols) * G.ch, c[2], c[3]].concat(c.slice(4)); }
+/* the picture and the cell to draw it by, or null: not held yet (the caller draws him as before; the facing comes off the glass) */
+function cellsEntry(url, cells) {
+  let E = CELLS.by[url];
+  if (E && E.cells !== cells && E.cells.length !== cells.length) { if (E.P) sheetGo(E.P); E = null; }   /* another table for the same file: anew */
+  if (!E) E = CELLS.by[url] = { url: url, cells: cells, n: cells.length, grid: cellsGrid(cells), P: null, held: null, heldF: null,
+    want: new Set(), wantI: new Set(), at: new Float64Array(9), busy: false, blob: null, v: [] };
+  return E;
+}
+function cellGet(url, cells, i) {
+  if (!cells || !cells[i]) return null;
+  const E = cellsEntry(url, cells), now = performance.now(), D = CELLS.dirs[url], f = D && D[i] >= 0 ? D[i] : 8;
+  E.seen = now; E.at[f] = now;
+  if (E.P && E.held[i]) { CELLS.hit++; return { img: E.P, c: E.v[i] || (E.v[i] = cellsV(E, i)), i: i }; }
+  CELLS.missed++;
+  if (f < 8) E.want.add(f); else E.wantI.add(i);   /* a cell no facing names: itself */
+  cellsAsk(E);
+  return null;
+}
+/* HIS LAST CELL FOR A MOMENT: a man whose new facing is not held yet is drawn in the cell he was drawn in a moment ago (his last
+   key, his last facing) for up to CELLS_HOLD_MS, never his plain still in between: he turns a few frames late, never pops. One
+   answer for the whole man in a frame (v._cm): his body held back holds his gun and his things back with it; his body drawn new and
+   a thing of his not in yet draws him as before (the caller's null). UI.manNow is the man being drawn (blitManNow). */
+const CELLS_HOLD_MS = 400;
+function cellsLast(v, url) {
+  const L = v && v._cl && v._cl[url], E = L && CELLS.by[url]; if (!E || !E.P || !E.held[L[0]] || performance.now() - L[1] > CELLS_HOLD_MS) return null;
+  return { img: E.P, c: E.v[L[0]] || (E.v[L[0]] = cellsV(E, L[0])) };
+}
+function cellsMan(url, r) {
+  const v = UI.manNow; if (!v) return r;
+  if (v._cm === 'held') { const L = cellsLast(v, url); CELLS.heldBack++; return L; }   /* the man is held back this frame: every layer of him */
+  if (r) {
+    if (v._cm == null) {   /* his first layer this frame: a new facing is his only once every sheet he was drawn from a moment ago has it too */
+      const D = CELLS.dirs[url], f = D && D[r.i] >= 0 ? D[r.i] : -1, now = performance.now();
+      let ready = true;
+      if (f >= 0 && v._cl) for (const u in v._cl) { if (u === url || now - v._cl[u][1] > CELLS_HOLD_MS) continue; const E = CELLS.by[u]; if (E && !(E.heldF && E.heldF.has(f))) { ready = false; if (E.heldF) { E.want.add(f); cellsAsk(E); } break; } }
+      if (!ready) { const L = cellsLast(v, url); if (L) { v._cm = 'held'; CELLS.heldBack++; return L; } }
+      v._cm = 'hit';
+    }
+    const cl = v._cl || (v._cl = {}), was = cl[url]; if (was) { was[0] = r.i; was[1] = performance.now(); } else { cl[url] = [r.i, performance.now()]; v._clN = (v._clN | 0) + 1; } return r;
+  }
+  if (v._cm == null) { const L = cellsLast(v, url); if (L) { v._cm = 'held'; CELLS.heldBack++; return L; } v._cm = 'miss'; }
+  return null;
+}
+/* [picture, cell] for a held, melee or idle sheet's cell i (the old way: the whole sheet and the file's cell) */
+function cellPair(file, dir, cells, i) {
+  if (i === null || i === undefined || !cells || !cells[i]) return [null, null];
+  if (window.__SHEETS_HELD_WHOLE || typeof createImageBitmap !== 'function' || typeof fetch !== 'function') return [holdImg(file, dir), cells[i]];
+  const r = cellsMan(dir + file, cellGet(dir + file, cells, i)); return r ? [r.img, r.c] : [null, null];
+}
+/* he turns (or first stands): his facing asked, together, on every sheet he has been drawn from and on his held sheet and its
+   guns (the pistol up, the knee in cover: the sheet a man of his most often goes to next), so they are in before he needs them */
+function cellsTurn(v) {
+  if (window.__SHEETS_HELD_WHOLE || v.machine || v.ghost) return;
+  const f = v._face || 0, now = performance.now();
+  if (v._ce) for (let i = 0; i < v._ce.length; i++) if (CELLS.by[v._ce[i].url] === v._ce[i]) v._ce[i].at[f] = now;   /* the facing he stands in stays held on his sheets while he faces it */
+  const L = lookOf(v), d = L && L.kind !== 'beast' && !v.beast ? holdLook(L) : null, gun = !!(v.weapon && FIGHT.isGun(v.weapon)), k = f + (d ? 'h' : '') + (gun ? 'g' : '') + (v._clN | 0);
+  if (v._cf === k) return; v._cf = k; v._ce = [];
+  const ask = function (url, cells) { if (!cells) return; const E = cellsEntry(url, cells); E.seen = now; E.at[f] = now; v._ce.push(E);
+    if ((E.heldF && E.heldF.has(f)) || E.want.has(f)) return; E.want.add(f); cellsAsk(E, true); };
+  if (v._cl) Object.keys(v._cl).forEach(function (u) { const E = CELLS.by[u]; if (E) ask(u, E.cells); });
+  if (d && d.sheet && d.sheet.cells) { ask('rig_hold/' + d.sheet.file, d.sheet.cells); if (gun && d.guns && d.guns.cells) ask('rig_hold/' + d.guns.file, d.guns.cells); }
+}
+/* a sheet a man is waiting on now goes before one asked ahead (his turn, his held sheet) */
+function cellsAsk(E, ahead) {
+  if (!E.busy) { const i = CELLS.qa.indexOf(E); if (!ahead && i >= 0) CELLS.qa.splice(i, 1); if (CELLS.q.indexOf(E) < 0 && (ahead ? CELLS.qa.indexOf(E) < 0 : true)) (ahead ? CELLS.qa : CELLS.q).push(E); }
+  cellsPump();
+}
+function cellsPump() { while (CELLS.busy < CELLS_AT_ONCE && (CELLS.q.length || CELLS.qa.length)) cellsBuild(CELLS.q.length ? CELLS.q.shift() : CELLS.qa.shift()); }
+function cellsBuild(E) {
+  CELLS.busy++; E.busy = true;
+  const now = performance.now(), D = CELLS.dirs[E.url], fs = new Set(E.want), one = new Set(E.wantI);
+  E.want.clear(); E.wantI.clear();
+  if (E.heldF) E.heldF.forEach(function (f) { if (now - E.at[f] < CELLS_KEEP_MS) fs.add(f); });   /* a facing drawn lately stays */
+  if (E.held && now - E.at[8] < CELLS_KEEP_MS) for (let i = 0; i < E.n; i++) if (E.held[i] && !(D && D[i] >= 0)) one.add(i);
+  const keep = [];
+  for (let i = 0; i < E.n; i++) { const c = E.cells[i]; if (!c || !(c[2] > 0) || !(c[3] > 0)) continue; const f = D && D[i] >= 0 ? D[i] : 8; if (f < 8 ? fs.has(f) : one.has(i)) keep.push(i); }
+  const done = function () { E.busy = false; CELLS.busy--; if (E.want.size || E.wantI.size) cellsAsk(E); cellsPump(); };
+  if (!keep.length) { done(); return; }
+  (E.blob ? Promise.resolve(E.blob) : fetch(E.url).then(function (r) { return r.ok ? r.blob() : null; }))
+    .then(function (b) { if (!b) throw new Error('no file'); E.blob = b; return createImageBitmap(b); })
+    .then(function (whole) {
+      const t0 = performance.now();   /* the copy is on the page's thread: timed (CELLS.ms, CELLS.msMax) */
+      /* shelves, tallest first (sheetCut's way) */
+      const order = keep.slice().sort(function (a, b) { return E.cells[b][3] - E.cells[a][3] || a - b; });
+      let area = 0, wide = 1; order.forEach(function (i) { area += E.cells[i][2] * E.cells[i][3]; wide = Math.max(wide, E.cells[i][2]); });
+      const W = Math.min(4096, Math.max(wide, Math.ceil(Math.sqrt(area) * 1.15))), pos = {};
+      let x = 0, y = 0, rowH = 0;
+      order.forEach(function (i) { const w = E.cells[i][2], h = E.cells[i][3]; if (x + w > W) { x = 0; y += rowH; rowH = 0; } pos[i] = [x, y]; x += w; rowH = Math.max(rowH, h); });
+      const H = Math.max(1, y + rowH), cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const g = cv.getContext('2d'), d0 = sheetNative(g), G = E.grid, t = new Uint16Array(G.cols * G.rows * 6), held = new Uint8Array(E.n), heldF = new Set();
+      order.forEach(function (i) { const c = E.cells[i], p = pos[i], k = i * 6;
+        d0.call(g, whole, c[0], c[1], c[2], c[3], p[0], p[1], c[2], c[3]);
+        t[k] = p[0]; t[k + 1] = p[1]; t[k + 4] = c[2]; t[k + 5] = c[3]; held[i] = 1; if (D && D[i] >= 0) heldF.add(D[i]); });
+      try { whole.close(); } catch (_e) {}
+      const ms = performance.now() - t0; CELLS.ms += ms; if (ms > CELLS.msMax) CELLS.msMax = ms;
+      return createImageBitmap(cv).then(function (bm) { cv.width = 0; cv.height = 0; return [bm, t, held, heldF]; }, function () { return [cv, t, held, heldF]; });
+    })
+    .then(function (r) {
+      const old = E.P, G = E.grid, src = new URL(E.url, location.href).href + '#cells';
+      try { r[0].src = src; } catch (_e) {}
+      const P = new PackedSheet({ w: G.cols * G.cw, h: G.rows * G.ch, cw: G.cw, ch: G.ch, cols: G.cols, rows: G.rows, t: r[1] }, r[0], src);
+      P.key = E.url; P.cells = true;
+      try { if (old) NIGHT.ids.set(P, nightIdOf(old)); } catch (_e) {}   /* each cell keeps its place: its night cell already made stays its answer */
+      E.P = P; E.held = r[2]; E.heldF = r[3]; CELLS.built++;
+      if (old) sheetGo(old);
+    })
+    .catch(function () { CELLS.failed++; E.failedAt = performance.now(); })
+    .then(done);
+}
+/* the sheets nobody has drawn from in POSE_IDLE_MS (every one: the end screen) go whole, their file's bytes too */
+function cellsSweep(now, every) {
+  Object.keys(CELLS.by).forEach(function (u) { const E = CELLS.by[u];
+    if (E.busy || (!every && now - (E.seen || 0) < CELLS_SHEET_MS)) return;
+    delete CELLS.by[u]; CELLS.swept++; UI.poseLetGo = (UI.poseLetGo || 0) + 1; if (E.P) sheetGo(E.P); E.P = null; E.blob = null; });
+}
+/* the idles' sheets come the same way (engine/bohemia_idles.js asks root.BOHEMIA_IDLES_CELL for a cell when a page hands it one) */
+window.BOHEMIA_IDLES_CELL = function (url, cells, i, tables) {
+  if (window.__SHEETS_HELD_WHOLE) return undefined;   /* undefined: the module's own way */
+  if (!CELLS.dirs[url] && tables) { try { cellsFacings(url, cells.length, tables()); } catch (_e) {} }
+  return cellsMan(url, cellGet(url, cells, i));
+};
+/* ==== /__THE_FIGHT_HOLDS_WHAT_IT_DRAWS__ ==== */
 /* __AUTO_AT_4X_NEVER_CRASHES__ (COMBAT 10, rule 417(a)): A SHEET NOBODY IS DRAWN FROM IS LET GO. Measured: by day the cover, melee
    and carried-thing sheets are nearly all in use at once (154 of 208 MB inside any 3 s of an 11 against 16 on AUTO at 4x), so no
    ceiling is laid on them (a ceiling would stand a man up out of his cover); but the sheets of a man who is down, or of a look
@@ -13427,6 +13601,7 @@ const POSE_IDLE_MS = 20000;
 function poseSweep(now, idle) {
   const every = idle === 0;
   if (!every && UI.poseSweptAt && now - UI.poseSweptAt < 2000) return; UI.poseSweptAt = now;
+  try { cellsSweep(now, every); } catch (_e) {}   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__ */
   Object.keys(HOLD.ims).forEach(function (k) {
     const e = HOLD.ims[k]; if ((!e.b && !every) || (!every && now - e.at < POSE_IDLE_MS)) return;
     delete HOLD.ims[k]; UI.poseLetGo = (UI.poseLetGo || 0) + 1;
@@ -13489,14 +13664,16 @@ function holdDraw(v, p, L, gs, ox, oy, s, now) {
   if (ci === null || ci === undefined) return false;
   let gc = null;
   if (kind) { const G = d.guns.clips[kind] && d.guns.clips[kind][hc[0]]; if (!G) return false; gc = G[hc[1]][f]; }   /* never a man without his gun */
-  const img = holdImg(d.sheet.file), gimg = kind ? holdImg(d.guns.file) : null;
-  if (!img || (kind && gc !== null && !gimg)) return false;
-  const c = d.sheet.cells[ci], x = Math.round(dx(v)), y = Math.round(dy(v)), dark = FIGHT.S.night && !FIGHT._t.litAt(x, y);
+  /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__: his cell and his gun's off the sheets of the facings held; one not held yet: as before */
+  const B_ = cellPair(d.sheet.file, 'rig_hold/', d.sheet.cells, ci), G_ = kind && gc !== null && gc !== undefined ? cellPair(d.guns.file, 'rig_hold/', d.guns.cells, gc) : null;
+  const img = B_[0], gimg = G_ ? G_[0] : null;
+  if (!img || (kind && gc !== null && gc !== undefined && !gimg)) return false;
+  const c = B_[1], x = Math.round(dx(v)), y = Math.round(dy(v)), dark = FIGHT.S.night && !FIGHT._t.litAt(x, y);
   const im = function (i) { return dark ? nightSheet(i, moonOf(x, y)) : i; };
   cxDraw(hurtOf(v, im(img)), c[0], c[1], c[2], c[3], ox + c[4] * s, oy + c[5] * s, c[2] * s, c[3] * s);   /* THE HURT SHOWS ON HIM */
   wearOver(v, { img: img, x: c[0], y: c[1], w: c[2], h: c[3], dx: c[4], dy: c[5] }, ox, oy, s, dark, x, y);   /* __THE_ARMOUR_HE_WEARS_SHOWS__ */
   laidDraw(v, 'under', p, L, gs, ox, oy, s, now);   /* __WHAT_HE_CARRIES_IS_DRAWN__: a shield under his gun on this facing */
-  if (!(kind && ownGunDraw(ownGun(v, L), 'hold', hc[0], hc[1], f, ox, oy, s, im)) && gc !== null && gc !== undefined) { const g = d.guns.cells[gc], gfc = finishOf(v) ? finishCell(gimg, g, finishOf(v)) : null; cxDraw(im(gfc || gimg), gfc ? 0 : g[0], gfc ? 0 : g[1], g[2], g[3], ox + g[4] * s, oy + g[5] * s, g[2] * s, g[3] * s); }   /* __THE_SIX_GUNS__: his row's own gun first */
+  if (!(kind && ownGunDraw(ownGun(v, L), 'hold', hc[0], hc[1], f, ox, oy, s, im)) && gc !== null && gc !== undefined) { const g = G_[1], gfc = finishOf(v) ? finishCell(gimg, g, finishOf(v)) : null; cxDraw(im(gfc || gimg), gfc ? 0 : g[0], gfc ? 0 : g[1], g[2], g[3], ox + g[4] * s, oy + g[5] * s, g[2] * s, g[3] * s); }   /* __THE_SIX_GUNS__: his row's own gun first */
   const fl = hitFlash(v, now); if (fl > 0) tintOver(img, c[0], c[1], c[2], c[3], ox + c[4] * s, oy + c[5] * s, s, fl, '#d42a1a');   /* rule 145(a) on the held picture */
   punchTint(v, now, img, c[0], c[1], c[2], c[3], ox + c[4] * s, oy + c[5] * s, s);   /* THE PUNCH, on the held picture */
   UI.clipSeen['hold:' + hc[0]] = (UI.clipSeen['hold:' + hc[0]] || 0) + 1;
@@ -13529,7 +13706,7 @@ function meleeMeta() {
 function meleeLook(key) {
   const M = meleeMeta(), e = M && key && M.looks[key]; if (!e) return null;
   let d = MELEE.looks[key];
-  if (!d) { d = MELEE.looks[key] = { d: null }; fetch('rig_melee/' + e.json, FRESH).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { d.d = j; }, function () {}); }
+  if (!d) { d = MELEE.looks[key] = { d: null }; fetch('rig_melee/' + e.json, FRESH).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { cellsFacingsMelee(j); d.d = j; }, function () {}); }   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__ */
   return d.d;
 }
 /* the thing in his hands, if it is a melee or thrown weapon with a prop: [prop, two-handed]; its row, else its class */
@@ -13652,10 +13829,10 @@ function meleeBody(src, f, L, e, d) {
     return [UI.imgs['fight_rig/' + L.file], [clipCol(MELEE_FIGHT[src[0]], src[1], L) * L.w, f * L.h, L.w, L.h, 0, 0]]; }
   const own = e.clips[src[0]];   /* his own keys: on the sheet of their group (the melee idle's, the shield's, the two-hander's) */
   if (own) { const sh = e.sheets && e.sheets[own.g], ci = own.k && own.k[src[1]] && own.k[src[1]][f]; if (!sh || ci === null || ci === undefined) return null;
-    return [holdImg(sh.file, 'rig_melee/'), sh.cells[ci]]; }
+    return cellPair(sh.file, 'rig_melee/', sh.cells, ci); }   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__ */
   const ck = d.clips[src[0]], ci = ck && ck[src[1]] && ck[src[1]][f];
   if (ci === null || ci === undefined) return null;
-  return [holdImg(d.sheet.file), d.sheet.cells[ci]];
+  return cellPair(d.sheet.file, 'rig_hold/', d.sheet.cells, ci);
 }
 function meleeDraw(v, p, L, d, gs, ox, oy, s, now) {
   const kind = gs ? DB.rig.guns.order[gs.row] : null;
@@ -13695,10 +13872,10 @@ function meleeDraw(v, p, L, d, gs, ox, oy, s, now) {
         if (oi !== null && oi !== undefined) lay.push([og.img, og.e.cells[oi], L.foot[0] - fy.foot[0], L.foot[1] - fy.foot[1]]);
         return; } }
     if (ix === null || ix === undefined) return;   /* behind him on this facing */
-    const im_ = holdImg(ps.file, 'rig_melee/'); if (!im_) { lay.push(false); return; }
+    const pr_ = cellPair(ps.file, 'rig_melee/', ps.cells, ix), im_ = pr_[0]; if (!im_) { lay.push(false); return; }   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__ */
     /* a thing off another man's sheet sits from that man's fight cell: moved by the difference of their feet, so it is in this fist */
     const fo = tg[0] === e ? null : DB.rig.looks[keyOf(tg[0])];
-    lay.push([im_, ps.cells[ix], fo ? L.foot[0] - fo.foot[0] : 0, fo ? L.foot[1] - fo.foot[1] : 0, q === prop ? finishOf(v) : finishOf(v, 'shield')]);   /* a named piece's own finish (ARMORY 3 11/28), a named shield's too (ARMORY 5) */
+    lay.push([im_, pr_[1], fo ? L.foot[0] - fo.foot[0] : 0, fo ? L.foot[1] - fo.foot[1] : 0, q === prop ? finishOf(v) : finishOf(v, 'shield')]);   /* a named piece's own finish (ARMORY 3 11/28), a named shield's too (ARMORY 5) */
   });
   if (lay.indexOf(false) >= 0) return null;   /* never a man without what he holds: as before until it is in */
   /* __WHAT_HE_CARRIES_IS_DRAWN__ (COMBAT 8, rule 408): a shield his own shield keys cannot hold is laid on him off the donor's layer */
@@ -13752,9 +13929,9 @@ function laidCell(v, p, L, how, q, kind, now) {
     const D = donors[i][0], by = D.props.by[q], pk = by && by[src[0]], ps = pk && D.props.sheets[pk.l];
     if (!pk || !ps || !pk.k || !pk.k[src[1]]) continue;
     const ix = pk.k[src[1]][f]; if (ix === null || ix === undefined) return 'behind';
-    const im_ = holdImg(ps.file, 'rig_melee/'); if (!im_) return false;
+    const pr_ = cellPair(ps.file, 'rig_melee/', ps.cells, ix), im_ = pr_[0]; if (!im_) return false;   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__ */
     const fo = DB.rig.looks[donors[i][1]] || DB.rig.looks.you;
-    return [im_, ps.cells[ix], L.foot[0] - fo.foot[0], L.foot[1] - fo.foot[1]];
+    return [im_, pr_[1], L.foot[0] - fo.foot[0], L.foot[1] - fo.foot[1]];
   }
   return null;
 }
@@ -14089,6 +14266,10 @@ function blitMan(v, X, feet, now, alpha) {
 }
 function blitManNow(v, X, feet, now, alpha) {
   const raw = sheetOf(v); if (!raw) { if (!window.__CAMP_SHEETS_OLD) rigLater('fight_rig/' + lookOf(v).file); return; }   /* __THE_MEN_FROM_CAMP_ARE_DRAWN__ */
+  UI.manNow = v; v._cm = null; cellsTurn(v);   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__: whose cells these are, and his new facing asked at once */
+  try { blitManCells(v, raw, X, feet, now, alpha); } finally { UI.manNow = null; }
+}
+function blitManCells(v, raw, X, feet, now, alpha) {
   const L = lookOf(v), s = rigScale() * bodyK(v), gs = gunSheet(v, L);   /* BESTIARY 11/17: a beast as tall as it stood */
   hurtAt(v, Math.round(X * DPR), Math.round(feet * DPR), DB.rig.ruler.px * s); const img = hurtOf(v, raw);   /* THE HURT SHOWS ON HIM: his feet where every draw of him reads them */
   let p = poseOf(v, stopNow(v, now));   /* THE PUNCH: both men hold the impact key for the freeze */
