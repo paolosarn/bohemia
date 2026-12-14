@@ -125,10 +125,24 @@
     var s = getComputedStyle(p);
     return { t: parseFloat(s.paddingTop) || 0, r: parseFloat(s.paddingRight) || 0, b: parseFloat(s.paddingBottom) || 0, l: parseFloat(s.paddingLeft) || 0 };
   }
+  /* THE PHONE GROWS WITH A COMPUTER'S GLASS (WIDE ONE 12/14; the coordinator's eyes 12/13 L1, standing screen law 17, Paolo 12/13: 'You
+     don't know how to serve me for my phone and then my widescreen laptop monitor'). MEASURED on his laptop (1917 x 863, a mouse): the
+     phone stood at 1.25, 155 x 345 points, and its feed's 6 px words were 7.5 px at arm's length: the same words read about half as big
+     to his eye as on his iPhone held at a hand's length (a laptop point is 0.18 mm seen from about 60 cm; an iPhone point 0.16 mm from
+     about 30 cm). On a computer (a mouse is the main pointer, the glass held sideways, not a phone) the phone now takes 60 percent of
+     the glass's height, never under 1.25 and never over 2: 1.88 on his 1917 x 863 (233 x 518), 2 on 1920 x 1080, 1.43 on a cheap
+     1366 x 768 laptop's browser (1366 x 657). Every screen that stands round the phone already reads its rectangle (BOH_PHONE_RECT and
+     the --boh-phone-* variables), so they make room for it. A phone, a tablet and a touch screen keep their sizes. */
+  var COMPUTER = (function () { try { return !!(window.matchMedia && matchMedia('(pointer: fine)').matches && matchMedia('(hover: hover)').matches); } catch (e) { return false; } })();
+  function computerScale(W, H) { if (window.__PHONE_COMPUTER_SCALE_OFF) return 1.25; return Math.max(1.25, Math.min(2, Math.floor(Math.min(H * 0.6 / BH, W * 0.13 / BW) * 100) / 100)); }   /* and never wider than 13 percent of the glass (MEASURED at 1440 x 850: at 1.85 its column took 18 percent and a town's doors no longer fitted beside it) */   /* __PHONE_COMPUTER_SCALE_OFF: the old 1.25, a checker's switch */
+  /* WIDE ONE 12/14 (standing screen laws 16 and 17; the coordinator's eyes 12/13 L4, 'no phone in the shop'): on a computer's glass the
+     phone STAYS in its corner while a town's sheet is open (a shop, the hall, the bar...), as UI SEVENTEEN kept it at camp; the sheet lays
+     itself out in the width the phone leaves (BOHEMIA_SETTLEMENT_SCREEN.html placeChrome). On a phone it still steps aside (10/27). */
+  function staysForSheets() { try { var w = HOST || window; return COMPUTER && w.innerWidth > w.innerHeight && Math.min(w.innerWidth, w.innerHeight) >= 500 && !w.__PHONE_AWAY_ON_A_COMPUTER && !window.__PHONE_AWAY_ON_A_COMPUTER; } catch (e) { return false; } }
   function geomFor(W, H, side, ins) {
     var land = W > H, small = Math.min(W, H) < 500;
     var cls = small ? (land ? 'phone_landscape' : 'phone_portrait') : (land ? 'wide' : 'tablet_portrait');
-    var s = small ? (land ? 0.9 : 1) : 1.25;
+    var s = small ? (land ? 0.9 : 1) : (land && COMPUTER ? computerScale(W, H) : 1.25);
     var w = Math.round(BW * s * 10) / 10, h = Math.round(BH * s * 10) / 10, m = 10;
     ins = ins || { t: 0, r: 0, b: 0, l: 0 };
     var left = side === 'left' ? m + ins.l : W - m - ins.r - w, top = H - m - ins.b - h;
@@ -2852,7 +2866,7 @@
        incorporate it more'): AT CAMP the phone stays in its corner while a piece's sheet is open (the fire, a tent, the cart, the
        retinue); the camp's sheets fit beside it (slices/bohemia_ui_materials.js __UI_SEVENTEEN__). A town's sheets still send it aside
        (the town's frame is SWEEP TWO's call this round, SWEEP ONE #5). window.__PHONE_AWAY_AT_CAMP = true: the old way */
-    if (!crewUp && (scr === 'town' || (scr === 'camp' && window.__PHONE_AWAY_AT_CAMP))) frames(window).forEach(function (w) { try { var B = w.BohemiaSettlement; if (B && B.state && B.state.open) away = true; } catch (e) {} });
+    if (!crewUp && ((scr === 'town' && !staysForSheets()) || (scr === 'camp' && window.__PHONE_AWAY_AT_CAMP))) frames(window).forEach(function (w) { try { var B = w.BohemiaSettlement; if (B && B.state && B.state.open) away = true; } catch (e) {} });
     if (ph.classList.contains('away') !== away) ph.classList.toggle('away', away);
     /* the status line's tapped words go with it (UI EIGHT 12/5, UI SEVEN's NEXT (2)): a building's sheet opened under them (the phone
        steps aside) or another screen; they stood their four seconds over the sheet's keeper and his line */
@@ -2885,6 +2899,7 @@
   window.BOH_PHONE_RECT = rectHere;
   window.BohemiaPhone = {
     rect: rectHere, padding: paddingHere, openCentre: openCentre, host: function () { return HOST; }, isHost: IS_HOST,
+    staysForSheets: staysForSheets, computer: function () { return COMPUTER; },   /* WIDE ONE 12/14: a computer's glass keeps the phone up under a town's sheet */
     offset: function () { return offsetIn(window); },   /* PHONE ONE: where this page sits in the host, so a frame reads a box of the phone in its own pixels (the line-up's CAMP drop) */
     side: function () { return (LOCAL.state && LOCAL.state.side) || cfg().side; },
     setSide: function (s) { try { return HOST.BohemiaPhone && HOST.BohemiaPhone !== window.BohemiaPhone ? HOST.BohemiaPhone.setSide(s) : setSide(s); } catch (e) { return setSide(s); } },

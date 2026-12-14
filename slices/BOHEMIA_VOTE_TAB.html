@@ -183,6 +183,14 @@
  #yeses .yw{ color:var(--dim); font-size:12px }
  #full .hint{ position:absolute; left:0; right:0; bottom:calc(12px + env(safe-area-inset-bottom,0px)); text-align:center;
               font-size:12px; letter-spacing:1.5px; color:#f2ece1; text-shadow:0 1px 2px #000, 0 0 6px #000; pointer-events:none }
+ /* WIDE ONE 12/14 (standing screen law 17, Paolo 12/13: 'my widescreen laptop monitor'): on a laptop the cards stood in one 680 px
+    column in the middle of a 1917 px glass, two thirds of it empty paper. With a mouse and at least 1300 wide they stand two or three
+    across, each as wide as a phone's card or wider; a phone is untouched */
+ @media (min-width:1300px) and (pointer:fine){
+   .wrap{ max-width:1880px }
+   #list{ display:grid; grid-template-columns:repeat(auto-fill,minmax(560px,1fr)); column-gap:16px; align-items:start }
+   #list > :not(.row){ grid-column:1 / -1 }
+ }
 </style></head><body>
 
 <header>

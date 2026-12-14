@@ -807,15 +807,20 @@
     d.innerHTML = '<canvas width="96" height="96"></canvas><div><b></b><span></span></div>';
     document.body.appendChild(d); SAY.el = d; return d;
   }
+  function zt(t) { var k = SAY.zk || 1; return (t ? t + ' ' : '') + (k === 1 ? '' : 'scale(' + k + ')'); }   /* the plate's growth on a computer under its rise and sink */
   function placeSay(st) {
     var d = SAY.el, r = st && st.rect; if (!d) return;
-    var W = Math.min(260, innerWidth - 32);
-    d.style.width = W + 'px';
+    /* WIDE ONE 12/14 (standing screen law 17): on a computer the phone grows with the glass (slices/bohemia_phone.js computerScale), and the
+       plate beside it grows the same: drawn at its own size and scaled by the phone's growth over its old 1.25 (MEASURED on his 1917 x 863:
+       DESI's line at 10 px beside a 1.87 phone read at half the phone's words) */
+    var k = r && r.scale > 1.25 ? Math.round(r.scale / 1.25 * 100) / 100 : 1;
+    var W = Math.min(260, Math.floor((innerWidth - 32) / k)), Wk = W * k;
+    d.style.width = W + 'px'; d.style.transformOrigin = '0 0'; SAY.zk = k; d.style.transform = zt('');
     if (r && r.width) {
       var right = (st.side || 'right') === 'right';
-      var left = right ? Math.max(16, Math.round(r.left + r.width - W)) : Math.round(Math.min(innerWidth - 16 - W, r.left));
-      var top = Math.round(r.top - d.offsetHeight - 8);
-      if (top < 8) { top = Math.round(r.top); left = right ? Math.round(r.left - W - 8) : Math.round(r.left + r.width + 8); }
+      var left = right ? Math.max(16, Math.round(r.left + r.width - Wk)) : Math.round(Math.min(innerWidth - 16 - Wk, r.left));
+      var top = Math.round(r.top - d.offsetHeight * k - 8);
+      if (top < 8) { top = Math.round(r.top); left = right ? Math.round(r.left - Wk - 8) : Math.round(r.left + r.width + 8); }
       d.style.left = Math.max(8, left) + 'px'; d.style.top = Math.max(8, top) + 'px';
     } else { d.style.left = '16px'; d.style.bottom = '16px'; }
   }
@@ -837,8 +842,8 @@
     /* the voice the game gives a face (SOUNDS' squiggle), harmless unheard */
     try { window.postMessage({ type: 'BOHEMIA_VOICE', speaker: 'face:' + v.look, text: line }, '*'); } catch (e) {}
     var ms = D.moves.hold_ms, IN = D.moves.say_in_holds, OUT = D.moves.say_out_holds;
-    var rise = function (i) { if (i >= IN) { d.style.transform = ''; d.style.opacity = ''; type(); return; }
-      var k2 = (i + 1) / IN; d.style.transform = still() ? '' : 'translateY(' + Math.round((1 - k2) * 24) + 'px)'; d.style.opacity = String(Math.round(k2 * 100) / 100);
+    var rise = function (i) { if (i >= IN) { d.style.transform = zt(''); d.style.opacity = ''; type(); return; }
+      var k2 = (i + 1) / IN; d.style.transform = zt(still() ? '' : 'translateY(' + Math.round((1 - k2) * 24) + 'px)'); d.style.opacity = String(Math.round(k2 * 100) / 100);
       setTimeout(function () { rise(i + 1); }, ms); };
     var sunk = false, typed = false;
     var type = function () {
@@ -855,7 +860,7 @@
        you, once' means one whole telling). */
     SAY.aside = function () { if (sunk) return false; if (!typed) { try { var q = said(); delete q[k]; localStorage.setItem(D.hints.said_key, JSON.stringify(q)); } catch (e) {} row.cut = true; } row.aside = Math.round(now()); sink(); return true; };
     var sink = function () { if (sunk) return; sunk = true; SAY.aside = null; var i = 0; var go = function () { if (i >= OUT) { d.style.display = 'none'; d.style.transform = ''; d.style.opacity = ''; SAY.busy = false; row.t1 = Math.round(now()); return; }
-      var k3 = (i + 1) / OUT; d.style.transform = still() ? '' : 'translateY(' + Math.round(k3 * 24) + 'px)'; d.style.opacity = String(Math.round((1 - k3) * 100) / 100); i++; setTimeout(go, ms); }; go(); };
+      var k3 = (i + 1) / OUT; d.style.transform = zt(still() ? '' : 'translateY(' + Math.round(k3 * 24) + 'px)'); d.style.opacity = String(Math.round((1 - k3) * 100) / 100); i++; setTimeout(go, ms); }; go(); };
     rise(0);
     return true;
   }

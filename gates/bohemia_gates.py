@@ -12188,6 +12188,22 @@ GATES = [
      "X1 no two touch (6 q across the same way, 3 q between blocks); X2 only where a real street crosses a real street; X3 none beside the "
      "freeway; X4 95% of the grid's four-ways carry all four; X5a no kerbed island in the middle of the asphalt, X5b every zebra in line "
      "with its kerbs; X6 the lanes coming in stop at a bar; X7 PLANTED the old painting caught; X8 nothing threw. About 6 minutes", True),
+    ('THE LAPTOP IS HELD LIKE THE PHONE', ['node', 'gates/the_laptop_is_held_like_the_phone_gate.js'],
+     "WIDE ONE gate, 12/14, standing screen law 17, ask rows 1172 and 1174(a), the coordinator's eyes 12/13 round three L1 to L4 "
+     "(records/BOHEMIA_WIDE_ONE_EVERY_SCREEN_ON_THE_LAPTOP_12_14_26.md). MEASURED before on his 1917 x 863: the phone 155 x 345, its words "
+     "7.5 px; Homeless's own left edge 60 px off the glass and 240 px of desert on the right; SEARCH THE LOT slid the camera 267 px (the "
+     "grow-out asked where(), which pans) and never back; the shop a 1040 px strip with the phone sent away; the barber's man 28 x 108 art "
+     "at 8 to 1. HOLDS on the demo from his late save's money: P1 the phone 55 to 61 percent of a computer's height, its smallest word 10 px "
+     "(1917 x 863 and 1920 x 1080); P2 upright 1 and sideways 0.9; T1 Homeless, Network, Mob and Church with every door clear and the town "
+     "within 0.6 of the phone's column of the middle; T2 every sheet and the lot leave the camera where it stood; S1 the smith beside the "
+     "phone, 80 percent of the width it leaves, cells 56 px; S2 upright the phone still steps aside; M1 the mirror on a laptop from the 4x "
+     "sheet (slices/man_kit/hd/), the choices from the right half's top; X nothing threw. WIDE_ONE_PLANT=1: P1, T2, S1 and M1 go red. "
+     "About 5 min", True),
+    ('THE WALK-UP', ['node', 'gates/the_walk_up_gate.js'],
+     "RUN TWO's walk-up gate (rule 169), an orphan the suite never ran until WIDE ONE 12/14 re-aimed W5 to ask row 1146 and registered it: "
+     "his lead in the town, a real tap opens the talk at once and he walks, he stops beside the keeper facing him, no leg on a building and "
+     "no turn past an eighth, W5 a sheet the whole glass tall leaves the town put (no band; a sheet with room above it still slides the "
+     "town up), a finger on a man in the crowd, the company's lead without YOU, nothing threw. Green 8/0 on 12/14. About 2 min", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

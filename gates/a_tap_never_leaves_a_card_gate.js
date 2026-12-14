@@ -242,12 +242,16 @@ const cardsOn = (pg) => pg.evaluate('(' + CARDS + ')()');
           const tiles = [...document.querySelectorAll('#mainmaker .tile[data-row="outfit"] canvas')].map(c => { const q = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let t = c.height, bt = -1;
             for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (q[(y * c.width + x) * 4 + 3]) { if (y < t) t = y; if (y > bt) bt = y; } return bt >= 0 ? bt - t + 1 : 0; });
           const tileH = [...document.querySelectorAll('#mainmaker .tile[data-row="outfit"] canvas')].map(c => c.height);
-          return { dz, dpr: devicePixelRatio, css: [cr.width, cr.height], canvas: [W, H], smooth: Bd.smooth, man: x1 >= 0 ? [x1 - x0 + 1, y1 - y0 + 1] : null, blocks, bad,
+          return { dz, dpr: devicePixelRatio, css: [cr.width, cr.height], canvas: [W, H], smooth: Bd.smooth, man: x1 >= 0 ? [x1 - x0 + 1, y1 - y0 + 1] : null, blocks, bad, hd: Bd.hd || 0, kind: bc.dataset.body,
             mirrorH: mir.getBoundingClientRect().height, tiles, tileH, upright: innerWidth < innerHeight };
         });
         const dprI = Math.max(1, Math.floor(m.dpr + 1e-6));
-        B1.push({ name, ok: !m.none && m.dz >= 1 && Number.isInteger(m.dz) && (!m.upright || m.dz <= dprI) && Math.abs(m.canvas[0] - Math.round(m.css[0] * m.dpr)) <= 1 && Math.abs(m.canvas[1] - Math.round(m.css[1] * m.dpr)) <= 1
-          && m.smooth === false && !!m.man && m.blocks > 100 && m.bad === 0, m });
+        /* WIDE ONE 12/14 (ask row 1172: 'render the barber's body at four times'): on a laptop the man is drawn from the 4x sheet
+           (slices/man_kit/hd/), never a blow-up of the 1x: kind 'kit4' at a scale of at least 1 of the 4x picture's pixels (smooth only
+           between 1 and 2, a reduction of sixteen times the detail); the 1x whole-pixel blocks are the phone's and the 1x fallback's leg */
+        const four = m.kind === 'kit4' && m.hd >= 1 && !m.upright;
+        B1.push({ name, ok: !m.none && Math.abs(m.canvas[0] - Math.round(m.css[0] * m.dpr)) <= 1 && Math.abs(m.canvas[1] - Math.round(m.css[1] * m.dpr)) <= 1 && !!m.man
+          && (four || (m.dz >= 1 && Number.isInteger(m.dz) && (!m.upright || m.dz <= dprI) && m.smooth === false && m.blocks > 100 && m.bad === 0)), m });
         B2.push({ name, ok: m.tiles && m.tiles.length >= 5 && m.tiles.every(h => h > 40 && (!m.upright || h <= 108 * Math.max(1, Math.floor(Math.min(3, m.dpr) + 1e-6)) + 2)), tiles: m.tiles });
         if (!m.upright) B4.push({ name, ok: !!m.man && m.man[1] / m.dpr >= 0.5 * m.mirrorH && m.tiles.length >= 5 && m.tiles.every((h, i) => h >= 0.4 * (m.tileH[i] || 1e9)),
           man: m.man && Math.round(m.man[1] / m.dpr), mirror: Math.round(m.mirrorH), tiles: m.tiles.map((h, i) => h + '/' + m.tileH[i]) });
@@ -255,7 +259,7 @@ const cardsOn = (pg) => pg.evaluate('(' + CARDS + ')()');
         if (process.env.BOHEMIA_SHOT_DIR) await pg.screenshot({ path: path.join(process.env.BOHEMIA_SHOT_DIR, 'barber_' + name + '.png') });
         await ctx.close();
       }
-      ok('B1 THE BARBER\'S MAN IS HIS OWN PIXELS (' + B1.map(r => r.name + ' ' + (r.m.dz + ' of the glass\'s pixels to one of his at ' + r.m.dpr + 'x, ' + r.m.bad + ' of ' + r.m.blocks + ' blocks broken')).join('; ') + ')',
+      ok('B1 THE BARBER\'S MAN IS HIS OWN PIXELS (' + B1.map(r => r.name + ' ' + (r.m.kind === 'kit4' ? 'the 4x sheet at ' + r.m.hd : r.m.dz + ' of the glass\'s pixels to one of his at ' + r.m.dpr + 'x, ' + r.m.bad + ' of ' + r.m.blocks + ' blocks broken')).join('; ') + ')',
         B1.length === 4 && B1.every(r => r.ok), JSON.stringify(B1.filter(r => !r.ok).map(r => Object.assign({ name: r.name }, r.m))));
       ok('B2 THE CLOTHES TILES: the man in every tile no taller than his own pixels', B2.every(r => r.ok), JSON.stringify(B2));
       ok('B3 NO DARK WELL: upright he stands at least half the mirror\'s height', B3.length === 1 && B3.every(r => r.ok), JSON.stringify(B3));
