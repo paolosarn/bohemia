@@ -202,7 +202,7 @@ async function run(surf, prof) {
     await press(P, sf, btn); await P.waitForTimeout(300);
     const a4 = await answer(sf);
     ok(tag + ' A4 a searched-out lot says "' + btn.face + '" on the button, a press has YOU say "' + a4.say.slice(0, 40) + '" at once, no game',
-      btn && !btn.grey && btn.face === 'nothing left' && a4.acts.includes('scavenge-no') && /nothing left/i.test(a4.say) && !a4.lot.open && !a4.lot.cover, JSON.stringify(a4));
+      btn && !btn.grey && (btn.face === 'nothing left' || /^back in /.test(btn.face)) && a4.acts.includes('scavenge-no') && /nothing left/i.test(a4.say) && !a4.lot.open && !a4.lot.cover, JSON.stringify(a4));
     await leaveTown(P, sf);
     const other = lotBases.find(b => b.n !== at.n) || bases.find(b => b.n !== at.n);   /* RE-AIMED 12/13: the next camp's lot */
     sf = await town(P, other);

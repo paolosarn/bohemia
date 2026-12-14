@@ -1,0 +1,100 @@
+THE VALLEY'S BLOCKS AS THE MAP'S PAINTER READ THEM (STREETS ONE 12/14, main 8177fbb04, the demo's valley 96 x 96; row = y, column = x)
+X a street block painted as a crossing (three or four joins: a zebra frame on every open side, before), + any other street block, B the Strip, F the freeway, . houses, o other built, ~ water, ^ mountain, blank open land
+(the X column pairs at x 43-44 are the Strip's own run, painted as a run, not crossings; the X clumps elsewhere are the bulbs and spurs against the grid)
+
+00 ^^^^^ +oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooFFoooooooooo^^^^^^^X
+01 ^^^^^^+oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooFFooooooooooo^^^^^^X
+02 ^^^^^^+oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooFFoooo^..^^^^^^^^^^X
+03 ^^^^^^+oooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooFFoooo^.^^^^..^^^^^X
+04 ^^+++++     .+ .  + .. +  .+.  + . .+   .+   +   +  ..o .  +. .+. ..+  o+. .FF  .+^^^^^^^^^^^^^X
+05 ^^+ooooooooo+X++++X++++X+++X+++X++++X++XXX+++X+++XX+++o++++X++XX++++X+++X++XFF+++X^ ^^^^^^^^^^^X
+06 ^^+ooooooooo oooo +    +.  +  .+... +..XXX .o+. .XX . o .. +..XX ...+.  +. +FF...+..^^^^^^^^^^^X
+07 ^^+ooooooooo oooo X+.  +.  +.  +.   +..+XX   +o. X+.  o.   + .+Xo. .+   + .+FF.. +^^^^^^^^^^^^^X
+08 ^^+ooooooooo.oooooXX ..+o o+o..+  ..+....+o.o+o.o+o..oo.  o+o.o+o...+o.o+o..FFo.o+^^^^^^^^^^.^^X
+09 ^^+ooooooooo+X++++XX+++X+++XXX+X++++X++++X+++X+++X++++o++++X+++X++++X+++X+++FF+++X^^^^^^^ ^^ ^^X
+10 ^^+ooooooooo.+ o.o+o  .+o.oXX+o+....+o..o+o.o+.o.+o.oooo.o.+~.o+o...+..o+oo.FFooo+^^^+..^^^++++X
+11 ^^+^^^ .++o  +  ..+o   +...+...+ ..o+....+o.o+...+....o....+...+....+...+...FF...+...+.. .+X.^^^
+12 ^^++++  XX.. + . o+ ...+. .+...+....+....+..o+o..+...ooo...+...+o...+...+ ..FF...+...+..  XX ^^^
+13 ^^^^^X++XX+++FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF++++XX+^^^
+14 ^^^^.+. .+   FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF..  + .^^^
+15 ^^^^ +   X+  FF. .+o. .+.. +...+....+. ..+...+...+.FFooo...+...+....+..o+...FF...+ .FF.. .+  ^^^
+16 ^^^..X+..X+..FF ..+....+...+ ..+....+....+oo.+o..+.FFooooo.+..o+o...+...+...+....+o.FF..  +o ^^^
+17 ^^^+XXX. +...FF..o+. ..+ .o+o .+.o.o+oooo+ooo+..o+.FFooooo.+.oo+o..o+ooooooo+....+ooFF o.o+o.^^^
+18 ^^^+XXX++X+++FF+++X++++X+++X+++X++++X++++X+++X+++X+FF+o++++X+++X++++X+oooo++X++++X++FF++++X++^^^
+19 ^^^..+ ..+o..FF..o+oo..+..o+...+...o+..o.+o.o+oo..FFFFoooo.+..o+o...+..o+o. +o.o.+o.FF..  +o^^^^
+20 FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+21 FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+22 ^^^......+...FF...+........+........+........+....FFFFo........+........+........+..FF....+^^^^^
+23 ^^^^. . .+...FF...+.. . ...+... ....+oo.o+ oo+ooo .FFooooo. ...+.... ...+.o. ...o+..FF... ^^^^^^
+24 ^^^^    .+...FF...+.... .. +... ... +oo..+ooo+ooo .FFooooo. ...+.... ...+o.. ....+..FF... ^^^^^^
+25 ^^^^^ ...+...FF...+oooo ...+o.  ....+....+ooo+ooo+.FFooooo. ...+ ... ...+... ....+..FF.. ^^^^^^^
+26 ^^^^^^++ +...FF..o+oooo ..o+oo. ....+o.oo+ooo+ooo+.FFooooo. ..o+o... .oo+... ...o+ .FF...^^^^^^^
+27 ^^^^^^+X+X+++FF+++X++++X+++X+++X++++X++++X+++X+++X+FF+o++++X+++X++++X+++X+++X++++X++FF+++^^^^^^^
+28 ^^^^.+ ..+o..FFoo.+oooo+ooo+o..+ o..+oo.o+ooo+ooo+.FFoooooo+..o+ooo.+.o.+o.o+...o+o.FFo..^^^^^^^
+29 ^^^^.+   +~..FFooo+oooo+oo.+o..+....+....ooBBoo..+.FFooooo.+...+o...+..o+...+.ooo+o.FF...o+.^^^^
+30 ^^^^.+. .+...FFoo+Xoooo+oo.+.. +....+o...ooXXooooo.FFooooo.+..~+....+...+...+.ooo+o.FF...+X.^^^^
+31 ^^^^.+  .+...FFooXXoooo+oo.+o..+. ..+o...ooXXooooo.FFooooo.+...+o...+...+...+.ooo+o.FF.. XX.^^^^
+32 ^^^^+XX++X+++FF++XX++++X+++X+++X++++X+++++oXXoo++X+FF+o++++X+++X++++X+++X+++X++++X++FF+++XX+^^^^
+33 +^^^.XX .+...FF.oo+oo..+o..+...+....+oo..ooXXoo..+.FFooooo.+...+ ...+...+.o.+....+..FF.. XX..^^^
+34 X^^^.++..+...FF..o+oooo+..o+o .+....+o...ooXXooo.+.FFooooo.+..o+....+...+...+....+..FF...+X..^^^
+35 +^^^^^^..+. .FF...+oooo+..o+...+...o+o..oooXXoo..+oFFooooo.+o.o+o...+...+o.o+o..o+o.FFo..o+ ..^^
+36 FFFFFFFFFFFFFFF+++X++++X+++X+++X++++X++++++XXX+++X+FF+o++++X+++X++++X+++X+++Xoo++X++FF+XX+X^^^^^
+37 ^^^^^+  o+.. FFo.o+o...+ . +.o.+. o.+....ooXX+ooo+.FFooooo.+.oo+o...+..o+oo.+oo.o+o.FF.++ +o^^^^
+38 ^^^^^X+..+...FF..o+....+ .+X...+....+o...ooXXoo..+.FF.oooo.+o..+....+..o+...+...o+o.FF....+.^^^^
+39 ^^^^ XX .+.. FF...+. ..+..XX.. +..o +....ooXXoo..+.FFooooo.+...+....+...+...+....+..FF..  +  ^^^
+40 ^^^^+XX++XX++FF+++X++++X++XX+++X++++X++++ooXXoo++X+FF+o++++X+++X++++X+++X+++X++++o++FF++++X++^^^
+41 ^^^ .+ ..XX..FF...+. oo+...+...+...o+o...ooXXoo..+.FFooooo.+...+....+...+...+....+ .FF.. .+  ^^^
+42 ^^^ .+  .X+..FF..o+....+...+~~.+....+...oooXXoo..+.FFooooo.+...+o...+...+...+....+..FF..+XX. ^^^
+43 ^^^  +...+...FF ..+        +        +   oooXXoo    FF o oo.+...+....+...+...+....+..FF..+XX+++++
+44 ^^^..+o..+o++FF..o+  ..+ ..+o .+....+ooooooXXoo..+oFFooooo.+.oo+o...+...+...+...o+o.FF .  +o.^^^
+45 ^^^++X+++X+XXFF+++X++++X+++X+++X++++X++++++XX++++X+FF+o     +++X++++X+++X+++X++++X++FF++++X++^^^
+46 ^^^..+. .+.. FF..o+ ...+.oo+...+....+o o.ooXXoo..+.FFooooo  .o.+o.o.+..o+o..+..oo+o.FF.. .+o ^^^
+47 ^^^. +   +...FF...+  ..+...+.. +. ..+....ooXXoo..+.FFoo.oo.+...+....+.. +...+...o+o.FF... +. ^^^
+48 ^^^^.+  .+...FF++.+ . .+. .+...+ ...+. ..ooXXoo..+.FFooooo.+...+....+..o+...+....+..FFoo .+ ^^^^
+49 ^^^^+X+++X+++FFXX+X +++X+++X+++X++++X++++ooXXoo++X+FF+o++++X+++X++++X+++X+++X++++X++FFoo+XX+^^^^
+50 ^^^^^+...+...FF...+ ...+...+.. +. ..+....ooXXooo.+.FFooooo.+..o+....+...+...+....+..FF..+X+^^^^^
+51 ^^^^^+...+...FF...+ ...+...+o..+oooo+....ooXXoo..+.FFooooo.+.oo+....+...+...+....+..FF.. .^^^^^^
+52 ^^^^^^  .+ ..FF..o+ ...+...+o..+oooo+o.o.ooXXoo..+.FFooooo.+.oo+....+...+...+....+..FF... ^^^^^^
+53 ^^^^^ ^ .+oo.FFo o+ ...+..o+oo.+oooo+o...ooXXoooo+oFFoooooo+o..+....+..o+o..+o..o+ooFF..o^^^^^^^
+54 ^^^^^^^++X+++FF+++X++++X+++X+++X++++X++++++XX++++X+FF+o++++X+++X++++X+++X+++X++++X++FF+++^^^^^^^
+55 ^^^^^^^ .+o..FF.oo+ ...+..o+...+...o+o.ooooXXoo..+.FFooooo.+.oo+o...+..o+ooo+oooo+o.FF o.^^^^^^^
+56 ^^^^^^^..+o..FF...+ ...+...+...+....+....ooXXoo.o+oFF.oooo.+...+....+...+.oo+oooo+o.FF.. ^^^^^^^
+57 ^^^^^^^..+...FF...+ ...+...+...+....+....ooXXoo.o+oFFoo.oo.+...+....+...+..o+oooo+ooFF.. ^^^^^^^
+58 ^^^^^^^..+...FF...+ ...+.. +...+....+....ooBooo..+.FFooooo.+...+ ...+...+.oo+oooo+ooFF...^^^^^^^
+59 ^^^^^^^++X+++FF+++X +++X+++X+++X++++X++++ooXXoo++X+FF+o++++X+++X++++X+++X+++X++++X++FF+++^^^^^^^
+60 ^^^^^^^..+...FF...+ ...+...+...+....+....ooXXoo.oo.FFooooo.+...+....+...+ooo+oooo+ooFF.~.^^^^^^^
+61 ^^^^^^ ..+ ..FF...+ ...+...+...+....+o...oooBoo.oo.FFooooo.+...+....+...+.oo+oooo+ooFF.. ^^^^^^^
+62 ^^^^^^. o+o. FF..o+ ...+..o+o..+...o+o..oooXXoo..+.FFooooo.+.oo+o.. +..o+ooo+oooo+ooFF.. o^^^^^^
+63 ^^^^^++++XX++FF+++X++++X+++X+++X++++X++++X+XXX+++X+FF+o++++X+++X++++X+++X+++X++++X++FF++++^^^^^^
+64 FFFFFFFFFFFFFFF..o+ ...+...+o.o+...o+o...+oXXX.oo+oFFoooooo+..~+ooo.+..o+oo.+oooo+o.FF...X+^^^^^
+65 ^^^^.+. oXX..FF..o+ ...+...+...+....+....+.Bo+o..+.FFoo.oo.+...+....+...+o..+oooo+..FF...+X^^^^^
+66 ^^^  +. .X+..FF.  + ...+...+...+...o+o...+.XX+...+.FFooooo.+...+....+...+o..+....+..FF.. o+ ^^^^
+67 ^^^. +. .+...FF.  + ...+...+...+....+o...+.XXooooooFFoooooo+..o+....+..o+...+....+..FF....+ ^^^^
+68 ^^^++X+++X+++FF+++X +++X+++X+++X++++X++++X+XXooooooFF+o++++X+++X++++X+++X+++X++++X++FF++++X++^^^
+69 ^^^..+. .+...FF...+ .o.+.. +o..+...o+o...+.XXooooooFFooooo.+...+ ..ooo..+...+....+..FF... +..^^^
+70 ^^^ .+. .+...FF...+ ...+...+...+....+o...+.BBooooooFFoooo..+...+o..ooo.o+.o.+....+..FF....+ .^^^
+71 ^^^o +  o+o..FF .o+ ...+. o+o..+...o+o.oo+ooo+o..+oFFoo~o..+.oo+o ..+o..+o..+..oo+o.FF.ooo+. ^^^
+72 ^^^++X+++X+++FF+++X++++X+++X+++X++++X++++X+++X+++X+FF+o++++X+++X++++X+oooo++X++++X++FF++++X+++^^
+73 ^^^^.+...+o.oFF...+ o..+...+o..+.o.o+o...+..o+ooo+.FFoooooo+..o+o...+.oooo.o+...o+o.FF.. o+..+++
+74 ^^^^.+. .+...FF...+ ...+...+...+....+o...+..o+...+.FFoooo..+...+o...+.. + ..+....+o.FF..+XX. ^^^
+75 ^^^^^+. .+...FF...+ ...+o..+...+....+o...+...+...+.FFooooo.+..o+....+...+...+....+..FF..XXX. ^^^
+76 ^^^^^++++X+++FF+++X +++X+++X+++X++++X++++X+++X+++X+FF+o++++X+++X++++X+++X+++X++++X++FF++XXX+^^^^
+77 ^^^^^^. .+...FF...+ ...+...+...+....+....+..o+   + FF o....+...+....+...+...+....+..FF....+ ^^^^
+78 ^^^^^^^..+o..FF...+ ...+..o+...+....+....+..o+o  + FF o....+...+o...+...+o..+... +o.FF.. .+^^^^^
+79 ^^^^^^^ .+...FF...+ ...+...+...+...o+....+..o+   + FF o....+..o+o...+...+o..+....+o.FF... +^^^^^
+80 +++++++o.+...FF...+oo..+..o+o..+...o+o..o+.oo+o  + FF oo o.+..o+o...+..o+o..+....+.oFF. .o^^^^^^
+81 ^^^^^^+++X+++FF+++X++++X+++X+++X++++X++++X+++X+++X+FF+o++++X+++X++++X+++X+++X++++X++FF++++^^^^^^
+82 ^^^^^^^oo+o. FF.o +  .o+...+oo.+o..o+o..o+oo.+o  + FF o  ..+..o+o ..+..o+o.o+.. o+o.FF...^^^^^^^
+83 ^^^^^^^. +  .FF.. + .  + ..+...+...o+....+...+   + FF oo ..+...+....+.. + ..+....+o.FF...^^^^^^^
+84 ^^^^^^^ .+ . FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...^^^^^^^
+85 ^^^^^^^++X+++FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF+++^^^^^^^
+86 ^^^^^^  .+.  FF   + .  +  .+...+....+o...+...+.  + FF o++..+...+....+...+o..+...o+o..+.. ^^^^^^^
+87 ^~~~~~~~.+.  FF.~~~~   +  .+o..+....+....+...+o  + FF o++..+...+....+...+...+....+...+...^^^^^^^
+88 ^~~~~~~~ + .... ~~~~   +   +. .+  ..X+.. +   +   + FF o o .+..+X    +..o+o+XX+X+.+o .+. .^^^^^^^
+89 ^~~~~~~~~oo ... ~~~~   +   +o  +. +XXX  .+o. +   + FFoo  . + .XX .o.+.. +oXXX.XXo+ ..+  o^^^^^^^
+90 ^~~~~~~~ oo ... ~~~~+++X+++X+++X++XXXX+++X+++X+++X+FF+o++++X++XXX+++X+++X+XXX+XX+X+++X++++^^^^^^
+91 ^~~~~~~~o        o+. . + . +o  +.. .+o ..+.o +   + FF o   .+ ooXXoo +.  +  .+  . +o. +   o^^^^^^
+92 ^~~~~~~~  o .+X+ .+    +  o+o  +..  X+.  +. .+   + FF o  ..+..+X+..+X. .+..+X.   +...+.  .+^^^^^
+93 ^~~~~~~~     XXX. +    + .o+   +. ..XX  .+. .+   + FF o  +XX  XX.. XX . +. XX.  o+o. +... +^^^^^
+94 ^~~~~~~~     XXX++X++++X+++X+++X++++XX+++X+++X+++X+FF+o++XXX++XX+++XX+++X++XX++++X+++X++++X+^^^^
+95 ^^^.  .     .XX  .+ .. +   +.. +.  o+....+.. +   + FF o+   +.. +..  +.. + ..+ . o+o  +.  .+.^^^^

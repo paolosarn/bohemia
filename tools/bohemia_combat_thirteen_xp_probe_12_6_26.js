@@ -66,7 +66,10 @@ async function play(W) {
         try { F.sweepSkills(v.weapon).forEach(sk => { if (!F.shapeOf(sk)) return; S.units.forEach(t => { if (t.side === 'them' && F.canSweep(v, t, sk.name) && F.sideSees('you', t)) m = Math.max(m, F.shapeFoes(v, t, sk).length); }); }); }
         finally { v.x = ox; v.y = oy; v.ap = oa; } return m; };
       T.here2 = best(v.x, v.y, v.ap);
-      const fld = F.reach(v); Object.keys(fld.best || {}).forEach(k => { k = Number(k); const x = k % S.w, y = Math.floor(k / S.w); if (x === v.x && y === v.y) return; T.walk2 = Math.max(T.walk2, best(x, y, v.ap - fld.best[k])); });
+      /* AUTO ONE 12/14 (rule 640(c), newer than 551(a)): a tile past his best man before the lines meet is no walk AUTO may take (the weaker
+         men follow their best man in), so it is no offer either; asked of the rule itself (F._t.pastHisBest), the old brain has none */
+      const T6 = F._t || {}, hl6 = T6.pastHisBest && T6.leadField ? T6.leadField(v) : null;
+      const fld = F.reach(v); Object.keys(fld.best || {}).forEach(k => { k = Number(k); const x = k % S.w, y = Math.floor(k / S.w); if (x === v.x && y === v.y) return; if (hl6 && T6.pastHisBest(v, x, y, hl6)) return; T.walk2 = Math.max(T.walk2, best(x, y, v.ap - fld.best[k])); });
       if (w0 && /greatsword/.test(w0.id)) o.claymore++; else o.pistolTurns++;
     }
     F.aiStep(v); g++;

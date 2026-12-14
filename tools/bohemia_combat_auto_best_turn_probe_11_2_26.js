@@ -45,7 +45,7 @@ const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
   const O = ctx.DB.ours, crew = ctx.DB.ai.archetypes.crew.value;
   if (has('--old')) { crew.best_turn = false; if (O.round_swing) O.round_swing.value.on = false; if (O.auto_best_turn) O.auto_best_turn.value.theirs = false; }
   /* --old-his: his brain and the swing before, THEIR side on this round's brain: his AUTO judged against the same enemy */
-  if (has('--old-his')) { crew.best_turn = false; if (O.round_swing) O.round_swing.value.on = false; }
+  if (has('--old-his')) { crew.best_turn = false; if (O.round_swing) O.round_swing.value.on = false; if (O.auto_best_man_leads) O.auto_best_man_leads.value.on = false; }   /* AUTO ONE 12/14: the brain before 332 had no 640(c) (the weaker men held behind the best man) either */
   /* --set auto_best_turn.swaps_a_turn=0 (repeatable): a number of ours.json moved in this memory copy only, to tell its share apart */
   process.argv.forEach((a, i) => { if (a !== '--set') return; const kv = String(process.argv[i + 1]).split('='), ks = kv[0].split('.'); let n = O[ks[0]].value; for (let j = 1; j < ks.length - 1; j++) n = n[ks[j]]; n[ks[ks.length - 1]] = JSON.parse(kv[1]); });
   const flat = ctx.DB.rules.ap.move_cost.flat.value;

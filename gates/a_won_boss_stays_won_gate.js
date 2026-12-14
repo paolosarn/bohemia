@@ -12,16 +12,24 @@
    up. The same for THE FILTER's robots, the security in front of his door. NOW a won fight's record is the win
    (__A_WON_FIGHT_STAYS_WON__): nothing is put back, the map is handed the win once it is up, the boss falls, the robot drops.
 
+   *** RE-AIMED 12/14 BY SAVE ONE (VAMILY rule 646, ask row 1180; NEWEST DATE WINS). Paolo 12/14: 'if i refresh the page or leave
+   the game and come back before a fight is over like even at the success screen that it will redo the fight... it needs to just not
+   save my guy dying and redo the fight'. A won fight counts once he is back on the map, never before: a page that dies on the loot
+   screen plays the boss's fight again (the 12/13 'record turns into the win' is what kept his dead man dead after LOOT ALL). What
+   COMBAT FIFTEEN fixed beside it stands and is still held here: the boss and his robots are read off the fight's own end, so a win
+   taken home fells him once and he never asks again. ***
    On the live demo at phone size, through the one driver, the page killed the way a phone kills it (chrome://crash: no pagehide, no
    last word), then the game opened again on the same phone:
      W0 THE POT found, his door walked to, his card, ENGAGE, AUTO (the checker ends it if AUTO stalls and says so): won
-     W1 on the loot screen the fight's record is the WIN, never the bell
-     W2 the phone dies on the loot screen; opened again: THE POT is down, the win was handed home, no fight page, no card for him,
-        the record gone
+     W1 on the loot screen the fight's record is still the BELL (rule 646: the fight does not count yet)
+     W2 the phone dies on the loot screen; opened again: THE POT is NOT down, his fight handed again (the fight played again)
+     W4 that fight won again and taken home: the record goes on the map, THE POT is down
      W3 walking off his door and back onto it: no card for him, no fight
      M0 THE FILTER's robot (the plant's robot on its post, his security): walked up to, its card, ENGAGE, won
-     M1 the phone dies on the loot screen; opened again: that robot is down; walking up beside it again: no card, no fight
-   PLANTED: P1 the before (window.__WON_FIGHT_REWINDS: the record keeps the bell over a win) turns W2 red: the same fight handed again.
+     M1 the phone dies on the loot screen; opened again: the robot is NOT down, its fight handed again; won again and taken home: down;
+        walking up beside it again: no card, no fight
+   PLANTED: P1 the before (window.__FIGHT_WON_KEPT_AT_THE_WIN, COMBAT FIFTEEN's 12/13 win-record) turns W2 red: THE POT kept down
+   from a fight that never reached the map.
    C0 nothing threw.
    Pictures: records/target/combat_fifteen/ (COMBAT15_SHOTS=0 to skip).
    Run: node gates/a_won_boss_stays_won_gate.js [--only pot|planted|robot]
@@ -34,7 +42,20 @@ const { open } = require(path.join(ROOT, 'tools', 'bohemia_drive_the_demo.js'));
 let pass = 0, fail = 0;
 const ok = (n, c, w) => { if (c) pass++; else fail++; console.log((c ? '  ok   ' : '  FAIL ') + n + (w != null ? '  [' + w + ']' : '')); };
 const SHOTS = process.env.COMBAT15_SHOTS === '0' ? null : path.join(ROOT, 'records', 'target', 'combat_fifteen');
-const W2 = (q) => !!q && q.fallen && !q.fight && !q.meet && !!q.handed && q.rec === 'cleared';
+const W2 = (q) => !!q && !q.fallen && (!!q.fight || !!q.resent) && !q.handed && q.rec === 'still there';   /* rule 646: the fight played again */
+/* rule 646: the fight handed again, won (the checker's way, the fight's own end) and taken home with LEAVE; the record goes on the map */
+async function finishHome(E) {
+  let ff = null; for (let i = 0; i < 160 && !ff; i++) { await E.page.waitForTimeout(500); const h = await E.page.$('#fightFrame'); if (h) { const x = await h.contentFrame(); if (x && await x.evaluate(() => typeof FIGHT !== 'undefined' && !!FIGHT.S && !!FIGHT.S.board && FIGHT.S.units.length > 0).catch(() => false)) ff = x; } }
+  if (!ff) return { ff: false, rec: null };
+  for (let i = 0; i < 120; i++) { if (await E.page.evaluate(() => !window.BohemiaFightLoad || BohemiaFightLoad.state() === 'off').catch(() => true)) break; await E.page.waitForTimeout(500); }   /* the board on the glass, the reel cut */
+  await ff.evaluate(() => { try { if (FIGHT.S.deploy) fightNow(); } catch (e) {} FIGHT.S.units.forEach(u => { if (u.side === 'them') u.dead = true; }); FIGHT.S.over = true; FIGHT.S.result = 'won'; showOver('won'); }).catch(() => {});
+  for (let i = 0; i < 40; i++) { await E.page.waitForTimeout(500); if (await E.page.evaluate(() => !!(window.SPOILS && SPOILS.frame)).catch(() => false)) break; }
+  await E.page.waitForTimeout(1500);
+  await E.page.evaluate(() => { try { spoilsLeave(); } catch (e) {} }).catch(() => {});
+  let rec = 'still there'; for (let i = 0; i < 60; i++) { await E.page.waitForTimeout(500); rec = await E.page.evaluate(() => localStorage.getItem('bohemia.fight.start.v1') ? 'still there' : 'cleared').catch(() => rec); if (rec === 'cleared') break; }
+  await E.page.waitForTimeout(1500);
+  return { ff: true, rec };
+}
 
 async function boot(arm) {
   const d = await open({ profile: 'phone_portrait', fog: true, arm: arm || undefined });
@@ -113,12 +134,12 @@ const potCheck = () => { let m = null; try { m = MEET.up && MEET.up.msg ? MEET.u
 
 async function thePot(planted) {
   console.log('\n-- THE POT' + (planted ? ' (planted: the before)' : '') + ' --');
-  const B = await boot(planted ? 'window.__WON_FIGHT_REWINDS = true;' : null);
+  const B = await boot(planted ? 'window.__FIGHT_WON_KEPT_AT_THE_WIN = true;' : null);
   const guard = setInterval(() => { B.fr.evaluate(() => { try { if (MEET.up && !/^boss:/.test((MEET.up.msg && MEET.up.msg.why) || '') && window.MEET_DONE) MEET_DONE(false); } catch (e) {} }).catch(() => {}); }, 400);
   const f = await findBoss(B, 'THE POT');
   const W0 = f ? await fightTo(B, [f.x, f.y], /^boss:THE POT$/) : { why: null };
   if (!planted) ok('W0 THE POT found, his door walked to, his card, ENGAGE, AUTO: won', !!W0.ff && !!W0.why, (W0.why || 'no card') + ', won by ' + (W0.by || '-'));
-  if (!planted) ok('W1 on the loot screen the fight\'s record is the WIN, never the bell (no key of the bell kept)', !!W0.rec && W0.rec.won && W0.rec.keys === 0, JSON.stringify(W0.rec));
+  if (!planted) ok('W1 on the loot screen the fight\'s record is still the BELL (rule 646: the fight counts once he is on the map)', !!W0.rec && !W0.rec.won && W0.rec.keys > 5, JSON.stringify(W0.rec));
   if (SHOTS && !planted) await B.d.shot(path.join(SHOTS, '1_the_pot_won_the_loot_screen.png')).catch(() => {});
   clearInterval(guard);
   const r = await dieAndOpen(B, potCheck);
@@ -126,9 +147,12 @@ async function thePot(planted) {
   if (SHOTS && !planted) await r.e.shot(path.join(SHOTS, '2_after_opened_again_the_pot_is_down.png')).catch(() => {});
   let w3 = null;
   if (!planted) {
-    ok('*** W2 THE PHONE DIES ON THE LOOT SCREEN; OPENED AGAIN: THE POT IS DOWN, THE WIN HANDED HOME, NO FIGHT, NO CARD, THE RECORD GONE ***', W2(r.q), JSON.stringify(r.q));
-    /* W3: off his door two blocks and back onto it */
+    ok('*** W2 THE PHONE DIES ON THE LOOT SCREEN; OPENED AGAIN: THE POT IS NOT DOWN, HIS FIGHT HANDED AGAIN (rule 646) ***', W2(r.q), JSON.stringify(r.q));
     const E = r.e, at = r.q.at || [f.x, f.y];
+    /* W4: that fight won again and taken home */
+    const h4 = await finishHome(E), q4 = await E.fr.evaluate(potCheck).catch(() => null);
+    ok('W4 that fight won again and taken home with LEAVE: the record goes on the map, THE POT is down', h4.ff && h4.rec === 'cleared' && !!q4 && q4.fallen, JSON.stringify({ fight: h4.ff, rec: h4.rec, fallen: q4 && q4.fallen }));
+    /* W3: off his door two blocks and back onto it */
     const off = await E.fr.evaluate((a) => { for (let k = 3; k <= 6; k++) for (const d of [[k, 0], [-k, 0], [0, k], [0, -k]]) { const x = a[0] + d[0], y = a[1] + d[1]; if (cityWalkable(x, y) && cityRoute(a[0], a[1], x, y)) return [x, y]; } return null; }, [f.x, f.y]).catch(() => null);
     let meet2 = false, fight2 = false;
     if (off) { await go(E.fr, off); for (let i = 0; i < 60; i++) { await E.page.waitForTimeout(500); if (await E.fr.evaluate(() => !TRAVEL || TRAVEL.i >= TRAVEL.path.length).catch(() => true)) break; }
@@ -138,7 +162,7 @@ async function thePot(planted) {
         if (fight2 || meet2) break; if (i > 10 && await E.fr.evaluate((t) => city.x === t[0] && city.y === t[1], [f.x, f.y]).catch(() => false)) { await E.page.waitForTimeout(3000); break; } } }
     w3 = { off, back: await E.fr.evaluate(() => [city.x, city.y]).catch(() => null), meet: meet2, fight: fight2 };
     ok('W3 walking off his door and back onto it: no card for him, no fight', !!off && !meet2 && !fight2, JSON.stringify(w3));
-  } else ok('  P1 planted: the before (the record keeps the bell over a win) turns W2 red: the same fight handed again', !W2(r.q) && !!(r.q.resent || r.q.fight || r.q.meet), JSON.stringify(r.q));
+  } else ok('  P1 planted: the before (12/13: the record turned into the win) turns W2 red: THE POT kept down from a fight that never reached the map', !W2(r.q) && !!r.q.fallen && !r.q.fight, JSON.stringify(r.q));
   await r.e.close().catch(() => {}); await B.d.close().catch(() => {});
   return B.errs;
 }
@@ -158,6 +182,9 @@ async function theFiltersRobot() {
   clearInterval(guard);
   const q = M ? M.list[Math.max(0, mi)] : null;
   const r = await dieAndOpen(B, new Function('return (function(){ const M = BohemiaBosses.machines("THE FILTER"); const q = M && M.list[' + Math.max(0, mi) + ']; return { down: q ? q.down != null : null, how: q ? q.how : null, done: !!(q && q.down != null) }; })();'));
+  /* rule 646: its fight handed again; won and taken home */
+  const h4 = r.q.fight ? await finishHome(r.e) : { ff: false, rec: null };
+  const m4 = await r.e.fr.evaluate(new Function('return (function(){ const M = BohemiaBosses.machines("THE FILTER"); const q = M && M.list[' + Math.max(0, mi) + ']; return { down: q ? q.down != null : null, how: q ? q.how : null }; })();')).catch(() => null);
   /* walk up beside the robot again */
   let fight2 = false, meet2 = false;
   if (q) { const E = r.e, t2 = await E.fr.evaluate((q) => { for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { if (!a && !b) continue; if (cityWalkable(q.x + a, q.y + b)) return [q.x + a, q.y + b]; } return null; }, q).catch(() => null);
@@ -165,8 +192,8 @@ async function theFiltersRobot() {
       if (await E.fr.evaluate(() => { try { return !!(MEET.up && /^machine:/.test(MEET.up.msg.why)); } catch (x) { return false; } }).catch(() => false)) meet2 = true;
       if (fight2 || meet2) break; if (i > 10 && await E.fr.evaluate(() => !TRAVEL || TRAVEL.i >= TRAVEL.path.length).catch(() => true)) { await E.page.waitForTimeout(3000); break; } } } }
   if (SHOTS) await r.e.shot(path.join(SHOTS, '4_after_opened_again_the_robot_is_down.png')).catch(() => {});
-  ok('*** M1 THE PHONE DIES ON ITS LOOT SCREEN; OPENED AGAIN: THAT ROBOT IS DOWN; BESIDE IT AGAIN: NO CARD, NO FIGHT ***', !!r.q.down && r.q.how === 'fight' && !r.q.fight && !meet2 && !fight2 && r.q.rec === 'cleared',
-    JSON.stringify(r.q) + ', beside it again: card ' + meet2 + ', fight ' + fight2);
+  ok('*** M1 THE PHONE DIES ON ITS LOOT SCREEN; OPENED AGAIN: THE ROBOT IS NOT DOWN, ITS FIGHT AGAIN; WON AND TAKEN HOME: DOWN; BESIDE IT AGAIN: NO CARD, NO FIGHT ***', !r.q.down && r.q.fight && !!m4 && m4.down && h4.rec === 'cleared' && !meet2 && !fight2,
+    JSON.stringify(r.q) + ', won again and home: ' + JSON.stringify({ rec: h4.rec, down: m4 && m4.down }) + ', beside it again: card ' + meet2 + ', fight ' + fight2);
   await r.e.close().catch(() => {}); await B.d.close().catch(() => {});
   return B.errs;
 }
@@ -178,6 +205,6 @@ async function theFiltersRobot() {
   if (!only || only === 'planted') errs.push(...await thePot(true));
   if (!only || only === 'robot') errs.push(...await theFiltersRobot());
   ok('C0 nothing threw', errs.length === 0, errs.slice(0, 3).join(' | '));
-  console.log('\nA WON BOSS STAYS WON: ' + pass + ' passed, ' + fail + ' failed');
+  console.log('\nA WON BOSS STAYS WON (once on the map, rule 646): ' + pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.error('GATE ERR', e); process.exit(1); });

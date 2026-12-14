@@ -505,9 +505,11 @@ async function side(profile) {
         go: (document.querySelector('#bohphone .fgo b') || {}).textContent, cmds: [...document.querySelectorAll('#bohphone .fight [data-c]')].filter(b => { const r = b.getBoundingClientRect(), h = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return r.width > 0 && h && b.contains(h); }).map(b => b.dataset.c) }));
       ok('  the abilities open from it: his name, STRIKE, RELOAD and his abilities on the phone and off the fight\'s bar', FT.fight && !FT.home && String(AB.name || '').replace(/\s*\*$/, '').indexOf(String(PF.head || '').replace(/\s*\*$/, '')) === 0 && PF.head &&   /* FIGHT SCREEN THREE 11/21: the star off both names (in the lineup the card is his own lead, 'YOU *', since 11/20e; the fight's name had its star taken off, the phone's kept it) */ AB.onBar === 0 && PF.n === Math.min(12, AB.all) + AB.sr,
           'head ' + PF.head + ', phone ' + PF.n + ', fight ' + AB.all + ' + ' + AB.sr + ' (on its bar ' + AB.onBar + ')');
+      /* RE-AIMED 12/14 (AUTO ONE, rule 640(a)): AUTO shares the big button's row with END TURN, a half each, so it reads second (go, auto),
+         then WAIT, END ROUND, RETREAT and the speed in the small row */
       /* rule 238(a): every press of the fight is on the phone: the big button (its word the fight's own), WAIT, END ROUND (FIGHT SCREEN 7,
          rule 515(c)), RETREAT, AUTO, the speed (in the apps' row since 515(c)), each on top where it is drawn; none of them on the fight's bar (286(b)) */
-      ok('  the fight\'s commands are on the phone (the big button says what the fight\'s says), and none is on the fight\'s bar', PF.cmds.join() === 'go,wait,round,flee,auto,speed' && !!AB.go && PF.go === AB.go && !AB.bar.length,
+      ok('  the fight\'s commands are on the phone (the big button says what the fight\'s says), and none is on the fight\'s bar', PF.cmds.join() === 'go,auto,wait,round,flee,speed' && !!AB.go && PF.go === AB.go && !AB.bar.length,
         'phone ' + PF.cmds.join(' ') + ' "' + PF.go + '" vs "' + AB.go + '"; on the bar ' + (AB.bar.join(' ') || 'none'));
       /* rule 238(a): CREW, NOTES and SETTINGS ride under his abilities; the fight's bar copies are not on the glass (286(b)) */
       { const FR = await p.evaluate(() => [...document.querySelectorAll('#bohphone .fight .frow .app')].map(a => { const r = a.getBoundingClientRect(), h = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return a.dataset.app + (h && a.contains(h) ? '' : '!'); }));
@@ -579,7 +581,7 @@ async function side(profile) {
         const h1 = await f.evaluate(() => FIGHT_UI.hand), a0 = await f.evaluate(() => FIGHT_UI.auto);   /* the speed first: AUTO takes its own pace */
         { const b = await cAt('auto'); if (b) await tap(b[0], b[1]); } await p.waitForTimeout(500);
         const a1 = await f.evaluate(() => FIGHT_UI.auto);
-        const lit = await p.evaluate(() => { const e = document.querySelector('#bohphone .fc[data-c=auto]'); return !!e && e.classList.contains('on'); });
+        const lit = await p.evaluate(() => { const e = document.querySelector('#bohphone .fight [data-c=auto]'); return !!e && e.classList.contains('on'); });   /* RE-AIMED 12/14 (rule 640(a)): AUTO's half of the big row, wherever it sits */
         ok('  AUTO and the speed pressed on the phone press the fight\'s own (AUTO on and lit, the speed one step on)', a1 === !a0 && lit === a1 && h1 !== h0, 'auto ' + a0 + ' -> ' + a1 + ' (lit ' + lit + '), speed ' + h0 + ' -> ' + h1);
         await f.evaluate(() => { const b = document.getElementById('bauto'); if (FIGHT_UI.auto && b) b.click(); });
       }

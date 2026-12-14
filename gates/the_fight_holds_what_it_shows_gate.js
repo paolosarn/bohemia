@@ -168,13 +168,15 @@ const SAME = async (a) => { const s = a.s, cells = a.cells, night = a.night;
     const fr = await (await d.page.$('#fightFrame')).contentFrame();
     /* the men's pictures: their body, gun and face sheets and every held and melee sheet (the ground stays for MAKE CAMP's board) */
     const pics = () => fr.evaluate(() => { const px = b => !b ? 0 : b.atlas ? b.atlas.width * b.atlas.height : (b.width || 0) * (b.height || 0); let t = 0;
-      Object.keys(UI.imgs).forEach(k => { if (/^fight_rig\//.test(k)) t += px(UI.imgs[k]); }); Object.keys(HOLD.ims).forEach(k => t += px(HOLD.ims[k].b)); return +(t * 4 / 1048576).toFixed(1); });
+      Object.keys(UI.imgs).forEach(k => { if (/^fight_rig\//.test(k)) t += px(UI.imgs[k]); }); Object.keys(HOLD.ims).forEach(k => t += px(HOLD.ims[k].b));
+      if (window.__CELLS) Object.keys(window.__CELLS.by).forEach(k => t += px(window.__CELLS.by[k].P));   /* MEMORY ONE 12/14: the held sheets as their facings' cells */
+      return +(t * 4 / 1048576).toFixed(1); });
     const inFight = await pics();
     await fr.evaluate(() => { FIGHT.S.units.forEach(u => { if (u.side === 'them') { u.dead = true; u._fallAt = performance.now() - beatMs() * 9; } }); FIGHT.S.over = true; FIGHT.S.result = 'won'; try { showOver('won'); } catch (e) {} });
     let lv = null, last = null; const tW = Date.now();
     while (Date.now() - tW < 60000) { const a = await leaveAt(d.page); if (!a.why) { if (last && Math.abs(last.x - a.x) < 1) { lv = a; break; } last = a; } else last = null; await sleep(150); }
     await sleep(1500);
-    const REST = () => { const held = Object.keys(HOLD.ims).length;
+    const REST = () => { const held = Object.keys(HOLD.ims).length + (window.__CELLS ? Object.keys(window.__CELLS.by).filter(k => window.__CELLS.by[k].P).length : 0);
       const live = FIGHT.S.units.filter(v => !v.dead && !v.down).map(v => 'fight_rig/' + lookOf(v).file), deadOnly = [];
       const bad = Object.keys(UI.imgs).filter(k => /^fight_rig\//.test(k) && !/faces/.test(k)).filter(k => { const P = UI.imgs[k]; if (!P || !P.t) return false; if (!P.whole) return true;
         const n = []; for (let i = 0, j = 0; j < P.t.length; i++, j += 6) if (P.t[j + 4]) n.push(i);

@@ -45,7 +45,7 @@ const SELS = ROWS.map(r => r.sel).concat(Object.keys(DOORS));
   ok('S1 THE TABLE: ' + ROWS.length + ' pop-ups, each names where it opens from (' + ROWS.map(r => r.id + ':' + r.from).join(', ') + ')', ROWS.length >= 15 && !bad.length, bad.map(r => r.id).join(', '));
   const rowOf = id => ROWS.find(r => r.id === id) || {};
   ok('S1 THE SWEEP: the town\'s arrival card opens from the phone and the scavenge from its own thing, the lot (arrival card:' + rowOf('arrival card').from + ', scavenge:' + rowOf('scavenge').from + ' with its place)',
-    rowOf('arrival card').from === 'phone' && rowOf('arrival card').sel === '#arrive' && rowOf('scavenge').from === 'world' && /#scavcover/.test(rowOf('scavenge').sel || '') && /#scavgame/.test(rowOf('scavenge').sel || '') && /id: 'scavenge'[^\n]*at: function \(w\)[^\n]*where\('lot'\)/.test(SRC));
+    rowOf('arrival card').from === 'phone' && rowOf('arrival card').sel === '#arrive' && rowOf('scavenge').from === 'world' && /#scavcover/.test(rowOf('scavenge').sel || '') && /#scavgame/.test(rowOf('scavenge').sel || '') && /id: 'scavenge'[^\n]*at: function \(w\)[^\n]*(?:where|_at)\('lot'\)/.test(SRC));   /* WIDE ONE 12/14 (ask row 1174(a)): _at reads where the lot stands without panning the town to it */
   const motionSrc = fs.readFileSync(path.join(ROOT, 'slices/bohemia_motion.js'), 'utf8');
   /* RE-AIMED 12/12 by TRANSITIONS ONE (VAMILY rule 609, newest wins over 448(a) for whole screens: 'every screen opens out of the cracked
      iPhone and closes back into it'): the town, the camp, the crew screen, the settings, a building's sheet and the end screen are the one

@@ -59,7 +59,12 @@
   var SIZE_KEY = 'bohemia.uisize.v1';
   var SIZES = [{ say: 'SMALL', z: 1, lv: 2 }, { say: 'NORMAL', z: 1, lv: 1 }, { say: 'LARGE', z: 1.15, lv: 1 }, { say: 'LARGEST', z: 1.3, lv: 1 }];   /* the words draft:true */
   function uiSize() { try { var v = localStorage.getItem(SIZE_KEY); var n = v == null ? 1 : +v; return n >= 0 && n < SIZES.length && n === Math.floor(n) ? n : 1; } catch (e) { return 1; } }
-  function zoomsFor(n) { var out = [], z = SIZES[n].z; while (z > 1.001) { out.push(z); z = Math.round((z - 0.05) * 100) / 100; } out.push(1); return out; }
+  function zoomsFor(n, boost) { var out = [], z = Math.round(SIZES[n].z * (boost || 1) * 100) / 100; while (z > 1.001) { out.push(z); z = Math.round((z - 0.05) * 100) / 100; } out.push(1); return out; }
+  /* WIDE ONE 12/14 (standing screen law 17; Paolo 12/13: 'You don't know how to serve me for my phone and then my widescreen laptop
+     monitor'). MEASURED on his 1917 x 863 from his late save: the crew screen filled the top 64 percent of the laptop at NORMAL, its
+     stat words about 10 px, the bottom third empty. On a computer's glass (a mouse, wide, at least 500 tall) the crew screen starts
+     1.3 times his size and steps down, as LARGEST does, to the biggest that still fits; a phone is untouched. */
+  function computerGlass() { try { return matchMedia('(pointer: fine) and (hover: hover)').matches && innerWidth > innerHeight && Math.min(innerWidth, innerHeight) >= 500 && !window.__NO_LAPTOP_BOOST; } catch (e) { return false; } }
   function setZoom(el, z) { if (!el) return; if (z === 1) el.style.removeProperty('zoom'); else el.style.setProperty('zoom', String(z)); }
 
   /* ---------------- THE TOWN'S SHEETS (RUN TWO's settlement file, untouched: this file plants itself in that frame) -------- */
@@ -789,7 +794,7 @@
     if (OFF) { b.classList.remove('ns-d1', 'ns-d2', 'ns-d3'); manClear(true); saidClear(true); phoneHole(true); setZoom(b, 1); return { level: 0, fits: true, over: 0 }; }
     var bag = document.getElementById('bag'); if (bag) { bag.style.maxHeight = ''; }
     var over = function () { phoneHole(); return Math.max(0, se.scrollHeight - innerHeight - 1) + (bag ? Math.max(0, bag.scrollHeight - bag.clientHeight - 2) : 0) + manOver(); };   /* __THE_STASH_GOES_ROUND_THE_PHONE__: the stash laid round the phone at every step before it is measured; UI TEN: on STATS, what the phone covers */
-    var n = uiSize(), zs = zoomsFor(n), lv = 1, zi = 0;
+    var n = uiSize(), zs = zoomsFor(n, computerGlass() ? 1.3 : 1), lv = 1, zi = 0;   /* WIDE ONE: a laptop's crew screen starts bigger */
     for (zi = 0; zi < zs.length; zi++) {
       setZoom(b, zs[zi]); b.classList.remove('ns-d2', 'ns-d3'); manClear(true); saidClear(true); b.classList.add('ns-d1'); lv = 1;
       if (SIZES[n].lv >= 2 || over() > 0) { b.classList.add('ns-d2'); lv = 2; }

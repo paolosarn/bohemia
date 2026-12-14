@@ -8,10 +8,10 @@
      S2 *** A CRASH MID-FIGHT *** (a man of his dead, round 3, the wounds and a new key written): the same fight opens again by
         itself after CONTINUE: round 1, the same band, the same men at the hit points they walked in with, the same ground; every
         key as it was at the bell (the wounds gone, the new key gone)
-     S3 RE-AIMED 12/13 (COMBAT FIFTEEN, ask row 1132; Paolo 12/13: 'it wants me to like do the boss battle twice, bro. It doesn't
-        recognize that I just won the fight. It's insane'; newest date wins over 10/26's 'the loot screen counts as the fight', which
-        was said of a fight he LOST): *** A WON FIGHT STAYS WON ***: won, a crash on the spoils: opened again there is NO fight, the
-        win is handed to the map, the record gone, the wounds of the fight kept (engine/bohemia_fight_start.js won)
+     S3 RE-AIMED AGAIN 12/14 (SAVE ONE, VAMILY rule 646, ask row 1180; Paolo 12/14: 'even at the success screen that it will redo
+        the fight... it needs to just not save my guy dying and redo the fight'; newest date wins over COMBAT FIFTEEN's 12/13 'a won
+        fight stays won', ask row 1132): *** A WON FIGHT ON THE LOOT SCREEN IS FOUGHT AGAIN ***: won, a crash on the spoils: opened
+        again, the same fight at round 1, the wounds as they were at the bell, the record still the bell's
      S3b *** A LOST FIGHT ON THE LOOT SCREEN STILL COUNTS AS THE FIGHT ***: lost, a crash on the spoils: the same fight at round 1
      S4 HOME: won, the spoils left, the map back: the record is gone; a crash then is the map (no fight), the results standing
      S5 nothing threw (the fight's known drawImage red, line 229, COMBAT's, is named apart)
@@ -26,7 +26,9 @@ async function waitFor(fn, ms) { const t = Date.now(); while (Date.now() - t < m
 async function ff(d) { const h = await d.page.$('#fightFrame'); return h ? await h.contentFrame() : null; }
 async function fightRead(d) { const f = await ff(d); if (!f) return null; return f.evaluate(() => (typeof FIGHT !== 'undefined' && FIGHT.S && FIGHT.S.board && FIGHT.S.units.length) ? { round: FIGHT.S.round, them: FIGHT.S.units.filter(u => u.side === 'them').map(u => u.kind || u.arch || u.name).join(','), you: FIGHT.S.units.filter(u => u.side === 'you').map(u => u.name + ':' + u.hp + (u.dead ? 'X' : '')).join(','), board: FIGHT.S.board, ground: JSON.stringify(FIGHT.S.terrain || null), keep: (window.FIGHT_OPTS || {}).keep, over: !!FIGHT.S.over } : null).catch(() => null); }
 const rec = (d) => d.page.evaluate(() => { const R = JSON.parse(localStorage.getItem('bohemia.fight.start.v1') || 'null'); return R ? { n: R.n, size: R.size, why: R.d && R.d.why, deal: R.d && R.d.__deal } : null; });
-async function win(d) { const f = await ff(d); await f.evaluate(() => { FIGHT.S.units.forEach(u => { if (u.side === 'them') u.dead = true; }); FIGHT.S.over = true; FIGHT.S.result = 'won'; try { showOver('won'); } catch (e) {} }); }
+/* SAVE ONE 12/14: the board on the glass first, as a player sees it (the loading reel cut); a fight ended under the reel leaves the reel on
+   its 45 s timeout over the map, and rule 646 does not count a fight while anything of it is on the glass */
+async function win(d) { await waitFor(() => d.page.evaluate(() => !window.BohemiaFightLoad || BohemiaFightLoad.state() === 'off'), 60000); const f = await ff(d); await f.evaluate(() => { FIGHT.S.units.forEach(u => { if (u.side === 'them') u.dead = true; }); FIGHT.S.over = true; FIGHT.S.result = 'won'; try { showOver('won'); } catch (e) {} }); }
 async function reopen(d) { try { await d.page.goto('chrome://crash'); } catch (e) {} await new Promise(r => setTimeout(r, 1500)); return D.open({ again: d, profile, keepCards: true, engage: true }); }
 (async () => {
   console.log('--- ' + profile + ' ---');
@@ -57,13 +59,15 @@ async function reopen(d) { try { await d.page.goto('chrome://crash'); } catch (e
     errs.push(...d.errs);
     d = await reopen(d);
     await waitFor(() => fightRead(d), 90000);
-    const condWon = await d.page.evaluate(() => localStorage.getItem('bohemia.condition.v1'));
-    await d.page.waitForTimeout(15000);
+    await waitFor(() => fightRead(d), 90000);
     const f3 = await fightRead(d), s3 = await d.page.evaluate(() => ({ sent: window.__FIGHT_WON_SENT || null, resent: window.__FIGHT_START_SENT || null, cond: localStorage.getItem('bohemia.condition.v1') }));
     const r3 = await rec(d);
-    ok('S3 *** A WON FIGHT STAYS WON *** (re-aimed 12/13, ask row 1132): won, a crash on the spoils: no fight again, the win handed to the map, the record gone, the wounds kept',
-      onSpoils && !f3 && !!s3.sent && !s3.resent && r3 === null && s3.cond === condWon, 'spoils ' + onSpoils + ' -> ' + (f3 ? 'THE FIGHT AGAIN, round ' + f3.round : 'no fight') + ', handed ' + JSON.stringify(s3.sent) + ', record ' + JSON.stringify(r3) + ', the wounds ' + (s3.cond === condWon ? 'kept' : 'CHANGED'));
+    ok('S3 *** A WON FIGHT ON THE LOOT SCREEN IS FOUGHT AGAIN *** (rule 646, 12/14): won, a crash on the spoils: the same fight at round 1, the wounds as at the bell, the record the bell\'s',
+      onSpoils && !!f3 && f3.round === 1 && f3.them === f1.them && !s3.sent && !!s3.resent && !!r3 && r3.n > 5 && s3.cond === cond0, 'spoils ' + onSpoils + ' -> ' + (f3 ? 'the fight again, round ' + f3.round + (f3.them === f1.them ? ', the same band' : ', ANOTHER BAND') : 'NO FIGHT') + (s3.sent ? ', THE WIN HANDED HOME' : '') + ', record ' + JSON.stringify(r3) + ', the wounds ' + (s3.cond === cond0 ? 'as at the bell' : 'KEPT FROM THE FIGHT'));
     errs.push(...d.errs);
+    /* rule 646: the fight handed again is played out and taken home, so the next hand-over is a fight of its own */
+    if (f3) { await win(d); await waitFor(() => d.page.evaluate(() => !!(window.SPOILS && SPOILS.d)), 20000); await d.page.evaluate(() => { try { spoilsLeave(); } catch (e) {} });
+      await waitFor(() => d.page.evaluate(() => !window.CITYFIGHT && !localStorage.getItem('bohemia.fight.start.v1')), 30000); await d.page.waitForTimeout(1500); }
     /* S3b: a fight he LOSES, a crash on its spoils: rule 233 for a loss stands */
     await d.fr.evaluate(() => { const pm = partyMath('job', { skulls: 1 }); const roster = []; for (let i = 0; i < pm.count; i++) roster.push({ arch: 'human' });
       cityHandOver({ type: 'BOHEMIA_CITY_ENCOUNTER', label: 'the gate', faction: null, draft: true, roster, party: pm, street: true, why: 'gate:fight-start-2', at: { gx: city.x, gy: city.y } }); });
@@ -82,7 +86,8 @@ async function reopen(d) { try { await d.page.goto('chrome://crash'); } catch (e
     await win(d);
     await waitFor(() => d.page.evaluate(() => !!(window.SPOILS && SPOILS.d)), 20000);
     await d.page.evaluate(() => { try { spoilsLeave(); } catch (e) {} });
-    await waitFor(() => d.page.evaluate(() => !window.CITYFIGHT), 30000); await d.page.waitForTimeout(4500);
+    await waitFor(() => d.page.evaluate(() => !window.CITYFIGHT), 30000); await d.page.waitForTimeout(1500);
+    await waitFor(() => d.page.evaluate(() => !localStorage.getItem('bohemia.fight.start.v1')), 20000);   /* rule 646(d): it goes once the map is on the glass and has saved */
     const r4 = await rec(d), cond4 = await d.page.evaluate(() => localStorage.getItem('bohemia.condition.v1'));
     errs.push(...d.errs);
     d = await reopen(d); await d.page.waitForTimeout(12000);

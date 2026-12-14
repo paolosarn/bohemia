@@ -98,6 +98,11 @@ function eng(patch) {
            filling the way in) waits for the way in, said over him; before 530 this turn was a pistol shot. Counted beside the held, never
            a pass for a man who says nothing, nor for one with a man in reach */
         if (u.barred === snap.round && !snap.target && u.btWhy) { r.waited = (r.waited || 0) + 1; return; }
+        /* RE-AIMED 12/14 TO RULE 640(c) (AUTO ONE, records/BOHEMIA_AUTO_ONE_THE_BIG_BUTTON_AND_YOUR_BEST_MAN_LEADS_12_14_26.md; newer than
+           rule 435): a man of his with no man in reach who held because every tile nearer was past his best man before his best man had met
+           them follows him in (Paolo 12/13: 'someone else with worse stats than him ends up in front of the enemies rather than him'), said
+           over him ('follows_his_best'); counted beside the held, never a pass for a man who says nothing, nor for one with a man in reach */
+        if (u.btWhy === 'follows_his_best' && !snap.target) { r.follows = (r.follows || 0) + 1; return; }
         r.stalls.push(d + ' r' + snap.round + ' ' + u.id + ' ' + (u.weapon && u.weapon.name) + ' @' + snap.x + ',' + snap.y + (snap.target ? ' (a man in reach)' : '') + ' why ' + (u.btWhy || '?')); };
       while (!S.over && S.round <= 8 && g < 60000) { const u = F.current(); if (!u) break;
         if (u !== cur) { close(); cur = u.side === 'you' ? u : null;
@@ -110,7 +115,7 @@ function eng(patch) {
     return r;
   };
   const now = run(false), planted = run(true);
-  check(now.stalls.length === 0 && now.turns >= 1000, 'M1', 'every man of his acts on AUTO: ' + now.acted + ' of ' + now.turns + ' turns he moved or struck, ' + (now.waited || 0) + ' a melee man waited for the way in with his bag gun barred (rule 530, said), ' + now.held + ' held a shot in cover with no man in reach, ' + now.stalls.length + ' stood' + (now.stalls.length ? ': ' + now.stalls.slice(0, 4).join('; ') : ''));
+  check(now.stalls.length === 0 && now.turns >= 1000, 'M1', 'every man of his acts on AUTO: ' + now.acted + ' of ' + now.turns + ' turns he moved or struck, ' + (now.waited || 0) + ' a melee man waited for the way in with his bag gun barred (rule 530, said), ' + (now.follows || 0) + ' followed his best man in (rule 640(c), said), ' + now.held + ' held a shot in cover with no man in reach, ' + now.stalls.length + ' stood' + (now.stalls.length ? ': ' + now.stalls.slice(0, 4).join('; ') : ''));
   check(planted.stalls.length > 0, 'M1p', 'planted: one man\'s AUTO turn skipped is caught (' + planted.stalls.slice(0, 1).join('') + ')');
   check(now.behind.length === 0 && now.sides > 0, 'M2', 'THE SIDES MEET: ' + (now.sides - now.behind.length) + ' of ' + now.sides + ' men of theirs start on ground his line walks to' + (now.behind.length ? ': ' + now.behind.slice(0, 4).join(', ') : ''));
   /* M2 planted: a man of theirs put behind a wall (the Strip's) */
@@ -193,7 +198,10 @@ function eng(patch) {
      he moves, strikes, shoots, reloads, swaps or uses a skill, or the turn says why (an 'idle' event with its reason, which the page
      shows over him for half a beat); never a wait for a shot that may not come; empty turns under 2% */
   const why = Object.keys(wh.why).map(k => k + ' ' + wh.why[k]).join(', ');
-  check(wh.unsaid.length === 0 && !(wh.why.shot_next_turn_here > 0) && wh.turns >= 2000 && wh.empty / wh.turns < 0.02, 'M6', 'EVERY TURN OF HIS DOES SOMETHING OR SAYS WHY: ' + (wh.turns - wh.empty) + ' of ' + wh.turns + ' of his turns over ' + wh.fights + ' fights he moved, struck, shot, reloaded or swapped; ' + wh.empty + ' (' + (100 * wh.empty / Math.max(1, wh.turns)).toFixed(2) + '%) held, every one shown with its reason (' + (why || 'none') + '); ' + wh.unsaid.length + ' passed unsaid' + (wh.unsaid.length ? ': ' + wh.unsaid.slice(0, 3).join('; ') : '') + '; waiting for a shot next turn: ' + (wh.why.shot_next_turn_here || 0));
+  /* RE-AIMED 12/14 (AUTO ONE, rule 640(c), newer than 435): a turn held behind his best man before the lines meet, said over him
+     ('follows_his_best'), is the rule working and is counted apart from the 2% (it is listed with its count) */
+  const fol = (wh.why && wh.why.follows_his_best) || 0;
+  check(wh.unsaid.length === 0 && !(wh.why.shot_next_turn_here > 0) && wh.turns >= 2000 && (wh.empty - fol) / wh.turns < 0.02, 'M6', 'EVERY TURN OF HIS DOES SOMETHING OR SAYS WHY: ' + (wh.turns - wh.empty) + ' of ' + wh.turns + ' of his turns over ' + wh.fights + ' fights he moved, struck, shot, reloaded or swapped; ' + wh.empty + ' (' + (100 * wh.empty / Math.max(1, wh.turns)).toFixed(2) + '%) held, every one shown with its reason (' + (why || 'none') + '); ' + wh.unsaid.length + ' passed unsaid' + (wh.unsaid.length ? ': ' + wh.unsaid.slice(0, 3).join('; ') : '') + '; waiting for a shot next turn: ' + (wh.why.shot_next_turn_here || 0));
   { const mp = whole(true, 6, true);
     check(mp.unsaid.length > 0, 'M6p', 'planted: one man\'s turn ended with nothing and nothing said (the old skip) is caught (' + mp.unsaid.length + ' turns, ' + mp.unsaid.slice(0, 1).join('') + ')'); }
   check(wh.cut.length === 0 && wh.pairs > 2000, 'M5', 'EVERY MAN STARTS WITH A WALK TO THE OTHER SIDE: ' + (wh.pairs - wh.cut.length) + ' of ' + wh.pairs + ' men of both sides' + (wh.cut.length ? ': ' + wh.cut.slice(0, 4).join('; ') : ' (Fremont\'s canopy, the lab\'s pens: the fight\'s ground is one piece)'));
@@ -283,7 +291,7 @@ function eng(patch) {
         /* a man whose nerve broke runs by the morale's rules, not AUTO's (M1's able() leaves him out the same way; COMBAT THIRTEEN 12/6:
            a fleeing YOU held twice on his way out was read as 'stood with nothing') */
         if (cur.flee) { cur = null; return; }
-        if (cur.w) { o.wStart++; if (rest) o.wRest++; else if (act) o.wActs++; else if (u.btWhy === 'safest_here' || u.btWhy === 'no_safer') o.wSafe = (o.wSafe || 0) + 1; else if (u.btWhy !== 'ring' && !u.dead) o.wStill.push(k.tag + ' s' + f + ' r' + cur.r + ' ' + u.name + ' (' + (u.btWhy || 'none') + ')'); }
+        if (cur.w) { o.wStart++; if (rest) o.wRest++; else if (act) o.wActs++; else if (u.btWhy === 'safest_here' || u.btWhy === 'no_safer') o.wSafe = (o.wSafe || 0) + 1; else if (u.btWhy === 'follows_his_best') o.wFollow = (o.wFollow || 0) + 1; /* AUTO ONE 12/14: rule 640(c), said over him */ else if (u.btWhy !== 'ring' && !u.dead) o.wStill.push(k.tag + ' s' + f + ' r' + cur.r + ' ' + u.name + ' (' + (u.btWhy || 'none') + ')'); }
         if (jam && u === mine[0] && !act && u.btWhy === 'unable_near') { if (o.lastHold === cur.r - 1) o.holds2.push(k.tag + ' s' + f + ' r' + cur.r); o.lastHold = cur.r; }
         if (jam && u === mine[0]) { o.jamTurns++; if (act) o.jamActs++; if (u.btWhy === 'no_safer') o.noSafer++; if (!act) o.jamWhy[u.btWhy || 'none'] = (o.jamWhy[u.btWhy || 'none'] || 0) + 1; }
         if (rest && last[u.id] === cur.r - 1) o.twice.push(k.tag + ' s' + f + ' r' + cur.r + ' ' + u.name); if (rest) last[u.id] = cur.r; cur = null; };

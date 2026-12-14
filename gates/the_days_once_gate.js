@@ -143,7 +143,7 @@ const FIGHT = () => {
     && (!PH || (pf === 0 && pr === String(document.getElementById('round').textContent).trim() && BOTH === 0)),
     nf + ' faces' + (PH ? ', ' + pf + ' on the phone, its round ' + pr + ', bottom ' + BOTH : '')]);
   /* UI TWO (rules 238(a)(b), 286(b)): in the game's fights AUTO is the phone's (tiny is fine, his 238(b)), pressing the fight's own */
-  const pa = document.documentElement.classList.contains('boh-phone-on') ? window.top.document.querySelector('#bohphone.on .fight.on .fc[data-c=auto]') : null;
+  const pa = document.documentElement.classList.contains('boh-phone-on') ? window.top.document.querySelector('#bohphone.on .fight.on [data-c=auto]') : null;   /* RE-AIMED 12/14 (AUTO ONE, rule 640(a)): AUTO is a half of the big row now, not an icon in the small one */
   if (pa) { const q = pa.getBoundingClientRect(), H = window.top.innerHeight;
     out.push(['  AUTO is on the phone and on the glass, a press of 20 points or more (tiny is fine, 238(b))', q.width >= 20 && q.height >= 20 && q.bottom <= H && q.top >= 0, Math.round(q.width) + 'x' + Math.round(q.height) + ' on the phone']); }
   else { const r = document.getElementById('bauto').getBoundingClientRect();

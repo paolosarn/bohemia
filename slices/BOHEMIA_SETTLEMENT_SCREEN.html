@@ -419,6 +419,8 @@ html.heard-in-phone #heard{display:none}   /* SWEEP ONE __THE_LINE_GOES_IN_THE_P
 <script src="../engine/bohemia_followers.js"></script>
 <script src="../engine/bohemia_place.js"></script>
 <script src="../engine/bohemia_scavenge.js"></script>
+<script src="bohemia_lot_words.js"></script>  <!-- SCAVENGE TWO 12/14 (ask row 1174(b), rule 644): the lot's words by id, and when it fills again -->
+
 <script src="../engine/bohemia_money_words.js"></script>  <!-- ECONOMY NINE 12/6: before the yard and the camp book, whose words fill through it (slices/bohemia_town_yard.js, engine/bohemia_camp.js word) -->  <script src="../engine/bohemia_shelf_odds.js"></script>  <script src="../engine/bohemia_dog_belt.js"></script>  <script src="bohemia_dog_stall.js"></script>  <script src="bohemia_town_yard.js"></script>  <!-- ARMORY 4 (rule 503): the shelf reads the town's own shops; a piece with Battle Brothers' own rarity rolls its own -->
 <script src="../engine/bohemia_goodbros.js"></script>
 <script src="../engine/bohemia_names.js"></script>  <!-- PEOPLE [the names wired in]: every recruit and keeper named from the county's mix, the name reads as the face -->
@@ -460,6 +462,7 @@ html.heard-in-phone #heard{display:none}   /* SWEEP ONE __THE_LINE_GOES_IN_THE_P
 <script src="../engine/bohemia_lotbuild.js"></script>
 <!-- __/BUILD_ON_THE_SCREEN__ scripts -->
 <script src="bohemia_ui_materials.js"></script>
+<script src="bohemia_wide_one.js"></script>  <!-- WIDE ONE 12/14 (standing screen law 17): the town's sheets on a computer's glass use its width -->
 <script src="bohemia_ui_three_items.js"></script>  <!-- UI THREE [the weapon card], [the item box] (rules 251(b), 249(d)): the card as pictures with bars, the boxes as lit wells framed by quality -->
 <script src="../engine/bohemia_settlement_heard.js"></script>
 <script src="../engine/bohemia_spanglish.js"></script>  <!-- WORDS [spanglish at ten percent] (rule 143a): every keeper line rolls; about 1 in 8 Spanglish, some lean more, never the player -->
@@ -4926,7 +4929,8 @@ function phoneHere(){
   try{ if(typeof window.BOH_PHONE_RECT === 'function'){ var r = window.BOH_PHONE_RECT(); if(r && r.width > 0) return r; } }catch(e){}
   var T = null, W = 0, H = 0; try{ T = window.top; W = T.innerWidth; H = T.innerHeight; }catch(e){ return null; }
   if(!W || !H) return null;
-  var land = W > H, small = Math.min(W, H) < 500, sc = small ? (land ? .9 : 1) : 1.25, w = 124 * sc, h = 276 * sc, side = 'right';
+  var comp = false; try{ comp = matchMedia('(pointer: fine)').matches && matchMedia('(hover: hover)').matches; }catch(e){}
+  var land = W > H, small = Math.min(W, H) < 500, sc = small ? (land ? .9 : 1) : (land && comp ? Math.max(1.25, Math.min(2, Math.floor(Math.min(H * .6 / 276, W * .13 / 124) * 100) / 100)) : 1.25), w = 124 * sc, h = 276 * sc, side = 'right';   /* WIDE ONE 12/14: a computer's phone grows (bohemia_phone.js computerScale) */
   try{ var c = JSON.parse(localStorage.getItem('bohemia.phone.v1') || 'null'); if(c && c.side === 'left') side = 'left'; }catch(e){}
   var left = side === 'left' ? 10 : W - 10 - w, top = H - 10 - h, o = frameOff();
   return {left:left - o.x, top:top - o.y, right:left + w - o.x, bottom:top + h - o.y, width:w, height:h, side:side, on:false, guessed:true};
@@ -4948,14 +4952,20 @@ function openArea(){
   return o;
 }
 /* the sheet above or beside the band, never under the phone (rule 279: words never under the phone) */
+function phoneStays(){ if(S.standalone) return false; try{ return !!(window.BohemiaPhone && BohemiaPhone.staysForSheets && BohemiaPhone.staysForSheets()); }catch(e){ return false; } }
 function placeChrome(){
   var o = FIT.open, sh = document.getElementById('sheet'), ph = FIT.phone; if(!sh || !o) return;
-  if(S.open && ph && !S.standalone){ o = {x0:0, y0:0, x1:view.W, y1:view.H, band:null}; ph = null; }   /* __FOUR_LAYOUTS__: the phone steps aside while a sheet is open (bohemia_phone.js 'away'), so the sheet takes the whole glass */
+  var stays = phoneStays();   /* WIDE ONE 12/14: on a computer's glass the phone stays up under the sheet (bohemia_phone.js staysForSheets) */
+  if(S.open && ph && !S.standalone && !stays){ o = {x0:0, y0:0, x1:view.W, y1:view.H, band:null}; ph = null; }   /* __FOUR_LAYOUTS__: the phone steps aside while a sheet is open (bohemia_phone.js 'away'), so the sheet takes the whole glass */
   sh.style.bottom = (o.band === 'bottom' ? Math.round(view.H - o.y1) : 0) + 'px'; sh.style.setProperty('--sheet-b', sh.style.bottom);
   var shop = /^(arms|smith|armourer|stall)$/.test(S.open || '');   /* __ONE_TAP_SELECTS__ (rule 250): the shelf, the strip and the buttons together on an upright phone */
   sh.style.maxHeight = o.band === 'bottom' ? Math.round((o.y1 - o.y0) * (shop ? 1 : .72) - (shop ? 8 : 0)) + 'px' : '';   /* its x stays on the glass: 72 percent of the open area, not of the scene */
   /* across: the open area's width, the sheet centred in it at most 1040 wide (UI's wide-glass rule, laid in the open area, not the glass) */
-  var ow = o.x1 - o.x0, sw = Math.min(1040, ow - (ow >= 700 ? 24 : 0));
+  /* WIDE ONE 12/14 (the coordinator's eyes 12/13 L3, 'the shop is a narrow column with empty space'; standing screen law 17: 'on the laptop
+     the game uses the width'): on a computer a shop, the stall and the hall take the whole width the phone leaves; a sheet of a few lines
+     keeps the 1040 so a keeper's sentence is never one line across a laptop */
+  var wideJob = stays && /^(arms|smith|armourer|stall|hall)$/.test(S.open || '');
+  var ow = o.x1 - o.x0, sw = wideJob ? ow - 24 : Math.min(1040, ow - (ow >= 700 ? 24 : 0));
   sh.style.left = Math.round(o.x0 + (ow - sw) / 2) + 'px'; sh.style.right = 'auto'; sh.style.width = Math.round(sw) + 'px'; sh.style.marginLeft = '0px';
   /* LEAVE stands right over the phone in its corner (UI TWO's place for it); the building's sheet no longer lies over the phone's
      corner, so LEAVE never rides up over the town when a sheet opens (UI's lift is held here, the one rule this screen adds) */
@@ -5027,12 +5037,23 @@ function frameFit(o){
   T.forEach(function(t){ ux0 = Math.min(ux0, t.b[0]); uy0 = Math.min(uy0, t.b[1]); ux1 = Math.max(ux1, t.b[2]); uy1 = Math.max(uy1, t.b[3]); });
   var WH = VAR && VAR.comp && VAR.comp.whole, tw = WH && WH.town ? WH.town[2] - WH.town[0] : pw;   /* the town's own width inside a drawing opened onto its ground */
   var cover = Math.max(W/pw, H/ph);   /* the picture covers the whole glass, always: never a strip, a band, a mirror or a fade round it */
-  var s0 = Math.max(cover, (R[2] - R[0])/tw, (R[3] - R[1])/ph), steps = [s0];   /* the town itself fills what the phone leaves; its ground goes on under the phone */
+  /* __THE_TOWN_IN_THE_MIDDLE__ (WIDE ONE 12/14, ask row 1174(a), Paolo on his 1917 x 863 laptop in Homeless: 'it like leans on one side of the
+     screen'). MEASURED: the town was fitted to the glass LESS the phone's column (1738 of 1917) and then pulled toward the middle of what the
+     phone leaves, so its own left edge sat 60 px off the glass and 240 px of plain desert stood on the right: the town leaned left. On a wide
+     glass the town is now laid between the phone's column on BOTH sides (its ground goes on under the phone on one side and the same width
+     on the other) and pulled to the middle of what the phone leaves, harder than before; the doors still never stand under the phone (the
+     hard score is unchanged). */
+  var wideMid = W > H && !S.camp && pad && pad.col && !window.__TOWN_NOT_IN_THE_MIDDLE, colW = wideMid ? (pad.side === 'left' ? pad.r[2] : W - pad.r[0]) : 0;
+  var s0 = Math.max(cover, (wideMid ? W - 2*colW : R[2] - R[0])/tw, (R[3] - R[1])/ph), steps = [s0];   /* the town itself fills what the phone leaves; its ground goes on under the phone */
   if(S.camp && ux1 > ux0){ var want = Math.min((o.x1 - o.x0)*.78/(ux1 - ux0), (o.y1 - o.y0)*.78/(uy1 - uy0)); if(want > s0) steps = [Math.min(want, s0*3), s0]; }
   else steps.push(s0*1.05, s0*1.1);
   var fvS = 0; try{ fvS = S.camp && window.BohemiaCampLook && BohemiaCampLook.fightScale ? BohemiaCampLook.fightScale() : 0; }catch(e){ fvS = 0; }   /* __THE_CAMP_IS_THE_FIGHTS_BOARD__ (MOTION 3, rule 442(a)): a camp made off a fight is seen at the fight's own zoom */
   if(fvS > 0) steps = [Math.max(cover, fvS)];
-  var Rc = S.camp ? [(o.x0 + o.x1)/2, (o.y0 + o.y1)/2] : [(R[0] + R[2])/2, (R[1] + R[3])/2];   /* the camp gathers round the middle of what the phone leaves */
+  /* the camp gathers round the middle of what the phone leaves; on a wide glass so does the town's own middle (MEASURED: with the phone
+     grown on a computer its column is 256 of 1917, a real wall of the screen; pulled to the glass's middle instead, Church's doors and
+     its ground went under the phone and the plain-ground rule (Paolo 10/27) pushed it 219 px the other way) */
+  var Rc = S.camp ? [(o.x0 + o.x1)/2, (o.y0 + o.y1)/2] : [(R[0] + R[2])/2, (R[1] + R[3])/2];
+  var tmx = wideMid && WH && WH.town ? (WH.town[0] + WH.town[2])/2 : null;   /* the town's own middle, not its doors' (a drawing opened onto its ground) */
   var inter = function(a, b){ var w = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), h = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); return w > 0 && h > 0 ? w*h : 0; };
   var BL = (function(){ try{ return walkBlocks() || []; }catch(e){ return []; } })(), prA = pr ? Math.max(1, (pr[2] - pr[0])*(pr[3] - pr[1])) : 1;
   var score = function(s, ox, oy){ var hard = 0, things = 0;
@@ -5041,15 +5062,16 @@ function frameFit(o){
       hard += (1 - inter(rv, R)/av)*t.w; if(t.c){ var c0 = [ox + t.c[0]*s - 2, oy + t.c[1]*s - 2, ox + t.c[0]*s + 2, oy + t.c[1]*s + 2]; if(!inter(c0, R) || (pr && inter(c0, pr))) hard += .5*t.w; }
       if(pr) hard += inter(r, pr)/a*t.w*1.5; });
     if(pr) BL.forEach(function(b){ var r = [ox + b[0]*s, oy + b[1]*s, ox + b[2]*s, oy + b[3]*s]; things += inter(r, pr); });   /* the plainer the ground under the phone the better */
-    var mx = ox + (ux0 + ux1)/2*s, my = oy + (uy0 + uy1)/2*s;
-    return {hard:hard, soft:Math.hypot(mx - Rc[0], my - Rc[1])/Math.max(W, H) + things/prA*.8}; };
+    var mx = ox + (tmx != null ? tmx : (ux0 + ux1)/2)*s, my = oy + (uy0 + uy1)/2*s;
+    return {hard:hard, soft:Math.hypot(mx - Rc[0], my - Rc[1])/Math.max(W, H)*(wideMid ? 4 : 1) + things/prA*.8}; };   /* WIDE ONE: on a wide glass the middle outweighs a little ground under the phone */
   var best = null;
   for(var i = 0; i < steps.length; i++){ var s = steps[i], dw = pw*s, dh = ph*s, xs = [], ys = [], n = 28;
-    if(dw <= W + 0.5) xs.push((W - dw)/2); else for(var a = 0; a <= n; a++) xs.push((W - dw)*a/n);   /* every placing keeps the glass covered: the picture's edge is never on it */
+    if(dw <= W + 0.5) xs.push((W - dw)/2); else { for(var a = 0; a <= n; a++) xs.push((W - dw)*a/n);   /* every placing keeps the glass covered: the picture's edge is never on it */
+      if(wideMid) xs.push(Math.max(W - dw, Math.min(0, Rc[0] - (tmx != null ? tmx : (ux0 + ux1)/2)*s))); }   /* __THE_TOWN_IN_THE_MIDDLE__: the exact middle is always one of the placings tried */
     if(dh <= H + 0.5) ys.push((H - dh)/2); else for(var b2 = 0; b2 <= n; b2++) ys.push((H - dh)*b2/n);
-    var bi = null; xs.forEach(function(ox){ ys.forEach(function(oy){ var q = score(s, ox, oy), v = q.hard*100 + q.soft; if(!bi || v < bi.v) bi = {s:s, ox:ox, oy:oy, v:v, hard:q.hard}; }); });
+    var bi = null; xs.forEach(function(ox){ ys.forEach(function(oy){ var q = score(s, ox, oy), v = q.hard*(wideMid ? 400 : 100) + q.soft;   /* WIDE ONE: the doors outweigh the middle as before (the middle's pull is four times; so is the doors') */ if(!bi || v < bi.v) bi = {s:s, ox:ox, oy:oy, v:v, hard:q.hard}; }); });
     if(!best || bi.v < best.v - 2) best = bi; }
-  window.__FOUR_LAYOUTS = {side:P ? P.side : 'none', shape:W > H ? 'wide' : 'tall', s:best.s, base:s0, cover:cover, hard:Math.round(best.hard*1000)/1000, col:!!(pad && pad.col), camp:!!S.camp, whole:!!WH};
+  window.__FOUR_LAYOUTS = {side:P ? P.side : 'none', shape:W > H ? 'wide' : 'tall', s:best.s, base:s0, cover:cover, hard:Math.round(best.hard*1000)/1000, col:!!(pad && pad.col), camp:!!S.camp, whole:!!WH, mid:wideMid ? Math.round(best.ox + (tmx != null ? tmx : (ux0 + ux1)/2)*best.s - Rc[0]) : null, area:wideMid ? Math.round(R[2] - R[0]) : null};   /* mid: the town's middle off the middle of what the phone leaves */
   var Ac = [(R[0] + R[2])/2, (R[1] + R[3])/2];   /* pan() centres a picture point in the town's area: the point under its middle */
   return {s:best.s, cx:(Ac[0] - best.ox)/best.s, cy:(Ac[1] - best.oy)/best.s, hard:best.hard};
 }
@@ -6020,7 +6042,14 @@ function leadLiftWant(){
      sheet is a panel narrower than the screen (his laptop, the phone on its side) the town shows beside it and lifting it only pulled the
      picture 302 px off its own bottom edge (measured at 1920x1080: ph 1036 = H, lift 302), the brown void. There the town stays put. */
   if(sh.offsetWidth < view.W * 0.9){ LEAD.liftFor = LEAD.goal.key; return (LEAD.liftGoal = 0); }
-  var top = view.H - (parseFloat(sh.style.bottom) || 0) - sh.offsetHeight - 10, base = view.oy + LEAD.lift   /* __THE_TOWN_FITS_THE_SCREEN__: the sheet stands above the phone's band */, s = view.s, ys = [LEAD.y, LEAD.goal.y].concat((LEAD.path || []).map(function(q){ return q.y; }));
+  var top = view.H - (parseFloat(sh.style.bottom) || 0) - sh.offsetHeight - 10, base;
+  /* WIDE ONE 12/14 (the same brown band on his phone, upright and on its side: MEASURED from his late save, the smith's sheet stands the
+     glass's whole height and the walk-up still lifted the town 280 px upright and 130 sideways off its own bottom edge, a flat dark band
+     under the see-through bag): a sheet that leaves less than a third of the glass above it has no street above it to walk up into, so
+     the town stays put */
+  if(top < view.H / 3 && !window.__LIFT_UNDER_A_WHOLE_SHEET){ LEAD.liftFor = LEAD.goal.key; return (LEAD.liftGoal = 0); }
+  base = view.oy + LEAD.lift;   /* __THE_TOWN_FITS_THE_SCREEN__: the sheet stands above the phone's band */
+  var s = view.s, ys = [LEAD.y, LEAD.goal.y].concat((LEAD.path || []).map(function(q){ return q.y; }));
   var feet = base + Math.max.apply(null, ys) * s, head = base + (Math.min.apply(null, ys) - personH()) * s;
   LEAD.liftFor = LEAD.goal.key;
   return (LEAD.liftGoal = Math.round(Math.max(0, Math.min(feet - top, head - 8))));
@@ -8364,12 +8393,14 @@ function openB(k, line){
   else if(k==='build'){ return buildSheet(body, acts, line); }   /* __BUILD_ON_THE_SCREEN__ */
   else if(k==='lot'){
     var l = left();
-    var dead = deadLeft();
-    body.appendChild(speak(k, line || (dead ? dead + (dead === 1 ? ' body' : ' bodies') + ' still in the lot.'
-      : l.left===0 ? 'We took it all.' : 'We search the block.')));   /* SAY LESS ONE (rule 643(d)): the button says the four hours; draft:true */
+    var dead = deadLeft(), lb = lotBack();
+    /* __THE_LOT_COMES_BACK__ (SCAVENGE TWO 12/14, ask row 1174(b)): picked clean, YOU says so as the sheet opens AND when there will be
+       something again; the button's face says the same before he presses (the words: slices/bohemia_lot_words.js) */
+    body.appendChild(speak(k, line || (dead ? LW(dead === 1 ? 'lot.say.dead.one' : 'lot.say.dead.many', {n:dead})
+      : l.left===0 ? (lb ? LW('lot.say.empty', {days:lotDays(lb.days)}) : LW('lot.no.empty.never')) : LW('lot.say.open'))));   /* SAY LESS ONE (rule 643(d)): the button says the four hours; draft:true */
     /* __SEARCH_THE_LOT_ANSWERS__ (TOWN FIX 11/9, rule 438(b)): the button is never grey and never silent. Nothing left says so on
        the button itself and in YOU's mouth when he presses it; otherwise the game opens with something on the glass at once */
-    acts.appendChild(act('Search the lot', (l.left===0 && !dead) ? 'nothing left' : '4 hours', function(){
+    acts.appendChild(act('Search the lot', (l.left===0 && !dead) ? (lb ? LW('lot.face.back', {days:lotDays(lb.days, true)}) : 'nothing left') : LW('lot.face.hours'), function(){
       var no = lotWhyNot(); if(no){ post('scavenge-no', {why:no}); openB('lot', no); return; }
       /* __SCAVENGE_ON_THE_DIAL__ (SCAVENGE 11/7, rule 426(b)): with the dead searched, the lot is the minigame on the block's own board */
       if(!deadLeft() && scavGame()) return;
@@ -8427,9 +8458,32 @@ function lotWorld(){
 function lotWhyNot(){
   if(deadLeft() > 0) return null;
   if(!window.BohemiaScavenge) return "I can't search the lot right now. It cost you nothing.";
-  if(left().left <= 0) return "There's nothing left on this lot. You took it all.";
+  if(left().left <= 0){ var lb = lotBack(); return lb ? LW('lot.no.empty', {days:lotDays(lb.days)}) : LW('lot.no.empty.never'); }   /* __THE_LOT_COMES_BACK__: and when */
   return null;
 }
+/* ==== __THE_LOT_COMES_BACK__ (SCAVENGE TWO 12/14/26, ask row 1174(b); Paolo 12/14 on his laptop in Homeless: 'idk maybe there was
+   nothing to scavenge'). A lot searched out stayed out for the rest of the game, and nothing ever said so but 'You took it all'. Real
+   junk ground does not stay empty: people dump on it, the wind brings it, the dead get left there. So one thing turns up again on a
+   picked lot every LOT_BACK_DAYS of the map's days, counted from the first thing taken, up to what the lot held (WORLD's count stays
+   the ledger: this only gives back what was taken). YOU says when, the button's face says when, and the heap is drawn picked clean
+   until it is back (spotVariant). A day the map never handed (the page alone) has no clock: it says 'You took it all' as before. ==== */
+var LOT_BACK_DAYS = 2;   /* TUNING's number: Battle Brothers' recruits re-roll every 2 days (records/target/bb/town_clock.json recruits_days) */
+function LW(id, o){ var W = window.BohemiaLotWords; return W ? W.say(id, o) : id; }
+function lotDays(n, short){ var W = window.BohemiaLotWords; return W ? W.days(n, short) : n + ' days'; }
+function lotBack(){
+  var Sc = window.BohemiaScavenge; if(!Sc || !S.scav) return null;
+  var w = lotWorld(), k = w.block.i, d = (typeof S.mapDay === 'number') ? Math.floor(S.mapDay) : null, taken = S.scav.taken[k] | 0;
+  S.scavAt = S.scavAt || {};
+  if(!taken){ delete S.scavAt[k]; return null; }
+  if(d == null) return null;
+  if(S.scavAt[k] == null || S.scavAt[k] > d) S.scavAt[k] = d;   /* the clock starts at the first thing taken */
+  var n = Math.floor((d - S.scavAt[k]) / LOT_BACK_DAYS);
+  if(n > 0){ var give = Math.min(n, taken); S.scav.taken[k] = taken - give; S.scavAt[k] += n * LOT_BACK_DAYS;
+    if(give) post('scavenge-back', {back:give, left:Sc.leftOn(S.scav, w.m, w.block).left});
+    if(!S.scav.taken[k]){ delete S.scavAt[k]; return null; } }
+  return { days: Math.max(1, S.scavAt[k] + LOT_BACK_DAYS - d), every: LOT_BACK_DAYS };
+}
+/* ==== end __THE_LOT_COMES_BACK__ ==== */
 /* the plain search (one roll, four hours): the dead first, and the way back when the game cannot open */
 function lotQuick(pre){
   var r = scavenge(); post('scavenge',{result:r, kind:r.got || null}); shelf();
@@ -8440,6 +8494,7 @@ function lotQuick(pre){
 }
 function left(){
   var w = lotWorld(), Sc = window.BohemiaScavenge;
+  try{ lotBack(); }catch(e){}   /* __THE_LOT_COMES_BACK__: what came back since he last looked */
   return Sc ? Sc.leftOn(S.scav, w.m, w.block) : {left:0,total:0};
 }
 /* RUN TWO [the scavenge button] 10/18 (his 9/27 'a scavenge button, you only wanna do this if you're extremely low
@@ -8600,7 +8655,12 @@ window.scavDone = function(out){
   out = out || {};
   if(!out.played && out.board == null && /did not come|failed/.test(String(out.why || ''))) return scavFallback(out.why);   /* __SEARCH_THE_LOT_ANSWERS__ */
   if(!out.played && out.board == null && out.why === 'left early'){ scavGone(); S.day = Math.max(0, S.day - 1); post('scavenge-done', { why: out.why, played: 0, found: 0, kinds: [] }); shelf();
-    openB('lot', 'We left before we started, so it cost nothing.'); return []; }
+    openB('lot', LW('lot.left.early')); return []; }
+  /* __EVERY_LOT_GIVES_A_TURN__ (SCAVENGE TWO 12/14, ask row 1174(b)): LEAVE before a single thing was dug spent the four hours and YOU
+     said 'Four hours of digging, and we found jack shit.', the very words of a lot with nothing in it ('maybe there was nothing to
+     scavenge'). Nothing dug costs nothing and says so */
+  if(!out.played && !(out.finds || []).length && out.why === 'left'){ scavGone(); S.day = Math.max(0, S.day - 1); post('scavenge-done', { why: 'left free', played: 0, found: 0, kinds: [] }); shelf();
+    openB('lot', LW('lot.left.free')); return []; }
   scavGone();
   var paid = [];
   (out.finds || []).forEach(function(fd){ var r = scavPay(fd); if(r) paid.push(r); });
@@ -8901,7 +8961,15 @@ function open(o){
    re-reads the bag the roster changed */
 document.getElementById('crew').addEventListener('click', function(){ if(!window.BohemiaCrewDoor) return;
   BohemiaCrewDoor.open({ onDone: function(m){ bagLoad(); if(S.open === 'person' && S.person) openPerson(S.person); else if(S.open) openB(S.open); post('crew', {company:m.company, formation:m.formation}); } }); });
-window.BohemiaSettlement = {restock:function(){ restock(); }, dark:function(){ return view.dark || {}; },   /* WORLD 33 (rule 620): every shop this town lacks and whether its front came off this frame; nothing else is drawn on it */
+window.BohemiaSettlement = {restock:function(){ restock(); }, dark:function(){ return view.dark || {}; },
+  /* WIDE ONE 12/14 (ask row 1174(a)): where the town's camera stands, for the laptop gate (gates/the_laptop_is_held_like_the_phone_gate.js) */
+  _cam:function(){ return {ox:view.ox, oy:view.oy, s:view.s, cx:view.cx, cy:view.cy, W:view.W, H:view.H, fit:FIT.fit, zoom:FIT.zoom, frame:FIT.frame, area:FIT.area, home:FIT.home || null,
+    phone:FIT.phone ? {left:FIT.phone.left, top:FIT.phone.top, width:FIT.phone.width, height:FIT.phone.height, side:FIT.phone.side} : null, lift:LEAD.lift || 0, open:S.open || null, place:S.place ? S.place.name : null,
+    pic:[picW(), picH()], town:VAR && VAR.comp && VAR.comp.whole && VAR.comp.whole.town ? VAR.comp.whole.town : null,
+    targets:(function(){ try{ return frameTargets().map(function(t){ var b = t.v || t.b; return [Math.round(b[0]), Math.round(b[1]), Math.round(b[2]), Math.round(b[3]), t.w]; }); }catch(e){ return null; } })(),
+    boxes:VAR && VAR.boxes ? Object.keys(VAR.boxes).map(function(k){ var b = VAR.boxes[k]; return [k].concat(b.map(Math.round)); }) : null}; },
+  _at:function(k){ if(!VAR || !VAR.boxes[k]) return null; var b = tapBox(k), r = document.getElementById('scene').getBoundingClientRect();   /* where a door stands on the glass NOW, never panning to it (where() pans) */
+    return {x:r.left + view.ox + (b[0] + b[2])/2*view.s, y:r.top + view.oy + (b[1] + b[3])/2*view.s}; },   /* WORLD 33 (rule 620): every shop this town lacks and whether its front came off this frame; nothing else is drawn on it */
   /* WORLD 33: a shop's front as the gate measures it: its dark patches (WORLD 26's atlas) and where each lies on the glass, shut or open,
      in this light; read straight from the atlas list, so window.__DEAD_SIGNS_LIT (the planted lit front) still hands the rects */
   _front:function(k){ var src = VAR && VAR.pic ? (view.night ? VAR.pic.night : VAR.pic.src) : null, e = src && DEAD.list ? DEAD.list[src] : null, L = (e && e.shops && e.shops[k]) || [], im = e && DEAD.ims[e.atlas];
@@ -8950,7 +9018,7 @@ window.BohemiaSettlement = {restock:function(){ restock(); }, dark:function(){ r
       path:LEAD.path ? LEAD.path.map(function(q){ return {x:q.x, y:q.y}; }) : null, z:leadZ(), blocked:function(x, y){ return leadBlocked(x, y); }}; },   /* __THE_WALK_UP__ */
   pinch:function(){ return {zoom:FIT.zoom, max:zoomMax(), out:PINCH.out, on:!!PINCH.on}; }, _box:function(k){ return VAR && VAR.boxes[k] ? tapBox(k) : null; }, _raw:function(k){ return VAR && VAR.boxes[k] ? VAR.boxes[k].slice() : null; }, padPic:function(){ return FIT.padPic ? FIT.padPic.slice() : null; }, picIn:function(){ return picIn(); },   /* __NOTHING_TAPPABLE_UNDER_THE_PHONE__: the drawn box, the phone's ground in the picture, the picture on the glass */ fit:function(){ return {open:FIT.open, phone:FIT.phone, fit:FIT.fit, zoom:FIT.zoom, s:view.s, ox:view.ox, oy:view.oy, pw:picW()*view.s, ph:picH()*view.s, W:view.W, H:view.H, n:FIT.n}; }, drawnSrc:function(){ return VAR ? (VAR.pic ? VAR.pic.src : VAR.src) : null; }, night:function(){ return !!view.night; },   /* __THE_TOWN_IS_ONE_PICTURE__: which of the pair is drawn */ flip:function(){ return {on:FLIP.on, n:FLIP.n, frames:FLIP.frames, worst:Math.round(FLIP.worst), dur:FLIP.dur, reduced:!!FLIP.reduced, log:FLIP.log.slice(-6), trace:FLIP.trace || [], pairs:FLIP.pairs || 0, shape:VAR && VAR.shape || 'tier', src:VAR ? VAR.src : null, want:(townComp() || {}).src || null}; },   /* __THE_TOWN_FITS_THE_SCREEN__, __PINCH_OUT_TO_THE_MAP__, __THE_FLIP_GLIDES__ */ peopleUnder:function(x,y){ var L = peopleAt(x,y); return hitAt(x,y) ? L.filter(function(p){ return p.keeper || onBody(p,x,y); }) : L; }, onBody:function(p,x,y){ return onBody(p,x,y); }, peopleAt:function(x,y){ return peopleAt(x,y); }, tapPerson:function(x,y){ return tapPerson(x,y); }, junk:function(){ return junkSale(); }, isJunk:isJunk, sellJunk:function(){ return sellJunk(S.open); }, heardInput:function(t){ return heardInput(t == null ? performance.now() : t); }, personAt:function(x,y){ return personAt(x,y); }, scale:function(){ return {door:DOOR_PX[S.place.tier] || 136, person:personH(), s:view.s}; }, _view:function(){ return {ox:view.ox, oy:view.oy, s:view.s, W:view.W, H:view.H, pw:picW(), ph:picH()}; }, folk:function(){ return folkList(); }, walkers:function(on){ view.noBusy = on === false; }, glow:function(on){ view.noGlow = on === false; }, signs:function(on){ view.noSigns = on === false; return []; }, spots:function(){ return spotsNow(); }, scavHere:function(){ return scavHere(); },   /* TOWN THREE: no plate is drawn anywhere (signs() is always empty); spots() is each thing of the place, its art and where it stands; scavHere() the tier's rule */ still:function(on){ view.still = on !== false; },   /* off: held for a measurement (the walkers; the three doors' glow) */ busy:function(t){ var now = t == null ? performance.now() : t; return busyList().filter(function(w){ return !w.crewMan; }).map(function(w){ var a = busyAt(w, now); return {look:w.look, x:a.x, y:w.y, turn:a.turn, walking:a.walking != null, a:w.a, b:w.b}; }); }, recruits:function(){ return recruitsHere(); }, womanAt:function(key, i){ return womanAt(key, i); }, keeperName:function(k){ return keeperName(k); }, crowdRolled:function(q){ var r = crowdRoll(q); return r ? r.full : null; }, womenShare:function(){ return womenShare(); }, womenLooks:function(){ return womenLooks(); }, womenFile:function(){ return WOMEN.share; }, itemName:function(kind, id){ var L = kind === 'weapon' ? BB.weapons : kind === 'shields' ? BB.armor.shields : BB.armor[kind], r = (L || []).filter(function(x){ return x.id === id; })[0]; return !r ? null : kind === 'weapon' ? weaponItem(r).name : armourItem(kind, r).name; }, shopCrew:function(){ return shopCrew(); }, shopMark:function(it){ var b = onMan(it); return b ? b.dataset.man : null; } /* ONE COMPANY (rule 327): the shop's green 'on him' mark for a piece, the man it names */, mend:function(){ return mendList(); }, tape:function(){ return tapeOn() ? {shelf:tapeShelfNow(), sold:tapeSold(), full:BohemiaStallPrices.tapeShelf(STALLP, tapeCtx()), roll:tapeCost(1), stack:tapeCost(TAPE_STACK), period:tapePeriod()} : null; }, bats:function(){ return bats(); }, namesIn:function(){ return BB.names !== undefined; }, weaponName:function(id){ var r = BB.weapons && BB.weapons.filter(function(x){ return x.id === id; })[0]; return r ? weaponItem(r).name : null; }, weaponsReady:function(){ return !!(BB.weapons && BB.armor); }, weaponItem:function(id){ var r = BB.weapons && BB.weapons.filter(function(x){ return x.id === id; })[0]; return r ? weaponItem(r) : null; }, shotReady:function(){ return BB.pistolShot !== undefined; }, weaponTile:function(id){ var it = this.weaponItem(id), im = it && weaponPack(it); return im ? im.getAttribute('src') : null; }, rareAt:function(key, i){ return rareAt(key, i); }, rareOn:function(){ return rareOn(); }, showRare:function(kind){ S.forceRare = kind || null; S.postKey = null; if(S.open === 'hall') openB('hall'); return S.forceRare; }, rareMen:function(){ return RARE ? (RARE.men || []).map(function(m){ return {kind:m.kind, look:m.look, ready:rareLookReady(m.look), tiers:rareTiers(m)}; }) : null; }, rareChance:function(){ return rareChance(); }, rareHunt:function(){ return rareHunt(); }, rareKey:function(day){ return S.place.name + ':' + postWeek(day == null ? buildDay() : day); }, traitOf:function(r){ return hireTrait(r); }, ceilingOf:function(r){ return hireCeil(r); }, talentsOf:function(r){ return hireTalents(r); }, kitOf:function(r){ return hireKit(r); }, priceOf:function(r){ return hallPrice(r); }, whyOf:function(r){ return pricyWhy(r); }, hallParts:function(r){ return hallParts(r); }, hallMed:function(){ return S.hallMed || null; }, hallSort:function(){ return S.hallSort || 'best'; }, ceilReady:function(){ return ceilReady(); }, crewTown:function(){ CREW_T.list = null; return crewTown(); }, crewCall:function(fn){ CREW_CALL = typeof fn === 'function' ? fn : null; CREW_T.list = null; CREW_GEN++; return !!CREW_CALL; }, crewOver:function(fn){ if(fn === null) CREW_OVER = []; else if(typeof fn === 'function' && CREW_OVER.indexOf(fn) < 0) CREW_OVER.push(fn); return CREW_OVER.length; }, crewAgain:function(){ CREW_T.list = null; CREW_GEN++; return true; }, crewHere:function(){ return folkList().filter(function(p){ return p.crewMan; }).concat(busyList().filter(function(w){ return w.crewMan; })); }, crewGround:function(){ return crewGround([]); }, onGround:function(x, y){ return !leadBlocked(x, y); }, doorFronts:function(){ var h = personH(); return ORDER.filter(function(k){ return VAR && VAR.boxes[k] && k !== 'build'; }).map(function(k){ var b = VAR.boxes[k]; return {k:k, x:(b[0]+b[2])/2, y:b[3], w:Math.max(70, (b[2]-b[0])*.25), h:h * .55}; }); }, picSrc:function(){ return VAR ? VAR.src : null; }, toScreen:function(x, y){ return {x:view.ox + x*view.s, y:view.oy + y*view.s}; }, drawMs:function(n){ var t = []; for(var i = 0; i < (n || 20); i++){ var a = performance.now(); draw(); t.push(performance.now() - a); } return t; },   /* __YOUR_CREW_LIVES_IN_THE_TOWN__: the measured frame */ ceilRef:function(){ return ceilRef(); }, bargainOf:function(r){ return isBargain(r, S.hallMed); },   /* __THE_BEST_RECRUIT_AT_THE_TOP__ */ traitsIn:function(){ return !!(MEN_TRAITS && BGX); }, turnAt:function(i, ms){ var L = folkList(); return L[i] ? turnOf(L[i], ms) : null; }, crowdCount:function(){ return crowdCount(); }, traitsNow:function(){ return (S.traits||[]).map(function(t){ return t.id; }); }, bagSlots:BAG_SLOTS, where:where, lookAt:lookAt, ready:function(){ return !!(VAR && PIC.day && PIC.day.complete); }, open:open, state:S, buildings:B, tiers:TIERS, offers:OFFERS, order:function(){ return ORDER.slice(); }};
 /* __SEARCH_THE_LOT_ANSWERS__: read only, this place's lot as the button sees it (its own count, what a press will do) */
-try{ window.BohemiaSettlement.lot = function(){ var l = left(); return {key:lotKey(), left:l.left, total:l.total, dead:deadLeft(), why:lotWhyNot(), open:!!document.getElementById('scavgame'), cover:!!document.getElementById('scavcover'),
+try{ window.BohemiaSettlement.lot = function(){ var l = left(); return {key:lotKey(), left:l.left, total:l.total, dead:deadLeft(), why:lotWhyNot(), back:lotBack(), day:(typeof S.mapDay === 'number' ? S.mapDay : null), open:!!document.getElementById('scavgame'), cover:!!document.getElementById('scavcover'),
     sign:(function(){ var sp = ORDER.indexOf('lot') >= 0 ? spotsNow().lot : null; return {word:scavLive() ? 'SCAVENGE' : 'PICKED CLEAN', thing:sp ? sp.variant || 'heap' : null, drawn:!!(sp && sp.drawn), edge:null, pic:sp ? sp.pic : null, glass:sp ? sp.glass : null}; })()}; }; }catch(e){}   /* TOWN THREE: the scavenge ground as drawn (the heap, or the heap picked clean), where it stands on the glass; no plate */
 
 window.addEventListener('message', function(e){

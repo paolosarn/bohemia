@@ -10,7 +10,8 @@
      W3 he walks to the bar's keeper and stops beside him, facing him; the keeper never left his spot (131(b))
      W4 every leg of his walk stays off the buildings' bodies (nobody walks over a roof), and he never turns more than an
         eighth between two drawn frames (the envelope law: never a spin)
-     W5 a tall sheet (the hall) slides the town up so his feet and where he is going stand above it; closing it slides it back
+     W5 a tall sheet (the hall) slides the town up so his feet and where he is going stand above it; closing it slides it back;
+        RE-AIMED 12/14 (WIDE ONE, ask row 1146): a sheet the whole glass tall leaves the town put (no band under it)
      W6 a finger on a man in the crowd: he walks up beside that man, who stays on his spot
      W7 a company without YOU is led by its highest level
      W8 nothing threw
@@ -110,8 +111,15 @@ const done = () => { console.log('=== THE WALK-UP GATE: ' + pass + ' passed, ' +
     if (process.env.BOHEMIA_SHOT_DIR) await p.screenshot({ path: path.join(process.env.BOHEMIA_SHOT_DIR, 'walk_up_hall.png') });
     await close(); await p.waitForTimeout(500);
     const back = await lead();
-    ok('W5 the hall\'s tall sheet slides the town up: he walks above it, his feet at its door above it when he gets there; closing it slides it back',
-      w5a.open === 'hall' && w5a.lift > 0 && w5a.feet <= w5a.top + 4 && w5a.head >= -4 && w5.open === 'hall' && w5.goalFeet != null && w5.goalFeet <= w5.top && w5.head >= -4 && back.lift < 1,
+    /* RE-AIMED 12/14 by WIDE ONE (ask row 1146, Paolo 12/13: 'a fucking huge chunk of brown at the bottom of the screen when you're in the
+       settlement going through the stores'; records/BOHEMIA_WIDE_ONE_EVERY_SCREEN_ON_THE_LAPTOP_12_14_26.md): the hall's sheet now stands
+       the glass's whole height (rule 558's list; sheet top 8 of 798 measured), so there is no street above it to walk up into, and the
+       old lift pulled the town off its own bottom edge, the flat band. A sheet that leaves at least a third of the glass above it still
+       slides the town up (the old leg, whole); a sheet the whole glass tall leaves the town put, open and closed. */
+    const whole = w5.top < w5.H / 3;
+    ok('W5 the hall\'s sheet: ' + (whole ? 'the whole glass tall, so the town stays put (no band under it), open and closed' : 'a tall sheet slides the town up: he walks above it, his feet at its door above it when he gets there; closing it slides it back'),
+      whole ? (w5a.open === 'hall' && w5.open === 'hall' && w5a.lift === 0 && w5.lift === 0 && back.lift < 1)
+        : (w5a.open === 'hall' && w5a.lift > 0 && w5a.feet <= w5a.top + 4 && w5a.head >= -4 && w5.open === 'hall' && w5.goalFeet != null && w5.goalFeet <= w5.top && w5.head >= -4 && back.lift < 1),
       'sheet top ' + w5.top + ' of ' + w5.H + '; on his way the town up ' + w5a.lift + ' px, his feet at ' + w5a.feet + '; there, up ' + w5.lift + ', the door at ' + w5.goalFeet + ', his head at ' + w5.head + '; closed: ' + Math.round(back.lift));
 
     /* ---- W6 a man in the crowd ---- */

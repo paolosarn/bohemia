@@ -559,7 +559,9 @@ const DATA_FILES = [
   /* THE DOG ON HIS BELT (ARMORY 3 11/30, VAMILY rule 499(f)): the hound a man carries and lets go, Battle Brothers' own (bb_all/1033, 2174) */
   '../records/target/bb/hounds.json',
   /* THE PART BRINGS ITS PERK (PERKS 5 12/5, VAMILY rule 509(e)(f)): the implant perks, each part's days, who already wears a part */
-  '../records/target/bb/implant_perks.json'];
+  '../records/target/bb/implant_perks.json',
+  /* THE FIGHT'S WORDS (AUTO ONE 12/14, VAMILY rule 644, standing screen law 18): every word by its id, a language a copy of the file */
+  '../records/target/bb/fight_words.json'];
 const DB = { read: {} };
 /* THE PAGE AND ITS RULES ARE ONE DEPLOY (COMBAT [the fight is broken live], Paolo 10/26: 'the auto combat started tweaking out on
    me and not working during combat... then I was trying to fight manually and it was tweaking on that too'). MEASURED: the service
@@ -604,6 +606,7 @@ function loadAll() {
       DB.newEnemies = a[21];
       DB.hounds = a[22];
       DB.implantPerks = a[23];
+      DB.words = a[24];
     })
     /* __THE_ARENA__ (ARENA 2, rule 426(f), ask line 497; Paolo 11/6: 'The arena map is so fucking ugly bro'): the pit's own board,
        a laid board per pool size (tools/bohemia_arena_the_pit_board.py); a pit fight without it stands on the Strip's cut as before */
@@ -672,6 +675,12 @@ function loadAll() {
 /* COMBAT FOUR 11/26 (rule 480(c), the brain's long moves): the path's pieces are worked out once a path, never split again (R was a tenth
    of all of AUTO's thinking); the rows are still walked fresh every call, so a row a mod, a slider or a gate changes is read as it is now */
 const R_PATH = new Map();
+/* THE FIGHT'S WORDS (rule 644(a)(b)): the word with this id from records/target/bb/fight_words.json, its {slots} filled; an id with no
+   word says its id (a gap seen, never a word typed in here) */
+function fword(id, o) {
+  const w = DB.words && DB.words.words ? DB.words.words[id] : undefined, s = w === undefined ? id : String(w);
+  return o ? s.replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined && o[k] !== null ? String(o[k]) : m; }) : s;
+}
 function R(path) {
   let pp = R_PATH.get(path);
   if (!pp) { const parts = path.split('.'); pp = { root: parts[0] === 'ours' ? 1 : parts[0] === 'ai' ? 2 : 0, walk: (parts[0] === 'ours' || parts[0] === 'ai') ? parts.slice(1) : parts }; R_PATH.set(path, pp); }
@@ -1196,6 +1205,7 @@ const FIGHT = (function () {
       if (stand.length && near(x, y) > n0) return;
       const h = hunt(x, y);
       if (!(h < h0)) return;
+      if (pastHisBest(u, x, y, hunt)) { u.followsBest = u.turnLog; return; }   /* __YOUR_BEST_MAN_LEADS__ (rule 640(c)): the weaker men follow their best man in */
       if (shooter && zocOn(u, x, y).length) return;   /* a shooter never walks into a man's reach to get nearer */
       const v = dz(x, y) * 1e3 + h + groundSteps(x, y) * 0.1 + f.best[k] * 1e-3; if (v < bv) { bv = v; best = { x: x, y: y }; } });
     return best;
@@ -4486,6 +4496,8 @@ const FIGHT = (function () {
     if (u && !u.begun) { u.begun = true; beginTurn(u); }
   }
   function beginTurn(u) {
+    /* __YOUR_BEST_MAN_LEADS__ (rule 640(c)): how many of his turns running ended held behind his best man (follow_turns, then he goes) */
+    u.followRun = u.followsBest !== undefined && u.followsBest === u.turnLog && u.btWhy === 'follows_his_best' ? (u.followRun | 0) + 1 : 0;
     /* THE UNDO VETO's memory (rule 176(b)): where his last turn began and whether he did anything in it */
     u.lastTurn = u.turnFrom ? { x: u.turnFrom.x, y: u.turnFrom.y, acted: S.log.slice(u.turnLog).some(function (e) { return e.id === u.id && /^(attack|reload|skill)$/.test(e.t); }) } : null;
     /* FATIGUE COMES BACK AT THE START OF HIS TURN, AND A REST BRINGS MORE (COMBAT [fatigue comes back every turn], rules 283, 285
@@ -6934,6 +6946,80 @@ const FIGHT = (function () {
       && (on[o.t.id] || (!!o.caught && o.caught.some(function (id) { return on[id]; }))); }).sort(function (a, b) { return b.value - a.value; })[0] || null;
   }
   /* ==== /__KILL_THE_HANDLER__ (its other lines are marked in nameFocus0, joinFrom, joinFocus and planTurn) ==== */
+  /* ==== __YOUR_BEST_MAN_LEADS__ (AUTO ONE 12/14, VAMILY rule 640(c), ask row 1144; Paolo 12/13: 'I have the main guy start off with
+     hella [stats]. He pretty much [can] take anything on his own and then for some reason he's not the first person taking the lead in
+     charge of killing a bunch of enemies, he's playing defensively, and then someone else with worse stats than him ends up in front
+     of the enemies rather than him. It's very strange'; records/BOHEMIA_AUTO_ONE_THE_BIG_BUTTON_AND_YOUR_BEST_MAN_LEADS_12_14_26.md).
+     MEASURED BEFORE (tools/bohemia_auto_one_who_leads.js, his day-52 road fight off the live demo, his main man made the one who can
+     take anything): in 12 seeded AUTO fights he was the first of his beside them 0 times and the front of his melee line when the lines
+     met 0 times, two tiles behind the nearest other man, even starting in the front column: his heavy plate walks a tile less and goes
+     late in the round, so every lighter man who acts before him walks past him. BATTLE BROTHERS FIRST (rule 499(h)): its own engage
+     brain (the Legends copy of ai_engage_melee) makes a long weapon WAIT while a front-rank man of its side is still to act
+     (IsWaitingBeforeMove), lets the man nearer the target take him (letOthersGoScore), and a player's line is the tanks in front and
+     the two-handers behind them ('2-handers with 2-tile items should advance behind the tanks', the wiki's orc-camp page). NOW, for his
+     side on AUTO: his BEST MAN is the melee man of his who drops the most of them before he falls (the blows of theirs he can take,
+     his health and armour over what one of their blows takes off him, times the share of a man of theirs his blows take a turn; a man
+     under hurt_below of his health never leads). Until his best man has met them (a man of theirs who stands in his reach), no man of
+     his who is clearly worse than him (his best man drops worse_by times as many) ends a walk nearer the fight than his best man stands,
+     nor walks in to a blow (unless the blow is a kill on offer, rule 332's own exception, or on a handler, rule 639(a)): the weaker men
+     follow and fill in; a crew of equals keeps its own brain (measured: holding equals back cost the big swing its chances, rule 551(a)).
+     His best man is never held back by the
+     line (rule 70b) or the long-chase veto (rule 332), it is his to lead. Once he has met them, or the lines have met anywhere (the
+     first blow in arm's reach, S.contact), the line fills in as before: nobody stands off while a friend is fighting. A shooter never
+     leads either but finds his shot from behind (rule 322): only a tile beside a man of theirs is past his best man for him. With a
+     handler of theirs on the field the whole team pushes through (rule 639(a) stands over this). Numbers: ours.auto_best_man_leads
+     (TUNING's). */
+  function leadRow() { const L = DB.ours && DB.ours.auto_best_man_leads ? R('ours.auto_best_man_leads') : null; return L && L.on ? L : null; }
+  /* the men of theirs he would face: standing, seen, not a decoy */
+  function facing(m) { return foes(m).filter(function (t) { return t.morale !== 'Fleeing' && !t.decoy && sideSees(m.side, t) && !!t.weapon; }); }
+  /* how many of them he drops before he falls, against what faces him (rule 640(c): 'health, armour and the damage he can do') */
+  function leadWorth(m) {
+    const them = facing(m); if (!them.length || !m.weapon) return 0;
+    const ms = strikeSkill(m.weapon); if (!ms) return 0;
+    let took = 0, gave = 0;
+    them.forEach(function (t) { const ts = strikeSkill(t.weapon); if (ts) took += hurtOn(t, m, ts).v; gave += hurtOn(m, t, ms).v / Math.max(1, t.hp + (t.armB || 0) + (t.armH || 0)); });
+    const n = them.length, lasts = (Math.max(0, m.hp) + (m.armB || 0) + (m.armH || 0)) / Math.max(1, took / n);
+    const blows = Math.max(1, Math.floor((m.apTurn || 9) / Math.max(1, skillAP(m.weapon, ms, m))));
+    return lasts * (gave / n) * blows;
+  }
+  /* who can lead (cached a turn): a melee man of his, not hurt below the row's line, not held by a net or a stun; his worth, 0 for a man who cannot */
+  function leadWorths(side) {
+    const L = leadRow(), key = S.round + ':' + S.idx + ':' + S.units.filter(onField).length;
+    if (S.leadKey === key && S.leadWorths) return S.leadWorths;
+    S.leadKey = key; S.leadWorths = {}; S.lead = null;
+    let bv = 0;
+    S.units.forEach(function (m) {
+      if (m.side !== side || !onField(m) || !fighter(m) || m.decoy || m.morale === 'Fleeing' || !m.weapon || isRanged(m.weapon) || isGun(m.weapon)) return;
+      if (m.netted || m.stunned || m.hp < L.hurt_below * Math.max(1, m.hpMax)) return;
+      const v = leadWorth(m); S.leadWorths[m.id] = Math.round(v * 1000) / 1000;
+      if (v > bv) { bv = v; S.lead = m.id; }
+    });
+    return S.leadWorths;
+  }
+  /* his best man on the field this turn: the one of them all who drops the most before he falls (the one the gate and the record name) */
+  function bestMan(side) { if (!leadRow() || side !== 'you') return null; leadWorths(side); return S.lead ? byId(S.lead) : null; }
+  /* he has met them: a man of theirs who stands is in his reach (or he stands in a ring) */
+  function hasMet(b) { return zocOn(b, b.x, b.y).length > 0 || foes(b).some(function (t) { return t.morale !== 'Fleeing' && !t.decoy && dist(t, b) <= reachOf(b.weapon); }); }
+  /* the tile x,y is past his best man (rule 640(c): 'a man plays back only when he is hurt or worse than the one beside him'): before the
+     lines meet, a man of his who is clearly worse than his best man (his best man drops worse_by times as many of them before he falls)
+     ends no walk nearer the fight than his best man stands (hl the ground alone), so his best man leads the whole line in; men of a
+     match, a crew of equals, keep their own brain */
+  function pastHisBest(u, x, y, hl) {
+    if (u.side !== 'you' || !fighter(u) || u.decoy || !leadRow()) return false;
+    if (S.contact || hasMet(u)) return false;   /* the lines have met (a blow in arm's reach has landed), or a man of theirs is on him already: the line fills in wherever the fight is */
+    if (handlersFor(u).length) return false;   /* rule 639(a) stands over it: with a handler of theirs on the field the whole team pushes through */
+    if ((u.followRun | 0) >= leadRow().follow_turns) return false;   /* he waits follow_turns of his turns at most, then he goes in, one turn as Battle Brothers waits once (rule 435(c): nobody stands a whole fight; measured: two let a man stand a whole short fight) */
+    /* a shooter never leads either, but he finds his shot from behind (rule 322): only a tile beside a man of theirs is past his best man for him */
+    const shooter = isRanged(u.weapon) || isGun(u.weapon);
+    if (shooter && !foes(u).some(function (t) { return t.morale !== 'Fleeing' && !t.decoy && Math.max(Math.abs(t.x - x), Math.abs(t.y - y)) <= 1; })) return false;
+    const b = bestMan(u.side); if (!b || b === u || hasMet(b)) return false;
+    const LW = S.leadWorths || {}, L = leadRow();
+    if (!shooter && LW[u.id] !== undefined && !(LW[b.id] >= L.worse_by * LW[u.id])) return false;   /* not clearly worse than him: no follower */
+    const hb = hl(b.x, b.y); if (!isFinite(hb)) return false;
+    return hl(x, y) < hb - L.follow_slack_tiles;
+  }
+  function isBestMan(u) { return u.side === 'you' && bestMan(u.side) === u; }
+  /* ==== /__YOUR_BEST_MAN_LEADS__ (its lines are marked in planTurn, aiStepAuto and neverIdle) ==== */
   /* the kept man still stands and some man of ours on the field could reach him on a whole turn; a man out of sight for a moment
      stays kept (he is named again once seen: nameFocus names only men his side sees) */
   function keptStands(side, k) {
@@ -7252,6 +7338,7 @@ const FIGHT = (function () {
          roof, so he climbs back only with the AP to shoot from it now */
       if (u.side === 'you' && u.lastTurn && !u.lastTurn.acted && x === u.lastTurn.x && y === u.lastTurn.y && (CA.on || u.ap - f.best[k] < strikeAP)) return;
       if (line && line.front !== null && hunt(x, y) <= line.front && hunt(x, y) < hunt(u.x, u.y)) return;
+      if (u.side === 'you' && pastHisBest(u, x, y, hunt)) return;   /* __YOUR_BEST_MAN_LEADS__ (rule 640(c)) */
       const ox = u.x, oy = u.y; u.x = x; u.y = y;
       const ok = foes(u).some(function (t2) { return inRange(u, t2) && sideSees(u.side, t2); });
       u.x = ox; u.y = oy;
@@ -7314,10 +7401,12 @@ const FIGHT = (function () {
     const f = reach(u), struck = S.log.slice(u.turnLog || 0).some(function (e) { return e.id === u.id && e.t === 'attack' && !e.free; });
     const fs = foes(u), far = rangeOf(u, w) + L[L.length - 1] * R('hit_chance.height.ranged_range_per_level');
     const tiles = [], keepUp = keepsRoof(u), lvHere = level(u.x, u.y);   /* AUTO HOLDS THE ROOF: while he posts up, only tiles on his storey or above */
+    const leadHl = leadRow() && u.side === 'you' ? huntField(u, true) : null;   /* __YOUR_BEST_MAN_LEADS__ (rule 640(c)): a shooter never walks past his best man either */
     Object.keys(f.best).forEach(function (k) {
       k = Number(k); const x = k % S.w, y = Math.floor(k / S.w);
       if ((x === u.x && y === u.y) || !fs.some(function (t) { return Math.max(Math.abs(t.x - x), Math.abs(t.y - y)) <= far; })) return;
       if (keepUp && level(x, y) < lvHere) return;
+      if (leadHl && pastHisBest(u, x, y, leadHl)) { u.followsBest = u.turnLog; return; }
       tiles.push({ x: x, y: y, cost: f.best[k], up: !!f.up[k] });
     });
     const done = function (v, full) { u._vantage = { key: key, v: v, full: full }; return v; };
@@ -7372,6 +7461,7 @@ const FIGHT = (function () {
       k = Number(k); const x = k % S.w, y = Math.floor(k / S.w);
       if (Math.max(Math.abs(x - t.x), Math.abs(y - t.y)) !== 1 || u.ap - f.best[k] < strikeAP || !attackAfter(u, f, k)) return;   /* rule 328 */
       if (zocOn(u, x, y).some(function (o) { return o !== t; })) return;
+      if (leadRow() && u.side === 'you' && pastHisBest(u, x, y, huntField(u, true))) return;   /* __YOUR_BEST_MAN_LEADS__ (rule 640(c)) */
       u.x = x; u.y = y; const ok = canStrike(u, t), v = ok ? expected(u, t) : 0; u.x = ox; u.y = oy;
       if (ok && v > bs) { bs = v; best = { x: x, y: y }; }
     });
@@ -7605,6 +7695,8 @@ const FIGHT = (function () {
        tile is a blow from that tile) */
     const ring = zocOn(u, u.x, u.y), closeTiles = [], dig = digsIn(u);   /* __AUTO_KNOWS_ITS_MAN__: the tiles a club man could close in on; 428(d) */
     let closeLine = null;
+    /* __YOUR_BEST_MAN_LEADS__ (rule 640(c)): a tile past his best man, on the ground alone (asked once a plan); his best man himself leads */
+    let leadHl = null; const past = function (x, y) { if (!leadRow() || u.side !== 'you') return false; if (!leadHl) leadHl = huntField(u, true); return pastHisBest(u, x, y, leadHl); }, leads = isBestMan(u);
     let zone = 0, pass = 1;
     ring.forEach(function (f) { const b = hurtOn(f, u, strikeSkill(f.weapon)); zone += b.v; pass *= 1 - b.p; });
     /* a man in a ring of theirs does not walk out of it through the free swings (Battle Brothers' own; Footwork is how he leaves) */
@@ -7627,21 +7719,23 @@ const FIGHT = (function () {
             const near = function (q) { return foes(u).filter(function (t) { return t.morale !== 'Fleeing' && sideSees(u.side, t); }).reduce(function (m, t) { return Math.min(m, dist(q, t)); }, Infinity); };
             /* AUTO HOLDS THE FORMATION (rule 70b): before the lines meet he closes up TO his line, never past the middle of his melee men */
             if (!closeLine) { const hl = huntField(u, true); closeLine = { h: hl, L: lineOf(u, hl) }; }
-            const inLine = S.contact || closeLine.L.mid === null || closeLine.h(x, y) >= closeLine.L.mid;
-            if (inLine && near({ x: x, y: y }) < near(u)) closeTiles.push({ x: x, y: y });
+            const inLine = S.contact || leads || closeLine.L.mid === null || closeLine.h(x, y) >= closeLine.L.mid;   /* rule 640(c): his best man is never held by the line */
+            if (inLine && near({ x: x, y: y }) < near(u) && !past(x, y)) closeTiles.push({ x: x, y: y });
           }
           return;
         }
-        const chase = u.side === 'you' && longChase(u, x, y, fld.best[k]);
+        const chase = u.side === 'you' && !leads && longChase(u, x, y, fld.best[k]);   /* rule 640(c): his best man leads the charge, the long walk in is his */
+        const pastB = past(x, y);
         /* WHERE TO CLIMB (rule 332 amended, ask line 334): a roof his walk climbs onto gives no blow this turn (rule 328); it is
            worth what his next turn can do from it (its storeys' hit and range), against what he takes up there */
         if (!attackAfter(u, fld, k)) {
-          if (fld.up && fld.up[k] && !climbedNow(u) && !chase) opts.push({ kind: 'climb', deal: 0, gone: {}, pk: 0, fat: 0, E: { x: x, y: y }, value: -dangerOn(u, x, y, P, null), act: function () { u.btMoves++; return moveTo(u, x, y); } });
+          if (fld.up && fld.up[k] && !climbedNow(u) && !chase && !pastB) opts.push({ kind: 'climb', deal: 0, gone: {}, pk: 0, fat: 0, E: { x: x, y: y }, value: -dangerOn(u, x, y, P, null), act: function () { u.btMoves++; return moveTo(u, x, y); } });
           return;
         }
         const left = u.ap - fld.best[k];
         standIn(u, x, y, left, function () { return blowsHere(u, B, dw); }).forEach(function (o) {
           if (chase && o.pk < B.kill_on_offer) return;   /* NO LONG CHASE (rule 332): a far walk into their clubs only for a kill on offer */
+          if (pastB && o.pk < B.kill_on_offer && !(o.t && handlerOf(o.t) > 0)) return;   /* __YOUR_BEST_MAN_LEADS__ (rule 640(c)): no walk in past his best man before he has met them, but for a kill on offer or a handler (639(a)) */
           if (runOnly(o) && o.pk < B.kill_on_offer) return;   /* COMBAT 7: no walk for a blow on a runner while a man of theirs stands within reach, unless it drops him (a kill on offer, rule 332) */
           if (dig && nearFoe(u, x, y) < nearFoe(u, u.x, u.y) && o.pk < B.kill_on_offer) return;   /* rule 428(d): outmatched, he does not close for a blow */
           o.walk = true; add(o, { x: x, y: y }, pass, zone, function () { u.btMoves++; return moveTo(u, x, y); });
@@ -8203,11 +8297,14 @@ const FIGHT = (function () {
         /* rule 332: NO LONG CHASE (a walk of chase_tiles or more this turn ending where chase_reach of their clubs swing at him) */
         if (u.side === 'you' && A.best_turn && sc > -Infinity && longChase(u, x, y, f.best[k])) sc = -Infinity;
         if (ranged && !A.advance && !aside && foes(u).some(function (fo) { return sideSees(u.side, fo); })) sc = -Infinity;
-        if (A.keep_formation && coming && !(u.side === 'you' && S.contact) && line && line.mid !== null && sc > -Infinity) {   /* the line is for the approach, against men who come to it (rule 188): once the lines meet his men close in, and a thrower or a gunman left alone is run down */
+        if (A.keep_formation && coming && !(u.side === 'you' && S.contact) && !(u.side === 'you' && isBestMan(u)) && line && line.mid !== null && sc > -Infinity) {   /* rule 640(c): his best man leads, the line is the others' */   /* the line is for the approach, against men who come to it (rule 188): once the lines meet his men close in, and a thrower or a gunman left alone is run down */
           if (hl(x, y) < line.mid - (depth - 1)) sc = -Infinity;           /* never run out ahead of the line */
           else sc += friends(u).filter(function (fr) { return fr !== u && dist(fr, ghost) === 1; }).length;
         }
       }
+      /* __YOUR_BEST_MAN_LEADS__ (rule 640(c)): before his best man has met them, no other melee man of his walks past him (to a blow or not),
+         but for a blow on a handler (rule 639(a)); where he stands is no walk */
+      if (sc > -Infinity && u.side === 'you' && !(x === u.x && y === u.y) && pastHisBest(u, x, y, hl) && !tgts.some(function (t2) { return handlerOf(t2) > 0; })) { sc = -Infinity; u.followsBest = u.turnLog; }
       if (A.high_ground && sc > -Infinity) sc += heightGain(x, y, u, ranged);
       /* __THE_SHIELD_HOLDS__: the tile he will fight from (now, or next turn when he cannot strike this one) counts extra_ring_steps
          steps farther a ring of theirs past the first (Battle Brothers' tileScore -= zocs x EngageMultipleOpponentsPenalty) */
@@ -8262,7 +8359,7 @@ const FIGHT = (function () {
     let roofHeld = false;
     if (u.side === 'you' && !digW) { const fb = neverIdle(u, f, hunt); if (fb && moveTo(u, fb.x, fb.y)) return true; roofHeld = !!(fb && holdsRoof(u, fb.x, fb.y)); }
     if (aiLast(u)) return true;
-    if (u.side === 'you' && !actedNow(u)) u.btWhy = roofHeld ? 'posts_up' : 'no_tile_nearer';   /* rule 435(d): every turn of his that ends with nothing says why */
+    if (u.side === 'you' && !actedNow(u)) u.btWhy = roofHeld ? 'posts_up' : u.followsBest === u.turnLog ? 'follows_his_best' : 'no_tile_nearer';   /* rule 640(c): he waits for his best man to go in first */   /* rule 435(d): every turn of his that ends with nothing says why */
     endTurn(u); return false;
   }
 
@@ -8337,7 +8434,8 @@ const FIGHT = (function () {
     saveFormation: saveFormation, readFormation: readFormation, forgetFormation: forgetFormation, formationNow: formationNow, FORMATION_KEY: FORMATION_KEY,
     /* __PICK_A_LINE__ */ lineUse: lineUse, lineNew: lineNew, toCamp: toCamp, fromCamp: fromCamp, linesNow: linesNow, standingMen: standingMen,
     toldOf: toldOf, toldKind: toldKind, memberKind: memberKind, bandFits: bandFits,   /* BESTIARY ELEVEN (rule 554): what the door told, for the map's roll and the gate */
-    _t: { /* COMBAT FIFTEEN: __KILL_THE_HANDLER__, for its gate */ handlerOf: handlerOf, pushOk: pushOk, heavyMan: heavyMan, freeSwings: freeSwings, /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, /* COMBAT THIRTEEN: the job's rule, for its gate */ jobAllows: jobAllows, meleeInTwoWalks: meleeInTwoWalks, /* PERKS 5: THE PART BRINGS ITS PERK, for its gate */ IMP: IMP, kneeCarries: kneeCarries, staggers: staggers, armSlow: armSlow, holdsOn: holdsOn, flashMark: flashMark, deafTo: deafTo, heartHeld: heartHeld, heartsSettle: heartsSettle, shout: shout, sideSees: sideSees, swapCost: swapCost, spendRound: spendRound, rallyable: rallyable, skillTargets: skillTargets, burstOn: burstOn, champNamed: champNamed /* ARMORY 5: a champion's named piece of his own gun, for THE GUNS GROW UP */, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, cartThreat: cartThreat, dir8Of: dir8Of, reachUp: reachUp, /* STAFF 5: the cart turned to the gun */ neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, tierMix: tierMix, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, arcsOver: arcsOver, steadyBy: steadyBy, slips: slips, movable: movable, pushes: pushes, daze: daze, dazedMult: dazedMult, bellRings: bellRings, pickLimb: pickLimb, finish: finish, gapShare: gapShare, pullFree: pullFree, digsDeep: digsDeep, winded: winded, spendBreath: spendBreath, attention: attention, bloodUp: bloodUp, breakGuard: breakGuard, sledgeBreaks: sledgeBreaks, lightRag: lightRag, hookDoor: hookDoor, fireAt: fireAt, injure: injure, fatMax: fatMax, coverDef: coverDef,   /* PERKS 4 */ shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
+    _t: { /* COMBAT FIFTEEN: __KILL_THE_HANDLER__, for its gate */ handlerOf: handlerOf, pushOk: pushOk, heavyMan: heavyMan, freeSwings: freeSwings,
+      /* AUTO ONE: __YOUR_BEST_MAN_LEADS__, for its gate and the benches */ bestMan: bestMan, leadWorth: leadWorth, pastHisBest: pastHisBest, hasMet: hasMet, handlersFor: handlersFor, leadField: function (u) { return huntField(u, true); }, /* STAFF 4 (rule 502(d)): the camp's fear of guns, for its gate */ isRanged: isRanged, /* COMBAT THIRTEEN: the job's rule, for its gate */ jobAllows: jobAllows, meleeInTwoWalks: meleeInTwoWalks, /* PERKS 5: THE PART BRINGS ITS PERK, for its gate */ IMP: IMP, kneeCarries: kneeCarries, staggers: staggers, armSlow: armSlow, holdsOn: holdsOn, flashMark: flashMark, deafTo: deafTo, heartHeld: heartHeld, heartsSettle: heartsSettle, shout: shout, sideSees: sideSees, swapCost: swapCost, spendRound: spendRound, rallyable: rallyable, skillTargets: skillTargets, burstOn: burstOn, champNamed: champNamed /* ARMORY 5: a champion's named piece of his own gun, for THE GUNS GROW UP */, staffShotsAt: staffShotsAt, staffGunOf: staffGunOf, cartThreat: cartThreat, dir8Of: dir8Of, reachUp: reachUp, /* STAFF 5: the cart turned to the gun */ neverIdle: neverIdle, reach: reach, nearFoe: nearFoe, actedNow: actedNow, expected: expected, nerve: check /* __EACH_ORIGIN_ITS_OWN__: the morale check, for the origins' gate */, keepsRoof: keepsRoof, holdsRoof: holdsRoof, roofSeen: roofSeen, tightFight: tightFight, bestTurn: bestTurn, inRange: inRange, wornWeight: wornWeight, weightClass: weightClass, walkCap: walkCap, walkLeft: walkLeft, dangerOn: dangerOn, threatReach: threatReach, longChase: longChase, endSpend: endSpend, sparkDanger: sparkDanger, fearsSpark: fearsSpark, sparkHurt: sparkHurt, burnTick: burnTick, byWall: byWall, unitAt: unitAt, hook: hook, hookTarget: hookTarget, hasHook: hasHook, attackAfter: attackAfter, vantage: vantage, chaseRun: chaseRun, worthChase: worthChase, blowWorth: blowWorth, nameFocus: nameFocus, focusOf: focusOf, killOdds: killOdds, deathWorth: deathWorth, threatOf: threatOf, blowsOn: blowsOn, joinFrom: joinFrom, bothHands: bothHands, beginTurn: beginTurn, turnOver: turnOver, moraleCheck: check, rangeMin: rangeMin, rangeLo: rangeLo, pistolShot: pistolShot, dealKit: dealKit, rollShift: rollShift, fall: fall, deathChance: deathChance, cropToParty: cropToParty, ledBy: ledBy, softness: softness, partyFor: partyFor, tierPhase: tierPhase, tierMix: tierMix, bandOf: bandOf, bandFor: bandFor, zoneCols: zoneCols, rowsOf: rowsOf, litAt: litAt, darkAt: darkAt, sees: sees, sightBlock: sightBlock, vision: vision, passable: passable, bestTarget: bestTarget, lineOf: lineOf, huntField: huntField, climb: climb, level: level, arche: arche, PK: PK, rangeOf: rangeOf, onSkill: onSkill, whipLanded: whipLanded, lasts: lasts, nimbleShare: nimbleShare, wornRaw: wornRaw, xpShare: xpShare, readCut: readCut, arcsOver: arcsOver, steadyBy: steadyBy, slips: slips, movable: movable, pushes: pushes, daze: daze, dazedMult: dazedMult, bellRings: bellRings, pickLimb: pickLimb, finish: finish, gapShare: gapShare, pullFree: pullFree, digsDeep: digsDeep, winded: winded, spendBreath: spendBreath, attention: attention, bloodUp: bloodUp, breakGuard: breakGuard, sledgeBreaks: sledgeBreaks, lightRag: lightRag, hookDoor: hookDoor, fireAt: fireAt, injure: injure, fatMax: fatMax, coverDef: coverDef,   /* PERKS 4 */ shieldDef: shieldDef, braced: braced, hitTheDeck: hitTheDeck, flatCut: flatCut, getUp: getUp, keepOut: keepOut, doorCover: doorCover, cutBack: cutBack, riposte: riposte, shakeOff: shakeOff, shoutHears: shoutHears, bleedTick: bleedTick, walkedThisTurn: walkedThisTurn, hides: hides, pushTile: pushTile, experience: experience, hitDamage: hitDamage, stepCost: stepCost, curIni: curIni, gearFat: gearFat, skillAP: skillAP, skillFat: skillFat, apply: apply,
       makeUnit: makeUnit, pickPerks: pickPerks, perksByName: perksByName, perkRow: perkRow, squeezes: squeezes, bleedTick: bleedTick,
       /* COMBAT FOURTEEN (rule 591): the nerve's rules, for THE NERVE MATTERS */
       nerve: { leaderOf: leaderOf, wonDuel: wonDuel, surroundCheck: surroundCheck, outnumberCheck: outnumberCheck, sweepHeart: sweepHeart, moodOn: moodOn, moodStep: moodStep, ripple: ripple, check: check } }
@@ -8737,6 +8835,7 @@ function sheetsHeldSweep(now, resting) {
 function sheetsRest(now) {
   if (window.__SHEETS_WHOLE) return;
   if (!UI.restLetGo) { UI.restLetGo = true; try { poseSweep(now, 0); } catch (_e) {} }
+  try { cellsSweep(now, true); } catch (_e) {}   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__: a facing that was on its way when the end screen came up goes as it lands */
   sheetsHeldSweep(now, true);
 }
 /* ==== /__THE_SHEETS_ARE_PACKED__ ==== */
@@ -9519,8 +9618,9 @@ window.FIGHT_PICS = function () {
   let body = 0, ground = 0, pose = 0, whole = 0, wholeN = 0;
   Object.keys(UI.imgs || {}).forEach(function (k) { if (/^fight_rig\//.test(k)) body += px(UI.imgs[k]); else ground += px(UI.imgs[k]); });
   Object.keys(HOLD.ims).forEach(function (k) { pose += px(HOLD.ims[k].b); });
+  let cells = 0; Object.keys(CELLS.by).forEach(function (k) { const E = CELLS.by[k]; if (E.P) { pose += px(E.P); cells++; } });   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__: the held sheets as their facings' cells */
   if (UI.darkOf) UI.darkOf.forEach(function (m) { Object.keys(m).forEach(function (k) { if (!/^lum/.test(k)) { whole += px(m[k]); wholeN++; } }); });
-  const out = { body: mb(body), pose: mb(pose), poseSheets: Object.keys(HOLD.ims).length, poseLetGo: UI.poseLetGo || 0, night: +(NIGHT.bytes / 1048576).toFixed(1), nightCells: NIGHT.cells.size,
+  const out = { body: mb(body), pose: mb(pose), poseSheets: Object.keys(HOLD.ims).length + cells, cellSheets: cells, poseLetGo: UI.poseLetGo || 0, night: +(NIGHT.bytes / 1048576).toFixed(1), nightCells: NIGHT.cells.size,
     hurt: +(HURT.bytes / 1048576).toFixed(1), hurtCells: HURT.cells.size,
     nightWhole: mb(whole), nightWholeN: wholeN, ground: mb(ground), faces: UI.facePool ? UI.facePool.size : 0, cuts: UI.sheetCuts | 0, back: UI.sheetsBack | 0 };
   out.held = +(out.body + out.pose + out.night + out.nightWhole + out.hurt).toFixed(1);   /* the decoded bitmaps a phone cannot purge */
@@ -11727,6 +11827,45 @@ function spentCheck(u, now) {
   if (now - UI.spent.at < beatMs() * SPENT_BEATS) return true;   /* the beat that shows why: nothing else moves */
   hideSpent(); FIGHT.endTurn(u); take(); hud(); return true;
 }
+/* ==== __THE_BIG_BUTTON_SPLITS__ AND __TAP_A_MAN_TO_TAKE_HIM_BACK__ (AUTO ONE 12/14, VAMILY rule 640(a)(b), ask rows 1142 and 1143;
+   Paolo 12/13: 'I also want the auto combat button to be bigger maybe like where there would be like that big turn button maybe you can
+   be split in half for the auto combat and the [end turn] they can share that space... when it's running, you can click it to stop
+   it'; 'if auto combat [is on] but then I click on a man, the auto combat will stop when it gets to that man's turn, so I can easily
+   jump in'; records/BOHEMIA_AUTO_ONE_THE_BIG_BUTTON_AND_YOUR_BEST_MAN_LEADS_12_14_26.md). The phone's big row is two halves, END TURN
+   and AUTO (slices/bohemia_phone.js .fbig); while AUTO runs a tap on either half stops it at once (autoOff). While AUTO runs, a tap on
+   one of his men marks him (UI.takeBack, a ring of his hand's amber round his face, drawFace); AUTO plays on until that man's turn
+   comes, then stops and the turn is his (takeBackDue, in the director and in AUTO's think-ahead); a second tap on him takes the mark
+   off. Nothing else changes: the fight's pace, the camera, the other men. ==== */
+function autoOff(why) {
+  if (!UI.auto) return false;
+  UI.auto = false; UI.finish = false; UI.pend = null; UI.skillMode = null; UI.sweep = null; UI.takeBack = {};
+  (UI.autoOffs = UI.autoOffs || []).push({ why: why, round: FIGHT.S.round, at: Math.round(performance.now()) });
+  return true;
+}
+/* his man under a tap (his tile, his body, or the face over his head), on the field and his to play */
+function hisManAt(px, py) {
+  const S = FIGHT.S, p = tileAt(px, py), th = UI.th * UI.zoom, hgt = manH();
+  const his = S.units.filter(function (v) { return v.side === 'you' && FIGHT.onField(v) && FIGHT.fighter(v) && !v.decoy; });
+  /* the face first: it floats over his head, on the tile north of him, where another man may stand */
+  const face = his.filter(function (v) { const B = v._faceBox; return !!B && B.x !== undefined && B.at !== undefined && px >= B.x && px <= B.x + B.w && py >= B.y && py <= B.y + B.h; })[0]; if (face) return face;
+  const onTile = his.filter(function (v) { return v.x === p.x && v.y === p.y; })[0]; if (onTile) return onTile;
+  return his.filter(function (v) {
+    const X = sx((v.x + .5 + stagger(v.y)) * UI.tw), Yf = sy((v.y + .9) * UI.th);
+    return Math.abs(px - X) <= Math.max(hgt * .28, UI.tw * UI.zoom * .3) && py <= Yf + th * .1 && py >= Yf - hgt;
+  }).sort(function (a, b) { return b.y - a.y; })[0] || null;
+}
+function takeBackToggle(v) {
+  UI.takeBack = UI.takeBack || {};
+  if (UI.takeBack[v.id]) delete UI.takeBack[v.id]; else UI.takeBack[v.id] = true;
+  (UI.takeBackLog = UI.takeBackLog || []).push({ id: v.id, on: !!UI.takeBack[v.id], round: FIGHT.S.round });
+  sfx('ui_tap'); return !!UI.takeBack[v.id];
+}
+function takeBackDue(u) { return !!UI.auto && !!u && u.side === 'you' && !!UI.takeBack && !!UI.takeBack[u.id] && FIGHT.fighter(u) && u.morale !== 'Fleeing' && !FIGHT.S.retreat && !FIGHT.S.over && !FIGHT.S.deploy; }
+function takeBackNow(u) {
+  autoOff('take_back');
+  (UI.tookBack = UI.tookBack || []).push({ id: u.id, round: FIGHT.S.round, idx: FIGHT.S.idx, ap: u.ap, apTurn: u.apTurn });
+  UI.turnKey = null; hud(); return true;
+}
 /* ---------------- the director: whose turn, what happens next ---------------- */
 function crewControlled(u) { return u && u.side === 'you' && FIGHT.fighter(u) && !UI.auto && u.morale !== 'Fleeing' && !FIGHT.S.retreat; }   /* __THE_STAFF_FIGHT_TOO__ (C9): the camp is never his hand's */
 function tick(now) {
@@ -11768,6 +11907,7 @@ function tick(now) {
   roundFit();
   const u = FIGHT.current();
   if (!u) return;
+  if (takeBackDue(u)) takeBackNow(u);   /* __TAP_A_MAN_TO_TAKE_HIM_BACK__ (rule 640(b)): AUTO stops at his marked man's turn; it is his */
   /* __THE_LAST_HIT_ON_THE_CARD__ (FIGHT SCREEN THREE 11/20; the library's Rogue Fable IV page, rule 3: last turn's damage drawn on the bar):
      what a man had when his turn ended (at the bell for everyone), so his card can show what was taken since */
   if (UI.lastMan !== u) { const p0 = UI.lastMan; if (p0) { p0._hpEnd = Math.max(0, p0.hp); p0._armEnd = p0.armB + p0.armH; } UI.lastMan = u; }
@@ -11873,6 +12013,7 @@ function thinkAhead(now) {
   if (UI.anim.length !== 1 || a.at === undefined || S.over || S.deploy || now < UI.openUntil || (UI.glide && UI.glide.hold) || UI.skip || UI.aheadOf === a) return;
   if (a.at + a.dur - now > Math.min(beatMs() * AHEAD_BEATS, AHEAD_MS)) return;
   const u = FIGHT.current(); if (!u || crewControlled(u)) return;
+  if (takeBackDue(u)) { takeBackNow(u); return; }   /* __TAP_A_MAN_TO_TAKE_HIM_BACK__ (rule 640(b)): his marked man's turn is never thought ahead */
   /* a new round is framed first (its glide holds only with a man off the glass); a man off the glass waits for the camera only
      when it has somewhere to go (follow's own test) */
   if (roundFit() || (UI.glide && UI.glide.hold)) return;
@@ -12162,13 +12303,15 @@ function oddsTint(v) {
   return { green: false, a: C.alpha_min + span * Math.min(1, (C.turn - v) / Math.max(1e-6, C.turn)) };
 }
 function autoFace() {
-  const b = document.getElementById('bauto'), g = oddsGlow(), want = UI.finish ? 'FINISH' : 'AUTO';
-  if (b.dataset.face !== want) { b.dataset.face = want; b.innerHTML = '<i class="tint"></i>AUTO' + (UI.finish ? '<span class="odds">FINISHING</span>' : ''); b.dataset.tint = ''; }
+  /* __THE_BIG_BUTTON_SPLITS__ (AUTO ONE, rule 640(a)): running, it says what a tap does, STOP (and FINISHING when it finishes); off, AUTO */
+  const b = document.getElementById('bauto'), g = oddsGlow(), want = UI.auto ? (UI.finish ? 'FINISH' : 'STOP') : 'AUTO';
+  if (b.dataset.face !== want) { b.dataset.face = want; b.innerHTML = '<i class="tint"></i>' + escW(fword(UI.auto ? 'big.auto_stop' : 'big.auto')) + (UI.auto && UI.finish ? '<span class="odds">' + escW(fword('big.auto_finishing')) + '</span>' : ''); b.dataset.tint = ''; }
   const t = UI.auto || FIGHT.S.over ? null : oddsTint(oddsValue()), tk = t ? (t.green ? 'g' : 'r') + t.a.toFixed(2) : '';
   if (b.dataset.tint !== tk) { b.dataset.tint = tk; const el = b.querySelector('.tint');
     if (el) el.style.backgroundColor = t ? (t.green ? 'rgba(46,160,67,' : 'rgba(208,48,32,') + t.a.toFixed(3) + ')' : 'rgba(0,0,0,0)'; }
   b.classList.toggle('glow', g); if (g) { b.style.setProperty('--beat', beatMs() + 'ms'); teachSoon('auto'); }
 }
+function escW(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 /* (e) the fight kept: one copy on the phone, the start of his last turn; the same fight (the same hand-over) reads it back */
 function keptKeyOf(o) {
   const pick = {}; ['company', 'party', 'band', 'kind', 'district', 'cell', 'cap', 'night', 'act', 'board', 'days', 'seed', 'flat', 'endgame', 'power'].forEach(function (k) { if (o[k] !== undefined) pick[k] = o[k]; });
@@ -13251,7 +13394,7 @@ function holdLook(L) {
   if (L._key === undefined) L._key = Object.keys(DB.rig.looks).filter(function (k) { return DB.rig.looks[k] === L; })[0] || null;
   const e = L._key && M.looks[L._key]; if (!e) return null;
   let d = HOLD.looks[L._key];
-  if (!d) { d = HOLD.looks[L._key] = { d: null }; fetch('rig_hold/' + e.json, FRESH).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { d.d = j; }, function () {}); }
+  if (!d) { d = HOLD.looks[L._key] = { d: null }; fetch('rig_hold/' + e.json, FRESH).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { cellsFacingsHold(j); d.d = j; }, function () {}); }   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__: its cells' facings read once */
   return d.d;
 }
 /* a sheet, decoded once and held as an ImageBitmap (as the rig sheets are) */
@@ -13275,6 +13418,178 @@ function holdImg(file, dir) {
   e.at = performance.now();   /* __AUTO_AT_4X_NEVER_CRASHES__: drawn now (the clock, never the frame's: a draw outside the frames counts) */
   return e.b;
 }
+/* ==== __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__ (MEMORY ONE 12/14/26, ask row 1170; Paolo 12/14: 'when i use the formation that people like
+   showed up invisible'; the coordinator's brief: 'only the moves a man uses in a fight... never decode what is not on the glass').
+   MEASURED (tools/bohemia_memory_one_the_fight_people.js, his late save, twelve of his against the road's band, 23 men, 60 s on AUTO,
+   every draw of a sheet read through sheetDraw; records/BOHEMIA_MEMORY_ONE_THE_MEN_FROM_CAMP_12_14_26.md s4): the fight's frame held
+   406 MB of pictures at its peak; the held, idle and melee sheets were 210 MB of it and the men drew from 12 MB of their cells. Each of
+   those sheets is EIGHT FACINGS of every move a look has; a man in a fight faces two or three ways. NOW those sheets are held as packed
+   sheets of only the FACINGS a man of that look has been drawn in (every move in a facing, so a new move in a facing he holds is
+   there): a sheet's file is decoded off the glass, the cells of its wanted facings copied into a small atlas, the file's picture let
+   go. Each cell keeps one place on the sheet for the fight (its own slot of a grid), so every reader that knows a packed sheet (the
+   night, the hurt, his armour's line, the finish, the red flash) reads it the same as the main sheets. A cell of a facing not held yet
+   is not drawn from it: the caller draws him AS BEFORE (his still, his carry, the fight sheet's own clip), the way every man was drawn
+   until these sheets were first in, and the facing is added off the glass (six decodes at a time). A facing not drawn for
+   CELLS_KEEP_MS goes at its sheet's next decode; a sheet not drawn for CELLS_SHEET_MS goes whole (poseSweep). The sheets are the same pixels: nothing is
+   resized. window.__SHEETS_HELD_WHOLE: the old way (whole sheets, a gate's plant). ==== */
+const CELLS = { by: {}, dirs: {}, q: [], qa: [], ms: 0, msMax: 0, busy: 0, built: 0, failed: 0, hit: 0, missed: 0, swept: 0, heldBack: 0 };
+window.__CELLS = CELLS;
+const CELLS_COLS = 32, CELLS_AT_ONCE = 6, CELLS_KEEP_MS = 10000, CELLS_SHEET_MS = 12000;   /* a facing not drawn in CELLS_KEEP_MS goes at its sheet's next decode; a sheet not drawn in CELLS_SHEET_MS goes */
+/* which facing each cell of a sheet is drawn in: read off the look's own tables (any list of eight cell numbers is one per facing) */
+function cellsWalk8(x, cb) {
+  if (!x || typeof x !== 'object') return;
+  if (Array.isArray(x) && x.length === 8 && x.every(function (n) { return n === null || typeof n === 'number'; })) { cb(x); return; }
+  if (Array.isArray(x)) { x.forEach(function (y) { cellsWalk8(y, cb); }); return; }
+  Object.keys(x).forEach(function (k) { cellsWalk8(x[k], cb); });
+}
+function cellsFacings(url, n, tables) {
+  let D = CELLS.dirs[url];
+  if (!D) { D = CELLS.dirs[url] = new Int8Array(n); D.fill(-1); }
+  tables.forEach(function (t) { cellsWalk8(t, function (a) { for (let f = 0; f < 8; f++) { const i = a[f]; if (typeof i === 'number' && i >= 0 && i < D.length && D[i] < 0) D[i] = f; } }); });
+  return D;
+}
+/* a held look's tables (slices/rig_hold/<look>.json), a melee look's (slices/rig_melee/<look>.json) */
+function cellsFacingsHold(j) {
+  try { if (j && j.sheet && j.sheet.cells) cellsFacings('rig_hold/' + j.sheet.file, j.sheet.cells.length, [j.clips]);
+    if (j && j.guns && j.guns.cells) cellsFacings('rig_hold/' + j.guns.file, j.guns.cells.length, [j.guns.clips]); } catch (_e) {}
+}
+function cellsFacingsMelee(j) {
+  try {
+    if (!j) return;
+    Object.keys(j.clips || {}).forEach(function (n) { const c = j.clips[n], sh = c && j.sheets && j.sheets[c.g]; if (sh && sh.cells) cellsFacings('rig_melee/' + sh.file, sh.cells.length, [c.k]); });
+    const P = j.props; if (!P || !P.by) return;
+    Object.keys(P.by).forEach(function (q) { Object.keys(P.by[q]).forEach(function (clip) { const pk = P.by[q][clip], ps = pk && P.sheets && P.sheets[pk.l];
+      if (ps && ps.cells) cellsFacings('rig_melee/' + ps.file, ps.cells.length, [pk.k]); }); });
+  } catch (_e) {}
+}
+/* cell i of a sheet at its own place for the fight: its slot of the grid, its offsets as the file's */
+function cellsGrid(cells) {
+  let cw = 1, ch = 1; cells.forEach(function (c) { if (c) { cw = Math.max(cw, c[2] | 0); ch = Math.max(ch, c[3] | 0); } });
+  return { cw: cw, ch: ch, cols: CELLS_COLS, rows: Math.max(1, Math.ceil(cells.length / CELLS_COLS)) };
+}
+function cellsV(E, i) { const c = E.cells[i], G = E.grid; return [(i % G.cols) * G.cw, Math.floor(i / G.cols) * G.ch, c[2], c[3]].concat(c.slice(4)); }
+/* the picture and the cell to draw it by, or null: not held yet (the caller draws him as before; the facing comes off the glass) */
+function cellsEntry(url, cells) {
+  let E = CELLS.by[url];
+  if (E && E.cells !== cells && E.cells.length !== cells.length) { if (E.P) sheetGo(E.P); E = null; }   /* another table for the same file: anew */
+  if (!E) E = CELLS.by[url] = { url: url, cells: cells, n: cells.length, grid: cellsGrid(cells), P: null, held: null, heldF: null,
+    want: new Set(), wantI: new Set(), at: new Float64Array(9), busy: false, blob: null, v: [] };
+  return E;
+}
+function cellGet(url, cells, i) {
+  if (!cells || !cells[i]) return null;
+  const E = cellsEntry(url, cells), now = performance.now(), D = CELLS.dirs[url], f = D && D[i] >= 0 ? D[i] : 8;
+  E.seen = now; E.at[f] = now;
+  if (E.P && E.held[i]) { CELLS.hit++; return { img: E.P, c: E.v[i] || (E.v[i] = cellsV(E, i)), i: i }; }
+  CELLS.missed++;
+  if (f < 8) E.want.add(f); else E.wantI.add(i);   /* a cell no facing names: itself */
+  cellsAsk(E);
+  return null;
+}
+/* HIS LAST CELL FOR A MOMENT: a man whose new facing is not held yet is drawn in the cell he was drawn in a moment ago (his last
+   key, his last facing) for up to CELLS_HOLD_MS, never his plain still in between: he turns a few frames late, never pops. One
+   answer for the whole man in a frame (v._cm): his body held back holds his gun and his things back with it; his body drawn new and
+   a thing of his not in yet draws him as before (the caller's null). UI.manNow is the man being drawn (blitManNow). */
+const CELLS_HOLD_MS = 400;
+function cellsLast(v, url) {
+  const L = v && v._cl && v._cl[url], E = L && CELLS.by[url]; if (!E || !E.P || !E.held[L[0]] || performance.now() - L[1] > CELLS_HOLD_MS) return null;
+  return { img: E.P, c: E.v[L[0]] || (E.v[L[0]] = cellsV(E, L[0])) };
+}
+function cellsMan(url, r) {
+  const v = UI.manNow; if (!v) return r;
+  if (v._cm === 'held') { const L = cellsLast(v, url); CELLS.heldBack++; return L; }   /* the man is held back this frame: every layer of him */
+  if (r) {
+    if (v._cm == null) {   /* his first layer this frame: a new facing is his only once every sheet he was drawn from a moment ago has it too */
+      const D = CELLS.dirs[url], f = D && D[r.i] >= 0 ? D[r.i] : -1, now = performance.now();
+      let ready = true;
+      if (f >= 0 && v._cl) for (const u in v._cl) { if (u === url || now - v._cl[u][1] > CELLS_HOLD_MS) continue; const E = CELLS.by[u]; if (E && !(E.heldF && E.heldF.has(f))) { ready = false; if (E.heldF) { E.want.add(f); cellsAsk(E); } break; } }
+      if (!ready) { const L = cellsLast(v, url); if (L) { v._cm = 'held'; CELLS.heldBack++; return L; } }
+      v._cm = 'hit';
+    }
+    const cl = v._cl || (v._cl = {}), was = cl[url]; if (was) { was[0] = r.i; was[1] = performance.now(); } else { cl[url] = [r.i, performance.now()]; v._clN = (v._clN | 0) + 1; } return r;
+  }
+  if (v._cm == null) { const L = cellsLast(v, url); if (L) { v._cm = 'held'; CELLS.heldBack++; return L; } v._cm = 'miss'; }
+  return null;
+}
+/* [picture, cell] for a held, melee or idle sheet's cell i (the old way: the whole sheet and the file's cell) */
+function cellPair(file, dir, cells, i) {
+  if (i === null || i === undefined || !cells || !cells[i]) return [null, null];
+  if (window.__SHEETS_HELD_WHOLE || typeof createImageBitmap !== 'function' || typeof fetch !== 'function') return [holdImg(file, dir), cells[i]];
+  const r = cellsMan(dir + file, cellGet(dir + file, cells, i)); return r ? [r.img, r.c] : [null, null];
+}
+/* he turns (or first stands): his facing asked, together, on every sheet he has been drawn from and on his held sheet and its
+   guns (the pistol up, the knee in cover: the sheet a man of his most often goes to next), so they are in before he needs them */
+function cellsTurn(v) {
+  if (window.__SHEETS_HELD_WHOLE || v.machine || v.ghost) return;
+  const f = v._face || 0, now = performance.now();
+  if (v._ce) for (let i = 0; i < v._ce.length; i++) if (CELLS.by[v._ce[i].url] === v._ce[i]) v._ce[i].at[f] = now;   /* the facing he stands in stays held on his sheets while he faces it */
+  const L = lookOf(v), d = L && L.kind !== 'beast' && !v.beast ? holdLook(L) : null, gun = !!(v.weapon && FIGHT.isGun(v.weapon)), k = f + (d ? 'h' : '') + (gun ? 'g' : '') + (v._clN | 0);
+  if (v._cf === k) return; v._cf = k; v._ce = [];
+  const ask = function (url, cells) { if (!cells) return; const E = cellsEntry(url, cells); E.seen = now; E.at[f] = now; v._ce.push(E);
+    if ((E.heldF && E.heldF.has(f)) || E.want.has(f)) return; E.want.add(f); cellsAsk(E, true); };
+  if (v._cl) Object.keys(v._cl).forEach(function (u) { const E = CELLS.by[u]; if (E) ask(u, E.cells); });
+  if (d && d.sheet && d.sheet.cells) { ask('rig_hold/' + d.sheet.file, d.sheet.cells); if (gun && d.guns && d.guns.cells) ask('rig_hold/' + d.guns.file, d.guns.cells); }
+}
+/* a sheet a man is waiting on now goes before one asked ahead (his turn, his held sheet) */
+function cellsAsk(E, ahead) {
+  if (!E.busy) { const i = CELLS.qa.indexOf(E); if (!ahead && i >= 0) CELLS.qa.splice(i, 1); if (CELLS.q.indexOf(E) < 0 && (ahead ? CELLS.qa.indexOf(E) < 0 : true)) (ahead ? CELLS.qa : CELLS.q).push(E); }
+  cellsPump();
+}
+function cellsPump() { while (CELLS.busy < CELLS_AT_ONCE && (CELLS.q.length || CELLS.qa.length)) cellsBuild(CELLS.q.length ? CELLS.q.shift() : CELLS.qa.shift()); }
+function cellsBuild(E) {
+  CELLS.busy++; E.busy = true;
+  const now = performance.now(), D = CELLS.dirs[E.url], fs = new Set(E.want), one = new Set(E.wantI);
+  E.want.clear(); E.wantI.clear();
+  if (E.heldF) E.heldF.forEach(function (f) { if (now - E.at[f] < CELLS_KEEP_MS) fs.add(f); });   /* a facing drawn lately stays */
+  if (E.held && now - E.at[8] < CELLS_KEEP_MS) for (let i = 0; i < E.n; i++) if (E.held[i] && !(D && D[i] >= 0)) one.add(i);
+  const keep = [];
+  for (let i = 0; i < E.n; i++) { const c = E.cells[i]; if (!c || !(c[2] > 0) || !(c[3] > 0)) continue; const f = D && D[i] >= 0 ? D[i] : 8; if (f < 8 ? fs.has(f) : one.has(i)) keep.push(i); }
+  const done = function () { E.busy = false; CELLS.busy--; if (E.want.size || E.wantI.size) cellsAsk(E); cellsPump(); };
+  if (!keep.length) { done(); return; }
+  (E.blob ? Promise.resolve(E.blob) : fetch(E.url).then(function (r) { return r.ok ? r.blob() : null; }))
+    .then(function (b) { if (!b) throw new Error('no file'); E.blob = b; return createImageBitmap(b); })
+    .then(function (whole) {
+      const t0 = performance.now();   /* the copy is on the page's thread: timed (CELLS.ms, CELLS.msMax) */
+      /* shelves, tallest first (sheetCut's way) */
+      const order = keep.slice().sort(function (a, b) { return E.cells[b][3] - E.cells[a][3] || a - b; });
+      let area = 0, wide = 1; order.forEach(function (i) { area += E.cells[i][2] * E.cells[i][3]; wide = Math.max(wide, E.cells[i][2]); });
+      const W = Math.min(4096, Math.max(wide, Math.ceil(Math.sqrt(area) * 1.15))), pos = {};
+      let x = 0, y = 0, rowH = 0;
+      order.forEach(function (i) { const w = E.cells[i][2], h = E.cells[i][3]; if (x + w > W) { x = 0; y += rowH; rowH = 0; } pos[i] = [x, y]; x += w; rowH = Math.max(rowH, h); });
+      const H = Math.max(1, y + rowH), cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const g = cv.getContext('2d'), d0 = sheetNative(g), G = E.grid, t = new Uint16Array(G.cols * G.rows * 6), held = new Uint8Array(E.n), heldF = new Set();
+      order.forEach(function (i) { const c = E.cells[i], p = pos[i], k = i * 6;
+        d0.call(g, whole, c[0], c[1], c[2], c[3], p[0], p[1], c[2], c[3]);
+        t[k] = p[0]; t[k + 1] = p[1]; t[k + 4] = c[2]; t[k + 5] = c[3]; held[i] = 1; if (D && D[i] >= 0) heldF.add(D[i]); });
+      try { whole.close(); } catch (_e) {}
+      const ms = performance.now() - t0; CELLS.ms += ms; if (ms > CELLS.msMax) CELLS.msMax = ms;
+      return createImageBitmap(cv).then(function (bm) { cv.width = 0; cv.height = 0; return [bm, t, held, heldF]; }, function () { return [cv, t, held, heldF]; });
+    })
+    .then(function (r) {
+      const old = E.P, G = E.grid, src = new URL(E.url, location.href).href + '#cells';
+      try { r[0].src = src; } catch (_e) {}
+      const P = new PackedSheet({ w: G.cols * G.cw, h: G.rows * G.ch, cw: G.cw, ch: G.ch, cols: G.cols, rows: G.rows, t: r[1] }, r[0], src);
+      P.key = E.url; P.cells = true;
+      try { if (old) NIGHT.ids.set(P, nightIdOf(old)); } catch (_e) {}   /* each cell keeps its place: its night cell already made stays its answer */
+      E.P = P; E.held = r[2]; E.heldF = r[3]; CELLS.built++;
+      if (old) sheetGo(old);
+    })
+    .catch(function () { CELLS.failed++; E.failedAt = performance.now(); })
+    .then(done);
+}
+/* the sheets nobody has drawn from in POSE_IDLE_MS (every one: the end screen) go whole, their file's bytes too */
+function cellsSweep(now, every) {
+  Object.keys(CELLS.by).forEach(function (u) { const E = CELLS.by[u];
+    if (E.busy || (!every && now - (E.seen || 0) < CELLS_SHEET_MS)) return;
+    delete CELLS.by[u]; CELLS.swept++; UI.poseLetGo = (UI.poseLetGo || 0) + 1; if (E.P) sheetGo(E.P); E.P = null; E.blob = null; });
+}
+/* the idles' sheets come the same way (engine/bohemia_idles.js asks root.BOHEMIA_IDLES_CELL for a cell when a page hands it one) */
+window.BOHEMIA_IDLES_CELL = function (url, cells, i, tables) {
+  if (window.__SHEETS_HELD_WHOLE) return undefined;   /* undefined: the module's own way */
+  if (!CELLS.dirs[url] && tables) { try { cellsFacings(url, cells.length, tables()); } catch (_e) {} }
+  return cellsMan(url, cellGet(url, cells, i));
+};
+/* ==== /__THE_FIGHT_HOLDS_WHAT_IT_DRAWS__ ==== */
 /* __AUTO_AT_4X_NEVER_CRASHES__ (COMBAT 10, rule 417(a)): A SHEET NOBODY IS DRAWN FROM IS LET GO. Measured: by day the cover, melee
    and carried-thing sheets are nearly all in use at once (154 of 208 MB inside any 3 s of an 11 against 16 on AUTO at 4x), so no
    ceiling is laid on them (a ceiling would stand a man up out of his cover); but the sheets of a man who is down, or of a look
@@ -13286,6 +13601,7 @@ const POSE_IDLE_MS = 20000;
 function poseSweep(now, idle) {
   const every = idle === 0;
   if (!every && UI.poseSweptAt && now - UI.poseSweptAt < 2000) return; UI.poseSweptAt = now;
+  try { cellsSweep(now, every); } catch (_e) {}   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__ */
   Object.keys(HOLD.ims).forEach(function (k) {
     const e = HOLD.ims[k]; if ((!e.b && !every) || (!every && now - e.at < POSE_IDLE_MS)) return;
     delete HOLD.ims[k]; UI.poseLetGo = (UI.poseLetGo || 0) + 1;
@@ -13348,14 +13664,16 @@ function holdDraw(v, p, L, gs, ox, oy, s, now) {
   if (ci === null || ci === undefined) return false;
   let gc = null;
   if (kind) { const G = d.guns.clips[kind] && d.guns.clips[kind][hc[0]]; if (!G) return false; gc = G[hc[1]][f]; }   /* never a man without his gun */
-  const img = holdImg(d.sheet.file), gimg = kind ? holdImg(d.guns.file) : null;
-  if (!img || (kind && gc !== null && !gimg)) return false;
-  const c = d.sheet.cells[ci], x = Math.round(dx(v)), y = Math.round(dy(v)), dark = FIGHT.S.night && !FIGHT._t.litAt(x, y);
+  /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__: his cell and his gun's off the sheets of the facings held; one not held yet: as before */
+  const B_ = cellPair(d.sheet.file, 'rig_hold/', d.sheet.cells, ci), G_ = kind && gc !== null && gc !== undefined ? cellPair(d.guns.file, 'rig_hold/', d.guns.cells, gc) : null;
+  const img = B_[0], gimg = G_ ? G_[0] : null;
+  if (!img || (kind && gc !== null && gc !== undefined && !gimg)) return false;
+  const c = B_[1], x = Math.round(dx(v)), y = Math.round(dy(v)), dark = FIGHT.S.night && !FIGHT._t.litAt(x, y);
   const im = function (i) { return dark ? nightSheet(i, moonOf(x, y)) : i; };
   cxDraw(hurtOf(v, im(img)), c[0], c[1], c[2], c[3], ox + c[4] * s, oy + c[5] * s, c[2] * s, c[3] * s);   /* THE HURT SHOWS ON HIM */
   wearOver(v, { img: img, x: c[0], y: c[1], w: c[2], h: c[3], dx: c[4], dy: c[5] }, ox, oy, s, dark, x, y);   /* __THE_ARMOUR_HE_WEARS_SHOWS__ */
   laidDraw(v, 'under', p, L, gs, ox, oy, s, now);   /* __WHAT_HE_CARRIES_IS_DRAWN__: a shield under his gun on this facing */
-  if (!(kind && ownGunDraw(ownGun(v, L), 'hold', hc[0], hc[1], f, ox, oy, s, im)) && gc !== null && gc !== undefined) { const g = d.guns.cells[gc], gfc = finishOf(v) ? finishCell(gimg, g, finishOf(v)) : null; cxDraw(im(gfc || gimg), gfc ? 0 : g[0], gfc ? 0 : g[1], g[2], g[3], ox + g[4] * s, oy + g[5] * s, g[2] * s, g[3] * s); }   /* __THE_SIX_GUNS__: his row's own gun first */
+  if (!(kind && ownGunDraw(ownGun(v, L), 'hold', hc[0], hc[1], f, ox, oy, s, im)) && gc !== null && gc !== undefined) { const g = G_[1], gfc = finishOf(v) ? finishCell(gimg, g, finishOf(v)) : null; cxDraw(im(gfc || gimg), gfc ? 0 : g[0], gfc ? 0 : g[1], g[2], g[3], ox + g[4] * s, oy + g[5] * s, g[2] * s, g[3] * s); }   /* __THE_SIX_GUNS__: his row's own gun first */
   const fl = hitFlash(v, now); if (fl > 0) tintOver(img, c[0], c[1], c[2], c[3], ox + c[4] * s, oy + c[5] * s, s, fl, '#d42a1a');   /* rule 145(a) on the held picture */
   punchTint(v, now, img, c[0], c[1], c[2], c[3], ox + c[4] * s, oy + c[5] * s, s);   /* THE PUNCH, on the held picture */
   UI.clipSeen['hold:' + hc[0]] = (UI.clipSeen['hold:' + hc[0]] || 0) + 1;
@@ -13388,7 +13706,7 @@ function meleeMeta() {
 function meleeLook(key) {
   const M = meleeMeta(), e = M && key && M.looks[key]; if (!e) return null;
   let d = MELEE.looks[key];
-  if (!d) { d = MELEE.looks[key] = { d: null }; fetch('rig_melee/' + e.json, FRESH).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { d.d = j; }, function () {}); }
+  if (!d) { d = MELEE.looks[key] = { d: null }; fetch('rig_melee/' + e.json, FRESH).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { cellsFacingsMelee(j); d.d = j; }, function () {}); }   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__ */
   return d.d;
 }
 /* the thing in his hands, if it is a melee or thrown weapon with a prop: [prop, two-handed]; its row, else its class */
@@ -13511,10 +13829,10 @@ function meleeBody(src, f, L, e, d) {
     return [UI.imgs['fight_rig/' + L.file], [clipCol(MELEE_FIGHT[src[0]], src[1], L) * L.w, f * L.h, L.w, L.h, 0, 0]]; }
   const own = e.clips[src[0]];   /* his own keys: on the sheet of their group (the melee idle's, the shield's, the two-hander's) */
   if (own) { const sh = e.sheets && e.sheets[own.g], ci = own.k && own.k[src[1]] && own.k[src[1]][f]; if (!sh || ci === null || ci === undefined) return null;
-    return [holdImg(sh.file, 'rig_melee/'), sh.cells[ci]]; }
+    return cellPair(sh.file, 'rig_melee/', sh.cells, ci); }   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__ */
   const ck = d.clips[src[0]], ci = ck && ck[src[1]] && ck[src[1]][f];
   if (ci === null || ci === undefined) return null;
-  return [holdImg(d.sheet.file), d.sheet.cells[ci]];
+  return cellPair(d.sheet.file, 'rig_hold/', d.sheet.cells, ci);
 }
 function meleeDraw(v, p, L, d, gs, ox, oy, s, now) {
   const kind = gs ? DB.rig.guns.order[gs.row] : null;
@@ -13554,10 +13872,10 @@ function meleeDraw(v, p, L, d, gs, ox, oy, s, now) {
         if (oi !== null && oi !== undefined) lay.push([og.img, og.e.cells[oi], L.foot[0] - fy.foot[0], L.foot[1] - fy.foot[1]]);
         return; } }
     if (ix === null || ix === undefined) return;   /* behind him on this facing */
-    const im_ = holdImg(ps.file, 'rig_melee/'); if (!im_) { lay.push(false); return; }
+    const pr_ = cellPair(ps.file, 'rig_melee/', ps.cells, ix), im_ = pr_[0]; if (!im_) { lay.push(false); return; }   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__ */
     /* a thing off another man's sheet sits from that man's fight cell: moved by the difference of their feet, so it is in this fist */
     const fo = tg[0] === e ? null : DB.rig.looks[keyOf(tg[0])];
-    lay.push([im_, ps.cells[ix], fo ? L.foot[0] - fo.foot[0] : 0, fo ? L.foot[1] - fo.foot[1] : 0, q === prop ? finishOf(v) : finishOf(v, 'shield')]);   /* a named piece's own finish (ARMORY 3 11/28), a named shield's too (ARMORY 5) */
+    lay.push([im_, pr_[1], fo ? L.foot[0] - fo.foot[0] : 0, fo ? L.foot[1] - fo.foot[1] : 0, q === prop ? finishOf(v) : finishOf(v, 'shield')]);   /* a named piece's own finish (ARMORY 3 11/28), a named shield's too (ARMORY 5) */
   });
   if (lay.indexOf(false) >= 0) return null;   /* never a man without what he holds: as before until it is in */
   /* __WHAT_HE_CARRIES_IS_DRAWN__ (COMBAT 8, rule 408): a shield his own shield keys cannot hold is laid on him off the donor's layer */
@@ -13611,9 +13929,9 @@ function laidCell(v, p, L, how, q, kind, now) {
     const D = donors[i][0], by = D.props.by[q], pk = by && by[src[0]], ps = pk && D.props.sheets[pk.l];
     if (!pk || !ps || !pk.k || !pk.k[src[1]]) continue;
     const ix = pk.k[src[1]][f]; if (ix === null || ix === undefined) return 'behind';
-    const im_ = holdImg(ps.file, 'rig_melee/'); if (!im_) return false;
+    const pr_ = cellPair(ps.file, 'rig_melee/', ps.cells, ix), im_ = pr_[0]; if (!im_) return false;   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__ */
     const fo = DB.rig.looks[donors[i][1]] || DB.rig.looks.you;
-    return [im_, ps.cells[ix], L.foot[0] - fo.foot[0], L.foot[1] - fo.foot[1]];
+    return [im_, pr_[1], L.foot[0] - fo.foot[0], L.foot[1] - fo.foot[1]];
   }
   return null;
 }
@@ -13948,6 +14266,10 @@ function blitMan(v, X, feet, now, alpha) {
 }
 function blitManNow(v, X, feet, now, alpha) {
   const raw = sheetOf(v); if (!raw) { if (!window.__CAMP_SHEETS_OLD) rigLater('fight_rig/' + lookOf(v).file); return; }   /* __THE_MEN_FROM_CAMP_ARE_DRAWN__ */
+  UI.manNow = v; v._cm = null; cellsTurn(v);   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__: whose cells these are, and his new facing asked at once */
+  try { blitManCells(v, raw, X, feet, now, alpha); } finally { UI.manNow = null; }
+}
+function blitManCells(v, raw, X, feet, now, alpha) {
   const L = lookOf(v), s = rigScale() * bodyK(v), gs = gunSheet(v, L);   /* BESTIARY 11/17: a beast as tall as it stood */
   hurtAt(v, Math.round(X * DPR), Math.round(feet * DPR), DB.rig.ruler.px * s); const img = hurtOf(v, raw);   /* THE HURT SHOWS ON HIM: his feet where every draw of him reads them */
   let p = poseOf(v, stopNow(v, now));   /* THE PUNCH: both men hold the impact key for the freeze */
@@ -14370,6 +14692,7 @@ function faceBar(b, kind, of, now, ink, x, y, w, h, t, D, least) {
   b.x = x / D; b.y = y / D; b.w = w / D; b.h = h / D; b.fill = b.fillD / D; b.ink = ink; b.inkY = y + (h >= 4 * t ? t : 0); b.t = t;
   return b;
 }
+const TAKE_BACK_INK = '#f0b04a';   /* his hand's amber: AUTO's own glow (the big button's), rule 640(b) */
 function drawFace(v, X, Y, h, now, you, lit) {
   const nm = nerveFace(v);   /* __THE_NERVE_MATTERS__: every man with a nerve wears it */
   if (nm && v._nerveShown !== v.morale) { if (v._nerveShown) v._nerveAt = now; v._nerveShown = v.morale; }
@@ -14412,9 +14735,17 @@ function drawFace(v, X, Y, h, now, you, lit) {
     if (x1 > e) { const a = Math.max(x0, e); cx.fillStyle = faceDim(b.ink, FACE.lit); cx.fillRect(a, y0, x1 - a, ku); } }
   cx.restore();
   cxDraw(faceOutline(ku), 0, 0, (FACE.w + 2) * ku, (FACE.h + 2) * ku, (c0 - k) * u, (r0 - k) * u, (FACE.w + 2) * ku, (FACE.h + 2) * ku);   /* the outline last: the corners are the face's */
+  /* __TAP_A_MAN_TO_TAKE_HIM_BACK__ (AUTO ONE, rule 640(b)): his man he tapped while AUTO runs wears a plain ring of his hand's amber one
+     cell outside his face (its four sides, the corners left round), steady, never over the bands: AUTO hands him his turn */
+  const taken = !!(you && UI.auto && UI.takeBack && UI.takeBack[v.id]);
+  if (taken) { const o = (c0 - k * 3) * u, q = (r0 - k * 3) * u, W2 = (FACE.w + 6) * ku, H2 = (FACE.h + 6) * ku, t2 = ku * (1 + 1), kc = ku * 3;   /* two cells thick, one cell off his outline */
+    cx.fillStyle = '#000'; cx.fillRect(o + kc - ku, q - ku, W2 - kc * 2 + ku * 2, ku); cx.fillRect(o + kc - ku, q + H2, W2 - kc * 2 + ku * 2, ku); cx.fillRect(o - ku, q + kc - ku, ku, H2 - kc * 2 + ku * 2); cx.fillRect(o + W2, q + kc - ku, ku, H2 - kc * 2 + ku * 2);   /* a dark edge outside it, so it reads over any ground */
+    cx.fillStyle = TAKE_BACK_INK; cx.fillRect(o + kc, q, W2 - kc * 2, t2); cx.fillRect(o + kc, q + H2 - t2, W2 - kc * 2, t2); cx.fillRect(o, q + kc, t2, H2 - kc * 2); cx.fillRect(o + W2 - t2, q + kc, t2, H2 - kc * 2);
+    cx.fillRect(o + kc - ku, q + ku, ku, ku); cx.fillRect(o + W2 - kc, q + ku, ku, ku); cx.fillRect(o + kc - ku, q + H2 - t2, ku, ku); cx.fillRect(o + W2 - kc, q + H2 - t2, ku, ku);   /* the round corners joined */ }
   mkOff();
   const cell = u / D;
   B.x = (c0 - k) * cell; B.y = (r0 - k) * cell; B.w = (FACE.w + 2) * k * cell; B.h = (FACE.h + 2) * k * cell; B.top = B.y; B.ix = c0 * cell; B.iy = r0 * cell; B.cell = k * cell; B.k = k; B.rim = k * cell; B.snap = snap; B.lit = !!lit;
+  B.taken = taken;   /* rule 640(b): the ring drawn, for the gate */
   B.head = Y - h; B.n = n; B.face = state; B.fr = fr; B.fill = L.map(function (b) { return b.kind + ' ' + b.ink; }).join(', '); B.featInk = FACE.ink; B.at = now;   /* the whole face as drawn, css px, for the gates (its features: faceShape(face, n, fr), a face pixel each) */
   const T0 = L[0], P = v._bar || (v._bar = {}); P.x = (T0.xD + .01) / D - .5; P.y = (T0.inkY + Math.floor((T0.hD - (T0.inkY - T0.yD)) / 2) + .01) / D - .5; P.ink = T0.fillD > 0 ? T0.ink : T0.dead; P.kind = T0.kind; P.lit = !!lit; P.at = now;   /* WHO IS MINE AT A GLANCE: a point at the start of his top band, his stamina blue, their armour brass, for the gates */
   if (nm) { const N = v._nerve || (v._nerve = {}); N.state = v.morale; N.x = B.ix; N.y = B.iy; N.at = now; N.k = k; N.snap = snap; N.face = true; }
@@ -15291,7 +15622,7 @@ function hud() {
   const say = document.getElementById('say'); placeSay(say); const sayD = say.textContent ? 'block' : 'none'; if (say.style.display !== sayD) say.style.display = sayD;
   { const op = sayOnPhone(); if (say.classList.contains('onphone') !== op) say.classList.toggle('onphone', op); }   /* SWEEP ONE __THE_LINE_GOES_IN_THE_PHONE__ */
   const dep = FIGHT.S.deploy && !UI.auto, be = document.getElementById('bend'), act = !dep && mine ? nextAct(u) : null;
-  const label = dep ? 'FIGHT' : act ? act.label : 'END TURN', tn = Array.from(be.childNodes).filter(function (n) { return n.nodeType === 3; })[0];
+  const label = dep ? fword('big.fight') : act ? act.label : fword('big.end_turn'), tn = Array.from(be.childNodes).filter(function (n) { return n.nodeType === 3; })[0];
   if (tn && tn.textContent !== label) tn.textContent = label;
   /* the big button names what it will do (one tap to see, one tap to do) */
   let sub = be.querySelector('.sub'); if (!sub) { sub = document.createElement('span'); sub.className = 'sub'; be.appendChild(sub); }
@@ -15319,7 +15650,8 @@ function hud() {
   const bfAsk = endIt ? RETREAT_SAYS.end : RETREAT_SAYS.arm;
   if (UI.fleeArm && askUp(bfAsk, UI.fleeArm) && performance.now() - UI.fleeArm > beatMs() * R('ours.retreat_ask_beats')) unsay();
   if (UI.fleeArm && !askUp(bfAsk, UI.fleeArm)) { UI.fleeArm = 0; bf.classList.remove('arm'); }
-  be.disabled = dep ? false : !mine;
+  be.disabled = dep ? false : !(mine || (UI.auto && !S.over));   /* __THE_BIG_BUTTON_SPLITS__ (rule 640(a)): on AUTO a tap anywhere on the big button stops it */
+  be.classList.toggle('autoon', !!UI.auto && !dep && !S.over);
   document.getElementById('bauto').classList.toggle('on', UI.auto);
   autoFace();
   placeSpeed();
@@ -16488,6 +16820,7 @@ function tapAt(px, py) {
   if (UI.cut) { cutSkip(); return; }   /* THE KILL CAMS: a tap skips the cut */
   if (FIGHT.S.deploy && !UI.auto && !FIGHT.S.over) { deployTap(px, py); return; }
   vetSkip();   /* change 8: a tap skips the veteran's line (it never stops the march) */
+  if (UI.auto && !FIGHT.S.over && !FIGHT.S.deploy) { const hm = hisManAt(px, py); if (hm) { takeBackToggle(hm); if (takeBackDue(FIGHT.current()) && FIGHT.current() === hm) takeBackNow(hm); return; } }   /* __TAP_A_MAN_TO_TAKE_HIM_BACK__ (rule 640(b)) */
   if (!FIGHT.S.over && FIGHT.current() && !crewControlled(FIGHT.current())) { UI.skip = true; return; }   /* skip their turn */
   const u = FIGHT.current();
   if (crewControlled(u) && UI.anim.length && !FIGHT.S.over) { hurryWalk(); return; }   /* change 10(b): a tap skips his walk */
@@ -16724,6 +17057,7 @@ document.getElementById('bwait').onclick = function () { audio();
   const u = FIGHT.current(); if (crewControlled(u)) { UI.pend = null; UI.skillMode = null; FIGHT.wait(u); take(); } };
 document.getElementById('bend').onclick = function () { audio();
   if (FIGHT.S.deploy) { fightNow(); return; }
+  if (UI.auto && !FIGHT.S.over) { autoOff('end_turn'); hud(); return; }   /* __THE_BIG_BUTTON_SPLITS__ (rule 640(a)): on AUTO either half stops it, never ends a turn AUTO is playing */
   /* the big button does what it names (one tap to see, one tap to do): the walk or the blow picked, else the end of the turn */
   const u = FIGHT.current(); if (!crewControlled(u)) return;
   const p = UI.pend, act = nextAct(u); UI.pend = null; UI.skillMode = null; UI.sweep = null;
@@ -16736,7 +17070,8 @@ document.getElementById('breload').onclick = function () { audio(); if (UI.heldC
 document.getElementById('bauto').onclick = function () { audio();
   /* THE FIGHT READS ITS ODDS (change 10(a)): glowing, one tap finishes it, AUTO at his own pace to the end (rule 274) */
   if (!UI.auto && oddsGlow()) { UI.auto = true; UI.finish = true; UI.pend = null; UI.skillMode = null; UI.back = null; if (UI.sayTurn) say(''); hud(); return; }
-  UI.auto = !UI.auto; if (!UI.auto) UI.finish = false; UI.pend = null; UI.skillMode = null; if (UI.auto && UI.sayTurn) say('');   /* __THE_STRIP_KEEPS_ITS_TURN__: AUTO takes the turn, a tile's line goes with it */ };
+  if (UI.auto) { autoOff('auto'); hud(); return; }   /* __THE_BIG_BUTTON_SPLITS__ (rule 640(a)): running, a tap on its half stops it at once */
+  UI.auto = true; UI.takeBack = {}; UI.pend = null; UI.skillMode = null; if (UI.sayTurn) say('');   /* __THE_STRIP_KEEPS_ITS_TURN__: AUTO takes the turn, a tile's line goes with it */ };
 document.getElementById('bspeed').onclick = function () { audio(); const i = SPEEDS.indexOf(UI.hand || 1); handSpeed(SPEEDS[(i + 1) % SPEEDS.length]); };
 document.getElementById('bback').onclick = function () { audio(); if (UI.heldCard) { UI.heldCard = false; return; } takeBack(); };
 document.getElementById('oagain').onclick = function () { document.getElementById('over').style.display = 'none'; start(); };

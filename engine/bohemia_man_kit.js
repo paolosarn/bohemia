@@ -173,8 +173,8 @@
 
   /* ---- one frame: the base, its skin and buzz tinted, the parts laid on in order, the ring round the whole man ---- */
   var RING = 8;
-  function compose(p, idx, face, still) {
-    var W = face ? FW : BW, H = face ? FH : BH, out = new Uint8ClampedArray(W * H * 4), B = baseOf(p);
+  function compose(p, idx, face, still, hd) {
+    var W = hd ? hd.W : face ? FW : BW, H = hd ? hd.H : face ? FH : BH, out = new Uint8ClampedArray(W * H * 4), B = hd ? hd.base : baseOf(p);
     var skinHex = hexOf(K.skins, p.skin, K.refs.skin), hairHex = hexOf(K.hair_colours, p.colour, K.refs.hair);
     var SK = lut(K.refs.skin, skinHex), HR = lut(K.refs.hair, hairHex);
     var BZ = p.hair === 'bald' ? lut(K.refs.hair, skinHex, 0.9) : HR;   /* bald: the buzz shaved to his skin, a shade under it */
@@ -196,11 +196,13 @@
       }
       return true;
     };
-    if (still && K.rail) { var ri = K.rail.order.indexOf(p.outfit); if (ri < 0 || !lay(K.rail.file, K.rail.t, ri, null, true)) return null; }
+    if (hd) { if (!lay(B.file, B.t, idx, null, true)) return null; }
+    else if (still && K.rail) { var ri = K.rail.order.indexOf(p.outfit); if (ri < 0 || !lay(K.rail.file, K.rail.t, ri, null, true)) return null; }
     else if (!lay(face ? B.face_file : B.file, face ? B.ft : B.t, idx, null, true)) return null;
     /* where a part's pixels are: its own sheet, else (his front face only) the one sheet of every part's front face */
     var src = function (id) {
       var L = K.layers[id], lt = LT[id];
+      if (hd) { var hl = HD.layers[id]; return hl && PIX['hd/' + hl.file] && PIX['hd/' + hl.file].d ? ['hd/' + hl.file, hl.t, idx] : null; }   /* a part with no 4x sheet is left off, never drawn at 1x on a 4x man */
       if (face) {
         if (lt && PIX[L.face_file] && PIX[L.face_file].d) return [L.face_file, lt.ft, idx];
         if (idx === FIDX['face:portrait_S'] && K.tiles && PIX[K.tiles.file] && PIX[K.tiles.file].d) { var j = K.tiles.order.indexOf(id); if (j >= 0) return [K.tiles.file, K.tiles.t, j]; }
@@ -231,6 +233,37 @@
   function frame(p, name) {
     if (!K || FIDX[name] === undefined) return null;
     var f = compose(clean(p), FIDX[name], false); return f ? canvasOf(f) : null;
+  }
+  /* ---- WIDE ONE 12/14 (ask row 1172; Paolo on his laptop: 'why is our guy so tiny on this big ass screen'): HIS EIGHT STANDING TURNS
+     AT FOUR TIMES, for the barber's mirror on a big glass. The same parts rendered by the same rig at 4x its pixels
+     (tools/bohemia_wide_one_the_mirror_at_four.py into man_kit/hd/), composed by the same code with the same tints. Loaded only when
+     a mirror on a big glass asks; a phone never loads a byte of it. An outfit or a part with no 4x sheet: frameHD answers null and
+     the mirror keeps the 1x kit. ---- */
+  var HD = null, hdstate = 0, hdwait = [];
+  function hdLoad(cb) {
+    if (hdstate === 2 || hdstate === 3) { cb(hdstate === 2); return; }
+    hdwait.push(cb); if (hdstate === 1) return; hdstate = 1;
+    var done = function (ok) { hdstate = ok ? 2 : 3; var w = hdwait; hdwait = []; w.forEach(function (f) { try { f(ok); } catch (e) {} }); };
+    try { fetch(base() + 'hd/hd.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (j) { HD = j; HD.t = table(j.base.cells); Object.keys(j.outfits || {}).forEach(function (k) { j.outfits[k].t = table(j.outfits[k].cells); });
+        Object.keys(j.layers || {}).forEach(function (k) { j.layers[k].t = table(j.layers[k].cells); }); HD.W = j.body_box[2] - j.body_box[0]; HD.H = j.body_box[3] - j.body_box[1]; }
+      done(!!j); }, function () { done(false); }); } catch (e) { done(false); }
+  }
+  function hdBase(p) {
+    var o = outfitOf(p.outfit);
+    if (!o || o.own) return { file: 'hd/' + HD.base.file, t: HD.t };
+    var h = HD.outfits[o.id]; return h ? { file: 'hd/' + h.file, t: h.t } : null;
+  }
+  function wantHD(p, cb) {
+    load(function (ok) { if (!ok) { cb(false); return; } hdLoad(function (ok2) {
+      if (!ok2) { cb(false); return; } p = clean(p); var b = hdBase(p); if (!b) { cb(false); return; }
+      var files = [b.file].concat(active(p).filter(function (id) { return HD.layers[id]; }).map(function (id) { return 'hd/' + HD.layers[id].file; }));
+      var n = files.length, bad = false; files.forEach(function (f) { pix(f, function (e) { if (!e) bad = true; if (--n === 0) cb(!bad); }); });
+    }); });
+  }
+  function frameHD(p, facing) {
+    if (!K || !HD) return null; p = clean(p); var i = HD.frames.indexOf(facing), b = hdBase(p); if (i < 0 || !b) return null;
+    var f = compose(p, i, false, false, { W: HD.W, H: HD.H, base: b }); return f ? canvasOf(f) : null;
   }
   /* a CLOTHES tile: the whole man standing, facing us, in that outfit (the rail's front still) with his own head on */
   function still(p) {
@@ -421,7 +454,7 @@
   function faceSrc(key, size) { if (!MADE) return null; var k = (key || 'rest') + '_' + ((size || 128) > 64 ? 128 : 64); return MADE.urls[k] || MADE.urls['rest_' + ((size || 128) > 64 ? 128 : 64)] || null; }
 
   root.BohemiaManKit = { KEY: KEY, LOOK: LOOK, load: load, loaded: function () { return K; }, rows: rows, own: own, random: random, clean: clean,
-    want: want, frame: frame, still: still, face: face, tile: tile, outfit: function (id) { return outfitOf(id); }, make: make, ready: ready, owns: owns, record: record, boot: boot, whenReady: whenReady,
+    want: want, frame: frame, still: still, face: face, tile: tile, wantHD: wantHD, frameHD: frameHD, hd: function () { return HD; }, outfit: function (id) { return outfitOf(id); }, make: make, ready: ready, owns: owns, record: record, boot: boot, whenReady: whenReady,
     fight: function () { return MADE && MADE.fight; }, idles: function () { return MADE && MADE.idles; }, stills: function () { return MADE && MADE.stills; },
     map: function () { return MADE && MADE.map; }, faceSrc: faceSrc, faceCanvas: faceCanvas, intoFight: intoFight, fightSheet: fightSheet, made: function () { return MADE; } };
   try { if (root.document && record()) setTimeout(ready, 0); } catch (e) {}

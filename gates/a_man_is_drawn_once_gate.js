@@ -23,7 +23,8 @@
         window.__MAN_KEPT_ALWAYS; the old way wins over it)
      planted: P1 the old way on (window.__MAN_DRAWN_EVERY_FRAME): M1 reads nothing kept (caught); P2 a kept picture laid a pixel off
      (window.__MANC_PLANT_OFF): M2 reads men not the same (caught); M4p the held sheets taken the old way
-     (window.__HELD_SHEETS_ON_THE_PAGE): copies on the page's thread counted (caught)
+     (window.__HELD_SHEETS_ON_THE_PAGE, with window.__SHEETS_HELD_WHOLE: MEMORY ONE 12/14 holds those sheets as their facings' cells,
+     decoded from the file, so the old way is the whole sheets taken from a decoded <img>): copies on the page's thread counted (caught)
      M7 THE KEPT WAY IS WATCHED (COMBAT SIX 11/29): the kept way, once picked, is timed every frame it is used; a kept way that costs a man
         more than the straight way did (planted: the straight way's cost set near nothing) is dropped within its watch; M7p the old way
         (window.__MANC_UNWATCHED) keeps it
@@ -103,7 +104,9 @@ const fineBoth = (m) => fine({ made: m.made }) && fine({ made: m.kept });
       leg(p9.made >= 10 && p9.k > K9, 'P9 planted: the old way (a new kept canvas each time) is caught by M9\'s test', p9.k + ' kept canvases made new for ' + p9.made + ' kept pictures drawn again in 10 s');
       /* M4 over the AUTO above and a little more */
       await p.waitForTimeout(2000);
-      const m4 = await p.evaluate(() => { let bm = 0, all = 0; Object.keys(HOLD.ims).forEach(k => { all++; if (typeof ImageBitmap !== 'undefined' && HOLD.ims[k].b instanceof ImageBitmap) bm++; }); return { img: window.__CIB_IMG, bm, all }; });
+      const m4 = await p.evaluate(() => { let bm = 0, all = 0; Object.keys(HOLD.ims).forEach(k => { all++; if (typeof ImageBitmap !== 'undefined' && HOLD.ims[k].b instanceof ImageBitmap) bm++; });
+        if (window.__CELLS) Object.keys(window.__CELLS.by).forEach(k => { const E = window.__CELLS.by[k]; if (!E.P) return; all++; if (typeof ImageBitmap !== 'undefined' && E.P.atlas instanceof ImageBitmap) bm++; });   /* MEMORY ONE 12/14: the held, melee and idle sheets are held as their facings' cells (__THE_FIGHT_HOLDS_WHAT_IT_DRAWS__), each its own bitmap */
+        return { img: window.__CIB_IMG, bm, all }; });
       leg(m4.img - cib0 === 0 && m4.bm > 0, 'M4 THE HELD SHEETS DECODE OFF THE PAGE', 'held, melee and carried sheets copied from a decoded <img> on the page\'s thread during AUTO: ' + (m4.img - cib0) + '; sheets in hand ' + m4.bm + ' bitmaps of ' + m4.all);
       /* M2 at four moments, AUTO running between */
       const rows = [];
@@ -129,7 +132,7 @@ const fineBoth = (m) => fine({ made: m.made }) && fine({ made: m.kept });
   }
   /* ---- the night page: M2n, and M4p (the held sheets the old way) ---- */
   {
-    const d = await open({ file: 'BOHEMIA_FIGHT.html', bare: true, profile: 'phone_portrait', arm: CIB + 'window.__MAN_KEPT_ALWAYS=true;window.__HELD_SHEETS_ON_THE_PAGE=true;window.FIGHT_OPTS=' + JSON.stringify(Object.assign({}, BASE, { seed: 7, night: true })) });
+    const d = await open({ file: 'BOHEMIA_FIGHT.html', bare: true, profile: 'phone_portrait', arm: CIB + 'window.__MAN_KEPT_ALWAYS=true;window.__HELD_SHEETS_ON_THE_PAGE=true;window.__SHEETS_HELD_WHOLE=true;window.FIGHT_OPTS=' + JSON.stringify(Object.assign({}, BASE, { seed: 7, night: true })) });
     const p = d.page; p.on('pageerror', e => errs.push(String(e.message).slice(0, 140)));
     try {
       await up(p); const cib0 = await p.evaluate(() => window.__CIB_IMG); await auto(p, 1);

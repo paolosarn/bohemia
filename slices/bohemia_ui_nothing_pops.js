@@ -72,7 +72,7 @@
        scavenge is two pieces laid at once, its cover and over it the game's own frame (whose page paints its dark glass the moment it
        loads): both grow out of the lot together, and the cover's copy goes back into it when the game ends */
     { id: 'arrival card', page: /SETTLEMENT/, sel: '#arrive', how: 'card', from: 'phone' },
-    { id: 'scavenge', page: /SETTLEMENT/, sel: '#scavcover, #scavgame', how: 'card', from: 'world', at: function (w) { try { var p = w.BohemiaSettlement.where('lot'); if (p) return { left: p.x - 28, top: p.y - 28, width: 56, height: 56 }; } catch (e) {} return null; } },
+    { id: 'scavenge', page: /SETTLEMENT/, sel: '#scavcover, #scavgame', how: 'card', from: 'world', at: function (w) { try { var p = w.BohemiaSettlement._at ? w.BohemiaSettlement._at('lot') : null; if (p) return { left: p.x - 28, top: p.y - 28, width: 56, height: 56 }; } catch (e) {} return null; } },   /* WIDE ONE 12/14 (ask row 1174(a)): where the lot stands NOW; where() pans the town to the lot, and the town came back from the game framed 270 px over */
     { id: 'let him go?', page: /ROSTER/, sel: '#card .ask', how: 'piece', from: 'piece' },
     { id: 'level-up', page: /ROSTER/, sel: '#levelup', how: 'piece', from: 'piece' },
     { id: 'fight veteran', page: /FIGHT/, sel: '#vet', how: 'card', voice: '#vet', from: 'top' },

@@ -125,10 +125,24 @@
     var s = getComputedStyle(p);
     return { t: parseFloat(s.paddingTop) || 0, r: parseFloat(s.paddingRight) || 0, b: parseFloat(s.paddingBottom) || 0, l: parseFloat(s.paddingLeft) || 0 };
   }
+  /* THE PHONE GROWS WITH A COMPUTER'S GLASS (WIDE ONE 12/14; the coordinator's eyes 12/13 L1, standing screen law 17, Paolo 12/13: 'You
+     don't know how to serve me for my phone and then my widescreen laptop monitor'). MEASURED on his laptop (1917 x 863, a mouse): the
+     phone stood at 1.25, 155 x 345 points, and its feed's 6 px words were 7.5 px at arm's length: the same words read about half as big
+     to his eye as on his iPhone held at a hand's length (a laptop point is 0.18 mm seen from about 60 cm; an iPhone point 0.16 mm from
+     about 30 cm). On a computer (a mouse is the main pointer, the glass held sideways, not a phone) the phone now takes 60 percent of
+     the glass's height, never under 1.25 and never over 2: 1.88 on his 1917 x 863 (233 x 518), 2 on 1920 x 1080, 1.43 on a cheap
+     1366 x 768 laptop's browser (1366 x 657). Every screen that stands round the phone already reads its rectangle (BOH_PHONE_RECT and
+     the --boh-phone-* variables), so they make room for it. A phone, a tablet and a touch screen keep their sizes. */
+  var COMPUTER = (function () { try { return !!(window.matchMedia && matchMedia('(pointer: fine)').matches && matchMedia('(hover: hover)').matches); } catch (e) { return false; } })();
+  function computerScale(W, H) { if (window.__PHONE_COMPUTER_SCALE_OFF) return 1.25; return Math.max(1.25, Math.min(2, Math.floor(Math.min(H * 0.6 / BH, W * 0.13 / BW) * 100) / 100)); }   /* and never wider than 13 percent of the glass (MEASURED at 1440 x 850: at 1.85 its column took 18 percent and a town's doors no longer fitted beside it) */   /* __PHONE_COMPUTER_SCALE_OFF: the old 1.25, a checker's switch */
+  /* WIDE ONE 12/14 (standing screen laws 16 and 17; the coordinator's eyes 12/13 L4, 'no phone in the shop'): on a computer's glass the
+     phone STAYS in its corner while a town's sheet is open (a shop, the hall, the bar...), as UI SEVENTEEN kept it at camp; the sheet lays
+     itself out in the width the phone leaves (BOHEMIA_SETTLEMENT_SCREEN.html placeChrome). On a phone it still steps aside (10/27). */
+  function staysForSheets() { try { var w = HOST || window; return COMPUTER && w.innerWidth > w.innerHeight && Math.min(w.innerWidth, w.innerHeight) >= 500 && !w.__PHONE_AWAY_ON_A_COMPUTER && !window.__PHONE_AWAY_ON_A_COMPUTER; } catch (e) { return false; } }
   function geomFor(W, H, side, ins) {
     var land = W > H, small = Math.min(W, H) < 500;
     var cls = small ? (land ? 'phone_landscape' : 'phone_portrait') : (land ? 'wide' : 'tablet_portrait');
-    var s = small ? (land ? 0.9 : 1) : 1.25;
+    var s = small ? (land ? 0.9 : 1) : (land && COMPUTER ? computerScale(W, H) : 1.25);
     var w = Math.round(BW * s * 10) / 10, h = Math.round(BH * s * 10) / 10, m = 10;
     ins = ins || { t: 0, r: 0, b: 0, l: 0 };
     var left = side === 'left' ? m + ins.l : W - m - ins.r - w, top = H - m - ins.b - h;
@@ -440,12 +454,14 @@
     var tint = ba && ba.querySelector('.tint');
     return {
       go: { label: String(tn ? tn.textContent : be.textContent || '').trim(), sub: String((be.querySelector('.sub') || {}).textContent || ''), off: !!be.disabled,
-            hot: be.classList.contains('go'), kind: kind, mark: kind ? String(be.style.getPropertyValue('--mark-' + kind) || '') : '' },
+            hot: be.classList.contains('go'), kind: kind, mark: kind ? String(be.style.getPropertyValue('--mark-' + kind) || '') : '',
+            auto: be.classList.contains('autoon') },   /* __THE_BIG_BUTTON_SPLITS__ (rule 640(a)): AUTO plays, the END TURN half dims (a tap on it stops AUTO) */
       wait: { off: !bw || !!bw.disabled, run: !!(bw && bw.classList.contains('run')), label: bw ? String(bw.textContent || '').trim() : '' },   /* RUN THEM DOWN when they break (COMBAT, rule 198(h)) */
       round: { off: !br || !!br.disabled, arm: !!(br && br.classList.contains('arm')) },   /* END ROUND, lit while it asks once (rule 515(c)) */
       flee: { off: !bf || !!bf.disabled, arm: !!(bf && bf.classList.contains('arm')), end: !!(bf && bf.classList.contains('end')), label: bf ? String(bf.textContent || '').trim() : '' },
       auto: { on: !!(ba && ba.classList.contains('on')), glow: !!(ba && ba.classList.contains('glow')), odds: String(((ba && ba.querySelector('.odds')) || {}).textContent || ''),
-              tint: tint ? String(tint.style.backgroundColor || '') : '' },
+              tint: tint ? String(tint.style.backgroundColor || '') : '',
+              label: ba ? [].filter.call(ba.childNodes, function (n) { return n.nodeType === 3; }).map(function (n) { return n.textContent; }).join('').trim() : '' },   /* the fight's own word (its words file): AUTO, or STOP while it runs */
       speed: { label: bs ? String(bs.textContent || '').trim() : '', now: !!(bs && bs.classList.contains('now')), off: !bs }
     };
   };
@@ -1056,8 +1072,28 @@
       /* rule 238(a): the fight's own commands over his abilities, the phone one size (238(b)): the big button the width of the glass,
          then WAIT, END ROUND (FIGHT SCREEN 7), RETREAT, AUTO and the speed, then his abilities four a row, then the apps */
       + '#bohphone .fgo{flex:0 0 28px;margin:3px 3px 0;padding:0 5px;border:0;cursor:pointer;display:flex;align-items:center;gap:4px;color:#1f1710;' + kit('tin', 0.5) + '}'
+      /* __THE_BIG_BUTTON_SPLITS__ (AUTO ONE, rule 640(a), Paolo 12/13: 'split in half for the auto combat and the [end turn] they can share
+         that space... when it's running, you can click it to stop it'): the big row is two halves, END TURN left and AUTO right, the same tin
+         and height; AUTO running is lit amber, says STOP and its loop turns on the beat; END TURN dims while AUTO plays (a tap on it stops
+         AUTO too). Words wrap, never cut (rule 644(c)) */
+      + '#bohphone .fbig{flex:0 0 28px;display:flex;gap:3px;margin:3px 3px 0;min-height:28px}'
+      + '#bohphone .fbig .fgo{flex:1 1 0;min-width:0;margin:0;height:auto;min-height:28px}'
+      + '#bohphone .fbig .fgo b,#bohphone .fau b{white-space:normal;overflow-wrap:normal;word-break:keep-all;line-height:9px}'
+      + '#bohphone .fbig .fgo.dim{opacity:.55}'
+      + '#bohphone .fau{position:relative;flex:1 1 0;min-width:0;min-height:28px;padding:0 2px;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:2px;color:#1f1710;' + kit('tin', 0.5) + '}'
+      + '#bohphone .fau img{flex:0 0 15px;width:15px;height:16px;display:block;pointer-events:none;image-rendering:pixelated}'
+      + '#bohphone .fau .w{display:flex;flex-direction:column;align-items:flex-start;min-width:0;pointer-events:none}'
+      + '#bohphone .fau b{font-weight:400;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:10px;letter-spacing:.8px;pointer-events:none}'
+      + '#bohphone .fau i{font-style:normal;font-size:6px;line-height:7px;letter-spacing:.3px;white-space:normal;pointer-events:none}#bohphone .fau i:empty{display:none}'
+      + '#bohphone .fau .tint{position:absolute;left:3px;top:3px;right:3px;bottom:3px;pointer-events:none;mix-blend-mode:multiply}'
+      + '#bohphone .fau.on{' + kit('tin_amber', 0.5) + 'outline:2px solid #f6cf74;outline-offset:-2px}'
+      + '#bohphone .fau.on img{animation:bohAutoTurn ' + (BEAT * 2) + 'ms steps(4,end) infinite}'
+      + '@keyframes bohAutoTurn{from{transform:rotate(0)}to{transform:rotate(360deg)}}'
+      + '#bohphone .fau.glow img,#bohphone .fau.glow .tint{animation:bohBeat ' + BEAT + 'ms steps(2,end) infinite}'
+      + '#bohphone .fau:active,#bohphone .fbig .fgo:active{transform:translateY(1px)}'
+      + '@media (prefers-reduced-motion:reduce){#bohphone .fau.on img{animation:none}}'
       + '#bohphone .fgo.hot{' + kit('tin_amber', 0.5) + '}'
-      + '#bohphone .fight.nocmd .fgo,#bohphone .fight.nocmd .fcm{display:none}'
+      + '#bohphone .fight.nocmd .fgo,#bohphone .fight.nocmd .fau,#bohphone .fight.nocmd .fbig,#bohphone .fight.nocmd .fcm{display:none}'
       + '#bohphone .fgo[disabled]{opacity:.45;cursor:default}'
       + '#bohphone .fgo .mk{flex:0 0 18px;height:18px;background:center/contain no-repeat;image-rendering:pixelated;display:none}'
       + '#bohphone .fgo.mkd .mk{display:block}'
@@ -1121,12 +1157,13 @@
          need 176; 238(b) bans the bigger phone). NOW every press's reach is the whole of its share of its row, past its drawn
          icon into the dead glass around it and never over another press: the drawing, the art and the phone's size untouched
          (rule 430). The class 'reach' is the switch the gate plants off. */
-      + '#bohphone.reach .fight .fme::after,#bohphone.reach .fight .fgo::after,#bohphone.reach .fight .fc::after,#bohphone.reach .fight .abig .bg::after,'
+      + '#bohphone.reach .fight .fme::after,#bohphone.reach .fight .fgo::after,#bohphone.reach .fight .fau::after,#bohphone.reach .fight .fc::after,#bohphone.reach .fight .abig .bg::after,'
       +   '#bohphone.reach .fight .ab .sk::after{content:"";position:absolute;z-index:1}'
       + '#bohphone.reach .fight .fgo{position:relative}'
       /* his face: the whole header is his sheet (the name and the bars beside it are no press of their own) */
       + '#bohphone.reach .fight .fme::after{left:-3px;top:-2.5px;bottom:-2.5px;width:108px}'
       + '#bohphone.reach .fight .fgo::after{left:-3px;right:-3px;top:-3px;bottom:-1px}'
+      + '#bohphone.reach .fight .fbig .fgo::after{right:-1.5px}#bohphone.reach .fight .fau::after{left:-1.5px;right:-3px;top:-3px;bottom:-1px}'
       + '#bohphone.reach .fight .fc::after{left:-.33px;right:-.33px;top:-3.9px;bottom:-4.5px}'   /* FIGHT SCREEN 7: the icons 22.4 tall in the row's 28, the reach to the row's edges and the gaps (was -1.65, -2.15 at 26.7) */
       + '#bohphone.reach .fight .fc:first-child::after{left:-3px}#bohphone.reach .fight .fc:last-child::after{right:-3px}'
       + '#bohphone.reach .fight .fc.sp::after{top:-4px;bottom:-4.5px}'
@@ -1256,12 +1293,13 @@
       +   '<div class="fh"><button type="button" class="fme" aria-label="his sheet"><canvas width="90" height="90"></canvas></button>'
       +     '<div class="fst"><b></b><div class="fb hp"><s><i></i></s><em></em></div><div class="fb arm"><s><i></i></s><em></em></div>'
       +     '<div class="fb fat"><s><i></i></s><em></em></div><div class="fap"><span class="pp"></span><em></em></div></div></div>'
-      +   '<button type="button" class="fgo" data-c="go"><span class="mk"></span><b>END TURN</b><i></i></button>'
+      +   '<div class="fbig" role="toolbar" aria-label="end turn and auto">'   /* __THE_BIG_BUTTON_SPLITS__ (AUTO ONE, rule 640(a)): END TURN and AUTO share the big row, a half each */
+      +     '<button type="button" class="fgo" data-c="go"><span class="mk"></span><b></b><i></i></button>'
+      +     '<button type="button" class="fau" data-c="auto" aria-label="auto"><img alt="" src="' + IMG('app_auto') + '"><span class="tint"></span><span class="w"><b></b><i></i></span></button></div>'
       +   '<div class="fcm" role="toolbar" aria-label="the fight">'
       +     '<button type="button" class="fc" data-c="wait" aria-label="wait"><img alt="" src="' + IMG('app_wait') + '"><i></i></button>'
       +     '<button type="button" class="fc" data-c="round" aria-label="end round"><img alt="" src="' + IMG('app_round') + '"><i></i></button>'   /* FIGHT SCREEN 7, rule 515(c) */
       +     '<button type="button" class="fc" data-c="flee" aria-label="retreat"><img alt="" src="' + IMG('app_retreat') + '"><i></i></button>'
-      +     '<button type="button" class="fc" data-c="auto" aria-label="auto"><img alt="" src="' + IMG('app_auto') + '"><span class="tint"></span><i></i></button>'
       +     '<button type="button" class="fc sp" data-c="speed" aria-label="the fight\'s speed">1x</button></div>'
       +   '<div class="lu" aria-label="your line, before the fight"><div class="lucs" role="list"></div><div class="lusay" aria-live="polite"></div><div class="lucamp" role="button" tabindex="0" aria-label="camp: who stays back"><b></b><div class="luf"></div></div></div>'   /* PHONE ONE (rule 238(h)): the line-up, before turn one */
       +   '<div class="abig" role="toolbar" aria-label="reload and strike"></div><div class="ab"></div><div class="frow" role="toolbar" aria-label="your apps in the fight"></div></div>'
@@ -2677,7 +2715,8 @@
   function cmdPaint(C) {
     var f = H.el.querySelector('.fight'); f.classList.toggle('nocmd', !C); if (!C) return;
     var go = f.querySelector('.fgo'), mk = go.querySelector('.mk');
-    go.querySelector('b').textContent = C.go.label || 'END TURN';
+    go.querySelector('b').textContent = C.go.label || '';   /* the fight's own word, from its words file (rule 644) */
+    go.classList.toggle('dim', !!C.go.auto);
     go.querySelector('i').textContent = C.go.sub || '';
     go.disabled = C.go.off; go.classList.toggle('hot', C.go.hot);
     go.setAttribute('aria-label', (C.go.label + ' ' + C.go.sub).trim().toLowerCase());
@@ -2688,8 +2727,12 @@
     var rr = q('round'); if (rr && C.round) { rr.disabled = C.round.off; rr.classList.toggle('on', C.round.arm); rr.querySelector('i').textContent = C.round.arm ? 'AGAIN?' : ''; }   /* draft:true; FIGHT SCREEN 7 */
     var fl = q('flee'); fl.disabled = C.flee.off; fl.classList.toggle('on', C.flee.arm); fl.classList.toggle('end', C.flee.end);
     fl.querySelector('i').textContent = C.flee.end ? 'SPARE' : ''; fl.setAttribute('aria-label', (C.flee.label || 'retreat').toLowerCase());   /* draft:true */
-    var au = q('auto'); au.classList.toggle('on', C.auto.on); au.classList.toggle('glow', C.auto.glow);
-    au.querySelector('.tint').style.backgroundColor = C.auto.tint || ''; au.querySelector('i').textContent = C.auto.odds ? 'FINISH' : '';   /* draft:true */
+    /* __THE_BIG_BUTTON_SPLITS__ (rule 640(a)): AUTO's half of the big row: its word as the fight says it (AUTO, STOP while it runs), lit while
+       it runs, its odds tint and its glow off, FINISHING under it while it finishes */
+    var au = f.querySelector('.fau'); au.classList.toggle('on', C.auto.on); au.classList.toggle('glow', C.auto.glow && !C.auto.on);
+    var al = C.auto.label || ''; if (au.querySelector('b').textContent !== al) au.querySelector('b').textContent = al;
+    au.setAttribute('aria-label', al.toLowerCase());
+    au.querySelector('.tint').style.backgroundColor = C.auto.tint || ''; au.querySelector('i').textContent = C.auto.odds || '';
     var sp = q('speed'); sp.textContent = C.speed.label || '1x'; sp.classList.toggle('now', C.speed.now); sp.disabled = C.speed.off;
   }
 
@@ -2823,7 +2866,7 @@
        incorporate it more'): AT CAMP the phone stays in its corner while a piece's sheet is open (the fire, a tent, the cart, the
        retinue); the camp's sheets fit beside it (slices/bohemia_ui_materials.js __UI_SEVENTEEN__). A town's sheets still send it aside
        (the town's frame is SWEEP TWO's call this round, SWEEP ONE #5). window.__PHONE_AWAY_AT_CAMP = true: the old way */
-    if (!crewUp && (scr === 'town' || (scr === 'camp' && window.__PHONE_AWAY_AT_CAMP))) frames(window).forEach(function (w) { try { var B = w.BohemiaSettlement; if (B && B.state && B.state.open) away = true; } catch (e) {} });
+    if (!crewUp && ((scr === 'town' && !staysForSheets()) || (scr === 'camp' && window.__PHONE_AWAY_AT_CAMP))) frames(window).forEach(function (w) { try { var B = w.BohemiaSettlement; if (B && B.state && B.state.open) away = true; } catch (e) {} });
     if (ph.classList.contains('away') !== away) ph.classList.toggle('away', away);
     /* the status line's tapped words go with it (UI EIGHT 12/5, UI SEVEN's NEXT (2)): a building's sheet opened under them (the phone
        steps aside) or another screen; they stood their four seconds over the sheet's keeper and his line */
@@ -2856,6 +2899,7 @@
   window.BOH_PHONE_RECT = rectHere;
   window.BohemiaPhone = {
     rect: rectHere, padding: paddingHere, openCentre: openCentre, host: function () { return HOST; }, isHost: IS_HOST,
+    staysForSheets: staysForSheets, computer: function () { return COMPUTER; },   /* WIDE ONE 12/14: a computer's glass keeps the phone up under a town's sheet */
     offset: function () { return offsetIn(window); },   /* PHONE ONE: where this page sits in the host, so a frame reads a box of the phone in its own pixels (the line-up's CAMP drop) */
     side: function () { return (LOCAL.state && LOCAL.state.side) || cfg().side; },
     setSide: function (s) { try { return HOST.BohemiaPhone && HOST.BohemiaPhone !== window.BohemiaPhone ? HOST.BohemiaPhone.setSide(s) : setSide(s); } catch (e) { return setSide(s); } },

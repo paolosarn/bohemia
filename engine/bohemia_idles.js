@@ -213,9 +213,17 @@
     var L = look_(look), ps = L.poses[set || 'bare'], col = ps && ps[pose], Sh = L.sheets[set || 'bare'];
     if (!col || !Sh) return null;
     var i = col[((f | 0) % 8 + 8) % 8]; if (i === null || i === undefined) return null;
+    var foot = (L.feet && L.feet[((f | 0) % 8 + 8) % 8]) || L.foot;
+    /* MEMORY ONE 12/14 (ask row 1170, __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__ in slices/BOHEMIA_FIGHT.html): a page that holds only the
+       cells it draws (the fight) is asked for the cell: null, not held yet (the caller draws him as before); undefined, this
+       module's own way (every other page) */
+    var H = Sh.file !== 'main_bare.webp' && root.BOHEMIA_IDLES_CELL;
+    if (H) { var r = H(BASE + Sh.file, Sh.cells, i, function () { var t = []; Object.keys(L.poses).forEach(function (s) { if (L.sheets[s] && L.sheets[s].file === Sh.file) t.push(L.poses[s]); }); return t; });
+      if (r === null) return null;
+      if (r) { var v = r.c; return { img: r.img, x: v[0], y: v[1], w: v[2], h: v[3], dx: v[4], dy: v[5], foot: foot, person: !!L.person }; } }
     var img = sheet(Sh.file); if (!img) return null;   /* a set a sheet: only what this screen plays is loaded */
     var c = Sh.cells[i];
-    return { img: img, x: c[0], y: c[1], w: c[2], h: c[3], dx: c[4], dy: c[5], foot: (L.feet && L.feet[((f | 0) % 8 + 8) % 8]) || L.foot, person: !!L.person };
+    return { img: img, x: c[0], y: c[1], w: c[2], h: c[3], dx: c[4], dy: c[5], foot: foot, person: !!L.person };
   }
   function gun(look, g, pose, f) {
     if (!has(look)) return null;
@@ -223,6 +231,10 @@
     var i = G.poses[g][pose][((f | 0) % 8 + 8) % 8];
     if (i === null) return { hidden: true };   /* his body hides the whole gun in this facing: nothing to lay over him */
     if (i === undefined) return null;
+    var H = root.BOHEMIA_IDLES_CELL;   /* MEMORY ONE 12/14: the fight's held cells, as cell() above */
+    if (H) { var r = H(BASE + G.file, G.cells, i, function () { return [G.poses]; });
+      if (r === null) return null;
+      if (r) { var v = r.c; return { img: r.img, x: v[0], y: v[1], w: v[2], h: v[3], dx: v[4], dy: v[5] }; } }
     var img = sheet(G.file); if (!img) return null;
     var c = G.cells[i];
     return { img: img, x: c[0], y: c[1], w: c[2], h: c[3], dx: c[4], dy: c[5] };

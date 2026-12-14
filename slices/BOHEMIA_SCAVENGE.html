@@ -129,7 +129,30 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
       crew.push({ name: u.name, x: u.x, y: u.y, file: L.file, w: L.w, h: L.h, foot: L.foot }); });
     return { w: FS.w, h: FS.h, tiles: tiles, crew: crew, name: FS.boardDef ? FS.boardDef.name : null, laid: !!(FS.boardDef && FS.boardDef.laid), night: !!FS.night };
   }
+  /* ==== __EVERY_LOT_GIVES_A_TURN__ (SCAVENGE TWO 12/14/26, ask row 1174(b); Paolo 12/14 on his laptop in Homeless: 'i try to search
+     the lot which the minigame broke bc it didnt allow me to play it just booted me out idk maybe there was nothing to scavenge'). Two
+     ways this page opened and closed with no turn, both said by the town as 'Four hours of digging, and we found jack shit':
+       (1) NOTHING ON THE GLASS: the lot held things, but every thing the board offers sat off the glass or under the phone, so the page
+           came up 'empty' and closed itself two beats later ('nothing to search');
+       (2) THE BOARD WOULD NOT BAKE: the block's own board failed (or ran past 45 s), so the page closed ('the board did not come') and the
+           town searched the quick way instead.
+     Now (1) the view goes to the board's things, and failing that the crew digs a heap of rubble on open ground in front of them (a
+     ground spot IS a heap of the fight's own rubble on the dirt); (2) a board that will not bake is dealt again on the same ground with no
+     map cell, then on the suburb, before the page ever gives up. window.__SCAV_PLANT (in this page or the town's) plants each fault for
+     gates/every_lot_gives_a_turn_gate.js: { noSpots: true } refuses every spot the board offers, { noBoard: true } fails the block's own
+     board, { warmDies: ms } makes the bake behind the town run out ms after it starts. ==== */
+  function plantOf() { try { if (window.__SCAV_PLANT) return window.__SCAV_PLANT; } catch (e) {} try { if (window.parent && window.parent !== window && window.parent.__SCAV_PLANT) return window.parent.__SCAV_PLANT; } catch (e) {} return null; }
+  /* the same ground with no map cell (a template board of its kind), then the suburb: what the fight deals when the block's own will not */
+  function groundOpts(opts, i) {
+    var o = JSON.parse(JSON.stringify(opts));
+    ['cell', 'template', 'ground', 'wildGround', 'inside', 'boss', 'echo', 'laid'].forEach(function (k) { delete o[k]; });
+    if (i) { o.kind = 'suburb'; o.district = 'suburb'; }
+    o.__ground = i + 1; return o;
+  }
   function bake(opts) {
+    var PL = plantOf();
+    if (PL && PL.noBoard && !opts.__ground) return Promise.reject(new Error('the board did not come (planted)'));
+    if (PL && PL.warmDies && opts.__warm) return new Promise(function (ok, no) { setTimeout(function () { no(new Error('the warm bake ran out (planted)')); }, +PL.warmDies || 3000); });
     return new Promise(function (ok, no) {
       var f = document.createElement('iframe'), seen = null, t0 = performance.now();
       S.bakeF = f;   /* __SEARCH_THE_LOT_ANSWERS__: the board's page sits in the TOP page; it goes when this page goes (pagehide below) */
@@ -269,6 +292,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
     if (window.__SCAV_NO_WARM) return null;
     var opts = optsOf(o || {}), key = JSON.stringify(opts);
     if (S.warmed && S.warmed.key === key) return S.warmed.p;
+    opts.__warm = true;   /* __EVERY_LOT_GIVES_A_TURN__: the bake behind the town (its plant, warmDies, for the gate); after the key */
     var W0 = S.warmed = { key: key, t0: performance.now(), done: null };
     W0.p = bakeAll(opts).then(function (b) { W0.done = performance.now(); W0.ms = Math.round(W0.done - W0.t0); return b; }, function (e) { if (S.warmed === W0) S.warmed = null; throw e; });
     W0.p.catch(function () {});
@@ -287,7 +311,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
     /* the glass's own size before anything is placed (a frame just shown can answer 0 x 0 for a moment, and then every spot reads as off
        the glass and the visit comes up empty): up to a second, a frame at a time */
     var glassReady = function () { return new Promise(function (ok) { var n = 0, f = function () { size(); if ((W > 120 && H > 120) || n++ > 60) ok(); else requestAnimationFrame(f); }; f(); }); };
-    return (W0 ? W0.p : bakeAll(opts)).then(function (b) { return glassReady().then(function () { return b; }); }).then(function (b) {
+    /* __EVERY_LOT_GIVES_A_TURN__ (2): the block's own board, else the same ground dealt with no map cell, else the suburb */
+    var fell = function (i) { return function (e) { if (S.done) throw e; S.startT.fell = (S.startT.fell ? S.startT.fell + '; ' : '') + 'board ' + i + ': ' + String(e && e.message || e).slice(0, 80);
+      return bakeAll(groundOpts(opts, i)); }; };
+    /* the warm bake ran behind the town while he read (MEASURED at 4x on this box: 34 to 47 s, against the bake's 45 s line): when it
+       runs out, the block's own board is baked again now, with the town resting under the game (16 to 22 s at 4x), before any other */
+    var first = W0 ? W0.p.catch(function (e) { if (S.done) throw e; S.startT.fell = 'the warm bake: ' + String(e && e.message || e).slice(0, 80); return bakeAll(opts); }) : bakeAll(opts);
+    return first.catch(fell(0)).catch(fell(1)).then(function (b) { return glassReady().then(function () { return b; }); }).then(function (b) {
       if (S.done) return S.state();   /* he left while it baked */
       S.startT.bake = Math.round(performance.now() - tS);
       S.board = b.board; S.img = b.img; S.tw = b.tw; S.th = b.th; S.AR = b.th / b.tw; S.bakeMs = b.ms;
@@ -300,11 +330,20 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
       var near = R.centroid(S.board.crew);
       S.view = makeView(S.board, near);
       var free = Object.assign({}, S.board, { crew: [] });   /* the crew will gather where it suits the spots: the tiles the fight dealt them on are free */
-      var pick = function () { return R.spots(free, { n: n, seed: S.seed, near: near, keep: function (s) { return onGlass(s.x, s.y, 24) && onGlass(s.sx, s.sy, 24); } }); };
+      var PL = plantOf(), refuse = !!(PL && PL.noSpots);   /* __EVERY_LOT_GIVES_A_TURN__: the gate's plant refuses every spot the board offers */
+      var pick = function () { return R.spots(free, { n: n, seed: S.seed, near: near, keep: function (s) { return !refuse && onGlass(s.x, s.y, 24) && onGlass(s.sx, s.sy, 24); } }); };
       var sp = pick(), knot = gather(S.board, sp, S.board.crew.length);
       S.view = makeView(S.board, focusOf(sp, knot));
       sp = pick(); knot = gather(S.board, sp, S.board.crew.length);
       if (!sp.length && n > 0) { size(); S.phoneR = phoneRect(); S.view = makeView(S.board, near); sp = pick(); knot = gather(S.board, sp, S.board.crew.length); S.view = makeView(S.board, focusOf(sp, knot)); S.startT.again = true; }   /* nothing on the glass: the glass read afresh once */
+      if (!sp.length && n > 0) { var fb = fallSpots(free, n, near, refuse); sp = fb.sp; S.startT.fell = (S.startT.fell ? S.startT.fell + '; ' : '') + fb.why;
+        knot = gather(S.board, sp, S.board.crew.length); S.view = makeView(S.board, focusOf(sp, knot));
+        if (sp.some(function (s) { return !onGlass(s.x, s.y, 0); })) { S.view = makeView(S.board, focusOf(sp, [])); knot = gather(S.board, sp, S.board.crew.length); } }   /* __EVERY_LOT_GIVES_A_TURN__ (1) */
+      else if (sp.length && sp.length < Math.min(n, 3) && !refuse) {   /* a thin view (one thing of a whole lot on the glass): the view goes to more of them when it can */
+        var keepV = S.view, more = fallSpots(free, n, near, false, true);
+        if (more.sp.length > sp.length) { sp = more.sp; S.startT.fell = more.why; knot = gather(S.board, sp, S.board.crew.length); S.view = makeView(S.board, focusOf(sp, knot));
+          var on = sp.filter(function (s) { return onGlass(s.x, s.y, 0); }); if (on.length < sp.length) { S.view = makeView(S.board, focusOf(sp, [])); knot = gather(S.board, sp, S.board.crew.length); } }
+        else S.view = keepV; }
       S.startT.wh = [W, H];
       S.spots = sp.map(function (s) { s.state = 'open'; return s; });
       S.men = S.board.crew.map(function (c, i) { var k = knot[i]; return k ? { i: i, name: c.name, x: k.x, y: k.y, file: c.file, w: c.w, h: c.h, foot: c.foot, dir: k.dir, pose: 'stand', busy: false } : null; })
@@ -332,6 +371,34 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
   function focusOf(sp, knot) {
     var pts = sp.map(function (s) { return { x: s.sx, y: s.sy }; }).concat(knot.slice(0, 6)); if (!pts.length) return R.centroid(S.board.crew);
     var x = 0, y = 0; pts.forEach(function (p) { x += p.x; y += p.y; }); return { x: x / pts.length, y: y / pts.length };
+  }
+  /* __EVERY_LOT_GIVES_A_TURN__ (1): the lot holds things and none of the board's were on the glass. First the view goes to the board's
+     own things, wherever they are; failing that the crew digs a heap of rubble on open ground in front of them (a ground spot IS a heap of
+     the fight's own rubble on the dirt, law 13), a step or two off the knot's heart. Never none while the lot holds something. */
+  function fallSpots(free, n, near, refuse, realOnly) {
+    if (!refuse) {
+      var all = R.spots(free, { n: n, seed: S.seed, near: near });
+      if (all.length) { S.view = makeView(S.board, focusOf(all, []));
+        var seen = all.filter(function (s) { return onGlass(s.x, s.y, 12) && onGlass(s.sx, s.sy, 12); });
+        if (seen.length) return { sp: seen, why: 'spots: the view went to them (' + seen.length + ')' }; }
+    }
+    if (realOnly) return { sp: [], why: '' };
+    S.view = makeView(S.board, near);
+    var B = S.board, r = R.rng((S.seed ^ 0x4ea9) >>> 0), cand = [];
+    [24, 0, -80].some(function (pad) {
+      cand = [];
+      for (var y = 0; y < B.h; y++) for (var x = 0; x < B.w; x++) { var t = B.tiles[y][x];
+        if (!t || !t.pass || t.lvl > 0 || t.roof || t.cover || t.terr === 'blocked' || t.terr === 'water' || !onGlass(x, y, pad)) continue;
+        var fr = y + 1 < B.h ? B.tiles[y + 1][x] : null; if (fr && (fr.lvl > 0 || fr.roof)) continue;   /* the house in front of it is drawn over it: a heap there reads on its roof */
+        cand.push({ x: x, y: y, d: Math.abs(Math.hypot(x - near.x, (y - near.y) * 1.2) - 2.2) + r() * 0.6 + (t.luma != null && t.luma < R.ASPHALT ? 1.5 : 0) }); }   /* the dirt before the asphalt */
+      return cand.length > 0; });
+    cand.sort(function (a, b) { return a.d - b.d; });
+    var out = [];
+    cand.forEach(function (c) { if (out.length >= n || out.some(function (o) { return Math.abs(o.x - c.x) + Math.abs(o.y - c.y) <= 1; })) return;
+      out.push({ kind: 'ground', x: c.x, y: c.y, sx: c.x, sy: c.y, rough: true, heap: true, id: 'ground:' + c.x + ',' + c.y }); });
+    if (!out.length) { var hx = Math.max(0, Math.min(B.w - 1, Math.round(near.x))), hy = Math.max(0, Math.min(B.h - 1, Math.round(near.y)));
+      out.push({ kind: 'ground', x: hx, y: hy, sx: hx, sy: hy, rough: true, heap: true, id: 'ground:' + hx + ',' + hy }); }
+    return { sp: out, why: 'spots: heaps of rubble on open ground (' + out.length + ')' };
   }
   function gather(B, sp, n) {
     /* a man may stand by a fence, a bin, a pallet (a tile with low cover on it, as a fight lets him), never on a car */
