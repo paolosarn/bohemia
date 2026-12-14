@@ -92,10 +92,14 @@ HANDOFF 10/0. THE VOTE TAB SHOWS ONLY HIS LOOKS 14/2: this card is sorted, true 
 (home-base-ten, home-base-twelve, stats-one and others), red on main before this build. THE PIXEL FLOOR 11/2 and REFERENCE CHECK /
 REUSE-FIRST: the same reds on main with and without this diff (other tools), none names a CARS ONE file.
 
-## 6. NEXT (in the handoff, handoffs/CARS.md)
+## 6. THE DRONE REEL, AND WHAT IS LEFT (in the handoff, handoffs/CARS.md)
 
-- THE DRONE REEL'S WRECKS: the reel imports wreck.glb, so its next render is the real car (the tool now stands it on its wheels; the box
-  car sat 0.17 m up). The reel's posed people were never kept, so a re-render rebuilds them first (PORTRAIT's --crew-body/--faction-body,
-  COMBAT's fight poses) and then renders 24 HD keys: CARS ONE's next build.
-- The towns' baked pictures that used wreck.glb before 12/14 (the settlement renders, the camera feeds) keep the box car until their own
-  lanes re-render them; the source is fixed, so the next render of each is the real car.
+- DONE in BUILD 12/14i - THE DRONE SEES THE REAL CAR: THE LAST POLICE DRONE re-rendered whole (24 HD keys, wide and tall) with the real car:
+  the burning car in the barricade and the five cold wrecks at the curb are the real sedan, standing on their wheels (the tool lifted the
+  box car 0.17 m). Its posed people were never kept, so they were rebuilt first the record's way (PORTRAIT's --crew-body YOU and
+  --faction-body for volunteers, remnants, trades, homeless, mob, cartel, reds, network, blues; COMBAT's fight poses): the same people, the
+  same aim and the same boxes (slices/fightload/drone.json did not move a pixel). The scene takes 13 minutes to build and a key 30 seconds.
+  Gate THE FIGHT HAS ITS OWN LOADING SCREEN 40/0. His drone card is judged (up) and stays closed.
+- The towns' baked pictures that used wreck.glb before 12/14 (the settlement renders, e.g. the church town's car at its bottom left) and
+  the loading screens' camera feeds (tools/bohemia_ui_the_camera_feeds.py) keep the box car until their own lanes re-render them; the
+  source is fixed, so the next render of each is the real car.
