@@ -1,3 +1,13 @@
+SAVE ONE (save-one): session_01GKDyuwkDgvP9yn6jZWdSnT, 12/14 LATEST -- block handoffs/SAVE.md. VAMILY rule 646, ask row 1180 (Paolo 12/14:
+'if i refresh the page or leave the game and come back before a fight is over like even at the success screen that it will redo the fight...
+it needs to just not save my guy dying and redo the fight'). BUILD 12/14o - A FIGHT COUNTS ONLY ON THE MAP, SEEN FROM HIS LATE SAVE AT THE
+THREE SIZES, NOT YET IN HIS HANDS: reproduced first (a man killed, won, the success screen closed: no fight to redo, the man dead; COMBAT
+FIFTEEN's 12/13 win-record was the cause). Now the hand-over's save stands, won or lost, until the map is on the glass and has saved; then
+the fight counts in one step (engine/bohemia_fight_start.js home, commit). Gates A FIGHT COUNTS ONLY ON THE MAP (a refresh at every screen,
+35/0 at each size) and A FIGHT ON THE MAP IS KEPT (8/0 each); THE FIGHT SAVES AT ITS START and A WON BOSS STAYS WON re-aimed to rule 646.
+FOUND: a dead man can speak the home offer (HOME BASE's men()). Record records/BOHEMIA_SAVE_ONE_A_FIGHT_COUNTS_ONLY_ON_THE_MAP_12_14_26.md.
+TAB: RUN (any fight).
+
 CARS ONE (cars-one): session_01GKDyuwCSzQqKL7t27ACWJB, 12/14 LATEST -- block handoffs/CARS.md. Ask row 1173 (Paolo 12/14, his zoom on the
 burned car in a camp's lot: 'this car doesnt fit the worlds aesthetic old ass 2d asset ... make a 3d model of it like you have everything else
 man'). BUILD 12/14f - THE REAL CAR, SEEN IN THE GAME AT THE THREE SIZES (his late save: a camp's lot, a road fight), NOT YET IN HIS HANDS: a real

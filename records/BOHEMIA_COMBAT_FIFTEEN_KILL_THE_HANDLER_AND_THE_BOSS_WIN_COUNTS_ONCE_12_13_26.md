@@ -1,5 +1,12 @@
 # COMBAT FIFTEEN: THE BOSS WIN COUNTS ONCE, AND KILL THE HANDLER (12/13/26)
 
+*** SUPERSEDED IN PART 12/14 BY VAMILY RULE 646 (SAVE ONE, ask row 1180; records/BOHEMIA_SAVE_ONE_A_FIGHT_COUNTS_ONLY_ON_THE_MAP_12_14_26.md;
+newest date wins). Paolo 12/14: 'even at the success screen that it will redo the fight... it needs to just not save my guy dying and
+redo the fight'. s2's first bullet (the record turned into the win at the win, so a page that died on the loot screen kept the fight)
+is what kept his dead man dead after LOOT ALL and a refresh: it is gone; a won fight whose page dies before the map is played again.
+The rest of s2 stands (the boss and his robots read off the fight's own end, a won boss written the moment the end arrives, no door
+asking while the shell holds a fight). ***
+
 Ask rows 1132 (bug) and 1133 (VAMILY rule 639(a)). BUILD 12/13zb - KILL THE HANDLER, A WON BOSS STAYS WON.
 
 Paolo 12/13, verbatim:
