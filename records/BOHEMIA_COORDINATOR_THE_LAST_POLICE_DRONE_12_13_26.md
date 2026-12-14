@@ -63,3 +63,16 @@ the tall loop; sideways and on the laptop the wide one, cover-fit, the fight kep
 
 Beside the feeds it joins (THE ROAD IN, THE INTAKE): the same craft (the game's own models, the medium baked, twelve keys, tall and
 wide, its own quiet sound), harder, because this one is the fight. No reference game.
+
+## THE HD REDRAW (12/14, ask rows 1162 and 1167)
+
+Paolo 12/13 kept the drone ('I do like that loading screen for combat') and asked for it sharper ('not as HD as I would like'), then
+threw out THE BOOK's old men ('Wtf is this guy man some old ass asset man'). The drone is redrawn the same way:
+- every key 1536 x 864 wide and 864 x 1536 tall (was 768 x 432), laid out 3 x 4 and 4 x 3 so a sheet stays under the WebP limit;
+- the cast is the game's people as they are now: PORTRAIT's faction bodies built from CHARACTER's looks
+  (tools/bohemia_portrait_the_head_from_the_model.py --faction-body / --crew-body), posed by tools/bohemia_combat_the_fight_poses.py:
+  his side crew_you, volunteers, remnants, trades, homeless; theirs the Mob, the Cartel, the Reds and the Network; the dead a Blue and
+  a Mob man. None of COOK THREE's October men are left in it;
+- the gate holds both reels at HD now (F2: no key under 1536 x 864).
+Filmed in the game at his three sizes: records/target/coordinator_eyes/THE_LAST_POLICE_DRONE_{up,side,laptop}.png and the moving
+card records/target/coordinator_eyes/THE_LAST_POLICE_DRONE.webp. His verdict (up) stands; the card is not asked again.
