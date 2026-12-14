@@ -55,17 +55,24 @@
   var NEXT = pickReel(), PICS = {};
   function view() { return W.innerWidth >= W.innerHeight ? 'wide' : 'tall'; }
   function srcOf(n, v, k) { return DIR + n + '_' + v + '_' + (k < 10 ? '0' : '') + k + '.webp'; }
-  /* a reel's twelve keys for one shape of glass, asked for and decoded ahead; .first settles when key one can be painted */
+  /* THE MEMORY IT HOLDS (ask row 1171, Paolo 12/14: 'Settlements are havig problems loading now'): 12/14a decoded all twelve keys
+     of the next reel six seconds after the game opened and held them all game, 64 MB of a phone the towns needed. Now only the
+     bytes of the next reel's FIRST key are asked for ahead (one small file, never decoded); the twelve are made when the screen goes
+     up, only the first is decoded on purpose (the rest as they come on the glass), and every one is let go when the screen leaves. */
+  function prefetch(n) { try { var x = new XMLHttpRequest(); x.open('GET', srcOf(n, view(), 0), true); x.send(); } catch (e) {} }
   function warm(n, v) {
     v = v || view(); var id = n + v; if (PICS[id]) return PICS[id];
     var ims = [], P = PICS[id] = { ims: ims, v: v };
     for (var k = 0; k < KEYS; k++) { var im = new Image(); im.decoding = 'async'; im.alt = ''; im.src = srcOf(n, v, k); ims.push(im); }
     var dec = function (im) { try { if (im.decode) return im.decode().catch(function () {}); } catch (e) {} return new Promise(function (r) { if (im.complete) r(); else { im.onload = im.onerror = function () { r(); }; } }); };
     P.first = dec(ims[0]);
-    P.first.then(function () { for (var j = 1; j < KEYS; j++) dec(ims[j]); });
     return P;
   }
-  setTimeout(function () { try { warm(NEXT); } catch (e) {} }, 6000);
+  function release() {
+    for (var id in PICS) { try { PICS[id].ims.forEach(function (im) { im.removeAttribute('src'); }); } catch (e) {} }
+    PICS = {};
+  }
+  setTimeout(function () { prefetch(NEXT); }, 6000);
 
   function css() {
     if (D.getElementById('fdroneCss')) return;
@@ -109,6 +116,7 @@
   }
   function showKey(pic, k) {
     if (pic.__k === k) return; var ims = pic.childNodes;
+    if (pic.__k >= 0 && ims[k] && !(ims[k].complete && ims[k].naturalWidth > 0)) return;   /* a key not here yet: hold the last one, never a black frame */
     if (pic.__k >= 0 && ims[pic.__k]) ims[pic.__k].style.visibility = 'hidden';
     if (ims[k]) ims[k].style.visibility = 'visible';
     pic.__k = k; pic.setAttribute('data-k', k);
@@ -228,16 +236,18 @@
     };
     ST.raf = W.requestAnimationFrame(tick);
     W.__FIGHT_DRONE_LAST = r;
-    NEXT = pickReel(); setTimeout(function () { try { warm(NEXT); } catch (e) {} }, 4000);
+    NEXT = pickReel(); setTimeout(function () { prefetch(NEXT); }, 4000);
     return true;
   }
   function end() {
     try { W.cancelAnimationFrame(ST.raf); } catch (e) {}
     try { if (ST.audio) { ST.audio.pause(); ST.audio.src = ''; } } catch (e) {}
     try { if (ST.el) ST.el.remove(); } catch (e) {}
+    release();   /* the reel's pictures let go: a phone needs that memory for the fight and the towns */
     try { if (W.NFC) { W.NFC.state = 'off'; W.NFC.since = performance.now(); } } catch (e) {}
     ST.el = null; ST.pic = null; ST.audio = null; ST.state = 'off';
   }
   W.addEventListener('resize', function () { try { if (ST.pic && ST.state !== 'off') { var k = ST.pic.__k; ST.F = fit(ST.pic, ST.reel, view()); showKey(ST.pic, k < 0 ? 0 : k); } } catch (e) {} });
-  W.BohemiaFightLoad = { show: show, end: end, state: function () { return ST.state; }, last: function () { return ST.r; }, reels: REELS.slice() };
+  W.BohemiaFightLoad = { show: show, end: end, state: function () { return ST.state; }, last: function () { return ST.r; }, reels: REELS.slice(),
+    held: function () { var n = 0; for (var id in PICS) n += PICS[id].ims.length; return n; } };
 })();
