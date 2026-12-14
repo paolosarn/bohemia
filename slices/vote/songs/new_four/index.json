@@ -3,24 +3,6 @@
  "tool": "tools/bohemia_sounds_four_new_songs.js",
  "songs": [
   {
-   "name": "THE CHURCH CLOCK STRIKES TWELVE",
-   "slug": "the_church_clock_strikes_twelve",
-   "dir": "vote/songs/new_four/the_church_clock_strikes_twelve/",
-   "id": "sounds-new-song-the-church-clock-strikes-twelve-10-25",
-   "levels_db": [
-    -36.5,
-    -35.2,
-    -33.19
-   ],
-   "a_fight": "vote/songs/fight_previews/new_four/the_church_clock_strikes_twelve.mp3",
-   "sub": "A new song, THE CHURCH CLOCK STRIKES TWELVE: the church on Maryland Parkway whose clock still strikes the hours for nobody, its bell the tune. Its own lead, the church clock's own bell (a real recording, tuned note by note), its own drums (wood knocked for the kick, hands clapped for the snare, the old Yantar clock for the hat), in D minor (aeolian). In nothing until you say it joins.",
-   "what": {
-    "1": "1. THE MAP: the song as it would play on the map, the tune on top, a soft 120 beat under it.",
-    "2": "2. THEIR TURN: the beat tightens, the ticking doubles, the bass pushes. The tune stays.",
-    "3": "3. YOUR TURN: the full kit, the bass driving, the tune doubled an octave."
-   }
-  },
-  {
    "name": "THE SODA MACHINE STILL TAKES COINS",
    "slug": "the_soda_machine_still_takes_coins",
    "dir": "vote/songs/new_four/the_soda_machine_still_takes_coins/",
@@ -72,6 +54,31 @@
     "1": "1. THE MAP: the song as it would play on the map, the tune on top, a soft 120 beat under it.",
     "2": "2. THEIR TURN: the beat tightens, the ticking doubles, the bass pushes. The tune stays.",
     "3": "3. YOUR TURN: the full kit, the bass driving, the tune doubled an octave."
+   }
+  }
+ ],
+ "out": [
+  {
+   "slug": "the_church_clock_strikes_twelve",
+   "name": "THE CHURCH CLOCK STRIKES TWELVE",
+   "why": "Paolo 12/13 in the VOTE tab: 'The church clock strikes twelve sounds like christmas' (ask row 1150), and 12/14: 'bro i told you clock strikes 12 is a terrible song i hate it wtf' (ask row 1177); out of the rotation, its files kept on disk as history",
+   "entry": {
+    "name": "THE CHURCH CLOCK STRIKES TWELVE",
+    "slug": "the_church_clock_strikes_twelve",
+    "dir": "vote/songs/new_four/the_church_clock_strikes_twelve/",
+    "id": "sounds-new-song-the-church-clock-strikes-twelve-10-25",
+    "levels_db": [
+     -36.5,
+     -35.2,
+     -33.19
+    ],
+    "a_fight": "vote/songs/fight_previews/new_four/the_church_clock_strikes_twelve.mp3",
+    "sub": "A new song, THE CHURCH CLOCK STRIKES TWELVE: the church on Maryland Parkway whose clock still strikes the hours for nobody, its bell the tune. Its own lead, the church clock's own bell (a real recording, tuned note by note), its own drums (wood knocked for the kick, hands clapped for the snare, the old Yantar clock for the hat), in D minor (aeolian). In nothing until you say it joins.",
+    "what": {
+     "1": "1. THE MAP: the song as it would play on the map, the tune on top, a soft 120 beat under it.",
+     "2": "2. THEIR TURN: the beat tightens, the ticking doubles, the bass pushes. The tune stays.",
+     "3": "3. YOUR TURN: the full kit, the bass driving, the tune doubled an octave."
+    }
    }
   }
  ]

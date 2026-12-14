@@ -120,7 +120,12 @@ def book():
                 e['row'] = {'root': int(M['root']) + 31, 'scale': M['mode'], 'wave': 'sine', 'kick': [], 'bass': [], 'hat': [],
                             'inst': {'b': 'osc', 'l': 'pad'}, 'mel': 'longs', 'swing': 0, 'klay': 'drive', 'rendered': True}
             songs[s['name']] = e
-    want = 13 + more_count()
+    # a song he threw out (an 'out' list in its index, rule 570's way) leaves the thirteen (ask row 1177: THE CHURCH CLOCK STRIKES TWELVE)
+    outs = 0
+    for idx in ('three_levels', 'new_four'):
+        f = os.path.join(SL, 'vote', 'songs', idx, 'index.json')
+        if os.path.exists(f): outs += len(json.load(open(f)).get('out') or [])
+    want = 13 - outs + more_count()
     if len(songs) != want and not PARTIAL:
         die('the book has %d songs, the rulings name %d (the thirteen and the more songs)' % (len(songs), want))
     probe = os.path.join(SL, 'vote', 'songs', 'probe.mp3')
