@@ -21,12 +21,12 @@ baked into every frame in the post pass: a microbolometer's white-hot picture (e
 falling off at a grazing angle the way emissivity does), the camera's auto gain that dips when a muzzle flash fills its window, the
 halo a thermal core draws round anything hot, its column stripes, its noise, the codec's blocks. Twelve keys, TALL (432 x 768) and
 WIDE (768 x 432), each its own aim. The drone's reticle and the boxes on the other crew are baked in (they ride the picture); its
-words are drawn by the page from slices/crashbox/fight_drone.json (draft:true), the way the feeds' REC is.
+words are drawn by the page from slices/fightload/drone.json (draft:true), the way the feeds' REC is.
 
 Run with Blender's Python (bpy 4.2 in a python3.11 venv, as the master rig and the feeds):
     <venv>/bin/python tools/bohemia_coordinator_the_last_police_drone.py render <wide|tall> <out_dir> [--samples 16] [--one K]
 then (any Python with numpy and Pillow):
-    <venv>/bin/python tools/bohemia_coordinator_the_last_police_drone.py post <wide|tall> <out_dir> slices/crashbox/fight_drone_<view>.webp
+    <venv>/bin/python tools/bohemia_coordinator_the_last_police_drone.py post <wide|tall> <out_dir> slices/fightload/drone_<view>.webp
 REFERENCE CHECK (the 9/4 standing duty): beside the feeds it joins (feed_c THE ROAD IN, feed_d THE INTAKE) on the VOTE card; analog
 horror at the source (the medium is the camera's own, no filter on the page); no reference game.
 """
@@ -552,22 +552,21 @@ def post(view, out, dst):
                 s = max(4 * U, (fy - hy) * 0.35)
                 for wdt in range(max(1, int(round(U)))): d.rectangle([hx - s - wdt, hy - 2 * U - wdt, hx + s + wdt, fy + U + wdt], outline=(255, 255, 255))
         frames[k] = im
-    # the keys in a grid, left to right then down (an HD strip would pass the WebP limit); every key kept for THE BOOK's screen
-    C, R = GRID[view]
-    strip = Image.new('RGB', (W * C, H * R))
-    for k, im in enumerate(frames):
-        strip.paste(im, ((k % C) * W, (k // C) * H)); im.save(os.path.join(out, '%s_post_%02d.png' % (view, k)))
-    os.makedirs(os.path.dirname(os.path.abspath(dst)), exist_ok=True)
-    strip.save(dst, 'WEBP', quality=72, method=6)
-    print('WROTE', dst, os.path.getsize(dst))
+    # ONE PICTURE A KEY (ask row 1168, 12/14): the HD keys as one 4608 x 3456 sheet did not play on his phone; each key is its own
+    # file, <dst without .webp>_NN.webp (tools/bohemia_coordinator_fight_load_keys.py); every key kept for THE BOOK's screen
+    for k, im in enumerate(frames): im.save(os.path.join(out, '%s_post_%02d.png' % (view, k)))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from bohemia_coordinator_fight_load_keys import write_keys
+    files = write_keys(frames, dst[:-5] if dst.endswith('.webp') else dst, 72)
+    print('WROTE', len(files), 'keys', sum(os.path.getsize(f) for f in files), files[0])
     # the page's words and where the other crew's box rides in each key (the label sits on its top edge), into fight_drone.json
-    js = os.path.join(os.path.dirname(os.path.abspath(dst)), 'fight_drone.json')
+    js = os.path.join(os.path.dirname(os.path.abspath(dst)), 'drone.json')
     try: J = json.load(open(js))
     except Exception: J = {}
     J.setdefault('_why', 'VAMILY rule 641 (ask row 1148): THE LAST POLICE DRONE, the fight\'s own loading screen; made by '
                  'tools/bohemia_coordinator_the_last_police_drone.py; the words are draft:true attempts for WORDS (the page draws them)')
     J['keys'] = KEYS; J['beat_ms'] = 500; J['count'] = len(THEIRS)
-    J.setdefault('frame', {})[view] = [W, H]; J.setdefault('grid', {})[view] = list(GRID[view])
+    J.setdefault('frame', {})[view] = [W, H]; J.pop('grid', None)
     J.setdefault('words', {'draft': True, 'unit': 'BOHEMIA PD  AIR 2', 'patrol': 'PATROL 0447  CONTRACT LAPSED', 'mode': 'WHT HOT',
                            'zoom': 'NFOV  4.0x', 'dispatch': 'DISPATCH: 10-71 SHOTS FIRED', 'nounits': 'NO UNITS AVAILABLE',
                            'heat': 'HEAT SIGNATURES', 'uplink': 'UPLINK', 'lost': 'SIGNAL LOST', 'batt': 'BATT', 'where': '36.1699N  115.1398W'})
