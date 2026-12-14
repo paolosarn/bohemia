@@ -26,9 +26,12 @@
         block of him is one colour
      B2 THE CLOTHES TILES: the man in every tile no taller than his own pixels (108 of his rows, at most a point each)
      B3 NO DARK WELL: upright he stands at least half the mirror's height
+     B4 BIG ON A BIG GLASS (ask row 1172, Paolo 12/14: 'why is our guy so tiny on this big ass screen'): sideways, on the laptop
+        and on his 1920 x 1080 he stands at least half the mirror's height, and in the CLOTHES tiles at least two fifths of a tile,
+        still whole pixels (B1's blocks); upright the phone keeps B1's cap (the mirror is cut to him there)
      E1 nothing threw
    --plant: the old ways (the resting mouse's card on a touch glass with no 'still on top' check and no lift; the mirror at three of
-   his pixels to a point): K6 and B1 must go red. (The demo legs are skipped under --plant.)
+   his pixels to a point; the laptop's one point a pixel of his): K6, B1 and B4 must go red. (The demo legs are skipped under --plant.)
    node gates/a_tap_never_leaves_a_card_gate.js [--plant]
    ========================================================================== */
 'use strict';
@@ -49,7 +52,7 @@ const PLANTS = PLANT ? {
     ['if (TIP_AT && !stillOn(TIP_AT.w, TIP_AT.el, TIP_AT.x, TIP_AT.y)) tipsHide();', ''],
     ['tipsHide(); holdsCancel();   /* a press anywhere', 'tipsHide();   /* a press anywhere'],
     ['clear(); holdsCancel();   /* a lift anywhere in the game', 'clear();   /* a lift anywhere in the game']],
-  '/engine/bohemia_main_man.js': [['DZ = Math.max(1, Math.floor(DPR + 1e-6));', 'DZ = 3 * Math.max(1, Math.floor(DPR + 1e-6));']]
+  '/engine/bohemia_main_man.js': [['DZ = Math.max(1, Math.floor(DPR + 1e-6));', 'DZ = 3 * Math.max(1, Math.floor(DPR + 1e-6));'], ['if (!upright()) DZ = 64;', '']]
 } : {};
 const BLIND = [];
 /* K6's page: a phone with one key whose screen (a frame over the whole glass) opens on the click, as the game's CREW does */
@@ -218,8 +221,8 @@ const cardsOn = (pg) => pg.evaluate('(' + CARDS + ')()');
 
     /* ---------------- THE BARBER (B1 to B3) ---------------- */
     {
-      const B1 = [], B2 = [], B3 = [];
-      for (const [name, vp, dpr, touch] of [['upright', { width: 390, height: 844 }, 3, true], ['sideways', { width: 844, height: 390 }, 3, true], ['laptop', { width: 1366, height: 768 }, 1, false]]) {
+      const B1 = [], B2 = [], B3 = [], B4 = [];
+      for (const [name, vp, dpr, touch] of [['upright', { width: 390, height: 844 }, 3, true], ['sideways', { width: 844, height: 390 }, 3, true], ['laptop', { width: 1366, height: 768 }, 1, false], ['widescreen', { width: 1920, height: 1080 }, 1, false]]) {
         const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: dpr, hasTouch: touch, isMobile: touch }), pg = await ctx.newPage(); pg.on('pageerror', e => errs.push('barber: ' + String(e).slice(0, 160)));
         await pg.goto(base + '/__blank.html');
         await pg.evaluate(() => { try { localStorage.clear(); } catch (e) {} window.BOHEMIA_MAN_KIT_BASE = location.origin + '/slices/man_kit/'; });
@@ -238,21 +241,25 @@ const cardsOn = (pg) => pg.evaluate('(' + CARDS + ')()');
             blocks++; if (!same) bad++; }
           const tiles = [...document.querySelectorAll('#mainmaker .tile[data-row="outfit"] canvas')].map(c => { const q = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let t = c.height, bt = -1;
             for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (q[(y * c.width + x) * 4 + 3]) { if (y < t) t = y; if (y > bt) bt = y; } return bt >= 0 ? bt - t + 1 : 0; });
+          const tileH = [...document.querySelectorAll('#mainmaker .tile[data-row="outfit"] canvas')].map(c => c.height);
           return { dz, dpr: devicePixelRatio, css: [cr.width, cr.height], canvas: [W, H], smooth: Bd.smooth, man: x1 >= 0 ? [x1 - x0 + 1, y1 - y0 + 1] : null, blocks, bad,
-            mirrorH: mir.getBoundingClientRect().height, tiles, upright: innerWidth < innerHeight };
+            mirrorH: mir.getBoundingClientRect().height, tiles, tileH, upright: innerWidth < innerHeight };
         });
         const dprI = Math.max(1, Math.floor(m.dpr + 1e-6));
-        B1.push({ name, ok: !m.none && m.dz >= 1 && Number.isInteger(m.dz) && m.dz <= dprI && Math.abs(m.canvas[0] - Math.round(m.css[0] * m.dpr)) <= 1 && Math.abs(m.canvas[1] - Math.round(m.css[1] * m.dpr)) <= 1
+        B1.push({ name, ok: !m.none && m.dz >= 1 && Number.isInteger(m.dz) && (!m.upright || m.dz <= dprI) && Math.abs(m.canvas[0] - Math.round(m.css[0] * m.dpr)) <= 1 && Math.abs(m.canvas[1] - Math.round(m.css[1] * m.dpr)) <= 1
           && m.smooth === false && !!m.man && m.blocks > 100 && m.bad === 0, m });
-        B2.push({ name, ok: m.tiles && m.tiles.length >= 5 && m.tiles.every(h => h > 40 && h <= 108 * Math.max(1, Math.floor(Math.min(3, m.dpr) + 1e-6)) + 2), tiles: m.tiles });
+        B2.push({ name, ok: m.tiles && m.tiles.length >= 5 && m.tiles.every(h => h > 40 && (!m.upright || h <= 108 * Math.max(1, Math.floor(Math.min(3, m.dpr) + 1e-6)) + 2)), tiles: m.tiles });
+        if (!m.upright) B4.push({ name, ok: !!m.man && m.man[1] / m.dpr >= 0.5 * m.mirrorH && m.tiles.length >= 5 && m.tiles.every((h, i) => h >= 0.4 * (m.tileH[i] || 1e9)),
+          man: m.man && Math.round(m.man[1] / m.dpr), mirror: Math.round(m.mirrorH), tiles: m.tiles.map((h, i) => h + '/' + m.tileH[i]) });
         if (m.upright) B3.push({ name, ok: !!m.man && m.man[1] / m.dpr >= 0.5 * m.mirrorH, man: m.man && m.man[1] / m.dpr, mirror: m.mirrorH });
         if (process.env.BOHEMIA_SHOT_DIR) await pg.screenshot({ path: path.join(process.env.BOHEMIA_SHOT_DIR, 'barber_' + name + '.png') });
         await ctx.close();
       }
       ok('B1 THE BARBER\'S MAN IS HIS OWN PIXELS (' + B1.map(r => r.name + ' ' + (r.m.dz + ' of the glass\'s pixels to one of his at ' + r.m.dpr + 'x, ' + r.m.bad + ' of ' + r.m.blocks + ' blocks broken')).join('; ') + ')',
-        B1.length === 3 && B1.every(r => r.ok), JSON.stringify(B1.filter(r => !r.ok).map(r => Object.assign({ name: r.name }, r.m))));
+        B1.length === 4 && B1.every(r => r.ok), JSON.stringify(B1.filter(r => !r.ok).map(r => Object.assign({ name: r.name }, r.m))));
       ok('B2 THE CLOTHES TILES: the man in every tile no taller than his own pixels', B2.every(r => r.ok), JSON.stringify(B2));
       ok('B3 NO DARK WELL: upright he stands at least half the mirror\'s height', B3.length === 1 && B3.every(r => r.ok), JSON.stringify(B3));
+      ok('B4 BIG ON A BIG GLASS: sideways, the laptop and his 1920 x 1080: he stands at least half the mirror and two fifths of every CLOTHES tile', B4.length === 3 && B4.every(r => r.ok), JSON.stringify(B4));
     }
   } catch (e) { ok('ran to the end', false, String(e && e.stack || e).slice(0, 300)); }
   finally { await b.close(); srv.close(); }

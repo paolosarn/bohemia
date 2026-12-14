@@ -243,7 +243,7 @@
       if (k >= 2) k = Math.floor(k);   /* a whole number of screen pixels a pixel of him: crisp */
       /* and never past his own pixels (EYES ONE 12/13, the 9/21 law): the tile's canvas is the glass's pixels, so no more of them
          for one of his than the glass has for one point of the page */
-      var dT = Math.max(1, Math.floor(Math.min(3, (doc.defaultView || root).devicePixelRatio || 1) + 1e-6)); if (k > dT) k = dT;
+      var dT = Math.max(1, Math.floor(Math.min(3, (doc.defaultView || root).devicePixelRatio || 1) + 1e-6)); if (k > dT && upright()) k = dT;   /* sideways and on a laptop the tile holds him as big as it can, whole pixels (ask row 1172) */
       x.clearRect(0, 0, c.width, c.height); x.imageSmoothingEnabled = k < 1; x.imageSmoothingQuality = 'high';
       x.drawImage(st, x0, y0, w, h, Math.round((c.width - w * k) / 2), Math.round(c.height - 3 - h * k), Math.round(w * k), Math.round(h * k));
     }
@@ -302,6 +302,11 @@
       var tall = Math.max(40, FOOT[1] - TOP + 10);
       DPR = dprOf();
       DZ = Math.max(1, Math.floor(DPR + 1e-6));   /* the glass's pixels for one of his: whole, and no more than one point of the page */
+      /* BIG ON A BIG GLASS (ask row 1172, Paolo 12/14 on his 1920 x 1080 laptop: 'why is our guy so tiny on this big ass screen'):
+         one point a pixel of his left him 108 points tall in a mirror 780 tall. Sideways and on a laptop he is drawn as big as the
+         mirror holds him, still a WHOLE number of the glass's pixels for one of his (crisp blocks, never the browser's smear the
+         9/21 law and EYES ONE fought); upright the phone keeps its size (the mirror is cut to him there) */
+      if (!upright()) DZ = 64;
       /* upright the mirror is as tall as he is at that size (his feet 6 off its floor, a little air over his hair) and its buttons
          (DICE, UNDO and the turn under them: 172) */
       if (upright()) mir.style.setProperty('--mm-h', Math.max(172, Math.ceil(tall * DZ / DPR) + 30) + 'px'); else mir.style.removeProperty('--mm-h');
