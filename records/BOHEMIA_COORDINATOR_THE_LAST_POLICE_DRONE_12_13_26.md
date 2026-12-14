@@ -76,3 +76,18 @@ threw out THE BOOK's old men ('Wtf is this guy man some old ass asset man'). The
 - the gate holds both reels at HD now (F2: no key under 1536 x 864).
 Filmed in the game at his three sizes: records/target/coordinator_eyes/THE_LAST_POLICE_DRONE_{up,side,laptop}.png and the moving
 card records/target/coordinator_eyes/THE_LAST_POLICE_DRONE.webp. His verdict (up) stands; the card is not asked again.
+
+## THE LOADING SCREEN LOADS (12/14, ask row 1168, BUILD 12/14a)
+
+Paolo 12/14: 'Yo the combat loading screen dont load frfr.' Two causes, found by THE SITE SERVES WHAT THE GAME LOADS and a slow-phone run:
+1. The site never published the reels' words files. tools/bohemia_publish_list.js copies only what a page names; the files sat in
+   slices/crashbox/ under names the page built in code, so slices/crashbox/fight_drone.json and fight_book.json were a 404 live. The
+   page fell back to the first drone's layout (768 x 432 keys in a 1 x 12 strip): right for the first drone, wrong for both HD sheets.
+   The reels now live in slices/fightload/ (<reel>.json, <reel>.mp3, <reel>_<view>_NN.webp); the page names the folder, so it ships
+   whole (rule 3 of the list).
+2. The HD sheets (4608 x 3456, 15.9 million pixels, 64 MB once decoded, two held at once) were more than a phone holds beside the game.
+   Each key is its own file now (1.3 million pixels), the page shows one at a time, the first is decoded before the build starts.
+And the screen holds up to 45 s while the fight is still loading (the zoom's 22 s cut into the fight's own LOADING THE GROUND on a
+slow phone). Measured on 390 x 844 at a quarter of the CPU and a 1.6 Mbit network: the reel on the glass and moving for the 28 s the
+fight took, then the cut into the fight. Gate legs F6 (no picture over 2.5 million pixels, the first key decoded first) and F7 (every
+reel file on the deploy's list), each with a planted red. The makers write keys now (tools/bohemia_coordinator_fight_load_keys.py).

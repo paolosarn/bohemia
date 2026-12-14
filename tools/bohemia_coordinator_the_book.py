@@ -18,7 +18,7 @@ tracking band drifting up the bottom, the head-switching tear, the warm lifted b
 120 BPM in a grid, tall and wide.
 
     <venv>/bin/python tools/bohemia_coordinator_the_book.py render <wide|tall> <out_dir> --posed <dir> --tv <dir> --board <png> [--samples 32] [--one K]
-    <venv>/bin/python tools/bohemia_coordinator_the_book.py post <wide|tall> <out_dir> slices/crashbox/fight_book_<view>.webp
+    <venv>/bin/python tools/bohemia_coordinator_the_book.py post <wide|tall> <out_dir> slices/fightload/book_<view>.webp
 REFERENCE CHECK: beside THE LAST POLICE DRONE (its twin, the same night) and the feeds; analog horror at the source; no reference game.
 """
 import os, sys, math, json, random
@@ -289,21 +289,22 @@ def post(view, out, dst):
         im = Image.fromarray((np.clip(rgb, 0, 1) * 255).astype(np.uint8))
         buf = io.BytesIO(); im.save(buf, 'JPEG', quality=80); buf.seek(0); im = Image.open(buf).convert('RGB')
         frames.append(im)
-    strip = Image.new('RGB', (W * C, H * R))
-    for k, im in enumerate(frames):
-        strip.paste(im, ((k % C) * W, (k // C) * H)); im.save(os.path.join(out, 'book_%s_post_%02d.png' % (view, k)))
-    os.makedirs(os.path.dirname(os.path.abspath(dst)), exist_ok=True)
-    strip.save(dst, 'WEBP', quality=74, method=6)
-    js = os.path.join(os.path.dirname(os.path.abspath(dst)), 'fight_book.json')
+    # ONE PICTURE A KEY (ask row 1168, 12/14): the 4608 x 3456 sheet did not play on his phone; each key is its own file,
+    # <dst without .webp>_NN.webp (tools/bohemia_coordinator_fight_load_keys.py)
+    for k, im in enumerate(frames): im.save(os.path.join(out, 'book_%s_post_%02d.png' % (view, k)))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from bohemia_coordinator_fight_load_keys import write_keys
+    files = write_keys(frames, dst[:-5] if dst.endswith('.webp') else dst, 74)
+    js = os.path.join(os.path.dirname(os.path.abspath(dst)), 'book.json')
     try: J = json.load(open(js))
     except Exception: J = {}
     J.setdefault('_why', "VAMILY rule 641 (ask row 1163): THE BOOK, the fight's second loading screen; made by tools/bohemia_coordinator_the_book.py; "
                  'the words are draft:true attempts for WORDS (the page draws them; the slate is the world\'s own sign, rule 644 (d))')
     J['keys'] = KEYS; J['beat_ms'] = 500
-    J.setdefault('frame', {})[view] = [W, H]; J.setdefault('grid', {})[view] = [C, R]
+    J.setdefault('frame', {})[view] = [W, H]; J.pop('grid', None)
     J.setdefault('words', {'draft': True, 'bets': 'BETS IN', 'closed': 'BOOK CLOSED'})
     json.dump(J, open(js, 'w'), indent=1)
-    print('WROTE', dst, os.path.getsize(dst))
+    print('WROTE', len(files), 'keys', sum(os.path.getsize(f) for f in files), files[0])
 
 
 if __name__ == '__main__':

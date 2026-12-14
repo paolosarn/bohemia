@@ -64,4 +64,4 @@ def make(dst):
 
 
 if __name__ == '__main__':
-    make(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'slices/crashbox/fight_drone.mp3'))
+    make(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'slices/fightload/drone.mp3'))

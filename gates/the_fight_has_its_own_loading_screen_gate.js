@@ -7,9 +7,16 @@
    THE LEGS
      F1 THE HOOK: the shell's fight hand-over (BOHEMIA_ALPHA_0_9.html, and the demo cut from it) calls BohemiaFightLoad.show(d, go)
         BEFORE the zoom (BohemiaMotion.dive.down), and loads slices/bohemia_fight_drone.js
-     F2 THE LOOPS: every reel (THE LAST POLICE DRONE, THE BOOK) has its tall and wide loop, twelve HD keys in the grid its words file
-        names (ask row 1162: 1536 x 864 a key wide, 864 x 1536 tall), and its own sound
-     F3 THE WORDS: slices/crashbox/fight_<reel>.json carries every word the page draws for that reel, draft:true (words get an attempt,
+     F2 THE LOOPS: every reel (THE LAST POLICE DRONE, THE BOOK) has its tall and wide loop, twelve HD keys, ONE PICTURE A KEY
+        (slices/fightload/<reel>_<view>_NN.webp, each the size its words file names: ask row 1162, 1536 x 864 wide, 864 x 1536 tall),
+        and its own sound
+     F6 A PHONE CAN HOLD IT (ask row 1168, Paolo 12/14: 'Yo the combat loading screen dont load frfr'): no picture the loading screen
+        shows is over 2.5 million pixels (the HD sheets were 15.9 million, 64 MB decoded, and an iPhone painted nothing), the page asks
+        for no sheet, and it waits for the first key to decode before the fight starts building
+     F7 THE SITE SHIPS IT (ask row 1168): every file of every reel (slices/fightload/) is on the list the deploy copies
+        (tools/bohemia_publish_list.js). In crashbox/ under names the code built, the words files never reached the site: the page
+        fell back to the old strip's layout, which the HD sheets were not
+     F3 THE WORDS: slices/fightload/<reel>.json carries every word the page draws for that reel, draft:true (words get an attempt,
         WORDS decides); the drone's also where the other crew's box rides in each of the twelve keys, both views
      F4 NOT A TIMER (rule 641 (b)): the UPLINK bar is lit by the build's real steps (stepsNow), and the cut waits for the board to be
         up (or the zoom's own 22 s limit), never for a clock
@@ -45,12 +52,12 @@ const NEED = { drone: ['unit', 'patrol', 'mode', 'zoom', 'dispatch', 'nounits', 
 function wordsOK(J, reel) {
   if (!J || !J.words || J.words.draft !== true) return false;
   if (!NEED[reel].every(k => typeof J.words[k] === 'string' && J.words[k].length)) return false;
-  if (!['wide', 'tall'].every(v => J.frame && J.frame[v] && J.grid && J.grid[v] && J.grid[v][0] * J.grid[v][1] >= 12)) return false;
+  if (!['wide', 'tall'].every(v => J.frame && J.frame[v] && J.frame[v][0] > 0 && J.frame[v][1] > 0)) return false;
   return reel !== 'drone' || ['wide', 'tall'].every(v => J.box && Array.isArray(J.box[v]) && J.box[v].length === 12);
 }
 function timerFree(src) {
   return /O\.steps\(ST\.steps\)/.test(src) && /j < Math\.round\(n \/ 3 \* cells\.length\)/.test(src) && /j < Math\.round\(n \/ 3 \* marks\.length\)/.test(src)
-    && /if \(!ST\.ready && ST\.steps >= 3\)/.test(src) && /\(ST\.ready \|\| timedOut\)/.test(src) && /t > 22000/.test(src);
+    && /if \(!ST\.ready && ST\.steps >= 3\)/.test(src) && /\(ST\.ready \|\| timedOut\)/.test(src) && /t > 45000/.test(src);
 }
 
 (async () => {
@@ -61,27 +68,44 @@ function timerFree(src) {
   const src = read('slices/bohemia_fight_drone.js');
   const REELS = (src.match(/var REELS = \[([^\]]*)\]/) || [, ''])[1].split(',').map(x => x.trim().replace(/'/g, '')).filter(Boolean);
   ok(REELS.length >= 2 && REELS.includes('drone') && REELS.includes('book'), 'F2 the page rolls its reels: ' + REELS.join(', '));
-  const JS = {};
+  const JS = {}, KEYSIZES = [];
   for (const reel of REELS) {
-    let J = null; try { J = JSON.parse(read('slices/crashbox/fight_' + reel + '.json')); } catch (e) {}
+    let J = null; try { J = JSON.parse(read('slices/fightload/' + reel + '.json')); } catch (e) {}
     JS[reel] = J;
     for (const v of ['wide', 'tall']) {
-      const f = path.join(ROOT, 'slices/crashbox/fight_' + reel + '_' + v + '.webp'), s = fs.existsSync(f) ? webpSize(f) : null;
-      const fr = J && J.frame && J.frame[v], gr = J && J.grid && J.grid[v];
-      /* HD (ask row 1162): both reels are drawn at 1536 x 864 a key (THE BOOK first; THE LAST POLICE DRONE redrawn 12/14 with the game's
-         current people), and this leg holds every reel at no less */
+      const fr = J && J.frame && J.frame[v];
+      /* HD (ask row 1162): both reels at 1536 x 864 a key; ONE PICTURE A KEY (ask row 1168): twelve files a view, each exactly the key */
       const floor = v === 'wide' ? [1536, 864] : [864, 1536];
       const hd = fr && fr[0] >= floor[0] && fr[1] >= floor[1];
-      ok(s && fr && gr && hd && s.w === fr[0] * gr[0] && s.h === fr[1] * gr[1], 'F2 ' + reel + ' ' + v + ': HD keys ' + (fr ? fr.join(' x ') : '?') + ' in a ' + (gr ? gr.join(' x ') : '?') + ' grid' + (s ? ' (' + s.w + ' x ' + s.h + ')' : ' (missing)'));
+      const keys = []; for (let k = 0; k < 12; k++) { const f = path.join(ROOT, 'slices/fightload/' + reel + '_' + v + '_' + String(k).padStart(2, '0') + '.webp'); keys.push(fs.existsSync(f) ? webpSize(f) : null); }
+      const bad = keys.map((q, k) => (!q || !fr || q.w !== fr[0] || q.h !== fr[1]) ? k : -1).filter(k => k >= 0);
+      ok(hd && bad.length === 0, 'F2 ' + reel + ' ' + v + ': twelve HD keys, one picture a key, ' + (fr ? fr.join(' x ') : '?') + (bad.length ? ' (keys wrong or missing: ' + bad.join(' ') + ')' : ''));
+      KEYSIZES.push(...keys.filter(Boolean).map(q => [reel + ' ' + v, q.w * q.h]));
     }
-    ok(fs.existsSync(path.join(ROOT, 'slices/crashbox/fight_' + reel + '.mp3')), 'F2 ' + reel + ' has its sound');
+    ok(fs.existsSync(path.join(ROOT, 'slices/fightload/' + reel + '.mp3')), 'F2 ' + reel + ' has its sound');
     ok(wordsOK(J, reel), 'F3 ' + reel + ': every word the page draws, draft:true' + (reel === 'drone' ? ', and the box in all twelve keys of both views' : ''));
   }
   ok(timerFree(src), 'F4 the bar is the build\'s real steps and the cut waits on the board, never a clock');
+  /* F6 A PHONE CAN HOLD IT: every picture in crashbox/ the loading screen can show, and what the page asks for */
+  const MAXPX = 2500000;
+  const phoneOK = (sizes, code) => sizes.length >= 48 && sizes.every(x => x[1] <= MAXPX) && /srcOf\(n, v, k\)/.test(code) && !/backgroundImage/.test(code)
+    && /P\.first\.then\(start, start\)/.test(code) && /setTimeout\(start, 1500\)/.test(code);
+  const sheets = fs.readdirSync(path.join(ROOT, 'slices/crashbox')).filter(f => /^fight_(drone|book)_(wide|tall)\.webp$/.test(f))
+    .concat(fs.readdirSync(path.join(ROOT, 'slices/fightload')).filter(f => /^(drone|book)_(wide|tall)\.webp$/.test(f)));
+  ok(phoneOK(KEYSIZES, src) && sheets.length === 0, 'F6 a phone can hold it: ' + KEYSIZES.length + ' keys, the biggest ' + (Math.max(0, ...KEYSIZES.map(x => x[1])) / 1e6).toFixed(2) + ' million pixels (at most ' + MAXPX / 1e6 + '), no sheet left (' + (sheets.join(' ') || 'none') + '), the first key decoded before the build');
   // PLANTED: each leg must go red on its own mutation
   ok(!hookOK(alpha.replace('BohemiaFightLoad.show(d, go)', 'false')), 'PLANTED the hook taken out turns F1 red');
   ok(!wordsOK(JS.drone && Object.assign({}, JS.drone, { words: Object.assign({}, JS.drone.words, { draft: false }) }), 'drone'), 'PLANTED the words made final turn F3 red');
   ok(!timerFree(src.replace('O.steps(ST.steps)', 'O.steps(t / 1000)')), 'PLANTED the bar run off the clock turns F4 red');
+  ok(!phoneOK(KEYSIZES.concat([['the old drone sheet', 4608 * 3456]]), src), 'PLANTED the old 4608 x 3456 sheet back turns F6 red');
+  /* F7 THE SITE SHIPS IT */
+  let PUB = null; try { PUB = new Set(require(path.join(ROOT, 'tools/bohemia_publish_list.js')).compute().files); } catch (e) {}
+  const WANT = fs.readdirSync(path.join(ROOT, 'slices/fightload')).map(f => 'slices/fightload/' + f);
+  const shipped = (pub, want) => !!pub && want.length >= 2 * (12 * 2 + 2) && want.every(f => pub.has(f));
+  const missing = PUB ? WANT.filter(f => !PUB.has(f)) : WANT;
+  ok(shipped(PUB, WANT), 'F7 the site ships every reel file: ' + (WANT.length - missing.length) + ' of ' + WANT.length + ' on the deploy\'s list' + (missing.length ? ' (missing: ' + missing.slice(0, 3).join(' ') + ')' : ''));
+  ok(!shipped(PUB, WANT.concat(['slices/crashbox/fight_drone.json'])), 'PLANTED a reel file the list does not carry turns F7 red');
+  ok(!phoneOK(KEYSIZES, src.replace('P.first.then(start, start)', 'start()')), 'PLANTED the build started before the first key is decoded turns F6 red');
 
   if (!NO_LIVE) for (const REEL of ['drone', 'book']) {
     const drive = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
@@ -90,7 +114,7 @@ function timerFree(src) {
       d = await drive.open({ profile: 'phone_portrait', fog: false, arm: "window.__FIGHT_LOAD_REEL = '" + REEL + "';" });
       await d.page.evaluate((r) => { window.__FIGHT_LOAD_REEL = r; }, REEL);
       const errs = []; d.page.on('pageerror', e => errs.push(String(e).slice(0, 160)));
-      const seen = { up: 0, off: 0, keys: new Set(), maxSteps: 0, r: null };
+      const seen = { up: 0, off: 0, keys: new Set(), maxSteps: 0, r: null, painted: 0 };
       let stop = false;
       const poll = (async () => {
         while (!stop) {
@@ -98,10 +122,11 @@ function timerFree(src) {
             const s = await d.page.evaluate(() => {
               const F = window.BohemiaFightLoad; if (!F) return null;
               const p = document.querySelector('#fdrone .pic');
-              return { st: F.state(), bp: p ? p.style.backgroundPosition : null, r: F.last() };
+              const im = p && p.childNodes[+p.getAttribute('data-k')];
+              return { st: F.state(), bp: p ? p.getAttribute('data-k') : null, shown: !!(im && im.complete && im.naturalWidth > 0), r: F.last() };
             });
             if (s) {
-              if (s.st !== 'off') { seen.up++; if (s.bp) seen.keys.add(s.bp); } else if (seen.up) seen.off++;
+              if (s.st !== 'off') { seen.up++; if (s.bp != null) seen.keys.add(s.bp); if (s.shown) seen.painted++; } else if (seen.up) seen.off++;
               if (s.r) { seen.r = s.r; seen.maxSteps = Math.max(seen.maxSteps, ...(s.r.steps || []).map(x => x[0]), 0); }
             }
           } catch (e) {}
@@ -115,9 +140,10 @@ function timerFree(src) {
       ok(!!ff, 'F5 ' + REEL + ': a road fight was handed over and its board came up');
       ok(seen.up > 0 && (!seen.r || seen.r.reel === REEL), 'F5 ' + REEL + ': the screen covered the glass at the hand-over');
       ok(seen.keys.size >= 3, 'F5 ' + REEL + ': its picture moved (' + seen.keys.size + ' different keys seen)');
+      ok(seen.painted > 0 && r.firstAt != null && r.buildAt >= r.firstAt, 'F6 ' + REEL + ': a decoded key was on the glass, and the build waited for the first (first key ' + r.firstAt + ' ms, build ' + r.buildAt + ' ms)');
       ok(seen.maxSteps >= 3 && r.readyMs > 0, 'F5 ' + REEL + ': the fight was built under it, every step seen (steps ' + seen.maxSteps + ', board up at ' + r.readyMs + ' ms)');
       ok(seen.off > 0 && r.cutMs >= r.readyMs && r.cutMs - r.readyMs <= 2000 + 200, 'F5 ' + REEL + ': it cut into the fight on the bar after the board was up (cut at ' + r.cutMs + ' ms)');
-      ok(!r.timedOut, 'F5 ' + REEL + ': the board said it was up (no 22 s limit hit)');
+      ok(!r.timedOut, 'F5 ' + REEL + ': the board said it was up (no 45 s limit hit)');
       ok(errs.length === 0, 'F5 ' + REEL + ': no page error' + (errs.length ? ': ' + errs[0] : ''));
     } catch (e) {
       ok(false, 'F5 ' + REEL + ': the live leg ran: ' + String(e && e.message || e).slice(0, 200));
