@@ -16,6 +16,9 @@
      F7 THE SITE SHIPS IT (ask row 1168): every file of every reel (slices/fightload/) is on the list the deploy copies
         (tools/bohemia_publish_list.js). In crashbox/ under names the code built, the words files never reached the site: the page
         fell back to the old strip's layout, which the HD sheets were not
+     F8 IT HOLDS NOTHING BETWEEN FIGHTS (ask row 1171, Paolo 12/14: 'Settlements are havig problems loading now'): 12/14a decoded all
+        twelve keys of the next reel at boot and held them all game (64 MB his towns needed); the boot asks only for the next reel's
+        first key's bytes (prefetch, never decode), and once the screen leaves no picture of it is held (BohemiaFightLoad.held() 0)
      F3 THE WORDS: slices/fightload/<reel>.json carries every word the page draws for that reel, draft:true (words get an attempt,
         WORDS decides); the drone's also where the other crew's box rides in each of the twelve keys, both views
      F4 NOT A TIMER (rule 641 (b)): the UPLINK bar is lit by the build's real steps (stepsNow), and the cut waits for the board to be
@@ -106,6 +109,10 @@ function timerFree(src) {
   ok(shipped(PUB, WANT), 'F7 the site ships every reel file: ' + (WANT.length - missing.length) + ' of ' + WANT.length + ' on the deploy\'s list' + (missing.length ? ' (missing: ' + missing.slice(0, 3).join(' ') + ')' : ''));
   ok(!shipped(PUB, WANT.concat(['slices/crashbox/fight_drone.json'])), 'PLANTED a reel file the list does not carry turns F7 red');
   ok(!phoneOK(KEYSIZES, src.replace('P.first.then(start, start)', 'start()')), 'PLANTED the build started before the first key is decoded turns F6 red');
+  const lean = (code) => /setTimeout\(function \(\) \{ prefetch\(NEXT\); \}, 6000\)/.test(code) && !/warm\(NEXT\)/.test(code) && /\n\s*release\(\);/.test(code)
+    && !/for \(var j = 1; j < KEYS; j\+\+\) dec\(/.test(code);
+  ok(lean(src), 'F8 it holds nothing between fights: the boot asks for one key\'s bytes, nothing is decoded ahead, every picture let go when the screen leaves');
+  ok(!lean(src.replace('setTimeout(function () { prefetch(NEXT); }, 6000)', 'setTimeout(function () { warm(NEXT); }, 6000)')), 'PLANTED the twelve keys decoded at boot again turns F8 red');
 
   if (!NO_LIVE) for (const REEL of ['drone', 'book']) {
     const drive = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
@@ -144,6 +151,8 @@ function timerFree(src) {
       ok(seen.maxSteps >= 3 && r.readyMs > 0, 'F5 ' + REEL + ': the fight was built under it, every step seen (steps ' + seen.maxSteps + ', board up at ' + r.readyMs + ' ms)');
       ok(seen.off > 0 && r.cutMs >= r.readyMs && r.cutMs - r.readyMs <= 2000 + 200, 'F5 ' + REEL + ': it cut into the fight on the bar after the board was up (cut at ' + r.cutMs + ' ms)');
       ok(!r.timedOut, 'F5 ' + REEL + ': the board said it was up (no 45 s limit hit)');
+      const held = await d.page.evaluate(() => window.BohemiaFightLoad && BohemiaFightLoad.held ? BohemiaFightLoad.held() : -1).catch(() => -2);
+      ok(seen.off > 0 && held === 0, 'F8 ' + REEL + ': once the screen left, none of its pictures is held (' + held + ')');
       ok(errs.length === 0, 'F5 ' + REEL + ': no page error' + (errs.length ? ': ' + errs[0] : ''));
     } catch (e) {
       ok(false, 'F5 ' + REEL + ': the live leg ran: ' + String(e && e.message || e).slice(0, 200));
