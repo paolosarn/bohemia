@@ -6,11 +6,14 @@ mid-edit on the text build screen 645 throws out). Ask row 1166.
 RUNNING: SAY LESS ONE session_01GKDyuveU93wgMH9Hx9vtXg (opened 12/13 21:04): VAMILY rules 643 (say less, let him scroll, every store
 and settlement screen; the clinic first) and 642 (one rest button), the yards back outdoors, no floating garages; ask rows 1153, 1154, 1160.
 
-IN FLIGHT (the coordinator itself): THE LAST POLICE DRONE, the fight's own loading screen (VAMILY rule 641, ask row 1148;
-records/BOHEMIA_COORDINATOR_THE_LAST_POLICE_DRONE_12_13_26.md). Rendered by tools/bohemia_coordinator_the_last_police_drone.py (Blender 4.2
-in a python3.11 venv: python3.11 -m venv v && v/bin/pip install bpy==4.2.0 numpy pillow; the men posed first by
-tools/bohemia_combat_the_fight_poses.py into <out>/posed), filmed for the VOTE card by tools/bohemia_coordinator_the_last_police_drone_card.js.
-His verdict on the card decides: keep, another camera, more stabs, or the zoom back (window.__FIGHT_DRONE_OFF).
+LIVE FROM THE COORDINATOR (12/14): the fight's own loading screens (VAMILY rule 641), two reels that take turns: THE LAST POLICE DRONE
+(BUILD 12/13ze, redrawn in HD with the game's current people as 12/13zi; his verdict up) and THE BOOK (12/13zh, the dead casino's
+sportsbook; its VOTE card open). Records: records/BOHEMIA_COORDINATOR_THE_LAST_POLICE_DRONE_12_13_26.md and
+records/BOHEMIA_COORDINATOR_THE_BOOK_12_13_26.md. Rendered by tools/bohemia_coordinator_the_last_police_drone.py and
+tools/bohemia_coordinator_the_book.py (Blender 4.2 in a python3.11 venv: python3.11 -m venv v && v/bin/pip install bpy==4.2.0 numpy
+pillow; bodies from tools/bohemia_portrait_the_head_from_the_model.py --faction-body / --crew-body, posed by
+tools/bohemia_combat_the_fight_poses.py; never COOK THREE's old men), filmed by tools/bohemia_coordinator_the_last_police_drone_card.js
+(FD_REEL=drone|book, FD_PY=<the venv python>). A third reel goes in REELS in slices/bohemia_fight_drone.js and the gate's reel list.
 
 QUEUED, open in a turn where Paolo is present (create_session needs his approval):
 - FONT ONE: ask row 1165, rule 644 (f): the three game fonts (slices/fonts/BohemiaROM, BohemiaCasing, BohemiaBody: 116 letters, English

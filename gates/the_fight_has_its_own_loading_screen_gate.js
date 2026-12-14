@@ -68,9 +68,9 @@ function timerFree(src) {
     for (const v of ['wide', 'tall']) {
       const f = path.join(ROOT, 'slices/crashbox/fight_' + reel + '_' + v + '.webp'), s = fs.existsSync(f) ? webpSize(f) : null;
       const fr = J && J.frame && J.frame[v], gr = J && J.grid && J.grid[v];
-      /* HD (ask row 1162): THE BOOK is drawn at 1536 x 864 a key; THE LAST POLICE DRONE's HD redraw follows (the coordinator's next build), until
-         then it keeps its first 768 x 432 keys and this leg holds it at no less */
-      const floor = reel === 'drone' ? (v === 'wide' ? [768, 432] : [432, 768]) : (v === 'wide' ? [1536, 864] : [864, 1536]);
+      /* HD (ask row 1162): both reels are drawn at 1536 x 864 a key (THE BOOK first; THE LAST POLICE DRONE redrawn 12/14 with the game's
+         current people), and this leg holds every reel at no less */
+      const floor = v === 'wide' ? [1536, 864] : [864, 1536];
       const hd = fr && fr[0] >= floor[0] && fr[1] >= floor[1];
       ok(s && fr && gr && hd && s.w === fr[0] * gr[0] && s.h === fr[1] * gr[1], 'F2 ' + reel + ' ' + v + ': HD keys ' + (fr ? fr.join(' x ') : '?') + ' in a ' + (gr ? gr.join(' x ') : '?') + ' grid' + (s ? ' (' + s.w + ' x ' + s.h + ')' : ' (missing)'));
     }
