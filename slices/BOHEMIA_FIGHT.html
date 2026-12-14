@@ -8753,14 +8753,34 @@ function load(src) {
 /* a rig sheet the fight's start did not load (a gun he picks up or swaps in, rule 177(a): measured 10/25, a man who swapped a pistol
    out of his bag stood bare-handed for good): fetched once, as an ImageBitmap like the rest, drawn the frame it lands */
 const RIG_LATER = {};
+/* __THE_MEN_FROM_CAMP_ARE_DRAWN__ (MEMORY ONE 12/14, ask rows 1170 and 1176; Paolo 12/14 on his iPhone: 'when i use the formation that
+   people like showed up invisible', and on his laptop: 'look at this invisible guy after the formation template'). MEASURED on his late
+   save (tools/bohemia_memory_one_the_fight_people.js, records/BOHEMIA_MEMORY_ONE_THE_MEN_FROM_CAMP_12_14_26.md): a fight that OPENS on a
+   saved line (the last line used) stands only that line's men, the rest go to camp out of FIGHT.S.units, and the start loads the sheets
+   of FIGHT.S.units only. EVERYONE, a face dragged in from CAMP or another line then stood men whose sheets were never asked for: their
+   face chips on the board and no body under them, for the whole fight (a line of one, then EVERYONE: 11 of 12 bodies missing). NOW a man
+   drawn with no sheet asks for it (rigLater, the frame he stands), a line that stands men asks for all of theirs at once, and a sheet
+   that failed to come is asked again (it was asked once, ever). Until it lands he waits, invisible, and appears as himself (standing
+   law 15). window.__CAMP_SHEETS_OLD: the old way (a gate's plant, never set by the game) */
 function rigLater(s) {
   if (UI.imgs[s] || RIG_LATER[s]) return;
   RIG_LATER[s] = 1;
+  const again = function () { setTimeout(function () { if (!UI.imgs[s]) delete RIG_LATER[s]; }, 1500); };   /* a failed load is asked again */
   /* __THE_SHEETS_ARE_PACKED__ (RUN 10/25, rule 173): a sheet asked for late comes as its atlas too, else whole */
   packedLoad(s).then(function (p) { if (p) { UI.imgs[s] = p; return; } PACKED.whole++;
-  load(s).then(function (i) { if (!i) return;
+  load(s).then(function (i) { if (!i) { again(); return; }
     if (typeof createImageBitmap !== 'function') { UI.imgs[s] = i; return; }
-    createImageBitmap(i).then(function (b) { b.src = i.src; UI.imgs[s] = b; }, function () { UI.imgs[s] = i; }); }); });
+    createImageBitmap(i).then(function (b) { b.src = i.src; UI.imgs[s] = b; }, function () { UI.imgs[s] = i; }); }, again); }, again);
+}
+/* every man standing now has his body's sheet asked for (and his gun's, where he holds one) */
+function standingSheets() {
+  if (window.__CAMP_SHEETS_OLD || !FIGHT.S || !DB.rig) return;
+  FIGHT.S.units.forEach(function (v) {
+    if (v.dead || v.x < 0) return;
+    const L = lookOf(v); if (!L || !L.file) return;
+    rigLater('fight_rig/' + L.file);
+    if (L.guns && v.weapon && FIGHT.isGun(v.weapon)) rigLater('fight_rig/' + L.guns);
+  });
 }
 /* ==== __THE_GROUND_AT_WHAT_THE_GLASS_SHOWS__ (COMBAT FIVE 11/27/26, VAMILY rule 484 as amended; Paolo 11/27: 'combat keeps crashing,
    like when I get into combat and then when I finish it'; his answer A: the page goes white or reloads, Safari on his iPhone killing it
@@ -12654,6 +12674,8 @@ function draw(now) {
   cx.setTransform(DPR, 0, 0, DPR, 0, 0);
   cx.fillStyle = '#0d0b09'; cx.fillRect(0, 0, W, H);
   if (!UI.board) return;
+  { const S_ = FIGHT.S, k_ = S_ ? S_.units.length + ':' + (S_.lineId || '') + ':' + (S_.camp ? S_.camp.length : 0) : '';   /* __THE_MEN_FROM_CAMP_ARE_DRAWN__: a line that changes asks every standing man's sheet at once, the men off the glass too */
+    if (k_ !== UI.standKey) { UI.standKey = k_; try { standingSheets(); } catch (e) {} } }
   try { groundFullCheck(); } catch (e) {}   /* __THE_GROUND_AT_WHAT_THE_GLASS_SHOWS__ */
   if (UI.zoom * DPR > 1.02 && !UI.bakedOnly) drawGround();   /* close in: the art itself, and the ring's blocks around it */
   else {   /* zoomed out: the map's ring (baked once, half size, never black) and the baked board, two blits a frame */
@@ -13925,7 +13947,7 @@ function blitMan(v, X, feet, now, alpha) {
   F.restore.call(cx); after();
 }
 function blitManNow(v, X, feet, now, alpha) {
-  const raw = sheetOf(v); if (!raw) return;
+  const raw = sheetOf(v); if (!raw) { if (!window.__CAMP_SHEETS_OLD) rigLater('fight_rig/' + lookOf(v).file); return; }   /* __THE_MEN_FROM_CAMP_ARE_DRAWN__ */
   const L = lookOf(v), s = rigScale() * bodyK(v), gs = gunSheet(v, L);   /* BESTIARY 11/17: a beast as tall as it stood */
   hurtAt(v, Math.round(X * DPR), Math.round(feet * DPR), DB.rig.ruler.px * s); const img = hurtOf(v, raw);   /* THE HURT SHOWS ON HIM: his feet where every draw of him reads them */
   let p = poseOf(v, stopNow(v, now));   /* THE PUNCH: both men hold the impact key for the freeze */

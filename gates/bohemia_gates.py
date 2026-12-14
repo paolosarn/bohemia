@@ -532,6 +532,19 @@ GATES = [
      'eye and to every gate that reads the stylesheet instead of the renderer. Mutation-proved '
      'two ways: collapse the registers to one face (3 red) and delete one glyph (1 red, named).',
      False),
+    # FONT ONE 12/14 (ask row 1165, VAMILY rule 644(f), screen law 18)
+    ('EVERY LETTER HAS OUR FACE', ['node', 'gates/every_letter_has_our_face_gate.js'],
+     'Paolo 12/13: built to be translated. The three faces carried 116 glyphs each, English only, '
+     'while the people speak Spanglish (Inspeccion with its accent, senor with its tilde, the '
+     'upside-down question): every accent fell through to the browser\'s own face in the middle '
+     'of a word. Now 289 each, drawn in each face\'s own dots (tools/bohemia_cut_the_rom_face.py). '
+     'Asks: his letters first, all of Latin-1, every glyph really inked and inside the cell, every '
+     'page carrying THIS cut byte for byte, EVERY character in every string of every file the demo '
+     'can load (tools/bohemia_every_letter_the_game_says.js, 764 files) in all three faces with '
+     'colour emoji named and only shrinking, and the renderer\'s own answer (DevTools '
+     'getPlatformFontsForNode) naming our face and no other. Planted red (--plant, 6 red) and the '
+     'old English-only cut put back (21 red).',
+     False),
     ('THE THUMB',      ['node', 'gates/thumb_gate.js'],
      'THE THUMB (44px, iPhone portrait) has been a standing law with NO GATE, and the day one '
      'was written TWELVE OF THIRTEEN tappable controls on the demo\'s first city screen were '
@@ -3851,6 +3864,8 @@ GATES = [
      'COMBAT [formation] (rule 110b, Paolo 10/16: "the team member formation is shit"; Battle Brothers\' deployment): the enemy\'s line drawn while he sets his, a real finger drags a man into his two columns, the line is written down by name and the next fight opens with every man where he left him, AUTO starts on it and walks as a line, a clean start forgets it', True),
     ('PICK A LINE WHEN THE FIGHT OPENS', ['node', 'gates/pick_a_line_when_the_fight_opens_gate.js'],
      'FORMATIONS TWO (VAMILY rule 600, Paolo 12/9: "at the very beginning, you can choose a template... if I just want to send out 3 people... I still want to get experience"): the saved lines (engine/bohemia_formations.js) and their strip at the fight\'s open (slices/bohemia_lines_strip.js) played with a real finger at his phone\'s size: EVERYONE first and gold, + NEW stands him alone, a face on CAMP comes in, a man dragged onto CAMP goes back, the main man never, the cap refused and said, the name typed and kept, the next fight opens on the last line, the enemy never changes, three men earn four times a man of twelve and a man at camp nothing, AUTO takes the last line, the X twice deletes it, the strip over the bar with no dev text', True),   # PLUMBER pipe (CRISIS ONE 12/12): the row had no `slow` field and the runner refused every gate
+    ('THE MEN FROM CAMP ARE DRAWN', ['node', 'gates/the_men_from_camp_are_drawn_gate.js'],
+     'MEMORY ONE (ask rows 1170 and 1176; Paolo 12/14: "when i use the formation that people like showed up invisible", and on his laptop "look at this invisible guy after the formation template"): a fight that opened on a saved line loaded only that line\'s men\'s sheets, so EVERYONE or a face dragged in from CAMP stood men with no body (11 of 12 missing). On the demo from his late save, a road fight opened on a line of one: EVERYONE, a man to camp and back, a new line of two; every standing man has his sheet and is drawn with it, and the glass with his men differs from the glass without them; P1 planted (window.__CAMP_SHEETS_OLD, the fight as it was) goes red. records/BOHEMIA_MEMORY_ONE_THE_MEN_FROM_CAMP_12_14_26.md', True),
     ('ONE FIGHT', ['node', 'gates/one_fight_gate.js'],
      'COMBAT [one fight] (MODS 10/9: two truths for one gun): on the baked demo the sealed old fight is never built (idle, or when the map opens a fight), every fight is slices/BOHEMIA_FIGHT.html, and it reads its guns from records/target/bb/weapons.json', True),
     ('SAVE BEFORE THE BELL', ['node', 'gates/save_before_the_bell_gate.js'],

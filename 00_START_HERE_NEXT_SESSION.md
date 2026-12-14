@@ -1,3 +1,17 @@
+FONT ONE (font-one): session_01GKDyuwUdpHPiYph5XvouqR, 12/14 LATEST -- block handoffs/FONT.md. Ask row 1165, VAMILY rule 644(f) (Paolo 12/13:
+'if you wanted to translate the languages would that be easy to do?'). BUILD 12/14e - THE ACCENTS IN OUR OWN LETTERS, SEEN IN PICTURES AT THE
+THREE SIZES, NOT YET IN HIS HANDS: the three faces 116 -> 289 glyphs each (á é í ó ú ñ ü ¿ ¡ first, all of Latin-1, the Western set, every
+mark the game's words use), drawn by tools/bohemia_cut_the_rom_face.py in each face's own dots; accented capitals five rows tall inside the
+cell, so no screen moves. Gate EVERY LETTER HAS OUR FACE 35/0 (every character in 764 game files, and the renderer's own answer). Record
+records/BOHEMIA_FONT_ONE_THE_LETTERS_THE_PEOPLE_SPEAK_12_14_26.md. TAB: RUN (the road card's '¡Ayúdame!', DOÑA PILI).
+
+MEMORY ONE (memory-one): session_01GKDyuv6Y1b1y4z3E4UDR6k, 12/14 LATEST -- block handoffs/MEMORY.md. Ask rows 1170 and 1176 (Paolo 12/14:
+'when i use the formation that people like showed up invisible'; on his laptop: 'look at this invisible guy after the formation template').
+BUILD 12/14d - THE MEN FROM CAMP ARE DRAWN, BUILT, SEEN IN PICTURES AT THE THREE SIZES, NOT YET IN HIS HANDS: a fight that opened on a saved line
+loaded only that line's men; EVERYONE or a face from CAMP stood men with no body (11 of 12). Now every man who stands has his sheet asked for.
+Gate THE MEN FROM CAMP ARE DRAWN 6/0, planted red. NEXT: the memory half (240 MB of sheets held for 17 MB drawn). Record
+records/BOHEMIA_MEMORY_ONE_THE_MEN_FROM_CAMP_12_14_26.md. TAB: RUN (a fight).
+
 SAY LESS ONE (say-less-one): session_01GKDyuveU93wgMH9Hx9vtXg, 12/13 LATEST -- block handoffs/SAY_LESS.md. VAMILY rules 643 and 642, ask row 1160
 (Paolo 12/13: 'so much description for nothing... when in doubt allow me to scroll down'). BUILD 12/13ze - SAY LESS, SEEN IN PICTURES AT THE
 THREE SIZES, NOT YET IN HIS HANDS: the clinic a row a man (name, wound, '4 days to 2', TREAT with the price; 245 words to 56, 25 lines lost to 0);

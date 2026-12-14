@@ -1,0 +1,4235 @@
+{
+ "profile": "phone_portrait",
+ "when": "2026-12-14T16:10:40.850Z",
+ "band": "the road",
+ "men": 12,
+ "mapBefore": {
+  "rss": {
+   "renderer": 1255,
+   "gpu": 125
+  },
+  "frames": {
+   "BOHEMIA_DEMO.html": {
+    "canvasMB": 2.8,
+    "canvasAlive": 9,
+    "canvasAt": [
+     [
+      " at canvas (slices/bohemia_ui_materials.js:23:46)",
+      1.4
+     ],
+     [
+      " at cloudsPrep (slices/bohemia_motion.js:1206:60)",
+      1.2
+     ],
+     [
+      " at markCanvas (slices/bohemia_ui_materials.js:2004:22)",
+      0.3
+     ],
+     [
+      " at cv (slices/bohemia_ui_crashbox.js:80:40)",
+      0
+     ]
+    ],
+    "imagesMB": 0.3,
+    "images": 3,
+    "imagesBiggest": [
+     [
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQVR4nFyddZxtddX/",
+      "400x130"
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/rest_128.png",
+      "128x128"
+     ],
+     [
+      "",
+      "0x0"
+     ]
+    ],
+    "imagesByDir": [
+     [
+      "data:image/png;base6",
+      0.2
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/",
+      0.1
+     ],
+     [
+      "",
+      0
+     ]
+    ],
+    "bitmapsMB": 0,
+    "bitmaps": 0,
+    "bitmapsByDir": []
+   },
+   "about:blank": {
+    "canvasMB": 0,
+    "canvasAlive": 0,
+    "canvasAt": [],
+    "imagesMB": 0,
+    "images": 0,
+    "imagesBiggest": [],
+    "imagesByDir": [],
+    "bitmapsMB": 0,
+    "bitmaps": 0,
+    "bitmapsByDir": []
+   },
+   "BOHEMIA_CITY_WORLD.html": {
+    "canvasMB": 116.9,
+    "canvasAlive": 261,
+    "canvasAt": [
+     [
+      " at cv (slices/BOHEMIA_CITY_WORLD.html:31751:36)",
+      44
+     ],
+     [
+      " at vbViewLand (slices/BOHEMIA_CITY_WORLD.html:32122:34)",
+      17.3
+     ],
+     [
+      " at slices/BOHEMIA_CITY_WORLD.html:28127:25",
+      12.3
+     ],
+     [
+      " at cv (slices/BOHEMIA_CITY_WORLD.html:31585:53)",
+      11.8
+     ],
+     [
+      " at mapGroundBegin (slices/BOHEMIA_CITY_WORLD.html:29525:29)",
+      10.7
+     ],
+     [
+      " at im.onload (slices/bohemia_map_houses.js:44:34)",
+      7.8
+     ],
+     [
+      " at mapDepthSlot (slices/BOHEMIA_CITY_WORLD.html:28583:40)",
+      6.3
+     ],
+     [
+      " at slices/bohemia_sheets.js:169:29",
+      4.2
+     ]
+    ],
+    "imagesMB": 58.9,
+    "images": 1083,
+    "imagesBiggest": [
+     [
+      "slices/fight_rig/packed/robot.webp",
+      "2048x1311"
+     ],
+     [
+      "slices/wear/wear.webp",
+      "512x1427"
+     ],
+     [
+      "slices/fight_rig/map_caravan_wagon.webp",
+      "1024x710"
+     ],
+     [
+      "slices/camp_two/kit.png",
+      "2033x267"
+     ],
+     [
+      "slices/wear/wear_face.webp",
+      "512x865"
+     ],
+     [
+      "slices/fight_rig/map_caravan_truck.webp",
+      "512x419"
+     ],
+     [
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxgAAAEICAIAAABTVsWBAAA8o0lEQVR4nO2d2Y8k6VW+",
+      "792x264"
+     ],
+     [
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAagAAADoCAYAAAC6nXAYAABG8ElEQVR4nO29eXQc2XWn",
+      "424x232"
+     ]
+    ],
+    "imagesByDir": [
+     [
+      "slices/boss_places/",
+      16.9
+     ],
+     [
+      "data:image/png;base6",
+      16.7
+     ],
+     [
+      "slices/fight_rig/packed/",
+      10.2
+     ],
+     [
+      "slices/wear/",
+      4.5
+     ],
+     [
+      "slices/place_pieces/",
+      4.1
+     ],
+     [
+      "slices/fight_rig/",
+      3.6
+     ],
+     [
+      "slices/camp_two/",
+      2.1
+     ],
+     [
+      "slices/fight_ground/kit_cover/",
+      0.3
+     ]
+    ],
+    "bitmapsMB": 282,
+    "bitmaps": 39,
+    "bitmapsByDir": [
+     [
+      "slices/rig_idles/",
+      147
+     ],
+     [
+      "slices/rig_mix_packed/",
+      116.9
+     ],
+     [
+      "slices/fight_rig/",
+      15
+     ],
+     [
+      "slices/",
+      3
+     ]
+    ]
+   }
+  }
+ },
+ "fightStanding": {
+  "rss": {
+   "renderer": 1557,
+   "gpu": 167
+  },
+  "held": {
+   "by": {
+    "board": 11.67,
+    "faces": 7.23,
+    "people": 89.97,
+    "guns": 5.54
+   },
+   "total": 114.4,
+   "n": 62,
+   "rows": [
+    {
+     "k": "fight_rig/person_remnants_2.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1024,
+     "h": 1039,
+     "MB": 4.06
+    },
+    {
+     "k": "fight_rig/person_town_0.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1016,
+     "h": 1039,
+     "MB": 4.03
+    },
+    {
+     "k": "fight_rig/person_town_2.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1024,
+     "h": 1028,
+     "MB": 4.02
+    },
+    {
+     "k": "fight_rig/person_mob_2.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1023,
+     "h": 1031,
+     "MB": 4.02
+    },
+    {
+     "k": "fight_rig/person_mob_1.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1024,
+     "h": 1023,
+     "MB": 4
+    },
+    {
+     "k": "fight_rig/person_church_0.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1020,
+     "h": 1026,
+     "MB": 3.99
+    },
+    {
+     "k": "fight_rig/person_blues_2.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1016,
+     "h": 1030,
+     "MB": 3.99
+    },
+    {
+     "k": "fight_rig/person_blues_0.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1022,
+     "h": 1021,
+     "MB": 3.98
+    },
+    {
+     "k": "fight_rig/person_blues_1.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1016,
+     "h": 1027,
+     "MB": 3.98
+    },
+    {
+     "k": "fight_rig/person_mob_0.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1011,
+     "h": 1029,
+     "MB": 3.97
+    },
+    {
+     "k": "fight_rig/person_town_6.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1019,
+     "h": 1017,
+     "MB": 3.95
+    },
+    {
+     "k": "fight_rig/person_network_2.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1021,
+     "h": 1014,
+     "MB": 3.95
+    },
+    {
+     "k": "fight_rig/person_town_3.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1013,
+     "h": 1015,
+     "MB": 3.92
+    },
+    {
+     "k": "fight_rig/person_town_4.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1010,
+     "h": 1016,
+     "MB": 3.91
+    },
+    {
+     "k": "fight_rig/person_town_7.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1013,
+     "h": 1012,
+     "MB": 3.91
+    },
+    {
+     "k": "fight_rig/person_town_1.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1019,
+     "h": 982,
+     "MB": 3.82
+    },
+    {
+     "k": "fight_rig/person_town_8.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1019,
+     "h": 982,
+     "MB": 3.82
+    },
+    {
+     "k": "fight_rig/person_town_10.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1023,
+     "h": 976,
+     "MB": 3.81
+    },
+    {
+     "k": "fight_rig/person_remnants_0.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1014,
+     "h": 984,
+     "MB": 3.81
+    },
+    {
+     "k": "fight_rig/person_cartel_2.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1024,
+     "h": 972,
+     "MB": 3.8
+    },
+    {
+     "k": "fight_rig/person_town_11.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1024,
+     "h": 962,
+     "MB": 3.76
+    },
+    {
+     "k": "fight_rig/person_town_5.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1018,
+     "h": 965,
+     "MB": 3.75
+    },
+    {
+     "k": "fight_rig/you.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1022,
+     "h": 954,
+     "MB": 3.72
+    },
+    {
+     "k": "fight_rig/faces_more.webp",
+     "g": "faces",
+     "kind": "bitmap",
+     "w": 6528,
+     "h": 128,
+     "MB": 3.19
+    },
+    {
+     "k": "fight_rig/faces.webp",
+     "g": "faces",
+     "kind": "packed",
+     "w": 706,
+     "h": 640,
+     "MB": 1.72
+    },
+    {
+     "k": "fight_rig/faces_champions.webp",
+     "g": "faces",
+     "kind": "bitmap",
+     "w": 1792,
+     "h": 128,
+     "MB": 0.88
+    },
+    {
+     "k": "fight_rig/faction_cartel_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 512,
+     "h": 453,
+     "MB": 0.88
+    },
+    {
+     "k": "fight_rig/you_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 512,
+     "h": 427,
+     "MB": 0.83
+    },
+    {
+     "k": "fight_rig/faction_remnants_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 510,
+     "h": 423,
+     "MB": 0.82
+    },
+    {
+     "k": "fight_rig/faces_camp.webp",
+     "g": "faces",
+     "kind": "bitmap",
+     "w": 1664,
+     "h": 128,
+     "MB": 0.81
+    },
+    {
+     "k": "fight_rig/faction_network_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 512,
+     "h": 413,
+     "MB": 0.81
+    },
+    {
+     "k": "fight_rig/faction_blues_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 511,
+     "h": 393,
+     "MB": 0.77
+    },
+    {
+     "k": "fight_ground/street_board/ground_dirt_2.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/street_board/ground_dirt_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/kit_street/walk.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_dirt_lipw.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/street_board/ground_dirt_1.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_dirt_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_road_ns_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_rubble_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_dirt_1.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/kit_street/road_ew.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_walk_lipw.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_walk_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_road_ew_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_junction_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_road_ew_lipw.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_rig/faction_mob_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 511,
+     "h": 367,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_rig/faction_church_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 512,
+     "h": 366,
+     "MB": 0.71
+    },
+    {
+     "k": "fight_rig/faces_bosses.webp",
+     "g": "faces",
+     "kind": "bitmap",
+     "w": 1280,
+     "h": 128,
+     "MB": 0.63
+    },
+    {
+     "k": "fight_ground/freeway/fw_bent.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 283,
+     "h": 340,
+     "MB": 0.37
+    },
+    {
+     "k": "fight_ground/street_board/kit/sb_drums_S.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 206,
+     "h": 129,
+     "MB": 0.1
+    },
+    {
+     "k": "fight_ground/cover_car_lane.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 218,
+     "h": 114,
+     "MB": 0.09
+    },
+    {
+     "k": "fight_ground/street_board/kit/sb_wreck_E.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 100,
+     "h": 167,
+     "MB": 0.06
+    },
+    {
+     "k": "fight_ground/cover_fence.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 261,
+     "h": 62,
+     "MB": 0.06
+    },
+    {
+     "k": "fight_ground/street_board/kit/sb_propane_S.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 144,
+     "h": 93,
+     "MB": 0.05
+    },
+    {
+     "k": "fight_ground/cover_dumpster.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 112,
+     "h": 102,
+     "MB": 0.04
+    },
+    {
+     "k": "fight_ground/street_board/kit/sb_sandbags_S.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 114,
+     "h": 66,
+     "MB": 0.03
+    },
+    {
+     "k": "fight_ground/light_lamp_house_side.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 57,
+     "h": 140,
+     "MB": 0.03
+    },
+    {
+     "k": "fight_ground/street_board/kit/sb_tyres_S.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 62,
+     "h": 68,
+     "MB": 0.02
+    },
+    {
+     "k": "fight_ground/street_board/kit/sb_cart_S.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 50,
+     "h": 68,
+     "MB": 0.01
+    },
+    {
+     "k": "fight_ground/light_oil_drum.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 37,
+     "h": 74,
+     "MB": 0.01
+    }
+   ],
+   "men": {
+    "all": 23,
+    "ours": 12,
+    "looks": 23
+   },
+   "packed": {
+    "used": 30,
+    "whole": 5
+   }
+  },
+  "frames": {
+   "BOHEMIA_DEMO.html": {
+    "canvasMB": 2.9,
+    "canvasAlive": 14,
+    "canvasAt": [
+     [
+      " at canvas (slices/bohemia_ui_materials.js:23:46)",
+      1.4
+     ],
+     [
+      " at cloudsPrep (slices/bohemia_motion.js:1206:60)",
+      1.2
+     ],
+     [
+      " at markCanvas (slices/bohemia_ui_materials.js:2004:22)",
+      0.3
+     ],
+     [
+      " at slices/bohemia_phone.js:2363:25",
+      0.1
+     ],
+     [
+      " at cv (slices/bohemia_ui_crashbox.js:80:40)",
+      0
+     ],
+     [
+      " at slices/bohemia_phone.js:2426:24",
+      0
+     ]
+    ],
+    "imagesMB": 1.4,
+    "images": 8,
+    "imagesBiggest": [
+     [
+      "records/target/portrait/wounds/person_town_0.png",
+      "512x458"
+     ],
+     [
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQVR4nFyddZxtddX/",
+      "400x130"
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/rest_128.png",
+      "128x128"
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/A_128.png",
+      "128x128"
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/E_128.png",
+      "128x128"
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/O_128.png",
+      "128x128"
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/M_128.png",
+      "128x128"
+     ],
+     [
+      "",
+      "0x0"
+     ]
+    ],
+    "imagesByDir": [
+     [
+      "records/target/portrait/wounds/",
+      0.9
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/",
+      0.3
+     ],
+     [
+      "data:image/png;base6",
+      0.2
+     ],
+     [
+      "",
+      0
+     ]
+    ],
+    "bitmapsMB": 0,
+    "bitmaps": 0,
+    "bitmapsByDir": []
+   },
+   "about:blank": {
+    "canvasMB": 0,
+    "canvasAlive": 0,
+    "canvasAt": [],
+    "imagesMB": 0,
+    "images": 0,
+    "imagesBiggest": [],
+    "imagesByDir": [],
+    "bitmapsMB": 0,
+    "bitmaps": 0,
+    "bitmapsByDir": []
+   },
+   "BOHEMIA_CITY_WORLD.html": {
+    "canvasMB": 71.7,
+    "canvasAlive": 133,
+    "canvasAt": [
+     [
+      " at cv (slices/BOHEMIA_CITY_WORLD.html:31751:36)",
+      44
+     ],
+     [
+      " at cv (slices/BOHEMIA_CITY_WORLD.html:31585:53)",
+      11.8
+     ],
+     [
+      " at im.onload (slices/bohemia_map_houses.js:44:34)",
+      7.8
+     ],
+     [
+      " at slices/bohemia_sheets.js:169:29",
+      4.3
+     ],
+     [
+      " at mapWallTake (slices/BOHEMIA_CITY_WORLD.html:27126:116)",
+      2.1
+     ],
+     [
+      " at rigCanvas (slices/BOHEMIA_CITY_WORLD.html:27482:16)",
+      0.6
+     ],
+     [
+      " at outline1 (slices/BOHEMIA_CITY_WORLD.html:55900:22)",
+      0.6
+     ],
+     [
+      " at inDepth (slices/bohemia_place_pieces.js:121:45)",
+      0.2
+     ]
+    ],
+    "imagesMB": 59.8,
+    "images": 1084,
+    "imagesBiggest": [
+     [
+      "slices/fight_rig/packed/robot.webp",
+      "2048x1311"
+     ],
+     [
+      "slices/wear/wear.webp",
+      "512x1427"
+     ],
+     [
+      "slices/fight_rig/map_caravan_wagon.webp",
+      "1024x710"
+     ],
+     [
+      "slices/camp_two/kit.png",
+      "2033x267"
+     ],
+     [
+      "slices/wear/wear_face.webp",
+      "512x865"
+     ],
+     [
+      "records/target/portrait/wounds/person_town_0.png",
+      "512x458"
+     ],
+     [
+      "slices/fight_rig/map_caravan_truck.webp",
+      "512x419"
+     ],
+     [
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxgAAAEICAIAAABTVsWBAAA8o0lEQVR4nO2d2Y8k6VW+",
+      "792x264"
+     ]
+    ],
+    "imagesByDir": [
+     [
+      "slices/boss_places/",
+      16.9
+     ],
+     [
+      "data:image/png;base6",
+      16.7
+     ],
+     [
+      "slices/fight_rig/packed/",
+      10.2
+     ],
+     [
+      "slices/wear/",
+      4.5
+     ],
+     [
+      "slices/place_pieces/",
+      4.1
+     ],
+     [
+      "slices/fight_rig/",
+      3.6
+     ],
+     [
+      "slices/camp_two/",
+      2.1
+     ],
+     [
+      "records/target/portrait/wounds/",
+      0.9
+     ]
+    ],
+    "bitmapsMB": 14.9,
+    "bitmaps": 4,
+    "bitmapsByDir": [
+     [
+      "slices/fight_rig/",
+      15
+     ]
+    ]
+   },
+   "BOHEMIA_FIGHT.html": {
+    "canvasMB": 64.7,
+    "canvasAlive": 86,
+    "canvasAt": [
+     [
+      " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62)",
+      64.6
+     ]
+    ],
+    "imagesMB": 4.5,
+    "images": 3,
+    "imagesBiggest": [
+     [
+      "slices/wear/wear.webp",
+      "512x1427"
+     ],
+     [
+      "slices/wear/wear_face.webp",
+      "512x865"
+     ],
+     [
+      "slices/perk_icons/adrenaline.png",
+      "96x96"
+     ]
+    ],
+    "imagesByDir": [
+     [
+      "slices/wear/",
+      4.5
+     ],
+     [
+      "slices/perk_icons/",
+      0
+     ]
+    ],
+    "bitmapsMB": 191,
+    "bitmaps": 85,
+    "bitmapsByDir": [
+     [
+      "slices/fight_rig/",
+      99.4
+     ],
+     [
+      "slices/rig_idles/",
+      59.6
+     ],
+     [
+      "slices/rig_hold/",
+      19.8
+     ],
+     [
+      "slices/fight_ground/freeway/",
+      7.4
+     ],
+     [
+      "slices/fight_ground/street_board/",
+      2.1
+     ],
+     [
+      "slices/fight_ground/kit_street/",
+      1.4
+     ],
+     [
+      "slices/fight_rig/own_guns/",
+      0.4
+     ],
+     [
+      "slices/fight_ground/street_board/kit/",
+      0.3
+     ]
+    ]
+   }
+  }
+ },
+ "fightAfterGc": {
+  "rss": {
+   "renderer": 1598,
+   "gpu": 179
+  },
+  "held": {
+   "by": {
+    "board": 11.67,
+    "faces": 4.04,
+    "people": 89.97,
+    "guns": 5.54
+   },
+   "total": 111.2,
+   "n": 62,
+   "rows": [
+    {
+     "k": "fight_rig/person_remnants_2.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1024,
+     "h": 1039,
+     "MB": 4.06
+    },
+    {
+     "k": "fight_rig/person_town_0.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1016,
+     "h": 1039,
+     "MB": 4.03
+    },
+    {
+     "k": "fight_rig/person_town_2.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1024,
+     "h": 1028,
+     "MB": 4.02
+    },
+    {
+     "k": "fight_rig/person_mob_2.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1023,
+     "h": 1031,
+     "MB": 4.02
+    },
+    {
+     "k": "fight_rig/person_mob_1.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1024,
+     "h": 1023,
+     "MB": 4
+    },
+    {
+     "k": "fight_rig/person_church_0.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1020,
+     "h": 1026,
+     "MB": 3.99
+    },
+    {
+     "k": "fight_rig/person_blues_2.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1016,
+     "h": 1030,
+     "MB": 3.99
+    },
+    {
+     "k": "fight_rig/person_blues_0.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1022,
+     "h": 1021,
+     "MB": 3.98
+    },
+    {
+     "k": "fight_rig/person_blues_1.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1016,
+     "h": 1027,
+     "MB": 3.98
+    },
+    {
+     "k": "fight_rig/person_mob_0.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1011,
+     "h": 1029,
+     "MB": 3.97
+    },
+    {
+     "k": "fight_rig/person_town_6.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1019,
+     "h": 1017,
+     "MB": 3.95
+    },
+    {
+     "k": "fight_rig/person_network_2.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1021,
+     "h": 1014,
+     "MB": 3.95
+    },
+    {
+     "k": "fight_rig/person_town_3.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1013,
+     "h": 1015,
+     "MB": 3.92
+    },
+    {
+     "k": "fight_rig/person_town_4.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1010,
+     "h": 1016,
+     "MB": 3.91
+    },
+    {
+     "k": "fight_rig/person_town_7.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1013,
+     "h": 1012,
+     "MB": 3.91
+    },
+    {
+     "k": "fight_rig/person_town_1.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1019,
+     "h": 982,
+     "MB": 3.82
+    },
+    {
+     "k": "fight_rig/person_town_8.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1019,
+     "h": 982,
+     "MB": 3.82
+    },
+    {
+     "k": "fight_rig/person_town_10.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1023,
+     "h": 976,
+     "MB": 3.81
+    },
+    {
+     "k": "fight_rig/person_remnants_0.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1014,
+     "h": 984,
+     "MB": 3.81
+    },
+    {
+     "k": "fight_rig/person_cartel_2.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1024,
+     "h": 972,
+     "MB": 3.8
+    },
+    {
+     "k": "fight_rig/person_town_11.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1024,
+     "h": 962,
+     "MB": 3.76
+    },
+    {
+     "k": "fight_rig/person_town_5.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1018,
+     "h": 965,
+     "MB": 3.75
+    },
+    {
+     "k": "fight_rig/you.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1022,
+     "h": 954,
+     "MB": 3.72
+    },
+    {
+     "k": "fight_rig/faces.webp",
+     "g": "faces",
+     "kind": "packed",
+     "w": 706,
+     "h": 640,
+     "MB": 1.72
+    },
+    {
+     "k": "fight_rig/faces_champions.webp",
+     "g": "faces",
+     "kind": "bitmap",
+     "w": 1792,
+     "h": 128,
+     "MB": 0.88
+    },
+    {
+     "k": "fight_rig/faction_cartel_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 512,
+     "h": 453,
+     "MB": 0.88
+    },
+    {
+     "k": "fight_rig/you_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 512,
+     "h": 427,
+     "MB": 0.83
+    },
+    {
+     "k": "fight_rig/faction_remnants_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 510,
+     "h": 423,
+     "MB": 0.82
+    },
+    {
+     "k": "fight_rig/faces_camp.webp",
+     "g": "faces",
+     "kind": "bitmap",
+     "w": 1664,
+     "h": 128,
+     "MB": 0.81
+    },
+    {
+     "k": "fight_rig/faction_network_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 512,
+     "h": 413,
+     "MB": 0.81
+    },
+    {
+     "k": "fight_rig/faction_blues_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 511,
+     "h": 393,
+     "MB": 0.77
+    },
+    {
+     "k": "fight_ground/street_board/ground_dirt_2.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/street_board/ground_dirt_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/kit_street/walk.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_dirt_lipw.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/street_board/ground_dirt_1.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_dirt_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_road_ns_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_rubble_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_dirt_1.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/kit_street/road_ew.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_walk_lipw.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_walk_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_road_ew_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_junction_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_road_ew_lipw.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_rig/faction_mob_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 511,
+     "h": 367,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_rig/faction_church_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 512,
+     "h": 366,
+     "MB": 0.71
+    },
+    {
+     "k": "fight_rig/faces_bosses.webp",
+     "g": "faces",
+     "kind": "bitmap",
+     "w": 1280,
+     "h": 128,
+     "MB": 0.63
+    },
+    {
+     "k": "fight_ground/freeway/fw_bent.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 283,
+     "h": 340,
+     "MB": 0.37
+    },
+    {
+     "k": "fight_ground/street_board/kit/sb_drums_S.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 206,
+     "h": 129,
+     "MB": 0.1
+    },
+    {
+     "k": "fight_ground/cover_car_lane.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 218,
+     "h": 114,
+     "MB": 0.09
+    },
+    {
+     "k": "fight_ground/street_board/kit/sb_wreck_E.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 100,
+     "h": 167,
+     "MB": 0.06
+    },
+    {
+     "k": "fight_ground/cover_fence.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 261,
+     "h": 62,
+     "MB": 0.06
+    },
+    {
+     "k": "fight_ground/street_board/kit/sb_propane_S.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 144,
+     "h": 93,
+     "MB": 0.05
+    },
+    {
+     "k": "fight_ground/cover_dumpster.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 112,
+     "h": 102,
+     "MB": 0.04
+    },
+    {
+     "k": "fight_ground/street_board/kit/sb_sandbags_S.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 114,
+     "h": 66,
+     "MB": 0.03
+    },
+    {
+     "k": "fight_ground/light_lamp_house_side.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 57,
+     "h": 140,
+     "MB": 0.03
+    },
+    {
+     "k": "fight_ground/street_board/kit/sb_tyres_S.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 62,
+     "h": 68,
+     "MB": 0.02
+    },
+    {
+     "k": "fight_ground/street_board/kit/sb_cart_S.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 50,
+     "h": 68,
+     "MB": 0.01
+    },
+    {
+     "k": "fight_ground/light_oil_drum.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 37,
+     "h": 74,
+     "MB": 0.01
+    },
+    {
+     "k": "fight_rig/faces_more.webp",
+     "g": "faces",
+     "kind": "packed",
+     "w": 1,
+     "h": 1,
+     "MB": 0
+    }
+   ],
+   "men": {
+    "all": 23,
+    "ours": 12,
+    "looks": 23
+   },
+   "packed": {
+    "used": 30,
+    "whole": 5
+   }
+  },
+  "frames": {
+   "BOHEMIA_DEMO.html": {
+    "canvasMB": 2.9,
+    "canvasAlive": 12,
+    "canvasAt": [
+     [
+      " at canvas (slices/bohemia_ui_materials.js:23:46)",
+      1.4
+     ],
+     [
+      " at cloudsPrep (slices/bohemia_motion.js:1206:60)",
+      1.2
+     ],
+     [
+      " at markCanvas (slices/bohemia_ui_materials.js:2004:22)",
+      0.3
+     ],
+     [
+      " at slices/bohemia_phone.js:2363:25",
+      0.1
+     ],
+     [
+      " at cv (slices/bohemia_ui_crashbox.js:80:40)",
+      0
+     ],
+     [
+      " at slices/bohemia_phone.js:2426:24",
+      0
+     ]
+    ],
+    "imagesMB": 1.4,
+    "images": 8,
+    "imagesBiggest": [
+     [
+      "records/target/portrait/wounds/person_town_0.png",
+      "512x458"
+     ],
+     [
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQVR4nFyddZxtddX/",
+      "400x130"
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/rest_128.png",
+      "128x128"
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/A_128.png",
+      "128x128"
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/E_128.png",
+      "128x128"
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/O_128.png",
+      "128x128"
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/M_128.png",
+      "128x128"
+     ],
+     [
+      "",
+      "0x0"
+     ]
+    ],
+    "imagesByDir": [
+     [
+      "records/target/portrait/wounds/",
+      0.9
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/",
+      0.3
+     ],
+     [
+      "data:image/png;base6",
+      0.2
+     ],
+     [
+      "",
+      0
+     ]
+    ],
+    "bitmapsMB": 0,
+    "bitmaps": 0,
+    "bitmapsByDir": []
+   },
+   "about:blank": {
+    "canvasMB": 0,
+    "canvasAlive": 0,
+    "canvasAt": [],
+    "imagesMB": 0,
+    "images": 0,
+    "imagesBiggest": [],
+    "imagesByDir": [],
+    "bitmapsMB": 0,
+    "bitmaps": 0,
+    "bitmapsByDir": []
+   },
+   "BOHEMIA_CITY_WORLD.html": {
+    "canvasMB": 71.7,
+    "canvasAlive": 117,
+    "canvasAt": [
+     [
+      " at cv (slices/BOHEMIA_CITY_WORLD.html:31751:36)",
+      44
+     ],
+     [
+      " at cv (slices/BOHEMIA_CITY_WORLD.html:31585:53)",
+      11.8
+     ],
+     [
+      " at im.onload (slices/bohemia_map_houses.js:44:34)",
+      7.8
+     ],
+     [
+      " at slices/bohemia_sheets.js:169:29",
+      4.3
+     ],
+     [
+      " at mapWallTake (slices/BOHEMIA_CITY_WORLD.html:27126:116)",
+      2.1
+     ],
+     [
+      " at rigCanvas (slices/BOHEMIA_CITY_WORLD.html:27482:16)",
+      0.6
+     ],
+     [
+      " at outline1 (slices/BOHEMIA_CITY_WORLD.html:55900:22)",
+      0.6
+     ],
+     [
+      " at inDepth (slices/bohemia_place_pieces.js:121:45)",
+      0.2
+     ]
+    ],
+    "imagesMB": 59.8,
+    "images": 1084,
+    "imagesBiggest": [
+     [
+      "slices/fight_rig/packed/robot.webp",
+      "2048x1311"
+     ],
+     [
+      "slices/wear/wear.webp",
+      "512x1427"
+     ],
+     [
+      "slices/fight_rig/map_caravan_wagon.webp",
+      "1024x710"
+     ],
+     [
+      "slices/camp_two/kit.png",
+      "2033x267"
+     ],
+     [
+      "slices/wear/wear_face.webp",
+      "512x865"
+     ],
+     [
+      "records/target/portrait/wounds/person_town_0.png",
+      "512x458"
+     ],
+     [
+      "slices/fight_rig/map_caravan_truck.webp",
+      "512x419"
+     ],
+     [
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxgAAAEICAIAAABTVsWBAAA8o0lEQVR4nO2d2Y8k6VW+",
+      "792x264"
+     ]
+    ],
+    "imagesByDir": [
+     [
+      "slices/boss_places/",
+      16.9
+     ],
+     [
+      "data:image/png;base6",
+      16.7
+     ],
+     [
+      "slices/fight_rig/packed/",
+      10.2
+     ],
+     [
+      "slices/wear/",
+      4.5
+     ],
+     [
+      "slices/place_pieces/",
+      4.1
+     ],
+     [
+      "slices/fight_rig/",
+      3.6
+     ],
+     [
+      "slices/camp_two/",
+      2.1
+     ],
+     [
+      "records/target/portrait/wounds/",
+      0.9
+     ]
+    ],
+    "bitmapsMB": 14.9,
+    "bitmaps": 4,
+    "bitmapsByDir": [
+     [
+      "slices/fight_rig/",
+      15
+     ]
+    ]
+   },
+   "BOHEMIA_FIGHT.html": {
+    "canvasMB": 64.7,
+    "canvasAlive": 60,
+    "canvasAt": [
+     [
+      " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62)",
+      64.6
+     ]
+    ],
+    "imagesMB": 4.5,
+    "images": 3,
+    "imagesBiggest": [
+     [
+      "slices/wear/wear.webp",
+      "512x1427"
+     ],
+     [
+      "slices/wear/wear_face.webp",
+      "512x865"
+     ],
+     [
+      "slices/perk_icons/adrenaline.png",
+      "96x96"
+     ]
+    ],
+    "imagesByDir": [
+     [
+      "slices/wear/",
+      4.5
+     ],
+     [
+      "slices/perk_icons/",
+      0
+     ]
+    ],
+    "bitmapsMB": 266.3,
+    "bitmaps": 106,
+    "bitmapsByDir": [
+     [
+      "slices/fight_rig/",
+      98.8
+     ],
+     [
+      "slices/rig_idles/",
+      74.4
+     ],
+     [
+      "slices/rig_melee/",
+      41.7
+     ],
+     [
+      "slices/rig_hold/",
+      39.1
+     ],
+     [
+      "slices/fight_ground/freeway/",
+      7.4
+     ],
+     [
+      "slices/fight_ground/street_board/",
+      2.1
+     ],
+     [
+      "slices/fight_ground/kit_street/",
+      1.4
+     ],
+     [
+      "slices/fight_rig/own_guns/",
+      0.4
+     ]
+    ]
+   }
+  }
+ },
+ "autoOn": "start auto",
+ "peak": {
+  "total": 406.1,
+  "bitmaps": 334.9,
+  "canvas": 71.2,
+  "at": 30
+ },
+ "curve": [
+  {
+   "s": 3,
+   "held": 109.8,
+   "by": {
+    "board": 11.67,
+    "faces": 2.6,
+    "people": 89.97,
+    "guns": 5.54
+   },
+   "canvasMB": 65.3,
+   "bitmapsMB": 271.9,
+   "alive": 23
+  },
+  {
+   "s": 6,
+   "held": 108.9,
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 89.97,
+    "guns": 5.54
+   },
+   "canvasMB": 66.1,
+   "bitmapsMB": 271.9,
+   "alive": 23
+  },
+  {
+   "s": 9,
+   "held": 108.9,
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 89.97,
+    "guns": 5.54
+   },
+   "canvasMB": 66.9,
+   "bitmapsMB": 280.8,
+   "alive": 23
+  },
+  {
+   "s": 12,
+   "held": 108.9,
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 89.97,
+    "guns": 5.54
+   },
+   "canvasMB": 68,
+   "bitmapsMB": 280.8,
+   "alive": 23
+  },
+  {
+   "s": 15,
+   "held": 108.9,
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 89.97,
+    "guns": 5.54
+   },
+   "canvasMB": 68.8,
+   "bitmapsMB": 303.2,
+   "alive": 23
+  },
+  {
+   "s": 18,
+   "held": 108.9,
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 89.97,
+    "guns": 5.54
+   },
+   "canvasMB": 68.6,
+   "bitmapsMB": 319.5,
+   "alive": 23
+  },
+  {
+   "s": 21,
+   "held": 108.9,
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 89.97,
+    "guns": 5.54
+   },
+   "canvasMB": 69.2,
+   "bitmapsMB": 321.1,
+   "alive": 23
+  },
+  {
+   "s": 24,
+   "held": 108.9,
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 89.97,
+    "guns": 5.54
+   },
+   "canvasMB": 69.9,
+   "bitmapsMB": 316.7,
+   "alive": 23
+  },
+  {
+   "s": 27,
+   "held": 108.9,
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 89.97,
+    "guns": 5.54
+   },
+   "canvasMB": 70.3,
+   "bitmapsMB": 317.4,
+   "alive": 23
+  },
+  {
+   "s": 30,
+   "held": 101.1,
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 82.2,
+    "guns": 5.54
+   },
+   "canvasMB": 71.2,
+   "bitmapsMB": 334.9,
+   "alive": 23
+  },
+  {
+   "s": 33,
+   "held": 101.1,
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 82.2,
+    "guns": 5.54
+   },
+   "canvasMB": 69.4,
+   "bitmapsMB": 335.9,
+   "alive": 23
+  },
+  {
+   "s": 36,
+   "held": 97.4,
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 78.45,
+    "guns": 5.54
+   },
+   "canvasMB": 69.7,
+   "bitmapsMB": 332.3,
+   "alive": 23
+  },
+  {
+   "s": 39,
+   "held": 97.4,
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 78.45,
+    "guns": 5.54
+   },
+   "canvasMB": 70.2,
+   "bitmapsMB": 332.4,
+   "alive": 23
+  },
+  {
+   "s": 42,
+   "held": 97.4,
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 78.45,
+    "guns": 5.54
+   },
+   "canvasMB": 70.3,
+   "bitmapsMB": 332.8,
+   "alive": 23
+  },
+  {
+   "s": 45,
+   "held": 93.5,
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 74.53,
+    "guns": 5.54
+   },
+   "canvasMB": 70.3,
+   "bitmapsMB": 329,
+   "alive": 23
+  },
+  {
+   "s": 48,
+   "held": 93.5,
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 74.53,
+    "guns": 5.54
+   },
+   "canvasMB": 70.8,
+   "bitmapsMB": 303.1,
+   "alive": 23
+  },
+  {
+   "s": 51,
+   "held": 89.6,
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 70.64,
+    "guns": 5.54
+   },
+   "canvasMB": 71.3,
+   "bitmapsMB": 315.1,
+   "alive": 22
+  },
+  {
+   "s": 54,
+   "held": 85.8,
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 66.83,
+    "guns": 5.54
+   },
+   "canvasMB": 71.4,
+   "bitmapsMB": 302.5,
+   "alive": 22
+  },
+  {
+   "s": 57,
+   "held": 85.8,
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 66.83,
+    "guns": 5.54
+   },
+   "canvasMB": 71.6,
+   "bitmapsMB": 302.6,
+   "alive": 22
+  },
+  {
+   "s": 60,
+   "held": 82,
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 63.1,
+    "guns": 5.54
+   },
+   "canvasMB": 69.2,
+   "bitmapsMB": 299.4,
+   "alive": 22
+  }
+ ],
+ "use": [
+  {
+   "src": "?",
+   "w": 1170,
+   "h": 2532,
+   "alive": true,
+   "heldMB": 11.3,
+   "usedMB": 1.61,
+   "cells": 180,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_hold/person_mob_2.webp",
+   "w": 2048,
+   "h": 837,
+   "alive": true,
+   "heldMB": 6.54,
+   "usedMB": 0.55,
+   "cells": 32,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_hold/person_mob_1.webp",
+   "w": 2048,
+   "h": 832,
+   "alive": true,
+   "heldMB": 6.5,
+   "usedMB": 0.2,
+   "cells": 12,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_hold/person_mob_0.webp",
+   "w": 2048,
+   "h": 831,
+   "alive": true,
+   "heldMB": 6.49,
+   "usedMB": 0.06,
+   "cells": 3,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_hold/person_remnants_2.webp",
+   "w": 2048,
+   "h": 825,
+   "alive": true,
+   "heldMB": 6.45,
+   "usedMB": 0.34,
+   "cells": 22,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_hold/person_church_0.webp",
+   "w": 2048,
+   "h": 822,
+   "alive": true,
+   "heldMB": 6.42,
+   "usedMB": 0.06,
+   "cells": 5,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_hold/person_town_6.webp",
+   "w": 2048,
+   "h": 820,
+   "alive": true,
+   "heldMB": 6.41,
+   "usedMB": 0.24,
+   "cells": 17,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_hold/person_town_2.webp",
+   "w": 2048,
+   "h": 820,
+   "alive": false,
+   "heldMB": 6.41,
+   "usedMB": 0.15,
+   "cells": 9,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_hold/person_blues_2.webp",
+   "w": 2048,
+   "h": 819,
+   "alive": true,
+   "heldMB": 6.4,
+   "usedMB": 0.54,
+   "cells": 35,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_hold/person_remnants_0.webp",
+   "w": 2048,
+   "h": 816,
+   "alive": false,
+   "heldMB": 6.38,
+   "usedMB": 0.16,
+   "cells": 9,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_hold/person_blues_1.webp",
+   "w": 2048,
+   "h": 815,
+   "alive": true,
+   "heldMB": 6.37,
+   "usedMB": 0.74,
+   "cells": 45,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_hold/person_blues_0.webp",
+   "w": 2048,
+   "h": 810,
+   "alive": false,
+   "heldMB": 6.33,
+   "usedMB": 0.18,
+   "cells": 12,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_hold/person_town_8.webp",
+   "w": 2048,
+   "h": 810,
+   "alive": true,
+   "heldMB": 6.33,
+   "usedMB": 0.39,
+   "cells": 28,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_hold/person_town_10.webp",
+   "w": 2048,
+   "h": 810,
+   "alive": false,
+   "heldMB": 6.33,
+   "usedMB": 0.14,
+   "cells": 10,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_hold/person_town_4.webp",
+   "w": 2048,
+   "h": 809,
+   "alive": true,
+   "heldMB": 6.32,
+   "usedMB": 0.59,
+   "cells": 39,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_hold/person_town_7.webp",
+   "w": 2048,
+   "h": 806,
+   "alive": true,
+   "heldMB": 6.3,
+   "usedMB": 0.3,
+   "cells": 22,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_hold/person_town_3.webp",
+   "w": 2048,
+   "h": 807,
+   "alive": true,
+   "heldMB": 6.3,
+   "usedMB": 0.29,
+   "cells": 20,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_hold/person_town_5.webp",
+   "w": 2048,
+   "h": 804,
+   "alive": true,
+   "heldMB": 6.28,
+   "usedMB": 0.49,
+   "cells": 35,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_hold/person_town_11.webp",
+   "w": 2048,
+   "h": 804,
+   "alive": false,
+   "heldMB": 6.28,
+   "usedMB": 0.12,
+   "cells": 7,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_melee/you_props_t2.webp",
+   "w": 2048,
+   "h": 734,
+   "alive": true,
+   "heldMB": 5.73,
+   "usedMB": 0.17,
+   "cells": 31,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_melee/you_props_s1.webp",
+   "w": 2048,
+   "h": 629,
+   "alive": true,
+   "heldMB": 4.91,
+   "usedMB": 0.62,
+   "cells": 64,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_melee/you_props_t4.webp",
+   "w": 2048,
+   "h": 579,
+   "alive": true,
+   "heldMB": 4.52,
+   "usedMB": 0.51,
+   "cells": 30,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_melee/you_props_m2.webp",
+   "w": 2048,
+   "h": 561,
+   "alive": false,
+   "heldMB": 4.38,
+   "usedMB": 0.03,
+   "cells": 11,
+   "packed": false
+  },
+  {
+   "src": "slices/fight_rig/person_remnants_2.webp",
+   "w": 1024,
+   "h": 1039,
+   "alive": true,
+   "heldMB": 4.06,
+   "usedMB": 0.23,
+   "cells": 11,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_town_0.webp",
+   "w": 1016,
+   "h": 1039,
+   "alive": true,
+   "heldMB": 4.03,
+   "usedMB": 0.25,
+   "cells": 14,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_town_2.webp",
+   "w": 1024,
+   "h": 1028,
+   "alive": false,
+   "heldMB": 4.02,
+   "usedMB": 0.07,
+   "cells": 4,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_mob_1.webp",
+   "w": 1024,
+   "h": 1023,
+   "alive": true,
+   "heldMB": 4,
+   "usedMB": 0.17,
+   "cells": 9,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_blues_2.webp",
+   "w": 1016,
+   "h": 1030,
+   "alive": true,
+   "heldMB": 3.99,
+   "usedMB": 0.19,
+   "cells": 9,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_church_0.webp",
+   "w": 1020,
+   "h": 1026,
+   "alive": true,
+   "heldMB": 3.99,
+   "usedMB": 0.05,
+   "cells": 4,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_blues_1.webp",
+   "w": 1016,
+   "h": 1027,
+   "alive": true,
+   "heldMB": 3.98,
+   "usedMB": 0.06,
+   "cells": 3,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_blues_0.webp",
+   "w": 1022,
+   "h": 1021,
+   "alive": true,
+   "heldMB": 3.98,
+   "usedMB": 0.16,
+   "cells": 9,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_mob_0.webp",
+   "w": 1011,
+   "h": 1029,
+   "alive": true,
+   "heldMB": 3.97,
+   "usedMB": 0.02,
+   "cells": 1,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_town_6.webp",
+   "w": 1019,
+   "h": 1017,
+   "alive": false,
+   "heldMB": 3.95,
+   "usedMB": 0.17,
+   "cells": 10,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_network_2.webp",
+   "w": 1021,
+   "h": 1014,
+   "alive": true,
+   "heldMB": 3.95,
+   "usedMB": 0.24,
+   "cells": 12,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_town_3.webp",
+   "w": 1013,
+   "h": 1015,
+   "alive": true,
+   "heldMB": 3.92,
+   "usedMB": 0.09,
+   "cells": 5,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_town_7.webp",
+   "w": 1013,
+   "h": 1012,
+   "alive": false,
+   "heldMB": 3.91,
+   "usedMB": 0.13,
+   "cells": 7,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_town_4.webp",
+   "w": 1010,
+   "h": 1016,
+   "alive": true,
+   "heldMB": 3.91,
+   "usedMB": 0.02,
+   "cells": 1,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_town_1.webp",
+   "w": 1019,
+   "h": 982,
+   "alive": true,
+   "heldMB": 3.82,
+   "usedMB": 0.77,
+   "cells": 43,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_town_8.webp",
+   "w": 1019,
+   "h": 982,
+   "alive": false,
+   "heldMB": 3.82,
+   "usedMB": 0.06,
+   "cells": 4,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_remnants_0.webp",
+   "w": 1014,
+   "h": 984,
+   "alive": true,
+   "heldMB": 3.81,
+   "usedMB": 0.28,
+   "cells": 15,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_town_10.webp",
+   "w": 1023,
+   "h": 976,
+   "alive": false,
+   "heldMB": 3.81,
+   "usedMB": 0.05,
+   "cells": 3,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_cartel_2.webp",
+   "w": 1024,
+   "h": 972,
+   "alive": true,
+   "heldMB": 3.8,
+   "usedMB": 0.5,
+   "cells": 28,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_town_11.webp",
+   "w": 1024,
+   "h": 962,
+   "alive": false,
+   "heldMB": 3.76,
+   "usedMB": 0.26,
+   "cells": 15,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_town_5.webp",
+   "w": 1018,
+   "h": 965,
+   "alive": false,
+   "heldMB": 3.75,
+   "usedMB": 0.07,
+   "cells": 5,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/you.webp",
+   "w": 1022,
+   "h": 954,
+   "alive": true,
+   "heldMB": 3.72,
+   "usedMB": 0.12,
+   "cells": 8,
+   "packed": true
+  },
+  {
+   "src": "slices/rig_idles/person_remnants_2_bare.webp",
+   "w": 2048,
+   "h": 447,
+   "alive": true,
+   "heldMB": 3.49,
+   "usedMB": 0.12,
+   "cells": 12,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_idles/person_town_2_bare.webp",
+   "w": 2048,
+   "h": 445,
+   "alive": true,
+   "heldMB": 3.48,
+   "usedMB": 0.22,
+   "cells": 19,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_idles/person_church_0_bare.webp",
+   "w": 2048,
+   "h": 446,
+   "alive": true,
+   "heldMB": 3.48,
+   "usedMB": 0.1,
+   "cells": 10,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_idles/person_mob_2_bare.webp",
+   "w": 2048,
+   "h": 446,
+   "alive": true,
+   "heldMB": 3.48,
+   "usedMB": 0.01,
+   "cells": 1,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_idles/person_remnants_0_bare.webp",
+   "w": 2048,
+   "h": 444,
+   "alive": true,
+   "heldMB": 3.47,
+   "usedMB": 0.32,
+   "cells": 29,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_idles/person_blues_2_bare.webp",
+   "w": 2048,
+   "h": 443,
+   "alive": true,
+   "heldMB": 3.46,
+   "usedMB": 0.01,
+   "cells": 1,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_idles/person_town_4_bare.webp",
+   "w": 2048,
+   "h": 441,
+   "alive": true,
+   "heldMB": 3.45,
+   "usedMB": 0.11,
+   "cells": 10,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_idles/person_town_8_bare.webp",
+   "w": 2048,
+   "h": 442,
+   "alive": true,
+   "heldMB": 3.45,
+   "usedMB": 0.12,
+   "cells": 11,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_idles/person_town_10_bare.webp",
+   "w": 2048,
+   "h": 441,
+   "alive": true,
+   "heldMB": 3.45,
+   "usedMB": 0.16,
+   "cells": 14,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_idles/person_blues_0_bare.webp",
+   "w": 2048,
+   "h": 441,
+   "alive": true,
+   "heldMB": 3.45,
+   "usedMB": 0.22,
+   "cells": 20,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_idles/person_town_6_bare.webp",
+   "w": 2048,
+   "h": 440,
+   "alive": true,
+   "heldMB": 3.44,
+   "usedMB": 0.02,
+   "cells": 2,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_idles/person_town_5_bare.webp",
+   "w": 2048,
+   "h": 439,
+   "alive": true,
+   "heldMB": 3.43,
+   "usedMB": 0.2,
+   "cells": 19,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_idles/person_network_2_bare.webp",
+   "w": 2048,
+   "h": 439,
+   "alive": true,
+   "heldMB": 3.43,
+   "usedMB": 0.18,
+   "cells": 17,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_idles/person_town_7_bare.webp",
+   "w": 2048,
+   "h": 439,
+   "alive": true,
+   "heldMB": 3.43,
+   "usedMB": 0.13,
+   "cells": 12,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_idles/person_town_11_bare.webp",
+   "w": 2048,
+   "h": 439,
+   "alive": true,
+   "heldMB": 3.43,
+   "usedMB": 0.2,
+   "cells": 19,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_idles/person_cartel_2_bare.webp",
+   "w": 2048,
+   "h": 439,
+   "alive": true,
+   "heldMB": 3.43,
+   "usedMB": 0.11,
+   "cells": 11,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_idles/person_town_3_bare.webp",
+   "w": 2048,
+   "h": 439,
+   "alive": true,
+   "heldMB": 3.43,
+   "usedMB": 0.18,
+   "cells": 16,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_melee/you_props_t5.webp",
+   "w": 2048,
+   "h": 431,
+   "alive": true,
+   "heldMB": 3.37,
+   "usedMB": 0.3,
+   "cells": 49,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_melee/person_mob_0_s.webp",
+   "w": 1024,
+   "h": 749,
+   "alive": true,
+   "heldMB": 2.93,
+   "usedMB": 0.48,
+   "cells": 28,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_melee/person_town_0_s.webp",
+   "w": 1024,
+   "h": 746,
+   "alive": true,
+   "heldMB": 2.91,
+   "usedMB": 0.42,
+   "cells": 30,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_melee/you_s.webp",
+   "w": 1024,
+   "h": 727,
+   "alive": true,
+   "heldMB": 2.84,
+   "usedMB": 0.32,
+   "cells": 25,
+   "packed": false
+  },
+  {
+   "src": "slices/wear/wear.webp",
+   "w": 512,
+   "h": 1427,
+   "alive": true,
+   "heldMB": 2.79,
+   "usedMB": 0.05,
+   "cells": 16,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_idles/fight_person_town_1_carry.webp",
+   "w": 2048,
+   "h": 332,
+   "alive": true,
+   "heldMB": 2.59,
+   "usedMB": 0.56,
+   "cells": 38,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_melee/you_props_s5.webp",
+   "w": 2048,
+   "h": 309,
+   "alive": true,
+   "heldMB": 2.41,
+   "usedMB": 0.02,
+   "cells": 20,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_melee/you_props_m1.webp",
+   "w": 2048,
+   "h": 262,
+   "alive": false,
+   "heldMB": 2.05,
+   "usedMB": 0.04,
+   "cells": 32,
+   "packed": false
+  },
+  {
+   "src": "slices/fight_rig/faces.webp",
+   "w": 706,
+   "h": 640,
+   "alive": true,
+   "heldMB": 1.72,
+   "usedMB": 1.44,
+   "cells": 23,
+   "packed": true
+  },
+  {
+   "src": "slices/wear/wear_face.webp",
+   "w": 512,
+   "h": 865,
+   "alive": true,
+   "heldMB": 1.69,
+   "usedMB": 0.02,
+   "cells": 1,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_melee/person_mob_1_t.webp",
+   "w": 1024,
+   "h": 333,
+   "alive": true,
+   "heldMB": 1.3,
+   "usedMB": 0.16,
+   "cells": 10,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_idles/you_guns.webp",
+   "w": 1024,
+   "h": 277,
+   "alive": true,
+   "heldMB": 1.08,
+   "usedMB": 0.18,
+   "cells": 38,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_melee/you_props_b1.webp",
+   "w": 2048,
+   "h": 131,
+   "alive": true,
+   "heldMB": 1.02,
+   "usedMB": 0.07,
+   "cells": 14,
+   "packed": false
+  },
+  {
+   "src": "slices/rig_melee/person_town_10_m.webp",
+   "w": 1024,
+   "h": 220,
+   "alive": false,
+   "heldMB": 0.86,
+   "usedMB": 0.01,
+   "cells": 1,
+   "packed": false
+  },
+  {
+   "src": "slices/fight_rig/you_guns.webp",
+   "w": 512,
+   "h": 427,
+   "alive": true,
+   "heldMB": 0.83,
+   "usedMB": 0.15,
+   "cells": 29,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/faction_blues_guns.webp",
+   "w": 511,
+   "h": 393,
+   "alive": true,
+   "heldMB": 0.77,
+   "usedMB": 0,
+   "cells": 3,
+   "packed": true
+  },
+  {
+   "src": "slices/rig_hold/faction_blues_guns.webp",
+   "w": 1024,
+   "h": 180,
+   "alive": true,
+   "heldMB": 0.7,
+   "usedMB": 0,
+   "cells": 1,
+   "packed": false
+  },
+  {
+   "src": "slices/fight_rig/own_guns/dagger.webp",
+   "w": 1024,
+   "h": 110,
+   "alive": true,
+   "heldMB": 0.43,
+   "usedMB": 0.11,
+   "cells": 167,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 300,
+   "h": 247,
+   "alive": true,
+   "heldMB": 0.28,
+   "usedMB": 2.64,
+   "cells": 52,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 300,
+   "h": 247,
+   "alive": true,
+   "heldMB": 0.28,
+   "usedMB": 2.64,
+   "cells": 52,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 300,
+   "h": 247,
+   "alive": true,
+   "heldMB": 0.28,
+   "usedMB": 1.06,
+   "cells": 15,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 300,
+   "h": 247,
+   "alive": true,
+   "heldMB": 0.28,
+   "usedMB": 1.06,
+   "cells": 15,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 300,
+   "h": 247,
+   "alive": true,
+   "heldMB": 0.28,
+   "usedMB": 1.06,
+   "cells": 15,
+   "packed": false
+  },
+  {
+   "src": "slices/fight_rig/own_guns/snub_revolver.webp",
+   "w": 1024,
+   "h": 45,
+   "alive": true,
+   "heldMB": 0.18,
+   "usedMB": 0.01,
+   "cells": 42,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 300,
+   "h": 150,
+   "alive": true,
+   "heldMB": 0.17,
+   "usedMB": 0.33,
+   "cells": 22,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 300,
+   "h": 150,
+   "alive": true,
+   "heldMB": 0.17,
+   "usedMB": 0.04,
+   "cells": 12,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 300,
+   "h": 150,
+   "alive": true,
+   "heldMB": 0.17,
+   "usedMB": 0.09,
+   "cells": 19,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 300,
+   "h": 150,
+   "alive": true,
+   "heldMB": 0.17,
+   "usedMB": 0.13,
+   "cells": 27,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 300,
+   "h": 150,
+   "alive": true,
+   "heldMB": 0.17,
+   "usedMB": 0.75,
+   "cells": 41,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 300,
+   "h": 150,
+   "alive": true,
+   "heldMB": 0.17,
+   "usedMB": 0.34,
+   "cells": 23,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 300,
+   "h": 150,
+   "alive": true,
+   "heldMB": 0.17,
+   "usedMB": 0.36,
+   "cells": 32,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 300,
+   "h": 150,
+   "alive": true,
+   "heldMB": 0.17,
+   "usedMB": 0.15,
+   "cells": 11,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 300,
+   "h": 150,
+   "alive": true,
+   "heldMB": 0.17,
+   "usedMB": 0.02,
+   "cells": 1,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 132,
+   "h": 156,
+   "alive": true,
+   "heldMB": 0.08,
+   "usedMB": 0.08,
+   "cells": 1,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 69,
+   "h": 110,
+   "alive": true,
+   "heldMB": 0.03,
+   "usedMB": 0.03,
+   "cells": 1,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 69,
+   "h": 110,
+   "alive": true,
+   "heldMB": 0.03,
+   "usedMB": 0.03,
+   "cells": 1,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 69,
+   "h": 110,
+   "alive": true,
+   "heldMB": 0.03,
+   "usedMB": 0.03,
+   "cells": 1,
+   "packed": false
+  },
+  {
+   "src": "slices/fight_rig/person_town_10.webp",
+   "w": 89,
+   "h": 77,
+   "alive": true,
+   "heldMB": 0.03,
+   "usedMB": 0.02,
+   "cells": 1,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_town_2.webp",
+   "w": 92,
+   "h": 79,
+   "alive": true,
+   "heldMB": 0.03,
+   "usedMB": 0.02,
+   "cells": 1,
+   "packed": true
+  },
+  {
+   "src": "?",
+   "w": 69,
+   "h": 110,
+   "alive": true,
+   "heldMB": 0.03,
+   "usedMB": 0.03,
+   "cells": 1,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 69,
+   "h": 110,
+   "alive": true,
+   "heldMB": 0.03,
+   "usedMB": 0.03,
+   "cells": 1,
+   "packed": false
+  },
+  {
+   "src": "slices/fight_rig/person_town_6.webp",
+   "w": 89,
+   "h": 77,
+   "alive": true,
+   "heldMB": 0.03,
+   "usedMB": 0.02,
+   "cells": 1,
+   "packed": true
+  },
+  {
+   "src": "?",
+   "w": 69,
+   "h": 110,
+   "alive": true,
+   "heldMB": 0.03,
+   "usedMB": 0.03,
+   "cells": 1,
+   "packed": false
+  },
+  {
+   "src": "?",
+   "w": 66,
+   "h": 78,
+   "alive": true,
+   "heldMB": 0.02,
+   "usedMB": 0.02,
+   "cells": 1,
+   "packed": false
+  },
+  {
+   "src": "slices/fight_rig/person_town_7.webp",
+   "w": 84,
+   "h": 63,
+   "alive": true,
+   "heldMB": 0.02,
+   "usedMB": 0.02,
+   "cells": 1,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_town_5.webp",
+   "w": 56,
+   "h": 80,
+   "alive": true,
+   "heldMB": 0.02,
+   "usedMB": 0.01,
+   "cells": 1,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_town_11.webp",
+   "w": 93,
+   "h": 38,
+   "alive": true,
+   "heldMB": 0.01,
+   "usedMB": 0.01,
+   "cells": 1,
+   "packed": true
+  },
+  {
+   "src": "slices/fight_rig/person_town_8.webp",
+   "w": 93,
+   "h": 38,
+   "alive": true,
+   "heldMB": 0.01,
+   "usedMB": 0.01,
+   "cells": 1,
+   "packed": true
+  }
+ ],
+ "canvases": [
+  {
+   "w": 3200,
+   "h": 1979,
+   "MB": 24.16,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at ringCanvas (slices/BOHEMIA_FIGHT.html:9661:26)"
+  },
+  {
+   "w": 3200,
+   "h": 1696,
+   "MB": 20.7,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at bakeBoard (slices/BOHEMIA_FIGHT.html:8903:22)"
+  },
+  {
+   "w": 1170,
+   "h": 2532,
+   "MB": 11.3,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at draw (slices/BOHEMIA_FIGHT.html:12674:41)"
+  },
+  {
+   "w": 300,
+   "h": 322,
+   "MB": 0.37,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 285,
+   "MB": 0.33,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 273,
+   "MB": 0.31,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 259,
+   "MB": 0.3,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 259,
+   "MB": 0.3,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 265,
+   "MB": 0.3,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 253,
+   "MB": 0.29,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 253,
+   "MB": 0.29,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 253,
+   "MB": 0.29,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 253,
+   "MB": 0.29,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 253,
+   "MB": 0.29,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 253,
+   "MB": 0.29,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 253,
+   "MB": 0.29,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 253,
+   "MB": 0.29,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 253,
+   "MB": 0.29,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 253,
+   "MB": 0.29,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 253,
+   "MB": 0.29,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 253,
+   "MB": 0.29,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 253,
+   "MB": 0.29,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 253,
+   "MB": 0.29,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 253,
+   "MB": 0.29,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  },
+  {
+   "w": 300,
+   "h": 253,
+   "MB": 0.29,
+   "on": false,
+   "id": "",
+   "at": " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62) | at blitMan (slices/BOHEMIA_FIGHT.html:13909:61)"
+  }
+ ],
+ "fightPlayed": {
+  "rss": {
+   "renderer": 1450,
+   "gpu": 177
+  },
+  "held": {
+   "by": {
+    "board": 11.67,
+    "faces": 1.72,
+    "people": 63.1,
+    "guns": 5.54
+   },
+   "total": 82,
+   "n": 62,
+   "rows": [
+    {
+     "k": "fight_rig/person_remnants_2.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1024,
+     "h": 1039,
+     "MB": 4.06
+    },
+    {
+     "k": "fight_rig/person_town_0.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1016,
+     "h": 1039,
+     "MB": 4.03
+    },
+    {
+     "k": "fight_rig/person_mob_2.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1023,
+     "h": 1031,
+     "MB": 4.02
+    },
+    {
+     "k": "fight_rig/person_mob_1.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1024,
+     "h": 1023,
+     "MB": 4
+    },
+    {
+     "k": "fight_rig/person_church_0.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1020,
+     "h": 1026,
+     "MB": 3.99
+    },
+    {
+     "k": "fight_rig/person_blues_2.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1016,
+     "h": 1030,
+     "MB": 3.99
+    },
+    {
+     "k": "fight_rig/person_blues_0.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1022,
+     "h": 1021,
+     "MB": 3.98
+    },
+    {
+     "k": "fight_rig/person_blues_1.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1016,
+     "h": 1027,
+     "MB": 3.98
+    },
+    {
+     "k": "fight_rig/person_mob_0.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1011,
+     "h": 1029,
+     "MB": 3.97
+    },
+    {
+     "k": "fight_rig/person_network_2.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1021,
+     "h": 1014,
+     "MB": 3.95
+    },
+    {
+     "k": "fight_rig/person_town_3.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1013,
+     "h": 1015,
+     "MB": 3.92
+    },
+    {
+     "k": "fight_rig/person_town_4.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1010,
+     "h": 1016,
+     "MB": 3.91
+    },
+    {
+     "k": "fight_rig/person_town_1.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1019,
+     "h": 982,
+     "MB": 3.82
+    },
+    {
+     "k": "fight_rig/person_remnants_0.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1014,
+     "h": 984,
+     "MB": 3.81
+    },
+    {
+     "k": "fight_rig/person_cartel_2.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1024,
+     "h": 972,
+     "MB": 3.8
+    },
+    {
+     "k": "fight_rig/you.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 1022,
+     "h": 954,
+     "MB": 3.72
+    },
+    {
+     "k": "fight_rig/faces.webp",
+     "g": "faces",
+     "kind": "packed",
+     "w": 706,
+     "h": 640,
+     "MB": 1.72
+    },
+    {
+     "k": "fight_rig/faction_cartel_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 512,
+     "h": 453,
+     "MB": 0.88
+    },
+    {
+     "k": "fight_rig/you_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 512,
+     "h": 427,
+     "MB": 0.83
+    },
+    {
+     "k": "fight_rig/faction_remnants_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 510,
+     "h": 423,
+     "MB": 0.82
+    },
+    {
+     "k": "fight_rig/faction_network_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 512,
+     "h": 413,
+     "MB": 0.81
+    },
+    {
+     "k": "fight_rig/faction_blues_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 511,
+     "h": 393,
+     "MB": 0.77
+    },
+    {
+     "k": "fight_ground/street_board/ground_dirt_2.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/street_board/ground_dirt_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/kit_street/walk.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_dirt_lipw.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/street_board/ground_dirt_1.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_dirt_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_road_ns_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_rubble_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_dirt_1.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/kit_street/road_ew.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_walk_lipw.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_walk_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_road_ew_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_junction_0.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_ground/freeway/fw_shade_road_ew_lipw.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 515,
+     "h": 364,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_rig/faction_mob_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 511,
+     "h": 367,
+     "MB": 0.72
+    },
+    {
+     "k": "fight_rig/faction_church_guns.webp",
+     "g": "guns",
+     "kind": "packed",
+     "w": 512,
+     "h": 366,
+     "MB": 0.71
+    },
+    {
+     "k": "fight_ground/freeway/fw_bent.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 283,
+     "h": 340,
+     "MB": 0.37
+    },
+    {
+     "k": "fight_ground/street_board/kit/sb_drums_S.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 206,
+     "h": 129,
+     "MB": 0.1
+    },
+    {
+     "k": "fight_ground/cover_car_lane.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 218,
+     "h": 114,
+     "MB": 0.09
+    },
+    {
+     "k": "fight_ground/street_board/kit/sb_wreck_E.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 100,
+     "h": 167,
+     "MB": 0.06
+    },
+    {
+     "k": "fight_ground/cover_fence.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 261,
+     "h": 62,
+     "MB": 0.06
+    },
+    {
+     "k": "fight_ground/street_board/kit/sb_propane_S.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 144,
+     "h": 93,
+     "MB": 0.05
+    },
+    {
+     "k": "fight_ground/cover_dumpster.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 112,
+     "h": 102,
+     "MB": 0.04
+    },
+    {
+     "k": "fight_ground/street_board/kit/sb_sandbags_S.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 114,
+     "h": 66,
+     "MB": 0.03
+    },
+    {
+     "k": "fight_ground/light_lamp_house_side.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 57,
+     "h": 140,
+     "MB": 0.03
+    },
+    {
+     "k": "fight_rig/person_town_2.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 92,
+     "h": 79,
+     "MB": 0.03
+    },
+    {
+     "k": "fight_rig/person_town_6.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 89,
+     "h": 77,
+     "MB": 0.03
+    },
+    {
+     "k": "fight_rig/person_town_10.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 89,
+     "h": 77,
+     "MB": 0.03
+    },
+    {
+     "k": "fight_ground/street_board/kit/sb_tyres_S.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 62,
+     "h": 68,
+     "MB": 0.02
+    },
+    {
+     "k": "fight_rig/person_town_5.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 56,
+     "h": 80,
+     "MB": 0.02
+    },
+    {
+     "k": "fight_rig/person_town_7.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 84,
+     "h": 63,
+     "MB": 0.02
+    },
+    {
+     "k": "fight_ground/street_board/kit/sb_cart_S.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 50,
+     "h": 68,
+     "MB": 0.01
+    },
+    {
+     "k": "fight_ground/light_oil_drum.webp",
+     "g": "board",
+     "kind": "bitmap",
+     "w": 37,
+     "h": 74,
+     "MB": 0.01
+    },
+    {
+     "k": "fight_rig/person_town_11.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 93,
+     "h": 38,
+     "MB": 0.01
+    },
+    {
+     "k": "fight_rig/person_town_8.webp",
+     "g": "people",
+     "kind": "packed",
+     "w": 93,
+     "h": 38,
+     "MB": 0.01
+    },
+    {
+     "k": "fight_rig/faces_more.webp",
+     "g": "faces",
+     "kind": "packed",
+     "w": 1,
+     "h": 1,
+     "MB": 0
+    },
+    {
+     "k": "fight_rig/faces_bosses.webp",
+     "g": "faces",
+     "kind": "packed",
+     "w": 1,
+     "h": 1,
+     "MB": 0
+    },
+    {
+     "k": "fight_rig/faces_camp.webp",
+     "g": "faces",
+     "kind": "packed",
+     "w": 1,
+     "h": 1,
+     "MB": 0
+    },
+    {
+     "k": "fight_rig/faces_champions.webp",
+     "g": "faces",
+     "kind": "packed",
+     "w": 1,
+     "h": 1,
+     "MB": 0
+    }
+   ],
+   "men": {
+    "all": 23,
+    "ours": 12,
+    "looks": 23
+   },
+   "packed": {
+    "used": 30,
+    "whole": 5
+   }
+  },
+  "frames": {
+   "BOHEMIA_DEMO.html": {
+    "canvasMB": 2.9,
+    "canvasAlive": 11,
+    "canvasAt": [
+     [
+      " at canvas (slices/bohemia_ui_materials.js:23:46)",
+      1.4
+     ],
+     [
+      " at cloudsPrep (slices/bohemia_motion.js:1206:60)",
+      1.2
+     ],
+     [
+      " at markCanvas (slices/bohemia_ui_materials.js:2004:22)",
+      0.3
+     ],
+     [
+      " at cv (slices/bohemia_ui_crashbox.js:80:40)",
+      0
+     ],
+     [
+      " at slices/bohemia_phone.js:2426:24",
+      0
+     ]
+    ],
+    "imagesMB": 1.4,
+    "images": 8,
+    "imagesBiggest": [
+     [
+      "records/target/portrait/wounds/person_town_0.png",
+      "512x458"
+     ],
+     [
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQVR4nFyddZxtddX/",
+      "400x130"
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/rest_128.png",
+      "128x128"
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/A_128.png",
+      "128x128"
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/E_128.png",
+      "128x128"
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/O_128.png",
+      "128x128"
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/M_128.png",
+      "128x128"
+     ],
+     [
+      "",
+      "0x0"
+     ]
+    ],
+    "imagesByDir": [
+     [
+      "records/target/portrait/wounds/",
+      0.9
+     ],
+     [
+      "records/target/character/barber/person_town_0/face/",
+      0.3
+     ],
+     [
+      "data:image/png;base6",
+      0.2
+     ],
+     [
+      "",
+      0
+     ]
+    ],
+    "bitmapsMB": 0,
+    "bitmaps": 0,
+    "bitmapsByDir": []
+   },
+   "about:blank": {
+    "canvasMB": 0,
+    "canvasAlive": 0,
+    "canvasAt": [],
+    "imagesMB": 0,
+    "images": 0,
+    "imagesBiggest": [],
+    "imagesByDir": [],
+    "bitmapsMB": 0,
+    "bitmaps": 0,
+    "bitmapsByDir": []
+   },
+   "BOHEMIA_CITY_WORLD.html": {
+    "canvasMB": 71.7,
+    "canvasAlive": 117,
+    "canvasAt": [
+     [
+      " at cv (slices/BOHEMIA_CITY_WORLD.html:31751:36)",
+      44
+     ],
+     [
+      " at cv (slices/BOHEMIA_CITY_WORLD.html:31585:53)",
+      11.8
+     ],
+     [
+      " at im.onload (slices/bohemia_map_houses.js:44:34)",
+      7.8
+     ],
+     [
+      " at slices/bohemia_sheets.js:169:29",
+      4.3
+     ],
+     [
+      " at mapWallTake (slices/BOHEMIA_CITY_WORLD.html:27126:116)",
+      2.1
+     ],
+     [
+      " at rigCanvas (slices/BOHEMIA_CITY_WORLD.html:27482:16)",
+      0.6
+     ],
+     [
+      " at outline1 (slices/BOHEMIA_CITY_WORLD.html:55900:22)",
+      0.6
+     ],
+     [
+      " at inDepth (slices/bohemia_place_pieces.js:121:45)",
+      0.2
+     ]
+    ],
+    "imagesMB": 59.8,
+    "images": 1084,
+    "imagesBiggest": [
+     [
+      "slices/fight_rig/packed/robot.webp",
+      "2048x1311"
+     ],
+     [
+      "slices/wear/wear.webp",
+      "512x1427"
+     ],
+     [
+      "slices/fight_rig/map_caravan_wagon.webp",
+      "1024x710"
+     ],
+     [
+      "slices/camp_two/kit.png",
+      "2033x267"
+     ],
+     [
+      "slices/wear/wear_face.webp",
+      "512x865"
+     ],
+     [
+      "records/target/portrait/wounds/person_town_0.png",
+      "512x458"
+     ],
+     [
+      "slices/fight_rig/map_caravan_truck.webp",
+      "512x419"
+     ],
+     [
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAxgAAAEICAIAAABTVsWBAAA8o0lEQVR4nO2d2Y8k6VW+",
+      "792x264"
+     ]
+    ],
+    "imagesByDir": [
+     [
+      "slices/boss_places/",
+      16.9
+     ],
+     [
+      "data:image/png;base6",
+      16.7
+     ],
+     [
+      "slices/fight_rig/packed/",
+      10.2
+     ],
+     [
+      "slices/wear/",
+      4.5
+     ],
+     [
+      "slices/place_pieces/",
+      4.1
+     ],
+     [
+      "slices/fight_rig/",
+      3.6
+     ],
+     [
+      "slices/camp_two/",
+      2.1
+     ],
+     [
+      "records/target/portrait/wounds/",
+      0.9
+     ]
+    ],
+    "bitmapsMB": 14.9,
+    "bitmaps": 4,
+    "bitmapsByDir": [
+     [
+      "slices/fight_rig/",
+      15
+     ]
+    ]
+   },
+   "BOHEMIA_FIGHT.html": {
+    "canvasMB": 69.3,
+    "canvasAlive": 143,
+    "canvasAt": [
+     [
+      " at Document.createElement (slices/BOHEMIA_FIGHT.html:17:62)",
+      69.2
+     ]
+    ],
+    "imagesMB": 5.4,
+    "images": 28,
+    "imagesBiggest": [
+     [
+      "slices/wear/wear.webp",
+      "512x1427"
+     ],
+     [
+      "slices/wear/wear_face.webp",
+      "512x865"
+     ],
+     [
+      "slices/perk_icons/adrenaline.png",
+      "96x96"
+     ],
+     [
+      "slices/perk_icons/mace_mastery.png",
+      "96x96"
+     ],
+     [
+      "slices/perk_icons/flail_mastery.png",
+      "96x96"
+     ],
+     [
+      "slices/perk_icons/hammer_mastery.png",
+      "96x96"
+     ],
+     [
+      "slices/perk_icons/axe_mastery.png",
+      "96x96"
+     ],
+     [
+      "slices/perk_icons/cleaver_mastery.png",
+      "96x96"
+     ]
+    ],
+    "imagesByDir": [
+     [
+      "slices/wear/",
+      4.5
+     ],
+     [
+      "slices/perk_icons/",
+      0.9
+     ]
+    ],
+    "bitmapsMB": 293.2,
+    "bitmaps": 278,
+    "bitmapsByDir": [
+     [
+      "slices/rig_idles/",
+      95.2
+     ],
+     [
+      "slices/rig_hold/",
+      79.5
+     ],
+     [
+      "slices/fight_rig/",
+      70.1
+     ],
+     [
+      "slices/rig_melee/",
+      31.8
+     ],
+     [
+      "slices/fight_ground/freeway/",
+      7.4
+     ],
+     [
+      " at window.createImageBitmap (slices/",
+      2.8
+     ],
+     [
+      "slices/fight_ground/street_board/",
+      2.1
+     ],
+     [
+      "slices/fight_ground/kit_street/",
+      1.4
+     ]
+    ]
+   }
+  }
+ },
+ "errs": []
+}
