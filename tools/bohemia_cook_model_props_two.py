@@ -219,6 +219,7 @@ RIG_ARGS = dict(patrol=('--real-length', '4.7', '--real-dims', '4.7,1.85,1.45'),
 
 
 def build(name, out):
+    if name in ('patrol',): raise SystemExit('patrol: the box car is graveyarded (CARS ONE 12/14, graveyard/the_box_car_12_14_26/POSTMORTEM.txt); reference/models/bohemia/patrol.glb is made by tools/bohemia_cars_one_the_real_car_12_14_26.py model patrol')
     import bpy, mathutils
     bpy.ops.wm.read_factory_settings(use_empty=True)
     BUILDERS[name](bpy, mathutils)

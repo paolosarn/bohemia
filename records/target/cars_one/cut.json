@@ -1,0 +1,326 @@
+{
+ "fg_car_lane": {
+  "target": "fg_car_lane",
+  "file": "slices/fight_ground/cover_car_lane.webp",
+  "size": [
+   218,
+   114
+  ],
+  "facing": "N",
+  "run": "lane",
+  "foot": [
+   104.0,
+   108.0
+  ],
+  "slid_px": [
+   0,
+   0
+  ],
+  "body_px": 17249,
+  "body_clipped_px": 0,
+  "prep": {
+   "car": "lane",
+   "skew_deg": 0.0,
+   "k": 0.9691,
+   "real_length": 4.7815,
+   "model_long_side": 4.9341
+  }
+ },
+ "fg_car_kerb": {
+  "target": "fg_car_kerb",
+  "file": "slices/fight_ground/cover_car_kerb.webp",
+  "size": [
+   218,
+   111
+  ],
+  "facing": "S",
+  "run": "kerb",
+  "foot": [
+   98.5,
+   89.0
+  ],
+  "slid_px": [
+   5,
+   17
+  ],
+  "body_px": 17643,
+  "body_clipped_px": 0,
+  "prep": {
+   "car": "kerb",
+   "skew_deg": 0.0,
+   "k": 0.9691,
+   "real_length": 4.8148,
+   "model_long_side": 4.9684
+  }
+ },
+ "fg_car_drive": {
+  "target": "fg_car_drive",
+  "file": "slices/fight_ground/cover_car_drive.webp",
+  "size": [
+   118,
+   185
+  ],
+  "facing": "W",
+  "run": "patrol",
+  "foot": [
+   58.5,
+   179.0
+  ],
+  "slid_px": [
+   0,
+   0
+  ],
+  "body_px": 13743,
+  "body_clipped_px": 0,
+  "prep": {
+   "car": "patrol",
+   "skew_deg": 0.0,
+   "k": 0.9691,
+   "real_length": 4.839,
+   "model_long_side": 4.9935
+  }
+ },
+ "sb_wreck_S": {
+  "target": "sb_wreck_S",
+  "file": "slices/fight_ground/street_board/kit/sb_wreck_S.webp",
+  "size": [
+   231,
+   131
+  ],
+  "facing": "S",
+  "run": "lane",
+  "foot": [
+   100.9,
+   101.6
+  ],
+  "slid_px": [
+   2,
+   3
+  ],
+  "body_px": 17537,
+  "body_clipped_px": 0,
+  "prep": {
+   "car": "lane",
+   "skew_deg": 0.0,
+   "k": 0.9691,
+   "real_length": 4.7815,
+   "model_long_side": 4.9341
+  }
+ },
+ "sb_wreck_E": {
+  "target": "sb_wreck_E",
+  "file": "slices/fight_ground/street_board/kit/sb_wreck_E.webp",
+  "size": [
+   100,
+   167
+  ],
+  "facing": "E",
+  "run": "lane",
+  "foot": [
+   48.2,
+   154.3
+  ],
+  "slid_px": [
+   0,
+   5
+  ],
+  "body_px": 11860,
+  "body_clipped_px": 0,
+  "prep": {
+   "car": "lane",
+   "skew_deg": 0.0,
+   "k": 0.9691,
+   "real_length": 4.7815,
+   "model_long_side": 4.9341
+  }
+ },
+ "sb_patrol_S": {
+  "target": "sb_patrol_S",
+  "file": "slices/fight_ground/street_board/kit/sb_patrol_S.webp",
+  "size": [
+   216,
+   145
+  ],
+  "facing": "S",
+  "run": "patrol",
+  "foot": [
+   108.0,
+   142.2
+  ],
+  "slid_px": [
+   0,
+   0
+  ],
+  "body_px": 17647,
+  "body_clipped_px": 0,
+  "prep": {
+   "car": "patrol",
+   "skew_deg": 0.0,
+   "k": 0.9691,
+   "real_length": 4.839,
+   "model_long_side": 4.9935
+  }
+ },
+ "sb_patrol_E": {
+  "target": "sb_patrol_E",
+  "file": "slices/fight_ground/street_board/kit/sb_patrol_E.webp",
+  "size": [
+   145,
+   179
+  ],
+  "facing": "E",
+  "run": "patrol",
+  "foot": [
+   78.3,
+   165.6
+  ],
+  "slid_px": [
+   0,
+   0
+  ],
+  "body_px": 13136,
+  "body_clipped_px": 0,
+  "prep": {
+   "car": "patrol",
+   "skew_deg": 0.0,
+   "k": 0.9691,
+   "real_length": 4.839,
+   "model_long_side": 4.9935
+  }
+ },
+ "cover_car_lane": {
+  "target": "cover_car_lane",
+  "file": "slices/fight_ground/kit_cover/cover_car_lane.webp",
+  "size": [
+   213,
+   131
+  ],
+  "facing": "S",
+  "run": "lane_k",
+  "foot": [
+   106.5,
+   129
+  ],
+  "slid_px": [
+   0,
+   0
+  ],
+  "body_px": 17569,
+  "body_clipped_px": 0,
+  "prep": {
+   "car": "lane",
+   "skew_deg": -4.5,
+   "k": 0.9691,
+   "real_length": 4.8674,
+   "model_long_side": 5.0227
+  }
+ },
+ "cover_car_kerb": {
+  "target": "cover_car_kerb",
+  "file": "slices/fight_ground/kit_cover/cover_car_kerb.webp",
+  "size": [
+   213,
+   135
+  ],
+  "facing": "N",
+  "run": "kerb_k",
+  "foot": [
+   106.5,
+   133
+  ],
+  "slid_px": [
+   0,
+   0
+  ],
+  "body_px": 17092,
+  "body_clipped_px": 0,
+  "prep": {
+   "car": "kerb",
+   "skew_deg": 4.5,
+   "k": 0.9691,
+   "real_length": 4.8668,
+   "model_long_side": 5.0222
+  }
+ },
+ "cover_car_drive": {
+  "target": "cover_car_drive",
+  "file": "slices/fight_ground/kit_cover/cover_car_drive.webp",
+  "size": [
+   222,
+   136
+  ],
+  "facing": "N",
+  "run": "patrol_k",
+  "foot": [
+   111.0,
+   134
+  ],
+  "slid_px": [
+   0,
+   0
+  ],
+  "body_px": 18097,
+  "body_clipped_px": 0,
+  "prep": {
+   "car": "patrol",
+   "skew_deg": 12.0,
+   "k": 0.9691,
+   "real_length": 4.966,
+   "model_long_side": 5.1245
+  }
+ },
+ "cover_car_suv": {
+  "target": "cover_car_suv",
+  "file": "slices/fight_ground/kit_cover/cover_car_suv.webp",
+  "size": [
+   231,
+   166
+  ],
+  "facing": "S",
+  "run": "suv_k",
+  "foot": [
+   115.5,
+   164
+  ],
+  "slid_px": [
+   0,
+   0
+  ],
+  "body_px": 22510,
+  "body_clipped_px": 0,
+  "prep": {
+   "car": "suv",
+   "skew_deg": -12.0,
+   "k": 1.0,
+   "real_length": 5.2142,
+   "model_long_side": 5.2142
+  }
+ },
+ "cover_car_burned": {
+  "target": "cover_car_burned",
+  "file": "slices/fight_ground/kit_cover/cover_car_burned.webp",
+  "size": [
+   213,
+   133
+  ],
+  "facing": "S",
+  "run": "burned_k",
+  "foot": [
+   106.5,
+   131
+  ],
+  "slid_px": [
+   0,
+   0
+  ],
+  "body_px": 18697,
+  "body_clipped_px": 0,
+  "prep": {
+   "car": "burned",
+   "skew_deg": -5.0,
+   "k": 0.9691,
+   "real_length": 4.8666,
+   "model_long_side": 5.0219
+  }
+ }
+}

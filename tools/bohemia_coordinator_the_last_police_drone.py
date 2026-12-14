@@ -327,10 +327,10 @@ def build(view):
     st = inst(M + 'stop_sign.glb'); warm_up(st); place(st, (7.0, 57.0, 0), rot_deg=180)
     # cars left at the curb when the gas ran out: cold
     for (x, y, r) in ((-4.6, -8.0, 92), (4.7, 44.0, 87), (-4.8, 51.0, 270), (4.6, 95.0, 90), (-4.7, 120.0, 268)):
-        c = inst(M + 'wreck.glb'); warm_up(c, mul=0.85); place(c, (x, y, 0.17), rot_deg=r)
+        c = inst(M + 'wreck.glb'); warm_up(c, mul=0.85); place(c, (x, y, 0.0), rot_deg=r)   # CARS ONE 12/14: the real car stands on its own wheels (the box car sat 0.17 m low)
 
     # ---- the barricade: the burning car across the street, the barrier, the sandbags, the carts and the tyres ----
-    burn = inst(M + 'wreck.glb'); warm_up(burn, mul=2.6); place(burn, (0.2, 25.2, 0.17), rot_deg=8)
+    burn = inst(M + 'wreck.glb'); warm_up(burn, mul=2.6); place(burn, (0.2, 25.2, 0.0), rot_deg=8)
     for (o, x, y, r) in ((M + 'barrier.glb', -4.2, 24.6, 4), (M + 'sandbags.glb', 4.4, 24.8, -6), (M + 'tyres.glb', -6.6, 25.4, 0),
                          (M + 'cart.glb', 2.6, 23.8, 30), (M + 'cart.glb', 3.4, 24.2, -20), (M + 'cart.glb', -2.7, 23.9, 70),
                          (M + 'oil_drum.glb', -5.2, 32.6, 0), (M + 'dumpster.glb', 6.8, 27.0, 90)):
