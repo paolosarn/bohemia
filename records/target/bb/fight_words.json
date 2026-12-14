@@ -1,0 +1,12 @@
+{
+ "_about": "THE FIGHT'S WORDS (VAMILY rule 644, his standing screen law 18: every word he reads comes from a words file by its id, never typed into the code; a sentence is one whole line with {slots}). A language is a copy of this file with the same ids and its own words. AUTO ONE (12/14) started it with the big button's words, VAMILY rule 640(a); every lane that touches a word of the fight moves it in here. Read by slices/BOHEMIA_FIGHT.html fword(id, slots); the phone shows what the fight's own buttons say.",
+ "lang": "en",
+ "words": {
+  "big.end_turn": "END TURN",
+  "big.fight": "FIGHT",
+  "big.auto": "AUTO",
+  "big.auto_stop": "STOP",
+  "big.auto_finishing": "FINISHING",
+  "big.auto_finish": "FINISH"
+ }
+}

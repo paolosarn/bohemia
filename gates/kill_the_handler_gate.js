@@ -144,7 +144,9 @@ const H5 = (arm) => { const b = board({ me: [5, 6], keeper: [10, 6], robots: [[8
 /* H9: whole fights */
 {
   const N = 20;
-  const run = (on, seed) => { const ctx = engine(), F = ctx.FIGHT; ctx.DB.ours.kill_the_handler.value.on = on; ctx.setSeed(seed);
+  /* RE-AIMED 12/14 (AUTO ONE, rule 640(c)): the before is the brain before rule 639(a), which had no 640(c) either (the weaker men held
+     behind the best man made the before's keeper fall sooner on its own: the arms measured the two rules against each other) */
+  const run = (on, seed) => { const ctx = engine(), F = ctx.FIGHT; ctx.DB.ours.kill_the_handler.value.on = on; if (!on && ctx.DB.ours.auto_best_man_leads) ctx.DB.ours.auto_best_man_leads.value.on = false; ctx.setSeed(seed);
     F.setup({ auto: true, formation: null, kind: 'industrial', band: BAND.slice(), boss: BOSS });
     const S = F.S, K = S.units.filter(u => u.boss)[0]; let g = 0, kr = null;
     while (!S.over && g < 200000) { const u = F.current(); if (!u) break; F.aiStep(u); g++; if (kr === null && !F.onField(K)) kr = S.round; }

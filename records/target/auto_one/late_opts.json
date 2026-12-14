@@ -1,0 +1,311 @@
+{
+ "kind": "freeway",
+ "night": false,
+ "district": "freeway",
+ "cell": {
+  "gx": 51,
+  "gy": 49
+ },
+ "ground": {
+  "cell": [
+   51,
+   49
+  ],
+  "district": "freeway",
+  "zone": "transport",
+  "cls": "freeway",
+  "building": "none",
+  "ground": "freeway",
+  "kind": "freeway",
+  "families": [
+   "freeway",
+   "freewayo",
+   "scrubroad"
+  ],
+  "street": {
+   "way": "ns",
+   "ends": 3,
+   "mouths": 10,
+   "road": "freeway"
+  },
+  "sides": {
+   "n": "freeway",
+   "e": "freeway",
+   "s": "freeway",
+   "w": "arterial"
+  },
+  "land": "suburb",
+  "zone_place": null
+ },
+ "company": [
+  {
+   "background": "companion_2hand",
+   "level": 2,
+   "xp": 200,
+   "stats": {
+    "hp": 64,
+    "fatigue": 103,
+    "resolve": 42,
+    "initiative": 98,
+    "melee_skill": 64,
+    "ranged_skill": 33,
+    "melee_defense": 5,
+    "ranged_defense": 7
+   },
+   "stars": {
+    "hp": 2,
+    "fatigue": 2,
+    "melee_skill": 3
+   },
+   "gear": {
+    "main": "dagger",
+    "off": "wooden_shield",
+    "body": "newcrew_surplus_vest",
+    "head": "newcrew_surplus_hard_hat",
+    "bag": [
+     null,
+     null
+    ]
+   },
+   "rolled": true,
+   "plan": [
+    "melee_skill",
+    "melee_defense",
+    "fatigue",
+    "ranged_defense"
+   ]
+  },
+  {
+   "background": "companion_1hand",
+   "level": 2,
+   "xp": 200,
+   "stats": {
+    "hp": 55,
+    "fatigue": 99,
+    "resolve": 40,
+    "initiative": 101,
+    "melee_skill": 59,
+    "ranged_skill": 44,
+    "melee_defense": 8,
+    "ranged_defense": 12
+   },
+   "stars": {
+    "ranged_skill": 1,
+    "resolve": 1,
+    "ranged_defense": 1
+   },
+   "gear": {
+    "main": "dagger",
+    "off": "heater_shield",
+    "body": "newcrew_surplus_vest",
+    "head": "newcrew_surplus_hard_hat",
+    "bag": [
+     null,
+     null
+    ]
+   },
+   "rolled": true,
+   "plan": [
+    "melee_skill",
+    "melee_defense",
+    "fatigue",
+    "ranged_defense"
+   ],
+   "name": "DESI",
+   "mood": 50
+  },
+  {
+   "background": "companion_ranged",
+   "level": 2,
+   "xp": 200,
+   "stats": {
+    "hp": 58,
+    "fatigue": 103,
+    "resolve": 43,
+    "initiative": 114,
+    "melee_skill": 52,
+    "ranged_skill": 54,
+    "melee_defense": 1,
+    "ranged_defense": 7
+   },
+   "stars": {
+    "melee_skill": 1,
+    "ranged_defense": 2,
+    "ranged_skill": 1
+   },
+   "gear": {
+    "main": "light_crossbow",
+    "off": null,
+    "body": "newcrew_surplus_vest",
+    "head": "newcrew_surplus_hard_hat",
+    "bag": [
+     null,
+     null
+    ]
+   },
+   "rolled": true,
+   "plan": [
+    "ranged_skill",
+    "fatigue",
+    "hp",
+    "ranged_defense"
+   ],
+   "name": "RAUL",
+   "mood": 50
+  },
+  {
+   "name": "THE ROAD KNIGHT",
+   "background": "hedge_knight",
+   "level": 9,
+   "perks": [],
+   "gear": {
+    "main": null,
+    "off": null,
+    "body": null,
+    "head": null,
+    "belt": null
+   },
+   "mood": 50
+  },
+  {
+   "name": "THE BLADE",
+   "background": "swordmaster",
+   "level": 8,
+   "perks": [],
+   "gear": {
+    "main": null,
+    "off": null,
+    "body": null,
+    "head": null,
+    "belt": null
+   },
+   "mood": 50
+  },
+  {
+   "name": "THE GUN FOR HIRE",
+   "background": "sellsword",
+   "level": 9,
+   "perks": [],
+   "gear": {
+    "main": null,
+    "off": null,
+    "body": null,
+    "head": null,
+    "belt": null
+   },
+   "mood": 50
+  },
+  {
+   "name": "OLD SARGE",
+   "background": "retired_soldier",
+   "level": 8,
+   "perks": [],
+   "gear": {
+    "main": null,
+    "off": null,
+    "body": null,
+    "head": null,
+    "belt": null
+   },
+   "mood": 50
+  },
+  {
+   "name": "WILD ONE",
+   "background": "wildman",
+   "level": 8,
+   "perks": [],
+   "gear": {
+    "main": null,
+    "off": null,
+    "body": null,
+    "head": null,
+    "belt": null
+   },
+   "mood": 50
+  },
+  {
+   "name": "THE PIT",
+   "background": "gladiator",
+   "level": 8,
+   "perks": [],
+   "gear": {
+    "main": null,
+    "off": null,
+    "body": null,
+    "head": null,
+    "belt": null
+   },
+   "mood": 50
+  },
+  {
+   "name": "THE HUNTER",
+   "background": "hunter",
+   "level": 8,
+   "perks": [],
+   "gear": {
+    "main": null,
+    "off": null,
+    "body": null,
+    "head": null,
+    "belt": null
+   },
+   "mood": 50
+  },
+  {
+   "name": "THE BUTCHER",
+   "background": "butcher",
+   "level": 7,
+   "perks": [],
+   "gear": {
+    "main": null,
+    "off": null,
+    "body": null,
+    "head": null,
+    "belt": null
+   },
+   "mood": 50
+  },
+  {
+   "name": "THE MASON",
+   "background": "mason",
+   "level": 7,
+   "perks": [],
+   "gear": {
+    "main": null,
+    "off": null,
+    "body": null,
+    "head": null,
+    "belt": null
+   },
+   "mood": 50
+  }
+ ],
+ "cap": 12,
+ "party": {
+  "count": 11,
+  "days": 92,
+  "difficulty": 0,
+  "faction": "brigands",
+  "skulls": 0,
+  "over": 1,
+  "band": [
+   "brigand_leader",
+   "brigand_raider",
+   "brigand_marksman",
+   "brigand_marauder",
+   "brigand_marauder",
+   "brigand_raider",
+   "brigand_raider",
+   "brigand_raider",
+   "brigand_marauder",
+   "brigand_marauder",
+   "brigand_marauder"
+  ],
+  "rolled": true,
+  "want": 11,
+  "told": "people"
+ },
+ "keep": false,
+ "resume": false,
+ "deal": 2995906093
+}

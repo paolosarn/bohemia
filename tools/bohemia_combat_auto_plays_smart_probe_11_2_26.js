@@ -138,7 +138,8 @@ const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
             T.club_turns++;
             if (!r.struck && r.shot_by_move && !r.winded && !r.breath && !r.chose) { T.club_ended_no_blow_when_a_tile_gave_one++; if (T.fails.length < 12) T.fails.push(Object.assign({ kind: K.id, fight: k, why: 'club, no blow, a tile gave one' }, r, { L0: undefined })); }
           }
-          if (r.idle && r.posting) T.posted_up = (T.posted_up || 0) + 1;
+          if (r.idle && r.follows) T.followed_his_best = (T.followed_his_best || 0) + 1;   /* AUTO ONE: rule 640(c), the weaker men follow their best man in */
+          else if (r.idle && r.posting) T.posted_up = (T.posted_up || 0) + 1;
           else if (r.idle && !r.winded && !r.breath && !r.next_turn_home && r.next_turn) { T.idle_when_a_move_gave_a_hit_next_turn++; if (T.fails.length < 12) T.fails.push(Object.assign({ kind: K.id, fight: k, why: 'idle, a move gave a hit next turn' }, r, { L0: undefined })); }
           if (TURNS) (out.turns = out.turns || []).push(Object.assign({ kind: K.id, fight: k }, r, { L0: undefined }));
         };
@@ -154,6 +155,7 @@ const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
           /* rule 332 amended (ask line 334): the brain scored another choice above the shot: a roof for next turn's shot, a swap, a perk,
              or holding; counted apart, never a failure (a turn with no reason from the brain still is) */
           if (open && open.id === u.id && /^(climb|swap|rotation|rally|footwork|hold)$/.test(u.btWhy || '')) open.chose = u.btWhy;
+          if (open && open.id === u.id && u.btWhy === 'follows_his_best') open.follows = true;   /* AUTO ONE (rule 640(c), newer than 322): held behind his best man until he meets them, his rule working, counted apart */
           S.log.slice(L0).forEach(e => {
             if (e.t === 'step' && !e.shoved) { const b = F.byId(e.id); if (b && b.beast && F.isRoof(e.x !== undefined ? e.x : b.x, e.y !== undefined ? e.y : b.y)) T.beast_climbed_a_roof++; }
             if (e.t === 'attack' && !e.free) { const a = F.byId(e.id), t = F.byId(e.to); if (a && t && !F.isRanged(a.weapon) && Math.abs(F.level(a.x, a.y) - F.level(t.x, t.y)) >= 2) { T.hits_across_2_storeys++; if (a.side === 'them') { T.theirs_up_2++; if (e.hit) T.theirs_up_2_hit++; } } }
@@ -180,7 +182,7 @@ const dist = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
       shooter_idle_when_a_move_gave_a_shot_next_turn: T.shooter_idle_when_a_move_gave_a_shot_next_turn,
       club_turns: T.club_turns, club_ended_no_blow_when_a_tile_gave_one: T.club_ended_no_blow_when_a_tile_gave_one,
       idle_when_a_move_gave_a_hit_next_turn: T.idle_when_a_move_gave_a_hit_next_turn,
-      height_walled_turns: T.height_walled_turns, posted_up: T.posted_up || 0, melee_blows_across_2_storeys: T.hits_across_2_storeys, their_blows_up_2_storeys: T.theirs_up_2, of_them_landed: T.theirs_up_2_hit,
+      height_walled_turns: T.height_walled_turns, posted_up: T.posted_up || 0, followed_his_best: T.followed_his_best || 0, melee_blows_across_2_storeys: T.hits_across_2_storeys, their_blows_up_2_storeys: T.theirs_up_2, of_them_landed: T.theirs_up_2_hit,
       his_men_down_on_high_ground: T.his_down_on_high, his_men_down_on_the_ground: T.his_down_on_ground,
       beast_on_roof_fights: T.beast_on_roof_fights, beast_on_roof_steps: T.beast_on_roof_steps, beast_climbed_a_roof: T.beast_climbed_a_roof, beast_dealt_on_a_roof: T.beast_dealt_on_a_roof,
       errors: T.errs.slice(0, 5), fails: T.fails };
