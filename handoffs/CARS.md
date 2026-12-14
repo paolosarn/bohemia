@@ -1,6 +1,6 @@
 # CARS (ask row 1173) -- written only by this lane, newest first
 
-CARS ONE (session_01GKDyuwCSzQqKL7t27ACWJB): 12/14 LATEST -- ask row 1173 (Paolo 12/14, his zoom on the burned car beside a camp's
+CARS ONE (session_01GKDyuwCSzQqKL7t27ACWJB): 12/14 LATEST (BUILD 12/14i, the drone reel, after 12/14f) -- ask row 1173 (Paolo 12/14, his zoom on the burned car beside a camp's
 dumpster: 'this car doesnt fit the worlds aesthetic old ass 2d asset ... make a 3d model of it like you have everything else man').
 BUILD 12/14f - THE REAL CAR, ON MAIN, SEEN IN THE GAME AT THE THREE SIZES (his late save: a camp's lot, a road
 fight), NOT YET IN HIS HANDS. VOTE card: cars-one-the-real-car-12-14 (his look).
@@ -17,13 +17,14 @@ DONE:
   and the map's wreck read cover_car_burned), fight_ground/cover_car_{lane,kerb,drive}, street_board/kit/sb_{wreck,patrol}_{S,E}.
 - tools/bohemia_combat_three_the_parking_garage_11_11_26.py re-run on the real wreck (its open boot is the car's own lid now; the car on
   blocks lifted to sit on them; the tarp raised over a real roof): garage_cars_{a,b,c}.webp and garage.json sizes.
-- tools/bohemia_coordinator_the_last_police_drone.py: its wrecks stand on their wheels (z 0, the box car sat 0.17 m up).
+- BUILD 12/14i - THE DRONE SEES THE REAL CAR: THE LAST POLICE DRONE re-rendered whole with the real car (its wrecks stand on their wheels;
+  the box car sat 0.17 m up). The posed people rebuilt first: tools/bohemia_portrait_the_head_from_the_model.py --crew-body YOU <dir> and
+  --faction-body <gang> <dir> for volunteers remnants trades homeless mob cartel reds network blues, then tools/bohemia_combat_the_fight_poses.py
+  <dir>/<m>.glb <out>/posed/<m>.glb; then FD_THREADS=2 `render wide|tall <out> --samples 16` (13 min to build, 30 s a key) and
+  `post wide|tall <out> slices/fightload/drone_<view>.webp`. Gate THE FIGHT HAS ITS OWN LOADING SCREEN 40/0.
 NEXT:
-1. THE DRONE REEL'S WRECKS: re-render slices/fightload/drone_{wide,tall}_NN.webp. Its posed people were never kept: build them first
-   (tools/bohemia_portrait_the_head_from_the_model.py --crew-body YOU / --faction-body <gang>, then tools/bohemia_combat_the_fight_poses.py
-   <in> <out>/posed/<model>.glb for crew_you volunteers remnants trades homeless mob cartel reds network blues), then
-   `render wide|tall <out> --samples 16` and `post wide|tall <out> slices/fightload/drone_<view>.webp` (FD_THREADS=2, two views at once).
-2. The towns' baked pictures made with the box wreck before 12/14 (e.g. the church town's car at the bottom left) keep it until their
-   lanes re-render; the source is fixed.
+1. (none of this lane's left from ask row 1173)
+2. The towns' baked pictures and the loading screens' camera feeds made with the box wreck before 12/14 (e.g. the church town's car at
+   the bottom left) keep it until their lanes re-render; the source is fixed.
 3. Rule 580: his VOTE on the card decides the paint and the damage mix; the model and the cut stay.
 TAB: RUN (a camp's lot, his home, a raided town; any street or freeway fight; the parking garage; the map's roadside wrecks).
