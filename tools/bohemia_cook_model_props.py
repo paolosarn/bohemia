@@ -1567,6 +1567,7 @@ BUILDERS = {'lamp': lamp, 'gun': gun, 'wreck': wreck, 'barrier': barrier, 'dumps
 
 
 def build(name, out):
+    if name in ('wreck',): raise SystemExit('wreck: the box car is graveyarded (CARS ONE 12/14, graveyard/the_box_car_12_14_26/POSTMORTEM.txt); reference/models/bohemia/wreck.glb is made by tools/bohemia_cars_one_the_real_car_12_14_26.py model lane')
     import bpy, mathutils
     bpy.ops.wm.read_factory_settings(use_empty=True)
     BUILDERS[name](bpy, mathutils)

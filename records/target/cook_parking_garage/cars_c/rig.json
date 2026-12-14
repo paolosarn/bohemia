@@ -1,45 +1,65 @@
 {
  "engine": "CYCLES",
- "res": 512,
- "ortho_scale": 11.930097087378641,
+ "res": 522,
+ "ortho_scale": 12.163106796116505,
  "real_dims_m": [
   6.4,
-  5.875,
-  1.865
+  6.073,
+  1.916
  ],
- "scale_from_model": 1.2134,
+ "scale_from_model": 1.199,
  "still_frame": 0.0,
  "still": "frame 0",
  "ground_screen": [
-  256.0,
-  296.018916376481
+  261.0,
+  302.1234687354386
  ],
  "z_stretch": 1.4142,
  "base_turn_deg": 180,
  "source_pass": {
   "wear": 0.6,
   "materials": [
+   "arch_liner",
+   "battery",
    "broom",
    "candle",
    "cardboard",
+   "carpet",
    "chair",
    "cord_0",
    "cord_1",
    "cord_2",
    "crate",
-   "glass_gone",
+   "dash",
+   "engine_dark",
+   "engine_metal",
+   "glass",
+   "glass_crazed",
+   "glass_sky",
+   "hub_cap",
+   "inner_metal",
    "jug_0",
    "jug_1",
    "jug_2",
    "jug_3",
+   "lamp_amber",
+   "lamp_lens",
+   "lamp_red",
    "paint_car_a",
    "paint_car_low_a",
+   "plate_blank",
+   "rim_steel",
    "rust",
    "rust_dark",
+   "seam_gap",
+   "seat_cloth",
    "steel",
    "tarp",
-   "trim",
-   "tyre"
+   "trim_black",
+   "trim_chrome",
+   "tyre_rubber",
+   "underbody",
+   "wheel_dark"
   ],
   "wear_by_material": {
    "chair": 0.15
@@ -54,9 +74,9 @@
    "value grain at 28 a metre, about two pixels at 57 ppm, its middle band stretched to the full step, its strength driven by the wear masks (0.60 in a patch, 0.24 on clean panel); even grain is a leopard print, measured cycle 4"
   ],
   "seed": 303,
-  "masks_in": "metres, stuck to the surface (each mesh's own coordinates x its object scale x 1.2134)",
+  "masks_in": "metres, stuck to the surface (each mesh's own coordinates x its object scale x 1.1990)",
   "dents": {
-   "meshes": 57,
+   "meshes": 119,
    "dent_m": 0.025,
    "dent_per_m": 2.0,
    "subdiv": 2,
@@ -83,12 +103,12 @@
  ],
  "crop_box_px": [
   74,
-  90,
-  438,
-  433
+  95,
+  448,
+  434
  ],
  "grime": {
-  "materials": 21,
+  "materials": 41,
   "occlusion_m": 1.6,
   "tint": [
    0.3,

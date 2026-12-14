@@ -7,78 +7,93 @@
  "pieces": {
   "cover_car_lane": {
    "src": "cover_car_lane.webp",
-   "keys": [
-    {
-     "pack": "9. Abandoned cards",
-     "idx": 0
-    }
-   ],
+   "keys": [],
    "width_m": 4.6,
    "name": "DEAD CAR, IN THE LANE",
    "size_px": [
     213,
     131
-   ]
+   ],
+   "made": {
+    "by": "tools/bohemia_cars_one_the_real_car_12_14_26.py",
+    "model": "reference/models/bohemia/wreck.glb",
+    "facing": "S",
+    "skew_deg": -4.5,
+    "ask_row": 1173,
+    "was": "the 2-D pack sprite (9. Abandoned cards), COOK 2 10/10"
+   }
   },
   "cover_car_kerb": {
    "src": "cover_car_kerb.webp",
-   "keys": [
-    {
-     "pack": "9. Abandoned cards",
-     "idx": 2
-    }
-   ],
+   "keys": [],
    "width_m": 4.6,
    "name": "DEAD CAR, AT THE KERB",
    "size_px": [
     213,
     135
-   ]
+   ],
+   "made": {
+    "by": "tools/bohemia_cars_one_the_real_car_12_14_26.py",
+    "model": "reference/models/bohemia/cars_one_kerb.glb",
+    "facing": "N",
+    "skew_deg": 4.5,
+    "ask_row": 1173,
+    "was": "the 2-D pack sprite (9. Abandoned cards), COOK 2 10/10"
+   }
   },
   "cover_car_drive": {
    "src": "cover_car_drive.webp",
-   "keys": [
-    {
-     "pack": "9. Abandoned cards",
-     "idx": 21
-    }
-   ],
+   "keys": [],
    "width_m": 4.8,
    "name": "DEAD PATROL CAR, ON THE DRIVE",
    "size_px": [
     222,
     136
-   ]
+   ],
+   "made": {
+    "by": "tools/bohemia_cars_one_the_real_car_12_14_26.py",
+    "model": "reference/models/bohemia/patrol.glb",
+    "facing": "N",
+    "skew_deg": 12.0,
+    "ask_row": 1173,
+    "was": "the 2-D pack sprite (9. Abandoned cards), COOK 2 10/10"
+   }
   },
   "cover_car_suv": {
    "src": "cover_car_suv.webp",
-   "keys": [
-    {
-     "pack": "9. Abandoned cards",
-     "idx": 9
-    }
-   ],
+   "keys": [],
    "width_m": 5.0,
    "name": "DEAD SUV",
    "size_px": [
     231,
     166
-   ]
+   ],
+   "made": {
+    "by": "tools/bohemia_cars_one_the_real_car_12_14_26.py",
+    "model": "reference/models/bohemia/cars_one_suv.glb",
+    "facing": "S",
+    "skew_deg": -12.0,
+    "ask_row": 1173,
+    "was": "the 2-D pack sprite (9. Abandoned cards), COOK 2 10/10"
+   }
   },
   "cover_car_burned": {
    "src": "cover_car_burned.webp",
-   "keys": [
-    {
-     "pack": "9. Abandoned cards",
-     "idx": 30
-    }
-   ],
+   "keys": [],
    "width_m": 4.6,
    "name": "BURNED-OUT CAR",
    "size_px": [
     213,
     133
-   ]
+   ],
+   "made": {
+    "by": "tools/bohemia_cars_one_the_real_car_12_14_26.py",
+    "model": "reference/models/bohemia/cars_one_burned.glb",
+    "facing": "S",
+    "skew_deg": -5.0,
+    "ask_row": 1173,
+    "was": "the 2-D pack sprite (9. Abandoned cards), COOK 2 10/10"
+   }
   },
   "cover_jersey": {
    "src": "cover_jersey.webp",

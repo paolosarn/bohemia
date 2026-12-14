@@ -1,38 +1,59 @@
 {
  "engine": "CYCLES",
- "res": 402,
- "ortho_scale": 9.366990291262136,
+ "res": 410,
+ "ortho_scale": 9.553398058252428,
  "real_dims_m": [
   5.3,
-  4.254,
-  1.367
+  4.261,
+  1.507
  ],
- "scale_from_model": 0.8609,
+ "scale_from_model": 0.8464,
  "still_frame": 0.0,
  "still": "frame 0",
  "ground_screen": [
-  201.0,
-  230.3265508462382
+  205.0,
+  237.33471272497812
  ],
  "z_stretch": 1.4142,
  "base_turn_deg": 180,
  "source_pass": {
   "wear": 0.6,
   "materials": [
+   "arch_liner",
+   "battery",
+   "carpet",
    "concrete",
    "concrete_dark",
-   "glass_gone",
+   "dash",
+   "engine_dark",
+   "engine_metal",
+   "glass",
+   "glass_crazed",
+   "glass_sky",
+   "hub_cap",
+   "inner_metal",
+   "lamp_amber",
+   "lamp_lens",
+   "lamp_red",
    "paint_car_a",
    "paint_car_b",
    "paint_car_low_a",
+   "paint_car_low_b",
+   "plate_blank",
    "rim",
+   "rim_steel",
    "rubber",
    "rust",
    "rust_dark",
+   "seam_gap",
+   "seat_cloth",
    "tread",
-   "trim",
-   "tyre",
-   "water"
+   "trim_black",
+   "trim_chrome",
+   "tyre_rubber",
+   "underbody",
+   "water",
+   "wheel_dark"
   ],
   "wear_by_material": {},
   "what": [
@@ -45,9 +66,9 @@
    "value grain at 28 a metre, about two pixels at 57 ppm, its middle band stretched to the full step, its strength driven by the wear masks (0.60 in a patch, 0.24 on clean panel); even grain is a leopard print, measured cycle 4"
   ],
   "seed": 302,
-  "masks_in": "metres, stuck to the surface (each mesh's own coordinates x its object scale x 0.8609)",
+  "masks_in": "metres, stuck to the surface (each mesh's own coordinates x its object scale x 0.8464)",
   "dents": {
-   "meshes": 74,
+   "meshes": 167,
    "dent_m": 0.025,
    "dent_per_m": 2.0,
    "subdiv": 2,
@@ -73,13 +94,13 @@
   "records/target/cook_parking_garage/cars_b/rig_NW.png"
  ],
  "crop_box_px": [
-  58,
-  96,
-  351,
-  333
+  62,
+  100,
+  348,
+  339
  ],
  "grime": {
-  "materials": 14,
+  "materials": 35,
   "occlusion_m": 1.6,
   "tint": [
    0.3,

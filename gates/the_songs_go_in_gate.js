@@ -57,7 +57,10 @@ const med = a => { const s = a.slice().sort((x, y) => x - y); return s.length ? 
    slices/vote/songs/more_songs/ (the same three levels, the same hit, the same checks below) */
 const IDXS = ['three_levels', 'new_four'].concat(fs.existsSync(path.join(SL, 'vote', 'songs', 'more_songs', 'index.json')) ? ['more_songs'] : []);
 const MORE = IDXS.includes('more_songs') ? JSON.parse(fs.readFileSync(path.join(SL, 'vote', 'songs', 'more_songs', 'index.json'), 'utf8')).songs.length : 0;
-const WANT = 13 + MORE;
+/* a song he threw out (an 'out' list in its index, rule 570's way) leaves the thirteen (ask row 1177, Paolo 12/14: 'clock strikes 12 is a
+   terrible song i hate it'): the book holds what is in, never what he threw out */
+const OUTS = ['three_levels', 'new_four'].reduce((n, idx) => { try { return n + (JSON.parse(fs.readFileSync(path.join(SL, 'vote', 'songs', idx, 'index.json'), 'utf8')).out || []).length; } catch (e) { return n; } }, 0);
+const WANT = 13 - OUTS + MORE;
 function songList() {
   const out = [];
   for (const idx of IDXS) for (const S of JSON.parse(fs.readFileSync(path.join(SL, 'vote', 'songs', idx, 'index.json'), 'utf8')).songs) {

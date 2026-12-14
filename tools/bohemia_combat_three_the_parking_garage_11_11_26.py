@@ -3,7 +3,7 @@
 raised bay, ramps, rails, outer wall, columns, core and pay booths are COOK FIVE's finished kit (slices/fight_ground/garage/
 garage_art.json, tools/bohemia_cook5_*). COOK FIVE's note for the board: 'Dead cars: your own cover cars, five to a row, 2.4 m apart.'
 This tool makes them, the casino floor's recipe: models in real metres through the master rig with the 10/20 grime pass at the fight's
-42.9 px a metre, his palette roles only; every car is the 10/20 rig's own dead sedan (reference/models/bohemia/wreck.glb), reused,
+42.9 px a metre, his palette roles only; every car is the game's own dead sedan (reference/models/bohemia/wreck.glb: CARS ONE's real car from 12/14, the 10/20 box car before it), reused,
 parked nose in, 2.7 m apart.
   cars_a    TWO DEAD CARS IN THEIR STALLS: one down on a bare rim, one with its boot open and what was in it on the floor.
   cars_b    A CAR ON BLOCKS, its wheels gone, and the next one stripped to the shell beside it; a stack of tyres.
@@ -35,9 +35,18 @@ FLAT = set()
 def glb_of(piece): return os.path.join(MODELS, 'garage_%s.glb' % piece)
 
 
-def car(bpy, P, tag, x, y, nose_north, role, step, drop=(), lift=0.0, tilt=(0, 0)):
-    """the wreck's own model (the 10/20 rig's dead sedan), parked nose in, its paint this car's own"""
+def car(bpy, P, tag, x, y, nose_north, role, step, drop=(), lift=0.0, tilt=(0, 0), boot=0.0):
+    """the wreck's own model (CARS ONE 12/14: the real dead sedan, reference/models/bohemia/wreck.glb), parked nose in, its paint
+    this car's own; boot > 0 stands its own boot lid open that many degrees on its hinge under the back glass"""
+    before = set(bpy.data.objects)
     h = P.import_model(bpy, os.path.join(MODELS, 'wreck.glb'), (x, y, lift), (tilt[0], tilt[1], math.pi / 2 if nose_north else -math.pi / 2), drop=drop)
+    if boot:
+        import mathutils
+        for o in [o for o in bpy.data.objects if o not in before and o.name.startswith('boot_lid')]:
+            lo = min(v.co.x for v in o.data.vertices); hi = max(v.co.x for v in o.data.vertices)
+            zt = max(v.co.z for v in o.data.vertices if v.co.x > hi - 0.03)
+            piv = mathutils.Vector((hi, 0, zt))   # the hinge: the lid's front edge, under the back glass
+            o.data.transform(mathutils.Matrix.Translation(piv) @ mathutils.Matrix.Rotation(math.radians(boot), 4, 'Y') @ mathutils.Matrix.Translation(-piv))
     for m in list(bpy.data.materials):
         base = m.name.split('.')[0]
         if base in ('paint_teal', 'paint_teal_low'):
@@ -58,12 +67,11 @@ def build(piece, bpy, P):
     for m_ in (conc, conc_d, steel, rust, stain, dark, paint_y, paint_w): m_.use_fake_user = True   # an imported model's clean-up drops materials nobody wears yet
     if piece == 'cars_a':
         car(bpy, P, 'a', -1.35, 0.0, True, 'clay_teal', 2)
-        car(bpy, P, 'b', 1.35, 0.15, False, 'clay_bone', 3)
-        P.box(bpy, 'boot_lid', P.mat(bpy, 'boot_lid', 'clay_bone', 2), (W_CAR * 0.84, 1.0, 0.03), (1.35, 2.25, 1.25), (math.radians(-55), 0, 0))   # the boot stands open: somebody went through it
+        car(bpy, P, 'b', 1.35, 0.15, False, 'clay_bone', 3, boot=62)   # the boot stands open: somebody went through it
         for k in range(4): P.chunk(bpy, 'spill_%d' % k, P.mat(bpy, 'spill_%d' % k, ('clay_mustard', 'cloth_black', 'tape_masking')[k % 3], 1), (rnd.uniform(0.25, 0.5), rnd.uniform(0.2, 0.35), rnd.uniform(0.08, 0.2)), (1.35 + rnd.uniform(-0.6, 0.6), 2.9 + rnd.uniform(0, 0.5), 0.08), (0, 0, rnd.uniform(0, 6)), rnd)
         return
     if piece == 'cars_b':
-        car(bpy, P, 'a', -1.35, 0.0, True, 'clay_rust', 2, drop=('tyre', 'hub', 'rim'), lift=0.12)     # on blocks, every wheel gone
+        car(bpy, P, 'a', -1.35, 0.0, True, 'clay_rust', 2, drop=('tyre', 'hub', 'rim'), lift=0.2)     # on blocks, every wheel gone
         for (dx, dy) in ((-0.6, -1.42), (0.6, -1.42), (-0.6, 1.42), (0.6, 1.42)):
             P.box(bpy, 'block_%g_%g' % (dx, dy), conc_d, (0.4, 0.2, 0.2), (-1.35 + dx, dy, 0.1)); P.box(bpy, 'block2_%g_%g' % (dx, dy), conc, (0.2, 0.4, 0.2), (-1.35 + dx, dy, 0.3))
         car(bpy, P, 'b', 1.35, -0.1, True, 'tape_grey', 1, drop=('window', 'screen', 'bonnet', 'lamp'))   # stripped: no glass, no bonnet, no lamps
@@ -72,10 +80,10 @@ def build(piece, bpy, P):
     if piece == 'cars_c':
         car(bpy, P, 'a', -1.6, 0.0, True, 'metal_painted', 2)
         tarp = P.mat(bpy, 'tarp', 'clay_teal', 1)
-        P.box(bpy, 'tarp_top', tarp, (1.95, 4.2, 0.04), (-1.6, -0.1, 1.33), (0, math.radians(2), 0), bevel=0.015)
-        P.box(bpy, 'tarp_side', tarp, (0.04, 4.0, 0.75), (-0.6, -0.1, 0.95), (0, math.radians(-9), 0))
-        P.box(bpy, 'tarp_tail', tarp, (1.9, 0.04, 0.6), (-1.6, -2.2, 1.0), (math.radians(12), 0, 0))
-        for k in range(3): P.rod(bpy, 'cord_%d' % k, P.mat(bpy, 'cord_%d' % k, 'clay_bone', 1), (-0.6, -1.6 + k * 1.5, 0.6), (-0.2, -1.6 + k * 1.5, 0.0), 0.01, 5)
+        P.box(bpy, 'tarp_top', tarp, (2.0, 4.3, 0.04), (-1.6, -0.1, 1.53), (0, math.radians(2), 0), bevel=0.015)
+        P.box(bpy, 'tarp_side', tarp, (0.04, 4.1, 0.9), (-0.6, -0.1, 1.06), (0, math.radians(-9), 0))
+        P.box(bpy, 'tarp_tail', tarp, (1.95, 0.04, 0.7), (-1.6, -2.48, 1.12), (math.radians(12), 0, 0))
+        for k in range(3): P.rod(bpy, 'cord_%d' % k, P.mat(bpy, 'cord_%d' % k, 'clay_bone', 1), (-0.6, -1.6 + k * 1.5, 0.62), (-0.2, -1.6 + k * 1.5, 0.0), 0.01, 5)
         chair = P.mat(bpy, 'chair', 'clay_rust', 2)
         P.box(bpy, 'seat', chair, (0.5, 0.5, 0.05), (0.6, -0.4, 0.42)); P.box(bpy, 'back', chair, (0.05, 0.5, 0.45), (0.86, -0.4, 0.65))
         for (dx, dy) in ((-0.22, -0.22), (0.22, -0.22), (-0.22, 0.22), (0.22, 0.22)): P.rod(bpy, 'leg_%g_%g' % (dx, dy), steel, (0.6 + dx, -0.4 + dy, 0), (0.6 + dx, -0.4 + dy, 0.42), 0.015, 5)

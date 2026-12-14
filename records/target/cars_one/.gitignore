@@ -1,0 +1,4 @@
+# CARS ONE 12/14 [the real car]: the rig's renders and the turned models regenerate from tools/bohemia_cars_one_the_real_car_12_14_26.py
+# (renders <run>); kept: each run's rig.json and prep.json, cut.json, orig/ (the pictures as they were, read by every re-cut), eyes/, the card
+*/*.png
+*/model.glb

@@ -1,0 +1,16 @@
+THE BOX CAR (wreck_10_20.glb, patrol_10_18.glb) -- graveyarded by CARS ONE 12/14/26, ask row 1173
+
+WHAT IT WAS: COOK's 10/20 dead sedan (tools/bohemia_cook_model_props.py wreck) and the 10/18 patrol car: a body of boxes pulled into a
+puppet's shape, a block cabin, slab doors, windows as black stickers, rust as flat red stickers. Every model-made car in the game wore it:
+the fight board's dead cars, the street board's wrecks and patrol cars, the parking garage, the drone reel, the towns' baked pictures.
+
+WHY IT DIED: Paolo 12/14, on the 2-D pack car beside a camp's dumpster: 'this car doesnt fit the worlds aesthetic old ass 2d asset ...
+make a 3d model of it like you have everything else man'. The coordinator rendered the five kit cars from this model the same day and did
+not ship them: the box car read worse than the 2-D sprite it was to replace. A car is read by its arches, its glass and pillars, its
+lamps and its wheels; this one had none of them.
+
+WHAT REPLACED IT: tools/bohemia_cars_one_the_real_car_12_14_26.py, a real lofted sedan (arches in the section, a cut glasshouse with
+its pillars, panels with thickness, lathe-turned tyres, damage in the metal), written over reference/models/bohemia/wreck.glb and
+patrol.glb with the same part and material names, plus cars_one_kerb / suv / burned.glb.
+
+DO NOT BRING BACK: a car built from boxes, rust as stickers, windows as black rectangles (A DEAD SHAPE DOES NOT COME BACK UNDER A NEW NAME).

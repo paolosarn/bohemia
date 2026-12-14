@@ -4,7 +4,7 @@ RUNNING (all opened 12/14 16:00 UTC on Paolo's go; the twenty 12/13 lanes archiv
 MEMORY ONE session_01GKDyuv6Y1b1y4z3E4UDR6k (ask 1170: a full company's fight decodes ~436 MB of people sheets; fit a phone);
 WIDE ONE session_01GKDyutsknTp28iDoS4HBkR (asks 1140, 1172, 1174a: every screen on his laptop, Homeless framed centre, the barber's 4x body);
 CARS ONE session_01GKDyuwCSzQqKL7t27ACWJB (ask 1173: a real wrecked sedan, SUV, patrol car; the five cover cars, lot car, map wreck, garage, drone);
-SCAVENGE TWO session_01GKDyusi6LE1tQSMovPFcbm (ask 1174b: SEARCH THE LOT always gives a turn or a spoken reason);
+SCAVENGE TWO session_01GKDyusi6LE1tQSMovPFcbm (ask 1174b: SEARCH THE LOT always gives a turn or a spoken reason); ALSO ask rows 1178 (the scavenge phone screen: things over LEAVE, rows of bare numbers) and 1179 (the scavenge board: his second man not drawn, the first giant on the rooftops), added after it opened: check its builds cover them, else SCAVENGE THREE;
 AUTO ONE session_01GKDyutcvZX1HbF32TsZ14x (rule 640, asks 1142 to 1144);
 FONT ONE session_01GKDyuwUdpHPiYph5XvouqR (ask 1165, rule 644(f): the fonts' accents);
 SEEN ONE session_01GKDyuvKsSXncbrZaFngUZe (asks 1176, 1170: a man hidden under the board after a saved line, on his laptop);
@@ -22,8 +22,7 @@ tools/bohemia_combat_the_fight_poses.py; never COOK THREE's old men), filmed by 
 (FD_REEL=drone|book, FD_PY=<the venv python>). A third reel goes in REELS in slices/bohemia_fight_drone.js and the gate's reel list.
 
 QUEUED, open in a turn where Paolo is present (create_session needs his approval):
-- VOTES ONE: his 12/13 VOTE export (records/BOHEMIA_PAOLO_VOTES_12_13_26.txt), ask rows 1150 and 1155 to 1159: the church clock song
-  out; the original perk icons back and a real perk tree designed; the fight song harder; the VHS UI as 'copy of the copy' with unimportant
+- VOTES ONE: his 12/13 VOTE export (records/BOHEMIA_PAOLO_VOTES_12_13_26.txt), ask rows 1150 and 1155 to 1159: the original perk icons back and a real perk tree designed; the fight song harder; the VHS UI as 'copy of the copy' with unimportant
   elements lower; the fauxhawk wolf cut wider in the middle; the green pool song out, the families line rewritten. (The settlement half of
   his votes, rule 642 and the yards, went to SAY LESS ONE.) Avoid the fight screen while AUTO ONE runs.
 

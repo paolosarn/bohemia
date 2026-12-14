@@ -1,3 +1,18 @@
+CARS ONE (cars-one): session_01GKDyuwCSzQqKL7t27ACWJB, 12/14 LATEST -- block handoffs/CARS.md. Ask row 1173 (Paolo 12/14, his zoom on the
+burned car in a camp's lot: 'this car doesnt fit the worlds aesthetic old ass 2d asset ... make a 3d model of it like you have everything else
+man'). BUILD 12/14f - THE REAL CAR, SEEN IN THE GAME AT THE THREE SIZES (his late save: a camp's lot, a road fight), NOT YET IN HIS HANDS: a real
+wrecked sedan modelled in Blender (arches, a cut glasshouse with its pillars, panels with thickness, an engine bay, lathe tyres, the damage in
+the metal) and from it the burned car, the kerb car, the patrol car and the SUV; wreck.glb and patrol.glb are the real car (the box car is in
+graveyard/). Every car picture re-rendered into its old file, canvas and foot: the five kit cars (the lot, the map's wrecks), the fight board's
+three, the street board's four, the garage's three. VOTE card cars-one-the-real-car-12-14. NEXT: the drone reel's wrecks (its posed people
+must be rebuilt first). Record records/BOHEMIA_CARS_ONE_THE_REAL_CAR_12_14_26.md. TAB: RUN (a camp's lot, any street or freeway fight).
+
+SEEN ONE (seen-one): 12/14 LATEST -- block handoffs/SEEN.md. Ask rows 1170 and 1176 (Paolo 12/14 on his laptop: 'look at this invisible guy
+after the formation template man cmon!!!'). BUILD 12/14g - EVERY MAN IS SEEN, SEEN IN PICTURES ON THE LAPTOP AND THE PHONE BOTH WAYS, NOT YET IN
+HIS HANDS: with MEMORY ONE's 12/14d asking the sheets, a man's face now waits with his body (it floated alone while the sheet came); every saved
+line on eleven boards measured on the glass, no roof, deck, wall or ceiling hides a man. Gate EVERY MAN IS SEEN 84/0, planted red. Record
+records/BOHEMIA_SEEN_ONE_EVERY_MAN_IS_SEEN_12_14_26.md. TAB: RUN (a fight).
+
 FONT ONE (font-one): session_01GKDyuwUdpHPiYph5XvouqR, 12/14 LATEST -- block handoffs/FONT.md. Ask row 1165, VAMILY rule 644(f) (Paolo 12/13:
 'if you wanted to translate the languages would that be easy to do?'). BUILD 12/14e - THE ACCENTS IN OUR OWN LETTERS, SEEN IN PICTURES AT THE
 THREE SIZES, NOT YET IN HIS HANDS: the three faces 116 -> 289 glyphs each (á é í ó ú ñ ü ¿ ¡ first, all of Latin-1, the Western set, every

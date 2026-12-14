@@ -427,40 +427,51 @@
   "cars_a": {
    "piece": "cars_a",
    "src": "garage_cars/garage_cars_a.webp",
-   "w": 236,
-   "h": 209,
+   "w": 230,
+   "h": 206,
    "facing": "S",
    "foot": [
-    116.0,
-    178
+    113.0,
+    176
    ],
    "model": "reference/models/bohemia/garage_cars_a.glb"
   },
   "cars_b": {
    "piece": "cars_b",
    "src": "garage_cars/garage_cars_b.webp",
-   "w": 249,
-   "h": 172,
+   "w": 244,
+   "h": 176,
    "facing": "S",
    "foot": [
-    135.5,
-    144
+    130.5,
+    148
    ],
    "model": "reference/models/bohemia/garage_cars_b.glb"
   },
   "cars_c": {
    "piece": "cars_c",
    "src": "garage_cars/garage_cars_c.webp",
-   "w": 288,
-   "h": 237,
+   "w": 289,
+   "h": 246,
    "facing": "S",
    "foot": [
-    150.5,
-    216
+    151.5,
+    225
    ],
    "model": "reference/models/bohemia/garage_cars_c.glb"
   }
  },
  "bay_m": 1.42,
-  "ceiling": {"kind": "deck", "alpha": 0.1, "src": "garage/garage_ceiling.webp", "have": true, "tile": [10, 10], "bay": 5, "how": "VAMILY rule 451(a), his vote 11/14: the deck over his head, drawn over the whole board at this alpha (10%, never past the fight's own most). 'src' is the picture COOK FIVE makes (one bay of the ceiling seen from below at the fight's camera, repeating edge to edge, 'tile' fight tiles wide and tall); set 'have' true the day it is in the folder. Until then the fight draws 'kind' itself, a stand-in."}
+ "ceiling": {
+  "kind": "deck",
+  "alpha": 0.1,
+  "src": "garage/garage_ceiling.webp",
+  "have": true,
+  "tile": [
+   10,
+   10
+  ],
+  "bay": 5,
+  "how": "VAMILY rule 451(a), his vote 11/14: the deck over his head, drawn over the whole board at this alpha (10%, never past the fight's own most). 'src' is the picture COOK FIVE makes (one bay of the ceiling seen from below at the fight's camera, repeating edge to edge, 'tile' fight tiles wide and tall); set 'have' true the day it is in the folder. Until then the fight draws 'kind' itself, a stand-in."
+ }
 }
