@@ -16,6 +16,11 @@ tools/bohemia_combat_the_fight_poses.py; never COOK THREE's old men), filmed by 
 (FD_REEL=drone|book, FD_PY=<the venv python>). A third reel goes in REELS in slices/bohemia_fight_drone.js and the gate's reel list.
 
 QUEUED, open in a turn where Paolo is present (create_session needs his approval):
+- MEMORY ONE: ask row 1170 (Paolo 12/14: 'when i use the formation that people like showed up invisible'). Not reproduced off his
+  iPhone; measured: a twelve-man road fight loads 28 people sheets (slices/fight_rig/person_*.webp, you.webp, about 3600 x 1288 each),
+  about 436 MB decoded, over the map's own ~450 MB; an iPhone short of memory drops pictures and the man draws as nothing (the class of
+  ask row 1168). Make every people sheet the size the fight draws it, only the moves a man uses, and gate the decoded MB of a full
+  company's fight on a phone. Open after FIGHT SCREEN SEVENTEEN and COMBAT FIFTEEN are archived (no two lanes in the fight).
 - FONT ONE: ask row 1165, rule 644 (f): the three game fonts (slices/fonts/BohemiaROM, BohemiaCasing, BohemiaBody: 116 letters, English
   only) get the Latin accents the Spanglish already uses (á é í ó ú ñ ü ¿ ¡, then the rest of Latin-1), drawn in each font's own pixel
   style; find where the fonts are made (tools/) and extend that, never a fallback font.
