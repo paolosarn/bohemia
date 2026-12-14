@@ -191,6 +191,296 @@ G = {
 '\u201d': [" # # "," # # ","    #","     ","     ","     ","     ","     "],   # right double
 }
 
+# ============================================================================
+# THE LETTERS THE PEOPLE ALREADY SPEAK (FONT ONE, 12/14/26) -- ask row 1165, VAMILY rule 644(f).
+#
+# Paolo 12/13: 'if you wanted to translate the languages would that be easy to do?' Measured the same turn:
+# these three faces carried 116 glyphs each and every one of them was English. The people in this game
+# speak Spanglish ('Inspeccion' with its accent, 'senor' with its tilde, 'Andale', 'guey', 'Orale') and
+# every one of those accents fell through to whatever face the browser had: a second typeface sitting in
+# the middle of one word, at eight pixels, where nobody would ever see why the line looked wrong.
+#
+# WHAT THIS ADDS, IN HIS ORDER: a e i o u with the acute, n with the tilde, u with the dots, the
+# upside-down ? and ! first; then ALL of Latin-1 (every accented letter of Spanish, Portuguese, French,
+# Italian, German, the Nordic languages, and the marks and money signs that come with them); then the
+# rest of the Western set a translator reaches for (the euro, OE, S and Z with the hook, the low
+# quotes); then EVERY SYMBOL the game's own words already put on screen that these faces did not have
+# (measured by tools/bohemia_every_letter_the_game_says.js over 764 files, not remembered).
+#
+# *** WHERE AN ACCENT GOES ON A 5x8 CELL, AND WHY THE CAPITAL GETS SHORTER. ***
+# A capital here fills rows 0 to 6 and the face's ascent ends at the top of row 0. There is no row above
+# a capital. Three ways out, and two of them break somebody else's screen:
+#   1. hang the accent ABOVE the cell: it pokes out of the line box, a chip with a fixed height and
+#      overflow hidden cuts it off, and the line above it gets touched. Every screen would need checking
+#      and none of them are this lane's.
+#   2. grow the ascent so the accent fits: every line of text in the game gets taller by two rows. Same
+#      problem, everywhere at once.
+#   3. DO WHAT THE HARDWARE DID. A character-cell display has exactly this geometry and exactly this
+#      problem, and its answer was to draw the accented capital FIVE rows tall with the accent in the two
+#      rows above it, inside the cell. Nothing changes height, nothing pokes out, nothing on any screen
+#      moves. This face is drawn on that cell (see the top of this file), so this is the honest answer
+#      and it is the one taken: an accented capital is a short capital wearing its accent.
+# A lowercase letter already has the two rows above its x-height free (that is where the i's dot lives),
+# so it keeps its full size and the accent sits in rows 0 and 1, exactly like the dot.
+#
+# *** THE ACCENTS ARE DRAWN ONCE AND PLACED, NOT DRAWN SIXTY TIMES. *** REUSE-FIRST, the same argument
+# as the body face: an acute is the same two dots on every vowel, so it is one drawing placed over each
+# letter's own body. That is also what makes the three faces agree: the body face places the same acute
+# over ITS OWN narrower a, so a proportional a gets an accent centred on a proportional a.
+# ==========================================================================
+
+# Every hand-drawn letter and mark that is not a base letter plus an accent. 5 wide, 8 tall, rows 0-6
+# above the baseline and row 7 below it, exactly the table above.
+LATIN = {
+'\u00a0': ["     ","     ","     ","     ","     ","     ","     ","     "],   # no-break space
+'\u00a1': ["     ","  #  ","     ","  #  ","  #  ","  #  ","  #  ","  #  "],   # inverted ! (the ! turned over)
+'\u00bf': ["     ","  #  ","     ","  #  "," #   ","#    ","#   #"," ### "],   # inverted ? (the ? turned over)
+'\u00a2': ["     ","  #  "," ####","# #  ","# #  "," ####","  #  ","     "],   # cent
+'\u00a3': ["  ## "," #  #"," #   ","#### "," #   "," #   ","#####","     "],   # pound
+'\u00a4': ["     ","#   #"," ### "," # # "," ### ","#   #","     ","     "],   # currency
+'\u00a5': ["#   #"," # # ","#####","  #  ","#####","  #  ","  #  ","     "],   # yen
+'\u00a6': ["  #  ","  #  ","  #  ","     ","  #  ","  #  ","  #  ","     "],   # broken bar
+'\u00a7': [" ### ","#    "," ### ","#   #"," ### ","    #"," ### ","     "],   # section
+'\u00a8': [" # # ","     ","     ","     ","     ","     ","     ","     "],   # diaeresis
+'\u00a9': [" ### ","# ###","##  #","##  #","##  #","# ###"," ### ","     "],   # copyright: a C in a ring
+'\u00aa': ["  ## "," # # ","  ## ","     "," ### ","     ","     ","     "],   # feminine ordinal (1a)
+'\u00ab': ["     ","     ","  # #"," # # ","# #  "," # # ","  # #","     "],   # left guillemet
+'\u00ac': ["     ","     ","     ","#####","    #","    #","     ","     "],   # not
+'\u00ad': ["     ","     ","     ","#####","     ","     ","     ","     "],   # soft hyphen = the hyphen
+'\u00ae': [" ### ","### #","## ##","### #","## ##","## ##"," ### ","     "],   # registered: an R in a ring
+'\u00af': ["#####","     ","     ","     ","     ","     ","     ","     "],   # macron
+'\u00b1': ["  #  ","  #  ","#####","  #  ","  #  ","     ","#####","     "],   # plus-minus
+'\u00b2': [" ##  ","   # ","  #  "," ### ","     ","     ","     ","     "],   # superscript 2
+'\u00b3': [" ### ","  ## ","   # "," ### ","     ","     ","     ","     "],   # superscript 3
+'\u00b4': ["   # ","  #  ","     ","     ","     ","     ","     ","     "],   # acute
+'\u00b5': ["     ","     ","#   #","#   #","#   #","##  #","# ## ","#    "],   # micro
+'\u00b6': [" ####","### #","### #"," ## #","  # #","  # #","  # #","     "],   # pilcrow
+'\u00b8': ["     ","     ","     ","     ","     ","     ","  #  "," ##  "],   # cedilla
+'\u00b9': ["  #  "," ##  ","  #  "," ### ","     ","     ","     ","     "],   # superscript 1
+'\u00ba': ["  #  "," # # ","  #  ","     "," ### ","     ","     ","     "],   # masculine ordinal (1o)
+'\u00bb': ["     ","     ","# #  "," # # ","  # #"," # # ","# #  ","     "],   # right guillemet
+'\u00bc': ["#    ","#   #","#  # ","  #  "," #   ","# # #","  ###","    #"],   # 1/4
+'\u00bd': ["#    ","#   #","#  # ","  #  "," #   ","# ## ","   # ","  ###"],   # 1/2
+'\u00be': ["##   "," #  #","## # ","  #  "," #   ","# # #","  ###","    #"],   # 3/4
+'\u00c6': [" ####","# #  ","# #  ","#####","# #  ","# #  ","# ###","     "],   # AE
+'\u00d0': ["###  ","#  # ","#   #","### #","#   #","#  # ","###  ","     "],   # Eth
+'\u00d7': ["     ","     "," # # ","  #  "," # # ","     ","     ","     "],   # multiply (smaller than the x)
+'\u00d8': [" ### ","#  ##","# # #","# # #","# # #","##  #"," ### ","     "],   # O slash
+'\u00de': ["#    ","#### ","#   #","#   #","#### ","#    ","#    ","     "],   # Thorn
+'\u00df': [" ##  ","#  # ","#  # ","# #  ","#  # ","#  # ","# ## ","#    "],   # sharp s
+'\u00e6': ["     ","     "," # # ","  # #"," ####","# #  "," # ##","     "],   # ae
+'\u00f0': [" # # ","  #  "," # # ","    #"," ####","#   #"," ### ","     "],   # eth
+'\u00f7': ["     ","  #  ","     ","#####","     ","  #  ","     ","     "],   # divide
+'\u00f8': ["     ","     "," ####","#  ##","# # #","##  #","#### ","     "],   # o slash
+'\u00fe': ["#    ","#    ","#### ","#   #","#   #","#### ","#    ","#    "],   # thorn
+'\u0131': ["     ","     "," ##  ","  #  ","  #  ","  #  "," ### ","     "],   # dotless i (the base of i-accents)
+# --- the rest of the Western set a translator reaches for (Windows-1252 beyond Latin-1) ---
+'\u20ac': ["  ###"," #   ","#### "," #   ","#### "," #   ","  ###","     "],   # euro
+'\u0152': [" ####","# #  ","# #  ","# ###","# #  ","# #  "," ####","     "],   # OE
+'\u0153': ["     ","     "," # # ","# # #","# ###","# #  "," # ##","     "],   # oe
+'\u0192': ["   ##","  #  "," ### ","  #  ","  #  ","  #  ","  #  ","##   "],   # florin
+'\u201a': ["     ","     ","     ","     ","     ","  #  ","  #  "," #   "],   # low single quote
+'\u201e': ["     ","     ","     ","     ","     "," # # "," # # ","# #  "],   # low double quote
+'\u2020': ["  #  ","#####","  #  ","  #  ","  #  ","  #  ","     ","     "],   # dagger
+'\u2021': ["  #  ","#####","  #  ","  #  ","#####","  #  ","     ","     "],   # double dagger
+'\u2030': ["##   ","##  #","   # ","  #  "," #   ","# # #","     ","     "],   # per mille
+'\u2039': ["     ","     ","   # ","  #  "," #   ","  #  ","   # ","     "],   # single left guillemet
+'\u203a': ["     ","     "," #   ","  #  ","   # ","  #  "," #   ","     "],   # single right guillemet
+'\u2022': ["     ","     "," ### "," ### "," ### ","     ","     ","     "],   # bullet
+'\u2122': ["### #"," # ##"," # # "," #   ","     ","     ","     ","     "],   # trade mark
+'\u02c6': ["  #  "," # # ","     ","     ","     ","     ","     ","     "],   # modifier circumflex
+'\u02dc': [" ## #","#  # ","     ","     ","     ","     ","     ","     "],   # small tilde
+# --- the marks the game's own words already use, measured, that no face had (math and money first) ---
+'\u2212': ["     ","     ","     ","#####","     ","     ","     ","     "],   # minus: the hyphen's bar, so -25% and 25% line up
+'\u2264': ["   # ","  #  "," #   ","  #  ","   # ","     ","#####","     "],   # less or equal
+'\u2265': [" #   ","  #  ","   # ","  #  "," #   ","     ","#####","     "],   # greater or equal
+'\u2229': ["     "," ### ","#   #","#   #","#   #","#   #","     ","     "],   # intersection
+'\u22ef': ["     ","     ","     ","# # #","     ","     ","     ","     "],   # midline ellipsis
+'\u2302': ["  #  "," # # ","#   #","#   #","#   #","#####","     ","     "],   # house
+# arrows: the four straight ones are in the table above; these finish the compass
+'\u2194': ["     ","     "," # # ","#####"," # # ","     ","     ","     "],   # left right
+'\u2196': ["     ","###  ","##   ","# #  ","   # ","    #","     ","     "],   # up left
+'\u2197': ["     ","  ###","   ##","  # #"," #   ","#    ","     ","     "],   # up right
+'\u2198': ["     ","#    "," #   ","  # #","   ##","  ###","     ","     "],   # down right
+'\u2199': ["     ","    #","   # ","# #  ","##   ","###  ","     ","     "],   # down left
+'\u21bb': ["  #  "," ####","#  # ","#    ","#   #"," ### ","     ","     "],   # clockwise
+'\u21ba': ["  #  ","#### "," #  #","    #","#   #"," ### ","     ","     "],   # anticlockwise
+'\u27f3': ["  #  "," ####","#  # ","#    ","#   #"," ### ","     ","     "],   # clockwise (the long form)
+'\u21d0': ["     ","  #  "," ####","#    "," ####","  #  ","     ","     "],   # double left
+'\u21d2': ["     ","  #  ","#### ","    #","#### ","  #  ","     ","     "],   # double right
+'\u21d1': ["  #  "," # # ","## ##"," # # "," # # "," # # ","     ","     "],   # double up
+'\u21d3': ["     "," # # "," # # "," # # ","## ##"," # # ","  #  ","     "],   # double down
+'\u2912': ["#####","  #  "," ### ","# # #","  #  ","  #  ","  #  ","     "],   # up to bar
+'\u2913': ["  #  ","  #  ","  #  ","# # #"," ### ","  #  ","#####","     "],   # down to bar
+'\u2b07': [" ### "," ### "," ### ","#####"," ### ","  #  ","     ","     "],   # heavy down
+# blocks and shapes: a cell display carries these because they are what a cell can draw
+'\u2581': ["     ","     ","     ","     ","     ","     ","     ","#####"],   # lower eighth
+'\u2583': ["     ","     ","     ","     ","     ","#####","#####","#####"],   # lower three eighths
+'\u2585': ["     ","     ","     ","#####","#####","#####","#####","#####"],   # lower five eighths
+'\u2587': ["     ","#####","#####","#####","#####","#####","#####","#####"],   # lower seven eighths
+'\u258c': ["###  ","###  ","###  ","###  ","###  ","###  ","###  ","###  "],   # left half
+'\u25a3': ["     ","#####","#   #","# # #","#   #","#####","     ","     "],   # square in square
+'\u25a4': ["     ","#####","#   #","#####","#   #","#####","     ","     "],   # lined square
+'\u25b2': ["     ","  #  ","  #  "," ### "," ### ","#####","     ","     "],   # up triangle
+'\u25b4': ["     ","     ","     ","  #  "," ### ","     ","     ","     "],   # small up triangle
+'\u25b6': ["#    ","##   ","###  ","#### ","###  ","##   ","#    ","     "],   # right triangle
+'\u25b8': ["     ","     ","#    ","##   ","###  ","##   ","#    ","     "],   # small right triangle
+'\u25bc': ["     ","#####"," ### "," ### ","  #  ","  #  ","     ","     "],   # down triangle
+'\u25be': ["     ","     ","#####"," ### ","  #  ","     ","     ","     "],   # small down triangle
+'\u25c0': ["    #","   ##","  ###"," ####","  ###","   ##","    #","     "],   # left triangle
+'\u25cb': ["     "," ### ","#   #","#   #","#   #"," ### ","     ","     "],   # circle
+'\u25cf': ["     "," ### ","#####","#####","#####"," ### ","     ","     "],   # black circle
+'\u25c9': ["     "," ### ","#   #","# # #","#   #"," ### ","     ","     "],   # fisheye
+'\u25ce': ["     ","#####","#   #","# # #","#   #","#####","     ","     "],   # bullseye
+'\u25d0': ["     "," ### ","### #","### #","### #"," ### ","     ","     "],   # left half black
+'\u25d1': ["     "," ### ","# ###","# ###","# ###"," ### ","     ","     "],   # right half black
+# the small pictures the game's buttons and titles already use
+'\u2600': ["  #  ","#   #"," ### ","#####"," ### ","#   #","  #  ","     "],   # sun
+'\u2605': ["  #  ","  #  ","#####"," ### "," # # ","#   #","     ","     "],   # star
+'\u2620': [" ### ","#####","# # #","#####"," # # ","#   #","  #  ","#   #"],   # skull and bones
+'\u2661': ["     ","## ##","# # #","#   #"," # # ","  #  ","     ","     "],   # heart, empty
+'\u2665': ["     ","## ##","#####","#####"," ### ","  #  ","     ","     "],   # heart
+'\u2694': ["#   #"," # # ","  #  "," # # ","## ##","#   #","     ","     "],   # crossed swords
+'\u2699': ["     "," # # ","#####","## ##","#####"," # # ","     ","     "],   # gear
+'\u26e8': ["#####","# # #","#####","# # #"," # # ","  #  ","     ","     "],   # shield with a cross
+'\u2713': ["     ","    #","    #","#  # "," # # ","  #  ","     ","     "],   # check
+'\u270e': ["    #","   ##","  ## "," ##  ","##   ","#    ","     ","     "],   # pencil
+'\u2716': ["     ","## ##"," ### ","  #  "," ### ","## ##","     ","     "],   # heavy x
+'\u2720': [" ### ","  #  ","# # #","#####","# # #","  #  "," ### ","     "],   # maltese cross
+'\u2726': ["  #  ","  #  "," ### ","#####"," ### ","  #  ","  #  ","     "],   # four-pointed star
+}
+# THE DOUBLE DIAGONALS ARE THE SINGLE ONES, ON PURPOSE. A second shaft does not fit beside the first in five
+# dots, and the file's own rule (the curly quotes above) is that a mark of slightly the wrong shape is
+# strictly better than the same mark in a different typeface. Named so nobody reads it as an oversight.
+for _two, _one in (('\u21d6', '\u2196'), ('\u21d7', '\u2197'), ('\u21d8', '\u2198'), ('\u21d9', '\u2199')):
+    LATIN[_two] = LATIN[_one]
+G.update(LATIN)
+
+# THE SHORT CAPITALS: the capital redrawn five rows tall (rows 2 to 6), so its accent fits in rows 0 and 1
+# inside the cell. Only the letters that wear an accent in Latin-1 and the Western set.
+SHORT_CAP = {
+'A': [" ### ","#   #","#####","#   #","#   #"],
+'C': [" ### ","#   #","#    ","#   #"," ### "],
+'E': ["#####","#    ","#### ","#    ","#####"],
+'I': [" ### ","  #  ","  #  ","  #  "," ### "],
+'N': ["#   #","##  #","# # #","#  ##","#   #"],
+'O': [" ### ","#   #","#   #","#   #"," ### "],
+'U': ["#   #","#   #","#   #","#   #"," ### "],
+'Y': ["#   #"," # # ","  #  ","  #  ","  #  "],
+'S': [" ####","#    "," ### ","    #","#### "],
+'Z': ["#####","   # ","  #  "," #   ","#####"],
+}
+
+# The accents, as dots in rows 0 and 1 over a letter W dots wide, centred on the letter's own body.
+# (the cedilla is the one that hangs below: row 7, under the letter)
+def accent_dots(kind, w):
+    c = (w - 1) // 2                     # the centre column, left of centre on an even width
+    even = (w % 2 == 0)
+    if kind == 'acute':  return [(1, c), (0, c + 1)]
+    if kind == 'grave':  return [(0, c), (1, c + 1)] if even else [(0, c - 1), (1, c)]
+    if kind == 'circ':   return ([(0, c), (0, c + 1), (1, c - 1), (1, c + 2)] if even and w >= 4
+                                 else [(0, c), (1, c - 1), (1, c + 1)])
+    if kind == 'caron':  return ([(1, c), (1, c + 1), (0, c - 1), (0, c + 2)] if even and w >= 4
+                                 else [(1, c), (0, c - 1), (0, c + 1)])
+    if kind == 'diaer':  return [(0, 0), (0, w - 1)] if w in (3, 4) else [(0, c - 1), (0, c + 1)]
+    if kind == 'tilde':  return ([(0, 1), (0, 3), (1, 0), (1, 2)] if w == 4
+                                 else [(0, c - 1), (0, c), (0, c + 2), (1, c - 2), (1, c + 1)])
+    if kind == 'ring':   return ([(0, c), (0, c + 1), (1, c), (1, c + 1)] if even       # a ring two dots tall
+                                 else [(0, c - 1), (0, c), (0, c + 1), (1, c - 1), (1, c + 1)])  # is an arch
+    if kind == 'cedil':  return [(7, c), (7, c + 1)] if even else [(7, c), (7, c - 1)]
+    raise KeyError(kind)
+
+# THE SAME ACCENTS ONE ROW TALL, FOR THE TWO SOLID FACES. In the ROM face every dot is its own lamp with dark
+# around it, so an accent in row 1 sits on a letter's top row and both still read. In the body and casing
+# faces the squares TOUCH (that is what makes them ink and paint instead of lamps), so the same accent in
+# row 1 fuses into the letter: drawn and looked at, 'Tia' with its accent read 'Tla' and 'senor' read
+# 'sefior'. So in a solid face the accent keeps row 1 EMPTY and lives in row 0 alone, which is exactly
+# where this face already puts the dot of its i. Its direction is where it sits, not which way it slants:
+# the acute leans right of the letter's middle, the grave left, the hat and the ring sit in the middle,
+# the tilde spans the letter, the dots sit at its two shoulders.
+def accent_dots_flat(kind, w):
+    if w <= 1:                                           # over a one-dot stem: the i's own dot, stretched
+        return {'acute': [(0, 0), (0, 1)], 'grave': [(0, -1), (0, 0)], 'circ': [(0, -1), (0, 0), (0, 1)],
+                'caron': [(0, -1), (0, 0), (0, 1)], 'diaer': [(0, -1), (0, 1)], 'tilde': [(0, -1), (0, 0), (0, 1)],
+                'ring': [(0, 0)]}[kind]
+    c = (w - 1) // 2
+    even = (w % 2 == 0)
+    if kind == 'acute':  return [(0, c + 1), (0, c + 2)] if even else [(0, c + 1), (0, c + 2)]
+    if kind == 'grave':  return [(0, c - 1), (0, c)] if even else [(0, c - 2), (0, c - 1)]
+    if kind in ('circ', 'caron', 'ring'):
+        return [(0, c), (0, c + 1)] if even else [(0, c - 1), (0, c), (0, c + 1)]
+    if kind == 'diaer':  return [(0, 0), (0, w - 1)] if w in (3, 4) else [(0, c - 1), (0, c + 1)]
+    if kind == 'tilde':  return [(0, i) for i in range(w)]
+    if kind == 'cedil':  return accent_dots(kind, w)
+    raise KeyError(kind)
+
+# letter -> (base, accent). Every accented letter of Latin-1, and the Western set's S, Z and Y.
+COMPOSE = {}
+for _base, _marks in (('A', 'grave acute circ tilde diaer ring'), ('E', 'grave acute circ diaer'),
+                      ('I', 'grave acute circ diaer'), ('O', 'grave acute circ tilde diaer'),
+                      ('U', 'grave acute circ diaer'), ('N', 'tilde'), ('Y', 'acute'), ('C', 'cedil')):
+    for _m in _marks.split():
+        _cp = {('A','grave'):0xC0,('A','acute'):0xC1,('A','circ'):0xC2,('A','tilde'):0xC3,('A','diaer'):0xC4,('A','ring'):0xC5,
+               ('E','grave'):0xC8,('E','acute'):0xC9,('E','circ'):0xCA,('E','diaer'):0xCB,
+               ('I','grave'):0xCC,('I','acute'):0xCD,('I','circ'):0xCE,('I','diaer'):0xCF,
+               ('O','grave'):0xD2,('O','acute'):0xD3,('O','circ'):0xD4,('O','tilde'):0xD5,('O','diaer'):0xD6,
+               ('U','grave'):0xD9,('U','acute'):0xDA,('U','circ'):0xDB,('U','diaer'):0xDC,
+               ('N','tilde'):0xD1,('Y','acute'):0xDD,('C','cedil'):0xC7}[(_base, _m)]
+        COMPOSE[chr(_cp)] = (_base, _m)
+        COMPOSE[chr(_cp + 0x20)] = (_base.lower(), _m)        # the lowercase sits 0x20 above, all through Latin-1
+COMPOSE['\u00ff'] = ('y', 'diaer')                            # y with dots (its capital lives outside Latin-1)
+COMPOSE['\u0178'] = ('Y', 'diaer')
+COMPOSE['\u0160'] = ('S', 'caron'); COMPOSE['\u0161'] = ('s', 'caron')
+COMPOSE['\u017d'] = ('Z', 'caron'); COMPOSE['\u017e'] = ('z', 'caron')
+
+def _blank_top(rows):
+    """a lowercase base with nothing in rows 0 and 1 (the i and j lose their dot: the accent replaces it)"""
+    rows = [r for r in rows]
+    w = max(len(r) for r in rows)
+    rows = [(r + ' ' * w)[:w] for r in (rows + [''] * 8)[:8]]
+    rows[0] = ' ' * w; rows[1] = ' ' * w
+    return rows
+
+def compose(ch, face):
+    """The accented letter for one face: its own base (the ROM cell, or the body face's narrower lowercase,
+    or the short capital) with the accent's dots placed over the base's own width."""
+    base, kind = COMPOSE[ch]
+    if base.isupper() and kind != 'cedil':
+        body = SHORT_CAP[base]
+        if face == 'body' and base == 'I':
+            body = ['#'] * 5                                      # the body face's I is a plain stem
+        w = max(len(r) for r in body)
+        rows = [' ' * w, ' ' * w] + [(r + ' ' * w)[:w] for r in body] + [' ' * w]
+    else:
+        src = 'C' if base == 'C' else base
+        if face == 'body':
+            rows = body_rows(src) if base != 'C' else trim(rows_of('C'))
+        else:
+            rows = rows_of(src)
+        rows = [r for r in (rows + [''] * 8)[:8]]
+        if kind == 'cedil':
+            w = max(len(r) for r in rows)
+            rows = [(r + ' ' * w)[:w] for r in rows]
+        else:
+            rows = _blank_top(rows)
+    w = max(len(r) for r in rows)
+    if face != 'body':
+        w = 5                                                     # the cell is always five dots
+        rows = [(r + '     ')[:5] for r in rows]
+    # an inked width: centre the accent on the letter's ink, not on the empty side of the cell
+    cols = [ci for ci in range(w) if any(r[ci] == '#' for r in rows[2:7])]
+    lo, hi = (cols[0], cols[-1]) if cols else (0, w - 1)
+    place = accent_dots_flat if face in ('body', 'casing') else accent_dots
+    dots = [(rr, cc + lo) for rr, cc in place(kind, hi - lo + 1)]
+    left = -min(0, min(cc for _r, cc in dots))                    # an accent wider than a one-dot stem
+    grid = [[' '] * left + list(r) for r in rows]                 # grows the letter, never the accent's shape
+    for rr, cc in dots:
+        cc += left
+        while cc >= len(grid[0]):
+            for g in grid: g.append(' ')
+        grid[rr][cc] = '#'
+    return [''.join(g) for g in grid]
+
 # THE CELL, IN FONT UNITS. 5 columns of dots plus one column of gutter is the
 # advance, because on a character-cell display the gutter belongs to the cell.
 PITCH = 125          # one dot cell, centre to centre
@@ -212,6 +502,10 @@ def rows_of(ch):
     r = G[ch]
     r = [ (x + '     ')[:5] for x in r ]
     return (r + ['     '] * 8)[:8]
+
+# the accented letters join the one table as soon as there is a table to read their bases from
+for _ch in COMPOSE:
+    G[_ch] = compose(_ch, 'rom')
 
 def build():
     from fontTools.fontBuilder import FontBuilder
@@ -345,6 +639,8 @@ SPACE_COLS = 2          # a word gap, in dot columns, plus the gutter every glyp
 def body_rows(ch):
     if ch in BODY_OVERRIDE:
         return [r for r in BODY_OVERRIDE[ch]]
+    if ch in COMPOSE:                       # FONT ONE: this face's own narrower base, wearing the one accent
+        return trim(compose(ch, 'body'))
     return trim(rows_of(ch))
 
 def build_body():
@@ -497,7 +793,8 @@ def casing_rows(ch, bridges=False):
     src = ch.upper() if ch.isalpha() else ch
     if src not in G:
         src = ch
-    rows = [r for r in rows_of(src)]
+    # FONT ONE: an accented capital is the short capital wearing the one-row accent of a solid face
+    rows = compose(src, 'casing') if src in COMPOSE else [r for r in rows_of(src)]
     if bridges and src in CAS_BRIDGE:
         for r, c in CAS_BRIDGE[src]:
             if r < len(rows) and c < len(rows[r]) and rows[r][c] == '#':

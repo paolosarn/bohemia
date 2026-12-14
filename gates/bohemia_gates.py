@@ -532,6 +532,19 @@ GATES = [
      'eye and to every gate that reads the stylesheet instead of the renderer. Mutation-proved '
      'two ways: collapse the registers to one face (3 red) and delete one glyph (1 red, named).',
      False),
+    # FONT ONE 12/14 (ask row 1165, VAMILY rule 644(f), screen law 18)
+    ('EVERY LETTER HAS OUR FACE', ['node', 'gates/every_letter_has_our_face_gate.js'],
+     'Paolo 12/13: built to be translated. The three faces carried 116 glyphs each, English only, '
+     'while the people speak Spanglish (Inspeccion with its accent, senor with its tilde, the '
+     'upside-down question): every accent fell through to the browser\'s own face in the middle '
+     'of a word. Now 289 each, drawn in each face\'s own dots (tools/bohemia_cut_the_rom_face.py). '
+     'Asks: his letters first, all of Latin-1, every glyph really inked and inside the cell, every '
+     'page carrying THIS cut byte for byte, EVERY character in every string of every file the demo '
+     'can load (tools/bohemia_every_letter_the_game_says.js, 764 files) in all three faces with '
+     'colour emoji named and only shrinking, and the renderer\'s own answer (DevTools '
+     'getPlatformFontsForNode) naming our face and no other. Planted red (--plant, 6 red) and the '
+     'old English-only cut put back (21 red).',
+     False),
     ('THE THUMB',      ['node', 'gates/thumb_gate.js'],
      'THE THUMB (44px, iPhone portrait) has been a standing law with NO GATE, and the day one '
      'was written TWELVE OF THIRTEEN tappable controls on the demo\'s first city screen were '
