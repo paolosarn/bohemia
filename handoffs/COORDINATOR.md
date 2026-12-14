@@ -32,7 +32,7 @@ QUEUED, open in a turn where Paolo is present (create_session needs his approval
   him and auto stops at his turn; (c) auto sends the strongest man forward first, Battle Brothers' way (the main character who can
   take anything leads). Ask rows 1142 to 1144. Open it once COMBAT FIFTEEN (639(a), the same auto brain) and FIGHT SCREEN SEVENTEEN
   (the fight screen) have landed and are archived, so no two lanes edit the fight at once.
-- WIDE ONE: standing screen law 17, his 1920x1080 laptop. records/BOHEMIA_COORDINATOR_EYES_12_13_26.md round three (L1 the phone is
+- WIDE ONE: ask row 1172 too (12/14c made the barber's man big on the laptop, 8 to 1 on 1920 x 1080 and chunky because his body art is 28 x 108: render the barber's body at four times for the mirror, and fill the empty right half of the barber screen on a laptop). Standing screen law 17, his 1920x1080 laptop. records/BOHEMIA_COORDINATOR_EYES_12_13_26.md round three (L1 the phone is
   phone-sized on the laptop, about 6 px words; L2 the shop's black band, re-check after STORE THREE's 12/13o; L3 the narrow shop
   column). Open once UI SEVENTEEN and STORE THREE are archived.
 
