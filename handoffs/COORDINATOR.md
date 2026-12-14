@@ -9,6 +9,7 @@ AUTO ONE session_01GKDyutcvZX1HbF32TsZ14x (rule 640, asks 1142 to 1144);
 FONT ONE session_01GKDyuwUdpHPiYph5XvouqR (ask 1165, rule 644(f): the fonts' accents);
 SEEN ONE session_01GKDyuvKsSXncbrZaFngUZe (asks 1176, 1170: a man hidden under the board after a saved line, on his laptop);
 STREETS ONE session_01GKDyuuskKqK1A4gGf3budN (ask 1175: crosswalks only where streets cross).
+SAVE ONE session_01GKDyuwkDgvP9yn6jZWdSnT (VAMILY rule 646, ask 1180: a fight counts only once he is back on the map; a refresh redoes it).
 HELD: VOTES ONE (his 12/13 votes, ask rows 1150 and 1155 to 1159) until WIDE ONE is done (the VHS UI item overlaps it). SWEEP THREE asked
 whether a dog goes on a man with two taps like every piece: yes, decided (consistency); no lane yet.
 
