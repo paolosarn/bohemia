@@ -4,7 +4,7 @@ RUNNING (all opened 12/14 16:00 UTC on Paolo's go; the twenty 12/13 lanes archiv
 MEMORY ONE session_01GKDyuv6Y1b1y4z3E4UDR6k (ask 1170: a full company's fight decodes ~436 MB of people sheets; fit a phone);
 WIDE ONE session_01GKDyutsknTp28iDoS4HBkR (asks 1140, 1172, 1174a: every screen on his laptop, Homeless framed centre, the barber's 4x body);
 CARS ONE session_01GKDyuwCSzQqKL7t27ACWJB (ask 1173: a real wrecked sedan, SUV, patrol car; the five cover cars, lot car, map wreck, garage, drone);
-SCAVENGE TWO session_01GKDyusi6LE1tQSMovPFcbm (ask 1174b: SEARCH THE LOT always gives a turn or a spoken reason);
+SCAVENGE TWO session_01GKDyusi6LE1tQSMovPFcbm (ask 1174b: SEARCH THE LOT always gives a turn or a spoken reason); ALSO ask rows 1178 (the scavenge phone screen: things over LEAVE, rows of bare numbers) and 1179 (the scavenge board: his second man not drawn, the first giant on the rooftops), added after it opened: check its builds cover them, else SCAVENGE THREE;
 AUTO ONE session_01GKDyutcvZX1HbF32TsZ14x (rule 640, asks 1142 to 1144);
 FONT ONE session_01GKDyuwUdpHPiYph5XvouqR (ask 1165, rule 644(f): the fonts' accents);
 SEEN ONE session_01GKDyuvKsSXncbrZaFngUZe (asks 1176, 1170: a man hidden under the board after a saved line, on his laptop);
