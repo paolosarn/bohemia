@@ -16,6 +16,10 @@ tools/bohemia_combat_the_fight_poses.py; never COOK THREE's old men), filmed by 
 (FD_REEL=drone|book, FD_PY=<the venv python>). A third reel goes in REELS in slices/bohemia_fight_drone.js and the gate's reel list.
 
 QUEUED, open in a turn where Paolo is present (create_session needs his approval):
+- CARS ONE: ask row 1173. A real wrecked sedan model (and SUV, patrol car) to replace the box-built wreck.glb; then the five fight cover
+  cars (kit_cover/cover_car_*.webp, same canvas and bottom-centre foot), the garage's cars, the drone reel's wrecks. Starting flow:
+  tools/bohemia_coordinator_the_cover_cars_3d.py.
+- SCAVENGE TWO: ask row 1174(b). SEARCH THE LOT in Homeless opened and closed the scavenge game with no turn; an empty lot says so.
 - MEMORY ONE: ask row 1170 (Paolo 12/14: 'when i use the formation that people like showed up invisible'). Not reproduced off his
   iPhone; measured: a twelve-man road fight loads 28 people sheets (slices/fight_rig/person_*.webp, you.webp, about 3600 x 1288 each),
   about 436 MB decoded, over the map's own ~450 MB; an iPhone short of memory drops pictures and the man draws as nothing (the class of
