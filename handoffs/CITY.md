@@ -1,5 +1,26 @@
 # CITY (one file per lane, written only by CITY; newest block on top)
 
+STREETS ONE (12/14; ask row 1175; Paolo 12/14, his shot of the map close in beside the freeway: 'bro 6-7 crosswalk streets touching
+eachother like this is ai fucking slop man cmon'). Session session_01GKDyuuskKqK1A4gGf3budN. TAB: MAP (zoom in).
+Record: records/BOHEMIA_STREETS_ONE_THE_CROSSWALKS_ARE_REAL_12_14_26.md. Pictures: records/target/streets1/ (SBS_* before beside after,
+upright, sideways, laptop; his spot SBS_HIS_SPOT_THE_BULB_BY_THE_FREEWAY_UPRIGHT_CROP.jpg).
+- BUILD 12/14k - THE CROSSWALKS ARE REAL, BUILT, SEEN IN PICTURES FROM HIS LATE SAVE, NOT YET IN HIS HANDS:
+  the painter (slices/BOHEMIA_CITY_WORLD.html __THE_CROSSWALKS_ARE_REAL__): vbCrossings (once a valley, inside vbStreetFlags, so VB_STF
+  and every tile carry xw and kb) decides every zebra: only where two real streets cross (a street on both axes, each leg running straight
+  on), never in a bulb or a run of crossing blocks, never beside the freeway (8 neighbours), never on a leg meeting the Strip (its mouth
+  carries it), never two within 6 q across the same way or 3 q between blocks; vbXwCross paints it across the mouth in line with the
+  corners' kerbs and leaves a bulb's inside corners open asphalt; vbXwBar the white bar on the inbound lanes; vbXwFill up to four cars
+  stopped in a crossing and sand at its closed kerbs; a house street's mouth onto an arterial is a kerb ramp, no paint.
+  window.__CROSSWALKS_OLD = the old painting (the gate's plant). Painter speed measured the same as main (s5).
+  Gate THE CROSSWALKS ARE REAL (gates/the_crosswalks_are_real_gate.js, in the suite list) 9/0: 913 zebras, 0 touching, 0 where no
+  street crosses, 177 of 177 four-ways keep four, 906 of 906 bars; the old painting red on X1 and X2.
+- RULE FOR WHOEVER PAINTS THE MAP'S STREETS NEXT: a zebra goes through vbCrossings (xw), never straight onto a block's edge; the gate
+  reads the painter's own stripe texels (xwt), so a zebra painted anywhere else is counted.
+- NOT MINE, NAMED: the generator's 2 x 2 bulbs and their spurs (engine/bohemia_overmap.js capWithBulb) still make fat patches of street
+  beside the grid; the map now paints them as one paved turning place. Turning them into what they were meant to reach (a lot, a drive)
+  is a map-and-fight job together (the board is cut from the same blocks).
+- Two pre-existing reds, the same on main: THE MAP STREETS JOIN J5 and THE STRIP READS AS THE STRIP 'on the glass' (record s6b).
+
 MAP TWO (12/13; the coordinator's routed list: HUNT ONE #13 #16 #17, SWEEP ONE's camp boulder and names through the phone's glass; rules
 608, 238(b), his standing screen laws 2, 3, 4, 8, 13, 15; Paolo 12/12-12/13: 'too much off-screen location text on the map'; 'these
 inconsistencies is really breaking my heart'). Session session_01GKDyuukYUfVq8QeYx46xA1. TAB: MAP (and RUN: back from a fight, a camp).

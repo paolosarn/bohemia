@@ -30086,7 +30086,107 @@ function vbStreetFlags(clsAt, x0, y0, w){
   var jm = new Uint8Array(w * w), xg = new Uint8Array(w * w), rp = new Uint8Array(w * w), pa = function (x, y){ return vbPassAxis(clsAt, x, y); };
   for (var y = 0; y < w; y++) for (var x = 0; x < w; x++) { var gx = x0 + x, gy = y0 + y, k = y * w + x;
     jm[k] = vbJoinMask(clsAt, pa, gx, gy); xg[k] = pa(gx, gy); rp[k] = vbRampOf(clsAt, pa, gx, gy); }
-  return { jm: jm, xg: xg, rp: rp };
+  var X = vbCrossings(clsAt, jm, x0, y0, w);   /* __THE_CROSSWALKS_ARE_REAL__ */
+  return { jm: jm, xg: xg, rp: rp, xw: X.xw, kb: X.kb };
+}
+/* ==== __THE_CROSSWALKS_ARE_REAL__ (STREETS ONE 12/14/26, ask row 1175; Paolo 12/14, a shot of the map close in, in the rain, his
+   company on the elevated freeway: 'bro 6-7 crosswalk streets touching eachother like this is ai fucking slop man cmon').
+   MEASURED BEFORE (the demo's valley, main 8177fbb04): every street block the join mask reads as a crossing or a T was painted with a
+   zebra on every side a street goes on, set just inside the crossing, so the four met at its corners as a closed square frame; 501 of
+   the valley's 2,570 street blocks read so and 290 pairs of them touch, because the generator's 2 x 2 turning bulbs and their spurs
+   (engine/bohemia_overmap.js capWithBulb) lie against the grid's own streets, and a bulb painted as four crossings is eight zebras
+   touching with a kerbed island in the middle of the asphalt; and every house street's mouth onto an arterial carried one more, a
+   zebra a block down every arterial.
+   NOW, THE REAL VALLEY'S RULE (Clark County paints a crosswalk where a signal stands, where a mile arterial or a half-mile collector
+   crosses another; a subdivision's street meeting an arterial is a kerb ramp with no paint; MUTCD 3B.18): one reading, worked out once
+   a valley here and read by the painter and its gate (gates/the_crosswalks_are_real_gate.js):
+   - a crosswalk only on a leg of a block where two real streets cross: a street on both axes, and on each leg the block past it runs
+     straight on (a street, not a stub, a bend or a bulb);
+   - never in a bulb or a run of crossing blocks (a paved turning place: its kerbs round its outside, no island inside it);
+   - never where the freeway is beside the block (nobody walks under the deck);
+   - never on a leg that meets the Strip (the Strip's own mouth carries it, across its walk);
+   - never two across the same way within half a block (6 q), never two of different blocks within 3 q, checked in that order;
+   - the zebra lies across the mouth in line with the corners' kerbs, the way people cross, never a frame round the middle; and the
+     lanes coming in stop at a white bar short of it.
+   xw: bits 1 N, 2 E, 4 S, 8 W, a crossing's legs; the same bits << 4, the Strip's mouths. kb: bits 1 to 8, a straight block's ends
+   that stop short of a crosswalk (its bar); 16 NW, 32 NE, 64 SE, 128 SW, a crossing's corner that is open asphalt (its diagonal is a
+   street), not a kerbed island. Pure: it reads its arguments and VB_CLASS only, so the painters' workers run it too. ==== */
+function vbCrossings(clsAt, jm, x0, y0, w){
+  var C = VB_CLASS, xw = new Uint8Array(w * w), kb = new Uint8Array(w * w), DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], BIT = [1, 2, 4, 8], OPP = [4, 8, 1, 2];
+  var pa = function (x, y){ return vbPassAxis(clsAt, x, y); };
+  var J = function (x, y){ var lx = x - x0, ly = y - y0; return (lx >= 0 && ly >= 0 && lx < w && ly < w) ? jm[ly * w + lx] : vbJoinMask(clsAt, pa, x, y); };
+  var ST = function (c){ return c === C.road || c === C.blvd; };
+  var run = function (x, y){ var c = clsAt(x, y), nx = (clsAt(x - 1, y) === c ? 1 : 0) + (clsAt(x + 1, y) === c ? 1 : 0), ny = (clsAt(x, y - 1) === c ? 1 : 0) + (clsAt(x, y + 1) === c ? 1 : 0);
+    return (ny >= 1 && nx <= 1 && !(ny === 1 && nx === 1)) ? 2 : (nx >= 1 && ny <= 1 && !(nx === 1 && ny === 1)) ? 1 : 0; };   /* the Strip's run as the painter reads it: 1 E-W, 2 N-S, 0 none */
+  var isX = function (x, y){ var c = clsAt(x, y); if (c === C.road) { var j = J(x, y); return j === 15 || j === 7 || j === 11 || j === 13 || j === 14; } return c === C.blvd && !run(x, y); };   /* the painter's crossing branch */
+  var fwNear = function (x, y){ for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) if ((dx || dy) && clsAt(x + dx, y + dy) === C.freeway) return true; return false; };
+  var sq = function (x, y){ for (var dy = -1; dy <= 0; dy++) for (var dx = -1; dx <= 0; dx++) if (ST(clsAt(x + dx, y + dy)) && ST(clsAt(x + dx + 1, y + dy)) && ST(clsAt(x + dx, y + dy + 1)) && ST(clsAt(x + dx + 1, y + dy + 1))) return true; return false; };   /* a 2 x 2 of street: a bulb */
+  var straight = function (x, y, i){ return clsAt(x, y) === C.road && J(x, y) === ((i & 1) ? 10 : 5); };
+  var cand = [];
+  for (var ly = 0; ly < w; ly++) for (var lx = 0; lx < w; lx++) {
+    var gx = x0 + lx, gy = y0 + ly, c = clsAt(gx, gy), k = ly * w + lx;
+    if (!ST(c)) continue;
+    var j = J(gx, gy);
+    if (isX(gx, gy)) {
+      if ((j & 9) === 9 && ST(clsAt(gx - 1, gy - 1))) kb[k] |= 16;
+      if ((j & 3) === 3 && ST(clsAt(gx + 1, gy - 1))) kb[k] |= 32;
+      if ((j & 6) === 6 && ST(clsAt(gx + 1, gy + 1))) kb[k] |= 64;
+      if ((j & 12) === 12 && ST(clsAt(gx - 1, gy + 1))) kb[k] |= 128;
+      if (fwNear(gx, gy) || sq(gx, gy)) continue;
+      var blob = false; for (var i = 0; i < 4; i++) if (isX(gx + DX[i], gy + DY[i])) blob = true;
+      if (blob) continue;
+      var legs = 0, axH = false, axV = false;
+      for (var i2 = 0; i2 < 4; i2++) { if (!(j & BIT[i2])) continue; var nx = gx + DX[i2], ny = gy + DY[i2];
+        if (c === C.road && clsAt(nx, ny) === C.blvd) { if (i2 & 1) axH = true; else axV = true; continue; }
+        if (straight(nx, ny, i2)) { legs |= BIT[i2]; if (i2 & 1) axH = true; else axV = true; } }
+      if (!axH || !axV) continue;
+      for (var i3 = 0; i3 < 4; i3++) if (legs & BIT[i3]) cand.push(vbXwCand(k, i3, gx, gy, legs === 15 ? 1 : 2, false));
+    } else if (c === C.blvd) {
+      var rn = run(gx, gy); if (!rn || fwNear(gx, gy)) continue;
+      for (var i4 = 0; i4 < 4; i4++) { if ((rn === 1) === ((i4 & 1) === 1) || !(j & BIT[i4])) continue;   /* a Strip running E-W has its mouths N and S */
+        if (straight(gx + DX[i4], gy + DY[i4], i4)) cand.push(vbXwCand(k, i4, gx, gy, 0, true)); }
+    }
+  }
+  cand.sort(function (A, B){ return A.p - B.p || A.k - B.k || A.i - B.i; });
+  var kept = [];
+  for (var ci = 0; ci < cand.length; ci++) { var q = cand[ci], ok = true;
+    for (var kj = 0; kj < kept.length && ok; kj++) { var e = kept[kj]; if (e.k === q.k && e.v !== q.v) continue;   /* one crossing's legs meet at its corners */
+      var ddx = Math.max(0, Math.max(e.x0, q.x0) - Math.min(e.x1, q.x1)), ddy = Math.max(0, Math.max(e.y0, q.y0) - Math.min(e.y1, q.y1)), dd = Math.sqrt(ddx * ddx + ddy * ddy);
+      if (dd < (e.v === q.v ? 6 : 3)) ok = false; }
+    if (!ok) continue;
+    kept.push(q); xw[q.k] |= q.m ? (BIT[q.i] << 4) : BIT[q.i];
+    var ax = q.k % w + DX[q.i], ay = ((q.k / w) | 0) + DY[q.i]; if (ax >= 0 && ay >= 0 && ax < w && ay < w) kb[ay * w + ax] |= OPP[q.i];   /* the street coming in stops at its bar */
+  }
+  return { xw: xw, kb: kb, n: kept.length, cand: cand.length };
+}
+function vbXwCand(k, i, gx, gy, p, m){   /* a crosswalk's box in the valley's q (a block is 12): across the mouth, in line with the kerbs */
+  var a = m ? 0.15 : 0.12, b = m ? 1.62 : 0.88, m0 = m ? 1.6 : 1.1, m1 = 12 - m0, bx = i === 3 ? [a, m0, b, m1] : i === 1 ? [12 - b, m0, 12 - a, m1] : i === 0 ? [m0, a, m1, b] : [m0, 12 - b, m1, 12 - a];
+  return { k: k, i: i, p: p, m: m, v: (i & 1) === 1, x0: gx * 12 + bx[0], y0: gy * 12 + bx[1], x1: gx * 12 + bx[2], y1: gy * 12 + bx[3] };
+}
+function vbXwCross(cu0, cv0, eu0, ev0, wk, fine, xwB, kbB){   /* a crossing's texel: 1 a corner's kerbed island, 2 a zebra's stripe, 0 the asphalt */
+  if (eu0 < wk && ev0 < wk) return (kbB & (cu0 < 6 ? (cv0 < 6 ? 16 : 128) : (cv0 < 6 ? 32 : 64))) ? 0 : 1;
+  if (!fine) return 0;
+  if ((xwB & (cu0 < 6 ? 8 : 2)) && eu0 >= 0.12 && eu0 < wk - 0.12 && ev0 >= wk + 0.1 && (Math.floor(cv0 * 2.4) & 1) === 0) return 2;
+  if ((xwB & (cv0 < 6 ? 1 : 4)) && ev0 >= 0.12 && ev0 < wk - 0.12 && eu0 >= wk + 0.1 && (Math.floor(cu0 * 2.4) & 1) === 0) return 2;
+  return 0;
+}
+function vbXwFill(cu, cv, ec, wk, gx, gy, sd){   /* a crossing's asphalt, the years since: the cars left standing in it the day it stopped (the lanes
+     have theirs; up to four, either way, on a lane, in the lanes' own paints: 1 + its cabin + 2 * its paint), else 9 the sand drifted
+     against its kerbs the way the lanes have it (a bulb was a slab of clean asphalt; sand blown right across it read as pale camo with
+     hard block edges, tried and taken back), else 0 */
+  for (var c = 0; c < 4; c++) {
+    var h = vbHash(gx * 7 + c, gy * 7 + c * 3, sd + 471); if (h >= [0.8, 0.65, 0.5, 0.35][c]) break;
+    var h2 = vbHash(gx * 7 + c, gy * 7 + c * 3, sd + 473), h3 = vbHash(gx * 7 + c, gy * 7 + c * 3, sd + 479);
+    var ew = h2 < 0.5, ln = [2.7, 4.5, 7.5, 9.3][Math.floor(h3 * 3.999)], a0 = 3.2 + ((h2 * 7.31) % 1) * 5.6, ca = ((ew ? cu : cv) - a0) / 1.05, pv = (h3 * 13.7) % 1;
+    if (ca >= 0 && ca < 1 && Math.abs((ew ? cv : cu) - ln) < 0.3) return 1 + ((ca > 0.25 && ca < 0.7) ? 1 : 0) + 2 * (pv < 0.14 ? 0 : pv < 0.5 ? 1 : pv < 0.8 ? 2 : 3);
+  }
+  return ec < wk + 0.75 && vbNoise((gx * 12 + cu) / 3.2, (gy * 12 + cv) / 3.2, sd + 409) > 0.62 ? 9 : 0;
+}
+function vbXwBar(hz1, cu, cvv, nearSide, kbB, px){   /* the white bar across the lanes coming in, short of the crosswalk (MUTCD: a stop line 4 ft before it) */
+  var d = -1;
+  if (hz1) d = ((kbB & 8) && nearSide) ? cu : ((kbB & 2) && !nearSide) ? 12 - cu : -1;   /* westbound keeps to the north half, eastbound the south */
+  else d = ((kbB & 4) && nearSide) ? 12 - cvv : ((kbB & 1) && !nearSide) ? cvv : -1;   /* southbound the west half, northbound the east */
+  return d >= 0.3 && d < 0.3 + Math.max(0.16, px * 0.9);
 }
 /* __A_STREET_IN_FRONT_OF_EVERY_HOUSE__ (WORLD THIRTEEN 11/7): the valley's house streets, one byte a block (houseLanes in
    engine/bohemia_overmap.js), once a valley; re-read when any block's kind changes (a real place restamped, a town laid), so the
@@ -30433,7 +30533,8 @@ function vbCityCore(inp){
   }
   function clsAt(x, y){ if (x < 0 || y < 0 || x >= N || y >= N) return -1; var c0 = cls[y * N + x]; return c0 === 255 ? -1 : c0; }   /* 255: past the valley's edge, in a tile (__ONE_MAP_AT_EVERY_ZOOM__) */
   /* __THE_STREETS_JOIN__: which sides of each street block join something (a tile brings the valley's own; the whole painting reads its own) */
-  var JF = (typeof VB_JOIN !== 'undefined' && VB_JOIN.on && !inp.joinOld) ? (inp.jm ? { jm: inp.jm, xg: inp.xg, rp: inp.rp } : vbStreetFlags(clsAt, 0, 0, N)) : null, RW = JF ? VB_JOIN.RW : 0;
+  var JF = (typeof VB_JOIN !== 'undefined' && VB_JOIN.on && !inp.joinOld) ? (inp.jm ? { jm: inp.jm, xg: inp.xg, rp: inp.rp, xw: inp.xw, kb: inp.kb } : vbStreetFlags(clsAt, 0, 0, N)) : null, RW = JF ? VB_JOIN.RW : 0;
+  var XWN = !!(JF && JF.xw && JF.kb && !inp.xwOld), XWT = inp.xwOut ? new Uint8Array(P * P) : null;   /* __THE_CROSSWALKS_ARE_REAL__ (vbCrossings); XWT: the zebras' texels, for the gate only */
   /* the rim's height, continuous with the ranges outside: a blurred mountain mask, rising to the far
      edges and falling to the near ones (the near side never stands up as a wall in front of the city) */
   var MH = new Float32Array(N * N);
@@ -30884,6 +30985,7 @@ function vbCityCore(inp){
     /* __THE_STREETS_JOIN__: this block's join mask and its shape (0 the old reading; 1 straight E-W, 2 straight N-S, 3 crossing,
        4 T, 5 bend, 6 end, 7 alone), the Strip's mouths, the freeway's pass (1 the street N-S under it, 2 E-W) and its ramps */
     var jm = JF ? JF.jm[cy * N + cx] : 0, xgB = JF && !knot ? JF.xg[cy * N + cx] : 0, rpB = JF && !knot ? JF.rp[cy * N + cx] : 0, shp = 0, mth = 0;
+    var xwB = XWN ? JF.xw[cy * N + cx] : 0, kbB = XWN ? JF.kb[cy * N + cx] : 0;   /* __THE_CROSSWALKS_ARE_REAL__: this block's zebras and kerbs */
     if (JF && (cl === VB_CLASS.road || cl === VB_CLASS.blvd)) {
       shp = jm === 10 ? 1 : jm === 5 ? 2 : jm === 15 ? 3 : (jm === 7 || jm === 11 || jm === 13 || jm === 14) ? 4 : (jm === 3 || jm === 6 || jm === 12 || jm === 9) ? 5 : jm ? 6 : 7;
       if (cl === VB_CLASS.blvd && fwW > 0) { mth = jm & (fwH ? 5 : 10);   /* the Strip runs on: a join across its side is a street's mouth, not its twin */
@@ -30993,10 +31095,10 @@ function vbCityCore(inp){
               if (!LOLD && sa < wk + gt + 1.6) {   /* __THE_MAP_S_LIGHTS_READ_AS_LIGHTS__: the lamp's pool on the ground round its post's foot */
                 var la0 = Math.round((al - 1.5) / 4) * 4 + 1.5, dAl = al - la0, dAc = sa - (wk - 0.5), dP = Math.sqrt(dAl * dAl + dAc * dAc * 1.3);
                 if (dP < 1.6) { if (!POOL) POOL = new Uint8Array(P * P); var tP = 1 - dP / 1.6; POOL[o] = Math.round(255 * tP * tP); } }
-              var mouthE = 99, endE = 99, lal = hz1 ? cu : cvv;   /* __THE_STREETS_JOIN__: a street's mouth across the Strip's walk, a kerb where its run ends */
-              if (mth) { var dS = [cvv, 12 - cu, 12 - cvv, cu]; for (var bi = 0; bi < 4; bi++) { if (mth & (1 << bi)) mouthE = Math.min(mouthE, dS[bi]); if (mth & (16 << bi)) endE = Math.min(endE, dS[bi]); } }
+              var mouthE = 99, endE = 99, lal = hz1 ? cu : cvv, mouthB = 0;   /* __THE_STREETS_JOIN__: a street's mouth across the Strip's walk, a kerb where its run ends */
+              if (mth) { var dS = [cvv, 12 - cu, 12 - cvv, cu]; for (var bi = 0; bi < 4; bi++) { if ((mth & (1 << bi)) && dS[bi] < mouthE) { mouthE = dS[bi]; mouthB = 1 << bi; } if (mth & (16 << bi)) endE = Math.min(endE, dS[bi]); } }
               if (endE < wk + gt) { part = endE < wk ? PART.top : PART.side; lift = endE < wk ? 0.12 * T : 0; }
-              else if (mouthE < wk + gt && lal > wk && lal < 12 - wk) { part = (mouthE > 0.15 && mouthE < wk + gt - 0.1 && (Math.floor(lal * 2.4) & 1) === 0) ? PART.line : PART.ground; }
+              else if (mouthE < wk + gt && lal > wk && lal < 12 - wk) { part = ((!XWN || (xwB & (mouthB << 4))) && mouthE > 0.15 && mouthE < wk + gt - 0.1 && (Math.floor(lal * 2.4) & 1) === 0) ? PART.line : PART.ground; if (XWT && part === PART.line) XWT[o] = 1; }   /* __THE_CROSSWALKS_ARE_REAL__: the mouth's zebra only where vbCrossings keeps it */
               else if (sa < wk) { part = PART.top; lift = 0.12 * T;   /* the sidewalk */
                 var sgK = ((ali - (nearSide ? 2 : 5)) % 6 + 6) % 6;   /* __THE_STRIP_READS_AS_THE_STRIP__: a board over two q of the walk */
                 if (strip && (sgK === 0 ? alf >= 0.25 : sgK === 1 ? alf < 0.75 : false) && sa >= 0.42 && sa < 0.82) { lift = ((sgK === 0 && alf > 0.85) || (sgK === 1 && alf < 0.15) ? 9.5 : 7.5) * T; part = PART.neon; if (sgK === 0) { var sgk = 's' + gx + ',' + gy + ':' + ali + ':' + (nearSide ? 1 : 0); if (!STRIP_SEEN[sgk]) { STRIP_SEEN[sgk] = 1; STRIP_ST.signs++; } } }   /* a casino's sign, a board along the walk on its pylon (__THE_STRIP_READS_AS_THE_STRIP__: it was a 5 m post) */
@@ -31009,7 +31111,8 @@ function vbCityCore(inp){
                 if ((ali % 2) === 0 && alf >= 0.3 && alf < 0.7 && sa > med - Math.max(0.2, px * 0.6)) { lift = 4.5 * T; part = PART.tree; } }   /* a dead palm */
               else {
                 var k0 = wk + gt, k1 = strip ? med - mwS : med, lw2 = (k1 - k0) / nLn, la2 = (sa - k0) / lw2, lk2 = Math.min(nLn - 1, Math.floor(la2)), lf2 = la2 - lk2, lt2 = Math.max(0.05, px * 0.7 / lw2);
-                if (!strip && (fine ? (sa >= med - 0.28 && sa < med - 0.14) : (sa > med - Math.max(0.1, px * 0.6) && (ali % 4) < 2))) part = 15;   /* the centre line, faded yellow: a double line close in */
+                if (kbB && !strip && fine && sa < med - 0.3 && vbXwBar(hz1, cu, cvv, nearSide, kbB, px)) part = PART.line;   /* __THE_CROSSWALKS_ARE_REAL__: the bar short of the crosswalk */
+                else if (!strip && (fine ? (sa >= med - 0.28 && sa < med - 0.14) : (sa > med - Math.max(0.1, px * 0.6) && (ali % 4) < 2))) part = 15;   /* the centre line, faded yellow: a double line close in */
                 else if (fine && lk2 > 0 && lf2 < lt2 && (ali % 3) === 0 && alf < 0.6) part = PART.line;   /* the lane dashes */
                 else if (!fine && strip && lk2 === nLn - 1 && lf2 > 1 - lt2 && (ali % 4) < 2) part = PART.line;
                 else if (fine && lk2 === 0 && dz > 0.62) part = PART.hole;   /* sand drifted at the kerb */
@@ -31026,10 +31129,16 @@ function vbCityCore(inp){
               var cu0 = (tx + 0.5) / Q, cv0 = (ty + 0.5) / Q, eu0 = Math.min(cu0, 12 - cu0), ev0 = Math.min(cv0, 12 - cv0);
               var ec = 99, opW = !JF || (cu0 < 6 ? (jm & 8) : (jm & 2)), opN = !JF || (cv0 < 6 ? (jm & 1) : (jm & 4));   /* __THE_STREETS_JOIN__: a T's closed side is a kerb, crosswalks only where a street goes on */
               if (JF) { if (!(jm & 1)) ec = Math.min(ec, cv0); if (!(jm & 2)) ec = Math.min(ec, 12 - cu0); if (!(jm & 4)) ec = Math.min(ec, 12 - cv0); if (!(jm & 8)) ec = Math.min(ec, cu0); }
+              var xq = XWN ? vbXwCross(cu0, cv0, eu0, ev0, wk, fine, xwB, kbB) : 0;   /* __THE_CROSSWALKS_ARE_REAL__: 1 a corner's island, 2 a zebra's stripe */
               if (ec < wk) { part = PART.top; lift = 0.12 * T; } else if (ec < wk + gt) part = PART.side;
+              else if (XWN) { var xc = xq ? 0 : fine ? vbXwFill(cu0, cv0, ec, wk, gx, gy, sd) : 0;
+                if (xq === 1) { part = PART.top; lift = 0.12 * T; } else if (xq === 2) { part = PART.line; if (XWT) XWT[o] = 1; }
+                else if (xc === 9) part = PART.hole;   /* the sand blown in over the years */
+                else if (xc) { xc--; lift = ((xc & 1) ? 0.55 : 0.38) * T; xc >>= 1; part = xc === 0 ? PART.burn : xc === 1 ? PART.roof : xc === 2 ? PART.tree : PART.roofL; }   /* a car stopped in the crossing the day it stopped */
+                else if (r < 0.01) part = PART.spot; }
               else if (eu0 < wk && ev0 < wk) { part = PART.top; lift = 0.12 * T; }
-              else if (fine && opW && eu0 >= wk + 0.25 && eu0 < wk + 1.1 && ev0 >= wk + 0.15 && (Math.floor(cv0 * 2.4) & 1) === 0) part = PART.line;
-              else if (fine && opN && ev0 >= wk + 0.25 && ev0 < wk + 1.1 && eu0 >= wk + 0.15 && (Math.floor(cu0 * 2.4) & 1) === 0) part = PART.line;
+              else if (fine && opW && eu0 >= wk + 0.25 && eu0 < wk + 1.1 && ev0 >= wk + 0.15 && (Math.floor(cv0 * 2.4) & 1) === 0) { part = PART.line; if (XWT) XWT[o] = 1; }
+              else if (fine && opN && ev0 >= wk + 0.25 && ev0 < wk + 1.1 && eu0 >= wk + 0.15 && (Math.floor(cu0 * 2.4) & 1) === 0) { part = PART.line; if (XWT) XWT[o] = 1; }
               else if (r < 0.01) part = PART.spot;
             }
           }
@@ -31050,7 +31159,7 @@ function vbCityCore(inp){
             if ((lmo0 & 128) && cvv >= 4.55 && cvv < 7.45 && cu < lmd) { lmd = cu; lma = cvv; }
             var lmDeep = cl === VB_CLASS.blvd ? 1.9 : (shp === 1 || shp === 2) ? 1.3 : 6;
             if (lmd < lmDeep && (part === PART.top || part === PART.side || part === PART.hole || part === PART.lampspot || part === PART.window || part === PART.neon || part === PART.spot)) {
-              lift = 0; part = (lmd > 0.15 && lmd < 1.05 && (Math.floor(lma * 2.4) & 1) === 0) ? PART.line : PART.ground; }
+              lift = 0; part = (!XWN && lmd > 0.15 && lmd < 1.05 && (Math.floor(lma * 2.4) & 1) === 0) ? PART.line : PART.ground; if (XWT && part === PART.line) XWT[o] = 1; }   /* __THE_CROSSWALKS_ARE_REAL__: a house street's mouth is a kerb ramp, no paint */
           }
           break; }
         case VB_CLASS.rail: part = ((horiz ? qx : qy) % 2 === 0) ? PART.line : PART.ground; lift = T; break;
@@ -31554,7 +31663,7 @@ function vbCityCore(inp){
   ST.lights = { burnTop: LST.burnTop, embers: Object.keys(LST.cells).length, emberCore: LST.emberCore, emberLight: Math.round(LST.emberLight * 10) / 10, pool: LST.pool, poolLight: Math.round(LST.poolLight * 10) / 10, glow: LST.glow, lampTex: LST.lampTex, darkLamp: LST.darkLamp, old: LOLD };   /* __THE_MAP_S_LIGHTS_READ_AS_LIGHTS__ */
   if (inp.wantH) { ST.HS = HS; ST.COLI = COLI; }   /* a checker's own reading of every texel's height (never in the game: the gate asks) */
   var HOMES = DLHM && HTI.length ? DLHM(HTI, HTK, HTS, P, lights) : null;   /* THE TIME OF NIGHT */
-  return { seed: inp.seed, key: inp.key, P: P, S: S, PAD: PAD, day: day, night: night, lights: lights, homes: HOMES, stand: ST, dep: DEP, blk: BLK, ms: Math.round(performance.now() - t0), coli: inp.coli ? COLI : undefined, hs: inp.coli ? HS : undefined, lots: LOTS, flat: FLATH };   /* __THE_HOUSES_STAND_UP_CLOSE__ */   /* __THE_STREETS_JOIN__ (WORLD 11/2): the parts, for the join gate's reading only */
+  return { seed: inp.seed, key: inp.key, P: P, S: S, PAD: PAD, day: day, night: night, lights: lights, homes: HOMES, stand: ST, dep: DEP, blk: BLK, ms: Math.round(performance.now() - t0), coli: inp.coli ? COLI : undefined, hs: inp.coli ? HS : undefined, lots: LOTS, flat: FLATH, xwt: XWT || undefined };   /* __THE_HOUSES_STAND_UP_CLOSE__ */   /* __THE_STREETS_JOIN__ (WORLD 11/2): the parts, for the join gate's reading only */
 }
 function vbInput(m){
   var V = m || om;   /* any valley: the one he is in, or one a checker rolls */
@@ -31649,7 +31758,7 @@ setInterval(function () { try { vbRest(); } catch (_e) {} }, 2000);
 /* ==== end __A_PAINTER_WITH_NOTHING_TO_DO_IS_LET_GO__ ==== */
 /* ONE WORKER BAKES BOTH PICTURES: the land past the map, and the city painted for the far end */
 function vbWorker(){
-      var src = [vbHash, vbNoise, vbFbm, vbSm, vbHex, vbCore, vbFwBlock, vbFwEnd, vbFwGrade, vbFwKnot, vbFwFallen, vbFwFront, vbFwUnder, vbHoldRoll, vbLairShape, vbCityCore, vbView, vbThruOf, vbPassAxis, vbRampOf, vbJoinMask, vbStreetFlags, vbMixStorey].concat(typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.WORKER : []).map(String).join('\n')
+      var src = [vbHash, vbNoise, vbFbm, vbSm, vbHex, vbCore, vbFwBlock, vbFwEnd, vbFwGrade, vbFwKnot, vbFwFallen, vbFwFront, vbFwUnder, vbHoldRoll, vbLairShape, vbCityCore, vbView, vbThruOf, vbPassAxis, vbRampOf, vbJoinMask, vbStreetFlags, vbCrossings, vbXwCand, vbXwCross, vbXwFill, vbXwBar, vbMixStorey].concat(typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.WORKER : []).map(String).join('\n')
         + '\nvar VB_OUT=' + JSON.stringify(VB_OUT) + ';\nvar VB_COL=' + JSON.stringify(VB_COL) + ';\nvar VB_FAR_HAZE=' + VB_FAR_HAZE + ';'
         + '\nvar VB_FRONT=' + VB_FRONT + ';'
         + '\nvar VB_CLASS=' + JSON.stringify(VB_CLASS) + ';\nvar VB_CCOL=' + JSON.stringify(VB_CCOL) + ';\nvar VB_SUB=' + JSON.stringify(VB_SUB) + ';\nvar VB_LAST=null;'
@@ -31893,10 +32002,10 @@ function vbBoxInput(x0, y0, n, S){
     var t = om.at(gx, gy); cls[k] = vbClassOf(t && t.district); sub[k] = vbSubOf(t && t.district); thm[k] = vbCookThemeOf(t && t.district);
     var lv = 0; if (DLG) lv = DLG.live[gy * N + gx]; else try { lv = POWER && POWER.at(gx, gy).live ? 1 : 0; } catch (_e) {} live[k] = lv; if (WSC) wst[k] = WSC[gy * N + gx];   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */
     if (turf) turf[k] = DLG.turf[gy * N + gx]; if (occ) occ[k] = DLG.occ[gy * N + gx]; if (own) own[k] = DLG.own[gy * N + gx]; if (hold) hold[k] = HGB.grid[gy * N + gx]; }
-  var jm = null, xg = null, rp = null;   /* __THE_STREETS_JOIN__: the valley's own masks for these blocks */
-  try { var F = vbStreetFlagsValley(), W = F.w; jm = new Uint8Array(n * n); xg = new Uint8Array(n * n); rp = new Uint8Array(n * n);
+  var jm = null, xg = null, rp = null, xw = null, kb = null;   /* __THE_STREETS_JOIN__: the valley's own masks for these blocks; __THE_CROSSWALKS_ARE_REAL__: its crosswalks */
+  try { var F = vbStreetFlagsValley(), W = F.w; jm = new Uint8Array(n * n); xg = new Uint8Array(n * n); rp = new Uint8Array(n * n); xw = new Uint8Array(n * n); kb = new Uint8Array(n * n);
     for (var y2 = 0; y2 < n; y2++) for (var x2 = 0; x2 < n; x2++) { var gx2 = x0 + x2, gy2 = y0 + y2; if (gx2 < 0 || gy2 < 0 || gx2 >= W || gy2 >= W) continue;
-      var k2 = y2 * n + x2, kw = gy2 * W + gx2; jm[k2] = F.f.jm[kw]; xg[k2] = F.f.xg[kw]; rp[k2] = F.f.rp[kw]; } } catch (_e) { jm = xg = rp = null; }
+      var k2 = y2 * n + x2, kw = gy2 * W + gx2; jm[k2] = F.f.jm[kw]; xg[k2] = F.f.xg[kw]; rp[k2] = F.f.rp[kw]; xw[k2] = F.f.xw[kw]; kb[k2] = F.f.kb[kw]; } } catch (_e) { jm = xg = rp = xw = kb = null; }
   var lanes = null; try { var LV = vbLanesValley(); if (LV) { lanes = new Uint8Array(n * n);   /* __A_STREET_IN_FRONT_OF_EVERY_HOUSE__: the valley's own streets for these blocks */
     for (var y3 = 0; y3 < n; y3++) for (var x3 = 0; x3 < n; x3++) { var gx3 = x0 + x3, gy3 = y0 + y3; if (gx3 >= 0 && gy3 >= 0 && gx3 < N && gy3 < N) lanes[y3 * n + x3] = LV[gy3 * N + gx3]; } } } catch (_e) { lanes = null; }
   var lay = null, layx = null, layy = null, LYV = null; try { LYV = vbLayValley(); } catch (_e) { LYV = null; }   /* __THE_PLACES_ARE_LAID_OUT__ */
@@ -31907,7 +32016,7 @@ function vbBoxInput(x0, y0, n, S){
   return { kind: 'tile', N: n, NF: N, S: S, PAD: 0, hashPad: VB_CPAD, org: [x0, y0], seed: om.seed, cls: cls, live: live, sub: sub, wst: wst, lanes: lanes, tracks: tracks,
            lay: lay, layx: layx, layy: layy, layT: LYV ? LYV.T : null, layK: LYV ? LYV.K : null,
            thm: VB_COOK.themes ? thm : null, cook: VB_COOK.themes,
-           jm: jm, xg: xg, rp: rp,
+           jm: jm, xg: xg, rp: rp, xw: xw, kb: kb, xwOld: window.__CROSSWALKS_OLD ? 1 : 0,
            towns: vbTownsAndLairs(VB_TOWNS.list), townPal: (VB_TOWNS.list || VB_LAIRS.list.length) ? VB_TOWNS.pal : null, turf: turf, turfPal: DLP, occ: occ, own: own, hold: hold };   /* __THE_TOWN_IS_PAINTED_IN__: the same towns as the whole painting whose key the tile carries */
 }
 function vbTileLand(r){

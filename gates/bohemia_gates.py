@@ -12175,6 +12175,15 @@ GATES = [
      "under his crew; G3 no box of words over the map without a face (map, boss, back from a fight), G3P PLANTED the old floating line "
      "found; G4 the tape under the bar on every read; G5 a HEAL camp's picture at 400+ px a tile, G5P PLANTED the whole board's bake under "
      "300. About 6 minutes ([u|s] for one size)", True),
+    ('THE CROSSWALKS ARE REAL', ['node', 'gates/the_crosswalks_are_real_gate.js'],
+     "STREETS ONE gate, 12/14, ask row 1175 (Paolo 12/14, his shot of the map close in beside the freeway: 'bro 6-7 crosswalk streets "
+     "touching eachother like this is ai fucking slop man cmon'). Record records/BOHEMIA_STREETS_ONE_THE_CROSSWALKS_ARE_REAL_12_14_26.md. "
+     "MEASURED before: the painter put a zebra frame on every open side of every street block with three or four joins, and the "
+     "generator's 2 x 2 bulbs lie against the grid, so 1,437 pairs of zebras touched and 2,708 lay where no street crosses (a zebra across "
+     "every house street's mouth too). Paints every street tile of the valley at 60 texels a block and reads the painter's own stripes: "
+     "X1 no two touch (6 q across the same way, 3 q between blocks); X2 only where a real street crosses a real street; X3 none beside the "
+     "freeway; X4 95% of the grid's four-ways carry all four; X5a no kerbed island in the middle of the asphalt, X5b every zebra in line "
+     "with its kerbs; X6 the lanes coming in stop at a bar; X7 PLANTED the old painting caught; X8 nothing threw. About 6 minutes", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).
