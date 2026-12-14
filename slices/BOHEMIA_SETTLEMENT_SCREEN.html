@@ -419,6 +419,8 @@ html.heard-in-phone #heard{display:none}   /* SWEEP ONE __THE_LINE_GOES_IN_THE_P
 <script src="../engine/bohemia_followers.js"></script>
 <script src="../engine/bohemia_place.js"></script>
 <script src="../engine/bohemia_scavenge.js"></script>
+<script src="bohemia_lot_words.js"></script>  <!-- SCAVENGE TWO 12/14 (ask row 1174(b), rule 644): the lot's words by id, and when it fills again -->
+
 <script src="../engine/bohemia_money_words.js"></script>  <!-- ECONOMY NINE 12/6: before the yard and the camp book, whose words fill through it (slices/bohemia_town_yard.js, engine/bohemia_camp.js word) -->  <script src="../engine/bohemia_shelf_odds.js"></script>  <script src="../engine/bohemia_dog_belt.js"></script>  <script src="bohemia_dog_stall.js"></script>  <script src="bohemia_town_yard.js"></script>  <!-- ARMORY 4 (rule 503): the shelf reads the town's own shops; a piece with Battle Brothers' own rarity rolls its own -->
 <script src="../engine/bohemia_goodbros.js"></script>
 <script src="../engine/bohemia_names.js"></script>  <!-- PEOPLE [the names wired in]: every recruit and keeper named from the county's mix, the name reads as the face -->
@@ -8364,12 +8366,14 @@ function openB(k, line){
   else if(k==='build'){ return buildSheet(body, acts, line); }   /* __BUILD_ON_THE_SCREEN__ */
   else if(k==='lot'){
     var l = left();
-    var dead = deadLeft();
-    body.appendChild(speak(k, line || (dead ? dead + (dead === 1 ? ' body' : ' bodies') + ' still in the lot.'
-      : l.left===0 ? 'We took it all.' : 'We search the block.')));   /* SAY LESS ONE (rule 643(d)): the button says the four hours; draft:true */
+    var dead = deadLeft(), lb = lotBack();
+    /* __THE_LOT_COMES_BACK__ (SCAVENGE TWO 12/14, ask row 1174(b)): picked clean, YOU says so as the sheet opens AND when there will be
+       something again; the button's face says the same before he presses (the words: slices/bohemia_lot_words.js) */
+    body.appendChild(speak(k, line || (dead ? LW(dead === 1 ? 'lot.say.dead.one' : 'lot.say.dead.many', {n:dead})
+      : l.left===0 ? (lb ? LW('lot.say.empty', {days:lotDays(lb.days)}) : LW('lot.no.empty.never')) : LW('lot.say.open'))));   /* SAY LESS ONE (rule 643(d)): the button says the four hours; draft:true */
     /* __SEARCH_THE_LOT_ANSWERS__ (TOWN FIX 11/9, rule 438(b)): the button is never grey and never silent. Nothing left says so on
        the button itself and in YOU's mouth when he presses it; otherwise the game opens with something on the glass at once */
-    acts.appendChild(act('Search the lot', (l.left===0 && !dead) ? 'nothing left' : '4 hours', function(){
+    acts.appendChild(act('Search the lot', (l.left===0 && !dead) ? (lb ? LW('lot.face.back', {days:lotDays(lb.days, true)}) : 'nothing left') : LW('lot.face.hours'), function(){
       var no = lotWhyNot(); if(no){ post('scavenge-no', {why:no}); openB('lot', no); return; }
       /* __SCAVENGE_ON_THE_DIAL__ (SCAVENGE 11/7, rule 426(b)): with the dead searched, the lot is the minigame on the block's own board */
       if(!deadLeft() && scavGame()) return;
@@ -8427,9 +8431,32 @@ function lotWorld(){
 function lotWhyNot(){
   if(deadLeft() > 0) return null;
   if(!window.BohemiaScavenge) return "I can't search the lot right now. It cost you nothing.";
-  if(left().left <= 0) return "There's nothing left on this lot. You took it all.";
+  if(left().left <= 0){ var lb = lotBack(); return lb ? LW('lot.no.empty', {days:lotDays(lb.days)}) : LW('lot.no.empty.never'); }   /* __THE_LOT_COMES_BACK__: and when */
   return null;
 }
+/* ==== __THE_LOT_COMES_BACK__ (SCAVENGE TWO 12/14/26, ask row 1174(b); Paolo 12/14 on his laptop in Homeless: 'idk maybe there was
+   nothing to scavenge'). A lot searched out stayed out for the rest of the game, and nothing ever said so but 'You took it all'. Real
+   junk ground does not stay empty: people dump on it, the wind brings it, the dead get left there. So one thing turns up again on a
+   picked lot every LOT_BACK_DAYS of the map's days, counted from the first thing taken, up to what the lot held (WORLD's count stays
+   the ledger: this only gives back what was taken). YOU says when, the button's face says when, and the heap is drawn picked clean
+   until it is back (spotVariant). A day the map never handed (the page alone) has no clock: it says 'You took it all' as before. ==== */
+var LOT_BACK_DAYS = 2;   /* TUNING's number: Battle Brothers' recruits re-roll every 2 days (records/target/bb/town_clock.json recruits_days) */
+function LW(id, o){ var W = window.BohemiaLotWords; return W ? W.say(id, o) : id; }
+function lotDays(n, short){ var W = window.BohemiaLotWords; return W ? W.days(n, short) : n + ' days'; }
+function lotBack(){
+  var Sc = window.BohemiaScavenge; if(!Sc || !S.scav) return null;
+  var w = lotWorld(), k = w.block.i, d = (typeof S.mapDay === 'number') ? Math.floor(S.mapDay) : null, taken = S.scav.taken[k] | 0;
+  S.scavAt = S.scavAt || {};
+  if(!taken){ delete S.scavAt[k]; return null; }
+  if(d == null) return null;
+  if(S.scavAt[k] == null || S.scavAt[k] > d) S.scavAt[k] = d;   /* the clock starts at the first thing taken */
+  var n = Math.floor((d - S.scavAt[k]) / LOT_BACK_DAYS);
+  if(n > 0){ var give = Math.min(n, taken); S.scav.taken[k] = taken - give; S.scavAt[k] += n * LOT_BACK_DAYS;
+    if(give) post('scavenge-back', {back:give, left:Sc.leftOn(S.scav, w.m, w.block).left});
+    if(!S.scav.taken[k]){ delete S.scavAt[k]; return null; } }
+  return { days: Math.max(1, S.scavAt[k] + LOT_BACK_DAYS - d), every: LOT_BACK_DAYS };
+}
+/* ==== end __THE_LOT_COMES_BACK__ ==== */
 /* the plain search (one roll, four hours): the dead first, and the way back when the game cannot open */
 function lotQuick(pre){
   var r = scavenge(); post('scavenge',{result:r, kind:r.got || null}); shelf();
@@ -8440,6 +8467,7 @@ function lotQuick(pre){
 }
 function left(){
   var w = lotWorld(), Sc = window.BohemiaScavenge;
+  try{ lotBack(); }catch(e){}   /* __THE_LOT_COMES_BACK__: what came back since he last looked */
   return Sc ? Sc.leftOn(S.scav, w.m, w.block) : {left:0,total:0};
 }
 /* RUN TWO [the scavenge button] 10/18 (his 9/27 'a scavenge button, you only wanna do this if you're extremely low
@@ -8600,7 +8628,12 @@ window.scavDone = function(out){
   out = out || {};
   if(!out.played && out.board == null && /did not come|failed/.test(String(out.why || ''))) return scavFallback(out.why);   /* __SEARCH_THE_LOT_ANSWERS__ */
   if(!out.played && out.board == null && out.why === 'left early'){ scavGone(); S.day = Math.max(0, S.day - 1); post('scavenge-done', { why: out.why, played: 0, found: 0, kinds: [] }); shelf();
-    openB('lot', 'We left before we started, so it cost nothing.'); return []; }
+    openB('lot', LW('lot.left.early')); return []; }
+  /* __EVERY_LOT_GIVES_A_TURN__ (SCAVENGE TWO 12/14, ask row 1174(b)): LEAVE before a single thing was dug spent the four hours and YOU
+     said 'Four hours of digging, and we found jack shit.', the very words of a lot with nothing in it ('maybe there was nothing to
+     scavenge'). Nothing dug costs nothing and says so */
+  if(!out.played && !(out.finds || []).length && out.why === 'left'){ scavGone(); S.day = Math.max(0, S.day - 1); post('scavenge-done', { why: 'left free', played: 0, found: 0, kinds: [] }); shelf();
+    openB('lot', LW('lot.left.free')); return []; }
   scavGone();
   var paid = [];
   (out.finds || []).forEach(function(fd){ var r = scavPay(fd); if(r) paid.push(r); });
@@ -8950,7 +8983,7 @@ window.BohemiaSettlement = {restock:function(){ restock(); }, dark:function(){ r
       path:LEAD.path ? LEAD.path.map(function(q){ return {x:q.x, y:q.y}; }) : null, z:leadZ(), blocked:function(x, y){ return leadBlocked(x, y); }}; },   /* __THE_WALK_UP__ */
   pinch:function(){ return {zoom:FIT.zoom, max:zoomMax(), out:PINCH.out, on:!!PINCH.on}; }, _box:function(k){ return VAR && VAR.boxes[k] ? tapBox(k) : null; }, _raw:function(k){ return VAR && VAR.boxes[k] ? VAR.boxes[k].slice() : null; }, padPic:function(){ return FIT.padPic ? FIT.padPic.slice() : null; }, picIn:function(){ return picIn(); },   /* __NOTHING_TAPPABLE_UNDER_THE_PHONE__: the drawn box, the phone's ground in the picture, the picture on the glass */ fit:function(){ return {open:FIT.open, phone:FIT.phone, fit:FIT.fit, zoom:FIT.zoom, s:view.s, ox:view.ox, oy:view.oy, pw:picW()*view.s, ph:picH()*view.s, W:view.W, H:view.H, n:FIT.n}; }, drawnSrc:function(){ return VAR ? (VAR.pic ? VAR.pic.src : VAR.src) : null; }, night:function(){ return !!view.night; },   /* __THE_TOWN_IS_ONE_PICTURE__: which of the pair is drawn */ flip:function(){ return {on:FLIP.on, n:FLIP.n, frames:FLIP.frames, worst:Math.round(FLIP.worst), dur:FLIP.dur, reduced:!!FLIP.reduced, log:FLIP.log.slice(-6), trace:FLIP.trace || [], pairs:FLIP.pairs || 0, shape:VAR && VAR.shape || 'tier', src:VAR ? VAR.src : null, want:(townComp() || {}).src || null}; },   /* __THE_TOWN_FITS_THE_SCREEN__, __PINCH_OUT_TO_THE_MAP__, __THE_FLIP_GLIDES__ */ peopleUnder:function(x,y){ var L = peopleAt(x,y); return hitAt(x,y) ? L.filter(function(p){ return p.keeper || onBody(p,x,y); }) : L; }, onBody:function(p,x,y){ return onBody(p,x,y); }, peopleAt:function(x,y){ return peopleAt(x,y); }, tapPerson:function(x,y){ return tapPerson(x,y); }, junk:function(){ return junkSale(); }, isJunk:isJunk, sellJunk:function(){ return sellJunk(S.open); }, heardInput:function(t){ return heardInput(t == null ? performance.now() : t); }, personAt:function(x,y){ return personAt(x,y); }, scale:function(){ return {door:DOOR_PX[S.place.tier] || 136, person:personH(), s:view.s}; }, _view:function(){ return {ox:view.ox, oy:view.oy, s:view.s, W:view.W, H:view.H, pw:picW(), ph:picH()}; }, folk:function(){ return folkList(); }, walkers:function(on){ view.noBusy = on === false; }, glow:function(on){ view.noGlow = on === false; }, signs:function(on){ view.noSigns = on === false; return []; }, spots:function(){ return spotsNow(); }, scavHere:function(){ return scavHere(); },   /* TOWN THREE: no plate is drawn anywhere (signs() is always empty); spots() is each thing of the place, its art and where it stands; scavHere() the tier's rule */ still:function(on){ view.still = on !== false; },   /* off: held for a measurement (the walkers; the three doors' glow) */ busy:function(t){ var now = t == null ? performance.now() : t; return busyList().filter(function(w){ return !w.crewMan; }).map(function(w){ var a = busyAt(w, now); return {look:w.look, x:a.x, y:w.y, turn:a.turn, walking:a.walking != null, a:w.a, b:w.b}; }); }, recruits:function(){ return recruitsHere(); }, womanAt:function(key, i){ return womanAt(key, i); }, keeperName:function(k){ return keeperName(k); }, crowdRolled:function(q){ var r = crowdRoll(q); return r ? r.full : null; }, womenShare:function(){ return womenShare(); }, womenLooks:function(){ return womenLooks(); }, womenFile:function(){ return WOMEN.share; }, itemName:function(kind, id){ var L = kind === 'weapon' ? BB.weapons : kind === 'shields' ? BB.armor.shields : BB.armor[kind], r = (L || []).filter(function(x){ return x.id === id; })[0]; return !r ? null : kind === 'weapon' ? weaponItem(r).name : armourItem(kind, r).name; }, shopCrew:function(){ return shopCrew(); }, shopMark:function(it){ var b = onMan(it); return b ? b.dataset.man : null; } /* ONE COMPANY (rule 327): the shop's green 'on him' mark for a piece, the man it names */, mend:function(){ return mendList(); }, tape:function(){ return tapeOn() ? {shelf:tapeShelfNow(), sold:tapeSold(), full:BohemiaStallPrices.tapeShelf(STALLP, tapeCtx()), roll:tapeCost(1), stack:tapeCost(TAPE_STACK), period:tapePeriod()} : null; }, bats:function(){ return bats(); }, namesIn:function(){ return BB.names !== undefined; }, weaponName:function(id){ var r = BB.weapons && BB.weapons.filter(function(x){ return x.id === id; })[0]; return r ? weaponItem(r).name : null; }, weaponsReady:function(){ return !!(BB.weapons && BB.armor); }, weaponItem:function(id){ var r = BB.weapons && BB.weapons.filter(function(x){ return x.id === id; })[0]; return r ? weaponItem(r) : null; }, shotReady:function(){ return BB.pistolShot !== undefined; }, weaponTile:function(id){ var it = this.weaponItem(id), im = it && weaponPack(it); return im ? im.getAttribute('src') : null; }, rareAt:function(key, i){ return rareAt(key, i); }, rareOn:function(){ return rareOn(); }, showRare:function(kind){ S.forceRare = kind || null; S.postKey = null; if(S.open === 'hall') openB('hall'); return S.forceRare; }, rareMen:function(){ return RARE ? (RARE.men || []).map(function(m){ return {kind:m.kind, look:m.look, ready:rareLookReady(m.look), tiers:rareTiers(m)}; }) : null; }, rareChance:function(){ return rareChance(); }, rareHunt:function(){ return rareHunt(); }, rareKey:function(day){ return S.place.name + ':' + postWeek(day == null ? buildDay() : day); }, traitOf:function(r){ return hireTrait(r); }, ceilingOf:function(r){ return hireCeil(r); }, talentsOf:function(r){ return hireTalents(r); }, kitOf:function(r){ return hireKit(r); }, priceOf:function(r){ return hallPrice(r); }, whyOf:function(r){ return pricyWhy(r); }, hallParts:function(r){ return hallParts(r); }, hallMed:function(){ return S.hallMed || null; }, hallSort:function(){ return S.hallSort || 'best'; }, ceilReady:function(){ return ceilReady(); }, crewTown:function(){ CREW_T.list = null; return crewTown(); }, crewCall:function(fn){ CREW_CALL = typeof fn === 'function' ? fn : null; CREW_T.list = null; CREW_GEN++; return !!CREW_CALL; }, crewOver:function(fn){ if(fn === null) CREW_OVER = []; else if(typeof fn === 'function' && CREW_OVER.indexOf(fn) < 0) CREW_OVER.push(fn); return CREW_OVER.length; }, crewAgain:function(){ CREW_T.list = null; CREW_GEN++; return true; }, crewHere:function(){ return folkList().filter(function(p){ return p.crewMan; }).concat(busyList().filter(function(w){ return w.crewMan; })); }, crewGround:function(){ return crewGround([]); }, onGround:function(x, y){ return !leadBlocked(x, y); }, doorFronts:function(){ var h = personH(); return ORDER.filter(function(k){ return VAR && VAR.boxes[k] && k !== 'build'; }).map(function(k){ var b = VAR.boxes[k]; return {k:k, x:(b[0]+b[2])/2, y:b[3], w:Math.max(70, (b[2]-b[0])*.25), h:h * .55}; }); }, picSrc:function(){ return VAR ? VAR.src : null; }, toScreen:function(x, y){ return {x:view.ox + x*view.s, y:view.oy + y*view.s}; }, drawMs:function(n){ var t = []; for(var i = 0; i < (n || 20); i++){ var a = performance.now(); draw(); t.push(performance.now() - a); } return t; },   /* __YOUR_CREW_LIVES_IN_THE_TOWN__: the measured frame */ ceilRef:function(){ return ceilRef(); }, bargainOf:function(r){ return isBargain(r, S.hallMed); },   /* __THE_BEST_RECRUIT_AT_THE_TOP__ */ traitsIn:function(){ return !!(MEN_TRAITS && BGX); }, turnAt:function(i, ms){ var L = folkList(); return L[i] ? turnOf(L[i], ms) : null; }, crowdCount:function(){ return crowdCount(); }, traitsNow:function(){ return (S.traits||[]).map(function(t){ return t.id; }); }, bagSlots:BAG_SLOTS, where:where, lookAt:lookAt, ready:function(){ return !!(VAR && PIC.day && PIC.day.complete); }, open:open, state:S, buildings:B, tiers:TIERS, offers:OFFERS, order:function(){ return ORDER.slice(); }};
 /* __SEARCH_THE_LOT_ANSWERS__: read only, this place's lot as the button sees it (its own count, what a press will do) */
-try{ window.BohemiaSettlement.lot = function(){ var l = left(); return {key:lotKey(), left:l.left, total:l.total, dead:deadLeft(), why:lotWhyNot(), open:!!document.getElementById('scavgame'), cover:!!document.getElementById('scavcover'),
+try{ window.BohemiaSettlement.lot = function(){ var l = left(); return {key:lotKey(), left:l.left, total:l.total, dead:deadLeft(), why:lotWhyNot(), back:lotBack(), day:(typeof S.mapDay === 'number' ? S.mapDay : null), open:!!document.getElementById('scavgame'), cover:!!document.getElementById('scavcover'),
     sign:(function(){ var sp = ORDER.indexOf('lot') >= 0 ? spotsNow().lot : null; return {word:scavLive() ? 'SCAVENGE' : 'PICKED CLEAN', thing:sp ? sp.variant || 'heap' : null, drawn:!!(sp && sp.drawn), edge:null, pic:sp ? sp.pic : null, glass:sp ? sp.glass : null}; })()}; }; }catch(e){}   /* TOWN THREE: the scavenge ground as drawn (the heap, or the heap picked clean), where it stands on the glass; no plate */
 
 window.addEventListener('message', function(e){

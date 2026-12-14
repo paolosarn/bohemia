@@ -11505,6 +11505,15 @@ GATES = [
      "aside line out, label() back to the first name, the company not handed: each red. N3 (ask row 1000, 'How am I supposed to do this?'): "
      "the Sausage Maker's step and Wendell's wait say to tap the bundle a fight against people leaves on the map, and carcass.json still "
      "makes it; planted 'bag the meat' red. About 4 min (--no-real: under a second)", True),
+    ('EVERY LOT GIVES A TURN', ['node', 'gates/every_lot_gives_a_turn_gate.js'],
+     "SCAVENGE TWO gate, 12/14, ask row 1174(b) (PAOLO 12/14 on his laptop in Homeless: 'i try to search the lot which the minigame broke bc "
+     "it didnt allow me to play it just booted me out idk maybe there was nothing to scavenge'). From his late save (day 52, twelve men) at "
+     "the three sizes of standing screen law 17 (390x844, 844x390, 1920x1080, a mouse on the laptop): L every town with a scavenge ground, a "
+     "real finger on the lot, SEARCH THE LOT opens the game with a lit thing on the glass that stays up 3 s, a phone row sends a man, LEAVE "
+     "before anything dug costs nothing and never says 'found jack shit'; E one thing left still opens; G planted, every spot refused: heaps "
+     "of rubble on open ground; B planted, the block's board will not bake: the same ground with no map cell; W planted, the bake made while he read runs out after the press: his own block's board again; Z picked clean: drawn clean, "
+     "the button's face says when, a press opens no game and YOU (his face) says empty AND when, the days pass and the game opens again. "
+     "About 12 min (--size one of the three, --towns N)", True),
     ('SEARCH THE LOT ANSWERS', ['node', 'gates/search_the_lot_answers_gate.js'],
      "TOWN FIX gate, 11/9, VAMILY rule 438(b) (ask line 524; PAOLO 11/8: 'I pressed search the lot, it says it'll take four hours, I press it and "
      "nothing happens'). MEASURED BEFORE: 8 of the demo's 14 places had a grey, dead lot from the first second (a park, a school, a prison under the "

@@ -1,6 +1,37 @@
 # SCAVENGE TWO -- the handoff block (written only by SCAVENGE TWO; chat opened 11/10 by the coordinator for rule 444(c); newest on top)
 
-SCAVENGE TWO (scavenge-two-01gkdyuw, session_01GKDyuwd9J5VgYGseoRfqTe): 11/10 LATEST -- [scavenge rhythm] (rule 444(c), Paolo 11/10: 'the scavenge mini game
+SCAVENGE TWO (session_01GKDyusi6LE1tQSMovPFcbm): 12/14 LATEST -- [lot turn] (ask row 1174(b); Paolo 12/14 on his laptop in Homeless: 'i try to search the
+lot which the minigame broke bc it didnt allow me to play it just booted me out idk maybe there was nothing to scavenge') BUILT, BUILD 12/14j - EVERY LOT GIVES A TURN,
+SEEN IN PICTURES FROM HIS LATE SAVE AT THREE SIZES, NOT YET IN HIS HANDS. Record: records/BOHEMIA_SCAVENGE_TWO_EVERY_LOT_GIVES_A_TURN_12_14_26.md.
+
+WHAT WAS WRONG (found from his late save, every camp's lot at 390x844, 844x390 and 1920x1080, and his laptop's 1917x863 from every cell
+around Homeless): three ways the game opened and closed with no turn, all three ending in YOU's 'Four hours of digging, and we found jack
+shit', the line he read as 'maybe there was nothing to scavenge': (1) NOTHING ON THE GLASS (reproduced: Trades, the phone on its side,
+zero of the lot's things on the glass; the page came up 'empty' and closed itself in two beats); (2) the block's board would not bake (the
+page closed, the town searched the quick way); (3) LEAVE (or the phone's back arrow, which is LEAVE) before anything was dug spent the four
+hours and said the same line. And an empty lot stayed empty for the rest of the game and never said when.
+
+WHAT IS IN THE GAME NOW (TAB: RUN, a camp's junk ground, 'Search the lot'):
+- slices/BOHEMIA_SCAVENGE.html __EVERY_LOT_GIVES_A_TURN__: (1) the view goes to the board's own things; failing that, heaps of rubble on open
+  ground in front of the crew (never a tile a house in front draws over; dirt before asphalt); a thin view (under three of a fuller lot)
+  widens to more; (2) the bake made while he read (34 to 47 s at 4x, against its 45 s line) runs out after the press: his own block's board is baked
+  again; a board that will not bake is dealt again on the same ground with no map cell, then the suburb. window.__SCAV_PLANT
+  {noSpots} / {noBoard} / {warmDies: ms} for the gate.
+- slices/BOHEMIA_SETTLEMENT_SCREEN.html: (3) LEAVE before a dig costs nothing ('We walked off before anybody dug, so it cost nothing.');
+  __THE_LOT_COMES_BACK__: one thing back on a picked lot every LOT_BACK_DAYS (2) of the map's days from the first thing taken; picked clean
+  the heap is drawn clean, the button says 'back in 2 days', YOU (his face) says empty AND when, a press opens no game.
+- slices/bohemia_lot_words.js: the lot's words by id (rule 644), filled by engine/bohemia_money_words.js fill. draft:true.
+
+GATES: EVERY LOT GIVES A TURN (new, registered) 25/0 at each of the three sizes (planted: no spots, no board, the early bake running out).
+THE SCAVENGE GAME IS PART OF THE GAME 12/0 and SCAVENGE IS THE RHYTHM 42/0 run alone (three at once on 4 cores: beat taps missed, timing).
+SEARCH THE LOT ANSWERS demo 31/1, its red leg (S sideways) 16/0 alone on mine and on main. DEMO BUILD 25/0, HANDOFF 10/0, PAGES PUBLISH 31/0.
+RED ON MAIN TOO (same on a clean main): THE LOT IS BAKED WHILE HE READS W1 (PLUMBER's: the bake behind the town takes 34 to 47 s at 4x
+against its own 45 s line), THE SETTLEMENT SCREEN (a shop strip timeout before its lot legs), TOWN WORDS 7/3, GATE REGISTRY 6/1.
+ROUTED: TUNING (LOT_BACK_DAYS), WORDS (the lot's words), WIDE ONE (1174(a), the town framed elsewhere after the lot), WORLD (the lot ledger is
+not saved: a reload gives every lot back whole).
+NEXT, ONLY ON HIS WORD.
+
+SCAVENGE TWO (scavenge-two-01gkdyuw, session_01GKDyuwd9J5VgYGseoRfqTe): 11/10 EARLIER -- [scavenge rhythm] (rule 444(c), Paolo 11/10: 'the scavenge mini game
 needs a little more love. I feel the skeleton, I appreciate it, but it's not rhythm based; out of everything I want that to be the most
 rhythm based minigame'; ask lines 570, 324, 333; rules 441, 426(b), 438) BUILT, BUILD 11/10r - SCAVENGE IS THE RHYTHM, NOT YET SEEN.
 Record (with the research): records/BOHEMIA_SCAVENGE_TWO_THE_BLOCK_PLAYS_THE_SONG_11_10_26.md.

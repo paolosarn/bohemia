@@ -432,7 +432,7 @@ const srv = http.createServer((rq, rs) => {
     const face = b ? (b.querySelector('em') || {}).textContent : null, live = b && !b.disabled, n0 = (window.__settleLog || []).length;
     if (b) b.click();
     const said = document.querySelector('#sbody .say p') ? document.querySelector('#sbody .say p').textContent : '', no = (window.__settleLog || []).slice(n0).some(m => m.act === 'scavenge-no');
-    return (/took it all|picked clean/.test(said) && no ? 'picked clean' : 'not') + (live && face === 'nothing left' ? ', says so' : ', ' + (live ? 'face ' + face : 'shut')) + (document.getElementById('scavgame') ? ', A GAME OPENED' : ''); });
+    return (/took it all|picked clean/.test(said) && no ? 'picked clean' : 'not') + (live && (face === 'nothing left' || /^back in /.test(face)) ? ', says so' : ', ' + (live ? 'face ' + face : 'shut')) + (document.getElementById('scavgame') ? ', A GAME OPENED' : ''); });
   ok('scavenge finds one thing or nothing, never a pile', paid.logs.length === paid.n && paid.logs.every(f => f === 1), paid.logs.join(''));
   ok('  and the lot runs out, and a press says so (never a grey button)', clean === 'picked clean, says so' && paid.n === 6 && !paid.frame, paid.n + ' paid of ' + handed.filter(h => h.got).length + ' handed back, shelf says ' + clean);
   /* RUN TWO [the scavenge button] 10/18: every find is ONE of the six supplies, named, out of YOUR mouth under your face */
