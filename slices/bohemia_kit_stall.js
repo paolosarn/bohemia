@@ -80,5 +80,22 @@
     window.__KIT_DID = { price: o.price, uid: it.uid, n: ((window.__KIT_DID || {}).n | 0) + 1 };
     H.sfx('pickup'); H.refresh();
   }
-  root.BohemiaKitStall = { attach: function (host) { H = host; }, line: line, offer: offer, data: function () { return F; } };
+  /* STORE FIVE 12/15 (VAMILY rule 659(a)(b)): the stall draws the roll's row with its four keys (BUY 1, BUY MAX) like every good and asks
+     here for n rolls at once; each roll is its own piece in its own slot, the money and the slot checked before each one */
+  function buyN(n) {
+    var S = H.S(), K = root.BohemiaFieldKit, got = 0, cost = 0, stop = null;
+    for (var i = 0; i < Math.max(0, n | 0); i++) {
+      var o = offer();
+      if (!o || !o.inStock || o.left <= 0) { stop = 'gone'; break; }
+      if (H.full()) { stop = 'full'; H.teach(); break; }
+      if (H.bats() < o.price) { stop = 'poor'; break; }
+      var it = K.newKit(F, 'roll', { seed: key(), place: S.place.name, paid: o.price, day: H.day(), at: Date.now() + i });
+      H.pay(o.price, 'stall:kit'); H.stash(it); took();
+      H.post('buyKit', { cost: o.price, kit: it.kit, uid: it.uid });
+      got++; cost += o.price;
+      window.__KIT_DID = { price: o.price, uid: it.uid, n: ((window.__KIT_DID || {}).n | 0) + 1 };
+    }
+    return { n: got, cost: cost, stop: stop, said: got ? W('stall_bought') : stop === 'full' ? W('stall_full') : stop === 'gone' ? W('stall_gone') : null };
+  }
+  root.BohemiaKitStall = { attach: function (host) { H = host; }, line: line, offer: offer, data: function () { return F; }, words: W, buy: buyN };
 })(typeof window !== 'undefined' ? window : this);

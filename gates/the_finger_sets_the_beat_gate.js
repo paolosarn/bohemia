@@ -12,9 +12,11 @@
    pays after each tap), and each double tap is two real touches stamped 150 ms apart by the phone's own input clock (CDP's timestamp).
    LEGS (the demo upright, a NEW GAME, the first town's stall; the end screen on its own page)
      B1 three double taps on the tape roll's BUY: three rolls bought
-     B2 one tap alone buys nothing (it lights the box); two taps 700 ms apart by the finger buy nothing
+     B2 RE-AIMED 12/15 by STORE FIVE (VAMILY rule 659(b): 'buy 1 never asks'): one tap alone buys ONE roll; two taps 700 ms apart by the
+        finger are two presses and buy two (two taps 150 ms apart by the finger stay one press, B1)
      L1 the end screen: three double taps on the first piece on the ground: three pieces taken into the stash
-     P1 PLANTED (the old clock, the handling time): B1's three double taps buy at most one, and L1's take at most one; the leg sees it
+     P1 PLANTED (the old clock, the handling time): B1's three double taps are handled 500 ms apart, so each tap is its own press and they
+        buy MORE than three (RE-AIMED 12/15: under rule 659 one tap buys), and L1's take at most one; the leg sees it
      Z  nothing threw
    node gates/the_finger_sets_the_beat_gate.js   (about 2 min)
    ========================================================================== */
@@ -110,13 +112,13 @@ async function loot(browser, page) {
   const A = await stall(false);
   ok('B1 the stall, a slowed phone (every tap handled 500 ms late): three double taps on the tape roll\'s BUY, 150 ms apart by the finger, buy three rolls', !!A.at && A.b1 - A.b0 === 3,
     JSON.stringify({ bought: A.b1 - A.b0, why: A.why || null }));
-  ok('B2 one tap alone buys nothing (it lights the box); two taps 700 ms apart by the finger buy nothing', A.one === 0 && A.slow === 0, JSON.stringify({ one: A.one, slow: A.slow }));
+  ok('B2 one tap alone buys one (rule 659(b)); two taps 700 ms apart by the finger are two presses, two rolls', A.one === 1 && A.slow === 2, JSON.stringify({ one: A.one, slow: A.slow }));
   const browser = await chromium.launch();
   const L = await loot(browser, SPOILS);
   ok('L1 the end screen, the same slowed phone: three double taps on the first piece on the ground take three pieces into the stash', L.ground >= 3 && L.s1 - L.s0 === 3, JSON.stringify({ took: L.s1 - L.s0, ground: L.ground, why: L.why || null }));
   const PA = await stall(true), PL = await loot(browser, OLD(SPOILS));
-  ok('P1 PLANTED (the old clock: each tap timed by when the page handled it): the stall\'s three double taps buy at most one and the end screen\'s take at most one; the leg sees it',
-    PA.planted && PA.b1 - PA.b0 <= 1 && PL.s1 - PL.s0 <= 1, JSON.stringify({ planted: PA.planted, bought: PA.b1 - PA.b0, took: PL.s1 - PL.s0 }));
+  ok('P1 PLANTED (the old clock: each tap timed by when the page handled it): the stall\'s three double taps buy more than three and the end screen\'s take at most one; the leg sees it',
+    PA.planted && PA.b1 - PA.b0 > 3 && PL.s1 - PL.s0 <= 1, JSON.stringify({ planted: PA.planted, bought: PA.b1 - PA.b0, took: PL.s1 - PL.s0 }));
   const errs = [].concat(A.errs, L.errs);
   ok('Z nothing threw', errs.length === 0, errs.slice(0, 2).join(' | '));
   await browser.close(); try { fs.rmSync(TMP, { recursive: true, force: true }); } catch (e) {}

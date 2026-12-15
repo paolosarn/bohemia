@@ -9,6 +9,9 @@
    NOW (__SELL_AT_THE_STALL__, __WHAT_YOU_SELL_SITS_ON_THEIR_SHELF__): BUY and SELL side by side on every line, a battery and the
    count; one tap lights a box, two quick taps do it; what he sold buys back at what it paid, here and at the shops.
 
+   RE-AIMED 12/15 by STORE FIVE to VAMILY rule 659 (Paolo 12/15: 'every good ductape medicine food should have the option to buy 1 or
+   buy the max and before you buy the max it confrims'): a line is FOUR keys, BUY 1, BUY MAX, SELL (1, or the handful a battery buys)
+   and SELL ALL; BUY 1 and SELL act on one tap (two quick taps are one press); the most and a hungry sale ask first in the row.
    LEGS, on the demo through Church's door, an upright phone, REAL taps:
      T1 *** BUY AND SELL SIDE BY SIDE *** every line of a calm stall: a BUY box and a SELL box, each a battery and a count, 44 points
         tall at least; selling pays under buying, unit for unit, on every line
@@ -84,15 +87,17 @@ const COUNT = { food: 'food', meds: 'meds', rounds: 'rounds', tape1: 'tape', tap
     const A = await read(sf);
     /* T1 */
     const t1bad = A.rows.filter(r => !(r.buy.p >= 1 && r.sell.k >= 1 && r.sell.p >= 1 && r.sell.p / r.sell.k < r.buy.p / r.buy.k));
-    const boxesOk = A.lines.length >= 3 && A.lines.every(l => l.boxes.length === 2 && l.boxes[0].side === 'buy' && l.boxes[1].side === 'sell' && l.boxes.every(b => b.h >= 44 && b.icon && /\d/.test(b.n)));
+    const boxesOk = A.lines.length >= 3 && A.lines.every(l => l.boxes.length === 4 && ['buy', 'buymax', 'sell', 'sellall'].every((sd, i) => l.boxes[i].side === sd) && [l.boxes[0], l.boxes[2]].every(b => b.h >= 44 && b.icon && /\d/.test(b.n)));   /* RE-AIMED 12/15 (rule 659(a)): four keys */
     ok('*** T1 BUY AND SELL SIDE BY SIDE *** (the ' + op + ' of ' + A.traits.join('+') + ' calm: ' + A.rows.map(r => r.key + ' ' + r.buy.p + '/' + r.sell.k + ' for +' + r.sell.p).join(', ') + ')',
       op === 'stall' && boxesOk && A.rows.length === A.lines.length && !t1bad.length, t1bad.map(r => r.key).join(',') || (boxesOk ? '' : JSON.stringify(A.lines[0])));
     /* T2 */
+    /* RE-AIMED 12/15 (rule 659(b)(e)): ONE TAP DOES IT, IN PLACE: one tap on SELL sells the key's handful, the strip says so, no line moves, the keeper says nothing new */
+    const mk = A.rows.find(r => r.key === 'meds');
     await tapEl(sf, P, box('meds', 'sell'), 1);
     const B = await read(sf);
     const moved = A.lines.filter((l, i) => !B.lines[i] || l.r.some((v, j) => Math.abs(v - B.lines[i].r[j]) > 1)).map(l => l.key);
-    ok('*** T2 ONE TAP LIGHTS IT *** (lit ' + B.lit.join(',') + '; the strip "' + B.strip.slice(0, 70) + '"; meds ' + A.sup.meds + ' -> ' + B.sup.meds + ', moved ' + (moved.join(',') || 'nothing') + ', the keeper the same ' + (A.say === B.say) + ')',
-      B.lit.length === 1 && B.lit[0] === 'meds:sell' && /^Sell /.test(B.strip) && B.sup.meds === A.sup.meds && B.bats === A.bats && !moved.length && A.say === B.say);
+    ok('*** T2 ONE TAP DOES IT *** (the strip "' + B.strip.slice(0, 70) + '"; meds ' + A.sup.meds + ' -> ' + B.sup.meds + ' (the key ' + mk.sell.k + ' for ' + mk.sell.p + '), batteries ' + A.bats + ' -> ' + B.bats + ', moved ' + (moved.join(',') || 'nothing') + ', the keeper the same ' + (A.say === B.say) + ')',
+      /^Sold /.test(B.strip) && B.sup.meds === A.sup.meds - mk.sell.k && B.bats === A.bats + mk.sell.p && !moved.length && A.say === B.say);
     /* T3 one of each */
     /* PLUMBER 8 11/10: re-aimed to ORIGINS (records/target/bb/origins.json supplies, rolled_per_game: tape full 40, thin 20, bare 10):
        a fresh company may start with 20 rolls or fewer, so after the one roll's sale the stack of twenty is rightly off; the bag is
@@ -101,7 +106,7 @@ const COUNT = { food: 'food', meds: 'meds', rounds: 'rounds', tape1: 'tape', tap
     const t3 = [];
     for (const r of A.rows) {
       const pre = await read(sf), pr = pre.rows.find(x => x.key === r.key), c = COUNT[r.key], per = r.per || 1;
-      await tapEl(sf, P, box(r.key, 'sell'), 2);
+      await tapEl(sf, P, box(r.key, 'sell'), 1);   /* RE-AIMED 12/15 (rule 659(b)): one tap sells */
       const post = await read(sf);
       t3.push({ key: r.key, k: pr.sell.k * per, p: pr.sell.p, dc: (pre.sup[c] | 0) - (post.sup[c] | 0), db: post.bats - pre.bats, back: (post.rows.find(x => x.key === r.key) || {}).buy });
     }
@@ -109,10 +114,10 @@ const COUNT = { food: 'food', meds: 'meds', rounds: 'rounds', tape1: 'tape', tap
     /* T4 back at what they paid: the meds */
     const m0 = await read(sf), mr = m0.rows.find(x => x.key === 'meds'), sold = t3.find(x => x.key === 'meds');
     const cap = m0.lines.find(l => l.key === 'meds').boxes[0].cap;
-    await tapEl(sf, P, box('meds', 'buy'), 2);
+    await tapEl(sf, P, box('meds', 'buy'), 1);   /* RE-AIMED 12/15 (rule 659(b)): one tap takes it back */
     const m1 = await read(sf);
-    ok('*** T4 BACK AT WHAT THEY PAID *** (BUY said "' + cap + '" at ' + mr.buy.p + ', the sale was ' + (sold && sold.k) + ' for +' + (sold && sold.p) + '; two taps: meds ' + m0.sup.meds + ' -> ' + m1.sup.meds + ', batteries ' + m0.bats + ' -> ' + m1.bats + ')',
-      cap === 'BACK' && mr.buy.back && mr.buy.p === sold.p && m1.sup.meds === m0.sup.meds + sold.k && m0.bats - m1.bats === sold.p);   /* the handful he sold, all of it back */
+    ok('*** T4 BACK AT WHAT THEY PAID *** (BUY said "' + cap + '" at ' + mr.buy.p + ', the sale was ' + (sold && sold.k) + ' for +' + (sold && sold.p) + '; one tap: meds ' + m0.sup.meds + ' -> ' + m1.sup.meds + ', batteries ' + m0.bats + ' -> ' + m1.bats + ')',
+      /^BACK\b/.test(cap) && mr.buy.back && mr.buy.p === sold.p && m1.sup.meds === m0.sup.meds + sold.k && m0.bats - m1.bats === sold.p);   /* the handful he sold, all of it back */
     /* T5 a sick town */
     await sf.evaluate(() => { const c = document.getElementById('close'); if (c) c.click(); BohemiaSettlement.open({ traits: ['sickness'] }); }); await P.waitForTimeout(600);
     await openIt(sf, P, 'stall');
@@ -126,12 +131,13 @@ const COUNT = { food: 'food', meds: 'meds', rounds: 'rounds', tape1: 'tape', tap
     await sf.evaluate(() => { const c = document.getElementById('close'); if (c) c.click(); BohemiaSettlement.open({ traits: [] }); }); await P.waitForTimeout(400);
     await openIt(sf, P, 'stall');
     const w0 = await read(sf);
+    /* RE-AIMED 12/15 (rule 659(c) with 242(a)): the sale that leaves them hungry asks first, in the row; YES sells */
     await tapEl(sf, P, box('food', 'sell'), 2);
-    const w1 = await read(sf), warnT = await sf.evaluate(() => (document.querySelector('#stallstrip .st-warn') || {}).textContent || '');
-    await P.waitForTimeout(500); await tapEl(sf, P, box('food', 'sell'), 2);
+    const w1 = await read(sf), warnT = await sf.evaluate(() => { const l = document.querySelector('#sbody .act.gr.asking[data-key=food]'); return l ? l.querySelector('.saskq').textContent : ''; });
+    await P.waitForTimeout(500); await tapEl(sf, P, '#sbody .act.gr[data-key=food] .sa.yes', 1);
     const w2 = await read(sf);
-    ok('*** T6 THE WARNING *** (' + crew + ' men, ' + w0.sup.food + ' nights: the first two taps "' + warnT + '", food ' + w1.sup.food + '; the next two: food ' + w2.sup.food + ', batteries ' + w1.bats + ' -> ' + w2.bats + ')',
-      w0.rows.find(x => x.key === 'food').warns && /less than tonight/.test(warnT) && w1.sup.food === w0.sup.food && w2.sup.food < w1.sup.food && w2.bats > w1.bats);
+    ok('*** T6 THE WARNING *** (' + crew + ' men, ' + w0.sup.food + ' nights: the first press asks "' + warnT + '", food ' + w1.sup.food + '; YES: food ' + w2.sup.food + ', batteries ' + w1.bats + ' -> ' + w2.bats + ')',
+      w0.rows.find(x => x.key === 'food').warns && /hungry/.test(warnT) && w1.sup.food === w0.sup.food && w2.sup.food < w1.sup.food && w2.bats > w1.bats);
     /* G1 his gear on the armourer's shelf */
     await sf.evaluate(() => { const c = document.getElementById('close'); if (c) c.click(); });
     const put = await sf.evaluate(() => { const S = BohemiaSettlement.state, src = (S.stock.armourer || []).slice(0, 3); if (src.length < 3) return null;

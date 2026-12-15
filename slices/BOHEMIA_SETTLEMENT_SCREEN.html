@@ -258,7 +258,7 @@ html body #sheet.hside.hstation.on #sbody:has(> .hpaint) > .acts,html body #shee
 #sheet.shopping{scroll-padding-bottom:206px}   /* a piece brought into view is never left behind the strip */
 .ss-facts{height:44px;overflow:hidden;display:flex;flex-direction:column;gap:4px}
 #sheet.stalling{scroll-padding-bottom:80px}
-.stallstrip .ss-facts{height:58px;gap:2px}.stallstrip .ss-facts>*{flex-shrink:0}.stallstrip .ss-facts:has(>.ss-said)>.st-what{display:none}#sheet.ns-d1.stalling .stallstrip .ss-facts:has(>.ss-said){min-height:30px}   /* __NO_LINE_UNDER_ANOTHER__ (FIXES 4 11/27, ask row 777 FOUND BY EYES: after a buy 'Bought. You have 22 nights of food.' showed its top half, the price line's box over its foot): MEASURED on the demo upright, the said line needs 16 px and the fixed 58 px box squeezed it to 7 under the 49 px price line (on its side, the dense sheet's 30 px cap, to 0). Now no line in the box shrinks, and while a said line is in it the said line stands alone (the price line says the same 'You have' and comes back with his next tap). The box keeps its 58 px: AMENDED the same round, a first cut let the box grow to 67 px while the said line showed, and THE WAGON AND THE SIX measured what that costs a finger: his next tap cleared the line, the box shrank, the list moved, and the second of two quick taps on SIX ROUNDS landed on the roll of tape (rounds +0; +6 with the box fixed). On the dense sheet (the no-scroll layout's 30 px cap, its box as tall as its lines) the box holds its 30 px while the said line shows, as it did with the price line in it */.stallstrip .st-what{font-size:12px;line-height:1.35;color:#e8dcc4}.stallstrip .st-warn{font-size:12px;line-height:1.3;color:#e07a5f}
+.stallstrip .ss-facts{height:58px;gap:2px}.stallstrip .ss-facts>*{flex-shrink:0}.stallstrip .ss-facts:has(>.ss-said)>.st-what{display:none}#sheet.ns-d1.stalling .stallstrip .ss-facts:has(>.ss-said){min-height:30px}.stallstrip .ss-facts>:empty{display:none}html body .stallstrip .ss-facts:has(>.ss-said:empty)>.st-what:not(:empty){display:block}   /* STORE FIVE 12/15 (rule 659): the strip's three lines are made once; an empty said line leaves the why of a question (BUY MAX's 'That is all you can carry.') standing */   /* __NO_LINE_UNDER_ANOTHER__ (FIXES 4 11/27, ask row 777 FOUND BY EYES: after a buy 'Bought. You have 22 nights of food.' showed its top half, the price line's box over its foot): MEASURED on the demo upright, the said line needs 16 px and the fixed 58 px box squeezed it to 7 under the 49 px price line (on its side, the dense sheet's 30 px cap, to 0). Now no line in the box shrinks, and while a said line is in it the said line stands alone (the price line says the same 'You have' and comes back with his next tap). The box keeps its 58 px: AMENDED the same round, a first cut let the box grow to 67 px while the said line showed, and THE WAGON AND THE SIX measured what that costs a finger: his next tap cleared the line, the box shrank, the list moved, and the second of two quick taps on SIX ROUNDS landed on the roll of tape (rounds +0; +6 with the box fixed). On the dense sheet (the no-scroll layout's 30 px cap, its box as tall as its lines) the box holds its 30 px while the said line shows, as it did with the price line in it */.stallstrip .st-what{font-size:12px;line-height:1.35;color:#e8dcc4}.stallstrip .st-warn{font-size:12px;line-height:1.3;color:#e07a5f}
 .stallstrip .ss-said{white-space:normal}
 #sheet .act.stline,#sheet .act.tgline{padding:4px 6px 4px 8px;gap:6px}
 #sheet .act.stline .stl,#sheet .act.tgline .stl{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;line-height:1.15}
@@ -281,6 +281,36 @@ html body #sheet.hside.hstation.on #sbody:has(> .hpaint) > .acts,html body #shee
 #sheet .slot.dear>em.money{color:#ff6a4d!important}#sheet .ss-acts>.act.poor>em{color:#b0301a}   /* the shelf's and the strip's price over his purse */
 #sheet #shopstrip .ss-acts>.act>span{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.15}   /* a second line before a cut: 'Buy it and wear it' whole */
 #sheet .act.stline .sb.sel,#sheet .act.tgline .sb.sel{outline:2px solid #f4cf7c;outline-offset:-1px;box-shadow:0 0 0 2px rgba(244,207,124,.35),inset 0 0 8px rgba(244,207,124,.3)}
+/* __ONE_ROW_A_GOOD__ (STORE FIVE 12/15, VAMILY rule 659): every row of the stall, one good: its picture, its name, four keys in one box
+   (BUY 1, BUY MAX | SELL 1, SELL ALL), and the question asked in that same box (its keys' place, its keys' size: nothing moves) */
+#sheet .act.gr{display:flex;align-items:center}
+#sheet .act.gr>.pk{flex:none}
+#sheet .act.gr .stl small[hidden],#sheet .act.gr .stl .sw[hidden]{display:none}
+#sheet .act.gr .skw{flex:none;position:relative;margin-left:auto;height:44px}#sheet .act.gr .skw>.sask{position:absolute;inset:0;height:44px}   /* the question stands over the keys' own box and is never what sizes it */
+#sheet .act.gr .sk{display:flex;align-items:center;gap:3px}
+#sheet .act.stline.gr .sk .sb,#sheet .act.tgline.gr .sk .sb{flex:0 0 50px;width:50px;height:44px;min-width:0}
+#sheet .act.gr .sk .sb.sell{margin-left:6px}
+#sheet .act.gr .sk .sb small.cap{display:block;max-width:48px;white-space:normal;text-align:center;line-height:10px;letter-spacing:.3px;overflow-wrap:anywhere}
+html body #sheet .act.gr .sk .sb small.cap.hand{display:inline-flex;align-items:center;justify-content:center;gap:1px;white-space:nowrap;overflow-wrap:normal;letter-spacing:0!important;max-width:none;font-size:9px!important}#sheet .act.gr .sk .sb small.cap .sbg{width:9px;height:9px;image-rendering:pixelated;flex:none}
+#sheet .act.gr .sk .sb .sp{font-size:14px}#sheet .act.gr .sk .sb .sp .n{font-weight:bold}
+#sheet .act.gr .sk .sb .sp.sg{font-size:15px}#sheet .act.gr .sk .sb small.sgot .n{font-weight:normal}
+#sheet .act.gr .sask{visibility:hidden;display:flex;align-items:center;gap:3px;min-width:0}
+#sheet .act.gr.asking .sk{visibility:hidden}
+#sheet .act.gr.asking .sask{visibility:visible}
+#sheet .act.gr .saskq{flex:1 1 auto;min-width:0;font-size:11px;line-height:12px;color:inherit;text-align:right;overflow-wrap:break-word;padding-right:4px}
+#sheet .act.gr .sa{flex:0 0 50px;width:50px;height:44px;padding:0;border:1px solid rgba(42,34,26,.6);border-radius:3px;font:inherit;font-size:11px;letter-spacing:1px;font-weight:bold;cursor:pointer;box-shadow:inset 0 1px 3px rgba(42,34,26,.35)}
+#sheet .act.gr .sa.yes{background:rgba(244,207,124,.9);color:#1f1710}
+#sheet .act.gr .sa.no{background:rgba(255,250,236,.45);color:#1f1710}
+/* nothing grows under his finger (rule 659(e), measured on his late save upright: the strip's said line came and went and the sheet,
+   standing on the glass's foot, rose and fell 15 to 58 px with it): the strip under the rows is one height in every fit, two lines,
+   and scrolls inside itself if a longer language needs more (law 18); a supply row keeps the line its THEY NEED IT word stands on */
+html body #sheet.stalling .stallstrip .ss-facts{height:40px!important;min-height:40px!important;max-height:40px!important;overflow-y:auto!important;overflow-x:hidden!important}
+html body #sheet.stalling .stallstrip{flex:none}html body #sheet.stalling #sbody .acts>.stallstrip{position:sticky!important;bottom:0!important;z-index:3;background:rgba(15,16,19,.96)!important;box-shadow:0 -6px 10px rgba(0,0,0,.5)!important}   /* what just happened stays on the glass while the list moves under it */
+#sheet .act.stline.gr:not(.stgline) .stl .sw[hidden]{display:block!important;visibility:hidden}
+/* a narrow glass (the phone upright): the name has the row's whole width and the four keys stand under it, right-aligned, so a name
+   is never squeezed into a column a word wide (measured: rows 90 to 160 px tall with the keys beside a 85 px name) */
+@media (min-width:1200px){#sheet .act.stline.gr .sk .sb,#sheet .act.tgline.gr .sk .sb{flex-basis:60px;width:60px;height:48px}#sheet .act.gr .skw,#sheet .act.gr .skw>.sask{height:48px}#sheet .act.gr .sa{flex-basis:60px;width:60px;height:48px}#sheet .act.gr .sk .sb small.cap{max-width:58px;font-size:10px}#sheet .act.gr .saskq{font-size:13px;line-height:14px}html body #sheet.stalling .act.gr .sk .sb small.cap.hand{font-size:10px!important}}   /* his widescreen (law 17): the keys a size up, never a strip of crumbs */
+@media (max-width:520px){#sheet .act.gr{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-auto-rows:auto;column-gap:6px;row-gap:0;align-items:center}#sheet .act.gr>.pk{grid-column:1;grid-row:1 / span 4;align-self:center}#sheet .act.gr .stl{display:contents}#sheet .act.gr .stl>.stn{grid-column:2 / 4;grid-row:1}#sheet .act.gr .stl>small,#sheet .act.gr .stl>.sw{grid-column:2;align-self:start}#sheet .act.gr .skw{grid-column:3;grid-row:2 / span 3;align-self:center;display:flex;justify-content:flex-end}#sheet .act.stline.gr:not(.stgline) .stl .sw[hidden]{display:none!important}}
 #sheet .slot.yours{border-color:#9fc38f}
 #sheet .slot .ys{position:absolute;left:3px;top:2px;font-size:7px;letter-spacing:.4px;color:#9fc38f;text-shadow:0 1px 0 #000;line-height:1}
 .ss-facts .ss-title{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden}
@@ -411,6 +441,7 @@ html.heard-in-phone #heard{display:none}   /* SWEEP ONE __THE_LINE_GOES_IN_THE_P
 <script src="bohemia_card_words.js"></script>  <!-- SAY LESS TWO 12/15 (rule 661, rule 644): a card's own words by id -->  <!-- SCAVENGE TWO 12/14 (ask row 1174(b), rule 644): the lot's words by id, and when it fills again -->
 
 <script src="../engine/bohemia_money_words.js"></script>  <!-- ECONOMY NINE 12/6: before the yard and the camp book, whose words fill through it (slices/bohemia_town_yard.js, engine/bohemia_camp.js word) -->  <script src="../engine/bohemia_shelf_odds.js"></script>  <script src="../engine/bohemia_dog_belt.js"></script>  <script src="bohemia_dog_stall.js"></script>  <script src="../engine/bohemia_field_kit.js"></script>  <script src="bohemia_kit_stall.js"></script>  <!-- HARVEST TWO (rule 654): the scrounged field dressing roll at the stall -->  <script src="bohemia_town_yard.js"></script>  <!-- ARMORY 4 (rule 503): the shelf reads the town's own shops; a piece with Battle Brothers' own rarity rolls its own -->
+<script src="bohemia_shop_words.js"></script>  <!-- STORE FIVE 12/15 (rule 659, rule 644): the stall's rows, keys and asks by id -->
 <script src="../engine/bohemia_goodbros.js"></script>
 <script src="../engine/bohemia_names.js"></script>  <!-- PEOPLE [the names wired in]: every recruit and keeper named from the county's mix, the name reads as the face -->
 <script src="../engine/bohemia_arrivaltraits.js"></script>
@@ -1173,7 +1204,7 @@ function shopStripFill(k, el){
     if(poor){ bw.classList.add('poor'); bs.classList.add('poor'); }   /* __THE_PRICE_AT_A_GLANCE__: both buys say the price, red when it is more than he holds */
   } else {
     var kept = !isJunk(it), back = sellBack(it), sr = back > 0 ? sellRead(it, back) : null;
-    if(!(back > 0)){ var nb = act('No sale', it.kind === 'meat' ? (meatRefused(it) === 'refused' ? 'not here' : 'stew pots') : 'not here', function(){}, true); nb.setAttribute('aria-label', 'No sale: nobody in this town buys it' + (it.kind === 'meat' && meatRefused(it) !== 'refused' ? ', the stew pots do' : '')); nb.id = 'sellit'; a.appendChild(nb); }   /* ECONOMY ELEVEN (rule 522(d)). draft:true */
+    if(!(back > 0)){ var nb = act('No sale', 'not here', function(){}, true); nb.setAttribute('aria-label', 'No sale: nobody in this town buys it');   /* STORE FIVE (rule 659(f)): no stew pot is ever asked for */ nb.id = 'sellit'; a.appendChild(nb); }   /* ECONOMY ELEVEN (rule 522(d)). draft:true */
     else { var sb = act('Sell it', sr ? sr.word + ' \u00b7 ' + moneyWord(back) : moneyWord(back), function(){ shopSell(k, it); }); sb.id = 'sellit'; if(sr){ sb.classList.add(sr.green ? 'gain' : 'loss'); sb.setAttribute('aria-label', 'Sell it for ' + moneyWord(back) + ', ' + sellWords(sr)); } a.appendChild(sb); }   /* __THE_SELL_SAYS_WHAT_IT_MAKES__ */
     var kb = act(kept ? 'Let it go with the junk' : 'Keep it', kept ? 'SELL THE JUNK takes it' : 'never sold as junk', function(){
       it.keep = !kept; bagSave(); post('keep', {item:it.id, keep:it.keep}); S.shopSaid = kept ? 'It goes with the junk next time.' : 'Kept. SELL THE JUNK leaves it alone.'; shopRefresh(k); });
@@ -1669,7 +1700,9 @@ function shopArrows(box){
   /* UI 9's own measure (nothing runs past its box); the sheet's own most height (72% of the glass) keeps it on the glass, and its
      place is not read here because it slides in */
   function fits(sh){ return !over(sh) && !over(document.getElementById('sbody')); }
-  function strip(){ var sh = sheet(); if (!sh) return; [].forEach.call(sh.querySelectorAll('.ui3-whole'), function(e){ e.classList.remove('ui3-whole'); }); sh.classList.remove(TIGHT);
+  /* STORE FIVE 12/15 (rule 659(e)): keep: the same sheet is still open and only its words changed (a sale, a count chip, a said line):
+     its fitted step stays on, so the sheet he is pressing never stands for a frame without it (the 32 px jump on his laptop) */
+  function strip(keep){ var sh = sheet(); if (!sh) return; [].forEach.call(sh.querySelectorAll('.ui3-whole'), function(e){ e.classList.remove('ui3-whole'); }); if (!keep) sh.classList.remove(TIGHT);
     [].forEach.call(sh.querySelectorAll('[data-u4hole]'), function(e){ e.removeAttribute('data-u4hole'); e.style.removeProperty('--u4r'); }); }
   /* ==== __THE_FULLEST_HALL_FITS__ (UI FOUR 11/17, ask row 612's last spot, rule 402 as amended 11/7): one more step, smaller, when UI
      9's last step still did not fit. RETIRED FOR THE HALL 12/6 (UI TWELVE, VAMILY rule 558, Paolo 12/6: 'it gets scrunched down and it
@@ -1693,6 +1726,7 @@ function shopArrows(box){
     (document.head || document.documentElement).appendChild(t); })();
   function tightStall(sh){
     var acts = sh.querySelector('#sbody .acts'); if (!acts) return false;
+    if (innerWidth <= innerHeight) return false;   /* STORE FIVE 12/15: the step is the phone on its side's (its rules are landscape only); upright the sheet scrolls (rule 643(c)) and carries no step it does not use */
     if (!sh.classList.contains(TIGHT)) { sh.classList.add(TIGHT); LOG.tight = (LOG.tight | 0) + 1; }
     var n = acts.querySelectorAll(':scope > .stline').length, cols = String(getComputedStyle(acts).gridTemplateColumns || '').split(' ').filter(Boolean).length;
     if (cols === 2 && n % 2 === 1 && innerWidth > innerHeight) { acts.dataset.u4hole = '1'; acts.style.setProperty('--u4r', String((n + 1) / 2)); }
@@ -1721,7 +1755,15 @@ function shopArrows(box){
     /* (UI 9 measures again only when the count of its pieces changes, its own signature; a word that redraws in place is not a
        new shape, so nothing here is undone for it) */
     var n0 = -1;
-    new MutationObserver(function(){ var n = sh.querySelectorAll('*').length; if (n === n0) return; n0 = n; strip(); later(); }).observe(sh, { childList: true, subtree: true });
+    /* STORE FIVE 12/15 (VAMILY rule 659(e), ask row 1211, his laptop recording: 'when i click on something the whole screen like resets and
+       shakes'): MEASURED on his late save, a 1366 x 768 laptop, a stall that needs the tight step: strip() here took the step away and
+       only the 120 ms timer gave it back, so for about a quarter of a second every row stood up to 32 px lower and the screen jumped
+       down and back. The fit is now measured again in the same moment, before anything is painted: the sheet he sees is always a
+       fitted one (the timer still runs for UI 9's own re-measure a frame later) */
+    var open0 = null;
+    new MutationObserver(function(){ var n = sh.querySelectorAll('*').length; if (n === n0) return; n0 = n;
+      var op = null; try { op = (window.BohemiaSettlement && BohemiaSettlement.state && BohemiaSettlement.state.open) || null; } catch (e) {}
+      strip(op != null && op === open0 && sh.classList.contains('on')); open0 = op; try { whole(); } catch (e) {} later(); }).observe(sh, { childList: true, subtree: true });
     addEventListener('resize', function(){ strip(); later(); });
     later();
   }
@@ -1964,7 +2006,7 @@ function tapeCtx(){ var m = traitMult(), r = relPrice(); return {place:S.place.n
 function tapeShelfNow(){ return Math.max(0, BohemiaStallPrices.tapeShelf(STALLP, tapeCtx()) - tapeSold()); }
 function tapeCost(n){ var c = tapeCtx(), t = 0; for(var i = 0; i < n; i++){ t += BohemiaStallPrices.tapePrice(STALLP, c); c.soldThisRestock++; } return t; }
 function tapeIcon(){ var im = document.createElement('img'); im.className = 'pk'; im.alt = ''; im.src = 'supply_icons/tape.png'; return im; }
-function tapeLeftText(){ var left = tapeShelfNow(); return left > 0 ? left + ' rolls on the shelf.' : 'The shelf is bare.'; }   /* draft:true; SAY LESS ONE (rule 643(b)): the back room's price is the BUY price itself, never explained */
+function tapeLeftText(){ var left = tapeShelfNow(); return left > 0 ? SWn('tape.left', left) : SW('tape.bare'); }   /* draft:true; SAY LESS ONE (rule 643(b)): the back room's price is the BUY price itself, never explained */
 /* ==== end __TAPE_AT_EVERY_STALL__ ==== */
 /* ==== __SELL_AT_THE_STALL__ (RUN TWO [sell at the stall], rule 242, Paolo 10/26: 'at the stall, where a dose of meds, six rounds,
    food and water are available, I should also be able to sell... how much you can make, buy versus sell prices'), with the stall's
@@ -1989,46 +2031,95 @@ function stallNeedAdd(good, n){ var A = stallNeedAll(), k = stallWeek(); Object.
    running down, on a road a quarter of it and the convoy's card; it multiplies the town's own card. No map (the VOTE shot): calm. ==== */
 function stallValley(good){ try{ return (S.valley && STALLP && window.BohemiaStallPrices && BohemiaStallPrices.valleyCard) ? BohemiaStallPrices.valleyCard(STALLP, good, S.valley) : null; }catch(e){ return null; } }
 function stallCtx(good){ var m = traitMult(), r = relPrice(), vc = stallValley(good); return {tier:S.place.tier, attached:attachedNow(), need:(good === 'food' ? m.food : good === 'meds' ? m.meds : 1) * (vc ? vc.need : 1), buyMult:m.buy, sellMult:m.sell, relBuySub:r.buySub, relSellAdd:r.sellAdd, soldToNeed:stallNeedSold(good)}; }
-/* the stall's lines: the three goods, and tape by the roll and the stack */
-function stallRows(){ var R = STALL.map(function(g){ return {key:g.good, good:g.good, label:g.label, units:1, per:g.adds || 1, price:g.price || 1}; });
-  if(tapeOn()) R.push({key:'tape1', good:'tape', label:'A roll of tape', units:1, per:1}, {key:'tape' + TAPE_STACK, good:'tape', label:'A stack of tape, ' + TAPE_STACK + ' rolls', units:TAPE_STACK, per:1});
+/* ==== __ONE_ROW_A_GOOD__ (STORE FIVE 12/15/26, VAMILY rule 659 with (f), ask rows 1211, 1212, 1213, 1216 and 1217; read with rules 625,
+   249, 531(a), 656 and 388; records/BOHEMIA_STORE_FIVE_ONE_ROW_A_GOOD_12_15_26.md). PAOLO 12/15, his laptop recording
+   (records/paolo_screens/shop_shake_12_15_26/): 'why when i click on something the whole screen like resets and shakes like that bro???
+   so ass'; 'every good ductape medicine food should have the option to buy 1 or buy the max and before you buy the max it confrims';
+   'idk why there are two duct tape buttons'; his screen records/paolo_screens/PAOLO_NO_STEW_POT_12_15_26.png: 'wtf is this convaluted
+   stew pot requiremnet man... maybe the church wont buy it but it doesnt need to have that notification until u get to the church'.
+   MEASURED BEFORE (his late save, a 1366 x 768 laptop, Caravans' stall with three sacks): one press took the sheet's fitted step away
+   for about a quarter of a second and every row jumped up to 32 px and back (each press redrew its rows, their count changed, and
+   __NO_LINE_CUT_WHILE_THERE_IS_GLASS__ dropped the step until its 120 ms timer put it back); tape was two rows (a roll, a stack of 20);
+   a sack read 'NO STEW POT' greyed in every town but three, and every sack's line told him the Church won't touch it.
+   NOW every good is ONE row: its picture, its name and what he has, and four keys in one place: BUY 1, BUY MAX, SELL 1 (or the
+   smallest handful a battery buys) and SELL ALL. BUY 1 and SELL 1 act on one tap (two quick taps are still one press); BUY MAX buys the
+   most he can pay for, the stall has and he can carry, and SELL ALL sells all of it; both ask first in the row itself ('Buy 24 for
+   480?' YES / NO). The last buy or sale is undone on the other side's first key, BACK, at the same price (rule 249(c)). The rows are
+   drawn ONCE when the stall opens and a press only writes words, numbers and marks into the row it touched, the strip and the purse,
+   so nothing on the sheet moves, nothing is added or taken away, and the fit never has a reason to look again. ==== */
+var ROWTAP = {id:null, t:0};   /* a second tap on the same key inside 450 ms is the same press (his double tap, rule 625(a)) */
+function SW(id, o){ try{ if(window.BohemiaShopWords) return BohemiaShopWords.say(id, o); }catch(e){} return id; }
+function SWn(base, n, o){ try{ if(window.BohemiaShopWords) return BohemiaShopWords.count(base, n, o); }catch(e){} return String(n); }
+/* WHAT HE CAN CARRY (rule 659(b) with 656): Battle Brothers' own carry for each pooled supply (records/target/bb/supply_carry.json: rounds
+   300, tape 150, meds 100); food has no carry of its own (its day's shelf is the limit); a good, the roll and the dog take stash slots */
+var CARRY = null;
+try{ fetch('../records/target/bb/supply_carry.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ CARRY = j; if(S.open === 'stall') stallUpdate(); }).catch(function(){}); }catch(e){}
+function carryOf(good){ var v = CARRY && CARRY.carry && CARRY.carry.value; return v && typeof v[good] === 'number' ? v[good] : null; }
+/* the stall's supply rows: food, meds, rounds, and tape (ONE row, rule 659(d): the stack of 20 is gone) */
+function stallRows(){ var R = STALL.map(function(g){ return {key:g.good, good:g.good, label:SW('row.' + g.good), units:1, per:g.adds || 1, price:g.price || 1}; });
+  if(tapeOn()) R.push({key:'tape1', good:'tape', label:SW('row.tape'), units:1, per:1});
   return R; }
 function stallRowOf(key){ return stallRows().filter(function(r){ return r.key === key; })[0] || null; }
 function stallPrice(row){
   var file = STALLP && window.BohemiaStallPrices ? STALLP : null, ctx = stallCtx(row.good), m = traitMult(), L = file ? BohemiaStallPrices.line(file, row.good, ctx) : null;
-  var buy = row.good === 'tape' ? tapeCost(row.units) : L ? L.buy : Math.max(1, Math.round(row.price * m.buy * (row.good === 'meds' ? m.meds : 1) * (row.good === 'food' ? m.food : 1)));   /* no file yet: the old one battery */
-  var k = row.units > 1 ? row.units : (L ? L.handful : 0), p = file && k ? BohemiaStallPrices.pays(file, row.good, ctx, k) : 0;
+  var buy = row.good === 'tape' ? tapeCost(1) : L ? L.buy : Math.max(1, Math.round(row.price * m.buy * (row.good === 'meds' ? m.meds : 1) * (row.good === 'food' ? m.food : 1)));   /* no file yet: the old one battery */
+  var k = L ? L.handful : 0, p = file && k ? BohemiaStallPrices.pays(file, row.good, ctx, k) : 0;
   var D = stallDay(row, ctx); if(D && D.open) buy = Math.max(buy, Math.round(buy * D.climb));   /* __THE_STALLS_DAY__: dearer as the shelf empties */
   return {buy:buy, k:k, p:p, word:L ? L.word : null, needLeft:L ? L.needLeft : 0, day:D};
 }
 function stallLots(key){ if(!S.stallLots || S.stallLots.visit !== S.visit) S.stallLots = {visit:S.visit, rows:{}}; return S.stallLots.rows[key] = S.stallLots.rows[key] || {sold:[], bought:[]}; }
-/* the two boxes of a line as they stand: BUY (or BACK, what he sold here this visit) and SELL (or BACK, what he bought) */
+/* how many more of this supply he can carry, in the row's units (Infinity where nothing but the shelf limits it) */
+function supplyRoom(row){ var c = carryOf(row.good); return c == null ? Infinity : Math.max(0, Math.floor((c - stallHave(row.good)) / (row.per || 1))); }
+/* the price of the (i+1)-th unit of one purchase: the day's climb as the shelf empties, tape's shelf then its back room; null = none left */
+function unitBuyAt(row, i){
+  if(!STALLP || !window.BohemiaStallPrices) return i === 0 ? {p:stallPrice(row).buy} : null;
+  if(row.good === 'tape'){ var c = tapeCtx(); c.soldThisRestock += i; return {p:BohemiaStallPrices.tapePrice(STALLP, c)}; }
+  var ctx = stallCtx(row.good), L = BohemiaStallPrices.line(STALLP, row.good, ctx), b = L ? L.buy : 1, D = stallDay(row, ctx, i);
+  if(D){ if(!D.open || D.left < 1) return null; b = Math.max(b, Math.round(b * D.climb)); }
+  else { var st = STALLP.the_day && STALLP.the_day.stock && STALLP.the_day.stock.value && STALLP.the_day.stock.value[row.good]; var full = st ? (+st[S.place.tier || 'town'] || +st.town || 0) : 0; if(full && i >= full) return null; }   /* no clock (a page on its own): the dawn shelf */
+  return {p:b};
+}
+/* the most of one supply he can buy now: the purse, the shelf and what he can carry, whichever stops it first (stop says which) */
+function buyPlan(row, want){
+  var n = 0, t = 0, m = bats(), room = supplyRoom(row), lim = Math.min(want, room, 999), stop = null;
+  while(n < lim){ var u = unitBuyAt(row, n); if(!u){ stop = 'shelf'; break; } if(t + u.p > m){ stop = 'purse'; break; } t += u.p; n++; }
+  if(!stop && n >= lim && lim === room) stop = 'room';
+  return {n:n, p:t, stop:stop};
+}
+/* the four keys of a supply row as they stand: BUY 1 (or BACK, what he sold here this visit), BUY MAX, SELL 1 (or BACK, what he bought;
+   the smallest handful that brings a battery) and SELL ALL */
 function stallSides(row){
-  var pr = stallPrice(row), lots = stallLots(row.key), have = Math.floor(stallHave(row.good) / row.per);
-  var sl = lots.sold[lots.sold.length - 1], bl = lots.bought[lots.bought.length - 1];
-  var buy = sl ? {k:sl.k, p:sl.p, back:true, need:sl.need | 0} : {k:row.units, p:pr.buy, back:false};
+  var pr = stallPrice(row), lots = stallLots(row.key), have = Math.floor(stallHave(row.good) / row.per), room = supplyRoom(row);
+  var sl = lots.sold[lots.sold.length - 1], bl = lots.bought[lots.bought.length - 1], shut = !!(pr.day && !pr.day.open), gone = !!(pr.day && pr.day.open && pr.day.left < 1);
+  var buy = sl ? {k:sl.k, p:sl.p, back:true, need:sl.need | 0} : {k:1, p:pr.buy, back:false};
+  if(!sl){ buy.shut = shut; buy.gone = gone; if(shut || gone) buy.p = null; buy.full = room < 1; }   /* shut is shut (the tape's back door is its own row) */
+  buy.off = buy.p == null || bats() < buy.p || !!buy.full;
+  var plan = shut || gone ? {n:0, p:0, stop:'shelf'} : buyPlan(row, Infinity);
+  var buymax = {k:plan.n, p:plan.n ? plan.p : null, stop:plan.stop, shut:shut, gone:gone, full:room < 1, ask:true};
+  buymax.off = !(plan.n >= 1);
   var sell = bl ? {k:bl.k, p:bl.p, back:true} : {k:pr.k, p:pr.p, back:false};
-  if(!sl && pr.day){ buy.shut = !pr.day.open; buy.gone = pr.day.open && pr.day.left < row.units; if(buy.shut || buy.gone) buy.p = null; }   /* __THE_STALLS_DAY__ */
-  if(!bl && pr.day && !pr.day.open){ sell.shut = true; sell.p = null; }   /* shut is shut: he buys nothing at night either (the tape's back door is its own rows) */
-  buy.off = buy.p == null || bats() < buy.p;
+  if(!bl && shut){ sell.shut = true; sell.p = null; }
   sell.off = !sell.k || have < sell.k || !(sell.p >= 1);
-  return {pr:pr, buy:buy, sell:sell, have:have};
+  var allP = !shut && have > 0 && STALLP && window.BohemiaStallPrices ? BohemiaStallPrices.pays(STALLP, row.good, stallCtx(row.good), have) : 0;
+  var sellall = {k:have, p:shut ? null : allP, shut:shut, ask:true};
+  sellall.off = shut || !(have > 0) || !(allP >= 1);
+  var crew = S.crewSize || 3;
+  if(row.good === 'food' && STALLP && window.BohemiaStallPrices){ if(!sell.back && BohemiaStallPrices.warns(STALLP, 'food', stallHave('food') - sell.k, crew)) sell.ask = sell.hungry = true;
+    if(BohemiaStallPrices.warns(STALLP, 'food', 0, crew)) sellall.hungry = true; }   /* rule 242(a): a sale that leaves less than tonight's food asks first */
+  return {pr:pr, buy:buy, buymax:buymax, sell:sell, sellall:sellall, have:have, room:room};
 }
 function stallWarns(row, s){ return row.good === 'food' && !!STALLP && window.BohemiaStallPrices && BohemiaStallPrices.warns(STALLP, 'food', s.have - s.sell.k, S.crewSize || 3); }
-function unitWord(good, k){ return good === 'food' ? (k === 1 ? 'a night of food and water' : k + ' nights of food and water') : good === 'meds' ? (k === 1 ? 'a dose of meds' : k + ' doses of meds') : good === 'rounds' ? (k * 6) + ' rounds' : (k === 1 ? 'a roll of tape' : k + ' rolls of tape'); }
-function haveWord(good, n){ return good === 'food' ? n + (n === 1 ? ' night' : ' nights') + ' of food' : good === 'meds' ? n + (n === 1 ? ' dose' : ' doses') : good === 'rounds' ? n + ' rounds' : n + (n === 1 ? ' roll' : ' rolls') + ' of tape'; }
+function unitWord(good, k){ return good === 'rounds' ? SWn('n.rounds', k, {r:k * 6}) : SWn('n.' + good, k); }
+function haveWord(good, n){ return SWn('have.' + good, n); }
 /* ==== __THE_PRICE_AT_A_GLANCE__ (ECONOMY THREE 11/26, rule 482: 'the price, what he has, what it buys, at a glance, upright and
-   sideways, no clutter'). MEASURED on the demo, a new crew at Caravans: the smith's shelf showed the 388 shotgun the same as the 44 knife
-   with 290 in the purse; the stall faded a buy he could not pay to a ghost; 'SELL 2' and 'SELL 12' read like prices beside '+1'; the
-   shop's 'Buy it and wear it' was cut to 'Buy it and w...' upright and 'to the stash' said no price; the trade good's line hung a dot
-   at the end of a line. NOW: a price over his purse is red wherever he buys (Battle Brothers' own way), the box still readable; what he
-   hands over to sell is the good's own picture and the count; both buys say the price; a label takes a second line before it is cut.
-   No row grows, nothing moves (the boxes and the strip keep their sizes). ==== */
+   sideways, no clutter'): a price over his purse is red wherever he buys (Battle Brothers' own way), the box still readable; what he
+   hands over to sell is the good's own picture and the count; the boxes keep their sizes. ==== */
 /* ==== __THE_STALLS_DAY__ (ECONOMY THREE 11/27, rule 485(b)): what the stall has left at this hour, by the engine's theDay
-   (engine/bohemia_stall_prices.js); food, meds and rounds; tape keeps its own shelf. No hour from the map: as before. ==== */
-function stallDay(row, ctx){
+   (engine/bohemia_stall_prices.js); food, meds and rounds; tape keeps its own shelf. No hour from the map: as before. extra: units of
+   the same purchase already counted (BUY MAX's climb) ==== */
+function stallDay(row, ctx, extra){
   if(row.good === 'tape' || typeof S.mapMin !== 'number' || !STALLP || !window.BohemiaStallPrices || !BohemiaStallPrices.theDay) return null;
-  var bought = 0; try{ stallRows().forEach(function(r){ if(r.good === row.good) stallLots(r.key).bought.forEach(function(b){ bought += (b.k | 0) * (r.units | 0 || 1); }); }); }catch(e){}
+  var bought = extra | 0; try{ stallRows().forEach(function(r){ if(r.good === row.good) stallLots(r.key).bought.forEach(function(b){ bought += (b.k | 0) * (r.units | 0 || 1); }); }); }catch(e){}
   var tm = traitMult(), sm = tm.stock * (row.good === 'food' ? tm.foodStock : 1);   /* a raided town puts out half, a good harvest twice the food (the town's card) */
   var vc = stallValley(row.good); if(vc) sm *= vc.shelf;   /* ECONOMY FOUR __THE_VALLEY_AT_THE_STALL__: the valley's shelf */
   var rs = (S.valley && S.valley.road && BohemiaStallPrices.restockMin) ? BohemiaStallPrices.restockMin(STALLP, S.mapMin, S.valley.agoMin) : null;   /* a caravan got in today: the shelf was full again */
@@ -2053,112 +2144,237 @@ function stallValleyLine(D){
   if(!V.road && vc && vc.down >= 0.5){ var t2 = pick(vc.down >= 1 ? 'valley_dry' : 'valley_thin'); return t2 ? {text:t2, valley:true} : null; }
   return null;
 }
-function moneyPoor(side, x){ return side === 'buy' && !x.back && x.p != null && bats() < x.p; }
-function moneyHand(cap, good, n){ cap.classList.add('hand'); cap.appendChild(document.createTextNode(' ')); var im = document.createElement('img'); im.className = 'sbg'; im.alt = ''; im.src = 'supply_icons/small/' + good + '.png'; cap.appendChild(im); cap.appendChild(document.createTextNode(String(n))); }
-function stallBox(row, side, x){
-  var b = document.createElement('button'); b.type = 'button'; b.className = 'sb ' + side + (x.back ? ' back' : '') + (x.off ? ' off' : '') + (moneyPoor(side, x) ? ' poor' : ''); b.dataset.side = side;
-  b.dataset.p = x.p == null ? '' : x.p; b.dataset.k = x.k; if(x.off) b.setAttribute('aria-disabled', 'true');
-  var cap = document.createElement('small'); cap.textContent = x.back ? 'BACK' : side === 'buy' ? (x.shut ? 'SHUT' : x.gone ? 'SOLD OUT' : 'BUY') : (x.shut ? 'SHUT' : !x.k ? 'NOT TAKEN' : 'SELL'); b.appendChild(cap);
-  if(!x.back && !x.shut && side === 'sell' && x.k > 1 && row.units === 1) moneyHand(cap, row.good, row.good === 'rounds' ? x.k * 6 : x.k);   /* __THE_PRICE_AT_A_GLANCE__: what he hands over, in its own picture */
-  var pr = document.createElement('span'); pr.className = 'sp';
-  /* UI NINE __THE_SELL_SAYS_WHAT_IT_MAKES__ (rule 528(c); EYES 7's lead, walk 4: 'the supply rows still read +price'): his supplies are one
-     pooled count (tape, food, meds, rounds), so no unit knows what he paid for it and a sale here never covers what the same costs here
-     (rule 265(b)): the box says what they pay, with no plus, never a gain it cannot know */
-  if(x.p != null && (side === 'buy' || x.k)){ var bi = document.createElement('img'); bi.src = 'supply_icons/batteries.png'; bi.alt = ''; pr.appendChild(bi); pr.appendChild(document.createTextNode(String(x.p))); }
-  b.appendChild(pr);
-  b.setAttribute('aria-label', (side === 'buy' ? (x.back ? 'Buy back ' : 'Buy ') : (x.back ? 'Sell back ' : 'Sell ')) + unitWord(row.good, x.k) + (x.p != null ? ', ' + moneyWord(x.p) : ''));
-  b.addEventListener('click', function(e){ stallTap(row.key, side, false, e); });
-  b.addEventListener('contextmenu', function(e){ e.preventDefault(); stallTap(row.key, side, true); });   /* Battle Brothers' right click */
+function moneyPoor(side, x){ return side === 'buy' && !x.back && x.p != null && bats() < x.p; }   /* __THE_PRICE_AT_A_GLANCE__: a buy over his purse reads red */
+/* ---- one row, any good: a model (its picture, its name, its small lines, its four keys) drawn once and painted in place ---- */
+var KEY_SIDES = ['buy', 'buymax', 'sell', 'sellall'];
+function supplyModel(row){
+  var s = stallSides(row), pr = s.pr, K = {};
+  K.buy = Object.assign({cap:s.buy.back ? (s.buy.k > 1 ? SW('key.back.n', {n:row.good === 'rounds' ? s.buy.k * 6 : s.buy.k}) : SW('key.back')) : s.buy.shut ? SW('key.shut') : s.buy.gone ? SW('key.sold.out') : s.buy.full ? SW('key.full') : SW('key.buy.one'), poor:!s.buy.back && s.buy.p != null && bats() < s.buy.p}, s.buy);
+  K.buymax = Object.assign({cap:SW('key.buy.max'), poor:false}, s.buymax);
+  K.sell = Object.assign({cap:s.sell.back ? (s.sell.k > 1 ? SW('key.back.n', {n:row.good === 'rounds' ? s.sell.k * 6 : s.sell.k}) : SW('key.back')) : s.sell.shut ? SW('key.shut') : !s.sell.k ? SW('key.not.taken') : s.sell.k > 1 ? SW('key.sell.n', {n:row.good === 'rounds' ? s.sell.k * 6 : s.sell.k}) : SW('key.sell.one')}, s.sell);
+  if(!s.sell.back && !s.sell.shut && s.sell.k) K.sell.capParts = {w:SW('key.sell.word'), pic:'supply_icons/small/' + row.good + '.png', n:row.good === 'rounds' ? s.sell.k * 6 : s.sell.k};   /* SELL, the good's own picture, how many */
+  K.sellall = Object.assign({cap:SW('key.sell.all')}, s.sellall);
+  var subs = [SW('row.have', {n:stallHave(row.good)})], word = null;
+  if(pr.word) word = {cls:pr.word, text:SW(pr.word === 'short' ? 'row.short' : 'row.plenty')};   /* rule 242(c): the town says it in a word */
+  return {key:row.key, kind:'supply', cls:'stline', good:row.good, icon:row.good === 'tape' ? 'supply_icons/tape.png' : ('market_icons/' + (PACK_ICON[row.good] || 's_food') + '.png'),
+    label:row.label, subs:subs, word:word, keys:K, have:s.have,
+    data:{good:row.good, n:row.units, buy:s.buy.p == null ? '' : s.buy.p, sell:s.sell.p == null ? '' : s.sell.p, sellK:s.sell.k, have:s.have, word:pr.word || ''},
+    what:function(n){ return unitWord(row.good, n); }, row:row, s:s};
+}
+/* the model of the row a key names, any good (null: none of it is left to show) */
+function rowModel(key){
+  if(/^tg:/.test(key)) return tradeModel(key);
+  if(key === 'kit:roll') return kitModel();
+  if(/^meat:/.test(key)) return meatModel(key);
+  var r = stallRowOf(key); return r ? supplyModel(r) : null;
+}
+/* a key: its word, the battery and the price; where a sale is read against what he paid, the gain big and the price small under it
+   (__THE_SELL_SAYS_WHAT_IT_MAKES__, rule 528). Every part is made once; a press only writes into it */
+function keyEl(side){
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'sb ' + side; b.dataset.side = side;
+  var cap = document.createElement('small'); cap.className = 'cap'; var cw = document.createElement('span'); cw.className = 'cw'; cap.appendChild(cw);
+  var ci = document.createElement('img'); ci.className = 'sbg'; ci.alt = ''; ci.style.display = 'none'; cap.appendChild(ci); var cn = document.createElement('b'); cn.className = 'cn'; cap.appendChild(cn); b.appendChild(cap);   /* __THE_PRICE_AT_A_GLANCE__: SELL, what he hands over in its own picture, the count */
+  var sp = document.createElement('span'); sp.className = 'sp'; var bi = document.createElement('img'); bi.src = 'supply_icons/batteries.png'; bi.alt = ''; sp.appendChild(bi); var n = document.createElement('b'); n.className = 'n'; sp.appendChild(n); b.appendChild(sp);
+  var go = document.createElement('small'); go.className = 'sgot'; var gi = document.createElement('img'); gi.src = 'supply_icons/batteries.png'; gi.alt = ''; go.appendChild(gi); var gn = document.createElement('b'); gn.className = 'n'; go.appendChild(gn); b.appendChild(go);
+  b.addEventListener('click', function(e){ rowPress(b, false, e); });
+  b.addEventListener('contextmenu', function(e){ e.preventDefault(); rowPress(b, true, e); });   /* Battle Brothers' right click */
   return b;
 }
-function stallLine(row){
-  var s = stallSides(row), ln = document.createElement('div'); ln.className = 'act stline'; ln.dataset.good = row.good; ln.dataset.n = row.units; ln.dataset.key = row.key;
-  ln.dataset.buy = s.buy.p == null ? '' : s.buy.p; ln.dataset.sell = s.sell.p; ln.dataset.sellK = s.sell.k; ln.dataset.have = s.have; if(s.pr.word) ln.dataset.word = s.pr.word;
-  var ic = row.good === 'tape' ? tapeIcon() : packIcon(row.good); if(ic) ln.appendChild(ic);
-  var l = document.createElement('span'); l.className = 'stl'; l.textContent = row.label;
-  var hv = document.createElement('small'); hv.textContent = 'YOU HAVE ' + stallHave(row.good); l.appendChild(hv);
-  if(s.pr.word && row.units === 1){ var w = document.createElement('b'); w.className = 'sw ' + s.pr.word; w.textContent = s.pr.word === 'short' ? 'THEY NEED IT' : 'FULL UP'; l.appendChild(w); }   /* rule 242(c): the town says it in a word */
-  ln.appendChild(l); ln.appendChild(stallBox(row, 'buy', s.buy)); ln.appendChild(stallBox(row, 'sell', s.sell));
-  return ln;
+function keyAria(m, side, x){
+  if(x.hide) return '';
+  var w = side === 'buy' ? (x.back ? 'Buy back ' : 'Buy ') : side === 'buymax' ? 'Buy the most, ' : side === 'sell' ? (x.back ? 'Sell back ' : 'Sell ') : 'Sell all, ';
+  var what = m.what ? m.what(x.k || 1) : m.label;
+  return w + what + (x.p != null ? ', ' + moneyWord(x.p) : '') + (x.read ? ', ' + sellWords(x.read) : '');
 }
-function stallTap(key, side, now1, e){
-  var row = stallRowOf(key); if(!row) return;
-  var id = key + ':' + side, now = fingerAt(e), twice = now1 || (STALLTAP.key === id && now - STALLTAP.t < 450);
-  STALLTAP.key = id; STALLTAP.t = now;
-  if(!(S.stallSel && S.stallSel.id === id)){ S.stallSel = {id:id, key:key, side:side, at:now}; S.stallSaid = null; }
-  if(twice){ STALLTAP.key = null;
-    var s = stallSides(row);
-    if(side === 'sell' && !s.sell.back && stallWarns(row, s) && now - S.stallSel.at < 450){ S.stallSaid = null; S.stallWarned = true; stallMark(); return stallStripFill(); }   /* the warning first: a second double tap sells */
-    S.stallWarned = false; return stallDo(row, side);
-  }
-  stallMark(); stallStripFill();
+function paintKey(b, side, x, m){
+  var cap = b.children[0], sp = b.children[1], go = b.children[2], gr = x.read || null, hide = !!x.hide;
+  b.className = 'sb ' + side + (x.back ? ' back' : '') + (x.off || hide ? ' off' : '') + (x.poor ? ' poor' : '') + (gr && !hide ? (gr.green ? ' gain' : ' loss') : '') + (hide ? ' gap' : '');
+  b.style.visibility = hide ? 'hidden' : '';   /* a key this row has not (the meat's buys, the roll's sells): its place is kept */
+  if(hide){ b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); } else { b.removeAttribute('tabindex'); b.removeAttribute('aria-hidden'); }
+  b.dataset.p = x.p == null ? '' : x.p; b.dataset.k = x.k == null ? '' : x.k;
+  if(gr){ b.dataset.gain = gr.gain; b.dataset.paid = gr.paid == null ? '' : gr.paid; } else { delete b.dataset.gain; delete b.dataset.paid; }
+  if(x.off || hide) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled');
+  var parts = !hide && x.capParts ? x.capParts : null, cw = cap.children[0], ci = cap.children[1], cn = cap.children[2];
+  var wt = hide ? '' : parts ? parts.w + ' ' : (x.cap || ''); if(cw.textContent !== wt) cw.textContent = wt;
+  if(parts && parts.pic){ if(ci.getAttribute('src') !== parts.pic) ci.setAttribute('src', parts.pic); ci.style.display = ''; } else ci.style.display = 'none';
+  var nt = parts ? String(parts.n) : ''; if(cn.textContent !== nt) cn.textContent = nt; cap.classList.toggle('hand', !!parts);
+  sp.classList.toggle('sg', !!gr);
+  sp.children[0].style.visibility = x.p != null && !gr && !hide ? '' : 'hidden';
+  var t = hide ? '' : gr ? gr.word : x.p != null ? String(x.p) : ''; if(sp.children[1].textContent !== t) sp.children[1].textContent = t;
+  go.style.display = gr && !hide ? '' : 'none'; var g2 = gr && !hide ? String(x.p) : ''; if(go.children[1].textContent !== g2) go.children[1].textContent = g2;
+  b.setAttribute('aria-label', keyAria(m, side, x));
 }
-function stallMark(){ [].forEach.call(document.querySelectorAll('#sbody .stline .sb, #sbody .tgline .sb'), function(b){ var ln = b.parentNode; b.classList.toggle('sel', !!S.stallSel && S.stallSel.key === ln.dataset.key && S.stallSel.side === b.dataset.side); }); }
-function stallDo(row, side){
-  var s = stallSides(row), x = s[side], lots = stallLots(row.key), units = x.k;
-  if(x.off){ S.stallSaid = null; return stallStripFill(); }
-  if(side === 'buy'){
+/* the row: its picture, its name and small lines, the four keys, and the question in the keys' own box */
+/* words written into a line that UI THREE's __EVERY_COUNT_A_PICTURE__ (slices/bohemia_ui_three_items.js counts) dressed with a picture:
+   when only a number changed, the number is written into the picture's own count, so nothing is taken away and put back a frame
+   later (that swap changed the sheet's count of pieces and made the fit look again) */
+function setText(el, t){
+  if(el.textContent === t) return;
+  if(el.querySelector('.uc')){ var sk = function(v){ return String(v).replace(/\d+/g, '#'); };
+    if(sk(el.textContent) === sk(t)){ var nums = t.match(/\d+/g) || [], k = 0, w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), x;
+      while((x = w.nextNode())) if(/\d/.test(x.nodeValue)) x.nodeValue = x.nodeValue.replace(/\d+/g, function(){ return nums[k++]; });
+      [].forEach.call(el.querySelectorAll('.uc[data-n]'), function(c){ var b = c.querySelector(':scope > b'); if(b) c.dataset.n = b.textContent; });
+      el.__ucT = el.textContent; return; } }
+  el.textContent = t;
+}
+function rowEl(m){
+  var ln = document.createElement('div'); ln.className = 'act gr ' + m.cls; ln.dataset.key = m.key;
+  var im = document.createElement('img'); im.className = 'pk'; im.alt = ''; ln.appendChild(im);
+  var l = document.createElement('span'); l.className = 'stl'; var nm = document.createElement('span'); nm.className = 'stn'; l.appendChild(nm);
+  for(var i = 0; i < 3; i++){ var sm = document.createElement('small'); l.appendChild(sm); }
+  var w = document.createElement('b'); w.className = 'sw'; l.appendChild(w); ln.appendChild(l);
+  var kw = document.createElement('div'); kw.className = 'skw';
+  var k = document.createElement('div'); k.className = 'sk'; KEY_SIDES.forEach(function(sd){ k.appendChild(keyEl(sd)); }); kw.appendChild(k);
+  var a = document.createElement('div'); a.className = 'sask'; a.setAttribute('role', 'group');
+  var q = document.createElement('span'); q.className = 'saskq'; a.appendChild(q);
+  var y = document.createElement('button'); y.type = 'button'; y.className = 'sa yes'; y.addEventListener('click', function(e){ askAnswer(ln, true, e); }); a.appendChild(y);
+  var n = document.createElement('button'); n.type = 'button'; n.className = 'sa no'; n.addEventListener('click', function(e){ askAnswer(ln, false, e); }); a.appendChild(n);
+  kw.appendChild(a); ln.appendChild(kw);
+  paintRow(ln, m); return ln;
+}
+/* a row whose good is all gone while the stall is open keeps its place (rule 625(b): nothing slides under his thumb), its keys off */
+function goneModel(ln){ var K = {}; KEY_SIDES.forEach(function(sd){ var b = ln.querySelector('.sb[data-side=' + sd + ']'); K[sd] = b && b.classList.contains('gap') ? {hide:true} : {off:true, cap:SW('key.none'), k:0, p:null}; });
+  return {key:ln.dataset.key, cls:'', label:(ln.querySelector('.stl .stn') || {}).textContent || '', subs:[SW('row.have.meat.none')], word:null, keys:K, data:{have:0, n:0}, icon:(ln.querySelector('.pk') || {}).getAttribute ? ln.querySelector('.pk').getAttribute('src') : null}; }
+function askText(m, side, x){
+  var n = m.kind === 'supply' && m.good === 'rounds' ? x.k * 6 : x.k, o = {n:n, price:moneyWord(x.p)};
+  return side === 'buymax' ? SW('ask.buy', o) : x.hungry ? SW('ask.sell.hungry', o) : SW('ask.sell', o);
+}
+function paintRow(ln, m){
+  var im = ln.children[0], l = ln.children[1], kw = ln.children[2];
+  if(m.icon){ if(im.getAttribute('src') !== m.icon) im.setAttribute('src', m.icon); im.style.visibility = ''; } else im.style.visibility = 'hidden';
+  if(l.children[0].textContent !== m.label) l.children[0].textContent = m.label;
+  for(var i = 0; i < 3; i++){ var sm = l.children[i + 1], x = (m.subs || [])[i], t = x == null ? '' : typeof x === 'string' ? x : x.text;
+    setText(sm, t); var sc = 'sr' + i + (x && x.cls ? ' ' + x.cls : ''); if(sm.className !== sc) sm.className = sc; sm.hidden = !t; }
+  var w = l.children[4], wt = m.word ? m.word.text : ''; if(w.textContent !== wt) w.textContent = wt; w.className = 'sw' + (m.word ? ' ' + m.word.cls : ''); w.hidden = !m.word;
+  Object.keys(m.data || {}).forEach(function(k){ ln.dataset[k] = m.data[k]; });
+  var keys = kw.children[0].children;
+  KEY_SIDES.forEach(function(sd, i){ paintKey(keys[i], sd, (m.keys && m.keys[sd]) || {hide:true}, m); });
+  var ask = S.stallAsk && S.stallAsk.key === m.key ? S.stallAsk : null, ax = ask && m.keys ? m.keys[ask.side] : null;
+  if(ask && (!ax || ax.off || ax.k !== ask.k || ax.p !== ask.p)){ ask = null; S.stallAsk = null; }   /* the most moved under the question: it is put away, never answered for him */
+  ln.classList.toggle('asking', !!ask);
+  var a = kw.children[1], qt = ask ? askText(m, ask.side, ax) : '';
+  if(a.children[0].textContent !== qt) a.children[0].textContent = qt;
+  if(a.children[1].textContent !== SW('ask.yes')) a.children[1].textContent = SW('ask.yes');
+  if(a.children[2].textContent !== SW('ask.no')) a.children[2].textContent = SW('ask.no');
+  a.setAttribute('aria-hidden', ask ? 'false' : 'true'); a.children[1].tabIndex = a.children[2].tabIndex = ask ? 0 : -1;
+}
+/* why a key does nothing, said in the strip (draft:true, the shop's words) */
+function offWhy(m, side, x){
+  if(x.shut) return SW('said.shut');
+  if(x.gone) return m.kind === 'kit' ? BohemiaKitStall.words('stall_gone') : SW('said.gone');
+  if(x.full) return SW('said.full', {most:haveWord(m.good, carryOf(m.good) | 0), have:haveWord(m.good, stallHave(m.good))});
+  if(x.stash){ try{ teachBag(); }catch(e){} return SW('said.stash.full'); }
+  if(x.nosale) return SW('said.not.made');
+  if(x.batch) return SW('said.batch.gone');
+  if(side === 'buy' || side === 'buymax'){ var p = x.p != null ? x.p : m.keys.buy && m.keys.buy.p; return p != null && bats() < p ? SW('said.short', {price:moneyWord(p), bats:moneyWord(bats())}) : SW('said.gone'); }
+  if(side === 'sell' && m.kind === 'supply' && !x.k) return SW('said.not.taken');
+  return SW('said.none');
+}
+function maxWhy(m, side, x){ return side === 'buymax' && x.stop ? SW('why.' + x.stop) : ''; }
+/* ONE PRESS (rule 659(b)(e), 625(a)): BUY 1 and SELL 1 do it on the tap; a second tap of the same key inside 450 ms is the same press;
+   BUY MAX, SELL ALL and a sale that leaves the men hungry ask first, in the row */
+function rowPress(b, now1, e){
+  var ln = b.closest('.gr'); if(!ln) return; var key = ln.dataset.key, side = b.dataset.side, id = key + ':' + side, t = fingerAt(e);
+  if(!now1 && ROWTAP.id === id && t - ROWTAP.t < 450){ ROWTAP.t = t; return; }   /* the second tap of his double tap: still one press */
+  ROWTAP.id = id; ROWTAP.t = t;
+  var m = rowModel(key), x = m && m.keys ? m.keys[side] : null; if(!x || x.hide) return;
+  S.stallAsk = null; S.stallWhy = null;   /* any press puts an open question away */
+  if(x.off){ S.stallSaid = offWhy(m, side, x); window.__STALL_PRESS = {key:key, side:side, off:true, n:((window.__STALL_PRESS || {}).n | 0) + 1}; return stallUpdate(); }
+  if(x.ask){ S.stallAsk = {key:key, side:side, k:x.k, p:x.p, at:t}; S.stallSaid = null; S.stallWhy = maxWhy(m, side, x); window.__STALL_PRESS = {key:key, side:side, asked:true, n:((window.__STALL_PRESS || {}).n | 0) + 1}; return stallUpdate(); }
+  rowDo(m, side, x);
+}
+function askAnswer(ln, yes, e){
+  var a = S.stallAsk, t = fingerAt(e); if(!a || a.key !== ln.dataset.key) return;
+  if(t - a.at < 450) return;   /* the second tap of the double tap that asked lands here: it never answers */
+  S.stallAsk = null; S.stallWhy = null;
+  if(!yes){ S.stallSaid = null; return stallUpdate(); }
+  var m = rowModel(a.key), x = m && m.keys ? m.keys[a.side] : null;
+  if(!x || x.off || x.k !== a.k || x.p !== a.p){ S.stallSaid = null; return stallUpdate(); }   /* it changed under the question: nothing moves without a new ask */
+  rowDo(m, a.side, x);
+}
+function rowDo(m, side, x){
+  var said = m.kind === 'supply' ? stallDo(m.row, side, m.s) : m.kind === 'trade' ? tradeDo(m.row, side) : m.kind === 'kit' ? kitDo(side, x) : meatDo(m, side);
+  S.stallSaid = said || null; S.stallWhy = null;
+  window.__STALL_PRESS = {key:m.key, side:side, did:true, n:((window.__STALL_PRESS || {}).n | 0) + 1};
+  sfx('pickup', view.night ? NIGHT_TRIM : null); shelf(); stallUpdate();
+}
+function stallDo(row, side, s){ return supplyDo(row, side, s || stallSides(row)); }   /* the name the grinder wraps (HOME BASE 3, __THE_GRINDER__) */
+function supplyDo(row, side, s){
+  var x = s[side], lots = stallLots(row.key), n = x.k | 0, said, have;
+  if(side === 'buy' || side === 'buymax'){
     P.debit(S.purse, 'electricity', x.p, 'stall:' + row.good, S.place.name, S.day);
-    if(row.good === 'food') P.credit(S.purse, 'resources', units, 'stall:food', S.place.name, S.day);
-    supplyAdd(row.good, units * row.per);   /* __THE_WAGON__ */
-    if(row.good === 'tape'){ tapeTook(units); window.__TAPE_BOUGHT = {n:units, cost:x.p, place:S.place.name, day:buildDay(), tape:stallHave('tape'), count:(window.__TAPE_BOUGHT ? window.__TAPE_BOUGHT.count : 0) + 1}; }
-    if(x.back){ lots.sold.pop(); if(x.need) stallNeedAdd(row.good, -x.need); } else lots.bought.push({k:units, p:x.p});   /* a unit bought back out of a need gives the need its unit back */
-    post('buy', {good:row.good, n:units * row.per, cost:x.p, back:!!x.back});
-    S.stallSaid = (x.back ? 'Back, for what they paid you. ' : 'Bought. ') + 'You have ' + haveWord(row.good, stallHave(row.good)) + '.';
+    if(row.good === 'food') P.credit(S.purse, 'resources', n, 'stall:food', S.place.name, S.day);
+    supplyAdd(row.good, n * row.per);   /* __THE_WAGON__ */
+    if(row.good === 'tape'){ tapeTook(n); window.__TAPE_BOUGHT = {n:n, cost:x.p, place:S.place.name, day:buildDay(), tape:stallHave('tape'), count:(window.__TAPE_BOUGHT ? window.__TAPE_BOUGHT.count : 0) + 1}; }
+    if(x.back){ lots.sold.pop(); if(x.need) stallNeedAdd(row.good, -x.need); } else lots.bought.push({k:n, p:x.p});   /* a unit bought back out of a need gives the need its unit back */
+    post('buy', {good:row.good, n:n * row.per, cost:x.p, back:!!x.back, most:side === 'buymax'});
+    have = haveWord(row.good, stallHave(row.good));
+    said = x.back ? SW('said.bought.back', {have:have}) : SW('said.bought', {what:unitWord(row.good, n), price:moneyWord(x.p), have:have});
   } else {
     P.credit(S.purse, 'electricity', x.p, 'stall:sell:' + row.good, S.place.name, S.day);
-    if(row.good === 'food'){ var rb = P.balance(S.purse, 'resources'); if(rb > 0) P.debit(S.purse, 'resources', Math.min(rb, units), 'stall:sell:food', S.place.name, S.day); }
-    supplyAdd(row.good, -units * row.per);
-    if(row.good === 'tape') tapeTook(-units);   /* what he sells goes on their shelf (rule 248(a)) */
-    if(x.back) lots.bought.pop(); else { var nd = Math.min(units, s.pr.needLeft | 0); if(nd) stallNeedAdd(row.good, nd); lots.sold.push({k:units, p:x.p, need:nd}); }
-    post('sell', {good:row.good, n:units * row.per, got:x.p, back:!!x.back});
-    S.stallSaid = 'Sold for ' + moneyWord(x.p) + '. You have ' + haveWord(row.good, stallHave(row.good)) + '.';   /* UI NINE (rule 528(c)): what they paid, never a '+' it cannot know */
+    if(row.good === 'food'){ var rb = P.balance(S.purse, 'resources'); if(rb > 0) P.debit(S.purse, 'resources', Math.min(rb, n), 'stall:sell:food', S.place.name, S.day); }
+    supplyAdd(row.good, -n * row.per);
+    if(row.good === 'tape') tapeTook(-n);   /* what he sells goes on their shelf (rule 248(a)) */
+    if(side === 'sell' && x.back) lots.bought.pop();
+    else { var nd = Math.min(n, s.pr.needLeft | 0); if(nd) stallNeedAdd(row.good, nd); lots.sold.push({k:n, p:x.p, need:nd}); if(side === 'sellall') lots.bought.length = 0; }
+    post('sell', {good:row.good, n:n * row.per, got:x.p, back:!!x.back, all:side === 'sellall'});
+    have = haveWord(row.good, stallHave(row.good));
+    said = side === 'sell' && x.back ? SW('said.sold.back', {have:have}) : SW('said.sold', {what:unitWord(row.good, n), price:moneyWord(x.p), have:have});   /* UI NINE (rule 528(c)): what they paid, never a '+' it cannot know */
   }
-  window.__STALL_DID = {key:row.key, side:side, k:units, p:x.p, back:!!x.back, n:((window.__STALL_DID || {}).n | 0) + 1};
-  sfx('pickup', view.night ? NIGHT_TRIM : null); shelf(); stallRefresh();
+  window.__STALL_DID = {key:row.key, side:side === 'buymax' ? 'buy' : side === 'sellall' ? 'sell' : side, how:side, k:n, p:x.p, back:!!x.back, n:((window.__STALL_DID || {}).n | 0) + 1};
+  return said;
 }
-/* the lines again in place (the same boxes, new numbers), the strip with what happened: nothing moves, the keeper says nothing */
-function stallRefresh(){
-  [].forEach.call(document.querySelectorAll('#sbody .stline'), function(ln){ var r = stallRowOf(ln.dataset.key); if(r) ln.replaceWith(stallLine(r)); });
-  var tl = document.getElementById('tapeleft'); if(tl && tapeOn()) tl.textContent = tapeLeftText();
-  var tg = document.getElementById('stallgoods'); if(tg) tg.replaceWith(tradeLines());   /* __TRADE_GOODS_CARRIED__ */
-  var tk = document.getElementById('stallkit'); if(tk && window.BohemiaKitStall) tk.replaceWith(BohemiaKitStall.line());   /* HARVEST TWO */
-  stallMark(); stallStripFill();
+/* every row painted again in place, the shelf's count and the strip: no row is added or taken away while the stall is open */
+function stallUpdate(){
+  if(S.open !== 'stall') return;
+  [].forEach.call(document.querySelectorAll('#sbody .act.gr'), function(ln){ var m = null; try{ m = rowModel(ln.dataset.key); }catch(e){} paintRow(ln, m || goneModel(ln)); });
+  var tl = document.getElementById('tapeleft'); if(tl && tapeOn()) setText(tl, tapeLeftText());
+  stallStripFill();
 }
+function stallRefresh(){ stallUpdate(); }   /* the old name (the grinder and the kit call it) */
+function stallMark(){}   /* RETIRED 12/15 (rule 659): nothing is lit before it is done; a key does what it says */
+/* the strip under the rows: what just happened, else why the most is the most while it asks. Three lines made once, written in place */
 function stallStripFill(el){
-  var st = el || document.getElementById('stallstrip'); if(!st) return; st.textContent = '';
-  if(S.stallSel && /^tg:/.test(S.stallSel.key)) return tradeStripFill(st);   /* __TRADE_GOODS_CARRIED__ */
-  var f = document.createElement('div'); f.className = 'ss-facts'; st.appendChild(f);
-  var sel = S.stallSel, row = sel ? stallRowOf(sel.key) : null;
-  if(S.stallSaid){ var sd = document.createElement('div'); sd.className = 'ss-said'; sd.textContent = S.stallSaid; f.appendChild(sd); }
-  if(!row){ return; }   /* UI SIXTEEN 12/12 (rule 607, 'old text'): the line that taught the stall by text is gone */
-  var s = stallSides(row), x = s[sel.side], w = document.createElement('div'), t; w.className = 'st-what';
-  if(sel.side === 'buy') t = x.back ? 'Buy back ' + unitWord(row.good, x.k) + ' you sold: ' + moneyWord(x.p) + ', what they paid you.'
-    : 'Buy ' + unitWord(row.good, x.k) + ': ' + moneyWord(x.p) + '.' + (x.off && x.p != null ? ' You have ' + moneyWord(bats()) + '.' : '');
-  else t = x.back ? 'Sell back ' + unitWord(row.good, x.k) + ' you bought: ' + moneyWord(x.p) + ', what it cost.'
-    : !x.k ? 'They have plenty here this week. They will not take it.'
-    : 'Sell ' + unitWord(row.good, x.k) + ': +' + moneyWord(x.p) + '.' + (s.have < x.k ? ' You do not have ' + (x.k === 1 ? 'one' : x.k) + '.' : s.pr.word === 'short' && s.pr.needLeft ? ' They need it here: ' + s.pr.needLeft + ' more at this price.' : '');
-  if(sel.side === 'buy' && s.pr.day) t = s.pr.day.open ? (x.gone ? 'Sold out for today. ' : t + ' ' + s.pr.day.left + ' left today.') : 'Shut till first light. ';   /* __THE_STALLS_DAY__ (draft:true) */
-  t += ' You have ' + haveWord(row.good, stallHave(row.good)) + (row.good === 'food' ? ', your ' + (S.crewSize || 3) + ' men eat ' + (S.crewSize || 3) + ' a night.' : '.');
-  w.textContent = t; f.appendChild(w);
-  if(sel.side === 'sell' && !x.back && x.k && s.have >= x.k && stallWarns(row, s)){ var wn = document.createElement('div'); wn.className = 'st-warn'; wn.textContent = 'That leaves less than tonight\'s food for your men.' + (S.stallWarned ? ' Tap it twice again to sell it anyway.' : ''); f.appendChild(wn); }   /* rule 242(a) */
+  var st = el || document.getElementById('stallstrip'); if(!st) return;
+  var f = st.querySelector(':scope > .ss-facts');
+  if(!f){ st.textContent = ''; f = document.createElement('div'); f.className = 'ss-facts'; ['ss-said', 'st-what', 'st-warn'].forEach(function(c){ var d = document.createElement('div'); d.className = c; f.appendChild(d); }); st.appendChild(f); }
+  var said = S.stallSaid || '', what = S.stallAsk ? (S.stallWhy || '') : '';
+  if(f.children[0].textContent !== said) f.children[0].textContent = said;
+  if(f.children[1].textContent !== what) f.children[1].textContent = what;
+  if(f.children[2].textContent !== '') f.children[2].textContent = '';
 }
 function stallSheet(k, body, acts, line){
   var rows = stallRows(), sh = null;
-  rows.forEach(function(r){ if(sh || r.units > 1) return; var p = stallPrice(r); if(p.word === 'short' && p.needLeft) sh = {r:r, p:p}; });
+  rows.forEach(function(r){ if(sh) return; var p = stallPrice(r); if(p.word === 'short' && p.needLeft) sh = {r:r, p:p}; });
   var short = sh && STALL_WORDS && STALL_WORDS['short_' + sh.r.good];
   var said = short ? short[seedOf(S.place.name + ':' + stallWeek()) % short.length].text.replace(/\{sell\}/g, moneyWord(sh.p.p)).replace(/\{n\}/g, sh.p.needLeft) : null;   /* ECONOMY's words (draft:true): the town short of a thing says so first */
   var dl = stallDayLine();   /* the shutters first: a shut stall says so before anything else; what is gone after his own line */
-  body.appendChild(speak(k, (dl && dl.shut ? dl.text : null) || line || (dl && (!dl.valley || dl.news) && dl.text) || said || stallGearSay() || (dl && dl.text) || 'I buy and I sell, no haggling, mijo.'));   /* draft:true; SAY LESS ONE (rule 643(d)): one sentence; the prices say the rest */
-  if(S.stallSel && !stallRowOf(S.stallSel.key)) S.stallSel = null;
-  dearVisit('stall', rows, function(r){ return r.key; }, function(r){ return stallPrice(r).buy; }, function(r){ return r.units; }).forEach(function(r){ acts.appendChild(stallLine(r)); });   /* __DEAREST_FIRST__, kept for the visit */
+  var church = meatChurchLine();   /* rule 659(f): only a Church town's keeper refuses the sacks, from his own mouth, here */
+  body.appendChild(speak(k, (dl && dl.shut ? dl.text : null) || church || line || (dl && (!dl.valley || dl.news) && dl.text) || said || stallGearSay() || (dl && dl.text) || 'I buy and I sell, no haggling, mijo.'));   /* draft:true; SAY LESS ONE (rule 643(d)): one sentence; the prices say the rest */
+  S.stallAsk = null; S.stallWhy = null;
+  dearVisit('stall', rows, function(r){ return r.key; }, function(r){ return stallPrice(r).buy; }, function(r){ return r.units; }).forEach(function(r){ acts.appendChild(rowEl(supplyModel(r))); });   /* __DEAREST_FIRST__, kept for the visit */
   if(tapeOn()){ var sl = document.createElement('div'); sl.className = 'slots'; sl.id = 'tapeleft'; sl.textContent = tapeLeftText(); acts.appendChild(sl); }
-  try{ acts.appendChild(tradeLines()); }catch(e){}   /* __TRADE_GOODS_CARRIED__ (rule 266(a)): the goods, made here and carried */
-  try{ if(window.BohemiaKitStall && !S.camp) acts.appendChild(BohemiaKitStall.line()); }catch(e){}   /* HARVEST TWO (rule 654): the scrounged field dressing roll, when this delivery has one */
+  try{ acts.appendChild(tradeLines()); }catch(e){ window.__STALL_ERR = String(e && e.stack || e).slice(0, 400); }   /* __TRADE_GOODS_CARRIED__ (rule 266(a)): the goods, made here and carried */
+  try{ if(!S.camp) acts.appendChild(kitLines()); }catch(e){}   /* HARVEST TWO (rule 654): the scrounged field dressing roll, when this delivery has one */
   try{ acts.appendChild(stallMeatLines()); }catch(e){}   /* ECONOMY ELEVEN (rule 544): the meat he butchered; never his gear, never a dog (rule 550) */
   var strip = document.createElement('div'); strip.className = 'shopstrip stallstrip'; strip.id = 'stallstrip'; acts.appendChild(strip); stallStripFill(strip);
-  setTimeout(stallMark, 0);
 }
+/* the field dressing roll's row (HARVEST TWO's roll, slices/bohemia_kit_stall.js: its offer, its words, its buy) */
+function kitLines(){ var w = document.createElement('div'); w.className = 'stgoods stkit'; w.id = 'stallkit'; var m = kitModel(); if(m) w.appendChild(rowEl(m)); return w; }
+function kitModel(){
+  var KS = window.BohemiaKitStall, o = KS && KS.offer ? KS.offer() : null; if(!o) return null;
+  var W = KS.words, room = Math.max(0, BAG_SLOTS - S.stash.length), b = bats(), gone = !o.inStock || o.left <= 0;
+  var nmax = o.inStock && o.price > 0 ? Math.max(0, Math.min(o.left, room, Math.floor(b / o.price))) : 0;
+  var K = {buy:{k:1, p:o.inStock ? o.price : null, gone:gone, stash:!gone && room < 1, poor:!gone && b < o.price, cap:!o.inStock ? W('stall_cap_none') : o.left <= 0 ? W('stall_cap_gone') : room < 1 ? SW('key.full') : SW('key.buy.one')},
+    buymax:{k:nmax, p:nmax ? nmax * o.price : null, ask:true, gone:gone, stash:!gone && room < 1, cap:SW('key.buy.max'), stop:nmax >= o.left ? 'shelf' : nmax >= room ? 'stash' : 'purse'},
+    sell:{hide:true}, sellall:{hide:true}};
+  K.buy.off = gone || room < 1 || b < o.price; K.buymax.off = !(nmax >= 1);
+  var D = KS.data ? KS.data() : null;
+  return {key:'kit:roll', kind:'kit', cls:'tgline kitline', icon:(D && D.icon) || 'market_icons/k_field_kit.png', label:W('stall_line'),
+    subs:[W('stall_sub'), o.inStock ? (o.left > 0 ? W('stall_left', {n:o.left}) : W('stall_none')) : W('stall_none')], word:null, keys:K,
+    data:{in:o.inStock ? '1' : '0', left:o.left, price:o.inStock ? o.price : ''}, what:function(){ return W('stall_line'); }};
+}
+function kitDo(side, x){ var r = BohemiaKitStall.buy(side === 'buymax' ? x.k : 1); return r ? r.said : null; }
 /* CAMP FIVE 12/4 (rule 499(f)(h)): the dog for sale lives in slices/bohemia_dog_stall.js; what it borrows of this screen. ECONOMY ELEVEN
    12/6 (rule 550): sold only at THE KENNEL, never at the stall */
 var DOG_STALL = { S: function(){ return S; }, rng: function(x){ return rng(x); }, seedOf: function(x){ return seedOf(x); }, period: function(){ return restockPeriod(); },
@@ -2178,7 +2394,7 @@ var KIT_STALL = { S: function(){ return S; }, period: function(){ return restock
   finger: function(e){ return fingerAt(e); }, full: function(){ return S.stash.length >= BAG_SLOTS; }, stash: function(it){ S.stash.push(it); bagSave(); }, day: function(){ return buildDay(); },
   buyMult: function(){ try{ return traitMult().buy || 1; }catch(e){ return 1; } }, teach: function(){ try{ teachBag(); }catch(e){} },
   pay: function(n, why){ P.debit(S.purse, 'electricity', n, why, S.place.name, S.day); }, post: function(t, d){ post(t, d); }, sfx: function(k){ sfx(k, view.night ? NIGHT_TRIM : null); },
-  refresh: function(){ var o = document.getElementById('stallkit'); if(o && window.BohemiaKitStall) o.replaceWith(BohemiaKitStall.line()); try{ shelf(); }catch(e){} stallMark(); stallStripFill(); } };
+  refresh: function(){ if(S.open !== 'stall') return; try{ shelf(); }catch(e){} if(!document.querySelector('#stallkit .kitline') && kitModel()) return openB('stall'); stallUpdate(); } };   /* STORE FIVE (rule 659(e)): painted in place; drawn again only when the roll's data came in after the stall opened */
 try{ if(window.BohemiaKitStall) BohemiaKitStall.attach(KIT_STALL); }catch(e){}
 /* WORLD 26 12/5 (ask row 871): THE YARD, Battle Brothers' training hall, lives in slices/bohemia_town_yard.js; what it borrows of this screen */
 var TOWN_YARD = { S: function(){ return S; }, speak: function(k, l){ return speak(k, l); }, act: function(a, b, f, o){ return act(a, b, f, o); }, crew: function(){ return shopCrew(); },
@@ -2206,50 +2422,58 @@ try{ if(window.BohemiaThePunch) BohemiaThePunch.attach(PUNCH_OUT); }catch(e){}
    sold at the market stall where I buy the food... it's just fucking with the UI. It's so ugly.'; amends his own 265(b), built by
    FINISHER 11/2 as the stall's YOUR GEAR list; records/BOHEMIA_ECONOMY_ELEVEN_THE_STALL_IS_FOOD_AND_THE_DOG_IS_THE_KENNELS_12_6_26.md).
    The stall sells and buys food, meat and trade goods only. His gear sells at the gun shop, the armourer and the smith, their bag at the
-   town's one price (sellBack, rule 503), the same number the stall paid; a town with none of them, it rides to the next. The cuts he
-   butchers (rule 522(c): any stall buys them) are the stall's own list: one line a cut, its hours in its name, the sell box red or green
-   (sellRead); a sack this town will not take (meatRefused: the Church refuses it, no stew pot here) is greyed and says why. No meat,
-   nothing drawn. Words draft:true */
-var MEATTAP = {i:-1, t:0, sel:-1};
+   town's one price (sellBack, rule 503), the same number the stall paid; a town with none of them, it rides to the next.
+   ==== __MEAT_SELLS_ANYWHERE_BUT_THE_CHURCH__ (STORE FIVE 12/15, VAMILY rule 659(f), ask rows 1216 and 1217; Paolo 12/15 on his screen
+   'Meat in a sack... The stew pots buy it and don't ask. The Church won't touch it.' with the key greyed NO STEW POT: 'wtf is this
+   convaluted stew pot requiremnet man. maybe the church doesnt want it okay whatever'; 'maybe the church wont buy it but it doesnt need
+   to have that notification until u get to the church probably'). MEASURED BEFORE: a sack sold only in the Mob's, the Homeless' and
+   the Cartel's towns; everywhere else its key was greyed NO STEW POT and every sack's own line named the Church. NOW one row per kind
+   of meat (the sacks one row, each beast's cuts one row), SELL 1 (the one that turns first) and SELL ALL (asks first); every town's
+   stall buys it at the town's price by its freshness and the town's hunger (engine/bohemia_stall_prices.js meatPays); only in a Church
+   town are the sacks refused, and only there, in one line from the keeper's mouth (meatChurchLine), with no row and no greyed key. The
+   crew still eats it at nightfall like any meat (slices/bohemia_carcass.js eat). Words draft:true (slices/bohemia_shop_words.js) ==== */
 function stallMeatList(){ return (S.stash || []).map(function(it, i){ return {it:it, i:i}; }).filter(function(x){ return x.it && x.it.kind === 'meat'; }); }
 function stallMeatName(it){ var nm = String(it.name || 'meat'); return nm.charAt(0).toUpperCase() + nm.slice(1); }
+function meatKindOf(it){ return it.meat === 'mystery' ? 'mystery' : String(it.beast || it.label || 'meat'); }
+/* the Church's town refuses the sacks (stall_prices.json meat.mystery.refused_by); nowhere else does anybody */
+function meatRefusedHere(){ try{ var r = BohemiaStallPrices.meatPays(STALLP, 'mystery', {kg:1, place:S.place.name, tier:S.place.tier}); return !!(r && r.refused); }catch(e){ return false; } }
+function meatChurchLine(){ return (S.stash || []).some(function(it){ return it && it.kind === 'meat' && it.meat === 'mystery'; }) && meatRefusedHere() ? SW('meat.church') : null; }
+/* the cuts of one kind, the one that turns first first (what SELL 1 sells) */
+function meatItems(key){ return stallMeatList().filter(function(x){ return 'meat:' + meatKindOf(x.it) === key; }).sort(function(a, b){ return (a.it.fresh | 0) - (b.it.fresh | 0); }); }
+var MEAT_SEEN = {};   /* a kind's name and picture, kept for the visit so its row still reads when the last one is sold */
+function meatModel(key){
+  var L = meatItems(key), kind = key.slice(5), first = L[0] ? L[0].it : null, refused = kind === 'mystery' && meatRefusedHere();
+  if(first) MEAT_SEEN[key] = {label:kind === 'mystery' ? SW('row.meat.mystery') : SW('row.meat.beast', {label:String(first.label || kind).charAt(0).toUpperCase() + String(first.label || kind).slice(1)}), icon:first.icon || (kind === 'mystery' ? 'market_icons/g_mystery_meat.png' : 'market_icons/g_game_bag.png')};
+  var seen = MEAT_SEEN[key] || {label:kind, icon:null};
+  var p1 = first && !refused ? sellBack(first) : 0, pall = 0; if(!refused) L.forEach(function(x){ pall += sellBack(x.it); });
+  var r1 = first && p1 >= 1 ? sellRead(first, p1) : null;
+  var K = {buy:{hide:true}, buymax:{hide:true},
+    sell:{k:1, p:p1 >= 1 ? p1 : null, off:!(first && p1 >= 1), read:r1, cap:SW('key.sell.one'), capParts:{w:SW('key.sell.word'), pic:seen.icon, n:1}},
+    sellall:{k:L.length, p:pall >= 1 ? pall : null, off:!(L.length && pall >= 1), ask:true, cap:SW('key.sell.all')}};
+  var h = first ? Math.max(1, Math.ceil((first.fresh | 0) / 60)) : 0;
+  var subs = !L.length ? [SW('row.have.meat.none')] : [SWn('row.meat.n', L.length), first.turning ? SW('row.meat.turning') : SW('row.meat.turns', {h:h})];   /* two short lines, each one line on a phone: the row's height is its keys' whatever is left */
+  return {key:key, kind:'meat', cls:'stline stgline', icon:seen.icon, label:seen.label, subs:subs, word:null, keys:K, list:L,
+    data:{meat:kind, sell:p1 >= 1 ? p1 : '', n:L.length, id:first ? first.id : '', meatIdx:first ? L[0].i : ''}, what:function(n){ return seen.label; }};
+}
 function stallMeatLines(){
   var w = document.createElement('div'); w.className = 'stgear stmeat'; w.id = 'stallmeat';
-  var L = dearVisit('meat', stallMeatList(), function(x){ return x.it; }, function(x){ return sellBack(x.it); }, function(x){ return dearWorth(x.it); });   /* __DEAREST_FIRST__, kept for the visit */
+  var by = {}, keys = [], church = meatRefusedHere();
+  stallMeatList().forEach(function(x){ var k = 'meat:' + meatKindOf(x.it); if(church && k === 'meat:mystery') return; if(!by[k]){ by[k] = 1; keys.push(k); } });   /* the Church's town: the sacks are not offered (its keeper says why) */
+  MEAT_SEEN = {};
+  var M = keys.map(function(k){ return meatModel(k); });
+  var L = dearVisit('meat', M, function(m){ return m.key; }, function(m){ return m.keys.sell.p || 0; }, function(){ return 0; });   /* __DEAREST_FIRST__, kept for the visit */
   w.hidden = !L.length; if(!L.length) return w;
-  var h = document.createElement('div'); h.className = 'slots'; h.textContent = 'YOUR MEAT: SELL IT BEFORE IT TURNS'; w.appendChild(h);   /* draft:true */
-  L.forEach(function(x){
-    var it = x.it, no = it.meat === 'mystery' ? meatRefused(it) : null, p = no ? 0 : sellBack(it), nm = stallMeatName(it), ln = document.createElement('div');
-    ln.className = 'act stline stgline'; ln.dataset.meat = x.i; ln.dataset.id = it.id; ln.dataset.sell = no ? '' : p; if(no) ln.dataset.no = no;
-    var l = document.createElement('span'); l.className = 'stl'; l.textContent = nm;
-    var wd = document.createElement('small'); wd.textContent = String(it.nums || 'MEAT').toUpperCase(); l.appendChild(wd); ln.appendChild(l);
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'sb sell' + (MEATTAP.sel === x.i ? ' sel' : ''); b.dataset.side = 'sell'; b.dataset.k = 1;
-    if(no){ b.disabled = true; b.classList.add('off'); var nc = document.createElement('small'); nc.textContent = no === 'refused' ? 'WON\'T TOUCH IT' : 'NO STEW POT'; b.appendChild(nc);   /* draft:true */
-      b.setAttribute('aria-label', no === 'refused' ? 'They will not touch the ' + nm : 'Nobody here buys the ' + nm); }
-    else { b.dataset.p = p; var gr = sellRead(it, p);   /* __THE_SELL_SAYS_WHAT_IT_MAKES__ */
-      if(gr) sellFace(b, 'SELL', p, gr);
-      else { var cap = document.createElement('small'); cap.textContent = 'SELL'; b.appendChild(cap);
-        var pr = document.createElement('span'); pr.className = 'sp'; var bi = document.createElement('img'); bi.src = 'supply_icons/batteries.png'; bi.alt = ''; pr.appendChild(bi); pr.appendChild(document.createTextNode(String(p))); b.appendChild(pr); }
-      b.setAttribute('aria-label', 'Sell the ' + nm + ', ' + moneyWord(p) + (gr ? ', ' + sellWords(gr) : ''));
-      b.addEventListener('click', function(e){ stallMeatTap(x.i, it, false, e); });
-      b.addEventListener('contextmenu', function(e){ e.preventDefault(); stallMeatTap(x.i, it, true); }); }
-    ln.appendChild(b); w.appendChild(ln);
-  });
+  var h = document.createElement('div'); h.className = 'slots'; h.textContent = SW('meat.head'); w.appendChild(h);   /* draft:true */
+  L.forEach(function(m){ w.appendChild(rowEl(m)); });
   return w;
 }
-/* one tap lights it and the strip says it, two sell it (rule 249, the stall's way) */
-function stallMeatTap(i, it, now1, e){
-  var now = fingerAt(e), twice = now1 || (MEATTAP.i === i && now - MEATTAP.t < 450), nm = stallMeatName(it);
-  MEATTAP.i = i; MEATTAP.t = now; S.stallSel = null;
-  if(twice && S.stash[i] === it){ MEATTAP.i = -1; MEATTAP.sel = -1;
-    var p = sellBack(it); P.credit(S.purse, 'electricity', p, 'stall:sell:' + it.id, S.place.name, S.day);
-    S.stash.splice(i, 1); bagSave(); post('sellArms', {item:it, got:p, at:'stall'});
-    window.__STALL_MEAT_SOLD = {id:it.id, meat:it.meat, p:p, tier:S.place.tier, n:((window.__STALL_MEAT_SOLD || {}).n | 0) + 1};
-    S.stallSaid = 'Sold the ' + nm.toLowerCase() + ' for ' + moneyWord(p) + '.';   /* draft:true */
-    sfx('pickup', view.night ? NIGHT_TRIM : null); shelf();
-  } else { MEATTAP.sel = i; S.stallSaid = 'Sell the ' + nm.toLowerCase() + ': ' + moneyWord(sellBack(it)) + '. Tap it twice to sell.'; }   /* draft:true */
-  stallMark(); var g = document.getElementById('stallmeat'); if(g) g.replaceWith(stallMeatLines());   /* after the stall's marks, so the cut lit stays lit */
-  stallStripFill();
+function meatDo(m, side){
+  var L = side === 'sellall' ? m.list.slice() : m.list.slice(0, 1), got = 0, n = 0;
+  L.forEach(function(x){ var it = x.it, i = S.stash.indexOf(it); if(i < 0) return; var p = sellBack(it); if(!(p >= 1)) return;
+    P.credit(S.purse, 'electricity', p, 'stall:sell:' + it.id, S.place.name, S.day); S.stash.splice(i, 1); post('sellArms', {item:it, got:p, at:'stall'});
+    got += p; n++; window.__STALL_MEAT_SOLD = {id:it.id, meat:it.meat, p:p, tier:S.place.tier, n:((window.__STALL_MEAT_SOLD || {}).n | 0) + 1}; });
+  if(n) bagSave();
+  return n === 1 ? SW('meat.sold.one', {price:moneyWord(got)}) : SW('meat.sold.many', {n:n, price:moneyWord(got)});
 }
 /* he carries gear and the stall does not buy it: the keeper says where it sells, from her own mouth (rule 544(b)); the gear shops
    this town has (its rolled mix, a shut one not counted), else 'the next town'. STALL_WORDS gear_here / gear_none, draft:true */
@@ -2323,112 +2547,86 @@ function tradeRows(){ if(!tradeOn()) return [];
   if(S.tradeLots && S.tradeLots.visit === S.visit && S.tradeLots.place === S.place.name) Object.keys(S.tradeLots.rows).forEach(function(id){ if(S.tradeLots.rows[id].sold.length && ids.indexOf(id) < 0) ids.push(id); });
   return ids.map(function(id){ var g = BohemiaStallPrices.tradeGood(STALLP, id); return g ? {key:'tg:' + id, id:id, g:g, made:BohemiaStallPrices.madeHere(STALLP, id, S.place.name)} : null; }).filter(Boolean); }
 function tradeRowOf(key){ return tradeRows().filter(function(r){ return r.key === key; })[0] || null; }
+/* the four keys of a good (rule 659): BUY 1 (or BACK), BUY MAX (the most the purse, this week's batch and the stash's room allow: a
+   good is one slot), SELL 1 (or BACK) and SELL ALL (every one he carries, read against what he paid for them, rule 528) */
 function tradeSides(row){
-  var c = tradeCtx(), lots = tradeLots(row.id), have = tradeCarried(row.id).length, left = row.made ? tradeLeft(row.id) : 0;
+  var c = tradeCtx(), lots = tradeLots(row.id), L = tradeCarried(row.id), have = L.length, left = row.made ? tradeLeft(row.id) : 0, room = Math.max(0, BAG_SLOTS - S.stash.length);
   var sl = lots.sold[lots.sold.length - 1], bl = lots.bought[lots.bought.length - 1];
-  var buy = sl ? {p:sl.p, back:true} : {p:BohemiaStallPrices.tradeBuy(STALLP, row.id, c), back:false};
-  var sell = bl && S.stash.indexOf(bl.it) >= 0 ? {p:bl.p, back:true} : {p:BohemiaStallPrices.tradeSell(STALLP, row.id, c), back:false};
-  buy.off = buy.p == null || bats() < buy.p || S.stash.length >= BAG_SLOTS || (!buy.back && (!row.made || left <= 0));
+  var pb = BohemiaStallPrices.tradeBuy(STALLP, row.id, c), ps = BohemiaStallPrices.tradeSell(STALLP, row.id, c);
+  var buy = sl ? {p:sl.p, back:true} : {p:pb, back:false};
+  buy.off = buy.p == null || bats() < buy.p || room < 1 || (!buy.back && (!row.made || left <= 0));
+  var sell = bl && S.stash.indexOf(bl.it) >= 0 ? {p:bl.p, back:true} : {p:ps, back:false};
   sell.off = !have || !(sell.p >= 1);
-  return {buy:buy, sell:sell, have:have, left:left};
+  var nmax = row.made && pb > 0 ? Math.max(0, Math.min(left, room, Math.floor(bats() / pb))) : 0;
+  var buymax = {k:nmax, p:nmax ? nmax * pb : null, off:!(nmax >= 1), stop:nmax >= left ? 'shelf' : nmax >= room ? 'stash' : 'purse'};
+  var sellall = {k:have, p:have && ps >= 1 ? have * ps : null, off:!have || !(ps >= 1)};
+  if(!sellall.off){ var paid = 0, known = true, worth = 0; L.forEach(function(it){ if(it.paid == null) known = false; else paid += +it.paid; worth += +(it.base || it.price || 0); });
+    sellall.read = sellRead({paid:known ? paid : null, base:worth}, sellall.p); }
+  return {buy:buy, sell:sell, buymax:buymax, sellall:sellall, have:have, left:left, room:room};
 }
 function tradeWord(g, n){ return n === 1 ? g.unit + ' of ' + String(g.name).toLowerCase() : n + ' ' + (g.units || 'sacks') + ' of ' + String(g.name).toLowerCase(); }   /* draft:true */
 function tradeIcon(g){ if(!g || !g.icon) return null; var im = document.createElement('img'); im.className = 'pk'; im.alt = ''; im.src = g.icon; return im; }
-function tradeBox(row, side, x){
-  var b = document.createElement('button'); b.type = 'button'; b.className = 'sb ' + side + (x.back ? ' back' : '') + (x.off ? ' off' : '') + (moneyPoor(side, x) ? ' poor' : ''); b.dataset.side = side; b.dataset.p = x.p == null ? '' : x.p;
-  if(x.off) b.setAttribute('aria-disabled', 'true');
-  var nosale = side === 'buy' && !x.back && !row.made, cap = document.createElement('small');
-  var sp0 = side === 'sell' && !x.off && x.p != null ? tradeSellPiece(row, x) : null, sr = sp0 ? sellRead(sp0, x.p) : null;   /* __THE_SELL_SAYS_WHAT_IT_MAKES__ */
-  if(sr) sellFace(b, x.back ? 'BACK' : 'SELL', x.p, sr);
-  else {
-  cap.textContent = x.back ? 'BACK' : side === 'sell' ? 'SELL' : nosale ? 'NOT MADE HERE' : tradeLeft(row.id) > 0 ? 'BUY' : 'ALL GONE'; b.appendChild(cap);
-  var pr = document.createElement('span'); pr.className = 'sp';
-  if(x.p != null && !nosale){ var bi = document.createElement('img'); bi.src = 'supply_icons/batteries.png'; bi.alt = ''; pr.appendChild(bi); pr.appendChild(document.createTextNode(String(x.p))); }   /* a sell with nothing to sell: what they pay, no sign (it makes nothing yet) */
-  b.appendChild(pr); }
-  b.setAttribute('aria-label', (side === 'buy' ? (x.back ? 'Buy back ' : 'Buy ') : (x.back ? 'Sell back ' : 'Sell ')) + tradeWord(row.g, 1) + (x.p != null && !nosale ? ', ' + moneyWord(x.p) : '') + (sr ? ', ' + sellWords(sr) : ''));
-  b.addEventListener('click', function(e){ tradeTap(row.key, side, false, e); });
-  b.addEventListener('contextmenu', function(e){ e.preventDefault(); tradeTap(row.key, side, true); });   /* Battle Brothers' right click */
-  return b;
-}
-function tradeLine(row){
-  var s = tradeSides(row), ln = document.createElement('div'); ln.className = 'act tgline'; ln.dataset.key = row.key; ln.dataset.good = row.id; ln.dataset.made = row.made ? '1' : '0';
-  ln.dataset.buy = s.buy.p == null ? '' : s.buy.p; ln.dataset.sell = s.sell.p; ln.dataset.have = s.have; ln.dataset.left = s.left;
-  var ic = tradeIcon(row.g); if(ic) ln.appendChild(ic);
-  var l = document.createElement('span'); l.className = 'stl'; var nm = tradeWord(row.g, 1); l.textContent = nm.charAt(0).toUpperCase() + nm.slice(1);
-  var mh = document.createElement('small'); mh.textContent = row.made ? 'MADE HERE, ' + s.left + ' LEFT' : 'NOT MADE HERE'; l.appendChild(mh);   /* draft:true */
-  var hv = document.createElement('small'); hv.textContent = 'YOU HAVE ' + s.have; l.appendChild(hv);   /* __THE_PRICE_AT_A_GLANCE__: its own line, as every supply's (it hung a dot at the end of a line upright) */
-  var why = tradeWhyHere(row.id); if(why){ var wy = document.createElement('small'); wy.className = 'tgwhy ' + (why.mult > 1 ? 'up' : 'down'); wy.textContent = why.tag; l.appendChild(wy); ln.dataset.why = why.cause; ln.dataset.swing = why.mult; }   /* ECONOMY TEN (rule 528(b)): ROAD CUT: DOUBLED */
-  ln.appendChild(l); ln.appendChild(tradeBox(row, 'buy', s.buy)); ln.appendChild(tradeBox(row, 'sell', s.sell));
-  return ln;
+function tradeModel(key){
+  var row = tradeRowOf(key); if(!row) return null;
+  var s = tradeSides(row), g = row.g, nosale = !s.buy.back && !row.made, room = s.room;
+  var x = s.sell, sp1 = !x.off ? tradeSellPiece(row, x) : null, r1 = sp1 ? sellRead(sp1, x.p) : null;   /* __THE_SELL_SAYS_WHAT_IT_MAKES__: the very piece SELL 1 sells */
+  var K = {
+    buy:{k:1, p:nosale ? null : s.buy.p, back:s.buy.back, off:s.buy.off, poor:moneyPoor('buy', s.buy), nosale:nosale, batch:!s.buy.back && row.made && s.left <= 0, stash:room < 1,
+      cap:s.buy.back ? SW('key.back') : nosale ? SW('key.not.made') : s.left > 0 ? SW('key.buy.one') : SW('key.all.gone')},
+    buymax:{k:s.buymax.k, p:s.buymax.p, off:s.buymax.off, ask:true, nosale:nosale, batch:row.made && s.left <= 0, stash:room < 1, stop:s.buymax.stop, cap:SW('key.buy.max')},
+    sell:{k:1, p:s.sell.p, back:s.sell.back, off:s.sell.off, read:r1, cap:s.sell.back ? SW('key.back') : SW('key.sell.one'), capParts:s.sell.back ? null : {w:SW('key.sell.word'), pic:g.icon || null, n:1}},
+    sellall:{k:s.sellall.k, p:s.sellall.p, off:s.sellall.off, read:s.sellall.read || null, ask:true, cap:SW('key.sell.all')}};
+  var subs = [row.made ? SW('trade.made', {n:s.left}) : SW('trade.not.made'), SW('row.have', {n:s.have})];
+  var why = tradeWhyHere(row.id); if(why) subs.push({text:why.tag, cls:'tgwhy ' + (why.mult > 1 ? 'up' : 'down')});   /* ECONOMY TEN (rule 528(b)): ROAD CUT: DOUBLED */
+  var nm = tradeWord(g, 1);
+  return {key:row.key, kind:'trade', cls:'tgline', icon:g.icon || null, label:nm.charAt(0).toUpperCase() + nm.slice(1), subs:subs, word:null, keys:K, row:row, s:s,
+    data:{good:row.id, made:row.made ? '1' : '0', buy:s.buy.p == null ? '' : s.buy.p, sell:s.sell.p == null ? '' : s.sell.p, have:s.have, left:s.left, why:why ? why.cause : '', swing:why ? why.mult : ''},
+    what:function(n){ return tradeWord(g, n || 1); }};
 }
 function tradeLines(){
   var w = document.createElement('div'); w.className = 'stgoods'; w.id = 'stallgoods'; var R = tradeRows(); if(!R.length) return w;
-  var h = document.createElement('div'); h.className = 'slots'; h.textContent = 'TRADE GOODS'; w.appendChild(h);   /* draft:true; SAY LESS ONE (rule 643(b)): the rows' MADE HERE and the prices say where to buy and sell; the rule said under it is gone */
-  dearVisit('trade', R, function(r){ return r.key; }, function(r){ var x = tradeSides(r); return x.buy && x.buy.p != null ? x.buy.p : x.sell && x.sell.p; }, function(){ return 0; }).forEach(function(r){ w.appendChild(tradeLine(r)); });   /* __DEAREST_FIRST__, kept for the visit */
+  var h = document.createElement('div'); h.className = 'slots'; h.textContent = SW('trade.head'); w.appendChild(h);   /* draft:true; SAY LESS ONE (rule 643(b)): the rows' MADE HERE and the prices say where to buy and sell */
+  dearVisit('trade', R, function(r){ return r.key; }, function(r){ var x = tradeSides(r); return x.buy && x.buy.p != null ? x.buy.p : x.sell && x.sell.p; }, function(){ return 0; }).forEach(function(r){ w.appendChild(rowEl(tradeModel(r.key))); });   /* __DEAREST_FIRST__, kept for the visit */
   return w;
-}
-function tradeTap(key, side, now1, e){
-  var row = tradeRowOf(key); if(!row) return;
-  var id = key + ':' + side, now = fingerAt(e), twice = now1 || (TRADETAP.key === id && now - TRADETAP.t < 450);
-  TRADETAP.key = id; TRADETAP.t = now; MEATTAP.sel = -1;
-  if(!(S.stallSel && S.stallSel.id === id)){ S.stallSel = {id:id, key:key, side:side, at:now}; S.stallSaid = null; }
-  if(twice){ TRADETAP.key = null; return tradeDo(row, side); }
-  stallMark(); stallStripFill();
 }
 /* his map's knowledge of what a town pays for one (bohemia_his_map.js sellRank: the towns he stood in and what he heard) */
 function tradeMap(){ try{ for(var w = window.parent, k = 0; w && k < 4; k++, w = w.parent){ if(w.BohemiaHisMap && w.BohemiaHisMap.sellRank) return w; if(w === w.parent) break; } }catch(e){} return null; }
 function tradeBest(id){ var W = tradeMap(); if(!W) return null; try{ var R = W.BohemiaHisMap.sellRank(id).filter(function(o){ return !o.unknown && o.name !== S.place.name; }); return R[0] || null; }catch(e){ return null; } }
 function tradeDo(row, side){
-  var s = tradeSides(row), x = s[side], lots = tradeLots(row.id), g = row.g;
-  if(x.off){
-    if(side !== 'sell' && S.stash.length >= BAG_SLOTS) teachBag();   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635(a)) */
-    S.stallSaid = side === 'sell' ? 'You carry no ' + String(g.name).toLowerCase() + '.' : S.stash.length >= BAG_SLOTS ? 'Your stash is full.' : !x.back && !row.made ? 'They do not make it here. They only buy it.' : !x.back && s.left <= 0 ? 'That was this week\'s batch. More next week.' : 'You are short. ' + x.p + ', and you have ' + bats() + '.';   /* draft:true */
-    return tradeRefresh();
-  }
-  if(side === 'buy'){
+  var s = tradeSides(row), x = s[side], lots = tradeLots(row.id), g = row.g, n = 0, t = 0;
+  if(side === 'buy' && x.back){
     P.debit(S.purse, 'electricity', x.p, 'stall:trade:' + row.id, S.place.name, S.day);
-    if(x.back){ var r0 = lots.sold.pop(); S.stash.splice(Math.max(0, Math.min(r0.slot | 0, S.stash.length)), 0, r0.it); }
-    else { var it = BohemiaStallPrices.tradeItem(STALLP, row.id, {place:S.place.name, paid:x.p, day:buildDay()}); S.stash.push(it); tradeTake(row.id, 1); lots.bought.push({p:x.p, it:it}); }
-    bagSave(); post('buyTrade', {good:row.id, cost:x.p, back:!!x.back});
-    S.stallSaid = (x.back ? 'Back in your bag, for what they paid you.' : 'Bought. You carry ' + tradeWord(g, tradeCarried(row.id).length) + '.');   /* draft:true */
-    S.stallSel = null;   /* done: the strip says what happened, nothing else */
-  } else {
-    var sold = tradeSellPiece(row, x), slot = S.stash.indexOf(sold);   /* __THE_SELL_SAYS_WHAT_IT_MAKES__: the very piece the box read */
-    if(slot < 0) return tradeRefresh();
-    P.credit(S.purse, 'electricity', x.p, 'stall:sell:trade:' + row.id, S.place.name, S.day);
-    S.stash.splice(slot, 1);
-    if(x.back){ lots.bought.pop(); tradeTake(row.id, -1); } else lots.sold.push({p:x.p, it:sold, slot:slot});   /* rule 248: on their shelf, back for the same */
-    bagSave(); post('sellTrade', {good:row.id, got:x.p, back:!!x.back, paid:sold.paid, from:sold.from});
-    if(!x.back) campDeed('sell_trade', null);   /* STAFF 4 (rule 499(h)): the Trader's 'Sell 25 Trade Goods' (a buy taken back is no sale) */
-    var sr = sellRead(sold, x.p);
-    S.stallSel = null;
-    S.stallSaid = 'Sold for ' + moneyWord(x.p) + (sr ? ', ' + sellWords(sr) + (sold.from && sold.from !== S.place.name && sr.paid != null ? ' at ' + sold.from : '') + '.' : '.');   /* draft:true; __THE_SELL_SAYS_WHAT_IT_MAKES__ */
-    if(!tradeCarried(row.id).length){ var W = tradeMap(); try{ if(W && W.__HIS_MAP_SELL && W.__HIS_MAP_SELL.good === row.id) W.mapSellMarks(null); }catch(e){} }   /* none left: the map's marks for it go */
+    var r0 = lots.sold.pop(); S.stash.splice(Math.max(0, Math.min(r0.slot | 0, S.stash.length)), 0, r0.it);
+    bagSave(); post('buyTrade', {good:row.id, cost:x.p, back:true});
+    window.__TRADE_DID = {key:row.key, good:row.id, side:'buy', p:x.p, back:true, have:tradeCarried(row.id).length, n:((window.__TRADE_DID || {}).n | 0) + 1};
+    return SW('said.bought.back', {have:tradeWord(g, tradeCarried(row.id).length)});
   }
-  window.__TRADE_DID = {key:row.key, good:row.id, side:side, p:x.p, back:!!x.back, have:tradeCarried(row.id).length, n:((window.__TRADE_DID || {}).n | 0) + 1};
-  sfx('pickup', view.night ? NIGHT_TRIM : null); shelf(); tradeRefresh();
+  if(side === 'buy' || side === 'buymax'){
+    var want = side === 'buymax' ? x.k : 1, each = BohemiaStallPrices.tradeBuy(STALLP, row.id, tradeCtx());
+    for(var i = 0; i < want; i++){ if(S.stash.length >= BAG_SLOTS || bats() < each || tradeLeft(row.id) < 1) break;
+      P.debit(S.purse, 'electricity', each, 'stall:trade:' + row.id, S.place.name, S.day);
+      var it = BohemiaStallPrices.tradeItem(STALLP, row.id, {place:S.place.name, paid:each, day:buildDay()}); S.stash.push(it); tradeTake(row.id, 1); lots.bought.push({p:each, it:it}); n++; t += each; }
+    bagSave(); post('buyTrade', {good:row.id, cost:t, n:n, back:false, most:side === 'buymax'});
+    window.__TRADE_DID = {key:row.key, good:row.id, side:'buy', how:side, k:n, p:t, back:false, have:tradeCarried(row.id).length, n:((window.__TRADE_DID || {}).n | 0) + 1};
+    var wb = tradeWhyHere(row.id); return (wb && wb.text ? wb.text + ' ' : '') + SW('trade.bought', {what:tradeWord(g, n), price:moneyWord(t), have:tradeWord(g, tradeCarried(row.id).length)});
+  }
+  var pieces = side === 'sellall' ? tradeCarried(row.id).slice() : [tradeSellPiece(row, x)], back = side === 'sell' && x.back, paid = 0, known = true, worth = 0, from = null;
+  pieces.forEach(function(sold){ var slot = S.stash.indexOf(sold); if(!sold || slot < 0) return;
+    var price = back ? x.p : BohemiaStallPrices.tradeSell(STALLP, row.id, tradeCtx());
+    P.credit(S.purse, 'electricity', price, 'stall:sell:trade:' + row.id, S.place.name, S.day);
+    S.stash.splice(slot, 1);
+    if(back){ lots.bought.pop(); tradeTake(row.id, -1); } else { lots.sold.push({p:price, it:sold, slot:slot}); campDeed('sell_trade', null); }   /* rule 248: on their shelf, back for the same; STAFF 4 (rule 499(h)): the Trader's count */
+    post('sellTrade', {good:row.id, got:price, back:back, paid:sold.paid, from:sold.from});
+    n++; t += price; if(sold.paid == null) known = false; else paid += +sold.paid; worth += +(sold.base || sold.price || 0); from = sold.from || from; });
+  if(side === 'sellall') lots.bought.length = 0;   /* every one he carried is sold: nothing is left to sell back */
+  bagSave();
+  if(!tradeCarried(row.id).length){ var W = tradeMap(); try{ if(W && W.__HIS_MAP_SELL && W.__HIS_MAP_SELL.good === row.id) W.mapSellMarks(null); }catch(e){} }   /* none left: the map's marks for it go */
+  window.__TRADE_DID = {key:row.key, good:row.id, side:'sell', how:side, k:n, p:t, back:back, have:tradeCarried(row.id).length, n:((window.__TRADE_DID || {}).n | 0) + 1};
+  if(back) return SW('said.sold.back', {have:tradeWord(g, tradeCarried(row.id).length)});
+  var sr = n ? sellRead({paid:known ? paid : null, base:worth}, t) : null, why = tradeWhyHere(row.id), pre = why && why.text ? why.text + ' ' : '';   /* ECONOMY TEN (rule 528(b)): the stall says why the price moved, first */
+  return pre + (sr ? SW('trade.sold.read', {what:tradeWord(g, n), price:moneyWord(t), read:sellWords(sr) + (from && from !== S.place.name && sr.paid != null && n === 1 ? ' at ' + from : '')}) : SW('trade.sold', {what:tradeWord(g, n), price:moneyWord(t)}));   /* draft:true; __THE_SELL_SAYS_WHAT_IT_MAKES__ */
 }
-function tradeRefresh(){ var o = document.getElementById('stallgoods'); if(o) o.replaceWith(tradeLines()); var gr = document.getElementById('stallmeat'); if(gr) gr.replaceWith(stallMeatLines()); stallMark(); stallStripFill(); }
-function tradeStripFill(st){
-  var f = document.createElement('div'); f.className = 'ss-facts'; st.appendChild(f);
-  if(S.stallSaid){ var sd = document.createElement('div'); sd.className = 'ss-said'; sd.textContent = S.stallSaid; f.appendChild(sd); }
-  var sel = S.stallSel, row = sel ? tradeRowOf(sel.key) : null; if(!row) return;
-  var s = tradeSides(row), x = s[sel.side], g = row.g, w = document.createElement('div'), t, nm = String(g.name).toLowerCase(); w.className = 'st-what';
-  if(sel.side === 'buy') t = x.back ? 'Buy back the ' + nm + ' you sold: ' + moneyWord(x.p) + ', what they paid you.'
-    : !row.made ? 'They do not make ' + nm + ' here. They only buy it.'
-    : s.left <= 0 ? 'This week\'s ' + nm + ' is gone. More next week.'
-    : 'Buy ' + tradeWord(g, 1) + ': ' + moneyWord(x.p) + '. Made here, so it pays more anywhere else. One slot in your stash.';
-  else { var sp1 = s.have ? tradeSellPiece(row, x) : null, r1 = sp1 ? sellRead(sp1, x.p) : null;   /* __THE_SELL_SAYS_WHAT_IT_MAKES__ */
-    t = x.back ? 'Sell back the ' + nm + ' you bought: ' + moneyWord(x.p) + ', what it cost.'
-    : (!s.have ? 'You carry none. ' : '') + 'They pay ' + moneyWord(x.p) + ' for ' + tradeWord(g, 1) + (r1 ? ', ' + sellWords(r1) : '') + (row.made ? ': they make it, so they pay little.' : '.'); }
-  var why = tradeWhyHere(row.id); if(why && !x.back) t = why.text + ' ' + t;   /* ECONOMY TEN (rule 528(b)): the stall says why first ('The road to the Cartel is cut: salt doubled.') */
-  var b = tradeBest(row.id);
-  if(sel.side === 'sell' && !x.back) t += b ? (b.v > x.p ? ' Best you know: ' + String(b.name).toUpperCase() + ' pays ' + b.v + (b.src === 'heard' ? ', heard.' : '.') : ' Nowhere you know pays more.') : ' You know no other town\'s price yet.';
-  w.textContent = t; f.appendChild(w);   /* draft:true */
-  /* rule 528(a): the buy says it ahead of time, where his map knows a better town: what that town would make him on this price, red or green */
-  if(sel.side === 'buy' && !x.back && row.made && x.p != null && b && window.BohemiaStallPrices && BohemiaStallPrices.sellRead){ var rb = BohemiaStallPrices.sellRead(STALLP, x.p, b.v);
-    var bw = document.createElement('div'); bw.className = 'st-what st-best ' + (rb.green ? 'gain' : 'loss'); bw.textContent = 'Best you know: ' + String(b.name).toUpperCase() + ' pays ' + b.v + ', ' + rb.word + (rb.green ? ' on this price.' : ': not a real buck.'); f.appendChild(bw); }   /* draft:true */
-}
+function tradeRefresh(){ stallUpdate(); }   /* the old name */
 /* any piece of his worth a battery in this town: a good is the town's good price wherever he sells it, the shops' bag too */
 function tradeSellBack(it){ if(!it || !it.trade || !STALLP || !window.BohemiaStallPrices) return null; return BohemiaStallPrices.tradeSell(STALLP, it.trade, tradeCtx()); }
 /* ==== end __TRADE_GOODS_CARRIED__ ==== */
@@ -4761,7 +4959,7 @@ window.__YD = function(){ return { crops: YD.crops.slice(), fire: YD.fire ? { x:
    own stallDo is wrapped here, the way his place wraps the screen's doors. ==== */
 (function(){ var sd = stallDo; stallDo = function(row, side){
   var info = null;
-  try{ if(side === 'sell' && row && row.good === 'food'){ var s0 = stallSides(row), x = s0.sell; if(x && !x.off && !x.back && x.k) info = { n: x.k * (row.per || 1), hungry: !!(s0.pr && (s0.pr.needLeft | 0) > 0) }; } }catch(e){}
+  try{ if((side === 'sell' || side === 'sellall') && row && row.good === 'food'){ var s0 = stallSides(row), x = s0[side]; if(x && !x.off && !x.back && x.k) info = { n: x.k * (row.per || 1), hungry: !!(s0.pr && (s0.pr.needLeft | 0) > 0) }; } }catch(e){}
   var r = sd.apply(this, arguments);
   if(info && !S.standalone){ try{ window.parent.postMessage({ type: 'BOHEMIA_GRINDER_SOLD', n: info.n, hungry: info.hungry, place: S.place && S.place.name }, '*'); }catch(e){} }
   window.__GRINDER_SOLD = info;

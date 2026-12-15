@@ -915,13 +915,19 @@
     "unit": "of its worth, what a stew vendor pays, quietly",
     "why": "a little under a beast's cut at the same pot (WORLD 27's own reading: 'nobody pays full for what they will not ask about'): a man's sack at the Mob's fortress pot is about 31, a week of a man's food"
    },
+   "stall_pays": {
+    "value": 0.2,
+    "unit": "of its worth, what any counter that is not a stew pot pays for a sack (the town's size and its hunger on top, half once it turns)",
+    "why": "VAMILY rule 659(f) (STORE FIVE 12/15, Paolo: 'wtf is this convaluted stew pot requiremnet man'): fresh meat is food when the money is dead, so every town's stall buys it. A counter that is not a pot pays about what it pays for a beast's cut against the pot (meat.buyers stall 0.25 against stew 0.45, so a little over half the pot's 0.35): a man's sack at a town's stall about 20, at the Mob's fortress pot about 31. ECONOMY's and TUNING's to tune",
+    "draft": true
+   },
    "stew_vendors": {
     "value": [
      "Mob",
      "Homeless",
      "Cartel"
     ],
-    "why": "VAMILY rule 522(d): sold quietly to the stew vendors (the Mob's, the Strip's: the Mob holds the Strip and its stew is THE VAT's meat and whatever came in, rule 388); the tunnels' pot and the Cartel's black market ask nothing either. Anywhere else nobody takes it",
+    "why": "VAMILY rule 522(d): sold quietly to the stew vendors (the Mob's, the Strip's: the Mob holds the Strip and its stew is THE VAT's meat and whatever came in, rule 388); the tunnels' pot and the Cartel's black market ask nothing either. Anywhere else a stall still buys it, for less (stall_pays, rule 659(f) 12/15)",
     "draft": true
    },
    "refused_by": {
@@ -934,7 +940,7 @@
    "words": {
     "value": {
      "refused": "Not here. Not that. Take it away from my door.",
-     "nobody": "Nobody here buys that kind of meat. Try the stew pots.",
+     "nobody": "(retired 12/15, rule 659(f): every town buys it; only the Church refuses)",
      "sold": "He weighs it and does not ask. +{pays}."
     },
     "draft": true,

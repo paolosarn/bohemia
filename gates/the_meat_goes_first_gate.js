@@ -1,13 +1,16 @@
 /* THE MEAT GOES FIRST (CAMP EIGHT, 12/6/26; VAMILY rule 522(c), CAMP SEVEN's NEXT (1); records/BOHEMIA_CAMP_EIGHT_THE_MEAT_GOES_FIRST_12_6_26.md).
    HOW BATTLE BROTHERS DOES IT (bb_all/1608 Provisions): the food that spoils first is eaten first. Ours: at nightfall the beast meat in
-   the stash feeds the crew before the wagon, the cut closest to turning first, a cut feeding the data's nights_a_cut men; the sacks of
-   people are never eaten by the bill.
+   the stash feeds the crew before the wagon, the cut closest to turning first, a cut feeding the data's nights_a_cut men. RE-AIMED
+   12/15 (STORE FIVE, VAMILY rule 659(f): 'he can still eat it himself, it counts as food'): a sack is meat like any cut and is eaten
+   the same way, in its turn (it was 'the sacks of people are never eaten by the bill', rule 522(d)).
    ON THE DEMO (the phone upright), the map's own nightfall bill (crewBillNight):
      M1 THE CUT THAT TURNS FIRST IS EATEN FIRST: a turning coyote, a fresh elk and a sack in the stash, the wagon full: the crew eats the
         coyote (what is left of it stays on the cut), the elk and the sack untouched, the wagon not touched, no battery spent on food
      M2 THE NEXT NIGHT: what was left of the coyote, then the elk; the coyote is gone from the stash
      M3 NO MEAT, THE WAGON AS BEFORE: an empty stash, the wagon feeds a man each and nothing is bought
      M4 THE NIGHT SAYS IT: the bill's line names the beast ('The crew ate the coyote before it turned.')
+     M5 A SACK FEEDS THEM TOO (rule 659(f)): only a sack in the stash: the crew eats from it before the wagon, and the line says 'the
+        meat in the sack', never what is in it
      R  nothing threw
    PLANTED (--plant): the stash never eaten (BohemiaCarcass.eat answers nothing): M1 red.
    node gates/the_meat_goes_first_gate.js [--plant]   (about a minute) */
@@ -38,7 +41,7 @@ const NIGHT = () => { const b0 = loopBats(), w0 = (wagonGet() || {}).food | 0, r
     const fr = d.fr;
     for (let i = 0; i < 180; i++) { if (await fr.evaluate(() => MODE === 'city' && typeof RESTORE_ANSWERED !== 'undefined' && RESTORE_ANSWERED && window.BohemiaCarcass && BohemiaCarcass.ready()).catch(() => false)) break; await sleep(500); }
     if (PLANT) await fr.evaluate(() => { BohemiaCarcass.eat = function () { return { fed: 0, cuts: 0, labels: [], line: '' }; }; });
-    await fr.evaluate(SET, { food: 10, cuts: [{ kind: 'meat', label: 'elk', fresh: 1200 }, { kind: 'meat', label: 'coyote', fresh: 120 }, { kind: 'mystery', label: 'people', fresh: 100 }] });
+    await fr.evaluate(SET, { food: 10, cuts: [{ kind: 'meat', label: 'elk', fresh: 1200 }, { kind: 'meat', label: 'coyote', fresh: 120 }, { kind: 'mystery', label: 'people', fresh: 1300 }] });   /* the sack turns last, so it waits its turn (rule 659(f): it is eaten like any cut) */
     const n1 = await fr.evaluate(NIGHT);
     const c = n1.crew, coyote1 = n1.bag.find(x => x.label === 'coyote'), elk1 = n1.bag.find(x => x.label === 'elk'), sack1 = n1.bag.find(x => x.meat === 'mystery');
     const want1 = Math.min(c, PER);
@@ -53,6 +56,9 @@ const NIGHT = () => { const b0 = loopBats(), w0 = (wagonGet() || {}).food | 0, r
     const n3 = await fr.evaluate(NIGHT);
     ok('M3 NO MEAT, THE WAGON AS BEFORE: the wagon ' + n3.wagon.join(' -> ') + ' for a crew of ' + n3.crew + ', ' + n3.food + ' batteries on food', n3.fed === 0 && n3.wagon[0] - n3.wagon[1] === n3.crew && n3.food === 0, JSON.stringify(n3));
     ok('M4 THE NIGHT SAYS IT: "' + n1.line + '"', /coyote/.test(n1.line) && /before it turned/.test(n1.line), n1.line);
+    await fr.evaluate(SET, { food: 10, cuts: [{ kind: 'mystery', label: 'people', fresh: 600 }] });
+    const n5 = await fr.evaluate(NIGHT);
+    ok('M5 A SACK FEEDS THEM TOO: a crew of ' + n5.crew + ' ate ' + n5.fed + ' from the sack, the wagon ' + n5.wagon.join(' -> ') + '; "' + n5.line + '"', n5.fed === Math.min(n5.crew, PER) && n5.wagon[0] - n5.wagon[1] === Math.max(0, n5.crew - PER) && /meat in the sack/.test(n5.line) && !/people/.test(n5.line), JSON.stringify(n5));
     ok('R nothing of the meat or the bill threw', errs.length === 0, errs.join(' | '));
   } finally { await d.close(); }
   console.log('\nTHE MEAT GOES FIRST: ' + pass + ' passed, ' + fail + ' failed');

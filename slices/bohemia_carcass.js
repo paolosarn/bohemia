@@ -204,7 +204,9 @@
   /* one cut, 'mins' older: its minutes, its FRESH / TURNING mark, its name; false when it is gone. The one clock a cut keeps, wherever it
      lies (the stash below; HOME BASE 9 12/6, rule 535(b): the cool place at his place ages its cuts here too, at its own slower pace) */
   function age(it, mins) { it.fresh = (it.fresh | 0) - mins; if (it.fresh <= 0) return false;
-    it.turning = (it.fresh | 0) <= V('meat_stash.turning_h', 6) * 60; it.name = cutName(it); return true; }
+    it.turning = (it.fresh | 0) <= V('meat_stash.turning_h', 6) * 60; it.name = cutName(it);
+    if (it.meat === 'mystery') { var wm = V('words', {}).mystery_nums; if (wm) it.nums = wm; }   /* STORE FIVE 12/15 (rule 659(f)): a sack's card reads today's words (an old save's 'THE CHURCH WON'T TOUCH IT' goes with its next hour) */
+    return true; }
   function spoil(mins) {
     var b = bagGet(), gone = 0, changed = false;
     b = b.filter(function (it) { if (!it || it.kind !== 'meat') return true; changed = true; if (!age(it, mins)) { gone++; return false; } return true; });
@@ -229,9 +231,11 @@
   function eat(n) {
     n = Math.max(0, n | 0); var out = { fed: 0, cuts: 0, labels: [], line: '' }; if (!n || !DATA) return out;
     var per = Math.max(1, +V('meat_stash.smoked.nights_a_cut', 5) | 0), b = bagGet();
-    b.filter(function (it) { return it && it.kind === 'meat' && it.meat === 'meat'; }).sort(function (a, c) { return (a.fresh | 0) - (c.fresh | 0); }).forEach(function (it) {
+    /* STORE FIVE 12/15 (VAMILY rule 659(f): 'he can still eat it himself, it counts as food'): the sacks are meat like any cut and are
+       eaten the same way, the one that turns first first; amends this function's own 'the sacks of people are never eaten here' */
+    b.filter(function (it) { return it && it.kind === 'meat' && (it.meat === 'meat' || it.meat === 'mystery'); }).sort(function (a, c) { return (a.fresh | 0) - (c.fresh | 0); }).forEach(function (it) {
       if (out.fed >= n) return; var left = it.left != null ? Math.max(0, it.left | 0) : per, take = Math.min(left, n - out.fed); if (!(take > 0)) return;
-      out.fed += take; it.left = left - take; if (out.labels.indexOf(it.label) < 0) out.labels.push(it.label); if (it.left <= 0) { it.eaten = true; out.cuts++; } });
+      out.fed += take; it.left = left - take; var lb = it.meat === 'mystery' ? V('words.sack_label', 'meat in the sack') : it.label; if (out.labels.indexOf(lb) < 0) out.labels.push(lb); if (it.left <= 0) { it.eaten = true; out.cuts++; } });
     if (!(out.fed > 0)) return out;
     bagPut(b.filter(function (it) { return !(it && it.eaten); }));
     try { out.line = root.BohemiaMoneyWords.fill(out.labels.length > 1 ? V('words.ate_meat_n', 'The crew ate the {label} before they turned.') : V('words.ate_meat', 'The crew ate the {label} before it turned.'), { label: out.labels.join(' and the ') }); } catch (e) { out.line = ''; }
