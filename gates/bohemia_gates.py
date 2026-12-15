@@ -12217,7 +12217,11 @@ GATES = [
      "painter's own heights and parts: B1 vbBowls finds every interchange block as one bowl with its arms; B2 five levels or more, the top "
      "flyover 2.3x the arms' deck; B3 each corner block ramps over open ground (12 to 50% deck, never a disc); B4 the arms' lanes meet it at "
      "one height; B5 the same bowl from another tile's corner, texel for texel; B6 all its blocks the bowl's, a slot and columns under it; "
-     "B7 one flyover fallen, its slab in pieces below; B8 PLANTED the old knot (bowls withheld) caught; B9 nothing threw. About 2 minutes", True),
+     "B7 one flyover fallen, its slab in pieces below; B8 PLANTED the old knot (bowls withheld) caught; B9 nothing threw. AND (ask row 1186, "
+     "rule 649(c)) on the real town screen at 390x844, 844x390 and 1920x1080: C1 the map's townFreeway agrees with my reading of every "
+     "town's ground; C2 a freeway town wears the top-left and bottom-right pieces over the glass's corners; C3 the corners differ with "
+     "and without them, the town's middle stays its own; C4 by night too; C5 a town by no freeway wears none; C6 PLANTED the screen deaf "
+     "to the map's word draws none; C7 nothing threw. About 12 minutes (--corners-only, --bowl-only)", True),
     ('THE LAPTOP IS HELD LIKE THE PHONE', ['node', 'gates/the_laptop_is_held_like_the_phone_gate.js'],
      "WIDE ONE gate, 12/14, standing screen law 17, ask rows 1172 and 1174(a), the coordinator's eyes 12/13 round three L1 to L4 "
      "(records/BOHEMIA_WIDE_ONE_EVERY_SCREEN_ON_THE_LAPTOP_12_14_26.md). MEASURED before on his 1917 x 863: the phone 155 x 345, its words "

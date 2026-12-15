@@ -24365,6 +24365,19 @@ function loopFrame(){
   document.body.appendChild(f);
   return (LOOP.frame = f);
 }
+/* __THE_SPAGHETTI_BOWL__ (BOWL ONE 12/15, VAMILY rule 649(c), ask row 1186: 'any settlement that gets that freeway shit'): does this town's
+   ground on the map touch a freeway: its own blocks (as the painter builds it: a fortress 4, a town 3, a camp 2, round its block) or the
+   ring of blocks round them is freeway, a beltway or the interchange. The town screen draws the freeway at its corners when it does. */
+function townFreeway(t){
+  try {
+    var N = om.n, n = 3, tr = t.tier; try { if (!tr) tr = mapTierOf(t.name); } catch (_e) {}
+    n = tr === 'fortress' ? 4 : tr === 'town' ? 3 : 2;
+    var x0 = (t.x | 0) - (n >> 1), y0 = (t.y | 0) - (n >> 1);
+    for (var y = y0 - 1; y <= y0 + n; y++) for (var x = x0 - 1; x <= x0 + n; x++) {
+      if (x < 0 || y < 0 || x >= N || y >= N) continue; var c = om.at(x, y); if (c && vbClassOf(c.district) === VB_CLASS.freeway) return 1; }
+  } catch (_e) {}
+  return 0;
+}
 function loopPostOpen(){
   var t = LOOP.open; if(!t || !LOOP.frame || !LOOP.ready) return;
   if(t.camp){ campPost(); return; }   /* __THE_CAMP__ (RUN TWO): the same screen, your own camp */
@@ -24374,7 +24387,7 @@ function loopPostOpen(){
   /* JOBS 6 12/5: the door hands the town's size from the map's own read (mapTierOf) when the caller did not carry it (MEASURED on the demo:
      a door opened with ctBases()'s entry handed no tier, so a big house's screen never knew it was one: no shut keeper, no padlock) */
   try{ LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_SETTLEMENT_OPEN',
-    place: { name: t.name, tier: t.tier || (typeof mapTierOf === 'function' ? mapTierOf(t.name) : undefined), district: dist || 'commercial', block: [t.x, t.y], mix: townMixOpen(t.name), shops: townMixShops(t.name), mixFor: t.name, posts: townMixPosts(t.name), attached: townMixAttached(t.name) },   /* WORLD 19 (rule 503): its own shops (mix: the doors it opens; shops: all it rolled) */
+    place: { name: t.name, tier: t.tier || (typeof mapTierOf === 'function' ? mapTierOf(t.name) : undefined), district: dist || 'commercial', block: [t.x, t.y], freeway: townFreeway(t), mix: townMixOpen(t.name), shops: townMixShops(t.name), mixFor: t.name, posts: townMixPosts(t.name), attached: townMixAttached(t.name) },   /* WORLD 19 (rule 503): its own shops (mix: the doors it opens; shops: all it rolled) */
     batteries: loopBats(), contracts: LOOP.held.map(function(c){ return c.id; }), hired: {},
     /* WORLD [eyes: a done job comes back] (EYES line 114, k24: 'Bring the Salcedo family home' paid, and the same board offered it again
        at once): every job he finished, so the town's board never offers a deed already done (the phone already skips them) */

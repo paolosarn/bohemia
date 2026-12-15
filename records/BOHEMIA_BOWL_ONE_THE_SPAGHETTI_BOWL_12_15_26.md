@@ -92,7 +92,39 @@ B5 147,456 of 147,456 the same from another tile; B6 16 blocks the bowl's, slot 
 PLANTED the old knot caught (3 levels, top 5.6 T, corners 79%); B9 nothing threw. THE MAP STANDS UP's U8 cut (the berm and the knot laid
 flat) still finds its line.
 
-## s3. STEP 2: THE FREEWAY AT A FREEWAY TOWN'S CORNERS (ask row 1186) -- next
+## s3. STEP 2: THE FREEWAY AT A FREEWAY TOWN'S CORNERS (ask row 1186, BUILD 12/15f)
+
+MEASURED before: no town screen showed any freeway; a town's map block was never read for one. The town screen is ONE picture of the
+town (COOK EIGHT's 3-D renders at the towns' own camera: orthographic, tilted 45 degrees, 42.9 px a metre, heights stretched 1/cos45),
+laid to cover the glass; the glass shows a different part of it on the phone upright (the tall pictures, 1,024 px wide), sideways
+and on a laptop (the wide picture, 3,260 x 1,092).
+WHO GETS IT (his 'whatever you think is best'): every town whose GROUND on the map touches a freeway: its own blocks as the painter
+builds them (a fortress 4, a town 3, a camp 2, round its block) or the ring of blocks round them is freeway, a beltway or the
+interchange (townFreeway on the map, handed in the town's open message as place.freeway). Not only the Caravans: a freeway does not
+ask who lives beside it. On his late save's valley: the Remnants' prison, the Anarchists, the Volunteers' hospital, the Caravans'
+truck stop and the Reds.
+WHAT: two pieces of freeway, modelled in Blender at the towns' own camera through the master rig's sun, film and wear (the same as
+NEON ONE's pieces), by day and by night, their shade caught on the ground under them (tools/bohemia_bowl_one_the_freeway_corners_12_15_26.py
+-> slices/freeway_corners/):
+- TOP-LEFT: the mainline crossing the corner on the diagonal (his yellow triangle: 14 m along the top, 14 m down the left), 10 m up where
+  it leaves the glass and coming down off its viaduct toward the left edge (an approach ramp); three lanes, Jersey parapets, a girder's
+  fascia, two-column bents every 20 m tagged as high as a man can reach, the cars that stopped on it (a sedan, a burned-out one, a semi),
+  a lamp mast whose sodium head still comes on at night, and its shade laid over the town's corner (the sun runs almost along the
+  freeway's diagonal, so the shade falls right under the deck: a dark band across the roofs below it).
+- BOTTOM-RIGHT: the freeway's lanes across the corner, 9 m up: a sign gantry with its green panel hanging from one bolt, a lamp, a
+  sedan and a burned-out one.
+- HOW IT HOLDS ON EVERY GLASS (screen law 17): each piece's anchor is the corner of the glass in the picture's own pixels (the town
+  screen's FIT.glassPic), worked out once a picture and a size of glass, so the top-left piece covers the top-left corner of whatever
+  the glass shows and a pan moves it with the town; a turn of the phone lays it again. Drawn after the picture and NEON ONE's pieces,
+  before the people (slices/bohemia_freeway_corners.js). Nothing is drawn until its own picture is in (law 15). At night the sodium
+  head buzzes and drops out on the beat [analog horror].
+- Seen from his late save on the Remnants' screen: the phone upright (the deck, a bent, the shade across the clinic's roof; the
+  gantry under the phone), sideways, the 1920 x 1080 laptop by day and by night: records/target/bowl1/CORNERS_*.jpg.
+  (Those in-game pictures were shot with the 16-sample test render; the shipped pieces are the same model at 64 samples.)
+- Gate THE SPAGHETTI BOWL C1 to C7, at the three sizes on the Caravans' own screen (a freeway town on his save's valley): 21/0, planted
+  red caught (the screen deaf to the map's word draws none); the bowl's B1 to B9 9/0.
+- The slip ramp I first modelled under the mainline ran across the shop fronts (the clinic, the barber): cut; the mainline itself comes
+  down off its viaduct instead, so the corner holds a deck, a ramp and its pillars and never reaches past his yellow.
 
 ## s4. STEP 3: THE TOWN IN THE BOWL LEANS CARAVANS (rule 649(b)) -- decided, next
 

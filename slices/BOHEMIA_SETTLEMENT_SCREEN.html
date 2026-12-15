@@ -455,6 +455,7 @@ html.heard-in-phone #heard{display:none}   /* SWEEP ONE __THE_LINE_GOES_IN_THE_P
 <script src="bohemia_injury_card.js"></script>  <!-- CAMP __THE_CLINIC_HALVES_BOTH__: the one card the clinic and the crew card both draw -->
 <script src="bohemia_place_spots.js"></script>
 <script src="bohemia_neon_pieces.js"></script>  <!-- NEON ONE 12/15 (rule 651, ask row 1189): every main town wears one or two pieces of 2050 hardware the crash left half working, in its own colour, live on the beat -->  <!-- TOWN THREE 12/13 (rule 634): the hall, the bar and the scavenge ground are real things of the place (the men round a burn barrel, a plank bar, a dumpster and a gutted car), never a plate -->
+<script src="bohemia_freeway_corners.js"></script>  <!-- BOWL ONE 12/15 (rule 649(c), ask row 1186): a town whose ground touches a freeway wears the freeway at the corners of the glass, its shade over the town -->
 <!-- __BUILD_ON_THE_SCREEN__ scripts (LIFE+CITY 10/9) -->
 <script src="../engine/bohemia_century.js"></script>
 <script src="../engine/bohemia_housing.js"></script>
@@ -6583,7 +6584,7 @@ function draw(){
   var s = view.s;
   var sG = 0; try{ sG = flipDraw(im, s, W, H); }catch(e){ FLIP.on = false; sG = 0; }   /* __THE_FLIP_GLIDES__: the beat of a turn */
   if(sG){ var fa = FLIP.reduced ? 1 : flipEase(Math.min(1, FLIP.u || 0));
-    cx.save(); cx.globalAlpha = fa; try{ if(window.BohemiaArenaTown) BohemiaArenaTown.draw(cx, view, s, view.night, VAR); drawTraitLooks(s); if(window.BohemiaNeonPieces && !S.camp) BohemiaNeonPieces.draw(cx, view, s, VAR, view.night); drawBenches(s); spotsLight(s, false); }catch(e){} cx.restore();   /* NEON ONE: the town's pieces glide with it */
+    cx.save(); cx.globalAlpha = fa; try{ if(window.BohemiaArenaTown) BohemiaArenaTown.draw(cx, view, s, view.night, VAR); drawTraitLooks(s); if(window.BohemiaNeonPieces && !S.camp) BohemiaNeonPieces.draw(cx, view, s, VAR, view.night); if(window.BohemiaFreewayCorners && !S.camp) BohemiaFreewayCorners.draw(cx, view, s, VAR, view.night); drawBenches(s); spotsLight(s, false); }catch(e){} cx.restore();   /* NEON ONE: the town's pieces glide with it */
     try{ flipPeople(s, sG, function(z){ drawPeople(z); }); }catch(e){}
     cx.save(); cx.globalAlpha = fa; try{ spotsLight(s, true); drawBuilt(s); }catch(e){} cx.restore();
   } else {
@@ -6614,6 +6615,7 @@ function draw(){
   if(VAR.camp2 && window.BohemiaCampLook) try{ BohemiaCampLook.under(cx, {s:s, view:view, now:performance.now(), personH:personH(), k:rigScale(), B:window.BohemiaRigBodies}); }catch(e){}   /* __CAMP_TWO__: the fire's light on the ground, the hours' ghosts */
   drawTraitLooks(s);
   try{ if(window.BohemiaNeonPieces && !S.camp) BohemiaNeonPieces.draw(cx, view, s, VAR, view.night); }catch(e){}   /* NEON ONE 12/15 (rule 651): the town's own 2050 pieces, after the picture, before the people */
+  try{ if(window.BohemiaFreewayCorners && !S.camp) BohemiaFreewayCorners.draw(cx, view, s, VAR, view.night); }catch(e){}   /* BOWL ONE 12/15 (rule 649(c)): the freeway at the glass's corners, its shade over the town */
   try{ drawBuilt(s); }catch(e){}   /* __BUILD_ON_THE_SCREEN__ */
   try{ drawBenches(s); }catch(e){}
   try{ spotsLight(s, false); }catch(e){}   /* TOWN THREE: the barrel's light on the ground the men stand on */
