@@ -435,7 +435,7 @@
   }
   function keyOf(o) { return ((o && o.beatMs) || 500) / 3; }
   function ease(t) { return t * t * (3 - 2 * t); }
-  function blends(a, b) { var v = BTW && BTW.pairs ? BTW.pairs[a + '>' + b] : undefined; return v !== undefined && v <= BTW.max_px; }
+  function blends(a, b, prefix) { var v = BTW && BTW.pairs ? BTW.pairs[(prefix || '') + a + '>' + b] : undefined; return v !== undefined && v <= BTW.max_px; }
   /* where a pose stands against the next: null while it holds; else {b, t, step, n} for the in-between to draw now. poseAt(k) is the
      pose shown at key k (a pure function of the clock: the same man, the same answer); prefix names the table's family ('hold:PIdle:'
      for the fight's held idles, whose poses are key numbers) */
@@ -446,7 +446,7 @@
     var win = BTW.window_keys || 2, k = Math.floor(now / keyMs);
     for (var j = 1; j <= win; j++) {
       var b = poseAt(k + j); if (b === a) continue;
-      if (b === null || b === undefined || !blends(prefix + a, prefix + b)) return null;
+      if (b === null || b === undefined || !blends(a, b, prefix)) return null;   /* the table names a pair 'hold:PIdle:0>1': the family once */
       var back = 0; while (back < win && poseAt(k - back - 1) === a) back++;
       var W = Math.min(win, back + j), land = (k + j) * keyMs, u = (now - (land - W * keyMs)) / (W * keyMs);
       var n = Math.max(2, Math.round(W * keyMs / (BTW.step_ms || 41.67))), step = Math.floor(Math.max(0, Math.min(0.9999, u)) * n);
@@ -505,7 +505,7 @@
   /* ==== end __HIS_MEN_MOVE_SMOOTH__ ==== */
   /* ==== end __THE_TOWNS_ACTIVITIES__ ==== */
   root.BohemiaIdles = { load: load, ready: ready, has: has, at: at, cell: cell, gun: gun, frame: frame, hash: hash, DIRS: DIRS, kit: kit,
-    between: between, mixed: mixed, smooth: smoothState, blends: function (a, b) { betweenLoad(); return blends(a, b); }, betweenTable: function () { betweenLoad(); return BTW; },   /* __HIS_MEN_MOVE_SMOOTH__ */
+    between: between, mixed: mixed, smooth: smoothState, blends: function (a, b, prefix) { betweenLoad(); return blends(a, b, prefix); }, betweenTable: function () { betweenLoad(); return BTW; },   /* __HIS_MEN_MOVE_SMOOTH__ */
     image: sheet, map: map, mapPeople: mapPeople, activities: activities, townAt: townAt, activity: activity,
     town: function () { townLoad(); return TOWN; }, staffLooks: function () { townLoad(); return STAFFIX; },
     meta: function () { return META; },

@@ -137,5 +137,20 @@ save; this box has no graphics chip, so read the difference, not the number):
 
 LIVE (gates/his_men_move_smooth_gate.js L1): his late save, a town opened: 300 in-betweens made in 3 s, 4.6 MB held.
 
+THE THREE GLASSES (screen law 17), his late save, the glass recorded by the browser itself with the old way and then the new, the
+same screen seconds apart (tools/bohemia_smooth_one_recording.js; this box has no graphics chip):
+| glass | screen | glass changes a second, old way | new way | in-betweens made | errors |
+|---|---|---|---|---|---|
+| phone upright 390 x 844 | a town | 36.3 | 60 | 1,126 | none |
+| phone sideways 844 x 390 | a town | 39.8 | 59.8 | 2,105 | none |
+| laptop 1920 x 1080 | a town | 37 | 50.1 | 2,246 | none |
+| phone upright | a fight, his men waiting | 55.5 | 57.5 | 1,016 | none |
+Looked at frame by frame (the busiest person cropped, top old, bottom new): no ghost, no see-through body; the faint walkers in both
+rows are the town's own.
+
+FOUND BY THE RECORDING AND FIXED (BUILD 12/15zh): the fight's held idles (the pistol at rest, the cover holds) never blended in 12/15zf:
+the table's pair was looked up with its family's name twice ('hold:CoverBare:0>hold:CoverBare:1'). Fixed; the gate's new leg H1 is red
+on the old lookup and green on the fix; a live fight: 117 held in-betweens in a few seconds (was 0).
+
 NOT YET (named, the next round's): the fight's walk, blow and fall (s5, the rig's own in-betweens), the melee idles (rig_melee),
 the fires and lamps (6 a second), the march acts, the map's crowd (the map at rest draws nothing, so its idles stand still).

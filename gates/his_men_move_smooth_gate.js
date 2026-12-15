@@ -11,6 +11,8 @@
         never blended
      E4 THE MEMORY: after 24 men and 30 s the in-betweens held stay under the cache's cap (MB)
      E5 THE FIRST STEP IS THE POSE: the in-betweens a second while a man is between two poses come at the film rate (20 to 26)
+     H1 THE FIGHT'S HELD IDLES: a cover hold's breath, asked by its family's name ('hold:CoverBare:'), hands out in-betweens; a pair the
+        table keeps hard never (the first build looked the pair up with the family named twice and the held idles never blended)
      L1 IN HIS TOWN: the demo, his late save, a town opened: the town draws in-betweens (made and hit both grow over 3 s)
      P1 PLANTED (window.__SMOOTH_OFF, the old way): E1's own ruler reads the slideshow (under 3 a second, a pop over 200)
      P2 PLANTED (the table's max_px set to 99 in the page): E3's own ruler finds a ghost
@@ -82,6 +84,17 @@ async function engine() {
   ok('E4 THE MEMORY: the in-betweens held under the cache cap after ' + looks.length + ' men and 30 s', e3.smooth.mb <= e3.smooth.capMB && e3.smooth.peakMB <= e3.smooth.capMB + 0.5, JSON.stringify(e3.smooth));
   const e5 = await p.evaluate((L) => __R.rate(L, 'strip', 12), LOOK);
   ok('E5 THE FILM RATE: while he is between two poses, 20 to 26 new in-betweens a second', e5.perSecMedian >= 20 && e5.perSecMedian <= 26, JSON.stringify(e5));
+  /* H1: the fight's held idles (the pistol at rest, the three cover holds) are asked by their family's name ('hold:CoverBare:'):
+     a breath of a cover hold, poses 0 (9 keys) then 1 (6 keys), must hand out in-betweens before 1 lands, and a pair the table keeps
+     hard (CoverLong 0 to 2, 9 px) none */
+  const h1 = await p.evaluate(() => { const B = BohemiaIdles, km = 500 / 3, tl = [[0, 9], [1, 6], [0, 9]];
+    const poseAt = (TL) => (k) => { let q = ((k % 24) + 24) % 24; for (const e of TL) { if (q < e[1]) return e[0]; q -= e[1]; } return 0; };
+    let soft = 0, hard = 0;
+    for (let i = 0; i < 4 * 24 * 10; i++) { const now = i * km / 10, a = poseAt(tl)(Math.floor(now / km));
+      if (B.between(poseAt(tl), now, km, a, 'hold:CoverBare:')) soft++;
+      if (B.between(poseAt([[0, 9], [2, 6], [0, 9]]), now, km, poseAt([[0, 9], [2, 6], [0, 9]])(Math.floor(now / km)), 'hold:CoverLong:')) hard++; }
+    return { soft, hard, pair: B.betweenTable().pairs['hold:CoverBare:0>1'], hardPair: B.betweenTable().pairs['hold:CoverLong:0>2'] }; });
+  ok('H1 THE FIGHT\'S HELD IDLES: a cover hold\'s breath (0 to 1, ' + h1.pair + ' px) hands out in-betweens, a hard pair (' + h1.hardPair + ' px) none', h1.soft > 20 && h1.hard === 0, JSON.stringify(h1));
   /* the plants */
   const p1 = await p.evaluate((L) => { window.__SMOOTH_OFF = true; const r = __R.pops(L, 'strip', 4, 0, 'bare'); window.__SMOOTH_OFF = false; return r; }, LOOK);
   ok('P1 PLANTED (window.__SMOOTH_OFF): E1\'s ruler reads the old slideshow (under 3 a second, a pop over 200)', p1.perSec < 3 && p1.biggest > 200, JSON.stringify(p1));
