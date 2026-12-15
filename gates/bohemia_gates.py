@@ -12198,6 +12198,15 @@ GATES = [
      "X1 no two touch (6 q across the same way, 3 q between blocks); X2 only where a real street crosses a real street; X3 none beside the "
      "freeway; X4 95% of the grid's four-ways carry all four; X5a no kerbed island in the middle of the asphalt, X5b every zebra in line "
      "with its kerbs; X6 the lanes coming in stop at a bar; X7 PLANTED the old painting caught; X8 nothing threw. About 6 minutes", True),
+    ('THE SPAGHETTI BOWL', ['node', 'gates/the_spaghetti_bowl_gate.js'],
+     "BOWL ONE gate, 12/15, VAMILY rule 649(a), ask row 1185 (Paolo 12/15: 'on the map, the spaghetti bowl looks like fucking dog shit, "
+     "bro... It really looks bad. So it can't look bad.'). Record records/BOHEMIA_BOWL_ONE_THE_SPAGHETTI_BOWL_12_15_26.md. MEASURED before: "
+     "the interchange's four corner blocks were painted as four freeway bends (flat discs, 79% deck), its middle one raised slab, its loops "
+     "thin walls read as stairs; three levels. Paints the valley's interchange and two blocks round it at 96 texels a block and reads the "
+     "painter's own heights and parts: B1 vbBowls finds every interchange block as one bowl with its arms; B2 five levels or more, the top "
+     "flyover 2.3x the arms' deck; B3 each corner block ramps over open ground (12 to 50% deck, never a disc); B4 the arms' lanes meet it at "
+     "one height; B5 the same bowl from another tile's corner, texel for texel; B6 all its blocks the bowl's, a slot and columns under it; "
+     "B7 one flyover fallen, its slab in pieces below; B8 PLANTED the old knot (bowls withheld) caught; B9 nothing threw. About 2 minutes", True),
     ('THE LAPTOP IS HELD LIKE THE PHONE', ['node', 'gates/the_laptop_is_held_like_the_phone_gate.js'],
      "WIDE ONE gate, 12/14, standing screen law 17, ask rows 1172 and 1174(a), the coordinator's eyes 12/13 round three L1 to L4 "
      "(records/BOHEMIA_WIDE_ONE_EVERY_SCREEN_ON_THE_LAPTOP_12_14_26.md). MEASURED before on his 1917 x 863: the phone 155 x 345, its words "
