@@ -1,7 +1,7 @@
 # STORE FIVE: ONE ROW A GOOD, NOTHING SHAKES, MEAT SELLS ANYWHERE BUT THE CHURCH (12/15/26)
 
 VAMILY rule 659 with (f); ask rows 1211, 1212, 1213, 1216, 1217; read with rules 625, 249, 531(a), 656 and 388. The lane is STORE
-(slices/BOHEMIA_SETTLEMENT_SCREEN.html, the stall). Build: BUILD_STAMP_HERE.
+(slices/BOHEMIA_SETTLEMENT_SCREEN.html, the stall). Build: BUILD 12/15zu - ONE ROW A GOOD, NOTHING SHAKES.
 
 His words, 12/15: 'watch this bro like why when i click on something the whole screen like resets and shakes like that bro??? so ass'
 (his laptop recording, records/paolo_screens/shop_shake_12_15_26/); 'every good ductape medicine food should have the option to buy 1
@@ -110,13 +110,38 @@ gates/one_row_a_good_gate.js (NEW, from his late save, three glasses, real press
 S1 nothing moves (up, side, wide), R1 one row a good, R2 BUY 1 never asks (a double tap is one), R3a BUY MAX asks first, R3b YES buys
 the most he can carry, R3c a thin purse buys what it can, R4 SELL ALL asks then sells all, M1 meat sells at Caravans with no stew pot
 and no STEW or CHURCH on a row, M2 only the Church says no, W1 every word by id. PLANTED: a second tape row (R1 red), the old shake put
-back (S1 red), a BUY MAX answered for him (R3a red), the Church's line on a Caravans row (M1 red). GATE_RESULT_HERE
+back (S1 red), a BUY MAX answered for him (R3a red), the Church's line on a Caravans row (M1 red).
+Result: 27 passed, 0 failed (its own run on this tree; the planted reds all went red).
 
 Re-aimed to rule 659 (their own legs said the old way): THE STALL IS FOOD (G1, G2, G5: the sack sells outside the Church), PRICES
 SWING HARD (S10: every town buys a sack, the pot best; S9: one tap sells and the strip says why first), THE MEAT GOES FIRST (the sack is
 eaten in its turn, a new M5), THE SELL SAYS WHAT IT MAKES (the key's parts; its plant re-aimed to paintKey), TAPE AT EVERY STALL (one
 tape row; S3 BUY MAX, YES and BACK), THE STALL BUYS AND SELLS (quarantined: four keys, one tap does it, the hungry sale asks), THE KIT
-AND THE HOURS (K8 reads the row, not the keys' box). NEIGHBOURS_HERE
+AND THE HOURS (K8 reads the row, not the keys' box).
+
+Measured here, mine against main's own run of the same gate (the same box, three at a time):
+
+| gate | main | here |
+|---|---|---|
+| ONE ROW A GOOD | (new) | 27/0 |
+| THE STALL IS FOOD | 10/0 | 10/0 (plant red) |
+| PRICES SWING HARD | 13/0 | 13/0 |
+| THE MEAT GOES FIRST | 5/0 | 6/0 (M5 new) |
+| THE SELL SAYS WHAT IT MAKES | 8/0 | 8/0 (plant red) |
+| THE FINGER SETS THE BEAT | 5/0 | 5/0 |
+| TAPE AT EVERY STALL | 6/2 | 7/1 (S5, the Mob's shelf, red on both) |
+| THE KIT AND THE HOURS | 9/1 | 10/0 (K8 was red on main: two taps bought nothing) |
+| NO LINE UNDER ANOTHER | 1/2 | 3/0 |
+| NO LINE CUT WHILE THERE IS GLASS | 11/1 | 11/1 (sideways L5 red on both: the side-on stall runs past its box) |
+| THE STALL BUYS AND SELLS (quarantined) | 7/7 | 10/4 (G1, G2, P1: his gear on the armourer's shelf and the phone's corner, not the stall's rows) |
+| THE PRICE AT A GLANCE | 6/1 | 6/1 (G2, the smith's strip, red on both) |
+| EVERY COUNT A PICTURE | 10/5 | 10/5 (the same five legs) |
+| TRADE GOODS CARRIED | 25/1 | 25/1 (L7 phone, the crew screen's second tap, red on both) |
+| EVERY SHOP DEAREST FIRST | 10/0 | 10/0 |
+| THE QUEST LINES | 19/0 | 19/0 |
+| HIS PLACE TELLS THE TRUTH | 3/20 | 3/20 (the same legs) |
+| THE STALL'S DAY, THE VALLEY AT THE STALL (data) | 8/0, 8/0 | 8/0, 8/0 |
+| ENGINE SYNC | holds | holds (19 modules) |
 
 ## 5. HIS STANDING SCREEN LAWS, LINE BY LINE (records/BOHEMIA_HIS_STANDING_SCREEN_LAWS_12_12_26.md)
 
@@ -124,7 +149,7 @@ AND THE HOURS (K8 reads the row, not the keys' box). NEIGHBOURS_HERE
 (the sheet's frame, not the stall's rows); nothing here moved it. 3 (small, clean, VHS): keys 50 px on a phone, 60 on a widescreen,
 the stall's own dark keys kept. 6: no shutter, no red X. 8: the Church's refusal is from the keeper's mouth; nothing pops up; the
 question is in the row. 13: no placeholder. 17: checked upright, sideways, the 1366 laptop and the 1920 widescreen from his late save
-(pictures in records/target/store_five/). 18: every new word by id in slices/bohemia_shop_words.js, sentences with slots, the strip and
+(pictures in records/target/store_five/: before_after_laptop, three_glasses_and_the_church, and each glass alone; made by tools/bohemia_store_five_eyes.js). 18: every new word by id in slices/bohemia_shop_words.js, sentences with slots, the strip and
 the question boxes survive longer words (the strip scrolls inside itself, the question wraps in its box).
 
 ## 6. ROUTED, NOT FIXED HERE
