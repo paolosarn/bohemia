@@ -29,6 +29,8 @@ QUEUED, open in a turn where Paolo is present (create_session needs his approval
 
 The coordinator checks from his late save: node tools/bohemia_coordinator_late_save_eyes.js <profile> <outdir> <steps.json>.
 
+## QUEUED FOR THE DEMO'S RUN-UP (his call 12/15: 'dont fix that shit now'): SPEED ONE, ask row 1221's numbers (49 fps, 188 ms hitches, 17 percent of the time in long tasks; not new this round; the browser's drawing, not the game's code).
+## OPENED 12/15 21:23 UTC: WIDE TWO session_01GKDyustcbWSrZw1gVWDxJ9 (ask 1220, the town's left third empty on the laptop).
 ## OPENED 12/15 21:07 to 21:20 UTC: CUSTOM ONE session_01GKDyushaq2jSECZGVDjdrG (asks 1214, 1215, 'Custom' leaking and speakers' words); STORE FOUR session_01GKDyuvod4MjfyQq6FFd1So (rule 659 with (f), asks 1211 to 1213, 1216, 1217; its first session session_01GKDyuvd6ntpQzGjkdSHoPV stopped and archived to carry the meat rule); HARVEST THREE session_01GKDyuvHV5YEG8D5FvPoQXd (ask 1218, the flat three-sack cap); ARENA ONE session_01GKDyuvzLyF4FUiPrY5idht (rule 660, ask 1219). LAG: measured on the map, his late save, laptop size, current build: 49 fps, worst frame 188 ms, 1,744 ms of long tasks in 10 s, heap 169 MB; the 12/14o build being measured for the compare.
 ## OPENED 12/15 21:00 UTC: ROADS ONE session_01GKDyusJG8dwzwxL6oZK653 (ask row 1209, roads to nowhere on fight boards); BOWL THREE session_01GKDyuvdtRFfe6Bp4YzcsFk (ask row 1210, the stall drawn on top of the freeway deck).
 ## OPENED 12/15 20:50 UTC: CART TWO session_01GKDyutyKtwwE23gZ39r5jU (ask row 1208, the ghost cart on the map); HARVEST SOUNDS ONE session_01GKDyusHHq8GCEqZVp8M4Wc (rule 648(f), ask row 1207). ARCHIVED, shipped and live: PUNCH TWO (12/15s), GROUND ONE (12/15t), DOGS ONE (12/15r).
