@@ -28,3 +28,14 @@ QUEUED, open in a turn where Paolo is present (create_session needs his approval
   his votes, rule 642 and the yards, went to SAY LESS ONE.) Avoid the fight screen while AUTO ONE runs.
 
 The coordinator checks from his late save: node tools/bohemia_coordinator_late_save_eyes.js <profile> <outdir> <steps.json>.
+
+## QUEUED 12/15, OPEN WHEN PAOLO IS NEXT PRESENT (his asks 1183 to 1190; the first create_session, SOLAR ONE, was cut off by a worker restart while awaiting approval: not refused, not redone on my own)
+Preamble: the 12/14 lane preamble with this round's lane list and the PYTHON line (python3 here lost PIL after a restart; the demo cut runs with a scratch pybin/python3 -> /usr/local/bin/python3.13).
+- SOLAR ONE: rules 647 + 650, the solar side (default south-east, Eldorado Valley), flat land, the panels real on the map, one big golf course (engine/bohemia_golf.js exists).
+- BOWL ONE: rule 649, the spaghetti bowl on the map rebuilt (engine/bohemia_interchange.js, bohemia_freeways.js), the freeway town leans caravans, freeway decks at the corners of every town screen whose cell touches a freeway (his highlighter screen).
+- HARVEST ONE: rule 648, a HARVEST button on the fight's end screen, the field dressing shown (never gore), rule 388 for the dead men; also WIDE ONE's leftover: the end screen still small on the laptop.
+- NEON ONE: rule 651, one or two near-future accessories per main town (Cyberpunk 2077 for the dressing only, never steampunk).
+- YOUR PLACE TWO: rule 652, slots fill his whole ground, put or move anything anywhere he owns, locked slots say how to get them.
+- SCAVENGE THREE: ask rows 1178 (the scavenge phone screen) and 1179 (a man missing, one giant on the roofs, on the scavenge board); SCAVENGE TWO did not cover them.
+ANSWERED, WAITING ON HIM: ask row 1187, the mob at the Strip (my pick: the north end, the old mob casinos).
+SHIPPED 12/15a (cf6c47fdd, deployed success): the mask comes up to talk; the water card makes sense (ask row 1182).
