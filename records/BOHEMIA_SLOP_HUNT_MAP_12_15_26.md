@@ -114,8 +114,20 @@ ASK ROWS: find 1 is row 1251, find 2 row 1252, find 4 row 1253 (closed), find 5 
   Not reproduced in 64 frames on two glasses after. Likely cause: the depth cut (MAP_DEPTH) hiding him behind a tower whose pixels
   there are the fog. Picture: records/slop_hunt_map/12_his_mens_heads_in_the_fog_sideways_once.webp.
 
+### 13. A WRECKED CAR THE SIZE OF A CITY BLOCK, ON THE ROOFTOPS. FOR MARKERS ONE. (K3 cannot be; scale)
+- Phone upright, near the bowl at 80 percent in: the map's wreck marker drawn at a man's floor size sits over a block of towers, as big
+  as the block. MARKERS ONE's remake ('at the map's own scale') covers it. Picture: records/slop_hunt_map/13_a_wreck_the_size_of_a_
+  block_on_the_rooftops_upright.webp. The bus and the barricade markers by it the same family.
+
+### 14. THE SPAGHETTI BOWL AT MID ZOOM READS AS A DARK SPIKY STAR. NOTED FOR THE BOWL'S LANE.
+- Laptop at 55 percent in: the five-level interchange BOWL ONE rebuilt today shows as a small dark star at the crossing; closer in its
+  decks read. Not touched (BOWL ONE's fresh art). Picture: records/slop_hunt_map/14_the_bowl_at_mid_zoom_a_dark_star_laptop.webp.
+
 ## ROUTED, NOT TOUCHED
-- The map's markers (lairs, camps, flags, skulls, the tiny glyphs): FOR MARKERS ONE (ask row 1229).
+- The map's markers (lairs, camps, flags, skulls, the tiny glyphs, the wreck and the bus at a man's size over the rooftops, find 13):
+  FOR MARKERS ONE (ask row 1229).
+- Carrying the Network's drone to the near town says CARTEL LIKES YOU (find 11): FOR CUSTOM ONE.
+- The laptop's top bar (find 10): FOR WIDE TWO. The bowl's mid-zoom look (find 14): for the bowl's lane if he calls it.
 - Roads outside the city and his party out there: FOR OUTSIDE ONE (ask row 1236).
 - Words typed in and cards' length: FOR SAY LESS TWO; motion and transitions: FOR SMOOTH ONE and SMOOTH TWO.
 - THE MAP SAYS LESS (gate) F1 is red since CUSTOM ONE's 12/15x changed townPlateText (its text check looks for the old one-line

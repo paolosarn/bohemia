@@ -25,6 +25,9 @@ BUILT 12/15ze, NOT YET SEEN BY HIM: NOTHING STANDS IN ON THE MAP.
   at the far stop that no player meets, find 3).
 - Scorecard: records/BOHEMIA_SLOP_HUNT_MAP_12_15_26.md; pictures records/slop_hunt_map/.
 
-NEXT: find 6 (the near stop's freeway cars as lumps; REMNANTS an empty disk), find 9 (a fresh start on the laptop is a black glass
-with a speck: the opening zoom on a computer). Routed: markers to MARKERS ONE, roads outside to OUTSIDE ONE, the laptop's top bar to
-WIDE TWO, THE MAP SAYS LESS F1's stale text check to CUSTOM ONE.
+NEXT (this lane's own, in order): find 6 (the near stop's freeway cars read as lumps; REMNANTS an empty dark disk, check whose
+painting), find 9 (a fresh start on the laptop is a black glass with a speck: the opening zoom on a computer against the fog's radius),
+find 12 (his men's heads in the fog, once; catch it with tools/bohemia_slop_hunt_map_eyes.js fresh fog on the sideways phone while he
+travels to the top of what he can see). Not yet walked closely: the Strip at the near stop, the golf course and the solar side close in,
+the feed's posts over time on the map. Routed: markers (find 13) to MARKERS ONE, roads outside to OUTSIDE ONE, the laptop's top bar
+(find 10) to WIDE TWO, the drone's 'CARTEL LIKES YOU' and THE MAP SAYS LESS F1's stale text check to CUSTOM ONE.
