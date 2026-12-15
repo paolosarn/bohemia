@@ -1,3 +1,9 @@
+SLOP HUNT MAP (slop-hunt-map): 12/15 LATEST -- block handoffs/SLOP_HUNT_MAP.md. Ask row 1226 (Paolo 12/15: 'BRO IS IT POSSIBLE YOU JUST FR
+HUNT DOWN ALL THE DOGSHIT AI SLOP IN THE GAME TO CLEAN IT UP'), VAMILY rule 664. BUILD 12/15ze - NOTHING STANDS IN ON THE MAP: the far
+places' tan stand-in boxes are gone (nothing until the painting is in, ask row 1251); DESI's map hint wears the helmet his body wears, the
+same face as his card (ask row 1252). Seen from his late save (fog on) on the three glasses. Gate NOTHING STANDS IN ON THE MAP 6/0 (two
+planted reds). Scorecard records/BOHEMIA_SLOP_HUNT_MAP_12_15_26.md. NEXT: the far stop's land gone, names on black (ask row 1253). TAB: RUN (the map).
+
 ROADS ONE (roads-one): 12/15 LATEST -- block handoffs/ROADS.md. Ask row 1209 (Paolo 12/15, his screen of a strip of road starting and
 ending in the middle of a fight board: 'make sure on any combat map anytime there are no roads that dont connect to other roads at all
 time bro if there is a road it has to connect someway to the edge of the map okay cmon'). BUILD 12/15z - EVERY ROAD GOES SOMEWHERE: every

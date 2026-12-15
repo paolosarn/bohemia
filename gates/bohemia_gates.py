@@ -12370,6 +12370,13 @@ GATES = [
      "fallback is 99, the teach line and the loot file say 99; B5 an old save keeps its items; B6 who pushes; M1 a fresh lone wolf pushes "
      "his shopping cart on the map; M2 with men the lowest in the line does; M3 too few hands, twice the time a block; M4 nothing threw; "
      "PLANTED: eight breaks each caught. About 4 min", True),
+    ('NOTHING STANDS IN ON THE MAP', ['node', 'gates/nothing_stands_in_on_the_map_gate.js'],
+     "SLOP HUNT MAP 12/15, ask row 1226 (Paolo 12/15: 'BRO IS IT POSSIBLE YOU JUST FR HUNT DOWN ALL THE DOGSHIT AI SLOP IN THE GAME TO "
+     "CLEAN IT UP'); standing screen laws 13 and 15, rule 634(d), ONE ID ONE WHOLE PERSON. His late save on the laptop, fog on and the "
+     "valley crossed: M1 pinched to the far stop while the far places' paintings come (the waiting window measured real), no frame of "
+     "the map canvas carries the old tan stand-in box; M2 the map's hint is drawn by the map's face maker and its face is the very "
+     "picture the map draws of that man (his helmet), within 2 percent; M3 nothing threw. PLANTED: __SLOP_STAND_IN_BACK, "
+     "__HINT_OWN_FACES: each red. About 1 min", True),
     ('A CART IS NEVER PUSHED BY NOBODY', ['node', 'gates/a_cart_is_never_pushed_by_nobody_gate.js'],
      "CART TWO 12/15, ask row 1208, a bug of VAMILY rule 656(b) (Paolo 12/15: 'also in the main map no one is pusshing the cart its just "
      "like being pushed by nobody a ghost its ugly man cmon'). His late save (twelve men) and a lone start on the demo: C1 the shopping "

@@ -433,14 +433,22 @@
   function drawPlaces(){
     var ox = Math.round(CVW / 2 - (city.x - city.y) * TW / 2 + panX), oy = Math.round(CVH / 2 - (city.x + city.y) * TH / 2 + panY);
     var drawn = 0, named = 0, boxes = [], jobNamed = 0, names = [];
+    R.waiting = 0;   /* __NO_STAND_IN_ON_THE_FAR_LAND__: this frame's places still waiting on their painting, drawn as nothing */
     g.save();
     R.places.forEach(function(p){
       if (window.fogHides && window.fogHides(p.x, p.y)) return;   /* RUN 10/25 __A_FRESH_START_AND_A_FOG_OF_WAR__: not on his map yet */
       var q = iso(p.x, p.y, ox, oy); if (q.sx < -60 || q.sx > CVW + 60 || q.sy < -60 || q.sy > CVH + 60) return;
       var foot = q.sy + TH / 2 + 6, ps = null;
       try { ps = mapBaseDraw(p.tier, p.name, q.sx, foot, false, mapArtBeat()); } catch(_e){ ps = null; }
-      if (!ps) { g.fillStyle = 'rgba(14,11,8,0.6)'; g.beginPath(); g.ellipse(q.sx, foot - 4, 14, 5, 0, 0, 7); g.fill();
-        g.fillStyle = '#c8a558'; g.fillRect(q.sx - 5, foot - 16, 10, 12); }
+      /* __NO_STAND_IN_ON_THE_FAR_LAND__ (SLOP HUNT MAP 12/15, ask row 1226; standing screen laws 13 and 15, rule 634(d)). MEASURED from his
+         late save on the three glasses: while a far place's painted patch was still being painted on the pool (up to about 15 s after a
+         pinch out on the laptop, every far place at once), it stood on the far land as a flat tan box on a dark oval (#c8a558, 10 x 12),
+         19 of them at once on the phone's far stop: a placeholder box. The valley's towns already wait invisible (rule 634(d), the map's
+         own mapBaseDraw caller); the region's places now do the same: nothing is drawn until the painting is in, and it appears once, as
+         itself. The name and the tap keep their place. */
+      if (!ps) { if (window.__SLOP_STAND_IN_BACK) { g.fillStyle = 'rgba(14,11,8,0.6)'; g.beginPath(); g.ellipse(q.sx, foot - 4, 14, 5, 0, 0, 7); g.fill();
+        g.fillStyle = '#c8a558'; g.fillRect(q.sx - 5, foot - 16, 10, 12); }   /* the gate's planted red only */
+        try { R.waiting = (R.waiting || 0) + 1; } catch (_e) {} }
       /* __A_JOB_NAMES_ITS_PLACE__ (WORLD, rule 164 item 3): a place a held job names is always named, lit, and the one it sends
          him to next wears the lit ring (slices/bohemia_job_kinds.js) */
       var job = null; try { job = (window.BohemiaJobKinds && BohemiaJobKinds.names) ? BohemiaJobKinds.names(p.name) : null; } catch(_e){}

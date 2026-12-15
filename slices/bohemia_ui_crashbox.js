@@ -793,6 +793,17 @@
   var CREWLOOKS = null;
   function crewLooks() { if (CREWLOOKS || crewLooks.asked) return; crewLooks.asked = true;
     try { fetch('../records/target/bb/ours.json').then(function (r) { return r.json(); }).then(function (j) { var pl = j && j.people_looks; pl = pl && (pl.value || pl); CREWLOOKS = pl && Array.isArray(pl.crew) ? pl.crew.slice() : []; }).catch(function () {}); } catch (e) {} }
+  /* __THE_HINT_WEARS_HIS_HELMET__ (SLOP HUNT MAP 12/15, ask row 1226; ONE ID, ONE WHOLE PERSON, rule 272 and the third votes: head gear
+     shows in the portrait). MEASURED from his late save on the laptop and both phones: DESI's hint on the map ('Tap anywhere on the map
+     and we walk there') showed a bare grey head, and a minute later DESI's own card on the same map (LOOK FOR GROUND) showed him in the
+     green helmet his body wears on the map: one man, two faces. The face maker paints the helmet through the wear file, which knows
+     what each man wears only in the map's own page; this page never had it. NOW the hint draws with the map's face maker when the map
+     is up (the same file, the same look, with what he wears), and with this page's own only before the map is. window.__HINT_OWN_FACES:
+     the old way (the gate's planted red). */
+  function sameFaces() {
+    if (!window.__HINT_OWN_FACES) { try { var cf = document.getElementById('cityFrame'), cw = cf && cf.contentWindow; if (cw && cw.BohemiaCrewFaces && cw.BohemiaWear) return cw.BohemiaCrewFaces; } catch (e) {} }
+    return window.BohemiaCrewFaces || null;
+  }
   function faces(cb) {
     if (window.BohemiaCrewFaces) return cb(window.BohemiaCrewFaces);
     if (faces.loading) return; faces.loading = true;
@@ -829,15 +840,16 @@
     if (!force && (!hintsOn() || said()[k])) return false;
     var line = D.hints.lines[k]; if (!line) return false;
     var v = veteran(); if (!v) return false;
-    var F = window.BohemiaCrewFaces; if (!F) { faces(function () {}); return false; }
+    var F = sameFaces(); if (!F) { faces(function () {}); return false; }
     if (F.has && !F.has(v.look)) return false;
     var st = phoneState();
     markSaid(k); SAY.busy = true; SAY.k = k; SAY.line = line; SAY.who = v;
     var d = sayBox(); d.querySelector('b').textContent = String(v.name || '').toUpperCase(); d.querySelector('span').textContent = '';
     var c = d.querySelector('canvas'), g = c.getContext('2d'); g.clearRect(0, 0, c.width, c.height);
     try { F.draw(g, v.look, c.width); } catch (e) {}
+    try { SAY.first = c.toDataURL(); SAY.size = c.width; } catch (e) { SAY.first = null; }   /* __THE_HINT_WEARS_HIS_HELMET__: the face as first drawn, for the gate */
     d.style.display = 'flex'; d.style.bottom = ''; placeSay(st);
-    var row = { id: 'hint', k: k, who: v.name, look: v.look, t0: Math.round(now()), line: line };
+    var row = { id: 'hint', k: k, who: v.name, look: v.look, t0: Math.round(now()), line: line, faces: F === window.BohemiaCrewFaces ? 'own' : 'map' };
     LOG.push(row);
     /* the voice the game gives a face (SOUNDS' squiggle), harmless unheard */
     try { window.postMessage({ type: 'BOHEMIA_VOICE', speaker: 'face:' + v.look, text: line }, '*'); } catch (e) {}
@@ -941,7 +953,7 @@
     if (scr === 'town' && townSheetOpen()) { SAY.since = now(); return; }   /* __THE_HINT_STEPS_ASIDE__: nor over a building's sheet */
     if (now() - SAY.since < (D.hints.quiet_ms[scr] || 8000)) return;
     crewLooks();
-    if (!window.BohemiaCrewFaces) { faces(function () {}); return; }
+    if (!sameFaces()) { faces(function () {}); return; }
     say(scr);
   }
 
@@ -984,6 +996,7 @@
 
   window.BohemiaCrashbox = {
     hintsOn: hintsOn, setHints: setHints, doorOut: doorOut, say: say, log: LOG,
+    hintFace: function () { return { first: SAY.first || null, size: SAY.size || 0, look: SAY.who && SAY.who.look || null }; },   /* __THE_HINT_WEARS_HIS_HELMET__ */
     data: function () { return D; },
     state: function () { var P = progress(); return { feed: !!(FEED.el && FEED.el.isConnected && FEED.el.style.display !== 'none'), pick: feedKey(), loaded: !!feedImg(), sound: window.__TITLEWIND ? __TITLEWIND.SRC : null,
       mini: !!(MINI.el && MINI.el.isConnected), key: keyOf(D.keys_per_bar), beat: Math.floor(beatF()), progress: P, line: newestLine(), hints: hintsOn(), said: said(),
