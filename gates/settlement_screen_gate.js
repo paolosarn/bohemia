@@ -137,7 +137,8 @@ const srv = http.createServer((rq, rs) => {
   await p.screenshot({ path: SHOT.replace('_10_1', '_SMITH_10_5') });
   /* RE-AIMED 11/14 (UI THREE, rule 452: every shop dearest first): the piece is the one in the shelf's first box as it stands, not the roll's first */
   const first = await p.evaluate(() => { const t = document.querySelector('#shelfgrid .slot.full'), it = t && t.__it; return it ? { id: it.id, name: it.name, was: it.was, price: it.price } : BohemiaSettlement.state.stock.smith[0]; });
-  ok('a shop is two grids: their shelf of icons, and your bag of 36 slots under it', shelfN >= 5 && bagSlots === 36, shelfN + ' on the shelf, ' + bagSlots + ' bag slots');
+  const capNow = await p.evaluate(() => window.BohemiaCamp ? BohemiaCamp.stashSlots() : 99);   /* RE-AIMED 12/15 BY CART ONE (rule 656(a)): Battle Brothers' 99, the camp's one number (it read 36) */
+  ok('a shop is two grids: their shelf of icons, and your bag of ' + capNow + ' slots under it', shelfN >= 5 && bagSlots === capNow && capNow >= 99, shelfN + ' on the shelf, ' + bagSlots + ' bag slots');
   ok('  the shelf is weapons in our names', /pistol|pipe|sledge|rifle|machete|axe|spear|cleaver|chain|hook|bow|bottles|shotgun|maul|hammer|club|bat|knife|blade|crowbar|wrench|flail|pick/.test(first.name), first.name + ' (was ' + first.was + ')');
   await p.click('#shelfgrid .slot.full'); await p.waitForTimeout(250);
   /* RE-AIMED 10/26 (RUN TWO [one tap selects, two taps buy], rule 249(a)): a tap lights the piece and fills the strip in place, the keeper says
@@ -161,7 +162,7 @@ const srv = http.createServer((rq, rs) => {
   const s1 = await bat(), bag3 = await p.evaluate(() => BohemiaSettlement.state.stash.length);
   ok('  selling takes it out of the bag and pays the Battle Brothers cut, a seventh (TUNING)', s1 - s0 === Math.max(1, Math.floor(first.price / 7)) && bag3 === 1, s0 + ' -> ' + s1 + ', bag ' + bag3);
   const posted = await p.evaluate(() => { const b = (window.__settleLog || []).filter(m => m.act === 'bag').pop(); return b ? b.bag.length + '/' + b.slots : 'none'; });
-  ok('  the game is told what is in the bag on every change', posted === '1/36', posted);
+  ok('  the game is told what is in the bag on every change', posted === '1/' + capNow, posted);
   await p.evaluate(() => BohemiaPurse.debit(BohemiaSettlement.state.purse, 'electricity', BohemiaPurse.balance(BohemiaSettlement.state.purse, 'electricity') - 3, 'gate', null, 0));
 
   /* THE BUY SOUND AT THE STALL, THE SMITH AND THE ARMOURER (row [the soundscape], 10/9):

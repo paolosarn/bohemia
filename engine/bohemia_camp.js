@@ -4,14 +4,29 @@
    retinue'. Battle Brothers' own retinue screen IS a campfire with tents (the wiki's Retinue page, File:Campfire_tents_01):
    the followers you hire there and the cart you upgrade there for more room in the stash. This file keeps both; the camp
    screen (slices/BOHEMIA_SETTLEMENT_SCREEN.html, camp mode) shows them, the map reads what they do.
-     THE CART: four upgrades, Battle Brothers' Donkey, Cart, Wagon and Big Wagon (+27 slots each on its 99, the wiki; GROK
-       ask 68), here +12 each on the stash's 36 (the same third), in our own words and prices (draft, TUNING).
+     THE CART (CART ONE 12/15, VAMILY rule 656, ask rows 1201, 1202; Paolo: 'i need you to understand how many storage spaces battle
+       brothers starts off with and why you are justifying it not being the same starting amount'): Battle Brothers' own numbers,
+       read off its wiki (reference/library/grok/wiki/PAGES_ALL.tar.gz): bb_all/0658_Donkey (Upgrade): 'This is your donkey. You start
+       with 99 inventory slots. More or less depending on the chosen Origin.' (the Lone Wolf and the Gladiators 90, the Poachers 81,
+       the Militia and the Manhunters 108: origins.json stash); then three buys at the campfire, each '27 more inventory slots':
+       0352_Cart (Upgrade) 5,000 crowns, 2167_Wagon (Upgrade) 10,000, 0236_Big Wagon (Upgrade) 20,000; at ten crowns a battery
+       (origins.json crowns_per_battery) 500, 1,000 and 2,000 batteries. 99, 126, 153, 180. THE 36 IS DEAD: a 10/5 comment on the
+       settlement screen said 'Battle Brothers' stash: 36 slots to start' (it is 99) and the cart was cut to a third to match it.
+       OUR SKIN, the realism (rule 656(b)): the stash IS the cart and somebody always moves it. The start is a scrounged SHOPPING CART
+       (its Donkey) one man pushes; A PICKUP BED on a tow bar (its Cart) takes two on the bar, A TRAILER (its Wagon) three, A DEAD
+       CAR pulled on ropes (its Big Wagon; the Depression's Hoover wagon) four. Alone the main man pushes it; with men, a porter
+       (Battle Brothers' Caravan Hand) or else the lowest in the line takes the handles, never the main man while one of his can;
+       too few hands for the cart he has and the party goes slower (pace: hands over need, the work a man can do).
      THE RETINUE: PEOPLE's followers (engine/bohemia_followers.js: the wiki's roles, bought once, no wage, rule 56), one to a
        slot, the slots opened by the company's CLOUT (engine/bohemia_renown.js, the wiki's table: 250, 750, 1,400, 2,250, 3,350).
        Only the ones whose help the game can really give are offered (LIVE below); a slot is freed by letting one go.
      BohemiaCamp.state()               { cart, retinue: [ids] }
-     BohemiaCamp.stashSlots()          the stash's size with the cart (36 + 12 a step)
-     BohemiaCamp.cart()                { level, next: { id, word, slots, price } | null, levels }
+     BohemiaCamp.stashSlots()          the stash's size with the cart: THE ONE NUMBER every screen reads (99 + 27 a step; the origin's own)
+     BohemiaCamp.baseSlots()           the stash's start for this game's origin (Battle Brothers' own: 99, or the origin's)
+     BohemiaCamp.cart()                { level, now, rolling, next: { id, word, slots, price, hands } | null, levels }
+     BohemiaCamp.hands()               how many men the cart he has takes (1, 2, 3, 4)
+     BohemiaCamp.pushers(line)         who is at the handles: { need, have, who: [men of the line], main, pace, cart }; line = his men
+                                       in their line (the main man not in it), each { look, name, background }
      BohemiaCamp.buyCart()             the next cart step (the price is the screen's to take), its new state
      BohemiaCamp.retinue()             the hired ids, in the order they came
      BohemiaCamp.has(id)               a follower is with you
@@ -39,13 +54,24 @@
    Kept in localStorage bohemia.camp.v1 (a new game clears it). */
 (function (root) {
   'use strict';
-  var KEY = 'bohemia.camp.v1', BASE_SLOTS = 36;
+  /* ==== __THE_CART_IS_THE_STASH__ (CART ONE, rule 656): Battle Brothers' start and its three steps (the header has the quotes);
+     the words are drafts, the numbers are its. CART_V marks a save made after: a save from before held four steps of 12 (a hand
+     cart, a pickup bed, a box truck, a trailer), each moved down one so the hand cart is the start and every save keeps its items
+     (the old most was 84, under the new start) */
+  var KEY = 'bohemia.camp.v1', BASE_SLOTS = 99, CART_V = 2;
+  var START = { id: 'shopping_cart', word: 'A SHOPPING CART', slots: 0, price: 0, hands: 1, bb: 'Donkey', crowns: 0, on: 'ONE MAN PUSHES IT' };
   var CART = [
-    { id: 'handcart', word: 'A HAND CART', slots: 12, price: 100 },
-    { id: 'pickup', word: 'A PICKUP BED', slots: 12, price: 200 },
-    { id: 'boxtruck', word: 'A BOX TRUCK', slots: 12, price: 350 },
-    { id: 'trailer', word: 'A TRAILER', slots: 12, price: 500 }
-  ];
+    { id: 'pickup', word: 'A PICKUP BED', slots: 27, price: 500, hands: 2, bb: 'Cart', crowns: 5000, on: 'TWO MEN ON THE BAR' },
+    { id: 'trailer', word: 'A TRAILER', slots: 27, price: 1000, hands: 3, bb: 'Wagon', crowns: 10000, on: 'THREE MEN ON THE BAR' },
+    { id: 'deadcar', word: 'A DEAD CAR', slots: 27, price: 2000, hands: 4, bb: 'Big Wagon', crowns: 20000, on: 'FOUR MEN ON THE ROPES' }
+  ];   /* on: who moves it, the camp's line under the buy (draft:true) */
+  /* the origin's own start (records/target/bb/origins.json stash; `node tools/bohemia_cart_one_bake.js` writes this copy and
+     gates/the_bag_starts_at_battle_brothers_gate.js holds them equal); an origin not here starts at BASE_SLOTS */
+  var STASH_BY_ORIGIN = /* __STASH_BY_ORIGIN__ */ {"watch":108,"scav":81,"debt":108,"pit":90,"wolf":90} /* /__STASH_BY_ORIGIN__ */;
+  /* the porter (rule 656(b) 'the lowest in the line or a porter'): Battle Brothers' Caravan Hand works the carts
+     (bb_all/0347_Caravan Hand, 0350_Caravan Hand Cart); one of these takes the handles before the lowest in the line */
+  var PORTERS = { caravan_hand: 1 };
+  /* ==== /__THE_CART_IS_THE_STASH__ ==== */
   /* ==== __THE_RETINUE_DATA__ (RETINUE, rule 425(c), ask line 206, 11/7: 'each follower a real person of a dead Las Vegas... data in a
      file a modder can edit'). THE EIGHTEEN LIVE IN records/target/bb/retinue.json: who he is, who he was, his face and body (a person
      of the valley's id), his price, his one effect and its numbers, what he says, where the game does his work, or why his hire is
@@ -159,15 +185,34 @@
   }
   /* ==== /__ALL_EIGHTEEN__ ==== */
   function state() {
-    var s = null; try { s = JSON.parse(root.localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    var s = null, had = false; try { var raw = root.localStorage.getItem(KEY); had = raw != null; s = JSON.parse(raw || 'null'); } catch (e) {}
     if (!s || typeof s !== 'object') s = {};
     if (typeof s.cart !== 'number') s.cart = 0; if (!Array.isArray(s.retinue)) s.retinue = [];
+    if (s.cv !== CART_V) {   /* __THE_CART_IS_THE_STASH__: a save from before the steps were Battle Brothers': each step down one */
+      var was = s.cart | 0; s.cart = had ? Math.max(0, Math.min(CART.length, was - 1)) : Math.min(CART.length, was); s.cv = CART_V;
+      if (had) { s.cartWas = was; save(s); }
+    }
     return s;
   }
   function save(s) { try { root.localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} return s; }
-  function stashSlots() { var c = state().cart, n = BASE_SLOTS; for (var i = 0; i < c && i < CART.length; i++) n += CART[i].slots; return n; }
-  function cart() { var c = state().cart; return { level: c, now: c ? CART[Math.min(c, CART.length) - 1] : null, next: CART[c] || null, levels: CART.slice() }; }
+  /* __THE_CART_IS_THE_STASH__: the origin's start, then 27 a step */
+  function originId() { try { var k = JSON.parse(root.localStorage.getItem('bohemia.origin.roll.v1') || 'null'); return k && k.origin ? String(k.origin) : null; } catch (e) { return null; } }
+  function baseSlots(origin) { var o = origin === undefined ? originId() : origin, n = o != null ? STASH_BY_ORIGIN[o] : null; return typeof n === 'number' && n > 0 ? n : BASE_SLOTS; }
+  function stashSlots() { var c = state().cart, n = baseSlots(); for (var i = 0; i < c && i < CART.length; i++) n += CART[i].slots; return n; }
+  function rolling() { var c = state().cart | 0; return c > 0 && CART[c - 1] ? CART[c - 1] : START; }
+  function cart() { var c = state().cart; return { level: c, now: c ? CART[Math.min(c, CART.length) - 1] : null, rolling: rolling(), start: START, next: CART[c] || null, levels: CART.slice() }; }
   function buyCart() { var s = state(); if (s.cart < CART.length) s.cart++; return save(s); }
+  function hands() { return rolling().hands | 0 || 1; }
+  /* who is at the handles: a porter first, then the lowest in the line (its last), as many as the cart takes; the main man only when
+     the line is short of hands. pace: the work a man can do, so half the hands is half the speed (never under a quarter) */
+  function pace(have, need) { return need > 0 ? Math.min(1, Math.max(0.25, have / need)) : 1; }
+  function pushers(line) {
+    var men = (Array.isArray(line) ? line : []).filter(function (m) { return m && !m.main && !m.dead; }), need = hands(), who = [];
+    for (var i = men.length - 1; i >= 0 && who.length < need; i--) if (PORTERS[men[i].background]) who.push(men[i]);
+    for (var j = men.length - 1; j >= 0 && who.length < need; j--) if (who.indexOf(men[j]) < 0) who.push(men[j]);
+    var main = who.length < need, have = who.length + (main ? 1 : 0);
+    return { need: need, have: have, who: who, main: main, pace: pace(have, need), cart: rolling() };
+  }
   function retinue() { return state().retinue.slice(); }
   function has(id) { return state().retinue.indexOf(id) >= 0; }
   function hired() { var o = {}; state().retinue.forEach(function (id) { o[id] = true; }); return o; }
@@ -524,6 +569,7 @@
     /* STAFF 3 (rule 471(b)): the crew screen hands him a one-hander */ canHold: canHold, armsItem: armsItem, tradeArms: tradeArms, giveArms: giveArms, takeArms: takeArms,
     /* __THE_CARAVAN_ON_THE_ROAD__ (STAFF 7, rule 515(b)) */ fightKind: fightKind, inFight: inFight, lossOf: lossOf,
     /* __THE_STAFF_FIGHT_TOO__ */ staffRules: staffRules, person: person, staff: staff, lose: lose, dead: dead, deadLooks: deadLooks, KEY: KEY, BASE_SLOTS: BASE_SLOTS, CART: CART, LIVE: LIVE, WORD: WORD, state: state, stashSlots: stashSlots, cart: cart, buyCart: buyCart,
+    /* __THE_CART_IS_THE_STASH__ (CART ONE, rule 656) */ START: START, CART_V: CART_V, STASH_BY_ORIGIN: STASH_BY_ORIGIN, PORTERS: PORTERS, baseSlots: baseSlots, originId: originId, rolling: rolling, hands: hands, pushers: pushers, pace: pace,
     retinue: retinue, has: has, hired: hired, offer: offer, hire: hire, letGo: letGo, mult: mult, plus: plus, fightPlus: fightPlus, bounty: bounty, word: word, look: look, MORE: MORE, NUMS: NUMS, moreOf: moreOf, scavenge: scavenge,
     /* __THE_RETINUE_DATA__ (RETINUE 11/7) */ row: row, rows: rows, workOf: workOf, price: price, inTown: inTown, meet: meet, looks: looks, LOADED: LOADED,
     get PER_PLACE() { return PER_PLACE; } };

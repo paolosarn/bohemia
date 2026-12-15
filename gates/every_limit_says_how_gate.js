@@ -138,7 +138,7 @@ function lineFaults(T, D) {
   const { chromium } = (function () { try { return require('/opt/node22/lib/node_modules/playwright'); } catch (e) { return require('playwright'); } })();
   const b = await chromium.launch(), errs = [];
   const plant = (hired) => { try { if (!sessionStorage.getItem('tg')) { sessionStorage.setItem('tg', 1);
-    const full = []; for (let i = 0; i < 36; i++) full.push({ id: 'rag', kind: 'junk', name: 'RAG' }); localStorage.setItem('bohemia.bag.v1', JSON.stringify(full)); localStorage.removeItem('bohemia.teach.v1');
+    const full = []; for (let i = 0; i < 99; i++) full.push({ id: 'rag', kind: 'junk', name: 'RAG' });   /* RE-AIMED 12/15 BY CART ONE (rule 656(a)): a full bag is Battle Brothers' 99 (it was 36) */ localStorage.setItem('bohemia.bag.v1', JSON.stringify(full)); localStorage.removeItem('bohemia.teach.v1');
     if (hired) { const H = []; for (let i = 0; i < 19; i++) H.push({ name: 'MAN ' + (i + 1), look: 'person_town_' + (i + 3), backgroundId: 'b' + i }); localStorage.setItem('bohemia.hired.v1', JSON.stringify(H)); } } } catch (e) {} };
   const onGlass = (p, sel) => p.evaluate((sel) => { const e = document.querySelector(sel); if (!e) return null; const q = e.getBoundingClientRect(), st = getComputedStyle(e);
     return { x: q.left, y: q.top, w: q.width, h: q.height, in: q.width > 0 && q.left >= -1 && q.right <= innerWidth + 1 && q.top >= -1 && q.bottom <= innerHeight + 1, fs: parseFloat(st.fontSize), text: e.innerText || e.textContent, face: !!e.querySelector('canvas'), hidden: e.hidden }; }, sel);

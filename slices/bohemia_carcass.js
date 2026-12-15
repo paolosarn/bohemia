@@ -75,7 +75,7 @@
   function foodOf(g) { return Math.max(0, Math.min(crewN() * V('meat.nights_a_man', 2), Math.floor((g.kg || 0) / V('meat.kg_a_night', 0.5)))); }
   function bagGet() { try { var b = JSON.parse(localStorage.getItem(BAG) || '[]'); return Array.isArray(b) ? b : []; } catch (e) { return []; } }
   function bagPut(b) { try { localStorage.setItem(BAG, JSON.stringify(b)); } catch (e) {} }
-  function bagRoom() { var cap = 36; try { if (root.BohemiaCamp && BohemiaCamp.stashSlots) cap = BohemiaCamp.stashSlots() | 0 || 36; } catch (e) {} return Math.max(0, cap - bagGet().length); }
+  function bagRoom() { var cap = 99; try { if (root.BohemiaCamp && BohemiaCamp.stashSlots) cap = BohemiaCamp.stashSlots() | 0 || 99; }   /* __THE_CART_IS_THE_STASH__ (CART ONE, rule 656) */ catch (e) {} return Math.max(0, cap - bagGet().length); }
   function spotNear(x, y, salt) {   /* the block beside where the fight was, never under his feet: the board is a piece of the city round that spot */
     var D = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]], k = Math.abs(salt | 0) % 8;
     for (var i = 0; i < 8; i++) { var q = D[(i + k) % 8], nx = x + q[0], ny = y + q[1]; try { if (cityWalkable(nx, ny) && !(townGround && townGround(nx, ny))) return [nx, ny]; } catch (e) {} }

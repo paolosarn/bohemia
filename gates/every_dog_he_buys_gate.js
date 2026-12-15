@@ -125,7 +125,7 @@ const inventory = (page, RF, men) => G.inventory(page, RF, men, PROFILE), closeC
     const fill = async (n) => g.fr.evaluate((n) => { const P = ['a crowbar', 'a machete', 'a hard hat', 'a work vest']; const out = [];
       for (let i = 0; i < n; i++) out.push({ id: 'gate_piece_' + i, kind: 'trade', trade: true, name: P[i % P.length] + ' ' + i, price: 1, keep: true });
       localStorage.setItem('bohemia.bag.v1', JSON.stringify(out)); }, n);
-    const slots = await g.fr.evaluate(() => { try { return window.BohemiaCamp ? BohemiaCamp.stashSlots() : 36; } catch (e) { return 36; } });
+    const slots = await g.fr.evaluate(() => { try { return window.BohemiaCamp ? BohemiaCamp.stashSlots() : 99; } catch (e) { return 99; } });
     await fill(slots);
     const k1 = await openKennel(g);
     if (k1.SF) {

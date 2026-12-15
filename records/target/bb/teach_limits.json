@@ -29,7 +29,7 @@
  ],
  "limits": {
   "bag": {
-   "what": "the bag (the stash): 36 slots, 12 more a step of THE CART at camp, four steps (a hand cart 100, a pickup bed 200, a box truck 350, a trailer 500), 84 at the most",
+   "what": "the bag (the stash): Battle Brothers' own start, 99 slots (its origins' own: 90 the Lone Wolf and the Gladiators, 81 the Poachers, 108 the Militia and the Manhunters), the cart he pushes is the stash (a shopping cart, one man on it); 27 more a step of THE CART at camp, three steps as Battle Brothers' Cart, Wagon and Big Wagon (a pickup bed 500 batteries, two on the bar; a trailer 1,000, three; a dead car 2,000, four on the ropes), 180 at the most (CART ONE, VAMILY rule 656; engine/bohemia_camp.js stashSlots is the one number)",
    "moment": {
     "en": [
      "We're out of room. Make camp and buy {word}: {moreWord} more slots, {price} batteries.",
@@ -65,7 +65,7 @@
    },
    "moment_max": {
     "en": [
-     "The trailer's packed. Sell something or leave it.",
+     "The car's packed to the roof. Sell something or leave it.",
      "No bigger cart than this. Sell some junk, boss."
     ]
    },

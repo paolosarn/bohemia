@@ -428,7 +428,7 @@ html:not(#s3a):not(#s3b) body .bst-row>i.bst-ab,html:not(#s3a):not(#s3b) body .b
 <script>
 (function(){
 'use strict';
-var C = window.BohemiaRoster, N = C.SLOTS_PER_ROW, BAG_SLOTS = (window.BohemiaCamp ? BohemiaCamp.stashSlots() : 36),   /* RUN TWO __THE_CAMP__: 36, and 12 a step of the cart */
+var C = window.BohemiaRoster, N = C.SLOTS_PER_ROW, BAG_SLOTS = (window.BohemiaCamp ? BohemiaCamp.stashSlots() : 99),   /* RUN TWO __THE_CAMP__; __THE_CART_IS_THE_STASH__ (CART ONE, rule 656): the camp's one number, Battle Brothers' 99 and 27 a step of the cart */
     BAGKEY = 'bohemia.bag.v1', FKEY = 'bohemia.formation.v1';
 var S = {crew:[], bag:[], front:[], back:[], sel:0, standalone:(window.parent===window), sheets:{}, tab:'all', view:'man', cmp:null, pick:null, ask:null};   /* UI TEN __TWO_SCREENS_FOR_A_MAN__: view 'man' (his stats, his level-up, his tree) or 'bag' (his slots and the stash) */
 var GLYPH = {weapon:'⚔', body:'⛨', head:'∩', shield:'▣'};

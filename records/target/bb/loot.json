@@ -51,5 +51,5 @@
     "batteries": { "pocket_chance_pct": 55, "pocket": 1, "machine_cell": 1, "to": "electricity", "ours": true,
       "why": "a pocket cell on a dead man at the frozen fight's own LOOT_CHANCE 0.55 (his 8/25 'you get experience and loot OFF THEIR BODIES', measured in records/BOHEMIA_BB_STUDY_DAY_10_LOOT_IS_A_COUNTDOWN_8_28_26.md), one battery, the price table's floor (records/target/bb/price_table.json conversion.floorBatteries); a machine always carries its one cell (the robots run on batteries); Battle Brothers' bodies carry no crowns, so this row is ours" }
   },
-  "stash": { "slots": 36, "source": "slices/BOHEMIA_ROSTER_SCREEN.html BAG_SLOTS and slices/BOHEMIA_SETTLEMENT_SCREEN.html BAG_SLOTS (the one bag, bohemia.bag.v1)", "why": "the stash the market fills and the crew screen equips from; its size is the same 36 everywhere" }
+  "stash": { "slots": 99, "source": "engine/bohemia_camp.js stashSlots(), the one number (CART ONE 12/15, VAMILY rule 656: Battle Brothers' Donkey, 99 to start, records/target/bb/origins.json stash)", "why": "the stash the market fills and the crew screen equips from; a page with no camp loaded reads this; its size is the camp's one number everywhere" }
 }

@@ -1706,7 +1706,7 @@ Promise.all([C.load('../records/target/bb/'), fetch('../records/target/bb/loot.j
   fetch('../records/target/bb/carcass.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
   fetch('../records/target/bb/field_kit.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })]).then(function(a){   /* HARVEST TWO: the kit (rule 654) */
   S.voices = a[3]; HV.data = a[4]; HV.carcass = a[5]; HV.kit = a[6];   /* WORDS' bank, for the survivor's word (rule 315) */
-  S.L = a[1]; S.L.tape_income = a[2];   /* RUN FOUR, rule 276(a): ECONOMY's rolls of tape a wrecked piece */ S.cap = (window.BohemiaCamp ? BohemiaCamp.stashSlots() : 0) || (S.L.stash && S.L.stash.slots) || 36;   /* RUN TWO __THE_CAMP__: the cart's room */ S.ready = true;
+  S.L = a[1]; S.L.tape_income = a[2];   /* RUN FOUR, rule 276(a): ECONOMY's rolls of tape a wrecked piece */ S.cap = (window.BohemiaCamp ? BohemiaCamp.stashSlots() : 0) || (S.L.stash && S.L.stash.slots) || 99;   /* __THE_CART_IS_THE_STASH__ (CART ONE, rule 656) */ /* RUN TWO __THE_CAMP__: the cart's room */ S.ready = true;
   if(S.pending){ var p = S.pending; S.pending = null; open(p); }
   else if(S.standalone){ var smp = JSON.parse(JSON.stringify(SAMPLE)), q = location.search;   /* ?lost, ?ran, ?wipe: the other ends, for a look */
     if(/lost|ran|wipe/.test(q)){ smp.result = 'lost'; smp.retreat = /ran/.test(q); smp.wipe = /wipe/.test(q); smp.spoils.recap.head = smp.wipe ? 'WIPED OUT' : smp.retreat ? 'YOU PULLED OUT' : 'YOUR CREW IS DOWN'; smp.spoils.recap.call = null;

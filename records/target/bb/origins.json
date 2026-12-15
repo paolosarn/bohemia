@@ -15,6 +15,12 @@
    "value": 10,
    "source": "VAMILY.md rule 75a",
    "quote": "batteries at 10 crowns to 1"
+  },
+  "stash": {
+   "value": 99,
+   "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0658_Donkey (Upgrade).txt",
+   "quote": "This is your donkey. You start with 99 inventory slots. More or less depending on the chosen Origin.",
+   "rule": "VAMILY rule 656(a), CART ONE 12/15: the stash starts at exactly Battle Brothers' own; engine/bohemia_camp.js BASE_SLOTS and STASH_BY_ORIGIN read this"
   }
  },
  "origins": [
@@ -929,7 +935,10 @@
      },
      "draft": true
     }
-   }
+   },
+   "stash": 108,
+   "stash_source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1533_Peasant Militia.txt:59",
+   "stash_quote": "Has 108 instead of 99 inventory slots"
   },
   {
    "id": "scav",
@@ -1075,7 +1084,10 @@
      },
      "draft": true
     }
-   }
+   },
+   "stash": 81,
+   "stash_source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0172_Band of Poachers.txt:58",
+   "stash_quote": "Has only 81 instead of 99 inventory slots"
   },
   {
    "id": "promise",
@@ -2048,7 +2060,10 @@
      },
      "draft": true
     }
-   }
+   },
+   "stash": 108,
+   "stash_source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1239_Manhunters.txt:61",
+   "stash_quote": "Has 108 instead of 99 inventory slots"
   },
   {
    "id": "hunt",
@@ -2345,7 +2360,10 @@
      },
      "draft": true
     }
-   }
+   },
+   "stash": 90,
+   "stash_source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0848_Gladiators.txt:56",
+   "stash_quote": "Has only 90 instead of 99 inventory slots"
   },
   {
    "id": "wolf",
@@ -2489,7 +2507,10 @@
      "draft": true
     }
    },
-   "line_was": "Just you. If you go down, it ends. (EYES 10/25: the game went on, the main character never dies, third votes 9/27)"
+   "line_was": "Just you. If you go down, it ends. (EYES 10/25: the game went on, the main character never dies, third votes 9/27)",
+   "stash": 90,
+   "stash_source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/1194_Lone Wolf.txt:57",
+   "stash_quote": "Has only 90 instead of the usual 99 inventory slots"
   }
  ]
 }

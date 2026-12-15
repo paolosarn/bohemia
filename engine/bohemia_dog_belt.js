@@ -72,7 +72,7 @@
     if (!O.length) return done;
     var W = read('bohemia.wear.v1', null), cl = read('bohemia.climb.v1', null), bag = read('bohemia.bag.v1', []);
     if (!Array.isArray(bag)) bag = [];
-    var C = root.BohemiaCamp, n = cap > 0 ? cap : (C && C.stashSlots ? C.stashSlots() : 36);
+    var C = root.BohemiaCamp, n = cap > 0 ? cap : (C && C.stashSlots ? C.stashSlots() : 99);
     var items = O.map(function (d) { return itemOf(d, W, cl); });
     var off = O.map(function (d) { return { id: d.id, owner: d.owner, dead: true }; });   /* off the dead man's belt, the way a fallen dog is */
     fell(off, crew);
@@ -135,7 +135,7 @@
     if (cl && typeof cl === 'object') Object.keys(cl).forEach(function (n) { var c = cl[n]; if (c && c.gear) see(n, false, c.gear[SLOT], c.dead); });
     if (Array.isArray(hd)) hd.forEach(function (m) { if (m && m.gear) see(m.name, false, m.gear[SLOT], m.dead); });
     if (Array.isArray(W)) W.forEach(function (l) { if (l && l.slot === SLOT && l.item) see(l.name, !!l.main, l.item, false); });
-    var C = root.BohemiaCamp, n = cap > 0 ? cap : (C && C.stashSlots ? C.stashSlots() : 36), done = { moved: [], left: [] }, off = {};
+    var C = root.BohemiaCamp, n = cap > 0 ? cap : (C && C.stashSlots ? C.stashSlots() : 99), done = { moved: [], left: [] }, off = {};
     order.forEach(function (k) {
       var m = men[k]; if (m.dead) return;
       var d = m.dog, it = typeof d === 'object' ? Object.assign({}, d) : { id: d, name: nameOfDog(d) };

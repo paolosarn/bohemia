@@ -43,7 +43,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function hash(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function rng(a) { return function () { a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-  function slots() { try { return root.BohemiaCamp && BohemiaCamp.stashSlots ? BohemiaCamp.stashSlots() : 36; } catch (e) { return 36; } }
+  function slots() { try { return root.BohemiaCamp && BohemiaCamp.stashSlots ? BohemiaCamp.stashSlots() : 99; } catch (e) { return 99; } }   /* __THE_CART_IS_THE_STASH__ (CART ONE, rule 656) */
   function bag() { try { var b = JSON.parse(localStorage.getItem('bohemia.bag.v1') || '[]'); return Array.isArray(b) ? b : []; } catch (e) { return []; } }
 
   /* ---- which places are kennels: the data's visit.kennel; THE KENNEL only once THE DOGS fell ---- */

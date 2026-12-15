@@ -10,7 +10,7 @@
      C3 the clock runs an hour a beat while the camp stands, and the night is billed on it (the batteries go down by the bill)
      C4 THE RETINUE: with no clout nobody follows (no place open, every hire shut); with the clout of a first place, a real tap
         takes the scout on: his price is paid, and the map's road time is the scout's (15 percent less a block)
-     C5 THE CART: a real tap buys the first step, the stash holds 48, the crew screen's bag says so
+     C5 THE CART: a real tap buys the first step, the stash holds Battle Brothers' 99 and its Cart's 27 (126; RE-AIMED 12/15 BY CART ONE, rule 656(a), it read 48), the crew screen's bag says so
      C6 RE-AIMED 10/26 BY CAMP to rule 267(a) (Paolo 10/26: 'when I click the camp button it wants to stop having me in camp mode, I
         hate that, unless an enemy pulls up on me'): a hunting crew held two blocks off does NOT break the camp; one of his men says who
         and how far in the camp, and the map keeps them. (It read: 'a hunting crew two blocks off breaks the camp and the map shows
@@ -105,6 +105,7 @@ const done = () => { console.log('=== THE CAMP GATE: ' + pass + ' passed, ' + fa
       c4a.open === 'retinue' && /0 OF 0/.test(c4a.line || '') && c4a.hires.length >= 3 && c4a.hires.every(h => h.shut) && tapped && c4.followers.indexOf('scout') >= 0 && c4.mult === 0.85 && c4.paid >= 240 && c4.paid <= 260 + 12,
       'first: ' + c4a.line + ' / ' + c4a.hires.map(h => h.id + (h.shut ? ' shut' : ' open')).join(', ') + '; then: ' + c4.followers.join(',') + ' x' + c4.mult + ', paid ' + c4.paid);
     /* ---- C5 the cart ---- */
+    await fr.evaluate(() => { try { if (loopBats() < 600) loopSettleBats(600, 'gate'); } catch (e) {} });   /* RE-AIMED 12/15 BY CART ONE (rule 656(a)): the first step is Battle Brothers' Cart, 5,000 crowns, 500 batteries */
     await openIn('cart');
     const t5 = await tapEl(sf, '#sbody .acts button.act');
     await p.waitForTimeout(600);
@@ -118,7 +119,8 @@ const done = () => { console.log('=== THE CAMP GATE: ' + pass + ' passed, ' + fa
       const rf = p.frames().find(x => /ROSTER_SCREEN/.test(x.url()));
       if (rf) { rosterBag = await rf.evaluate(() => (document.body.innerText.match(/(?:YOUR BAG|STASH)\s+\d+\s*\/\s*(\d+)/) || [])[1] || null).catch(() => null);
         const dn = await rf.$('#done') || await rf.$('button'); if (dn) await rf.evaluate(() => { const b = document.getElementById('done'); if (b) b.click(); }); await p.waitForTimeout(500); } }
-    ok('C5 THE CART: a real tap buys the first step, the stash holds 48, and the crew screen\'s bag says so', t5 && c5.slots === 48 && c5.store === 48 && rosterBag === '48', JSON.stringify(c5) + ' crew screen bag of ' + rosterBag);
+    const want5 = await sf.evaluate(() => BohemiaCamp.baseSlots() + 27);   /* RE-AIMED 12/15 BY CART ONE (rule 656(a)): Battle Brothers' 99 (the origin's own) and its Cart's 27 (it read 48: 36 and 12) */
+    ok('C5 THE CART: a real tap buys the first step, the stash holds ' + want5 + ', and the crew screen\'s bag says so', t5 && want5 >= 108 && c5.slots === want5 && c5.store === want5 && rosterBag === String(want5), JSON.stringify(c5) + ' crew screen bag of ' + rosterBag);
     /* ---- C6 a hunting crew two blocks off: a warning, the camp stands (rule 267(a)) ---- */
     await fr.evaluate(() => { const at = [city.x + 2, city.y], h = { id: 'hunt:gate', ev: { id: 'gate' }, name: 'THE GATE\'S CREW', arch: 'human', count: 3, made: performance.now() };
       Object.defineProperty(h, 'at', { get: () => at.slice(), set: () => {}, enumerable: true }); Object.defineProperty(h, 'steps', { get: () => 0, set: () => {}, enumerable: true });   /* held two blocks off */

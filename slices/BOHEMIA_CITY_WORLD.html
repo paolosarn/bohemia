@@ -22754,6 +22754,7 @@ function cityStepMins(x,y){
   try{ if (typeof BohemiaFollowers!=='undefined' && typeof CT_FOLLOWERS!=='undefined')
        dm = BohemiaFollowers.travelMultiplier(CT_FOLLOWERS); }catch(_e){}
   try{ if (window.BohemiaJobKinds) dm *= BohemiaJobKinds.pace(); }catch(_e){}   /* __EVERY_JOB_KIND__: a caravan walks slow */
+  try{ if (typeof mapCartPace === 'function') dm /= mapCartPace(); }catch(_e){}   /* __THE_CART_IS_THE_STASH__ (CART ONE, rule 656(b)): too few hands for the cart, every block slower */
   return base*f*dm;
 }
 
@@ -28627,6 +28628,7 @@ function rigMixLookFailed(look){   /* his man's sheet will never come: the index
 function mapCompanyMan(k){
   if (window.__RIG_CAST_OFF) return mapPeopleOf('company', 7 + k * 3);   /* the before picture only */
   var L = mapCrewLooks();
+  try { var PL = mapCartPusherLooks(); if (PL) L = L.filter(function(l){ return !PL[l]; }); } catch (_e) {}   /* __THE_CART_IS_THE_STASH__: the man at the handles walks with the cart, not at his shoulder */
   if (!MAP_CREW_LOOKS.ready) return null;   /* the crew's names are still on their way (a split second): nobody, never a stranger */
   if (!L[k]) return null;                   /* fewer men than places beside him: nobody there */
   var set = rigMixLook(L[k]);
@@ -28985,7 +28987,7 @@ function mapCampDraw(gx, gy, lift, moving, G){
     var list = [];
     st.slice(0, MAP_CAMP.most).forEach(function(p, i){
       var set = rigMixLook(p.look); if (!set) return;
-      var back = (20 + 17 * i) * K, side = (i % 2 ? 1 : -1) * 5 * K;
+      var back = (20 + 17 * i) * K + (MAP_CART.tail || 0), side = (i % 2 ? 1 : -1) * 5 * K;   /* __THE_CART_IS_THE_STASH__: behind the cart */
       list.push({ p: p, set: set, x: gx - dx * back - dy * side, y: gy - dy * back + dx * side * 0.5, i: i });
     });
     list.sort(function(a, b){ return a.y - b.y; });
@@ -29004,6 +29006,96 @@ function mapCampDraw(gx, gy, lift, moving, G){
   MAP_CREW_DRAWING = false;
 }
 /* ==== /__THE_STAFF_PUSH_A_CART__ ==== */
+/* ==== __THE_CART_IS_THE_STASH__ (CART ONE 12/15, VAMILY rule 656(b), ask row 1202; Paolo: 'if you start off someone is pushing a cart
+   even your main character if you are playing lone wolf throught the world map. someone has to be pushing a cart at all times bro its
+   not lore frienly without that. then as you recruit people or killers they will push the cart'). THE STASH IS THE CART and it is on the
+   map from the first second: engine/bohemia_camp.js says which cart he has (a shopping cart at the start, Battle Brothers' Donkey; a
+   pickup bed, a trailer, a dead car, its Cart, Wagon and Big Wagon) and who is at the handles (pushers: a porter, else the lowest in the
+   line, as many as the cart takes; the main man only when his line is short of hands). ALONE he pushes it himself: the cart is laid at
+   his feet in his frame (STAFF 2's shopping cart, slices/fight_rig/staff_carts.json, the handle before his middle, under him and over
+   him). WITH MEN the pushers leave his shoulders and walk behind the party at the handles (the bigger carts: slices/fight_rig/
+   stash_carts.json, tools/bohemia_cart_one_the_stash_carts.py, each man's feet at his place on the bar or the ropes at every facing),
+   the camp's file trailing behind the cart. Too few hands for the cart and every block costs more time (cityStepMins / pace: half the
+   hands, half the speed). Nothing is drawn until its picture is in (screen law 15). ==== */
+var MAP_CART = { on: true, at: 0, p: null, j: null, state: 0, im: null, back: 30, tail: 0 };
+window.MAP_CART = MAP_CART;
+function mapCartLine(){
+  var L = mapCrewLooks(), by = {};
+  try { (JSON.parse(localStorage.getItem('bohemia.company.v1') || '[]') || []).forEach(function(m){ if (m && m.look) by[m.look] = m; }); } catch (_e) {}
+  try { (JSON.parse(localStorage.getItem('bohemia.hired.v1') || '[]') || []).forEach(function(m){ if (m && m.look) by[m.look] = m; }); } catch (_e) {}
+  return L.map(function(look){ var m = by[look] || {}; return { look: look, name: m.name || '', background: m.background || m.bg || null }; });
+}
+function mapCartPushers(){
+  var now = Date.now(); if (MAP_CART.p && now - MAP_CART.at < 1000) return MAP_CART.p;
+  var p = null; try { if (window.BohemiaCamp && BohemiaCamp.pushers) p = BohemiaCamp.pushers(mapCartLine()); } catch (_e) { p = null; }
+  MAP_CART.p = p; MAP_CART.at = now; return p;
+}
+function mapCartPace(){ var p = mapCartPushers(); return p && p.pace > 0 ? p.pace : 1; }
+function mapCartPusherLooks(){ var p = mapCartPushers(), o = {}; if (p && MAP_CART.on) p.who.forEach(function(m){ if (m && m.look) o[m.look] = 1; }); return o; }
+function mapCartSheet(){
+  if (!MAP_CART.state) { MAP_CART.state = 1; try { fetch('fight_rig/stash_carts.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ MAP_CART.j = j; MAP_CART.state = j && j.kinds ? 2 : 3; if (j && j.file) { var im = new Image(); im.decoding = 'async'; im.src = 'fight_rig/stash_carts.webp'; MAP_CART.im = im; }   /* named whole: the publish list sees it (rule 6), the json's file is the same name */ }, function(){ MAP_CART.state = 3; }); } catch (_e) { MAP_CART.state = 3; } }
+  return MAP_CART.state === 2 && MAP_CART.im && MAP_CART.im.complete && MAP_CART.im.naturalWidth ? MAP_CART.j : null;
+}
+function mapCartPart(kind, f, ax, ay, man, which){
+  var J = mapCartSheet(), K = J && J.kinds[kind], q = K && K.cells[f] && K.cells[f][which]; if (!q) return false;
+  var z = man / (J.man_px || 98), x0 = mapSnap(ax + (q[4] - J.foot[0]) * z), y0 = mapSnap(ay + (q[5] - J.foot[1]) * z), w = q[2] * z, h = q[3] * z, im = MAP_CART.im;
+  mapDepthBlit(function(){ g.imageSmoothingEnabled = false; g.drawImage(im, q[0], q[1], q[2], q[3], x0, y0, w, h); }, x0, y0, w, h);
+  return true;
+}
+/* the cart's ground length behind the line of men, in metres (the camp's file walks behind it) */
+var MAP_CART_LEN = { shopping_cart: 1.4, pickup: 3.3, trailer: 4.0, deadcar: 6.6 };
+/* pass: 'far' before his body, 'near' after it; near: the party faces away (behind him is nearer the camera) */
+function mapCartDraw(gx, gy, lift, moving, G, pass, near, heroMan){
+  MAP_CART.tail = 0;
+  if (!MAP_CART.on || window.__MAP_BARE) return;
+  var P = mapCartPushers(); if (!P || !P.cart) return;
+  MAP_DREW = MAP_DREW || {};
+  var kind = P.cart.id, start = kind === 'shopping_cart';
+  try {
+    var f = mapFaceNow(), v = MAP_VEC_OF[f] || [1, 1];
+    var dx = (v[0] - v[1]) * TW / 2, dy = (v[0] + v[1]) * TH / 2, dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
+    var crewOn = !!MAP_CREW_K.on, K = crewOn ? MAP_CREW_K.space : Math.max(0.75, MAP_PEOPLE_K);
+    var man = 56 * (crewOn ? MAP_CREW_K.body : MAP_PERSON_K * MAP_PEOPLE_K) * 100 / 112, zm = man / 98;
+    var beat = mapArtBeat(), stp = (typeof STREET !== 'undefined' && STREET.drawing) ? STREET.st : strideOf({ u: G.u, n: CITY_GLIDE.n });
+    var J = start ? null : mapCartSheet(), KD = J && J.kinds[kind];
+    if (!start && !KD) return;                                   /* the bigger cart's picture is not in yet: nothing, never a stand-in */
+    if (start && !mapCampCarts()) return;
+    var slots = start ? [[0, 0]] : (KD.hands[f] || KD.hands.S);
+    /* the anchor: the middle of the line of men at the handles. Alone (or short of hands) the main man takes the first place (the front
+       of the bar or the ropes: he leads it) and his men the places after him */
+    var ax, ay, zh = P.main ? (heroMan || man) / 98 : zm, first = P.main ? 1 : 0;
+    if (P.main) { var ms = slots[0]; ax = gx - ms[0] * zh; ay = gy - ms[1] * zh; }
+    else { var back = MAP_CART.back * K + (start ? 0.9 * PPM_MAP(zm) : 0); ax = gx - dx * back; ay = gy - dy * back; }
+    MAP_CART.tail = (MAP_CART_LEN[kind] || 1.4) * PPM_MAP(zm) * 0.85 + (P.main ? 0 : MAP_CART.back * K);
+    if (pass === 'pre') return;                                  /* only how long it is, for the camp's file */
+    var mine = (pass === 'far') !== !!near;                      /* the men behind him: drawn before him facing you, after him facing away */
+    var men = [];
+    P.who.forEach(function(m, i){ var set = rigMixLook(m.look); if (!set) return; var sl = slots[i + first] || slots[slots.length - 1];
+      men.push({ m: m, set: set, x: ax + sl[0] * zh, y: ay + sl[1] * zh, i: i }); });
+    men.sort(function(a, b){ return a.y - b.y; });
+    var z = P.main ? zh * 98 : man;
+    var part = function(which){ return start ? mapCampCart({ id: 'shopping_cart', load: 'gear' }, f, ax, ay, z, which) : mapCartPart(kind, f, ax, ay, z, which); };
+    var drawMan = function(o){ MAP_SHADOW_DONE = false; mapPersonDraw(o.set, f, beat + o.i + 5, o.x, o.y, moving && stp != null ? stp + 0.27 * (o.i + 1) : null, o.m.look);
+      (MAP_DREW.cartAt = MAP_DREW.cartAt || []).push([Math.round(o.x), Math.round(o.y), f, o.m.look]); };
+    MAP_CREW_DRAWING = crewOn;
+    g.translate(0, lift);
+    if (P.main) {
+      /* he is one of the hands: the cart under him and the men further up the glass before him, the rest and what stands nearer you after */
+      if (pass === 'far') { MAP_DREW.cartAt = []; part('back'); men.filter(function(o){ return o.y < gy; }).forEach(drawMan); }
+      else { men.filter(function(o){ return o.y >= gy; }).forEach(drawMan); part('front'); }
+    } else if (mine) {
+      MAP_DREW.cartAt = [];
+      part('back'); men.forEach(drawMan); part('front');
+    }
+    g.translate(0, -lift);
+    MAP_CREW_DRAWING = false;
+    MAP_DREW.cart = { kind: kind, need: P.need, have: P.have, main: !!P.main, pace: P.pace, who: P.who.map(function(m){ return m.look; }), face: f,
+                      at: [Math.round(ax), Math.round(ay)], drawn: true };
+  } catch (_e) { MAP_DREW.cartErr = String(_e && _e.message || _e); MAP_CREW_DRAWING = false; }
+}
+/* a ground metre at the man's scale (57 px a metre in the fight's frame, z the man's) */
+function PPM_MAP(z){ return 57 * z; }
+/* ==== /__THE_CART_IS_THE_STASH__ ==== */
 function mapCompanyDraw(gx, gy, lift, moving, G, pass){
   MAP_CREW_DRAWING = !!MAP_CREW_K.on && !MAP_PARTY_AS_ONE.on;   /* __THE_MARKER_IS_YOUR_CREW__: his size, his spacing (the as-one candidate keeps its own) */
   try {
@@ -34048,7 +34140,10 @@ function renderCity(){
        each other, drawn first so he stands in front. They stand and breathe when he stops. */
     /* __THE_PARTIES_WALK__: two of his company at his shoulders (mapCompanyDraw); nearer than him when he faces away */
     const __companyNear=mapCompanyNear();
+    const __heroMan=__body?(__body.width/2)*100/112:null;   /* his body on the glass: the 112 box (its width) drawn at half, 100 of it him */
+    mapCartDraw(__gx,__gy,__lift,__moving,__G,'pre',__companyNear,__heroMan);   /* __THE_CART_IS_THE_STASH__: its length first, so the camp's file walks behind it */
     if(!__companyNear) mapCampDraw(__gx,__gy,__lift,__moving,__G);   /* __THE_STAFF_PUSH_A_CART__: his camp trails him, each with a cart (up the glass: behind him) */
+    mapCartDraw(__gx,__gy,__lift,__moving,__G,'far',__companyNear,__heroMan);   /* __THE_CART_IS_THE_STASH__ (CART ONE, rule 656(b)): somebody pushes the stash */
     mapCompanyPass(__gx,__gy,__lift,__moving,__G,__companyNear,0);
     mapYouBanner(__gx,__gy,__moving);   /* THE BANNER FIRST, so his body stands in front of its pole */
     let __bw=0, __bh=0;
@@ -34064,6 +34159,7 @@ function renderCity(){
       __bw=28; __bh=46; __how='waiting';   /* __NO_OLD_ASSET__ (ASSETS ONE 12/13, rule 634(d), screen law 15): COOK's flat YOU mark stood in until his own sheet was in; now he waits, invisible, and appears once, as himself */
     }
     mapCompanyPass(__gx,__gy,__lift,__moving,__G,__companyNear,1);   /* facing away, his company is between him and you */
+    mapCartDraw(__gx,__gy,__lift,__moving,__G,'near',__companyNear,__heroMan);   /* __THE_CART_IS_THE_STASH__ */
     if(__companyNear) mapCampDraw(__gx,__gy,__lift,__moving,__G);   /* __THE_STAFF_PUSH_A_CART__: facing away, his camp is nearer you than he is */
     try{ var __top = __body ? mapSnap(__gy-__bh*0.93) + mapInkTop(__body)*__bh : __gy-(__bh?__bh*0.93:40);
       mapHeadBarsQueue({ main: true }, __gx, __top-3); mapHeadBarsDraw(); }catch(_e){}   /* CAMP __THE_BARS_OVER_THEIR_HEADS__: over everybody of his, last; just over the top of his hair, not the top of his picture's box */

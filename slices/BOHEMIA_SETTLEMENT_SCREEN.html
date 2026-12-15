@@ -900,13 +900,13 @@ function soldToTake(uid){ var a = soldToAll(), key = soldKey(), L = a[key] || []
   a[key] = L.filter(function(x){ if(x.uid === uid){ r = x; return false; } return true; }); soldToSave(a); return r; }
 /* ==== end __WHAT_YOU_SELL_SITS_ON_THEIR_SHELF__ ==== */
 /* ---------- THE BAG (rule 76, Paolo 10/5: 'a standardized way where you buy things and they end up
-   in your inventory, inventory space with icons'). Battle Brothers' stash: 36 slots to start. A shop
+   in your inventory, inventory space with icons'). Battle Brothers' stash: 99 slots to start (CART ONE 12/15, rule 656: this line said 36 from 10/5, the error the whole bag was cut to; the Donkey's page says 99). A shop
    is two grids, its shelf on top and your bag under it, the way Battle Brothers' trade screen puts
    the town's goods beside your stash. An item is an icon (UI [item icons] draws the real ones; until
    then a drawn mark of its kind and its short name). Buying moves it shelf -> bag and takes the
    batteries; selling moves it back. The bag lives with the company, so it is posted to the game on
    every change ('bag') and handed back on open ({bag}); this phone keeps a copy too. */
-var BAG_SLOTS = (window.BohemiaCamp ? BohemiaCamp.stashSlots() : 36), BAGKEY = 'bohemia.bag.v1';   /* __THE_CAMP__: 36, and 12 more for every step of the cart */
+var BAG_SLOTS = (window.BohemiaCamp ? BohemiaCamp.stashSlots() : 99), BAGKEY = 'bohemia.bag.v1';   /* __THE_CAMP__; __THE_CART_IS_THE_STASH__ (CART ONE, rule 656): the camp's one number, Battle Brothers' 99 and 27 a step of the cart */
 function bagSave(){ try{ localStorage.setItem(BAGKEY, JSON.stringify(S.stash)); }catch(e){} post('bag', {bag:S.stash.slice(), slots:BAG_SLOTS}); }
 function bagLoad(){ try{ var b = JSON.parse(localStorage.getItem(BAGKEY) || '[]'); if(Array.isArray(b)) S.stash = b; }catch(e){} }
 var GLYPH = {weapon:'⚔', body:'⛨', head:'∩', shield:'▣'};
@@ -6235,7 +6235,7 @@ function leadItem(items, s, now){
                   what the night costs, and your company (the crew screen)
      THE RETINUE  the followers, one to a slot, the slots opened by the company's CLOUT (engine/bohemia_camp.js,
                   engine/bohemia_renown.js; the wiki's table)
-     THE CART     four steps, 12 more in the stash each (Battle Brothers' Donkey to Big Wagon)
+     THE CART     three steps, 27 more in the stash each on Battle Brothers' 99 (its Cart, Wagon and Big Wagon; CART ONE, rule 656)
    BREAK CAMP is the way out (the bar's LEAVE). Words are attempts, draft:true. ==== */
 var CAMP_FIRE = {x:945, y:786};
 function campBoxes(){
@@ -6523,8 +6523,9 @@ function campSheet(k){
   } else if(k === 'cart'){
     var ca = C ? C.cart() : {level:0, next:null};
     campSheetSay(body, ca.next ? 'Everything we own rides on this cart.' : 'That\'s as much as we can drag around.');   /* draft:true; SAY LESS ONE (rule 643(d)) */
-    campLine(acts, 'THE STASH HOLDS ' + BAG_SLOTS + (ca.now ? '   YOU HAVE ' + ca.now.word : ''));
-    if(ca.next) acts.appendChild(act(ca.next.word.charAt(0) + ca.next.word.slice(1).toLowerCase() + ', ' + ca.next.slots + ' more', moneyWord(ca.next.price).toUpperCase(), function(){
+    var cr = ca.rolling || ca.now;   /* __THE_CART_IS_THE_STASH__ (CART ONE, rule 656): the stash IS the cart he pushes, a shopping cart at the start */
+    campLine(acts, 'THE STASH HOLDS ' + BAG_SLOTS + (cr ? '   YOU HAVE ' + cr.word + (cr.on ? ', ' + cr.on : '') : ''));
+    if(ca.next) acts.appendChild(act(ca.next.word.charAt(0) + ca.next.word.slice(1).toLowerCase() + ', ' + ca.next.slots + ' more' + (ca.next.on ? ', ' + ca.next.on.toLowerCase() : ''), moneyWord(ca.next.price).toUpperCase(), function(){
       if(bats() < ca.next.price){ heard('Not enough batteries.'); return; }
       P.debit(S.purse, 'electricity', ca.next.price, 'the cart: ' + ca.next.id, 'cart:' + ca.next.id, S.mapDay || 0);
       C.buyCart(); BAG_SLOTS = C.stashSlots(); post('cart', {cart:C.cart().level, slots:BAG_SLOTS}); shelf(); heard('The stash holds ' + BAG_SLOTS + ' now.'); campSheet('cart'); }, bats() < ca.next.price));

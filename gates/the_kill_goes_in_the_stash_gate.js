@@ -149,7 +149,7 @@ async function legsOnce(tag) {
     tp4.how === 'a tap' && !!k4 && k4.trade.join() === 'hides' && k4.cuts > 0, JSON.stringify({ off, k4 }));
 
   /* ---------------- K5: the stash full ---------------- */
-  await fr.evaluate(() => { BohemiaCarcass.reset(); const cap = window.BohemiaCamp && BohemiaCamp.stashSlots ? BohemiaCamp.stashSlots() : 36, b = []; for (let i = 0; i < cap; i++) b.push({ id: 'knife', kind: 'weapon', cls: 'dagger', name: 'knife', price: 1 }); localStorage.setItem('bohemia.bag.v1', JSON.stringify(b)); });
+  await fr.evaluate(() => { BohemiaCarcass.reset(); const cap = window.BohemiaCamp && BohemiaCamp.stashSlots ? BohemiaCamp.stashSlots() : 99, b = []; for (let i = 0; i < cap; i++) b.push({ id: 'knife', kind: 'weapon', cls: 'dagger', name: 'knife', price: 1 }); localStorage.setItem('bohemia.bag.v1', JSON.stringify(b)); });
   await fr.evaluate('(' + OFF_TOWN + ')()');
   const c5 = await lay('coyote', 2);
   const tp5 = c5 ? await tapKill(c5.id) : { how: 'NO KILL' };

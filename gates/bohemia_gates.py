@@ -12317,6 +12317,14 @@ GATES = [
      "Bohemia: 18 holes, par 72, 150 blocks or more, kept green with its reason. The painter's own functions (out of the page) paint glass "
      "in rows close up, no glass on a stripped plant, the mean far out, a green fairway, a pale bunker, a blue pond, mirrored and not. "
      "Mutations each red; SOLAR_ONE_PLANT=1 puts the hills back: red. About 5 s", False),
+    ("THE BAG STARTS AT BATTLE BROTHERS' SIZE", ['node', 'gates/the_bag_starts_at_battle_brothers_gate.js'],
+     "CART ONE gate, 12/15, VAMILY rule 656 (Paolo 12/15: 'i need you to understand how many storage spaces battle brothers starts off "
+     "with... someone has to be pushing a cart at all times'): B1 the start read off Battle Brothers' Donkey page (99) = origins.json = "
+     "the camp = a fresh game; B2 its Cart, Wagon, Big Wagon (+27 at 5,000, 10,000, 20,000 crowns) = the camp's three steps at ten crowns "
+     "a battery; B3 the origins that change it (Lone Wolf 90 ...) = the file = the camp's copy; B4 every screen reads stashSlots() and any "
+     "fallback is 99, the teach line and the loot file say 99; B5 an old save keeps its items; B6 who pushes; M1 a fresh lone wolf pushes "
+     "his shopping cart on the map; M2 with men the lowest in the line does; M3 too few hands, twice the time a block; M4 nothing threw; "
+     "PLANTED: eight breaks each caught. About 4 min", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).
