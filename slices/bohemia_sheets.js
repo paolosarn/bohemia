@@ -57,7 +57,11 @@
   function isPacked(img) { return !!img && typeof img === 'object' && (img instanceof PackedSheet || (!!img.atlas && !!img.t && img.cols > 0 && img.cw > 0)); }
   function over(P, atlas) { return P instanceof PackedSheet ? P.over(atlas) : new PackedSheet(P.meta || { w: P.width, h: P.height, cw: P.cw, ch: P.ch, cols: P.cols, rows: P.rows, t: P.t }, atlas, P.src); }
 
-  function index(dir) { return IX[dir] || (IX[dir] = json(dir + 'packed/index.json').then(function (j) { return { sheets: j && j.sheets ? j.sheets : {}, site: j && j.site && Array.isArray(j.site.whole) ? j.site : null }; })); }
+  /* SCAVENGE FOUR 12/15 (ask row 1193, __A_LOST_PICTURE_IS_FETCHED_AGAIN__): an answer that did not come (a dropped connection on a
+     phone, a server's bad minute) is not kept: the next ask fetches it again. Before, one failed index, table or size check was the
+     answer for the rest of the page's life, so a screen that asked a sheet again (the scavenge game does, until his man is drawn) got
+     the same failure from memory and the man stayed blank */
+  function index(dir) { return IX[dir] || (IX[dir] = json(dir + 'packed/index.json').then(function (j) { if (!j) delete IX[dir]; return { sheets: j && j.sheets ? j.sheets : {}, site: j && j.site && Array.isArray(j.site.whole) ? j.site : null }; })); }
   /* the atlas is fresh: on the published site its index says so (site.whole names the sheets that ship whole: nothing asked); else the
      sheet on the server is the one it was cut from (one HEAD), or the server has no whole sheet (a 404) */
   function fresh(dir, name, e, site) {
@@ -67,7 +71,7 @@
     return (FRESH[k] = fetch(dir + name, { method: 'HEAD' }).then(function (r) {
       if (r.status === 404) return true;
       return r.ok && +(r.headers.get('content-length') || 0) === e.bytes;
-    }, function () { return false; }).catch(function () { return false; }));
+    }, function () { delete FRESH[k]; return false; }).catch(function () { delete FRESH[k]; return false; }));   /* a check that never got an answer is asked again next time */
   }
   function picture(u) {
     /* the atlas decoded off the page's thread where the phone can (a bitmap straight from its file), else an <img> */
@@ -86,6 +90,7 @@
         if (!ok) return null;
         var mk = dir + 'packed/' + stem + '.json';
         return (META[mk] || (META[mk] = json(mk))).then(function (m) {
+          if (!m) delete META[mk];   /* a table that did not come is asked again next time */
           if (!m || m.bytes !== e.bytes) return null;
           return picture(dir + 'packed/' + m.atlas).then(function (a) {
             if (!a) return null;

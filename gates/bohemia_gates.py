@@ -11535,6 +11535,17 @@ GATES = [
      "thing under a finger at its middle, every row in words, no bare number, no strip. Planted (upright and the laptop): a find over LEAVE, a "
      "row of a word and a bare number, the strip back, a man taken off, a man with no drawing, a man behind a house, the fixed 100 point man on "
      "the laptop: each red. About 12 min (--size one of the three, --towns N)", True),
+    ('EVERY MAN IS DRAWN AND SEARCHES', ['node', 'gates/every_man_is_drawn_and_searches_gate.js'],
+     "SCAVENGE FOUR gate, 12/15, ask row 1193 (PAOLO 12/15 after BUILD 12/15e: 'and the ryhtym looting mini game my people are invisible not "
+     "doing searching animations so keep that in mind'). From his late save WITH THE MAN HE MADE in the maker (bohemia.main.v1, look 'main', "
+     "composed from parts: the harness's late save never had one, so 12/15e passed while his main man was never drawn) at the three sizes of "
+     "standing screen law 17: D1 every man the board dealt drawn, the made man included, each seen by his own pixels; D2 every picture let go "
+     "and every cut forgotten mid-play: all drawn again within 4 s; D3 canvases with no memory (Safari's cap, simulated): all still drawn "
+     "(straight from the sheet); D4 (upright) the scavenge page's first two fetches of every atlas cut and the whole sheets 404: all drawn, "
+     "asked again; D5 (upright) the made man composed on the page itself; S1 a man sent walks; S2 a man on a find plays a search move every "
+     "frame (the town's loot or unpack, or down on a knee), never a stand, at least three keys; S3 every change on the song's key grid; S4 a "
+     "find lifted and looked at within two beats, then held standing. Planted (upright): __SCAV_NO_REFETCH, __SCAV_CEL_TRUSTS_ANY, "
+     "__SCAV_NO_MADE, __SCAV_STILL_SEARCH: each red. About 9 min (--size one of the three)", True),
     ('SEARCH THE LOT ANSWERS', ['node', 'gates/search_the_lot_answers_gate.js'],
      "TOWN FIX gate, 11/9, VAMILY rule 438(b) (ask line 524; PAOLO 11/8: 'I pressed search the lot, it says it'll take four hours, I press it and "
      "nothing happens'). MEASURED BEFORE: 8 of the demo's 14 places had a grey, dead lot from the first second (a park, a school, a prison under the "

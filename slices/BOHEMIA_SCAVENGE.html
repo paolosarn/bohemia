@@ -75,6 +75,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
 <script src="bohemia_scavenge_game.js"></script>
 <script src="../engine/bohemia_money_words.js"></script>
 <script src="bohemia_scavenge_words.js"></script>  <!-- SCAVENGE THREE 12/15 (ask row 1178, rule 644): the phone's words by id -->
+<script src="../engine/bohemia_idles.js"></script>  <!-- SCAVENGE FOUR 12/15 (ask row 1193): the town's own search moves (slices/rig_town loot and unpack) for a man on a find -->
 <script src="bohemia_sheets.js"></script>  <!-- PLUMBER 14 12/4 __THE_SHEET_SHIPS_ONCE__ (rule 512): his men from their fight sheets' atlases -->
 <script>
 (function () {
@@ -113,7 +114,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
      art at the board's own scale), never a ring on the ground */
   var HEAPS = [0, 2, 3, 4, 5, 6, 8, 9, 10, 11].map(function (n) { var im = new Image(); im.decoding = 'async'; im.src = 'fight_ground/cover_rubble_' + n + '.webp'; return im; });
   var ART_TILE = 160;   /* the fight's ground art: px a tile across (slices/fight_ground/fight_ground.json tile_px[0]); a piece is drawn at its px times T / ART_TILE */
-  var DIRS = 8, CLIP = { stand: [0], walk: [1, 2, 3, 4, 5, 6], swing: [10, 11, 12], carry: [18] };
+  var DIRS = 8, CLIP = { stand: [0], walk: [1, 2, 3, 4, 5, 6], swing: [10, 11, 12], carry: [18], kneel: [15] };   /* kneel: the fall's first key, down on a knee (SCAVENGE FOUR: a look with no search moves searches on a knee) */
   var S = { phase: 'none', o: null, board: null, img: null, tw: 0, th: 0, AR: 364 / 515, view: null, spots: [], men: [], act: null,
     finds: [], log: [], err: null, done: null, sheets: {}, pkg: 1, bakeMs: 0, seed: 7, song: null, clk: CLK,
     cels: {}, slow: [], booked: [], gap: 0, combo: 0, best: 0, offs: [], lag: 0, lag0: 0, first: true, lat: 0, heard: 0, nextBeat: 0, tags: [], pop: null, hop: null, fade: null, hold: null,
@@ -335,8 +336,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
     return bake(opts).then(function (b) {
       lumaOf(b.board, b.img, b.tw, b.th); b.luma = true;
       try { size(); scaleSet({ Th: tOf(b.board, b.th / b.tw) * b.th / b.tw });   /* SCAVENGE THREE: cut at the size the view will draw him (the zoom hangs on the glass only) */
-        (b.board.crew || []).forEach(function (c) { var im = sheet(c.file), cut = function () { try { precut({ file: c.file, w: c.w, h: c.h }, [0], [0, CLIP.walk[0], CLIP.walk[3]]); } catch (e) {} };
-        if (im.complete && im.naturalWidth) cut(); else im.addEventListener('load', cut); }); } catch (e) {}
+        /* SCAVENGE FOUR: every man's sheet asked now (a handle, never a picture: the old test read it as an <img>, threw on the first man
+           and asked no one after him) and his front drawings cut as it lands (sheet()'s own onload cuts the men on the board) */
+        (b.board.crew || []).forEach(function (c) { var h = sheet(c.file); if (h && h.img && !lost(h)) try { precut({ file: c.file, w: c.w, h: c.h }, [0], [0, CLIP.walk[0], CLIP.walk[3]]); } catch (e) {} }); } catch (e) {}
       return b; });
   }
   S.warmed = null;
@@ -408,6 +410,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
       /* each man's drawings for the way he faces are cut AFTER the board is up, one a frame (never inside a phrase): the warm page cut his
          front pose while he read the sheet, and that stands in for the first few frames (never a slow press, never an old asset) */
       S.men.forEach(function (m, i) { m.i = i; sheet(m.file); if (m.dir) [0, CLIP.walk[0], CLIP.walk[3]].forEach(function (c) { cutLater(m, c, m.dir); }); });
+      try { var I0 = window.BohemiaIdles; if (I0 && I0.activities) S.men.forEach(function (m) { var L0 = townLook(m); if (L0) I0.activities(L0); }); } catch (e) {}   /* SCAVENGE FOUR: each man's town moves' table (a few KB) in now, so the sheet of his search is asked the moment he is sent */
       S.startT.cut = Math.round(performance.now() - tS);
       setTimeout(function () { try { thumbs(); phoneSet(); } catch (e) {} }, 40);   /* the rows' pictures a moment after the board (the rows show at once, their pictures land) */
       document.getElementById('wait').style.display = 'none';
@@ -505,9 +508,69 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
 
   /* a man's sheet, and his standing poses cut out the moment it is in (one sheet a task: never a slow frame in the play) */
   /* __THE_SHEET_SHIPS_ONCE__ (PLUMBER 14 12/4, rule 512): the sheet is read as its atlas (slices/bohemia_sheets.js), a handle: .img once in */
-  function sheet(file) { if (S.sheets[file]) return S.sheets[file];
-    var h = S.sheets[file] = BohemiaSheets.ask('fight_rig/' + file, function () { try { S.men.forEach(function (m) { if (m.file === file) precut(m, [m.dir], [0, CLIP.walk[0], CLIP.walk[3]]); }); } catch (e) {} });
-    return h; }
+  /* ==== __A_LOST_PICTURE_IS_FETCHED_AGAIN__ (SCAVENGE FOUR 12/15/26, ask row 1193; Paolo 12/15 after 12/15e: 'and the ryhtym looting
+     mini game my people are invisible not doing searching animations'). 12/15e drew every man in the harness and his were still blank on
+     his phone. REPRODUCED from his late save WITH THE MAN HE MADE (bohemia.main.v1, look 'main': the maker's man, which the harness's
+     late save never had): his fight sheet is composed from his parts by engine/bohemia_man_kit.js and is never a file, and this page
+     did not load the kit, so it asked the server for fight_rig/main.webp, which is not there; the handle failed and was kept failed,
+     and the man the player made was never drawn (his laptop's picture, row 1179: one man missing, and his main man is the one he made).
+     The kit is on the page now. And the three ways a man stayed blank on a phone once his picture was lost are closed:
+       (1) a sheet that failed once (a dropped connection) was never asked again: now it is, half a second on, then doubling, never past
+           8 s, and his drawings are cut the moment it lands (bohemia_sheets.js keeps no failed answer either);
+       (2) a picture let go (a bitmap closed, an image's pixels dropped) left a handle with nothing in it: it is asked again the same way;
+       (3) a drawing cut on a canvas the phone gave no memory to (Safari's cap on canvases: it draws nothing and reads back empty) was
+           kept as 'nobody here' for good: a cut that reads back empty is never kept unless the canvas proves it can hold a pixel, and
+           a man whose cut cannot be made is drawn straight from his sheet (direct) until it can.
+     window.__SCAV_NO_REFETCH (a lost picture stays lost), __SCAV_CEL_TRUSTS_ANY (an empty cut is kept) and __SCAV_NO_MADE (the made man
+     asked as a file): the old ways, the gate's plants (gates/every_man_is_drawn_and_searches_gate.js); __SCAV_MADE_HERE: compose him on
+     this page even when a page above has him (the gate's leg for a page with nobody above). */
+  function lost(h) { if (!h || !h.done) return false; var im = h.img; if (!im) return true; var a = im.atlas || im;
+    var w = a.naturalWidth !== undefined ? a.naturalWidth : a.width, ht = a.naturalHeight !== undefined ? a.naturalHeight : a.height; return !(w > 0 && ht > 0); }
+  function sheet(file) {
+    var h = S.sheets[file], now = performance.now();
+    if (h && (!lost(h) || window.__SCAV_NO_REFETCH || now < (h.again || 0))) return h;
+    var n = h ? (h.tries | 0) + 1 : 0;
+    if (h) { S.refetched = (S.refetched | 0) + 1; S.log.push({ t: 'refetch', file: file, tries: n, why: h.img ? 'let go' : 'failed' }); try { BohemiaSheets.release(h); } catch (e) {} }
+    var landed = function () { try {
+      Object.keys(S.cels).forEach(function (k) { if (k.indexOf(file + '|') === 0 && !S.cels[k]) delete S.cels[k]; });   /* no empty cut of his outlives his picture landing */
+      S.men.forEach(function (m) { if (m.file === file) precut(m, [m.dir], [0, CLIP.walk[0], CLIP.walk[3]]); }); } catch (e) {} };
+    var nh = madeSheet(file, landed, n) || BohemiaSheets.ask('fight_rig/' + file, landed);
+    S.sheets[file] = nh; nh.tries = n; nh.again = now + Math.min(8000, 500 * Math.pow(2, n));
+    return nh; }
+  /* THE MAN HE MADE (CHARACTER TEN, rule 518: his look 'main', composed from his parts, never a file). The screen this page opens over
+     (his town, the shell) has him composed already: his atlas is copied from there (a bitmap of its own: a let go here never empties
+     theirs), so he stands on the board with his mates from the first frame. Only when no page above has him is the kit loaded here and
+     he is composed here (seconds on a phone: he waits, invisible, and appears once). Kept off the page until then, because the kit
+     composes the moment it loads and the town has already done that work. */
+  function madeRec() { try { var r = JSON.parse(localStorage.getItem('bohemia.main.v1') || 'null'); return r && r.look && r.parts ? r : null; } catch (e) { return null; } }
+  function madeSheet(file, landed, tries) {
+    var r = madeRec(); if (!r || file !== r.look + '.webp' || window.__SCAV_NO_MADE) return null;   /* __SCAV_NO_MADE: the old way (no kit: a file that is not there), the gate's plant */
+    var u = new URL('fight_rig/' + file, location.href).href, h = { src: 'fight_rig/' + file, img: null, done: false, failed: false, gone: false };
+    var settle = function (img, how) { if (h.gone) { try { BohemiaSheets.release(img); } catch (e) {} return; } h.img = img || null; h.done = true; h.failed = !img; S.made = how + (img ? '' : ' (failed)'); if (img) landed(); };
+    var F = null, KA = null, W0 = window;
+    if (tries < 2 && !window.__SCAV_MADE_HERE) for (var i = 0; i < 4 && !F; i++) { try { W0 = W0.parent; if (!W0 || W0 === window) break;
+      var K = W0.BohemiaManKit, M = K && K.made && K.made(); if (K && !KA && K.record && K.record()) KA = K;
+      if (M && M.fight && M.fight.atlas && (M.recAt === (r.at || null) || !r.at)) F = M.fight; } catch (e) { break; } if (W0 === W0.parent) break; }
+    var copy = function (F2) { if (typeof createImageBitmap !== 'function') { settle(null, 'borrowed'); return; }
+      createImageBitmap(F2.atlas).then(function (bm) { settle(new BohemiaSheets.PackedSheet(F2.meta, bm, u), 'borrowed'); }, function () { settle(null, 'borrowed'); }); };
+    /* no page above has him: the kit here (its load composes him), then the sheet through it */
+    var here = function () {
+      var go = function () { BohemiaSheets.load('fight_rig/' + file).then(function (img) { settle(img, 'made here'); }, function () { settle(null, 'made here'); }); };
+      if (window.BohemiaManKit) go();
+      else { var sc = document.createElement('script'); sc.src = '../engine/bohemia_man_kit.js'; sc.onload = go; sc.onerror = function () { settle(null, 'made here'); }; (document.head || document.documentElement).appendChild(sc); } };
+    if (F) { copy(F); return h; }
+    /* the page above has his kit and is composing him now (a town just opened): he is taken from there the moment it is done (never
+       composed twice), or made here if that has not come in 12 s */
+    if (KA && typeof KA.whenReady === 'function') { var took = false;
+      try { KA.whenReady(function () { if (took) return; var M2 = KA.made && KA.made(); if (M2 && M2.fight && M2.fight.atlas) { took = true; copy(M2.fight); } }); } catch (e) {}
+      setTimeout(function () { if (!took) { took = true; here(); } }, 12000);
+      return h; }
+    here();
+    return h;
+  }
+  /* a canvas the phone gave its memory to holds a pixel (one with none draws nothing and reads back empty) */
+  function holdsPixel(x) { try { x.save(); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.fillStyle = '#fff'; x.fillRect(0, 0, 1, 1);
+    var a = x.getImageData(0, 0, 1, 1).data[3]; x.clearRect(0, 0, 1, 1); x.restore(); return a > 0; } catch (e) { return false; } }
   function precut(m, dirs, cols) { dirs.forEach(function (d) { cols.forEach(function (c) { cel(m, c, d); }); }); }
   /* SCAVENGE ONE: a drawing wanted soon, cut in a later frame (frame() takes one a frame outside a phrase); until then man() draws what is cut */
   S.cutQ = []; S.cutWant = {};
@@ -533,7 +596,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
     if (S.phase === 'baking' || !S.board) return finish('left early');
     if (S.phase === 'haul') return takeAll();
     if (S.phase === 'closed' || S.done) return S.done;
-    if (S.act) { var A = S.act; A.spot.state = 'open'; A.man.busy = false; A.man.pose = 'stand'; S.act = null; S.fade = null; }   /* a phrase half played is let go: nothing from it */
+    if (S.act) { var A = S.act; A.spot.state = 'open'; A.man.busy = false; A.man.pose = 'stand'; A.man.act = null; S.act = null; S.fade = null; }   /* a phrase half played is let go: nothing from it */
     return haulOpen('left');
   }
   /* THE HAUL (Battle Brothers' loot screen first: 'the after-combat-report always leads the player to the loot screen before allowing him
@@ -706,7 +769,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
     var b = beatNow(), dist = Math.hypot(s.sx - m.x, s.sy - m.y);
     s.state = 'busy'; m.busy = true; m.dir = dirOf(s.sx - m.x, s.sy - m.y); m.pose = 'walk';
     /* every pose this spot will ask of him is cut out now, at the tap, never inside the phrase: the walk there, then facing the thing */
-    precut(m, [m.dir], CLIP.walk); precut(m, [dirOf(s.x - s.sx || 0.001, s.y - s.sy)], [0, CLIP.walk[0], CLIP.walk[3]].concat(CLIP.carry, CLIP.swing));
+    precut(m, [m.dir], CLIP.walk); precut(m, [dirOf(s.x - s.sx || 0.001, s.y - s.sy)], [0, CLIP.walk[0], CLIP.walk[3]].concat(CLIP.carry, CLIP.kneel));
+    searchAsk(m, s.kind);   /* SCAVENGE FOUR: his search move's sheet comes while he walks there */
     S.act = { spot: s, man: m, phase: 'walk', from: { x: m.x, y: m.y }, b0: b, arrive: b + Math.max(0.5, dist / 2), ph: null, geo: null };   /* two tiles a beat */
     S.log.push({ t: 'send', spot: s.id, man: m.name, beat: +b.toFixed(2) });
     buzz('tap'); phoneSet(); return true;
@@ -735,8 +799,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
     var b0 = Math.ceil((b + P.lead + room) / 2) * 2;   /* the first half-bar line that leaves the lead its time: the phrase starts on the song's own one or three */
     var notes = P.notes.map(function (n) { var c = Object.assign({}, n); c.at = msAt(b0 + n.b); c.res = null; return c; });
     A.ph = { P: P, b0: b0, open: b, notes: notes, strays: 0, hold: null, callI: 0, guideI: 0, last: notes[notes.length - 1].at, marks: [], word: null, lit: {}, got: {} };
-    A.geo = geoOf(A); A.phase = 'phrase'; A.man.pose = A.spot.kind === 'house' ? 'swing' : 'carry';
+    A.geo = geoOf(A); A.phase = 'phrase';
     A.man.dir = dirOf(A.spot.x - A.spot.sx || 0.001, A.spot.y - A.spot.sy);
+    searchBegin(A.man, A.spot.kind, performance.now());   /* SCAVENGE FOUR: he searches the thing in front of him, on the beat */
     S.log.push({ t: 'phrase', spot: A.spot.id, row: P.row, holds: P.holds, pkg: S.pkg, b0: b0, beat: +b.toFixed(2), notes: notes.length });
   }
   function say(A, word, zone, now) { A.ph.word = { text: word, zone: zone, t: now }; }
@@ -803,7 +868,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
       S.pops.push({ r: r, got: r.got, x: th.x, y: th.y, t: now, fly: now + CLK.bm * 1.1, land: now + CLK.bm * 1.6, to: null });
       S.icons.push({ got: r.got, where: 'board', src: iconUrl(r.got), at: Math.round(now) }); }
     if (sc.clean) S.hop = { t: now, k: 1.6 };
-    A.spot.state = 'done'; A.spot.res = r; A.man.busy = false; A.man.pose = r.got ? 'carry' : 'stand'; S.fade = { A: A, t: now }; S.act = null; phoneSet();
+    A.spot.state = 'done'; A.spot.res = r; A.man.busy = false; searchFound(A.man, r.got, now); S.fade = { A: A, t: now }; S.act = null; phoneSet();
     if (!S.spots.some(function (s) { return s.state === 'open'; })) { S.phase = 'over'; setTimeout(function () { haulOpen('all searched'); }, CLK.bm * 2.2); }
   }
   function press(kind, px, py, t) {
@@ -976,33 +1041,141 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
      his own pixels, at the glass's own pixel size, and a frame copies that one for one. */
   function cel(m, col, dir) {
     var key = m.file + '|' + col + '|' + dir, c = S.cels[key]; if (c !== undefined) return c;
-    var hs = S.sheets[m.file], im = hs && hs.img; if (!im) return null;
-    var w = m.w || 144, h = m.h || 161, t = S.celT || (S.celT = document.createElement('canvas')); t.width = w; t.height = h;
-    var x = t.getContext('2d', { willReadFrequently: true }); x.clearRect(0, 0, w, h); BohemiaSheets.draw(x, im, col * w, dir * h, w, h, 0, 0, w, h);
-    var d = x.getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = -1, y1 = -1;
-    for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) if (d[(yy * w + xx) * 4 + 3] > 8) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
-    if (x1 < x0) return (S.cels[key] = null);
-    var k = (S.manK || 100 / 98) * DPR, cc = document.createElement('canvas'); cc.width = Math.max(1, Math.round((x1 - x0 + 1) * k)); cc.height = Math.max(1, Math.round((y1 - y0 + 1) * k));
-    var c2 = cc.getContext('2d'); c2.imageSmoothingEnabled = false; c2.drawImage(t, x0, y0, x1 - x0 + 1, y1 - y0 + 1, 0, 0, cc.width, cc.height);
-    return (S.cels[key] = { cv: cc, dx: x0 * k, dy: y0 * k });
+    var hs = sheet(m.file), im = hs && hs.img; if (!im || lost(hs)) return null;
+    var trust = !!window.__SCAV_CEL_TRUSTS_ANY, tn = performance.now(), no = S.cutNo || (S.cutNo = {});
+    if (no[key] && tn - no[key] < 1000) return null;   /* a cut that could not be made is tried again a second on, never every frame */
+    try {
+      var w = m.w || 144, h = m.h || 161, t = S.celT || (S.celT = document.createElement('canvas')); t.width = w; t.height = h;
+      var x = t.getContext('2d', { willReadFrequently: true }); x.clearRect(0, 0, w, h); BohemiaSheets.draw(x, im, col * w, dir * h, w, h, 0, 0, w, h);
+      var d = x.getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = -1, y1 = -1;
+      for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) if (d[(yy * w + xx) * 4 + 3] > 8) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+      if (x1 < x0) {   /* nothing came out: an empty cell, or a canvas with no memory behind it (SCAVENGE FOUR: only the first is kept) */
+        if (trust || holdsPixel(x)) return (S.cels[key] = null);
+        S.celT = null; S.deadCuts = (S.deadCuts | 0) + 1; no[key] = tn; return null; }
+      var k = (S.manK || 100 / 98) * DPR, cc = document.createElement('canvas'); cc.width = Math.max(1, Math.round((x1 - x0 + 1) * k)); cc.height = Math.max(1, Math.round((y1 - y0 + 1) * k));
+      var c2 = cc.getContext('2d'); c2.imageSmoothingEnabled = false; c2.drawImage(t, x0, y0, x1 - x0 + 1, y1 - y0 + 1, 0, 0, cc.width, cc.height);
+      if (!trust) {   /* the cut holds his pixels, or it is not kept (and he is drawn straight from his sheet until a cut can be made) */
+        var dd = c2.getImageData(0, 0, cc.width, cc.height).data, any = false; for (var i = 3; i < dd.length && !any; i += 4) any = dd[i] > 8;
+        if (!any) { cc.width = cc.height = 0; S.deadCuts = (S.deadCuts | 0) + 1; no[key] = tn; return null; } }
+      return (S.cels[key] = { cv: cc, dx: x0 * k, dy: y0 * k });
+    } catch (e) { S.celErr = String(e && e.message || e); no[key] = tn; return null; }   /* never kept: asked again a second on */
+  }
+  /* ==== __EVERY_MAN_ON_A_FIND_SEARCHES__ (SCAVENGE FOUR 12/15/26, ask row 1193: 'not doing searching animations'). Before, a man at a
+     house swung his arms only for the quarter second after a beat he hit, and a man at a car or the junk stood still holding nothing
+     ('carry'): a statue at the thing for the whole phrase. NOW HE SEARCHES, with the rig's own moves (reuse-first: ANIMATION's town
+     activities, slices/rig_town, rendered on each man's own build at the fight's pixel; engine/bohemia_idles.js plays them, as the
+     aftermath plays a man looting the dead, slices/bohemia_aftermath.js):
+       a house's door and a dead car: LOOT, down on a knee, both hands in, rummaging out and in, digging, a look over his shoulder;
+       the junk: UNPACK, bent into the heap, rummaging, a bundle hauled up and tossed onto the pile;
+       THE FIND: the moment it comes out of the thing he lifts it and looks at it (the loot's 'find': pulled out, held up, looked at,
+       pocketed; the junk's 'dig': hauled up, tossed), then he stands, holding it;
+     every key on the song's own grid (three a beat at 120, the rig's keys_per_beat: the clock is the song's, beatAt), each man his own
+     offset; his size is the fight's (the same S.manK as his standing drawings: the ground may zoom, the person may not). A look the
+     town never rendered (the man he made is composed from parts that carry the fight's moves only) searches down on a knee, his own
+     fight sheet's kneel, and stands up holding the find. A man walking to a find walks (his six-key walk); the men waiting keep their
+     step on the beat. window.__SCAV_STILL_SEARCH: the old still poses, the gate's plant. */
+  var ACT_OF = { house: 'loot', car: 'loot', ground: 'unpack' };
+  var LIFT = { loot: { kinds: ['find', 'find2'], from: 'LO_pull_h' }, unpack: { kinds: ['dig', 'dig2', 'dig3'], from: 'UN_pull_h' } };
+  S.lifts = {};
+  function actT(now) { return (beatAt(now) + 30000) * CLK.bm; }   /* the song's clock for the town's moves (whole beats added: the keys stay on its grid) */
+  function townLook(m) {   /* the look whose town moves are his: his own; the man he made only when he is the kit's own man (YOU's build, YOU's clothes) */
+    if (m.town !== undefined) return m.town;
+    var L = String(m.file || '').replace(/\.webp$/, ''), MK = window.BohemiaManKit;
+    if (MK && L === MK.LOOK) { if (!MK.loaded()) return null; L = null; try { var r = MK.record(), o = MK.own(), q = r && MK.clean(r.parts);
+      if (q && ['outfit', 'skin', 'hair', 'colour'].every(function (k) { return q[k] === o[k]; }) && !q.beard && !q.mark) L = 'you'; } catch (e) { L = null; } }
+    return (m.town = L);
+  }
+  function hasAct(m, act) { var I = window.BohemiaIdles, L = townLook(m); if (!I || !L || !I.activities) return false; try { return I.activities(L).indexOf(act) >= 0; } catch (e) { return false; } }
+  /* the key on his own clock where his lift begins (the first key of the act's lift pose inside one of its lift timelines), once */
+  function liftOf(m) {
+    var key = m.name + '|' + m.act; if (S.lifts[key] !== undefined) return S.lifts[key];
+    var I = window.BohemiaIdles, Lf = LIFT[m.act], T = I && I.town && I.town(); if (!Lf || !T || !T.timelines) return null;
+    var km = CLK.bm / 3, o = { act: m.act, n: m.i, beatMs: CLK.bm }, prev = null, at = null, kind = null;
+    for (var k = 0; k < 1300 && at === null; k++) { var q = null; try { q = I.townAt('scav:' + m.name, (k + 0.5) * km, o); } catch (e) { q = null; } if (!q) break;
+      if (Lf.kinds.indexOf(q.kind) >= 0 && q.pose === Lf.from && !(prev && prev.slot === q.slot && prev.pose === Lf.from)) { at = k * km; kind = q.kind; }
+      prev = q; }
+    if (at === null) return prev ? (S.lifts[key] = null) : null;   /* (nothing read: the town's table not in yet, asked again later) */
+    var tl = T.timelines[kind] || [], keys = 0, on = false; tl.forEach(function (e) { if (e[0] === Lf.from) on = true; if (on) keys += e[1]; });
+    return (S.lifts[key] = { t: at, ms: keys * km, kind: kind });
+  }
+  /* the town move to draw for him now ({img, x, y, w, h, dx, dy, foot}), or null: his sheet's own pose instead */
+  function actCell(m, now) {
+    var I = window.BohemiaIdles, L = townLook(m); if (!I || !L || !m.act || window.__SCAV_STILL_SEARCH) return null;
+    var t = actT(now), o = { act: m.act, n: m.i, beatMs: CLK.bm };
+    if (m.pose === 'found') {
+      var lf = m.lift; if (!lf) return null;
+      if (t < lf.at) o.since = m.since; else { if (t - lf.at >= lf.ms) return null; t = lf.t + (t - lf.at); }
+    } else o.since = m.since;
+    try { return I.activity(L, 'scav:' + m.name, t, m.dir, o); } catch (e) { return null; }
+  }
+  /* he starts searching (the phrase opens), and his act's sheet is asked the moment he is sent (it lands while he walks) */
+  function searchBegin(m, kind, now) {
+    m.act = ACT_OF[kind] || 'loot'; if (!hasAct(m, m.act) && hasAct(m, 'loot')) m.act = 'loot';
+    m.since = actT(now); m.lift = null; m.pose = window.__SCAV_STILL_SEARCH ? (kind === 'house' ? 'swing' : 'carry') : 'search';
+  }
+  function searchAsk(m, kind) { var I = window.BohemiaIdles, L = townLook(m); if (!I || !L) return; var a = ACT_OF[kind] || 'loot';
+    try { I.activities(L); I.activity(L, 'scav:' + m.name, actT(performance.now()), m.dir, { act: a, n: m.i, beatMs: CLK.bm }); } catch (e) {}
+    try { var k0 = m.act; m.act = a; liftOf(m); m.act = k0; } catch (e) {} }   /* where his lift starts on his clock, found now (at the tap), never inside the phrase */
+  /* the find comes out: he lifts it and looks on the next beat (his act's lift), then stands holding it */
+  function searchFound(m, got, now) {
+    if (window.__SCAV_STILL_SEARCH) { m.pose = got ? 'carry' : 'stand'; return; }
+    if (!got) { m.pose = 'stand'; m.act = null; return; }
+    var lf = liftOf(m), t = actT(now), next = Math.ceil(t / CLK.bm) * CLK.bm;
+    m.pose = 'found'; m.foundAt = now; m.lift = lf ? { t: lf.t, ms: lf.ms, at: next, kind: lf.kind } : null;
+    m.liftEnd = now + (next - t) + (lf ? lf.ms : CLK.bm * 2);
+  }
+  /* one cell straight from his sheet onto the glass, making no canvas on the way (a packed sheet's cell from its atlas through its
+     table, the aftermath's own way): the one draw that holds when the phone gives a new canvas no memory */
+  function straight(x, im, col, dir, w, h, X, Y, k) {
+    if (im && im.atlas && im.t && im.cols > 0) { var i = (dir * im.cols + col) * 6, t = im.t, tw = t[i + 4], th = t[i + 5]; if (!tw) return;
+      x.drawImage(im.atlas, t[i], t[i + 1], tw, th, X + Math.round(t[i + 2] * k), Y + Math.round(t[i + 3] * k), Math.round(tw * k), Math.round(th * k)); return; }
+    x.drawImage(im, col * w, dir * h, w, h, X, Y, Math.round(w * k), Math.round(h * k));
   }
   function man(m, b, p, now) {
     if (window.__SCAV_HIDE === m.i) return;   /* a gate's (THE SCAVENGE SCREEN IS CLEAN), never the game's: one man left out, to measure him on the glass */
     var f = feetOf(m.x, m.y), MK = S.manK || 100 / 98, hs = MK * RULER / 100;
     g.fillStyle = 'rgba(0,0,0,.32)'; g.beginPath(); g.ellipse(f.x, f.y, 17 * hs, 6 * hs, 0, 0, 7); g.fill();
+    if (m.pose === 'found' && now >= (m.liftEnd || 0)) { m.pose = 'carry'; m.act = null; }   /* the lift is over: he stands, holding it */
     var clip = CLIP[m.pose] || CLIP.stand, col = clip[0], ft = m.foot || [66, 110];
     var st = R.comboStep(S.combo), amp = (S.act ? 5 : 3) + 1.5 * st, dip = amp * Math.pow(1 - p, 2.4) * Math.min(1, p / 0.07);
     var side = ((Math.floor(b) + m.i) & 1) ? 1 : -1, sway = side * (1.5 + 0.5 * st) * Math.pow(1 - p, 2) * Math.min(1, p / 0.07), lift = 0;
     if (S.hop && now - S.hop.t < 260) { var hq = (now - S.hop.t) / 260; lift = S.hop.k * 6 * Math.sin(hq * Math.PI); }
+    var hs0 = sheet(m.file);   /* SCAVENGE FOUR: a lost or failed picture is asked again from here, every man every frame (cheap: a look in a table) */
+    /* HE SEARCHES: his town move on the song's grid, straight from its sheet at his own size, his feet where they stand */
+    if (m.pose === 'search' || m.pose === 'found') {
+      var a = actCell(m, now);
+      if (a && a.img) {
+        var fx = a.foot || ft, s = MK * DPR;
+        g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false;
+        /* his weight drops on the beat with the crew's (THE WHOLE CREW MOVES TO THE BEAT), never a sway or a hop: he is down on a knee */
+        var ax = Math.round(f.x * DPR - fx[0] * s), ay = Math.round((f.y + dip) * DPR - fx[1] * s), X1 = ax + Math.round(a.dx * s), Y1 = ay + Math.round(a.dy * s);
+        g.drawImage(a.img, a.x, a.y, a.w, a.h, X1, Y1, Math.round(a.w * s), Math.round(a.h * s));
+        m._drawn = { x: X1 / DPR, y: Y1 / DPR, w: Math.round(a.w * s) / DPR, h: Math.round(a.h * s) / DPR, feet: [f.x, f.y], at: now, move: 'act:' + a.act + ':' + a.pose, kind: a.kind, pose: m.pose };
+        g.setTransform(DPR, 0, 0, DPR, 0, 0); return;
+      }
+      col = m.pose === 'found' ? CLIP.carry[0] : CLIP.kneel[0];   /* no town move for his look (or not in yet): down on a knee on his own sheet; the find held standing */
+    }
     if (m.pose === 'walk') { col = clip[Math.floor(b * 6) % clip.length]; dip = 0; sway = 0; }
     else if (m.pose === 'swing' && m.hit && now - m.hit < 240) col = clip[Math.min(clip.length - 1, 1 + Math.floor((now - m.hit) / 120))];
     else if (m.pose === 'stand' && p < 0.24 && (S.act || st)) col = CLIP.walk[side > 0 ? 0 : 3];   /* a step in place on the beat, left then right */
+    if (m.pose === 'search' || m.pose === 'found') { sway = 0; lift = 0; }   /* the kneel keeps the crew's drop on the beat */
     var ready = function (cc, d) { var k = m.file + '|' + cc + '|' + d; return S.cutWant[k] ? (S.cels[k] || null) : cel(m, cc, d); };   /* a drawing still waiting its turn is not cut here */
-    var c = ready(col, m.dir) || ready(0, m.dir) || S.cels[m.file + '|0|0'] || null; if (!c) return;
+    var c = ready(col, m.dir), used = col;
+    if (!c) { c = ready(0, m.dir); used = 0; }
+    if (!c) { c = S.cels[m.file + '|0|0'] || null; used = '0@S'; }
+    if (!c) {   /* SCAVENGE FOUR: no cut drawing could be made (a canvas the phone gave no memory to): drawn straight from his sheet */
+      var im = hs0 && hs0.img; if (!im || lost(hs0) || window.__SCAV_CEL_TRUSTS_ANY) return;   /* (the plant is the old way whole: no straight draw either) */   /* not in yet: he waits, invisible, and appears once, as himself (law 15); sheet() asks again */
+      var w = m.w || 144, h = m.h || 161, k = MK * DPR;
+      g.setTransform(1, 0, 0, 1, 0, 0); g.imageSmoothingEnabled = false;
+      var XD = Math.round((f.x - ft[0] * MK + sway) * DPR), YD = Math.round((f.y - ft[1] * MK + dip - lift) * DPR);
+      try { straight(g, im, col, m.dir, w, h, XD, YD, k); } catch (e) { g.setTransform(DPR, 0, 0, DPR, 0, 0); return; }
+      m._drawn = { x: XD / DPR, y: YD / DPR, w: w * MK, h: h * MK, feet: [f.x, f.y], at: now, move: 'direct:' + col, pose: m.pose };
+      g.setTransform(DPR, 0, 0, DPR, 0, 0); return;
+    }
     g.setTransform(1, 0, 0, 1, 0, 0);
     var X0 = Math.round((f.x - ft[0] * MK + sway) * DPR + c.dx), Y0 = Math.round((f.y - ft[1] * MK + dip - lift) * DPR + c.dy);
     g.drawImage(c.cv, X0, Y0);
-    m._drawn = { x: X0 / DPR, y: Y0 / DPR, w: c.cv.width / DPR, h: c.cv.height / DPR, feet: [f.x, f.y], at: now };   /* SCAVENGE THREE: where he is on the glass, for the gate */
+    m._drawn = { x: X0 / DPR, y: Y0 / DPR, w: c.cv.width / DPR, h: c.cv.height / DPR, feet: [f.x, f.y], at: now, move: 'cel:' + used, pose: m.pose };   /* SCAVENGE THREE: where he is on the glass, for the gate */
     g.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
   /* THE OLD DIAL, AND THE BEATS ON ITS TRACK: the wedge, the track, the ticks, the blue / amber / ember bands in the middle (as
@@ -1093,7 +1266,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
     S.done = out; window.__SCAV_DONE = out;
     try { if (PH) PH.close(); } catch (e) {}   /* SCAVENGE ONE: the phone's SCAVENGE page goes with the game */
     try { if (window.parent && window.parent !== window) { if (typeof window.parent.scavDone === 'function') window.parent.scavDone(out); else window.parent.postMessage(out, '*'); } } catch (e) {}
-    setTimeout(function () { S.phase = 'closed'; }, 0);
+    setTimeout(function () { S.phase = 'closed';
+      /* SCAVENGE FOUR: what this page decoded goes with it, that moment (a phone counts a bitmap until it is closed or collected) */
+      try { if (window.BohemiaIdles && BohemiaIdles.release) BohemiaIdles.release(); } catch (e) {}
+      try { BohemiaSheets.releaseAll(S.sheets); } catch (e) {} }, 0);
     if (AGAIN) setTimeout(function () { var u = new URL(location.href); u.searchParams.set('seed', String((+(u.searchParams.get('seed') || 11) % 97) + 1)); location.replace(u.href); }, 1800);   /* the bench deals another block */
     return out;
   }
