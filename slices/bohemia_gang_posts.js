@@ -147,7 +147,7 @@
     if (r && r.wantedHim) return W('wanted_him');
     var ps = null; try { ps = partiesAll(); } catch (e) {}
     var c = (ps || []).filter(function (p) { return p && p.agenda === 'crew' && p.toward === name && p.from && p.from.faction !== name; })[0];
-    return c ? root.BohemiaMoneyWords.fill(W('wanted_crew'), { enemy: String(c.from.faction).toUpperCase() }) : '';
+    return c ? root.BohemiaMoneyWords.fill(W('wanted_crew'), { enemy: root.homeSay ? root.homeSay(c.from.faction, 'up') : String(c.from.faction).toUpperCase() }) : '';   /* __NO_CUSTOM_ON_HIS_SCREEN__ (CUSTOM ONE) */
   }
   function heldFor(name) { var j = null; try { (LOOP.held || []).forEach(function (h) { if (!j && h && String(h.from) === String(name)) j = h; }); } catch (e) {} return j; }
   function boardFirst(name) {

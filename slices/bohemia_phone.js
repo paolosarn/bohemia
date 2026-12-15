@@ -1900,6 +1900,9 @@
     try { bars = (JSON.parse(ls().getItem('bohemia.relations.v1') || 'null') || {}).bars || {}; } catch (e) {}
     try { why = JSON.parse(ls().getItem(WHYKEY) || '{}') || {}; } catch (e) {}
     var names = L ? L.towns() : []; Object.keys(bars).forEach(function (n) { if (names.indexOf(n) < 0) names.push(n); });
+    /* __NO_CUSTOM_ON_HIS_SCREEN__ (CUSTOM ONE 12/15, ask rows 1214, 1215; measured in his late save: this list read 'CUSTOM'): his own outfit
+       is never one of the outfits he stands with or against (rule 632(b)); the map's one namer knows his slot */
+    names = names.filter(function (n) { try { var cw = cityWin(); if (cw && typeof cw.homeIsMine === 'function') return !cw.homeIsMine(n); } catch (e) {} return !/^\s*custom\s*$/i.test(String(n)); });
     var rows = names.map(function (n) { var met = Object.prototype.hasOwnProperty.call(bars, n); return { n: n, v: met ? +bars[n] : 50, met: met }; });
     rows.sort(function (a, b) { return (b.met - a.met) || (b.v - a.v) || (a.n < b.n ? -1 : 1); });
     if (!rows.length) return '<div class="rel"><span class="why">You have met nobody yet.</span></div>';   /* draft:true */

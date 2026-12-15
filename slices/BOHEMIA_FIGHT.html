@@ -3664,6 +3664,11 @@ const FIGHT = (function () {
     const beastCh = beastChampsOf(band, opts);   /* __THE_BEAST_GROWS_WITH_YOU__ (rule 637(c)): the strongest of a beast band its kind's champion */
     LOOKS_TAKEN = new Set(crewUnits.concat(staffUnits).map(function (u) { return u.look; }));   /* NO TWO PEOPLE ALIKE: his men's faces are taken too (__THE_STAFF_FIGHT_TOO__: and his camp's) */
     const bandUnits = band.map(enemyUnit);
+    /* __NO_ACCESSORIES_IN_THE_PIT__ (ARENA ONE 12/15, VAMILY rule 660, ask row 1219; Paolo: 'arena fights no accesories btw... dont even
+       mention that anywhere'): in the pit nobody on either side has what the accessory slot gives: no dog on a belt (no LET GO, no dog
+       loose where he falls), no cell vest. The shell's door already hands the men without it (engine/bohemia_arena.js bare); this holds
+       it for any door. Nothing is said: the slot is simply not in this fight */
+    if (S.arena) crewUnits.concat(bandUnits).forEach(function (u) { u.belt = null; u.vest = null; });
     /* __THE_BOSS_IS_A_MAN__ (BOSSES 11/2, rule 302; Paolo: 'unique locations and bosses with themes'): the map's hand-over names the
        boss (slices/bohemia_bosses.js, records/target/bb/boss_act_one.json): the first of his kind in the band IS him, his name on him,
        his blood times hp_x, the weapon and shield in his hand from the file. His crew are the band's other rows; his lesson is the

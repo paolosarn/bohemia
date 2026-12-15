@@ -1,0 +1,58 @@
+{
+ "_readme": "THE HARVEST IS HEARD (HARVEST SOUNDS ONE 12/15/26, VAMILY rule 648(f), ask row 1207): two sounds rendered from physical models of the real material by tools/bohemia_harvest_sounds_one.py (bubbles, fracture, stick-slip, a moving cavity, cavitation, the materials' modes; NO noise generator, no recording, no voice). at_s: where the sound's own 0 is in its file (the quiet before it); give_s: the give, one beat (500 ms at 120 BPM) after its 0. The game's gains: index.json (tools/bohemia_harvest_sounds_one_level.js).",
+ "made": "12/15/26",
+ "sr": 44100,
+ "beat_s": 0.5,
+ "licence": "made by this tool from physical models; no third-party material",
+ "research": "records/BOHEMIA_HARVEST_SOUNDS_ONE_THE_RESEARCH_12_15_26.md",
+ "voices": {
+  "harvest_open": {
+   "file": "open.mp3",
+   "at_s": 0.04,
+   "dur_s": 2.45,
+   "seed": 1207,
+   "length_s": 2.45,
+   "give_s": 0.5,
+   "beats": [
+    "0 the point on the hide",
+    "0 to 0.5 THE PAUSE: the hide resists (stick-slip), the gain leans in",
+    "0.5 THE GIVE (on the beat): the point through, the release",
+    "0.5 to 1.0 the knife runs, fibre by fibre; 0.58 the two fingers under the skin",
+    "1.0 (the next beat) the belly wall falls open",
+    "1.3 to 2.4 the drip"
+   ],
+   "events": {
+    "slips_pause": 46,
+    "slips_run": 27
+   },
+   "agc_db": {
+    "pause": 5.5,
+    "after_give": -1.0
+   }
+  },
+  "harvest_joint": {
+   "file": "joint.mp3",
+   "at_s": 0.04,
+   "dur_s": 2.3,
+   "seed": 648,
+   "length_s": 2.3,
+   "give_s": 0.5,
+   "beats": [
+    "0 the blade into the hip: the scrape on cartilage",
+    "0.12 to 0.5 THE PAUSE: the ligament creaks, slower and harder, the gain leans in",
+    "0.5 THE GIVE (on the beat): the snap, the cells bursting, the pop, the limb drops",
+    "0.56 to 0.98 the ball sucked out of its socket",
+    "1.1 to 2.2 the last tendon fibres, a drip"
+   ],
+   "events": {
+    "slips_scrape": 31,
+    "slips_creak": 44,
+    "slips_suck": 22
+   },
+   "agc_db": {
+    "pause": 5.5,
+    "after_give": -1.5
+   }
+  }
+ }
+}

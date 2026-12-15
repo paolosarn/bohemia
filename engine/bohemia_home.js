@@ -203,6 +203,23 @@
   function possessive(n) { n = String(n || '').trim(); return n ? (/S$/i.test(n) ? n + "'" : n + "'S") : n; }
   function companyOf(c) { var s = String(c == null ? '' : c).replace(/[<>&"]/g, '').replace(/\s+/g, ' ').trim().toUpperCase().slice(0, 22);
     return s && s !== 'CUSTOM' ? s : ((D && D.names && D.names.company_none) || 'THE CREW'); }
+  /* __NO_CUSTOM_ON_HIS_SCREEN__ (CUSTOM ONE 12/15, ask rows 1214, 1215; Paolo: 'church delivery to custom are you fucking insane' and
+     'think about all angles this shit happens at with the custom shit'). THE ONE NAMER for a faction or town KEY in any line he reads.
+     Every other outfit's key is already its word (Church, Caravans, Mob); HIS outfit's key ('Custom', canon's player slot, or whatever
+     BohemiaBetween.mine() says) is never a word: it says his company's name (the one he typed), else 'your place' (home_base.json
+     names.say_none, draft:true). how 'up' for a plate in capitals, else as a person writes it ('the Night Shift'). isMine answers
+     whether a key is his, so a caller can refuse a line that would be false about him (a stranger's caravan delivering to his place). */
+  function isMine(k, mine) { var a = String(k == null ? '' : k).toUpperCase().replace(/[\s_]/g, ''); if (!a) return false;
+    return a === 'CUSTOM' || (mine != null && mine !== '' && a === String(mine).toUpperCase().replace(/[\s_]/g, '')); }
+  function sayFaction(k, o) {
+    o = o || {}; if (k == null || k === '') return k;
+    if (!isMine(k, o.mine)) return o.how === 'up' ? String(k).toUpperCase() : String(k);
+    var N = (D && D.names) || {}, raw = String(o.company == null ? '' : o.company).replace(/[<>&"]/g, '').replace(/\s+/g, ' ').trim();
+    if (!raw || /^custom$/i.test(raw)) return o.how === 'up' ? (N.say_none_up || 'YOUR PLACE') : (N.say_none || 'your place');
+    if (o.how === 'up') return raw.toUpperCase().slice(0, 22);
+    var t = raw.slice(0, 22); if (t === t.toUpperCase()) t = t.toLowerCase().replace(/(^|[\s'-])([a-z])/g, function (m, a, c) { return a + c.toUpperCase(); });
+    return t.replace(/^The\s+/, 'the ');
+  }
   function titleOf(rec, company) {
     if (!D) return null;
     var co = companyOf(company), own = rec && rec.name && String(rec.name).trim() ? String(rec.name).trim().toUpperCase().slice(0, 22) : null, N = D.names || {};
@@ -798,7 +815,7 @@
     return r;
   }
 
-  var API = { setData: setData, data: data, grade: grade, best: best, make: make, planted: planted, plant: plant, nameOf: nameOf, titleOf: titleOf, companyOf: companyOf, painDesk: painDesk, possessive: possessive, rename: rename,
+  var API = { setData: setData, data: data, grade: grade, best: best, make: make, planted: planted, plant: plant, nameOf: nameOf, titleOf: titleOf, companyOf: companyOf, isMine: isMine, sayFaction: sayFaction, painDesk: painDesk, possessive: possessive, rename: rename,
               addResident: addResident, prizesFrom: prizesFrom, note: note, tell: tell, whoFor: whoFor, give: give, placeWaiting: placeWaiting, buildPlace: buildPlace, placesOf: placesOf, trainCost: trainCost, train: train, trained: trained, bill: bill, plan: plan, roadCheck: roadCheck, lotsOpen: lotsOpen, save: save, load: load,
               lookOf: lookOf, setLook: setLook, signText: signText, step: step, bestMan: bestMan, spots: spots, gives: gives, whyOf: whyOf, wrongWords: wrongWords, groundTier: function (v) { return TIER_OF[v] | 0; }, locks: locks, isOpen: isOpen,
               /* STAFF 3 (rule 499): one way judged, and how far along it is, for the camp book's earned followers */ wayMet: lockMet, wayHave: wayHave,

@@ -1,3 +1,24 @@
+CUSTOM ONE (custom-one): 12/15 LATEST -- block handoffs/CUSTOM.md. Ask rows 1214 and 1215 (Paolo 12/15 over 'Hey! We're the Church
+delivery to Custom' from A CARAVANS DRIVER: 'church delivery to custom are you fucking insane'). BUILD 12/15x - YOUR NAME, NEVER THE CODE'S:
+one namer behind every line that names an outfit or town by its key (his slot 'Custom' says his company's name, else 'your place'); his
+seat sends no party, no caravan is bound for his place; the road's driver speaks for his own party (A CHURCH DRIVER, 'We're the Church
+delivery to the Mob'); plates, town plates, RELATIONS, MUSIC, jobs, envoys covered. From his late save: 0 'Custom' on his screen on all
+three glasses (was 106 road cards, 104 plates, 3 screens). Gate NO CUSTOM ON HIS SCREEN. TAB: RUN (road cards, plates, towns, RELATIONS), MUSIC.
+
+ARENA ONE (arena-one): 12/15 LATEST -- block handoffs/ARENA_ONE.md. VAMILY rule 660, ask row 1219 (Paolo 12/15: 'oh and arena fights no
+accesories btw. so yeah. dont even mention that anywhere just no accesories'). BUILD 12/15w - THE PIT TAKES NO ACCESSORIES, SEEN IN PICTURES
+FROM HIS LATE SAVE ON ALL THREE GLASSES: in an arena fight nobody of either side has a dog on his belt or a cell vest (the shell's door,
+engine/bohemia_arena.js bare, and the fight's own guard); the pick's rule line and the card's collar clause are gone, nothing says it;
+every accessory is on its man the moment he is home; every other fight as before. Gate ARENA FIGHTS TAKE NO ACCESSORIES. TAB: RUN (the
+Mob's pit).
+
+HARVEST SOUNDS ONE (harvest-sounds-one): session_01GKDyusHHq8GCEqZVp8M4Wc, 12/15 LATEST -- block handoffs/HARVEST_SOUNDS.md. VAMILY rule 648(f),
+ask row 1207 (Paolo 12/15: 'during the harvesting shit i need 2 hear like 2 of the uglist most uncomfortable meat harvesting sounds possible
+please'). BUILD 12/15v - THE HARVEST IS HEARD: two sounds made from the physics of wet meat, hide, bone, cartilage and steel (no recording,
+no noise): THE KNIFE'S FIRST OPENING on the tape's OPEN and A JOINT PARTING on QUARTER, each a one-beat pause and the give ON the next beat
+(4 ms off, measured from his late save on the three glasses), mixed with the music where a blow sits. Two VOTE cards. Gate THE HARVEST IS
+HEARD 9/0 (planted reds bite). TAB: RUN (a harvest), VOTE.
+
 GROUND ONE (ground-one): 12/15 LATEST -- block handoffs/GROUND.md. VAMILY rule 658, ask row 1206 (Paolo 12/15 over TOBIAS PIKE saying 'This is
 it. Plant it.' on WATER 1, POWER 0, FOOD 1, HELD BY ANARCHISTS: 'bro how are you going to tell me this is it when its dogshit... thse pretend
 asss numbers anyway'). BUILD 12/15t - NO MOUTH PRAISES BAD GROUND, SEEN IN PICTURES AT THE THREE SIZES FROM HIS LATE SAVE AND A FRESH START:

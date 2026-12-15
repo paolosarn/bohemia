@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-sound="harvest_joint">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A joint gives</title>
+<!-- BOHEMIA -- THE HARVEST IS HEARD: A JOINT PARTING (HARVEST SOUNDS ONE 12/15/26; VAMILY rule 648(f), ask row 1207; Paolo 12/15: 'during the
+     harvesting shit i need 2 hear like 2 of the uglist most uncomfortable meat harvesting sounds possible please').
+     The VOTE card's page (rule 580: a sound is his choice). The harvest's own tape plays with the game's own player and the game's chain
+     (slices/bohemia_harvest_heard_card.js). Record: records/BOHEMIA_HARVEST_SOUNDS_ONE_THE_HARVEST_HEARD_12_15_26.md -->
+<style>
+:root{--bg:#0d0c0a;--ink:#e8dcc0;--dim:#9a8f78;--hot:#f0b04a;--line:#2a2620}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 ui-monospace,Menlo,Consolas,monospace}
+main{max-width:720px;margin:0 auto;padding:16px 16px 32px}
+h1{font-size:17px;letter-spacing:2px;margin:0 0 6px}
+p{margin:6px 0 12px;color:var(--dim)}
+#tape{display:block;width:100%;max-width:640px;aspect-ratio:4/3;margin:10px auto;image-rendering:pixelated;background:#000;border:1px solid var(--line)}
+#beats{display:flex;gap:6px;justify-content:center;margin:4px 0 10px}
+#beats i{font-style:normal;font-size:12px;letter-spacing:1px;color:var(--dim);border:1px solid var(--line);border-radius:4px;padding:3px 8px}
+#beats i.on{color:var(--hot);border-color:var(--hot)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+button{flex:1 1 200px;min-height:54px;background:#16140f;color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit;letter-spacing:1px;padding:8px;text-align:left}
+button small{display:block;color:var(--dim);letter-spacing:0;font-size:12px;margin-top:2px}
+button.on{border-color:var(--hot)}
+button.stop{flex:1 1 100%;min-height:44px;color:var(--dim);text-align:center}
+#say{min-height:44px;color:var(--hot);padding:8px 0 4px;border-top:1px solid var(--line);margin-top:10px}
+@media (min-width:1200px){main{max-width:1760px;display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:0 32px;align-items:start} #tape{grid-row:1 / span 6;grid-column:1;margin:0;max-width:none;width:min(100%,calc((100vh - 40px) * 4 / 3));justify-self:end} main>*:not(#tape){grid-column:2}}
+</style>
+</head>
+<body>
+<main>
+<canvas id="tape" width="192" height="144"></canvas>
+<h1>A JOINT PARTING</h1>
+<p>The ligament creaks for one beat, then snaps and pops.</p>
+<div id="beats"><i data-ev="harvest_open">OPEN: THE KNIFE GOES IN</i><i data-ev="harvest_joint">QUARTER: A JOINT GIVES</i></div>
+<div class="row"><button data-play="all">PLAY THE HARVEST<small>as in the game</small></button>
+<button data-play="alone">THIS SOUND ALONE<small>the joint giving, on the tape</small></button></div>
+<div class="row"><button class="stop" data-stop="1">STOP</button></div>
+<div id="say">Headphones make it worse.</div>
+</main>
+<script src="bohemia_harvest_scene.js"></script>
+<script src="../engine/bohemia_harvest_heard.js"></script>
+<script src="bohemia_harvest_heard_card.js"></script>
+</body>
+</html>

@@ -17,7 +17,8 @@
       B2 the cell is the crew screen's at the same screen (measured on the crew screen beside it): its size, the face filling it, the
          name tag's type (the family and the size). RE-AIMED 12/12 BY ROSTER TWO (rule 624): the same TILE (slices/bohemia_crew_tile.js),
          its box the screen's own
-      B3 the place's rule is ONE line at the top (NO DOGS OR ACCESSORIES IN THE PIT.), above the men, and no man carries a mark
+      B3 (RE-AIMED 12/15 by ARENA ONE, VAMILY rule 660: 'dont even mention that anywhere just no accesories') the pit's pick carries
+         no rule line and no word of accessories anywhere, and no man carries a mark
       B4 a tap on a man OUT puts him in the first empty place (else the last), a tap on a man IN takes him out and leaves his place
          empty; FIGHT WITH n follows; the buttons are the sheet's own, in capitals (BACK, FIGHT WITH n)
       B5 small and calm: five (a tournament) and a full company of twelve fit without a scroll, every man and both buttons whole
@@ -94,7 +95,7 @@ const readPick = p => p.evaluate(() => {
   const rule = w.querySelector('.mp-rule'), rows = w.querySelector('.mp-rows'), sh = document.getElementById('sheet');
   const btns = [...w.querySelectorAll('.mp-go .act')].map(x => ({ t: x.textContent.trim(), act: x.classList.contains('act'), fight: x.classList.contains('mp-fight'), box: box(x) }));
   return { cells, places: +w.dataset.places, empties: w.querySelectorAll('.mp-in .cell:not(.full)').length, rule: rule ? rule.textContent.trim() : null, ruleAbove: !!(rule && rows && box(rule).b <= box(rows).t + 0.5),
-    rules: w.querySelectorAll('.mp-rule').length, btns, count: (w.querySelector('.mp-top span') || {}).textContent || '', oldCards: !!document.querySelector('.ar-man'),
+    rules: w.querySelectorAll('.mp-rule').length, text: w.textContent || '', btns, count: (w.querySelector('.mp-top span') || {}).textContent || '', oldCards: !!document.querySelector('.ar-man'),
     scroll: [sh.scrollHeight, sh.clientHeight], sheet: box(sh), W: innerWidth, H: innerHeight };
 });
 async function crewCell(b, PORT, W, H) {
@@ -126,7 +127,7 @@ async function crewCell(b, PORT, W, H) {
          box, the name in the crew's family, never two marks */
       const same = k && k.cells.length && crew.tile && k.cells.every(c => c.tile && c.crop && c.helmet === 'off' && c.face && Math.abs(c.face.w - (c.box.w - 2)) <= 1.5 && c.font && c.font[0] === crew.font[0] && c.marks <= 1);
       ok('B2 ' + tag + ': the cell is the crew screen\'s tile (the same face on the eyes, the helmet off, filling its box, the name\'s family, one mark at most)', !!same, k && k.cells[0] ? 'picker ' + Math.round(k.cells[0].box.w) + 'x' + Math.round(k.cells[0].box.h) + ' tile ' + k.cells[0].tile + ' crop ' + k.cells[0].crop + ' face ' + Math.round(k.cells[0].face.w) + ' ' + k.cells[0].font.join(' ') + ' | crew ' + Math.round(crew.w) + 'x' + Math.round(crew.h) + ' tile ' + crew.tile + ' ' + crew.font.join(' ') : 'none');
-      ok('B3 ' + tag + ': the pit\'s rule is ONE line at the top, NO DOGS OR ACCESSORIES IN THE PIT., and no man carries a mark', !!k && k.rules === 1 && k.rule === 'NO DOGS OR ACCESSORIES IN THE PIT.' && k.ruleAbove && k.cells.every(c => !c.mark), k ? k.rule + ' | marked: ' + k.cells.filter(c => c.mark).map(c => c.name).join(' ') : '');
+      ok('B3 ' + tag + ': the pit\'s pick says nothing about accessories (no rule line, no word of it) and no man carries a mark (rule 660)', !!k && k.rules === 0 && !/accessor|collar|belt|\bdogs?\b/i.test(k.text || '') && k.cells.every(c => !c.mark), k ? (k.rule || '(no rule line)') + ' | marked: ' + k.cells.filter(c => c.mark).map(c => c.name).join(' ') : '');
       /* B4: the taps, by a real finger or mouse on the cells */
       let t4 = false, w4 = '';
       if (k) {
@@ -157,7 +158,7 @@ async function crewCell(b, PORT, W, H) {
       PLANT = true;
       const o = await openPick(b, PORT, 390, 844, 5, 40); const k = await readPick(o.p);
       const oldShows = await o.p.evaluate(() => !!document.querySelector('#ar-pick .ar-man') && /accessory/.test(document.getElementById('ar-pick').textContent));
-      ok('P1 the old cards are caught: B1 (no picker cells) and B3 (a mark on every man, no one-line rule) would go red', oldShows && (!k || k.cells.length === 0) && (!k || k.rule !== 'NO DOGS OR ACCESSORIES IN THE PIT.'), oldShows ? 'the old .ar-man cards with their red X found' : 'the planted file did not draw');
+      ok('P1 the old cards are caught: B1 (no picker cells) and B3 (a mark of the accessory on every man) would go red', oldShows && (!k || k.cells.length === 0), oldShows ? 'the old .ar-man cards with their red X found' : 'the planted file did not draw');
       await o.ctx.close(); PLANT = false;
     } else ok('P1 the planted old pick could be read from git (' + OLD_SHA + ')', false, 'git show failed');
   } catch (e) { errs.push(String(e).slice(0, 200)); }

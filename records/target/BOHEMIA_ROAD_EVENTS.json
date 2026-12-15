@@ -318,11 +318,11 @@
       ], "draft": true
     },
     {
-      "id": "ev_the_broken_delivery", "who": {"name": "A CARAVANS DRIVER", "look": "faction_caravans", "from": "a box truck on three wheels, the stencil on its door"},
+      "id": "ev_the_broken_delivery", "who": {"name": "A {party_up|CARAVANS} DRIVER", "look": "{party_look|faction_caravans}", "from": "a box truck on three wheels, the stencil on its door"},
       "where": ["paved", "any"], "when": "day", "weight": 5, "once": true, "needs": {"party": {"agenda": "caravan", "within": 16}},
-      "says": "Hey! We're the {party} delivery to {toward|the next town}. The fucking axle went, and the convoy up the road doesn't stop for anybody. I've got medicine for a whole valley in the back and two guys with bats. Help me push it to the convoy and they'll pay you, I swear on my mother.",
+      "says": "Hey! We're the {party} delivery to the {toward|next town}. The fucking axle went, and the convoy up the road doesn't stop for anybody. I've got medicine for a whole valley in the back and two guys with bats. Help me push it to the convoy and they'll pay you, I swear on my mother.",
       "opts": [
-        {"t": "Push the truck to the convoy.", "fx": {"mins": 120, "bats": 18, "mood": {"act": "civilian_contract_done", "place": "faction:{party}"}, "flag": "pushed_the_truck", "by": {"name": "THE CONVOY BOSS", "look": "faction_caravans"}, "say": "There. Eighteen. Now get off my fucking convoy."}},
+        {"t": "Push the truck to the convoy.", "fx": {"mins": 120, "bats": 18, "mood": {"act": "civilian_contract_done", "place": "faction:{party}"}, "flag": "pushed_the_truck", "by": {"name": "THE {party_up|CARAVANS} CONVOY BOSS", "look": "{party_look|faction_caravans}"}, "say": "There. Eighteen. Now get off my fucking convoy."}},
         {"t": "Take the medicine.", "fx": {"fight": {"foe": "brigands", "n": 2, "label": "the {party} drivers", "win": {"bats": 24, "food": 1, "mood": {"act": "offensive_action", "place": "faction:{party}"}, "by": "crew", "say": "We took the antibiotics and a box of crackers. The {party} will hear about this."}, "lose": {"bats": -6, "say": "Those two guys with bats could fight. You were wrong about them."}}}},
         {"t": "Leave them.", "fx": {"say": "Yeah. The convoy left us too."}}
       ], "draft": true
@@ -333,7 +333,7 @@
       "says": "Shh. Get the fuck down. That's the {party} convoy coming, headed to {toward|wherever}. We hit it at the bend. You want a share? Hold the back, and nobody who matters gets hurt.",
       "opts": [
         {"t": "Join the robbery.", "fx": {"fight": {"foe": "brigands", "n": 3, "label": "the {party} convoy's guards", "win": {"bats": 34, "mood": {"act": "offensive_action", "place": "faction:{party}"}, "by": "crew", "say": "Your share is thirty-four. Ruiz counts it twice, slow, so you can see."}, "lose": {"bats": -8, "by": "crew", "say": "The guards were ready. Ruiz ran first."}}}},
-        {"t": "Walk up and warn the convoy.", "fx": {"mins": 30, "bats": 12, "mood": {"act": "favor", "place": "faction:{party}"}, "flag": "warned_the_convoy", "by": {"name": "THE CONVOY BOSS", "look": "faction_caravans"}, "say": "Twelve for the warning. And that skinny asshole in the bushes saw your face."}},
+        {"t": "Walk up and warn the convoy.", "fx": {"mins": 30, "bats": 12, "mood": {"act": "favor", "place": "faction:{party}"}, "flag": "warned_the_convoy", "by": {"name": "THE {party_up|CARAVANS} CONVOY BOSS", "look": "{party_look|faction_caravans}"}, "say": "Twelve for the warning. And that skinny asshole in the bushes saw your face."}},
         {"t": "Walk on and see nothing.", "fx": {"say": "Smart. You never saw me."}}
       ], "draft": true
     },

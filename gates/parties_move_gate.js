@@ -95,7 +95,10 @@ function towns() {
   ps.forEach(p => byTown[p.from.faction] = (byTown[p.from.faction] || 0) + 1);
   let matches = 0, expected = 0;
   for (const t of ts) {
-    const want = T.REACH[t.tier];
+    /* RE-AIMED 12/15 by CUSTOM ONE (ask rows 1214, 1215, records/BOHEMIA_CUSTOM_ONE_NO_CUSTOM_ON_HIS_SCREEN_12_15_26.md): HIS
+       outfit's seat sends nothing (his men move when he moves; Battle Brothers' map has one party of the player's); every other
+       place still sends exactly its reach */
+    const want = (P.isMine && P.isMine(t.faction)) ? 0 : T.REACH[t.tier];
     expected += want;
     if ((byTown[t.faction] || 0) === want) matches++;
   }

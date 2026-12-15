@@ -83,13 +83,19 @@
   function partyNear(want) {
     var ps = null, w = at(), best = null, bd = 1e9; try { ps = partiesAll(); } catch (e) {} if (!ps || !ps.length) return null;
     ps.forEach(function (p) { if (!p || !p.at || !p.from) return; if (want.agenda && p.agenda !== want.agenda) return;
+      if (mineKey(p.from.faction)) return;   /* __NO_CUSTOM_ON_HIS_SCREEN__: a stranger on the road is never of his own outfit */
+      if (p.agenda === 'caravan' && mineKey(p.toward)) return;   /* nobody's delivery is bound for his place (nothing real sends it) */
       if (want.faction && String(p.from.faction || '').toLowerCase().indexOf(String(want.faction).toLowerCase()) < 0) return;
       if (!p.arrived && cheb(p.at.x | 0, p.at.y | 0, p.from.x | 0, p.from.y | 0) < 2) return;   /* still at its own gate: the map does not draw it yet */
       var d = cheb(w[0], w[1], p.at.x | 0, p.at.y | 0); if (d > (want.within || 14)) return; if (d < bd) { bd = d; best = p; } });
-    return best ? { party: String(best.from.faction), toward: best.toward ? String(best.toward) : null, px: best.at.x | 0, py: best.at.y | 0, blocks: bd, pid: best.id } : null;
+    if (!best) return null; var f0 = String(best.from.faction);
+    /* the speaker who speaks FOR the party wears its people and says its name (a Church caravan's driver is A CHURCH DRIVER, never a
+       Caravans man saying 'We're the Church delivery'): party_up for a name, party_look for the face (the crew faces' faction_<key>) */
+    return { party: f0, party_up: f0.toUpperCase(), party_look: 'faction_' + f0.toLowerCase().replace(/[^a-z]/g, ''), toward: best.toward ? String(best.toward) : null, px: best.at.x | 0, py: best.at.y | 0, blocks: bd, pid: best.id };
   }
   function raidNow() {
     var r = null, w = at(), bd = 1e9; try { (partiesAll() || []).forEach(function (p) { if (!p || p.agenda !== 'crew' || !p.arrived || !p.toward || !p.at) return;
+      if (mineKey(p.toward) || mineKey(p.from && p.from.faction)) return;   /* __NO_CUSTOM_ON_HIS_SCREEN__: a raid on his own place is his place's to tell (homeRaidResolve), never a stranger's 'out of the Custom town' */
       var d = cheb(w[0], w[1], p.at.x | 0, p.at.y | 0); if (d < bd) { bd = d; r = { raider: String(p.from.faction), raided: String(p.toward), px: p.at.x | 0, py: p.at.y | 0 }; } }); } catch (e) {}
     return r;
   }
@@ -113,12 +119,30 @@
     return c;
   }
   /* {word} or {word|what to say when the map has none}; a faction word for a mood's place is lower case ('faction:{party}') */
+  /* __NO_CUSTOM_ON_HIS_SCREEN__ (CUSTOM ONE 12/15, ask rows 1214, 1215; Paolo: 'church delivery to custom are you fucking insane'): a
+     slot filled from the map's KEYS (a party, where it is bound, a raided town and its raider, the near town) is said through the one
+     namer (BohemiaHomeMap.say, engine BohemiaHome.sayFaction): his outfit's key ('Custom') says his company's name, never the slot */
+  var KEYED = { party: 1, toward: 1, raided: 1, raider: 1, town: 1 };
+  function mineKey(k) { if (k == null || k === '') return false; try { if (root.BohemiaHomeMap && root.BohemiaHomeMap.isMine) return !!root.BohemiaHomeMap.isMine(k); } catch (e) {} return /^\s*custom\s*$/i.test(String(k)); }
+  function keyWord(k) { try { if (root.BohemiaHomeMap && root.BohemiaHomeMap.say) return root.BohemiaHomeMap.say(k); } catch (e) {} return mineKey(k) ? 'your place' : k; }
   function fill(t, c) {
     if (t == null || !c) return t;
-    var D0 = { party: 'Caravans', toward: 'the next town', raided: 'nearest', raider: 'raiders', boss: 'him', town: 'the next town' };   /* a word the map did not give (a row fired by hand) */
-    return String(t).replace(/\{([a-z_]+)(?:\|([^}]*))?\}/g, function (m, k, dflt) { var v = c[k]; return v != null && v !== '' ? String(v) : (dflt != null ? dflt : (D0[k] || m)); });
+    var D0 = { party: 'Caravans', party_up: 'CARAVANS', party_look: 'faction_caravans', toward: 'the next town', raided: 'nearest', raider: 'raiders', boss: 'him', town: 'the next town' };   /* a word the map did not give (a row fired by hand) */
+    return String(t).replace(/\{([a-z_]+)(?:\|([^}]*))?\}/g, function (m, k, dflt) { var v = c[k]; if (v != null && v !== '' && KEYED[k]) v = keyWord(v); return v != null && v !== '' ? String(v) : (dflt != null ? dflt : (D0[k] || m)); });
   }
-  function fillFx(fx, c) { if (!fx || !c) return fx; try { return JSON.parse(fill(JSON.stringify(fx), c).replace(/"place":"faction:([^"]+)"/g, function (m, f) { return '"place":"faction:' + f.toLowerCase() + '"'; })); } catch (e) { return fx; } }
+  function fillFx(fx, c) { if (!fx || !c) return fx; try {
+    var raw = JSON.stringify(fx).replace(/"faction:\{([a-z_]+)(?:\|[^}]*)?\}"/g, function (m, k) { return c[k] != null && c[k] !== '' ? '"faction:' + String(c[k]).toLowerCase() + '"' : m; });   /* a mood's place is the key, never the word */
+    return JSON.parse(fill(raw, c).replace(/"place":"faction:([^"]+)"/g, function (m, f) { return '"place":"faction:' + f.toLowerCase() + '"'; })); } catch (e) { return fx; } }
+  /* A FILLER THAT CANNOT BE FILLED TRUTHFULLY PICKS ANOTHER EVENT, NEVER A WRONG WORD: the card's every word (who, what he says, the
+     choices, what they answer) rendered with this context; the slot's id or a hole in a line and the event is not a candidate */
+  function truthful(e, cx) {
+    if (!e || !cx) return false; var who = e.who || {}, bits = [who.name, who.look, who.from, e.says, e.head];
+    (e.opts || []).forEach(function (o) { bits.push(o.t); try { bits.push(JSON.stringify(fillFx(o.fx, cx) || {})); } catch (er) {} });
+    for (var i = 0; i < bits.length; i++) { if (bits[i] == null) continue; var card = i < 5 || (i - 5) % 2 === 0, s = card ? fill(String(bits[i]), cx) : String(bits[i]);
+      if (/\bcustom\b/i.test(s.replace(/"place":"faction:[a-z]+"/gi, ''))) return false;
+      if (card && /\{[a-z_]+(\|[^}]*)?\}/.test(s)) return false; }   /* a hole on the card he reads now; an answer's words may be filled when he picks it (apply) */
+    return true;
+  }
 
   /* ---------- what he has ---------- */
   function bats() { try { return loopBats() | 0; } catch (e) { return 0; } }
@@ -144,8 +168,8 @@
     if (!bs) return null;
     if (place && /^faction:/.test(place)) want = place.slice(8).toUpperCase();
     var names = Object.keys(bs);
-    if (want) for (var i = 0; i < names.length; i++) if (names[i].toUpperCase().indexOf(want) >= 0) return names[i];
-    names.forEach(function (n) { var b = bs[n]; if (!b) return; var d = cheb(w[0], w[1], b.x | 0, b.y | 0); if (d < bd) { bd = d; best = n; } });
+    if (want) for (var i = 0; i < names.length; i++) if (!mineKey(names[i]) && names[i].toUpperCase().indexOf(want) >= 0) return names[i];
+    names.forEach(function (n) { var b = bs[n]; if (!b || mineKey(n)) return; var d = cheb(w[0], w[1], b.x | 0, b.y | 0); if (d < bd) { bd = d; best = n; } });   /* __NO_CUSTOM_ON_HIS_SCREEN__: 'the town' is somebody's town */
     return best;
   }
 
@@ -503,6 +527,7 @@
       if (s.seen[e.id] != null) { if (e.once) return false; if (dn - s.seen[e.id] < rep) return false; }
       if (e.on) return false;   /* CONTENT 2: met another way (on: 'scavenge', after a search in a town's lot), never by the director */
       if ((n.party || n.raided || n.boss_sign || n.crew || n.place || n.home || n.boss || n.job || n.deed || n.company) && !ctxOf(n, s)) return false;   /* __THE_ROAD_MORE__ (n.company: WORLD 20 12/2, his company by the one line) */
+      if (!truthful(e, ctxOf(n, s) || { town: nearTown() || 'the next town' })) return false;   /* __NO_CUSTOM_ON_HIS_SCREEN__ */
       return true;
     };
     ((EV && EV.events) || []).forEach(function (e) { if (ok(e)) out.push(e); });
@@ -580,6 +605,12 @@
       seen: Object.keys(s.seen), flags: s.flags, card: !!UP, fighting: !!FIGHT, firstMinuteLeftMs: Math.round(firstMinuteLeft()) };
   }
   root.BohemiaRoadEvents = { QUIET: QUIET, load: load, ready: function () { return !!EV; }, step: step, fire: fire, card: card, close: close, apply: apply, tagOf: tagOf, heardOf: heardOf, heardTag: heardTag,
+    would: function (id) { var s = st(), e = null; ((EV && EV.events) || []).forEach(function (x) { if (x.id === id) e = x; }); if (!e) return false; var n = e.needs || {}, cx = ctxOf(n, s);   /* CUSTOM ONE: the director's own two tests for this event's words, the map as it is */
+      if ((n.party || n.raided || n.boss_sign || n.crew || n.place || n.home || n.boss || n.job || n.deed || n.company) && !cx) return false; return truthful(e, cx || { town: nearTown() || 'the next town' }); },
+    fill: fill, truthful: truthful,
+    why: function (id) { var s = st(), e = null; ((EV && EV.events) || []).forEach(function (x) { if (x.id === id) e = x; }); if (!e) return null; var n = e.needs || {}, cx = ctxOf(n, s), keyed = !!(n.party || n.raided || n.boss_sign || n.crew || n.place || n.home || n.boss || n.job || n.deed || n.company);   /* CUSTOM ONE: for a checker, which test held an event back */
+      var c2 = cx || { town: nearTown() || 'the next town' }, who = e.who || {}, holes = []; [who.name, who.from, e.says, e.head].concat((e.opts || []).map(function (o) { return o.t; })).forEach(function (t) { if (t == null) return; var f = fill(String(t), c2), m = f.match(/\{[a-z_]+(\|[^}]*)?\}/g); if (m) holes = holes.concat(m); });
+      return { ctx: !keyed || !!cx, truthful: truthful(e, c2), holes: holes }; },
     status: status, mouthOf: mouthOf, data: function () { return { events: EV }; }, up: function () { return !!UP; },
     fighting: function () { return !!FIGHT; }, picking: function () { return !!(FIGHT && FIGHT.picking); }, best: bestOf, held: function () { return { held: !!HELD, aside: !!(UP && UP.aside) }; } };
   load();

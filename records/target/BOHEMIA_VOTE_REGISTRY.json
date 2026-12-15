@@ -26886,6 +26886,62 @@
      },
      "record": "records/BOHEMIA_SOLAR_ONE_THE_SOLAR_SIDE_AND_THE_BIG_COURSE_12_15_26.md",
      "build": "BUILD 12/15g - THE SOLAR SIDE AND THE LAKE COURSE"
+    },
+    {
+     "id": "harvest-sounds-one-the-knife-goes-in-12-15",
+     "thing": {"paths": ["slices/harvest_heard/open.mp3"], "files": 1, "hash": "337a33a6745d07ab", "at": "12/15"},
+     "ask": "sound",
+     "kind": "sound",
+     "lane": "harvest sounds one",
+     "sha": "pending",
+     "made": "12/15",
+     "draft": true,
+     "title": "THE HARVEST, HEARD: THE KNIFE'S FIRST OPENING (THE HIDE FIGHTS THE POINT FOR A BEAT, THEN GIVES)",
+     "said": "during the harvesting shit i need 2 hear like 2 of the uglist most uncomfortable meat harvesting sounds possible please",
+     "why": "The harvest was silent. Now the hide fights the knife for one beat, then gives with a wet pop. Every harvest, in the RUN tab.",
+     "options": [
+      "A, keep it",
+      "B, uglier",
+      "C, kill it"
+     ],
+     "show": {
+      "how": "page",
+      "src": "BOHEMIA_THE_HARVEST_HEARD_OPEN_12_15_26.html"
+     },
+     "before_after": {
+      "before": "the harvest tape made no sound: the one sound it asked for ('equip') has no take",
+      "after": "2.45 s on OPEN's first beat: the creak in the pause, the give on the next beat (its loudest 100 ms -16 through the game's chain, where a blow sits), the run, the belly opening, the drip"
+     },
+     "record": "records/BOHEMIA_HARVEST_SOUNDS_ONE_THE_HARVEST_HEARD_12_15_26.md",
+     "build": "BUILD 12/15v - THE HARVEST IS HEARD"
+    },
+    {
+     "id": "harvest-sounds-one-a-joint-gives-12-15",
+     "thing": {"paths": ["slices/harvest_heard/joint.mp3"], "files": 1, "hash": "394c1ccfc051942b", "at": "12/15"},
+     "ask": "sound",
+     "kind": "sound",
+     "lane": "harvest sounds one",
+     "sha": "pending",
+     "made": "12/15",
+     "draft": true,
+     "title": "THE HARVEST, HEARD: A JOINT PARTING (THE LIGAMENT CREAKS FOR A BEAT, THEN SNAPS AND POPS)",
+     "said": "during the harvesting shit i need 2 hear like 2 of the uglist most uncomfortable meat harvesting sounds possible please",
+     "why": "When the animal is quartered the ligament creaks for one beat, then snaps like celery and the joint pops. Every harvest, in the RUN tab.",
+     "options": [
+      "A, keep it",
+      "B, uglier",
+      "C, kill it"
+     ],
+     "show": {
+      "how": "page",
+      "src": "BOHEMIA_THE_HARVEST_HEARD_JOINT_12_15_26.html"
+     },
+     "before_after": {
+      "before": "the harvest tape made no sound",
+      "after": "2.3 s on QUARTER's first beat: the scrape and the creak in the pause, the snap and the pop on the next beat (its loudest 100 ms -15 through the game's chain), the suck out of the socket, the stragglers"
+     },
+     "record": "records/BOHEMIA_HARVEST_SOUNDS_ONE_THE_HARVEST_HEARD_12_15_26.md",
+     "build": "BUILD 12/15v - THE HARVEST IS HEARD"
     }
  ],
  "verdicts": [

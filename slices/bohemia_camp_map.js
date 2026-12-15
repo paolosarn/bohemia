@@ -83,7 +83,8 @@
       if (!p || !p.at || p.agenda !== 'crew') return;   /* a crew is the party in the valley going somewhere to take something; a caravan and a patrol are not coming for him */
       var n = 3; try { n = root.eval('partySizeOf')(p); } catch (e) {}
       var pm = null; try { pm = root.eval('partyMath')('roaming', { x: p.at.x | 0, y: p.at.y | 0 }); pm.count = n; pm.faction = 'brigands'; } catch (e) { pm = null; }
-      add(p.id, p.at.x | 0, p.at.y | 0, (p.from && p.from.faction ? p.from.faction + ' ' : '') + 'crew', n, pm, false);
+      var fw = p.from && p.from.faction ? p.from.faction : null; try { if (fw && typeof root.homeSay === 'function') fw = root.homeSay(fw); } catch (e) {}   /* __NO_CUSTOM_ON_HIS_SCREEN__ (CUSTOM ONE) */
+      add(p.id, p.at.x | 0, p.at.y | 0, (fw ? fw + ' ' : '') + 'crew', n, pm, false);
     });
     return out;
   }

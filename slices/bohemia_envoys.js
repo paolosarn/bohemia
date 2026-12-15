@@ -41,6 +41,7 @@
     var out = [];
     ps.forEach(function (p) {
       var a = bs[p.from], b = bs[p.to]; if (!a || !b) return;
+      try { if (root.BohemiaHomeMap && root.BohemiaHomeMap.isMine && (root.BohemiaHomeMap.isMine(p.from) || root.BohemiaHomeMap.isMine(p.to))) return; } catch (e) {}   /* __NO_CUSTOM_ON_HIS_SCREEN__ (CUSTOM ONE): no envoy of his outfit's slot walks, none is sent to it by the web */
       var id = 'web:' + p.n + ':' + p.kind + ':' + p.from + '>' + p.to, R = EN.routes[id];
       if (!R) { var da = null, db = null; try { da = townDoor(a.x, a.y); db = townDoor(b.x, b.y); } catch (e) {}
         var r = null; try { r = da && db ? cityRoute(da[0], da[1], db[0], db[1]) : null; } catch (e) { r = null; }

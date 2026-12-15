@@ -70,6 +70,23 @@
     if (HASREQ) { try { return require('./bohemia_between.js'); } catch (_e) {} }
     return (typeof root !== 'undefined' && root.BohemiaBetween) || null;
   }
+  /* __NO_CUSTOM_ON_HIS_SCREEN__ (CUSTOM ONE 12/15, ask rows 1214, 1215; Paolo: 'church delivery to custom are you fucking insane').
+     HIS OUTFIT'S SEAT is canon's player slot ('Custom', BohemiaBetween.mine()). MEASURED in his day-52 save: the valley sent a
+     'patrol:Custom>Cartel' of his own outfit walking the map without him, and any town could send a caravan 'to Custom'. Battle
+     Brothers' map has ONE party of the player's: his company. So his seat sends nothing (his men move when he moves), and no stranger's
+     caravan is bound for his place (nothing trades there; a crew coming to take from him is real and stays, a raid is his place's).
+     Every word a party says names a key through the one namer (his company's name, never the slot). */
+  function isMineKey(f) {
+    var B = BTW(), m = null; try { m = B && typeof B.mine === 'function' ? B.mine() : null; } catch (_e) { m = null; }
+    var a = String(f == null ? '' : f).toUpperCase().replace(/[\s_]/g, ''); if (!a) return false;
+    return a === 'CUSTOM' || (!!m && a === String(m).toUpperCase().replace(/[\s_]/g, ''));
+  }
+  function keyWord(k) {
+    if (k == null) return k;
+    try { if (root.BohemiaHomeMap && typeof root.BohemiaHomeMap.say === 'function') return root.BohemiaHomeMap.say(k); } catch (_e) {}
+    try { var H = HASREQ ? require('./bohemia_home.js') : root.BohemiaHome; if (H && H.sayFaction) return H.sayFaction(k, {}); } catch (_e) {}
+    return isMineKey(k) ? 'your place' : String(k);
+  }
 
   /* ------------------------------------------------------------------------
      THE THREE AGENDAS. HIS, WORD FOR WORD OUT OF THE ROW.
@@ -139,6 +156,7 @@
         try { e = B.between(town.faction, o.faction, save); } catch (_e) { e = null; }
       }
       if (e && typeof e.init === 'number' && e.init < 0) continue;   /* not through a feud */
+      if (isMineKey(o.faction)) continue;   /* __NO_CUSTOM_ON_HIS_SCREEN__: nobody's caravan is bound for his place */
       out.push(o);
     }
     out.sort(function (a, b) {
@@ -194,6 +212,7 @@
      ------------------------------------------------------------------------ */
   function sendFrom(town, towns, opts) {
     opts = opts || {};
+    if (town && isMineKey(town.faction)) return [];   /* __NO_CUSTOM_ON_HIS_SCREEN__: his seat sends nothing; his men move with him */
     var T = TOWNS(); if (!T || !T.REACH) return [];
     var n = opts.n | 0;
     var howMany = Object.prototype.hasOwnProperty.call(T.REACH, town.tier)
@@ -391,22 +410,22 @@
      went past -- and cannot be wrong for a name he adds later. */
   function say(party) {
     if (!party) return '';
-    var who = party.from.faction;
+    var who = keyWord(party.from.faction), toward = party.toward ? keyWord(party.toward) : null;   /* __NO_CUSTOM_ON_HIS_SCREEN__ */
     if (legOf(party) === 'back')
       return who + ' ' + party.agenda + ', heading home';
     if (party.agenda === 'caravan')
-      return who + ' caravan, carrying' + (party.toward ? ' to ' + party.toward : '');
+      return who + ' caravan, carrying' + (toward ? ' to ' + toward : '');
     if (party.agenda === 'patrol')
       return who + ' patrol, holding the border'
-           + (party.toward ? ' against ' + party.toward : '');
+           + (toward ? ' against ' + toward : '');
     return who + ' crew, out to take something'
-         + (party.toward ? ' from ' + party.toward : '');
+         + (toward ? ' from ' + toward : '');
   }
 
   var API = { AGENDAS: AGENDAS, strengthOf: strengthOf, against: against,
               hostilesOf: hostilesOf, friendliesOf: friendliesOf, borderOf: borderOf,
               sendFrom: sendFrom, all: all, advance: advance, near: near,
-              shy: shy, legOf: legOf, say: say };
+              shy: shy, legOf: legOf, say: say, isMine: isMineKey, word: keyWord };
   if (HASREQ) module.exports = API;
   root.BohemiaParties = API;
 })(typeof window !== 'undefined' ? window

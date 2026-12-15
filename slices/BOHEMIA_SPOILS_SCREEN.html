@@ -552,7 +552,7 @@ function fingerAt(e){   /* a real tap's own time: the browser stamps each click 
 }
 function post(act, o){ var m = {type:'BOHEMIA_SPOILS', act:act}; for(var k in (o||{})) m[k] = o[k]; S.log.push(m);
   if(!S.standalone) try{ window.parent.postMessage(m, '*'); }catch(e){} }
-function sfx(ev){ S.log.push({type:'BOHEMIA_SFX', ev:ev}); if(!S.standalone) try{ window.parent.postMessage({type:'BOHEMIA_SFX', ev:ev}, '*'); }catch(e){} }
+function sfx(ev, x){ var m = {type:'BOHEMIA_SFX', ev:ev}; if(x) for(var k in x) m[k] = x[k]; S.log.push(m); if(!S.standalone) try{ window.parent.postMessage(m, '*'); }catch(e){} }   /* HARVEST SOUNDS ONE 12/15: x, the facts a sound needs (the harvest's late) */
 function say(t, full){ var el = document.getElementById('said'); el.textContent = t; el.className = full ? 'full' : ''; }
 function readJ(k, d){ try{ var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; }catch(e){ return d; } }
 function saveStash(){ try{ localStorage.setItem(BAGKEY, JSON.stringify(S.stash)); }catch(e){} post('stash', {bag:S.stash.slice()}); }
@@ -1168,6 +1168,18 @@ function hvStep(id, i){
   [].forEach.call(document.querySelectorAll('#hvticks i'), function(t, k){ t.classList.toggle('on', k <= i); });
   hvSpeak(HV.plan.who, hvW('say_' + id));
   if(id === 'quarter' || id === 'cool') sfx('equip');   /* the meat into the bag */
+  /* __THE_HARVEST_HEARD__ (HARVEST SOUNDS ONE 12/15, VAMILY rule 648(f), ask row 1207; Paolo: 'during the harvesting shit i need 2 hear
+     like 2 of the uglist most uncomfortable meat harvesting sounds possible please'): OPEN's first beat is the knife's first opening,
+     QUARTER's a joint parting; the give in each lands one beat later, ON the beat. late: how long after the beat the tape saw the step
+     (it draws at 24 a second), so the shell starts the sound that far in and the give is not late (engine/bohemia_harvest_heard.js). */
+  var hs = (HV.heard || {})[id]; if(hs) sfx(hs, { late: hvLate(i), sent: Math.round((performance.timeOrigin || 0) + performance.now()) });   /* sent: when, on the one clock every frame shares (the gate lines the shell's give up with the tape's beat) */
+}
+HV.heard = { open: 'harvest_open', quarter: 'harvest_joint' };   /* the step -> its sound (window.__HARVEST.heard) */
+function hvLate(i){
+  try{ var st = HV.ctl && HV.ctl.state ? HV.ctl.state() : null, at = st && st.stepAt && st.stepAt.length ? st.stepAt[st.stepAt.length - 1] : null;
+    var L = (HV.data.steps.list || []), bt = (HV.data.steps.beat_ms && (HV.data.steps.beat_ms.value || HV.data.steps.beat_ms)) || 500, b0 = 0;
+    for(var k = 0; k < i && k < L.length; k++) b0 += (L[k].beats | 0) || 2;
+    return at == null ? 0 : Math.max(0, Math.round(at - b0 * bt)); }catch(e){ return 0; }
 }
 function hvOpen(){
   var ov = document.getElementById('hv'); ov.classList.remove('out'); ov.classList.remove('plan'); ov.hidden = false;
@@ -1227,7 +1239,7 @@ function hvAnswer(take){
   hvPlay('people', function(){ hvSpeak(P.whoPeople || P.who, hvW('say_people_done')); setTimeout(hvFinish, 1400); });
   return true;
 }
-function hvSkip(){ if(HV.ctl && HV.playing && hvSeen()) HV.ctl.skip(); }
+function hvSkip(){ if(HV.ctl && HV.playing && hvSeen()){ HV.ctl.skip(); sfx('harvest_stop'); } }   /* HARVEST SOUNDS ONE: the sounds go with the picture */
 /* what the harvest put in the bag, as it will be at the map: the cuts with their clock, the hides, the sacks (nothing written) */
 function hvItems(fit){
   var P = HV.plan, C = HV.carcass || {}, M = C.meat_stash || {}, PS = (C.people && C.people.stash) || {}, out = [], keep = function(o){ var v = o && o.keep_h; v = v && v.value != null ? v.value : v; return (+v || 24) * 60; };

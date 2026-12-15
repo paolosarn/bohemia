@@ -27,7 +27,12 @@
  "accessory_counts": {
   "value": false,
   "source": "bb_all/0620: the arena collar is worn in the accessory slot, so no dog comes in; Paolo 11/3: 'your accessory thing is X'd out and it won't apply as you enter the arena'",
-  "why": "no collar to equip: every picked man's accessory is crossed out on the pick screen and stripped from him for the fight"
+  "why": "no collar to equip: the accessory slot simply does not come into the pit. AMENDED 12/15 (ARENA ONE, VAMILY rule 660, ask row 1219; Paolo: 'arena fights no accesories btw... dont even mention that anywhere just no accesories'): nothing on any screen says so (the pick's rule line and the card's collar clause are gone), every slot named in accessory_slots is off every man of both sides for the fight, and back on its man untouched after"
+ },
+ "accessory_slots": {
+  "value": ["belt", "acc"],
+  "source": "records/target/bb/hounds.json slot.value 'belt' (Battle Brothers' accessory slot, where the dog rides: bb_all/1033_Hounds.txt); records/target/bb/ours.json cell_vest ('acc', Battle Brothers' own slot for a dog or a bandage)",
+  "why": "the gear keys the accessory slot fills in our game: the dog on his belt and the cell vest. engine/bohemia_arena.js bare() takes exactly these off a copy of a man for a pit fight (VAMILY rule 660); a new accessory key goes here, nowhere else"
  },
  "retreat": {
   "value": false,

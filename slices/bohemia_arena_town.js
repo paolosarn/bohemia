@@ -17,7 +17,7 @@
 
    THE SHEET: the bookie speaks (a line that knows tonight: the card, the dead generator, the night you already fought), the card
    in plain words (every foe in his own fight body, how many, the purse in batteries, the fifth night's prize), the house rules
-   (no collar, no running, nothing off the dead). The numbers are engine/bohemia_arena.js's from records/target/bb/arena.json.
+   (no running, nothing off the dead; ARENA ONE 12/15, rule 660: nothing about accessories, ever). The numbers are engine/bohemia_arena.js's from records/target/bb/arena.json.
    Words are attempts, draft:true. */
 (function(){
   'use strict';
@@ -161,7 +161,10 @@
     if(c.fifth && c.prize){ var pg = E().V('pit_gear') || {}, g = pg[c.prize]; w.appendChild(el('div', 'ar-prize', 'THE FIFTH NIGHT: the bosses watch. Win it and you walk out with ' + (g ? g.name + ' (holds ' + g.durability + ')' : c.prize) + '. Nobody sells one.')); }
     if(c.tournament && c.tournament.round === c.tournament.rounds - 1){ var tg = (E().V('pit_gear') || {})[c.tournament.prize]; w.appendChild(el('div', 'ar-prize', 'THE LAST ROUND: win it and the tournament is yours, and ' + (tg ? tg.name : 'the prize') + ' with it.')); }
     var pr = el('div', 'ar-purse'); pr.appendChild(el('span', null, c.tournament ? 'THIS ROUND PAYS, ONLY IF YOU WIN' : 'THE PURSE, ONLY IF YOU WIN')); pr.appendChild(el('b', null, bats(c.purse))); w.appendChild(pr);
-    var rules = 'House rules: no collar, so whatever he wears on his belt stays outside. Nobody runs once the gate shuts. Nothing comes off the dead.';
+    /* ARENA ONE 12/15 (VAMILY rule 660, ask row 1219; Paolo: 'arena fights no accesories btw. so yeah. dont even mention that anywhere just
+       no accesories'): the collar clause is gone; the house rules say only what he can see happen in the pit. The accessory is simply not
+       in the fight (engine/bohemia_arena.js bare; slices/BOHEMIA_FIGHT.html __NO_ACCESSORIES_IN_THE_PIT__) and no word says so */
+    var rules = 'House rules: nobody runs once the gate shuts. Nothing comes off the dead.';
     w.appendChild(el('div', 'ar-rules', rules)); w.dataset.tip = rules;   /* on a held finger too, for the short glass that folds the line away */
     return w;
   }
@@ -226,10 +229,11 @@
      (170 px each, a 104 px face a helmet filled, a red X and its 'does not count' words on every man, 'pick 3' and 'Back' in lower
      case); three men filled the phone and five scrolled. NOW the men are the crew screen's own cells through the one picker
      (slices/bohemia_man_picker.js): IN, the three places (five in a tournament) with the best already standing in them, left to
-     right the order they walk in; OUT, everybody else; a tap moves a man. The house rule is ONE line at the top, Battle Brothers'
-     own reason (its arena collar sits in the accessory slot, so no dog comes in): NO DOGS OR ACCESSORIES IN THE PIT. The fight is
-     still handed the men without their accessory (the map's side, unchanged). Every man of the company is offered: the crew
-     screen's hand-over, the bench, the hires since, never a man who walked or died. */
+     right the order they walk in; OUT, everybody else; a tap moves a man. AMENDED 12/15 (ARENA ONE, VAMILY rule 660, ask row 1219;
+     Paolo: 'arena fights no accesories btw. so yeah. dont even mention that anywhere just no accesories'): the one-line house rule
+     about dogs and accessories is GONE; nothing on this screen says it. The fight is still handed the men without any accessory
+     (the shell's door, engine/bohemia_arena.js bare), and every accessory is on its man again when the fight ends. Every man of the
+     company is offered: the crew screen's hand-over, the bench, the hires since, never a man who walked or died. */
   function J(k, d){ try{ var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; }catch(e){ return d; } }
   function crewList(){
     var co = J('bohemia.company.v1', null), line = J('bohemia.company.line.v1', null), hired = J('bohemia.hired.v1', []) || [];
@@ -260,7 +264,7 @@
     var P = window.BohemiaManPicker; if(!P) return;
     var foes = c.lines.map(function(L){ return L.n + ' ' + name(L.id, L.n); }).join(', ');
     var pk = P.draw(body, {
-      id: 'ar-pick', title: 'WHO GOES IN', rule: 'NO DOGS OR ACCESSORIES IN THE PIT.',   /* draft:true */
+      id: 'ar-pick', title: 'WHO GOES IN',   /* ARENA ONE 12/15 (VAMILY rule 660): no rule line; nothing on this screen says the pit takes no accessories */
       say: ((c.tournament ? 'The tournament, round ' + (c.tournament.round + 1) + ' of ' + c.tournament.rounds + '. ' : '') + foes + '. The purse: ' + bats(c.purse) + ', only on a win.').toUpperCase(),
       men: men.map(function(m){ return {name: m.name, look: m.look, level: m.level, you: m.you, days: hurtDays(m.name)}; }),
       places: N, picked: best, rows: ['IN', 'OUT'], none: 'NOBODY IN THE COMPANY CAN FIGHT. HIRE AT THE POST FIRST.',
