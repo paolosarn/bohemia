@@ -17127,6 +17127,7 @@ function fitBoth(more) {
   if (back) for (let r = back.room; r > 0; r -= 0.5) ROOMS.push(r);
   ROOMS.push(0);
   let z = Math.max(lo, Math.min(hi, UI.zoom || hi)), m = 0, bx0 = x0, bx1 = x1;
+  const mx0 = x0, mx1 = x1;   /* __HIS_MEN_STAY_ON_THE_GLASS__: the men's own span, before any room behind their line */
   /* his height in the world moves a hair with the zoom (his floor, his whole sizes), so the fit is weighed again at the zoom found */
   const fitZ = function (a0, a1) { let q = Math.max(lo, Math.min(hi, UI.zoom || hi));
     for (let i = 0; i < 4; i++) {
@@ -17145,7 +17146,13 @@ function fitBoth(more) {
   m = (manH(z) + faceRise(z)) / z;
   if (z < UI.far) UI.far = z;   /* the pinch's far stop never closer than every fighter */
   const f = { z: z, cx: (x0 + x1) / (1 + 1) * UI.tw, cy: ((y0 + y1) * UI.th - m) / (1 + 1) };
-  return FIGHT.S.deploy ? hisLineWhole(f, x1 - x0, y1 - y0, m) : f;
+  /* __HIS_MEN_STAY_ON_THE_GLASS__ (SLOP HUNT FIGHT 12/15, ask rows 1226, 1267): MEASURED from his late save, the Mob's pit on his phone upright
+     (a pool ten tiles wide, the glass seven at the far stop): HIS LINE WHOLE held his men on the glass while he set his line, and the bell's
+     frame (the middle of the fight and the room behind their line) slid them off the west edge; the still camera, already at its far stop,
+     had nowhere to glide, so his first turn was a man he could not see. Past the bell the same rule as the line-up: a fight the glass cannot
+     hold keeps HIS men whole and what does not fit goes off their side. window.__HIS_MEN_PLANT (a gate's): the old centred frame */
+  if (FIGHT.S.deploy) return hisLineWhole(f, x1 - x0, y1 - y0, m);
+  return window.__HIS_MEN_PLANT ? f : hisLineWhole(f, mx1 - mx0, y1 - y0, m);   /* past the bell: only a fight whose MEN do not fit is slid (the room behind their line gives way first, as at the open) */
 }
 /* their rearmost man's column (in the frame's own units, stagger and all) and which way their back is from his line; null when either
    side has nobody framed (rule 515(e)) */
