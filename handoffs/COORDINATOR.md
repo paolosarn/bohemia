@@ -29,6 +29,7 @@ QUEUED, open in a turn where Paolo is present (create_session needs his approval
 
 The coordinator checks from his late save: node tools/bohemia_coordinator_late_save_eyes.js <profile> <outdir> <steps.json>.
 
+## OPENED 12/15 15:40 UTC: BOWL TWO session_01GKDyutSocBH8ArJyofdb2b (ask row 1195, the freeway leg on a wall).
 ## OPENED 12/15 15:37 UTC: MOB HOME ONE session_01GKDyustjZ3s4ddAxZgpFSt (rule 653, asks 1187, 1192); SCAVENGE FOUR session_01GKDyutiuEMKgbkg7ohHoX2 (ask row 1193). The six 12/15 morning lanes are ARCHIVED, all shipped (12/15b to i).
 ## OPENED 12/15 04:41 UTC (ask row 1191, his 'Wtf are you even working????'): SOLAR ONE session_01GKDyuuAMgKcD9wqvmUGKdd, BOWL ONE session_01GKDyuvyhmvAy9iitdDdbGx, HARVEST ONE session_01GKDyutoQrANkYv14YBGAkt, NEON ONE session_01GKDyuuhqWgpB834LjgLdVg, YOUR PLACE TWO session_01GKDyuwQ4z6hLXfHSgQMCdR, SCAVENGE THREE session_01GKDyuuNcrrLga3sw2669kT. The 12/14 nine are archived.
 ## (was) QUEUED 12/15, OPEN WHEN PAOLO IS NEXT PRESENT (his asks 1183 to 1190; the first create_session, SOLAR ONE, was cut off by a worker restart while awaiting approval: not refused, not redone on my own)
