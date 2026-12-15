@@ -4,8 +4,35 @@
 # WHAT THIS LANE OWNS: the fight's AUTO brain for his side (who walks where, who leads) and AUTO's big button and its stop; the
 # take-back mark. NOT THIS LANE'S: the people pictures (MEMORY ONE), the cover cars (CARS ONE), the rest of the fight's glass (FIGHT
 # SCREEN), their side's brain (COMBAT).
+# AUTO TWO (12/15, VAMILY rule 657, ask row 1204) also holds their side's pick of a dog against a man (dogEyes), on the coordinator's word.
 
-AUTO ONE (auto-one, 12/14) LATEST -- DONE, SHIPPED, BUILD 12/14l - AUTO SHARES THE BIG BUTTON, SEEN IN PICTURES AT THE THREE SIZES, NOT
+AUTO TWO (auto-two, 12/15) LATEST -- DONE, SHIPPED, BUILD 12/15p - ON AUTO THE DOGS WAIT, SEEN FROM HIS LATE SAVE AT THE THREE SIZES,
+NOT YET IN HIS HANDS. Record: records/BOHEMIA_AUTO_TWO_THE_DOGS_WAIT_12_15_26.md; numbers records/target/auto_two/dogs_before_old_brain.json
+and dogs_after.json; pictures records/target/auto_two/.
+(a) THE DOGS WAIT (slices/BOHEMIA_FIGHT.html __ON_AUTO_THE_DOGS_WAIT__: dogsHeld, dogMoment; ours.auto_dogs_wait): on AUTO a dog leaves
+    the belt only when every one of theirs still fighting is next to a man of his AND his men still fighting are at least as many.
+    A runner of theirs blocks nothing and counts for nothing (he strikes nobody; the dog's own work). Then onto the free tile beside the
+    most of them, acting next. A man who falls with the dog on him still lets it loose (Battle Brothers' rule, CAMP SIX's; not AUTO's).
+(b) THE DOG DRAWS FEW EYES (__THE_DOG_DRAWS_FEW_EYES__: dogEyes in bestTarget and blowsHere; ours.dog_draws_eyes 0.1): a weight, never
+    a wall (Battle Brothers' TargetAttractionMult, read in the Legends copy at 3dff0375). menFirst is now the switched-off old wall.
+(c) His LET GO is untouched.
+MEASURED (tools/bohemia_auto_two_the_dogs_wait.js, 240 seeded AUTO fights, --old <page> for the true before, --before = the switch-off,
+    identical to the old page on all 240): AUTO let go early 140 of 151 -> 0 of 216; of those let go dead 40% -> 2%; dogs let loose under
+    a fallen man still die 70% (was 76%); won 137 -> 132 (the lone wolf 24 -> 18: his dog now waits for the last man).
+LIVE: tools/bohemia_auto_two_the_dogs_play.js <profile> <outdir> [json] [--few N] (his late save, four hires with dogs and plain kit, a
+    road fight, AUTO by its half). His real road fight (day-92 brigands) is lost on AUTO on every glass: no dog let go, they come out
+    under fallen men. --few 5 (STAGED, the five weakest of theirs): the dogs wait, go held, he wins.
+GATES: ON AUTO THE DOGS WAIT 7/0 (new, in the suite; --plant and --plant-wall each red); THE DOG, THE WAY OUT AND THE GOOD TILE 12/0
+    (G2 and G5 re-aimed to rule 657 with reasons). Red on clean main with the same line, not mine: AUTO KILLS ONE AT A TIME F9, AUTO
+    NEVER LEAVES A MAN N1.
+NEXT / SEEN, NOT MINE: a guard dog takes 'injury' events (Battle Brothers' war dogs are immune: DOGS ONE); the late save's road fight
+    hands day-92 brigands to a day-52 company whose hires carry no kit (the coordinator's). If he wants a fallen man's dog kept on the
+    belt on AUTO, that is a ruling. TUNING may tune dog_draws_eyes.mult.
+[bb] queryBestMeleeTarget: the best score of every target in reach wins; a war animal's TargetAttractionMult 0.1 makes it a tenth of a man.
+[analog horror] the dog waits on its leash at its man's heel until the street is held.
+----
+
+AUTO ONE (auto-one, 12/14) -- DONE, SHIPPED, BUILD 12/14l - AUTO SHARES THE BIG BUTTON, SEEN IN PICTURES AT THE THREE SIZES, NOT
 YET IN HIS HANDS. Record: records/BOHEMIA_AUTO_ONE_THE_BIG_BUTTON_AND_YOUR_BEST_MAN_LEADS_12_14_26.md; pictures records/target/auto_one/
 (THE_BIG_BUTTON_BEFORE_AFTER, TAP_A_MAN_TO_TAKE_HIM_BACK, YOUR_BEST_MAN_LEADS_BEFORE_AFTER).
 (a) THE BIG BUTTON SPLITS (slices/bohemia_phone.js .fbig .fau; BOHEMIA_FIGHT.html autoFace, #bend, autoOff): END TURN | AUTO a half

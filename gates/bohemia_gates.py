@@ -12325,6 +12325,15 @@ GATES = [
      "fallback is 99, the teach line and the loot file say 99; B5 an old save keeps its items; B6 who pushes; M1 a fresh lone wolf pushes "
      "his shopping cart on the map; M2 with men the lowest in the line does; M3 too few hands, twice the time a block; M4 nothing threw; "
      "PLANTED: eight breaks each caught. About 4 min", True),
+    ('ON AUTO THE DOGS WAIT', ['node', 'gates/on_auto_the_dogs_wait_gate.js'],
+     "AUTO TWO 12/15, VAMILY rule 657, ask row 1204 (Paolo 12/15: 'only make sure to let them loose once all of our men border all of "
+     "their men. not before... dont make it 100% garuntee they wont get targeted by an enemy but for the most part in battle brothers they "
+     "tried to go after the men first'). Headless on the fight's own rules: held means every man of theirs who still fights beside a man "
+     "of his and his men as many (a runner blocks nothing); AUTO keeps the dog on the belt ringed by two with two free and lets it go the "
+     "turn it is held; forty seeded AUTO fights: none let go early, none kept once held; a man of theirs beside a man and a dog strikes "
+     "the man, a dog struck at most half as often a round as a man and never zero; beside a man nobody can hurt and a hurt dog he bites "
+     "the dog (a weight, Battle Brothers' TargetAttractionMult 0.1, never a wall); his own LET GO works whenever he likes. --plant (the "
+     "old moment, no preference) and --plant-wall (the old wall) each red. About 15 s", False),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).
