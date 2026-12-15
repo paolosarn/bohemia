@@ -5825,8 +5825,9 @@ function spotO(sp, s, now){ return {x:view.ox + sp.x*s, y:view.oy + sp.y*s, k:sp
 function spotItems(items, s, now){
   view.spotsDrawn = {}; if(!VAR || view.noSigns || !window.BohemiaPlaceSpots) return;
   SPOT_KINDS.forEach(function(k){ var sp = spotPlace(k); if(!sp) return; var o = spotO(sp, s, now);
-    items.push({y:sp.y, draw:function(){ BohemiaPlaceSpots.drawFront(cx, sp.A, o); view.spotsDrawn[k] = true; }});
-    if(sp.A.back && sp.backY != null) items.push({y:sp.backY, draw:function(){ BohemiaPlaceSpots.drawBack(cx, sp.A.back, Object.assign({}, o, {y:o.backY})); }}); });
+    var bx = [sp.r[0] - 24, sp.r[1] - 60, sp.r[2] + 24, sp.r[3] + 24];   /* BOWL THREE: what it covers, in the picture's px (its shade under the deck) */
+    items.push({y:sp.y, x:sp.x, box:bx, draw:function(){ BohemiaPlaceSpots.drawFront(cx, sp.A, o); view.spotsDrawn[k] = true; }});
+    if(sp.A.back && sp.backY != null) items.push({y:sp.backY, x:sp.x, box:bx, draw:function(){ BohemiaPlaceSpots.drawBack(cx, sp.A.back, Object.assign({}, o, {y:o.backY})); }}); });
 }
 /* the board on the front man at the barrel, drawn with him */
 function spotBoardWrap(p, fn, s, now, H){
@@ -6208,7 +6209,7 @@ function leadItem(items, s, now){
   if(!LEAD.im || LEAD.file !== L.file){ if(LEAD.im) BohemiaSheets.release(LEAD.im); LEAD.file = L.file; LEAD.im = BohemiaSheets.ask('fight_rig/' + L.file); LEAD.dusk = null; }   /* __THE_SHEET_SHIPS_ONCE__ (PLUMBER 14, rule 512): his sheet's atlas, a handle */
   var z = leadZ() * s, fx = view.ox + LEAD.x*s, fy = view.oy + LEAD.y*s, H = personH()*s, f = LEAD.face, I = window.BohemiaIdles;
   var q = (!LEAD.walking && !view.still && I && I.has && I.has(LEAD.look)) ? I.frame(LEAD.look, 'lead:' + S.place.name, now, f, {set:'bare', since:LEAD.since, idles:NO_T_IDLES}) : null;   /* SLOP HUNT TOWNS: never the stretch */
-  if(q){ items.push({y:LEAD.y, lead:true, draw:function(){ var img = q.img;
+  if(q){ items.push({y:LEAD.y, x:LEAD.x, lead:true, draw:function(){ var img = q.img;
       if(view.night){ var d = IDLE_DUSK[img.src]; if(!d) d = IDLE_DUSK[img.src] = duskOf({im:img}); img = d; }
       cx.fillStyle = 'rgba(0,0,0,.3)'; cx.beginPath(); cx.ellipse(fx, fy, H*.17, H*.05, 0, 0, 7); cx.fill();
       cx.drawImage(img, q.x, q.y, q.w, q.h, Math.round(fx - (q.foot[0] - q.dx)*z), Math.round(fy - (q.foot[1] - q.dy)*z), Math.round(q.w*z), Math.round(q.h*z));
@@ -6216,7 +6217,7 @@ function leadItem(items, s, now){
     LEAD.drawn = 'idle'; return; }
   var im = LEAD.im.img; if(!im) return;   /* never a stand-in look: not drawn until his own body is in */
   var col = R.cols.indexOf(LEAD.walking ? 'walk@' + (Math.floor(LEAD.walkT / (STRIDE_MS/6)) % 6) : 'stand'); if(col < 0) col = 0;
-  items.push({y:LEAD.y, lead:true, draw:function(){
+  items.push({y:LEAD.y, x:LEAD.x, lead:true, draw:function(){
     var img = view.night ? (LEAD.dusk || (LEAD.dusk = duskOf({im:im}))) : im;
     cx.fillStyle = 'rgba(0,0,0,.3)'; cx.beginPath(); cx.ellipse(fx, fy, H*.17, H*.05, 0, 0, 7); cx.fill();
     BohemiaSheets.draw(cx, img, col*L.w, f*L.h, L.w, L.h, Math.round(fx - L.foot[0]*z), Math.round(fy - L.foot[1]*z), Math.round(L.w*z), Math.round(L.h*z));
@@ -6625,6 +6626,30 @@ function healShow(){
 /* T breaks camp, Battle Brothers' key (the map makes camp on it; UI's keys hand it to this frame while it lies on top) */
 window.addEventListener('keydown', function(e){ if(!S.camp || e.repeat || e.ctrlKey || e.metaKey || String(e.key || '').toLowerCase() !== 't') return; e.preventDefault(); document.getElementById('leave').click(); });
 /* ==== end __THE_CAMP__ ==== */
+/* ==== __UNDER_THE_DECK__ (BOWL THREE 12/15/26, ask row 1210, a bug of rule 649(c); Paolo 12/15 with his screen of the Church town's bar
+   stall drawn on top of the freeway: 'look at this fucking ai slop man cmon'). A man, a stall or a prop standing in the deck's shade is
+   drawn in it: laid on a scrap canvas, darkened by the shade over his own pixels only (never the ground round him), then laid on the
+   glass in his place in depth. The deck itself is laid after everybody (BohemiaFreewayCorners.over, in draw()). ==== */
+var FW_OFF = null;
+function fwShadeDraw(it, s){
+  var F = window.BohemiaFreewayCorners, d = (F && F.shadeOf && it.x != null && !it.fw && !S.camp && !window.__FREEWAY_FLAT) ? F.shadeOf(it.x, it.sy != null ? it.sy : it.y) : 0;
+  if(!(d > 0.03)){ it.draw(); return; }
+  var dpr = window.devicePixelRatio || 1, H = personH() * s, fx = view.ox + it.x * s, fy = view.oy + (it.sy != null ? it.sy : it.y) * s;
+  var r = it.box ? [view.ox + it.box[0] * s, view.oy + it.box[1] * s, view.ox + it.box[2] * s, view.oy + it.box[3] * s] : [fx - 1.1 * H, fy - 1.8 * H, fx + 1.1 * H, fy + 0.4 * H];
+  r = [Math.max(0, Math.floor(r[0] * dpr)), Math.max(0, Math.floor(r[1] * dpr)), Math.min(cv.width, Math.ceil(r[2] * dpr)), Math.min(cv.height, Math.ceil(r[3] * dpr))];
+  if(r[2] <= r[0] || r[3] <= r[1]){ it.draw(); return; }
+  var w = r[2] - r[0], h = r[3] - r[1];
+  if(!FW_OFF) FW_OFF = document.createElement('canvas');
+  if(FW_OFF.width < w || FW_OFF.height < h){ FW_OFF.width = Math.max(FW_OFF.width, w); FW_OFF.height = Math.max(FW_OFF.height, h); }   /* the size of the biggest thing under the deck, never the glass's */
+  var oc = FW_OFF.getContext('2d'), main = cx;
+  oc.setTransform(1, 0, 0, 1, 0, 0); oc.clearRect(0, 0, w, h);
+  oc.setTransform(dpr, 0, 0, dpr, -r[0], -r[1]); oc.imageSmoothingEnabled = main.imageSmoothingEnabled; oc.globalAlpha = 1; oc.globalCompositeOperation = 'source-over';
+  cx = oc; window.__FW_CX = oc; try{ it.draw(); }catch(e){} cx = main; window.__FW_CX = null;   /* __FW_CX: the scrap canvas for a draw that came from outside this page (the gate's markers) */
+  oc.setTransform(1, 0, 0, 1, 0, 0); oc.save(); oc.globalCompositeOperation = 'source-atop'; oc.fillStyle = 'rgba(4,7,14,' + F.shadeDark(d).toFixed(3) + ')'; oc.fillRect(0, 0, w, h); oc.restore();
+  main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.drawImage(FW_OFF, 0, 0, w, h, r[0], r[1], w, h); main.restore();
+  window.__UNDER_THE_DECK = (window.__UNDER_THE_DECK | 0) + 1;
+}
+/* ==== end __UNDER_THE_DECK__ ==== */
 function drawPeople(s){
   var L = folkList(), B = window.BohemiaRigBodies; if((!L.length && !(VAR && VAR.camp2)) || !B) return;   /* __CAMP_TWO__: his camp stands even with nobody but him */
   var k = rigScale(), now = performance.now(), H = personH()*s, items = [];
@@ -6632,9 +6657,9 @@ function drawPeople(s){
   L.forEach(function(p){
     if(p.camp2) return;   /* __CAMP_TWO__: drawn by the camp's own file, by what he does */
     if(!p.pre){ p.pre = 1; p.loop.forEach(function(t){ B.standing(p.look, t); }); }   /* every turn he will look, asked for once */
-    var idl = view.still ? null : idlePerson(p, now, k, s, H); if(idl){ items.push({y:p.y, draw:spotBoardWrap(p, homeCartWrap(p, idl, s, H), s, now, H)}); return; }   /* TOWN THREE: the front man at the barrel wears his board */   /* __EVERYBODY_IDLES__: he breathes and idles at his post (ANIMATION) */
+    var idl = view.still ? null : idlePerson(p, now, k, s, H); if(idl){ items.push({y:p.y, x:p.x, draw:spotBoardWrap(p, homeCartWrap(p, idl, s, H), s, now, H)}); return; }   /* TOWN THREE: the front man at the barrel wears his board */   /* __EVERYBODY_IDLES__: he breathes and idles at his post (ANIMATION) */
     var r = (!view.still && B.standing(p.look, turnOf(p, now))) || B.standing(p.look, p.face); if(!r) return;   /* a turn not in yet: his first one (view.still: held for a measurement, his still facing the street) */
-    items.push({y:p.y, draw:function(){
+    items.push({y:p.y, x:p.x, draw:function(){
       var fx = view.ox + p.x*s, fy = view.oy + p.y*s, w = r.im.naturalWidth*k*s, h = r.im.naturalHeight*k*s;
       cx.fillStyle = 'rgba(0,0,0,.3)'; cx.beginPath(); cx.ellipse(fx, fy, H*.17, H*.05, 0, 0, 7); cx.fill();
       cx.drawImage(view.night ? duskOf(r) : r.im, Math.round(fx - r.mid*k*s), Math.round(fy - r.foot*k*s), Math.round(w), Math.round(h));
@@ -6652,13 +6677,14 @@ function drawPeople(s){
         col = at.walking != null ? m.walk[Math.floor(at.walking / (STRIDE_MS / m.walk.length)) % m.walk.length]
             : (m.work && m.work.length) ? m.work[Math.floor(at.working / (500 / 3)) % m.work.length] : m.still;   /* a work clip at the stop when ANIMATION's are on his sheet ('work' columns, three keys a beat) */
     w.x = at.x;
-    items.push({y:w.y, draw:function(){
+    items.push({y:w.y, x:at.x, draw:function(){
       var fx = view.ox + at.x*s, fy = view.oy + w.y*s, img = view.night ? (e.dusk || (e.dusk = duskOf({im:e.im}))) : e.im;
       cx.fillStyle = 'rgba(0,0,0,.3)'; cx.beginPath(); cx.ellipse(fx, fy, H*.17, H*.05, 0, 0, 7); cx.fill();
       cx.drawImage(img, col*m.w, row*m.h, m.w, m.h, Math.round(fx - m.mid*k*s), Math.round(fy - m.foot*k*s), Math.round(m.w*k*s), Math.round(m.h*k*s)); }});
   });
-  items.sort(function(a, b){ return a.y - b.y; }).forEach(function(it){ it.draw(); });
-  try{ headBarsDraw(s, now); }catch(e){}   /* CAMP __THE_BARS_OVER_THEIR_HEADS__: over everybody of his, after everybody */
+  var FWC = window.BohemiaFreewayCorners; try{ if(FWC && FWC.items && !S.camp) FWC.items(items, cx); }catch(e){}   /* BOWL THREE 12/15 (ask row 1210): the freeway's piers in depth with everybody */
+  items.sort(function(a, b){ return a.y - b.y; }).forEach(function(it){ fwShadeDraw(it, s); });
+  if(!(FWC && FWC.active && !window.__FREEWAY_FLAT)) try{ headBarsDraw(s, now); }catch(e){}   /* CAMP __THE_BARS_OVER_THEIR_HEADS__: over everybody of his, after everybody (BOWL THREE: and after the deck, from draw()) */
 }
 /* ==== __THE_BARS_OVER_THEIR_HEADS__ (CAMP [the bars over their heads], rule 261, Paolo 10/26: 'in any settlement it should show above
    each person in my company, as they walk or chill, a health bar and an armour bar'). Over every man of his in the town's picture and
@@ -6754,6 +6780,12 @@ function draw(){
     if(!(VAR.camp2 && window.BohemiaCampLook && BohemiaCampLook.lit(cx, k, {s:s, view:view, now:performance.now(), personH:personH()}, a)))   /* __CAMP_TWO__: the piece itself catches the light */
     if(!(k === 'arena' && window.BohemiaArenaTown && BohemiaArenaTown.lit(cx, view, s, a, VAR, view.night)))   /* __THE_ARENA__: the pit catches the light from its own pixels */
     cx.drawImage(imP, b[0], b[1], b[2]-b[0], b[3]-b[1], x, y, w, h); cx.restore();   /* __THE_TOWN_IS_DRAWN_FROM_A_BITMAP__ */
+  }
+  /* BOWL THREE 12/15 (ask row 1210, rule 649(c)): THE DECK, after everything that stands on the ground and the light the doors catch from the
+     picture, before the words: it hides what stands under it; then the bars over his men's heads (they are his, over everything) */
+  try{ var FWD = window.BohemiaFreewayCorners; if(FWD && FWD.over && !S.camp){ var lateBars = FWD.active && !window.__FREEWAY_FLAT; FWD.over(cx); if(lateBars && !sG) headBarsDraw(view.s, performance.now()); } }catch(e){}
+  if(b){
+    var x = view.ox + b[0]*s, y = view.oy + b[1]*s, w = (b[2]-b[0])*s, h = (b[3]-b[1])*s;
     /* it names itself only under the finger (UI [the settlement's labels], rule 71a: gone when the finger
        lifts): UI's torn tag from bohemia_ui_materials.js; the plate below is the fallback if that file is missing */
     var t = armsWord(k, B[k].name), t2 = sub(k) || '';
@@ -6823,7 +6855,7 @@ function townLetGo(){
   var OLD = !!window.__TOWN_LETS_GO_UNFREED, LG = OLD ? null : window.BohemiaLetGo, keep = S.camp ? [PIC.day, PIC.night] : [];
   if(LG){ LG.all(HIRE_IMS); LG.all(TOWN_IMS, keep); LG.picture(LEAD.im); LG.canvas(LEAD.dusk); LG.all(HF.IM); LG.all(IDLE_DUSK); if(!S.camp){ LG.picture(PIC.day); LG.picture(PIC.night); } }
   if(!OLD && window.BohemiaSheets){ BohemiaSheets.releaseAll(HIRE_IMS); BohemiaSheets.release(LEAD.im); if(BohemiaSheets.isPacked(LEAD.dusk)) BohemiaSheets.release(LEAD.dusk); }   /* __THE_SHEET_SHIPS_ONCE__: the fight sheets are handles (their atlas, or the dusk's) */
-  if(!OLD){ IDLE_DUSK = {}; cv.width = 0; cv.height = 0; }   /* its own glass too: 10 MB at the phone's pixels, held under every fight (laid again when it shows, loop) */
+  if(!OLD){ IDLE_DUSK = {}; cv.width = 0; cv.height = 0; if(FW_OFF){ FW_OFF.width = 0; FW_OFF.height = 0; } }   /* BOWL THREE: the scrap canvas under the deck too */   /* its own glass too: 10 MB at the phone's pixels, held under every fight (laid again when it shows, loop) */
   if(!OLD){ HIRE.figs.forEach(function(e){ e.c.width = 0; e.c.height = 0; });   /* PLUMBER 15: the men's cards, freed (a card is never laid again) */
     for(var da in DEAD.ims){ if(LG) LG.picture(DEAD.ims[da]); } DEAD.ims = {}; }   /* WORLD 26: the shut shops' undressed fronts, asked again in the next town */
   HIRE_IMS = {}; HIRE.figs = [];
