@@ -1141,7 +1141,7 @@ function hvSkip(){ if(HV.ctl && HV.playing && hvSeen()) HV.ctl.skip(); }
 /* what the harvest put in the bag, as it will be at the map: the cuts with their clock, the hides, the sacks (nothing written) */
 function hvItems(fit){
   var P = HV.plan, C = HV.carcass || {}, M = C.meat_stash || {}, PS = (C.people && C.people.stash) || {}, out = [], keep = function(o){ var v = o && o.keep_h; v = v && v.value != null ? v.value : v; return (+v || 24) * 60; };
-  for(var i = 0; i < fit.cuts; i++) out.push({ hv: true, kind: 'meat', meat: 'meat', label: P.beasts.label, kg: P.beasts.cuts[i].kg, icon: M.icon || 'market_icons/g_meat.png', fresh: keep(M) });
+  for(var i = 0; i < fit.cuts; i++) out.push({ hv: true, kind: 'meat', meat: 'meat', label: P.beasts.label, kg: P.beasts.cuts[i].kg, icon: M.icon || 'market_icons/g_game_bag.png', fresh: keep(M) });
   for(var j = 0; j < fit.hides; j++) out.push({ hv: true, kind: 'hide', good: P.beasts.good, icon: 'market_icons/g_hides.png' });
   for(var k = 0; k < fit.sacks; k++) out.push({ hv: true, kind: 'meat', meat: 'mystery', label: 'people', kg: P.men.sacks[k].kg, icon: PS.icon || 'market_icons/g_mystery_meat.png', fresh: keep(PS) });
   return out;

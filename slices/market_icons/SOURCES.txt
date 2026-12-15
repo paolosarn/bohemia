@@ -66,3 +66,4 @@ w_tow_chain (11/9, FIXES [the smith's shelf], rule 424(c), ask row 537): not a p
 a_guard_dog <- fight_rig/beast_feral_dog_shepherd.webp (CAMP FIVE 12/4: the fight's own Shepherd, 'stand' side on, trimmed into a square; tools/bohemia_camp5_the_dog_icon.py)
 g_meat <- pack_food_drink_and_cafe_props_002.png (WORLD 27 12/6, rule 522: a stand-in for a raw cut until a cook makes one)
 g_mystery_meat <- pack_16_loot_and_survival_props_020.png (WORLD 27 12/6, rule 522(d): the sack)
+g_game_bag <- g_mystery_meat.png (pack_16_loot_and_survival_props_020.png) every pixel kept, the burlap turned to muslin on its own light ramp, a muted blush low down (HARVEST ONE 12/15, rule 648(c): a raw cut in a game bag; tools/bohemia_harvest_one_game_bag.py)
