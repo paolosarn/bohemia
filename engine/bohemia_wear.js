@@ -67,20 +67,31 @@
       Promise.all([j(BASE + 'wear.json'), j(DATA)]).then(function (a) { META = a[0]; LOOKS = a[1]; state = META && META.pieces && LOOKS ? 2 : 3;
         if (state === 2) { sheet(META.sheet); if (root.BOHEMIA_WEAR_FACES !== false) sheet(META.face_sheet); }   /* both sheets on their way at once */
         done(state === 2); },
-        function () { state = 3; done(false); });
+        function () { state = 3; LOAD_FAILS++; LOAD_AT = nowMs(); done(false); });
     } catch (e) { state = 3; done(false); }
   }
   function done(ok) { var w = waiters; waiters = []; w.forEach(function (f) { try { f(ok); } catch (e) {} }); }
-  function ready() { if (!state) load(); return state === 2; }
+  var LOAD_FAILS = 0, LOAD_AT = 0;
+  function ready() { if (state === 3 && !root.__WEAR_NO_RETRY && nowMs() - LOAD_AT > wait(LOAD_FAILS)) state = 0;   /* ARMS ONE: the index asked again */
+    if (!state) load(); return state === 2; }
+  /* ARMS ONE 12/15 (ask row 1196): A PICTURE THAT DID NOT COME IS ASKED AGAIN (1, 2, 4, 8 s): the armour's sheet failed once on a
+     phone's dropped fetch and every man went bare of his armour for the session. root.__WEAR_NO_RETRY: the old way */
+  function wait(n) { return Math.min(8000, 1000 * Math.pow(2, Math.max(0, (n | 0) - 1))); }
+  function nowMs() { return typeof performance !== 'undefined' ? performance.now() : Date.now(); }
   function sheet(file, cb) {
     var e = IM[file];
+    if (e && !e.ok && e.failAt && !root.__WEAR_NO_RETRY && nowMs() - e.failAt > wait(e.fails)) { var cbs0 = e.cbs, n0 = e.fails; e = null; IM[file] = null; delete IM[file]; IM.__again = (IM.__again | 0) + 1; e = IM[file] = { im: new Image(), ok: false, cbs: cbs0, fails: n0 }; sheetLoad(e, file); }
     if (!e) {
-      e = IM[file] = { im: new Image(), ok: false, cbs: [] };
-      e.im.onload = function () { e.ok = true; var c = e.cbs; e.cbs = []; c.forEach(function (f) { try { f(); } catch (x) {} }); };
-      e.im.src = BASE + file;
+      e = IM[file] = { im: new Image(), ok: false, cbs: [], fails: 0 };
+      sheetLoad(e, file);
     }
     if (!e.ok && cb && e.cbs.indexOf(cb) < 0 && e.cbs.length < 64) e.cbs.push(cb);
     return e.ok ? e.im : null;
+  }
+  function sheetLoad(e, file) {
+    e.im.onload = function () { e.ok = true; e.failAt = 0; var c = e.cbs; e.cbs = []; c.forEach(function (f) { try { f(); } catch (x) {} }); };
+    e.im.onerror = function () { e.fails = (e.fails | 0) + 1; e.failAt = nowMs(); };
+    e.im.src = BASE + file;
   }
   function idOf(it) { return it ? (typeof it === 'string' ? it : it.id || null) : null; }
   function piece(slot, id) {
