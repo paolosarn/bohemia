@@ -18,12 +18,15 @@
       B1 the Mob's town has THE PIT, last in the order; a town that is not the Mob's has none
       B2 the pit is drawn over the town (its pixels differ from the bare picture where it stands) by day and by night
       B3 a tap on the pit opens the bookie: his face, his name, a line about tonight, never the market
-      B4 the card says it plainly: every foe in his own body, how many, the purse in batteries, the house rules
+      B4 the card says it plainly: every foe in his own body, how many, the purse in batteries, the house rules (RE-AIMED 12/15 by
+         ARENA ONE, VAMILY rule 660: the house rules say nothing about a collar, a dog, a belt or an accessory)
       B5 nobody walks into the pool (the pit's ground is a block the town's people go round)
    C  THE PICK AND THE WAY IN (the demo, a real finger: the Mob's town, the pit, the pick, FIGHT)
       C2 one screen of big faces: every man of the company, the best N already picked (three), FIGHT one tap away
-      C3 every man's accessory slot is crossed out in red, and a man who wears one shows it struck through
-      C4 FIGHT hands the fight ONLY the picked men, in his order, and none of them wears his accessory inside
+      C3 (RE-AIMED 12/15 by ARENA ONE, VAMILY rule 660: 'dont even mention that anywhere') the pick says nothing about accessories:
+         no rule line, no word of it, no mark on any man
+      C4 FIGHT hands the fight ONLY the picked men, in his order, and none of them carries his accessory inside (the cell vest AND the
+         dog on his belt, rule 660)
       C5 the foes are the card's, every one, on a small board cut to the two sides, the arena flag riding with it
    D  THE FIGHT IN THE PIT (the same demo, the fight he walked into)
       D1 no retreat: the button is gone and a press does nothing (bb_all/0620: 'you can't retreat once a battle has started')
@@ -139,7 +142,7 @@ const srv = http.createServer((rq, rs) => { const f = path.join(ROOT, decodeURIC
       purse: card && card.querySelector('.ar-purse b') && card.querySelector('.ar-purse b').textContent, rules: card && card.querySelector('.ar-rules') && card.querySelector('.ar-rules').textContent, cardId: card && card.dataset.card }; });
   ok('B3 a tap on the pit opens the bookie: his face, his name, a line about tonight', sheet.on && /BOOKIE/.test(sheet.name || '') && sheet.face && !/market/i.test(sheet.line || ''), (sheet.name || '') + ': ' + (sheet.line || '').slice(0, 60));
   const want = await p.evaluate(() => { const c = BohemiaArena.card('Mob', 12); return { lines: c.lines, purse: c.purse }; });
-  ok('B4 the card: every foe in his own body, how many, the purse in batteries, the house rules', sheet.foes.length === want.lines.length && sheet.foes.every((f, i) => f.id === want.lines[i].id && f.n === want.lines[i].n && f.painted > 200 && f.w.length > 2) && sheet.purse === want.purse + ' batteries' && /collar/.test(sheet.rules || '') && /runs/.test(sheet.rules || ''), JSON.stringify(sheet.foes.map(f => f.n + ' ' + f.w + ' ' + f.painted + 'px')) + ' ' + sheet.purse);
+  ok('B4 the card: every foe in his own body, how many, the purse in batteries, the house rules', sheet.foes.length === want.lines.length && sheet.foes.every((f, i) => f.id === want.lines[i].id && f.n === want.lines[i].n && f.painted > 200 && f.w.length > 2) && sheet.purse === want.purse + ' batteries' && !/collar|accessor|belt|\bdogs?\b/i.test(sheet.rules || '') && /runs/.test(sheet.rules || ''), JSON.stringify(sheet.foes.map(f => f.n + ' ' + f.w + ' ' + f.painted + 'px')) + ' ' + sheet.purse);
   const walk = await p.evaluate(() => BohemiaSettlement._walkAll ? BohemiaSettlement._walkAll() : null).catch(() => null);
   const pool = await p.evaluate(() => { const sp = BohemiaArenaTown.lastSpot(); if (!sp) return null; const cx = (sp.pool[0] + sp.pool[2]) / 2, cy = (sp.pool[1] + sp.pool[3]) / 2, g = BohemiaSettlement._ground(cx, cy);
     return { moved: g ? Math.hypot(g.x - cx, g.y - cy) : -1, out: g ? !(g.x > sp.block[0] && g.x < sp.block[2] && g.y > sp.block[1] && g.y < sp.block[3]) : false }; });
@@ -180,14 +183,14 @@ async function legC() {
     if (pickBtn) await page.touchscreen.tap(sb.x + pickBtn.x, sb.y + pickBtn.y); await page.waitForTimeout(1500);
     /* RE-AIMED UI ELEVEN 12/6 (VAMILY rule 547, Paolo 12/6 with his screenshot of this screen: 'so fucking ugly... not meshing with
        the other UI we already have for picking characters'): the pick draws through the one picker (slices/bohemia_man_picker.js),
-       the crew screen's cells, IN and OUT; the house rule is ONE line at the top ('NO DOGS OR ACCESSORIES IN THE PIT.'), never a
+       the crew screen's cells, IN and OUT; the house rule WAS one line at the top (gone 12/15, rule 660: no word of accessories anywhere), never a
        red X on every man (C3 as it was is the 11/3 ruling his 12/6 one replaced). gates/one_way_to_pick_your_men_gate.js holds it. */
     const pick = await sf.evaluate(() => { const w = document.getElementById('ar-pick'); if (!w) return null; const tiles = [...w.querySelectorAll('.cell.full[data-pick]')];
       return { card: w.dataset.card, men: tiles.map(t => ({ name: t.dataset.pick, on: !!t.closest('.mp-in'), face: !!t.querySelector('canvas.head'), mark: !!t.querySelector('.ar-slot,s') || /accessor/i.test(t.textContent) })),
-        rule: (w.querySelector('.mp-rule') || {}).textContent || '', fight: (w.querySelector('.mp-fight') || {}).textContent || '' }; });
+        rule: (w.querySelector('.mp-rule') || {}).textContent || '', all: w.textContent || '', fight: (w.querySelector('.mp-fight') || {}).textContent || '' }; });
     const N = 3, best = plant.slice().map((m, i) => ({ m, i })).sort((a, b) => (b.m.level - a.m.level) || (a.i - b.i)).slice(0, N).map(x => x.m.name);
     ok('C2 one screen of big faces, every man of the company, the best three already picked, FIGHT one tap away', !!pick && pick.men.length === plant.length && pick.men.every(m => m.face) && pick.men.filter(m => m.on).length === Math.min(N, plant.length) && best.every(n => pick.men.find(m => m.name === n && m.on)) && /FIGHT WITH/.test(pick.fight), pick ? pick.men.map(m => m.name + (m.on ? '*' : '')).join(' ') + ' | ' + pick.fight : 'no pick screen');
-    ok('C3 the house rule is one line at the top, NO DOGS OR ACCESSORIES IN THE PIT., and no man carries a mark of it (rule 547(c))', !!pick && /^NO DOGS OR ACCESSORIES IN THE PIT\.$/.test(pick.rule.trim()) && pick.men.every(m => !m.mark), pick ? pick.rule + ' | marked ' + pick.men.filter(m => m.mark).map(m => m.name).join(' ') : '');
+    ok('C3 the pick says nothing about accessories: no rule line about them, no word of it, no man carries a mark (rule 660(b), 547(c))', !!pick && !/accessor|collar|belt|\bdogs?\b/i.test(pick.rule + ' ' + pick.all) && pick.men.every(m => !m.mark), pick ? (pick.rule || '(no rule line)') + ' | marked ' + pick.men.filter(m => m.mark).map(m => m.name).join(' ') : '');
     /* take the man with the vest in, if the best three left him out: a tap on his face swaps him for the last pick */
     const vestMan = plant.find(m => m.acc); if (vestMan && pick && !pick.men.find(m => m.name === vestMan.name).on) { const r = await sf.evaluate(n => { const t = [...document.querySelectorAll('#ar-pick .cell.full[data-pick]')].find(x => x.dataset.pick === n); const b = t.getBoundingClientRect(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; }, vestMan.name); await page.touchscreen.tap(sb.x + r.x, sb.y + r.y); await page.waitForTimeout(400); }
     const chosen = await sf.evaluate(() => [...document.querySelectorAll('#ar-pick .mp-in .cell.full[data-pick]')].map(t => t.dataset.pick));   /* left to right is the order they walk in */
@@ -195,11 +198,11 @@ async function legC() {
     await page.touchscreen.tap(sb.x + fb.x, sb.y + fb.y);
     let ff = null; for (let i = 0; i < 60 && !ff; i++) { await page.waitForTimeout(500); const h = await page.$('#fightFrame'); if (h) { const x = await h.contentFrame(); if (x && await x.evaluate(() => typeof FIGHT !== 'undefined' && !!FIGHT.S && !!FIGHT.S.board && FIGHT.S.units.length > 0).catch(() => false)) ff = x; } }
     const f = ff ? await ff.evaluate(() => ({ arena: (window.FIGHT_OPTS || {}).arena || null, w: FIGHT.S.w, h: FIGHT.S.h, us: FIGHT.S.units.filter(u => u.side !== 'them').map(u => ({ name: u.name, vest: !!u.vest })),
-      them: FIGHT.S.units.filter(u => u.side === 'them').map(u => u.kind || u.id), acc: ((window.FIGHT_OPTS || {}).company || []).map(m => (m.gear && m.gear.acc) || null) })) : null;
+      them: FIGHT.S.units.filter(u => u.side === 'them').map(u => u.kind || u.id), acc: ((window.FIGHT_OPTS || {}).company || []).map(m => (m.gear && (m.gear.acc || m.gear.belt)) || null), belts: FIGHT.S.units.filter(u => !!u.belt).length })) : null;
     const picked = await page.evaluate(() => window.__NF_ARENA || null);
     const rankIn = ff ? await ff.evaluate(() => { const c = ((window.FIGHT_OPTS || {}).company || []).filter(m => m && m.name === 'DESI')[0], u = FIGHT.S.units.filter(v => v.side !== 'them' && v.name === 'DESI')[0]; return { rank: c ? c.arenaRank || null : null, unit: u ? u.arenaSurvive : null }; }) : null;
     const sent = await sf.evaluate(() => window.__arenaPicked || null);
-    ok('C4 the fight has ONLY the picked men, in his order, none wearing his accessory', !!f && f.us.map(u => u.name).join() === chosen.join() && f.acc.every(a => !a) && f.us.every(u => !u.vest) && !!picked && picked.acc.some(a => a === 'cell_vest_scrap'), f ? f.us.map(u => u.name + (u.vest ? '+vest' : '')).join(' ') + ' | picked ' + chosen.join(' ') : 'no fight');
+    ok('C4 the fight has ONLY the picked men, in his order, none wearing his accessory', !!f && f.us.map(u => u.name).join() === chosen.join() && f.acc.every(a => !a) && f.us.every(u => !u.vest) && f.belts === 0 && !!picked && picked.acc.some(a => a === 'cell_vest_scrap'), f ? f.us.map(u => u.name + (u.vest ? '+vest' : '')).join(' ') + ' | picked ' + chosen.join(' ') : 'no fight');
     const band = sent && sent.card ? sent.card.band.slice().sort().join() : '';
     ok('C5 the card\'s foes, every one, on a small board, the arena flag riding with it', !!f && f.them.slice().sort().join() === band && f.w * f.h < 20 * 15 / 2 && !!f.arena && f.arena.id === sent.card.id, f ? f.them.join(',') + ' on ' + f.w + 'x' + f.h + ' | card ' + band : '');
     /* G3: the board he fights on IS the pit: the laid pool, its size one of the file's, both lines on the floor, every picture in */

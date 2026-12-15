@@ -21,6 +21,7 @@
 //   BohemiaArena.rankOf(name) / ranks(name)      -> a man's arena rank row (or null) / his fights and wins
 //   BohemiaArena.trait(name)                     -> {resolve, struck_down_survive, rank} what his rank gives him in any fight
 //   BohemiaArena.reserved() / prizeItem(id)      -> the pit gear no shop stocks / a prize as the stash holds it
+//   BohemiaArena.bare(man) / accessorySlots()    -> a copy of a man with no accessory (rule 660), .took what came off / the slot keys
 //   BohemiaArena.state() / save(st) / reset()    -> the save: localStorage 'bohemia.arena.v1'
 // node: require('./bohemia_arena.js')   gate: gates/the_arena_gate.js
 (function (root) {
@@ -106,6 +107,20 @@
     };
   }
 
+  /* ---- NO ACCESSORIES IN THE PIT (ARENA ONE 12/15, VAMILY rule 660, ask row 1219; Paolo: 'arena fights no accesories btw. so yeah.
+     dont even mention that anywhere just no accesories'). The slot keys the accessory fills (arena.json accessory_slots: the dog's
+     belt, the cell vest's acc). bare(man) is a COPY of the man with every one of them empty, and what it took in .took (for the
+     shell's own record, never a screen): the man himself, and every saved file he lives in, is never touched, so the accessory is
+     on him the moment the fight ends. Nothing about it is ever said anywhere (rule 660(b)). ---- */
+  function accessorySlots() { var s = V('accessory_slots'); return Array.isArray(s) && s.length ? s.slice() : ['belt', 'acc']; }
+  function bare(man) {
+    if (!man || typeof man !== 'object') return man;
+    var c = JSON.parse(JSON.stringify(man)), took = {};
+    if (c.gear && typeof c.gear === 'object') accessorySlots().forEach(function (k) { if (c.gear[k] != null) { took[k] = c.gear[k]; } if (k in c.gear) c.gear[k] = null; });
+    c.took = Object.keys(took).length ? took : null;
+    return c;
+  }
+
   /* the pit's gear, held for the pit: no shop stocks it (the town's restock reads this) */
   function reserved() { var g = V('pit_gear'); return g ? Object.keys(g) : []; }
   /* a prize as the stash holds a piece (the town screen's armourItem shape: id, kind, name, was, price, line, nums) */
@@ -159,7 +174,7 @@
   /* a tournament quit after a won round keeps what that round paid (bb_all/0131: 'the earlier you quit, the lower the prize') */
   function quit(id) { var st = state(); if (st.tourney && st.tourney.id === id && !st.tourney.done) { st.tourney.done = true; st.tourney.quit = true; save(st); } return st.tourney; }
 
-  var API = { reserved: reserved, prizeItem: prizeItem, set: function (j) { D = j; return API; }, data: function () { return D; }, ready: function () { return !!D; }, card: card, today: today, fought: fought,
+  var API = { bare: bare, accessorySlots: accessorySlots, reserved: reserved, prizeItem: prizeItem, set: function (j) { D = j; return API; }, data: function () { return D; }, ready: function () { return !!D; }, card: card, today: today, fought: fought,
     tournament: tournament, result: result, quit: quit, rankOf: rankOf, ranks: ranks, trait: trait, power: power,
     state: state, save: save, reset: reset, reload: reload, KEY: KEY, V: V };
   if (NODE) module.exports = API; else root.BohemiaArena = API;

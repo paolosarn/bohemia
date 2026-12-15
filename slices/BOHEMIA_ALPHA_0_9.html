@@ -12619,15 +12619,22 @@ function nfOpts(d){
   /* ==== __THE_ARENA__ (ARENA, rule 375, Paolo 11/3: 'your accessory thing is X'd out and it won't apply as you enter the arena... easier
      to choose the three people that go into the arena'): a pit fight takes ONLY the men he picked on the town's one screen, in his
      order, each WITHOUT his accessory (no collar to equip, the slot simply does not count inside: bb_all/0620's collar sat in that
-     slot), on a small board cut to the two sides (o.cut), with the arena flag the fight reads (no retreat, no loot, the crowd) */
+     slot), on a small board cut to the two sides (o.cut), with the arena flag the fight reads (no retreat, no loot, the crowd).
+     ARENA ONE 12/15 (VAMILY rule 660, ask row 1219; Paolo: 'arena fights no accesories btw. so yeah. dont even mention that anywhere
+     just no accesories'). MEASURED BEFORE: this door took off gear.acc (the cell vest) only; the accessory slot is gear.belt (the crew
+     screen's ACCESSORY, records/target/bb/hounds.json slot), so a man with a guard dog on his belt walked into the pit with it and
+     could LET GO. NOW every key the accessory fills (records/target/bb/arena.json accessory_slots: belt, acc) comes off a COPY of each
+     picked man (engine/bohemia_arena.js bare): the saved men keep theirs, so it is on him the moment the fight ends; nothing says so */
   try{ if(d && d.arena && Array.isArray(d.arena.men) && d.arena.men.length){
     var an = d.arena.men.map(function(n){ return String(n || '').toUpperCase(); }), byName = {};
     (o.company || []).forEach(function(m, i){ var k = String((m && m.name) || (i === 0 ? 'YOU' : '')).toUpperCase(); if(k && !byName[k]) byName[k] = m; });
-    var picked = an.map(function(k){ return byName[k]; }).filter(Boolean).map(function(m){ var c = JSON.parse(JSON.stringify(m)); if(c.gear){ c.accOut = c.gear.acc || null; delete c.gear.acc; } return c; });
+    var arBare = function(m){ if(window.BohemiaArena && window.BohemiaArena.bare) return window.BohemiaArena.bare(m); var c = JSON.parse(JSON.stringify(m)), t = {}; if(c.gear) ['belt', 'acc'].forEach(function(k){ if(c.gear[k] != null) t[k] = c.gear[k]; if(k in c.gear) c.gear[k] = null; }); c.took = Object.keys(t).length ? t : null; return c; };
+    var picked = an.map(function(k){ return byName[k]; }).filter(Boolean).map(arBare);
+    var tookOff = picked.map(function(m){ var t = m.took || null; delete m.took; return t; });
     if(picked.length){ o.company = picked; delete o.formation; }
     o.arena = { id: d.arena.id, fifth: !!d.arena.fifth, tournament: d.arena.tournament || null, men: picked.map(function(m, i){ return m.name || (an[i] === 'YOU' ? 'YOU' : null); }) };
     o.cut = true;
-    window.__NF_ARENA = { men: o.arena.men, asked: d.arena.men.slice(), acc: picked.map(function(m){ return m.accOut || null; }) };
+    window.__NF_ARENA = { men: o.arena.men, asked: d.arena.men.slice(), acc: tookOff.map(function(t){ return (t && t.acc) || null; }), took: tookOff };   /* the gates' record, never a screen */
   } }catch(_e){}
   /* ==== end __THE_ARENA__ ==== */
   /* ==== __ONLY_THE_MEN_IT_NAMED__ (EVENTS ONE 12/12/26, VAMILY rule 631; Paolo 12/12: 'me and my brother versus 2 of your best men...

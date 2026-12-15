@@ -9968,7 +9968,7 @@ GATES = [
      "paid only on a win; Pit Fighter 1, Arena Fighter 5, Arena Veteran 12; the fifth card heavier with pit gear that waits; a dead generator "
      "takes the big clones off; the tournament five days in eighteen); then the Mob's real town screen on his phone: THE PIT last in the "
      "order and nowhere else, drawn by day and night, the bookie under his face with tonight's card (every foe in his own body, the count, "
-     "the purse, the house rules), nobody walking into the pool; then the demo driven by a finger: the pick (the best three picked, every accessory crossed out), FIGHT takes only them in without their accessories against every foe on the card on a small board; in the pit no retreat and nobody spared, the crowd answering the fight's own sounds (cheer, gasp, boo, the long cheer), nothing off the dead, home paid the purse with the bookie saying so; the crowd made of real recordings", True),
+     "the purse, the house rules, never a word of a collar or an accessory: rule 660), nobody walking into the pool; then the demo driven by a finger: the pick (the best three picked, no word of accessories anywhere, RE-AIMED 12/15 by ARENA ONE for rule 660), FIGHT takes only them in without their accessories (the vest and the dog on the belt) against every foe on the card on a small board; in the pit no retreat and nobody spared, the crowd answering the fight's own sounds (cheer, gasp, boo, the long cheer), nothing off the dead, home paid the purse with the bookie saying so; the crowd made of real recordings", True),
     ('THE PIT STANDS ON ITS OWN GROUND', ['python3', 'gates/the_pit_stands_on_its_own_ground_gate.py'],
      "ARENA THREE gate, 12/6, VAMILY rule 548(a)(c) (ask row 969; PAOLO 12/6, his screenshot of the Mob's town: 'the pool arena is like "
      "overlapping on top of a car. It's so fucking strange'). Every town, every layout (14 x 4), read from each picture's own plan "
@@ -10245,8 +10245,8 @@ GATES = [
      "YOUR_MEN_12_6_26.md). A1 the one picker (slices/bohemia_man_picker.js) and the crew screen's line cell's look written once in the "
      "materials for both (manCellCss, the KIT on manCells); A2 every man-picking screen THROUGH it or OWED by its named owner, printed; A3 the "
      "pit's old cards gone. On the town screen with a company at 390 x 844 and 1366 x 768: B1 every man a picker cell, IN the card's places with "
-     "the best in them; B2 the cell the crew screen's at that screen (measured beside it: size, face, the name tag's type); B3 the pit's rule "
-     "ONE line at the top, NO DOGS OR ACCESSORIES IN THE PIT., no mark on any man; B4 real taps move men IN and OUT, FIGHT WITH n, the sheet's "
+     "the best in them; B2 the cell the crew screen's at that screen (measured beside it: size, face, the name tag's type); B3 the pit's pick "
+     "carries no rule line and no word of accessories (RE-AIMED 12/15 by ARENA ONE, rule 660), no mark on any man; B4 real taps move men IN and OUT, FIGHT WITH n, the sheet's "
      "own buttons in capitals; B5 five and twelve fit without a scroll; PLANTED: the old pick (4f105f022) served, caught. About 1 min", True),
     ('TWO SCREENS FOR A MAN', ['node', 'gates/two_screens_for_a_man_gate.js'],
      "UI TEN gate, 12/6, VAMILY rules 549, 543, 541(c), 542 (Paolo 12/6: 'I told you to make the stats and the perks one screen and then "
@@ -12385,6 +12385,18 @@ GATES = [
      "sideways and the laptop); S6 two open sound cards in the VOTE tab, each its own file, still true, their pages play both on a phone and "
      "a laptop. PLANTED --plant=sand|silent|offbeat|vote each red. Record records/BOHEMIA_HARVEST_SOUNDS_ONE_THE_HARVEST_HEARD_12_15_26.md. "
      "About 2 min", True),
+    ('ARENA FIGHTS TAKE NO ACCESSORIES', ['node', 'gates/arena_fights_take_no_accessories_gate.js'],
+     "ARENA ONE 12/15, VAMILY rule 660, ask row 1219 (Paolo 12/15: 'oh and arena fights no accesories btw. so yeah. dont even mention "
+     "that anywhere just no accesories'; builds on rules 375 and 646). E the engine: arena.json accessory_slots names the dog's belt "
+     "(hounds.json) and the cell vest's acc (the fight's dressSpark); bare() a copy with both empty, the man untouched. D the shell's pit "
+     "door run as it stands: the picked men handed with no dog and no vest, the saved men keep both. H the fight's own rules headless: a "
+     "pit fight handed the men raw has no dog on a belt and no vest on either side and LET GO puts no dog down; their men planted with "
+     "both carry neither; four seeded pit fights on AUTO with no dog, no spark; the road as before (dogs, vests, theirs too, AUTO lets "
+     "a dog go). S nothing says so: no string the pit's screens can show and no pit words in the data speak of it; the pick has no "
+     "rule line. L his late save in the demo by real touches (upright by default, --profile for the side and 1920 x 1080): the card "
+     "and the pick say nothing, the dog man and the vest man fight in the pit with neither and no LET GO, back in the Mob's town every "
+     "accessory is on its man in every saved file, a road fight after has the dog on his belt. PLANTED: the fight without its guard, "
+     "the shell's door and the pit's file as they stood (fe7879544), each red. About 2 min (20 s with --no-live)", False),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).
