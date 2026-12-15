@@ -1,3 +1,13 @@
+GROUND ONE (ground-one): 12/15 LATEST -- block handoffs/GROUND.md. VAMILY rule 658, ask row 1206 (Paolo 12/15 over TOBIAS PIKE saying 'This is
+it. Plant it.' on WATER 1, POWER 0, FOOD 1, HELD BY ANARCHISTS: 'bro how are you going to tell me this is it when its dogshit... thse pretend
+asss numbers anyway'). BUILD 12/15t - NO MOUTH PRAISES BAD GROUND, SEEN IN PICTURES AT THE THREE SIZES FROM HIS LATE SAVE AND A FRESH START:
+only good ground hears 'This is it'; weak ground says what is wrong and where better is ('Water's far. Mob's turf. Better, far south-east.');
+the six numbers read off the real map (water that runs, the live grid and the solar side, the road's kind, whose turf, camps, lairs,
+crews, raids, his dead, the market, the game; before: 152 water blocks counted and 0 ran, 305 power blocks and 0 live, SAFE was the
+distance to the nearest town); a tap on a pip says why. Measured: 1,163 plantable blocks, 14 good, 139 fair, 1,010 weak. Gate NO MOUTH
+PRAISES BAD GROUND. The main quest THE GROUND is COOKED, NOT BUILT: records/BOHEMIA_GROUND_ONE_THE_MAIN_QUEST_COOKED_12_15_26.md. TAB: RUN
+(the map, LOOK FOR GROUND).
+
 PUNCH TWO (punch-two): session_01GKDyuva8h91DM9otBegmGK, 12/15 LATEST -- block handoffs/PUNCH.md. VAMILY rule 531(g) amended, ask row 1203
 (Paolo 12/15: 'im trying to punch out lone wolf on my main guy and it wont let me i dont like that'). BUILD 12/15s - PUNCH OUT WHAT YOU WALKED
 IN WITH: a gift (the Lone Wolf's three, the main man's too) is punched out like any perk at the top price (300), the point back, the same

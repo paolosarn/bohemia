@@ -44,13 +44,67 @@
     if (!count || n == null || !isFinite(n)) return null;
     if (n >= count[2]) return 3; if (n >= count[1]) return 2; if (n >= count[0]) return 1; return 0;
   }
+  /* ---------------- THE GROUND, READ OFF THE REAL MAP (GROUND ONE 12/15, VAMILY rule 658(a)(b), ask row 1206) ----------------
+     PAOLO 12/15, his screen of TOBIAS PIKE saying 'This is it. Plant it.' over WATER 1 of 3, POWER 0, FOOD 1 and HELD BY ANARCHISTS:
+     'bro how are you going to tell me this is it when its dogshit... thse pretend asss numbers anyway'.
+     MEASURED BEFORE (his late save, records/BOHEMIA_GROUND_ONE_THE_GROUND_READ_FOR_REAL_12_15_26.md s1): WATER counted 152 blocks
+     of eight kinds and NOT ONE RAN (60 dry washes, 8 dry flood basins, the dead waterpark, the pump and the treatment plant with no
+     power); POWER counted 305 blocks of solar farms and substations and NOT ONE WAS LIVE on the grid (420 blocks are); SAFE was the
+     distance to the nearest town or party, so the town's own walls counted as danger and the crew whose turf it is counted as nothing;
+     'This is it. Plant it.' was said on ANY ground that had one pip of water and one of road.
+     NOW the map hands each mark the real things it found (p.src, slices/BOHEMIA_CITY_WORLD.html homeProbe), and each kind of thing
+     is worth what home_base.json grade says it is worth: the lake 3, a pump only while its block is on a live circuit, the wash 1 (dig
+     for it), a flood basin and a dead pool 0; a live line 3, a solar plant that still stands 3, dead panels 1 (wire them yourselves),
+     a dead substation 0; a road 3, the freeway 2; SAFE starts at 3 and every real threat takes its cost once: somebody's turf, a camp
+     or a lair within reach, a crew on the move, a raid near, one of his own buried near. FOOD adds the market and the game to the
+     fields. Then a VERDICT (good, fair, weak) and the things wrong, worst first; only good ground is ever 'this is it'.
+     A probe without p.src (an old mod, an old gate) is read the old way, by distance. */
+  var TIER_OF = { good: 2, fair: 1, weak: 0 };   /* good ground before fair, fair before weak (the spots' order, 'better' ground) */
+  function srcBest(list, near, as) {
+    var b = null, nearest = null;
+    (list || []).forEach(function (s) { if (!s || !s.k) return; var d = s.d | 0, cap = as && as[s.k] != null ? +as[s.k] : 3, pips = Math.min(cap, mark(d, near));
+      var o = { k: s.k, d: d, dir: s.dir || null, name: s.name || null, pips: pips };
+      if (!nearest || d < nearest.d) nearest = o;
+      if (pips > 0 && (!b || pips > b.pips || (pips === b.pips && d < b.d))) b = o; });
+    return b || (nearest ? Object.assign({}, nearest, { pips: 0 }) : null);   /* nothing gives: the why is the nearest thing that does not (the dead pump) */
+  }
+  function verdictOf(g, G) {
+    var V = G.verdict || {}, good = V.good || { water: 2, safe: 2, road: 2, food: 1 }, weak = V.weak || { water: 1, safe: 1 }, safe = 3 - (g.danger | 0), wrong = [];
+    var held = !!(g.crew && g.held !== false);
+    if (g.water < good.water) wrong.push('water');
+    if (held) wrong.push(g.hostile ? 'held_hostile' : 'held');
+    if (safe < good.safe) wrong.push('safe');
+    if (g.food != null && g.food < good.food) wrong.push('food');
+    if (g.road < good.road) wrong.push('road');
+    if (!g.power) wrong.push('power');
+    if (g.scrap != null && !g.scrap) wrong.push('scrap');
+    var isWeak = g.water <= weak.water || safe <= weak.safe || (held && V.held_is_weak !== false);
+    var blocks = wrong.filter(function (w) { return (V.luxuries || ['power', 'scrap']).indexOf(w) < 0; });
+    return { verdict: isWeak ? 'weak' : (blocks.length ? 'fair' : 'good'), wrong: wrong };
+  }
   function grade(p) {
     if (!D) return null;
-    var G = D.grade, n = (p && p.near) || {};
+    var G = D.grade, n = (p && p.near) || {}, S = p && p.src || null;
     var g = { water: mark(n.water, G.water.near), power: mark(n.power, G.power.near), road: mark(n.road, G.road.near),
               danger: mark(n.danger, G.danger.near), district: p && p.district || null, ok: true, why: null,
               scrap: G.scrap ? tally(n.scrap | 0, G.scrap.count) : null, food: G.food ? tally(n.food | 0, G.food.count) : null,   /* plan A2: what there is to pick and to eat near */
               town: p && p.nearest ? { name: String(p.nearest.name), d: p.nearest.d | 0 } : null, crew: p ? (p.crew || null) : null };   /* plan A2: the nearest town and whose streets, as measured by the map */
+    if (S) {   /* GROUND ONE: the real things */
+      var w = srcBest(S.water, G.water.near, G.water.as), pw = srcBest(S.power, G.power.near, G.power.as), rd = srcBest(S.road, G.road.near, G.road.as);
+      g.water = w ? w.pips : 0; g.power = pw ? pw.pips : 0; g.road = rd ? rd.pips : 0;
+      var SF = G.safe || {}, cost = SF.cost || {}, seen = {}, threats = [];
+      (S.threats || []).forEach(function (t) { if (!t || !t.k || seen[t.k]) return; seen[t.k] = 1; threats.push(t); });
+      threats.sort(function (a, b) { return (+cost[b.k] || 0) - (+cost[a.k] || 0) || (a.d | 0) - (b.d | 0); });
+      var safe = (SF.start != null ? +SF.start : 3) - threats.reduce(function (m, t) { return m + (+cost[t.k] || 0); }, 0);
+      safe = Math.max(0, Math.min(3, safe)); g.danger = 3 - safe;
+      g.held = threats.some(function (t) { return t.k === 'held' || t.k === 'held_hostile'; }); g.hostile = threats.some(function (t) { return t.k === 'held_hostile'; });
+      if (!g.held) g.crew = null;   /* his own streets, or a crew that is no threat, are nobody's to him */
+      var F0 = S.food || {}, FD = G.food || {}, fn = F0.n | 0, market = F0.market && (F0.market.d | 0) <= (FD.market_within | 0) ? F0.market : null, game = F0.game && (F0.game.d | 0) <= (FD.game_within | 0) ? F0.game : null;
+      if (market) fn += FD.market | 0; if (game) fn += FD.game | 0;
+      if (G.food) g.food = tally(fn, G.food.count);
+      if (G.scrap) g.scrap = tally((S.scrap && S.scrap.n) | 0, G.scrap.count);
+      g.whys = { water: w, power: pw, road: rd, safe: threats.slice(0, 3), scrap: S.scrap || { n: 0 }, food: { n: F0.n | 0, market: market, game: game } };
+    }
     if (!p || !p.district) { g.ok = false; g.why = 'nothing'; }
     else if (G.never_on.indexOf(p.district) >= 0) { g.ok = false; g.why = NEVER_WHY[p.district] || 'ground'; }   /* FIXES 11/10 (ask row 553): the true reason, the road a road */
     else if (p.town) { g.ok = false; g.why = 'town'; }
@@ -59,7 +113,39 @@
     else if (g.road < G.needs.road) { g.ok = false; g.why = 'road'; }
     /* one number to rank spots by (the smart system's 'better ground near'): water and road weigh most, danger counts against */
     g.score = g.water * 3 + g.road * 2 + g.power + (g.food | 0) + (g.scrap | 0) - g.danger * 2;   /* plan A2: food and scrap count once each */
+    var vd = verdictOf(g, G); g.verdict = g.ok ? vd.verdict : 'weak'; g.wrong = vd.wrong;   /* GROUND ONE (rule 658(a)): good, fair or weak, and what is wrong, worst first */
     return g;
+  }
+  /* GROUND ONE (rule 658(b)): a tap on a pip says why, in a few words, from home_base.json flow.whys by id (draft) */
+  function atWords(d, dir) { var A = (flowWords().whys || {}).at || {}; d = d | 0;
+    if (d <= 0) return A.here || 'right here'; if (d === 1) return A.next || 'next door';
+    return String(A.far || '{d} blocks {dir}').replace('{d}', d).replace('{dir}', String(dir || '').toLowerCase()).replace(/\s+$/, ''); }
+  function poss(n) { n = String(n || '').trim(); return n ? (/s$/i.test(n) ? n + "'" : n + "'s") : n; }   /* spoken: Anarchists' turf, Church's market */
+  function gfill(t, v) { return String(t || '').replace(/\{(\w+)\}/g, function (m, k) { return v[k] != null ? String(v[k]) : ''; }).replace(/\s+/g, ' ').trim(); }
+  function whyOf(g, k) {
+    if (!g) return ''; var W = (flowWords().whys || {})[k] || {}, Y = g.whys && g.whys[k];
+    var cap = function (s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); };
+    if (!g.whys) return gfill(W.old, { n: g[k] });   /* an old probe: only the count */
+    if (k === 'safe') { var T = Y || []; if (!T.length) return gfill(W.none, {});
+      return T.slice(0, 2).map(function (t) { return cap(gfill(W[t.k] || '', { crew: t.crew ? String(t.crew) : '', crews: poss(t.crew), name: t.name ? String(t.name) : '', at: atWords(t.d, t.dir), day: t.day, beast: t.beast || '' })); }).join(' '); }
+    if (k === 'scrap') { var sc = Y || {}; return gfill(sc.n ? ((sc.n | 0) === 1 ? W.some_one || W.some : W.some) : (sc.looted ? W.looted : W.none), { n: sc.n | 0, looted: sc.looted | 0 }); }
+    if (k === 'food') { var fd = Y || {}, parts = [];
+      if (fd.n) parts.push(gfill((fd.n | 0) === 1 ? W.fields_one || W.fields : W.fields, { n: fd.n | 0 })); if (fd.market) parts.push(gfill(W.market, { town: poss(fd.market.name), at: atWords(fd.market.d, fd.market.dir) }));
+      if (fd.game) parts.push(gfill(W.game, { at: atWords(fd.game.d, fd.game.dir) }));
+      return parts.length ? parts.slice(0, 2).map(cap).join(' ') : gfill(W.none, {}); }
+    if (!Y) return gfill(W.none, {});
+    return cap(gfill(W[Y.k] || W.none, { at: atWords(Y.d, Y.dir), name: Y.name ? String(Y.name) : '' }));
+  }
+  /* what is wrong with the ground, said plainly, the worst first, held to the line's room (rule 492's glance) */
+  function wrongWords(g, room) {
+    var W = flowWords().wrong || {}, out = [], crew = g && g.crew ? String(g.crew) : '';
+    var top = g && g.whys && g.whys.safe && g.whys.safe[0];
+    ((g && g.wrong) || []).forEach(function (w) {
+      var t = w === 'safe' && top && W['safe_' + top.k] ? gfill(W['safe_' + top.k], { name: top.name ? String(top.name) : '', crew: top.crew ? String(top.crew) : '', at: atWords(top.d, top.dir) }) : gfill(W[w], { crew: crew, crews: poss(crew) });
+      if (t && out.indexOf(t) < 0) out.push(t); });
+    var say = out.slice(0, 2).join(' ');
+    if (room > 0 && say.length > room && out.length > 1) say = out[0];
+    return say;
   }
   /* THE SPOTS (HOME BASE 6 11/27, rule 492(b): 'the map shows where a place can go... the better spots read at a glance'): every
      plantable block among probes [{x, y, d, walk, probe}], the best first (the grade's score, nearest on a tie), never two within two
@@ -67,10 +153,12 @@
   function spots(list, n) {
     var all = [], kept = [];
     (list || []).forEach(function (o) { var g = grade(o.probe); if (!g || !g.ok) return; all.push({ x: o.x, y: o.y, d: o.d | 0, walk: o.walk || null, g: g }); });
-    all.sort(function (a, b) { return b.g.score - a.g.score || a.d - b.d; });
+    all.sort(function (a, b) { return (TIER_OF[b.g.verdict] | 0) - (TIER_OF[a.g.verdict] | 0) || b.g.score - a.g.score || a.d - b.d; });
     all.forEach(function (s) { if (kept.length >= (n || 6)) return; if (kept.some(function (k) { return Math.max(Math.abs(k.x - s.x), Math.abs(k.y - s.y)) < 3; })) return; kept.push(s); });
-    var hi = kept.length ? kept[0].g.score : 0, lo = kept.length ? kept[kept.length - 1].g.score : 0;
-    kept.forEach(function (s, i) { s.rank = i; s.strength = hi === lo ? 3 : 1 + Math.round(2 * (s.g.score - lo) / (hi - lo)); });
+    /* GROUND ONE (rule 658(a)): a mark's bars are the ground's own verdict, not its place among its neighbours (the best of a bad lot
+       wore three bars: MEASURED on his screen's walk); good ground 3, fair 2, weak 1 */
+    var BARS = { good: 3, fair: 2, weak: 1 };
+    kept.forEach(function (s, i) { s.rank = i; s.strength = BARS[s.g.verdict] || 1; });
     return kept;
   }
   /* the best plantable spot among probes, nearest first on a tie; null if none (the spots' first) */
@@ -82,6 +170,8 @@
     if (g.food >= 2) w.push(W.food || 'food'); if (g.scrap >= 2) w.push(W.scrap || 'scrap');   /* plan A2 */
     w = w.slice(0, 3);   /* three at most: the line stays short (rule 492's cap); the marks say the rest */
     var tail = (g.danger | 0) >= 2 ? ' ' + (W.raiders || 'Raiders near.') : (g.danger | 0) === 0 ? ' ' + (W.quiet || 'Quiet.') : '';
+    /* GROUND ONE (rule 658(a)): ground that is not good says its worst fault, never 'Quiet.' over a dry block */
+    if (g.verdict && g.verdict !== 'good' && g.wrong && g.wrong.length) { var ww = wrongWords({ wrong: g.wrong.slice(0, 1), crew: g.crew, whys: g.whys }, 0); if (ww) tail = ' ' + ww; }
     var say = function (w) { var t = w.length ? (w.length > 1 ? w.slice(0, -1).join(', ') + ' and ' + w[w.length - 1] : w[0]) : (W.little || 'not much'); return t.charAt(0).toUpperCase() + t.slice(1) + '.' + tail; };
     var t = say(w);
     while (room > 0 && t.length > room && w.length > 1) { w = w.slice(0, -1); t = say(w); }   /* HOME BASE 9 12/6: the whole line fits rule 492's cap ('That one. Water, a road and power. Quiet.' was 41): the last give goes, the marks still show it */
@@ -349,10 +439,21 @@
     if (c.asked) return out('sure', [btn('plant', true), btn('no')]);
     var g = c.here && c.here.g;
     if (c.going && c.travelling) return out('going');
-    if (c.going && g && g.ok && c.target && c.at && Math.max(Math.abs(c.at[0] - c.target[0]), Math.abs(c.at[1] - c.target[1])) <= 1) return out('arrived', [btn('plant', true), btn('close')]);
+    /* GROUND ONE (VAMILY rule 658(a), ask row 1206): NO MOUTH PRAISES BAD GROUND. 'This is it' and 'Good ground' are said of good
+       ground only; fair ground says what is thin and that it will do; weak ground says what is wrong, worst first, and where better
+       might be (WALK THERE the one next thing, PLANT still his), or that nothing better is near. One line id each (flow.lines
+       good_fair, good_weak, arrived_fair, arrived_weak), the faults from flow.wrong, all draft */
+    var judged = function (base) {
+      var v = g.verdict || 'good'; if (v === 'good') return out(base, [btn('plant', true), btn('close')]);
+      var key = base + '_' + v, room = (F.line_max_ground || 52), hasBetter = !!(c.better && c.better.g && (TIER_OF[c.better.g.verdict] | 0) > (TIER_OF[v] | 0));
+      var where = v === 'weak' ? (hasBetter ? says(c.better.far ? 'better_far' : 'better_way', { dir: String(c.better.dir || '').toLowerCase() }) || says('better_way', { dir: String(c.better.dir || '').toLowerCase() }) : says('better_none')) : '';
+      var wrong = wrongWords(g, room - (where ? where.length + 1 : 0) - says(key, { wrong: '', where: '' }).length);
+      var o = { id: base, line: says(key, { wrong: wrong, where: where }), buttons: v === 'weak' && hasBetter ? [btn('walk', true), btn('plant_weak'), btn('close')] : [btn('plant', true), btn('close')], verdict: v };
+      return o; };
+    if (c.going && g && g.ok && c.target && c.at && Math.max(Math.abs(c.at[0] - c.target[0]), Math.abs(c.at[1] - c.target[1])) <= 1) return judged('arrived');
     if (!c.open && !c.going) return c.later ? out('pill', [btn('pill', true)]) : out('offer', [btn('look', true), btn('later')]);
     if (c.picked && c.picked.g) { var pk = c.picked.rank === 0 ? 'pick' : 'spot'; return out(pk, [btn('walk', true), btn('close')], { gives: gives(c.picked.g, (F.line_max || 40) - says(pk, { gives: '' }).length - (says(pk, { gives: '' }) ? 1 : 0)) }); }   /* a mark on the map tapped; the line inside rule 492's cap */
-    if (g && g.ok) return out('good', [btn('plant', true), btn('close')]);
+    if (g && g.ok) return judged('good');
     if (c.better) return out('bad', [btn('walk', true), btn('close')], { why: (F.why || {})[c.better.far ? 'far' : ((g && g.why) || 'nothing')] || '', dir: String(c.better.dir || '').toLowerCase() });   /* row 793: far, 'Nothing good near.' and the way */
     return out('none', [btn('close', true)]);   /* the one thing left to do: put it away and walk on */
   }
@@ -699,7 +800,7 @@
 
   var API = { setData: setData, data: data, grade: grade, best: best, make: make, planted: planted, plant: plant, nameOf: nameOf, titleOf: titleOf, companyOf: companyOf, painDesk: painDesk, possessive: possessive, rename: rename,
               addResident: addResident, prizesFrom: prizesFrom, note: note, tell: tell, whoFor: whoFor, give: give, placeWaiting: placeWaiting, buildPlace: buildPlace, placesOf: placesOf, trainCost: trainCost, train: train, trained: trained, bill: bill, plan: plan, roadCheck: roadCheck, lotsOpen: lotsOpen, save: save, load: load,
-              lookOf: lookOf, setLook: setLook, signText: signText, step: step, bestMan: bestMan, spots: spots, gives: gives, locks: locks, isOpen: isOpen,
+              lookOf: lookOf, setLook: setLook, signText: signText, step: step, bestMan: bestMan, spots: spots, gives: gives, whyOf: whyOf, wrongWords: wrongWords, groundTier: function (v) { return TIER_OF[v] | 0; }, locks: locks, isOpen: isOpen,
               /* STAFF 3 (rule 499): one way judged, and how far along it is, for the camp book's earned followers */ wayMet: lockMet, wayHave: wayHave,
               /* HOME BASE 7 (plan G) */ firstDesk: firstDesk,
               /* HOME BASE 9 (rule 535(b)) */ coolKinds: coolKinds, coolHere: coolHere, coolPace: coolPace, coolHeld: coolHeld, coolPut: coolPut, coolTake: coolTake, coolAge: coolAge,

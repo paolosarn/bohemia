@@ -12034,6 +12034,17 @@ GATES = [
      "Safari ignores it); S6 the day footage on the disk. ON THE DEMO upright, real taps: L1 night is infrared where the people stand, L1b the check bites with "
      "the tint off; L2 day draws the sun's plate and pieces and the ranks' lamps; L3 the hoard's TAKE IT into the purse; L4 a rank bought on the yard; L5 the "
      "shed's DROP IT OFF and TAKE. About 5 minutes", True),
+    ('NO MOUTH PRAISES BAD GROUND', ['node', 'gates/ground_one_no_mouth_praises_bad_ground_gate.js'],
+     "GROUND ONE gate, 12/15, VAMILY rule 658(a)(b), ask row 1206 (PAOLO 12/15 over TOBIAS PIKE saying 'This is it. Plant it.' on WATER 1, POWER 0, FOOD 1, "
+     "HELD BY ANARCHISTS: 'bro how are you going to tell me this is it when its dogshit... thse pretend asss numbers anyway'); the record "
+     "records/BOHEMIA_GROUND_ONE_THE_GROUND_READ_FOR_REAL_12_15_26.md. ENGINE G1 his screen's ground is WEAK and his man says the water is far, whose turf, "
+     "and where better is; G2 only good ground hears 'This is it'; G3 fair says 'It'll do'; G4 6,144 grades never praise ground that is not good; G5 the pips "
+     "follow the things (a dead pump 0, the wash 1, a live line 3, dead panels 1, the freeway 2, each threat once, the market and the game); G6 every pip's why; "
+     "G7 the words by id; P1 the old step, P2 the old by-distance grade, P3 an empty why read red. ON THE MAP, his late save AND a fresh start: M1 40 blocks "
+     "re-read off the raw map by the gate equal the game's pips (P: the old reading disagrees); M2 a reservoir edited in moves WATER to 3, a dead pump does "
+     "not, taken out it is back; M3 real taps: the line is the engine's, never praise on weak ground, a tap on WATER says why (P: the old line forced reads "
+     "red); M4 good ground; M5 WALK THERE and what he says where he stops. --profile phone_portrait|phone_landscape|widescreen; about 5 minutes a way; "
+     "--engine a second", True),
     ('HIS PLACE: PUT IT ANYWHERE YOU OWN', ['node', 'gates/your_place_two_slots_gate.js'],
      "YOUR PLACE TWO gate, 12/15, VAMILY rule 652, ask row 1190 (PAOLO 12/15 on his place's MOVE with only the back row lit: 'why can't I move the "
      "thing I want to like a closer part? ... do I not own the other 8 slots? I don't even like how the slots don't even fill the whole thing'); the "
