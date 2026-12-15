@@ -394,7 +394,12 @@
       "works": "WORKS AT",
       "rest": "REST",
       "here": "HERE",
-      "rename": "NAME"
+      "rename": "NAME",
+      "pick_spot": "Pick a spot for {thing}.",
+      "the_thing": "the {name}",
+      "pick_build": "Pick what we build here.",
+      "locked": "Not ours yet. Fill every spot we have and {n} more open.",
+      "_note_652": "YOUR PLACE TWO 12/15 (VAMILY rule 652(c)): pick_spot is MOVE's one line ({thing}: a boss's thing by its own name, 'his pot'; a build as the_thing, 'the garden bed'); pick_build the build strip's line the first time; locked what one of his people says on a tap on a lot not his yet ({n}: the plan's grow). draft:true"
     }
   },
   "flow": {

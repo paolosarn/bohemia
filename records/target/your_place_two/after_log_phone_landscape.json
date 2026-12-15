@@ -1,0 +1,665 @@
+{
+ "setup": {
+  "day": 51,
+  "lots": [
+   "1,0:garden",
+   "0,0:tank"
+  ],
+  "pot": true,
+  "open": 4
+ },
+ "opened": true,
+ "inside": {
+  "on": true,
+  "owned": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7
+  ],
+  "locked": [
+   5,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "lotsOpen": 4,
+  "slots": {
+   "2": {
+    "key": "h11",
+    "id": "prize:cook",
+    "kind": "prize",
+    "pid": "kitchen"
+   },
+   "4": {
+    "key": "dwell",
+    "id": "dwell",
+    "kind": "dwell",
+    "pid": "tents"
+   },
+   "6": {
+    "key": "h0",
+    "id": "tank",
+    "kind": "build",
+    "pid": "water_tank"
+   },
+   "7": {
+    "key": "h1",
+    "id": "garden",
+    "kind": "build",
+    "pid": "garden_bed"
+   }
+  },
+  "unplaced": [],
+  "drawn": {
+   "plots": [
+    1,
+    3
+   ],
+   "locked": [
+    5,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "onTop": []
+  },
+  "move": null,
+  "line": null,
+  "pick": null,
+  "open": null
+ },
+ "pot": 2,
+ "potSheet": {
+  "open": "h11",
+  "look": {
+   "k": "h11",
+   "lot": 2,
+   "open": null,
+   "move": true
+  }
+ },
+ "move": {
+  "on": true,
+  "owned": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7
+  ],
+  "locked": [
+   5,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "lotsOpen": 4,
+  "slots": {
+   "2": {
+    "key": "h11",
+    "id": "prize:cook",
+    "kind": "prize",
+    "pid": "kitchen"
+   },
+   "4": {
+    "key": "dwell",
+    "id": "dwell",
+    "kind": "dwell",
+    "pid": "tents"
+   },
+   "6": {
+    "key": "h0",
+    "id": "tank",
+    "kind": "build",
+    "pid": "water_tank"
+   },
+   "7": {
+    "key": "h1",
+    "id": "garden",
+    "kind": "build",
+    "pid": "garden_bed"
+   }
+  },
+  "unplaced": [],
+  "drawn": {
+   "plots": [
+    1,
+    3,
+    4,
+    6,
+    7
+   ],
+   "locked": [
+    5,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "onTop": []
+  },
+  "move": {
+   "k": "h11",
+   "from": 2,
+   "can": [
+    1,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "line": "Pick a spot for his pot.",
+  "pick": "Pick a spot for his pot.",
+  "open": "h11"
+ },
+ "moveLocked": {
+  "on": true,
+  "owned": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7
+  ],
+  "locked": [
+   5,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "lotsOpen": 4,
+  "slots": {
+   "2": {
+    "key": "h11",
+    "id": "prize:cook",
+    "kind": "prize",
+    "pid": "kitchen"
+   },
+   "4": {
+    "key": "dwell",
+    "id": "dwell",
+    "kind": "dwell",
+    "pid": "tents"
+   },
+   "6": {
+    "key": "h0",
+    "id": "tank",
+    "kind": "build",
+    "pid": "water_tank"
+   },
+   "7": {
+    "key": "h1",
+    "id": "garden",
+    "kind": "build",
+    "pid": "garden_bed"
+   }
+  },
+  "unplaced": [],
+  "drawn": {
+   "plots": [
+    1,
+    3,
+    4,
+    6,
+    7
+   ],
+   "locked": [
+    5,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "onTop": []
+  },
+  "move": {
+   "k": "h11",
+   "from": 2,
+   "can": [
+    1,
+    3,
+    4,
+    6,
+    7
+   ]
+  },
+  "line": "Not ours yet. Fill every spot we have and 4 more open.",
+  "pick": "Pick a spot for his pot.",
+  "open": "h11"
+ },
+ "moveLockedSaid": {
+  "lot": 8,
+  "line": "Not ours yet. Fill every spot we have and 4 more open.",
+  "at": 1797316432210
+ },
+ "near": 1,
+ "moved": {
+  "on": true,
+  "owned": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7
+  ],
+  "locked": [
+   5,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "lotsOpen": 4,
+  "slots": {
+   "1": {
+    "key": "h11",
+    "id": "prize:cook",
+    "kind": "prize",
+    "pid": "kitchen"
+   },
+   "4": {
+    "key": "dwell",
+    "id": "dwell",
+    "kind": "dwell",
+    "pid": "tents"
+   },
+   "6": {
+    "key": "h0",
+    "id": "tank",
+    "kind": "build",
+    "pid": "water_tank"
+   },
+   "7": {
+    "key": "h1",
+    "id": "garden",
+    "kind": "build",
+    "pid": "garden_bed"
+   }
+  },
+  "unplaced": [],
+  "drawn": {
+   "plots": [
+    2,
+    3
+   ],
+   "locked": [
+    5,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "onTop": []
+  },
+  "move": null,
+  "line": "Mira. HIS POT, from THE POT. It feeds one person who lives here, a battery off every night's bill.",
+  "pick": null,
+  "open": "h11"
+ },
+ "movedSaid": {
+  "k": "h11",
+  "from": 2,
+  "to": 1,
+  "swap": null
+ },
+ "swapCan": [
+  2,
+  3,
+  4,
+  6,
+  7
+ ],
+ "swapped": {
+  "on": true,
+  "owned": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7
+  ],
+  "locked": [
+   5,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "lotsOpen": 4,
+  "slots": {
+   "1": {
+    "key": "h1",
+    "id": "garden",
+    "kind": "build",
+    "pid": "garden_bed"
+   },
+   "4": {
+    "key": "dwell",
+    "id": "dwell",
+    "kind": "dwell",
+    "pid": "tents"
+   },
+   "6": {
+    "key": "h0",
+    "id": "tank",
+    "kind": "build",
+    "pid": "water_tank"
+   },
+   "7": {
+    "key": "h11",
+    "id": "prize:cook",
+    "kind": "prize",
+    "pid": "kitchen"
+   }
+  },
+  "unplaced": [],
+  "drawn": {
+   "plots": [
+    2,
+    3
+   ],
+   "locked": [
+    5,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "onTop": []
+  },
+  "move": null,
+  "line": "HIS POT, from THE POT. It feeds one person who lives here, a battery off every night's bill.",
+  "pick": null,
+  "open": "h11"
+ },
+ "swapSaid": {
+  "k": "h11",
+  "from": 1,
+  "to": 7,
+  "swap": "h1"
+ },
+ "locked": {
+  "on": true,
+  "owned": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7
+  ],
+  "locked": [
+   5,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "lotsOpen": 4,
+  "slots": {
+   "1": {
+    "key": "h1",
+    "id": "garden",
+    "kind": "build",
+    "pid": "garden_bed"
+   },
+   "4": {
+    "key": "dwell",
+    "id": "dwell",
+    "kind": "dwell",
+    "pid": "tents"
+   },
+   "6": {
+    "key": "h0",
+    "id": "tank",
+    "kind": "build",
+    "pid": "water_tank"
+   },
+   "7": {
+    "key": "h11",
+    "id": "prize:cook",
+    "kind": "prize",
+    "pid": "kitchen"
+   }
+  },
+  "unplaced": [],
+  "drawn": {
+   "plots": [
+    2,
+    3
+   ],
+   "locked": [
+    5,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "onTop": []
+  },
+  "move": null,
+  "line": "Not ours yet. Fill every spot we have and 4 more open.",
+  "pick": null,
+  "open": "locked"
+ },
+ "lockedSaid": {
+  "lot": 5,
+  "line": "Not ours yet. Fill every spot we have and 4 more open.",
+  "at": 1797316439454
+ },
+ "emptyLot": 2,
+ "strip": {
+  "yb": {
+   "n": 2,
+   "id": "wall",
+   "ids": [
+    "wall",
+    "shed",
+    "roof"
+   ],
+   "lift": null,
+   "ghost": {
+    "n": 2,
+    "pid": "wall",
+    "lifted": false
+   },
+   "rising": null,
+   "strip": true
+  },
+  "first": {
+   "line": "Pick what we build here.",
+   "said": "DESIPick what we build here.",
+   "at": 1797316441129
+  },
+  "fits": [
+   "wall",
+   "shed",
+   "roof"
+  ]
+ },
+ "lift": {
+  "k": "h0",
+  "from": 6,
+  "can": [
+   1,
+   2,
+   3,
+   4,
+   7
+  ],
+  "at": 1797316443593
+ },
+ "liftTo": 2,
+ "dropped": {
+  "d": {
+   "k": "h0",
+   "from": 6,
+   "to": 2,
+   "at": 1797316444722
+  },
+  "moved": {
+   "k": "h0",
+   "from": 6,
+   "to": 2,
+   "swap": null,
+   "by": "hold"
+  }
+ },
+ "afterLift": {
+  "on": true,
+  "owned": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7
+  ],
+  "locked": [
+   5,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "lotsOpen": 4,
+  "slots": {
+   "1": {
+    "key": "h1",
+    "id": "garden",
+    "kind": "build",
+    "pid": "garden_bed"
+   },
+   "2": {
+    "key": "h0",
+    "id": "tank",
+    "kind": "build",
+    "pid": "water_tank"
+   },
+   "4": {
+    "key": "dwell",
+    "id": "dwell",
+    "kind": "dwell",
+    "pid": "tents"
+   },
+   "7": {
+    "key": "h11",
+    "id": "prize:cook",
+    "kind": "prize",
+    "pid": "kitchen"
+   }
+  },
+  "unplaced": [],
+  "drawn": {
+   "plots": [
+    3,
+    6
+   ],
+   "locked": [
+    5,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "onTop": []
+  },
+  "move": null,
+  "line": "Pick what we build here.",
+  "pick": null,
+  "open": null
+ },
+ "end": {
+  "on": true,
+  "owned": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7
+  ],
+  "locked": [
+   5,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "lotsOpen": 4,
+  "slots": {
+   "1": {
+    "key": "h1",
+    "id": "garden",
+    "kind": "build",
+    "pid": "garden_bed"
+   },
+   "2": {
+    "key": "h0",
+    "id": "tank",
+    "kind": "build",
+    "pid": "water_tank"
+   },
+   "4": {
+    "key": "dwell",
+    "id": "dwell",
+    "kind": "dwell",
+    "pid": "tents"
+   },
+   "7": {
+    "key": "h11",
+    "id": "prize:cook",
+    "kind": "prize",
+    "pid": "kitchen"
+   }
+  },
+  "unplaced": [],
+  "drawn": {
+   "plots": [
+    3,
+    6
+   ],
+   "locked": [
+    5,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "onTop": []
+  },
+  "move": null,
+  "line": "Pick what we build here.",
+  "pick": null,
+  "open": null
+ },
+ "errs": []
+}

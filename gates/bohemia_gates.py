@@ -12001,6 +12001,16 @@ GATES = [
      "Safari ignores it); S6 the day footage on the disk. ON THE DEMO upright, real taps: L1 night is infrared where the people stand, L1b the check bites with "
      "the tint off; L2 day draws the sun's plate and pieces and the ranks' lamps; L3 the hoard's TAKE IT into the purse; L4 a rank bought on the yard; L5 the "
      "shed's DROP IT OFF and TAKE. About 5 minutes", True),
+    ('HIS PLACE: PUT IT ANYWHERE YOU OWN', ['node', 'gates/your_place_two_slots_gate.js'],
+     "YOUR PLACE TWO gate, 12/15, VAMILY rule 652, ask row 1190 (PAOLO 12/15 on his place's MOVE with only the back row lit: 'why can't I move the "
+     "thing I want to like a closer part? ... do I not own the other 8 slots? I don't even like how the slots don't even fill the whole thing'); the "
+     "record records/BOHEMIA_YOUR_PLACE_TWO_12_15_26.md. S1 every piece his place can hold has its picture on all 12 lots, upright and sideways, PS1, "
+     "hi by night and by day, every state (planted: a lot of HIS POT taken out); S2 the screen's rule (YP2_ORDER, a lot of his with its picture, never "
+     "by row, MOVE's pick_spot); S3 the words by id. ON THE DEMO from his late save, upright, real taps (tools/bohemia_your_place_two_shots.js): L1 the "
+     "slots cover his ground (his or locked, every empty one drawn, some locked at 4 open); L2 any lot of his takes a building (MOVE on HIS POT lights "
+     "the near row; the strip on a near lot offers a middle or back piece); L3 a built one moves (the pot near, a swap with the garden bed, the tank "
+     "carried by hold); L4 a locked one says why, MOVE says 'Pick a spot for his pot.', the strip's first line. PLANTED REDS every run: L1 to L4 "
+     "played again with the old rule (__YP2_OFF), every leg red. About 3 minutes", True),
     ('ONE PLAN AT HIS PLACE', ['node', 'gates/one_plan_at_his_place_gate.js'],
      "HOME BASE THIRTEEN gate, 12/13, VAMILY rule 633 (PAOLO 12/12: 'I need you to find out what makes settlement building fun and worth it... "
      "It's like disconfigured. It's like some Frankenstein ugly shit'); the build record records/BOHEMIA_HOME_BASE_THIRTEEN_ONE_PLAN_BUILT_12_13_26.md. "
