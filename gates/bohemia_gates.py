@@ -12463,6 +12463,14 @@ GATES = [
      "shape of what goes in it, never a dash; S3 the brightness picture sits in the BRIGHT row (it floated beside MUTE); S4 the MAIN QUEST "
      "page says a giver and his place once; S5 the new company's door and the settings card say the same fights (the door promised 'one man "
      "smaller', a number nothing reads). P1 to P5 the same checks on planted breaks go red. About 2 min (--static 1 s)", True),
+    ('HIS MEN MOVE SMOOTH', ['node', 'gates/his_men_move_smooth_gate.js'],
+     "SMOOTH ONE 12/15, VAMILY rule 662, ask rows 1222 and 1224 (Paolo 12/15: 'this game is not fucking smooth and its choppy as "
+     "fuck', then 'smooth a'); records/BOHEMIA_SMOOTH_ONE_HIS_MEN_MOVE_SMOOTH_12_15_26.md. The real engine (engine/bohemia_idles.js) in a "
+     "browser: E1 no pop (a man breathing: at least 10 new pictures a second, no frame over 160 px changed; before 1.5 and 323); E2 every "
+     "pose lands on its 120 BPM key (the frame on the key is the drawn pose, the one before an in-between 3/4 there); E3 no ghost (no pair "
+     "over max_px of slices/rig_idles/between.json ever blended); E4 the in-betweens held under the cache cap; E5 the film rate (20 to 26 "
+     "in-betweens a second); L1 his late save, a town: the town draws in-betweens. P1 window.__SMOOTH_OFF reads the old slideshow, P2 "
+     "max_px 99 finds ghosts. About 2 min (--no-live 20 s)", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).
