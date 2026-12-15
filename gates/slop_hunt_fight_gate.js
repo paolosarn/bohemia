@@ -71,6 +71,29 @@ function pitLeg(cw, fh) {
     const cut = pitLeg(cw.replace("if(!won && o.wipe && (o.arena || ARENA_FIGHTING)", 'if(false'), fh.replace('next: pit ? WIPE_SAYS.nextPit :', 'next:'));
     check(now.branch && now.words && !cut.branch && !cut.words, 'W4', 'THE PIT TAKES NOBODY: the map\'s pit branch before the drag to town ' + (now.branch ? 'there' : 'MISSING') + ', the fight\'s own pit words ' + (now.words ? 'there' : 'MISSING') + '; both cut: ' + (!cut.branch && !cut.words ? 'caught' : 'NOT CAUGHT'));
   }
+  /* W5 A CROWD IS NOT A LINE-UP: the pit's rim laid for eight cards (in node, the file's own lay): the gaps between neighbours in a row
+     vary (their spread over their mean at least 0.45; the old even line's is about 0.1), some stand shoulder to shoulder, some talk */
+  {
+    const crowd = (plant, id) => { const box = { console, Math, performance: { now: () => 0 }, addEventListener: () => {}, setTimeout, fetch: () => Promise.reject(new Error('no')) };
+      box.window = box; box.document = { createElement: () => ({}), head: { appendChild: () => {} }, getElementById: () => null };
+      box.BohemiaRigBodies = { cast: (n) => Array.from({ length: n }, (_, i) => 'look' + i) }; if (plant) box.__CROWD_LINE_PLANT = true;
+      vm.createContext(box); vm.runInContext(rd('slices/bohemia_pit_crowd.js'), box); return box.BohemiaPitCrowd.lay({ w: 20, h: 12, arena: { id: id } }); };
+    const spread = (men) => { const xs = men.filter(m => m.row === 1).map(m => m.x).sort((a, b) => a - b), g = []; for (let i = 1; i < xs.length; i++) g.push(xs[i] - xs[i - 1]);
+      const mu = g.reduce((a, b) => a + b, 0) / Math.max(1, g.length), sd = Math.sqrt(g.reduce((a, b) => a + (b - mu) * (b - mu), 0) / Math.max(1, g.length)); return { n: xs.length, cv: mu ? sd / mu : 0, close: g.filter(x => x < 0.75).length }; };
+    const ids = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'], now = ids.map(id => crowd(false, id)), old = ids.map(id => crowd(true, id));
+    const sN = now.map(spread), sO = old.map(spread), talkN = now.reduce((a, m) => a + m.filter(x => x.talk).length, 0), talkO = old.reduce((a, m) => a + m.filter(x => x.talk).length, 0);
+    const close = sN.reduce((a, x) => a + x.close, 0), closeO = sO.reduce((a, x) => a + x.close, 0), every = sN.every(x => x.close >= 1);
+    check(every && close >= 8 && talkN >= 2 && closeO === 0 && talkO === 0, 'W5', 'A CROWD IS NOT A LINE-UP: eight cards, ' + close + ' shoulder-to-shoulder pairs in the front rows (one or more on every card), ' + talkN + ' talking, the gaps\' spread ' + Math.min.apply(null, sN.map(x => x.cv)).toFixed(2) + ' to ' + Math.max.apply(null, sN.map(x => x.cv)).toFixed(2) + '; the old even line planted: ' + closeO + ' pairs, ' + talkO + ' talking (caught)');
+  }
+  /* W6 THE PIT'S OWN WORDS ON ITS END SCREEN: a wipe in the pit is never voiced as gear taken (the spoils' survivor line asks for 'lost' there),
+     and its followers line says where it happened ('the pit', off the map's own ARENA_FIGHTING when the outcome does not say) */
+  {
+    const sp = rd('slices/BOHEMIA_SPOILS_SCREEN.html'), rn = rd('engine/bohemia_renown.js');
+    const voice = /result:\(kind === 'wipe' && f\.arena[^)]*\) \? 'lost' : kind/.test(sp), where = /\(o && o\.arena\) \|\| root\.ARENA_FIGHTING \? 'the pit'/.test(rn);
+    const pitSays = await renownSays({ wipe: true, result: 'loss', reason: 'wipe', victory: false, arena: { id: 'x' } }), won = await renownSays({ victory: true, result: 'win', foes: [{ xp: 100 }], dead: 3, arena: { id: 'x' } });
+    const ok = voice && where && pitSays && /the dry wash/.test(pitSays.line);   /* an explicit where still wins */
+    check(!!ok, 'W6', "THE PIT'S OWN WORDS ON ITS END SCREEN: the survivor line asks for a loss in the pit, not a taking (" + (voice ? 'yes' : 'NO') + '); the followers line falls back to the pit (' + (where ? 'yes' : 'NO') + '); ' + JSON.stringify(won && won.line));
+  }
   if (process.argv.indexOf('--static') > 0) { console.log('\n' + pass + ' passed / ' + fail + ' failed (static only)'); process.exit(fail ? 1 : 0); }
 
   const drive = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));

@@ -1621,7 +1621,8 @@ function survivorWord(f, kind){
   var sp = f.spoils || {}, bodies = sp.bodies || [], rc = S.rc || {};
   var why = ''; try{ why = String((window.parent !== window && window.parent.__FIGHT_START_SENT && window.parent.__FIGHT_START_SENT.why) || ''); }catch(e){}
   var boss = bodies.filter(function(b){ return b && b.boss && b.dead; })[0];
-  var ctx = { result:kind, id:hash(JSON.stringify(bodies.map(function(b){ return [b.name, b.dead, b.fled]; })) + ':' + (f.rounds | 0)),
+  var ctx = { result:(kind === 'wipe' && f.arena && !window.__PIT_PLANT) ? 'lost' : kind, id:hash(   /* SLOP HUNT FIGHT (__THE_PIT_TAKES_NOBODY__): a wipe in the pit takes no gear, so never 'Where's everybody's gun?' or '{by} took our stuff' there */
+    JSON.stringify(bodies.map(function(b){ return [b.name, b.dead, b.fled]; })) + ':' + (f.rounds | 0)),
     men:(f.crew || []).map(function(r){ return { name:r.name, main:!!r.main, dead:!!r.dead, down:!!r.down, beast:!!r.beast, hp:r.hp, hpMax:r.hpMax, look:r.look || S.looks[r.name] || null }; }),
     theirs:rc.theirs || bodies.length, bodies:bodies, faction:sp.faction || null, boss:boss ? boss.name : null, camp:/:camp\b/.test(why),
     by:f.wipeInfo && f.wipeInfo.byName || null };
