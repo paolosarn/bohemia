@@ -13354,17 +13354,19 @@ function idleDraw(v, p, L, gs, ox, oy, s, now) {
   if (!look || !B.has(look)) return false;   /* the look he is drawn in (a beast's rig look too) */
   if (v._idleSince === undefined) v._idleSince = now;
   const set = L.kind === 'beast' ? 'beast' : p.clip === 'carry' ? 'carry' : 'bare', f = v._face || 0;
+  if (set === 'bare' && !window.__GRIP_OLD && gripHolds(v)) return false;   /* __GRIP_ONE__: a man with a thing in his fist never scratches, smokes or tugs a strap with that hand: his stand, the thing in his fist */
   const c = B.frame(look, 'fight:' + v.id, now, f, { set: set, beatMs: beatMs(), since: v._idleSince, idles: set === 'bare' ? IDLE_FIGHT_BARE : null });
   if (!c || c.person) return false;   /* a rolled man of the valley: his cells sit in his street frame, not a fight cell; his still */
   let g = null;
   if (gs) { g = B.gun(look, DB.rig.guns.order[gs.row], c.pose, f); if (!g) return false; }   /* never a man without his gun: the still until it is in */
   const x = Math.round(dx(v)), y = Math.round(dy(v)), dark = FIGHT.S.night && !FIGHT._t.litAt(x, y);
   const im = function (i) { return dark ? nightSheet(i, moonOf(x, y)) : i; };
+  gripBody(v, L, 'idle:' + c.pose, 0);   /* __GRIP_ONE__: an idle of his own (the rig's hands are not read on it) */
   cxDraw(hurtOf(v, im(c.img)), c.x, c.y, c.w, c.h, ox + c.dx * s, oy + c.dy * s, c.w * s, c.h * s);   /* THE HURT SHOWS ON HIM */
   wearOver(v, c, ox, oy, s, dark, x, y);   /* __THE_ARMOUR_HE_WEARS_SHOWS__ (CHARACTER): his helmet and his body armour, under his gun */
   laidDraw(v, 'under', p, L, gs, ox, oy, s, now);   /* __WHAT_HE_CARRIES_IS_DRAWN__ */
   if (g && g.hidden) armsHid(v);   /* __EVERY_MAN_WHOLE__: his body hides the whole gun on this facing (the gate's count) */
-  if (!(gs && ownGunDraw(ownGun(v, L), 'idle', c.pose, 0, f, ox, oy, s, im)) && g && !g.hidden) cxDraw(im(g.img), g.x, g.y, g.w, g.h, ox + g.dx * s, oy + g.dy * s, g.w * s, g.h * s);   /* __THE_SIX_GUNS__ */
+  if (!(gs && ownGunDraw(ownGun(v, L), 'idle', c.pose, 0, f, ox, oy, s, im)) && g && !g.hidden) { cxDraw(im(g.img), g.x, g.y, g.w, g.h, ox + g.dx * s, oy + g.dy * s, g.w * s, g.h * s); gripLayer(v, 'gun', L, 'idle:' + c.pose, 0, f, 0, 0); }   /* __THE_SIX_GUNS__; __GRIP_ONE__ */
   UI.clipSeen['idle:' + c.kind] = (UI.clipSeen['idle:' + c.kind] || 0) + 1;
   return true;
 }
@@ -13719,7 +13721,8 @@ function armsKit(v) {
            holds); YOU's only for a thing none of those has (laidCell's last donor) */
         const wh = (e && e.withhold) || [], srcs = [e, r1, r2].filter(function (D) { return D && D.props && D.props.by && D.props.sheets; });
         things.forEach(function (q) {
-          const list = srcs.some(function (D) { return !!D.props.by[q]; }) ? srcs : [Y].filter(function (D) { return D && D.props && D.props.by && D.props.sheets; });
+          let list = srcs.some(function (D) { return !!D.props.by[q]; }) ? srcs : [Y].filter(function (D) { return D && D.props && D.props.by && D.props.sheets; });
+          if (how === 'T' && !(e && e.clips && e.clips.T2Idle) && Y && Y.props && Y.props.by && Y.props.sheets && list.indexOf(Y) < 0 && !window.__GRIP_OLD) list = list.concat([Y]);   /* __GRIP_ONE__: his fight sheet's two-handed keys take YOU's render where his gang has none */
           const clips = {}; list.forEach(function (D) { Object.keys(D.props.by[q] || {}).forEach(function (c) { clips[c] = 1; }); });
           Object.keys(clips).forEach(function (c) { for (let i = 0; i < list.length; i++) { const pk = list[i].props.by[q] && list[i].props.by[q][c]; if (!pk || wh.indexOf(pk.l) >= 0) continue;
             const ps = list[i].props.sheets[pk.l]; if (ps) add('rig_melee/' + ps.file, ps.cells); break; } });
@@ -13868,7 +13871,9 @@ function holdClip(v, p, kind, now) {
 }
 function holdDraw(v, p, L, gs, ox, oy, s, now) {
   if (L.kind === 'beast' || v._fallAt !== undefined) return false;   /* a rolled man of the valley too: his own body, his gang's guns */
-  const d = holdLook(L); if (!d) return false;
+  const d = holdLook(L);
+  if (!d) { if (window.__GRIP_OLD || gs || !(v.weapon && FIGHT._t.bothHands(v.weapon))) return false;   /* __GRIP_ONE__: a man with no held sheets and a two-hander: both hands on it off his fight sheet */
+    const md = meleeDraw(v, p, L, null, gs, ox, oy, s, now); return md === null ? false : md; }
   { const md = meleeDraw(v, p, L, d, gs, ox, oy, s, now); if (md !== null) return md; }   /* a club, a bat, a pipe, a blade, a hatchet in his fist; a shield on his left arm */
   const kind = gs ? DB.rig.guns.order[gs.row] : null, hc = holdClip(v, p, kind, now);
   if (!hc) { v._holdClip = undefined; return false; }
@@ -13906,11 +13911,13 @@ function holdDraw(v, p, L, gs, ox, oy, s, now) {
   }
   const x = Math.round(dx(v)), y = Math.round(dy(v)), dark = FIGHT.S.night && !FIGHT._t.litAt(x, y);
   const im = function (i) { return dark ? nightSheet(i, moonOf(x, y)) : i; };
+  gripBody(v, L, hc[0], hc[1]);   /* __GRIP_ONE__ */
   cxDraw(hurtOf(v, im(img)), c[0], c[1], c[2], c[3], ox + c[4] * s, oy + c[5] * s, c[2] * s, c[3] * s);   /* THE HURT SHOWS ON HIM */
   wearOver(v, { img: img, x: c[0], y: c[1], w: c[2], h: c[3], dx: c[4], dy: c[5] }, ox, oy, s, dark, x, y);   /* __THE_ARMOUR_HE_WEARS_SHOWS__ */
   laidDraw(v, 'under', p, L, gs, ox, oy, s, now);   /* __WHAT_HE_CARRIES_IS_DRAWN__: a shield under his gun on this facing */
   if (kind && gc === null) armsHid(v);   /* __EVERY_MAN_WHOLE__: behind him on this facing (the gate's count) */
-  if (!(kind && ownGunDraw(ownGun(v, L), 'hold', hc[0], hc[1], f, ox, oy, s, im)) && gc !== null && gc !== undefined) { const g = G_[1], gfc = finishOf(v) ? finishCell(gimg, g, finishOf(v)) : null; cxDraw(im(gfc || gimg), gfc ? 0 : g[0], gfc ? 0 : g[1], g[2], g[3], ox + g[4] * s, oy + g[5] * s, g[2] * s, g[3] * s); }   /* __THE_SIX_GUNS__: his row's own gun first */
+  if (!(kind && ownGunDraw(ownGun(v, L), 'hold', hc[0], hc[1], f, ox, oy, s, im)) && gc !== null && gc !== undefined) { const g = G_[1], gfc = finishOf(v) ? finishCell(gimg, g, finishOf(v)) : null; const Lg = d.guns.file === (L._key + '_guns.webp') ? L : gripGunLook(L), gsh = Lg === L ? [0, 0] : gripShift(L, hc[0], hc[1], Lg, hc[0], hc[1], f, 'R');   /* __GRIP_ONE__: his gang's gun into his own fist */
+    cxDraw(im(gfc || gimg), gfc ? 0 : g[0], gfc ? 0 : g[1], g[2], g[3], ox + (g[4] + gsh[0]) * s, oy + (g[5] + gsh[1]) * s, g[2] * s, g[3] * s); gripLayer(v, 'gun', Lg, hc[0], hc[1], f, gsh[0], gsh[1]); }   /* __THE_SIX_GUNS__: his row's own gun first; __GRIP_ONE__ */
   const fl = hitFlash(v, now); if (fl > 0) tintOver(img, c[0], c[1], c[2], c[3], ox + c[4] * s, oy + c[5] * s, s, fl, '#d42a1a');   /* rule 145(a) on the held picture */
   punchTint(v, now, img, c[0], c[1], c[2], c[3], ox + c[4] * s, oy + c[5] * s, s);   /* THE PUNCH, on the held picture */
   UI.clipSeen['hold:' + hc[0]] = (UI.clipSeen['hold:' + hc[0]] || 0) + 1;
@@ -14030,7 +14037,7 @@ function fearLean(p) {
 /* ==== end __THE_CAMP_RUNS_SCARED__ ==== */
 /* which clip and key of his for the pose the fight gave him: the shield's, the two-hander's, or the one-hander's */
 function meleeClip(v, p, L, e, how, prop, kind, now) {
-  const at = function (c) { return Math.max(0, (L.clips || DB.rig.clips)[c].indexOf(p.col)); }, cover = holdCovered(v), M = MELEE.meta;
+  const at = function (c) { return Math.max(0, (L.clips || DB.rig.clips)[c].indexOf(p.col)); }, cover = holdCovered(v) && !v._gripStand, M = MELEE.meta;
   const thrust = (M.thrust || []).indexOf(prop) >= 0, thrown = (M.thrown || []).indexOf(prop) >= 0;
   const idle = function (c, slots) { return [c, holdIdle(v, c, now, M.timelines, slots)]; };
   if (how === 'S') {
@@ -14069,7 +14076,7 @@ function meleeBody(src, f, L, e, d) {
   const own = e.clips[src[0]];   /* his own keys: on the sheet of their group (the melee idle's, the shield's, the two-hander's) */
   if (own) { const sh = e.sheets && e.sheets[own.g], ci = own.k && own.k[src[1]] && own.k[src[1]][f]; if (!sh || ci === null || ci === undefined) return null;
     return cellPair(sh.file, 'rig_melee/', sh.cells, ci); }   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__ */
-  const ck = d.clips[src[0]], ci = ck && ck[src[1]] && ck[src[1]][f];
+  const ck = d && d.clips[src[0]], ci = ck && ck[src[1]] && ck[src[1]][f];   /* __GRIP_ONE__: a look with no held sheets has none */
   if (ci === null || ci === undefined) return null;
   return cellPair(d.sheet.file, 'rig_hold/', d.sheet.cells, ci);
 }
@@ -14083,7 +14090,8 @@ function meleeDraw(v, p, L, d, gs, ox, oy, s, now) {
   /* where each thing comes from: his own sheet of things, else his gang's or his crew's (the cast hold YOU's), each layer on its own */
   const r1 = meleeLook(e.ref || e.props_ref), r2 = r1 && r1.props_ref ? meleeLook(r1.props_ref) : null;   /* a rolled man: his gang, then whose things his gang holds */
   const srcs = [e.props ? e : null, r1, r2].filter(function (q) { return q && q.props; }); if (!srcs.length) return null;
-  const keyOf = function (x) { return x === r1 ? (e.ref || e.props_ref) : x === r2 ? r1.props_ref : L._key; };
+  if (!window.__GRIP_OLD && !e.clips.T2Idle) { const Y_ = meleeLook('you'); if (Y_ && Y_.props && srcs.indexOf(Y_) < 0) srcs.push(Y_); }   /* __GRIP_ONE__: a two-hander on his fight sheet's keys: YOU's render of it on that key where his gang has none (YOU holds every two-hander on every key) */
+  const keyOf = function (x) { return x === r1 ? (e.ref || e.props_ref) : x === r2 ? r1.props_ref : MELEE.looks.you && x === MELEE.looks.you.d ? 'you' : L._key; };
   /* COOK [every weapon its own] 11/3: a layer this look's pictures are held back on (the source's 'withhold', his json's) stays held back
      when his things fall through to another man's sheet (props_ref), so a shield arm that sinks is never borrowed back in */
   const wh = e.withhold || [], ok = function (c) { return c && wh.indexOf(c.l) < 0; };
@@ -14092,12 +14100,15 @@ function meleeDraw(v, p, L, d, gs, ox, oy, s, now) {
   const mp = kind ? null : meleeProp(v), two = mp && mp[1], bow = mp && mp[2];
   const shield = two || bow ? null : shieldProp(v), sh = shield && e.clips.SIdle && has(shield) ? shield : null;   /* a bow takes both hands */
   const prop = kind === 'pistol' ? (sh ? 'pistol' : null) : mp && mp[0]; if (!prop && !sh) return null;
-  if (two && !(e.clips.T2Idle && has(prop))) return null;   /* his two-handed keys or the thing not in yet: as before */
+  const twoFight = two && !e.clips.T2Idle && has(prop) && !window.__GRIP_OLD;   /* __GRIP_ONE__: no two-handed keys of his own: his fight sheet's (gripTwoClip) */
+  if (two && !twoFight && !(e.clips.T2Idle && has(prop))) return null;   /* his two-handed keys or the thing not in yet: as before */
   if (bow && !(e.clips.BIdle && has(prop))) return null;    /* his bow keys or the bow not in yet: as before */
   if (sh && kind === 'pistol' && (p.clip === 'stand' || p.clip === 'carry') && holdReload(v, kind, holdCovered(v), now)) return null;   /* the reload on his body (rule 124): his left hand leaves the shield for the magazine */
-  const mc = meleeClip(v, p, L, e, sh ? 'S' : two ? 'T' : bow ? 'B' : 'M', prop, kind, now); if (!mc) return null;
-  const f = v._face || 0, src = M.composite[mc[0]] && M.composite[mc[0]][mc[1]]; if (!src) return null;
+  let mc = twoFight ? gripTwoClip(v, p, L, d, now) : meleeClip(v, p, L, e, sh ? 'S' : two ? 'T' : bow ? 'B' : 'M', prop, kind, now); if (!mc) return null;
+  if (twoFight && mc[0] === 'Aim' && !thing(prop, 'Aim')) mc = ['CarryWalk', Math.min(2, mc[1])];   /* __GRIP_ONE__: a sledge, an axe, a long blade has no picture on the drive's keys (only the thrusting things): the blow is a step in with it in both hands, the haft levelled at him (his three keys of the stride) */
+  const f = v._face || 0, src = twoFight ? mc : M.composite[mc[0]] && M.composite[mc[0]][mc[1]]; if (!src) return null;   /* __GRIP_ONE__: the fight sheet's keys are their own source */
   const b = meleeBody(src, f, L, e, d); if (!b || !b[0]) return null;
+  gripBody(v, L, src[0], src[1]);   /* __GRIP_ONE__: the key his body is on, before anything is laid into his fists */
   /* what he holds on this key: the thing in his fist (never a second one on a man whose own model carries his) and his shield */
   const lay = [];   /* [sheet, cell]: each thing off its layer's sheet (a man decodes only the layers he holds) */
   const heldW = modelCarries(L._key, e);   /* __WHAT_HE_CARRIES_IS_DRAWN__: his model's own weapon (the thug's pipe), never the Heavy's battery */
@@ -14109,13 +14120,14 @@ function meleeDraw(v, p, L, d, gs, ox, oy, s, now) {
     /* __THE_SIX_GUNS__: the shield arm's pistol is his row's own (the zip gun, the snub) where his pistol is YOU's picture */
     if (q === 'pistol' && keyOf(tg[0]) === 'you') { const og = ownGun(v, L), m = og && og.e.shield && og.e.shield[src[0]], row = m && m[src[1]];
       if (row) { UI.clipSeen['gun:' + og.g] = (UI.clipSeen['gun:' + og.g] || 0) + 1; const oi = row[f], fy = DB.rig.looks.you;
-        if (oi !== null && oi !== undefined) lay.push([og.img, og.e.cells[oi], L.foot[0] - fy.foot[0], L.foot[1] - fy.foot[1]]);
+        const gsh = gripShift(L, src[0], src[1], fy, src[0], src[1], f, 'R');   /* __GRIP_ONE__: into his fist */
+        if (oi !== null && oi !== undefined) lay.push([og.img, og.e.cells[oi], gsh[0], gsh[1], null, { what: 'gun', Ld: fy, clip: src[0], k: src[1] }]);
         return; } }
     if (ix === null || ix === undefined) { armsHid(v); return; }   /* behind him on this facing (__EVERY_MAN_WHOLE__: the gate's count) */
     const pr_ = cellPair(ps.file, 'rig_melee/', ps.cells, ix), im_ = pr_[0]; if (!im_) { lay.push(false); return; }   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__ */
     /* a thing off another man's sheet sits from that man's fight cell: moved by the difference of their feet, so it is in this fist */
-    const fo = tg[0] === e ? null : DB.rig.looks[keyOf(tg[0])];
-    lay.push([im_, pr_[1], fo ? L.foot[0] - fo.foot[0] : 0, fo ? L.foot[1] - fo.foot[1] : 0, q === prop ? finishOf(v) : finishOf(v, 'shield')]);   /* a named piece's own finish (ARMORY 3 11/28), a named shield's too (ARMORY 5) */
+    const fo = tg[0] === e ? null : DB.rig.looks[keyOf(tg[0])], sh_ = fo ? gripShift(L, src[0], src[1], fo, src[0], src[1], f, q === prop ? (bow ? 'L' : 'R') : 'L') : [0, 0];   /* __GRIP_ONE__: into his fist, never by his feet */
+    lay.push([im_, pr_[1], sh_[0], sh_[1], q === prop ? finishOf(v) : finishOf(v, 'shield'), { what: q === prop ? 'melee' : 'shield', Ld: fo || L, clip: src[0], k: src[1] }]);   /* a named piece's own finish (ARMORY 3 11/28), a named shield's too (ARMORY 5); __GRIP_ONE__: whose render, which key */
   });
   if (lay.indexOf(false) >= 0) return null;   /* never a man without what he holds: as before until it is in */
   /* __WHAT_HE_CARRIES_IS_DRAWN__ (COMBAT 8, rule 408): a shield his own shield keys cannot hold is laid on him off the donor's layer */
@@ -14126,7 +14138,8 @@ function meleeDraw(v, p, L, d, gs, ox, oy, s, now) {
   const im = function (i) { return dark ? nightSheet(i, moonOf(x, y)) : i; }, bc = b[1];
   cxDraw(hurtOf(v, im(b[0])), bc[0], bc[1], bc[2], bc[3], ox + bc[4] * s, oy + bc[5] * s, bc[2] * s, bc[3] * s);   /* THE HURT SHOWS ON HIM */
   wearOver(v, { img: b[0], x: bc[0], y: bc[1], w: bc[2], h: bc[3], dx: bc[4], dy: bc[5] }, ox, oy, s, dark, x, y);   /* __THE_ARMOUR_HE_WEARS_SHOWS__: under his shield and his weapon */
-  lay.forEach(function (q) { const g = q[1], fc = q[4] ? finishCell(q[0], g, q[4]) : null; cxDraw(im(fc || q[0]), fc ? 0 : g[0], fc ? 0 : g[1], g[2], g[3], ox + (g[4] + q[2]) * s, oy + (g[5] + q[3]) * s, g[2] * s, g[3] * s); });
+  lay.forEach(function (q) { const g = q[1], fc = q[4] ? finishCell(q[0], g, q[4]) : null; cxDraw(im(fc || q[0]), fc ? 0 : g[0], fc ? 0 : g[1], g[2], g[3], ox + (g[4] + q[2]) * s, oy + (g[5] + q[3]) * s, g[2] * s, g[3] * s);
+    if (q[5]) gripLayer(v, q[5].what, q[5].Ld, q[5].clip, q[5].k, f, q[2], q[3]); });   /* __GRIP_ONE__ */
   const fl = hitFlash(v, now); if (fl > 0) tintOver(b[0], bc[0], bc[1], bc[2], bc[3], ox + bc[4] * s, oy + bc[5] * s, s, fl, '#d42a1a');
   punchTint(v, now, b[0], bc[0], bc[1], bc[2], bc[3], ox + bc[4] * s, oy + bc[5] * s, s);   /* THE PUNCH, on his idle */
   UI.clipSeen['melee:' + mc[0]] = (UI.clipSeen['melee:' + mc[0]] || 0) + 1;
@@ -14162,7 +14175,8 @@ function laidCell(v, p, L, how, q, kind, now) {
   if (L._key === undefined) L._key = Object.keys(DB.rig.looks).filter(function (k) { return DB.rig.looks[k] === L; })[0] || null;
   const e0 = meleeLook(L._key), gk = e0 ? (e0.ref || e0.props_ref) : L.ref, r1 = gk ? meleeLook(gk) : null;
   const donors = [[e0, L._key], [r1, gk], [Y, 'you']].filter(function (x, i, a) { return x[0] && x[0].props && a.findIndex(function (y) { return y[0] === x[0]; }) === i; });
-  const mc = meleeClip(v, p, L, Y, how, q, kind, now); if (!mc) return null;   /* the pose read on YOU's keys: he has every one */
+  v._gripStand = !window.__GRIP_OLD && !!(v._gripB && !/^Cover/.test(v._gripB.clip));   /* __GRIP_ONE__: his body stands (no knee of his own to kneel on): the thing on a standing key */
+  let mc = null; try { mc = meleeClip(v, p, L, Y, how, q, kind, now); } finally { v._gripStand = false; } if (!mc) return null;   /* the pose read on YOU's keys: he has every one */
   const src = M.composite[mc[0]] && M.composite[mc[0]][mc[1]]; if (!src) return null;
   const f = v._face || 0;
   for (let i = 0; i < donors.length; i++) {
@@ -14170,8 +14184,8 @@ function laidCell(v, p, L, how, q, kind, now) {
     if (!pk || !ps || !pk.k || !pk.k[src[1]]) continue;
     const ix = pk.k[src[1]][f]; if (ix === null || ix === undefined) { armsHid(v); return 'behind'; }
     const pr_ = cellPair(ps.file, 'rig_melee/', ps.cells, ix), im_ = pr_[0]; if (!im_) return false;   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__ */
-    const fo = DB.rig.looks[donors[i][1]] || DB.rig.looks.you;
-    return [im_, pr_[1], L.foot[0] - fo.foot[0], L.foot[1] - fo.foot[1]];
+    const fo = DB.rig.looks[donors[i][1]] || DB.rig.looks.you, B_ = v._gripB, sh_ = B_ ? gripShift(L, B_.clip, B_.k, fo, src[0], src[1], f, how === 'S' || how === 'B' ? 'L' : 'R') : [L.foot[0] - fo.foot[0], L.foot[1] - fo.foot[1]];   /* __GRIP_ONE__: into the fist of the key his body is on */
+    return [im_, pr_[1], sh_[0], sh_[1], null, { what: how === 'S' ? 'shield' : 'laid', Ld: fo, clip: src[0], k: src[1] }];   /* __GRIP_ONE__: whose render, which key */
   }
   return null;
 }
@@ -14201,6 +14215,7 @@ function laidDraw(v, which, p, L, gs, ox, oy, s, now) {
   const fin = finishOf(v), finS = finishOf(v, 'shield');   /* a named piece's own finish (ARMORY 3 11/28); a named shield's (ARMORY 5) */
   list.forEach(function (t) { const q = t[0], g = q[1], fc = t[2] !== 'S' ? (fin ? finishCell(q[0], g, fin) : null) : (finS ? finishCell(q[0], g, finS) : null), src = fc || q[0];
     cxDraw(dark ? nightSheet(src, moonOf(x, y)) : src, fc ? 0 : g[0], fc ? 0 : g[1], g[2], g[3], ox + (g[4] + q[2]) * s, oy + (g[5] + q[3]) * s, g[2] * s, g[3] * s);
+    if (q[5]) gripLayer(v, q[5].what, q[5].Ld, q[5].clip, q[5].k, v._face || 0, q[2], q[3]);   /* __GRIP_ONE__ */
     UI.clipSeen[(t[2] === 'S' ? 'shield:' : 'prop:') + t[1]] = (UI.clipSeen[(t[2] === 'S' ? 'shield:' : 'prop:') + t[1]] || 0) + 1;
     UI.clipSeen['laid:' + t[2]] = (UI.clipSeen['laid:' + t[2]] || 0) + 1; });
 }
@@ -14252,6 +14267,7 @@ function ownGunDraw(og, sys, clip, key, f, ox, oy, s, im) {
   if (ix === null || ix === undefined) { if (UI.manNow) armsHid(UI.manNow); return true; }   /* behind him (__EVERY_MAN_WHOLE__: the gate's count) */
   const T = og.T, q = sys === 'grid' ? T.g[clip] : sys === 'hold' ? T.h[clip] : T.i, t = (q && q[f]) || T.a;
   const c = og.e.cells[ix], d = [og.ft[0] + t[0], og.ft[1] + t[1]], fc = og.fin ? finishCell(og.img, c, og.fin) : null;   /* a named gun's own finish (ARMORY 3 11/28) */
+  if (UI.manNow) gripLayer(UI.manNow, 'own_gun', DB.rig.looks.you, sys === 'idle' ? 'idle:' + clip : clip, key, f, d[0], d[1]);   /* __GRIP_ONE__: YOU's picture, moved onto him */
   cxDraw(im ? im(fc || og.img) : (fc || og.img), fc ? 0 : c[0], fc ? 0 : c[1], c[2], c[3], ox + (c[4] + d[0]) * s, oy + (c[5] + d[1]) * s, c[2] * s, c[3] * s);
   return true;
 }
@@ -14263,6 +14279,90 @@ function ownGunGrid(v, L, p, ox, oy, s) {
   return ownGunDraw(og, 'grid', p.clip, k, v._face || 0, ox, oy, s, dark ? function (i) { return nightSheet(i, moonOf(x, y)); } : null);
 }
 /* ==== end __THE_SIX_GUNS__ ==== */
+/* ==== __GRIP_ONE__ (GRIP ONE 12/15/26, ask row 1225, a bug of VAMILY rule 149 TWO HANDS and rule 177 WHAT YOU EQUIP IS WHAT YOU SEE
+   IN THE FIGHT; Paolo 12/15: 'and just like all the weapons arent connected to hands and stuff and the two handed weapons m not seeing
+   two handed animations man its atrocious'). WHERE HIS HANDS ARE is a fact of the rig, not of a picture: every man is the rig's man
+   posed by the same keys, so his two fists on every key and facing are read off the rig once (tools/bohemia_grip_one_the_hands.py,
+   slices/rig_hold/grip_hands.json: COMBAT's and ANIMATION's pose steps, DIRECTION's camera). Every weapon layer drawn on a man says
+   which key of which man's render it is (the donor: his own, his gang's, YOU's) and every body says which key it is, so the gap
+   between the weapon's grip and the fist that holds it is measured on every draw (window.__GRIP_REC, the gate's), and a layer off
+   another man's render is laid by the difference of the two men's FISTS on those keys, never of their feet. ==== */
+const GRIP = { meta: null, state: 0 };
+function gripMeta() {
+  if (GRIP.state === 3 && armsAgain(GRIP)) GRIP.state = 0;
+  if (!GRIP.state) {
+    GRIP.state = 1;
+    try { fetch('rig_hold/grip_hands.json', FRESH).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (m) { GRIP.meta = m; GRIP.state = m && m.clips ? 2 : 3; if (GRIP.state === 3) armsMissed(GRIP); }, function () { GRIP.state = 3; armsMissed(GRIP); }); } catch (e) { GRIP.state = 3; armsMissed(GRIP); }
+  }
+  return GRIP.state === 2 ? GRIP.meta : null;
+}
+const GRIP_FIGHT = { stand: 'Stand', walk: 'walk', aim: 'Aim', swing: 'Swing', hit: 'Hit', fall: 'Fall', carry: 'Carry', carrywalk: 'CarryWalk' };
+/* his two fists on a key of a clip, facing f, in his look's fight-cell pixels: [rx, ry, lx, ly], or null (a key the rig has no
+   hands for: an idle of his own) */
+function gripAt(L, clip, k, f) {
+  const M = gripMeta(), c = M && L && L.foot && M.clips[GRIP_FIGHT[clip] || clip], row = c && c[Math.max(0, Math.min(c.length - 1, k | 0))], h = row && row[f];
+  if (!h) return null; const sc = (L.height_m || 1.72) / 1.72;
+  return [L.foot[0] + h[0] * sc, L.foot[1] + h[1] * sc, L.foot[0] + h[2] * sc, L.foot[1] + h[3] * sc];
+}
+/* which hand holds the thing on that key: 'R' the right fist, 'RL' both hands (the right the rear hand), 'L' the left (the bow) */
+function gripOf(clip, k) { const M = gripMeta(), g = M && M.grips && M.grips[GRIP_FIGHT[clip] || clip]; return g ? g[Math.max(0, Math.min(g.length - 1, k | 0))] : 'R'; }
+/* the key his body is drawn on this frame (each body draw says it) */
+function gripBody(v, L, clip, k) { v._gripB = { L: L, clip: clip, k: k | 0, f: v._face || 0, at: UI.manNow === v ? v : null }; }
+/* what he holds: its kind for the count, and whether it takes both hands */
+function gripKind(v) {
+  const w = v.weapon; if (!w || w.fists) return null; const b = w.of || w;
+  if (FIGHT.isGun(w)) { const og = OWNG.meta && OWNG.meta.by_row && OWNG.meta.by_row[b.id]; const k = og || (DB.rig.guns && DB.rig.guns.by_class[b.class]) || b.class; return { kind: 'gun:' + k, two: FIGHT._t.bothHands(w) }; }
+  const mp = MELEE.meta ? meleeProp(v) : null; if (mp && mp[2]) return { kind: 'bow:' + mp[0], two: false, bow: true };   /* the bow in his left fist */
+  return { kind: (FIGHT._t.bothHands(w) ? 'two:' : 'one:') + (mp ? mp[0] : b.class), two: FIGHT._t.bothHands(w) };
+}
+/* ONE LAYER IN HIS HANDS: a layer off the render of look Ld on key (clip, k), facing f, laid on him shifted (ox, oy) art pixels from
+   his fight cell; measured against his body's key (window.__GRIP_REC on: the gate and the tool) */
+function gripLayer(v, what, Ld, clip, k, f, ox, oy) {
+  const R_ = window.__GRIP_REC; if (!R_ || !v._gripB) return;
+  const B = v._gripB, L = B.L, g = gripKind(v); if (!g) return;
+  const hb = gripAt(L, B.clip, B.k, f), hd = gripAt(Ld, clip, k, f), grip = what === 'shield' || g.bow ? 'L' : gripOf(clip, k);
+  const path = what + (Ld === L ? ':own' : ':' + (Ld === DB.rig.looks.you ? 'you' : 'other'));
+  const key = (what === 'shield' ? 'shield:' + (shieldProp(v) || '?') : g.kind) + '|' + path + '|' + B.clip + '>' + clip + '|' + DIR8[f];
+  const r = R_.rows[key] || (R_.rows[key] = { n: 0, unk: 0, r: 0, rMax: 0, l: 0, lMax: 0, two: 0, twoOk: 0, s: 0 });
+  r.n++; r.s += rigScale() / DPR;
+  if (Ld === L && clip === B.clip && (k | 0) === B.k) { r.r += 0; if (grip === 'RL' || (g.two && what !== 'shield')) { r.two++; if (grip === 'RL') r.twoOk++; } return; }   /* rendered with his body, in his own hands */
+  if (!hb || !hd) { r.unk++; return; }
+  const gr = Math.hypot(hb[0] - (hd[0] + ox), hb[1] - (hd[1] + oy)), gl = Math.hypot(hb[2] - (hd[2] + ox), hb[3] - (hd[3] + oy));
+  const main = grip === 'L' ? gl : gr; r.r += main; r.rMax = Math.max(r.rMax, main);
+  if (grip === 'RL' || (g.two && what !== 'shield')) { r.two++; r.l += gl; r.lMax = Math.max(r.lMax, gl); if (gripOf(B.clip, B.k) === 'RL' && grip === 'RL' && gr <= GRIP_PX && gl <= GRIP_PX) r.twoOk++; }
+}
+const GRIP_PX = 3;   /* the gate's 'a few pixels': a fist is three art pixels across at the fight's ruler */
+/* THE SHIFT INTO HIS FIST: a layer off look Ld's render on key (dclip, dk) laid on him on key (bclip, bk), facing f: his fist minus
+   the donor's, each in its own fight-cell pixels (whole pixels: the art stays on its grid); the feet's shift where the rig has no
+   hands for a key (an idle of his own). hand 'L' the left fist (the shield's forearm, the bow), else the right (the grip, the rear hand
+   of a two-hander). window.__GRIP_OLD: the feet's shift, the way it was (the gate's plant). */
+function gripShift(L, bclip, bk, Ld, dclip, dk, f, hand) {
+  const feet = [L.foot[0] - Ld.foot[0], L.foot[1] - Ld.foot[1]];
+  if (window.__GRIP_OLD) return feet;
+  const hb = gripAt(L, bclip, bk, f), hd = gripAt(Ld, dclip, dk, f); if (!hb || !hd) return feet;
+  const i = hand === 'L' ? 2 : 0, pl = window.__GRIP_PLANT_PX | 0;   /* the gate's second plant: every borrowed layer a few pixels off his fist */
+  return [Math.round(hb[i] - hd[i]) + pl, Math.round(hb[i + 1] - hd[i + 1])];
+}
+/* whose render his class gun is (a rolled man, an enemy, a boss draws his gang's or his reference look's guns, rendered on that man's
+   body at 1.72 m): that look, or his own */
+function gripGunLook(L) { const r = L && L.ref && DB.rig.looks[L.ref]; return r && r.guns === L.guns && r !== L ? r : L; }
+/* he holds a thing in his fist or a shield on his arm (not a gun, not his fists) */
+function gripHolds(v) { const w = v.weapon; return !!(w && !w.fists && !FIGHT.isGun(w) && MELEE.meta && (meleeProp(v) || shieldProp(v))); }
+/* A TWO-HANDER ON A MAN WITH NO TWO-HANDED KEYS OF HIS OWN (every enemy type, most of the valley's rolled men, the bosses): the
+   two-handed keys every man's fight sheet has (the long gun's grip: the rear hand on the haft, the left hand on it a span on, the
+   COMBAT poses tool's carry), the thing rendered on those same keys (the two-handers' layers hold Carry, CarryWalk, Aim, Hit,
+   CoverLong, CoverHit): standing he holds it across him in both hands, walks it at the low ready, drives it forward in both hands on
+   the blow (a spear's thrust, a sledge's ram), keeps it as a blow rocks him, and on one knee in cover holds it across him. [clip, key] */
+function gripTwoClip(v, p, L, d, now) {
+  const at = function (c) { return Math.max(0, (L.clips || DB.rig.clips)[c].indexOf(p.col)); }, kneel = holdCovered(v) && d && d.clips && d.clips.CoverLong;
+  if (p.clip === 'walk' || p.clip === 'carrywalk') return ['CarryWalk', at(p.clip)];
+  if (p.clip === 'swing' || p.clip === 'aim') return ['Aim', at(p.clip)];
+  if (p.clip === 'hit') return [kneel && d.clips.CoverHit ? 'CoverHit' : 'Hit', at('hit')];
+  if (p.clip === 'stand' || p.clip === 'carry') return kneel ? ['CoverLong', holdIdle(v, 'T2Cover', now, MELEE.meta.timelines)] : ['Carry', 0];
+  return null;
+}
+/* ==== end __GRIP_ONE__ ==== */
 /* one man on the glass: his sheet's cell at a whole number of device pixels, his feet on the ground point */
 /* __A_MAN_IS_DRAWN_ONCE__ (COMBAT FOUR 11/22, ask row 699, FOUND BY PLUMBER 8 with a CPU profile of a road fight on AUTO at 4x:
    'THE FIGHT ON AUTO DRAWS EVERY MAN EVERY FRAME... a man who has not moved or changed pose since the last frame is drawn again';
@@ -14518,6 +14618,7 @@ function blitManNow(v, X, feet, now, alpha) {
 }
 function blitManCells(v, raw, X, feet, now, alpha) {
   const L = lookOf(v), s = rigScale() * bodyK(v), gs = gunSheet(v, L);   /* BESTIARY 11/17: a beast as tall as it stood */
+  v._gripB = null;   /* __GRIP_ONE__: the key his body is drawn on, said again this frame */
   hurtAt(v, Math.round(X * DPR), Math.round(feet * DPR), DB.rig.ruler.px * s); const img = hurtOf(v, raw);   /* THE HURT SHOWS ON HIM: his feet where every draw of him reads them */
   let p = poseOf(v, stopNow(v, now));   /* THE PUNCH: both men hold the impact key for the freeze */
   UI.clipSeen = UI.clipSeen || {}; UI.clipSeen[p.clip] = (UI.clipSeen[p.clip] || 0) + 1;
@@ -14536,7 +14637,7 @@ function blitManCells(v, raw, X, feet, now, alpha) {
   const lean = fearLean(p); if (lean) { const fy = oy + L.foot[1] * s; cx.transform(1, 0, lean, 1, -lean * fy, 0); }   /* __THE_CAMP_RUNS_SCARED__: he leans into it, his feet where they were */
   const held = crawlDraw(v, p, L, gs, ox, oy, s, now) || holdDraw(v, p, L, gs, ox, oy, s, now);   /* __THE_CRAWL__ (ANIMATION): struck down, he drags himself away; __WHAT_A_MAN_HOLDS__: a pistol in one hand, a man in cover down behind it (ANIMATION) */
   const idled = held || idleDraw(v, p, L, gs, ox, oy, s, now);   /* __EVERYBODY_IDLES__: standing, he breathes and idles (ANIMATION) */
-  if (!idled) cxDraw(img, p.col * L.w, (v._face || 0) * L.h, L.w, L.h, ox, oy, L.w * s, L.h * s);
+  if (!idled) { gripBody(v, L, p.clip, Math.max(0, (L.clips || DB.rig.clips)[p.clip].indexOf(p.col))); cxDraw(img, p.col * L.w, (v._face || 0) * L.h, L.w, L.h, ox, oy, L.w * s, L.h * s); }   /* __GRIP_ONE__: the key his body is on */
   if (!idled) { const dx_ = Math.round(dx(v)), dy_ = Math.round(dy(v));   /* __THE_ARMOUR_HE_WEARS_SHOWS__: read off his day sheet, the night laid on the piece */
     wearOver(v, { img: UI.imgs['fight_rig/' + L.file] || raw, x: p.col * L.w, y: (v._face || 0) * L.h, w: L.w, h: L.h, dx: 0, dy: 0, lie: wearLie(v, p, L) }, ox, oy, s, FIGHT.S.night && !FIGHT._t.litAt(dx_, dy_), dx_, dy_);   /* RIG ONE: falling, his pieces fall with him */
     laidDraw(v, 'under', p, L, gs, ox, oy, s, now); }   /* __WHAT_HE_CARRIES_IS_DRAWN__ */
@@ -14546,11 +14647,13 @@ function blitManCells(v, raw, X, feet, now, alpha) {
      is it gone (a gun is never swung, rule 195) */
   let own_ = false;   /* __THE_SIX_GUNS__: his row's own gun in place of the class gun, once its pictures are in */
   if (gs && !idled) { const gk = DB.rig.guns.clips[p.clip], gc = gk && gk[Math.max(0, (L.clips || DB.rig.clips)[p.clip].indexOf(p.col))];
-    if (gc !== undefined) { own_ = ownGunGrid(v, L, p, ox, oy, s); if (!own_) cxDraw(gs.img, gc * L.w, (gs.row * 8 + (v._face || 0)) * L.h, L.w, L.h, ox, oy, L.w * s, L.h * s); } }
+    if (gc !== undefined) { own_ = ownGunGrid(v, L, p, ox, oy, s); if (!own_) { const gk_ = Math.max(0, (L.clips || DB.rig.clips)[p.clip].indexOf(p.col)), Lg = gripGunLook(L), gsh = Lg === L ? [0, 0] : gripShift(L, p.clip, gk_, Lg, p.clip, gk_, v._face || 0, 'R');   /* __GRIP_ONE__: his gang's gun, rendered on his gang's man, into his own fist */
+      const gw = window.__GRIP_OLD ? L : Lg;   /* his gang's sheet is cut in its own cells (the caravans' men, the water cutters, the hired guns stand in a bigger cell than the sheet they hold their guns from) */
+      cxDraw(gs.img, gc * gw.w, (gs.row * 8 + (v._face || 0)) * gw.h, gw.w, gw.h, ox + gsh[0] * s, oy + gsh[1] * s, gw.w * s, gw.h * s); if (gc !== null) gripLayer(v, 'gun', Lg, p.clip, gk_, v._face || 0, gsh[0], gsh[1]); } } }   /* __GRIP_ONE__ */
   /* rule 145(a): a man hit flashes a faint red, his own picture tinted by opacity */
   const fl = hitFlash(v, now); if (fl > 0 && !idled) tintOver(raw, p.col * L.w, (v._face || 0) * L.h, L.w, L.h, ox, oy, s, fl, '#d42a1a');
   if (!idled) { const gk = gs && DB.rig.guns.clips[p.clip], gc = gk && gk[Math.max(0, (L.clips || DB.rig.clips)[p.clip].indexOf(p.col))];
-    punchTint(v, now, raw, p.col * L.w, (v._face || 0) * L.h, L.w, L.h, ox, oy, s, gc !== undefined && gc !== null && gs && !own_ ? [gs.img, gc * L.w, (gs.row * 8 + (v._face || 0)) * L.h] : null); }   /* THE PUNCH */
+    punchTint(v, now, raw, p.col * L.w, (v._face || 0) * L.h, L.w, L.h, ox, oy, s, gc !== undefined && gc !== null && gs && !own_ && (gripGunLook(L) === L || window.__GRIP_OLD) ? [gs.img, gc * L.w, (gs.row * 8 + (v._face || 0)) * L.h] : null); }   /* THE PUNCH (__GRIP_ONE__: a gang's gun sits in its own cell and shift; the flash is on him) */
   laidDraw(v, 'over', p, L, gs, ox, oy, s, now);   /* __WHAT_HE_CARRIES_IS_DRAWN__: the shield, the two-hander, the bow his own keys could not hold */
   if (lean) cx.setTransform(1, 0, 0, 1, 0, 0);   /* __THE_CAMP_RUNS_SCARED__: the cart stands straight */
   cartLayer(v, 'front', ox, oy, s, now);   /* __THE_STAFF_PUSH_A_CART__: what of his cart stands nearer the glass than he does */
