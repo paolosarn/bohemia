@@ -11,6 +11,28 @@
   "SW"
  ],
  "looks": {
+  "beast_war_dog": {
+   "file": "beast_war_dog_rest.webp",
+   "w": 80,
+   "h": 83,
+   "foot": [
+    38,
+    59
+   ],
+   "clips": {
+    "lie": [
+     0,
+     1
+    ],
+    "rest": [
+     2,
+     3
+    ]
+   },
+   "rig": "records/target/combat/rig/camp_dog_rest_war_dog/rig.json",
+   "model": "reference/models/bohemia/own_body/war_dog.glb",
+   "by": "tools/bohemia_camp5_the_dog_at_rest.py"
+  },
   "beast_feral_dog_shepherd": {
    "file": "beast_feral_dog_shepherd_rest.webp",
    "w": 81,

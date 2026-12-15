@@ -11987,6 +11987,15 @@ GATES = [
      "after the fight on DESI or in the stash; O1 an old save's five dogs, one on YOU, LET GO, it bites; R nothing threw. "
      "--plant camera (the lit tiles out of the still camera) and --plant phone (the dog's turn read as his) each turn a leg red; "
      "--no-old skips O1. about 9 min", True),
+    ('ONE DOG, ONE BODY', ['node', 'gates/one_dog_one_body_gate.js'],
+     "DOGS ONE gate, 12/15, ask row 1205 (Paolo: 'the dogs are weird bro they look like a coyote but when they attack they look like a "
+     "dog its buggy and ugly asf man'; records/BOHEMIA_DOGS_ONE_ONE_DOG_ONE_BODY_12_15_26.md). D1 every dog of his (hounds.json) wears a "
+     "fight look of its own with every move, never a wild animal's (no enemy kind wears it, never the coyote); D2 its idles and its camp "
+     "rest say they came from the row's one model; P1 in pixels, every facing: its resting idle lies on its standing picture (overlap "
+     "0.85), every idle and the camp rest and the icon wear its coat; the wild mutt, dire wolf and cave hyena held to the same (the "
+     "fox-built idles measured 0.18 to 0.60); L1 his late save, a road fight, LET GO, AUTO: every draw of his dog is from its own two "
+     "sheets, seen standing and moving. --plant wild / coyote (his row on the wild mutt's or the coyote's sheet: D1, L1 red), --plant "
+     "idle (his idles swapped for the wolf's: P1 red); --no-live skips L1. about 4 min", True),
     ('EVERY KENNEL SELLS A DOG', ['node', 'gates/every_kennel_sells_a_dog_gate.js'],
      "DOGS THREE gate, 12/12, VAMILY rule 630 as corrected (Paolo 12/12: 'Why can't they just work like items do?' and 'there are "
      "kennels in the city... I've seen like 5, 4, 3 kennels'; records/BOHEMIA_DOGS_THREE_EVERY_KENNEL_SELLS_DOGS_12_12_26.md). The demo "
