@@ -1,0 +1,312 @@
+{
+ "id": "church_screen",
+ "size": [
+  130,
+  106
+ ],
+ "origin": [
+  53,
+  31
+ ],
+ "files": {
+  "day": "church_screen_day.webp",
+  "night": "church_screen_night.webp"
+ },
+ "ppm": 42.916666666666664,
+ "tilt": 45.0,
+ "screens": [
+  {
+   "kind": "cross",
+   "rgb": [
+    248,
+    213,
+    101
+   ],
+   "dead": [
+    0.0,
+    0.62,
+    0.28,
+    0.38
+   ],
+   "rect": [
+    11.4,
+    12.0,
+    83.2,
+    53.2
+   ]
+  }
+ ],
+ "leds": [],
+ "glows": [
+  {
+   "rgb": [
+    248,
+    213,
+    101
+   ],
+   "r_m": 1.6,
+   "at": [
+    53.0,
+    40.1
+   ],
+   "r_px": 68.7
+  },
+  {
+   "rgb": [
+    255,
+    170,
+    70
+   ],
+   "r_m": 1.3,
+   "candles": true,
+   "at": [
+    40.1,
+    65.0
+   ],
+   "r_px": 55.8
+  }
+ ],
+ "flames": [
+  {
+   "i": 0,
+   "at": [
+    8.3,
+    63.0
+   ]
+  },
+  {
+   "i": 1,
+   "at": [
+    18.0,
+    61.9
+   ]
+  },
+  {
+   "i": 2,
+   "at": [
+    28.0,
+    63.6
+   ]
+  },
+  {
+   "i": 3,
+   "at": [
+    36.2,
+    66.0
+   ]
+  },
+  {
+   "i": 4,
+   "at": [
+    44.5,
+    66.2
+   ]
+  },
+  {
+   "i": 5,
+   "at": [
+    55.8,
+    66.5
+   ]
+  },
+  {
+   "i": 6,
+   "at": [
+    64.9,
+    66.7
+   ]
+  },
+  {
+   "i": 7,
+   "at": [
+    73.3,
+    66.2
+   ]
+  }
+ ],
+ "neon": [],
+ "materials": [
+  {
+   "name": "rubber_black",
+   "rgb": [
+    0.018,
+    0.018,
+    0.02
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "steel_grey",
+   "rgb": [
+    0.16,
+    0.16,
+    0.165
+   ],
+   "metal": 0.6,
+   "emit": false
+  },
+  {
+   "name": "steel_dark",
+   "rgb": [
+    0.05,
+    0.05,
+    0.055
+   ],
+   "metal": 0.5,
+   "emit": false
+  },
+  {
+   "name": "screen_glass",
+   "rgb": [
+    0.008,
+    0.009,
+    0.011
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "concrete",
+   "rgb": [
+    0.32,
+    0.3,
+    0.28
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "battery_case",
+   "rgb": [
+    0.035,
+    0.035,
+    0.04
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "lead_red",
+   "rgb": [
+    0.38,
+    0.03,
+    0.02
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "cable_yellow",
+   "rgb": [
+    0.55,
+    0.42,
+    0.04
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "duct_tape",
+   "rgb": [
+    0.34,
+    0.34,
+    0.33
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "plastic_white",
+   "rgb": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_cell",
+   "rgb": [
+    0.012,
+    0.02,
+    0.05
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_cell_faded",
+   "rgb": [
+    0.04,
+    0.06,
+    0.11
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_grid",
+   "rgb": [
+    0.5,
+    0.52,
+    0.55
+   ],
+   "metal": 0.5,
+   "emit": false
+  },
+  {
+   "name": "plank",
+   "rgb": [
+    0.22,
+    0.14,
+    0.08
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "frame_black",
+   "rgb": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "crack_pale",
+   "rgb": [
+    0.25,
+    0.25,
+    0.25
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "wax",
+   "rgb": [
+    0.75,
+    0.68,
+    0.55
+   ],
+   "metal": 0.0,
+   "emit": false
+  }
+ ],
+ "parts": [
+  "battery",
+  "bracket",
+  "candle",
+  "crack",
+  "drip",
+  "face",
+  "frame",
+  "lead",
+  "shelf",
+  "shelf_bracket"
+ ]
+}

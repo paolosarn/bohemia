@@ -1,3 +1,11 @@
+NEON ONE (neon-one): session_01GKDyuuhqWgpB834LjgLdVg, 12/15 LATEST -- block handoffs/NEON.md. VAMILY rule 651, ask row 1189 (Paolo 12/15:
+'give like the buildings like cyberpunk like accessories... I don't want it to look like steampunk shit... each different main settlement').
+BUILD 12/15b - THE TOWNS GET A LITTLE CYBERPUNK, SEEN IN PICTURES AT THE THREE SIZES, NOT YET IN HIS HANDS: every main town wears one piece of
+2050 hardware the crash left half working, in its faction's colour, for its own reason (the Network and the Anarchists two, fifteen): 3-D at the
+towns' camera (tools/bohemia_neon_one_the_towns_get_a_little_cyberpunk_12_15_26.py), live on the beat (slices/bohemia_neon_pieces.js). Gate THE
+TOWNS GET A LITTLE CYBERPUNK (planted red: a brass gear). FOUND, NOT MINE: a town never turns to its night picture in play (the open message
+carries no night). Record records/BOHEMIA_NEON_ONE_THE_TOWNS_GET_A_LITTLE_CYBERPUNK_12_15_26.md. TAB: RUN (any main town).
+
 SAVE ONE (save-one): session_01GKDyuwkDgvP9yn6jZWdSnT, 12/14 LATEST -- block handoffs/SAVE.md. VAMILY rule 646, ask row 1180 (Paolo 12/14:
 'if i refresh the page or leave the game and come back before a fight is over like even at the success screen that it will redo the fight...
 it needs to just not save my guy dying and redo the fight'). BUILD 12/14o - A FIGHT COUNTS ONLY ON THE MAP, SEEN FROM HIS LATE SAVE AT THE

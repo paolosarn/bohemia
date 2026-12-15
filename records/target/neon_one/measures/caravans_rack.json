@@ -1,0 +1,820 @@
+{
+ "id": "caravans_rack",
+ "size": [
+  126,
+  373
+ ],
+ "origin": [
+  51,
+  336
+ ],
+ "files": {
+  "day": "caravans_rack_day.webp",
+  "night": "caravans_rack_night.webp"
+ },
+ "ppm": 42.916666666666664,
+ "tilt": 45.0,
+ "screens": [
+  {
+   "kind": "digits",
+   "words": "neon.caravans.price",
+   "rgb": [
+    255,
+    176,
+    60
+   ],
+   "rect": [
+    14.5,
+    245.4,
+    73.0,
+    9.4
+   ]
+  }
+ ],
+ "leds": [
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 0,
+   "bay": 0,
+   "of": 3,
+   "at": [
+    11.9,
+    335.6
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 1,
+   "bay": 0,
+   "of": 3,
+   "at": [
+    14.5,
+    335.6
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 2,
+   "bay": 0,
+   "of": 3,
+   "at": [
+    17.1,
+    335.6
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 0,
+   "bay": 1,
+   "of": 3,
+   "at": [
+    31.3,
+    335.6
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 1,
+   "bay": 1,
+   "of": 3,
+   "at": [
+    33.8,
+    335.6
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 2,
+   "bay": 1,
+   "of": 3,
+   "at": [
+    36.4,
+    335.6
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 0,
+   "bay": 2,
+   "of": 3,
+   "at": [
+    50.6,
+    335.6
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 1,
+   "bay": 2,
+   "of": 3,
+   "at": [
+    53.1,
+    335.6
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 2,
+   "bay": 2,
+   "of": 3,
+   "at": [
+    55.7,
+    335.6
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 0,
+   "bay": 3,
+   "of": 3,
+   "at": [
+    69.9,
+    335.6
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 1,
+   "bay": 3,
+   "of": 3,
+   "at": [
+    72.5,
+    335.6
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 2,
+   "bay": 3,
+   "of": 3,
+   "at": [
+    75.0,
+    335.6
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 0,
+   "bay": 4,
+   "of": 3,
+   "at": [
+    89.2,
+    335.6
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 1,
+   "bay": 4,
+   "of": 3,
+   "at": [
+    91.8,
+    335.6
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 2,
+   "bay": 4,
+   "of": 3,
+   "at": [
+    94.3,
+    335.6
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 0,
+   "bay": 5,
+   "of": 3,
+   "at": [
+    11.9,
+    309.8
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 1,
+   "bay": 5,
+   "of": 3,
+   "at": [
+    14.5,
+    309.8
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 2,
+   "bay": 5,
+   "of": 3,
+   "at": [
+    17.1,
+    309.8
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 0,
+   "bay": 6,
+   "of": 3,
+   "at": [
+    31.3,
+    309.8
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 1,
+   "bay": 6,
+   "of": 3,
+   "at": [
+    33.8,
+    309.8
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 2,
+   "bay": 6,
+   "of": 3,
+   "at": [
+    36.4,
+    309.8
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 0,
+   "bay": 7,
+   "of": 3,
+   "at": [
+    50.6,
+    309.8
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 1,
+   "bay": 7,
+   "of": 3,
+   "at": [
+    53.1,
+    309.8
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 2,
+   "bay": 7,
+   "of": 3,
+   "at": [
+    55.7,
+    309.8
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 0,
+   "bay": 8,
+   "of": 3,
+   "at": [
+    69.9,
+    309.8
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 1,
+   "bay": 8,
+   "of": 3,
+   "at": [
+    72.5,
+    309.8
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 2,
+   "bay": 8,
+   "of": 3,
+   "at": [
+    75.0,
+    309.8
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 0,
+   "bay": 9,
+   "of": 3,
+   "at": [
+    89.2,
+    309.8
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 1,
+   "bay": 9,
+   "of": 3,
+   "at": [
+    91.8,
+    309.8
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 2,
+   "bay": 9,
+   "of": 3,
+   "at": [
+    94.3,
+    309.8
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 0,
+   "bay": 10,
+   "of": 3,
+   "at": [
+    11.9,
+    284.1
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 1,
+   "bay": 10,
+   "of": 3,
+   "at": [
+    14.5,
+    284.1
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 2,
+   "bay": 10,
+   "of": 3,
+   "at": [
+    17.1,
+    284.1
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 0,
+   "bay": 11,
+   "of": 3,
+   "at": [
+    37.7,
+    284.1
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 1,
+   "bay": 11,
+   "of": 3,
+   "at": [
+    40.3,
+    284.1
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 2,
+   "bay": 11,
+   "of": 3,
+   "at": [
+    42.8,
+    284.1
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 0,
+   "bay": 12,
+   "of": 3,
+   "at": [
+    63.4,
+    284.1
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 1,
+   "bay": 12,
+   "of": 3,
+   "at": [
+    66.0,
+    284.1
+   ]
+  },
+  {
+   "rgb": [
+    90,
+    255,
+    120
+   ],
+   "blink": "charge",
+   "seg": 2,
+   "bay": 12,
+   "of": 3,
+   "at": [
+    68.6,
+    284.1
+   ]
+  }
+ ],
+ "glows": [
+  {
+   "rgb": [
+    255,
+    160,
+    60
+   ],
+   "r_m": 1.2,
+   "at": [
+    51.0,
+    251.3
+   ],
+   "r_px": 51.5
+  }
+ ],
+ "flames": [],
+ "neon": [],
+ "materials": [
+  {
+   "name": "rubber_black",
+   "rgb": [
+    0.018,
+    0.018,
+    0.02
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "steel_grey",
+   "rgb": [
+    0.16,
+    0.16,
+    0.165
+   ],
+   "metal": 0.6,
+   "emit": false
+  },
+  {
+   "name": "steel_dark",
+   "rgb": [
+    0.05,
+    0.05,
+    0.055
+   ],
+   "metal": 0.5,
+   "emit": false
+  },
+  {
+   "name": "screen_glass",
+   "rgb": [
+    0.008,
+    0.009,
+    0.011
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "concrete",
+   "rgb": [
+    0.32,
+    0.3,
+    0.28
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "battery_case",
+   "rgb": [
+    0.035,
+    0.035,
+    0.04
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "lead_red",
+   "rgb": [
+    0.38,
+    0.03,
+    0.02
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "cable_blue",
+   "rgb": [
+    0.03,
+    0.07,
+    0.2
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "duct_tape",
+   "rgb": [
+    0.34,
+    0.34,
+    0.33
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "plastic_white",
+   "rgb": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_cell",
+   "rgb": [
+    0.012,
+    0.02,
+    0.05
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_cell_faded",
+   "rgb": [
+    0.04,
+    0.06,
+    0.11
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_grid",
+   "rgb": [
+    0.5,
+    0.52,
+    0.55
+   ],
+   "metal": 0.5,
+   "emit": false
+  },
+  {
+   "name": "plank",
+   "rgb": [
+    0.22,
+    0.14,
+    0.08
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "paint_caravans",
+   "rgb": [
+    0.2681,
+    0.2019,
+    0.1422
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "cap_blue",
+   "rgb": [
+    0.03,
+    0.08,
+    0.28
+   ],
+   "metal": 0.0,
+   "emit": false
+  }
+ ],
+ "parts": [
+  "back_bus",
+  "battery",
+  "battery_label",
+  "cable_clip",
+  "clip_blk",
+  "clip_hang",
+  "clip_red",
+  "crack",
+  "feed",
+  "header",
+  "header_glass",
+  "led_bezel",
+  "post",
+  "shelf",
+  "shelf_lip",
+  "shingle",
+  "shingle_rail",
+  "upright"
+ ]
+}
