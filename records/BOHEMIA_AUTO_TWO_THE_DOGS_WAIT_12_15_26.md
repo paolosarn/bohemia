@@ -104,7 +104,23 @@ hires come with no kit on their cards and would fight with fists; the tool gives
   fall in rounds 2 to 4 (Battle Brothers' rule), and mostly die there.
 - STAGED, said so: the same fight with only the five weakest of theirs kept (four raiders and the marksman). AUTO runs with every dog on
   its belt while theirs are free, lets the dogs go when every one of theirs is held, and wins.
-The pictures: records/target/auto_two/ (see s6 for the table of what each glass showed).
+What each glass showed (each run read every turn off the fight as it opened; 'early' is an AUTO LET GO with one of theirs free or his
+men fewer, 'kept' a handler's AUTO turn that opened held with the dog on his belt and kept it):
+
+| glass | fight | result | AUTO let go (round: his v theirs, free) | early | kept | broke loose under a fallen man | dogs dead |
+|---|---|---|---|---|---|---|---|
+| phone upright 390x844 | real | lost | none (never held) | 0 | 0 | 4 | 4 of 4 |
+| phone upright | staged 5 | won | r3 10v2 0, r3 10v1 0, r3 10v1 0, r4 11v1 0 | 0 | 0 | 0 | 0 of 4 |
+| phone sideways 844x390 | real | lost | none | 0 | 0 | 4 | 3 of 4 |
+| phone sideways | staged 5 | won | r3 10v3 0, r3 10v3 0, r4 10v3 0 | 0 | 0 | 1 | 0 of 4 |
+| laptop 1920x1080 | real | lost | none | 0 | 0 | 4 | 2 of 4 |
+| laptop | staged 5 | won | r3 11v1 0, r4 10v1 0, r4 10v1 0, r5 10v0 0 | 0 | 0 | 0 | 0 of 4 |
+
+No page errors on any run. The sheets, one per glass, each three panels (his real fight on AUTO with the dogs on the belts; the staged
+five on AUTO, the dogs waiting; the staged five held, a dog let go, the phone saying the dog is loose and its collar stays in the
+ACCESSORY): records/target/auto_two/THE_DOGS_WAIT_PHONE_PORTRAIT.png, THE_DOGS_WAIT_PHONE_LANDSCAPE.png, THE_DOGS_WAIT_WIDESCREEN.png
+(tools/bohemia_auto_two_the_dogs_sheet.py). The fight's look is as the other lanes left it; nothing on the glass changed but when the
+dog goes.
 
 ## s5. GATES
 
