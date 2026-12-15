@@ -74,8 +74,15 @@
           }
           x += 0.6 + r() * 1.9;   /* the gap to the next knot */
         }
+        /* a narrow pit: the rest join the widest gaps, one a gap, so the rim holds as many as it always did */
+        while (n < quota) {
+          var xs = at.filter(function (p) { return p.row === row; }).map(function (p) { return p.x; }).concat([-0.3, W + 0.25]).sort(function (a2, b2) { return a2 - b2; }), bi = 0, bg = -1;
+          for (var gi = 1; gi < xs.length; gi++) if (xs[gi] - xs[gi - 1] > bg) { bg = xs[gi] - xs[gi - 1]; bi = gi; }
+          if (bg < 0.9) break;
+          at.push({ x: (xs[bi] + xs[bi - 1]) / 2 + (r() - 0.5) * 0.1, y: y0 - r() * 0.09, row: row, talk: 0 }); n++;
+        }
       };
-      knots(1, -0.11 - UP, Math.round(N_FRONT * (1 - GAP_FRONT)));
+      knots(1, -0.11 - UP, Math.round(N_FRONT * (1 - GAP_FRONT)) - 2);   /* two fewer at the rail than the even line had: the gaps are the point */
       knots(0, -0.35 - UP, Math.round(N_BACK * (1 - GAP_BACK)));
     }
     [0.15, 0.95].forEach(function (f) { at.push({ x: -0.62 - r() * 0.1, y: H * f + 0.5 - UP, row: 2, end: 'W' }); at.push({ x: W + 0.62 + r() * 0.1, y: H * f + 0.5 - UP, row: 2, end: 'E' }); });
