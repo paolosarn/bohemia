@@ -29,6 +29,7 @@ QUEUED, open in a turn where Paolo is present (create_session needs his approval
 
 The coordinator checks from his late save: node tools/bohemia_coordinator_late_save_eyes.js <profile> <outdir> <steps.json>.
 
+## OPENED 12/15 22:19 UTC: MARKERS ONE session_01GKDyuwkhTyQbzRutTAwwvK (ask 1229, the map's slop markers; owns the markers, SLOP HUNT MAP told to leave them in its record).
 ## OPENED 12/15 21:46 to 22:08 UTC: THE SLOP HUNT (ask 1226): SLOP HUNT MAP session_01GKDyuwbCDffeB3D3dSmDPL, SLOP HUNT TOWNS session_01GKDyuvoQePJSG4zxvLn1yV, SLOP HUNT FIGHT session_01GKDyuv62kDvUFEUust59V2, SLOP HUNT SCREENS session_01GKDyuuCpkxKNBYxQqxi1Z5 (two create calls lost to worker restarts and re-sent after list_sessions showed them absent). SMOOTH TWO session_01GKDyuu5vGcqzzBzGwbq5Sn (rule 662 f g: transitions, text, counters; asks 1227, 1228). SPEED ONE session_01GKDyuuwsMzUhdx9148DueV (the freezes, ask 1221; his 'dont fix now' overtaken by 1227). LIVE: 12/15u CART TWO, a cart is never pushed by nobody.
 ## OPENED 12/15 21:42 UTC: GRIP ONE session_01GKDyusH1iXXuQNpnJhzMy3 (ask 1225, weapons in the hand, two-handed poses; shares the rigs with SMOOTH ONE).
 ## OPENED 12/15 21:32 UTC: SMOOTH ONE session_01GKDyuwXRW9RLBomN8kSTH1 (rule 662, his "smooth a", asks 1222, 1224).
