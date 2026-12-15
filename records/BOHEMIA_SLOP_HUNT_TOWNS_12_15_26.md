@@ -1,0 +1,48 @@
+# THE SLOP HUNT, TOWNS (12/15/26), the scorecard
+
+Paolo 12/15 (ask row 1226): 'BRO IS IT POSSIBLE YOU JUST FR HUNT DOWN ALL THE DOGSHIT AI SLOP IN THE GAME TO CLEAN IT UP HOLY FUCK
+THAT WOULD BE FUCKING NICE'. Four hunters, one per area: MAP, TOWNS (this record), FIGHT, SCREENS.
+AREA: every settlement screen (the thirteen main towns, the smaller places, his place): the buildings and their signs, the people and
+where they stand, props and stalls, the keepers and what they say, the hall, the barber, the clinic, the bar, the prizefighter, the
+pit, scavenging's way in, the night camera on his place.
+Gate: gates/slop_hunt_towns_gate.js (THE SLOP HUNT, TOWNS in the suite), one leg per class fixed, each with a planted red.
+Pictures: records/slop_hunt_towns/.
+
+## THE CHECKLIST, FROM HIS OWN WORDS
+
+Read from every row of records/BOHEMIA_EVERYTHING_HE_ASKED_10_24_26.md where he called something slop, AI, dogshit, ugly, fake, ghost,
+invisible, floating, cluttered, empty, confusing or not making sense (124 rows touch a town; the ones that set a kind are named), and
+his standing screen laws (records/BOHEMIA_HIS_STANDING_SCREEN_LAWS_12_12_26.md).
+
+| Kind | His words that set it |
+|---|---|
+| K1 THINGS THAT CANNOT PHYSICALLY BE (a body in a pose no person stands in, a roof off its walls, a sign through a tent) | 1195 'not looking pysically possible'; 1210 'look at this fucking ai slop' (the stall on the freeway deck) |
+| K2 DRAWN OVER OR UNDER THE WRONG THING | 1210 the stall drawn on top of the freeway; 414 a town cut by a straight line |
+| K3 FLOATING OR INVISIBLE PEOPLE AND PROPS | 1179, 1193 'my people are invisible'; 1208 'pushed by nobody a ghost'; 721 'buildings float on top'; 1090, 1153 'floating garages' |
+| K4 PLACEHOLDERS: a dark box with a word, a sign on a stick, a silhouette icon standing in for a thing | 1112 'a black sign with a black stick underneath... It can never happen like this ever again'; 634(a); screen law 13 |
+| K5 TEXT THAT SAYS NOTHING, OR TOO MUCH | 1160 'so much description for nothing'; 1223 'way too much extra bullshit text'; 643, 661 |
+| K6 MADE-UP NUMBERS, ROWS OF BARE NUMBERS | 1206 'thse pretend asss numbers'; 1178 'rows of bare numbers that say nothing' |
+| K7 AN INTERNAL KEY ON THE GLASS | 1214, 1215 'church delivery to custom' |
+| K8 A PICTURE THAT DOES NOT MATCH ITS NEIGHBOURS, AN OLD ASSET | 1173 'old ass 2d asset'; 634(d); screen law 15 |
+| K9 EMPTY OR CRAMMED GLASS | 1220 'why is the left side of the screen so empty'; 789 'no one was walking around'; 772 'so freaking confusing' |
+| K10 WORDS A SPEAKER WOULD NOT SAY | 1102 'asking people who they are'; 1214 'Hey! We're the Church delivery to Custom' |
+
+## THE WALK
+
+His late save (day 52, 44,000 batteries, ten killers; tools/bohemia_coordinator_late_save_eyes.js) on the demo, all thirteen main towns
+opened one after another (Anarchists, Blues, Caravans, Cartel, Church, Colorful, Homeless, Mob, Network, Reds, Remnants, Trades,
+Volunteers), on the phone upright (390 x 844), the phone on its side (844 x 390) and the laptop (1920 x 1080). Every picture was looked
+at, then cut close where something read wrong.
+
+## THE FINDS
+
+| # | Kind | Where | What | Status |
+|---|---|---|---|---|
+| 1 | K1 | Caravans, upright (every town) | A townsman in the crowd by the bar stands with BOTH ARMS STRAIGHT OUT, a mannequin's T. The cause, measured: the stretch idle opens and closes on its stretch_h key, both arms level with the shoulders, held two keys (a third of a second) on all eight facings; on the sheets that key is 84 px wide where a standing man is 28 to 34. Picture 01. | FIXED, BUILD 12/15y: a town never deals the stretch (the look, roll, scratch, smoke, lean and strap stay; the breath between them stays), for the folk at the doors, the crowd, the post, his own man walking the town and his place's people. Gate T1/T2/T3, planted P1. |
+| 1b | K1 | the stretch idle's own sheet (the camp, the fight board, anywhere else it is dealt) | The same arms-out key is drawn on every screen that deals the stretch with no filter (the camp's men: slices/bohemia_camp_look.js idles null). | FOR SMOOTH ONE / ANIMATION: the stretch's first and last key want an in-between that is not the bind pose (arms rising from the sides, elbows soft), or the key cut; the town no longer asks for it either way. |
+| 2 | K1 | Church, every picture (wide, tall, both sides, day and night) | The bell tower's cap is drawn as a flat square wider than the tower, with a pale slab floating off its east side over the plaza: the roof is not on its walls. Baked in the town's render (church_small in tools/bohemia_cook_every_town_its_own_screen_10_25_26.py, the tcap ridge roof). Picture 02. | OPEN, this lane's next batch. |
+| 3 | K1 | Trades, every picture | The clinic tent: a hanging sign's pole drops from the gantry beam straight through the tent's roof, a pink board hung inside the canvas. Picture 03. | OPEN, this lane's next batch. |
+| 4 | K4, K9 | Trades, Homeless (the kennel) | The kennel's runs stand empty and a black dog SILHOUETTE on a post stands in for the dogs. The kennel sells real dogs (its shelf is S.stock.kennel). Picture 04. | OPEN, this lane's next batch (the kennel's own dogs in its runs, the silhouette gone). |
+| 5 | K4 | Colorful, Homeless, Trades (the camps) | Signs on sticks: the clinic's green cross on a black board on a black stick in front of its tent, the barber's scissors board on a stick behind his chair, the bar's cocktail glass on a post behind the live-drawn bar. Made by COOK EIGHT (12/4) before rule 634 (12/13) said never again. Picture 05. | OPEN, this lane's next batch. |
+| 6 | K2 | Anarchists, the laptop (and any town whose corner the freeway deck crosses) | The bar (the plank on two drums, its bottles, coolers and barman) is drawn ON the freeway deck at the top left. Picture 06. | FOR BOWL THREE (ask row 1210, the deck over the stall; running). |
+| 7 | K9 | Anarchists, the laptop, the first town opened after boot | The town drew black for 9 s with only the phone and DESI's card. | NOT REPRODUCED: three more opens on the laptop drew the town by 5 s (two browsers were running on four cores the first time). |

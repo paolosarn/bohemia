@@ -12427,6 +12427,13 @@ GATES = [
      "on open ground (E2p PLANTED the run-on cut away, red); E2r no ring road runs into the board where it has none; E3 a drawn end has its barrier, a walled-in piece no way out; E4 the before "
      "(goes_somewhere false) has both; E5 no two boards the same, never fewer than before, 20 x 15 tiles of 12 m; E6 nothing threw. "
      "About 1 min", True),
+    ('THE SLOP HUNT, TOWNS', ['node', 'gates/slop_hunt_towns_gate.js'],
+     "SLOP HUNT TOWNS 12/15, ask row 1226 (Paolo 12/15: 'BRO IS IT POSSIBLE YOU JUST FR HUNT DOWN ALL THE DOGSHIT AI SLOP IN THE GAME TO "
+     "CLEAN IT UP'). One leg per class of slop fixed on the settlement screens, each with a planted red; the scorecard is "
+     "records/BOHEMIA_SLOP_HUNT_TOWNS_12_15_26.md. T NOBODY IN A TOWN STANDS IN A T-POSE: T1 the town never deals the stretch idle (its "
+     "stretch_h key is both arms level, the bind pose to the eye) and every bare idle call carries the town's list; T2 the reason still "
+     "stands on the sheets; T3 Caravans on the demo upright, 12 s of every idle its people play recorded at the player: no stretch, three "
+     "kinds or more. P1 the stretch dealt again (wait: null) red on T1. About 60 s (--static 1 s)", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

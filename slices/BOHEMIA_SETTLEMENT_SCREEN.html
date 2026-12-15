@@ -3828,7 +3828,7 @@ function homeFeedPaint(now, fr){
     var I = window.BohemiaIdles, fc = null, z = q.h / (B.FIG_H || 108), seed = 'home:' + (q.p.name || q.p.look);
     try{ if(I && I.has && I.has(q.p.look)){ var fi = Math.max(0, I.DIRS.indexOf(q.face || 'S')), W2 = q.p.works ? HOME_WORK[q.p.works] : q.p.staffHome && q.p.act ? { act: q.p.act } : q.job ? { act: 'stall' } : null;   /* STAFF 2: a camp person at his trade; HOME BASE 5: one who lives there at the build he works */
       if(W2 && I.activity) fc = I.activity(q.p.look, seed, now, fi, { act: W2.act });
-      if(!fc) fc = I.frame(q.p.look, seed, now, fi, { set: 'bare' }); } }catch(e){ fc = null; }
+      if(!fc) fc = I.frame(q.p.look, seed, now, fi, { set: 'bare', idles: NO_T_IDLES }); } }catch(e){ fc = null; }   /* SLOP HUNT TOWNS: never the stretch */
     var s = fc ? null : B.standing(q.p.look, q.face && B.TURNS && B.TURNS.indexOf(q.face) >= 0 ? q.face : 'S'); if(!fc && (!s || !s.im)){ late = true; return; }
     /* __ONCE_AND_IN_THE_GROUND__ (rule 479(a)): a person stands ON the lot: his own shadow on its ground, in the footage's light (the
        sodium heads above and behind the lots throw it short and forward), never a figure pasted over the picture */
@@ -5927,9 +5927,17 @@ function duskMake(r){
    keeper's trade leans his choice (the barber smokes, the bar leans, the lot scratches). The pictures are his gang's 3D man
    rendered the fight's way (slices/rig_idles), the same model PORTRAIT made his talking head from, at the same metres; he
    keeps his beat-by-beat turn. Until his pictures are in, the still, exactly as before. ==== */
+/* SLOP HUNT TOWNS 12/15 (ask row 1226, Paolo: 'HUNT DOWN ALL THE DOGSHIT AI SLOP'): NOBODY IN A TOWN STANDS IN A T-POSE. The stretch
+   idle opens and closes on stretch_h, both arms straight out level with the shoulders, held two keys (a third of a second) on every
+   facing: measured on its sheet, the cell 84 px wide where a standing man is 28, the modeller's bind pose to the eye. Seen in
+   Caravans upright, a townsman in the crowd by the bar with his arms out like a mannequin. A town never deals the stretch (the
+   look, the roll, the scratch, the smoke, the lean and the strap stay; the breath between them stays); his own man in town, the
+   folk at the doors, the crowd, the post and his place's people the same (NO_T_IDLES). The sheet's own key is SMOOTH ONE's and
+   ANIMATION's (written in records/BOHEMIA_SLOP_HUNT_TOWNS_12_15_26.md); gate: gates/slop_hunt_towns_gate.js T1. */
+var NO_T_IDLES = ['look','roll','scratch','smoke','lean','strap'];
 var IDLE_BY_CLIP = { look:['look','roll','strap','scratch'], lean:['lean','smoke','look'], smoke:['smoke','lean','look'],
-  scratch:['scratch','stretch','look','roll'], beckon:['look','roll','strap','scratch'], trade:['look','roll','strap','scratch'],
-  wait:null, greet:['look','roll','stretch','strap'] };
+  scratch:['scratch','look','roll'], beckon:['look','roll','strap','scratch'], trade:['look','roll','strap','scratch'],
+  wait:NO_T_IDLES, greet:['look','roll','strap'] };
 var IDLE_DUSK = {};
 /* ==== __THE_ARMOUR_HE_WEARS_SHOWS__ (CHARACTER [the armour he wears shows], rule 272, Paolo 10/26: 'the good armour I have on
    me doesn't show, like a police helmet'): one of yours wears his helmet and his body armour here as in the fight and on his
@@ -5949,7 +5957,7 @@ function idlePerson(p, now, k, s, H){   /* his idle picture as a draw, laid in d
   if(q){ p.doing = 'activity'; }
   else if(p.crewMan) p.doing = I.has(p.look) ? 'idle' : 'still';
   if(!q && !I.has(p.look)) return null;
-  if(!q) q = I.frame(p.look, 'settle:' + S.place.name + ':' + (p.keeper ? p.k : p.post ? 'p' + p.rid : 'c' + p.slot), now, f, { set: 'bare', idles: IDLE_BY_CLIP[p.clip] || null });
+  if(!q) q = I.frame(p.look, 'settle:' + S.place.name + ':' + (p.keeper ? p.k : p.post ? 'p' + p.rid : 'c' + p.slot), now, f, { set: 'bare', idles: IDLE_BY_CLIP[p.clip] || NO_T_IDLES });   /* SLOP HUNT TOWNS: never the stretch */
   if(!q) return null;
   p.idle = q.kind;
   return function(){
@@ -6205,7 +6213,7 @@ function leadItem(items, s, now){
   var R = leadRig(), L = R && R.looks[LEAD.look]; if(!L) return;
   if(!LEAD.im || LEAD.file !== L.file){ if(LEAD.im) BohemiaSheets.release(LEAD.im); LEAD.file = L.file; LEAD.im = BohemiaSheets.ask('fight_rig/' + L.file); LEAD.dusk = null; }   /* __THE_SHEET_SHIPS_ONCE__ (PLUMBER 14, rule 512): his sheet's atlas, a handle */
   var z = leadZ() * s, fx = view.ox + LEAD.x*s, fy = view.oy + LEAD.y*s, H = personH()*s, f = LEAD.face, I = window.BohemiaIdles;
-  var q = (!LEAD.walking && !view.still && I && I.has && I.has(LEAD.look)) ? I.frame(LEAD.look, 'lead:' + S.place.name, now, f, {set:'bare', since:LEAD.since}) : null;
+  var q = (!LEAD.walking && !view.still && I && I.has && I.has(LEAD.look)) ? I.frame(LEAD.look, 'lead:' + S.place.name, now, f, {set:'bare', since:LEAD.since, idles:NO_T_IDLES}) : null;   /* SLOP HUNT TOWNS: never the stretch */
   if(q){ items.push({y:LEAD.y, lead:true, draw:function(){ var img = q.img;
       if(view.night){ var d = IDLE_DUSK[img.src]; if(!d) d = IDLE_DUSK[img.src] = duskOf({im:img}); img = d; }
       cx.fillStyle = 'rgba(0,0,0,.3)'; cx.beginPath(); cx.ellipse(fx, fy, H*.17, H*.05, 0, 0, 7); cx.fill();
