@@ -83,7 +83,9 @@
   }
 
   /* ---------- 1. A FIGHT WON: the beasts that died lie where they fell ---------- */
+  var JUST = { kill: null, people: null, at: 0 };   /* HARVEST ONE: the kill and the tarp the fight that just ended made (its harvest takes them) */
   function fightHome(d) {
+    JUST = { kill: null, people: null, at: now() };
     var o = (d && d.outcome) || {};
     if (o.withdrew || o.arena || o.retreated || !(o.victory || o.result === 'win')) return null;   /* he ran, he lost, or the pit: no kill */
     var at = d.at && d.at.gx != null ? [d.at.gx | 0, d.at.gy | 0] : null; if (!at) { try { at = [city.x | 0, city.y | 0]; } catch (e) { return null; } }
@@ -96,12 +98,12 @@
        gore (the 388 attitude: 'they fed us'); a fight with nobody of theirs dead leaves none */
     if (men > 0 && V('people.kg_a_man', 0) > 0) { var sp = spotNear(at[0], at[1], ++s.n + 3);
       var cp = { id: 'k' + s.n, at: sp, kind: 'people', people: true, faction: null, n: men, by: { people: men }, goods: [{ what: 'mystery', kg: Math.round(men * V('people.kg_a_man', 70) * V('people.meat_share', V('meat_share', 0.45))) }], born: now(), age: 0, want: false };
-      s.list.push(cp); LAST.born.push({ id: cp.id, n: men, people: true, at: sp.slice() }); if (LAST.born.length > 12) LAST.born.shift(); }
+      s.list.push(cp); JUST.people = cp.id; LAST.born.push({ id: cp.id, n: men, people: true, at: sp.slice() }); if (LAST.born.length > 12) LAST.born.shift(); }
     if (!n) { if (men > 0) { if (s.list.length > 12) s.list.splice(0, s.list.length - 12); save(); try { render(); } catch (e) {} } return null; }
     var top = Object.keys(by).sort(function (a, b) { return kindRow(b).kg * by[b] - kindRow(a).kg * by[a]; })[0];
     var spot = spotNear(at[0], at[1], ++s.n);
     var c = { id: 'k' + s.n, at: spot, kind: top, faction: kindRow(top).faction, n: n, by: by, goods: goodsOf(by), born: now(), age: 0, want: false };
-    s.list.push(c); if (s.list.length > 12) s.list.splice(0, s.list.length - 12);
+    s.list.push(c); JUST.kill = c.id; if (s.list.length > 12) s.list.splice(0, s.list.length - 12);
     LAST.born.push({ id: c.id, n: n, by: by, at: spot.slice(), bodies: !!bodies }); if (LAST.born.length > 12) LAST.born.shift();
     save(); try { render(); } catch (e) {}
     return c;
@@ -110,7 +112,52 @@
      fight is taken where it lies, the same hour, no walk */
   root.addEventListener('message', function (ev) { var d = ev && ev.data; if (!d || d.type !== 'BOHEMIA_BUTCHER') return;
     setTimeout(function () { try { var L = st().list, c = L[L.length - 1]; if (c) take(c.id); } catch (e) { root.__CARCASS_ERR = String(e && e.message || e); } }, d.wait | 0 || 400); });
-  root.addEventListener('message', function (ev) { var d = ev && ev.data; if (!d || d.type !== 'BOHEMIA_CITY_COMBAT_END') return; try { if (DATA) fightHome(d); else setTimeout(function () { try { fightHome(d); } catch (e) {} }, 1500); } catch (e) { root.__CARCASS_ERR = String(e && e.message || e); } });
+  root.addEventListener('message', function (ev) { var d = ev && ev.data; if (!d || d.type !== 'BOHEMIA_CITY_COMBAT_END') return;
+    var hv = d.outcome && d.outcome.harvest && !root.__HARVEST_AT_THE_MAP_OFF ? d.outcome.harvest : null;   /* HARVEST ONE: the gate's planted before (never set by the game) */
+    try { if (DATA) { fightHome(d); if (hv) harvestTake(hv); } else setTimeout(function () { try { fightHome(d); if (hv) harvestTake(hv); } catch (e) {} }, 1500); } catch (e) { root.__CARCASS_ERR = String(e && e.message || e); } });
+
+  /* ==== __THE_HARVEST__ (HARVEST ONE 12/15/26; VAMILY rule 648, ask row 1184; rule 646) ====
+     PAOLO 12/15: 'anytime you kill anything that's living maybe at the end screen like there's [loot] and there's camp and like maybe
+     there could be like a harvest meat button... if you just wanna harvest you don't wanna like open up the whole camp'.
+     The end screen's HARVEST (slices/BOHEMIA_SPOILS_SCREEN.html __THE_HARVEST__) played the field dressing and showed what it gives,
+     WRITING NOTHING (rule 646). Its plan rides here with the fight's end (the shell's nfHome puts it in outcome.harvest) and is taken
+     at once, in the same message as the kill is made and before the save that commits the fight (engine/bohemia_fight_start.js home):
+     the minutes come off the map's own clock (advance: the world steps with them, as the kill's hour does), the plan's cuts go in the
+     stash with their clock (cutItem: it turns in about a day; eaten first at nightfall, smoked by the cook, sold at any stall), its
+     hides as ECONOMY's HIDES, the sacks only when he said THEM TOO; whatever the plan did not carry stays on the kill (the map's own
+     one-tap kill, rule 522); a kill harvested whole is gone from the map. The first harvest is kept (told.harvest): SKIP from then on.
+     records/target/bb/harvest.json; the gate: gates/the_harvest_gate.js. ==== */
+  var HDATA = null;
+  fetch('../records/target/bb/harvest.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { HDATA = j; }).catch(function () {});
+  function harvestTake(P) {
+    if (!P || !P.v || !DATA) return null;
+    var s = st(), out = { mins: Math.max(0, P.mins | 0), cuts: 0, hides: 0, sacks: 0, left: 0, at: now(), people: !!P.people, kill: JUST.kill, tarp: JUST.people };
+    if (out.mins > 0) try { if (typeof advance === 'function') advance(out.mins); } catch (e) {}
+    var c = JUST.kill ? byId(JUST.kill) : null, cp = JUST.people ? byId(JUST.people) : null, b = bagGet(), room = bagRoom();
+    var label = P.label || (c ? String(kindRow(c.kind).label || 'beast') : 'beast'), kgMeat = 0;
+    (P.cuts || []).forEach(function (kg) { if (room <= 0) { out.left++; return; } b.push(cutItem('meat', label, +kg || kgCut({ what: 'meat' }), P.top || (c && c.kind) || null)); room--; out.cuts++; kgMeat += +kg || 0; });
+    for (var i = 0; i < (P.hides | 0); i++) { var it = room > 0 ? hideItem(P.good || V('hide.good', 'hides')) : null; if (!it) { out.left++; continue; } b.push(it); room--; out.hides++; }
+    if (P.people) (P.sacks || []).forEach(function (kg) { if (room <= 0) { out.left++; return; } b.push(cutItem('mystery', 'people', +kg || kgCut({ what: 'mystery' }))); room--; out.sacks++; });
+    bagPut(b);
+    /* the kill: what he took leaves it; the rest stays for a tap on the map (rule 522) */
+    if (c) { var keep = [];
+      (c.goods || []).forEach(function (g) {
+        if (g.what === 'meat') { var want = cutsOf(g), took = Math.min(want, out.cuts); if (took < want) keep.push({ what: 'meat', kg: Math.round(g.kg * (want - took) / want) }); }
+        else if (g.what === 'hide') { var nh = Math.max(0, (g.n | 0) - out.hides); if (nh > 0) keep.push({ what: 'hide', good: g.good, n: nh }); }
+        else keep.push(g); });
+      c.goods = keep; c.want = false; if (!keep.length) s.list = s.list.filter(function (q) { return q !== c; }); }
+    if (cp && P.people) { var gp = (cp.goods || [])[0], wantP = gp ? cutsOf(gp) : 0;
+      if (gp && out.sacks < wantP) cp.goods = [{ what: 'mystery', kg: Math.round(gp.kg * (wantP - out.sacks) / wantP) }]; else s.list = s.list.filter(function (q) { return q !== cp; }); }
+    s.told = s.told || {}; s.told.harvest = s.told.harvest || now(); s.told.harvests = (s.told.harvests | 0) + 1;
+    if (P.asked) s.told.asked = (s.told.asked | 0) + 1;
+    if (P.people) { s.told.people = (s.told.people | 0) + 1; if (P.refuse && P.refuse.length) s.told.refused = (s.told.refused || []).concat(P.refuse).slice(-24); }
+    save();
+    LAST.harvested = out; LAST.harvests = (LAST.harvests || []).concat([out]).slice(-12);
+    try { if (typeof billPublish === 'function') billPublish(); } catch (e) {} try { if (typeof updHud === 'function') updHud(); } catch (e) {} try { if (typeof root.__barPaintRead === 'function') root.__barPaintRead(); } catch (e) {}
+    try { render(); } catch (e) {}
+    return out;
+  }
+  /* ==== end __THE_HARVEST__ ==== */
 
   /* ---------- 2. THE CLOCK: a kill nobody takes is gone after two game days, with no clock shown ---------- */
   function tick(mins) {
@@ -422,6 +469,7 @@
     /* WORLD 21 12/4: the kill a job sends him to (the meat's THE KILL, slices/bohemia_gate_stand.js) is this same picture, at the same
        scale and fade, never a second drawing of a beast on its side (rule 495(b)); null far out, where the dead are not drawn */
     heapAt: function (faction, sx, fy) { var ms = mapScale(); if (ms.a <= 0) return null; var ga = g.globalAlpha; g.globalAlpha = ga * ms.a; try { return heap({ faction: faction }, sx, fy, k() * ms.z); } finally { g.globalAlpha = ga; } },
+    /* HARVEST ONE (rule 648): the end screen's harvest, taken with the fight's end; its numbers for the shell */ harvestTake: harvestTake, harvestData: function () { return HDATA; }, just: function () { return JUST; },
     /* reading, for the gate */
     data: function () { return DATA; }, ready: function () { return !!DATA && !!STALLP; }, state: function () { return st(); }, goodsOf: goodsOf, hideItem: hideItem, foodOf: foodOf, last: function () { return LAST; },
     hits: function () { return HITS.slice(); }, sky: function () { return { px: SKY.cv ? [SKY.cv.width, SKY.cv.height] : null, birds: 0, frames: SKY.frames, ms: SKY.ms, flying: FLY.length }; },

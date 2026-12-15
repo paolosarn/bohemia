@@ -12223,6 +12223,16 @@ GATES = [
      "his lead in the town, a real tap opens the talk at once and he walks, he stops beside the keeper facing him, no leg on a building and "
      "no turn past an eighth, W5 a sheet the whole glass tall leaves the town put (no band; a sheet with room above it still slides the "
      "town up), a finger on a man in the crowd, the company's lead without YOU, nothing threw. Green 8/0 on 12/14. About 2 min", True),
+    ('THE HARVEST', ['node', 'gates/the_harvest_gate.js'],
+     "HARVEST ONE gate, 12/15, VAMILY rule 648, ask row 1184, with rules 388, 522 and 646 (PAOLO 12/15: 'maybe there could be like a harvest "
+     "meat button... make it awesome and don't give me ugly ass UI'). MEASURED before: the end screen had LOOT ALL, MAKE CAMP and LEAVE; the "
+     "kill went on the map only once he was home. HOLDS on the end screen, upright: H1 HARVEST beside LOOT ALL only when something living died "
+     "(not machines and kids, not a lost fight, not a beast that ran); H2 the tape plays bleed, open, skin, quarter, cool a step every 1,000 ms "
+     "within 350, drawn and moving, each said by his man, no SKIP the first time, SKIP once the map kept one; H3 the cuts in YOUR STASH with a "
+     "day on their clock and the hide, HARVESTED in place, the minutes in the strip; H4 nothing written on the end screen; H5 'And them?', THEM "
+     "TOO puts sacks in, LEAVE THEM none. In the game from his late save: H6 at the map the cuts and hide in the stash, the clock the fight's "
+     "hour plus the harvest's minutes, the kill gone; H7 a refresh on the end screen after the harvest keeps no cut and hands the fight again. "
+     "PLANTED --plant=button|scene|save|clock each turns its leg red. Record records/BOHEMIA_HARVEST_ONE_THE_HARVEST_12_15_26.md. About 3 min", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).
