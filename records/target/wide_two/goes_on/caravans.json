@@ -1,0 +1,486 @@
+{
+ "name": "Caravans",
+ "slug": "caravans",
+ "seed": 2469,
+ "placed": [
+  {
+   "side": "west",
+   "name": "tyres",
+   "box": [
+    295,
+    218,
+    373,
+    364
+   ],
+   "x": -1.1,
+   "yf": 36.0,
+   "w": 1.8
+  },
+  {
+   "side": "west",
+   "name": "propane",
+   "box": [
+    130,
+    151,
+    259,
+    318
+   ],
+   "x": -4.95,
+   "yf": 37.5,
+   "w": 3.0
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets",
+   "box": [
+    22,
+    917,
+    125,
+    1002
+   ],
+   "x": -7.46,
+   "yf": 14.98,
+   "w": 2.4
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres",
+   "box": [
+    153,
+    623,
+    230,
+    716
+   ],
+   "x": -4.42,
+   "yf": 24.4,
+   "w": 1.8
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets",
+   "box": [
+    419,
+    218,
+    522,
+    304
+   ],
+   "x": 1.78,
+   "yf": 37.99,
+   "w": 2.4
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets",
+   "box": [
+    249,
+    713,
+    352,
+    798
+   ],
+   "x": -2.18,
+   "yf": 21.69,
+   "w": 2.4
+  },
+  {
+   "side": "west",
+   "name": "near_shed",
+   "box": [
+    385,
+    706,
+    531,
+    908
+   ],
+   "x": 1.0,
+   "yf": 18.08,
+   "w": 3.4
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets",
+   "box": [
+    399,
+    443,
+    502,
+    528
+   ],
+   "x": 1.33,
+   "yf": 30.58,
+   "w": 2.4
+  },
+  {
+   "side": "west",
+   "name": "fill_barrier",
+   "box": [
+    350,
+    583,
+    483,
+    642
+   ],
+   "x": 0.17,
+   "yf": 26.82,
+   "w": 3.1
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets",
+   "box": [
+    421,
+    923,
+    524,
+    1008
+   ],
+   "x": 1.83,
+   "yf": 14.76,
+   "w": 2.4
+  },
+  {
+   "side": "east",
+   "name": "tyres",
+   "box": [
+    3106,
+    218,
+    3183,
+    364
+   ],
+   "x": 64.38,
+   "yf": 36.0,
+   "w": 1.8
+  },
+  {
+   "side": "east",
+   "name": "propane",
+   "box": [
+    2938,
+    151,
+    3066,
+    318
+   ],
+   "x": 60.47,
+   "yf": 37.5,
+   "w": 3.0
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets",
+   "box": [
+    2772,
+    292,
+    2875,
+    377
+   ],
+   "x": 56.6,
+   "yf": 35.57,
+   "w": 2.4
+  },
+  {
+   "side": "east",
+   "name": "fill_drums",
+   "box": [
+    2721,
+    624,
+    2927,
+    774
+   ],
+   "x": 55.41,
+   "yf": 22.49,
+   "w": 4.8
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets",
+   "box": [
+    3023,
+    608,
+    3126,
+    694
+   ],
+   "x": 62.46,
+   "yf": 25.13,
+   "w": 2.4
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres",
+   "box": [
+    3131,
+    895,
+    3208,
+    988
+   ],
+   "x": 64.98,
+   "yf": 15.44,
+   "w": 1.8
+  },
+  {
+   "side": "east",
+   "name": "fill_barrier",
+   "box": [
+    2772,
+    541,
+    2905,
+    601
+   ],
+   "x": 56.6,
+   "yf": 28.2,
+   "w": 3.1
+  },
+  {
+   "side": "east",
+   "name": "fill_wreck",
+   "box": [
+    2717,
+    817,
+    2927,
+    946
+   ],
+   "x": 55.32,
+   "yf": 16.8,
+   "w": 4.9
+  },
+  {
+   "side": "east",
+   "name": "fill_barrier",
+   "box": [
+    2727,
+    415,
+    2860,
+    475
+   ],
+   "x": 55.55,
+   "yf": 32.34,
+   "w": 3.1
+  }
+ ],
+ "refused": [
+  {
+   "side": "west",
+   "name": "trailer"
+  },
+  {
+   "side": "west",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_barrier"
+  },
+  {
+   "side": "west",
+   "name": "fill_barrier"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_barrier"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_barrier"
+  },
+  {
+   "side": "west",
+   "name": "fill_barrier"
+  },
+  {
+   "side": "west",
+   "name": "fill_drums"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "west",
+   "name": "fill_barrier"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "west",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_dumpster"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "trailer"
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "east",
+   "name": "near_shed"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_dumpster"
+  }
+ ],
+ "lamps": [],
+ "fires": [],
+ "outlines": [
+  [
+   303,
+   282,
+   366,
+   364
+  ],
+  [
+   129,
+   232,
+   260,
+   319
+  ],
+  [
+   22,
+   934,
+   126,
+   1002
+  ],
+  [
+   160,
+   632,
+   223,
+   717
+  ],
+  [
+   248,
+   730,
+   352,
+   799
+  ],
+  [
+   389,
+   706,
+   527,
+   908
+  ],
+  [
+   399,
+   435,
+   503,
+   529
+  ],
+  [
+   350,
+   578,
+   482,
+   643
+  ],
+  [
+   420,
+   947,
+   524,
+   1009
+  ],
+  [
+   3113,
+   282,
+   3176,
+   364
+  ],
+  [
+   2937,
+   232,
+   3067,
+   319
+  ],
+  [
+   2771,
+   309,
+   2875,
+   378
+  ],
+  [
+   2718,
+   627,
+   2929,
+   775
+  ],
+  [
+   3022,
+   610,
+   3126,
+   694
+  ],
+  [
+   3138,
+   904,
+   3202,
+   988
+  ],
+  [
+   2772,
+   539,
+   2904,
+   601
+  ],
+  [
+   2711,
+   797,
+   2933,
+   947
+  ],
+  [
+   2727,
+   414,
+   2859,
+   475
+  ]
+ ],
+ "renders": {
+  "day": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/caravans_day_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/caravans_day_1.png"
+  ],
+  "night": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/caravans_night_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/caravans_night_1.png"
+  ]
+ }
+}

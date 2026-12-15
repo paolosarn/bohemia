@@ -1,0 +1,493 @@
+{
+ "name": "Trades",
+ "slug": "trades",
+ "seed": 1439,
+ "placed": [
+  {
+   "side": "west",
+   "name": "shed",
+   "box": [
+    232,
+    102,
+    378,
+    303
+   ],
+   "x": -2.57,
+   "yf": 38.0,
+   "w": 3.4
+  },
+  {
+   "side": "west",
+   "name": "heap",
+   "box": [
+    43,
+    296,
+    215,
+    455
+   ],
+   "x": -6.98,
+   "yf": 33.0,
+   "w": 4.0
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets",
+   "box": [
+    372,
+    862,
+    475,
+    948
+   ],
+   "x": 0.69,
+   "yf": 16.76,
+   "w": 2.4
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets",
+   "box": [
+    37,
+    758,
+    140,
+    843
+   ],
+   "x": -7.12,
+   "yf": 20.21,
+   "w": 2.4
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets",
+   "box": [
+    239,
+    772,
+    342,
+    857
+   ],
+   "x": -2.4,
+   "yf": 19.74,
+   "w": 2.4
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres",
+   "box": [
+    58,
+    574,
+    135,
+    667
+   ],
+   "x": -6.63,
+   "yf": 26.0,
+   "w": 1.8
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres",
+   "box": [
+    512,
+    674,
+    590,
+    767
+   ],
+   "x": 3.96,
+   "yf": 22.71,
+   "w": 1.8
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets",
+   "box": [
+    358,
+    715,
+    461,
+    800
+   ],
+   "x": 0.36,
+   "yf": 21.63,
+   "w": 2.4
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets",
+   "box": [
+    359,
+    585,
+    462,
+    670
+   ],
+   "x": 0.39,
+   "yf": 25.9,
+   "w": 2.4
+  },
+  {
+   "side": "east",
+   "name": "shed",
+   "box": [
+    2887,
+    102,
+    3033,
+    303
+   ],
+   "x": 59.29,
+   "yf": 38.0,
+   "w": 3.4
+  },
+  {
+   "side": "east",
+   "name": "heap",
+   "box": [
+    3058,
+    296,
+    3230,
+    455
+   ],
+   "x": 63.27,
+   "yf": 33.0,
+   "w": 4.0
+  },
+  {
+   "side": "east",
+   "name": "fill_bales",
+   "box": [
+    2790,
+    761,
+    3022,
+    951
+   ],
+   "x": 57.03,
+   "yf": 16.66,
+   "w": 5.4
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets",
+   "box": [
+    3093,
+    936,
+    3196,
+    1021
+   ],
+   "x": 64.1,
+   "yf": 14.34,
+   "w": 2.4
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres",
+   "box": [
+    3084,
+    775,
+    3162,
+    868
+   ],
+   "x": 63.89,
+   "yf": 19.38,
+   "w": 1.8
+  },
+  {
+   "side": "east",
+   "name": "fill_drums",
+   "box": [
+    2778,
+    590,
+    2984,
+    741
+   ],
+   "x": 56.74,
+   "yf": 23.59,
+   "w": 4.8
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres",
+   "box": [
+    2674,
+    963,
+    2751,
+    1056
+   ],
+   "x": 54.33,
+   "yf": 13.2,
+   "w": 1.8
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres",
+   "box": [
+    2694,
+    849,
+    2771,
+    942
+   ],
+   "x": 54.79,
+   "yf": 16.94,
+   "w": 1.8
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres",
+   "box": [
+    2679,
+    692,
+    2756,
+    786
+   ],
+   "x": 54.44,
+   "yf": 22.11,
+   "w": 1.8
+  }
+ ],
+ "refused": [
+  {
+   "side": "west",
+   "name": "fill_drums"
+  },
+  {
+   "side": "west",
+   "name": "fill_bales"
+  },
+  {
+   "side": "west",
+   "name": "near_shack"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "west",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "west",
+   "name": "fill_bales"
+  },
+  {
+   "side": "west",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_bales"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "near_shack"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_bales"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_shack"
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_shack"
+  },
+  {
+   "side": "east",
+   "name": "fill_shack"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres"
+  }
+ ],
+ "lamps": [],
+ "fires": [],
+ "outlines": [
+  [
+   236,
+   102,
+   374,
+   304
+  ],
+  [
+   7,
+   226,
+   250,
+   455
+  ],
+  [
+   371,
+   855,
+   475,
+   948
+  ],
+  [
+   239,
+   763,
+   343,
+   858
+  ],
+  [
+   63,
+   588,
+   130,
+   668
+  ],
+  [
+   518,
+   686,
+   584,
+   768
+  ],
+  [
+   357,
+   706,
+   461,
+   801
+  ],
+  [
+   2891,
+   102,
+   3029,
+   304
+  ],
+  [
+   3022,
+   226,
+   3260,
+   455
+  ],
+  [
+   2814,
+   804,
+   2997,
+   951
+  ],
+  [
+   3093,
+   959,
+   3197,
+   1022
+  ],
+  [
+   3091,
+   788,
+   3155,
+   869
+  ],
+  [
+   2777,
+   592,
+   2984,
+   741
+  ],
+  [
+   2681,
+   974,
+   2744,
+   1056
+  ],
+  [
+   2699,
+   863,
+   2766,
+   943
+  ],
+  [
+   2686,
+   704,
+   2749,
+   786
+  ]
+ ],
+ "renders": {
+  "day": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/trades_day_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/trades_day_1.png"
+  ],
+  "night": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/trades_night_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/trades_night_1.png"
+  ]
+ }
+}
