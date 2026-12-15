@@ -1,5 +1,23 @@
 # HARVEST (VAMILY rule 648, ask row 1184) -- written only by this lane, newest first
 
+HARVEST THREE: 12/15 LATEST -- ask row 1218, a bug of VAMILY rule 655 with (b)(c)(e)(f) (Paolo 12/15: 'how come i can harvest some people
+but not all'). BUILD 12/15zd - TEN MEN GIVE TEN MENS MEAT, BUILT, SEEN FROM HIS LATE SAVE ON THE THREE GLASSES, NOT YET IN HIS HANDS. No
+VOTE card (rule 580: a fix he meets playing). Record: records/BOHEMIA_HARVEST_THREE_NO_FLAT_CAP_12_15_26.md.
+DONE: no flat cap in the data or the code (meat_stash.most, people.stash.most, work.most_cuts, people_each gone; engine/bohemia_harvest.js
+cutsFor makes as many bags as the meat needs); the dead men on the same hours as any carcass (work() covers beasts and THEM in one
+schedule; refusers on watch); THE SPOIL CLOCK (harvest.json work.spoil.open_h = 4, at night over keep.night_loss): a body or kill nobody
+reaches in time turns; HARVEST says what died, the kilos, the hours, what fits; the card for every harvest with THEM (the quiet ask moved
+onto the card), NO MEAT / WHY? (carcass.json people.no_meat_why, words why_*), the card's own face strip saying what is left; the end strip
+says what is left in one line; the map keeps the bodies he left under the tarp; THE END SCREEN'S NEW MARK NO LONGER DELETES THE MEAT'S
+CLOCK (markNew; it threw all his meat in the ditch after every fight); the map's one tap: every cut that fits, an hour a cut.
+GATE: gates/the_take_is_the_hours_the_heat_and_the_room_gate.js 13/0 (N1 to N10), planted cap/data/flat/silent/why/tarp/leave red.
+Re-aimed green: THE HARVEST H5 (the ask on the card), THE KILL GOES IN THE STASH K2 (an hour a cut), PRICES SWING HARD S10 (one cut under
+the top job; the whole bison printed). Red on main too, not this lane's: THE SPOILS 'LOOT ALL (a real tap)', OPTIMIZE LOOT S1.
+NEXT (this lane, in order): (1) ECONOMY: a town's appetite a day, the real limit on a whole bison's worth (1,287 at one stew pot);
+(2) the map's kill and tarp keep 48 h whatever the heat, the harvest's spoil clock is 4 h unopened: make them one clock (WORLD's file);
+(3) the map's one tap on the harvest's own hours (load the engine there) instead of an hour a cut; (4) HARVEST TWO's NEXT (1), (3) to (5).
+CHECK FROM HIS LATE SAVE: node tools/bohemia_harvest_three_many_dead_eyes.js <profile> <outdir> [men] [mix 0|1] [night 0|1] [full 0|1].
+
 HARVEST TWO: session_01GKDyutZXRb3xzM5QenbSSx, 12/15 LATEST -- VAMILY rules 654 with (e) and 655 with (f), ask rows 1197 to 1200 (Paolo
 12/15: 'very early in the game you should be able to get a meat harvesting kit... some real research'; 'the timing of the meat harvesting
 should be dynamic very long for one person... if you have a squad of 12 its not as long'; 'remember we are in an economic apolcolypse';
