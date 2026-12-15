@@ -1,5 +1,5 @@
 {
-  "_about": "THE MAN WHO PUNCHES IT OUT OF YOU (PERKS EIGHT, 12/6/26; VAMILY rule 531(c)(d)(e), Paolo 12/6: 'maybe there's someone in town that can reset your perks... they just punch you in the face, and depending on how long you've had a perk, that's how many more batteries it takes for this guy... and maybe you have a debuff for one day'). One man with a face stands in one town for good (531(f)); one punch knocks one perk out of one of your people and the point comes back to spend. Read by engine/bohemia_the_punch.js (the town screen's sheet) beside engine/bohemia_roster.js punchOut/undoPerk (the undo itself) and ours.json perk_punch_out (the price curve and the daze's days: TUNING's and ECONOMY's one table). The design and the research: records/BOHEMIA_PERKS_SEVEN_THE_MAN_WHO_PUNCHES_IT_OUT_12_6_26.md; what was built: records/BOHEMIA_PERKS_EIGHT_THE_PUNCH_BUILT_12_6_26.md. A modder moves him, renames him or changes his words here.",
+  "_about": "THE MAN WHO PUNCHES IT OUT OF YOU (PERKS EIGHT, 12/6/26; VAMILY rule 531(c)(d)(e), Paolo 12/6: 'maybe there's someone in town that can reset your perks... they just punch you in the face, and depending on how long you've had a perk, that's how many more batteries it takes for this guy... and maybe you have a debuff for one day'). One man with a face stands in one town for good (531(f)); one punch knocks one perk out of one of your people and the point comes back to spend; what a man walked in with too, at the dear end (rule 531(g), PUNCH TWO 12/15). Read by engine/bohemia_the_punch.js (the town screen's sheet) beside engine/bohemia_roster.js punchOut/undoPerk (the undo itself) and ours.json perk_punch_out (the price curve and the daze's days: TUNING's and ECONOMY's one table). The design and the research: records/BOHEMIA_PERKS_SEVEN_THE_MAN_WHO_PUNCHES_IT_OUT_12_6_26.md; what was built: records/BOHEMIA_PERKS_EIGHT_THE_PUNCH_BUILT_12_6_26.md. A modder moves him, renames him or changes his words here.",
   "draft": true,
   "stands": {
     "value": { "town": "Mob", "in": ["bar", "train", "clinic"] },
@@ -21,29 +21,29 @@
     "value": {
       "head": { "bar": "AT THE END OF THE BAR", "train": "IN THE CORNER OF THE YARD", "clinic": "BY THE DOCTOR'S DOOR" },
       "row": "KNOCKS OUT A PERK TAKEN BY MISTAKE",
-      "gift_short": "GIFT",
       "intro": "Point at the thing you learned wrong. One punch and it's gone. The longer you've had it, the more it costs.",
       "nobody": "Nobody in your crew has learned anything yet. Come back when they have.",
       "pick": "{PERK} out of {man}? That's {price}. {Man} is slow for a day after. Tap it again and I swing.",
       "pick_you": "{PERK} out of you? That's {price}. You're slow for a day after. Tap it again and I swing.",
+      "pick_gift": "{Man} walked in with {PERK}. That one's in the bone, so it costs the most: {price}. {Man} is slow for a day after. Tap it again and I swing.",
+      "pick_gift_you": "You walked in with {PERK}. That one's in the bone, so it costs the most: {price}. You're slow for a day after. Tap it again and I swing.",
       "short": "That's {price}. You've got {have}. Come back with the rest.",
       "done": "There. {PERK} is gone. {Man} has the point back to spend. Put some ice on that ear.",
       "done_you": "There. {PERK} is gone. You have the point back to spend. Put some ice on that ear.",
-      "free": "Nobody taught {man} that one. I can't punch out what he walked in with.",
-      "free_you": "Nobody taught you that one. I can't punch out what you walked in with.",
       "used": "That one already gave {man} everything it had. Nothing left to knock out.",
       "paid": "That one already paid {man} back. Nothing left to knock out.",
       "card_held": "{man} · HAD IT {days}",
       "under_a_day": "UNDER A DAY",
       "card_held_unknown": "{man} · HAD IT SINCE BEFORE HE KEPT COUNT",
+      "card_held_gift": "{man} · CAME WITH IT: THE TOP PRICE",
       "card_daze": "Then a day slow: {wound}. The point comes back to spend.",
       "card_again": "TAP IT AGAIN TO PUNCH IT OUT",
       "card_hint": "Tap a perk. He tells you the price.",
-      "came_with": "CAME WITH HIM",
       "spent_out": "NOTHING LEFT",
+      "used_short": "USED",
       "have": "YOU HAVE {have}",
       "short_by": "SHORT {short}"
     },
-    "why": "Plain talk (rule 537(c)): short, one point a line, eighth grade; draft:true, WORDS owns the voice (531(g)). The town screen rolls his Spanish now and then like any keeper (BohemiaSpanglish, rule 143a)."
+    "why": "Plain talk (rule 537(c)): short, one point a line, eighth grade; draft:true, WORDS owns the voice (531(g)). The town screen rolls his Spanish now and then like any keeper (BohemiaSpanglish, rule 143a). PUNCH TWO 12/15 (VAMILY rule 531(g) amended, ask row 1203, Paolo 12/15: 'im trying to punch out lone wolf on my main guy and it wont let me i dont like that'): the refusal 'I can't punch out what you walked in with' is DEAD with its keys (free, free_you, came_with, gift_short); a gift is offered like any perk at the top price and he says so (pick_gift, pick_gift_you, card_held_gift: he came with it, the top price, on the card's one held line); a perk with nothing left to knock out (Natural's raise taken, Street School paid) reads used_short on its square."
   }
 }

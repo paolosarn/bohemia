@@ -1,3 +1,9 @@
+PUNCH TWO (punch-two): session_01GKDyuva8h91DM9otBegmGK, 12/15 LATEST -- block handoffs/PUNCH.md. VAMILY rule 531(g) amended, ask row 1203
+(Paolo 12/15: 'im trying to punch out lone wolf on my main guy and it wont let me i dont like that'). BUILD 12/15s - PUNCH OUT WHAT YOU WALKED
+IN WITH: a gift (the Lone Wolf's three, the main man's too) is punched out like any perk at the top price (300), the point back, the same
+one-day daze; the refusal line is deleted; only the stars never change. A sideways phone's card no longer pushes his squares off the sheet.
+Seen in his late save on the three glasses. Gate WHAT HE WALKED IN WITH 23/0 (planted reds bite). TAB: RUN (the Mob's bar; CREW).
+
 HARVEST TWO (harvest-two): session_01GKDyutZXRb3xzM5QenbSSx, 12/15 LATEST -- block handoffs/HARVEST.md. VAMILY rules 654 and 655, ask rows
 1197 to 1200 (Paolo 12/15: 'very early in the game you should be able to get a meat harvesting kit'; 'dynamic meat harvesting times').
 BUILD 12/15m - THE KIT AND THE HOURS: the scrounged field dressing roll at the stall (every town the first four days, scarce after), a

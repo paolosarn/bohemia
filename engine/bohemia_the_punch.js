@@ -11,9 +11,12 @@
              the first of the others it did open); never a camp, never his own place.
      WHO     a person with a face: one of the valley's rolled people (the screen's own stand(), the same man every visit), his name rolled
              like a keeper's by the place (BohemiaNames), the role in the data file.
-     WHAT    one perk a man spent a point on: never a gift his door gave him, never a part's perk (those go with the part), never the
-             stars (531(b)); BohemiaRoster.punchable lists them as his record is saved, with why one cannot go.
-     PRICE   BohemiaRoster.punchPrice (ours.json perk_punch_out: the longer he carried it, the dearer, never past the top).
+     WHAT    one perk of a man's: what he spent a point on AND what he walked in with (his door's gift, the main man's too: PUNCH TWO
+             12/15, VAMILY rule 531(g) amended, ask row 1203, Paolo 12/15: 'im trying to punch out lone wolf on my main guy and it wont
+             let me i dont like that'); never a part's perk (those go with the part), never the stars (531(b));
+             BohemiaRoster.punchable lists them as his record is saved, each with gift (he walked in with it) and why one cannot go.
+     PRICE   BohemiaRoster.punchPrice (ours.json perk_punch_out: the longer he carried it, the dearer, never past the top; a gift at the
+             top, gift_at, because it was his from the start), and he says so (the_punch.json pick_gift).
      TWO TAPS (rule 249, 531(a)): one tap on a perk lights it and he says the trade; a second pays, punches: BohemiaRoster.punchOut (the
              perk off his SAVED record and the point back, where the crew screen and the fight read him), then a day dazed
              (BohemiaCondition.operated with the_punch.json's daze row for ours.json daze_days), never a mark, never death.
@@ -99,7 +102,17 @@
        row is a short one (--u-row1, his face at --u-icon), so it stays on the glass under the yard's picker instead of under the sheet's
        edge (measured: 52 px of row 60 px past a 316 px sheet on a phone on its side) */
     + 'html body #sheet.ns-d2 #punchman{min-height:var(--u-row1,44px)!important;margin-top:4px;padding-top:2px!important;padding-bottom:2px!important}html body #sheet.ns-d2 #punchman canvas{width:var(--u-icon);height:var(--u-icon);flex:0 0 var(--u-icon)}'
-    + 'html body #sheet.ns-d3 #punchman .u-tag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';
+    + 'html body #sheet.ns-d3 #punchman .u-tag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+    /* PUNCH TWO 12/15 (standing screen law 17, measured from his late save on a phone on its side, 844 x 390): with a perk lit his card
+       stood over his squares and pushed them 46 px under the sheet's edge, so the second tap had nothing to land on. On a short, wide
+       glass the card and the squares stand side by side under his head; nothing is cut, no word is hidden */
+    + '@media (max-height:560px) and (min-aspect-ratio:3/2){#punch{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"lab lab" "head head" "card men";column-gap:var(--u-s3);align-items:start}'
+    + '#punch>.u-label{grid-area:lab}#punch>.u-head{grid-area:head}#punch>.pmcard{grid-area:card}#punch>.pmmen{grid-area:men;align-content:flex-start}'
+    /* and the card's short lines run on one after another (his name and how long, what it does, the daze, the second tap), the face
+       the size of a press: measured on the town in a frame at 844 x 390, the card's last line stood 32 px under the edge without it */
+    + '#punch>.u-label{margin-top:0;min-height:0}'   /* where he stands is one line here, not a press-tall row (measured: 16 px over it and 44 px tall) */
+    + '#punch .u-head .u-face{width:var(--u-hit);height:var(--u-hit);flex:0 0 var(--u-hit)}#punch .pmcard{display:block}#punch .pmcard>.pmtop{display:flex}'
+    + '#punch .pmcard>div:not(.pmtop){display:inline;margin-right:var(--u-s3)}}';
   function style() { if (document.getElementById('punch-css')) return; var s = document.createElement('style'); s.id = 'punch-css'; s.textContent = CSS; (document.head || document.documentElement).appendChild(s); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function price(n, short) { var e = el('span', 'u-price' + (short ? ' u-short' : ''), String(n)); return e; }
@@ -118,9 +131,9 @@
     c.dataset.perk = p.id; c.dataset.man = m.name; c.dataset.price = p.price;
     var top = el('div', 'pmtop', null); top.appendChild(icon(p)); top.appendChild(el('span', 'u-name', perkWord(p)));
     if (!p.why) top.appendChild(price(p.price, short)); c.appendChild(top);
-    c.appendChild(el('div', 'u-tag', p.held == null ? fill(W().card_held_unknown, { man: nm(m) }) : fill(W().card_held, { man: nm(m), days: heldWords(p.held) })));
+    c.appendChild(el('div', 'u-tag', p.gift ? fill(W().card_held_gift, { man: nm(m) }) : p.held == null ? fill(W().card_held_unknown, { man: nm(m) }) : fill(W().card_held, { man: nm(m), days: heldWords(p.held) })));
     c.appendChild(el('div', 'u-text', p.says));
-    if (p.why) { c.appendChild(el('div', 'u-tag u-loss', p.why === 'free' ? W().came_with : W().spent_out)); return c; }
+    if (p.why) { c.appendChild(el('div', 'u-tag u-loss', W().spent_out)); return c; }
     c.appendChild(el('div', 'u-text', fill(W().card_daze, { wound: z.name + (z.fx ? ' (' + z.fx + ')' : '') })));
     if (short) c.appendChild(el('div', 'u-tag u-loss', fill(W().have, { have: have }) + ' · ' + fill(W().short_by, { short: p.price - have })));
     else c.appendChild(el('div', 'u-tag pmgo', W().card_again));
@@ -160,7 +173,8 @@
       o.perks.forEach(function (p) {
         var b = el('button', 'u-btn pmk', null); b.type = 'button'; b.dataset.perk = p.id; b.dataset.man = o.man.name; b.dataset.price = p.price; b.dataset.why = p.why || '';
         b.setAttribute('aria-label', o.man.name + ': ' + p.name + (p.why ? '' : ', ' + p.price));
-        b.appendChild(icon(p)); b.appendChild(p.why ? el('span', 'u-tag', W().gift_short) : price(p.price, p.price > have));
+        b.appendChild(icon(p)); b.appendChild(p.why ? el('span', 'u-tag', W().used_short) : price(p.price, p.price > have));   /* PUNCH TWO: a gift shows its price like any perk */
+        if (p.gift) b.dataset.gift = '1';
         if (lit && lit.m.name === o.man.name && lit.p.id === p.id) b.classList.add('on');
         if (p.why) b.classList.add('u-dead');
         b.addEventListener('click', function () { tap(o.man, p, 'punch'); });
@@ -171,7 +185,7 @@
     box.appendChild(men);
     acts.appendChild(box);
     root.__THE_PUNCH = { place: S.place.name, building: at, said: line, lit: lit ? { man: lit.m.name, id: lit.p.id, price: lit.p.price } : null,
-      men: list.map(function (o) { return { name: o.man.name, main: !!o.man.main, perks: o.perks.map(function (p) { return { id: p.id, price: p.price, held: p.held, why: p.why || null }; }) }; }),
+      men: list.map(function (o) { return { name: o.man.name, main: !!o.man.main, perks: o.perks.map(function (p) { return { id: p.id, price: p.price, held: p.held, gift: !!p.gift, why: p.why || null }; }) }; }),
       n: ((root.__THE_PUNCH || {}).n | 0) + 1, last: (root.__THE_PUNCH || {}).last || null };
     SAID = null;
     return list.length;
@@ -182,7 +196,7 @@
     if (p.why) { SEL.man = m.name; SEL.id = p.id; SAID = fill(w[m.main && w[p.why + '_you'] ? p.why + '_you' : p.why], { man: say(m) }); HOST.openB(k); return; }
     if (SEL.man === m.name && SEL.id === p.id) { SAID = punch(m, p); SEL.man = SEL.id = null; HOST.openB(k); return; }
     SEL.man = m.name; SEL.id = p.id;
-    SAID = fill(m.main ? w.pick_you : w.pick, { PERK: perkWord(p), man: say(m), Man: cap(say(m)), price: HOST.money(p.price) });
+    SAID = fill(p.gift ? (m.main ? w.pick_gift_you : w.pick_gift) : (m.main ? w.pick_you : w.pick), { PERK: perkWord(p), man: say(m), Man: cap(say(m)), price: HOST.money(p.price) });   /* PUNCH TWO: what he walked in with, he will do; it costs more */
     HOST.openB(k);
   }
   function punch(m, p) {
@@ -192,8 +206,8 @@
     if (!r.ok) return fill(w[r.why] || w.used, { man: say(m) });
     HOST.pay(p.price, 'punch:' + p.id + ':' + m.name);
     var z = daze(), dz = CO() && CO().operated && z.row ? CO().operated(m.main ? 'YOU' : m.name, !!m.main, z.row, z.days, day | 0, 'punch') : null;
-    root.__THE_PUNCH = Object.assign(root.__THE_PUNCH || {}, { last: { man: m.name, id: p.id, price: p.price, points: r.points, daze: dz ? { row: dz.row, left: dz.left, kept: !!dz.kept } : null } });
-    HOST.post('punch', { who: m.name, perk: p.id, price: p.price, held: p.held, points: r.points, daze: z.row, days: z.days });
+    root.__THE_PUNCH = Object.assign(root.__THE_PUNCH || {}, { last: { man: m.name, id: p.id, price: p.price, points: r.points, gift: !!r.gift, daze: dz ? { row: dz.row, left: dz.left, kept: !!dz.kept } : null } });
+    HOST.post('punch', { who: m.name, perk: p.id, price: p.price, held: p.held, points: r.points, gift: !!r.gift, daze: z.row, days: z.days });
     HOST.sfx('hit'); HOST.shelf();
     return fill(m.main ? w.done_you : w.done, { PERK: perkWord(p), man: say(m), Man: cap(say(m)) });
   }

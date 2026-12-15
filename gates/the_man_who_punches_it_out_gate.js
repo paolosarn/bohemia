@@ -17,7 +17,8 @@
      E2 THE BOOK: takePerk stamps the map's day and his level; the tree's 'held' is the days since
      E3 THE PRICE (531(d)): 10 the day he took it, rising every day he carries it, about 90 a week, about 220 a month, never past 300; a
         perk the book never saw is priced as held since day 1
-     E4 THE UNDO: the perk off and exactly one point back, the stars and every other perk untouched; a gift refused ('free'); Natural
+     E4 THE UNDO: the perk off and exactly one point back, the stars and every other perk untouched; a gift goes too (PUNCH TWO 12/15,
+        rule 531(g): what he walked in with is punched out like any perk; gates/what_he_walked_in_with_punches_out_gate.js); Natural
         with its raise waiting takes the raise with it, Natural with its raise taken refused ('used'); Street School that paid its point
         back at 11 refused ('paid'), taken at 11 or later free to go; a part's perk is never his to lose ('none')
      E5 THE PUNCH ON THE SAVED MAN (punchOut): the crew screen's climb record and the fight's hand-over (the company and the bench) lose
@@ -28,7 +29,7 @@
      ON THE PAGE (the town screen alone, his phone 390 x 844 and the cheap laptop 1366 x 768)
      A1 the Mob's bar on a real finger: his row (his face, his name, what he does); a finger on it opens HIS OWN sheet: him with a
         face and a name, his line; every man with a perk of his own, each perk a square of THE STANDARD's press (44) with its price;
-        the gift shown dead
+        the gift priced at the dear end (PUNCH TWO: 300), never shown dead
      A11 his sheet stands on the glass whole, no scroll (no sheet in the town scrolls, Paolo 11/4; measured in his game: hung under
         the yard's own sheet the squares were off the glass), with the card filled too; every press a finger, never a scroll
      A2 nowhere else: the Church's bar, the Mob's clinic while the bar is open, the Reds' camp: no man at the end of the bar
@@ -36,7 +37,7 @@
      A4 the second tap pays exactly the price: the perk off the man's saved record and the fight's copy, the point back, a 1-day
         Ripped Ear on him in the company's condition (the fight reads it)
      A5 short of batteries: the second tap pays nothing, takes nothing, and he says so
-     A6 the gift: a tap says why and nothing is taken
+     A6 the gift: a tap says he walked in with it and the top price (PUNCH TWO), nothing taken until the second tap
      A7 the Mob with no bar this game: he stands in the next building of his list it opened
      A8 THE STANDARD (rule 565): every word in his panel in the standard's faces, on its scale, nothing under the 10 floor
      A9 the crew screen (UI TEN's, only read): after the punch the man's tree shows the perk untaken and his point to spend
@@ -129,8 +130,8 @@ const rng = (s => () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >
   const s = { name: 'S', perks: ['student'], points: 0, level: 11, rolls: [] }, r5 = R.undoPerk(s, 'student');
   const s2 = { name: 'S2', perks: [], points: 1, level: 11, rolls: [] }; R.takePerk(s2, 'student', 50); const r6 = R.undoPerk(s2, 'student');
   const imp = { name: 'I', perks: ['dodge'], points: 0, level: 3, implants: [{ id: 'powered_knee', day: null }] }, r7 = R.undoPerk(imp, 'marches_on_it');
-  leg(ok1 && !r2.ok && r2.why === 'free' && you.perks.length === 2 && r3.ok && g.rolls.length === 1 && !g.rolls[0].perk && !r4.ok && r4.why === 'used' && !r5.ok && r5.why === 'paid' && r6.ok && !r7.ok && r7.why === 'none',
-    'E4 the undo: dodge off, points 0 -> ' + a.points + ', the stars kept; a gift ' + r2.why + '; Natural waiting ' + (r3.ok ? 'goes with its raise' : 'kept') + ', used ' + r4.why + '; Street School past 11 ' + r5.why + ', taken at 11 ' + (r6.ok ? 'goes' : r6.why) + '; a part\'s perk ' + r7.why);
+  leg(ok1 && r2.ok && r2.gift && you.points === 1 && you.perks.join() === 'colossus' && r3.ok && g.rolls.length === 1 && !g.rolls[0].perk && !r4.ok && r4.why === 'used' && !r5.ok && r5.why === 'paid' && r6.ok && !r7.ok && r7.why === 'none',
+    'E4 the undo: dodge off, points 0 -> ' + a.points + ', the stars kept; a gift ' + (r2.ok ? 'goes, the point back' : r2.why) + '; Natural waiting ' + (r3.ok ? 'goes with its raise' : 'kept') + ', used ' + r4.why + '; Street School past 11 ' + r5.why + ', taken at 11 ' + (r6.ok ? 'goes' : r6.why) + '; a part\'s perk ' + r7.why);
 })();
 
 /* E5 */
@@ -209,8 +210,8 @@ async function surface(b, PORT, vp, tag, errs) {
     await open(MOB, 400); const k1 = await finger('bar'), row = await p.evaluate(() => { const e = document.getElementById('punchman'); return e ? e.innerText.replace(/\s+/g, ' ') : null; }), him = await tapHim(), a1 = await PN(), w1 = await whole();
     const you = a1 ? a1.cells.filter(c => c.man === 'YOU') : [], raul = a1 ? a1.cells.filter(c => c.man === 'RAUL') : [];
     leg(k1 === 'bar' && /PRIZEFIGHTER/.test(row || '') && him && a1 && a1.face && /PRIZEFIGHTER/.test(a1.who) && /one punch/i.test(a1.said) && you.length === 3 && raul.length === 2 && !a1.cells.some(c => c.man === 'DESI') && a1.cells.every(c => c.w <= 52 && c.h <= 60 && c.w >= 44)
-      && you.filter(c => c.perk === 'recover')[0].dead && you.filter(c => c.perk === 'colossus')[0].price === 248 && raul.filter(c => c.perk === 'dodge')[0].price === 23,
-      'A1 ' + tag + ': the Mob\'s bar by a real finger, his row "' + row + '", a finger on it opens his own sheet: "' + (a1 && a1.who) + '", a face; YOU ' + you.map(c => c.perk + ':' + (c.dead ? 'GIFT' : c.price)).join(' ') + ', RAUL ' + raul.map(c => c.perk + ':' + c.price).join(' ') + ', DESI none; squares ' + (a1 ? Math.max.apply(null, a1.cells.map(c => c.w)) + ' x ' + Math.max.apply(null, a1.cells.map(c => c.h)) : '?'));
+      && !you.filter(c => c.perk === 'recover')[0].dead && you.filter(c => c.perk === 'recover')[0].price === 300 && you.filter(c => c.perk === 'colossus')[0].price === 248 && raul.filter(c => c.perk === 'dodge')[0].price === 23,
+      'A1 ' + tag + ': the Mob\'s bar by a real finger, his row "' + row + '", a finger on it opens his own sheet: "' + (a1 && a1.who) + '", a face; YOU ' + you.map(c => c.perk + ':' + (c.dead ? 'DEAD' : c.price)).join(' ') + ', RAUL ' + raul.map(c => c.perk + ':' + c.price).join(' ') + ', DESI none; squares ' + (a1 ? Math.max.apply(null, a1.cells.map(c => c.w)) + ' x ' + Math.max.apply(null, a1.cells.map(c => c.h)) : '?'));
     leg(w1.fits && w1.inside, 'A11 ' + tag + ': his sheet on the glass whole, no scroll: content ' + w1.content + ' in ' + w1.h + ' (the glass ' + w1.glass + '), every square inside it');
     if (SHOT) { await p.waitForTimeout(300); await p.screenshot({ path: SHOT + '_' + tag + '_1_him.png' }); }
     /* A8 the standard, on the panel as drawn */
@@ -234,7 +235,8 @@ async function surface(b, PORT, vp, tag, errs) {
     leg(b5 === b4 && s5.climb.YOU.perks.indexOf('colossus') >= 0 && /You've got/.test(a5.said), 'A5 ' + tag + ': short (' + b5 + ' of 248): nothing paid, nothing taken, "' + a5.said.slice(0, 70) + '"');
     /* A6 */
     await tapCell('YOU', 'recover'); const a6 = await PN(), s6 = await saved();
-    leg(/Nobody taught you/.test(a6.said) && s6.climb.YOU.perks.indexOf('recover') >= 0 && /CAME WITH HIM/.test(a6.card), 'A6 ' + tag + ': the gift: "' + a6.said.slice(0, 70) + '", kept');
+    leg(/You walked in with CATCH YOUR BREATH/.test(a6.said) && /costs the most/.test(a6.said) && !/Nobody taught/.test(a6.said) && s6.climb.YOU.perks.indexOf('recover') >= 0 && /CAME WITH IT/.test(a6.card) && /TOP PRICE/.test(a6.card),
+      'A6 ' + tag + ': the gift, one tap: "' + a6.said.slice(0, 90) + '", nothing taken yet (PUNCH TWO: the second tap would)');
     /* A2 */
     const nowhere = [];
     await open({ tier: 'town', name: 'Church', mixFor: 'Church', mix: ['bar', 'clinic'], shops: ['bar', 'clinic'], posts: [] }, 400); if (await p.evaluate(() => BohemiaSettlement._sheet('bar') !== null && !!document.getElementById('punchman'))) nowhere.push('Church bar');
