@@ -1,5 +1,10 @@
 # SLOP HUNT MAP (ask row 1226; VAMILY rule 664; the world map's slop)
 
+BUILT 12/15zp, NOT YET SEEN BY HIM: EVERY ROAD CARD HAS A MOUTH.
+- Find 11 (ask row 1269): five road cards were spoken by a crow, a drone, a radio, a checkpoint and a van with a man's face; now his own
+  man tells him, or the person there speaks (records/target/BOHEMIA_ROAD_EVENTS.json). Gate gates/every_road_card_has_a_mouth_gate.js 6/0.
+- Find 12 (ask row 1270) OPEN: his men's heads in the fog once, sideways; not reproduced.
+
 BUILT 12/15zl, NOT YET SEEN BY HIM: A NAME STAYS BY ITS PLACE.
 - Find 5 (ask row 1263): at the far stop names stacked up to three lines over their spots in columns; now one step up at most, else
   the place stands unnamed (slices/bohemia_region.js and slices/bohemia_real_places.js __A_NAME_STAYS_BY_ITS_PLACE__).

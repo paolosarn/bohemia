@@ -9,7 +9,8 @@ two-handed hurt and the overhead swing on the 152 need renders. Pictures: record
 SLOP HUNT MAP (slop-hunt-map): 12/15 LATEST -- block handoffs/SLOP_HUNT_MAP.md. Ask row 1226 (Paolo 12/15: 'BRO IS IT POSSIBLE YOU JUST FR
 HUNT DOWN ALL THE DOGSHIT AI SLOP IN THE GAME TO CLEAN IT UP'), VAMILY rule 664. BUILD 12/15ze - NOTHING STANDS IN ON THE MAP (no tan
 stand-in boxes on the far land, row 1251; DESI's hint wears his helmet, row 1252); BUILD 12/15zl - A NAME STAYS BY ITS PLACE (no name
-stacked three lines from its place at the far stop, row 1263; no stone on a town's name, row 1264). Seen from his late save (fog on) on
+stacked three lines from its place at the far stop, row 1263; no stone on a town's name, row 1264); BUILD 12/15zp - EVERY ROAD CARD HAS A MOUTH (no card spoken by a crow, a drone, a radio, a checkpoint
+or a van under a man's face, row 1269). Seen from his late save (fog on) on
 the three glasses. Gate NOTHING STANDS IN ON THE MAP 10/0 (four planted reds). Scorecard records/BOHEMIA_SLOP_HUNT_MAP_12_15_26.md. TAB: RUN (the map).
 
 ROADS ONE (roads-one): 12/15 LATEST -- block handoffs/ROADS.md. Ask row 1209 (Paolo 12/15, his screen of a strip of road starting and

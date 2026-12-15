@@ -12380,6 +12380,11 @@ GATES = [
      "fallback is 99, the teach line and the loot file say 99; B5 an old save keeps its items; B6 who pushes; M1 a fresh lone wolf pushes "
      "his shopping cart on the map; M2 with men the lowest in the line does; M3 too few hands, twice the time a block; M4 nothing threw; "
      "PLANTED: eight breaks each caught. About 4 min", True),
+    ('EVERY ROAD CARD HAS A MOUTH', ['node', 'gates/every_road_card_has_a_mouth_gate.js'],
+     "SLOP HUNT MAP 12/15, ask rows 1226, 1269; the 9/20 law (text comes from a mouth with its portrait), ONE ID ONE WHOLE PERSON. Five "
+     "road cards were spoken by a crow, a drone, a radio, a checkpoint and a van with a man's face beside them; now his own man tells him "
+     "or the person there speaks. R1 no speaker is a thing, an animal or a place; R2 no card is only a bracketed scene under a face; R3 a "
+     "card his man speaks needs a man. PLANTED: the crow's old row, a bracketed scene, a {man} card with no crew: each red. About 1 s", False),
     ('NOTHING STANDS IN ON THE MAP', ['node', 'gates/nothing_stands_in_on_the_map_gate.js'],
      "SLOP HUNT MAP 12/15, ask row 1226 (Paolo 12/15: 'BRO IS IT POSSIBLE YOU JUST FR HUNT DOWN ALL THE DOGSHIT AI SLOP IN THE GAME TO "
      "CLEAN IT UP'); standing screen laws 13 and 15, rule 634(d), ONE ID ONE WHOLE PERSON. His late save on the laptop, fog on and the "
