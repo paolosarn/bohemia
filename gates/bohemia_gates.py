@@ -12356,6 +12356,15 @@ GATES = [
      "fallback is 99, the teach line and the loot file say 99; B5 an old save keeps its items; B6 who pushes; M1 a fresh lone wolf pushes "
      "his shopping cart on the map; M2 with men the lowest in the line does; M3 too few hands, twice the time a block; M4 nothing threw; "
      "PLANTED: eight breaks each caught. About 4 min", True),
+    ('A CART IS NEVER PUSHED BY NOBODY', ['node', 'gates/a_cart_is_never_pushed_by_nobody_gate.js'],
+     "CART TWO 12/15, ask row 1208, a bug of VAMILY rule 656(b) (Paolo 12/15: 'also in the main map no one is pusshing the cart its just "
+     "like being pushed by nobody a ghost its ugly man cmon'). His late save (twelve men) and a lone start on the demo: C1 the shopping "
+     "cart at 8 facings x 3 zooms x standing and walking, drawn with its man at the handles, really on the glass (the pixel test: drawn "
+     "again with him hidden, his box changes); C2 the pickup bed, trailer and dead car with 2, 3 and 4 men; C3 a fight's round trip the "
+     "iPhone's way (sheets let go and back, 3 s on the wire): no frame with the cart and nobody at it; C4 the cart and its men one thing "
+     "in depth, whole or not at all (the same pixels with the city's depth on as off); C5 alone, the main man pushes, and his body held "
+     "back the cart waits too; C6 nothing threw. PLANTED: the man taken off the glass, __CART_DRAWN_ALONE (twice), __CART_PARTS_APART: "
+     "each red. About 6 min", True),
     ('ON AUTO THE DOGS WAIT', ['node', 'gates/on_auto_the_dogs_wait_gate.js'],
      "AUTO TWO 12/15, VAMILY rule 657, ask row 1204 (Paolo 12/15: 'only make sure to let them loose once all of our men border all of "
      "their men. not before... dont make it 100% garuntee they wont get targeted by an enemy but for the most part in battle brothers they "
