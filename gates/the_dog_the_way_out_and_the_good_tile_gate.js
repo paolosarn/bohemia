@@ -7,11 +7,12 @@
       without one has no such skill
    G2 LET GO: ringed by three, he lets it go onto a free tile next to him on his storey; it is the file's dog (its numbers, its bite, the
       wardog's rusher brain), never one of his men, and it takes the very next turn of the round and bites; none of theirs swings at it
-      while a man of his is in reach (menFirst)
+      while a man of his is in reach (re-aimed 12/15 to rule 657(b): the dog weighs a tenth of the man, dogEyes, not menFirst's wall)
    G3 GONE FOR GOOD, NO FEAR: struck down it is dead, never down; no man of his checks his nerve for it; its kill's experience goes to his
       men; the home list (dogsOut) says it fell
    G4 A DOG ALONE HOLDS NO BOARD: his man down with the dog still standing ends the fight lost
-   G5 AUTO LETS IT GO WHEN HE IS RINGED: two or more of theirs beside him, never one
+   G5 AUTO LETS IT GO WHEN THE FIGHT IS HELD (re-aimed 12/15 to VAMILY rule 657(a), was 'when he is ringed'): ringed by two of four
+      it stays on his belt; one of theirs left, beside him, it goes
    G6 THE WAY OUT IS DATA: ours.retreat_guard [50, 50, 25, 0] by the door's pick, its source Battle Brothers' Dev Blog 105; a free swing at
       a man of his leaving their reach during RETREAT lands that many points less often, never at theirs, never outside a retreat
    G7 THE WAY OUT WORKS: losing fights in the middle of the board (four men in their kit, nine brigands), RETREAT from round 2: with the
@@ -57,8 +58,8 @@ const H = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/hounds.j
       && dog.apTurn === D0.numbers.ap && dog.weapon.id === D0.bite && dog.arche === 'rusher' && dog.side === 'you' && !F.fighter(dog) && !F.skillNums(u, 'unleash');
     F.endTurn(u);
     let g = 0, dogBit = false; while (!S.over && g++ < 60 && S.round < 2) { const c = F.current(); if (!c) break; if (c === dog) { F.aiStep(c); dogBit = dogBit || S.log.some(e => e.t === 'attack' && e.id === dog.id); continue; } F.aiStep(c); }
-    const onDog = S.log.filter(e => e.t === 'attack' && e.to === dog.id).length, first = F.menFirst([dog, u]);
-    if (right && dogBit && onDog === 0 && first.length === 1 && first[0] === u) ok2++; else why.push(sd + ': right ' + right + ' bit ' + dogBit + ' onDog ' + onDog);
+    const onDog = S.log.filter(e => e.t === 'attack' && e.to === dog.id).length, first = F.dogEyes(dog) < F.dogEyes(u);   /* RE-AIMED 12/15 AUTO TWO (rule 657(b)): a weight, never a wall: the dog weighs less than the man (it was menFirst's wall) */
+    if (right && dogBit && onDog === 0 && first) ok2++; else why.push(sd + ': right ' + right + ' bit ' + dogBit + ' onDog ' + onDog);
     /* G3 + G4 on the same board, the dog still standing */
     if (!S.over && F.onField(dog)) {
       const th = S.units.filter(v => v.side === 'them' && F.onField(v))[0];
@@ -78,9 +79,13 @@ const H = JSON.parse(fs.readFileSync(path.join(ROOT, 'records/target/bb/hounds.j
   leg(S.over && S.result === 'lost' && F.onField(dog), '*** G4 A DOG ALONE HOLDS NO BOARD ***: his man down, the dog standing: the fight is lost', S.result + ' over ' + S.over); }
 
 /* G5 */
-{ const ctx = mk(), F = ctx.FIGHT; const b = lone(ctx, 4, true); ring(F, b.S, b.u, 1); const one = F.dogMoment(b.u);
-  const a = lone(ctx, 4, true); ring(F, a.S, a.u, 2); const two = F.dogMoment(a.u); F.aiStep(a.u);
-  leg(!!two && !one && F.S.units.some(v => v.dog), '*** G5 AUTO LETS IT GO WHEN HE IS RINGED ***: two beside him, it goes; one, it stays on his belt', JSON.stringify({ two: !!two, one: !!one })); }
+/* RE-AIMED 12/15 AUTO TWO (VAMILY rule 657(a), Paolo 12/15: 'dont release dogs in auto combat until all of our squad is equal to the
+   amount of enemies left and my squad is able to be targeted (the next tile) to enemy units'): note 5's 'ringed' moment is replaced.
+   Ringed by two of four, two free and he alone: it stays on his belt; the other three down and the last beside him: it goes.
+   The rest of rule 657 is gates/on_auto_the_dogs_wait_gate.js */
+{ const ctx = mk(), F = ctx.FIGHT; const b = lone(ctx, 4, true); ring(F, b.S, b.u, 2); const two = F.dogMoment(b.u);
+  const a = lone(ctx, 4, true); const th = ring(F, a.S, a.u, 1); th.slice(1).forEach(t => { t.dead = true; }); const held = F.dogMoment(a.u); F.aiStep(a.u);
+  leg(!two && !!held && F.S.units.some(v => v.dog), '*** G5 AUTO LETS IT GO WHEN THE FIGHT IS HELD ***: ringed by two of four, it stays on his belt; one left, beside him, it goes', JSON.stringify({ ringedByTwoOfFour: !!two, oneLeftBeside: !!held })); }
 
 /* G6 */
 { const ctx = mk(), F = ctx.FIGHT, O = ctx.DB.ours.retreat_guard; const { S, u } = lone(ctx, 5, false); const th = ring(F, S, u, 1)[0];

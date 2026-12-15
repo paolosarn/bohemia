@@ -6389,11 +6389,30 @@ const FIGHT = (function () {
     DB.read['hounds.loose'] = L.source;
     return letGo(t, { x: t.x, y: t.y }, true);
   }
-  /* AUTO lets it go the way he does (note 5): held until he is ringed (two or more of theirs beside him), then onto the free tile
-     beside the most of them, so it bites at once */
+  /* __ON_AUTO_THE_DOGS_WAIT__ (AUTO TWO 12/15, VAMILY rule 657(a), ask row 1204; Paolo 12/15: 'only make sure to let them loose once
+     all of our men border all of their men. not before... dont release dogs in auto combat until all of our squad is equal to the
+     amount of enemies left and my squad is able to be targeted (the next tile) to enemy units'). Measured (records/
+     BOHEMIA_AUTO_TWO_THE_DOGS_WAIT_12_15_26.md, 240 seeded AUTO fights, tools/bohemia_auto_two_the_dogs_wait.js): the old moment (two
+     of theirs beside its handler) let 140 of 151 dogs go while one of theirs was free or his men were fewer, and 61 of 151 died (40%);
+     held, 216 go, none early, 5 die (2%).
+     HELD: every man of theirs who still fights (on the field, not running, not a cutout) stands on a tile next to a man of his who
+     still fights, and his men who still fight are at least as many as theirs. A man of theirs who runs blocks nothing and counts for
+     nothing: he strikes nobody, and he is the dog's own work (Battle Brothers' Dev Blog: the wardog is 'a tool for the player to chase
+     down any enemy'). ours.auto_dogs_wait.on false: the old moment */
+  function dogsHeld(side) {
+    const up = function (v) { return onField(v) && !v.decoy && v.morale !== 'Fleeing'; };
+    const mine = S.units.filter(function (v) { return v.side === side && up(v) && fighter(v); });
+    const theirs = S.units.filter(function (v) { return v.side !== side && up(v); });
+    if (mine.length < theirs.length) return false;
+    return theirs.every(function (t) { return mine.some(function (m) { return dist(m, t) === 1; }); });
+  }
+  /* AUTO lets it go when the fight is held (dogsHeld), never before: until then it stays on the belt, at his side; then onto the
+     free tile beside the most of them, so it bites at once. His own LET GO is never asked this (657(c)). The old way (on false): held
+     until he is ringed (two or more of theirs beside him) */
   function dogMoment(u) {
     if (!dogCost(u) || !canUse(u, 'unleash')) return null;
-    if (foes(u).filter(function (f) { return dist(f, u) === 1 && f.morale !== 'Fleeing'; }).length < 1 + 1) return null;
+    if (R('ours.auto_dogs_wait').on) { if (!dogsHeld(u.side)) return null; }
+    else if (foes(u).filter(function (f) { return dist(f, u) === 1 && f.morale !== 'Fleeing'; }).length < 1 + 1) return null;
     return skillTargets(u, 'unleash').map(function (q) { return { q: q, n: foes(u).filter(function (f) { return dist(f, q) === 1; }).length }; })
       .sort(function (a, b) { return b.n - a.n; })[0] || null;
   }
@@ -6406,8 +6425,15 @@ const FIGHT = (function () {
       not_in_melee: !foes(t).some(function (f) { return f !== u && dist(f, t) === 1; }) };
     return want.filter(function (k) { return is[k]; }).length * 1e6;
   }
-  /* a man of theirs who can strike a man of the dog's side strikes him, never the dog (the list a brain picks its blow from) */
-  function menFirst(list) { return list.some(function (t) { return !t.dog; }) ? list.filter(function (t) { return !t.dog; }) : list; }
+  /* __THE_DOG_DRAWS_FEW_EYES__ (AUTO TWO 12/15, VAMILY rule 657(b); Paolo: 'dont make it 100% garuntee they wont get targeted by an
+     enemy but for the most part in battle brothers they tried to go after the men first'). A WEIGHT, NEVER A WALL: Battle Brothers'
+     TargetAttractionMult (the war animals written the vanilla wardog's way carry 0.1 in the Legends copy of its scripts; its pick keeps
+     the best score of every target in reach), so a blow of theirs on a dog is worth ours.dog_draws_eyes.mult of the same blow on a man:
+     with a man of his in reach the man is nearly always the blow, a dog alone in reach is struck, and an area blow catches it with
+     the rest. on false: the old wall (menFirst) */
+  function dogEyes(t) { const E = R('ours.dog_draws_eyes'); return t && t.dog && E.on ? E.mult : 1; }
+  /* the old wall, kept for on false: a man of theirs who can strike a man of the dog's side strikes him, never the dog */
+  function menFirst(list) { if (R('ours.dog_draws_eyes').on) return list; return list.some(function (t) { return !t.dog; }) ? list.filter(function (t) { return !t.dog; }) : list; }
   /* the dogs that went in and what became of them, for the company's belts (home message): a dog that fell is gone for good */
   function dogsOut() { return S.units.filter(function (v) { return v.dog; }).map(function (v) { const o = byId(v.owner) || {}; return { id: v.dog, owner: o.name || null, dead: !!(v.dead || v.down) }; }); }
   /* RETREAT FROM THE LINEUP, ALWAYS (rule 253, Paolo 10/26: 'in the lineup menu, that's super important, I should be able to
@@ -7192,7 +7218,7 @@ const FIGHT = (function () {
     const heads = A.snipes_the_head ? foes(u).filter(function (t) { return racial(t, 'raise_undead') && canStrike(u, t) && sideSees(u.side, t); }) : [];
     if (heads.length) return heads[0];
     if (A.hunts_main) { const m = mainOf(u); if (m && canStrike(u, m)) return m; }
-    menFirst(foes(u).filter(function (t) { return canStrike(u, t) && !(A.sees_only && !sideSees(u.side, t)); })).forEach(function (t) {   /* 70b: never a man his side cannot see; __THE_DOG_ON_HIS_BELT__: never the dog while a man of his is in reach */
+    menFirst(foes(u).filter(function (t) { return canStrike(u, t) && !(A.sees_only && !sideSees(u.side, t)); })).forEach(function (t) {   /* 70b: never a man his side cannot see; __THE_DOG_DRAWS_FEW_EYES__: the dog weighed below (dogEyes), the old wall only when switched off */
       let s = expected(u, t) * attention(t);   /* PERKS 4: Killing Frenzy's and Berserk's own 'attracts more attention', at last read */
       /* rule 180(h): his side FOCUSES (a man his friends already struck this round is worth focus_per_strike more a strike: the
          man the team can kill), theirs spreads (Battle Brothers' own 1 / (1 + n), fair to him) */
@@ -7201,6 +7227,7 @@ const FIGHT = (function () {
       if (fearsSpark(u, t)) s *= isRanged(u.weapon) ? 1 + CV().fear.shoot_bonus : CV().fear.melee_share;   /* rule 305: shoot the Spark, never club him */
       s *= campPull(u, t);   /* __THE_STAFF_FIGHT_TOO__ (C5): each band by its reason for the camp (BESTIARY 9, camp_pull.by_faction) */
       if (u.dog) s += dogWants(u, t);   /* __THE_DOG_ON_HIS_BELT__: the runner, the shooter, the specialist, the man nobody is on, first */
+      if (s > 0) s *= dogEyes(t);   /* __THE_DOG_DRAWS_FEW_EYES__ (rule 657(b)): a dog of his is a tenth of a man to them, never nothing */
       if (s > bs) { bs = s; best = t; }
     });
     return best;
@@ -7560,7 +7587,7 @@ const FIGHT = (function () {
      not stand there to be hit (COMBAT 7: AUTO climbed an empty roof for a runner's blow next turn, EYES 11/3 item 1) */
   function blowsHere(u, B, dw, next) {
     const out = [], w = u.weapon, s0 = strikeSkill(w);
-    const can = menFirst(foes(u).filter(function (t) { return canStrike(u, t) && sideSees(u.side, t) && !(next && t.morale === 'Fleeing'); }));   /* __THE_DOG_ON_HIS_BELT__: men before the dog */
+    const can = menFirst(foes(u).filter(function (t) { return canStrike(u, t) && sideSees(u.side, t) && !(next && t.morale === 'Fleeing'); }));   /* __THE_DOG_DRAWS_FEW_EYES__: men before the dog by weight (dogEyes below), the old wall only when switched off */
     const tz = u.tauntedBy ? byId(u.tauntedBy) : null, forced = tz && can.indexOf(tz) >= 0 ? tz : null;   /* taunted: the man who called him */
     const top = isRanged(w) ? can.reduce(function (m, t) { return Math.max(m, hitChance(u, t).chance); }, 0) : 0;
     const f0 = S.focus || {}, topT = isRanged(w) ? can.filter(function (t) { return hitChance(u, t).chance === top; })[0] : null;
@@ -7582,6 +7609,7 @@ const FIGHT = (function () {
       if (fearsSpark(u, t)) val *= isRanged(w) ? 1 + CV().fear.shoot_bonus : CV().fear.melee_share;   /* rule 305 */
       if (u.side !== 'you' && arche(u).spread_attacks) val /= 1 + ((S.aimed || {})[u.side + t.id] || 0);   /* theirs keep Battle Brothers' spread (201(e)) */
       val *= campPull(u, t) * guardsCamp(u, t);   /* __THE_STAFF_FIGHT_TOO__ (C5, C9): theirs go for his camp, AUTO guards it */
+      if (val > 0) val *= dogEyes(t);   /* __THE_DOG_DRAWS_FEW_EYES__ (rule 657(b)): a blow on his dog is worth a tenth of the same on a man */
       out.push({ kind: 'strike', t: t, deal: val, pk: pk, gone: gone, fat: skillFat(u, s0), w: w });
     });
     if (forced) return out;
@@ -8429,7 +8457,7 @@ const FIGHT = (function () {
     /* the parts a gate needs to hold one perk against its wiki number */
     shootDrone: shootDrone, canShootDrone: canShootDrone, droneChance: droneChance, burstOf: burstOf, recoilOf: recoilOf /* PERKS 5: his own recoil, the aim line's */, droneOf: droneOf, sightOf: sightOf, spotted: spotted, onCross: onCross, litFor: litFor, droneTarget: droneTarget,   /* __ARMORY_THREE__ */
     canUse: canUse, useSkill: useSkill, GEAR_SKILLS: GEAR_SKILLS, wallNums: wallNums, endSpend: endSpend, winded: winded, tooHeavy: tooHeavy, kitFloored: kitFloored, breathFloor: breathFloor, rawFatMax: rawFatMax, skillNums: skillNums, levelFor: levelFor, xpAt: xpAt, zocOn: zocOn, holdsRing: holdsRing, isGun: isGun, isWhip: isWhip, reachOf: reachOf, rangeMax: rangeMax, skillTargets: skillTargets, needsTarget: needsTarget, ACTIVE: ACTIVE, rallyable: rallyable,
-    deployMove: deployMove, startFight: startFight, inZone: inZone, /* __THE_DOG_ON_HIS_BELT__ */ fighter: fighter, dogsOut: dogsOut, dogRow: dogRow, dogMoment: dogMoment, menFirst: menFirst, /* __THE_GOOD_TILE__ */ goodTiles: goodTiles, comeAt: comeAt, retreatGuard: retreatGuard, /* __THE_STAFF_PUSH_A_CART__ */ cartFront: cartFront, cartDef: cartDef, staffArms: staffArms, cartTurn: cartTurn, /* __THE_STAFF_FIGHT_TOO__ */ staffZone: staffZone, campPull: campPull, campReason: campReason, guardsCamp: guardsCamp, staffOut: staffOut, staffTile: function (u) { const G = staffGround(u), mine = friends(u).filter(function (g) { return !g.staff && g.morale !== 'Fleeing'; }); return G ? staffTile(u, u.x, u.y, G, mine, foes(u).filter(function (f) { return f.morale !== 'Fleeing' && !f.decoy; }), staffLineX(mine)) : null; },
+    deployMove: deployMove, startFight: startFight, inZone: inZone, /* __THE_DOG_ON_HIS_BELT__ */ fighter: fighter, dogsOut: dogsOut, dogRow: dogRow, dogMoment: dogMoment, menFirst: menFirst, /* __ON_AUTO_THE_DOGS_WAIT__ */ dogsHeld: dogsHeld, dogEyes: dogEyes, /* __THE_GOOD_TILE__ */ goodTiles: goodTiles, comeAt: comeAt, retreatGuard: retreatGuard, /* __THE_STAFF_PUSH_A_CART__ */ cartFront: cartFront, cartDef: cartDef, staffArms: staffArms, cartTurn: cartTurn, /* __THE_STAFF_FIGHT_TOO__ */ staffZone: staffZone, campPull: campPull, campReason: campReason, guardsCamp: guardsCamp, staffOut: staffOut, staffTile: function (u) { const G = staffGround(u), mine = friends(u).filter(function (g) { return !g.staff && g.morale !== 'Fleeing'; }); return G ? staffTile(u, u.x, u.y, G, mine, foes(u).filter(function (f) { return f.morale !== 'Fleeing' && !f.decoy; }), staffLineX(mine)) : null; },
     setPull: function (n) { FIGHT_OPTS_PULL = n === null || n === undefined ? null : +n; }, shown: shown, freeze: freeze, thaw: thaw, pieceDef: pieceDef, pieceSrc: pieceSrc, isGraveyard: isGraveyard,
     saveFormation: saveFormation, readFormation: readFormation, forgetFormation: forgetFormation, formationNow: formationNow, FORMATION_KEY: FORMATION_KEY,
     /* __PICK_A_LINE__ */ lineUse: lineUse, lineNew: lineNew, toCamp: toCamp, fromCamp: fromCamp, linesNow: linesNow, standingMen: standingMen,
@@ -13642,7 +13670,7 @@ function armsKit(v) {
   if (!armsOn() || v.machine || v.ghost || v.beast) return ARMS_NONE;
   const L = lookOf(v); if (!L || L.kind === 'beast' || L.kind === 'robot' || !DB.rig) return ARMS_NONE;
   if (L._key === undefined) L._key = Object.keys(DB.rig.looks).filter(function (k) { return DB.rig.looks[k] === L; })[0] || null;
-  if (!L._key || (window.BohemiaManKit && L._key === BohemiaManKit.LOOK)) return ARMS_NONE;   /* the made man: composed on the page, never a file */
+  if (!L._key) return ARMS_NONE;   /* the made man (BohemiaManKit.LOOK) too: his body is composed on the page, the things in his hands are YOU's sheets */
   const w = v.weapon, sh = v.shield, key = L._key + '|' + (w ? (w.id || w.name || '') + (w.fists ? '!' : '') : '') + '|' + (sh ? ((sh.of || sh).id || '') : '');
   let K = v._kit; if (K && K.key === key && K.whole) return K;
   K = v._kit = { key: key, list: [], needs: [], whole: true }; armsStat().kits++;

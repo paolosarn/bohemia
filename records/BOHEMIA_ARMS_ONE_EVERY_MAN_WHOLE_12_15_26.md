@@ -91,6 +91,14 @@ THE OTHER FIGHT GATES on this build: EVERY MAN IS SEEN 84/0, THE MEN FROM CAMP A
 HE WEARS SHOWS 18/0, THE MASK COMES UP TO TALK 6/0, DEMO BUILD 25/0; A MAN IS DRAWN ONCE 14/3 run alone on this build and on main's own
 fight (BOHEMIA_SERVE_OVERLAY): the same three reds both ways (M2, M3, M2n), M5 green both (77% and 60%; 107% when three gates ran at once).
 
+## s3b BUILD 12/15q - YOUR MADE MAN HOLDS HIS WEAPON TOO
+
+The made man (the barber's, look 'main', CHARACTER TEN) was left out of the kit in 12/15n (his body is composed on the page). The things
+in his hands are YOU's sheets (laid over his own fight sheet), held per facing like everyone's, so he could still be drawn empty-handed
+while YOU's facing came. Now his kit is YOU's things' sheets and his gun's sheet, the same rule as every man. THE MAN IS PARTS 18/0; MAKE
+YOUR MAIN GUY 12/3, the same three reds on the fight before this lane (M3, M4, M7: the crew screen and the map, not the fight); EVERY MAN IS
+DRAWN WHOLE --quick 6/0 on main with AUTO TWO's 12/15p under it (100% of 17,695 draws; the plant 77.1%).
+
 ## s4 Pictures
 
 records/target/arms_one/: ARMS_ONE_PHONE_PORTRAIT.jpg, ARMS_ONE_PHONE_LANDSCAPE.jpg, ARMS_ONE_WIDESCREEN.jpg (this build, his late save,

@@ -29,6 +29,7 @@ QUEUED, open in a turn where Paolo is present (create_session needs his approval
 
 The coordinator checks from his late save: node tools/bohemia_coordinator_late_save_eyes.js <profile> <outdir> <steps.json>.
 
+## OPENED 12/15 17:58 UTC: GROUND ONE session_01GKDyusqCy1DTdJgN6r8Sy4 (rule 658, ask row 1206: honest words and real numbers for his ground; the main quest cooked, not built). LIVE 12/15j to o (deploy 423c68191 success); 12/15p AUTO TWO deploying.
 ## OPENED 12/15 16:42 UTC: DOGS ONE session_01GKDyushZbJHMd4M5aUeFsP (ask row 1205, a coyote at rest and a dog on the attack).
 ## OPENED 12/15 16:35 UTC: PUNCH ONE session_01GKDyuthxvUcM5ihhhpewbP (rule 531(g), ask row 1203). AUTO TWO session_01GKDyuvvv6XmTQmymZuDp9u (rule 657, ask row 1204).
 ## OPENED 12/15 16:04 UTC: CART ONE session_01GKDyuuSHPSf4YKcvncG7gy (rule 656, asks 1201, 1202: the stash at Battle Brothers' start, somebody pushes the cart).

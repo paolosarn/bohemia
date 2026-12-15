@@ -1,6 +1,7 @@
 # ARMS (ask row 1196) -- written only by this lane, newest first
 
-ARMS ONE: 12/15 -- BUILD 12/15n - EVERY MAN HOLDS HIS WEAPON, ON MAIN. Ask row 1196 FIXED (Paolo 12/15 on his phone: 'weapons arent loading in combat'; his screen: a night fight in the desert, his
+ARMS ONE: 12/15 -- BUILD 12/15n - EVERY MAN HOLDS HIS WEAPON, LIVE (deployed with 12/15o, 423c68191); BUILD 12/15q - YOUR MADE MAN HOLDS HIS
+WEAPON TOO (the barber's man in the kit as well). Ask row 1196 FIXED (Paolo 12/15 on his phone: 'weapons arent loading in combat'; his screen: a night fight in the desert, his
 men flat grey and one blood-red, no weapon in any hand). Record: records/BOHEMIA_ARMS_ONE_EVERY_MAN_WHOLE_12_15_26.md.
 THE CAUSE (measured from his late save, his killers armed, AUTO, the CPU slowed 4x, night): MEMORY ONE's 12/14m held cells drew a man whose
 facing was not built yet AS BEFORE after 400 ms, which for a melee man is his bare fight sheet: 30% of melee draws empty-handed (70.4% with
