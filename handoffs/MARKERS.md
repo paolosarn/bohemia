@@ -18,7 +18,7 @@ DONE:
 - Gate THE MAP'S MARKERS ARE REAL 9/0 (gates/the_map_markers_are_real_gate.js, in the suite; planted reds bite).
 - tools/bohemia_markers_one_eyes.js <profile> <outdir> [list|kinds] [zooms]: the camera on one of every marker kind (a world code K7QM9X,
   fog off so every kind can be found).
-BUILD 12/15zr - THE REST OF THE MAP'S MARKS (batch two): graves, the fallen under tarps, a siege's camps, the taker's flag, a raid's and
+BUILD 12/15zw - THE REST OF THE MAP'S MARKS (batch two): graves, the fallen under tarps, a siege's camps, the taker's flag, a raid's and
 the camps' smoke (soft puffs), a job's camp, the skulls over a band on the map's tape. Record s6. Gate 11/0.
 NEXT (this lane's):
 1. Only if he asks: his pins and a found boss's skull are DIRECTION's rig icons by his rulings (rule 243, 11/2); left as they are.

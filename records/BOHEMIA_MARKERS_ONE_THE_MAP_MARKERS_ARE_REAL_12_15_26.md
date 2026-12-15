@@ -110,7 +110,7 @@ A mannequin in a hard hat guarding the barricade; a lawn chair at the fire facin
 van the beast dragged; one window in the burned shell that is not black; a dead machine's visor still red; a mast's light blinking over a
 valley with no power.
 
-## 6. BATCH TWO (BUILD 12/15zr): THE REST OF THE MAP'S MARKS
+## 6. BATCH TWO (BUILD 12/15zw): THE REST OF THE MAP'S MARKS
 Looked at every other mark the map draws (records/target/markers_one/eyes/batch_two_*.webp, his late save, the three glasses):
 - THE GANG POSTS AND TOLLS (bohemia_gang_posts.js, bohemia_map_traffic.js tollDraw): already the fight's own 3-D cover kit and the gang's
   own men; their flag was mapFlagDraw's stick and is the real banner since 12/15zq. Nothing else to remake.
