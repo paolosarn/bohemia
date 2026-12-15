@@ -120,6 +120,8 @@ was: worst 53.9, both hands on 189 of 544.
 - GRIP_ONE_BENCH_BEFORE_AFTER_*.jpg: the bench, the way it was above now (the hired gun with a sledge, a mechanic with a long blade, a
   church man with a greataxe, the water cutter's bow), stand, walk and the blow, every facing.
 - GRIP_ONE_THE_RULER_YOU.png: the rig's fists (red the right, blue the left) on his own fight sheet, eight facings, six keys.
+- GRIP_ONE_FIGHT_HIS_LATE_SAVE_PORTRAIT.jpg, _LANDSCAPE.jpg, _WIDESCREEN.jpg: the real road fight off his late save on this build, AUTO,
+  20 s in, on each glass (his killers' kit; the road's men in the enemy types: pikes and long guns in both hands, the riot shield on the arm).
 
 ## s6 The gate: THE WEAPON IS IN HIS HANDS (gates/the_weapon_is_in_his_hands_gate.js)
 
