@@ -23,8 +23,10 @@
         d  three skulls over one skull inside Battle Brothers' premium (1.0 to 1.3)
         e  the danger paid is the danger met: the read's worth equals a fresh roll of the job's fights (99 in 100 or more)
      P3 THE CAUSE PLANTED (--plant old: the pay sized by the men, before rule 563): b and d go red
-     P4 ON HIS PHONE (the demo upright, real taps): the nearest town's board, a killing job's person: its offer says 'PAID FOR WHAT YOU
-        MEET: ' and the read's own who, no 'THE BLOOD PRICE IS IN IT' or 'PAID FOR ALL' beside it, nothing threw
+     P4 ON HIS PHONE (the demo upright, real taps): the nearest town's board, a killing job's person: RE-AIMED 12/15 by SAY LESS TWO
+        (VAMILY rule 661(a)(b): the card says what he needs to decide and nothing else): the card carries NO purse line ('PAID FOR WHAT YOU
+        MEET', 'THE BLOOD PRICE IS IN IT', 'PAID FOR ALL'); the danger read is made and the pay it priced is the pay in the client's mouth;
+        nothing threw
    node gates/the_pay_is_the_danger_gate.js        PAY_FILES=1 the node legs only
    ========================================================================== */
 'use strict';
@@ -85,5 +87,5 @@ try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (e) {}
 /* P4 */
 let card = null; try { const o = cp.execFileSync(process.execPath, [path.join(ROOT, 'tools/bohemia_jobs9_pay_picture.js')].concat(process.env.PAY_SHOT ? [process.env.PAY_SHOT] : []), { encoding: 'utf8', timeout: 600000 });
   card = JSON.parse(o.trim().split('\n').filter(l => /^\{/.test(l)).pop()); } catch (e) { card = { err: String(e.message).slice(0, 200) }; }
-ok('P4 on his phone: ' + (card && card.town) + '\'s ' + (card && card.id) + ' says "' + (card && card.line) + '" for ' + (card && card.shown) + ' batteries; nothing threw', !!card && card.ok === true && !(card.errs || []).length, JSON.stringify(card).slice(0, 300));
+ok('P4 on his phone (rule 661, no purse line): ' + (card && card.town) + '\'s ' + (card && card.id) + ' says "' + (card && String(card.said || '').slice(0, 90)) + '" for ' + (card && card.shown) + ' batteries; nothing threw', !!card && card.ok === true && !(card.errs || []).length, JSON.stringify(card).slice(0, 300));
 done();

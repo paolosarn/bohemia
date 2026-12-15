@@ -87,9 +87,6 @@ html.boh-phone-on body:has(#sbody) #bmcorner{display:none!important}
 .say .nm{color:var(--gold);font-family:var(--u-f-label);font-size:var(--u-t2);letter-spacing:var(--u-track);line-height:var(--u-lh-label);text-transform:uppercase}   /* THE STANDARD: the one talking, gold capitals */
 .say p{margin:var(--u-s1) 0 0;font-family:var(--u-f-say);font-size:var(--u-t3);line-height:var(--u-lh-say);color:var(--ink)}   /* THE STANDARD: what a person says, big enough to read in the sun */
 .say .trip{margin:var(--u-s2) 0 0;color:var(--gold);font-family:var(--u-f-label);font-size:var(--u-t1);letter-spacing:var(--u-track);line-height:var(--u-lh-tag)}   /* WORLD [a job says how far] */
-.say .trip.asks{color:var(--ink,#e8dcc4);opacity:.92;letter-spacing:.3px}
-.say .trip.asks .st{position:relative;padding-left:13px;margin-top:2px}   /* JOBS 2 __THE_CARD_READS_CLEAN__: a stop a line, a small mark before each */
-.say .trip.asks .st::before{content:'';position:absolute;left:2px;top:.62em;width:5px;height:5px;background:var(--gold);opacity:.75}
 .acts{display:flex;flex-direction:column;gap:var(--u-s2);margin-top:var(--u-s3)}
 /* __HOME_BASE__ (HOME BASE 11/8, rule 437(b)): his own place's desk in BUILD: two columns so the sheet stays under half the glass (402) */
 .acts.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:4px}.acts.two .act{min-width:0;min-height:44px;padding:2px 7px;font-size:12px;flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
@@ -244,7 +241,6 @@ html body #sheet.hside.hstation.on #sbody:has(> .hpaint) > .acts,html body #shee
 .hire .hgun .arm{color:var(--gold);letter-spacing:.5px}
 .hire.picked{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
 .act.held{border-color:#c9775f}.act.held .cost{display:block;font-style:normal;font-size:11px;color:#c9775f;margin-top:2px;flex-basis:100%}   /* rule 197: the job he is on, DROP and its cost */
-#sbody .swap{color:#c9775f;font-size:12px;margin-top:6px}
 .act[data-swap]{flex-wrap:wrap}.act[data-swap] .cost{display:block;font-style:normal;font-size:11px;color:#c9775f;margin-top:2px;flex-basis:100%}   /* __TWO_JOBS_AT_ONCE__: the swap for either job, its cost under it */
 /* __THE_SHOP_SAYS_WHAT_IT_DOES__ (RUN TWO, rule 202): the item's own numbers with UI's stat icons, then what it does on one of your men */
 .slots.inums{display:flex;flex-wrap:wrap;gap:6px;color:var(--ink);font-size:12px}
@@ -419,7 +415,8 @@ html.heard-in-phone #heard{display:none}   /* SWEEP ONE __THE_LINE_GOES_IN_THE_P
 <script src="../engine/bohemia_followers.js"></script>
 <script src="../engine/bohemia_place.js"></script>
 <script src="../engine/bohemia_scavenge.js"></script>
-<script src="bohemia_lot_words.js"></script>  <!-- SCAVENGE TWO 12/14 (ask row 1174(b), rule 644): the lot's words by id, and when it fills again -->
+<script src="bohemia_lot_words.js"></script>
+<script src="bohemia_card_words.js"></script>  <!-- SAY LESS TWO 12/15 (rule 661, rule 644): a card's own words by id -->  <!-- SCAVENGE TWO 12/14 (ask row 1174(b), rule 644): the lot's words by id, and when it fills again -->
 
 <script src="../engine/bohemia_money_words.js"></script>  <!-- ECONOMY NINE 12/6: before the yard and the camp book, whose words fill through it (slices/bohemia_town_yard.js, engine/bohemia_camp.js word) -->  <script src="../engine/bohemia_shelf_odds.js"></script>  <script src="../engine/bohemia_dog_belt.js"></script>  <script src="bohemia_dog_stall.js"></script>  <script src="../engine/bohemia_field_kit.js"></script>  <script src="bohemia_kit_stall.js"></script>  <!-- HARVEST TWO (rule 654): the scrounged field dressing roll at the stall -->  <script src="bohemia_town_yard.js"></script>  <!-- ARMORY 4 (rule 503): the shelf reads the town's own shops; a piece with Battle Brothers' own rarity rolls its own -->
 <script src="../engine/bohemia_goodbros.js"></script>
@@ -8172,6 +8169,8 @@ function dropAsk(c){
    dropped or failed job still moves the town's bar and CLOUT, bohemia_job_kinds.js settle) and the card no longer explains them ('you
    don't need to explain that obviously dropping a job drop your relation'). A DEAD SHAPE DOES NOT COME BACK UNDER A NEW NAME. */
 /* a client's words as his mouth says them: the job module fills its own count and the pay (BohemiaJobKinds.says, JOBS 5 12/4) */
+/* SAY LESS TWO (rule 661, rule 644): a card's own words by id (slices/bohemia_card_words.js); the id itself if the file is missing */
+function cardSay(id, o){ try{ if(window.BohemiaCardWords) return BohemiaCardWords.say(id, o); }catch(e){} return id; }
 function offerWords(o){ var JK = jobsK(), v = {pay: payShown(o.pay, o)}; try{ if(JK && JK.says) return JK.says(o, S.place.name, v); }catch(e){} v.n = 'some'; v.N = 'Some'; return BohemiaMoneyWords.fill(o.says, v); }
 function offerSpeak(o){
   S.open = 'board';
@@ -8185,23 +8184,15 @@ function offerSpeak(o){
      to get there'): the trip before the yes, the map's own road and clock on the job the yes would make (BohemiaJobKinds.trip) */
   try{ var JK = window.parent && window.parent.BohemiaJobKinds, TR = (JK && JK.trip) ? (JK.tripCard ? JK.tripCard(o, S.place.name) : JK.trip(o, S.place.name)) : null;   /* JOBS 2 __THE_CARD_IS_INSTANT__ */
     if(TR && TR.words){ var tp = document.createElement('div'); tp.className = 'trip'; tp.textContent = JK.tripLine ? JK.tripLine(TR) : TR.words;   /* JOBS 2 __THE_CARD_READS_CLEAN__: where and about how long, beside its mark */ if(JK.payMarkHTML) tp.insertAdjacentHTML('afterbegin', JK.payMarkHTML(o)); sy.appendChild(tp); S.trip = TR; } }catch(e){}   /* WORLD 4: the mark first (rule 308) */
-  try{ var JA = window.parent && window.parent.BohemiaJobKinds, AK = (JA && JA.asks) ? (JA.asksCard ? JA.asksCard(o, S.place.name) : JA.asks(o, S.place.name)) : null;   /* JOBS 2 __THE_CARD_IS_INSTANT__ */   /* __A_JOB_SAYS_WHAT_IT_ASKS__ (JOBS 11/11, rule 425): every stop and every fight, who and how many (the reader's own roll), the CLOUT, before the yes */
-    if(AK && AK.words){ var ak = document.createElement('div'); ak.className = 'trip asks';
-      /* JOBS 2 11/26 __THE_CARD_READS_CLEAN__ (rule 482): each stop on its own line, a fight's who and how many with it; no sum, no number of followers */
-      if(AK.lines && AK.lines.length){ AK.lines.forEach(function(l){ var st = document.createElement('div'); st.className = 'st'; st.textContent = l; ak.appendChild(st); }); }
-      else ak.textContent = AK.words;
-      sy.appendChild(ak); S.asks = AK; } }catch(e){}
-  var DZ = dangerHere(o), DW = (DZ && window.BohemiaJobPay && BohemiaJobPay.dangerWord && (BohemiaJobPay.data() || {}).pays && (BohemiaJobPay.data().pays[o.id] || {}).violent) ? BohemiaJobPay.dangerWord(DZ.who) : '';   /* JOBS NINE (rule 563(c)): a killing job says what the purse is for, the read the pay came from */
-  if(DW){ var dwl = document.createElement('div'); dwl.className = 'trip blood danger'; dwl.textContent = DW; sy.appendChild(dwl); }
-  try{ var VW = (!DW && window.BohemiaJobPay) ? BohemiaJobPay.violenceWord(o.id) : ''; if(VW){ var vw = document.createElement('div'); vw.className = 'trip blood'; vw.textContent = VW; sy.appendChild(vw); } }catch(e){}   /* ECONOMY 2 (rule 323 amended, ask line 321): killing work or walking pay, said */
-  try{ var ST = standHere(); if(ST.word){ var sw = document.createElement('div'); sw.className = 'trip stand'; sw.textContent = ST.word; sy.appendChild(sw); } }catch(e){}   /* ECONOMY 2: the standing, said on the offer */
-  try{ var ZW = DW ? '' : sizeWord(o); if(ZW){ var zw = document.createElement('div'); zw.className = 'trip blood size'; zw.textContent = ZW; sy.appendChild(zw); } }catch(e){}   /* ECONOMY FIVE: a bigger crew, paid for, said (rule 491(b)) */
-  /* __THE_FINE_PRINT__ (SMALL TWO 12/12, VAMILY rule 619(k): 'job cards read like real deals in a few words ("Pays 300. Half up front. No
-     burial.")'): the pay the card pays, when it pays (the board's own COME BACK or PAID THERE, comesBack()), one term by its danger; only
-     what is true in this build (no advance exists, so no card says half up front). Small, last, the client's terms (draft:true) */
-  try{ var SMF = window.BohemiaSmallThings, JKF = window.parent && window.parent.BohemiaJobKinds;
-    if(SMF && SMF.fine){ var FP = SMF.fine(o, payShown(o.pay, o), !!(JKF && JKF.comesBack && JKF.comesBack(o)), o.skulls);
-      if(FP){ var fp = document.createElement('div'); fp.className = 'fineprint'; fp.textContent = FP; fp.style.cssText = 'font-size:11px;letter-spacing:.3px;opacity:.78;font-style:italic;margin-top:3px'; sy.appendChild(fp); S.fine = FP; } } }catch(e){}
+  /* SAY LESS TWO 12/15 __THE_CARD_IS_HIS_SECOND_SCREENSHOT__ (VAMILY rule 661(a)(b), ask row 1223; Paolo 12/15 over this card: 'way too
+     much extra bullshit text no one wants to see... the second screenshot is all i want to see'): the card is the face, the name and who
+     they are, the line in their mouth (it already says the job and the pay), ONE tag row (COME BACK / the place / about how long) and the
+     buttons. OFF THE CARD, STILL WORKING: the stop list (rules 425, 482), the purse line (563(c)), killing work or walking pay (323), the
+     friend's price (ECONOMY 2), the bigger crew (491(b)) and the fine print (619(k), its words retired with the gate). Every number still
+     rides with the contract (take() below); the map says the next step when a leg is done ('Next: ... at ...', bohemia_job_kinds.js
+     legDone) and the pay when he is paid. A DEAD SHAPE DOES NOT COME BACK UNDER A NEW NAME: gates/a_card_says_what_he_needs_gate.js.
+     The stops are still read (his mouth's count {n} and the test hook), never drawn. */
+  try{ var JA = window.parent && window.parent.BohemiaJobKinds, AK = (JA && JA.asks) ? (JA.asksCard ? JA.asksCard(o, S.place.name) : JA.asks(o, S.place.name)) : null; S.asks = AK || null; }catch(e){ S.asks = null; }
   w.appendChild(sy); body.appendChild(w);
   var acts = document.createElement('div'); acts.className = 'acts offer';
   var take = function(){ S.held.push(o.id); (S.heldInfo = S.heldInfo || {})[o.id] = {title:o.title, place:S.place.name};
@@ -8210,21 +8201,20 @@ function offerSpeak(o){
   var out = S.held.length >= SLOTS ? swapOut() : null, oc = out ? heldCost(out) : null;
   if(out && jobsK()){   /* __DROP_A_JOB_RIGHT_IN_THE_TOWN__ (rule 197(b)): full, so he asks once and the yes swaps in the same tap */
     /* __TWO_JOBS_AT_ONCE__ (rule 228(b)): two is the most, said plainly, and the swap for either job he holds (this town's first) */
-    var outs = [out].concat(S.held.filter(function(id){ return id !== out; })).slice(0, SLOTS), first = heldRow(out);
-    var ask = document.createElement('p'); ask.className = 'swap';
-    ask.textContent = 'You carry two jobs, the most a company can. ' + (outs.length > 1 ? 'Drop one and take this one?' : 'You are on a job for ' + String(first.place).toUpperCase() + ': ' + first.title + '. Drop it and take this one? (' + dropWords(first) + ')');
-    sy.appendChild(ask);
+    /* SAY LESS TWO (rule 661(c)): no paragraph explaining that two is the most; the buttons are the question, each naming the job it
+       gives up, what dropping it costs under it */
+    var outs = [out].concat(S.held.filter(function(id){ return id !== out; })).slice(0, SLOTS);
     outs.forEach(function(id){ var c = heldRow(id);
-      var sw = act(outs.length > 1 ? 'Drop ' + c.title + ', take this one' : 'Drop it and take this one', '', function(){ var r = dropHeld(id); if(!r) return openB('board', 'That job cannot be dropped right now.'); take(); openB('board', r.line + ' Bueno. ' + o.client.name + ' will sleep tonight.'); }, false);
-      if(outs.length > 1){ var cw = document.createElement('i'); cw.className = 'cost'; cw.textContent = dropWords(c); sw.appendChild(cw); }
+      var sw = act(cardSay('card.job.swap', {title: c.title}), '', function(){ var r = dropHeld(id); if(!r) return openB('board', 'That job cannot be dropped right now.'); take(); openB('board', r.line + ' Bueno. ' + o.client.name + ' will sleep tonight.'); }, false);
+      var cw = document.createElement('i'); cw.className = 'cost'; cw.textContent = dropWords(c); sw.appendChild(cw);
       sw.dataset.swap = id; acts.appendChild(sw); });
-  } else acts.appendChild(act('Take it', '', function(){ take(); openB('board', 'Bueno. ' + o.client.name + ' will sleep tonight.'); }, S.held.length>=SLOTS));
+  } else { acts.classList.add('two'); acts.appendChild(act(cardSay('card.job.take'), '', function(){ take(); openB('board', 'Bueno. ' + o.client.name + ' will sleep tonight.'); }, S.held.length>=SLOTS)); }   /* SAY LESS TWO (rule 661(c), the smallest size that reads): the yes and the no side by side, one row, a thumb each */
   /* WORLD [the job tells the truth, in blood] (rule 208(c)): the offer's yes bleeds the same, and the client's name carries the red stars */
   try{ var JD2 = window.parent && window.parent.BohemiaJobDanger, yes = acts.lastChild, M2 = window.BohemiaMaterials;
     if(JD2 && yes){ var sk = Math.max(1, Math.min(3, o.skulls || 1)), ph = (M2 && M2.stars) ? M2.stars(sk, { gap: 0, red: true }) : null;
       if(ph){ ph.style.marginLeft = '6px'; nm.appendChild(ph); }
       JD2.bleed(yes, o, S.place && S.place.name, nm); } }catch(e){}
-  acts.appendChild(act('Not now', '', function(){ post('declined',{contract:o.id}); openB('board', 'Ni modo. ' + o.client.name + ' will keep asking around, no hard feelings.'); }));
+  acts.appendChild(act(cardSay('card.job.later'), '', function(){ post('declined',{contract:o.id}); openB('board', 'Ni modo. ' + o.client.name + ' will keep asking around, no hard feelings.'); }));
   body.appendChild(acts);
   post('offer', {contract:o.id, who:clientWho(o), look:clientLook(o)});
   document.getElementById('sheet').classList.add('on');
@@ -9107,7 +9097,7 @@ window.BohemiaSettlement = {restock:function(){ restock(); }, dark:function(){ r
       if(inPad(x, y) || spotAt(x, y) || peopleAt(x, y).some(function(p){ return p.keeper || onBody(p, x, y); })) continue; return {x: rc.left + x, y: rc.top + y}; }   /* a spot of its front with nobody's body and no sign on it */
     return null; },   /* WORLD 33: a shop this town lacks, panned to, and a spot of its dark front for the gate's real finger (nothing opens) */
   _offer:function(id){ var o = null; try{ o = BohemiaBoardShelf.shelf().offers.filter(function(x){ return x.id === id; })[0] || null; }catch(e){} if(!o) return null; offerSpeak(o);   /* a client's card as his tap on the board opens it, and what it says (JOBS 5's gate ONE TRUE COUNT) */
-    var p = document.querySelector('#sbody .say p'); return {said:p ? p.textContent : '', asks:[].slice.call(document.querySelectorAll('#sbody .trip.asks .st')).map(function(e){ return e.textContent; }), need:S.asks ? S.asks.need : null}; },
+    var p = document.querySelector('#sbody .say p'); return {said:p ? p.textContent : '', asks:(S.asks && S.asks.lines) ? S.asks.lines.slice() : [], need:S.asks ? S.asks.need : null}; },   /* SAY LESS TWO (rule 661): the stops are read, never drawn on the card */
   _sheet:function(k){ openB(k); var b = document.getElementById('sbody'); return S.open === k ? (b ? b.innerText : '') : null; },   /* UI SIX __THE_ROUND_READS__: a building's sheet as his tap opens it, and what it says, for the gate */   /* __THE_STAFF_PUSH_A_CART__ (rule 480(b)): the town hall's sheet as a tap on the hall opens it, for the phone proof */
   _forge:function(){ S.home = S.home || {placeRows:{}, places:[]}; S.home.placeRows = S.home.placeRows || {}; homePlaceSheet('hforge', {id:'forge', name:'FORGE', done:true, key:'hforge'}); return true; },   /* __THE_STAFF_PUSH_A_CART__: the forge's sheet opened as his built forge opens it, for the phone proof's real tap */
   _bats:function(){ return bats(); },   /* FIXES (rule 364): the shelf rolled again (the town's ground arriving, a camp turning), for the gate */

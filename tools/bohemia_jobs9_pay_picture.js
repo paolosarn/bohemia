@@ -2,6 +2,9 @@
 /* JOBS NINE 12/6 -- rule 563(c) on his phone: the demo upright, a new crew, the nearest town with a killing job on its board, reached by
    the map's road, the board opened by a tap on its building, a killing job's person tapped: its offer says what the purse is for ('PAID
    FOR WHAT YOU MEET: ...'), the same read the pay came from. Prints one JSON line; with <out.png> the frame for the VOTE tab.
+   RE-AIMED 12/15 by SAY LESS TWO (VAMILY rule 661(a)(b), ask row 1223): the card says NO purse line any more; the danger read still
+   prices the job, and the pay it priced is the pay in the client's mouth (the card's one line). ok = no purse or blood line on the card,
+   the read made, the mouth says the priced pay.
    node tools/bohemia_jobs9_pay_picture.js [out.png] */
 'use strict';
 const path = require('path');
@@ -36,9 +39,10 @@ const OUT = process.argv[2] || null;
       const card = await sf.evaluate((id) => { const dl = document.querySelector('#sbody .trip.danger'), vw = [...document.querySelectorAll('#sbody .trip.blood')].map(e => e.textContent);
         const JD = window.parent.BohemiaJobDanger, o = BohemiaBoardShelf.shelf().offers.filter(x => x.id === id)[0], R = JD.danger(o, BohemiaSettlement.state.place.name);
         const z = JD.pay(o, BohemiaSettlement.state.place.name);
-        return { line: dl ? dl.textContent : null, lines: vw, read: R, pay: z ? z.pay : null, shown: window.parent.loopJobPay(o.pay | 0, BohemiaSettlement.state.place.name, null, Object.assign({}, o, { danger: R })) }; }, pick.id);
-      Object.assign(out, { town: t.n, tier: t.tier, id: pick.id, line: card.line, lines: card.lines, read: card.read, base: card.pay, shown: card.shown,
-        ok: !!card.line && !!card.read && card.line === 'PAID FOR WHAT YOU MEET: ' + card.read.who && !card.lines.some(l => /THE BLOOD PRICE IS IN IT|PAID FOR ALL/.test(l)) });
+        const sp = document.querySelector('#sbody .say p'); return { line: dl ? dl.textContent : null, lines: vw, said: sp ? sp.textContent : '', read: R, pay: z ? z.pay : null, shown: window.parent.loopJobPay(o.pay | 0, BohemiaSettlement.state.place.name, null, Object.assign({}, o, { danger: R })) }; }, pick.id);
+      const sayN = (String(card.said).replace(/,/g, '').match(/\d+/g) || []).map(Number);
+      Object.assign(out, { town: t.n, tier: t.tier, id: pick.id, line: card.line, lines: card.lines, said: card.said, read: card.read, base: card.pay, shown: card.shown,
+        ok: !card.line && !card.lines.length && !!card.read && sayN.indexOf(+card.shown) >= 0 });   /* rule 661: no purse line; the mouth says the priced pay */
       if (OUT) { await page.waitForTimeout(600); await page.screenshot({ path: OUT }); }
       break;
     }

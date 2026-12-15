@@ -18,6 +18,9 @@
          profile; what is left in the window is the town's own frame at 4x (its picture drawn every frame, about 200 ms there; RUN TWO's,
          records/BOHEMIA_JOBS_TWO_RULE_480_THE_JOBS_AS_BUILT_11_26_26.md), so the bar sits over it, not under it
      C4  nothing threw
+   RE-AIMED 12/15 by SAY LESS TWO (VAMILY rule 661(a)(b), ask row 1223, Paolo 12/15: 'the second screenshot is all i want to see'): the
+   card draws NO stop list any more (face, name, line, one tag row, buttons); the stops are still read from the warmed cache (his mouth's
+   count, the map's legs) and said on the map when a leg is done. C1 and C2 now hold that: the stops read, never drawn.
    node gates/the_card_reads_clean_gate.js       CARD_FILES=1 the files only
    ========================================================================== */
 'use strict';
@@ -29,11 +32,11 @@ const done = () => { console.log('\nTHE CARD READS CLEAN: ' + pass + ' passed, '
 const T = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 { const JK = T('slices/bohemia_job_kinds.js'), SH = T('slices/bohemia_board_shelf.js'), SS = T('slices/BOHEMIA_SETTLEMENT_SCREEN.html');
   const c1 = [/__THE_CARD_IS_INSTANT__/.test(JK) && /function asksCard\(c, place\)/.test(JK) && /function tripCard\(c, place\)/.test(JK) && /function warm\(offers, place\)/.test(JK) && /requestIdleCallback\(go, \{ timeout: 900 \}\)/.test(JK)
-      && /asksCard: asksCard, tripCard: tripCard, tripLine: tripLine, warm: warm,/.test(JK),
+      && ['asksCard: asksCard', 'tripCard: tripCard', 'tripLine: tripLine', 'warm: warm'].every(x => JK.indexOf(x) >= 0),   /* SAY LESS TWO 12/15: the exports, in any order (JOBS 5 put says: between them; this was red on main for it) */
     /__THE_CARD_READS_CLEAN__/.test(JK) && /return \{ words: words, stops: stops, lines: lines,/.test(JK) && /function tripLine\(T\)/.test(JK),
     /JKw\.warm\(/.test(SH),
-    /JA\.asksCard \? JA\.asksCard\(o, S\.place\.name\)/.test(SS) && /JK\.tripCard \? JK\.tripCard\(o, S\.place\.name\)/.test(SS) && /JK\.tripLine \? JK\.tripLine\(TR\) : TR\.words/.test(SS) && /st\.className = 'st'/.test(SS) && /\.say \.trip\.asks \.st\{/.test(SS)];
-  ok('C1 the files: the card\'s reads kept and warmed from the board, the card drawn from them, the trip line and the stops a line each', c1.every(Boolean), c1.map(b => b ? 1 : 0).join('')); }
+    /JA\.asksCard \? JA\.asksCard\(o, S\.place\.name\)/.test(SS) && /JK\.tripCard \? JK\.tripCard\(o, S\.place\.name\)/.test(SS) && /JK\.tripLine \? JK\.tripLine\(TR\) : TR\.words/.test(SS) && !/className = 'trip asks'/.test(SS) && !/\.say \.trip\.asks/.test(SS) && /S\.asks = AK \|\| null/.test(SS)];   /* rule 661: read, never drawn */
+  ok('C1 the files: the card\'s reads kept and warmed from the board, the card drawn from them, the trip line; the stops read, never drawn (rule 661)', c1.every(Boolean), c1.map(b => b ? 1 : 0).join('')); }
 if (process.env.CARD_FILES) done();
 
 const drive = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
@@ -77,7 +80,7 @@ async function board(shape, alpha, throttle) {
         const c = await B.sf.evaluate(() => { const on = (e) => { if (!e) return false; const r = e.getBoundingClientRect(); return r.height > 0 && r.top >= 0 && r.bottom <= innerHeight + 1 && r.left >= 0 && r.right <= innerWidth + 1; };
           const tr = document.querySelector('#sheet .say .trip:not(.asks)'), as = document.querySelector('#sheet .say .trip.asks'), lines = as ? [...as.querySelectorAll('.st')].map(e => e.textContent) : [];
           const take = [...document.querySelectorAll('#sheet button')].filter(x => /take it|drop/i.test(x.textContent || ''))[0], no = [...document.querySelectorAll('#sheet button')].filter(x => /not now/i.test(x.textContent || ''))[0];
-          return { trip: tr ? tr.textContent : null, lines, text: as ? as.textContent : '', take: on(take), no: on(no) }; });
+          const AKs = BohemiaSettlement.state.asks; return { trip: tr ? tr.textContent : null, lines, read: AKs && AKs.lines ? AKs.lines.length : 0, text: (document.querySelector('#sheet .say') || {}).textContent || '', take: on(take), no: on(no) }; });
         c.hit = (await B.fr.evaluate(() => window.__CARD_HITS | 0)) > h0; c.id = id;
         row.cards.push(c);
         await B.sf.evaluate(() => { const b = [...document.querySelectorAll('#sheet button')].filter(x => /not now/i.test(x.textContent || ''))[0]; if (b) b.click(); }); await B.page.waitForTimeout(700);
@@ -86,12 +89,12 @@ async function board(shape, alpha, throttle) {
     } catch (e) { row.err = String(e && e.message || e).slice(0, 200); }
     rows.push(row);
   }
-  const why = (c) => [!c.trip ? 'no trip' : '', c.trip && !/·/.test(c.trip) ? 'trip has no place' : '', c.trip && !/minute|hour|day/.test(c.trip) ? 'trip has no time' : '', !c.lines.length ? 'no stops' : '', c.lines.some(l => l.length <= 3) ? 'an empty stop' : '',
+  const why = (c) => [!c.trip ? 'no trip' : '', c.trip && !/·/.test(c.trip) ? 'trip has no place' : '', c.trip && !/minute|hour|day/.test(c.trip) ? 'trip has no time' : '', c.lines.length ? 'stops drawn on the card' : '', !c.read ? 'the stops not read' : '',
     /FOLLOWERS|CLOUT|Your name|What it asks/.test(c.text) ? 'says followers' : '', !c.take ? 'Take it off the glass' : '', !c.no ? 'Not now off the glass' : ''].filter(Boolean).join(', ');   /* JOBS 2 11/26: a red names its reason */
-  const good = (c) => !!c.trip && /·/.test(c.trip) && /minute|hour|day/.test(c.trip) && c.lines.length >= 1 && c.lines.every(l => l.length > 3) && !/FOLLOWERS|CLOUT|Your name|What it asks/.test(c.text) && c.take && c.no;
-  ok('C2 on his phone, the demo and the alpha, upright and sideways: every person on Caravans\' board: the trip says where and about how long, a stop a line, no followers, Take it and Not now on the glass, the card from the board\'s warm-up',
+  const good = (c) => !!c.trip && /·/.test(c.trip) && /minute|hour|day/.test(c.trip) && c.lines.length === 0 && c.read >= 1 && !/FOLLOWERS|CLOUT|Your name|What it asks/.test(c.text) && c.take && c.no;
+  ok('C2 on his phone, the demo and the alpha, upright and sideways: every person on Caravans\' board: the trip says where and about how long, no stop list drawn (read for the map), no followers, Take it and Not now on the glass, the card from the board\'s warm-up',
     rows.length === 4 && rows.every(r => !r.err && r.cards.length >= 1 && r.cards.every(good) && r.warmed >= 1 && r.cards.some(c => c.hit)),
-    rows.map(r => (r.alpha ? 'alpha ' : 'demo ') + (r.shape === 'phone_portrait' ? 'up' : 'side') + ': ' + (r.err ? 'ERR ' + r.err : r.cards.length + ' cards, warmed ' + r.warmed + ', ' + r.cards.map(c => (good(c) ? '' : 'BAD (' + why(c) + ') ') + c.lines.length + ' stops' + (c.hit ? '' : ' (read at the tap)')).join(', ') + ' | "' + (r.cards[0] && r.cards[0].trip) + '"')).join(' || '));
+    rows.map(r => (r.alpha ? 'alpha ' : 'demo ') + (r.shape === 'phone_portrait' ? 'up' : 'side') + ': ' + (r.err ? 'ERR ' + r.err : r.cards.length + ' cards, warmed ' + r.warmed + ', ' + r.cards.map(c => (good(c) ? '' : 'BAD (' + why(c) + ') ') + c.read + ' stops read, ' + c.lines.length + ' drawn' + (c.hit ? '' : ' (read at the tap)')).join(', ') + ' | "' + (r.cards[0] && r.cards[0].trip) + '"')).join(' || '));
   /* C3: the slowed phone */
   let slow = null;
   try {

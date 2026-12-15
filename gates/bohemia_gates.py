@@ -12409,6 +12409,14 @@ GATES = [
      "reached his screen across the map, every town and its presses, his planted place, every phone page and the whole road book: zero "
      "'Custom', zero speakers for a party not of it; the namer off in the page is caught (planted live). --plant=namer|speaker|caravan each "
      "red. --static for the node legs (1 s). Record records/BOHEMIA_CUSTOM_ONE_NO_CUSTOM_ON_HIS_SCREEN_12_15_26.md. About 5 min", True),
+    ('A CARD SAYS WHAT HE NEEDS', ['node', 'gates/a_card_says_what_he_needs_gate.js'],
+     "SAY LESS TWO 12/15, VAMILY rule 661 with 642 and 643, ask row 1223 (Paolo 12/15 over the job card: 'way too much extra bullshit "
+     "text no one wants to see... the second screenshot is all i want to see'; records/BOHEMIA_SAY_LESS_TWO_12_15_26.md). F1 the town's "
+     "offer draws no stop list, purse line, killing-or-walking word, friend's price, bigger-crew word, fine print or swap paragraph; the "
+     "card's words by id. His late save at the phone upright, sideways and his 1920 x 1080, real taps on the board and a person: the "
+     "card is a face, one name, one line, at most one tag row and the buttons; nothing repeats the mouth; its rows at or under "
+     "records/target/say_less_two/after.json; the swap card's buttons name the job each gives up; P1 the old lines planted back every "
+     "run and caught. --plant runs C1 planted (red). About 3 min", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

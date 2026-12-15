@@ -317,7 +317,7 @@ async function side(profile) {
       await tapSel(sf, '#sbody .act.client'); await p.waitForTimeout(1200);
       t0 = await now();
       const heldBefore = await fr.evaluate(() => (LOOP.held || []).map(c => String(c.id)));
-      const took = await sf.evaluate(() => { const b = [...document.querySelectorAll('#sbody .acts .act, #sbody .acts button')].find(e => /^\s*(Take it|Drop it and take this one)/i.test(e.textContent) && !e.disabled); if (!b) return false; b.setAttribute('data-gate-take', '1'); return true; });
+      const took = await sf.evaluate(() => { const b = [...document.querySelectorAll('#sbody .acts .act, #sbody .acts button')].find(e => /^\s*(Take it|Drop it and take this one|Drop .+, take this one)/i.test(e.textContent) && !e.disabled); if (!b) return false; b.setAttribute('data-gate-take', '1'); return true; });
       if (took) await tapSel(sf, '[data-gate-take]');
       await idle(4000);
       const f5 = (await rows('job', 'fly', t0))[0];

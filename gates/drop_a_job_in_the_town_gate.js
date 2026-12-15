@@ -11,6 +11,8 @@
      D1 the board shows the jobs he is on at the top, each with DROP and its cost in plain words (the phone's dropCost)
      D2 *** THE DROP IN TWO TAPS FROM THE BOARD *** (DROP, then yes): the job is gone from the map, the town's standing takes the
         phone's cost once, the board says the phone's own line; no map screen between
+     RE-AIMED 12/15 by SAY LESS TWO (VAMILY rule 661(c)): no paragraph explains that two is the most; the buttons are the question, each
+        'Drop <the job>, take this one' with its cost under it (D7 and D3 read the buttons, and that no .swap paragraph is drawn)
      D3 *** THE SWAP *** with the board full: a person (1), 'Drop it and take this one' (2): one job out, the new one in, the cost
         once, the question said first
      D4 the computer: the drop in two taps from the board
@@ -85,11 +87,11 @@ async function run(profile, legs) {
       let t3 = 0; if (await tapSel('#sbody .act.client')) t3++;
       const ask = await sf.evaluate(() => ({ q: (document.querySelector('#sbody .swap') || {}).textContent || '', id: (document.querySelector('#sbody [data-swap]') || {}).dataset ? document.querySelector('#sbody [data-swap]').dataset.swap : null, title: (document.querySelector('#sbody .say .nm') || {}).textContent, swaps: [...document.querySelectorAll('#sbody [data-swap]')].map(b => ({ id: b.dataset.swap, text: b.textContent.replace(/\s+/g, ' ').trim(), on: !b.disabled })) }));
       ok('*** D7 ' + profile.toUpperCase() + ': A THIRD OFFER *** says two is the most and offers the swap for either job (' + ask.q.slice(0, 80) + ' | ' + ask.swaps.map(x => x.text.slice(0, 50)).join(' | ') + ')',
-        /two jobs, the most a company can/.test(ask.q) && ask.swaps.length === 2 && ask.swaps.every(x => x.on && h2.indexOf(x.id) >= 0) && ask.swaps[0].id !== ask.swaps[1].id);
+        !ask.q && ask.swaps.every(x => /^Drop .+, take this one/.test(x.text)) && ask.swaps.length === 2 && ask.swaps.every(x => x.on && h2.indexOf(x.id) >= 0) && ask.swaps[0].id !== ask.swaps[1].id);
       if (await tapSel('#sbody [data-swap]')) t3++;
       const h3 = await held(), q3 = await fr.evaluate(() => BohemiaJobKinds.settledPeek());
       ok('*** D3 ' + profile.toUpperCase() + ': THE SWAP *** (a full board of ' + h2.length + '; ' + t3 + ' taps; asked: "' + ask.q.slice(0, 120) + '")',
-        h2.length >= 2 && t3 === 2 && /the most a company can/.test(ask.q) && h3.length === h2.length && h3.indexOf(ask.id) < 0 && h3.filter(x => h2.indexOf(x) < 0).length === 1 && q3.length - q2 === 1 && !!(await mapShown()), JSON.stringify({ before: h2, after: h3 }));
+        h2.length >= 2 && t3 === 2 && !ask.q && h3.length === h2.length && h3.indexOf(ask.id) < 0 && h3.filter(x => h2.indexOf(x) < 0).length === 1 && q3.length - q2 === 1 && !!(await mapShown()), JSON.stringify({ before: h2, after: h3 }));
     }
     if (process.env.BOHEMIA_SHOT_DIR) { await openBoard(); await P.screenshot({ path: path.join(process.env.BOHEMIA_SHOT_DIR, 'drop_in_town_' + profile + '.png') }); }
   } catch (e) { ok(profile + ' legs ran [' + String(e.message).slice(0, 200) + ']', false); }

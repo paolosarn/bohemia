@@ -1,0 +1,19 @@
+{
+ "draft": false,
+ "why": "SAY LESS TWO 12/15 (VAMILY rule 661, ask row 1223): the most rows of text each screen may show, measured after the cut on his late save (tools/bohemia_say_less_two_card.js: Church, day 52, the first person on the board; rows his eye reads, box by box, buttons included). gates/a_card_says_what_he_needs_gate.js holds every screen at or under its number. A lane that changes a screen's words re-measures and writes its number here in the same commit, never higher without a ruling.",
+ "before": {
+  "job_card": {
+   "phone_portrait": 19,
+   "phone_landscape": 12,
+   "widescreen": 22
+  }
+ },
+ "job_card": {
+  "phone_portrait": 11,
+  "phone_landscape": 7,
+  "widescreen": 13
+ },
+ "swap_card": {
+  "phone_portrait": 13
+ }
+}

@@ -10,7 +10,8 @@
      (h) owner(f, faction)  ->  "a lineman's", "a dead courier's", "El Tuerto's"     gear off a body, named for who wore it
          lootName(name, owner) -> "a lineman's work boots"                           (slices/BOHEMIA_SPOILS_SCREEN.html itemFor)
      (j) why(r)             ->  "My kid needs insulin."                              a recruit's one line of why (the hire hall)
-     (k) fine(o)            ->  "Pays 300. Paid when you get back. No burial."        a job card's terms, only what is true
+     (k) fine(o)            ->  RETIRED 12/15 by SAY LESS TWO (VAMILY rule 661: the job card says no fine print; the mouth says the pay,
+                                the tag row says COME BACK; graveyard/the_fine_print_retired_12_15_26/)
      (i) morning(m)         ->  "Four days of food. Rafa's limping. We're 200 short for payday."   the best man's dawn text
    No dice: every pick is a hash of what it names, so the fight's own rolls never move and the same man says the same thing twice.
    ============================================================================ */
@@ -85,27 +86,6 @@
     return pick(WHY[id] || WHY._, key);
   }
 
-  /* ---------- (k) THE FINE PRINT ----------
-     A real deal in a few words, and only what is TRUE in this build (the job-tells-the-truth gate's line): the pay the card pays,
-     when it pays (comesBack(): paid when you get back, or paid out there), and one term by its danger. No advance exists in the live
-     game, so no card ever says 'half up front'. A term is a thing nobody gives you (no burial, no medicine, no pay for turning back). */
-  var TERMS = {
-    hi: ['No burial.', 'Nobody comes looking.', 'No burial. No questions.'],
-    mid: ['Bring your own medicine.', 'No burial.', 'Your wounded are yours.'],
-    lo: ['No questions.', 'Nothing if you turn back.', 'Cash on the barrel.']
-  };
-  /* o: the offer; pay: the pay the card shows; back: true = paid when you get back; skulls: its danger (0 to 5) */
-  function fine(o, pay, back, skulls) {
-    if (!o) return '';
-    var s = skulls == null ? (o.skulls | 0) : skulls | 0, tier = s >= 3 ? 'hi' : s === 2 ? 'mid' : 'lo';
-    var p = Math.max(0, Math.round(+pay || +o.pay || 0));
-    var out = [];
-    if (p > 0) out.push('Pays ' + p + '.');
-    out.push(back ? 'Paid when you get back.' : 'Paid out there.');
-    out.push(pick(TERMS[tier], (o.id || o.title || '') + '|' + tier));
-    return out.join(' ');
-  }
-
   /* ---------- (i) THE MORNING REPORT ----------
      m: {food: days of food (a whole number), hurt: [{name, mark}], short: batteries short of the next payday (0 = covered), who: the
          man saying it (his own wound is 'I'm limping.'),
@@ -138,8 +118,8 @@
     return out.join(' ');
   }
 
-  var API = { draft: DRAFT, owner: owner, lootName: lootName, isWorn: isWorn, why: why, fine: fine, morning: morning,
-    WAS: WAS, WHY: WHY, TERMS: TERMS, tailOf: tailOf, DEAD_ONE_IN: DEAD_ONE_IN, hash: hash };
+  var API = { draft: DRAFT, owner: owner, lootName: lootName, isWorn: isWorn, why: why, morning: morning,
+    WAS: WAS, WHY: WHY, tailOf: tailOf, DEAD_ONE_IN: DEAD_ONE_IN, hash: hash };
   root.BohemiaSmallThings = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : this);

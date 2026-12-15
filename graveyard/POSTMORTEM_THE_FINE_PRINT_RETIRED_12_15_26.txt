@@ -1,0 +1,17 @@
+POST-MORTEM: THE FINE PRINT, RETIRED (SAY LESS TWO, 12/15/26; VAMILY rule 661, ask row 1223). The gate's file is in
+graveyard/the_fine_print_retired_12_15_26/; it had no row in gates/bohemia_gates.py; its words (engine/bohemia_small_things.js fine()
+and TERMS) are deleted with it, never hidden (screen law 3: old words are deleted).
+
+WHAT IT GUARDED: rule 619(k) (SMALL TWO 12/12, the coordinator's small-things list): 'job cards read like real deals in a few words
+("Pays 300. Half up front. No burial.")'. The job giver's card carried a last small italic line: the pay, when it pays (paid when you
+get back / paid out there) and one term by its danger ('No burial.'). N1 held the words; D1 held the line on the demo's card.
+
+WHAT KILLED IT: rule 661(a), Paolo 12/15, over this exact card ('Pays 118. Paid when you get back. No...' cut at the bottom of his
+screen): 'look bro this is a prime example of way too much extra bullshit text no one wants to see or asking for the second screenshot
+is all i want to see you dont have to make menus large asf to give information NOBODY FUCKING GIVES A SHIT ABOUT'. The card is the
+face, the name, the line in their mouth and one tag row. The fine print only repeated what the mouth already says (the pay: '118
+batteries when the kids can sit down') and what the tag row already says (COME BACK = paid when you get back). A DEAD SHAPE DOES NOT
+COME BACK UNDER A NEW NAME: no card grows a terms line again.
+
+WHAT HOLDS IT NOW: gates/a_card_says_what_he_needs_gate.js (A CARD SAYS WHAT HE NEEDS): the job card holds only the face, the name,
+the line, one tag row and the buttons; no fine print, no step list, no purse line, no friend's price; planted reds turn it red.
