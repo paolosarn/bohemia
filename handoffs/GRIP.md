@@ -1,6 +1,6 @@
 # GRIP (ask row 1225) -- written only by this lane, newest first
 
-GRIP ONE: 12/15 -- BUILD 12/15zm - THE WEAPON IS IN HIS HANDS, BUILT, NOT YET SEEN. Ask row 1225 (a bug of VAMILY rule 149 TWO HANDS and
+GRIP ONE: 12/15 -- BUILD 12/15zm - THE WEAPON IS IN HIS HANDS, LIVE (pages run for b3d725d08 success), NOT YET SEEN BY HIM. Ask row 1225 (a bug of VAMILY rule 149 TWO HANDS and
 rule 177; Paolo 12/15: 'just like all the weapons arent connected to hands and stuff and the two handed weapons m not seeing two handed
 animations man its atrocious'). Record: records/BOHEMIA_GRIP_ONE_THE_WEAPON_IN_HIS_HANDS_12_15_26.md.
 THE RULER: tools/bohemia_grip_one_the_hands.py -> slices/rig_hold/grip_hands.json (both fists of the rig's man on every key of the 34
@@ -24,3 +24,9 @@ YOU's); (2) the overhead SWING of a sledge, an axe, a long blade for the 152 kin
 build their bodies (RUN TWO's and CHARACTER's build-one) and render T2Swing, pack into their melee sheets; (3) a gun's club at one tile
 is one-handed by COMBAT's art. SMOOTH ONE owns the clocks and in-betweens: none of this changes a key count or a timing.
 TAB: RUN (any fight).
+ROUND TWO, MEASURED (not started): the overhead swing for one rolled man (person_church_0) in this box's Blender: build-one 37 s,
+pose (COMBAT's then ANIMATION's) 38 s, render Stand + T2Swing (3 keys x 8 facings) 60 s = 2.3 min a man; the keys look right (the wind
+over his head in both hands, the blow, the follow through). 152 kinds = about 6 hours on one worker; the enemy types build with
+CHARACTER's tools (bohemia_character_the_three_enemies.py, the nine enemies), the bosses with theirs; each needs a small pack of its own
+(the melee tool's pack() needs every render on disk, which nobody has) into slices/rig_melee/<look>.json clips.T2Swing + sheets.t, then
+meleeDraw's twoFight swing reads his own T2Swing. Script that timed it: the session scratch t2try.py (build-one, pose, render_model).
