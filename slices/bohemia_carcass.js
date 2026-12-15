@@ -142,7 +142,10 @@
       if (X && X.keeps && X.keeps[i] > 0) { it.fresh = X.keeps[i] | 0; if (i < (X.salted | 0)) { it.salted = true; } it.turning = (it.fresh | 0) <= V('meat_stash.turning_h', 6) * 60; it.name = cutName(it); }   /* each cut keeps what the harvest made it keep */
       b.push(it); room--; out.cuts++; kgMeat += +kg || 0; });
     for (var i = 0; i < (P.hides | 0); i++) { var it = room > 0 ? hideItem(P.good || V('hide.good', 'hides')) : null; if (!it) { out.left++; continue; } b.push(it); room--; out.hides++; }
-    if (P.people) (P.sacks || []).forEach(function (kg) { if (room <= 0) { out.left++; return; } b.push(cutItem('mystery', 'people', +kg || kgCut({ what: 'mystery' }))); room--; out.sacks++; });
+    var shortKg = 0;   /* HARVEST THREE: a sack the bag has no room for at the map goes back on the tarp, never nowhere */
+    if (P.people) (P.sacks || []).forEach(function (kg, i) { if (room <= 0) { out.left++; shortKg += +kg || 0; return; } var it = cutItem('mystery', 'people', +kg || kgCut({ what: 'mystery' }));
+      if (X && X.sackKeeps && X.sackKeeps[i] > 0) { it.fresh = X.sackKeeps[i] | 0; it.turning = (it.fresh | 0) <= V('meat_stash.turning_h', 6) * 60; it.name = cutName(it); }   /* each sack keeps what the harvest made it keep */
+      b.push(it); room--; out.sacks++; });
     /* HARVEST TWO: the kits wore (the bag's rolls by their own mark, a tradesman's own in the company's record); a roll worn through is gone */
     if (X && X.wears && X.wears.length) {
       var KS = 'bohemia.fieldkit.v1', ks = {}; try { ks = JSON.parse(localStorage.getItem(KS) || '{}') || {}; } catch (e) { ks = {}; } ks.own = ks.own || {};
@@ -165,8 +168,14 @@
         else if (g.what === 'hide') { var nh = Math.max(0, (g.n | 0) - out.hides); if (nh > 0) keep.push({ what: 'hide', good: g.good, n: nh }); }
         else keep.push(g); });
       c.goods = keep; c.want = false; if (!keep.length) s.list = s.list.filter(function (q) { return q !== c; }); }
-    if (cp && P.people) { var gp = (cp.goods || [])[0], wantP = gp ? cutsOf(gp) : 0;
-      if (gp && out.sacks < wantP) cp.goods = [{ what: 'mystery', kg: Math.round(gp.kg * (wantP - out.sacks) / wantP) }]; else s.list = s.list.filter(function (q) { return q !== cp; }); }
+    /* HARVEST THREE (ask row 1218): THEM as the harvest left them. The bodies he left where they lie (no room, or his call) stay under
+       the tarp for a tap later; the ones the heat turned and the sacks a crew walked off with are gone; nothing else leaves it. Before,
+       the tarp was taken off the map whole once three sacks were in, whatever was left on it. */
+    if (cp && P.people) { var gp = (cp.goods || [])[0], LT = X && X.leftThem ? X.leftThem : null, each = X && X.each > 0 ? +X.each : 0, keepKg = 0;
+      if (gp && LT && each > 0) keepKg = Math.round(((LT.room | 0) + (LT.chose | 0)) * each + shortKg + (X.sacksShort | 0) * kgCut({ what: 'mystery' }));
+      else if (gp) { var wantP = cutsOf(gp); keepKg = out.sacks < wantP ? Math.round(gp.kg * (wantP - out.sacks) / wantP) : 0; }
+      if (gp && keepKg > 0) { cp.goods = [{ what: 'mystery', kg: Math.min(gp.kg, keepKg) }]; cp.n = Math.max(1, Math.round(cp.goods[0].kg / (each || 24.5))); out.tarpKg = cp.goods[0].kg; }
+      else s.list = s.list.filter(function (q) { return q !== cp; }); }
     s.told = s.told || {}; s.told.harvest = s.told.harvest || now(); s.told.harvests = (s.told.harvests | 0) + 1;
     if (P.asked) s.told.asked = (s.told.asked | 0) + 1;
     if (P.people) { s.told.people = (s.told.people | 0) + 1; if (P.refuse && P.refuse.length) s.told.refused = (s.told.refused || []).concat(P.refuse).slice(-24); }
@@ -242,8 +251,10 @@
     it.turning = (it.fresh | 0) <= V('meat_stash.turning_h', 6) * 60; it.name = cutName(it); return it;
   }
   function kgCut(g) { var M = g.what === 'mystery' ? V('people.stash', {}) : V('meat_stash', {}); return +(M.kg_a_cut && M.kg_a_cut.value || M.kg_a_cut) || 40; }
-  function cutsOf(g) { var M = g.what === 'mystery' ? V('people.stash', {}) : V('meat_stash', {}), kgc = +(M.kg_a_cut && M.kg_a_cut.value || M.kg_a_cut) || 40, most = +(M.most && M.most.value || M.most) || 3;
-    return Math.max(1, Math.min(most, Math.round((g.kg || 0) / kgc))); }
+  /* HARVEST THREE (rule 655, ask row 1218): as many cuts as the meat makes, each about the cut's kilos, every kilo in one (it was three at
+     most, 'most', and the rest was left behind with no word) */
+  function cutsOf(g) { var M = g.what === 'mystery' ? V('people.stash', {}) : V('meat_stash', {}), kgc = +(M.kg_a_cut && M.kg_a_cut.value || M.kg_a_cut) || 40;
+    return Math.max(1, Math.ceil(Math.round(g.kg || 0) / kgc - 1e-9)); }
 
   /* ---------- 3. ONE TAP: into the stash ---------- */
   function byId(id) { var c = null; st().list.forEach(function (q) { if (q.id === id) c = q; }); return c; }
@@ -268,8 +279,11 @@
     var icons = [], food = 0, rolls = 0, cuts = 0, full = false, keep = [], mins = 0, label = c.people ? 'people' : String(kindRow(c.kind).label || 'beast');
     /* WORLD 27 (rule 522(a)): THE MEAT TAKES AN HOUR. Butchering it is one hour on the map's own clock (advance: the world steps with it),
        then its cuts go in the stash as a good any stall buys, beside the hides; a cut the stash has no room for stays on the kill */
+    /* HARVEST THREE (rule 655, ask row 1218): no flat three a tap; every cut that fits goes in, and each is the data's hour (a bigger kill
+       is more hours, never one flat hour for any size) */
+    var nCut = 0; c.goods.forEach(function (g) { if (g.what === 'meat' || g.what === 'mystery') nCut += cutsOf(g); }); nCut = Math.min(nCut, bagRoom());
     if (c.goods.some(function (g) { return (g.what === 'meat' || g.what === 'mystery') && bagRoom() > 0; })) {
-      mins = butcherMins(c.people); if (o.clock !== false) try { if (typeof advance === 'function') advance(mins); } catch (e) {} c = byId(id) || c; }   /* CAMP SEVEN: a camp's hour already runs its own clock (o.clock false) */
+      mins = butcherMins(c.people) * Math.max(1, nCut); if (o.clock !== false) try { if (typeof advance === 'function') advance(mins); } catch (e) {} c = byId(id) || c; }   /* CAMP SEVEN: a camp's hour already runs its own clock (o.clock false) */
     c.goods.forEach(function (g) {
       if (g.what === 'meat' || g.what === 'mystery') {
         var want = cutsOf(g), b = bagGet(), room = bagRoom(), put = 0;
@@ -289,7 +303,7 @@
     save();
     if (full) { LAST.full++; try { travelSay('Your stash is full.'); } catch (e) {} }   /* draft:true: the one line, only when the hide could not go in */
     var by = cuts && cookDoes(c.people ? 'mystery' : 'meat') ? cook() : null, line = '';   /* CAMP SEVEN: the cook did it, so she says it */
-    if (!full && cuts) { var W0 = V('words', {}); try { line = root.BohemiaMoneyWords.fill(by && W0.cook_took ? W0.cook_took : W0[c.people ? 'took_mystery' : 'took_meat'], { cuts: cuts === 1 ? W0[c.people ? 'one_sack' : 'one_cut'] : root.BohemiaMoneyWords.fill(W0[c.people ? 'n_sacks' : 'n_cuts'], { n: cuts }), label: label.toLowerCase(), h: Math.round(V('meat_stash.keep_h', 24)), m: mins });
+    if (!full && cuts) { var W0 = V('words', {}), many = mins >= 120 && (W0.took_meat_n || W0.took_mystery_n); try { line = root.BohemiaMoneyWords.fill(by && W0.cook_took ? W0.cook_took : W0[(c.people ? 'took_mystery' : 'took_meat') + (many ? '_n' : '')], { cuts: cuts === 1 ? W0[c.people ? 'one_sack' : 'one_cut'] : root.BohemiaMoneyWords.fill(W0[c.people ? 'n_sacks' : 'n_cuts'], { n: cuts }), label: label.toLowerCase(), h: Math.round(V('meat_stash.keep_h', 24)), m: mins, hrs: Math.round(mins / 60) });
       if (!o.quiet) { if (by) cookSay(by, line, 'cook:took:' + c.id); else travelSay(line); } } catch (e) {} }
     /* CAMP SEVEN (VAMILY rule 535(a), Paolo 12/6, the straw trick): the first time she butchers for this company she shows him, once, in
        her own words; never a card. Kept with the kills (a new valley starts it fresh) */

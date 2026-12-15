@@ -12339,6 +12339,20 @@ GATES = [
      "IT frees the sack's slot for one salted cut; K8 a fresh start's first stall has the roll and two taps buy it; K9 from his late save the "
      "map's clock moves the card's hours, each cut keeps what the card said, the tradesmen's rolls wear. PLANTED --plant=early|hands|kit|room|"
      "clock each turns its leg red. Record records/BOHEMIA_HARVEST_TWO_THE_KIT_AND_THE_HOURS_12_15_26.md. About 5 min", True),
+    ('THE TAKE IS THE HOURS THE HEAT AND THE ROOM', ['node', 'gates/the_take_is_the_hours_the_heat_and_the_room_gate.js'],
+     "HARVEST THREE gate, 12/15, VAMILY rule 655 with (b)(c)(e)(f), ask row 1218 (PAOLO 12/15: 'how come i can harvest some people but not "
+     "all'). MEASURED before on his late save: ten men down, THEM TOO put three 40 kg sacks in the bag (120 of their 245 kg) and the rest went "
+     "nowhere unsaid (carcass.json people.stash.most and meat_stash.most, a flat three). HOLDS: N1 no 'most' in carcass.json's meat_stash or "
+     "people.stash, no work.most_cuts; N2 the harvest's engine and the map's carcass read none; N3 ten men with a butcher, a hunter and a roll, "
+     "room, a night give ten men's meat to the kilo in sacks of about the sack's kilos, a bison every cut its meat makes; N4 the hours grow with "
+     "every body; N5 one man alone by day, a bag with room for three sacks, his own FEWER: what he takes plus what the heat took plus what the "
+     "room left plus what he chose to leave is every one of them, each with its own line; N6 every kind that gives no meat has a reason and a "
+     "man's line; N7 on the end screen alone on the phone upright, sideways and the 1920 x 1080 laptop, HARVEST says the bodies, the kilos, "
+     "the hours and what fits, every line whole, the card's man says what is left or asks 'And them?', THEM TOO / LEAVE THEM, NO MEAT and WHY?, "
+     "START on the glass; N8 his late save, ten men, room for all: every sack the card said, ten men's meat, the clock moved the fight and the "
+     "hours; N9 a bag with room for three: 'We leave 6 of them. No room in the cart.', three sacks in, the six left under the tarp on the map. "
+     "PLANTED --plant=cap|data|flat|silent|why|tarp each turns its leg red. Record "
+     "records/BOHEMIA_HARVEST_THREE_NO_FLAT_CAP_12_15_26.md. About 5 min", True),
     ('THE SOLAR SIDE', ['node', 'gates/the_solar_side_gate.js'],
      "SOLAR ONE 12/15, VAMILY rules 647 and 650, ask rows 1183 and 1188 (Paolo 12/15: 'one side of... Vegas is going to be, like, all solar "
      "panels... way more flat land on the side of the map that the solar panels are on... a lot still do' and 'one big golf course on the "

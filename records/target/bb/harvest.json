@@ -63,10 +63,7 @@
     "least": {
       "value": 10
     },
-    "people_each": {
-      "value": 40,
-      "about": "minutes a fallen man costs one pair of hands: an hour nobody talks about, shared the same way (carcass.json words took_mystery)"
-    }
+    "_people": "HARVEST THREE 12/15 (ask row 1218): people_each (a flat 40 minutes a man) is gone; a fallen man is worked like a carcass of his weight (work.one, work.cap), each body more hours, the men who refuse on watch"
   },
   "people": {
     "_about": "rule 648(d) with rule 388 (the mystery meat: more accepted than taboo, 'they fed us', NEVER THE HEAD). A man's body is never named and never lectured; the choice is offered once a fight, quietly, by one of his own men with his face; some of his men refuse and their mood remembers it (engine/bohemia_mood.js hit, 'the tarp'), the ones who do not mind say so. Default until Paolo says otherwise: the choice is his every time (never automatic).",
@@ -197,7 +194,41 @@
     "keep_hours": "about {n} hours",
     "keep_days": "about {n} days",
     "button_cut_one": "1 CUT",
-    "button_cuts": "{n} CUTS"
+    "button_cuts": "{n} CUTS",
+    "_three": "HARVEST THREE 12/15 (ask row 1218): the button says what died, the meat and what fits; the card's THEM row is the quiet ask (rule 648(d)); what is left is said in one line from a mouth; a body that gives nothing is said why when he asks. draft:true, law 18 (whole lines with slots)",
+    "button_beasts_one": "1 BEAST",
+    "button_beasts": "{n} BEASTS",
+    "button_bodies_one": "1 BODY",
+    "button_bodies": "{n} BODIES",
+    "button_kg": "{kg} KG",
+    "button_fits_all": "ALL FITS",
+    "button_fits": "{n} OF {all} FIT",
+    "plan_them": "THEM",
+    "plan_them_take": "THEM TOO",
+    "plan_them_leave": "LEAVE THEM",
+    "plan_them_n": "{n} OF {all} · {kg} KG",
+    "plan_them_sacks": "{n} SACKS",
+    "plan_them_sack": "1 SACK",
+    "plan_them_heat": "THE SUN GETS {n} FIRST. MORE HANDS, OR WAIT FOR NIGHT.",
+    "plan_them_heat_night": "{n} TURN BEFORE WE REACH THEM. MORE HANDS.",
+    "plan_them_refuse": "{n} WON'T TOUCH THEM. THEY KEEP WATCH.",
+    "plan_none": "NO MEAT",
+    "plan_none_n": "{n}",
+    "plan_why": "WHY?",
+    "plan_cuts_heat": "{n} CUTS TURN BEFORE THE KNIVES GET THERE",
+    "plan_room_some_them": "ROOM FOR {n} OF {all}.",
+    "why_kids": "Kids. We don't touch kids. Nobody does.",
+    "why_machine": "Metal and wire. Nothing on them to eat.",
+    "why_acid": "Battery acid for blood. It'd kill whoever ate it.",
+    "why_ghost": "There's nothing there to cut, jefe.",
+    "one_them": "one of them",
+    "n_them": "{n} of them",
+    "left_room": "We leave {what}. No room in the cart.",
+    "left_heat": "We leave {what}. They turned before the knives got to them.",
+    "left_chose": "We leave {what}. Your call.",
+    "left_room_heat": "We leave {what}. {heat} turned before the knives got to them, and the cart has no room for {room}.",
+    "left_kill_room": "{what} stay on the kill. No room in the cart.",
+    "left_kill_heat": "{what} turned before the knives got there."
   },
   "work": {
     "_about": "HARVEST TWO, 12/15 (VAMILY rule 655 with (f), ask rows 1198 to 1200; rule 654's kit): THE HARVEST TAKES REAL TIME, AND HANDS SHORTEN IT. Paolo 12/15: 'the timing of the meat harvesting should be dynamic very long for one person longer than what i seen but maybe if you have a squad of 12 its not as long... solo you have it 40 mins per person... might seem like it could take alooootttt longer please'. engine/bohemia_harvest.js work(): one practised man takes one.a * kg^one.b minutes for a whole animal into bags; the open (bleed, gut, skin) is open_share of it, the rest is paid by the meat he takes; only cap men fit on one carcass; each more man helps less (crowd); the crew splits over the carcasses and moves on when one is done; pace by trade, the kit's edge, what the pieces add. The research and its sources: records/BOHEMIA_HARVEST_TWO_THE_KIT_AND_THE_HOURS_12_15_26.md. HARVEST ONE's minutes (minutes below) stay for the record; the hours come from here.",
@@ -358,9 +389,13 @@
         "about": "what a man eats off a fresh kill at one sitting"
       }
     },
-    "most_cuts": {
-      "value": 60,
-      "about": "the most cuts one harvest gives: a whole bison is about fifteen, a mammoth's meat more than any bag"
+    "spoil": {
+      "_about": "HARVEST THREE 12/15 (VAMILY rule 655(c), ask row 1218, his 'how come i can harvest some people but not all'): THE SPOIL CLOCK, the only limit on the take besides the hours and the bag's room (work.most_cuts, a flat 60, is gone, and carcass.json's 'most' with it). A body or a kill that lies unopened in the heat longer than this is gone before the knives reach it (engine/bohemia_harvest.js schedule: the crew splits over the dead, the best hands first, and whatever nobody has started by then has turned); the desert night stretches it by keep.night_loss. What it took is said in one line (words left_heat).",
+      "open_h": {
+        "value": 4,
+        "about": "hours an unopened carcass lies in the day's heat before it turns; at night this over keep.night_loss (about 11 hours)",
+        "source": "a deer above 50 F air is to be refrigerated within 3 to 4 hours (Clemson HGIC 3517, Safe Handling of Wild Game Meats); USDA: perishable food above 90 F is unsafe after one hour, two at most in the danger zone; an ungutted carcass keeps its own heat and its gut's bacteria, so big muscles go 'bone sour' within hours in warm weather (Idaho Fish and Game, Hunting in warm weather requires extra care); field dress within the hour when it is warm (Penn State Extension, Field Dressing a Deer). The game's four hours is the outside of Clemson's window for a carcass the crew has not yet opened."
+      }
     }
   }
 }

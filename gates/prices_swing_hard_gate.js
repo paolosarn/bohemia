@@ -106,21 +106,23 @@ function greenLeg(F2) {
   ok('S8  THE FEED SAYS WHY: a feed kind for every cause on trade.swing (5 lines each, draft), and the day\'s news is only what started that day', kinds.every(Boolean) && n5.length > 0 && fresh,
      kinds.map((k, i) => CAUSES[i] + ':' + (k ? k.id : 'NONE')).join(' ') + '; day 5: ' + n5.length + ' new, first: ' + (n5[0] ? n5[0].text + ' (' + n5[0].was + ' -> ' + n5[0].now + ')' : '-'));
 
-  /* S10 the meat: priced on WORLD 27's cut (carcass.json meat_stash: about 40 kilos, 3 at most) */
-  const C = J('records/target/bb/carcass.json'), M = F.meat, CUT = C.meat_stash.kg_a_cut.value, MOST = C.meat_stash.most.value;
+  /* S10 the meat: priced on WORLD 27's cut (carcass.json meat_stash: about 40 kilos). HARVEST THREE 12/15 (rule 655, ask row 1218): no
+     flat three cuts a kill any more ('most' is gone); a kill is every cut its meat makes (engine/bohemia_harvest.js beastGoods), so the
+     leg holds ONE CUT under the board's top job and prints the whole bison (the town's appetite a day is ECONOMY's to rule) */
+  const C = J('records/target/bb/carcass.json'), M = F.meat, CUT = C.meat_stash.kg_a_cut.value, BCUTS = require(path.join(ROOT, 'engine/bohemia_harvest.js')).beastGoods(C, { ancient_bison: 1 }).cuts;
   const kinds10 = Object.keys(C.kinds).filter(k => k !== '_about'), noRow = kinds10.filter(k => M.per_kg.value[k] == null && k !== 'default');
   const bis = (b, more) => SP.meatPays(F, 'ancient_bison', Object.assign({ kg: CUT, place: 'Volunteers', tier: 'town', buyer: b }, more || {})).pays;
   const manKg = Math.min(C.people.stash.kg_a_cut.value, Math.round(C.people.kg_a_man.value * C.meat_share.value));
   const mys = p => SP.meatPays(F, 'mystery', { kg: manKg, place: p, tier: 'fortress' });
-  const kill = SP.meatPays(F, 'ancient_bison', { kg: CUT, place: 'Mob', tier: 'fortress' }).pays * MOST, jobTop = T.bands.job.max;
+  const cut1 = SP.meatPays(F, 'ancient_bison', { kg: CUT, place: 'Mob', tier: 'fortress' }).pays, kill = BCUTS.reduce((a, c) => a + SP.meatPays(F, 'ancient_bison', { kg: c.kg, place: 'Mob', tier: 'fortress' }).pays, 0), jobTop = T.bands.job.max;
   const carc = fs.readFileSync(path.join(ROOT, 'slices/bohemia_carcass.js'), 'utf8');
   const wired = /base: cutWorth\(kind, beast, kg\)/.test(carc) && /SP\.meatWorth\(STALLP/.test(carc) && !!C.meat_stash.worth.priced_by && !!C.people.stash.worth.priced_by &&
     /function meatSellBack\(it\)[\s\S]{0,300}BohemiaStallPrices\.meatPays/.test(fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_SETTLEMENT_SCREEN.html'), 'utf8'));
   const half = Math.abs(2 * bis('stall', { turning: true }) - bis('stall')) <= 1;
   const meatOk = !noRow.length && bis('stall') < bis('bar') && bis('bar') < bis('stew') && half &&
-    SP.meatPays(F, 'ancient_bison', { kg: CUT, place: 'Volunteers', tier: 'town', gone: true }).pays === 0 && mys('Church').refused && mys('Remnants').nobody && mys('Mob').pays >= 1 && kill <= jobTop && wired;
-  ok('S10 THE MEAT on WORLD 27\'s cut: a price a kilo for every beast the fight kills; stall < bar < stew pot; half once it turns, nothing once gone; mystery meat refused by the Church, nobody elsewhere, the Mob\'s pot pays; the best kill under the top job; the cut and the town\'s sale ask the engine', meatOk,
-     kinds10.length + ' beasts' + (noRow.length ? ', NO ROW: ' + noRow.join(' ') : '') + '; a ' + CUT + '-kilo bison cut: stall ' + bis('stall') + ' (turning ' + bis('stall', { turning: true }) + '), bar ' + bis('bar') + ', stew ' + bis('stew') + '; a man\'s sack (' + manKg + ' kg) at the Mob ' + mys('Mob').pays + '; the best kill ' + kill + ' (the board\'s top ' + jobTop + ')' + (wired ? '' : '; NOT WIRED (carcass cutWorth / town meatSellBack / priced_by)'));
+    SP.meatPays(F, 'ancient_bison', { kg: CUT, place: 'Volunteers', tier: 'town', gone: true }).pays === 0 && mys('Church').refused && mys('Remnants').nobody && mys('Mob').pays >= 1 && cut1 <= jobTop && wired;
+  ok('S10 THE MEAT on WORLD 27\'s cut: a price a kilo for every beast the fight kills; stall < bar < stew pot; half once it turns, nothing once gone; mystery meat refused by the Church, nobody elsewhere, the Mob\'s pot pays; one cut under the top job; the cut and the town\'s sale ask the engine', meatOk,
+     kinds10.length + ' beasts' + (noRow.length ? ', NO ROW: ' + noRow.join(' ') : '') + '; a ' + CUT + '-kilo bison cut: stall ' + bis('stall') + ' (turning ' + bis('stall', { turning: true }) + '), bar ' + bis('bar') + ', stew ' + bis('stew') + '; a man\'s sack (' + manKg + ' kg) at the Mob ' + mys('Mob').pays + '; one bison cut ' + cut1 + ', the whole bison (' + BCUTS.length + ' cuts, HARVEST THREE) ' + kill + ' (the board\'s top ' + jobTop + ')' + (wired ? '' : '; NOT WIRED (carcass cutWorth / town meatSellBack / priced_by)'));
 
   /* S11 the clinic is PERKS SIX's (BUILD 12/6o: engine/bohemia_implant_clinic.js over implant_clinic.json and implants.json); its prices are the table's */
   const IC = require(path.join(ROOT, 'engine/bohemia_implant_clinic.js'));

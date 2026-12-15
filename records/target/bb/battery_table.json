@@ -3095,9 +3095,9 @@
    "paid": "2 PHONE BATTERIES"
   },
   "a_kill_of_meat_at_the_stew": {
-   "is": 297,
-   "how": "rule 522: the best kill (a bison, 5 a kilo) gives 3 cuts of 40 kilos (WORLD 27's cut, carcass.json), fresh, at the Mob's stew pot (x0.45, a fortress): 99 a cut, sold inside a day or it is gone: about the board's best job, never over it",
-   "paid": "1 CAR BATTERY, 2 TOOL PACKS, 7 AA"
+   "is": 1287,
+   "how": "rules 522, 655: the best kill (a bison, 5 a kilo) gives every cut its meat makes, 13 of about 40 kilos (WORLD 27's cut, carcass.json; HARVEST THREE: no flat three), fresh, at the Mob's stew pot (x0.45, a fortress): 99 a cut, sold inside a day or it is gone. Over the board's best job only for a crew that spends the hours on it, has the room for every cut and sells it all before it turns; how much meat one town buys in a day is ECONOMY's to rule",
+   "paid": "5 CAR BATTERIES, 1 TOOL PACK, 17 AA"
   },
   "a_sack_of_mystery_meat": {
    "is": 22,

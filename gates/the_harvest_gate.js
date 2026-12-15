@@ -12,8 +12,8 @@
         a day in bags in the shade, less for the hours in the heat, more on the twine, days salted) and
         the hide, HARVEST stays where it stood, HARVESTED, and the strip says the minutes
      H4 NOTHING IS WRITTEN ON THE END SCREEN (rule 646): every game key byte for byte the same before the tap and after the harvest
-     H5 THE DEAD MEN (rule 388): a man dead: 'And them?' from a face; THEM TOO puts the sacks in, some men refuse in their words;
-        LEAVE THEM puts none
+     H5 THE DEAD MEN (rule 388): a man dead: 'And them?' from a face (HARVEST THREE: on the card, before he commits); THEM TOO puts the
+        sacks in, some men refuse in their words; LEAVE THEM puts none
    IN THE GAME (his late save, the phone upright, a hog fight off the town, won, HARVEST tapped where it is drawn):
      H6 AT THE MAP: after LEAVE and the fight's one commit, the stash holds the cuts (each a day on its clock) and the hide, the
         clock moved the fight's hour and the harvest's minutes, and the kill is gone from the map
@@ -93,12 +93,14 @@ async function bench() {
     /* H5 the dead men */
     await p.evaluate(() => localStorage.removeItem('bohemia.carcass.v2'));
     const MAN = { kind: 'thug', dead: true, name: 'THUG' };
+    /* HARVEST THREE 12/15 (ask row 1218): the quiet ask moved onto the card, before he commits (rule 655(e)): his man asks 'And them?'
+       with his face on the card, THEM TOO / LEAVE THEM are the card's, the hours are said with them; the tape plays the answer */
     const people = async (take) => { await OPEN({ bodies: [HOG, MAN] }); await waitFor(() => p.evaluate(() => document.documentElement.classList.contains('sp-live')), 8000); await wait(400);
-      await p.click('#harvest'); await wait(500); await p.click('#hvgo');
-      const asked = await waitFor(() => p.evaluate(() => !document.getElementById('hvask').hidden && document.getElementById('hvline').textContent), 9000);
-      await p.click(take ? '#hvtake' : '#hvleave');
-      await waitFor(() => p.evaluate(() => BohemiaSpoilsScreen.harvestState().done), 12000);
-      return p.evaluate((a) => { const h = BohemiaSpoilsScreen.harvestState(); return { asked: a, people: h.people, sacks: h.fit && h.fit.sacks, said: h.said.slice(-3), out: BohemiaSpoilsScreen.harvestOut(), face: !!document.querySelector('#hvsay canvas') }; }, asked); };
+      await p.click('#harvest'); await wait(500);
+      const asked = await waitFor(() => p.evaluate(() => !document.getElementById('hvcsay').hidden && document.getElementById('hvcline').textContent), 9000);
+      await p.click(take ? '#hvthem' : '#hvthemleave'); await wait(300); await p.click('#hvgo');
+      await waitFor(() => p.evaluate(() => BohemiaSpoilsScreen.harvestState().done), 14000);
+      return p.evaluate((a) => { const h = BohemiaSpoilsScreen.harvestState(); return { asked: a, people: h.people, sacks: h.fit && h.fit.sacks, said: h.said.slice(-3), out: BohemiaSpoilsScreen.harvestOut(), face: !!document.querySelector('#hvcsay canvas') && !!document.querySelector('#hvsay canvas') }; }, asked); };
     const t1 = await people(true), t2 = await people(false);
     ok('H5 THE DEAD MEN: asked "' + t1.asked + '"; THEM TOO: ' + t1.sacks + ' sack(s), said ' + JSON.stringify(t1.said.map(s => s.who + ': ' + s.line)) + '; LEAVE THEM: ' + t2.sacks + ' sack(s), "' + (t2.said[t2.said.length - 1] || {}).line + '"',
       t1.asked === 'And them?' && t1.people === true && t1.sacks >= 1 && t1.out && t1.out.people && t1.out.sacks.length >= 1 && t1.face && t2.people === false && t2.sacks === 0 && t2.out && !t2.out.people && t2.out.sacks.length === 0);
