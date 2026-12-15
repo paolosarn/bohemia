@@ -29,7 +29,8 @@ QUEUED, open in a turn where Paolo is present (create_session needs his approval
 
 The coordinator checks from his late save: node tools/bohemia_coordinator_late_save_eyes.js <profile> <outdir> <steps.json>.
 
-## OPENED 12/15 21:28 UTC: SAY LESS TWO session_01GKDyutHdTH4uSDrMes6hYr (rule 661, ask 1223: the job card is his second screenshot; then every card). WAITING ON HIM: how his men move, A smooth / B twelve a second / C keep six (ask row 1222; his Crashbox stop-motion against rule 400).
+## OPENED 12/15 21:32 UTC: SMOOTH ONE session_01GKDyuwXRW9RLBomN8kSTH1 (rule 662, his "smooth a", asks 1222, 1224).
+## OPENED 12/15 21:28 UTC: SAY LESS TWO session_01GKDyutHdTH4uSDrMes6hYr (rule 661, ask 1223).
 ## QUEUED FOR THE DEMO'S RUN-UP (his call 12/15: 'dont fix that shit now'): SPEED ONE, ask row 1221's numbers (49 fps, 188 ms hitches, 17 percent of the time in long tasks; not new this round; the browser's drawing, not the game's code).
 ## OPENED 12/15 21:23 UTC: WIDE TWO session_01GKDyustcbWSrZw1gVWDxJ9 (ask 1220, the town's left third empty on the laptop).
 ## OPENED 12/15 21:07 to 21:20 UTC: CUSTOM ONE session_01GKDyushaq2jSECZGVDjdrG (asks 1214, 1215, 'Custom' leaking and speakers' words); STORE FOUR session_01GKDyuvod4MjfyQq6FFd1So (rule 659 with (f), asks 1211 to 1213, 1216, 1217; its first session session_01GKDyuvd6ntpQzGjkdSHoPV stopped and archived to carry the meat rule); HARVEST THREE session_01GKDyuvHV5YEG8D5FvPoQXd (ask 1218, the flat three-sack cap); ARENA ONE session_01GKDyuvzLyF4FUiPrY5idht (rule 660, ask 1219). LAG: measured on the map, his late save, laptop size, current build: 49 fps, worst frame 188 ms, 1,744 ms of long tasks in 10 s, heap 169 MB; the 12/14o build being measured for the compare.
