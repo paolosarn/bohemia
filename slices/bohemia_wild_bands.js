@@ -242,7 +242,18 @@
   }
   /* the skulls over a band, always (his company against them at a glance): pale one, amber two, red three */
   var SK = ['#cdb98e', '#cdb98e', '#e2b45a', '#ff6a4f'];
-  function skullsAt(sx, y, n) { var c = skullsOf(n), w = c * 8; for (var i = 0; i < c; i++) { try { g.fillStyle = 'rgba(14,11,8,0.7)'; g.fillRect(Math.round(sx - w / 2 + i * 8) - 1, Math.round(y) - 1, 8, 9); mapSkull(Math.round(sx - w / 2 + i * 8), Math.round(y) - 1, SK[c]); } catch (e) {} } return c; }
+  /* __THE_MAP_MARKERS_ARE_REAL__ (MARKERS ONE 12/15, ask row 1229: information rides as the map's own label, never a glyph floating
+     over a man): the skulls are the map's tape, the party plate's own (UI FIFTEEN's black strip, the colour a pixel late), its skulls
+     after nothing, one strip, the colour the danger's; MARKERS.on = false is the way before (a dark square behind each skull) */
+  function skullsAt(sx, y, n) {
+    var c = skullsOf(n), w = c * 8;
+    if (root.MARKERS && root.MARKERS.on === false) { for (var i = 0; i < c; i++) { try { g.fillStyle = 'rgba(14,11,8,0.7)'; g.fillRect(Math.round(sx - w / 2 + i * 8) - 1, Math.round(y) - 1, 8, 9); mapSkull(Math.round(sx - w / 2 + i * 8), Math.round(y) - 1, SK[c]); } catch (e) {} } return c; }
+    try { var x0 = Math.round(sx - w / 2) - 3, y0 = Math.round(y) - 2;
+      g.fillStyle = 'rgba(15,16,19,0.86)'; g.fillRect(x0, y0, w + 5, 10);
+      for (var j = 0; j < c; j++) { mapSkull(x0 + 3 + j * 8 + 1, y0 + 1, 'rgba(255,46,72,.4)'); mapSkull(x0 + 3 + j * 8, y0 + 1, SK[c]); }
+      WB.tapes = (WB.tapes | 0) + 1; } catch (e) {}
+    return c;
+  }
   /* a home: a place, drawn where the fog has lifted (Battle Brothers marks a camp once found); the valley's own landmark homes are
      already drawn by their painter (WORLD 7), so only the name of whose they are rides there */
   function drawHome(h, ox, oy) {

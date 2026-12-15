@@ -63,7 +63,33 @@ const LOOK = ([x, y, tw]) => {
     const L = await fr.evaluate(LIST);
     const kinds = {}; L.forEach(m => { if (m.kind) (kinds[m.kind] = kinds[m.kind] || []).push(m); });
     console.log('markers', JSON.stringify(Object.keys(kinds).map(k => k + ':' + kinds[k].length)));
-    if (WHAT === 'list') { L.forEach(m => console.log(JSON.stringify(m))); }
+    if (WHAT === 'staged') {
+      /* the things a fight or the late game leaves, staged beside his company: graves (his men's and theirs), the bundle of their dead
+         under tarps, the late game's siege on the nearest town; then the camera on each */
+      const st = await fr.evaluate(() => {
+        const out = {}; const X = city.x | 0, Y = city.y | 0;
+        try { out.grave = BohemiaGraves.fightHome({ outcome: { victory: true, bodies: [{ kind: 'thug' }, { kind: 'thug' }, { kind: 'thug' }, { kind: 'thug' }] }, at: { gx: X + 3, gy: Y + 1 } }); } catch (e) { out.graveErr = e.message; }
+        try { out.bundle = BohemiaCarcass.fightHome({ outcome: { victory: true, bodies: [{ kind: 'thug' }, { kind: 'thug' }, { kind: 'thug' }] }, at: { gx: X - 2, gy: Y + 3 } }); } catch (e) { out.bundleErr = e.message; }
+        try { out.crisis = BohemiaCrisis.startNow(); for (let i = 0; i < 40; i++) { try { DAY.day++; } catch (e) {} try { BohemiaCrisis.tick(); } catch (e) {} } out.status = BohemiaCrisis.status(); } catch (e) { out.crisisErr = e.message; }
+        return JSON.parse(JSON.stringify(out, (k, v) => typeof v === 'function' ? undefined : v));
+      });
+      console.log('staged', JSON.stringify(st).slice(0, 900));
+      const spots = [];
+      if (st.grave && st.grave.at) spots.push(['staged_graves', st.grave.at[0], st.grave.at[1]]);
+      const bl = await fr.evaluate(() => { try { const s = BohemiaCarcass.state(); return s.list.filter(c => c.people).map(c => c.at); } catch (e) { return []; } });
+      if (bl.length) spots.push(['staged_bundle', bl[bl.length - 1][0], bl[bl.length - 1][1]]);
+      const sg = await fr.evaluate(() => { try { const S = BohemiaCrisis.status() || {}; const towns = S.towns || {}; const bs = ctBases(); for (const n in towns) { if (bs[n]) return [n, bs[n].x, bs[n].y, towns[n].state]; } } catch (e) {} return null; });
+      console.log('siege', JSON.stringify(sg));
+      if (sg) spots.push(['staged_town_' + sg[3], sg[1], sg[2]]);
+      for (const [name, x, y] of spots) for (const tw of ZOOMS) {
+        const r = await fr.evaluate(LOOK, [x, y, tw]); await page.waitForTimeout(900); await fr.evaluate(() => { try { render(); } catch (e) {} }); await page.waitForTimeout(300);
+        await page.screenshot({ path: path.join(OUT, PROFILE + '_' + name + '_' + tw + '.png') });
+        const fb = await (await page.$('iframe')).boundingBox().catch(() => null), vp = page.viewportSize(), W = 360, H = 240;
+        if (r && r.sx != null) await page.screenshot({ path: path.join(OUT, PROFILE + '_' + name + '_' + tw + '_close.png'), clip: { x: Math.max(0, Math.min(vp.width - W, Math.round((fb ? fb.x : 0) + r.sx - W / 2))), y: Math.max(0, Math.min(vp.height - H, Math.round((fb ? fb.y : 0) + r.sy - H * 0.62))), width: W, height: H } });
+        console.log('shot', name, tw);
+      }
+    }
+    else if (WHAT === 'list') { L.forEach(m => console.log(JSON.stringify(m))); }
     else {
       const want = WHAT ? WHAT.split(',') : Object.keys(kinds);
       const box = await fr.evaluate(() => { const r = document.querySelector('canvas').getBoundingClientRect(); return { x: r.x, y: r.y }; }).catch(() => ({ x: 0, y: 0 }));

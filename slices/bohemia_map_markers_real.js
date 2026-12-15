@@ -138,6 +138,25 @@
     S.drew[id] = (S.drew[id] | 0) + 1;
     return { x: x0, y: y0, w: w, h: h };
   }
+  /* smoke that stands up off a fire or a burned roof: soft puffs rising on the clock and leaning off the wind, never a column of squares
+     (WORLD 7's camps, a raided town's roofs); its size on the men's ruler like everything here */
+  function smoke(sx, sy, o) {
+    o = o || {}; var g = G(); if (!g) return false;
+    var z = ruler() * (o.k || 1) * 3, t = ((root.performance && performance.now()) || 0) / 1000, lean = o.lean == null ? 1 : o.lean, a0 = o.alpha == null ? 0.8 : o.alpha;
+    var dark = o.dark ? 0.55 : 1, N = 9;
+    g.save();
+    for (var i = 0; i < N; i++) {
+      var u = ((i / N) + t * 0.09 + (o.seed || 0) * 0.137) % 1, rise = u * 62 * z, r = (3 + u * 13) * z;
+      var x = sx + lean * Math.pow(u, 1.6) * 22 * z + Math.sin(t * 0.7 + i * 1.7) * 1.5 * z, y = sy - 4 * z - rise;
+      var tone = Math.round((78 + u * 70) * dark), al = a0 * (u < 0.08 ? u / 0.08 : 1) * (1 - u) * 0.85;
+      var gr = g.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, 'rgba(' + tone + ',' + (tone - 4) + ',' + (tone - 8) + ',' + al + ')'); gr.addColorStop(1, 'rgba(' + tone + ',' + (tone - 4) + ',' + (tone - 8) + ',0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    }
+    g.restore();
+    S.drew.smoke = (S.drew.smoke | 0) + 1;
+    return true;
+  }
   /* one place, one look: a lair or a camp picks its variant from its own block (the same place is the same wreck every time he passes;
      no two neighbours the same thing a dozen times over the map) */
   var VARIANTS = { lair: ['lair', 'lair_pickup', 'lair_sedan'], camp: ['camp', 'camp_carts'] };
@@ -146,5 +165,5 @@
     var h = Math.imul((x | 0) * 73856093 ^ (y | 0) * 19349663, 2654435761) >>> 0, id = L[h % L.length];
     return (S.j && S.j.cells[id]) ? id : base;
   }
-  root.BohemiaMarkers = { draw: draw, banner: banner, ready: ready, ruler: ruler, pick: pick, variants: VARIANTS, state: S, cell: function (id) { return S.j && S.j.cells[id] || null; } };
+  root.BohemiaMarkers = { draw: draw, banner: banner, smoke: smoke, ready: ready, ruler: ruler, pick: pick, variants: VARIANTS, state: S, cell: function (id) { return S.j && S.j.cells[id] || null; } };
 })(typeof window !== 'undefined' ? window : this);

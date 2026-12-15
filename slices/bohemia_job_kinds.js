@@ -2195,12 +2195,18 @@
   function campDraw(j, c, label, ox, oy, bt, kp, beasts) {
     var q = iso(c.x, c.y, ox, oy); if (!vis(q)) return;
     var fy = q.sy + TH / 2 + 2, fl = 0.75 + 0.25 * Math.sin(performance.now() / 120);
+    /* __THE_MAP_MARKERS_ARE_REAL__ (MARKERS ONE 12/15, ask row 1229): the camp is a real camp (tents, a tarp, its fire, the job's red banner),
+       modelled at the map's camera (slices/bohemia_map_markers_real.js); the painted fire below is the way before (MARKERS.on = false) */
+    var RM = root.BohemiaMarkers && root.MARKERS && root.MARKERS.on !== false ? root.BohemiaMarkers : null;
+    if (RM) { if (RM.ready()) RM.draw(RM.pick('camp', c.x, c.y), q.sx, fy, { tint: '#c4553f', gx: c.x, gy: c.y }); }
+    else {
     g.save();
     var gr = g.createRadialGradient(q.sx, fy - 2, 1, q.sx, fy - 2, 22 * kp); gr.addColorStop(0, 'rgba(255,170,70,' + (0.55 * fl) + ')'); gr.addColorStop(1, 'rgba(255,120,40,0)');
     g.fillStyle = gr; g.beginPath(); g.ellipse(q.sx, fy - 2, 22 * kp, 12 * kp, 0, 0, 7); g.fill();
     g.fillStyle = '#2a1d12'; g.fillRect(q.sx - 4 * kp, fy - 1, 8 * kp, 2);
     g.fillStyle = 'rgba(255,190,90,' + fl + ')'; g.beginPath(); g.moveTo(q.sx - 3 * kp, fy - 1); g.lineTo(q.sx, fy - 7 * kp * fl); g.lineTo(q.sx + 3 * kp, fy - 1); g.fill();
     g.restore();
+    }
     var hh = 30 * kp, seen = (typeof mapShows !== 'function' || mapShows(beasts ? 'beasts' : 'job_band', c.x, c.y));   /* WORLD 28: the camp's fire and its name are the place; who is at it, in sight */
     if (!seen) { hh = 8 * kp; label = String(label).split(' · ')[0]; }
     else if (beasts) { beastDraw(beasts, 'SW', 0, q.sx - 12 * kp, fy - 3 * kp); beastDraw(beasts, 'SE', 0, q.sx + 12 * kp, fy - 1); }

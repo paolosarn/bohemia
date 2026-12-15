@@ -393,6 +393,11 @@
      source: a bundle nobody claims); one a man, three at most, drawn at the map's scale like the beasts */
   function bundle(c, sx, fy, kp, box) {
     var n = Math.max(1, Math.min(3, c.n | 0));
+    /* __THE_MAP_MARKERS_ARE_REAL__ (MARKERS ONE 12/15, ask row 1229): each one wrapped in its own tarp, tied at the neck, the waist and the
+       knees, a boot showing, modelled at the map's camera (slices/bohemia_map_markers_real.js); the painted ovals below the way before */
+    var RM = root.BohemiaMarkers && root.MARKERS && root.MARKERS.on !== false ? root.BohemiaMarkers : null;
+    if (RM) { var rb = RM.ready() ? RM.draw(n > 1 ? 'bundle_3' : 'bundle_1', sx, fy, { lights: false }) : null;
+      if (rb && !rb.off) { box.w = Math.max(box.w, rb.w); box.h = Math.max(box.h, rb.h); } return box; }
     g.save();
     g.fillStyle = 'rgba(12,10,8,0.45)'; g.beginPath(); g.ellipse(sx, fy, 22 * kp, 7 * kp, 0, 0, 7); g.fill();
     for (var i = 0; i < n; i++) { var x = sx + (i - (n - 1) / 2) * 9 * kp, y = fy - 3 * kp - i * 1.5 * kp, w = 26 * kp, h = 7 * kp;

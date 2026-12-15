@@ -14,9 +14,9 @@
  },
  "size": [
   1024,
-  788
+  832
  ],
- "decoded_mb": 6.46,
+ "decoded_mb": 6.82,
  "tint_default": "#6a6f6a",
  "cells": {
   "barricade_x": {
@@ -624,6 +624,93 @@
    "materials": 49,
    "x": 231,
    "y": 673
+  },
+  "grave": {
+   "w": 83,
+   "h": 60,
+   "foot": [
+    25.0,
+    30.0
+   ],
+   "axis": "x",
+   "tint": false,
+   "glows": [],
+   "parts": [
+    "grave_bar",
+    "grave_mound",
+    "grave_post",
+    "grave_stone",
+    "grave_wire"
+   ],
+   "objects": 9,
+   "materials": 54,
+   "x": 908,
+   "y": 673
+  },
+  "grave_mine": {
+   "w": 83,
+   "h": 64,
+   "foot": [
+    25.0,
+    34.0
+   ],
+   "axis": "x",
+   "tint": false,
+   "glows": [],
+   "parts": [
+    "grave_bar",
+    "grave_helmet",
+    "grave_mound",
+    "grave_post",
+    "grave_stone",
+    "grave_wire"
+   ],
+   "objects": 10,
+   "materials": 54,
+   "x": 823,
+   "y": 673
+  },
+  "bundle_1": {
+   "w": 49,
+   "h": 31,
+   "foot": [
+    25.0,
+    18.0
+   ],
+   "axis": "x",
+   "tint": false,
+   "glows": [],
+   "parts": [
+    "bundle_boot",
+    "bundle_head",
+    "bundle_rope",
+    "bundle_wrap"
+   ],
+   "objects": 6,
+   "materials": 54,
+   "x": 71,
+   "y": 790
+  },
+  "bundle_3": {
+   "w": 69,
+   "h": 42,
+   "foot": [
+    37.0,
+    24.0
+   ],
+   "axis": "x",
+   "tint": false,
+   "glows": [],
+   "parts": [
+    "bundle_boot",
+    "bundle_head",
+    "bundle_rope",
+    "bundle_wrap"
+   ],
+   "objects": 16,
+   "materials": 54,
+   "x": 0,
+   "y": 790
   }
  }
 }

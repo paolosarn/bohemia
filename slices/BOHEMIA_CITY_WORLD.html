@@ -29572,7 +29572,7 @@ function vbRegionPatchInput(p, S){
     try { road = R && R.passAt && R.passAt(G.X0 + x, G.Y0 + y) === 1; } catch (_e) {}
     cls[y * N + x] = road ? VB_CLASS.road : inF ? cl : VB_CLASS.land; sub[y * N + x] = inF && !road ? sb : 0; thm[y * N + x] = inF ? tf : th('desert'); }
   vbTownsInput();   /* the palette */
-  return { kind: 'tile', N: N, NF: om.n, S: S, PAD: 0, hashPad: VB_CPAD, org: [G.X0, G.Y0], seed: om.seed, cls: cls, live: live, sub: sub,
+  return { kind: 'tile', N: N, NF: om.n, S: S, PAD: 0, hashPad: VB_CPAD, org: [G.X0, G.Y0], seed: om.seed, cls: cls, live: live, sub: sub, terrainHides: !!window.__TERRAIN_HIDES_THE_PARTY,
            thm: VB_COOK.themes ? thm : null, cook: VB_COOK.themes, key: vbRegionPatchKey(p, S), tx: 0, ty: 0, cutout: true,
            towns: [vbRegionTown(p, G)], townPal: VB_TOWNS.pal };
 }
@@ -32401,7 +32401,7 @@ function vbCityCore(inp){
       var qu = dq[head], qv = qu - dg, qo = qv * P + qu, ci = COLI[qo];
       if (ci < 0) continue;
       var Hq = HS[qo], liftk = qu - uu, top = (Hq - liftk) < 1, sh, b = base(ci), cl2 = (ci % (16 * 32)) >> 4, part2 = ci & 15;   /* (ci & 1023 holds the class: 1024 is a multiple of 512) */
-      DEP[vv * P + uu] = liftk > 255 ? 255 : liftk;   /* __YOU_WALK_BEHIND_IT__ */
+      DEP[vv * P + uu] = (!inp.terrainHides && (cl2 === VB_CLASS.mountain || cl2 === VB_CLASS.land || clsAt(Math.floor(qu / S) - PAD, Math.floor(qv / S) - PAD) === VB_CLASS.mountain)) ? 0 : (liftk > 255 ? 255 : liftk);   /* __YOU_WALK_BEHIND_IT__ */   /* __THE_LAND_NEVER_HIDES_HIS_MEN__ (OUTSIDE ONE 12/15, ask row 1236; Paolo: 'LOOK AT THE STICK FIGUIRE'): the ground they walk on (the rim's rock, a track over it, the open desert's knolls) is never in front of them, so never cuts a man or draws him as his outline; what is built still does (rule 196(b)) */
       if (CK) { var bk = cookPick(qu, qv, top, Hq, ci, cl2, part2); if (bk) b = bk; }   /* __THE_PAINTING_WEARS_COOK__ */
       if (cl2 === TW_K && !top) { var twp = TWL && TWL[ci >> 10] && TWL[ci >> 10].pal; if (twp && twp[16 + part2]) b = twp[16 + part2]; }   /* __EVERY_TOWN_ITS_OWN__: its own walls */
       var sxp = qu + 1 < P ? HS[qo + 1] : Hq, sxm = qu > 0 ? HS[qo - 1] : Hq, syp = qv + 1 < P ? HS[qo + P] : Hq;
@@ -32711,7 +32711,7 @@ function vbCityInput(){
   var lanes = vbLanesValley();   /* __A_STREET_IN_FRONT_OF_EVERY_HOUSE__ */
   var LYC = null; try { LYC = vbLayValley(); } catch (_e) { LYC = null; }   /* __THE_PLACES_ARE_LAID_OUT__ */
   var HG = vbHoldGrid(DLP);   /* THE HOLDER'S COLOUR IS ON ITS BUILDINGS */
-  return { kind: 'city', N: N, S: VB_CS, PAD: VB_CPAD, seed: om.seed, cls: cls, live: live, sub: sub, bowls: vbBowls(), hold: HG ? HG.grid : null, lanes: lanes, tracks: (VB_LANES && VB_LANES.tr) || null, lay: LYC ? LYC.idx : null, layx: LYC ? LYC.lx : null, layy: LYC ? LYC.ly : null, layT: LYC ? LYC.T : null, layK: LYC ? LYC.K : null, key: om.seed + ':' + h + ':c' + VB_COOK.v + (tws ? ':t' + VB_TOWNS.key : '') + (VB_LAIRS.key ? ':L' + VB_LAIRS.key : '') + (window.__WS_KEY ? ':ws' + window.__WS_KEY : '') + (DLP ? ':' + DLP.key : '') + (HG ? ':h' + HG.hash : ''), wst: window.__WS_CELL || null,   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */
+  return { kind: 'city', N: N, S: VB_CS, PAD: VB_CPAD, seed: om.seed, cls: cls, live: live, sub: sub, bowls: vbBowls(), hold: HG ? HG.grid : null, lanes: lanes, tracks: (VB_LANES && VB_LANES.tr) || null, lay: LYC ? LYC.idx : null, layx: LYC ? LYC.lx : null, layy: LYC ? LYC.ly : null, layT: LYC ? LYC.T : null, layK: LYC ? LYC.K : null, key: om.seed + ':' + h + ':c' + VB_COOK.v + (tws ? ':t' + VB_TOWNS.key : '') + (VB_LAIRS.key ? ':L' + VB_LAIRS.key : '') + (window.__WS_KEY ? ':ws' + window.__WS_KEY : '') + (DLP ? ':' + DLP.key : '') + (HG ? ':h' + HG.hash : '') + (window.__TERRAIN_HIDES_THE_PARTY ? ':th' : ''), wst: window.__WS_CELL || null, terrainHides: !!window.__TERRAIN_HIDES_THE_PARTY,   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */   /* __THE_LAND_NEVER_HIDES_HIS_MEN__: the old way, a checker's plant */
            thm: VB_COOK.themes ? thm : null, cook: VB_COOK.themes, towns: vbTownsAndLairs(tws), townPal: (tws || VB_LAIRS.list.length) ? VB_TOWNS.pal : null, turf: turf, turfPal: DLP, occ: DLG ? DLG.occ : null, own: DLG ? DLG.own : null };
 }
 var VB_CITY_ON_VB = false;   /* the old way (the painting on VB.worker, behind the land): the speed probe's --quick 0 and the gate's plant */
@@ -32875,7 +32875,7 @@ function vbBoxInput(x0, y0, n, S){
     for (var y5 = 0; y5 < n; y5++) for (var x5 = 0; x5 < n; x5++) { var gx5 = x0 + x5, gy5 = y0 + y5; if (gx5 < 0 || gy5 < 0 || gx5 >= N || gy5 >= N) continue; var k5 = gy5 * N + gx5, o5 = y5 * n + x5; lay[o5] = LYV.idx[k5]; layx[o5] = LYV.lx[k5]; layy[o5] = LYV.ly[k5]; } }
   var tracks = null; try { var TV = VB_LANES.tr; if (TV) { tracks = new Uint8Array(n * n);   /* __THE_DESERT_HAS_ITS_TRACKS__ */
     for (var y4 = 0; y4 < n; y4++) for (var x4 = 0; x4 < n; x4++) { var gx4 = x0 + x4, gy4 = y0 + y4; if (gx4 >= 0 && gy4 >= 0 && gx4 < N && gy4 < N) tracks[y4 * n + x4] = TV[gy4 * N + gx4]; } } } catch (_e) { tracks = null; }
-  return { kind: 'tile', N: n, NF: N, S: S, PAD: 0, hashPad: VB_CPAD, org: [x0, y0], seed: om.seed, cls: cls, live: live, sub: sub, wst: wst, lanes: lanes, tracks: tracks, bowls: vbBowls(),
+  return { kind: 'tile', N: n, NF: N, S: S, PAD: 0, hashPad: VB_CPAD, org: [x0, y0], seed: om.seed, cls: cls, live: live, sub: sub, wst: wst, lanes: lanes, tracks: tracks, bowls: vbBowls(), terrainHides: !!window.__TERRAIN_HIDES_THE_PARTY,   /* __THE_LAND_NEVER_HIDES_HIS_MEN__ */
            lay: lay, layx: layx, layy: layy, layT: LYV ? LYV.T : null, layK: LYV ? LYV.K : null,
            thm: VB_COOK.themes ? thm : null, cook: VB_COOK.themes,
            jm: jm, xg: xg, rp: rp, xw: xw, kb: kb, xwOld: window.__CROSSWALKS_OLD ? 1 : 0,

@@ -61,7 +61,18 @@
   /* ---------- the drawing: weathered slats, no words ---------- */
   function mapScale() { try { return { z: Math.max(0, Math.min(1, TW / 72)), a: Math.max(0, Math.min(1, (TW - 10) / 20)) }; } catch (e) { return { z: 1, a: 1 }; } }
   function onGlass(p, m) { m = m == null ? 60 : m; try { return !(p.sx < -m || p.sx > CVW + m || p.sy < -m - 40 || p.sy > CVH + m); } catch (e) { return true; } }
+  /* __THE_MAP_MARKERS_ARE_REAL__ (MARKERS ONE 12/15, ask row 1229): a grave is a mound of turned dirt and a cross of two weathered slats
+     lashed with wire, his own man's with his helmet hung on it, modelled at the map's camera (slices/bohemia_map_markers_real.js); the
+     painted slats below are the way before (MARKERS.on = false) */
+  function realGrave(cx, by, mine) {
+    var RM = root.BohemiaMarkers && root.MARKERS && root.MARKERS.on !== false ? root.BohemiaMarkers : null; if (!RM || !RM.ready()) return RM ? 'wait' : false;
+    var b = RM.draw(mine ? 'grave_mine' : 'grave', cx, by, { lights: false });
+    if (b && !b.off) { try { var M = g.getTransform(), P = M.transformPoint(new DOMPoint(b.x, b.y)), sc = Math.hypot(M.a, M.b) || 1;   /* the canvas's own pixels, as the slats' box was */
+      BOX.push({ x: Math.round(P.x), y: Math.round(P.y), w: Math.round(b.w * sc), h: Math.round(b.h * sc) }); } catch (e) { BOX.push({ x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.w), h: Math.round(b.h) }); } }
+    return true;
+  }
   function cross(cx, by, u, mine, lean) {
+    var rg = realGrave(cx, by, mine); if (rg) return;   /* 'wait': the sheet on its way, nothing stands in */
     var dark = mine ? '#4a3a2b' : '#6b5a45', lit = mine ? '#7a6650' : '#9c8768', h = Math.max(6, Math.round(10 * u)), w = Math.max(4, Math.round(7 * u)), t = Math.max(2, Math.round(2 * u));   /* weathered pale wood reads on the dark map; his own the darker */
     g.save(); g.translate(Math.round(cx), Math.round(by)); g.rotate(lean);
     g.fillStyle = 'rgba(38,30,22,0.55)'; g.fillRect(-Math.round(w * 0.7), -t, Math.round(w * 1.4), t + 1);   /* the low mound */
@@ -81,7 +92,8 @@
       var want = x.n, may = want; try { if (root.BohemiaAmbient) may = BohemiaAmbient.allow('graves', want); } catch (e) {}
       capped += want - may; if (!may) return;
       var a = fadeOf(x) * ms.a, ga = g.globalAlpha; g.globalAlpha = ga * a * 0.92;
-      try { for (var i = 0; i < may; i++) { var dx = (i - (may - 1) / 2) * 9 * u, dy = (i % 2) * 2 * u, lean = ((x.n * 7 + i * 13) % 5 - 2) * 0.04;
+      var gap = (root.BohemiaMarkers && root.MARKERS && root.MARKERS.on !== false) ? 14 * Math.max(0.55, Math.min(1, TW / TW0)) : 9 * u;   /* the real graves a body apart */
+      try { for (var i = 0; i < may; i++) { var dx = (i - (may - 1) / 2) * gap, dy = (i % 2) * 2 * u, lean = ((x.n * 7 + i * 13) % 5 - 2) * 0.04;
           cross(p.sx + dx, p.sy + TH / 2 - 2 * u + dy, u, i < x.mine, lean); drew++; } }
       finally { g.globalAlpha = ga; }
     });

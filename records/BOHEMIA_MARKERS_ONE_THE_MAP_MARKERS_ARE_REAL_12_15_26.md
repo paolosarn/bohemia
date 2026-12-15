@@ -109,3 +109,31 @@ added (Battle Brothers' map, the overworld's own, sets only the token idea: a pl
 A mannequin in a hard hat guarding the barricade; a lawn chair at the fire facing away from it, toward the road; a pile of shoes by the
 van the beast dragged; one window in the burned shell that is not black; a dead machine's visor still red; a mast's light blinking over a
 valley with no power.
+
+## 6. BATCH TWO (BUILD 12/15zw): THE REST OF THE MAP'S MARKS
+Looked at every other mark the map draws (records/target/markers_one/eyes/batch_two_*.webp, his late save, the three glasses):
+- THE GANG POSTS AND TOLLS (bohemia_gang_posts.js, bohemia_map_traffic.js tollDraw): already the fight's own 3-D cover kit and the gang's
+  own men; their flag was mapFlagDraw's stick and is the real banner since 12/15zq. Nothing else to remake.
+- HIS PINS AND A FOUND BOSS'S SKULL (bohemia_his_map.js): DIRECTION's icons through the rig (11/2, his own 'five pixels by five pixels'
+  ruling), pins he places himself (Valheim's map, rule 243); a found boss's place is the boss's own painted piece once he is down
+  (bohemia_bosses.js, COOK FIVE's renders). Left as they are: they are his map's pins, by his rulings, not things standing in the valley.
+- THE GRAVES (bohemia_graves.js): two painted slats on a smear -> a mound of turned dirt with stones and a cross of two weathered slats
+  lashed with wire; his own man's cross is darker and carries his helmet. The box the gate reads is the canvas's own pixels, as before.
+- THE FALLEN UNDER A TARP (bohemia_carcass.js bundle): three grey ovals with lines -> each one wrapped in its own tarp, tied at the neck,
+  the waist and the knees, laid side by side, a boot showing (one, or three for two or more). No blood, no face (rule 522(d)).
+- A TOWN UNDER SIEGE (bohemia_crisis.js): four grey triangles and colour squares round the walls -> three real camps in the attackers'
+  colour; THE TAKER'S FLAG a real banner; A RAIDED TOWN's smoke squares -> soft dark smoke off the roofs.
+- A JOB'S CAMP (bohemia_job_kinds.js campDraw): a glow, a dark rectangle and a triangle flame -> a real camp under the job's red banner;
+  its men and its plate as before.
+- THE VALLEY'S CAMPS' SMOKE (bohemia_world_state_map.js): a dithered column of squares -> soft puffs rising on the clock and leaning off
+  the wind, from the camp's own fire (BohemiaMarkers.smoke).
+- THE SKULLS OVER A BAND (bohemia_wild_bands.js skullsAt): a dark square behind each skull, floating -> the map's own tape (the party
+  plate's black strip, the colour a pixel late), one strip, the skulls in the danger's colour: the information rides as the map's label.
+New pictures in the sheet: grave, grave_mine, bundle_1, bundle_3 (21 in all, 1024 x 832, 0.3 MB). Gate THE MAP'S MARKERS ARE REAL 11/0
+(M3b the rest through the real drawer, M3bp the graves' slats planted back: red).
+GATES READ BY THIS BATCH: GRAVES WHERE YOU FOUGHT 4/0 (its D2 reads the canvas's pixels where each grave stands: the real grave's box is
+now in the canvas's own pixels, as the slats' was); THE CRISIS COMES 36/0; EVERY JOB KIND: the camp legs C1 to C4 green, the gate then
+threw in a later job kind ('Cannot read properties of null (reading 0)') with nothing of this lane's in it; THE DEAD SHRINK WITH THE MAP
+red before this batch too (14/6 on this lane's first build alone, 15/5 with it: the alpha's S2 and S4, a beast's kill measured against
+whatever else moves on the glass beside it). FOUND, NOT MINE: GRAVES WHERE YOU FOUGHT D1's second fight is seed-dependent (0 crosses on
+some valleys before this lane).
