@@ -72,7 +72,7 @@ ZS = 1.0 / math.sin(math.radians(TILT))   # a metre up the same pixels as a metr
 TINT_DEFAULT = '#6a6f6a'         # a tarp with no owner: faded army green-grey (WORLD 7's camps before a band claims them)
 
 IDS = ['barricade_x', 'barricade_y', 'truck_x', 'truck_y', 'overpass_x', 'overpass_y', 'slide', 'lair', 'lair_pickup', 'lair_sedan', 'camp',
-       'camp_carts', 'yard', 'ruin', 'mast', 'banner_0', 'banner_1']
+       'camp_carts', 'yard', 'ruin', 'mast', 'banner_0', 'banner_1', 'grave', 'grave_mine', 'bundle_1', 'bundle_3']
 
 
 def rot_of(axis):
@@ -612,6 +612,42 @@ def banner(K, C, foot, tall, frame, shadow=True):
     if shadow: K.catcher('floor', -3, 4, -3, 3)
 
 
+def b_grave(K, C, axis, mine=False):
+    """a grave where a man fell: a low mound of turned dirt, a cross of two weathered slats lashed with wire, stones on the mound; his
+    own man's cross carries his helmet"""
+    import random
+    rnd = random.Random(23 if mine else 29)
+    m = K.sphere('grave_mound', 0.9, (0, 0, 0), C['dirt'], n=6); m.scale = (1.05, 0.55, 0.32)
+    for v in m.data.vertices:
+        if v.co.z < 0: v.co.z = 0.0
+    for i in range(5):
+        rock(K, 'grave_stone', 0.1 + 0.05 * rnd.random(), (rnd.uniform(-0.6, 0.6), rnd.uniform(-0.3, 0.3), 0.22), C['rock_d'], seed=600 + i + (9 if mine else 0), squash=0.6)
+    wood = C['wood_d'] if mine else C['wood']
+    lean = math.radians(-6 if mine else 8)
+    K.box('grave_post', (0.09, 0.07, 1.25), (0.62, 0.05, 0.58), wood, rot=(0, lean, 0), bevel=0.01)
+    K.box('grave_bar', (0.62, 0.07, 0.08), (0.62 + math.sin(lean) * 0.35, 0.03, 0.92), wood, rot=(0, lean, 0), bevel=0.01)
+    K.tube('grave_wire', [(0.58, -0.02, 0.88), (0.68, -0.02, 0.96)], 0.012, C['steel_d'])
+    if mine:   # his helmet hung on the post
+        K.sphere('grave_helmet', 0.16, (0.62 + math.sin(lean) * 0.6, -0.04, 1.14), C['crate'], n=6).scale = (1.0, 1.0, 0.7)
+    K.catcher('floor', -3, 3, -2, 2)
+
+
+def b_bundle(K, C, axis, n=3):
+    """the people who fell, under a tarp by the road: long shapes under one sheet, its ropes, a boot showing; no blood, no face"""
+    for i in range(n):   # each one wrapped in its own tarp, tied at the neck, the waist and the knees, laid side by side
+        y = (i - (n - 1) / 2.0) * 0.6
+        wrap = C['poly'] if i % 2 == 0 else C['canvas']
+        body = K.sphere('bundle_wrap', 0.5, (0, y, 0.0), wrap, n=8); body.scale = (1.8, 0.5, 0.4)
+        for v in body.data.vertices:
+            if v.co.z < 0: v.co.z = 0.0
+            if v.co.x < -0.3: v.co.z *= 0.85   # the feet end lower than the shoulders
+        K.sphere('bundle_head', 0.2, (0.78, y, 0.14), wrap, n=6).scale = (1.0, 1.0, 0.85)
+        for u in (-0.5, 0.05, 0.55):
+            r_ = K.cyl('bundle_rope', 0.27 if u < 0.3 else 0.22, 0.04, (u, y, 0.0), C['wood_d'], rot=(0, math.radians(90), 0), n=12); r_.scale = (0.75, 1.0, 1.0)
+        if i == 0: K.box('bundle_boot', (0.14, 0.12, 0.2), (-0.98, y - 0.08, 0.1), C['black'], bevel=0.02)
+    K.catcher('floor', -3, 3, -3, 3)
+
+
 def b_banner(frame):
     def build(K, C, axis):
         banner(K, C, (0.0, 0.0), 3.4, frame)
@@ -623,6 +659,8 @@ BUILD = {
     'overpass_x': (b_overpass, 'x'), 'overpass_y': (b_overpass, 'y'), 'slide': (b_slide, 'x'), 'lair': (b_lair, 'x'), 'camp': (b_camp, 'x'),
     'lair_pickup': (lambda K, C, a: b_lair(K, C, a, 'pickup'), 'x'), 'lair_sedan': (lambda K, C, a: b_lair(K, C, a, 'sedan'), 'x'),
     'camp_carts': (b_camp_carts, 'x'),
+    'grave': (lambda K, C, a: b_grave(K, C, a, False), 'x'), 'grave_mine': (lambda K, C, a: b_grave(K, C, a, True), 'x'),
+    'bundle_1': (lambda K, C, a: b_bundle(K, C, a, 1), 'x'), 'bundle_3': (lambda K, C, a: b_bundle(K, C, a, 3), 'x'),
     'yard': (b_yard, 'x'), 'ruin': (b_ruin, 'x'), 'mast': (b_mast, 'x'), 'banner_0': (b_banner(0), 'b'), 'banner_1': (b_banner(1), 'b'),
 }
 

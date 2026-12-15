@@ -213,6 +213,20 @@
       var q = iso(at.x, at.y, ox, oy); if (q.sx < -60 || q.sx > CVW + 60 || q.sy < -80 || q.sy > CVH + 80) return;
       var t = X.town(r, n, day(), D) || {}, fy = q.sy + TH / 2, st = t.state;
       g.save();
+      /* __THE_MAP_MARKERS_ARE_REAL__ (MARKERS ONE 12/15, ask row 1229): the attackers' camps round the walls are real camps in their colour,
+         the taker's flag a banner on a real pole, a raided town's roofs smoke (slices/bohemia_map_markers_real.js); the painted tarps and
+         sticks below are the way before (MARKERS.on = false). Nothing stands in while the sheet loads */
+      var RM = window.BohemiaMarkers && window.MARKERS && window.MARKERS.on !== false ? window.BohemiaMarkers : null;
+      if (RM) {
+        var bt0 = 0; try { bt0 = mapArtBeat(); } catch (e) {}
+        if (RM.ready()) {
+          if (st === 'besieged') [[-1.6, 0.9], [1.5, 1.1], [0.2, 1.8]].forEach(function (pq, i) {
+            var cx = at.x + pq[0], cy = at.y + pq[1], cq = iso(cx, cy, ox, oy); RM.draw(RM.pick('camp', (cx * 3) | 0, (cy * 3 + i) | 0), cq.sx, cq.sy + TH / 2, { tint: ink(t.by), gx: Math.round(cx), gy: Math.round(cy) }); });
+          else if (st === 'raided') { RM.smoke(q.sx - 6 * kp, fy - 14 * kp, { dark: true, alpha: 0.75, seed: 3 }); RM.smoke(q.sx + 8 * kp, fy - 10 * kp, { dark: true, alpha: 0.6, seed: 7, lean: 0.6 }); }
+          if (t.holder) RM.banner(q.sx - 18 * kp, fy, 40 * kp, ink(t.holder), bt0 >> 1);
+        }
+        st = '__real';
+      }
       if (st === 'besieged') {   /* the attackers' camp round the walls: four tarps and fires, their flag on a pole */
         var col = ink(t.by), ring = [[-14, 4], [12, 5], [-6, 10], [8, -6]];
         ring.forEach(function (p, i) { var x0 = q.sx + p[0] * u * 0.9, y0 = fy + p[1] * u * 0.6;
@@ -224,11 +238,12 @@
       } else if (st === 'raided') {   /* smoke off the roofs */
         g.fillStyle = 'rgba(40,36,34,.55)'; [[-4, -10], [3, -14], [-1, -19], [5, -22]].forEach(function (p, i) { g.fillRect(Math.round(q.sx + p[0] * u), Math.round(fy + p[1] * u), (3 + i % 2) * u, (3 + i % 2) * u); });
       }
-      if (t.holder) {   /* the taker's flag over the town, for good (Battle Brothers: 'The board has changed.') */
+      if (t.holder && st !== '__real') {   /* the taker's flag over the town, for good (Battle Brothers: 'The board has changed.') */
         g.fillStyle = '#1f1b19'; g.fillRect(Math.round(q.sx - 18 * u), Math.round(fy - 16 * u), u, 16 * u);
         g.fillStyle = ink(t.holder); g.fillRect(Math.round(q.sx - 17 * u), Math.round(fy - 16 * u), 5 * u, 3 * u);
       }
       g.restore();
+      st = t.state;
       var word = st === 'besieged' ? String(W('plate_siege') || 'UNDER SIEGE') : st === 'conquered' ? String(W('plate_taken') || 'TAKEN BY {by}').replace('{by}', String(t.holder || t.by || '').toUpperCase())
         : st === 'raided' ? String(W('plate_hit') || 'RAIDED') : null;
       if (word && TW >= 8) { var pb = plate(word, q.sx, fy - 18 * u, st === 'besieged' || st === 'raided' ? '#ff8f7a' : '#efe6d2'); if (pb) HITS.push({ town: n, box: pb }); }

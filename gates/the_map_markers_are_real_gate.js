@@ -11,6 +11,8 @@
    M3 THE PAINTERS: the map's camps, lairs, ruins, masts and road blocks (slices/bohemia_world_state_map.js), the wild's camps, yards
       and lairs (slices/bohemia_wild_bands.js) and every flag (mapFlagDraw) go through the real drawer; the painted squares are reachable
       only with MARKERS.on = false; the drawer is on the page                           planted: mapFlagDraw without the banner, red
+   M3b THE REST: the graves, the bundle of the fallen, a siege's camps, the taker's flag, a raid's smoke, a job's camp, the valley
+      camps' smoke, the skulls on the map's tape                                         planted: the graves' painted slats back, red
    M4 ON THE GLASS, FROM HIS LATE SAVE WITH A WORLD CODE (the laptop): at the far zoom, the opening zoom and close, the camera on one of
       every kind the game has, each is drawn by the real drawer, reads (at least 12 CSS px tall at the far end, never past 170 close),
       and what is on the glass where it stands is a render (many colours)
@@ -23,7 +25,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 let pass = 0, fail = 0;
 const check = (ok, name, msg) => { if (ok) pass++; else fail++; console.log((ok ? 'PASS ' : 'FAIL ') + name + '  ' + (msg || '')); return ok; };
-const KINDS = ['barricade_x', 'barricade_y', 'truck_x', 'truck_y', 'overpass_x', 'overpass_y', 'slide', 'lair', 'lair_pickup', 'lair_sedan', 'camp', 'camp_carts', 'yard', 'ruin', 'mast', 'banner_0', 'banner_1'];
+const KINDS = ['barricade_x', 'barricade_y', 'truck_x', 'truck_y', 'overpass_x', 'overpass_y', 'slide', 'lair', 'lair_pickup', 'lair_sedan', 'camp', 'camp_carts', 'yard', 'ruin', 'mast', 'banner_0', 'banner_1', 'grave', 'grave_mine', 'bundle_1', 'bundle_3'];
 const J = path.join(ROOT, 'slices/map_markers/real/markers.json');
 
 function sheetLegs(data, pixels, W, tag) {
@@ -40,7 +42,7 @@ function sheetLegs(data, pixels, W, tag) {
       else if (pixels[i] < 40 && pixels[i + 1] < 40 && pixels[i + 2] < 40) soft++;
     }
     const mean = lum.reduce((a, b) => a + b, 0) / Math.max(1, lum.length), sd = Math.sqrt(lum.reduce((a, b) => a + (b - mean) * (b - mean), 0) / Math.max(1, lum.length));
-    const need = k.startsWith('banner') ? 60 : 150;
+    const need = k.startsWith('banner') ? 60 : (k.startsWith('grave') || k.startsWith('bundle')) ? 80 : 150;
     if (!(cols.size >= need && sd >= 10 && soft >= 20 && (c.objects | 0) >= 5)) bad.push(k + ' (' + cols.size + ' colours, spread ' + sd.toFixed(1) + ', shadow ' + soft + ' px, ' + c.objects + ' parts)');
   }
   return { m1, miss, bad };
@@ -88,6 +90,22 @@ function sheetLegs(data, pixels, W, tag) {
     if (pageS.indexOf('<script src="bohemia_map_markers_real.js"></script>') < 0) out.push('the drawer\'s script on the page');
     return out;
   };
+  /* batch two: the graves, the bundle of the fallen, the siege's camps and the taker's flag, a job's camp, the smoke, the skulls' tape */
+  const rd = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const two = (gr, ca, cr, jk, wbS, wsS) => {
+    const out = [];
+    if (!/RM\.draw\(mine \? 'grave_mine' : 'grave'/.test(gr) || !/var rg = realGrave\(cx, by, mine\); if \(rg\) return;/.test(gr)) out.push('the graves');
+    if (!/RM\.draw\(n > 1 \? 'bundle_3' : 'bundle_1'/.test(ca)) out.push('the bundle of the fallen');
+    if (!/RM\.draw\(RM\.pick\('camp'[^\n]*tint: ink\(t\.by\)/.test(cr) || !/RM\.banner\(q\.sx - 18 \* kp, fy, 40 \* kp, ink\(t\.holder\)/.test(cr) || !/RM\.smoke\(/.test(cr)) out.push('the siege, the taker\'s flag, the raid\'s smoke');
+    if (!/RM\.draw\(RM\.pick\('camp', c\.x, c\.y\), q\.sx, fy, \{ tint: '#c4553f'/.test(jk)) out.push('a job\'s camp');
+    if (!/if \(real\) RM\.smoke\(fp\.sx, fp\.sy/.test(wsS)) out.push('the valley camps\' smoke');
+    if (!/g\.fillStyle = 'rgba\(15,16,19,0\.86\)'; g\.fillRect\(x0, y0, w \+ 5, 10\)/.test(wbS)) out.push('the skulls on the map\'s tape');
+    return out;
+  };
+  const m3b = two(rd('slices/bohemia_graves.js'), rd('slices/bohemia_carcass.js'), rd('slices/bohemia_crisis.js'), rd('slices/bohemia_job_kinds.js'), wb, ws);
+  check(!m3b.length, 'M3b THE REST OF THE MAP\'S MARKS', m3b.length ? 'still painted: ' + m3b.join(', ') : 'graves, the bundle, the siege, the taker\'s flag, a raid\'s smoke, a job\'s camp, the camps\' smoke and the skulls\' tape through the real drawer');
+  const m3bp = two(rd('slices/bohemia_graves.js').replace('var rg = realGrave(cx, by, mine); if (rg) return;', ''), rd('slices/bohemia_carcass.js'), rd('slices/bohemia_crisis.js'), rd('slices/bohemia_job_kinds.js'), wb, ws);
+  check(m3bp.indexOf('the graves') >= 0, 'M3bp PLANTED the graves\' painted slats back', 'red as it must be');
   const m3 = painters(ws, wb, page);
   check(!m3.length, 'M3 THE PAINTERS', m3.length ? 'not through the real drawer: ' + m3.join(', ') : 'the valley\'s marks, the wild\'s homes and every flag go through the real drawer; the squares only with MARKERS.on = false');
   const m3p = painters(ws, wb, page.replace(/  if \(window\.BohemiaMarkers && window\.MARKERS && MARKERS\.on !== false\) \{ try \{ BohemiaMarkers\.banner[^\n]*\n/, ''));

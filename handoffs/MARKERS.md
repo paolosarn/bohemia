@@ -18,13 +18,12 @@ DONE:
 - Gate THE MAP'S MARKERS ARE REAL 9/0 (gates/the_map_markers_are_real_gate.js, in the suite; planted reds bite).
 - tools/bohemia_markers_one_eyes.js <profile> <outdir> [list|kinds] [zooms]: the camera on one of every marker kind (a world code K7QM9X,
   fog off so every kind can be found).
-NEXT (this lane's, in this order):
-1. The SKULLS over every band (mapSkull pixel glyphs): information, so into the map's own label style (a plate like 'THE TAP · 9').
-2. The gang posts' and the tolls' barrier kit (slices/bohemia_gang_posts.js, bohemia_map_traffic.js tollDraw), a town under siege's camp
-   and the taker's flag (bohemia_crisis.js), a boss's place from afar (bohemia_bosses.js: THE TAP's tent and pole), his pins and crosses
-   (bohemia_his_map.js), a job's packs and camp (bohemia_job_kinds.js), the graves and the carcass: each looked at, remade in the same
-   family where it is a flat chip.
-3. WORLD 7's smoke column is still a dithered pixel column: a real smoke sprite.
+BUILD 12/15zr - THE REST OF THE MAP'S MARKS (batch two): graves, the fallen under tarps, a siege's camps, the taker's flag, a raid's and
+the camps' smoke (soft puffs), a job's camp, the skulls over a band on the map's tape. Record s6. Gate 11/0.
+NEXT (this lane's):
+1. Only if he asks: his pins and a found boss's skull are DIRECTION's rig icons by his rulings (rule 243, 11/2); left as they are.
+2. The beast's kill on the map is its fight sprite pressed flat (bohemia_carcass.js heap): a real carcass model when the bestiary
+   gives one.
 FOUND, NOT MINE:
 - THE MAP SAYS LESS F1 red on main before this build: townPlateText is no longer the bare name (CUSTOM ONE's namer).
 - A DIFFERENT VALLEY EVERY GAME V5 two reds: a typed code's state on the page (115h1h9) is not node's (1akqgg6): the bowl's seats
