@@ -18,7 +18,7 @@ the top bar, travel, camping on the map, fog, the solar side, the golf course, t
 
 ## THE FINDS
 
-ASK ROWS: find 1 is row 1251, find 2 row 1252, find 4 row 1253.
+ASK ROWS: find 1 is row 1251, find 2 row 1252, find 4 row 1253 (closed), find 5 row 1263, find 7 row 1264.
 
 ### 1. A TAN BOX STANDS IN FOR EVERY FAR PLACE WHILE ITS PAINTING COMES. FIXED, BUILD 12/15ze. (K7 placeholders; screen laws 13, 15; rule 634(d))
 - Seen: pinched out to the far stop, every place out past the valley (Corn Creek, Mt Charleston Lodge, Goodsprings, Sandy Valley,
@@ -49,24 +49,61 @@ ASK ROWS: find 1 is row 1251, find 2 row 1252, find 4 row 1253.
 - FOR THE COORDINATOR: pictures of the map from tools/bohemia_coordinator_late_save_eyes.js are of a map no player sees (fog: false).
   Use tools/bohemia_slop_hunt_map_eyes.js (explored) to judge the map.
 
-### 4. ZOOMED ALL THE WAY OUT, THE LAND GOES AND THE NAMES FLOAT ON BLACK. OPEN, NEXT BATCH. (K4 floating; his 10/4 'the valley goes away')
-- Seen on the phone upright and sideways: just after a pinch to the far stop, the land is not drawn: the glass is the black static, with
-  the names, his men, the smoke and the lairs floating on it (0.8 s after the pinch upright; once still at 4.5 s sideways).
+### 4. ZOOMED ALL THE WAY OUT, THE LAND GOES AND THE NAMES FLOAT ON BLACK. CLOSED: NOT A BUG OF THE MAP, MY TOOL'S. (row 1253)
+- Seen twice (phone upright and sideways): the black static over the land with the names on it. MEASURED after: the game's BEGIN lands
+  after the company is in, and its fresh start lays a NEW GAME'S FOG over the 'explored' state my eyes had set a moment before; with
+  REVEAL THE TOWNS the places' names show through that fog (rule 155(c)). That is the fog he asked for, not the land failing to paint:
+  a clean run sampled every 250 ms from the pinch shows the land there from the first sample (0.37 s). The eyes and the gate now set
+  the explored state after BEGIN (LOOP.startPaid).
 - Picture: records/slop_hunt_map/04_far_stop_land_gone_names_on_black_upright.webp.
 
-### 5. AT THE FAR STOP THE NAMES CROWD AND STACK, AND SHOW THROUGH A CARD. OPEN. (K8 crammed, K9 not making sense)
-- Seen on the phone: about 30 names at once, stacked in columns away from the places they name (MT CHARLESTON LODGE / RED ROCK / BLUE
-  DIAMOND), and the map's names reading through DESI's see-through card (BOULDER BEA..., HOOVER DAM) sideways.
-- Picture: records/slop_hunt_map/05_far_stop_names_crowd_and_show_through_the_card_sideways.webp.
+### 5. AT THE FAR STOP THE NAMES STACK INTO COLUMNS AWAY FROM THEIR PLACES. FIXED, BUILD 12/15zl. (K8 crammed, K9 no sense; rule 608)
+- Seen on the phone upright at the far stop of his late save: 18 boxed names, and a name pushed up to three lines (42 px) over its spot
+  to clear another, so MT CHARLESTON LODGE / RED ROCK / BLUE DIAMOND and ECHO BAY / VALLEY OF FIRE / CALLVILLE BAY / BOHEMIA BAY /
+  BOULDER BEACH stood in columns, each far from its own ground.
+- Fix (slices/bohemia_region.js and slices/bohemia_real_places.js __A_NAME_STAYS_BY_ITS_PLACE__): a name steps up one line at most;
+  if that is taken too, the place stands unnamed (its building and its tap stay; the hover card names it). A job's place keeps its name.
+  MEASURED: 18 names, steps up to 42 px -> 14 to 16 names, none over 14 px.
+- Still seen, not mine: the map's names read through DESI's see-through card sideways (the card's 20 to 40 percent VHS backing, screen
+  law 3): FOR SAY LESS TWO / the card's owner if he calls it.
+- Pictures: records/slop_hunt_map/05_far_stop_names_crowd_and_show_through_the_card_sideways.webp,
+  07_far_stop_names_before_left_after_right_upright.webp.
+- Gate: NOTHING STANDS IN ON THE MAP, M4 (planted __NAMES_STACK red: 42 px).
 
 ### 6. AT THE NEAR STOP: THE FREEWAY'S CARS READ AS LUMPS, AND REMNANTS IS AN EMPTY DARK DISK. OPEN.
 - Pictures: records/slop_hunt_map/06_near_stop_freeway_cars_as_lumps_laptop.webp, 06_near_stop_remnants_an_empty_disk_laptop.webp.
 - The town's disk: FOR SLOP HUNT TOWNS if it is the town's own painting; the freeway's cars are mine (the map's painting).
 
+### 7. THE SEVEN MAGIC MOUNTAINS' STONES STAND ON A TOWN'S NAME. FIXED, BUILD 12/15zl. (K3 cannot be; drawn over the wrong thing)
+- Seen at the phone's far stop of his late save: a pink and yellow stack over the C of CHURCH. The landmark is drawn after the city, so
+  over the town names the city had already painted (a name is read over the world: the town plates are drawn over everybody walking).
+- Fix (slices/bohemia_region.js __NO_STONE_ON_A_NAME__): the stones are drawn round every name already on the glass.
+- Picture: records/slop_hunt_map/08_stones_on_the_church_name_before_and_after_upright.webp.
+- Gate: NOTHING STANDS IN ON THE MAP, M5 (a test name laid on the stones: 0 of its pixels change; planted __LANDMARK_OVER_NAMES red).
+
+### 8. LOOKED AT AND LEFT, BY DESIGN
+- The brighter stripe rolling down the dark (both phones, the laptop): the tape's tracking band (slices/bohemia_his_map.js, the analog
+  horror law), on the beat.
+- The pale band down the street from his men: his sight down the street (rule 151(g)), lit where he sees.
+- The corner clock while he makes camp: the camcorder's clock of THE MOMENTS BETWEEN (his 11/2 ask on the camp's transition).
+
+### 9. A FRESH START ON THE LAPTOP: THE MAP IS BLACK BUT A SPECK. OPEN, A CAMERA CALL. (K8 empty glass; screen law 17)
+- His first map on the 1920 laptop (a new game, the fog): 98 percent of the glass is the dark, his men a speck in the middle; on the phone
+  the same opening fills a fair part of the glass. The fog's radius is measured against Battle Brothers (rule 604(e)); the opening zoom
+  on a computer is the phone's. Picture: records/slop_hunt_map/09_fresh_start_laptop_the_map_is_black_but_a_speck.webp.
+
+### 10. THE TOP BAR ON THE LAPTOP: THE PHONE'S BAR STRETCHED. FOR WIDE TWO (or the coordinator).
+- Seven readouts 300 px apart across a 1920 strip at the phone's CSS size; the days-left under the batteries and the water at 7 px.
+  Picture: records/slop_hunt_map/10_the_top_bar_on_the_laptop.webp. Not touched: it is the bar on every screen, towns included.
+
 ## ROUTED, NOT TOUCHED
 - The map's markers (lairs, camps, flags, skulls, the tiny glyphs): FOR MARKERS ONE (ask row 1229).
 - Roads outside the city and his party out there: FOR OUTSIDE ONE (ask row 1236).
 - Words typed in and cards' length: FOR SAY LESS TWO; motion and transitions: FOR SMOOTH ONE and SMOOTH TWO.
+- THE MAP SAYS LESS (gate) F1 is red since CUSTOM ONE's 12/15x changed townPlateText (its text check looks for the old one-line
+  function): FOR CUSTOM ONE.
 
 ## BUILDS
+- 12/15zl A NAME STAYS BY ITS PLACE: finds 5 and 7; find 4 closed (the fog). Gate NOTHING STANDS IN ON THE MAP 10/0 on the phone
+  upright, sideways and the laptop (four planted reds red on each).
 - 12/15ze NOTHING STANDS IN ON THE MAP: finds 1 and 2. Gate NOTHING STANDS IN ON THE MAP 6/0 on the phone upright, sideways and the laptop (two planted reds red on each).

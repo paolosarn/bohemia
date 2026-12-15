@@ -12386,7 +12386,8 @@ GATES = [
      "valley crossed: M1 pinched to the far stop while the far places' paintings come (the waiting window measured real), no frame of "
      "the map canvas carries the old tan stand-in box; M2 the map's hint is drawn by the map's face maker and its face is the very "
      "picture the map draws of that man (his helmet), within 2 percent; M3 nothing threw. PLANTED: __SLOP_STAND_IN_BACK, "
-     "__HINT_OWN_FACES: each red. About 1 min", True),
+     "__HINT_OWN_FACES: each red; M4 no name more than one line over its place at the far stop (planted __NAMES_STACK); M5 no stone on a "
+     "name (a test name laid on the landmark's stones, planted __LANDMARK_OVER_NAMES). About 2 min", True),
     ('A CART IS NEVER PUSHED BY NOBODY', ['node', 'gates/a_cart_is_never_pushed_by_nobody_gate.js'],
      "CART TWO 12/15, ask row 1208, a bug of VAMILY rule 656(b) (Paolo 12/15: 'also in the main map no one is pusshing the cart its just "
      "like being pushed by nobody a ghost its ugly man cmon'). His late save (twelve men) and a lone start on the demo: C1 the shopping "

@@ -480,14 +480,20 @@
          too (slices/bohemia_map_says_less.js glassFit) */
       var ML = window.BohemiaMapLess && window.BohemiaMapLess.on ? window.BohemiaMapLess : null;
       if (ML) { var fx = ML.glassFit(bx, ty - 10, w, 13, q.sx, n.foot - 4); if (fx == null) return; bx = Math.round(fx); }
-      for (var tries = 0; tries < 4 && !free; tries++) {
+      /* __A_NAME_STAYS_BY_ITS_PLACE__ (SLOP HUNT MAP 12/15, ask row 1226, VAMILY rule 608 'way too much text on screen'): MEASURED from his
+         late save at the phone's far stop, about 30 names on the upright glass, and a name nudged up three lines stood 42 px over another
+         place (MT CHARLESTON LODGE / RED ROCK / BLUE DIAMOND stacked in a column, each far from its own ground): a name he cannot tie to
+         its place. NOW a name may step up ONE line to clear another; if that is taken too, the place stands unnamed (its building and its
+         tap stay; the hover card names it). A job's place keeps its name, as before. window.__NAMES_STACK: the old three steps. */
+      var ty0 = ty, maxTries = window.__NAMES_STACK ? 4 : 2;
+      for (var tries = 0; tries < maxTries && !free; tries++) {
         /* a name is 13 tall, from ty - 10 to ty + 3 (WORLD 10/25: the test let two overlap by up to 10, PRIMM under IVANPAH SOLAR) */
         free = boxes.every(function(b){ return bx + w <= b[0] || bx >= b[0] + b[2] || ty + 3 <= b[1] || ty - 10 >= b[1] + 13; })
           && (!window.mapNameFree || window.mapNameFree([bx, ty - 10, w, 13]));   /* RUN 10/26 (__NO_NAME_COVERS_ANOTHER__): never on a town's plate, his crew or the phone */
         if (!free) ty -= 14; }
       if (!free && !job) return;
       if (ML && !ML.boxOn([bx, ty - 10, w, 13])) return;   /* __THE_MAP_SAYS_LESS__: stepped off the glass, it waits */
-      boxes.push([bx, ty - 10, w, p.name]);
+      boxes.push([bx, ty - 10, w, p.name, ty0 - ty, !!job]);   /* __A_NAME_STAYS_BY_ITS_PLACE__: how far it stepped up, for the gate */
       try { if (window.mapNameTake) window.mapNameTake([bx, ty - 10, w, 13], p.name, 'place'); } catch(_e){}
       n.hit.plate = { x: bx, y: ty - 10, w: w, h: 13 };
       g.fillStyle = 'rgba(14,11,8,0.82)'; g.fillRect(bx, ty - 10, Math.round(w), 13);
@@ -566,6 +572,15 @@
     var ox = Math.round(CVW / 2 - (city.x - city.y) * TW / 2 + panX), oy = Math.round(CVH / 2 - (city.x + city.y) * TH / 2 + panY);
     var night = false; try { night = typeof isNight === 'function' && isNight(); } catch(_e){}
     g.save();
+    /* __NO_STONE_ON_A_NAME__ (SLOP HUNT MAP 12/15, ask row 1226): MEASURED from his late save at the phone's far stop, the Seven Magic
+       Mountains' painted stones stood over the CHURCH town's name ('CH' under a pink and yellow stack): the landmark is drawn after the
+       city, so over the town names the city had already painted. A name is read over the world, never under it (the town plates are
+       drawn over everybody walking, __THE_ICONS_ARE_THE_GAME'S_OWN_ART__): the stones are drawn round every name on the glass this frame.
+       window.__LANDMARK_OVER_NAMES: the old way (the gate's planted red). */
+    LM.clipped = 0; LM.at = []; LM.under = [];
+    if (!window.__LANDMARK_OVER_NAMES) { try { var NB = (typeof MAP_NAMES !== 'undefined' && MAP_NAMES.drawn) || [];
+      if (NB.length) { g.beginPath(); g.rect(-8, -8, CVW + 16, CVH + 16); NB.forEach(function(e){ var b = e && e.b; if (b) { g.rect(b[0], b[1], b[2], b[3]); LM.under.push(b.slice(0, 4)); } }); g.clip('evenodd'); LM.clipped = NB.length; } } catch(_e){} }
+    else { try { ((typeof MAP_NAMES !== 'undefined' && MAP_NAMES.drawn) || []).forEach(function(e){ if (e && e.b) LM.under.push(e.b.slice(0, 4)); }); } catch(_e){} }
     LM.list.forEach(function(m){
       var p = lmXY(m);
       if (window.fogHides && window.fogHides(p.x, p.y) && !LM.st.seen[m.id]) return;
@@ -578,6 +593,7 @@
       var stacks = m.stacks || [6, 5, 4, 5, 4, 5, 4], n = stacks.length, gap = 4.3 * u;
       if (q.sx < -n * gap - 60 || q.sx > CVW + n * gap + 60 || q.sy < -16 * u || q.sy > CVH + 8 * u) return;
       var foot = q.sy + TH / 2, cols = m.colours || ['#ff4fb0', '#fff01e', '#2f8cff'], fade = m.fade == null ? 0.36 : m.fade, dust = m.dust || '#cdb99a';
+      (LM.at || (LM.at = [])).push([Math.round(q.sx), Math.round(foot), Math.round(n * gap), Math.round(7 * u)]);   /* __NO_STONE_ON_A_NAME__: where its stones stand, for the gate */
       var lime = night ? '#4a463f' : '#9d958a';   /* the grey limestone where the paint has gone */
       /* the shadow on the sand, the sun high and to the left (the land's own north-west sun) */
       g.fillStyle = night ? 'rgba(6,5,4,0.35)' : 'rgba(30,22,14,0.30)';
@@ -628,7 +644,13 @@
       /* the name, after the stones, never over another name (the map's own list) */
       g.font = 'bold 10px ui-monospace, monospace'; g.textAlign = 'center';
       var tw = g.measureText(m.name).width + 8, tx = Math.round(q.sx - tw / 2), ty = Math.round(top - 8), free = false;
-      for (var tries = 0; tries < 4 && !free; tries++) {
+      /* __A_NAME_STAYS_BY_ITS_PLACE__ (SLOP HUNT MAP 12/15, ask row 1226, VAMILY rule 608 'way too much text on screen'): MEASURED from his
+         late save at the phone's far stop, about 30 names on the upright glass, and a name nudged up three lines stood 42 px over another
+         place (MT CHARLESTON LODGE / RED ROCK / BLUE DIAMOND stacked in a column, each far from its own ground): a name he cannot tie to
+         its place. NOW a name may step up ONE line to clear another; if that is taken too, the place stands unnamed (its building and its
+         tap stay; the hover card names it). A job's place keeps its name, as before. window.__NAMES_STACK: the old three steps. */
+      var ty0 = ty, maxTries = window.__NAMES_STACK ? 4 : 2;
+      for (var tries = 0; tries < maxTries && !free; tries++) {
         free = !window.mapNameFree || window.mapNameFree([tx, ty - 10, tw, 13]);
         if (!free) ty -= 14;
       }

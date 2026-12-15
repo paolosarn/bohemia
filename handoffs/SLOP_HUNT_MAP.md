@@ -1,5 +1,14 @@
 # SLOP HUNT MAP (ask row 1226; VAMILY rule 664; the world map's slop)
 
+BUILT 12/15zl, NOT YET SEEN BY HIM: A NAME STAYS BY ITS PLACE.
+- Find 5 (ask row 1263): at the far stop names stacked up to three lines over their spots in columns; now one step up at most, else
+  the place stands unnamed (slices/bohemia_region.js and slices/bohemia_real_places.js __A_NAME_STAYS_BY_ITS_PLACE__).
+- Find 7 (ask row 1264): the Seven Magic Mountains' stones stood on CHURCH's name; the stones now step round every name already on the
+  glass (slices/bohemia_region.js __NO_STONE_ON_A_NAME__).
+- Find 4 (ask row 1253) CLOSED, not a bug: a new game's fog laid by BEGIN over my eyes' explored state; the eyes and gate now wait for
+  BEGIN (LOOP.startPaid) before they set it.
+- Gate NOTHING STANDS IN ON THE MAP now 10/0 on all three glasses (M4 and M5 added, planted __NAMES_STACK and __LANDMARK_OVER_NAMES red).
+
 BUILT 12/15ze, NOT YET SEEN BY HIM: NOTHING STANDS IN ON THE MAP.
 - Paolo 12/15: 'BRO IS IT POSSIBLE YOU JUST FR HUNT DOWN ALL THE DOGSHIT AI SLOP IN THE GAME TO CLEAN IT UP'.
 - Find 1 (ask row 1251): far places stood as tan boxes while their paintings came; now nothing until the painting is in
@@ -11,5 +20,6 @@ BUILT 12/15ze, NOT YET SEEN BY HIM: NOTHING STANDS IN ON THE MAP.
   at the far stop that no player meets, find 3).
 - Scorecard: records/BOHEMIA_SLOP_HUNT_MAP_12_15_26.md; pictures records/slop_hunt_map/.
 
-NEXT: find 4 (ask row 1253), the far stop's land gone and the names on black; then find 5 (names crowding at the far stop, names
-through a card) and find 6 (the near stop's freeway cars as lumps). Markers go to MARKERS ONE, roads outside to OUTSIDE ONE.
+NEXT: find 6 (the near stop's freeway cars as lumps; REMNANTS an empty disk), find 9 (a fresh start on the laptop is a black glass
+with a speck: the opening zoom on a computer). Routed: markers to MARKERS ONE, roads outside to OUTSIDE ONE, the laptop's top bar to
+WIDE TWO, THE MAP SAYS LESS F1's stale text check to CUSTOM ONE.

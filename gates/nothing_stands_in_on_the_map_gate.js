@@ -6,9 +6,14 @@
      M2 THE HINT WEARS WHAT HE WEARS: the map's hint ('Tap anywhere on the map...') is said by his veteran with the map's face maker (the
         log row says 'map'), and the face as first drawn is the very picture the map's own face maker draws of that look at that size
         (what the man wears on the map, his helmet), pixel for pixel within 2 percent
+     M4 A NAME STAYS BY ITS PLACE: at the far stop no place's name stands more than one line (14 px) above its own spot (the region's
+        places and the real places); before, names stacked up to three lines into columns away from their places
+     M5 NO STONE ON A NAME: a test name laid right over the landmark's stones (with the town plates, before the landmark is drawn),
+        and every name already on the glass then, drawn with the landmarks and without: not one pixel inside them changes
      M3 nothing threw
    PLANTED REDS, each through the same check, each must go red: window.__SLOP_STAND_IN_BACK (the box drawn again, M1);
-   window.__HINT_OWN_FACES (the hint draws with the outer page's face maker, bare-headed, M2).
+   window.__HINT_OWN_FACES (the hint draws with the outer page's face maker, bare-headed, M2); window.__NAMES_STACK (three steps up, M4);
+   window.__LANDMARK_OVER_NAMES (the stones over the names, M5).
    node gates/nothing_stands_in_on_the_map_gate.js [--profile widescreen|phone_portrait|phone_landscape]   About 3 min */
 'use strict';
 const path = require('path');
@@ -73,6 +78,38 @@ const HINT_FACE = async (page, fr, planted) => {
   return r;
 };
 
+
+/* M4: every drawn name's step up from its own spot, at the far stop */
+const NAME_STEPS = (fr, planted) => fr.evaluate((pl) => {
+  window.__NAMES_STACK = !!pl; const b = zoomBounds(); setZoomAt(b[0], innerWidth / 2, innerHeight / 2); renderCity();
+  const R = window.BOH_REGION, P = window.BOH_REAL_PLACES;
+  const reg = (R.nameBoxes || []).filter(x => !x[5]).map(x => [x[3], x[4]]), real = ((P && P.steps) || []).map(x => [x[0], x[1]]);
+  window.__NAMES_STACK = false; renderCity();
+  const all = reg.concat(real); return { named: all.length, worst: all.reduce((m, x) => Math.max(m, x[1]), 0), far: all.filter(x => x[1] > 14).map(x => x[0] + ' ' + x[1]) };
+}, planted);
+/* M5: a test name laid on the glass right over the landmark's stones (drawn with the town plates, before the landmark), then the
+   names that were on the glass before the stones (LM.under) drawn with the landmarks and without, compared pixel for pixel */
+const STONES_ON_NAMES = (fr, planted) => fr.evaluate((pl) => {
+  window.__LANDMARK_OVER_NAMES = !!pl; const LM = BOH_REGION.landmarks, keep = LM.list;
+  const cv = document.getElementById('cv'), x = cv.getContext('2d'), q = (typeof CV_DPR === 'number' && CV_DPR) || 1;
+  const b = zoomBounds(); setZoomAt(b[0], innerWidth / 2, innerHeight / 2);   /* the far stop: the whole valley on the glass, the landmark with it */
+  renderCity(); const at = (LM.at || [])[0]; if (!at) { window.__LANDMARK_OVER_NAMES = false; return { err: 'the landmark is not on the glass', landmarks: keep.length }; }
+  const FAKE = [at[0] - 30, at[1] - Math.max(14, at[3]), 60, 13];
+  const orig = window.mapPlatesDraw;
+  window.mapPlatesDraw = function () { const r = orig.apply(this, arguments); try { g.save(); g.fillStyle = '#0e0b08'; g.fillRect(FAKE[0], FAKE[1], FAKE[2], FAKE[3]); g.restore(); MAP_NAMES.drawn.push({ b: FAKE, t: 'TEST NAME', kind: 'plate' }); MAP_NAMES.boxes.push({ b: FAKE, t: 'TEST NAME', kind: 'plate' }); } catch (e) {} return r; };
+  let changed = 0, boxes = 0; const hit = [];
+  try {
+    LM.list = []; renderCity(); const names = (LM.under || []).length ? LM.under.map(n => n.slice()) : (MAP_NAMES.drawn || []).map(e => e.b.slice());
+    const grab = n => x.getImageData(Math.round(n[0] * q), Math.round(n[1] * q), Math.max(1, Math.round(n[2] * q)), Math.max(1, Math.round(n[3] * q))).data;
+    const all = names.concat([FAKE]); const without = all.map(grab);
+    LM.list = keep; renderCity();
+    all.forEach((n, i) => { boxes++; const d = grab(n), w0 = without[i]; let c = 0;
+      for (let k = 0; k < d.length; k += 4) if (Math.abs(d[k] - w0[k]) + Math.abs(d[k + 1] - w0[k + 1]) + Math.abs(d[k + 2] - w0[k + 2]) > 30) c++;
+      if (c > 2) { changed++; if (hit.length < 6) hit.push((i === all.length - 1 ? 'TEST NAME' : 'name ' + i) + ' ' + c); } });
+  } finally { window.mapPlatesDraw = orig; LM.list = keep; window.__LANDMARK_OVER_NAMES = false; renderCity(); }
+  return { boxes: boxes, changed: changed, hit: hit, landmarks: keep.length, at: at };
+}, planted);
+
 (async () => {
   const arm = "try { var s = JSON.parse(localStorage.getItem('bohemia.start') || '{}'); s.origin = s.origin || 'church'; localStorage.setItem('bohemia.start', JSON.stringify(s)); } catch (e) {}";
   const d = await drive.open({ profile: PROFILE, fog: true, engage: false, arm });
@@ -84,8 +121,11 @@ const HINT_FACE = async (page, fr, planted) => {
       localStorage.setItem('bohemia.hired.v1', JSON.stringify(H.map(h => ({ name: h[0], background: h[1], level: h[2] }))));
       try { (LOOP.start.company || []).forEach(m => { m.level = Math.max(m.level | 0, 9); }); } catch (e) {}
       DAY.day = 52; try { const s = BohemiaRenown.score(); BohemiaRenown.add(2700 - s, 'late', 'late-seed'); } catch (e) {}
-      loopSettleBats(44000, 'late save'); try { FOG.all = true; FOG.ready = true; } catch (e) {}
+      loopSettleBats(44000, 'late save');
     }, [HIRES]);
+    try { await fr.waitForFunction(() => window.LOOP && LOOP.startPaid, null, { timeout: 30000 }); } catch (e) {}   /* BEGIN's fresh start lays a new fog: after it */
+    await page.waitForTimeout(1500);
+    await fr.evaluate(() => { try { FOG.all = true; FOG.ready = true; } catch (e) {} });
     await page.waitForTimeout(2500);
     for (const f of page.frames()) { try { const L = f.locator('button.lv'); if (await L.count()) { await L.first().click({ timeout: 4000, force: true }); break; } } catch (e) {} }
     await page.waitForTimeout(3000);
@@ -102,6 +142,13 @@ const HINT_FACE = async (page, fr, planted) => {
     ok('M2 the hint\'s face is the picture the map draws of him (what he wears), within 2%', !m2.err && m2.diff <= 0.02 && m2.lit > 200, JSON.stringify(m2));
     const m2p = await HINT_FACE(page, fr, true);
     ok('M2 PLANTED: the outer page\'s face maker is caught (bare-headed, a different picture)', !m2p.err && (m2p.faces === 'own' && m2p.diff > 0.02), JSON.stringify(m2p));
+
+    const m4 = await NAME_STEPS(fr, false), m4p = await NAME_STEPS(fr, true);
+    ok('M4 a name stays by its place: none more than one line over its spot at the far stop', m4.named > 3 && m4.worst <= 14, JSON.stringify(m4));
+    ok('M4 PLANTED: three steps up stack names away from their places', m4p.worst > 14, JSON.stringify(m4p));
+    const m5 = await STONES_ON_NAMES(fr, false), m5p = await STONES_ON_NAMES(fr, true);
+    ok('M5 no stone on a name: every name under the stones the same with the landmarks drawn and without (a test name laid on them)', !m5.err && m5.boxes > 0 && m5.changed === 0 && m5.landmarks > 0, JSON.stringify(m5));
+    ok('M5 PLANTED: the stones over the names are caught', m5p.changed > 0, JSON.stringify(m5p));
 
     ok('M3 nothing threw', errs.length === 0, errs.slice(0, 3).join(' | '));
   } catch (e) { ok('the walk ran', false, String(e).slice(0, 300)); }

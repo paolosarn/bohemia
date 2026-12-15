@@ -8,6 +8,7 @@
    profiles: phone_portrait, phone_landscape, widescreen. Steps as the coordinator's tool, plus
      z:<0..1>  the map's zoom between its farthest (0) and closest (1) stop, on a log scale, about the middle of the glass
      S:<name>  the whole screen, top bar and phone included (the same as s:)
+     A:<app>   press the phone's app key (heal, play, crew, relations, settings)
      L:        LEAVE the town he starts in (the phone's own LEAVE key)
      T:<ms>    travel: tap the map a third of the glass up-left of him and let the clock run that long */
 'use strict';
@@ -31,7 +32,8 @@ const HIRES = [['THE ROAD KNIGHT','hedge_knight',9],['THE BLADE','swordmaster',8
       DAY.day = 52; try { const s = BohemiaRenown.score(); BohemiaRenown.add(2700 - s, 'late', 'late-seed'); } catch (e) {}
       loopSettleBats(44000, 'late save');
     }, [HIRES]);
-    if (FOGM === 'explored') await fr.evaluate(() => { try { FOG.all = true; FOG.ready = true; } catch (e) {} });
+    /* after the start is paid (BEGIN can land after the company is in, and its fresh start lays a new game's fog over FOG.all) */
+    if (FOGM === 'explored') { try { await fr.waitForFunction(() => window.LOOP && LOOP.startPaid, null, { timeout: 30000 }); } catch (e) {} await page.waitForTimeout(1500); await fr.evaluate(() => { try { FOG.all = true; FOG.ready = true; } catch (e) {} }); }
     await page.waitForTimeout(2500);
     let n = 0;
     await page.screenshot({ path: path.join(OUT, tag + '_' + (n++) + '_open.png') });
@@ -44,6 +46,7 @@ const HIRES = [['THE ROAD KNIGHT','hedge_knight',9],['THE BLADE','swordmaster',8
       if (k === 'w') await page.waitForTimeout(+v);
       if (k === 'L') { let ok = false; for (let tr = 0; tr < 6 && !ok; tr++) { for (const f of page.frames()) { try { const L = f.locator('button.lv'); if (await L.count() && await L.first().isVisible()) { await L.first().click({ timeout: 4000, force: true }); break; } } catch (e) {} } await page.waitForTimeout(2500);
           let still = false; for (const f of page.frames()) { try { const L = f.locator('button.lv'); if (await L.count() && await L.first().isVisible()) still = true; } catch (e) {} } ok = !still; } console.log(ok ? 'left the town' : 'NO: still in the town'); }
+      if (k === 'A') { let ok = false; for (const f of page.frames()) { try { const L = f.locator('#bohphone .app[data-app=' + v + ']'); if (await L.count() && await L.first().isVisible()) { await L.first().click({ timeout: 4000, force: true }); ok = true; break; } } catch (e) {} } console.log(ok ? 'pressed ' + v : 'NO app ' + v); await page.waitForTimeout(1500); }
       if (k === 'T') { const vp = page.viewportSize(); await page.mouse.click(Math.round(vp.width * 0.3), Math.round(vp.height * 0.35)); console.log('travel tap'); await page.waitForTimeout(+v || 4000); }
       if (k === 'F') { const ff = await drive.roadFightOffTheTown(d, null, 60000).catch(e => null); console.log('fight', ff ? 'up' : 'none'); await page.waitForTimeout(4000); }
       if (k === 'x') { const [a, b] = v.split(',').map(Number); await page.mouse.click(a, b); console.log('clicked', a, b); }
