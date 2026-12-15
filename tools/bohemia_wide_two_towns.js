@@ -8,12 +8,14 @@
      under   the people, doors and things that stand under the phone (and its 14 px gap), and the share of the phone's rect they cover
      phone   the phone's rect and its scale (it must not change)
    node tools/bohemia_wide_two_towns.js <outdir> <glass> [Town,Town,...] [--plant]
-   glass: his (1910 x 850: the town 1910 x 800 under the top bar, his screen), laptop (1920 x 1080), cheap (1366 x 768), up (390 x 844), side (844 x 390), or WxH.
+   glass: his (1910 x 850: the town 1910 x 800 under the top bar, his screen), laptop (1920 x 1080), cheap (1366 x 768), ultra (2560 x 1080),
+   browser (1366 x 657, a cheap laptop's browser), up (390 x 844), side (844 x 390), or WxH.
    The numbers go to <outdir>/<glass>.json; gates/the_town_fills_the_wide_glass_gate.js holds them. */
 'use strict';
 const path = require('path'), fs = require('fs');
 const drive = require(path.join(__dirname, 'bohemia_drive_the_demo.js'));
-const GLASS = { his: ['widescreen', 1910, 850], laptop: ['widescreen', 1920, 1080], cheap: ['laptop', 1366, 768], up: ['phone_portrait', 0, 0], side: ['phone_landscape', 0, 0] };
+const GLASS = { his: ['widescreen', 1910, 850], laptop: ['widescreen', 1920, 1080], cheap: ['laptop', 1366, 768], ultra: ['widescreen', 2560, 1080], browser: ['laptop', 1366, 657],
+  up: ['phone_portrait', 0, 0], side: ['phone_landscape', 0, 0] };
 const TOWNS = ['Anarchists', 'Blues', 'Caravans', 'Cartel', 'Church', 'Colorful', 'Custom', 'Homeless', 'Mob', 'Network', 'Reds', 'Remnants', 'Trades', 'Volunteers'];
 const HIRES = [['THE ROAD KNIGHT', 'hedge_knight', 9], ['THE BLADE', 'swordmaster', 8], ['THE GUN FOR HIRE', 'sellsword', 9], ['OLD SARGE', 'retired_soldier', 8], ['WILD ONE', 'wildman', 8], ['THE PIT', 'gladiator', 8], ['THE HUNTER', 'hunter', 8], ['THE BUTCHER', 'butcher', 7], ['THE MASON', 'mason', 7]];
 

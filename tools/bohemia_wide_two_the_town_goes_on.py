@@ -171,6 +171,9 @@ def build(town, quick=False, day_only=False, plan_only=False):
     for k, d in (man.get('doors') or {}).items():
         if d and len(d) >= 2: occ.append([d[0] - 60, d[1] - 140, d[0] + 60, d[1] + 30])
     st = STREET[town['name']]
+    ent = man.get('entrance') or {}
+    ent_pts = [tuple(ent[k]) for k in ('left', 'right', 'at') if isinstance(ent.get(k), list)]
+    ends = [p[0] for p in ent_pts] + [EXT, WPW - EXT]
     street_px = None
     if st:
         a, b = px_of(0, st[1]), px_of(0, st[0]); street_px = (a[1] - 6, b[1] + 6)
@@ -195,9 +198,11 @@ def build(town, quick=False, day_only=False, plan_only=False):
                 if x0 < lo - 0.01 or x0 + w > hi + 0.01: continue
                 bx = box_of(x0, x0 + w, yf, yf + D, h)
                 if hits(bx, occ, 14): continue
-                if not on_street and street_px and not (bx[3] < street_px[0] or bx[3] - D * PPM * 0.70711 > street_px[1]) and bx[3] > street_px[0] - 2:
-                    foot0, foot1 = bx[3] - D * PPM * 0.70711, bx[3]
-                    if not (foot1 < street_px[0] or foot0 > street_px[1]): continue
+                # THE STREET STAYS OPEN (the tall-and-wide gate's 'every door from either end of the street'): nothing new's drawn box, roof
+                # to foot, on the street's band; a car or a lamp meant for the street may stand on it, never within 260 px of a street's end
+                if not on_street and street_px and not (bx[3] < street_px[0] - 12 or bx[1] > street_px[1] + 12): continue
+                if on_street and any(abs((bx[0] + bx[2]) / 2 - ex) < 260 for ex in ends): continue
+                if any(bx[0] - 90 < ex[0] < bx[2] + 90 and bx[1] - 90 < ex[1] < bx[3] + 90 for ex in ent_pts): continue
                 if bx[1] > WPH - 10 or bx[3] < 40: continue
                 put(x0)
                 occ.append(bx); placed.append(dict(side=side, name=name, box=[round(v) for v in bx], x=round(x0, 2), yf=round(yf, 2), w=round(w, 2)))

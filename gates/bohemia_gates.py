@@ -12312,12 +12312,14 @@ GATES = [
      "Paolo on his laptop, about 1910 x 800, the Mob's town: 'why is the left side of the screen so empty and my phone is on the right side "
      "hello???'). MEASURED before from his screen: the picture's left edge on the glass's (ox 0, s 0.73), the town's middle 365 px right of "
      "the room the phone leaves, its left third RUN FIVE's plain opened ground, the post's crowd against the phone; on the fit the room's "
-     "edges were still that plain ground, 7 to 14 percent, runs to 136 px. HOLDS from his late save, every town at his 1910 x 850, 1920 x "
-     "1080 and 1366 x 768: W1 the town's middle within 32 px of the room's; W2 a held centre and a re-layout put it back; W3 at most 4 "
-     "percent of the room plain ground top to bottom, no strip over 48 px (the town goes on: its next buildings drawn in each side's "
-     "ground, tools/bohemia_wide_two_the_town_goes_on.py); W4 no keeper, crowd, post or crew man and no door under the phone, on arrival "
-     "and after a held centre; W5 the phone WIDE ONE's size in its corner, a phone upright 1 and sideways 0.9; W6 the walkers reach the "
-     "strips; X nothing threw. WIDE_TWO_PLANT=1: W2, W3 and W4 go red. About 12 min (--quick: his glass, five towns)", True),
+     "edges were still that plain ground, 7 to 14 percent, runs to 136 px. HOLDS from his late save, every town, where the town's frame "
+     "fits the room (his 1910 x 850, a 2560 x 1080 ultrawide, a cheap laptop's browser at 1366 x 657): W1 the town's middle within 32 px "
+     "of the room's; W2 a held centre and a re-layout put it back; W3 at most 4 percent of the room plain ground top to bottom, no strip "
+     "over 48 px (the town goes on: its next buildings drawn in each side's ground, tools/bohemia_wide_two_the_town_goes_on.py); W4 no "
+     "keeper, crowd, post or crew man and no door under the phone, on arrival and after a held centre; W5 the phone at WIDE ONE's size in "
+     "its corner, a phone upright 1 and sideways 0.9; W6 the walkers reach the strips. At the full 16:9 screens (1920 x 1080, 1366 x 768) "
+     "the town's frame is wider than the room: W2 (its own fit), W3, W5 and nobody under the phone hold, the door left under it printed "
+     "OPEN (ask row 1273, taller wide pictures). X nothing threw. WIDE_TWO_PLANT=1: W2, W3 and W4 go red. About 25 min (--quick: his glass, five towns)", True),
     ('THE WALK-UP', ['node', 'gates/the_walk_up_gate.js'],
      "RUN TWO's walk-up gate (rule 169), an orphan the suite never ran until WIDE ONE 12/14 re-aimed W5 to ask row 1146 and registered it: "
      "his lead in the town, a real tap opens the talk at once and he walks, he stops beside the keeper facing him, no leg on a building and "

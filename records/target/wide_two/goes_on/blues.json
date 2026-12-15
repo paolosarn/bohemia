@@ -18,19 +18,6 @@
   },
   {
    "side": "west",
-   "name": "shed",
-   "box": [
-    166,
-    526,
-    312,
-    728
-   ],
-   "x": -4.11,
-   "yf": 24.0,
-   "w": 3.4
-  },
-  {
-   "side": "west",
    "name": "fill_pallets",
    "box": [
     21,
@@ -59,259 +46,319 @@
    "side": "west",
    "name": "fill_crates",
    "box": [
-    363,
+    284,
     580,
-    483,
+    405,
     693
    ],
-   "x": 0.47,
+   "x": -1.35,
    "yf": 25.14,
    "w": 2.8
   },
   {
    "side": "west",
+   "name": "near_shed",
+   "box": [
+    421,
+    660,
+    567,
+    862
+   ],
+   "x": 1.83,
+   "yf": 19.6,
+   "w": 3.4
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets",
+   "box": [
+    407,
+    963,
+    510,
+    1049
+   ],
+   "x": 1.5,
+   "yf": 13.44,
+   "w": 2.4
+  },
+  {
+   "side": "west",
+   "name": "fill_cart",
+   "box": [
+    334,
+    888,
+    382,
+    973
+   ],
+   "x": -0.19,
+   "yf": 15.92,
+   "w": 1.1
+  },
+  {
+   "side": "west",
    "name": "fill_tyres",
    "box": [
-    447,
-    747,
-    525,
-    840
+    326,
+    739,
+    403,
+    833
    ],
-   "x": 2.44,
-   "yf": 20.31,
+   "x": -0.39,
+   "yf": 20.55,
    "w": 1.8
-  },
-  {
-   "side": "west",
-   "name": "fill_cart",
-   "box": [
-    370,
-    769,
-    417,
-    854
-   ],
-   "x": 0.63,
-   "yf": 19.85,
-   "w": 1.1
-  },
-  {
-   "side": "west",
-   "name": "fill_cart",
-   "box": [
-    522,
-    630,
-    569,
-    715
-   ],
-   "x": 4.17,
-   "yf": 24.43,
-   "w": 1.1
   },
   {
    "side": "east",
    "name": "hoop_next",
    "box": [
-    2778,
+    2845,
     -53,
-    3150,
+    3218,
     358
    ],
-   "x": 56.74,
+   "x": 58.31,
    "yf": 36.2,
    "w": 8.69
   },
   {
    "side": "east",
-   "name": "shed",
-   "box": [
-    3018,
-    526,
-    3164,
-    728
-   ],
-   "x": 62.35,
-   "yf": 24.0,
-   "w": 3.4
-  },
-  {
-   "side": "east",
-   "name": "fill_drums",
-   "box": [
-    2935,
-    782,
-    3141,
-    933
-   ],
-   "x": 60.41,
-   "yf": 17.26,
-   "w": 4.8
-  },
-  {
-   "side": "east",
-   "name": "fill_laundry",
-   "box": [
-    2775,
-    529,
-    2956,
-    624
-   ],
-   "x": 56.69,
-   "yf": 27.42,
-   "w": 4.2
-  },
-  {
-   "side": "east",
-   "name": "fill_tyres",
-   "box": [
-    2833,
-    897,
-    2910,
-    990
-   ],
-   "x": 58.02,
-   "yf": 15.38,
-   "w": 1.8
-  },
-  {
-   "side": "east",
    "name": "fill_cart",
    "box": [
-    2770,
-    743,
-    2818,
-    828
+    2782,
+    738,
+    2829,
+    823
    ],
-   "x": 56.57,
-   "yf": 20.7,
+   "x": 56.84,
+   "yf": 20.88,
    "w": 1.1
   },
   {
    "side": "east",
    "name": "fill_cart",
    "box": [
-    2767,
-    850,
-    2815,
-    935
+    2906,
+    706,
+    2953,
+    791
    ],
-   "x": 56.5,
-   "yf": 17.2,
+   "x": 59.74,
+   "yf": 21.94,
    "w": 1.1
   },
   {
    "side": "east",
-   "name": "fill_tyres",
+   "name": "fill_cart",
    "box": [
-    2840,
-    745,
-    2917,
-    838
+    3036,
+    854,
+    3084,
+    939
    ],
-   "x": 58.19,
-   "yf": 20.38,
-   "w": 1.8
+   "x": 62.77,
+   "yf": 17.06,
+   "w": 1.1
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets",
+   "box": [
+    2835,
+    963,
+    2938,
+    1048
+   ],
+   "x": 58.08,
+   "yf": 13.45,
+   "w": 2.4
+  },
+  {
+   "side": "east",
+   "name": "fill_cart",
+   "box": [
+    2753,
+    964,
+    2800,
+    1049
+   ],
+   "x": 56.17,
+   "yf": 13.42,
+   "w": 1.1
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets",
+   "box": [
+    2766,
+    625,
+    2869,
+    710
+   ],
+   "x": 56.48,
+   "yf": 24.59,
+   "w": 2.4
   }
  ],
  "refused": [
   {
    "side": "west",
-   "name": "near_shed"
+   "name": "shed"
   },
   {
-   "side": "east",
-   "name": "fill_laundry"
-  },
-  {
-   "side": "east",
-   "name": "fill_laundry"
-  },
-  {
-   "side": "east",
+   "side": "west",
    "name": "fill_tyres"
   },
   {
-   "side": "east",
-   "name": "fill_pallets"
-  },
-  {
-   "side": "east",
-   "name": "fill_drums"
-  },
-  {
-   "side": "east",
-   "name": "near_shed"
-  },
-  {
-   "side": "east",
-   "name": "fill_drums"
-  },
-  {
-   "side": "east",
-   "name": "fill_laundry"
-  },
-  {
-   "side": "east",
-   "name": "fill_drums"
-  },
-  {
-   "side": "east",
+   "side": "west",
    "name": "fill_bales"
   },
   {
-   "side": "east",
-   "name": "fill_laundry"
-  },
-  {
-   "side": "east",
-   "name": "fill_cart"
-  },
-  {
-   "side": "east",
-   "name": "fill_laundry"
-  },
-  {
-   "side": "east",
-   "name": "fill_pallets"
-  },
-  {
-   "side": "east",
-   "name": "fill_tyres"
-  },
-  {
-   "side": "east",
+   "side": "west",
    "name": "fill_bales"
   },
   {
-   "side": "east",
+   "side": "west",
    "name": "fill_drums"
   },
   {
-   "side": "east",
-   "name": "fill_pallets"
-  },
-  {
-   "side": "east",
-   "name": "fill_drums"
-  },
-  {
-   "side": "east",
-   "name": "fill_bales"
-  },
-  {
-   "side": "east",
-   "name": "fill_cart"
-  },
-  {
-   "side": "east",
-   "name": "fill_drums"
-  },
-  {
-   "side": "east",
-   "name": "fill_tyres"
-  },
-  {
-   "side": "east",
+   "side": "west",
    "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_bales"
+  },
+  {
+   "side": "west",
+   "name": "fill_bales"
+  },
+  {
+   "side": "west",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "west",
+   "name": "fill_drums"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "west",
+   "name": "fill_cart"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_bales"
+  },
+  {
+   "side": "west",
+   "name": "fill_drums"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_bales"
+  },
+  {
+   "side": "west",
+   "name": "fill_bales"
+  },
+  {
+   "side": "east",
+   "name": "shed"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "near_shed"
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "east",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "east",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "east",
+   "name": "fill_bales"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_bales"
+  },
+  {
+   "side": "east",
+   "name": "fill_bales"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_bales"
+  },
+  {
+   "side": "east",
+   "name": "fill_bales"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
   }
  ],
  "lamps": [],
@@ -322,12 +369,6 @@
    0,
    424,
    359
-  ],
-  [
-   170,
-   526,
-   308,
-   729
   ],
   [
    21,
@@ -342,82 +383,76 @@
    395
   ],
   [
-   449,
+   371,
    638,
-   485,
+   406,
    694
   ],
   [
-   361,
+   283,
    573,
-   445,
+   367,
    690
   ],
   [
-   453,
-   758,
-   519,
-   841
+   425,
+   660,
+   563,
+   862
   ],
   [
-   370,
-   784,
-   416,
-   854
+   406,
+   968,
+   510,
+   1049
   ],
   [
-   521,
-   631,
-   569,
-   716
+   341,
+   890,
+   375,
+   974
   ],
   [
-   2776,
+   331,
+   753,
+   397,
+   833
+  ],
+  [
+   2843,
    0,
-   3152,
+   3220,
    359
   ],
   [
-   3022,
-   526,
-   3160,
-   729
+   2780,
+   743,
+   2831,
+   823
   ],
   [
-   2936,
-   784,
-   3140,
-   933
-  ],
-  [
-   2777,
-   537,
-   2954,
-   626
-  ],
-  [
-   2839,
-   910,
    2904,
-   990
+   713,
+   2955,
+   791
   ],
   [
-   2769,
-   752,
-   2819,
-   829
+   3035,
+   864,
+   3085,
+   939
+  ],
+  [
+   2751,
+   970,
+   2802,
+   1050
   ],
   [
    2766,
-   857,
-   2816,
-   935
-  ],
-  [
-   2847,
-   757,
-   2910,
-   839
+   642,
+   2870,
+   711
   ]
  ],
  "renders": {
