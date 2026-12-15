@@ -5998,6 +5998,7 @@ function leadZ(){ var R = leadRig(); return personH() / ((R && R.ruler && R.rule
 var WALK = {data:null, src:null, grid:null, C:10, gx:24, gfoot:6, gxComp:16};   /* gxComp: COOK's compositions are walked by a point (its reach); half a body (24) cut six of 28 off a door, 16 one (Church upright, the armourer; measured 10/26) */
 fetch('settlement_walk.json').then(function(r){ return r.json(); }).then(function(j){ WALK.data = j; WALK.grid = null; }).catch(function(){});
 function walkBlocks(){ if(VAR && VAR.pic) return VAR.pic.blocks || null;   /* __EVERY_TOWN_ITS_OWN__: the town's own picture, its own ground (COOK's settlement_walk.json beside it) */
+  var FWC = window.BohemiaFreewayCorners; if(VAR && FWC && FWC.tierSet && FWC.tierSet.src === VAR.src) return FWC.tierSet.blocks;   /* BOWL TWO 12/15 (ask row 1195): the freeway's footings on a tier's picture */
   var d = VAR && WALK.data && WALK.data.pictures && WALK.data.pictures[VAR.src]; return d ? d.blocks : null; }
 /* his feet can stand here: inside the picture, out of every block (grown) */
 function leadBlocked(x, y, pad){
@@ -6719,7 +6720,7 @@ function draw(){
   if(VAR.camp2 && window.BohemiaCampLook) try{ BohemiaCampLook.under(cx, {s:s, view:view, now:performance.now(), personH:personH(), k:rigScale(), B:window.BohemiaRigBodies}); }catch(e){}   /* __CAMP_TWO__: the fire's light on the ground, the hours' ghosts */
   drawTraitLooks(s);
   try{ if(window.BohemiaNeonPieces && !S.camp) BohemiaNeonPieces.draw(cx, view, s, VAR, view.night); }catch(e){}   /* NEON ONE 12/15 (rule 651): the town's own 2050 pieces, after the picture, before the people */
-  try{ if(window.BohemiaFreewayCorners && !S.camp) BohemiaFreewayCorners.draw(cx, view, s, VAR, view.night); }catch(e){}   /* BOWL ONE 12/15 (rule 649(c)): the freeway at the glass's corners, its shade over the town */
+  try{ if(window.BohemiaFreewayCorners && !S.camp){ BohemiaFreewayCorners.draw(cx, view, s, VAR, view.night); if(BohemiaFreewayCorners.walkDirty){ BohemiaFreewayCorners.walkDirty = false; WALK.grid = null; } } }catch(e){}   /* BOWL ONE 12/15 (rule 649(c)): the freeway at the glass's corners, its shade over the town; BOWL TWO 12/15 (ask row 1195): its piers' footings join the walk blocks, so the grid is drawn again */
   try{ drawBuilt(s); }catch(e){}   /* __BUILD_ON_THE_SCREEN__ */
   try{ drawBenches(s); }catch(e){}
   try{ spotsLight(s, false); }catch(e){}   /* TOWN THREE: the barrel's light on the ground the men stand on */

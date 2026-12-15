@@ -12232,6 +12232,16 @@ GATES = [
      "town's ground; C2 a freeway town wears the top-left and bottom-right pieces over the glass's corners; C3 the corners differ with "
      "and without them, the town's middle stays its own; C4 by night too; C5 a town by no freeway wears none; C6 PLANTED the screen deaf "
      "to the map's word draws none; C7 nothing threw. About 12 minutes (--corners-only, --bowl-only)", True),
+    ('THE FREEWAY STANDS ON ITS OWN FEET', ['node', 'gates/the_freeway_stands_on_its_own_feet_gate.js'],
+     "BOWL TWO gate, 12/15, ask row 1195, a bug of VAMILY rule 649(c) (Paolo 12/15, his screen of the Remnants' freeway corner: 'that "
+     "freeway leg doesnt look organic especially when just slappen ontop of a buildings wall and shit not looking pysically possible "
+     "pls'). Record records/BOHEMIA_BOWL_TWO_THE_FREEWAY_STANDS_ON_ITS_OWN_FEET_12_15_26.md. MEASURED before: eight bents baked into "
+     "the corner pictures at fixed places, laid on the glass's corners, so a leg stood on whatever the town had there (the barber's "
+     "roof edge and wall). On the real town screen at 390x844, 844x390 and 1920x1080, every town of the valley (the map's freeway "
+     "towns, every other town forced): F1 every freeway town draws both decks; F2 no shown pier's footing over any building, wall, "
+     "roof, stall or prop (COOK's boxes read from disk by the gate) or a shop's front; F3 every deck held end to end, no span over 60 m; "
+     "F4 every shown pier painted, a third of the towns show a leg; F5 the footings in the town's walk; F6 by night; F7 PLANTED a leg "
+     "moved back onto a building caught by F2; F8 nothing threw. About 9 minutes (--glass <profile> for one)", True),
     ('THE LAPTOP IS HELD LIKE THE PHONE', ['node', 'gates/the_laptop_is_held_like_the_phone_gate.js'],
      "WIDE ONE gate, 12/14, standing screen law 17, ask rows 1172 and 1174(a), the coordinator's eyes 12/13 round three L1 to L4 "
      "(records/BOHEMIA_WIDE_ONE_EVERY_SCREEN_ON_THE_LAPTOP_12_14_26.md). MEASURED before on his 1917 x 863: the phone 155 x 345, its words "

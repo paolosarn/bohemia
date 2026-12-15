@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """BOHEMIA -- BOWL ONE (12/15/26): THE FREEWAY AT A FREEWAY TOWN'S CORNERS. VAMILY rule 649(c), ask row 1186.
 
+*** BOWL TWO 12/15 (ask row 1195): DO NOT RUN THIS FILE'S render TO MAKE THE GAME'S PICTURES. It bakes the legs into the decks at
+fixed places, which put a leg on the Remnants' barber's wall. The game's pictures come from
+tools/bohemia_bowl_two_the_freeway_stands_on_its_own_feet_12_15_26.py, which imports this file's deck, cars, lamp and gantry untouched,
+renders the decks with no legs and a pier the town stands on open ground. ***
+
 PAOLO 12/15 (his screen records/paolo_screens/PAOLO_THE_FREEWAY_CORNERS_HIGHLIGHTER_12_15_26.png, the CARAVANS' settlement screen with
 its top-left and bottom-right corners coloured in yellow): 'any settlement that gets that freeway shit, I don't know if it's just the
 caravans or it could be anyone, whatever you think is best... If I play on my laptop or I flip my phone sideways... no matter what
@@ -304,6 +309,8 @@ def render(pid, quick=False):
 
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'render'
+    if cmd == 'render' and '--i-know-it-bakes-the-legs' not in sys.argv:
+        sys.exit('BOWL TWO 12/15: the game\'s pictures come from tools/bohemia_bowl_two_the_freeway_stands_on_its_own_feet_12_15_26.py (this one bakes the legs in)')
     if cmd == 'render':
         want = [a for a in sys.argv[2:] if not a.startswith('--')] or list(BUILD)
         D = json.load(open(DATA)) if os.path.exists(DATA) else dict(version=1, pieces={})
