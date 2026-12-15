@@ -1,3 +1,12 @@
+MARKERS ONE (markers-one): 12/15 LATEST -- block handoffs/MARKERS.md. Ask row 1229 (Paolo 12/15, his map with six markers circled in red:
+'LOOK BROT THESE FUCKING SLOP LOGOS I COLORED IN RED ARE SO DOGSHIT MAN COME THE FUCK ON'). BUILD 12/15zq - THE MAP'S MARKERS ARE REAL: every
+camp, lair, robot yard, ruin, mast, road block and flag on the map was a few fillRect squares; now real things modelled in Blender at the
+map's own camera (30 up, the grid at 45, the rig's sun, film and wear, the shadow on the ground), half a man's size on the men's ruler:
+a barricade with a mannequin guard, a box truck on its side, the overpass come down, a rockslide, three lairs (van, pickup, sedan, bones),
+two camps with two of the band's men at the fire, a robot yard, a burned shell, a radio mast; every flag a banner on a real pole in its
+owner's colour. Gate THE MAP'S MARKERS ARE REAL 9/0. Pictures (fog on, three glasses): records/target/markers_one/. NEXT: the skulls into
+the label style, the posts' barriers, siege camps, boss places, pins, packs, graves. TAB: RUN (the map).
+
 GRIP ONE (grip-one): 12/15 LATEST -- block handoffs/GRIP.md. Ask row 1225 (Paolo 12/15: 'just like all the weapons arent connected to
 hands and stuff and the two handed weapons m not seeing two handed animations man its atrocious'). BUILD 12/15zm - THE WEAPON IS IN HIS
 HANDS: his two fists read off the rig on every key and facing (slices/rig_hold/grip_hands.json); every borrowed weapon laid by the FISTS,
