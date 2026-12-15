@@ -1,6 +1,15 @@
 HARVEST ONE (harvest-one): session_01GKDyutoQrANkYv14YBGAkt, 12/15 LATEST -- block handoffs/HARVEST.md. VAMILY rule 648, ask row 1184 (Paolo 12/15:
 'maybe there could be like a harvest meat button... make it awesome and don't give me ugly ass UI'). BUILD 12/15d - THE HARVEST: HARVEST on the
 fight's end screen, the field dressing on a tape, the cuts with a day on their clock, the dead men once a fight; nothing written before the map.
+SOLAR ONE (solar-one): 12/15 LATEST -- block handoffs/SOLAR.md. VAMILY rules 647 and 650, ask rows 1183 and 1188 (Paolo 12/15: 'one side
+of the, like, of Vegas is going to be, like, all solar panels... way more flat land on the side of the map that the solar panels are on'
+and 'one big golf course on the map'). BUILD 12/15g - THE SOLAR SIDE AND THE LAKE COURSE, SEEN IN PICTURES AT THE THREE SIZES, NOT YET
+IN HIS HANDS: the south-east (the real Eldorado Valley) flat from the city's south edge, 48 fenced plants of panels (rows tilted south,
+roads, substations, the collector yard, lines on standing towers into the city; most clean, two stripped to their posts); THE LAKE
+COURSE by LAKE BOHEMIA, 18 holes, kept green by whoever holds the lake's water. The map's painter paints the real land's side now.
+Gate THE SOLAR SIDE 38/0 (planted red). Record records/BOHEMIA_SOLAR_ONE_THE_SOLAR_SIDE_AND_THE_BIG_COURSE_12_15_26.md. NEXT: the
+valley's own north-rim solar strip. TAB: RUN (the map).
+
 NEON ONE (neon-one): session_01GKDyuuhqWgpB834LjgLdVg, 12/15 LATEST -- block handoffs/NEON.md. VAMILY rule 651, ask row 1189 (Paolo 12/15:
 'give like the buildings like cyberpunk like accessories... I don't want it to look like steampunk shit... each different main settlement').
 BUILD 12/15b - THE TOWNS GET A LITTLE CYBERPUNK, SEEN IN PICTURES AT THE THREE SIZES, NOT YET IN HIS HANDS: every main town wears one piece of

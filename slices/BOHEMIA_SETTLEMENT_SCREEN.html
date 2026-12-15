@@ -455,6 +455,7 @@ html.heard-in-phone #heard{display:none}   /* SWEEP ONE __THE_LINE_GOES_IN_THE_P
 <script src="bohemia_injury_card.js"></script>  <!-- CAMP __THE_CLINIC_HALVES_BOTH__: the one card the clinic and the crew card both draw -->
 <script src="bohemia_place_spots.js"></script>
 <script src="bohemia_neon_pieces.js"></script>  <!-- NEON ONE 12/15 (rule 651, ask row 1189): every main town wears one or two pieces of 2050 hardware the crash left half working, in its own colour, live on the beat -->  <!-- TOWN THREE 12/13 (rule 634): the hall, the bar and the scavenge ground are real things of the place (the men round a burn barrel, a plank bar, a dumpster and a gutted car), never a plate -->
+<script src="bohemia_freeway_corners.js"></script>  <!-- BOWL ONE 12/15 (rule 649(c), ask row 1186): a town whose ground touches a freeway wears the freeway at the corners of the glass, its shade over the town -->
 <!-- __BUILD_ON_THE_SCREEN__ scripts (LIFE+CITY 10/9) -->
 <script src="../engine/bohemia_century.js"></script>
 <script src="../engine/bohemia_housing.js"></script>
@@ -3439,13 +3440,49 @@ var HF_NO_BEHIND = false;   /* for the gate's planted leg only: as if no picture
 window.__HOME_FEED_NO_BEHIND = function(v){ HF_NO_BEHIND = !!v; return HF_NO_BEHIND; };
 window.__HOME_FEED_DRAWN = function(){ return HF.drawn ? JSON.parse(JSON.stringify(HF.drawn)) : null; };   /* __ONCE_AND_IN_THE_GROUND__: read only, for the gate */
 function homeFeedRowsOf(pid){ var D = HF.M && HF.M.pieces[pid]; if(!D) return []; return (!HF_NO_BEHIND && D.rows && D.rows.length) ? D.rows : [D.row]; }
-function homeFeedHasPic(pid, n){ var D = HF.M && HF.M.pieces[pid]; if(!D || !D.states) return false; var st = D.states.built || D.states[Object.keys(D.states)[0]]; return !!(st && st.pics && st.pics['1_tall_' + n]); }
+function homeFeedHasPic(pid, n){ var D = HF.M && HF.M.pieces[pid]; if(!D || !D.states) return false;
+  if(HF_NO_BEHIND){ var L0 = (HF.M.lots || []).filter(function(x){ return x.n === +n; })[0]; if(!L0 || L0.row !== D.row) return false; }   /* the gate's planted leg: as if no picture off its own row had been made */ var st = D.states.built || D.states[Object.keys(D.states)[0]]; return !!(st && st.pics && st.pics['1_tall_' + n]); }
 /* his things on the block's lots: each piece in its own row, by the order he put them up; one whose row is full on a free lot of a row
    behind that has its picture (after every piece has had its own row, so the overflow never takes a back lot from a back piece); a
    picture with no piece on any free lot */
+/* ==== __PUT_IT_ANYWHERE_YOU_OWN__ (YOUR PLACE TWO 12/15, VAMILY rule 652, ask row 1190, Paolo on his place's MOVE with only the back row
+   lit: 'why can't I move the thing I want to like a closer part? ... do I not own the other 8 slots? I don't even like how the slots don't
+   even fill the whole thing'). MEASURED: twelve lots in three rows, but a piece had pictures only on its own row and the rows behind
+   (rule 354(i): low things in front), so HIS POT, the roof, the lookout and where they sleep could stand only on the back four, the
+   middle pieces never in front; and nothing said which lots were his: the map opens 4 at planting and 4 more each time they all stand
+   (BohemiaHome.lotsOpen), the footage never showed it. NOW: every piece has its picture on every lot (the 11/3 pipeline, --front-only,
+   YOUR PLACE TWO's renders), and the twelve are either HIS or LOCKED. His are the first ones in YP2_ORDER (the row nearest the gate,
+   from the gate's middle out, then the row behind), as many as the map has opened, plus one for each thing he has that the map's count
+   leaves out (a boss's prize, a burned lot, where his people sleep), plus any lot he already pinned something on (grandfathered, never
+   taken away). Whatever he has falls on his own lots (its own row first when that row is his, else the nearest of his); anything goes
+   on any lot of his, and moves to any other (a thing there swaps). A locked lot is drawn locked and says how it opens. ==== */
+var YP2_ORDER = [2, 3, 1, 4, 6, 7, 5, 8, 10, 11, 9, 12];
+function yp2Owned(){ var own = {}, M = HF.M; if(!M || !S.home || !S.home.planted) return own; var all = (M.lots || []).map(function(L){ return L.n; });
+  if(window.__YP2_OFF){ all.forEach(function(n){ own[n] = 1; }); return own; }   /* the gate's planted reds only: as before this round, no lot locked */
+  var T = homeThingsHere(), extra = 0, seen = {}; T.forEach(function(t){ if(seen[t.key]) return; seen[t.key] = 1; if(t.kind === 'prize' || t.kind === 'trophy' || t.kind === 'burned') extra++; });
+  try{ if(homeDwell()) extra++; }catch(e){}  var C = Math.min(all.length, Math.max(0, (buildLots() | 0) + extra)), SP = homeLookOn() ? (S.home.look.spots || {}) : {}, keys = {};
+  T.forEach(function(t){ keys[homeLookKey(t)] = 1; });
+  for(var k in SP){ var n = +SP[k]; if(keys[k] && YP2_ORDER.indexOf(n) >= 0 && !own[n]){ own[n] = 1; } }   /* grandfathered: a lot he put something on stays his */
+  var dw = null; try{ dw = homeDwell(); }catch(e){} C = Math.min(all.length, Math.max(C, Object.keys(own).length, Object.keys(seen).length + (dw ? 1 : 0)));   /* never fewer lots than he has things */
+  for(var i = 0; i < YP2_ORDER.length && Object.keys(own).length < C; i++) own[YP2_ORDER[i]] = 1;
+  return own; }
+function yp2Is(n){ return !!yp2Owned()[+n]; }
+/* a lot's row distance from the row a piece is made for (0 its own) */
+var YP2_ROW = { front: 0, middle: 1, back: 2 };
+function yp2LotRow(n){ var L = ((HF.M && HF.M.lots) || []).filter(function(x){ return x.n === +n; })[0]; return L ? L.row : null; }
 function homeFeedSlots(){ var M = HF.M; if(!M) return {}; var R = homeFeedRows(), used = {}, out = {}, un = [], over = [];
   var seen = {}, T = homeThingsHere().slice().sort(function(a, b){ return (a.lot | 0) - (b.lot | 0); }).filter(function(t){ if(seen[t.key]) return false; seen[t.key] = 1; return true; });   /* __ONCE_AND_IN_THE_GROUND__ (rule 479(b)): one thing is drawn once, however often it is handed */
   T.forEach(function(t){ t.pid = homeFeedPid(t); });
+  if(!window.__YP2_OFF){ var OWN = yp2Owned(), SP2 = homeLookOn() ? (S.home.look.spots || {}) : {}, fitsAt = function(t, n){ return t.pid ? homeFeedHasPic(t.pid, n) : !!t.pic; };
+    T.forEach(function(t){ var n = +SP2[homeLookKey(t)]; if(!n || used[n] || !OWN[n] || !fitsAt(t, n)) return; used[n] = 1; out[n] = t; t.spot = n; });   /* what he put somewhere stands there */
+    T.filter(function(t){ return !t.spot; }).forEach(function(t){ var own = t.pid ? M.pieces[t.pid].row : 'front', best = null, bs = 1e9;
+      YP2_ORDER.forEach(function(n, i){ if(!OWN[n] || used[n] || !fitsAt(t, n)) return; var s = Math.abs((YP2_ROW[yp2LotRow(n)] | 0) - (YP2_ROW[own] | 0)) * 100 + i; if(s < bs){ bs = s; best = n; } });
+      if(best != null){ used[best] = 1; out[best] = t; if(yp2LotRow(best) !== own) over.push(t.key + '@' + best); } else un.push(t.key); });   /* the rest fall on his own lots: their own row first */
+    try{ var dw0 = homeDwell(); if(dw0){ var dbest = null, dbs = -1, was = HF.dwellAt; if(was != null && OWN[was] && !used[was] && homeFeedHasPic(dw0.pid, was)) dbest = was;
+        else YP2_ORDER.forEach(function(n, i){ if(!OWN[n] || used[n] || !homeFeedHasPic(dw0.pid, n)) return; var s = (YP2_ROW[yp2LotRow(n)] | 0) * 100 + i; if(s > dbs){ dbs = s; dbest = n; } });
+        if(dbest != null){ used[dbest] = 1; out[dbest] = dw0; HF.dwellAt = dbest; } } }catch(e){}   /* where they sleep: his farthest free lot, and it stays there until he wants that lot */
+    HF.over = over; HF.slots = out; HF.unplaced = un; HF.owned = OWN; return out; }
+  HF.owned = yp2Owned();   /* the old rule (the gate's planted reds only): every lot open, none locked */
   /* __HIS_PLACE_HIS_WAY__ (HOME BASE 5, rule 347(c)): what he moved stands where he put it, first; the rest fall as they always did */
   var SP = homeLookOn() ? (S.home.look.spots || {}) : {};
   T.forEach(function(t){ var n = SP[homeLookKey(t)]; if(!n || used[n] || !homeLookFits(t, n)) return; used[n] = 1; out[n] = t; t.spot = n; });
@@ -3460,6 +3497,7 @@ function homeFeedSlots(){ var M = HF.M; if(!M) return {}; var R = homeFeedRows()
 /* a build or a building of his own needs a free lot: its row, or a row behind it has its picture for; the desk says the row is full
    only when every one of those is (__THE_OVERFLOW__) */
 function homeFeedRowFull(pid){ var M = HF.M; if(!M || !pid || !M.pieces[pid]) return false; homeFeedSlots(); var R = homeFeedRows();
+  if(!window.__YP2_OFF){ var OW = HF.owned || yp2Owned(); return !YP2_ORDER.some(function(n){ return OW[n] && (!HF.slots[n] || HF.slots[n].kind === 'dwell') && homeFeedHasPic(pid, n); }); }   /* YOUR PLACE TWO (rule 652): full only when no lot of his is free for it (where they sleep moves for a build) */
   return homeFeedRowsOf(pid).every(function(rw, i){ return (R[rw] || []).every(function(n){ return !!HF.slots[n] || (i > 0 && !homeFeedHasPic(pid, n)); }); }); }
 function homeFeedFit(){ var sc = document.getElementById('scene'), W = sc.clientWidth || 1, H = sc.clientHeight || 1, sh = H >= W ? 'tall' : 'wide', cw = sh === 'tall' ? 180 : 320, ch = sh === 'tall' ? 320 : 180;
   var k = Math.min(W / cw, H / ch), w = cw * k, h = ch * k, x = Math.round((W - w) / 2), y = sh === 'tall' ? 0 : Math.round((H - h) / 2), P = FIT.phone;
@@ -3649,11 +3687,12 @@ function hfDrawnAt(n, x, y){ var r = HF.picRect && HF.picRect[n]; if(!r || x < r
 function homeCanBuild(){ try{ return !!buildFreeLot(); }catch(e){ return false; } }
 /* a piece stands on plot n: its own row, or a row behind it has its picture for (homeLookFits for a thing not yet built) */
 function homeFeedPidFits(pid, n){ var M = HF.M, L = M && (M.lots || []).filter(function(x){ return x.n === +n; })[0]; if(!L || !pid || !M.pieces[pid]) return false;
+  if(!window.__YP2_OFF) return yp2Is(n) && homeFeedHasPic(pid, +n);   /* YOUR PLACE TWO (rule 652(b)): any lot of his */
   return M.pieces[pid].row === L.row || (homeFeedRowsOf(pid).indexOf(L.row) >= 0 && homeFeedHasPic(pid, +n)); }
 /* what he buys stands on the plot he tapped: everything else pinned where it stands (MOVE's own way), the new
    thing on his plot; the map keeps it (BOHEMIA_HOME_SET) */
 function homeLandOn(key, id){ var n = S.homeLot; S.homeLot = null; if(n == null || !HF.on || !homeLookOn()) return false; homeFeedSlots();
-  var sets = []; for(var q in HF.slots){ var t = HF.slots[q]; if(t.key !== key) sets.push({ what: 'spot', key: homeLookKey(t), val: +q }); }
+  var sets = []; for(var q in HF.slots){ var t = HF.slots[q]; if(t.key !== key && t.kind !== 'dwell') sets.push({ what: 'spot', key: homeLookKey(t), val: +q }); }
   sets.push({ what: 'spot', key: key + ':' + id, val: +n }); homeLookSend(sets); homeFeedSlots(); HF.dirty = true;
   window.__HOME_LANDED = { key: key, id: id, lot: +n, at: (function(){ for(var q in HF.slots) if(HF.slots[q].key === key) return +q; return null; })() }; return true; }
 /* a plot taped off for the night's work: a site's barricade tape round the plot's ground (its stripes read light and dark on a night
@@ -3696,6 +3735,7 @@ function homeFeedPlots(g, now, DRAWN){ var G = homeFeedGround(); DRAWN.plots = [
   var br = .5 + .5 * Math.cos(((now % 500) / 500) * 6.2832), mv = S.homeMove, can = {}, sel = S.open === 'build' ? S.homeLot : null, open = homeCanBuild(), cueMax = 0;
   if(mv) mv.can.forEach(function(c){ can[c.n] = 1; });
   for(var n in G){ var P = G[n], empty = !HF.slots[n], lit = !!can[n], pick = sel != null && sel === +n, going = !empty && HF.slots[n].done === false && !mv;
+    if(!window.__YP2_OFF && HF.owned && !HF.owned[n] && empty && !lit && !pick) continue;   /* YOUR PLACE TWO (rule 652(c)): a lot not his yet is drawn locked (yp2Locked), never as open ground */
     if(going){ hfTape(g, P); DRAWN.going = (DRAWN.going || []).concat([+n]); continue; }   /* what he bought, going up tonight: the plot taped off, so he sees it took */
     if(!lit && !pick && (!empty || mv)) continue;
     var cu = empty && open && !mv && !pick ? hfCueAt(n, now) : 0; if(cu > cueMax) cueMax = cu;   /* plan F: the one breath */
@@ -3901,7 +3941,7 @@ function homeFeedSync(){ var want = homeFeedWant(), sc = document.getElementById
     HF.el.addEventListener('click', function(e){ e.stopPropagation(); }); }
   if(!HF.on){ HF.on = true; HF.cam = HF_CAM; HF.lastCut = performance.now(); }
   homeFeedSize(); homeFeedSlots(); HF.pileAt = 0; HF.dirty = true; setTimeout(function(){ try{ homeFeedWarm(); }catch(e){} }, 900);   /* __THE_STATION__: what changed is painted, the pile read again, the other cameras warmed */
-  window.__HOME_FEED = { on: true, cam: HF.cam, sh: HF.fit.sh, k: HF.fit.k, slots: (function(){ var o = {}; for(var n in HF.slots) o[n] = { key: HF.slots[n].key, door: (VAR.bareShopOf && VAR.bareShopOf[HF.slots[n].key]) || HF.slots[n].key, pid: HF.slots[n].pid || null, kind: HF.slots[n].kind, id: HF.slots[n].id || null, done: HF.slots[n].done !== false }; return o; })(), unplaced: HF.unplaced.slice(), over: (HF.over || []).slice() };
+  window.__HOME_FEED = { on: true, cam: HF.cam, sh: HF.fit.sh, k: HF.fit.k, slots: (function(){ var o = {}; for(var n in HF.slots) o[n] = { key: HF.slots[n].key, door: (VAR.bareShopOf && VAR.bareShopOf[HF.slots[n].key]) || HF.slots[n].key, pid: HF.slots[n].pid || null, kind: HF.slots[n].kind, id: HF.slots[n].id || null, done: HF.slots[n].done !== false, spot: !!HF.slots[n].spot }; return o; })(), unplaced: HF.unplaced.slice(), over: (HF.over || []).slice() };   /* spot: he put it there (YOUR PLACE TWO's gates) */
   homeFeedHeard();
   if(!HF.raf) HF.raf = requestAnimationFrame(homeFeedLoop); }
 /* what stands at his place is heard through the camera (SOUNDS THREE 11/28, rule 496, ask row 720): the sound's own module is told, here, the one place that knows */
@@ -3933,7 +3973,7 @@ window.__HOME_FEED_AT = function(n){ if(!HF.on || !HF.fit) return null; homeTour
 window.__HOME_PLOT_AT = function(n){ if(!HF.on || !HF.fit) return null; var P = homeFeedGround(n); if(!P) return null; var r = HF.el.getBoundingClientRect(), V = homeFeedV(), k = V.W / V.w, b = hfBox(P), cx = 0, cy = 0;
   P.forEach(function(p){ cx += p[0]; cy += p[1]; }); cx /= P.length; cy /= P.length; var gx = function(x){ return r.left + V.X + (x - V.x) * k; }, gy = function(y){ return r.top + V.Y + (y - V.y) * k; };
   return { x: gx(cx), y: gy(cy), box: [gx(b[0]), gy(b[1]), gx(b[2]), gy(b[3])], empty: !HF.slots[n], open: homeCanBuild(), row: ((HF.M.lots || []).filter(function(L){ return L.n === +n; })[0] || {}).row }; };
-window.__HOME_PLOTS_DRAWN = function(){ return HF.drawn ? { plots: (HF.drawn.plots || []).slice(), open: !!HF.drawn.open, cam: HF.cam, lot: S.homeLot == null ? null : +S.homeLot, cue: HF.drawn.cue || null, cues: HF.cues | 0, cueLog: (HF.cueLog || []).slice(), slots: Object.keys(HF.slots).map(function(n){ return +n + '=' + HF.slots[n].id + (HF.slots[n].done === false ? '~' : ''); }) } : null; };
+window.__HOME_PLOTS_DRAWN = function(){ return HF.drawn ? { plots: (HF.drawn.plots || []).slice(), locked: (HF.drawn.locked || []).slice(), open: !!HF.drawn.open, cam: HF.cam, lot: S.homeLot == null ? null : +S.homeLot, cue: HF.drawn.cue || null, cues: HF.cues | 0, cueLog: (HF.cueLog || []).slice(), slots: Object.keys(HF.slots).map(function(n){ return +n + '=' + HF.slots[n].id + (HF.slots[n].done === false ? '~' : ''); }) } : null; };
 window.__HOME_FEED_AGE = function(ms){ HF.lastCut -= ms | 0; };   /* read only but for the gate: the cycle's clock moved on, so a 20-second cut is tested in one */
 window.__HOME_FEED_PEOPLE = function(){ if(!HF.on) return []; homeTourStop(); var r = HF.el.getBoundingClientRect(), V = homeFeedV(), k = V.W / V.w; return HF.ppl.map(function(o){ return { name: o.p.name, resident: !!o.p.resident, works: o.p.works || null, x: r.left + V.X + (o.x - V.x) * k, y: r.top + V.Y + (o.y - o.h * .45 - V.y) * k }; }); };
 /* a door of his is found where the feed shows it */
@@ -3946,7 +3986,7 @@ window.__HOME_FEED_PEOPLE = function(){ if(!HF.on) return []; homeTourStop(); va
    the middle, then the front, the nearest the middle of the picture first (11/28: the front row's end plots are half out of the upright
    picture) */
 function homeFeedFreePlot(){ var M = HF.M, G = homeFeedGround(), RK = { back: 0, middle: 1, front: 2 }; if(!M) return null;
-  var L = (M.lots || []).filter(function(x){ return !HF.slots[x.n]; }).map(function(x){ var P = G ? G[x.n] : null, cx = P ? P.reduce(function(s, p){ return s + p[0]; }, 0) / P.length : 0; return { n: x.n, r: RK[x.row], d: Math.abs(cx - HF.fit.cw / 2) }; });
+  var L = (M.lots || []).filter(function(x){ return !HF.slots[x.n] && (window.__YP2_OFF || !HF.owned || HF.owned[x.n]); }).map(function(x){   /* YOUR PLACE TWO (rule 652): a lot of his, never a locked one */ var P = G ? G[x.n] : null, cx = P ? P.reduce(function(s, p){ return s + p[0]; }, 0) / P.length : 0; return { n: x.n, r: RK[x.row], d: Math.abs(cx - HF.fit.cw / 2) }; });
   L.sort(function(a, b){ return a.r - b.r || a.d - b.d; }); return L.length ? L[0].n : null; }
 (function(){ var hd = homeDoors; homeDoors = function(){ var r = hd.apply(this, arguments); try{ homeFeedSync(); }catch(e){} return r; }; })();
 (function(){ var lo = layout; layout = function(){ var r = lo.apply(this, arguments); try{ if(HF.on) homeFeedSize(); }catch(e){} return r; }; })();
@@ -4009,6 +4049,7 @@ function homeLookKey(t){ return t.key + ':' + t.id; }
 function homeLookWords(){ return (S.home && S.home.lookRows && S.home.lookRows.words) || {}; }
 /* a thing can stand on lot n when it has a picture there (its own row always; a row behind only where that picture was rendered) */
 function homeLookFits(t, n){ var M = HF.M, L = M && (M.lots || []).filter(function(x){ return x.n === +n; })[0]; if(!L || !t) return false;
+  if(!window.__YP2_OFF) return yp2Is(n) && (t.pid ? homeFeedHasPic(t.pid, +n) : !!t.pic);   /* YOUR PLACE TWO (rule 652(b)): any lot of his it has a picture for (every piece has one on every lot) */
   if(!t.pid) return !!t.pic; var own = M.pieces[t.pid].row; if(L.row === own) return true;
   return homeFeedRowsOf(t.pid).indexOf(L.row) >= 0 && homeFeedHasPic(t.pid, +n); }
 function homeLookPaint(t){ if(!homeLookOn() || !t || !t.pid) return null; var id = (S.home.look.paint || {})[homeLookKey(t)]; if(!id) return null;
@@ -4074,17 +4115,20 @@ function homeFeedGate(g, T, DRAWN){ HF.namePlate = null; if(!homeLookOn()) retur
   hfBlit(g, pc, x, y); HF.namePlate = [x, y, x + pc.width, y + pc.height]; DRAWN.gate = { text: nm, at: HF.namePlate.slice() }; }
 /* MOVE: where a thing can go (a lot it has a picture for; a thing there swaps only if it can stand where this one stood) */
 function homeMoveCan(t){ var M = HF.M, out = [], cur = t ? homeStationLot(t.key) : null; if(!M || cur == null) return out;
-  (M.lots || []).forEach(function(L){ var n = L.n; if(n === cur || !homeLookFits(t, n)) return; var o = HF.slots[n]; if(o && !homeLookFits(o, cur)) return; out.push({ n: n, swap: o ? o.key : null }); });
+  (M.lots || []).forEach(function(L){ var n = L.n; if(n === cur || !homeLookFits(t, n)) return; var o = HF.slots[n];
+    if(o && !window.__YP2_OFF && (o.kind === 'dwell')){ out.push({ n: n, swap: null }); return; }   /* YOUR PLACE TWO: where they sleep moves for him */
+    if(o && !window.__YP2_OFF && (o.kind === 'burned' || !o.pid && !o.pic)) return;   /* a burned lot is rebuilt where it stands */
+    if(o && !homeLookFits(o, cur)) return; out.push({ n: n, swap: o ? o.key : null }); });
   return out; }
 function homeMoveStart(k){ var n = homeStationLot(k), t = n != null ? HF.slots[n] : null; if(!t) return; var can = homeMoveCan(t); if(!can.length) return;
   S.homeMove = { k: k, from: n, can: can }; S.homeLookOpen = null; HF.dirty = true; HST.bk = null;
   var W = homeLookWords(), body = document.getElementById('sbody'); body.textContent = '';
-  body.appendChild(speak('build', W.where || 'Where does it go?'));
+  body.appendChild(speak('build', window.__YP2_OFF ? (W.where || 'Where does it go?') : yp2PickLine(t)));   /* YOUR PLACE TWO (rule 652(c)): 'Pick a spot for his pot.' */
   var acts = document.createElement('div'); acts.className = 'acts'; var bk = act(W.back || 'BACK', '', function(){ homeMoveEnd(); }); bk.dataset.look = 'move-back'; acts.appendChild(bk); body.appendChild(acts);
   window.__HOME_MOVE = { k: k, from: n, can: can.map(function(c){ return c.n; }) }; show(); }
 function homeMoveEnd(){ var m = S.homeMove; S.homeMove = null; window.__HOME_MOVE = null; HF.dirty = true; HST.bk = null; if(m) openB(m.k); }
 function homeMoveTo(n){ var m = S.homeMove; if(!m) return false; var c = m.can.filter(function(x){ return x.n === n; })[0]; if(!c) return false;
-  var sets = []; for(var q in HF.slots){ if(+q !== m.from && +q !== n) sets.push({ what: 'spot', key: homeLookKey(HF.slots[q]), val: +q }); }   /* everything else stays exactly where it stands */
+  var sets = []; for(var q in HF.slots){ if(+q !== m.from && +q !== n && HF.slots[q].kind !== 'dwell') sets.push({ what: 'spot', key: homeLookKey(HF.slots[q]), val: +q }); }   /* everything else stays exactly where it stands (where they sleep is never pinned: it moves for him) */
   sets.push({ what: 'spot', key: homeLookKey(HF.slots[m.from]), val: n }); if(c.swap) sets.push({ what: 'spot', key: homeLookKey(HF.slots[n]), val: m.from });
   homeLookSend(sets); window.__HOME_MOVED = { k: m.k, from: m.from, to: n, swap: c.swap };
   S.homeMove = null; window.__HOME_MOVE = null; homeFeedSlots(); HF.dirty = true; HST.bk = null;
@@ -4249,7 +4293,9 @@ function ypReset(){ var f = HF.fit, b = ypPlots(), z = YP_Z[f.sh], u = ypUsed();
   try{ var P = FIT.phone, sc = document.getElementById('scene'); if(f.sh === 'wide' && P && P.width && sc){ var r = sc.getBoundingClientRect(), fx0 = 0, fx1 = f.W; if(P.left + P.width / 2 - r.left > f.W / 2) fx1 = Math.max(f.W * .5, P.left - r.left); else fx0 = Math.min(f.W * .5, P.left + P.width - r.left); YP.cx -= ((fx0 + fx1) / 2 - f.W / 2) / s; } }catch(e){}
   YP.live = true; }
 function ypUsed(){ var G = homeFeedGround(), b = null, add = function(q){ b = b ? [Math.min(b[0], q[0]), Math.min(b[1], q[1]), Math.max(b[2], q[2]), Math.max(b[3], q[3])] : q.slice(); };
-  if(!G) return null; for(var n in HF.slots){ if(G[n]) add(hfBox(G[n])); if(HF.picRect && HF.picRect[n]) add(HF.picRect[n]); } return b; }
+  if(!G) return null; for(var n in HF.slots){ if(G[n]) add(hfBox(G[n])); if(HF.picRect && HF.picRect[n]) add(HF.picRect[n]); }
+  if(!window.__YP2_OFF && HF.owned) for(var m in HF.owned) if(G[m]) add(hfBox(G[m]));   /* YOUR PLACE TWO (rule 652(a)): framed on all of his ground, the empty lots of his too */
+  return b; }
 function ypTarget(){ var f = HF.fit; if(YP.z == null || YP.sh !== f.sh || YP.gw !== f.W || YP.gh !== f.H) ypReset();
   var s = f.k * YP.z, w = Math.min(f.cw, f.W / s), h = Math.min(f.ch, f.H / s), x = ypClamp(YP.cx - w / 2, 0, f.cw - w), y = ypClamp(YP.cy - h / 2, 0, f.ch - h);
   YP.cx = x + w / 2; YP.cy = y + h / 2;   /* a pan past the picture's edge stops at the edge, and nothing is owed back */
@@ -4470,9 +4516,9 @@ function ybHoldStart(e){ clearTimeout(YB.hold); YB.hold = 0; if(!HF.on || !homeL
   YB.hold = setTimeout(function(){ YB.hold = 0; if(YP.drag || Object.keys(YP.ptr).length !== 1) return; YB.lift = { n: n, t: t, can: can, over: null }; S.homeMove = { k: t.key, from: n, can: can }; HF.dirty = true;
     try{ if(navigator.vibrate) navigator.vibrate(12); }catch(er){} window.__YB_LIFT = { k: t.key, from: n, can: can.map(function(c){ return c.n; }), at: Date.now() }; }, 450); }
 function ybHoldStop(){ clearTimeout(YB.hold); YB.hold = 0; }
-function ybLiftMove(e){ var L = YB.lift; if(!L) return; var q = homeFeedPx(e.clientX, e.clientY), n = q && !q.off ? homeFeedLotAt(q.x, q.y) : null, ok = L.can.some(function(c){ return c.n === n; }); var o = ok ? n : null; if(o !== L.over){ L.over = o; HF.dirty = true; } }
+function ybLiftMove(e){ var L = YB.lift; if(!L) return; var q = homeFeedPx(e.clientX, e.clientY), n = q && !q.off ? (window.__YP2_OFF ? homeFeedLotAt(q.x, q.y) : yp2LotAt(q.x, q.y)) : null, ok = L.can.some(function(c){ return c.n === n; }); var o = ok ? n : null; if(o !== L.over){ L.over = o; HF.dirty = true; } }
 function ybLiftEnd(){ var L = YB.lift; YB.lift = null; S.homeMove = null; HF.dirty = true; if(!L) return null; var n = L.over; if(n == null){ window.__YB_DROPPED = { k: L.t.key, from: L.n, to: null, at: Date.now() }; return null; }
-  var c = L.can.filter(function(x){ return x.n === n; })[0], sets = []; for(var q in HF.slots){ if(+q !== L.n && +q !== n) sets.push({ what: 'spot', key: homeLookKey(HF.slots[q]), val: +q }); }
+  var c = L.can.filter(function(x){ return x.n === n; })[0], sets = []; for(var q in HF.slots){ if(+q !== L.n && +q !== n && HF.slots[q].kind !== 'dwell') sets.push({ what: 'spot', key: homeLookKey(HF.slots[q]), val: +q }); }
   sets.push({ what: 'spot', key: homeLookKey(HF.slots[L.n]), val: n }); if(c && c.swap) sets.push({ what: 'spot', key: homeLookKey(HF.slots[n]), val: L.n });
   homeLookSend(sets); window.__HOME_MOVED = { k: L.t.key, from: L.n, to: n, swap: c ? c.swap : null, by: 'hold' }; window.__YB_DROPPED = { k: L.t.key, from: L.n, to: n, at: Date.now() }; homeFeedSlots(); HF.dirty = true;
   try{ sfx('pickup', view.night ? NIGHT_TRIM : null); }catch(e){} return n; }
@@ -4491,6 +4537,65 @@ window.__YB_STATE = function(){ return { n: YB.n, id: YB.id, ids: YB.ids.slice()
   + '#sheet.ypstrip .act.ypt.ypg{justify-content:center}#sheet.ypstrip .act.ypt.ypg b{font:24px/1 var(--u-f-label,monospace);color:#f0e4c4 !important;margin-top:-6px;text-shadow:0 1px 0 #000}'
   + '@media (min-width:600px){#sheet.ypstrip .act.ypt{max-width:104px;height:76px;min-height:76px}#sheet.ypstrip .act.ypt img.ypp{height:52px;margin-top:4px}}';
   document.head.appendChild(st); })();
+/* ---- __PUT_IT_ANYWHERE_YOU_OWN__, THE SLOTS ON THE GROUND AND THE WORDS (YOUR PLACE TWO 12/15, VAMILY rule 652(a)(c)). All twelve lots
+   are always on the ground: his own (the survey paint, breathing while he can build, lit while he picks a spot) and the ones not his
+   yet, LOCKED (a sparse dotted line and a padlock painted in the middle of the lot, the footage's own pale, so no strip of his ground
+   is without a slot). While he picks a spot (MOVE, a thing held, the build strip) a spot of his hidden behind a nearer thing has its
+   line drawn again over that thing, and a tap there takes the spot. A tap on a locked lot: one of his people says, in one line, how it
+   opens ('Not ours yet. Fill every spot we have and 4 more open.'). MOVE says what he is doing: 'Pick a spot for his pot.'; the build
+   strip the first time: 'Pick what we build here.' Words: home_base.json look.words (draft:true, rule 644: slots, never glued). ---- */
+function yp2W(){ return homeLookWords(); }
+function yp2Name(t){ if(!t) return ''; var nm = String(t.name || t.id || '').toLowerCase(), W = yp2W();
+  return (t.kind === 'prize' || t.kind === 'trophy') ? nm : homeW(W.the_thing || 'the {name}', { name: nm }); }   /* a boss's thing has its own name ('his pot'); a build is 'the garden bed' */
+function yp2PickLine(t){ var l = homeW(yp2W().pick_spot || 'Pick a spot for {thing}.', { thing: yp2Name(t) }); window.__YP2_PICK = { line: l, key: t && t.key, at: Date.now() }; return l; }   /* the line as written (his people may roll a word of Spanish over it) */
+function yp2LockedLine(){ var g = (S.homePlan && S.homePlan.grow) | 0 || 4; return homeW(yp2W().locked || 'Not ours yet. Fill every spot we have and {n} more open.', { n: g }); }
+function yp2Choosing(){ return !!(S.homeMove || YB.lift || (S.open === 'build' && YB.n != null)); }
+/* a locked lot: a dotted line (one pixel in three) and a padlock in its middle, made once per lot and size */
+var YP2_LK = {};
+function yp2LockImg(n, P){ var K = HF.srcK || 1, key = HF.fit.sh + n + 'k' + K; if(YP2_LK[key]) return YP2_LK[key]; var Q = P.map(function(p){ return [p[0] * K, p[1] * K]; });
+  var b = hfBox(Q), x0 = Math.floor(b[0]) - 3, y0 = Math.floor(b[1]) - 3, c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(b[2]) - x0 + 3); c.height = Math.max(1, Math.ceil(b[3]) - y0 + 3);
+  var x = c.getContext('2d'); x.fillStyle = '#d9e2cf';
+  for(var i = 0; i < Q.length; i++){ var p = Q[i], q = Q[(i + 1) % Q.length], L = Math.max(1, Math.round(Math.max(Math.abs(q[0] - p[0]), Math.abs(q[1] - p[1]))));
+    for(var s = 0; s < L; s += 3) x.fillRect(Math.round(p[0] + (q[0] - p[0]) * s / L) - x0, Math.round(p[1] + (q[1] - p[1]) * s / L) - y0, 1, 1); }
+  var cx = 0, cy = 0; Q.forEach(function(p){ cx += p[0]; cy += p[1]; }); cx /= Q.length; cy /= Q.length;
+  var u = Math.max(1, Math.round(K * .9)), LK = ['0111110', '1100011', '1000001', '1000001', '1111111', '1111111', '1110111', '1110111', '1111111'], lw = 7 * u, lh = 9 * u, lx = Math.round(cx - lw / 2) - x0, ly = Math.round(cy - lh / 2) - y0;
+  x.fillStyle = 'rgba(0,0,0,.55)'; LK.forEach(function(r, j){ for(var k = 0; k < r.length; k++) if(r.charAt(k) === '1') x.fillRect(lx + k * u + u, ly + j * u + u, u, u); });   /* its shadow */
+  x.fillStyle = '#e6ecdf'; LK.forEach(function(r, j){ for(var k = 0; k < r.length; k++) if(r.charAt(k) === '1') x.fillRect(lx + k * u, ly + j * u, u, u); });
+  return (YP2_LK[key] = { c: c, x: x0, y: y0, lock: [(lx + x0) / K, (ly + y0) / K, (lx + x0 + lw) / K, (ly + y0 + lh) / K] }); }
+(function(){ var fp = homeFeedPlots; homeFeedPlots = function(g, now, DRAWN){ var r = fp.apply(this, arguments); if(window.__YP2_OFF || !HF.owned) return r;
+  try{ var G = homeFeedGround(), ch = yp2Choosing(); DRAWN.locked = []; DRAWN.owned = Object.keys(HF.owned).map(Number).sort(function(a, b){ return a - b; });
+    if(G) for(var n in G){ if(HF.owned[n] || HF.slots[n]) continue; var im = yp2LockImg(n, G[n]); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = ch ? .62 : .4; g.drawImage(im.c, im.x, im.y); g.restore(); DRAWN.locked.push(+n); } }catch(e){ HF.err = 'yp2 ' + String(e && e.message || e).slice(0, 80); }
+  return r; }; })();
+/* a spot of his hidden behind a nearer thing: its line over that thing while he picks (the order is far to near: a lot drawn after n is nearer) */
+function yp2Covered(n){ var G = homeFeedGround(n); if(!G || !HF.M) return false; var O = (HF.M.order[HF.cam] || []).map(Number), i = O.indexOf(+n); if(i < 0) return false; var cx = 0, cy = 0; G.forEach(function(p){ cx += p[0]; cy += p[1]; }); cx /= G.length; cy /= G.length;
+  for(var j = i + 1; j < O.length; j++){ var m = O[j]; if(HF.slots[m] && hfDrawnAt(m, cx, cy)) return true; } return false; }
+function yp2Targets(){ var out = []; if(S.homeMove) S.homeMove.can.forEach(function(c){ out.push(c.n); }); return out; }
+(function(){ var fh = homeFeedHoard; homeFeedHoard = function(g, T, DRAWN){ var r = fh.apply(this, arguments); if(window.__YP2_OFF) return r;
+  try{ DRAWN.onTop = []; if(!S.homeMove) return r; var G = homeFeedGround(), br = .5 + .5 * Math.cos(((performance.now() % 500) / 500) * 6.2832);
+    yp2Targets().forEach(function(n){ if(!G || !G[n] || !yp2Covered(n)) return; var im = hfPlotLine(n, G[n], false, true); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = .55 + .35 * br; g.drawImage(im.c, im.x, im.y); g.restore(); DRAWN.onTop.push(+n); });
+    if(DRAWN.onTop.length) HF.dirty = true; }catch(e){} return r; }; })();
+/* the lot under a finger while he picks: a spot of his drawn over a nearer thing answers first */
+function yp2LotAt(px, py){ var G = homeFeedGround(); if(G && S.homeMove && HF.drawn && HF.drawn.onTop) for(var i = 0; i < HF.drawn.onTop.length; i++){ var n = HF.drawn.onTop[i]; if(G[n] && hfInPoly(G[n], px, py)) return n; } return homeFeedLotAt(px, py); }
+/* a tap on a lot not his yet: the one line that says how it opens, from one of his own */
+function yp2LockedSay(n){ var line = yp2LockedLine(); window.__YP2_SAID = { lot: +n, line: line, at: Date.now() };
+  if(S.homeMove){ var p = document.querySelector('#sbody .say p'); if(p) p.textContent = line; return; }   /* picking a spot: the same mouth says it, MOVE stays on */
+  S.open = 'locked'; S.homeLot = null; var body = document.getElementById('sbody'); body.textContent = ''; body.appendChild(speak('build', line)); show(); }
+(function(){ var ft = homeFeedTap; homeFeedTap = function(cxp, cyp){ if(window.__YP2_OFF || !HF.on || !HF.fit || !homeLookOn()) return ft.apply(this, arguments);
+  try{ var q = homeFeedPx(cxp, cyp); if(!q.off){ var n = yp2LotAt(q.x, q.y);
+      if(S.homeMove && n != null && HF.drawn && HF.drawn.onTop && HF.drawn.onTop.indexOf(n) >= 0 && S.homeMove.can.some(function(c){ return c.n === n; })){ window.__HOME_FEED_TAP = { move: true, lot: n, over: true }; homeMoveTo(n); return; }
+      if(n != null && !HF.slots[n] && HF.owned && !HF.owned[n]){ window.__HOME_FEED_TAP = { lot: n, locked: true }; yp2LockedSay(n); return; } } }catch(e){}
+  return ft.apply(this, arguments); }; })();
+/* the build strip the first time: one line over the pictures (after that the pictures alone, YOUR PLACE ONE's way) */
+(function(){ var ys = ybStrip; ybStrip = function(body){ var r = ys.apply(this, arguments); if(window.__YP2_OFF) return r;
+  try{ var told = null; try{ told = localStorage.getItem('bohemia.your_place_two.told.v1'); }catch(e){}
+    if(!told && !body.querySelector('.yp2say')){ var l1 = yp2W().pick_build || 'Pick what we build here.', w = speak('build', l1); w.classList.add('yp2say'); body.insertBefore(w, body.firstChild); window.__YP2_FIRST = { line: l1, said: w.textContent, at: Date.now() };
+      try{ localStorage.setItem('bohemia.your_place_two.told.v1', '1'); }catch(e){} } }catch(e){} return r; }; })();
+/* read only, for the gate and the drivers: his lots, the locked ones, what stands where, MOVE's spots and its line */
+window.__YP2 = function(){ var own = HF.owned || {}, all = ((HF.M && HF.M.lots) || []).map(function(L){ return L.n; }), say = document.querySelector('#sbody .say p');
+  return { on: !!HF.on && !window.__YP2_OFF, owned: all.filter(function(n){ return own[n]; }), locked: all.filter(function(n){ return !own[n]; }), lotsOpen: buildLots(),
+    slots: (function(){ var o = {}; for(var n in HF.slots) o[n] = { key: HF.slots[n].key, id: HF.slots[n].id, kind: HF.slots[n].kind, pid: HF.slots[n].pid || null }; return o; })(), unplaced: (HF.unplaced || []).slice(),
+    drawn: HF.drawn ? { plots: (HF.drawn.plots || []).slice(), locked: (HF.drawn.locked || []).slice(), onTop: (HF.drawn.onTop || []).slice() } : null,
+    move: S.homeMove ? { k: S.homeMove.k, from: S.homeMove.from, can: S.homeMove.can.map(function(c){ return c.n; }) } : null, line: say ? say.textContent : null, pick: S.homeMove && window.__YP2_PICK ? window.__YP2_PICK.line : null, open: S.open || null }; };
 /* ---- STEP 3, __IT_WORKS_AND_A_TAP_TAKES_IT__ (YOUR PLACE ONE 12/13, VAMILY rule 645(c)(e), 639(b)(c); Stardew's ready bubble, its
    shop and its help-wanted, the feel only). WHAT IT MADE WAITS ON IT: over each thing of his with something on its shelf (the map's
    homeMorning puts it there now, three mornings at most) a small paper bubble with the goods' own pictures and counts (the kennel's dog
@@ -6583,7 +6688,7 @@ function draw(){
   var s = view.s;
   var sG = 0; try{ sG = flipDraw(im, s, W, H); }catch(e){ FLIP.on = false; sG = 0; }   /* __THE_FLIP_GLIDES__: the beat of a turn */
   if(sG){ var fa = FLIP.reduced ? 1 : flipEase(Math.min(1, FLIP.u || 0));
-    cx.save(); cx.globalAlpha = fa; try{ if(window.BohemiaArenaTown) BohemiaArenaTown.draw(cx, view, s, view.night, VAR); drawTraitLooks(s); if(window.BohemiaNeonPieces && !S.camp) BohemiaNeonPieces.draw(cx, view, s, VAR, view.night); drawBenches(s); spotsLight(s, false); }catch(e){} cx.restore();   /* NEON ONE: the town's pieces glide with it */
+    cx.save(); cx.globalAlpha = fa; try{ if(window.BohemiaArenaTown) BohemiaArenaTown.draw(cx, view, s, view.night, VAR); drawTraitLooks(s); if(window.BohemiaNeonPieces && !S.camp) BohemiaNeonPieces.draw(cx, view, s, VAR, view.night); if(window.BohemiaFreewayCorners && !S.camp) BohemiaFreewayCorners.draw(cx, view, s, VAR, view.night); drawBenches(s); spotsLight(s, false); }catch(e){} cx.restore();   /* NEON ONE: the town's pieces glide with it */
     try{ flipPeople(s, sG, function(z){ drawPeople(z); }); }catch(e){}
     cx.save(); cx.globalAlpha = fa; try{ spotsLight(s, true); drawBuilt(s); }catch(e){} cx.restore();
   } else {
@@ -6614,6 +6719,7 @@ function draw(){
   if(VAR.camp2 && window.BohemiaCampLook) try{ BohemiaCampLook.under(cx, {s:s, view:view, now:performance.now(), personH:personH(), k:rigScale(), B:window.BohemiaRigBodies}); }catch(e){}   /* __CAMP_TWO__: the fire's light on the ground, the hours' ghosts */
   drawTraitLooks(s);
   try{ if(window.BohemiaNeonPieces && !S.camp) BohemiaNeonPieces.draw(cx, view, s, VAR, view.night); }catch(e){}   /* NEON ONE 12/15 (rule 651): the town's own 2050 pieces, after the picture, before the people */
+  try{ if(window.BohemiaFreewayCorners && !S.camp) BohemiaFreewayCorners.draw(cx, view, s, VAR, view.night); }catch(e){}   /* BOWL ONE 12/15 (rule 649(c)): the freeway at the glass's corners, its shade over the town */
   try{ drawBuilt(s); }catch(e){}   /* __BUILD_ON_THE_SCREEN__ */
   try{ drawBenches(s); }catch(e){}
   try{ spotsLight(s, false); }catch(e){}   /* TOWN THREE: the barrel's light on the ground the men stand on */

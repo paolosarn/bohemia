@@ -81,6 +81,9 @@ CAMS = {1: dict(name='CAM 1 THE STREET LIGHT', mount='the street light across fr
                 at={'tall': (19.6, 29.0, 0.0), 'wide': (19.8, 22.0, 0.0)}, f={'tall': 15.0, 'wide': 16.8})}
 PS1_SIZES = dict(SIZES)                                # the footage's old size: the pieces' cuts there say where to render at the new
 if HI: SIZES = dict(HI_SIZES); CAMS = {1: CAMS[1]}   # the one camera (11/28), at the loading screen's size
+# YOUR PLACE TWO 12/15 (VAMILY rule 652, Paolo: 'why can't I move the thing I want to like a closer part?'): his one camera only at the PS1
+# size too (CAM 2 and CAM 3 died 11/28, ask row 788), so the lots a piece never had are rendered at a third of the cost
+if os.environ.get('BOHEMIA_HOME_ONECAM') == '1': CAMS = {1: CAMS[1]}
 def cams_hash(): return hashlib.sha1(json.dumps([CAMS, SIZES], sort_keys=True).encode()).hexdigest()[:12]
 # what stands near each lens (part of the base plate, and an occluder in the gate): the camera's own world in the foreground
 FOREGROUND = [('gate_light_pole', (15.6, 2.2, 0.0, 0.11, 6.8)), ('sign_post', (3.3, 2.4, 0.0, 0.06, 1.6)), ('hydrant', (27.0, 1.9, 0.0, 0.14, 0.8))]
@@ -324,10 +327,14 @@ def plate(kind='block', look='act1'):
 
 
 ROW_ORDER = ['front', 'middle', 'back']
-def rows_for(pid, behind=False, only=False):
+def rows_for(pid, behind=False, only=False, front=False):
     """HOME BASE 3 11/22 (rule 466(a) step 4, THE OVERFLOW): a piece stands on its own row, and with behind=True also on every row
-    behind it (each row stands higher and allows taller, so a front or middle piece fits there; never a row in front of its own)"""
-    r = PIECES[pid]['row']; rs = ROW_ORDER[ROW_ORDER.index(r):] if behind else [r]
+    behind it (each row stands higher and allows taller, so a front or middle piece fits there; never a row in front of its own).
+    YOUR PLACE TWO 12/15 (VAMILY rule 652(b): 'put it anywhere you own'): front=True, the rows IN FRONT of its own alone (a tall thing
+    on a near lot hides what is behind it, and that is his to choose now), merged by post_add and post_hi_pieces into what it has"""
+    r = PIECES[pid]['row']
+    if front: return ROW_ORDER[:ROW_ORDER.index(r)]
+    rs = ROW_ORDER[ROW_ORDER.index(r):] if behind else [r]
     return [x for x in rs if x != r] if only else rs   # only: the rows behind alone, merged by post_add into the pictures it has
 
 
@@ -346,14 +353,15 @@ def _hi_border(pid, st, sh, ln):
     except Exception: return None
 
 
-def piece(pid, look='act1', behind=False, only=False):
+def piece(pid, look='act1', behind=False, only=False, front=False):
     """ONE MODEL, every state, from every fixed camera on every lot of its row (the lens has perspective now, so a lot is a place the
     piece is seen from, made by the machine): the block stands round it holding out (it hides the piece where it should) and its ground
     catches the piece's shadow under the same sodium light"""
     import bohemia_cook_the_icons_through_the_rig_10_20_26 as IC
     import bohemia_bosses_what_they_hand_you_11_3_26 as HAND
     import bohemia_home_pieces_11_3_26 as PCS
-    D = PIECES[pid]; out = {}; rws = rows_for(pid, behind or only, only); row_lots = [L for L in LOTS if L['row'] in rws]
+    D = PIECES[pid]; out = {}; rws = rows_for(pid, behind or only, only, front); row_lots = [L for L in LOTS if L['row'] in rws]
+    if os.environ.get('BOHEMIA_HOME_LOTS'): row_lots = [L for L in row_lots if str(L['n']) in os.environ['BOHEMIA_HOME_LOTS'].split(',')]   # YOUR PLACE TWO: a few lots (a timing probe)
     for st in D['states']:
         for bt in ((0, 1) if st == 'working' else (0,)):
             bpy, mathutils, sc, NF, RIG = _scene(); F = NF.F; rnd = random.Random(73); P, BLD, V, K = _kit(bpy, rnd)
@@ -947,8 +955,9 @@ def post_hi_pieces(pids, look='act1'):
     E0 = {sh: np.asarray(Image.open(os.path.join(RAW, 'empty_cam1_%s.png' % sh)).convert('RGBA'))[..., 3] / 255.0 for sh in HI_SIZES}
     for pid in pids:
         pj = json.load(open(os.path.join(RAW, 'piece_%s.json' % pid))); ent = dict(states={})
+        old = P.get(pid) if PIECES[pid]['row'] not in pj.get('rows', [PIECES[pid]['row']]) else None   # YOUR PLACE TWO 12/15: a --front-only render adds lots to what it had
         for st in pj['states']:
-            ent['states'][st] = dict(pics={})
+            ent['states'][st] = dict(pics=dict(old['states'][st]['pics']) if old and st in old.get('states', {}) else {})
             for sh in HI_SIZES:
                 for ln in pj['lots']:
                     pics, xy = _cut(pid, st, 1, sh, ln, E0[sh], look, odir, HI_SIZES['tall'][0] / float(PS1_SIZES['tall'][0]))
@@ -1031,7 +1040,7 @@ if __name__ == '__main__':
             for pid in PIECES:
                 r = subprocess.run([VENV, os.path.abspath(__file__), 'piece', pid], cwd=R, capture_output=True, text=True)
                 print('\n'.join(l for l in (r.stdout + r.stderr).splitlines() if l.startswith('  ') or 'Error' in l or 'Traceback' in l)[-1500:], flush=True)
-        else: piece(a[1], behind='--behind' in a, only='--behind-only' in a); sys.stdout.flush(); os._exit(0)   # HOME BASE 3 11/22: --behind, the rows behind too
+        else: piece(a[1], behind='--behind' in a, only='--behind-only' in a, front='--front-only' in a); sys.stdout.flush(); os._exit(0)   # HOME BASE 3 11/22: --behind, the rows behind too; YOUR PLACE TWO 12/15: --front-only, the rows in front
     elif a[0] == 'gate': gate(); sys.stdout.flush(); os._exit(0)
     elif a[0] == 'empty': empty(); sys.stdout.flush(); os._exit(0)
     elif a[0] == 'near': near(); sys.stdout.flush(); os._exit(0)

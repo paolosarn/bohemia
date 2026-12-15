@@ -165,6 +165,23 @@
     R.waterCells = n;
     return n ? m : null;
   };
+  /* THE SOLAR SIDE ON THE PAINTING (SOLAR ONE 12/15, VAMILY rule 647, ask row 1183; Paolo 12/15: 'I want to see way more flat land
+     on the side of the map that the solar panels are on... make the solar panels look good when it's on the map'). The real land
+     carries the flat lobe south of the valley and its plants (engine/BOHEMIA_REGION_LAND.json solarSide); the painter's input
+     (vbInput) takes them beside the lake, so the ground he sees is the ground the party walks: flat, and fenced plants of panels. */
+  R.solarSide = function () {
+    if (!R.real || !R.land || !R.land.solarSide) return null;
+    var key = (R.compass && R.compass.e) || 'x1';
+    if (R.solarKey !== key) { R.solarKey = key; R.solar = R.land.solarSide(R.compass); }
+    return R.solar;
+  };
+  /* THE ONE BIG COURSE (SOLAR ONE 12/15, rule 650): eighteen holes by Lake Bohemia, kept green, to the painter the same way */
+  R.golfCourse = function () {
+    if (!R.real || !R.land || !R.land.golfCourse) return null;
+    var key = (R.compass && R.compass.e) || 'x1';
+    if (R.golfKey !== key) { R.golfKey = key; R.golf = R.land.golfCourse(R.compass); }
+    return R.golf;
+  };
   function paintTheRealLake() {
     /* one ask at a time; a painting without the lake that lands after one with it (the boot's own re-ask racing ours) is asked over */
     if (R.lakeAsking === om.seed && performance.now() - (R.lakeAskedAt || 0) < 8000) return;

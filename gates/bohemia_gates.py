@@ -12001,6 +12001,16 @@ GATES = [
      "Safari ignores it); S6 the day footage on the disk. ON THE DEMO upright, real taps: L1 night is infrared where the people stand, L1b the check bites with "
      "the tint off; L2 day draws the sun's plate and pieces and the ranks' lamps; L3 the hoard's TAKE IT into the purse; L4 a rank bought on the yard; L5 the "
      "shed's DROP IT OFF and TAKE. About 5 minutes", True),
+    ('HIS PLACE: PUT IT ANYWHERE YOU OWN', ['node', 'gates/your_place_two_slots_gate.js'],
+     "YOUR PLACE TWO gate, 12/15, VAMILY rule 652, ask row 1190 (PAOLO 12/15 on his place's MOVE with only the back row lit: 'why can't I move the "
+     "thing I want to like a closer part? ... do I not own the other 8 slots? I don't even like how the slots don't even fill the whole thing'); the "
+     "record records/BOHEMIA_YOUR_PLACE_TWO_12_15_26.md. S1 every piece his place can hold has its picture on all 12 lots, upright and sideways, PS1, "
+     "hi by night and by day, every state (planted: a lot of HIS POT taken out); S2 the screen's rule (YP2_ORDER, a lot of his with its picture, never "
+     "by row, MOVE's pick_spot); S3 the words by id. ON THE DEMO from his late save, upright, real taps (tools/bohemia_your_place_two_shots.js): L1 the "
+     "slots cover his ground (his or locked, every empty one drawn, some locked at 4 open); L2 any lot of his takes a building (MOVE on HIS POT lights "
+     "the near row; the strip on a near lot offers a middle or back piece); L3 a built one moves (the pot near, a swap with the garden bed, the tank "
+     "carried by hold); L4 a locked one says why, MOVE says 'Pick a spot for his pot.', the strip's first line. PLANTED REDS every run: L1 to L4 "
+     "played again with the old rule (__YP2_OFF), every leg red. About 3 minutes", True),
     ('ONE PLAN AT HIS PLACE', ['node', 'gates/one_plan_at_his_place_gate.js'],
      "HOME BASE THIRTEEN gate, 12/13, VAMILY rule 633 (PAOLO 12/12: 'I need you to find out what makes settlement building fun and worth it... "
      "It's like disconfigured. It's like some Frankenstein ugly shit'); the build record records/BOHEMIA_HOME_BASE_THIRTEEN_ONE_PLAN_BUILT_12_13_26.md. "
@@ -12217,7 +12227,11 @@ GATES = [
      "painter's own heights and parts: B1 vbBowls finds every interchange block as one bowl with its arms; B2 five levels or more, the top "
      "flyover 2.3x the arms' deck; B3 each corner block ramps over open ground (12 to 50% deck, never a disc); B4 the arms' lanes meet it at "
      "one height; B5 the same bowl from another tile's corner, texel for texel; B6 all its blocks the bowl's, a slot and columns under it; "
-     "B7 one flyover fallen, its slab in pieces below; B8 PLANTED the old knot (bowls withheld) caught; B9 nothing threw. About 2 minutes", True),
+     "B7 one flyover fallen, its slab in pieces below; B8 PLANTED the old knot (bowls withheld) caught; B9 nothing threw. AND (ask row 1186, "
+     "rule 649(c)) on the real town screen at 390x844, 844x390 and 1920x1080: C1 the map's townFreeway agrees with my reading of every "
+     "town's ground; C2 a freeway town wears the top-left and bottom-right pieces over the glass's corners; C3 the corners differ with "
+     "and without them, the town's middle stays its own; C4 by night too; C5 a town by no freeway wears none; C6 PLANTED the screen deaf "
+     "to the map's word draws none; C7 nothing threw. About 12 minutes (--corners-only, --bowl-only)", True),
     ('THE LAPTOP IS HELD LIKE THE PHONE', ['node', 'gates/the_laptop_is_held_like_the_phone_gate.js'],
      "WIDE ONE gate, 12/14, standing screen law 17, ask rows 1172 and 1174(a), the coordinator's eyes 12/13 round three L1 to L4 "
      "(records/BOHEMIA_WIDE_ONE_EVERY_SCREEN_ON_THE_LAPTOP_12_14_26.md). MEASURED before on his 1917 x 863: the phone 155 x 345, its words "
@@ -12244,6 +12258,15 @@ GATES = [
      "TOO puts sacks in, LEAVE THEM none. In the game from his late save: H6 at the map the cuts and hide in the stash, the clock the fight's "
      "hour plus the harvest's minutes, the kill gone; H7 a refresh on the end screen after the harvest keeps no cut and hands the fight again. "
      "PLANTED --plant=button|scene|save|clock each turns its leg red. Record records/BOHEMIA_HARVEST_ONE_THE_HARVEST_12_15_26.md. About 3 min", True),
+    ('THE SOLAR SIDE', ['node', 'gates/the_solar_side_gate.js'],
+     "SOLAR ONE 12/15, VAMILY rules 647 and 650, ask rows 1183 and 1188 (Paolo 12/15: 'one side of... Vegas is going to be, like, all solar "
+     "panels... way more flat land on the side of the map that the solar panels are on... a lot still do' and 'one big golf course on the "
+     "map'). The real land carries the solar side south-east of the valley (the Eldorado Valley): a flat lobe of 4,000 blocks or more with "
+     "no hill on it along the valley's south edge, 30 fenced plants or more and 2,000 panel blocks or more on no road or water, panels within "
+     "3 blocks of the city, four in five plants working, one stripped, the 500 kV lines to the city's edge; and THE LAKE COURSE by Lake "
+     "Bohemia: 18 holes, par 72, 150 blocks or more, kept green with its reason. The painter's own functions (out of the page) paint glass "
+     "in rows close up, no glass on a stripped plant, the mean far out, a green fairway, a pale bunker, a blue pond, mirrored and not. "
+     "Mutations each red; SOLAR_ONE_PLANT=1 puts the hills back: red. About 5 s", False),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

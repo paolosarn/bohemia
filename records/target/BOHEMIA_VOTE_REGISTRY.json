@@ -26857,6 +26857,35 @@
      },
      "record": "records/BOHEMIA_CARS_ONE_THE_REAL_CAR_12_14_26.md",
      "build": "BUILD 12/14f - THE REAL CAR"
+    },
+    {
+     "id": "solar-one-the-solar-side-12-15",
+     "thing": {"paths": ["records/target/solar1/SOLAR_ONE_THE_SOLAR_SIDE.webp"], "files": 1, "hash": "f7bc8bd4d3b88392", "at": "12/15"},
+     "ask": "look",
+     "kind": "tile",
+     "lane": "solar one",
+     "sha": "pending",
+     "made": "12/15",
+     "draft": true,
+     "title": "ONE SIDE OF THE CITY IS SOLAR NOW, ON FLAT GROUND, AND ONE BIG GOLF COURSE STAYS GREEN BY THE LAKE",
+     "said": "one side of the, like, of Vegas is going to be, like, all solar panels... I want to see way more flat land on the side of the map that the solar panels are on... make the solar panels look good when it's on the map... I want to see like one big golf course on the map",
+     "why": "South-east of the city, where the real fields are, the hills are gone and 48 fenced solar plants run from the city's edge to the dry lake: rows on racks tilted south, gravel roads, substations, towers carrying the lines into the city; most still clean, a few dusty or cracked, the two nearest the city stripped to their posts. By Lake Bohemia an 18-hole course is kept green by whoever holds the lake's water while the city goes thirsty. You see both on the map in the RUN tab: pull out and look south-east, then zoom in.",
+     "options": [
+      "A, yes, that's the solar side and the course",
+      "B, close, change something (say what: the panels, the flat ground, the course)",
+      "C, no, not like this"
+     ],
+     "show": {
+      "how": "image",
+      "src": "../records/target/solar1/SOLAR_ONE_THE_SOLAR_SIDE.webp"
+     },
+     "before_after": {
+      "before": "ridges painted right up to the city's south edge, 'ELDORADO SOLAR' a word over grey desert, the valley's one golf course a speck with streets through it",
+      "after": "a flat solar side of 5,268 blocks with 48 plants and the lines out; THE LAKE COURSE, 18 holes, par 72, kept green",
+      "scale": "top: before (his late save), the solar side, the course; middle: the field and the course close up on the phone; bottom: his laptop at its opening zoom"
+     },
+     "record": "records/BOHEMIA_SOLAR_ONE_THE_SOLAR_SIDE_AND_THE_BIG_COURSE_12_15_26.md",
+     "build": "BUILD 12/15g - THE SOLAR SIDE AND THE LAKE COURSE"
     }
  ],
  "verdicts": [

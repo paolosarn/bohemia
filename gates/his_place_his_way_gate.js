@@ -133,7 +133,9 @@ const laid = (g) => { if (!g.st || !g.R) return false; const lay = g.S[1] >= g.R
     ok('H6 ' + (g6a.side ? 'sideways' : 'upright') + ': the tank\'s sheet with MOVE, PAINT, SIGN laid beside/under the footage, ' + g6a.btn.length + ' buttons on the glass at 44+ (' + g6a.btn.map(b => b.t + ':' + b.h).join(' ') + ')', o1 && laid(g6a) && ['move', 'paint', 'sign'].every(k => g6a.btn.some(b => b.t === k)), JSON.stringify(g6a));
     await T.sel('#sbody .hlb[data-look="move"]'); await T.until(() => !!window.__HOME_MOVE, 2500); await P.waitForTimeout(1000);
     const mv = await fr.evaluate(() => window.__HOME_MOVE);
-    const to = mv && mv.can.length ? mv.can[mv.can.length - 1] : null;
+    /* RE-AIMED 12/15 by YOUR PLACE TWO (VAMILY rule 652(b)): every lot of his lights now (where his people sleep too, it moves for him), so the last
+       lit lot can be off the glass on the phone's side; the tap goes to the last lit lot the glass SHOWS (a thumb can only press what it sees) */
+    const to = mv && mv.can.length ? await fr.evaluate((can) => { for (const n of can.slice().reverse()) { const q = window.__HOME_FEED_AT(n); if (!q) continue; const e = document.elementFromPoint(q.x, q.y); if (e && e.id === 'hfeed') return n; } return can[can.length - 1]; }, mv.can) : null;
     if (to != null) { await T.at(n => window.__HOME_FEED_AT(n) || null, to); await T.until(() => !!window.__HOME_MOVED, 2500); }
     await P.waitForTimeout(900);
     const l1 = await L(), moved = await fr.evaluate(() => window.__HOME_MOVED || null);

@@ -198,6 +198,54 @@
     L.districts = function () { return json.districts || []; };
     L.lineCrossings = function (compass) { return mirrorXs(json.lineCrossings, compass, ['x', 'fromX']); };
     L.roadEnds = function (compass) { return mirrorXs(json.roadEnds, compass, ['x']); };
+    /* THE SOLAR SIDE (SOLAR ONE 12/15, VAMILY rule 647, ask row 1183): the flat lobe south of the valley and the plants
+       on it, in the painter's layout (k = (y + K) * D + (x + K), x mirrored by the compass like everything here).
+         lobe   Uint8Array D*D: 0 off the side, 1 the side's flat ground, 2 a plant's panels
+         plant  Int16Array D*D: the plant's index + 1 on its cells
+         plants [{ id, x0, y0, x1, y1, rows: 'ew' (fixed racks, east-west rows tilted south) | 'ns' (trackers, frozen),
+                  worn, stripped, sub: [x, y] (its substation's cell), subTo: [x, y] (where its drop meets the feeder) }]
+         lines  [{ name, kv, pts: [[x, y], ...] }] in blocks (continuous), hub: [x, y]
+       null when the land carries no solar side (an old file). */
+    var SOLAR = json.solarSide || null, SLOBE = null;
+    if (SOLAR && SOLAR.lobeRows) SLOBE = decodeRows(SOLAR.lobeRows, D, function (ch) { return ch === 'L' ? 1 : 0; });
+    L.solarSide = function (compass) {
+      if (!SOLAR || !SLOBE) return null;
+      var m = mirrored(compass), lobe = new Uint8Array(D * D), plant = new Int16Array(D * D), x, y;
+      function mx(v) { return m ? N - 1 - v : v; }
+      function mp(v) { return m ? N - v : v; }
+      var plants = (SOLAR.plants || []).map(function (p) {
+        return { id: p.id, x0: m ? N - 1 - p.x1 : p.x0, x1: m ? N - 1 - p.x0 : p.x1, y0: p.y0, y1: p.y1, rows: p.rows, worn: p.worn,
+          stripped: !!p.stripped, cells: p.cells, sub: [mx(p.sub[0]), p.sub[1]], subTo: p.subTo ? [mp(p.subTo[0]), p.subTo[1]] : null };
+      });
+      for (y = -K; y < N + K; y++) for (x = -K; x < N + K; x++) {
+        var src = (y + K) * D + (realX(x, compass) + K), dst = (y + K) * D + (x + K);
+        if (!SLOBE[src]) continue;
+        lobe[dst] = CODES[KIND[src] - 1] === 'p' ? 2 : 1;
+      }
+      plants.forEach(function (p, i) {
+        for (y = p.y0; y <= p.y1; y++) for (x = p.x0; x <= p.x1; x++) { var k = (y + K) * D + (x + K); if (lobe[k] === 2) plant[k] = i + 1; }
+      });
+      return { lobe: lobe, plant: plant, plants: plants, hub: [mx(SOLAR.hub[0]), SOLAR.hub[1]],
+        lines: (SOLAR.lines || []).map(function (l) { return { name: l.name, kv: l.kv, pts: l.pts.map(function (q) { return [mp(q[0]), q[1]]; }) }; }),
+        numbers: SOLAR.numbers };
+    };
+    /* THE ONE BIG COURSE (SOLAR ONE 12/15, VAMILY rule 650, ask row 1188): eighteen holes by LAKE BOHEMIA, kept green, in the
+       painter's continuous block coordinates (x mirrored by the compass); rect is its cells, inclusive. null on an old file. */
+    var GOLF = json.golfCourse || null;
+    L.golfCourse = function (compass) {
+      if (!GOLF) return null;
+      var m = mirrored(compass);
+      function px(v) { return m ? N - v : v; }
+      function pt(q) { return [px(q[0]), q[1]]; }
+      function box(b) { return m ? [N - b[2], b[1], N - b[0], b[3]] : b.slice(); }
+      var rect = m ? [N - 1 - GOLF.rect[2], GOLF.rect[1], N - 1 - GOLF.rect[0], GOLF.rect[3]] : GOLF.rect.slice(), cells = [], x, y;
+      for (y = rect[1]; y <= rect[3]; y++) for (x = rect[0]; x <= rect[2]; x++) if (codeAt(x, y, compass) === 'g') cells.push((y + K) * D + (x + K));   /* the course's own ground: a wash through it stays a wash */
+      return { name: GOLF.name, by: GOLF.by, kept: GOLF.kept, par: GOLF.par, rect: rect, cells: cells,
+        holes: GOLF.holes.map(function (h) { return { n: h.n, par: h.par, tee: pt(h.tee), mid: pt(h.mid), green: pt(h.green) }; }),
+        bunkers: GOLF.bunkers.map(function (b) { return [px(b[0]), b[1], b[2]]; }), ponds: GOLF.ponds.map(function (b) { return [px(b[0]), b[1], b[2]]; }),
+        trees: GOLF.trees.map(pt), paths: GOLF.paths.map(function (p) { return p.map(pt); }),
+        clubhouse: box(GOLF.clubhouse), parking: box(GOLF.parking), range: box(GOLF.range) };
+    };
     L.inGrid = inGrid; L.inValley = inValley; L.mirrored = mirrored;
     return L;
   }

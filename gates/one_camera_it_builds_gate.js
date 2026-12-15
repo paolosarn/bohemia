@@ -137,7 +137,11 @@ const PROFS = ['phone_portrait', 'phone_landscape'].filter(p => !arg('--only') |
     /* RE-AIMED 12/13 by HOME BASE THIRTEEN (VAMILY rule 633(f)): where his people sleep (tents first) stands on the last free back plot, so a new
        place paints the other eleven; a tap on that one is the tents' sheet with BUILD HERE (O3) */
     const dwell2 = (dr.slots || []).some(x => /=dwell/.test(x));
-    ok('O2 THE PLOTS ON THE LAND: ' + dr.plots.length + ' empty plots painted on the footage' + (dwell2 ? ' (and where they sleep on one)' : '') + ', open ' + dr.open + ', on CAM ' + dr.cam + '; ' + inFeed.length + ' of 12 plot middles inside the footage', dr.plots.length === (dwell2 ? 11 : 12) && dr.open && dr.cam === 1 && inFeed.length === 12, JSON.stringify({ dr, feedBox, plots: plots.map(p => [p.n, Math.round(p.x), Math.round(p.y)]) }));
+    /* RE-AIMED 12/15 by YOUR PLACE TWO (VAMILY rule 652(a)(c), Paolo 12/15: 'do I not own the other 8 slots?'): the twelve are his or LOCKED (the map
+       opens 4 at planting, 4 more each time they all stand); his empty ones are painted as plots, the rest painted locked with a padlock (dr.locked):
+       every one of the twelve still on the ground (gates/your_place_two_slots_gate.js L1) */
+    const lk2 = dr.locked || [];
+    ok('O2 THE PLOTS ON THE LAND: ' + dr.plots.length + ' empty plots of his painted on the footage and ' + lk2.length + ' locked' + (dwell2 ? ' (and where they sleep on one)' : '') + ', open ' + dr.open + ', on CAM ' + dr.cam + '; ' + inFeed.length + ' of 12 plot middles inside the footage', dr.plots.length + lk2.length === (dwell2 ? 11 : 12) && dr.plots.length >= 1 && dr.open && dr.cam === 1 && inFeed.length === 12, JSON.stringify({ dr, feedBox, plots: plots.map(p => [p.n, Math.round(p.x), Math.round(p.y)]) }));
     /* O3 a tap is the plot */
     const o3 = [];
     for (const p of plots) { const vis = await fr.evaluate(p => { const e = document.elementFromPoint(p.x, p.y); return !!e && e.id === 'hfeed'; }, p);
@@ -145,10 +149,12 @@ const PROFS = ['phone_portrait', 'phone_landscape'].filter(p => !arg('--only') |
       await tapPlot(p.n); let o = await fr.evaluate(() => ({ open: BohemiaSettlement.state.open, lot: (window.__HOME_PLOTS_DRAWN() || {}).lot }));
       if (o.open === 'dwell') { const bh = await fr.evaluate(() => { const e = document.querySelector('#sbody [data-home=here]'); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });   /* HOME BASE THIRTEEN: where they sleep, BUILD HERE */
         if (bh) { await P.touchscreen.tap(fb.x + bh[0], fb.y + bh[1]); await P.waitForTimeout(1400); o = await fr.evaluate(() => ({ open: BohemiaSettlement.state.open, lot: (window.__HOME_PLAN1 || {}).lot })); } }
-      o3.push({ n: p.n, vis: true, open: o.open, lot: o.lot }); await closeS(); }
-    const seen3 = o3.filter(o => o.vis), right3 = seen3.filter(o => o.open === 'build' && o.lot === o.n);
+      o3.push({ n: p.n, vis: true, open: o.open, lot: o.lot, locked: lk2.indexOf(p.n) >= 0 }); await closeS(); }
+    /* RE-AIMED 12/15 by YOUR PLACE TWO (rule 652(c)): a plot of his opens BUILD for that plot; a locked one says how it opens (S.open 'locked') */
+    const seen3 = o3.filter(o => o.vis && !o.locked), right3 = seen3.filter(o => o.open === 'build' && o.lot === o.n), lockSeen = o3.filter(o => o.vis && o.locked), lockRight = lockSeen.filter(o => o.open === 'locked');
+    ok('O3 A TAP ON A LOCKED PLOT says how it opens: ' + lockRight.length + ' of the ' + lockSeen.length + ' locked plots the glass shows', lockRight.length === lockSeen.length, JSON.stringify(lockSeen));
     ok('O3 A TAP IS THE PLOT: ' + right3.length + ' of the ' + seen3.length + ' plots the glass shows opened BUILD for that plot (' + o3.map(o => o.n + (o.vis ? (o.open === 'build' && o.lot === o.n ? '' : '!' + o.open + '@' + o.lot) : ' under') ).join(' ') + ')',
-       seen3.length >= 10 && right3.length === seen3.length, JSON.stringify(o3));
+       seen3.length + lockSeen.length >= 10 && seen3.length >= 1 && right3.length === seen3.length, JSON.stringify(o3));
     /* O4 the desk fits the plot (a front plot the glass shows) */
     const front = seen3.map(o => o.n).filter(n => n >= 1 && n <= 4)[0] || 2;
     await tapPlot(front);
@@ -158,14 +164,19 @@ const PROFS = ['phone_portrait', 'phone_landscape'].filter(p => !arg('--only') |
     const short4 = id => ((HB.unlocks || {})[id] || {}).short || '?';   /* rule 497: a building not earned yet says how to earn it first, wherever the plot is */
     /* RE-AIMED 12/13 by HOME BASE THIRTEEN (VAMILY rule 633(a), one plan): the desk on a front plot offers only what stands on a front plot, three at
        a time, nothing greyed (no 'GOES FURTHER BACK' tiles, no locked ones: those are NEXT TO EARN's) */
-    const fits4 = desk4.length >= 1 && desk4.length <= 3 && desk4.every(r => !r.locked && rowOf(r.id) === 'front' && !/FURTHER BACK|NOT ON THIS/.test(r.em));
+    /* RE-AIMED 12/15 by YOUR PLACE TWO (VAMILY rule 652(b), Paolo 12/15: 'why can't I move the thing I want to like a closer part?'): every piece has
+       its picture on every lot now, so a front plot of his offers a piece of any row (three at a time), nothing greyed for its row */
+    const fits4 = desk4.length >= 1 && desk4.length <= 3 && desk4.every(r => !r.locked && !!rowOf(r.id) && !/FURTHER BACK|NOT ON THIS/.test(r.em));
     ok('O4 THE DESK FITS THE PLOT: front plot ' + front + ': open ' + desk4.filter(r => !r.dis).map(r => r.id).join(', ') + '; greyed ' + desk4.filter(r => r.dis).map(r => r.id + ' "' + r.em + '"').slice(0, 3).join(', ') + '...', fits4, JSON.stringify(desk4));
     ok('O8 THE CAMERA NEVER PUSHES IN: the desk open on plot ' + front + ', the picture at ' + z4.z + 'x above it (his own zoom ' + v0.z + 'x)', z4.z <= v0.z + .01 && z4.cam === 1, JSON.stringify(z4));   /* RE-AIMED 12/13 by YOUR PLACE ONE (rule 645(a)): never past HIS zoom (it was 1x) */
     /* O5 it stands where he tapped: the yard on the front plot, the tank on a middle plot */
     await fr.evaluate(() => { for (let i = 0; i < 8 && !document.querySelector('#sbody .act[data-place="yard"]'); i++) { const e = document.querySelector('#sbody [data-home=else]'); if (!e) break; e.click(); } });   /* HOME BASE THIRTEEN: three a page */
     const yd = await row('#sbody .act[data-place="yard"]'); if (yd && !yd.dis) await DESK.buy(P, fr, '#sbody .act[data-place="yard"]');   /* YOUR PLACE ONE (rule 645(b)): picked, then put up */
     const l5a = await fr.evaluate(() => window.__HOME_LANDED); await closeS();
-    const midPlot = seen3.map(o => o.n).filter(n => n >= 5 && n <= 8).sort((a, b) => Math.abs(a - 6.5) - Math.abs(b - 6.5))[0] || 7;
+    /* RE-AIMED 12/15 by YOUR PLACE TWO (VAMILY rule 652): a new place owns the near row and one lot behind it, and where his people sleep takes that
+       one; the tank goes on another EMPTY plot of his (any row takes it now), never on the tents */
+    const sl5 = await fr.evaluate(() => Object.keys((window.__HOME_FEED || {}).slots || {}).map(Number));
+    const midPlot = seen3.map(o => o.n).filter(n => n !== front && sl5.indexOf(n) < 0).sort((a, b) => Math.abs(a - 6.5) - Math.abs(b - 6.5))[0] || 7;
     await tapPlot(midPlot); await fr.evaluate(() => { for (let i = 0; i < 8 && !document.querySelector('#sbody .act[data-build="tank"]'); i++) { const e = document.querySelector('#sbody [data-home=else]'); if (!e) break; e.click(); } });
     const tk = await row('#sbody .act[data-build="tank"]'); if (tk && !tk.dis) await DESK.buy(P, fr, '#sbody .act[data-build="tank"]');   /* YOUR PLACE ONE (rule 645(b)) */
     const l5b = await fr.evaluate(() => window.__HOME_LANDED); await closeS(); await P.waitForTimeout(900);
@@ -181,7 +192,10 @@ const PROFS = ['phone_portrait', 'phone_landscape'].filter(p => !arg('--only') |
     let o7 = null, moved7 = null;
     if (mvb) { await P.touchscreen.tap(fb.x + mvb.x, fb.y + mvb.y); await P.waitForTimeout(1300);
       o7 = await fr.evaluate(() => ({ mv: window.__HOME_MOVE, drawn: window.__HOME_PLOTS_DRAWN().plots }));
-      const to = o7.mv && o7.mv.can.filter(n => seen3.some(o => o.n === n))[0];
+      /* RE-AIMED 12/15 by YOUR PLACE TWO (VAMILY rule 652(b)): every lot of his lights now, the yard's too (they would swap); the tap goes to an EMPTY
+         lit plot, so O6 still proves both stand where he put them */
+      const full7 = await fr.evaluate(() => Object.keys((window.__HOME_FEED || {}).slots || {}).map(Number));
+      const to = o7.mv && (o7.mv.can.filter(n => seen3.some(o => o.n === n) && full7.indexOf(n) < 0)[0] || o7.mv.can.filter(n => seen3.some(o => o.n === n))[0]);
       if (to) { await tapPlot(to); moved7 = await fr.evaluate(() => window.__HOME_MOVED); } }
     ok('O7 MOVE ON THE GROUND: the plots the tank can go to ' + (o7 && o7.mv ? o7.mv.can.join(',') : '?') + ' are the plots lit on the ground (' + (o7 ? o7.drawn.join(',') : '?') + '); a real tap on one moved it (' + JSON.stringify(moved7) + ')',
        !!o7 && !!o7.mv && o7.mv.can.slice().sort((a, b) => a - b).join() === o7.drawn.slice().sort((a, b) => a - b).join() && !!moved7 && o7.mv.can.indexOf(moved7.to) >= 0, JSON.stringify({ o7, moved7 }));

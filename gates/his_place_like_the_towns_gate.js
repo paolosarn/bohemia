@@ -70,7 +70,9 @@ const above = (v, s, g) => v.W >= g.W - 1 && v.Y <= 0.5 && Math.abs(v.Y + v.H - 
       ok('L1 SIDEWAYS, HIS PLACE ARRIVED: the footage ' + Math.round(v1.W) + ' x ' + Math.round(v1.H) + ' at ' + Math.round(v1.X) + ',' + Math.round(v1.Y) + ' on a glass of ' + Math.round(glass.W) + ' x ' + Math.round(glass.H) + ' (covers it, as a town\'s picture does); ' + free.length + ' of 12 plot middles on the glass under nothing',
          covers(v1, glass) && free.length === 12, JSON.stringify({ v1, plots }));
       ok('P1 planted: the old fit (551 px wide, black on the phone\'s side) reads red on L1', !covers({ X: 0, Y: 0, W: 551, H: 310 }, glass));
-      const p6 = await fr.evaluate(() => { for (const n of [6, 7, 5, 8, 10]) { const p = window.__HOME_PLOT_AT(n); if (p) { const e = document.elementFromPoint(p.x, p.y); if (e && e.id === 'hfeed') return Object.assign({ n }, p); } } return null; });
+      /* RE-AIMED 12/15 by YOUR PLACE TWO (VAMILY rule 652): an EMPTY plot of his (a new place owns the near row and one lot behind it, where his people
+         sleep), never a locked one or the tents */
+      const p6 = await fr.evaluate(() => { const Y = window.__YP2 ? window.__YP2() : null; for (const n of [6, 7, 5, 8, 10, 2, 3, 1, 4]) { const p = window.__HOME_PLOT_AT(n); if (p && p.empty && (!Y || Y.owned.indexOf(n) >= 0)) { const e = document.elementFromPoint(p.x, p.y); if (e && e.id === 'hfeed') return Object.assign({ n }, p); } } return null; });
       await P.touchscreen.tap(fb.x + p6.x, fb.y + p6.y); await P.waitForTimeout(1800); await DESK.more(P, fr);   /* AMENDED HOME BASE 7 12/4 (plan G): the whole desk is a tap on MORE */
       const s2 = await sheetOf(fr), v2 = await fr.evaluate(() => window.__HOME_FEED_VIEW()), pl = await fr.evaluate(n => window.__HOME_PLOT_AT(n), p6.n);
       const rows = await fr.evaluate(() => [...document.querySelectorAll('#sbody .act[data-build], #sbody .act[data-place]')].map(e => { const r = e.getBoundingClientRect(); return [e.dataset.build || e.dataset.place, Math.round(r.height), Math.round(r.top), Math.round(r.bottom)]; }));
@@ -85,10 +87,10 @@ const above = (v, s, g) => v.W >= g.W - 1 && v.Y <= 0.5 && Math.abs(v.Y + v.H - 
          close on his yard (1.6x or more) and covers the glass, never letterboxed (it was the whole picture fitted, 1x, the lamp head and the sky
          a third of it) */
       const whole = v1.X <= .5 && v1.Y <= .5 && v1.X + v1.W >= glass.W - .5 && v1.Y + v1.H >= glass.H - .5 && v1.z >= 1.55;
-      const p6 = await fr.evaluate(() => { const p = window.__HOME_PLOT_AT(6); return p; });
+      const p6 = await fr.evaluate(() => { const Y = window.__YP2 ? window.__YP2() : null; for (const n of [6, 7, 5, 8, 2, 3, 1, 4]) { const p = window.__HOME_PLOT_AT(n); if (p && p.empty && (!Y || Y.owned.indexOf(n) >= 0)) return p; } return window.__HOME_PLOT_AT(6); });   /* RE-AIMED 12/15 by YOUR PLACE TWO: an empty plot of his */
       await P.touchscreen.tap(fb.x + p6.x, fb.y + p6.y); await P.waitForTimeout(1800); await DESK.more(P, fr);   /* AMENDED HOME BASE 7 12/4 (plan G): the whole desk is a tap on MORE */
       const s3 = await sheetOf(fr), v3 = await fr.evaluate(() => window.__HOME_FEED_VIEW());
-      const kids = await fr.evaluate(() => { const b = document.getElementById('sbody'); const t = q => { const e = b.querySelector(':scope>' + q); return e ? Math.round(e.getBoundingClientRect().top) : null; }; return { who: t('.who'), can: t('.hplanrow'), desk: t('.hdesk'), earned: t('.hearned'), acts: t('.acts') }; });
+      const kids = await fr.evaluate(() => { const b = document.getElementById('sbody'); const t = q => { const e = b.querySelector(':scope>' + q); return e ? Math.round(e.getBoundingClientRect().top) : null; }; return { who: t('.who:not(.yp2say)'), first: t('.yp2say'), can: t('.hplanrow'), desk: t('.hdesk'), earned: t('.hearned'), acts: t('.acts') }; });   /* RE-AIMED 12/15 by YOUR PLACE TWO (rule 652(c)): the one line the first strip carries ('Pick what we build here.') is not a mouth's paragraph */
       /* RE-AIMED 12/13 by HOME BASE THIRTEEN (rule 633(a)): the chip row, the night box and N OF M OPEN are cut from the desk: his own mouth, then the plan */
       /* RE-AIMED 12/13 by YOUR PLACE ONE (VAMILY rule 645(b)(e)): the desk is one strip of pictures (no mouth's paragraph over it): the
          strip, nothing else (it was his own mouth, then the plan) */

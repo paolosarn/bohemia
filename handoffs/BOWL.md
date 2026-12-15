@@ -16,10 +16,19 @@ W1/W3b/W4/C1). Record records/BOHEMIA_BOWL_ONE_THE_SPAGHETTI_BOWL_12_15_26.md; p
 HOW I LOOK: node tools/bohemia_coordinator_late_save_eyes.js phone_portrait <out> <steps.json> with an aim step (setZoomAt(z), then panX/
 panY from cityGlidePos and mapFocus, see the record) and a wait until VBT.fly is 0, or the close tiles have not landed.
 
+STEP 2 SHIPPED: BUILD 12/15f - THE FREEWAY AT THE TOWN'S CORNERS (ask row 1186), seen from his late save on the Remnants' screen at
+the three sizes, by day and night. townFreeway (map) -> place.freeway -> slices/bohemia_freeway_corners.js (drawn in the town screen's
+draw() after NEON ONE's pieces, anchored on FIT.glassPic's corners); pieces from tools/bohemia_bowl_one_the_freeway_corners_12_15_26.py
+(bpy 4.2: python3.11 -m venv v && v/bin/pip install bpy==4.2.0 numpy pillow; render [corner_tl corner_br] [--quick]) ->
+slices/freeway_corners/. Gate legs C1 to C7 in THE SPAGHETTI BOWL (--corners-only for them alone).
 NEXT, IN THIS ORDER:
-(c) ask row 1186: every town whose map cell touches a freeway shows decks, pillars and ramps at the top-left and bottom-right corners
+(c, done) ask row 1186: every town whose map cell touches a freeway shows decks, pillars and ramps at the top-left and bottom-right corners
     of its settlement screen (slices/BOHEMIA_SETTLEMENT_SCREEN.html, drawn like NEON ONE's pieces: a module called in draw()), its shade
     over the town, at 390 x 844, 844 x 390 and 1920 x 1080; the gate grows a leg for it (corner decks at three sizes, planted red).
-(b) rule 649(b), decided in the record s4: a NEW game's Caravans stand beside the bowl (kept with the code like the map's turn; an old
-    game keeps its bases); their yard of parked rigs under the flyovers nearest the town.
+(b, done) STEP 3 SHIPPED: BUILD 12/15h - THE CARAVANS BY THE BOWL: the mark 'bohemia.world.bowl.v1' kept with a new game's code (the seed
+    block's boot, tools/bohemia_world_seed_patch.py), place() opts.pin (engine/bohemia_world_seed.js), worldBowlPin, the yard (vbBowls
+    yard, vbFwBowl ground). Gate D1 to D5 (--caravans-only). A NEW VALLEY EVERY GAME 26/8 the same with and without (quarantined).
+ALL THREE PARTS OF RULE 649 ARE BUILT. NEXT ONLY IF ASKED: the other knots where two freeways cross without an interchange still paint
+    with the old knot (vbFwKnot's own branch); the bowl's night could light its high masts; the town screen's corners could carry a
+    third piece for a town on two freeways.
 TAB: RUN (the map, the interchange; a town by the freeway).
