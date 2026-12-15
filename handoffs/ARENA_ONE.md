@@ -1,6 +1,6 @@
 # ARENA ONE -- the handoff block (written only by ARENA ONE, newest first). VAMILY rule 660, ask row 1219.
 
-ARENA ONE (arena-one): 12/15 LATEST -- BUILD 12/15u - THE PIT TAKES NO ACCESSORIES, BUILT, SEEN IN PICTURES FROM HIS LATE SAVE ON ALL THREE
+ARENA ONE (arena-one): 12/15 LATEST -- BUILD 12/15w - THE PIT TAKES NO ACCESSORIES, BUILT, SEEN IN PICTURES FROM HIS LATE SAVE ON ALL THREE
 GLASSES. Paolo 12/15: 'oh and arena fights no accesories btw. so yeah. dont even mention that anywhere just no accesories'.
 Record: records/BOHEMIA_ARENA_ONE_NO_ACCESSORIES_IN_THE_PIT_12_15_26.md (pictures in records/arena_one/).
 (1) MEASURED BEFORE: the accessory slot is gear.belt (the guard dog, hounds.json slot) and gear.acc (the cell vest). The shell's pit door
@@ -17,7 +17,7 @@ GATES (rule 13): ARENA FIGHTS TAKE NO ACCESSORIES (new, in the suite; 12 legs in
   planted P1 the fight without its guard, P2 the shell's old door, P3 the old lines, kept in the file because this clone is shallow).
   Re-aimed for rule 660: THE ARENA B4, C3, C4; ONE WAY TO PICK YOUR MEN B3, P1. Reds on this push that are not this change: THE CELL
   VEST V9 (red on untouched main), ONE WAY TO PICK YOUR MEN P1 ('git show failed', its old sha 4f105f022 is not in a shallow clone:
-  it should keep its planted copy in the file, as this gate does; ONE WAY's owner, UI), DERIVED FRESHNESS (see the record s5).
+  it should keep its planted copy in the file, as this gate does; ONE WAY's owner, UI), DERIVED FRESHNESS 10/1 and THE ARENA E2 (39/1), both red on untouched main too. THE ARENA C3, C4, B4 green re-aimed.
 NEXT: nothing owed on rule 660. FOR UI: ONE WAY TO PICK YOUR MEN's P1 goes blind in every shallow clone; keep the old pick in the gate.
 FOR WIDE TWO (ask row 1220): the Mob's town on the laptop in my pictures has the empty left third he named; not touched here.
 [bb Battle Brothers puts a collar in the accessory slot on the way into the arena (bb_all/0620) and never explains it; ours has no step

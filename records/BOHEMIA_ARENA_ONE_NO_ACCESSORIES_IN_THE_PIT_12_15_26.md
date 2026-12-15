@@ -2,7 +2,7 @@
 
 VAMILY rule 660, ask row 1219; builds on rule 375 (THE ARENA, the Mob's pit, on the Strip since MOB HOME ONE 12/15j) and rule 646 (a fight
 counts only once he is back on the map). His words: 'oh and arena fights no accesories btw. so yeah. dont even mention that anywhere just
-no accesories'. BUILD 12/15u - THE PIT TAKES NO ACCESSORIES.
+no accesories'. BUILD 12/15w - THE PIT TAKES NO ACCESSORIES.
 
 ## 1. MEASURED BEFORE
 
@@ -64,10 +64,11 @@ line), C4 (no dog on a belt in the pit either); ONE WAY TO PICK YOUR MEN's B3 (n
 
 ## 5. RULE 13
 
-Pre-push pass, on this tree: ARENA FIGHTS TAKE NO ACCESSORIES 17/0 on three glasses; THE ARENA (see the handoff for its count on this
-push); ONE WAY TO PICK YOUR MEN 19/1, the 1 is P1 'git show failed' for 4f105f022, a sha this shallow clone does not hold (environment,
+Pre-push pass, on this tree: ARENA FIGHTS TAKE NO ACCESSORIES 17/0 on three glasses; THE ARENA 39/1 with the demo, the 1 is E2 (the pit gear
+and the restock), red on untouched main too; ONE WAY TO PICK YOUR MEN 19/1, the 1 is P1 'git show failed' for 4f105f022, a sha this shallow clone does not hold (environment,
 not this change); ON AUTO THE DOGS WAIT 7/0; INLINED-FRESH 3/0; THE CELL VEST 9/10, V9 THE FEAR red on untouched main too (not this
-change); DERIVED FRESHNESS 10/1, its one red named in the handoff after the same run on untouched main. Full suite unmeasured since the
+change); DERIVED FRESHNESS 10/1 (NOTHING IS BAKED ONCE: the alpha re-derived by tools/bohemia_city_chunk_tile_bank.py), the same 10/1 on
+untouched main. Full suite unmeasured since the
 SUITE LINE's d97cecd3.
 
 [bb Battle Brothers: the arena collar is worn in the accessory slot, so no hound comes into the arena (bb_all/0620); the game never

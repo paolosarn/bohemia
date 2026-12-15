@@ -1,3 +1,10 @@
+ARENA ONE (arena-one): 12/15 LATEST -- block handoffs/ARENA_ONE.md. VAMILY rule 660, ask row 1219 (Paolo 12/15: 'oh and arena fights no
+accesories btw. so yeah. dont even mention that anywhere just no accesories'). BUILD 12/15w - THE PIT TAKES NO ACCESSORIES, SEEN IN PICTURES
+FROM HIS LATE SAVE ON ALL THREE GLASSES: in an arena fight nobody of either side has a dog on his belt or a cell vest (the shell's door,
+engine/bohemia_arena.js bare, and the fight's own guard); the pick's rule line and the card's collar clause are gone, nothing says it;
+every accessory is on its man the moment he is home; every other fight as before. Gate ARENA FIGHTS TAKE NO ACCESSORIES. TAB: RUN (the
+Mob's pit).
+
 HARVEST SOUNDS ONE (harvest-sounds-one): session_01GKDyusHHq8GCEqZVp8M4Wc, 12/15 LATEST -- block handoffs/HARVEST_SOUNDS.md. VAMILY rule 648(f),
 ask row 1207 (Paolo 12/15: 'during the harvesting shit i need 2 hear like 2 of the uglist most uncomfortable meat harvesting sounds possible
 please'). BUILD 12/15v - THE HARVEST IS HEARD: two sounds made from the physics of wet meat, hide, bone, cartilage and steel (no recording,
