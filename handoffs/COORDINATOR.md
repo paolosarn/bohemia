@@ -29,7 +29,7 @@ QUEUED, open in a turn where Paolo is present (create_session needs his approval
 
 The coordinator checks from his late save: node tools/bohemia_coordinator_late_save_eyes.js <profile> <outdir> <steps.json>.
 
-## OPENED 12/15 15:51 UTC: HARVEST TWO session_01GKDyuuV63sFYaCdsW7TwAm (rule 654, ask row 1197, the field dressing kit).
+## OPENED 12/15 15:53 UTC: HARVEST TWO session_01GKDyuurasfYokCCE72y3df (rules 654 + 655, ask rows 1197 to 1199: the scrounged kit, harvest time set by the hands, the economic apocalypse). The first HARVEST TWO (session_01GKDyuuV63sFYaCdsW7TwAm) was stopped after two minutes and archived so one lane carries all three asks.
 ## OPENED 12/15 15:49 UTC: ARMS ONE session_01GKDyuugMUS4i5TVgoakG5L (ask row 1196, no weapons, stand-in men in the fight).
 ## OPENED 12/15 15:40 UTC: BOWL TWO session_01GKDyutSocBH8ArJyofdb2b (ask row 1195, the freeway leg on a wall).
 ## OPENED 12/15 15:37 UTC: MOB HOME ONE session_01GKDyustjZ3s4ddAxZgpFSt (rule 653, asks 1187, 1192); SCAVENGE FOUR session_01GKDyutiuEMKgbkg7ohHoX2 (ask row 1193). The six 12/15 morning lanes are ARCHIVED, all shipped (12/15b to i).
