@@ -18,7 +18,7 @@ the top bar, travel, camping on the map, fog, the solar side, the golf course, t
 
 ## THE FINDS
 
-ASK ROWS: find 1 is row 1251, find 2 row 1252, find 4 row 1253 (closed), find 5 row 1263, find 7 row 1264.
+ASK ROWS: find 1 is row 1251, find 2 row 1252, find 4 row 1253 (closed), find 5 row 1263, find 7 row 1264, find 11 row 1269, find 12 row 1270.
 
 ### 1. A TAN BOX STANDS IN FOR EVERY FAR PLACE WHILE ITS PAINTING COMES. FIXED, BUILD 12/15ze. (K7 placeholders; screen laws 13, 15; rule 634(d))
 - Seen: pinched out to the far stop, every place out past the valley (Corn Creek, Mt Charleston Lodge, Goodsprings, Sandy Valley,
@@ -96,14 +96,45 @@ ASK ROWS: find 1 is row 1251, find 2 row 1252, find 4 row 1253 (closed), find 5 
 - Seven readouts 300 px apart across a 1920 strip at the phone's CSS size; the days-left under the batteries and the water at 7 px.
   Picture: records/slop_hunt_map/10_the_top_bar_on_the_laptop.webp. Not touched: it is the bar on every screen, towns included.
 
+### 11. ROAD CARDS SPOKEN BY THINGS, WITH A MAN'S FACE. FIXED, BUILD 12/15zp. (K6 mismatch; the 9/20 law)
+- Seen firing the road cards on the map from his late save (phone upright): A CROW ON A BODY with a Remnants man's face over a scene
+  in brackets; A DRONE IN THE DIRT and A RADIO ON A POLE with a Network man's face; CARTEL CHECKPOINT (a place for a speaker's name);
+  THE PLASMA VAN (a van that talks). Text comes from a mouth with that mouth's face.
+- Fix (records/target/BOHEMIA_ROAD_EVENTS.json): the courier, the drone and the radio are told to him by one of his own men ({man},
+  his face, his words, needing a man); the checkpoint and the van are spoken by A CARTEL MAN and A MAN IN SCRUBS. Seen after: WILD ONE
+  at the ditch, THE HUNTER by the drone, WILD ONE under the radio, A CARTEL MAN.
+- Still seen, for CUSTOM ONE: carrying the Network's drone to the nearest town says CARTEL LIKES YOU (the near town's people, not the
+  drone's owners: a filler where the words and the faction disagree).
+- Pictures: records/slop_hunt_map/11_cards_spoken_by_a_crow_and_a_checkpoint_before_upright.webp, 11_cards_spoken_by_his_men_and_a_
+  cartel_man_after_upright.webp.
+- Gate: EVERY ROAD CARD HAS A MOUTH 6/0 (on the old file R1 names all five and R2 two; three planted reds red).
+
+### 12. HIS MEN'S HEADS IN THE FOG. OPEN, NOT REPRODUCED. (K4 ghost)
+- Seen once, sideways, a fresh start while he travelled: his men at the top edge of what he can see, their heads and chests static.
+  Not reproduced in 64 frames on two glasses after. Likely cause: the depth cut (MAP_DEPTH) hiding him behind a tower whose pixels
+  there are the fog. Picture: records/slop_hunt_map/12_his_mens_heads_in_the_fog_sideways_once.webp.
+
+### 13. A WRECKED CAR THE SIZE OF A CITY BLOCK, ON THE ROOFTOPS. FOR MARKERS ONE. (K3 cannot be; scale)
+- Phone upright, near the bowl at 80 percent in: the map's wreck marker drawn at a man's floor size sits over a block of towers, as big
+  as the block. MARKERS ONE's remake ('at the map's own scale') covers it. Picture: records/slop_hunt_map/13_a_wreck_the_size_of_a_
+  block_on_the_rooftops_upright.webp. The bus and the barricade markers by it the same family.
+
+### 14. THE SPAGHETTI BOWL AT MID ZOOM READS AS A DARK SPIKY STAR. NOTED FOR THE BOWL'S LANE.
+- Laptop at 55 percent in: the five-level interchange BOWL ONE rebuilt today shows as a small dark star at the crossing; closer in its
+  decks read. Not touched (BOWL ONE's fresh art). Picture: records/slop_hunt_map/14_the_bowl_at_mid_zoom_a_dark_star_laptop.webp.
+
 ## ROUTED, NOT TOUCHED
-- The map's markers (lairs, camps, flags, skulls, the tiny glyphs): FOR MARKERS ONE (ask row 1229).
+- The map's markers (lairs, camps, flags, skulls, the tiny glyphs, the wreck and the bus at a man's size over the rooftops, find 13):
+  FOR MARKERS ONE (ask row 1229).
+- Carrying the Network's drone to the near town says CARTEL LIKES YOU (find 11): FOR CUSTOM ONE.
+- The laptop's top bar (find 10): FOR WIDE TWO. The bowl's mid-zoom look (find 14): for the bowl's lane if he calls it.
 - Roads outside the city and his party out there: FOR OUTSIDE ONE (ask row 1236).
 - Words typed in and cards' length: FOR SAY LESS TWO; motion and transitions: FOR SMOOTH ONE and SMOOTH TWO.
 - THE MAP SAYS LESS (gate) F1 is red since CUSTOM ONE's 12/15x changed townPlateText (its text check looks for the old one-line
   function): FOR CUSTOM ONE.
 
 ## BUILDS
+- 12/15zp EVERY ROAD CARD HAS A MOUTH: find 11. Gate EVERY ROAD CARD HAS A MOUTH 6/0 (three planted reds red).
 - 12/15zl A NAME STAYS BY ITS PLACE: finds 5 and 7; find 4 closed (the fog). Gate NOTHING STANDS IN ON THE MAP 10/0 on the phone
   upright, sideways and the laptop (four planted reds red on each).
 - 12/15ze NOTHING STANDS IN ON THE MAP: finds 1 and 2. Gate NOTHING STANDS IN ON THE MAP 6/0 on the phone upright, sideways and the laptop (two planted reds red on each).

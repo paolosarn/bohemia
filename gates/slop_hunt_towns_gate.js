@@ -22,6 +22,11 @@
       K2 the real surface: Trades and Anarchists on the demo upright, the map's fog ON as he plays (with fog off no town rolls its shops
          and no kennel has a dog to sell): a dog lies at each kennel, at the kennel (within a body of its runs), at least two thirds of
          it in sight of the people in front of it
+   B  NOTHING ON A STICK, NOTHING THROUGH A TENT, IN THE TOWNS' OWN PICTURES (finds 3 and 5; screen law 13, rule 634)
+      B1 the source: COOK EIGHT's dress() hangs no sign on a post for a tent, a shed, a shack or a bare patch of ground (the clinic gets
+         the medic's crate at its door instead), and the scrap yard's crane holds its block 3 m up or more (over the clinic's tent)
+      B2 the pictures: every region re-rendered from the mended scene and laid in (records/target/slop_hunt_towns_laid.json) still holds
+         its mended pixels in the shipped picture (its mean inside nearer what was laid than what was there)
    P  PLANTED: T1 run on the town screen with the stretch dealt again (wait: null) goes red; W1 on the old daughter line, W2 on the old
       calendar, K1 on the town screen with the kennel's dog unwired, each red
    Z  nothing threw
@@ -90,6 +95,25 @@ function noTPose(src) {
     && /fetch\('camp_dog\/camp_dog\.json'\)/.test(src) && /looks\.beast_war_dog/.test(src) && /if\(!stock\.length\) return why\('sold out'\)/.test(src) && /KENNEL_DOG\.state !== 2\) return/.test(src);
   ok('K1 the town draws the kennel\'s own dog in depth with its people, the camp\'s dog at rest, only when one is for sale, never while loading', kennelWired(SET), 'kennelDogItems in drawPeople');
 
+  console.log('B  NOTHING ON A STICK, NOTHING THROUGH A TENT');
+  const C8 = rd('tools/bohemia_cook8_the_shops_read_12_4_26.py'), VV = rd('tools/bohemia_cook_every_town_its_own_screen_10_25_26.py');
+  const noStick = (c8, vv) => { const why = [];
+    const dress = (c8.match(/def dress\(town, pl, K, comp\):[\s\S]*?\n\n\n/) || [''])[0];
+    if (!dress) why.push('no dress()'); if (/pl\.here\('sign_' \+ (job|gr), pole_sign/.test(dress)) why.push('dress hangs a sign on a post');
+    if (!/pl\.here\('crate_' \+ job, medic_crate/.test(dress) || !/def medic_crate\(K, n, x, y\):/.test(c8)) why.push('no medic crate at the clinic');
+    const lo = vv.match(/lo = 1\.2 if n != 'crane' else h - ([\d.]+)/); if (!lo || 7.0 - parseFloat(lo[1]) < 3.0) why.push('the crane\'s block hangs under 3 m');
+    return why; };
+  const wb = noStick(C8, VV);
+  ok('B1 no sign on a post for a tent, shed, shack or bare ground (the clinic\'s crate instead); the crane holds its block 3 m up', !wb.length, wb.join('; ') || 'dress(), medic_crate, the crane');
+  const LAID = fs.existsSync(path.join(ROOT, 'records/target/slop_hunt_towns_laid.json')) ? JSON.parse(rd('records/target/slop_hunt_towns_laid.json')).laid : [];
+  const holds = async (laid) => { const { execFileSync } = require('child_process');
+    const py = 'import json,sys\nfrom PIL import Image\nimport numpy as np\nL=json.load(sys.stdin)\nout=[]\nC={}\nfor e in L:\n  p="slices/settlement_ground_towns/"+e["picture"]\n  if p not in C: C[p]=np.asarray(Image.open(p).convert("RGB")).astype(float)\n  x0,y0,x1,y1=e["box"]\n  m=C[p][y0+8:y1-8,x0+8:x1-8].reshape(-1,3).mean(0)\n  out.append([float(abs(m-np.array(e["after"])).mean()),float(abs(m-np.array(e["before"])).mean())])\nprint(json.dumps(out))\n';
+    return JSON.parse(execFileSync('python3', ['-c', py], { cwd: ROOT, input: JSON.stringify(laid), maxBuffer: 1 << 24 }).toString()); };
+  const moved = LAID.filter(e => Math.abs(e.after[0] - e.before[0]) + Math.abs(e.after[1] - e.before[1]) + Math.abs(e.after[2] - e.before[2]) > 3);
+  const hv = moved.length ? await holds(moved) : [];
+  const lost = moved.filter((e, i) => !(hv[i][0] < 1.5 && hv[i][0] < hv[i][1]));
+  ok('B2 every mended region still holds in the shipped pictures', LAID.length > 0 && !lost.length, LAID.length + ' regions laid in ' + new Set(LAID.map(e => e.picture)).size + ' pictures, ' + moved.length + ' that moved the picture checked' + (lost.length ? '; LOST ' + lost.slice(0, 3).map(e => e.picture + ' ' + e.box).join(', ') : ''));
+
   /* P: the planted red */
   console.log('P  PLANTED');
   const planted = SET.replace(/wait:NO_T_IDLES/, 'wait:null');
@@ -97,6 +121,10 @@ function noTPose(src) {
   ok('P1 the town screen dealing the stretch again (wait: null) goes red on T1', planted !== SET && wp.length > 0, wp.join('; ').slice(0, 120));
   const LJp = LJ.replace("{otherleader}'s daughter lives in my house now", "{other}'s daughter lives in my house now");
   ok('P2 the old daughter line (a town with a daughter) goes red on W1', LJp !== LJ && townKin(LJp).length > 0, townKin(LJp)[0]);
+  const C8p = C8.replace("if job == 'clinic': pl.here('crate_' + job, medic_crate, K, 'crate_' + job, px, yf - 0.35)", "pl.here('sign_' + job, pole_sign, K, 'sign_' + job, job, px, yf - 0.35, h=3.0, w=1.6)");
+  ok('P5 the post sign back in dress() goes red on B1', C8p !== C8 && noStick(C8p, VV).length > 0, noStick(C8p, VV)[0]);
+  if (moved.length) { const sw = moved.slice(0, 4).map(e => Object.assign({}, e, { before: e.after, after: e.before })), hp = await holds(sw);
+    ok('P6 a region that went back to the old picture (planted: before and after swapped) goes red on B2', sw.some((e, i) => !(hp[i][0] < 1.5 && hp[i][0] < hp[i][1])), 'swapped ' + sw.length); }
   const SETk = SET.replace('try{ kennelDogItems(items, s, now); }catch(e){}', '');
   ok('P4 the kennel\'s dog unwired goes red on K1', SETk !== SET && !kennelWired(SETk), 'unwired');
   const SETp = SET.replace("'in ' + (n - d) + ' days'", "'on day ' + n");

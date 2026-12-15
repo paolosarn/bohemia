@@ -10,11 +10,13 @@
    through engine/bohemia_stall_prices.js): a roll or a stack of 20 in one tap, into TAPE on the bar; never sold out.
 
    LEGS, on the demo, a NEW GAME, real taps on the stall:
-     S1 *** DAY 1 *** the first town's stall shows a roll and a stack of tape with the tape icon, priced by ECONOMY's file,
-        and its shelf is ECONOMY's tapeShelf for the place (a stack at least)
+     S1 *** DAY 1 *** the first town's stall shows ONE tape row (RE-AIMED 12/15 by STORE FIVE to VAMILY rule 659(d): 'idk why there are
+        two duct tape buttons'; the stack's row is gone) with the tape icon, BUY 1 priced by ECONOMY's file, and its shelf is ECONOMY's
+        tapeShelf for the place (a stack at least)
      S2 a roll by a real tap: the purse down by its price, TAPE on the company up one, the shelf down one
-     S3 a stack by a real tap: TAPE up twenty, the purse down by the stack's price
-     S4 *** DAYS 2 TO 5 *** every day the stall sells tape (a roll and a stack, never sold out), the shelf full again on the
+     S3 RE-AIMED 12/15 (rule 659(b)): BUY MAX asks, YES buys the most it said (TAPE up by its count, the purse down by its price); BACK
+        sells it all back at what it cost
+     S4 *** DAYS 2 TO 5 *** every day the stall sells tape (its one row, never sold out), the shelf full again on the
         third day's restock; TAPE keeps what he bought
      S5 *** EVERY STALL *** every home base on the map (and its tier's pictures) has tape on its stall, a stack at least
      K1 the computer: a roll by a click, TAPE up one
@@ -56,6 +58,7 @@ function taps(d, sf, mouse) {
   return { tapAt, tapSel, tap2, openStall, read };
 }
 /* the shelf from the file, the engine's own arithmetic, with no card moving it (the gate's towns: the card's stock is 1 or more) */
+const P_wait = (d, ms) => d.page.waitForTimeout(ms);
 const shelfOf = (place, tier) => SP.tapeShelf(FILE, { place, tier, stockMult: 1 });
 
 (async () => {
@@ -72,16 +75,21 @@ const shelfOf = (place, tier) => SP.tapeShelf(FILE, { place, tier, stockMult: 1 
       /* RE-AIMED FIXES 3 11/26 (UI THREE's __DEAREST_FIRST__, VAMILY rule 452, Paolo 11/14: every shop shows its dearest first): the stack
          of 20 now stands above the single roll (measured 11/26: rows n 20 then 1, red only on the order); a roll and a stack, each read by
          its count, wherever it stands */
-      opened && r1.rows.length === 2 && r1.rows.every(x => x.icon && !x.off) && r1.rows.some(x => x.n === 1) && r1.rows.some(x => x.n === 20) && r1.t.roll === SP.buyShown(FILE, 'tape', { tier: r1.tier }) && r1.t.shelf >= 20 && r1.t.full >= 20 && /\d+ rolls on the shelf/.test(r1.left));
+      opened && r1.rows.length === 1 && r1.rows.every(x => x.icon && !x.off) && r1.rows.some(x => x.n === 1) && r1.t.roll === SP.buyShown(FILE, 'tape', { tier: r1.tier }) && r1.t.shelf >= 20 && r1.t.full >= 20 && /\d+ rolls on the shelf/.test(r1.left));   /* RE-AIMED 12/15 (rule 659(d)): one row */
     /* S2 a roll */
     await T.tap2('#sbody [data-good=tape][data-n="1"] .sb[data-side=buy]'); await T.openStall();
     const r2 = await T.read();
     ok('S2 a roll by a real tap: the purse ' + r1.bats + ' -> ' + r2.bats + ', TAPE ' + r1.tape + ' -> ' + r2.tape + ', the shelf ' + r1.t.shelf + ' -> ' + r2.t.shelf, r2.bats === r1.bats - r1.t.roll && r2.tape === r1.tape + 1 && r2.t.shelf === r1.t.shelf - 1);
-    /* S3 a stack */
-    const stack = r2.t.stack;
-    await T.tap2('#sbody [data-good=tape][data-n="20"] .sb[data-side=buy]'); await T.openStall();
+    /* S3 RE-AIMED 12/15 (rule 659(b)): BUY MAX asks, YES buys the most; BACK undoes it at the same price */
+    const mx = await sf.evaluate(() => { const b = document.querySelector('#sbody [data-good=tape] .sb[data-side=buymax]'); return b ? { k: +b.dataset.k, p: +b.dataset.p } : null; });
+    await T.tapSel('#sbody [data-good=tape] .sb[data-side=buymax]'); await P_wait(d, 500);
+    const asked = await sf.evaluate(() => { const l = document.querySelector('#sbody [data-good=tape].asking'); return l ? l.querySelector('.saskq').textContent : null; });
+    await T.tapSel('#sbody [data-good=tape] .sa.yes');
+    const r3m = await T.read();
+    await T.tapSel('#sbody [data-good=tape] .sb[data-side=sell]');
     const r3 = await T.read();
-    ok('S3 a stack by a real tap: TAPE ' + r2.tape + ' -> ' + r3.tape + ', the purse ' + r2.bats + ' -> ' + r3.bats + ' (the stack ' + stack + ')', r3.tape === r2.tape + 20 && r3.bats === r2.bats - stack);
+    ok('S3 BUY MAX: "' + asked + '"; YES: TAPE ' + r2.tape + ' -> ' + r3m.tape + ', the purse ' + r2.bats + ' -> ' + r3m.bats + ' (' + (mx && mx.k) + ' for ' + (mx && mx.p) + '); BACK: TAPE ' + r3.tape + ', the purse ' + r3.bats,
+      !!mx && mx.k >= 1 && !!asked && r3m.tape === r2.tape + mx.k && r3m.bats === r2.bats - mx.p && r3.tape === r2.tape && r3.bats === r2.bats);
     /* S4 days 2 to 5 */
     const days = []; let tape = r3.tape;
     for (let day = day1 + 1; day <= day1 + 4; day++) {
@@ -92,12 +100,12 @@ const shelfOf = (place, tier) => SP.tapeShelf(FILE, { place, tier, stockMult: 1 
     }
     const p0 = r3.t.period, fresh = days.filter(x => x.period !== p0), restocked = fresh.length >= 1 && fresh[0].shelf === fresh[0].full && fresh.every(x => x.shelf >= 20 - 1);
     ok('*** S4 DAYS ' + (day1 + 1) + ' TO ' + (day1 + 4) + ' *** the stall sells tape every day, never sold out, full again on the restock (' + days.map(x => 'day ' + x.day + ' (restock ' + x.period + '): ' + x.shelf + ' of ' + x.full + ', TAPE ' + x.tapeBefore + '->' + x.tapeAfter).join('; ') + ')',
-      days.length === 4 && days.every(x => x.rows === 2 && x.tapeAfter === x.tapeBefore + 1) && restocked);   /* TAPE between days: the camp's mending may spend it (CAMP's), so each day is read on its own */
+      days.length === 4 && days.every(x => x.rows === 1 && x.tapeAfter === x.tapeBefore + 1) && restocked);   /* RE-AIMED 12/15 (rule 659(d)): one row */   /* TAPE between days: the camp's mending may spend it (CAMP's), so each day is read on its own */
     /* S5 every home base */
     const names = await d.fr.evaluate(() => Object.keys(ctBases()));
     const bad = [], seen = [];
     for (const n of names) { const s5 = await openTown(d, n, null); if (!s5) { bad.push(n + ' (no town)'); continue; } const T5 = taps(d, s5, false); const o5 = await T5.openStall(); const r = await T5.read();
-      seen.push(n + ' ' + r.t.shelf); if (!o5 || r.rows.length !== 2 || r.t.full < 20 || r.t.full !== shelfOf(r.place, r.tier) && r.t.full < shelfOf(r.place, r.tier) * 0.25) bad.push(n + ' ' + JSON.stringify(r.t)); }
+      seen.push(n + ' ' + r.t.shelf); if (!o5 || r.rows.length !== 1 || r.t.full < 20 || r.t.full !== shelfOf(r.place, r.tier) && r.t.full < shelfOf(r.place, r.tier) * 0.25) bad.push(n + ' ' + JSON.stringify(r.t)); }
     ok('*** S5 EVERY STALL *** ' + names.length + ' places, every stall tape, a stack at least (' + seen.join(', ') + ')', names.length >= 10 && !bad.length, bad.slice(0, 3).join(' | '));
   } catch (e) { ok('the phone legs ran [' + String(e.stack || e.message).slice(0, 300) + ']', false); }
   ok('Z1 nothing threw on the phone', d.errs.length === 0, d.errs.slice(0, 2).join(' | ')); await d.close();
@@ -107,7 +115,7 @@ const shelfOf = (place, tier) => SP.tapeShelf(FILE, { place, tier, stockMult: 1 
     const sf = await openTown(d, null, null);
     const T = taps(d, sf, true); await T.openStall(); const a = await T.read();
     await T.tap2('#sbody [data-good=tape][data-n="1"] .sb[data-side=buy]'); await T.openStall(); const b = await T.read();
-    ok('K1 the computer: a roll by a click, TAPE ' + a.tape + ' -> ' + b.tape, a.rows.length === 2 && b.tape === a.tape + 1 && b.bats === a.bats - a.t.roll);
+    ok('K1 the computer: a roll by a click, TAPE ' + a.tape + ' -> ' + b.tape, a.rows.length === 1 && b.tape === a.tape + 1 && b.bats === a.bats - a.t.roll);
   } catch (e) { ok('the computer legs ran [' + String(e.message).slice(0, 200) + ']', false); }
   ok('Z2 nothing threw on the computer', d.errs.length === 0, d.errs.slice(0, 2).join(' | ')); await d.close();
   done();

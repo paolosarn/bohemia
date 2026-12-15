@@ -120,9 +120,9 @@ function greenLeg(F2) {
     /function meatSellBack\(it\)[\s\S]{0,300}BohemiaStallPrices\.meatPays/.test(fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_SETTLEMENT_SCREEN.html'), 'utf8'));
   const half = Math.abs(2 * bis('stall', { turning: true }) - bis('stall')) <= 1;
   const meatOk = !noRow.length && bis('stall') < bis('bar') && bis('bar') < bis('stew') && half &&
-    SP.meatPays(F, 'ancient_bison', { kg: CUT, place: 'Volunteers', tier: 'town', gone: true }).pays === 0 && mys('Church').refused && mys('Remnants').nobody && mys('Mob').pays >= 1 && cut1 <= jobTop && wired;
-  ok('S10 THE MEAT on WORLD 27\'s cut: a price a kilo for every beast the fight kills; stall < bar < stew pot; half once it turns, nothing once gone; mystery meat refused by the Church, nobody elsewhere, the Mob\'s pot pays; one cut under the top job; the cut and the town\'s sale ask the engine', meatOk,
-     kinds10.length + ' beasts' + (noRow.length ? ', NO ROW: ' + noRow.join(' ') : '') + '; a ' + CUT + '-kilo bison cut: stall ' + bis('stall') + ' (turning ' + bis('stall', { turning: true }) + '), bar ' + bis('bar') + ', stew ' + bis('stew') + '; a man\'s sack (' + manKg + ' kg) at the Mob ' + mys('Mob').pays + '; one bison cut ' + cut1 + ', the whole bison (' + BCUTS.length + ' cuts, HARVEST THREE) ' + kill + ' (the board\'s top ' + jobTop + ')' + (wired ? '' : '; NOT WIRED (carcass cutWorth / town meatSellBack / priced_by)'));
+    SP.meatPays(F, 'ancient_bison', { kg: CUT, place: 'Volunteers', tier: 'town', gone: true }).pays === 0 && mys('Church').refused && !mys('Remnants').nobody && mys('Remnants').pays >= 1 && mys('Remnants').pays < mys('Mob').pays && mys('Mob').pays >= 1 && cut1 <= jobTop && wired;   /* RE-AIMED 12/15 (STORE FIVE, VAMILY rule 659(f)): every town buys a sack, the pot best; only the Church refuses */
+  ok('S10 THE MEAT on WORLD 27\'s cut: a price a kilo for every beast the fight kills; stall < bar < stew pot; half once it turns, nothing once gone; mystery meat refused by the Church, bought for less by any other town\'s stall (rule 659(f)), the Mob\'s pot best; one cut under the top job; the cut and the town\'s sale ask the engine', meatOk,
+     kinds10.length + ' beasts' + (noRow.length ? ', NO ROW: ' + noRow.join(' ') : '') + '; a ' + CUT + '-kilo bison cut: stall ' + bis('stall') + ' (turning ' + bis('stall', { turning: true }) + '), bar ' + bis('bar') + ', stew ' + bis('stew') + '; a man\'s sack (' + manKg + ' kg) at the Mob ' + mys('Mob').pays + ', at the Remnants\' stall ' + mys('Remnants').pays + '; one bison cut ' + cut1 + ', the whole bison (' + BCUTS.length + ' cuts, HARVEST THREE) ' + kill + ' (the board\'s top ' + jobTop + ')' + (wired ? '' : '; NOT WIRED (carcass cutWorth / town meatSellBack / priced_by)'));
 
   /* S11 the clinic is PERKS SIX's (BUILD 12/6o: engine/bohemia_implant_clinic.js over implant_clinic.json and implants.json); its prices are the table's */
   const IC = require(path.join(ROOT, 'engine/bohemia_implant_clinic.js'));
@@ -172,7 +172,7 @@ function greenLeg(F2) {
       const w = ln.querySelector('.tgwhy'), sb = ln.querySelector('.sb.sell'); return { why: ln.dataset.why, swing: +ln.dataset.swing, tag: w ? w.textContent : null, sell: +ln.dataset.sell, box: sb ? sb.getBoundingClientRect().toJSON() : null }; });
     let strip = null;
     if (line && line.box) { await p.touchscreen.tap(line.box.x + line.box.width / 2, line.box.y + line.box.height / 2); await p.waitForTimeout(500);
-      strip = await p.evaluate(() => { const w = document.querySelector('.st-what'); return w ? w.textContent : null; }); }
+      strip = await p.evaluate(() => { const w = document.getElementById('stallstrip') || document.querySelector('.st-what'); return w ? w.textContent : null; }); }   /* RE-AIMED 12/15 (STORE FIVE, rule 659(b)): one tap sells; the strip says why first, then the sale */
     s9 = Object.assign(s9, { line, strip });
   } catch (e) { s9.err = String(e.message).slice(0, 200); }
   finally { await b.close(); srv.close(); }

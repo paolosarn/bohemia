@@ -43,7 +43,8 @@ function statics() {
   const typed = /0\.25|sell_green_at/.test(blk(town)) || /0\.25|sell_green_at/.test(blk(crew));
   const same = (town.match(/tradeSellPiece\(row, x\)/g) || []).length >= 3;
   /* EYES 7's lead (walk 4): the supplies are one pooled count, no unit knows what he paid: their SELL says the price with no '+' */
-  const sb = town.slice(town.indexOf('function stallBox('), town.indexOf('function stallBox(') + 2600), noPlus = !!sb && !/side === 'sell' \? '\+'/.test(sb) && !/'Sold\. \+'/.test(town);
+  const kAt = town.indexOf('function stallBox(') >= 0 ? town.indexOf('function stallBox(') : town.indexOf('function paintKey(');   /* RE-AIMED 12/15 (rule 659): the stall's keys are painted by paintKey */
+  const sb = kAt < 0 ? '' : town.slice(kAt, kAt + 2600), noPlus = !!sb && !/side === 'sell' \? '\+'/.test(sb) && !/'Sold\. \+'/.test(town);
   ok('R2 ONE PLACE: the town screen and the crew screen read sellRead (' + reads + '), neither types a share of its own (' + !typed + '); the stall sells the piece its box read (' + same + '); the supplies\' SELL and its words carry no plus (' + noPlus + ')', reads && !typed && same && noPlus);
 }
 
@@ -51,7 +52,8 @@ async function page(plant) {
   const types = { '.html': 'text/html', '.js': 'application/javascript', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav', '.css': 'text/css', '.svg': 'image/svg+xml' };
   const srv = await new Promise(r => { const s = http.createServer((q, res) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0]));
     fs.readFile(f, (e, b) => { if (e) { res.writeHead(404); res.end(); return; }
-      if (plant && /BOHEMIA_SETTLEMENT_SCREEN\.html$/.test(f)) b = Buffer.from(String(b).replace('if(sr) sellFace(b, x.back ? \'BACK\' : \'SELL\', x.p, sr);', 'if(false) sellFace(b, x.back ? \'BACK\' : \'SELL\', x.p, sr);').replace("pr.appendChild(document.createTextNode(String(x.p))); }   /* a sell with", "pr.appendChild(document.createTextNode((side === 'sell' ? '+' : '') + x.p)); }   /* a sell with"));
+      /* RE-AIMED 12/15 (STORE FIVE, rule 659): the plant draws the key the old way in paintKey (no gain read, a '+' before the sale price) */
+      if (plant && /BOHEMIA_SETTLEMENT_SCREEN\.html$/.test(f)) b = Buffer.from(String(b).replace("var cap = b.children[0], sp = b.children[1], go = b.children[2], gr = x.read || null, hide = !!x.hide;", "var cap = b.children[0], sp = b.children[1], go = b.children[2], gr = null, hide = !!x.hide;").replace("var t = hide ? '' : gr ? gr.word : x.p != null ? String(x.p) : '';", "var t = hide ? '' : gr ? gr.word : x.p != null ? (side === 'sell' ? '+' : '') + x.p : '';"));
       res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' }); res.end(b); }); }); s.listen(0, '127.0.0.1', () => r(s)); });
   const PORT = srv.address().port, { chromium } = (function () { try { return require('/opt/node22/lib/node_modules/playwright'); } catch (e) { return require('playwright'); } })();
   const b = await chromium.launch(), errs = [];
@@ -71,7 +73,10 @@ async function page(plant) {
     const tapSel = async (sel, n) => { const h = await p.$(sel); if (!h) return false; await h.scrollIntoViewIfNeeded().catch(() => {}); const bb = await h.boundingBox(); if (!bb) return false; await tapAt({ x: bb.x + bb.width / 2, y: bb.y + bb.height / 2 }, n); return true; };
     const openShop = async (k) => { const at = await p.evaluate(k => BohemiaSettlement._where(k), k); if (!at) return false; await tapAt(at); for (let i = 0; i < 20 && (await p.evaluate(() => BohemiaSettlement.state.open)) !== k; i++) await p.waitForTimeout(200); return (await p.evaluate(() => BohemiaSettlement.state.open)) === k; };
     const box = (good, side) => p.evaluate(([good, side]) => { const b = document.querySelector('#stallgoods .tgline[data-good="' + good + '"] .sb.' + side); if (!b) return null; const R = b.getBoundingClientRect();
-      const big = b.querySelector('.sp'), small = b.querySelector('small'), col = big ? getComputedStyle(big).color : '';
+      /* RE-AIMED 12/15 (STORE FIVE, VAMILY rule 659): a key is made once (its word, the gain big, the sale price small under it); its 'small'
+         is the key's word (SELL, BACK) and the price under the gain, read off the two parts the key keeps */
+      const big = b.querySelector('.sp'), cap = b.querySelector('small.cap'), got = b.querySelector('small.sgot'), col = big ? getComputedStyle(big).color : '';
+      const small = cap && got && got.style.display !== 'none' ? { textContent: String(cap.textContent).split(' ')[0] + ' ' + got.textContent } : b.querySelector('small');
       return { text: b.innerText.replace(/\s+/g, ' ').trim(), big: big ? big.textContent : null, small: small ? small.textContent.replace(/\s+/g, ' ').trim() : null, red: b.classList.contains('loss'), green: b.classList.contains('gain'), col, gain: b.dataset.gain, paid: b.dataset.paid,
         onGlass: R.width > 20 && R.bottom <= innerHeight && R.top >= 0, sell: +(b.closest('.tgline').dataset.sell || 0) }; }, [good, side]);
     /* P1 his case */

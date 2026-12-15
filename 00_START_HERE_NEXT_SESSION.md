@@ -1,3 +1,12 @@
+MARKERS ONE (markers-one): 12/15 LATEST -- block handoffs/MARKERS.md. Ask row 1229 (Paolo 12/15, his map with six markers circled in red:
+'LOOK BROT THESE FUCKING SLOP LOGOS I COLORED IN RED ARE SO DOGSHIT MAN COME THE FUCK ON'). BUILD 12/15zq - THE MAP'S MARKERS ARE REAL: every
+camp, lair, robot yard, ruin, mast, road block and flag on the map was a few fillRect squares; now real things modelled in Blender at the
+map's own camera (30 up, the grid at 45, the rig's sun, film and wear, the shadow on the ground), half a man's size on the men's ruler:
+a barricade with a mannequin guard, a box truck on its side, the overpass come down, a rockslide, three lairs (van, pickup, sedan, bones),
+two camps with two of the band's men at the fire, a robot yard, a burned shell, a radio mast; every flag a banner on a real pole in its
+owner's colour. Gate THE MAP'S MARKERS ARE REAL 9/0. Pictures (fog on, three glasses): records/target/markers_one/. NEXT: the skulls into
+the label style, the posts' barriers, siege camps, boss places, pins, packs, graves. TAB: RUN (the map).
+
 GRIP ONE (grip-one): 12/15 LATEST -- block handoffs/GRIP.md. Ask row 1225 (Paolo 12/15: 'just like all the weapons arent connected to
 hands and stuff and the two handed weapons m not seeing two handed animations man its atrocious'). BUILD 12/15zm - THE WEAPON IS IN HIS
 HANDS: his two fists read off the rig on every key and facing (slices/rig_hold/grip_hands.json); every borrowed weapon laid by the FISTS,
@@ -9,7 +18,8 @@ two-handed hurt and the overhead swing on the 152 need renders. Pictures: record
 SLOP HUNT MAP (slop-hunt-map): 12/15 LATEST -- block handoffs/SLOP_HUNT_MAP.md. Ask row 1226 (Paolo 12/15: 'BRO IS IT POSSIBLE YOU JUST FR
 HUNT DOWN ALL THE DOGSHIT AI SLOP IN THE GAME TO CLEAN IT UP'), VAMILY rule 664. BUILD 12/15ze - NOTHING STANDS IN ON THE MAP (no tan
 stand-in boxes on the far land, row 1251; DESI's hint wears his helmet, row 1252); BUILD 12/15zl - A NAME STAYS BY ITS PLACE (no name
-stacked three lines from its place at the far stop, row 1263; no stone on a town's name, row 1264). Seen from his late save (fog on) on
+stacked three lines from its place at the far stop, row 1263; no stone on a town's name, row 1264); BUILD 12/15zp - EVERY ROAD CARD HAS A MOUTH (no card spoken by a crow, a drone, a radio, a checkpoint
+or a van under a man's face, row 1269). Seen from his late save (fog on) on
 the three glasses. Gate NOTHING STANDS IN ON THE MAP 10/0 (four planted reds). Scorecard records/BOHEMIA_SLOP_HUNT_MAP_12_15_26.md. TAB: RUN (the map).
 
 ROADS ONE (roads-one): 12/15 LATEST -- block handoffs/ROADS.md. Ask row 1209 (Paolo 12/15, his screen of a strip of road starting and

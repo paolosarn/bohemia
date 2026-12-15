@@ -488,8 +488,9 @@ def gantry_crane(K, n, x0, x1, yf, h=7.5):
     Bx(K, n + '_beam', K.mustard, x0 - 0.3, x1 + 0.3, yf + 1.2, yf + 1.8, h, h + 0.7)
     xm = x0 + (x1 - x0) * 0.4
     Bx(K, n + '_trolley', K.dark, xm - 0.5, xm + 0.5, yf + 1.0, yf + 2.0, h - 0.6, h)
-    P.rod(bpy, n + '_chain', K.steel, (xm, yf + 1.5, h - 0.6), (xm, yf + 1.5, 2.4), 0.03, 4)
-    Bx(K, n + '_load', K.rust, xm - 0.7, xm + 0.7, yf + 0.9, yf + 2.1, 1.2, 2.4)   # an engine block on the hook
+    lo = 1.2 if n != 'crane' else h - 3.4   # SLOP HUNT TOWNS 12/15: the scrap yard's crane holds its block 3.6 m up, clear of the clinic's tent under it
+    P.rod(bpy, n + '_chain', K.steel, (xm, yf + 1.5, h - 0.6), (xm, yf + 1.5, lo + 1.2), 0.03, 4)
+    Bx(K, n + '_load', K.rust, xm - 0.7, xm + 0.7, yf + 0.9, yf + 2.1, lo, lo + 1.2)   # an engine block on the hook
 
 
 def bus(K, n, x0, x1, yf, paint, stripe=None):

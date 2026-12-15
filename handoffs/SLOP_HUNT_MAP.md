@@ -1,5 +1,10 @@
 # SLOP HUNT MAP (ask row 1226; VAMILY rule 664; the world map's slop)
 
+BUILT 12/15zp, NOT YET SEEN BY HIM: EVERY ROAD CARD HAS A MOUTH.
+- Find 11 (ask row 1269): five road cards were spoken by a crow, a drone, a radio, a checkpoint and a van with a man's face; now his own
+  man tells him, or the person there speaks (records/target/BOHEMIA_ROAD_EVENTS.json). Gate gates/every_road_card_has_a_mouth_gate.js 6/0.
+- Find 12 (ask row 1270) OPEN: his men's heads in the fog once, sideways; not reproduced.
+
 BUILT 12/15zl, NOT YET SEEN BY HIM: A NAME STAYS BY ITS PLACE.
 - Find 5 (ask row 1263): at the far stop names stacked up to three lines over their spots in columns; now one step up at most, else
   the place stands unnamed (slices/bohemia_region.js and slices/bohemia_real_places.js __A_NAME_STAYS_BY_ITS_PLACE__).
@@ -20,6 +25,9 @@ BUILT 12/15ze, NOT YET SEEN BY HIM: NOTHING STANDS IN ON THE MAP.
   at the far stop that no player meets, find 3).
 - Scorecard: records/BOHEMIA_SLOP_HUNT_MAP_12_15_26.md; pictures records/slop_hunt_map/.
 
-NEXT: find 6 (the near stop's freeway cars as lumps; REMNANTS an empty disk), find 9 (a fresh start on the laptop is a black glass
-with a speck: the opening zoom on a computer). Routed: markers to MARKERS ONE, roads outside to OUTSIDE ONE, the laptop's top bar to
-WIDE TWO, THE MAP SAYS LESS F1's stale text check to CUSTOM ONE.
+NEXT (this lane's own, in order): find 6 (the near stop's freeway cars read as lumps; REMNANTS an empty dark disk, check whose
+painting), find 9 (a fresh start on the laptop is a black glass with a speck: the opening zoom on a computer against the fog's radius),
+find 12 (his men's heads in the fog, once; catch it with tools/bohemia_slop_hunt_map_eyes.js fresh fog on the sideways phone while he
+travels to the top of what he can see). Not yet walked closely: the Strip at the near stop, the golf course and the solar side close in,
+the feed's posts over time on the map. Routed: markers (find 13) to MARKERS ONE, roads outside to OUTSIDE ONE, the laptop's top bar
+(find 10) to WIDE TWO, the drone's 'CARTEL LIKES YOU' and THE MAP SAYS LESS F1's stale text check to CUSTOM ONE.

@@ -248,7 +248,23 @@
   function drawHome(h, ox, oy) {
     var q = iso(h.x, h.y, ox, oy); if (q.sx < -40 || q.sx > CVW + 40 || q.sy < -60 || q.sy > CVH + 60) return null;
     var u = Math.max(1, Math.min(4, Math.round(TW / 9))), fy = q.sy + TH / 2, k = K(h.kind), col = k.flag || '#6b5b44';
-    if (!h.mark) {
+    /* __THE_MAP_MARKERS_ARE_REAL__ (MARKERS ONE 12/15, ask row 1229; Paolo, his red circles round three of these: 'THESE FUCKING SLOP
+       LOGOS'): a camp is its tents, its fire and its banner in the band's own colour with two of its men at the fire; a robot yard its
+       dead machines, its lamp and its banner; a lair the van the beast dragged off the road, the bones and the dug hollow; modelled and
+       rendered at the map's own camera (slices/bohemia_map_markers_real.js). Nothing stands in while the sheet loads (screen law 15) */
+    var RM = root.BohemiaMarkers && root.MARKERS && root.MARKERS.on !== false ? root.BohemiaMarkers : null;
+    if (!h.mark && RM) {
+      var rid = h.kind === 'beasts' ? 'lair' : k.look === 'robot' ? 'yard' : 'camp';
+      var rb = RM.draw(RM.pick(rid, h.x, h.y), q.sx, fy, { tint: h.kind === 'beasts' ? null : col, gx: h.x, gy: h.y });
+      if (rb && !rb.off && rid === 'camp') keepers(h, rb);
+      if (rb && !rb.off) { var bx0 = { x: rb.x, y: rb.y, w: rb.w, h: rb.h };
+        if (WB.homeSel === h.id) { var who0 = h.kind === 'beasts' ? kindWord({ kind: 'beasts', fac: h.fac, id: '' }, 2) : (K(h.kind).names || h.kind);
+          var pb0 = plate(fill(Wd('home_plate'), { name: h.name, kind: String(who0).toUpperCase() }), q.sx, rb.y, h.kind === 'beasts' ? '#ff8f7a' : '#efe6d2');
+          if (pb0) bx0 = { x: Math.min(bx0.x, pb0.x), y: pb0.y, w: Math.max(bx0.w, pb0.w), h: rb.y + rb.h - pb0.y }; }
+        return bx0; }
+      return null;
+    }
+    if (!h.mark && !RM) {
       g.save();
       if (h.kind === 'beasts') {   /* a lair: a dragged wreck, bones round it */
         g.fillStyle = '#6b3b22'; g.fillRect(Math.round(q.sx - 5 * u), Math.round(fy - 3 * u), 10 * u, 3 * u); g.fillStyle = '#8e5634'; g.fillRect(Math.round(q.sx - 4 * u), Math.round(fy - 4 * u), 7 * u, u);
@@ -276,6 +292,22 @@
       if (pb) box = { x: Math.min(box.x, pb.x), y: pb.y, w: Math.max(box.w, pb.w), h: box.y + box.h - pb.y };
     }
     return box;
+  }
+  /* __THE_MAP_MARKERS_ARE_REAL__: a camp's keepers, two of the band's own men at its fire, at the camp's own scale (half a man beside
+     a band on the road, like every marker), idling on the beat; they appear with the camp's sheet and theirs, never as anybody else */
+  function keepers(h, rb) {
+    if (typeof mapCrewOf !== 'function' || typeof mapBandLooks !== 'function' || typeof mapPersonDraw !== 'function' || !rb.fire) return 0;
+    var crew = null; try { crew = mapCrewOf(mapBandLooks(h.kind), 'home:' + h.id, 2); } catch (e) { crew = null; }
+    if (!crew || !crew.length) return 0;
+    var k0 = 1; try { k0 = MAP_PEOPLE_K; } catch (e) {}
+    var kz = rb.z * 98 / (56 * (typeof MAP_PERSON_K === 'number' ? MAP_PERSON_K : 2 / 3) * 100 / 112) * 0.5, beat = 0; try { beat = mapArtBeat(); } catch (e) {}
+    var spots = [[-10, 3, 'SE'], [9, -3, 'SW']], n = 0;
+    try { root.MAP_PEOPLE_K = kz; } catch (e) {}
+    try { for (var i = 0; i < Math.min(2, crew.length); i++) { var sx = rb.fire[0] + spots[i][0] * rb.z * 3, sy = rb.fire[1] + spots[i][1] * rb.z * 3;
+      if (mapPersonDraw(crew[i % crew.length], spots[i][2], beat + i * 2, sx, sy)) n++; } } catch (e) {}
+    try { root.MAP_PEOPLE_K = k0; } catch (e) {}
+    WB.keepers = (WB.keepers | 0) + n;
+    return n;
   }
   /* a name on the map, the map's own way: into its plates, which keep every name off every other and off his crew */
   function plate(t, sx, topY, col) {

@@ -465,7 +465,8 @@
      have like a day'). Every number is the file's (stall_prices.json meat). THE CUT IS WORLD's (WORLD 27, carcass.json meat_stash:
      about 40 kilos, its own clock, TURNING its last hours): meatWorth prices a cut of kg kilos of a beast; meatPays is what a counter
      pays for it here: its share of the worth, the town's size on top, a hungry town more, half once it turns, nothing once gone.
-     MYSTERY MEAT (kind 'mystery'): only the stew vendors take it, quietly; the Church refuses it; anywhere else nobody does.
+     MYSTERY MEAT (kind 'mystery'): the stew vendors pay best, quietly; every other counter buys it at its own share (rule 659(f), 12/15);
+     the Church refuses it.
      --------------------------------------------------------------------------- */
   function meatOf(file) { return file && file.meat; }
   function meatWorth(file, kind, kg) {
@@ -486,8 +487,11 @@
     var share, need = 1;
     if (kind === 'mystery') {
       if (((M.mystery.refused_by && M.mystery.refused_by.value) || []).indexOf(place) >= 0) { base.refused = true; return base; }
-      if (!stew) { base.nobody = true; return base; }
-      base.buyer = 'stew'; share = num(M.mystery.pays, 0.35);
+      /* STORE FIVE 12/15 (VAMILY rule 659(f), Paolo: 'wtf is this convaluted stew pot requiremnet man'): fresh meat is food when the
+         money is dead, so every town's counter buys it; the stew pot pays best (mystery.pays), any other counter its own share
+         (mystery.stall_pays), a hungry town more, half once it turns. Only the Church refuses it (refused_by). 'nobody' never happens */
+      base.buyer = stew ? 'stew' : 'stall'; share = stew ? num(M.mystery.pays, 0.35) : num(M.mystery.stall_pays, 0.2);
+      need = Math.max(1, Math.min(num(M.hungry_most, 2), +ctx.need || 1));
     } else {
       base.buyer = ctx.buyer || (stew ? 'stew' : 'stall');
       share = ((M.buyers && M.buyers.value) || {})[base.buyer]; if (share == null) share = num(file.sell_share, 0.5);

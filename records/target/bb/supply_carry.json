@@ -1,0 +1,12 @@
+{
+ "_about": "STORE FIVE 12/15/26, VAMILY rule 659(b) (Paolo 12/15: 'every good ductape medicine food should have the option to buy 1 or buy the max and before you buy the max it confrims'): BUY MAX buys as many as he can afford AND CARRY. A good, the field dressing roll and a dog take a slot in the stash (rule 656, engine/bohemia_camp.js stashSlots); the pooled supplies (rounds, tape, meds) have no slot, so what he can carry of each is Battle Brothers' own carry for the same supply. Read by slices/BOHEMIA_SETTLEMENT_SCREEN.html carryOf (the stall's BUY 1 and BUY MAX); nothing else is capped by it. Mod-friendly: change a number here.",
+ "draft": true,
+ "carry": {
+  "value": {"rounds": 300, "tape": 150, "meds": 100},
+  "unit": "the most of each supply the company can carry, in the supply's own count (rounds in rounds, tape in rolls, meds in doses)",
+  "source": "reference/library/grok/wiki/PAGES_ALL.tar.gz bb_all/0055_Ammunition.txt, bb_all/2014_Tools and Supplies.txt, bb_all/1253_Medical Supplies.txt",
+  "quote": "Ammunition: 'Maximum carry capacity is determined by Economic Difficulty of the game: 300 - for Veteran, Expert; 500 - for Beginner.' Tools and Supplies: 'Maximum carrying capacity ... 150 - for Veteran and Expert; 200 - for Beginner.' Medical Supplies: 'Maximum carrying capacity ... 100 - for Veteran, Expert; 150 - for Beginner.'",
+  "why": "our rounds are one shot each (Battle Brothers' arrow is one unit of ammunition), a roll of tape is one point of Battle Brothers' tools (a roll mends 15 points of armour, CAMP's own number), a dose is one point of its medicine (records/target/bb/stash_rates.json medicine); the Veteran row, Battle Brothers' default. Food has no carry of its own here: Battle Brothers' provisions take stash slots and ours is one pooled count, so the stall's own day shelf (stall_prices.json the_day) is what stops a BUY MAX of food. The Quartermaster's +100 ammunition and +50 tools and medicine (bb_all/1970) have no follower of ours yet. TUNING's to tune",
+  "tuned": false
+ }
+}

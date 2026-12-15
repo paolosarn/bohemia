@@ -37,11 +37,11 @@
      before you can even begin to try to make the phone location look good'): the wide camp on the wide ground (2060 x 1092) and the
      tall camp on the tall ground (1092 x 1940, slices/camp_two/plate_tall.webp): the same pieces, the tents stacked in rows behind
      the fire instead of spread in arcs, every other offset narrowed and lengthened (sx, sy), so a phone held upright fills with it */
-  var GEO = { wide: { w: 2060, h: 1092, fx: 1030, fy: 640, sx: 1, sy: 1, cap: [4, 5, 6], rx: [300, 200], ry: [200, 150],
+  var GEO = { wide: { w: 2060, h: 1092, fx: 1030, fy: 640, sx: 1, sy: 1, cap: [4, 5, 6], rx: [300, 200], ry: [200, 150], ring: [0.55, 1.45], ringRy: 110, ringRx: 200,   /* SLOP HUNT SCREENS 12/15 (find S12): the wide arc was 175 by 85 over 0.76 of a half turn, so eight men sat in each other's laps (three pairs under 40 px); now 200 by 110 over 0.9 */
                 edges: [[-700, 20, 'SW'], [720, 10, 'SE'], [520, -250, 'NE'], [-520, -240, 'NW']],
                 truckAt: { cart: [-640, 40], supplies: [-250, 250], blacksmith: [-120, 300],
                            spots: [[470, 40], [820, 240], [560, -110], [-470, -330], [330, -230], [-430, 300], [200, 230]] } },   /* the watch at the camp's sides, clear of the cart and of the bottom corners (the phone's) */
-              tall: { w: 1092, h: 1940, fx: 546, fy: 1000, sx: 0.62, sy: 1.45, cap: [3, 4, 4, 4], rx: [250, 70], ry: [250, 215], ring: [0.12, 0.88], ringRy: 40, ringDy: 150,
+              tall: { w: 1092, h: 1940, fx: 546, fy: 1000, sx: 0.62, sy: 1.45, cap: [3, 4, 4, 4], rx: [250, 70], ry: [250, 215], ring: [0.1, 0.9], ringRy: 120, ringDy: 40,   /* SLOP HUNT SCREENS 12/15 (find S12): a half-circle facing the fire, never a row (it was 40 tall, 150 out: eight backs in a line like a class photo) */
                 /* the upright camp is its own picture, not the wide one squeezed: the tents in rows behind the fire, the carrier and its
                    load on the left, the seats and the hurt in front, the followers down both sides; centred on the glass with no phone
                    (rule 289), lifted in one beat when the phone comes on (lift below) */
@@ -193,7 +193,7 @@
     var sitters = (by.rest || []).concat(by.clean || []);
     var arc = G.ring || [0.62, 1.38];   /* the wide camp sits them on the fire's left; the upright one in front of it, backs to us */
     var ry0 = G.ringRy || 85, dy0 = G.ringDy || 0;   /* upright they sit a stride in front, low enough that no body covers the fire's door */
-    sitters.forEach(function (e, j) { var q = ring(sitters.length, 175, ry0, Math.PI * arc[0], Math.PI * arc[1], j); put(e, q.x, q.y + dy0, dirTo(f.x - q.x, f.y - q.y - dy0)); });
+    sitters.forEach(function (e, j) { var q = ring(sitters.length, G.ringRx || 175, ry0, Math.PI * arc[0], Math.PI * arc[1], j); put(e, q.x, q.y + dy0, dirTo(f.x - q.x, f.y - q.y - dy0)); });
     var smith = piece('f_blacksmith'), cart = piece('cart');
     (by.mend || []).forEach(function (e, j) { var at = smith || cart; put(e, at.x + 70 + j * 46, at.y + 40 + (j % 2) * 18, dirTo(at.x - (at.x + 70 + j * 46), -1)); });
     var pot = piece('f_cook');

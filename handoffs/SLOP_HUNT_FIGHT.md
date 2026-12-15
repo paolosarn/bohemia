@@ -11,12 +11,15 @@ THE WALK: node tools/bohemia_slop_hunt_fight_walk.js <phone_portrait|phone_lands
 SHIPPED: BUILD 12/15zg (batch 1, ask rows 1255 to 1261): a beast's face on its own head; the 'outclasses you' chevrons gone once the fight is
 over; 'STRUCK DOWN. MISSING EAR.'; no 'YOU *'; the phone's map face hidden over a finished fight; a wipe never 'ran'; the pit takes nobody.
 BUILD 12/15zn (batch 2, ask rows 1265, 1266): the pit's crowd in knots; the pit's end screen says the pit and no taken-gear line.
+BUILD 12/15zr (batch 3, ask row 1267): his men stay on the glass past the bell when the fight cannot all fit (the pit upright).
 
-NEXT (OPEN in the scorecard): F14 his men off the glass at his first turn in the pit on a phone upright (ask row 1267; the still camera
-slides east at FIGHT: stillCam / fitBoth in slices/BOHEMIA_FIGHT.html); F10 the end screen's aftermath body (rule 245 asked it 'as zoomed in
-as it can be': look before touching); the scavenge board on the three glasses (gates/the_scavenge_screen_is_clean_gate.js --shots); the
-boss board's rows of identical grey slabs (THE POT's ground); AUTO and the turn bar on the laptop.
+CHECKED, NOT CHANGED: F10 the end screen's aftermath (his rule 245, 'as zoomed in as it can be'); F12 the talk card over the top of the
+glass sideways (screen law 3's see-through tape); F13 the freeway fight (deals THE DECK); C1 the scavenge board; C2 the loading reels.
+NEXT: walk the boss and job fights sideways and on the laptop again after GRIP ONE and SMOOTH ONE land (the men's hands and steps are
+theirs); the turn bar's three icon buttons (clock, skip, rewind) read only by their pictures (ask before calling it slop: FIGHT SCREEN's).
+FOR GRIP ONE (ask row 1271): a page error in every fight, 'Converting circular structure to JSON' (gripBody keeps the man in his own
+record, v._gripB.at). FOR THE COORDINATOR (ask row 1272): THE POT's board is the suburb template's flat painted lots beside 3-D houses (art).
 FOR THE COORDINATOR (ask row 1262): the people drawn at the 112 box over a board whose tile is a house: on a phone a house is two thirds of a
 man and a car a fifth (toy cars; in a column the face of the man in front sits on the man behind). Two locked laws meet; not touched.
 REDS SEEN, NOT MINE (same on a clean main): THE SPOILS (LOOT ALL's count), THE MAN'S CARD ON THE PHONE (P1 to P3, P6, P7, P12), MORE FOLLOWERS
-P1 (LEAVE adds 0), THE ARENA D1 (the retreat button).
+P1 (LEAVE adds 0), THE ARENA D1 (the retreat button), THE FIGHT HIS LINE WHOLE leg 4, THE FIGHT CAMERA HOLDS STILL P (F16, GRIP ONE's).

@@ -19,6 +19,8 @@
                                                                                  planted: window.__CLASS_OVER_PLANT, red
      B3 THE MAP WAITS FOR THE MAP: over a finished fight the phone is its wallpaper and its apps (no MAIN, no job boxes, no feed, no PLAY
         or HEAL)                                                                  planted: window.__FOVER_PLANT, red
+     B5 HIS MEN STAY ON THE GLASS: the Mob's pit upright, wider than the glass: at his first turn every man of his is on the glass
+                                                                                 planted: window.__HIS_MEN_PLANT (the old centred frame), red
      B4 nothing threw
    Run: node gates/slop_hunt_fight_gate.js [--static]      (about two minutes; --static: the words only, seconds) */
 'use strict';
@@ -141,8 +143,33 @@ function pitLeg(cw, fh) {
     await page.evaluate(() => { window.__FOVER_PLANT = true; }); await wait(1200); const phP = await phoneRead(); await page.evaluate(() => { window.__FOVER_PLANT = false; });
     check(!!ph0 && ph0.fover && !ph0.jobs && !ph0.feed && !ph0.two && phP && (phP.feed || phP.two || phP.jobs), 'B3', 'THE MAP WAITS FOR THE MAP: over the finished fight the phone ' + JSON.stringify(ph0) + '; planted: ' + JSON.stringify(phP) + ' (the map\'s face back: caught)');
   } catch (e) { errs.push('gate: ' + String(e).slice(0, 200)); }
-  check(errs.length === 0, 'B4', 'nothing threw' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
   await d.close();
+  /* B5 HIS MEN STAY ON THE GLASS: the Mob's pit on his phone upright (a pool wider than the glass at the far stop): at his first turn after
+     FIGHT his own men stand whole on the glass (the fight's own stillOff measure); planted (window.__HIS_MEN_PLANT, the old centred frame
+     past the bell): they are off it */
+  {
+    const pit = async (plant) => { const d2 = await drive.open({ profile: 'phone_portrait', fog: false, engage: false }); const p2 = d2.page, f2r = d2.fr, out = { off: null, n: 0 };
+      p2.on('pageerror', e => errs.push(String(e).slice(0, 200)));
+      try {
+        await f2r.waitForFunction(() => window.LOOP && LOOP.start && LOOP.start.company && typeof loopDay === 'function' && window.BohemiaArena && BohemiaArena.ready(), null, { timeout: 180000 });
+        await p2.waitForTimeout(2000);
+        await f2r.evaluate(() => { try { if (LOOP.open) loopClose(); } catch (e) {} try { travelStop(); } catch (e) {} DAY.day = 52; });   /* his late save's day: the pit's card is the four hyenas that found it */
+        await f2r.evaluate(() => { const t = BohemiaArena.today('Mob', loopDay()); return arenaFight({ card: t.card, men: (LOOP.start.company || []).slice(0, 3).map(m => m.name) }, 'Mob'); });
+        let f2 = null; for (let i = 0; i < 200 && !f2; i++) { const h = await p2.$('#fightFrame'), c = h && await h.contentFrame(); if (c && await c.evaluate(() => typeof FIGHT !== 'undefined' && FIGHT.S && FIGHT.S.board && UI.board).catch(() => false)) f2 = c; else await p2.waitForTimeout(400); }
+        if (!f2) return out;
+        if (plant) await f2.evaluate(() => { window.__HIS_MEN_PLANT = true; });
+        await p2.waitForFunction(() => !window.NFC || NFC.state === 'off', null, { timeout: 30000 }).catch(() => {}); await p2.waitForTimeout(2000);
+        await p2.evaluate(() => { const b = document.querySelector('#bohphone .fgo'); if (b) b.click(); });
+        for (let i = 0; i < 60; i++) { await p2.waitForTimeout(250); if (await f2.evaluate(() => { const u = FIGHT.current(); return !!u && u.side === 'you' && !UI.anim.length && !UI.glide && !FIGHT.S.deploy; }).catch(() => false)) break; }
+        await p2.waitForTimeout(1500);
+        const r = await f2.evaluate(() => { const mine = FIGHT.S.units.filter(u => u.side === 'you' && FIGHT.onField(u)); return { n: mine.length, them: FIGHT.S.units.filter(u => u.side === 'them').map(u => u.kind).join(','), w: FIGHT.S.w, off: stillOff(mine.map(u => ({ x: u.x, y: u.y, id: u.id }))).length, wide: !allFramed() }; });
+        Object.assign(out, r);
+      } catch (e) { errs.push('pit: ' + String(e).slice(0, 160)); }
+      await d2.close(); return out; };
+    const now = await pit(false), was = await pit(true);
+    check(now.n > 0 && now.off === 0 && was.off > 0, 'B5', 'HIS MEN STAY ON THE GLASS: the pit upright (' + now.them + ' on ' + now.w + ' tiles), a fight wider than the glass (' + now.wide + '): at his first turn ' + now.off + ' of his ' + now.n + ' men off the glass; planted, the old centred frame: ' + was.off + ' of ' + was.n + ' off (caught)');
+  }
+  check(errs.length === 0, 'B4', 'nothing threw' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
   console.log('\n' + pass + ' passed / ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
 })();

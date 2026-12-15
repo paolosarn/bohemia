@@ -136,8 +136,9 @@ async function stallWalk(b, prof, plant) {
   } catch (e) { o.err = e && e.message; }
   o.errs = errs.filter(e => !/ResizeObserver/.test(e)); await ctx.close(); srv.close(); return o;
 }
+/* RE-AIMED 12/15 by STORE FIVE (VAMILY rule 659(d): 'idk why there are two duct tape buttons'): the stall's supplies are four rows (food, meds, rounds, tape), the stack's row gone */
 function judgeStall(o) { const bad = []; if (o.err || o.open !== 'stall') return { good: false, bad: [o.err || 'the tap opened ' + o.open], said: '' };
-  if (o.rows < 5 || o.trade < 1) bad.push(o.rows + ' goods and ' + o.trade + ' trade goods stand in it'); if (o.over > 1) bad.push('the sheet runs ' + o.over + ' px past its box'); if (!o.hint) bad.push('the line that says how to buy is off the glass');
+  if (o.rows < 4 || o.trade < 1) bad.push(o.rows + ' goods and ' + o.trade + ' trade goods stand in it'); if (o.over > 1) bad.push('the sheet runs ' + o.over + ' px past its box'); if (!o.hint) bad.push('the line that says how to buy is off the glass');
   if (o.off.length) bad.push('off the glass: ' + o.off.join(', ')); if (o.lap.length) bad.push(o.lap.slice(0, 2).join('; ')); if (o.minTap < 44) bad.push('a button is ' + o.minTap + ' px');
   return { good: !bad.length, bad, said: o.rows + ' goods, ' + o.trade + ' trade good, the sheet ' + o.cls.replace(/^on stalling /, '') }; }
 /* L6: THE SMITH WITH A FULL BAG (UI FIVE 11/21, ask row 653, FOUND BY EYES 11/20: 'Caravans' smith ODELL HATCHER says "Everybody

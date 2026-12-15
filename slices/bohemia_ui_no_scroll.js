@@ -457,6 +457,13 @@
     + C + ' .setslide{min-width:0}' + C + ' .setslide input{min-width:0;width:100%}'
     + C + ' .setnum,' + C + ' .setslide span{font-size:11px!important}' 
     + C + ' .setrow #setcalib{margin:0 0 0 4px!important;flex:none;min-height:0}'   /* SLOP HUNT SCREENS: inside its row, beside the bars */
+    /* SLOP HUNT SCREENS 12/15 (ask row 1250, find S10): THE KEYS ARE ONE SHORT BAND ACROSS THE CARD. On his 1920 laptop the keys list was
+       one grid item two places wide and twenty rows tall, so its grid row stretched: the left half of the card stood empty beside it,
+       BACK TO THE GAME dangled alone at the bottom, and the list's last lines ran over each other. Now it takes the card's whole width,
+       four pairs to a line (five lines, not twenty), above SAVE, QUIT and BACK TO THE GAME */
+    + C + ' #setkeys{grid-column:1 / -1;min-height:0;align-items:flex-start}'
+    + C + ' #setkeys .setkeylist{grid-template-columns:repeat(4,max-content minmax(0,1fr));column-gap:8px;row-gap:3px}'
+    + C + ' #setkeys .setkeylist span{line-height:1.2;overflow-wrap:anywhere}'
     + C + ' #setcalib{grid-column:span 1;min-height:40px;max-height:44px;display:flex;align-items:center;gap:6px;overflow:hidden}' + C + ' #setcalib canvas{flex:none;height:32px!important}' + C + ' #setcalib span{line-height:1.1!important}' + C + ' #setcalib span{font-size:11px!important;line-height:1.2}' + C + ' #setcalib canvas{height:36px!important;width:auto!important}'
     + C + ' [id$=say]{font-size:11px!important;line-height:1.25}'
     + C + ' #setdiffsay{grid-column:span 2;font-size:11px!important;line-height:1.2;margin:0!important}'
@@ -491,7 +498,7 @@
      scattered them. One order, read top to bottom: the sound, the screen, the fight, the phone, the game. A row nobody named here keeps
      its place among the others, before the phone. Moved only when the order is wrong (a sorted card is never touched) */
   var U17_ORDER = ['setvol', 'setmusic', 'setamb', 'setsfx', 'setmute', 'setui', 'setbright', 'setcalib', 'setflash', 'setmotion', 'setshake',
-    'setdiff', 'setdiffsay', 'setcams', 'setcamssay', 'setenc', 'setphone', 'setsave', 'setvote', 'setcrisis', 'setkeys', 'setclose'];
+    'setdiff', 'setdiffsay', 'setcams', 'setcamssay', 'setenc', 'setphone', 'setkeys', 'setsave', 'setvote', 'setcrisis', 'setclose'];   /* SLOP HUNT SCREENS (find S10): the keys' band before the game's own row, so SAVE, QUIT and BACK end the card together */
   function u17Rank(n, seth) {
     if (n === seth) return -1;
     for (var i = 0; i < U17_ORDER.length; i++) { var id = U17_ORDER[i]; if (n.id === id || (n.querySelector && n.querySelector('#' + id))) return i; }

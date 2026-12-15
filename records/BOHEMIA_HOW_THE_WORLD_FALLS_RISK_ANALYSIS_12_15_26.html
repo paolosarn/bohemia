@@ -1,0 +1,198 @@
+<title>How the world falls</title>
+<meta name="claude:search" content="A dark, desert-night explainer that tests a game's economic-apocalypse backstory against real-world numbers. Eight dominoes (the dollar, an AI bubble, wars, shipping, oil, fertilizer, food) fall when tapped and show the odds as separate bad luck versus a chain. Includes a twelve-month timeline, a death-toll reality check and two real case studies. Also called a risk analysis, a collapse scenario or a domino chart.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#160c0a;--bg2:#221310;--ink:#f1e8da;--dim:#b9a58e;--sand:#c9a77c;--red:#ff4b3e;--bone:#efe6d6;--bone2:#cdbfa8;--line:#3a2520}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2{font-family:"Special Elite",Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 12px}
+h1{font-size:clamp(36px,7vw,56px)}
+h2{font-size:clamp(28px,4.5vw,40px)}
+p{margin:0 0 12px;max-width:68ch}
+.lede{color:var(--dim);font-size:17px}
+.hero{background:linear-gradient(#0b0605,#2a1410 60%,#3b1a12);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);padding-bottom:0}
+.stage{position:relative;height:clamp(230px,38vw,330px);margin-top:18px;overflow:hidden}
+.stage svg{position:absolute;inset:auto 0 0 0;width:100%;height:60%}
+.row{position:absolute;left:0;right:12%;bottom:14%;display:flex;gap:clamp(4px,1.2vw,12px);align-items:flex-end;height:70%}
+.dom{flex:1;height:100%;max-width:70px;border:0;padding:0;cursor:pointer;background:none;transform-origin:100% 100%;transition:transform .45s cubic-bezier(.5,0,.75,0)}
+.dom.down{transform:rotate(64deg)}
+.face{height:100%;border-radius:7px;background:linear-gradient(100deg,var(--bone),var(--bone2));box-shadow:inset -4px 0 0 rgba(0,0,0,.18),6px 8px 0 rgba(0,0,0,.35);display:grid;grid-template-rows:1fr 2px auto;overflow:hidden}
+.face b{writing-mode:vertical-rl;transform:rotate(180deg);font:800 clamp(11px,1.6vw,15px)/1 Inter,sans-serif;color:#2a1410;margin:auto;letter-spacing:.02em}
+.face i{background:#2a1410;opacity:.6}
+.face span{font:600 13px/1 Inter,sans-serif;color:#7a2018;padding:6px 0 8px;text-align:center}
+.dom.on .face{background:linear-gradient(100deg,#ffd9cf,#e7a597)}
+.dom:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+button.b{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--sand);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+button.b.go{background:var(--red);border-color:var(--red);color:#1a0806}
+.odds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.odds div{background:var(--bg2);border-radius:12px;padding:14px 16px}
+.odds small{display:block;color:var(--dim);font-size:14px}
+.odds strong{display:block;font:400 clamp(28px,5vw,44px)/1.1 "Special Elite",serif}
+.odds .hot strong{color:var(--red)}
+.fact{margin-top:14px;background:var(--bg2);border-left:3px solid var(--red);border-radius:0 12px 12px 0;padding:14px 16px;min-height:96px}
+.fact h3{margin:0 0 6px;font-size:18px}
+.fact p{margin:0;color:var(--ink)}
+.note{color:var(--dim);font-size:14px;margin-top:10px}
+.steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;background:var(--bg2);border-radius:12px;padding:12px 16px}
+.steps em{font-style:normal;font-family:"Special Elite",serif;color:var(--red);font-size:18px}
+.bars{display:grid;gap:12px;margin-top:18px}
+.bar{display:grid;gap:4px}
+.bar .t{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px}
+.bar .t b{font-family:"Special Elite",serif;font-weight:400;font-size:18px}
+.bar .tr{height:14px;background:var(--bg2);border-radius:7px;overflow:hidden}
+.bar .f{height:100%;background:var(--sand);border-radius:7px}
+.bar.nuke .f{background:var(--red)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
+.card{background:var(--bg2);border-radius:14px;padding:18px}
+.card h3{font-family:"Special Elite",serif;font-weight:400;font-size:26px;margin:0 0 8px}
+.big{font:400 clamp(34px,6vw,52px)/1 "Special Elite",serif;color:var(--red);margin:6px 0 4px}
+.vegas{background:var(--bg2)}
+.vegas ul{padding-left:20px;margin:10px 0 14px}
+.vegas li{margin-bottom:6px}
+.src{font-size:14px;color:var(--dim)}
+.src a{color:var(--sand)}
+.src li{margin-bottom:4px}
+@media(max-width:600px){.steps li{grid-template-columns:minmax(0,1fr);gap:2px}.odds{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.dom{transition:none}}
+</style>
+
+<section class="band hero">
+ <div class="wrap">
+  <h1>How the world falls</h1>
+  <p class="lede">Your crash, tested against real numbers. Every link is a domino. Tap one, or push the first and watch.</p>
+  <div class="stage" aria-label="Eight dominoes standing in a row in the desert at night">
+   <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120 L120 70 L230 105 L360 40 L470 95 L560 60 L700 110 L820 55 L1000 100 L1000 200 L0 200Z" fill="#4a2318"/>
+    <path d="M0 150 L150 115 L300 140 L480 105 L640 140 L800 112 L1000 135 L1000 200 L0 200Z" fill="#331811"/>
+    <g fill="#140907"><rect x="860" y="100" width="18" height="60"/><rect x="882" y="80" width="14" height="80"/><rect x="900" y="112" width="26" height="48"/><rect x="930" y="60" width="8" height="100"/><rect x="942" y="95" width="22" height="65"/><rect x="968" y="118" width="32" height="42"/></g>
+    <ellipse cx="930" cy="160" rx="120" ry="18" fill="#ff4b3e" opacity=".12"/>
+    <rect x="0" y="165" width="1000" height="35" fill="#1c0d0a"/>
+   </svg>
+   <div class="row" id="row"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="ctl"><button class="b go" id="push">Push the first one</button><button class="b" id="reset">Stand them up</button></div>
+  <div class="odds">
+   <div><small>If these were separate bad luck</small><strong id="dice">1 in 7</strong></div>
+   <div class="hot"><small>As dominoes, each one pushing the next</small><strong id="dom">1 in 7</strong></div>
+  </div>
+  <div class="fact" id="fact"><h3>Tap a domino</h3><p>Each one shows real proof that it can fall, and how much likelier it gets once the one before it has fallen.</p></div>
+  <p class="note">The percentages are my rough guesses for the next ten years, not science. The facts under them are real and sourced at the bottom. The point is the gap between the two numbers: connected systems fail together. That gap is your locked lore, the collapse was "correlated, not coincidental."</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>If the ships stop for twelve months</h2>
+  <p class="lede">What happens, in order, when the oceans close for a year.</p>
+  <ol class="steps">
+   <li><em>Days 1 to 3</em><span>Oil prices double or triple. People panic-buy and grocery stores, which hold only a few days of food, go empty. A writer put it this way in 1906: there are only nine meals between mankind and anarchy.</span></li>
+   <li><em>Weeks 2 to 3</em><span>America's emergency oil would last about two to three weeks of normal use. But America pumps most of its own oil. Japan, Korea, India and Europe get hit first and worst.</span></li>
+   <li><em>Month 2</em><span>Blackouts wherever power runs on shipped fuel. Sri Lanka in 2022 ran out of dollars, couldn't buy fuel, and cut the power for hours every day.</span></li>
+   <li><em>Month 3</em><span>Spring planting with no fertilizer, no diesel, no spare parts. When Sri Lanka stopped fertilizer, its rice crop fell about 40% in one season.</span></li>
+   <li><em>Months 4 to 6</em><span>The world's grain piles run low. Countries that buy food from far away run out first: Egypt is the world's biggest wheat buyer, Japan grows under 40% of its own calories.</span></li>
+   <li><em>Months 6 to 12</em><span>Harvests come in 15% to 48% smaller once farms lose fuel, fertilizer and machine parts, according to a 2024 study. Famine hits wherever food has to travel to reach people.</span></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Would billions die in one year?</h2>
+  <p class="lede">Only with nukes. Each bar step is ten times bigger than the last, so the small ones still show.</p>
+  <div class="bars" id="bars"></div>
+  <p class="note">Your canon says the crash was "debt, not bombs." So no nuclear winter. Without bombs, my rough guess for one year of stopped ships is tens of millions to a few hundred million dead, mostly in countries that import their food. It climbs toward billions only if it lasts years and nobody shares. Most food never crosses a border: about three quarters is eaten in the country that grew it.</p>
+ </div>
+</section>
+
+<section class="band vegas">
+ <div class="wrap">
+  <h2>Why Vegas starves when America doesn't</h2>
+  <p class="lede">This is the hole I'd poke first, and the answer makes your game stronger.</p>
+  <p>America grows far more food than it eats and pumps most of its own oil. In a world where the ships stop, America is one of the best places to be. So why does Las Vegas starve?</p>
+  <ul>
+   <li>About 2.3 million people live in a desert that grows almost nothing.</li>
+   <li>Its food rides trucks about 270 miles up I-15 from Southern California.</li>
+   <li>About 90% of its water comes from one lake, Lake Mead.</li>
+   <li>When the dollar dies, nobody drives a truck for dead money.</li>
+  </ul>
+  <p><strong>The food still exists. The money to move it doesn't.</strong> That is exactly what happened in Bengal in 1943: food existed, war took the ships, prices tripled, and 2 to 3 million people starved anyway. It is why batteries become money in your game. Bohemia is an economic apocalypse, not a food apocalypse, and history backs you up.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Same shock, two endings</h2>
+  <p class="lede">In 1991 the Soviet Union fell. Two countries lost their cheap oil and help almost overnight.</p>
+  <div class="split">
+   <div class="card"><h3>Cuba</h3><div class="big">5 kg</div><p>Each adult lost about this much. Food fell from about 2,900 to about 1,860 calories a day. People rode bikes, grew food in the city and shared. Very few starved.</p></div>
+   <div class="card"><h3>North Korea</h3><div class="big">~1 million</div><p>Dead, most likely (guesses run from 240,000 to 3.5 million). Farms ran on Soviet fuel and fertilizer. The rulers hid it, fed the army first and would not share.</p></div>
+  </div>
+  <p class="note">The shock was the same. What people and rulers did next decided who lived. That is the warning under your whole backstory.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap src">
+  <h2 style="color:var(--ink)">Sources</h2>
+  <ul>
+   <li><a href="https://www.imf.org/en/blogs/articles/2025/10/01/dollars-share-of-reserves-held-steady-in-second-quarter-when-adjusted-for-fx-moves">IMF, the dollar's share of world reserves (2025 to 2026)</a></li>
+   <li><a href="https://www.eia.gov/todayinenergy/detail.php?id=65504">US Energy Information Administration, the Strait of Hormuz (2024)</a></li>
+   <li><a href="https://www.coface.com/news-economy-and-insights/houthi-attacks-in-the-red-sea-why-maritime-trade-is-still-not-smooth-sailing">Coface, Red Sea attacks and Suez traffic (2024)</a></li>
+   <li><a href="https://www.airandspaceforces.com/not-prepared-major-war-commission-slams-us-defense-strategy/">Commission on the National Defense Strategy, "not prepared" (2024)</a></li>
+   <li><a href="https://www.energy.gov/ceser/strategic-petroleum-reserve-9">US Department of Energy, the Strategic Petroleum Reserve</a></li>
+   <li><a href="https://ourworldindata.org/how-many-people-does-synthetic-fertilizer-feed">Our World in Data, how many people fertilizer feeds (Erisman 2008)</a></li>
+   <li><a href="https://www.fsinplatform.org/sites/default/files/resources/files/GRFC2023-country-srilanka.pdf">Global Report on Food Crises, Sri Lanka (2023)</a></li>
+   <li><a href="https://allfed.info/research/publications-and-reports/peer-reviewed/the-fragile-state-of-industrial-agriculture-estimating-crop-yield-reductions-in-a-global-catastrophic-infrastructure-loss-scenario">Moersdorf and others, crop yields after a loss of industry (2024)</a></li>
+   <li><a href="https://www.rutgers.edu/index%2Ephp/news/nuclear-war-would-cause-global-famine-and-kill-billions-rutgers-led-study-finds">Xia and others, nuclear war and famine, Nature Food (2022)</a></li>
+   <li><a href="https://www.ucd.ie/economics/t4media/WP10_21.pdf">Ó Gráda, the Bengal famine of 1943</a></li>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/17881386/">Franco and others, Cuba's crisis and weight loss (2007)</a></li>
+   <li><a href="https://www.wilsoncenter.org/article/how-did-the-north-korean-famine-happen">Wilson Center, the North Korean famine</a></li>
+  </ul>
+ </div>
+</section>
+
+<script>
+{
+const D=[
+ {k:'DOLLAR',t:'The dollar breaks',a:.15,c:.15,f:'The dollar is about 57% of the money the world keeps in savings (IMF, early 2026), down from about 71% in 2000. America now pays about as much interest on its debt as it spends on its whole military. Every top currency in history lost its crown: Spain’s, the Dutch guilder, Britain’s pound. My guess for a 1970s-size dollar crisis in ten years: 15%.'},
+ {k:'AI',t:'The AI bubble pops',a:.40,c:.70,f:'When the internet bubble popped in 2000, tech stocks fell 78%. Today the AI giants pass the same money in a circle: the chip maker pays the AI lab, the AI lab pays the cloud company, the cloud company buys chips. Alone, my guess is 40%. Pushed by a dollar crisis, 70%.'},
+ {k:'WAR',t:'War over Taiwan',a:.10,c:.20,f:'A broke, distracted America looks like an open window to its rivals, and that is when they test it. Nearly half of the world’s container ships sail through the Taiwan Strait, and Taiwan makes most of the world’s best chips. Alone 10%, pushed 20%.'},
+ {k:'WARS',t:'Two or three wars at once',a:.03,c:.35,f:'In 2024 a panel picked by Congress said America is “not prepared” to fight in more than one place at once. If war one starts, Russia in Europe, Iran in the Gulf or North Korea can move while America is busy. Alone 3%, pushed 35%.'},
+ {k:'SHIPS',t:'The ships stop',a:.05,c:.60,f:'One strait, Hormuz, carries about a fifth of all the oil the world uses (US Energy Information Administration, 2024). About 150 attacks on ships in the Red Sea in 2024 cut container traffic through Suez by about 90%. A navy fighting three wars cannot guard every sea. Alone 5%, pushed 60%.'},
+ {k:'OIL',t:'Oil and power fail',a:.03,c:.70,f:'America’s emergency oil is about two to three weeks of what it burns. Sri Lanka ran out of dollars in 2022, could not buy fuel, and cut the power for hours every day. Alone 3%, pushed 70%.'},
+ {k:'FERTILIZER',t:'Fertilizer stops',a:.02,c:.80,f:'Fertilizer made from natural gas feeds about half of everyone alive (Erisman, 2008). When Sri Lanka stopped using it, its rice crop fell about 40% in one season. Alone 2%, pushed 80%.'},
+ {k:'FOOD',t:'Food stops reaching people',a:.02,c:.75,f:'Bengal, 1943: there was food. But war took the ships and money lost its worth. Prices tripled and 2 to 3 million people starved anyway. Alone 2%, pushed 75%.'}
+];
+const row=document.getElementById('row'),fact=document.getElementById('fact'),dice=document.getElementById('dice'),dom=document.getElementById('dom');
+row.innerHTML=D.map((d,i)=>`<button class="dom" id="d${i}" aria-label="${d.t}"><div class="face"><b>${d.k}</b><i></i><span>${Math.round(d.c*100)}%</span></div></button>`).join('');
+const els=[...row.children];
+function one(p){const n=1/p;if(n<1.5)return 'almost sure';let s;if(n>=1e9)s=Math.round(n/1e9)+' billion';else if(n>=1e6)s=Math.round(n/1e6)+' million';else if(n>=1e4)s=Math.round(n/1e3)+',000';else if(n>=100)s=String(Math.round(n/10)*10);else s=String(Math.round(n));return '1 in '+s}
+function show(k){let a=1,c=1;for(let i=0;i<=k;i++){a*=D[i].a;c*=(i?D[i].c:D[i].a)}dice.textContent=one(a);dom.textContent=one(c);const d=D[k];fact.innerHTML='<h3></h3><p></p>';fact.firstChild.textContent=(k+1)+'. '+d.t;fact.lastChild.textContent=d.f;els.forEach((e,i)=>e.classList.toggle('on',i===k))}
+function fall(k){els.forEach((e,i)=>e.classList.toggle('down',i<=k));show(k)}
+let timer=null;
+els.forEach((e,i)=>e.addEventListener('click',()=>{clearInterval(timer);fall(i)}));
+document.getElementById('push').addEventListener('click',()=>{clearInterval(timer);let k=0;fall(0);timer=setInterval(()=>{k++;if(k>=D.length){clearInterval(timer);return}fall(k)},900)});
+document.getElementById('reset').addEventListener('click',()=>{clearInterval(timer);els.forEach(e=>e.classList.remove('down','on'));dice.textContent=one(D[0].a);dom.textContent=one(D[0].a);fact.innerHTML='<h3>Tap a domino</h3><p>Each one shows real proof that it can fall, and how much likelier it gets once the one before it has fallen.</p>'});
+dice.textContent=one(D[0].a);dom.textContent=one(D[0].a);
+const B=[
+ {t:'Nuclear war, America and Russia',v:5e9,s:'5+ billion',n:1},
+ {t:'Nuclear war, India and Pakistan',v:2e9,s:'2+ billion',n:1},
+ {t:'Bengal 1943: war, prices, no ships',v:2.5e6,s:'2 to 3 million'},
+ {t:'North Korea 1990s: Soviet oil and aid stopped',v:1e6,s:'about 1 million'},
+ {t:'Cuba 1990s: Soviet oil stopped',v:1e3,s:'very few'}
+];
+const lo=Math.log10(500),hi=Math.log10(1e10);
+document.getElementById('bars').innerHTML=B.map(b=>`<div class="bar${b.n?' nuke':''}"><div class="t"><span>${b.t}</span><b>${b.s}</b></div><div class="tr"><div class="f" style="width:${Math.max(3,(Math.log10(b.v)-lo)/(hi-lo)*100).toFixed(1)}%"></div></div></div>`).join('');
+}
+</script>

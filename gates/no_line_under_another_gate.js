@@ -29,7 +29,7 @@ function probe(shape) {
 }
 for (const [n, shape] of [['S1 upright', 'phone_portrait'], ['S2 on its side', 'phone_landscape']]) {
   const r = probe(shape), s = r.strip || {}, said = (s.kids || []).find(k => k.cls === 'ss-said');
-  leg(!r.error && r.tapped && /^Bought\./.test(r.strip && r.strip.said || '') && said && said.given >= said.need && !(s.squeezed || []).length && !(s.over || []).length && !(s.cutAtTheFoot || []).length && !(r.errors || []).length && r.boxSelected === (s.box || [])[2],
+  leg(!r.error && r.tapped && /^Bought\b/.test(r.strip && r.strip.said || '')   /* RE-AIMED 12/15 (STORE FIVE, rule 659: the strip says what was bought and for how much, 'Bought a night of food and water for 3 batteries. You have 22 nights of food.') */ && said && said.given >= said.need && !(s.squeezed || []).length && !(s.over || []).length && !(s.cutAtTheFoot || []).length && !(r.errors || []).length && r.boxSelected === (s.box || [])[2],
     '*** ' + n + ' ***: after a buy at the stall the said line is whole; no line squeezed, none over another, none past the box; the box the same height before and after the buy (nothing under his finger moves: THE WAGON AND THE SIX C4)',
     r.error || JSON.stringify({ boxSelected: r.boxSelected, box: s.box, kids: (s.kids || []).map(k => k.cls + ' ' + k.given + '/' + k.need), squeezed: s.squeezed, over: s.over, cut: s.cutAtTheFoot }));
 }
