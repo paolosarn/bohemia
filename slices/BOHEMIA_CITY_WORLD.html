@@ -29605,6 +29605,292 @@ var VB_COL = { floor: vbHex('#72706f'), fan: vbHex('#766966'), low: vbHex('#605a
   high: vbHex('#3b3a3a'), crest: vbHex('#9a9897'), brush: vbHex('#55594e'), pebble: vbHex('#92908f'),
   road: vbHex('#3d3933'), shoulder: vbHex('#595757'), water: vbHex('#465f79'), shore: vbHex('#bbbab8'),
   playa: vbHex('#c3c2c1'), haze: vbHex('#727170') };
+/* ==== __THE_SOLAR_SIDE__ (SOLAR ONE 12/15/26, VAMILY rule 647, ask row 1183; records/BOHEMIA_SOLAR_ONE_THE_SOLAR_SIDE_AND_THE_BIG_COURSE_
+   12_15_26.md). PAOLO 12/15: 'one side of the, like, of Vegas is going to be, like, all solar panels... Bohemia is, like, on the border
+   of that... I want to see way more flat land on the side of the map that the solar panels are on... make the solar panels look good
+   when it's on the map any way you got to... realistic and, like, maybe a couple don't work, but, like, a lot still do'.
+   MEASURED BEFORE, on his late save: the land past the valley was the painter's own basin-and-range noise on every side, ridges right
+   up to the city's south edge, and 'ELDORADO SOLAR' was a word over plain grey desert; the real land under it (WORLD's file) carried a
+   190-block blob of panels nobody drew. NOW the real land carries THE SOLAR SIDE (tools/bohemia_world_region.py solar_side): the lobe
+   south of the valley flattened (the McCullough's north half, 1,650 blocks of hills), 48 fenced plants on it, the collector yard and
+   the lines out. The bake carves the lobe flat (a soft four-block shore up into the ranges round it) and paints each plant its mean
+   colour; the view (vbView, one sample a phone pixel) paints them close up from vbSolarAt: fixed racks in east-west rows tilted south
+   (the glass catching the sky at the high edge, the frame, the shadow), or trackers in north-south rows frozen where the power died;
+   a gravel road inside the fence and every two blocks, a concrete pad and its inverter at the crossings, a chain-link fence round
+   each plant, its substation yard on its north fence (transformers in rows, the control house), feeders along the gaps, the spine,
+   the trunks to the city, the dam and Ivanpah on lattice towers that stand up. Wear by plant (worn): rows dusty, cracked, down or taken,
+   most still clean; the nearer the city the more taken; the two nearest plants STRIPPED, the glass gone and the posts left standing in
+   their rows (analog horror at the source: a field of grave markers in the order the panels stood). Level of detail by the phone's
+   own pixels a block (ppb): the plant's mean colour far out, the roads and the fence from a few pixels a block, the rows from twelve. */
+function vbFr(x){ return x - Math.floor(x); }   /* a fraction that stays 0..1 for a negative block too (a mirrored map's west is negative) */
+var VB_SOL = { on: true, rows: 10,
+  glassTop: vbHex('#56647a'), glass: vbHex('#2f394b'), glassLow: vbHex('#222936'), frame: vbHex('#a4a6a9'), frameLow: vbHex('#3c3f44'),
+  shadow: vbHex('#3b3937'), under: vbHex('#5e5b58'), gravel: vbHex('#8f8b85'), fence: vbHex('#454240'), post: vbHex('#2e2c2a'),
+  dust: vbHex('#8a8277'), crack: vbHex('#c9ced4'), yard: vbHex('#7e7b76'), box: vbHex('#55575b'), boxTop: vbHex('#9c9ea2'),
+  house: vbHex('#a8a39a'), pad: vbHex('#9a968f'), pylon: vbHex('#2a2928'), pylonTop: vbHex('#77797c'), wire: vbHex('#262524'), track: vbHex('#83786a') };
+/* the solar side made ready once a bake: each plant's mean colour, and the lines cut into segments, listed by block (CSR) */
+function vbSolarPrep(so, D, K, sd){
+  if (!so || !so.lobe || so.lobe.length !== D * D) return null;
+  var C = VB_SOL, i, j, x;
+  function mix(a, b, t){ return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  var glassMean = mix(mix(C.glassTop, C.glassLow, 0.5), C.glass, 0.5);
+  var plants = (so.plants || []).map(function (p) {
+    var q = {}; for (var k in p) q[k] = p[k];
+    var g = mix(glassMean, C.dust, Math.min(0.7, (p.worn || 0) * 0.55));
+    var mean = [0, 0, 0], parts = p.stripped ? [[C.under, 0.86], [C.post, 0.08], [C.gravel, 0.06]]
+      : [[g, 0.5], [C.frame, 0.03], [C.shadow, 0.08], [C.under, 0.31], [C.gravel, 0.08]];
+    parts.forEach(function (pp) { for (var z = 0; z < 3; z++) mean[z] += pp[0][z] * pp[1]; });
+    q.mean = mean; q.phase = vbHash(p.id, 3, sd + 901) * 7; q.ew = p.rows !== 'ns';
+    return q; });
+  var segs = [], lists = {};
+  function add(kk, si){ if (kk < 0 || kk >= D * D) return; (lists[kk] || (lists[kk] = [])).push(si); }
+  (so.lines || []).forEach(function (l) {
+    var trunk = (l.kv || 0) >= 200 && !/^FEEDER|SPINE/.test(l.name || ''), spine = /SPINE/.test(l.name || ''), along = 0;
+    for (i = 0; i < l.pts.length - 1; i++) {
+      var a = l.pts[i], b = l.pts[i + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]); if (len < 1e-6) continue;
+      segs.push({ ax: a[0], ay: a[1], bx: b[0], by: b[1], len: len, l2: len * len, off: along, trunk: trunk, spine: spine, drop: false, gap: trunk ? 0.95 : 0.55 });
+      along += len;
+      var x0 = Math.floor(Math.min(a[0], b[0]) - 0.6), x1 = Math.floor(Math.max(a[0], b[0]) + 0.6), y0 = Math.floor(Math.min(a[1], b[1]) - 0.6), y1 = Math.floor(Math.max(a[1], b[1]) + 0.6);
+      for (j = y0; j <= y1; j++) for (x = x0; x <= x1; x++) add((j + K) * D + (x + K), segs.length - 1);
+    }
+  });
+  /* the plants' drops to their feeder: a short line from the substation's yard to the feeder over the gap */
+  plants.forEach(function (p) { if (!p.subTo) return; var a = [p.sub[0] + 0.5, p.sub[1] + 0.3], b = p.subTo, len = Math.hypot(b[0] - a[0], b[1] - a[1]); if (len < 0.05) return;
+    segs.push({ ax: a[0], ay: a[1], bx: b[0], by: b[1], len: len, l2: len * len, off: 0, trunk: false, spine: false, drop: true, gap: 0.5 });
+    for (j = Math.floor(Math.min(a[1], b[1])); j <= Math.floor(Math.max(a[1], b[1])); j++) add((j + K) * D + (Math.floor(a[0]) + K), segs.length - 1); });
+  var off = new Int32Array(D * D + 1), n = 0, keys = Object.keys(lists).map(Number).sort(function (p, q) { return p - q; });
+  keys.forEach(function (kk) { n += lists[kk].length; });
+  var idx = new Int32Array(n), pos = 0, ki = 0;
+  for (var k2 = 0; k2 < D * D; k2++) { off[k2] = pos; if (ki < keys.length && keys[ki] === k2) { var L2 = lists[k2]; for (var q2 = 0; q2 < L2.length; q2++) idx[pos++] = L2[q2]; ki++; } }
+  off[D * D] = pos;
+  return { lobe: so.lobe, plant: so.plant, plants: plants, segs: segs, off: off, idx: idx, hub: so.hub, D: D, K: K, sd: sd, out: [0, 0, 0] };
+}
+/* a lattice tower's lift at (gu, gv), in blocks, 0 off every tower: the trunks' 500 kV towers stand tall, the feeders' poles low */
+function vbSolarLift(SP, gu, gv){
+  var bx = Math.floor(gu), by = Math.floor(gv); if (bx < -SP.K || by < -SP.K) return 0;
+  var k = (by + SP.K) * SP.D + (bx + SP.K), a0 = SP.off[k], a1 = SP.off[k + 1]; if (a0 === a1) return 0;
+  for (var i = a0; i < a1; i++) { var s = SP.segs[SP.idx[i]], vx = s.bx - s.ax, vy = s.by - s.ay, rx = gu - s.ax, ry = gv - s.ay;
+    var t = (rx * vx + ry * vy) / s.l2; if (t < -0.02 || t > 1.02) continue;
+    var hs = s.trunk ? 0.045 : 0.025, d = Math.abs(rx * vy - ry * vx) / s.len; if (d >= hs) continue;
+    var a = s.off + t * s.len, m = Math.abs(a - Math.round(a / s.gap) * s.gap);
+    if (m < hs) return s.trunk ? 0.42 * (1 - 0.5 * Math.max(d, m) / hs) : 0.16; }
+  return 0;
+}
+/* one row's colour at tt (0..1 across the row), into o: the shadow behind the high edge, the frame, the glass (the sky at the top),
+   the low frame, the ground under the next row's front; state 0 clean, 1 dusty, 2 cracked, 3 taken (posts), 4 down */
+function vbSolarRow(C, o, tt, ew, tilt, state, along){
+  var c;
+  if (state === 3) { c = (Math.abs(vbFr(along * 8) - 0.5) < 0.1 && tt > 0.28 && tt < 0.44) ? C.post : C.under; o[0] = c[0]; o[1] = c[1]; o[2] = c[2]; return; }
+  if (state === 4) tt = vbFr(tt + 0.27);
+  var gTop = (!ew && tilt > 0) ? 0.14 : 0.10, gBot = (!ew && tilt <= 0) ? 0.54 : 0.58;
+  if (tt < 0.07) c = (ew || tilt <= 0) ? C.shadow : C.under;
+  else if (tt < gTop) c = C.frame;
+  else if (tt < gBot) {
+    var u = (tt - gTop) / (gBot - gTop), A, B, f;
+    if (u < 0.35) { A = C.glassTop; B = C.glass; f = u / 0.35; } else { A = C.glass; B = C.glassLow; f = (u - 0.35) / 0.65; }
+    o[0] = A[0] + (B[0] - A[0]) * f; o[1] = A[1] + (B[1] - A[1]) * f; o[2] = A[2] + (B[2] - A[2]) * f;
+    if (!ew) { var T = tilt > 0 ? C.glassTop : C.glassLow, w = Math.abs(tilt) * 0.45; o[0] += (T[0] - o[0]) * w; o[1] += (T[1] - o[1]) * w; o[2] += (T[2] - o[2]) * w; }
+    return;
+  }
+  else if (tt < gBot + 0.06) c = C.frameLow;
+  else if (tt < gBot + 0.16) c = (ew || tilt > 0) ? C.shadow : C.under;
+  else c = C.under;
+  o[0] = c[0]; o[1] = c[1]; o[2] = c[2];
+}
+var VB_SOL_TMP = [0, 0, 0];
+/* the solar side's colour at (gu, gv) with ppb phone pixels a block; null where the ground is the land's own. The answer is SP.out,
+   one array reused: the caller reads it before it asks again */
+function vbSolarAt(SP, gu, gv, ppb){
+  var D = SP.D, K = SP.K, bx = Math.floor(gu), by = Math.floor(gv), k = (by + K) * D + (bx + K);
+  if (k < 0 || k >= D * D) return null;
+  var lo = SP.lobe[k]; if (!lo) return null;
+  var C = VB_SOL, sd = SP.sd, fx = gu - bx, fy = gv - by, px = 1 / (ppb > 0.5 ? ppb : 0.5), o = SP.out, c = null, have = false, t1;
+  var pi = SP.plant[k];
+  if (pi) {
+    var p = SP.plants[pi - 1], pid = p.id;
+    if (ppb < 5) c = p.mean;
+    else {
+      /* the fence and the perimeter road, on the plant's own outline (a neighbour block not of this plant is outside) */
+      var dE = 9;
+      if (SP.plant[k - D] !== pi && fy < dE) dE = fy; if (SP.plant[k + D] !== pi && 1 - fy < dE) dE = 1 - fy;
+      if (SP.plant[k - 1] !== pi && fx < dE) dE = fx; if (SP.plant[k + 1] !== pi && 1 - fx < dE) dE = 1 - fx;
+      var wF = px > 0.022 ? px : 0.022, lu = gu - p.x0, lv = gv - p.y0;
+      if (dE < wF) {
+        if (ppb > 60 && Math.abs(vbFr((gu + gv) * 12) - 0.5) < 0.12) c = C.post;
+        else if (ppb < 20) { o[0] = C.fence[0] * 0.65 + C.gravel[0] * 0.35; o[1] = C.fence[1] * 0.65 + C.gravel[1] * 0.35; o[2] = C.fence[2] * 0.65 + C.gravel[2] * 0.35; have = true; }
+        else c = C.fence;
+      }
+      else if (dE < wF + 0.08) c = C.gravel;
+      else if (bx === p.sub[0] && by === p.sub[1]) {
+        /* THE SUBSTATION: a fenced gravel yard on the plant's north fence, transformers in rows, the control house */
+        if (ppb < 14) c = C.boxTop;
+        else if (fx < 0.12 || fx > 0.88 || fy < 0.14 || fy > 0.86) c = C.gravel;
+        else if (Math.min(fx - 0.12, 0.88 - fx, fy - 0.14, 0.86 - fy) < (px > 0.015 ? px : 0.015)) c = C.fence;
+        else if (fx > 0.64 && fx < 0.82 && fy > 0.62 && fy < 0.80) c = C.house;
+        else { var cx = (fx - 0.2) / 0.14, cy = (fy - 0.24) / 0.2, ci = Math.floor(cx), cj = Math.floor(cy), ux = cx - ci, uy = cy - cj;
+          if (ci >= 0 && ci < 4 && cj >= 0 && cj < 2 && !(ci >= 3 && cj >= 1) && ux > 0.18 && ux < 0.78 && uy > 0.15 && uy < 0.7) c = uy < 0.38 ? C.boxTop : C.box;
+          else if (ppb > 40 && Math.abs(uy - 0.85) < (px * 2 > 0.03 ? px * 2 : 0.03)) c = C.wire;
+          else c = C.yard; }
+      }
+      else {
+        var a2 = lu % 2, b3 = lv % 3;
+        if (ppb >= 9 && ((lu > 0.6 && a2 < 0.085) || (lv > 0.6 && b3 < 0.07))) {
+          c = (ppb > 40 && lu > 0.6 && a2 < 0.085 && b3 > 1.42 && b3 < 1.62) ? ((b3 > 1.47 && b3 < 1.57 && a2 > 0.015 && a2 < 0.07) ? C.box : C.pad) : C.gravel;
+        } else {
+          /* THE ROWS: fixed racks in east-west rows tilted south; trackers in north-south rows, each group frozen at its own angle */
+          var ew = p.ew, cyc = (ew ? gv : gu) * C.rows + p.phase, ri = Math.floor(cyc), t = cyc - ri;
+          var along = ew ? gu : gv, si = Math.floor(along * 2), hh = vbHash(ri, si, sd + 900 + pid * 131);
+          var tilt = ew ? 0 : (vbHash(Math.floor(ri / 3), pid, sd + 907) * 2 - 1), w = p.worn || 0;
+          var state = p.stripped ? 3 : hh < w * 0.42 ? 1 : hh < w * 0.58 ? 2 : hh < w * 0.78 ? 3 : hh < w * 0.88 ? 4 : 0;
+          var dt = C.rows * px;
+          if (dt >= 0.9) { o[0] = p.mean[0]; o[1] = p.mean[1]; o[2] = p.mean[2]; }
+          else {
+            vbSolarRow(C, o, t, ew, tilt, state, along);
+            if (dt > 0.15) {
+              var T2 = VB_SOL_TMP, r0 = o[0], g0 = o[1], b0 = o[2];
+              vbSolarRow(C, T2, vbFr(t + dt * 0.33), ew, tilt, state, along); r0 += T2[0]; g0 += T2[1]; b0 += T2[2];
+              vbSolarRow(C, T2, vbFr(t - dt * 0.33), ew, tilt, state, along); r0 += T2[0]; g0 += T2[1]; b0 += T2[2];
+              var mf = vbSm(0.45, 0.9, dt);
+              o[0] = r0 / 3 + (p.mean[0] - r0 / 3) * mf; o[1] = g0 / 3 + (p.mean[1] - g0 / 3) * mf; o[2] = b0 / 3 + (p.mean[2] - b0 / 3) * mf;
+            }
+          }
+          if (state === 1) { o[0] = (o[0] + C.dust[0]) * 0.5; o[1] = (o[1] + C.dust[1]) * 0.5; o[2] = (o[2] + C.dust[2]) * 0.5; }
+          else if (state === 2 && ppb > 50 && vbHash(Math.floor(gu * 44), Math.floor(gv * 44), sd + 911) > 0.78) { o[0] += (C.crack[0] - o[0]) * 0.7; o[1] += (C.crack[1] - o[1]) * 0.7; o[2] += (C.crack[2] - o[2]) * 0.7; }
+          if (ppb > 90 && state !== 3 && vbFr((ew ? gu : gv) * 16) < 0.06) { o[0] += (C.glassTop[0] - o[0]) * 0.25; o[1] += (C.glassTop[1] - o[1]) * 0.25; o[2] += (C.glassTop[2] - o[2]) * 0.25; }   /* the module seams, close up */
+          var nb = 0.94 + 0.1 * vbHash(si, ri, sd + 913); o[0] *= nb; o[1] *= nb; o[2] *= nb; have = true;
+        }
+      }
+    }
+  }
+  else if (lo === 2) {
+    /* THE COLLECTOR YARD (the hub, the Eldorado office): the switchyard's gravel, bays of breakers and transformers, the bus overhead */
+    if (ppb < 8) c = C.boxTop;
+    else { var hx = vbFr(gu * 3), hy = vbFr(gv * 2.2);
+      c = (hx > 0.2 && hx < 0.62 && hy > 0.25 && hy < 0.7) ? (hy < 0.42 ? C.boxTop : C.box) : (Math.abs(hy - 0.12) < (px * 2 > 0.025 ? px * 2 : 0.025) ? C.wire : C.yard); }
+  }
+  if (c) { o[0] = c[0]; o[1] = c[1]; o[2] = c[2]; have = true; }
+  /* THE LINES, over whatever ground is under them: a track under the trunks, gravel along the feeders, the wires */
+  if (ppb >= 4) {
+    var a0 = SP.off[k], a1 = SP.off[k + 1];
+    for (var i = a0; i < a1; i++) { var s = SP.segs[SP.idx[i]], vx = s.bx - s.ax, vy = s.by - s.ay, rx = gu - s.ax, ry = gv - s.ay;
+      t1 = (rx * vx + ry * vy) / s.l2; if (t1 < -0.02 || t1 > 1.02) continue;
+      var d = Math.abs(rx * vy - ry * vx) / s.len;
+      if (ppb >= 30 && d < (px * 0.6 > 0.006 ? px * 0.6 : 0.006)) { c = C.wire; o[0] = c[0]; o[1] = c[1]; o[2] = c[2]; return o; }
+      if (!have) {
+        if ((s.trunk || s.spine) && d < 0.05 && ppb >= 10) { var hq = vbHash(Math.floor(gu * 20), Math.floor(gv * 20), sd + 917) * 0.4; o[0] = C.track[0] + (C.gravel[0] - C.track[0]) * hq; o[1] = C.track[1] + (C.gravel[1] - C.track[1]) * hq; o[2] = C.track[2] + (C.gravel[2] - C.track[2]) * hq; have = true; }
+        else if (!s.trunk && !s.drop && d < 0.07 && ppb >= 8) { o[0] = C.gravel[0]; o[1] = C.gravel[1]; o[2] = C.gravel[2]; have = true; }
+      }
+    }
+  }
+  return have ? o : null;
+}
+/* ==== end __THE_SOLAR_SIDE__ (the bake and the view call these) ==== */
+/* ==== __THE_ONE_BIG_COURSE__ (SOLAR ONE 12/15/26, VAMILY rule 650, ask row 1188; Paolo 12/15: 'I want to see like one big golf
+   course on the map, bro. That was huge. I haven't seen that.'). MEASURED BEFORE: the valley's one operational course (the 7/5
+   canon's golfOp) is three blocks by two with the street grid punched through it, a green speck nobody could find. NOW the real land
+   carries THE LAKE COURSE by LAKE BOHEMIA (tools/bohemia_world_region.py golf_course): eighteen holes, par 72, in six lanes of three,
+   13 x 14 blocks, KEPT GREEN by whoever holds the made lake's water (the record says why: realism and the 7/5 canon). Painted here
+   from its own geometry at every zoom, each feature's edge smoothed by the phone's own pixel (coverage, never a jagged texture): the
+   rough, the fairways mown in stripes with their doglegs, the tee boxes, the greens with their collar and the pin, the bunkers with
+   their lips, four ponds, the cart path, the trees between the lanes with their shadows, the clubhouse and its pool, the car park
+   with the members' cars in it, the driving range. The one green thing in a grey valley, a little too green: that is the horror. */
+var VB_GOLF = { on: true,
+  rough: vbHex('#55613f'), fair: vbHex('#6b8247'), fairHi: vbHex('#7a9251'), green: vbHex('#86a65c'), fringe: vbHex('#6c884a'),
+  tee: vbHex('#7b9654'), sand: vbHex('#d0c6a5'), lip: vbHex('#a59b80'), pond: vbHex('#3f5a6b'), rim: vbHex('#8d9fa5'),
+  path: vbHex('#b2aca0'), tree: vbHex('#33402a'), treeHi: vbHex('#4c5d3b'), treeSh: vbHex('#2c2f26'), roof: vbHex('#877c6e'),
+  ridge: vbHex('#a69a88'), asphalt: vbHex('#4a4847'), stall: vbHex('#9d9a94'), car: vbHex('#2b2e34'), pool: vbHex('#5f8fa3'),
+  flag: vbHex('#d8d4cc'), mark: vbHex('#e2ded4'), dry: vbHex('#7d7a5a'), hedge: vbHex('#3a4630') };
+function vbGolfPrep(go, D, K, sd){
+  if (!go || !go.rect || !go.holes) return null;
+  var F = [], lists = {}, mask = new Uint8Array(D * D), x, y, i;
+  if (go.cells && go.cells.length) go.cells.forEach(function (kk) { if (kk >= 0 && kk < D * D) mask[kk] = 1; });   /* its own ground only: the wash through it stays a wash */
+  else for (y = go.rect[1]; y <= go.rect[3]; y++) for (x = go.rect[0]; x <= go.rect[2]; x++) { var kk = (y + K) * D + (x + K); if (kk >= 0 && kk < D * D) mask[kk] = 1; }
+  function add(f, x0, y0, x1, y1){ F.push(f); var id = F.length - 1;
+    for (var j = Math.floor(y0); j <= Math.floor(y1); j++) for (var ii = Math.floor(x0); ii <= Math.floor(x1); ii++) { var k2 = (j + K) * D + (ii + K); if (k2 >= 0 && k2 < D * D && mask[k2]) (lists[k2] || (lists[k2] = [])).push(id); } }
+  function seg(t, a, b, w, extra){ var f = { t: t, ax: a[0], ay: a[1], bx: b[0], by: b[1], w: w }; f.l2 = Math.max(1e-6, (b[0] - a[0]) * (b[0] - a[0]) + (b[1] - a[1]) * (b[1] - a[1])); f.len = Math.sqrt(f.l2);
+    if (extra) for (var e in extra) f[e] = extra[e]; add(f, Math.min(a[0], b[0]) - w - 0.05, Math.min(a[1], b[1]) - w - 0.05, Math.max(a[0], b[0]) + w + 0.05, Math.max(a[1], b[1]) + w + 0.05); }
+  function disc(t, c, r, extra){ var f = { t: t, cx: c[0], cy: c[1], r: r }; if (extra) for (var e in extra) f[e] = extra[e]; add(f, c[0] - r - 0.06, c[1] - r - 0.06, c[0] + r + 0.06, c[1] + r + 0.06); }
+  function box(t, b){ add({ t: t, x0: b[0], y0: b[1], x1: b[2], y1: b[3] }, b[0] - 0.02, b[1] - 0.02, b[2] + 0.02, b[3] + 0.02); }
+  /* drawn bottom to top: the order of F is the order of paint */
+  go.holes.forEach(function (h) { var d0 = Math.hypot(h.mid[0] - h.tee[0], h.mid[1] - h.tee[1]) || 1, s0 = Math.min(0.45, d0 * 0.25) / d0;
+    var start = [h.tee[0] + (h.mid[0] - h.tee[0]) * s0, h.tee[1] + (h.mid[1] - h.tee[1]) * s0];   /* the rough in front of the tee: the fairway starts out in front */
+    seg('fair', start, h.mid, 0.28, { n: h.n }); seg('fair', h.mid, h.green, 0.26, { n: h.n }); });
+  (go.paths || []).forEach(function (p) { for (i = 0; i < p.length - 1; i++) seg('path', p[i], p[i + 1], 0.022); });
+  go.holes.forEach(function (h) { box('tee', [h.tee[0] - 0.08, h.tee[1] - 0.05, h.tee[0] + 0.08, h.tee[1] + 0.05]); disc('green', h.green, 0.13, { n: h.n }); });
+  (go.bunkers || []).forEach(function (b) { disc('bunker', [b[0], b[1]], b[2]); });
+  (go.ponds || []).forEach(function (b) { disc('pond', [b[0], b[1]], b[2]); });
+  var crowns = [];   /* a tree is two or three crowns, never a button */
+  (go.trees || []).forEach(function (t2, ti) { var nC = 2 + (vbHash(ti, 7, sd + 961) < 0.4 ? 1 : 0);
+    for (var c = 0; c < nC; c++) crowns.push([t2[0] + (vbHash(ti, c, sd + 963) - 0.5) * 0.09, t2[1] + (vbHash(c, ti, sd + 965) - 0.5) * 0.09, 0.045 + 0.03 * vbHash(ti, c + 5, sd + 967)]); });
+  crowns = crowns.filter(function (c) { return !(go.ponds || []).some(function (pd) { return Math.hypot(c[0] - pd[0], c[1] - pd[1]) < pd[2] * 1.3 + c[2]; }); });   /* never a tree in the water */
+  crowns.forEach(function (c) { disc('shade', [c[0] + 0.04, c[1] + 0.035], c[2]); });
+  crowns.forEach(function (c) { disc('tree', [c[0], c[1]], c[2]); });
+  box('park', go.parking); box('range', go.range); box('club', go.clubhouse);
+  var off = new Int32Array(D * D + 1), n = 0, keys = Object.keys(lists).map(Number).sort(function (p, q) { return p - q; });
+  keys.forEach(function (k3) { n += lists[k3].length; });
+  var idx = new Int32Array(n), pos = 0, ki = 0;
+  for (var k4 = 0; k4 < D * D; k4++) { off[k4] = pos; if (ki < keys.length && keys[ki] === k4) { var Ls = lists[k4]; for (var q = 0; q < Ls.length; q++) idx[pos++] = Ls[q]; ki++; } }
+  off[D * D] = pos;
+  return { mask: mask, F: F, off: off, idx: idx, D: D, K: K, sd: sd, out: [0, 0, 0], rect: go.rect };
+}
+/* the course's colour at (gu, gv) with ppb phone pixels a block; null off the course. The answer is GP.out, reused */
+function vbGolfAt(GP, gu, gv, ppb){
+  var D = GP.D, K = GP.K, bx = Math.floor(gu), by = Math.floor(gv), k = (by + K) * D + (bx + K);
+  if (k < 0 || k >= D * D || !GP.mask[k]) return null;
+  var C = VB_GOLF, sd = GP.sd, o = GP.out, pxw = 1 / (ppb > 0.5 ? ppb : 0.5), a0 = GP.off[k], a1 = GP.off[k + 1];
+  var nz = 0.93 + 0.12 * vbNoise(gu * 3.1, gv * 3.1, sd + 951);
+  o[0] = C.rough[0] * nz; o[1] = C.rough[1] * nz; o[2] = C.rough[2] * nz;
+  function lay(c, cov){ if (cov <= 0) return; if (cov > 1) cov = 1; o[0] += (c[0] - o[0]) * cov; o[1] += (c[1] - o[1]) * cov; o[2] += (c[2] - o[2]) * cov; }
+  /* the rough is watered last: it browns in patches where the heads do not reach */
+  var dry = vbNoise(gu * 1.3, gv * 1.3, sd + 955); if (dry > 0.62) lay(C.dry, (dry - 0.62) * 2.2);
+  /* the hedge on the property line, the oleanders every Vegas course is walled in by */
+  var R0 = GP.rect, dEdge = Math.min(gu - R0[0], R0[2] + 1 - gu, gv - R0[1], R0[3] + 1 - gv); if (dEdge < 0.09) lay(C.hedge, 0.5 - (dEdge - 0.06) / pxw);
+  for (var i = a0; i < a1; i++) {
+    var f = GP.F[GP.idx[i]], d, cov;
+    if (f.ax !== undefined) {
+      var vx = f.bx - f.ax, vy = f.by - f.ay, rx = gu - f.ax, ry = gv - f.ay, t = (rx * vx + ry * vy) / f.l2; t = t < 0 ? 0 : t > 1 ? 1 : t;
+      d = Math.hypot(rx - vx * t, ry - vy * t) - f.w; cov = 0.5 - d / pxw;
+      if (cov <= 0) continue;
+      if (f.t === 'fair') {
+        var st = ppb >= 30 ? (Math.floor((t * f.len) * 7) & 1) : 0;   /* the mower's stripes, across the hole */
+        lay(st ? C.fairHi : C.fair, cov);
+      } else lay(C.path, cov);
+    } else if (f.cx !== undefined) {
+      var dd = Math.hypot(gu - f.cx, gv - f.cy);
+      if (f.t !== 'shade' && f.t !== 'tree') { var an = Math.atan2(gv - f.cy, gu - f.cx), ph = (f.cx * 7.3 + f.cy * 3.1) % 6.283; dd /= 1 + 0.16 * Math.sin(2 * an + ph) + 0.08 * Math.sin(3 * an - ph); }   /* a bunker, a pond, a green: a blob, never a coin */
+      d = dd - f.r; cov = 0.5 - d / pxw; if (cov <= 0) continue;
+      if (f.t === 'green') { lay(C.fringe, cov); var ci = 0.5 - (dd - f.r * 0.78) / pxw; if (ci > 0) lay(C.green, ci);
+        if (ppb >= 40) { var pin = 0.5 - (dd - 0.012) / pxw; if (pin > 0) lay(C.flag, pin); } }
+      else if (f.t === 'bunker') { lay(C.lip, cov); var bi = 0.5 - (dd - f.r * 0.8) / pxw; if (bi > 0) lay(C.sand, bi); }
+      else if (f.t === 'pond') { lay(C.rim, cov); var pi2 = 0.5 - (dd - (f.r - 0.035)) / pxw; if (pi2 > 0) lay(C.pond, pi2);
+        if (ppb >= 40 && pi2 > 0.5 && vbHash(Math.floor(gu * 30), Math.floor(gv * 30), sd + 957) > 0.985) lay(C.rim, 0.5); }
+      else if (f.t === 'shade') lay(C.treeSh, cov * 0.7);
+      else if (f.t === 'tree') { lay(C.tree, cov); if (ppb >= 30 && (gu - f.cx) + (gv - f.cy) < -0.02) lay(C.treeHi, cov * 0.8); }
+    } else {
+      var ex = Math.max(f.x0 - gu, gu - f.x1), ey = Math.max(f.y0 - gv, gv - f.y1); d = Math.max(ex, ey); cov = 0.5 - d / pxw; if (cov <= 0) continue;
+      var lu = (gu - f.x0) / (f.x1 - f.x0), lv = (gv - f.y0) / (f.y1 - f.y0);
+      if (f.t === 'tee') { lay(C.tee, cov); if (ppb >= 60 && Math.abs(lv - 0.5) < 0.18 && (Math.abs(lu - 0.25) < 0.06 || Math.abs(lu - 0.75) < 0.06)) lay(C.mark, 1); }
+      else if (f.t === 'club') {
+        var c = C.roof; if (ppb >= 12 && Math.abs(lv - 0.45) < 0.05) c = C.ridge;
+        if (lu > 0.72 && lv > 0.62 && ppb >= 10) c = (lu > 0.76 && lu < 0.96 && lv > 0.68 && lv < 0.94) ? C.pool : C.path;   /* the pool, full */
+        lay(c, cov); }
+      else if (f.t === 'park') {
+        var c2 = C.asphalt;
+        if (ppb >= 30) { var su = vbFr(gu * 9), row = Math.floor(lv * 4); if (row !== 1 && row !== 2 && su < 0.08) c2 = C.stall;
+          var car = vbHash(Math.floor(gu * 9), row, sd + 959); if ((row === 0 || row === 3) && su > 0.2 && su < 0.85 && car < 0.55 && Math.abs(vbFr(lv * 4) - 0.5) < 0.32) c2 = C.car; }
+        lay(c2, cov); }
+      else if (f.t === 'range') {
+        var c3 = (Math.floor(lu * 10) & 1) ? C.fairHi : C.fair;
+        if (lu < 0.06) c3 = C.tee;
+        if (ppb >= 40) { var mk = Math.abs(vbFr((lu - 0.06) * 5) - 0.5) < 0.04 && Math.abs(lv - 0.5) < 0.05; if (mk) c3 = C.mark; }
+        lay(c3, cov); }
+    }
+  }
+  var gr = 0.95 + 0.1 * vbHash(Math.floor(gu * 26), Math.floor(gv * 26), sd + 953);   /* grit a clump at a time, the land's own way */
+  o[0] *= gr; o[1] *= gr; o[2] *= gr;
+  return o;
+}
+/* ==== end __THE_ONE_BIG_COURSE__ ==== */
 /* THE BAKE. Pure: everything it knows about the map comes in `inp` (so it can run in a worker). */
 function vbCore(inp){
   var t0 = performance.now();
@@ -29726,8 +30012,22 @@ function vbCore(inp){
           if (dr <= rs) RM[v * P + u] = Math.max(RM[v * P + u], dr > rs - 0.9 ? 1 : 2); }
     });
   }
+  /* __THE_SOLAR_SIDE__ (SOLAR ONE 12/15, rule 647): the lobe goes flat, its shore rises over four blocks into the ranges round it */
+  var SOLP = null;
+  try { SOLP = (VB_SOL.on && inp.solar) ? vbSolarPrep(inp.solar, D, K, sd) : null; } catch (_e) { SOLP = null; }
+  var GOLP = null;   /* __THE_ONE_BIG_COURSE__ (rule 650): its ground flat under it too */
+  try { GOLP = (VB_GOLF.on && inp.golf) ? vbGolfPrep(inp.golf, D, K, sd) : null; } catch (_e) { GOLP = null; }
+  if (SOLP || GOLP) {
+    var DL = new Float32Array(D * D).fill(99);
+    for (var kl = 0; kl < D * D; kl++) if ((SOLP && SOLP.lobe[kl]) || (GOLP && GOLP.mask[kl])) DL[kl] = 0;
+    for (var jl = 0; jl < D; jl++) for (var il = 0; il < D; il++) { var kq = jl * D + il, vq = DL[kq]; if (!vq) continue;
+      if (il > 0) vq = Math.min(vq, DL[kq - 1] + 1); if (jl > 0) { vq = Math.min(vq, DL[kq - D] + 1); if (il > 0) vq = Math.min(vq, DL[kq - D - 1] + 1.414); if (il < D - 1) vq = Math.min(vq, DL[kq - D + 1] + 1.414); } DL[kq] = vq; }
+    for (var jm = D - 1; jm >= 0; jm--) for (var im = D - 1; im >= 0; im--) { var kr = jm * D + im, vr = DL[kr]; if (!vr) continue;
+      if (im < D - 1) vr = Math.min(vr, DL[kr + 1] + 1); if (jm < D - 1) { vr = Math.min(vr, DL[kr + D] + 1); if (im < D - 1) vr = Math.min(vr, DL[kr + D + 1] + 1.414); if (im > 0) vr = Math.min(vr, DL[kr + D - 1] + 1.414); } DL[kr] = vr; }
+    for (var kc2 = 0; kc2 < D * D; kc2++) if (DL[kc2] < 5) CARVE[kc2] = Math.min(CARVE[kc2], vbSm(0, 4.5, DL[kc2] - 0.5));
+  }
   for (var k3 = 0; k3 < D * D; k3++) H[k3] *= CARVE[k3];
-  try { VB_LAST = { seed: inp.seed, H: H, KIND: KIND, RD: RD, RW: RW, D: D, K: K, N: N, sd: sd, peak: 0 }; } catch (_e) {}   /* __THE_FAR_END_AT_THE_PHONES_PIXELS__ paints from these */
+  try { VB_LAST = { seed: inp.seed, H: H, KIND: KIND, RD: RD, RW: RW, D: D, K: K, N: N, sd: sd, peak: 0, solar: SOLP, golf: GOLP }; } catch (_e) {}   /* __THE_FAR_END_AT_THE_PHONES_PIXELS__ paints from these */
   /* the heights at the texels, in texels of lift, held under the line where they would cover the map */
   var HS = new Float32Array(P * P), peak = 0;
   for (var v2 = 0; v2 < P; v2++) for (var u2 = 0; u2 < P; u2++) {
@@ -29783,6 +30083,8 @@ function vbCore(inp){
         var pv = vbNoise(qu / (S * 5), qv / (S * 5), sd + 41); if (pv > 0.88 && base === C2.floor) base = C2.fan;
         sh *= 0.9 + 0.14 * vbNoise(qu / (S * 2.5), qv / (S * 2.5), sd + 43) + 0.08 * (vbHash(qu, qv, sd + 47) - 0.5); }
       else sh *= 0.94 + 0.12 * r8;
+      if (SOLP && top && hc < 0.4) { var sc0 = vbSolarAt(SOLP, (qu + 0.5) / S - K, (qv + 0.5) / S - K, S); if (sc0) { base = sc0; sh = 0.97 + 0.06 * r8; } }   /* __THE_SOLAR_SIDE__ */
+      if (GOLP && top && hc < 0.4) { var gc0 = vbGolfAt(GOLP, (qu + 0.5) / S - K, (qv + 0.5) / S - K, S); if (gc0) { base = gc0; sh = 1; } }   /* __THE_ONE_BIG_COURSE__ */
       put(o8, base, sh, hz);
     }
   }
@@ -29836,6 +30138,13 @@ function vbCore(inp){
   labels.push({ txt: 'MT CHARLESTON', x: chx, y: chy, kind: 'peak', ox: 0, oy: -1 });
   if (lake) { var lo2 = Math.hypot(lake.x - mid, lake.y - mid) || 1; labels.push({ txt: 'LAKE MEAD', x: lake.x, y: lake.y, kind: 'lake', ox: (lake.x - mid) / lo2, oy: (lake.y - mid) / lo2 }); }
   roads.forEach(function (r) { if (r.name) { var p = r.pts[Math.min(r.pts.length - 1, 36)]; labels.push({ txt: r.name, x: p[0], y: p[1], kind: 'road' }); } });
+  /* __THE_SOLAR_SIDE__: a range's name never sits on the ground that was made flat for the panels: it walks on out, the way it
+     faces, past the flat to the hills that are still there (the south's range is past the sea now) */
+  if (SOLP) labels.forEach(function (lb) { if (lb.kind !== 'range') return;
+    function inLobe(x, y){ var lk = (Math.floor(y) + K) * D + (Math.floor(x) + K); return lk >= 0 && lk < D * D && !!SOLP.lobe[lk]; }
+    if (!inLobe(lb.x, lb.y)) return;
+    for (var st = 0; st < 120 && inLobe(lb.x, lb.y); st++) { lb.x += lb.ox * 2; lb.y += lb.oy * 2; }
+    lb.x += lb.ox * 8; lb.y += lb.oy * 8; });
   /* __THE_REGION__ (RUN 10/16, [the map at Battle Brothers' size], rule 109): what a party can do on each block of the land
      past the valley, read off this same land: 3 the lake or a peak (cannot cross), 1 a road out, 2 hills, 0 open ground.
      slices/bohemia_region.js walks on it. */
@@ -29865,6 +30174,9 @@ function vbView(inp){
   if (!L || L.seed !== inp.seed) return { kind: 'view', id: inp.id, key: inp.key, seed: inp.seed, miss: true };
   var Hb = L.H, KIND = L.KIND, RD = L.RD, RW = L.RW, D = L.D, K = L.K, N = L.N, sd = L.sd, C2 = VB_COL;
   var R = inp.R, W = inp.W, HH = inp.H, M = inp.M, ox = inp.ox, oy = inp.oy, TW = inp.TW, TH = inp.TH;
+  var SP = (VB_SOL.on && L.solar && L.solar.off) || null, ppb = 0.56 * TW * R, SPL = SP && ppb >= 11 ? SP : null;   /* __THE_SOLAR_SIDE__: the phone's own pixels a block, for the detail */
+  if (SP) SP = L.solar;
+  var GP = (VB_GOLF.on && L.golf && L.golf.off) ? L.golf : null;   /* __THE_ONE_BIG_COURSE__ */
   var px = new Uint8ClampedArray(W * HH * 4);
   var HZ = new Float32Array(K + 2), AL = new Uint8Array(K + 2);
   for (var i = 0; i < K + 2; i++) { HZ[i] = VB_FAR_HAZE * vbSm(K * 0.3, K * 0.82, i); AL[i] = Math.round(255 * (1 - vbSm(K * 0.8, K * 0.97, i))); }
@@ -29880,6 +30192,7 @@ function vbView(inp){
     var lo = Math.max(gu - N, gv - N, 0), hi = Math.min(gu, gv);
     if (lo < hi) h = Math.min(h, VB_FRONT * lo - 0.2);   /* the bake's own hold-down in front of the city */
     if (kindAt(gu, gv) === 1) h = 0;
+    if (SPL && h < 0.5) { var pl = vbSolarLift(SP, gu, gv); if (pl > h) h = pl; }   /* __THE_SOLAR_SIDE__: the towers stand up (once they are a pixel wide) */
     return h > 0 ? h : 0;
   }
   var yBot = HH / R - M, lift = ((L.peak || 16) + 2) * TH;
@@ -29916,6 +30229,13 @@ function vbView(inp){
             if (base === C2.floor && vbNoise(gu / 5, gv / 5, sd + 41) > 0.88) base = C2.fan;
             sh *= 0.9 + 0.14 * vbNoise(gu / 2.5, gv / 2.5, sd + 43) + 0.08 * (vbHash(Math.floor(gu * 5.5), Math.floor(gv * 5.5), sd + 47) - 0.5);   /* grit about two phone pixels a grain at the far stop */
           } else sh *= 0.94 + 0.12 * vbHash(Math.floor(gu * 5.5), Math.floor(gv * 5.5), sd + 3);
+          /* __THE_SOLAR_SIDE__ (SOLAR ONE 12/15, rule 647): a tower's steel, else the plants, the yards and the lines */
+          if (SP && h < 0.6) {
+            var sl0 = SPL ? vbSolarLift(SP, gu, gv) : 0;
+            if (sl0 > 0) { base = (h > sl0 * 0.8) ? VB_SOL.pylonTop : VB_SOL.pylon; sh = 1; side = 0.85; }
+            else if (h < 0.06) { var sc1 = vbSolarAt(SP, gu, gv, ppb); if (sc1) { base = sc1; sh = 1; side = 1; } }
+          }
+          if (GP && h < 0.06) { var gc1 = vbGolfAt(GP, gu, gv, ppb); if (gc1) { base = gc1; sh = 1; side = 1; } }   /* __THE_ONE_BIG_COURSE__ */
         }
       }
       for (var y = yi; y < ymin; y++) {
@@ -31783,7 +32103,9 @@ function vbInput(m){
     soft[y * N + x] = /^(mountain|desert|wash)$/.test(d || '') ? 1 : 0; }
   return { N: N, K: VB_K, S: VB_S, seed: V.seed, mtn: mtn, road: road, soft: soft,
     L: { fwyX: L.fwyX, stripX: L.stripX, mead: L.mead, bendNorthY: L.bendNorthY, i15Exit: L.i15Exit, axisFlip: !!L.axisFlip },   /* __THE_MAP_CAN_TURN__ */
-    water: (function(){ try { return (!m && window.BOH_REGION && BOH_REGION.waterMask) ? BOH_REGION.waterMask() : null; } catch (_e) { return null; } })() };   /* the real lake, once the real land is in (slices/bohemia_region.js) */
+    water: (function(){ try { return (!m && window.BOH_REGION && BOH_REGION.waterMask) ? BOH_REGION.waterMask() : null; } catch (_e) { return null; } })(),   /* the real lake, once the real land is in (slices/bohemia_region.js) */
+    solar: (function(){ try { return (!m && window.BOH_REGION && BOH_REGION.solarSide) ? BOH_REGION.solarSide() : null; } catch (_e) { return null; } })(),
+    golf: (function(){ try { return (!m && window.BOH_REGION && BOH_REGION.golfCourse) ? BOH_REGION.golfCourse() : null; } catch (_e) { return null; } })() };   /* __THE_ONE_BIG_COURSE__ (rule 650) */   /* __THE_SOLAR_SIDE__ (SOLAR ONE 12/15, rule 647): the flat lobe and its plants, with the lake */
 }
 /* ==== __ONE_DRAW_FOR_WHAT_LANDS__ (PLUMBER 4, 11/5/26, ask line 454, rule 400(e), his brother: 'zooming in and out seems to glitch out
    a little'). MEASURED on the demo at 390 x 844 (records/BOHEMIA_PLUMBER_THE_BROTHERS_THREE_GLITCHES_11_5_26.md): one pinch out from the
@@ -31868,12 +32190,14 @@ setInterval(function () { try { vbRest(); } catch (_e) {} }, 2000);
 /* ==== end __A_PAINTER_WITH_NOTHING_TO_DO_IS_LET_GO__ ==== */
 /* ONE WORKER BAKES BOTH PICTURES: the land past the map, and the city painted for the far end */
 function vbWorker(){
-      var src = [vbHash, vbNoise, vbFbm, vbSm, vbHex, vbCore, vbFwBlock, vbFwEnd, vbFwGrade, vbFwKnot, vbFwBowl, vbFwFasc, vbFwFallen, vbFwFront, vbFwUnder, vbHoldRoll, vbLairShape, vbCityCore, vbView, vbThruOf, vbPassAxis, vbRampOf, vbJoinMask, vbStreetFlags, vbCrossings, vbXwCand, vbXwCross, vbXwFill, vbXwBar, vbMixStorey].concat(typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.WORKER : []).map(String).join('\n')
+      var src = [vbHash, vbNoise, vbFbm, vbSm, vbHex, vbFr, vbSolarPrep, vbSolarLift, vbSolarRow, vbSolarAt, vbGolfPrep, vbGolfAt, vbCore, vbFwBlock, vbFwEnd, vbFwGrade, vbFwKnot, vbFwBowl, vbFwFasc, vbFwFallen, vbFwFront, vbFwUnder, vbHoldRoll, vbLairShape, vbCityCore, vbView, vbThruOf, vbPassAxis, vbRampOf, vbJoinMask, vbStreetFlags, vbCrossings, vbXwCand, vbXwCross, vbXwFill, vbXwBar, vbMixStorey].concat(typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.WORKER : []).map(String).join('\n')
         + '\nvar VB_OUT=' + JSON.stringify(VB_OUT) + ';\nvar VB_COL=' + JSON.stringify(VB_COL) + ';\nvar VB_FAR_HAZE=' + VB_FAR_HAZE + ';'
         + '\nvar VB_FRONT=' + VB_FRONT + ';'
         + '\nvar VB_CLASS=' + JSON.stringify(VB_CLASS) + ';\nvar VB_CCOL=' + JSON.stringify(VB_CCOL) + ';\nvar VB_SUB=' + JSON.stringify(VB_SUB) + ';\nvar VB_LAST=null;'
         + '\nvar VB_TALL=' + JSON.stringify(VB_TALL) + ';' + '\nvar VB_JOIN=' + JSON.stringify(VB_JOIN) + ';' + '\nvar VB_STOREY_BANDS=' + (VB_STOREY_BANDS ? 'true' : 'false') + ';'   /* __THE_MAP_STANDS_TALLER__ */   /* CITY ONE: the storey bands */
         + '\nvar VB_SHORE=' + JSON.stringify(VB_SHORE) + ';'   /* __THE_LAKE_HAS_ITS_RING__ */
+        + '\nvar VB_SOL=' + JSON.stringify(VB_SOL) + ';\nvar VB_SOL_TMP=[0,0,0];'   /* __THE_SOLAR_SIDE__ */
+        + '\nvar VB_GOLF=' + JSON.stringify(VB_GOLF) + ';'   /* __THE_ONE_BIG_COURSE__ */
         + '\nvar VB_STOREYS=' + JSON.stringify(vbStoreysTable()) + ';'   /* __FIGHT_KINDS__ */
         + '\nonmessage=function(e){ if(e.data&&e.data.kind===\'last\'){ if(e.data.L) VB_LAST=e.data.L; return; }'   /* __A_PAINTER_WITH_NOTHING_TO_DO_IS_LET_GO__: a painter made again is handed the land's heights its last bake left */
         + ' if(e.data&&e.data.kind===\'view\'){ var v=vbView(e.data); postMessage(v, v.px?[v.px.buffer]:[]); return; }'

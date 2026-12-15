@@ -12248,6 +12248,15 @@ GATES = [
      "TOO puts sacks in, LEAVE THEM none. In the game from his late save: H6 at the map the cuts and hide in the stash, the clock the fight's "
      "hour plus the harvest's minutes, the kill gone; H7 a refresh on the end screen after the harvest keeps no cut and hands the fight again. "
      "PLANTED --plant=button|scene|save|clock each turns its leg red. Record records/BOHEMIA_HARVEST_ONE_THE_HARVEST_12_15_26.md. About 3 min", True),
+    ('THE SOLAR SIDE', ['node', 'gates/the_solar_side_gate.js'],
+     "SOLAR ONE 12/15, VAMILY rules 647 and 650, ask rows 1183 and 1188 (Paolo 12/15: 'one side of... Vegas is going to be, like, all solar "
+     "panels... way more flat land on the side of the map that the solar panels are on... a lot still do' and 'one big golf course on the "
+     "map'). The real land carries the solar side south-east of the valley (the Eldorado Valley): a flat lobe of 4,000 blocks or more with "
+     "no hill on it along the valley's south edge, 30 fenced plants or more and 2,000 panel blocks or more on no road or water, panels within "
+     "3 blocks of the city, four in five plants working, one stripped, the 500 kV lines to the city's edge; and THE LAKE COURSE by Lake "
+     "Bohemia: 18 holes, par 72, 150 blocks or more, kept green with its reason. The painter's own functions (out of the page) paint glass "
+     "in rows close up, no glass on a stripped plant, the mean far out, a green fairway, a pale bunker, a blue pond, mirrored and not. "
+     "Mutations each red; SOLAR_ONE_PLANT=1 puts the hills back: red. About 5 s", False),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

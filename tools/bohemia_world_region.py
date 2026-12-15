@@ -220,7 +220,7 @@ PATCHES = [
     (36.37, -114.93, 2.0, 'i'), (36.39, -114.96, 1.6, 'l'), (35.94, -115.21, 0.9, 'i'), (36.07, -115.38, 0.8, 'i'),
     (36.05, -115.40, 0.35, 't'), (35.83, -115.43, 0.5, 't'), (35.82, -115.62, 0.7, 't'), (36.13, -115.43, 0.35, 'x'),
     (35.98, -114.83, 2.2, 'b'), (35.98, -114.84, 0.5, 'x'), (35.95, -114.86, 0.9, 'a'), (35.97, -114.85, 0.5, 'g'),
-    (36.016, -114.737, 0.8, 'p'), (35.97, -114.92, 0.45, 'x'), (35.80, -114.98, 3.0, 'p'), (36.08, -114.84, 0.5, 'p'),
+    (36.016, -114.737, 0.8, 'p'), (35.97, -114.92, 0.45, 'x'), (36.08, -114.84, 0.5, 'p'),   # the Eldorado disc (35.80, -114.98, 3.0) is the solar side's plants now (SOLAR ONE 12/15)
     (36.09, -114.87, 0.5, 'p'), (36.05, -114.80, 0.6, 'x'), (36.12, -114.86, 0.4, 'x'),
     (35.78, -115.33, 0.7, 'x'), (35.76, -115.32, 0.5, 'i'), (35.77, -115.34, 0.5, 'a'),
     (35.61, -115.39, 1.0, 'x'), (35.59, -115.40, 0.6, 'p'),
@@ -303,6 +303,239 @@ BEYOND = [
     ('KINGMAN',       35.189, -114.053, 'I-11 / US-93', 'Arizona'),
     ('ELY',           39.248, -114.889, 'I-15 N',   'the 93 north'),
 ]
+
+# =====================================================================================
+# THE SOLAR SIDE (SOLAR ONE 12/15, VAMILY rule 647, ask row 1183; Paolo 12/15: 'one side of the, like, of Vegas is
+# going to be, like, all solar panels... that's what Elon Musk was talking about... Bohemia is, like, on the border of
+# that... I want to see way more flat land on the side of the map that the solar panels are on... a lot still do').
+# Record: records/BOHEMIA_SOLAR_ONE_THE_SOLAR_SIDE_AND_THE_BIG_COURSE_12_15_26.md.
+# WHICH SIDE, MEASURED ON THIS FILE: the real fields are south-east of the city in the Eldorado Valley (Copper Mountain,
+# Boulder Solar, Techren, Nevada Solar One, the Eldorado and McCullough substations, on Boulder City's 107,500-acre
+# transfer area) and north-east at Apex and Moapa (Harry Allen, Dry Lake, Gemini). Here the Eldorado Valley is open
+# desert at x 85 to 118, y 100 to 175, between the McCullough Range (x 50 to 90) and the Eldorado Mountains (x 122+),
+# with the dry lake in the middle; the north-east is the Apex industrial park, the landfill and the Muddy Mountains. So
+# the south-east it is, and the McCullough's north half is the only thing between the valley's south edge and the
+# sea: it goes flat (his 'way more flat land'), its south tail stays as the sea's south-west shore.
+# THE LOBE: cells in the real orientation (north y0, east +x), the valley box is x 0..95, y 0..95. Its north edge is the
+# valley's south edge, so the city sits on the border of the sea.
+SOLAR_LOBE = [(40, 96), (104, 96), (112, 100), (116, 112), (118, 130), (117, 150), (114, 166), (106, 176), (94, 176),
+              (80, 171), (70, 165), (63, 156), (54, 147), (44, 139), (34, 132), (30, 122), (33, 110), (37, 101)]
+SOLAR_HUB = (93, 119)      # the collector yard: SCE Eldorado, LADWP McCullough and Marketplace stand together about 10 miles
+                           # south-west of Boulder City (one 500 kV complex, Path 62); the lines out of every plant meet here
+SOLAR_TRUNKS = [           # the lines leading out: real corridors, from the hub
+    ('TO THE CITY WEST', [SOLAR_HUB, (80, 108), (62, 98), (58, 92)]),       # north-west over the old McCullough into the valley
+    ('TO THE CITY EAST', [SOLAR_HUB, (96, 104), (94, 92)]),                 # north, along the 95 corridor into Henderson
+    ('TO THE DAM',       [SOLAR_HUB, (110, 108), (124, 96), (140, 86), (147, 82)]),   # north-east past Boulder City to the dam (Mead)
+    ('TO IVANPAH',       [SOLAR_HUB, (60, 138), (30, 160), (4, 196)]),      # south-west down the I-15 side to the towers (2013 220 kV)
+]
+SOLAR_SALT = 0x50a1
+
+def point_in_poly(px, py, poly):
+    inside = False
+    j = len(poly) - 1
+    for i in range(len(poly)):
+        xi, yi = poly[i]; xj, yj = poly[j]
+        if ((yi > py) != (yj > py)) and (px < (xj - xi) * (py - yi) / (yj - yi + 1e-12) + xi): inside = not inside
+        j = i
+    return inside
+
+def solar_lobe_mask():
+    """1 inside the lobe, with a ragged edge two cells deep so the flat does not end on a ruled line"""
+    m = bytearray(D * D)
+    xs = [p[0] for p in SOLAR_LOBE]; ys = [p[1] for p in SOLAR_LOBE]
+    for y in range(min(ys) - 3, max(ys) + 4):
+        for x in range(min(xs) - 3, max(xs) + 4):
+            if not in_grid(x, y) or in_valley(x, y): continue
+            jx = (hash01(x // 2, y // 2, SOLAR_SALT) - 0.5) * 3.0; jy = (hash01(y // 2, x // 2, SOLAR_SALT + 1) - 0.5) * 3.0
+            if point_in_poly(x + 0.5 + jx, y + 0.5 + jy, SOLAR_LOBE): m[idx(x, y)] = 1
+    return m
+
+def solar_side(grid, road_cells_all):
+    """THE SOLAR SIDE, on the grid: the lobe flattened, then the plants laid as fenced rectangles on the flat with a
+    cell of open desert between neighbours (the service road and the line corridor), never on a road, a wash, the dry
+    lake, the town's edge or a place. Returns the look's own data for the painter (the plants, the hub, the lines)."""
+    lobe = solar_lobe_mask()
+    flat = 0
+    for k in range(D * D):
+        if lobe[k] and grid[k] in (ord('h'), ord('^')): grid[k] = ord('.'); flat += 1
+    near_road = set()
+    for (x, y) in road_cells_all:
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1): near_road.add((x + dx, y + dy))
+    hub_cells = set((SOLAR_HUB[0] + dx, SOLAR_HUB[1] + dy) for dx in (-1, 0, 1, 2) for dy in (-1, 0, 1, 2))
+    place_cells = set()
+    for name, la, lo, tier, role, what in PLACES:
+        cx, cy = cell_of(la, lo)
+        for dx in range(-2, 3):
+            for dy in range(-2, 3): place_cells.add((int(math.floor(cx)) + dx, int(math.floor(cy)) + dy))
+    trunk_cells = set()
+    for n, pts in SOLAR_TRUNKS:
+        for i in range(len(pts) - 1):
+            ax, ay = pts[i]; bx, by = pts[i + 1]
+            for c in supercover_line(ax + 0.5, ay + 0.5, bx + 0.5, by + 0.5): trunk_cells.add(c)
+    def free(x, y):
+        if not in_grid(x, y) or in_valley(x, y): return False
+        k = idx(x, y)
+        if not lobe[k] or grid[k] != ord('.'): return False
+        if (x, y) in near_road or (x, y) in hub_cells or (x, y) in place_cells: return False
+        if x == SOLAR_HUB[0]: return False     # the spine: one corridor north to south through the field, its road and its line
+        if (x, y) in trunk_cells: return False # the trunks keep their own cleared corridor (the plants were built round the lines)
+        return y >= N + 1                      # one cell of open ground between the last house and the first fence
+    plants, used = [], set()
+    y = N + 1; band = 0
+    while y < 180:
+        bh = 5 + int(hash01(band, 7, SOLAR_SALT + 3) * 5)          # a band of plants 5 to 9 cells deep (2 to 3.5 km)
+        x = 28 + int(hash01(band, 9, SOLAR_SALT + 5) * 4); col = 0
+        while x < 120:
+            bw = 6 + int(hash01(band * 31 + col, 11, SOLAR_SALT + 7) * 8)   # 6 to 13 wide: Copper Mountain 3 is about 7 x 6
+            rect = [(cx, cy) for cy in range(y, y + bh) for cx in range(x, x + bw)]
+            ok = [c for c in rect if free(*c) and c not in used]
+            skip = hash01(band * 17 + col, 13, SOLAR_SALT + 9) < 0.10        # a lot never built, or stripped to the dirt
+            if len(ok) >= 0.72 * len(rect) and not skip:
+                xs = [c[0] for c in ok]; ys = [c[1] for c in ok]
+                pid = len(plants)
+                for c in ok: used.add(c); grid[idx(*c)] = ord('p')
+                # the plant's substation: on its north fence, the cell nearest the spine, under the band's feeder line
+                top = min(ys); toprow = [c for c in ok if c[1] == top] or ok
+                sx, sy = min(toprow, key=lambda c: abs(c[0] - SOLAR_HUB[0]))
+                dcity = min(ys) - N                                           # blocks from the valley's south edge
+                rows = 'ns' if hash01(pid, 17, SOLAR_SALT + 11) < 0.22 else 'ew'
+                worn = round(min(0.45, 0.04 + 0.16 * hash01(pid, 19, SOLAR_SALT + 13) + (0.22 if dcity < 6 else 0.10 if dcity < 14 else 0.0)), 3)
+                plants.append({'id': pid, 'x0': min(xs), 'y0': min(ys), 'x1': max(xs), 'y1': max(ys), 'cells': len(ok),
+                               'rows': rows, 'worn': worn, 'sub': [sx, sy], 'band': band, 'feederY': y - 0.5})
+            x += bw + 1; col += 1
+        y += bh + 1; band += 1
+    # STRIPPED: the two plants nearest the city were the scavengers' first (the record's realism: cable and panels are
+    # the first thing taken from an unguarded solar farm); their glass is gone, the posts stand in their rows
+    for p in sorted(plants, key=lambda p: (p['y0'], p['x0']))[:2]: p['stripped'] = True; p['worn'] = 1.0
+    for c in hub_cells:
+        if in_grid(*c) and not in_valley(*c) and grid[idx(*c)] not in (ord('~'),): grid[idx(*c)] = ord('p')
+    # the lines: the trunks from the hub out of the field (to the city, the dam and Ivanpah)
+    lines = [{'name': n, 'kv': 500 if i < 3 else 220, 'pts': [[p[0] + 0.5, p[1] + 0.5] for p in pts]} for i, (n, pts) in enumerate(SOLAR_TRUNKS)]
+    # THE COLLECTOR LINES RUN WHERE THE ROADS RUN: one feeder along the open strip north of each band of plants, from its
+    # farthest plant to the spine, and the spine north and south down the hub's column; every plant's substation sits on
+    # its north fence under its band's feeder (a short drop, never a line across another plant)
+    hx = SOLAR_HUB[0] + 0.5
+    bands = {}
+    for p in plants: bands.setdefault(p['band'], []).append(p)
+    ys_f = []
+    for b, ps in sorted(bands.items()):
+        fy = ps[0]['feederY'] + 0.5
+        xs_l = [q['sub'][0] + 0.5 for q in ps] + [hx]
+        if min(xs_l) < hx: lines.append({'name': 'FEEDER %d W' % b, 'kv': 34.5, 'pts': [[min(xs_l), fy], [hx, fy]]})
+        if max(xs_l) > hx: lines.append({'name': 'FEEDER %d E' % b, 'kv': 34.5, 'pts': [[hx, fy], [max(xs_l), fy]]})
+        ys_f.append(fy)
+    if ys_f:
+        lines.append({'name': 'THE SPINE', 'kv': 230, 'pts': [[hx, min(ys_f + [SOLAR_HUB[1] + 0.5])], [hx, max(ys_f + [SOLAR_HUB[1] + 0.5])]]})
+    for p in plants: p['subTo'] = [p['sub'][0] + 0.5, p['feederY'] + 0.5]
+    cells = sum(p['cells'] for p in plants)
+    lobe_cells = sum(lobe)
+    return lobe, {
+        'lane': 'SOLAR ONE', 'rule': 647, 'askRow': 1183, 'record': 'records/BOHEMIA_SOLAR_ONE_THE_SOLAR_SIDE_AND_THE_BIG_COURSE_12_15_26.md',
+        'draft': True, 'orientation': 'REAL cells (north y0, east +x), like everything in this file; engine/bohemia_region_land.js solarSide(compass) mirrors x',
+        'lobeRows': rle_rows(lobe, D, D, lambda v: 'L' if v else '-'),
+        'hub': list(SOLAR_HUB), 'hubName': 'THE COLLECTOR YARD (Eldorado, McCullough and Marketplace in one fence)',
+        'plants': plants, 'lines': lines,
+        'numbers': {'lobeCells': lobe_cells, 'lobeKm2': round(lobe_cells * (METRES_PER_CELL / 1000.0) ** 2), 'hillsMadeFlat': flat,
+                    'plants': len(plants), 'panelCells': cells, 'panelKm2': round(cells * (METRES_PER_CELL / 1000.0) ** 2),
+                    'panelAcres': round(cells * (METRES_PER_CELL ** 2) / 4046.86), 'gigawattsAt5AcresAMegawatt': round(cells * (METRES_PER_CELL ** 2) / 4046.86 / 5 / 1000, 1),
+                    'stripped': sum(1 for p in plants if p.get('stripped')), 'trackers': sum(1 for p in plants if p['rows'] == 'ns')},
+        'why': 'the look the painter draws (slices/BOHEMIA_CITY_WORLD.html vbCore and vbView): every plant a fenced rectangle of panel rows, '
+               'fixed racks in east-west rows tilted south (ew) or trackers in north-south rows frozen where the power died (ns), a gravel '
+               'service road every two blocks and inside the fence, its substation on the cell nearest the hub, worn: the share of its rows '
+               'dusty, cracked, down or taken (the nearest the city the most), stripped: the glass gone and the posts left in their rows. '
+               'The quest that needs this ground is not built (rule 647(d)); the record lists what it will need.'}
+
+# =====================================================================================
+# THE ONE BIG COURSE (SOLAR ONE 12/15, VAMILY rule 650, ask row 1188; Paolo 12/15: 'I want to see like one big golf course
+# on the map, bro. That was huge. I haven't seen that.'). Record: the solar side's record, section THE COURSE.
+# WHICH AND WHY, REALISM FIRST: the valley's own canon (Paolo 7/5, FOOD OVER BMX and THE GOLF DECAY LAW) plowed every dead
+# course into farms and kept ONE operational, '[PENDING: does someone powerful keep it]'. Real Las Vegas let its courses go
+# (Badlands 2016, Silverstone 2015, Black Mountain 2017; AB 356 bans Colorado River water on nonfunctional turf from 2027; the
+# golf water budget cut from 6.3 to 4.0 acre-feet an acre in 2024), so a green course in 2050 needs its OWN water. The one
+# place in the region with water nobody else can touch is the made lake behind its earthen dam (LAKE BOHEMIA, the real Lake
+# Las Vegas: a private lake, its resorts' courses watered from it). So the one course is KEPT GREEN, by whoever holds that
+# lake, beside a city that rations water: that is the morbid part, and the map says it in colour, never in words.
+# THE SIZE, at the map's own drawn scale (a block is 96 m on the glass, the houses drawn to it): a par 4 is about 370 m, so
+# 3.8 blocks; eighteen holes in six lanes of three, the way the desert courses are routed (parallel fairways, a lane out and
+# a lane back), 13 x 14 blocks with the clubhouse, the car park and the range: the size of many city blocks, readable from the
+# far stop. Cells in the real orientation (north y0, east +x).
+GOLF_AT = (99, 41)            # the course's north-west corner, on the open ground north of the resort patch
+GOLF_W, GOLF_H = 13, 14
+GOLF_PARS = [4, 5, 3, 4, 4, 3, 4, 5, 4, 4, 3, 5, 4, 4, 3, 4, 5, 4]   # par 72: four par 3s, four par 5s
+GOLF_LEN = {3: 1.7, 4: 3.7, 5: 5.0}                                     # blocks at 96 m drawn: 160 m, 355 m, 480 m
+GOLF_SALT = 0x601f
+
+def golf_course(grid, road_cells_all):
+    """the one big course on the grid ('g', the hills inside its fence made flat) and its look for the painter"""
+    x0, y0 = GOLF_AT
+    roads = set(road_cells_all)
+    holes, bunkers, ponds, paths, trees = [], [], [], [], []
+    lanes = [x0 + 1.15 + i * 2.15 for i in range(6)]
+    top, bot = y0 + 0.7, y0 + GOLF_H - 2.3                 # the bottom two rows hold the clubhouse, the car park and the range
+    n = 0
+    for li, lx in enumerate(lanes):
+        north = li % 2 == 0
+        y = bot if north else top
+        # each lane's three holes fit between the lane's ends: a long lane's holes are a little shorter, never past the fence
+        lane_len = sum(GOLF_LEN[GOLF_PARS[n + q]] for q in range(3)) + 2 * 0.6
+        fit = min(1.0, (bot - top) / lane_len)
+        for h in range(3):
+            par = GOLF_PARS[n]; L = GOLF_LEN[par] * fit
+            sgn = -1 if north else 1
+            tee = (lx + (hash01(n, 1, GOLF_SALT) - 0.5) * 0.3, y)
+            gy = y + sgn * L
+            green = (lx + (hash01(n, 2, GOLF_SALT) - 0.5) * 0.5, gy)
+            if par == 3: mid = ((tee[0] + green[0]) / 2, (tee[1] + green[1]) / 2)
+            else:
+                lat = (hash01(n, 3, GOLF_SALT) - 0.5) * 1.1     # the dogleg, a half block either way
+                mid = (lx + lat, y + sgn * L * 0.62)
+            holes.append({'n': n + 1, 'par': par, 'tee': [round(tee[0], 2), round(tee[1], 2)], 'mid': [round(mid[0], 2), round(mid[1], 2)], 'green': [round(green[0], 2), round(green[1], 2)]})
+            # the bunkers: two by the green's front, one in the fairway's landing zone on the long holes
+            for side in (-1, 1):
+                if hash01(n, 10 + side, GOLF_SALT) < 0.8:
+                    bunkers.append([round(green[0] + side * 0.17, 2), round(green[1] - sgn * 0.08, 2), round(0.07 + 0.04 * hash01(n, 12 + side, GOLF_SALT), 3)])
+            if par > 3:
+                fb = (mid[0] + (0.22 if hash01(n, 14, GOLF_SALT) < 0.5 else -0.22), mid[1] + sgn * 0.2)
+                bunkers.append([round(fb[0], 2), round(fb[1], 2), 0.09])
+            # the ponds, between lanes, guarding four greens
+            if n in (2, 6, 10, 15):
+                py_ = min(max(green[1] + sgn * 0.3, y0 + 0.75), y0 + GOLF_H - 2.6)
+                ponds.append([round(green[0] + (1.05 if li < 5 else -1.05), 2), round(py_, 2), round(0.38 + 0.12 * hash01(n, 15, GOLF_SALT), 2)])
+            # the cart path, down the hole's right side, tee to green
+            off = 0.34 if north else -0.34
+            paths.append([[round(tee[0] + off, 2), round(tee[1], 2)], [round(mid[0] + off, 2), round(mid[1], 2)], [round(green[0] + off, 2), round(green[1], 2)]])
+            # the trees: a row between this lane and the next, never on a fairway
+            for k in range(int(L * 3)):
+                ty = y + sgn * (k + 0.5) / 3.0
+                if hash01(n, 20 + k, GOLF_SALT) < 0.7: trees.append([round(lx + 1.07 + (hash01(n, 40 + k, GOLF_SALT) - 0.5) * 0.25, 2), round(ty, 2)])
+            y = gy + sgn * 0.6 * fit; n += 1
+        # each lane's turn: the path across to the next lane's first tee
+        if li < 5:
+            nx = lanes[li + 1]; ey = top if north else bot
+            paths.append([[round(lx + (0.34 if north else -0.34), 2), round(ey, 2)], [round(nx + (-0.34 if north else 0.34), 2), round(ey, 2)]])
+    club = [x0 + 0.4, y0 + GOLF_H - 1.6, x0 + 3.4, y0 + GOLF_H - 0.7]            # the clubhouse: pro shop, grill, the locker rooms
+    park = [x0 + 3.8, y0 + GOLF_H - 1.7, x0 + 7.6, y0 + GOLF_H - 0.5]            # the car park
+    rng = [x0 + 8.2, y0 + GOLF_H - 1.9, x0 + GOLF_W - 0.4, y0 + GOLF_H - 0.4]   # the driving range, its tee line west
+    paths.append([[club[2], (club[1] + club[3]) / 2], [lanes[0] + 0.34, bot]])
+    paths.append([[club[2], (club[1] + club[3]) / 2], [lanes[5] - 0.34, bot]])
+    cells = 0
+    for yy in range(y0, y0 + GOLF_H):
+        for xx in range(x0, x0 + GOLF_W):
+            if not in_grid(xx, yy) or in_valley(xx, yy) or (xx, yy) in roads: continue
+            k = idx(xx, yy)
+            if grid[k] in (ord('.'), ord('h'), ord('^'), ord('g')): grid[k] = ord('g'); cells += 1   # the wash keeps its channel through the course (the rain raft rides it)
+    return {
+        'lane': 'SOLAR ONE', 'rule': 650, 'askRow': 1188, 'draft': True,
+        'record': 'records/BOHEMIA_SOLAR_ONE_THE_SOLAR_SIDE_AND_THE_BIG_COURSE_12_15_26.md',
+        'name': 'THE LAKE COURSE', 'by': 'LAKE BOHEMIA', 'kept': 'green',
+        'keptWhy': 'the made lake behind its earthen dam is the one water in the region nobody else can touch; whoever holds it keeps '
+                   'these eighteen holes green while the city rations what it drinks (realism: the real valley let its courses die for water; '
+                   'the valley\'s canon, Paolo 7/5, kept exactly one operational and plowed the rest into farms)',
+        'rect': [x0, y0, x0 + GOLF_W - 1, y0 + GOLF_H - 1], 'cells': cells, 'par': sum(GOLF_PARS),
+        'holes': holes, 'bunkers': bunkers, 'ponds': ponds, 'paths': paths, 'trees': trees,
+        'clubhouse': [round(v, 2) for v in club], 'parking': [round(v, 2) for v in park], 'range': [round(v, 2) for v in rng],
+        'orientation': 'REAL cells (north y0, east +x); engine/bohemia_region_land.js golfCourse(compass) mirrors x'}
 
 # =====================================================================================
 # THE RASTER
@@ -411,6 +644,21 @@ def build():
     # 5. the places' own ground
     for la, lo, r, code in PATCHES:
         if code != 'b': paint_disc(grid, la, lo, r, code, noise=0.2, salt=41)
+    # 5b. THE SOLAR SIDE (SOLAR ONE 12/15, rule 647): the lobe south of the valley flattened and the plants laid on it,
+    #     before the roads so a road crosses the field on its own ground and no plant sits on a road
+    global SOLAR_OUT
+    allroads = []
+    for name, cls, pts in ROADS: allroads.extend(c for c in road_cells(pts) if in_grid(*c))
+    SOLAR_LOBE_MASK, SOLAR_OUT = solar_side(grid, allroads)
+    # 5c. THE ONE BIG COURSE (SOLAR ONE 12/15, rule 650): eighteen holes by the made lake, kept green
+    global GOLF_OUT
+    GOLF_OUT = golf_course(grid, allroads)
+    # the Eldorado Solar office: its own yard in the field, so the place stands on the plant it names
+    ex, ey = cell_of(35.800, -114.980)
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            k = idx(int(math.floor(ex)) + dx, int(math.floor(ey)) + dy)
+            if grid[k] in (ord('.'), ord('s')): grid[k] = ord('p')
     # 6. the roads, last, so the kit sits on the ground it crosses
     base = bytes(grid)
     portals, endpoints = [], set()
@@ -622,6 +870,8 @@ def main():
         'localNamesWhy': DISTRICTS_OF.LOCAL_NAMES_WHY,
         'roadEnds': road_ends,
         'freewayPaths': freeway_paths,
+        'solarSide': SOLAR_OUT,
+        'golfCourse': GOLF_OUT,
         'freewayPathsWhy': 'THE FREEWAY AS ONE ROAD ([the freeway as one road in the data], WORLD 10/18; Paolo 10/18 \'the freeway as it runs through the city should be unified\'): every class-1 road past the valley as its ordered blocks (REAL x, y; the loader mirrors x), from the valley\'s box outward when it starts there, with the district of every run. engine/bohemia_freeways.js joins them to the valley\'s own rolled freeway pieces into one named road each: I-15 (I-15 S + the valley + I-15 N), US-95 (US-95 NW + the valley + I-515 / US-93 + US-95 S), I-11 / US-93 (Railroad Pass to Arizona), CC-215 (the valley\'s ring).',
         'roadEndsWhy': 'what each end of each road really stops at: rim (the road goes on past the region, the beyond list), valley (the box: the roll\'s streets take it, the loader stitches), junction (another road), place, water (a ramp), gate (a fence, a crest, a canyon head: named one by one), or break (nothing: the defect). atLine: the end touches a district line.',
         'numbers': {
