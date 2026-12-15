@@ -12163,6 +12163,10 @@ GATES = [
      "bank still decoding is silent, never the old synth (the old one only if it failed); S6 no live song while its recording comes, no old "
      "steps; S7 no live take a quarter or more noise (NO SAND); S8 the demo at phone size, door to the first town: no 8/11 syllable, no live "
      "song step after first play, the street's jobs a second apart. --plant S3 to S8 red; --no-page the file legs alone (40 s). About 3 minutes", True),
+    ('THE MASK COMES UP TO TALK', ['node', 'gates/the_mask_comes_up_to_talk_gate.js'],
+     "COORDINATOR gate, 12/15, ask row 1182 (Paolo on a road card: 'This not making sense... Its prob the weldwr mask'). A talking face "
+     "lifts a full face piece onto his crown and pulls a dust mask under his chin, so his face and his marks are on him; the fight's faces "
+     "are as before; the water card asks the accused and keeps his own threat. Planted reds for the lift and the list."),
     ('THE WORDS AND THE EVENTS', ['node', 'gates/the_words_and_the_events_gate.js'],
      "SWEEP FOUR gate, 12/13, ask rows 1138, 1126, 1000 (Paolo 12/13: 'a full sweep of all this AI slop'; row 1000: 'How am I supposed to do "
      "this?'). Record records/BOHEMIA_SWEEP_FOUR_THE_WORDS_AND_THE_EVENTS_12_13_26.md. Q the Sausage Maker says how (the tarp, the tap, the "

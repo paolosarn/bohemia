@@ -72,17 +72,19 @@
      a face through this file shows them; a page without that file draws the face as before */
   /* CHARACTER [the armour he wears shows] (rule 272; the third votes: head gear shows in the portrait): his helmet on his face, the one
      he has on, breathing with him, under his marks so a wound always shows (rule 234(c)); engine/bohemia_wear.js, else as before */
-  function helmet(x, im, size, look, again) { try { if (look && root.BohemiaWear) root.BohemiaWear.face(x, im, size, look, null, again); } catch (e) {} }
-  function paint(x, im, size, look, key, dy, life) {
+  function helmet(x, im, size, look, again, talking) { try { if (look && root.BohemiaWear) root.BohemiaWear.face(x, im, size, look, null, again, undefined, talking ? { talk: true } : undefined); } catch (e) {} }
+  /* talking: a face that is saying something lifts his mask (engine/bohemia_wear.js __A MAN WHO TALKS TO YOU LIFTS HIS MASK__,
+     COORDINATOR 12/15, ask row 1182), so his face, his mouth and his marks are on HIM, never on the mask */
+  function paint(x, im, size, look, key, dy, life, talking) {
     x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
     x.clearRect(0, 0, size, size);
     x.save(); if (dy) x.translate(0, dy);
     x.drawImage(im, 0, 0, size, size);
-    helmet(x, im, size, look, function () { paint(x, im, size, look, key, dy, life); });
+    helmet(x, im, size, look, function () { paint(x, im, size, look, key, dy, life, talking); }, talking);
     var W = root.BohemiaWoundFaces;
     if (W && look) {
       try { if (life && W.lifeOver) W.lifeOver(x, look, life, size); } catch (e) {}
-      try { W.over(x, look, key || 'rest', size, function () { paint(x, im, size, look, key, dy, life); }); } catch (e) {}
+      try { W.over(x, look, key || 'rest', size, function () { paint(x, im, size, look, key, dy, life, talking); }); } catch (e) {}
     }
     x.restore();
   }
@@ -133,7 +135,7 @@
     if (c.__talk) clearInterval(c.__talk);
     var x = c.getContext('2d'), size = c.width, seq = sounds(line), k = 0, frames = {};
     ['rest', 'A', 'E', 'O', 'M'].forEach(function (key) { image(src(look, key, size), function (im) { frames[key] = im; }); });
-    function show(key) { var im = frames[key] || frames.rest; c.dataset.mouth = key; if (im) paint(x, im, size, look, frames[key] ? key : 'rest'); }
+    function show(key) { var im = frames[key] || frames.rest; c.dataset.mouth = key; if (im) paint(x, im, size, look, frames[key] ? key : 'rest', 0, null, true); }
     c.__talk = setInterval(function () {
       if (k >= seq.length || (k > 0 && !c.isConnected)) { clearInterval(c.__talk); c.__talk = null; show('rest'); c.dataset.said = '1'; return; }
       show(seq[k++]);

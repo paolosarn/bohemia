@@ -475,7 +475,16 @@
     return a;
   }
   /* crop: [sx, sy, sw, sh] when the portrait is a cell of a sheet (the fight's faces), drawn at size x size */
-  function face(ctx, img, size, look, wear, redo, crop) {
+  /* __A MAN WHO TALKS TO YOU LIFTS HIS MASK__ (COORDINATOR 12/15, ask row 1182; Paolo on a road card, the speaker's face a green mush
+     with a band-aid floating on it: 'This not making sense... Its prob the weldwr mask'). MEASURED: the welder's mask (and every
+     piece that covers his whole face) was drawn over the talking face, and his wound marks went on top of the mask, so the card
+     showed a mask with a band-aid and a mouth under it. A real man flips a welding visor up to talk and pulls a dust mask down.
+     how.talk (the talking faces, engine/bohemia_crew_faces.js): a full face piece is drawn flipped up on his crown, seen edge-on
+     (UP_SQUASH of its height, its lower edge on his brow); a mouth piece is pulled down under his chin. The fight's faces
+     (slices/bohemia_fight_face.js) pass no how and are as before. */
+  var OFF_FACE = { welder_mask: 'up', own_welding_mask: 'up', own_goalie_mask: 'up', gas_mask: 'up', own_riot_gas_helmet: 'up', dust_mask: 'down' };
+  var UP_SQUASH = 0.38, BROW_UP = 0.10, CHIN_DOWN = 0.62;
+  function face(ctx, img, size, look, wear, redo, crop, how) {
     if (root.BohemiaWear.off) return false;
     if (!ready()) { if (redo) load(function (ok) { if (ok) redo(); }); return false; }
     wear = wear || wearOf(look);
@@ -483,13 +492,17 @@
     var fs = sheet(META.face_sheet, redo); if (!fs) return false;
     var q = META.pieces[hp.key] && META.pieces[hp.key].portrait, a = faceAnchor(img, crop); if (!q || !a) return false;
     var m = size / a.iw, k = a.w * m / (HW * 3);
+    var dx = a.cx * m + q[4] * k, dy = a.cy * m + q[5] * k, dw = q[2] * k, dh = q[3] * k, off = how && how.talk && !root.__MASK_STAYS_DOWN ? OFF_FACE[hp.key] : null;
+    if (off === 'up') { dh *= UP_SQUASH; dy = (a.cy - BROW_UP * a.w) * m - dh; }
+    else if (off === 'down') { dh *= 0.5; dy = (a.cy + CHIN_DOWN * a.w) * m; }
+    if (ctx.canvas && ctx.canvas.dataset) ctx.canvas.dataset.mask = off || '';
     var prev = ctx.imageSmoothingEnabled; ctx.imageSmoothingEnabled = true;
-    ctx.drawImage(fs, q[0], q[1], q[2], q[3], a.cx * m + q[4] * k, a.cy * m + q[5] * k, q[2] * k, q[3] * k);
+    ctx.drawImage(fs, q[0], q[1], q[2], q[3], dx, dy, dw, dh);
     ctx.imageSmoothingEnabled = prev;
     count('face', 'head', hp.cls);
     return true;
   }
-  root.BohemiaWear = { DIRS: DIRS, HW: HW, load: load, ready: ready, piece: piece, of: of, know: know, fallback: fallback, wearOf: wearOf, on: on, face: face,
+  root.BohemiaWear = { DIRS: DIRS, HW: HW, OFF_FACE: OFF_FACE, load: load, ready: ready, piece: piece, of: of, know: know, fallback: fallback, wearOf: wearOf, on: on, face: face,
     off: !!root.BOHEMIA_WEAR_OFF, BUDGET: 24, anchor: anchor, line: line, offThread: false, readsOffThread: function () { return { on: ASYNC.on, slow: ASYNC.slow, asked: ASYNC.asked, landed: ASYNC.landed, refused: ASYNC.refused, here: ASYNC.here, hereMs: Math.round(ASYNC.hereMs * 10) / 10, atOnce: ASYNC.atOnce }; }, seen: seen, at: at, meta: function () { return META; }, looks: function () { return LOOKS; }, sheet: sheet };
   /* __THE_ARMOUR_COMES_AFTER_THE_DOOR__ (PLUMBER 14 C 12/5, VAMILY rule 512(c): the first download under 10 MB). MEASURED: the two sheets
      (wear.webp 536 KB, wear_face.webp 224 KB) crossed the wire before NEW GAME lit, asked by this line in the map's frame under the title.
