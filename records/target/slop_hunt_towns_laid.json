@@ -1,0 +1,635 @@
+{
+ "_about": "SLOP HUNT TOWNS 12/15 (ask row 1226): every region of a shipped town picture re-rendered from its mended scene and laid in (tools/bohemia_slop_hunt_towns_region_render.py, tools/bohemia_slop_hunt_towns_lay_regions.py); before/after are the mean RGB inside the region (its feather off), for gates/slop_hunt_towns_gate.js B2",
+ "laid": [
+  {
+   "picture": "trades_tall_left.webp",
+   "box": [
+    7,
+    19,
+    480,
+    514
+   ],
+   "band": 5.12,
+   "inside": 10.74,
+   "before": [
+    110.78,
+    103.61,
+    91.66
+   ],
+   "after": [
+    113.24,
+    104.94,
+    93.32
+   ]
+  },
+  {
+   "picture": "trades_tall_left.webp",
+   "box": [
+    501,
+    734,
+    728,
+    1007
+   ],
+   "band": 3.07,
+   "inside": 7.69,
+   "before": [
+    119.93,
+    111.59,
+    97.66
+   ],
+   "after": [
+    120.8,
+    112.23,
+    98.53
+   ]
+  },
+  {
+   "picture": "trades_tall_left.webp",
+   "box": [
+    0,
+    339,
+    209,
+    585
+   ],
+   "band": 3.1,
+   "inside": 3.76,
+   "before": [
+    127.75,
+    118.93,
+    104.43
+   ],
+   "after": [
+    127.12,
+    118.19,
+    103.78
+   ]
+  },
+  {
+   "picture": "trades_tall_left.webp",
+   "box": [
+    489,
+    348,
+    690,
+    587
+   ],
+   "band": 4.44,
+   "inside": 17.44,
+   "before": [
+    134.02,
+    127.4,
+    114.52
+   ],
+   "after": [
+    149.15,
+    142.23,
+    128.67
+   ]
+  },
+  {
+   "picture": "trades_tall_left.webp",
+   "box": [
+    0,
+    518,
+    192,
+    757
+   ],
+   "band": 3.66,
+   "inside": 6.24,
+   "before": [
+    149.68,
+    139.63,
+    120.68
+   ],
+   "after": [
+    154.01,
+    143.42,
+    124.19
+   ]
+  },
+  {
+   "picture": "trades_tall_left_night.webp",
+   "box": [
+    7,
+    19,
+    480,
+    514
+   ],
+   "band": 3.82,
+   "inside": 6.36,
+   "before": [
+    68.57,
+    54.8,
+    38.62
+   ],
+   "after": [
+    67.16,
+    51.84,
+    36.58
+   ]
+  },
+  {
+   "picture": "trades_tall_left_night.webp",
+   "box": [
+    501,
+    734,
+    728,
+    1007
+   ],
+   "band": 3.25,
+   "inside": 5.41,
+   "before": [
+    62.36,
+    45.12,
+    30.55
+   ],
+   "after": [
+    64.92,
+    46.64,
+    31.41
+   ]
+  },
+  {
+   "picture": "trades_tall_left_night.webp",
+   "box": [
+    0,
+    339,
+    209,
+    585
+   ],
+   "band": 3.14,
+   "inside": 3.41,
+   "before": [
+    38.48,
+    33.64,
+    26.8
+   ],
+   "after": [
+    37.08,
+    30.57,
+    25.69
+   ]
+  },
+  {
+   "picture": "trades_tall_left_night.webp",
+   "box": [
+    489,
+    348,
+    690,
+    587
+   ],
+   "band": 3.88,
+   "inside": 12.18,
+   "before": [
+    122.68,
+    93.34,
+    61.85
+   ],
+   "after": [
+    131.55,
+    100.71,
+    66.44
+   ]
+  },
+  {
+   "picture": "trades_tall_left_night.webp",
+   "box": [
+    0,
+    518,
+    192,
+    757
+   ],
+   "band": 3.04,
+   "inside": 3.85,
+   "before": [
+    60.38,
+    49.23,
+    34.17
+   ],
+   "after": [
+    60.89,
+    45.61,
+    33.93
+   ]
+  },
+  {
+   "picture": "trades_tall.webp",
+   "box": [
+    7,
+    19,
+    480,
+    514
+   ],
+   "band": 5.16,
+   "inside": 10.75,
+   "before": [
+    110.76,
+    103.6,
+    91.64
+   ],
+   "after": [
+    113.22,
+    104.92,
+    93.31
+   ]
+  },
+  {
+   "picture": "trades_tall.webp",
+   "box": [
+    501,
+    734,
+    728,
+    1007
+   ],
+   "band": 3.12,
+   "inside": 7.7,
+   "before": [
+    119.9,
+    111.55,
+    97.67
+   ],
+   "after": [
+    120.79,
+    112.22,
+    98.52
+   ]
+  },
+  {
+   "picture": "trades_tall.webp",
+   "box": [
+    0,
+    339,
+    209,
+    585
+   ],
+   "band": 3.12,
+   "inside": 3.76,
+   "before": [
+    127.76,
+    118.93,
+    104.44
+   ],
+   "after": [
+    127.12,
+    118.19,
+    103.78
+   ]
+  },
+  {
+   "picture": "trades_tall.webp",
+   "box": [
+    489,
+    348,
+    690,
+    587
+   ],
+   "band": 4.45,
+   "inside": 17.48,
+   "before": [
+    133.99,
+    127.41,
+    114.5
+   ],
+   "after": [
+    149.15,
+    142.23,
+    128.68
+   ]
+  },
+  {
+   "picture": "trades_tall.webp",
+   "box": [
+    0,
+    518,
+    192,
+    757
+   ],
+   "band": 3.67,
+   "inside": 6.3,
+   "before": [
+    149.7,
+    139.63,
+    120.69
+   ],
+   "after": [
+    154.01,
+    143.42,
+    124.19
+   ]
+  },
+  {
+   "picture": "trades_tall_night.webp",
+   "box": [
+    7,
+    19,
+    480,
+    514
+   ],
+   "band": 3.82,
+   "inside": 6.33,
+   "before": [
+    68.59,
+    54.82,
+    38.63
+   ],
+   "after": [
+    67.16,
+    51.84,
+    36.58
+   ]
+  },
+  {
+   "picture": "trades_tall_night.webp",
+   "box": [
+    501,
+    734,
+    728,
+    1007
+   ],
+   "band": 3.18,
+   "inside": 5.41,
+   "before": [
+    62.35,
+    45.11,
+    30.56
+   ],
+   "after": [
+    64.91,
+    46.64,
+    31.41
+   ]
+  },
+  {
+   "picture": "trades_tall_night.webp",
+   "box": [
+    0,
+    339,
+    209,
+    585
+   ],
+   "band": 3.11,
+   "inside": 3.39,
+   "before": [
+    38.49,
+    33.63,
+    26.81
+   ],
+   "after": [
+    37.07,
+    30.56,
+    25.69
+   ]
+  },
+  {
+   "picture": "trades_tall_night.webp",
+   "box": [
+    489,
+    348,
+    690,
+    587
+   ],
+   "band": 3.85,
+   "inside": 12.15,
+   "before": [
+    122.72,
+    93.37,
+    61.88
+   ],
+   "after": [
+    131.55,
+    100.71,
+    66.44
+   ]
+  },
+  {
+   "picture": "trades_tall_night.webp",
+   "box": [
+    0,
+    518,
+    192,
+    757
+   ],
+   "band": 2.99,
+   "inside": 3.81,
+   "before": [
+    60.41,
+    49.21,
+    34.19
+   ],
+   "after": [
+    60.89,
+    45.61,
+    33.93
+   ]
+  },
+  {
+   "picture": "trades_tall_right.webp",
+   "box": [
+    7,
+    19,
+    480,
+    514
+   ],
+   "band": 5.15,
+   "inside": 10.73,
+   "before": [
+    110.78,
+    103.61,
+    91.65
+   ],
+   "after": [
+    113.23,
+    104.93,
+    93.31
+   ]
+  },
+  {
+   "picture": "trades_tall_right.webp",
+   "box": [
+    501,
+    734,
+    728,
+    1007
+   ],
+   "band": 3.03,
+   "inside": 7.66,
+   "before": [
+    119.96,
+    111.6,
+    97.72
+   ],
+   "after": [
+    120.81,
+    112.23,
+    98.53
+   ]
+  },
+  {
+   "picture": "trades_tall_right.webp",
+   "box": [
+    0,
+    339,
+    209,
+    585
+   ],
+   "band": 3.1,
+   "inside": 3.76,
+   "before": [
+    127.76,
+    118.93,
+    104.43
+   ],
+   "after": [
+    127.12,
+    118.19,
+    103.78
+   ]
+  },
+  {
+   "picture": "trades_tall_right.webp",
+   "box": [
+    489,
+    348,
+    690,
+    587
+   ],
+   "band": 4.45,
+   "inside": 17.41,
+   "before": [
+    134.0,
+    127.41,
+    114.47
+   ],
+   "after": [
+    149.15,
+    142.23,
+    128.68
+   ]
+  },
+  {
+   "picture": "trades_tall_right.webp",
+   "box": [
+    0,
+    518,
+    192,
+    757
+   ],
+   "band": 3.62,
+   "inside": 6.25,
+   "before": [
+    149.68,
+    139.64,
+    120.7
+   ],
+   "after": [
+    154.01,
+    143.42,
+    124.19
+   ]
+  },
+  {
+   "picture": "trades_tall_right_night.webp",
+   "box": [
+    7,
+    19,
+    480,
+    514
+   ],
+   "band": 3.93,
+   "inside": 6.4,
+   "before": [
+    68.57,
+    54.8,
+    38.63
+   ],
+   "after": [
+    67.16,
+    51.84,
+    36.58
+   ]
+  },
+  {
+   "picture": "trades_tall_right_night.webp",
+   "box": [
+    501,
+    734,
+    728,
+    1007
+   ],
+   "band": 3.26,
+   "inside": 5.46,
+   "before": [
+    62.36,
+    45.07,
+    30.55
+   ],
+   "after": [
+    64.91,
+    46.64,
+    31.41
+   ]
+  },
+  {
+   "picture": "trades_tall_right_night.webp",
+   "box": [
+    0,
+    339,
+    209,
+    585
+   ],
+   "band": 3.13,
+   "inside": 3.38,
+   "before": [
+    38.45,
+    33.6,
+    26.77
+   ],
+   "after": [
+    37.07,
+    30.56,
+    25.69
+   ]
+  },
+  {
+   "picture": "trades_tall_right_night.webp",
+   "box": [
+    489,
+    348,
+    690,
+    587
+   ],
+   "band": 3.91,
+   "inside": 12.2,
+   "before": [
+    122.71,
+    93.37,
+    61.88
+   ],
+   "after": [
+    131.54,
+    100.71,
+    66.44
+   ]
+  },
+  {
+   "picture": "trades_tall_right_night.webp",
+   "box": [
+    0,
+    518,
+    192,
+    757
+   ],
+   "band": 3.03,
+   "inside": 3.85,
+   "before": [
+    60.37,
+    49.22,
+    34.18
+   ],
+   "after": [
+    60.89,
+    45.61,
+    33.93
+   ]
+  }
+ ]
+}

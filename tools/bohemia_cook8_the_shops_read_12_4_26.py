@@ -255,6 +255,16 @@ SIGNS = {'smith': sign_guns, 'arms': sign_guns, 'armourer': sign_armour, 'clinic
          'dogs': sign_dog, 'train': sign_train}
 
 
+def medic_crate(K, n, x, y):
+    """SLOP HUNT TOWNS 12/15 (rule 634): the clinic of a tent or a shack says what it is with a real thing at its door, never a sign on
+    a stick: the medic's crate, the pharmacy cross on its lid (lit at night like the lightbox), two oxygen bottles beside it"""
+    C = M8(K); yy = y - 0.15
+    bx(K, n + '_crate', C.cream, x - 0.45, x + 0.45, yy - 0.3, yy + 0.3, 0.0, 0.48)
+    bx(K, n + '_lid_v', C.cross_lit, x - 0.08, x + 0.08, yy - 0.24, yy + 0.24, 0.48, 0.5)
+    bx(K, n + '_lid_h', C.cross_lit, x - 0.24, x + 0.24, yy - 0.08, yy + 0.08, 0.48, 0.5)
+    for k, dx in enumerate((0.62, 0.84)): cyl(K, '%s_oxy%d' % (n, k), C.green, 0.1, 0.95, (x + dx, yy + 0.05, 0.475), v=10)
+
+
 def pole_sign(K, n, role, x, y, h=3.6, w=1.8):
     """a sign on its own post at the walk's edge (Vegas' pole signs): the post, the arm, the board facing the street"""
     C = M8(K)
@@ -594,9 +604,11 @@ def dress(town, pl, K, comp):
                 if hb is not None: cz = min(cz, hb - 0.15 - sh / 2)   # under its own wall's top, over its door
                 pl.here('sign_' + job, SIGNS[job], K, '%s_sign_%s' % (nm, job), cx, cz, sw, yf - 0.01, walk=False)
                 sign_seen(town, comp, job, cx, cz, sw, sh, yf)
-            else:                                          # tents, sheds, shacks, the ranch houses: the sign on its own post at the walk, by the door
+            else:                                          # tents, sheds, shacks, the ranch houses: NO SIGN ON A POST (SLOP HUNT TOWNS 12/15, rule 634,
+                # screen law 13: the clinic's cross on a black board on a black stick was the look he said never again); the shop reads by its
+                # own things (the barber's chair and pole, PROPS below), and the clinic by the medic's crate at its door (medic_crate)
                 px = (x0 + 0.35) if j == 0 else (x1 - 0.35)
-                pl.here('sign_' + job, pole_sign, K, 'sign_' + job, job, px, yf - 0.35, h=min(3.8, max(2.8, H + 0.9)), w=max(1.4, min(2.2, sw)))
+                if job == 'clinic': pl.here('crate_' + job, medic_crate, K, 'crate_' + job, px, yf - 0.35)
             if key not in done and tall and D > 2.5 and tier != 'camp':
                 pl.here('salvage_' + nm, salvage_roof, K, nm + '_salvage', x0, x1, yf, D, H - 0.7 if H > 5 else H, rnd, walk=False); done.add(key)
             if j == 0 or tier == 'fortress':
@@ -609,7 +621,8 @@ def dress(town, pl, K, comp):
         b = pl.boxes.get(gr)
         if not b or gr in RT: continue
         x0, x1, y0, y1 = b[0], b[1], b[2], b[3]
-        pl.here('sign_' + gr, pole_sign, K, 'sign_' + gr, 'smith' if gr == 'arms' else 'bar', x0 + 0.2, y1 + 0.2, h=3.0, w=1.4)
+        # SLOP HUNT TOWNS 12/15: no sign on a post at its back (the bar is its plank, drums and bottles, slices/bohemia_place_spots.js; the gun
+        # patch its props)
         pl.here('front_%s_r' % gr, PROPS['smith' if gr == 'arms' else 'bar'], K, 'front_' + gr, x1 + 0.3, y1 + 0.9, -1)
 
 
