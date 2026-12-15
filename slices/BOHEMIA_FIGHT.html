@@ -13878,9 +13878,33 @@ function holdDraw(v, p, L, gs, ox, oy, s, now) {
   if (kind) { const G = d.guns.clips[kind] && d.guns.clips[kind][hc[0]]; if (!G) return false; gc = G[hc[1]][f]; }   /* never a man without his gun */
   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__: his cell and his gun's off the sheets of the facings held; one not held yet: as before */
   const B_ = cellPair(d.sheet.file, 'rig_hold/', d.sheet.cells, ci), G_ = kind && gc !== null && gc !== undefined ? cellPair(d.guns.file, 'rig_hold/', d.guns.cells, gc) : null;
-  const img = B_[0], gimg = G_ ? G_[0] : null;
+  let img = B_[0], gimg = G_ ? G_[0] : null;
   if (!img || (kind && gc !== null && gc !== undefined && !gimg)) return false;
-  const c = B_[1], x = Math.round(dx(v)), y = Math.round(dy(v)), dark = FIGHT.S.night && !FIGHT._t.litAt(x, y);
+  let c = B_[1];
+  /* __HIS_MEN_MOVE_SMOOTH__ (SMOOTH ONE 12/15, VAMILY rule 662(b); records/BOHEMIA_SMOOTH_ONE_HIS_MEN_MOVE_SMOOTH_12_15_26.md): standing in
+     a held clip (the pistol at rest, in cover), the last two keys before his next pose are drawn as its in-betweens (BohemiaIdles, the
+     same table and mix as every idle: only a pair measured at 3 art px or under; the next pose lands on its key), his body and his gun
+     between the same two keys */
+  if ((p.clip === 'stand' || p.clip === 'carry') && HOLD.meta && HOLD.meta.timelines && HOLD.meta.timelines[hc[0]] && window.BohemiaIdles && BohemiaIdles.between) {   /* a reload's clips have no timeline: never blended */
+    const clip = hc[0], keyMs = beatMs() / 3;
+    const hw = BohemiaIdles.between(function (k) { return holdIdle(v, clip, (k + .5) * keyMs); }, now, keyMs, hc[1], 'hold:' + clip + ':');
+    const cb = hw && ck[hw.b] ? ck[hw.b][f] : null;
+    if (hw && cb !== null && cb !== undefined) {
+      const B2 = cellPair(d.sheet.file, 'rig_hold/', d.sheet.cells, cb);
+      if (B2[0]) {
+        const m = BohemiaIdles.mixed({ img: img, x: c[0], y: c[1], w: c[2], h: c[3], dx: c[4], dy: c[5] }, { img: B2[0], x: B2[1][0], y: B2[1][1], w: B2[1][2], h: B2[1][3], dx: B2[1][4], dy: B2[1][5] }, hw);
+        if (m && m.img !== img) {
+          img = m.img; c = [0, 0, m.w, m.h, m.dx, m.dy];
+          const gb = kind && G_ && !finishOf(v) ? (d.guns.clips[kind][hc[0]][hw.b] || [])[f] : null;
+          if (gb !== null && gb !== undefined) { const G2 = cellPair(d.guns.file, 'rig_hold/', d.guns.cells, gb), g0 = G_[1];
+            if (G2[0]) { const gm = BohemiaIdles.mixed({ img: gimg, x: g0[0], y: g0[1], w: g0[2], h: g0[3], dx: g0[4], dy: g0[5] }, { img: G2[0], x: G2[1][0], y: G2[1][1], w: G2[1][2], h: G2[1][3], dx: G2[1][4], dy: G2[1][5] }, hw);
+              if (gm && gm.img !== gimg) G_[0] = gimg = gm.img, G_[1] = [0, 0, gm.w, gm.h, gm.dx, gm.dy]; } }
+          UI.between = (UI.between | 0) + 1;
+        }
+      }
+    }
+  }
+  const x = Math.round(dx(v)), y = Math.round(dy(v)), dark = FIGHT.S.night && !FIGHT._t.litAt(x, y);
   const im = function (i) { return dark ? nightSheet(i, moonOf(x, y)) : i; };
   cxDraw(hurtOf(v, im(img)), c[0], c[1], c[2], c[3], ox + c[4] * s, oy + c[5] * s, c[2] * s, c[3] * s);   /* THE HURT SHOWS ON HIM */
   wearOver(v, { img: img, x: c[0], y: c[1], w: c[2], h: c[3], dx: c[4], dy: c[5] }, ox, oy, s, dark, x, y);   /* __THE_ARMOUR_HE_WEARS_SHOWS__ */

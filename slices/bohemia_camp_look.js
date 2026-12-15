@@ -1304,15 +1304,25 @@
   /* the screen's loop asks once a frame (busy: a pinch, a sheet's flip or the pinch out on its side; view: where its glass and his main man
      stand, read after his step): true = this frame is between two keys of a camp at rest, so it is not drawn. A finger on the glass, or
      0.7 s after one, draws every frame. */
-  var REST = { k: null, v: '', input: 0, skipped: 0, drawn: 0 }, KEY_MS = 500 / 3;   /* three keys a beat at 120 BPM, as the idles and the fire */
+  var REST = { k: null, v: '', input: 0, skipped: 0, drawn: 0, drewAt: null, drawMs: 0, between: 0 }, KEY_MS = 500 / 3;   /* three keys a beat at 120 BPM, as the idles and the fire */
   try { ['pointerdown', 'pointermove', 'pointerup', 'wheel', 'keydown', 'touchstart', 'touchmove'].forEach(function (t) { root.addEventListener(t, function () { REST.input = root.performance ? performance.now() : Date.now(); }, { capture: true, passive: true }); }); } catch (e) {}
   function restSkip(now, busy, view) {
-    if (busy || now - REST.input < 700 || !rests(now)) { REST.k = null; return false; }
-    var k = Math.floor(now / KEY_MS);
+    /* __HIS_MEN_MOVE_SMOOTH__: what one drawn frame costs this phone (the gap from a drawn frame to the next ask: the glass's own
+       frame on a quick phone, the draw itself on a slow one) */
+    if (REST.drewAt != null) { var dd = now - REST.drewAt; if (dd > 0 && dd < 500) REST.drawMs = REST.drawMs ? REST.drawMs * 0.8 + dd * 0.2 : dd; REST.drewAt = null; }
+    if (busy || now - REST.input < 700 || !rests(now)) { REST.k = null; REST.drewAt = now; return false; }
+    /* __HIS_MEN_MOVE_SMOOTH__ (SMOOTH ONE 12/15, VAMILY rule 662(b) and (d)): while anyone by the fire stands between two poses
+       (BohemiaIdles' in-betweens, 24 a second) the camp at rest is drawn at each in-between, WHEN A DRAWN FRAME FITS IN THE GLASS'S
+       FRAME (20 ms: a quick phone), at every other one when it fits in two (34 ms), and once a key as before on a phone where one draw
+       takes longer (CAMP FOUR's slowed phone: 70 to 100 ms a draw): the in-betweens never cost the frame floor (rules 400, 529).
+       With nobody between, once a key as before. */
+    var I = root.BohemiaIdles, sm = I && I.smooth ? I.smooth() : null, dm = REST.drawMs || 99;
+    var every = dm <= 20 ? 1 : dm <= 34 ? 2 : 0;
+    var k = every && sm && sm.on && now - sm.lastAt < KEY_MS * 2.5 ? 'b' + Math.floor(now / (sm.stepMs * every)) : Math.floor(now / KEY_MS);
     if (k === REST.k && view === REST.v) { REST.skipped++; return true; }
-    REST.k = k; REST.v = view; REST.drawn++; return false;
+    REST.k = k; REST.v = view; REST.drawn++; REST.drewAt = now; if (typeof k === 'string') REST.between = (REST.between | 0) + 1; return false;
   }
-  function restState() { return { skipped: REST.skipped, drawn: REST.drawn, resting: REST.k != null }; }
+  function restState() { return { skipped: REST.skipped, drawn: REST.drawn, resting: REST.k != null, between: REST.between | 0, drawMs: Math.round((REST.drawMs || 0) * 10) / 10 }; }
   root.BohemiaCampLook = { dogNow: function () { var L = campDogs(), r = L[0] || null; return { data: DOG.state, row: r ? { id: r.id, owner: r.owner, look: r.look } : null, rows: L.map(function (q) { return { id: q.id, owner: q.owner, main: q.main, was: q.was }; }), all: (K.dogsShown || []).slice(0, L.length), shown: K.dogShown || null, err: K.dogErr || null }; }, rests: rests, restSkip: restSkip, restState: restState, cartAt: cartAt, cartCellOf: cartCellOf, fightScale: fightScale, fightView: function () { var C = CB(); return C && C.fvState ? C.fvState() : null; }, glass: function () { return K.st ? glassOf(K.st.layout) : null; }, ready: function () { return !!CL; }, variant: variant, board: function () { var C = CB(); return C ? C.state() : null; }, boardIn: boardIn, open: open, time: time, boxes: boxes, names: names, sheetKey: sheetKey, sleepers: sleepers, doing: doing,
     folk: folk, hideLead: hideLead, leadSpot: leadSpot, phone: phone, phoneOn: phoneOn, compose: compose, wantTall: wantTall, tier: tier, wantsFlip: wantsFlip, flip: flip, holdFrame: holdFrame, drawn: drawn, blocks: blocks, items: items, lit: lit, under: under, over: over, tap: tap, pitchNow: pitchNow, reads: reads, peek: peek, close: close, away: away, awayN: function () { return { n: K.awayN | 0, how: K.awayHow || null }; }, settingUp: settingUp, state: state, ZK: ZK };
 })(typeof window !== 'undefined' ? window : this);

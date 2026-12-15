@@ -193,7 +193,10 @@ async function framesOf(page) { return page.frames(); }
     report.raw = raw.map(r => ({ url: r.url, frames: r.frames.length, calls: r.calls.length, visible: r.visible.length }));
     for (const r of raw) { const a = analyse(r); if (a.tracks || (a.glass && Object.keys(a.glass).length)) report.docs.push(a); }
     report.target = target === fr ? 'map' : target.url().split('/').pop();
-    if (SURFACE === 'fight') report.fight = await target.evaluate(() => ({ round: FIGHT.S.round, men: FIGHT.S.units.filter(u => FIGHT.onField(u)).length, auto: !!UI.auto })).catch(() => null);
+    if (SURFACE === 'fight') report.fight = await target.evaluate(() => ({ round: FIGHT.S.round, men: FIGHT.S.units.filter(u => FIGHT.onField(u)).length, auto: !!UI.auto, heldBetween: UI.between | 0, frameMs: Math.round((UI.frameMs || 0) * 10) / 10, manc: window.__MANCACHE_STATS ? { kept: __MANCACHE_STATS.kept, made: __MANCACHE_STATS.made, plain: __MANCACHE_STATS.plain } : null })).catch(() => null);
+    report.smooth = await target.evaluate(() => window.BohemiaIdles && BohemiaIdles.smooth ? BohemiaIdles.smooth() : null).catch(() => null);
+    if (SURFACE === 'camp') report.camp = await target.evaluate(() => window.BohemiaCampLook && BohemiaCampLook.restState ? BohemiaCampLook.restState() : null).catch(() => null);
+    try { report.heapMB = Math.round((await page.evaluate(() => performance.memory ? performance.memory.usedJSHeapSize : 0)) / 1048576); } catch (e) {}
   } catch (e) { report.err = String(e).slice(0, 400); }
   report.errs = errs.slice(0, 5);
   fs.writeFileSync(path.join(OUT, PROFILE + '_' + SURFACE + '.json'), JSON.stringify(report, null, 1));

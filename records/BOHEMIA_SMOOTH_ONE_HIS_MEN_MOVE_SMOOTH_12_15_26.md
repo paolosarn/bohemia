@@ -106,8 +106,36 @@ smooth. The plan, with numbers: render the fight clips on ONES at 120 BPM (walk 
 camera, sun and colours), the company's own looks first (the player, the twelve cast). A body sheet goes from 25 to 46 columns; it
 is held BY FACING the way MEMORY ONE holds the idle, held and melee sheets (only the facings a man is drawn in are unpacked), so
 the decoded weight on the glass stays inside the 200 MB budget. Then the held (rig_hold) and melee (rig_melee) idles through the
-same table, the faces' breath at 24 a second, the fires.
+same table (the held idles are DONE in this build, s6), the melee idles, the fires (6 a second), the march acts.
 
-## s6. AFTER (filled by the build)
+## s6. AFTER: WHAT SHIPPED IN BUILD 12/15x AND WHAT IT MEASURED
 
-See the section of the same name below, written when the build was measured.
+BUILT (the files): engine/bohemia_idles.js `__HIS_MEN_MOVE_SMOOTH__` (between, mixed, the table loader; frame, gun and activity hand
+out the in-betweens), slices/rig_idles/between.json (the table: 681 pose pairs measured over 98 bodies, 349 blend, 332 keep their
+key), slices/BOHEMIA_FIGHT.html holdDraw (the pistol at rest and the three cover holds, his body and his gun between the same two
+keys), slices/bohemia_camp_look.js restSkip (the camp at rest draws each in-between when a drawn frame fits the glass's frame, every
+other one when it fits two, once a key on a slow phone), engine/bohemia_wound_faces.js (every face's breath at 24 a second, to an
+eighth of a pixel; the blink, the eyes and the wince still on the keys).
+
+MEASURED (the real engine, one man's breath, 60 frames a second of the clock; gates/his_men_move_smooth_gate.js E1, P1):
+**before 1.5 new pictures a second, each change a 323-pixel pop; after 12 a second, the biggest one-frame change 59 pixels**; 24
+in-betweens a second while he moves between two poses (E5); every pose still lands on its key of the 120 BPM grid, 18 of 18 changes
+(E2); no pair over 3 px ever blended in 7,425 in-betweens over 13 men and 30 s (E3).
+
+THE COST, measured in one session with the old way and the new in turns (tools/bohemia_smooth_one_ab.js, phone upright, his late
+save; this box has no graphics chip, so read the difference, not the number):
+- a town, 33 people at their acts, warmed: old way 47 frames a second (median of 4 turns), new 44.8; frames over 33 ms 27 against 23
+  (inside the box's own swing). FIRST TRY COST MORE (49 against 45, 14 against 20 slow frames): every in-between was a new page
+  element; now it is an off-screen canvas, and no frame makes more than six new ones (a man asked past six gets his in-between a frame
+  later, never a slow frame). The in-betweens held: 10 MB at the most (the cap), about 150 made a second, the rest from the cache.
+- a fight, his men waiting for his order, warmed: old 56.3, new 56.8 frames a second, one frame over 33 ms each way; 753 of 899
+  in-betweens from the cache.
+- twelve faces breathing at 24 a second: frame time as with none (EVERY FACE BREATHES E6, 15/0).
+- FOUND AND FIXED ON THE WAY: the fight's packed and held sheets are drawn only by the fight's own canvas drawing, which an off-screen
+  canvas does not use; the first off-screen in-between threw in the fight and none were made. A page where that happens now makes
+  its in-betweens on page canvases from then on (measured in a live fight: 96 made in 3 s, 0 failed).
+
+LIVE (gates/his_men_move_smooth_gate.js L1): his late save, a town opened: 300 in-betweens made in 3 s, 4.6 MB held.
+
+NOT YET (named, the next round's): the fight's walk, blow and fall (s5, the rig's own in-betweens), the melee idles (rig_melee),
+the fires and lamps (6 a second), the march acts, the map's crowd (the map at rest draws nothing, so its idles stand still).

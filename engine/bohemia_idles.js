@@ -236,6 +236,12 @@
     return { img: img, x: c[0], y: c[1], w: c[2], h: c[3], dx: c[4], dy: c[5], foot: foot, person: !!L.person };
   }
   function gun(look, g, pose, f) {
+    var B = LASTB;   /* __HIS_MEN_MOVE_SMOOTH__: the gun asked right after his body's frame() goes between the same two poses */
+    if (B && B.look === look && B.f === f && B.a === pose) { var ga = gun0(look, g, pose, f), gb = ga && !ga.hidden ? gun0(look, g, B.w.b, f) : null;
+      return ga && gb && !gb.hidden ? mixed(ga, gb, B.w) : ga; }
+    return gun0(look, g, pose, f);
+  }
+  function gun0(look, g, pose, f) {
     if (!has(look)) return null;
     var G = look_(look).guns; if (!G || !G.poses[g] || !G.poses[g][pose]) return null;
     var i = G.poses[g][pose][((f | 0) % 8 + 8) % 8];
@@ -267,8 +273,12 @@
   function frame(look, seed, now, f, o) {
     if (!has(look)) return null;
     var a = at(seed, now, o); if (!a) return null;
-    var c = cell(look, (o && o.set) || 'bare', a.pose, f); if (!c) return null;
-    c.kind = a.kind; c.pose = a.pose; return c;
+    var set = (o && o.set) || 'bare', c = cell(look, set, a.pose, f); if (!c) return null;
+    c.kind = a.kind; c.pose = a.pose;
+    LASTB = null;
+    var w = between(function (k) { var q = at(seed, (k + 0.5) * keyOf(o), o); return q ? q.pose : null; }, now, keyOf(o), a.pose);   /* __HIS_MEN_MOVE_SMOOTH__ */
+    if (w) { MIXST.asked = (MIXST.asked | 0) + 1; var d = cell(look, set, w.b, f); if (d) { LASTB = { look: look, f: f, a: a.pose, w: w }; return mixed(c, d, w); } MIXST.noCell = (MIXST.noCell | 0) + 1; }
+    return c;
   }
   /* ==== __THE_TOWNS_ACTIVITIES__ (ANIMATION [the town's activities], rule 218(a), Paolo 10/26, LOCKED: 'everyone on your
      company... you can see them in the settlement, maybe flirting with a girl, maybe drinking some beer, maybe walking around,
@@ -393,11 +403,109 @@
     var ff = ((f | 0) % 8 + 8) % 8, i = ps[ff]; if (i === null || i === undefined) return null;
     var Sh = L.sheets[o.act], img = tsheet(Sh.file); if (!img) return null;
     var c = Sh.cells[i];
-    return { img: img, x: c[0], y: c[1], w: c[2], h: c[3], dx: c[4], dy: c[5], foot: (L.feet && L.feet[ff]) || L.foot, person: !!L.person,
+    var out = { img: img, x: c[0], y: c[1], w: c[2], h: c[3], dx: c[4], dy: c[5], foot: (L.feet && L.feet[ff]) || L.foot, person: !!L.person,
       kind: a.kind, pose: a.pose, act: o.act };
+    /* __HIS_MEN_MOVE_SMOOTH__: between this pose and the next, never for an act played once from o.since (its keys run from his own
+       start, not the beat's grid) */
+    var A = TOWN.activities[o.act];
+    if (!(A && A.once)) {
+      var km = keyOf(o), w = between(function (k) { var q = townAt(seed, (k + 0.5) * km, o); return q ? q.pose : null; }, now, km, a.pose);
+      var j = w && L.poses[o.act][w.b] ? L.poses[o.act][w.b][ff] : null;
+      if (j !== null && j !== undefined) { var e = Sh.cells[j]; return mixed(out, { img: img, x: e[0], y: e[1], w: e[2], h: e[3], dx: e[4], dy: e[5] }, w); }
+    }
+    return out;
   }
+  /* ==== __HIS_MEN_MOVE_SMOOTH__ (SMOOTH ONE 12/15, VAMILY rule 662(b), ask rows 1222 and 1224; Paolo: 'this game is not fucking smooth
+     and its choppy as fuck', then 'smooth a'; records/BOHEMIA_SMOOTH_ONE_HIS_MEN_MOVE_SMOOTH_12_15_26.md). MEASURED BEFORE (his late
+     save, the fight on AUTO, a town, the camp, tools/bohemia_smooth_one_measure.js): every idle and act stepped from one drawn pose to
+     the next on the beat's keys (three a beat, six a second) and held; a man breathing changed his whole drawing in one frame, a
+     pop, four to six times a breath. NOW the last WINDOW keys before the next pose lands (slices/rig_idles/between.json window_keys)
+     are drawn as in-betweens: the two drawn poses blended (the exact linear mix, premultiplied: the first laid at 1 - t, the second
+     added at t), one new in-between every step_ms (24 a second, the film rate), eased in and out, so the next pose still LANDS ON
+     ITS KEY (the beat) and only the pop is gone. HONEST ONLY WHERE THE BODY MOVES LITTLE: a pair blends only when its measured edge
+     shift is at or under max_px (3 art px: breaths, looks, a sip, a drag); a pair that moves more (a stretch, a shake) keeps its
+     hard key until the rig renders its in-betweens (the record's step two). THE MEMORY: an in-between is a small canvas (the two
+     cells' box), made once and kept by what it shows (the two cells, the step) in a cache held under MIX_MB; nothing bigger is
+     loaded. root.__SMOOTH_OFF = true: the old way (every pose held to its key), the gate's plant. ==== */
+  var BTW = null, bstate = 0, LASTB = null, MIX = new Map(), MIXB = 0, MIX_MB = 10, MIXST = { made: 0, hit: 0, dropped: 0, peakMB: 0, lastAt: -1e9 };
+  var IDS = (typeof WeakMap === 'function') ? new WeakMap() : null, IDN = 0;
+  function betweenLoad() {
+    if (bstate || typeof fetch !== 'function') return; bstate = 1;
+    try { fetch(BASE + 'between.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { BTW = j; bstate = j ? 2 : 3; }, function () { bstate = 3; }); } catch (e) { bstate = 3; }
+  }
+  function keyOf(o) { return ((o && o.beatMs) || 500) / 3; }
+  function ease(t) { return t * t * (3 - 2 * t); }
+  function blends(a, b) { var v = BTW && BTW.pairs ? BTW.pairs[a + '>' + b] : undefined; return v !== undefined && v <= BTW.max_px; }
+  /* where a pose stands against the next: null while it holds; else {b, t, step, n} for the in-between to draw now. poseAt(k) is the
+     pose shown at key k (a pure function of the clock: the same man, the same answer); prefix names the table's family ('hold:PIdle:'
+     for the fight's held idles, whose poses are key numbers) */
+  function between(poseAt, now, keyMs, a, prefix) {
+    prefix = prefix || '';
+    if (root.__SMOOTH_OFF) return null;
+    if (bstate !== 2) { betweenLoad(); return null; }
+    var win = BTW.window_keys || 2, k = Math.floor(now / keyMs);
+    for (var j = 1; j <= win; j++) {
+      var b = poseAt(k + j); if (b === a) continue;
+      if (b === null || b === undefined || !blends(prefix + a, prefix + b)) return null;
+      var back = 0; while (back < win && poseAt(k - back - 1) === a) back++;
+      var W = Math.min(win, back + j), land = (k + j) * keyMs, u = (now - (land - W * keyMs)) / (W * keyMs);
+      var n = Math.max(2, Math.round(W * keyMs / (BTW.step_ms || 41.67))), step = Math.floor(Math.max(0, Math.min(0.9999, u)) * n);
+      if (u >= 0) MIXST.lastAt = now;   /* a screen that draws only when something changes (the camp at rest) draws every in-between now */
+      if (step <= 0) return null;   /* the first step of the window is the pose itself */
+      return { a: a, b: b, t: ease(step / n), step: step, n: n, now: now };
+    }
+    return null;
+  }
+  function idOf(o) { if (!IDS) return 0; var v = IDS.get(o); if (!v) { v = ++IDN; IDS.set(o, v); } return v; }
+  /* an off-screen canvas where the browser has one (no element made, measured cheaper to make), else a canvas element */
+  var MIXEL = false;   /* a page whose sheets only its own canvas draws (the fight's packed and held sheets answer the page's own drawImage,
+                          which an off-screen canvas does not use): an off-screen draw that threw makes this page use elements from then on */
+  function canvasOf(w, h) {
+    if (typeof OffscreenCanvas === 'function' && !root.__SMOOTH_ELEMENTS && !MIXEL) { try { return new OffscreenCanvas(w, h); } catch (e) {} }
+    if (typeof document !== 'undefined' && document.createElement) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+    return null;
+  }
+  /* THE FRAME'S SHARE (rule 662(d)): at most MIX_PER_FRAME new in-betweens are made in one frame (the clock the screen draws at, within
+     12 ms); a man asked past it is drawn on his pose this frame and gets his in-between the next (a step late, never a frame late) */
+  var MIX_PER_FRAME = 6, MIXW = { at: -1e9, real: -1e9, n: 0 };
+  /* the in-between of cells A and B at w.t: a canvas the size of the two cells' box, kept by what it shows */
+  function mixed(A, B, w) {
+    if (!A || !B || !A.img || !B.img) return A;
+    var key = idOf(A.img) + ':' + A.x + ',' + A.y + ',' + A.w + ',' + A.h + ',' + A.dx + ',' + A.dy + '|' + idOf(B.img) + ':' + B.x + ',' + B.y + ',' + B.w + ',' + B.h + ',' + B.dx + ',' + B.dy + '|' + w.step + '/' + w.n;
+    var m = MIX.get(key);
+    if (m) { MIX.delete(key); MIX.set(key, m); MIXST.hit++; }
+    else {
+      var tn = w.now != null ? w.now : nowMs(), tr = nowMs();
+      if (Math.abs(tn - MIXW.at) > 12 || tr - MIXW.real > 12) { MIXW.at = tn; MIXW.real = tr; MIXW.n = 0; }   /* a new frame: by the clock it is drawn at, or by the wall's */
+      if (MIXW.n >= MIX_PER_FRAME) { MIXST.late = (MIXST.late | 0) + 1; return A; }
+      MIXW.n++;
+      var x0 = Math.min(A.dx, B.dx), y0 = Math.min(A.dy, B.dy), x1 = Math.max(A.dx + A.w, B.dx + B.w), y1 = Math.max(A.dy + A.h, B.dy + B.h);
+      var cv = null;
+      for (var tries = 0; tries < 2; tries++) {
+        cv = canvasOf(x1 - x0, y1 - y0); if (!cv) return A;
+        var g = cv.getContext('2d'); if (!g) return A;
+        try {
+          g.imageSmoothingEnabled = false;
+          g.globalAlpha = 1 - w.t; g.drawImage(A.img, A.x, A.y, A.w, A.h, A.dx - x0, A.dy - y0, A.w, A.h);
+          g.globalCompositeOperation = 'lighter'; g.globalAlpha = w.t; g.drawImage(B.img, B.x, B.y, B.w, B.h, B.dx - x0, B.dy - y0, B.w, B.h);
+          break;
+        } catch (e) { if (MIXEL || typeof document === 'undefined') { MIXST.failed = (MIXST.failed | 0) + 1; return A; } MIXEL = true; }
+      }
+      m = { img: cv, w: x1 - x0, h: y1 - y0, dx: x0, dy: y0, bytes: (x1 - x0) * (y1 - y0) * 4 };
+      MIX.set(key, m); MIXB += m.bytes; MIXST.made++;
+      MIXST.peakMB = Math.max(MIXST.peakMB, Math.round(MIXB / 1048576 * 10) / 10);
+      while (MIXB > MIX_MB * 1048576 && MIX.size > 1) { var k0 = MIX.keys().next().value, q = MIX.get(k0); MIX.delete(k0); MIXB -= q.bytes; MIXST.dropped++; }
+    }
+    var out = {}; for (var p in A) out[p] = A[p];
+    out.img = m.img; out.x = 0; out.y = 0; out.w = m.w; out.h = m.h; out.dx = m.dx; out.dy = m.dy;
+    out.between = { b: w.b, t: w.t, step: w.step, n: w.n };
+    return out;
+  }
+  function smoothState() { return { on: !root.__SMOOTH_OFF && bstate === 2, table: bstate, made: MIXST.made, hit: MIXST.hit, dropped: MIXST.dropped, late: MIXST.late | 0, asked: MIXST.asked | 0, noCell: MIXST.noCell | 0, failed: MIXST.failed | 0, elements: MIXEL, cached: MIX.size, mb: Math.round(MIXB / 1048576 * 10) / 10, peakMB: MIXST.peakMB, capMB: MIX_MB, lastAt: MIXST.lastAt, stepMs: BTW && BTW.step_ms || 41.67 }; }
+  /* ==== end __HIS_MEN_MOVE_SMOOTH__ ==== */
   /* ==== end __THE_TOWNS_ACTIVITIES__ ==== */
   root.BohemiaIdles = { load: load, ready: ready, has: has, at: at, cell: cell, gun: gun, frame: frame, hash: hash, DIRS: DIRS, kit: kit,
+    between: between, mixed: mixed, smooth: smoothState, blends: function (a, b) { betweenLoad(); return blends(a, b); }, betweenTable: function () { betweenLoad(); return BTW; },   /* __HIS_MEN_MOVE_SMOOTH__ */
     image: sheet, map: map, mapPeople: mapPeople, activities: activities, townAt: townAt, activity: activity,
     town: function () { townLoad(); return TOWN; }, staffLooks: function () { townLoad(); return STAFFIX; },
     meta: function () { return META; },
@@ -424,7 +532,7 @@
       for (var u in IM) { var e = IM[u]; if (!e) continue; e.gone = true; e.ok = false;
         try { if (e.im && typeof e.im.close === 'function' && !(typeof HTMLImageElement !== 'undefined' && e.im instanceof HTMLImageElement)) e.im.close(); } catch (x) {}
         e.im = null; }
-      WARM.length = 0; IM = {}; },
+      WARM.length = 0; IM = {}; MIX.clear(); MIXB = 0; LASTB = null; },   /* __HIS_MEN_MOVE_SMOOTH__: the in-betweens go with their sheets */
     warmed: function () { return { n: WARMST.n, ms: Math.round(WARMST.ms), max: Math.round(WARMST.max), waiting: WARM.length, off: WARMST.off }; } };   /* __A_SHEET_IS_UNPACKED_BEFORE_IT_IS_DRAWN__ */
   if (typeof module !== 'undefined') module.exports = root.BohemiaIdles;
 })(typeof window !== 'undefined' ? window : this);
