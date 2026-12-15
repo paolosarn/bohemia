@@ -29,6 +29,7 @@ QUEUED, open in a turn where Paolo is present (create_session needs his approval
 
 The coordinator checks from his late save: node tools/bohemia_coordinator_late_save_eyes.js <profile> <outdir> <steps.json>.
 
+## OPENED 12/15 21:42 UTC: GRIP ONE session_01GKDyusH1iXXuQNpnJhzMy3 (ask 1225, weapons in the hand, two-handed poses; shares the rigs with SMOOTH ONE).
 ## OPENED 12/15 21:32 UTC: SMOOTH ONE session_01GKDyuwXRW9RLBomN8kSTH1 (rule 662, his "smooth a", asks 1222, 1224).
 ## OPENED 12/15 21:28 UTC: SAY LESS TWO session_01GKDyutHdTH4uSDrMes6hYr (rule 661, ask 1223).
 ## QUEUED FOR THE DEMO'S RUN-UP (his call 12/15: 'dont fix that shit now'): SPEED ONE, ask row 1221's numbers (49 fps, 188 ms hitches, 17 percent of the time in long tasks; not new this round; the browser's drawing, not the game's code).

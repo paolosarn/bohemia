@@ -28813,6 +28813,7 @@ function mapDepthGhost(slot, iw, ih, mk, cw, ch, st){
    whole box's: never read back, only to say whether his outline could be at stake */
 window.MAP_DEPTH_CORE = null;
 function mapDepthBlit(draw, x, y, w, h, noGhost){
+  if (MAP_DEPTH.one) { draw(); return 0; }   /* __A_CART_IS_NEVER_PUSHED_BY_NOBODY__: a piece of a thing already being cut as one (a cart and its men) */
   var R = MAP_DEPTH.ref;
   if (MAP_DEPTH.hide && R) return 0;   /* a checker's frame with the walkers not drawn (THE MAP STANDS TALLER W1) */
   if (!MAP_DEPTH.on || !R || !VBC.dep || typeof g.getTransform !== 'function') { draw(); return 0; }
@@ -28986,7 +28987,7 @@ function mapCampDraw(gx, gy, lift, moving, G){
     var stp = (typeof STREET !== 'undefined' && STREET.drawing) ? STREET.st : strideOf({ u: G.u, n: CITY_GLIDE.n });
     var list = [];
     st.slice(0, MAP_CAMP.most).forEach(function(p, i){
-      var set = rigMixLook(p.look); if (!set) return;
+      var set = rigMixLook(p.look); if (!set || !mapCartManLive(set, f)) return;   /* __A_CART_IS_NEVER_PUSHED_BY_NOBODY__: his picture on the glass, or neither he nor his cart */
       var back = (20 + 17 * i) * K + (MAP_CART.tail || 0), side = (i % 2 ? 1 : -1) * 5 * K;   /* __THE_CART_IS_THE_STASH__: behind the cart */
       list.push({ p: p, set: set, x: gx - dx * back - dy * side, y: gy - dy * back + dx * side * 0.5, i: i });
     });
@@ -28995,9 +28996,15 @@ function mapCampDraw(gx, gy, lift, moving, G){
     MAP_CAMP.drew = 0;
     list.forEach(function(o){
       var man = 56 * (MAP_CREW_DRAWING ? MAP_CREW_K.body : MAP_PERSON_K * MAP_PEOPLE_K) * 100 / 112;   /* his body's height on the glass: the 112 box drawn at 56, 100 of it him */
-      mapCampCart(o.p.cart, f, o.x, o.y, man, 'back');
-      MAP_SHADOW_DONE = false; mapPersonDraw(o.set, f, beat + o.i + 3, o.x, o.y, moving && stp != null ? stp + 0.33 * (o.i + 1) : null, o.p.look);   /* sight: his own camp (rule 536(f)) */
-      if (mapCampCart(o.p.cart, f, o.x, o.y, man, 'front') || o.p.cart) MAP_CAMP.drew++;
+      /* __A_CART_IS_NEVER_PUSHED_BY_NOBODY__: he and his cart one thing in depth, on his own ground (never his outline beside a solid cart) */
+      var box = mapCartManRect(o.set, f, o.x, o.y), mr = [box && box.slice()];
+      if (o.p.cart) { var J3 = mapCampCarts(), K3 = J3 && (J3.kinds[o.p.cart.id] || J3.kinds.shopping_cart), c3 = K3 && (K3.cells[o.p.cart.load] || K3.cells.gear);
+        ['back', 'front'].forEach(function(w){ box = mapCartRectAdd(box, mapCartPartRect(J3, c3 && c3[f] && c3[f][w], o.x, o.y, man)); }); }
+      mapCartAsOne(box, mapCartGround(G, gx, gy, o.x, o.y), function(){
+        mapCampCart(o.p.cart, f, o.x, o.y, man, 'back');
+        MAP_SHADOW_DONE = false; mapPersonDraw(o.set, f, beat + o.i + 3, o.x, o.y, moving && stp != null ? stp + 0.33 * (o.i + 1) : null, o.p.look);   /* sight: his own camp (rule 536(f)) */
+        mapCampCart(o.p.cart, f, o.x, o.y, man, 'front'); }, mr);
+      if (o.p.cart) MAP_CAMP.drew++;
       (MAP_DREW.campAt = MAP_DREW.campAt || []).push([Math.round(o.x), Math.round(o.y), f, o.p.cart ? o.p.cart.id : null]);
     });
     g.translate(0, -lift);
@@ -29017,7 +29024,7 @@ function mapCampDraw(gx, gy, lift, moving, G){
    stash_carts.json, tools/bohemia_cart_one_the_stash_carts.py, each man's feet at his place on the bar or the ropes at every facing),
    the camp's file trailing behind the cart. Too few hands for the cart and every block costs more time (cityStepMins / pace: half the
    hands, half the speed). Nothing is drawn until its picture is in (screen law 15). ==== */
-var MAP_CART = { on: true, at: 0, p: null, j: null, state: 0, im: null, back: 30, tail: 0 };
+var MAP_CART = { on: true, at: 0, p: null, pp: null, j: null, state: 0, im: null, back: 30, tail: 0, waited: 0, drew: 0 };
 window.MAP_CART = MAP_CART;
 function mapCartLine(){
   var L = mapCrewLooks(), by = {};
@@ -29025,12 +29032,19 @@ function mapCartLine(){
   try { (JSON.parse(localStorage.getItem('bohemia.hired.v1') || '[]') || []).forEach(function(m){ if (m && m.look) by[m.look] = m; }); } catch (_e) {}
   return L.map(function(look){ var m = by[look] || {}; return { look: look, name: m.name || '', background: m.background || m.bg || null }; });
 }
+/* who is DRAWN at the handles (__A_CART_IS_NEVER_PUSHED_BY_NOBODY__, CART TWO): the camp's pushers out of his line, less a man whose
+   picture will never come (his sheet failed for good): the next man takes the handles, never a cart waiting forever on a dead sheet.
+   The pace stays the whole line's (the men are there; only a picture failed): mapCartPace reads MAP_CART.pp */
 function mapCartPushers(){
   var now = Date.now(); if (MAP_CART.p && now - MAP_CART.at < 1000) return MAP_CART.p;
-  var p = null; try { if (window.BohemiaCamp && BohemiaCamp.pushers) p = BohemiaCamp.pushers(mapCartLine()); } catch (_e) { p = null; }
-  MAP_CART.p = p; MAP_CART.at = now; return p;
+  var p = null, pp = null, line = mapCartLine();
+  try { if (window.BohemiaCamp && BohemiaCamp.pushers) {
+    pp = BohemiaCamp.pushers(line);
+    var can = line.filter(function(m){ try { return !mapLookFailed(m.look); } catch (_e) { return true; } });
+    p = can.length === line.length ? pp : BohemiaCamp.pushers(can); } } catch (_e) { p = null; }
+  MAP_CART.p = p; MAP_CART.pp = pp || p; MAP_CART.at = now; return p;
 }
-function mapCartPace(){ var p = mapCartPushers(); return p && p.pace > 0 ? p.pace : 1; }
+function mapCartPace(){ mapCartPushers(); var p = MAP_CART.pp; return p && p.pace > 0 ? p.pace : 1; }
 function mapCartPusherLooks(){ var p = mapCartPushers(), o = {}; if (p && MAP_CART.on) p.who.forEach(function(m){ if (m && m.look) o[m.look] = 1; }); return o; }
 function mapCartSheet(){
   if (!MAP_CART.state) { MAP_CART.state = 1; try { fetch('fight_rig/stash_carts.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ MAP_CART.j = j; MAP_CART.state = j && j.kinds ? 2 : 3; if (j && j.file) { var im = new Image(); im.decoding = 'async'; im.src = 'fight_rig/stash_carts.webp'; MAP_CART.im = im; }   /* named whole: the publish list sees it (rule 6), the json's file is the same name */ }, function(){ MAP_CART.state = 3; }); } catch (_e) { MAP_CART.state = 3; } }
@@ -29042,6 +29056,77 @@ function mapCartPart(kind, f, ax, ay, man, which){
   mapDepthBlit(function(){ g.imageSmoothingEnabled = false; g.drawImage(im, q[0], q[1], q[2], q[3], x0, y0, w, h); }, x0, y0, w, h);
   return true;
 }
+/* ==== __A_CART_IS_NEVER_PUSHED_BY_NOBODY__ (CART TWO 12/15, ask row 1208, a bug of VAMILY rule 656(b); Paolo: 'also in the main map no
+   one is pusshing the cart its just like being pushed by nobody a ghost its ugly man cmon'). REPRODUCED on the demo from his late save
+   (twelve men) and a lone start, on the phone upright and sideways and his 1920 laptop (tools/bohemia_cart_two_eyes.js), two causes:
+   (1) THE CART DID NOT WAIT FOR ITS MEN. The man at the handles is drawn from his people sheet (rig_mix), which the map lets go under
+       every fight on an iPhone and asks again after (__THE_MAP_LETS_ITS_SHEETS_GO_UNDER_THE_FIGHT__), holds back before FIRST PLAY
+       (__FIRST_PLAY_IS_LIGHT__) and decodes off the frame; the cart is a plain picture nobody lets go. Each frame his sheet was not in,
+       drawMan skipped him without a word and the cart was drawn anyway: back on the map after a fight, 11 frames in 4.4 s on this box
+       (the sheets held 3 s on the wire like a phone's), the cart rolling on its own beside his leader. NOW the cart waits: it is drawn
+       only when every man the cart says is at its handles has his picture in, his frame for this facing live on its sheet (and alone,
+       when HIS body is drawn); else nothing of it this frame, and it appears once, with them (screen law 15). A man whose sheet failed
+       for good gives the handles to the next man (mapCartPushers), so a cart never waits forever.
+   (2) THE MAN AT THE HANDLES DISSOLVED WHILE HIS CART STAYED SOLID. Every one of his party is drawn in depth with the city against ONE
+       ground point, his leader's (MAP_DEPTH.ref), each piece cut on its own; the pusher and his cart walk a cart's length behind, and
+       a man is tall where a cart is low, so a house in front of the man's chest took his body away a pixel at a time (the facade's
+       stripes through him; on a phone, where the outline is decided on the box, his outline in the ring's colour) while the cart beside
+       him was not touched: a ghost pushing a cart, looked at on the phone upright at E and NE from his late save. NOW the cart and its
+       men are ONE thing in depth, on their own ground (the middle of the cart's length), WHOLE OR NOT AT ALL (mapCartAsOne): under
+       half of the men behind what stands in front of them, the cart and the men are drawn whole; half or more, they go behind it
+       together, one cut and one outline over men and cart. The camp's file (each follower and the cart he pushes,
+       __THE_STAFF_PUSH_A_CART__) is drawn the same way, each pair on its own ground.
+   window.__CART_DRAWN_ALONE = the old way (the cart whether or not its men are drawn; the gate's planted red); window.__CART_PARTS_APART
+   = the old depth (each piece cut alone against his leader's ground). ==== */
+function mapCartPartRect(J, q, ax, ay, man){
+  if (!J || !q) return null; var z = man / (J.man_px || 98);
+  return [ax + (q[4] - J.foot[0]) * z, ay + (q[5] - J.foot[1]) * z, q[2] * z, q[3] * z];
+}
+function mapCartRectAdd(B, r){ if (!r) return B; if (!B) return r.slice(); var x1 = Math.max(B[0] + B[2], r[0] + r[2]), y1 = Math.max(B[1] + B[3], r[1] + r[3]);
+  B[0] = Math.min(B[0], r[0]); B[1] = Math.min(B[1], r[1]); B[2] = x1 - B[0]; B[3] = y1 - B[1]; return B; }
+/* a man's box on the glass as mapPersonDraw lays it (the 112 box at half, his kk, the feet at 0.93; his shadow under) */
+function mapCartManRect(set, f, x, y){
+  var q = set && (set[f] || set.S), fr = q && q.idle; if (!fr) return null;
+  var s56 = 56 / Math.max(56, fr.width), kk = MAP_CREW_DRAWING ? MAP_CREW_K.body : MAP_PERSON_K * MAP_PEOPLE_K, w = fr.width * s56 * kk, h = fr.height * s56 * kk;
+  return [x - w / 2 - 1, y - h * 0.93 - 1, w + 2, h + w * 0.07 + 3];
+}
+/* his picture is on the glass this frame: the set is in and the frame he is drawn with still has its sheet (a sheet let go under a
+   fight draws nothing: rigBlit returns, RIG_CLOSED) */
+function mapCartManLive(set, f){
+  var q = set && (set[f] || set.S), fr = q && q.idle; if (!fr) return false;
+  if (fr instanceof RigFrame) { if (!rigSheetLive(fr)) return false;
+    var wk = q.walk && q.walk[0]; if (wk instanceof RigFrame && !rigSheetLive(wk)) return false; }
+  return true;
+}
+/* the ground point (in blocks) under a point of the glass, from his leader's (gx, gy on the glass; G his blocks) */
+function mapCartGround(G, gx, gy, px, py){
+  var a = (px - gx) / (TW / 2), b = (py - gy) / (TH / 2);
+  return mapDepthRef(G.x + (a + b) / 2, G.y + (b - a) / 2);
+}
+/* draw a cart and its men as one thing in depth, WHOLE OR NOT AT ALL: how much of the men stands behind what is painted in front of
+   their own ground is read first (the same test as every walker's, a few points a man); under half, the cart and its men are drawn
+   whole, nothing of the man nibbled away (a tall man and a low cart: the house in front of his chest only was a man half dissolved
+   pushing a solid cart, his 'ghost', looked at on the phone at E and NE); half or more, they go behind it together, one cut and one
+   outline over the men and the cart (the pieces inside passed straight through) */
+var MAP_CART_DEPTH = { whole: 0.5, last: null };
+function mapCartAsOne(box, R, draw, men){
+  if (MAP_DEPTH.hide && MAP_DEPTH.ref) return;   /* a checker's frame with the walkers not drawn (as mapDepthBlit) */
+  if (window.__CART_PARTS_APART || !box || !R || !MAP_DEPTH.ref || !MAP_DEPTH.on || !VBC.dep || typeof g.getTransform !== 'function') { draw(); return; }
+  var keep = MAP_DEPTH.ref, one = MAP_DEPTH.one, share = 0;
+  MAP_DEPTH.ref = R;
+  try {
+    var m = g.getTransform(), dpr = (typeof CV_DPR === 'number' && CV_DPR) || 1, n = 0, c = 0;
+    (men && men.length ? men : [box]).forEach(function(b){ if (!b) return;
+      for (var j = 1; j <= 9; j++) for (var i = 1; i <= 4; i++) { n++;
+        if (mapDepthCovers((m.a * (b[0] + b[2] * i / 5) + m.e) / dpr, (m.d * (b[1] + b[3] * j / 10) + m.f) / dpr, R)) c++; } });
+    share = n ? c / n : 0;
+    MAP_CART_DEPTH.last = { share: Math.round(share * 100) / 100, behind: share >= MAP_CART_DEPTH.whole };
+    if (share < MAP_CART_DEPTH.whole) { MAP_DEPTH.one = true; try { draw(); } finally { MAP_DEPTH.one = one; } }
+    else mapDepthBlit(function(){ MAP_DEPTH.one = true; try { draw(); } finally { MAP_DEPTH.one = one; } }, box[0] - 2, box[1] - 2, box[2] + 4, box[3] + 4);
+  } finally { MAP_DEPTH.ref = keep; MAP_DEPTH.one = one; }
+  MAP_DEPTH.asOne = (MAP_DEPTH.asOne | 0) + 1;
+}
+/* ==== /__A_CART_IS_NEVER_PUSHED_BY_NOBODY__ (its draw: mapCartDraw below) ==== */
 /* the cart's ground length behind the line of men, in metres (the camp's file walks behind it) */
 var MAP_CART_LEN = { shopping_cart: 1.4, pickup: 3.3, trailer: 4.0, deadcar: 6.6 };
 /* pass: 'far' before his body, 'near' after it; near: the party faces away (behind him is nearer the camera) */
@@ -29069,12 +29154,25 @@ function mapCartDraw(gx, gy, lift, moving, G, pass, near, heroMan){
     MAP_CART.tail = (MAP_CART_LEN[kind] || 1.4) * PPM_MAP(zm) * 0.85 + (P.main ? 0 : MAP_CART.back * K);
     if (pass === 'pre') return;                                  /* only how long it is, for the camp's file */
     var mine = (pass === 'far') !== !!near;                      /* the men behind him: drawn before him facing you, after him facing away */
-    var men = [];
-    P.who.forEach(function(m, i){ var set = rigMixLook(m.look); if (!set) return; var sl = slots[i + first] || slots[slots.length - 1];
+    var men = [], waiting = [];
+    /* __A_CART_IS_NEVER_PUSHED_BY_NOBODY__: every man at the handles with his picture on the glass this frame (any look of his: a rolled
+       person's map sheet, the robot, a fight look), and alone, HIS body drawn; else the cart waits, nothing of it, and comes with them */
+    P.who.forEach(function(m, i){ var set = mapLookSet(m.look); if (!set || !mapCartManLive(set, f)) { waiting.push(m.look); return; }
+      var sl = slots[i + first] || slots[slots.length - 1];
       men.push({ m: m, set: set, x: ax + sl[0] * zh, y: ay + sl[1] * zh, i: i }); });
+    if (P.main && !heroMan) waiting.push('you');
+    var whoLooks = P.who.map(function(m){ return m.look; });
+    if (waiting.length && !window.__CART_DRAWN_ALONE) {
+      if (pass === 'far') MAP_CART.waited++;
+      MAP_DREW.cart = { kind: kind, need: P.need, have: P.have, main: !!P.main, pace: P.pace, who: whoLooks, face: f, at: [Math.round(ax), Math.round(ay)], drawn: false, waiting: waiting };
+      return;
+    }
     men.sort(function(a, b){ return a.y - b.y; });
     var z = P.main ? zh * 98 : man;
     var part = function(which){ return start ? mapCampCart({ id: 'shopping_cart', load: 'gear' }, f, ax, ay, z, which) : mapCartPart(kind, f, ax, ay, z, which); };
+    var partRect = function(which){
+      if (start) { var J2 = mapCampCarts(), K2 = J2 && J2.kinds.shopping_cart, c2 = K2 && (K2.cells.gear || {}); return mapCartPartRect(J2, c2[f] && c2[f][which], ax, ay, z); }
+      return mapCartPartRect(J, KD.cells[f] && KD.cells[f][which], ax, ay, z); };
     var drawMan = function(o){ MAP_SHADOW_DONE = false; mapPersonDraw(o.set, f, beat + o.i + 5, o.x, o.y, moving && stp != null ? stp + 0.27 * (o.i + 1) : null, o.m.look);
       (MAP_DREW.cartAt = MAP_DREW.cartAt || []).push([Math.round(o.x), Math.round(o.y), f, o.m.look]); };
     MAP_CREW_DRAWING = crewOn;
@@ -29084,13 +29182,19 @@ function mapCartDraw(gx, gy, lift, moving, G, pass, near, heroMan){
       if (pass === 'far') { MAP_DREW.cartAt = []; part('back'); men.filter(function(o){ return o.y < gy; }).forEach(drawMan); }
       else { men.filter(function(o){ return o.y >= gy; }).forEach(drawMan); part('front'); }
     } else if (mine) {
-      MAP_DREW.cartAt = [];
-      part('back'); men.forEach(drawMan); part('front');
+      /* __A_CART_IS_NEVER_PUSHED_BY_NOBODY__: the cart and its men, one thing in depth, on their own ground (the middle of the cart) */
+      var box = mapCartRectAdd(mapCartRectAdd(null, partRect('back')), partRect('front')), mr = [];
+      men.forEach(function(o){ var r = mapCartManRect(o.set, f, o.x, o.y); mr.push(r); box = mapCartRectAdd(box, r); });
+      var half = (MAP_CART_LEN[kind] || 1.4) * PPM_MAP(zm) * 0.85 / 2;
+      mapCartAsOne(box, mapCartGround(G, gx, gy, ax + dx * half, ay + dy * half), function(){
+        MAP_DREW.cartAt = [];
+        part('back'); men.forEach(drawMan); part('front'); }, mr);
     }
     g.translate(0, -lift);
     MAP_CREW_DRAWING = false;
-    MAP_DREW.cart = { kind: kind, need: P.need, have: P.have, main: !!P.main, pace: P.pace, who: P.who.map(function(m){ return m.look; }), face: f,
-                      at: [Math.round(ax), Math.round(ay)], drawn: true };
+    if (pass === 'far') MAP_CART.drew++;
+    MAP_DREW.cart = { kind: kind, need: P.need, have: P.have, main: !!P.main, pace: P.pace, who: whoLooks, face: f,
+                      at: [Math.round(ax), Math.round(ay)], drawn: true, men: men.length, alone: waiting.length ? waiting : undefined };
   } catch (_e) { MAP_DREW.cartErr = String(_e && _e.message || _e); MAP_CREW_DRAWING = false; }
 }
 /* a ground metre at the man's scale (57 px a metre in the fight's frame, z the man's) */
