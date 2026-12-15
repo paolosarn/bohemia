@@ -29,6 +29,7 @@ QUEUED, open in a turn where Paolo is present (create_session needs his approval
 
 The coordinator checks from his late save: node tools/bohemia_coordinator_late_save_eyes.js <profile> <outdir> <steps.json>.
 
+## OPENED 12/15 16:35 UTC: PUNCH ONE session_01GKDyuthxvUcM5ihhhpewbP (rule 531(g), ask row 1203). AUTO TWO session_01GKDyuvvv6XmTQmymZuDp9u (rule 657, ask row 1204).
 ## OPENED 12/15 16:04 UTC: CART ONE session_01GKDyuuSHPSf4YKcvncG7gy (rule 656, asks 1201, 1202: the stash at Battle Brothers' start, somebody pushes the cart).
 ## OPENED 12/15 15:57 UTC: HARVEST TWO session_01GKDyutZXRb3xzM5QenbSSx (rules 654 + 655 with (f), asks 1197 to 1200). Two earlier HARVEST TWO sessions (session_01GKDyuuV63sFYaCdsW7TwAm, session_01GKDyuurasfYokCCE72y3df) were stopped within minutes as he added asks, and archived.
 ## (was) ## OPENED 12/15 15:53 UTC: HARVEST TWO session_01GKDyuurasfYokCCE72y3df (rules 654 + 655, ask rows 1197 to 1199: the scrounged kit, harvest time set by the hands, the economic apocalypse). The first HARVEST TWO (session_01GKDyuuV63sFYaCdsW7TwAm) was stopped after two minutes and archived so one lane carries all three asks.

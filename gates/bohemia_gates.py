@@ -12258,6 +12258,18 @@ GATES = [
      "TOO puts sacks in, LEAVE THEM none. In the game from his late save: H6 at the map the cuts and hide in the stash, the clock the fight's "
      "hour plus the harvest's minutes, the kill gone; H7 a refresh on the end screen after the harvest keeps no cut and hands the fight again. "
      "PLANTED --plant=button|scene|save|clock each turns its leg red. Record records/BOHEMIA_HARVEST_ONE_THE_HARVEST_12_15_26.md. About 3 min", True),
+    ('THE MOB ON THE STRIP', ['node', 'gates/the_mob_on_the_strip_gate.js'],
+     "MOB HOME ONE 12/15, VAMILY rule 653, ask rows 1187 and 1192 (Paolo 12/15: 'For the mobs base whatever u think is best prob touching "
+     "the strip idgaf whatever to help it not feel cluttered with other nearby settlements. I just feel it should touch the strip tho'). "
+     "MEASURED before: on the bench (his late save's valley) the Mob stood at 41,29 brushing the Strip's north tip with the Network's ground "
+     "touching its own; on a rolled game (K7QM9X) at a casino 25 blocks east of it. By its own reading of the valley: M1 the Mob's 4 x 4 "
+     "ground shares a side with two blocks of the Strip where the casino row is beside it, none of it on the Strip, a freeway, water, a peak "
+     "or a landmark, its seat ground; M2 at least 8 open blocks to the nearest town on the bench (3 on a rolled game) and no such spot with "
+     "more; M3 the painter, the turf, "
+     "the door, its parties, the turf at its seat and the bar's rumours on the new spot; M4 nothing at the old spot; M5 every other seat where "
+     "it stood; M6 the baked bench answer is the rule worked live; M7 from his late save the Mob's town opens at its new home with the pit; "
+     "M8 the rolled game too; M9 PLANTED: both old seats caught; M10 nothing threw. Record "
+     "records/BOHEMIA_MOB_HOME_ONE_THE_MOBS_HOME_TOUCHES_THE_STRIP_12_15_26.md. About 2 min", True),
     ('THE SOLAR SIDE', ['node', 'gates/the_solar_side_gate.js'],
      "SOLAR ONE 12/15, VAMILY rules 647 and 650, ask rows 1183 and 1188 (Paolo 12/15: 'one side of... Vegas is going to be, like, all solar "
      "panels... way more flat land on the side of the map that the solar panels are on... a lot still do' and 'one big golf course on the "
