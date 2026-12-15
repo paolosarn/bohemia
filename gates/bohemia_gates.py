@@ -12499,6 +12499,14 @@ GATES = [
      "the painters go through the real drawer (M3p PLANTED mapFlagDraw's stick back, red); M4 his late save with a world code on the "
      "laptop, every kind at three zooms drawn by the real drawer, readable, a render where it stands; M5 MARKERS.on = false planted on "
      "the glass (the drawer draws nothing, the old chip is back); M6 nothing threw. About 75 s (--static 1 s)", True),
+    ('THE ROAD OUT FOLLOWS THE GROUND', ['node', 'gates/the_road_out_follows_the_ground_gate.js'],
+     "OUTSIDE ONE 12/15, ask row 1236 (Paolo 12/15, his screen of the map past the city: 'BRO LIKE LOOK AT THE STICK FIGUIRE OF THIS "
+     "FUCKED UP ASS OUT OF CITY ROAD CLIPPING THROUGH THE MOUNTAIN ITS SO FUCKING UGLYY'). Record "
+     "records/BOHEMIA_OUTSIDE_ONE_THE_ROAD_OUT_FOLLOWS_THE_GROUND_12_15_26.md. His late save, the fog on, the valley crossed: O1 the "
+     "party put down on every pass the roads out cut through the rim's mountain and on the road-out blocks with the most mountain round "
+     "them, three zooms: never his outline, and out on the region nothing of him cut (every depth cut counted round his own pieces); O2 "
+     "no pixel of a mountain in the painting's depth stands in front of a man; R4 nothing threw. P1 PLANTED __TERRAIN_HIDES_THE_PARTY "
+     "(the painting baked again the old way): O2 and O1 red. About 4 min", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

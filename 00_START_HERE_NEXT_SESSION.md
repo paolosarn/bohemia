@@ -1,3 +1,10 @@
+OUTSIDE ONE (outside-one): 12/15 LATEST -- block handoffs/OUTSIDE.md. Ask row 1236 (Paolo 12/15, his screen of the map past the city:
+'BRO LIKE LOOK AT THE STICK FIGUIRE OF THIS FUCKED UP ASS OUT OF CITY ROAD CLIPPING THROUGH THE MOUNTAIN ITS SO FUCKING UGLYY'). BUILD
+12/15zv - HIS MEN WHOLE ON THE ROAD OUT: the outlines were the map's depth ghost (the rim's rock said it stood in front of his feet on
+the passes the roads out cut through it); the ground he walks on never stands in front of a man now, built things still do. From his
+late save, three glasses: 0 outlines, 0 cut pieces in 27 pictures (51 the old way). Gate THE ROAD OUT FOLLOWS THE GROUND 6/0. IN FLIGHT:
+the roads follow the ground (cut to grade, passes, at the land's height and light). Pictures records/outside_one/. TAB: RUN (the map).
+
 MARKERS ONE (markers-one): 12/15 LATEST -- block handoffs/MARKERS.md. Ask row 1229 (Paolo 12/15, his map with six markers circled in red:
 'LOOK BROT THESE FUCKING SLOP LOGOS I COLORED IN RED ARE SO DOGSHIT MAN COME THE FUCK ON'). BUILD 12/15zq - THE MAP'S MARKERS ARE REAL: every
 camp, lair, robot yard, ruin, mast, road block and flag on the map was a few fillRect squares; now real things modelled in Blender at the
