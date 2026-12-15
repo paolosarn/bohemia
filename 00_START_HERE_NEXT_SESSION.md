@@ -1,3 +1,6 @@
+HARVEST ONE (harvest-one): session_01GKDyutoQrANkYv14YBGAkt, 12/15 LATEST -- block handoffs/HARVEST.md. VAMILY rule 648, ask row 1184 (Paolo 12/15:
+'maybe there could be like a harvest meat button... make it awesome and don't give me ugly ass UI'). BUILD 12/15d - THE HARVEST: HARVEST on the
+fight's end screen, the field dressing on a tape, the cuts with a day on their clock, the dead men once a fight; nothing written before the map.
 NEON ONE (neon-one): session_01GKDyuuhqWgpB834LjgLdVg, 12/15 LATEST -- block handoffs/NEON.md. VAMILY rule 651, ask row 1189 (Paolo 12/15:
 'give like the buildings like cyberpunk like accessories... I don't want it to look like steampunk shit... each different main settlement').
 BUILD 12/15b - THE TOWNS GET A LITTLE CYBERPUNK, SEEN IN PICTURES AT THE THREE SIZES, NOT YET IN HIS HANDS: every main town wears one piece of

@@ -1,7 +1,7 @@
 # HARVEST ONE: THE HARVEST (12/15/26)
 
 VAMILY rule 648, ask row 1184; with rule 388 (THE MYSTERY MEAT), rule 522 (THE MEAT SELLS FRESH) and rule 646 (A FIGHT COUNTS ONLY
-ONCE YOU ARE BACK ON THE MAP). Lane HARVEST ONE. BUILD 12/15c - THE HARVEST. TAB: RUN (any fight's end screen where something
+ONCE YOU ARE BACK ON THE MAP). Lane HARVEST ONE. BUILD 12/15d - THE HARVEST. TAB: RUN (any fight's end screen where something
 living died).
 
 ## His words
@@ -81,6 +81,12 @@ H4), clock (the map ignores the harvest, window.__HARVEST_AT_THE_MAP_OFF: H6). A
 STAYS PUT, OPTIMIZE LOOT 22/0, THE LOOT READS, LEAVE WAITS FOR THE SCREEN, LEAVE LIGHTS ON THE GLASS 3/0, MAKE CAMP FROM THE FIGHT
 11/0, THE KILL GOES IN THE STASH, THE MEAT GOES FIRST, PAGES PUBLISH, ATTEMPT, THE FIGHT'S BARS AND THE END SCREEN. GATE REGISTRY is
 red on main before this (60 orphans, none of them this lane's).
+Also green: A FIGHT COUNTS ONLY ON THE MAP 35/0, SCRAP IS TAPE, THE RECEIPT IS THE END SCREEN, THE COOK AT CAMP; EVERY LEVEL WAITS
+12/0 and A FIGHT ON THE MAP IS KEPT 8/0 run alone (each went red once in a pack of four browsers: W2/W3 and the planted P2's timing;
+both green on main's files in the same pack and green alone on this tree). RED ON MAIN'S OWN FILES TOO, NOT THIS LANE'S: THE
+AFTERMATH D2 'never black' (phone fight 51, computer fight 61: mean luminance 0.007 to 0.009 with main's end screen, alpha and
+carcass checked out over this tree), LANGUAGE (the settlement screen's dial and the feed's Spanglish twins 183/45 against 171/46;
+this lane touched neither file).
 
 ## Battle Brothers first, then ours
 
