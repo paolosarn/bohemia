@@ -11813,12 +11813,23 @@ GATES = [
      "D1 the_punch.json stands in one real town's building, the quest hook (rule 555), the daze a row of the injury table the fight reads, "
      "ours.json perk_punch_out sourced and in the one battery table; E1 BohemiaRoster.perkTree: 7 rows of 51, open by POINTS spent, a gift "
      "opens no row (the Lone Wolf); E2 the day each perk was taken kept; E3 the price 10 the day he took it, rising with the days, never past "
-     "300; E4 undoPerk: exactly one point back, the stars kept, a gift, a used Natural and a paid Street School refused, a part's perk never "
-     "his to lose; E5 punchOut on the saved man (the climb, the fight's copy, the bench; a man never saved at his roll's level); E6 the origin "
+     "300; E4 undoPerk: exactly one point back, the stars kept, a gift goes too (PUNCH TWO 12/15, rule 531(g)), a used Natural and a paid "
+     "Street School refused, a part's perk never his to lose; E5 punchOut on the saved man (the climb, the fight's copy, the bench; a man never saved at his roll's level); E6 the origin "
      "roll keeps its gifts. On the town screen at 390 x 844 and 1366 x 768: A1 his row in the Mob's bar by a real finger, his own sheet "
      "with a face; A11 it fits the glass whole, no scroll; A8 THE STANDARD; A3 one tap the trade, A4 two taps pay, the perk off, the point "
-     "back, a 1-day Ripped Ear; A5 short pays nothing; A6 a gift says why; A2 nowhere else; A7 no bar: the yard; A9 the crew screen reads "
+     "back, a 1-day Ripped Ear; A5 short pays nothing; A6 a gift says he walked in with it, the top price (PUNCH TWO); A2 nowhere else; A7 no bar: the yard; A9 the crew screen reads "
      "it; A10 no page errors. PLANT (--plant): a falling price, a two-point undo: E3 and E4 red. About 2 min", False),
+    ('WHAT HE WALKED IN WITH', ['node', 'gates/what_he_walked_in_with_punches_out_gate.js'],
+     "PUNCH TWO gate 12/15, VAMILY rule 531(g) amended, ask row 1203 (Paolo 12/15, his main man's LONE WOLF refused with 'I can't punch "
+     "out what you walked in with': 'im trying to punch out lone wolf on my main guy and it wont let me i dont like that'; "
+     "records/BOHEMIA_PUNCH_TWO_WHAT_HE_WALKED_IN_WITH_12_15_26.md). G1 the old refusal gone from the words and the engine, the new lines "
+     "draft; G2 his door's gifts offered at the dear end (300) while his bought perks ride the curve, a gift never cheaper on any day; G3 "
+     "punchOut takes LONE WOLF off his climb, the fight's copy and his roll, one point back, the other gifts still gifts; G4 the point "
+     "spends like any point, a gift bought back counts; G5 the stars never change; G6 a reload's mend keeps it gone, the fight reads LONE "
+     "WOLF only off his perks, nothing else reads a man's gifts. On the town screen at 390 x 844, 844 x 390 and 1920 x 1080: B1 LONE WOLF "
+     "a live square at 300, B2 one tap his line and the card, B3 two taps pay 300, the perk off, the point back, the daze, B4 the sheet "
+     "whole; B5 the crew screen shows it untaken and the point; B6 no page errors. PLANT (--plant, each alone): the refusal back, a gift on "
+     "the curve, no point back, the stars wiped, the old line back: each turns its leg red. About 90 s", False),
     ('ONE MORE PERK POINT', ['node', 'gates/one_more_perk_point_gate.js'],
      "PERKS 10 gate 12/10, VAMILY rule 601 (Paolo 12/9: 'I think everyone should get one more perk point. And then maybe at some point, the "
      "first character you start off with, maybe the main character, they can get one perk point through a main quest or something'; "
@@ -12023,6 +12034,17 @@ GATES = [
      "Safari ignores it); S6 the day footage on the disk. ON THE DEMO upright, real taps: L1 night is infrared where the people stand, L1b the check bites with "
      "the tint off; L2 day draws the sun's plate and pieces and the ranks' lamps; L3 the hoard's TAKE IT into the purse; L4 a rank bought on the yard; L5 the "
      "shed's DROP IT OFF and TAKE. About 5 minutes", True),
+    ('NO MOUTH PRAISES BAD GROUND', ['node', 'gates/ground_one_no_mouth_praises_bad_ground_gate.js'],
+     "GROUND ONE gate, 12/15, VAMILY rule 658(a)(b), ask row 1206 (PAOLO 12/15 over TOBIAS PIKE saying 'This is it. Plant it.' on WATER 1, POWER 0, FOOD 1, "
+     "HELD BY ANARCHISTS: 'bro how are you going to tell me this is it when its dogshit... thse pretend asss numbers anyway'); the record "
+     "records/BOHEMIA_GROUND_ONE_THE_GROUND_READ_FOR_REAL_12_15_26.md. ENGINE G1 his screen's ground is WEAK and his man says the water is far, whose turf, "
+     "and where better is; G2 only good ground hears 'This is it'; G3 fair says 'It'll do'; G4 6,144 grades never praise ground that is not good; G5 the pips "
+     "follow the things (a dead pump 0, the wash 1, a live line 3, dead panels 1, the freeway 2, each threat once, the market and the game); G6 every pip's why; "
+     "G7 the words by id; P1 the old step, P2 the old by-distance grade, P3 an empty why read red. ON THE MAP, his late save AND a fresh start: M1 40 blocks "
+     "re-read off the raw map by the gate equal the game's pips (P: the old reading disagrees); M2 a reservoir edited in moves WATER to 3, a dead pump does "
+     "not, taken out it is back; M3 real taps: the line is the engine's, never praise on weak ground, a tap on WATER says why (P: the old line forced reads "
+     "red); M4 good ground; M5 WALK THERE and what he says where he stops. --profile phone_portrait|phone_landscape|widescreen; about 5 minutes a way; "
+     "--engine a second", True),
     ('HIS PLACE: PUT IT ANYWHERE YOU OWN', ['node', 'gates/your_place_two_slots_gate.js'],
      "YOUR PLACE TWO gate, 12/15, VAMILY rule 652, ask row 1190 (PAOLO 12/15 on his place's MOVE with only the back row lit: 'why can't I move the "
      "thing I want to like a closer part? ... do I not own the other 8 slots? I don't even like how the slots don't even fill the whole thing'); the "

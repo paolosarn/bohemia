@@ -132,14 +132,19 @@ const LIST = [
 ];
 const SP = H.spots(LIST, 6);
 const spotsOk = sp => sp.length >= 1 && sp.length <= 6 && sp.every(o => H.grade(LIST.filter(l => l.x === o.x && l.y === o.y)[0].probe).ok) && sp.every((o, i) => i === 0 || sp[i - 1].g.score > o.g.score || (sp[i - 1].g.score === o.g.score && sp[i - 1].d <= o.d))
-  && sp.every((o, i) => sp.every((q, j) => i === j || Math.max(Math.abs(o.x - q.x), Math.abs(o.y - q.y)) >= 3)) && sp[0].strength === 3;
+  && sp.every((o, i) => sp.every((q, j) => i === j || Math.max(Math.abs(o.x - q.x), Math.abs(o.y - q.y)) >= 3))
+  /* GROUND ONE 12/15 (VAMILY rule 658(a)): a mark's bars are its ground's own verdict (good 3, fair 2, weak 1), never 3 for the best of a bad
+     lot (was: sp[0].strength === 3); gates/ground_one_no_mouth_praises_bad_ground_gate.js owns the verdict */
+  && sp.every(o => o.strength === ({ good: 3, fair: 2, weak: 1 })[o.g.verdict]);
 ok('A1 the spots: ' + SP.map(o => o.x + ',' + o.y + ' score ' + o.g.score + ' strength ' + o.strength).join('; ') + ' (the road and the dry block never marked; of the two equal blocks side by side the nearer kept, its twin dropped); best() is the first',
    spotsOk(SP) && SP.length === 3 && SP[0].x === 11 && !SP.some(o => o.x === 10 || o.x === 5 || o.x === 40) && H.best(LIST).x === SP[0].x, JSON.stringify(SP.map(o => [o.x, o.y, o.g.score, o.strength])));
 const P3a = SP.slice().reverse(), P3b = SP.concat([{ x: 5, y: 30, d: 1, g: { score: 1 }, strength: 1 }]);
 let p3b = false; try { p3b = spotsOk(P3b); } catch (e) { p3b = false; }
 ok('P3 planted: the same spots backwards, and with the road block put in, each read red on A1\'s test', !spotsOk(P3a) && !p3b);
 const gv = [H.gives(SP[0].g), H.gives(SP[SP.length - 1].g)];
-ok('A2 what a spot gives, in a few words: "' + gv.join('" / "') + '"', /^Water and a road\. Quiet\.$/.test(gv[0]) && /Raiders near\.$/.test(gv[1]) && gv.every(t => t.length <= 40), JSON.stringify(gv));
+/* GROUND ONE 12/15 (rule 658(a)): ground that is not good says its worst fault, never 'Quiet.' (these test blocks count no food near, so
+   the best is fair: 'Nothing to eat near.'; the raided one has no water worth the name: 'Water's far.') */
+ok('A2 what a spot gives, in a few words, and what is wrong when it is not good: "' + gv.join('" / "') + '"', /^Water and a road\. Nothing to eat near\.$/.test(gv[0]) && /Water's far\.$/.test(gv[1]) && gv.every(t => t.length <= 40), JSON.stringify(gv));
 /* HOME BASE 9 12/6 (HOME BASE 8's NEXT 3): the best mark tapped said 'That one. Water, a road and power. Quiet.', 41 letters, one over
    rule 492's cap: the whole line is held to the cap, the last give goes first (the marks still show it) */
 { const g3 = { water: 3, road: 3, power: 2, food: 0, scrap: 0, danger: 0 }, pk = H.step({ offer: true, open: true, picked: { rank: 0, g: g3 } }).line, sp = H.step({ offer: true, open: true, picked: { rank: 1, g: g3 } }).line;
@@ -177,6 +182,11 @@ async function laid(P, F) {
       inGlass: q.left >= 0 && q.top >= 0 && q.right <= innerWidth && q.bottom <= innerHeight }; });
   return Object.assign(p, { bs, geo, thumbs: bs.length > 0 && bs.every(b => b.h >= 44 && b.w >= 44 && b.hit && b.in) });
 }
+/* GROUND ONE 12/15: measured while it is ON the glass. The game's own hint plate comes up on a fresh game's second day and the panel
+   steps aside for it (one face at a time, Y8); measured mid-hint the panel reads 0x0 (it did, twice, once the ground search got honest
+   and the setup above took a few seconds longer). Wait for the step on the glass, measure, and again if a face took it in between */
+async function laidOn(P, F, step) { let l = null; for (let k = 0; k < 4; k++) { await GL.until(F, step, 40000); l = await laid(P, F);
+  if (l && l.geo.box[2] > 0 && l.bs.every(b => b.w > 0)) return l; await P.waitForTimeout(1000); } return l; }
 /* PLAN H: the phone's band (in the top page): YOUR PLACE's button, shown or not, its middle and whether the finger lands on it */
 const band = P => P.evaluate(() => { const c = document.querySelector('#bohphone .home .bpctx'), b = c && c.querySelector('.hm'); if (!b) return null; const r = b.getBoundingClientRect(), on = r.width > 2 && getComputedStyle(b).display !== 'none';
   const h = on ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null; return { on, txt: (b.innerText || '').replace(/\s+/g, ' ').trim(), x: r.left + r.width / 2, y: r.top + r.height / 2, w: Math.round(r.width), h: Math.round(r.height), hit: !!h && b.contains(h) }; }).catch(() => null);
@@ -203,7 +213,7 @@ const breathOk = (log, cues) => Array.isArray(log) && log.length >= 5 && Math.ma
       let best = null; c.forEach(p => { city.x = p[0]; city.y = p[1]; const b = BohemiaHomeMap.state().better; if (b && (!best || b.d < best.d)) best = { at: p, d: b.d, to: [b.x, b.y] }; });
       if (best) { city.x = best.at[0]; city.y = best.at[1]; } else { city.x = x0; city.y = y0; } try { render(); } catch (e) {} return best; });
     await F.evaluate(() => { DAY.day = 2; try { render(); } catch (e) {} }); await P.waitForTimeout(1000);
-    const y2 = await GL.until(F, 'offer', 40000), l2 = await laid(P, F), men2 = await F.evaluate(() => { let m = JSON.parse(localStorage.getItem('bohemia.company.v1') || '[]');   /* the company's own record, else the crew the game started with (CREW_DEFS, the first man is him) */
+    const y2 = await GL.until(F, 'offer', 40000), l2 = await laidOn(P, F, 'offer'), men2 = await F.evaluate(() => { let m = JSON.parse(localStorage.getItem('bohemia.company.v1') || '[]');   /* the company's own record, else the crew the game started with (CREW_DEFS, the first man is him) */
       if (!m.length) { const D = window.CREW_DEFS; m = (D.men || []).map((x, i) => ({ name: x.name, look: (D.looks || [])[i], level: x.level, xp: x.xp, main: i === 0 })); }
       const b = BohemiaHome.bestMan(m.filter(x => x && BohemiaCrewFaces.has(x.look))); return b ? String(b.name).toUpperCase() : null; });
     ok('Y2 day 2 on the map: ' + (l2 && l2.who) + ' (his best man, ' + men2 + ') says "' + (l2 && l2.line) + '" at ' + (l2 && l2.font) + ' px, his face drawn (' + (l2 && l2.face) + ' px of it)',
@@ -212,9 +222,12 @@ const breathOk = (log, cues) => Array.isArray(log) && log.length >= 5 && Math.ma
        !!l2 && l2.thumbs && l2.bs.map(b => b.id).join() === 'look,later' && l2.bs[0].gold && l2.geo.inGlass && !l2.geo.overPhone, JSON.stringify(l2 && [l2.bs, l2.geo]));
     const hb0 = await band(P);   /* plan H: before planting, the band has no YOUR PLACE */
     /* PLANTED: the same tests on a button shrunk to 30 px, and the panel put over the phone */
-    const pl = await F.evaluate(() => { const b = document.querySelector('#yourplace button[data-yp="later"]'), d = document.getElementById('yourplace'); const keep = [b.style.cssText, d.style.cssText];
+    let pl = null, lp = null;
+    for (let k = 0; k < 4; k++) { await GL.until(F, 'offer', 40000);
+    pl = await F.evaluate(() => { const b = document.querySelector('#yourplace button[data-yp="later"]'), d = document.getElementById('yourplace'); const keep = [b.style.cssText, d.style.cssText];
       b.style.minHeight = '30px'; b.style.height = '30px'; b.style.padding = '0'; const r = window.BOH_PHONE_RECT(); d.style.left = Math.round(r.left) + 'px'; d.style.right = ''; window.__YP_KEEP = keep; return true; });
-    const lp = await laid(P, F);
+    lp = await laid(P, F);
+    if (lp && lp.geo.box[2] > 0) break; await F.evaluate(() => { const b = document.querySelector('#yourplace button[data-yp="later"]'), d = document.getElementById('yourplace'); if (b) b.style.cssText = window.__YP_KEEP[0]; d.style.cssText = window.__YP_KEEP[1]; }); await P.waitForTimeout(1000); }
     /* the over-the-phone half measured in one go (the panel lays itself again every quarter second) */
     const over2 = await F.evaluate(() => { const d = document.getElementById('yourplace'), r = window.BOH_PHONE_RECT(); d.style.left = Math.round(r.left) + 'px'; d.style.right = '';
       const q = d.getBoundingClientRect(); return r.width > 0 && !(q.right <= r.left || q.left >= r.right || q.bottom <= r.top || q.top >= r.bottom); });
@@ -342,11 +355,16 @@ const breathOk = (log, cues) => Array.isArray(log) && log.length >= 5 && Math.ma
       await F.evaluate(() => { try { if (window.BohemiaRoadEvents && BohemiaRoadEvents.up()) BohemiaRoadEvents.close(); } catch (e) {} });   /* a card on the road is another gate's: answered away */
       const s = await GL.state(F); if (s && s.step === 'arrived' && s.shown) { y4a = s; break; } }
     const at4 = await F.evaluate(() => [city.x, city.y]), l4a = await laid(P, F);
-    ok('Y4 WALK THERE walks him (' + (y4g && y4g.step) + ': "' + (y4g && y4g.line) + '"), and where he stops ' + at4 + ' (the way pointed ' + (spot && spot.to) + '): "' + (y4a && y4a.line) + '" with PLANT HERE gold',
-       !!y4g && (y4g.step === 'going' || y4g.step === 'arrived') && !!y4a && y4a.line === H.step({ offer: true, going: true, here: { g: G(true) }, target: [0, 0], at: [0, 0] }).line && !!l4a && l4a.thumbs && l4a.bs[0].id === 'plant' && l4a.bs[0].gold,
-       JSON.stringify([y4g, y4a, at4, l4a && l4a.bs]));
-    /* Y5 PLANT HERE, are you sure, PLANT HERE */
-    await GL.tap(P, F, 'plant', 800);
+    /* GROUND ONE 12/15 (VAMILY rule 658(a), ask row 1206): where he stops his man reads THAT ground: 'This is it. Plant it.' only on good
+       ground, else what is wrong and where better is (was: 'This is it' on any plantable block, PLANT HERE gold); PLANT is still there */
+    const e4 = await F.evaluate(() => { const s = BohemiaHomeMap.state(); const st = BohemiaHome.step({ offer: true, open: true, going: true, here: s.here, better: s.better, target: [0, 0], at: [0, 0] });
+      return { line: st.line, verdict: s.here && s.here.g && s.here.g.verdict }; });
+    ok('Y4 WALK THERE walks him (' + (y4g && y4g.step) + ': "' + (y4g && y4g.line) + '"), and where he stops ' + at4 + ' (the way pointed ' + (spot && spot.to) + ', ' + e4.verdict + ' ground): "' + (y4a && y4a.line) + '", PLANT there, one gold',
+       !!y4g && (y4g.step === 'going' || y4g.step === 'arrived') && !!y4a && y4a.line === e4.line && (e4.verdict === 'good') === /^This is it/.test(y4a.line) && !!l4a && l4a.thumbs
+       && l4a.bs.some(b => b.id === 'plant' || b.id === 'plant_weak') && l4a.bs.filter(b => b.gold).length === 1,
+       JSON.stringify([y4g, y4a, at4, e4, l4a && l4a.bs]));
+    /* Y5 PLANT HERE, are you sure, PLANT HERE (GROUND ONE: on weak ground with better further off it is the plain PLANT under WALK THERE) */
+    if (!(await GL.button(P, F, 'plant'))) await GL.tap(P, F, 'plant_weak', 800); else await GL.tap(P, F, 'plant', 800);
     const y5 = await GL.until(F, 'sure', 15000), l5 = await laid(P, F);
     ok('Y5 PLANT HERE asks "' + (y5 && y5.line) + '" with PLANT HERE and NOT YET (' + (l5 && l5.bs.map(b => b.w + 'x' + b.h).join(', ')) + ')', !!y5 && y5.line === 'Are you sure? This is permanent.' && !!l5 && l5.thumbs && l5.bs.map(b => b.id).join() === 'plant,no', JSON.stringify([y5, l5 && l5.bs]));
     await GL.tap(P, F, 'plant', 1800);

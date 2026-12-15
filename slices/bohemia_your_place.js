@@ -9,15 +9,18 @@
 
    NOW: the flow is on the map's glass, beside the phone, under the thumb: his crew's best man (his face, his name, his mouth on
    the beat) says the ONE next thing and the button for it is right there, 48 px tall, gold for the one next thing:
-     day 2 on the map   'We need ground of our own.'            LOOK FOR GROUND / LATER (LATER leaves a YOUR PLACE button)
-     good ground        'Good ground, right here. Plant it.'     PLANT HERE / CLOSE      (with what the ground gives: water,
-     bad ground         'This is the road. Better ground west.'  WALK THERE / CLOSE       power, a road, how safe, in pips)
-     walking            'Walking. I'll say when we're there.'
-     there              'This is it. Plant it.'                  PLANT HERE / CLOSE
-     PLANT HERE         'Are you sure? This is permanent.'       PLANT HERE / NOT YET
-     planted            'Ours now. Go in and put something up.'  GO IN
-     inside his place   'Tap an empty lot. That's where we build.'
-     the first build    'It goes up tonight. Tomorrow it stands.'
+     day 2 on the map   flow.lines.offer                          LOOK FOR GROUND / LATER (LATER leaves a YOUR PLACE button)
+     ground he stands on, read for real (GROUND ONE 12/15, VAMILY rule 658: no mouth praises bad ground):
+       good             flow.lines.good                           PLANT HERE / CLOSE      (with what the ground gives: water,
+       fair             flow.lines.good_fair (what is thin)       PLANT HERE / CLOSE       power, a road, how safe, scrap, food,
+       weak             flow.lines.good_weak (what is wrong, and  WALK THERE / PLANT /     in pips; a tap on a pip and he says
+                        where better ground is)                   CLOSE                    why, flow.whys)
+     unplantable        flow.lines.bad (why, and the way)         WALK THERE / CLOSE
+     walking            flow.lines.going
+     there              flow.lines.arrived, only on good ground; arrived_fair / arrived_weak elsewhere
+     PLANT HERE         flow.lines.sure                           PLANT HERE / NOT YET
+     planted            flow.lines.planted                        GO IN
+     inside his place   (said by the place itself since YOUR PLACE ONE, rule 645(e))
    One face at a time: it steps aside while a road card asks, while the map's own voice talks, while the hint plate is up.
 
    ONE OWNER, NO PATCHES (rule 495): which step is engine/bohemia_home.js step() (pure, the gate reads it); what the map knows is
@@ -52,13 +55,16 @@
       + '#yourplace .line i{font-style:normal;visibility:hidden}#yourplace .line i.on{visibility:visible}'
       + '#yourplace .marks{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between}'
       + '#yourplace .mk{flex:1 1 40px;min-width:40px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 2px 5px;background:#26281f;color:#e7dcc6;' + kit('tin_dark', .5) + '}'
-      + '#yourplace .mk svg{width:20px;height:20px;display:block}'
+      + '#yourplace .mk svg{width:20px;height:20px;display:block}#yourplace .mk{cursor:pointer}#yourplace .mk.tip{outline:2px solid #e6c475;outline-offset:-2px}'
       + '#yourplace .mk b{font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-weight:400;font-size:10px;letter-spacing:1px;line-height:1}'
       + '#yourplace .mk s{display:flex;gap:2px;text-decoration:none}#yourplace .mk s u{display:block;width:8px;height:8px;background:#3d3a2e;box-shadow:inset 0 0 0 1px #0e0a05}'
       + '#yourplace .mk s u.f{background:#e6c475}#yourplace .mk.low s u.f{background:#c0533a}'
       + '#yourplace .facts{display:flex;gap:6px}#yourplace .facts span{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:5px;padding:4px 6px 5px;background:#26281f;color:#e7dcc6;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:11px;letter-spacing:1px;line-height:1.15;' + kit('tin_dark', .5) + '}'
       + '#yourplace .facts .tx{min-width:0;flex:1 1 auto}#yourplace .facts em{display:block;font-style:normal;color:#e6c475;white-space:nowrap}#yourplace .facts b{font-weight:400;color:#e6c475;font-size:13px;line-height:1}#yourplace .facts i{flex:0 0 auto;width:10px;height:10px;box-shadow:inset 0 0 0 1px #0e0a05}'   /* plan A2 */
-      + '#yourplace .btns{display:flex;gap:8px}'
+      + '#yourplace .btns{display:flex;gap:8px}#yourplace .btns.three.stack{flex-wrap:wrap}'
+      /* GROUND ONE (rule 658(a)): weak ground with better further off has three (WALK THERE, PLANT, CLOSE): the one next thing takes the
+         whole first row, the other two share the row under it (measured: beside the phone, 235 px, WALK THERE was cut to 'WALK THER') */
+      + '#yourplace .btns.three.stack button.gold{flex:1 1 100%}#yourplace .btns.three.stack button:not(.gold){flex:1 1 0}'
       + '#yourplace button{flex:0 0 auto;min-height:48px;min-width:48px;box-sizing:border-box;border:0;margin:0;padding:6px 12px;cursor:pointer;white-space:nowrap;'
       + 'font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:20px;letter-spacing:1px;line-height:1;color:#1f1710;background:#b9b39c;' + kit('tin', 1) + 'text-shadow:none}'
       + '#yourplace button.gold{flex:1 1 auto;white-space:normal;color:#120c06;background:#c8ab63;' + kit('tin_amber', 1) + '}'
@@ -90,7 +96,8 @@
     var v = { water: g.water | 0, power: g.power | 0, road: g.road | 0, safe: Math.max(0, 3 - (g.danger | 0)), scrap: g.scrap | 0, food: g.food | 0 }, row = el('div', 'marks');
     ['water', 'power', 'road', 'safe', 'scrap', 'food'].forEach(function (k) {
       if ((k === 'scrap' || k === 'food') && g[k] == null) return;   /* a grade without the counted marks (an old mod's data): four */
-      var m = el('div', 'mk' + (v[k] <= 1 ? ' low' : '')), pips = el('s'); m.dataset.mk = k; m.dataset.n = v[k];
+      var m = el('div', 'mk' + (v[k] <= 1 ? ' low' : '') + (S.tip === k ? ' tip' : '')), pips = el('s'); m.dataset.mk = k; m.dataset.n = v[k];
+      m.setAttribute('role', 'button'); m.setAttribute('aria-label', ((words && words[k]) || k) + ' ' + v[k] + ' of 3');   /* GROUND ONE (rule 658(b)): a tap says why */
       m.innerHTML = ICON[k]; m.appendChild(el('b', null, (words && words[k]) || k.toUpperCase()));
       for (var i = 0; i < 3; i++) pips.appendChild(el('u', i < v[k] ? 'f' : null)); m.appendChild(pips); row.appendChild(m); });
     return row;
@@ -160,7 +167,8 @@
     var d = document.createElement('div'); d.id = 'yourplace'; d.setAttribute('role', 'group'); d.setAttribute('aria-label', 'your place');
     /* a press here is a press on the panel, never a walk on the map under it */
     ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup', 'click', 'wheel'].forEach(function (k) { d.addEventListener(k, function (e) { try { e.stopPropagation(); } catch (_e) {} }, { passive: true }); });
-    d.addEventListener('click', function (e) { var b = e.target && e.target.closest ? e.target.closest('button[data-yp]') : null; if (b) press(b.dataset.yp); });
+    d.addEventListener('click', function (e) { var b = e.target && e.target.closest ? e.target.closest('button[data-yp]') : null; if (b) { press(b.dataset.yp); return; }
+      var mk = e.target && e.target.closest ? e.target.closest('[data-mk]') : null; if (mk) tip(mk.dataset.mk); });
     document.body.appendChild(d); S.el = d; return d;
   }
   /* beside the phone, its bottoms level, under the thumb; above it when the room beside it is too narrow for a face and a few words */
@@ -217,7 +225,11 @@
     var d = box(), pill = isPill(st);
     d.classList.toggle('pill', pill);
     var g = st.id === 'spot' || st.id === 'pick' ? (S.picked && S.picked.g) : st.id === 'good' || st.id === 'bad' || st.id === 'arrived' ? (S.c && S.c.here && S.c.here.g) : null;
-    var words = st.line.split(/\s+/);
+    /* GROUND ONE (rule 658(b)): a pip tapped, his man says why it reads what it reads (engine whyOf, the words by id); a tap on it again,
+       or a new step, and he says the step's line again */
+    var said = st.line; if (S.tip && g) { var wy = ''; try { wy = window.BohemiaHome.whyOf(g, S.tip); } catch (e) {} if (wy) said = wy; else S.tip = null; } else S.tip = null;
+    S.said = said;
+    var words = said.split(/\s+/);
     d.textContent = '';
     if (!pill) {
       var top = el('div', 'top'), face = el('div', 'face'), cv = el('canvas'), say = el('div', 'say'), line = el('div', 'line');
@@ -227,10 +239,14 @@
       if (g) d.appendChild(marks(g, (window.BohemiaHome.data().flow || {}).marks));
       if (g && (g.town || g.crew !== undefined)) d.appendChild(spotFacts(g, (window.BohemiaHome.data().flow || {}).facts || {}));   /* plan A2: the nearest town, whose streets */
     }
-    if (st.buttons.length) { var bs = el('div', 'btns');
+    if (st.buttons.length) { var bs = el('div', 'btns' + (st.buttons.length >= 3 ? ' three' : ''));
       st.buttons.forEach(function (b) { var e = el('button', b.gold ? 'gold' : null); e.type = 'button'; e.dataset.yp = b.id; if (pill) e.appendChild(el('i')); e.appendChild(document.createTextNode(b.label)); bs.appendChild(e); });
       d.appendChild(bs); }
-    d.classList.add('on'); place(d, pill); clear(d); if (!pill) avoidPick(d);
+    d.classList.add('on'); place(d, pill);
+    /* GROUND ONE: the three stack only where the panel is narrow (upright beside the phone); sideways and on the laptop one row, so the
+       panel never climbs over the top bar (measured sideways: two rows put its top over the batteries) */
+    var b3 = d.querySelector('.btns.three'); if (b3) { b3.classList.toggle('stack', d.getBoundingClientRect().width < 320); place(d, pill); }
+    clear(d); if (!pill) avoidPick(d);
     (S.wordT || []).forEach(clearTimeout); S.wordT = null;
     if (pill) return;
     var F = window.BohemiaCrewFaces, c = d.querySelector('canvas');
@@ -238,14 +254,14 @@
     /* PLAN F (HOME BASE 7 12/4): as he says 'Tap an empty lot', the empty lots breathe once on his place's camera, so the words point at
        the ground they mean; once each time the line is said (the screen that draws the plots does the breath) */
     if (st.id === 'inside' && !S.cued) { try { S.cued = !!window.BohemiaHomeMap.cue('plots', stillMotion()); } catch (e) {} }
-    var fresh = S.faceSig !== st.id + '|' + st.line, is = d.querySelectorAll('.line i');
+    var fresh = S.faceSig !== st.id + '|' + said, is = d.querySelectorAll('.line i');
     if (!fresh || stillMotion()) { [].forEach.call(is, function (x) { x.classList.add('on'); }); return; }
-    S.faceSig = st.id + '|' + st.line;
+    S.faceSig = st.id + '|' + said;
     /* the words come as his mouth says them, half a beat a syllable (the map voice's own timing) */
-    try { F.talk(c, man.look, st.line); } catch (e) {}
-    try { window.top.postMessage({ type: 'BOHEMIA_VOICE', speaker: 'face:' + man.look, text: st.line }, '*'); } catch (e) {}
+    try { F.talk(c, man.look, said); } catch (e) {}
+    try { window.top.postMessage({ type: 'BOHEMIA_VOICE', speaker: 'face:' + man.look, text: said }, '*'); } catch (e) {}
     var at = 0; S.wordT = words.map(function (w, i) { var t = at; at += syl(w) * BEAT / 2; return setTimeout(function () { if (is[i]) is[i].classList.add('on'); }, t); });
-    S.log.push({ step: st.id, who: man.name, line: st.line, t: Math.round(performance.now()) });
+    S.log.push({ step: st.id, who: man.name, line: said, tip: S.tip || null, t: Math.round(performance.now()) });
   }
   /* PLAN A2 (HOME BASE 6 12/1): what else a spot gives, said as Battle Brothers' map says a town's goods, on the thing itself: the nearest
      town and how far (its board, its market), and whose streets these are in that crew's own colour (COLOUR IS TERRITORY: the colour
@@ -273,6 +289,7 @@
     var c = facts(); S.c = c;
     if (!c) { hide('not ready'); return out(null); }
     var st = window.BohemiaHome.step(c); S.step = st;
+    if (S.tip && (S.tipStep !== st.id || performance.now() - S.tipAt > 24 * BEAT)) S.tip = null;   /* GROUND ONE: the why is said, then the step's line comes back */
     if (st.id !== 'inside' && st.id !== 'quiet') S.cued = false;   /* plan F: a sheet over it is not a new line; out of his place, the next 'Tap an empty lot' breathes the lots again */
     marksShow(['good', 'bad', 'spot', 'pick'].indexOf(st.id) >= 0 && !someoneElse());
     if (st.id === 'quiet') { hide('quiet'); return out(st); }
@@ -288,7 +305,7 @@
     if (isPill(st) && phoneUp()) { hide('on the phone'); return out(st); }
     var man = who(); if (!man && !isPill(st)) { hide('no face'); return out(st); }
     S.who = man; S.hidden = '';
-    var g = (S.picked && S.picked.g) || (c.here && c.here.g), sig = JSON.stringify([st.id, st.line, st.buttons.map(function (b) { return b.id; }), man && man.look, g && [g.water, g.power, g.road, g.danger, g.scrap, g.food, g.town && g.town.name, g.town && g.town.d, g.crew], innerWidth, innerHeight]);
+    var g = (S.picked && S.picked.g) || (c.here && c.here.g), sig = JSON.stringify([st.id, st.line, st.buttons.map(function (b) { return b.id; }), man && man.look, g && [g.water, g.power, g.road, g.danger, g.scrap, g.food, g.town && g.town.name, g.town && g.town.d, g.crew, g.verdict], S.tip || '', innerWidth, innerHeight]);
     if (sig !== S.sig || !S.el.classList.contains('on')) { S.sig = sig; paint(st, man); }
     else { place(S.el, isPill(st)); clear(S.el); if (!isPill(st)) avoidPick(S.el); }   /* the phone can move (turned, flipped to the other side); the map's line can come and go */
     out(st);
@@ -298,6 +315,7 @@
     window.__YOUR_PLACE = { step: st ? st.id : null, line: st ? st.line : '', buttons: st ? st.buttons.map(function (b) { return b.id; }) : [], shown: !!r, rect: r, hidden: S.hidden, who: S.who ? S.who.name : null,
       phone: S.hidden === 'on the phone',   /* PHONE ONE (238(i)): the lone button is the phone's band now */
       open: S.open, later: S.later, going: S.going, asked: S.asked, presses: S.presses, said: S.log.slice(-12),
+      verdict: st && st.verdict ? st.verdict : (S.c && S.c.here && S.c.here.g ? S.c.here.g.verdict || null : null), tip: S.tip || null, shownLine: S.el && S.el.classList.contains('on') ? (S.said || '') : '',   /* GROUND ONE */
       marks: MK.el && MK.el.classList.contains('on') ? MK.list.map(function (p) { return { x: p.x, y: p.y, n: p.strength, rank: p.rank, d: p.d, walk: p.walk }; }) : [], picked: S.picked ? [S.picked.x, S.picked.y] : null };
   }
 
@@ -340,6 +358,10 @@
   function pickSpot(i) { var p = MK.list[i]; if (!p) return; S.presses++; S.picked = p; S.open = true; S.later = false;
     try { window.top.postMessage({ type: 'BOHEMIA_SFX', ev: 'phone_tap' }, '*'); } catch (e) {} S.sig = ''; tick(); }
 
+  /* GROUND ONE (VAMILY rule 658(b)): a pip pressed: his man says why; the same pip again, the step's line */
+  function tip(k) { S.presses++; try { window.top.postMessage({ type: 'BOHEMIA_SFX', ev: 'phone_tap' }, '*'); } catch (e) {}
+    S.tip = S.tip === k ? null : k; S.tipStep = S.step ? S.step.id : null; S.tipAt = performance.now(); S.sig = ''; tick(); }
+
   /* ---------------- A PRESS ---------------- */
   function press(id) {
     S.presses++;
@@ -351,7 +373,7 @@
     else if (id === 'no') S.asked = false;
     else if (id === 'walk') { var p = S.picked, b = S.c && S.c.better, to = p && p.walk ? p.walk : (b ? [b.x, b.y] : null);   /* the mark he tapped, else his best man's pick */
       if (to && HM) { S.going = true; S.target = to; S.wasTravelling = null; S.picked = null; try { HM.go(p && p.walk ? to : 'better'); } catch (e) {} } }
-    else if (id === 'plant') {
+    else if (id === 'plant' || id === 'plant_weak') {   /* GROUND ONE: weak ground's PLANT is still his to press */
       if (step === 'sure') { var r = null; try { r = HM.plant(); } catch (e) {} S.asked = false; S.open = false; S.going = false; window.__YOUR_PLACE_PLANTED = r; }
       else S.asked = true;
     }
@@ -365,6 +387,6 @@
     /* the map's voice is made the first time it speaks: catch it being put on the page, so its very first line is alone too */
     try { new MutationObserver(function () { watch(); var o = someoneElse(); if (o && S.el && S.el.classList.contains('on')) { hide(o); marksShow(false); out(S.step); } }).observe(document.body, { childList: true }); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-  window.BohemiaYourPlace = { state: function () { return window.__YOUR_PLACE || null; }, open: function () { press('pill'); return true; }, press: press, on: function () { return true; },
+  window.BohemiaYourPlace = { state: function () { return window.__YOUR_PLACE || null; }, open: function () { press('pill'); return true; }, press: press, tip: tip, on: function () { return true; },
     /* STAFF 4 11/30 (rule 499(k)): his crew's best man, the one face the map's camp moments speak with too (slices/bohemia_camp_moments.js) */ who: who };
 })();

@@ -498,15 +498,20 @@
                    (takePerk); a perk the book never saw is priced as held since day 1 (the honest floor: he pays the most a game
                    this old can ask). Written only here.
        THE GIFTS   a perk his door gave him with no point (origins.json gift_perks, kept on his roll by engine/bohemia_origin_start.js
-                   as 'gifts'): it opens no row and no punch takes it (531(b): what he walked in with is his, like his stars).
+                   as 'gifts'): it opens no row. PUNCH TWO 12/15 (VAMILY rule 531(g) amended, ask row 1203, Paolo 12/15: 'im trying to
+                   punch out lone wolf on my main guy and it wont let me i dont like that'): a gift IS punched out like any perk, the
+                   point comes back to spend, at the dear end of the curve (ours.json perk_punch_out gift_at: 1, the floor plus the
+                   rise) because it was his from the start; the punch strikes it off his roll too (dropGift), so nothing gives it back
+                   and a point he later spends on it counts like any point. Only the STARS never change (531(b)).
        THE TREE    perkTree(m, today): everything a screen needs to draw Battle Brothers' tree and nothing large: seven rows, each
                    open or shut and what opens it, every perk its name, its one plain line, its icon, its state (taken, can, open,
                    shut) and, when taken, the day, the days held, free, and what the punch asks; his points, what he spent, his
                    parts (implantLines, the Relic shape: apart from the rows, never a point). UI TEN draws it (rule 549(e)).
        THE UNDO    undoPerk(m, id): the perk off and the point back, its on-take undone at the root (Natural's raise still waiting
-                   goes); refused for a gift ('free'), for Natural once its raise was taken ('used': the stats stay, so the point
+                   goes); a gift goes like any perk (PUNCH TWO); refused for Natural once its raise was taken ('used': the stats stay, so the point
                    would be a second raise), for Street School once it paid its point back at its level ('paid').
-       THE PRICE   punchPrice(m, id, today): ours.json perk_punch_out (ECONOMY's to tune): floor + rise x (1 - e^(-held / settle)).
+       THE PRICE   punchPrice(m, id, today): ours.json perk_punch_out (ECONOMY's to tune): floor + rise x (1 - e^(-held / settle));
+                   a gift: floor + rise x the larger of that and gift_at (1: the dear end, 300).
        THE PUNCH   punchOut(man, id, today): the undo on his SAVED record, where every screen reads him (the crew screen's climb
                    bohemia.climb.v1, the fight's hand-over bohemia.company.v1 and its bench in bohemia.company.line.v1). The town's
                    sheet (engine/bohemia_the_punch.js) pays, calls this, and dazes him (BohemiaCondition.operated). ==== */
@@ -538,21 +543,43 @@
     var r = rollOf(m);
     return r && Array.isArray(r.gifts) ? r.gifts.slice() : [];
   }
+  /* PUNCH TWO (rule 531(g)): a gift punched out is struck off what says it was a gift (the man a screen carries, and his kept roll,
+     its gifts and the perks the crew screen's first build reads), so nothing hands it back to him and a point he spends on it later
+     opens rows like any point. The roll's gifts stay an array (an empty one too): the origin's mend (engine/bohemia_origin_start.js
+     mendGifts) only fills a roll that never said */
+  function dropGift(m, id) {
+    var cut = function (a) { if (Array.isArray(a)) { var i = a.indexOf(id); if (i >= 0) a.splice(i, 1); } };
+    if (m && Array.isArray(m.gifts)) cut(m.gifts);
+    offRoll(m, id, true);
+  }
+  /* the perk off his kept roll (the man the door rolled: the crew screen's first build and the fight's hand-over before the crew screen
+     ever saved him both read it, through the alpha's picks), and off its gifts when gift; true when the roll changed */
+  function offRoll(m, id, gift) {
+    var k = stored(ROLL), r = null; if (!m || !k || !Array.isArray(k.men)) return false;
+    if (m.main) r = k.men[0] || null;
+    else for (var i = 1; i < k.men.length; i++) if (k.men[i] && k.men[i].name != null && String(k.men[i].name).trim().toUpperCase() === bookKey(m)) r = k.men[i];
+    if (!r) return false;
+    var hit = false, cut = function (a) { if (Array.isArray(a)) { var j = a.indexOf(id); if (j >= 0) { a.splice(j, 1); hit = true; } } };
+    if (gift) cut(r.gifts); cut(r.perks);
+    if (hit) stow(ROLL, k);
+    return hit;
+  }
   function spentOf(m) { var g = giftsOf(m); return (m && m.perks || []).filter(function (id) { return g.indexOf(id) < 0; }).length; }
   function punchNums() { var o = D.ours && D.ours.perk_punch_out; return o && o.value ? o.value : null; }
-  /* what the punch asks for this perk of his: { price, held, day } (held null: no map day to count by, the top of the curve) */
+  /* what the punch asks for this perk of his: { price, held, day, gift } (held null: no map day to count by, the top of the curve);
+     a gift (his door's) sits at the dear end: the curve's share never under gift_at (PUNCH TWO, rule 531(g)) */
   function punchPrice(m, id, today) {
     var P = punchNums(); if (!P) return null;
-    var t = takenOf(m, id), day = t && t.day != null ? t.day : 1, now = today != null ? today : mapDay();
-    var held = now == null ? null : Math.max(0, (now | 0) - day);
-    var price = Math.round(P.price_floor + P.price_rise * (held == null ? 1 : 1 - Math.exp(-held / P.settle_days)));
-    return { price: price, held: held, day: t ? t.day : null };
+    var t = takenOf(m, id), day = t && t.day != null ? t.day : 1, now = today != null ? today : mapDay(), gift = giftsOf(m).indexOf(id) >= 0;
+    var held = now == null ? null : Math.max(0, (now | 0) - day), share = held == null ? 1 : 1 - Math.exp(-held / P.settle_days);
+    if (gift) share = Math.max(share, P.gift_at != null && isFinite(+P.gift_at) ? Math.min(1, Math.max(0, +P.gift_at)) : 1);
+    var price = Math.round(P.price_floor + P.price_rise * share);
+    return { price: price, held: held, day: t ? t.day : null, gift: gift };
   }
-  /* why the punch cannot take it, or null: 'none' he has not got it, 'free' his door gave it, 'used' Natural's raise is taken,
-     'paid' Street School paid its point back at its level */
+  /* why the punch cannot take it, or null: 'none' he has not got it, 'used' Natural's raise is taken, 'paid' Street School paid its
+     point back at its level. A gift his door gave him is NOT a why (PUNCH TWO, rule 531(g): what he walked in with is punched out too) */
   function undoWhy(m, id) {
     if (!m || (m.perks || []).indexOf(id) < 0) return 'none';
-    if (giftsOf(m).indexOf(id) >= 0) return 'free';
     if (id === 'gifted' && !(m.rolls || []).some(function (r) { return r && r.perk === 'gifted'; })) return 'used';
     var st = id === 'student' ? perkNums(m.perks, 'student') : null, t = st ? takenOf(m, id) : null;
     if (st && st.inert_at_level && (m.level | 0) >= st.inert_at_level && !(t && t.lv && t.lv >= st.inert_at_level)) return 'paid';
@@ -560,11 +587,13 @@
   }
   function undoPerk(m, id) {
     var why = undoWhy(m, id); if (why) return { ok: false, why: why };
+    var gift = giftsOf(m).indexOf(id) >= 0;
     m.perks.splice(m.perks.indexOf(id), 1);
     m.points = (m.points | 0) + ((D.xp && D.xp.per_level && D.xp.per_level.value.perk_points) || 1);
     if (id === 'gifted') { var i = (m.rolls || []).findIndex(function (r) { return r && r.perk === 'gifted'; }); if (i >= 0) m.rolls.splice(i, 1); }
+    if (gift) dropGift(m, id);   /* PUNCH TWO (rule 531(g)): what he walked in with goes like any perk, and is no gift any more */
     forgetTaken(m, id);
-    return { ok: true, id: id, points: m.points };
+    return { ok: true, id: id, points: m.points, gift: gift };
   }
   function perkTree(m, today) {
     var spent = spentOf(m), gifts = giftsOf(m), can = {}, now = today != null ? today : mapDay(), has = m && m.perks || [];
@@ -574,7 +603,7 @@
       var p = { id: r.id, name: r.name, says: r.skin || '', icon: 'perk_icons/' + r.id + '.png', tier: t,
         state: has.indexOf(r.id) >= 0 ? 'taken' : t > spent + 1 ? 'shut' : can[r.id] ? 'can' : 'open' };
       if (p.state === 'taken') { var tk = takenOf(m, r.id), pr = punchPrice(m, r.id, now); p.free = gifts.indexOf(r.id) >= 0; p.day = tk ? tk.day : null;
-        p.held = pr ? pr.held : null; p.punch = p.free ? null : { price: pr ? pr.price : null, why: undoWhy(m, r.id) }; }
+        p.held = pr ? pr.held : null; p.punch = { price: pr ? pr.price : null, why: undoWhy(m, r.id) }; }   /* PUNCH TWO: a gift too, at the dear end */
       return p; }) });
     return { rows: rows, points: m && m.points | 0, spent: spent, free: gifts.filter(function (id) { return has.indexOf(id) >= 0; }), parts: implantLines(m, now), today: now };
   }
@@ -587,24 +616,29 @@
        holds his door's men with no level, so his level is the roll's (a Lone Wolf is level 4), never 1 */
     if (!rec) { var ro = rollOf(man), lv = Math.max(1, (man.level | 0) || (ro && ro.level | 0) || 1), perks = (man.perks || []).slice();
       rec = { xp: xpFor(lv), level: lv, points: 0, perks: perks, stats: man.stats || null, gear: null, hurt: null, mark: null, marks: null, dead: false, rolls: [], tally: null };
-      rec.points = Math.max(0, pointsAt(lv) + extraOf(man) - spentOf({ name: man.name, main: man.main, perks: perks })); }   /* PERKS TEN: the one count, and his book's */
+      rec.points = Math.max(0, pointsAt(lv) + extraOf(man) - spentOf({ name: man.name, main: man.main, perks: perks, gifts: Array.isArray(man.gifts) ? man.gifts : undefined })); }   /* PERKS TEN: the one count, and his book's */
     var m = { name: man.name, main: !!man.main, level: rec.level | 0, points: rec.points | 0, perks: (rec.perks || []).slice(), rolls: Array.isArray(rec.rolls) ? rec.rolls.slice() : [] };
+    if (Array.isArray(man.gifts)) m.gifts = man.gifts.slice();   /* PUNCH TWO: a screen that carries his gifts says them; else his kept roll does */
     var r = undoPerk(m, id); if (!r.ok) return r;
     rec.perks = m.perks; rec.points = m.points; rec.rolls = m.rolls; climb[man.name] = rec; stow(CLIMB, climb);
-    var drop = function (x) { if (x && x.name === man.name && Array.isArray(x.perks)) { var j = x.perks.indexOf(id); if (j >= 0) x.perks.splice(j, 1); } };
+    var cut = function (a) { if (Array.isArray(a)) { var j = a.indexOf(id); if (j >= 0) a.splice(j, 1); } };
+    var drop = function (x) { if (x && x.name === man.name) { cut(x.perks); if (r.gift) cut(x.gifts); } };
     var co = stored(HANDED); if (Array.isArray(co)) { co.forEach(drop); stow(HANDED, co); }   /* the fight's own copy of him */
     var ln = stored(LINE); if (ln && Array.isArray(ln.bench)) { ln.bench.forEach(function (b) { drop(b && b.man); }); stow(LINE, ln); }   /* and his, laid up on the bench */
-    if (Array.isArray(man.perks)) { var k = man.perks.indexOf(id); if (k >= 0) man.perks.splice(k, 1); }
+    cut(man.perks); if (r.gift) cut(man.gifts);   /* PUNCH TWO: the screen's own copy of him is no gift-holder of it either */
+    offRoll(man, id, false);   /* PUNCH TWO: and his door's roll, so a fight handed over before the crew screen ever saved him does not carry it back */
     man.points = m.points;
-    return { ok: true, id: id, points: m.points, saved: true };
+    return { ok: true, id: id, points: m.points, saved: true, gift: !!r.gift };
   }
   /* the perks a screen may offer the punch for this man, as he is saved: [{ id, name, says, icon, price, held, why }] */
   function punchable(man, today) {
     var rec = (stored(CLIMB) || {})[man && man.name], ro = rec ? null : rollOf(man), m = { name: man && man.name, main: !!(man && man.main), level: rec ? rec.level | 0 : ((man && man.level) | 0) || (ro && ro.level | 0) || 1,
-      perks: rec && Array.isArray(rec.perks) ? rec.perks.slice() : (man && man.perks || []).slice(), rolls: rec && Array.isArray(rec.rolls) ? rec.rolls : [] }, gifts = giftsOf(m);
+      perks: rec && Array.isArray(rec.perks) ? rec.perks.slice() : (man && man.perks || []).slice(), rolls: rec && Array.isArray(rec.rolls) ? rec.rolls : [] };
+    if (man && Array.isArray(man.gifts)) m.gifts = man.gifts.slice();
+    var gifts = giftsOf(m);
     return m.perks.map(function (id) { var r = (D.perkRows || []).filter(function (x) { return x.id === id; })[0] || { name: id, skin: '' }, pr = punchPrice(m, id, today);
       return { id: id, name: r.name, says: r.skin || '', icon: 'perk_icons/' + id + '.png', price: pr ? pr.price : null, held: pr ? pr.held : null, day: pr ? pr.day : null,
-        why: gifts.indexOf(id) >= 0 ? 'free' : undoWhy(m, id) }; });
+        gift: gifts.indexOf(id) >= 0, why: undoWhy(m, id) }; });   /* PUNCH TWO (rule 531(g)): a gift is punchable, at the dear end; gift says he walked in with it */
   }
   /* ==== end THE TREE AND THE PUNCH ==== */
   /* what the fight reads: opts.company = [{background, level, perks, marks}] in crew order (marks: the permanent injuries he carries; each adds to his death roll);
