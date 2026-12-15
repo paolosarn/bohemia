@@ -12417,6 +12417,16 @@ GATES = [
      "card is a face, one name, one line, at most one tag row and the buttons; nothing repeats the mouth; its rows at or under "
      "records/target/say_less_two/after.json; the swap card's buttons name the job each gives up; P1 the old lines planted back every "
      "run and caught. --plant runs C1 planted (red). About 3 min", True),
+    ('EVERY ROAD GOES SOMEWHERE', ['node', 'gates/every_road_goes_somewhere_gate.js'],
+     "ROADS ONE 12/15, ask row 1209 (Paolo 12/15, his screen of a strip of road starting and ending in the middle of a fight board: 'make "
+     "sure on any combat map anytime there are no roads that dont connect to other roads at all time bro if there is a road it has to "
+     "connect someway to the edge of the map okay cmon'). Record records/BOHEMIA_ROADS_ONE_EVERY_ROAD_GOES_SOMEWHERE_12_15_26.md. MEASURED "
+     "before (12 seeds, 2,398 open-air boards): 45 boards with a road piece that touched no edge, 1,266 with a road that stopped on open "
+     "ground. The live deal headless over every way a board is made (the map's cells with the ground its door stamps, every place, every "
+     "district, the wild, the freeway): E1 every road piece reaches an edge (E1p PLANTED a strip alone in the sand, red); E2 no road stops "
+     "on open ground (E2p PLANTED the run-on cut away, red); E2r no ring road runs into the board where it has none; E3 a drawn end has its barrier, a walled-in piece no way out; E4 the before "
+     "(goes_somewhere false) has both; E5 no two boards the same, never fewer than before, 20 x 15 tiles of 12 m; E6 nothing threw. "
+     "About 1 min", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).
