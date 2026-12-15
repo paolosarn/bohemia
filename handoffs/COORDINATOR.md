@@ -29,7 +29,8 @@ QUEUED, open in a turn where Paolo is present (create_session needs his approval
 
 The coordinator checks from his late save: node tools/bohemia_coordinator_late_save_eyes.js <profile> <outdir> <steps.json>.
 
-## QUEUED 12/15, OPEN WHEN PAOLO IS NEXT PRESENT (his asks 1183 to 1190; the first create_session, SOLAR ONE, was cut off by a worker restart while awaiting approval: not refused, not redone on my own)
+## OPENED 12/15 04:41 UTC (ask row 1191, his 'Wtf are you even working????'): SOLAR ONE session_01GKDyuuAMgKcD9wqvmUGKdd, BOWL ONE session_01GKDyuvyhmvAy9iitdDdbGx, HARVEST ONE session_01GKDyutoQrANkYv14YBGAkt, NEON ONE session_01GKDyuuhqWgpB834LjgLdVg, YOUR PLACE TWO session_01GKDyuwQ4z6hLXfHSgQMCdR, SCAVENGE THREE session_01GKDyuuNcrrLga3sw2669kT. The 12/14 nine are archived.
+## (was) QUEUED 12/15, OPEN WHEN PAOLO IS NEXT PRESENT (his asks 1183 to 1190; the first create_session, SOLAR ONE, was cut off by a worker restart while awaiting approval: not refused, not redone on my own)
 Preamble: the 12/14 lane preamble with this round's lane list and the PYTHON line (python3 here lost PIL after a restart; the demo cut runs with a scratch pybin/python3 -> /usr/local/bin/python3.13).
 - SOLAR ONE: rules 647 + 650, the solar side (default south-east, Eldorado Valley), flat land, the panels real on the map, one big golf course (engine/bohemia_golf.js exists).
 - BOWL ONE: rule 649, the spaghetti bowl on the map rebuilt (engine/bohemia_interchange.js, bohemia_freeways.js), the freeway town leans caravans, freeway decks at the corners of every town screen whose cell touches a freeway (his highlighter screen).
