@@ -48,11 +48,11 @@ Walked first on his phone upright (390 x 844 at 3x); the pictures below are halv
 | F08 | A CAR SMALLER THAN A MAN'S SHOE (3, 5): the street board lays the map's own dead cars at the map's metres (3.5 m) under people drawn at the fight's 112 px, so a sedan is a toy at a man's feet; the pit's car park the same, rows of toy cars | road boards, the pit | f07_toy_car_on_the_road_board.jpg | FOR THE COORDINATOR (ask row 1262): two of his locked laws meet (A COMBAT TILE IS A HOUSE; THE GROUND MAY ZOOM, THE PERSON MAY NOT); not touched |
 | F09 | FACES HIDE THE MEN BEHIND THEM (8, 4): on a tight board a man stands two tiles tall and his face a man's height over him, so in a column the face of the man in front sits on the man behind (THE POT's crew, the board job's twelve) | boss, job, road boards in a column | f08_faces_hide_the_men_behind_boss_board.jpg | FOR THE COORDINATOR (ask row 1262, the same scale as F08) |
 | F10 | THE END SCREEN'S AFTERMATH IS A GIANT BLURRY BODY (5, 8): the board behind the cards zoomed until a fallen man is a blurred shape crossing the crew list | the end screen | f06_before_pit_wipe_says_road_crew_has_your_men.jpg, f03_before_struck_down_1_hp.jpg | OPEN, next batch |
-| F11 | THE PIT'S CROWD STANDS IN A POLICE LINE-UP (6): every watcher at the rim the same height, the same pose, evenly spaced, facing the same way | the pit | f01_before_pit_hyena_faces_float_one_on_the_crowd.jpg, f11_before_sideways_the_crowd_a_line_up.jpg; after: f11_after_upright_the_crowd_in_knots.jpg, f11_after_sideways_the_crowd_in_knots.jpg, f11_after_laptop_the_crowd_in_knots.jpg | FIXED BUILD 12/15zk (ask row 1263): knots of one to four, gaps, depth, two now and then talking |
+| F11 | THE PIT'S CROWD STANDS IN A POLICE LINE-UP (6): every watcher at the rim the same height, the same pose, evenly spaced, facing the same way | the pit | f01_before_pit_hyena_faces_float_one_on_the_crowd.jpg, f11_before_sideways_the_crowd_a_line_up.jpg; after: f11_after_upright_the_crowd_in_knots.jpg, f11_after_sideways_the_crowd_in_knots.jpg, f11_after_laptop_the_crowd_in_knots.jpg | FIXED BUILD 12/15zn (ask row 1265): knots of one to four, gaps, depth, two now and then talking |
 | F12 | THE TALK CARD COVERS HIS MEN ON A PHONE ON ITS SIDE (8): the veteran's line card at the top of the glass lies over the top of his line-up (a face and a man under it) | phone sideways, the line-up | (w5 his turn) | CHECKED, NOT CHANGED: the card floats on the see-through tape his screen law 3 asks for; the men show through it |
 | F13 | A FIGHT HANDED FROM A FREEWAY CELL DEALT A PLAIN STREET CROSSING (6): the walk's freeway case came up on the same street board as the road fight; the district the door stamps to be checked | the freeway | (walk w2) | NOT A FIND: probed again on its own, a fight handed from a freeway cell deals the freeway's own board (THE DECK, one try); the walk's late save had stepped the party off the band |
-| F14 | HIS OWN MEN OFF THE GLASS AT HIS FIRST TURN IN THE PIT, PHONE UPRIGHT (4): the line-up shows them, FIGHT slides the still camera east to the hyenas | the pit, phone upright | f14_upright_pit_his_men_off_the_glass_at_his_turn.jpg | OPEN, next batch (ask row 1265) |
-| F15 | THE PIT'S END SCREEN: '4 of them put down at Church' after a won pit fight; RAUL's 'The pit is wearing our batteries. We take them back.' after a pit wipe (9) | the pit's end screen | f07_after_laptop_the_pits_own_end_screen.jpg | FIXED BUILD 12/15zk (ask row 1264): 'at the pit'; no taken-gear line in the pit |
+| F14 | HIS OWN MEN OFF THE GLASS AT HIS FIRST TURN IN THE PIT, PHONE UPRIGHT (4): the line-up shows them, FIGHT slides the still camera east to the hyenas | the pit, phone upright | f14_upright_pit_his_men_off_the_glass_at_his_turn.jpg | OPEN, next batch (ask row 1267) |
+| F15 | THE PIT'S END SCREEN: '4 of them put down at Church' after a won pit fight; RAUL's 'The pit is wearing our batteries. We take them back.' after a pit wipe (9) | the pit's end screen | f07_after_laptop_the_pits_own_end_screen.jpg | FIXED BUILD 12/15zn (ask row 1266): 'at the pit'; no taken-gear line in the pit |
 
 ## 4. THE GATE
 
@@ -73,9 +73,9 @@ the same on a clean main 03a24de06 or a load stall on a box running six browsers
 main), THE MAN'S CARD ON THE PHONE (P1 to P3, P6, P7, P12, the same on clean main), MORE FOLLOWERS P1 (LEAVE adds 0, the same on clean main),
 THE ROAD BACK M2 (a headless win rate 69 against 70), THE LAST LINE L1 (no town opened under load), EVERY MAN IS SEEN C (2 of 12 sheets in under load).
 
-## 6. BATCH 2 SHIPPED: BUILD 12/15zk
+## 6. BATCH 2 SHIPPED: BUILD 12/15zn
 
-F11 the pit's crowd in knots (ask row 1263); F15 the pit's end screen says the pit and never a taking (ask row 1264). Seen before the push
+F11 the pit's crowd in knots (ask row 1265); F15 the pit's end screen says the pit and never a taking (ask row 1266). Seen before the push
 (rule 664(b)) from his late save: the pit upright (w8), on its side (w7) and on the laptop (w9), a pit wipe's end screen upright and on the
 laptop ('-15 FOLLOWERS They put every one of us down at the pit.', 'The Mob's men drag you all out of the pit.', no survivor line about gear).
-Gate SLOP HUNT FIGHT: W5 a crowd is not a line-up, W6 the pit's own words, added. Found and logged: F14 (ask row 1265).
+Gate SLOP HUNT FIGHT: W5 a crowd is not a line-up, W6 the pit's own words, added. Found and logged: F14 (ask row 1267).
