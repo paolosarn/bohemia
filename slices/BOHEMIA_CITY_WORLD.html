@@ -1699,6 +1699,142 @@ function worldBowlPin(ds){
 }
 </script>
 <!-- __A_NEW_VALLEY_EVERY_GAME__ END -->
+<!-- __THE_MOB_ON_THE_STRIP__ BEGIN (MOB HOME ONE 12/15, VAMILY rule 653; held by gates/the_mob_on_the_strip_gate.js) -->
+<script>
+/* ==== __THE_MOB_ON_THE_STRIP__ (MOB HOME ONE 12/15/26, VAMILY rule 653, ask rows 1187 and 1192; Paolo 12/15: 'For the mobs base
+   whatever u think is best prob touching the strip idgaf whatever to help it not feel cluttered with other nearby settlements. I just
+   feel it should touch the strip tho').
+   THE RULE, one answer a game, worked out at every boot and never saved, so a save made before opens with the Mob in its new home:
+   the Mob's painted ground (a fortress, 4 x 4 blocks round its seat: townFoot, vbTownsInput) TOUCHES the Strip where it reads as the
+   Strip (two blocks of the boulevard or more, with the casino row beside them, share a side with its ground), never stands on the
+   boulevard, a freeway, the water, a peak or a landmark (the overmap's BIG masses; the Strip's own resorts and casinos it may take),
+   and its seat is ground, never a street. Of every spot like that it takes THE ONE WITH
+   THE MOST ROOM: the most open blocks between its ground and the nearest other town's ground, the towns as the map stands them. Equal
+   room: the one nearest the Strip's north end (the Strat: the Sahara, Circus Circus side the mob skimmed, the coordinator's lean), then
+   the one touching the Strip along more blocks, then one roll of the game's code. Every other seat stands where it stood.
+   MEASURED BEFORE (the bench, his late save's valley): the Mob stood at 41,29 brushing the Strip's north tip with the Network's ground
+   touching its own and the Reds' and the Volunteers' within 3 blocks: 0 open blocks. On the casino row the most is 8 (the north half,
+   where the old mob casinos stood), past the last casino by the airport 11 (the record:
+   records/BOHEMIA_MOB_HOME_ONE_THE_MOBS_HOME_TOUCHES_THE_STRIP_12_15_26.md).
+   MOB_STRIP_BENCH is the bench valley's answer (no campaign code), baked by tools/bohemia_mob_strip_bake.js with this same rule from
+   CT_BASES_BAKED, because the turf's first build (buildPower, at load) runs before the script that holds CT_BASES_BAKED; the gate holds
+   the two together. A seeded game works it out from its own seats (worldBases) the first time any system asks. ==== */
+var MOB_STRIP_BENCH = {"x":41,"y":38,"kind":"resort","room":8};
+var MOB_STRIP = { key: null, seat: null, src: null, k: null, out: null, said: false };
+var MOB_STRIP_BIG = /^(mountain|water|freeway|interchange|beltway|dam|rail|railyard|wash|basin|gypsum|quarry|intake|solar|airport|airbase|speedway|prison|datafort|arsenal|landfill|boneyard|waterpark|minigp|stadium|ballpark|convention|springs|strip|luxor|sphere|highroller|strat|sign|town|truckstop|granary|pumpstation)$/;
+/* the ground a block stands for: what it WAS before a real place was stamped on it (the places move off a town, never a town off them) */
+function mobStripGround(m, x, y){ var t = (m && x >= 0 && y >= 0 && x < m.n && y < m.n) ? m.at(x, y) : null; return t ? (t.was || t.district) : null; }
+function mobStripBad(d){
+  if (!d) return true; if (d === 'resort' || d === 'casino') return false;   /* the Strip's own ground: the Mob may take it */
+  if (d === 'mall') return true;   /* the Strip's mall (the layout's Fashion Show, on the boulevard) stays a mall, never painted over */
+  try { var B = window.BohemiaOvermap && BohemiaOvermap.BIG; if (B && B.has) return B.has(d) || d === 'strip' || d === 'rail'; } catch (_e) {}
+  return MOB_STRIP_BIG.test(d);
+}
+function mobStripSize(name){
+  var t = 'camp';
+  try { var T = BohemiaTowns.tiers(window.BOHEMIA_FACTION_GRAPH, 1) || {}, k = String(name || '').toUpperCase().replace(/[\s_]/g, '');
+    for (var f in T) if (String(f).toUpperCase().replace(/[\s_]/g, '') === k && T[f]) { t = String(T[f].tier || T[f]); break; } } catch (_e) {}
+  return t === 'fortress' ? 4 : t === 'town' ? 3 : 2;   /* the painter's own sizes (vbTownsInput, townFoot) */
+}
+/* the open blocks between two painted grounds ({x0, y0, n}): 0 touching, -1 overlapping */
+function mobStripRoom(a, b){
+  var dx = Math.max(b.x0 - (a.x0 + a.n - 1), a.x0 - (b.x0 + b.n - 1), 0), dy = Math.max(b.y0 - (a.y0 + a.n - 1), a.y0 - (b.y0 + b.n - 1), 0);
+  return Math.max(dx, dy) - 1;
+}
+/* THE STRIP AS IT READS ON THE MAP: a 'strip' block with the casino row beside it (a resort, a casino or a Strip landmark within two
+   blocks across the boulevard). MEASURED on the bench: the boulevard runs on six blocks past the last casino, between houses and the
+   airport, and the Mob stood there (11 open blocks) looked like a fort by the airport in the laptop's picture, not a house on the Strip */
+var MOB_STRIP_ROW = /^(resort|casino|luxor|sphere|highroller|strat|sign)$/;
+function mobStripRowAt(m, a, b){
+  if (mobStripGround(m, a, b) !== 'strip') return false;
+  for (var k = -2; k <= 2; k++) if (k && MOB_STRIP_ROW.test(mobStripGround(m, a + k, b) || '')) return true;
+  return false;
+}
+/* is the seat (x, y) a spot the rule allows: its ground on allowed blocks, the seat ground, and touching the Strip's casino row along
+   two blocks or more (a side, never a corner); returns the Strip's blocks it touches (0 = not allowed) */
+function mobStripTouches(m, x, y, n){
+  n = n || 4; var x0 = x - (n >> 1), y0 = y - (n >> 1), sd = mobStripGround(m, x, y), seen = {}, touch = 0;
+  if (!m || x0 < 0 || y0 < 0 || x0 + n > m.n || y0 + n > m.n) return 0;
+  if (!sd || mobStripBad(sd) || /^(arterial|street|residential)$/.test(sd)) return 0;
+  for (var b = y0; b < y0 + n; b++) for (var a = x0; a < x0 + n; a++) {
+    if (mobStripBad(mobStripGround(m, a, b))) return 0;
+    var nb = [[a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]];
+    for (var q = 0; q < 4; q++) { var kq = nb[q][0] + ',' + nb[q][1]; if (!seen[kq] && mobStripRowAt(m, nb[q][0], nb[q][1])) { seen[kq] = 1; touch++; } } }
+  return touch >= 2 ? touch : 0;
+}
+/* THE RULE: others is { Faction: {x, y} } (the Mob and his own outfit's seat are never counted); avoid: blocks the Mob's ground keeps
+   three blocks off (his planted place, from a save planted before this rule); null if the valley has no Strip */
+function mobStripPick(m, others, code, avoid){
+  if (!m || !m.n || !m.at) return null;
+  var N = m.n, n = mobStripSize('Mob'), feet = [], north = null, sN = null, x, y;
+  for (var f in (others || {})) { if (f === 'Mob' || f === 'Custom') continue; var o = others[f]; if (!o || o.x == null) continue;
+    var k = mobStripSize(f); feet.push({ name: f, x0: (o.x | 0) - (k >> 1), y0: (o.y | 0) - (k >> 1), n: k }); }
+  for (y = 0; y < N; y++) for (x = 0; x < N; x++) { var d = mobStripGround(m, x, y);
+    if (d === 'strat' && !north) north = { x: x, y: y };
+    if (d === 'strip' && (!sN || y < sN.y)) sN = { x: x, y: y }; }
+  if (!sN) return null;
+  north = north || sN;   /* the Strat stands at the Strip's north end on every valley, turned or not; else its top block */
+  var H = function (s){ try { return (BohemiaWorldSeed.hash(s) >>> 0) / 4294967296; } catch (_e) { return 0; } };
+  var best = null;
+  for (y = 0; y < N; y++) for (x = 0; x < N; x++) {
+    var touch = mobStripTouches(m, x, y, n); if (!touch) continue;
+    var me = { x0: x - (n >> 1), y0: y - (n >> 1), n: n }, room = 99, near = null, hit = false;
+    for (var j = 0; j < (avoid || []).length && !hit; j++) hit = mobStripRoom(me, { x0: avoid[j].x, y0: avoid[j].y, n: 1 }) < 2;
+    if (hit) continue;
+    for (var i = 0; i < feet.length; i++) { var r = mobStripRoom(me, feet[i]); if (r < room) { room = r; near = feet[i].name; } }
+    var nx = Math.max(me.x0, Math.min(me.x0 + n - 1, north.x)), ny = Math.max(me.y0, Math.min(me.y0 + n - 1, north.y));
+    var c = { x: x, y: y, kind: mobStripGround(m, x, y), room: room, near: near, touch: touch,
+              north: Math.max(Math.abs(nx - north.x), Math.abs(ny - north.y)), roll: H(String(code || '') + ':mob:' + x + ',' + y) };
+    if (!best || c.room > best.room || (c.room === best.room && (c.north < best.north || (c.north === best.north &&
+        (c.touch > best.touch || (c.touch === best.touch && c.roll < best.roll)))))) best = c;
+  }
+  return best;
+}
+/* the one answer for this valley and this game: the bench's baked spot (checked on the valley it stands on), else the rule */
+function mobStripSeat(m){
+  m = m || (typeof om !== 'undefined' ? om : null); if (!m || !m.n) return null;
+  var code = (typeof WORLD_SEED !== 'undefined' && WORLD_SEED) ? String(WORLD_SEED) : '', key = String(m.seed) + ':' + m.n + ':' + code;
+  if (MOB_STRIP.key === key) return MOB_STRIP.seat;
+  var seat = null, src = null, avoid = [];
+  /* his planted place (engine/bohemia_home.js, read from its own save the way homeRec reads it): never under or beside the Mob's ground */
+  try { var hr = JSON.parse(localStorage.getItem('bohemia.home.v1') || 'null'), hs = code || String(m.seed);
+    if (hr && hr.v === 1 && hr.planted && String(hr.seed) === hs) avoid.push({ x: hr.planted.x | 0, y: hr.planted.y | 0 }); } catch (_e) {}
+  if (code) { var wb = null; try { wb = (typeof worldBases === 'function') ? worldBases() : null; } catch (_e) { wb = null; }
+    if (!wb) return null;   /* the map's town blocks are not there yet: asked again */
+    seat = mobStripPick(m, wb, code, avoid); src = 'the rule, on this game\'s own seats'; }
+  else {
+    var B = MOB_STRIP_BENCH, nB = mobStripSize('Mob'), t = B ? mobStripTouches(m, B.x, B.y, nB) : 0;
+    for (var ai = 0; ai < avoid.length && t; ai++) if (mobStripRoom({ x0: B.x - (nB >> 1), y0: B.y - (nB >> 1), n: nB }, { x0: avoid[ai].x, y0: avoid[ai].y, n: 1 }) < 2) t = 0;
+    if (t) { seat = { x: B.x, y: B.y, kind: mobStripGround(m, B.x, B.y), room: B.room, touch: t, baked: true }; src = 'the bench, baked'; }
+    else if (typeof CT_BASES_BAKED !== 'undefined') { seat = mobStripPick(m, CT_BASES_BAKED, '', avoid); src = 'the rule, on the bench\'s baked seats'; }
+    else return null;
+  }
+  MOB_STRIP.key = key; MOB_STRIP.seat = seat; MOB_STRIP.src = null; MOB_STRIP.out = null;
+  try { window.__MOB_STRIP = { seat: seat, from: src, code: code }; } catch (_e) {}
+  if (!seat && !MOB_STRIP.said) { MOB_STRIP.said = true; try { console.warn('BOHEMIA: no spot touching the Strip is free for the Mob on this valley; it keeps its seat.'); } catch (_e) {} }
+  return seat;
+}
+/* the bases as every system reads them (ctBases): the Mob on the Strip, every other seat as it was; the same object each time */
+function mobStripBases(b){
+  if (!b || !b.Mob) return b;
+  var s = mobStripSeat(); if (!s) return b;
+  var k = s.x + ',' + s.y;
+  if (MOB_STRIP.src === b && MOB_STRIP.k === k) return MOB_STRIP.out;
+  var o = {}; for (var n in b) o[n] = b[n];
+  /* its kind stays its own (the outfit it is: the economy and the towns read it); the block under the seat is its ground */
+  o.Mob = Object.assign({}, b.Mob, { x: s.x, y: s.y, ground: s.kind || null, why: 'on the Strip (rule 653): the most room of any spot touching it', strip: true, was: { x: b.Mob.x | 0, y: b.Mob.y | 0 } });
+  MOB_STRIP.src = b; MOB_STRIP.k = k; MOB_STRIP.out = o;
+  return o;
+}
+/* the seats the turf, the parties and the ledger stand on (powerSeats): the Mob's row on the same spot */
+function mobStripRows(rows, m){
+  if (!rows || !rows.length) return rows;
+  var s = mobStripSeat(m); if (!s) return rows;
+  return rows.map(function (r){ if (!r || r.faction !== 'Mob') return r;
+    var o = {}; for (var k in r) o[k] = r[k]; o.x = s.x; o.y = s.y; o.ground = s.kind || null; o.strip = true; return o; });
+}
+</script>
+<!-- __THE_MOB_ON_THE_STRIP__ END -->
 <script>
 /* ==== __THE_MAP_CAN_TURN__ (WORLD 8, 11/3/26, rule 344, ask line 353; Paolo 11/2: 'Dont forget u can flip the map 90 degrees fuck it!
    While changing the locations and shit'). A NEW game's code flips the valley north to south, east to west, both (a half turn) or
@@ -14921,6 +15057,7 @@ function powerSeats(m){
        turf, the parties and the bases are one answer; tier, rank and power stay the faction's own */
     try{ if(typeof WORLD_SEED!=='undefined' && WORLD_SEED && typeof worldBases==='function'){ var wb=worldBases();
       if(wb) rows=rows.map(function(r){ var b=wb[r.faction]; if(!b) return r; var o={}; for(var k in r) o[k]=r[k]; o.x=b.x; o.y=b.y; o.kind=b.kind||r.kind; o.why=b.why||r.why; o.world=WORLD_SEED; return o; }); } }catch(_e){}
+    try{ rows=mobStripRows(rows,m); }catch(_e){}   /* __THE_MOB_ON_THE_STRIP__ (rule 653): the turf, the parties and the ledger on the same spot as the map */
     return rows;
   }catch(_e){ return []; }
 }
@@ -63760,9 +63897,9 @@ function ctBases(){
   if (typeof WORLD_SEED !== 'undefined' && WORLD_SEED) {
     var __wb = worldBases();
     if (!__wb && !ctBases.__wsaid) { ctBases.__wsaid = 1; try { console.warn('BOHEMIA: the seeded bases for ' + WORLD_SEED + ' could not be worked out yet (the map has no town blocks).'); } catch(_e){} }
-    return __wb;
+    return mobStripBases(__wb);   /* __THE_MOB_ON_THE_STRIP__ (rule 653): the Mob's seat touches the Strip */
   }
-  return CT_BASES_BAKED;
+  return mobStripBases(CT_BASES_BAKED);   /* __THE_MOB_ON_THE_STRIP__ (rule 653) */
 }
 /* __CITY_WHYWALK__ -- and the ONE place that can explain an empty valley.
    Kept beside the guard rather than inside the board, so the board and the

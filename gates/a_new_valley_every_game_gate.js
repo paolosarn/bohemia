@@ -55,7 +55,9 @@ const ready = (fr) => fr.waitForFunction(() => typeof ctBases === 'function' && 
     const r = await d.fr.evaluate(({ CODES }) => {
       const out = {};
       out.ws = WORLD_SEED; out.from = WORLD_SEED_FROM;
-      out.bench = JSON.stringify(ctBases()) === JSON.stringify(CT_BASES_BAKED);
+      /* MOB HOME ONE 12/15 (rule 653): every seat the baked one but the Mob's, which stands on the Strip (gates/the_mob_on_the_strip_gate.js) */
+      const noMob = o => { const c = Object.assign({}, o || {}); delete c.Mob; return c; };
+      out.bench = JSON.stringify(noMob(ctBases())) === JSON.stringify(noMob(CT_BASES_BAKED)) && !!(ctBases().Mob && ctBases().Mob.strip);
       const ds = BohemiaTowns.districtsOf(om, BohemiaCityEdit.cat), D = BohemiaWorldSeed.data();
       const S = BohemiaWorldSeed.sites(ds, D); out.sites = {}; for (const f in S) out.sites[f] = S[f].length;
       out.places = {}; const P0 = BohemiaWorldSeed.place(ds, 'PLACES', { classic: CT_BASES_BAKED, n: om.n }); for (const f in P0.bases) out.places[f] = P0.bases[f].places; out.minPlaces = D.min_places || 3;
@@ -124,6 +126,7 @@ const ready = (fr) => fr.waitForFunction(() => typeof ctBases === 'function' && 
       await d.page.waitForTimeout(2500);
       const r = await d.fr.evaluate(() => {
         const bs = ctBases(), P = window.__WORLD_BASES, seats = turfSeats(), parties = partiesAll() || [];
+        const noMob = o => { const c = Object.assign({}, o || {}); delete c.Mob; return c; };   /* rule 653: the Mob stands on the Strip */
         const seatBad = seats.filter(s => bs[s.faction] && (bs[s.faction].x !== s.x || bs[s.faction].y !== s.y)).map(s => s.faction);
         const partyBad = parties.filter(p => p.from && bs[p.from.faction] && (bs[p.from.faction].x !== p.from.x || bs[p.from.faction].y !== p.from.y)).length;
         const doors = [], walks = [];
@@ -131,8 +134,8 @@ const ready = (fr) => fr.waitForFunction(() => typeof ctBases === 'function' && 
           for (let yy = F.y0 - 1; yy <= F.y0 + F.n && !door; yy++) for (let xx = F.x0 - 1; xx <= F.x0 + F.n && !door; xx++) if (townTouches(t, F, xx, yy) && cityWalkable(xx, yy)) door = [xx, yy];
           const at = door ? townAtDoor(door[0], door[1]) : null; if (!at || at.name !== n) doors.push(n + (at ? '->' + at.name : ' none'));
           if (!townDoorWalk(t)) walks.push(n); }
-        return { ws: WORLD_SEED, from: WORLD_SEED_FROM, bs, match: !!P && JSON.stringify(P.bases) === JSON.stringify(bs), seats: seats.length, seatBad, parties: parties.length, partyBad, doors, walks,
-          old: JSON.stringify(bs) === JSON.stringify(CT_BASES_BAKED) };
+        return { ws: WORLD_SEED, from: WORLD_SEED_FROM, bs, match: !!P && JSON.stringify(noMob(P.bases)) === JSON.stringify(noMob(bs)) && !!(bs.Mob && bs.Mob.strip), seats: seats.length, seatBad, parties: parties.length, partyBad, doors, walks,
+          old: JSON.stringify(noMob(bs)) === JSON.stringify(noMob(CT_BASES_BAKED)) };
       });
       ok('N6 ' + code + ': the bench walks the code it was given', r.ws === code, r.from);
       ok('N6 ' + code + ': ctBases() is the seed\'s bases, not the old valley', r.match && !r.old);
@@ -160,7 +163,8 @@ const ready = (fr) => fr.waitForFunction(() => typeof ctBases === 'function' && 
       const r = await d.fr.evaluate(() => { const S = window.__START_IN_TOWN || {}, F = window.__FRESH_START || {}, bs = ctBases() || {}, P = window.__WORLD_BASES;
         let stored = null; try { stored = JSON.parse(localStorage.getItem('bohemia.world.v1') || 'null'); } catch (e) {}
         const town = S.town || S.place || (LOOP.open && LOOP.open.name) || null;
-        return { ws: WORLD_SEED, from: WORLD_SEED_FROM, stored, at: F.at, world: F.world, town, open: LOOP.open && LOOP.open.name, match: !!P && JSON.stringify(P.bases) === JSON.stringify(bs), bases: Object.keys(bs) }; });
+        const noMob = o => { const c = Object.assign({}, o || {}); delete c.Mob; return c; };   /* rule 653: the Mob stands on the Strip */
+        return { ws: WORLD_SEED, from: WORLD_SEED_FROM, stored, at: F.at, world: F.world, town, open: LOOP.open && LOOP.open.name, match: !!P && JSON.stringify(noMob(P.bases)) === JSON.stringify(noMob(bs)), bases: Object.keys(bs) }; });
       starts.push(r);
       ok('N7 new game ' + (k + 1) + ': the typed code is the game\'s', r.ws === 'K7QM9X' && r.from === 'typed', r.ws + ' ' + r.from);
       ok('N7 new game ' + (k + 1) + ': it is saved with the game', !!r.stored && r.stored.code === 'K7QM9X');

@@ -40,6 +40,11 @@
       .then(function (a) { set(a[0], a[1] && a[1].news); if (cb) cb(READY); })
       .catch(function () { if (cb) cb(false); });
   }
+  /* MOB HOME ONE 12/15 (VAMILY rule 653(c): what points at a town's seat moves with it): a place stands where the map stands its town
+     now (the map's ctBases, read from the page that holds this screen: a seeded game's towns, the Mob on the Strip), the baked file's
+     cells only where no map is there (a gate, a test) */
+  function liveSeats() { try { var W = root.parent; if (W && W !== root && typeof W.ctBases === 'function') return W.ctBases() || null; } catch (e) {} return null; }
+  function at(p, L) { var b = p && L && L[p.id]; return b && b.x != null ? { x: b.x | 0, y: b.y | 0 } : { x: p.x, y: p.y }; }
   function placeOf(here) {
     var ps = (PLACES && PLACES.places) || [], k = norm(here && (here.id || here.name));
     for (var i = 0; i < ps.length; i++) if (norm(ps[i].id) === k || norm(ps[i].name) === k) return ps[i];
@@ -71,10 +76,10 @@
       .replace(/\{dir\}/g, fill.dir).replace(/\{by\}/g, fill.by || 'crew').replace(/\{ago\}/g, fill.ago || '').replace(/\{from\}/g, fill.from || 'a town up the road');
   }
   function nearestTo(p) {
-    var ps = (PLACES && PLACES.places) || [], best = null, bd = Infinity;
+    var ps = (PLACES && PLACES.places) || [], best = null, bd = Infinity, L = liveSeats(), a = at(p, L);
     ps.forEach(function (q) {
-      if (q === p) return;
-      var d = Math.sqrt((q.x - p.x) * (q.x - p.x) + (q.y - p.y) * (q.y - p.y));
+      if (q === p || (p.id && q.id === p.id)) return;   /* never itself, however it is handed in */
+      var b = at(q, L), d = Math.sqrt((b.x - a.x) * (b.x - a.x) + (b.y - a.y) * (b.y - a.y));
       if (d < bd || (d === bd && best && q.id < best.id)) { bd = d; best = q; }
     });
     return best;
@@ -97,12 +102,12 @@
   function list(o) {
     o = o || {};
     if (!READY) return [];
-    var day = o.day || 0, me = placeOf(o.here), hb = o.here && o.here.block, out = [];
-    var hx = hb ? hb[0] : (me ? me.x : null), hy = hb ? hb[1] : (me ? me.y : null);
+    var day = o.day || 0, me = placeOf(o.here), hb = o.here && o.here.block, out = [], LS = liveSeats(), ma = me ? at(me, LS) : null;
+    var hx = hb ? hb[0] : (ma ? ma.x : null), hy = hb ? hb[1] : (ma ? ma.y : null);
     var reach = PLACES.reach_cells || 106, marks = (o.ledger && o.ledger.marks) || [], lm = LM();
     (PLACES.places || []).forEach(function (p) {
       if (p.told === false || p === me || (o.here && norm(p.name) === norm(o.here.name))) return;
-      var d = hx == null ? { dist: Infinity, key: 'unknown', words: (NEWS.dir && NEWS.dir.unknown) || 'down the road' } : dirOf(hx, hy, p.x, p.y);
+      var pa = at(p, LS), d = hx == null ? { dist: Infinity, key: 'unknown', words: (NEWS.dir && NEWS.dir.unknown) || 'down the road' } : dirOf(hx, hy, pa.x, pa.y);
       if (d.dist !== Infinity && d.dist > reach) return;
       /* what happened there first: the ledger's mark live on the map's day (the same test BohemiaArrivalTraits.active makes) */
       var hit = null;
