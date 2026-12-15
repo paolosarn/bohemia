@@ -161,7 +161,7 @@ const srv = http.createServer((rq, rs) => {
   const spoke = await p.evaluate(() => ({ nm: (document.querySelector('#sbody .who .nm') || {}).textContent || '', p: (document.querySelector('#sbody .who .say p') || {}).textContent || '',
     face: (document.querySelector('#sbody .who canvas.face') || { dataset: {} }).dataset.face }));
   const ss = spoke.p.split(/(?<=[.!?])\s+/), pay = (first.pay.match(/(\d+)\s*batt/) || [])[1];
-  ok('tap one and the client speaks the job in two sentences, the button\'s pay in the second, under a fresh face', ss.length === 2 && !!pay && ss[1].indexOf(pay + ' batteries') >= 0 && ss[0].indexOf(pay) < 0 && spoke.face === 'fresh' && spoke.nm === first.name, spoke.nm + ': ' + spoke.p);
+  ok('tap one and the client speaks the job in two sentences, the button\'s pay in the second, under a fresh face', ss.length === 2 && !!pay && ss[1].indexOf(pay + ' batteries') >= 0 && ss[0].indexOf(pay) < 0 && spoke.face === 'fresh' && spoke.nm.indexOf(first.name) === 0, spoke.nm + ': ' + spoke.p);   /* SAY LESS TWO 12/15 (rule 661(c)): the row names the person, the card adds who they are */
   const take = await p.evaluate(() => { const b = [].slice.call(document.querySelectorAll('#sheet .act')).filter(x => /Take it/.test(x.textContent))[0]; return !!b; });
   if (take) { await p.locator('#sheet .act', { hasText: 'Take it' }).click(); await p.waitForTimeout(350); }
   if (await p.evaluate(() => document.getElementById('sheet').classList.contains('on'))) { await p.click('#close'); await p.waitForTimeout(300); }

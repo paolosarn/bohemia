@@ -12437,7 +12437,10 @@ GATES = [
      "card's words by id. His late save at the phone upright, sideways and his 1920 x 1080, real taps on the board and a person: the "
      "card is a face, one name, one line, at most one tag row and the buttons; nothing repeats the mouth; its rows at or under "
      "records/target/say_less_two/after.json; the swap card's buttons name the job each gives up; P1 the old lines planted back every "
-     "run and caught. --plant runs C1 planted (red). About 3 min", True),
+     "run and caught. THE SWEEP (rule 661(c)): F2 no road chip repeats its choice over all 85 events (planted: caught); W1-W3 the board, "
+     "a road card, the camp's tent and the retinue on the three glasses: no bar line, no 'Held:', no role on a row, no 'ON THE ROAD', no "
+     "clock or nights left in the tent, no FOLLOWERS count on the retinue, rows at or under after.json; W0 main's old screens judged red. "
+     "--plant runs C1 planted (red). About 5 min", True),
     ('EVERY ROAD GOES SOMEWHERE', ['node', 'gates/every_road_goes_somewhere_gate.js'],
      "ROADS ONE 12/15, ask row 1209 (Paolo 12/15, his screen of a strip of road starting and ending in the middle of a fight board: 'make "
      "sure on any combat map anytime there are no roads that dont connect to other roads at all time bro if there is a road it has to "

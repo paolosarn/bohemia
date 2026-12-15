@@ -380,12 +380,12 @@ async function walk(shape) {
           await fr.evaluate(() => { try { loopClose(); } catch (e) {} }); await page.waitForTimeout(500); dd += step; }
         const B = {}; row.bars.forEach(b => { B[b.set] = b; });
         const ln = (b) => (b.line && b.line.text) || '';
-        row.ok = !!(row.bars.every(b => b.line && b.line.onGlass && b.line.score === b.set && b.arrive === b.set && /WHAT THEY THINK OF YOU: /.test(ln(b)) && Math.abs(b.line.rail - b.set) < 0.01 && b.ids.length > 0) &&
-          /HOSTILE 5 · 1 JOB/.test(ln(B[5])) && B[5].ids.length === 1 && B[5].skulls.every(k => k <= 1) &&
-          /COLD 34 · UP TO/.test(ln(B[34])) && B[34].line.stars === 2 && B[34].skulls.every(k => k <= 2) &&
-          /NEUTRAL 50$/.test(ln(B[50]).trim()) && /FRIENDLY 75/.test(ln(B[75])) && (B[75].ids.length > 3) === /\+\d JOB/.test(ln(B[75])) &&   /* a fortress posts 3: the extra job said only when it is there */
-          row.redeal[0] === 2 && row.redeal[1] === 3 && row.friend.length === 2 && row.friend.every(f => f.line && f.line.onGlass && f.line.score === f.set) && row.friend[1].ids.length === row.friend[0].ids.length + 1 && row.friend[0].ids.length === 2 &&
-          /FRIENDLY 75 · \+1 JOB/.test(ln(row.friend[1])) && !/JOB/.test(ln(row.friend[0])));
+        /* RE-AIMED 12/15 by SAY LESS TWO (VAMILY rule 661(b)(c), ask row 1223): the board draws no WHAT THEY THINK OF YOU line, rail or
+           marks any more; the bar still sizes the board. ok = no line on any board, the arrival card still read the bar, and the deal
+           follows it: Hostile one job of one skull, Cold no three-skull work, a town at Friendly one more person than at Neutral */
+        row.ok = !!(row.bars.every(b => !b.line && b.arrive === b.set && b.ids.length > 0) &&
+          B[5].ids.length === 1 && B[5].skulls.every(k => k <= 1) && B[34].skulls.every(k => k <= 2) &&
+          row.redeal[0] === 2 && row.redeal[1] === 3 && row.friend.length === 2 && row.friend.every(f => !f.line) && row.friend[1].ids.length === row.friend[0].ids.length + 1 && row.friend[0].ids.length === 2);
         row.png = (B[34] || {}).png;
       } catch (e) { row.err = String(e && e.message || e).slice(0, 200); }
       out.push(row);

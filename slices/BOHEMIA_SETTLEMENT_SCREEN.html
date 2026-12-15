@@ -142,18 +142,10 @@ html body #sheet #sbody .act.hmore{box-shadow:inset 0 0 0 300px rgba(24,19,14,.5
 .slots.waits .lk{width:8px;height:12px;margin-right:5px;vertical-align:-1px;image-rendering:pixelated}
 .slots.clock{color:var(--ink);letter-spacing:.6px;margin-top:6px}   /* JOBS 3 12/1 __THE_ROUND_OF_THE_TOWNS__: when the next work comes */
 .slots.clock b{color:var(--gold);font-weight:700}
-.slots.bar{letter-spacing:.6px;margin-top:6px;max-width:340px}   /* JOBS 11/20 __THE_TOWNS_BAR_ON_ITS_BOARD__: the arrival card's own look */
-.slots.bar .bandw{color:var(--ink)}
-.slots.bar .cap{display:inline-flex;vertical-align:middle}
-.slots.bar .rail{position:relative;height:8px;margin-top:4px;background:#16110c;border:1px solid var(--line);display:grid;grid-template-columns:repeat(9,1fr)}
-.slots.bar .rail i{border-right:1px solid #2a2119}
-.slots.bar .rail b{position:absolute;top:-4px;width:4px;height:14px;margin-left:-2px;background:var(--gold);box-shadow:0 1px 0 #000}
 /* JOBS 2 11/22 __THE_BOARD_UNDER_HALF__ (ask row 669, rule 402: a small job's sheet under half the glass; measured on the demo held sideways,
    Caravans' board 820 x 195 on 844 x 330, 57%): on a short sideways glass the town's standing, its rail (shorter) and MORE WORK HERE share
    one row instead of three; the board measured again: under half */
 @media (orientation:landscape) and (max-height:500px){
-  .slots.bar{display:inline-flex;align-items:center;gap:8px;max-width:none;margin-top:4px;vertical-align:middle}
-  .slots.bar .rail{flex:0 0 140px;margin-top:0}
   .slots.waits{display:inline-block;margin:4px 0 0 18px;vertical-align:middle}
 }
 /* JOBS 2 11/26 __THE_BOARD_FITS_FIVE__ (ask row 737, FOUND BY FIXES 3, THE FOURTEEN EYES F533: five jobs, the longest names, a PAID THERE
@@ -6499,8 +6491,8 @@ function campSheet(k){
   if(k === 'tent'){
     var bill = c.bill || {}, night = c.night;
     campSheetSay(body, night ? "The men are asleep." : 'We rest here.');   /* draft:true; SAY LESS ONE (rule 643(d)): one short sentence */
-    campLine(acts, campTitle() + (night ? '   NIGHT' : '   DAY')).dataset.k = 'tenttime'; S.tentKey = tentKey(c);   /* CAMP: the hour changes this line in place; SAY LESS ONE: 'AN HOUR A BEAT WHILE YOU REST' told him what he watches */
-    if(bill.perNight != null) campLine(acts, moneyWord(bill.perNight).toUpperCase() + ' A NIGHT' + (bill.daysLeft != null ? '   ' + bill.daysLeft + ' NIGHTS LEFT' : ''));   /* draft:true */
+    S.tentKey = tentKey(c);   /* SAY LESS TWO (rule 661(c)): no clock line here, the top bar's clock is the one that runs (it said 'DAY 52 10:00   DAY' under 'DAY 52 10:00') */   /* CAMP: the hour changes this line in place; SAY LESS ONE: 'AN HOUR A BEAT WHILE YOU REST' told him what he watches */
+    if(bill.perNight != null) campLine(acts, moneyWord(bill.perNight).toUpperCase() + ' A NIGHT');   /* draft:true; SAY LESS TWO (rule 661(c)): no 'N NIGHTS LEFT', the top bar's days under the batteries say it */
     if(c.cleared) campLine(acts, c.cleared, 'gridh warn');
     var cdm = c.condition; if(cdm && (cdm.stuck || (cdm.meds === 0 && !cdm.hpFull))){ campLine(acts, 'MEDS  ' + (cdm.meds | 0)); teachLine(acts, 'meds', 'medsgrow'); }   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635(b)): no meds with men hurt, and where they sell */
     if(window.BohemiaCampLook && VAR && VAR.camp2){ var sl2 = BohemiaCampLook.sleepers(tapped); if(sl2.length) campLine(acts, 'SLEEPS HERE: ' + sl2.join(', ').toUpperCase()); }   /* __CAMP_TWO__ (rule 260(c)): a tent for each two men */
@@ -6509,7 +6501,6 @@ function campSheet(k){
   } else if(k === 'fire'){   /* __CAMP_TWO__: the fire is the hour, and what every man is doing in it */
     var bill2 = c.bill || {}, night2 = c.night;
     campSheetSay(body, night2 ? "Somebody's always awake." : 'The hurt need the rest.');   /* draft:true; SAY LESS ONE (rule 643(d)) */
-    campLine(acts, campTitle() + (night2 ? '   NIGHT' : '   DAY'));
     if(bill2.perNight != null) campLine(acts, moneyWord(bill2.perNight).toUpperCase() + ' A NIGHT');   /* draft:true */
     if(c.cleared) campLine(acts, c.cleared, 'gridh warn');   /* SAY LESS ONE (rule 643(b)): what each man does by the fire is on the ground in front of him, never said again in a list */
     acts.appendChild(act('Who travels with you', '', function(){ campSheet('retinue'); }));
@@ -6518,7 +6509,7 @@ function campSheet(k){
     var sc = R ? R.score() : 0, sl = R ? R.slots() : 0, nx = R ? R.nextSlot() : null, mine = C ? C.retinue() : [], band = R ? R.band() : {word:'NOBODY'};
     campSheetSay(body, sl ? (mine.length < sl ? 'There\'s room for one more.' : 'Every place by the fire is taken.')
                     : 'Nobody follows a crew nobody\'s heard of.');   /* draft:true; SAY LESS ONE (rule 643(d)) */
-    campLine(acts, (R ? R.WORD : 'FOLLOWERS') + ' ' + sc + '   ' + band.word + '   ' + mine.length + ' OF ' + sl + (sl === 1 ? ' PLACE' : ' PLACES') + (nx ? '   THE NEXT AT ' + nx.at : ''));
+    campLine(acts, mine.length + ' OF ' + sl + (sl === 1 ? ' PLACE' : ' PLACES') + (nx ? '   THE NEXT AT ' + nx.at : ''));   /* SAY LESS TWO (rule 661(c)): the top bar already says FOLLOWERS and the number; the band's name only decorated */
     teachLine(acts, 'retinue', 'retinuegrow');   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635(b)) */
     /* __THE_RETINUE__ (RETINUE 11/7): all eighteen, each his face and his own button, the ones with you first, the shut last; the
        one picked (the follower whose piece was tapped, else the last picked, else the first with you) has his line under them */
@@ -6572,9 +6563,7 @@ function campTime(d){
   /* CAMP [camp holds until he ends it]: the tent's buttons stay under his finger. Rebuilt every camp hour (twice a second) a tap could
      land on a button the hour had just replaced (the camp gate's C5 lost that race); now the hour's clock line changes in place and the
      sheet is rebuilt only when what it says changes (night, the bill, a warning) */
-  if(S.open === 'tent'){ var __tl = document.querySelector('#sbody [data-k="tenttime"]');
-    if(__tl && tentKey(c) === S.tentKey) __tl.textContent = campTitle() + (c.night ? '   NIGHT' : '   DAY');
-    else campSheet('tent'); }
+  if(S.open === 'tent'){ if(tentKey(c) !== S.tentKey) campSheet('tent'); }   /* SAY LESS TWO: the clock line is gone (the top bar's runs); the sheet is rebuilt only when what it says changes */
   if(d.warn) campWarnSay(d.warn);   /* CAMP __CAMP_HOLDS__ */
 }
 /* CAMP [a town is safe] (rule 273(b)): HEAL in a town passes the hours here at camp speed, the town's picture staying; the picture
@@ -8096,6 +8085,8 @@ function clientLook(o){
   return L.length ? (CLIENT_LOOK[key] = L[seedOf(key) % L.length]) : old;
 }
 function clientName(o){ return (o.client.name + ', ' + o.client.from).toUpperCase(); }
+/* SAY LESS TWO (rule 661(c)): a row on the board names the person; who they are is said once, on their card */
+function clientRowName(o){ return String(o.client.name).toUpperCase(); }
 function clientAct(o, full){
   /* RUN 10/25 __THE_JOBS_STARS__ (rule 146(e): one mark, stars, never skulls): the map's stars for the job, the UI's star */
   var stN = Math.max(1, Math.min(3, o.skulls || 1)); try{ if(window.parent && window.parent.loopJobStars) stN = window.parent.loopJobStars(o); }catch(e){}
@@ -8117,7 +8108,7 @@ function clientAct(o, full){
   try{ var JD = window.parent && window.parent.BohemiaJobDanger; if(JD) JD.bleed(b, o, S.place && S.place.name); }catch(e){}
   var f = face(null, clientWho(o), clientLook(o)); f.classList.add('small');
   var cl = document.createElement('div'); cl.className = 'cl';
-  var cn = document.createElement('i'); cn.className = 'cn'; cn.textContent = clientName(o);
+  var cn = document.createElement('i'); cn.className = 'cn'; cn.textContent = clientRowName(o);
   cl.appendChild(b.firstChild);   /* the title span moves inside, still the first span */
   cl.appendChild(cn);
   b.insertBefore(cl, b.firstChild); b.insertBefore(f, b.firstChild);
@@ -8375,27 +8366,18 @@ function openB(k, line){
        reader the shelf sizes a board with (BohemiaJobPay.board): the arrival card's own words and its rail, the number as the phone says
        it, and what it does to this board in the offers' own marks, each said only when the board in front of him keeps it (a board he
        read keeps what he read until its window turns). Labels only, draft (rule 454(a)) */
-    try{ var JP = window.BohemiaJobPay, TB = JP && JP.board ? JP.board(S.place.name, buildDay()) : null;
-      if(TB && TB.band){ var bl = document.createElement('div'); bl.className = 'slots bar op'; bl.dataset.band = TB.band; bl.dataset.score = Math.round(TB.score);
-        bl.appendChild(document.createTextNode('WHAT THEY THINK OF YOU: '));
-        var bw = document.createElement('span'); bw.className = 'bandw'; bw.textContent = String(TB.band).replace(/_/g, ' ').toUpperCase() + ' ' + Math.round(TB.score); bl.appendChild(bw);
-        var M = window.BohemiaMaterials, stars = function(n){ var e = M && M.stars ? M.stars(n, { gap: 0, red: true }) : null; if(!e){ e = document.createElement('span'); e.textContent = new Array(n + 1).join('★'); } e.className = (e.className ? e.className + ' ' : '') + 'cap'; return e; };
-        var sk = function(o){ return (o && o.skulls | 0) || 1; }, under = function(n){ return bh.every(function(o){ return sk(o) <= n; }); };   /* each mark is said only when the board in front of him keeps it (a board he read stays what he read until its window turns) */
-        if(TB.cap != null){ if(bh.length <= TB.cap && under(TB.maxSkulls)){ bl.appendChild(document.createTextNode(' · ' + TB.cap + ' JOB ')); bl.appendChild(stars(1)); } }
-        else if(TB.maxSkulls < 3){ if(under(TB.maxSkulls)){ bl.appendChild(document.createTextNode(' · UP TO ')); bl.appendChild(stars(TB.maxSkulls)); } }
-        else if(TB.more > 0){ var SC = (window.BohemiaBoardShelf && BohemiaBoardShelf.shelf && BohemiaBoardShelf.shelf() || {}).counts || {}, base = (window.BohemiaBoardShelf && BohemiaBoardShelf.countOf) ? BohemiaBoardShelf.countOf(S.place.tier, S.place.name, S.day | 0) : Math.min(SC[S.place.tier || 'camp'] || 1, SC.max || 4);   /* JOBS NINE (rule 561): this turn's size, the shelf's one count */
-          if(bh.length > base) bl.appendChild(document.createTextNode(' · +' + (bh.length - base) + ' JOB')); }   /* said only when the board holds it: a new crew's floor can leave a friend's extra job unposted (measured: Caravans at Friendly, 2 people of a fortress's 3) */
-        var rl = document.createElement('div'); rl.className = 'rail'; rl.innerHTML = '<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b>'; rl.querySelector('b').style.left = Math.max(0, Math.min(100, TB.score)) + '%'; bl.appendChild(rl);
-        body.appendChild(bl); } }catch(e){}   /* draft */
+    /* SAY LESS TWO 12/15 (VAMILY rule 661(b)(c), ask row 1223): the board no longer carries WHAT THEY THINK OF YOU, its rail and its
+       marks. The town's bar still sizes this board and bends every pay (BohemiaJobPay.board, the shelf's key); the board shows the
+       result (the jobs it holds, the pay each says) and the arrival card says the bar when he walks in. A modifier shows where it acts. */
     try{ if(TK.waits){ var wn = document.createElement('div'); wn.className = 'slots waits' + (TK.waits.shut ? ' shut' : ''); wn.textContent = TK.waits.text;
         if(TK.waits.fortress && window.BohemiaMaterials && BohemiaMaterials.lockLabel) BohemiaMaterials.lockLabel(wn); body.appendChild(wn); } }catch(e){}   /* UI SEVEN 12/4 (rule 506): at a fortress the label wears the phone's and the map's red padlock */
     try{ if(TK.clock){ var cl = document.createElement('div'); cl.className = 'slots clock'; cl.dataset.clock = TK.clock.state;
         if(TK.clock.since){ var nb = document.createElement('b'); nb.textContent = TK.clock.since; cl.appendChild(nb); cl.appendChild(document.createTextNode(' \u00b7 ')); }
         cl.appendChild(document.createTextNode(TK.clock.text)); body.appendChild(cl); } }catch(e){}
     try{ if(window.BohemiaBoardShelf && BohemiaBoardShelf.seen && bh.length) BohemiaBoardShelf.seen(S.place.name, bh.map(function(o){ return o.id; }), buildDay()); }catch(e){}   /* __A_READ_BOARD_STAYS_READ__ (JOBS 11/14, row 610): what he reads here is the board until its time is up */
-    var sl = document.createElement('div'); sl.className = 'slots';
-    sl.textContent = 'Held: '+S.held.length+' of '+SLOTS+' contracts.';   /* UI SIXTEEN 12/12 (rule 607, 'old text'): 'They show on your map.' taught the map by text; the held jobs say it there themselves */   /* EYES [eyes: the phone line] (rule 150): the phone shows the city's two best-paying jobs (rule 148); a held job is the map's plate */
-    body.appendChild(acts); body.appendChild(sl); return show();
+    /* SAY LESS TWO (rule 661(c)): no 'Held: 0 of 2 contracts.' (it explained the system; held jobs stand on top as ON THE JOB, and a
+       full board's person asks the swap on his own card) */   /* UI SIXTEEN 12/12 (rule 607, 'old text'): 'They show on your map.' taught the map by text; the held jobs say it there themselves */   /* EYES [eyes: the phone line] (rule 150): the phone shows the city's two best-paying jobs (rule 148); a held job is the map's plate */
+    body.appendChild(acts); return show();
   }
   else if(k==='stall'){ stallSheet(k, body, acts, line); }   /* __SELL_AT_THE_STALL__: buy and sell side by side, one tap lights, two do it */
   else if(k==='barber'){
