@@ -31,7 +31,7 @@ EVERY MARKER KIND THE MAP DRAWS, with what it was (all fillRect squares except w
   (bohemia_bosses.js: THE TAP's tent), his pins and crosses (bohemia_his_map.js), a job's packs and camp (bohemia_job_kinds.js), the
   graves and the carcass.
 
-## 2. WHAT THEY ARE NOW (BUILD 12/15zp)
+## 2. WHAT THEY ARE NOW (BUILD 12/15zq)
 
 REAL THINGS, modelled in Blender (tools/bohemia_markers_one_the_map_markers_are_real_12_15_26.py, bpy 4.2 in a python3.11 venv) and
 rendered through the master rig's sun, film and wear at the source (tools/bohemia_direction_master_rig.py light_and_film, source_pass,

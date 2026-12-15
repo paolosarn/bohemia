@@ -3,7 +3,7 @@
 MARKERS ONE (markers-one): 12/15 LATEST -- ask row 1229 (Paolo 12/15, his map with six markers circled in red: 'LOOK BROT THESE FUCKING
 SLOP LOGOS I COLORED IN RED ARE SO DOGSHIT MAN COME THE FUCK ON'). THE MAP'S MARKERS AND ICONS ARE THIS LANE'S (SLOP HUNT MAP routed them
 here and sweeps the rest of the map; nothing of its work, SPEED ONE's, CART TWO's or SMOOTH ONE/TWO's was touched).
-BUILD 12/15zp - THE MAP'S MARKERS ARE REAL, SEEN IN PICTURES FROM HIS LATE SAVE ON THE THREE GLASSES (fog on, explored, SLOP HUNT MAP's
+BUILD 12/15zq - THE MAP'S MARKERS ARE REAL, SEEN IN PICTURES FROM HIS LATE SAVE ON THE THREE GLASSES (fog on, explored, SLOP HUNT MAP's
 eyes), NOT YET IN HIS HANDS. Record: records/BOHEMIA_MARKERS_ONE_THE_MAP_MARKERS_ARE_REAL_12_15_26.md. Pictures: records/target/markers_one/.
 DONE:
 - Every marker he circled was fillRect squares. Now modelled in Blender at the map's own camera (ortho, 30 up, the grid at 45, heights
