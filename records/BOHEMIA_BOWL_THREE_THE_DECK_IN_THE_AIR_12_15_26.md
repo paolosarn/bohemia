@@ -27,6 +27,8 @@ game's valley moves it), so every other town was opened with the freeway forced,
    the back row of buildings on every tall picture, and a hammerhead under the middle is hidden by the deck itself at this camera.
 6. FOUND ON THE WAY: once the deck is drawn over what is under it, it HIDES what is under it, and on the Church upright that was the whole
    bar (a thing he taps); on other towns a door's front (the barber's, the clinic's).
+7. THE ORDER OF SLIDES: BOWL TWO took the first slide whose legs held the deck; on most towns that slide showed no leg. Now,
+   of the slides that hide no door, the one whose legs cost least (a leg he sees counts), so a deck moves a few metres for a leg.
 
 ## s1. WHAT IS BUILT
 
@@ -71,11 +73,12 @@ where a column cannot stand under the deck, a cast fascia with a drip edge, wate
 
 Pictures in records/target/bowl3/ (BEFORE_AND_AFTER_12_15.jpg: his screen beside the same corner now).
 - Church upright: the deck 4 m toward its corner; the bar under its edge, the counter and stools in its shade, the barman's head under
-  the deck; the crosswalk running on under it in shade with its stripes; the town's people under it darker. A C-bent where the plaza
-  opens (the counts below).
+  the deck; the crosswalk running on under it in shade with its stripes; the town's people under it darker. No leg on this glass: the
+  only open ground beside the deck's edge is in front of the bar, and a C-bent there hid a third of it (a first build stood it there;
+  the rule took it out). On the laptop the Church shows a leg.
 - The deck's edge now reads as a structure: the barrier's top, its streaked face, the fascia's lit lip, the girder's dark band, then air
   and the shaded street.
-- Sideways and the laptop: hammerheads behind the deck and C-bents beside it on about half of the towns.
+- Sideways and the laptop: hammerheads behind the deck and C-bents beside it; a leg he sees on 11 of 13 towns on each.
 - By night the shade is lighter (the night's own) and the deck still hides what it covers.
 
 ## s3. THE GATE
@@ -89,7 +92,16 @@ held (60 m at most); A5 a leg he can see on every glass, and a ratchet over the 
 near edge a lit lip over a darker girder, 1.2 m of structure at least, then air; A7 by night; A8 PLANTED: window.__FREEWAY_FLAT (the way it
 was) fails A1 and A2, plant = 'hide' fails A3 on the Church upright, a flat grey band fails A6's own reading; A9 nothing threw.
 
-THE COUNTS: see the commit's proof line (the run on this tree).
+THE COUNTS (main f1133b00a + this, his late save, 13 towns a glass): the phone upright 11/0, on its side 10/0, the laptop 10/0. A1 the
+block under the deck hidden on 13 of 13 towns on every glass; A2 a block in the shade drawn at 41 to 44 percent of one in the sun (the
+plant, the way it was: 90 to 95 percent, caught); A3 0 doors or things over a third under a deck (the plant: the Church's bar 0.80 and its
+stall 0.46, caught); A4 1 + 14 + 13 legs drawn (a run before the cheapest-slide pick), 0 on a building, front, thing or man, every span
+held; A5 a leg he can see on 2 of 13 towns upright, 11 sideways, 11 on the laptop: 24 of 39 town screens (BOWL TWO's count before: 0
+upright; the ratchet holds 22); A6 19 of 19 places down the decks' near edges show the lip over the girder (the planted flat band: 0 of
+15); A7 by night: hidden, the shade 0.55 to 0.59.
+OTHER GATES ON THIS TREE: THE FREEWAY STANDS ON ITS OWN FEET 25/0; THE SPAGHETTI BOWL --corners-only 21/0. Red on main with or without
+this change (run both ways, the same lines): settlement_screen_gate (the face maker; 'good claymore'), the_bars_over_their_heads_gate B2,
+town_three_gate E4, the_town_is_one_picture_gate P1/P2. Not mine.
 
 ## s4. WHAT IS NOT DONE
 

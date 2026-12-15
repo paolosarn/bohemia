@@ -34,7 +34,7 @@ const MEASURE = process.argv.includes('--measure');
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
 const ONLY = arg('--glass'), TOWNS = arg('--towns') ? arg('--towns').split(',') : null;
 let pass = 0, fail = 0, SHOWN = 0;
-const MIN_SHOWN = 13;   /* measured 12/15 (BOWL THREE, the record s3): 14 town screens of 39 showed a leg; raise it when more do, never lower it */
+const MIN_SHOWN = 22;   /* measured 12/15 (BOWL THREE, the record s3): 24 town screens of 39 showed a leg (2 upright, 11 sideways, 11 on the laptop); raise it when more do, never lower it */
 const ok = (n, c, w) => { if (c) pass++; else fail++; console.log((c ? '  ok   ' : '  FAIL ') + n + (w != null && w !== '' ? '  [' + w + ']' : '')); };
 const TOWNS_W = JSON.parse(fs.readFileSync(path.join(ROOT, 'slices', 'settlement_ground_towns', 'settlement_walk.json'), 'utf8')).pictures;
 const TIER_W = JSON.parse(fs.readFileSync(path.join(ROOT, 'slices', 'settlement_walk.json'), 'utf8')).pictures;

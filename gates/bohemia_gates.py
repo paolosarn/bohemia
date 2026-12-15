@@ -12286,6 +12286,16 @@ GATES = [
      "roof, stall or prop (COOK's boxes read from disk by the gate) or a shop's front; F3 every deck held end to end, no span over 60 m; "
      "F4 every shown pier painted, a third of the towns show a leg; F5 the footings in the town's walk; F6 by night; F7 PLANTED a leg "
      "moved back onto a building caught by F2; F8 nothing threw. About 9 minutes (--glass <profile> for one)", True),
+    ('THE DECK IS IN THE AIR', ['node', 'gates/the_deck_is_in_the_air_gate.js'],
+     "BOWL THREE gate, 12/15, ask row 1210, a bug of VAMILY rule 649(c) (Paolo 12/15, his screen of the Church town's bar stall drawn on "
+     "top of the freeway deck: 'look at this fucking ai slop man cmon'). Record records/BOHEMIA_BOWL_THREE_THE_DECK_IN_THE_AIR_12_15_26.md. "
+     "MEASURED before: the town screen laid the whole freeway after the picture and before the people, so everything on the ground was "
+     "painted over the deck; nothing under it in its shade; the shade a grey wash; the deck one solid block; no leg upright on any town. "
+     "From his late save, every town (freeway forced where the map has none), at 390x844, 844x390 and 1920x1080: A1 a block under the "
+     "deck's paint is hidden; A2 a block in its shade drawn at most 0.72 of one in the sun; A3 no door's front or thing he taps a third "
+     "under a deck; A4 every leg on open ground, every span held; A5 a leg he sees on every glass, a ratchet over the three; A6 the deck "
+     "picture's near edge a lit lip over a darker girder, 1.2 m of structure, then air; A7 by night; A8 PLANTED the way it was, no door "
+     "kept, a flat band; A9 nothing threw. About 8 minutes a glass (--glass <profile> for one, --towns a,b)", True),
     ('THE LAPTOP IS HELD LIKE THE PHONE', ['node', 'gates/the_laptop_is_held_like_the_phone_gate.js'],
      "WIDE ONE gate, 12/14, standing screen law 17, ask rows 1172 and 1174(a), the coordinator's eyes 12/13 round three L1 to L4 "
      "(records/BOHEMIA_WIDE_ONE_EVERY_SCREEN_ON_THE_LAPTOP_12_14_26.md). MEASURED before on his 1917 x 863: the phone 155 x 345, its words "
