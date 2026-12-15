@@ -134,15 +134,34 @@
     var s = st(), out = { mins: Math.max(0, P.mins | 0), cuts: 0, hides: 0, sacks: 0, left: 0, at: now(), people: !!P.people, kill: JUST.kill, tarp: JUST.people };
     if (out.mins > 0) try { if (typeof advance === 'function') advance(out.mins); } catch (e) {}
     var c = JUST.kill ? byId(JUST.kill) : null, cp = JUST.people ? byId(JUST.people) : null, b = bagGet(), room = bagRoom();
+    /* HARVEST TWO (rules 654, 655): the salt the harvest used leaves the bag first (its slot is the room the end screen counted) */
+    var X = P.v2 || null;
+    if (X && (X.sacks | 0) > 0) { var gone = 0; b = b.filter(function (it) { if (gone < (X.sacks | 0) && it && it.trade === 'salt') { gone++; return false; } return true; }); room += gone; out.salt = gone; }
     var label = P.label || (c ? String(kindRow(c.kind).label || 'beast') : 'beast'), kgMeat = 0;
-    (P.cuts || []).forEach(function (kg) { if (room <= 0) { out.left++; return; } b.push(cutItem('meat', label, +kg || kgCut({ what: 'meat' }), P.top || (c && c.kind) || null)); room--; out.cuts++; kgMeat += +kg || 0; });
+    (P.cuts || []).forEach(function (kg, i) { if (room <= 0) { out.left++; return; } var it = cutItem('meat', label, +kg || kgCut({ what: 'meat' }), P.top || (c && c.kind) || null);
+      if (X && X.keeps && X.keeps[i] > 0) { it.fresh = X.keeps[i] | 0; if (i < (X.salted | 0)) { it.salted = true; } it.turning = (it.fresh | 0) <= V('meat_stash.turning_h', 6) * 60; it.name = cutName(it); }   /* each cut keeps what the harvest made it keep */
+      b.push(it); room--; out.cuts++; kgMeat += +kg || 0; });
     for (var i = 0; i < (P.hides | 0); i++) { var it = room > 0 ? hideItem(P.good || V('hide.good', 'hides')) : null; if (!it) { out.left++; continue; } b.push(it); room--; out.hides++; }
     if (P.people) (P.sacks || []).forEach(function (kg) { if (room <= 0) { out.left++; return; } b.push(cutItem('mystery', 'people', +kg || kgCut({ what: 'mystery' }))); room--; out.sacks++; });
+    /* HARVEST TWO: the kits wore (the bag's rolls by their own mark, a tradesman's own in the company's record); a roll worn through is gone */
+    if (X && X.wears && X.wears.length) {
+      var KS = 'bohemia.fieldkit.v1', ks = {}; try { ks = JSON.parse(localStorage.getItem(KS) || '{}') || {}; } catch (e) { ks = {}; } ks.own = ks.own || {};
+      X.wears.forEach(function (w) {
+        if (w.src === 'man' && w.own) { ks.own[w.own] = { edge: w.edge, stone: w.stone, cond: w.cond, gone: !!w.gone }; return; }
+        for (var j = 0; j < b.length; j++) { var it = b[j]; if (it && it.kind === 'kit' && it.uid === w.uid) { if (w.gone) { b.splice(j, 1); out.wornOut = (out.wornOut || []).concat([it.name]); } else { it.edge = w.edge; it.stone = w.stone; it.cond = w.cond; } break; } }
+      });
+      try { localStorage.setItem(KS, JSON.stringify(ks)); } catch (e) {}
+    }
+    /* HARVEST TWO: the share they ate on the spot is tonight's food (the wagon's FOOD, bohemia.supplies.v1) */
+    if (X && (X.nights | 0) > 0) { try { var sp = JSON.parse(localStorage.getItem('bohemia.supplies.v1') || 'null') || { food: 0, tape: 0, meds: 0, rounds: 0 }; sp.food = (sp.food | 0) + (X.nights | 0); localStorage.setItem('bohemia.supplies.v1', JSON.stringify(sp)); out.ate = X.nights | 0; } catch (e) {} }
+    if (X) { out.lost = X.lost | 0; out.risk = X.risk || null; out.on = X.on; out.watch = X.watch; }
     bagPut(b);
     /* the kill: what he took leaves it; the rest stays for a tap on the map (rule 522) */
     if (c) { var keep = [];
       (c.goods || []).forEach(function (g) {
-        if (g.what === 'meat') { var want = cutsOf(g), took = Math.min(want, out.cuts); if (took < want) keep.push({ what: 'meat', kg: Math.round(g.kg * (want - took) / want) }); }
+        if (g.what === 'meat') {
+          if (X && X.leftCuts != null) { if ((X.leftCuts | 0) > 0) keep.push({ what: 'meat', kg: Math.min(g.kg, (X.leftCuts | 0) * kgCut(g)) }); return; }   /* HARVEST TWO: what he could not or would not carry stays on the kill */
+          var want = cutsOf(g), took = Math.min(want, out.cuts); if (took < want) keep.push({ what: 'meat', kg: Math.round(g.kg * (want - took) / want) }); }
         else if (g.what === 'hide') { var nh = Math.max(0, (g.n | 0) - out.hides); if (nh > 0) keep.push({ what: 'hide', good: g.good, n: nh }); }
         else keep.push(g); });
       c.goods = keep; c.want = false; if (!keep.length) s.list = s.list.filter(function (q) { return q !== c; }); }

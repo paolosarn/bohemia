@@ -1,0 +1,220 @@
+{
+  "_about": "HARVEST TWO, 12/15 (VAMILY rule 654 with (e), ask rows 1197 and 1199; builds on rule 648, THE HARVEST). Paolo 12/15: 'very early in the game you should be able to get a meat harvesting kit you know type shit some real research on what a rudimentary meat harvesting kit should be'; 'and remember we are in an economic apolcolypse'. THE FIELD DRESSING KIT: what it is in this valley, where it comes from, how it wears. Nobody sells a neat hunting kit off a shelf after the dollar died: the stall has, some deliveries, a ROLL somebody scrounged together; a butcher or a hunter walks in with his OWN; a real gut hook or a hacksaw is a FIND off a dead man. The engine is engine/bohemia_field_kit.js; the harvest's hours read it through engine/bohemia_harvest.js work; the stall's row is slices/bohemia_kit_stall.js; the wear is written at the map (slices/bohemia_carcass.js __THE_HARVEST__, rule 646). The research and its sources: records/BOHEMIA_HARVEST_TWO_THE_KIT_AND_THE_HOURS_12_15_26.md. A modder edits every number and word here. Gate: gates/the_kit_and_the_hours_gate.js.",
+  "draft": true,
+  "icon": "market_icons/k_field_kit.png",
+  "pieces": {
+    "_about": "each piece of a kit and the one real thing it does in the harvest (rule 654(c): 'each part of the kit does something real'). Drawn in slices/harvest_kit/<id>.png by tools/bohemia_harvest_two_the_kit.py. worth: what a find is worth in the bag (Battle Brothers' worth, ten to one in batteries through the sell cut).",
+    "knife": {
+      "name": "a kitchen knife",
+      "does": "the blade: a man with a kit's blade works at its edge; without one he cuts with whatever he fights with, slower, and wastes meat"
+    },
+    "stone": {
+      "name": "a whetstone",
+      "does": "hones the edge back when it dulls; skinning dulls a blade fast (hair and grit)"
+    },
+    "bags": {
+      "name": "game bags cut from a bedsheet",
+      "does": "keeps the meat clean of dirt and flies while air gets to it: the full day's keep; without them the meat keeps less"
+    },
+    "gloves": {
+      "name": "dish gloves",
+      "does": "a grip on a wet blade and a cleaner job: a little quicker"
+    },
+    "twine": {
+      "name": "baling twine",
+      "does": "hangs the quarters off the ground in the shade so air cools them: hours more before it turns"
+    },
+    "gut_hook": {
+      "name": "a gut hook",
+      "does": "opens the belly without nicking the gut: the open goes quicker",
+      "find": true,
+      "worth": 80
+    },
+    "saw": {
+      "name": "a hacksaw for a bone saw",
+      "does": "through the brisket, the pelvis and the leg bones of a big animal: quicker on anything over 150 kilos",
+      "find": true,
+      "worth": 100
+    }
+  },
+  "kits": {
+    "roll": {
+      "name": "a field dressing roll",
+      "what": "scrounged: a kitchen knife and a stone, a bedsheet cut into game bags, dish gloves, baling twine, rolled in an old drop cloth",
+      "pieces": [
+        "knife",
+        "stone",
+        "bags",
+        "gloves",
+        "twine"
+      ],
+      "edge": [
+        55,
+        80
+      ],
+      "about": "the stall's roll (rule 654(e)): somebody's kitchen drawer and linen closet; the edge as he finds it, not new",
+      "worth": 60
+    },
+    "trade": {
+      "name": "a butcher's roll",
+      "pieces": [
+        "knife",
+        "stone",
+        "bags",
+        "gloves",
+        "twine"
+      ],
+      "maybe": [
+        {
+          "id": "saw",
+          "odds": 0.5
+        }
+      ],
+      "edge": [
+        80,
+        95
+      ],
+      "about": "a butcher's own: his knives kept sharp, a saw half the time",
+      "worth": 90
+    },
+    "hunt": {
+      "name": "a hunter's roll",
+      "pieces": [
+        "knife",
+        "stone",
+        "bags",
+        "twine"
+      ],
+      "maybe": [
+        {
+          "id": "gut_hook",
+          "odds": 0.5
+        }
+      ],
+      "edge": [
+        80,
+        95
+      ],
+      "about": "a hunter's own: a gut hook half the time, no gloves (he uses his hands)",
+      "worth": 90
+    }
+  },
+  "own": {
+    "_about": "who walks in with his own roll on his belt (rule 654(b): 'a man whose trade is hunting or butchering joins with his own kit'), by the trade his background reads as (trade below); it does not take a slot in the bag",
+    "butcher": "trade",
+    "skilled": "hunt"
+  },
+  "trade": {
+    "_about": "a man's trade, read off his background id or name (backgrounds.json rows): skilled dresses game for a living; handy has killed and cut up an animal before; everyone else is green. The pace of each is harvest.json work.pace",
+    "skilled": [
+      "butcher",
+      "hunter",
+      "poacher",
+      "beast_slayer",
+      "trapper"
+    ],
+    "handy": [
+      "farmhand",
+      "shepherd",
+      "wildman",
+      "houndmaster",
+      "ratcatcher",
+      "miller",
+      "cook",
+      "lindwurm_slayer",
+      "barbarian",
+      "fisherman"
+    ]
+  },
+  "hands_a_kit": {
+    "value": 2,
+    "about": "a roll with a blade equips two men: one on the knife, one holding the leg and pulling the hide with the gloves and the twine; the third man on a carcass works with what he carries"
+  },
+  "stall": {
+    "_about": "the stall's roll (rule 654(b)(e)): a cheap buy at the first towns, priced in batteries and NOT ALWAYS IN STOCK; seeded by the place and the restock (Battle Brothers' 3 days); a camp's stall has one less often. Battle Brothers: Tools and Supplies 'Can be bought at a Marketplace... Large settlements have higher availability' (bb_all/2014_Tools and Supplies.txt).",
+    "odds": {
+      "value": {
+        "camp": 0.35,
+        "town": 0.55,
+        "fortress": 0.7
+      }
+    },
+    "n": {
+      "value": {
+        "camp": 1,
+        "town": 1,
+        "fortress": 2
+      }
+    },
+    "price": {
+      "value": 14,
+      "about": "batteries: a week of one man's food and water (2 a night) for somebody's kitchen knife, a whetstone and a bedsheet; more than a sack of charcoal (10), less than a sack of salt (34): the salt is the precious thing"
+    },
+    "restock_days": {
+      "value": 3,
+      "bb_value": 3,
+      "bb_quote": "Shops resupply every 3 days (bb_all/0827_Game Guide.txt)"
+    },
+    "salt_odds": {
+      "value": 0.25
+    },
+    "first_days": {
+      "value": 4,
+      "about": "very early in the game (rule 654(a): 'very early in the game you should be able to get a meat harvesting kit'): for the first four days on the map every town's and fortress's stall has one roll; after that it is the odds above"
+    }
+  },
+  "find": {
+    "_about": "a better piece is a find, not a purchase (rule 654(e)): a dead man had a gut hook or a hacksaw on him now and then; it lies in WHAT THEY LEFT on the end screen",
+    "odds_a_man": {
+      "value": 0.06
+    },
+    "pieces": {
+      "value": [
+        "gut_hook",
+        "saw"
+      ]
+    },
+    "most": {
+      "value": 1
+    }
+  },
+  "wear": {
+    "_about": "rule 654(c): 'the kit wears with use and is kept sharp'. The edge (0 to 100) drops with the kilos cut; the stone hones it back to hone_to whenever it drops under hone_below, one hone off the stone (stone_hones a stone); the cloth, the bags and the gloves (cond, 0 to 100) wear with the meat they carry until the roll falls apart",
+    "edge_a_kg": {
+      "value": 0.42,
+      "about": "edge lost a kilo of live weight opened (skinning through hair and grit and cutting to bone dull it): a touch-up a deer, three to six an elk, six to twelve a bison (Petersen's: an elk honed about six times; Bowhunter: dull by the neck of a bull elk)"
+    },
+    "hone_below": {
+      "value": 60
+    },
+    "hone_to": {
+      "value": 90
+    },
+    "stone_hones": {
+      "value": 40,
+      "about": "a found stone or a broken piece of one, worn hollow: forty touch-ups, about forty deer"
+    },
+    "cond_a_kg": {
+      "value": 0.04,
+      "about": "a bedsheet's bags and a pair of dish gloves carry about 2,500 kilos of meat before the roll falls apart: some sixty deer"
+    }
+  },
+  "words": {
+    "draft": true,
+    "own_name": "{name}'s own roll",
+    "stall_line": "A field dressing roll",
+    "stall_sub": "SCROUNGED: KNIFE, STONE, BAGS, GLOVES, TWINE",
+    "stall_none": "NONE IN THIS DELIVERY",
+    "stall_left": "{n} ON THE TABLE",
+    "stall_what": "Somebody's kitchen knife and a stone, a bedsheet cut into game bags, dish gloves and baling twine, rolled in a drop cloth. {price}. One slot in your stash.",
+    "stall_bought": "Bought. It's in your stash, rolled up.",
+    "stall_full": "Your stash is full.",
+    "stall_gone": "Nobody brought one in this time. Come back in a few days.",
+    "stall_say": "Kitchen knife, a stone, a sheet for bags. It'll dress a deer.",
+    "aria_kit": "{name}: {pieces}. Edge {edge} in 100.",
+    "worn_out": "{name} fell apart. The bags tore and the knife's done.",
+    "stall_buy": "BUY",
+    "stall_cap_none": "NONE",
+    "stall_cap_gone": "ALL GONE"
+  }
+}

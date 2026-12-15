@@ -12278,7 +12278,8 @@ GATES = [
      "day on their clock and the hide, HARVESTED in place, the minutes in the strip; H4 nothing written on the end screen; H5 'And them?', THEM "
      "TOO puts sacks in, LEAVE THEM none. In the game from his late save: H6 at the map the cuts and hide in the stash, the clock the fight's "
      "hour plus the harvest's minutes, the kill gone; H7 a refresh on the end screen after the harvest keeps no cut and hands the fight again. "
-     "PLANTED --plant=button|scene|save|clock each turns its leg red. Record records/BOHEMIA_HARVEST_ONE_THE_HARVEST_12_15_26.md. About 3 min", True),
+     "PLANTED --plant=button|scene|save|clock each turns its leg red. Record records/BOHEMIA_HARVEST_ONE_THE_HARVEST_12_15_26.md. About 3 min. "
+     "RE-AIMED by HARVEST TWO 12/15 (rule 655(e)): a tap on HARVEST opens the card and START plays the tape; each cut keeps what the card said", True),
     ('THE MOB ON THE STRIP', ['node', 'gates/the_mob_on_the_strip_gate.js'],
      "MOB HOME ONE 12/15, VAMILY rule 653, ask rows 1187 and 1192 (Paolo 12/15: 'For the mobs base whatever u think is best prob touching "
      "the strip idgaf whatever to help it not feel cluttered with other nearby settlements. I just feel it should touch the strip tho'). "
@@ -12291,6 +12292,20 @@ GATES = [
      "it stood; M6 the baked bench answer is the rule worked live; M7 from his late save the Mob's town opens at its new home with the pit; "
      "M8 the rolled game too; M9 PLANTED: both old seats caught; M10 nothing threw. Record "
      "records/BOHEMIA_MOB_HOME_ONE_THE_MOBS_HOME_TOUCHES_THE_STRIP_12_15_26.md. About 2 min", True),
+    ('THE KIT AND THE HOURS', ['node', 'gates/the_kit_and_the_hours_gate.js'],
+     "HARVEST TWO gate, 12/15, VAMILY rules 654 with (e) and 655 with (f), ask rows 1197 to 1200 (PAOLO 12/15: 'very early in the game you "
+     "should be able to get a meat harvesting kit'; 'the timing of the meat harvesting should be dynamic very long for one person... if you "
+     "have a squad of 12 its not as long'; 'remember we are in an economic apolcolypse'; 'if your inventory is full it wont allow you to "
+     "harvest or something maybe'). MEASURED before: '50 MIN' for two hogs whoever held the knife, no kit anywhere, a full bag greyed HARVEST "
+     "to NO ROOM. HOLDS: K1 the stall's roll is the scrounged floor (knife, stone, bags, gloves, twine), every piece drawn, the gut hook and "
+     "saw finds only, priced under a sack of salt, every tier's odds under one, every town has one the first days; K2 a hunter and a butcher "
+     "carry their own roll, a day labourer none; K3 one green man alone takes 3 h or more on a deer-sized kill and a day on a bison, twelve men "
+     "a third or less, never nothing, one man on one coyote; K4 the roll is quicker, keeps longer and wastes less than no kit; K5 the edge "
+     "dulls and the stone hones it, no stone only down; K6 no room takes nothing and leaves it on the kill, room for two takes two; K7 on the "
+     "end screen with a full bag HARVEST says BAG FULL and what fits and still presses, the card offers MAKE ROOM, EAT A SHARE, LEAVE IT, SALT "
+     "IT frees the sack's slot for one salted cut; K8 a fresh start's first stall has the roll and two taps buy it; K9 from his late save the "
+     "map's clock moves the card's hours, each cut keeps what the card said, the tradesmen's rolls wear. PLANTED --plant=early|hands|kit|room|"
+     "clock each turns its leg red. Record records/BOHEMIA_HARVEST_TWO_THE_KIT_AND_THE_HOURS_12_15_26.md. About 5 min", True),
     ('THE SOLAR SIDE', ['node', 'gates/the_solar_side_gate.js'],
      "SOLAR ONE 12/15, VAMILY rules 647 and 650, ask rows 1183 and 1188 (Paolo 12/15: 'one side of... Vegas is going to be, like, all solar "
      "panels... way more flat land on the side of the map that the solar panels are on... a lot still do' and 'one big golf course on the "
