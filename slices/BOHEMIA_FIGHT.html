@@ -13670,7 +13670,7 @@ function armsKit(v) {
   if (!armsOn() || v.machine || v.ghost || v.beast) return ARMS_NONE;
   const L = lookOf(v); if (!L || L.kind === 'beast' || L.kind === 'robot' || !DB.rig) return ARMS_NONE;
   if (L._key === undefined) L._key = Object.keys(DB.rig.looks).filter(function (k) { return DB.rig.looks[k] === L; })[0] || null;
-  if (!L._key || (window.BohemiaManKit && L._key === BohemiaManKit.LOOK)) return ARMS_NONE;   /* the made man: composed on the page, never a file */
+  if (!L._key) return ARMS_NONE;   /* the made man (BohemiaManKit.LOOK) too: his body is composed on the page, the things in his hands are YOU's sheets */
   const w = v.weapon, sh = v.shield, key = L._key + '|' + (w ? (w.id || w.name || '') + (w.fists ? '!' : '') : '') + '|' + (sh ? ((sh.of || sh).id || '') : '');
   let K = v._kit; if (K && K.key === key && K.whole) return K;
   K = v._kit = { key: key, list: [], needs: [], whole: true }; armsStat().kits++;
