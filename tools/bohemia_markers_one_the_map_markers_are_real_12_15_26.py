@@ -71,8 +71,8 @@ TILT = 60.0                      # the map's camera: 30 degrees above the ground
 ZS = 1.0 / math.sin(math.radians(TILT))   # a metre up the same pixels as a metre across (the people's proportion)
 TINT_DEFAULT = '#6a6f6a'         # a tarp with no owner: faded army green-grey (WORLD 7's camps before a band claims them)
 
-IDS = ['barricade_x', 'barricade_y', 'truck_x', 'truck_y', 'overpass_x', 'overpass_y', 'slide', 'lair', 'camp', 'yard', 'ruin', 'mast',
-       'banner_0', 'banner_1']
+IDS = ['barricade_x', 'barricade_y', 'truck_x', 'truck_y', 'overpass_x', 'overpass_y', 'slide', 'lair', 'lair_pickup', 'lair_sedan', 'camp',
+       'camp_carts', 'yard', 'ruin', 'mast', 'banner_0', 'banner_1']
 
 
 def rot_of(axis):
@@ -115,7 +115,10 @@ def mats(K):
     C['skin'] = K.mat('mannequin', lin('#bfae98'), rough=0.6)
     C['cab'] = K.mat('cab_paint', lin('#7a2a22'), rough=0.75)
     C['trailer'] = K.mat('trailer_side', lin('#b9b4a8'), rough=0.85)
-    C['bus'] = K.mat('bus_paint', lin('#b08a3a'), rough=0.85)
+    C['bus'] = K.mat('bus_paint', lin('#9a8a6a'), rough=0.85)   # a work van's cream, gone to dust
+    C['pickup'] = K.mat('pickup_paint', lin('#6e3326'), rough=0.85)
+    C['sedan'] = K.mat('sedan_paint', lin('#5d6266'), rough=0.8)
+    C['cartwire'] = K.mat('cart_wire', lin('#8d9093'), rough=0.6, metal=0.6)
     C['bus_d'] = K.mat('bus_paint_old', lin('#7a6030'), rough=0.9)
     C['car'] = K.mat('car_paint', lin('#4f5a63'), rough=0.75)
     C['shoe'] = K.mat('shoe_mixed', lin('#3a332c'), rough=0.9)
@@ -311,13 +314,18 @@ def b_slide(K, C, axis):
     K.catcher('floor', -6, 6, -5, 5)
 
 
-def b_lair(K, C, axis):
-    """where a lab beast sleeps: a van it dragged off the road, on its side, raked down its roof; bones round a dug hollow"""
+def b_lair(K, C, axis, variant='van'):
+    """where a lab beast sleeps: what it dragged off the road (a van on its side, a pickup on its roof, a sedan torn open), raked by its
+    claws; bones round a dug hollow"""
     import random
-    rnd = random.Random(5)
-    patch(K, C, 3.4, (0.2, -0.6, 0), C['trodden'], seed=21, squash=0.85)
-    rz = math.radians(-20); c, s_ = math.cos(rz), math.sin(rz)
+    rnd = random.Random({'van': 5, 'pickup': 6, 'sedan': 7}[variant])
+    patch(K, C, 3.4, (0.2, -0.6, 0), C['trodden'], seed=21 + len(variant), squash=0.85)
+    rz = math.radians({'van': -20, 'pickup': 14, 'sedan': -38}[variant]); c, s_ = math.cos(rz), math.sin(rz)
     def at(dx, dy): return (-0.6 + dx * c - dy * s_, 1.0 + dx * s_ + dy * c)
+    if variant != 'van':
+        lair_wreck(K, C, variant, at, rz, rnd)
+        lair_ground(K, C, rnd)
+        return
     # the van on its side: its underside toward the hollow (wheels up the side), its windows facing the sky
     x, y = at(0, 0)
     K.box('van_body', (5.0, 1.9, 2.0), (x, y, 1.0), C['bus'], rot=(0, 0, rz), bevel=0.14)
@@ -334,6 +342,32 @@ def b_lair(K, C, axis):
         wheel(K, C, (x, y, 1.45), (math.radians(90), 0, rz), r=0.38, w=0.24)
     x, y = at(-1.0, -1.15)
     K.box('van_door', (1.0, 0.05, 1.4), (x, y, 0.7), C['bus_d'], rot=(0, 0, rz + 0.9), bevel=0)
+    lair_ground(K, C, rnd)
+
+
+def lair_wreck(K, C, variant, at, rz, rnd):
+    if variant == 'pickup':   # a pickup on its roof, the bed torn open, its wheels in the air
+        x, y = at(0.4, 0); K.box('pickup_cab', (1.8, 1.8, 0.95), (x, y, 0.55), C['pickup'], rot=(0, 0, rz), bevel=0.12)
+        x, y = at(1.7, 0); K.box('pickup_hood', (1.2, 1.8, 0.6), (x, y, 0.75), C['pickup'], rot=(0, math.radians(-6), rz), bevel=0.1)
+        x, y = at(-1.4, 0); K.box('pickup_bed', (2.0, 1.8, 0.5), (x, y, 0.8), C['rust'], rot=(0, math.radians(8), rz), bevel=0.06)
+        x, y = at(0.4, -0.92); K.box('pickup_glass', (1.4, 0.04, 0.45), (x, y, 0.45), C['glass'], rot=(0, 0, rz), bevel=0)
+        for dx in (-1.3, 1.6):
+            for dy in (-0.85, 0.85):
+                x, y = at(dx, dy); wheel(K, C, (x, y, 1.3), (math.radians(90), 0, rz), r=0.38, w=0.24)
+        for i in range(3):
+            x, y = at(1.0 + i * 0.2, -0.3); K.box('gouge', (1.3, 0.05, 0.05), (x, y - 0.6, 1.02), C['rust_d'], rot=(0, 0, rz + 0.4), bevel=0)
+    else:   # a sedan torn open: the roof peeled back off the cabin, a door gone
+        x, y = at(0, 0); K.box('sedan_body', (4.4, 1.75, 0.7), (x, y, 0.55), C['sedan'], rot=(0, 0, rz), bevel=0.14)
+        x, y = at(1.6, 0); K.box('sedan_hood', (1.2, 1.7, 0.12), (x, y, 0.92), C['sedan'], rot=(0, math.radians(-4), rz), bevel=0.04)
+        x, y = at(-0.2, 0); K.box('sedan_cabin_dark', (2.0, 1.5, 0.1), (x, y, 0.92), C['char'], rot=(0, 0, rz), bevel=0)
+        x, y = at(-1.6, 0); K.box('sedan_roof_peeled', (1.9, 1.5, 0.06), (x, y, 1.35), C['sedan'], rot=(0, math.radians(-55), rz), bevel=0.02)
+        for dx in (-1.4, 1.4):
+            for dy in (-0.85, 0.85):
+                x, y = at(dx, dy); wheel(K, C, (x, y, 0.36), (math.radians(90), 0, rz), r=0.34, w=0.22)
+        x, y = at(0.2, -1.6); K.box('sedan_door', (1.0, 0.06, 0.6), (x, y, 0.04), C['sedan'], rot=(math.radians(90), 0, rz + 0.5), bevel=0)
+
+
+def lair_ground(K, C, rnd):
     # the dug hollow in front, the spoil thrown round it
     K.cyl('hollow', 1.2, 0.04, (1.4, -2.0, 0.025), C['char'], n=16).scale = (1.0, 0.8, 1.0)
     for i in range(12):
@@ -398,6 +432,49 @@ def b_camp(K, C, axis):
     K.box('chair_back', (0.46, 0.05, 0.5), (cx - 0.11, cy + 0.19, 0.66), C['plastic'], rot=(math.radians(-14), 0, 0.5))
     for dx, dy in ((-0.2, -0.2), (0.2, -0.2), (-0.2, 0.2), (0.2, 0.2)):
         K.cyl('chair_leg', 0.018, 0.4, (cx + dx, cy + dy, 0.2), C['steel'], n=6)
+    banner(K, C, (-2.6, -0.9), 2.9, 0, shadow=False)
+    K.catcher('floor', -6, 6, -5, 5)
+
+
+def b_camp_carts(K, C, axis):
+    """a camp of carts: a dome tent, two shopping carts with a tarp strung between them over the bedding, a barrel fire, a mattress,
+    its banner on a pole (tinted); the keepers are the map's own men"""
+    import random
+    rnd = random.Random(19)
+    patch(K, C, 3.0, (0.0, 0.2, 0), C['trodden'], seed=33, squash=0.9)
+    # the dome tent: a squashed half sphere of canvas with a dark door
+    d = K.sphere('dome_tent', 1.0, (-1.4, 1.0, 0.0), C['canvas'], n=8); d.scale = (1.15, 1.0, 0.9)
+    for v in d.data.vertices:
+        if v.co.z < 0: v.co.z = 0.0
+    K.box('dome_door', (0.6, 0.05, 0.7), (-1.3, 0.0, 0.35), C['char'], bevel=0)
+    # two shopping carts, a tarp strung between their handles over a mattress
+    def cart(x, y, rz):
+        c, s_ = math.cos(rz), math.sin(rz)
+        def P(dx, dy, dz): return (x + dx * c - dy * s_, y + dx * s_ + dy * c, dz)
+        for dz in (0.45, 0.9):
+            K.box('cart_rim', (0.95, 0.04, 0.03), P(0, -0.28, dz), C['cartwire'], rot=(0, 0, rz), bevel=0)
+            K.box('cart_rim', (0.95, 0.04, 0.03), P(0, 0.28, dz), C['cartwire'], rot=(0, 0, rz), bevel=0)
+            K.box('cart_rim', (0.04, 0.56, 0.03), P(-0.47, 0, dz), C['cartwire'], rot=(0, 0, rz), bevel=0)
+            K.box('cart_rim', (0.04, 0.56, 0.03), P(0.47, 0, dz), C['cartwire'], rot=(0, 0, rz), bevel=0)
+        for i in range(6):
+            K.box('cart_wire', (0.02, 0.56, 0.45), P(-0.45 + i * 0.18, 0, 0.68), C['cartwire'], rot=(0, 0, rz), bevel=0)
+        K.box('cart_load', (0.8, 0.45, 0.35), P(0, 0, 0.62), C['crate'] if x > 0 else C['shoe2'], rot=(0, 0, rz), bevel=0.05)
+        K.box('cart_handle', (0.05, 0.6, 0.05), P(-0.55, 0, 1.0), C['steel_d'], rot=(0, 0, rz), bevel=0)
+        for dx in (-0.4, 0.4):
+            for dy in (-0.24, 0.24):
+                K.cyl('cart_wheel', 0.07, 0.04, P(dx, dy, 0.07), C['black'], rot=(math.radians(90), 0, rz), n=8)
+                K.cyl('cart_leg', 0.015, 0.4, P(dx, dy, 0.3), C['cartwire'], n=5)
+    cart(1.3, 2.0, math.radians(15)); cart(2.4, 0.7, math.radians(-70))
+    tarp(K, 'tarp_poly', 1.6, 1.3, (1.0, 1.0, 0.95, 0.95), 0.25, C['poly'], (1.75, 1.35, 0.0), rot=(0, 0, math.radians(-30)))
+    K.box('mattress', (1.7, 0.9, 0.18), (1.6, 1.3, 0.09), C['shoe2'], rot=(0, 0, math.radians(-30)), bevel=0.06)
+    # the barrel fire, its glow drawn live
+    K.cyl('fire_barrel', 0.3, 0.85, (0.2, -0.6, 0.43), C['rust'], n=14)
+    K.cyl('barrel_embers', 0.27, 0.04, (0.2, -0.6, 0.86), C['ember'], n=14)
+    for i in range(3):
+        K.box('barrel_hole', (0.08, 0.04, 0.1), (0.2 + math.cos(i * 2.1) * 0.3, -0.6 + math.sin(i * 2.1) * 0.3, 0.3), C['ember'], rot=(0, 0, i * 2.1), bevel=0)
+    K.glow((0.2, -0.6, 0.95), (255, 140, 50), 1.2, fire=True)
+    for i in range(5):
+        K.box('pallet_slat', (0.9, 0.12, 0.03), (-0.6 + rnd.uniform(-0.3, 0.3), -1.3 + rnd.uniform(-0.3, 0.3), 0.02 + 0.03 * i), C['wood'], rot=(0, 0, rnd.uniform(0, 3.14)), bevel=0)
     banner(K, C, (-2.6, -0.9), 2.9, 0, shadow=False)
     K.catcher('floor', -6, 6, -5, 5)
 
@@ -544,6 +621,8 @@ def b_banner(frame):
 BUILD = {
     'barricade_x': (b_barricade, 'x'), 'barricade_y': (b_barricade, 'y'), 'truck_x': (b_truck, 'x'), 'truck_y': (b_truck, 'y'),
     'overpass_x': (b_overpass, 'x'), 'overpass_y': (b_overpass, 'y'), 'slide': (b_slide, 'x'), 'lair': (b_lair, 'x'), 'camp': (b_camp, 'x'),
+    'lair_pickup': (lambda K, C, a: b_lair(K, C, a, 'pickup'), 'x'), 'lair_sedan': (lambda K, C, a: b_lair(K, C, a, 'sedan'), 'x'),
+    'camp_carts': (b_camp_carts, 'x'),
     'yard': (b_yard, 'x'), 'ruin': (b_ruin, 'x'), 'mast': (b_mast, 'x'), 'banner_0': (b_banner(0), 'b'), 'banner_1': (b_banner(1), 'b'),
 }
 

@@ -138,5 +138,13 @@
     S.drew[id] = (S.drew[id] | 0) + 1;
     return { x: x0, y: y0, w: w, h: h };
   }
-  root.BohemiaMarkers = { draw: draw, banner: banner, ready: ready, ruler: ruler, state: S, cell: function (id) { return S.j && S.j.cells[id] || null; } };
+  /* one place, one look: a lair or a camp picks its variant from its own block (the same place is the same wreck every time he passes;
+     no two neighbours the same thing a dozen times over the map) */
+  var VARIANTS = { lair: ['lair', 'lair_pickup', 'lair_sedan'], camp: ['camp', 'camp_carts'] };
+  function pick(base, x, y) {
+    var L = VARIANTS[base]; if (!L) return base;
+    var h = Math.imul((x | 0) * 73856093 ^ (y | 0) * 19349663, 2654435761) >>> 0, id = L[h % L.length];
+    return (S.j && S.j.cells[id]) ? id : base;
+  }
+  root.BohemiaMarkers = { draw: draw, banner: banner, ready: ready, ruler: ruler, pick: pick, variants: VARIANTS, state: S, cell: function (id) { return S.j && S.j.cells[id] || null; } };
 })(typeof window !== 'undefined' ? window : this);

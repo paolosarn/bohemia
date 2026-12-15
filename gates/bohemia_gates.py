@@ -12490,6 +12490,15 @@ GATES = [
      "over max_px of slices/rig_idles/between.json ever blended); E4 the in-betweens held under the cache cap; E5 the film rate (20 to 26 "
      "in-betweens a second); L1 his late save, a town: the town draws in-betweens. P1 window.__SMOOTH_OFF reads the old slideshow, P2 "
      "max_px 99 finds ghosts. About 2 min (--no-live 20 s)", True),
+    ('THE MAP\'S MARKERS ARE REAL', ['node', 'gates/the_map_markers_are_real_gate.js'],
+     "MARKERS ONE 12/15, ask row 1229 (Paolo 12/15, his map with six markers circled in red: 'LOOK BROT THESE FUCKING SLOP LOGOS I COLORED "
+     "IN RED ARE SO DOGSHIT MAN COME THE FUCK ON'). Record records/BOHEMIA_MARKERS_ONE_THE_MAP_MARKERS_ARE_REAL_12_15_26.md. The map's camps, "
+     "lairs, robot yards, ruins, masts, road blocks and every flag were fillRect squares; now real things modelled in Blender at the map's "
+     "own camera (slices/map_markers/real/, slices/bohemia_map_markers_real.js). M1 the sheet: every kind, the map camera, one ruler (M1p "
+     "PLANTED the camp's cell out, red); M2 every cell a render, never a flat chip (M2p PLANTED the lair cut to three colours, red); M3 "
+     "the painters go through the real drawer (M3p PLANTED mapFlagDraw's stick back, red); M4 his late save with a world code on the "
+     "laptop, every kind at three zooms drawn by the real drawer, readable, a render where it stands; M5 MARKERS.on = false planted on "
+     "the glass (the drawer draws nothing, the old chip is back); M6 nothing threw. About 75 s (--static 1 s)", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

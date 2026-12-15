@@ -14,9 +14,9 @@
  },
  "size": [
   1024,
-  762
+  788
  ],
- "decoded_mb": 6.24,
+ "decoded_mb": 6.46,
  "tint_default": "#6a6f6a",
  "cells": {
   "barricade_x": {
@@ -61,8 +61,8 @@
    ],
    "objects": 48,
    "materials": 49,
-   "x": 0,
-   "y": 655
+   "x": 640,
+   "y": 673
   },
   "barricade_y": {
    "w": 183,
@@ -106,7 +106,7 @@
    ],
    "objects": 48,
    "materials": 49,
-   "x": 0,
+   "x": 257,
    "y": 514
   },
   "truck_x": {
@@ -189,8 +189,8 @@
    ],
    "objects": 29,
    "materials": 49,
-   "x": 635,
-   "y": 338
+   "x": 0,
+   "y": 514
   },
   "overpass_y": {
    "w": 243,
@@ -216,7 +216,7 @@
    ],
    "objects": 29,
    "materials": 49,
-   "x": 390,
+   "x": 565,
    "y": 338
   },
   "slide": {
@@ -236,15 +236,15 @@
    ],
    "objects": 34,
    "materials": 49,
-   "x": 185,
+   "x": 442,
    "y": 514
   },
   "lair": {
-   "w": 263,
-   "h": 121,
+   "w": 264,
+   "h": 125,
    "foot": [
-    118.0,
-    80.0
+    119.0,
+    81.0
    ],
    "axis": "x",
    "tint": false,
@@ -268,9 +268,75 @@
     "van_windscreen"
    ],
    "objects": 57,
-   "materials": 49,
-   "x": 418,
+   "materials": 54,
+   "x": 675,
    "y": 514
+  },
+  "lair_pickup": {
+   "w": 229,
+   "h": 115,
+   "foot": [
+    120.0,
+    70.0
+   ],
+   "axis": "x",
+   "tint": false,
+   "glows": [],
+   "parts": [
+    "bone",
+    "gouge",
+    "ground_patch",
+    "hollow",
+    "pickup_bed",
+    "pickup_cab",
+    "pickup_glass",
+    "pickup_hood",
+    "rib",
+    "rim",
+    "shoe",
+    "skull",
+    "skull_eye",
+    "spine",
+    "spoil",
+    "tyre"
+   ],
+   "objects": 56,
+   "materials": 54,
+   "x": 0,
+   "y": 673
+  },
+  "lair_sedan": {
+   "w": 233,
+   "h": 108,
+   "foot": [
+    117.0,
+    71.0
+   ],
+   "axis": "x",
+   "tint": false,
+   "glows": [],
+   "parts": [
+    "bone",
+    "ground_patch",
+    "hollow",
+    "rib",
+    "rim",
+    "sedan_body",
+    "sedan_cabin_dark",
+    "sedan_door",
+    "sedan_hood",
+    "sedan_roof_peeled",
+    "shoe",
+    "skull",
+    "skull_eye",
+    "spine",
+    "spoil",
+    "tyre"
+   ],
+   "objects": 54,
+   "materials": 54,
+   "x": 405,
+   "y": 673
   },
   "camp": {
    "w": 205,
@@ -327,6 +393,58 @@
    "objects": 44,
    "materials": 51,
    "x": 0,
+   "y": 338
+  },
+  "camp_carts": {
+   "w": 173,
+   "h": 172,
+   "foot": [
+    84.0,
+    123.0
+   ],
+   "axis": "x",
+   "tint": true,
+   "glows": [
+    {
+     "rgb": [
+      255,
+      140,
+      50
+     ],
+     "r_m": 1.2,
+     "fire": true,
+     "at": [
+      67.9,
+      91.9
+     ],
+     "r_px": 34.2
+    }
+   ],
+   "parts": [
+    "banner_bar",
+    "banner_cap",
+    "banner_cloth",
+    "banner_foot",
+    "banner_pole",
+    "barrel_embers",
+    "barrel_hole",
+    "cart_handle",
+    "cart_leg",
+    "cart_load",
+    "cart_rim",
+    "cart_wheel",
+    "cart_wire",
+    "dome_door",
+    "dome_tent",
+    "fire_barrel",
+    "ground_patch",
+    "mattress",
+    "pallet_slat",
+    "tarp_poly"
+   ],
+   "objects": 68,
+   "materials": 54,
+   "x": 207,
    "y": 338
   },
   "yard": {
@@ -393,7 +511,7 @@
    ],
    "objects": 53,
    "materials": 49,
-   "x": 207,
+   "x": 382,
    "y": 338
   },
   "ruin": {
@@ -482,8 +600,8 @@
    ],
    "objects": 5,
    "materials": 49,
-   "x": 770,
-   "y": 514
+   "x": 318,
+   "y": 673
   },
   "banner_1": {
    "w": 85,
@@ -504,8 +622,8 @@
    ],
    "objects": 5,
    "materials": 49,
-   "x": 683,
-   "y": 514
+   "x": 231,
+   "y": 673
   }
  }
 }

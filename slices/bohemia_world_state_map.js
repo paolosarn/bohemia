@@ -232,13 +232,13 @@
         var seen = !hidden(m.x, m.y), lit = !A || OK[mi];
         if (m.look === 'smoke') {
           var cb = null;
-          if (seen && RM) { cb = RM.draw('camp', p.sx, p.sy, { tint: ownerColour(m), gx: m.x, gy: m.y }); if (cb && cb.fire) LAST.fires[mi] = cb.fire; }
+          if (seen && RM) { cb = RM.draw(RM.pick('camp', m.x, m.y), p.sx, p.sy, { tint: ownerColour(m), gx: m.x, gy: m.y }); if (cb && cb.fire) LAST.fires[mi] = cb.fire; }
           var fp = cb && cb.fire ? { sx: cb.fire[0], sy: cb.fire[1] } : p;
           if (lit) { var sm = smoke(u, b % 4, lean); blitAt(gx, sm, fp.sx, fp.sy, sm.width / 2, sm.height - u, seen ? 0.95 : 0.8); dr.smoke = (dr.smoke | 0) + 1; }
           if (seen && !RM) { gx.fillStyle = PAL.fire; gx.fillRect(Math.round(p.sx - u), Math.round(p.sy - u), 2 * u, u); if (b % 2) { gx.fillStyle = PAL.fireHi; gx.fillRect(Math.round(p.sx), Math.round(p.sy - 2 * u), u, u); } }
           dr.camps++;
         } else if (m.look === 'wreck') {
-          if (seen) { if (RM) RM.draw('lair', p.sx, p.sy, { gx: m.x, gy: m.y }); else { var wk = wreck(u); blitAt(gx, wk, p.sx, p.sy, wk.width / 2, wk.height - u); } }
+          if (seen) { if (RM) RM.draw(RM.pick('lair', m.x, m.y), p.sx, p.sy, { gx: m.x, gy: m.y }); else { var wk = wreck(u); blitAt(gx, wk, p.sx, p.sy, wk.width / 2, wk.height - u); } }
           dr.lairs++;   /* WORLD 12 (rule 431(a)(f)): the three birds that circled every lair are gone with the map's vultures */
         } else if (m.look === 'shell') {
           if (RM) RM.draw('ruin', p.sx, p.sy, { gx: m.x, gy: m.y, alpha: seen ? 1 : 0.85 });

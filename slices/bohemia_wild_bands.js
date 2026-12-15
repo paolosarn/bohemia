@@ -255,7 +255,7 @@
     var RM = root.BohemiaMarkers && root.MARKERS && root.MARKERS.on !== false ? root.BohemiaMarkers : null;
     if (!h.mark && RM) {
       var rid = h.kind === 'beasts' ? 'lair' : k.look === 'robot' ? 'yard' : 'camp';
-      var rb = RM.draw(rid, q.sx, fy, { tint: h.kind === 'beasts' ? null : col, gx: h.x, gy: h.y });
+      var rb = RM.draw(RM.pick(rid, h.x, h.y), q.sx, fy, { tint: h.kind === 'beasts' ? null : col, gx: h.x, gy: h.y });
       if (rb && !rb.off && rid === 'camp') keepers(h, rb);
       if (rb && !rb.off) { var bx0 = { x: rb.x, y: rb.y, w: rb.w, h: rb.h };
         if (WB.homeSel === h.id) { var who0 = h.kind === 'beasts' ? kindWord({ kind: 'beasts', fac: h.fac, id: '' }, 2) : (K(h.kind).names || h.kind);

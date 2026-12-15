@@ -3,8 +3,8 @@
    red (records/paolo_screens/PAOLO_THE_SLOP_MAP_MARKERS_12_15_26.png): 'LOOK BROT THESE FUCKING SLOP LOGOS I COLORED IN RED ARE SO DOGSHIT
    MAN COME THE FUCK ON'. Record: records/BOHEMIA_MARKERS_ONE_THE_MAP_MARKERS_ARE_REAL_12_15_26.md.
 
-   M1 THE SHEET: every marker kind the map draws has its picture (barricade x/y, truck x/y, overpass x/y, slide, lair, camp, yard, ruin,
-      mast, banner in two winds), rendered at the map's own camera (30 degrees up, the grid turned 45), with one ruler (half a man, the
+   M1 THE SHEET: every marker kind the map draws has its picture (barricade x/y, truck x/y, overpass x/y, slide, three lairs, two camps,
+      yard, ruin, mast, banner in two winds), rendered at the map's own camera (30 degrees up, the grid turned 45), with one ruler (half a man, the
       men's 98 px)                                                                      planted: the camp's cell taken out, red
    M2 A REAL THING, NEVER A FLAT CHIP: every cell is a render: hundreds of colours, light and shade across it, a soft contact shadow under
       it, five parts or more                                                            planted: a cell cut to three flat colours, red
@@ -23,7 +23,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 let pass = 0, fail = 0;
 const check = (ok, name, msg) => { if (ok) pass++; else fail++; console.log((ok ? 'PASS ' : 'FAIL ') + name + '  ' + (msg || '')); return ok; };
-const KINDS = ['barricade_x', 'barricade_y', 'truck_x', 'truck_y', 'overpass_x', 'overpass_y', 'slide', 'lair', 'camp', 'yard', 'ruin', 'mast', 'banner_0', 'banner_1'];
+const KINDS = ['barricade_x', 'barricade_y', 'truck_x', 'truck_y', 'overpass_x', 'overpass_y', 'slide', 'lair', 'lair_pickup', 'lair_sedan', 'camp', 'camp_carts', 'yard', 'ruin', 'mast', 'banner_0', 'banner_1'];
 const J = path.join(ROOT, 'slices/map_markers/real/markers.json');
 
 function sheetLegs(data, pixels, W, tag) {
@@ -81,9 +81,9 @@ function sheetLegs(data, pixels, W, tag) {
   const flagFn = (p) => (p.match(/function mapFlagDraw\([\s\S]*?\n\}/) || [''])[0];
   const painters = (wsS, wbS, pageS) => {
     const out = [];
-    if (!/RM\.draw\('camp'/.test(wsS) || !/RM\.draw\('lair'/.test(wsS) || !/RM\.draw\('ruin'/.test(wsS) || !/RM\.draw\('mast'/.test(wsS) || !/RM\.draw\(roadId\(r\.kind/.test(wsS)) out.push('the valley\'s marks');
-    if (!/else \{ var rb = roadblock\(r\.kind, u\)/.test(wsS) || !/if \(RM\) RM\.draw\('lair'[^\n]*else \{ var wk = wreck\(u\)/.test(wsS)) out.push('the valley\'s painted squares reachable with the drawer on');
-    if (!/RM\.draw\(rid, q\.sx, fy/.test(wbS) || !/if \(!h\.mark && !RM\) \{/.test(wbS)) out.push('the wild\'s homes');
+    if (!/RM\.draw\(RM\.pick\('camp'/.test(wsS) || !/RM\.draw\(RM\.pick\('lair'/.test(wsS) || !/RM\.draw\('ruin'/.test(wsS) || !/RM\.draw\('mast'/.test(wsS) || !/RM\.draw\(roadId\(r\.kind/.test(wsS)) out.push('the valley\'s marks');
+    if (!/else \{ var rb = roadblock\(r\.kind, u\)/.test(wsS) || !/if \(RM\) RM\.draw\(RM\.pick\('lair'[^\n]*else \{ var wk = wreck\(u\)/.test(wsS)) out.push('the valley\'s painted squares reachable with the drawer on');
+    if (!/RM\.draw\(RM\.pick\(rid, h\.x, h\.y\), q\.sx, fy/.test(wbS) || !/if \(!h\.mark && !RM\) \{/.test(wbS)) out.push('the wild\'s homes');
     const f = flagFn(pageS); if (!/BohemiaMarkers\.banner\(px, footY, tall, col/.test(f) || f.indexOf('return; }\n  var top = footY - tall;') < 0) out.push('mapFlagDraw');
     if (pageS.indexOf('<script src="bohemia_map_markers_real.js"></script>') < 0) out.push('the drawer\'s script on the page');
     return out;
@@ -127,16 +127,16 @@ function sheetLegs(data, pixels, W, tag) {
         const row = out.kinds[t.kind] = { id: t.id, zooms: {} };
         for (const tw of [5, 18, 90]) {
           look(t.x, t.y, tw);
-          const ids = (t.id === 'truck' || t.id === 'overpass' || t.id === 'barricade') ? [t.id + '_x', t.id + '_y'] : [t.id];
+          const ids = (t.id === 'truck' || t.id === 'overpass' || t.id === 'barricade') ? [t.id + '_x', t.id + '_y'] : (BohemiaMarkers.variants[t.id] || [t.id]);
           const S0 = Object.assign({}, BohemiaMarkers.state.drew); render(); const S1 = BohemiaMarkers.state.drew;
           let drew = 0; ids.forEach(k => { drew += (S1[k] | 0) - (S0[k] | 0); });
-          const g0 = boxOf(t), id = t.id === 'truck' || t.id === 'overpass' || t.id === 'barricade' ? null : t.id;
+          const g0 = boxOf(t), id = t.id === 'truck' || t.id === 'overpass' || t.id === 'barricade' ? null : BohemiaMarkers.pick(t.id, t.x, t.y);
           const c = BohemiaMarkers.cell(id || (t.id + '_x')), z = BohemiaMarkers.ruler();
           const bx = c ? { x: g0.sx - c.foot[0] * z, y: g0.sy - c.foot[1] * z, w: c.w * z, h: c.h * z } : null;
           row.zooms[tw] = { drew, h: bx ? Math.round(bx.h) : 0, cols: colours(bx), TW: Math.round(TW) };
         }
         if (!Object.keys(out.plant).length) {   /* M5: the before, planted on the same frame */
-          look(t.x, t.y, 90); const g0 = boxOf(t), c = BohemiaMarkers.cell(t.id === 'truck' || t.id === 'overpass' || t.id === 'barricade' ? t.id + '_x' : t.id), z = BohemiaMarkers.ruler();
+          look(t.x, t.y, 90); const g0 = boxOf(t), c = BohemiaMarkers.cell(t.id === 'truck' || t.id === 'overpass' || t.id === 'barricade' ? t.id + '_x' : BohemiaMarkers.pick(t.id, t.x, t.y)), z = BohemiaMarkers.ruler();
           const bx = { x: g0.sx - c.foot[0] * z, y: g0.sy - c.foot[1] * z, w: c.w * z, h: c.h * z };
           const realCols = colours(bx); const S0 = Object.assign({}, BohemiaMarkers.state.drew);
           MARKERS.on = false; render(); let drew = 0; for (const k in BohemiaMarkers.state.drew) drew += (BohemiaMarkers.state.drew[k] | 0) - (S0[k] | 0);
