@@ -1,0 +1,236 @@
+{
+ "id": "reds_ticker",
+ "size": [
+  405,
+  120
+ ],
+ "origin": [
+  187,
+  12
+ ],
+ "files": {
+  "day": "reds_ticker_day.webp",
+  "night": "reds_ticker_night.webp"
+ },
+ "ppm": 42.916666666666664,
+ "tilt": 45.0,
+ "screens": [
+  {
+   "kind": "ticker",
+   "words": "neon.reds.ticker",
+   "rgb": [
+    255,
+    64,
+    40
+   ],
+   "dead": [
+    [
+     0.12,
+     0.17
+    ],
+    [
+     0.47,
+     0.55
+    ],
+    [
+     0.81,
+     0.84
+    ]
+   ],
+   "rect": [
+    7.6,
+    12.2,
+    358.8,
+    17.2
+   ]
+  }
+ ],
+ "leds": [],
+ "glows": [
+  {
+   "rgb": [
+    255,
+    60,
+    40
+   ],
+   "r_m": 2.0,
+   "strip": 8.4,
+   "at": [
+    187.0,
+    22.6
+   ],
+   "r_px": 85.8
+  }
+ ],
+ "flames": [],
+ "neon": [],
+ "materials": [
+  {
+   "name": "rubber_black",
+   "rgb": [
+    0.018,
+    0.018,
+    0.02
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "steel_grey",
+   "rgb": [
+    0.16,
+    0.16,
+    0.165
+   ],
+   "metal": 0.6,
+   "emit": false
+  },
+  {
+   "name": "steel_dark",
+   "rgb": [
+    0.05,
+    0.05,
+    0.055
+   ],
+   "metal": 0.5,
+   "emit": false
+  },
+  {
+   "name": "screen_glass",
+   "rgb": [
+    0.008,
+    0.009,
+    0.011
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "concrete",
+   "rgb": [
+    0.32,
+    0.3,
+    0.28
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "battery_case",
+   "rgb": [
+    0.035,
+    0.035,
+    0.04
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "lead_red",
+   "rgb": [
+    0.38,
+    0.03,
+    0.02
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "cable_yellow",
+   "rgb": [
+    0.55,
+    0.42,
+    0.04
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "duct_tape",
+   "rgb": [
+    0.34,
+    0.34,
+    0.33
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "plastic_white",
+   "rgb": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_cell",
+   "rgb": [
+    0.012,
+    0.02,
+    0.05
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_cell_faded",
+   "rgb": [
+    0.04,
+    0.06,
+    0.11
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_grid",
+   "rgb": [
+    0.5,
+    0.52,
+    0.55
+   ],
+   "metal": 0.5,
+   "emit": false
+  },
+  {
+   "name": "plank",
+   "rgb": [
+    0.22,
+    0.14,
+    0.08
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "paint_reds",
+   "rgb": [
+    0.2048,
+    0.0884,
+    0.0831
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "led_dead",
+   "rgb": [
+    0.045,
+    0.04,
+    0.04
+   ],
+   "metal": 0.0,
+   "emit": false
+  }
+ ],
+ "parts": [
+  "bracket",
+  "dead_panel",
+  "face",
+  "housing",
+  "ticker_cable"
+ ]
+}

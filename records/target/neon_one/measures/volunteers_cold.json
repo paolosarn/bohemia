@@ -1,0 +1,252 @@
+{
+ "id": "volunteers_cold",
+ "size": [
+  109,
+  136
+ ],
+ "origin": [
+  37,
+  95
+ ],
+ "files": {
+  "day": "volunteers_cold_day.webp",
+  "night": "volunteers_cold_night.webp"
+ },
+ "ppm": 42.916666666666664,
+ "tilt": 45.0,
+ "screens": [
+  {
+   "kind": "temp",
+   "words": "neon.volunteers.temp",
+   "rgb": [
+    140,
+    210,
+    255
+   ],
+   "rect": [
+    30.6,
+    82.5,
+    12.8,
+    5.1
+   ]
+  }
+ ],
+ "leds": [
+  {
+   "rgb": [
+    80,
+    255,
+    120
+   ],
+   "blink": "slow",
+   "at": [
+    47.3,
+    80.0
+   ]
+  }
+ ],
+ "glows": [
+  {
+   "rgb": [
+    140,
+    210,
+    255
+   ],
+   "r_m": 0.7,
+   "at": [
+    37.0,
+    87.7
+   ],
+   "r_px": 30.0
+  }
+ ],
+ "flames": [],
+ "neon": [],
+ "materials": [
+  {
+   "name": "rubber_black",
+   "rgb": [
+    0.018,
+    0.018,
+    0.02
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "steel_grey",
+   "rgb": [
+    0.16,
+    0.16,
+    0.165
+   ],
+   "metal": 0.6,
+   "emit": false
+  },
+  {
+   "name": "steel_dark",
+   "rgb": [
+    0.05,
+    0.05,
+    0.055
+   ],
+   "metal": 0.5,
+   "emit": false
+  },
+  {
+   "name": "screen_glass",
+   "rgb": [
+    0.008,
+    0.009,
+    0.011
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "concrete",
+   "rgb": [
+    0.32,
+    0.3,
+    0.28
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "battery_case",
+   "rgb": [
+    0.035,
+    0.035,
+    0.04
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "lead_red",
+   "rgb": [
+    0.38,
+    0.03,
+    0.02
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "cable_yellow",
+   "rgb": [
+    0.55,
+    0.42,
+    0.04
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "duct_tape",
+   "rgb": [
+    0.34,
+    0.34,
+    0.33
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "plastic_white",
+   "rgb": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_cell",
+   "rgb": [
+    0.012,
+    0.02,
+    0.05
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_cell_faded",
+   "rgb": [
+    0.04,
+    0.06,
+    0.11
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_grid",
+   "rgb": [
+    0.5,
+    0.52,
+    0.55
+   ],
+   "metal": 0.5,
+   "emit": false
+  },
+  {
+   "name": "plank",
+   "rgb": [
+    0.22,
+    0.14,
+    0.08
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "paint_volunteers",
+   "rgb": [
+    0.4119,
+    0.3884,
+    0.3559
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "sticker_white",
+   "rgb": [
+    0.6,
+    0.6,
+    0.58
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "led_green",
+   "rgb": [
+    0.02,
+    0.2,
+    0.05
+   ],
+   "metal": 0.0,
+   "emit": true
+  }
+ ],
+ "parts": [
+  "batt",
+  "batt_lead",
+  "fridge",
+  "fridge_handle",
+  "fridge_lid",
+  "fridge_panel",
+  "fridge_sticker",
+  "fridge_sticker_mark",
+  "led_ok",
+  "panel_cable",
+  "panel_face",
+  "panel_frame",
+  "pole"
+ ]
+}

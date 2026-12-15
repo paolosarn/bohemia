@@ -1,0 +1,294 @@
+{
+ "id": "remnants_watch",
+ "size": [
+  96,
+  206
+ ],
+ "origin": [
+  27,
+  467
+ ],
+ "files": {
+  "day": "remnants_watch_day.webp",
+  "night": "remnants_watch_night.webp"
+ },
+ "ppm": 42.916666666666664,
+ "tilt": 45.0,
+ "screens": [],
+ "leds": [
+  {
+   "rgb": [
+    255,
+    60,
+    40
+   ],
+   "blink": "rec",
+   "phase": 0.2,
+   "at": [
+    43.3,
+    31.9
+   ]
+  },
+  {
+   "rgb": [
+    255,
+    40,
+    30
+   ],
+   "blink": "police",
+   "at": [
+    15.4,
+    137.7
+   ]
+  }
+ ],
+ "glows": [
+  {
+   "rgb": [
+    255,
+    245,
+    220
+   ],
+   "r_m": 3.2,
+   "beam": true,
+   "at": [
+    27.0,
+    13.6
+   ],
+   "r_px": 137.3
+  }
+ ],
+ "flames": [],
+ "neon": [],
+ "materials": [
+  {
+   "name": "rubber_black",
+   "rgb": [
+    0.018,
+    0.018,
+    0.02
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "steel_grey",
+   "rgb": [
+    0.16,
+    0.16,
+    0.165
+   ],
+   "metal": 0.6,
+   "emit": false
+  },
+  {
+   "name": "steel_dark",
+   "rgb": [
+    0.05,
+    0.05,
+    0.055
+   ],
+   "metal": 0.5,
+   "emit": false
+  },
+  {
+   "name": "screen_glass",
+   "rgb": [
+    0.008,
+    0.009,
+    0.011
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "concrete",
+   "rgb": [
+    0.32,
+    0.3,
+    0.28
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "battery_case",
+   "rgb": [
+    0.035,
+    0.035,
+    0.04
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "lead_red",
+   "rgb": [
+    0.38,
+    0.03,
+    0.02
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "cable_yellow",
+   "rgb": [
+    0.55,
+    0.42,
+    0.04
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "duct_tape",
+   "rgb": [
+    0.34,
+    0.34,
+    0.33
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "plastic_white",
+   "rgb": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_cell",
+   "rgb": [
+    0.012,
+    0.02,
+    0.05
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_cell_faded",
+   "rgb": [
+    0.04,
+    0.06,
+    0.11
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_grid",
+   "rgb": [
+    0.5,
+    0.52,
+    0.55
+   ],
+   "metal": 0.5,
+   "emit": false
+  },
+  {
+   "name": "plank",
+   "rgb": [
+    0.22,
+    0.14,
+    0.08
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "paint_remnants",
+   "rgb": [
+    0.1205,
+    0.1405,
+    0.0739
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "stencil_plate",
+   "rgb": [
+    0.42,
+    0.42,
+    0.38
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "ir_ring",
+   "rgb": [
+    0.08,
+    0.01,
+    0.01
+   ],
+   "metal": 0.0,
+   "emit": true
+  },
+  {
+   "name": "flood_on",
+   "rgb": [
+    0.6,
+    0.6,
+    0.55
+   ],
+   "metal": 0.0,
+   "emit": true
+  },
+  {
+   "name": "flood_dead",
+   "rgb": [
+    0.06,
+    0.06,
+    0.06
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "lens_red",
+   "rgb": [
+    0.3,
+    0.02,
+    0.02
+   ],
+   "metal": 0.0,
+   "emit": true
+  },
+  {
+   "name": "lens_blue_dead",
+   "rgb": [
+    0.03,
+    0.05,
+    0.14
+   ],
+   "metal": 0.0,
+   "emit": false
+  }
+ ],
+ "parts": [
+  "bar_base",
+  "bar_blue",
+  "bar_red",
+  "cabinet",
+  "cabinet_plate",
+  "cabinet_vent",
+  "flood",
+  "flood_bar",
+  "flood_face",
+  "mast",
+  "mast_cable",
+  "mast_top",
+  "pod",
+  "pod_ir",
+  "pod_lens",
+  "solar_face",
+  "solar_frame"
+ ]
+}

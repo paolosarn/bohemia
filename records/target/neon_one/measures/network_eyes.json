@@ -1,0 +1,323 @@
+{
+ "id": "network_eyes",
+ "size": [
+  100,
+  331
+ ],
+ "origin": [
+  30,
+  306
+ ],
+ "files": {
+  "day": "network_eyes_day.webp",
+  "night": "network_eyes_night.webp"
+ },
+ "ppm": 42.916666666666664,
+ "tilt": 45.0,
+ "screens": [],
+ "leds": [
+  {
+   "rgb": [
+    255,
+    40,
+    30
+   ],
+   "blink": "rec",
+   "phase": 0.0,
+   "at": [
+    22.4,
+    27.4
+   ]
+  },
+  {
+   "rgb": [
+    255,
+    40,
+    30
+   ],
+   "blink": "rec",
+   "phase": 0.31,
+   "at": [
+    33.0,
+    28.6
+   ]
+  },
+  {
+   "rgb": [
+    255,
+    40,
+    30
+   ],
+   "blink": "rec",
+   "phase": 0.62,
+   "at": [
+    43.6,
+    27.4
+   ]
+  },
+  {
+   "rgb": [
+    255,
+    40,
+    30
+   ],
+   "blink": "rec",
+   "phase": 0.6,
+   "at": [
+    31.3,
+    40.6
+   ]
+  },
+  {
+   "rgb": [
+    40,
+    255,
+    210
+   ],
+   "blink": "slow",
+   "at": [
+    35.3,
+    201.3
+   ]
+  }
+ ],
+ "glows": [
+  {
+   "rgb": [
+    40,
+    255,
+    210
+   ],
+   "r_m": 0.5,
+   "faint": true,
+   "at": [
+    19.4,
+    31.2
+   ],
+   "r_px": 21.5
+  },
+  {
+   "rgb": [
+    40,
+    255,
+    210
+   ],
+   "r_m": 0.5,
+   "faint": true,
+   "at": [
+    30.0,
+    32.4
+   ],
+   "r_px": 21.5
+  },
+  {
+   "rgb": [
+    40,
+    255,
+    210
+   ],
+   "r_m": 0.5,
+   "faint": true,
+   "at": [
+    40.6,
+    31.2
+   ],
+   "r_px": 21.5
+  }
+ ],
+ "flames": [],
+ "neon": [],
+ "materials": [
+  {
+   "name": "rubber_black",
+   "rgb": [
+    0.018,
+    0.018,
+    0.02
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "steel_grey",
+   "rgb": [
+    0.16,
+    0.16,
+    0.165
+   ],
+   "metal": 0.6,
+   "emit": false
+  },
+  {
+   "name": "steel_dark",
+   "rgb": [
+    0.05,
+    0.05,
+    0.055
+   ],
+   "metal": 0.5,
+   "emit": false
+  },
+  {
+   "name": "screen_glass",
+   "rgb": [
+    0.008,
+    0.009,
+    0.011
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "concrete",
+   "rgb": [
+    0.32,
+    0.3,
+    0.28
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "battery_case",
+   "rgb": [
+    0.035,
+    0.035,
+    0.04
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "lead_red",
+   "rgb": [
+    0.38,
+    0.03,
+    0.02
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "cable_blue",
+   "rgb": [
+    0.03,
+    0.07,
+    0.2
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "duct_tape",
+   "rgb": [
+    0.34,
+    0.34,
+    0.33
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "plastic_white",
+   "rgb": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_cell",
+   "rgb": [
+    0.012,
+    0.02,
+    0.05
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_cell_faded",
+   "rgb": [
+    0.04,
+    0.06,
+    0.11
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_grid",
+   "rgb": [
+    0.5,
+    0.52,
+    0.55
+   ],
+   "metal": 0.5,
+   "emit": false
+  },
+  {
+   "name": "plank",
+   "rgb": [
+    0.22,
+    0.14,
+    0.08
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "paint_network",
+   "rgb": [
+    0.0,
+    0.3515,
+    0.2159
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "ring_teal",
+   "rgb": [
+    0.02,
+    0.2,
+    0.17
+   ],
+   "metal": 0.0,
+   "emit": true
+  },
+  {
+   "name": "dome_smoke",
+   "rgb": [
+    0.02,
+    0.025,
+    0.03
+   ],
+   "metal": 0.0,
+   "emit": false
+  }
+ ],
+ "parts": [
+  "bracket_arm",
+  "bracket_bar",
+  "bracket_plate",
+  "bundle",
+  "bundle_dn",
+  "cable_clip",
+  "cam",
+  "cam_hood",
+  "cam_lens",
+  "cam_mount",
+  "cam_ring",
+  "dome",
+  "dome_base",
+  "jbox",
+  "jbox_hinge",
+  "jbox_led",
+  "jbox_lid",
+  "jbox_lock",
+  "jbox_tape"
+ ]
+}

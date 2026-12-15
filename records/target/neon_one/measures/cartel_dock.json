@@ -1,0 +1,446 @@
+{
+ "id": "cartel_dock",
+ "size": [
+  159,
+  130
+ ],
+ "origin": [
+  84,
+  299
+ ],
+ "files": {
+  "day": "cartel_dock_day.webp",
+  "night": "cartel_dock_night.webp"
+ },
+ "ppm": 42.916666666666664,
+ "tilt": 45.0,
+ "screens": [],
+ "leds": [
+  {
+   "rgb": [
+    255,
+    40,
+    30
+   ],
+   "blink": "chase",
+   "i": 0,
+   "of": 10,
+   "at": [
+    126.9,
+    69.6
+   ]
+  },
+  {
+   "rgb": [
+    255,
+    40,
+    30
+   ],
+   "blink": "chase",
+   "i": 1,
+   "of": 10,
+   "at": [
+    118.7,
+    51.8
+   ]
+  },
+  {
+   "rgb": [
+    255,
+    40,
+    30
+   ],
+   "blink": "chase",
+   "i": 2,
+   "of": 10,
+   "at": [
+    97.3,
+    40.8
+   ]
+  },
+  {
+   "rgb": [
+    255,
+    40,
+    30
+   ],
+   "blink": "chase",
+   "i": 3,
+   "of": 10,
+   "at": [
+    70.7,
+    40.8
+   ]
+  },
+  {
+   "rgb": [
+    255,
+    40,
+    30
+   ],
+   "blink": "chase",
+   "i": 4,
+   "of": 10,
+   "at": [
+    49.3,
+    51.8
+   ]
+  },
+  {
+   "rgb": [
+    255,
+    40,
+    30
+   ],
+   "blink": "chase",
+   "i": 5,
+   "of": 10,
+   "at": [
+    41.1,
+    69.6
+   ]
+  },
+  {
+   "rgb": [
+    255,
+    40,
+    30
+   ],
+   "blink": "chase",
+   "i": 6,
+   "of": 10,
+   "at": [
+    49.3,
+    87.5
+   ]
+  },
+  {
+   "rgb": [
+    255,
+    40,
+    30
+   ],
+   "blink": "chase",
+   "i": 7,
+   "of": 10,
+   "at": [
+    70.7,
+    98.5
+   ]
+  },
+  {
+   "rgb": [
+    255,
+    40,
+    30
+   ],
+   "blink": "chase",
+   "i": 8,
+   "of": 10,
+   "at": [
+    97.3,
+    98.5
+   ]
+  },
+  {
+   "rgb": [
+    255,
+    40,
+    30
+   ],
+   "blink": "chase",
+   "i": 9,
+   "of": 10,
+   "at": [
+    118.7,
+    87.5
+   ]
+  },
+  {
+   "rgb": [
+    255,
+    40,
+    30
+   ],
+   "blink": "beat",
+   "phase": 0,
+   "at": [
+    75.4,
+    68.8
+   ]
+  },
+  {
+   "rgb": [
+    60,
+    255,
+    90
+   ],
+   "blink": "beat",
+   "phase": 0.5,
+   "at": [
+    96.9,
+    68.8
+   ]
+  },
+  {
+   "rgb": [
+    255,
+    255,
+    255
+   ],
+   "blink": "strobe",
+   "at": [
+    86.1,
+    67.2
+   ]
+  },
+  {
+   "rgb": [
+    255,
+    150,
+    40
+   ],
+   "blink": "slow",
+   "at": [
+    23.9,
+    70.4
+   ]
+  }
+ ],
+ "glows": [
+  {
+   "rgb": [
+    255,
+    40,
+    30
+   ],
+   "r_m": 1.6,
+   "at": [
+    84.0,
+    69.2
+   ],
+   "r_px": 68.7
+  }
+ ],
+ "flames": [],
+ "neon": [],
+ "materials": [
+  {
+   "name": "rubber_black",
+   "rgb": [
+    0.018,
+    0.018,
+    0.02
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "steel_grey",
+   "rgb": [
+    0.16,
+    0.16,
+    0.165
+   ],
+   "metal": 0.6,
+   "emit": false
+  },
+  {
+   "name": "steel_dark",
+   "rgb": [
+    0.05,
+    0.05,
+    0.055
+   ],
+   "metal": 0.5,
+   "emit": false
+  },
+  {
+   "name": "screen_glass",
+   "rgb": [
+    0.008,
+    0.009,
+    0.011
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "concrete",
+   "rgb": [
+    0.32,
+    0.3,
+    0.28
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "battery_case",
+   "rgb": [
+    0.035,
+    0.035,
+    0.04
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "lead_red",
+   "rgb": [
+    0.38,
+    0.03,
+    0.02
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "cable_yellow",
+   "rgb": [
+    0.55,
+    0.42,
+    0.04
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "duct_tape",
+   "rgb": [
+    0.34,
+    0.34,
+    0.33
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "plastic_white",
+   "rgb": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_cell",
+   "rgb": [
+    0.012,
+    0.02,
+    0.05
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_cell_faded",
+   "rgb": [
+    0.04,
+    0.06,
+    0.11
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_grid",
+   "rgb": [
+    0.5,
+    0.52,
+    0.55
+   ],
+   "metal": 0.5,
+   "emit": false
+  },
+  {
+   "name": "plank",
+   "rgb": [
+    0.22,
+    0.14,
+    0.08
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "paint_cartel",
+   "rgb": [
+    0.0436,
+    0.0385,
+    0.0436
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "pad_mark",
+   "rgb": [
+    0.12,
+    0.11,
+    0.11
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "led_red",
+   "rgb": [
+    0.3,
+    0.01,
+    0.01
+   ],
+   "metal": 0.0,
+   "emit": true
+  },
+  {
+   "name": "drone_matte",
+   "rgb": [
+    0.02,
+    0.02,
+    0.022
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "rotor",
+   "rgb": [
+    0.035,
+    0.035,
+    0.04
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "led_amber",
+   "rgb": [
+    0.3,
+    0.15,
+    0.01
+   ],
+   "metal": 0.0,
+   "emit": true
+  }
+ ],
+ "parts": [
+  "antenna",
+  "arm",
+  "drone_body",
+  "drone_payload",
+  "leg",
+  "motor",
+  "pad",
+  "pad_led",
+  "pad_ring",
+  "pad_ring_in",
+  "rotor",
+  "swap_box",
+  "swap_cable",
+  "swap_door",
+  "swap_led"
+ ]
+}

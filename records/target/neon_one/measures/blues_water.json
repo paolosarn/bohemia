@@ -1,0 +1,295 @@
+{
+ "id": "blues_water",
+ "size": [
+  119,
+  179
+ ],
+ "origin": [
+  44,
+  114
+ ],
+ "files": {
+  "day": "blues_water_day.webp",
+  "night": "blues_water_night.webp"
+ },
+ "ppm": 42.916666666666664,
+ "tilt": 45.0,
+ "screens": [
+  {
+   "kind": "kiosk_lcd",
+   "rgb": [
+    120,
+    200,
+    255
+   ],
+   "rect": [
+    57.7,
+    93.4,
+    11.2,
+    6.0
+   ]
+  }
+ ],
+ "leds": [
+  {
+   "rgb": [
+    80,
+    255,
+    120
+   ],
+   "blink": "slow",
+   "at": [
+    59.0,
+    107.3
+   ]
+  }
+ ],
+ "glows": [
+  {
+   "rgb": [
+    120,
+    190,
+    255
+   ],
+   "r_m": 1.6,
+   "at": [
+    44.0,
+    73.1
+   ],
+   "r_px": 68.7
+  }
+ ],
+ "flames": [],
+ "neon": [],
+ "materials": [
+  {
+   "name": "rubber_black",
+   "rgb": [
+    0.018,
+    0.018,
+    0.02
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "steel_grey",
+   "rgb": [
+    0.16,
+    0.16,
+    0.165
+   ],
+   "metal": 0.6,
+   "emit": false
+  },
+  {
+   "name": "steel_dark",
+   "rgb": [
+    0.05,
+    0.05,
+    0.055
+   ],
+   "metal": 0.5,
+   "emit": false
+  },
+  {
+   "name": "screen_glass",
+   "rgb": [
+    0.008,
+    0.009,
+    0.011
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "concrete",
+   "rgb": [
+    0.32,
+    0.3,
+    0.28
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "battery_case",
+   "rgb": [
+    0.035,
+    0.035,
+    0.04
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "lead_red",
+   "rgb": [
+    0.38,
+    0.03,
+    0.02
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "cable_yellow",
+   "rgb": [
+    0.55,
+    0.42,
+    0.04
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "duct_tape",
+   "rgb": [
+    0.34,
+    0.34,
+    0.33
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "plastic_white",
+   "rgb": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_cell",
+   "rgb": [
+    0.012,
+    0.02,
+    0.05
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_cell_faded",
+   "rgb": [
+    0.04,
+    0.06,
+    0.11
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_grid",
+   "rgb": [
+    0.5,
+    0.52,
+    0.55
+   ],
+   "metal": 0.5,
+   "emit": false
+  },
+  {
+   "name": "plank",
+   "rgb": [
+    0.22,
+    0.14,
+    0.08
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "paint_blues",
+   "rgb": [
+    0.05,
+    0.0972,
+    0.4369
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "roof_white",
+   "rgb": [
+    0.5,
+    0.52,
+    0.52
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "sign_white",
+   "rgb": [
+    0.55,
+    0.6,
+    0.65
+   ],
+   "metal": 0.0,
+   "emit": true
+  },
+  {
+   "name": "drop_blue",
+   "rgb": [
+    0.05,
+    0.2,
+    0.6
+   ],
+   "metal": 0.0,
+   "emit": true
+  },
+  {
+   "name": "nook_dark",
+   "rgb": [
+    0.02,
+    0.025,
+    0.03
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "jug",
+   "rgb": [
+    0.45,
+    0.55,
+    0.6
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "led_green",
+   "rgb": [
+    0.02,
+    0.2,
+    0.05
+   ],
+   "metal": 0.0,
+   "emit": true
+  }
+ ],
+ "parts": [
+  "crack",
+  "drop",
+  "drop_tip",
+  "drop_tip2",
+  "hose",
+  "jug",
+  "kiosk",
+  "kiosk_roof",
+  "nook",
+  "nook_drip",
+  "nozzle",
+  "shingle",
+  "shingle_rail",
+  "sign_box",
+  "slot_led",
+  "slot_panel",
+  "slot_screen"
+ ]
+}

@@ -1,0 +1,274 @@
+{
+ "id": "anarchists_wall",
+ "size": [
+  175,
+  96
+ ],
+ "origin": [
+  66,
+  186
+ ],
+ "files": {
+  "day": "anarchists_wall_day.webp",
+  "night": "anarchists_wall_night.webp"
+ },
+ "ppm": 42.916666666666664,
+ "tilt": 45.0,
+ "screens": [
+  {
+   "kind": "channel",
+   "mode": "static",
+   "n": 0,
+   "rect": [
+    24.8,
+    37.1,
+    18.0,
+    13.8
+   ]
+  },
+  {
+   "kind": "channel",
+   "mode": "bars",
+   "n": 1,
+   "rect": [
+    47.1,
+    32.1,
+    22.3,
+    13.8
+   ]
+  },
+  {
+   "kind": "channel",
+   "mode": "roll",
+   "n": 2,
+   "rect": [
+    70.3,
+    25.8,
+    34.3,
+    19.8
+   ]
+  },
+  {
+   "kind": "channel",
+   "mode": "static",
+   "n": 4,
+   "rect": [
+    59.6,
+    18.7,
+    17.1,
+    12.8
+   ]
+  },
+  {
+   "kind": "channel",
+   "mode": "bars",
+   "n": 5,
+   "rect": [
+    79.7,
+    8.7,
+    19.8,
+    12.0
+   ]
+  }
+ ],
+ "leds": [],
+ "glows": [
+  {
+   "rgb": [
+    200,
+    220,
+    255
+   ],
+   "r_m": 1.8,
+   "at": [
+    66.0,
+    33.7
+   ],
+   "r_px": 77.2
+  }
+ ],
+ "flames": [],
+ "neon": [],
+ "materials": [
+  {
+   "name": "rubber_black",
+   "rgb": [
+    0.018,
+    0.018,
+    0.02
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "steel_grey",
+   "rgb": [
+    0.16,
+    0.16,
+    0.165
+   ],
+   "metal": 0.6,
+   "emit": false
+  },
+  {
+   "name": "steel_dark",
+   "rgb": [
+    0.05,
+    0.05,
+    0.055
+   ],
+   "metal": 0.5,
+   "emit": false
+  },
+  {
+   "name": "screen_glass",
+   "rgb": [
+    0.008,
+    0.009,
+    0.011
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "concrete",
+   "rgb": [
+    0.32,
+    0.3,
+    0.28
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "battery_case",
+   "rgb": [
+    0.035,
+    0.035,
+    0.04
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "lead_red",
+   "rgb": [
+    0.38,
+    0.03,
+    0.02
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "cable_blue",
+   "rgb": [
+    0.03,
+    0.07,
+    0.2
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "duct_tape",
+   "rgb": [
+    0.34,
+    0.34,
+    0.33
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "plastic_white",
+   "rgb": [
+    0.62,
+    0.62,
+    0.6
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_cell",
+   "rgb": [
+    0.012,
+    0.02,
+    0.05
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_cell_faded",
+   "rgb": [
+    0.04,
+    0.06,
+    0.11
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "solar_grid",
+   "rgb": [
+    0.5,
+    0.52,
+    0.55
+   ],
+   "metal": 0.5,
+   "emit": false
+  },
+  {
+   "name": "plank",
+   "rgb": [
+    0.22,
+    0.14,
+    0.08
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "crate_brown",
+   "rgb": [
+    0.1818,
+    0.1256,
+    0.1047
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "tv_plastic",
+   "rgb": [
+    0.06,
+    0.055,
+    0.05
+   ],
+   "metal": 0.0,
+   "emit": false
+  },
+  {
+   "name": "crt_beige",
+   "rgb": [
+    0.36,
+    0.32,
+    0.26
+   ],
+   "metal": 0.0,
+   "emit": false
+  }
+ ],
+ "parts": [
+  "cone",
+  "crate",
+  "crate_slot",
+  "gen_cable",
+  "gen_cable2",
+  "speaker",
+  "tv",
+  "tv_face"
+ ]
+}
