@@ -29,6 +29,7 @@ QUEUED, open in a turn where Paolo is present (create_session needs his approval
 
 The coordinator checks from his late save: node tools/bohemia_coordinator_late_save_eyes.js <profile> <outdir> <steps.json>.
 
+## OPENED 12/15 20:50 UTC: CART TWO session_01GKDyutyKtwwE23gZ39r5jU (ask row 1208, the ghost cart on the map); HARVEST SOUNDS ONE session_01GKDyusHHq8GCEqZVp8M4Wc (rule 648(f), ask row 1207). ARCHIVED, shipped and live: PUNCH TWO (12/15s), GROUND ONE (12/15t), DOGS ONE (12/15r).
 ## 12/15 18:11 UTC: PUNCH ONE died on a permission prompt at 16:59 with nothing pushed; archived and replaced by PUNCH TWO session_01GKDyuva8h91DM9otBegmGK. ARCHIVED, all shipped and live: MOB HOME ONE (12/15j), BOWL TWO (k), SCAVENGE FOUR (l), HARVEST TWO (m), ARMS ONE (n, q), CART ONE (o), AUTO TWO (p). STILL RUNNING: DOGS ONE (12/15r deploying), GROUND ONE, PUNCH TWO.
 ## OPENED 12/15 17:58 UTC: GROUND ONE session_01GKDyusqCy1DTdJgN6r8Sy4 (rule 658, ask row 1206: honest words and real numbers for his ground; the main quest cooked, not built). LIVE 12/15j to o (deploy 423c68191 success); 12/15p AUTO TWO deploying.
 ## OPENED 12/15 16:42 UTC: DOGS ONE session_01GKDyushZbJHMd4M5aUeFsP (ask row 1205, a coyote at rest and a dog on the attack).
