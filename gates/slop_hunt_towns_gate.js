@@ -11,7 +11,13 @@
          width on the S facing of a town look
       T3 the real surface: Caravans on the demo, phone upright; every idle the town's people play for 12 s is recorded at the idle player
          itself: no stretch, and the people do idle (three kinds or more)
-   P  PLANTED: T1 run on the town screen with the stretch dealt again (wait: null) goes red
+   W  WORDS A KEEPER WOULD NOT SAY (finds 8 and 9)
+      W1 a town is never a person: no leader's or gossip line gives a TOWN a daughter or a girl ('{other}'s daughter', 'Colorful's
+         daughter lives in my house now'); the bride's father is named ({otherleader}), the town marries a girl off
+      W2 a keeper counts the days, he never reads the game's calendar: when the next men or stock come is 'tomorrow' or 'in N days',
+         never 'on day 54'
+   P  PLANTED: T1 run on the town screen with the stretch dealt again (wait: null) goes red; W1 on the old daughter line, W2 on the old
+      calendar, each red
    Z  nothing threw
    node gates/slop_hunt_towns_gate.js [--static]   (about 60 s; --static skips T3)
    ============================================================================ */
@@ -61,11 +67,27 @@ function noTPose(src) {
   ok('T2 the stretch opens on the arms-out key (stretch_h first in its timeline, drawn at least twice a standing man\'s width facing S)',
     st.length && st[0][0] === 'stretch_h' && looked > 0 && wideKeys === looked, looked + ' town looks, ' + wideKeys + ' arms-out; ' + worst);
 
+  console.log('W  WORDS A KEEPER WOULD NOT SAY');
+  const LJ = rd('records/target/bb/leaders.json');
+  const townKin = src => { const L = JSON.parse(src), out = [];
+    const walk = (o, p) => { if (Array.isArray(o)) o.forEach((v, i) => walk(v, p + '[' + i + ']')); else if (o && typeof o === 'object') Object.keys(o).forEach(k => walk(o[k], p + '.' + k));
+      else if (typeof o === 'string' && /\{(other|a|b|c|third)\}'s (daughter|girl|son|boy|wife|bride|mother|father)\b/.test(o)) out.push(p + ': ' + o.slice(0, 70)); };
+    walk({ mouth: L.mouth, gossip: L.gossip, situations: L.situations, bosses: L.bosses }, ''); return out; };
+  const wk = townKin(LJ);
+  ok('W1 no line gives a town a daughter or a girl (the father is named, the town marries a girl off)', !wk.length && /\{otherleader\}'s daughter lives in my house now/.test(LJ), wk.join(' | ') || 'mouth, gossip, situations, bosses');
+  const say = SET.match(/function clockSay\(kind\)\{[\s\S]*?\n  return ([^;]*);/);
+  const calendar = src => { const m = src.match(/function clockSay\(kind\)\{[\s\S]*?\n  return ([^;]*);/); return !m ? 'no clockSay' : /'on day '/.test(m[1]) ? 'the calendar: ' + m[1].slice(0, 80) : !/'in ' \+ \(n - d\) \+ ' days'/.test(m[1]) ? 'no day count: ' + m[1].slice(0, 80) : ''; };
+  ok('W2 the hall and the shelf say when in days counted (tomorrow, in N days), never on day N', !calendar(SET), calendar(SET) || (say ? say[1].slice(0, 90) : ''));
+
   /* P: the planted red */
   console.log('P  PLANTED');
   const planted = SET.replace(/wait:NO_T_IDLES/, 'wait:null');
   const wp = noTPose(planted);
   ok('P1 the town screen dealing the stretch again (wait: null) goes red on T1', planted !== SET && wp.length > 0, wp.join('; ').slice(0, 120));
+  const LJp = LJ.replace("{otherleader}'s daughter lives in my house now", "{other}'s daughter lives in my house now");
+  ok('P2 the old daughter line (a town with a daughter) goes red on W1', LJp !== LJ && townKin(LJp).length > 0, townKin(LJp)[0]);
+  const SETp = SET.replace("'in ' + (n - d) + ' days'", "'on day ' + n");
+  ok('P3 the old calendar (on day 54) goes red on W2', SETp !== SET && !!calendar(SETp), calendar(SETp));
 
   if (!STATIC) {
     console.log('T3 THE REAL SURFACE (Caravans on the demo, the phone upright)');

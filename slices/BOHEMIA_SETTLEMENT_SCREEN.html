@@ -610,7 +610,7 @@ function fillTrait(t, line){
    Everybody is out...' in YOUR mouth): the place's 'any' line is a keeper's; where YOU stand (the lot), only a line written for
    you is said, else none */
 /* SAY LESS ONE (rule 643(d)): a line's first sentence ('It\'s quiet today. Even the sick ones dragged themselves out...' says 'It\'s quiet today.') */
-/* two clauses as one sentence: 'These want work, more come looking on day 54.' */
+/* two clauses as one sentence: 'These want work, more come looking in 2 days.' */
 function oneSaid(a, b){ a = String(a || '').replace(/[.!?]+\s*$/, ''); return a + (b ? ', ' + b : '') + '.'; }
 function firstSaid(t){ var m = String(t || '').match(/^.*?[.!?](?=\s+[A-Z\u00bf\u00a1"\'])/); return m ? m[0] : String(t || ''); }
 function traitLine(k){
@@ -789,9 +789,11 @@ function shopClockWords(c){ c = c || shopClockNow(); return c.today ? 'NEW STOCK
 var TOWN_CLOCK = null;
 try{ fetch('../records/target/bb/town_clock.json').then(function(r){ return r.json(); }).then(function(j){ TOWN_CLOCK = j; }).catch(function(){}); }catch(e){}
 function clockOn(){ return !!(TOWN_CLOCK && window.BohemiaTownClock && window.BohemiaWorldSeed); }
-/* when the next refill of a kind ('men', 'stock') comes, in a keeper's words (draft:true): 'tomorrow', 'on day 7' */
+/* when the next refill of a kind ('men', 'stock') comes, in a keeper's words (draft:true): 'tomorrow', 'in 3 days' */
 function clockSay(kind){ if(!S.place) return ''; var d = buildDay(), n = kind === 'stock' ? shopClockNow().next : clockOn() ? BohemiaTownClock.next(TOWN_CLOCK, kind, S.place.name, d) : null;
-  return n == null ? '' : n - d <= 1 ? 'tomorrow' : 'on day ' + n; }   /* the stock is the shops' clock (ECONOMY SIX's), the men the town clock */
+  return n == null ? '' : n - d <= 1 ? 'tomorrow' : 'in ' + (n - d) + ' days'; }   /* the stock is the shops' clock (ECONOMY SIX's), the men the town clock.
+     SLOP HUNT TOWNS 12/15 (ask row 1226, find 9): a keeper counts the days, he never reads a calendar ('more come looking on day 54' was the
+     game's counter in his mouth; 'in 2 days' is what a man says) */
 /* the same, after a keeper's first news of a visit (a sick town's hall still says when the next men come; a shop's shelf head says its own) */
 window.__TOWN_CLOCK_HERE = function(){ var m = []; try{ m = recruitsHere(); }catch(e){}   /* what the gate reads */
   return { on: clockOn(), place: S.place && S.place.name, tier: S.place && S.place.tier, day: buildDay(), men: m.length, attached: attachedNow(), menMult: (function(){ try{ return traitMult(); }catch(e){ return null; } })(),
