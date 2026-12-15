@@ -1,3 +1,11 @@
+ROADS ONE (roads-one): 12/15 LATEST -- block handoffs/ROADS.md. Ask row 1209 (Paolo 12/15, his screen of a strip of road starting and
+ending in the middle of a fight board: 'make sure on any combat map anytime there are no roads that dont connect to other roads at all
+time bro if there is a road it has to connect someway to the edge of the map okay cmon'). BUILD 12/15z - EVERY ROAD GOES SOMEWHERE: every
+laid fight board, a road that stops in the open runs on straight as itself (its own picture) to the edge and through the ring, else the
+kit's road the cheapest way, a piece with no edge joins one, no way out = a ROAD CLOSED barrier; the ring's stubs are not drawn. MEASURED
+(12 seeds, 2,398 open-air boards): 45 orphan boards, 1,266 with a road stopping in the open, 506 with ring stubs -> 0, 0, 0. Gate EVERY
+ROAD GOES SOMEWHERE 9/0. Seen on the real page and his late save, three glasses: records/target/roads1/. TAB: RUN (any fight).
+
 CUSTOM ONE (custom-one): 12/15 LATEST -- block handoffs/CUSTOM.md. Ask rows 1214 and 1215 (Paolo 12/15 over 'Hey! We're the Church
 delivery to Custom' from A CARAVANS DRIVER: 'church delivery to custom are you fucking insane'). BUILD 12/15x - YOUR NAME, NEVER THE CODE'S:
 one namer behind every line that names an outfit or town by its key (his slot 'Custom' says his company's name, else 'your place'); his
