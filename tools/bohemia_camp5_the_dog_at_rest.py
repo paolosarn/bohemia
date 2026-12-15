@@ -30,6 +30,13 @@ RENDERS = 'records/target/combat/rig/camp_dog_rest'      # ignored by git (recor
 OUT = 'slices/camp_dog'
 CLIPS = [('Lie', 2), ('Rest', 2)]
 AUDIT = 'records/target/beasts_own_body/feral_dog_shepherd_audit.json'   # the length the fight's own render was given (BEASTS 2's fmb(): long_m)
+# ONE DOG, ONE BODY (DOGS ONE 12/15, ask row 1205): --dog <beast> rests ANOTHER dog the same way, from ITS own model (his war dog:
+# --dog war_dog, the model every picture of his dog is rendered from); the pack keeps every dog's row in camp_dog.json
+if '--dog' in sys.argv:
+    _d = sys.argv[sys.argv.index('--dog') + 1]; del sys.argv[sys.argv.index('--dog'):sys.argv.index('--dog') + 2]
+    MODEL = 'reference/models/bohemia/own_body/%s.glb' % _d; LOOK = 'beast_' + _d
+    POSED = 'records/combat/rig/camp_dog_rest_%s.glb' % _d; RENDERS = 'records/target/combat/rig/camp_dog_rest_%s' % _d
+    AUDIT = 'records/target/beasts_own_body/%s_audit.json' % _d
 
 
 def load(name, path):
@@ -136,10 +143,12 @@ def pack():
     sheet.save(os.path.join(ROOT, OUT, file), 'WEBP', lossless=True, quality=100, method=6)
     clips, i = {}, 0
     for c, k in CLIPS: clips[c.lower()] = list(range(i, i + k)); i += k
+    was = json.load(open(os.path.join(ROOT, OUT, 'camp_dog.json'))) if os.path.exists(os.path.join(ROOT, OUT, 'camp_dog.json')) else {}
     meta = {'_about': "CAMP FIVE 12/4 (rule 499(f)): the guard dog at rest by the camp's fire, the fight's own Shepherd posed lying (head up) and asleep (head down) and rendered by DIRECTION's master rig; tools/bohemia_camp5_the_dog_at_rest.py",
             'dirs': list(WR.FIGHT_DIRS),
             'looks': {LOOK: dict(file=file, w=w, h=h, foot=[r['ground_px'][0] + 1, r['ground_px'][1] + 1], clips=clips, rig=os.path.relpath(os.path.join(d, 'rig.json'), ROOT),
                                  model=MODEL, by='tools/bohemia_camp5_the_dog_at_rest.py')}}
+    for k, v in (was.get('looks') or {}).items(): meta['looks'].setdefault(k, v)   # every other dog's rest kept (DOGS ONE 12/15)
     json.dump(meta, open(os.path.join(ROOT, OUT, 'camp_dog.json'), 'w'), indent=1)
     print('PACKED', file, sheet.size, os.path.getsize(os.path.join(ROOT, OUT, file)))
 

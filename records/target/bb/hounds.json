@@ -118,16 +118,19 @@
    },
    "numbers_source": "records/target/bb/enemies.json wardog, Battle Brothers' own (bb_all/2174_Wardog.txt)",
    "look": {
-    "fight": "slices/fight_rig/beast_feral_dog_shepherd.webp",
+    "fight": "slices/fight_rig/beast_war_dog.webp",
     "kg": 32,
-    "note": "the Shepherd already drawn for the fight in our look (the feral dog); BESTIARY dresses our own dog (collar, the company's mark) on it",
+    "model": "reference/models/bohemia/own_body/war_dog.glb",
+    "breed": "a catch dog: a pit-and-bulldog cross, reverse brindle, white chest and forefeet, both ears rose-folded, a thin tail carried level, a faded blaze-orange cut collar with a brass plate, an old pale scar on the left shoulder",
+    "note": "DOGS ONE 12/15 (ask row 1205, Paolo: 'they look like a coyote but when they attack they look like a dog'): HIS dog is its own animal, never the wild pack's mutt (beast_feral_dog_shepherd, the Feral Dogs he fights) and never a coyote; every picture of it, standing, idling, walking, biting, hurt, falling, lying at camp and its icon, is rendered from this one model (tools/bohemia_dogs_one_one_dog_one_body.py). The fight reads this row's 'fight' for a dog of his (slices/BOHEMIA_FIGHT.html rigBeast, __ONE_DOG_ONE_BODY__); the camp reads it for the dog by the fire",
     "icon": "market_icons/a_guard_dog.png",
-    "icon_by": "tools/bohemia_camp5_the_dog_icon.py: the fight's own Shepherd, its standing frame side on, trimmed into a square, no pixel changed"
+    "icon_by": "tools/bohemia_camp5_the_dog_icon.py: the fight's own war dog, its standing frame side on, trimmed into a square, no pixel changed",
+    "draft": true
    },
    "price": {
     "usd": 2500,
     "band": "rare",
-    "real": "a working-line German Shepherd trained to guard: about $1,500 to $2,500 as a pup from working lines, $5,000 and up trained for protection; the middle of a trained guard dog",
+    "real": "a working dog trained to guard and to catch (a working-line shepherd or a catch-bred pit and bulldog cross): about $1,500 to $2,500 as a pup from working lines, $5,000 and up trained for protection; the middle of a trained guard dog",
     "aa": 41,
     "crowns": 410,
     "by": "records/target/bb/gun_street.json (ECONOMY's one price table): usd / day_usd (243) x aa_a_day (4), as every gun is priced"

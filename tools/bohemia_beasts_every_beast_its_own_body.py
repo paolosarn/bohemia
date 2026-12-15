@@ -135,6 +135,23 @@ BEASTS = {
         head=(0.22, 0.065, 0.07, 8, 0.40, 0.038), ears=(0.09, 0.045, 0.01, 22, 75), flop='L', eyes=0.013,
         tail=(0.34, (0.03, 0.026, 0.018), (-25, -50, -80)),
         dogcollar=0.5, griz=0.03, res=0.0065, gait='walk', bob=1.0, attack='bite', real_note='0.58 m at the shoulder, about 1.25 m nose to tail tip'),
+    # HIS WAR DOG (DOGS ONE 12/15, ask row 1205, Paolo: 'the dogs are weird bro they look like a coyote but when they attack they
+    # look like a dog'): the company's own dog, its own body, never the wild pack's mutt and never a coyote. A CATCH DOG, the dog
+    # men really fight beside in this country: a pit-and-bulldog cross (the hog hunters' catch dog; the pit mixes that fill the
+    # valley's shelters), 30 to 34 kg, 0.54 m at the shoulder, compact and wide: a broad skull on a short wide muzzle with heavy
+    # cheeks, a thick short neck, a deep wide chest over straight thick forelegs, a tucked waist; BOTH ears small and ROSE-folded
+    # (a coyote's are big and upright, the wild mutt has one up); a THIN tail carried level (never a coyote's low brush, never the
+    # mutt's sickle); a short brindle coat (dark stripes over red fawn), a white chest and white forefeet; a wide CUT COLLAR in
+    # faded blaze orange with a brass plate (the hunter's collar: orange so nobody shoots the dog in the brush) and an old pale
+    # scar on the left shoulder. records/BOHEMIA_DOGS_ONE_ONE_DOG_ONE_BODY_12_15_26.md.
+    'war_dog': dict(
+        wh=0.54, hh=0.53, bl=0.64, cd=0.30, sw=0.125, bw=0.125, hw=0.10, belly=-0.08, carpus=0.13, hock=0.27, footh=0.04,
+        legf=(0.062, 0.040, 0.029, 0.037), legh=(0.066, 0.042, 0.029, 0.037), foot='paw', shoulder_mass=1.15,
+        neck=[(-0.29, 0.47, 0.10, 0.09), (-0.40, 0.58, 0.085, 0.08)],
+        head=(0.21, 0.075, 0.085, 6, 0.34, 0.046), ears=(0.06, 0.045, 0.008, 85, -15), flop='both', flop_pose=(-25, 88), eyes=0.013,
+        tail=(0.30, (0.022, 0.015, 0.008), (12, 22, 32)),
+        dogcollar=0.45, cutcollar=0.034, griz=0.035, res=0.0065, gait='walk', bob=1.0, attack='bite',
+        real_note='0.54 m at the shoulder, about 1.15 m nose to tail tip'),
     # CAVE HYENA (Crocuta crocuta spelaea, the Ice Age's own: its genome read from bone (Westbury et al. 2020), made on the
     # spotted hyena; bigger than today's, about 0.9 m at the shoulder and 90 to 100 kg; THE SLOPE: long front legs and the back
     # falling to a low narrow rump, a massive neck and shoulders under a mane, a big broad head on a blunt bone-crusher's muzzle,
@@ -388,7 +405,7 @@ def build_body(name):
         base = poll + upv * hh_ * 0.7 + np.array([side * hw_ * 0.62, 0, 0]) - dirv * L * 0.02
         if a.get('horns'): base = poll + np.array([side * hw_ * 1.05, 0, 0]) - upv * hh_ * 0.15 + dirv * L * 0.05
         p = pitch; yw = yaw
-        if a.get('flop') and ((a['flop'] == 'L') == (side > 0)): p = -55; yw = 70
+        if a.get('flop') and (a['flop'] == 'both' or (a['flop'] == 'L') == (side > 0)): p, yw = a.get('flop_pose', (-55, 70))
         d = np.array([side * math.sin(math.radians(yw)) * math.cos(math.radians(p)), math.cos(math.radians(yw)) * math.cos(math.radians(p)) * 0.3,
                       math.sin(math.radians(p))])
         d /= np.linalg.norm(d)
@@ -986,6 +1003,36 @@ def paint(name, b, P, N, PART, pix):
                        a['neck'][0][1] + (a['neck'][1][1] - a['neck'][0][1]) * a['dogcollar']])
         put(isp('neck') & (np.abs((P - cp) @ np.array([0, 0.8, -0.6])) < 0.016), C(0.52, 0.14, 0.11))
         put(isp('tag'), C(0.70, 0.70, 0.66))
+    elif name == 'war_dog':
+        # the reverse brindle (a dark dog flecked with red fawn, the common catch-dog coat): fine broken streaks, never a tiger's
+        # bands: the streak runs down the ribs, a fine noise cuts it into flecks, and only a third of it shows fawn
+        DARK, FAWN, WHITE = C(0.21, 0.15, 0.11), C(0.47, 0.31, 0.19), C(0.84, 0.81, 0.75)
+        wob = (lat2[q2[..., 0], q2[..., 1], q2[..., 2]] - 0.5) * 3.0
+        fine = lat[np.clip((P / 0.012 + 40).astype(int) % 80, 0, 79)[..., 0], np.clip((P / 0.012 + 40).astype(int) % 80, 0, 79)[..., 1],
+                   np.clip((P / 0.012 + 40).astype(int) % 80, 0, 79)[..., 2]]
+        put(covered, DARK)
+        streak = np.sin(y * (2 * math.pi / 0.032) + wob + z * 5.0) + (fine - 0.5) * 1.6 > 0.55
+        put(covered & streak & ~isp('muzzle', 'ear'), FAWN)
+        put(isp('muzzle') | (isp('head') & (N[..., 2] < -0.2)), C(0.14, 0.11, 0.09))      # the dark mask
+        put(isp('ear'), C(0.18, 0.13, 0.10))
+        # the white chest: the front of the body between the forelegs, from the throat to the brisket, and up the belly's front
+        front = (N[..., 1] < -0.25) & (np.abs(x) < 0.075) & (z > brisket - 0.04) & (z < wh - 0.08) & (y < -bl / 2 + 0.16)
+        put(covered & ~legs & ~head & front, WHITE)
+        put(isp('neck') & (N[..., 2] < -0.5) & (np.abs(x) < 0.05), WHITE * 0.97)           # up the throat
+        put(isp('barrel', 'chest') & (N[..., 2] < -0.6) & (y < 0.05), WHITE * 0.95)        # the belly's front
+        put(isp('leg', 'paw') & (z < 0.10) & (y < 0), WHITE * 0.95)                       # the white forefeet
+        put(isp('muzzle') & (nose_d < 0.022), C(0.07, 0.06, 0.06))
+        put(eye_d < a['eyes'], C(0.30, 0.18, 0.08))
+        # the old scar on the left shoulder: a pale line where the hair grew back white
+        s0, _ = seg_dist(P, np.array([0.11, -0.20, wh - 0.06]), np.array([0.12, -0.13, wh - 0.17]))
+        put(isp('shoulder', 'chest') & (x > 0.06) & (s0 < 0.007), C(0.74, 0.62, 0.52))
+        # the cut collar: wide, faded blaze orange, its edges dark with dirt; the brass plate under the throat
+        cp = np.array([0.0, a['neck'][0][0] + (a['neck'][1][0] - a['neck'][0][0]) * a['dogcollar'],
+                       a['neck'][0][1] + (a['neck'][1][1] - a['neck'][0][1]) * a['dogcollar']])
+        cd_ = np.abs((P - cp) @ np.array([0, 0.8, -0.6]))
+        put(isp('neck') & (cd_ < a['cutcollar']), C(0.78, 0.37, 0.11))
+        put(isp('neck') & (cd_ < a['cutcollar']) & (cd_ > a['cutcollar'] - 0.006), C(0.36, 0.18, 0.08))
+        put(isp('tag'), C(0.72, 0.58, 0.28))
     if a.get('labmark') and 'labplate' in pix:
         k = b.marks['labk']; cy = b.marks['collar'][1]
         put(isp('neck') & (np.abs(y - cy) < 0.035 * k), C(0.13, 0.14, 0.13))         # the collar's band
@@ -1020,7 +1067,7 @@ GAITS = {'walk': {('H', 1): 0.0, ('F', 1): 0.25, ('H', -1): 0.5, ('F', -1): 0.75
 STRIDE = {'feral_bull': (0.55, 15, 55, 38, 1.5, 4, 1.5, 6), 'camelops': (0.5, 20, 60, 44, 1.2, 3, 4.0, 8),
           'mountain_lion': (0.62, 18, 50, 40, 0.5, 1, 0.0, 6), 'feral_hog': (0.5, 18, 50, 36, 1.0, 3, 0.0, 14),
           'coyote': (0.5, 20, 58, 44, 0.9, 2, 0.0, 6), 'dire_wolf': (0.6, 18, 52, 40, 0.8, 2, 0.0, 5),
-          'feral_dog_shepherd': (0.6, 18, 52, 40, 0.8, 2, 0.0, 10), 'cave_hyena': (0.6, 16, 50, 36, 0.9, 4, 0.0, 6),
+          'feral_dog_shepherd': (0.6, 18, 52, 40, 0.8, 2, 0.0, 10), 'war_dog': (0.6, 17, 50, 38, 0.8, 2, 0.0, 6), 'cave_hyena': (0.6, 16, 50, 36, 0.9, 4, 0.0, 6),
           'short_faced_bear': (0.55, 16, 48, 34, 1.4, 3, 3.0, 2), 'ground_sloth': (0.68, 11, 36, 26, 0.8, 2, 2.5, 4),
           'sabre_tooth': (0.62, 16, 48, 38, 0.6, 1, 0.0, 3), 'american_lion': (0.62, 18, 50, 40, 0.7, 1, 0.0, 6),
           'ancient_bison': (0.58, 13, 44, 30, 1.6, 4, 1.5, 6), 'ice_age_horse': (0.6, 20, 60, 44, 1.2, 4, 0.0, 8)}

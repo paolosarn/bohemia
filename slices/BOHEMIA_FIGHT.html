@@ -8908,6 +8908,7 @@ function standingSheets() {
     const L = lookOf(v); if (!L || !L.file) return;
     rigLater('fight_rig/' + L.file);
     if (L.guns && v.weapon && FIGHT.isGun(v.weapon)) rigLater('fight_rig/' + L.guns);
+    const dk = v.belt && !v.dogOut ? dogLook(v.belt) : null; if (dk) rigLater('fight_rig/' + DB.rig.looks[dk].file);   /* __ONE_DOG_ONE_BODY__: the dog on his belt, ready before he lets it go */
   });
 }
 /* ==== __THE_GROUND_AT_WHAT_THE_GLASS_SHOWS__ (COMBAT FIVE 11/27/26, VAMILY rule 484 as amended; Paolo 11/27: 'combat keeps crashing,
@@ -13113,7 +13114,20 @@ const DIR8 = ['S', 'SE', 'E', 'NE', 'N', 'NW', 'W', 'SW'];
 /* a grid direction to the facing row: south is down the glass, east is right, the rig's camera faces north */
 function dirOf(ddx, ddy) { return (Math.round(Math.atan2(ddx, ddy) / (Math.PI / 4)) % 8 + 8) % 8; }
 /* a beast wears its rig model (ours.beast_rig_looks: the redone dire wolf, the cave hyena, the feral shepherd); a man his look */
-function rigBeast(v) { if (!v.beast) return null; const m = DB.ours.beast_rig_looks ? DB.ours.beast_rig_looks.value[v.kind] : null; return DB.rig.looks[m] || DB.rig.looks.beast_dire_wolf; }
+function rigBeast(v) { if (!v.beast) return null; const m = dogLook(v.dog) || (DB.ours.beast_rig_looks ? DB.ours.beast_rig_looks.value[v.kind] : null); return DB.rig.looks[m] || DB.rig.looks.beast_dire_wolf; }
+/* ==== __ONE_DOG_ONE_BODY__ (DOGS ONE 12/15, ask row 1205, Paolo: 'also the dogs are weird bro they look like a coyote but when they
+   attack they look like a dog its buggy and ugly asf man'). MEASURED from his late save, every draw of a dog he let go logged by its
+   sheet: standing it was ANIMATION's 10/23 idle (slices/rig_idles, rendered from the OLD feral dog, the Khronos fox's mesh stretched:
+   a coyote), every move the 11/3 mutt of its own body; and it was the wild pack's own sheet (kind wardog -> beast_feral_dog_shepherd,
+   the Feral Dogs he fights). NOW a dog of HIS wears its own row's look (records/target/bb/hounds.json dogs[].look.fight: the war dog,
+   reference/models/bohemia/own_body/war_dog.glb), and every picture of it (the fight sheet, its idles, the camp, the icon) comes out of
+   that one model (tools/bohemia_dogs_one_one_dog_one_body.py); the wild dogs keep theirs. A row with no look of its own, or a look not
+   in the fight's index, falls back to its kind as before. Gate: gates/one_dog_one_body_gate.js ==== */
+function dogLook(id) {
+  const row = id && FIGHT.dogRow ? FIGHT.dogRow(typeof id === 'object' ? id.id : id) : null, f = row && row.look && row.look.fight;
+  const k = f ? String(f).split('/').pop().replace(/\.webp$/, '') : null;
+  return k && DB.rig && DB.rig.looks[k] ? k : null;
+}
 /* AN ANIMAL IS DRAWN AS TALL AS IT STOOD (BESTIARY 11/17, rule 458(b), ask row 638; Paolo on THE COLUMBIAN MAMMOTH: 'Make it not so
    big this shit bigger than the empire state building'). MEASURED: every beast's model is at its size in metres against the man's
    (side on, the mammoth stands 2.3 men, the long-horned bison 1.4, the short-faced bear 1.0), but the fight looks down on them, and
@@ -13122,7 +13136,7 @@ function rigBeast(v) { if (!v.beast) return null; const m = DB.ours.beast_rig_lo
    sheet (three quarters): its tallest facing now stands as tall against a man as the animal stood in life (the mammoth 2.3 men, a
    little over twice a man at four metres), the herd's sizes to each other untouched. Men are never scaled (rule 21) */
 function bodyK(v) { if (!v || !v.beast) return 1; const n = DB.newEnemies && DB.newEnemies.numbers && DB.newEnemies.numbers.beast_draw; if (!n || !n.value || !(n.value.scale > 0)) return 1;
-  const key = v.look_key || (DB.ours.beast_rig_looks ? DB.ours.beast_rig_looks.value[v.kind] : null), by = n.value.by_look || {};   /* 11/18: the animals whose picture stood off its height on its own number */
+  const key = v.look_key || dogLook(v.dog) || (DB.ours.beast_rig_looks ? DB.ours.beast_rig_looks.value[v.kind] : null), by = n.value.by_look || {};   /* 11/18: the animals whose picture stood off its height on its own number */
   const cx = v.beastChamp && n2() ? n2() : 1;   /* __THE_BEAST_GROWS_WITH_YOU__ (rule 637(c)): the champion of its kind stands bigger than the rest */
   return (by[key] > 0 ? by[key] : n.value.scale) * cx;
   function n2() { const w = DB.newEnemies.numbers.wild_scale; return w && w.value && +w.value.draw_x > 0 ? +w.value.draw_x : 0; } }

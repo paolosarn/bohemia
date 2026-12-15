@@ -4438,6 +4438,49 @@
    "rig": "records/target/combat/rig/boss_cold_0/rig.json",
    "own_kit": true,
    "dressed": "BOSSES FOUR [the cold's own body] 12/6: his own pieces on his model (tools/bohemia_bosses_the_cold_body_12_6_26.py)"
+  },
+  "beast_war_dog": {
+   "file": "beast_war_dog.webp",
+   "w": 92,
+   "h": 93,
+   "foot": [
+    46,
+    72
+   ],
+   "height_m": 0.667,
+   "kind": "beast",
+   "rig": "records/target/combat/rig/beast_war_dog/rig.json",
+   "clips": {
+    "stand": [
+     0
+    ],
+    "walk": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "bite": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "hit": [
+     13,
+     14
+    ],
+    "fall": [
+     15,
+     16,
+     17
+    ]
+   },
+   "by": "DOGS ONE [one dog, one body] 12/15 (ask row 1205): his war dog, its own model (reference/models/bohemia/own_body/war_dog.glb) through BEASTS 2's pipe, tools/bohemia_beasts_every_beast_its_own_body.py war_dog"
   }
  },
  "faces": {

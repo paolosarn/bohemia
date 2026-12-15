@@ -139,6 +139,12 @@
 "fill": 0.153,
 "packedMB": 7.57
 },
+"beast_war_dog.webp": {
+"bytes": 118038,
+"decodedMB": 4.7,
+"fill": 0.317,
+"packedMB": 1.8
+},
 "boss_barber_0.webp": {
 "bytes": 253894,
 "decodedMB": 18.86,
@@ -1599,8 +1605,8 @@
 }
 },
 "totals": {
-"decodedMB": 5265.4,
-"packedMB": 1097.2,
-"sheets": 266
+"decodedMB": 5270.1,
+"packedMB": 1099.0,
+"sheets": 267
 }
 }

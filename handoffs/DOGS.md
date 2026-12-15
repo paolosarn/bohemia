@@ -1,4 +1,28 @@
 # DOGS -- the handoff block (written only by DOGS, newest first). The chat answers to 'dogs 1'. VAMILY rules 603 and 630, ask rows 1050 and 1105.
+DOGS ONE (ask row 1205, the 12/15 round): 12/15 (12/15r) LATEST -- BUILD 12/15r - ONE DOG, ONE BODY, BUILT, NOT YET SEEN.
+Record: records/BOHEMIA_DOGS_ONE_ONE_DOG_ONE_BODY_12_15_26.md. Gate: ONE DOG, ONE BODY (gates/one_dog_one_body_gate.js + its hook
+gates/one_dog_one_body_hook.js, in the suite, ~4 min). Tool: tools/bohemia_dogs_one_one_dog_one_body.py. Paolo: 'the dogs are weird bro
+they look like a coyote but when they attack they look like a dog its buggy and ugly asf man'.
+(1) REPRODUCED from his late save (road fight, LET GO, AUTO, every draw of the dog logged by sheet): standing it drew
+  slices/rig_idles/beast_feral_dog_shepherd_beast.webp (ANIMATION's 10/23 idles, rendered from the OLD fox-mesh feral dog: a coyote), every
+  move slices/fight_rig/beast_feral_dog_shepherd.webp (BEASTS 2's 11/3 mutt of its own body). And his dog WAS the wild Feral Dogs' sheet
+  (kind wardog -> ours.beast_rig_looks). The dire wolf and the cave hyena had the same old-model idles.
+(2) NOW: his dog is its own animal, a CATCH DOG (pit-and-bulldog cross, reverse brindle, white chest and forefeet, rose ears, thin tail,
+  faded blaze-orange cut collar, a shoulder scar): 'war_dog' in tools/bohemia_beasts_every_beast_its_own_body.py (model, coat, stride,
+  flop='both') -> reference/models/bohemia/own_body/war_dog.glb -> slices/fight_rig/beast_war_dog.webp (stand/walk/bite/hit/fall),
+  slices/rig_idles/beast_war_dog_beast.webp (idles from the same posed model), slices/camp_dog/beast_war_dog_rest.webp
+  (tools/bohemia_camp5_the_dog_at_rest.py --dog war_dog; its pack now keeps every dog), slices/market_icons/a_guard_dog.png (icon tool
+  re-run). hounds.json guard_dog look.fight/model/breed. BOHEMIA_FIGHT.html __ONE_DOG_ONE_BODY__ dogLook(): a dog of his wears its row's
+  look (rigBeast, bodyK), its sheet asked for while on the belt (standingSheets). The wild mutt, dire wolf and cave hyena idles re-rendered
+  from their own bodies (same tool, `idles feral_dog_shepherd,dire_wolf,cave_hyena`). The map draws no dog (measured).
+(3) WARNING for whoever packs idles: tools/bohemia_animation_everybody_idles.py pack WIPES slices/rig_idles and repacks from local renders
+  (not in git): never run it on a box that has not rendered every look; use this lane's tool's `pack <beast>` for one beast.
+GATES: ONE DOG, ONE BODY 7/0 (live, rebased on 5b363a56e; --plant wild red live, coyote and idle red), DEMO BUILD 25/0, PAGES PUBLISH
+  31/0, THE SHEETS ARE PACKED 4/0; on 423c68191: THE DOG FIGHTS LIKE BATTLE BROTHERS 14/0, THE DOG FOR SALE 12/0, THE FIGHT HOLDS WHAT IT
+  DRAWS 6/0, A SHEET IS READ ONCE 4/0, EVERYBODY IDLES 39/2 (main 38/3, men's legs), THE DOG BY THE FIRE 10/1 (red on main too, CAMP's
+  night watch leg). Run the live gates one at a time: three browsers at once on this box turned three of them red that are green alone. NEXT: nothing owed on 1205 unless his play shows a break. Not done, named: a VOTE card for the breed (rule 580: his
+  look choice; the catch dog is the decided default, the record says why); the coyote and every other beast with no idles still stands
+  as its still (the idle gate's P1 lists them, red on main before this).
 DOGS THREE (session_01GKDyuvuq73YYKvyqiX8axF): 12/12 (za) LATEST -- BUILD 12/12za - THE KENNELS SELL DOGS, BUILT, NOT YET SEEN.
 Record: records/BOHEMIA_DOGS_THREE_EVERY_KENNEL_SELLS_DOGS_12_12_26.md. Gate: EVERY KENNEL SELLS A DOG (gates/every_kennel_sells_a_dog_gate.js,
 in the suite, ~4 min). Rule 630 as corrected ('there are kennels in the city... I've seen like 5, 4, 3'), 603, 550, 499(f)(h), 210, 625.
