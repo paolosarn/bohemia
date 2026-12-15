@@ -26,7 +26,8 @@ mine, the same swing), G3 was mine (the per-frame cap counted a frozen frame red
 TOOLS: tools/bohemia_smooth_one_measure.js (every drawImage per frame, held drawings, the glass recorded), tools/bohemia_smooth_one_ab.js
 (the cost, old and new in turns), tools/bohemia_smooth_one_strip.js (one man frame by frame), tools/bohemia_smooth_one_recording.js
 (+ _crop.py: the glass recorded old then new, the busiest person cropped, animated webp to watch).
-NEXT (in order): (1) STEP TWO, the rig's own in-betweens for the fight's walk (10 px between keys), aim, swing, hit (6 to 11) and fall
+NEXT (in order; 12/15zh note: the melee idles live in slices/BOHEMIA_FIGHT.html meleeDraw, which GRIP ONE (ask 1225, weapons in the
+hands, two-handed poses) is rebuilding now: one system, one session, so (2) waits until GRIP ONE ships): (1) STEP TWO, the rig's own in-betweens for the fight's walk (10 px between keys), aim, swing, hit (6 to 11) and fall
 (44): render the clips on ONES from tools/bohemia_combat_the_fight_wears_the_rig.py render (Blender 4.2 venv), the company's looks
 first, the body sheets held by facing (MEMORY ONE's NEXT) so the 200 MB budget holds; (2) the melee idles (rig_melee) through the
 table; (3) the fires and lamps (6 a second: camp fireKey, the fight's camp kit, neon, freeway corners) and the march acts; (4) the
