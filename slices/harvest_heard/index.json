@@ -1,0 +1,32 @@
+{
+ "_readme": "THE HARVEST IS HEARD, WHAT THE GAME READS (HARVEST SOUNDS ONE 12/15/26, VAMILY rule 648(f)): each sound's file, where its 0 is in the file (at_s), its length, its give one beat after its 0 (give_s) and where the give really is in the decoded file (give_dec_s), and the gain (db) that lands its loudest 100 ms at its mark after the game's own compressor and brickwall (tools/bohemia_harvest_sounds_one_level.js). Made by tools/bohemia_harvest_sounds_one.py from physical models; no recording, no voice.",
+ "made": "12/15/26",
+ "chain": "MUS.audio: compressor -14 dB 6:1 knee 8 2 ms/120 ms, brickwall -5 dB 20:1 1 ms/80 ms",
+ "beat_s": 0.5,
+ "voices": {
+  "harvest_open": {
+   "file": "open.mp3",
+   "at_s": 0.04,
+   "dur_s": 2.45,
+   "give_s": 0.5,
+   "mark": -16,
+   "db": -11.2,
+   "heard": -16,
+   "peak": -4.54,
+   "give_dec_s": 0.5396,
+   "len_dec_s": 2.49
+  },
+  "harvest_joint": {
+   "file": "joint.mp3",
+   "at_s": 0.04,
+   "dur_s": 2.3,
+   "give_s": 0.5,
+   "mark": -15,
+   "db": -9.79,
+   "heard": -15,
+   "peak": -3.5,
+   "give_dec_s": 0.5421,
+   "len_dec_s": 2.34
+  }
+ }
+}

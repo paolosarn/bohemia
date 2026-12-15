@@ -1,3 +1,10 @@
+HARVEST SOUNDS ONE (harvest-sounds-one): session_01GKDyusHHq8GCEqZVp8M4Wc, 12/15 LATEST -- block handoffs/HARVEST_SOUNDS.md. VAMILY rule 648(f),
+ask row 1207 (Paolo 12/15: 'during the harvesting shit i need 2 hear like 2 of the uglist most uncomfortable meat harvesting sounds possible
+please'). BUILD 12/15v - THE HARVEST IS HEARD: two sounds made from the physics of wet meat, hide, bone, cartilage and steel (no recording,
+no noise): THE KNIFE'S FIRST OPENING on the tape's OPEN and A JOINT PARTING on QUARTER, each a one-beat pause and the give ON the next beat
+(4 ms off, measured from his late save on the three glasses), mixed with the music where a blow sits. Two VOTE cards. Gate THE HARVEST IS
+HEARD 9/0 (planted reds bite). TAB: RUN (a harvest), VOTE.
+
 GROUND ONE (ground-one): 12/15 LATEST -- block handoffs/GROUND.md. VAMILY rule 658, ask row 1206 (Paolo 12/15 over TOBIAS PIKE saying 'This is
 it. Plant it.' on WATER 1, POWER 0, FOOD 1, HELD BY ANARCHISTS: 'bro how are you going to tell me this is it when its dogshit... thse pretend
 asss numbers anyway'). BUILD 12/15t - NO MOUTH PRAISES BAD GROUND, SEEN IN PICTURES AT THE THREE SIZES FROM HIS LATE SAVE AND A FRESH START:

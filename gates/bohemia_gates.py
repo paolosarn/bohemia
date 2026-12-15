@@ -12374,6 +12374,17 @@ GATES = [
      "the man, a dog struck at most half as often a round as a man and never zero; beside a man nobody can hurt and a hurt dog he bites "
      "the dog (a weight, Battle Brothers' TargetAttractionMult 0.1, never a wall); his own LET GO works whenever he likes. --plant (the "
      "old moment, no preference) and --plant-wall (the old wall) each red. About 15 s", False),
+    ('THE HARVEST IS HEARD', ['node', 'gates/the_harvest_is_heard_gate.js'],
+     "HARVEST SOUNDS ONE 12/15, VAMILY rule 648(f), ask row 1207 (Paolo 12/15: 'during the harvesting shit i need 2 hear like 2 of the "
+     "uglist most uncomfortable meat harvesting sounds possible please'). S1 the two sounds (the knife's first opening, a joint parting) "
+     "decoded 2 to 3 s, the give 500 ms after each sound's 0 within 15 ms, the loudest 100 ms through the game's chain within 1 dB of -16 and "
+     "-15, the peak under -1, the pause 6 dB or more under the give; S2 not sand (median spectral flatness under 0.15, the noise recipe 0.46); "
+     "S3 the alpha and the demo load the player and the one BOHEMIA_SFX door asks it first, the end screen posts on OPEN and QUARTER; S4 the "
+     "end screen alone posts both once, in order, 2,000 ms apart; S5 his late save, a hog fight won, HARVEST and START tapped where drawn: "
+     "the shell played both, ready before the end screen, each give within 40 ms of the tape's next beat (--glass=all: the phone upright, "
+     "sideways and the laptop); S6 two open sound cards in the VOTE tab, each its own file, still true, their pages play both on a phone and "
+     "a laptop. PLANTED --plant=sand|silent|offbeat|vote each red. Record records/BOHEMIA_HARVEST_SOUNDS_ONE_THE_HARVEST_HEARD_12_15_26.md. "
+     "About 2 min", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).
