@@ -42,6 +42,19 @@
    with the song; never an outline. THE FINDS ARE THINGS: each pops out of the thing as its own icon (the top bar's own supply
    pictures), flies into the phone's bag; at the end THE HAUL lies laid out on the ground and in the phone's wells (Battle Brothers'
    loot screen first), and TAKE IT ALL sends each up into the top bar's count, one a beat.
+   SCAVENGE THREE, 12/15/26 (ask rows 1178 and 1179; record records/BOHEMIA_SCAVENGE_THREE_ONE_CLEAN_SCREEN_EVERY_MAN_ON_THE_GROUND_12_15_26.md;
+   gate gates/the_scavenge_screen_is_clean_gate.js). PAOLO 12/15, his phone: 'look at this ai horeshit slop on the phone bro!!!! ur
+   leaking ai slop man wtffff' (three dots and X2, HOUSE 0 / GROUND 0 / CAR 1, THE BAG, ammo and a bottle over LEAVE); his laptop:
+   'look at how fucking one of my guys are invisible on this shit bro wtf!!!' (his second man not drawn, the first giant on the roofs).
+   THE PHONE'S PAGE IS ONE CLEAN SCREEN: a row says what a press does and how many are left ('SEARCH A HOUSE', '2 LEFT'), the row a
+   man plays says what his thumb does now; FOUND is one well for every lit thing on the block, a find lands in its well and never
+   leaves it; LEAVE stands alone at the foot; the strip of dots and the combo's number are gone (the beat is seen on the dial over the
+   man). Every word by id (slices/bohemia_scavenge_words.js, law 18). __EVERY_MAN_ON_THE_GROUND__: every man of the company the board
+   deals is drawn, on open ground with nothing raised in front of him (the board is drawn flat, so a house south of him painted under
+   his feet and he read as stood on its roof), his whole body on the glass and clear of the phone, gathered on the view the glass
+   shows (a knot gathered on an earlier view lost the men the next view moved off the glass, and when every man was lost the first
+   was put back on the fight's deploy tile, a roof at the board's edge: his picture), and at THE FIGHT'S OWN SIZE: MAN_ROWS rows of
+   his own ground, never under half the fight's idle man (slices/BOHEMIA_FIGHT.html rigScale, rule 288(b)).
    ============================================================================ -->
 <style>
 @font-face{font-family:BohemiaCasing;src:url(fonts/BohemiaCasing-Regular.woff2) format('woff2');font-display:swap}
@@ -60,6 +73,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
 <div id="wait"><b></b></div>
 <script src="../engine/bohemia_dial.js"></script>
 <script src="bohemia_scavenge_game.js"></script>
+<script src="../engine/bohemia_money_words.js"></script>
+<script src="bohemia_scavenge_words.js"></script>  <!-- SCAVENGE THREE 12/15 (ask row 1178, rule 644): the phone's words by id -->
 <script src="bohemia_sheets.js"></script>  <!-- PLUMBER 14 12/4 __THE_SHEET_SHIPS_ONCE__ (rule 512): his men from their fight sheets' atlases -->
 <script>
 (function () {
@@ -70,18 +85,26 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
      dial, the beats) */
   var cv = document.getElementById('g'), g = cv.getContext('2d'), cvB = document.getElementById('bg'), cvM = document.getElementById('mid'), gM = cvM.getContext('2d');
   var cvD = document.getElementById('dim');   /* SCAVENGE ONE: the dusk over the block, with a hole of torchlight at every lit thing (painted when a spot changes) */
-  var MAN = 100 / 98;                             /* the man's sheet px to css px: 98 painted px = a 1.72 m man at ~100 css (the fight's) */
+  /* __EVERY_MAN_ON_THE_GROUND__ (SCAVENGE THREE 12/15, ask row 1179): THE MAN AT THE FIGHT'S OWN SIZE. The fight draws a man MAN_ROWS
+     rows of his own ground at every zoom, never under half its idle man (slices/BOHEMIA_FIGHT.html rigScale and MAN_ROWS, rule 288(b);
+     the 9/21 'the person may not grow with the ground' in its newest form), his sheet's ruler (98 painted px, a 1.72 m man) drawn that
+     tall, whole sheet pixels where it is close (ART_SNAP). This is the fight's own board, so he stands here as he stands there: he was a
+     fixed 100 points whatever the ground, giant on a far-out board. S.manK: css px per sheet px, set with the view. */
+  var MAN_ROWS = 1.8, MAN_FLOOR = 49, RULER = 98, ART_SNAP = 0.06;
+  function manPx(V) { V = V || S.view; return V ? Math.max(MAN_ROWS * V.Th, MAN_FLOOR) : 100; }
+  function scaleSet(V) {
+    var want = manPx(V) * DPR / RULER, whole = Math.round(want), k = whole >= 1 && Math.abs(want / whole - 1) < ART_SNAP ? whole / DPR : want / DPR;
+    if (S.manK === k) return; S.manK = k; S.cels = {}; S.cutWant = {}; S.cutQ = []; }
   var AGAIN = false;
   var FAR_MS = 120;                               /* an ear this far away (ms, as the phone reports it) is a Bluetooth one */
   var AHEAD = 170;                                /* ms a sound is booked before it is heard (the look-ahead; a slow frame never moves a note); a far ear
                                                      needs more: ahead() */
   var CLK = { t0: performance.now(), bm: R.BEAT_MS, src: 'own' };   /* a bar's ONE on this page's clock, a beat in ms, whose beat it is */
-  var GOOD = { medicine: 'MEDS', food: 'FOOD', battery: 'BATTERY', tape: 'TAPE', ammo: 'ROUNDS' };
   /* SCAVENGE ONE (rule 634(c)): A FIND IS A THING. Each find is drawn as the game's own supply picture (slices/supply_icons/, the very
      pictures the top bar counts with: bohemia_ui_materials.js packIcon), and goes up into that count (its data-f) at THE HAUL */
   var ICON = { medicine: 'meds', food: 'food', battery: 'batteries', tape: 'tape', ammo: 'rounds' };
-  var KIND_WORD = { house: 'HOUSE', ground: 'GROUND', car: 'CAR' };   /* the phone's rows (draft:true) */
-  var PHONE_WORDS = { bag: 'THE BAG', haul: 'THE HAUL', take: 'TAKE IT ALL', leave: 'LEAVE', none: 'NOTHING. FOUR HOURS FOR NOTHING.' };   /* draft:true */
+  /* SCAVENGE THREE (ask row 1178, rule 644): the phone's words, by id (slices/bohemia_scavenge_words.js); never a bare number */
+  var SW = window.BohemiaScavengeWords || { say: function (id) { return ''; }, left: function () { return ''; } };
   function iconUrl(got) { return new URL('supply_icons/' + (ICON[got] || got) + '.png', location.href).href; }
   var ICONS = {};
   function iconImg(got) { var k = ICON[got] || got; if (ICONS[k]) return ICONS[k]; var im = new Image(); im.decoding = 'async'; im.src = iconUrl(got); ICONS[k] = im; return im; }
@@ -95,6 +118,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
     finds: [], log: [], err: null, done: null, sheets: {}, pkg: 1, bakeMs: 0, seed: 7, song: null, clk: CLK,
     cels: {}, slow: [], booked: [], gap: 0, combo: 0, best: 0, offs: [], lag: 0, lag0: 0, first: true, lat: 0, heard: 0, nextBeat: 0, tags: [], pop: null, hop: null, fade: null, hold: null,
     phone: false, phoneR: null, thumbs: {}, bag: [], pops: [], icons: [], haul: null, haulWhy: null, taking: false,   /* SCAVENGE ONE */
+    manK: null,   /* SCAVENGE THREE: css px per sheet px (scaleSet) */
     perf: { n: 0, work: 0, worst: 0, over20: 0, over34: 0, gap: 0 } };
   window.SCAV = S;
   try { var l0 = +localStorage.getItem('boh.scav.lag'); if (l0 === l0) S.lag0 = S.lag = R.lagOf([], l0); } catch (e) {}   /* what his last visit learned of his lag */
@@ -199,7 +223,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
   function size() {
     DPR = Math.min(3, window.devicePixelRatio || 1); W = window.innerWidth; H = window.innerHeight;
     [cv, cvB, cvM, cvD].forEach(function (c) { c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); }); S.bgFor = null; S.midFor = null;
-    if (S.celsDpr !== DPR) { S.cels = {}; S.celsDpr = DPR; }   /* __THE_LOT_IS_BAKED_WHILE_HE_READS__: a man's cut drawing depends on the pixels only (MAN * DPR) */
+    if (S.celsDpr !== DPR) { S.cels = {}; S.celsDpr = DPR; S.manK = null; }   /* __THE_LOT_IS_BAKED_WHILE_HE_READS__: a man's cut drawing depends on the pixels (S.manK * DPR) */
   }
   /* ---- THE PHONE (SCAVENGE ONE, screen law 16): the game's controls live on THE phone. In the game the phone is the top page's
      (the shell's: slices/bohemia_phone.js draws it once, for the map, the town and the fight); on the bench this page draws its own
@@ -229,14 +253,20 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
     if (PH) S.phone = true;
     return PH;
   }
-  /* what the phone's page shows (it repaints only when this changes) */
+  /* what the phone's page shows (it repaints only when this changes). SCAVENGE THREE (ask row 1178): every row is a thing he understands
+     at a glance, whole lines by id: what a press sends a man to do and how many are left ('SEARCH A HOUSE', '2 LEFT'); the row a man is
+     on says what his thumb does now ('TAP ON THE BEAT'); FOUND holds one well for each lit thing on the block (one thing or nothing a
+     thing), so a find lands in a well that is already there and nothing ever spills onto LEAVE. No beat strip, no combo number. */
   function phoneView() {
+    var A = S.act;
     var rows = ['house', 'ground', 'car'].map(function (k) {
-      var all = S.spots.filter(function (s) { return s.kind === k; }), left = all.filter(function (s) { return s.state === 'open'; }).length;
-      return { k: k, name: KIND_WORD[k], left: left, all: all.length, on: !!(S.act && S.act.spot.kind === k), thumb: S.thumbs[k] || null }; });
-    var bag = S.bag.map(function (r) { return { got: r.got, zone: r.zone, name: GOOD[r.got] || r.got, icon: iconUrl(r.got) }; });
-    return { phase: S.phase, rows: rows, act: !!(S.act && S.act.phase === 'phrase'), combo: S.combo, finds: bag, haul: S.phase === 'haul', taking: !!S.taking,
-      taken: S.haul ? S.haul.map(function (h) { return !!h.flown; }) : null, bagWord: PHONE_WORDS.bag, haulWord: PHONE_WORDS.haul, takeWord: PHONE_WORDS.take, leaveWord: PHONE_WORDS.leave, noneWord: PHONE_WORDS.none };
+      var all = S.spots.filter(function (s) { return s.kind === k; }), left = all.filter(function (s) { return s.state === 'open'; }).length, on = !!(A && A.spot.kind === k);
+      return { k: k, all: all.length, left: left, on: on, thumb: S.thumbs[k] || null, say: SW.say('scav.row.' + k),
+        sub: on ? SW.say(A.phase === 'phrase' ? 'scav.now.' + k : 'scav.going') : SW.left(left) }; });
+    var bag = S.bag.map(function (r) { return { got: r.got, zone: r.zone, name: r.got, icon: iconUrl(r.got) }; });
+    return { phase: S.phase, rows: rows, act: !!(A && A.phase === 'phrase'), finds: bag, slots: Math.max(bag.length, S.spots.length), haul: S.phase === 'haul', taking: !!S.taking,
+      taken: S.haul ? S.haul.map(function (h) { return !!h.flown; }) : null, foundWord: SW.say('scav.found'), haulWord: SW.say('scav.haul'), takeWord: SW.say('scav.take'),
+      leaveWord: SW.say('scav.leave'), noneWord: SW.say('scav.haul.none'), waitWord: S.phase === 'baking' ? SW.say('scav.wait') : '' };
   }
   function phoneSet() { var P = phoneAsk(); if (P) try { P.set(phoneView()); } catch (e) {} }
   /* a picture of each thing to search, cut from this very board (the phone's rows show the real door, car and heap, never a symbol) */
@@ -254,12 +284,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
       if (k === 'ground') { var im = heapOf(s); if (im && im.complete && im.naturalWidth) { var sc = c.width / aw * S.tw / ART_TILE; x.drawImage(im, (s.x + 0.5 - x0) * S.tw * c.width / aw - im.naturalWidth * sc / 2, (s.y + 0.78 - y0) * S.th * c.height / ah - im.naturalHeight * sc, im.naturalWidth * sc, im.naturalHeight * sc); } }
       try { S.thumbs[k] = c.toDataURL('image/png'); } catch (e) {} });
   }
+  /* the ground's zoom for this glass and this board (it does not hang on where the view looks: the warm bake cuts the men at it) */
+  function tOf(B, AR) {
+    var portrait = H > W * 1.15, T = portrait ? Math.max(44, Math.min(96, W / 6.4)) : Math.max(44, Math.min(96, Math.sqrt(W * H / (70 * AR))));
+    return Math.max(T, W / B.w, H / (B.h * AR));   /* cover */
+  }
   function makeView(B, focus) {
     /* THE GROUND COVERS THE GLASS (SCAVENGE ONE: no dark band under the board, no panel beside it): upright about six tiles across, on
        its side about seventy tiles of ground, and never less than the whole glass covered by the board (the ground may zoom; the man
-       stays the fight's ~100 point man). The view centres on the crew's knot and the lit things (focus), held inside the board. */
-    var portrait = H > W * 1.15, T = portrait ? Math.max(44, Math.min(96, W / 6.4)) : Math.max(44, Math.min(96, Math.sqrt(W * H / (70 * S.AR))));
-    T = Math.max(T, W / B.w, H / (B.h * S.AR));   /* cover */
+       stands MAN_ROWS rows of it, as in the fight: SCAVENGE THREE). The view centres on the crew's knot and the lit things (focus),
+       held inside the board. */
+    var T = tOf(B, S.AR);
     var cols = W / T, rows = H / (T * S.AR);
     var f = focus || R.centroid(B.crew);
     var vx = Math.max(0, Math.min(B.w - cols, f.x + 0.5 - cols / 2)), vy = Math.max(0, Math.min(B.h - rows, f.y + 0.5 - rows / 2));
@@ -270,6 +305,22 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
   function onGlass(x, y, pad) { var p = scr(x + 0.5, y + 0.5), P = S.phoneR || phoneRect(); pad = pad || 0;
     if (p.x < pad || p.y < pad + 30 || p.x > W - pad || p.y > H - pad) return false;
     if (P && p.x > P.l - 20 && p.x < P.r + 20 && p.y > P.t - 40 && p.y < P.b + 40) return false; return true; }   /* the phone's box, its corner either side */
+  /* __EVERY_MAN_ON_THE_GROUND__: a man is on the glass when ALL of him is: his feet to the top of his head, his shoulders' width, inside
+     the glass and clear of the phone's box (a tile's middle on the glass left a man's head under the phone or off the top) */
+  function manBox(px, py) { var f = feetOf(px, py), h = manPx(), w = h * 0.46; return { l: f.x - w / 2, r: f.x + w / 2, t: f.y - h, b: f.y + 5, h: h }; }
+  function manOnGlass(px, py, pad) {
+    var q = manBox(px, py), P = S.phoneR || phoneRect(); pad = pad || 0;
+    if (q.l < pad || q.r > W - pad || q.t < pad + 6 || q.b > H - pad) return false;
+    return !(P && q.r > P.l && q.l < P.r && q.b > P.t && q.t < P.b);
+  }
+  /* the tile under his feet (his feet stand 0.9 of a row down his tile: feetOf) */
+  function footTile(px, py) { return { x: Math.floor(px + 0.5), y: Math.floor(py + 0.9) }; }
+  /* open ground a man may stand on: passable, not raised, not a roof, not water or a car, and nothing raised in front of him (the board
+     is drawn flat and the men over it: a house south of him is painted under his feet and he reads as stood on its roof) */
+  function groundOk(B, x, y) {
+    var t = B.tiles[y] && B.tiles[y][x]; if (!(t && t.pass && !(t.lvl > 0) && !t.roof && !(t.cover && /(^|_)car(_|$)|trailer|shed|dumpster/i.test(t.cover)) && t.terr !== 'blocked' && t.terr !== 'water')) return false;
+    return R.groundFront ? R.groundFront(B, x, y) : true;
+  }
 
   /* ------------------------------------------------------------------ start */
   /* __THE_LOT_IS_BAKED_WHILE_HE_READS__ (PLUMBER 8, 11/17/26; rule 441(c), ask row 632: 'the scavenge opens on a blank screen for
@@ -283,7 +334,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
   function bakeAll(opts) {   /* the board, its ground's lightness and its men's drawings, ready to play */
     return bake(opts).then(function (b) {
       lumaOf(b.board, b.img, b.tw, b.th); b.luma = true;
-      try { size(); (b.board.crew || []).forEach(function (c) { var im = sheet(c.file), cut = function () { try { precut({ file: c.file, w: c.w, h: c.h }, [0], [0, CLIP.walk[0], CLIP.walk[3]]); } catch (e) {} };
+      try { size(); scaleSet({ Th: tOf(b.board, b.th / b.tw) * b.th / b.tw });   /* SCAVENGE THREE: cut at the size the view will draw him (the zoom hangs on the glass only) */
+        (b.board.crew || []).forEach(function (c) { var im = sheet(c.file), cut = function () { try { precut({ file: c.file, w: c.w, h: c.h }, [0], [0, CLIP.walk[0], CLIP.walk[3]]); } catch (e) {} };
         if (im.complete && im.naturalWidth) cut(); else im.addEventListener('load', cut); }); } catch (e) {}
       return b; });
   }
@@ -346,9 +398,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
         else S.view = keepV; }
       S.startT.wh = [W, H];
       S.spots = sp.map(function (s) { s.state = 'open'; return s; });
-      S.men = S.board.crew.map(function (c, i) { var k = knot[i]; return k ? { i: i, name: c.name, x: k.x, y: k.y, file: c.file, w: c.w, h: c.h, foot: c.foot, dir: k.dir, pose: 'stand', busy: false } : null; })
-        .filter(function (m) { return m && onGlass(m.x, m.y, -40); });
-      if (!S.men.length) S.men = S.board.crew.slice(0, 1).map(function (c, i) { return { i: i, name: c.name, x: c.x, y: c.y, file: c.file, w: c.w, h: c.h, foot: c.foot, dir: 0, pose: 'stand', busy: false }; });
+      /* __EVERY_MAN_ON_THE_GROUND__ (SCAVENGE THREE, ask row 1179): the knot is gathered LAST, on the view the glass now shows, and every
+         man the board dealt stands in it. Before, a knot gathered on an earlier view was kept after the view moved, the men it had put off
+         the glass were dropped (MEASURED from his late save, the phone on its side: 10 of 12 drawn at Homeless and at Trades), and with
+         every man dropped the first was put back alone on the fight's deploy tile (a roof at the board's edge: his laptop's picture). */
+      S.phoneR = phoneRect(); scaleSet(S.view); knot = gather(S.board, S.spots, S.board.crew.length);
+      S.men = S.board.crew.map(function (c, i) { var k = knot[i] || { x: c.x, y: c.y, dir: 0 }; return { i: i, name: c.name, x: k.x, y: k.y, file: c.file, w: c.w, h: c.h, foot: c.foot, dir: k.dir, pose: 'stand', busy: false }; });
       S.startT.placed = Math.round(performance.now() - tS);
       /* each man's drawings for the way he faces are cut AFTER the board is up, one a frame (never inside a phrase): the warm page cut his
          front pose while he read the sheet, and that stands in for the first few frames (never a slow press, never an old asset) */
@@ -400,27 +455,43 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
       out.push({ kind: 'ground', x: hx, y: hy, sx: hx, sy: hy, rough: true, heap: true, id: 'ground:' + hx + ',' + hy }); }
     return { sp: out, why: 'spots: heaps of rubble on open ground (' + out.length + ')' };
   }
-  function gather(B, sp, n) {
-    /* a man may stand by a fence, a bin, a pallet (a tile with low cover on it, as a fight lets him), never on a car */
-    var free = function (x, y) { var t = B.tiles[y] && B.tiles[y][x]; return !!(t && t.pass && !(t.lvl > 0) && !t.roof && !(t.cover && /(^|_)car(_|$)|trailer|shed|dumpster/i.test(t.cover)) && t.terr !== 'blocked' && t.terr !== 'water'); };
+  function gather(B, sp, n, taken) {
+    /* __EVERY_MAN_ON_THE_GROUND__ (SCAVENGE THREE): every man gets a place. A man stands on open ground (groundOk: nothing raised in
+       front of him, never on a roof, a car or a heap), his whole body on the glass and clear of the phone (manOnGlass), never on a man
+       (taken: men who already stand, a man at a spot). The knot is as before; when the glass is tight it closes up, then takes every
+       open tile on the glass nearest the heart, half a tile apart, and never drops a man. */
+    taken = taken || [];
     var busy = {}; sp.forEach(function (s) { busy[s.x + ',' + s.y] = 1; busy[s.sx + ',' + s.sy] = 1; (s.tiles || []).forEach(function (t) { busy[t[0] + ',' + t[1]] = 1; }); });
     var mid = R.centroid(B.crew); if (sp.length) { mid = { x: 0, y: 0 }; sp.forEach(function (s) { mid.x += s.sx; mid.y += s.sy; }); mid.x /= sp.length; mid.y /= sp.length; }
-    /* the knot's heart: the open tile nearest the middle of the doors that is not one of them */
+    /* the knot's heart: the open tile nearest the middle of the doors that is not one of them, a whole man there on the glass */
     var heart = null;
-    for (var y = 0; y < B.h; y++) for (var x = 0; x < B.w; x++) if (free(x, y) && !busy[x + ',' + y] && onGlass(x, y, 40)) { var d = Math.hypot(x - mid.x, (y - mid.y) * 1.2); if (!heart || d < heart.d) heart = { x: x, y: y, d: d }; }
+    [8, 0].some(function (pad) { for (var y = 0; y < B.h; y++) for (var x = 0; x < B.w; x++) if (groundOk(B, x, y) && !busy[x + ',' + y] && manOnGlass(x, y, pad)) { var d = Math.hypot(x - mid.x, (y - mid.y) * 1.2); if (!heart || d < heart.d) heart = { x: x, y: y, d: d }; } return !!heart; });
     if (!heart) heart = { x: Math.round(mid.x), y: Math.round(mid.y) };
     /* a sunflower out from the heart (the golden angle): men about two thirds of a tile apart, never on a door, a roof, a wall, water or
        a car, never under the phone; so they stand as a knot, never in a row or a column */
-    var r = R.rng((S.seed ^ 0x51ca) >>> 0), out = [], GA = 2.39996323, gap = 0.62, spin = r() * 6.283;
-    for (var i = 0; out.length < n && i < 400; i++) {
-      var rad = gap * Math.sqrt(i + 0.5) * 1.05, a = spin + i * GA;
-      var px = heart.x + Math.cos(a) * rad + (r() - 0.5) * 0.18, py = heart.y + Math.sin(a) * rad * 0.95 + (r() - 0.5) * 0.14;
-      var tx = Math.floor(px + 0.5), ty = Math.floor(py + 0.5);
-      if (!free(tx, ty) || busy[tx + ',' + ty] || !onGlass(px, py, 26)) continue;
-      if (out.some(function (m) { return Math.hypot(m.x - px, (m.y - py) * 1.3) < gap * 0.9; })) continue;
-      if (sp.some(function (s) { return Math.hypot(px - s.x, (py - s.y) * 1.3) < 0.95 || Math.hypot(px - s.sx, (py - s.sy) * 1.3) < 0.75
-        || (s.kind === 'ground' && Math.abs(px - s.x) < 0.66 && py - s.y > -1.0 && py - s.y < 0.6); })) continue;   /* never on the heap (his feet clear of its footprint), the car or the door he will be sent to */
-      out.push({ x: px, y: py, dir: 0 });
+    var r = R.rng((S.seed ^ 0x51ca) >>> 0), out = [], GA = 2.39996323, spin = r() * 6.283;
+    /* never on a man, and never straight behind one: a man 1.8 rows tall in front hides a mate less than a row behind him unless the mate
+       stands a little aside (the gate measured THE PIT at 1.9 percent of himself behind a mate; the fight staggers its line, STAGGER) */
+    var near = function (px, py, gap, loose) { return out.concat(taken).some(function (m) { var dx = Math.abs(m.x - px), dy = Math.abs(m.y - py);
+      return Math.hypot(dx, dy * 1.3) < gap * 0.9 || (!loose && dx < 0.4 && dy < 1.1); }); };
+    var onSpot = function (px, py) { return sp.some(function (s) { return Math.hypot(px - s.x, (py - s.y) * 1.3) < 0.95 || Math.hypot(px - s.sx, (py - s.sy) * 1.3) < 0.75
+        || (s.kind === 'ground' && Math.abs(px - s.x) < 0.66 && py - s.y > -1.0 && py - s.y < 0.6); }); };   /* never on the heap (his feet clear of its footprint), the car or the door he will be sent to */
+    var fits = function (px, py, gap, pad, clear) { var ft = footTile(px, py);
+      return groundOk(B, ft.x, ft.y) && !busy[ft.x + ',' + ft.y] && manOnGlass(px, py, pad) && !near(px, py, gap) && !(clear && onSpot(px, py)); };
+    /* each pass stops at its own reach (a crew stands together: a sunflower run out to the glass's edge scattered them over the block) */
+    [[0.62, 400, 8, true, 2.6], [0.5, 1200, 2, true, 3.2], [0.42, 1600, 0, false, 3.8]].forEach(function (ps) {
+      for (var i = 0; out.length < n && i < ps[1]; i++) {
+        var rad = ps[0] * Math.sqrt(i + 0.5) * 1.05, a = spin + i * GA; if (rad > ps[4]) break;
+        var px = heart.x + Math.cos(a) * rad + (r() - 0.5) * 0.18, py = heart.y + Math.sin(a) * rad * 0.95 + (r() - 0.5) * 0.14;
+        if (fits(px, py, ps[0], ps[2], ps[3])) out.push({ x: px, y: py, dir: 0 });
+      } });
+    if (out.length < n) {   /* a tight block: every open tile on the glass, nearest the heart first, a man a half tile */
+      var c = []; for (var y2 = 0; y2 < B.h; y2++) for (var x2 = 0; x2 < B.w; x2++) if (groundOk(B, x2, y2) && !busy[x2 + ',' + y2]) c.push({ x: x2, y: y2, d: Math.hypot(x2 - heart.x, (y2 - heart.y) * 1.2) });
+      c.sort(function (a, b) { return a.d - b.d; });
+      [[0.36, 0], [0.3, -24]].forEach(function (ps) { c.forEach(function (q) { if (out.length >= n) return;
+        [[0, 0], [0.3, 0.08], [-0.3, 0.08], [0, -0.28]].some(function (o) { if (!fits(q.x + o[0], q.y + o[1], ps[0], ps[1], false)) return false; out.push({ x: q.x + o[0], y: q.y + o[1], dir: 0 }); return true; }); }); });
+      /* no room on the glass at all (never met): the nearest open ground all the same, so he is still IN the crew; the gate reds it */
+      c.forEach(function (q) { if (out.length < n && !near(q.x, q.y, 0.3, true)) out.push({ x: q.x, y: q.y, dir: 0 }); });
     }
     var kx = 0, ky = 0; out.forEach(function (m) { kx += m.x; ky += m.y; }); if (out.length) { kx /= out.length; ky /= out.length; }
     out.forEach(function (m, i) {
@@ -494,7 +565,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
     var clear = function (x, y) {
       if (x < 30 || x > W - 30 || y < 110 || y > H - 16) return false;
       if (P && x > P.l - 26 && x < P.r + 26 && y > P.t - 10 && y < P.b + 50) return false;
-      if (feet.some(function (f) { return Math.abs(f.x - x) < 34 && y > f.y - 104 && y < f.y + 46; })) return false;   /* never on a man (his body stands 100 points over his feet) */
+      if (feet.some(function (f) { return Math.abs(f.x - x) < manPx() * 0.34 && y > f.y - manPx() - 4 && y < f.y + 46; })) return false;   /* never on a man (his body stands manPx over his feet) */
       return !S.spots.some(function (s) { var L = lightAt(s); return Math.abs(L.x - x) < S.view.T * 0.45 && Math.abs(L.y - y) < S.view.Th * 0.5; });
     };
     var tries = [[0, 1.3], [0, 2.1], [0, 0.6], [-1.4, 1.3], [1.4, 1.3], [0, -1.5], [-1.4, -0.4], [1.4, -0.4], [0, 2.9], [-2.6, 1.3], [2.6, 1.3], [0, -2.4]];
@@ -644,8 +715,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
   /* where the dial sits over this man: the track's middle over his head (under his feet when there is no room above), the beats
      coming in from the side of the glass with more room */
   function geoOf(A) {
-    var f = feetOf(A.man.x, A.man.y), Rr = Math.max(84, Math.min(140, W * 0.34, H * 0.3)), cx = f.x, cy = f.y - 62, up = cy - Rr > 44;
-    if (!up) { cy = f.y - 24; if (cy + Rr > H - 12) { up = true; cy = f.y - 62; Rr = Math.max(70, Math.min(Rr, cy - 30)); } }
+    var f = feetOf(A.man.x, A.man.y), mh = manPx() * 0.62, Rr = Math.max(84, Math.min(140, W * 0.34, H * 0.3)), cx = f.x, cy = f.y - mh, up = cy - Rr > 44;
+    if (!up) { cy = f.y - 24; if (cy + Rr > H - 12) { up = true; cy = f.y - mh; Rr = Math.max(70, Math.min(Rr, cy - 30)); } }
     var span = R.span(), fromLeft = cx > W / 2, base = up ? -Math.PI / 2 : Math.PI / 2;
     var ex = cx + Math.cos(base + (up ? 1 : -1) * (fromLeft ? -1 : 1) * span) * Rr;
     if (ex < 10 || ex > W - 10) fromLeft = !fromLeft;
@@ -726,7 +797,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
     var f = feetOf(A.man.x, A.man.y);
     /* SCAVENGE ONE (rule 634(c)): THE FIND IS A THING. It pops out of the thing he searched as its own picture, hangs a beat over it,
        then flies into the phone's bag and lands there with a knock; the word under it is his timing only (the thing says itself) */
-    S.tags.push({ x: f.x, y: f.y - 116, text: r.word, zone: r.zone, got: !!r.got, until: now + CLK.bm * (r.got ? 2 : 3) });
+    S.tags.push({ x: f.x, y: f.y - manPx() - 16, text: r.word, zone: r.zone, got: !!r.got, until: now + CLK.bm * (r.got ? 2 : 3) });
     if (r.got) { strike(CAN, r.zone === 'kill' ? 1320 : r.zone === 'vital' ? 990 : 660, heard(now + CLK.bm / 4, 1), 0.07); if (r.zone === 'kill') strike(CAN, 1980, heard(now + CLK.bm / 2, 1), 0.06); buzz('paid');
       var th = A.spot.kind === 'house' ? scr((A.spot.x + A.spot.sx) / 2 + 0.5, (A.spot.y + A.spot.sy) / 2 + 0.55) : scr(A.spot.x + 0.5, A.spot.y + 0.55);
       S.pops.push({ r: r, got: r.got, x: th.x, y: th.y, t: now, fly: now + CLK.bm * 1.1, land: now + CLK.bm * 1.6, to: null });
@@ -842,8 +913,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
     pops(now); haulDraw(now, p);
     if (S.pop && now - S.pop.t < CLK.bm * 2) { var q = (now - S.pop.t) / (CLK.bm * 2), ax = S.act ? feetOf(S.act.man.x, S.act.man.y) : { x: W / 2, y: H * 0.4 };
       g.globalAlpha = 1 - q; g.font = Math.round(30 + 10 * (1 - q)) + 'px BohemiaCasing, ui-monospace, monospace'; g.textAlign = 'center';
-      g.lineWidth = 4; g.strokeStyle = '#2a2520'; g.strokeText('x' + S.pop.n, ax.x, ax.y - 128 - 26 * q); g.fillStyle = '#ff965c'; g.fillText('x' + S.pop.n, ax.x, ax.y - 128 - 26 * q); g.globalAlpha = 1; }
-    try { phoneBeat(b, now, p); } catch (e) {}
+      g.lineWidth = 4; g.strokeStyle = '#2a2520'; g.strokeText('x' + S.pop.n, ax.x, ax.y - manPx() - 28 - 26 * q); g.fillStyle = '#ff965c'; g.fillText('x' + S.pop.n, ax.x, ax.y - manPx() - 28 - 26 * q); g.globalAlpha = 1; }
   }
   /* A FIND, DRAWN: its own picture at h points tall, a soft shadow under it on the ground */
   function thing(got, x, y, h, shadow) {
@@ -884,31 +954,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
       thing(hh.got, hh.x, hh.y + bob, 46 * (1 + 0.05 * Math.pow(1 - p, 3)), 1);
     });
   }
-  /* THE BEAT ON THE PHONE (SCAVENGE ONE: the dark strip under the board is gone; what it showed is the phone's): four lamps on the song's
-     beat, the ONE in ember, the combo; while a spot plays, its phrase as a row of lamps, two to a beat, the beat walking along it (a
-     drum machine's own picture: what is coming is written down before it comes). Drawn on the phone's own small glass every frame. */
-  function phoneBeat(b, now, p) {
-    var c = PH && PH.canvas(); if (!c) return;
-    var cw = c.clientWidth, ch = c.clientHeight; if (!(cw > 0) || !(ch > 0)) return;
-    var k = Math.min(4, (PH.dpr() || 1) * (PH.scale() || 1)), pw = Math.round(cw * k), phh = Math.round(ch * k);
-    if (c.width !== pw) c.width = pw; if (c.height !== phh) c.height = phh;
-    var x = c.getContext('2d'); x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, cw, ch);
-    var cur = ((Math.floor(b) % 4) + 4) % 4, beatP = Math.pow(1 - p, 2), A = S.act && S.act.phase === 'phrase' ? S.act : null;
-    for (var i = 0; i < 4; i++) { var on = i === cur, one = i === 0;
-      x.fillStyle = on ? (one ? '#ff965c' : '#e6a84a') : 'rgba(236,228,208,.12)'; x.strokeStyle = 'rgba(236,228,208,.55)'; x.lineWidth = 1;
-      x.beginPath(); x.arc(7 + i * 11, 8, 3.4 + (on ? 1.1 * beatP : 0), 0, 7); x.fill(); x.stroke(); }
-    if (S.combo >= 2) { var hot = S.combo >= R.COMBO_STEPS[0], bump = S.hop && now - S.hop.t < 140 ? 1.15 : 1;
-      x.font = Math.round(10 * bump) + 'px BohemiaCasing, ui-monospace, monospace'; x.textAlign = 'right'; x.textBaseline = 'middle'; x.fillStyle = hot ? '#ff965c' : '#ece4d0'; x.fillText('x' + S.combo, cw - 3, 8.5); }
-    if (!A) return;
-    var ph = A.ph, P = ph.P, n = Math.round(P.beats * 2), cell = (cw - 6) / n, t = b - ph.b0, kind = A.spot.kind, y2 = 21;
-    var call = kind === 'ground' && t < 0, head = Math.floor((call ? t + P.beats : t) * 2);
-    var at = {}; ph.notes.forEach(function (q) { at[Math.round(q.b * 2)] = q; });
-    if (kind === 'car') P.holds.forEach(function (hd, hi) { var dn = ph.notes[hi * 2], up = ph.notes[hi * 2 + 1];
-      x.fillStyle = up.res ? ZCOL[up.res.zone] : dn.res ? ZCOL[dn.res.zone] : 'rgba(236,228,208,.45)'; x.fillRect(3 + hd[0] * 2 * cell + cell / 2, y2 - 1.5, (hd[1] - hd[0]) * 2 * cell, 3); });
-    for (var cI = 0; cI < n; cI++) { var q = at[cI], on2 = cI === head && t < P.beats, sz = q ? Math.min(cell - 1.5, 6.5) : Math.min(cell - 3, 2.5), cx = 3 + cI * cell + cell / 2, yy = y2 - (on2 ? 1.5 + 1.5 * beatP : 0);
-      x.fillStyle = q ? (q.res ? ZCOL[q.res.zone] : call ? (ph.lit[q.step] != null && now >= ph.lit[q.step] ? '#fff4dc' : 'rgba(236,228,208,.2)') : '#ece4d0') : 'rgba(236,228,208,.18)';
-      x.fillRect(cx - sz / 2, yy - sz / 2, sz, sz); if (on2) { x.strokeStyle = '#fff4dc'; x.lineWidth = 1; x.strokeRect(cx - sz / 2 - 1.5, yy - sz / 2 - 1.5, sz + 3, sz + 3); } }
-  }
+  /* THE BEAT ON THE PHONE is gone (SCAVENGE THREE, ask row 1178: 'three dots and X2' meant nothing to him): the beat is seen where his
+     eye is, on the dial over the man (its lamps, the beads, the needle, the crew stepping on it), and the phone's row says what to do */
   function mark(s) {   /* a torch's warm pool on the thing (on #mid, which beats with the song) */
     var L = lightAt(s);
     pool(g, L, [[0, 'rgba(255,200,120,.85)'], [0.4, 'rgba(255,180,96,.55)'], [0.75, 'rgba(255,160,80,.2)'], [1, 'rgba(255,150,70,0)']]);
@@ -935,13 +982,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
     var d = x.getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = -1, y1 = -1;
     for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) if (d[(yy * w + xx) * 4 + 3] > 8) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
     if (x1 < x0) return (S.cels[key] = null);
-    var k = MAN * DPR, cc = document.createElement('canvas'); cc.width = Math.max(1, Math.round((x1 - x0 + 1) * k)); cc.height = Math.max(1, Math.round((y1 - y0 + 1) * k));
+    var k = (S.manK || 100 / 98) * DPR, cc = document.createElement('canvas'); cc.width = Math.max(1, Math.round((x1 - x0 + 1) * k)); cc.height = Math.max(1, Math.round((y1 - y0 + 1) * k));
     var c2 = cc.getContext('2d'); c2.imageSmoothingEnabled = false; c2.drawImage(t, x0, y0, x1 - x0 + 1, y1 - y0 + 1, 0, 0, cc.width, cc.height);
     return (S.cels[key] = { cv: cc, dx: x0 * k, dy: y0 * k });
   }
   function man(m, b, p, now) {
-    var f = feetOf(m.x, m.y);
-    g.fillStyle = 'rgba(0,0,0,.32)'; g.beginPath(); g.ellipse(f.x, f.y, 17, 6, 0, 0, 7); g.fill();
+    if (window.__SCAV_HIDE === m.i) return;   /* a gate's (THE SCAVENGE SCREEN IS CLEAN), never the game's: one man left out, to measure him on the glass */
+    var f = feetOf(m.x, m.y), MK = S.manK || 100 / 98, hs = MK * RULER / 100;
+    g.fillStyle = 'rgba(0,0,0,.32)'; g.beginPath(); g.ellipse(f.x, f.y, 17 * hs, 6 * hs, 0, 0, 7); g.fill();
     var clip = CLIP[m.pose] || CLIP.stand, col = clip[0], ft = m.foot || [66, 110];
     var st = R.comboStep(S.combo), amp = (S.act ? 5 : 3) + 1.5 * st, dip = amp * Math.pow(1 - p, 2.4) * Math.min(1, p / 0.07);
     var side = ((Math.floor(b) + m.i) & 1) ? 1 : -1, sway = side * (1.5 + 0.5 * st) * Math.pow(1 - p, 2) * Math.min(1, p / 0.07), lift = 0;
@@ -952,7 +1000,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
     var ready = function (cc, d) { var k = m.file + '|' + cc + '|' + d; return S.cutWant[k] ? (S.cels[k] || null) : cel(m, cc, d); };   /* a drawing still waiting its turn is not cut here */
     var c = ready(col, m.dir) || ready(0, m.dir) || S.cels[m.file + '|0|0'] || null; if (!c) return;
     g.setTransform(1, 0, 0, 1, 0, 0);
-    g.drawImage(c.cv, Math.round((f.x - ft[0] * MAN + sway) * DPR + c.dx), Math.round((f.y - ft[1] * MAN + dip - lift) * DPR + c.dy));
+    var X0 = Math.round((f.x - ft[0] * MK + sway) * DPR + c.dx), Y0 = Math.round((f.y - ft[1] * MK + dip - lift) * DPR + c.dy);
+    g.drawImage(c.cv, X0, Y0);
+    m._drawn = { x: X0 / DPR, y: Y0 / DPR, w: c.cv.width / DPR, h: c.cv.height / DPR, feet: [f.x, f.y], at: now };   /* SCAVENGE THREE: where he is on the glass, for the gate */
     g.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
   /* THE OLD DIAL, AND THE BEATS ON ITS TRACK: the wedge, the track, the ticks, the blue / amber / ember bands in the middle (as
@@ -1080,7 +1130,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#2a2219;touch-action:n
   /* LEAVE is the phone's (SCAVENGE ONE): phoneAsk hands it leave(), take() and send() */
   /* a board still baking in the top page when this page goes (LEAVE, the town gave up on it) is let go with it, never left running there */
   window.addEventListener('pagehide', function () { var f = S.bakeF; S.bakeF = null; if (!f) return; try { if (f.contentWindow && f.contentWindow.__fightLetGo) f.contentWindow.__fightLetGo(); } catch (e) {} try { f.remove(); } catch (e) {} });
-  window.addEventListener('resize', function () { size(); if (S.board) { var keep = S.view; S.view = makeView(S.board); if (!S.view) S.view = keep;
+  window.addEventListener('resize', function () { size(); if (S.board) { var keep = S.view;
+    /* SCAVENGE THREE: the view holds the knot and the lit things (it went to the fight's deploy column, leaving his men off the glass),
+       the man stays the fight's size for the new ground, and any man of his standing idle off the new glass or under the phone is
+       gathered again among his mates (a man at a spot stays where he is) */
+    S.view = makeView(S.board, S.men.length || S.spots.length ? focusOf(S.spots, S.men) : null); if (!S.view) S.view = keep;
+    S.phoneR = phoneRect(); scaleSet(S.view);
+    var idle = S.men.filter(function (m) { return !m.busy; });
+    if (idle.some(function (m) { return !manOnGlass(m.x, m.y, 0); })) { var k = gather(S.board, S.spots, idle.length, S.men.filter(function (m) { return m.busy; }));
+      idle.forEach(function (m, i) { if (k[i]) { m.x = k[i].x; m.y = k[i].y; m.dir = k[i].dir; } }); }
+    S.men.forEach(function (m) { sheet(m.file); [0, CLIP.walk[0], CLIP.walk[3]].forEach(function (c) { cutLater(m, c, m.dir); }); });
     if (S.act && S.act.geo) S.act.geo = geoOf(S.act); S.fade = null; } });   /* a phone turned mid-phrase: the dial goes with the man */
   size();
 

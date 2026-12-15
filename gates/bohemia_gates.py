@@ -11524,6 +11524,17 @@ GATES = [
      "of rubble on open ground; B planted, the block's board will not bake: the same ground with no map cell; W planted, the bake made while he read runs out after the press: his own block's board again; Z picked clean: drawn clean, "
      "the button's face says when, a press opens no game and YOU (his face) says empty AND when, the days pass and the game opens again. "
      "About 12 min (--size one of the three, --towns N)", True),
+    ('THE SCAVENGE SCREEN IS CLEAN', ['node', 'gates/the_scavenge_screen_is_clean_gate.js'],
+     "SCAVENGE THREE gate, 12/15, ask rows 1178 and 1179 (PAOLO 12/15, his phone: 'look at this ai horeshit slop on the phone bro!!!! ur "
+     "leaking ai slop man wtffff', three dots and X2, HOUSE 0 / GROUND 0 / CAR 1, things over LEAVE; his laptop: 'look at how fucking one of my "
+     "guys are invisible on this shit bro wtf!!!', a man not drawn, one giant on the roofs). From his late save (day 52, twelve men) at the three "
+     "sizes of standing screen law 17 (390x844, 844x390, 1920x1080, a mouse on the laptop), every camp's lot searched with a real finger: M every "
+     "man the board dealt is drawn, each seen on the glass by his own pixels (the canvas read with him and with only him left out), whole and "
+     "clear of the phone, on open ground with nothing raised in front of him, at the fight's own size (1.8 rows of his ground, never under 49 "
+     "points, within the 6 percent whole-pixel snap); P spots played until FOUND holds three: no picture over a key or out of its box, LEAVE the "
+     "thing under a finger at its middle, every row in words, no bare number, no strip. Planted (upright and the laptop): a find over LEAVE, a "
+     "row of a word and a bare number, the strip back, a man taken off, a man with no drawing, a man behind a house, the fixed 100 point man on "
+     "the laptop: each red. About 12 min (--size one of the three, --towns N)", True),
     ('SEARCH THE LOT ANSWERS', ['node', 'gates/search_the_lot_answers_gate.js'],
      "TOWN FIX gate, 11/9, VAMILY rule 438(b) (ask line 524; PAOLO 11/8: 'I pressed search the lot, it says it'll take four hours, I press it and "
      "nothing happens'). MEASURED BEFORE: 8 of the demo's 14 places had a grey, dead lot from the first second (a park, a school, a prison under the "

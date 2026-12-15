@@ -146,7 +146,7 @@ async function run(size) {
       ok(size + ' L ' + b.n + ' SEARCH THE LOT gives him the game, a lit thing on the glass, still up 3 s later (' + (r.st && r.st.board) + ', ' + (r.st && r.st.spots) + ' spots)', r.kind === 'turn', says(r));
       if (r.kind === 'turn') {
         /* he plays: a row on the phone sends a man to a lit thing, and the man goes */
-        const row = await P.evaluate(() => { const e = document.querySelector('#bohphone.on .scv .sr:not(:disabled)'); if (!e) return null; const q = e.getBoundingClientRect(); return { x: q.x + q.width / 2, y: q.y + q.height / 2, k: e.dataset.k }; }).catch(() => null);
+        const row = await P.evaluate(() => { const e = document.querySelector('#bohphone.on .scv .sr:not(:disabled):not(.hold):not(.done)'); if (!e) return null; const q = e.getBoundingClientRect(); return { x: q.x + q.width / 2, y: q.y + q.height / 2, k: e.dataset.k }; }).catch(() => null);
         if (row) await tap(row.x, row.y);
         let sent = null; for (let i = 0; i < 40 && !sent; i++) { await P.waitForTimeout(100); sent = await sf.evaluate(() => { try { const A = document.getElementById('scavgame').contentWindow.SCAV.act; return A ? A.spot.kind + ' ' + A.phase : null; } catch (e) { return null; } }).catch(() => null); }
         ok(size + ' L ' + b.n + ' he can play it: a row on the phone sends a man to a lit thing (' + (row && row.k) + ' -> ' + sent + ')', !!row && !!sent, JSON.stringify({ row, sent }));

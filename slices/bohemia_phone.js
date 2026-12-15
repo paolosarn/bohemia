@@ -939,23 +939,32 @@
       + '#bohphone .page[data-page=pick] .bm-mp .mp-go .act.mp-fight{' + kit('tin_amber', 0.5) + '}#bohphone .page[data-page=pick] .bm-mp .mp-go .act:disabled{opacity:.45}'
       /* __THE_SCAVENGE_ON_THE_PHONE__ (SCAVENGE ONE 12/13, rule 634(e), screen law 16): the scavenge game's controls, on the phone's own glass */
       + '#bohphone .page[data-page=scav] .pb{overflow:hidden;padding:3px 4px 4px}'
-      + '#bohphone .scv{height:100%;display:flex;flex-direction:column;gap:3px}#bohphone .scv.pad{touch-action:none;cursor:pointer}'
-      + '#bohphone .scv .scb{flex:0 0 30px;width:100%;height:30px;display:block;background:rgba(0,0,0,.42);box-shadow:inset 0 0 0 1px rgba(255,236,200,.07)}'
-      + '#bohphone .scv .srw{display:flex;flex-direction:column;gap:2px}'
-      + '#bohphone .scv .sr{display:flex;align-items:center;gap:4px;width:100%;height:33px;margin:0;padding:1px 5px 1px 1px;border:0;cursor:pointer;color:#1f1710;font:9px/10px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.6px;' + kit('tin', 0.5) + '}'
-      + '#bohphone .scv .sr.on{' + kit('tin_amber', 0.5) + '}#bohphone .scv .sr:disabled{opacity:.5;cursor:default}#bohphone .scv .sr:active{transform:translateY(1px)}'
-      + '#bohphone .scv .sr img{flex:0 0 46px;width:46px;height:31px;object-fit:cover;outline:1px solid rgba(20,14,8,.85);pointer-events:none}'
-      + '#bohphone .scv .sr b{flex:1;font-weight:400;text-align:left;white-space:nowrap;overflow:hidden}#bohphone .scv .sr s{text-decoration:none;font-size:11px}'
-      + '#bohphone .scv .sbg{display:flex;flex-wrap:wrap;align-items:center;gap:3px;min-height:34px;padding:2px 3px;background:rgba(0,0,0,.42);box-shadow:inset 0 0 0 1px rgba(255,236,200,.07)}'
-      + '#bohphone .scv .sbg em{font-style:normal;font-size:6.5px;line-height:8px;letter-spacing:.5px;color:#cdbd98;margin-right:2px}'
-      + '#bohphone .scv .sbg img{height:24px;width:auto;filter:drop-shadow(0 1px 0 #000);pointer-events:none}#bohphone .scv .sbg img.nw{animation:scvIn 500ms steps(4,end) both}'
-      + '@keyframes scvIn{0%{transform:translateY(-10px) scale(1.7);opacity:0}50%{transform:translateY(-3px) scale(1.25);opacity:1}100%{transform:none;opacity:1}}'
-      + '#bohphone .scv .shd{display:flex;justify-content:space-between;align-items:baseline;font:9px/10px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:1px;color:#f6cf74;padding:1px 1px 0}#bohphone .scv .shd s{text-decoration:none;color:#e9dcbc;font-size:8px}'
+      /* SCAVENGE THREE 12/15 (ask row 1178, Paolo: 'look at this ai horeshit slop on the phone bro'): ONE CLEAN SCREEN. A row is a thing
+         he reads at a glance: its picture, what a press does, how many are left (never a bare number, never dimmed while a man plays);
+         FOUND is one well a lit thing, each find in its own well, so nothing is ever drawn over LEAVE; the rows scroll if words grow
+         (law 18), LEAVE stands alone at the foot; no beat strip, no combo number */
+      + '#bohphone .scv{height:100%;display:flex;flex-direction:column;gap:3px;min-height:0}#bohphone .scv.pad{touch-action:none;cursor:pointer}'
+      + '#bohphone .scv .srw{flex:0 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;gap:2px;scrollbar-width:none}'
+      + '#bohphone .scv .sr{flex:0 0 auto;display:flex;align-items:center;gap:4px;width:100%;min-height:34px;margin:0;padding:1px 4px 1px 1px;border:0;cursor:pointer;text-align:left;color:#1f1710;' + kit('tin', 0.5) + '}'
+      + '#bohphone .scv .sr.on{' + kit('tin_amber', 0.5) + '}#bohphone .scv .sr.hold{cursor:inherit}#bohphone .scv .sr.done{cursor:default;color:#e9dcbc;' + kit('well', 0.5) + '}'
+      + '#bohphone .scv .sr:not(.hold):not(.done):active{transform:translateY(1px)}'
+      + '#bohphone .scv .sr img{flex:0 0 40px;width:40px;height:30px;object-fit:cover;outline:1px solid rgba(20,14,8,.85);pointer-events:none}'
+      + '#bohphone .scv .sr .sw{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;pointer-events:none;text-shadow:1px 0 0 rgba(255,46,72,.2),-1px 0 0 rgba(40,200,255,.14)}'   /* the tape's ghost at one pixel: two smeared the 7 px line on the tin */
+      + '#bohphone .scv .sr b{font:400 8px/9px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.4px;white-space:normal;overflow-wrap:anywhere}'
+      + '#bohphone .scv .sr s{text-decoration:none;font:7px/8px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.4px;color:#d8c8a2}#bohphone .scv .sr.on s{color:#3a2410}#bohphone .scv .sr.done s{color:#b8a882}'
+      + '#bohphone .scv .swt{font:8px/10px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.6px;color:#e9dcbc;padding:4px 2px}'
+      + '#bohphone .scv .sfd{flex:0 0 auto;padding:2px 3px 3px;background:rgba(0,0,0,.42);box-shadow:inset 0 0 0 1px rgba(255,236,200,.07)}'
+      + '#bohphone .scv .sfd em{display:block;font-style:normal;font-size:6.5px;line-height:8px;letter-spacing:.5px;color:#cdbd98;margin:0 0 2px}'
+      + '#bohphone .scv .sfd .wl{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}'
+      + '#bohphone .scv .sfd .wl i{display:flex;align-items:center;justify-content:center;height:20px;overflow:hidden;' + kit('well', 0.5) + '}'
+      + '#bohphone .scv .sfd .wl img{max-height:16px;max-width:88%;filter:drop-shadow(0 1px 0 #000);pointer-events:none}#bohphone .scv .sfd .wl img.nw{animation:scvIn 500ms steps(4,end) both}'
+      + '@keyframes scvIn{0%{transform:translateY(-6px) scale(1.5);opacity:0}50%{transform:translateY(-2px) scale(1.2);opacity:1}100%{transform:none;opacity:1}}'
+      + '#bohphone .scv .shd{display:flex;justify-content:space-between;align-items:baseline;font:9px/10px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:1px;color:#f6cf74;padding:1px 1px 0}'
       + '#bohphone .scv .shl{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:4px;' + kit('receipt', 0.5) + '}'
-      + '#bohphone .scv .shl i{display:flex;align-items:center;justify-content:center;height:32px;' + kit('well', 0.5) + '}#bohphone .scv .shl img{max-height:25px;max-width:27px;filter:drop-shadow(0 1px 0 #000);pointer-events:none}'
+      + '#bohphone .scv .shl i{display:flex;align-items:center;justify-content:center;height:32px;overflow:hidden;' + kit('well', 0.5) + '}#bohphone .scv .shl img{max-height:25px;max-width:27px;filter:drop-shadow(0 1px 0 #000);pointer-events:none}'
       + '#bohphone .scv .shl i.gone img{opacity:0;transition:opacity .25s steps(2,end)}'
       + '#bohphone .scv .sno{font-size:7.5px;line-height:10px;color:#e9dcbc;padding:2px}'
-      + '#bohphone .scv .sgo{margin-top:auto;flex:0 0 28px;display:flex;align-items:center;justify-content:center;gap:5px;width:100%;border:0;cursor:pointer;color:#1f1710;font:10px/11px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:1.4px;' + kit('tin', 0.5) + '}'
+      + '#bohphone .scv .sgo{margin-top:auto;flex:0 0 28px;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:5px;width:100%;border:0;cursor:pointer;color:#1f1710;font:10px/11px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:1.4px;' + kit('tin', 0.5) + '}'
       + '#bohphone .scv .sgo.tk{' + kit('tin_amber', 0.5) + '}#bohphone .scv .sgo:disabled{opacity:.5}#bohphone .scv .sgo img{width:15px;height:16px;pointer-events:none}#bohphone .scv .sgo:active{transform:translateY(1px)}'
       + '#bohphone .co{padding:4px 4px 5px;margin-bottom:4px;' + kit('receipt', 0.5) + 'color:#1f1710;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.6))}'
       /* rule 268(a): the company's name is a box he types in: the box itself is the press (a tap puts the caret in it and the phone's
@@ -1777,18 +1786,16 @@
     if (!H.el) build(); if (!H.el) return null;
     if (H.scavO && H.scavO !== o) H.scavO.done = true;
     H.scavO = o; o.done = false; H.scavV = o.view || null; H.scavHad = 0; H.scavSig = null;
-    if (!H.scavCv) { H.scavCv = document.createElement('canvas'); H.scavCv.className = 'scb'; H.scavCv.setAttribute('aria-hidden', 'true'); }
     if (H.page !== 'scav') pageOpen('scav'); else pagePaint(true);
     window.__PHONE_SCAV_OPEN = (window.__PHONE_SCAV_OPEN | 0) + 1;
     var h = {
       set: function (v) { if (o.done) return false; H.scavV = v; if (H.page === 'scav') scavPaint(H.el.querySelector('.page .pb')); return true; },
-      canvas: function () { return H.page === 'scav' && !o.done ? H.scavCv : null; },
       scale: function () { var g = H.state && H.state.rect; return (g && g.scale) || 1; },
       dpr: function () { return window.devicePixelRatio || 1; },
-      /* where a find lands on the glass, in the host's pixels: the bag's next place, or THE HAUL's well i */
+      /* where a find lands on the glass, in the host's pixels: FOUND's next empty well (SCAVENGE THREE), or THE HAUL's well i */
       at: function (i) { var pb = H.el && H.el.querySelector('.page[data-page=scav] .pb'); if (!pb) return null;
-        var e = i != null ? pb.querySelectorAll('.shl i')[i] : pb.querySelector('.sbg'); if (!e) return null; var r = e.getBoundingClientRect();
-        return i != null ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : { x: Math.min(r.right - 10, r.left + 42 + 21 * (H.scavHad | 0)), y: r.top + r.height / 2 }; },
+        var e = i != null ? pb.querySelectorAll('.shl i')[i] : (pb.querySelectorAll('.sfd .wl i')[H.scavHad | 0] || pb.querySelector('.sfd')); if (!e) return null; var r = e.getBoundingClientRect();
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; },
       gone: function (i) { var e = H.el && H.el.querySelectorAll('.page[data-page=scav] .shl i')[i]; if (e) e.classList.add('gone'); },
       close: function () { scavShut(o); }
     };
@@ -1809,38 +1816,47 @@
   }
   function scavPaint(pb) {
     if (!pb) return;
-    if (!H.scavO) {   /* the game's page is still loading: its page, the beat at rest, nothing to press yet */
+    if (!H.scavO) {   /* the game's page is still loading: its page, nothing to press yet but LEAVE (greyed) */
       if (pb.querySelector('.scv.wait')) return; H.scavSig = null; pb.textContent = '';
-      var w0 = el('div', 'scv wait'); if (!H.scavCv) { H.scavCv = document.createElement('canvas'); H.scavCv.className = 'scb'; H.scavCv.setAttribute('aria-hidden', 'true'); } w0.appendChild(H.scavCv);
-      var g0 = el('button', 'sgo'); g0.type = 'button'; g0.disabled = true; g0.innerHTML = '<img alt="" src="' + IMG('app_leave') + '"><b>LEAVE</b>'; w0.appendChild(g0); pb.appendChild(w0); return; }
-    var v = H.scavV || {}, cv = H.scavCv, rows = v.rows || [], finds = v.finds || [];
-    var sig = JSON.stringify([v.phase, rows, finds.map(function (f) { return f.got; }), !!v.haul, !!v.act, v.taking, v.word]);
+      var w0 = el('div', 'scv wait');
+      var g0 = el('button', 'sgo'); g0.type = 'button'; g0.disabled = true; g0.innerHTML = '<img alt="" src="' + IMG('app_leave') + '"><b>' + esc(LABEL.leave) + '</b>'; w0.appendChild(g0); pb.appendChild(w0); return; }
+    /* SCAVENGE THREE (ask row 1178): ONE CLEAN SCREEN. The game hands every word whole (slices/bohemia_scavenge_words.js by id); this page
+       only lays them out: the rows (picture, what a press does, how many are left), FOUND (a well a lit thing), LEAVE alone at the foot */
+    var v = H.scavV || {}, rows = v.rows || [], finds = v.finds || [];
+    var sig = JSON.stringify([v.phase, rows, finds.map(function (f) { return f.got; }), v.slots, !!v.haul, !!v.act, v.taking, v.word]);
     if (sig === H.scavSig && pb.querySelector('.scv')) return; H.scavSig = sig;
     var had = H.scavHad | 0; H.scavHad = finds.length;
     pb.textContent = '';
     var w = el('div', 'scv' + (v.act ? ' pad' : '') + (v.haul ? ' haul' : ''));
     if (v.haul) {
-      w.appendChild(el('div', 'shd', '<span>' + esc(v.haulWord || 'THE HAUL') + '</span><s>' + finds.length + '</s>'));
-      if (finds.length) { var g = el('div', 'shl'); finds.forEach(function (f, i) { var c = el('i', v.taken && v.taken[i] ? 'gone' : ''); c.title = f.name || f.got; c.innerHTML = '<img alt="' + esc(f.name || f.got) + '" src="' + esc(f.icon) + '">'; g.appendChild(c); }); w.appendChild(g); }
-      else w.appendChild(el('div', 'sno', esc(v.noneWord || 'NOTHING. NOT ONE THING.')));
+      w.appendChild(el('div', 'shd', '<span>' + esc(v.haulWord || '') + '</span>'));
+      if (finds.length) { var g = el('div', 'shl'); finds.forEach(function (f, i) { var c = el('i', v.taken && v.taken[i] ? 'gone' : ''); c.innerHTML = '<img alt="' + esc(f.name || f.got) + '" src="' + esc(f.icon) + '">'; g.appendChild(c); }); w.appendChild(g); }
+      else w.appendChild(el('div', 'sno', esc(v.noneWord || '')));
     } else {
-      if (cv) w.appendChild(cv);
-      var rw = el('div', 'srw');
+      var rw = el('div', 'srw'), any = false;
       rows.forEach(function (r) {
-        if (!r.all) return;
-        var b = el('button', 'sr' + (r.on ? ' on' : '')); b.type = 'button'; b.dataset.k = r.k; b.disabled = !!v.act || !r.left || v.phase !== 'play';
-        b.setAttribute('aria-label', (r.name || r.k) + ': ' + r.left + ' left');
-        b.innerHTML = (r.thumb ? '<img alt="" src="' + esc(r.thumb) + '">' : '') + '<b>' + esc(r.name || r.k) + '</b><s>' + (r.left | 0) + '</s>';
-        b.addEventListener('click', function () { scavAct('send', r.k); });
+        if (!r.all) return; any = true;
+        var live = v.phase === 'play' && !v.act && r.left > 0 && !r.on;
+        var b = el('button', 'sr' + (r.on ? ' on' : '') + (!r.on && !r.left ? ' done' : '') + (!live ? ' hold' : '')); b.type = 'button'; b.dataset.k = r.k;
+        if (!live) b.setAttribute('aria-disabled', 'true');   /* never disabled: while a man plays, a press here is still a beat on the pad */
+        b.setAttribute('aria-label', (r.say || r.k) + ': ' + (r.sub || ''));
+        b.innerHTML = (r.thumb ? '<img alt="" src="' + esc(r.thumb) + '">' : '') + '<span class="sw"><b>' + esc(r.say || '') + '</b><s>' + esc(r.sub || '') + '</s></span>';
+        b.addEventListener('click', function () { if (live) scavAct('send', r.k); });
         rw.appendChild(b);
       });
-      w.appendChild(rw);
-      var bg = el('div', 'sbg'); bg.innerHTML = '<em>' + esc(v.bagWord || 'THE BAG') + '</em>';
-      finds.forEach(function (f, i) { var im = document.createElement('img'); im.alt = f.name || f.got; im.src = f.icon; if (i >= had) im.className = 'nw'; bg.appendChild(im); });
-      w.appendChild(bg);
+      if (any) w.appendChild(rw);
+      else if (v.waitWord) w.appendChild(el('div', 'swt', esc(v.waitWord)));
+      var n = Math.max(finds.length, v.slots | 0);
+      if (n) {
+        var fd = el('div', 'sfd'), wl = el('div', 'wl'); fd.appendChild(el('em', '', esc(v.foundWord || '')));
+        for (var i = 0; i < n; i++) { var c2 = el('i', ''), f = finds[i];
+          if (f) { var im = document.createElement('img'); im.alt = f.name || f.got; im.src = f.icon; if (i >= had) im.className = 'nw'; c2.appendChild(im); }
+          wl.appendChild(c2); }
+        fd.appendChild(wl); w.appendChild(fd);
+      }
     }
     var go = el('button', 'sgo' + (v.haul && finds.length ? ' tk' : '')); go.type = 'button';
-    go.innerHTML = '<img alt="" src="' + IMG('app_leave') + '"><b>' + esc(v.haul && finds.length ? (v.takeWord || 'TAKE IT ALL') : (v.leaveWord || 'LEAVE')) + '</b>';
+    go.innerHTML = '<img alt="" src="' + IMG('app_leave') + '"><b>' + esc(v.haul && finds.length ? (v.takeWord || '') : (v.leaveWord || LABEL.leave)) + '</b>';
     go.disabled = !!v.taking;
     go.addEventListener('click', function () { scavAct(v.haul && finds.length ? 'take' : 'leave'); });
     w.appendChild(go);

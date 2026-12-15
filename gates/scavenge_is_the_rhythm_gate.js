@@ -286,7 +286,9 @@ const notesOf = st => st.log.filter(l => l.t === 'note');
       if (o.throttle) await cdp.send('Emulation.setCPUThrottlingRate', { rate: o.throttle });
       const F = await finger(cdp, B.p, await B.p.evaluate(() => performance.timeOrigin)), vp = B.p.viewportSize(), at = { x: Math.round(vp.width * 0.42), y: Math.round(vp.height * 0.6) };
       await B.p.evaluate(() => { SCAV.perf = { n: 0, work: 0, worst: 0, over20: 0, over34: 0, gap: 0 }; });
-      const acts = []; const spots = o.spots ? B.st.spots.slice(0, o.spots) : B.st.spots;
+      /* o.kinds: the first lit spot of each kind named, in that order (SCAVENGE THREE 12/15: a door behind a house is no longer offered,
+         so which kind comes first on the bench moved; a leg that means 'a house and the detector' names them) */
+      const acts = []; const spots = o.kinds ? o.kinds.map(k => B.st.spots.find(q => q.kind === k)).filter(Boolean) : o.spots ? B.st.spots.slice(0, o.spots) : B.st.spots;
       for (const s of spots) { const a = await playSpot(F, B.p, s, at, plan, o.hooks ? o.hooks(B.p) : null); if (a) acts.push(a); }
       const st = await B.p.evaluate(() => SCAV.state());
       const extra = o.after ? await o.after(B.p) : null;
@@ -324,8 +326,8 @@ const notesOf = st => st.log.filter(l => l.t === 'note');
     { const fake = JSON.parse(JSON.stringify(on)); fake.st.log.filter(l => l.t === 'note')[2].zone = 'hit'; caught('P1, one beat of the on-the-beat run graded blue', onRight(fake)); }
 
     /* P2: worse timing, a worse find */
-    const wide = await run('suburb', (n, i) => (i % 2 ? -170 : 170), { spots: 2 });   /* a house and the detector (a let-go is judged wider: K2) */
-    const none = await run('suburb', () => null, { spots: 2 });
+    const wide = await run('suburb', (n, i) => (i % 2 ? -170 : 170), { kinds: ['house', 'ground'] });   /* a house and the detector (a let-go is judged wider: K2) */
+    const none = await run('suburb', () => null, { kinds: ['house', 'ground'] });
     const mash = await bench(br, base, 'suburb'); let mashFind = null;
     { const cdp = await mash.ctx.newCDPSession(mash.p), F = await finger(cdp, mash.p, await mash.p.evaluate(() => performance.timeOrigin)), s = mash.st.spots.find(q => q.kind === 'house');
       await F.touch('touchStart', s.px, s.py); await F.touch('touchEnd'); await mash.p.waitForFunction(() => SCAV.act && SCAV.act.phase === 'phrase', null, { timeout: 15000 });
@@ -366,8 +368,8 @@ const notesOf = st => st.log.filter(l => l.t === 'note');
       if (nm === 'phone upright' && kind === 'suburb') { await B.p.evaluate(() => { const d = document.createElement('div'); d.style.height = '3000px'; d.style.position = 'relative'; document.body.appendChild(d); document.documentElement.style.overflow = 'auto'; document.body.style.overflow = 'auto'; });
         caught('B5, a page that scrolls', (await glassRight(B.p)).length === 0); }
       await B.ctx.close(); }
-    ok('B5 the glass: upright, on its side and a laptop, nothing scrolls, every spot on the glass and clear of the phone, LEAVE the phone\'s own button, the man the fight\'s ~100 pt man, the dial\'s middle and its coming-in end on the glass for every spot',
-      gl.every(x => /clean/.test(x)) && /MAN = 100 \/ 98/.test(PAGE), gl.join(' | '));
+    ok('B5 the glass: upright, on its side and a laptop, nothing scrolls, every spot on the glass and clear of the phone, LEAVE the phone\'s own button, the man at the fight\'s own size (1.8 rows of his ground, never under 49 points: SCAVENGE THREE 12/15, ask row 1179, re-aimed from the fixed ~100 pt man), the dial\'s middle and its coming-in end on the glass for every spot',
+      gl.every(x => /clean/.test(x)) && /MAN_ROWS = 1\.8, MAN_FLOOR = 49/.test(PAGE) && /function manPx\(V\)/.test(PAGE), gl.join(' | '));
     const side = await run('suburb', () => 0, { spots: 3, ctx: { viewport: { width: 844, height: 390 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true }, shot: 'rhythm_on_its_side.png' });
     ok('B5 played on its side with a finger on the beat: every note DEAD ON', onRight(side) && !side.errs.length, side.st.finds.map(f => f.kind + ':' + f.word).join(' '));
 
