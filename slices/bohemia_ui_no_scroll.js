@@ -676,6 +676,11 @@
     + K + '.ns-d3 .gslot img.pk,' + K + '.ns-d3 .gslot canvas,' + K + '.ns-d3 .gslot .bm-icon{margin-top:0!important;height:18px!important;width:auto!important}'
     /* __THE_STASH_GOES_ROUND_THE_PHONE__ (UI NINE, rule 519(c)): the hidden cell where the phone stands takes no finger and shows nothing */
     + '#bag>i.ns-hole{display:block;visibility:hidden;pointer-events:none;min-height:0;min-width:0;margin:0;padding:0}'
+    /* __THE_CART_IS_THE_STASH__: the dense stash (stashDense), icons only, every piece on the glass */
+    + K + '.ns-d4 #bag{grid-template-columns:repeat(auto-fill,minmax(var(--nsbt,40px),1fr))!important;gap:1px!important}'
+    + K + '.ns-d4 #bag .slot{height:var(--nsbt,40px)!important;min-height:var(--nsbt,40px)!important;padding:0!important}'
+    + K + '.ns-d4 #bag .slot canvas,' + K + '.ns-d4 #bag .slot img,' + K + '.ns-d4 #bag .slot .bm-icon{width:calc(var(--nsbt,40px) - 6px)!important;height:calc(var(--nsbt,40px) - 6px)!important}'
+    + K + '.ns-d4 #bag .slot b,' + K + '.ns-d4 #bag .slot .kp{display:none!important}'
     /* UI TEN __TWO_SCREENS_FOR_A_MAN__ (rules 549, 543, 542): STATS steps down the tree's squares and his eight's rows before
        anything of his goes under the phone or past the glass; the last step lets a row the phone would cover end beside it (manClear) */
     + K + '.ns-d2 .ptree{--pk:24px}' + K + '.ns-d2 .ptree .prow{padding:0}'
@@ -788,15 +793,28 @@
       a = sd.getBoundingClientRect();
     }
   }
+  /* ==== __THE_CART_IS_THE_STASH__ (CART ONE 12/15, VAMILY rule 656(c) with rule 402(a), Paolo 11/7: 'find a way to make things TINIER'):
+     the stash is Battle Brothers' 99 to 180 now (it was 36, the fourth step was sized for it). When the last step still runs past the
+     glass on INVENTORY, the stash alone goes denser: its tiles step down from 40 to 24 px, icons only (the name is the piece's card, a
+     tap away, as Battle Brothers' stash is all icons), until every piece is on the glass. Never pages, never a scroll. ==== */
+  var DENSE = [40, 36, 33, 30, 28, 26, 24];
+  function stashDense(b, over) {
+    b.classList.remove('ns-d4'); b.style.removeProperty('--nsbt');
+    var bag = document.getElementById('bag');
+    if (OFF || !bag || bag.dataset.view !== 'bag' || over() <= 0) return 0;
+    b.classList.add('ns-d4');
+    for (var i = 0; i < DENSE.length; i++) { b.style.setProperty('--nsbt', DENSE[i] + 'px'); if (over() <= 0) return DENSE[i]; }
+    return DENSE[DENSE.length - 1];
+  }
   /* the crew screen is the whole glass: it fits when the page itself does not run past the glass */
   function fitBody() {
     var b = document.body, se = document.scrollingElement || document.documentElement;
-    if (OFF) { b.classList.remove('ns-d1', 'ns-d2', 'ns-d3'); manClear(true); saidClear(true); phoneHole(true); setZoom(b, 1); return { level: 0, fits: true, over: 0 }; }
+    if (OFF) { b.classList.remove('ns-d1', 'ns-d2', 'ns-d3', 'ns-d4'); manClear(true); saidClear(true); phoneHole(true); setZoom(b, 1); return { level: 0, fits: true, over: 0 }; }
     var bag = document.getElementById('bag'); if (bag) { bag.style.maxHeight = ''; }
     var over = function () { phoneHole(); return Math.max(0, se.scrollHeight - innerHeight - 1) + (bag ? Math.max(0, bag.scrollHeight - bag.clientHeight - 2) : 0) + manOver(); };   /* __THE_STASH_GOES_ROUND_THE_PHONE__: the stash laid round the phone at every step before it is measured; UI TEN: on STATS, what the phone covers */
     var n = uiSize(), zs = zoomsFor(n, computerGlass() ? 1.3 : 1), lv = 1, zi = 0;   /* WIDE ONE: a laptop's crew screen starts bigger */
     for (zi = 0; zi < zs.length; zi++) {
-      setZoom(b, zs[zi]); b.classList.remove('ns-d2', 'ns-d3'); manClear(true); saidClear(true); b.classList.add('ns-d1'); lv = 1;
+      setZoom(b, zs[zi]); b.classList.remove('ns-d2', 'ns-d3', 'ns-d4'); b.style.removeProperty('--nsbt'); manClear(true); saidClear(true); b.classList.add('ns-d1'); lv = 1;
       if (SIZES[n].lv >= 2 || over() > 0) { b.classList.add('ns-d2'); lv = 2; }
       if (over() > 0) { b.classList.add('ns-d3'); lv = 3; }
       saidClear();
@@ -805,7 +823,8 @@
     if (zi >= zs.length) zi = zs.length - 1;
     if (manOver() > 0) { manClear(); saidClear(); }   /* UI TEN: the last word on STATS, his rows end beside the phone */
     if (lv < 3 && over() > 0) { b.classList.add('ns-d3'); lv = 3; saidClear(); if (manOver() > 0) { manClear(); saidClear(); } }   /* STATS ONE 12/12 (measured on his phone on its side, a level just raised): the said line laid clear of the phone AFTER the steps grew the page 5 px past the glass at the second step; measured again after it, a step more */
-    var o = over(); CREW.state = { level: lv, fits: o <= 0, over: o, zoom: zs[zi] };
+    stashDense(b, over);   /* __THE_CART_IS_THE_STASH__ (CART ONE): a stash at Battle Brothers' 99 and more, its tiles smaller until it fits */
+    var o = over(); CREW.state = { level: lv, fits: o <= 0, over: o, zoom: zs[zi], dense: b.classList.contains('ns-d4') ? (parseFloat(b.style.getPropertyValue('--nsbt')) || 0) : 0 };
     return CREW.state;
   }
 

@@ -215,7 +215,7 @@ async function walkNew(errsAll) {
     /* SEEDED, said: the stash to its cap from the roster's own rows, kept the screen's way, the screen shut and opened again */
     await rf.evaluate(() => { const S = BohemiaRosterScreen.state, C = BohemiaRoster, D = C.data, ids = [];
       (D.weapons.rows || []).slice(0, 60).forEach(r => ids.push(['weapon', r.id])); (D.armor.head || []).slice(0, 10).forEach(r => ids.push(['head', r.id])); (D.armor.body || []).slice(0, 10).forEach(r => ids.push(['body', r.id])); (D.armor.shields || []).slice(0, 6).forEach(r => ids.push(['shield', r.id]));
-      const cap = window.BohemiaCamp ? BohemiaCamp.stashSlots() : 36; let i = 0; while (S.bag.length < cap && i < ids.length) { const it = C.itemOf(ids[i][0], ids[i][1]); if (it) S.bag.push(it); i++; }
+      const cap = window.BohemiaCamp ? BohemiaCamp.stashSlots() : 99; let i = 0; while (S.bag.length < cap && i < ids.length * 3) { const q = ids[i % ids.length], it = C.itemOf(q[0], q[1]); if (it) S.bag.push(it); i++; }   /* RE-AIMED 12/15 BY CART ONE (rule 656(a)): the cap is Battle Brothers' 99 now, more than the 86 rows it fills from, so the rows go round again */
       localStorage.setItem('bohemia.bag.v1', JSON.stringify(S.bag)); });
     await done(k);
     rf = await openCrew(k);

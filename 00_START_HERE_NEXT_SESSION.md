@@ -1,3 +1,8 @@
+HARVEST TWO (harvest-two): session_01GKDyutZXRb3xzM5QenbSSx, 12/15 LATEST -- block handoffs/HARVEST.md. VAMILY rules 654 and 655, ask rows
+1197 to 1200 (Paolo 12/15: 'very early in the game you should be able to get a meat harvesting kit'; 'dynamic meat harvesting times').
+BUILD 12/15m - THE KIT AND THE HOURS: the scrounged field dressing roll at the stall (every town the first four days, scarce after), a
+butcher's or hunter's own roll, the harvest's real hours by the animal, the men, their trade and the kit, the card before he commits, a full
+bag said plainly with what fits.
 HARVEST ONE (harvest-one): session_01GKDyutoQrANkYv14YBGAkt, 12/15 LATEST -- block handoffs/HARVEST.md. VAMILY rule 648, ask row 1184 (Paolo 12/15:
 'maybe there could be like a harvest meat button... make it awesome and don't give me ugly ass UI'). BUILD 12/15d - THE HARVEST: HARVEST on the
 fight's end screen, the field dressing on a tape, the cuts with a day on their clock, the dead men once a fight; nothing written before the map.

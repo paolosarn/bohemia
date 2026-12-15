@@ -114,10 +114,10 @@
     "say_refuse": "Not me. I'll keep watch.",
     "say_take": "They fed us before.",
     "say_left": "Leave them, then.",
-    "done_meat": "{m} minutes with the knives. {cuts} of {label} and {hides} in the bag. It turns in about a day.",
-    "done_meat_nohide": "{m} minutes with the knives. {cuts} of {label} in the bag. It turns in about a day.",
-    "done_people": "{m} minutes nobody talks about. {sacks} in the bag.",
-    "done_both": "{m} minutes. {cuts} of {label}, {hides} and {sacks} in the bag. It turns in about a day.",
+    "done_meat": "{h} with the knives. {cuts} of {label} and {hides} in the bag. It turns in {k}.",
+    "done_meat_nohide": "{h} with the knives. {cuts} of {label} in the bag. It turns in {k}.",
+    "done_people": "{h} nobody talks about. {sacks} in the bag.",
+    "done_both": "{h}. {cuts} of {label}, {hides} and {sacks} in the bag. It turns in {k}.",
     "done_full": "No room in the stash. What you could not carry stays on the kill.",
     "one_cut": "one cut",
     "n_cuts": "{n} cuts",
@@ -130,6 +130,237 @@
     "tile_hide": "HIDE",
     "aria_cut": "{label} meat, fresh: it turns in about {h} hours. Into the bag at the map.",
     "aria_hide": "A hide, rolled. Any stall buys it. Into the bag at the map.",
-    "aria_sack": "A sack. The stew pots don't ask. It turns in about {h} hours."
+    "aria_sack": "A sack. The stew pots don't ask. It turns in about {h} hours.",
+    "button_hours": "{h}",
+    "button_sub": "{h} · {men} · {cuts}",
+    "button_full": "BAG FULL",
+    "button_fits": "BAG FULL · {n} FIT",
+    "h_only": "{h} H",
+    "h_m": "{h} H {m}",
+    "m_only": "{m} MIN",
+    "plan_title": "THE HARVEST",
+    "plan_hours": "HOURS",
+    "plan_men": "MEN",
+    "plan_meat": "MEAT",
+    "plan_room": "ROOM",
+    "plan_keeps": "KEEPS",
+    "plan_ground": "OPEN GROUND",
+    "plan_kit": "THE KIT",
+    "plan_on_knives": "{n} ON THE KNIVES",
+    "plan_on_watch": "{n} ON WATCH",
+    "plan_alone": "ALONE: {h}",
+    "plan_ends": "DONE BY {t}",
+    "plan_cuts": "{n} OF {all} CUTS · {kg} KG",
+    "plan_hides": "+ {n} HIDE",
+    "plan_hides_n": "+ {n} HIDES",
+    "plan_room_ok": "ROOM FOR ALL OF IT",
+    "plan_room_some": "ROOM FOR {n} OF {all}. THE REST STAYS ON THE KILL.",
+    "plan_room_none": "THE BAG IS FULL. NOTHING FITS.",
+    "plan_keep": "TURNS IN {h} H",
+    "plan_keep_salt": "{n} SALTED: 5 DAYS",
+    "plan_risk_low": "QUIET",
+    "plan_risk_likely": "SOMETHING WILL SMELL IT",
+    "plan_risk_sure": "SOMETHING WILL COME",
+    "plan_risk_held": "THE WATCH HOLDS IT",
+    "plan_risk_open": "NOBODY ON WATCH",
+    "plan_no_kit": "NO KIT: THEIR OWN KNIVES",
+    "plan_edge": "EDGE {e}",
+    "plan_salt": "SALT IT",
+    "plan_salt_have": "{n} SACK",
+    "plan_eat": "EAT A SHARE",
+    "plan_eat_sub": "TONIGHT'S FOOD",
+    "plan_room_make": "MAKE ROOM",
+    "plan_go": "START",
+    "plan_not": "NOT NOW",
+    "plan_leave": "LEAVE IT",
+    "plan_less": "FEWER",
+    "plan_more": "MORE",
+    "plan_trade_skilled": "PRACTISED",
+    "plan_trade_handy": "HANDY",
+    "plan_trade_green": "GREEN",
+    "say_room": "Tap twice on what we leave behind. Then the knives.",
+    "say_full": "Bag's full, jefe. We take nothing, or we leave something here.",
+    "say_eat": "We eat here tonight. One cut, off the fire.",
+    "done_lost_dogs": "Dogs came in the dark. They dragged off {n}.",
+    "done_lost_crew": "A crew walked up while we worked. They took {n} and walked off.",
+    "done_lost_vultures": "The birds got into it while our backs were turned. {n} gone.",
+    "done_held_dogs": "Dogs came in the dark. The watch ran them off.",
+    "done_held_crew": "A crew came to look. They saw the watch and kept walking.",
+    "done_held_vultures": "The birds circled all day. The watch kept them off it.",
+    "done_ate": "We ate off one cut. That's tonight's food.",
+    "done_salted": "{n} salted down. They'll keep days.",
+    "done_edge": "Honed the edge {n} times.",
+    "aria_plan": "Harvest: {h} on the clock, {men} on the knives, {cuts}. {room}",
+    "button_fit": "{n} OF {all} FIT",
+    "button_men": "{n} MEN",
+    "plan_all": "ALL OF IT: {h}",
+    "keep_hours": "about {n} hours",
+    "keep_days": "about {n} days",
+    "button_cut_one": "1 CUT",
+    "button_cuts": "{n} CUTS"
+  },
+  "work": {
+    "_about": "HARVEST TWO, 12/15 (VAMILY rule 655 with (f), ask rows 1198 to 1200; rule 654's kit): THE HARVEST TAKES REAL TIME, AND HANDS SHORTEN IT. Paolo 12/15: 'the timing of the meat harvesting should be dynamic very long for one person longer than what i seen but maybe if you have a squad of 12 its not as long... solo you have it 40 mins per person... might seem like it could take alooootttt longer please'. engine/bohemia_harvest.js work(): one practised man takes one.a * kg^one.b minutes for a whole animal into bags; the open (bleed, gut, skin) is open_share of it, the rest is paid by the meat he takes; only cap men fit on one carcass; each more man helps less (crowd); the crew splits over the carcasses and moves on when one is done; pace by trade, the kit's edge, what the pieces add. The research and its sources: records/BOHEMIA_HARVEST_TWO_THE_KIT_AND_THE_HOURS_12_15_26.md. HARVEST ONE's minutes (minutes below) stay for the record; the hours come from here.",
+    "one": {
+      "a": {
+        "value": 5.56
+      },
+      "b": {
+        "value": 0.68
+      },
+      "about": "minutes for ONE practised man to bleed, gut, skin, quarter and bone a whole animal of kg live weight into game bags: a 14 kg coyote about 33 min, a 70 kg deer about 1 h 40, a 300 kg elk about 4 h 30, a 900 kg bison about 9 h 30, a 1,300 kg bison 12 h, a 9,000 kg mammoth about 45 h of one man's work",
+      "source": "fitted to: a deer gutted in 5 to 15 min, skinned in about 10, quartered gutless in 45 to 60, boned in 8 min to 2 h (Realtree, Outdoor Life, Rokslide, Spokesman-Review): about 100 min; an elk gutless-quartered in 1 to 2 h and boned in half an hour more (Rokslide, Elk101) by fast hands, 'triple' alone (Petersen's); a bison skinned and boned by 6 men in a bit over 2 h and by 2 men in 12 h (Accurate Reloading, Huntin' Fool), one man skinning alone 3 h and not done (Hunt Talk); an elephant stripped by 1 or 2 men a leg (Haynes, Quaternary International)"
+    },
+    "open_share": {
+      "value": 0.45,
+      "about": "bleed, gut and skin: the share of the whole that comes before any meat comes off; the rest is paid by the cuts he takes"
+    },
+    "cap": {
+      "value": [
+        [
+          40,
+          1
+        ],
+        [
+          150,
+          2
+        ],
+        [
+          450,
+          3
+        ],
+        [
+          1000,
+          4
+        ],
+        [
+          2500,
+          6
+        ],
+        [
+          1000000000,
+          12
+        ]
+      ],
+      "about": "the most men who can usefully work one carcass, by its live weight: a coyote or a dog one, a deer or a hog two, an elk or a lion three, a bull or a camel four, a bison six, a mammoth twelve",
+      "source": "a deer 1 to 2 (a third adds little), an elk or a moose 2 to 4, a bison 4 to 6 (Accurate Reloading, MeatEater's stone-tool bison: 5), an elephant 1 or 2 a leg, 8 to 12 cutting (Haynes)"
+    },
+    "crowd": {
+      "value": 0.9,
+      "about": "n men on one carcass work n^0.9 times as fast as one: two 1.9x, four 3.5x, six 5x, twelve 9.4x; the second man holds the legs and bags the quarters (Kentucky Elk101, American Hunter); alone takes 'triple' (Petersen's)"
+    },
+    "pace": {
+      "skilled": {
+        "value": 1.0
+      },
+      "handy": {
+        "value": 0.7
+      },
+      "green": {
+        "value": 0.4
+      },
+      "about": "a man's pace by trade (field_kit.json trade): a butcher or hunter is practised; a farmhand or a shepherd has done it; everyone else is green, two and a half times as slow (a beginner guts a deer in 30 to 45 min against 5 to 15, Outdoor Life and The Firing Line; a first boning took 4 to 5 h, Rokslide; a first elk fully boned 8 h, Rokslide)"
+    },
+    "kit": {
+      "none": {
+        "value": 0.65,
+        "about": "a man with no kit's blade cuts with whatever he carries: a box cutter, a machete, a pocket knife; slower, no gut hook, no saw, no gloves"
+      },
+      "edge_lo": {
+        "value": 0.6,
+        "about": "a blade at edge 0 works at this share of a sharp one"
+      },
+      "gloves": {
+        "value": 1.05
+      },
+      "gut_hook": {
+        "value": 0.85,
+        "about": "the open's share with a gut hook"
+      },
+      "saw": {
+        "value": 0.85
+      },
+      "saw_over_kg": {
+        "value": 150
+      },
+      "hone_min": {
+        "value": 4,
+        "about": "minutes a touch-up on the stone"
+      }
+    },
+    "watch": {
+      "needed": {
+        "value": 2,
+        "about": "men on watch who drive off whatever comes"
+      },
+      "keep_from": {
+        "value": 5,
+        "about": "from this many men two stay on watch by default"
+      }
+    },
+    "keep": {
+      "day_loss": {
+        "value": 1.0,
+        "about": "hours of keep lost for every hour the meat waits in the day's heat before it is bagged and hung",
+        "source": "USDA: food in the 40 to 140 F danger zone two hours at most, ONE above 90 F; a deer above 50 F air refrigerated within 3 to 4 h (Clemson HGIC); big muscles go 'bone sour' in hours (Idaho Fish and Game)"
+      },
+      "night_loss": {
+        "value": 0.35,
+        "about": "the desert night: about a third",
+        "source": "Las Vegas nights: July 82 F, October 60, December 40 (NWS 1991 to 2020 normals): only the winter night cools meat; the rest of the year a night only slows it"
+      },
+      "no_bags": {
+        "value": 0.75,
+        "source": "flies lay on a carcass within 30 min to 1.5 h (AAFS 2013); cheesecloth or a bag keeps them off (North Dakota State Extension)"
+      },
+      "hang_h": {
+        "value": 6,
+        "about": "hung on the twine in the shade, air round it: hours more"
+      },
+      "least_h": {
+        "value": 2
+      },
+      "salted_h": {
+        "value": 96,
+        "about": "lightly salted and half dried: three to four days at room heat (carne-de-sol, FAO); fully salted, pressed and dried keeps months, a job for the camp, not the kill"
+      },
+      "salt_cuts_a_sack": {
+        "value": 3,
+        "about": "a dry cure is about 8 in 100 of the meat's weight in salt (an old farm cure, 8 lb a 100 lb; Mississippi State P2648): a sack of about ten kilos salts three forty-kilo cuts"
+      },
+      "no_bags_yield": {
+        "value": 0.8,
+        "about": "without game bags the meat that hits the dirt and the flies is cut away: four cuts in five"
+      }
+    },
+    "risk": {
+      "day": {
+        "value": 0.05,
+        "about": "the chance an hour that something comes by day: the vultures, a crew that saw them"
+      },
+      "night": {
+        "value": 0.09,
+        "about": "by night: the dogs and the coyotes, by smell (the valley's feral packs)"
+      },
+      "crew_by_day": {
+        "value": 0.4
+      },
+      "lost_dogs": {
+        "value": 1
+      },
+      "lost_crew": {
+        "value": 2
+      }
+    },
+    "eat": {
+      "kg_a_man": {
+        "value": 1,
+        "about": "what a man eats off a fresh kill at one sitting"
+      }
+    },
+    "most_cuts": {
+      "value": 60,
+      "about": "the most cuts one harvest gives: a whole bison is about fifteen, a mammoth's meat more than any bag"
+    }
   }
 }

@@ -67,7 +67,7 @@ const srv = http.createServer((rq, rs) => {
   const benches = await p.evaluate(() => ['smith', 'armourer'].every(k => { const im = new Image(); im.src = 'market_icons/b_' + k + '.png'; return true; }));
   ok('  the smith\'s and the armourer\'s doors carry the pack\'s workbenches (files load)', benches && missing.length === 0, missing.slice(0, 2).join(' '));
   const slots = await p.evaluate(() => typeof BohemiaSettlement.bagSlots === 'function' ? BohemiaSettlement.bagSlots() : BohemiaSettlement.bagSlots);
-  ok('the bag is still 36 slots', slots === 36, slots);
+  ok('the bag is the camp\'s one number, Battle Brothers\' 99 to start (CART ONE 12/15, rule 656(a); it read 36)', slots === 99, slots);
   ok('nothing threw', errs.length === 0, errs.slice(0, 2).join(' | '));
   await b.close(); srv.close();
   console.log('\nTHE MARKET IN THE PACK\'S ART GATE: ' + pass + ' ok, ' + fail + ' failed');

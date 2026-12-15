@@ -1682,7 +1682,7 @@
   /* (FIX) BOSSES SEVEN: resting at his place, the worst fresh wound in the crew is closed, once a day ((36) homeRest) */
   function fixTooth() { var C = root.BohemiaCondition; if (!C || !C.cure) return { name: null };   /* CAMP EIGHT: through the one door */
     var r = C.cure({ worst: true }); return { name: r.name, days: r.days, noMeds: r.noMeds }; }
-  function bagRoom() { var cap = 36; try { var P = root.parent && root.parent !== root ? root.parent : root; if (P.BohemiaCamp && P.BohemiaCamp.stashSlots) cap = P.BohemiaCamp.stashSlots() || cap; else if (root.BohemiaCamp && root.BohemiaCamp.stashSlots) cap = root.BohemiaCamp.stashSlots() || cap; } catch (e) {}
+  function bagRoom() { var cap = 99;   /* __THE_CART_IS_THE_STASH__ (CART ONE, rule 656): the camp's number when it is there */ try { var P = root.parent && root.parent !== root ? root.parent : root; if (P.BohemiaCamp && P.BohemiaCamp.stashSlots) cap = P.BohemiaCamp.stashSlots() || cap; else if (root.BohemiaCamp && root.BohemiaCamp.stashSlots) cap = root.BohemiaCamp.stashSlots() || cap; } catch (e) {}
     var bag = []; try { bag = JSON.parse(root.localStorage.getItem('bohemia.bag.v1') || '[]') || []; } catch (e) { bag = []; } return { bag: Array.isArray(bag) ? bag : [], cap: cap }; }
   function weldGun(V) {
     var B = bagRoom(); if (B.bag.length >= B.cap) return { made: 0, full: true };

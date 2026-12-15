@@ -38,26 +38,36 @@
   var BASE = root.BOHEMIA_IDLES_BASE || 'rig_idles/';
   var META = null, state = 0, waiters = [], IM = {};
   var SLOT = 24;
+  /* ARMS ONE 12/15 (ask row 1196, Paolo: 'weapons arent loading in combat'): A FILE THAT DID NOT COME IS ASKED AGAIN. The index and a
+     look's cells failed once on a phone's dropped fetch and were never asked again, so his men stood on their stills for the whole
+     session. Now a failed read is asked again after a wait that doubles (1, 2, 4, 8 s at most). root.__IDLES_NO_RETRY: the old way */
+  var FAILS = 0, FAIL_AT = 0;
+  function again(n) { return Math.min(8000, 1000 * Math.pow(2, Math.max(0, (n | 0) - 1))); }
+  function nowMs() { return root.performance ? performance.now() : Date.now(); }
   function load(cb) {
+    if (state === 3 && !root.__IDLES_NO_RETRY && nowMs() - FAIL_AT > again(FAILS)) state = 0;   /* ARMS ONE: asked again */
     if (state === 2 || state === 3) { if (cb) cb(state === 2); return; }
     if (cb) waiters.push(cb);
     if (state === 1) return;
     state = 1;
-    function done(ok) { state = ok ? 2 : 3; var w = waiters; waiters = []; w.forEach(function (f) { try { f(ok); } catch (e) {} }); }
+    function done(ok) { state = ok ? 2 : 3; if (!ok) { FAILS++; FAIL_AT = nowMs(); } else FAILS = 0; var w = waiters; waiters = []; w.forEach(function (f) { try { f(ok); } catch (e) {} }); }
     try {
       fetch(BASE + 'rig_idles.json').then(function (r) { return r.ok ? r.json() : null; })
         .then(function (m) { META = m; done(!!(m && m.looks)); }, function () { done(false); });
     } catch (e) { done(false); }
   }
-  function ready() { if (!state) load(); return state === 2; }
+  function ready() { if (!state || state === 3) load(); return state === 2; }
   /* a look's cells are their own small file, fetched the first time a screen asks for him (the whole cast is 600 KB of
      numbers; a fight needs a dozen men's) */
   var DATA = {};
   function data(name) {
     var e = DATA[name];
+    if (e && !e.d && e.failAt && !root.__IDLES_NO_RETRY && nowMs() - e.failAt > again(e.fails)) e = null;   /* ARMS ONE: asked again */
     if (!e) {
-      e = DATA[name] = { d: null };
-      try { fetch(BASE + name).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { e.d = d; }, function () {}); } catch (x) {}
+      var was = DATA[name];
+      e = DATA[name] = { d: null, fails: was ? was.fails | 0 : 0, failAt: 0 };
+      var miss = function () { e.fails++; e.failAt = nowMs(); };
+      try { fetch(BASE + name).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d) e.d = d; else miss(); }, miss); } catch (x) { miss(); }
     }
     return e.d;
   }
@@ -239,6 +249,21 @@
     var c = G.cells[i];
     return { img: img, x: c[0], y: c[1], w: c[2], h: c[3], dx: c[4], dy: c[5] };
   }
+  /* ARMS ONE 12/15 (ask row 1196): THE SHEETS A MAN OF THIS LOOK IS DRAWN FROM WHILE HE STANDS, for the fight, which holds a man's
+     every picture for the way he faces before it draws him: [{url, cells, tables}] for his set's sheet and, holding a gun of kind g,
+     the guns' sheet; null while the index or the look's cells are still coming; [] when the look has no idles or stands on his still
+     (a rolled man of the valley). The look asked is the fight's own cell where it has one ('fight_' + look), as the fight draws it */
+  function kit(look, set, g) {
+    if (!ready()) return null;
+    if (META.looks['fight_' + look]) look = 'fight_' + look;
+    if (!META.looks[look]) return [];
+    var L = look_(look); if (!L) return null;
+    if (L.person) return [];
+    var out = [], Sh = L.sheets[set || 'bare'];
+    if (Sh && Sh.file !== 'main_bare.webp' && Sh.cells) out.push({ url: BASE + Sh.file, cells: Sh.cells, tables: function () { var t = []; Object.keys(L.poses).forEach(function (s) { if (L.sheets[s] && L.sheets[s].file === Sh.file) t.push(L.poses[s]); }); return t; } });
+    var G = L.guns; if (g && G && G.poses && G.poses[g] && G.cells) out.push({ url: BASE + G.file, cells: G.cells, tables: function () { return [G.poses]; } });
+    return out;
+  }
   function frame(look, seed, now, f, o) {
     if (!has(look)) return null;
     var a = at(seed, now, o); if (!a) return null;
@@ -372,7 +397,7 @@
       kind: a.kind, pose: a.pose, act: o.act };
   }
   /* ==== end __THE_TOWNS_ACTIVITIES__ ==== */
-  root.BohemiaIdles = { load: load, ready: ready, has: has, at: at, cell: cell, gun: gun, frame: frame, hash: hash, DIRS: DIRS,
+  root.BohemiaIdles = { load: load, ready: ready, has: has, at: at, cell: cell, gun: gun, frame: frame, hash: hash, DIRS: DIRS, kit: kit,
     image: sheet, map: map, mapPeople: mapPeople, activities: activities, townAt: townAt, activity: activity,
     town: function () { townLoad(); return TOWN; }, staffLooks: function () { townLoad(); return STAFFIX; },
     meta: function () { return META; },

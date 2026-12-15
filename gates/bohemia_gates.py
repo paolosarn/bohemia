@@ -3870,6 +3870,8 @@ GATES = [
      'SEEN ONE (ask rows 1170 and 1176, Paolo 12/14: "when i use the formation that people like showed up invisible", then on his laptop "look at this invisible guy after the formation template man cmon!!!"): every saved line (THE ONE, THE THREE, THE SPREAD, EVERYONE, men in from CAMP, the crew screen\'s formation with empty front slots) stood on eleven boards (the freeway four first, the garage, the tunnels, the casino, three insides with ceilings, a street) on his laptop and his phone; every man of his measured ON THE GLASS (the canvas with and without his body, three pairs): no roof, deck, wall or ceiling hides him and his face is drawn over him the same frame; C: while a brought-in man\'s sheet comes, no face is drawn over no body (upright and sideways); planted red: P the fight as it was (__CAMP_SHEETS_OLD + __SEEN_PLANT), 11 of 12 men not on the glass; C planted (__SEEN_PLANT) the floating face caught', False),
     ('THE FIGHT HOLDS WHAT IT DRAWS', ['node', 'gates/the_fight_holds_what_it_draws_gate.js'],
      'MEMORY ONE (ask row 1170; the coordinator: "only the moves a man uses in a fight... never decode what is not on the glass... a full company\'s road fight decodes under a budget... nothing may look worse"): the held, idle and melee sheets are held as packed sheets of the facings a man has been drawn in, a new facing asked off the glass, his last cell held for a moment while it comes. On the demo from his late save, a road fight on AUTO: G1 the people\'s pictures the fight holds peak under the budget (about half the whole sheets\' peak), G2 after the first 8 s a man drawn as before rarely, G3 the same frame from the held cells and the whole sheets is the same glass, P1 planted (window.__SHEETS_HELD_WHOLE, the old way) red. records/BOHEMIA_MEMORY_ONE_THE_FIGHT_HOLDS_WHAT_IT_DRAWS_12_14_26.md', True),
+    ('EVERY MAN IS DRAWN WHOLE', ['node', 'gates/every_man_is_drawn_whole_gate.js'],
+     'ARMS ONE (ask row 1196; Paolo 12/15 on his phone: "weapons arent loading in combat", his men flat and grey with empty hands): his late save through the demo, his killers armed before the fight opens, the men\'s pictures dropped (30% of first asks) and late (0.9 s each), AUTO, at 390 x 844, 844 x 390 and 1920 x 1080: W1 every draw of an armed standing man has his weapon in his hands (or behind him by the tables) in at least 99.5%; W2 never another look\'s sheet; W3 every standing man drawn and the open waited for him; W4 a dropped file is fetched again. P1 planted __ARMS_OLD (MEMORY ONE\'s held cells as shipped: 400 ms on his last cell, then his bare fight sheet) red; P2 planted __ARMS_NO_RETRY with every first ask dropped red. records/BOHEMIA_ARMS_ONE_EVERY_MAN_WHOLE_12_15_26.md', True),
     ('THE TOWNS GET A LITTLE CYBERPUNK', ['node', 'gates/the_towns_get_a_little_cyberpunk_gate.js'],
      'NEON ONE (VAMILY rule 651, ask row 1189; Paolo 12/15: "give like the buildings like cyberpunk like accessories... That would make sense in our world... I don\'t want it to look like steampunk shit... 1 or 2 building accessories... each different main settlement"): every main town (the thirteen faction seats) carries one or two pieces of 2050 hardware the crash left half working (slices/neon_pieces/neon_pieces.json, 3-D renders at the towns\' own camera and pixel), in its faction\'s hex, its paint in the faction\'s hue, with its reason, placed inside its side-on and upright pictures, its words by id; never steampunk (no gear, cog, show pipe, valve, gauge, clockwork, no brass-coloured metal; PLANTED RED a brass gear fails the material test and the pixel test); on the real town screen at 390x844, 844x390 and 1920x1080, by day and by night, every town draws every piece live and the glass differs with the pieces off. records/BOHEMIA_NEON_ONE_THE_TOWNS_GET_A_LITTLE_CYBERPUNK_12_15_26.md', True),
     ('ONE FIGHT', ['node', 'gates/one_fight_gate.js'],
@@ -11535,6 +11537,17 @@ GATES = [
      "thing under a finger at its middle, every row in words, no bare number, no strip. Planted (upright and the laptop): a find over LEAVE, a "
      "row of a word and a bare number, the strip back, a man taken off, a man with no drawing, a man behind a house, the fixed 100 point man on "
      "the laptop: each red. About 12 min (--size one of the three, --towns N)", True),
+    ('EVERY MAN IS DRAWN AND SEARCHES', ['node', 'gates/every_man_is_drawn_and_searches_gate.js'],
+     "SCAVENGE FOUR gate, 12/15, ask row 1193 (PAOLO 12/15 after BUILD 12/15e: 'and the ryhtym looting mini game my people are invisible not "
+     "doing searching animations so keep that in mind'). From his late save WITH THE MAN HE MADE in the maker (bohemia.main.v1, look 'main', "
+     "composed from parts: the harness's late save never had one, so 12/15e passed while his main man was never drawn) at the three sizes of "
+     "standing screen law 17: D1 every man the board dealt drawn, the made man included, each seen by his own pixels; D2 every picture let go "
+     "and every cut forgotten mid-play: all drawn again within 4 s; D3 canvases with no memory (Safari's cap, simulated): all still drawn "
+     "(straight from the sheet); D4 (upright) the scavenge page's first two fetches of every atlas cut and the whole sheets 404: all drawn, "
+     "asked again; D5 (upright) the made man composed on the page itself; S1 a man sent walks; S2 a man on a find plays a search move every "
+     "frame (the town's loot or unpack, or down on a knee), never a stand, at least three keys; S3 every change on the song's key grid; S4 a "
+     "find lifted and looked at within two beats, then held standing. Planted (upright): __SCAV_NO_REFETCH, __SCAV_CEL_TRUSTS_ANY, "
+     "__SCAV_NO_MADE, __SCAV_STILL_SEARCH: each red. About 9 min (--size one of the three)", True),
     ('SEARCH THE LOT ANSWERS', ['node', 'gates/search_the_lot_answers_gate.js'],
      "TOWN FIX gate, 11/9, VAMILY rule 438(b) (ask line 524; PAOLO 11/8: 'I pressed search the lot, it says it'll take four hours, I press it and "
      "nothing happens'). MEASURED BEFORE: 8 of the demo's 14 places had a grey, dead lot from the first second (a park, a school, a prison under the "
@@ -12232,6 +12245,16 @@ GATES = [
      "town's ground; C2 a freeway town wears the top-left and bottom-right pieces over the glass's corners; C3 the corners differ with "
      "and without them, the town's middle stays its own; C4 by night too; C5 a town by no freeway wears none; C6 PLANTED the screen deaf "
      "to the map's word draws none; C7 nothing threw. About 12 minutes (--corners-only, --bowl-only)", True),
+    ('THE FREEWAY STANDS ON ITS OWN FEET', ['node', 'gates/the_freeway_stands_on_its_own_feet_gate.js'],
+     "BOWL TWO gate, 12/15, ask row 1195, a bug of VAMILY rule 649(c) (Paolo 12/15, his screen of the Remnants' freeway corner: 'that "
+     "freeway leg doesnt look organic especially when just slappen ontop of a buildings wall and shit not looking pysically possible "
+     "pls'). Record records/BOHEMIA_BOWL_TWO_THE_FREEWAY_STANDS_ON_ITS_OWN_FEET_12_15_26.md. MEASURED before: eight bents baked into "
+     "the corner pictures at fixed places, laid on the glass's corners, so a leg stood on whatever the town had there (the barber's "
+     "roof edge and wall). On the real town screen at 390x844, 844x390 and 1920x1080, every town of the valley (the map's freeway "
+     "towns, every other town forced): F1 every freeway town draws both decks; F2 no shown pier's footing over any building, wall, "
+     "roof, stall or prop (COOK's boxes read from disk by the gate) or a shop's front; F3 every deck held end to end, no span over 60 m; "
+     "F4 every shown pier painted, a third of the towns show a leg; F5 the footings in the town's walk; F6 by night; F7 PLANTED a leg "
+     "moved back onto a building caught by F2; F8 nothing threw. About 9 minutes (--glass <profile> for one)", True),
     ('THE LAPTOP IS HELD LIKE THE PHONE', ['node', 'gates/the_laptop_is_held_like_the_phone_gate.js'],
      "WIDE ONE gate, 12/14, standing screen law 17, ask rows 1172 and 1174(a), the coordinator's eyes 12/13 round three L1 to L4 "
      "(records/BOHEMIA_WIDE_ONE_EVERY_SCREEN_ON_THE_LAPTOP_12_14_26.md). MEASURED before on his 1917 x 863: the phone 155 x 345, its words "
@@ -12257,7 +12280,8 @@ GATES = [
      "day on their clock and the hide, HARVESTED in place, the minutes in the strip; H4 nothing written on the end screen; H5 'And them?', THEM "
      "TOO puts sacks in, LEAVE THEM none. In the game from his late save: H6 at the map the cuts and hide in the stash, the clock the fight's "
      "hour plus the harvest's minutes, the kill gone; H7 a refresh on the end screen after the harvest keeps no cut and hands the fight again. "
-     "PLANTED --plant=button|scene|save|clock each turns its leg red. Record records/BOHEMIA_HARVEST_ONE_THE_HARVEST_12_15_26.md. About 3 min", True),
+     "PLANTED --plant=button|scene|save|clock each turns its leg red. Record records/BOHEMIA_HARVEST_ONE_THE_HARVEST_12_15_26.md. About 3 min. "
+     "RE-AIMED by HARVEST TWO 12/15 (rule 655(e)): a tap on HARVEST opens the card and START plays the tape; each cut keeps what the card said", True),
     ('THE MOB ON THE STRIP', ['node', 'gates/the_mob_on_the_strip_gate.js'],
      "MOB HOME ONE 12/15, VAMILY rule 653, ask rows 1187 and 1192 (Paolo 12/15: 'For the mobs base whatever u think is best prob touching "
      "the strip idgaf whatever to help it not feel cluttered with other nearby settlements. I just feel it should touch the strip tho'). "
@@ -12270,6 +12294,20 @@ GATES = [
      "it stood; M6 the baked bench answer is the rule worked live; M7 from his late save the Mob's town opens at its new home with the pit; "
      "M8 the rolled game too; M9 PLANTED: both old seats caught; M10 nothing threw. Record "
      "records/BOHEMIA_MOB_HOME_ONE_THE_MOBS_HOME_TOUCHES_THE_STRIP_12_15_26.md. About 2 min", True),
+    ('THE KIT AND THE HOURS', ['node', 'gates/the_kit_and_the_hours_gate.js'],
+     "HARVEST TWO gate, 12/15, VAMILY rules 654 with (e) and 655 with (f), ask rows 1197 to 1200 (PAOLO 12/15: 'very early in the game you "
+     "should be able to get a meat harvesting kit'; 'the timing of the meat harvesting should be dynamic very long for one person... if you "
+     "have a squad of 12 its not as long'; 'remember we are in an economic apolcolypse'; 'if your inventory is full it wont allow you to "
+     "harvest or something maybe'). MEASURED before: '50 MIN' for two hogs whoever held the knife, no kit anywhere, a full bag greyed HARVEST "
+     "to NO ROOM. HOLDS: K1 the stall's roll is the scrounged floor (knife, stone, bags, gloves, twine), every piece drawn, the gut hook and "
+     "saw finds only, priced under a sack of salt, every tier's odds under one, every town has one the first days; K2 a hunter and a butcher "
+     "carry their own roll, a day labourer none; K3 one green man alone takes 3 h or more on a deer-sized kill and a day on a bison, twelve men "
+     "a third or less, never nothing, one man on one coyote; K4 the roll is quicker, keeps longer and wastes less than no kit; K5 the edge "
+     "dulls and the stone hones it, no stone only down; K6 no room takes nothing and leaves it on the kill, room for two takes two; K7 on the "
+     "end screen with a full bag HARVEST says BAG FULL and what fits and still presses, the card offers MAKE ROOM, EAT A SHARE, LEAVE IT, SALT "
+     "IT frees the sack's slot for one salted cut; K8 a fresh start's first stall has the roll and two taps buy it; K9 from his late save the "
+     "map's clock moves the card's hours, each cut keeps what the card said, the tradesmen's rolls wear. PLANTED --plant=early|hands|kit|room|"
+     "clock each turns its leg red. Record records/BOHEMIA_HARVEST_TWO_THE_KIT_AND_THE_HOURS_12_15_26.md. About 5 min", True),
     ('THE SOLAR SIDE', ['node', 'gates/the_solar_side_gate.js'],
      "SOLAR ONE 12/15, VAMILY rules 647 and 650, ask rows 1183 and 1188 (Paolo 12/15: 'one side of... Vegas is going to be, like, all solar "
      "panels... way more flat land on the side of the map that the solar panels are on... a lot still do' and 'one big golf course on the "
@@ -12279,6 +12317,14 @@ GATES = [
      "Bohemia: 18 holes, par 72, 150 blocks or more, kept green with its reason. The painter's own functions (out of the page) paint glass "
      "in rows close up, no glass on a stripped plant, the mean far out, a green fairway, a pale bunker, a blue pond, mirrored and not. "
      "Mutations each red; SOLAR_ONE_PLANT=1 puts the hills back: red. About 5 s", False),
+    ("THE BAG STARTS AT BATTLE BROTHERS' SIZE", ['node', 'gates/the_bag_starts_at_battle_brothers_gate.js'],
+     "CART ONE gate, 12/15, VAMILY rule 656 (Paolo 12/15: 'i need you to understand how many storage spaces battle brothers starts off "
+     "with... someone has to be pushing a cart at all times'): B1 the start read off Battle Brothers' Donkey page (99) = origins.json = "
+     "the camp = a fresh game; B2 its Cart, Wagon, Big Wagon (+27 at 5,000, 10,000, 20,000 crowns) = the camp's three steps at ten crowns "
+     "a battery; B3 the origins that change it (Lone Wolf 90 ...) = the file = the camp's copy; B4 every screen reads stashSlots() and any "
+     "fallback is 99, the teach line and the loot file say 99; B5 an old save keeps its items; B6 who pushes; M1 a fresh lone wolf pushes "
+     "his shopping cart on the map; M2 with men the lowest in the line does; M3 too few hands, twice the time a block; M4 nothing threw; "
+     "PLANTED: eight breaks each caught. About 4 min", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

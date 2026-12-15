@@ -1,4 +1,32 @@
-BOWL ONE (bowl-one): session_01GKDyuvyhmvAy9iitdDdbGx, 12/15 LATEST. VAMILY rule 649, ask rows 1185 and 1186 (Paolo 12/15: 'on the
+BOWL TWO (bowl-two): 12/15 LATEST. Ask row 1195, a bug of VAMILY rule 649(c) (Paolo 12/15, his screen
+records/paolo_screens/PAOLO_THE_FREEWAY_LEG_ON_A_WALL_12_15_26.png: 'that freeway leg doesnt look organic especially when just slappen
+ontop of a buildings wall and shit not looking pysically possible pls').
+
+SHIPPED: BUILD 12/15k - THE FREEWAY STANDS ON ITS OWN FEET, seen from his late save (Anarchists, Caravans, Remnants, Volunteers; the phone
+upright, sideways, the 1920 x 1080 laptop; by night), NOT YET IN HIS HANDS.
+- The decks are BOWL ONE's, untouched, rendered with no legs and split from their shade (corner_<id>_deck_/_shade_<day|night>.webp); the
+  old pictures with the legs baked in are gone. Three hammerhead piers (pier_<0|1|2>_<day|night>.webp: a 1.8 x 2.4 m column, a cracked
+  pad with its corner off and its rebar out, the ground soaked and cracked round it, its contact shadow; tags and a tally of days;
+  a tarp lean-to and a cart; a burned barrel and tyres). Lit by the sky only: the rig's sun runs exactly along the freeway's line, so
+  no sun reaches a pier under its deck.
+  Made by tools/bohemia_bowl_two_the_freeway_stands_on_its_own_feet_12_15_26.py (bpy 4.2: python3.11 -m venv v && v/bin/pip install
+  bpy==4.2.0 numpy pillow; render [corner_tl corner_br piers] [--quick]; about 15 minutes at 64 samples). BOWL ONE's render now refuses
+  to run without --i-know-it-bakes-the-legs.
+- slices/bohemia_freeway_corners.js stands the piers: freeway_corners.json geometry (the deck's line in metres, its underside every
+  metre) -> every metre along and seven places across, the foot box (all three piers' ground) clear of the picture's COOK boxes
+  (VAR.pic.blocks, or settlement_walk.json for a tier picture) and the shop fronts by 6 px; a column only under drawn deck; chosen
+  together 16 to 46 m apart (60 at the most), a column he can see under the deck's near edge preferred (vis >= 1.8 m); slides 4 or 8 m
+  along its line, or up to 4 m toward its corner, if a stretch has nowhere; never a deck on nothing. Footings join the walk blocks
+  (VAR.pic.blocks; BohemiaFreewayCorners.tierSet read by the screen's walkBlocks for a tier picture; walkDirty drops WALK.grid).
+- THE FINDING: at the towns' 45 degree camera a 15 m deck hides a column under its middle unless it is over 9.2 m up, so most legs stand
+  behind the deck or past the glass; upright the ground under the top-left deck is the back row of buildings on every town picture.
+GATE: THE FREEWAY STANDS ON ITS OWN FEET (gates/the_freeway_stands_on_its_own_feet_gate.js, F1 to F9, planted red .plant='wall';
+--measure, --glass <profile>). THE SPAGHETTI BOWL --corners-only still green.
+NEXT ONLY IF ASKED: an outrigger bent (the column beside the deck, its cap reaching under it) would let a leg show upright in a busy
+plaza; a smaller bare pier for tight spots; the bottom-right deck's legs almost always fall past the bottom of the glass.
+TAB: RUN (a town by the freeway).
+
+BOWL ONE (bowl-one): session_01GKDyuvyhmvAy9iitdDdbGx, 12/15. VAMILY rule 649, ask rows 1185 and 1186 (Paolo 12/15: 'on the
 map, the spaghetti bowl looks like fucking dog shit, bro... It really looks bad. So it can't look bad... whatever settlement is in, I
 think it might lean more towards caravans'; his highlighter screen: the freeway at a freeway town's corners, 'a little more shadows').
 

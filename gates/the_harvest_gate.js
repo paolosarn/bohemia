@@ -8,7 +8,8 @@
      H2 THE SCENE PLAYS ON THE BEAT: a tap opens the tape; the five steps bleed, open, skin, quarter, cool, each on its own beat
         (two beats, 1,000 ms apart within 350), the frame drawn (frames, not one colour), each step said by one of his men from the
         words file; no SKIP the first time; once the map has kept a harvest, SKIP stands and ends it
-     H3 FOOD WITH A SPOIL CLOCK: when it ends YOUR STASH shows the cuts with their clock (a day, carcass.json meat_stash.keep_h) and
+     H3 FOOD WITH A SPOIL CLOCK: when it ends YOUR STASH shows the cuts with their clock (HARVEST TWO: each its own, what the card said:
+        a day in bags in the shade, less for the hours in the heat, more on the twine, days salted) and
         the hide, HARVEST stays where it stood, HARVESTED, and the strip says the minutes
      H4 NOTHING IS WRITTEN ON THE END SCREEN (rule 646): every game key byte for byte the same before the tap and after the harvest
      H5 THE DEAD MEN (rule 388): a man dead: 'And them?' from a face; THEM TOO puts the sacks in, some men refuse in their words;
@@ -59,7 +60,8 @@ async function bench() {
     await waitFor(() => p.evaluate(() => document.documentElement.classList.contains('sp-live')), 8000);
     await waitFor(() => p.evaluate(() => { const h = BohemiaSpoilsScreen.harvestState(); return !!(h.beast && (h.beast.src || h.beast.from === null)); }), 3000);
     const keys0 = await p.evaluate(BOOT);
-    await p.click('#harvest');
+    await p.click('#harvest'); await wait(500);
+    await p.click('#hvgo');   /* HARVEST TWO (rule 655(e)): the card first, START plays the tape */
     await wait(600);
     const ov = await p.evaluate(() => ({ open: !document.getElementById('hv').hidden, skip: !document.getElementById('hvskip').hidden }));
     const pix = [];
@@ -68,7 +70,7 @@ async function bench() {
     const st = await p.evaluate(() => { const h = BohemiaSpoilsScreen.harvestState(); return { done: h.done, said: h.said, scene: h.scene, mins: h.mins, items: h.items, fit: h.fit,
       words: __HARVEST.data.words, tiles: [...document.querySelectorAll('#stash .slot.hv')].map(t => ({ hv: t.dataset.hv, fresh: +t.dataset.fresh || 0, text: t.textContent, shown: getComputedStyle(t).display !== 'none' })),
       btn: { text: document.getElementById('harvest').textContent, done: document.getElementById('harvest').classList.contains('done'), next: (document.getElementById('harvest').previousElementSibling || {}).id },
-      strip: document.getElementById('said').textContent, keep: (function () { const k = __HARVEST.carcass.meat_stash.keep_h; return (k && k.value != null ? k.value : k) * 60; })() }; });
+      strip: document.getElementById('said').textContent, keep: (function () { const k = __HARVEST.carcass.meat_stash.keep_h; return (k && k.value != null ? k.value : k) * 60; })(), keeps: (h.work && h.work.keeps) || [], hours: BohemiaSpoilsScreen.hours(h.mins) }; });
     const steps = ['bleed', 'open', 'skin', 'quarter', 'cool'], at = (st.scene && st.scene.stepAt) || [];
     const onBeat = at.length === 5 && at.every((t, i) => Math.abs(t - i * 1000) <= 350);
     const lines = steps.map(s => st.words['say_' + s]), saidOk = lines.every(l => st.said.some(x => x.line === l)) && st.said.every(x => x.who && x.who !== '');
@@ -77,13 +79,13 @@ async function bench() {
       ov.open && !ov.skip && onBeat && (st.scene && st.scene.frames >= 30) && moved && saidOk);
     const cuts = st.tiles.filter(t => t.hv === 'meat:meat'), hides = st.tiles.filter(t => t.hv === 'hide');
     ok('H3 FOOD WITH A SPOIL CLOCK: ' + cuts.length + ' cuts (' + cuts.map(c => c.fresh + ' min ' + c.text).join(', ') + ', a day is ' + st.keep + '), ' + hides.length + ' hide; HARVEST ' + JSON.stringify(st.btn) + '; the strip "' + st.strip + '"',
-      st.done && cuts.length >= 1 && cuts.every(c => c.fresh === st.keep && c.shown && /\d+H/.test(c.text)) && hides.length >= 1 && st.btn.done && /HARVESTED/.test(st.btn.text) && st.btn.next === 'lootrow' && new RegExp('^' + st.mins + ' minutes').test(st.strip));
+      st.done && cuts.length >= 1 && cuts.every((c, i) => c.fresh === st.keeps[i] && c.fresh > 0 && c.shown && /\d+H/.test(c.text)) && hides.length >= 1 && st.btn.done && /HARVESTED/.test(st.btn.text) && st.btn.next === 'lootrow' && st.strip.indexOf(st.hours) >= 0);
     const keys1 = await p.evaluate(BOOT), diff = Object.keys(Object.assign({}, keys0, keys1)).filter(k => keys0[k] !== keys1[k]);
     ok('H4 NOTHING IS WRITTEN ON THE END SCREEN: ' + Object.keys(keys0).length + ' game keys before, ' + (diff.length ? 'CHANGED ' + diff.join(', ') : 'the same after'), diff.length === 0);
     /* SKIP once the map has kept a harvest */
     await p.evaluate(() => localStorage.setItem('bohemia.carcass.v2', JSON.stringify({ v: 2, seed: null, n: 0, list: [], told: { harvest: 1 } })));
     await OPEN({ bodies: [HOG] }); await waitFor(() => p.evaluate(() => document.documentElement.classList.contains('sp-live')), 8000); await wait(400);
-    await p.click('#harvest'); await wait(700);
+    await p.click('#harvest'); await wait(500); await p.click('#hvgo'); await wait(700);
     const sk = await p.evaluate(() => !document.getElementById('hvskip').hidden);
     if (sk) await p.click('#hvskip');
     const skipped = await waitFor(() => p.evaluate(() => { const h = BohemiaSpoilsScreen.harvestState(); return h.done && h.scene && h.scene.skipped; }), 3000);
@@ -92,7 +94,7 @@ async function bench() {
     await p.evaluate(() => localStorage.removeItem('bohemia.carcass.v2'));
     const MAN = { kind: 'thug', dead: true, name: 'THUG' };
     const people = async (take) => { await OPEN({ bodies: [HOG, MAN] }); await waitFor(() => p.evaluate(() => document.documentElement.classList.contains('sp-live')), 8000); await wait(400);
-      await p.click('#harvest');
+      await p.click('#harvest'); await wait(500); await p.click('#hvgo');
       const asked = await waitFor(() => p.evaluate(() => !document.getElementById('hvask').hidden && document.getElementById('hvline').textContent), 9000);
       await p.click(take ? '#hvtake' : '#hvleave');
       await waitFor(() => p.evaluate(() => BohemiaSpoilsScreen.harvestState().done), 12000);
@@ -120,8 +122,11 @@ async function game() {
     await waitFor(() => sp.evaluate(() => { const h = BohemiaSpoilsScreen.harvestState(); return !!(h.beast && h.beast.src); }), 5000);
     const fh = await d.page.$('iframe[src*="SPOILS"]'), fb = await fh.boundingBox(), r = await sp.evaluate(() => { const q = document.getElementById('harvest').getBoundingClientRect(); return [q.x + q.width / 2, q.y + q.height / 2]; });
     await d.page.mouse.click(fb.x + r[0], fb.y + r[1]);   /* a real tap where it is drawn */
+    await waitFor(() => sp.evaluate(() => BohemiaSpoilsScreen.harvestState().planning), 5000);
+    const g = await sp.evaluate(() => { const q = document.getElementById('hvgo').getBoundingClientRect(); return [q.x + q.width / 2, q.y + q.height / 2]; });
+    await d.page.mouse.click(fb.x + g[0], fb.y + g[1]);   /* HARVEST TWO: START where it is drawn */
     await waitFor(() => sp.evaluate(() => BohemiaSpoilsScreen.harvestState().done), 15000);
-    const o = await sp.evaluate(() => { const h = BohemiaSpoilsScreen.harvestState(); return { done: h.done, mins: h.mins, fit: h.fit, beast: h.beast }; }); o.at = at; return o;
+    const o = await sp.evaluate(() => { const h = BohemiaSpoilsScreen.harvestState(); return { done: h.done, mins: h.mins, fit: h.fit, beast: h.beast, keeps: (h.work && h.work.keeps) || [] }; }); o.at = at; return o;
   };
   let d = await L.late('phone_portrait');
   d.page.on('pageerror', e => errs.push(String(e).slice(0, 200)));
@@ -134,7 +139,7 @@ async function game() {
     await wait(2000);
     const after = await mapRead(d), mins = after.min - before.min, want = Math.round(hours * 60) + end.mins;
     ok('H6 AT THE MAP: the harvest ' + JSON.stringify({ mins: end.mins, fit: end.fit, beast: end.beast && end.beast.from }) + '; the stash: ' + after.meat.length + ' cut(s) ' + JSON.stringify(after.meat) + ', ' + after.hides + ' hide; the clock moved ' + mins + ' min (the fight ' + Math.round(hours * 60) + ' + the harvest ' + end.mins + '); kills on the map ' + before.kills + ' -> ' + after.kills,
-      end.done && after.meat.length === end.fit.cuts && after.meat.every(f => f === 1440) && after.hides === end.fit.hides && (hours > 0 ? mins === want : mins >= end.mins) && after.kills === before.kills);
+      end.done && after.meat.length === end.fit.cuts && after.meat.every((f, i) => f === end.keeps[i]) && after.hides === end.fit.hides && (hours > 0 ? mins === want : mins >= end.mins) && after.kills === before.kills);
     /* H7: again, and the page closed on the end screen after the harvest */
     const e2 = await toEnd(d), b2 = e2.at;
     d = await L.reopen(d, 'close', 'phone_portrait');
