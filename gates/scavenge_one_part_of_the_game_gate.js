@@ -11,7 +11,7 @@
         dashed outline; it asks THE phone for its page (BohemiaPhone.scavenge); slices/bohemia_phone.js carries that page ('scav') the
         way its other pages are added; the fight's bake leaves the grid out only when asked (campBoard.grid === false).
      S2 ON THE GLASS (the bench, a phone upright and on its side): while the game is up THE phone is on, its page is SCAVENGE, in the
-        phone's one rectangle (BOH_PHONE_RECT), the rows of things, the beat and LEAVE inside it; nothing else of the page has any area
+        phone's one rectangle (BOH_PHONE_RECT), the rows of things (in words: SCAVENGE THREE 12/15) and LEAVE inside it, no strip; nothing else of the page has any area
         on the glass but its canvases (no panel, no bar); the board's grid is off; the crew is a knot, never a line or a column.
      S3 EVERY FIND IS A THING: a spot played on the beat pops its find as its own picture (the top bar's own supply icon) on the board,
         lands it in the phone's bag as that picture (loaded, drawn), LEAVE lays out THE HAUL (on the board and in the phone's wells,
@@ -85,7 +85,10 @@ const glass = (p) => p.evaluate(() => {
   const rows = [...ph.querySelectorAll('.scv .sr')];
   if (!rows.length || !rows.every(inside)) out.bad.push('the rows of things are not inside the phone');
   if (!rows.every(b => b.querySelector('img') && b.querySelector('img').naturalWidth > 0)) out.bad.push('a row without the picture of its thing');
-  if (!inside(ph.querySelector('.scv .scb'))) out.bad.push('the beat is not inside the phone');
+  /* SCAVENGE THREE 12/15 (ask row 1178, re-aimed): the beat's strip on the phone is gone ('three dots and X2' meant nothing to him); the
+     beat is seen on the dial over the man. Every row says what a press does and how many are left, in words */
+  if (ph.querySelector('.scv canvas')) out.bad.push('a strip on the phone\'s page');
+  if (!rows.every(b => /[A-Za-z]{3,}/.test((b.querySelector('b') || {}).textContent || '') && /[A-Za-z]{3,}/.test((b.querySelector('s') || {}).textContent || ''))) out.bad.push('a row without its words');
   if (!inside(ph.querySelector('.scv .sgo'))) out.bad.push('LEAVE is not inside the phone');
   out.rows = rows.map(b => b.dataset.k + ' ' + b.querySelector('s').textContent);
   /* nothing else of the page has area: only its canvases, the loading pulse (hidden), the phone and its own helpers */
@@ -120,7 +123,7 @@ async function finds(p, shotTag) {
   const out = { bad: [] };
   await playOne(p, 'house'); await playOne(p);
   await p.waitForTimeout(1300);   /* the pops have landed in the bag */
-  const mid = await p.evaluate(() => { const st = SCAV.state(), bag = [...document.querySelectorAll('#bohphone .scv .sbg img')];
+  const mid = await p.evaluate(() => { const st = SCAV.state(), bag = [...document.querySelectorAll('#bohphone .scv .sfd img')];   /* SCAVENGE THREE: FOUND's wells (the bag that spilled onto LEAVE is gone) */
     return { finds: st.finds.filter(f => f.got).map(f => f.got), icons: st.icons, bag: bag.map(i => ({ src: i.getAttribute('src'), w: i.naturalWidth, h: i.getBoundingClientRect().height })) }; });
   out.finds = mid.finds;
   const PIC = { medicine: 'meds', food: 'food', battery: 'batteries', tape: 'tape', ammo: 'rounds' };
@@ -155,7 +158,7 @@ async function finds(p, shotTag) {
     for (const shape of Object.keys(SHAPES)) {
       const B = await bench(br, base, shape); const g = await glass(B.p);
       if (SHOTS) await B.p.screenshot({ path: path.join(SHOTS, 'scavenge_one_glass_' + shape.replace(/ /g, '_') + '.png') });
-      ok('S2 ' + shape + ': THE phone on its SCAVENGE page in its one rectangle, the rows (each with its thing\'s picture), the beat and LEAVE inside it; no panel of the page\'s own; the grid off; the crew a knot',
+      ok('S2 ' + shape + ': THE phone on its SCAVENGE page in its one rectangle, the rows (each with its thing\'s picture and its words), no strip, LEAVE inside it; no panel of the page\'s own; the grid off; the crew a knot',
         g.bad.length === 0 && !B.errs.length, (g.bad.join('; ') || 'phone ' + g.phone + ', rows ' + (g.rows || []).join(', ') + ', grid ' + g.grid + ', crew of ' + g.knot + ' spans ' + JSON.stringify(g.span)) + (B.errs[0] ? ' ERR ' + B.errs[0] : ''));
       const F = await finds(B.p, shape.replace(/ /g, '_'));
       ok('S3 ' + shape + ': every find a thing: popped on the board as its own supply picture, in the phone\'s bag as that picture, THE HAUL on the board and in the phone\'s wells, TAKE IT ALL sends each home, the visit ends with exactly what he saw',
@@ -167,7 +170,7 @@ async function finds(p, shotTag) {
       caught('S2, a plate of its own put back on the glass', (await glass(B.p)).bad.length === 0); await B.ctx.close(); }
     { const B = await bench(br, base, 'upright', b => b.replace("grid: false, pick:", "grid: true, pick:"));
       caught('S2, the board baked with its grid', (await glass(B.p)).bad.length === 0); await B.ctx.close(); }
-    { const B = await bench(br, base, 'upright', b => b.replace("      out.push({ x: px, y: py, dir: 0 });", "      out.push({ x: heart.x, y: heart.y + out.length * 0.9, dir: 0 });"));
+    { const B = await bench(br, base, 'upright', b => b.replace("if (fits(px, py, ps[0], ps[2], ps[3])) out.push({ x: px, y: py, dir: 0 });", "out.push({ x: heart.x, y: heart.y + out.length * 0.9, dir: 0 });"));
       caught('S2, the crew stood in a column', (await glass(B.p)).bad.length === 0); await B.ctx.close(); }
     { const B = await bench(br, base, 'upright', b => b.replace("function iconUrl(got) { return new URL('supply_icons/' + (ICON[got] || got) + '.png', location.href).href; }", "function iconUrl(got) { return ''; }"));
       caught('S3, a find with no picture (only its word)', (await finds(B.p, 'planted')).bad.length === 0); await B.ctx.close(); }
@@ -207,7 +210,7 @@ async function finds(p, shotTag) {
         const panels = await gf.evaluate(() => [...document.body.querySelectorAll('*')].filter(e => { if (e.tagName === 'CANVAS' || e.tagName === 'SCRIPT' || e.tagName === 'STYLE') return false; const q = e.getBoundingClientRect(), cs = getComputedStyle(e); return q.width > 1 && q.height > 1 && cs.display !== 'none' && cs.visibility !== 'hidden' && +cs.opacity > 0.02; }).map(e => e.id || e.tagName));
         const away = seen.slice(2).filter(s => s && (s.away || !s.on)).length, sameRect = JSON.stringify(town.rect) === JSON.stringify(inGame.rect);   /* from half a second after the press (the lot's sheet had the phone aside; the phone's tick is 200 ms) */
         /* a row on the phone sends a man */
-        const row = await P.evaluate(() => { const e = document.querySelector('#bohphone.on .scv .sr:not(:disabled)'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, k: e.dataset.k }; });
+        const row = await P.evaluate(() => { const e = document.querySelector('#bohphone.on .scv .sr:not(:disabled):not(.hold):not(.done)'); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2, k: e.dataset.k }; });
         if (row) await P.touchscreen.tap(row.x, row.y);
         let sent = null; for (let i = 0; i < 60 && !sent; i++) { await P.waitForTimeout(80); sent = await gf.evaluate(() => SCAV.act ? SCAV.act.spot.kind : null); }
         /* played on the beat with a finger on the board (so there is a find to lay out and send up) */

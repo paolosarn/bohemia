@@ -290,7 +290,120 @@ html.sp-d3 .man .state .short{display:inline}
   html.sp-d4 #said{position:fixed;z-index:7;margin:0}
   html.sp-d4 #foot .left{visibility:hidden}
 }
+/* HARVEST ONE 12/15 (law 17, the end screen now holds a fourth press): MEASURED on his late save (twelve men, a hog fight, HARVEST
+   done): upright the stash's new row stood under the strip and the men ran past the glass at the last step; on its side the four
+   presses left the foot's corner 140 px, so the strip had no corner and lay over YOUR STASH. sp-d6: the men three to a row, the face
+   smaller, the name allowed two lines, the level-up under the name; on a phone on its side the foot's presses are buttons, not bars,
+   so the strip keeps its corner. Every word stays at 11 px or more, every press 44. */
+html.sp-d6 #crew{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+html.sp-d6 .man{margin:0;padding:4px 5px;gap:5px;min-height:0}
+html.sp-d6 .man .face{flex:0 0 30px;width:30px;height:30px;padding:1px}
+html.sp-d6 .man canvas{width:28px;height:28px}
+html.sp-d6 .man .nm span:first-child{font-size:11px;letter-spacing:.2px;line-height:1.05;white-space:normal;overflow-wrap:anywhere}
+html.sp-d6 .man .xpbar{height:6px;margin-top:3px}
+html.sp-d6 .man:has(.perk){padding-right:5px;flex-wrap:wrap}
+html.sp-d6 .man .perk{position:static;transform:none;width:100%;margin:3px 0 0;min-height:44px}
+html.sp-d6 .man .state{font-size:11px;line-height:1.1}
+@media (orientation:landscape) and (max-height:520px) and (min-width:700px){
+  #lootrow{flex:0 0 auto}
+  #lootall,#optimize{flex:0 0 auto;min-width:112px;padding:0 8px;font-size:14px;letter-spacing:1.5px}
+  #harvest,#camp,#leave{min-width:112px;padding:3px 6px;font-size:14px;letter-spacing:1.5px}
+  #foot{gap:6px}
+}
 /* ==== end __THE_END_SCREEN_FITS__ ==== */
+/* ==== __THE_HARVEST__ (HARVEST ONE 12/15, VAMILY rule 648(a)(e); Paolo: 'make it awesome and don't give me ugly ass UI... make it
+   work UI UI UI'). HARVEST is its own press beside LOOT ALL, the same gold tin (what you take is gold, the ways out are tin), the knife
+   off the market's own icons before the word, the minutes it costs under it; once done it stays where it stood, dimmed, HARVESTED,
+   never moving a button under his thumb (__LOOT_ALL_STAYS_PUT__'s rule). The field dressing plays on a tape over the screen. ==== */
+#harvest{min-width:150px;min-height:54px;padding:4px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--gold);color:#1a120a;border:0;border-radius:6px;font:17px/1 var(--casing);letter-spacing:3px}
+#harvest[hidden]{display:none}
+#harvest .hvw{display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+#harvest .hvk{height:18px;width:auto;image-rendering:pixelated;filter:drop-shadow(0 1px 0 rgba(0,0,0,.45))}
+#harvest b{font-weight:400}
+#harvest small{font:10px/1 var(--rom);letter-spacing:.5px;opacity:.85;white-space:nowrap}
+#harvest.done{background:var(--plate);color:var(--dim);border:1px solid var(--line);cursor:default}
+#harvest.done .hvk{opacity:.45;filter:grayscale(1)}
+#harvest:disabled:not(.done){color:#5a4a34;cursor:default}
+html:not(.sp-live) #harvest{opacity:.4;cursor:default}
+@media (max-width:699px){
+  #foot #harvest{flex:1 1 0;min-width:0;min-height:50px;padding:3px 2px;letter-spacing:1px;font-size:14px}
+  #foot #harvest .hvk{height:14px}
+  #foot #harvest small{font-size:9px}
+  /* four presses in one row (rule 293's one row): each a quarter of the glass, never under 88 (MAKE CAMP's own floor); with OPTIMIZE
+     too (a full stash) the loot's two share two fifths and every word steps down to fit its press */
+  body.hv #foot{gap:5px}
+  body.hv #lootrow{flex:1 1 0;gap:5px}
+  body.hv.opt #lootrow{flex:2 1 0}
+  body.hv.opt #foot button{font-size:12px;letter-spacing:.5px}
+  body.hv.opt #foot #harvest .hvk{display:none}
+}
+.slot.hv{cursor:default}
+.slot.hv img.pk{height:24px}
+.slot.hv > span:not(.cw){color:#cfe3b8;font:9px/10px var(--rom);letter-spacing:.3px}
+.slot.hv.mystery > span:not(.cw){color:#d9c7ad}
+/* the tape over the screen: a scrim, the camcorder's frame, the step's word, the man who says it */
+#hv{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));background:rgba(6,5,4,.95);animation:hvin 220ms ease-out}
+#hv[hidden]{display:none}
+#hv.out{animation:hvout 260ms ease-in forwards}
+@keyframes hvin{from{opacity:0}to{opacity:1}}
+@keyframes hvout{from{opacity:1}to{opacity:0}}
+#hvbox{width:min(100%,640px,calc((100dvh - 230px) * 1.3333));display:flex;flex-direction:column;gap:12px}
+#hvtape{position:relative;width:100%;aspect-ratio:4/3;background:#000;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px #4a3b2c,0 0 0 6px #16110c,0 0 0 7px #3a2f24,0 12px 34px rgba(0,0,0,.75)}
+#hvcv{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges}
+#hvskip{position:absolute;right:8px;bottom:8px;min-width:76px;min-height:44px;padding:0 12px;background:rgba(22,17,12,.78);color:var(--ink);border:1px solid #4a3b2c;border-radius:4px;font:13px/1 var(--casing);letter-spacing:2px}
+#hvskip[hidden]{display:none}
+#hvstep{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px}
+#hvword{font:34px/1 var(--casing);letter-spacing:6px;color:var(--gold);text-shadow:0 2px 0 #000;font-weight:400}
+#hvticks{display:flex;gap:5px}
+#hvticks i{display:block;width:22px;height:6px;border-radius:1px;background:#2a2119;box-shadow:inset 0 1px 1px rgba(0,0,0,.7)}
+#hvticks i.on{background:linear-gradient(#f0cf83,#c9993f)}
+#hvsay{display:flex;gap:10px;align-items:center;min-height:56px}
+#hvsay canvas{width:52px;height:52px;flex:0 0 52px;border-radius:4px;image-rendering:pixelated;background:#0b0907;box-shadow:0 1px 0 rgba(0,0,0,.6)}
+#hvsay .hvs{flex:1;min-width:0}
+#hvwho{display:block;font:12px/1 var(--casing);letter-spacing:2px;color:var(--gold);margin-bottom:5px;font-weight:400}
+#hvline{display:block;font:19px/1.2 var(--casing);letter-spacing:.4px;color:var(--ink);text-shadow:0 1px 0 #000}
+#hvline:empty{display:none}
+#hvask{display:flex;gap:10px}
+#hvask[hidden]{display:none}
+#hvask button{flex:1 1 0;min-height:54px;padding:0 10px;background:var(--plate);color:var(--paper);border:0;border-radius:6px;font:17px/1 var(--casing);letter-spacing:3px}
+/* a phone on its side: the tape on the left as tall as the glass allows, the word and the man beside it */
+@media (orientation:landscape) and (max-height:520px){
+  #hvbox{width:min(100%,900px);display:grid;grid-template-columns:minmax(0,calc((100dvh - 36px) * 1.3333)) minmax(220px,1fr);grid-template-rows:auto auto 1fr;column-gap:16px;row-gap:8px;align-items:start}
+  #hvtape{grid-row:1 / span 3}
+  #hvword{font-size:28px;letter-spacing:4px}
+  #hvline{font-size:16px}
+  #hvask{flex-direction:column}
+}
+/* a computer (law 17): the tape big, the words at a reading size across the room */
+@media (pointer:fine) and (min-width:1100px) and (min-height:560px){
+  #hvbox{width:min(64vw,1040px,calc((100vh - 300px) * 1.3333));gap:16px}
+  #hvword{font-size:48px;letter-spacing:9px}
+  #hvticks i{width:34px;height:8px}
+  #hvsay canvas{width:72px;height:72px;flex-basis:72px}
+  #hvwho{font-size:15px}
+  #hvline{font-size:27px}
+  #hvask button,#hvskip{min-height:64px;font-size:20px}
+}
+/* ==== end __THE_HARVEST__ ==== */
+/* ==== __THE_END_SCREEN_ON_THE_LAPTOP__ (HARVEST ONE 12/15, standing screen law 17; WIDE ONE's leftover, handoffs/WIDE_ONE.md: 'the
+   fight's end screen on a laptop: a 1240 px middle column at 11 px words'). MEASURED on his late save, a hog fight won, 1920 x 1080:
+   the columns 1240 px wide in the middle, the words 11 to 13 px, LOOT ALL a gold bar 883 px long, the faces 48 px. NOW on a computer the
+   screen is laid out at the phone's own sizes and shown at the glass's scale (--spz, set by spWide(): 1920 x 1080 reads 1.42, a
+   1366 x 768 laptop 1.0), the two columns wider, the foot's buttons each a button and not a bar. The top bar (the map's own, built in
+   this page by the phone's kit) is never scaled: it is the same bar as on the map. ==== */
+html.sp-wide #bar,html.sp-wide #lines,html.sp-wide #cols,html.sp-wide #foot,html.sp-wide #field{zoom:var(--spz)}
+html.sp-wide #cols{max-width:1300px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+html.sp-wide #bar{padding-left:max(14px,calc((100vw / var(--spz) - 1300px) / 2 + 14px));padding-right:max(14px,calc((100vw / var(--spz) - 1300px) / 2 + 14px))}
+html.sp-wide #lines{max-width:1272px;margin-left:auto;margin-right:auto}
+html.sp-wide #foot{justify-content:center;padding-left:max(14px,calc((100vw / var(--spz) - 1300px) / 2 + 14px));padding-right:max(14px,calc((100vw / var(--spz) - 1300px) / 2 + 14px))}
+html.sp-wide #foot .left{flex:1 1 auto}
+html.sp-wide #lootrow{flex:0 1 auto}
+html.sp-wide #lootall{flex:0 0 auto;min-width:210px;padding:0 18px}
+html.sp-wide #optimize{flex:0 0 auto;min-width:200px}
+html.sp-wide #harvest{min-width:190px}
+html.sp-wide #crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+html.sp-wide .man{margin:0}
+/* ==== end __THE_END_SCREEN_ON_THE_LAPTOP__ ==== */
 </style>
 </head>
 <body>
@@ -317,9 +430,20 @@ html.sp-d3 .man .state .short{display:inline}
     <div id="nothing" hidden></div>
   </div>
 </div>
-<div id="foot"><span class="left" id="left"></span><div id="lootrow"><button id="lootall" type="button">LOOT ALL</button><button id="optimize" type="button" hidden>OPTIMIZE LOOT</button></div><button id="camp" type="button" aria-label="Make camp here: home, and camp at the fight's place to heal">MAKE CAMP<small>HEAL HERE</small></button><button id="leave" type="button">LEAVE</button></div>
+<div id="foot"><span class="left" id="left"></span><div id="lootrow"><button id="lootall" type="button">LOOT ALL</button><button id="optimize" type="button" hidden>OPTIMIZE LOOT</button></div><button id="harvest" type="button" hidden><span class="hvw"><img class="hvk" src="market_icons/own_bowie_knife.png" alt=""><b id="harvestw">HARVEST</b></span><small id="harvestm"></small></button><button id="camp" type="button" aria-label="Make camp here: home, and camp at the fight's place to heal">MAKE CAMP<small>HEAL HERE</small></button><button id="leave" type="button">LEAVE</button></div>
+<!-- HARVEST ONE __THE_HARVEST__ (VAMILY rule 648): the field dressing, played over the end screen; the words are the words file's -->
+<div id="hv" hidden aria-live="polite">
+  <div id="hvbox">
+    <div id="hvtape"><canvas id="hvcv" width="192" height="144" aria-hidden="true"></canvas><button id="hvskip" type="button" hidden></button></div>
+    <div id="hvstep"><b id="hvword"></b><span id="hvticks"></span></div>
+    <div id="hvsay"><canvas id="hvface" width="64" height="64" aria-hidden="true"></canvas><span class="hvs"><b id="hvwho"></b><q id="hvline"></q></span></div>
+    <div id="hvask" hidden><button id="hvtake" type="button"></button><button id="hvleave" type="button"></button></div>
+  </div>
+</div>
 <script src="../engine/bohemia_roster.js"></script>
 <script src="../engine/bohemia_spoils.js"></script>
+<script src="../engine/bohemia_harvest.js"></script>  <!-- HARVEST ONE: the plan (rule 648), the carcass's own math -->
+<script src="bohemia_harvest_scene.js"></script>  <!-- HARVEST ONE: the field dressing on the tape (rule 648(b)) -->
 <script src="../engine/bohemia_small_things.js"></script>  <!-- SMALL TWO (rule 619(h)): loot named for who wore it -->
 <script src="../engine/bohemia_money_words.js"></script>  <!-- ECONOMY NINE 12/6: before the camp book, whose words fill through it (engine/bohemia_camp.js word) -->
 <script src="../engine/bohemia_camp.js"></script>  <!-- RUN TWO [the camp and the retinue]: the stash grows with the cart -->
@@ -684,14 +808,14 @@ function drawGround(){
    than fits); it says what it would gain before he taps it (SELL THE JUNK's way); after a tap it is UNDO until he leaves */
 function drawOpt(){
   var b = document.getElementById('optimize'); if(!b) return;
-  var want = S.won && (S.undo || (S.ground.length > 0 && S.ground.length > S.cap - S.stash.length));
+  var want = S.won && (S.undo || (S.ground.length > 0 && S.ground.length > capFree() - S.stash.length));   /* HARVEST ONE: the harvest's room is kept */
   b.hidden = !want; document.body.classList.toggle('opt', !!want && !document.getElementById('lootall').disabled);
   document.body.classList.toggle('looting', !document.getElementById('lootall').disabled || !!want);   /* a phone: the loot's row over the two ways out */
   if(!want) return;
   b.textContent = ''; b.className = '';
   if(S.undo){ b.className = 'undo'; b.disabled = false; b.appendChild(document.createTextNode('UNDO'));
     var u = document.createElement('small'); u.textContent = 'AS IT WAS'; b.appendChild(u); b.setAttribute('aria-label', 'Undo optimize loot'); return; }
-  var r = SP.optimize(S.stash, S.ground, S.cap, S.at);
+  var r = SP.optimize(S.stash, S.ground, capFree(), S.at);
   b.disabled = !r.took.length; b.appendChild(document.createTextNode('OPTIMIZE' + (FINE || window.innerWidth >= 700 ? ' LOOT' : '')));
   var sm = document.createElement('small');
   if(r.took.length){ sm.appendChild(batImg()); var up = document.createElement('i'); up.className = 'gup'; up.textContent = '\u25b2' + r.gain; sm.appendChild(up); }
@@ -700,13 +824,15 @@ function drawOpt(){
 }
 function drawStash(){
   var el = document.getElementById('stash'); el.textContent = '';
-  for(var i = 0; i < S.cap; i++) el.appendChild(slotFor(S.stash[i] || null, 'stash', i));
+  for(var i = 0; i < S.cap; i++){ var hk = i - S.stash.length;   /* HARVEST ONE: the harvest's cuts and hides after the bag's own pieces (they go in at the map) */
+    el.appendChild(S.stash[i] ? slotFor(S.stash[i], 'stash', i) : (hk >= 0 && hk < HV.items.length) ? hvSlot(HV.items[hk]) : slotFor(null, 'stash', i)); }
   /* FIXES 11/9 (row 525): the tightest step shows this fight's pieces and counts the rest of the bag in one tile (the crew screen holds
      the whole bag); the tile is a count, never a press */
   var older = S.stash.filter(function(it){ return it && !(it.looted && it.fresh); }).length;
   if(older > 0){ var ot = document.createElement('div'); ot.className = 'slot older'; ot.dataset.older = older; ot.setAttribute('aria-label', older + ' more already in the bag'); ot.title = ot.getAttribute('aria-label');
     var ob = document.createElement('b'); ob.textContent = '+' + older; ot.appendChild(ob); var os = document.createElement('span'); os.textContent = 'IN THE BAG'; ot.appendChild(os); el.appendChild(ot); }
-  document.getElementById('stashn').textContent = S.stash.length + ' / ' + S.cap;
+  document.getElementById('stashn').textContent = (S.stash.length + HV.items.length) + ' / ' + S.cap;
+  try{ hvDraw(); }catch(e){}   /* HARVEST ONE: room freed or taken changes what HARVEST can carry */
   try{ teachGrow(); }catch(e){}   /* __THE_GAME_TELLS_YOU_HOW__: the small line under the count */
   try{ spRefit(); }catch(e){}   /* FIXES 11/10: the page fits again after every take and put-back */
 }
@@ -714,8 +840,21 @@ function draw(){ drawCrew(); drawCounts(); drawGround(); drawStash(); spFit(); }
 /* FIXES 11/9 (row 525): the end screen steps down until the page stands whole on the glass (the steps in the style above); a page that
    still runs past it after the last step says so in SPFIT.over, never scrolls a press out of reach unsaid */
 var SPFIT = { level: 0, over: 0 };
+/* __THE_END_SCREEN_ON_THE_LAPTOP__ (HARVEST ONE 12/15, law 17): a computer's glass reads the screen at its own scale (the style's
+   note); a phone and a tablet are never touched. window.__SP_WIDE_OFF: the way it was (a checker's switch) */
+var SPZ = 1, SPWIDE_Q = '(pointer:fine) and (hover:hover) and (min-width:1100px) and (min-height:560px)';
+function spWide(){
+  var h = document.documentElement, on = false;
+  try{ on = !window.__SP_WIDE_OFF && !(window.parent && window.parent.__SP_WIDE_OFF) && matchMedia(SPWIDE_Q).matches; }catch(e){ on = false; }
+  SPZ = on ? Math.max(1, Math.min(1.6, Math.min(innerWidth / 1350, innerHeight / 760))) : 1;
+  SPZ = Math.round(SPZ * 100) / 100;
+  h.classList.toggle('sp-wide', on);
+  if(on) h.style.setProperty('--spz', String(SPZ)); else h.style.removeProperty('--spz');
+  return SPZ;
+}
 function spFit(){
-  var h = document.documentElement, se = document.scrollingElement || h, steps = ['sp-d1', 'sp-d2', 'sp-d3', 'sp-d4', 'sp-d5'];
+  spWide();
+  var h = document.documentElement, se = document.scrollingElement || h, steps = ['sp-d1', 'sp-d2', 'sp-d3', 'sp-d4', 'sp-d5', 'sp-d6'];   /* HARVEST ONE: sp-d6, the men three to a row */
   steps.forEach(function(c){ h.classList.remove(c); });
   var over = function(){ void se.offsetHeight; return Math.max(0, se.scrollHeight - innerHeight - 1); }, lv = 0;
   if(!S.fight){ SPFIT = { level: 0, over: 0 }; return SPFIT; }
@@ -725,8 +864,9 @@ function spFit(){
     lv = i + 1;
     /* a wide glass, the last step: the strip stands in the foot's own empty corner, left of LOOT ALL */
     if(steps[i] === 'sp-d4' && innerWidth >= 700 && left){ var lr = left.getBoundingClientRect(), fr = document.getElementById('foot').getBoundingClientRect();
-      if(lr.width >= 160){ said.style.setProperty('left', Math.round(lr.left) + 'px'); said.style.setProperty('width', Math.round(lr.width) + 'px');
-        said.style.setProperty('bottom', Math.round(innerHeight - fr.bottom + 6) + 'px'); said.style.setProperty('height', Math.round(fr.height - 12) + 'px'); } } }
+      if(lr.width >= 160){ var z = SPZ || 1;   /* the strip rides in #cols, scaled with it on a computer: its own pixels are the glass's over the scale */
+        said.style.setProperty('left', Math.round(lr.left / z) + 'px'); said.style.setProperty('width', Math.round(lr.width / z) + 'px');
+        said.style.setProperty('bottom', Math.round((innerHeight - fr.bottom + 6) / z) + 'px'); said.style.setProperty('height', Math.round((fr.height - 12) / z) + 'px'); } } }
   SPFIT = { level: lv, over: over() }; return SPFIT;
 }
 window.addEventListener('resize', function(){ try{ spFit(); }catch(e){} });
@@ -749,7 +889,7 @@ function spRefit(){ if(SPREFIT) return; SPREFIT = setTimeout(function(){ SPREFIT
    optimize, the shop's own price); the strip says it in pictures: down what it left, up what it took, a battery and by how much */
 function optimize(){
   if(S.undo) return undo();
-  var r = SP.optimize(S.stash, S.ground, S.cap, S.at); if(!r.took.length) return r;
+  var r = SP.optimize(S.stash, S.ground, capFree(), S.at); if(!r.took.length) return r;
   S.undo = { stash:S.stash.slice(), ground:S.ground.slice(), fresh:S.stash.concat(S.ground).map(function(it){ return !!it.fresh; }), out:S.out.slice() };
   S.stash = r.stash; S.ground = r.ground; S.out = r.left.slice();
   r.took.forEach(function(it){ it.fresh = true; }); r.left.forEach(function(it){ delete it.fresh; });
@@ -804,7 +944,7 @@ function teachGrow(){ var el = document.getElementById('stashgrow'), T = window.
   if(T && S.stash.length < S.cap) T.clear('bag'); }
 function takeOne(i){
   var it = S.ground[i]; if(!it) return;
-  var r = SP.take(S.stash, S.ground, i, S.cap);
+  var r = SP.take(S.stash, S.ground, i, capFree());   /* HARVEST ONE: the cuts already in the bag keep their room */
   if(!r.ok){ say('Your stash is full (' + S.cap + ' of ' + S.cap + '). Put one back, or leave it.', true); teachBag(); return; }
   it.fresh = true; S.out = S.out.filter(function(x){ return x !== it; }); S.sel = null; saveStash(); sfx('equip'); say('Took ' + it.name + (it.from ? ', off ' + titled(it.from) : '') + '.'); drawGround(); drawStash();
 }
@@ -814,7 +954,7 @@ function putBack(i){
 }
 function lootAll(){
   var gotCounts = takeCounts();
-  var n0 = S.ground.length, r = SP.takeAll(S.stash, S.ground, S.cap);
+  var n0 = S.ground.length, r = SP.takeAll(S.stash, S.ground, capFree());
   S.stash.slice(S.stash.length - r.took).forEach(function(it){ it.fresh = true; }); S.out = S.out.filter(function(x){ return S.ground.indexOf(x) >= 0; }); S.sel = null;
   if(r.took) saveStash();
   if(r.took || gotCounts) sfx('equip');
@@ -844,10 +984,204 @@ function leave(camp){
   try{ if(window.BohemiaAftermath) BohemiaAftermath.stop(); }catch(e){}   /* lets go of the fight's board and sheets before the frame is taken down */
   takeCounts();   /* the counts take no room: they always ride home */
   S.stash.forEach(function(it){ delete it.fresh; }); saveStash();
-  var m = {left:S.ground.length, stash:S.stash.length, camp:camp === true}, seq = S.seq; S.leaving = seq;
+  var m = {left:S.ground.length, stash:S.stash.length, camp:camp === true, harvest:hvOut()}, seq = S.seq; S.leaving = seq;   /* HARVEST ONE: the harvest rides home with him; the map takes it (rule 646) */
   var go = function(){ if(S.seq !== seq) return; post('leave', m); };
   go();   /* __THE_RECEIPT_IS_GONE__: nothing is torn off; home */
 }
+
+/* ==== __THE_HARVEST__ (HARVEST ONE 12/15/26; VAMILY rule 648, ask row 1184; rules 388, 522, 646) ====
+   PAOLO 12/15: 'anytime you kill anything that's living maybe at the end screen like there's [loot] and there's camp and like maybe
+   there could be like a harvest meat button... we have to show a little like harvesting meat some love real... maybe a harvest
+   button is chiller... if you just wanna harvest you don't wanna like open up the whole camp... make it awesome and don't give me
+   ugly ass UI... make it work UI UI UI'.
+   MEASURED BEFORE (his late save, four coyotes won, the phone upright): the end screen said THE PACK IS DOWN and offered LOOT ALL, MAKE
+   CAMP and LEAVE; the kill went on the map beside the fight only once he was home (slices/bohemia_carcass.js, WORLD 12 and 27), one
+   more tap and an hour there; rule 522(f)'s BUTCHER on this screen was never built.
+   NOW: (a) a won fight where something living died (a beast always; a fallen man unless the bestiary says he gives none) puts HARVEST
+   beside LOOT ALL, with the real minutes it costs under it (engine/bohemia_harvest.js plan: the carcass's own meat and hides, the
+   minutes by size and hands, records/target/bb/harvest.json). (b) A tap plays the field dressing on a tape over the screen
+   (slices/bohemia_harvest_scene.js: bleed, open, skin, quarter, cool, two beats each, the knife, the steam, the bag; never gore), the
+   step's word and the man who does it saying it with his face; SKIP only once he has seen one (the map keeps that he has).
+   (c) When it ends, the cuts (each with its own clock: it turns in about a day) and the hides stand in YOUR STASH as new, and the
+   strip says the minutes and what went in. NOTHING IS WRITTEN HERE (rule 646): they go in the bag, and the minutes come off the
+   clock, only when the map takes them, with the fight's end (the shell hands hvOut() to the map; the carcass's __THE_HARVEST__),
+   committed with the fight in one step; a refresh before the map redoes the fight and there is no harvest. (d) The dead men (rule
+   388): once a fight, unnamed, one of his men asks 'And them?'; THEM TOO plays the tarp (the tape loses its tracking) and some of his
+   men refuse, each in his own words; LEAVE THEM leaves them where they lie (the map's tarp, rule 522(d), stays). ==== */
+var HV = { data: null, carcass: null, plan: null, people: null, asked: false, done: false, playing: false, items: [], fit: null, mins: 0, ctl: null, seq: 0, said: [], beast: null, plays: 0 };
+window.__HARVEST = HV;
+function hvW(k, o){ var W = (HV.data && HV.data.words) || {}; return BohemiaHarvest.fill(W[k] == null ? '' : W[k], o || {}); }
+function hvSeen(){ try{ var c = JSON.parse(localStorage.getItem('bohemia.carcass.v2') || 'null'); return !!(c && c.told && c.told.harvest); }catch(e){ return false; } }
+function capFree(){ return Math.max(0, S.cap - HV.items.length); }
+function hvRoom(){ return Math.max(0, S.cap - S.stash.length - HV.items.length); }
+function hvCrew(){
+  var f = S.fight || {}, hired = readJ('bohemia.hired.v1', []) || [], bg = {};
+  hired.forEach(function(h){ if(h && h.name) bg[String(h.name).toUpperCase()] = h.background || null; });
+  return (f.crew || []).map(function(r){ return { name: r.name, main: !!r.main, dead: !!r.dead, down: !!r.down, level: r.level | 0, background: bg[String(r.name || '').toUpperCase()] || null, look: r.look || S.looks[r.name] || null }; });
+}
+function hvMult(){ try{ var C = window.BohemiaCamp; if(C && C.has && C.has('cook') && C.mult){ var m = +C.mult('butcher'); return m > 0 ? m : 1; } }catch(e){} return 1; }
+function hvChurch(){ try{ var s = JSON.parse(localStorage.getItem('bohemia.start') || '{}'); return /church/i.test(String(s.origin || '')); }catch(e){ return false; } }
+function hvMake(){
+  HV.plan = null; HV.people = null; HV.asked = false; HV.done = false; HV.playing = false; HV.items = []; HV.fit = null; HV.mins = 0; HV.seq = S.seq; HV.said = []; HV.beast = null; HV.beastP = null;
+  try{ if(HV.ctl) HV.ctl.stop(); }catch(e){} HV.ctl = null;
+  if(!S.won || !HV.data || !HV.carcass || !window.BohemiaHarvest) return null;
+  var f = S.fight || {}, P = BohemiaHarvest.plan((f.spoils && f.spoils.bodies) || [], HV.carcass, HV.data, { crew: hvCrew(), mult: hvMult(), church: hvChurch() });
+  HV.plan = P && P.living ? P : null;
+  try{ hvBeastLoad(); }catch(e){}   /* the animal's own picture, asked now so it is in before he taps */
+  return HV.plan;
+}
+function hvCount(n, one, many){ return BohemiaHarvest.count((HV.data && HV.data.words) || {}, n, one, many); }
+function hvDraw(){
+  var b = document.getElementById('harvest'); if(!b) return;
+  var P = HV.plan; b.hidden = !P; document.body.classList.toggle('hv', !!P); if(!P) return;
+  var m = P.beasts ? P.minutes.beasts : P.minutes.people;
+  b.classList.toggle('done', HV.done);
+  document.getElementById('harvestw').textContent = HV.done ? hvW('button_done') : hvW('button');
+  var sm = document.getElementById('harvestm'), full = !HV.done && P.beasts && hvRoom() <= 0;
+  sm.textContent = HV.done ? hvW('button_done_sub') : full ? hvW('button_none') : hvW('button_min', { m: m });
+  b.disabled = HV.done || full;
+  b.setAttribute('aria-label', HV.done ? hvW('button_done') : hvW('aria', { m: m }));
+  b.dataset.min = m;
+}
+/* the dead animal's own fight picture: its last falling key, side on, cut from its packed sheet (slices/fight_rig/packed: one cell
+   decoded, never the sheet; MEMORY ONE's fight keeps only the cells on its glass, so its own atlas cannot be read from here). The fight
+   still behind this screen says which animal and whether it was night; the scene makes it a silhouette. Asked as the screen opens. */
+function hvBeastLoad(){
+  var P = HV.plan, out = { src: null, kg: 60, night: true, from: null }; HV.beast = out; HV.beastP = null;
+  if(!P || !P.beasts) return null;
+  var K = (HV.carcass && HV.carcass.kinds) || {}; if(K[P.beasts.top]) out.kg = K[P.beasts.top].kg || 60;
+  var file = null, col = 17;
+  try{ var AM = window.BohemiaAftermath, fw = fightWindow(), sc = AM && fw ? AM.fromFight(fw) : null;
+    if(sc){ out.night = !!sc.night;
+      var dead = sc.men.filter(function(m){ return m.beast && m.state === 'dead' && m.L && m.L.file; }), m = dead.filter(function(x){ return x.kind === P.beasts.top; })[0] || dead[0];
+      if(m){ file = m.L.file; var fl = m.L.clips && m.L.clips.fall; if(fl && fl.length) col = fl[fl.length - 1]; }
+      sc.fw = null; sc.board = null; } }catch(e){ out.err = String(e && e.message || e); }
+  if(!file || typeof createImageBitmap !== 'function') return null;
+  var stem = file.replace(/\.[a-z]+$/, ''), face = 2;   /* east: lying side on, its legs toward the man */
+  out.from = stem;
+  HV.beastP = fetch('fight_rig/packed/' + stem + '.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(m){
+    if(!m || !m.cells || !m.atlas) return null;
+    var b = atob(m.cells), i = (face * m.cols + col) * 6, u = function(k){ var j = (i + k) * 2; return b.charCodeAt(j) | (b.charCodeAt(j + 1) << 8); };
+    var ax = u(0), ay = u(1), w = u(4), h = u(5); if(!(w > 0 && h > 0)) return null;
+    return fetch('fight_rig/packed/' + m.atlas).then(function(r){ return r.ok ? r.blob() : null; }).then(function(bl){ return bl ? createImageBitmap(bl, ax, ay, w, h) : null; }).then(function(bm){
+      if(!bm) return null; var c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(bm, 0, 0); try{ bm.close(); }catch(e){}
+      if(HV.beast === out) out.src = c; return c; });
+  }).catch(function(e){ out.err = String(e && e.message || e); return null; });
+  return HV.beastP;
+}
+function hvBeast(){ return HV.beast || { src: null, kg: 60, night: true }; }
+/* a man says it: his face, his name, his line (the 9/20 law: text from a mouth with a portrait) */
+function hvSpeak(who, line){
+  if(!who) return;
+  var name = who.main ? 'YOU' : who.name, old = document.getElementById('hvface'), cv = faceCanvas(who.name); cv.id = 'hvface'; cv.setAttribute('aria-hidden', 'true');
+  if(old && old.parentNode) old.parentNode.replaceChild(cv, old);
+  document.getElementById('hvwho').textContent = name; document.getElementById('hvline').textContent = line || '';
+  HV.said.push({ who: name, line: line || '' });
+  try{ var look = S.looks[who.name] || who.look; if(look && window.BohemiaCrewFaces && BohemiaCrewFaces.talk && line) BohemiaCrewFaces.talk(cv, look, line); }catch(e){}
+}
+function hvStep(id, i){
+  document.getElementById('hvword').textContent = hvW('step_' + id);
+  [].forEach.call(document.querySelectorAll('#hvticks i'), function(t, k){ t.classList.toggle('on', k <= i); });
+  hvSpeak(HV.plan.who, hvW('say_' + id));
+  if(id === 'quarter' || id === 'cool') sfx('equip');   /* the meat into the bag */
+}
+function hvOpen(){
+  var ov = document.getElementById('hv'); ov.classList.remove('out'); ov.hidden = false;
+  var tk = document.getElementById('hvticks'); tk.textContent = ''; (HV.data.steps.list || []).forEach(function(){ tk.appendChild(document.createElement('i')); });
+  var sk = document.getElementById('hvskip'); sk.textContent = hvW('skip'); sk.hidden = !hvSeen();
+  document.getElementById('hvask').hidden = true; document.getElementById('hvword').textContent = ''; document.getElementById('hvline').textContent = '';
+}
+function hvClose(then){
+  var ov = document.getElementById('hv'); ov.classList.add('out');
+  setTimeout(function(){ ov.hidden = true; ov.classList.remove('out'); if(then) then(); }, 260);
+}
+function hvPlay(part, done){
+  try{ if(HV.ctl) HV.ctl.stop(); }catch(e){} HV.ctl = null;
+  var bt = (HV.data.steps.beat_ms && (HV.data.steps.beat_ms.value || HV.data.steps.beat_ms)) || 500, P = HV.plan, fit = BohemiaHarvest.fit(P, hvRoom(), true);
+  var BV = hvBeast();
+  HV.ctl = BohemiaHarvestScene.play(document.getElementById('hvcv'), { part: part, beat: bt, steps: HV.data.steps.list, beast: { src: BV.src, kg: BV.kg }, night: BV.night, seed: S.seq >>> 0,
+    sacks: Math.max(1, fit.sacks || (P.men ? P.men.sacks.length : 1)), peopleBeats: (HV.data.steps.people_beats && (HV.data.steps.people_beats.value || HV.data.steps.people_beats)) || 4,
+    onStep: part === 'beasts' ? hvStep : null, onDone: done || null });
+  HV.plays++;
+  return HV.ctl;
+}
+function harvest(){
+  var P = HV.plan; if(!P || HV.done || HV.playing) return false;
+  if(!S.seq || !document.documentElement.classList.contains('sp-live')) return false;   /* __LEAVE_WAITS_FOR_THE_SCREEN__'s rule: nothing before it stands */
+  if(P.beasts && hvRoom() <= 0){ say(hvW('done_full'), true); teachBag(); return false; }
+  HV.playing = true; S.sel = null; sfx('equip');
+  hvOpen();
+  var go = function(){ if(!HV.playing || HV.ctl) return; if(P.beasts) hvPlay('beasts', function(){ if(P.men) hvAsk(); else hvFinish(); }); else hvAsk(); };
+  /* the animal's picture, if it is still on its way: a moment at most, never a stand-in shown first (law 15) */
+  if(P.beasts && HV.beastP && !(HV.beast && HV.beast.src)){ HV.beastP.then(go, go); setTimeout(go, 900); } else go();
+  return true;
+}
+/* THE DEAD MEN (rule 388, 648(d)): asked once, by one of his own, never naming it */
+function hvAsk(){
+  var P = HV.plan; HV.asked = true;
+  document.getElementById('hvword').textContent = ''; [].forEach.call(document.querySelectorAll('#hvticks i'), function(t){ t.classList.remove('on'); });
+  document.getElementById('hvskip').hidden = true;
+  hvPlay('tarp', null);
+  hvSpeak(P.whoPeople || P.who, hvW('ask_people'));
+  var a = document.getElementById('hvask'); a.hidden = false;
+  document.getElementById('hvtake').textContent = hvW('people_take'); document.getElementById('hvleave').textContent = hvW('people_leave');
+}
+function hvAnswer(take){
+  var P = HV.plan; if(!P || !HV.asked || HV.people != null) return false;
+  HV.people = !!take; document.getElementById('hvask').hidden = true;
+  if(!take){ hvSpeak(P.whoPeople || P.who, hvW('say_left')); setTimeout(hvFinish, 1100); return true; }
+  /* who will not, first, in his own words; then the one who does not mind; then the tape */
+  var crew = hvCrew(), ref = crew.filter(function(m){ return P.refuse.indexOf(m.name) >= 0; })[0];
+  if(ref) hvSpeak(ref, hvW('say_refuse'));
+  else hvSpeak(P.whoPeople || P.who, hvW('say_take'));
+  hvPlay('people', function(){ hvSpeak(P.whoPeople || P.who, hvW('say_people_done')); setTimeout(hvFinish, 1400); });
+  return true;
+}
+function hvSkip(){ if(HV.ctl && HV.playing && hvSeen()) HV.ctl.skip(); }
+/* what the harvest put in the bag, as it will be at the map: the cuts with their clock, the hides, the sacks (nothing written) */
+function hvItems(fit){
+  var P = HV.plan, C = HV.carcass || {}, M = C.meat_stash || {}, PS = (C.people && C.people.stash) || {}, out = [], keep = function(o){ var v = o && o.keep_h; v = v && v.value != null ? v.value : v; return (+v || 24) * 60; };
+  for(var i = 0; i < fit.cuts; i++) out.push({ hv: true, kind: 'meat', meat: 'meat', label: P.beasts.label, kg: P.beasts.cuts[i].kg, icon: M.icon || 'market_icons/g_game_bag.png', fresh: keep(M) });
+  for(var j = 0; j < fit.hides; j++) out.push({ hv: true, kind: 'hide', good: P.beasts.good, icon: 'market_icons/g_hides.png' });
+  for(var k = 0; k < fit.sacks; k++) out.push({ hv: true, kind: 'meat', meat: 'mystery', label: 'people', kg: P.men.sacks[k].kg, icon: PS.icon || 'market_icons/g_mystery_meat.png', fresh: keep(PS) });
+  return out;
+}
+function hvSlot(it){
+  var b = document.createElement('div'); b.className = 'slot full new hv' + (it.meat === 'mystery' ? ' mystery' : ''); b.dataset.hv = it.kind + (it.meat ? ':' + it.meat : '');
+  var im = document.createElement('img'); im.className = 'pk'; im.alt = ''; im.src = it.icon; b.appendChild(im);
+  var n = document.createElement('span'); n.textContent = it.kind === 'meat' ? hvW('tile_fresh', { h: Math.round(it.fresh / 60) }) : hvW('tile_hide'); b.appendChild(n);
+  if(it.kind === 'meat'){ var cw = document.createElement('span'); cw.className = 'cw'; var ci = document.createElement('i'); ci.style.width = '100%'; cw.appendChild(ci); b.appendChild(cw); b.dataset.fresh = it.fresh; }
+  var t = it.kind === 'hide' ? hvW('aria_hide') : it.meat === 'mystery' ? hvW('aria_sack', { h: Math.round(it.fresh / 60) }) : hvW('aria_cut', { label: it.label, h: Math.round(it.fresh / 60) });
+  b.title = t; b.setAttribute('aria-label', t); b.setAttribute('role', 'img');
+  b.addEventListener('click', function(){ say(t); });
+  return b;
+}
+function hvFinish(){
+  var P = HV.plan; if(!P || HV.done) return;
+  try{ if(HV.ctl) HV.ctl.stop(); }catch(e){}
+  HV.fit = BohemiaHarvest.fit(P, hvRoom(), HV.people === true);
+  HV.mins = BohemiaHarvest.minutes(P, HV.people === true);
+  HV.items = hvItems(HV.fit); HV.done = true; HV.playing = false;
+  hvClose(function(){ drawStash(); drawGround(); hvDraw(); spRefit(); });
+  drawStash(); hvDraw();
+  var f = HV.fit, W = (HV.data && HV.data.words) || {}, o = { m: HV.mins, label: P.beasts ? P.beasts.label : '', cuts: hvCount(f.cuts, 'one_cut', 'n_cuts'), hides: hvCount(f.hides, 'one_hide', 'n_hides'), sacks: hvCount(f.sacks, 'one_sack', 'n_sacks') };
+  var line = f.sacks && f.cuts ? hvW('done_both', o) : f.sacks ? hvW('done_people', o) : f.cuts ? hvW(f.hides ? 'done_meat' : 'done_meat_nohide', o) : '';
+  if(f.left) line = (line ? line + ' ' : '') + hvW('done_full');
+  if(line) say(line, !!f.left && !f.cuts && !f.sacks);
+  sfx('equip');
+  post('harvest', { plan: hvOut(), seq: S.seq });
+  void W;
+}
+/* what rides home: the plan the map takes, exactly what the screen showed (never more than fitted) */
+function hvOut(){
+  var P = HV.plan; if(!P || !HV.done || HV.seq !== S.seq) return null;
+  var f = HV.fit || { cuts: 0, hides: 0, sacks: 0 };
+  return { v: 1, seq: S.seq, mins: HV.mins, label: P.beasts ? P.beasts.label : null, top: P.beasts ? P.beasts.top : null, by: P.beasts ? P.beasts.by : null,
+    cuts: P.beasts ? P.beasts.cuts.slice(0, f.cuts).map(function(c){ return c.kg; }) : [], hides: f.hides | 0, good: P.beasts ? P.beasts.good : null,
+    asked: !!HV.asked, people: HV.people === true, sacks: P.men && HV.people ? P.men.sacks.slice(0, f.sacks).map(function(c){ return c.kg; }) : [],
+    refuse: HV.people ? P.refuse.slice() : [], who: P.who ? P.who.name : null, left: f.left | 0 };
+}
+/* ==== end __THE_HARVEST__ ==== */
 
 
 /* ---------- THE RESULT: the word, the fight's own head, its numbers, what it said ---------- */
@@ -1010,13 +1344,13 @@ function head(f){
 function dress(){
   var M = window.BohemiaMaterials; if(!M || !M.kit || document.getElementById('sp-kit')) return false;
   var pre = 'html[data-kit] body ', R = [['board_plain', 1, ['#bar', '#foot', '.man', '#nothing']], ['tray', 1, ['.man .face']], ['well', 1, ['.quote', '.count']],
-    ['tin_amber', .75, ['.perk', '#lootall:not(:disabled)', '#optimize:not(.undo):not(:disabled)']], ['tin_dark', .75, ['#lootall:disabled', '#optimize:disabled']], ['tin', .75, ['#leave', '#camp', '#optimize.undo']], ['well', 1, ['.slot']], ['well_full', 1, ['.slot.full']], ['board_plain', 1, ['#said']]];
+    ['tin_amber', .75, ['.perk', '#lootall:not(:disabled)', '#optimize:not(.undo):not(:disabled)', '#harvest:not(.done):not(:disabled)']], ['tin_dark', .75, ['#lootall:disabled', '#optimize:disabled', '#harvest.done', '#harvest:disabled']], ['tin', .75, ['#leave', '#camp', '#optimize.undo', '#hvask button', '#hvskip']], ['well', 1, ['.slot']], ['well_full', 1, ['.slot.full']], ['board_plain', 1, ['#said']]];
   var css = R.map(function(r){ return r[2].map(function(x){ return pre + x; }).join(',') + '{' + M.kit(r[0], r[1]) + (/^tin/.test(r[0]) ? 'filter:drop-shadow(2px 1px 0 rgba(10,6,3,.6));' : '') + '}'; });
   /* a grid of pockets: every slot's floor is cut from another part of the same glass (the crew screen's own trick) */
   [[3, 1, [0.37, 0.61]], [3, 2, [0.71, 0.23]], [5, 3, [0.13, 0.47]], [7, 4, [0.55, 0.83]]].forEach(function(v){
     css.push(pre + '.slot:nth-child(' + v[0] + 'n+' + v[1] + '){' + M.kit('well', 1, v[2]) + '}');
     css.push(pre + '.slot.full:nth-child(' + v[0] + 'n+' + v[1] + '){' + M.kit('well_full', 1, v[2]) + '}'); });
-  css.push(pre + '#leave:active,' + pre + '#camp:active,' + pre + '#lootall:active,' + pre + '#optimize:active,' + pre + '.perk:active{translate:1px 1px;filter:none}');
+  css.push(pre + '#leave:active,' + pre + '#camp:active,' + pre + '#lootall:active,' + pre + '#optimize:active,' + pre + '#harvest:active,' + pre + '#hvask button:active,' + pre + '.perk:active{translate:1px 1px;filter:none}');
   css.push(pre + '#said{color:var(--ink)}' + pre + '#said.full{color:var(--red)}' + pre + '.count,' + pre + '.quote{color:var(--ink)}');   /* __THE_RECEIPT_IS_GONE__: the strip, the counts and the quote are the board's and its pockets, light ink, never paper */
   var st = document.createElement('style'); st.id = 'sp-kit'; st.textContent = css.join('\n'); document.head.appendChild(st);
   return true;
@@ -1126,6 +1460,7 @@ function open(o){
   S.sel = null; S.undo = null; S.out = []; S.tap = {it:null, at:0}; S.lootShown = false;   /* HUNT ONE __LOOT_ALL_STAYS_PUT__ */
   S.at = o.sell && typeof o.sell === 'object' ? { add:+o.sell.add || 0, mult:o.sell.mult != null ? +o.sell.mult : 1, town:o.sell.town != null ? +o.sell.town : 1 } : {};   /* the nearest town's standing, trait and size (rule 503), when the game hands them over */
   head(f);
+  hvMake();   /* HARVEST ONE __THE_HARVEST__: what this fight's dead give, before the screen is drawn */
   draw();
   aftermath(f);
   if(S.won) say(S.ground.length ? (FINE ? 'Click a piece to see it. Double click to take it, or LOOT ALL.' : 'Tap a piece to see it. Tap it twice to take it, or LOOT ALL.') : hasCounts() ? 'Take what was in their pockets.' : '');
@@ -1145,17 +1480,25 @@ var SAMPLE = { type:'BOHEMIA_FIGHT_OVER', result:'won', rounds:6,
       call:{who:'TERESA', line:'That one ran. Let him tell them.', look:'cast_skirt'} } } };
 dress(); document.addEventListener('DOMContentLoaded', dress);
 window.BohemiaSpoilsScreen = { open:open, dress:dress, state:S, fit:function(){ return spFit(); }, fitState:function(){ return SPFIT; }, wonHead:wonHead, lootAll:lootAll, takeOne:takeOne, putBack:putBack, leave:leave, takeCounts:takeCounts, SAMPLE:SAMPLE,
-  optimize:optimize, undo:undo, draw:draw, pick:pick, makeCamp:makeCamp };
+  optimize:optimize, undo:undo, draw:draw, pick:pick, makeCamp:makeCamp,
+  harvest:harvest, harvestAnswer:hvAnswer, harvestSkip:hvSkip, harvestOut:hvOut, harvestState:function(){ return { plan:HV.plan, done:HV.done, playing:HV.playing, asked:HV.asked, people:HV.people, items:HV.items.slice(), fit:HV.fit, mins:HV.mins, said:HV.said.slice(), plays:HV.plays, scene:HV.ctl ? HV.ctl.state() : null, seen:hvSeen(), beast:HV.beast ? { from:HV.beast.from || null, kg:HV.beast.kg, night:HV.beast.night, src:!!HV.beast.src, err:HV.beast.err || null } : null }; }, wide:function(){ return { on:document.documentElement.classList.contains('sp-wide'), z:SPZ }; } };   /* HARVEST ONE */
 document.getElementById('lootall').addEventListener('click', lootAll);
 document.getElementById('optimize').addEventListener('click', optimize);
 if(FINE) document.getElementById('stashhow').textContent = 'DOUBLE CLICK TO PUT IT BACK';
 document.getElementById('leave').addEventListener('click', function(){ leave(); });
 document.getElementById('camp').addEventListener('click', makeCamp);
+document.getElementById('harvest').addEventListener('click', function(){ harvest(); });   /* HARVEST ONE __THE_HARVEST__ */
+document.getElementById('hvskip').addEventListener('click', hvSkip);
+document.getElementById('hvtake').addEventListener('click', function(){ hvAnswer(true); });
+document.getElementById('hvleave').addEventListener('click', function(){ hvAnswer(false); });
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !document.getElementById('hv').hidden) hvSkip(); });
 window.addEventListener('message', function(e){ var d = e.data || {}; if(d.type === 'BOHEMIA_SPOILS_OPEN') open(d); });
 Promise.all([C.load('../records/target/bb/'), fetch('../records/target/bb/loot.json').then(function(r){ return r.json(); }),
   fetch('../records/target/bb/tape_income.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
-  fetch('../records/target/bb/crew_voices.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })]).then(function(a){
-  S.voices = a[3];   /* WORDS' bank, for the survivor's word (rule 315) */
+  fetch('../records/target/bb/crew_voices.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),
+  fetch('../records/target/bb/harvest.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; }),   /* HARVEST ONE: the harvest's numbers and words */
+  fetch('../records/target/bb/carcass.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })]).then(function(a){
+  S.voices = a[3]; HV.data = a[4]; HV.carcass = a[5];   /* WORDS' bank, for the survivor's word (rule 315) */
   S.L = a[1]; S.L.tape_income = a[2];   /* RUN FOUR, rule 276(a): ECONOMY's rolls of tape a wrecked piece */ S.cap = (window.BohemiaCamp ? BohemiaCamp.stashSlots() : 0) || (S.L.stash && S.L.stash.slots) || 36;   /* RUN TWO __THE_CAMP__: the cart's room */ S.ready = true;
   if(S.pending){ var p = S.pending; S.pending = null; open(p); }
   else if(S.standalone){ var smp = JSON.parse(JSON.stringify(SAMPLE)), q = location.search;   /* ?lost, ?ran, ?wipe: the other ends, for a look */

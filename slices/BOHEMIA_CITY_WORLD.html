@@ -30272,8 +30272,12 @@ function vbJoinsTo(inp, bx, by, dx, dy, n){ var b = dy < 0 ? 1 : dx > 0 ? 2 : dy
    stays under the size the script engine optimizes (MEASURED: past it the whole painting took 10.9 s, every texel unoptimized; under it
    2.5 s). Pure: they read their arguments and the worker's globals (VB_CLASS, vbHash, vbSm) and write only the answer object they are
    handed. Each goes to the painters' workers as source (vbWorker's list). ==== */
-function vbFwBlock(clsAt, cl, cx, cy, knot, fwW, fwH, bW, bE, bN, bS, thru, ST){
-  var C = VB_CLASS, FW = C.freeway, F = { kX0: cx, kX1: cx, kY0: cy, kY1: cy, fwG: 1, fwRa: 1, fwRb: 1, fwNW: 0, fwBend: null };
+function vbFwBlock(clsAt, cl, cx, cy, knot, fwW, fwH, bW, bE, bN, bS, thru, ST, BW, gx, gy){
+  var C = VB_CLASS, FW = C.freeway, F = { kX0: cx, kX1: cx, kY0: cy, kY1: cy, fwG: 1, fwRa: 1, fwRb: 1, fwNW: 0, fwBend: null, bowl: null, bbx: 0, bby: 0 };
+  /* __THE_SPAGHETTI_BOWL__ (BOWL ONE 12/15): a block of the valley's interchange is painted by the bowl's one solution (vbFwBowl), its
+     corners too (they were four freeway bends, four flat discs), from the bowl the page found once (vbBowls) */
+  if (cl === FW && BW) for (var bwi = 0; bwi < BW.length; bwi++) { var bw = BW[bwi];
+    if (gx >= bw.x0 && gx <= bw.x1 && gy >= bw.y0 && gy <= bw.y1) { F.bowl = bw; F.bbx = gx - bw.x0; F.bby = gy - bw.y0; ST.knot++; return F; } }
   /* an interchange is painted across its whole knot of blocks (two at most each way, the tile's own margin, so a tile and the whole
      painting agree) */
   if (knot) { var fKn = function (x, y){ return clsAt(x, y) === FW && clsAt(x - 1, y) === FW && clsAt(x + 1, y) === FW && clsAt(x, y - 1) === FW && clsAt(x, y + 1) === FW; };
@@ -30310,6 +30314,8 @@ function vbFwGrade(lift, top3, fwW, fwH, tx, ty, S, FB){
 /* THE INTERCHANGE: the lower deck one way, the upper deck crossing over it the other way (rising off its arms), a flyover loop in each
    corner on its own columns, the ground open under it. R.lift (0 the open ground), R.part */
 function vbFwKnot(R, FB, cx, cy, tx, ty, S, T, px, r, PART){
+  R.add = 0; R.np = 0; R.clX = -1; R.pier = 0;
+  if (FB.bowl) return vbFwBowl(R, FB, tx, ty, S, T, r, PART);   /* __THE_SPAGHETTI_BOWL__ */
   var kcw = FB.kX1 - FB.kX0 + 1, kch = FB.kY1 - FB.kY0 + 1, kfx = ((cx - FB.kX0) + (tx + 0.5) / S) / kcw, kfy = ((cy - FB.kY0) + (ty + 0.5) / S) / kch;
   var kbw = 0.2, kbw2 = 0.27, kL1 = 3 * T, kL2 = 5.6 * T, kl = 0, kq = 0, kdx = Math.abs(kfx - 0.5), kdy = Math.abs(kfy - 0.5), part = PART.ground;
   if (kdx < kbw) { kl = kL1 + (kL2 - kL1) * vbSm(0.03, 0.3, Math.min(kfy, 1 - kfy)); kq = (kbw - kdx) * kcw * 12; if (kdx * kcw * 12 < Math.max(0.2, px * 0.6)) part = PART.row; }   /* the upper deck, its median barrier */
@@ -30320,6 +30326,95 @@ function vbFwKnot(R, FB, cx, cy, tx, ty, S, T, px, r, PART){
   else part = r < 0.07 ? PART.spot : r > 0.965 ? PART.row : PART.ground;   /* gravel and scrub under it */
   R.lift = kl; R.part = part;
 }
+/* ==== __THE_SPAGHETTI_BOWL__ (BOWL ONE 12/15/26, VAMILY rule 649(a), ask row 1185; Paolo 12/15: 'Bro, on the map, the spaghetti bowl
+   looks like fucking dog shit, bro... It really looks bad. So it can't look bad.'). MEASURED before (his late save, the phone upright,
+   five zooms, records/target/bowl1/BEFORE_*): the interchange's sixteen blocks were three things: its four corner blocks painted as four
+   freeway bends (four flat discs of deck), its middle one raised slab, and four thin loops on walls that read as stairs; and its blocks did
+   not agree on its size (each looked at most two blocks each way, so the west half solved one knot and the east half another).
+   THE REAL ONE (I-15 x US-95, rebuilt 1998 to 2000 with its loops taken out: directional flyovers on single columns, a four-level stack;
+   records/BOHEMIA_BOWL_ONE_THE_SPAGHETTI_BOWL_12_15_26.md s1). NOW, solved once across the whole bowl from the valley's own interchange
+   blocks (vbBowls, handed to every painter, so every tile and the whole painting agree), five levels: (1) the ground, open gravel and
+   scrub, the crews' dirt track round each corner; (2) four right-turn connectors hugging the corners, dipping low on their own columns;
+   (3) the east-west mainline on its deck at the freeway's own height; (4) the north-south mainline rising over it; (5) four left-turn
+   flyovers sweeping across the middle on two levels, each pair over the other (at four points all four decks stand one over the other).
+   Every deck its parapets, its lanes and their paint, its gore where a ramp leaves its mainline, the cars that stopped on it; the sun casts
+   each on what is below (the painter's own sweep); a column stands in a median, on a shoulder or on the ground, never in a lane under it;
+   one flyover broken where the story broke it (a hinge let go: records s1), its slab in pieces on the freeway below.
+   Pure: a function of the valley position. R.lift the deck's height (0 the ground), R.part, R.add what stands on it (a parapet's 0.45 T
+   is the call's), R.np no column under this deck texel, R.clX the ground's class. ==== */
+function vbFwBowl(R, FB, tx, ty, S, T, r, PART){
+  var B = FB.bowl, k = 12 / S, X = FB.bbx * 12 + (tx + 0.5) * k, Y = FB.bby * 12 + (ty + 0.5) * k, W = B.W, H = B.H, xb = B.xb, ya = B.ya, sd = B.sd;
+  var fine = k <= 0.26, lt = Math.max(0.12, k * 0.7), rw = Math.max(0.24, k * 0.9);
+  var bh = -1, bp = PART.ground, bAdd = 0, bAl = 0, bMain = false, laneLo = 1e9, gap = 0;
+  var hA = 3, hB = 4.5, hF = [6.1, 7.7], hC = 1.8, dF = 6, dC = 10, hwR = 3;   /* the levels, in T before the tall table (x3 on the map) */
+  function car(al, lane, lf, dense){   /* the day it stopped: what was in the lane is still there (the freeway's own rolls) */
+    var sg = Math.floor(al / 2.4), hc = vbHash(sg, lane, sd + 401), hc2 = vbHash(sg, lane, sd + 403);
+    var semi = hc < 0.03, o0 = sg * 2.4 + 0.2 + hc2 * 0.4, ln = semi ? 1.9 : 1.05, cw = semi ? 0.36 : 0.3, ca = (al - o0) / ln;
+    if (!(hc < dense && ca >= 0 && ca < 1 && Math.abs(lf - 0.5) < cw)) return -1;
+    bAdd = (semi ? 0.9 : (ca > 0.25 && ca < 0.7 ? 0.55 : 0.38)) * T;
+    return semi ? (hc2 < 0.5 ? PART.roofL : PART.tree) : hc2 < 0.12 ? PART.burn : hc2 < 0.5 ? PART.roof : hc2 < 0.8 ? PART.tree : PART.roofL;
+  }
+  function put(h, e, hw, al, main, id){   /* one deck over this texel: its part here, and the highest deck wins (a tie: lanes over a parapet) */
+    var a = Math.abs(e), p = PART.ground, add = 0, keep = bAdd, lane = false;
+    bAdd = 0;
+    if (a > hw - rw) p = PART.row;
+    else if (main) {
+      if (a < Math.max(0.17, k * 0.6)) p = PART.row;   /* the Jersey barrier down the median */
+      else if (a < 1.4 || a > 10.4) p = PART.edge;   /* the median's edge, the shoulder */
+      else { var la = (a - 1.4) / 1.8, lk = Math.min(4, Math.floor(la)), lf = la - lk; lane = true;
+        if (la < lt / 1.8 || la > 5 - lt / 1.8) p = PART.line;
+        else if (fine && lk > 0 && lf < lt / 1.8 && (Math.floor(al) % 3) === 0 && al - Math.floor(al) < 0.6) p = PART.line;
+        else if (fine) { var cp = car(al, id * 16 + (e < 0 ? 8 : 0) + lk, lf, 0.11); if (cp >= 0) p = cp; } }
+    } else {
+      var li = hw - 0.8;
+      if (a > li) p = a - li < lt ? PART.line : PART.edge;   /* its edge line, its shoulder */
+      else { lane = true;
+        if (fine && a < lt && (Math.floor(al * 0.5) & 1) === 0) p = PART.line;   /* the dash between its two lanes */
+        else if (fine) { var cp2 = car(al, id * 16 + (e < 0 ? 0 : 1), a / li, id === 8 + (sd >> 3) % 4 ? 0.45 : 0.07); if (cp2 >= 0) p = cp2; } }   /* one connector is the jam that never cleared */
+    }
+    add = bAdd; bAdd = keep;
+    if (lane && h < laneLo) laneLo = h;
+    if (h > bh + 0.3) { bh = h; bp = p; bAdd = add; bAl = al; bMain = main; }
+    else if (h > bh - 0.3) { if (bp === PART.row && p !== PART.row) { bp = p; bAdd = add; bAl = al; bMain = main; } if (h > bh) bh = h; }
+  }
+  /* the mainlines: east-west at the freeway's height, north-south rising over it on its own columns */
+  if (Math.abs(Y - ya) <= 12 && (X < xb ? B.w : B.e)) put(hA, Y - ya, 12, B.x0 * 12 + X, true, 1);
+  if (Math.abs(X - xb) <= 12 && (Y < ya ? B.n : B.s)) put(hA + (hB - hA) * (1 - vbSm(12.5, Math.min(22, H / 2 - 1.5), Math.abs(Y - ya))), X - xb, 12, B.y0 * 12 + Y, true, 2);
+  /* the eight ramps: round each corner a right-turn connector (tight, low) and a left-turn flyover (wide, high, across the middle) */
+  var brk = sd % 4;
+  for (var c = 0; c < 4; c++) {
+    var sx = c & 1, sy = c >> 1, cxk = sx * W, cyk = sy * H;
+    if (!(sy ? B.s : B.n) || !(sx ? B.e : B.w)) continue;
+    for (var fl = 0; fl < 2; fl++) {
+      var d = fl ? dF : dC, a0 = Math.abs((fl ? (sx ? xb - d : xb + d) : (sx ? xb + d : xb - d)) - cxk), b0 = Math.abs((fl ? (sy ? ya - d : ya + d) : (sy ? ya + d : ya - d)) - cyk);
+      var ux = (X - cxk) / a0, uy = (Y - cyk) / b0, rho = Math.sqrt(ux * ux + uy * uy), m = (a0 + b0) / 2, e2 = (rho - 1) * m;
+      if (Math.abs(e2) > hwR) continue;
+      var th = Math.atan2(Math.abs(uy), Math.abs(ux)), t = th / (Math.PI / 2), tm = Math.min(t, 1 - t);
+      if (fl) {
+        if (c === brk) { var jg = (vbHash(Math.floor(e2 * 2 + 9), c, sd + 11) - 0.5) * 0.035;   /* the span that fell: its two ends ragged */
+          if (t > 0.6 + jg && t < 0.7 - jg) { gap = 1; continue; } }
+        put(hA + (hF[sx === sy ? 1 : 0] - hA) * vbSm(0.03, 0.3, tm), e2, hwR, th * m + c * 60, false, 4 + c);
+      } else put(hA - (hA - hC) * vbSm(0.08, 0.42, tm), e2, hwR, th * m + c * 60 + 300, false, 8 + c);
+    }
+  }
+  if (bh > 0) {
+    R.lift = bh * T; R.part = bp; R.add = bAdd; R.np = laneLo < bh - 0.3 ? 1 : 0;
+    var per = bMain ? 4 : 5.6; R.pier = (((bAl % per) + per) % per) < Math.max(0.7, k) ? 1 : 0;   /* a column every 4 q under a mainline (the arms' own), every 5.6 q along a ramp, counted along it (never flickering texel to texel round a curve) */
+    if (gap && bh < hB + 0.4) { var rb = vbHash(Math.floor(X * 1.4), Math.floor(Y * 1.4), sd + 467);   /* its slab in pieces on the deck below */
+      if (rb < 0.5) { R.add = (0.2 + vbHash(Math.floor(X * 1.4), Math.floor(Y * 1.4), sd + 469) * 0.4) * T; R.part = PART.hole; } }   /* broken concrete, dusty (the bowl's decks carry no sand of their own) */
+    return;
+  }
+  /* the ground under it: gravel and scrub nobody has walked in years, the crews' dirt track round each corner */
+  R.lift = 0; R.clX = VB_CLASS.land; R.part = r < 0.06 ? PART.spot : r > 0.965 ? PART.row : PART.ground;
+  if (vbNoise(X / 4.5, Y / 4.5, sd + 3) > 0.64) R.part = PART.spot;
+  for (var c2 = 0; c2 < 4; c2++) { var dd = Math.hypot(X - (c2 & 1) * W, Y - (c2 >> 1) * H);
+    if (Math.abs(dd - 7.2) < Math.max(0.35, k * 0.8)) R.part = PART.line; }
+  if (gap) { var rb2 = vbHash(Math.floor(X * 1.4), Math.floor(Y * 1.4), sd + 467);
+    if (rb2 < 0.5) { R.clX = VB_CLASS.freeway; R.add = (0.2 + vbHash(Math.floor(X * 1.4), Math.floor(Y * 1.4), sd + 469) * 0.4) * T; R.part = rb2 < 0.09 ? PART.burn : PART.edge; } }
+}
+/* a deck's fascia (the girder's face over the dark slot): a fifth of a freeway deck's height; a bowl's tall decks keep a girder's depth */
+function vbFwFasc(dk, T, bw){ return bw ? Math.min(dk * 0.2, 1.1 * T) : Math.min(dk * 0.2, 2 * T); }
+/* ==== /__THE_SPAGHETTI_BOWL__ ==== */
 /* THE SPAN THAT FELL: its two ends broken off ragged, its slab in pieces below. True when this texel is in the gap (R.lift, R.part, R.clX) */
 function vbFwFallen(R, fwH, cu, cvv, gx, gy, sd, r, T, PART){
   var a = fwH ? cu : cvv, q = fwH ? cvv : cu, j = (vbHash(Math.floor(q * 2) + gx * 7, gy * 5 + 1, sd + 463) - 0.5) * 0.9;
@@ -30338,10 +30433,10 @@ function vbFwFront(R, nw, tx, ty, Q, gx, gy, r, T, lift, tallF, PART){
   R.lift = lift > 0 ? Math.min(lift, 3 * T * tallF * 1.1) : lift; return 0;
 }
 /* UNDER THE DECK, on a face the camera sees: true a column (every 4 q along the face's run), else the shade under the bridge in R.c */
-function vbFwUnder(R, dk, liftk, eastFace, U, V, S){
+function vbFwUnder(R, dk, liftk, eastFace, U, V, S, col){   /* dk: the slot's top (under the fascia); col: the bowl's own answer (1 a column, 0 none; -1 the run's) */
   var al = (eastFace ? V : U) * 12 / S;
-  if (((al % 4) + 4) % 4 < Math.max(0.7, 12 / S)) return true;
-  var t = liftk / (dk * 0.8), c = R.c; c[0] = 60 + (22 - 60) * t; c[1] = 56 + (21 - 56) * t; c[2] = 51 + (20 - 51) * t;   /* at the ground, then up under the slab */
+  if (col === 1 || (col !== 0 && ((al % 4) + 4) % 4 < Math.max(0.7, 12 / S))) return true;
+  var t = Math.min(1, liftk / dk), c = R.c; c[0] = 60 + (22 - 60) * t; c[1] = 56 + (21 - 56) * t; c[2] = 51 + (20 - 51) * t;   /* at the ground, then up under the slab */
   return false;
 }
 /* THE HOLDER'S COLOUR: this building's one roll (a house is its lot's, three a block side; anything else its block's) */
@@ -30571,7 +30666,7 @@ function vbCityCore(inp){
      on their own columns, the ground under it open, never one slab. inp.fwOld paints the old berm (a checker's plant). DECK holds each
      deck texel's own surface height (after the tall table), FWD each block's run (1 along u, 2 along v, 3 an interchange). ==== */
   var FR = { lift: 0, part: 0, clX: -1, c: [0, 0, 0] }, FB0 = { kX0: 0, kX1: 0, kY0: 0, kY1: 0, fwG: 1, fwRa: 1, fwRb: 1, fwNW: 0, fwBend: null };   /* the helpers' answers (vbFw*) */
-  var FWNEW = !inp.fwOld, DECK = FWNEW ? new Uint8Array(P * P) : null, FWD = FWNEW ? new Uint8Array(N * N) : null, FWST = { deck: 0, under: 0, pier: 0, fallen: 0, knot: 0 };
+  var FWNEW = !inp.fwOld, DECK = FWNEW ? new Uint8Array(P * P) : null, NOP = FWNEW && inp.bowls && inp.bowls.length ? new Uint8Array(P * P) : null, FWD = FWNEW ? new Uint8Array(N * N) : null, FWST = { deck: 0, under: 0, pier: 0, fallen: 0, knot: 0 };
   var PART = { ground: 0, roof: 1, roofL: 2, top: 3, side: 4, line: 5, edge: 6, spot: 7, burn: 8, hole: 9, tree: 10, row: 11, neon: 12, window: 13, lampspot: 14 };
   function idx(c, p){ return c * 16 + p; }
   /* __THE_MAP_STANDS_UP__ (RUN [the map stands up], 10/23; his YES on the painted map: 'yes but it's flat, not elevated').
@@ -30980,7 +31075,7 @@ function vbCityCore(inp){
     /* __THE_FREEWAYS_ARE_FREEWAYS__: the block's freeway facts (its interchange's knot, at grade or raised, a bend's curve, the frontage
        road), worked out in vbFwBlock outside this function: the painter is held under the size the script engine will optimize
        (CITY ONE 12/12, MEASURED: grown past it the whole painting took 10.9 s against 2.2 s, every texel run unoptimized) */
-    var FB = FWNEW ? vbFwBlock(clsAt, cl, cx, cy, knot, fwW, fwH, bW, bE, bN, bS, thru, FWST) : FB0;
+    var FB = FWNEW ? vbFwBlock(clsAt, cl, cx, cy, knot, fwW, fwH, bW, bE, bN, bS, thru, FWST, inp.bowls, gx, gy) : FB0; if (FB.bowl) knot = true;   /* __THE_SPAGHETTI_BOWL__ */
     if (FWD && cl === VB_CLASS.freeway) FWD[cy * N + cx] = knot ? 3 : fwW > 0 ? (fwH ? 1 : 2) : 3;
     /* __THE_STREETS_JOIN__: this block's join mask and its shape (0 the old reading; 1 straight E-W, 2 straight N-S, 3 crossing,
        4 T, 5 bend, 6 end, 7 alone), the Strip's mouths, the freeway's pass (1 the street N-S under it, 2 E-W) and its ramps */
@@ -31079,8 +31174,8 @@ function vbCityCore(inp){
               }
             } else if (r < 0.01) part = PART.spot;
             if (FWNEW && knot) { vbFwKnot(FR, FB, cx, cy, tx, ty, S, T, px, r, PART); var kl = FR.lift;   /* __THE_FREEWAYS_ARE_FREEWAYS__: the interchange, decks at two levels and flyovers, the ground open under (vbFwKnot) */
-              if (kl > 0) { lift = kl; dkb = kl; part = FR.part; if (part === PART.row) lift += 0.45 * T; }
-              else { lift = 0; dkb = 0; clX = VB_CLASS.land; part = FR.part; } }   /* the open ground under it, gravel and scrub */
+              if (kl > 0) { lift = kl; lift += FR.add; dkb = kl; part = FR.part; if (part === PART.row) lift += 0.45 * T; if (NOP && FB.bowl) NOP[o] = 1 | (FR.np ? 2 : 0) | (FR.pier && !FR.np ? 4 : 0); }
+              else { lift = FR.add; dkb = 0; clX = FR.clX >= 0 ? FR.clX : VB_CLASS.land; part = FR.part; } }   /* the open ground under it, gravel and scrub */
             if (FWNEW && FB.fwBend && lift > 0) {   /* a freeway that turns a corner turns on a curve, its outer corner open ground */
               var fbd = Math.hypot(cu - FB.fwBend[0], cvv - FB.fwBend[1]);
               if (fbd > 12) { lift = 0; dkb = 0; clX = VB_CLASS.land; part = r < 0.07 ? PART.spot : PART.ground; }
@@ -31580,6 +31675,7 @@ function vbCityCore(inp){
       if (CK) { var bk = cookPick(qu, qv, top, Hq, ci, cl2, part2); if (bk) b = bk; }   /* __THE_PAINTING_WEARS_COOK__ */
       if (cl2 === TW_K && !top) { var twp = TWL && TWL[ci >> 10] && TWL[ci >> 10].pal; if (twp && twp[16 + part2]) b = twp[16 + part2]; }   /* __EVERY_TOWN_ITS_OWN__: its own walls */
       var sxp = qu + 1 < P ? HS[qo + 1] : Hq, sxm = qu > 0 ? HS[qo - 1] : Hq, syp = qv + 1 < P ? HS[qo + P] : Hq;
+      if (!top && NOP && (NOP[qo] & 1) && Hq - liftk < Math.min(1.6, 0.42 * Q)) top = true;   /* __THE_SPAGHETTI_BOWL__: a ramp's slope is its surface (a riser one or two texels tall is lit as the deck), never a stair */
       if (top) { var sl = (sxp - sxm) * 0.5; sh = 1 + (cl2 === VB_CLASS.mountain ? 0.42 * Math.max(-1, Math.min(1, sl * 0.9)) - 0.12 * Math.max(-1, Math.min(1, (syp - Hq) * 0.5)) : 0);
         if (cl2 === VB_CLASS.tower || cl2 === VB_CLASS.casino) { if (part2 === PART.top) b = cl2 === VB_CLASS.casino ? C.gold : C.towerTop; }
         else if (cl2 !== VB_CLASS.mountain) {   /* __THE_MAP_STANDS_UP__: a pitch facing the sun is lit, the far pitch is not (a box's edge is not a pitch) */
@@ -31588,10 +31684,11 @@ function vbCityCore(inp){
           sh += 0.4 * Math.max(-1, Math.min(1, gu)) + 0.2 * Math.max(-1, Math.min(1, gv)); } }
       else { sh = (sxp < syp) ? 0.56 : 0.76;
         if ((cl2 === VB_CLASS.tower || cl2 === VB_CLASS.casino || cl2 === VB_CLASS.roof || (cl2 === VB_CLASS.houses && (ci >> 10) === VB_SUB.apartment) || (cl2 === TW_K && Hq > 3.5 * T)) && liftk > 1 && (VB_STOREY_BANDS ? (Math.floor(liftk / Math.max(1, T)) % 2) === 1 : (liftk % 2) === 1) && Hq - liftk > 1) sh *= cl2 === VB_CLASS.roof || cl2 === TW_K ? 0.8 : cl2 === VB_CLASS.houses ? 0.74 : (VB_STOREY_BANDS ? 0.68 : 0.55); }   /* CITY ONE 12/12 (rule 622(d)): a window band a STOREY tall (T texels, one storey at every zoom), was one texel at every zoom: five times as many bands on a close tile as on the whole painting, a wavy moire down every tower; a tower's band a touch softer */   /* __EVERY_TOWN_ITS_OWN__: a town's box has its storeys */   /* __THE_MAP_STANDS_UP__: a storey a window band, a tower's dark like COOK's */
+      if (!top && NOP && (NOP[qo] & 1)) sh = 0.66;   /* __THE_SPAGHETTI_BOWL__: a curved deck's face in one shade (east and south faces alternating texel by texel read as ribs) */
       /* __THE_FREEWAYS_ARE_FREEWAYS__: under the deck's fascia, the dark slot under the bridge and a lit column every 4 q along its run
          (the face the camera sees runs along u when the ground beyond it is south, along v when it is east) */
-      if (DECK && !top && cl2 === VB_CLASS.freeway && DECK[qo] > 0 && liftk < DECK[qo] * 0.8) {
-        if (vbFwUnder(FR, DECK[qo], liftk, sxp < syp, qu + XS, qv + YS, S)) { b = FWPIER; FWST.pier++; } else { b = FR.c; sh = 1; FWST.under++; } }   /* (vbFwUnder) */
+      if (DECK && !top && cl2 === VB_CLASS.freeway && DECK[qo] > 0 && liftk < DECK[qo] - vbFwFasc(DECK[qo], T, NOP && NOP[qo])) {   /* a tall deck's fascia stays a girder's depth (__THE_SPAGHETTI_BOWL__) */
+        if (vbFwUnder(FR, DECK[qo] - vbFwFasc(DECK[qo], T, NOP && NOP[qo]), liftk, sxp < syp, qu + XS, qv + YS, S, NOP && (NOP[qo] & 1) ? (NOP[qo] >> 2) & 1 : -1)) { b = FWPIER; FWST.pier++; } else { b = FR.c; sh = 1; FWST.under++; } }   /* (vbFwUnder) */
       sh = Math.round(sh * 5) / 5 * (0.92 + 0.12 * vbHash(qu + XS, qv + YS, sd + 17));
       if (top && SHD[qo] > 0) sh *= SHD[qo] >= 1 ? 0.62 : 1 - 0.38 * SHD[qo];   /* __THE_MAP_STANDS_UP__: in the shade of what stands nearer the sun */
       if (cl2 === VB_CLASS.houses || cl2 === VB_CLASS.roof || cl2 === VB_CLASS.freeway) { ST.built++; if (!top) ST.wall++; if (cl2 === VB_CLASS.houses && (ci >> 10) < VB_SUB.trailer && Hq > ST.houseMax) ST.houseMax = Hq;   /* a house, not a trailer or a slab */ if (cl2 === VB_CLASS.freeway && Hq > ST.fwyMax) ST.fwyMax = Hq; }
@@ -31758,7 +31855,7 @@ setInterval(function () { try { vbRest(); } catch (_e) {} }, 2000);
 /* ==== end __A_PAINTER_WITH_NOTHING_TO_DO_IS_LET_GO__ ==== */
 /* ONE WORKER BAKES BOTH PICTURES: the land past the map, and the city painted for the far end */
 function vbWorker(){
-      var src = [vbHash, vbNoise, vbFbm, vbSm, vbHex, vbCore, vbFwBlock, vbFwEnd, vbFwGrade, vbFwKnot, vbFwFallen, vbFwFront, vbFwUnder, vbHoldRoll, vbLairShape, vbCityCore, vbView, vbThruOf, vbPassAxis, vbRampOf, vbJoinMask, vbStreetFlags, vbCrossings, vbXwCand, vbXwCross, vbXwFill, vbXwBar, vbMixStorey].concat(typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.WORKER : []).map(String).join('\n')
+      var src = [vbHash, vbNoise, vbFbm, vbSm, vbHex, vbCore, vbFwBlock, vbFwEnd, vbFwGrade, vbFwKnot, vbFwBowl, vbFwFasc, vbFwFallen, vbFwFront, vbFwUnder, vbHoldRoll, vbLairShape, vbCityCore, vbView, vbThruOf, vbPassAxis, vbRampOf, vbJoinMask, vbStreetFlags, vbCrossings, vbXwCand, vbXwCross, vbXwFill, vbXwBar, vbMixStorey].concat(typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.WORKER : []).map(String).join('\n')
         + '\nvar VB_OUT=' + JSON.stringify(VB_OUT) + ';\nvar VB_COL=' + JSON.stringify(VB_COL) + ';\nvar VB_FAR_HAZE=' + VB_FAR_HAZE + ';'
         + '\nvar VB_FRONT=' + VB_FRONT + ';'
         + '\nvar VB_CLASS=' + JSON.stringify(VB_CLASS) + ';\nvar VB_CCOL=' + JSON.stringify(VB_CCOL) + ';\nvar VB_SUB=' + JSON.stringify(VB_SUB) + ';\nvar VB_LAST=null;'
@@ -31839,6 +31936,34 @@ function vbHoldGrid(DLP){
   } catch (_e) { return null; }
 }
 window.vbHoldGrid = vbHoldGrid;
+/* __THE_SPAGHETTI_BOWL__ (BOWL ONE 12/15): the valley's interchanges, found once a valley: each run of interchange blocks, its box, where its
+   mainlines' medians run (from the freeway blocks that arrive on each side) and which arms it has. Every painter gets the same list
+   (the whole painting and every tile), so the bowl is one solution at every zoom (vbFwBowl) */
+var VB_BOWLS = { om: null, seed: null, list: null };
+window.VB_BOWLS = VB_BOWLS;
+function vbBowls(){
+  if (VB_BOWLS.list && VB_BOWLS.om === om && VB_BOWLS.seed === om.seed) return VB_BOWLS.list;
+  var N = om.n, seen = new Uint8Array(N * N), out = [];
+  var dAt = function (x, y){ var t = x >= 0 && y >= 0 && x < N && y < N ? om.at(x, y) : null; return t && t.district; };
+  var isF = function (x, y){ var d = dAt(x, y); return !!d && vbClassOf(d) === VB_CLASS.freeway; };
+  for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+    if (seen[y * N + x] || dAt(x, y) !== 'interchange') continue;
+    var st = [[x, y]], x0 = x, x1 = x, y0 = y, y1 = y; seen[y * N + x] = 1;
+    while (st.length) { var q = st.pop(); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]);
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (dv){ var X = q[0] + dv[0], Y = q[1] + dv[1];
+        if (X >= 0 && Y >= 0 && X < N && Y < N && !seen[Y * N + X] && dAt(X, Y) === 'interchange') { seen[Y * N + X] = 1; st.push([X, Y]); } }); }
+    var arm = function (cells){ return cells.length ? (Math.min.apply(null, cells) + Math.max.apply(null, cells) + 1) / 2 : null; };
+    var nC = [], sC = [], wC = [], eC = [];
+    for (var cx = x0; cx <= x1; cx++) { if (isF(cx, y0 - 1)) nC.push(cx); if (isF(cx, y1 + 1)) sC.push(cx); }
+    for (var cy = y0; cy <= y1; cy++) { if (isF(x0 - 1, cy)) wC.push(cy); if (isF(x1 + 1, cy)) eC.push(cy); }
+    var W = (x1 - x0 + 1) * 12, H = (y1 - y0 + 1) * 12, xm = arm(nC.length ? nC : sC), ym = arm(wC.length ? wC : eC);
+    out.push({ x0: x0, y0: y0, x1: x1, y1: y1, W: W, H: H, xb: xm == null ? W / 2 : (xm - x0) * 12, ya: ym == null ? H / 2 : (ym - y0) * 12,
+               n: nC.length ? 1 : 0, s: sC.length ? 1 : 0, w: wC.length ? 1 : 0, e: eC.length ? 1 : 0,
+               sd: (Math.imul((om.seed | 0) ^ 0x5bd1, 2654435761) ^ Math.imul(x0 * 97 + y0, 40503)) >>> 0 });
+  }
+  VB_BOWLS.om = om; VB_BOWLS.seed = om.seed; VB_BOWLS.list = out;
+  return out;
+}
 function vbCityInput(){
   var N = om.n, cls = new Uint8Array(N * N), live = new Uint8Array(N * N), sub = new Uint8Array(N * N), thm = new Uint8Array(N * N), h = 0;
   var DLG = vbDistrictGrids(), DLP = DLG ? DLG.pal : null, turf = DLP ? DLG.turf : null;   /* whether each block has power, and whose street it is (engine/bohemia_district_look.js) */
@@ -31849,7 +31974,7 @@ function vbCityInput(){
   var lanes = vbLanesValley();   /* __A_STREET_IN_FRONT_OF_EVERY_HOUSE__ */
   var LYC = null; try { LYC = vbLayValley(); } catch (_e) { LYC = null; }   /* __THE_PLACES_ARE_LAID_OUT__ */
   var HG = vbHoldGrid(DLP);   /* THE HOLDER'S COLOUR IS ON ITS BUILDINGS */
-  return { kind: 'city', N: N, S: VB_CS, PAD: VB_CPAD, seed: om.seed, cls: cls, live: live, sub: sub, hold: HG ? HG.grid : null, lanes: lanes, tracks: (VB_LANES && VB_LANES.tr) || null, lay: LYC ? LYC.idx : null, layx: LYC ? LYC.lx : null, layy: LYC ? LYC.ly : null, layT: LYC ? LYC.T : null, layK: LYC ? LYC.K : null, key: om.seed + ':' + h + ':c' + VB_COOK.v + (tws ? ':t' + VB_TOWNS.key : '') + (VB_LAIRS.key ? ':L' + VB_LAIRS.key : '') + (window.__WS_KEY ? ':ws' + window.__WS_KEY : '') + (DLP ? ':' + DLP.key : '') + (HG ? ':h' + HG.hash : ''), wst: window.__WS_CELL || null,   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */
+  return { kind: 'city', N: N, S: VB_CS, PAD: VB_CPAD, seed: om.seed, cls: cls, live: live, sub: sub, bowls: vbBowls(), hold: HG ? HG.grid : null, lanes: lanes, tracks: (VB_LANES && VB_LANES.tr) || null, lay: LYC ? LYC.idx : null, layx: LYC ? LYC.lx : null, layy: LYC ? LYC.ly : null, layT: LYC ? LYC.T : null, layK: LYC ? LYC.K : null, key: om.seed + ':' + h + ':c' + VB_COOK.v + (tws ? ':t' + VB_TOWNS.key : '') + (VB_LAIRS.key ? ':L' + VB_LAIRS.key : '') + (window.__WS_KEY ? ':ws' + window.__WS_KEY : '') + (DLP ? ':' + DLP.key : '') + (HG ? ':h' + HG.hash : ''), wst: window.__WS_CELL || null,   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */
            thm: VB_COOK.themes ? thm : null, cook: VB_COOK.themes, towns: vbTownsAndLairs(tws), townPal: (tws || VB_LAIRS.list.length) ? VB_TOWNS.pal : null, turf: turf, turfPal: DLP, occ: DLG ? DLG.occ : null, own: DLG ? DLG.own : null };
 }
 var VB_CITY_ON_VB = false;   /* the old way (the painting on VB.worker, behind the land): the speed probe's --quick 0 and the gate's plant */
@@ -32013,7 +32138,7 @@ function vbBoxInput(x0, y0, n, S){
     for (var y5 = 0; y5 < n; y5++) for (var x5 = 0; x5 < n; x5++) { var gx5 = x0 + x5, gy5 = y0 + y5; if (gx5 < 0 || gy5 < 0 || gx5 >= N || gy5 >= N) continue; var k5 = gy5 * N + gx5, o5 = y5 * n + x5; lay[o5] = LYV.idx[k5]; layx[o5] = LYV.lx[k5]; layy[o5] = LYV.ly[k5]; } }
   var tracks = null; try { var TV = VB_LANES.tr; if (TV) { tracks = new Uint8Array(n * n);   /* __THE_DESERT_HAS_ITS_TRACKS__ */
     for (var y4 = 0; y4 < n; y4++) for (var x4 = 0; x4 < n; x4++) { var gx4 = x0 + x4, gy4 = y0 + y4; if (gx4 >= 0 && gy4 >= 0 && gx4 < N && gy4 < N) tracks[y4 * n + x4] = TV[gy4 * N + gx4]; } } } catch (_e) { tracks = null; }
-  return { kind: 'tile', N: n, NF: N, S: S, PAD: 0, hashPad: VB_CPAD, org: [x0, y0], seed: om.seed, cls: cls, live: live, sub: sub, wst: wst, lanes: lanes, tracks: tracks,
+  return { kind: 'tile', N: n, NF: N, S: S, PAD: 0, hashPad: VB_CPAD, org: [x0, y0], seed: om.seed, cls: cls, live: live, sub: sub, wst: wst, lanes: lanes, tracks: tracks, bowls: vbBowls(),
            lay: lay, layx: layx, layy: layy, layT: LYV ? LYV.T : null, layK: LYV ? LYV.K : null,
            thm: VB_COOK.themes ? thm : null, cook: VB_COOK.themes,
            jm: jm, xg: xg, rp: rp, xw: xw, kb: kb, xwOld: window.__CROSSWALKS_OLD ? 1 : 0,

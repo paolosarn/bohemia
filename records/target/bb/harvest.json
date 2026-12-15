@@ -1,0 +1,135 @@
+{
+  "_about": "HARVEST ONE, 12/15 (VAMILY rule 648, ask row 1184; builds on rules 388, 522 and 646). Paolo 12/15: 'anytime you kill anything that's living maybe at the end screen like there's [loot] and there's camp and like maybe there could be like a harvest meat button... we have to show a little like harvesting meat some love real... maybe a harvest button is chiller... if you just wanna harvest you don't wanna like open up the whole camp... make it awesome and don't give me ugly ass UI... make it work UI UI UI'. The fight's end screen (slices/BOHEMIA_SPOILS_SCREEN.html) gets HARVEST beside LOOT ALL when something living died; the field dressing plays (slices/bohemia_harvest_scene.js, never gore); the plan is engine/bohemia_harvest.js over this file and records/target/bb/carcass.json (the meat and the hides are the carcass's numbers, never a second copy); nothing is written before the map (rule 646): the shell hands the plan to the map with the fight's end and the map's carcass (slices/bohemia_carcass.js __THE_HARVEST__) takes the kill with the clock spent, committed with the fight in one step. A modder edits the numbers and words here. Gate: gates/the_harvest_gate.js. Record: records/BOHEMIA_HARVEST_ONE_THE_HARVEST_12_15_26.md.",
+  "draft": true,
+  "steps": {
+    "_about": "the field dressing the way people really do it, five steps on the beat (120 BPM, two beats a step: five seconds). Sources: a hunter's field dressing order (bleed, open from the brisket to the pelvis without nicking the gut, skin, quarter: four quarters plus the backstraps and tenderloins, the 'gutless method'), then COOL: get the meat out of the sun and into game bags, air round it, fast (USDA: above 32 C meat is unsafe in an hour; Mississippi State Extension, Penn State Extension field care). Never gore: the knife, the silhouette, the steam, the bag filling.",
+    "list": [
+      {
+        "id": "bleed",
+        "beats": 2
+      },
+      {
+        "id": "open",
+        "beats": 2
+      },
+      {
+        "id": "skin",
+        "beats": 2
+      },
+      {
+        "id": "quarter",
+        "beats": 2
+      },
+      {
+        "id": "cool",
+        "beats": 2
+      }
+    ],
+    "beat_ms": {
+      "value": 500,
+      "about": "120 BPM, the game's one tempo (CLAUDE.md 120 BPM LAW)"
+    },
+    "people_beats": {
+      "value": 4,
+      "about": "the tarp: the tape loses its tracking for two of them (analog horror: the camcorder does not show it), then the sacks stand by the tarp"
+    }
+  },
+  "minutes": {
+    "_about": "what a harvest costs on the map's clock, the real minutes (rule 648(c): 'an animal takes his men real minutes'). One pair of hands takes base + per_kg a kilo of live weight on each kill, at most cap_one; the men who work share it (hands, at most most_hands, the minutes divided by hands to the power share_exp: two people are about 1.6 times as fast, four about 2.8, never four times: they get in each other's way). Rounded to 'round', never under 'least'. The camp's cook, with the company, does it at her own speed (records/target/bb/retinue.json cook nums.butcher, BohemiaCamp.mult('butcher')).",
+    "base": {
+      "value": 20,
+      "about": "minutes a kill costs before its size: rolling it, the first cut, the knife wiped"
+    },
+    "per_kg": {
+      "value": 0.5,
+      "about": "minutes a kilo of live weight",
+      "source": "a deer (about 70 kg) is field dressed, skinned and quartered by one practised hunter in about an hour (Penn State Extension, 'Field Dressing a Deer'; Mississippi State Extension P2967: field dressing 15 to 30 minutes, skinning and quartering about as long again); an elk (about 300 kg) by the gutless method about three hours for one, half that for two (Rocky Mountain Elk Foundation, 'gutless method')"
+    },
+    "cap_one": {
+      "value": 240,
+      "about": "a giant (a bison, a mammoth) costs no more than four hours for one pair of hands: they take what they can carry (carcass.json meat_stash.most cuts) and leave the rest"
+    },
+    "most_hands": {
+      "value": 4,
+      "about": "the most men who can work one harvest"
+    },
+    "share_exp": {
+      "value": 0.75,
+      "about": "how much a second, third, fourth pair of hands helps"
+    },
+    "round": {
+      "value": 5
+    },
+    "least": {
+      "value": 10
+    },
+    "people_each": {
+      "value": 40,
+      "about": "minutes a fallen man costs one pair of hands: an hour nobody talks about, shared the same way (carcass.json words took_mystery)"
+    }
+  },
+  "people": {
+    "_about": "rule 648(d) with rule 388 (the mystery meat: more accepted than taboo, 'they fed us', NEVER THE HEAD). A man's body is never named and never lectured; the choice is offered once a fight, quietly, by one of his own men with his face; some of his men refuse and their mood remembers it (engine/bohemia_mood.js hit, 'the tarp'), the ones who do not mind say so. Default until Paolo says otherwise: the choice is his every time (never automatic).",
+    "refuse_odds": {
+      "value": 0.3,
+      "about": "the chance one of his men will not touch it",
+      "source": "Leningrad's siege and the 1932-33 famine (rule 388's floor): most ate and said nothing, a few would not; the Andes survivors of 1972, two of sixteen held out longest"
+    },
+    "refuse_odds_church": {
+      "value": 0.55,
+      "about": "a Church company: the Church refuses the meat (carcass.json people.stash.refused_by), so more of its men will not"
+    },
+    "mood_refused": {
+      "value": -6,
+      "about": "what it does to a man who refused (the same as an unpaid week, ours.json morale_moves.mood.unpaid)"
+    },
+    "mood_why": {
+      "value": "the tarp",
+      "about": "the reason his mood shows, never the act's name"
+    }
+  },
+  "words": {
+    "draft": true,
+    "button": "HARVEST",
+    "button_min": "{m} MIN",
+    "button_done": "HARVESTED",
+    "button_done_sub": "IN THE BAG",
+    "button_none": "NO ROOM",
+    "aria": "Harvest the kill: {m} minutes on the clock, the meat and the hides into the stash",
+    "skip": "SKIP",
+    "step_bleed": "BLEED",
+    "step_open": "OPEN",
+    "step_skin": "SKIN",
+    "step_quarter": "QUARTER",
+    "step_cool": "COOL",
+    "say_bleed": "Head downhill. Let it run out.",
+    "say_open": "Easy on the gut. Nick it and it's ruined.",
+    "say_skin": "Peel it like a sock. Keep the hide whole.",
+    "say_quarter": "Four quarters and the backstraps. Leave the rest.",
+    "say_cool": "Out of the sun, into the bags. It turns fast out here, jefe.",
+    "ask_people": "And them?",
+    "people_take": "THEM TOO",
+    "people_leave": "LEAVE THEM",
+    "say_people_done": "Never the head.",
+    "say_refuse": "Not me. I'll keep watch.",
+    "say_take": "They fed us before.",
+    "say_left": "Leave them, then.",
+    "done_meat": "{m} minutes with the knives. {cuts} of {label} and {hides} in the bag. It turns in about a day.",
+    "done_meat_nohide": "{m} minutes with the knives. {cuts} of {label} in the bag. It turns in about a day.",
+    "done_people": "{m} minutes nobody talks about. {sacks} in the bag.",
+    "done_both": "{m} minutes. {cuts} of {label}, {hides} and {sacks} in the bag. It turns in about a day.",
+    "done_full": "No room in the stash. What you could not carry stays on the kill.",
+    "one_cut": "one cut",
+    "n_cuts": "{n} cuts",
+    "one_hide": "one hide",
+    "n_hides": "{n} hides",
+    "one_sack": "one sack",
+    "n_sacks": "{n} sacks",
+    "tile_fresh": "{h}H",
+    "end_screen_where": "THE KILL",
+    "tile_hide": "HIDE",
+    "aria_cut": "{label} meat, fresh: it turns in about {h} hours. Into the bag at the map.",
+    "aria_hide": "A hide, rolled. Any stall buys it. Into the bag at the map.",
+    "aria_sack": "A sack. The stew pots don't ask. It turns in about {h} hours."
+  }
+}

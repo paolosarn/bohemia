@@ -516,7 +516,7 @@ button.opt.on{ border-color:var(--acc); color:var(--acc); }
 }
 </script>
 <script id="demo-flag-early">window.__BOHEMIA_DEMO_BUILD = true;</script>
-<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"f136d4f1986ac41d",raw:null,wait:[],at:0,end:function(){}};</script>
+<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"68c8ebf041af934c",raw:null,wait:[],at:0,end:function(){}};</script>
 <style id="demo-cut">
 /* THE DEMO HAS NO TAB BAR. #app is a flex column of #tabs then
    #stage{flex:1}, so hiding the bar hands the game the whole screen.
@@ -1625,7 +1625,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/15b - THE TOWNS GET A LITTLE CYBERPUNK</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/15e - ONE CLEAN SCREEN, EVERY MAN ON THE GROUND</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -12910,7 +12910,7 @@ function nfAfterKeep(d){
    this ONE screen, won, lost, pulled out or wiped: the result, the fight's own numbers (its recap card's head, rounds, time,
    who killed and bled what), the crew's XP and level-ups, and the loot when there is any; it opens the moment the fight
    says it is over and stands until he taps LEAVE. Nothing goes home on a timer any more. */
-var SPOILS = { d: null, wrap: null, frame: null, left: false, paid: {} };
+var SPOILS = { d: null, wrap: null, frame: null, left: false, paid: {}, harvest: null };   /* HARVEST ONE: harvest, the plan the end screen made (rule 648) */
 window.SPOILS = SPOILS;
 function spoilsWanted(d){ return !!(d && (d.result === 'won' || d.result === 'lost')); }
 function spoilsOpen(){
@@ -12996,6 +12996,8 @@ window.addEventListener('message', function(ev){
   var m = ev && ev.data; if(!m || m.type !== 'BOHEMIA_SPOILS' || !SPOILS.frame || ev.source !== SPOILS.frame.contentWindow) return;
   if(m.act === 'ready' && !m.failed && typeof SPOILS.sendOpen === 'function') SPOILS.sendOpen('ready');   /* COMBAT FOUR 11/26: the fight handed over the moment the screen can draw it */
   if(m.act === 'counts'){ spoilsPay(m); try{ spoilsScrapToTape(); }catch(_e){} }
+  if(m.act === 'harvest') SPOILS.harvest = m.plan || null;   /* HARVEST ONE __THE_HARVEST__ (rule 648): held here, never written; the map takes it with the fight's end (rule 646) */
+  if(m.act === 'leave' && m.harvest) SPOILS.harvest = m.harvest;
   if(m.act === 'leave'){ SPOILS.left = true; if(m.camp) try{ campFromFightKeep(); }catch(_e){}   /* CAMP THREE __THE_CAMP_ON_THE_BOARD__ (rule 406(f)): before the fight's page goes */
     if(m.camp) window.__CAMP_HOLD_BOARD = Date.now();
     else try{ var cwW = document.getElementById('cityFrame').contentWindow, LW = cwW && cwW.LOOP && cwW.LOOP.frame && cwW.LOOP.frame.contentWindow; if(LW && LW.BohemiaCampBoard && LW.BohemiaCampBoard.warmDrop) LW.BohemiaCampBoard.warmDrop(); }catch(_e){}
@@ -13147,7 +13149,7 @@ function nfOverIn(d, src){
   G.combatLog.push({ t: Date.now(), outcome: won ? 'encounter-won' : 'encounter-lost', recorded: true, newFight: true });
   if (G.combatLog.length > 40) G.combatLog.shift();
   /* __THE_SPOILS__ (RUN TWO): every fight's end is the one end screen, and it waits for him (rule 164 item 28) */
-  SPOILS.d = null; SPOILS.left = false; spoilsClose();
+  SPOILS.d = null; SPOILS.left = false; SPOILS.harvest = null; spoilsClose();   /* HARVEST ONE: a new fight's end starts with no harvest */
   if (spoilsWanted(d)) { SPOILS.d = d; spoilsOpen(); return true; }   /* rule 164 item 28: at once, and it waits for LEAVE */
   NF.homeAt = setTimeout(nfHome, nfReadMs());
   return true;
@@ -13160,6 +13162,18 @@ function nfHome(){
   if (NF.homeAt) { clearTimeout(NF.homeAt); NF.homeAt = null; }
   var fr = NF.frame; NF.frame = null;   /* __THE_ZOOM_DOWN_INTO_THE_BOARD__: the board turns back into the map and the map climbs (BohemiaMotion, wrapping this door) */
   document.body.classList.remove('nf-on');
+  /* ==== HARVEST ONE __THE_HARVEST__ (VAMILY rule 648, ask row 1184; rule 646): the harvest he did on the end screen rides to the map
+     with the fight's end (outcome.harvest); the map's carcass takes it there (slices/bohemia_carcass.js __THE_HARVEST__: the kill
+     butchered at once, the plan's cuts and hides in the bag, the minutes off the clock), before the save that commits the fight.
+     The men who would not touch the tarp remember it (rule 648(d), engine/bohemia_mood.js hit, records/target/bb/harvest.json
+     people.mood_refused); nothing of it is written before this moment, and this moment is still under the fight's record. ==== */
+  try{ var HVp = SPOILS.harvest; SPOILS.harvest = null; window.__HARVEST_HANDED = null;
+    if(HVp && NF.over && NF.over.victory){ NF.over.harvest = HVp; window.__HARVEST_HANDED = { at: Date.now(), plan: HVp };
+      if(HVp.people && Array.isArray(HVp.refuse) && HVp.refuse.length && window.BohemiaMood){ var cfH = document.getElementById('cityFrame'), BHd = null;
+        try{ BHd = cfH && cfH.contentWindow && cfH.contentWindow.BohemiaCarcass && cfH.contentWindow.BohemiaCarcass.harvestData ? cfH.contentWindow.BohemiaCarcass.harvestData() : null; }catch(_e){}
+        var mv = BHd && BHd.people && BHd.people.mood_refused ? (BHd.people.mood_refused.value != null ? BHd.people.mood_refused.value : BHd.people.mood_refused) : -6, why = BHd && BHd.people && BHd.people.mood_why ? (BHd.people.mood_why.value || BHd.people.mood_why) : 'the tarp';
+        BohemiaMood.hit(HVp.refuse.map(function(n){ return { name: n }; }), mv, why, NF.day | 0); window.__HARVEST_HANDED.mood = { who: HVp.refuse.slice(), d: mv, why: why }; } } }catch(_e){ window.__HARVEST_ERR = String(_e && _e.message || _e); }
+  /* ==== end __THE_HARVEST__ ==== */
   var ok = cityFightHome(NF.over); NF.homeWall = Date.now();
   /* SAVE ONE 12/14 (VAMILY rule 646(d), ask row 1180): the fight counts in ONE step once the map is on the glass again and has saved what
      it left; engine/bohemia_fight_start.js home() watches for that and commits. Until then a refresh redoes the fight. */

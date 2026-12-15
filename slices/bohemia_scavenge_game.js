@@ -72,9 +72,14 @@
   function dirt(t) { return openTile(t) && !(t.luma != null && t.luma < ASPHALT); }
   var N4 = [[0, 1], [1, 0], [0, -1], [-1, 0]];
   var N8 = N4.concat([[1, 1], [1, -1], [-1, 1], [-1, -1]]);
+  /* __EVERY_MAN_ON_THE_GROUND__ (SCAVENGE THREE 12/15, ask row 1179; Paolo on his laptop: 'one of my guys are invisible on this shit',
+     one of his men stood on the rooftops): the board is drawn flat, the men over it, so a man on a tile whose southern neighbour is a
+     roof or a raised tile has that house painted under his feet (a roof is lifted up to 0.8 of a row, ours.roof_storeys rise) and he
+     reads as standing ON it. A man is only ever stood on open ground with nothing raised in front of him. */
+  function groundFront(board, X, Y) { var f = at(board, X, Y + 1); return !(f && (f.lvl > 0 || f.roof)); }
   function standBeside(board, x, y, near) {
     var best = null;
-    N4.forEach(function (d) { var X = x + d[0], Y = y + d[1], t = at(board, X, Y); if (!openTile(t)) return;
+    N4.forEach(function (d) { var X = x + d[0], Y = y + d[1], t = at(board, X, Y); if (!openTile(t) || !groundFront(board, X, Y)) return;
       var k = Math.abs(X - near.x) + Math.abs(Y - near.y) + (d[1] === 1 ? -0.5 : 0);   /* the front (south, toward the camera) first */
       if (!best || k < best.k) best = { x: X, y: Y, k: k }; });
     return best;
@@ -90,7 +95,7 @@
         if (sd) out.house.push({ kind: 'house', x: x, y: y, sx: sd.x, sy: sd.y });
       } else if (carAt(t)) {
         var s2 = standBeside(board, x, y, near); if (s2) out.car.push({ kind: 'car', x: x, y: y, sx: s2.x, sy: s2.y });
-      } else if (dirt(t)) {
+      } else if (dirt(t) && groundFront(board, x, y)) {   /* __EVERY_MAN_ON_THE_GROUND__: a heap he digs at is never under a house's front */
         var byHouse = false, byCar = false;
         N8.forEach(function (d) { var u = at(board, x + d[0], y + d[1]); if (houseAt(u)) byHouse = true; if (carAt(u)) byCar = true; });
         /* in a built block: the yards by the houses and the rough lots; on open land (no house on the board), any dirt */
@@ -284,7 +289,7 @@
     MAX_SPOTS: MAX_SPOTS, FINDS: FINDS, ZONE_WORD: ZONE_WORD, TAP_WORD: TAP_WORD, CUE: CUE,
     BPM: BPM, BEAT_MS: BEAT_MS, RIDE_BEATS: RIDE_BEATS, WINDOW: WINDOW, RELEASE_SLACK: RELEASE_SLACK, FIRST_SLACK: FIRST_SLACK, POINTS: POINTS, STRAY_COST: STRAY_COST,
     SHARE: SHARE, LAG: LAG, COMBO_STEPS: COMBO_STEPS, PHRASES: PHRASES, SONG: SONG, REGISTER: REGISTER,
-    candidates: candidates, spots: spots, dirt: dirt, houseAt: houseAt, LAND: LAND, ASPHALT: ASPHALT, centroid: centroid, carAt: carAt, openTile: openTile, rng: rng,
+    candidates: candidates, spots: spots, dirt: dirt, houseAt: houseAt, LAND: LAND, ASPHALT: ASPHALT, centroid: centroid, carAt: carAt, openTile: openTile, groundFront: groundFront, rng: rng,
     melody: melody, phrase: phrase, beadAt: beadAt, span: span, angleOf: angleOf, judge: judge, windowsMs: windowsMs, slackOf: slackOf, match: match, score: score,
     lagOf: lagOf, comboStep: comboStep, findOf: findOf, result: result
   };

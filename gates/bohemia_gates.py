@@ -11524,6 +11524,17 @@ GATES = [
      "of rubble on open ground; B planted, the block's board will not bake: the same ground with no map cell; W planted, the bake made while he read runs out after the press: his own block's board again; Z picked clean: drawn clean, "
      "the button's face says when, a press opens no game and YOU (his face) says empty AND when, the days pass and the game opens again. "
      "About 12 min (--size one of the three, --towns N)", True),
+    ('THE SCAVENGE SCREEN IS CLEAN', ['node', 'gates/the_scavenge_screen_is_clean_gate.js'],
+     "SCAVENGE THREE gate, 12/15, ask rows 1178 and 1179 (PAOLO 12/15, his phone: 'look at this ai horeshit slop on the phone bro!!!! ur "
+     "leaking ai slop man wtffff', three dots and X2, HOUSE 0 / GROUND 0 / CAR 1, things over LEAVE; his laptop: 'look at how fucking one of my "
+     "guys are invisible on this shit bro wtf!!!', a man not drawn, one giant on the roofs). From his late save (day 52, twelve men) at the three "
+     "sizes of standing screen law 17 (390x844, 844x390, 1920x1080, a mouse on the laptop), every camp's lot searched with a real finger: M every "
+     "man the board dealt is drawn, each seen on the glass by his own pixels (the canvas read with him and with only him left out), whole and "
+     "clear of the phone, on open ground with nothing raised in front of him, at the fight's own size (1.8 rows of his ground, never under 49 "
+     "points, within the 6 percent whole-pixel snap); P spots played until FOUND holds three: no picture over a key or out of its box, LEAVE the "
+     "thing under a finger at its middle, every row in words, no bare number, no strip. Planted (upright and the laptop): a find over LEAVE, a "
+     "row of a word and a bare number, the strip back, a man taken off, a man with no drawing, a man behind a house, the fixed 100 point man on "
+     "the laptop: each red. About 12 min (--size one of the three, --towns N)", True),
     ('SEARCH THE LOT ANSWERS', ['node', 'gates/search_the_lot_answers_gate.js'],
      "TOWN FIX gate, 11/9, VAMILY rule 438(b) (ask line 524; PAOLO 11/8: 'I pressed search the lot, it says it'll take four hours, I press it and "
      "nothing happens'). MEASURED BEFORE: 8 of the demo's 14 places had a grey, dead lot from the first second (a park, a school, a prison under the "
@@ -12198,6 +12209,15 @@ GATES = [
      "X1 no two touch (6 q across the same way, 3 q between blocks); X2 only where a real street crosses a real street; X3 none beside the "
      "freeway; X4 95% of the grid's four-ways carry all four; X5a no kerbed island in the middle of the asphalt, X5b every zebra in line "
      "with its kerbs; X6 the lanes coming in stop at a bar; X7 PLANTED the old painting caught; X8 nothing threw. About 6 minutes", True),
+    ('THE SPAGHETTI BOWL', ['node', 'gates/the_spaghetti_bowl_gate.js'],
+     "BOWL ONE gate, 12/15, VAMILY rule 649(a), ask row 1185 (Paolo 12/15: 'on the map, the spaghetti bowl looks like fucking dog shit, "
+     "bro... It really looks bad. So it can't look bad.'). Record records/BOHEMIA_BOWL_ONE_THE_SPAGHETTI_BOWL_12_15_26.md. MEASURED before: "
+     "the interchange's four corner blocks were painted as four freeway bends (flat discs, 79% deck), its middle one raised slab, its loops "
+     "thin walls read as stairs; three levels. Paints the valley's interchange and two blocks round it at 96 texels a block and reads the "
+     "painter's own heights and parts: B1 vbBowls finds every interchange block as one bowl with its arms; B2 five levels or more, the top "
+     "flyover 2.3x the arms' deck; B3 each corner block ramps over open ground (12 to 50% deck, never a disc); B4 the arms' lanes meet it at "
+     "one height; B5 the same bowl from another tile's corner, texel for texel; B6 all its blocks the bowl's, a slot and columns under it; "
+     "B7 one flyover fallen, its slab in pieces below; B8 PLANTED the old knot (bowls withheld) caught; B9 nothing threw. About 2 minutes", True),
     ('THE LAPTOP IS HELD LIKE THE PHONE', ['node', 'gates/the_laptop_is_held_like_the_phone_gate.js'],
      "WIDE ONE gate, 12/14, standing screen law 17, ask rows 1172 and 1174(a), the coordinator's eyes 12/13 round three L1 to L4 "
      "(records/BOHEMIA_WIDE_ONE_EVERY_SCREEN_ON_THE_LAPTOP_12_14_26.md). MEASURED before on his 1917 x 863: the phone 155 x 345, its words "
@@ -12214,6 +12234,16 @@ GATES = [
      "his lead in the town, a real tap opens the talk at once and he walks, he stops beside the keeper facing him, no leg on a building and "
      "no turn past an eighth, W5 a sheet the whole glass tall leaves the town put (no band; a sheet with room above it still slides the "
      "town up), a finger on a man in the crowd, the company's lead without YOU, nothing threw. Green 8/0 on 12/14. About 2 min", True),
+    ('THE HARVEST', ['node', 'gates/the_harvest_gate.js'],
+     "HARVEST ONE gate, 12/15, VAMILY rule 648, ask row 1184, with rules 388, 522 and 646 (PAOLO 12/15: 'maybe there could be like a harvest "
+     "meat button... make it awesome and don't give me ugly ass UI'). MEASURED before: the end screen had LOOT ALL, MAKE CAMP and LEAVE; the "
+     "kill went on the map only once he was home. HOLDS on the end screen, upright: H1 HARVEST beside LOOT ALL only when something living died "
+     "(not machines and kids, not a lost fight, not a beast that ran); H2 the tape plays bleed, open, skin, quarter, cool a step every 1,000 ms "
+     "within 350, drawn and moving, each said by his man, no SKIP the first time, SKIP once the map kept one; H3 the cuts in YOUR STASH with a "
+     "day on their clock and the hide, HARVESTED in place, the minutes in the strip; H4 nothing written on the end screen; H5 'And them?', THEM "
+     "TOO puts sacks in, LEAVE THEM none. In the game from his late save: H6 at the map the cuts and hide in the stash, the clock the fight's "
+     "hour plus the harvest's minutes, the kill gone; H7 a refresh on the end screen after the harvest keeps no cut and hands the fight again. "
+     "PLANTED --plant=button|scene|save|clock each turns its leg red. Record records/BOHEMIA_HARVEST_ONE_THE_HARVEST_12_15_26.md. About 3 min", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).
