@@ -154,6 +154,14 @@
       names.sort(function (a, b) { return (placesOf[a] - placesOf[b]) || (all[a].length - all[b].length) || (a < b ? -1 : 1); });
 
     var placed = [], taken = {}, bases = {}, relaxed = [];
+    /* A PINNED SEAT (BOWL ONE 12/15, VAMILY rule 649(b): 'whatever settlement is in [the spaghetti bowl], I think it might lean more towards
+       caravans'): opts.pin { Faction: { x, y, kind, why } } stands that faction there FIRST, so every other seat keeps its distance from
+       it as from any; a game makes the pin only when it was begun after the rule (the page's boot keeps that with the code) */
+    var pin = opts.pin || {};
+    for (var pf in pin) { if (!Object.prototype.hasOwnProperty.call(pin, pf) || !all[pf] || !pin[pf]) continue;
+      var pp = { x: pin[pf].x | 0, y: pin[pf].y | 0, kind: pin[pf].kind || null };
+      taken[pp.x + ',' + pp.y] = 1; placed.push(pp);
+      bases[pf] = { x: pp.x, y: pp.y, kind: pp.kind, why: pin[pf].why || 'pinned', sites: all[pf].length, places: placesOf[pf] || 0, place: pp.kind ? pp.kind + '#pin' : null, pinned: true }; }
     var cheb = function (a, b) { return Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y)); };
     var inland = function (s) { return s.x >= inset && s.y >= inset && s.x <= size - 1 - inset && s.y <= size - 1 - inset; };
     var apart = function (s, m) { for (var j = 0; j < placed.length; j++) if (cheb(s, placed[j]) < m) return false; return true; };
@@ -166,6 +174,7 @@
     var c = String(code || '');
     for (var ni = 0; ni < names.length; ni++) {
       f = names[ni];
+      if (bases[f] && bases[f].pinned) continue;   /* stood first, by its pin */
       var R = rng(hash(c + ':base:' + f)), list = all[f], pick = null, why = null;
       for (var t = 0; t < tiers.length && !pick; t++) {
         /* the places with a block that passes, each weighed once: its kind's weight times its busiest passing block's town */

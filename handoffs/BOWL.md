@@ -25,6 +25,10 @@ NEXT, IN THIS ORDER:
 (c, done) ask row 1186: every town whose map cell touches a freeway shows decks, pillars and ramps at the top-left and bottom-right corners
     of its settlement screen (slices/BOHEMIA_SETTLEMENT_SCREEN.html, drawn like NEON ONE's pieces: a module called in draw()), its shade
     over the town, at 390 x 844, 844 x 390 and 1920 x 1080; the gate grows a leg for it (corner decks at three sizes, planted red).
-(b) rule 649(b), decided in the record s4: a NEW game's Caravans stand beside the bowl (kept with the code like the map's turn; an old
-    game keeps its bases); their yard of parked rigs under the flyovers nearest the town.
+(b, done) STEP 3 SHIPPED: BUILD 12/15h - THE CARAVANS BY THE BOWL: the mark 'bohemia.world.bowl.v1' kept with a new game's code (the seed
+    block's boot, tools/bohemia_world_seed_patch.py), place() opts.pin (engine/bohemia_world_seed.js), worldBowlPin, the yard (vbBowls
+    yard, vbFwBowl ground). Gate D1 to D5 (--caravans-only). A NEW VALLEY EVERY GAME 26/8 the same with and without (quarantined).
+ALL THREE PARTS OF RULE 649 ARE BUILT. NEXT ONLY IF ASKED: the other knots where two freeways cross without an interchange still paint
+    with the old knot (vbFwKnot's own branch); the bowl's night could light its high masts; the town screen's corners could carry a
+    third piece for a town on two freeways.
 TAB: RUN (the map, the interchange; a town by the freeway).

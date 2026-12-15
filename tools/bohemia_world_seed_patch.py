@@ -24,7 +24,7 @@ BOOT = r"""
    localStorage 'bohemia.world.v1' {code} is saved with the game; 'bohemia.world.next.v1' is a code he typed on the
    new-game screen, waiting for this boot; 'bohemia.world.bench.v1' lets a checker's bench (the dark lifted) walk a
    seeded valley, else the bench keeps the old one. A game saved before the seed keeps the old valley. */
-var WORLD_SEED = '', WORLD_SEED_FROM = 'bench';
+var WORLD_SEED = '', WORLD_SEED_FROM = 'bench', WORLD_BOWL = false;
 (function(){
   var KEY = 'bohemia.world.v1', NEXT = 'bohemia.world.next.v1', BENCH = 'bohemia.world.bench.v1', DEAD = '{"bohemia":"DEAD"}';
   var ls = function(k){ try { return localStorage.getItem(k); } catch (_e) { return null; } };
@@ -47,6 +47,14 @@ var WORLD_SEED = '', WORLD_SEED_FROM = 'bench';
   if (r.from === 'typed' || r.from === 'rolled') {
     try { localStorage.setItem(KEY, JSON.stringify({ v: 1, code: WORLD_SEED, from: r.from, at: Date.now() })); } catch (_e) {}
   }
+  /* THE CARAVANS BY THE BOWL (BOWL ONE 12/15, VAMILY rule 649(b)): a game begun from now keeps a mark with its code, and only a game
+     with the mark stands its Caravans beside the valley's interchange (worldBowlPin); a game begun before keeps its seats. The bench
+     walks it only when asked ('bohemia.world.bench.bowl' = '1'). */
+  try { var BOWL = 'bohemia.world.bowl.v1';
+    if (r.from === 'typed' || r.from === 'rolled') { localStorage.setItem(BOWL, JSON.stringify({ v: 1, code: WORLD_SEED, at: Date.now() })); WORLD_BOWL = true; }
+    else if (r.from === 'saved') { var bw = JSON.parse(ls(BOWL) || 'null'); WORLD_BOWL = !!(bw && bw.code === WORLD_SEED); }
+    else if (r.from === 'bench') WORLD_BOWL = !!WORLD_SEED && ls('bohemia.world.bench.bowl') === '1';
+  } catch (_e) { WORLD_BOWL = false; }
   try { localStorage.removeItem(NEXT); } catch (_e) {}
   try { window.WORLD_SEED = WORLD_SEED; window.__WORLD_SEED = { code: WORLD_SEED, shown: BohemiaWorldSeed.show(WORLD_SEED), from: WORLD_SEED_FROM, live: live }; } catch (_e) {}
 })();
@@ -58,11 +66,30 @@ function worldBases(){
   try {
     var ds = BohemiaTowns.districtsOf(om, BohemiaCityEdit.cat);
     if (!ds || !ds.length) return null;
-    var P = BohemiaWorldSeed.place(ds, WORLD_SEED, { classic: (typeof CT_BASES_BAKED !== 'undefined') ? CT_BASES_BAKED : null, n: om.n | 0 });
+    var pin = null; try { var bp = WORLD_BOWL ? worldBowlPin(ds) : null; if (bp) pin = { Caravans: bp }; } catch (_e) { pin = null; }
+    var P = BohemiaWorldSeed.place(ds, WORLD_SEED, { classic: (typeof CT_BASES_BAKED !== 'undefined') ? CT_BASES_BAKED : null, n: om.n | 0, pin: pin });
     if (!P || !P.bases) return null;
-    WORLD_BASES = P; window.__WORLD_BASES = P;
+    P.bowl = !!pin; WORLD_BASES = P; window.__WORLD_BASES = P;
     return P.bases;
   } catch (_e) { return null; }
+}
+/* __THE_SPAGHETTI_BOWL__ (BOWL ONE 12/15, VAMILY rule 649(b): 'whatever settlement is in, I think it might lean more towards caravans... Make
+   sure the generation of that shit is like decent'): where a marked game's Caravans stand: a town block beside the valley's interchange,
+   one to three blocks off it (its ground under and beside the decks, never on them: the town painter never paints a freeway block), their
+   own kinds first (a truck stop, a terminal, the warehouses, a yard, a swap meet: a caravan's road is the freeway), two blocks off before
+   one or three, one roll of the code among the equals; null when the valley has no interchange or no town block beside it */
+function worldBowlPin(ds){
+  var N = om.n, x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1, x, y;
+  for (y = 0; y < N; y++) for (x = 0; x < N; x++) { var t = om.at(x, y); if (t && t.district === 'interchange') { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+  if (x1 < 0) return null;
+  var F = (BohemiaWorldSeed.data() || {}).factions || {}, K = (F.Caravans && F.Caravans.kinds) || {}, best = null, bs = -1;
+  var fw = function (a, b){ var t = om.at(a, b); return !!(t && /^(freeway|beltway|interchange)$/.test(t.district)); };
+  for (var i = 0; i < (ds || []).length; i++) { var d = ds[i]; if (!d) continue;
+    var dx = d.x != null ? d.x : (d.pos && d.pos[0]), dy = d.y != null ? d.y : (d.pos && d.pos[1]); if (dx == null || dy == null || fw(dx, dy)) continue;
+    var ch = Math.max(x0 - dx, dx - x1, y0 - dy, dy - y1, 0); if (ch < 1 || ch > 3) continue;
+    var sc = (+K[d.kind] || 0) * 10 + (ch === 2 ? 6 : ch === 1 ? 4 : 2) + (BohemiaWorldSeed.hash(WORLD_SEED + ':bowl:' + dx + ',' + dy) >>> 0) / 4294967296;
+    if (sc > bs) { bs = sc; best = { x: dx | 0, y: dy | 0, kind: d.kind || null, why: 'beside the bowl (rule 649(b)): a caravan\'s road is the freeway' }; } }
+  return best;
 }
 """
 

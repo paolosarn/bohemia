@@ -33,7 +33,12 @@
      C4  BY NIGHT TOO: the night pieces drawn, and the lamp's pool on the glass
      C5  A TOWN BY NO FREEWAY WEARS NONE
      C6  PLANTED: the screen that does not hear the map's word (fw withheld) draws none, and C2 would catch it
-   node gates/the_spaghetti_bowl_gate.js [--measure] [--corners-only] [--bowl-only]   (--measure prints the counts and passes)
+   AND THE TOWN IN IT LEANS CARAVANS (rule 649(b)), on a seeded bench (code K7QM9X) with and without the mark a new game keeps:
+     D1  a marked game's Caravans stand beside the bowl: one to three blocks off its box, never on a freeway block, pinned
+     D2  an unmarked game (begun before the rule) keeps its seat: the placer's own answer for the code without the pin
+     D3  their yard: the bowl's corner nearest them holds rigs parked on the dirt (the painter's texels, at 96 a block)
+     D4  PLANTED: the unmarked game is caught by D1
+   node gates/the_spaghetti_bowl_gate.js [--measure] [--corners-only] [--bowl-only] [--caravans-only]   (--measure prints the counts and passes)
    ============================================================================ */
 'use strict';
 const path = require('path');
@@ -135,10 +140,45 @@ async function cornersOn(profile) {
   try { if (d) await d.close(); } catch (e) {}
   return out;
 }
+/* the Caravans by the bowl: a seeded bench, with the mark a new game keeps or without it */
+async function caravansOn(mark) {
+  const out = { mark, errs: [] }; let d = null;
+  try {
+    const arm = "try{localStorage.setItem('bohemia.world.bench.v1','K7QM9X');" + (mark ? "localStorage.setItem('bohemia.world.bench.bowl','1');" : "localStorage.removeItem('bohemia.world.bench.bowl');") + "}catch(e){}";
+    d = await open({ fog: false, engage: false, arm });
+    const fr = d.fr; d.page.on('pageerror', e => out.errs.push(String(e).slice(0, 160)));
+    await fr.waitForFunction(() => typeof ctBases === 'function' && ctBases() && typeof vbBowls === 'function', null, { timeout: 180000 });
+    Object.assign(out, await fr.evaluate(() => {
+      const B = ctBases(), C = B.Caravans, bw = vbBowls()[0], N = om.n, t = om.at(C.x, C.y);
+      const ds = BohemiaTowns.districtsOf(om, BohemiaCityEdit.cat), P0 = BohemiaWorldSeed.place(ds, WORLD_SEED, { classic: CT_BASES_BAKED, n: N });
+      const r = { code: WORLD_SEED, marked: WORLD_BOWL, car: { x: C.x, y: C.y, kind: C.kind, pinned: !!C.pinned }, onFreeway: !!(t && /^(freeway|beltway|interchange)$/.test(t.district)),
+        off: bw ? Math.max(bw.x0 - C.x, C.x - bw.x1, bw.y0 - C.y, C.y - bw.y1, 0) : -1, unpinned: P0.bases.Caravans ? { x: P0.bases.Caravans.x, y: P0.bases.Caravans.y } : null, yard: bw ? bw.yard : -2, trailers: 0 };
+      if (bw && bw.yard >= 0) {   /* the painter's own texels of the yard's corner block */
+        const S = 96, bx = bw.yard & 1 ? bw.x1 : bw.x0, by = bw.yard >> 1 ? bw.y1 : bw.y0, inp = vbBoxInput(bx - 1, by - 1, 3, S); inp.coli = 1; const c = vbCityCore(inp), Tt = Math.round(S / 12) / 2 * ((VB_TALL && VB_TALL.freeway) || 3);
+        for (let v = S; v < 2 * S; v++) for (let u = S; u < 2 * S; u++) { const o = v * c.P + u, ci = c.coli[o], cl = ci < 0 ? -1 : (ci % 512) >> 4, h = c.hs[o];
+          if (cl === VB_CLASS.freeway && h > 0.6 * Tt && h < 1.2 * Tt) r.trailers++; } }
+      return r; }));
+  } catch (e) { out.fail = String(e && e.message || e).slice(0, 300); }
+  try { if (d) await d.close(); } catch (e) {}
+  return out;
+}
 const covers = (r, c) => { if (!r || !r.drew) return false; const p = r.drew.find(q => q.corner === c); if (!p) return false;
   return c === 'tl' ? (p.x <= 1 && p.y <= 1 && p.x + p.w >= 80 && p.y + p.h >= 80) : (p.x <= r.W - 80 && p.y <= r.H - 80 && p.x + p.w >= r.W - 1 && p.y + p.h >= r.H - 1); };
 
+const CARAVANS_ONLY = process.argv.includes('--caravans-only');
 (async () => {
+  if (!BOWL_ONLY && !CORNERS_ONLY) {
+    const M = await caravansOn(true), U = await caravansOn(false);
+    if (MEASURE) console.log(JSON.stringify({ marked: M, unmarked: U }));
+    ok('D1 a new game\'s Caravans stand beside the bowl: ' + (M.car ? M.car.kind + ' at ' + M.car.x + ',' + M.car.y + ', ' + M.off + ' blocks off it' + (M.onFreeway ? ', ON THE FREEWAY' : '') + (M.car.pinned ? ', pinned' : '') : M.fail),
+       !!M.car && M.marked && M.off >= 1 && M.off <= 3 && !M.onFreeway && M.car.pinned);
+    ok('D2 a game begun before keeps its seat: ' + (U.car ? U.car.x + ',' + U.car.y + ' (the placer without the pin: ' + JSON.stringify(U.unpinned) + ')' : U.fail),
+       !!U.car && !U.marked && !!U.unpinned && U.car.x === U.unpinned.x && U.car.y === U.unpinned.y && !U.car.pinned);
+    ok('D3 their yard under the flyovers: the corner ' + M.yard + ' of the bowl holds ' + M.trailers + ' texels of parked rigs (at least 300)', M.yard >= 0 && M.trailers >= 300);
+    ok('D4 PLANTED, the unmarked game (' + (U.car ? U.off + ' blocks off the bowl' : '-') + ') is caught by D1', !!U.car && !(U.marked && U.off >= 1 && U.off <= 3 && !U.onFreeway && U.car.pinned));
+    ok('D5 nothing threw' + ((M.errs.concat(U.errs)).length ? ': ' + M.errs.concat(U.errs)[0] : ''), !M.errs.concat(U.errs).length);
+    if (CARAVANS_ONLY) return done();
+  }
   if (!BOWL_ONLY) {
     for (const [gn, prof] of GLASS) {
       const O = await cornersOn(prof);

@@ -126,7 +126,7 @@ NEON ONE's pieces), by day and by night, their shade caught on the ground under 
 - The slip ramp I first modelled under the mainline ran across the shop fronts (the clinic, the barber): cut; the mainline itself comes
   down off its viaduct instead, so the corner holds a deck, a ramp and its pillars and never reaches past his yellow.
 
-## s4. STEP 3: THE TOWN IN THE BOWL LEANS CARAVANS (rule 649(b)) -- decided, next
+## s4. STEP 3: THE TOWN IN THE BOWL LEANS CARAVANS (rule 649(b), BUILD 12/15h)
 
 MEASURED: on his late save no town stands at the bowl (the nearest, REDS, is 9 blocks west). The fourteen seats are placed from the
 campaign's code (engine/bohemia_world_seed.js, records/target/bb/world_seed.json): the Caravans stand on a truck stop, a terminal, the
@@ -135,3 +135,21 @@ DECIDED (realism first: a truck stop at an interchange is the most real thing in
 blocks beside the bowl, under and beside its decks, never on them (the town painter never paints a freeway block); a game already begun
 keeps where its Caravans stand (its key is kept with the code, like the map's turn). The infield under the decks nearest the town is
 their yard: trailers and rigs parked under the flyovers.
+
+BUILT (BUILD 12/15h):
+- THE MARK: a game begun from now (a typed or rolled code) keeps 'bohemia.world.bowl.v1' {code} beside its code; a saved game reads it
+  back; a game begun before has none and keeps every seat where it stood; the bench walks it only when asked ('bohemia.world.bench.bowl').
+  Written in the seed block's boot (tools/bohemia_world_seed_patch.py, re-run; never hand-edited in the page).
+- THE PIN: engine/bohemia_world_seed.js place() takes opts.pin and stands a pinned seat FIRST, so every other seat keeps its distance
+  from it (min_apart) as from any; without a pin it is the same placer, seat for seat. worldBowlPin picks the Caravans' block: a town
+  block one to three blocks off the interchange's box, never a freeway block, their own kinds first (truck stop, terminal, warehouses,
+  yard, swap meet), two blocks off before one or three, one roll of the code among equals. Their town's ground is painted under and
+  beside the decks, never on them (the town painter never paints a freeway block).
+- THE YARD: the bowl's corner nearest their seat (vbBowls yard) holds rigs parked in rows on the dirt under the flyovers.
+- On a seeded bench (code K7QM9X): marked, the Caravans stand on a warehouse at 53,24, two blocks south of the bowl, its yard the bowl's
+  south-east corner (700 texels of parked rigs at 96 a block); unmarked, the same code keeps them on the terminal at 55,64, the placer's
+  own answer without the pin. Pictures: records/target/bowl1/CARAVANS_BY_THE_BOWL_city.jpg and _close.jpg.
+- Gate THE SPAGHETTI BOWL D1 to D5 5/0 (D4 planted: the unmarked game caught by D1). A NEW VALLEY EVERY GAME 26/8 with and without
+  this change (the same eight reds on main: N2, N5, N6 x4, N7 x2; on the quarantine list as LOAD); its N7 compares the game's seats
+  with the game's own seeded list, which now carries the pin, so it reads a marked game right.
+
