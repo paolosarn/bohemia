@@ -1,6 +1,6 @@
 # GRIP (ask row 1225) -- written only by this lane, newest first
 
-GRIP ONE: 12/15 -- BUILD 12/15zb - THE WEAPON IS IN HIS HANDS, BUILT, NOT YET SEEN. Ask row 1225 (a bug of VAMILY rule 149 TWO HANDS and
+GRIP ONE: 12/15 -- BUILD 12/15zm - THE WEAPON IS IN HIS HANDS, BUILT, NOT YET SEEN. Ask row 1225 (a bug of VAMILY rule 149 TWO HANDS and
 rule 177; Paolo 12/15: 'just like all the weapons arent connected to hands and stuff and the two handed weapons m not seeing two handed
 animations man its atrocious'). Record: records/BOHEMIA_GRIP_ONE_THE_WEAPON_IN_HIS_HANDS_12_15_26.md.
 THE RULER: tools/bohemia_grip_one_the_hands.py -> slices/rig_hold/grip_hands.json (both fists of the rig's man on every key of the 34

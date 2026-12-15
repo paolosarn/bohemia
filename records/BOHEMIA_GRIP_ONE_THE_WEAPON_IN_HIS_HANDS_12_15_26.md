@@ -82,7 +82,7 @@ THE CAUSE, four things:
 - Plants: window.__GRIP_OLD (the way it was), window.__GRIP_PLANT_PX (every borrowed layer that many pixels off his fist).
 - No VOTE card (rule 580: a fix, not his look or sound choice).
 
-## s4 After (BUILD 12/15zb - THE WEAPON IS IN HIS HANDS)
+## s4 After (BUILD 12/15zm - THE WEAPON IS IN HIS HANDS)
 
 THE SAME FIGHT, laptop 1920 x 1080, 30 s on AUTO, the road's men in the enemy types (records in the session's scratch, numbers here):
 
@@ -101,25 +101,35 @@ THE SAME FIGHT, laptop 1920 x 1080, 30 s on AUTO, the road's men in the enemy ty
 | snub revolver | 0.52 | 0.9 | - |
 | the zip gun, the switched pistol ('dagger' row) | 0.48 | 2.4 | 2004/2004 |
 
-THE BENCH (tools/bohemia_grip_one_the_bench.js: the fight's own drawing code, one man on a clean square, every facing and every move;
-16 cases: the three kinds of man with every weapon kind), laptop: every case within 4.2 art px before the hurt's keys; two hands on every
-two-handed key but the hurt's; the way it was 48.9 to 74.4 px worst on the enemy types' two-handers, 0 of 64 keys in both hands.
+THE OTHER TWO GLASSES, the same fight, 30 s on AUTO (17 weapon kinds each; on the phone upright one art px is 0.5 CSS px, sideways
+about the same, on the laptop 1.27):
 
-The other two glasses (the same fight at 390 x 844 and 844 x 390) and the gate's numbers are in s6.
+| glass | the way it was: worst gap, worst kinds (mean) | two-handed draws in both hands | now: worst gap | both hands |
+|---|---|---|---|---|
+| phone upright 390 x 844 | 41.1 art px; riot shield 28.0, bow 17.4, sledge 10.2 | 2,189 of 3,965 | 1.8 | 4,071 of 4,126 (the rest the hurt's keys) |
+| phone sideways 844 x 390 | 32.6; bow 23.6, riot shield 16.5, pike 8.4 | 1,081 of 1,559 | 2.4 | 1,887 of 1,913 |
+| laptop 1920 x 1080 | 36.5; riot shield 31.8, bow 17.4, long blade 16.2 | (s2) | 2.4 | as the table above |
+
+THE BENCH (tools/bohemia_grip_one_the_bench.js: the fight's own drawing code, one man on a clean square, every facing and every move;
+16 cases: the three kinds of man with every weapon kind; 1,139 weapon draws a glass): worst 2.9 art px on all three glasses; both hands
+on 576 of 576 two-handed keys (the hurt's apart); 0 of 1,024 cells where the weapon drawn alone touches nothing of his body. The way it
+was: worst 53.9, both hands on 189 of 544.
 
 ## s5 Pictures (records/target/grip_one/)
 
-- GRIP_ONE_BENCH_BEFORE_AFTER_*.png: the bench, the way it was beside now (the hired gun with a sledge, a runner with a greataxe, a
-  mechanic with a long blade, a church man with a greataxe, the water cutter's bow), every facing and every move.
+- GRIP_ONE_BENCH_BEFORE_AFTER_*.jpg: the bench, the way it was above now (the hired gun with a sledge, a mechanic with a long blade, a
+  church man with a greataxe, the water cutter's bow), stand, walk and the blow, every facing.
 - GRIP_ONE_THE_RULER_YOU.png: the rig's fists (red the right, blue the left) on his own fight sheet, eight facings, six keys.
-- GRIP_ONE_FIGHT_*.png: the real fight on each glass.
 
 ## s6 The gate: THE WEAPON IS IN HIS HANDS (gates/the_weapon_is_in_his_hands_gate.js)
 
 H1 the grip in his fist within 3 art px on the bench at each of the three glasses; H2 both hands on every two-handed key but the hurt's
 (and a gun's club at one tile); H3 the pixels alone: every weapon drawn by itself touches his body drawn by itself; H4 a real fight on AUTO
 from his late save: every kind's mean under 1 px, worst under 3, nothing laid on a bare idle; P1 planted __GRIP_OLD red; P2 planted six
-pixels off red. --quick: the laptop only, half the bench.
+pixels off red. --quick: the laptop only, half the bench. RAN on this build: 12 passed, 0 failed (H1 2.9 / 2.9 / 2.9 art px worst; H2
+576/576 each glass; H3 0 floating of 1,024; H4 17 kinds, none off, none laid on an idle; P1 worst 53.9, both hands 189/544; P2 6.5).
+OTHER GATES ON THIS TREE: THE THING IN HIS HAND 29/0, WHAT A MAN HOLDS 19/0, DEMO BUILD 25/0, EVERYBODY IDLES 39/2 (P1 the idles never
+rendered for the enemy types and bosses, R5 four rolled men's map stills: neither touches the fight's hands; not this lane's).
 
 ## s7 What is NOT done, named (the next line of this row)
 
