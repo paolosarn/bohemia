@@ -11329,6 +11329,18 @@ if(typeof module!=='undefined')module.exports=BOH_POWERGRID;
 <script src="../engine/bohemia_work.js"></script>
 <script src="../engine/bohemia_parties.js"></script>
 <script>
+/* __NO_CUSTOM_ON_HIS_SCREEN__ (CUSTOM ONE 12/15, ask rows 1214, 1215): THE ONE NAMER for a faction or town key in a line he reads (engine
+   BohemiaHome.sayFaction): his outfit's key says his company's name, else 'your place'; every other key is its own word. homeIsMine(k) lets a
+   line refuse what would be false about him (a stranger's caravan bound for his place). Defined in this early block on purpose: the
+   plates, the valley's news and the rent line run in the blocks below during boot; homeCompany (the last block) is asked inside a try */
+function homeMineKey(){ try { return window.BohemiaBetween && BohemiaBetween.mine ? BohemiaBetween.mine() : 'Custom'; } catch (_e) { return 'Custom'; } }
+function homeIsMine(k){ var m = homeMineKey(); try { if (window.BohemiaHome && BohemiaHome.isMine) return !!BohemiaHome.isMine(k, m); } catch (_e) {}
+  /* MEASURED: the map paints before engine/bohemia_home.js loads, and the first cut answered 'not his' then, so his place's plate read CUSTOM */
+  var a = String(k == null ? '' : k).toUpperCase().replace(/[\s_]/g, ''); return !!a && (a === 'CUSTOM' || a === String(m || '').toUpperCase().replace(/[\s_]/g, '')); }
+function homeSay(k, how){ if (k == null || k === '') return k; try { if (window.BohemiaHome && BohemiaHome.sayFaction) return BohemiaHome.sayFaction(k, { mine: homeMineKey(), company: homeCompany(), how: how }); } catch (_e) {}
+  if (!homeIsMine(k)) return how === 'up' ? String(k).toUpperCase() : String(k);
+  var co = null; try { co = homeCompany(); } catch (_e) {} if (co && !/^custom$/i.test(co)) return how === 'up' ? String(co).toUpperCase() : String(co);
+  return how === 'up' ? 'YOUR PLACE' : 'your place'; }   /* the namer's own words (home_base.json names.say_none), for the moment before it loads */
 /* ==== engine/bohemia_livingmap.js ==== */
 // BOHEMIA LIVING MAP — THE PARTIES WALK WITHOUT STANDING ON EACH OTHER, LEAVE PRINTS THAT FADE BY THE
 // HOUR, AND A TOWN'S GATE FILLS ON MARKET DAY
@@ -15215,7 +15227,7 @@ function partiesKeepClearStep(ps, kc){
   if(!id || !W) return;
   KEEP_CLEAR.said[id] = day;
   var p = null; for(var j = 0; j < ps.length; j++) if(ps[j] && ps[j].id === id){ p = ps[j]; break; }
-  var who = (p && p.from && p.from.faction ? p.from.faction + ' ' : '') + ((p && p.agenda) || '');
+  var who = (p && p.from && p.from.faction ? homeSay(p.from.faction) + ' ' : '') + ((p && p.agenda) || '');   /* __NO_CUSTOM_ON_HIS_SCREEN__ */
   try{ if(W.road) travelSay(String(W.road).replace('{who}', who)); }catch(_e){}
   try{ var TEN = window.BohemiaMaterials && BohemiaMaterials.ten, man = campSpeaker();
     if(PARTY_CHASE === id && W.man && TEN && TEN.say && man) TEN.say({ id: 'keepclear:' + id + ':' + day, kind: 'road', who: man, line: W.man, tag: W.tag || null, prio: 1, ttl: 14 }); }catch(_e){}
@@ -15335,11 +15347,12 @@ function partiesLine(){
      A name already ending in s takes the apostrophe alone. Caught by reading the
      real sentence on the real card, not by thinking about it. */
   var poss=function(nm){ return /s$/i.test(nm) ? nm+'’' : nm+'’s'; };
+  var __bf = homeSay(best.faction), __bt = best.toward ? homeSay(best.toward) : null;   /* __NO_CUSTOM_ON_HIS_SCREEN__ (CUSTOM ONE): his outfit by his company's name */
   var what = best.agenda==='crew'
-      ? (best.faction+' sent a crew onto '+(best.toward?poss(best.toward):'somebody else’s')+' ground')
+      ? (__bf+' sent a crew onto '+(__bt?poss(__bt):'somebody else’s')+' ground')
     : best.agenda==='caravan'
-      ? (best.faction+' got a caravan through'+(best.toward?' to '+best.toward:''))
-      : (best.faction+' put a patrol on its border'+(best.toward?' with '+best.toward:''));
+      ? (__bf+' got a caravan through'+(__bt?' to '+__bt:''))
+      : (__bf+' put a patrol on its border'+(__bt?' with '+__bt:''));
   var n=PARTIES_TODAY.length;
   return what+' ('+n+' '+(n===1?'party':'parties')+' moved in the valley today)';
 }
@@ -23199,7 +23212,7 @@ function partyGoing(p){
   try{ if(p.flee && KEEP_CLEAR.words && KEEP_CLEAR.words.plate) return KEEP_CLEAR.words.plate;   /* a weaker band keeping clear of him (BohemiaParties.shy) */
     var leg = BohemiaParties.legOf(p); if(leg === 'back') return 'GOING HOME';
     if(p.agenda === 'patrol'){ var __pw = null; try{ __pw = window.BohemiaGangPosts && BohemiaGangPosts.patrolWord(p); }catch(_e){} return __pw || 'ON THE BORDER'; }   /* WORLD 27: what the patrol is to him */
-    return 'TO ' + String(p.toward || (p.to && p.to.faction) || 'THE ROAD').toUpperCase(); }catch(_e){ return ''; }
+    var __tw = p.toward || (p.to && p.to.faction) || null; return 'TO ' + (__tw ? homeSay(__tw, 'up') : 'THE ROAD'); }catch(_e){ return ''; }   /* __NO_CUSTOM_ON_HIS_SCREEN__ (CUSTOM ONE): his place by his company's name, never the slot's id */
 }
 function partyById(id){ var ps = null; try{ ps = partiesAll(); }catch(_e){} if(!ps) return null; for(var i = 0; i < ps.length; i++) if(ps[i] && ps[i].id === id) return ps[i]; return null; }
 function partyTap(h){
@@ -24464,7 +24477,9 @@ function townWorkNews(name){
    stock stuff, like just say that altogether bro... that's a lot of writing to display on the map'): THE NAME ONLY. What came in since
    he was there (townNewSince, townPlateNews) is ONE small amber diamond after the name (slices/bohemia_map_says_less.js mark), and a tap
    on it says it in words. The line above is what it said. */
-function townPlateText(name){ return String(name).toUpperCase(); }
+function townPlateText(name){   /* __NO_CUSTOM_ON_HIS_SCREEN__ (CUSTOM ONE 12/15, measured in his late save: his planted place's plate was drawn 'CUSTOM'): his place by its title (rule 632(a)) */
+  if (homeIsMine(name)) { var T = null; try { T = homeTitle(); } catch (_e) { T = null; } return (T && T.title) || homeSay(name, 'up'); }   /* MEASURED: the map draws this plate during boot, before homeTitle's block loads */
+  return String(name).toUpperCase(); }
 function townPlateNews(name){ try { return townNewSince(name) || []; } catch (_e) { return []; } }
 /* UI SIX __THE_ROUND_READS__ (rule 504(a)(d), 506(b)): THE PHONE AT A GLANCE IN A TOWN. What the phone's top line says about the town he
    stands in, read off the same clock and the same board: a man (the hall), a pinned note (the board), a crate (the shops), each LIT when it
@@ -55147,6 +55162,7 @@ function ctRentHere(){
 /* the one line, in his own words, for a card with room for one. draft:true. */
 function ctRentLine(r){
   if(!r) return null;
+  if(homeIsMine(r.faction)) return null;   /* __NO_CUSTOM_ON_HIS_SCREEN__ (CUSTOM ONE): his own outfit's ground bills nobody, and 'Custom' is never said */
   var w=battWord(r.now);
   if(!r.now) return r.faction+' have not billed you for this ground yet';
   return r.faction+' want '+w+' tonight for the '+r.used
@@ -65953,7 +65969,7 @@ function ctVouchedHtml(){
   for(var k in bag){
     var v = bag[k];
     if(!v || !v.faction) continue;
-    rows.push({ faction:String(v.faction).toUpperCase(), day:v.day, lost:v.lost });
+    rows.push({ faction:homeSay(v.faction, 'up'), day:v.day, lost:v.lost });   /* __NO_CUSTOM_ON_HIS_SCREEN__ */
   }
   if(!rows.length) return '';
   rows.sort(function(a,b){ return (a.day|0)-(b.day|0); });
@@ -68717,7 +68733,7 @@ function ctSideCostWords(list){
      surface disagreeing with the number printed beside it. */
   return list.map(function(c){
     var m = (c.realMoved|0) > 0 ? '!' : (c.realMoved|0) < 0 ? '~' : '';
-    return c.faction + ' -' + c.lose + m;
+    return homeSay(c.faction) + ' -' + c.lose + m;   /* __NO_CUSTOM_ON_HIS_SCREEN__ */
   }).join(', ');
 }
 /* __CITY_BETWEEN__ -- AND WHY IT COST THAT MUCH.
@@ -68734,7 +68750,7 @@ function ctBentWhy(list){
     var k = c.faction + '|' + c.rel.label;
     if(said[k]) continue;
     said[k] = 1;
-    out.push(c.faction + ': ' + c.rel.word);
+    out.push(homeSay(c.faction) + ': ' + c.rel.word);   /* __NO_CUSTOM_ON_HIS_SCREEN__ */
   }
   return out.join('  ·  ');
 }
@@ -74943,7 +74959,7 @@ function homeGoIn(){ var r = homeRec(); if (!r || !r.planted) return false; try 
    cue to the screen that draws the plots (it owns them); nothing is drawn here */
 function homeCue(what, still){ var o = { what: String(what || ''), t: Math.round(performance.now()), sent: false }; HOME.cues = (HOME.cues || []).concat([o]).slice(-6);   /* read hook: BohemiaHomeMap.cues() */
   try { if (!homeFlowFacts().inside) { o.why = 'not inside'; return false; } LOOP.frame.contentWindow.postMessage({ type: 'BOHEMIA_HOME_CUE', what: o.what, still: !!still }, '*'); o.sent = true; return true; } catch (_e) { o.why = String(_e && _e.message || _e).slice(0, 80); return false; } }
-window.BohemiaHomeMap = { collect: homeCollect, stall: homeStallState, stallBuy: homeStallBuy, jobs: homeJobsNow, jobTake: homeJobTake, title: homeTitle, company: homeCompany, toured: homeToured, coolPut: homeCoolPut, coolTake: homeCoolTake, cool: homeCoolState, callAnswer: homeCallAnswer, call: homeCallState, townJobs: homeTownJobs, earnWhere: homeEarnWhere, placeBuild: homePlaceBuild, press: homePress, watch: homeWatch, train: homeTrain, trainedAll: homeTrainedAll, give: homeGive, bossGifts: homeBossGifts, state: homeState, plant: homePlant, rawSeat: homeRawSeat, plantAt: homePlantAt, payGoods: homePayGoods, morning: homeMorning, workers: homeWorkers, choose: homeChoose, rename: homeRename, go: homeGo, probe: homeProbe, offer: homeOffer, billNight: homeBillNight, rec: homeRec, label: homeLabel, grind: homeGrind, grinder: homeGrinderNow, grinderState: function(){ return grindReady() ? grindSt() : null; }, grinderShows: grindShows, grinderFight: grindFightHome,
+window.BohemiaHomeMap = { collect: homeCollect, stall: homeStallState, stallBuy: homeStallBuy, jobs: homeJobsNow, jobTake: homeJobTake, title: homeTitle, company: homeCompany, say: homeSay, isMine: homeIsMine, toured: homeToured, coolPut: homeCoolPut, coolTake: homeCoolTake, cool: homeCoolState, callAnswer: homeCallAnswer, call: homeCallState, townJobs: homeTownJobs, earnWhere: homeEarnWhere, placeBuild: homePlaceBuild, press: homePress, watch: homeWatch, train: homeTrain, trainedAll: homeTrainedAll, give: homeGive, bossGifts: homeBossGifts, state: homeState, plant: homePlant, rawSeat: homeRawSeat, plantAt: homePlantAt, payGoods: homePayGoods, morning: homeMorning, workers: homeWorkers, choose: homeChoose, rename: homeRename, go: homeGo, probe: homeProbe, offer: homeOffer, billNight: homeBillNight, rec: homeRec, label: homeLabel, grind: homeGrind, grinder: homeGrinderNow, grinderState: function(){ return grindReady() ? grindSt() : null; }, grinderShows: grindShows, grinderFight: grindFightHome,
   rank: function(id){ var R = homeRanks(); return id ? R[id] || null : R; }, rankUp: homeRankUp, rankSeen: homeRankSeen, store: homeStore, storeDrop: homeStoreDrop, storeTake: homeStoreTake, hoard: homeHoard, hoardTake: homeHoardTake, visit: homeVisit, rankEff: homeRankEff,   /* HOME BASE 10 (rule 611, 568, 584(c)) */
   gateAnswer: homeGateAnswer, kennelTake: homeKennelTake, memorialLeave: homeMemorialLeave, rebuilt: homeRebuilt, damageSeen: homeDamageSeen, tier: homeTier, raidResolve: homeRaidResolve, dogs: homeDogs, deadNames: homeDeadNames,   /* HOME BASE THIRTEEN (rule 633) */
   setLook: homeSetLook, lookOff: function(v){ HOME.lookOff = !!v; return HOME.lookOff; }, flowFacts: homeFlowFacts, goIn: homeGoIn, cue: homeCue, cues: function(){ return (HOME.cues || []).slice(); }, spots: homeSpots, screenOf: homeScreenOf, locks: homeLocks, lockFacts: homeLockFacts };   /* __THE_GRINDER__ (HOME BASE 3): grind, grinder (what the pile makes now), grinderState for gates; __HIS_PLACE_HIS_WAY__ (HOME BASE 5): setLook, and lookOff for the gate's planted legs only */

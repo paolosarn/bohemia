@@ -12397,6 +12397,18 @@ GATES = [
      "and the pick say nothing, the dog man and the vest man fight in the pit with neither and no LET GO, back in the Mob's town every "
      "accessory is on its man in every saved file, a road fight after has the dog on his belt. PLANTED: the fight without its guard, "
      "the shell's door and the pit's file as they stood (fe7879544), each red. About 2 min (20 s with --no-live)", False),
+    ('NO CUSTOM ON HIS SCREEN', ['node', 'gates/no_custom_on_his_screen_gate.js'],
+     "CUSTOM ONE 12/15, ask rows 1214 and 1215 (Paolo 12/15 over 'Hey! We're the Church delivery to Custom' from A CARAVANS DRIVER: "
+     "'church delivery to custom are you fucking insane' and 'think about all angles this shit happens at with the custom shit'). 'Custom' "
+     "is the code's key for his own outfit, never a word for his eyes, and a man who speaks for a party wears that party's people. Static: "
+     "the one namer (engine BohemiaHome.sayFaction: his company's name, else 'your place'); the valley's parties (his seat sends nothing, no "
+     "caravan bound for his place, every party line through the namer); the road's words (the speaker for a party takes {party_look} and "
+     "{party_up}; every key slot through the namer; the director refuses a card it cannot fill truthfully); the wiring (plates, the town "
+     "plate, the hover card, gang posts, camp map, envoys, the jobs' towns, the MUSIC row). Live from his late save in a seeded game: every "
+     "road event with a party of every outfit (his slot too) bound for every place, every party plate and town word, and EVERY STRING that "
+     "reached his screen across the map, every town and its presses, his planted place, every phone page and the whole road book: zero "
+     "'Custom', zero speakers for a party not of it; the namer off in the page is caught (planted live). --plant=namer|speaker|caravan each "
+     "red. --static for the node legs (1 s). Record records/BOHEMIA_CUSTOM_ONE_NO_CUSTOM_ON_HIS_SCREEN_12_15_26.md. About 5 min", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

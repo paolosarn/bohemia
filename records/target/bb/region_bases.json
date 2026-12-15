@@ -170,11 +170,11 @@
   "parties_at_once": {
    "bb": null,
    "bb_note": "no published fixed count; every location buys parties out of what it has (school.no_fixed_party_count, school.resource_points)",
-   "valley_measured": 28,
-   "valley_measured_how": "BohemiaParties.all on the fourteen seats of the real valley, seed 12345 (14 patrol, 10 caravan, 4 crew), the number [home bases] round two measured 9/28",
+   "valley_measured": 27,
+   "valley_measured_how": "BohemiaParties.all on the fourteen seats of the real valley, seed 12345 (13 patrol, 10 caravan, 4 crew); [home bases] round two measured 28 on 9/28; CUSTOM ONE 12/15 (ask rows 1214, 1215): his outfit's seat sends nothing (his men move when he moves), so its one patrol is gone, and no caravan is bound for his place (they go to the next town without a feud)",
    "region_from_places": 21,
    "region_from_locations": 19,
-   "ours": 68,
+   "ours": 67,
    "how": "each row sends REACH[tier] parties, the parties module's own rule (fortress 3, town 2, camp 1); the gate reads REACH off engine/bohemia_towns.js and recomputes every total, so these numbers can never drift from the table that makes them",
    "region_from_locations_how": "the ten wild locations by REACH (eleven), the two settled locations by REACH (six) and the two companies without a base (two); the block watch turns out on top of these where crews go (rules.the_watch_turns_out_where_a_crew_goes), counted live by the gate through BohemiaWants.all, never typed here"
   },

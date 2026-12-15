@@ -73,7 +73,10 @@
     "default": "YOUR PLACE",
     "home": "HOME",
     "company_none": "THE CREW",
-    "_yours": "HOME BASE TWELVE 12/13 (rule 632(a)): his place wears his company's name (engine titleOf); a name he gives it goes on top, the company under it; 'Custom' (the faction slot's id) is never shown"
+    "_yours": "HOME BASE TWELVE 12/13 (rule 632(a)): his place wears his company's name (engine titleOf); a name he gives it goes on top, the company under it; 'Custom' (the faction slot's id) is never shown",
+    "_say": "CUSTOM ONE 12/15 (ask rows 1214, 1215): every line that names a faction or a town by its key asks engine sayFaction; his outfit's key ('Custom') says his company's name, and with no name these words (draft:true)",
+    "say_none": "your place",
+    "say_none_up": "YOUR PLACE"
   },
   "pains": {
     "_about": "HOME BASE TWELVE 12/13, VAMILY rule 633(a)(b): ONE PLAN. After his first build, every empty lot offers THREE builds, the ones that fix the pains he has right now on the road (Battle Brothers' retinue: each chair fixes a pain you already know; research records/BOHEMIA_HOME_BASE_TWELVE_ONE_CLEAN_PLAN_12_12_26.md), each with its price and ONE line of what it fixes; MORE is the rest, one tap away. engine painDesk: a build already standing for the same pain halves that pain; ties go to the cheaper. urgency: the shapes TUNING owns (food_days: under the first, the first weight; under the second, the second; else the third; wounds: a man hurt or not; bats: under the first, the first weight...). Words draft:true, WORDS overwrites.",

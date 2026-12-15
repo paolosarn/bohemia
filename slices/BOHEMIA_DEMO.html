@@ -517,7 +517,7 @@ button.opt.on{ border-color:var(--acc); color:var(--acc); }
 }
 </script>
 <script id="demo-flag-early">window.__BOHEMIA_DEMO_BUILD = true;</script>
-<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"399e26f9fa82e5e3",raw:null,wait:[],at:0,end:function(){}};</script>
+<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"1d9e3e40d3b18ef1",raw:null,wait:[],at:0,end:function(){}};</script>
 <style id="demo-cut">
 /* THE DEMO HAS NO TAB BAR. #app is a flex column of #tabs then
    #stage{flex:1}, so hiding the bar hands the game the whole screen.
@@ -1626,7 +1626,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/15w - THE PIT TAKES NO ACCESSORIES</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/15x - YOUR NAME, NEVER THE CODE'S</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -21043,9 +21043,16 @@ const MUS={AC:null,MAST:null,playing:false,cur:0,curSlot:1,step:0,uiStep:0,nextT
   cbox.style.cssText='width:100%;min-height:84px;background:#0d0a14;border:1px solid #3a3050;border-radius:6px;color:#cfc6e0;font:12px monospace;padding:8px;box-sizing:border-box';
   cbox.value=MUS.note||''; cbox.addEventListener('input',()=>{ MUS.note=cbox.value; MUS.save(); });
   lib.appendChild(cbox); },   /* hot-cell step tracker removed with the editor (Paolo 7/19: EDIT is dead) */
+ /* __NO_CUSTOM_ON_HIS_SCREEN__ (CUSTOM ONE 12/15, ask rows 1214, 1215; measured in his late save: a row's name and a song's category tag
+    read 'CUSTOM'): his outfit's song and its ground's category are named by his company (the city's one namer, homeSay, when its frame
+    is up; else the name he typed at the door), never the slot; the key stays the key for the code (CANON_DEFAULTS, the export) */
+ facName(n){ if(!/^custom$/i.test(String(n))) return n; let w=null;
+    try{ const cf=document.getElementById('cityFrame'), cw=cf&&cf.contentWindow; if(cw&&typeof cw.homeSay==='function') w=cw.homeSay(n,'up'); }catch(_e){}
+    if(!w){ try{ const c=localStorage.getItem('bohemia.company.name.v1')||(window.BOH_START&&BOH_START.picks&&(BOH_START.picks()||{}).name); if(c) w=String(c).toUpperCase(); }catch(_e){} }
+    return w||'YOUR PLACE'; },   /* the namer's own words (home_base.json names.say_none_up), draft:true */
  row(f,fi){ const d=document.createElement('div'); d.className='mus-row';
   const head=document.createElement('div'); head.style.cssText='display:flex;gap:7px;align-items:center;margin-bottom:4px';
-  const nm=document.createElement('b'); nm.className='nm'; nm.textContent=f.n; nm.style.color=f.acc;
+  const nm=document.createElement('b'); nm.className='nm'; nm.textContent=MUS.facName(f.n); nm.style.color=f.acc;   /* __NO_CUSTOM_ON_HIS_SCREEN__ */
   head.append(nm);
   d.append(head);
   const slots=(fi<MFACTIONS.length)?[1,2]:[1];   /* factions get SONG 1 + SONG 2; vibe loops get one */
@@ -21083,7 +21090,7 @@ const MUS={AC:null,MAST:null,playing:false,cur:0,curSlot:1,step:0,uiStep:0,nextT
      shit, bro" -- the EDIT/BUILD button and pattern editor are DEAD, removed.
      CAT opens his category checklist; closing re-groups the library. */
   const tags=document.createElement('span'); tags.style.cssText='font-size:8px;color:#7ab8a0;letter-spacing:1px';
-  const setTags=()=>{ const cs=MUS.catsOf(key); tags.textContent=cs.length?cs.join(' · '):''; };
+  const setTags=()=>{ const cs=MUS.catsOf(key); tags.textContent=cs.length?cs.map(c=>MUS.facName(c)).join(' · '):''; };   /* __NO_CUSTOM_ON_HIS_SCREEN__ */
   setTags();
   const cb=document.createElement('button'); cb.textContent='CAT';
   const body=document.createElement('div'); body.style.cssText='display:none;flex-basis:100%';
@@ -21124,7 +21131,7 @@ const MUS={AC:null,MAST:null,playing:false,cur:0,curSlot:1,step:0,uiStep:0,nextT
   return wrap; },
  catPanel(body,key,onChange){ body.innerHTML=''; body.style.cssText='display:block;flex-basis:100%;margin-top:6px;padding:6px;border:1px solid #2e2036;border-radius:6px;background:#0b0712';
   const wrap=document.createElement('div'); wrap.style.cssText='display:flex;gap:4px;flex-wrap:wrap';
-  this.mcats().forEach(c=>{ const b=document.createElement('button'); b.textContent=c;
+  this.mcats().forEach(c=>{ const b=document.createElement('button'); b.textContent=MUS.facName(c);   /* __NO_CUSTOM_ON_HIS_SCREEN__ */
    b.className=this.catsOf(key).indexOf(c)>=0?'on':'';
    b.style.cssText='font-size:9px;padding:6px 8px;letter-spacing:1px';
    b.addEventListener('click',()=>{ MUS.toggleCat(key,c); MUS._catDirty=true; b.className=MUS.catsOf(key).indexOf(c)>=0?'on':''; if(onChange)onChange(); });

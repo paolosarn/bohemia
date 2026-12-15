@@ -152,7 +152,7 @@
   function partyCard(c, key, box) {
     var h = c.h || {}, info = null;
     try { if (h.hunt && typeof HUNT !== 'undefined' && HUNT) info = { count: HUNT.count, going: HUNT.hold ? 'HOLDING THE FIELD' : 'COMING FOR YOU', name: HUNT.name || c.name, hunt: true };
-      else { var p = h.p || partyById(h.id); if (p) { var n = partySizeOf(p); info = { count: n, going: partyGoing(p), name: (p.from && p.from.faction) || c.name }; } } } catch (e) {}
+      else { var p = h.p || partyById(h.id); if (p) { var n = partySizeOf(p); info = { count: n, going: partyGoing(p), name: (p.from && p.from.faction ? (root.homeSay ? root.homeSay(p.from.faction) : p.from.faction) : c.name) };   /* __NO_CUSTOM_ON_HIS_SCREEN__ (CUSTOM ONE) */ } } } catch (e) {}
     if (!info) return null;
     var sk = skullsOf(info.count), rows = [['HOW MANY', countWord(info.count), '', true], ['AGAINST YOU', SKULL_WORD[sk] || '', sk >= 3 ? 'bad' : sk === 1 ? 'good' : '', true]];
     if (info.going) rows.push(['DOING', up(info.going), info.hunt ? 'bad' : '', true]);

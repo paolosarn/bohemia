@@ -133,7 +133,10 @@
      day he arrives), never for this one; the dice are seeded by the day, so a different day was a different job */
   var DAY_AT = null, GLASS_AT = null, PLAN_TG = {}, PLAN_TG_N = 0;
   function day() { if (DAY_AT != null) return DAY_AT; try { return loopDay(); } catch (e) { return 0; } }
-  function towns() { var bs = null; try { bs = ctBases(); } catch (e) {} var out = []; if (bs) for (var n in bs) if (bs[n]) out.push({ name: n, x: bs[n].x | 0, y: bs[n].y | 0 }); return out; }
+  /* __NO_CUSTOM_ON_HIS_SCREEN__ (CUSTOM ONE 12/15, ask rows 1214, 1215): a seeded game lists his outfit's slot ('Custom') among the bases,
+     so an escort, a patrol's post or a job's next town could be 'CUSTOM'; a stranger's job never goes to his place (nothing real sends it) */
+  function mineTown(n) { try { if (root.BohemiaHomeMap && root.BohemiaHomeMap.isMine) return !!root.BohemiaHomeMap.isMine(n); } catch (e) {} try { if (typeof hisPlace === 'function' && hisPlace(n)) return true; } catch (e) {} return /^\s*custom\s*$/i.test(String(n || '')); }
+  function towns() { var bs = null; try { bs = ctBases(); } catch (e) {} var out = []; if (bs) for (var n in bs) if (bs[n] && !mineTown(n)) out.push({ name: n, x: bs[n].x | 0, y: bs[n].y | 0 }); return out; }
   function townNear(x, y, r) { try { var t = loopTownAt(x, y, r == null ? 1 : r); if (t || (r != null && r !== 1)) return t;
     /* RUN 10/26 (__ANY_SIDE_OF_A_TOWN_IS_ITS_DOOR__, rule 186(a)): a town is reached from any block on or beside its painted ground,
        so 'back at the town' is there too, never only the eight blocks round its middle */
