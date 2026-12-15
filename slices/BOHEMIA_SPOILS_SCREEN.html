@@ -648,8 +648,11 @@ function drawCrew(){
     else if(m.down && m.main){ st = document.createElement('div'); st.className = 'state hurt'; st.textContent = 'WENT DOWN. UP AGAIN AFTER.'; }
     else if(m.down && m.injury){ st = document.createElement('div'); st.className = 'state hurt';
       /* FIXES 11/9 (row 525): the whole line, and its short form for a tight glass (the injury's name always on it) */
-      var lg = document.createElement('span'); lg.className = 'long'; lg.textContent = 'STRUCK DOWN. ONE HITPOINT, STILL IN THE CREW: ' + String(m.injury.name || '').toUpperCase(); st.appendChild(lg);
-      var sh = document.createElement('span'); sh.className = 'short'; sh.textContent = 'STRUCK DOWN, 1 HP: ' + String(m.injury.name || '').toUpperCase(); st.appendChild(sh); st.title = lg.textContent; }   /* CAMP rule 234(f): never 'laid up' */
+      /* SLOP HUNT FIGHT 12/15 (ask row 1226): 'STRUCK DOWN, 1 HP: MISSING EAR' was a stat sheet's shorthand on his glass (a made-up
+         number, a colon gluing two things): now what a man would say, the same whole and short (the injury's name always on it) */
+      var inj = String(m.injury.name || '').toUpperCase().replace(/[.\s]+$/, '');
+      var lg = document.createElement('span'); lg.className = 'long'; lg.textContent = 'STRUCK DOWN, STILL WITH US. ' + inj + '.'; st.appendChild(lg);   /* draft:true */
+      var sh = document.createElement('span'); sh.className = 'short'; sh.textContent = 'STRUCK DOWN. ' + inj + '.'; st.appendChild(sh); st.title = lg.textContent; }   /* draft:true */   /* CAMP rule 234(f): never 'laid up' */
     if(st) w.appendChild(st);
     if((m.up || m.waiting > 0) && !m.dead){ if(m.up) ups++;
       var b = document.createElement('button'); b.className = 'perk'; b.type = 'button'; b.dataset.perk = m.name;

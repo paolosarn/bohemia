@@ -205,9 +205,9 @@
   function fightGain(o, at) { var r = fightRow(o, at); return r ? r.n : 0; }
   /* what a fight's end says: the feed's row and its words' values */
   function fightSay(r, o, at) {
-    var row = r.what === 'retreat' ? 'retreat' : r.what === 'place_destroyed' ? 'place_destroyed' : r.w && r.w.bosses ? 'fight_won_boss' : r.w && r.w.champions ? 'fight_won_champion' : 'fight_won';
+    var row = r.what === 'retreat' ? ((o && (o.wipe || o.reason === 'wipe')) && (D.said || {}).wiped ? 'wiped' : 'retreat') :   /* SLOP HUNT FIGHT 12/15 (ask row 1226): a company put down to the last man never 'ran'; the same loss, its own true words */ r.what === 'place_destroyed' ? 'place_destroyed' : r.w && r.w.bosses ? 'fight_won_boss' : r.w && r.w.champions ? 'fight_won_champion' : 'fight_won';
     var count = (o && (o.dead | 0)) || (o && Array.isArray(o.foes) ? o.foes.length : 0) || null;
-    return { row: row, count: count, champ: r.w && r.w.champ ? r.w.champ : null, boss: r.w && r.w.boss ? r.w.boss : null, where: at && at.where != null ? at.where : undefined };
+    return { row: row, count: count, champ: r.w && r.w.champ ? r.w.champ : null, boss: r.w && r.w.boss ? r.w.boss : null, where: at && at.where != null ? at.where : (o && o.arena ? 'the pit' : undefined) };   /* SLOP HUNT FIGHT: a pit fight happened in the pit, never at the town the party stood nearest */
   }
   /* JOBS 7 (d): the end screen's own: what this fight earns, as it will be paid (the minstrel's rate on it), and the feed's sentence */
   function fightSays(o, at) {

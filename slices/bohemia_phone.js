@@ -745,6 +745,10 @@
       +   'text-shadow:-.5px 0 rgba(190,52,36,.6),.5px 0 rgba(70,140,150,.25),0 0 2px rgba(246,207,116,.35);padding:0 3px}'
       + '@keyframes bohNp{0%,16%{transform:translateX(0)}84%,100%{transform:translateX(var(--np-d,0px))}}'
       + '#bohphone .home{position:absolute;left:0;right:0;top:12px;bottom:0;z-index:2}'
+      /* __THE_MAP_WAITS_FOR_THE_MAP__ (SLOP HUNT FIGHT 12/15, ask row 1226): a fight just won or lost, its board still on the glass and its end
+         screen popping out of the phone, wore the MAP's face under the pop: MAIN and two empty job boxes, a feed post, PLAY and HEAL, seen
+         through the end screen as it grew. Over a finished fight the phone is its wallpaper and its apps; the map's face comes with the map */
+      + '#bohphone.fover .home .jobs,#bohphone.fover .home .bpfd,#bohphone.fover .home .bptwo,#bohphone.fover .home .bpctx{visibility:hidden}'
       + '#bohphone .app{position:absolute;width:52px;height:56px;padding:0;margin:0;border:0;background:none;cursor:pointer;color:inherit;font:inherit;outline:none}'
       + '#bohphone .app img{position:absolute;left:4px;top:0;width:44px;height:47px;image-rendering:auto;pointer-events:none;filter:var(--u-grade)}'
       + '#bohphone .app .lab{position:absolute;left:-4px;right:-4px;top:47px;text-align:center;font-size:7px;letter-spacing:.5px;line-height:9px;color:#f1e4c4;text-shadow:0 1px 0 #000,0 0 3px #000;pointer-events:none}'
@@ -2620,9 +2624,9 @@
       var NF = H.nameFit = H.nameFit || {}, kept = NF[nk];
       if (kept) { nb.textContent = kept.t; nb.classList.toggle('long', kept.long); }
       else {
-        nb.textContent = (M.name || '') + (M.main ? ' *' : '');
+        nb.textContent = (M.name || '');   /* SLOP HUNT FIGHT 12/15 (ask row 1226): no ' *' after his own man ('YOU *' was a coder's marker on his glass) */
         var short = nb.textContent; nb.classList.remove('long');
-        if (M.full && M.full !== M.name) nb.textContent = M.full + (M.main ? ' *' : '');   /* his whole name when the card can hold it */
+        if (M.full && M.full !== M.name) nb.textContent = M.full;   /* his whole name when the card can hold it */
         if (nb.scrollWidth > nb.clientWidth + 1) { nb.classList.add('long'); if (nb.scrollHeight > 15) { nb.classList.remove('long'); nb.textContent = short; if (nb.scrollWidth > nb.clientWidth + 1) nb.classList.add('long'); } }
         NF[nk] = { t: nb.textContent, long: nb.classList.contains('long') };
       }
@@ -2911,6 +2915,7 @@
     /* the face: his abilities while the fight is on; the apps the moment it is won or lost, and everywhere else */
     var over = false; if (scr === 'fight') { try { var fw0 = fightWin(); over = !!(fw0 && fw0.BohemiaPhone && fw0.BohemiaPhone.P.over()); } catch (e) {} }
     var face = crewUp ? 'crew' : scr === 'fight' && !over ? 'fight' : 'home';   /* __THE_WAY_BACK_IS_ON_THE_PHONE__: the company screen first */
+    ph.classList.toggle('fover', face === 'home' && scr === 'fight' && !window.__FOVER_PLANT);   /* __THE_MAP_WAITS_FOR_THE_MAP__ (SLOP HUNT FIGHT): window.__FOVER_PLANT, a gate's */
     if (face !== H.face) { var from = H.face; H.face = face; if (from === 'fight') fightOut(); if (from === 'crew') crewOut(); if (face === 'fight') fightIn(from === 'crew'); if (face === 'crew') crewIn(); }
     if (!on) return;
     nowPaint(face === 'home' && scr === 'map');   /* __NOW_PLAYING__ (rule 532(a)): the map's first line only */

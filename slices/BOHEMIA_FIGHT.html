@@ -10390,12 +10390,12 @@ function classLine(t) {
 }
 /* the board's mark: three red chevrons stacked over the head of a man who outclasses you, cells on whole pixels, no word */
 function classMark(v, X, top, h) {
-  const c = Math.max(1, Math.round(h / 40)), lit = beatPh(performance.now()) < BLINK_ON;
+  const c = Math.max(1, Math.round(h / 40)), lit = beatPh(performance.now()) < BLINK_ON, o = window.__CLASS_RIM_PLANT ? 1 : 1 / Math.max(1, DPR);
   for (let k = 0; k < 3; k++) {
     const y0 = Math.round(top - (k + 1) * c * 4);
     for (let i = -3; i <= 3; i++) {
       const yy = y0 + Math.abs(i) * c;
-      cx.fillStyle = 'rgba(0,0,0,.7)'; cx.fillRect(Math.round(X + i * c) - 1, yy - 1, c + 2, c + 2);
+      cx.fillStyle = 'rgba(0,0,0,.7)'; cx.fillRect(Math.round(X + i * c) - o, yy - o, c + 2 * o, c + 2 * o);   /* SLOP HUNT FIGHT: a one-device-pixel rim (it was a css pixel all round, so on a phone the three chevrons read as a black braid) */
       cx.fillStyle = k === 2 && !lit ? '#7a2418' : '#e0432c'; cx.fillRect(Math.round(X + i * c), yy, c, c);
     }
   }
@@ -15226,6 +15226,35 @@ function layOver(v, X, feet) {
   v._layer = { n: hits.length, kinds: hits.map(function (o) { return o.kind; }), at: performance.now() };
   UI.layCount = (UI.layCount || 0) + 1;
 }
+/* ==== __A_BEAST_WEARS_ITS_FACE_ON_ITS_HEAD__ (SLOP HUNT FIGHT 12/15, ask row 1226; Paolo 12/15: 'HUNT DOWN ALL THE DOGSHIT AI SLOP IN
+   THE GAME'). MEASURED from his late save on his phone upright (tools/bohemia_slop_hunt_fight_walk.js): four coyotes in a column, four faces
+   and TWO coyotes on the glass. Every face stood a MAN's height over its feet (drawFace reads manH), so over a coyote, a hyena or a dog it
+   floated two tiles up, and the face of the beast in front sat square on the body of the beast behind it: the pit's four hyenas the same,
+   the first face on the crowd at the rim. NOW a beast's face stands on its own drawn head: the top of its standing picture, read once a
+   look off its own sheet (the first opaque rows of its stand key, as drawn: the rig's scale and the beast's own bodyK), never under a
+   sixth of a man nor over two. A man is as before (his ruler is his height). window.__BEAST_FACE_PLANT (a gate's): the man's height again ==== */
+const BEAST_TOP = {};
+function beastTop(L) {
+  if (!L || !L.file) return null;
+  if (BEAST_TOP[L.file] !== undefined) return BEAST_TOP[L.file];
+  const img = UI.imgs['fight_rig/' + L.file]; if (!img) return null;   /* asked again once its sheet is in */
+  let share = null;
+  try {
+    const c = document.createElement('canvas'); c.width = L.w; c.height = L.h; const g = c.getContext('2d', { willReadFrequently: true });
+    const st = (L.clips || DB.rig.clips).stand, col = st && st.length ? st[0] : 0;
+    g.drawImage(img, col * L.w, 0, L.w, L.h, 0, 0, L.w, L.h);
+    const d = g.getImageData(0, 0, L.w, L.h).data; let top = -1;
+    for (let y = 0; y < L.h && top < 0; y++) { let n = 0; for (let x = 0; x < L.w; x++) if (d[(y * L.w + x) * 4 + 3] > 60) n++; if (n >= 2) top = y; }
+    if (top >= 0) share = Math.max(1 / 6, Math.min(2, (L.foot[1] - top) / DB.rig.ruler.px));
+  } catch (_e) { share = null; }
+  BEAST_TOP[L.file] = share; return share;
+}
+/* how high over his feet a man's face stands, css px: a man's height, a beast's own */
+function headH(v, h) {
+  if (!v || !v.beast || window.__BEAST_FACE_PLANT) return h;
+  const sh = beastTop(lookOf(v)); if (!sh) return h;
+  return Math.max(h / 6, Math.min(h * 2, h * bodyK(v) * sh));
+}
 function drawMan(v, tw, th) {
   const h = manH(), you = v.side === 'you', now = performance.now();
   const kn = knockOf(v, h, now), wp = wPush(v, h, now);   /* THE PUNCH: knocked from the blow, or lunging into his own; __THE_FIGHTS_WEIGHT__: behind his shield, off his shot */
@@ -15274,7 +15303,7 @@ function drawMan(v, tw, th) {
      small marks below hug the face's edge as they hugged the strip's: nothing else floats over a man. */
   if (h > 26 && (bodyIn || window.__SEEN_PLANT) && (FIGHT.onField(v) || (v.fled && v._outAt === undefined && stillRunning(v, now))) && (!UI.barsOff || FIGHT.current() === v) && !UI.cut) {   /* __EVERY_MAN_IS_SEEN__: no face over nothing */   /* __YOU_SEE_THEM_RUN__: his bars ride his walk to the edge; THE KILL CAMS: never in the camera's picture */
     const lit = FIGHT.current() === v || (UI.pend && UI.pend.target === v);
-    const B = drawFace(v, X, Y, h, now, you, lit), bx = Math.round(B.x), bw = Math.round(B.w), by = Math.round(B.y);   /* THE FACE (FIGHT SCREEN 14): the face's box, css px, for the marks round it */
+    const B = drawFace(v, X, Y + (h - headH(v, h)), h, now, you, lit), bx = Math.round(B.x), bw = Math.round(B.w), by = Math.round(B.y);   /* THE FACE (FIGHT SCREEN 14): the face's box, css px, for the marks round it; __A_BEAST_WEARS_ITS_FACE_ON_ITS_HEAD__ (SLOP HUNT FIGHT): over a beast's own drawn head, never a man's height over a coyote */
     /* HOW HIGH HE STANDS (rule 164 item 14): one up-chevron a level, stacked left of his bars in his side's rim colour */
     const up = FIGHT.level(v.x, v.y);
     if (up > 0) { mkOn(); const k = Math.max(1, Math.round(h / 46)), cx0 = mc(bx - 4) - 3 * k, cy0 = mc(by + B.h * .5) + k;
@@ -15300,8 +15329,8 @@ function drawMan(v, tw, th) {
       TENT_MARK.forEach(function (row, j) { for (let i = 0; i < row.length; i++) if (row[i] === '#') { mkCell(c0 + i * k, r0 + j * k, k, k, CAMP_MARK); } });
       mkOff(); v._camp = { x: (c0 + k) * MKU / DPR, y: r0 * MKU / DPR, at: now }; }
   }
-  /* THE BETTER ENEMY READS ON THE BOARD (rule 143(b)): before and during the fight, over the head of a man who outclasses you */
-  if (!you && h > 26 && bodyIn && FIGHT.onField(v) && !UI.cut && classOf(v).outclass) classMark(v, X, v._faceBox && v._faceBox.at === now ? Math.round(v._faceBox.top) - 1 : Math.round(Y - h - 12), h);   /* over the face's ink (FIGHT SCREEN 14); THE KILL CAMS: never in the camera's picture */
+  /* THE BETTER ENEMY READS ON THE BOARD (rule 143(b)): before and during the fight, over the head of a man who outclasses you; __THE_WARNING_ENDS_WITH_THE_FIGHT__ (SLOP HUNT FIGHT 12/15, ask row 1226): MEASURED on a wipe from his late save, the last read stood (classOf keeps it with nobody of his standing) and EVERY man of theirs wore the three chevrons over the end of the fight, a dark spike over each face. A warning is for a fight still to fight: gone once it is over (window.__CLASS_OVER_PLANT, a gate's, keeps it) */
+  if (!you && h > 26 && bodyIn && FIGHT.onField(v) && !UI.cut && (!FIGHT.S.over || window.__CLASS_OVER_PLANT) && classOf(v).outclass) classMark(v, X, v._faceBox && v._faceBox.at === now ? Math.round(v._faceBox.top) - 1 : Math.round(Y - h - 12), h);   /* over the face's ink (FIGHT SCREEN 14); THE KILL CAMS: never in the camera's picture */
 }
 /* THE ROUNDS OVER HIM (COMBAT [the reload is loud], rule 124): the man you control carries his gun's rounds as bullets on a
    black plate over his bars, brass for a full one, an empty case for a spent one, the last one amber and blinking. EMPTY, the
@@ -16315,8 +16344,12 @@ const WIPE_SAYS = {   /* draft:true */
   armoured: '{name} wore {a} armour. Your best arm needed {b} hits.',
   count: '{dead} of yours dead, {down} down.',
   next: 'Somebody drags you to the nearest town. {who} {have} your men and your gear.',
-  nextAlone: 'Somebody drags you to the nearest town. You wake up alone, your gear still on you.'
-};
+  nextAlone: 'Somebody drags you to the nearest town. You wake up alone, your gear still on you.',
+  /* __THE_PIT_TAKES_NOBODY__ (SLOP HUNT FIGHT 12/15, ask row 1226): MEASURED from his late save, a wipe in the Mob's pit said 'The road
+     crew have your men and your gear' and the map took his men and posted a rescue job against the road crew at the Strip. The pit
+     keeps blood, never men: its own words, and the map lets it be (slices/BOHEMIA_CITY_WORLD.html, the same name) */
+  pitWho: 'The pit', nextPit: 'The Mob\'s men drag you all out of the pit. The dead stay dead; the rest are yours, hurt.'
+};   /* draft:true */
 const REFUSE_SAYS = { ap: 'Not enough AP: {what} costs {need}, {name} has {have}.', fat: '{name} is too tired for it. WAIT, or END TURN.', walk: 'Leaves {left} AP: {what} costs {need}.',
   climbed: '{name} climbed this turn: no blow and no shot until the next one.' };   /* draft:true */
 /* CLIMB OR ATTACK (rule 328): the word on the strike square, the tag over him, the line, and the warning before the walk (draft:true) */
@@ -16354,7 +16387,8 @@ function theirFaction() { const o = window.FIGHT_OPTS || {}; return FIGHT.S.road
 /* what happened, in numbers he can read: the one man of theirs who did it, and how */
 function wipeInfo() {
   const S = FIGHT.S, mine = S.units.filter(function (v) { return v.side === 'you'; }), theirs = S.units.filter(function (v) { return v.side === 'them'; });
-  const f = theirFaction(), who = THEY_ARE[f] || THEY_ARE.brigands, one = /^(A|An) /.test(who), agree = { who: who, keep: one ? 'keeps' : 'keep', have: one ? 'has' : 'have' };   /* one beast keeps the field; a crew keep it */
+  const pit = !!((window.FIGHT_OPTS || {}).arena) && !window.__PIT_PLANT;   /* __THE_PIT_TAKES_NOBODY__ */
+  const f = theirFaction(), who = pit ? WIPE_SAYS.pitWho : (THEY_ARE[f] || THEY_ARE.brigands), one = pit || /^(A|An) /.test(who), agree = { who: who, keep: one ? 'keeps' : 'keep', have: one ? 'has' : 'have' };   /* one beast keeps the field; a crew keep it */
   const top = mine.reduce(function (m, v) { return Math.max(m, lvOf(v)); }, 1);
   /* the standout: the one who outclassed you most, else the best dodger, else the one who took the most of your blows */
   const scored = theirs.map(function (t) { const c = classOf(t); return { t: t, c: c, oc: c.outclass ? 1 : 0, dg: t._tried ? (t._dodged || 0) / t._tried : 0 }; })
@@ -16373,7 +16407,7 @@ function wipeInfo() {
   /* __EACH_ORIGIN_ITS_OWN__ (ORIGINS, rule 427(c); EYES [eyes: the god is too heavy] k09): a company of one man has no men to take and
      keeps his gear, so the line says only what is true (the Lone Wolf's door: 'Lose a fight and you wake up in the nearest town') */
   const alone = mine.length === 1 && !!mine[0].main;
-  return { by: f, byName: who, lines: lines, next: alone ? WIPE_SAYS.nextAlone : wfill(WIPE_SAYS.next, agree),
+  return { by: f, byName: who, lines: lines, next: pit ? WIPE_SAYS.nextPit : alone ? WIPE_SAYS.nextAlone : wfill(WIPE_SAYS.next, agree), pit: pit,
     standout: st ? { name: st.t.name, kind: st.t.kind, lv: st.c.lv, outclass: st.c.outclass, dodged: st.t._dodged || 0, tried: st.t._tried || 0, armour: st.c.armourPts } : null,
     dead: dead.map(function (v) { return v.name; }), down: down.map(function (v) { return v.name; }), fled: fled.map(function (v) { return v.name; }),
     district: o.district || null, cell: o.cell || null, kind: o.kind || null };
