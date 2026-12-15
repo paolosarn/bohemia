@@ -587,7 +587,7 @@
     }
     var lights = (T.lights || []).slice(), RN = o.roads && o.roads.on ? o.roads : null, net = null;
     var decals = [], meet = null;
-    if (RN) { net = roadsJoin(); if (o.joins && o.joins.pieces && RN.streets_join !== false) meet = streetsMeet(net); }
+    if (RN) { net = roadsJoin(); if (RN.goes_somewhere !== false) ringMeets(net); if (o.joins && o.joins.pieces && RN.streets_join !== false) meet = streetsMeet(net); }   /* the ring's own roads settled before the pieces are chosen (THE STREETS JOIN reads the ring) */
     else for (var y3 = 0; y3 < H; y3++) for (var x3 = 0; x3 < W; x3++) { var a3 = A[(y3 + R) * AW + x3 + R]; if (a3 && !a3.house && a3.dark >= 30 && terrain[y3][x3] === 'flat') tiles[y3][x3] = 'street'; }
     sprites.sort(function (p1, q1) { return p1.line - q1.line || p1.x - q1.x; });
     return { W: W, H: H, ring: R, AW: AW, AH: AH, ground: ground, sprites: sprites, terrain: terrain, roofs: roofs, storeys: storeys, cover: cover, lights: lights,
@@ -745,6 +745,41 @@
       Object.keys(ringPaint).forEach(function (i) { var ii = +i; place(ii % AW, (ii - ii % AW) / AW); });
       return say;
     }
+    /* __EVERY_ROAD_GOES_SOMEWHERE__, THE RING (ROADS ONE 12/15, ask row 1209): the ring round the board is the city past it, dealt from
+       the board's own kinds (ringName), so a ring block's own road can run up to the board's edge where the board has no road and stop
+       there (seen from his late save on the laptop: a pass block's highway in the ring ending at the board's rocks). A road of the
+       ring that meets the board only where the board has road goes on into it and stays; a road of the ring that runs into the board
+       where nothing meets it is not drawn (its tiles take a bare tile of their own block), so no road stops at the board's edge from
+       outside either. The board itself never changes here. */
+    function ringMeets(net) {
+      var ASPH = {}; (RN.asphalt || []).forEach(function (k) { ASPH[k] = 1; }); var DK = RN.asphalt_dark || 30, road = net.road;
+      var isKit = function (g) { return !!g && g.indexOf('kit_street/') >= 0; };
+      var inBoard = function (ax, ay) { return ax >= R && ay >= R && ax < R + W && ay < R + H; };
+      var ringR = function (ax, ay) { if (ax < 0 || ay < 0 || ax >= AW || ay >= AH || inBoard(ax, ay)) return false; var i = ay * AW + ax, a = A[i];
+        if (isKit(ground[i])) return true; return !!a && !a.house && a.dark >= DK && !!ASPH[a.kind]; };
+      var seen = new Uint8Array(AW * AH), D = [[1, 0], [-1, 0], [0, 1], [0, -1]], gone = 0;
+      for (var ay = 0; ay < AH; ay++) for (var ax = 0; ax < AW; ax++) { if (seen[ay * AW + ax] || !ringR(ax, ay)) continue;
+        var c = [], q = [[ax, ay]], meets = 0, deadEnd = 0, ringEnd = 0; seen[ay * AW + ax] = 1;
+        while (q.length) { var p = q.pop(); c.push(p);
+          D.forEach(function (d) { var u = p[0] + d[0], v = p[1] + d[1];
+            if (inBoard(u, v)) {   /* only where the ring's road runs INTO the board (longer behind than it is wide), not alongside it */
+              var back = 0, bx = p[0], by = p[1]; while (ringR(bx, by)) { back++; bx -= d[0]; by -= d[1]; }
+              var across = 1, k; for (k = 1; ringR(p[0] + d[1] * k, p[1] + d[0] * k); k++) across++; for (k = 1; ringR(p[0] - d[1] * k, p[1] - d[0] * k); k++) across++;
+              if (back < 2 || back <= across) return;
+              if (road[(v - R) * W + u - R]) meets++; else deadEnd++; return; }
+            if (u >= 0 && v >= 0 && u < AW && v < AH && !ringR(u, v)) {   /* it stops inside the ring, on open ground of the ring */
+              var an = A[v * AW + u]; if (an && !an.house && an.t !== 'blocked' && !isH(an.t) && an.t !== 'water') {
+                var bk = 0, ex = p[0], ey = p[1]; while (ringR(ex, ey)) { bk++; ex -= d[0]; ey -= d[1]; }
+                var ac = 1, kk; for (kk = 1; ringR(p[0] + d[1] * kk, p[1] + d[0] * kk); kk++) ac++; for (kk = 1; ringR(p[0] - d[1] * kk, p[1] - d[0] * kk); kk++) ac++;
+                if (bk >= 2 && bk > ac) ringEnd++; } }
+            if (ringR(u, v) && !seen[v * AW + u]) { seen[v * AW + u] = 1; q.push([u, v]); } }); }
+        if (!deadEnd && !(ringEnd && !meets)) continue;   /* a ring road that goes on a board road is kept; one that stops at the board or in the ring's open ground is not drawn */
+        c.forEach(function (p) { var i = p[1] * AW + p[0], a = A[i]; if (!a || isKit(ground[i])) return; var tl = tilesOf(a.base), pool = tl.bare;
+          if (!pool.length) { pool = []; Object.keys(tl.clean).forEach(function (row) { tl.clean[row].forEach(function (q) { if (!q.dark && !q.piece) pool.push(q); }); }); }   /* rough ground (the scrub's) has no bare flat tile: any tile of its own that is not road */
+          if (!pool.length) return;
+          var b = pool[Math.floor(hz(13, p[0], p[1]) * pool.length)]; ground[i] = srcOf(a.info, b.cx, b.cy, a.fl); A[i] = Object.assign({}, a, { dark: 0 }); gone++; }); }
+      if (net.say) net.say.ringGone = gone;
+    }
     /* __EVERY_BUILDING_ON_THE_ROAD__ (COMBAT TWO 11/8, VAMILY rule 429(h), ask lines 504 and 505; Paolo 11/7: 'every building needs to
        have a road on it, the road can be big, the road can be small, sometimes roads four tiles wide and that's OK, but a building
        needs to be part of whatever road network you want there to be'). The roads of the board, read from its own pictures, then
@@ -821,11 +856,12 @@
       /* the cheapest walk from the tiles in 'from' (cost each) to a tile 'to' says yes for, painting none of it yet */
       /* the walk's states are a tile and the way it was entered, so a turn costs C.turn: a drive runs straight, one corner, never
          a staircase */
-      var walk = function (from, to, incl) {
-        var NS = W * H * 5, dist = new Float64Array(NS).fill(Infinity), prev = new Int32Array(NS).fill(-1), open = [], TURN = C.turn != null ? C.turn : 0.6;
+      var walk = function (from, to, incl, cf0, turn0) {
+        var cf = cf0 || cost;   /* __EVERY_ROAD_GOES_SOMEWHERE__: a walk may bring its own cost (a road's own tiles shut to its own end) */
+        var NS = W * H * 5, dist = new Float64Array(NS).fill(Infinity), prev = new Int32Array(NS).fill(-1), open = [], TURN = turn0 != null ? turn0 : C.turn != null ? C.turn : 0.6;
         var hitEnd = function (st) { var path = [], n = st; while (n >= 0) { var t0 = Math.floor(n / 5); path.push([t0 % W, Math.floor(t0 / W)]); n = prev[n]; } return path; };
-        if (incl) { var best = null; from.forEach(function (f) { if (best === null && to(f[0], f[1]) && cost(f[0], f[1]) < Infinity) best = [[f[0], f[1]]]; }); if (best) return best; }
-        from.forEach(function (f) { var c0 = cost(f[0], f[1]); if (c0 === Infinity) return; var st = (f[1] * W + f[0]) * 5 + (f[3] != null ? f[3] : 4), v = c0 + (f[2] || 0);
+        if (incl) { var best = null; from.forEach(function (f) { if (best === null && to(f[0], f[1]) && cf(f[0], f[1]) < Infinity) best = [[f[0], f[1]]]; }); if (best) return best; }
+        from.forEach(function (f) { var c0 = cf(f[0], f[1]); if (c0 === Infinity) return; var st = (f[1] * W + f[0]) * 5 + (f[3] != null ? f[3] : 4), v = c0 + (f[2] || 0);
           if (v < dist[st]) { dist[st] = v; open.push(st); } });
         var done = new Uint8Array(NS);
         while (open.length) {
@@ -835,7 +871,7 @@
           if (incl && to(cx, cy)) return hitEnd(st);   /* the end itself is paved too (the board's edge, where the road comes in) */
           for (var d = 0; d < 4; d++) { var u = cx + D4[d][0], v = cy + D4[d][1]; if (!inb(u, v)) continue;
             if (!incl && to(u, v)) return hitEnd(st);
-            var cc = cost(u, v); if (cc === Infinity) continue;
+            var cc = cf(u, v); if (cc === Infinity) continue;
             var ns = (v * W + u) * 5 + d, nv = dist[st] + cc + (dIn !== 4 && dIn !== d ? TURN : 0);
             if (!done[ns] && nv < dist[ns]) { dist[ns] = nv; prev[ns] = st; open.push(ns); } }
         }
@@ -881,6 +917,94 @@
       /* 6b. the network reaches the city: on a board with buildings, the main piece runs off the board's edge somewhere */
       if (hasB) { var Pm = pieces(); if (Pm.list.length) { var mm = mainOf(Pm);
         if (!touchesEdge(Pm.list[mm])) { var pe2 = walk(around(Pm.list[mm]), edge, true); if (pe2) { paint(pe2); say.edge = (say.edge || 0) + 1; say.exits.push(pe2[0]); } } } }
+      /* 6d. __EVERY_ROAD_GOES_SOMEWHERE__ (ROADS ONE 12/15/26, ask row 1209; Paolo 12/15, over a strip of road that started and ended in
+         the middle of the ground: 'make sure on any combat map anytime there are no roads that dont connect to other roads at all time
+         bro if there is a road it has to connect someway to the edge of the map okay cmon'). MEASURED BEFORE (tools/bohemia_roads_one_
+         measure.js, the live deal over every way a board is made, records/BOHEMIA_ROADS_ONE_EVERY_ROAD_GOES_SOMEWHERE_12_15_26.md): 6, 6b
+         and 6c ran a lone piece on only on a board with a building or a second piece, so the pass's highway dealt alone into a mountain
+         or desert board, a desert road block and the marina's quay went nowhere (his screen); and a road that ran into a yard, a lot or
+         the open desert and stopped there was never read at all, on two boards in three. NOW, on every laid board:
+           THE END: a road that runs (two tiles or more, longer than it is wide, its whole width stopping) with open ground past it runs
+             on: the cheapest walk of open ground from the tile past its end (straight first, a turn costs) to the board's edge or to
+             another road (never its own tiles behind it), the street kit's own road like every join;
+           THE PIECE: a piece that still reaches no edge joins one that does, else runs to the edge;
+           THE DRAWN END: where no walk gets out, the end gets a barrier across it (it ends at something real); a piece walled in on
+             every side ends at its walls; the cul-de-sac's bulb is its own end, drawn as one.
+         RN.goes_somewhere false: as before (the gate's before). */
+      if (RN.goes_somewhere !== false) {
+        say.goes = 0; say.goesPieces = 0; say.ended = say.ended || []; say.endsSeen = 0;
+        var shutAt = function (x, y) { if (!inb(x, y)) return true; var t = terrain[y][x]; if (t === 'blocked' || t === 'water' || roofT(x, y) || houseAt(x, y)) return true;
+          var a = aAt(x, y); if (!a || NOP[a.kind]) return true; return !!(o.solidAt && o.solidAt(x, y)); };
+        var runL = function (x, y, dx, dy) { var n = 0; while (on(x, y)) { n++; x += dx; y += dy; } return n; };
+        var endsOf = function () { var out = [];
+          for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) { if (!on(x, y)) continue;
+            for (var d = 0; d < 4; d++) { var dx = D4[d][0], dy = D4[d][1], ax = x + dx, ay = y + dy;
+              if (!inb(ax, ay) || on(ax, ay) || shutAt(ax, ay)) continue;
+              var back = runL(x, y, -dx, -dy); if (back < 2) continue;
+              var a0 = runL(x, y, dy, dx), a1 = runL(x, y, -dy, -dx); if (back <= a0 + a1 - 1) continue;
+              var whole = true; for (var k = 1 - a1; k <= a0 - 1 && whole; k++) if (on(x + dy * k + dx, y + dx * k + dy) || !on(x + dy * k - dx, y + dx * k - dy)) whole = false;   /* every lane of it stops here, with road behind it: a corner is no end */
+              if (!whole) continue;
+              var a = aAt(x, y); if (a && a.kind === 'culdesac' && a.lx > 0 && a.ly > 0 && a.lx < bt - 1 && a.ly < bt - 1) continue;   /* the bulb */
+              out.push([x, y, d]); } }
+          return out; };
+        var own = {}, outRuns = [];
+        /* the picture a lane goes on in: its own block's clean tile of its row (east-west) or column (north-south), asphalt as it is */
+        var picOfLane = function (l, d) { var a = aAt(l[0], l[1]), r = road[l[1] * W + l[0]]; if (!a || !a.info || (r !== 1 && r !== 2)) return null;
+          if (!(r === 2 ? PAVED[a.kind] : a.dark >= DK)) return null;
+          if (own[l[1] * W + l[0]]) return own[l[1] * W + l[0]];
+          /* a tile whose picture has nothing modelled into it (a car or a barrel standing there is a piece of its own, not the picture) */
+          var lib0 = o.libOf(a.base), baked = {}; ((lib0 && lib0.cover) || []).forEach(function (c) { var dd = def(c.piece); if (dd && !dd.src) baked[Math.floor(c.y_m / tm) * bt + Math.floor(c.x_m / tm)] = 1; });
+          var tl = tilesOf(a.base), want = a.dark >= 30, list = [];
+          if (D4[d][0]) list = (tl.clean[a.sy] || []).filter(function (c) { return !baked[c.cy * bt + c.cx] && c.dark === want; });
+          else Object.keys(tl.clean).forEach(function (row) { tl.clean[row].forEach(function (c) { if (c.cx === a.sx && !baked[c.cy * bt + c.cx] && c.dark === want) list.push(c); }); });
+          var c = list.filter(function (q) { return q.cx === a.sx && q.cy === a.sy; })[0] || list[0]; if (!c) return null;
+          return { name: a.name, base: a.base, fl: a.fl, info: a.info, kind: a.kind, cx: c.cx, cy: c.cy, src: srcOf(a.info, c.cx, c.cy, a.fl) }; };
+        /* a lane's straight line on: to the edge (in it) or the next road (not in it), every tile open ground; null if it cannot */
+        var lineFrom = function (l, d, mn) { var out = [];
+          for (var x = l[0] + D4[d][0], y = l[1] + D4[d][1]; inb(x, y); x += D4[d][0], y += D4[d][1]) {
+            if (on(x, y)) return mn[y * W + x] ? null : out;
+            if (cost(x, y) === Infinity) return null; out.push([x, y]); if (!inb(x + D4[d][0], y + D4[d][1])) return out; }   /* off the board the way it runs (a road along the edge row runs on along it) */
+          return out; };
+        var bars = [], tried = {}, barOf = function (d) { var n = D4[d][0] ? 'sb_barrier_E' : 'sb_barrier_S'; return def(n) ? n : 'jersey'; };
+        for (var guard4 = 0; guard4 < 80; guard4++) {
+          var es = endsOf().filter(function (e) { return !tried[e.join(',')]; }); if (!es.length) break; say.endsSeen++;
+          var e = es[0], ex = e[0], ey = e[1], ed = e[2], ax4 = ex + D4[ed][0], ay4 = ey + D4[ed][1], mine = {}; tried[e.join(',')] = 1;
+          for (var bx4 = ex, by4 = ey; on(bx4, by4); bx4 -= D4[ed][0], by4 -= D4[ed][1]) mine[by4 * W + bx4] = 1;
+          for (var qy = ey - 2; qy <= ey + 2; qy++) for (var qx = ex - 2; qx <= ex + 2; qx++) if (on(qx, qy)) mine[qy * W + qx] = 1;
+          var cf4 = function (u, v) { return on(u, v) ? (mine[v * W + u] ? Infinity : (C.step || 1)) : cost(u, v); };
+          /* THE ROAD GOES ON AS ITSELF: every lane of a road whose own picture is asphalt (an old block's road, its apron) runs straight on
+             in its own picture (a clean tile of its own row or column, its own mirroring), to the edge (and on through the ring) or to the
+             next road, so the pass's highway goes on as the pass's highway and the boulevard as the boulevard; where a lane is the kit's,
+             or its line is not open ground all the way, the kit's street below */
+          var lanes = [], ae0 = runL(ex, ey, D4[ed][1], D4[ed][0]), ae1 = runL(ex, ey, -D4[ed][1], -D4[ed][0]), mineL = {};
+          for (var k4 = 1 - ae1; k4 <= ae0 - 1; k4++) lanes.push([ex + D4[ed][1] * k4, ey + D4[ed][0] * k4]);
+          lanes.forEach(function (l) { for (var bx = l[0], by = l[1]; on(bx, by); bx -= D4[ed][0], by -= D4[ed][1]) mineL[by * W + bx] = 1;
+            for (var yy = l[1] - 2; yy <= l[1] + 2; yy++) for (var xx = l[0] - 2; xx <= l[0] + 2; xx++) if (on(xx, yy)) mineL[yy * W + xx] = 1; });
+          var pics = lanes.map(function (l) { return picOfLane(l, ed); });
+          var runs = pics.every(Boolean) ? lanes.map(function (l) { return lineFrom(l, ed, mineL); }) : null;
+          if (runs && runs.every(Boolean) && runs.some(function (r) { return r.length; })) {
+            runs.forEach(function (ln, i) { ln.forEach(function (t) { if (!road[t[1] * W + t[0]]) { road[t[1] * W + t[0]] = 4; own[t[1] * W + t[0]] = pics[i]; say.painted++; say.own = (say.own || 0) + 1; } });
+              var last = ln[ln.length - 1]; if (last && edge(last[0], last[1])) outRuns.push({ x: last[0], y: last[1], d: ed, pic: pics[i] }); });
+            say.goes++; say.goesOwn = (say.goesOwn || 0) + 1; continue; }
+          /* straight on first, as a road goes: the line ahead to the edge or the next road, every tile of it open ground; else the walk */
+          var p4 = null, line = [];
+          for (var lx = ax4, ly = ay4; inb(lx, ly); lx += D4[ed][0], ly += D4[ed][1]) { if (on(lx, ly)) { if (!mine[ly * W + lx]) { line.unshift([lx, ly]); p4 = line; } break; }
+            if (cost(lx, ly) === Infinity) break; line.unshift([lx, ly]); if (!inb(lx + D4[ed][0], ly + D4[ed][1])) { p4 = line; break; } }
+          if (!p4) p4 = walk([[ax4, ay4, 0, ed]], function (u, v) { return on(u, v) ? !mine[v * W + u] : edge(u, v); }, true, cf4, C.end_turn != null ? C.end_turn : 4);   /* a turn costs four tiles */
+          if (p4) { var was4 = on(p4[0][0], p4[0][1]); paint(p4); say.goes++; if (!was4 && edge(p4[0][0], p4[0][1])) say.exits.push(p4[0]); }
+          else { bars.push({ x: ex, y: ey, d: ed }); say.ended.push([ex, ey]); }
+        }
+        for (var guard5 = 0; guard5 < 20; guard5++) {
+          var Pq = pieces(), sid = -1;
+          Pq.list.forEach(function (c, i) { if (sid < 0 && !touchesEdge(c) && !c.some(function (p) { return say.ended.some(function (q) { return q[0] === p[0] && q[1] === p[1]; }); })) sid = i; });
+          if (sid < 0) break;
+          var good = function (u, v) { if (on(u, v)) { var j = Pq.id[v * W + u]; return j !== sid && touchesEdge(Pq.list[j]); } return edge(u, v); };
+          var cf5 = function (u, v) { return on(u, v) && Pq.id[v * W + u] === sid ? Infinity : on(u, v) ? (C.step || 1) : cost(u, v); };
+          var p5 = walk(around(Pq.list[sid]), good, true, cf5);
+          if (p5) { var was5 = on(p5[0][0], p5[0][1]); paint(p5); say.goesPieces++; if (!was5 && edge(p5[0][0], p5[0][1])) say.exits.push(p5[0]); }
+          else { say.ended.push(Pq.list[sid][0].slice()); say.walledIn = (say.walledIn || 0) + 1; }
+        }
+      }
       var Pf = pieces(); say.pieces = Pf.list.length; say.walled = Math.max(0, Pf.list.length - 1);
       /* 7. the paint: the street kit's own road on every joined tile; flat; a street; what stood on it gone */
       var spc = function (k) { return K.streets && K.streets.pieces[k] ? K.streets.dir + K.streets.pieces[k].src : null; };
@@ -894,8 +1018,24 @@
           cover = cover.filter(function (c) { var tx = c.tx != null ? c.tx : Math.floor(c.x_m / tm2), ty = c.ty != null ? c.ty : Math.floor(c.y_m / tm2); var keep = !(tx === x4 && ty === y4); if (!keep) dropped.push(c.piece); return keep; });
           lights = lights.filter(function (l) { return !(Math.floor(l.x_m / tm2) === x4 && Math.floor(l.y_m / tm2) === y4); });
         }
+        if (r4 === 4 && typeof own !== 'undefined' && own[y4 * W + x4]) {   /* __EVERY_ROAD_GOES_SOMEWHERE__: the road gone on as itself */
+          var pq = own[y4 * W + x4], ai = (y4 + R) * AW + x4 + R; ground[ai] = pq.src; terrain[y4][x4] = 'flat';
+          A[ai] = Object.assign({}, A[ai], { name: pq.name, base: pq.base, fl: pq.fl, info: pq.info, kind: pq.kind, sx: pq.cx, sy: pq.cy, dark: pq.info.dark[pq.cy * bt + pq.cx], house: false, t: 'flat' });
+          cover = cover.filter(function (c) { var tx = c.tx != null ? c.tx : Math.floor(c.x_m / tm2), ty = c.ty != null ? c.ty : Math.floor(c.y_m / tm2); var keep = !(tx === x4 && ty === y4); if (!keep) dropped.push(c.piece); return keep; });
+          lights = lights.filter(function (l) { return !(Math.floor(l.x_m / tm2) === x4 && Math.floor(l.y_m / tm2) === y4); });
+        }
         if (terrain[y4][x4] === 'flat') tiles[y4][x4] = r4 === 2 ? 'paved' : 'street';
       }
+      /* __EVERY_ROAD_GOES_SOMEWHERE__: a road gone on as itself off the board goes on through the ring the same way, to the ring's first
+         street or its end (a house of the ring in its way is not drawn), so it never stops at the board's edge either */
+      (typeof outRuns !== 'undefined' ? outRuns : []).forEach(function (rn) {
+        for (var k = 1; k <= R; k++) { var ax = rn.x + R + D4[rn.d][0] * k, ay = rn.y + R + D4[rn.d][1] * k; if (ax < 0 || ay < 0 || ax >= AW || ay >= AH) break;
+          var ai = ay * AW + ax, a = A[ai]; if (!a) break; if (!a.house && a.dark >= DK && (!ASPH || ASPH[a.kind])) break;
+          ground[ai] = rn.pic.src; A[ai] = Object.assign({}, a, { name: rn.pic.name, base: rn.pic.base, fl: rn.pic.fl, info: rn.pic.info, kind: rn.pic.kind, sx: rn.pic.cx, sy: rn.pic.cy, dark: rn.pic.info.dark[rn.pic.cy * bt + rn.pic.cx], house: false, t: 'flat' });
+          for (var si = sprites.length - 1; si >= 0; si--) { var q = sprites[si]; if (q.kind === 'house' && q.tiles[0] === ax && q.tiles[1] === ay) sprites.splice(si, 1); }
+          say.ringOwn = (say.ringOwn || 0) + 1; } });
+      /* __EVERY_ROAD_GOES_SOMEWHERE__: the barriers across the ends no walk got out of, stood after the paint (it clears what stood on a painted tile) */
+      (typeof bars !== 'undefined' ? bars : []).forEach(function (b) { var n = barOf(b.d); cover.push({ piece: n, x_m: (b.x + 0.5) * tm2, y_m: (b.y + 0.5) * tm2, tx: b.x, ty: b.y }); });
       return { road: road, say: say };
     }
   }

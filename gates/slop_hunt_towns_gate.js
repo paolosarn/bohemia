@@ -1,0 +1,101 @@
+#!/usr/bin/env node
+/* ============================================================================
+   THE SLOP HUNT, TOWNS (12/15/26; ask row 1226, Paolo 12/15: 'BRO IS IT POSSIBLE YOU JUST FR HUNT DOWN ALL THE DOGSHIT AI SLOP IN THE
+   GAME TO CLEAN IT UP HOLY FUCK THAT WOULD BE FUCKING NICE'). One regression leg for every class of slop SLOP HUNT TOWNS fixed on the
+   settlement screens, each with a planted red. The scorecard: records/BOHEMIA_SLOP_HUNT_TOWNS_12_15_26.md.
+
+   T  NOBODY IN A TOWN STANDS IN A T-POSE (find 1, Caravans upright: a townsman by the bar with both arms straight out)
+      T1 the source: the stretch idle (whose first and last key, stretch_h, is both arms level with the shoulders) is in no list a town
+         hands the idle player (IDLE_BY_CLIP, NO_T_IDLES), and every bare idle the town screen asks for carries one of those lists
+      T2 the reason still stands on the sheets (so the leg is not guarding a ghost): stretch_h is drawn at least twice a standing man's
+         width on the S facing of a town look
+      T3 the real surface: Caravans on the demo, phone upright; every idle the town's people play for 12 s is recorded at the idle player
+         itself: no stretch, and the people do idle (three kinds or more)
+   P  PLANTED: T1 run on the town screen with the stretch dealt again (wait: null) goes red
+   Z  nothing threw
+   node gates/slop_hunt_towns_gate.js [--static]   (about 60 s; --static skips T3)
+   ============================================================================ */
+'use strict';
+const fs = require('fs'), path = require('path');
+const ROOT = path.dirname(__dirname);
+let pass = 0, fail = 0;
+const ok = (n, c, w) => { if (c) pass++; else fail++; console.log((c ? '  ok   ' : '  FAIL ') + n + (w != null ? '  [' + w + ']' : '')); };
+const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const STATIC = process.argv.includes('--static');
+
+/* T1 on any text of the town screen: the idle lists and every bare idle call */
+function noTPose(src) {
+  const why = [];
+  const m = src.match(/var NO_T_IDLES = (\[[^\]]*\]);/);
+  if (!m) why.push('no NO_T_IDLES'); else if (/stretch/.test(m[1])) why.push('NO_T_IDLES deals the stretch');
+  const b = src.match(/var IDLE_BY_CLIP = \{([\s\S]*?)\};/);
+  if (!b) why.push('no IDLE_BY_CLIP');
+  else {
+    if (/stretch/.test(b[1])) why.push('IDLE_BY_CLIP deals the stretch');
+    if (/:\s*null/.test(b[1])) why.push('a clip in IDLE_BY_CLIP deals every idle (null)');
+  }
+  const calls = src.match(/I\.frame\([^;]*?set\s*:\s*'bare'[^;]*?\)/g) || [];
+  if (calls.length < 3) why.push('only ' + calls.length + ' bare idle calls found');
+  calls.forEach(c => { if (!/idles\s*:\s*(NO_T_IDLES|IDLE_BY_CLIP\[p\.clip\] \|\| NO_T_IDLES)/.test(c)) why.push('an idle call with no town list: ' + c.slice(0, 90)); });
+  return why;
+}
+
+(async () => {
+  const SET = rd('slices/BOHEMIA_SETTLEMENT_SCREEN.html');
+  console.log('T  NOBODY IN A TOWN STANDS IN A T-POSE');
+  const w1 = noTPose(SET);
+  ok('T1 the town never deals the stretch, every bare idle call carries the town\'s list', !w1.length, w1.join('; ') || 'IDLE_BY_CLIP, NO_T_IDLES, ' + (SET.match(/I\.frame\([^;]*?set\s*:\s*'bare'/g) || []).length + ' calls');
+
+  /* T2: the stretch_h key is the arms-out pose on the sheets (measured on the town's own cast) */
+  const IDX = JSON.parse(rd('slices/rig_idles/rig_idles.json'));
+  const st = (IDX.timelines && IDX.timelines.stretch) || [];
+  let wideKeys = 0, looked = 0, worst = '';
+  for (const f of fs.readdirSync(path.join(ROOT, 'slices/rig_idles')).filter(f => /^cast_.*\.json$/.test(f)).slice(0, 6)) {
+    const J = JSON.parse(rd('slices/rig_idles/' + f)), P = J.poses && J.poses.bare, C = J.sheets && J.sheets.bare && J.sheets.bare.cells;
+    if (!P || !C || !P.stretch_h || !P.C) continue;
+    looked++;
+    const tW = C[P.stretch_h[0]][2], cW = C[P.C[0]][2];
+    if (tW >= 2 * cW) wideKeys++;
+    worst = f.replace('.json', '') + ' stretch_h ' + tW + ' px wide, standing ' + cW;
+  }
+  ok('T2 the stretch opens on the arms-out key (stretch_h first in its timeline, drawn at least twice a standing man\'s width facing S)',
+    st.length && st[0][0] === 'stretch_h' && looked > 0 && wideKeys === looked, looked + ' town looks, ' + wideKeys + ' arms-out; ' + worst);
+
+  /* P: the planted red */
+  console.log('P  PLANTED');
+  const planted = SET.replace(/wait:NO_T_IDLES/, 'wait:null');
+  const wp = noTPose(planted);
+  ok('P1 the town screen dealing the stretch again (wait: null) goes red on T1', planted !== SET && wp.length > 0, wp.join('; ').slice(0, 120));
+
+  if (!STATIC) {
+    console.log('T3 THE REAL SURFACE (Caravans on the demo, the phone upright)');
+    const D = require(path.join(ROOT, 'tools/bohemia_drive_the_demo.js'));
+    let d = null;
+    const errs = [];
+    try {
+      d = await D.open({ profile: 'phone_portrait', fog: false, engage: false,
+        arm: "try { var s = JSON.parse(localStorage.getItem('bohemia.start') || '{}'); s.origin = s.origin || 'church'; localStorage.setItem('bohemia.start', JSON.stringify(s)); } catch (e) {}" });
+      d.page.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+      await d.fr.waitForFunction(() => window.LOOP && LOOP.start && typeof ctBases === 'function' && typeof loopOpenTown === 'function', null, { timeout: 180000 });
+      await d.fr.evaluate(() => { try { loopClose(); } catch (e) {} const b = ctBases().Caravans; loopOpenTown({ name: 'Caravans', x: b.x, y: b.y, tier: mapTierOf('Caravans') }); });
+      let tf = null;
+      for (let i = 0; i < 60 && !tf; i++) {
+        await d.page.waitForTimeout(500);
+        for (const f of d.page.frames()) { if (/BOHEMIA_SETTLEMENT_SCREEN/.test(f.url())) { try { if (await f.evaluate(() => !!(window.BohemiaIdles && window.BohemiaSettlement && BohemiaSettlement._cam().place === 'Caravans'))) tf = f; } catch (e) {} } }
+      }
+      if (!tf) ok('T3 the town opened', false, 'Caravans never came up');
+      else {
+        await tf.evaluate(() => { const I = window.BohemiaIdles, o = I.frame; window.__SLOP_KINDS = {};
+          I.frame = function (look, seed) { const q = o.apply(this, arguments); if (q && q.kind && /^(settle|lead|home):/.test(String(seed))) window.__SLOP_KINDS[q.kind] = (window.__SLOP_KINDS[q.kind] || 0) + 1; return q; }; });
+        await d.page.waitForTimeout(12000);
+        const K = await tf.evaluate(() => window.__SLOP_KINDS);
+        const kinds = Object.keys(K || {});
+        ok('T3 12 s of Caravans: no townsman plays the stretch, and they idle (three kinds or more)', kinds.length >= 3 && !K.stretch, JSON.stringify(K));
+      }
+    } catch (e) { ok('T3 the real surface ran', false, String(e).slice(0, 200)); }
+    ok('Z nothing threw', !errs.length, errs.slice(0, 2).join(' | ') || '0 page errors');
+    try { if (d) await d.close(); } catch (e) {}
+  }
+  console.log((fail ? 'RED' : 'GREEN') + '  ' + pass + ' passed, ' + fail + ' failed');
+  process.exit(fail ? 1 : 0);
+})();

@@ -44,7 +44,7 @@ ctx.DB.streetKit = J('street_board.json'); ctx.DB.streetDress = J('dressing.json
 try { ctx.DB.streetJoins = JSON.parse(fs.readFileSync(path.join(ROOT, 'slices/fight_ground/kit_street/joins/joins.json'), 'utf8')); } catch (e) {}
 const F = ctx.FIGHT, P = ctx.DB.ours.place_boards.value.places, RNrow = ctx.DB.ours.road_network, RN = RNrow.value, LIFT = ctx.DB.streetDress.lift;
 const BUILT = {}, PAVED = {}, ASPH = {}; RN.built.forEach(k => BUILT[k] = 1); RN.paved.forEach(k => PAVED[k] = 1); (RN.asphalt || []).forEach(k => ASPH[k] = 1);
-const KIT = {}; Object.keys(ctx.DB.streetKit.streets.pieces).forEach(k => { KIT[ctx.DB.streetKit.streets.dir + ctx.DB.streetKit.streets.pieces[k].src] = k; });
+const KIT = {}, SRC2NAME = {}; Object.keys(LIFT).forEach(n => { if (LIFT[n] && LIFT[n].src) SRC2NAME[LIFT[n].src] = n; }); Object.keys(ctx.DB.streetKit.streets.pieces).forEach(k => { KIT[ctx.DB.streetKit.streets.dir + ctx.DB.streetKit.streets.pieces[k].src] = k; });
 if (ctx.DB.streetJoins) Object.keys(ctx.DB.streetJoins.pieces).forEach(k => { KIT[ctx.DB.streetJoins.dir + ctx.DB.streetJoins.pieces[k].src] = k; });
 const PAINT = {}, NOP = {}; (RN.paint_on || ['flat', 'rough', 'debris']).forEach(t => PAINT[t] = 1); (RN.no_paint || []).forEach(k => NOP[k] = 1);
 const D4 = [[1, 0], [-1, 0], [0, 1], [0, -1]], isH = t => /^height/.test(t);
@@ -94,6 +94,11 @@ function read(S, L) {
     const g = L.ground[(y + R) * AWr + x + R] || '';
     const cutHere = L.streets && (L.streets.cutAt || []).some(c => c[0] === x && c[1] === y) && g.indexOf('#') > 0;   /* a curb cut: its own sidewalk */
     if (r === 3) { if (!(KIT[g] || cutHere) || S.terrain[y][x] !== 'flat' || L.tiles[y][x] !== 'street' || NOP[kindAt(x, y)]) out.fake.push('painted@' + x + ',' + y + ' ' + g + ' ' + kindAt(x, y)); continue; }
+    if (r === 4) {   /* ROADS ONE 12/15 (__EVERY_ROAD_GOES_SOMEWHERE__): a road gone on as itself shows its own picture's road tile (asphalt, or the paved kind), flat, a street */
+      const i4 = g.indexOf('#'), nm = i4 > 0 ? SRC2NAME[g.slice(0, i4)] : null, inf = nm ? LIFT[nm] : null, t4 = i4 > 0 ? g.slice(i4 + 1).replace(/[hv]/g, '').split(',') : null;
+      const dk4 = inf && t4 ? inf.dark[(+t4[1]) * 5 + (+t4[0])] : 0, k4 = nm ? nm.split('.')[0] : null;
+      if (!(inf && ((dk4 >= DK && ASPH[k4]) || PAVED[k4])) || S.terrain[y][x] !== 'flat' || (L.tiles[y][x] !== 'street' && L.tiles[y][x] !== 'paved')) out.fake.push('own@' + x + ',' + y + ' ' + g + ' dark ' + dk4);
+      continue; }
     if (KIT[g]) { out.fake.push('unsaid@' + x + ',' + y); continue; }
     if (r === 2) { if (!PAVED[kindAt(x, y)]) out.fake.push('paved@' + x + ',' + y + ' ' + kindAt(x, y)); continue; }
     const i = g.indexOf('#'), base = String(nameAt(x, y)).split('|')[0], info = LIFT[base];
@@ -149,10 +154,10 @@ function read(S, L) {
       const S0 = deal(q, false), L0 = S0.boardDef.laid; boards++;
       if (!L0 || S0.w !== w1 || S0.h !== h1) return;
       for (let y = 0; y < h1; y++) for (let x = 0; x < w1; x++) { const gi = (y + R) * AW + x + R, diff = g1[gi] !== L0.ground[gi] || t1[y][x] !== S0.terrain[y][x];
-        if (road[y * W + x] === 3) painted++; if (!diff) continue; changed++;
-        if (road[y * W + x] !== 3) stray.push(q.tag + ' s' + q.i + ' @' + x + ',' + y + ' ' + t1[y][x] + '/' + S0.terrain[y][x]); }
+        if (road[y * W + x] >= 3) painted++; if (!diff) continue; changed++;   /* 3 the kit's, 4 a road gone on as itself (ROADS ONE) */
+        if (road[y * W + x] < 3) stray.push(q.tag + ' s' + q.i + ' @' + x + ',' + y + ' ' + t1[y][x] + '/' + S0.terrain[y][x]); }
       (S0.boardDef.cover || []).forEach(c => { if (cov1[c.piece + '@' + c.x_m + ',' + c.y_m]) return; const tx = Math.floor(c.x_m / 12), ty = Math.floor(c.y_m / 12);
-        if (!(tx >= 0 && ty >= 0 && tx < w1 && ty < h1 && road[ty * W + tx] === 3)) stray.push(q.tag + ' s' + q.i + ' cover ' + c.piece + '@' + tx + ',' + ty); });
+        if (!(tx >= 0 && ty >= 0 && tx < w1 && ty < h1 && road[ty * W + tx] >= 3)) stray.push(q.tag + ' s' + q.i + ' cover ' + c.piece + '@' + tx + ',' + ty); });
       if (S0.housesErr !== 'not joined' && S1.housesErr === 'not joined') lost++; });
     check(stray.length === 0 && lost === 0 && boards >= 60, 'R4', 'FIXED THERE AND ONLY THERE: ' + boards + ' boards against the join off: ' + changed + ' tiles changed, every one painted (' + painted + ' painted); ' + lost + ' boards lost their join between the lines' + (stray.length ? ': ' + stray.slice(0, 4).join('; ') : '')); }
   const ws = Object.keys(tot.widths).map(Number).sort();

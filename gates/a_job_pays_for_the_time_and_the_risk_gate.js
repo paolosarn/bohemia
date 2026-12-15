@@ -78,7 +78,10 @@ const fnBody = (src, re) => { const m = re.exec(src); if (!m) return ''; const j
 const lj = fnBody(CW, /function loopJobPay\(base, place, st(, offer)?\)\{/);   /* JOBS 2 11/27: and the job (offer), for what the valley is short of (rule 485(b)) */
 ok('the map\'s pay reads the town\'s standing (the board\'s number first, else the town\'s own bar)', /st\.mult/.test(lj) && /BohemiaJobPay\.at\(String\(place\)/.test(lj));
 ok('the take hands the town and the board\'s number to the pay', (CW.indexOf('pay: loopJobPay(c.pay, town.name, c.standing)') >= 0 || CW.indexOf('pay: loopJobPay(c.pay, town.name, c.standing, c)') >= 0));
-ok('the town\'s board shows the bent pay, says killing work or walking pay and the standing under the trip, and sends the number with the contract', /standHere\(\)[\s\S]*st\.mult/.test(fnBody(SE, /function payShown\(p(, o)?\)\{/)) && /ST\.word/.test(SE) && /BohemiaJobPay\.violenceWord\(o\.id\)/.test(SE) && SE.indexOf('standing:{mult:standHere().mult}') >= 0);
+/* RE-AIMED 12/15 by SAY LESS TWO (VAMILY rule 661(a)(b), ask row 1223): the card no longer says killing work or walking pay nor the
+   friend's price under the trip (no modifiers stacked on the card); the bent pay is what the mouth says, and the number still rides
+   with the contract. The engine's words stay for a screen that acts on them. */
+ok('the town\'s board shows the bent pay and sends the number with the contract; the card says no standing and no violence word (rule 661)', /standHere\(\)[\s\S]*st\.mult/.test(fnBody(SE, /function payShown\(p(, o)?\)\{/)) && !/ST\.word/.test(SE) && !/BohemiaJobPay\.violenceWord\(o\.id\)/.test(SE) && SE.indexOf('standing:{mult:standHere().mult}') >= 0);
 ok('the phone passes the place, so it lists the bent pay', (PH.indexOf('loopJobPay(o.pay, name)') >= 0 || PH.indexOf('loopJobPay(o.pay, name, null, o)') >= 0));
 ok('both pages load the pay engine', CW.indexOf('<script src="../engine/bohemia_job_pay.js"></script>') >= 0 && SE.indexOf('<script src="../engine/bohemia_job_pay.js"></script>') >= 0);
 const SH = fs.readFileSync(path.join(ROOT, 'tools/bohemia_run2_board_shelf.py'), 'utf8');

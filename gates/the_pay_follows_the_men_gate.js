@@ -115,7 +115,7 @@ const TT = MODE + ' ' + SHAPE;
       for (let i = 0; i < 20; i++) { c = await fr.evaluate(({ id, n0 }) => { const h = (LOOP.held || []).filter(x => x && x.id === id)[0]; return h && (LOOP.held || []).length > n0 ? { pay: h.pay } : null; }, { id: b.id, n0 }); if (c) break; await P.waitForTimeout(400); }
     }
     ok('P2 ' + TT + ': the town\'s board, ' + (b.none ? 'no killing job among ' + b.n + ' people' : b.id + ': "' + b.word + '" (the map deals ' + (b.want && b.want.men) + ', x' + (b.want && b.want.base.size) + '), the card says ' + b.shownNum + '; taken, the map\'s contract pays ' + (c && c.pay)),
-      !b.none && b.want && (b.want.base.size > 1 ? (b.says && b.men === b.want.men) : !b.says) && c && b.shownNum && c.pay === b.shownNum, b.none ? '' : b.txt.slice(0, 200));
+      !b.none && b.want && !b.says /* SAY LESS TWO 12/15 (rule 661(b)): the card never says the bigger crew; the pay still follows the men */ && c && b.shownNum && c.pay === b.shownNum, b.none ? '' : b.txt.slice(0, 200));
   } catch (e) { ok('the walk ran', false, String(e && e.message || e).slice(0, 200)); }
   const e2 = errs.filter(e => !/ResizeObserver|favicon/.test(e));
   ok('P3 ' + TT + ': no page error', e2.length === 0, e2.slice(0, 2).join(' | '));
