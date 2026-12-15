@@ -4,7 +4,7 @@
    ON THE DEMO HE PLAYS (the phone held up, real touches), on the map off any town's ground:
      K0 a beast fight through the one door (the shell's own end, the spoils, home): the kill lies on the map beside where the fight was
      K1 NO WORDS: the kill is drawn as the animal on its side and nothing else: no plate, no kilos, no clock, no choices, no cart
-     K2 ONE TAP on the kill (a real finger): WORLD 27 12/6 (rule 522(a)): the butchering is ONE HOUR on the map's clock and its meat goes
+     K2 ONE TAP on the kill (a real finger): WORLD 27 12/6 (rule 522(a)): the butchering is ONE HOUR A CUT on the map's clock (HARVEST THREE 12/15, rule 655: no flat three, a bigger kill more hours) and its meat goes
         in the STASH as cuts (fresh, its hours on its name), the company's food untouched; and its hide is a roll of ECONOMY's
         HIDES in the stash; the kill is gone from the map, the clock did not move, no card and no screen opened, the purse did not move
      K3 NO CART: the walk is not slower with the hides in the stash; the old hooks are gone (no pace, no haul, no tell, no leave, no den)
@@ -89,9 +89,12 @@ async function legsOnce(tag) {
       left: !!BohemiaCarcass.state().list.filter(c => c.id === id).length, mode: MODE, meet: !!(window.MEET && MEET.up), fight: !!LOOP.fighting, page: !!(window.parent.document.getElementById('spoilsdoor') || window.parent.document.getElementById('fightFrame')),
       settle: [...window.parent.document.querySelectorAll('iframe')].some(f => /SETTLEMENT_SCREEN|ROSTER_SCREEN/.test(f.src || '') && f.offsetParent !== null) }; }, c1 && c1.id);
   const MS = (BohemiaCarcassData.meat_stash || {}), keepM = (MS.keep_h && MS.keep_h.value) * 60, hourM = MS.butcher_mins && MS.butcher_mins.value;
-  ok('K2' + tag + ' ONE TAP: an hour with the knives (' + k2.mins + ' min), its meat in the stash as ' + (k2.cuts || []).length + ' fresh cut(s) ' + JSON.stringify((k2.cuts || []).map(x => x.name)) + ', the food untouched, its hide a roll of HIDES in the stash, the kill gone, no card, no screen (' + tp.how + ')',
+  /* HARVEST THREE 12/15 (rule 655, ask row 1218; newer than 522(a)'s flat hour): every cut the meat makes goes in (no flat three), the
+     data's hour a cut, so a bigger kill is more hours on the clock */
+  const hourAll = hourM * Math.max(1, (k2.cuts || []).length);
+  ok('K2' + tag + ' ONE TAP: an hour with the knives a cut (' + k2.mins + ' min for ' + (k2.cuts || []).length + '), its meat in the stash as ' + (k2.cuts || []).length + ' fresh cut(s) ' + JSON.stringify((k2.cuts || []).map(x => x.name)) + ', the food untouched, its hide a roll of HIDES in the stash, the kill gone, no card, no screen (' + tp.how + ')',
     tp.how === 'a tap' && k2.food === before.food && k2.trade.join() === 'hides' && /g_hides/.test(k2.icon[0] || '') && k2.cuts.length >= 1 && k2.cuts.every(x => x.meat === 'meat' && x.fresh === keepM && x.base > 0 && /fresh, \d+h$/.test(x.name)) &&
-    k2.bag === before.bag + 1 + k2.cuts.length && !k2.left && k2.mins === hourM && k2.t >= before.t + hourM && k2.bats === before.bats && k2.mode === 'city' && !k2.meet && !k2.fight && !k2.page && !k2.settle,
+    k2.bag === before.bag + 1 + k2.cuts.length && !k2.left && k2.mins === hourAll && k2.t >= before.t + hourAll && k2.bats === before.bats && k2.mode === 'city' && !k2.meet && !k2.fight && !k2.page && !k2.settle,
     JSON.stringify({ before, after: k2 }));
   const v1b = await fr.evaluate(() => { render(); return { birds: BohemiaCarcass.sky().birds, flew: BohemiaCarcass.last().flew | 0, layer: !!document.getElementById('killrise') }; });
   ok('V1' + tag + ' NO VULTURES: nothing circles the kill, no lair birds; the two icons rose off it on their own layer, the map not redrawn for them',

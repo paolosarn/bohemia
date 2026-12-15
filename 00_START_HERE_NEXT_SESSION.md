@@ -1,3 +1,17 @@
+GRIP ONE (grip-one): 12/15 LATEST -- block handoffs/GRIP.md. Ask row 1225 (Paolo 12/15: 'just like all the weapons arent connected to
+hands and stuff and the two handed weapons m not seeing two handed animations man its atrocious'). BUILD 12/15zm - THE WEAPON IS IN HIS
+HANDS: his two fists read off the rig on every key and facing (slices/rig_hold/grip_hands.json); every borrowed weapon laid by the FISTS,
+never the feet; a two-hander on the 152 kinds of man with no two-handed keys of their own takes the long gun's two-handed keys every body
+has; no bare idle with a thing in his fist; the caravans' gun cut in its own cell. MEASURED from his late save, three glasses: worst 41 /
+33 / 37 art px -> 1.8 / 2.4 / 2.4; both hands on every two-handed key but the hurt's. Gate THE WEAPON IS IN HIS HANDS 12/0. NEXT: a
+two-handed hurt and the overhead swing on the 152 need renders. Pictures: records/target/grip_one/. TAB: RUN (any fight).
+
+SLOP HUNT MAP (slop-hunt-map): 12/15 LATEST -- block handoffs/SLOP_HUNT_MAP.md. Ask row 1226 (Paolo 12/15: 'BRO IS IT POSSIBLE YOU JUST FR
+HUNT DOWN ALL THE DOGSHIT AI SLOP IN THE GAME TO CLEAN IT UP'), VAMILY rule 664. BUILD 12/15ze - NOTHING STANDS IN ON THE MAP (no tan
+stand-in boxes on the far land, row 1251; DESI's hint wears his helmet, row 1252); BUILD 12/15zl - A NAME STAYS BY ITS PLACE (no name
+stacked three lines from its place at the far stop, row 1263; no stone on a town's name, row 1264). Seen from his late save (fog on) on
+the three glasses. Gate NOTHING STANDS IN ON THE MAP 10/0 (four planted reds). Scorecard records/BOHEMIA_SLOP_HUNT_MAP_12_15_26.md. TAB: RUN (the map).
+
 ROADS ONE (roads-one): 12/15 LATEST -- block handoffs/ROADS.md. Ask row 1209 (Paolo 12/15, his screen of a strip of road starting and
 ending in the middle of a fight board: 'make sure on any combat map anytime there are no roads that dont connect to other roads at all
 time bro if there is a road it has to connect someway to the edge of the map okay cmon'). BUILD 12/15z - EVERY ROAD GOES SOMEWHERE: every

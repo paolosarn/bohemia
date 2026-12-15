@@ -142,6 +142,12 @@
      (the '_blink', '_look_l', '_look_r', '_wince' rows of his atlas); a face with none still breathes. While a face talks its
      mouth is the talker's (engine/bohemia_crew_faces.js talk) and this clock leaves it alone. */
   var KEY_MS = 60000 / 120 / 3, LIVE = [], CLOCK = null, K = 0, STILL = false;
+  /* __HIS_MEN_MOVE_SMOOTH__ (SMOOTH ONE 12/15, VAMILY rule 662(a); records/BOHEMIA_SMOOTH_ONE_HIS_MEN_MOVE_SMOOTH_12_15_26.md): the clock
+     ticks FOUR times a key (24 a second, the film rate); his breath (a move on the glass) is drawn at every tick, to an eighth of a
+     pixel (the face is painted with smoothing on, so a fraction of a pixel shows), instead of six times a second in half pixels. The
+     frames (the blink, the eyes, the wince) still change only on a key of the 120 BPM grid. root.__SMOOTH_OFF: the old clock. */
+  var TICKS = 4;
+  function ticks() { return root.__SMOOTH_OFF ? 1 : TICKS; }
   function seed(look, salt) { var h = 2166136261 >>> 0, t = String(look) + '|' + salt; for (var i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return (h >>> 0) / 4294967296; }
   /* how hurt he is, for the wince: 3 fresh (the blood), 2 mending (the band-aid), 1 a mark for life, 0 whole */
   function hurt(marks) {
@@ -149,8 +155,8 @@
     if (marks.indexOf('bandaid') >= 0) return 2;
     return marks.length ? 1 : 0;
   }
-  function lifeAt(e, k) {
-    var amp = e.size / 128, ph = ((k + e.off) % 24) / 24;
+  function lifeAt(e, kf) {
+    var k = Math.floor(kf), amp = e.size / 128, ph = (((kf + e.off) % 24) + 24) % 24 / 24;   /* kf: keys, a fraction between two (the breath) */
     var dy = -amp * (0.5 - 0.5 * Math.cos(2 * Math.PI * ph));      /* in for twelve keys, out for twelve */
     var h = hurt(marksOf(e.look)), frame = null;
     var pw = h === 3 ? 30 : h === 2 ? 48 : h === 1 ? 84 : 0;          /* a wince every 5 s fresh, 8 s mending, 14 s for life */
@@ -158,7 +164,7 @@
     if (pw && (k + e.off * 3) % pw < 3) { frame = '_wince'; dy = -amp * 0.9; }   /* the breath catches */
     else if ((k + e.off) % pb === 0) frame = '_blink';
     else if ((k + e.off * 2) % pl < 4) frame = (Math.floor((k + e.off * 2) / pl) % 2) ? '_look_l' : '_look_r';
-    return { dy: Math.round(dy * 2) / 2, frame: frame };
+    return { dy: kf === k ? Math.round(dy * 2) / 2 : Math.round(dy * 8) / 8, frame: frame };   /* on a key as before; between keys to an eighth */
   }
   /* the life frame over the face just painted: the same ADD and CUT as a mark */
   function lifeOver(x, look, frame, size) {
@@ -172,12 +178,13 @@
   function tick() {
     if (STILL) return;
     K++;
+    var T = ticks(), kf = K / T;   /* __HIS_MEN_MOVE_SMOOTH__: the keys so far, a fraction between two */
     for (var i = LIVE.length - 1; i >= 0; i--) {
       var e = LIVE[i], c = e.c;
-      if (!c.isConnected) { if (e.seen || K - e.born > 30) LIVE.splice(i, 1); continue; }
+      if (!c.isConnected) { if (e.seen || kf - e.born > 30) LIVE.splice(i, 1); continue; }
       e.seen = true;
       if (c.__talk) { e.last = ''; continue; }
-      var f = lifeAt(e, K), key = (f.frame || '') + '|' + f.dy;
+      var f = lifeAt(e, T > 1 ? kf : Math.floor(kf)), key = (f.frame || '') + '|' + f.dy;
       if (f.frame && !has(e.look)) load(e.look, function () {});
       if (key === e.last) continue;
       e.last = key; c.dataset.life = key;
@@ -188,8 +195,8 @@
   function live(c, look, size, repaint) {
     if (!c || !repaint || typeof setInterval === 'undefined') return false;
     for (var i = 0; i < LIVE.length; i++) if (LIVE[i].c === c) { LIVE[i].look = look; LIVE[i].size = size; LIVE[i].repaint = repaint; return true; }
-    LIVE.push({ c: c, look: look, size: size, repaint: repaint, off: Math.floor(seed(look, 'o') * 24), last: '', born: K, seen: false });
-    if (!CLOCK) CLOCK = setInterval(tick, KEY_MS);
+    LIVE.push({ c: c, look: look, size: size, repaint: repaint, off: Math.floor(seed(look, 'o') * 24), last: '', born: K / ticks(), seen: false });
+    if (!CLOCK) CLOCK = setInterval(tick, KEY_MS / ticks());
     return true;
   }
   /* still(true): every face holds its resting picture (a gate comparing pixels, a screen that wants a still face); still(false)

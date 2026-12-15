@@ -118,7 +118,7 @@
 
   /* ---- THE NAME AND THE TAP: drawn before the land's names, which step aside for it ---- */
   function drawNames(){
-    RP.drawn = 0; RP.named = 0;
+    RP.drawn = 0; RP.named = 0; RP.steps = [];
     if (typeof MODE === 'undefined' || MODE !== 'city') return;
     /* WORLD THIRTY-TWO 12/12 (__THE_MAP_SAYS_LESS__, VAMILY rule 608(c), Battle Brothers first: its map names its towns and puts no words
        on a place you have not pointed at): a place names itself only up close (slices/bohemia_map_says_less.js PLACE_TW; was from a
@@ -144,14 +144,15 @@
       try { MAP_TOWN_HIT.push(hit); } catch(_e){}
       if (!(TW >= minTW)) return;   /* __THE_MAP_SAYS_LESS__: the tap box above stands; the name waits for the close view */
       var w = Math.ceil(g.measureText(c.name).width) + 8, ty = Math.round(q.sy - TH * 0.6), bx = Math.round(q.sx - w / 2), free = false;
-      for (var tries = 0; tries < 3 && !free; tries++) {
+      var ty0 = ty;   /* __A_NAME_STAYS_BY_ITS_PLACE__ (SLOP HUNT MAP 12/15, rule 608): one step up at most, or the place stands unnamed */
+      for (var tries = 0; tries < (window.__NAMES_STACK ? 3 : 2) && !free; tries++) {
         free = (!window.mapNameFree || window.mapNameFree([bx, ty - 10, w, 13])); if (!free) ty -= 14; }
       if (!free || ty < 12 || ty > CVH - 4) return;
       try { if (window.mapNameTake) window.mapNameTake([bx, ty - 10, w, 13], c.name, 'place'); } catch(_e){}
       hit.plate = { x: bx, y: ty - 10, w: w, h: 13 };
       g.fillStyle = 'rgba(14,11,8,0.82)'; g.fillRect(bx, ty - 10, w, 13);
       g.fillStyle = '#e8dcc0'; g.fillText(c.name, Math.round(q.sx), ty);
-      RP.named++;
+      RP.named++; (RP.steps || (RP.steps = [])).push([c.name, ty0 - ty]);
     });
     g.restore();
   }

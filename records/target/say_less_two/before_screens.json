@@ -1,0 +1,71 @@
+{
+ "why": "SAY LESS TWO 12/15: the swept screens as main 73b75ca54+ drew them before rule 661's sweep (tools/bohemia_say_less_two_card.js --screens on an untouched main checkout, his late save); the gate's W0 judges them with the W legs' own check, which must say red",
+ "screens": {
+  "phone_portrait": {
+   "board": {
+    "lines": 20,
+    "h": 440,
+    "text": "\u00d7\nNOLAN GAINES, THE PASTOR\nAnh Bautista wants a cut.\nWHAT THEY THINK OF YOU: NEUTRAL 50\nNEW JOBS HERE IN 18 HRS\nCOME BACKClose the two houses the Pures keep\nHERMANA LUZ OCAMPO, WHO RUNS THE CHURCH'S SOUP LINE\n \n959\nbatteries\n \n\u00b7\n4 H\nCOME BACKClear the market hall for a shelter\nHERMANA LUZ OCAMPO, WHO RUNS THE CHURCH'S SOUP LINE\n \n285\nbatteries\n \n\u00b7\n2 H 30\nPAID THEREWalk the soup carts to the Volunteers\nHERMANO JULIO, WHO COOKS FOR THE CHURCH\n \n268\nbatteries\n \n\u00b7\n5 H 20\nHeld: 0 of 2 contracts."
+   },
+   "road": {
+    "lines": 13,
+    "h": 393,
+    "text": "ON THE ROAD\nDO\u00d1A PILI\nunder a truck with no front wheel\nMy axle's shot to hell, honey. I've got the part, but I don't have the arms. Give me one hour of your boys lifting and I owe you. A trucker always pays back, ask anybody.\nLift the truck. One hour.\n1 H\nSell her the time: ten batteries.\n+10 BAT \u00b7 1 H\nNo time."
+   },
+   "tent": {
+    "lines": 8,
+    "h": 227,
+    "text": "\u00d7\nYOU\nWe rest here.\nDAY 1 06:00 DAY\n41\nBATTERIES\n A NIGHT 677 NIGHTS LEFT\nSLEEPS HERE: YOU, DESI\nYour company"
+   },
+   "retinue": {
+    "lines": 27,
+    "h": 575,
+    "text": "\u00d7\nYOU\nThere's room for one more.\nFOLLOWERS 2700 THE CREW EVERYBODY KNOWS \n0 OF 4 PLACES\n THE NEXT AT 3350\nCOOK\nSCOUT\nLOOKOUT\nPAYMASTER\nBLACKSMITH\nSURGEON\nBOUNTY HUNTER\nBRIGAND\nCARTOGRAPHER\nDRILL SERGEANT\nMINSTREL\nNEGOTIATOR\nRECRUITER\nSCAVENGER\n290\nTRADER\nAGENT\nALCHEMIST\nQUARTERMASTER\nGRACIELA OCHOACOOK\n1 OF 2 TOWNS"
+   }
+  },
+  "phone_landscape": {
+   "board": {
+    "lines": 20,
+    "h": 274,
+    "text": "\u00d7\nNOLAN GAINES, THE PASTOR\nJonah Renner and me shook on it.\nWHAT THEY THINK OF YOU:\nNEUTRAL 50\nNEW JOBS HERE IN 18 HRS\nCOME BACKClose the two houses the Pures keep\nHERMANA LUZ OCAMPO, WHO RUNS THE CHURCH'S SOUP LINE\n \n959\nbatteries\n \n\u00b7\n4 H\nCOME BACKClear the market hall for a shelter\nHERMANA LUZ OCAMPO, WHO RUNS THE CHURCH'S SOUP LINE\n \n285\nbatteries\n \n\u00b7\n3 H 10\nPAID THEREWalk the soup carts to the Volunteers\nHERMANO JULIO, WHO COOKS FOR THE CHURCH\n \n268\nbatteries\n \n\u00b7\n5 H 20\nHeld: 0 of 2 contracts."
+   },
+   "road": {
+    "lines": 14,
+    "h": 210,
+    "text": "ON THE ROAD\nDO\u00d1A PILI\nunder a truck with no front wheel\nMy axle's shot to hell, honey. I've got the part, but I don't have the arms. Give me one hour of your boys lifting and I owe you. A trucker always pays back, ask anybody.\nLift the truck. One hour.\n1 H\nSell her the time: ten batteries.\n+10 BAT \u00b7 1 H\nNo time."
+   },
+   "tent": {
+    "lines": 8,
+    "h": 227,
+    "text": "\u00d7\nYOU\nWe rest here.\nDAY 1 06:00 DAY\n41\nBATTERIES\n A NIGHT 677 NIGHTS LEFT\nSLEEPS HERE: YOU, DESI\nYour company"
+   },
+   "retinue": {
+    "lines": 8,
+    "h": 338,
+    "text": "\u00d7\nYOU\nThere's room for one more.\nFOLLOWERS 2700 THE CREW EVERYBODY KNOWS \n0 OF 4 PLACES\n THE NEXT AT 3350\n290\nGRACIELA OCHOACOOK\n1 OF 2 TOWNS"
+   }
+  },
+  "widescreen": {
+   "board": {
+    "lines": 18,
+    "h": 313,
+    "text": "\u00d7\nNOLAN GAINES, THE PASTOR\nJonah Renner and me shook on it.\nWHAT THEY THINK OF YOU: NEUTRAL 50\nNEW JOBS HERE IN 18 HRS\nCOME BACKClose the two houses the Pures keep\nHERMANA LUZ OCAMPO, WHO RUNS THE CHURCH'S SOUP LINE\n \n959\nbatteries\n \n\u00b7\n4 H\nCOME BACKClear the market hall for a shelter\nHERMANA LUZ OCAMPO, WHO RUNS THE CHURCH'S SOUP LINE\n \n285\nbatteries\n \n\u00b7\n2 H 30\nPAID THEREWalk the soup carts to the Volunteers\nHERMANO JULIO, WHO COOKS FOR THE CHURCH\n \n268\nbatteries\n \n\u00b7\n5 H 20\nHeld: 0 of 2 contracts."
+   },
+   "road": {
+    "lines": 13,
+    "h": 393,
+    "text": "ON THE ROAD\nDO\u00d1A PILI\nunder a truck with no front wheel\nMy axle's shot to hell, honey. I've got the part, but I don't have the arms. Give me one hour of your boys lifting and I owe you. A trucker always pays back, ask anybody.\nLift the truck. One hour.\n1 H\nSell her the time: ten batteries.\n+10 BAT \u00b7 1 H\nNo time."
+   },
+   "tent": {
+    "lines": 8,
+    "h": 199,
+    "text": "\u00d7\nYOU\nWe rest here.\nDAY 1 06:00 DAY\n41\nBATTERIES\n A NIGHT 677 NIGHTS LEFT\nSLEEPS HERE: YOU, DESI\nYour company"
+   },
+   "retinue": {
+    "lines": 26,
+    "h": 410,
+    "text": "\u00d7\nYOU\nThere's room for one more.\nFOLLOWERS 2700 THE CREW EVERYBODY KNOWS \n0 OF 4 PLACES\n THE NEXT AT 3350\nCOOK\nSCOUT\nLOOKOUT\nPAYMASTER\nBLACKSMITH\nSURGEON\nBOUNTY HUNTER\nBRIGAND\nCARTOGRAPHER\nDRILL SERGEANT\nMINSTREL\nNEGOTIATOR\nRECRUITER\nSCAVENGER\n290\nTRADER\nAGENT\nALCHEMIST\nQUARTERMASTER\nGRACIELA OCHOACOOK\n1 OF 2 TOWNS"
+   }
+  }
+ }
+}

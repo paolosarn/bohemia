@@ -14,6 +14,7 @@
 const path = require('path'), fs = require('fs');
 const drive = require(path.join(__dirname, 'bohemia_drive_the_demo.js'));
 const PROFILE = process.argv[2] || 'phone_portrait', OUT = process.argv[3] || '/tmp/say_less_two';
+const SCREENS = process.argv.includes('--screens');   /* the sweep (rule 661(c)): the board's sheet, a road card, the camp's tent and retinue, rows each */
 const SWAP = process.argv.includes('--swap'), SHOT = process.argv.includes('--shot'), PLANT = !!process.env.SAY_LESS_TWO_PLANT;
 fs.mkdirSync(OUT, { recursive: true });
 const HIRES = [['THE ROAD KNIGHT','hedge_knight',9],['THE BLADE','swordmaster',8],['THE GUN FOR HIRE','sellsword',9],['OLD SARGE','retired_soldier',8],['WILD ONE','wildman',8],['THE PIT','gladiator',8],['THE HUNTER','hunter',8],['THE BUTCHER','butcher',7],['THE MASON','mason',7]];
@@ -64,6 +65,20 @@ const READ = (plant) => {
     sheet: { w: Math.round(r.width), h: Math.round(r.height), y: Math.round(r.y) }, scrolls: sh.scrollHeight > sh.clientHeight + 2 };
 };
 
+/* any screen's rows of text, box by box (the same count as the card's): sel is the screen's root in its frame */
+const ROWS = (sel) => {
+  const root = document.querySelector(sel); if (!root) return null;
+  const vis = (el) => { const s = getComputedStyle(el); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity === 0) return false; const b = el.getBoundingClientRect(); return b.width > 1 && b.height > 1; };
+  const own = (el) => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+  const linesOf = (el) => { const tops = []; const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) { if (!n.textContent.trim()) continue; const R = document.createRange(); R.selectNodeContents(n);
+      [...R.getClientRects()].forEach(q => { if (q.width < 1 || q.height < 1) return; const c = q.top + q.height / 2; if (!tops.some(t => Math.abs(t - c) < q.height * 0.5)) tops.push(c); }); }
+    return Math.max(tops.length ? 0 : 1, tops.length); };
+  const all = [root, ...root.querySelectorAll('*')].filter(vis);
+  const texts = all.filter(el => own(el) && !(el.parentElement && own(el.parentElement) && el !== root));
+  const r = root.getBoundingClientRect();
+  return { lines: texts.reduce((t, el) => t + linesOf(el), 0), h: Math.round(r.height), text: (root.innerText || '').replace(/\n{2,}/g, '\n').trim().slice(0, 900) };
+};
 (async () => {
   const arm = "try { var s = JSON.parse(localStorage.getItem('bohemia.start') || '{}'); s.origin = s.origin || 'church'; localStorage.setItem('bohemia.start', JSON.stringify(s)); } catch (e) {}";
   const d = await drive.open({ profile: PROFILE, fog: false, engage: false, arm });
@@ -101,6 +116,19 @@ const READ = (plant) => {
     };
     const tapSel = async (sel, k) => { const q = await sf.evaluate(({ sel, k }) => { const e = [...document.querySelectorAll(sel)][k | 0]; if (!e) return null; e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, { sel, k }); if (!q) return false; await tapAt(box.x + q.x, box.y + q.y); await page.waitForTimeout(1200); return true; };
     out.board = await openBoard();
+    if (SCREENS) {   /* the sweep: the board's own sheet, then a road card on the map, then his camp's tent and retinue */
+      const shot = async (n) => { if (SHOT || !process.env.SAY_LESS_TWO_GATE) await page.screenshot({ path: path.join(OUT, PROFILE + '_' + n + '.png') }); };
+      out.screens = {};
+      out.screens.board = await sf.evaluate(ROWS, '#sheet'); await shot('board');
+      await fr.evaluate(() => { try { loopClose(); } catch (e) {} }); await page.waitForTimeout(1500);
+      await fr.evaluate(() => BohemiaRoadEvents.fire('ev_the_broken_truck')); await page.waitForTimeout(1800);
+      out.screens.road = await fr.evaluate(ROWS, '#roadcard .rc'); await shot('road');
+      await fr.evaluate(() => { try { BohemiaRoadEvents.close(false); } catch (e) {} try { loopClose(); } catch (e) {} try { campMake(); } catch (e) {} });
+      let cf = null; await waitFor(async () => { cf = await sframe(); return !!cf && await cf.evaluate(() => !!(window.BohemiaSettlement && BohemiaSettlement.state.camp && BohemiaSettlement.ready && BohemiaSettlement.ready())); }, 60000);
+      await page.waitForTimeout(2500);
+      for (const k of ['tent', 'retinue']) { try { await cf.evaluate((k) => { BohemiaSettlement._hide(); BohemiaSettlement._sheet(k); }, k); await page.waitForTimeout(1200); out.screens[k] = await cf.evaluate(ROWS, '#sheet'); await shot(k); } catch (e) { out.screens[k] = { err: String(e).slice(0, 120) }; } }
+      throw new Error('__screens_done__');
+    }
     if (SWAP) {   /* two jobs taken with his finger, so the third person's card is the swap */
       for (let k = 0; k < 2; k++) { if (!(await openBoard())) break; if (!(await tapSel('#sbody .act.client:not([disabled])', 0))) break;
         const t = await sf.evaluate(() => { const b = [...document.querySelectorAll('#sbody .acts.offer button')].filter(x => /^\s*take it/i.test(x.textContent))[0]; if (!b) return false; b.id = 'sl2_take'; return true; });
@@ -113,7 +141,7 @@ const READ = (plant) => {
     await page.waitForTimeout(700);
     out.card = await sf.evaluate(READ, PLANT);
     if (SHOT || !process.env.SAY_LESS_TWO_GATE) await page.screenshot({ path: path.join(OUT, PROFILE + (SWAP ? '_swap' : '') + (PLANT ? '_plant' : '') + '_card.png') });
-  } catch (e) { out.err = String(e && e.message || e).slice(0, 300); }
+  } catch (e) { const m = String(e && e.message || e); if (!/__screens_done__/.test(m)) out.err = m.slice(0, 300); }
   out.errs = errs.filter(e => !/ResizeObserver|favicon/.test(e)).slice(0, 5);
   console.log(JSON.stringify(out));
   await d.close().catch(() => {});

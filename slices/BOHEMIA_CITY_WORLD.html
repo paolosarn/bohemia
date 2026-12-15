@@ -54594,6 +54594,10 @@ window.addEventListener('message',function(ev){
      or bohemiaCityRestoreNone -> applyRestore. A death path with its own restore
      would be the third copy of one thing. */
   /* __THE_WIPE_WAKES_IN_TOWN__: a wipe is an event, never the reload */
+  /* __THE_PIT_TAKES_NOBODY__ (SLOP HUNT FIGHT 12/15, ask row 1226): a wipe in the Mob's pit is the pit's (arenaFought opens the Strip again,
+     the bookie says it): nobody dragged to the nearest town, no man taken, no rescue job against a road crew that was never there */
+  if(!won && o.wipe && (o.arena || ARENA_FIGHTING) && !window.__PIT_PLANT){ try{ window.parent.postMessage({bohemiaCitySfx:{ev:'went_down'}},'*'); }catch(_e){}
+    try{ upkeepPost('fight:plate', (d.at||null)); }catch(_e){} try{ window.__FIGHT_CAME_HOME={won:false,wipe:true,pit:true,at:d.at||null}; }catch(_e){} return; }
   if(!won && o.wipe){ try{ window.parent.postMessage({bohemiaCitySfx:{ev:'went_down'}},'*'); }catch(_e){} try{ setTimeout(function(){ wipeWake(o); }, 300); }catch(_e){}
     try{ upkeepPost('fight:plate', (d.at||null)); }catch(_e){} try{ window.__FIGHT_CAME_HOME={won:false,wipe:true,at:d.at||null}; }catch(_e){} return; }
   var line = won

@@ -55,14 +55,42 @@
   function lay(S) {
     var B = window.BohemiaRigBodies, W = S.w, H = S.h, key = (S.arena && S.arena.id) || 'pit', r = rnd(TOWN + ':pit:' + key), men = [], at = [];
     var UP = 0.26;                                     /* the deck's edge over the floor, in rows (2.2 m of 'up' on 8.48 a row) */
-    for (var i = 0; i < N_FRONT; i++) if (r() > GAP_FRONT) at.push({ x: -0.25 + (W + 0.5) * (i + 0.5) / N_FRONT + (r() - 0.5) * 0.12, y: -0.13 - UP - r() * 0.04, row: 1 });
-    for (var j = 0; j < N_BACK; j++) if (r() > GAP_BACK) at.push({ x: -0.25 + (W + 0.5) * (j + 1) / (N_BACK + 1) + (r() - 0.5) * 0.12, y: -0.36 - UP - r() * 0.05, row: 0 });
+    /* __A_CROWD_IS_NOT_A_LINE_UP__ (SLOP HUNT FIGHT 12/15, ask row 1226; THE SLOP LIST kind 6): MEASURED from his late save on his phone
+       on its side, the rim's people stood in a police line-up: fifteen slots a tile and a third apart, one depth, every one turned to the
+       same man. A crowd at a rail comes in knots: ones and twos and a few threes, shoulder to shoulder, a little in front of and behind
+       each other, gaps where nobody stands; in a knot of two or more, now and then two talk to each other and do not watch. Seeded by the
+       pit's card as before (the same fight, the same crowd). window.__CROWD_LINE_PLANT (a gate's): the old even line */
+    if (window.__CROWD_LINE_PLANT) {
+      for (var i = 0; i < N_FRONT; i++) if (r() > GAP_FRONT) at.push({ x: -0.25 + (W + 0.5) * (i + 0.5) / N_FRONT + (r() - 0.5) * 0.12, y: -0.13 - UP - r() * 0.04, row: 1 });
+      for (var j = 0; j < N_BACK; j++) if (r() > GAP_BACK) at.push({ x: -0.25 + (W + 0.5) * (j + 1) / (N_BACK + 1) + (r() - 0.5) * 0.12, y: -0.36 - UP - r() * 0.05, row: 0 });
+    } else {
+      var knots = function (row, y0, quota) {
+        var x = -0.3 + r() * 0.9, n = 0;
+        while (x < W + 0.25 && n < quota) {
+          var g = 1 + Math.floor(r() * r() * 4), talk = g >= 2 && r() < 0.4 ? Math.floor(r() * (g - 1)) : -1;
+          for (var q = 0; q < g && x < W + 0.25 && n < quota; q++, n++) {
+            at.push({ x: x, y: y0 - r() * 0.09, row: row, talk: talk < 0 ? 0 : q === talk ? 2 : q === talk + 1 ? 6 : 0 });
+            x += 0.5 + r() * 0.2;   /* shoulder to shoulder */
+          }
+          x += 0.6 + r() * 1.9;   /* the gap to the next knot */
+        }
+        /* a narrow pit: the rest join the widest gaps, one a gap, so the rim holds as many as it always did */
+        while (n < quota) {
+          var xs = at.filter(function (p) { return p.row === row; }).map(function (p) { return p.x; }).concat([-0.3, W + 0.25]).sort(function (a2, b2) { return a2 - b2; }), bi = 0, bg = -1;
+          for (var gi = 1; gi < xs.length; gi++) if (xs[gi] - xs[gi - 1] > bg) { bg = xs[gi] - xs[gi - 1]; bi = gi; }
+          if (bg < 0.9) break;
+          at.push({ x: (xs[bi] + xs[bi - 1]) / 2 + (r() - 0.5) * 0.1, y: y0 - r() * 0.09, row: row, talk: 0 }); n++;
+        }
+      };
+      knots(1, -0.11 - UP, Math.round(N_FRONT * (1 - GAP_FRONT)) - 2);   /* two fewer at the rail than the even line had: the gaps are the point */
+      knots(0, -0.35 - UP, Math.round(N_BACK * (1 - GAP_BACK)));
+    }
     [0.15, 0.95].forEach(function (f) { at.push({ x: -0.62 - r() * 0.1, y: H * f + 0.5 - UP, row: 2, end: 'W' }); at.push({ x: W + 0.62 + r() * 0.1, y: H * f + 0.5 - UP, row: 2, end: 'E' }); });
     at.push({ x: -0.8, y: H + 0.3 - UP, row: 3, end: 'SW' }); at.push({ x: W + 0.8, y: H + 0.3 - UP, row: 3, end: 'SE' });
     var hand = B.cast(SKIP + at.length, TOWN + ':people').slice(SKIP);
     at.sort(function (a, b) { return a.y - b.y; });      /* the far ones first: nobody stands on anybody */
     at.forEach(function (p, k) {
-      men.push({ x: p.x, y: p.y, row: p.row, look: hand[k % hand.length], face: p.end === 'W' ? 2 : p.end === 'E' ? 6 : p.end ? 4 : 0, ph: r(), amp: 0.6 + 0.4 * r(), off: r() < 0.3,
+      men.push({ x: p.x, y: p.y, row: p.row, look: hand[k % hand.length], face: p.talk || (p.end === 'W' ? 2 : p.end === 'E' ? 6 : p.end ? 4 : 0), talk: !!p.talk, ph: r(), amp: 0.6 + 0.4 * r(), off: r() < 0.3,
         sway: r() < 0.5 ? 1 : -1, thrower: p.row === 1 && r() < 0.5 });
     });
     return men;
@@ -144,7 +172,7 @@
     /* the heads turn on the beat, together, one eighth at a time */
     var bi = Math.floor(now / b);
     if (bi !== ST.turnAt) { ST.turnAt = bi; var f = focus(S);
-      ST.men.forEach(function (m) { var want = faceTo(m, f.x, f.y); if (!allowed(m, want)) return; m.face = stepFace(m.face, want); if (!allowed(m, m.face)) m.face = want; }); }
+      ST.men.forEach(function (m) { if (m.talk && !ST.react) return; var want = faceTo(m, f.x, f.y); if (!allowed(m, want)) return;   /* __A_CROWD_IS_NOT_A_LINE_UP__: two talking keep talking till the crowd roars */ m.face = stepFace(m.face, want); if (!allowed(m, m.face)) m.face = want; }); }
     var R = ST.react, rb = R ? (now - R.t0) / b : -1; if (R && rb > R.n + 1) { ST.react = R = null; rb = -1; }
     cx.save(); cx.setTransform(DPR, 0, 0, DPR, 0, 0); cx.imageSmoothingEnabled = true;   /* the glass in css px, whatever the marks left it in */
     ST.size = { man: Math.round(manH() * 10) / 10, k: Math.round(k * 1000) / 1000, glass: Math.round(cx.getTransform().a * 100) / 100 };
@@ -194,7 +222,8 @@
   window.addEventListener('message', function (e) { var d = e && e.data; if (d && d.type === 'BOHEMIA_CROWD') { try { word(d); } catch (x) {} } });
   PC.draw = function (now) { try { draw(now); } catch (e) { PC.err = String(e && e.message || e); } };
   PC.word = word;
+  PC.lay = function (S) { return lay(S); };   /* SLOP HUNT FIGHT: the layout alone, for the gate (no draw, no state kept) */
   PC.state = function () { return ST ? { men: ST.men.length, drawn: ST.drawn, looks: ST.men.map(function (m) { return m.look; }), react: ST.react ? ST.react.k : null,
     words: ST.words.slice(), thrown: ST.thrown, lying: ST.lying.length, drags: ST.drags, faces: ST.men.map(function (m) { return DIRS[m.face]; }),
-    at: ST.men.map(function (m) { return [Math.round(m.x * 100) / 100, Math.round(m.y * 100) / 100]; }), town: TOWN, w: ST.w, h: ST.h, size: ST.size || null } : null; };
+    at: ST.men.map(function (m) { return [Math.round(m.x * 100) / 100, Math.round(m.y * 100) / 100]; }), rows: ST.men.map(function (m) { return m.row; }), talk: ST.men.filter(function (m) { return m.talk; }).length, town: TOWN, w: ST.w, h: ST.h, size: ST.size || null } : null; };
 })();

@@ -129,11 +129,13 @@ function boards(src, band) {
   ok('E2 the boards by CLOUT (14 places, ten windows): at 0 no fortress posts two- or three-skull work and no town or camp three-skull; at 250 the towns\' and camps\' three-skull open, the fortresses\' still wait; at 1050 the fortresses\' two- and three-skull work; no board is ever empty (a valley whose fortresses hold only three-skull work too); the label says 250, then 1050, then nothing; planted (no needs) the big work is back at 0',
     e2, 'CLOUT 0 ' + JSON.stringify(c0) + ' | 250 ' + JSON.stringify(c250) + ' | 1050 ' + JSON.stringify(c1050) + ' | planted ' + JSON.stringify(plant) + ' | only three-skull fortresses ' + JSON.stringify(lone)); }
 /* ---------- BUILD H (11/20), THE TOWN'S BAR ON ITS BOARD ---------- */
-{ const h1 = [/__THE_TOWNS_BAR_ON_ITS_BOARD__/.test(SS) && /TB = JP && JP\.board \? JP\.board\(S\.place\.name, buildDay\(\)\) : null/.test(SS) && /bl\.appendChild\(document\.createTextNode\('WHAT THEY THINK OF YOU: '\)\)/.test(SS),
-    /if\(bh\.length <= TB\.cap && under\(TB\.maxSkulls\)\)/.test(SS) && /if\(under\(TB\.maxSkulls\)\)\{ bl\.appendChild\(document\.createTextNode\(' · UP TO '\)\)/.test(SS) && /if\(bh\.length > base\) bl\.appendChild/.test(SS),
+{ /* RE-AIMED 12/15 by SAY LESS TWO (VAMILY rule 661(b)(c), ask row 1223: a modifier shows where it acts, never stacked on the board): the
+     board draws no WHAT THEY THINK OF YOU line, rail or marks; the bar still sizes the board and bends the pay (the shelf's key) */
+  const h1 = [!/createTextNode\('WHAT THEY THINK OF YOU: '\)/.test(SS) && /SAY LESS TWO 12\/15 \(VAMILY rule 661\(b\)\(c\), ask row 1223\): the board no longer carries WHAT THEY THINK OF YOU/.test(SS),
+    !/TB\.maxSkulls/.test(SS),
     /function barsSig\(\)/.test(SH) && /cloutLevel\(clout\(\)\) \+ '\|' \+ barsSig\(\) \+ '\|'/.test(SH),
-    /\.slots\.bar\{/.test(SS) && /\.slots\.bar \.rail\{/.test(SS)];
-  ok('H1 the files: the board\'s own line (the arrival card\'s words, read by the reader that sizes the board), each mark said only when the board in front of him keeps it, its rail; the shelf deals again when a bar moves',
+    !/\.slots\.bar\{/.test(SS)];
+  ok('H1 the files (rule 661): the board draws no bar line, marks or rail; the shelf deals again when a bar moves',
     h1.every(Boolean), h1.map(b => b ? 1 : 0).join('')); }
 { /* the deal follows the bar: the shelf's own file, a reader of the bars that reads only the towns' record (as the game's does), one
      window, the same ask twice with only the bar moved between; planted (the old key, no bars in it) the second ask is the first */
@@ -181,7 +183,7 @@ try {
     ok('E3 on his phone, the demo and the alpha, upright and sideways: at 200 CLOUT a fortress\'s board has no two-skull work and says MORE WORK HERE AT 250 CLOUT; one job played to the pay (+100); when the board turns its two-skull work is there (at 200 that window would post none) and the label names 1050', ee.length === 4 && ee.every(r => !r.err && r.ok),
       ee.map(r => (r.alpha ? 'alpha ' : 'demo ') + (r.shape === 'phone_portrait' ? 'up' : 'side') + ': ' + (r.err ? 'ERR ' + r.err : r.town + ' ' + JSON.stringify(r.before.skulls) + ' [' + r.before.label + '] -> paid ' + (r.paid || {}).paid + ', CLOUT ' + r.cloutAfterJob + ' -> ' + JSON.stringify(r.after.skulls) + ' [' + r.after.label + ']' + (r.ok ? '' : ' NOT OK'))).join(' | ')); }
   if (BUILDS.indexOf('H') >= 0) { const hh = rows.filter(r => r.build === 'H');
-    ok('H3 on his phone, the demo and the alpha, upright and sideways: a fortress\'s board at Hostile 5, Cold 34, Neutral 50 and Friendly 75 says WHAT THEY THINK OF YOU with the band and the number the arrival card reads, its rail at the number, on the glass, each mark only as the board keeps it (1 JOB, UP TO two, the extra job only when posted); a town at Neutral then Friendly: 2 people then 3 and +1 JOB; one window, only the bar moved: 2 then 3',
+    ok('H3 on his phone, the demo and the alpha, upright and sideways (RE-AIMED 12/15, rule 661): a fortress\'s board at Hostile 5, Cold 34, Neutral 50 and Friendly 75 draws no bar line, the arrival card reads the bar, Hostile one one-star job, Cold no three-star; a town at Neutral then Friendly: 2 people then 3; one window, only the bar moved: 2 then 3',
       hh.length === 4 && hh.every(r => !r.err && r.ok), hh.map(r => (r.alpha ? 'alpha ' : 'demo ') + (r.shape === 'phone_portrait' ? 'up' : 'side') + ': ' + (r.err ? 'ERR ' + r.err : r.bars.map(b => b.set + ' [' + (b.line ? b.line.text.replace('WHAT THEY THINK OF YOU: ', '') : 'NONE') + '] ' + b.ids.length).join(', ') + '; ' + r.town2 + ' ' + r.friend.map(f => f.set + ' [' + (f.line ? f.line.text.replace('WHAT THEY THINK OF YOU: ', '') : 'NONE') + '] ' + f.ids.length).join(', ') + ', redeal ' + JSON.stringify(r.redeal) + (r.ok ? '' : ' NOT OK'))).join(' | ')); }
   ok('A5 nothing threw', !errs.length, errs.slice(0, 3).join(' | '));
 } catch (e) { ok('the phone legs ran', false, String(e && e.message || e).slice(0, 300)); }

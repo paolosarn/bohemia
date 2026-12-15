@@ -142,18 +142,10 @@ html body #sheet #sbody .act.hmore{box-shadow:inset 0 0 0 300px rgba(24,19,14,.5
 .slots.waits .lk{width:8px;height:12px;margin-right:5px;vertical-align:-1px;image-rendering:pixelated}
 .slots.clock{color:var(--ink);letter-spacing:.6px;margin-top:6px}   /* JOBS 3 12/1 __THE_ROUND_OF_THE_TOWNS__: when the next work comes */
 .slots.clock b{color:var(--gold);font-weight:700}
-.slots.bar{letter-spacing:.6px;margin-top:6px;max-width:340px}   /* JOBS 11/20 __THE_TOWNS_BAR_ON_ITS_BOARD__: the arrival card's own look */
-.slots.bar .bandw{color:var(--ink)}
-.slots.bar .cap{display:inline-flex;vertical-align:middle}
-.slots.bar .rail{position:relative;height:8px;margin-top:4px;background:#16110c;border:1px solid var(--line);display:grid;grid-template-columns:repeat(9,1fr)}
-.slots.bar .rail i{border-right:1px solid #2a2119}
-.slots.bar .rail b{position:absolute;top:-4px;width:4px;height:14px;margin-left:-2px;background:var(--gold);box-shadow:0 1px 0 #000}
 /* JOBS 2 11/22 __THE_BOARD_UNDER_HALF__ (ask row 669, rule 402: a small job's sheet under half the glass; measured on the demo held sideways,
    Caravans' board 820 x 195 on 844 x 330, 57%): on a short sideways glass the town's standing, its rail (shorter) and MORE WORK HERE share
    one row instead of three; the board measured again: under half */
 @media (orientation:landscape) and (max-height:500px){
-  .slots.bar{display:inline-flex;align-items:center;gap:8px;max-width:none;margin-top:4px;vertical-align:middle}
-  .slots.bar .rail{flex:0 0 140px;margin-top:0}
   .slots.waits{display:inline-block;margin:4px 0 0 18px;vertical-align:middle}
 }
 /* JOBS 2 11/26 __THE_BOARD_FITS_FIVE__ (ask row 737, FOUND BY FIXES 3, THE FOURTEEN EYES F533: five jobs, the longest names, a PAID THERE
@@ -610,7 +602,7 @@ function fillTrait(t, line){
    Everybody is out...' in YOUR mouth): the place's 'any' line is a keeper's; where YOU stand (the lot), only a line written for
    you is said, else none */
 /* SAY LESS ONE (rule 643(d)): a line's first sentence ('It\'s quiet today. Even the sick ones dragged themselves out...' says 'It\'s quiet today.') */
-/* two clauses as one sentence: 'These want work, more come looking on day 54.' */
+/* two clauses as one sentence: 'These want work, more come looking in 2 days.' */
 function oneSaid(a, b){ a = String(a || '').replace(/[.!?]+\s*$/, ''); return a + (b ? ', ' + b : '') + '.'; }
 function firstSaid(t){ var m = String(t || '').match(/^.*?[.!?](?=\s+[A-Z\u00bf\u00a1"\'])/); return m ? m[0] : String(t || ''); }
 function traitLine(k){
@@ -789,9 +781,11 @@ function shopClockWords(c){ c = c || shopClockNow(); return c.today ? 'NEW STOCK
 var TOWN_CLOCK = null;
 try{ fetch('../records/target/bb/town_clock.json').then(function(r){ return r.json(); }).then(function(j){ TOWN_CLOCK = j; }).catch(function(){}); }catch(e){}
 function clockOn(){ return !!(TOWN_CLOCK && window.BohemiaTownClock && window.BohemiaWorldSeed); }
-/* when the next refill of a kind ('men', 'stock') comes, in a keeper's words (draft:true): 'tomorrow', 'on day 7' */
+/* when the next refill of a kind ('men', 'stock') comes, in a keeper's words (draft:true): 'tomorrow', 'in 3 days' */
 function clockSay(kind){ if(!S.place) return ''; var d = buildDay(), n = kind === 'stock' ? shopClockNow().next : clockOn() ? BohemiaTownClock.next(TOWN_CLOCK, kind, S.place.name, d) : null;
-  return n == null ? '' : n - d <= 1 ? 'tomorrow' : 'on day ' + n; }   /* the stock is the shops' clock (ECONOMY SIX's), the men the town clock */
+  return n == null ? '' : n - d <= 1 ? 'tomorrow' : 'in ' + (n - d) + ' days'; }   /* the stock is the shops' clock (ECONOMY SIX's), the men the town clock.
+     SLOP HUNT TOWNS 12/15 (ask row 1226, find 9): a keeper counts the days, he never reads a calendar ('more come looking on day 54' was the
+     game's counter in his mouth; 'in 2 days' is what a man says) */
 /* the same, after a keeper's first news of a visit (a sick town's hall still says when the next men come; a shop's shelf head says its own) */
 window.__TOWN_CLOCK_HERE = function(){ var m = []; try{ m = recruitsHere(); }catch(e){}   /* what the gate reads */
   return { on: clockOn(), place: S.place && S.place.name, tier: S.place && S.place.tier, day: buildDay(), men: m.length, attached: attachedNow(), menMult: (function(){ try{ return traitMult(); }catch(e){ return null; } })(),
@@ -5831,8 +5825,9 @@ function spotO(sp, s, now){ return {x:view.ox + sp.x*s, y:view.oy + sp.y*s, k:sp
 function spotItems(items, s, now){
   view.spotsDrawn = {}; if(!VAR || view.noSigns || !window.BohemiaPlaceSpots) return;
   SPOT_KINDS.forEach(function(k){ var sp = spotPlace(k); if(!sp) return; var o = spotO(sp, s, now);
-    items.push({y:sp.y, draw:function(){ BohemiaPlaceSpots.drawFront(cx, sp.A, o); view.spotsDrawn[k] = true; }});
-    if(sp.A.back && sp.backY != null) items.push({y:sp.backY, draw:function(){ BohemiaPlaceSpots.drawBack(cx, sp.A.back, Object.assign({}, o, {y:o.backY})); }}); });
+    var bx = [sp.r[0] - 24, sp.r[1] - 60, sp.r[2] + 24, sp.r[3] + 24];   /* BOWL THREE: what it covers, in the picture's px (its shade under the deck) */
+    items.push({y:sp.y, x:sp.x, box:bx, draw:function(){ BohemiaPlaceSpots.drawFront(cx, sp.A, o); view.spotsDrawn[k] = true; }});
+    if(sp.A.back && sp.backY != null) items.push({y:sp.backY, x:sp.x, box:bx, draw:function(){ BohemiaPlaceSpots.drawBack(cx, sp.A.back, Object.assign({}, o, {y:o.backY})); }}); });
 }
 /* the board on the front man at the barrel, drawn with him */
 function spotBoardWrap(p, fn, s, now, H){
@@ -6208,13 +6203,75 @@ function leadTick(now){
   if(LEAD.turnT >= 500/3){ LEAD.turnT = 0; var df = (LEAD.want - LEAD.face + 8) % 8; if(df) LEAD.face = (LEAD.face + (df <= 4 ? 1 : 7)) % 8; }
   LEAD.walking = walking;
 }
+/* ==== __THE_KENNEL_HAS_ITS_DOG__ (SLOP HUNT TOWNS 12/15, ask row 1226; records/BOHEMIA_SLOP_HUNT_TOWNS_12_15_26.md find 4, ask row 1233;
+   screen law 13: 'never a silhouette icon standing in for a thing'). MEASURED: the kennel (COOK EIGHT's three chain-link runs, a doghouse
+   in each, Anarchists, the Homeless, Trades) stood with no dog in any run and a black dog silhouette on its gate post standing in for its
+   dogs, while its keeper sold real ones off his shelf (S.stock.kennel). NOW one of the dogs he sells lies at his feet in front of the runs:
+   the Shepherd the camp's fire already draws at rest (slices/camp_dog/, CAMP FIVE's render of the fight's own dog, beast_war_dog), at the
+   people's size (a man 98 px on the rig's ruler, personH / 98), its head up by day and turning now and then, asleep by night with its head
+   on its paws and lifting it now and then (the camp's own timing), its shadow under it. In front of the runs, never in them: the runs'
+   front fence is painted into the town's picture and a dog drawn inside would stand in front of the bars that hide it. Sold out, no dog.
+   Not loaded, not drawn (screen law 15). window.__KENNEL_DOG: where it lay this frame (the gate). ==== */
+var KENNEL_DOG = {state:0, im:null, L:null, dirs:null, dusk:null};
+function kennelDogLoad(){
+  if(KENNEL_DOG.state) return; KENNEL_DOG.state = 1;
+  try{ fetch('camp_dog/camp_dog.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    var L = j && j.looks && j.looks.beast_war_dog; if(!L){ KENNEL_DOG.state = 3; return; }
+    var im = new Image(); im.onload = function(){ KENNEL_DOG.im = im; KENNEL_DOG.L = L; KENNEL_DOG.dirs = j.dirs || ['S','SE','E','NE','N','NW','W','SW']; KENNEL_DOG.state = 2; };
+    im.onerror = function(){ KENNEL_DOG.state = 3; }; im.src = 'camp_dog/' + L.file; }).catch(function(){ KENNEL_DOG.state = 3; }); }catch(e){ KENNEL_DOG.state = 3; }
+}
+function kennelDogItems(items, s, now){
+  window.__KENNEL_DOG = null; var why = function(w){ window.__KENNEL_DOG_WHY = w; };
+  if(!VAR || S.camp || !VAR.boxes || !VAR.boxes.dogs || ORDER.indexOf('dogs') < 0 || view.noSigns) return why('no kennel');
+  var stock = (S.stock && S.stock.kennel) || []; if(!stock.length) return why('sold out');   /* sold out: no dog at his feet */
+  kennelDogLoad(); if(KENNEL_DOG.state !== 2) return why('loading ' + KENNEL_DOG.state);
+  var folk = folkList(), kp = folk.filter(function(p){ return p.keeper && p.k === 'dogs'; })[0]; if(!kp) return why('no keeper');
+  var b = VAR.boxes.dogs, ph = personH(), mid = (b[0] + b[2]) / 2, y = Math.max(kp.y + 6, b[3] + 3);
+  /* a spot is free when nobody stands on it, nobody stands IN FRONT of it (a man whose feet are lower on the glass, up to his own height, covers a dog lying
+     behind him: measured, the hall's men at their barrel stood over the first dogs laid here) and no barrel, bar or heap is on it */
+  var spots = (VAR.spotAt ? Object.keys(VAR.spotAt).map(function(k){ return VAR.spotAt[k] && VAR.spotAt[k].r; }) : []).filter(Boolean);
+  var boxes = Object.keys(VAR.boxes).filter(function(k){ return k !== 'dogs' && k !== 'lot' && k !== 'build'; }).map(function(k){ return VAR.boxes[k]; });
+  /* how much of the dog the people in front of it hide (0 none, 1 all): a man covers the dog's length his own body's width wide, when he
+     stands lower on the glass than the dog by less than his own height (his head reaches it) or on it */
+  var hid = function(x, y){ var a = x - ph * .26, z = x + ph * .26, cov = 0;
+    folk.forEach(function(q){ if(q === kp && Math.abs(q.y - y) > ph * .2) return; if(q.y < y - ph * .12 || q.y > y + ph) return;
+      var l = Math.max(a, q.x - ph * .16), r = Math.min(z, q.x + ph * .16); if(r > l) cov += (r - l) / (z - a); });
+    return Math.min(1, cov); };
+  var ok = function(x, y){ if(x < b[0] - ph * .9 || x > b[2] + ph * .9) return false;   /* at the kennel: in front of its runs or at one end */
+    if(VAR.pic && typeof groundNear === 'function'){ var g = groundNear(x, y); if(!g || Math.abs(g.x - x) > 12 || Math.abs(g.y - y) > 12) return false; }   /* on open ground */
+    if(boxes.some(function(r){ return x > r[0] && x < r[2] && y > r[1] && y < r[3]; })) return false;   /* never on another building */
+    return spots.every(function(r){ return x + ph * .3 < r[0] || x - ph * .3 > r[2] || y < r[1] || y - ph * .35 > r[3]; }); };   /* never in the barrel, the bar or the heap */
+  var near = kp.x < mid ? [1, -1] : [-1, 1], x = null, C = [], best = 2;
+  [.42, .62, .85].forEach(function(d){ near.forEach(function(sd){ C.push([kp.x + sd * ph * d, y]); }); });
+  C.push([b[2] + ph * .35, b[3] - 4], [b[0] - ph * .35, b[3] - 4], [b[2] + ph * .35, b[3] + ph * .2], [b[0] - ph * .35, b[3] + ph * .2]);   /* or at either end of the runs */
+  var tries = C.map(function(c){ var v = ok(c[0], c[1]) ? hid(c[0], c[1]) : null; if(v != null && v < best - .05){ best = v; x = c[0]; y = c[1]; } return [Math.round(c[0]), Math.round(c[1]), v == null ? 'no' : Math.round(v * 100)]; });
+  window.__KENNEL_DOG_TRY = tries;
+  if(x == null || best > .34) return why('no room');   /* two thirds of it in sight, or no dog: never a dog hidden under the men */
+  var side = x > kp.x ? 1 : -1;
+  why('');
+  var L = KENNEL_DOG.L, C = L.clips || {}, lie = C.lie || [0], rest = C.rest || lie, col;
+  if(!view.night) col = lie[Math.floor((now + 1700) / 5000) % lie.length];
+  else col = (now % 23000) < 3000 ? lie[0] : rest[Math.floor(now / 7000) % rest.length];
+  var row = Math.max(0, KENNEL_DOG.dirs.indexOf(side > 0 ? 'SW' : 'SE'));
+  items.push({y:y, draw:function(){
+    var im = view.night ? (KENNEL_DOG.dusk || (KENNEL_DOG.dusk = duskOf({im:KENNEL_DOG.im}))) : KENNEL_DOG.im;
+    var z = ph * s / 98, fx = view.ox + x * s, fy = view.oy + y * s, br = 1 + 0.03 * Math.sin(now / 1600 * Math.PI);   /* a dog at rest breathes about 20 a minute */
+    cx.save(); cx.imageSmoothingEnabled = false;
+    cx.fillStyle = 'rgba(0,0,0,.22)'; cx.beginPath(); cx.ellipse(fx, fy - 1, 24 * z, 6 * z, 0, 0, 7); cx.fill();
+    cx.translate(fx, fy); cx.scale(1, br);
+    cx.drawImage(im, col * L.w, row * L.h, L.w, L.h, Math.round(-L.foot[0] * z), Math.round(-L.foot[1] * z), Math.round(L.w * z), Math.round(L.h * z));
+    cx.restore();
+    window.__KENNEL_DOG = {place:S.place.name, x:Math.round(fx), y:Math.round(fy), px:Math.round(x), py:Math.round(y), keeper:[Math.round(kp.x), Math.round(kp.y)], box:b.map(Math.round), w:Math.round(L.w * z), h:Math.round(L.h * z), col:col, row:row, night:!!view.night, stock:stock.length, hid:Math.round(best * 100), ph:ph};
+  }});
+}
+/* ==== end __THE_KENNEL_HAS_ITS_DOG__ ==== */
 function leadItem(items, s, now){
   if(!VAR || LEAD.hidden || LEAD.x == null || !LEAD.look) return;
   var R = leadRig(), L = R && R.looks[LEAD.look]; if(!L) return;
   if(!LEAD.im || LEAD.file !== L.file){ if(LEAD.im) BohemiaSheets.release(LEAD.im); LEAD.file = L.file; LEAD.im = BohemiaSheets.ask('fight_rig/' + L.file); LEAD.dusk = null; }   /* __THE_SHEET_SHIPS_ONCE__ (PLUMBER 14, rule 512): his sheet's atlas, a handle */
   var z = leadZ() * s, fx = view.ox + LEAD.x*s, fy = view.oy + LEAD.y*s, H = personH()*s, f = LEAD.face, I = window.BohemiaIdles;
   var q = (!LEAD.walking && !view.still && I && I.has && I.has(LEAD.look)) ? I.frame(LEAD.look, 'lead:' + S.place.name, now, f, {set:'bare', since:LEAD.since, idles:NO_T_IDLES}) : null;   /* SLOP HUNT TOWNS: never the stretch */
-  if(q){ items.push({y:LEAD.y, lead:true, draw:function(){ var img = q.img;
+  if(q){ items.push({y:LEAD.y, x:LEAD.x, lead:true, draw:function(){ var img = q.img;
       if(view.night){ var d = IDLE_DUSK[img.src]; if(!d) d = IDLE_DUSK[img.src] = duskOf({im:img}); img = d; }
       cx.fillStyle = 'rgba(0,0,0,.3)'; cx.beginPath(); cx.ellipse(fx, fy, H*.17, H*.05, 0, 0, 7); cx.fill();
       cx.drawImage(img, q.x, q.y, q.w, q.h, Math.round(fx - (q.foot[0] - q.dx)*z), Math.round(fy - (q.foot[1] - q.dy)*z), Math.round(q.w*z), Math.round(q.h*z));
@@ -6222,7 +6279,7 @@ function leadItem(items, s, now){
     LEAD.drawn = 'idle'; return; }
   var im = LEAD.im.img; if(!im) return;   /* never a stand-in look: not drawn until his own body is in */
   var col = R.cols.indexOf(LEAD.walking ? 'walk@' + (Math.floor(LEAD.walkT / (STRIDE_MS/6)) % 6) : 'stand'); if(col < 0) col = 0;
-  items.push({y:LEAD.y, lead:true, draw:function(){
+  items.push({y:LEAD.y, x:LEAD.x, lead:true, draw:function(){
     var img = view.night ? (LEAD.dusk || (LEAD.dusk = duskOf({im:im}))) : im;
     cx.fillStyle = 'rgba(0,0,0,.3)'; cx.beginPath(); cx.ellipse(fx, fy, H*.17, H*.05, 0, 0, 7); cx.fill();
     BohemiaSheets.draw(cx, img, col*L.w, f*L.h, L.w, L.h, Math.round(fx - L.foot[0]*z), Math.round(fy - L.foot[1]*z), Math.round(L.w*z), Math.round(L.h*z));
@@ -6497,8 +6554,8 @@ function campSheet(k){
   if(k === 'tent'){
     var bill = c.bill || {}, night = c.night;
     campSheetSay(body, night ? "The men are asleep." : 'We rest here.');   /* draft:true; SAY LESS ONE (rule 643(d)): one short sentence */
-    campLine(acts, campTitle() + (night ? '   NIGHT' : '   DAY')).dataset.k = 'tenttime'; S.tentKey = tentKey(c);   /* CAMP: the hour changes this line in place; SAY LESS ONE: 'AN HOUR A BEAT WHILE YOU REST' told him what he watches */
-    if(bill.perNight != null) campLine(acts, moneyWord(bill.perNight).toUpperCase() + ' A NIGHT' + (bill.daysLeft != null ? '   ' + bill.daysLeft + ' NIGHTS LEFT' : ''));   /* draft:true */
+    S.tentKey = tentKey(c);   /* SAY LESS TWO (rule 661(c)): no clock line here, the top bar's clock is the one that runs (it said 'DAY 52 10:00   DAY' under 'DAY 52 10:00') */   /* CAMP: the hour changes this line in place; SAY LESS ONE: 'AN HOUR A BEAT WHILE YOU REST' told him what he watches */
+    if(bill.perNight != null) campLine(acts, moneyWord(bill.perNight).toUpperCase() + ' A NIGHT');   /* draft:true; SAY LESS TWO (rule 661(c)): no 'N NIGHTS LEFT', the top bar's days under the batteries say it */
     if(c.cleared) campLine(acts, c.cleared, 'gridh warn');
     var cdm = c.condition; if(cdm && (cdm.stuck || (cdm.meds === 0 && !cdm.hpFull))){ campLine(acts, 'MEDS  ' + (cdm.meds | 0)); teachLine(acts, 'meds', 'medsgrow'); }   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635(b)): no meds with men hurt, and where they sell */
     if(window.BohemiaCampLook && VAR && VAR.camp2){ var sl2 = BohemiaCampLook.sleepers(tapped); if(sl2.length) campLine(acts, 'SLEEPS HERE: ' + sl2.join(', ').toUpperCase()); }   /* __CAMP_TWO__ (rule 260(c)): a tent for each two men */
@@ -6507,7 +6564,6 @@ function campSheet(k){
   } else if(k === 'fire'){   /* __CAMP_TWO__: the fire is the hour, and what every man is doing in it */
     var bill2 = c.bill || {}, night2 = c.night;
     campSheetSay(body, night2 ? "Somebody's always awake." : 'The hurt need the rest.');   /* draft:true; SAY LESS ONE (rule 643(d)) */
-    campLine(acts, campTitle() + (night2 ? '   NIGHT' : '   DAY'));
     if(bill2.perNight != null) campLine(acts, moneyWord(bill2.perNight).toUpperCase() + ' A NIGHT');   /* draft:true */
     if(c.cleared) campLine(acts, c.cleared, 'gridh warn');   /* SAY LESS ONE (rule 643(b)): what each man does by the fire is on the ground in front of him, never said again in a list */
     acts.appendChild(act('Who travels with you', '', function(){ campSheet('retinue'); }));
@@ -6516,7 +6572,7 @@ function campSheet(k){
     var sc = R ? R.score() : 0, sl = R ? R.slots() : 0, nx = R ? R.nextSlot() : null, mine = C ? C.retinue() : [], band = R ? R.band() : {word:'NOBODY'};
     campSheetSay(body, sl ? (mine.length < sl ? 'There\'s room for one more.' : 'Every place by the fire is taken.')
                     : 'Nobody follows a crew nobody\'s heard of.');   /* draft:true; SAY LESS ONE (rule 643(d)) */
-    campLine(acts, (R ? R.WORD : 'FOLLOWERS') + ' ' + sc + '   ' + band.word + '   ' + mine.length + ' OF ' + sl + (sl === 1 ? ' PLACE' : ' PLACES') + (nx ? '   THE NEXT AT ' + nx.at : ''));
+    campLine(acts, mine.length + ' OF ' + sl + (sl === 1 ? ' PLACE' : ' PLACES') + (nx ? '   THE NEXT AT ' + nx.at : ''));   /* SAY LESS TWO (rule 661(c)): the top bar already says FOLLOWERS and the number; the band's name only decorated */
     teachLine(acts, 'retinue', 'retinuegrow');   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635(b)) */
     /* __THE_RETINUE__ (RETINUE 11/7): all eighteen, each his face and his own button, the ones with you first, the shut last; the
        one picked (the follower whose piece was tapped, else the last picked, else the first with you) has his line under them */
@@ -6570,9 +6626,7 @@ function campTime(d){
   /* CAMP [camp holds until he ends it]: the tent's buttons stay under his finger. Rebuilt every camp hour (twice a second) a tap could
      land on a button the hour had just replaced (the camp gate's C5 lost that race); now the hour's clock line changes in place and the
      sheet is rebuilt only when what it says changes (night, the bill, a warning) */
-  if(S.open === 'tent'){ var __tl = document.querySelector('#sbody [data-k="tenttime"]');
-    if(__tl && tentKey(c) === S.tentKey) __tl.textContent = campTitle() + (c.night ? '   NIGHT' : '   DAY');
-    else campSheet('tent'); }
+  if(S.open === 'tent'){ if(tentKey(c) !== S.tentKey) campSheet('tent'); }   /* SAY LESS TWO: the clock line is gone (the top bar's runs); the sheet is rebuilt only when what it says changes */
   if(d.warn) campWarnSay(d.warn);   /* CAMP __CAMP_HOLDS__ */
 }
 /* CAMP [a town is safe] (rule 273(b)): HEAL in a town passes the hours here at camp speed, the town's picture staying; the picture
@@ -6634,6 +6688,30 @@ function healShow(){
 /* T breaks camp, Battle Brothers' key (the map makes camp on it; UI's keys hand it to this frame while it lies on top) */
 window.addEventListener('keydown', function(e){ if(!S.camp || e.repeat || e.ctrlKey || e.metaKey || String(e.key || '').toLowerCase() !== 't') return; e.preventDefault(); document.getElementById('leave').click(); });
 /* ==== end __THE_CAMP__ ==== */
+/* ==== __UNDER_THE_DECK__ (BOWL THREE 12/15/26, ask row 1210, a bug of rule 649(c); Paolo 12/15 with his screen of the Church town's bar
+   stall drawn on top of the freeway: 'look at this fucking ai slop man cmon'). A man, a stall or a prop standing in the deck's shade is
+   drawn in it: laid on a scrap canvas, darkened by the shade over his own pixels only (never the ground round him), then laid on the
+   glass in his place in depth. The deck itself is laid after everybody (BohemiaFreewayCorners.over, in draw()). ==== */
+var FW_OFF = null;
+function fwShadeDraw(it, s){
+  var F = window.BohemiaFreewayCorners, d = (F && F.shadeOf && it.x != null && !it.fw && !S.camp && !window.__FREEWAY_FLAT) ? F.shadeOf(it.x, it.sy != null ? it.sy : it.y) : 0;
+  if(!(d > 0.03)){ it.draw(); return; }
+  var dpr = window.devicePixelRatio || 1, H = personH() * s, fx = view.ox + it.x * s, fy = view.oy + (it.sy != null ? it.sy : it.y) * s;
+  var r = it.box ? [view.ox + it.box[0] * s, view.oy + it.box[1] * s, view.ox + it.box[2] * s, view.oy + it.box[3] * s] : [fx - 1.1 * H, fy - 1.8 * H, fx + 1.1 * H, fy + 0.4 * H];
+  r = [Math.max(0, Math.floor(r[0] * dpr)), Math.max(0, Math.floor(r[1] * dpr)), Math.min(cv.width, Math.ceil(r[2] * dpr)), Math.min(cv.height, Math.ceil(r[3] * dpr))];
+  if(r[2] <= r[0] || r[3] <= r[1]){ it.draw(); return; }
+  var w = r[2] - r[0], h = r[3] - r[1];
+  if(!FW_OFF) FW_OFF = document.createElement('canvas');
+  if(FW_OFF.width < w || FW_OFF.height < h){ FW_OFF.width = Math.max(FW_OFF.width, w); FW_OFF.height = Math.max(FW_OFF.height, h); }   /* the size of the biggest thing under the deck, never the glass's */
+  var oc = FW_OFF.getContext('2d'), main = cx;
+  oc.setTransform(1, 0, 0, 1, 0, 0); oc.clearRect(0, 0, w, h);
+  oc.setTransform(dpr, 0, 0, dpr, -r[0], -r[1]); oc.imageSmoothingEnabled = main.imageSmoothingEnabled; oc.globalAlpha = 1; oc.globalCompositeOperation = 'source-over';
+  cx = oc; window.__FW_CX = oc; try{ it.draw(); }catch(e){} cx = main; window.__FW_CX = null;   /* __FW_CX: the scrap canvas for a draw that came from outside this page (the gate's markers) */
+  oc.setTransform(1, 0, 0, 1, 0, 0); oc.save(); oc.globalCompositeOperation = 'source-atop'; oc.fillStyle = 'rgba(4,7,14,' + F.shadeDark(d).toFixed(3) + ')'; oc.fillRect(0, 0, w, h); oc.restore();
+  main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.drawImage(FW_OFF, 0, 0, w, h, r[0], r[1], w, h); main.restore();
+  window.__UNDER_THE_DECK = (window.__UNDER_THE_DECK | 0) + 1;
+}
+/* ==== end __UNDER_THE_DECK__ ==== */
 function drawPeople(s){
   var L = folkList(), B = window.BohemiaRigBodies; if((!L.length && !(VAR && VAR.camp2)) || !B) return;   /* __CAMP_TWO__: his camp stands even with nobody but him */
   var k = rigScale(), now = performance.now(), H = personH()*s, items = [];
@@ -6641,9 +6719,9 @@ function drawPeople(s){
   L.forEach(function(p){
     if(p.camp2) return;   /* __CAMP_TWO__: drawn by the camp's own file, by what he does */
     if(!p.pre){ p.pre = 1; p.loop.forEach(function(t){ B.standing(p.look, t); }); }   /* every turn he will look, asked for once */
-    var idl = view.still ? null : idlePerson(p, now, k, s, H); if(idl){ items.push({y:p.y, draw:spotBoardWrap(p, homeCartWrap(p, idl, s, H), s, now, H)}); return; }   /* TOWN THREE: the front man at the barrel wears his board */   /* __EVERYBODY_IDLES__: he breathes and idles at his post (ANIMATION) */
+    var idl = view.still ? null : idlePerson(p, now, k, s, H); if(idl){ items.push({y:p.y, x:p.x, draw:spotBoardWrap(p, homeCartWrap(p, idl, s, H), s, now, H)}); return; }   /* TOWN THREE: the front man at the barrel wears his board */   /* __EVERYBODY_IDLES__: he breathes and idles at his post (ANIMATION) */
     var r = (!view.still && B.standing(p.look, turnOf(p, now))) || B.standing(p.look, p.face); if(!r) return;   /* a turn not in yet: his first one (view.still: held for a measurement, his still facing the street) */
-    items.push({y:p.y, draw:function(){
+    items.push({y:p.y, x:p.x, draw:function(){
       var fx = view.ox + p.x*s, fy = view.oy + p.y*s, w = r.im.naturalWidth*k*s, h = r.im.naturalHeight*k*s;
       cx.fillStyle = 'rgba(0,0,0,.3)'; cx.beginPath(); cx.ellipse(fx, fy, H*.17, H*.05, 0, 0, 7); cx.fill();
       cx.drawImage(view.night ? duskOf(r) : r.im, Math.round(fx - r.mid*k*s), Math.round(fy - r.foot*k*s), Math.round(w), Math.round(h));
@@ -6653,6 +6731,7 @@ function drawPeople(s){
     items[items.length - 1].draw = spotBoardWrap(p, items[items.length - 1].draw, s, now, H);   /* TOWN THREE: his board on his still too */
   });
   try{ spotItems(items, s, now); }catch(e){}   /* TOWN THREE __REAL_THINGS_NOT_SIGNS__: the barrel, the bar, the heap, in depth with everybody */
+  try{ kennelDogItems(items, s, now); }catch(e){}   /* SLOP HUNT TOWNS __THE_KENNEL_HAS_ITS_DOG__: his dog at the kennel man's feet */
   leadItem(items, s, now);   /* __THE_WALK_UP__: your lead, in depth with everybody else */
   /* THE SETTLEMENT IS BUSY: the walkers, in depth with everybody else; one not in yet is not drawn (never a stand-in look) */
   if(B.walk && !view.noBusy) busyList().forEach(function(w){
@@ -6661,13 +6740,14 @@ function drawPeople(s){
         col = at.walking != null ? m.walk[Math.floor(at.walking / (STRIDE_MS / m.walk.length)) % m.walk.length]
             : (m.work && m.work.length) ? m.work[Math.floor(at.working / (500 / 3)) % m.work.length] : m.still;   /* a work clip at the stop when ANIMATION's are on his sheet ('work' columns, three keys a beat) */
     w.x = at.x;
-    items.push({y:w.y, draw:function(){
+    items.push({y:w.y, x:at.x, draw:function(){
       var fx = view.ox + at.x*s, fy = view.oy + w.y*s, img = view.night ? (e.dusk || (e.dusk = duskOf({im:e.im}))) : e.im;
       cx.fillStyle = 'rgba(0,0,0,.3)'; cx.beginPath(); cx.ellipse(fx, fy, H*.17, H*.05, 0, 0, 7); cx.fill();
       cx.drawImage(img, col*m.w, row*m.h, m.w, m.h, Math.round(fx - m.mid*k*s), Math.round(fy - m.foot*k*s), Math.round(m.w*k*s), Math.round(m.h*k*s)); }});
   });
-  items.sort(function(a, b){ return a.y - b.y; }).forEach(function(it){ it.draw(); });
-  try{ headBarsDraw(s, now); }catch(e){}   /* CAMP __THE_BARS_OVER_THEIR_HEADS__: over everybody of his, after everybody */
+  var FWC = window.BohemiaFreewayCorners; try{ if(FWC && FWC.items && !S.camp) FWC.items(items, cx); }catch(e){}   /* BOWL THREE 12/15 (ask row 1210): the freeway's piers in depth with everybody */
+  items.sort(function(a, b){ return a.y - b.y; }).forEach(function(it){ fwShadeDraw(it, s); });
+  if(!(FWC && FWC.active && !window.__FREEWAY_FLAT)) try{ headBarsDraw(s, now); }catch(e){}   /* CAMP __THE_BARS_OVER_THEIR_HEADS__: over everybody of his, after everybody (BOWL THREE: and after the deck, from draw()) */
 }
 /* ==== __THE_BARS_OVER_THEIR_HEADS__ (CAMP [the bars over their heads], rule 261, Paolo 10/26: 'in any settlement it should show above
    each person in my company, as they walk or chill, a health bar and an armour bar'). Over every man of his in the town's picture and
@@ -6763,6 +6843,12 @@ function draw(){
     if(!(VAR.camp2 && window.BohemiaCampLook && BohemiaCampLook.lit(cx, k, {s:s, view:view, now:performance.now(), personH:personH()}, a)))   /* __CAMP_TWO__: the piece itself catches the light */
     if(!(k === 'arena' && window.BohemiaArenaTown && BohemiaArenaTown.lit(cx, view, s, a, VAR, view.night)))   /* __THE_ARENA__: the pit catches the light from its own pixels */
     cx.drawImage(imP, b[0], b[1], b[2]-b[0], b[3]-b[1], x, y, w, h); cx.restore();   /* __THE_TOWN_IS_DRAWN_FROM_A_BITMAP__ */
+  }
+  /* BOWL THREE 12/15 (ask row 1210, rule 649(c)): THE DECK, after everything that stands on the ground and the light the doors catch from the
+     picture, before the words: it hides what stands under it; then the bars over his men's heads (they are his, over everything) */
+  try{ var FWD = window.BohemiaFreewayCorners; if(FWD && FWD.over && !S.camp){ var lateBars = FWD.active && !window.__FREEWAY_FLAT; FWD.over(cx); if(lateBars && !sG) headBarsDraw(view.s, performance.now()); } }catch(e){}
+  if(b){
+    var x = view.ox + b[0]*s, y = view.oy + b[1]*s, w = (b[2]-b[0])*s, h = (b[3]-b[1])*s;
     /* it names itself only under the finger (UI [the settlement's labels], rule 71a: gone when the finger
        lifts): UI's torn tag from bohemia_ui_materials.js; the plate below is the fallback if that file is missing */
     var t = armsWord(k, B[k].name), t2 = sub(k) || '';
@@ -6832,7 +6918,7 @@ function townLetGo(){
   var OLD = !!window.__TOWN_LETS_GO_UNFREED, LG = OLD ? null : window.BohemiaLetGo, keep = S.camp ? [PIC.day, PIC.night] : [];
   if(LG){ LG.all(HIRE_IMS); LG.all(TOWN_IMS, keep); LG.picture(LEAD.im); LG.canvas(LEAD.dusk); LG.all(HF.IM); LG.all(IDLE_DUSK); if(!S.camp){ LG.picture(PIC.day); LG.picture(PIC.night); } }
   if(!OLD && window.BohemiaSheets){ BohemiaSheets.releaseAll(HIRE_IMS); BohemiaSheets.release(LEAD.im); if(BohemiaSheets.isPacked(LEAD.dusk)) BohemiaSheets.release(LEAD.dusk); }   /* __THE_SHEET_SHIPS_ONCE__: the fight sheets are handles (their atlas, or the dusk's) */
-  if(!OLD){ IDLE_DUSK = {}; cv.width = 0; cv.height = 0; }   /* its own glass too: 10 MB at the phone's pixels, held under every fight (laid again when it shows, loop) */
+  if(!OLD){ IDLE_DUSK = {}; cv.width = 0; cv.height = 0; if(FW_OFF){ FW_OFF.width = 0; FW_OFF.height = 0; } }   /* BOWL THREE: the scrap canvas under the deck too */   /* its own glass too: 10 MB at the phone's pixels, held under every fight (laid again when it shows, loop) */
   if(!OLD){ HIRE.figs.forEach(function(e){ e.c.width = 0; e.c.height = 0; });   /* PLUMBER 15: the men's cards, freed (a card is never laid again) */
     for(var da in DEAD.ims){ if(LG) LG.picture(DEAD.ims[da]); } DEAD.ims = {}; }   /* WORLD 26: the shut shops' undressed fronts, asked again in the next town */
   HIRE_IMS = {}; HIRE.figs = [];
@@ -8094,6 +8180,8 @@ function clientLook(o){
   return L.length ? (CLIENT_LOOK[key] = L[seedOf(key) % L.length]) : old;
 }
 function clientName(o){ return (o.client.name + ', ' + o.client.from).toUpperCase(); }
+/* SAY LESS TWO (rule 661(c)): a row on the board names the person; who they are is said once, on their card */
+function clientRowName(o){ return String(o.client.name).toUpperCase(); }
 function clientAct(o, full){
   /* RUN 10/25 __THE_JOBS_STARS__ (rule 146(e): one mark, stars, never skulls): the map's stars for the job, the UI's star */
   var stN = Math.max(1, Math.min(3, o.skulls || 1)); try{ if(window.parent && window.parent.loopJobStars) stN = window.parent.loopJobStars(o); }catch(e){}
@@ -8115,7 +8203,7 @@ function clientAct(o, full){
   try{ var JD = window.parent && window.parent.BohemiaJobDanger; if(JD) JD.bleed(b, o, S.place && S.place.name); }catch(e){}
   var f = face(null, clientWho(o), clientLook(o)); f.classList.add('small');
   var cl = document.createElement('div'); cl.className = 'cl';
-  var cn = document.createElement('i'); cn.className = 'cn'; cn.textContent = clientName(o);
+  var cn = document.createElement('i'); cn.className = 'cn'; cn.textContent = clientRowName(o);
   cl.appendChild(b.firstChild);   /* the title span moves inside, still the first span */
   cl.appendChild(cn);
   b.insertBefore(cl, b.firstChild); b.insertBefore(f, b.firstChild);
@@ -8373,27 +8461,18 @@ function openB(k, line){
        reader the shelf sizes a board with (BohemiaJobPay.board): the arrival card's own words and its rail, the number as the phone says
        it, and what it does to this board in the offers' own marks, each said only when the board in front of him keeps it (a board he
        read keeps what he read until its window turns). Labels only, draft (rule 454(a)) */
-    try{ var JP = window.BohemiaJobPay, TB = JP && JP.board ? JP.board(S.place.name, buildDay()) : null;
-      if(TB && TB.band){ var bl = document.createElement('div'); bl.className = 'slots bar op'; bl.dataset.band = TB.band; bl.dataset.score = Math.round(TB.score);
-        bl.appendChild(document.createTextNode('WHAT THEY THINK OF YOU: '));
-        var bw = document.createElement('span'); bw.className = 'bandw'; bw.textContent = String(TB.band).replace(/_/g, ' ').toUpperCase() + ' ' + Math.round(TB.score); bl.appendChild(bw);
-        var M = window.BohemiaMaterials, stars = function(n){ var e = M && M.stars ? M.stars(n, { gap: 0, red: true }) : null; if(!e){ e = document.createElement('span'); e.textContent = new Array(n + 1).join('★'); } e.className = (e.className ? e.className + ' ' : '') + 'cap'; return e; };
-        var sk = function(o){ return (o && o.skulls | 0) || 1; }, under = function(n){ return bh.every(function(o){ return sk(o) <= n; }); };   /* each mark is said only when the board in front of him keeps it (a board he read stays what he read until its window turns) */
-        if(TB.cap != null){ if(bh.length <= TB.cap && under(TB.maxSkulls)){ bl.appendChild(document.createTextNode(' · ' + TB.cap + ' JOB ')); bl.appendChild(stars(1)); } }
-        else if(TB.maxSkulls < 3){ if(under(TB.maxSkulls)){ bl.appendChild(document.createTextNode(' · UP TO ')); bl.appendChild(stars(TB.maxSkulls)); } }
-        else if(TB.more > 0){ var SC = (window.BohemiaBoardShelf && BohemiaBoardShelf.shelf && BohemiaBoardShelf.shelf() || {}).counts || {}, base = (window.BohemiaBoardShelf && BohemiaBoardShelf.countOf) ? BohemiaBoardShelf.countOf(S.place.tier, S.place.name, S.day | 0) : Math.min(SC[S.place.tier || 'camp'] || 1, SC.max || 4);   /* JOBS NINE (rule 561): this turn's size, the shelf's one count */
-          if(bh.length > base) bl.appendChild(document.createTextNode(' · +' + (bh.length - base) + ' JOB')); }   /* said only when the board holds it: a new crew's floor can leave a friend's extra job unposted (measured: Caravans at Friendly, 2 people of a fortress's 3) */
-        var rl = document.createElement('div'); rl.className = 'rail'; rl.innerHTML = '<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b>'; rl.querySelector('b').style.left = Math.max(0, Math.min(100, TB.score)) + '%'; bl.appendChild(rl);
-        body.appendChild(bl); } }catch(e){}   /* draft */
+    /* SAY LESS TWO 12/15 (VAMILY rule 661(b)(c), ask row 1223): the board no longer carries WHAT THEY THINK OF YOU, its rail and its
+       marks. The town's bar still sizes this board and bends every pay (BohemiaJobPay.board, the shelf's key); the board shows the
+       result (the jobs it holds, the pay each says) and the arrival card says the bar when he walks in. A modifier shows where it acts. */
     try{ if(TK.waits){ var wn = document.createElement('div'); wn.className = 'slots waits' + (TK.waits.shut ? ' shut' : ''); wn.textContent = TK.waits.text;
         if(TK.waits.fortress && window.BohemiaMaterials && BohemiaMaterials.lockLabel) BohemiaMaterials.lockLabel(wn); body.appendChild(wn); } }catch(e){}   /* UI SEVEN 12/4 (rule 506): at a fortress the label wears the phone's and the map's red padlock */
     try{ if(TK.clock){ var cl = document.createElement('div'); cl.className = 'slots clock'; cl.dataset.clock = TK.clock.state;
         if(TK.clock.since){ var nb = document.createElement('b'); nb.textContent = TK.clock.since; cl.appendChild(nb); cl.appendChild(document.createTextNode(' \u00b7 ')); }
         cl.appendChild(document.createTextNode(TK.clock.text)); body.appendChild(cl); } }catch(e){}
     try{ if(window.BohemiaBoardShelf && BohemiaBoardShelf.seen && bh.length) BohemiaBoardShelf.seen(S.place.name, bh.map(function(o){ return o.id; }), buildDay()); }catch(e){}   /* __A_READ_BOARD_STAYS_READ__ (JOBS 11/14, row 610): what he reads here is the board until its time is up */
-    var sl = document.createElement('div'); sl.className = 'slots';
-    sl.textContent = 'Held: '+S.held.length+' of '+SLOTS+' contracts.';   /* UI SIXTEEN 12/12 (rule 607, 'old text'): 'They show on your map.' taught the map by text; the held jobs say it there themselves */   /* EYES [eyes: the phone line] (rule 150): the phone shows the city's two best-paying jobs (rule 148); a held job is the map's plate */
-    body.appendChild(acts); body.appendChild(sl); return show();
+    /* SAY LESS TWO (rule 661(c)): no 'Held: 0 of 2 contracts.' (it explained the system; held jobs stand on top as ON THE JOB, and a
+       full board's person asks the swap on his own card) */   /* UI SIXTEEN 12/12 (rule 607, 'old text'): 'They show on your map.' taught the map by text; the held jobs say it there themselves */   /* EYES [eyes: the phone line] (rule 150): the phone shows the city's two best-paying jobs (rule 148); a held job is the map's plate */
+    body.appendChild(acts); return show();
   }
   else if(k==='stall'){ stallSheet(k, body, acts, line); }   /* __SELL_AT_THE_STALL__: buy and sell side by side, one tap lights, two do it */
   else if(k==='barber'){

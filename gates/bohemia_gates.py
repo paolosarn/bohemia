@@ -12233,7 +12233,7 @@ GATES = [
     ('THE MASK COMES UP TO TALK', ['node', 'gates/the_mask_comes_up_to_talk_gate.js'],
      "COORDINATOR gate, 12/15, ask row 1182 (Paolo on a road card: 'This not making sense... Its prob the weldwr mask'). A talking face "
      "lifts a full face piece onto his crown and pulls a dust mask under his chin, so his face and his marks are on him; the fight's faces "
-     "are as before; the water card asks the accused and keeps his own threat. Planted reds for the lift and the list."),
+     "are as before; the water card asks the accused and keeps his own threat. Planted reds for the lift and the list.", False),
     ('THE WORDS AND THE EVENTS', ['node', 'gates/the_words_and_the_events_gate.js'],
      "SWEEP FOUR gate, 12/13, ask rows 1138, 1126, 1000 (Paolo 12/13: 'a full sweep of all this AI slop'; row 1000: 'How am I supposed to do "
      "this?'). Record records/BOHEMIA_SWEEP_FOUR_THE_WORDS_AND_THE_EVENTS_12_13_26.md. Q the Sausage Maker says how (the tarp, the tap, the "
@@ -12286,6 +12286,16 @@ GATES = [
      "roof, stall or prop (COOK's boxes read from disk by the gate) or a shop's front; F3 every deck held end to end, no span over 60 m; "
      "F4 every shown pier painted, a third of the towns show a leg; F5 the footings in the town's walk; F6 by night; F7 PLANTED a leg "
      "moved back onto a building caught by F2; F8 nothing threw. About 9 minutes (--glass <profile> for one)", True),
+    ('THE DECK IS IN THE AIR', ['node', 'gates/the_deck_is_in_the_air_gate.js'],
+     "BOWL THREE gate, 12/15, ask row 1210, a bug of VAMILY rule 649(c) (Paolo 12/15, his screen of the Church town's bar stall drawn on "
+     "top of the freeway deck: 'look at this fucking ai slop man cmon'). Record records/BOHEMIA_BOWL_THREE_THE_DECK_IN_THE_AIR_12_15_26.md. "
+     "MEASURED before: the town screen laid the whole freeway after the picture and before the people, so everything on the ground was "
+     "painted over the deck; nothing under it in its shade; the shade a grey wash; the deck one solid block; no leg upright on any town. "
+     "From his late save, every town (freeway forced where the map has none), at 390x844, 844x390 and 1920x1080: A1 a block under the "
+     "deck's paint is hidden; A2 a block in its shade drawn at most 0.72 of one in the sun; A3 no door's front or thing he taps a third "
+     "under a deck; A4 every leg on open ground, every span held; A5 a leg he sees on every glass, a ratchet over the three; A6 the deck "
+     "picture's near edge a lit lip over a darker girder, 1.2 m of structure, then air; A7 by night; A8 PLANTED the way it was, no door "
+     "kept, a flat band; A9 nothing threw. About 8 minutes a glass (--glass <profile> for one, --towns a,b)", True),
     ('THE LAPTOP IS HELD LIKE THE PHONE', ['node', 'gates/the_laptop_is_held_like_the_phone_gate.js'],
      "WIDE ONE gate, 12/14, standing screen law 17, ask rows 1172 and 1174(a), the coordinator's eyes 12/13 round three L1 to L4 "
      "(records/BOHEMIA_WIDE_ONE_EVERY_SCREEN_ON_THE_LAPTOP_12_14_26.md). MEASURED before on his 1917 x 863: the phone 155 x 345, its words "
@@ -12339,6 +12349,20 @@ GATES = [
      "IT frees the sack's slot for one salted cut; K8 a fresh start's first stall has the roll and two taps buy it; K9 from his late save the "
      "map's clock moves the card's hours, each cut keeps what the card said, the tradesmen's rolls wear. PLANTED --plant=early|hands|kit|room|"
      "clock each turns its leg red. Record records/BOHEMIA_HARVEST_TWO_THE_KIT_AND_THE_HOURS_12_15_26.md. About 5 min", True),
+    ('THE TAKE IS THE HOURS THE HEAT AND THE ROOM', ['node', 'gates/the_take_is_the_hours_the_heat_and_the_room_gate.js'],
+     "HARVEST THREE gate, 12/15, VAMILY rule 655 with (b)(c)(e)(f), ask row 1218 (PAOLO 12/15: 'how come i can harvest some people but not "
+     "all'). MEASURED before on his late save: ten men down, THEM TOO put three 40 kg sacks in the bag (120 of their 245 kg) and the rest went "
+     "nowhere unsaid (carcass.json people.stash.most and meat_stash.most, a flat three). HOLDS: N1 no 'most' in carcass.json's meat_stash or "
+     "people.stash, no work.most_cuts; N2 the harvest's engine and the map's carcass read none; N3 ten men with a butcher, a hunter and a roll, "
+     "room, a night give ten men's meat to the kilo in sacks of about the sack's kilos, a bison every cut its meat makes; N4 the hours grow with "
+     "every body; N5 one man alone by day, a bag with room for three sacks, his own FEWER: what he takes plus what the heat took plus what the "
+     "room left plus what he chose to leave is every one of them, each with its own line; N6 every kind that gives no meat has a reason and a "
+     "man's line; N7 on the end screen alone on the phone upright, sideways and the 1920 x 1080 laptop, HARVEST says the bodies, the kilos, "
+     "the hours and what fits, every line whole, the card's man says what is left or asks 'And them?', THEM TOO / LEAVE THEM, NO MEAT and WHY?, "
+     "START on the glass; N8 his late save, ten men, room for all: every sack the card said, ten men's meat, the clock moved the fight and the "
+     "hours; N9 a bag with room for three: 'We leave 6 of them. No room in the cart.', three sacks in, the six left under the tarp on the map. "
+     "PLANTED --plant=cap|data|flat|silent|why|tarp each turns its leg red. Record "
+     "records/BOHEMIA_HARVEST_THREE_NO_FLAT_CAP_12_15_26.md. About 5 min", True),
     ('THE SOLAR SIDE', ['node', 'gates/the_solar_side_gate.js'],
      "SOLAR ONE 12/15, VAMILY rules 647 and 650, ask rows 1183 and 1188 (Paolo 12/15: 'one side of... Vegas is going to be, like, all solar "
      "panels... way more flat land on the side of the map that the solar panels are on... a lot still do' and 'one big golf course on the "
@@ -12356,6 +12380,14 @@ GATES = [
      "fallback is 99, the teach line and the loot file say 99; B5 an old save keeps its items; B6 who pushes; M1 a fresh lone wolf pushes "
      "his shopping cart on the map; M2 with men the lowest in the line does; M3 too few hands, twice the time a block; M4 nothing threw; "
      "PLANTED: eight breaks each caught. About 4 min", True),
+    ('NOTHING STANDS IN ON THE MAP', ['node', 'gates/nothing_stands_in_on_the_map_gate.js'],
+     "SLOP HUNT MAP 12/15, ask row 1226 (Paolo 12/15: 'BRO IS IT POSSIBLE YOU JUST FR HUNT DOWN ALL THE DOGSHIT AI SLOP IN THE GAME TO "
+     "CLEAN IT UP'); standing screen laws 13 and 15, rule 634(d), ONE ID ONE WHOLE PERSON. His late save on the laptop, fog on and the "
+     "valley crossed: M1 pinched to the far stop while the far places' paintings come (the waiting window measured real), no frame of "
+     "the map canvas carries the old tan stand-in box; M2 the map's hint is drawn by the map's face maker and its face is the very "
+     "picture the map draws of that man (his helmet), within 2 percent; M3 nothing threw. PLANTED: __SLOP_STAND_IN_BACK, "
+     "__HINT_OWN_FACES: each red; M4 no name more than one line over its place at the far stop (planted __NAMES_STACK); M5 no stone on a "
+     "name (a test name laid on the landmark's stones, planted __LANDMARK_OVER_NAMES). About 2 min", True),
     ('A CART IS NEVER PUSHED BY NOBODY', ['node', 'gates/a_cart_is_never_pushed_by_nobody_gate.js'],
      "CART TWO 12/15, ask row 1208, a bug of VAMILY rule 656(b) (Paolo 12/15: 'also in the main map no one is pusshing the cart its just "
      "like being pushed by nobody a ghost its ugly man cmon'). His late save (twelve men) and a lone start on the demo: C1 the shopping "
@@ -12416,7 +12448,10 @@ GATES = [
      "card's words by id. His late save at the phone upright, sideways and his 1920 x 1080, real taps on the board and a person: the "
      "card is a face, one name, one line, at most one tag row and the buttons; nothing repeats the mouth; its rows at or under "
      "records/target/say_less_two/after.json; the swap card's buttons name the job each gives up; P1 the old lines planted back every "
-     "run and caught. --plant runs C1 planted (red). About 3 min", True),
+     "run and caught. THE SWEEP (rule 661(c)): F2 no road chip repeats its choice over all 85 events (planted: caught); W1-W3 the board, "
+     "a road card, the camp's tent and the retinue on the three glasses: no bar line, no 'Held:', no role on a row, no 'ON THE ROAD', no "
+     "clock or nights left in the tent, no FOLLOWERS count on the retinue, rows at or under after.json; W0 main's old screens judged red. "
+     "--plant runs C1 planted (red). About 5 min", True),
     ('EVERY ROAD GOES SOMEWHERE', ['node', 'gates/every_road_goes_somewhere_gate.js'],
      "ROADS ONE 12/15, ask row 1209 (Paolo 12/15, his screen of a strip of road starting and ending in the middle of a fight board: 'make "
      "sure on any combat map anytime there are no roads that dont connect to other roads at all time bro if there is a road it has to "
@@ -12434,6 +12469,22 @@ GATES = [
      "stretch_h key is both arms level, the bind pose to the eye) and every bare idle call carries the town's list; T2 the reason still "
      "stands on the sheets; T3 Caravans on the demo upright, 12 s of every idle its people play recorded at the player: no stretch, three "
      "kinds or more. P1 the stretch dealt again (wait: null) red on T1. About 60 s (--static 1 s)", True),
+    ('THE SLOP HUNT, SCREENS', ['node', 'gates/slop_hunt_screens_gate.js'],
+     "SLOP HUNT SCREENS 12/15, ask row 1226 (Paolo 12/15: 'BRO IS IT POSSIBLE YOU JUST FR HUNT DOWN ALL THE DOGSHIT AI SLOP IN THE GAME TO "
+     "CLEAN IT UP'). One leg per class of slop fixed on the menus and screens (not the map, a town or a fight), each with a planted red, "
+     "in the source and on the live demo upright; the scorecard is records/BOHEMIA_SLOP_HUNT_SCREENS_12_15_26.md. S1 invisible words: every "
+     "word on the crew screen over the camp in the light ink (the stash line was dim 9 px on the dirt); S2 an empty gear slot shows the faint "
+     "shape of what goes in it, never a dash; S3 the brightness picture sits in the BRIGHT row (it floated beside MUTE); S4 the MAIN QUEST "
+     "page says a giver and his place once; S5 the new company's door and the settings card say the same fights (the door promised 'one man "
+     "smaller', a number nothing reads). P1 to P5 the same checks on planted breaks go red. About 2 min (--static 1 s)", True),
+    ('HIS MEN MOVE SMOOTH', ['node', 'gates/his_men_move_smooth_gate.js'],
+     "SMOOTH ONE 12/15, VAMILY rule 662, ask rows 1222 and 1224 (Paolo 12/15: 'this game is not fucking smooth and its choppy as "
+     "fuck', then 'smooth a'); records/BOHEMIA_SMOOTH_ONE_HIS_MEN_MOVE_SMOOTH_12_15_26.md. The real engine (engine/bohemia_idles.js) in a "
+     "browser: E1 no pop (a man breathing: at least 10 new pictures a second, no frame over 160 px changed; before 1.5 and 323); E2 every "
+     "pose lands on its 120 BPM key (the frame on the key is the drawn pose, the one before an in-between 3/4 there); E3 no ghost (no pair "
+     "over max_px of slices/rig_idles/between.json ever blended); E4 the in-betweens held under the cache cap; E5 the film rate (20 to 26 "
+     "in-betweens a second); L1 his late save, a town: the town draws in-betweens. P1 window.__SMOOTH_OFF reads the old slideshow, P2 "
+     "max_px 99 finds ghosts. About 2 min (--no-live 20 s)", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

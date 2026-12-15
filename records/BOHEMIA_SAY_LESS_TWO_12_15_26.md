@@ -48,6 +48,8 @@ job paid for a bigger crew the BIGGER CREW line. With two jobs held, a paragraph
 | the job card | laptop 1920x1080 | 22 | 13 | 422 px | 241 px |
 | the swap card (two held, Hermano Julio) | phone upright | (paragraph + 3 buttons) | 13 | | 330 px |
 
+The sweep's screens are in s7.
+
 Pictures: records/target/say_less_two/before_job_card_<glass>.webp and after_job_card_<glass>.webp, after_swap_card_phone_portrait.webp.
 Looked at by eye on all three glasses: the card is his second screenshot plus its two buttons; nothing cut, nothing off the glass.
 Seen on the laptop (WIDE TWO's, not this lane's): the card sits bottom-left at the phone's size with the buttons beside it; it reads,
@@ -55,7 +57,7 @@ but the line wraps into a narrow column of 6 rows. Routed to WIDE TWO (town fram
 
 ## 5. Gates
 
-- NEW: A CARD SAYS WHAT HE NEEDS (gates/a_card_says_what_he_needs_gate.js, a row in gates/bohemia_gates.py): F1 the files (the offer
+- NEW: A CARD SAYS WHAT HE NEEDS (gates/a_card_says_what_he_needs_gate.js, a row in gates/bohemia_gates.py; round two of the sweep adds F2 the road's chips over all 85 events with a planted identity caught, W1 W2 W3 the sweep's screens on the three glasses against after.json's screens, W0 the screens as main drew them before judged by the same check: red): F1 the files (the offer
   draws none of the old lines, the fine print gone, the words by id and loaded); C1 C2 C3 his late save on the three glasses, real taps:
   a face, one name, one line, at most one tag row, nothing else in the sheet but the buttons, nothing repeats the mouth (its pay or
   mostly its words), nothing off the glass, lines at or under after.json; S1 the swap; P1 the old lines planted back EVERY RUN and
@@ -74,8 +76,53 @@ but the line wraps into a narrow column of 6 rows. Routed to WIDE TWO (town fram
 - WIDE TWO: the laptop's town sheet is a phone-sized strip bottom-left; the job line wraps to six rows there.
 - STORE FOUR, CUSTOM ONE: not touched (the shop's rows, the fillers).
 
-## 7. The sweep (rule 661(c)), next
+## 7. The sweep, round one (rule 661(c); BUILD 12/15z)
 
-Every other card and menu (road cards, town keepers, the hall, the crew screen's panels, camp sheets, the phone's pages, the end screens,
-tooltips): lines that only repeat what a mouth said, explain the system, or decorate are cut; before/after line counts per screen are
-added to s4 and to after.json as each lands.
+MEASURED first, every settlement sheet and the camp on his late save (tools/bohemia_say_less_measure.js, SAY LESS ONE's), a road card
+fired on the map, then each cut screen re-measured on an untouched main checkout and on this tree at the three glasses
+(tools/bohemia_say_less_two_card.js --screens). What was cut, and why:
+
+- THE ROAD CARD (slices/bohemia_road_events.js card): 'ON THE ROAD' over every card went (it only decorated; a job's talk keeps its job's
+  name). A choice's chip no longer says what the choice already says (__A_CHIP_NEVER_REPEATS_ITS_CHOICE__, tagSaid): 'LIFT THE TRUCK. ONE
+  HOUR.' wore '1 H', 'SELL HER THE TIME: TEN BATTERIES.' wore '+10 BAT · 1 H' (now '1 H', the hours the words do not say). 21 of 156
+  chips over the 85 road events were saying their choice twice; what the choice does not say stays (a town that hears it, a wound,
+  food, a place). The effects are untouched.
+- THE BOARD (BOHEMIA_SETTLEMENT_SCREEN.html openB board): 'WHAT THEY THINK OF YOU: NEUTRAL 50' with its rail and marks went (a modifier:
+  the bar still sizes the board and bends every pay; the arrival card says it when he walks in); 'Held: 0 of 2 contracts.' went (it
+  explained the system: held jobs stand on top as ON THE JOB, a full board's person asks the swap on their own card); each row names the
+  person without their role ('HERMANA LUZ OCAMPO', not '..., WHO RUNS THE CHURCH'S SOUP LINE': who they are is said once, on their card).
+  Their CSS deleted.
+- THE CAMP'S TENT AND FIRE: the clock line went ('DAY 52 10:00   DAY' under the top bar's own clock; measured it even said 'DAY 1 06:00'
+  on day 52); 'N NIGHTS LEFT' went (the top bar's days under the batteries say it); the per-night cost stays (he decides to rest on it).
+  The tent's sheet is still rebuilt only when what it says changes.
+- THE RETINUE: 'FOLLOWERS 2700   THE CREW EVERYBODY KNOWS' went from its line (the top bar says FOLLOWERS and the number; the band's name
+  only decorated); '0 OF 4 PLACES   THE NEXT AT 3350' stays.
+
+| screen | glass | before rows | after rows | before height | after height |
+|---|---|---|---|---|---|
+| the board (Church) | phone upright | 20 | 19 | 440 px | 331 px |
+| the board | phone sideways | 20 | 19 | 274 px | 236 px |
+| the board | laptop | 18 | 17 | 313 px | 258 px |
+| a road card (Doña Pili) | phone upright | 13 | 11 | 393 px | 379 px |
+| a road card | phone sideways | 14 | 10 | 210 px | 196 px |
+| a road card | laptop | 13 | 11 | 393 px | 379 px |
+| the camp's tent | phone upright | 8 | 7 | 227 px | 196 px |
+| the camp's tent | phone sideways | 8 | 7 | 227 px | 196 px |
+| the camp's tent | laptop | 8 | 7 | 199 px | 164 px |
+| the retinue | phone upright | 27 | 26 | 575 px | 575 px |
+| the retinue | phone sideways | 8 | 8 | 338 px | 338 px |
+| the retinue | laptop | 26 | 26 | 410 px | 410 px |
+
+(The board's rows fell less than its height: a row's role tail sat on the same row as the name, so the row stays one row and gets
+shorter. The retinue's eighteen tiles are its rows; the cut is one line's words, not its rows.)
+Pictures: records/target/say_less_two/before_<screen>_phone_portrait.webp and after_<screen>_phone_portrait.webp.
+
+LOOKED AT AND LEFT, with the reason: the hall (every number on a hire row is a decision: price, ceiling, weapon, trait, stats; SAY LESS
+ONE's next (2) holds the reach and trait amount for SWEEP THREE / UI); the smith, the armourer, the stall and the kennel (STORE FOUR's
+rows, not this lane's); the clinic (SAY LESS ONE already cut it to a man a row); the yard ('PICK SOMEBODY' is the button's own empty
+state, not a repeat); 'NEW JOBS HERE IN 18 HRS' (he can act on it: wait or ride on).
+
+## 8. Next (the sweep, round two)
+
+The phone's pages, the crew screen's panels, the fight's end screens, the hover card and tooltips: the same measure (rows before/after on
+the three glasses), the same three tests (repeats a mouth, explains the system, decorates).

@@ -6,6 +6,26 @@
    "phone_portrait": 19,
    "phone_landscape": 12,
    "widescreen": 22
+  },
+  "screens": {
+   "phone_portrait": {
+    "board": 20,
+    "road": 13,
+    "tent": 8,
+    "retinue": 27
+   },
+   "phone_landscape": {
+    "board": 20,
+    "road": 14,
+    "tent": 8,
+    "retinue": 8
+   },
+   "widescreen": {
+    "board": 18,
+    "road": 13,
+    "tent": 8,
+    "retinue": 26
+   }
   }
  },
  "job_card": {
@@ -15,5 +35,25 @@
  },
  "swap_card": {
   "phone_portrait": 13
+ },
+ "screens": {
+  "phone_portrait": {
+   "board": 19,
+   "road": 11,
+   "tent": 7,
+   "retinue": 26
+  },
+  "phone_landscape": {
+   "board": 19,
+   "road": 10,
+   "tent": 7,
+   "retinue": 8
+  },
+  "widescreen": {
+   "board": 17,
+   "road": 11,
+   "tent": 7,
+   "retinue": 26
+  }
  }
 }

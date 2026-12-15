@@ -11,7 +11,19 @@
          width on the S facing of a town look
       T3 the real surface: Caravans on the demo, phone upright; every idle the town's people play for 12 s is recorded at the idle player
          itself: no stretch, and the people do idle (three kinds or more)
-   P  PLANTED: T1 run on the town screen with the stretch dealt again (wait: null) goes red
+   W  WORDS A KEEPER WOULD NOT SAY (finds 8 and 9)
+      W1 a town is never a person: no leader's or gossip line gives a TOWN a daughter or a girl ('{other}'s daughter', 'Colorful's
+         daughter lives in my house now'); the bride's father is named ({otherleader}), the town marries a girl off
+      W2 a keeper counts the days, he never reads the game's calendar: when the next men or stock come is 'tomorrow' or 'in N days',
+         never 'on day 54'
+   K  THE KENNEL HAS ITS DOG (find 4): an empty run and a dog's silhouette on a post stood in for the dogs its keeper sells
+      K1 the source: the town draws the kennel's dog in depth with its people (kennelDogItems in drawPeople), from the dog the camp
+         already draws at rest (camp_dog/, beast_war_dog), only when the kennel's shelf has one (sold out, no dog), never while loading
+      K2 the real surface: Trades and Anarchists on the demo upright, the map's fog ON as he plays (with fog off no town rolls its shops
+         and no kennel has a dog to sell): a dog lies at each kennel, at the kennel (within a body of its runs), at least two thirds of
+         it in sight of the people in front of it
+   P  PLANTED: T1 run on the town screen with the stretch dealt again (wait: null) goes red; W1 on the old daughter line, W2 on the old
+      calendar, K1 on the town screen with the kennel's dog unwired, each red
    Z  nothing threw
    node gates/slop_hunt_towns_gate.js [--static]   (about 60 s; --static skips T3)
    ============================================================================ */
@@ -61,11 +73,34 @@ function noTPose(src) {
   ok('T2 the stretch opens on the arms-out key (stretch_h first in its timeline, drawn at least twice a standing man\'s width facing S)',
     st.length && st[0][0] === 'stretch_h' && looked > 0 && wideKeys === looked, looked + ' town looks, ' + wideKeys + ' arms-out; ' + worst);
 
+  console.log('W  WORDS A KEEPER WOULD NOT SAY');
+  const LJ = rd('records/target/bb/leaders.json');
+  const townKin = src => { const L = JSON.parse(src), out = [];
+    const walk = (o, p) => { if (Array.isArray(o)) o.forEach((v, i) => walk(v, p + '[' + i + ']')); else if (o && typeof o === 'object') Object.keys(o).forEach(k => walk(o[k], p + '.' + k));
+      else if (typeof o === 'string' && /\{(other|a|b|c|third)\}'s (daughter|girl|son|boy|wife|bride|mother|father)\b/.test(o)) out.push(p + ': ' + o.slice(0, 70)); };
+    walk({ mouth: L.mouth, gossip: L.gossip, situations: L.situations, bosses: L.bosses }, ''); return out; };
+  const wk = townKin(LJ);
+  ok('W1 no line gives a town a daughter or a girl (the father is named, the town marries a girl off)', !wk.length && /\{otherleader\}'s daughter lives in my house now/.test(LJ), wk.join(' | ') || 'mouth, gossip, situations, bosses');
+  const say = SET.match(/function clockSay\(kind\)\{[\s\S]*?\n  return ([^;]*);/);
+  const calendar = src => { const m = src.match(/function clockSay\(kind\)\{[\s\S]*?\n  return ([^;]*);/); return !m ? 'no clockSay' : /'on day '/.test(m[1]) ? 'the calendar: ' + m[1].slice(0, 80) : !/'in ' \+ \(n - d\) \+ ' days'/.test(m[1]) ? 'no day count: ' + m[1].slice(0, 80) : ''; };
+  ok('W2 the hall and the shelf say when in days counted (tomorrow, in N days), never on day N', !calendar(SET), calendar(SET) || (say ? say[1].slice(0, 90) : ''));
+
+  console.log('K  THE KENNEL HAS ITS DOG');
+  const kennelWired = src => /try\{ kennelDogItems\(items, s, now\); \}catch\(e\)\{\}/.test((src.match(/function drawPeople\(s\)\{[\s\S]*?\n\}/) || [''])[0])
+    && /fetch\('camp_dog\/camp_dog\.json'\)/.test(src) && /looks\.beast_war_dog/.test(src) && /if\(!stock\.length\) return why\('sold out'\)/.test(src) && /KENNEL_DOG\.state !== 2\) return/.test(src);
+  ok('K1 the town draws the kennel\'s own dog in depth with its people, the camp\'s dog at rest, only when one is for sale, never while loading', kennelWired(SET), 'kennelDogItems in drawPeople');
+
   /* P: the planted red */
   console.log('P  PLANTED');
   const planted = SET.replace(/wait:NO_T_IDLES/, 'wait:null');
   const wp = noTPose(planted);
   ok('P1 the town screen dealing the stretch again (wait: null) goes red on T1', planted !== SET && wp.length > 0, wp.join('; ').slice(0, 120));
+  const LJp = LJ.replace("{otherleader}'s daughter lives in my house now", "{other}'s daughter lives in my house now");
+  ok('P2 the old daughter line (a town with a daughter) goes red on W1', LJp !== LJ && townKin(LJp).length > 0, townKin(LJp)[0]);
+  const SETk = SET.replace('try{ kennelDogItems(items, s, now); }catch(e){}', '');
+  ok('P4 the kennel\'s dog unwired goes red on K1', SETk !== SET && !kennelWired(SETk), 'unwired');
+  const SETp = SET.replace("'in ' + (n - d) + ' days'", "'on day ' + n");
+  ok('P3 the old calendar (on day 54) goes red on W2', SETp !== SET && !!calendar(SETp), calendar(SETp));
 
   if (!STATIC) {
     console.log('T3 THE REAL SURFACE (Caravans on the demo, the phone upright)');
@@ -93,6 +128,18 @@ function noTPose(src) {
         ok('T3 12 s of Caravans: no townsman plays the stretch, and they idle (three kinds or more)', kinds.length >= 3 && !K.stretch, JSON.stringify(K));
       }
     } catch (e) { ok('T3 the real surface ran', false, String(e).slice(0, 200)); }
+    try {
+      for (const town of ['Trades', 'Anarchists']) {
+        await d.fr.evaluate(t => { try { loopClose(); } catch (e) {} try { FOG.on = true; } catch (e) {} const b = ctBases()[t]; loopOpenTown({ name: t, x: b.x, y: b.y, tier: mapTierOf(t) }); }, town);
+        let kd = null;
+        for (let i = 0; i < 40 && !kd; i++) {
+          await d.page.waitForTimeout(500);
+          for (const f of d.page.frames()) { if (/BOHEMIA_SETTLEMENT_SCREEN/.test(f.url())) { try { kd = await f.evaluate(t => window.BohemiaSettlement && BohemiaSettlement._cam().place === t && window.__KENNEL_DOG && window.__KENNEL_DOG.place === t ? window.__KENNEL_DOG : null, town); } catch (e) {} if (kd) break; } }
+        }
+        const atKennel = kd && kd.px > kd.box[0] - kd.ph && kd.px < kd.box[2] + kd.ph && kd.py > kd.box[1] && kd.py < kd.box[3] + kd.ph * .5;
+        ok('K2 ' + town + ' with fog on: a dog lies at the kennel, two thirds of it in sight', !!kd && kd.stock > 0 && atKennel && kd.hid <= 34, kd ? JSON.stringify({ at: [kd.px, kd.py], box: kd.box, hid: kd.hid + '%', stock: kd.stock }) : 'no dog drawn');
+      }
+    } catch (e) { ok('K2 the kennels ran', false, String(e).slice(0, 200)); }
     ok('Z nothing threw', !errs.length, errs.slice(0, 2).join(' | ') || '0 page errors');
     try { if (d) await d.close(); } catch (e) {}
   }

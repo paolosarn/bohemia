@@ -1,3 +1,31 @@
+BOWL THREE (bowl-three): 12/15 LATEST. Ask row 1210, a bug of VAMILY rule 649(c) (Paolo 12/15, his screen
+records/paolo_screens/PAOLO_THE_STALL_ON_TOP_OF_THE_FREEWAY_12_15_26.png: 'look at this fucking ai slop man cmon': the Church town's bar
+stall, its barman, bottles, string lights and stools drawn ON TOP of the freeway deck, no pier in sight).
+
+SHIPPED: BUILD 12/15zj - THE DECK IS IN THE AIR, seen from his late save on every town (freeway forced where his valley has none) on the
+phone upright, sideways and the 1920 x 1080 laptop, NOT YET IN HIS HANDS.
+- THE ORDER: slices/bohemia_freeway_corners.js is three passes: .draw (before the people: the shade MULTIPLIED into the ground, the plan),
+  .items (the legs in the people's list, in depth), .over (in the town screen's draw() after the people, the things and the doors' light,
+  before the words; then the bars over his men's heads, late). __UNDER_THE_DECK__ in slices/BOHEMIA_SETTLEMENT_SCREEN.html (fwShadeDraw):
+  an item standing in the deck's shade (.shadeOf from the deck's line in metres) is drawn on a scrap canvas the size of the thing and
+  darkened by the light the ground keeps. Items now carry x (folk, walkers, spots, his lead). window.__FREEWAY_FLAT = the way it was.
+- THE DECK HIDES NO DOOR: each deck's alpha read at 1/6; a slide that hides over a third of a door's front or a thing's lower half is
+  passed over (slides now go to 12 m toward the corner); of the slides that hide nothing, the cheapest (a leg he sees counts, SHOW_K).
+- THE LEGS: hammerheads as BOWL TWO's; a leg's column may not hide 30% of a door's front or a thing; footings keep off the things he taps
+  and the men at their posts; the C-BENT (freeway_corners.json bents: n -11 or -13.5, bent_<0|1>, bent_cap laid at the deck's
+  underside) where the ground under the deck's edge is buildings.
+- THE PICTURES: tools/bohemia_bowl_three_the_deck_in_the_air_12_15_26.py (bpy 4.2: python3.11 -m venv v && v/bin/pip install bpy==4.2.0
+  numpy pillow; render [corner_tl corner_br bents] [--quick] [--out <dir> for a trial]; about 20 minutes for both decks at 64 samples):
+  BOWL ONE's top on a 0.45 m slab, a cast fascia, five I-girders (the outer flanges 0.2 m from the edge: any further in and this camera
+  never sees them), streaked materials, rust under scuppers, a spall, a bedsheet. z_under unchanged.
+GATE: THE DECK IS IN THE AIR (gates/the_deck_is_in_the_air_gate.js, A1 to A9, planted reds __FREEWAY_FLAT, plant = 'hide', a flat band;
+--glass, --towns, --measure; about 8 minutes a glass). 11/0 upright, 10/0 sideways, 10/0 laptop. THE FREEWAY STANDS ON ITS OWN FEET 25/0,
+THE SPAGHETTI BOWL --corners-only 21/0. EYES: node tools/bohemia_bowl_three_eyes.js <profile> <out> [towns] [--night].
+NEXT ONLY IF ASKED: upright most towns still show no leg (the storefront row and its doors are under and beside the deck's edge); the
+bottom-right deck's legs fall past the glass; the cars on the deck are BOWL ONE's boxes; the smith's and armourer's benches (drawn
+outside the people's list) are not darkened under a deck.
+TAB: RUN (any town by the freeway).
+
 BOWL TWO (bowl-two): 12/15 LATEST. Ask row 1195, a bug of VAMILY rule 649(c) (Paolo 12/15, his screen
 records/paolo_screens/PAOLO_THE_FREEWAY_LEG_ON_A_WALL_12_15_26.png: 'that freeway leg doesnt look organic especially when just slappen
 ontop of a buildings wall and shit not looking pysically possible pls').

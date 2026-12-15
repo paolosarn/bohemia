@@ -447,6 +447,27 @@
       if (!HELD && !UP) { clearInterval(CAMP_T); CAMP_T = null; }
     }, 400);
   }
+  /* SAY LESS TWO 12/15 __A_CHIP_NEVER_REPEATS_ITS_CHOICE__ (VAMILY rule 661(c), ask row 1223: 'a line that only repeats ... goes'). MEASURED
+     on his late save: 'LIFT THE TRUCK. ONE HOUR.' wore '1 H', 'SELL HER THE TIME: TEN BATTERIES.' wore '+10 BAT \u00b7 1 H'. A chip part
+     (batteries, hours, minutes, food, a fight) the choice's own words already say is dropped; what the choice does not say stays (the
+     town that hears it, a wound, the hours a sale costs). The effect itself is untouched. */
+  var NUMW = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fifty: 50, hundred: 100 };
+  function saysCount(words, n, unit) {
+    var w = String(words || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(Boolean);
+    for (var i = 0; i < w.length; i++) { var v = /^\d+$/.test(w[i]) ? +w[i] : NUMW[w[i]]; if (v !== n) continue;
+      for (var j = i + 1; j <= i + 2 && j < w.length; j++) if (unit.test(w[j])) return true; }
+    return false;
+  }
+  function tagSaid(tag, words) {
+    if (!tag) return tag;
+    var UNIT = { BAT: /^batter/, H: /^hour/, MIN: /^minute/, FOOD: /^(food|meal|ration)/ };
+    var keep = String(tag).split(' \u00b7 ').filter(function (x) {
+      var m = /^[+-]?(\d+) (BAT|H|MIN|FOOD)$/.exec(String(x).trim());
+      if (m) return !saysCount(words, +m[1], UNIT[m[2]]);
+      if (/^A FIGHT$/.test(String(x).trim())) return !/\bfight\b/i.test(String(words || ''));
+      return true; });
+    return keep.length ? keep.join(' \u00b7 ') : '';
+  }
   function card(o) {
     if (QUIET.on && o && o.quiet && (o.opts || []).length <= 1) return quiet(o);   /* __A_QUIET_EVENT_IS_A_POST__ */
     if (campOn()) { HELD = o; root.__ROADCARD_HELD = (root.__ROADCARD_HELD | 0) + 1; campWatch(); return; }   /* __THE_CARD_WAITS_FOR_THE_CAMP__ */
@@ -486,7 +507,8 @@
     (o.opts || []).forEach(function (op, i) {
       var b = document.createElement('button'); b.setAttribute('data-road', String(i));
       b.style.cssText = 'display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:6px 10px;text-align:left;font:400 12px BohemiaCasing,ui-monospace,monospace;letter-spacing:.6px;line-height:1.2;color:#1f1710;background:' + (op.off ? '#7d7464' : i === 0 ? '#e2b45a' : '#b9ad92') + ';border:0;' + kit(i === 0 && !op.off ? 'tin_amber' : 'tin', 0.75) + 'cursor:' + (op.off ? 'default' : 'pointer') + (op.off ? ';opacity:.6' : '');
-      b.innerHTML = '<span>' + esc2(op.t) + '</span>' + (op.tag ? '<span class="rctag" style="flex:0 1 auto;max-width:52%;text-align:right;font-size:10px;opacity:.8">' + String(op.tag).split(' \u00b7 ').map(function (x) { return '<span style="white-space:nowrap">' + esc2(x) + '</span>'; }).join(' \u00b7 ') + '</span>' : '');   /* JOBS 8: a chip that says the town and the followers may take two lines, breaking between its parts, never inside one, never squashing the choice */
+      var tg = tagSaid(op.tag, op.t);   /* SAY LESS TWO (rule 661(c)): a chip part the choice already says is not said twice */
+      b.innerHTML = '<span>' + esc2(op.t) + '</span>' + (tg ? '<span class="rctag" style="flex:0 1 auto;max-width:52%;text-align:right;font-size:10px;opacity:.8">' + String(tg).split(' \u00b7 ').map(function (x) { return '<span style="white-space:nowrap">' + esc2(x) + '</span>'; }).join(' \u00b7 ') + '</span>' : '');   /* JOBS 8: a chip that says the town and the followers may take two lines, breaking between its parts, never inside one, never squashing the choice */
       if (op.off) b.disabled = true;
       /* __A_CARD_TAKES_NO_PRESS_IN_ITS_FIRST_BEAT__ (FIXES 2 11/14, ask row 611, FOUND BY EYES 11/11: Tia Carmen's card opened over
          Network as he walked in and his tap on the board answered her). A choice answers no press in the card's first beat (GUARD_MS, a beat
@@ -583,7 +605,7 @@
   }
   function ask(e, cx) {   /* the event's question (fire, and again when a pick goes BACK: __TWO_OF_YOUR_BEST__) */
     var who = e.who || {};
-    card({ look: fill(who.look, cx), name: fill(who.name, cx), from: fill(who.from, cx), text: fill(e.says, cx), head: e.head ? fill(e.head, cx) : 'ON THE ROAD', opts: (e.opts || []).slice(0, 3).map(function (o) {
+    card({ look: fill(who.look, cx), name: fill(who.name, cx), from: fill(who.from, cx), text: fill(e.says, cx), head: e.head ? fill(e.head, cx) : null, opts: (e.opts || []).slice(0, 3).map(function (o) {
       return { t: fill(o.t, cx), tag: tagOf(o, cx), off: !needOk(o.need), fn: function () { chose(e, o, cx); } }; }) });
   }
   function chose(e, o, cx) {
@@ -596,7 +618,7 @@
     happened((who.name || 'Someone') + ' on the road: ' + o.t);
     if (r.say && (r.fight || !QUIET.on)) feed('@theroad', (mo.name ? mo.name + ': ' : '') + r.say);   /* the quiet card below posts its own line */
     if (r.fight) { close(false); return; }
-    card({ quiet: true, look: mo.look, name: mo.name, from: mo.from, text: r.say || '...', got: r.got, head: 'ON THE ROAD', opts: [{ t: 'GO ON', fn: function () { close(); } }] });   /* __A_QUIET_EVENT_IS_A_POST__: his answer, nothing to decide */
+    card({ quiet: true, look: mo.look, name: mo.name, from: mo.from, text: r.say || '...', got: r.got, head: null, opts: [{ t: 'GO ON', fn: function () { close(); } }] });   /* __A_QUIET_EVENT_IS_A_POST__: his answer, nothing to decide */
   }
 
   function status() {
@@ -604,7 +626,7 @@
     return { ready: !!EV, events: EV ? EV.events.length : 0, walked: s.walked, last: s.last, met: s.met,
       seen: Object.keys(s.seen), flags: s.flags, card: !!UP, fighting: !!FIGHT, firstMinuteLeftMs: Math.round(firstMinuteLeft()) };
   }
-  root.BohemiaRoadEvents = { QUIET: QUIET, load: load, ready: function () { return !!EV; }, step: step, fire: fire, card: card, close: close, apply: apply, tagOf: tagOf, heardOf: heardOf, heardTag: heardTag,
+  root.BohemiaRoadEvents = { QUIET: QUIET, load: load, ready: function () { return !!EV; }, step: step, fire: fire, card: card, close: close, apply: apply, tagOf: tagOf, tagSaid: tagSaid, heardOf: heardOf, heardTag: heardTag,
     would: function (id) { var s = st(), e = null; ((EV && EV.events) || []).forEach(function (x) { if (x.id === id) e = x; }); if (!e) return false; var n = e.needs || {}, cx = ctxOf(n, s);   /* CUSTOM ONE: the director's own two tests for this event's words, the map as it is */
       if ((n.party || n.raided || n.boss_sign || n.crew || n.place || n.home || n.boss || n.job || n.deed || n.company) && !cx) return false; return truthful(e, cx || { town: nearTown() || 'the next town' }); },
     fill: fill, truthful: truthful,
