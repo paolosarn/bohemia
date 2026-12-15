@@ -456,6 +456,7 @@
     + C + ' .setbars{gap:3px!important;min-width:0}'
     + C + ' .setslide{min-width:0}' + C + ' .setslide input{min-width:0;width:100%}'
     + C + ' .setnum,' + C + ' .setslide span{font-size:11px!important}' 
+    + C + ' .setrow #setcalib{margin:0 0 0 4px!important;flex:none;min-height:0}'   /* SLOP HUNT SCREENS: inside its row, beside the bars */
     + C + ' #setcalib{grid-column:span 1;min-height:40px;max-height:44px;display:flex;align-items:center;gap:6px;overflow:hidden}' + C + ' #setcalib canvas{flex:none;height:32px!important}' + C + ' #setcalib span{line-height:1.1!important}' + C + ' #setcalib span{font-size:11px!important;line-height:1.2}' + C + ' #setcalib canvas{height:36px!important;width:auto!important}'
     + C + ' [id$=say]{font-size:11px!important;line-height:1.25}'
     + C + ' #setdiffsay{grid-column:span 2;font-size:11px!important;line-height:1.2;margin:0!important}'
@@ -546,10 +547,14 @@
     var bri = document.getElementById('setbright'), cal = document.getElementById('setcalib');
     var mark = function () {
       u17Order(card);
-      if (bri && cal && bri.parentNode && bri.parentNode.parentNode === card && cal.parentNode === card && bri.parentNode.nextSibling !== cal) card.insertBefore(cal, bri.parentNode.nextSibling);
+      /* SLOP HUNT SCREENS 12/15 (ask row 1226, find S3): THE BRIGHTNESS PICTURE IS IN THE BRIGHT ROW. It was the card's own grid item after
+         BRIGHT, and the grid's dense packing (ns-d2) lifted it into the hole beside MUTE, four rows from the slider it tests: on his phone
+         upright a dark box with nothing in it beside the sound. Now it is the BRIGHT row's last piece, so nothing can carry it away */
+      if (bri && cal && bri.parentNode && bri.parentNode.parentNode === card && cal.parentNode !== bri.parentNode) bri.parentNode.appendChild(cal);
       var rows = [].slice.call(card.querySelectorAll('.setrow'));
       for (var i = 0; i < rows.length; i++) { var r = rows[i];
-        var ctl = r.lastElementChild; r.classList.toggle('ns-span', !!ctl && ctl !== r.firstElementChild && (ctl.children.length >= 3 || ctl.classList.contains('setslide'))); }   /* a slider needs a thumb's travel: two places */
+        var ctl = r.lastElementChild; if (ctl && ctl.id === 'setcalib') ctl = ctl.previousElementSibling;
+        r.classList.toggle('ns-span', !!ctl && ctl !== r.firstElementChild && (ctl.children.length >= 3 || ctl.classList.contains('setslide'))); }   /* a slider needs a thumb's travel: two places */
     };
     sizeRow(card);
     /* UI EIGHT 12/5 (rule 480(c)): the card is laid out while it is closed (the shell's #setwrap rule: visibility, not display), so its fit

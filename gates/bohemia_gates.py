@@ -12434,6 +12434,14 @@ GATES = [
      "stretch_h key is both arms level, the bind pose to the eye) and every bare idle call carries the town's list; T2 the reason still "
      "stands on the sheets; T3 Caravans on the demo upright, 12 s of every idle its people play recorded at the player: no stretch, three "
      "kinds or more. P1 the stretch dealt again (wait: null) red on T1. About 60 s (--static 1 s)", True),
+    ('THE SLOP HUNT, SCREENS', ['node', 'gates/slop_hunt_screens_gate.js'],
+     "SLOP HUNT SCREENS 12/15, ask row 1226 (Paolo 12/15: 'BRO IS IT POSSIBLE YOU JUST FR HUNT DOWN ALL THE DOGSHIT AI SLOP IN THE GAME TO "
+     "CLEAN IT UP'). One leg per class of slop fixed on the menus and screens (not the map, a town or a fight), each with a planted red, "
+     "in the source and on the live demo upright; the scorecard is records/BOHEMIA_SLOP_HUNT_SCREENS_12_15_26.md. S1 invisible words: every "
+     "word on the crew screen over the camp in the light ink (the stash line was dim 9 px on the dirt); S2 an empty gear slot shows the faint "
+     "shape of what goes in it, never a dash; S3 the brightness picture sits in the BRIGHT row (it floated beside MUTE); S4 the MAIN QUEST "
+     "page says a giver and his place once; S5 the new company's door and the settings card say the same fights (the door promised 'one man "
+     "smaller', a number nothing reads). P1 to P5 the same checks on planted breaks go red. About 2 min (--static 1 s)", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

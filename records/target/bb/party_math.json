@@ -185,7 +185,8 @@
      "crews as the math sends them",
      "your hit chance +5, theirs -5",
      "harder men and champions around day 28, if you are strong"
-    ]
+    ],
+    "short": "your shots land more, theirs less; harder men come late"
    },
    {
     "id": "seen",
@@ -195,7 +196,8 @@
      "crews as the math sends them",
      "your hit chance +5, theirs -5",
      "harder men and champions around day 22, if you are strong"
-    ]
+    ],
+    "short": "crews as they come; harder men come sooner"
    },
    {
     "id": "out",
@@ -205,14 +207,16 @@
      "crews 15% bigger",
      "Battle Brothers' own hit chances",
      "a step tougher from day one; champions around day 18, if you are strong"
-    ]
+    ],
+    "short": "bigger crews and Battle Brothers' own aim"
    }
   ],
   "draft": true,
   "source": "VAMILY.md rule 351(c) (Paolo 11/3, LOCKED); records/BOHEMIA_PAOLO_THE_CEILING_AT_DAY_20_11_3_26.md; the names are the door's own (slices/BOHEMIA_ALPHA_0_9.html BOH_START COMBAT, draft)",
   "quote": "I want to be able to change the difficulty right now and I should be able to do that so yeah three difficulties",
   "why": "The three levels the in-game settings card shows (slices/bohemia_difficulty.js, the FIGHTS row), changed any time, from the next fight; the id is the door's fights pick (difficulty_by_pick). What each level DOES is the numbers: difficulty_count_mult, job_bb.dress_ahead.mult here, ours.json hit_roll_shift and enemy_tiers.difficulty_days. The say lines are draft:true, his to change; every claim in them is a number in these rows.",
-  "amended_11_3": "TUNING 2 [the fight is close] 11/3 (VAMILY rule 370, ask line 396; records/BOHEMIA_TUNING_THE_FIGHT_IS_CLOSE_11_3_26.md): NEW HERE fields the full crew (difficulty_count_mult [1, 1, 1.15, 1.3]); the harder men come about day 28, 22 and 18 by level (job_bb.dress_ahead [2.5, 3.5, 4.5]); the say lines say so (draft:true)."
+  "amended_11_3": "TUNING 2 [the fight is close] 11/3 (VAMILY rule 370, ask line 396; records/BOHEMIA_TUNING_THE_FIGHT_IS_CLOSE_11_3_26.md): NEW HERE fields the full crew (difficulty_count_mult [1, 1, 1.15, 1.3]); the harder men come about day 28, 22 and 18 by level (job_bb.dress_ahead [2.5, 3.5, 4.5]); the say lines say so (draft:true).",
+  "short_why": "SLOP HUNT SCREENS 12/15 (ask row 1226, find S5): the new company's door said 'every enemy crew is one man smaller' and 'one man bigger' (BOH_START COMBAT crew -1/+1), a number nothing reads (loopJobCrew is never called); the settings card said 'crews as they come'. One truth: the door's line under THE FIGHTS is this short line, the settings card's is the say line, both from these rows (draft:true)."
  },
  "closeness_bands": {
   "value": {

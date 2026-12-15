@@ -517,7 +517,7 @@ button.opt.on{ border-color:var(--acc); color:var(--acc); }
 }
 </script>
 <script id="demo-flag-early">window.__BOHEMIA_DEMO_BUILD = true;</script>
-<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"1e762fe5e243e91d",raw:null,wait:[],at:0,end:function(){}};</script>
+<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"cece2d60a6a69630",raw:null,wait:[],at:0,end:function(){}};</script>
 <style id="demo-cut">
 /* THE DEMO HAS NO TAB BAR. #app is a flex column of #tabs then
    #stage{flex:1}, so hiding the bar hands the game the whole screen.
@@ -1626,7 +1626,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/15zb - A KEEPER SAYS IT LIKE A PERSON</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/15zc - NO DASH, NO GHOST WORDS</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -14233,9 +14233,13 @@ var BOH_START = (function(){
   /* __THE_EASY_END_IS_THE_DEFAULT__ (RUN 10/23, [the first hour, quicker], TUNING's change 4, rule 133): each card says
      what it does in plain words: 'start rich, pay x1.5' did not say whether he pays or is paid. draft:true, WORDS' to
      overwrite. */
-  var COMBAT = [ { id:'new',  name:'NEW HERE',     sub:'every enemy crew is one man smaller', crew:-1, pkg:0 },
-                 { id:'seen', name:'SEEN IT',      sub:'enemy crews come as they are',         crew:0,  pkg:1 },
-                 { id:'out',  name:'OUTLIVED IT',  sub:'every enemy crew is one man bigger',  crew:1,  pkg:2 } ];      /* draft:true */
+  /* SLOP HUNT SCREENS 12/15 (ask row 1226, find S5): THE DOOR AND THE SETTINGS SAY THE SAME FIGHTS. The subs promised 'every enemy crew
+     is one man smaller / bigger' (crew -1/+1), a number nothing reads (the map's loopJobCrew is never called), while the settings card
+     said 'crews as they come'. The lines are now the short form of the one truth, records/target/bb/party_math.json difficulty_levels
+     (.short; load() below reads the file, these are its rows until it lands) */
+  var COMBAT = [ { id:'new',  name:'NEW HERE',     sub:'your shots land more, theirs less; harder men come late', crew:-1, pkg:0 },
+                 { id:'seen', name:'SEEN IT',      sub:'crews as they come; harder men come sooner',              crew:0,  pkg:1 },
+                 { id:'out',  name:'OUTLIVED IT',  sub:'bigger crews and Battle Brothers\' own aim',             crew:1,  pkg:2 } ];      /* draft:true */
   var ECON   = [ { id:'full', name:'FULL SHELVES', sub:'you start with more, and jobs pay 50% more', mult:1.5 },
                  { id:'thin', name:'THIN SHELVES', sub:'you start with less, and jobs pay what they say',  mult:1 },
                  { id:'bare', name:'BARE SHELVES', sub:'you start with the least, and jobs pay 25% less', mult:0.75 } ];   /* draft:true */
@@ -14369,8 +14373,16 @@ var BOH_START = (function(){
       var st = document.getElementById('newcostrip'), sl = st ? st.scrollLeft : 0; build(); st = document.getElementById('newcostrip'); if(st) st.scrollLeft = sl;
     }).catch(function(){}); }catch(_e){}
   }
+  /* SLOP HUNT SCREENS (find S5): the fights' lines from the one file the settings card reads */
+  function loadFights(){
+    try{ fetch('../records/target/bb/party_math.json').then(function(r){ return r.json(); }).then(function(j){
+      var v = j && j.difficulty_levels && j.difficulty_levels.value, hit = 0; if(!Array.isArray(v)) return;
+      v.forEach(function(d){ COMBAT.forEach(function(c){ if(d && c.id === d.id && d.short && c.sub !== d.short){ c.sub = d.short; hit++; } }); });
+      if(hit){ var st = document.getElementById('newcostrip'), sl = st ? st.scrollLeft : 0; build(); st = document.getElementById('newcostrip'); if(st) st.scrollLeft = sl; }
+    }).catch(function(){}); }catch(_e){}
+  }
   function showPicked(){ try{ var st = document.getElementById('newcostrip'), on = st && st.querySelector('.org.on'); if(on) st.scrollLeft = Math.max(0, on.offsetLeft - 10); }catch(_e){} }
-  function boot(){ build(); showPicked(); load();
+  function boot(){ build(); showPicked(); load(); loadFights();
     try{ var so = document.createElement('script'); so.src = '../engine/bohemia_origin_start.js'; so.async = true; document.head.appendChild(so); }catch(_e){}   /* RUN TWO [every origin starts like itself]: the door's roll, read after the door */
     try{ var sw = document.createElement('script'); sw.src = '../engine/bohemia_origin_ways.js'; sw.async = true; document.head.appendChild(sw); }catch(_e){}   /* __EACH_ORIGIN_ITS_OWN__ (ORIGINS, rule 427(c)): the origin's look, its home shelf and its rule, read by every frame off this page */
     var el = document.getElementById('newco'); if(el){ el.addEventListener('click', onTap); nameWire(el);

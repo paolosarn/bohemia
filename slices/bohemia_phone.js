@@ -2104,13 +2104,23 @@
       mq.addEventListener('click', function () { if (mq.classList.contains('on')) { pageOpen('main'); window.__PHONE_MAIN_OPENED = (window.__PHONE_MAIN_OPENED | 0) + 1; } });
       mq.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && mq.classList.contains('on')) { e.preventDefault(); pageOpen('main'); } }); }
   }
+  /* SLOP HUNT SCREENS 12/15 (ask row 1226, find S4): WHO AND WHERE, EACH SAID ONCE. The MAIN QUEST page read 'WENDELL · WENDELL'S LINKS,
+     ON THE STEW ROW': the giver's name, then his place, which already carries his name. A place that names him is the whole line; a
+     place that does not stands after his name; no place, his name alone */
+  function whoAt(name, place) {
+    var n = String(name || '').trim(), p = String(place || '').trim();
+    if (!p) return n; if (!n) return p;
+    var first = n.split(/\s+/)[0].toLowerCase().replace(/[^a-zÀ-ɏ'-]/g, '');
+    if (first.length > 1 && p.toLowerCase().indexOf(first) >= 0) return p;
+    return n + ' · ' + p;
+  }
   function mainHtml(t) {
     if (!t) return '<div class="mqp"><span class="sy">No main quest yet. It comes to you.</span></div>';   /* draft:true */
     var img = function (u) { return u ? '<img alt="" src="' + esc(u) + '">' : '<img alt="">'; };
     var h = '<div class="mqp"><span class="tt">' + esc(String(t.title).toUpperCase()) + '</span>';
     if (t.ended) h += '<span class="en">' + esc(t.said || 'Done.') + '</span>';
     if (t.steps.length) { h += '<span class="hd">NEXT</span>';
-      t.steps.forEach(function (x) { h += '<div class="sx">' + img(x.who.face) + '<div><span class="w">' + esc(x.who.name) + ' \u00b7 ' + esc(x.place || x.town || '') + (x.inH > 0 ? ' \u00b7 IN ' + x.inH + 'H' : '') + '</span>' + esc(x.text) + '</div></div>'; }); }
+      t.steps.forEach(function (x) { h += '<div class="sx">' + img(x.who.face) + '<div><span class="w">' + esc(whoAt(x.who.name, x.place || x.town || '')) + (x.inH > 0 ? ' \u00b7 IN ' + x.inH + 'H' : '') + '</span>' + esc(x.text) + '</div></div>'; }); }
     if (t.people.length) { h += '<span class="hd">PEOPLE</span><div class="pp">';
       t.people.forEach(function (p) { h += '<span title="' + esc(p.name) + '" aria-label="' + esc(p.name + ', ' + (p.from || '')) + '">' + img(p.face) + '</span>'; }); h += '</div>'; }
     h += '<span class="hd">SO FAR</span>';
@@ -2926,6 +2936,7 @@
     state: function () { return IS_HOST ? H.state : (LOCAL.state || null); },
     going: function () { return IS_HOST && H.going ? { id: H.going.id, wait: !!H.going.wait, to: H.going.to } : null; },   /* rule 376: the quest he is going to (the gate reads it) */
     questLog: function () { return IS_HOST ? QG.log.slice() : []; },
+    whoAt: whoAt,   /* SLOP HUNT SCREENS: the gate reads the one way a giver and his place are said */
     open: function (a) { if (IS_HOST && H.el) { if (a === 'settings') return settingsOpen(); pageOpen(a); return true; } return false; },
     press: function (a) { if (IS_HOST && H.el) { appPress(a); return true; } return false; },
     settings: function () { return IS_HOST ? settingsRows() : false; },
