@@ -6203,6 +6203,68 @@ function leadTick(now){
   if(LEAD.turnT >= 500/3){ LEAD.turnT = 0; var df = (LEAD.want - LEAD.face + 8) % 8; if(df) LEAD.face = (LEAD.face + (df <= 4 ? 1 : 7)) % 8; }
   LEAD.walking = walking;
 }
+/* ==== __THE_KENNEL_HAS_ITS_DOG__ (SLOP HUNT TOWNS 12/15, ask row 1226; records/BOHEMIA_SLOP_HUNT_TOWNS_12_15_26.md find 4, ask row 1233;
+   screen law 13: 'never a silhouette icon standing in for a thing'). MEASURED: the kennel (COOK EIGHT's three chain-link runs, a doghouse
+   in each, Anarchists, the Homeless, Trades) stood with no dog in any run and a black dog silhouette on its gate post standing in for its
+   dogs, while its keeper sold real ones off his shelf (S.stock.kennel). NOW one of the dogs he sells lies at his feet in front of the runs:
+   the Shepherd the camp's fire already draws at rest (slices/camp_dog/, CAMP FIVE's render of the fight's own dog, beast_war_dog), at the
+   people's size (a man 98 px on the rig's ruler, personH / 98), its head up by day and turning now and then, asleep by night with its head
+   on its paws and lifting it now and then (the camp's own timing), its shadow under it. In front of the runs, never in them: the runs'
+   front fence is painted into the town's picture and a dog drawn inside would stand in front of the bars that hide it. Sold out, no dog.
+   Not loaded, not drawn (screen law 15). window.__KENNEL_DOG: where it lay this frame (the gate). ==== */
+var KENNEL_DOG = {state:0, im:null, L:null, dirs:null, dusk:null};
+function kennelDogLoad(){
+  if(KENNEL_DOG.state) return; KENNEL_DOG.state = 1;
+  try{ fetch('camp_dog/camp_dog.json').then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    var L = j && j.looks && j.looks.beast_war_dog; if(!L){ KENNEL_DOG.state = 3; return; }
+    var im = new Image(); im.onload = function(){ KENNEL_DOG.im = im; KENNEL_DOG.L = L; KENNEL_DOG.dirs = j.dirs || ['S','SE','E','NE','N','NW','W','SW']; KENNEL_DOG.state = 2; };
+    im.onerror = function(){ KENNEL_DOG.state = 3; }; im.src = 'camp_dog/' + L.file; }).catch(function(){ KENNEL_DOG.state = 3; }); }catch(e){ KENNEL_DOG.state = 3; }
+}
+function kennelDogItems(items, s, now){
+  window.__KENNEL_DOG = null; var why = function(w){ window.__KENNEL_DOG_WHY = w; };
+  if(!VAR || S.camp || !VAR.boxes || !VAR.boxes.dogs || ORDER.indexOf('dogs') < 0 || view.noSigns) return why('no kennel');
+  var stock = (S.stock && S.stock.kennel) || []; if(!stock.length) return why('sold out');   /* sold out: no dog at his feet */
+  kennelDogLoad(); if(KENNEL_DOG.state !== 2) return why('loading ' + KENNEL_DOG.state);
+  var folk = folkList(), kp = folk.filter(function(p){ return p.keeper && p.k === 'dogs'; })[0]; if(!kp) return why('no keeper');
+  var b = VAR.boxes.dogs, ph = personH(), mid = (b[0] + b[2]) / 2, y = Math.max(kp.y + 6, b[3] + 3);
+  /* a spot is free when nobody stands on it, nobody stands IN FRONT of it (a man whose feet are lower on the glass, up to his own height, covers a dog lying
+     behind him: measured, the hall's men at their barrel stood over the first dogs laid here) and no barrel, bar or heap is on it */
+  var spots = (VAR.spotAt ? Object.keys(VAR.spotAt).map(function(k){ return VAR.spotAt[k] && VAR.spotAt[k].r; }) : []).filter(Boolean);
+  var boxes = Object.keys(VAR.boxes).filter(function(k){ return k !== 'dogs' && k !== 'lot' && k !== 'build'; }).map(function(k){ return VAR.boxes[k]; });
+  /* how much of the dog the people in front of it hide (0 none, 1 all): a man covers the dog's length his own body's width wide, when he
+     stands lower on the glass than the dog by less than his own height (his head reaches it) or on it */
+  var hid = function(x, y){ var a = x - ph * .26, z = x + ph * .26, cov = 0;
+    folk.forEach(function(q){ if(q === kp && Math.abs(q.y - y) > ph * .2) return; if(q.y < y - ph * .12 || q.y > y + ph) return;
+      var l = Math.max(a, q.x - ph * .16), r = Math.min(z, q.x + ph * .16); if(r > l) cov += (r - l) / (z - a); });
+    return Math.min(1, cov); };
+  var ok = function(x, y){ if(x < b[0] - ph * .9 || x > b[2] + ph * .9) return false;   /* at the kennel: in front of its runs or at one end */
+    if(VAR.pic && typeof groundNear === 'function'){ var g = groundNear(x, y); if(!g || Math.abs(g.x - x) > 12 || Math.abs(g.y - y) > 12) return false; }   /* on open ground */
+    if(boxes.some(function(r){ return x > r[0] && x < r[2] && y > r[1] && y < r[3]; })) return false;   /* never on another building */
+    return spots.every(function(r){ return x + ph * .3 < r[0] || x - ph * .3 > r[2] || y < r[1] || y - ph * .35 > r[3]; }); };   /* never in the barrel, the bar or the heap */
+  var near = kp.x < mid ? [1, -1] : [-1, 1], x = null, C = [], best = 2;
+  [.42, .62, .85].forEach(function(d){ near.forEach(function(sd){ C.push([kp.x + sd * ph * d, y]); }); });
+  C.push([b[2] + ph * .35, b[3] - 4], [b[0] - ph * .35, b[3] - 4], [b[2] + ph * .35, b[3] + ph * .2], [b[0] - ph * .35, b[3] + ph * .2]);   /* or at either end of the runs */
+  var tries = C.map(function(c){ var v = ok(c[0], c[1]) ? hid(c[0], c[1]) : null; if(v != null && v < best - .05){ best = v; x = c[0]; y = c[1]; } return [Math.round(c[0]), Math.round(c[1]), v == null ? 'no' : Math.round(v * 100)]; });
+  window.__KENNEL_DOG_TRY = tries;
+  if(x == null || best > .34) return why('no room');   /* two thirds of it in sight, or no dog: never a dog hidden under the men */
+  var side = x > kp.x ? 1 : -1;
+  why('');
+  var L = KENNEL_DOG.L, C = L.clips || {}, lie = C.lie || [0], rest = C.rest || lie, col;
+  if(!view.night) col = lie[Math.floor((now + 1700) / 5000) % lie.length];
+  else col = (now % 23000) < 3000 ? lie[0] : rest[Math.floor(now / 7000) % rest.length];
+  var row = Math.max(0, KENNEL_DOG.dirs.indexOf(side > 0 ? 'SW' : 'SE'));
+  items.push({y:y, draw:function(){
+    var im = view.night ? (KENNEL_DOG.dusk || (KENNEL_DOG.dusk = duskOf({im:KENNEL_DOG.im}))) : KENNEL_DOG.im;
+    var z = ph * s / 98, fx = view.ox + x * s, fy = view.oy + y * s, br = 1 + 0.03 * Math.sin(now / 1600 * Math.PI);   /* a dog at rest breathes about 20 a minute */
+    cx.save(); cx.imageSmoothingEnabled = false;
+    cx.fillStyle = 'rgba(0,0,0,.22)'; cx.beginPath(); cx.ellipse(fx, fy - 1, 24 * z, 6 * z, 0, 0, 7); cx.fill();
+    cx.translate(fx, fy); cx.scale(1, br);
+    cx.drawImage(im, col * L.w, row * L.h, L.w, L.h, Math.round(-L.foot[0] * z), Math.round(-L.foot[1] * z), Math.round(L.w * z), Math.round(L.h * z));
+    cx.restore();
+    window.__KENNEL_DOG = {place:S.place.name, x:Math.round(fx), y:Math.round(fy), px:Math.round(x), py:Math.round(y), keeper:[Math.round(kp.x), Math.round(kp.y)], box:b.map(Math.round), w:Math.round(L.w * z), h:Math.round(L.h * z), col:col, row:row, night:!!view.night, stock:stock.length, hid:Math.round(best * 100), ph:ph};
+  }});
+}
+/* ==== end __THE_KENNEL_HAS_ITS_DOG__ ==== */
 function leadItem(items, s, now){
   if(!VAR || LEAD.hidden || LEAD.x == null || !LEAD.look) return;
   var R = leadRig(), L = R && R.looks[LEAD.look]; if(!L) return;
@@ -6669,6 +6731,7 @@ function drawPeople(s){
     items[items.length - 1].draw = spotBoardWrap(p, items[items.length - 1].draw, s, now, H);   /* TOWN THREE: his board on his still too */
   });
   try{ spotItems(items, s, now); }catch(e){}   /* TOWN THREE __REAL_THINGS_NOT_SIGNS__: the barrel, the bar, the heap, in depth with everybody */
+  try{ kennelDogItems(items, s, now); }catch(e){}   /* SLOP HUNT TOWNS __THE_KENNEL_HAS_ITS_DOG__: his dog at the kennel man's feet */
   leadItem(items, s, now);   /* __THE_WALK_UP__: your lead, in depth with everybody else */
   /* THE SETTLEMENT IS BUSY: the walkers, in depth with everybody else; one not in yet is not drawn (never a stand-in look) */
   if(B.walk && !view.noBusy) busyList().forEach(function(w){
