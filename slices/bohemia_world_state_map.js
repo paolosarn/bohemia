@@ -191,6 +191,19 @@
   }
   function blitAt(gx, c, sx, sy, ax, ay, a) { if (!c) return; gx.globalAlpha = a == null ? 1 : a; gx.drawImage(c, Math.round(sx - ax), Math.round(sy - ay)); gx.globalAlpha = 1; }
 
+  /* __THE_MAP_MARKERS_ARE_REAL__: which way a shut road runs (its shut cells lie ACROSS it), which picture crosses it, and whose camp it is */
+  function roadAxis(r) {
+    var c = r && r.cells; if (!c || c.length < 2) return 'x';
+    var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; c.forEach(function (q) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); });
+    return (x1 - x0) > (y1 - y0) ? 'y' : 'x';   /* the cells spread along x: the road runs along y */
+  }
+  function passAxis(q) { var n = N() || 1, dx = Math.min(Math.abs(q.x), Math.abs(n - 1 - q.x)), dy = Math.min(Math.abs(q.y), Math.abs(n - 1 - q.y)); return dx <= dy ? 'x' : 'y'; }
+  function roadId(kind, ax) { var k = kind === 'truck' ? 'truck' : kind === 'overpass' ? 'overpass' : kind === 'slide' ? 'slide' : 'barricade'; return k === 'slide' ? 'slide' : k + '_' + ax; }
+  function ownerColour(m) {
+    try { var W = root.BohemiaWild; if (W && W.homes && W.D) for (var i = 0; i < W.homes.length; i++) { var h = W.homes[i]; if (h.mark && h.x === m.x && h.y === m.y) { var k = W.D.kinds[h.kind]; if (k && k.flag) return k.flag; } } } catch (e) {}
+    return null;   /* nobody's yet: the tarps their own faded green-grey */
+  }
+
   /* the day pass (under him and the names, over the land, the towns and the fog) */
   function draw(ox, oy) {
     if (!ready()) return;
@@ -207,23 +220,36 @@
       cand.sort(function (a, c) { return a.d - c.d; }); cand.forEach(function (c) { if (A.allow(c.k, 1)) OK[c.i] = 1; }); }
     LAST.ok = OK; LAST.capped = !!A;
     gx.save(); gx.imageSmoothingEnabled = false;
+    /* __THE_MAP_MARKERS_ARE_REAL__ (MARKERS ONE 12/15, ask row 1229; Paolo: 'THESE FUCKING SLOP LOGOS'): a camp, a lair, a ruin, a mast and a
+       road block are the real thing, modelled and rendered at the map's own camera (slices/bohemia_map_markers_real.js); the painted
+       squares below are the way before (MARKERS.on = false, a checker's red only). Until the sheet is in, nothing stands in: the smoke
+       still stands up over the valley, the thing under it appears once, as itself (screen law 15) */
+    var RM = root.BohemiaMarkers && root.MARKERS && root.MARKERS.on !== false ? root.BohemiaMarkers : null, real = !!(RM && RM.ready());
+    LAST.real = real; LAST.fires = {}; LAST.blinks = {};
     try {
       WS.marks.forEach(function (m, mi) {
         var p = ground(m.x, m.y, ox, oy); if (!onGlass(p, 60 * u)) return;
         var seen = !hidden(m.x, m.y), lit = !A || OK[mi];
         if (m.look === 'smoke') {
-          if (lit) { var sm = smoke(u, b % 4, lean); blitAt(gx, sm, p.sx, p.sy, sm.width / 2, sm.height - u, seen ? 0.95 : 0.8); dr.smoke = (dr.smoke | 0) + 1; }
-          if (seen) { gx.fillStyle = PAL.fire; gx.fillRect(Math.round(p.sx - u), Math.round(p.sy - u), 2 * u, u); if (b % 2) { gx.fillStyle = PAL.fireHi; gx.fillRect(Math.round(p.sx), Math.round(p.sy - 2 * u), u, u); } }
+          var cb = null;
+          if (seen && RM) { cb = RM.draw('camp', p.sx, p.sy, { tint: ownerColour(m), gx: m.x, gy: m.y }); if (cb && cb.fire) LAST.fires[mi] = cb.fire; }
+          var fp = cb && cb.fire ? { sx: cb.fire[0], sy: cb.fire[1] } : p;
+          if (lit) { var sm = smoke(u, b % 4, lean); blitAt(gx, sm, fp.sx, fp.sy, sm.width / 2, sm.height - u, seen ? 0.95 : 0.8); dr.smoke = (dr.smoke | 0) + 1; }
+          if (seen && !RM) { gx.fillStyle = PAL.fire; gx.fillRect(Math.round(p.sx - u), Math.round(p.sy - u), 2 * u, u); if (b % 2) { gx.fillStyle = PAL.fireHi; gx.fillRect(Math.round(p.sx), Math.round(p.sy - 2 * u), u, u); } }
           dr.camps++;
         } else if (m.look === 'wreck') {
-          if (seen) { var wk = wreck(u); blitAt(gx, wk, p.sx, p.sy, wk.width / 2, wk.height - u); }
+          if (seen) { if (RM) RM.draw('lair', p.sx, p.sy, { gx: m.x, gy: m.y }); else { var wk = wreck(u); blitAt(gx, wk, p.sx, p.sy, wk.width / 2, wk.height - u); } }
           dr.lairs++;   /* WORLD 12 (rule 431(a)(f)): the three birds that circled every lair are gone with the map's vultures */
         } else if (m.look === 'shell') {
-          var hg = 12 + (root.BohemiaWorldState.hash(m.name + m.x) % 7), sh = shell(u, hg, m.x * 31 + m.y);
-          blitAt(gx, sh, p.sx, p.sy, sh.width / 2, sh.height - u, seen ? 1 : 0.85); dr.ruins++;
+          if (RM) RM.draw('ruin', p.sx, p.sy, { gx: m.x, gy: m.y, alpha: seen ? 1 : 0.85 });
+          else { var hg = 12 + (root.BohemiaWorldState.hash(m.name + m.x) % 7), sh = shell(u, hg, m.x * 31 + m.y); blitAt(gx, sh, p.sx, p.sy, sh.width / 2, sh.height - u, seen ? 1 : 0.85); }
+          dr.ruins++;
         } else if (m.look === 'mast') {
-          var ms = mast(u); blitAt(gx, ms, p.sx, p.sy, ms.width / 2, ms.height - u);
-          if (lit) { gx.fillStyle = PAL.red; gx.globalAlpha = (b % 2) ? 1 : 0.45; gx.fillRect(Math.round(p.sx - u / 2), Math.round(p.sy - ms.height + u), u, u); gx.globalAlpha = 1; dr.lights = (dr.lights | 0) + 1; }
+          if (RM) { var mb = RM.draw('mast', p.sx, p.sy, { gx: m.x, gy: m.y, lights: !!lit }); var mc = RM.cell('mast');
+            if (mb && mc) { var bl = (mc.glows || []).filter(function (L) { return L.blink; })[0]; if (bl) LAST.blinks[mi] = [mb.x + bl.at[0] * mb.z, mb.y + bl.at[1] * mb.z]; }
+            if (lit) dr.lights = (dr.lights | 0) + 1; }
+          else { var ms = mast(u); blitAt(gx, ms, p.sx, p.sy, ms.width / 2, ms.height - u);
+            if (lit) { gx.fillStyle = PAL.red; gx.globalAlpha = (b % 2) ? 1 : 0.45; gx.fillRect(Math.round(p.sx - u / 2), Math.round(p.sy - ms.height + u), u, u); gx.globalAlpha = 1; dr.lights = (dr.lights | 0) + 1; } }
           dr.masts++;
         }
         if (seen && tw >= placeTW()) names.push([m.name, p.sx, p.sy + 2, m.kind === 'legend' ? '#ffd27a' : m.kind === 'lair' ? '#ff8f7a' : '#efe6d2']);
@@ -231,12 +257,16 @@
       WS.roads.forEach(function (r) {
         if (hidden(r.x, r.y)) return;
         var p = ground(r.x, r.y, ox, oy); if (!onGlass(p)) return;
-        var rb = roadblock(r.kind, u); blitAt(gx, rb, p.sx, p.sy, rb.width / 2, rb.height - u); dr.roads++;
+        if (RM) RM.draw(roadId(r.kind, roadAxis(r)), p.sx, p.sy, {});   /* on the road's own deck: never cut by the freeway it stands on */
+        else { var rb = roadblock(r.kind, u); blitAt(gx, rb, p.sx, p.sy, rb.width / 2, rb.height - u); }
+        dr.roads++;
         if (tw >= placeTW()) names.push([r.name, p.sx, p.sy + 2, '#ffb36b']);
       });
       PASS_CELLS.forEach(function (q) {
         var p = ground(q.x, q.y, ox, oy); if (!onGlass(p)) return;
-        var rb = roadblock(q.kind === 'slide' ? 'slide' : 'barricade', u); blitAt(gx, rb, p.sx, p.sy, rb.width / 2, rb.height - u); dr.passes++;
+        if (RM) RM.draw(q.kind === 'slide' ? 'slide' : roadId('barricade', passAxis(q)), p.sx, p.sy, {});
+        else { var rb = roadblock(q.kind === 'slide' ? 'slide' : 'barricade', u); blitAt(gx, rb, p.sx, p.sy, rb.width / 2, rb.height - u); }
+        dr.passes++;
         if (tw >= placeTW()) names.push([q.road + ': ' + q.name, p.sx, p.sy + 2, '#ffb36b']);
       });
       names.forEach(function (nm) { plate(gx, nm[0], nm[1], nm[2], nm[3]); dr.names++; });
@@ -257,6 +287,8 @@
           if (m.look !== 'smoke' && m.look !== 'mast') return;
           if (m.look === 'mast' && OK2 && !OK2[mi]) return;   /* WORLD 12 (rule 431(b)): only the masts the cap lit blink at night */
           var p = ground(m.x, m.y, ox, oy); if (!onGlass(p, 60 * u)) return;
+          if (LAST.real && m.look === 'smoke' && LAST.fires && LAST.fires[mi]) p = { sx: LAST.fires[mi][0], sy: LAST.fires[mi][1] + u };   /* __THE_MAP_MARKERS_ARE_REAL__: the night glow on the camp's own fire ring */
+          if (LAST.real && m.look === 'mast' && LAST.blinks && LAST.blinks[mi]) { var bp = LAST.blinks[mi]; if (b % 2) { gx.globalAlpha = 0.3; gx.fillStyle = PAL.red; gx.fillRect(Math.round(bp[0] - 2 * u), Math.round(bp[1] - 2 * u), 4 * u, 4 * u); gx.globalAlpha = 1; gx.fillRect(Math.round(bp[0] - u / 2), Math.round(bp[1] - u / 2), u, u); } lit++; return; }
           if (m.look === 'smoke') {
             var fl = 0.8 + 0.2 * ((b + m.x) % 3) / 2, R = 7 * u;
             for (var r = 3; r >= 1; r--) { gx.globalAlpha = 0.11 * fl * (4 - r); gx.fillStyle = PAL.fire;

@@ -1,0 +1,511 @@
+{
+ "version": 1,
+ "lane": "MARKERS ONE 12/15/26",
+ "ask": 1229,
+ "rule": "screen law 13 (no placeholder ever), COLOUR IS TERRITORY",
+ "about": "the map's markers as real things: modelled in Blender, rendered at the map's own camera (30 degrees up, the grid at 45, heights stretched 1/sin 60) through the master rig's sun, film and wear, half of true size beside the men; drawn with the men's ruler (man_px: a man at full size is 98 art px). tools/bohemia_markers_one_the_map_markers_are_real_12_15_26.py",
+ "man_px": 98,
+ "ppm": 28.5,
+ "scale_vs_men": 0.5,
+ "camera": {
+  "tilt": 60.0,
+  "grid_turn": 45,
+  "zs": 1.1547
+ },
+ "size": [
+  1024,
+  762
+ ],
+ "decoded_mb": 6.24,
+ "tint_default": "#6a6f6a",
+ "cells": {
+  "barricade_x": {
+   "w": 181,
+   "h": 107,
+   "foot": [
+    92.0,
+    62.0
+   ],
+   "axis": "x",
+   "tint": false,
+   "glows": [
+    {
+     "rgb": [
+      255,
+      150,
+      60
+     ],
+     "r_m": 0.6,
+     "fire": true,
+     "at": [
+      57.7,
+      68.8
+     ],
+     "r_px": 17.1
+    }
+   ],
+   "parts": [
+    "drum",
+    "drum_ash",
+    "dummy_arm",
+    "dummy_hardhat",
+    "dummy_head",
+    "dummy_leg",
+    "dummy_torso",
+    "dummy_vest_stripe",
+    "jersey",
+    "jersey_chip",
+    "sandbag",
+    "sawhorse_leg",
+    "sawhorse_stripe"
+   ],
+   "objects": 48,
+   "materials": 49,
+   "x": 0,
+   "y": 655
+  },
+  "barricade_y": {
+   "w": 183,
+   "h": 139,
+   "foot": [
+    89.0,
+    76.0
+   ],
+   "axis": "y",
+   "tint": false,
+   "glows": [
+    {
+     "rgb": [
+      255,
+      150,
+      60
+     ],
+     "r_m": 0.6,
+     "fire": true,
+     "at": [
+      159.5,
+      64.6
+     ],
+     "r_px": 17.1
+    }
+   ],
+   "parts": [
+    "drum",
+    "drum_ash",
+    "dummy_arm",
+    "dummy_hardhat",
+    "dummy_head",
+    "dummy_leg",
+    "dummy_torso",
+    "dummy_vest_stripe",
+    "jersey",
+    "jersey_chip",
+    "sandbag",
+    "sawhorse_leg",
+    "sawhorse_stripe"
+   ],
+   "objects": 48,
+   "materials": 49,
+   "x": 0,
+   "y": 514
+  },
+  "truck_x": {
+   "w": 297,
+   "h": 177,
+   "foot": [
+    144.0,
+    116.0
+   ],
+   "axis": "x",
+   "tint": false,
+   "glows": [],
+   "parts": [
+    "cab",
+    "glass_on_road",
+    "load",
+    "pallet",
+    "rim",
+    "truck_box",
+    "truck_box_floor",
+    "truck_box_rib",
+    "truck_box_stripe",
+    "truck_door",
+    "tyre"
+   ],
+   "objects": 39,
+   "materials": 49,
+   "x": 717,
+   "y": 0
+  },
+  "truck_y": {
+   "w": 254,
+   "h": 213,
+   "foot": [
+    133.0,
+    125.0
+   ],
+   "axis": "y",
+   "tint": false,
+   "glows": [],
+   "parts": [
+    "cab",
+    "glass_on_road",
+    "load",
+    "pallet",
+    "rim",
+    "truck_box",
+    "truck_box_floor",
+    "truck_box_rib",
+    "truck_box_stripe",
+    "truck_door",
+    "tyre"
+   ],
+   "objects": 39,
+   "materials": 49,
+   "x": 461,
+   "y": 0
+  },
+  "overpass_x": {
+   "w": 255,
+   "h": 157,
+   "foot": [
+    115.0,
+    87.0
+   ],
+   "axis": "x",
+   "tint": false,
+   "glows": [],
+   "parts": [
+    "car_body",
+    "car_roof_crushed",
+    "deck",
+    "deck_tilt",
+    "deck_top",
+    "lane_paint",
+    "parapet",
+    "pier",
+    "rebar",
+    "rubble"
+   ],
+   "objects": 29,
+   "materials": 49,
+   "x": 635,
+   "y": 338
+  },
+  "overpass_y": {
+   "w": 243,
+   "h": 158,
+   "foot": [
+    105.0,
+    86.0
+   ],
+   "axis": "y",
+   "tint": false,
+   "glows": [],
+   "parts": [
+    "car_body",
+    "car_roof_crushed",
+    "deck",
+    "deck_tilt",
+    "deck_top",
+    "lane_paint",
+    "parapet",
+    "pier",
+    "rebar",
+    "rubble"
+   ],
+   "objects": 29,
+   "materials": 49,
+   "x": 390,
+   "y": 338
+  },
+  "slide": {
+   "w": 231,
+   "h": 129,
+   "foot": [
+    98.0,
+    55.0
+   ],
+   "axis": "x",
+   "tint": false,
+   "glows": [],
+   "parts": [
+    "boulder",
+    "car_roof",
+    "scree"
+   ],
+   "objects": 34,
+   "materials": 49,
+   "x": 185,
+   "y": 514
+  },
+  "lair": {
+   "w": 263,
+   "h": 121,
+   "foot": [
+    118.0,
+    80.0
+   ],
+   "axis": "x",
+   "tint": false,
+   "glows": [],
+   "parts": [
+    "bone",
+    "gouge",
+    "ground_patch",
+    "hollow",
+    "rib",
+    "rim",
+    "shoe",
+    "skull",
+    "skull_eye",
+    "spine",
+    "spoil",
+    "tyre",
+    "van_body",
+    "van_door",
+    "van_windows",
+    "van_windscreen"
+   ],
+   "objects": 57,
+   "materials": 49,
+   "x": 418,
+   "y": 514
+  },
+  "camp": {
+   "w": 205,
+   "h": 174,
+   "foot": [
+    83.0,
+    124.0
+   ],
+   "axis": "x",
+   "tint": true,
+   "glows": [
+    {
+     "rgb": [
+      255,
+      140,
+      50
+     ],
+     "r_m": 1.4,
+     "fire": true,
+     "at": [
+      66.9,
+      113.4
+     ],
+     "r_px": 39.9
+    }
+   ],
+   "parts": [
+    "banner_bar",
+    "banner_cap",
+    "banner_cloth",
+    "banner_foot",
+    "banner_pole",
+    "chair_back",
+    "chair_leg",
+    "chair_seat",
+    "crate",
+    "embers",
+    "fire_ash",
+    "ground_patch",
+    "guy",
+    "log",
+    "pole",
+    "pot",
+    "pot_chain",
+    "ring_stone",
+    "tarp_poly",
+    "tent_back",
+    "tent_canvas",
+    "tent_door",
+    "tent_flap",
+    "tent_pole",
+    "tripod"
+   ],
+   "objects": 44,
+   "materials": 51,
+   "x": 0,
+   "y": 338
+  },
+  "yard": {
+   "w": 181,
+   "h": 161,
+   "foot": [
+    90.0,
+    120.0
+   ],
+   "axis": "x",
+   "tint": true,
+   "glows": [
+    {
+     "rgb": [
+      255,
+      60,
+      40
+     ],
+     "r_m": 0.25,
+     "eye": true,
+     "at": [
+      92.3,
+      94.8
+     ],
+     "r_px": 7.1
+    },
+    {
+     "rgb": [
+      255,
+      220,
+      160
+     ],
+     "r_m": 0.5,
+     "lamp": true,
+     "at": [
+      129.3,
+      66.6
+     ],
+     "r_px": 14.2
+    }
+   ],
+   "parts": [
+    "banner_bar",
+    "banner_cap",
+    "banner_cloth",
+    "banner_foot",
+    "banner_pole",
+    "ground_patch",
+    "lamp_head",
+    "lamp_lens",
+    "lamp_pole",
+    "rim",
+    "robot_arm",
+    "robot_chest",
+    "robot_foot",
+    "robot_hand",
+    "robot_head",
+    "robot_hip",
+    "robot_plate",
+    "robot_thigh",
+    "robot_visor",
+    "scrap",
+    "tyre"
+   ],
+   "objects": 53,
+   "materials": 49,
+   "x": 207,
+   "y": 338
+  },
+  "ruin": {
+   "w": 250,
+   "h": 286,
+   "foot": [
+    129.0,
+    224.0
+   ],
+   "axis": "x",
+   "tint": false,
+   "glows": [],
+   "parts": [
+    "debris",
+    "fallen_beam",
+    "inside",
+    "parapet",
+    "soot",
+    "wall",
+    "window"
+   ],
+   "objects": 190,
+   "materials": 49,
+   "x": 209,
+   "y": 0
+  },
+  "mast": {
+   "w": 207,
+   "h": 336,
+   "foot": [
+    96.0,
+    284.0
+   ],
+   "axis": "x",
+   "tint": false,
+   "glows": [
+    {
+     "rgb": [
+      255,
+      40,
+      30
+     ],
+     "r_m": 0.35,
+     "blink": true,
+     "at": [
+      96.0,
+      6.1
+     ],
+     "r_px": 10.0
+    }
+   ],
+   "parts": [
+    "anchor",
+    "dish",
+    "guy",
+    "hut",
+    "hut_door",
+    "hut_roof",
+    "mast_brace",
+    "mast_lamp",
+    "mast_leg",
+    "mast_ring",
+    "mast_top"
+   ],
+   "objects": 87,
+   "materials": 49,
+   "x": 0,
+   "y": 0
+  },
+  "banner_0": {
+   "w": 85,
+   "h": 109,
+   "foot": [
+    12.0,
+    103.0
+   ],
+   "axis": "b",
+   "tint": true,
+   "glows": [],
+   "parts": [
+    "banner_bar",
+    "banner_cap",
+    "banner_cloth",
+    "banner_foot",
+    "banner_pole"
+   ],
+   "objects": 5,
+   "materials": 49,
+   "x": 770,
+   "y": 514
+  },
+  "banner_1": {
+   "w": 85,
+   "h": 110,
+   "foot": [
+    12.0,
+    103.0
+   ],
+   "axis": "b",
+   "tint": true,
+   "glows": [],
+   "parts": [
+    "banner_bar",
+    "banner_cap",
+    "banner_cloth",
+    "banner_foot",
+    "banner_pole"
+   ],
+   "objects": 5,
+   "materials": 49,
+   "x": 683,
+   "y": 514
+  }
+ }
+}
