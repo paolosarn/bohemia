@@ -18,6 +18,11 @@ another look's sheet (a stand-in). His phone's way: the CPU slowed 4x (the slow-
 | main as shipped (12/14m, MEMORY ONE's held cells) | 70.4% | 99.5% | 0 |
 | this build | 99.5% | 100% | 0 |
 
+The other two glasses, the way it was (window.__ARMS_OLD: MEMORY ONE's cells as shipped), at full speed with 30% of the first asks of the
+men's picture files dropped and every one 0.9 s late (a phone's lost fetch and slow decode), 60 s on AUTO: 844 x 390 melee 82.0% (10,314 of
+12,577 draws with the weapon), guns 98.0%; 1920 x 1080 melee 85.4% (10,151 of 11,892), guns 98.4%; no draw from another look's sheet.
+The same on this build: 100% on all three (s3, the gate).
+
 THE CAUSE, newest suspect first:
 1. MEMORY ONE 12/14m (THE FIGHT HOLDS WHAT IT DRAWS). The held, melee and idle sheets are held as cells of only the facings a man has been
    drawn in, built off the glass six at a time. A man whose facing was not built yet was held on his last cell for 400 ms and then drawn
