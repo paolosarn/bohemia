@@ -1,6 +1,6 @@
 # NEW SONG ONE -- THE MAID STILL MAKES UP THE EMPTY ROOMS, THE 25TH STREET SONG (12/16/26)
 
-BUILD 12/16d - THE MAID, THE 25TH SONG. Ask row 1279; VAMILY rules 488(b) (25 songs or more, an hour never repeats), 576 (every song
+BUILD 12/16i - THE MAID, THE 25TH SONG. Ask row 1279; VAMILY rules 488(b) (25 songs or more, an hour never repeats), 576 (every song
 is dark), 532 (his twilight morning), 580 (the VOTE tab holds his sound choices), 664 (no slop ships). Lane NEW SONG ONE, opened by the
 coordinator with the word.
 
@@ -36,7 +36,7 @@ Written as a 13th entry in the batch's own SONGS (made '12/16'), rendered throug
   A circus is a major-key bounce, and a real recording can sneak a major third in under a minor tune. The hat is now the vacuum's hiss
   alone (high-passed at 6 kHz), the snare another door whose squeal lands on B, the minor third (54%), set 3 dB back so it creaks behind
   the tune. Then the clean hiss lifted level 1's centre from 554 to 668 Hz, so the hat went 3 dB back: 544 Hz. Three takes; the
-  commits b88c133f0 (the first) and 1ad0c8452 (the final) hold them.
+  commits 37b257a7f (the first) and c85e964c7 (the final) hold them.
 - THE BATCH TOOL'S LIST WRITER KEPT NOTHING OF HIS 'OUT' OR THE QUARANTINE: rebuilt from the folder alone it would have put THE
   DRIVE-IN, THE SLOT MACHINES, THE BUFFET and three more back in the street. It now carries both lists and leaves their songs out
   (checked: the rebuilt list is byte for byte the list on main before the new song). Its card writer re-spread twelve unchanged cards
@@ -80,10 +80,13 @@ plays it heard, N6 the plant (heard last, another song plays). EVERY SONG IN TUR
 repeat 60 minutes, 25 different songs every hour, both shells). EVERY SONG IS DARK 4/0. MORE SONGS, THE SAME WAY 581/0. ONE FIGHT SONG
 and THE SONGS GO IN: see the commit and section 9.
 
-## 8. FOUND ON THE WAY (not this lane's system; ask row 1285)
+## 8. FOUND ON THE WAY (not this lane's system; ask row 1303)
 The fight's end screen on the laptop (1920x1080), a lost fight from his late save: WIPED OUT drops under the speaker's line and the
 dashed rule runs straight through '-15 FOLLOWERS THEY PUT EVERY ONE OF US DOWN AT CHURCH.' The phone upright and sideways are clean.
 slices/BOHEMIA_SPOILS_SCREEN.html is SLOP HUNT FIGHT's this round (batch 2, 12/15): routed there, not touched here.
 
-## 9. GATE RESULTS AT THE PUSH
-(filled at the push)
+## 9. GATE RESULTS AT THE PUSH (the suite runner, --only, on the rebased tree 0f5480fb8; pre-push pass, the full suite not run)
+EVERY SONG IN TURN 24/0 (E4: 25 songs, the closest repeat 60 minutes, 25 different every hour, the alpha and the demo). EVERY SONG IS
+DARK 4/0 (39 songs read, 37 dark, the two bright ones in quarantine). MORE SONGS, THE SAME WAY 581/0. THE 25TH SONG, NEVER A CIRCUS 6/0.
+THE SONGS GO IN 146/0. ONE FIGHT SONG: green in the runner (23/2 in the pack, green alone); then measured, because a red that goes green on a retry is not a pass. Twelve runs alone, the first fight's entry logged: EVERY L3/L4 red (the fight song from its own first bar, never silent from the fight's frame) came in from THE BOSS TAKES HIS CUT, the MOB's live engine song, 4 of 4 (main's own shells 109726320: 1 of 5 runs started there, red; BUILD 12/16i's: 3 of 7, all red), and no first fight from that song ever passed; from a recorded song (THE ORGAN, PIT BOSS, SLOW CREEP, SATELLITE PRAYER, GHOST IN THE GRID, SLOW BLEED, REPO MAN, THE VAULT) never an L3/L4 red. Which ground the demo starts on is random (the driver seeds nothing). Two more reds on 12/16i's shells were other legs (once 'the road fight never came up (seq 2)' on the computer: the second fight not starting, not the music). Old, not this song's: ask row 1304, routed to SOUNDS. Pictures looked at (rule 664): the VOTE card at 390x844, 844x390, 1920x1080; the end screen of a lost road
+fight from his late save at the same three sizes (the laptop's header overlap is ask row 1303).
