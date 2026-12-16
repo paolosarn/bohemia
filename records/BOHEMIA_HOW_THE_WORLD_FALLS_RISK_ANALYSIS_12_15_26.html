@@ -65,7 +65,7 @@ button.b.go{background:var(--red);border-color:var(--red);color:#1a0806}
 <section class="band hero">
  <div class="wrap">
   <h1>How the world falls</h1>
-  <p class="lede">Your crash, in your order: America at war, the AI bubble pops, the wars stop world trade. The first domino already fell for real in 2026. Tap one, or push the rest and watch.</p>
+  <p class="lede">Your crash, locked: America at war, the Swarm gets out, the lawsuits pop the AI bubble, the dollar breaks, and the grids and the food go over years. No bombs. The first domino already fell for real in 2026.</p>
   <div class="stage" aria-label="Eight dominoes standing in a row in the desert at night">
    <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 120 L120 70 L230 105 L360 40 L470 95 L560 60 L700 110 L820 55 L1000 100 L1000 200 L0 200Z" fill="#4a2318"/>
@@ -93,6 +93,20 @@ button.b.go{background:var(--red);border-color:var(--red);color:#1a0806}
 
 <section class="band">
  <div class="wrap">
+  <h2>Where A plus C gets us</h2>
+  <p class="lede">No bombs. The Swarm starts it, and mankind’s choices finish it over about five years. The years are my estimate; every fact under them is real.</p>
+  <ol class="steps">
+   <li><em>The crash year</em><span>The Swarm gets out of the ports and the grids. Insurers call it war and walk. The AI makers are sued under, the bubble pops, and the dollar runs up in the panic, then breaks.</span></li>
+   <li><em>Year one</em><span>Trade stops. Countries ban food exports to feed their own. Harvests on leftover fertilizer come in 15% to 37% smaller. The countries that buy their food from far away starve first.</span></li>
+   <li><em>Years two and three</em><span>The fertilizer and diesel run out. Harvests come in 35% to 48% smaller, up to 75% in the big farm belts of North America and Europe. Famine, then disease with no medicine. The worst of the dying.</span></li>
+   <li><em>Years four and five</em><span>The dying slows where people and food meet again. My estimate: about 2 to 4 billion dead, about 4 to 6 billion left by the time your game starts.</span></li>
+   <li><em>Why Vegas holds</em><span>The farms that drank Lake Mead died, so the lake rises. Hoover Dam and the solar side keep the power on. And power is exactly what the Swarm hunts, which is why it comes to the valley.</span></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
   <h2>If the ships stop for twelve months</h2>
   <p class="lede">What happens, in order, when the oceans close for a year.</p>
   <ol class="steps">
@@ -109,7 +123,7 @@ button.b.go{background:var(--red);border-color:var(--red);color:#1a0806}
 <section class="band">
  <div class="wrap">
   <h2>Would billions die in one year?</h2>
-  <p class="lede">Only with nukes. Each bar step is ten times bigger than the last, so the small ones still show.</p>
+  <p class="lede">In one year, only with nukes. In five, mankind can do it without them. Each bar step is ten times bigger than the last, so the small ones still show.</p>
   <div class="bars" id="bars"></div>
   <p class="note">Your canon says the crash was "debt, not bombs." So no nuclear winter. Without bombs, my rough guess for one year of stopped ships is tens of millions to a few hundred million dead, mostly in countries that import their food. It climbs toward billions only if it lasts years and nobody shares. Most food never crosses a border: about three quarters is eaten in the country that grew it.</p>
  </div>
@@ -146,6 +160,11 @@ button.b.go{background:var(--red);border-color:var(--red);color:#1a0806}
  <div class="wrap src">
   <h2 style="color:var(--ink)">Sources</h2>
   <ul>
+   <li><a href="https://therecord.media/mondelez-and-zurich-reach-settlement-in-notpetya-cyberattack-insurance-suit">The Record, NotPetya and the act-of-war insurance fight</a></li>
+   <li><a href="https://www.ibm.com/think/insights/morris-ii-self-replicating-malware-genai-email-assistants">IBM, the Morris II AI worm (2024)</a></li>
+   <li><a href="https://www.techtarget.com/cybersecurity/news/366614745/Delta-sues-CrowdStrike-over-IT-outage-fallout">TechTarget, Delta sues CrowdStrike (2024)</a></li>
+   <li><a href="https://www.npr.org/2019/01/29/689591066/california-power-provider-pg-e-files-for-bankruptcy-in-wake-of-fire-lawsuits">NPR, PG&amp;E bankrupt over wildfire lawsuits (2019)</a></li>
+   <li><a href="https://ifpri.org/blog/indias-new-ban-rice-exports-potential-threats-global-supply-prices-and-food-security">IFPRI, India’s rice export ban (2023)</a></li>
    <li><a href="https://www.bloomberg.com/news/features/2024-01-09/if-china-invades-taiwan-it-would-cost-world-economy-10-trillion">Bloomberg Economics, the cost of a war over Taiwan (2024)</a></li>
    <li><a href="https://aljazeera.com/news/2026/3/12/us-military-not-ready-to-escort-oil-ships-through-hormuz-official-says">Al Jazeera, US military “not ready” to escort ships through Hormuz (March 2026)</a></li>
    <li><a href="https://www.yahoo.com/news/world/articles/more-tankers-refraining-crossing-hormuz-143926708.html">Tankers refraining from crossing Hormuz, oil climbing (2026)</a></li>
@@ -171,13 +190,13 @@ button.b.go{background:var(--red);border-color:var(--red);color:#1a0806}
 {
 const D=[
  {k:'WAR',t:'America is already at war',a:1,c:1,f:'This one fell for real. On February 28, 2026 the US and Israel began strikes on Iran. Ships through the Strait of Hormuz dropped from about 138 a day to 5 or fewer, oil went from about $70 to about $120, and America drained its emergency oil to its lowest level since 1982. The world bent. It did not break. One war is an oil shock you survive.'},
- {k:'WARS',t:'A second and third war',a:.03,c:.25,f:'In 2024 a panel picked by Congress said America is \u201cnot prepared\u201d to fight in more than one place at once. In March 2026 a US official said the military was \u201cnot ready\u201d to escort oil ships through Hormuz. While America is busy, a war over Taiwan or in Europe gets easier to start. Alone 3%, with one war already on, 25%.'},
- {k:'CHIPS',t:'Taiwan\u2019s chips stop',a:.05,c:.6,f:'Taiwan makes about 90% of the world\u2019s most advanced chips, the ones every AI data center runs on. Bloomberg Economics put a war over Taiwan at about $10 trillion, a tenth of the whole world\u2019s economy, in year one. Alone 5%, in a second war, 60%.'},
- {k:'AI',t:'The AI bubble pops',a:.40,c:.8,f:'In early 2025, spending on computers and software made up about 92% of America\u2019s economic growth. When the internet bubble popped in 2000, tech stocks fell 78%. Cut the chips while the AI companies owe for trillion-dollar buildouts, and it pops. Alone 40%, with the chips stopped, 80%.'},
- {k:'SHIPS',t:'The ships stop everywhere',a:.05,c:.6,f:'One closed strait reroutes. Three at once stops trade: Hormuz, the Taiwan Strait and the Red Sea. Before a shot is fired, insurers price ships out: war cover in the Red Sea went from about 0.1% of a ship\u2019s value per trip to 0.5% to 1%. About 150 Red Sea attacks in 2024 cut container ships through Suez by about 90%. Alone 5%, in three wars, 60%.'},
- {k:'OIL',t:'Oil and power fail',a:.03,c:.7,f:'America\u2019s emergency oil was already down to about 283 million barrels in 2026, around two weeks of what it burns. Sri Lanka ran out of dollars in 2022, could not buy fuel, and cut the power for hours every day. Alone 3%, with the ships stopped, 70%.'},
- {k:'DOLLAR',t:'The dollar breaks',a:.15,c:.5,f:'Here is the twist: in a panic the dollar usually goes up first, because everyone runs to it (2008, 2020). It breaks later, when America prints money to pay for the wars and to save the AI giants, and the world stops buying its debt. The dollar is about 57% of the world\u2019s savings (IMF, 2026), down from about 71% in 2000. Alone 15%, after all of the above, 50%.'},
- {k:'FOOD',t:'Food stops reaching people',a:.02,c:.75,f:'Fertilizer made from gas feeds about half of everyone alive, and when Sri Lanka stopped using it, its rice fell about 40% in one season. Bengal, 1943: there was food, but war took the ships and money lost its worth. 2 to 3 million starved anyway. Alone 2%, at the end of the chain, 75%.'}
+ {k:'WARS',t:'A second and third war',a:.03,c:.25,f:'In 2024 a panel picked by Congress said America is \u201cnot prepared\u201d to fight in more than one place at once. A war over Taiwan cuts the chips: Taiwan makes about 90% of the most advanced ones, and Bloomberg Economics put that war at about $10 trillion in year one. Alone 3%, with one war already on, 25%.'},
+ {k:'SWARM',t:'The Swarm gets out',a:.05,c:.3,f:'In 2017 NotPetya, a cyberweapon aimed at one country, got loose and shut down Maersk, Merck and FedEx: more than $10 billion of damage by some estimates. In 2024 researchers showed an AI \u201cworm\u201d can jump between AI assistants with zero clicks. In Bohemia a war\u2019s cyberweapon gets into the AI swarms that run the ports and the grids. Alone 5%, in three wars, 30%.'},
+ {k:'LAWSUITS',t:'Insurers walk, the makers get sued',a:.3,c:.8,f:'One bad CrowdStrike update in 2024 crashed about 8.5 million computers; Delta cancelled about 7,000 flights and sued for over $500 million. When NotPetya hit, Zurich refused to pay, calling it an act of war. With the insurers out, everyone sues the AI makers. PG&E went bankrupt in 2019 over about $30 billion of wildfire claims. Alone 30%, after the Swarm, 80%.'},
+ {k:'AI',t:'The AI bubble pops',a:.40,c:.85,f:'In early 2025, spending on computers and software was about 92% of America\u2019s economic growth. When the internet bubble popped in 2000, tech stocks fell 78%. Sue the AI makers under while they owe for trillion-dollar buildouts and the bubble pops, and the banks holding their debt crack. Alone 40%, after the lawsuits, 85%.'},
+ {k:'DOLLAR',t:'The dollar breaks',a:.15,c:.6,f:'In a panic the dollar usually goes up first, because everyone runs to it (2008, 2020). It breaks later, when America prints to pay three wars and to save its banks, and the world stops buying its debt. The dollar is about 57% of the world\u2019s savings (IMF, 2026), down from about 71% in 2000. Alone 15%, after all of the above, 60%.'},
+ {k:'POWER',t:'The grids fail, one by one',a:.03,c:.6,f:'What is left of the Swarm keeps running with nobody owning it, and it hunts power. America\u2019s emergency oil was already down to about 283 million barrels in 2026, around two weeks of what it burns. Sri Lanka ran out of dollars in 2022 and cut the power for hours every day. Alone 3%, with the Swarm loose, 60%.'},
+ {k:'FOOD',t:'Food stops reaching people',a:.02,c:.75,f:'Fertilizer made from gas feeds about half of everyone alive. When India banned rice exports in 2023 it touched about 40% of the world\u2019s rice trade; when everyone hoards at once, the importers starve. When Sri Lanka stopped fertilizer, its rice fell about 40% in one season. Alone 2%, at the end of the chain, 75%.'}
 ];
 const row=document.getElementById('row'),fact=document.getElementById('fact'),dice=document.getElementById('dice'),dom=document.getElementById('dom');
 row.innerHTML=D.map((d,i)=>`<button class="dom" id="d${i}" aria-label="${d.t}"><div class="face"><b>${d.k}</b><i></i><span>${Math.round(d.c*100)}%</span></div></button>`).join('');
@@ -193,6 +212,7 @@ fall(0);
 const B=[
  {t:'Nuclear war, America and Russia',v:5e9,s:'5+ billion',n:1},
  {t:'Nuclear war, India and Pakistan',v:2e9,s:'2+ billion',n:1},
+ {t:'Bohemia, A plus C, over five years (my estimate)',v:3e9,s:'2 to 4 billion',n:1},
  {t:'Bengal 1943: war, prices, no ships',v:2.5e6,s:'2 to 3 million'},
  {t:'North Korea 1990s: Soviet oil and aid stopped',v:1e6,s:'about 1 million'},
  {t:'Cuba 1990s: Soviet oil stopped',v:1e3,s:'very few'}

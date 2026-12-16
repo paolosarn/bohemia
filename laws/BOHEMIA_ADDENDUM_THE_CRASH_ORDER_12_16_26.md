@@ -88,3 +88,23 @@ THE MOST LIKELY CHAIN, FROM REAL CASES (the coordinator's research, a proposal):
 5. THE BUBBLE POPS AND THE DEBT GOES WITH IT: the companies that were most of America's growth fail, the banks holding their debt
    crack, and the dollar follows (665(d)). The lawsuits are the trigger; the debt is the bomb ('debt, not bombs' holds).
 What is left running after (the Swarm Bohemia meets): the agents and the war drones nobody owns any more, hunting power.
+
+## LOCKED 12/16 (VAMILY rule 667): A AND C TOGETHER
+He picked both: 'A+c combined bro where will that get us!!'. The two FLOATED sections above (THE SWARM, THE SWARM POPS THE BUBBLE)
+are canon from here, as rule 667 words them; the sixth dimension stays a rumor.
+
+## WHERE A AND C GET US (the coordinator's researched estimate; the numbers are estimates, the sources are real)
+- CRASH YEAR (~2050): the Swarm gets out, ports and grids stutter, the insurers walk, the makers are sued under, the bubble pops,
+  the dollar runs up in the panic and then breaks.
+- YEAR ONE: trade stops (three wars, the Swarm in the ports), export bans spread (India's 2023 rice ban touched about 40% of the
+  world's rice trade); harvests on leftover fertilizer come in 15% to 37% smaller; the food-importing countries starve first.
+- YEARS TWO AND THREE: the fertilizer and diesel stocks are gone; harvests 35% to 48% smaller, up to 75% in the industrial farm
+  belts (North America, Europe), while much of Africa's farming, which used little of either, holds better; famine, then
+  disease without medicine; the worst of the dying.
+- YEARS FOUR AND FIVE: the dying slows where people and food meet again. Synthetic fertilizer fed about half of humanity
+  (Erisman 2008); a world that keeps some of it, shares some, and loses most trade lands, by this estimate, about 2 to 4 billion
+  dead, leaving about 4 to 6 billion by the game's start (~2060).
+- WHY LAS VEGAS HOLDS (story master, locked): the die-off killed the farms that drank Lake Mead, so the lake rises; Hoover Dam and
+  the solar side (rule 647) keep power on. PROPOSED, NOT LOCKED: power is what the Swarm hunts, so Vegas, the valley with the most
+  power, is where it comes; and the Network's Vegas servers are the Amalgamation's local node, so the custodial one guards the
+  valley for its own sake, the city's protector by accident.
