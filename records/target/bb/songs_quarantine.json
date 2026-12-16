@@ -237,6 +237,32 @@
    },
    "tool82": "    'PARADE OF LOST BALLOONS': 'COLORFUL',",
    "plain": "Played in the Colorful gang's part of town. A bright major key with a party pop on top: it sounds happy."
+  },
+  {
+   "name": "THE BUFFET STILL LAYS OUT THE TRAYS",
+   "why": "Paolo 12/16, on the fight's success screen while levelling his men after a harvest: 'my sister says this song sounds too circus shit so yeah just know that'. An accordion polka with a laugh for its snare: the most circus song in his set, so it comes out of every pool the same round (songs he votes down come out the same round).",
+   "measured": {},
+   "preview": "vote/songs/more_songs/the_buffet_still_lays_out_the_trays/level_1.mp3",
+   "at": "12/7",
+   "kind": "recorded",
+   "entry": {
+    "name": "THE BUFFET STILL LAYS OUT THE TRAYS",
+    "slug": "the_buffet_still_lays_out_the_trays",
+    "dir": "vote/songs/more_songs/the_buffet_still_lays_out_the_trays/",
+    "id": "sounds-more-song-the-buffet-still-lays-out-the-trays-11-27",
+    "levels_db": [
+     -36.5,
+     -32.9,
+     -24.43
+    ],
+    "a_fight": "vote/songs/fight_previews/more_songs/the_buffet_still_lays_out_the_trays.mp3",
+    "sub": "A new song, THE BUFFET STILL LAYS OUT THE TRAYS: an all-you-can-eat buffet off the Strip that still sets out its trays every evening, and the line that still forms for them. Its own lead, an accordion, a polka at the end of the world, its own drums (a grunt for the kick, a laugh from the line for the snare, a breath for the hat, oom-pah), in C sharp harmonic minor. It plays in the game now, in turn with the others.",
+    "what": {
+     "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
+     "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
+     "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
+    }
+   }
   }
  ],
  "closest": [
