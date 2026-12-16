@@ -1,0 +1,436 @@
+{
+ "name": "Reds",
+ "slug": "reds",
+ "seed": 3881,
+ "placed": [
+  {
+   "side": "west",
+   "name": "next_a",
+   "box": [
+    185,
+    -1269,
+    583,
+    371
+   ],
+   "x": -3.66,
+   "yf": 35.78,
+   "w": 9.26
+  },
+  {
+   "side": "west",
+   "name": "lamp",
+   "box": [
+    65,
+    36,
+    99,
+    388
+   ],
+   "x": -6.47,
+   "yf": 35.2,
+   "w": 0.8
+  },
+  {
+   "side": "west",
+   "name": "fill_barrier",
+   "box": [
+    39,
+    880,
+    172,
+    940
+   ],
+   "x": -7.07,
+   "yf": 17.02,
+   "w": 3.1
+  },
+  {
+   "side": "west",
+   "name": "fill_barrier",
+   "box": [
+    410,
+    694,
+    543,
+    754
+   ],
+   "x": 1.57,
+   "yf": 23.13,
+   "w": 3.1
+  },
+  {
+   "side": "west",
+   "name": "fill_bench",
+   "box": [
+    348,
+    914,
+    434,
+    974
+   ],
+   "x": 0.12,
+   "yf": 15.9,
+   "w": 2.0
+  },
+  {
+   "side": "west",
+   "name": "fill_planter",
+   "box": [
+    318,
+    705,
+    395,
+    811
+   ],
+   "x": -0.57,
+   "yf": 21.27,
+   "w": 1.8
+  },
+  {
+   "side": "west",
+   "name": "fill_planter",
+   "box": [
+    480,
+    907,
+    557,
+    1013
+   ],
+   "x": 3.2,
+   "yf": 14.62,
+   "w": 1.8
+  },
+  {
+   "side": "west",
+   "name": "fill_bench",
+   "box": [
+    353,
+    575,
+    439,
+    635
+   ],
+   "x": 0.25,
+   "yf": 27.08,
+   "w": 2.0
+  },
+  {
+   "side": "east",
+   "name": "next_a",
+   "box": [
+    2706,
+    -853,
+    3146,
+    361
+   ],
+   "x": 55.08,
+   "yf": 36.08,
+   "w": 10.24
+  },
+  {
+   "side": "east",
+   "name": "lamp",
+   "box": [
+    3199,
+    36,
+    3233,
+    388
+   ],
+   "x": 66.56,
+   "yf": 35.2,
+   "w": 0.8
+  },
+  {
+   "side": "east",
+   "name": "fill_wreck",
+   "box": [
+    2716,
+    602,
+    2926,
+    732
+   ],
+   "x": 55.3,
+   "yf": 23.88,
+   "w": 4.9
+  },
+  {
+   "side": "east",
+   "name": "fill_jersey",
+   "box": [
+    2813,
+    924,
+    3084,
+    984
+   ],
+   "x": 57.57,
+   "yf": 15.57,
+   "w": 6.3
+  },
+  {
+   "side": "east",
+   "name": "fill_barrier",
+   "box": [
+    2964,
+    799,
+    3097,
+    859
+   ],
+   "x": 61.09,
+   "yf": 19.69,
+   "w": 3.1
+  },
+  {
+   "side": "east",
+   "name": "fill_bench",
+   "box": [
+    2705,
+    952,
+    2791,
+    1012
+   ],
+   "x": 55.05,
+   "yf": 14.66,
+   "w": 2.0
+  },
+  {
+   "side": "east",
+   "name": "fill_bench",
+   "box": [
+    2780,
+    812,
+    2866,
+    872
+   ],
+   "x": 56.8,
+   "yf": 19.27,
+   "w": 2.0
+  },
+  {
+   "side": "east",
+   "name": "fill_dumpster",
+   "box": [
+    2678,
+    782,
+    2763,
+    916
+   ],
+   "x": 54.41,
+   "yf": 17.82,
+   "w": 2.0
+  }
+ ],
+ "refused": [
+  {
+   "side": "west",
+   "name": "next_b"
+  },
+  {
+   "side": "west",
+   "name": "car"
+  },
+  {
+   "side": "west",
+   "name": "fill_dumpster"
+  },
+  {
+   "side": "west",
+   "name": "fill_barrier"
+  },
+  {
+   "side": "west",
+   "name": "near_row"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "east",
+   "name": "next_b"
+  },
+  {
+   "side": "east",
+   "name": "car"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_planter"
+  },
+  {
+   "side": "east",
+   "name": "fill_planter"
+  },
+  {
+   "side": "east",
+   "name": "fill_bench"
+  },
+  {
+   "side": "east",
+   "name": "near_row"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_jersey"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_planter"
+  },
+  {
+   "side": "east",
+   "name": "fill_barrier"
+  },
+  {
+   "side": "east",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "east",
+   "name": "fill_jersey"
+  },
+  {
+   "side": "east",
+   "name": "fill_barrier"
+  }
+ ],
+ "lamps": [
+  [
+   -6.067572919196538,
+   35.400000000000006,
+   8.8
+  ],
+  [
+   66.95500984926682,
+   35.400000000000006,
+   8.8
+  ]
+ ],
+ "fires": [],
+ "outlines": [
+  [
+   183,
+   0,
+   585,
+   377
+  ],
+  [
+   6,
+   0,
+   158,
+   389
+  ],
+  [
+   39,
+   874,
+   172,
+   940
+  ],
+  [
+   410,
+   692,
+   542,
+   755
+  ],
+  [
+   347,
+   920,
+   434,
+   974
+  ],
+  [
+   322,
+   693,
+   391,
+   811
+  ],
+  [
+   484,
+   894,
+   553,
+   1013
+  ],
+  [
+   353,
+   581,
+   440,
+   635
+  ],
+  [
+   2704,
+   0,
+   3149,
+   366
+  ],
+  [
+   3140,
+   0,
+   3260,
+   389
+  ],
+  [
+   2710,
+   578,
+   2932,
+   732
+  ],
+  [
+   2814,
+   918,
+   2946,
+   984
+  ],
+  [
+   2951,
+   907,
+   3083,
+   974
+  ],
+  [
+   2965,
+   785,
+   3097,
+   859
+  ],
+  [
+   2705,
+   958,
+   2792,
+   1012
+  ],
+  [
+   2780,
+   818,
+   2867,
+   872
+  ],
+  [
+   2676,
+   787,
+   2765,
+   916
+  ]
+ ],
+ "renders": {
+  "day": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/reds_day_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/reds_day_1.png"
+  ],
+  "night": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/reds_night_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/reds_night_1.png"
+  ]
+ }
+}

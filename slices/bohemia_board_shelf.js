@@ -536,7 +536,21 @@
   }
   /* the valley's places as the map knows them (its ctBases, mapTierOf and the living map's traits), for a page in the map's
      frame; the map hands the same list to a settlement screen it opens, so the phone and every board deal from one list */
+  /* __THE_PLACES_ARE_READ_ONCE_A_TURN__ (SPEED ONE 12/15/26, ask rows 1221, 1227; VAMILY rules 400, 662; Paolo 12/15: 'i want this shit
+     to feel like 60 fps'). MEASURED (tools/bohemia_speed_one_measure.js, his late save, the map standing, the laptop with the canvas on a
+     GPU: the phone's job board, once a second, a task of 50 to 115 ms; a phone's CPU four times that): slices/bohemia_phone_board.js
+     asks() deals every place's board and hands each deal THIS list, made again for every place: every place's crisis, leaders and
+     traits read once per place per place (593 of its 673 ms in 10 s). The list is the same for every place of one deal (the same day,
+     the same valley, read in the same turn of the page), so it is made once a turn and handed to every caller of that turn; the next
+     turn (a microtask after this one ends) makes it anew. The same list, the same deal. window.__MAP_PLACES_EVERY_CALL: the old way. */
+  var MP = { day: null, v: null, live: false };
   function mapPlaces(day) {
+    if (MP.live && MP.day === day && !root.__MAP_PLACES_EVERY_CALL) return MP.v;
+    var v = mapPlacesNow(day);
+    if (!root.__MAP_PLACES_EVERY_CALL) { MP.day = day; MP.v = v; MP.live = true; try { Promise.resolve().then(function () { MP.live = false; MP.v = null; }); } catch (e) { MP.live = false; } }
+    return v;
+  }
+  function mapPlacesNow(day) {
     try { var bs = ctBases(), out = [];
       Object.keys(bs).forEach(function (name) { var tier = 'camp', tr = [];
         try { tier = mapTierOf(name) || 'camp'; } catch (e) {}

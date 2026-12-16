@@ -1,0 +1,587 @@
+{
+ "name": "Volunteers",
+ "slug": "volunteers",
+ "seed": 4602,
+ "placed": [
+  {
+   "side": "west",
+   "name": "ward_next",
+   "box": [
+    150,
+    -153,
+    498,
+    279
+   ],
+   "x": -4.49,
+   "yf": 38.8,
+   "w": 8.12
+  },
+  {
+   "side": "west",
+   "name": "tent_a",
+   "box": [
+    42,
+    569,
+    170,
+    774
+   ],
+   "x": -7.01,
+   "yf": 22.5,
+   "w": 3.0
+  },
+  {
+   "side": "west",
+   "name": "fill_tent",
+   "box": [
+    265,
+    675,
+    394,
+    871
+   ],
+   "x": -1.8,
+   "yf": 19.29,
+   "w": 3.0
+  },
+  {
+   "side": "west",
+   "name": "fill_drums",
+   "box": [
+    288,
+    327,
+    494,
+    477
+   ],
+   "x": -1.28,
+   "yf": 32.26,
+   "w": 4.8
+  },
+  {
+   "side": "west",
+   "name": "fill_cart",
+   "box": [
+    453,
+    809,
+    501,
+    894
+   ],
+   "x": 2.59,
+   "yf": 18.52,
+   "w": 1.1
+  },
+  {
+   "side": "west",
+   "name": "fill_cart",
+   "box": [
+    425,
+    583,
+    472,
+    668
+   ],
+   "x": 1.91,
+   "yf": 25.99,
+   "w": 1.1
+  },
+  {
+   "side": "west",
+   "name": "fill_cart",
+   "box": [
+    531,
+    846,
+    578,
+    931
+   ],
+   "x": 4.39,
+   "yf": 17.33,
+   "w": 1.1
+  },
+  {
+   "side": "west",
+   "name": "fill_cart",
+   "box": [
+    389,
+    921,
+    436,
+    1006
+   ],
+   "x": 1.08,
+   "yf": 14.83,
+   "w": 1.1
+  },
+  {
+   "side": "east",
+   "name": "ward_next",
+   "box": [
+    2914,
+    -153,
+    3218,
+    279
+   ],
+   "x": 59.92,
+   "yf": 38.8,
+   "w": 7.08
+  },
+  {
+   "side": "east",
+   "name": "tent_a",
+   "box": [
+    2928,
+    569,
+    3057,
+    774
+   ],
+   "x": 60.25,
+   "yf": 22.5,
+   "w": 3.0
+  },
+  {
+   "side": "east",
+   "name": "fill_cart",
+   "box": [
+    2911,
+    885,
+    2958,
+    970
+   ],
+   "x": 59.85,
+   "yf": 16.04,
+   "w": 1.1
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets",
+   "box": [
+    3096,
+    295,
+    3199,
+    380
+   ],
+   "x": 64.17,
+   "yf": 35.47,
+   "w": 2.4
+  },
+  {
+   "side": "east",
+   "name": "fill_laundry",
+   "box": [
+    3032,
+    828,
+    3213,
+    923
+   ],
+   "x": 62.68,
+   "yf": 17.59,
+   "w": 4.2
+  },
+  {
+   "side": "east",
+   "name": "near_tent",
+   "box": [
+    2755,
+    706,
+    2883,
+    910
+   ],
+   "x": 56.2,
+   "yf": 18.0,
+   "w": 3.0
+  },
+  {
+   "side": "east",
+   "name": "fill_laundry",
+   "box": [
+    2704,
+    936,
+    2885,
+    1030
+   ],
+   "x": 55.03,
+   "yf": 14.04,
+   "w": 4.2
+  },
+  {
+   "side": "east",
+   "name": "fill_cart",
+   "box": [
+    2794,
+    586,
+    2841,
+    671
+   ],
+   "x": 57.13,
+   "yf": 25.88,
+   "w": 1.1
+  }
+ ],
+ "refused": [
+  {
+   "side": "west",
+   "name": "near_tent"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "west",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_tent"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "east",
+   "name": "fill_tent"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_tent"
+  },
+  {
+   "side": "east",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_tent"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_tent"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_tent"
+  },
+  {
+   "side": "east",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_tent"
+  },
+  {
+   "side": "east",
+   "name": "fill_tent"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_tent"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_tent"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_laundry"
+  }
+ ],
+ "lamps": [],
+ "fires": [],
+ "outlines": [
+  [
+   148,
+   0,
+   500,
+   281
+  ],
+  [
+   41,
+   638,
+   171,
+   774
+  ],
+  [
+   269,
+   737,
+   390,
+   872
+  ],
+  [
+   293,
+   329,
+   489,
+   478
+  ],
+  [
+   457,
+   810,
+   497,
+   895
+  ],
+  [
+   424,
+   584,
+   472,
+   668
+  ],
+  [
+   533,
+   846,
+   576,
+   931
+  ],
+  [
+   391,
+   921,
+   433,
+   1007
+  ],
+  [
+   2912,
+   0,
+   3220,
+   281
+  ],
+  [
+   2928,
+   632,
+   3057,
+   774
+  ],
+  [
+   2913,
+   885,
+   2957,
+   970
+  ],
+  [
+   3096,
+   293,
+   3200,
+   381
+  ],
+  [
+   3034,
+   835,
+   3211,
+   925
+  ],
+  [
+   2754,
+   770,
+   2884,
+   911
+  ],
+  [
+   2706,
+   943,
+   2894,
+   1032
+  ],
+  [
+   2800,
+   587,
+   2835,
+   671
+  ]
+ ],
+ "renders": {
+  "day": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/volunteers_day_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/volunteers_day_1.png"
+  ],
+  "night": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/volunteers_night_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/volunteers_night_1.png"
+  ]
+ }
+}

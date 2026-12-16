@@ -49,12 +49,23 @@ def main():
             reg = np.asarray(im.crop((x0, y0, x1, y1))).astype(np.float32)
             if reg[..., 3].mean() < 250: report.append((os.path.basename(tgt), i, 'region empty')); continue
             old = A[y0:y1, x0:x1]
-            band = np.zeros(old.shape[:2], bool); band[:BAND, :] = band[-BAND:, :] = True; band[:, :BAND] = band[:, -BAND:] = True
+            # a side that sits on the picture's own border is no seam: it is neither compared nor feathered (12/16: the feather there
+            # let half of Blues' scissors sign bleed back in at the left edge)
+            seam = (x0 > 0, y0 > 0, x1 < W, y1 < H)          # left, top, right, bottom
+            band = np.zeros(old.shape[:2], bool)
+            if seam[1]: band[:BAND, :] = True
+            if seam[3]: band[-BAND:, :] = True
+            if seam[0]: band[:, :BAND] = True
+            if seam[2]: band[:, -BAND:] = True
             d = float(np.abs(reg[..., :3][band] - old[band]).mean())
             inner = float(np.abs(reg[..., :3][~band] - old[~band]).mean())
             if d > LIMIT: report.append((os.path.basename(tgt), i, 'NOT LAID: the edge band differs by %.1f' % d)); continue
-            m = np.zeros(old.shape[:2], np.float32); m[FEATHER:-FEATHER, FEATHER:-FEATHER] = 1.0
-            m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.BoxBlur(FEATHER // 2))).astype(np.float32) / 255.0
+            def ramp(n, lo, hi):
+                v = np.ones(n, np.float32); k = np.arange(n, dtype=np.float32)
+                if lo: v = np.minimum(v, np.clip((k - FEATHER / 2) / FEATHER, 0, 1))
+                if hi: v = np.minimum(v, np.clip((n - 1 - k - FEATHER / 2) / FEATHER, 0, 1))
+                return v
+            m = ramp(y1 - y0, seam[1], seam[3])[:, None] * ramp(x1 - x0, seam[0], seam[2])[None, :]
             before = [round(float(v), 2) for v in old[FEATHER:-FEATHER, FEATHER:-FEATHER].reshape(-1, 3).mean(0)]
             A[y0:y1, x0:x1] = old * (1 - m[..., None]) + reg[..., :3] * m[..., None]
             after = [round(float(v), 2) for v in A[y0 + FEATHER:y1 - FEATHER, x0 + FEATHER:x1 - FEATHER].reshape(-1, 3).mean(0)]

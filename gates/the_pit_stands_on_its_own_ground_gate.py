@@ -110,7 +110,12 @@ def main():
     for name, shape, c, pr in rows:
         if not pr: bad.append('%s %s no plan' % (name, shape)); continue
         j, outs = pr
-        ob = sorted({tuple(o['box']) for o in outs if o.get('h', 1) >= 0.45}); wb = sorted({tuple(b) for b in (WALK.get(c['src']) or {}).get('blocks', [])})
+        ob = {tuple(o['box']) for o in outs if o.get('h', 1) >= 0.45}
+        # WIDE TWO 12/15 (ask row 1220): a wide town's opened sides carry the town going on (tools/bohemia_wide_two_the_town_goes_on.py),
+        # its things measured into the walk beside the plan's; the walk is the plan's AND that layer's, nothing else
+        gj = os.path.join(R, 'records/target/wide_two/goes_on', name.lower() + '.json')
+        if shape == 'wide' and os.path.exists(gj): ob |= {tuple(int(v) for v in b) for b in json.load(open(gj)).get('outlines', [])}
+        ob = sorted(ob); wb = sorted({tuple(b) for b in (WALK.get(c['src']) or {}).get('blocks', [])})
         if ob != wb: bad.append('%s %s (%d plan blocks, %d walked)' % (name, shape, len(ob), len(wb)))
     ok('T1 the plan is the picture\'s: %d layouts, each plan draws the walk its picture walks' % len(rows), not bad and len(rows) == 4 * len(G), '; '.join(bad[:4]) or '%d of %d' % (len(rows), 4 * len(G)))
     # T2 .. T4

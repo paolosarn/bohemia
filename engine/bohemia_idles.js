@@ -483,7 +483,12 @@
       var cv = null;
       for (var tries = 0; tries < 2; tries++) {
         cv = canvasOf(x1 - x0, y1 - y0); if (!cv) return A;
-        var g = cv.getContext('2d'); if (!g) return A;
+        /* SPEED ONE 12/15 (__A_SHEET_IS_BUILT_WHERE_IT_IS_READ__, ask rows 1221, 1227; rule 662(d)(g)): an in-between is a cell a man is
+           drawn from, and his armour's anchor and his fall's line READ his cell (engine/bohemia_wear.js cellRead). MEASURED (his late save,
+           a road fight on AUTO, the laptop, the canvas on a GPU): on a canvas the GPU draws, each read made the page wait for the whole
+           GPU queue: 17 reads, 8.0 s of 10, the worst 3.2 s. Built on a canvas held in memory (willReadFrequently) it is the same pixels,
+           drawn the same way, read without a wait. window.__MIX_ON_THE_GPU: the old way (a gate's plant) */
+        var g = root.__MIX_ON_THE_GPU ? cv.getContext('2d') : cv.getContext('2d', { willReadFrequently: true }); if (!g) return A;
         try {
           g.imageSmoothingEnabled = false;
           g.globalAlpha = 1 - w.t; g.drawImage(A.img, A.x, A.y, A.w, A.h, A.dx - x0, A.dy - y0, A.w, A.h);

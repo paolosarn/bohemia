@@ -1,0 +1,399 @@
+{
+ "name": "Remnants",
+ "slug": "remnants",
+ "seed": 8412,
+ "placed": [
+  {
+   "side": "west",
+   "name": "guard_next",
+   "box": [
+    26,
+    -268,
+    146,
+    182
+   ],
+   "x": -7.38,
+   "yf": 42.0,
+   "w": 2.8
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres",
+   "box": [
+    248,
+    575,
+    325,
+    668
+   ],
+   "x": -2.2,
+   "yf": 25.97,
+   "w": 1.8
+  },
+  {
+   "side": "west",
+   "name": "fill_sandbags",
+   "box": [
+    43,
+    591,
+    159,
+    660
+   ],
+   "x": -6.97,
+   "yf": 26.25,
+   "w": 2.7
+  },
+  {
+   "side": "west",
+   "name": "fill_laundry",
+   "box": [
+    100,
+    910,
+    280,
+    1005
+   ],
+   "x": -5.66,
+   "yf": 14.86,
+   "w": 4.2
+  },
+  {
+   "side": "west",
+   "name": "near_tower",
+   "box": [
+    455,
+    355,
+    567,
+    756
+   ],
+   "x": 2.63,
+   "yf": 23.09,
+   "w": 2.6
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres",
+   "box": [
+    342,
+    823,
+    420,
+    917
+   ],
+   "x": -0.01,
+   "yf": 17.79,
+   "w": 1.8
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres",
+   "box": [
+    361,
+    596,
+    439,
+    690
+   ],
+   "x": 0.44,
+   "yf": 25.27,
+   "w": 1.8
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres",
+   "box": [
+    359,
+    960,
+    436,
+    1054
+   ],
+   "x": 0.37,
+   "yf": 13.27,
+   "w": 1.8
+  },
+  {
+   "side": "east",
+   "name": "guard_next",
+   "box": [
+    2975,
+    -268,
+    3095,
+    182
+   ],
+   "x": 61.34,
+   "yf": 42.0,
+   "w": 2.8
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres",
+   "box": [
+    2690,
+    536,
+    2767,
+    629
+   ],
+   "x": 54.69,
+   "yf": 27.26,
+   "w": 1.8
+  },
+  {
+   "side": "east",
+   "name": "fill_barrier",
+   "box": [
+    3042,
+    775,
+    3176,
+    835
+   ],
+   "x": 62.91,
+   "yf": 20.47,
+   "w": 3.1
+  },
+  {
+   "side": "east",
+   "name": "fill_barrier",
+   "box": [
+    3042,
+    586,
+    3175,
+    646
+   ],
+   "x": 62.91,
+   "yf": 26.71,
+   "w": 3.1
+  },
+  {
+   "side": "east",
+   "name": "near_tower",
+   "box": [
+    2824,
+    384,
+    2935,
+    785
+   ],
+   "x": 57.82,
+   "yf": 22.12,
+   "w": 2.6
+  },
+  {
+   "side": "east",
+   "name": "fill_sandbags",
+   "box": [
+    2671,
+    325,
+    2787,
+    394
+   ],
+   "x": 54.26,
+   "yf": 35.0,
+   "w": 2.7
+  },
+  {
+   "side": "east",
+   "name": "fill_crates",
+   "box": [
+    2684,
+    670,
+    2804,
+    784
+   ],
+   "x": 54.55,
+   "yf": 22.15,
+   "w": 2.8
+  },
+  {
+   "side": "east",
+   "name": "fill_barrier",
+   "box": [
+    2766,
+    913,
+    2899,
+    973
+   ],
+   "x": 56.46,
+   "yf": 15.92,
+   "w": 3.1
+  }
+ ],
+ "refused": [
+  {
+   "side": "west",
+   "name": "pwall_next"
+  },
+  {
+   "side": "west",
+   "name": "cells_next"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_sandbags"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "pwall_next"
+  },
+  {
+   "side": "east",
+   "name": "cells_next"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  }
+ ],
+ "lamps": [],
+ "fires": [],
+ "outlines": [
+  [
+   8,
+   0,
+   164,
+   195
+  ],
+  [
+   252,
+   589,
+   321,
+   669
+  ],
+  [
+   44,
+   594,
+   158,
+   660
+  ],
+  [
+   102,
+   917,
+   278,
+   1007
+  ],
+  [
+   438,
+   304,
+   585,
+   769
+  ],
+  [
+   349,
+   835,
+   413,
+   917
+  ],
+  [
+   369,
+   608,
+   432,
+   690
+  ],
+  [
+   363,
+   974,
+   431,
+   1054
+  ],
+  [
+   2957,
+   0,
+   3113,
+   195
+  ],
+  [
+   2697,
+   546,
+   2760,
+   630
+  ],
+  [
+   3043,
+   763,
+   3175,
+   836
+  ],
+  [
+   3043,
+   573,
+   3175,
+   646
+  ],
+  [
+   2806,
+   333,
+   2953,
+   799
+  ],
+  [
+   2672,
+   321,
+   2786,
+   395
+  ],
+  [
+   2689,
+   682,
+   2799,
+   785
+  ],
+  [
+   2766,
+   911,
+   2898,
+   974
+  ]
+ ],
+ "renders": {
+  "day": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/remnants_day_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/remnants_day_1.png"
+  ],
+  "night": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/remnants_night_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/remnants_night_1.png"
+  ]
+ }
+}

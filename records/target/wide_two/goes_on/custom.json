@@ -1,0 +1,834 @@
+{
+ "name": "Custom",
+ "slug": "custom",
+ "seed": 166,
+ "placed": [
+  {
+   "side": "west",
+   "name": "garage",
+   "box": [
+    93,
+    132,
+    239,
+    334
+   ],
+   "x": -5.81,
+   "yf": 37.0,
+   "w": 3.4
+  },
+  {
+   "side": "west",
+   "name": "wreck_a",
+   "box": [
+    342,
+    218,
+    552,
+    352
+   ],
+   "x": -0.01,
+   "yf": 36.4,
+   "w": 4.9
+  },
+  {
+   "side": "west",
+   "name": "fill_drums",
+   "box": [
+    56,
+    749,
+    262,
+    899
+   ],
+   "x": -6.69,
+   "yf": 18.37,
+   "w": 4.8
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres",
+   "box": [
+    208,
+    349,
+    285,
+    442
+   ],
+   "x": -3.14,
+   "yf": 33.43,
+   "w": 1.8
+  },
+  {
+   "side": "west",
+   "name": "fill_wreck",
+   "box": [
+    214,
+    580,
+    424,
+    710
+   ],
+   "x": -2.99,
+   "yf": 24.61,
+   "w": 4.9
+  },
+  {
+   "side": "west",
+   "name": "fill_wreck",
+   "box": [
+    380,
+    768,
+    591,
+    897
+   ],
+   "x": 0.88,
+   "yf": 18.43,
+   "w": 4.9
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres",
+   "box": [
+    506,
+    649,
+    583,
+    743
+   ],
+   "x": 3.8,
+   "yf": 23.52,
+   "w": 1.8
+  },
+  {
+   "side": "west",
+   "name": "fill_wreck",
+   "box": [
+    377,
+    917,
+    588,
+    1046
+   ],
+   "x": 0.81,
+   "yf": 13.51,
+   "w": 4.9
+  },
+  {
+   "side": "east",
+   "name": "garage",
+   "box": [
+    2862,
+    132,
+    3008,
+    334
+   ],
+   "x": 58.71,
+   "yf": 37.0,
+   "w": 3.4
+  },
+  {
+   "side": "east",
+   "name": "wreck_a",
+   "box": [
+    3150,
+    130,
+    3236,
+    352
+   ],
+   "x": 65.42,
+   "yf": 36.4,
+   "w": 2.0
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble",
+   "box": [
+    2845,
+    848,
+    2974,
+    963
+   ],
+   "x": 58.31,
+   "yf": 16.24,
+   "w": 3.0
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble",
+   "box": [
+    3058,
+    749,
+    3187,
+    865
+   ],
+   "x": 63.27,
+   "yf": 19.5,
+   "w": 3.0
+  },
+  {
+   "side": "east",
+   "name": "fill_crates",
+   "box": [
+    2875,
+    642,
+    2995,
+    756
+   ],
+   "x": 59.0,
+   "yf": 23.09,
+   "w": 2.8
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble",
+   "box": [
+    3000,
+    367,
+    3129,
+    483
+   ],
+   "x": 61.93,
+   "yf": 32.07,
+   "w": 3.0
+  },
+  {
+   "side": "east",
+   "name": "near_shack",
+   "box": [
+    2672,
+    745,
+    2826,
+    950
+   ],
+   "x": 54.29,
+   "yf": 16.69,
+   "w": 3.57
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres",
+   "box": [
+    2750,
+    615,
+    2827,
+    708
+   ],
+   "x": 56.09,
+   "yf": 24.67,
+   "w": 1.8
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets",
+   "box": [
+    2680,
+    971,
+    2783,
+    1056
+   ],
+   "x": 54.46,
+   "yf": 13.2,
+   "w": 2.4
+  }
+ ],
+ "refused": [
+  {
+   "side": "west",
+   "name": "near_shack"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "west",
+   "name": "fill_drums"
+  },
+  {
+   "side": "west",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_drums"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_drums"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "west",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_drums"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "west",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "west",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "west",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "west",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "west",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "west",
+   "name": "fill_drums"
+  },
+  {
+   "side": "west",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "west",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "west",
+   "name": "fill_drums"
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "east",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "east",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "east",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  }
+ ],
+ "lamps": [],
+ "fires": [],
+ "outlines": [
+  [
+   97,
+   132,
+   235,
+   334
+  ],
+  [
+   341,
+   221,
+   554,
+   352
+  ],
+  [
+   54,
+   752,
+   263,
+   900
+  ],
+  [
+   214,
+   362,
+   279,
+   442
+  ],
+  [
+   209,
+   566,
+   430,
+   710
+  ],
+  [
+   375,
+   755,
+   595,
+   897
+  ],
+  [
+   513,
+   659,
+   576,
+   743
+  ],
+  [
+   372,
+   901,
+   592,
+   1047
+  ],
+  [
+   2866,
+   132,
+   3004,
+   334
+  ],
+  [
+   3147,
+   135,
+   3239,
+   352
+  ],
+  [
+   2848,
+   852,
+   2970,
+   964
+  ],
+  [
+   3062,
+   756,
+   3183,
+   865
+  ],
+  [
+   2874,
+   641,
+   2995,
+   756
+  ],
+  [
+   3003,
+   372,
+   3126,
+   484
+  ],
+  [
+   2663,
+   740,
+   2838,
+   977
+  ],
+  [
+   2757,
+   627,
+   2820,
+   708
+  ],
+  [
+   2679,
+   976,
+   2783,
+   1056
+  ]
+ ],
+ "renders": {
+  "day": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/custom_day_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/custom_day_1.png"
+  ],
+  "night": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/custom_night_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/custom_night_1.png"
+  ]
+ }
+}

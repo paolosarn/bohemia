@@ -12307,6 +12307,19 @@ GATES = [
      "phone, 80 percent of the width it leaves, cells 56 px; S2 upright the phone still steps aside; M1 the mirror on a laptop from the 4x "
      "sheet (slices/man_kit/hd/), the choices from the right half's top; X nothing threw. WIDE_ONE_PLANT=1: P1, T2, S1 and M1 go red. "
      "About 5 min", True),
+    ('THE TOWN FILLS THE WIDE GLASS', ['node', 'gates/the_town_fills_the_wide_glass_gate.js'],
+     "WIDE TWO gate, 12/15, ask row 1220, a bug of standing screen law 17 (records/BOHEMIA_WIDE_TWO_THE_TOWN_FILLS_THE_LAPTOP_12_15_26.md; "
+     "Paolo on his laptop, about 1910 x 800, the Mob's town: 'why is the left side of the screen so empty and my phone is on the right side "
+     "hello???'). MEASURED before from his screen: the picture's left edge on the glass's (ox 0, s 0.73), the town's middle 365 px right of "
+     "the room the phone leaves, its left third RUN FIVE's plain opened ground, the post's crowd against the phone; on the fit the room's "
+     "edges were still that plain ground, 7 to 14 percent, runs to 136 px. HOLDS from his late save, every town, where the town's frame "
+     "fits the room (his 1910 x 850, a 2560 x 1080 ultrawide, a cheap laptop's browser at 1366 x 657): W1 the town's middle within 32 px "
+     "of the room's; W2 a held centre and a re-layout put it back; W3 at most 4 percent of the room plain ground top to bottom, no strip "
+     "over 48 px (the town goes on: its next buildings drawn in each side's ground, tools/bohemia_wide_two_the_town_goes_on.py); W4 no "
+     "keeper, crowd, post or crew man and no door under the phone, on arrival and after a held centre; W5 the phone at WIDE ONE's size in "
+     "its corner, a phone upright 1 and sideways 0.9; W6 the walkers reach the strips in two thirds of the towns. At the full 16:9 screens (1920 x 1080, 1366 x 768) "
+     "the town's frame is wider than the room: W2 (its own fit), W3, W5 and nobody under the phone hold, the door left under it printed "
+     "OPEN (ask row 1276, taller wide pictures). X nothing threw. WIDE_TWO_PLANT=1: W2, W3 and W4 go red. About 25 min (--quick: his glass, five towns)", True),
     ('THE WALK-UP', ['node', 'gates/the_walk_up_gate.js'],
      "RUN TWO's walk-up gate (rule 169), an orphan the suite never ran until WIDE ONE 12/14 re-aimed W5 to ask row 1146 and registered it: "
      "his lead in the town, a real tap opens the talk at once and he walks, he stops beside the keeper facing him, no leg on a building and "
@@ -12434,6 +12447,18 @@ GATES = [
      "and the pick say nothing, the dog man and the vest man fight in the pit with neither and no LET GO, back in the Mob's town every "
      "accessory is on its man in every saved file, a road fight after has the dog on his belt. PLANTED: the fight without its guard, "
      "the shell's door and the pit's file as they stood (fe7879544), each red. About 2 min (20 s with --no-live)", False),
+    ('THE GLASS NEVER WAITS', ['node', 'gates/the_glass_never_waits_gate.js'],
+     "SPEED ONE 12/15, ask rows 1221, 1222 and 1227, VAMILY rules 400, 529 and 662(g) (Paolo 12/15: 'i want this shit to feel like 60 fps "
+     "this shit is wayy to choppy man!!!'). His late save, the valley pinned, the canvas on a GPU process (SwiftShader as Vulkan), the "
+     "laptop 1920 x 1080 and the phone 390 x 844 with the page's thread at 4x; the map standing and a road fight on AUTO, 10 s each. M1/M2 "
+     "the map standing: no task over 400 ms (laptop) / 700 ms (phone 4x), the long tasks at most 5 s of 10 s (the planner's backlog, next); B1 a forced job board paint at "
+     "most 25 ms (the places once a deal); D1 a man's cover kept while the map is dragged (99 in 100 measured); D2 the same answers (every kept "
+     "cover read again where used: 0 different; spoiled on purpose: caught); F1 the fight reached; F2 "
+     "THE FIGHT NEVER WAITS ON A PICTURE: every getImageData timed, at most 150 ms in 10 s and none over 30 ms (was 26 reads waiting 8.6 s of "
+     "10 on the GPU queue: the held and cut sheets, the in-betweens and a bleeding face built on a GPU canvas); F3 the fight's longest task at "
+     "most 350 / 700 ms; F4 no planner work under the fight; E1. PLANTED: the GPU builds (P1, F2 red), the places per place (P2, B1 red), the "
+     "plans under the fight (P3, F4 red), every cover every frame (P4, D1 red). Record "
+     "records/BOHEMIA_SPEED_ONE_THE_GLASS_NEVER_WAITS_12_15_26.md. About 12 min (--quick: the laptop only, about 4)", True),
     ('NO CUSTOM ON HIS SCREEN', ['node', 'gates/no_custom_on_his_screen_gate.js'],
      "CUSTOM ONE 12/15, ask rows 1214 and 1215 (Paolo 12/15 over 'Hey! We're the Church delivery to Custom' from A CARAVANS DRIVER: "
      "'church delivery to custom are you fucking insane' and 'think about all angles this shit happens at with the custom shit'). 'Custom' "
@@ -12677,7 +12702,7 @@ def _drives_a_browser(path, depth):
 # CPU: the thing measured, not the measuring), so one side is about 540 s and the upright half with its plant about 640 s: inside the 600 s
 # cap with 10% to spare on one side and over it on the other. Cut to fit, it would no longer be the walk the rule names. So this one gate
 # file, and only it, gets 900 s; every other gate keeps GATE_CAP, and a hang here still dies at 900 s.
-_CAP_FOR = {'gates/twenty_fights_hold_memory_flat_gate.js': 900, 'gates/two_fights_and_ten_towns_gate.js': 720, 'gates/the_new_builds_the_iphones_way_gate.js': 720, 'gates/a_whole_session_fits_a_cheap_laptop_gate.js': 900, 'gates/the_tab_fits_a_cheap_laptop_gate.js': 1500, 'gates/nothing_waits_with_its_scratch_gate.js': 900, 'gates/the_big_fight_never_crashes_gate.js': 900, 'gates/the_frame_floor_gate.js': 1200}
+_CAP_FOR = {'gates/twenty_fights_hold_memory_flat_gate.js': 900, 'gates/two_fights_and_ten_towns_gate.js': 720, 'gates/the_new_builds_the_iphones_way_gate.js': 720, 'gates/a_whole_session_fits_a_cheap_laptop_gate.js': 900, 'gates/the_tab_fits_a_cheap_laptop_gate.js': 1500, 'gates/nothing_waits_with_its_scratch_gate.js': 900, 'gates/the_big_fight_never_crashes_gate.js': 900, 'gates/the_frame_floor_gate.js': 1200, 'gates/the_glass_never_waits_gate.js': 1200}
 
 
 def _cap(argv):

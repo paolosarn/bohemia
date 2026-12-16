@@ -8758,6 +8758,21 @@ function gridSheet(pic, cw, ch, src) {
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const i = (r * cols + c) * 6; t[i] = c * cw; t[i + 1] = r * ch; t[i + 4] = cw; t[i + 5] = ch; }
   return new PackedSheet({ w: pic.width, h: pic.height, cw: cw, ch: ch, cols: cols, rows: rows, t: t }, pic, src || pic.src);
 }
+/* ==== __A_SHEET_IS_BUILT_WHERE_IT_IS_READ__ (SPEED ONE 12/15/26, ask rows 1221, 1222, 1227; VAMILY rules 400, 529, 662(g); Paolo
+   12/15: 'i want this shit to feel like 60 fps this shit is wayy to choppy man!!!'). MEASURED (tools/bohemia_speed_one_measure.js, his
+   late save, a road fight of his twelve against eleven on AUTO, the laptop 1920 x 1080, the canvas on a GPU process): 5.5 frames a
+   second, the worst frame 3.4 s; a trace put 8.6 s of the 10 in CommandBufferProxyImpl::WaitForGetOffset under getImageData, and a probe
+   on every getImageData named 26 reads in 10 s: his armour's anchor (15, engine/bohemia_wear.js cellRead), his fall's line (6) and the
+   face strip's head (5), each one waiting about 0.4 s for the whole GPU queue. Not the number of reads: WHERE THE PICTURE LIVES. A sheet
+   decoded from its file (createImageBitmap of the blob, every atlas the fight loads) is held in the page's memory and a cell of it reads
+   in 0.3 ms with the GPU busy; a sheet BUILT on a canvas the GPU draws (the held facings' atlas, cellsBuild, and every cut of a sheet,
+   sheetCut) is a picture on the GPU, and a read of it makes the page wait for every frame the GPU still has queued: 1.1 to 1.2 s a
+   read in the same test (scratchpad readback3.js: blob 0.3, a GPU canvas's bitmap 1,190, a willReadFrequently canvas's bitmap 0.3). On
+   his phone's real GPU the wait is shorter, the same kind: the frame freezes until the GPU catches up. NOW those sheets are built on a
+   canvas held in memory (willReadFrequently), as the file's own pictures are: the same pixels, drawn the same way onto the board, read
+   without a wait. window.__SHEETS_BUILT_ON_THE_GPU: the old way (a gate's plant). ==== */
+function sheetBuildCtx(c) { return window.__SHEETS_BUILT_ON_THE_GPU ? c.getContext('2d') : c.getContext('2d', { willReadFrequently: true }); }
+/* ==== /__A_SHEET_IS_BUILT_WHERE_IT_IS_READ__ ==== */
 /* the sheet P cut to the cells keep (indices row * cols + col): shelves, tallest first; a cell not kept is 0 by 0 and 'whole' remembers
    it was there; resolves to the cut, or null when the cut would not save a quarter of the atlas */
 function sheetCut(P, keep) {
@@ -8771,7 +8786,7 @@ function sheetCut(P, keep) {
   const H = Math.max(1, y + rowH), A = P.atlas;
   if (W * H >= SHEET_CUT_GAIN * (A.width * A.height)) return Promise.resolve(null);
   const c = document.createElement('canvas'); c.width = W; c.height = H;
-  const g = c.getContext('2d'), d0 = sheetNative(g), t2 = new Uint16Array(t.length);
+  const g = sheetBuildCtx(c), d0 = sheetNative(g), t2 = new Uint16Array(t.length);   /* __A_SHEET_IS_BUILT_WHERE_IT_IS_READ__ */
   cells.forEach(function (i) { const k = i * 6, p = pos[i];
     d0.call(g, A, t[k], t[k + 1], t[k + 4], t[k + 5], p[0], p[1], t[k + 4], t[k + 5]);
     t2[k] = p[0]; t2[k + 1] = p[1]; t2[k + 2] = t[k + 2]; t2[k + 3] = t[k + 3]; t2[k + 4] = t[k + 4]; t2[k + 5] = t[k + 5]; });
@@ -9627,7 +9642,7 @@ function faceBlood(g, S, lv, seed, bg) {
   if (!lv || !(S > 8)) return;
   const k = Math.max(1, Math.round(S / 48)), n = Math.ceil(S / k), side = seed & 1 ? -1 : 1, col = GORE_COL.blood;
   const T = document.createElement('canvas'); T.width = T.height = S;
-  const t = T.getContext('2d'), r = mulberry(seedOf('face:' + seed));
+  const t = window.__FACE_BLOOD_ON_THE_GPU ? T.getContext('2d') : T.getContext('2d', { willReadFrequently: true }), r = mulberry(seedOf('face:' + seed));   /* __A_BLEEDING_FACE_IS_PAINTED_IN_MEMORY__ */
   const at = function (fx, fy) { return [Math.round((.5 + (fx - .5) * side) * n), Math.round(fy * n)]; };
   const dot = function (x, y, cl) { t.fillStyle = cl; t.fillRect(x * k, y * k, k, k); };
   const blot = function (fx, fy, rr) { const p = at(fx, fy);
@@ -13622,7 +13637,7 @@ function cellsBuild(E) {
       let x = 0, y = 0, rowH = 0;
       order.forEach(function (i) { const w = E.cells[i][2], h = E.cells[i][3]; if (x + w > W) { x = 0; y += rowH; rowH = 0; } pos[i] = [x, y]; x += w; rowH = Math.max(rowH, h); });
       const H = Math.max(1, y + rowH), cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-      const g = cv.getContext('2d'), d0 = sheetNative(g), G = E.grid, t = new Uint16Array(G.cols * G.rows * 6), held = new Uint8Array(E.n), heldF = new Set();
+      const g = sheetBuildCtx(cv), d0 = sheetNative(g), G = E.grid, t = new Uint16Array(G.cols * G.rows * 6), held = new Uint8Array(E.n), heldF = new Set();
       order.forEach(function (i) { const c = E.cells[i], p = pos[i], k = i * 6;
         d0.call(g, whole, c[0], c[1], c[2], c[3], p[0], p[1], c[2], c[3]);
         t[k] = p[0]; t[k + 1] = p[1]; t[k + 4] = c[2]; t[k + 5] = c[3]; held[i] = 1; if (D && D[i] >= 0) heldF.add(D[i]); });
@@ -15478,7 +15493,26 @@ function faceCell(v) {
   if (fi < 0) (F.more || []).some(function (M) { const j = M.order.indexOf(fk); if (j < 0) return false; fi = j; img = UI.imgs['fight_rig/' + M.file]; return true; });
   return { fi: fi, img: img && (img.width || img.naturalWidth) ? img : null };
 }
+/* ==== __A_BLEEDING_FACE_IS_PAINTED_IN_MEMORY__ (SPEED ONE 12/15/26, ask rows 1221, 1227; VAMILY rules 400, 529, 662(g)). MEASURED (his late
+   save, a road fight on AUTO, the laptop with the canvas on a GPU, every getImageData timed): faceBlood below reads the face it is laying
+   blood on (getImageData of the card's own canvas, a canvas the GPU draws) and one read waited 54.7 s for the GPU queue on this box, the
+   fight frozen; on his phone's GPU the same kind of wait, shorter. A face that bleeds is painted on a canvas held in memory (the same
+   steps, the same pixels) and laid on the card in one copy: nothing is read back off the GPU. window.__FACE_BLOOD_ON_THE_GPU: the old
+   way (a gate's plant). ==== */
+const FACE_MEM = { c: null, g: null, made: 0 };
+function faceMem(S) {
+  if (!FACE_MEM.c) { FACE_MEM.c = document.createElement('canvas'); FACE_MEM.g = null; }
+  if (FACE_MEM.c.width !== S || FACE_MEM.c.height !== S) { FACE_MEM.c.width = S; FACE_MEM.c.height = S; }
+  if (!FACE_MEM.g) { FACE_MEM.g = FACE_MEM.c.getContext('2d', { willReadFrequently: true }); FACE_MEM.g.__mem = true; }
+  FACE_MEM.g.setTransform(1, 0, 0, 1, 0, 0); FACE_MEM.g.globalAlpha = 1; FACE_MEM.g.globalCompositeOperation = 'source-over';
+  return FACE_MEM.g;
+}
+/* ==== /__A_BLEEDING_FACE_IS_PAINTED_IN_MEMORY__ ==== */
 function drawPortrait(g, v, S, lit) {
+  if (!g.__mem && !window.__FACE_BLOOD_ON_THE_GPU && hurtLevel(v) && !(S > 2048)) {   /* __A_BLEEDING_FACE_IS_PAINTED_IN_MEMORY__ */
+    const m = faceMem(S); FACE_MEM.made++; drawPortrait(m, v, S, lit);
+    g.clearRect(0, 0, S, S); g.drawImage(FACE_MEM.c, 0, 0, S, S, 0, 0, S, S); return;
+  }
   const you = v.side === 'you', unseen = !lit && !FIGHT.shown(v);   /* __THE_WHY_LINE__: lit = the man is talking to him, his face is drawn */
   g.clearRect(0, 0, S, S);
   g.fillStyle = you ? '#2b2620' : '#2c1714'; g.fillRect(0, 0, S, S);

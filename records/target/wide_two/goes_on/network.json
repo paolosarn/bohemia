@@ -1,0 +1,446 @@
+{
+ "name": "Network",
+ "slug": "network",
+ "seed": 3516,
+ "placed": [
+  {
+   "side": "west",
+   "name": "next_a",
+   "box": [
+    54,
+    -664,
+    480,
+    145
+   ],
+   "x": -6.72,
+   "yf": 43.2,
+   "w": 9.93
+  },
+  {
+   "side": "west",
+   "name": "container",
+   "box": [
+    39,
+    362,
+    301,
+    546
+   ],
+   "x": -7.06,
+   "yf": 30.0,
+   "w": 6.1
+  },
+  {
+   "side": "west",
+   "name": "fill_cart",
+   "box": [
+    427,
+    816,
+    474,
+    901
+   ],
+   "x": 1.97,
+   "yf": 18.3,
+   "w": 1.1
+  },
+  {
+   "side": "west",
+   "name": "fill_drums",
+   "box": [
+    365,
+    606,
+    571,
+    756
+   ],
+   "x": 0.52,
+   "yf": 23.07,
+   "w": 4.8
+  },
+  {
+   "side": "west",
+   "name": "fill_cart",
+   "box": [
+    347,
+    338,
+    394,
+    423
+   ],
+   "x": 0.1,
+   "yf": 34.05,
+   "w": 1.1
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres",
+   "box": [
+    415,
+    422,
+    492,
+    515
+   ],
+   "x": 1.69,
+   "yf": 31.02,
+   "w": 1.8
+  },
+  {
+   "side": "west",
+   "name": "fill_pallets",
+   "box": [
+    488,
+    955,
+    591,
+    1040
+   ],
+   "x": 3.39,
+   "yf": 13.71,
+   "w": 2.4
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres",
+   "box": [
+    318,
+    484,
+    395,
+    577
+   ],
+   "x": -0.57,
+   "yf": 28.96,
+   "w": 1.8
+  },
+  {
+   "side": "east",
+   "name": "next_a",
+   "box": [
+    2763,
+    -664,
+    3159,
+    145
+   ],
+   "x": 56.39,
+   "yf": 43.2,
+   "w": 9.23
+  },
+  {
+   "side": "east",
+   "name": "container",
+   "box": [
+    2858,
+    362,
+    3120,
+    546
+   ],
+   "x": 58.62,
+   "yf": 30.0,
+   "w": 6.1
+  },
+  {
+   "side": "east",
+   "name": "fill_crates",
+   "box": [
+    2723,
+    481,
+    2844,
+    594
+   ],
+   "x": 55.48,
+   "yf": 28.41,
+   "w": 2.8
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets",
+   "box": [
+    2947,
+    917,
+    3050,
+    1002
+   ],
+   "x": 60.69,
+   "yf": 14.97,
+   "w": 2.4
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets",
+   "box": [
+    2974,
+    577,
+    3077,
+    663
+   ],
+   "x": 61.31,
+   "yf": 26.16,
+   "w": 2.4
+  },
+  {
+   "side": "east",
+   "name": "near_row",
+   "box": [
+    2715,
+    709,
+    2870,
+    914
+   ],
+   "x": 55.28,
+   "yf": 17.88,
+   "w": 3.6
+  },
+  {
+   "side": "east",
+   "name": "fill_cart",
+   "box": [
+    2886,
+    576,
+    2933,
+    661
+   ],
+   "x": 59.26,
+   "yf": 26.21,
+   "w": 1.1
+  },
+  {
+   "side": "east",
+   "name": "fill_barrier",
+   "box": [
+    2726,
+    988,
+    2859,
+    1047
+   ],
+   "x": 55.54,
+   "yf": 13.48,
+   "w": 3.1
+  },
+  {
+   "side": "east",
+   "name": "fill_cart",
+   "box": [
+    2889,
+    682,
+    2936,
+    767
+   ],
+   "x": 59.34,
+   "yf": 22.72,
+   "w": 1.1
+  }
+ ],
+ "refused": [
+  {
+   "side": "west",
+   "name": "near_row"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_cart"
+  },
+  {
+   "side": "west",
+   "name": "fill_barrier"
+  },
+  {
+   "side": "east",
+   "name": "fill_barrier"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_pallets"
+  }
+ ],
+ "lamps": [],
+ "fires": [],
+ "outlines": [
+  [
+   52,
+   0,
+   483,
+   196
+  ],
+  [
+   39,
+   354,
+   302,
+   546
+  ],
+  [
+   426,
+   826,
+   476,
+   902
+  ],
+  [
+   361,
+   614,
+   575,
+   757
+  ],
+  [
+   346,
+   340,
+   395,
+   424
+  ],
+  [
+   421,
+   434,
+   487,
+   515
+  ],
+  [
+   488,
+   944,
+   592,
+   1041
+  ],
+  [
+   325,
+   496,
+   388,
+   578
+  ],
+  [
+   2760,
+   0,
+   3161,
+   148
+  ],
+  [
+   2858,
+   354,
+   3121,
+   546
+  ],
+  [
+   2723,
+   476,
+   2844,
+   595
+  ],
+  [
+   2947,
+   940,
+   3051,
+   1002
+  ],
+  [
+   2973,
+   594,
+   3077,
+   663
+  ],
+  [
+   2706,
+   704,
+   2882,
+   941
+  ],
+  [
+   2884,
+   582,
+   2935,
+   662
+  ],
+  [
+   2727,
+   975,
+   2859,
+   1048
+  ],
+  [
+   2888,
+   690,
+   2938,
+   767
+  ]
+ ],
+ "renders": {
+  "day": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/network_day_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/network_day_1.png"
+  ],
+  "night": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/network_night_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/network_night_1.png"
+  ]
+ }
+}

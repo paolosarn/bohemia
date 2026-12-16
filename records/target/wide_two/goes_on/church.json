@@ -1,0 +1,643 @@
+{
+ "name": "Church",
+ "slug": "church",
+ "seed": 9949,
+ "placed": [
+  {
+   "side": "west",
+   "name": "next_a",
+   "box": [
+    133,
+    -986,
+    583,
+    370
+   ],
+   "x": -4.87,
+   "yf": 35.81,
+   "w": 10.47
+  },
+  {
+   "side": "west",
+   "name": "lamp",
+   "box": [
+    72,
+    36,
+    106,
+    388
+   ],
+   "x": -6.31,
+   "yf": 35.2,
+   "w": 0.8
+  },
+  {
+   "side": "west",
+   "name": "fill_barrier",
+   "box": [
+    198,
+    899,
+    331,
+    959
+   ],
+   "x": -3.36,
+   "yf": 16.4,
+   "w": 3.1
+  },
+  {
+   "side": "west",
+   "name": "fill_crates",
+   "box": [
+    106,
+    578,
+    226,
+    691
+   ],
+   "x": -5.51,
+   "yf": 25.21,
+   "w": 2.8
+  },
+  {
+   "side": "west",
+   "name": "fill_dumpster",
+   "box": [
+    246,
+    576,
+    331,
+    709
+   ],
+   "x": -2.26,
+   "yf": 24.62,
+   "w": 2.0
+  },
+  {
+   "side": "west",
+   "name": "fill_barrier",
+   "box": [
+    413,
+    822,
+    546,
+    882
+   ],
+   "x": 1.64,
+   "yf": 18.94,
+   "w": 3.1
+  },
+  {
+   "side": "west",
+   "name": "fill_drum",
+   "box": [
+    351,
+    652,
+    381,
+    714
+   ],
+   "x": 0.2,
+   "yf": 24.46,
+   "w": 0.7
+  },
+  {
+   "side": "east",
+   "name": "next_a",
+   "box": [
+    2790,
+    -845,
+    3233,
+    369
+   ],
+   "x": 57.02,
+   "yf": 35.82,
+   "w": 10.33
+  },
+  {
+   "side": "east",
+   "name": "lamp",
+   "box": [
+    2719,
+    36,
+    2754,
+    388
+   ],
+   "x": 55.39,
+   "yf": 35.2,
+   "w": 0.8
+  },
+  {
+   "side": "east",
+   "name": "fill_planter",
+   "box": [
+    2891,
+    857,
+    2968,
+    963
+   ],
+   "x": 59.37,
+   "yf": 16.26,
+   "w": 1.8
+  },
+  {
+   "side": "east",
+   "name": "fill_crates",
+   "box": [
+    2996,
+    642,
+    3116,
+    756
+   ],
+   "x": 61.83,
+   "yf": 23.09,
+   "w": 2.8
+  },
+  {
+   "side": "east",
+   "name": "fill_dumpster",
+   "box": [
+    3145,
+    552,
+    3230,
+    685
+   ],
+   "x": 65.29,
+   "yf": 25.41,
+   "w": 2.0
+  },
+  {
+   "side": "east",
+   "name": "fill_planter",
+   "box": [
+    2798,
+    894,
+    2876,
+    1000
+   ],
+   "x": 57.23,
+   "yf": 15.02,
+   "w": 1.8
+  },
+  {
+   "side": "east",
+   "name": "fill_drum",
+   "box": [
+    2751,
+    852,
+    2781,
+    914
+   ],
+   "x": 56.11,
+   "yf": 17.87,
+   "w": 0.7
+  },
+  {
+   "side": "east",
+   "name": "fill_drum",
+   "box": [
+    2909,
+    771,
+    2939,
+    833
+   ],
+   "x": 59.79,
+   "yf": 20.53,
+   "w": 0.7
+  }
+ ],
+ "refused": [
+  {
+   "side": "west",
+   "name": "next_b"
+  },
+  {
+   "side": "west",
+   "name": "car"
+  },
+  {
+   "side": "west",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "west",
+   "name": "fill_planter"
+  },
+  {
+   "side": "west",
+   "name": "fill_planter"
+  },
+  {
+   "side": "west",
+   "name": "fill_bench"
+  },
+  {
+   "side": "west",
+   "name": "fill_planter"
+  },
+  {
+   "side": "west",
+   "name": "near_row"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_bench"
+  },
+  {
+   "side": "west",
+   "name": "fill_bench"
+  },
+  {
+   "side": "west",
+   "name": "fill_bench"
+  },
+  {
+   "side": "west",
+   "name": "fill_planter"
+  },
+  {
+   "side": "west",
+   "name": "fill_dumpster"
+  },
+  {
+   "side": "west",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "west",
+   "name": "fill_drum"
+  },
+  {
+   "side": "west",
+   "name": "fill_cart"
+  },
+  {
+   "side": "west",
+   "name": "fill_dumpster"
+  },
+  {
+   "side": "west",
+   "name": "fill_bench"
+  },
+  {
+   "side": "west",
+   "name": "fill_dumpster"
+  },
+  {
+   "side": "west",
+   "name": "fill_bench"
+  },
+  {
+   "side": "west",
+   "name": "fill_barrier"
+  },
+  {
+   "side": "west",
+   "name": "fill_planter"
+  },
+  {
+   "side": "west",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "west",
+   "name": "fill_cart"
+  },
+  {
+   "side": "west",
+   "name": "fill_bench"
+  },
+  {
+   "side": "west",
+   "name": "fill_bench"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_bench"
+  },
+  {
+   "side": "west",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "west",
+   "name": "fill_barrier"
+  },
+  {
+   "side": "west",
+   "name": "fill_cart"
+  },
+  {
+   "side": "west",
+   "name": "fill_cart"
+  },
+  {
+   "side": "west",
+   "name": "fill_drum"
+  },
+  {
+   "side": "west",
+   "name": "fill_bench"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_cart"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_bench"
+  },
+  {
+   "side": "west",
+   "name": "fill_dumpster"
+  },
+  {
+   "side": "west",
+   "name": "fill_bench"
+  },
+  {
+   "side": "west",
+   "name": "fill_cart"
+  },
+  {
+   "side": "west",
+   "name": "fill_drum"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_dumpster"
+  },
+  {
+   "side": "west",
+   "name": "fill_barrier"
+  },
+  {
+   "side": "west",
+   "name": "fill_cart"
+  },
+  {
+   "side": "west",
+   "name": "fill_planter"
+  },
+  {
+   "side": "west",
+   "name": "fill_bench"
+  },
+  {
+   "side": "west",
+   "name": "fill_dumpster"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_drum"
+  },
+  {
+   "side": "west",
+   "name": "fill_barrier"
+  },
+  {
+   "side": "west",
+   "name": "fill_bench"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_barrier"
+  },
+  {
+   "side": "west",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "west",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "west",
+   "name": "fill_drum"
+  },
+  {
+   "side": "west",
+   "name": "fill_dumpster"
+  },
+  {
+   "side": "west",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "east",
+   "name": "next_b"
+  },
+  {
+   "side": "east",
+   "name": "car"
+  },
+  {
+   "side": "east",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "east",
+   "name": "near_row"
+  },
+  {
+   "side": "east",
+   "name": "fill_barrier"
+  },
+  {
+   "side": "east",
+   "name": "fill_planter"
+  },
+  {
+   "side": "east",
+   "name": "fill_dumpster"
+  },
+  {
+   "side": "east",
+   "name": "fill_dumpster"
+  },
+  {
+   "side": "east",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "east",
+   "name": "fill_bench"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_wreck"
+  },
+  {
+   "side": "east",
+   "name": "fill_drum"
+  },
+  {
+   "side": "east",
+   "name": "fill_barrier"
+  },
+  {
+   "side": "east",
+   "name": "fill_planter"
+  }
+ ],
+ "lamps": [
+  [
+   -5.9144336148235475,
+   35.400000000000006,
+   8.8
+  ],
+  [
+   55.786067484949264,
+   35.400000000000006,
+   8.8
+  ]
+ ],
+ "fires": [],
+ "outlines": [
+  [
+   131,
+   0,
+   585,
+   375
+  ],
+  [
+   13,
+   0,
+   165,
+   389
+  ],
+  [
+   199,
+   900,
+   331,
+   959
+  ],
+  [
+   107,
+   574,
+   225,
+   692
+  ],
+  [
+   242,
+   578,
+   335,
+   710
+  ],
+  [
+   413,
+   812,
+   545,
+   882
+  ],
+  [
+   352,
+   655,
+   380,
+   714
+  ],
+  [
+   2787,
+   0,
+   3235,
+   374
+  ],
+  [
+   2661,
+   0,
+   2813,
+   389
+  ],
+  [
+   2894,
+   841,
+   2964,
+   963
+  ],
+  [
+   3000,
+   661,
+   3112,
+   756
+  ],
+  [
+   3143,
+   557,
+   3232,
+   686
+  ],
+  [
+   2802,
+   879,
+   2872,
+   1001
+  ],
+  [
+   2752,
+   856,
+   2780,
+   915
+  ],
+  [
+   2910,
+   775,
+   2938,
+   834
+  ]
+ ],
+ "renders": {
+  "day": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/church_day_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/church_day_1.png"
+  ],
+  "night": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/church_night_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/church_night_1.png"
+  ]
+ }
+}

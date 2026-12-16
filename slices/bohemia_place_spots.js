@@ -46,7 +46,10 @@
   var SOLID = {};
   function solidOf(p) {   /* a piece kept to its own opaque pixels (a crop out of a group carries its neighbours' soft shadows) */
     if (SOLID[p]) return SOLID[p]; var P = PIECE[p], im = IM[P.src], r = P.r, c = document.createElement('canvas'); c.width = r[2]; c.height = r[3];
-    var g = c.getContext('2d'); g.drawImage(im, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]);
+    /* SPEED ONE 12/15 (ask rows 1221, 1227; rule 662(g)): MEASURED, the town's first frames on the laptop with the canvas on a GPU: this
+       read waited 349 ms for the whole GPU queue (getImageData of a canvas the GPU draws). A canvas held in memory reads at once: the
+       same pixels. window.__SPOTS_READ_ON_THE_GPU: the old way */
+    var g = window.__SPOTS_READ_ON_THE_GPU ? c.getContext('2d') : c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]);
     try { var d = g.getImageData(0, 0, r[2], r[3]), a = d.data; for (var i = 3; i < a.length; i += 4) if (a[i] < P.solid) a[i] = 0; g.putImageData(d, 0, 0); } catch (e) {}
     return (SOLID[p] = c);
   }

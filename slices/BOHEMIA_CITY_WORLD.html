@@ -28832,6 +28832,38 @@ function mapDepthGhost(slot, iw, ih, mk, cw, ch, st){
 /* the share of the drawn frame's own box the covered cells take (the body's rectangle on its sheet, laid by rigBlit), else the
    whole box's: never read back, only to say whether his outline could be at stake */
 window.MAP_DEPTH_CORE = null;
+/* ==== __A_MAN_S_COVER_IS_READ_ONCE__ (SPEED ONE 12/15/26, ask rows 1221, 1222, 1227; VAMILY rules 400, 529, 662(a); Paolo 12/15: 'i want
+   this shit to feel like 60 fps this shit is wayy to choppy man!!!'). MEASURED (tools/bohemia_speed_one_measure.js, his late save, the
+   laptop 1920 x 1080 with the canvas on a GPU, 10 s of a finger dragging the map): 27 frames a second, the page's thread busy 88 in 100,
+   30.7 ms of its own work a frame; a trace put 3.4 s of the 10 in mapDepthBlit (the walkers drawn in depth with the painting), 1.2 s of
+   it in mapDepthCoversRow alone: every covered man's cells read point by point on EVERY frame, though a drag moves him and the painting
+   together and nothing in front of him changed. What a man's cells say depends only on where he stands against the painting (his feet's
+   depth and block, his box measured from the painting's own corner, the zoom, the device pixels), on the painting's depth and on the
+   close tiles under his box; so the answer is kept by exactly those (the box to a thousandth of a device pixel, its whole-pixel offset
+   too, each tile under him by its own identity) and read again only when one of them changes: a man walking, a new tile landing, a
+   zoom. The houses up close are asked as ever (their grid is the glass's, rebuilt every draw). THE SAME ANSWERS: a kept answer is the
+   one the same inputs gave. window.__DEPTH_EVERY_FRAME: the old way (every man read every frame). ==== */
+var MAP_DEPTH_CC = { m: new Map(), max: 600, hit: 0, miss: 0, skip: 0, ids: typeof WeakMap === 'function' ? new WeakMap() : null, n: 0 };
+function mapDepthIdOf(o){ var I = MAP_DEPTH_CC.ids; if (!o || !I) return 0; var v = I.get(o); if (!v) { v = ++MAP_DEPTH_CC.n; I.set(o, v); } return v; }
+/* the key of a man's cover, or null when it cannot be kept (the houses up close drawn this frame) */
+function mapDepthCcKey(R, X0, Y0, W, H, dpr){
+  if (window.__DEPTH_EVERY_FRAME) return null;
+  try { if (window.BohemiaMapHouses && BohemiaMapHouses.last && BohemiaMapHouses.last.drew > 0) { MAP_DEPTH_CC.skip++; return null; } } catch (_e) { return null; }
+  var ox = MAP_DEPTH.ox * dpr, oy = MAP_DEPTH.oy * dpr, f3 = function (v){ return Math.round(v * 1000); };
+  var ts = 'p';
+  if (VBT.onGlass && VBT.NT && VBT.frame) {   /* the close tiles under his box, each by its own identity (or none) */
+    var half = TW / 2, hh = TH / 2, bxs = [], bys = [];
+    [[X0, Y0], [X0 + W, Y0], [X0, Y0 + H], [X0 + W, Y0 + H]].forEach(function (q){ var a = (q[0] / dpr - MAP_DEPTH.ox) / half, b = (q[1] / dpr - MAP_DEPTH.oy) / hh; bxs.push((a + b) / 2); bys.push((b - a) / 2); });
+    var tx0 = Math.floor(Math.min.apply(null, bxs) / VB_TILE) - 1, tx1 = Math.floor(Math.max.apply(null, bxs) / VB_TILE) + 1, ty0 = Math.floor(Math.min.apply(null, bys) / VB_TILE) - 1, ty1 = Math.floor(Math.max.apply(null, bys) / VB_TILE) + 1;
+    if ((tx1 - tx0 + 1) * (ty1 - ty0 + 1) > 64) return null;
+    ts = 't';
+    for (var ty = ty0; ty <= ty1; ty++) for (var tx = tx0; tx <= tx1; tx++) { var T = (tx >= 0 && ty >= 0 && tx < VBT.NT && ty < VBT.NT) ? VBT.onGlass[ty * VBT.NT + tx] : null; ts += ',' + (T && T.dep ? mapDepthIdOf(T) : 0); }
+  }
+  return R.d + '|' + R.cx + '|' + R.cy + '|' + f3(X0 - ox) + '|' + f3(Y0 - oy) + '|' + f3(X0 - Math.floor(X0)) + '|' + f3(Y0 - Math.floor(Y0)) + '|' + f3(W) + '|' + f3(H) + '|' + dpr + '|' + TW + '|' + TH + '|' + MAP_DEPTH.eps
+    + '|' + mapDepthIdOf(VBC.dep) + ':' + (VBC.S || VB_CS) + ':' + VBC.P + ':' + (VBC.PAD != null ? VBC.PAD : VB_CPAD) + '|' + ts;
+}
+function mapDepthCcPut(k, v){ var C = MAP_DEPTH_CC; C.m.set(k, v); if (C.m.size > C.max) C.m.delete(C.m.keys().next().value); }
+/* ==== /__A_MAN_S_COVER_IS_READ_ONCE__ ==== */
 function mapDepthBlit(draw, x, y, w, h, noGhost){
   if (MAP_DEPTH.one) { draw(); return 0; }   /* __A_CART_IS_NEVER_PUSHED_BY_NOBODY__: a piece of a thing already being cut as one (a cart and its men) */
   var R = MAP_DEPTH.ref;
@@ -28840,8 +28872,20 @@ function mapDepthBlit(draw, x, y, w, h, noGhost){
   var m = g.getTransform(), dpr = (typeof CV_DPR === 'number' && CV_DPR) || 1;
   if (m.b || m.c) { draw(); return 0; }
   var X0 = m.a * x + m.e, Y0 = m.d * y + m.f, W = m.a * w, H = m.d * h, any = false;
-  for (var j = 0; j <= 8 && !any; j++) for (var i = 0; i <= 4 && !any; i++) if (mapDepthCovers((X0 + W * i / 4) / dpr, (Y0 + H * j / 8) / dpr, R)) any = true;
-  if (!any) { draw(); MAP_DEPTH.open++; return 0; }
+  var ccK = mapDepthCcKey(R, X0, Y0, W, H, dpr), ccV = ccK ? MAP_DEPTH_CC.m.get(ccK) : null;   /* __A_MAN_S_COVER_IS_READ_ONCE__ */
+  if (ccV && window.__DEPTH_CC_VERIFY) {   /* a checker's switch: every kept answer read again where it is used; a difference is counted (MAP_DEPTH_CC.bad) */
+    var vAny = false; for (var vj = 0; vj <= 8 && !vAny; vj++) for (var vi = 0; vi <= 4 && !vAny; vi++) if (mapDepthCovers((X0 + W * vi / 4) / dpr, (Y0 + H * vj / 8) / dpr, R)) vAny = true;
+    var vix = Math.floor(X0), viy = Math.floor(Y0), vst = Math.max(1, Math.round(dpr)), vcw = Math.ceil((Math.ceil(X0 + W) - vix + 1) / vst), vch = Math.ceil((Math.ceil(Y0 + H) - viy + 1) / vst), vCC = new Uint8Array(vcw * vch), vnc = 0;
+    if (vAny) for (var vy = 0; vy < vch; vy++) vnc += mapDepthCoversRow(vix, vst, dpr, vcw, (viy + vy * vst + vst / 2) / dpr, R, vCC, vy * vcw);
+    MAP_DEPTH_CC.verified = (MAP_DEPTH_CC.verified | 0) + 1;
+    if ((!!ccV.open) !== !vAny || (!ccV.open && (ccV.nc !== vnc || ccV.cc.some(function (v, q){ return v !== vCC[q]; })))) MAP_DEPTH_CC.bad = (MAP_DEPTH_CC.bad | 0) + 1;
+  }
+  if (ccV) { MAP_DEPTH_CC.hit++; MAP_DEPTH_CC.m.delete(ccK); MAP_DEPTH_CC.m.set(ccK, ccV); if (ccV.open) { draw(); MAP_DEPTH.open++; return 0; } }
+  else {
+    if (ccK) MAP_DEPTH_CC.miss++;
+    for (var j = 0; j <= 8 && !any; j++) for (var i = 0; i <= 4 && !any; i++) if (mapDepthCovers((X0 + W * i / 4) / dpr, (Y0 + H * j / 8) / dpr, R)) any = true;
+    if (!any) { if (ccK) mapDepthCcPut(ccK, { open: true }); draw(); MAP_DEPTH.open++; return 0; }
+  }
   var ix = Math.floor(X0), iy = Math.floor(Y0), iw = Math.ceil(X0 + W) - ix + 1, ih = Math.ceil(Y0 + H) - iy + 1;
   if (iw <= 0 || ih <= 0 || iw > 2048 || ih > 2048) { draw(); return 0; }
   /* read a CSS pixel at a time (dpr device pixels a side): which cells stand in front of him, tested at the same points as ever.
@@ -28849,11 +28893,16 @@ function mapDepthBlit(draw, x, y, w, h, noGhost){
      than his feet (its ground's b plus twice its lift past his depth), and nothing painted stands taller than the tallest lift in
      the painting and the close tiles on the glass, so every row above that line is open; the houses up close are asked as ever */
   var st = Math.max(1, Math.round(dpr)), cw = Math.ceil(iw / st), ch = Math.ceil(ih / st), nc = 0;
-  var CC = MAP_DEPTH.cells && MAP_DEPTH.cells.length >= cw * ch ? MAP_DEPTH.cells : (MAP_DEPTH.cells = new Uint8Array(Math.max(cw * ch, 4096)));
-  var yCut = mapDepthOpenAbove(R);
-  for (var cy = 0; cy < ch; cy++) {
-    if ((iy + cy * st + st / 2) / dpr <= yCut) { for (var cx0 = 0; cx0 < cw; cx0++) CC[cy * cw + cx0] = 0; MAP_DEPTH.rowsOpen = (MAP_DEPTH.rowsOpen | 0) + 1; continue; }
-    nc += mapDepthCoversRow(ix, st, dpr, cw, (iy + cy * st + st / 2) / dpr, R, CC, cy * cw); }
+  var CC;
+  if (ccV && ccV.cc && ccV.cc.length === cw * ch) { CC = ccV.cc; nc = ccV.nc; }   /* __A_MAN_S_COVER_IS_READ_ONCE__: kept, the same inputs */
+  else {
+    CC = MAP_DEPTH.cells && MAP_DEPTH.cells.length >= cw * ch ? MAP_DEPTH.cells : (MAP_DEPTH.cells = new Uint8Array(Math.max(cw * ch, 4096)));
+    var yCut = mapDepthOpenAbove(R);
+    for (var cy = 0; cy < ch; cy++) {
+      if ((iy + cy * st + st / 2) / dpr <= yCut) { for (var cx0 = 0; cx0 < cw; cx0++) CC[cy * cw + cx0] = 0; MAP_DEPTH.rowsOpen = (MAP_DEPTH.rowsOpen | 0) + 1; continue; }
+      nc += mapDepthCoversRow(ix, st, dpr, cw, (iy + cy * st + st / 2) / dpr, R, CC, cy * cw); }
+    if (ccK) mapDepthCcPut(ccK, { cc: CC.slice(0, cw * ch), nc: nc });
+  }
   var you = MAP_DEPTH.youDrawing === true;
   /* WHERE A READ-BACK IS SLOW (a GPU draws this canvas: every phone; measured on this box with the GPU on, 300 ms a frame for his
      two reads on the phone-shaped CPU), NOTHING IS READ BACK: he and any man whose outline may show are cut like the rest, and the

@@ -1,0 +1,507 @@
+{
+ "name": "Colorful",
+ "slug": "colorful",
+ "seed": 9901,
+ "placed": [
+  {
+   "side": "west",
+   "name": "tent_a",
+   "box": [
+    42,
+    54,
+    180,
+    258
+   ],
+   "x": -6.99,
+   "yf": 39.5,
+   "w": 3.2
+  },
+  {
+   "side": "west",
+   "name": "tent_b",
+   "box": [
+    361,
+    14,
+    490,
+    218
+   ],
+   "x": 0.44,
+   "yf": 40.8,
+   "w": 3.0
+  },
+  {
+   "side": "west",
+   "name": "tent_c",
+   "box": [
+    37,
+    585,
+    165,
+    789
+   ],
+   "x": -7.13,
+   "yf": 22.0,
+   "w": 3.0
+  },
+  {
+   "side": "west",
+   "name": "fill_tyres",
+   "box": [
+    376,
+    588,
+    453,
+    681
+   ],
+   "x": 0.77,
+   "yf": 25.56,
+   "w": 1.8
+  },
+  {
+   "side": "west",
+   "name": "fill_cart",
+   "box": [
+    223,
+    582,
+    271,
+    667
+   ],
+   "x": -2.77,
+   "yf": 26.01,
+   "w": 1.1
+  },
+  {
+   "side": "west",
+   "name": "fill_laundry",
+   "box": [
+    300,
+    885,
+    480,
+    980
+   ],
+   "x": -1.0,
+   "yf": 15.71,
+   "w": 4.2
+  },
+  {
+   "side": "west",
+   "name": "fill_laundry",
+   "box": [
+    27,
+    888,
+    207,
+    983
+   ],
+   "x": -7.35,
+   "yf": 15.59,
+   "w": 4.2
+  },
+  {
+   "side": "west",
+   "name": "fill_crates",
+   "box": [
+    416,
+    748,
+    536,
+    862
+   ],
+   "x": 1.7,
+   "yf": 19.58,
+   "w": 2.8
+  },
+  {
+   "side": "west",
+   "name": "fill_cart",
+   "box": [
+    340,
+    748,
+    387,
+    833
+   ],
+   "x": -0.07,
+   "yf": 20.55,
+   "w": 1.1
+  },
+  {
+   "side": "west",
+   "name": "fill_cart",
+   "box": [
+    505,
+    961,
+    552,
+    1046
+   ],
+   "x": 3.78,
+   "yf": 13.54,
+   "w": 1.1
+  },
+  {
+   "side": "east",
+   "name": "tent_a",
+   "box": [
+    2833,
+    54,
+    2970,
+    258
+   ],
+   "x": 58.03,
+   "yf": 39.5,
+   "w": 3.2
+  },
+  {
+   "side": "east",
+   "name": "tent_b",
+   "box": [
+    3072,
+    14,
+    3201,
+    218
+   ],
+   "x": 63.6,
+   "yf": 40.8,
+   "w": 3.0
+  },
+  {
+   "side": "east",
+   "name": "tent_c",
+   "box": [
+    2751,
+    585,
+    2880,
+    789
+   ],
+   "x": 56.13,
+   "yf": 22.0,
+   "w": 3.0
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres",
+   "box": [
+    2926,
+    748,
+    3004,
+    841
+   ],
+   "x": 60.21,
+   "yf": 20.29,
+   "w": 1.8
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres",
+   "box": [
+    2869,
+    896,
+    2946,
+    990
+   ],
+   "x": 58.87,
+   "yf": 15.39,
+   "w": 1.8
+  },
+  {
+   "side": "east",
+   "name": "fill_tent",
+   "box": [
+    3067,
+    809,
+    3195,
+    1005
+   ],
+   "x": 63.48,
+   "yf": 14.89,
+   "w": 3.0
+  },
+  {
+   "side": "east",
+   "name": "fill_cart",
+   "box": [
+    2942,
+    569,
+    2990,
+    654
+   ],
+   "x": 60.58,
+   "yf": 26.43,
+   "w": 1.1
+  },
+  {
+   "side": "east",
+   "name": "fill_laundry",
+   "box": [
+    2672,
+    959,
+    2852,
+    1054
+   ],
+   "x": 54.27,
+   "yf": 13.27,
+   "w": 4.2
+  },
+  {
+   "side": "east",
+   "name": "fill_cart",
+   "box": [
+    2791,
+    809,
+    2838,
+    894
+   ],
+   "x": 57.06,
+   "yf": 18.54,
+   "w": 1.1
+  },
+  {
+   "side": "east",
+   "name": "fill_tyres",
+   "box": [
+    2689,
+    815,
+    2767,
+    908
+   ],
+   "x": 54.68,
+   "yf": 18.06,
+   "w": 1.8
+  }
+ ],
+ "refused": [
+  {
+   "side": "west",
+   "name": "fill_shack"
+  },
+  {
+   "side": "west",
+   "name": "near_tent"
+  },
+  {
+   "side": "west",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "west",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_drums"
+  },
+  {
+   "side": "west",
+   "name": "fill_tent"
+  },
+  {
+   "side": "east",
+   "name": "fill_tent"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "near_tent"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_shack"
+  },
+  {
+   "side": "east",
+   "name": "fill_crates"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_shack"
+  },
+  {
+   "side": "east",
+   "name": "fill_tent"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  },
+  {
+   "side": "east",
+   "name": "fill_tent"
+  },
+  {
+   "side": "east",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_shack"
+  },
+  {
+   "side": "east",
+   "name": "fill_drums"
+  }
+ ],
+ "lamps": [],
+ "fires": [],
+ "outlines": [
+  [
+   42,
+   116,
+   180,
+   258
+  ],
+  [
+   361,
+   74,
+   491,
+   219
+  ],
+  [
+   36,
+   649,
+   166,
+   789
+  ],
+  [
+   381,
+   602,
+   447,
+   681
+  ],
+  [
+   222,
+   586,
+   272,
+   668
+  ],
+  [
+   302,
+   892,
+   495,
+   982
+  ],
+  [
+   29,
+   895,
+   205,
+   985
+  ],
+  [
+   416,
+   748,
+   536,
+   863
+  ],
+  [
+   339,
+   750,
+   388,
+   833
+  ],
+  [
+   505,
+   976,
+   552,
+   1046
+  ],
+  [
+   2833,
+   109,
+   2971,
+   258
+  ],
+  [
+   3071,
+   77,
+   3201,
+   219
+  ],
+  [
+   2751,
+   650,
+   2881,
+   789
+  ],
+  [
+   2932,
+   761,
+   2998,
+   841
+  ],
+  [
+   2873,
+   910,
+   2942,
+   990
+  ],
+  [
+   3070,
+   877,
+   3192,
+   1005
+  ],
+  [
+   2951,
+   572,
+   2981,
+   655
+  ],
+  [
+   2674,
+   966,
+   2850,
+   1056
+  ],
+  [
+   2792,
+   809,
+   2837,
+   894
+  ],
+  [
+   2696,
+   827,
+   2760,
+   909
+  ]
+ ],
+ "renders": {
+  "day": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/colorful_day_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/colorful_day_1.png"
+  ],
+  "night": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/colorful_night_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/colorful_night_1.png"
+  ]
+ }
+}

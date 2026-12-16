@@ -1,0 +1,533 @@
+{
+ "name": "Homeless",
+ "slug": "homeless",
+ "seed": 1593,
+ "placed": [
+  {
+   "side": "west",
+   "name": "tarp_a",
+   "box": [
+    203,
+    77,
+    344,
+    273
+   ],
+   "x": -3.26,
+   "yf": 39.0,
+   "w": 3.31
+  },
+  {
+   "side": "west",
+   "name": "tent_a",
+   "box": [
+    369,
+    20,
+    498,
+    224
+   ],
+   "x": 0.63,
+   "yf": 40.6,
+   "w": 3.0
+  },
+  {
+   "side": "west",
+   "name": "tarp_b",
+   "box": [
+    307,
+    593,
+    433,
+    789
+   ],
+   "x": -0.83,
+   "yf": 22.0,
+   "w": 2.94
+  },
+  {
+   "side": "west",
+   "name": "fill_rubble",
+   "box": [
+    400,
+    832,
+    529,
+    948
+   ],
+   "x": 1.34,
+   "yf": 16.75,
+   "w": 3.0
+  },
+  {
+   "side": "west",
+   "name": "fill_crates",
+   "box": [
+    127,
+    898,
+    247,
+    1012
+   ],
+   "x": -5.02,
+   "yf": 14.64,
+   "w": 2.8
+  },
+  {
+   "side": "west",
+   "name": "fill_cart",
+   "box": [
+    287,
+    875,
+    335,
+    960
+   ],
+   "x": -1.29,
+   "yf": 16.35,
+   "w": 1.1
+  },
+  {
+   "side": "west",
+   "name": "fill_drum",
+   "box": [
+    222,
+    746,
+    252,
+    808
+   ],
+   "x": -2.8,
+   "yf": 21.38,
+   "w": 0.7
+  },
+  {
+   "side": "west",
+   "name": "fill_cart",
+   "box": [
+    455,
+    584,
+    502,
+    669
+   ],
+   "x": 2.61,
+   "yf": 25.94,
+   "w": 1.1
+  },
+  {
+   "side": "west",
+   "name": "fill_drum",
+   "box": [
+    477,
+    698,
+    507,
+    760
+   ],
+   "x": 3.14,
+   "yf": 22.96,
+   "w": 0.7
+  },
+  {
+   "side": "west",
+   "name": "fill_drum",
+   "box": [
+    521,
+    589,
+    552,
+    651
+   ],
+   "x": 4.17,
+   "yf": 26.55,
+   "w": 0.7
+  },
+  {
+   "side": "east",
+   "name": "tarp_a",
+   "box": [
+    2853,
+    77,
+    2998,
+    273
+   ],
+   "x": 58.5,
+   "yf": 39.0,
+   "w": 3.37
+  },
+  {
+   "side": "east",
+   "name": "tent_a",
+   "box": [
+    3046,
+    20,
+    3174,
+    224
+   ],
+   "x": 62.99,
+   "yf": 40.6,
+   "w": 3.0
+  },
+  {
+   "side": "east",
+   "name": "tarp_b",
+   "box": [
+    2852,
+    593,
+    2955,
+    789
+   ],
+   "x": 58.46,
+   "yf": 22.0,
+   "w": 2.42
+  },
+  {
+   "side": "east",
+   "name": "fill_laundry",
+   "box": [
+    3037,
+    821,
+    3217,
+    916
+   ],
+   "x": 62.77,
+   "yf": 17.82,
+   "w": 4.2
+  },
+  {
+   "side": "east",
+   "name": "fill_cart",
+   "box": [
+    2826,
+    888,
+    2873,
+    973
+   ],
+   "x": 57.86,
+   "yf": 15.93,
+   "w": 1.1
+  },
+  {
+   "side": "east",
+   "name": "fill_cart",
+   "box": [
+    2712,
+    238,
+    2759,
+    323
+   ],
+   "x": 55.2,
+   "yf": 37.35,
+   "w": 1.1
+  },
+  {
+   "side": "east",
+   "name": "fill_drum",
+   "box": [
+    3154,
+    716,
+    3184,
+    778
+   ],
+   "x": 65.51,
+   "yf": 22.36,
+   "w": 0.7
+  },
+  {
+   "side": "east",
+   "name": "fill_drum",
+   "box": [
+    2768,
+    986,
+    2798,
+    1048
+   ],
+   "x": 56.52,
+   "yf": 13.47,
+   "w": 0.7
+  },
+  {
+   "side": "east",
+   "name": "fill_cart",
+   "box": [
+    2749,
+    667,
+    2796,
+    752
+   ],
+   "x": 56.07,
+   "yf": 23.23,
+   "w": 1.1
+  },
+  {
+   "side": "east",
+   "name": "fill_drum",
+   "box": [
+    2778,
+    794,
+    2808,
+    856
+   ],
+   "x": 56.76,
+   "yf": 19.77,
+   "w": 0.7
+  }
+ ],
+ "refused": [
+  {
+   "side": "west",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "west",
+   "name": "near_tarp"
+  },
+  {
+   "side": "west",
+   "name": "fill_drum"
+  },
+  {
+   "side": "west",
+   "name": "fill_tent"
+  },
+  {
+   "side": "west",
+   "name": "fill_shack"
+  },
+  {
+   "side": "west",
+   "name": "fill_tent"
+  },
+  {
+   "side": "west",
+   "name": "fill_cart"
+  },
+  {
+   "side": "west",
+   "name": "fill_cart"
+  },
+  {
+   "side": "west",
+   "name": "fill_cart"
+  },
+  {
+   "side": "west",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "west",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_tent"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_tent"
+  },
+  {
+   "side": "west",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "west",
+   "name": "fill_crates"
+  },
+  {
+   "side": "west",
+   "name": "fill_drum"
+  },
+  {
+   "side": "west",
+   "name": "fill_tent"
+  },
+  {
+   "side": "west",
+   "name": "fill_cart"
+  },
+  {
+   "side": "west",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "west",
+   "name": "fill_cart"
+  },
+  {
+   "side": "east",
+   "name": "fill_rubble"
+  },
+  {
+   "side": "east",
+   "name": "fill_tent"
+  },
+  {
+   "side": "east",
+   "name": "fill_laundry"
+  },
+  {
+   "side": "east",
+   "name": "near_tarp"
+  },
+  {
+   "side": "east",
+   "name": "fill_tent"
+  },
+  {
+   "side": "east",
+   "name": "fill_shack"
+  },
+  {
+   "side": "east",
+   "name": "fill_tent"
+  }
+ ],
+ "lamps": [],
+ "fires": [],
+ "outlines": [
+  [
+   189,
+   86,
+   358,
+   282
+  ],
+  [
+   369,
+   96,
+   499,
+   225
+  ],
+  [
+   293,
+   602,
+   447,
+   798
+  ],
+  [
+   414,
+   818,
+   514,
+   949
+  ],
+  [
+   218,
+   925,
+   245,
+   971
+  ],
+  [
+   129,
+   902,
+   209,
+   1013
+  ],
+  [
+   289,
+   875,
+   333,
+   961
+  ],
+  [
+   223,
+   749,
+   251,
+   808
+  ],
+  [
+   453,
+   594,
+   503,
+   670
+  ],
+  [
+   478,
+   701,
+   506,
+   760
+  ],
+  [
+   522,
+   592,
+   550,
+   651
+  ],
+  [
+   2839,
+   86,
+   3011,
+   282
+  ],
+  [
+   3045,
+   91,
+   3175,
+   225
+  ],
+  [
+   2838,
+   602,
+   2969,
+   798
+  ],
+  [
+   3038,
+   828,
+   3215,
+   918
+  ],
+  [
+   2825,
+   898,
+   2874,
+   973
+  ],
+  [
+   2710,
+   245,
+   2761,
+   324
+  ],
+  [
+   3155,
+   719,
+   3183,
+   778
+  ],
+  [
+   2769,
+   989,
+   2797,
+   1048
+  ],
+  [
+   2748,
+   679,
+   2797,
+   752
+  ],
+  [
+   2779,
+   798,
+   2807,
+   857
+  ]
+ ],
+ "renders": {
+  "day": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/homeless_day_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/homeless_day_1.png"
+  ],
+  "night": [
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/homeless_night_0.png",
+   "/home/user/bohemia/records/target/wide_two/goes_on/render/homeless_night_1.png"
+  ]
+ }
+}
