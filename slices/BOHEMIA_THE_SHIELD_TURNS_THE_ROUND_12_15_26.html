@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-sound="shield_save">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The shield turns the round</title>
+<!-- BOHEMIA -- A SHOT IS FELT: THE SHIELD TURNS THE ROUND (GUNS ONE 12/15/26; VAMILY rule 663(a), rule 580; ask row 1230; Paolo 12/15:
+     'IF MFS ARE SHOOTING AT ME AND I HAVE A SHIELD AND IT MISSES ITS BC OF MY SHIELD FUCK IT I WANT TO SEE AN ANIMATION OF THE SHIELD SAVING
+     SOMEONE FROM GETTING SHOT WITH A BULLET TYPE SHIT MAN').
+     The VOTE card's page (rule 580: the shield's hit sounds and look get cards). The picture is the real fight off his late save, his own man
+     YOU behind his car door, the frame after a round it turned (tools/bohemia_guns_one_the_save_on_his_glass.js, the fight's own canvas, the
+     phone held upright, at the board's own zoom): the hole it left is on the door. Over it the strike plays at the frame rate the game draws
+     it (the same flash, sparks and numbers as saveMarks in slices/BOHEMIA_FIGHT.html: this box renders the fight at seven frames a second,
+     a phone at sixty), on the 120 BPM beat, with the game's own sounds (engine/bohemia_guns_heard.js, engine/bohemia_bullet_lands.js, the
+     round into the shield by what it is made of). Record: records/BOHEMIA_GUNS_ONE_A_SHOT_IS_FELT_12_15_26.md -->
+<style>
+:root{--bg:#0d0c0a;--ink:#e8dcc0;--dim:#9a8f78;--hot:#f0b04a;--line:#2a2620}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 ui-monospace,Menlo,Consolas,monospace}
+main{max-width:720px;margin:0 auto;padding:16px 16px 32px}
+h1{font-size:17px;letter-spacing:2px;margin:0 0 6px}
+p{margin:6px 0 12px;color:var(--dim)}
+#tape{display:block;width:100%;max-width:560px;aspect-ratio:221/191;margin:10px auto;image-rendering:pixelated;background:#000;border:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+button{flex:1 1 200px;min-height:54px;background:#16140f;color:var(--ink);border:1px solid var(--line);border-radius:6px;font:inherit;letter-spacing:1px;padding:8px;text-align:left}
+button small{display:block;color:var(--dim);letter-spacing:0;font-size:12px;margin-top:2px}
+button.on{border-color:var(--hot)}
+button.stop{flex:1 1 100%;min-height:44px;color:var(--dim);text-align:center}
+#say{min-height:44px;color:var(--hot);padding:8px 0 4px;border-top:1px solid var(--line);margin-top:10px}
+@media (min-width:1200px){main{max-width:1600px;display:grid;grid-template-columns:minmax(0,1fr) 460px;gap:0 32px;align-items:start} #tape{grid-row:1 / span 6;grid-column:1;margin:0;max-width:none;width:min(100%,calc((100vh - 40px) * 221 / 191));justify-self:end} main>*:not(#tape){grid-column:2}}
+</style>
+</head>
+<body>
+<main>
+<canvas id="tape" width="221" height="191"></canvas>
+<h1>THE SHIELD TURNS THE ROUND</h1>
+<p>A round his car door turned, in a road fight off your late save. The flash, the sparks off the steel, the hole it leaves.</p>
+<div class="row"><button data-k="car_door" class="on">CAR DOOR<small>steel and glass: it rings</small></button>
+<button data-k="crash_bar">CRASH BAR<small>plain steel: it rings</small></button>
+<button data-k="riot_shield">RIOT SHIELD<small>polycarbonate: a dead crack, white chips</small></button></div>
+<div class="row"><button class="stop" data-stop="1">STOP</button></div>
+<div id="say">Tap a shield. It plays on the beat, like the fight.</div>
+</main>
+<script src="../engine/bohemia_guns_heard.js"></script>
+<script src="../engine/bohemia_bullet_lands.js"></script>
+<script>
+'use strict';
+(function () {
+  var cv = document.getElementById('tape'), cx = cv.getContext('2d'), say = document.getElementById('say');
+  var after = new Image(), before = new Image(); after.src = 'vote/guns_one_a_shot_is_felt/the_door_after.png'; before.src = 'vote/guns_one_a_shot_is_felt/the_door_before.png';
+  var MARK = { x: 72, y: 57 }, B = 500, kind = 'car_door', on = false, t0 = 0, AC = null, BL = null, played = -1;
+  /* the strike as saveMarks draws it (the same numbers): a flash for the first quarter of its life, then the sparks off the steel or the
+     chips off the polycarbonate, life four tenths of a beat; px one pixel of the picture */
+  function coin(a, b) { var h = (a * 374761393 + b * 668265263) >>> 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+  function strike(t, seed, steel) {
+    var life = B * .4; if (t < 0 || t > life) return;
+    var k = t / life, n = steel ? 14 : 10, px = 1, big = 2, mx = MARK.x, my = MARK.y;
+    if (k < .25) { cx.globalAlpha = 1 - k * 3; cx.fillStyle = steel ? '#fffbe6' : '#ffffff'; cx.fillRect(mx - 3, my - 3, 6, 6); cx.globalAlpha = 1; }
+    for (var i = 0; i < n; i++) {
+      var a = coin(seed + 11, i) * Math.PI * 2, r = (4 + coin(seed + 17, i) * 16) * k * px, fall = steel ? k * k * 8 * px : k * k * 12 * px;
+      var X0 = Math.round(mx + Math.cos(a) * r), Y0 = Math.round(my + Math.sin(a) * r * .8 + fall);
+      cx.globalAlpha = Math.max(0, 1 - k * k); cx.fillStyle = steel ? (i % 3 ? '#ffd36a' : '#fff4c8') : (i % 2 ? '#eef4ff' : '#b8c6d4');
+      cx.fillRect(X0, Y0, big, big);
+      if (steel && k < .7) { cx.globalAlpha *= .55; cx.fillRect(Math.round(X0 - Math.cos(a) * big * 1.6), Math.round(Y0 - Math.sin(a) * big * 1.3), big, big); }
+    }
+    cx.globalAlpha = 1;
+  }
+  function frame(now) {
+    if (!on) return;
+    var t = (now - t0) % (B * 4), loop = Math.floor((now - t0) / (B * 4)), land = B * .45;
+    cx.clearRect(0, 0, cv.width, cv.height);
+    cx.drawImage(t < land ? before : after, 0, 0);
+    strike(t - land, 7 + loop * 3, kind !== 'riot_shield');
+    if (loop !== played) { played = loop; sound(); }
+    requestAnimationFrame(frame);
+  }
+  function sound() {
+    try {
+      if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); BL = BOH_BULLET_LANDS.make({ dir: 'fight_heard/', gunsDir: 'vote/guns_heard/', out: function () { return { AC: AC, bus: AC.destination }; } }); BL.load(); }
+      var o = { AC: AC, bus: AC.destination };
+      BL.fire(o, 'rifle', 'them');
+      setTimeout(function () { BL.miss(o, 'you', 'rifle', { lands: 'shield', shield: kind }); }, B * .45);
+    } catch (e) { say.textContent = 'No sound on this device.'; }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('button[data-k]'), function (b) {
+    b.addEventListener('click', function () {
+      kind = b.getAttribute('data-k'); Array.prototype.forEach.call(document.querySelectorAll('button[data-k]'), function (x) { x.classList.toggle('on', x === b); });
+      if (AC && AC.state === 'suspended') AC.resume();
+      say.textContent = b.textContent.replace(/([A-Z ]+)(.*)/, '$1') + ': the round strikes the shield on the beat.';
+      if (!on) { on = true; t0 = performance.now(); played = -1; requestAnimationFrame(frame); }
+    });
+  });
+  document.querySelector('[data-stop]').addEventListener('click', function () { on = false; });
+  after.onload = function () { cx.drawImage(after, 0, 0); };
+})();
+</script>
+</body>
+</html>

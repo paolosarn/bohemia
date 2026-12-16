@@ -131,6 +131,17 @@
       /* a miss: into cover, past one of his (the crack), or into the dirt */
       miss: function (o, target, gun, m) {
         var far = target !== 'you';
+        /* __A_SHOT_IS_FELT__ (GUNS ONE 12/15, VAMILY rule 663(a)): THE SHIELD TURNED IT. The fight says lands 'shield' and what it is:
+           a car door is a car's steel (cover_car: the wagons' steel and its glass) and always rings (the ricochet's bell), the crash
+           bar is plain steel (cover_metal) and rings, the riot shield is polycarbonate: a hard dead crack, no ring (cover_wood: the
+           nearest real recording the sprite holds, a hard door struck; SOUNDS may cut a real polycarbonate one) */
+        if (m.lands === 'shield') {
+          var sk = m.shield === 'riot_shield' ? 'wood' : m.shield === 'crash_bar' ? 'metal' : 'car';
+          this.voice('cover_' + sk, o, far);
+          if (sk !== 'wood') this.voice('ricochet', o, far, 0, 0.02);
+          if (gun === 'shotgun') this.voice('pellets', o, far, -6);
+          return;
+        }
         if (m.cover) {
           var mat = coverOf(m.cover);
           this.voice('cover_' + mat, o, far);

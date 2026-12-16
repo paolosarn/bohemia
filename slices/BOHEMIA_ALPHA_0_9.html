@@ -1612,7 +1612,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/16b - NO SIGN ON A STICK, ONE VOICE AT A TIME</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/16c - A SHOT IS FELT</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -23220,6 +23220,17 @@ drawLogoBig();requestAnimationFrame(loop);
       /* a miss: into cover, past one of his (the crack), or into the dirt */
       miss: function (o, target, gun, m) {
         var far = target !== 'you';
+        /* __A_SHOT_IS_FELT__ (GUNS ONE 12/15, VAMILY rule 663(a)): THE SHIELD TURNED IT. The fight says lands 'shield' and what it is:
+           a car door is a car's steel (cover_car: the wagons' steel and its glass) and always rings (the ricochet's bell), the crash
+           bar is plain steel (cover_metal) and rings, the riot shield is polycarbonate: a hard dead crack, no ring (cover_wood: the
+           nearest real recording the sprite holds, a hard door struck; SOUNDS may cut a real polycarbonate one) */
+        if (m.lands === 'shield') {
+          var sk = m.shield === 'riot_shield' ? 'wood' : m.shield === 'crash_bar' ? 'metal' : 'car';
+          this.voice('cover_' + sk, o, far);
+          if (sk !== 'wood') this.voice('ricochet', o, far, 0, 0.02);
+          if (gun === 'shotgun') this.voice('pellets', o, far, -6);
+          return;
+        }
         if (m.cover) {
           var mat = coverOf(m.cover);
           this.voice('cover_' + mat, o, far);

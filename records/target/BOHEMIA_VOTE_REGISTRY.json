@@ -26942,6 +26942,87 @@
      },
      "record": "records/BOHEMIA_HARVEST_SOUNDS_ONE_THE_HARVEST_HEARD_12_15_26.md",
      "build": "BUILD 12/15v - THE HARVEST IS HEARD"
+    },
+    {
+     "id": "guns-one-the-shield-turns-the-round-look-12-16",
+     "ask": "animation",
+     "stage": "golden",
+     "art_kind": "motion",
+     "bar": "none:motion",
+     "nearest": "body_thug_S",
+     "real": "AH-02",
+     "surface": "records/guns_one_12_16/laptop_the_two_saves.jpg",
+     "direction": {"verdict":"PASS","by":"GUNS ONE holding its own piece to the bar (the coordinator's brief, rules 663(a) and 408(c)); DIRECTION's eye may overturn it","line":"beside the bar: SAME, because it is drawn on the man the way the bar's man is (his own shield's pixels found off his sheet, the strike at his own art pixel, the fight's sun and palette, on the 120 BPM beat) and the flash is a camcorder's blown white for two frames (AH-02, the medium's own artifact); weaker: at the board's own zoom the sparks are a few of his pixels and read with the rock behind the shield and the ring of the steel, the riot shield's chips are paler than the steel's sparks, and an arrow sparks like a round"},
+     "kind": "animation",
+     "title": "THE SHIELD TURNS THE ROUND: A FLASH, SPARKS OFF THE STEEL, THE HOLE IT LEAVES (HE ROCKS BACK BEHIND IT)",
+     "why": "A round his shield stops now strikes it on the beat: a white flash, sparks off a car door or crash bar (white chips off a riot shield), he rocks back behind it, and the hole stays on the shield for the fight. Any fight with guns and shields, in the RUN tab.",
+     "options": [
+      "A, keep it",
+      "B, bigger and longer",
+      "C, kill it"
+     ],
+     "before_after": {
+      "before": "a round the shield turned was a plain miss: nothing showed it (39 of 255 shots at his shield men in 40 fights)",
+      "after": "the strike on the landing beat, the man rocked behind his shield, a punched hole with a torn rim (steel) or a white star (polycarbonate) left where it hit"
+     },
+     "thing": {
+      "paths": [
+       "slices/BOHEMIA_THE_SHIELD_TURNS_THE_ROUND_12_15_26.html",
+       "slices/vote/guns_one_a_shot_is_felt/the_door_after.png",
+       "slices/vote/guns_one_a_shot_is_felt/the_door_before.png"
+      ],
+      "files": 3,
+      "hash": "3d6a661d7e900e9d",
+      "at": "12/16"
+     },
+     "lane": "guns one",
+     "sha": "pending",
+     "made": "12/16",
+     "draft": true,
+     "said": "IF MFS ARE SHOOTING AT ME AND I HAVE A SHIELD AND IT MISSES ITS BC OF MY SHIELD FUCK IT I WANT TO SEE AN ANIMATION OF THE SHIELD SAVING SOMEONE FROM GETTING SHOT WITH A BULLET TYPE SHIT MAN",
+     "show": {
+      "how": "page",
+      "src": "BOHEMIA_THE_SHIELD_TURNS_THE_ROUND_12_15_26.html"
+     },
+     "record": "records/BOHEMIA_GUNS_ONE_A_SHOT_IS_FELT_12_15_26.md",
+     "build": "BUILD 12/16c - A SHOT IS FELT"
+    },
+    {
+     "id": "guns-one-the-shield-turns-the-round-sound-12-16",
+     "ask": "sound",
+     "kind": "sound",
+     "title": "THE SHIELD TURNS THE ROUND, HEARD: A CAR DOOR RINGS, A CRASH BAR RINGS, A RIOT SHIELD CRACKS",
+     "why": "The round into a shield is its own sound from real recordings: a car door is a car's steel and glass and rings, the crash bar plain steel and rings, the riot shield a hard dead crack. Tap each shield on the card. Any fight with guns and shields, in the RUN tab.",
+     "options": [
+      "A, keep them",
+      "B, every shield rings like steel",
+      "C, kill it"
+     ],
+     "before_after": {
+      "before": "a round the shield turned sounded like a miss in the dirt",
+      "after": "cover_car and the bell for a car door, cover_metal and the bell for the crash bar, the hard knock for the riot shield (the nearest real recording we hold to polycarbonate)"
+     },
+     "thing": {
+      "paths": [
+       "slices/BOHEMIA_THE_SHIELD_TURNS_THE_ROUND_12_15_26.html",
+       "slices/vote/guns_one_a_shot_is_felt/the_door_after.png",
+       "slices/vote/guns_one_a_shot_is_felt/the_door_before.png"
+      ],
+      "files": 3,
+      "hash": "3d6a661d7e900e9d",
+      "at": "12/16"
+     },
+     "lane": "guns one",
+     "sha": "pending",
+     "made": "12/16",
+     "draft": true,
+     "said": "IF MFS ARE SHOOTING AT ME AND I HAVE A SHIELD AND IT MISSES ITS BC OF MY SHIELD FUCK IT I WANT TO SEE AN ANIMATION OF THE SHIELD SAVING SOMEONE FROM GETTING SHOT WITH A BULLET TYPE SHIT MAN",
+     "show": {
+      "how": "page",
+      "src": "BOHEMIA_THE_SHIELD_TURNS_THE_ROUND_12_15_26.html"
+     },
+     "record": "records/BOHEMIA_GUNS_ONE_A_SHOT_IS_FELT_12_15_26.md",
+     "build": "BUILD 12/16c - A SHOT IS FELT"
     }
  ],
  "verdicts": [

@@ -1,3 +1,12 @@
+GUNS ONE (guns-one): 12/16 LATEST -- block handoffs/GUNS.md. VAMILY rule 663 (a) to (g), ask rows 1230, 1238, 1254 (Paolo 12/15: 'IF MFS ARE
+SHOOTING AT ME AND I HAVE A SHIELD AND IT MISSES ITS BC OF MY SHIELD... I WANT TO SEE AN ANIMATION OF THE SHIELD SAVING SOMEONE'; 'DONT MAKE
+THE SHOTS LIKE DESTROY NERVE EITHER'; 'IF I SWARM THE GUN PEOPLE WITH MY MELEE PEOPLE THEY SHOULDNT PRIORITIZE SOMEONE WHO IS FAR AWAY'). BUILD
+12/16c - A SHOT IS FELT: a round the shield turns strikes it on the beat (flash, sparks or white chips, he rocks behind it, the hole stays)
+and wears it; a round the plate holds lands as a blow (7.4 a held hit, 53% took 1 before) and slows him a round; gunfire nudges the nerve
+(one rung a round at most); a shooter with a man in his face shoots him (their past shots 156/317 -> 2/295, his 16/38 -> 0/58). Numbers
+ours.a_shot_is_felt beside Battle Brothers'. Gate A SHOT IS FELT 19/0, seven plants red. VOTE: the look and the sound. Record
+records/BOHEMIA_GUNS_ONE_A_SHOT_IS_FELT_12_15_26.md, pictures records/guns_one_12_16/. Found: ask row 1284 FOR AUTO. TAB: RUN (any fight with guns).
+
 OUTSIDE ONE (outside-one): 12/15 LATEST -- block handoffs/OUTSIDE.md. Ask row 1236 (Paolo 12/15, his screen of the map past the city:
 'BRO LIKE LOOK AT THE STICK FIGUIRE OF THIS FUCKED UP ASS OUT OF CITY ROAD CLIPPING THROUGH THE MOUNTAIN ITS SO FUCKING UGLYY'). BUILD
 12/15zv - HIS MEN WHOLE ON THE ROAD OUT: the outlines were the map's depth ghost (the rim's rock said it stood in front of his feet on

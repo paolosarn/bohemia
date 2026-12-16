@@ -278,6 +278,10 @@ function checkCard(ctx) {
         /* a rifleman with an open row of six tiles toward one man of theirs */
         const set = id => p.evaluate(id => { const S = FIGHT.S, u = FIGHT.current(), T = FIGHT._t, th = S.units.filter(v => v.side === 'them' && FIGHT.onField(v));
           S.units.forEach(v => { if (v.side === 'them' && v !== th[0]) v.fled = true; }); const t = th[0];
+          /* GUNS ONE 12/15 (VAMILY rule 663(g), newer than 187(c)): a man of theirs with a club beside him holds him in his ring, and every
+             ring past the next tile is then worth near nothing and hatched; the man beside him here holds a gun (rule 103: no ring), so the
+             band's own rings are what the tape shows, as this leg was written to read */
+          t.weapon = DB.weapons.rows.find(w => w.id === 'light_crossbow');
           u.weapon = DB.weapons.rows.find(w => w.id === id); u.loaded = true; u.ammo = null; u.ap = u.apTurn; u.fat = 0;
           for (let y = 2; y < S.h - 2; y++) for (let x = 2; x + 4 < S.w - 2; x++) {
             let ok = true; for (let k = -1; k <= 4; k++) if (!T.passable(x + k, y) || FIGHT.level(x + k, y) || S.units.some(v => v !== u && v !== t && FIGHT.onField(v) && v.x === x + k && v.y === y)) ok = false;

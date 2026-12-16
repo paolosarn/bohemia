@@ -7,6 +7,8 @@
   "big.auto": "AUTO",
   "big.auto_stop": "STOP",
   "big.auto_finishing": "FINISHING",
-  "big.auto_finish": "FINISH"
+  "big.auto_finish": "FINISH",
+  "nerve.shot": "took a round from {name}",
+  "nerve.near_miss": "pinned down by {name}'s fire"
  }
 }
