@@ -1,0 +1,815 @@
+{
+ "profile": "phone_portrait",
+ "gpu": "vk",
+ "seed": 1666,
+ "rows": [
+  {
+   "cpu": 4,
+   "secs": 10,
+   "wallMs": 10000,
+   "frames": 48,
+   "fps": 4.3,
+   "median": 200,
+   "p95": 516.6,
+   "worst": 583.3,
+   "over16": 48,
+   "over33": 48,
+   "over50": 48,
+   "freezes": 22,
+   "busy": 0.99,
+   "pageMs": 205.8,
+   "timedMs": 148.4,
+   "heapMB": 215,
+   "heapTotalMB": 273,
+   "units": 80,
+   "round": 1,
+   "over": false,
+   "zoom": 0.213,
+   "groundMode": "baked",
+   "manc": "keep",
+   "flash": {
+    "up": 2,
+    "peak": 0.42
+   },
+   "where": {
+    "sim + AI (tick)": 17.51,
+    "draw (the rest)": 1.72,
+    "ground": 0.17,
+    "men": 102.71,
+    "the fallen": 0.33,
+    "effects": 0.36,
+    "faces + bars": 18.08,
+    "HUD + words": 2.19,
+    "white flash": 0.12,
+    "men (sheets kept)": 0.85,
+    "camera": 4.33
+   },
+   "per": {
+    "tick": {
+     "selfMs": 17.36,
+     "calls": 1.3
+    },
+    "draw": {
+     "selfMs": 1.72,
+     "calls": 1
+    },
+    "ringCanvas": {
+     "selfMs": 0.13,
+     "calls": 1
+    },
+    "campOnBoard": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "keepLayers": {
+     "selfMs": 1.59,
+     "calls": 1
+    },
+    "goreTick": {
+     "selfMs": 0.12,
+     "calls": 1
+    },
+    "drawStains": {
+     "selfMs": 0.21,
+     "calls": 1
+    },
+    "drawFire": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "drawCalled": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "drawDroneGround": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "drawStanding": {
+     "selfMs": 0.04,
+     "calls": 1
+    },
+    "drawFlood": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "drawMan": {
+     "selfMs": 19.36,
+     "calls": 81.7
+    },
+    "blitMan": {
+     "selfMs": 81.76,
+     "calls": 81.7
+    },
+    "drawFace": {
+     "selfMs": 17.55,
+     "calls": 81.7
+    },
+    "drawPortrait": {
+     "selfMs": 0.53,
+     "calls": 1.3
+    },
+    "drawDrops": {
+     "selfMs": 0.03,
+     "calls": 1
+    },
+    "drawDust": {
+     "selfMs": 0.03,
+     "calls": 1
+    },
+    "drawSmoke": {
+     "selfMs": 0.08,
+     "calls": 1
+    },
+    "drawLash": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "drawDrones": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "drawCeiling": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "noWords": {
+     "selfMs": 0.15,
+     "calls": 1
+    },
+    "hud": {
+     "selfMs": 1.55,
+     "calls": 0.2
+    },
+    "tickShot": {
+     "selfMs": 0.12,
+     "calls": 1
+    },
+    "tickPool": {
+     "selfMs": 0.36,
+     "calls": 1
+    },
+    "tickWhy": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "tickVet": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "tickCall": {
+     "selfMs": 0.08,
+     "calls": 1
+    },
+    "oddsTick": {
+     "selfMs": 0.13,
+     "calls": 1
+    },
+    "keptTick": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "hauntTick": {
+     "selfMs": 0.04,
+     "calls": 1
+    },
+    "teachNext": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "roundSkip": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "armsKeepAll": {
+     "selfMs": 0.58,
+     "calls": 1
+    },
+    "poseSweep": {
+     "selfMs": 0.06,
+     "calls": 1
+    },
+    "sheetsHeldSweep": {
+     "selfMs": 0.21,
+     "calls": 1
+    },
+    "groundFullCheck": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "autoFrame": {
+     "selfMs": 4.25,
+     "calls": 1
+    },
+    "stepGlide": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "camLeft": {
+     "selfMs": 0.02,
+     "calls": 1
+    },
+    "glassJolt": {
+     "selfMs": 0.06,
+     "calls": 1
+    },
+    "shotBarrel": {
+     "selfMs": 0.19,
+     "calls": 81.7
+    }
+   },
+   "gc": null,
+   "mem": {
+    "canvases": 612,
+    "canvasMB": 108,
+    "images": 27,
+    "imageMB": 5,
+    "bitmaps": 179,
+    "bitmapMB": 225,
+    "biggest": [
+     [
+      3200,
+      1979
+     ],
+     [
+      3200,
+      1696
+     ],
+     [
+      3200,
+      1696
+     ],
+     [
+      1170,
+      2532
+     ]
+    ]
+   },
+   "prof": {
+    "totalMs": 10390,
+    "selfPerFrame": [
+     [
+      "drawImage (drawImage)",
+      26.27
+     ],
+     [
+      "(program) ((program))",
+      20.23
+     ],
+     [
+      "unitAt BOHEMIA_FIGHT.html:749",
+      8.08
+     ],
+     [
+      "createImageBitmap (createImageBitmap)",
+      7.89
+     ],
+     [
+      "checkVisibility (checkVisibility)",
+      5.9
+     ],
+     [
+      "restore (restore)",
+      3.9
+     ],
+     [
+      "getBoundingClientRect (getBoundingClientRect)",
+      3.81
+     ],
+     [
+      "blitMan BOHEMIA_FIGHT.html:14730",
+      3.68
+     ],
+     [
+      "clip (clip)",
+      3.65
+     ],
+     [
+      "set filter (set filter)",
+      3.42
+     ],
+     [
+      "save (save)",
+      3.36
+     ],
+     [
+      "MANC.op BOHEMIA_FIGHT.html:14598",
+      3.31
+     ],
+     [
+      "w (w)",
+      2.69
+     ],
+     [
+      "(idle) ((idle))",
+      2.68
+     ],
+     [
+      "(anon) BOHEMIA_FIGHT.html:4492",
+      2.56
+     ],
+     [
+      "getContext (getContext)",
+      2.55
+     ],
+     [
+      "drawFace BOHEMIA_FIGHT.html:15226",
+      2.43
+     ],
+     [
+      "drawMan BOHEMIA_FIGHT.html:15541",
+      2.32
+     ],
+     [
+      "fillRect (fillRect)",
+      2.15
+     ],
+     [
+      "(anon) BOHEMIA_FIGHT.html:13454",
+      2.15
+     ],
+     [
+      "meleeDraw BOHEMIA_FIGHT.html:14260",
+      2.13
+     ],
+     [
+      "reach BOHEMIA_FIGHT.html:4668",
+      2.03
+     ],
+     [
+      "blitManCells BOHEMIA_FIGHT.html:14798",
+      2.03
+     ],
+     [
+      "poseOf BOHEMIA_FIGHT.html:13421",
+      1.78
+     ],
+     [
+      "faceDim BOHEMIA_FIGHT.html:15208",
+      1.65
+     ],
+     [
+      "(anon) BOHEMIA_FIGHT.html:13453",
+      1.6
+     ],
+     [
+      "set fillStyle (set fillStyle)",
+      1.56
+     ],
+     [
+      "R BOHEMIA_FIGHT.html:683",
+      1.44
+     ],
+     [
+      "cx.<computed> BOHEMIA_FIGHT.html:14676",
+      1.37
+     ],
+     [
+      "foes BOHEMIA_FIGHT.html:747",
+      1.35
+     ],
+     [
+      "setTransform (setTransform)",
+      1.18
+     ],
+     [
+      "cellsTurn BOHEMIA_FIGHT.html:13754",
+      1.12
+     ],
+     [
+      "(anon) BOHEMIA_FIGHT.html:14293",
+      1.1
+     ],
+     [
+      "sx BOHEMIA_FIGHT.html:10129",
+      1.1
+     ],
+     [
+      "querySelector (querySelector)",
+      1.08
+     ],
+     [
+      "get shadowColor (get shadowColor)",
+      1.05
+     ],
+     [
+      "zocOn BOHEMIA_FIGHT.html:4639",
+      1.01
+     ],
+     [
+      "blitManNow BOHEMIA_FIGHT.html:14787",
+      0.99
+     ],
+     [
+      "armsKit BOHEMIA_FIGHT.html:13867",
+      0.97
+     ],
+     [
+      "sheetDraw BOHEMIA_FIGHT.html:8782",
+      0.94
+     ]
+    ],
+    "filePerFrame": [
+     [
+      "BOHEMIA_FIGHT.html",
+      90.42
+     ],
+     [
+      "(drawImage)",
+      26.27
+     ],
+     [
+      "((program))",
+      20.23
+     ],
+     [
+      "(createImageBitmap)",
+      7.89
+     ],
+     [
+      "(checkVisibility)",
+      5.9
+     ],
+     [
+      "(restore)",
+      3.9
+     ],
+     [
+      "(getBoundingClientRect)",
+      3.81
+     ],
+     [
+      "(clip)",
+      3.65
+     ],
+     [
+      "(set filter)",
+      3.42
+     ],
+     [
+      "(save)",
+      3.36
+     ],
+     [
+      "bohemia_phone.js",
+      3.33
+     ],
+     [
+      "BOHEMIA_DEMO.html",
+      3.13
+     ]
+    ],
+    "inclPerFrame": [
+     [
+      "(root) ((root))",
+      216.45
+     ],
+     [
+      "w (w)",
+      143.58
+     ],
+     [
+      "frame BOHEMIA_FIGHT.html:17751",
+      139.61
+     ],
+     [
+      "draw BOHEMIA_FIGHT.html:13020",
+      123.26
+     ],
+     [
+      "(anon) BOHEMIA_FIGHT.html:13257",
+      115.68
+     ],
+     [
+      "drawMan BOHEMIA_FIGHT.html:15541",
+      114.59
+     ],
+     [
+      "blitMan BOHEMIA_FIGHT.html:14730",
+      79.08
+     ],
+     [
+      "blitManNow BOHEMIA_FIGHT.html:14787",
+      47.99
+     ],
+     [
+      "blitManCells BOHEMIA_FIGHT.html:14798",
+      34.24
+     ],
+     [
+      "drawImage (drawImage)",
+      26.27
+     ],
+     [
+      "aiStep BOHEMIA_FIGHT.html:8201",
+      20.45
+     ],
+     [
+      "aiStepAuto BOHEMIA_FIGHT.html:8207",
+      20.45
+     ],
+     [
+      "(program) ((program))",
+      20.23
+     ],
+     [
+      "sheetDraw BOHEMIA_FIGHT.html:8782",
+      18.11
+     ],
+     [
+      "tick BOHEMIA_FIGHT.html:12080",
+      16.38
+     ],
+     [
+      "idleDraw BOHEMIA_FIGHT.html:13525",
+      16.11
+     ],
+     [
+      "drawFace BOHEMIA_FIGHT.html:15226",
+      15.21
+     ],
+     [
+      "holdDraw BOHEMIA_FIGHT.html:14049",
+      12.51
+     ],
+     [
+      "cxDraw BOHEMIA_FIGHT.html:8790",
+      12.38
+     ],
+     [
+      "(anon) BOHEMIA_FIGHT.html:13793",
+      11.45
+     ],
+     [
+      "meleeDraw BOHEMIA_FIGHT.html:14260",
+      11.22
+     ],
+     [
+      "bestTurn BOHEMIA_FIGHT.html:7783",
+      11.12
+     ],
+     [
+      "cx.<computed> BOHEMIA_FIGHT.html:14676",
+      10.89
+     ],
+     [
+      "planTurn BOHEMIA_FIGHT.html:7790",
+      10.72
+     ],
+     [
+      "layOver BOHEMIA_FIGHT.html:15492",
+      8.57
+     ],
+     [
+      "MANC.op BOHEMIA_FIGHT.html:14598",
+      8.16
+     ],
+     [
+      "unitAt BOHEMIA_FIGHT.html:749",
+      8.08
+     ],
+     [
+      "huntField BOHEMIA_FIGHT.html:7337",
+      7.98
+     ],
+     [
+      "window.createImageBitmap (window.createImageBitmap)",
+      7.95
+     ],
+     [
+      "window.createImageBitmap BOHEMIA_FIGHT.html:14",
+      7.95
+     ],
+     [
+      "createImageBitmap (createImageBitmap)",
+      7.89
+     ],
+     [
+      "wallPiece BOHEMIA_FIGHT.html:1281",
+      7.89
+     ],
+     [
+      "fill BOHEMIA_FIGHT.html:7352",
+      7.85
+     ],
+     [
+      "(anon) BOHEMIA_FIGHT.html:7357",
+      7.7
+     ],
+     [
+      "squeezes BOHEMIA_FIGHT.html:1282",
+      7.25
+     ],
+     [
+      "thinkAhead BOHEMIA_FIGHT.html:12220",
+      6.81
+     ],
+     [
+      "check bohemia_ui_nothing_pops.js:317",
+      6.24
+     ],
+     [
+      "(anon) bohemia_ui_nothing_pops.js:356",
+      6.24
+     ],
+     [
+      "(anon) bohemia_ui_nothing_pops.js:323",
+      6.2
+     ],
+     [
+      "frame bohemia_idles.js:272",
+      6.19
+     ],
+     [
+      "poseOf BOHEMIA_FIGHT.html:13421",
+      6.01
+     ],
+     [
+      "shownNow bohemia_ui_nothing_pops.js:132",
+      5.94
+     ],
+     [
+      "checkVisibility (checkVisibility)",
+      5.9
+     ],
+     [
+      "(anon) BOHEMIA_FIGHT.html:12218",
+      5.57
+     ],
+     [
+      "reach BOHEMIA_FIGHT.html:4668",
+      4.49
+     ],
+     [
+      "mixed bohemia_idles.js:471",
+      4.45
+     ],
+     [
+      "mancPlay BOHEMIA_FIGHT.html:14681",
+      4.33
+     ],
+     [
+      "(anon) BOHEMIA_FIGHT.html:13803",
+      4.19
+     ],
+     [
+      "(anon) BOHEMIA_FIGHT.html:12204",
+      4.06
+     ],
+     [
+      "restore (restore)",
+      3.9
+     ],
+     [
+      "getBoundingClientRect (getBoundingClientRect)",
+      3.81
+     ],
+     [
+      "faceBar BOHEMIA_FIGHT.html:15216",
+      3.76
+     ],
+     [
+      "autoFrame BOHEMIA_FIGHT.html:12621",
+      3.69
+     ],
+     [
+      "armsFace BOHEMIA_FIGHT.html:13937",
+      3.67
+     ],
+     [
+      "clip (clip)",
+      3.65
+     ],
+     [
+      "tick bohemia_phone.js:2872",
+      3.6
+     ],
+     [
+      "(anon) BOHEMIA_FIGHT.html:14293",
+      3.44
+     ],
+     [
+      "set filter (set filter)",
+      3.42
+     ],
+     [
+      "save (save)",
+      3.36
+     ],
+     [
+      "faceClip BOHEMIA_FIGHT.html:15195",
+      3.31
+     ],
+     [
+      "current BOHEMIA_FIGHT.html:4493",
+      3.15
+     ],
+     [
+      "beatLoop bohemia_phone.js:2697",
+      2.97
+     ],
+     [
+      "(anon) BOHEMIA_FIGHT.html:15500",
+      2.93
+     ],
+     [
+      "tickOnce bohemia_phone.js:2873",
+      2.69
+     ],
+     [
+      "(idle) ((idle))",
+      2.68
+     ],
+     [
+      "hudEdges BOHEMIA_FIGHT.html:8677",
+      2.62
+     ],
+     [
+      "(anon) BOHEMIA_FIGHT.html:4492",
+      2.56
+     ],
+     [
+      "getContext (getContext)",
+      2.55
+     ],
+     [
+      "standIn BOHEMIA_FIGHT.html:7710",
+      2.52
+     ],
+     [
+      "(anon) BOHEMIA_FIGHT.html:15502",
+      2.41
+     ],
+     [
+      "cellPair BOHEMIA_FIGHT.html:13747",
+      2.32
+     ],
+     [
+      "packedDraw BOHEMIA_FIGHT.html:8798",
+      2.26
+     ],
+     [
+      "fillRect (fillRect)",
+      2.15
+     ],
+     [
+      "(anon) BOHEMIA_FIGHT.html:13454",
+      2.15
+     ],
+     [
+      "(anon) BOHEMIA_DEMO.html:28438",
+      2.14
+     ],
+     [
+      "cellsTurn BOHEMIA_FIGHT.html:13754",
+      2.11
+     ],
+     [
+      "hud BOHEMIA_FIGHT.html:16025",
+      2.08
+     ],
+     [
+      "wrap BOHEMIA_FIGHT.html:8794",
+      1.95
+     ],
+     [
+      "(anon) BOHEMIA_FIGHT.html:7818",
+      1.94
+     ],
+     [
+      "blowsHere BOHEMIA_FIGHT.html:7667",
+      1.91
+     ]
+    ]
+   },
+   "n": 80,
+   "dealt": {
+    "mine": 12,
+    "theirs": 68,
+    "board": [
+     20,
+     15
+    ],
+    "canvas": [
+     1170,
+     2532
+    ],
+    "dpr": 3,
+    "start": "ok"
+   }
+  }
+ ],
+ "errs": [
+  "Failed to execute 'drawImage' on 'CanvasRenderingContext2D': The provided value is not of type '(CSSImageValue or HTMLCanvasElement or HTMLImageElement or HTMLV",
+  "Failed to execute 'drawImage' on 'CanvasRenderingContext2D': The provided value is not of type '(CSSImageValue or HTMLCanvasElement or HTMLImageElement or HTMLV",
+  "Failed to execute 'drawImage' on 'CanvasRenderingContext2D': The provided value is not of type '(CSSImageValue or HTMLCanvasElement or HTMLImageElement or HTMLV",
+  "Failed to execute 'drawImage' on 'CanvasRenderingContext2D': The provided value is not of type '(CSSImageValue or HTMLCanvasElement or HTMLImageElement or HTMLV",
+  "Failed to execute 'drawImage' on 'CanvasRenderingContext2D': The provided value is not of type '(CSSImageValue or HTMLCanvasElement or HTMLImageElement or HTMLV"
+ ],
+ "gpuStatus": {
+  "2d_canvas": "enabled",
+  "rasterization": "enabled_force",
+  "gpu_compositing": "enabled"
+ },
+ "probes": 58
+}
