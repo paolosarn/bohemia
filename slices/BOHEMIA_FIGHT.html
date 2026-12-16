@@ -747,7 +747,10 @@ const FIGHT = (function () {
   function alive(side) { return S.units.filter(function (u) { return u.side === side && onField(u) && !u.decoy; }); }   /* a cutout is cardboard (rule 367) */
   function foes(u) { return S.units.filter(function (v) { return v.side !== u.side && onField(v); }); }
   function friends(u) { return S.units.filter(function (v) { return v.side === u.side && v !== u && onField(v) && !v.decoy; }); }
-  function unitAt(x, y) { return S.units.filter(function (u) { return onField(u) && u.x === x && u.y === y; })[0] || null; }
+  /* __THE_SAME_ANSWERS_WITH_NO_GARBAGE__ (FIGHT ENGINE ONE 12/16, VAMILY rule 666; records/BOHEMIA_FIGHT_ENGINE_ONE_RESEARCH_12_16_26.md s2b):
+     who stands on a tile and who a man is by his id were a filter of every man (a new array each call), called for every man every frame:
+     unitAt alone 8 ms of a frame at 80 men on a phone's speed. The same first match, found by a loop */
+  function unitAt(x, y) { if (window.__GARBAGE_BACK) return S.units.filter(function (u) { return onField(u) && u.x === x && u.y === y; })[0] || null; const L = S.units; for (let i = 0; i < L.length; i++) { const u = L[i]; if (u.x === x && u.y === y && onField(u)) return u; } return null; }
   function emit(e) { if (e.t === 'over') heartsSettle(e.result); e.round = S.round; S.events.push(e); S.log.push(e); if (e.t === 'over') S.units.forEach(function (v) { if (v.decoy) { v.side = 'prop'; v.fled = true; } }); }   /* the fight over, a cutout is a prop: never his man on any count */
 
   /* ---------------- THE PERKS (rule 48: their fifty, mechanic kept, records/target/bb/perks.json) ----------------
@@ -4490,7 +4493,7 @@ const FIGHT = (function () {
        men all got out in round one); the hold ends after the turns his front column needs and one more, so nothing can stall it */
     if (S.retreat && S.fromLine && S.round <= lineHold()) S.order = S.order.filter(function (id) { return byId(id).side === 'you'; });
   }
-  function byId(id) { return S.units.filter(function (u) { return u.id === id; })[0]; }
+  function byId(id) { if (window.__GARBAGE_BACK) return S.units.filter(function (u) { return u.id === id; })[0]; const L = S.units; for (let i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return undefined; }   /* __THE_SAME_ANSWERS_WITH_NO_GARBAGE__ */
   function current() { return S.over ? null : byId(S.order[S.idx]); }
   /* skip the fallen; begin the next man's turn */
   function settle() {
@@ -10627,11 +10630,11 @@ function chipOn(v, G, now) {
   const q = UI.punch && UI.punch[v.id]; if (!q) return null;
   const t = now - q.at, len = q.B * R('ours.punch').chip_beats; if (t < 0 || t >= len) return null;
   const k = t < q.stop ? 1 : 1 - (t - q.stop) / Math.max(1, len - q.stop), out = { hp: 0, armour: 0 };
-  cx.fillStyle = '#f2ead8';
+  FX.fillStyle = '#f2ead8';
   const hp0 = Math.max(0, v.hp) / v.hpMax, hpw = Math.min(1 - hp0, q.hp / v.hpMax) * k;
-  if (hpw > 0 && G.health) { const w = Math.max(1, Math.round(G.wD * hpw)); cx.fillRect(Math.round(G.xD + G.wD * hp0), G.health.yD, w, G.health.hD); out.hp = w / DPR; }
+  if (hpw > 0 && G.health) { const w = Math.max(1, Math.round(G.wD * hpw)); FX.fillRect(Math.round(G.xD + G.wD * hp0), G.health.yD, w, G.health.hD); out.hp = w / DPR; }
   const am = Math.max(1, v.armBMax + v.armHMax), a0 = (v.armB + v.armH) / am, aw = Math.min(1 - a0, q.armour / am) * k;
-  if (aw > 0 && G.armour) { const w = Math.max(1, Math.round(G.wD * aw)); cx.fillRect(Math.round(G.xD + G.wD * a0), G.armour.yD, w, G.armour.hD); out.armour = w / DPR; }
+  if (aw > 0 && G.armour) { const w = Math.max(1, Math.round(G.wD * aw)); FX.fillRect(Math.round(G.xD + G.wD * a0), G.armour.yD, w, G.armour.hD); out.armour = w / DPR; }
   return out;
 }
 /* a shot that misses throws dust off the ground just past him, on the side away from the shooter */
@@ -13451,8 +13454,12 @@ function poseOf(v, now) {
   /* standing: a man pushing a cart faces where the rules turned it (cartTurn: what would hurt him first), so the cart and his body agree */
   if (v.cart && v.staff && v.cartFace != null && v.morale !== 'Fleeing' && !(UI.drag && UI.drag.u === v)) { turnTo(v, v.cartFace, now); return { col: clipCol('stand', 0, L), clip: 'stand' }; }
   /* standing: he faces the nearest man of theirs he knows of (a man fleeing faces away) */
-  const foe = FIGHT.S.units.filter(function (o) { return FIGHT.onField(o) && o.side !== v.side; })
-    .sort(function (p, q) { return Math.abs(p.x - v.x) + Math.abs(p.y - v.y) - Math.abs(q.x - v.x) - Math.abs(q.y - v.y); })[0];
+  /* __THE_SAME_ANSWERS_WITH_NO_GARBAGE__ (FIGHT ENGINE ONE): the nearest of theirs was a filter and a sort of every man, for every man,
+     every frame (80 x 80 at 80 men); the same man (the first in the board's order at the least distance, as the stable sort gave) by a loop.
+     window.__GARBAGE_BACK: the old way (the gate's plant and the A/B) */
+  let foe = null, fd = Infinity; if (window.__GARBAGE_BACK) foe = FIGHT.S.units.filter(function (o) { return FIGHT.onField(o) && o.side !== v.side; })
+    .sort(function (p, q) { return Math.abs(p.x - v.x) + Math.abs(p.y - v.y) - Math.abs(q.x - v.x) - Math.abs(q.y - v.y); })[0]; else { const L = FIGHT.S.units; for (let i = 0; i < L.length; i++) { const o = L[i]; if (o.side === v.side || !FIGHT.onField(o)) continue;
+    const d = Math.abs(o.x - v.x) + Math.abs(o.y - v.y); if (d < fd) { fd = d; foe = o; } } }
   if (foe && !(UI.drag && UI.drag.u === v)) { const f = dirOf(foe.x - v.x, foe.y - v.y); turnTo(v, v.morale === 'Fleeing' ? (f + 4) % 8 : f, now); }
   else if (v._face === undefined) v._face = v.side === 'you' ? 2 : 6;
   return { col: clipCol('stand', 0, L), clip: 'stand' };
@@ -15194,9 +15201,9 @@ function faceOutline(u) {
 }
 /* the face's own shape as the clip (its rounded corners): nothing a band, a tick or a blink paints ever spills past the outline */
 function faceClip(ix, iy, ku) {
-  const K = FACE.corner, H = FACE.h, W = FACE.w; cx.beginPath();
-  for (let j = 0; j < K.length; j++) { cx.rect(ix + K[j] * ku, iy + j * ku, (W - 2 * K[j]) * ku, ku); cx.rect(ix + K[j] * ku, iy + (H - 1 - j) * ku, (W - 2 * K[j]) * ku, ku); }
-  cx.rect(ix, iy + K.length * ku, W * ku, (H - 2 * K.length) * ku); cx.clip();
+  const K = FACE.corner, H = FACE.h, W = FACE.w; FX.beginPath();
+  for (let j = 0; j < K.length; j++) { FX.rect(ix + K[j] * ku, iy + j * ku, (W - 2 * K[j]) * ku, ku); FX.rect(ix + K[j] * ku, iy + (H - 1 - j) * ku, (W - 2 * K[j]) * ku, ku); }
+  FX.rect(ix, iy + K.length * ku, W * ku, (H - 2 * K.length) * ku); FX.clip();
 }
 /* the dead tape's scan lines, one pattern laid once (one fillRect a lost part, rule 512) */
 let FACE_SCAN = null;
@@ -15217,63 +15224,148 @@ function faceRise(z) { const h = manH(z), k = faceK(h), u = Math.max(1, Math.rou
 function faceBar(b, kind, of, now, ink, x, y, w, h, t, D, least) {
   const share = Math.max(0, Math.min(1, now / Math.max(1, of)));
   b.kind = kind; b.want = Math.round(share * 1000) / 1000; b.fillD = Math.round(w * share); if (least && now > 0 && b.fillD < 1) b.fillD = 1; b.xD = x; b.wD = w; b.yD = y; b.hD = h; b.dead = faceDim(ink, FACE.dead);
-  if (b.fillD < w) { cx.fillStyle = b.dead; cx.fillRect(x + b.fillD, y, w - b.fillD, h); cx.fillStyle = faceScan(); cx.fillRect(x + b.fillD, y, w - b.fillD, h); }
-  if (b.fillD > 0) { cx.fillStyle = ink; cx.fillRect(x, y, b.fillD, h);
-    if (h >= 4 * t) { cx.fillStyle = faceDim(ink, .55, '#ffffff'); cx.fillRect(x, y, b.fillD, t); cx.fillStyle = faceDim(ink, .72); cx.fillRect(x, y + h - t, b.fillD, t); } }
+  if (b.fillD < w) { FX.fillStyle = b.dead; FX.fillRect(x + b.fillD, y, w - b.fillD, h); FX.fillStyle = faceScan(); FX.fillRect(x + b.fillD, y, w - b.fillD, h); }
+  if (b.fillD > 0) { FX.fillStyle = ink; FX.fillRect(x, y, b.fillD, h);
+    if (h >= 4 * t) { FX.fillStyle = faceDim(ink, .55, '#ffffff'); FX.fillRect(x, y, b.fillD, t); FX.fillStyle = faceDim(ink, .72); FX.fillRect(x, y + h - t, b.fillD, t); } }
   b.x = x / D; b.y = y / D; b.w = w / D; b.h = h / D; b.fill = b.fillD / D; b.ink = ink; b.inkY = y + (h >= 4 * t ? t : 0); b.t = t;
   return b;
 }
 const TAKE_BACK_INK = '#f0b04a';   /* his hand's amber: AUTO's own glow (the big button's), rule 640(b) */
+/* ==== __THE_FACE_IS_KEPT__ (FIGHT ENGINE ONE 12/16/26, VAMILY rule 666, ask rows 1292, 1293; Paolo 12/16: 'you have to create a whole
+   efficient coding system where we can hold up to 60-80 fighters on screen'; records/BOHEMIA_FIGHT_ENGINE_ONE_RESEARCH_12_16_26.md step 1).
+   MEASURED (his late save, a road fight dealt again at 80 men, tools/bohemia_fight_engine_why_it_changed.js): of 49,280 faces drawn in
+   12 s, 136 were a different picture from the frame before (0.28%), and drawing them was 9.5 ms of every frame on a phone's speed (4x).
+   NOW each man's face is drawn once into his own small picture and laid on the glass in one copy every frame; it is drawn again only when
+   something it is drawn from changes: where it stands (to the device pixel), its size, his nerve and the beat's blink, every band's
+   amount, the ring of a man taken back. While anything on it MOVES (the damage tick draining, a heal filling, the blow's price blinking on
+   the first tap, the changed face's pop) it is drawn straight on the glass as before. Every number the gates read off the face (its box,
+   its bands, the wind, the nerve) is the same object, stamped with this frame. The same pixels: every fill is whole device pixels in
+   opaque colours (the scan lines over the dark), so a kept face is the drawn face to the pixel (gate leg, the plant below).
+   window.__FACE_DRAWN_EVERY_FRAME: the old way. window.__FACE_KEPT_VERIFY: every kept face also drawn fresh and compared (the gate). ==== */
+let FX = cx, FXOX = 0, FXOY = 0;   /* the face's glass: the fight's own, or his kept face's canvas (shifted so its corner is the face's) */
+function faceOn() { FX.save(); FX.setTransform(1, 0, 0, 1, FXOX, FXOY); MKU = Math.max(1, Math.round(DPR)); }
+function faceOff() { FX.restore(); }
+const FACEK = { made: 0, kept: 0, straight: 0, checked: 0, bad: 0, badAt: null, S: null, all: [] };
+window.__FACE_KEPT = FACEK;
+const FACE_STATE_I = { Confident: 1, Steady: 2, Wavering: 3, Breaking: 4, Fleeing: 5, None: 6 };
+const FACE_KEY_N = 17;
+/* what his face is drawn from, as numbers into his key (k); false while anything on it moves (drawn straight) */
+function faceKeyOf(v, X, Y, h, now, you, k) {
+  const nm = nerveFace(v);
+  if (nm && v._nerveShown !== v.morale) { if (v._nerveShown) v._nerveAt = now; v._nerveShown = v.morale; }   /* the same step faceDraw takes, first */
+  if (nm && v._nerveAt && now - v._nerveAt < beatMs()) return false;   /* the changed face's pop: twice the size for a beat */
+  if (UI.pend && (UI.pend.target === v || FIGHT.current() === v)) return false;   /* the blow's price blinks on his bands */
+  const q = UI.punch && UI.punch[v.id]; if (q) { const t = now - q.at; if (t >= 0 && t < q.B * R('ours.punch').chip_beats) return false; }   /* the damage tick */
+  if (healShown(v, now)) return false;   /* a heal filling */
+  const state = nm && FACE_EYES[v.morale] ? v.morale : 'None', kk = faceK(h), E = FACE_EYES[state], fr = E.length > 1 && beatPh(now) >= BLINK_ON ? 1 : 0;
+  const u = Math.max(1, Math.round(DPR)), c0 = Math.round(X * DPR / u) - Math.floor(FACE.w * kk / 2), r0 = Math.round((Y - h + 1) * DPR / u) - 1 - (FACE.h + 1) * kk;
+  const wind = you ? windOf(v) : null;
+  k[0] = u; k[1] = c0; k[2] = r0; k[3] = kk; k[4] = FACE_STATE_I[state] || 0; k[5] = fr; k[6] = you ? 3 : 2;
+  k[7] = wind ? wind.of : -1; k[8] = wind ? wind.left : -1; k[9] = wind ? (wind.winded ? 1 : 0) : -1;
+  k[10] = v.armBMax + v.armHMax; k[11] = v.armB + v.armH; k[12] = v.hpMax; k[13] = v.hp;
+  k[14] = you && UI.auto && UI.takeBack && UI.takeBack[v.id] ? 1 : 0; k[15] = DPR; k[16] = h > 0 ? 1 : 0;
+  return true;
+}
+/* his kept face's box on the glass, device pixels: the face, its outline and the ring a man taken back wears (four face pixels out) */
+function faceBoxOf(k) { const u = k[0], kk = k[3]; return { bx: (k[1] - 4 * kk) * u, by: (k[2] - 4 * kk) * u, w: (FACE.w + 8 * kk) * u, h: (FACE.h + 8 * kk) * u }; }
+function faceLay(F) {   /* his kept face laid on the glass in one copy, the glass's state as it was */
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over'; cx.imageSmoothingEnabled = false;
+  sheetNative(cx).call(cx, F.c, 0, 0, F.w, F.h, F.bx, F.by, F.w, F.h); cx.restore();
+}
+function faceInto(g, v, X, Y, h, now, you, lit, F) {   /* the face drawn into a canvas whose corner is the face's box */
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, g.canvas.width, g.canvas.height);
+  const keepFX = FX, kx = FXOX, ky = FXOY; FX = g; FXOX = -F.bx; FXOY = -F.by;
+  try { return faceDraw(v, X, Y, h, now, you, lit); } finally { FX = keepFX; FXOX = kx; FXOY = ky; }
+}
+function faceLetGo(v) { const F = v._fk; if (F) F.on = false; }
 function drawFace(v, X, Y, h, now, you, lit) {
+  if (window.__FACE_DRAWN_EVERY_FRAME || FX !== cx) { faceLetGo(v); return faceDraw(v, X, Y, h, now, you, lit); }
+  if (FACEK.S !== FIGHT.S) { FACEK.all.forEach(function (F) { F.c.width = 0; F.c.height = 0; }); FACEK.all = []; FACEK.S = FIGHT.S; }   /* a new fight: last fight's kept faces let go (a phone frees a canvas only when it is emptied) */
+  let F = v._fk;
+  if (!F || F.S !== FIGHT.S) { F = v._fk = { c: document.createElement('canvas'), g: null, key: new Float64Array(FACE_KEY_N), now: new Float64Array(FACE_KEY_N), on: false, S: FIGHT.S, bx: 0, by: 0, w: 0, h: 0 }; FACEK.all.push(F); }
+  if (!faceKeyOf(v, X, Y, h, now, you, F.now)) { F.on = false; FACEK.straight++; return faceDraw(v, X, Y, h, now, you, lit); }
+  let same = F.on && !!v._faceBox;
+  for (let i = 0; i < FACE_KEY_N && same; i++) if (F.key[i] !== F.now[i]) same = false;
+  if (same) {
+    faceLay(F); FACEK.kept++;
+    /* the same face, stamped with this frame for every reader: the box, the bars, the wind, the nerve (their places did not move) */
+    const B = v._faceBox; B.at = now; B.lit = !!lit; B.head = Y - h; if (v._wind && you) v._wind.at = now; if (v._bar) { v._bar.lit = !!lit; v._bar.at = now; } if (v._nerve && nerveFace(v)) v._nerve.at = now;
+    if (window.__FACE_KEPT_VERIFY) faceCheck(v, X, Y, h, now, you, lit, F);
+    return B;
+  }
+  const b = faceBoxOf(F.now); F.bx = b.bx; F.by = b.by; F.w = b.w; F.h = b.h;
+  if (F.c.width < b.w || F.c.height < b.h) { F.c.width = Math.max(F.c.width, b.w); F.c.height = Math.max(F.c.height, b.h); F.g = null; }
+  const g = F.g || (F.g = F.c.getContext('2d', window.__FACE_KEPT_VERIFY ? { willReadFrequently: true } : undefined));
+  const B = faceInto(g, v, X, Y, h, now, you, lit, F);
+  for (let i = 0; i < FACE_KEY_N; i++) F.key[i] = F.now[i];
+  F.on = true; FACEK.made++;
+  faceLay(F);
+  return B;
+}
+/* THE GATE'S CHECK (window.__FACE_KEPT_VERIFY): the kept face against the same face drawn fresh this frame, pixel for pixel */
+const FACE_CHECK = { c: null, g: null };
+function faceCheck(v, X, Y, h, now, you, lit, F) {
+  if (!FACE_CHECK.c) { FACE_CHECK.c = document.createElement('canvas'); }
+  const c = FACE_CHECK.c; if (c.width < F.w || c.height < F.h) { c.width = Math.max(c.width, F.w); c.height = Math.max(c.height, F.h); FACE_CHECK.g = null; }
+  const g = FACE_CHECK.g || (FACE_CHECK.g = c.getContext('2d', { willReadFrequently: true }));
+  const B0 = v._faceBox, bars0 = B0 ? B0.bars : null;
+  v._faceBox = { bars: [] };   /* drawn fresh into its own record, the kept one left as it was */
+  try { faceInto(g, v, X, Y, h, now, you, lit, F); } finally { v._faceBox = B0; if (B0) B0.bars = bars0; }
+  const a = g.getImageData(0, 0, F.w, F.h).data, b = F.g.getImageData(0, 0, F.w, F.h).data;
+  let diff = 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) diff++;
+  FACEK.checked++; if (diff) { FACEK.bad++; if (!FACEK.badAt) FACEK.badAt = { id: v.id, diff: diff, key: Array.from(F.key) }; }
+}
+/* ==== /__THE_FACE_IS_KEPT__ ==== */
+function faceDraw(v, X, Y, h, now, you, lit) {   /* the face drawn (on the glass, or into his kept face: FX) */
   const nm = nerveFace(v);   /* __THE_NERVE_MATTERS__: every man with a nerve wears it */
   if (nm && v._nerveShown !== v.morale) { if (v._nerveShown) v._nerveAt = now; v._nerveShown = v.morale; }
   const state = nm && FACE_EYES[v.morale] ? v.morale : 'None', k0 = faceK(h), snap = !!(nm && v._nerveAt && now - v._nerveAt < beatMs()), k = snap ? k0 * 2 : k0;   /* a face that just changed: twice the size for a beat */
   const E = FACE_EYES[state], fr = E.length > 1 && beatPh(now) >= BLINK_ON ? 1 : 0;   /* the eyes dart, squeeze or dart on the beat; the bands never change with the mood */
-  mkOn();
+  faceOn();
   const u = MKU, D = DPR, c0 = mc(X) - Math.floor(FACE.w * k / 2), r0 = mc(Y - h + 1) - 1 - (FACE.h + 1) * k;   /* its outline's foot two cells over the top of his box, as the strip sat: over his painted head, never on it */
   const wind = you ? windOf(v) : null, n = you ? 3 : 2, S = faceShape(state, n, fr), ku = k * u, t = Math.max(1, Math.round(ku / 3));
   const ix = c0 * u, iw = FACE.w * ku, iy = r0 * u, RW = FACE_ROWS[n], rowY = function (i) { return iy + RW[i][0] * ku; }, rowH = function (i) { return RW[i][1] * ku; };
   const am = Math.max(1, v.armBMax + v.armHMax), ar = v.armB + v.armH, hs = healShown(v, now);   /* BESTIARY 5: a heal fills its band on the beat */
   const B = v._faceBox || (v._faceBox = { bars: [] }), L = B.bars;   /* kept on him and written over each frame: nothing new a frame (rule 512) */
   while (L.length < n) L.push({}); L.length = n;
-  cx.save(); faceClip(ix, iy, ku);
+  FX.save(); faceClip(ix, iy, ku);
   let i = 0, Sb = null;
   if (you) {   /* THE WIND OVER HIS MEN'S HEADS (FIGHT SCREEN 9): his men's stamina, the top band: blue, pale when it will not pay his blow; a man who never tires wears it full */
     Sb = faceBar(L[i], 'stamina', wind ? wind.of : 1, wind ? wind.left : 1, wind && wind.winded ? WIND.winded : WIND.ink, ix, rowY(i), iw, rowH(i), t, D); i++;
     if (wind) {   /* the first tap on a man of theirs: the part of his wind the blow will take blinks on the beat, as the target's bands do */
       const cost = UI.pend && UI.pend.target && FIGHT.current() === v && crewControlled(v) ? FIGHT.strikeCost(v, UI.pend.sweep).fat : 0, costD = cost > 0 ? Math.min(Sb.fillD, Math.max(1, Math.round(iw * cost / wind.of))) : 0;
-      if (costD > 0) { cx.fillStyle = beatPh(now) < BLINK_ON ? '#f2ead8' : '#5c5040'; cx.fillRect(ix + Sb.fillD - costD, Sb.yD, costD, Sb.hD); }
+      if (costD > 0) { FX.fillStyle = beatPh(now) < BLINK_ON ? '#f2ead8' : '#5c5040'; FX.fillRect(ix + Sb.fillD - costD, Sb.yD, costD, Sb.hD); }
       const W = v._wind || (v._wind = {});   /* what was drawn, for the gates */
       W.left = wind.left; W.of = wind.of; W.winded = wind.winded; W.w = Sb.fill; W.cost = costD / D; W.x = ix / D; W.y = Sb.y; W.bw = iw / D; W.wD = Sb.fillD; W.costD = costD; W.bwD = iw; W.inkYD = Sb.inkY; W.yD = Sb.yD; W.hD = Sb.hD; W.dead = Sb.dead; W.at = now;
     }
   }
   const A = faceBar(L[i], 'armour', am, ar, FACE_BAR.armour, ix, rowY(i), iw, rowH(i), t, D); i++;
   const Hb = faceBar(L[i], 'health', v.hpMax, Math.max(0, hs ? hs.hp : v.hp), FACE_BAR.health, ix, rowY(i), iw, rowH(i), t, D, true);   /* a living man's health band never reads empty */
-  if (hs && hs.hp > hs.from) { const a = Math.round(iw * hs.from / v.hpMax); cx.fillStyle = HEAL_GREEN; cx.fillRect(ix + a, Hb.yD, Math.max(1, Hb.fillD - a), Hb.hD); }   /* the part that came back, lit green */
+  if (hs && hs.hp > hs.from) { const a = Math.round(iw * hs.from / v.hpMax); FX.fillStyle = HEAL_GREEN; FX.fillRect(ix + a, Hb.yD, Math.max(1, Hb.fillD - a), Hb.hD); }   /* the part that came back, lit green */
   B.xD = ix; B.wD = iw; B.armour = A; B.health = Hb; B.stamina = Sb;
   B.chip = chipOn(v, B, now);   /* THE PUNCH: what the blow took stays bright on his bands, then drains (the damage tick) */
   /* WHAT THE BLOW TAKES, ON HIS BANDS (one tap to see): the part of his armour and of his health one hit takes, blinking on the beat */
   const pv = UI.pend && UI.pend.target === v && UI.pend.pv;
   if (pv && crewControlled(FIGHT.current())) {
     const ta = Math.min(ar, pv.armour), th2 = Math.min(Math.max(0, v.hp), pv.hp);
-    cx.fillStyle = beatPh(now) < BLINK_ON ? '#f2ead8' : '#5c5040';
+    FX.fillStyle = beatPh(now) < BLINK_ON ? '#f2ead8' : '#5c5040';
     faceSeg(ix, iw, (ar - ta) / am, ta / am, A); faceSeg(ix, iw, (v.hp - th2) / v.hpMax, th2 / v.hpMax, Hb);
   }
   /* THE EYES AND THE MOUTH, on top: the outline's dark over a band's colour, the band's own colour over its lost (dark) part */
   const R = S.runs;
   for (let j = 0; j < R.length; j++) { const q = R[j], b = L[q[3]], x0 = (c0 + q[0] * k) * u, x1 = x0 + q[2] * ku, y0 = (r0 + q[1] * k) * u, e = b.xD + b.fillD;
-    if (e > x0) { cx.fillStyle = FACE.ink; cx.fillRect(x0, y0, Math.min(x1, e) - x0, ku); }
-    if (x1 > e) { const a = Math.max(x0, e); cx.fillStyle = faceDim(b.ink, FACE.lit); cx.fillRect(a, y0, x1 - a, ku); } }
-  cx.restore();
-  cxDraw(faceOutline(ku), 0, 0, (FACE.w + 2) * ku, (FACE.h + 2) * ku, (c0 - k) * u, (r0 - k) * u, (FACE.w + 2) * ku, (FACE.h + 2) * ku);   /* the outline last: the corners are the face's */
+    if (e > x0) { FX.fillStyle = FACE.ink; FX.fillRect(x0, y0, Math.min(x1, e) - x0, ku); }
+    if (x1 > e) { const a = Math.max(x0, e); FX.fillStyle = faceDim(b.ink, FACE.lit); FX.fillRect(a, y0, x1 - a, ku); } }
+  FX.restore();
+  sheetDraw(FX, [faceOutline(ku), 0, 0, (FACE.w + 2) * ku, (FACE.h + 2) * ku, (c0 - k) * u, (r0 - k) * u, (FACE.w + 2) * ku, (FACE.h + 2) * ku]);   /* the outline last: the corners are the face's */
   /* __TAP_A_MAN_TO_TAKE_HIM_BACK__ (AUTO ONE, rule 640(b)): his man he tapped while AUTO runs wears a plain ring of his hand's amber one
      cell outside his face (its four sides, the corners left round), steady, never over the bands: AUTO hands him his turn */
   const taken = !!(you && UI.auto && UI.takeBack && UI.takeBack[v.id]);
   if (taken) { const o = (c0 - k * 3) * u, q = (r0 - k * 3) * u, W2 = (FACE.w + 6) * ku, H2 = (FACE.h + 6) * ku, t2 = ku * (1 + 1), kc = ku * 3;   /* two cells thick, one cell off his outline */
-    cx.fillStyle = '#000'; cx.fillRect(o + kc - ku, q - ku, W2 - kc * 2 + ku * 2, ku); cx.fillRect(o + kc - ku, q + H2, W2 - kc * 2 + ku * 2, ku); cx.fillRect(o - ku, q + kc - ku, ku, H2 - kc * 2 + ku * 2); cx.fillRect(o + W2, q + kc - ku, ku, H2 - kc * 2 + ku * 2);   /* a dark edge outside it, so it reads over any ground */
-    cx.fillStyle = TAKE_BACK_INK; cx.fillRect(o + kc, q, W2 - kc * 2, t2); cx.fillRect(o + kc, q + H2 - t2, W2 - kc * 2, t2); cx.fillRect(o, q + kc, t2, H2 - kc * 2); cx.fillRect(o + W2 - t2, q + kc, t2, H2 - kc * 2);
-    cx.fillRect(o + kc - ku, q + ku, ku, ku); cx.fillRect(o + W2 - kc, q + ku, ku, ku); cx.fillRect(o + kc - ku, q + H2 - t2, ku, ku); cx.fillRect(o + W2 - kc, q + H2 - t2, ku, ku);   /* the round corners joined */ }
-  mkOff();
+    FX.fillStyle = '#000'; FX.fillRect(o + kc - ku, q - ku, W2 - kc * 2 + ku * 2, ku); FX.fillRect(o + kc - ku, q + H2, W2 - kc * 2 + ku * 2, ku); FX.fillRect(o - ku, q + kc - ku, ku, H2 - kc * 2 + ku * 2); FX.fillRect(o + W2, q + kc - ku, ku, H2 - kc * 2 + ku * 2);   /* a dark edge outside it, so it reads over any ground */
+    FX.fillStyle = TAKE_BACK_INK; FX.fillRect(o + kc, q, W2 - kc * 2, t2); FX.fillRect(o + kc, q + H2 - t2, W2 - kc * 2, t2); FX.fillRect(o, q + kc, t2, H2 - kc * 2); FX.fillRect(o + W2 - t2, q + kc, t2, H2 - kc * 2);
+    FX.fillRect(o + kc - ku, q + ku, ku, ku); FX.fillRect(o + W2 - kc, q + ku, ku, ku); FX.fillRect(o + kc - ku, q + H2 - t2, ku, ku); FX.fillRect(o + W2 - kc, q + H2 - t2, ku, ku);   /* the round corners joined */ }
+  faceOff();
   const cell = u / D;
   B.x = (c0 - k) * cell; B.y = (r0 - k) * cell; B.w = (FACE.w + 2) * k * cell; B.h = (FACE.h + 2) * k * cell; B.top = B.y; B.ix = c0 * cell; B.iy = r0 * cell; B.cell = k * cell; B.k = k; B.rim = k * cell; B.snap = snap; B.lit = !!lit;
   B.taken = taken;   /* rule 640(b): the ring drawn, for the gate */
@@ -15289,7 +15381,7 @@ function faceFeatInk(B, c, r) {
   const b = B.bars[bi], x = (B.ix + (c + .4) * B.cell) * DPR; return !b ? FACE.ink : x < b.xD + b.fillD ? FACE.ink : faceDim(b.ink, FACE.lit);
 }
 /* a part of a bar, from and len its shares (the blow's price, blinking) */
-function faceSeg(ix, iw, from, len, b) { const a = Math.round(ix + iw * from), e = Math.round(ix + iw * (from + len)); if (e > a) cx.fillRect(a, b.yD, e - a, b.hD); }
+function faceSeg(ix, iw, from, len, b) { const a = Math.round(ix + iw * from), e = Math.round(ix + iw * (from + len)); if (e > a) FX.fillRect(a, b.yD, e - a, b.hD); }
 /* THE NERVE ON THE CARD (FIGHT SCREEN 9, FIGHT SCREEN 8's NEXT (1)): the same mark, pinned to the photo of the man on the card (the
    laptop's and the phone's, which reads it off this one), so the man he is looking at says his nerve where he looks for his blood.
    A picture made once a state from NERVE_MARK's own cells (the board's ink a cell under it, the flag's rim a cell left); the word for
@@ -15539,15 +15631,315 @@ function headH(v, h) {
   const sh = beastTop(lookOf(v)); if (!sh) return h;
   return Math.max(h / 6, Math.min(h * 2, h * bodyK(v) * sh));
 }
-function drawMan(v, tw, th) {
-  const h = manH(), you = v.side === 'you', now = performance.now();
-  const kn = knockOf(v, h, now), wp = wPush(v, h, now);   /* THE PUNCH: knocked from the blow, or lunging into his own; __THE_FIGHTS_WEIGHT__: behind his shield, off his shot */
-  const X = sx((dx(v) + .5) * UI.tw) + dodgeLean(v, h, now) + kn.x + wp.x, feet = sy((dy(v) + .9) * UI.th) + kn.y + wp.y;
-  const lvl = th * riseAt(v.x, v.y);
-  const Y = feet - lvl;
-  if (v.champion && !v._seen) pop(v, '', '#e0a040', true, v.name + (v.champTitle ? ', ' + v.champTitle : '') + ', is with them.');   /* __CHAMPIONS_ARE_NAMED_MEN__ (draft:true) */
-  v._seen = true;
-  const fade = v._outAt !== undefined ? outAlpha(v, now) : 1, past = fade < 1;   /* __YOU_SEE_THEM_RUN__: past the edge, fading; no shadow off the board */
+/* ==== __A_MAN_IS_DRAWN_WHEN_HE_CHANGES__ (FIGHT ENGINE ONE 12/16/26, VAMILY rules 666, 668; ask rows 1292, 1293; Paolo 12/16: 'you have to
+   create a whole efficient coding system where we can hold up to 60-80 fighters on screen'; records/BOHEMIA_FIGHT_ENGINE_ONE_RESEARCH_12_16_26.md
+   step 2). MEASURED (his late save, a road fight dealt again at 80 men, phone upright, CPU 4x): the men were 48 of 100 ms a frame, and only
+   6.8% of the men's pictures changed from one frame to the next (tools/bohemia_fight_engine_why_it_changed.js): the fight worked out every
+   man's whole picture sixty times a second to paint, 93 times in 100, the picture already there.
+   NOW a man's body (his lamp shadow, his contact shadow, his body, what he holds and wears, the layers over him) is drawn once into his own
+   picture and laid on the glass in one copy, frame after frame, until something it is drawn from moves:
+     - anything about him or the glass changes: where he stands (to the float), the camera, his pose and facing, his nerve, his blood and
+       armour, the sheets he is drawn from, his hurt, the layers in front of him, the night;
+     - HIS CLOCKS: every idle, held idle and in-between (SMOOTH ONE's) is a pure function of the clock on the rig's grid (three keys a
+       beat, the in-betweens' steps); while he is drawn, each clock he reads says when it next shows something else (the same sums as
+       BohemiaIdles.between, mankClock), and he is drawn again at that moment, to the frame;
+     - and once at least every beat (500 ms at 120 BPM), his own phase: the backstop under his clocks.
+   While anything on him MOVES (his walk, his blow, a blow on him, a flare, a dodge, a block, a reload, a fall, a run off the board, the man
+   whose turn it is, the man picked, a man dragged, a kill cam, a net, a cart, a ghost, a machine) he is drawn straight, as before.
+   THE SAME PIXELS: what is kept is what the fight drew for him that frame, taken down by the fight's own recorder (MANC) and played into his
+   picture at once; window.__MAN_KEPT_VERIFY draws every kept man fresh as well and compares the two, pixel for pixel (the gate's leg).
+   window.__MAN_DRAWN_EVERY_FRAME_WHOLE: the old way. ==== */
+const MANK = { made: 0, kept: 0, straight: 0, plain: 0, why: {}, checked: 0, bad: 0, badPx: 0, badAt: null, S: null, all: [], timing: false, wake: Infinity, t0: 0 };
+window.__MAN_KEPT = MANK;
+const MANK_N = 21;
+const MANK_BACKSTOP_KEYS = 3;   /* every kept man drawn again at least once a beat (three keys), on his own phase: the backstop under his clocks */
+const MANK_CLIP = {};
+let MANK_CLIP_N = 0;
+function mankClipI(c) { return MANK_CLIP[c] || (MANK_CLIP[c] = ++MANK_CLIP_N); }
+/* the next moment a clock shows something else (pose a now, poseAt(k) the pose at key k): the next key where the pose changes, and while
+   an in-between can be drawn before it (SMOOTH ONE's window, BohemiaIdles.between's own sums) every step of it */
+function mankClock(poseAt, now, keyMs, a, prefix) {
+  if (!MANK.timing || !(keyMs > 0)) return;
+  const k = Math.floor(now / keyMs);
+  let J = 0, b = null;
+  for (let j = 1; j <= 24; j++) { const q = poseAt(k + j); if (q !== a) { J = j; b = q; break; } }
+  if (!J) { mankWakeAt((k + 25) * keyMs); return; }
+  let wake = (k + J) * keyMs;
+  const B = window.BohemiaIdles, T = B && B.betweenTable ? B.betweenTable() : null, on = !!(T && B.smooth && B.smooth().on);
+  if (on && b !== null && b !== undefined && B.blends(a, b, prefix || '')) {
+    const win = T.window_keys || 2, kOpen = k + J - win;
+    if (k < kOpen) wake = Math.min(wake, kOpen * keyMs);
+    else {
+      let back = 0; while (back < win && poseAt(k - back - 1) === a) back++;
+      const W = Math.min(win, back + J), land = (k + J) * keyMs, st = land - W * keyMs, n = Math.max(2, Math.round(W * keyMs / (T.step_ms || 41.67))), sp = W * keyMs / n;
+      const tb = now < st ? st + sp : st + (Math.floor((now - st) / sp) + 1) * sp;
+      wake = Math.min(wake, tb, (k + 1) * keyMs);
+    }
+  }
+  mankWakeAt(wake);
+}
+function mankWakeAt(t) { if (MANK.timing) MANK.clocks = (MANK.clocks | 0) + 1; if (MANK.timing && t < MANK.wake) MANK.wake = Math.max(t, MANK.t0 + 0.001); }
+/* the clocks a man is drawn from, each asked once while he is drawn (installed once, quiet unless MANK.timing) */
+function mankHooks() {
+  const B = window.BohemiaIdles;
+  if (B && !B.__mank && B.frame && B.between && B.at) { B.__mank = true;
+    const f0 = B.frame, b0 = B.between;
+    const late = function () { return B.smooth ? (B.smooth().late | 0) : 0; };
+    B.frame = function (look, seed, now, f, o) {
+      const L0 = MANK.timing ? late() : 0, r = f0.apply(this, arguments);
+      if (MANK.timing && late() > L0) mankWakeAt(MANK.t0 + 0.001);   /* his in-between had no room this frame: asked again the next */
+      if (MANK.timing) { try { const keyMs = ((o && o.beatMs) || 500) / 3, q = B.at(seed, now, o);
+        if (!q || !r) mankWakeAt(now + keyMs / 2);   /* not in yet: asked again soon */
+        else mankClock(function (k) { const z = B.at(seed, (k + .5) * keyMs, o); return z ? z.pose : null; }, now, keyMs, q.pose, ''); } catch (_e) { mankWakeAt(now); } }
+      return r; };
+    /* an in-between the frame's share had no room for (BohemiaIdles.mixed: 'a step late, never a frame late') is asked again the next frame */
+    const m0 = B.mixed; if (m0) B.mixed = function () { const L0 = MANK.timing ? late() : 0, r = m0.apply(this, arguments); if (MANK.timing && late() > L0) mankWakeAt(MANK.t0 + 0.001); return r; };
+    const g0 = B.gun; if (g0) B.gun = function () { const L0 = MANK.timing ? late() : 0, r = g0.apply(this, arguments); if (MANK.timing && late() > L0) mankWakeAt(MANK.t0 + 0.001); return r; };
+    B.between = function (poseAt, now, keyMs, a, prefix) { if (MANK.timing) { try { mankClock(poseAt, now, keyMs, a, prefix); } catch (_e) { mankWakeAt(now); } } return b0.apply(this, arguments); };
+  }
+  /* WHAT HE IS DRAWN FROM STAYS HELD: every picture his drawing touched (a cell's facing, a held sheet) is touched again on each frame his kept
+     picture is laid, so MEMORY ONE's keeper (cellsSweep, poseSweep) sees him drawn, as he is (measured: without it a kept two-hander's
+     axe cells were let go and his next drawing showed him the fallback way for a frame) */
+  if (!window.holdImg.__mank) { const i0 = window.holdImg; const iw = function (file, dir) { const r = i0.apply(this, arguments); if (MANK.timing) { if (!r) MANK.notIn = (MANK.notIn | 0) + 1; const e = HOLD.ims[(dir || 'rig_hold/') + file]; if (e) MANK.holds.push(e); } return r; }; iw.__mank = true; window.holdImg = iw; }
+  if (!window.cellGet.__mank) { const c0 = window.cellGet; const cw = function (url, cells, i) { const r = c0.apply(this, arguments); if (MANK.timing && cells && cells[i]) { const E = CELLS.by[url], D = CELLS.dirs[url]; if (E) MANK.touch.push(E, D && D[i] >= 0 ? D[i] : 8); } return r; }; cw.__mank = true; window.cellGet = cw; }
+  if (!window.rigLater.__mank) { const r0 = window.rigLater; const rw = function () { if (MANK.timing) MANK.notIn = (MANK.notIn | 0) + 1; return r0.apply(this, arguments); }; rw.__mank = true; window.rigLater = rw; }
+  if (!window.holdIdle.__mank) { const h0 = window.holdIdle;
+    const hw = function (v, clip, now, TL, slots) {
+      const r = h0.apply(this, arguments);
+      if (MANK.timing) { try { const keyMs = beatMs() / 3; mankClock(function (k) { return h0(v, clip, (k + .5) * keyMs, TL, slots); }, now, keyMs, r, 'hold:' + clip + ':'); } catch (_e) { mankWakeAt(now); } }
+      return r; };
+    hw.__mank = true; window.holdIdle = hw; }
+}
+/* anything on him that moves this frame: he is drawn straight (a reason), else '' */
+function mankMoving(v, now) {
+  if (UI.cut) return 'cut';
+  if (v.ghost || v.machine || v.netted || v.cart || v.staff && v.cartFace != null) return 'kind';
+  if (v._outAt !== undefined || v._fallAt !== undefined || v.dead || v.down) return 'leaving';
+  if (FIGHT.current() === v) return 'his turn';
+  if (UI.pend && (UI.pend.target === v)) return 'picked';
+  if (UI.drag && UI.drag.u === v) return 'dragged';
+  if (walkOf(v)) return 'walking';
+  const a = UI.anim[0]; if (a && a.e && (a.e.id === v.id || a.e.to === v.id)) return 'in the act';
+  for (let i = 1; i < UI.anim.length; i++) { const q = UI.anim[i]; if (q && q.e && (q.e.id === v.id || q.e.to === v.id)) return 'next act'; }
+  const B = beatMs(), id = v.id, near = function (t) { return t !== undefined && t !== null && now >= t - B * 2 && now < t + B * 6; };
+  const P = UI.punch && UI.punch[id]; if (P && near(P.at)) return 'punch';
+  for (const k in (UI.punch || {})) { const q = UI.punch[k]; if (q && q.by === id && near(q.at)) return 'punching'; }
+  const l = UI.lunge && UI.lunge[id]; if (l && near(l.at)) return 'lunge';
+  const fl = UI.flare && UI.flare[id]; if (fl && near(fl.at)) return 'flare';
+  const bk = UI.block && UI.block[id]; if (bk && near(bk.at)) return 'block';
+  const dg = UI.dodge && UI.dodge[id]; if (dg && near(dg.t)) return 'dodge';
+  const fh = UI.flash && UI.flash[id]; if (fh !== undefined && near(fh)) return 'flash';
+  if (UI.hitUntil && UI.hitUntil[id] > now - B) return 'hit';
+  if (UI.muzzle && UI.muzzle[id]) return 'muzzle';
+  if (v._reloadAt !== undefined && now - v._reloadAt < B * 2.5) return 'reload';
+  if (UI.heals && UI.heals[id] && near(UI.heals[id].at)) return 'heal';
+  return '';
+}
+/* what his body is drawn from, as numbers (k) and things (o); '' when it can be kept, else why not */
+function mankKeyOf(v, tw, th, h, now, X, Y, feet, alpha, bodyIn, k, o) {
+  const why = mankMoving(v, now); if (why) return why;
+  const p = poseOf(v, stopNow(v, now)), L = lookOf(v);
+  k[0] = X; k[1] = Y; k[2] = feet; k[3] = h; k[4] = tw; k[5] = th; k[6] = UI.zoom; k[7] = DPR; k[8] = W; k[9] = H;
+  k[10] = alpha; k[11] = mankClipI(p.clip); k[12] = p.col; k[13] = v._face === undefined ? -1 : v._face; k[14] = v.hp; k[15] = v.armB + v.armH;
+  k[16] = FIGHT.S.night ? 1 : 0; k[17] = bodyIn ? 1 : 0; k[18] = v.x * 1000 + v.y; k[19] = (v._saves && v._saves.length) || 0;
+  const gs = gunSheet(v, L); k[20] = gs ? gs.row : -1;   /* a new answer object each call: its picture and its row */
+  o[0] = sheetOf(v); o[1] = L; o[2] = gs ? gs.img : null; o[3] = v.weapon; o[4] = v.shield; o[5] = v.shieldBack; o[6] = UI.layer ? UI.layer.key : null;
+  o[7] = UI.layer && UI.layer.by ? UI.layer.by[v.id] : null; o[8] = v.helmet; o[9] = v.armour; o[10] = v.belt; o[11] = v.vest; o[12] = v.morale; o[13] = v.look;
+  o[14] = UI.imgs['fight_rig/' + L.file]; o[15] = HOLD.meta; o[16] = MELEE.meta; o[17] = window.__SEEN_HIDE === v.id;
+  return '';
+}
+function mankSame(F) { if (!F.on) return false; for (let i = 0; i < MANK_N; i++) if (F.k[i] !== F.k1[i]) return false; for (let i = 0; i < F.o.length; i++) if (F.o[i] !== F.o1[i]) return false; return true; }
+/* 0 drawn straight, 1 taken down to be kept (manKept finishes it), 2 his kept picture laid */
+function manKeep(v, tw, th, h, now, X, Y, feet, alpha, past, bodyIn) {
+  if (window.__MAN_DRAWN_EVERY_FRAME_WHOLE || MANC.on || FX !== cx) return 0;
+  mankHooks();
+  if (MANK.S !== FIGHT.S) { MANK.all.forEach(function (F) { F.c.width = 0; F.c.height = 0; }); MANK.all = []; MANK.S = FIGHT.S; }   /* a new fight: last fight's pictures let go */
+  let F = v._mk;
+  if (!F || F.S !== FIGHT.S) { F = v._mk = { c: document.createElement('canvas'), g: null, k: new Float64Array(MANK_N), k1: new Float64Array(MANK_N), o: [], o1: [], on: false, S: FIGHT.S, bx: 0, by: 0, w: 0, h: 0, wake: 0, ats: [], phase: 0, touch: [], holds: [] };
+    let hs = 0; for (let i = 0; i < v.id.length; i++) hs = (hs * 31 + v.id.charCodeAt(i)) >>> 0; F.phase = (hs % 1000) / 1000; MANK.all.push(F); }
+  const why = mankKeyOf(v, tw, th, h, now, X, Y, feet, alpha, bodyIn, F.k1, F.o1);
+  if (why) { F.on = false; MANK.straight++; MANK.why[why] = (MANK.why[why] | 0) + 1; return 0; }
+  const keyMs = beatMs() / 3;
+  if (window.__MANK_DEBUG) { const M = MANK.miss || (MANK.miss = {}); let r = '';
+    if (!F.on) r = 'new'; else { for (let i = 0; i < MANK_N && !r; i++) if (F.k[i] !== F.k1[i]) r = 'k' + i; for (let i = 0; i < F.o1.length && !r; i++) if (F.o[i] !== F.o1[i]) r = 'o' + i; if (!r && !(now < F.wake)) r = 'wake'; if (!r && !(now < F.until)) r = 'until'; }
+    if (r) M[r] = (M[r] | 0) + 1; }
+  let glassSame = true;
+  if (F.on && F.init) { const D = MANC.desc; for (let i = 0; i < MANC_PROPS.length && glassSame; i++) if ((F.used & (1 << i)) && D[MANC_PROPS[i]] && D[MANC_PROPS[i]].get.call(cx) !== F.init[i]) glassSame = false;
+    if (glassSame) { const T = MANC.fn.getTransform.call(cx), m = F.m0; if (T.a !== m[0] || T.b !== m[1] || T.c !== m[2] || T.d !== m[3] || T.e !== m[4] || T.f !== m[5]) glassSame = false; } }
+  if (window.__MANK_DEBUG && F.on && !glassSame) { const M = MANK.miss || (MANK.miss = {}); M.glass = (M.glass | 0) + 1; }
+  if (glassSame && mankSame(F) && now < F.wake && now < F.until) {
+    const sb = v._seenBox; if (sb) { sb.x = X; sb.feet = Y; sb.h = h; sb.at = now; sb.body = bodyIn; }
+    for (let i = 0; i < F.ats.length; i++) { const q = v[F.ats[i]]; if (q && typeof q === 'object') q.at = now; }
+    if (F.waited) v._armsWaited = now;
+    for (let i = 0; i < F.touch.length; i += 2) { const E = F.touch[i]; if (CELLS.by[E.url] === E) { E.seen = now; E.at[F.touch[i + 1]] = now; } }
+    for (let i = 0; i < F.holds.length; i++) F.holds[i].at = now;
+    if (v._ce) { const f = v._face || 0; for (let i = 0; i < v._ce.length; i++) if (CELLS.by[v._ce[i].url] === v._ce[i]) v._ce[i].at[f] = now; }   /* cellsTurn's own: the facing he stands in stays held */
+    MANK.kept++;
+    if (window.__MAN_KEPT_VERIFY) return 3;   /* the gate's check draws him fresh first (drawMan), then his kept picture is laid */
+    mankLay(F);
+    return 2;
+  }
+  /* taken down: everything the fight draws for his body this frame is kept by the recorder, his clocks asked when they change */
+  const D = MANC.desc, Fn = MANC.fn, init = MANC.init, np = MANC_PROPS.length;
+  for (let i = 0; i < np; i++) { const d = D[MANC_PROPS[i]]; init[i] = d ? d.get.call(cx) : undefined; }
+  const T0 = Fn.getTransform.call(cx); F.m0 = [T0.a, T0.b, T0.c, T0.d, T0.e, T0.f]; F.init = init.slice();
+  const S = MANC.st = mancState(); for (let i = 0; i < np; i++) S.p[i] = init[i]; S.t = 0; for (let i = 0; i < 6; i++) S.m[i] = F.m0[i]; S.dash = null;
+  MANC.stack = []; MANC.buf.length = 0; MANC.used = 0; MANC.ok = true; MANC.why = ''; MANC.cpi = 0;
+  const Bx = MANC.box; Bx[0] = Infinity; Bx[1] = Infinity; Bx[2] = -Infinity; Bx[3] = -Infinity;
+  MANK.timing = true; MANK.wake = Infinity; MANK.t0 = now; MANK.clocks = 0; MANK.touch = []; MANK.holds = []; MANK.c0 = CELLS.missed + CELLS.heldBack + (MANK.notIn | 0);
+  MANK.cur = { v: v, F: F, now: now, keyMs: keyMs };
+  MANC.on = true;
+  return 1;
+}
+/* a kept picture played into his own canvas: the recorder's play (mancPlay) with its saves and restores held to its own depth, so a
+   restore with no save of its own (a drawing that restored what it found) can never pop the canvas's state into the next man's (measured:
+   a clip left over from one man's play cut the next man's outline, one pixel at a time) */
+function mankPlay(g, buf, bx, by) {
+  let depth = 0;
+  for (let i = 0; i < buf.length;) {
+    const code = buf[i];
+    if (code === MANC_SET) { g[MANC_PROPS[buf[i + 1]]] = buf[i + 2]; i += 3; continue; }
+    const n = buf[i + 1], k = MANC_KEEP[code];
+    if (k === 'save') { depth++; g.save(); i += 2 + n; continue; }
+    if (k === 'restore') { if (depth > 0) { depth--; g.restore(); } i += 2 + n; continue; }
+    const a = buf.slice(i + 2, i + 2 + n); i += 2 + n;
+    if (k === 'drawImage') { sheetDraw(g, a); continue; }
+    if (k === 'setTransform') { if (n >= 6) g.setTransform(a[0], a[1], a[2], a[3], a[4] - bx, a[5] - by); else { const M = a[0] || { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }; g.setTransform(M.a, M.b, M.c, M.d, (M.e || 0) - bx, (M.f || 0) - by); } continue; }
+    if (k === 'resetTransform') { g.setTransform(1, 0, 0, 1, -bx, -by); continue; }
+    g[k].apply(g, a);
+  }
+  while (depth-- > 0) g.restore();
+}
+/* his canvas as new before a play: cleared, and nothing of the last play left on it (its state, its clip, its path: a path is not part of
+   save and restore, so a play that ended on a path handed it to the next) */
+function mankFresh(g) {
+  if (typeof g.reset === 'function') { g.reset(); return; }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.beginPath(); g.clearRect(0, 0, g.canvas.width, g.canvas.height);
+}
+function mankLay(F) {
+  if (!(F.w > 0)) return;
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over'; cx.imageSmoothingEnabled = false;
+  sheetNative(cx).call(cx, F.c, 0, 0, F.w, F.h, F.bx, F.by, F.w, F.h); cx.restore();
+}
+function manKept(v, now, lay) {
+  const C = MANK.cur, F = C.F; MANC.on = false; MANK.timing = false; MANK.cur = null;
+  /* a picture of his not in yet (a cell on its way, a man held on his last cell, a sheet asked): what was drawn is for now; drawn again in two frames */
+  const provisional = CELLS.missed + CELLS.heldBack + (MANK.notIn | 0) !== MANK.c0;
+  const buf = MANC.buf, fin = MANC.st, D = MANC.desc, Fn = MANC.fn, np = MANC_PROPS.length, init = F.init, m0 = F.m0;
+  while (MANC.stack.length) MANC.pool.push(MANC.stack.pop()), mancNo('a save left open');
+  MANC.pool.push(fin);
+  const after = function () {   /* what he left set on the glass stays set, as it would have */
+    for (let i = 0; i < np; i++) { const d = D[MANC_PROPS[i]]; if (d && fin.p[i] !== init[i]) d.set.call(cx, fin.p[i]); }
+    if (fin.m[0] !== m0[0] || fin.m[1] !== m0[1] || fin.m[2] !== m0[2] || fin.m[3] !== m0[3] || fin.m[4] !== m0[4] || fin.m[5] !== m0[5]) Fn.setTransform.call(cx, fin.m[0], fin.m[1], fin.m[2], fin.m[3], fin.m[4], fin.m[5]);
+  };
+  const B = MANC.box, bx = Math.floor(B[0]) - 2, by = Math.floor(B[1]) - 2, bw = Math.ceil(B[2]) + 2 - bx, bh = Math.ceil(B[3]) + 2 - by;
+  /* a picture can be kept when nothing in it depends on the glass under it (no blend, no read, no clear, no words): a canvas remade
+     between frames is fine here, it is played into his picture this same frame */
+  const ok = MANC.ok || MANC.why === 'a canvas remade between frames';
+  const empty = !buf.length || !(bw > 0 && bh > 0);
+  if (!ok || (!empty && bw * bh > 1400 * 1400)) {
+    MANK.plain++; MANK.why['plain: ' + (MANC.why || 'too big')] = (MANK.why['plain: ' + (MANC.why || 'too big')] | 0) + 1; F.on = false;
+    if (lay) { Fn.save.call(cx); Fn.setTransform.call(cx, m0[0], m0[1], m0[2], m0[3], m0[4], m0[5]); mancPlay(cx, buf, 0, 0); Fn.restore.call(cx); after(); } return;
+  }
+  if (empty) { F.w = 0; F.h = 0; }
+  else {
+    if (F.c.width < bw || F.c.height < bh) { F.c.width = Math.max(F.c.width, bw); F.c.height = Math.max(F.c.height, bh); F.g = null; }
+    const g = F.g || (F.g = F.c.getContext('2d', window.__MAN_KEPT_VERIFY ? { willReadFrequently: true } : undefined));
+    mankFresh(g);
+    g.save();
+    for (let i = 0; i < np; i++) if (D[MANC_PROPS[i]] && init[i] !== undefined) g[MANC_PROPS[i]] = init[i];
+    g.setTransform(m0[0], m0[1], m0[2], m0[3], m0[4] - bx, m0[5] - by);
+    mankPlay(g, buf, bx, by);
+    g.restore();
+    if (window.__MANK_KEEP_LAST) { MANK.lastBuf = buf.slice(); MANK.lastBox = [bx, by, bw, bh]; MANK.lastInit = init.slice(); MANK.lastM0 = m0.slice(); MANK.lastId = v.id; }
+    if (window.__MANK_PLAY_TWICE) {   /* debug: the same buffer played a second time into a scratch, compared */
+      const c2 = MANK.p2 || (MANK.p2 = document.createElement('canvas')); if (c2.width < bw || c2.height < bh) { c2.width = Math.max(c2.width, bw); c2.height = Math.max(c2.height, bh); MANK.p2g = null; }
+      const g2 = MANK.p2g || (MANK.p2g = c2.getContext('2d', { willReadFrequently: true }));
+      mankFresh(g2); g2.save();
+      for (let i = 0; i < np; i++) if (D[MANC_PROPS[i]] && init[i] !== undefined) g2[MANC_PROPS[i]] = init[i];
+      g2.setTransform(m0[0], m0[1], m0[2], m0[3], m0[4] - bx, m0[5] - by); mankPlay(g2, buf, bx, by); g2.restore();
+      const c3 = document.createElement('canvas'); c3.width = bw; c3.height = bh; const g3 = c3.getContext('2d', { willReadFrequently: true });
+      g3.save(); for (let i = 0; i < np; i++) if (D[MANC_PROPS[i]] && init[i] !== undefined) g3[MANC_PROPS[i]] = init[i];
+      g3.setTransform(m0[0], m0[1], m0[2], m0[3], m0[4] - bx, m0[5] - by); mankPlay(g3, buf, bx, by); g3.restore();
+      const A3 = g3.getImageData(0, 0, bw, bh).data, B22 = g2.getImageData(0, 0, bw, bh).data; let d23 = 0; for (let i = 0; i < A3.length; i++) if (A3[i] !== B22[i]) d23++;
+      MANK.p23 = (MANK.p23 | 0) + (d23 ? 1 : 0);
+      if (d23 && !MANK.firstU) { const ends = []; for (let j = 0; j < buf.length;) { const c = buf[j]; if (c === MANC_SET) { j += 3; ends.push([j, 'set ' + MANC_PROPS[buf[j - 2]]]); continue; } const nn = buf[j + 1], x = buf[j + 2]; j += 2 + nn; ends.push([j, MANC_KEEP[c] + (MANC_KEEP[c] === 'drawImage' ? ' ' + (x && x.constructor && x.constructor.name) + ' ' + String((x && (x.src || (x.atlas && x.atlas.src))) || '').split('/').pop().slice(0, 30) : '')]); }
+        const pl = function (upto) { const cc = document.createElement('canvas'); cc.width = bw; cc.height = bh; const gg = cc.getContext('2d', { willReadFrequently: true }); gg.save(); for (let i = 0; i < np; i++) if (D[MANC_PROPS[i]] && init[i] !== undefined) gg[MANC_PROPS[i]] = init[i]; gg.setTransform(m0[0], m0[1], m0[2], m0[3], m0[4] - bx, m0[5] - by); mankPlay(gg, buf.slice(0, upto), bx, by); gg.restore(); return gg.getImageData(0, 0, bw, bh).data; };
+        for (const q of ends) { const x1 = pl(q[0]), x2 = pl(q[0]); let dd = 0; for (let i = 0; i < x1.length; i++) if (x1[i] !== x2[i]) dd++; if (dd) { MANK.firstU = { id: v.id, op: q[1], d: dd }; break; } }
+        if (!MANK.firstU) MANK.firstU = { id: v.id, none: true, ops: ends.length }; } MANK.gAttr = JSON.stringify(g.getContextAttributes ? g.getContextAttributes() : null);
+      const A = g.getImageData(0, 0, bw, bh).data, B2 = g2.getImageData(0, 0, bw, bh).data; let d = 0; for (let i = 0; i < A.length; i++) if (A[i] !== B2[i]) d++;
+      MANK.pt = (MANK.pt | 0) + 1; if (d) { MANK.ptBad = (MANK.ptBad | 0) + 1; if (!MANK.ptAt) { MANK.ptAt = { id: v.id, d: d };
+        const cc = function (gg) { const t = document.createElement('canvas'); t.width = bw; t.height = bh; t.getContext('2d').putImageData(gg.getImageData(0, 0, bw, bh), 0, 0); return t.toDataURL(); };
+        const ops = []; for (let j = 0; j < buf.length;) { const c = buf[j]; if (c === MANC_SET) { ops.push('set ' + MANC_PROPS[buf[j + 1]] + '=' + (typeof buf[j + 2] === 'object' ? 'obj' : buf[j + 2])); j += 3; continue; } const nn = buf[j + 1], x = buf[j + 2]; ops.push(MANC_KEEP[c] + (MANC_KEEP[c] === 'drawImage' ? ' ' + ((x && x.constructor && x.constructor.name) || '?') + ' ' + String((x && x.src) || '').split('/').pop().slice(0, 30) : '')); j += 2 + nn; }
+        MANK.ptPics = [cc(g), cc(g2)]; MANK.ptOps = ops; } } }
+    F.bx = bx; F.by = by; F.w = bw; F.h = bh;
+    if (lay) { Fn.save.call(cx); Fn.setTransform.call(cx, 1, 0, 0, 1, 0, 0); D.globalAlpha.set.call(cx, 1); D.globalCompositeOperation.set.call(cx, 'source-over'); D.imageSmoothingEnabled.set.call(cx, false);
+      if (D.filter) D.filter.set.call(cx, 'none');
+      sheetNative(cx).call(cx, F.c, 0, 0, bw, bh, bx, by, bw, bh); Fn.restore.call(cx); }
+  }
+  if (lay) after();
+  for (let i = 0; i < MANK_N; i++) F.k[i] = F.k1[i];
+  F.o = F.o1.slice();
+  /* his own clocks said when they next show something else; never later than a key past his own phase (the backstop) */
+  const kms = C.keyMs * MANK_BACKSTOP_KEYS; F.wake = provisional ? Math.min(MANK.wake, now + 30) : MANK.wake; F.until = (Math.floor((now / kms) - F.phase) + 1 + F.phase) * kms;
+  if (provisional) MANK.provisional = (MANK.provisional | 0) + 1;
+  if (window.__MANK_DEBUG) F.bufDbg = buf.slice();
+  F.used = MANC.used;   /* the glass's own settings his drawing took as it found them (left by whoever drew before him) */
+  F.clocks = MANK.clocks; F.touch = MANK.touch; F.holds = MANK.holds; MANK.touch = []; MANK.holds = [];
+  F.waited = v._armsWaited === now;
+  F.ats = []; for (const key in v) { if (key.charCodeAt(0) !== 95) continue; const q = v[key]; if (q && typeof q === 'object' && q.at === now && key !== '_seenBox') F.ats.push(key); }
+  F.on = true; MANK.made++;
+}
+/* THE GATE'S CHECK (window.__MAN_KEPT_VERIFY): a man whose kept picture was laid is drawn fresh too, the same frame, into a picture of his own
+   box, and the two are compared pixel for pixel; a difference is a key that missed something he is drawn from */
+const MANK_CHECK = { c: null, g: null };
+function mankCheck(v, tw, th, h, now, X, Y, alpha, past, bodyIn) {
+  const F = v._mk; if (!F || !F.on) return;
+  const keep = { used: F.used, bufDbg: F.bufDbg, k: Float64Array.from(F.k), o: F.o.slice(), c: F.c, g: F.g, bx: F.bx, by: F.by, w: F.w, h: F.h, wake: F.wake, until: F.until, ats: F.ats.slice(), waited: F.waited, m0: F.m0, init: F.init, clocks: F.clocks, touch: F.touch, holds: F.holds };
+  const sb = v._seenBox, glass = cx.getTransform();
+  if (!MANK_CHECK.c) MANK_CHECK.c = document.createElement('canvas');
+  const c = MANK_CHECK.c;
+  F.c = c; F.g = MANK_CHECK.g; F.on = false;
+  let diff = 0;
+  const D = MANC.desc, was = MANC_PROPS.map(function (k) { return D[k] ? D[k].get.call(cx) : undefined; });
+  try {
+    for (let i = 0; i < MANC_PROPS.length; i++) if (D[MANC_PROPS[i]] && keep.init[i] !== undefined) D[MANC_PROPS[i]].set.call(cx, keep.init[i]);   /* the glass as his kept picture found it */
+    MANC.fn.setTransform.call(cx, keep.m0[0], keep.m0[1], keep.m0[2], keep.m0[3], keep.m0[4], keep.m0[5]);
+    if (manKeep(v, tw, th, h, now, X, Y, Y, alpha, past, bodyIn) === 1) { manBody(v, tw, th, h, now, X, Y, alpha, past, bodyIn); manKept(v, now, false); }   /* drawn fresh, never onto the glass */
+    MANK_CHECK.g = F.g;
+    if (F.w !== keep.w || F.h !== keep.h || F.bx !== keep.bx || F.by !== keep.by) diff = -1;
+    else if (F.w > 0) { const a = F.g.getImageData(0, 0, F.w, F.h).data, b = keep.g.getImageData(0, 0, F.w, F.h).data; let strong = 0, px = 0, opaque = 0;
+      for (let i = 0; i < a.length; i += 4) { const d0 = Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2]), Math.abs(a[i + 3] - b[i + 3]));
+        if (a[i + 3] > 0 || b[i + 3] > 0) opaque++; if (d0) { px++; diff++; if (d0 > 64) strong++; } }
+      /* THE MEASURE THE GATE HOLDS: a pixel of either picture that nothing within one pixel of it in the other matches (every channel within
+         24): a pose, a weapon, a face out of place; the rasterizer's own rounding of a sprite laid at a half pixel (one column sampled one
+         over, the same man to the eye) is not counted */
+      let wrong = 0; const W_ = F.w, H_ = F.h, near = function (P, Q, x, y) { const o = (y * W_ + x) * 4;
+        for (let yy = Math.max(0, y - 1); yy <= Math.min(H_ - 1, y + 1); yy++) for (let xx = Math.max(0, x - 1); xx <= Math.min(W_ - 1, x + 1); xx++) { const q = (yy * W_ + xx) * 4;
+          if (Math.abs(P[o] - Q[q]) <= 24 && Math.abs(P[o + 1] - Q[q + 1]) <= 24 && Math.abs(P[o + 2] - Q[q + 2]) <= 24 && Math.abs(P[o + 3] - Q[q + 3]) <= 24) return true; } return false; };
+      if (strong) for (let y = 0; y < H_; y++) for (let x = 0; x < W_; x++) { const o = (y * W_ + x) * 4; if (a[o] === b[o] && a[o + 1] === b[o + 1] && a[o + 2] === b[o + 2] && a[o + 3] === b[o + 3]) continue; if (!near(a, b, x, y) || !near(b, a, x, y)) wrong++; }
+      MANK.wrong = (MANK.wrong | 0) + wrong; MANK.worstWrong = Math.max(MANK.worstWrong | 0, wrong); if (wrong) MANK.wrongMen = (MANK.wrongMen | 0) + 1;
+      MANK.px = (MANK.px | 0) + px; MANK.strong = (MANK.strong | 0) + strong; MANK.opaque = (MANK.opaque | 0) + opaque; MANK.worstStrong = Math.max(MANK.worstStrong | 0, strong);
+      if (wrong > (MANK.worstShare || 0)) { MANK.worstShare = wrong; MANK.worstShareAt = v.id;
+        if (window.__MANK_DEBUG) try { const cc = function (g) { const t = document.createElement('canvas'); t.width = F.w; t.height = F.h; t.getContext('2d').putImageData(g.getImageData(0, 0, F.w, F.h), 0, 0); return t.toDataURL(); }; MANK.worstPics = [cc(F.g), cc(keep.g)]; MANK.worstInfo = { id: v.id, weapon: v.weapon && v.weapon.name, morale: v.morale, face: v._face, wake: keep.wake, until: keep.until, now: now, clocks: keep.clocks }; } catch (_e) {} } }
+    if (diff && window.__MANK_DEBUG && keep.bufDbg && F.bufDbg && !MANK.bufDiff) { const A = keep.bufDbg, Bf = F.bufDbg, desc = function (x) { if (x && typeof x === 'object') { const u = x.src || (x.canvas ? 'ctx' : ''); return (x.constructor && x.constructor.name || 'obj') + ':' + String(u).split('/').pop().slice(0, 40) + ':' + (x.width | 0) + 'x' + (x.height | 0); } return typeof x === 'number' ? Math.round(x * 100) / 100 : x; };
+      let i = 0; while (i < A.length && i < Bf.length && (A[i] === Bf[i])) i++;
+      if (i < A.length || i < Bf.length) { const ops = function (L) { const out = []; for (let j = 0; j < L.length;) { const c = L[j]; if (c === MANC_SET) { out.push([j, 'set ' + MANC_PROPS[L[j + 1]], desc(L[j + 2])]); j += 3; continue; } const n = L[j + 1]; out.push([j, MANC_KEEP[c]].concat(Array.prototype.slice.call(L, j + 2, j + 2 + n).map(desc))); j += 2 + n; } return out; };
+        const oa = ops(A), ob = ops(Bf); let k = 0; while (k < oa.length && k < ob.length && JSON.stringify(oa[k].slice(1)) === JSON.stringify(ob[k].slice(1))) k++;
+        MANK.bufDiff = { id: v.id, at: i, lenA: A.length, lenB: Bf.length, opA: oa.slice(Math.max(0, k - 2), k + 3), opB: ob.slice(Math.max(0, k - 2), k + 3) }; } }
+  } finally {
+    Object.assign(F, keep); F.on = true; v._seenBox = sb; cx.setTransform(glass);
+    for (let i = 0; i < MANC_PROPS.length; i++) if (D[MANC_PROPS[i]] && was[i] !== undefined) D[MANC_PROPS[i]].set.call(cx, was[i]);
+  }
+  MANK.checked++; if (diff) { MANK.bad++; MANK.badPx += Math.max(0, diff); if (!MANK.badAt) { MANK.badAt = { id: v.id, diff: diff, box: [keep.bx, keep.by, keep.w, keep.h, F.bx, F.by, F.w, F.h] };
+    if (window.__MANK_DEBUG) try { const cc = function (g, w, h) { const t = document.createElement('canvas'); t.width = w; t.height = h; t.getContext('2d').putImageData(g.getImageData(0, 0, w, h), 0, 0); return t.toDataURL(); };
+      MANK.badPics = [cc(MANK_CHECK.g, keep.w, keep.h), cc(keep.g, keep.w, keep.h)]; MANK.badState = { clocksKept: keep.clocks, clocksFresh: F.clocks, weapon: v.weapon && v.weapon.name, look: v.look, now: now, wake: keep.wake, until: keep.until, k: Array.from(keep.k), face: v._face, morale: v.morale, clip: (v._poseHold && v._poseHold.p) || null, idleSince: v._idleSince, hold: v._holdClip }; } catch (_e) {} } }
+}
+/* ==== /__A_MAN_IS_DRAWN_WHEN_HE_CHANGES__ ==== */
+/* HIS BODY on the glass (drawMan's first half, FIGHT ENGINE ONE: one function so it is drawn straight, taken down to be kept, or drawn
+   fresh for the gate's check, the same way): his lamp shadow, his contact shadow, the X of the man picked, his flare on the street, his
+   body, his barrel's flash, the net, the layers in front of him */
+function manBody(v, tw, th, h, now, X, Y, alpha, past, bodyIn) {
   if (!past) lampShadow(v, X, Y, h);
   /* THE RING IS HIS SHADOW (COMBAT [the marks on the board]; DIRECTION's F3 owner line, verdict 23: 'the gold rings to a thin dark
      contact shadow'; rule 46f: no ovals painted on the board; his 10/17 NO on the coloured outline): the contact shadow laid in
@@ -15569,14 +15961,30 @@ function drawMan(v, tw, th) {
      EVERYONE, chips without bodies for the frames the sheets took). NOW his face waits with his body and he appears once, as himself
      (his standing screen law 15). Where he was drawn is kept for the gate (v._seenBox); window.__SEEN_HIDE (a gate's, never the
      game's) leaves one man's body out to measure him on the glass; window.__SEEN_PLANT (a gate's) is the face that floated */
-  let bodyIn = !!UI.imgs['fight_rig/' + lookOf(v).file];
   v._seenBox = { x: X, feet: Y, h: h, at: now, body: bodyIn };
-  if (window.__SEEN_HIDE !== v.id) blitMan(v, X, Y, now, (v.morale === 'Fleeing' ? .7 : 1) * fade);
+  if (window.__SEEN_HIDE !== v.id) blitMan(v, X, Y, now, alpha);
   if (v._armsWaited === now) { bodyIn = false; v._seenBox.body = false; }   /* __EVERY_MAN_WHOLE__ (ARMS ONE): a man waiting for his first whole picture waits face and all */
   if (!past) shotBarrel(v, X, Y, h, now);   /* __EVERY_SHOT_IS_FELT__: the flash at his barrel, over him */
   wDrawn(v, now);   /* __THE_FIGHTS_WEIGHT__: what of him was drawn this frame, counted */
   if (v.netted) netOver(X, Y, h);
   layOver(v, X, Y);   /* THE LAYERS (ask line 251): whatever stands south of him covers him where its picture is; his bars stay over it */
+}
+function drawMan(v, tw, th) {
+  const h = manH(), you = v.side === 'you', now = performance.now();
+  const kn = knockOf(v, h, now), wp = wPush(v, h, now);   /* THE PUNCH: knocked from the blow, or lunging into his own; __THE_FIGHTS_WEIGHT__: behind his shield, off his shot */
+  const X = sx((dx(v) + .5) * UI.tw) + dodgeLean(v, h, now) + kn.x + wp.x, feet = sy((dy(v) + .9) * UI.th) + kn.y + wp.y;
+  const lvl = th * riseAt(v.x, v.y);
+  const Y = feet - lvl;
+  if (v.champion && !v._seen) pop(v, '', '#e0a040', true, v.name + (v.champTitle ? ', ' + v.champTitle : '') + ', is with them.');   /* __CHAMPIONS_ARE_NAMED_MEN__ (draft:true) */
+  v._seen = true;
+  const fade = v._outAt !== undefined ? outAlpha(v, now) : 1, past = fade < 1;   /* __YOU_SEE_THEM_RUN__: past the edge, fading; no shadow off the board */
+  const alpha = (v.morale === 'Fleeing' ? .7 : 1) * fade;
+  let bodyIn = !!UI.imgs['fight_rig/' + lookOf(v).file];
+  /* __A_MAN_IS_DRAWN_WHEN_HE_CHANGES__ (FIGHT ENGINE ONE, below): his kept picture laid in one copy when nothing he is drawn from moved */
+  const kept = manKeep(v, tw, th, h, now, X, Y, feet, alpha, past, bodyIn);
+  if (kept === 3) { mankCheck(v, tw, th, h, now, X, Y, alpha, past, bodyIn); mankLay(v._mk); }   /* the gate's check: fresh first, then his kept picture */
+  else if (kept !== 2) { manBody(v, tw, th, h, now, X, Y, alpha, past, bodyIn); if (kept === 1) manKept(v, now, true); }
+  if (v._armsWaited === now) bodyIn = false;   /* __EVERY_MAN_WHOLE__ (ARMS ONE): a man waiting for his first whole picture waits face and all */
   /* WHO IS MINE AT A GLANCE (COMBAT [the PC playtest: the fight's part] (2), rule 164 item 17, Paolo 10/24: 'it's hard to tell
      who's on my team'; his 10/2 words, rule 67: 'health and armour bars above the people is cool'). AMENDS 67(a)'s 'only while
      he acts or is picked' (Battle Brothers' habit, the research's, not his words): every man on the field wears his bars over
