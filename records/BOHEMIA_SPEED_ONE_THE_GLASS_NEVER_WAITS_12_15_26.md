@@ -1,10 +1,12 @@
-# SPEED ONE, 12/15/26: THE GLASS NEVER WAITS (BUILD 12/15zl)
+# SPEED ONE, 12/15/26: THE GLASS NEVER WAITS (BUILD 12/15zy)
 
 Ask rows 1221, 1222, 1227 (Paolo 12/15: 'bro and why is the game so fucking laggy now'; 'i want this shit to feel like 60 fps this
 shit is wayy to choppy man!!!'). VAMILY rules 400, 529 and 662 (a), (d), (g) read whole; MEMORY ONE's records
 (BOHEMIA_MEMORY_ONE_THE_FIGHT_HOLDS_WHAT_IT_DRAWS_12_14_26.md, ..._THE_MEN_FROM_CAMP_12_14_26.md) and PLUMBER 18's
 (BOHEMIA_PLUMBER_EIGHTEEN_THE_BIG_FIGHT_12_6_26.md) read first. My part: the DRAWING COST of the map and the fight outside transitions
 (the freezes). SMOOTH ONE owns animation timing, SMOOTH TWO transitions, text and counters.
+
+Found and fixed here: ask rows 1277 (the fight waiting on the GPU) and 1278 (the map's freezes).
 
 ## 0. IN ONE BREATH
 
@@ -72,7 +74,7 @@ apart by self time (picture decode, canvas work, layout, style, GC, GPU waits, t
 
 ## 4. BEFORE AND AFTER (the laptop, the GPU path, 10 s a stretch)
 
-Before: main 455ab3bac (the round's start). After: BUILD 12/15zl. The 'before' long tasks were read with the trace on (its profiler's
+Before: main 455ab3bac (the round's start). After: BUILD 12/15zy. The 'before' long tasks were read with the trace on (its profiler's
 own start, about 450 ms, is in 'longest' there); the after runs too unless marked.
 
 | stretch | fps before -> after | p95 ms | worst ms | long tasks (n / ms) | longest ms | the page ms a frame (after) |
@@ -86,7 +88,11 @@ own start, about 450 ms, is in 'longest' there); the after runs too unless marke
 
 THE PHONE (390 x 844 at 3x, the page's thread 4x, the GPU path), a road fight on AUTO, planted old way -> this build: pixel reads
 27 / 2,771 ms / worst 447 -> 15 / 19 ms / worst 9; the longest task 270 -> 129 ms; long tasks 1,487 -> 1,023 ms; delivered 3.6 -> 4.8 fps
-(SwiftShader painting 3 million pixels a frame in software: a floor, not his phone). PENDING_PHONE_TABLE
+(SwiftShader painting 3 million pixels a frame in software: a floor, not his phone). The gate's phone legs on this build (two runs):
+the map standing 24 to 36.6 fps delivered, its longest task 359 to 448 ms, long tasks 4.0 to 6.1 s of 10 (the danger planner's backlog
+after the save loads: NEXT), the page 22.1 to 39.2 ms a frame; a road fight 11.5 to 19.8 fps delivered, its longest task 65 to 117 ms,
+pixel reads 21 to 27 ms in 10 s. The phone's map before this build was not measured with the same tool (its plants cover the fight);
+the whole phone table before and after is NEXT (3).
 
 ## 5. THE GATE
 
@@ -101,7 +107,11 @@ PICTURE (every getImageData timed: at most 150 ms in 10 s, none over 30); F3 the
 day dealt as the fight's stretch begins puts plans in the line (43 to 63 waiting) and the planner does no work under the fight (no
 slice, no plan made or dropped); E1. PLANTED, each red: P1 the sheets, the in-betweens and a bleeding face on the GPU (F2: 16 to 31
 reads, 7,972 to 8,985 ms, worst 1,574 to 4,240), P2 the places per place (B1: 31.8 to 41.3 ms), P3 the plans under the fight (F4: 44
-pieces of work), P4 every cover every frame (D1). PENDING_GATE_LINE
+pieces of work), P4 every cover every frame (D1).
+
+The runs: the full gate on the tree before the last rebase 10 passed, 1 failed (M1's line, then 2.5 s, under the planner's 4.1 s
+backlog: set at 5 s and named as NEXT), every plant red; with D1, D2 and P4 added, --quick 9/0; after the rebase onto main 1c12791b5,
+--quick 9/0 (the map standing longest 111 ms, a drag 99 in 100 kept, 9,720 re-read, 0 different, the fight's reads 8 ms in 10 s).
 
 A PROOF BESIDE THE GATE (scratchpad depthsame.js): the same frame drawn with the cache and the old every-frame way, at three zooms after
 drags. Drawn back to back, the two ways agree to the pixel on 8 of 12 frames; on the other 4 the old way disagrees with ITSELF by as

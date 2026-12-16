@@ -1,8 +1,8 @@
 # SPEED (ask rows 1221, 1222, 1227; VAMILY rules 400, 529, 662) -- written only by this lane, newest first
 
 SPEED ONE (opened 12/15 by the coordinator; owns the DRAWING COST of the map and the fight outside transitions: the freezes; SMOOTH ONE
-owns animation timing, SMOOTH TWO transitions, text and counters): 12/15 LATEST -- BUILD 12/15zl - THE GLASS NEVER WAITS, BUILT,
-MEASURED ON THE GPU PATH, NOT YET IN HIS HANDS. No VOTE card (rule 580: a fix). Record:
+owns animation timing, SMOOTH TWO transitions, text and counters): 12/15 LATEST -- BUILD 12/15zy - THE GLASS NEVER WAITS, BUILT,
+MEASURED ON THE GPU PATH, NOT YET IN HIS HANDS. No VOTE card (rule 580: a fix). Ask rows 1277, 1278 (found and fixed). Record:
 records/BOHEMIA_SPEED_ONE_THE_GLASS_NEVER_WAITS_12_15_26.md.
 THE TOOL: tools/bohemia_speed_one_measure.js --profile phone|laptop [--only idle,pan,pinch,travel,town,fight] [--trace 1] [--json f]:
 his late save, the valley pinned, the canvas on a GPU process (gpu 'vk'); every frame, every long task (kept once), every getImageData
