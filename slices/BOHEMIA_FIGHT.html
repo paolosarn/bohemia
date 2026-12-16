@@ -4478,6 +4478,7 @@ const FIGHT = (function () {
       if (u.waitedLast && !PK(u, 'relentless')) ini *= (1 + R('initiative_and_turn_order.wait_penalty_next_round'));
       if (u.adrenaline) { ini += R('initiative_and_turn_order.adrenaline'); u.adrenaline = false; }
       if (u.morale === 'Fleeing') ini += R('initiative_and_turn_order.fleeing_turn_order');
+      if (u.bluntRound === S.round && SF()) ini *= 1 - SF().blunt.slow_pct / 100;   /* __A_SHOT_IS_FELT__ (b): the round on his plate winded him */
       if (S.round === 1 && S.way && S.way.first_round && u.side === 'you' && !u.staff) ini += 100000;   /* __EACH_ORIGIN_ITS_OWN__: the deserters act first in the first round (bb_all/0571_Deserters) */
       u.turnIni = ini;
     });
@@ -4834,6 +4835,57 @@ const FIGHT = (function () {
     const m = R('morale.state_multipliers')[u.morale];
     return m && typeof m[k] === 'number' ? m[k] : 1;
   }
+  /* ---------------- __A_SHOT_IS_FELT__ (GUNS ONE 12/15, VAMILY rule 663 (a) to (g), ask rows 1230, 1238, 1254; Paolo 12/15: 'IF MFS ARE
+     SHOOTING AT ME AND I HAVE A SHIELD AND IT MISSES ITS BC OF MY SHIELD... I WANT TO SEE AN ANIMATION OF THE SHIELD SAVING SOMEONE FROM
+     GETTING SHOT... GUNS FEEL A LITTLE LIKE PEA SHOOTERS TO PEOPLE WITH REALLY GOOD ARMOR... BUT DONT MAKE THE SHOTS LIKE DESTROY NERVE
+     EITHER... IF I SWARM THE GUN PEOPLE WITH MY MELEE PEOPLE THEY SHOULDNT PRIORITIZE SOMEONE WHO IS FAR AWAY... SAME THING WORKS THE OTHER
+     WAY AROUND TOO'; records/BOHEMIA_GUNS_ONE_A_SHOT_IS_FELT_12_15_26.md). Every number ours.a_shot_is_felt, each beside Battle Brothers'
+     own (its beside_bb). (a) the shield's save, seen and worn (resolveAttack, apply); (b) the blow the plate does not stop (hitDamage,
+     orderRound); (c) the nerve gunfire takes, a nudge (gunNerve); (g) the man in his face (chanceWith, faceFirst). on false: as it was */
+  function SF() { const v = DB.ours && DB.ours.a_shot_is_felt ? R('ours.a_shot_is_felt') : null; return v && v.on ? v : null; }
+  /* the men of the other side who hold him in their ring where he stands: Battle Brothers' 'engaged in melee' (a man with a melee weapon,
+     fists or teeth beside him, not running, not stunned: the zone of control, zocOn) */
+  function inHisFace(a) { return zocOn(a, a.x, a.y); }
+  /* (g) a shot past the man in his face: held in a ring, at a man farther than the next tile (a blast's other men ride the one shot) */
+  let ALSO = false, LAST_BLUNT = false;
+  function alsoOf(fn) { const k = ALSO; ALSO = true; try { return fn(); } finally { ALSO = k; } }
+  function pastHisFace(a, t) { return !ALSO && isRanged(a.weapon) && dist(a, t) > 1 && !!SF() && inHisFace(a).length > 0; }
+  /* (g) every shooter's brain, his on AUTO and theirs: with a man in his face he takes the man in his face, never a man past him. The
+     men he could strike, cut to the ones beside him when a ring holds him and one of them can be struck; else as handed */
+  function faceFirst(u, list) {
+    if (!SF() || !isRanged(u.weapon) || !inHisFace(u).length) return list;
+    const f = list.filter(function (t) { return dist(u, t) === 1; });
+    return f.length ? f : list;
+  }
+  /* (c) THE NERVE GUNFIRE TAKES, A NUDGE (rule 663(c)(f): 'BUT DONT MAKE THE SHOTS LIKE DESTROY NERVE EITHER'). A gun's round: Battle
+     Brothers checks only a blow of 15 or more; ours also checks a hit the plate held (nerve.hit, easier than seeing a friend fall beside
+     him) and a round that missed him, near or into his shield (nerve.near_miss, the smallest nudge, capped at 95 like every check); a
+     belt's burst or a rocket a little harder (nerve.heavy). Gunfire takes him down nerve.rungs_a_round a round at most: one volley never
+     breaks a steady man, steady fire wears him over turns (Battle Brothers' own checks, a friend dying, surrounded, untouched) */
+  function shotByGun(a) { return !!a && !!a.weapon && isRanged(a.weapon) && isGun(a.weapon); }
+  function heavyGun(w) { const b = w.band || (w.of || w).band; return burstOf(w) > 0 || b === 'rocket'; }
+  function gunCapped(a, t) { const G = SF(); return !!G && shotByGun(a) && !!t.gunFall && t.gunFall.r === S.round && t.gunFall.n >= G.nerve.rungs_a_round; }
+  function gunFell(a, t) { if (!SF() || !shotByGun(a)) return; if (!t.gunFall || t.gunFall.r !== S.round) t.gunFall = { r: S.round, n: 0 }; t.gunFall.n++; }
+  function gunNerve(a, t, r) {
+    const G = SF(); if (!G || !shotByGun(a) || !onField(t) || t.side === a.side || t.morale === 'Fleeing' || gunCapped(a, t)) return;
+    const N = G.nerve, s = R('parsed.morale_struck'), was = t.morale;
+    if (!r.hit && !r.save && !(typeof r.roll === 'number' && r.roll <= r.chance + N.near_pts)) return;   /* a wide miss is no near miss (the suppression studies: it falls off with how far the round passed) */
+    NERVE_WHY = { why: r.hit ? 'shot' : 'near_miss', by: a.id, name: a.name, n: r.hp || 0 };
+    check(t, 'neg', (r.hit ? N.hit + s.per_missing_hp_fraction * (1 - t.hp / t.hpMax) : N.near_miss) + (heavyGun(a.weapon) ? N.heavy : 0));
+    if (t.morale !== was) gunFell(a, t);
+  }
+  /* (a) THE SHIELD WEARS (Battle Brothers: a shield's durability, its own row's; only Split Shield takes it there): a round it turned takes
+     shield.wear_share of the round (the gun's middle damage, what reaches at that distance) off it; at nothing it splits and comes off his
+     arm for the rest of the fight (it still goes home with him: shieldSplit, the hand-back's off hand). Returns true when it split */
+  function shieldTakes(a, t, r) {
+    const G = SF(); if (!G || !t.shield) return false;
+    const sh = t.shield, w = a.weapon, bd = band(a, t), mid = (w.damage_min + w.damage_max) / (1 + 1) * (bd ? bd.dmg : 1);
+    if (t.shieldLeft == null || t.shieldOf !== sh.id) { t.shieldLeft = sh.durability; t.shieldOf = sh.id; }
+    t.shieldLeft = Math.max(0, t.shieldLeft - Math.max(1, Math.round(mid * G.shield.wear_share)));
+    t.shieldSaves = (t.shieldSaves || 0) + 1;
+    if (t.shieldLeft > 0) return false;
+    t.shieldSplit = sh; t.shield = null; t.shieldLeft = null; return true;
+  }
   function softCap(d) {
     const c = R('hit_chance.defense_soft_cap');
     return d > c.threshold ? c.threshold + (d - c.threshold) * c.over_threshold_multiplier : d;
@@ -5015,6 +5067,8 @@ const FIGHT = (function () {
     if (isRanged(w) && smokeOn(a, t) && !sightCuts(a, 'smoke')) { ch += CV().smoke.hit_points; parts.push('smoke'); }   /* __ARMORY_THREE__: a heat sight sees through it */
     if (isRanged(w) && t.side !== a.side && spotted(a.side)) { ch += AF().spot.hit_bonus; parts.push('spotted'); }   /* __ARMORY_THREE__: the scout drone walks the fire on */
     ch += rollShift(a);
+    /* __A_SHOT_IS_FELT__ (g): a man in his face, the far shot near nothing (Battle Brothers: none at all), never nothing (the floor) */
+    if (pastHisFace(a, t)) { const E = SF().engaged; ch = Math.min(ch * E.far_mult, E.far_most); parts.push('engaged'); }
     const cap = R('hit_chance.cap');
     return { chance: Math.round(Math.max(cap.min, Math.min(cap.max, ch))), parts: parts };
   }
@@ -5059,17 +5113,27 @@ const FIGHT = (function () {
        wall on it), his own tile's cover still in it, then the -15 */
     let hc; if (forced.astray) NOBLOCK = true;
     try { hc = hitChance(a, t, skill); } finally { NOBLOCK = false; }
+    const hc0 = hc.chance;   /* __A_SHOT_IS_FELT__ (a): the chance as the rules gave it, before the press's own turns of it */
     if (forced.astray) { const cap = R('hit_chance.cap'); hc.chance = Math.max(cap.min, hc.chance + R('hit_chance.ranged.cover_hit_chance_page').astray_penalty); hc.parts = hc.parts.concat(['astray']); }   /* rule 230(b): -15 */
     if (forced.bonus) { const cap = R('hit_chance.cap'); hc.chance = Math.min(cap.max || 95, hc.chance + forced.bonus); hc.parts = hc.parts.concat(['charge']); }   /* THE BULL's run (FIVE MORE BEASTS) */
     if (forced.recoil) { const cap = R('hit_chance.cap'); hc.chance = Math.max(cap.min, hc.chance - forced.recoil); hc.parts = hc.parts.concat(['recoil']); }   /* __ARMORY_THREE__: a burst's later rounds */
     if (forced.guard) { const cap = R('hit_chance.cap'); hc.chance = Math.max(cap.min, hc.chance - forced.guard); hc.parts = hc.parts.concat(['retreat']); }   /* __THE_WAY_OUT__: a man of his backing off through their reach (retreatGuard) */
     const roll = forced.roll !== undefined ? forced.roll : die();
     const res = { by: a.id, to: t.id, chance: hc.chance, parts: hc.parts, roll: roll, hit: roll <= hc.chance, head: false, armour: 0, hp: 0, astray: !!forced.astray };
+    /* __A_SHOT_IS_FELT__ (a): THE SHIELD'S SAVE. A shot that missed with the roll inside the points his shield adds (the chance without
+       it, less the chance with it) went into the shield: the shield turned it */
+    if (!res.hit && !forced.astray && SF() && isRanged(a.weapon) && t.shield && !t.doorDown) {
+      const sh = t.shield; let c1; t.shield = null; try { c1 = hitChance(a, t, skill).chance; } finally { t.shield = sh; }
+      res.shieldPts = Math.max(0, c1 - hc0); if (res.shieldPts > 0 && roll <= hc.chance + res.shieldPts) res.save = true;
+    }
     if (!res.hit) return res;
     res.head = forced.head !== undefined ? forced.head : (PK(a, 'head_hunter') && a.headNext) || die() <= headChance(a);
     const w = a.weapon;
+    LAST_BLUNT = false;
     const d = hitDamage(a, t, (forced.base !== undefined ? forced.base : rint(w.damage_min, w.damage_max)) * (forced.astray ? R('hit_chance.ranged.astray_damage_multiplier') : 1), res.head, res.head ? t.armH : t.armB);
     res.armour = Math.floor(d.armour); res.hp = Math.floor(d.hp);
+    if (SF() && isGun(w) && isRanged(w) && (res.head ? t.armH : t.armB) - res.armour > 0) res.blunt = true;   /* __A_SHOT_IS_FELT__ (b): the plate held this round */
+    res.bluntFloor = LAST_BLUNT; LAST_BLUNT = false;
     return res;
   }
   /* what one blow of base damage does to him, the wiki's way: the armour it takes and the health that gets through (the hit
@@ -5097,6 +5161,10 @@ const FIGHT = (function () {
        blow into armour lost up to a tenth of what it tore off, the '-3' where Battle Brothers says '-8' */
     let hp = Math.max(0, hb * ignore - Math.max(0, armour - armourHit) * R('damage.remaining_armor_reduction'));
     if (armour - armourHit <= 0) hp += Math.max(0, hb * (1 - ignore) - armourHit);
+    /* __A_SHOT_IS_FELT__ (b): ARMOUR STOPS THE ROUND, NOT THE BLOW. A gun's round the armour holds (some of it left after this one)
+       still lands on him: behind-armour blunt trauma (bruising, winding, cracked ribs), never less than blunt.share of the round */
+    const BL = SF() && isGun(w) && isRanged(w) && armour - armourHit > 0 ? SF().blunt : null;
+    if (BL && hp < hb * BL.share) { hp = hb * BL.share; LAST_BLUNT = true; }
     if (head && !PK(t, 'steel_brow')) hp *= R('head_and_critical.head_damage_multiplier');
     const ind = t.indomitable ? PK(t, 'indomitable') : null;
     if (ind) { hp *= 1 - ind.damage_reduction_pct / 100; armourHit *= 1 - ind.damage_reduction_pct / 100; }
@@ -5126,13 +5194,14 @@ const FIGHT = (function () {
     S.firstBlow = S.firstBlow || S.round; S.lastHitBy = S.lastHitBy || {}; if (r.hit) S.lastHitBy[a.side] = S.round;   /* THE STANDOFF ENDS reads these */
     if (!isRanged(a.weapon)) S.contact = true;
     emit({ t: 'attack', id: a.id, to: t.id, hit: r.hit, head: r.head, hp: r.hp, armour: r.armour, chance: r.chance, free: !!opt.free, parts: r.parts,
-      shot: isRanged(a.weapon), arm: a.weapon.id, hands: a.weapon.hands, sweep: !!opt.sweep, astray: !!opt.astray, skill: opt.skill || null, burst: opt.burst || 0 });   /* __ARMORY_THREE__: burst, the round of the press */   /* the arm that struck: a gun's is always its shot (rule 195) */
+      shot: isRanged(a.weapon), save: !!r.save, blunt: !!r.blunt, broke: r.save ? shieldTakes(a, t, r) : false, arm: a.weapon.id, hands: a.weapon.hands, sweep: !!opt.sweep, astray: !!opt.astray, skill: opt.skill || null, burst: opt.burst || 0 });   /* __ARMORY_THREE__: burst, the round of the press */   /* the arm that struck: a gun's is always its shot (rule 195) */
     if (PK(a, 'overwhelm') && S.order.indexOf(t.id) > S.idx) t.overwhelmed++;   /* he has not acted yet this round */
     a.lurking = false; a.swung = true;   /* THE CUTTER: the blow shows him; THE SHIELD: a turn he swings he holds no wall */
     if (!r.hit) {
       a.missStack++; a.readOn = t.id;   /* PERKS 3: READS YOU's man (readCut) */
       if (!isRanged(a.weapon)) tire(t, R('fatigue.on_dodge_or_block'), t.shield || t.walled ? 'block' : 'dodge', a);
       if (!opt.riposte) riposte(t, a);   /* BESTIARY 11/17: the duelist on guard strikes back at a miss from beside him */
+      if (!bloodUp(t)) gunNerve(a, t, r);   /* __A_SHOT_IS_FELT__ (c): the round that snapped past him, or into his shield */
       return;
     }
     a.missStack = 0;
@@ -5160,11 +5229,15 @@ const FIGHT = (function () {
     sledgeBreaks(a, t); hookDoor(a, t);   /* PERKS 4: SLEDGE WORK breaks the guard, AXE WORK hooks the door */
     beastLanded(a, t, r);   /* FIVE MORE BEASTS: the tusk's gash, the lion's pin */
     if (isWhip(a.weapon) && !isRanged(a.weapon)) whipLanded(a, t, r);   /* ARMORY 2: the bleeding; VOTE FIXES: the disarm's luck roll */
-    const s = R('parsed.morale_struck'), fs = PK(a, 'fearsome'), feels = !bloodUp(t);   /* PERKS 4: BLOOD UP, the pain waits while his frenzy runs */
+    if (r.blunt) t.bluntRound = S.round + 1;   /* __A_SHOT_IS_FELT__ (b): winded, he acts later in the next round (orderRound) */
+    const s = R('parsed.morale_struck'), fs = PK(a, 'fearsome'), feels = !bloodUp(t) && !gunCapped(a, t);   /* PERKS 4: BLOOD UP, the pain waits while his frenzy runs; __A_SHOT_IS_FELT__ (c): one rung a round from gunfire */
+    const was = t.morale;
     if ((feels && fs && r.hp >= fs.min_hitpoint_damage_to_trigger) || (feels && r.hp >= s.threshold_hp)) NERVE_WHY = { why: 'struck', by: a.id, name: a.name, n: r.hp };   /* __THE_NERVE_MATTERS__ */
     if (feels && fs && r.hp >= fs.min_hitpoint_damage_to_trigger)
       check(t, 'neg', s.per_missing_hp_fraction * (1 - t.hp / t.hpMax) - Math.min(fs.resolve_bonus_cap, a.resolve * fs.morale_penalty_pct_of_resolve / 100));
     else if (feels && r.hp >= s.threshold_hp) check(t, 'neg', s.per_missing_hp_fraction * (1 - t.hp / t.hpMax));
+    else if (feels) gunNerve(a, t, r);   /* __A_SHOT_IS_FELT__ (c): a gun's hit Battle Brothers' check passes over (under 15, the plate held) */
+    if (t.morale !== was) gunFell(a, t);
     keepOut(a, t, opt);   /* PERKS 3: KEEPS YOU OUT drives him back a house */
   }
   function injure(t, a, r) {
@@ -5538,7 +5611,7 @@ const FIGHT = (function () {
        COMBAT TWO's brain reads the line before it shoots (NOTEd) */
     if (!q.hit && way && onField(way) && way.side !== a.side && !(forced && forced.noAstray)) { const r2 = resolveAttack(a, way, s, { astray: true, roll: forced && forced.astrayRoll }); apply(a, way, r2, { astray: true, skill: s.name }); q.astray = { to: way.id, hit: r2.hit, chance: r2.chance }; }
     let landed = q.hit ? 1 : 0;   /* __THE_NERVE_MATTERS__: the men the swing landed on */
-    also.forEach(function (o) { if (onField(o) && onField(a)) { const ro = resolveAttack(a, o, s, forced && forced.all); apply(a, o, ro, { sweep: true, skill: s.name }); if (ro.hit) landed++; } });   /* BESTIARY 11/17: a man the riposte dropped swings no more */
+    also.forEach(function (o) { if (onField(o) && onField(a)) { const ro = alsoOf(function () { return resolveAttack(a, o, s, forced && forced.all); });   /* __A_SHOT_IS_FELT__: the blast's other men ride the one shot */ apply(a, o, ro, { sweep: true, skill: s.name }); if (ro.hit) landed++; } });   /* BESTIARY 11/17: a man the riposte dropped swings no more */
     if (also.length) sweepHeart(a, landed);
     if (onField(a)) q.burst = burstOn(a, t, s, forced);   /* __ARMORY_THREE__: the rest of the press */
     afterAction(a); return q;
@@ -6160,7 +6233,7 @@ const FIGHT = (function () {
   /* THE CROSSBOWS: every one of them shoots the man the line's first bolt went at, while he stands and can be hit */
   function volleyTarget(u) {
     const id = S.volley && S.volley[u.side], t = id ? byId(id) : null;
-    return t && onField(t) && canStrike(u, t) && sideSees(u.side, t) ? t : null;
+    return t && onField(t) && canStrike(u, t) && sideSees(u.side, t) && !pastHisFace(u, t) ? t : null;   /* __A_SHOT_IS_FELT__ (g): no volley past the man in his face */
   }
   function shove(u, t) {
     if (S.over || current() !== u || !canShove(u, t)) return false;
@@ -7101,7 +7174,7 @@ const FIGHT = (function () {
      reason are kept on him */
   function ourTarget(u, why) {
     const fc = focusOf(u);
-    const can = foes(u).filter(function (t) { return canStrike(u, t) && sideSees(u.side, t); });
+    const can = faceFirst(u, foes(u).filter(function (t) { return canStrike(u, t) && sideSees(u.side, t); }));   /* __A_SHOT_IS_FELT__ (g) */
     if (!can.length) return null;
     const top = bestShot(u), fair = function (t) { return !isRanged(u.weapon) || hitChance(u, t).chance >= top * brain().shot_floor; };
     let pick = fc && S.focus.kill >= brain().commit_kill && can.indexOf(fc) >= 0 && fair(fc) ? fc : null, bs = -Infinity;
@@ -7220,10 +7293,12 @@ const FIGHT = (function () {
     let best = null, bs = -Infinity;
     /* THE MECHANIC FIRST (ai.json crew.head, the Necromancer's page: 'One of tactics against them is sniping'): a man who keeps
        the dead getting up is the blow's first choice whenever it can reach him */
-    const heads = A.snipes_the_head ? foes(u).filter(function (t) { return racial(t, 'raise_undead') && canStrike(u, t) && sideSees(u.side, t); }) : [];
+    /* __A_SHOT_IS_FELT__ (g): a shooter with a man in his face takes the man in his face, the mechanic and the main man past him too */
+    const face = faceFirst(u, foes(u).filter(function (t) { return canStrike(u, t); }));
+    const heads = A.snipes_the_head ? foes(u).filter(function (t) { return racial(t, 'raise_undead') && canStrike(u, t) && sideSees(u.side, t) && face.indexOf(t) >= 0; }) : [];
     if (heads.length) return heads[0];
-    if (A.hunts_main) { const m = mainOf(u); if (m && canStrike(u, m)) return m; }
-    menFirst(foes(u).filter(function (t) { return canStrike(u, t) && !(A.sees_only && !sideSees(u.side, t)); })).forEach(function (t) {   /* 70b: never a man his side cannot see; __THE_DOG_DRAWS_FEW_EYES__: the dog weighed below (dogEyes), the old wall only when switched off */
+    if (A.hunts_main) { const m = mainOf(u); if (m && canStrike(u, m) && face.indexOf(m) >= 0) return m; }
+    menFirst(face.filter(function (t) { return !(A.sees_only && !sideSees(u.side, t)); })).forEach(function (t) {   /* 70b: never a man his side cannot see; __THE_DOG_DRAWS_FEW_EYES__: the dog weighed below (dogEyes), the old wall only when switched off */
       let s = expected(u, t) * attention(t);   /* PERKS 4: Killing Frenzy's and Berserk's own 'attracts more attention', at last read */
       /* rule 180(h): his side FOCUSES (a man his friends already struck this round is worth focus_per_strike more a strike: the
          man the team can kill), theirs spreads (Battle Brothers' own 1 / (1 + n), fair to him) */
@@ -7592,7 +7667,7 @@ const FIGHT = (function () {
      not stand there to be hit (COMBAT 7: AUTO climbed an empty roof for a runner's blow next turn, EYES 11/3 item 1) */
   function blowsHere(u, B, dw, next) {
     const out = [], w = u.weapon, s0 = strikeSkill(w);
-    const can = menFirst(foes(u).filter(function (t) { return canStrike(u, t) && sideSees(u.side, t) && !(next && t.morale === 'Fleeing'); }));   /* __THE_DOG_DRAWS_FEW_EYES__: men before the dog by weight (dogEyes below), the old wall only when switched off */
+    const can = faceFirst(u, menFirst(foes(u).filter(function (t) { return canStrike(u, t) && sideSees(u.side, t) && !(next && t.morale === 'Fleeing'); })));   /* __A_SHOT_IS_FELT__ (g): the man in his face first */   /* __THE_DOG_DRAWS_FEW_EYES__: men before the dog by weight (dogEyes below), the old wall only when switched off */
     const tz = u.tauntedBy ? byId(u.tauntedBy) : null, forced = tz && can.indexOf(tz) >= 0 ? tz : null;   /* taunted: the man who called him */
     const top = isRanged(w) ? can.reduce(function (m, t) { return Math.max(m, hitChance(u, t).chance); }, 0) : 0;
     const f0 = S.focus || {}, topT = isRanged(w) ? can.filter(function (t) { return hitChance(u, t).chance === top; })[0] : null;
@@ -7610,7 +7685,7 @@ const FIGHT = (function () {
       }
       let val = blowDeal(u, t, h, B, dw) - acidCost(u, t, h); gone[t.id] = pk;   /* the battery man's acid (acid_blood) */
       /* a blow with a shape (the shotgun's cone) strikes the men behind too */
-      if (shapeOf(s0)) shapeFoes(u, t, s0).forEach(function (o) { if (o === t) return; const ho = hurtOn(u, o, s0); val += blowDeal(u, o, ho, B, dw); gone[o.id] = ownKill(u, o, ho.p); });
+      if (shapeOf(s0)) shapeFoes(u, t, s0).forEach(function (o) { if (o === t) return; const ho = alsoOf(function () { return hurtOn(u, o, s0); }); val += blowDeal(u, o, ho, B, dw); gone[o.id] = ownKill(u, o, ho.p); });
       if (fearsSpark(u, t)) val *= isRanged(w) ? 1 + CV().fear.shoot_bonus : CV().fear.melee_share;   /* rule 305 */
       if (u.side !== 'you' && arche(u).spread_attacks) val /= 1 + ((S.aimed || {})[u.side + t.id] || 0);   /* theirs keep Battle Brothers' spread (201(e)) */
       val *= campPull(u, t) * guardsCamp(u, t);   /* __THE_STAFF_FIGHT_TOO__ (C5, C9): theirs go for his camp, AUTO guards it */
@@ -7619,8 +7694,9 @@ const FIGHT = (function () {
     });
     if (forced) return out;
     sweepSkills(w).forEach(function (s) {
+      const face = faceFirst(u, foes(u).filter(function (t) { return canSweep(u, t, s.name) && sideSees(u.side, t); }));   /* __A_SHOT_IS_FELT__ (g): a gun's sweep too */
       foes(u).forEach(function (t) {
-        if (!canSweep(u, t, s.name) || !sideSees(u.side, t) || (next && t.morale === 'Fleeing')) return;
+        if (!canSweep(u, t, s.name) || !sideSees(u.side, t) || (next && t.morale === 'Fleeing') || face.indexOf(t) < 0) return;
         const gone = {}; let val = 0, pk = 0;
         if (!shapeOf(s)) { const p = hitChance(u, t, s).chance / 100; val = p * threatOf(t); gone[t.id] = p; }   /* a whip's DISARM: his next turn without his weapon */
         else shapeFoes(u, t, s).forEach(function (o) { const ho = hurtOn(u, o, s), po = ownKill(u, o, ho.p); val += blowDeal(u, o, ho, B, dw); gone[o.id] = po; pk = Math.max(pk, po); });
@@ -8454,7 +8530,8 @@ const FIGHT = (function () {
     canRaise: canRaise, raise: raise, raiseTarget: raiseTarget, isMachine: isMachine, canShove: canShove, shove: shove, shoveTarget: shoveTarget, pushTile: pushTile, canNet: canNet, throwNet: throwNet, netTarget: netTarget, kiteGround: kiteGround, netCut: netCut,
     shapeOf: shapeOf, frontSwing: frontSwing, shapeTiles: shapeTiles, shapeFoes: shapeFoes, sweepSkill: sweepSkill, sweepSkills: sweepSkills, blowSkill: blowSkill, canSweep: canSweep, sweep: sweep, sweepPick: sweepPick,
     wlineOf: wlineOf, emptyGun: emptyGun, rounds: rounds, carried: carried, dryGun: dryGun, settleRounds: settleRounds, pool: pool, pooled: pooled /* FIGHT SCREEN 8: what a shot of his gun takes from the pool, for the bar's count */, roundsFull: roundsFull, dryAt: dryAt, canAct: canAct, spentWhy: spentWhy,
-    wait: wait, endTurn: endTurn, aiStep: aiStep, retreat: retreat, retreatFromLine: retreatFromLine, withdraw: withdraw, endFight: endFight, allFleeing: allFleeing, band: band, bandCard: bandCard, rangeBandOf: rangeBandOf, bandAt: bandAt, shotLineOf: shotLineOf, reachUp: reachUp, wantsClose: wantsClose, worthChase: worthChase, runs: runs, freeShot: freeShot, onEdge: onEdge, sideSees: sideSees, strikeWhy: strikeWhy, strikeCost: strikeCost, onField: onField, alive: alive,
+    wait: wait, endTurn: endTurn, aiStep: aiStep, retreat: retreat, retreatFromLine: retreatFromLine, withdraw: withdraw, endFight: endFight, allFleeing: allFleeing, band: band, bandCard: bandCard, inHisFace: inHisFace, pastHisFace: pastHisFace, faceFirst: faceFirst, shotFelt: SF, gunNerve: gunNerve, shieldTakes: shieldTakes,   /* __A_SHOT_IS_FELT__ */
+     rangeBandOf: rangeBandOf, bandAt: bandAt, shotLineOf: shotLineOf, reachUp: reachUp, wantsClose: wantsClose, worthChase: worthChase, runs: runs, freeShot: freeShot, onEdge: onEdge, sideSees: sideSees, strikeWhy: strikeWhy, strikeCost: strikeCost, onField: onField, alive: alive,
     swap: swap, canSwap: canSwap, swapCost: swapCost, swapCostOf: swapCostOf, isShield: isShield, bagSlots: bagSlots, bagFat: bagFat, jobOfWeapon: jobOfWeapon,
     namedWorn: namedWorn, champPiece: champPiece, wornPiece: wornPiece,   /* ARMORY 5: a champion's one named piece; which piece a man of theirs wore (the spoils) */
     xpOf: xpOf,   /* JOBS 7 (rule 523(a)): a kind's Battle Brothers worth, for the job card's followers (slices/bohemia_job_danger.js bandWorth) */
@@ -10224,7 +10301,8 @@ const MUSIC = {
    one of his own), the ground, the tiles. A fall says whose man fell. The shotgun's cone tells every man it caught. A melee
    blow carries nothing (SOUNDS never touches one). */
 function bulletLands(e, t) {
-  if (e.hit) return e.hp > 0 ? 'man' : 'armour';
+  if (e.hit) return e.blunt ? 'armour' : e.hp > 0 ? 'man' : 'armour';   /* __A_SHOT_IS_FELT__ (b): the plate held: its ping, the blow under it */
+  if (e.save) return 'shield';   /* __A_SHOT_IS_FELT__ (a): into his shield */
   const S = FIGHT.S; if (S.cover && S.cover[t.y] && S.cover[t.y][t.x]) return 'cover';
   return t.side === 'you' ? 'past_ear' : 'dirt';
 }
@@ -10233,6 +10311,8 @@ function bullet(moment, a, t, e) {
   const S = FIGHT.S, m = { gun: a.job, side: a.side, tiles: Math.max(Math.abs(a.x - t.x), Math.abs(a.y - t.y)), at: { x: t.x, y: t.y } };
   if (moment === 'lands') Object.assign(m, { lands: bulletLands(e, t), head: !!e.head, hp: e.hp | 0, armour: e.armour | 0, target: t.side,
     cover: (S.cover[t.y] && S.cover[t.y][t.x]) || null, ground: (S.ground && S.ground.ground) || S.terrain[t.y][t.x] });
+  if (moment === 'lands' && e.save) { m.shield = shieldKindOf(t); m.cover = null; }   /* __A_SHOT_IS_FELT__ (a): what the shield is made of */
+  if (moment === 'lands' && e.hit && e.blunt) m.on = 'armour';   /* __A_SHOT_IS_FELT__ (b) */
   (UI.bullets = UI.bullets || []).push(moment + (m.lands ? ' ' + m.lands : '') + ' ' + m.gun); if (UI.bullets.length > 60) UI.bullets.shift();
   return m;
 }
@@ -10680,13 +10760,90 @@ function wKick(q, P) {
 }
 function wDir(u, t) { let ddx = t ? t.x - u.x : 1, ddy = t ? (t.y - u.y) * UI.th / UI.tw : 0; const L = Math.hypot(ddx, ddy) || 1; return [ddx / L, ddy / L]; }
 /* 1. the block: the rules' own (a blow, not a shot, that missed a man with a shield up or a wall locked) */
-function wBlocked(u, t, e, ranged) { return wOn() && !!(u && t && e && !e.hit && !ranged && (t.shield || t.walled)); }
-function wBlockLand(u, t, land, B) {
+function wBlocked(u, t, e, ranged) { return wOn() && !!(u && t && e && !e.hit && ((!ranged && (t.shield || t.walled)) || (ranged && e.save))); }   /* __A_SHOT_IS_FELT__ (a): the shield's save is a block */
+function wBlockLand(u, t, land, B, e) {
+  if (e && e.save) shieldStruck(u, t, e, land, B);   /* __A_SHOT_IS_FELT__ (a): the round strikes the shield */
   const d = wDir(u, t), P = R('ours.punch');
   (UI.block = UI.block || {})[t.id] = { at: land, len: wHeld(B * .5, B * 1.2), dx: d[0], dy: d[1], B: B, by: u.id };
   if (t.side === 'you' || FIGHT.shown(t)) (UI.kicks = UI.kicks || []).push({ at: land, amp: P.kick_px[0], dx: d[0], dy: d[1], B: B, steps: P.kick_steps.slice(0, 2) });
   UI.blocks = (UI.blocks || 0) + 1;
 }
+/* ==== __A_SHOT_IS_FELT__ (GUNS ONE 12/15, VAMILY rule 663(a)(e), ask row 1230; Paolo 12/15: 'I WANT TO SEE AN ANIMATION OF THE SHIELD
+   SAVING SOMEONE FROM GETTING SHOT WITH A BULLET'). A round the shield turned (the rules' save, e.save): on the landing's beat he is
+   rocked back behind it (the block's own rock, wBlockLand) and the round strikes the shield where it stands on his arm: sparks off the
+   steel (the car door, the crash bar) or white chips off the polycarbonate (the riot shield), its ping or its crack heard (the round's
+   own recordings, engine/bohemia_bullet_lands.js), and it leaves its mark there for the rest of the fight: a punched hole with a torn
+   bright rim in steel, a white star in the polycarbonate. A shield worn through splits and comes off his arm a beat later. Shown,
+   never told: no word goes on the glass. The spot is found on the shield's own pixels (its cell read once, never a guess at its box) */
+const SAVE = { box: new Map(), marks: 6 };
+function shieldKindOf(v) { const sh = v && (v.shield || v.shieldSplit), M = meleeMeta(); return sh && M && M.shield_by_row ? M.shield_by_row[(sh.of || sh).id] || 'car_door' : 'car_door'; }
+function steelShield(kind) { return kind !== 'riot_shield'; }
+function shieldStruck(u, t, e, land, B) {
+  const seed = ((t.x * 73 + t.y * 37 + (UI.saveN | 0) * 101) % 9973 + 9973) % 9973, kind = shieldKindOf(t);
+  (t._marks = t._marks || []).push({ at: land, seed: seed, kind: kind, B: B }); if (t._marks.length > SAVE.marks) t._marks.shift();
+  if (e.broke) t._shieldGoneAt = land + B * .75;
+  UI.saveN = (UI.saveN | 0) + 1; UI.saves = UI.saves || []; UI.saves.push({ id: t.id, at: land, B: B, kind: kind, broke: !!e.broke }); if (UI.saves.length > 40) UI.saves.shift();
+}
+/* the shield's own pixels in this cell: their box and which are solid (a cell read once and kept) */
+function shieldBox(img, g) {
+  const k = (img && (img.src || img.currentSrc || img.id)) + '|' + g[0] + ',' + g[1] + ',' + g[2] + ',' + g[3];
+  if (SAVE.box.has(k)) return SAVE.box.get(k);
+  let b = null;
+  try {
+    const c = document.createElement('canvas'); c.width = g[2]; c.height = g[3]; const x2 = c.getContext('2d');
+    sheetDraw(x2, [img, g[0], g[1], g[2], g[3], 0, 0, g[2], g[3]]);
+    const d = x2.getImageData(0, 0, g[2], g[3]).data, A = new Uint8Array(g[2] * g[3]); let x0 = g[2], y0 = g[3], x1 = -1, y1 = -1;
+    for (let y = 0; y < g[3]; y++) for (let x = 0; x < g[2]; x++) if (d[(y * g[2] + x) * 4 + 3] > 200) { A[y * g[2] + x] = 1; if (x < x0) x0 = x; if (y < y0) y0 = y; if (x > x1) x1 = x; if (y > y1) y1 = y; }
+    if (x1 > x0 + 3 && y1 > y0 + 3) b = { x0: x0, y0: y0, x1: x1, y1: y1, A: A, w: g[2] };
+  } catch (_e) { b = null; }
+  if (SAVE.box.size > 600) SAVE.box.clear();
+  SAVE.box.set(k, b); return b;
+}
+/* where a round's mark sits on this cell: a solid spot inside the shield's middle, the same spot for the same round every frame */
+function markAt(b, seed) {
+  const solid = function (x, y) { for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) if (!b.A[(y + j) * b.w + x + i]) return false; return true; };
+  for (let i = 0; i < 16; i++) {
+    const x = Math.round(b.x0 + (b.x1 - b.x0) * (.28 + .44 * ghostCoin(seed, i))), y = Math.round(b.y0 + (b.y1 - b.y0) * (.22 + .5 * ghostCoin(seed + 5, i)));
+    if (solid(x, y)) return [x, y];
+  }
+  return null;
+}
+/* the marks on his shield and, on the beat a round lands, its sparks or chips (art pixels at the man's own scale) */
+function saveMarks(v, img, g, X, Y, s, now) {
+  if (!v._marks || !v._marks.length || !img || !g) return;
+  const b = shieldBox(img, g); if (!b) return;
+  const px = Math.max(1, Math.round(s));
+  v._marks.forEach(function (m) {
+    const t = now - m.at; if (t < 0) return;
+    const at = markAt(b, m.seed); if (!at) return;
+    const mx = Math.round(X + at[0] * s), my = Math.round(Y + at[1] * s), steel = steelShield(m.kind);
+    if (steel) {   /* a punched hole in a dent, its torn rim catching the light on the side the round came from */
+      cx.globalAlpha = .34; cx.fillStyle = '#0c0a08'; cx.fillRect(mx - px * 2, my - px * 2, px * 4, px * 4); cx.globalAlpha = 1;
+      cx.fillStyle = '#16120e'; cx.fillRect(mx - px, my - px, px * 2, px * 2);
+      cx.fillStyle = '#e9e1cc'; cx.fillRect(mx - px * 2, my - px, px, px); cx.fillRect(mx - px, my - px * 2, px, px);
+      cx.fillStyle = '#4a4038'; cx.fillRect(mx + px, my, px, px); cx.fillRect(mx, my + px, px, px);
+    } else {   /* a white star in the polycarbonate */
+      cx.fillStyle = '#f4f8ff'; cx.fillRect(mx, my, px, px);
+      cx.globalAlpha = .75; cx.fillStyle = '#dbe6f0';
+      [[1, 1], [-1, 1], [1, -1], [-1, -1], [2, 0], [0, 2], [-2, 0]].forEach(function (r, i) { const L = i < 4 ? 3 : 1; for (let k = 1; k <= L; k++) cx.fillRect(mx + r[0] * k * px, my + r[1] * k * px, px, px); });
+      cx.globalAlpha = 1;
+    }
+    /* the strike itself, for the first quarter of its beat: the flash, then the sparks (steel) or the chips (polycarbonate) flying off */
+    const life = m.B * .4; if (t > life) return;
+    const k = t / life, n = steel ? 14 : 10, big = Math.max(px, Math.round(s * 1.5));   /* read at the board's own zoom: a spark a pixel and a half of his */
+    if (k < .25) { cx.globalAlpha = 1 - k * 3; cx.fillStyle = steel ? '#fffbe6' : '#ffffff'; cx.fillRect(mx - px * 3, my - px * 3, px * 6, px * 6); cx.globalAlpha = 1; }
+    for (let i = 0; i < n; i++) {
+      const a = ghostCoin(m.seed + 11, i) * Math.PI * 2, r = (4 + ghostCoin(m.seed + 17, i) * 16) * k * px, fall = steel ? k * k * 8 * px : k * k * 12 * px;
+      const X0 = Math.round(mx + Math.cos(a) * r), Y0 = Math.round(my + Math.sin(a) * r * .8 + fall);
+      cx.globalAlpha = Math.max(0, 1 - k * k); cx.fillStyle = steel ? (i % 3 ? '#ffd36a' : '#fff4c8') : (i % 2 ? '#eef4ff' : '#b8c6d4');
+      cx.fillRect(X0, Y0, big, big);
+      if (steel && k < .7) { cx.globalAlpha *= .55; cx.fillRect(Math.round(X0 - Math.cos(a) * big * 1.6), Math.round(Y0 - Math.sin(a) * big * 1.3), big, big); }   /* its streak behind it */
+    }
+    cx.globalAlpha = 1;
+    UI.saveDrawn = (UI.saveDrawn | 0) + 1;
+  });
+}
+/* ==== end __A_SHOT_IS_FELT__ (the look) ==== */
 function wBlockSound(u, t) { sfx('block', Object.assign(SND.blow(u, t), { side: t ? t.side : null })); }
 function wBlockOf(v, now) { const q = UI.block && UI.block[v.id]; if (!q) return null; const t = now - q.at; return wTwo(q, now, q.len, q.B * 2) ? { k: t < q.len * .45 ? 0 : 1, q: q, t: Math.min(t, q.len) } : null; }
 /* 2. the shot: on its kick key */
@@ -11395,7 +11552,7 @@ function startAnimHeard(a) {
     if (ranged && !sling && FIGHT.isGun(u.weapon)) wShot(u, t, a.at + B * 0.35, B);   /* __THE_FIGHTS_WEIGHT__: the shot flares */
     if (ranged && !sling && FIGHT.isGun(u.weapon)) shotFelt(u, t, a.at + B * 0.35, B);   /* __EVERY_SHOT_IS_FELT__ (rule 450(b)): the barrel's flash and the white hit, anyone's gun */
     if (sling && e.hit) later(function () { sfx('stone_bite', { side: u.side }); }, B * 0.45);
-    later(function () { const bf = ranged ? bullet('lands', u, t, e) : undefined; e.hit ? SND.resolve(ranged, !!e.head, t.side === 'you', bf, u, t, e) : wBlocked(u, t, e, ranged) ? wBlockSound(u, t) : SND.miss(bf, ranged ? null : u); }, B * 0.45);   /* __THE_FIGHTS_WEIGHT__: a block is BLOCKED */
+    later(function () { const bf = ranged ? bullet('lands', u, t, e) : undefined; e.hit ? SND.resolve(ranged, !!e.head, t.side === 'you', bf, u, t, e) : (ranged && e.save) ? SND.miss(bf, null) : wBlocked(u, t, e, ranged) ? wBlockSound(u, t) : SND.miss(bf, ranged ? null : u); }, B * 0.45);   /* __THE_FIGHTS_WEIGHT__: a block is BLOCKED; __A_SHOT_IS_FELT__: a round on the shield is the round's (its ping, its crack) */
     onTime(function () { if (e.hit && t.side === 'you') MUSIC.hit(t, e); if (u.side === 'you' && crewControlled(u) && !e.free) resultSay(e, a.also);
       /* THE CREW CALLS IT (rule 143(c)): his men's shots, a hit or a miss, the man of theirs who slips it */
       if (u.side === 'you') callSoon(e.hit ? 'hit' : into ? 'miss' : (t._dodged || 0) >= 1 + 1 ? 'dodged' : 'miss', t); }, B * 0.45);
@@ -11405,13 +11562,13 @@ function startAnimHeard(a) {
     else if (t && ranged) dustAt(u, t, a.at + B * 0.45, B);
     if (a.rocket) { (UI.booms = UI.booms || []).push({ x: a.rocket.x, y: a.rocket.y, at: a.at + B * 0.45, blast: true });   /* __ARMORY_THREE__: the rocket's house and its eight */
       later(function () { sfx('blast', { side: u.side }); }, B * 0.45); }   /* SOUNDS THREE 11/27 (rule 490): the house heard going, with its boom */
-    else if (wBlocked(u, t, e, ranged)) wBlockLand(u, t, a.at + B * 0.45, B);   /* __THE_FIGHTS_WEIGHT__: taken on the shield */
+    else if (wBlocked(u, t, e, ranged)) wBlockLand(u, t, a.at + B * 0.45, B, e);   /* __THE_FIGHTS_WEIGHT__: taken on the shield */
     /* WEAPON SHAPES: every other man the sweep caught, a sixteenth apart after the first, his own sound and his own mark */
     (a.also || []).forEach(function (o, i) {
       const ot = FIGHT.byId(o.to); if (!ot) return;
-      later(function () { const bf = ranged ? bullet('lands', u, ot, o) : undefined; o.hit ? SND.resolve(ranged, !!o.head, ot.side === 'you', bf, u, ot, o) : wBlocked(u, ot, o, ranged) ? wBlockSound(u, ot) : SND.miss(bf, ranged ? null : u); if (o.hit && ot.side === 'you') MUSIC.hit(ot, o); }, B * (0.45 + 0.25 * (i + 1)));
+      later(function () { const bf = ranged ? bullet('lands', u, ot, o) : undefined; o.hit ? SND.resolve(ranged, !!o.head, ot.side === 'you', bf, u, ot, o) : (ranged && o.save) ? SND.miss(bf, null) : wBlocked(u, ot, o, ranged) ? wBlockSound(u, ot) : SND.miss(bf, ranged ? null : u); if (o.hit && ot.side === 'you') MUSIC.hit(ot, o); }, B * (0.45 + 0.25 * (i + 1)));
       if (o.hit) { UI.hitUntil = UI.hitUntil || {}; UI.hitUntil[ot.id] = a.at + B * 1.5; (UI.hitFrom = UI.hitFrom || {})[ot.id] = a.at + B * (0.45 + 0.25 * (i + 1)); goreHit(ot, u, o.hp, a.at + B * (0.45 + 0.25 * (i + 1))); punchLand(u, ot, o, a.at + B * (0.45 + 0.25 * (i + 1)), B, ranged); }
-      else if (wBlocked(u, ot, o, ranged)) wBlockLand(u, ot, a.at + B * (0.45 + 0.25 * (i + 1)), B);   /* __THE_FIGHTS_WEIGHT__ */
+      else if (wBlocked(u, ot, o, ranged)) wBlockLand(u, ot, a.at + B * (0.45 + 0.25 * (i + 1)), B, o);   /* __THE_FIGHTS_WEIGHT__ */
       pop(ot, '', o.hit ? (o.head ? '#ff8a6a' : '#f0b3a5') : '#8f8678', o.hit && o.head,
         u.name + "'s " + (o.skill || 'sweep').toLowerCase() + (o.hit ? ' catches ' + ot.name + ', -' + o.hp + ' health' : ' misses ' + ot.name) + ' (' + o.chance + '%)');
     });
@@ -12965,16 +13122,19 @@ function draw(now) {
       const gz = {}, weak = {}, ring = {};
       let card = null; try { card = FIGHT.bandCard(u); } catch (_e) {}   /* a rules file one deploy behind (rule: THE FIGHT ON THE LIVE PATH) loses the card, never the board */
       const lo0 = FIGHT._t.rangeLo(u.weapon);
+      /* __A_SHOT_IS_FELT__ (g): a man in his face, every ring past the next tile is worth near nothing: hatched like a weak ring, no
+         number on it (FACED is no ring of the card, so bandLabels passes it by) */
+      const faced = !!(FIGHT.inHisFace && FIGHT.shotFelt && FIGHT.shotFelt() && FIGHT.inHisFace(u).length), FACED = { d: 0, weak: true, faced: true };
       if (card) card.rings.forEach(function (r) { ring[r.d] = r; }); else for (let n = lo0; n <= 12; n++) ring[n] = { d: n, weak: false };
       for (let y = 0; y < S.h; y++) for (let x = 0; x < S.w; x++) {
         const d = Math.max(Math.abs(x - u.x), Math.abs(y - u.y)), r = ring[d];
         if (!r || !FIGHT._t.passable(x, y) || !FIGHT._t.inRange(u, { x: x, y: y })) continue;
-        gz[y * S.w + x] = true; if (r.weak) weak[y * S.w + x] = r;
+        gz[y * S.w + x] = true; if (faced && d > 1) weak[y * S.w + x] = FACED; else if (r.weak) weak[y * S.w + x] = r;
       }
       Object.keys(weak).forEach(function (k) { k = Number(k); mkHatchTape(k % S.w, Math.floor(k / S.w)); });
       mkOutline(gz, S.w, MK.tape, false);
       mkOutline(weak, S.w, MK.tape, false);   /* the line between his sweet spot and the rings worth less */
-      UI.bandLit = { arm: u.weapon.id, tiles: Object.keys(gz).length, weak: Object.keys(weak).length, best: card && card.best, rings: card ? card.rings : [], labels: bandLabels(u, card, weak) };
+      UI.bandLit = { arm: u.weapon.id, faced: faced, tiles: Object.keys(gz).length, weak: Object.keys(weak).length, best: card && card.best, rings: card ? card.rings : [], labels: bandLabels(u, card, weak) };
       UI.bandLit.labels.forEach(function (q) { mkTapeLabel(q.x, q.y, q.text); });
     }
     /* WHERE HIS WHIP REACHES (ARMORY 2, rule 320; rule 312: every skill shows where it lands): a whip man's two tiles round him, taped
@@ -13989,7 +14149,7 @@ function meleeProp(v) {
    it on the ground before him. Where his right side is toward the glass the weapon is drawn over the shield, else the shield
    over the weapon. A man whose own model wears his shield (the Heavy's crash bar) is drawn without a second one. */
 function shieldProp(v) {
-  const M = meleeMeta(), sh = v.shield; if (!M || !sh || !M.shield_by_row) return null;
+  const M = meleeMeta(), sh = v.shield || (v.shieldSplit && !(v._shieldGoneAt && performance.now() >= v._shieldGoneAt) ? v.shieldSplit : null); if (!M || !sh || !M.shield_by_row) return null;   /* __A_SHOT_IS_FELT__ (a): split, it comes off on the beat the round lands */
   return M.shield_by_row[(sh.of || sh).id] || null;
 }
 /* ==== __THE_STAFF_PUSH_A_CART__, ON THE BOARD (STAFF 2, VAMILY rule 471(c): 'that shopping cart does reflect in the combat, like you'll see
@@ -14154,7 +14314,8 @@ function meleeDraw(v, p, L, d, gs, ox, oy, s, now) {
   cxDraw(hurtOf(v, im(b[0])), bc[0], bc[1], bc[2], bc[3], ox + bc[4] * s, oy + bc[5] * s, bc[2] * s, bc[3] * s);   /* THE HURT SHOWS ON HIM */
   wearOver(v, { img: b[0], x: bc[0], y: bc[1], w: bc[2], h: bc[3], dx: bc[4], dy: bc[5] }, ox, oy, s, dark, x, y);   /* __THE_ARMOUR_HE_WEARS_SHOWS__: under his shield and his weapon */
   lay.forEach(function (q) { const g = q[1], fc = q[4] ? finishCell(q[0], g, q[4]) : null; cxDraw(im(fc || q[0]), fc ? 0 : g[0], fc ? 0 : g[1], g[2], g[3], ox + (g[4] + q[2]) * s, oy + (g[5] + q[3]) * s, g[2] * s, g[3] * s);
-    if (q[5]) gripLayer(v, q[5].what, q[5].Ld, q[5].clip, q[5].k, f, q[2], q[3]); });   /* __GRIP_ONE__ */
+    if (q[5]) gripLayer(v, q[5].what, q[5].Ld, q[5].clip, q[5].k, f, q[2], q[3]);   /* __GRIP_ONE__ */
+    if (q[5] && q[5].what === 'shield') saveMarks(v, q[0], g, ox + (g[4] + q[2]) * s, oy + (g[5] + q[3]) * s, s, now); });   /* __A_SHOT_IS_FELT__ (a): what the rounds left on it */
   const fl = hitFlash(v, now); if (fl > 0) tintOver(b[0], bc[0], bc[1], bc[2], bc[3], ox + bc[4] * s, oy + bc[5] * s, s, fl, '#d42a1a');
   punchTint(v, now, b[0], bc[0], bc[1], bc[2], bc[3], ox + bc[4] * s, oy + bc[5] * s, s);   /* THE PUNCH, on his idle */
   UI.clipSeen['melee:' + mc[0]] = (UI.clipSeen['melee:' + mc[0]] || 0) + 1;
@@ -14231,6 +14392,7 @@ function laidDraw(v, which, p, L, gs, ox, oy, s, now) {
   list.forEach(function (t) { const q = t[0], g = q[1], fc = t[2] !== 'S' ? (fin ? finishCell(q[0], g, fin) : null) : (finS ? finishCell(q[0], g, finS) : null), src = fc || q[0];
     cxDraw(dark ? nightSheet(src, moonOf(x, y)) : src, fc ? 0 : g[0], fc ? 0 : g[1], g[2], g[3], ox + (g[4] + q[2]) * s, oy + (g[5] + q[3]) * s, g[2] * s, g[3] * s);
     if (q[5]) gripLayer(v, q[5].what, q[5].Ld, q[5].clip, q[5].k, v._face || 0, q[2], q[3]);   /* __GRIP_ONE__ */
+    if (t[2] === 'S') saveMarks(v, q[0], g, ox + (g[4] + q[2]) * s, oy + (g[5] + q[3]) * s, s, now);   /* __A_SHOT_IS_FELT__ (a) */
     UI.clipSeen[(t[2] === 'S' ? 'shield:' : 'prop:') + t[1]] = (UI.clipSeen[(t[2] === 'S' ? 'shield:' : 'prop:') + t[1]] || 0) + 1;
     UI.clipSeen['laid:' + t[2]] = (UI.clipSeen['laid:' + t[2]] || 0) + 1; });
 }
@@ -14917,7 +15079,8 @@ function nerveDoes(state) {
 }
 function nerveWhyLine(v) {
   const w = v && v.nerveWhy; if (!w || !w.why || w.to !== v.morale) return '';
-  return wfill(NERVE_WHY_SAYS[w.why] || '', { name: w.name || 'a man', n: w.n || '', mood: w.mood || 'his mood' });
+  const say = NERVE_WHY_SAYS[w.why] || (DB.words && DB.words.words && DB.words.words['nerve.' + w.why]) || '';   /* __A_SHOT_IS_FELT__ (c): 'shot', 'near_miss' in the fight's words file (rule 644) */
+  return wfill(say, { name: w.name || 'a man', n: w.n || '', mood: w.mood || 'his mood' });
 }
 /* the line on hold: the step named, why, and what it does */
 function nerveLine(v) {
@@ -16655,7 +16818,7 @@ function spoilsOf() {
     /* WHAT EACH HAND HOLDS WHEN IT ENDS (COMBAT, rule 164 item 15, RUN TWO's note 10/25): a swap in the fight is kept, so the crew
        screen can put back main, off and the bag as they ended (item ids; the car door on his back counts as the off hand) */
     looks: S.units.filter(function (v) { return v.side === 'you' && FIGHT.fighter(v); }).map(function (v) { return { name: v.name, look: v.look || null, sex: v.sex || null,   /* ask row 619: the end screen reads the person, the fight hands her over */
-      held: { main: v.slung ? v.slung.id : v.weapon && !v.weapon.fists ? v.weapon.id : null, off: (v.shield || v.shieldBack) ? (v.shield || v.shieldBack).id : null, bag: v.bagKit ? null : (v.bag || []).map(function (w) { return w ? w.id : null; }) } }; }),   /* the kit's stand-ins were never his: no bag */
+      held: { main: v.slung ? v.slung.id : v.weapon && !v.weapon.fists ? v.weapon.id : null, off: (v.shield || v.shieldBack || v.shieldSplit) ? (v.shield || v.shieldBack || v.shieldSplit).id : null, bag: v.bagKit ? null : (v.bag || []).map(function (w) { return w ? w.id : null; }) } }; }),   /* the kit's stand-ins were never his: no bag */
     recap: recapOf() };
 }
 /* THE END SCREEN IS ONE SCREEN (rule 164 item 28, Paolo 10/24: 'it goes away way too quickly, I can't read it'): the recap

@@ -12532,6 +12532,17 @@ GATES = [
      "them, three zooms: never his outline, and out on the region nothing of him cut (every depth cut counted round his own pieces); O2 "
      "no pixel of a mountain in the painting's depth stands in front of a man; R4 nothing threw. P1 PLANTED __TERRAIN_HIDES_THE_PARTY "
      "(the painting baked again the old way): O2 and O1 red. About 4 min", True),
+    ('A SHOT IS FELT', ['node', 'gates/a_shot_is_felt_gate.js', '--plants'],
+     "GUNS ONE 12/15, VAMILY rule 663 (a) to (g), ask rows 1230, 1238, 1254 (Paolo 12/15: 'IF MFS ARE SHOOTING AT ME AND I HAVE A SHIELD "
+     "AND IT MISSES ITS BC OF MY SHIELD... I WANT TO SEE AN ANIMATION OF THE SHIELD SAVING SOMEONE... GUNS FEEL A LITTLE LIKE PEA SHOOTERS "
+     "TO PEOPLE WITH REALLY GOOD ARMOR'; 'DONT MAKE THE SHOTS LIKE DESTROY NERVE EITHER'; 'IF I SWARM THE GUN PEOPLE WITH MY MELEE PEOPLE "
+     "THEY SHOULDNT PRIORITIZE SOMEONE WHO IS FAR AWAY'); records/BOHEMIA_GUNS_ONE_A_SHOT_IS_FELT_12_15_26.md. The live rules headless: T "
+     "every number in ours.a_shot_is_felt beside Battle Brothers'; A1 a roll inside the shield's points is a save the board plays; A2 the "
+     "shield wears and splits (home still); A3 the mark and the strike drawn on both shield paths, the round's sound; B1 a rifle round on "
+     "plate passes its share and chews the plate, he acts later; C1 300 volleys of six rifles never take a steady man in plate more than one "
+     "rung; C2 under steady fire he wavers over turns (3.7 rounds); G1 the far shot with a man in his face near nothing, never under the "
+     "floor, the man in his face as before; G2 their brain (a volley called past him) and G3 his AUTO shoot the man in their face; G4 the "
+     "numbers are the table's; G5 every gun loses aim each tile past its sweet spot. P1 to P7 planted breaks, each red. About 10 s", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

@@ -36,6 +36,11 @@ const d = (p, q) => Math.max(Math.abs(p.x - q.x), Math.abs(p.y - q.y));
 /* one arm: N fights, the strong man swings at whoever is beside him (the new man's attackers first), the new man holds */
 function arm(N, how, on) {
   row.value.on = on;
+  /* GUNS ONE 12/15 (VAMILY rule 663): the thugs carry pistols in their waistbands, and since A SHOT IS FELT a round past the new man (who
+     never acts here, twelve rounds at the edge) shakes his nerve, so he breaks and goes down in both arms and the ring's own work in melee
+     cannot show. This gate measures the ring; the gunfire rules are held off in its arms (measured 12/15: over 60 AUTO fights of this
+     company against three thugs, his side wins 49 with them on, 45 off) */
+  const SFR = ctx.DB.ours.a_shot_is_felt; if (SFR) SFR.value.on = false;
   const t = { down: 0, won: 0, melee: 0, fromBoth: 0, shots: 0 };
   for (let i = 0; i < N; i++) {
     ctx.setSeed(300 + i);
@@ -61,7 +66,7 @@ function arm(N, how, on) {
     } catch (e) { errors.push(how + ' ' + i + ': ' + e.message); }
     if (S.result === 'won') t.won++; if (B.down || B.dead) t.down++;
   }
-  row.value.on = true;
+  row.value.on = true; if (SFR) SFR.value.on = true;
   return t;
 }
 const N = 16;

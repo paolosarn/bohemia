@@ -4867,5 +4867,46 @@
   "source": "VAMILY.md rule 657(b) (Paolo 12/15: 'dont make it 100% garuntee they wont get targeted by an enemy but for the most part in battle brothers they tried to go after the men first'); Battle Brothers' TargetAttractionMult, read in the Legends copy of the game's scripts (github.com/Battle-Brothers-Legends/Legends-public at 3dff037599ef1bda1cfe7607ceaf61a8b9614a69): the war animals a player lets loose, written the vanilla wardog's way (scripts/entity/tactical/legend_white_warwolf.nut and legend_cat.nut: 'b.TargetAttractionMult = 0.1; b.IsAffectedByInjuries = false; b.IsImmuneToDisarm = true;', the sighthound 0.5), multiply a target's worth in the enemy's pick (mod_legends/hooks/ai/tactical/behavior.nut queryBestMeleeTarget keeps the best score of every target in reach, so a dog alone in reach is still struck); bb_all/2174_Wardog.txt Tips: 'Enemies prioritize brothers over dogs, however will still hit dogs with area attacks'.",
   "why": "THE DOG DRAWS FEW EYES (slices/BOHEMIA_FIGHT.html dogEyes, bestTarget and blowsHere): a WEIGHT, never a wall. A blow of theirs on a dog of his is worth mult of what it would be on a man, so with a man of his in reach the blow goes to the man unless the dog is worth ten times him (a dog nearly dead beside a man in plate), and a dog with nobody else in reach is struck. Area blows (a swing, a cone) catch the dog with the rest, as Battle Brothers'. The vanilla wardog's own file is not public; 0.1 is what the Legends copies written its way carry. on false: the old wall (menFirst, never the dog while a man is in reach).",
   "tuned": false
+ },
+ "a_shot_is_felt": {
+  "value": {
+   "on": true,
+   "engaged": {
+    "far_mult": 0.25,
+    "far_most": 10
+   },
+   "blunt": {
+    "share": 0.12,
+    "slow_pct": 25
+   },
+   "nerve": {
+    "hit": 45,
+    "near_miss": 60,
+    "near_pts": 20,
+    "heavy": -10,
+    "rungs_a_round": 1
+   },
+   "shield": {
+    "wear_share": 0.15
+   }
+  },
+  "source": "VAMILY.md rule 663 (a) to (g) (Paolo 12/15, LOCKED; ask rows 1230, 1238, 1254); records/BOHEMIA_GUNS_ONE_A_SHOT_IS_FELT_12_15_26.md (the research, the before and after over 80 seeded fights of his late save, every number beside Battle Brothers'); Battle Brothers: bb_all/0626_Developer Posts.txt (the loading tip 'Bows can not be fired and crossbows not reloaded while engaged in melee'), bb_all/1614_Quick Shot, 1782_Shoot Bolt, 0766_Fire Handgonne (the fall of the shot a tile: -4, -3, -10), bb_all/1316_Morale.txt (the struck check: 15 hitpoints or more, -40 x missing hitpoints; resolve is the chance, capped 95), bb_all/0504_Damage.txt (the armour's tenth), bb_all/1867_Staggered (Status Effect).txt (-50% initiative, 2 turns, a two-handed hammer's Smite), bb_all/1853_Split Shield (a weapon's shield damage on the shield's durability: a longsword 12, a two-handed mace 20)",
+  "quote": "IF MFS ARE SHOOTING AT ME AND I HAVE A SHIELD AND IT MISSES ITS BC OF MY SHIELD... I WANT TO SEE AN ANIMATION OF THE SHIELD SAVING SOMEONE FROM GETTING SHOT... GUNS FEEL A LITTLE LIKE PEA SHOOTERS TO PEOPLE WITH REALLY GOOD ARMOR. MAYBE IT CAN HURT THEIR MORAL OR NERVE A LITTLE MORE",
+  "quote_2": "BUT DONT MAKE THE SHOTS LIKE DESTROY NERVE EITHER. JUST REALLY THINK ABOUT THE NUMBERS AND SHIT YOU KNOW ANYTIME YOU HAVE ANY QUESTIONS YOU CAN ALWAYS ASK HOW DID BATTLE BROTHERS DO IT RIGHT???",
+  "quote_3": "THE ACCURACY SHOULD DROP FOR FARTHER PEOPLE IF YOU GOT ENEMIES RIGHT IN YOUR FACE YOU KNOW. LIKE IF I SWARM THE GUN PEOPLE WITH MY MELEE PEOPLE THEY SHOULDNT PRIORITIZE SOMEONE WHO IS FAR AWAY... SAME THING WORKS TH OTHER WAY AROUND TOO",
+  "beside_bb": {
+   "engaged.far_mult, engaged.far_most": "Battle Brothers: 0 (the bow cannot fire at all while a man stands in his zone of control). Ours: a shooter with a man of the other side in his face (that man's zone of control, zocOn) keeps the shot at the man in his face as it was, and any man farther away is his chance x 0.25, never above 10 (the floor of every chance, 5, still holds: never zero, a pistol at arm's length is real). Every shooter's AI, his on AUTO and theirs, takes the man in his face first (rule 663(g)).",
+   "blunt.share": "Battle Brothers: a round the armour holds does (damage x its armour-ignoring share) - (the armour left x 0.1) to the man, 0 against heavy plate (our floor makes it 1). Ours, a GUN only: never less than 0.12 of the round's damage (a rifle's 45 is 5, a shotgun's 60 close is 7): behind-armour blunt trauma, the 90 defeated rounds in 71 US officers that still bruised, cracked ribs, contused lungs. The armour still takes its Battle Brothers share (60 to 90 of a round's damage), so a man in plate takes 5 where a bare man takes 45.",
+   "blunt.slow_pct": "Battle Brothers' Staggered: -50% initiative for 2 turns, from a two-handed hammer's Smite. A round on the plate is a smaller blow: -25% initiative on the next round's order only (he acts later, winded).",
+   "nerve.hit": "Battle Brothers: only a blow of 15 hitpoints or more checks the nerve (resolve - 40 x his missing share). Ours, a GUN: a hit under 15 (the armour held) still checks, at resolve + 45 less Battle Brothers' own -40 x his missing share (a whole man of resolve 45 holds 90 times in 100, a man of 35 holds 80); Battle Brothers' 'a friend dies beside him' is resolve + 20 - 0.035 x his worth + 1 (about resolve + 13), so a round off the plate shakes him far less than that, and far less than Battle Brothers' own struck check (resolve - 40 x missing: a man at three quarters holds 35 in 100). A hit of 15 or more is Battle Brothers' own check, unchanged.",
+   "nerve.near_miss": "Battle Brothers: a miss does nothing to the nerve. Ours, a GUN's round that misses him (a near miss, a round the shield turned): resolve + 60, capped at 95 (any man of resolve 35 or more holds 95 times in 100): the smallest nudge, suppression (the US Army's suppression studies: the nearer and louder the round, the more it suppresses).",
+   "nerve.near_pts": "Battle Brothers has no near miss. Ours: a miss is a near miss (the nudge) only when the roll fell within 20 points of the chance, or the shield took it; a wide miss is nothing (the US Army's suppression studies: suppression falls off with how far the round passed him, about linearly over the distances they fired).",
+   "nerve.heavy": "a machine gun's burst or a rocket: 10 harder on both (the studies: volume of fire suppresses more).",
+   "nerve.rungs_a_round": "Battle Brothers has no cap; ours: gunfire takes a man down at most one rung of nerve in a round (one volley never breaks a steady man; under steady fire he wavers over several turns). Battle Brothers' other checks (a friend dies, surrounded) are untouched.",
+   "shield.wear_share": "Battle Brothers: a shield has durability (wooden 24, heater 32, kite 48, heavy metal 72) and only Split Shield takes it (a longsword 12, a two-handed mace 20 a blow). Ours: a round the shield turns takes 0.15 of the round's damage off it (a rifle's 45 is 7, about half a longsword's Split Shield): a car door turns three or four rifle rounds, a riot shield six or seven; at nothing it is gone."
+  },
+  "tried": "MEASURED 12/15 (tools/bohemia_guns_one_a_shot_is_felt_probe.js, his late save's twelve in good armour, 40 fights a trial): nerve.hit 35 and near_miss 50 with every miss a near miss doubled every fall of his men's nerve (282 to 557 in 40 fights, the panic of friends breaking most of it); 45 and 60 took it to 414; only near misses (near_pts 20) took the falls from gunfire 107 to 88; 55 took them to 61 but a hit then shook a man of resolve 45 no more than a near miss. Kept: 45, 60, 20 (the record s5).",
+  "why": "A SHOT IS FELT (slices/BOHEMIA_FIGHT.html, __A_SHOT_IS_FELT__): (a) a ranged miss whose roll fell inside the points the shield adds is the shield's save: the round strikes the shield on the beat (a spark, the metal's ping or the polycarbonate's crack, a mark left on it, the man rocked behind it) and the shield wears (shield.wear_share); (b) a gun's round the armour holds passes blunt.share of its damage at least and the armour is chewed by its Battle Brothers share; he is slowed (blunt.slow_pct) on the next round's order; (c) every gun hit and every gun's near miss checks his nerve (nerve.*), never more than rungs_a_round a round from gunfire; (g) the engaged shooter. on false: the fight as it was.",
+  "tuned": false
  }
 }
