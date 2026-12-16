@@ -681,7 +681,13 @@ function fword(id, o) {
   const w = DB.words && DB.words.words ? DB.words.words[id] : undefined, s = w === undefined ? id : String(w);
   return o ? s.replace(/\{(\w+)\}/g, function (m, k) { return o[k] !== undefined && o[k] !== null ? String(o[k]) : m; }) : s;
 }
+/* __THE_BRAIN_ASKS_ONCE__ (SPEED TWO 12/16, ask row 1283): inside ONE step of the brain (FIGHT.aiStep, one synchronous call: no gate, mod or
+   slider can change a row in the middle of it) a row read once is the row's value for the rest of that step; R was 14 in 100 of the
+   brain's time after unitAt (MEASURED: the step's thousands of reads of the same few dozen rows). Out of a step every call walks fresh,
+   as before. The same answers (the six kept fights' logs equal to the byte). window.__UNIT_AT_LIST: the old way, this too */
+let R_MEMO = null;
 function R(path) {
+  if (R_MEMO) { const v = R_MEMO.get(path); if (v !== undefined) return v; }
   let pp = R_PATH.get(path);
   if (!pp) { const parts = path.split('.'); pp = { root: parts[0] === 'ours' ? 1 : parts[0] === 'ai' ? 2 : 0, walk: (parts[0] === 'ours' || parts[0] === 'ai') ? parts.slice(1) : parts }; R_PATH.set(path, pp); }
   let node = pp.root === 1 ? DB.ours : pp.root === 2 ? DB.ai : DB.rules;
@@ -689,6 +695,7 @@ function R(path) {
   for (let i = 0; i < walk.length; i++) node = node ? node[walk[i]] : undefined;
   if (!node || !('value' in node) || node.value === null) throw new Error('no sourced row at ' + path);
   DB.read[path] = node.source;
+  if (R_MEMO) R_MEMO.set(path, node.value);
   return node.value;
 }
 /* a seeded die, so a fight can be played twice the same way */
@@ -715,6 +722,8 @@ function dieOf(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t =
    Everything a player feels comes through R() or off a data row. */
 const FIGHT = (function () {
   const S = { units: [], events: [], round: 0, order: [], idx: 0, over: false, result: null, log: [] };
+  /* __THE_BRAIN_ASKS_ONCE__ (SPEED TWO): the old way's switch (a gate's plant, window.__UNIT_AT_LIST), read again at every step of the brain */
+  let UNIT_AT_LIST = typeof window !== 'undefined' && !!window && !!window.__UNIT_AT_LIST;
   const STATES = function () { return R('morale.states'); };
   const RANGED = ['bow', 'crossbow', 'firearm', 'throwing'];
   const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]];
@@ -747,13 +756,32 @@ const FIGHT = (function () {
   function alive(side) { return S.units.filter(function (u) { return u.side === side && onField(u) && !u.decoy; }); }   /* a cutout is cardboard (rule 367) */
   function foes(u) { return S.units.filter(function (v) { return v.side !== u.side && onField(v); }); }
   function friends(u) { return S.units.filter(function (v) { return v.side === u.side && v !== u && onField(v) && !v.decoy; }); }
-  function unitAt(x, y) { return S.units.filter(function (u) { return onField(u) && u.x === x && u.y === y; })[0] || null; }
+  /* __THE_BRAIN_ASKS_ONCE__ (SPEED TWO 12/16, ask row 1283; Paolo 12/16 on his phone: 'combat is like slow stuttering and choppy'):
+     MEASURED (tools/bohemia_speed_two_measure.js, AUTO's brain alone over six whole fights from one kept start, a sampling profile):
+     a quarter of its thinking was this one question, 'who stands on this tile?', asked for every step of every walk it weighs, each
+     time a new list of all 23 men made and thrown away (unitAt and its filter 1.1 s of 4.2 s). The same first man, read in a loop:
+     the same answers (the six fights' logs equal to the byte). window.__UNIT_AT_LIST: the old way (a gate's plant) */
+  function unitAt(x, y) {
+    if (UNIT_AT_LIST) return S.units.filter(function (u) { return onField(u) && u.x === x && u.y === y; })[0] || null;
+    const U = S.units; for (let i = 0; i < U.length; i++) { const u = U[i]; if (u.x === x && u.y === y && onField(u)) return u; } return null;
+  }
   function emit(e) { if (e.t === 'over') heartsSettle(e.result); e.round = S.round; S.events.push(e); S.log.push(e); if (e.t === 'over') S.units.forEach(function (v) { if (v.decoy) { v.side = 'prop'; v.fled = true; } }); }   /* the fight over, a cutout is a prop: never his man on any count */
 
   /* ---------------- THE PERKS (rule 48: their fifty, mechanic kept, records/target/bb/perks.json) ----------------
      PK(u, id) is the perk's numbers when the man has it, else null. Every number a perk
      adds comes off its row, beside the wiki's words. */
-  function perkRow(id) { return DB.perks.rows.filter(function (r) { return r.id === id; })[0]; }
+  /* __THE_BRAIN_ASKS_ONCE__ (SPEED TWO): a perk's row by its id from an index of the rows (the first row with that id, as the filter's
+     [0]), made again when the list is another list or another length, and every answer checked against the row at its place (a row
+     put in another's place is read again the old way); 7 in 100 of the brain's time was this filter */
+  let PERK_IX = null, PERK_ROWS = null, PERK_N = -1;
+  function perkRow(id) {
+    const rows = DB.perks.rows;
+    if (UNIT_AT_LIST) return rows.filter(function (r) { return r.id === id; })[0];
+    if (rows !== PERK_ROWS || rows.length !== PERK_N) { PERK_ROWS = rows; PERK_N = rows.length; PERK_IX = new Map(); for (let i = rows.length - 1; i >= 0; i--) if (rows[i]) PERK_IX.set(rows[i].id, i); }
+    const i = PERK_IX.get(id), r = i === undefined ? undefined : rows[i];
+    if (r && r.id === id) return r;
+    return rows.filter(function (q) { return q.id === id; })[0];
+  }
   function PK(u, id) { if (!u.perks || u.perks.indexOf(id) < 0) return null; const r = perkRow(id); return r ? (r.numbers || {}) : null; }
   const MASTERY = { mace: 'mace_mastery', flail: 'flail_mastery', hammer: 'hammer_mastery', axe: 'axe_mastery', cleaver: 'cleaver_mastery',
     sword: 'sword_mastery', dagger: 'dagger_mastery', polearm: 'polearm_mastery', spear: 'spear_mastery', crossbow: 'crossbow_mastery',
@@ -8200,10 +8228,14 @@ const FIGHT = (function () {
   }
   /* one action per call; false when the man is done for this turn */
   function aiStep(u) {
+    UNIT_AT_LIST = typeof window !== 'undefined' && !!window && !!window.__UNIT_AT_LIST;   /* __THE_BRAIN_ASKS_ONCE__ */
     if (S.over || current() !== u) return false;
-    roofSeen(u);   /* AUTO HOLDS THE ROOF: the turn he first opened on this storey */
-    AI_DEPTH++;
-    try { return aiStepAuto(u); } finally { AI_DEPTH--; }
+    const memo = !R_MEMO && !UNIT_AT_LIST; if (memo) R_MEMO = new Map();   /* __THE_BRAIN_ASKS_ONCE__: a row read once a step */
+    try {
+      roofSeen(u);   /* AUTO HOLDS THE ROOF: the turn he first opened on this storey */
+      AI_DEPTH++;
+      try { return aiStepAuto(u); } finally { AI_DEPTH--; }
+    } finally { if (memo) R_MEMO = null; }
   }
   function aiStepAuto(u) {
     if (S.retreat && u.side === 'you') return retreatStep(u);
@@ -8488,12 +8520,23 @@ const FIGHT = (function () {
     return KEPT_ROWS;
   }
   function rowOfToken(t) { const k = t.slice(0, t.indexOf(':')), id = t.slice(t.indexOf(':') + 1); return (ROW_FILES()[k] || []).filter(function (r) { return String(r.id) === id; })[0] || null; }
+  /* __A_MAN_IS_KEPT_BY_HIS_NAME__ (SPEED TWO 12/16, ask row 1284, FOUND measuring ask row 1283 on main 8ab0b9ce8): a kept value that holds a
+     MAN (AUTO's planned blow on a man of his, u.gang, keeps the option and its target, o.t) was copied whole, every screen key of the
+     target with it; since GRIP ONE's 12/15 note on every drawn man (v._gripB.at, the man himself) that copy is a loop, JSON throws, and
+     freeze() threw: MEASURED on the demo, his late save, AUTO then his own men by touch on the phone at 4x: all three walks by tap did
+     nothing ('Converting circular structure to JSON ... _gripB'), the odds' read and the turn's keep the same. A man inside a kept value
+     is now written as his id ({ $unit: id }); nothing reads a kept u.gang (planTurn makes it again), and the copy is smaller.
+     window.__KEEP_MEN_WHOLE: the old way (a gate's plant) */
+  let FREEZE_UNITS = null;
+  function keepMan(k, x) { return x && typeof x === 'object' && FREEZE_UNITS && FREEZE_UNITS.has(x) ? { $unit: x.id } : x; }
   function keepVal(v) {
     if (!v || typeof v !== 'object') return v;
     if (Array.isArray(v)) return v.map(keepVal);
     const I = rowsIndex(), t = I.get(v); if (t) return { $row: t };
     if (v.of && I.get(v.of)) return { $shot: I.get(v.of) };
-    return JSON.parse(JSON.stringify(v));
+    if (typeof window !== 'undefined' && window && window.__KEEP_MEN_WHOLE) return JSON.parse(JSON.stringify(v));
+    const own = !FREEZE_UNITS; if (own) FREEZE_UNITS = new Set(S.units);
+    try { return JSON.parse(JSON.stringify(v, keepMan)); } finally { if (own) FREEZE_UNITS = null; }
   }
   function backVal(v) {
     if (!v || typeof v !== 'object') return v;
@@ -8506,9 +8549,12 @@ const FIGHT = (function () {
     'boardDef', 'solid', 'cover', 'coverCount', 'lit', 'days', 'difficulty', 'act', 'board', 'formationKept', 'formation', 'deploy', 'firstBlow', 'lastHitBy', 'focus', 'keep'];
   function screenKey(k) { return k.charAt(0) === '_' || k.indexOf('seen') === 0; }
   function freeze() {
-    const o = { units: S.units.map(function (u) { const c = {}; Object.keys(u).forEach(function (k) { if (!screenKey(k)) c[k] = keepVal(u[k]); }); return c; }), logN: S.log.length };
-    KEPT_STATE.forEach(function (k) { o[k] = keepVal(S[k]); });
-    return o;
+    FREEZE_UNITS = new Set(S.units);   /* __A_MAN_IS_KEPT_BY_HIS_NAME__: the men, once a freeze */
+    try {
+      const o = { units: S.units.map(function (u) { const c = {}; Object.keys(u).forEach(function (k) { if (!screenKey(k)) c[k] = keepVal(u[k]); }); return c; }), logN: S.log.length };
+      KEPT_STATE.forEach(function (k) { o[k] = keepVal(S[k]); });
+      return o;
+    } finally { FREEZE_UNITS = null; }
   }
   /* inPlace: the men he sees are the same men, their own numbers put back (the step taken back); else a fresh copy (a save
      read back, the odds' copy) */
@@ -10627,11 +10673,12 @@ function chipOn(v, G, now) {
   const q = UI.punch && UI.punch[v.id]; if (!q) return null;
   const t = now - q.at, len = q.B * R('ours.punch').chip_beats; if (t < 0 || t >= len) return null;
   const k = t < q.stop ? 1 : 1 - (t - q.stop) / Math.max(1, len - q.stop), out = { hp: 0, armour: 0 };
-  cx.fillStyle = '#f2ead8';
+  const pen = FACE_PEN.on ? FACE_PEN : cx;   /* __A_FACE_IS_DRAWN_ONCE__ */
+  pen.fillStyle = '#f2ead8';
   const hp0 = Math.max(0, v.hp) / v.hpMax, hpw = Math.min(1 - hp0, q.hp / v.hpMax) * k;
-  if (hpw > 0 && G.health) { const w = Math.max(1, Math.round(G.wD * hpw)); cx.fillRect(Math.round(G.xD + G.wD * hp0), G.health.yD, w, G.health.hD); out.hp = w / DPR; }
+  if (hpw > 0 && G.health) { const w = Math.max(1, Math.round(G.wD * hpw)); pen.fillRect(Math.round(G.xD + G.wD * hp0), G.health.yD, w, G.health.hD); out.hp = w / DPR; }
   const am = Math.max(1, v.armBMax + v.armHMax), a0 = (v.armB + v.armH) / am, aw = Math.min(1 - a0, q.armour / am) * k;
-  if (aw > 0 && G.armour) { const w = Math.max(1, Math.round(G.wD * aw)); cx.fillRect(Math.round(G.xD + G.wD * a0), G.armour.yD, w, G.armour.hD); out.armour = w / DPR; }
+  if (aw > 0 && G.armour) { const w = Math.max(1, Math.round(G.wD * aw)); pen.fillRect(Math.round(G.xD + G.wD * a0), G.armour.yD, w, G.armour.hD); out.armour = w / DPR; }
   return out;
 }
 /* a shot that misses throws dust off the ground just past him, on the side away from the shooter */
@@ -12619,9 +12666,37 @@ function aimClamped(f) { const k = [UI.cx, UI.cy, UI.zoom]; UI.cx = f.cx; UI.cy 
 /* A HAND THAT IS NOT THE AUTO-FRAME'S (a bench, a gate, a tool setting the camera straight): the camera it leaves is kept exactly
    the way his own touch is, until his next man's turn, so a picture asked for at a zoom is taken at that zoom */
 function camLeft() { UI.camAt = { z: UI.zoom, x: UI.cx, y: UI.cy }; }
+/* ==== __THE_BAR_IS_READ_WHEN_IT_MOVES__ (SPEED TWO 12/16/26, ask row 1283; Paolo 12/16 on his phone: 'combat is like slow stuttering
+   and choppy'). MEASURED (tools/bohemia_speed_two_measure.js --inval 1, his late save, a road fight on AUTO, the phone upright at 4x): the
+   bar's edges were read off the page EVERY frame (hudEdges: #top's and #bot's boxes, and through openOf the phone's rectangle, which
+   asks the shell for the fight frame's own box), so every frame the fight's page and the shell were each laid out twice, once forced
+   here and once at the frame's end (the forced style recalcs of the 10 s: 1,091 from this one line, the most of any). The edges move only
+   when the bar's own nodes change, the bar or the strip of lines changes size, the screen turns, or the phone moves (its own event): each
+   of those marks them to be read on the next frame, so the frame is still never a frame behind them; and they are read anyway every
+   HUD_SAFETY frames. window.__HUD_EVERY_FRAME: the old way (a gate's plant) ==== */
+const HUD_SAFETY = 30, HUDW = { dirty: true, n: 0, obs: null, lines: null, reads: 0, skipped: 0 };
+function hudWatch() {
+  if (HUDW.obs) { const ln = document.getElementById('lines'); if (ln && HUDW.lines !== ln) { HUDW.lines = ln; try { HUDW.obs.mo.observe(ln, { subtree: true, childList: true, attributes: true, characterData: true }); HUDW.obs.ro.observe(ln); } catch (_e) {} } return; }
+  const mark = function () { HUDW.dirty = true; };
+  HUDW.obs = {};
+  try { const mo = new MutationObserver(mark); HUDW.obs.mo = mo;
+    ['top', 'bot'].forEach(function (id) { const e = document.getElementById(id); if (e) mo.observe(e, { subtree: true, childList: true, attributes: true, characterData: true }); });
+    mo.observe(document.documentElement, { attributes: true }); if (document.body) mo.observe(document.body, { attributes: true, childList: true }); } catch (_e) { HUDW.obs.mo = null; }
+  try { const ro = new ResizeObserver(mark); HUDW.obs.ro = ro; ['top', 'bot'].forEach(function (id) { const e = document.getElementById(id); if (e) ro.observe(e); }); } catch (_e) { HUDW.obs.ro = null; }
+  if (!HUDW.obs.mo || !HUDW.obs.ro) HUDW.always = true;   /* a browser without the observers reads every frame, as before */
+  window.addEventListener('resize', mark); window.addEventListener('bohemia-phone', mark);
+  hudWatch();
+}
+function hudDue() {
+  hudWatch();
+  if (window.__HUD_EVERY_FRAME || HUDW.always || HUDW.dirty || ++HUDW.n >= HUD_SAFETY) { HUDW.dirty = false; HUDW.n = 0; HUDW.reads++; return true; }
+  HUDW.skipped++; return false;
+}
+window.__HUDW = HUDW;
+/* ==== /__THE_BAR_IS_READ_WHEN_IT_MOVES__ ==== */
 function autoFrame(now) {
   if (!UI.board || FIGHT.S.over) return;
-  if (hudEdges()) fitStops();   /* the bar and the phone read every frame: the frame is never a frame behind them */
+  if (hudDue() && hudEdges()) fitStops();   /* the bar and the phone: read the frame after they change (__THE_BAR_IS_READ_WHEN_IT_MOVES__), never a frame behind them */
   const a = UI.camAt; if (a && !UI.pinched && (Math.abs(a.z - UI.zoom) > 1e-9 || Math.abs(a.x - UI.cx) > 1e-6 || Math.abs(a.y - UI.cy) > 1e-6)) camMine();
   camBack();
   if (UI.pinched || gest || UI.drag || UI.cut) return;   /* his touch has it, a finger is down, a man is being carried to his slot, or a kill cam holds the picture still */
@@ -13019,6 +13094,7 @@ function mkDot(X, Y, col) { const c = mc(X) - 1, r = mc(Y) - 1; mkCell(c + 1, r 
 
 /* ---------------- drawing ---------------- */
 function draw(now) {
+  UI.faceFrame = (UI.faceFrame | 0) + 1;   /* __A_FACE_IS_DRAWN_ONCE__: which frame a face was written down in */
   autoFrame(now);   /* THE FIGHT'S CAMERA (rule 288): the tightest frame of every fighter, his touch until his next man's turn */
   if (UI.cut) cutStep(now); else stepGlide(now);   /* a kill cam holds the camera still: its zoom is the compositor's */
   camLeft();
@@ -13779,6 +13855,57 @@ function cellsAsk(E, ahead) {
   cellsPump();
 }
 function cellsPump() { if (CELLS.defer) return; while (CELLS.busy < CELLS_AT_ONCE && (CELLS.q.length || CELLS.qa.length)) cellsBuild(CELLS.q.length ? CELLS.q.shift() : CELLS.qa.shift()); }
+/* ==== __THE_SHEETS_ARE_CUT_OFF_THE_GLASS__ (SPEED TWO 12/16/26, ask row 1283; Paolo 12/16 on his phone: 'combat is like slow stuttering
+   and choppy'). MEASURED (tools/bohemia_speed_two_measure.js, his late save, a road fight on AUTO, the phone upright, a sampling profile):
+   the held facings (MEMORY ONE's cells, ARMS ONE's every man whole) are built again each time a man of a look turns to a facing his sheet
+   does not hold yet: 71 to 132 builds in 10 s, each the sheet's file decoded and its kept cells copied into a new atlas ON THE PAGE'S
+   THREAD (the decode's hand-back, the copy, the atlas made a bitmap): 650 ms of every 10 s at 4x, each build one hitch of up to 120 ms
+   in the middle of a move. NOW the decode and the copy happen in a worker (an OffscreenCanvas drawing the same cells to the same places,
+   held in memory as the page's was), and the atlas comes back as a bitmap handed over, not copied; the page only lays out where each
+   cell goes (the table) and takes the picture in. The same pixels, the same memory, the same facings held (MEMORY ONE's rule is
+   untouched). A browser with no worker or no OffscreenCanvas, or a worker that fails, builds on the page as before.
+   window.__CELLS_ON_THE_PAGE: the old way (a gate's plant). Counted: CELLS.off (built in the worker), CELLS.onPage ==== */
+const CELLW = { w: undefined, n: 0, jobs: new Map(), fails: 0, mine: [] };
+function cellsWorkerMain() {
+  self.onmessage = function (m) {
+    const d = m.data;
+    createImageBitmap(d.blob).then(function (whole) {
+      const c = new OffscreenCanvas(d.W, d.H), g = c.getContext('2d', { willReadFrequently: true });
+      d.ops.forEach(function (q) { g.drawImage(whole, q[0], q[1], q[2], q[3], q[4], q[5], q[2], q[3]); });
+      try { whole.close(); } catch (_e) {}
+      const bm = c.transferToImageBitmap();
+      self.postMessage({ id: d.id, bm: bm }, [bm]);
+    }).catch(function (e) { self.postMessage({ id: d.id, err: String(e && e.message || e) }); });
+  };
+}
+function cellsWorker() {
+  if (window.__CELLS_ON_THE_PAGE || CELLW.fails >= 3) return null;
+  if (CELLW.w !== undefined) return CELLW.w;
+  CELLW.w = null;
+  if (typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined' || typeof Blob === 'undefined') return null;
+  try {
+    const W = new Worker(URL.createObjectURL(new Blob(['(' + cellsWorkerMain.toString() + ')();'], { type: 'text/javascript' })));
+    W.onmessage = function (m) { const d = m.data, j = CELLW.jobs.get(d.id); if (!j) { try { if (d.bm) d.bm.close(); } catch (_e) {} return; } CELLW.jobs.delete(d.id);
+      if (d.err || !d.bm) { CELLW.fails++; j.no(new Error(d.err || 'no bitmap')); return; }
+      cellsMine(d.bm); j.ok(d.bm); };
+    W.onerror = function (e) { if (e && e.preventDefault) e.preventDefault(); CELLW.fails = 3; CELLW.jobs.forEach(function (j) { j.no(new Error('worker')); }); CELLW.jobs.clear(); };
+    CELLW.w = W;
+  } catch (_e) { CELLW.w = null; }
+  return CELLW.w;
+}
+/* a bitmap the worker made is the page's to let go like any it made (__THE_FIGHT_LETS_GO__), and counted where the gates count pictures */
+function cellsMine(bm) {
+  try { CELLW.mine.push(new WeakRef(bm)); if (CELLW.mine.length > 400) CELLW.mine = CELLW.mine.filter(function (r) { const b = r.deref(); return b && b.width; }); } catch (_e) {}
+  try { const L = window.__LEAK; if (L && L.bmp) L.bmp.push({ r: new WeakRef(bm), at: 'cellsOffPage (the cells worker)' }); } catch (_e) {}
+}
+function cellsOffPage(blob, W, H, ops) {
+  const w = cellsWorker(); if (!w) return Promise.reject(new Error('no worker'));
+  return new Promise(function (ok, no) { const id = ++CELLW.n; CELLW.jobs.set(id, { ok: function (bm) { CELLS.off = (CELLS.off | 0) + 1; ok(bm); }, no: function (e) { CELLS.onPage = (CELLS.onPage | 0) + 1; no(e); } });
+    try { w.postMessage({ id: id, blob: blob, W: W, H: H, ops: ops }); } catch (e) { CELLW.jobs.delete(id); CELLW.fails++; no(e); } });
+}
+(function () { const lg = window.__fightLetGo; if (typeof lg !== 'function') return;
+  window.__fightLetGo = function () { CELLW.mine.forEach(function (r) { const b = r.deref(); if (b && b.width) { try { b.close(); } catch (_e) {} } }); CELLW.mine = []; return lg.apply(this, arguments); }; })();
+/* ==== /__THE_SHEETS_ARE_CUT_OFF_THE_GLASS__ ==== */
 function cellsBuild(E) {
   CELLS.busy++; E.busy = true;
   const now = performance.now(), D = CELLS.dirs[E.url], fs = new Set(E.want), one = new Set(E.wantI);
@@ -13789,24 +13916,32 @@ function cellsBuild(E) {
   for (let i = 0; i < E.n; i++) { const c = E.cells[i]; if (!c || !(c[2] > 0) || !(c[3] > 0)) continue; const f = D && D[i] >= 0 ? D[i] : 8; if (f < 8 ? fs.has(f) : one.has(i)) keep.push(i); }
   const done = function () { E.busy = false; CELLS.busy--; if (E.want.size || E.wantI.size) cellsAsk(E); cellsPump(); };
   if (!keep.length) { done(); return; }
-  (E.blob ? Promise.resolve(E.blob) : E.blobP ? E.blobP : fetch(E.url).then(function (r) { return r.ok ? r.blob() : null; }))
-    .then(function (b) { if (!b) throw new Error('no file'); E.blob = b; return createImageBitmap(b); })
-    .then(function (whole) {
+  /* shelves, tallest first (sheetCut's way): where each kept cell goes, worked out before the file is read (it needs only the table) */
+  const order = keep.slice().sort(function (a, b) { return E.cells[b][3] - E.cells[a][3] || a - b; });
+  let area = 0, wide = 1; order.forEach(function (i) { area += E.cells[i][2] * E.cells[i][3]; wide = Math.max(wide, E.cells[i][2]); });
+  const W = Math.min(4096, Math.max(wide, Math.ceil(Math.sqrt(area) * 1.15))), pos = {};
+  let x = 0, y = 0, rowH = 0;
+  order.forEach(function (i) { const w = E.cells[i][2], h = E.cells[i][3]; if (x + w > W) { x = 0; y += rowH; rowH = 0; } pos[i] = [x, y]; x += w; rowH = Math.max(rowH, h); });
+  const H = Math.max(1, y + rowH), G = E.grid, t = new Uint16Array(G.cols * G.rows * 6), held = new Uint8Array(E.n), heldF = new Set(), ops = [];
+  order.forEach(function (i) { const c = E.cells[i], p = pos[i], k = i * 6;
+    ops.push([c[0], c[1], c[2], c[3], p[0], p[1]]);
+    t[k] = p[0]; t[k + 1] = p[1]; t[k + 4] = c[2]; t[k + 5] = c[3]; held[i] = 1; if (D && D[i] >= 0) heldF.add(D[i]); });
+  /* the copy on the page's thread (the old way, and where no worker can draw) */
+  const onPage = function (b) {
+    return createImageBitmap(b).then(function (whole) {
       const t0 = performance.now();   /* the copy is on the page's thread: timed (CELLS.ms, CELLS.msMax) */
-      /* shelves, tallest first (sheetCut's way) */
-      const order = keep.slice().sort(function (a, b) { return E.cells[b][3] - E.cells[a][3] || a - b; });
-      let area = 0, wide = 1; order.forEach(function (i) { area += E.cells[i][2] * E.cells[i][3]; wide = Math.max(wide, E.cells[i][2]); });
-      const W = Math.min(4096, Math.max(wide, Math.ceil(Math.sqrt(area) * 1.15))), pos = {};
-      let x = 0, y = 0, rowH = 0;
-      order.forEach(function (i) { const w = E.cells[i][2], h = E.cells[i][3]; if (x + w > W) { x = 0; y += rowH; rowH = 0; } pos[i] = [x, y]; x += w; rowH = Math.max(rowH, h); });
-      const H = Math.max(1, y + rowH), cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-      const g = sheetBuildCtx(cv), d0 = sheetNative(g), G = E.grid, t = new Uint16Array(G.cols * G.rows * 6), held = new Uint8Array(E.n), heldF = new Set();
-      order.forEach(function (i) { const c = E.cells[i], p = pos[i], k = i * 6;
-        d0.call(g, whole, c[0], c[1], c[2], c[3], p[0], p[1], c[2], c[3]);
-        t[k] = p[0]; t[k + 1] = p[1]; t[k + 4] = c[2]; t[k + 5] = c[3]; held[i] = 1; if (D && D[i] >= 0) heldF.add(D[i]); });
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const g = sheetBuildCtx(cv), d0 = sheetNative(g);
+      ops.forEach(function (q) { d0.call(g, whole, q[0], q[1], q[2], q[3], q[4], q[5], q[2], q[3]); });
       try { whole.close(); } catch (_e) {}
       const ms = performance.now() - t0; CELLS.ms += ms; if (ms > CELLS.msMax) CELLS.msMax = ms;
       return createImageBitmap(cv).then(function (bm) { cv.width = 0; cv.height = 0; return [bm, t, held, heldF]; }, function () { return [cv, t, held, heldF]; });
+    });
+  };
+  (E.blob ? Promise.resolve(E.blob) : E.blobP ? E.blobP : fetch(E.url).then(function (r) { return r.ok ? r.blob() : null; }))
+    .then(function (b) { if (!b) throw new Error('no file'); E.blob = b;
+      if (!cellsWorker()) return onPage(b);
+      return cellsOffPage(b, W, H, ops).then(function (bm) { return [bm, t, held, heldF]; }, function () { return onPage(b); });   /* a worker that failed: the page's way, this once */
     })
     .then(function (r) {
       const old = E.P, G = E.grid, src = new URL(E.url, location.href).href + '#cells';
@@ -14781,7 +14916,9 @@ function blitMan(v, X, feet, now, alpha) {
   /* his picture laid on the glass in one draw, the glass's state as it was */
   F.save.call(cx); F.setTransform.call(cx, 1, 0, 0, 1, 0, 0);
   D.globalAlpha.set.call(cx, 1); D.globalCompositeOperation.set.call(cx, 'source-over'); D.imageSmoothingEnabled.set.call(cx, false);
-  if (D.filter) D.filter.set.call(cx, 'none'); D.shadowBlur.set.call(cx, 0); D.shadowOffsetX.set.call(cx, 0); D.shadowOffsetY.set.call(cx, 0);
+  /* __THE_BAR_IS_READ_WHEN_IT_MOVES__ (SPEED TWO): a canvas's filter SET makes the page work out its styles first (MEASURED: 210 forced
+     style recalcs in 10 s from this one line, every man every frame); set only when it is not 'none' already, the same glass state */
+  if (D.filter && (window.__HUD_EVERY_FRAME || D.filter.get.call(cx) !== 'none')) D.filter.set.call(cx, 'none'); D.shadowBlur.set.call(cx, 0); D.shadowOffsetX.set.call(cx, 0); D.shadowOffsetY.set.call(cx, 0);
   sheetNative(cx).call(cx, c.c, 0, 0, c.w, c.h, c.bx + ax + (window.__MANC_PLANT_OFF | 0), c.by + ay, c.w, c.h);   /* __MANC_PLANT_OFF: the gate's plant, his kept picture laid a pixel off */
   F.restore.call(cx); after();
 }
@@ -15186,21 +15323,90 @@ function faceShape(state, n, fr) {
 }
 /* the face's outline, laid once a size as a picture (u device pixels a face pixel): one drawImage a frame */
 const FACE_PIC = {};
-function faceOutline(u) {
-  if (FACE_PIC[u]) return FACE_PIC[u];
-  const c = document.createElement('canvas'); c.width = (FACE.w + 2) * u; c.height = (FACE.h + 2) * u; const g = c.getContext('2d'); g.fillStyle = FACE.ink;
+function faceOutline(u, mem) {
+  const key = mem ? 'm' + u : u;
+  if (FACE_PIC[key]) return FACE_PIC[key];
+  const c = document.createElement('canvas'); c.width = (FACE.w + 2) * u; c.height = (FACE.h + 2) * u; const g = c.getContext('2d', mem ? { willReadFrequently: true } : undefined); g.fillStyle = FACE.ink;   /* __A_FACE_IS_DRAWN_ONCE__: the glass's own on the GPU (as it was), a face's picture's held in memory (a GPU canvas copied into memory waits for the whole GPU queue) */
   for (let r = -1; r <= FACE.h; r++) for (let i = -1; i <= FACE.w; i++) if (!faceIn(i, r) && (faceIn(i - 1, r) || faceIn(i + 1, r) || faceIn(i, r - 1) || faceIn(i, r + 1))) g.fillRect((i + 1) * u, (r + 1) * u, u, u);
-  return (FACE_PIC[u] = c);
+  return (FACE_PIC[key] = c);
 }
 /* the face's own shape as the clip (its rounded corners): nothing a band, a tick or a blink paints ever spills past the outline */
-function faceClip(ix, iy, ku) {
-  const K = FACE.corner, H = FACE.h, W = FACE.w; cx.beginPath();
-  for (let j = 0; j < K.length; j++) { cx.rect(ix + K[j] * ku, iy + j * ku, (W - 2 * K[j]) * ku, ku); cx.rect(ix + K[j] * ku, iy + (H - 1 - j) * ku, (W - 2 * K[j]) * ku, ku); }
-  cx.rect(ix, iy + K.length * ku, W * ku, (H - 2 * K.length) * ku); cx.clip();
+function faceClip(ix, iy, ku) { faceClipOn(cx, ix, iy, ku); }
+function faceClipOn(g, ix, iy, ku) {
+  const K = FACE.corner, H = FACE.h, W = FACE.w; g.beginPath();
+  for (let j = 0; j < K.length; j++) { g.rect(ix + K[j] * ku, iy + j * ku, (W - 2 * K[j]) * ku, ku); g.rect(ix + K[j] * ku, iy + (H - 1 - j) * ku, (W - 2 * K[j]) * ku, ku); }
+  g.rect(ix, iy + K.length * ku, W * ku, (H - 2 * K.length) * ku); g.clip();
 }
+/* ==== __A_FACE_IS_DRAWN_ONCE__ (SPEED TWO 12/16/26, ask row 1283; Paolo 12/16 on his phone: 'combat is like slow stuttering and choppy').
+   MEASURED (tools/bohemia_speed_two_measure.js, his late save, a road fight on AUTO, the phone upright, every canvas call counted a
+   frame): 634 fillRects and 39 clips on the fight's glass every frame, almost all of them the faces over the men's heads (FIGHT SCREEN
+   14's face: a clip and twenty-odd bands, tape lines, eyes and a mouth, drawn again on every frame for every man though a face changes
+   only when his bands, his nerve, a blink on the beat or a blow's chip change). NOW a face's draws are written down first (the pen
+   below: its colours and rectangles in the face's own corner, so a man who walks keeps his), and when they are what this man's face drew
+   last time (or the time before: the blink's two pictures), his kept picture of it goes on the glass in ONE draw; when anything
+   differs it is painted again into his picture by the very same draws (the same clip, the same scan-line pattern in the same rows: the
+   picture's top is on an even row of the glass) and that is drawn. The same pixels (the gate draws the frame both ways). Only with the
+   glass as a face finds it (no fade, no blend, no filter): else straight onto the glass as before.
+   window.__FACE_DRAWN_EVERY_FRAME: the old way (a gate's plant). Counted: FACE_PEN.stats (kept, painted, straight) ==== */
+const FP_STYLE = 1, FP_RECT = 2, FP_CLIP = 3, FP_UNCLIP = 4, FP_OUTLINE = 5;
+const FACE_PEN = { on: false, buf: [], ox: 0, oy: 0, stats: { kept: 0, painted: 0, straight: 0 },
+  set fillStyle(v) { this.buf.push(FP_STYLE, v); },
+  fillRect: function (x, y, w, h) { this.buf.push(FP_RECT, x - this.ox, y - this.oy, w, h); } };
+window.__FACE_PEN = FACE_PEN.stats;
+function faceKeeping() {
+  if (window.__FACE_DRAWN_EVERY_FRAME) return false;
+  return cx.globalAlpha === 1 && cx.globalCompositeOperation === 'source-over' && (!('filter' in cx) || cx.filter === 'none') && !(cx.shadowBlur > 0 || cx.shadowOffsetX || cx.shadowOffsetY);
+}
+function facePenSame(a, b) { if (!a || a.length !== b.length) return false; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false; return true; }
+/* the face's draws played on a context at (dx, dy): its kept picture (0, 0) or the glass at the face's corner */
+function facePenPlay(g, buf, dx, dy) {
+  const d0 = sheetNative(g), mem = g !== cx;   /* a face's picture in memory takes the memory's scan lines and outline, the glass its own */
+  g.save(); g.setTransform(1, 0, 0, 1, dx, dy);
+  for (let i = 0; i < buf.length;) {
+    const op = buf[i];
+    if (op === FP_STYLE) { const st = buf[i + 1]; g.fillStyle = mem && st === FACE_SCAN ? faceScanMem() : st; i += 2; }
+    else if (op === FP_RECT) { g.fillRect(buf[i + 1], buf[i + 2], buf[i + 3], buf[i + 4]); i += 5; }
+    else if (op === FP_CLIP) { g.save(); faceClipOn(g, buf[i + 1], buf[i + 2], buf[i + 3]); i += 4; }
+    else if (op === FP_UNCLIP) { g.restore(); i += 1; }
+    else if (op === FP_OUTLINE) { const ku = buf[i + 1], fw = (FACE.w + 2) * ku, fh = (FACE.h + 2) * ku; d0.call(g, faceOutline(ku, mem), 0, 0, fw, fh, buf[i + 2], buf[i + 3], fw, fh); i += 4; }
+    else break;
+  }
+  g.restore();
+}
+/* his face's draws done. A face kept as a picture is laid on the glass in one draw. A face that is new this frame is drawn straight on
+   the glass (its own draws at its corner, the old way's pixels) and written down; only when the same face comes again the next frame is
+   it painted into his picture (MEASURED: a face that changes every frame, a blow's chip draining, made a new picture every frame, and
+   on the laptop's GPU each new picture is a new upload: the uploads queued and one frame waited 10 s; a face kept only once it holds
+   still never does). Two pictures a man: the blink's two */
+function facePenEnd(v, w, h) {
+  const P = FACE_PEN, buf = P.buf, F = v._fk || (v._fk = [null, null]), now = performance.now();
+  let slot = F[0] && facePenSame(F[0].buf, buf) ? F[0] : F[1] && facePenSame(F[1].buf, buf) ? F[1] : null;
+  if (slot && !slot.c && slot.seenAt === UI.faceFrame) slot = null;   /* written down this very frame (a face drawn twice in one frame): straight */
+  if (slot && slot.c && slot.painted) P.stats.kept++;
+  else if (slot && slot.seenAt !== UI.faceFrame) {   /* the same face as a frame before: now it is painted and kept */
+    const c = slot.c || (slot.c = document.createElement('canvas'));
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; slot.g = null; }
+    const g = slot.g || (slot.g = c.getContext('2d', { willReadFrequently: true }));
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, w, h);
+    facePenPlay(g, buf, 0, 0); slot.painted = true; P.stats.painted++;
+  } else {   /* new: written down, drawn straight */
+    if (!slot) { slot = !F[0] ? (F[0] = {}) : !F[1] ? (F[1] = {}) : (F[0].used <= F[1].used ? F[0] : F[1]); slot.buf = buf.slice(); slot.painted = false; }
+    slot.seenAt = UI.faceFrame; slot.used = now; P.stats.straight++;
+    facePenPlay(cx, buf, P.ox, P.oy);
+    P.on = false; P.buf.length = 0; return;
+  }
+  slot.used = now; slot.seenAt = UI.faceFrame;
+  sheetNative(cx).call(cx, slot.c, 0, 0, w, h, P.ox, P.oy, w, h);
+  P.on = false; P.buf.length = 0;
+}
+/* ==== /__A_FACE_IS_DRAWN_ONCE__ ==== */
 /* the dead tape's scan lines, one pattern laid once (one fillRect a lost part, rule 512) */
 let FACE_SCAN = null;
 function faceScan() { if (FACE_SCAN) return FACE_SCAN; const c = document.createElement('canvas'); c.width = 1; c.height = 2; const g = c.getContext('2d'); g.fillStyle = FACE.scan; g.fillRect(0, 1, 1, 1); return (FACE_SCAN = cx.createPattern(c, 'repeat')); }
+/* __A_FACE_IS_DRAWN_ONCE__: the same scan lines held in memory, for a face's picture (MEASURED: the glass filled with a pattern held in
+   memory re-sends it on every fill on the GPU path, 60 s of waits in a walk; a picture in memory filled with the GPU's waits on a read) */
+let FACE_SCAN_MEM = null;
+function faceScanMem() { if (FACE_SCAN_MEM) return FACE_SCAN_MEM; const c = document.createElement('canvas'); c.width = 1; c.height = 2; const g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = FACE.scan; g.fillRect(0, 1, 1, 1); return (FACE_SCAN_MEM = g.createPattern(c, 'repeat')); }
 /* cells a face pixel at a man's size: one at the still frame on his phone, two from a man 98 points tall, three from 147, so never wider
    than the old strip of bars at any zoom (12/11e's grew with the man to 52 points: as big as his chest) */
 function faceK(h) { return Math.max(FACE.min, Math.min(FACE.max, Math.floor(h / FACE.per))); }
@@ -15215,11 +15421,12 @@ function faceRise(z) { const h = manH(z), k = faceK(h), u = Math.max(1, Math.rou
 /* one band of the face: its amount in its own colour lit along the top and shaded along the foot (t device pixels each), the lost part
    dark with the dead tape's scan lines, in device pixels (an amount reads to the device pixel; the clip takes the corners) */
 function faceBar(b, kind, of, now, ink, x, y, w, h, t, D, least) {
+  const pen = FACE_PEN.on ? FACE_PEN : cx;   /* __A_FACE_IS_DRAWN_ONCE__: the face's pen (the glass, or its kept picture's list) */
   const share = Math.max(0, Math.min(1, now / Math.max(1, of)));
   b.kind = kind; b.want = Math.round(share * 1000) / 1000; b.fillD = Math.round(w * share); if (least && now > 0 && b.fillD < 1) b.fillD = 1; b.xD = x; b.wD = w; b.yD = y; b.hD = h; b.dead = faceDim(ink, FACE.dead);
-  if (b.fillD < w) { cx.fillStyle = b.dead; cx.fillRect(x + b.fillD, y, w - b.fillD, h); cx.fillStyle = faceScan(); cx.fillRect(x + b.fillD, y, w - b.fillD, h); }
-  if (b.fillD > 0) { cx.fillStyle = ink; cx.fillRect(x, y, b.fillD, h);
-    if (h >= 4 * t) { cx.fillStyle = faceDim(ink, .55, '#ffffff'); cx.fillRect(x, y, b.fillD, t); cx.fillStyle = faceDim(ink, .72); cx.fillRect(x, y + h - t, b.fillD, t); } }
+  if (b.fillD < w) { pen.fillStyle = b.dead; pen.fillRect(x + b.fillD, y, w - b.fillD, h); pen.fillStyle = faceScan(); pen.fillRect(x + b.fillD, y, w - b.fillD, h); }
+  if (b.fillD > 0) { pen.fillStyle = ink; pen.fillRect(x, y, b.fillD, h);
+    if (h >= 4 * t) { pen.fillStyle = faceDim(ink, .55, '#ffffff'); pen.fillRect(x, y, b.fillD, t); pen.fillStyle = faceDim(ink, .72); pen.fillRect(x, y + h - t, b.fillD, t); } }
   b.x = x / D; b.y = y / D; b.w = w / D; b.h = h / D; b.fill = b.fillD / D; b.ink = ink; b.inkY = y + (h >= 4 * t ? t : 0); b.t = t;
   return b;
 }
@@ -15236,43 +15443,48 @@ function drawFace(v, X, Y, h, now, you, lit) {
   const am = Math.max(1, v.armBMax + v.armHMax), ar = v.armB + v.armH, hs = healShown(v, now);   /* BESTIARY 5: a heal fills its band on the beat */
   const B = v._faceBox || (v._faceBox = { bars: [] }), L = B.bars;   /* kept on him and written over each frame: nothing new a frame (rule 512) */
   while (L.length < n) L.push({}); L.length = n;
-  cx.save(); faceClip(ix, iy, ku);
+  /* __A_FACE_IS_DRAWN_ONCE__: the face's draws written down in its own corner (the ring's too, so one size a k), its top on an even row */
+  const keepF = faceKeeping(), pen = keepF ? FACE_PEN : cx, fw = (FACE.w + 8) * ku, fh = (FACE.h + 8) * ku + 1;
+  if (keepF) { const P = FACE_PEN, oy0 = (r0 - 4 * k) * u; P.on = true; P.buf.length = 0; P.ox = (c0 - 4 * k) * u; P.oy = oy0 - (((oy0 % 2) + 2) % 2); P.buf.push(FP_CLIP, ix - P.ox, iy - P.oy, ku); }
+  else { FACE_PEN.stats.straight++; cx.save(); faceClip(ix, iy, ku); }
   let i = 0, Sb = null;
   if (you) {   /* THE WIND OVER HIS MEN'S HEADS (FIGHT SCREEN 9): his men's stamina, the top band: blue, pale when it will not pay his blow; a man who never tires wears it full */
     Sb = faceBar(L[i], 'stamina', wind ? wind.of : 1, wind ? wind.left : 1, wind && wind.winded ? WIND.winded : WIND.ink, ix, rowY(i), iw, rowH(i), t, D); i++;
     if (wind) {   /* the first tap on a man of theirs: the part of his wind the blow will take blinks on the beat, as the target's bands do */
       const cost = UI.pend && UI.pend.target && FIGHT.current() === v && crewControlled(v) ? FIGHT.strikeCost(v, UI.pend.sweep).fat : 0, costD = cost > 0 ? Math.min(Sb.fillD, Math.max(1, Math.round(iw * cost / wind.of))) : 0;
-      if (costD > 0) { cx.fillStyle = beatPh(now) < BLINK_ON ? '#f2ead8' : '#5c5040'; cx.fillRect(ix + Sb.fillD - costD, Sb.yD, costD, Sb.hD); }
+      if (costD > 0) { pen.fillStyle = beatPh(now) < BLINK_ON ? '#f2ead8' : '#5c5040'; pen.fillRect(ix + Sb.fillD - costD, Sb.yD, costD, Sb.hD); }
       const W = v._wind || (v._wind = {});   /* what was drawn, for the gates */
       W.left = wind.left; W.of = wind.of; W.winded = wind.winded; W.w = Sb.fill; W.cost = costD / D; W.x = ix / D; W.y = Sb.y; W.bw = iw / D; W.wD = Sb.fillD; W.costD = costD; W.bwD = iw; W.inkYD = Sb.inkY; W.yD = Sb.yD; W.hD = Sb.hD; W.dead = Sb.dead; W.at = now;
     }
   }
   const A = faceBar(L[i], 'armour', am, ar, FACE_BAR.armour, ix, rowY(i), iw, rowH(i), t, D); i++;
   const Hb = faceBar(L[i], 'health', v.hpMax, Math.max(0, hs ? hs.hp : v.hp), FACE_BAR.health, ix, rowY(i), iw, rowH(i), t, D, true);   /* a living man's health band never reads empty */
-  if (hs && hs.hp > hs.from) { const a = Math.round(iw * hs.from / v.hpMax); cx.fillStyle = HEAL_GREEN; cx.fillRect(ix + a, Hb.yD, Math.max(1, Hb.fillD - a), Hb.hD); }   /* the part that came back, lit green */
+  if (hs && hs.hp > hs.from) { const a = Math.round(iw * hs.from / v.hpMax); pen.fillStyle = HEAL_GREEN; pen.fillRect(ix + a, Hb.yD, Math.max(1, Hb.fillD - a), Hb.hD); }   /* the part that came back, lit green */
   B.xD = ix; B.wD = iw; B.armour = A; B.health = Hb; B.stamina = Sb;
   B.chip = chipOn(v, B, now);   /* THE PUNCH: what the blow took stays bright on his bands, then drains (the damage tick) */
   /* WHAT THE BLOW TAKES, ON HIS BANDS (one tap to see): the part of his armour and of his health one hit takes, blinking on the beat */
   const pv = UI.pend && UI.pend.target === v && UI.pend.pv;
   if (pv && crewControlled(FIGHT.current())) {
     const ta = Math.min(ar, pv.armour), th2 = Math.min(Math.max(0, v.hp), pv.hp);
-    cx.fillStyle = beatPh(now) < BLINK_ON ? '#f2ead8' : '#5c5040';
+    pen.fillStyle = beatPh(now) < BLINK_ON ? '#f2ead8' : '#5c5040';
     faceSeg(ix, iw, (ar - ta) / am, ta / am, A); faceSeg(ix, iw, (v.hp - th2) / v.hpMax, th2 / v.hpMax, Hb);
   }
   /* THE EYES AND THE MOUTH, on top: the outline's dark over a band's colour, the band's own colour over its lost (dark) part */
   const R = S.runs;
   for (let j = 0; j < R.length; j++) { const q = R[j], b = L[q[3]], x0 = (c0 + q[0] * k) * u, x1 = x0 + q[2] * ku, y0 = (r0 + q[1] * k) * u, e = b.xD + b.fillD;
-    if (e > x0) { cx.fillStyle = FACE.ink; cx.fillRect(x0, y0, Math.min(x1, e) - x0, ku); }
-    if (x1 > e) { const a = Math.max(x0, e); cx.fillStyle = faceDim(b.ink, FACE.lit); cx.fillRect(a, y0, x1 - a, ku); } }
-  cx.restore();
-  cxDraw(faceOutline(ku), 0, 0, (FACE.w + 2) * ku, (FACE.h + 2) * ku, (c0 - k) * u, (r0 - k) * u, (FACE.w + 2) * ku, (FACE.h + 2) * ku);   /* the outline last: the corners are the face's */
+    if (e > x0) { pen.fillStyle = FACE.ink; pen.fillRect(x0, y0, Math.min(x1, e) - x0, ku); }
+    if (x1 > e) { const a = Math.max(x0, e); pen.fillStyle = faceDim(b.ink, FACE.lit); pen.fillRect(a, y0, x1 - a, ku); } }
+  if (keepF) FACE_PEN.buf.push(FP_UNCLIP, FP_OUTLINE, ku, (c0 - k) * u - FACE_PEN.ox, (r0 - k) * u - FACE_PEN.oy);
+  else { cx.restore();
+    cxDraw(faceOutline(ku), 0, 0, (FACE.w + 2) * ku, (FACE.h + 2) * ku, (c0 - k) * u, (r0 - k) * u, (FACE.w + 2) * ku, (FACE.h + 2) * ku); }   /* the outline last: the corners are the face's */
   /* __TAP_A_MAN_TO_TAKE_HIM_BACK__ (AUTO ONE, rule 640(b)): his man he tapped while AUTO runs wears a plain ring of his hand's amber one
      cell outside his face (its four sides, the corners left round), steady, never over the bands: AUTO hands him his turn */
   const taken = !!(you && UI.auto && UI.takeBack && UI.takeBack[v.id]);
   if (taken) { const o = (c0 - k * 3) * u, q = (r0 - k * 3) * u, W2 = (FACE.w + 6) * ku, H2 = (FACE.h + 6) * ku, t2 = ku * (1 + 1), kc = ku * 3;   /* two cells thick, one cell off his outline */
-    cx.fillStyle = '#000'; cx.fillRect(o + kc - ku, q - ku, W2 - kc * 2 + ku * 2, ku); cx.fillRect(o + kc - ku, q + H2, W2 - kc * 2 + ku * 2, ku); cx.fillRect(o - ku, q + kc - ku, ku, H2 - kc * 2 + ku * 2); cx.fillRect(o + W2, q + kc - ku, ku, H2 - kc * 2 + ku * 2);   /* a dark edge outside it, so it reads over any ground */
-    cx.fillStyle = TAKE_BACK_INK; cx.fillRect(o + kc, q, W2 - kc * 2, t2); cx.fillRect(o + kc, q + H2 - t2, W2 - kc * 2, t2); cx.fillRect(o, q + kc, t2, H2 - kc * 2); cx.fillRect(o + W2 - t2, q + kc, t2, H2 - kc * 2);
-    cx.fillRect(o + kc - ku, q + ku, ku, ku); cx.fillRect(o + W2 - kc, q + ku, ku, ku); cx.fillRect(o + kc - ku, q + H2 - t2, ku, ku); cx.fillRect(o + W2 - kc, q + H2 - t2, ku, ku);   /* the round corners joined */ }
+    pen.fillStyle = '#000'; pen.fillRect(o + kc - ku, q - ku, W2 - kc * 2 + ku * 2, ku); pen.fillRect(o + kc - ku, q + H2, W2 - kc * 2 + ku * 2, ku); pen.fillRect(o - ku, q + kc - ku, ku, H2 - kc * 2 + ku * 2); pen.fillRect(o + W2, q + kc - ku, ku, H2 - kc * 2 + ku * 2);   /* a dark edge outside it, so it reads over any ground */
+    pen.fillStyle = TAKE_BACK_INK; pen.fillRect(o + kc, q, W2 - kc * 2, t2); pen.fillRect(o + kc, q + H2 - t2, W2 - kc * 2, t2); pen.fillRect(o, q + kc, t2, H2 - kc * 2); pen.fillRect(o + W2 - t2, q + kc, t2, H2 - kc * 2);
+    pen.fillRect(o + kc - ku, q + ku, ku, ku); pen.fillRect(o + W2 - kc, q + ku, ku, ku); pen.fillRect(o + kc - ku, q + H2 - t2, ku, ku); pen.fillRect(o + W2 - kc, q + H2 - t2, ku, ku);   /* the round corners joined */ }
+  if (keepF) facePenEnd(v, fw, fh);   /* __A_FACE_IS_DRAWN_ONCE__: one draw of his kept face (painted again only when it changed) */
   mkOff();
   const cell = u / D;
   B.x = (c0 - k) * cell; B.y = (r0 - k) * cell; B.w = (FACE.w + 2) * k * cell; B.h = (FACE.h + 2) * k * cell; B.top = B.y; B.ix = c0 * cell; B.iy = r0 * cell; B.cell = k * cell; B.k = k; B.rim = k * cell; B.snap = snap; B.lit = !!lit;
@@ -15289,7 +15501,7 @@ function faceFeatInk(B, c, r) {
   const b = B.bars[bi], x = (B.ix + (c + .4) * B.cell) * DPR; return !b ? FACE.ink : x < b.xD + b.fillD ? FACE.ink : faceDim(b.ink, FACE.lit);
 }
 /* a part of a bar, from and len its shares (the blow's price, blinking) */
-function faceSeg(ix, iw, from, len, b) { const a = Math.round(ix + iw * from), e = Math.round(ix + iw * (from + len)); if (e > a) cx.fillRect(a, b.yD, e - a, b.hD); }
+function faceSeg(ix, iw, from, len, b) { const a = Math.round(ix + iw * from), e = Math.round(ix + iw * (from + len)); if (e > a) (FACE_PEN.on ? FACE_PEN : cx).fillRect(a, b.yD, e - a, b.hD); }
 /* THE NERVE ON THE CARD (FIGHT SCREEN 9, FIGHT SCREEN 8's NEXT (1)): the same mark, pinned to the photo of the man on the card (the
    laptop's and the phone's, which reads it off this one), so the man he is looking at says his nerve where he looks for his blood.
    A picture made once a state from NERVE_MARK's own cells (the board's ink a cell under it, the flag's rim a cell left); the word for

@@ -12468,6 +12468,16 @@ GATES = [
      "most 350 / 700 ms; F4 no planner work under the fight; E1. PLANTED: the GPU builds (P1, F2 red), the places per place (P2, B1 red), the "
      "plans under the fight (P3, F4 red), every cover every frame (P4, D1 red). Record "
      "records/BOHEMIA_SPEED_ONE_THE_GLASS_NEVER_WAITS_12_15_26.md. About 12 min (--quick: the laptop only, about 4)", True),
+    ('THE FIGHT RUNS ON HIS PHONE', ['node', 'gates/the_fight_runs_on_his_phone_gate.js'],
+     "SPEED TWO 12/16, ask row 1283, VAMILY rules 662(f)(g) (Paolo 12/16 on his phone after BUILD 12/15zy: 'anyway on my phone combat is "
+     "like slow stuttering and choppy'). His late save, a road fight off the town, the phone upright 390 x 844 at 3x with the page's thread "
+     "slowed 4x and the canvas on a GPU process. H1 three walks by real taps: the first tap answered within 700 ms, each walk done within "
+     "900 ms of what the beat asks; H2 their turns at most 1.2 s a motion past what their motions ask; A1 on AUTO the page's own work at "
+     "most 215 ms a frame, one act's thinking at most 60 ms at the median, the heap under 200 MB, delivered frames at least 4 a second (this "
+     "box's GPU floor); A2 faces kept (one draw) 0.8 of face draws, sheets built off the page 0.9 of builds, the bar read on at most half the "
+     "frames; S1 the same pixels (every face both ways, a worker atlas against the page's: 0 bytes); B1 the same brain (six fights from the "
+     "fight's start, old way and new: equal logs to the byte, the new 1.25x as quick); E1. PLANTED (a second boot, every old way armed): A2's "
+     "three and B1's speed each red. Record records/BOHEMIA_SPEED_TWO_THE_FIGHT_ON_HIS_PHONE_12_16_26.md. About 9 min (--quick 5)", True),
     ('NO CUSTOM ON HIS SCREEN', ['node', 'gates/no_custom_on_his_screen_gate.js'],
      "CUSTOM ONE 12/15, ask rows 1214 and 1215 (Paolo 12/15 over 'Hey! We're the Church delivery to Custom' from A CARAVANS DRIVER: "
      "'church delivery to custom are you fucking insane' and 'think about all angles this shit happens at with the custom shit'). 'Custom' "
@@ -12736,7 +12746,7 @@ def _drives_a_browser(path, depth):
 # CPU: the thing measured, not the measuring), so one side is about 540 s and the upright half with its plant about 640 s: inside the 600 s
 # cap with 10% to spare on one side and over it on the other. Cut to fit, it would no longer be the walk the rule names. So this one gate
 # file, and only it, gets 900 s; every other gate keeps GATE_CAP, and a hang here still dies at 900 s.
-_CAP_FOR = {'gates/twenty_fights_hold_memory_flat_gate.js': 900, 'gates/two_fights_and_ten_towns_gate.js': 720, 'gates/the_new_builds_the_iphones_way_gate.js': 720, 'gates/a_whole_session_fits_a_cheap_laptop_gate.js': 900, 'gates/the_tab_fits_a_cheap_laptop_gate.js': 1500, 'gates/nothing_waits_with_its_scratch_gate.js': 900, 'gates/the_big_fight_never_crashes_gate.js': 900, 'gates/the_frame_floor_gate.js': 1200, 'gates/the_glass_never_waits_gate.js': 1200}
+_CAP_FOR = {'gates/twenty_fights_hold_memory_flat_gate.js': 900, 'gates/two_fights_and_ten_towns_gate.js': 720, 'gates/the_new_builds_the_iphones_way_gate.js': 720, 'gates/a_whole_session_fits_a_cheap_laptop_gate.js': 900, 'gates/the_tab_fits_a_cheap_laptop_gate.js': 1500, 'gates/nothing_waits_with_its_scratch_gate.js': 900, 'gates/the_big_fight_never_crashes_gate.js': 900, 'gates/the_frame_floor_gate.js': 1200, 'gates/the_glass_never_waits_gate.js': 1200, 'gates/the_fight_runs_on_his_phone_gate.js': 1200}
 
 
 def _cap(argv):
