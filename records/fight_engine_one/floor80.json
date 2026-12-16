@@ -1,0 +1,948 @@
+{
+ "profile": "phone_portrait",
+ "gpu": "vk",
+ "seed": 1666,
+ "rows": [
+  {
+   "cpu": 4,
+   "secs": 8,
+   "wallMs": 8002,
+   "frames": 79,
+   "fps": 9.6,
+   "median": 83.4,
+   "p95": 216.7,
+   "worst": 299.9,
+   "over16": 78,
+   "over33": 77,
+   "over50": 71,
+   "freezes": 7,
+   "busy": 0.99,
+   "pageMs": 99.9,
+   "timedMs": 70.5,
+   "heapMB": 242,
+   "heapTotalMB": 290,
+   "units": 80,
+   "round": 1,
+   "over": false,
+   "zoom": 0.213,
+   "groundMode": "baked",
+   "manc": "straight",
+   "flash": {
+    "up": 2,
+    "peak": 0.42
+   },
+   "where": {
+    "sim + AI (tick)": 6.54,
+    "draw (the rest)": 1.22,
+    "ground": 0.04,
+    "men": 48.05,
+    "the fallen": 0.12,
+    "effects": 0.24,
+    "faces + bars": 9.51,
+    "HUD + words": 2.14,
+    "white flash": 0.01,
+    "men (sheets kept)": 0.41,
+    "camera": 2.21
+   },
+   "per": {
+    "tick": {
+     "selfMs": 6.52,
+     "calls": 1.1
+    },
+    "draw": {
+     "selfMs": 1.22,
+     "calls": 1
+    },
+    "ringCanvas": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "campOnBoard": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "keepLayers": {
+     "selfMs": 0.59,
+     "calls": 1
+    },
+    "goreTick": {
+     "selfMs": 0.02,
+     "calls": 1
+    },
+    "drawStains": {
+     "selfMs": 0.1,
+     "calls": 1
+    },
+    "drawFire": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "drawCalled": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "drawDroneGround": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "drawStanding": {
+     "selfMs": 0.02,
+     "calls": 1
+    },
+    "drawFlood": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "drawMan": {
+     "selfMs": 10.66,
+     "calls": 81
+    },
+    "blitMan": {
+     "selfMs": 36.8,
+     "calls": 81
+    },
+    "drawFace": {
+     "selfMs": 9.39,
+     "calls": 81
+    },
+    "drawPortrait": {
+     "selfMs": 0.12,
+     "calls": 0.5
+    },
+    "drawDrops": {
+     "selfMs": 0.03,
+     "calls": 1
+    },
+    "drawDust": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "drawSmoke": {
+     "selfMs": 0.07,
+     "calls": 1
+    },
+    "drawLash": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "drawDrones": {
+     "selfMs": 0.02,
+     "calls": 1
+    },
+    "drawCeiling": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "noWords": {
+     "selfMs": 0.09,
+     "calls": 1
+    },
+    "hud": {
+     "selfMs": 1.82,
+     "calls": 0.2
+    },
+    "tickShot": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "tickPool": {
+     "selfMs": 0.12,
+     "calls": 1
+    },
+    "tickWhy": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "tickVet": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "tickCall": {
+     "selfMs": 0.09,
+     "calls": 1
+    },
+    "oddsTick": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "keptTick": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "hauntTick": {
+     "selfMs": 0.03,
+     "calls": 1
+    },
+    "teachNext": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "roundSkip": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "armsKeepAll": {
+     "selfMs": 0.33,
+     "calls": 1
+    },
+    "poseSweep": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "sheetsHeldSweep": {
+     "selfMs": 0.08,
+     "calls": 1
+    },
+    "groundFullCheck": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "autoFrame": {
+     "selfMs": 2.14,
+     "calls": 1
+    },
+    "stepGlide": {
+     "selfMs": 0.04,
+     "calls": 1
+    },
+    "camLeft": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "glassJolt": {
+     "selfMs": 0.03,
+     "calls": 1
+    },
+    "shotBarrel": {
+     "selfMs": 0.12,
+     "calls": 81
+    }
+   },
+   "gc": {
+    "minorMs": 23,
+    "minorN": 3,
+    "majorMs": 0,
+    "majorN": 0,
+    "worstGc": 16.5,
+    "paintMs": 130.5,
+    "paintN": 192,
+    "compositeMs": 260.4,
+    "layerMs": 147.2
+   },
+   "mem": {
+    "canvases": 1052,
+    "canvasMB": 113,
+    "images": 1,
+    "imageMB": 0,
+    "bitmaps": 192,
+    "bitmapMB": 222,
+    "biggest": [
+     [
+      3200,
+      1979
+     ],
+     [
+      3200,
+      1696
+     ],
+     [
+      3200,
+      1696
+     ],
+     [
+      1170,
+      2532
+     ]
+    ]
+   },
+   "prof": null,
+   "n": 80,
+   "dealt": {
+    "mine": 12,
+    "theirs": 68,
+    "board": [
+     20,
+     15
+    ],
+    "canvas": [
+     1170,
+     2532
+    ],
+    "dpr": 3,
+    "start": "ok"
+   }
+  },
+  {
+   "cpu": 4,
+   "secs": 8,
+   "wallMs": 8001,
+   "frames": 370,
+   "fps": 46,
+   "median": 16.7,
+   "p95": 50,
+   "worst": 200,
+   "over16": 45,
+   "over33": 27,
+   "over50": 16,
+   "freezes": 0,
+   "busy": 0.77,
+   "pageMs": 16.6,
+   "timedMs": 4.4,
+   "heapMB": 242,
+   "heapTotalMB": 290,
+   "units": 79,
+   "round": 1,
+   "over": false,
+   "zoom": 0.213,
+   "groundMode": "baked",
+   "manc": "straight",
+   "flash": {
+    "up": 10,
+    "peak": 0.42
+   },
+   "where": {
+    "sim + AI (tick)": 1.64,
+    "draw (the rest)": 0.29,
+    "ground": 0.02,
+    "faces + bars": 0.02,
+    "HUD + words": 0.99,
+    "white flash": 0.01,
+    "men (sheets kept)": 0.37,
+    "camera": 1.1
+   },
+   "per": {
+    "tick": {
+     "selfMs": 1.61,
+     "calls": 1.1
+    },
+    "draw": {
+     "selfMs": 0.29,
+     "calls": 1
+    },
+    "ringCanvas": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "campOnBoard": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "drawPortrait": {
+     "selfMs": 0.02,
+     "calls": 0.2
+    },
+    "noWords": {
+     "selfMs": 0.06,
+     "calls": 1
+    },
+    "hud": {
+     "selfMs": 0.77,
+     "calls": 0.2
+    },
+    "tickShot": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "tickPool": {
+     "selfMs": 0.1,
+     "calls": 1
+    },
+    "tickWhy": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "tickVet": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "tickCall": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "oddsTick": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "keptTick": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "hauntTick": {
+     "selfMs": 0.02,
+     "calls": 1
+    },
+    "teachNext": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "roundSkip": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "armsKeepAll": {
+     "selfMs": 0.35,
+     "calls": 1
+    },
+    "poseSweep": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "sheetsHeldSweep": {
+     "selfMs": 0.02,
+     "calls": 1
+    },
+    "groundFullCheck": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "autoFrame": {
+     "selfMs": 1.08,
+     "calls": 1
+    },
+    "stepGlide": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "camLeft": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "glassJolt": {
+     "selfMs": 0.02,
+     "calls": 1
+    }
+   },
+   "gc": {
+    "minorMs": 9.8,
+    "minorN": 2,
+    "majorMs": 0,
+    "majorN": 0,
+    "worstGc": 6.2,
+    "paintMs": 142.6,
+    "paintN": 307,
+    "compositeMs": 828.9,
+    "layerMs": 298.8
+   },
+   "mem": {
+    "canvases": 1156,
+    "canvasMB": 115,
+    "images": 3,
+    "imageMB": 0,
+    "bitmaps": 192,
+    "bitmapMB": 222,
+    "biggest": [
+     [
+      3200,
+      1979
+     ],
+     [
+      3200,
+      1696
+     ],
+     [
+      3200,
+      1696
+     ],
+     [
+      1170,
+      2532
+     ]
+    ]
+   },
+   "prof": null,
+   "n": 80,
+   "dealt": {
+    "mine": 12,
+    "theirs": 68,
+    "board": [
+     20,
+     15
+    ],
+    "canvas": [
+     1170,
+     2532
+    ],
+    "dpr": 3,
+    "start": "ok",
+    "floor": true
+   },
+   "floor": true
+  },
+  {
+   "cpu": 6,
+   "secs": 8,
+   "wallMs": 8001,
+   "frames": 39,
+   "fps": 4.8,
+   "median": 216.6,
+   "p95": 366.6,
+   "worst": 400.1,
+   "over16": 38,
+   "over33": 38,
+   "over50": 38,
+   "freezes": 21,
+   "busy": 0.98,
+   "pageMs": 202,
+   "timedMs": 120.2,
+   "heapMB": 242,
+   "heapTotalMB": 290,
+   "units": 79,
+   "round": 1,
+   "over": false,
+   "zoom": 0.213,
+   "groundMode": "baked",
+   "manc": "straight",
+   "flash": {
+    "up": 0,
+    "peak": 0
+   },
+   "where": {
+    "sim + AI (tick)": 17.56,
+    "draw (the rest)": 2.2,
+    "ground": 0.05,
+    "men": 71.05,
+    "the fallen": 0.66,
+    "effects": 0.39,
+    "faces + bars": 16.43,
+    "HUD + words": 6.05,
+    "white flash": 0.01,
+    "men (sheets kept)": 1.07,
+    "camera": 4.69
+   },
+   "per": {
+    "tick": {
+     "selfMs": 17.56,
+     "calls": 1.2
+    },
+    "draw": {
+     "selfMs": 2.2,
+     "calls": 1
+    },
+    "ringCanvas": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "campOnBoard": {
+     "selfMs": 0.02,
+     "calls": 1
+    },
+    "keepLayers": {
+     "selfMs": 1.73,
+     "calls": 1
+    },
+    "goreTick": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "drawStains": {
+     "selfMs": 0.43,
+     "calls": 1
+    },
+    "drawFire": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "drawCalled": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "drawDroneGround": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "drawStanding": {
+     "selfMs": 0.03,
+     "calls": 1
+    },
+    "drawFlood": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "drawBody": {
+     "selfMs": 0.23,
+     "calls": 1
+    },
+    "drawMan": {
+     "selfMs": 14.71,
+     "calls": 81
+    },
+    "blitMan": {
+     "selfMs": 54.61,
+     "calls": 82.1
+    },
+    "drawFace": {
+     "selfMs": 16.28,
+     "calls": 81
+    },
+    "drawPortrait": {
+     "selfMs": 0.15,
+     "calls": 1.3
+    },
+    "drawDrops": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "drawDust": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "drawSmoke": {
+     "selfMs": 0.15,
+     "calls": 1
+    },
+    "drawLash": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "drawDrones": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "drawCeiling": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "noWords": {
+     "selfMs": 0.17,
+     "calls": 1
+    },
+    "hud": {
+     "selfMs": 5.59,
+     "calls": 0.2
+    },
+    "tickShot": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "tickPool": {
+     "selfMs": 0.11,
+     "calls": 1
+    },
+    "tickWhy": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "tickVet": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "tickCall": {
+     "selfMs": 0.15,
+     "calls": 1
+    },
+    "oddsTick": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "keptTick": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "hauntTick": {
+     "selfMs": 0.03,
+     "calls": 1
+    },
+    "teachNext": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "roundSkip": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "armsKeepAll": {
+     "selfMs": 0.76,
+     "calls": 1
+    },
+    "poseSweep": {
+     "selfMs": 0.06,
+     "calls": 1
+    },
+    "sheetsHeldSweep": {
+     "selfMs": 0.25,
+     "calls": 1
+    },
+    "groundFullCheck": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "autoFrame": {
+     "selfMs": 4.65,
+     "calls": 1
+    },
+    "stepGlide": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "camLeft": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "glassJolt": {
+     "selfMs": 0.04,
+     "calls": 1
+    },
+    "shotBarrel": {
+     "selfMs": 0.24,
+     "calls": 81
+    }
+   },
+   "gc": {
+    "minorMs": 7.6,
+    "minorN": 1,
+    "majorMs": 0,
+    "majorN": 0,
+    "worstGc": 7.6,
+    "paintMs": 119.6,
+    "paintN": 125,
+    "compositeMs": 188.8,
+    "layerMs": 147.5
+   },
+   "mem": {
+    "canvases": 1539,
+    "canvasMB": 120,
+    "images": 3,
+    "imageMB": 0,
+    "bitmaps": 234,
+    "bitmapMB": 231,
+    "biggest": [
+     [
+      3200,
+      1979
+     ],
+     [
+      3200,
+      1696
+     ],
+     [
+      3200,
+      1696
+     ],
+     [
+      1170,
+      2532
+     ]
+    ]
+   },
+   "prof": null,
+   "n": 80,
+   "dealt": {
+    "mine": 12,
+    "theirs": 68,
+    "board": [
+     20,
+     15
+    ],
+    "canvas": [
+     1170,
+     2532
+    ],
+    "dpr": 3,
+    "start": "ok"
+   }
+  },
+  {
+   "cpu": 6,
+   "secs": 8,
+   "wallMs": 8005,
+   "frames": 216,
+   "fps": 26.6,
+   "median": 16.7,
+   "p95": 116.6,
+   "worst": 349.9,
+   "over16": 91,
+   "over33": 49,
+   "over50": 34,
+   "freezes": 5,
+   "busy": 0.94,
+   "pageMs": 34.9,
+   "timedMs": 11.5,
+   "heapMB": 242,
+   "heapTotalMB": 290,
+   "units": 79,
+   "round": 1,
+   "over": false,
+   "zoom": 0.213,
+   "groundMode": "baked",
+   "manc": "straight",
+   "flash": {
+    "up": 0,
+    "peak": 0
+   },
+   "where": {
+    "sim + AI (tick)": 6.06,
+    "draw (the rest)": 0.44,
+    "ground": 0.04,
+    "faces + bars": 0.09,
+    "HUD + words": 2.06,
+    "white flash": 0.03,
+    "men (sheets kept)": 0.6,
+    "camera": 2.17
+   },
+   "per": {
+    "tick": {
+     "selfMs": 6.03,
+     "calls": 1.1
+    },
+    "draw": {
+     "selfMs": 0.44,
+     "calls": 1
+    },
+    "ringCanvas": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "campOnBoard": {
+     "selfMs": 0.02,
+     "calls": 1
+    },
+    "drawPortrait": {
+     "selfMs": 0.09,
+     "calls": 0.3
+    },
+    "noWords": {
+     "selfMs": 0.11,
+     "calls": 1
+    },
+    "hud": {
+     "selfMs": 1.75,
+     "calls": 0.2
+    },
+    "tickShot": {
+     "selfMs": 0.03,
+     "calls": 1
+    },
+    "tickPool": {
+     "selfMs": 0.11,
+     "calls": 1
+    },
+    "tickWhy": {
+     "selfMs": 0.03,
+     "calls": 1
+    },
+    "tickVet": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "tickCall": {
+     "selfMs": 0.03,
+     "calls": 1
+    },
+    "oddsTick": {
+     "selfMs": 0.02,
+     "calls": 1
+    },
+    "keptTick": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "hauntTick": {
+     "selfMs": 0.04,
+     "calls": 1
+    },
+    "teachNext": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "roundSkip": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "armsKeepAll": {
+     "selfMs": 0.53,
+     "calls": 1
+    },
+    "poseSweep": {
+     "selfMs": 0.02,
+     "calls": 1
+    },
+    "sheetsHeldSweep": {
+     "selfMs": 0.05,
+     "calls": 1
+    },
+    "groundFullCheck": {
+     "selfMs": 0.01,
+     "calls": 1
+    },
+    "autoFrame": {
+     "selfMs": 2.13,
+     "calls": 1
+    },
+    "stepGlide": {
+     "selfMs": 0,
+     "calls": 1
+    },
+    "camLeft": {
+     "selfMs": 0.02,
+     "calls": 1
+    },
+    "glassJolt": {
+     "selfMs": 0.02,
+     "calls": 1
+    }
+   },
+   "gc": {
+    "minorMs": 10.6,
+    "minorN": 1,
+    "majorMs": 0,
+    "majorN": 0,
+    "worstGc": 10.6,
+    "paintMs": 207.8,
+    "paintN": 238,
+    "compositeMs": 1032,
+    "layerMs": 330
+   },
+   "mem": {
+    "canvases": 1708,
+    "canvasMB": 123,
+    "images": 3,
+    "imageMB": 0,
+    "bitmaps": 231,
+    "bitmapMB": 229,
+    "biggest": [
+     [
+      3200,
+      1979
+     ],
+     [
+      3200,
+      1696
+     ],
+     [
+      3200,
+      1696
+     ],
+     [
+      1170,
+      2532
+     ]
+    ]
+   },
+   "prof": null,
+   "n": 80,
+   "dealt": {
+    "mine": 12,
+    "theirs": 68,
+    "board": [
+     20,
+     15
+    ],
+    "canvas": [
+     1170,
+     2532
+    ],
+    "dpr": 3,
+    "start": "ok",
+    "floor": true
+   },
+   "floor": true
+  }
+ ],
+ "errs": [],
+ "gpuStatus": {
+  "2d_canvas": "enabled",
+  "rasterization": "enabled_force",
+  "gpu_compositing": "enabled"
+ },
+ "probes": 58
+}

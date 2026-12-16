@@ -1,3 +1,10 @@
+FIGHT ENGINE ONE (fight-engine-one): 12/16 LATEST -- block handoffs/FIGHT_ENGINE.md. VAMILY rule 666, ask rows 1292, 1293 (Paolo 12/16:
+'you have to create a whole efficient coding system where we can hold up to 60-80 fighters on screen'). RESEARCH AND MEASUREMENT, no engine
+code yet (held until SPEED TWO's first build is on main): records/BOHEMIA_FIGHT_ENGINE_ONE_RESEARCH_12_16_26.md. His phone upright at 4x:
+23 men 7.6 fps, 80 men 9.6, the floor with no men drawn 46; the men and faces are 83 of 100 ms a frame, and only 6.8% of man-frames and
+0.28% of face-frames change their picture. NEXT: the face kept, a man drawn when he changes, no garbage, the freezes; gate THE FIGHT HOLDS
+EIGHTY. Tool: tools/bohemia_fight_engine_measure.js. TAB: RUN (any fight).
+
 OUTSIDE ONE (outside-one): 12/16 LATEST -- block handoffs/OUTSIDE.md. Ask row 1236 (Paolo 12/15, his screen of the map past the city:
 'BRO LIKE LOOK AT THE STICK FIGUIRE OF THIS FUCKED UP ASS OUT OF CITY ROAD CLIPPING THROUGH THE MOUNTAIN ITS SO FUCKING UGLYY'). BUILD
 12/15zv - HIS MEN WHOLE ON THE ROAD OUT (the ground he walks on never stands in front of a man; 0 outlines). BUILD 12/16f - THE ROAD OUT
