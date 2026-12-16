@@ -905,7 +905,18 @@
         var r = fs[i].getBoundingClientRect(); if (r.width < 2 || r.height < 2) continue;   /* a frame off the glass (another tab) says nothing */
         try { if (w.BohemiaRoadEvents && w.BohemiaRoadEvents.up && w.BohemiaRoadEvents.up()) return 'card'; } catch (e) {}
         try { if (w.BohemiaPlaceVisits && w.BohemiaPlaceVisits.up && w.BohemiaPlaceVisits.up()) return 'card'; } catch (e) {}   /* WORLD THIRTY B (rule 559): a place's card is a card too */
-        try { var v = w.document.getElementById('bmvoice'); if (v && v.classList.contains('on') && v.offsetWidth > 0) return 'voice'; } catch (e) {} }
+        try { var v = w.document.getElementById('bmvoice'); if (v && v.classList.contains('on') && v.offsetWidth > 0) return 'voice'; } catch (e) {}
+        /* SLOP HUNT TOWNS 12/15 (ask row 1226, find 15): a town's own arrival (its name plate and its leader's first line, the settlement
+           screen's #arrive) is a voice too. MEASURED (his late save, Colorful upright, fog on): DESI's 'Tap a building to go in...' came up
+           under the leader's arrival card, two plates talking at once over the dimmed town, because the town is one frame deeper than
+           this look went */
+        try { var gs = w.document.getElementsByTagName('iframe');
+          for (var j = 0; j < gs.length; j++) { var w2 = null; try { w2 = gs[j].contentWindow; if (!w2 || !w2.document) continue; } catch (e) { continue; }
+            var r2 = gs[j].getBoundingClientRect(); if (r2.width < 2 || r2.height < 2) continue;
+            var a = w2.document.getElementById('arrive'); if (a && a.classList.contains('on') && a.offsetWidth > 0) return 'arrive';
+            /* and a town still coming in is not quiet: measured the same walk, DESI typed her line over the black glass of a town whose
+               picture had not landed, and it was gone before the town was there */
+            if (/BOHEMIA_SETTLEMENT_SCREEN/.test(String(w2.location && w2.location.href)) && (!w2.BohemiaSettlement || (typeof w2.BohemiaSettlement.drawn === 'function' && !w2.BohemiaSettlement.drawn()))) return 'loading'; } } catch (e) {} }   /* its code not in yet is loading too */
     } catch (e) {}
     return '';
   }

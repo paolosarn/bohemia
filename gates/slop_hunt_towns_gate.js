@@ -27,6 +27,14 @@
          the medic's crate at its door instead), and the scrap yard's crane holds its block 3 m up or more (over the clinic's tent)
       B2 the pictures: every region re-rendered from the mended scene and laid in (records/target/slop_hunt_towns_laid.json) still holds
          its mended pixels in the shipped picture (its mean inside nearer what was laid than what was there)
+   E  WALKING INTO A TOWN, ONE THING AT A TIME (finds 15, 16): while a town's code or picture is still coming in, nothing talks over its
+      black glass, its own top row never shows its placeholder words, the arrival card waits for the town, and DESI's hint waits for both
+      E1 the source: the town's top row is put away from the first paint under the map's bar and carries no placeholder words; the town
+         says when it is drawn (BohemiaSettlement.drawn); the arrival waits for it; the hint's quiet test looks one frame deeper (the
+         town's arrival card, a town not drawn or whose code is not in yet)
+      E2 the real surface, a cold start on the laptop (1920 x 1080) walking into Colorful with the fog on, read every 200 ms for 16 s: the
+         hint's plate never up while the town is not drawn or its arrival card is up; the arrival card never up over an undrawn town;
+         the town's own top row never on the glass
    P  PLANTED: T1 run on the town screen with the stretch dealt again (wait: null) goes red; W1 on the old daughter line, W2 on the old
       calendar, K1 on the town screen with the kennel's dog unwired, each red
    Z  nothing threw
@@ -114,6 +122,18 @@ function noTPose(src) {
   const lost = moved.filter((e, i) => !(hv[i][0] < 1.5 && hv[i][0] < hv[i][1]));
   ok('B2 every mended region still holds in the shipped pictures', LAID.length > 0 && !lost.length, LAID.length + ' regions laid in ' + new Set(LAID.map(e => e.picture)).size + ' pictures, ' + moved.length + ' that moved the picture checked' + (lost.length ? '; LOST ' + lost.slice(0, 3).map(e => e.picture + ' ' + e.box).join(', ') : ''));
 
+  console.log('E  WALKING INTO A TOWN, ONE THING AT A TIME');
+  const CB = rd('slices/bohemia_ui_crashbox.js');
+  const entry = (set, cb) => { const why = [];
+    if (!/<script>try\{ var __P = window\.parent !== window \? window\.parent\.document : null; if\(__P && __P\.getElementById\('bmtb'\)\) document\.documentElement\.classList\.add\('bm-in-hud'\);/.test(set)) why.push('the top row shows until the scripts are in');
+    if (!/<span class="name" id="pname"><\/span><span class="bat" id="bat"><\/span>/.test(set)) why.push('the top row carries placeholder words');
+    if (!/drawn:function\(\)\{ try\{ return !!picIn\(\); \}/.test(set)) why.push('the town does not say when it is drawn');
+    if (!/function arriveWhenReady\(\)\{ var on = S\.camp \|\| \(function\(\)\{ try\{ return !!picIn\(\);/.test(set)) why.push('the arrival does not wait for the town');
+    if (!/getElementById\('arrive'\); if \(a && a\.classList\.contains\('on'\) && a\.offsetWidth > 0\) return 'arrive';/.test(cb) || !/BOHEMIA_SETTLEMENT_SCREEN\/\.test\(String\(w2\.location && w2\.location\.href\)\) && \(!w2\.BohemiaSettlement \|\|/.test(cb)) why.push('the hint does not see the town');
+    return why; };
+  const we = entry(SET, CB);
+  ok('E1 the top row away from the first paint, no placeholder words; the arrival and the hint wait for the town', !we.length, we.join('; ') || 'the town page, the crashbox');
+
   /* P: the planted red */
   console.log('P  PLANTED');
   const planted = SET.replace(/wait:NO_T_IDLES/, 'wait:null');
@@ -125,6 +145,8 @@ function noTPose(src) {
   ok('P5 the post sign back in dress() goes red on B1', C8p !== C8 && noStick(C8p, VV).length > 0, noStick(C8p, VV)[0]);
   if (moved.length) { const sw = moved.slice(0, 4).map(e => Object.assign({}, e, { before: e.after, after: e.before })), hp = await holds(sw);
     ok('P6 a region that went back to the old picture (planted: before and after swapped) goes red on B2', sw.some((e, i) => !(hp[i][0] < 1.5 && hp[i][0] < hp[i][1])), 'swapped ' + sw.length); }
+  const CBp = CB.replace("if (a && a.classList.contains('on') && a.offsetWidth > 0) return 'arrive';", '');
+  ok('P7 the hint blind to the town\'s arrival goes red on E1', CBp !== CB && entry(SET, CBp).length > 0, entry(SET, CBp)[0]);
   const SETk = SET.replace('try{ kennelDogItems(items, s, now); }catch(e){}', '');
   ok('P4 the kennel\'s dog unwired goes red on K1', SETk !== SET && !kennelWired(SETk), 'unwired');
   const SETp = SET.replace("'in ' + (n - d) + ' days'", "'on day ' + n");
@@ -168,6 +190,28 @@ function noTPose(src) {
         ok('K2 ' + town + ' with fog on: a dog lies at the kennel, two thirds of it in sight', !!kd && kd.stock > 0 && atKennel && kd.hid <= 34, kd ? JSON.stringify({ at: [kd.px, kd.py], box: kd.box, hid: kd.hid + '%', stock: kd.stock }) : 'no dog drawn');
       }
     } catch (e) { ok('K2 the kennels ran', false, String(e).slice(0, 200)); }
+    try {   /* E2: a cold start on the laptop */
+      const d2 = await D.open({ profile: 'widescreen', fog: false, engage: false,
+        arm: "try { var s = JSON.parse(localStorage.getItem('bohemia.start') || '{}'); s.origin = s.origin || 'church'; localStorage.setItem('bohemia.start', JSON.stringify(s)); } catch (e) {}" });
+      d2.page.on('pageerror', e => errs.push(String(e).slice(0, 160)));
+      await d2.fr.waitForFunction(() => window.LOOP && LOOP.start && typeof ctBases === 'function' && typeof loopOpenTown === 'function', null, { timeout: 180000 });
+      await d2.page.waitForTimeout(2500);
+      await d2.fr.evaluate(() => { try { loopClose(); } catch (e) {} try { FOG.on = true; } catch (e) {} const b = ctBases().Colorful; loopOpenTown({ name: 'Colorful', x: b.x, y: b.y, tier: mapTierOf('Colorful') }); });
+      const bad = { hintOverUndrawn: 0, hintOverArrive: 0, arriveOverUndrawn: 0, bar: 0 }, seen = { drawn: 0, arrive: 0, hint: 0 };
+      for (let i = 0; i < 80; i++) {
+        await d2.page.waitForTimeout(200);
+        const st = await d2.page.evaluate(() => { const h = document.getElementById('cbxsay'), hv = !!(h && h.offsetWidth > 0 && getComputedStyle(h).visibility !== 'hidden' && +getComputedStyle(h).opacity > 0.05 && (h.textContent || '').trim().length > 4);
+          let t = null; const walk = (w, dep) => { if (dep > 3 || t) return; for (const f of w.document.getElementsByTagName('iframe')) { try { const cw = f.contentWindow; if (/BOHEMIA_SETTLEMENT_SCREEN/.test(cw.location.href) && f.getBoundingClientRect().width > 2) { t = cw; return; } walk(cw, dep + 1); } catch (e) {} } };
+          walk(window, 0); if (!t) return { hv, town: false };
+          const a = t.document.getElementById('arrive'), b = t.document.getElementById('bar');
+          return { hv, ht: hv ? (h.textContent || '').trim().slice(0, 40) : '', town: true, drawn: !!(t.BohemiaSettlement && t.BohemiaSettlement.drawn && t.BohemiaSettlement.drawn()), arrive: !!(a && a.classList.contains('on') && a.offsetWidth > 0), bar: !!(b && b.offsetWidth > 0 && getComputedStyle(b).display !== 'none') }; });
+        if (!st.town) continue;
+        if (st.drawn) seen.drawn++; if (st.arrive) seen.arrive++; if (st.hv) seen.hint++;
+        if (st.hv && !st.drawn) { bad.hintOverUndrawn++; bad.at = (bad.at || []).concat([i * 200 + ' ms: ' + st.ht]); } if (st.hv && st.arrive) bad.hintOverArrive++; if (st.arrive && !st.drawn) bad.arriveOverUndrawn++; if (st.bar) bad.bar++;
+      }
+      ok('E2 a cold start on the laptop into Colorful: nothing over the undrawn town, one voice at a time, no top row', seen.drawn > 0 && !bad.hintOverUndrawn && !bad.hintOverArrive && !bad.arriveOverUndrawn && !bad.bar, JSON.stringify({ bad, seen }));
+      await d2.close();
+    } catch (e) { ok('E2 the cold start ran', false, String(e).slice(0, 200)); }
     ok('Z nothing threw', !errs.length, errs.slice(0, 2).join(' | ') || '0 page errors');
     try { if (d) await d.close(); } catch (e) {}
   }
