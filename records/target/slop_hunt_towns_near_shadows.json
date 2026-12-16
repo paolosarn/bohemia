@@ -1,0 +1,225 @@
+{
+ "_about": "BOHEMIA -- SLOP HUNT TOWNS (12/16/26; ask row 1226): HIS CAMERA'S NEAR SHADOWS ARE SHADOWS, NOT BLACK HOLES.",
+ "strength": {
+  "day": [
+   112,
+   64
+  ],
+  "night": [
+   148,
+   92
+  ]
+ },
+ "recut": [
+  {
+   "picture": "records/target/home_settlement/near/cam1_tall_0.png",
+   "shadow_px": 407,
+   "patches": 90,
+   "kept_as_things": 79,
+   "alpha_max_after": 148
+  },
+  {
+   "picture": "records/target/home_settlement/near/cam1_tall_1.png",
+   "shadow_px": 381,
+   "patches": 79,
+   "kept_as_things": 72,
+   "alpha_max_after": 104
+  },
+  {
+   "picture": "records/target/home_settlement/near/cam1_tall_2.png",
+   "shadow_px": 366,
+   "patches": 92,
+   "kept_as_things": 84,
+   "alpha_max_after": 92
+  },
+  {
+   "picture": "records/target/home_settlement/near/cam1_wide_0.png",
+   "shadow_px": 640,
+   "patches": 23,
+   "kept_as_things": 9,
+   "alpha_max_after": 148
+  },
+  {
+   "picture": "records/target/home_settlement/near/cam1_wide_1.png",
+   "shadow_px": 641,
+   "patches": 21,
+   "kept_as_things": 12,
+   "alpha_max_after": 148
+  },
+  {
+   "picture": "records/target/home_settlement/near/cam1_wide_2.png",
+   "shadow_px": 598,
+   "patches": 15,
+   "kept_as_things": 9,
+   "alpha_max_after": 148
+  },
+  {
+   "picture": "records/target/home_settlement/near/cam2_tall_0.png",
+   "shadow_px": 368,
+   "patches": 104,
+   "kept_as_things": 96,
+   "alpha_max_after": 129
+  },
+  {
+   "picture": "records/target/home_settlement/near/cam2_tall_1.png",
+   "shadow_px": 346,
+   "patches": 115,
+   "kept_as_things": 105,
+   "alpha_max_after": 104
+  },
+  {
+   "picture": "records/target/home_settlement/near/cam2_tall_2.png",
+   "shadow_px": 319,
+   "patches": 118,
+   "kept_as_things": 112,
+   "alpha_max_after": 92
+  },
+  {
+   "picture": "records/target/home_settlement/near/cam2_wide_0.png",
+   "shadow_px": 528,
+   "patches": 26,
+   "kept_as_things": 19,
+   "alpha_max_after": 148
+  },
+  {
+   "picture": "records/target/home_settlement/near/cam2_wide_1.png",
+   "shadow_px": 550,
+   "patches": 29,
+   "kept_as_things": 23,
+   "alpha_max_after": 148
+  },
+  {
+   "picture": "records/target/home_settlement/near/cam2_wide_2.png",
+   "shadow_px": 573,
+   "patches": 28,
+   "kept_as_things": 20,
+   "alpha_max_after": 148
+  },
+  {
+   "picture": "records/target/home_settlement/near/cam3_tall_0.png",
+   "shadow_px": 491,
+   "patches": 97,
+   "kept_as_things": 84,
+   "alpha_max_after": 141
+  },
+  {
+   "picture": "records/target/home_settlement/near/cam3_tall_1.png",
+   "shadow_px": 480,
+   "patches": 89,
+   "kept_as_things": 80,
+   "alpha_max_after": 92
+  },
+  {
+   "picture": "records/target/home_settlement/near/cam3_tall_2.png",
+   "shadow_px": 429,
+   "patches": 89,
+   "kept_as_things": 84,
+   "alpha_max_after": 92
+  },
+  {
+   "picture": "records/target/home_settlement/near/cam3_wide_0.png",
+   "shadow_px": 632,
+   "patches": 54,
+   "kept_as_things": 46,
+   "alpha_max_after": 148
+  },
+  {
+   "picture": "records/target/home_settlement/near/cam3_wide_1.png",
+   "shadow_px": 632,
+   "patches": 57,
+   "kept_as_things": 47,
+   "alpha_max_after": 148
+  },
+  {
+   "picture": "records/target/home_settlement/near/cam3_wide_2.png",
+   "shadow_px": 594,
+   "patches": 49,
+   "kept_as_things": 42,
+   "alpha_max_after": 148
+  },
+  {
+   "picture": "records/target/home_settlement/near_hi/cam1_tall_0.png",
+   "shadow_px": 2548,
+   "patches": 108,
+   "kept_as_things": 100,
+   "alpha_max_after": 148
+  },
+  {
+   "picture": "records/target/home_settlement/near_hi/cam1_tall_1.png",
+   "shadow_px": 2514,
+   "patches": 101,
+   "kept_as_things": 88,
+   "alpha_max_after": 148
+  },
+  {
+   "picture": "records/target/home_settlement/near_hi/cam1_tall_2.png",
+   "shadow_px": 2571,
+   "patches": 102,
+   "kept_as_things": 93,
+   "alpha_max_after": 148
+  },
+  {
+   "picture": "records/target/home_settlement/near_hi/cam1_wide_0.png",
+   "shadow_px": 4059,
+   "patches": 73,
+   "kept_as_things": 51,
+   "alpha_max_after": 148
+  },
+  {
+   "picture": "records/target/home_settlement/near_hi/cam1_wide_1.png",
+   "shadow_px": 4046,
+   "patches": 66,
+   "kept_as_things": 49,
+   "alpha_max_after": 148
+  },
+  {
+   "picture": "records/target/home_settlement/near_hi/cam1_wide_2.png",
+   "shadow_px": 3992,
+   "patches": 62,
+   "kept_as_things": 50,
+   "alpha_max_after": 148
+  },
+  {
+   "picture": "records/target/home_settlement/near_hi_day/cam1_tall_0.png",
+   "shadow_px": 2819,
+   "patches": 106,
+   "kept_as_things": 87,
+   "alpha_max_after": 112
+  },
+  {
+   "picture": "records/target/home_settlement/near_hi_day/cam1_tall_1.png",
+   "shadow_px": 2737,
+   "patches": 115,
+   "kept_as_things": 92,
+   "alpha_max_after": 112
+  },
+  {
+   "picture": "records/target/home_settlement/near_hi_day/cam1_tall_2.png",
+   "shadow_px": 2725,
+   "patches": 99,
+   "kept_as_things": 94,
+   "alpha_max_after": 112
+  },
+  {
+   "picture": "records/target/home_settlement/near_hi_day/cam1_wide_0.png",
+   "shadow_px": 4513,
+   "patches": 64,
+   "kept_as_things": 17,
+   "alpha_max_after": 112
+  },
+  {
+   "picture": "records/target/home_settlement/near_hi_day/cam1_wide_1.png",
+   "shadow_px": 4559,
+   "patches": 58,
+   "kept_as_things": 13,
+   "alpha_max_after": 112
+  },
+  {
+   "picture": "records/target/home_settlement/near_hi_day/cam1_wide_2.png",
+   "shadow_px": 4439,
+   "patches": 20,
+   "kept_as_things": 15,
+   "alpha_max_after": 112
+  }
+ ]
+}
