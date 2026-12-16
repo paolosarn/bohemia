@@ -218,6 +218,24 @@
     "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
     "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
    }
+  },
+  {
+   "name": "THE MAID STILL MAKES UP THE EMPTY ROOMS",
+   "slug": "the_maid_still_makes_up_the_empty_rooms",
+   "dir": "vote/songs/more_songs/the_maid_still_makes_up_the_empty_rooms/",
+   "id": "sounds-more-song-the-maid-still-makes-up-the-empty-rooms-12-16",
+   "levels_db": [
+    -36.5,
+    -32.89,
+    -24.14
+   ],
+   "a_fight": "vote/songs/fight_previews/more_songs/the_maid_still_makes_up_the_empty_rooms.mp3",
+   "sub": "A new song, THE MAID STILL MAKES UP THE EMPTY ROOMS: a hotel tower on the Strip at first light, one maid still pushing her cart down a hall of empty rooms, knocking on every door, making beds for guests who are never coming back. Its own lead, a duduk, a reed that sounds like somebody humming down a hall, its own drums (thunder far off over the valley for the kick, a door creaking open on an empty floor for the snare, her vacuum down the hall for the hat), in G sharp minor (aeolian). It plays in the game now, in turn with the others.",
+   "what": {
+    "1": "1. THE MAP: the song as it plays on the map, the tune on top, a soft 120 beat under it.",
+    "2": "2. THEIR TURN: tension. The tune stays, the chord is held, the kick on the beat, the bass pushing.",
+    "3": "3. YOUR TURN: everything, much louder: the tune doubled an octave, the full kit, the bass driving, a hit when the turn comes back to you."
+   }
   }
  ],
  "out": [
