@@ -24,7 +24,8 @@
      X  nothing threw
    PLANTED (WIDE_TWO_PLANT=1): window.__WIDE_TWO_OFF (the held centre stays: W2 and W4 red) and the walk blocks as they were before the town
    went on (only what stands inside the town's old frame: W3 red).
-   node gates/the_town_fills_the_wide_glass_gate.js [--quick]   (about 25 minutes; --quick: his glass, five towns) */
+   node gates/the_town_fills_the_wide_glass_gate.js [--quick] [--glass=his,ultra,browser,laptop,cheap,up,side]   (about 60 minutes;
+   --quick: his glass, five towns) */
 'use strict';
 const path = require('path'), os = require('os'), fs = require('fs');
 const ROOT = path.join(__dirname, '..');
@@ -35,7 +36,9 @@ const ok = (n, c, x) => { c ? pass++ : fail++; console.log((c ? '  ok   ' : '  F
 const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'wide_two_'));
 (async () => {
   const towns = QUICK ? ['Mob', 'Church', 'Homeless', 'Caravans', 'Network'] : W2.TOWNS;
-  const glasses = QUICK ? ['his'] : ['his', 'ultra', 'browser', 'laptop', 'cheap'];
+  const GL = (process.argv.find(a => /^--glass=/.test(a)) || '').slice(8).split(',').filter(Boolean);   /* --glass=ultra,browser: those glasses only (a re-check) */
+  const glasses = GL.length ? GL.filter(g => g !== 'up' && g !== 'side') : QUICK ? ['his'] : ['his', 'ultra', 'browser', 'laptop', 'cheap'];
+  const PHONES = GL.length ? GL.filter(g => g === 'up' || g === 'side') : ['up', 'side'];
   const SIXTEEN = { laptop: 1, cheap: 1 };   /* the full 16:9 screens: the town's frame wider than the room (section 6, ask row 1276) */
   const errs = [];
   let reachN = 0, reachOf = 0;
@@ -73,9 +76,9 @@ const OUT = fs.mkdtempSync(path.join(os.tmpdir(), 'wide_two_'));
     ok('W5 THE PHONE KEEPS ITS PLACE AND SIZE ' + g, !!ph && Math.abs((ph.scale || 0) - want) <= 0.02 && ph.left + ph.width >= Wg - 24 && ph.top + ph.height >= Hg - 24, ph ? 'scale ' + ph.scale + ' (WIDE ONE: ' + want + ') at ' + ph.left + ',' + ph.top + ', ' + Math.round(ph.height / Hg * 100) + '% of ' + Hg : 'no phone');
     if (g === 'his') T.forEach(([, m]) => { const L = (m.laneReach || []).filter(v => v !== null); if (L.length) { reachOf++; if (L.some(Boolean)) reachN++; } });
   }
-  if (!PLANT) ok('W6 ITS PEOPLE: walkers reach the room\'s strips (his glass)', reachN >= Math.ceil(reachOf * 2 / 3), reachN + ' of ' + reachOf + ' towns with a strip');
+  if (!PLANT && glasses.indexOf('his') >= 0) ok('W6 ITS PEOPLE: walkers reach the room\'s strips (his glass)', reachN >= Math.ceil(reachOf * 2 / 3), reachN + ' of ' + reachOf + ' towns with a strip');
   if (!QUICK && !PLANT) {
-    for (const g of ['up', 'side']) {
+    for (const g of PHONES) {
       const R = await W2.walk(OUT, g, ['Mob', 'Church'], { noShots: true });
       errs.push(...(R.errs || []));
       const want = g === 'up' ? 1 : 0.9;

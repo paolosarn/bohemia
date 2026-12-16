@@ -19,6 +19,14 @@ DONE (every switch named is a checker's way back to the old):
   from that sha's settlement_walk.json), or it lays onto its own layer.
 - ITS PEOPLE: the walkers' lanes run on into the room's side strips on a computer's wide glass, never into the phone's ground
   (busyLanes -> wideLanes).
+GATE RESULTS ON MAIN d0d971fe9 (the build, live: pages run success 12/16 00:13 UTC): his 1910 x 850 W1 to W6 green (every town 0 px off,
+Caravans and Cartel -11; bare 0 to 2 percent, strips to 24 px; nobody, no door under the phone; walkers in the strips 9 of 13); 2560 x 1080
+W1 to W5 green (Caravans -22; bare 0 to 2 percent); 1366 x 657 W1 to W5 green (up to -28; bare 0 to 3 percent); 1920 x 1080: W2 (camera on
+its own fit), W3 (bare 0 to 2 percent), nobody under the phone and W5 green, OPEN the armourer's door under the phone in Anarchists, Blues,
+Church, Reds (ask row 1276); 1366 x 768 (the run before, same code but W5's bar): camera on its fit, bare 0 to 3 percent, the armourer under
+the phone in Blues, Church, Reds (row 1276), the phone 1.43 = WIDE ONE's rule; phones: upright 1 and its own camera (hold false). Planted:
+W1, W2 (365 px, his screen), W3, W4 red. The full gate needs about an hour on this box; --glass=<list> runs a part (two container restarts cut
+the last full run, so it was run in parts).
 GATE: THE TOWN FILLS THE WIDE GLASS (gates/the_town_fills_the_wide_glass_gate.js, registered); WIDE_TWO_PLANT=1 turns W2, W3, W4 red.
 EYES TOOL: node tools/bohemia_wide_two_towns.js <outdir> <his|laptop|cheap|up|side|WxH> [Town,...] [--slow=<ms>]: every town from his late
 save at one glass, the whole screen shot, its numbers beside (BohemiaSettlement._wideTwo).
