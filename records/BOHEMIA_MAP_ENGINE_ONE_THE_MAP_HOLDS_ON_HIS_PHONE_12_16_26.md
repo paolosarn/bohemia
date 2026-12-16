@@ -1,4 +1,4 @@
-# MAP ENGINE ONE, 12/16/26: THE MAP HOLDS ON HIS PHONE (step 1: THE MAP SLIDES UNDER HIS FINGER)
+# MAP ENGINE ONE, 12/16/26: THE MAP HOLDS ON HIS PHONE (BUILD 12/16m - THE MAP SLIDES UNDER HIS FINGER, step 1)
 
 VAMILY rule 668 (the phone is the platform), ask rows 1299 and 1300. Paolo 12/16: 'its almost like unplayable on my phone rn combat and
 map so choppy like for me this is a phone game first and ur breaking my heart be smart research deep dive learn and fix this slow ass
@@ -102,6 +102,10 @@ four zooms; G3 no plan under his hand (45 to 76 waiting, 0 made); G4 a card's ne
 same page, each red: P1 the ground whole under the hand (0 scrolls, 6 to 9 whole paints), P2 the plans while the map moves (2 slices), P3 a
 card that plans at once, P4 the board's tick, P5 a picture moved three pixels wrong (2.3 million pixels). Runs: 14 passed, 0 failed.
 
+Rebased onto main 988826a38 (OUTSIDE TWO's 12/16k land, SPEED TWO's 12/16j fight) and run again there: 14 passed, 0 failed (standing
+25.5, dragged 6.2 a second; 16 scrolls, 0 whole paints under the drag; heap 67 MB, every canvas 133 MB). DEMO BUILD 25/0, HANDOFF 10/0,
+GATE REGISTRY 6/1 (the 62 old orphans red on main; this gate registered).
+
 THE OTHER GATES THAT READ THESE FILES (rule 13(a)): THE GLASS NEVER WAITS --quick 10/0; THE ROAD OUT FOLLOWS THE GROUND 12/0; A PLAIN WAY TO
 DROP A JOB 6/0; THE GROUND IS NOT REPAINTED BEHIND THE DOOR 3/0. RED ON CLEAN MAIN TOO, THE SAME LINES, NOT THIS BUILD'S (each run on a
 worktree of main fec6965c0 the same hour): THE PINCH MOVES THE PICTURE 9/3 (G2, G3, G5: the same numbers on main), THE PHONE 265/9 (BREAK
@@ -121,8 +125,8 @@ P1 bites on both).
    500 ms timer (0.9 s of 8.5 on the GPU path; it measures iframes for layout every tick).
 4. THE PINCH: 2.2 to 4.7 a second (the picture laid at new sizes 1.9 s; at the far stop with the fog off every band's men).
 5. THE WALK: 1.7 to 2.6 a second (the bands and the cart every frame).
-6. A GLITCH FOUND (ask row 1300): 'Failed to execute drawImage ... The provided value is not of type' thrown on clean main too, in a road
-   fight's run (THE PHONE's 'nothing thrown', the coordinator's meter): a picture that is not one handed to a draw: something not drawn for a
-   frame. Its stack is the next thing this lane takes (the measure tool now prints the stack of every page error).
+6. THE drawImage THROW on clean main ('Failed to execute drawImage ... The provided value is not of type', THE PHONE's 'nothing thrown',
+   the coordinator's meter) is the fight card's face (drawPortrait): row 1305, SPEED TWO's. Not the map's: the gate's E1 reads no page
+   error on the map's own stretches.
 
 TAB: RUN (the map).

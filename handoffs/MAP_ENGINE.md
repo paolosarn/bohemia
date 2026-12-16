@@ -2,7 +2,7 @@
 
 MAP ENGINE ONE (session_01GKDyuw5qcWU9UBr7vSGbBx, opened 12/16 02:46 UTC; owns the MAP'S DRAWING ENGINE AND ITS SPEED ON A PHONE: how the
 ground, the men, the marks and the names are drawn each frame, memory, the frame budget; FIGHT ENGINE ONE and SPEED TWO own the fight's).
-12/16 LATEST -- BUILD 12/16 THE MAP SLIDES UNDER HIS FINGER (step 1 of the map at 60 on his phone), NOT YET IN HIS HANDS. No VOTE card (rule
+12/16 LATEST -- BUILD 12/16m - THE MAP SLIDES UNDER HIS FINGER (step 1 of the map at 60 on his phone), NOT YET IN HIS HANDS. No VOTE card (rule
 580: a fix). Records: records/BOHEMIA_MAP_ENGINE_ONE_RESEARCH_12_16_26.md (rule 556, about 140 sources, section H: each technique held
 against our map), records/BOHEMIA_MAP_ENGINE_ONE_THE_MAP_HOLDS_ON_HIS_PHONE_12_16_26.md (the profile, the builds, before and after).
 TOOL: tools/bohemia_map_engine_measure.js [--profile phone_portrait|phone_landscape|widescreen] [--cpu 4] [--only still,drag,pinch,travel]
@@ -31,6 +31,7 @@ NEXT (the record's s6, in order; measured first each time):
     (SPEED ONE's caution: the page's engine carries state from one roll to the next; measure page against worker first).
 (3) THE STANDING MAP'S OWN TIME: '(program)' 2.6 to 3.1 s of 6 standing at 4x in software (the page's own painting of its DOM: find which
     layer repaints every frame), the crashbox hint's 500 ms timer (0.9 s of 8.5 on the GPU path: iframes measured for layout every tick).
-(4) THE PINCH: 2.2 to 4.7 a second; the picture laid at new sizes (mapGroundLay 1.9 s) and every band's men at the far stop (fog off).
+(4) THE PINCH (THE PINCH MOVES THE PICTURE is 9/3 on clean main too, G2 G3 G5; PLUMBER 11's, read before touching): 2.2 to 4.7 a second; the picture laid at new sizes (mapGroundLay 1.9 s) and every band's men at the far stop (fog off).
 (5) THE WALK: the bands and the cart every frame (1.7 to 2.6 a second).
+ASK ROWS: 1299 and 1300 (statuses written), 1308 (found and fixed). The drawImage throw is row 1305 (SPEED TWO, the fight card's face).
 TAB: RUN (the map).
