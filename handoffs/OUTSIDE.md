@@ -1,3 +1,33 @@
+# OUTSIDE TWO (ask row 1295; VAMILY rule 664)
+
+BUILT 12/16k, NOT YET SEEN BY HIM: ROW 1295, ALL THREE (the coordinator's rule-664 read of OUTSIDE ONE's after-pictures of 12/16f).
+- THE MOSAIC was the stand-in: the far bake (two texels a block, 34 to 78 points a texel close in) laid unsmoothed for the 2 to 3 s the
+  sharp land takes after every pinch and for a whole walk past the ground's margin; and the sharp land's own grain was fixed-size cells
+  (flat diamonds 24 to 43 points close in). NOW (slices/BOHEMIA_CITY_WORLD.html __THE_LAND_NEVER_STANDS_IN_AS_BLOCKS__,
+  __THE_LAND_HAS_ITS_GRAIN_AT_EVERY_ZOOM__): the last sharp land laid at the new zoom until the new one lands (vbViewScaled), a quick pass
+  at 0.4 samples a point first (vbViewTick/vbViewLand), the bake smoothed where neither covers (vbDraw), a grain never wider than about
+  five points, scrub in patches with its shadow. Old way: window.__LAND_MOSAIC.
+- THE ROAD (slices/bohemia_region.js __THE_ROAD_IS_A_ROAD__; drawn as strokes by class, light and slant, rcDraw): runs joined between junctions, through-roads joined at junctions, smoothed
+  (a Gaussian a block and a third, mirrored at the ends), side roads laid onto the through line, spurs under seven blocks to nothing cut
+  from the drawing; drawn as a ribbon on the ground of its class's width (38 m interstate, 23 m state route, 11 m track on the 96 m drawn
+  block) with ditch shadow, gravel shoulder, asphalt, a freeway's median and lanes, a route's yellow dashes, a track's ruts; the carve
+  along the same line (knight's step, 0.75 of the grade); the verge the land's colour cleared of scrub (VB_COL.verge). His feet and his
+  men, the cart and every party snapped onto the line (R.roadSnap, R.roadSnapG; NEVER the camera: places, names and taps are laid from
+  his block). Old way: window.__ROAD_STAIRS.
+- THE SMOKE (slices/bohemia_world_state_map.js __SMOKE_IS_SMOKE__): the soft smoke at once, pale (RM.smoke o.light, added to MARKERS ONE's
+  file), never the squares. Old way: window.__SMOKE_SQUARES.
+- RULE 668(b), measured at phone speed before shipping (record s4b): the first cut was slower (filled road pieces, the soft land under
+  the sharp land every frame) and was fixed before it shipped: strokes, no bake under the sharp land, plain scaling through a pinch;
+  this build is within the box's swing of main on every map number and better after a pinch. Measure again with the scratch probe's shape:
+  the map on the I-15 north at x4, pixel ratio 3, standing, dragged, pinched, after; main's four slices files swapped in to compare.
+- Gate: gates/the_land_and_the_road_out_are_real_gate.js THE LAND AND THE ROAD OUT ARE REAL (in the suite; --profile, --shots). Re-aimed,
+  not undone: THE ROAD OUT FOLLOWS THE GROUND R2 (samples the asphalt beside the middle line), THE MAP'S MARKERS ARE REAL M3b (RM.smoke).
+- Record: records/BOHEMIA_OUTSIDE_TWO_THE_LAND_AND_THE_ROAD_OUT_ARE_REAL_12_16_26.md; pictures records/outside_two/.
+
+NEXT (named, not done): the quick pass is soft for a third of a second, and a pinch right after a settle waits for the last camera's
+sharp paint to finish (one painter, one queue): a painter that drops a stale camera's paint between strips would cut it; a far mountain's
+snow crests draw as pale streaks (the painter's crest colour); the places' own pieces carry short straight access roads of their own.
+
 # OUTSIDE ONE (ask row 1236; VAMILY rule 664)
 
 BUILT 12/15zv AND 12/16f, NOT YET SEEN BY HIM: ROW 1236, BOTH HALVES.

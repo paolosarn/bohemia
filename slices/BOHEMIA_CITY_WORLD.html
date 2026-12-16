@@ -30086,7 +30086,8 @@ var VB_OUT = { x0: [-1, 0], x1: [1, 0], y0: [0, -1], y1: [0, 1] };
 var VB_COL = { floor: vbHex('#72706f'), fan: vbHex('#766966'), low: vbHex('#605a58'), rock: vbHex('#67554f'),
   high: vbHex('#3b3a3a'), crest: vbHex('#9a9897'), brush: vbHex('#55594e'), pebble: vbHex('#92908f'),
   road: vbHex('#3d3933'), shoulder: vbHex('#595757'), water: vbHex('#465f79'), shore: vbHex('#bbbab8'),
-  playa: vbHex('#c3c2c1'), haze: vbHex('#727170') };
+  playa: vbHex('#c3c2c1'), haze: vbHex('#727170'),
+  verge: vbHex('#76736f'), verge2: vbHex('#74716e') };   /* __THE_ROAD_IS_A_ROAD__ (OUTSIDE TWO 12/16): the graded right of way either side of a road out, the road itself drawn over it (slices/bohemia_region.js) */
 /* ==== __THE_SOLAR_SIDE__ (SOLAR ONE 12/15/26, VAMILY rule 647, ask row 1183; records/BOHEMIA_SOLAR_ONE_THE_SOLAR_SIDE_AND_THE_BIG_COURSE_
    12_15_26.md). PAOLO 12/15: 'one side of the, like, of Vegas is going to be, like, all solar panels... Bohemia is, like, on the border
    of that... I want to see way more flat land on the side of the map that the solar panels are on... make the solar panels look good
@@ -30443,10 +30444,15 @@ function vbRoadCarve(H, KIND, RD, RW, RM, D, K, N, S, P, ro){
         var tk = heap[m]; heap[m] = heap[c]; heap[c] = tk; var tz = hz[m]; hz[m] = hz[c]; hz[c] = tz; c = m; } } return [k, z]; }
   nodes.forEach(function (k){ push(k, Z[k]); });
   var NB = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, 1.4142], [1, -1, 1.4142], [-1, 1, 1.4142], [-1, -1, 1.4142]];
+  /* __THE_ROAD_IS_A_ROAD__ (OUTSIDE TWO 12/16): a curved road's line runs at any slant across the blocks, so its grade is held along a
+     knight's step too (the distance a 1-in-2 slant really covers) and a hair under the grade (the line between two block middles is
+     read through the land's own bilinear) */
+  if (ro.curved) NB = NB.concat([[2, 1, 2.2361], [1, 2, 2.2361], [-1, 2, 2.2361], [-2, 1, 2.2361], [-2, -1, 2.2361], [-1, -2, 2.2361], [1, -2, 2.2361], [2, -1, 2.2361]]);
+  var GK = ro.curved ? 0.75 : 1;
   while (heap.length) { var e = pop(), k3 = e[0], z3 = e[1]; if (z3 > Z[k3]) continue;
     var i3 = k3 % D, j3 = (k3 / D) | 0;
-    for (var q = 0; q < 8; q++) { var i4 = i3 + NB[q][0], j4 = j3 + NB[q][1]; if (i4 < 0 || j4 < 0 || i4 >= D || j4 >= D) continue; var k4 = j4 * D + i4; if (!TY[k4]) continue;
-      var z4 = z3 + G.grade[TY[k4] - 1] * NB[q][2]; if (z4 < Z[k4]) { Z[k4] = z4; push(k4, z4); } } }
+    for (var q = 0; q < NB.length; q++) { var i4 = i3 + NB[q][0], j4 = j3 + NB[q][1]; if (i4 < 0 || j4 < 0 || i4 >= D || j4 >= D) continue; var k4 = j4 * D + i4; if (!TY[k4]) continue;
+      var z4 = z3 + G.grade[TY[k4] - 1] * GK * NB[q][2]; if (z4 < Z[k4]) { Z[k4] = z4; push(k4, z4); } } }
   /* every block's distance to the nearest road block and that road's height (a chamfer, two passes) */
   var DS = new Float32Array(D * D).fill(1e9), ZN = new Float32Array(D * D), TN = new Uint8Array(D * D);
   nodes.forEach(function (k){ DS[k] = 0; ZN[k] = Z[k]; TN[k] = TY[k]; });
@@ -30618,7 +30624,7 @@ function vbCore(inp){
   for (var k3 = 0; k3 < D * D; k3++) H[k3] *= CARVE[k3];
   var ROUT = null;   /* __THE_ROAD_OUT_FOLLOWS_THE_GROUND__: the land cut to the real roads' grade, after the lake's and the flats' own carving */
   if (inp.roadsOut) { try { ROUT = vbRoadCarve(H, KIND, RD, RW, RM, D, K, N, S, P, inp.roadsOut); } catch (_e) { ROUT = { err: String(_e && _e.message || _e) }; } }
-  try { VB_LAST = { seed: inp.seed, H: H, KIND: KIND, RD: RD, RW: RW, D: D, K: K, N: N, sd: sd, peak: 0, solar: SOLP, golf: GOLP, realRoads: !!(ROUT && !ROUT.err && ROUT.nodes), BK: (ROUT && ROUT.BK) || null, roadsOut: ROUT ? { nodes: ROUT.nodes, roads: ROUT.roads, tracks: ROUT.tracks, cutMax: ROUT.cutMax, fillMax: ROUT.fillMax, ms: ROUT.ms, flat: ROUT.flat, err: ROUT.err } : null }; } catch (_e) {}   /* __THE_FAR_END_AT_THE_PHONES_PIXELS__ paints from these */
+  try { VB_LAST = { seed: inp.seed, H: H, KIND: KIND, RD: RD, RW: RW, D: D, K: K, N: N, sd: sd, peak: 0, solar: SOLP, golf: GOLP, realRoads: !!(ROUT && !ROUT.err && ROUT.nodes), curved: !!(inp.roadsOut && inp.roadsOut.curved), BK: (ROUT && ROUT.BK) || null, roadsOut: ROUT ? { nodes: ROUT.nodes, roads: ROUT.roads, tracks: ROUT.tracks, cutMax: ROUT.cutMax, fillMax: ROUT.fillMax, ms: ROUT.ms, flat: ROUT.flat, err: ROUT.err } : null }; } catch (_e) {}   /* __THE_FAR_END_AT_THE_PHONES_PIXELS__ paints from these */
   /* the heights at the texels, in texels of lift, held under the line where they would cover the map */
   var HS = new Float32Array(P * P), peak = 0;
   for (var v2 = 0; v2 < P; v2++) for (var u2 = 0; u2 < P; u2++) {
@@ -30762,10 +30768,11 @@ function vbCore(inp){
 var VB_LAST = null;
 function vbView(inp){
   var t0 = performance.now(), L = VB_LAST;
-  if (!L || L.seed !== inp.seed) return { kind: 'view', id: inp.id, key: inp.key, seed: inp.seed, miss: true };
+  if (!L || L.seed !== inp.seed) return { kind: 'view', id: inp.id, key: inp.key, seed: inp.seed, miss: true, quick: !!inp.quick };
   var Hb = L.H, KIND = L.KIND, RD = L.RD, RW = L.RW, D = L.D, K = L.K, N = L.N, sd = L.sd, C2 = VB_COL;
   var R = inp.R, W = inp.W, HH = inp.H, M = inp.M, ox = inp.ox, oy = inp.oy, TW = inp.TW, TH = inp.TH;
   var SP = (VB_SOL.on && L.solar && L.solar.off) || null, ppb = 0.56 * TW * R, SPL = SP && ppb >= 11 ? SP : null;   /* __THE_SOLAR_SIDE__: the phone's own pixels a block, for the detail */
+  var GRAIN_OLD = !!inp.grainOld, BF = GRAIN_OLD ? 3.6 : Math.max(3.6, TW / 5), GF = GRAIN_OLD ? 5.5 : Math.max(5.5, TW / 3.5);   /* __THE_LAND_HAS_ITS_GRAIN_AT_EVERY_ZOOM__: cells a block, a grain never wider than about five of the glass's points */
   if (SP) SP = L.solar;
   var GP = (VB_GOLF.on && L.golf && L.golf.off) ? L.golf : null;   /* __THE_ONE_BIG_COURSE__ */
   var px = new Uint8ClampedArray(W * HH * 4);
@@ -30802,10 +30809,11 @@ function vbView(inp){
         if (vbHash(Math.floor(gu * 3), Math.floor(gv * 3), sd + 3) > 0.97) sh = 1.25;
       } else {
         var rd = bil(RD, gu, gv), rw = RW[Math.min(D - 1, Math.max(0, Math.round(gv + K - 0.5))) * D + Math.min(D - 1, Math.max(0, Math.round(gu + K - 0.5)))];
-        if (rw > 0 && rd <= rw && (h < 0.4 || L.realRoads)) { base = rd > rw - 0.3 ? C2.shoulder : C2.road;
+        if (rw > 0 && rd <= rw && (h < 0.4 || L.realRoads)) { base = L.curved ? (rd > rw - 0.3 ? C2.verge2 : C2.verge) : rd > rw - 0.3 ? C2.shoulder : C2.road;   /* __THE_ROAD_IS_A_ROAD__: a curved road is drawn over its graded verge */
           if (L.realRoads) {   /* __THE_ROAD_OUT_FOLLOWS_THE_GROUND__: the bed lit by the land's own light, its slope as the ground's */
             var hu0 = ht(gu + E, gv), hv0 = ht(gu, gv + E), sl0r = (hu0 - h) / E, sv0r = (hv0 - h) / E;
-            sh = Math.round((1 + 0.42 * Math.max(-1, Math.min(1, sl0r * 0.9)) - 0.12 * Math.max(-1, Math.min(1, sv0r * 0.5))) * 5) / 5; side = (sl0r < sv0r) ? 0.56 : 0.76; } }
+            sh = Math.round((1 + 0.42 * Math.max(-1, Math.min(1, sl0r * 0.9)) - 0.12 * Math.max(-1, Math.min(1, sv0r * 0.5))) * 5) / 5; side = (sl0r < sv0r) ? 0.56 : 0.76; }
+          if (L.curved) sh *= 0.95 + 0.07 * vbHash(Math.floor(gu * GF), Math.floor(gv * GF), sd + 49); }   /* the verge's own gravel, at the land's grain */
         else {
           var hu = ht(gu + E, gv), hv = ht(gu, gv + E), sl = (hu - h) / E, sv = (hv - h) / E;
           base = h < 0.25 ? C2.floor : h < 1.2 ? C2.fan : h < 3 ? C2.low : h < 6.5 ? C2.rock : C2.high;
@@ -30814,11 +30822,18 @@ function vbView(inp){
           side = (sl < sv) ? 0.56 : 0.76;
           sh = Math.round(sh * 5) / 5;
           if (h < 1.2) {
-            var cu = Math.floor(gu * 3.6), cv = Math.floor(gv * 3.6), r8 = vbHash(cu, cv, sd + 3);   /* scrub and stones a clump at a time, not a speck a pixel */
-            if (r8 < 0.07) base = C2.brush; else if (r8 > 0.965) base = C2.pebble;
+            /* __THE_LAND_HAS_ITS_GRAIN_AT_EVERY_ZOOM__ (OUTSIDE TWO 12/16, ask row 1295): the scrub, the stones and the grit were cells of a fixed
+               size on the ground (a third and a fifth of a block), right at the far stop and flat diamonds 24 to 43 px wide close in (his
+               late save on the laptop, the 95 out past Corn Creek): a mosaic. A grain is now never wider than about four of the glass's own
+               points (BF, GF from the zoom, the far stop's own sizes kept), each bush with its shadow on the side away from the sun, the
+               scrub in patches the way creosote grows. window.__LAND_GRAIN_FIXED: the old way. */
+            var cu = Math.floor(gu * BF), cv = Math.floor(gv * BF), r8 = vbHash(cu, cv, sd + 3), pat = GRAIN_OLD ? 0.5 : vbNoise(gu / 1.4, gv / 1.4, sd + 61);   /* scrub and stones a clump at a time, not a speck a pixel */
+            var bp = GRAIN_OLD ? 0.07 : 0.07 * (0.3 + 1.4 * pat);
+            if (r8 < bp) base = C2.brush; else if (r8 > 0.965) base = C2.pebble;
+            else if (!GRAIN_OLD && BF > 4 && vbHash(cu - 1, cv, sd + 3) < 0.07 * (0.3 + 1.4 * pat)) sh *= 0.8;   /* the bush beside it throws its shadow */
             if (base === C2.floor && vbNoise(gu / 5, gv / 5, sd + 41) > 0.88) base = C2.fan;
-            sh *= 0.9 + 0.14 * vbNoise(gu / 2.5, gv / 2.5, sd + 43) + 0.08 * (vbHash(Math.floor(gu * 5.5), Math.floor(gv * 5.5), sd + 47) - 0.5);   /* grit about two phone pixels a grain at the far stop */
-          } else sh *= 0.94 + 0.12 * vbHash(Math.floor(gu * 5.5), Math.floor(gv * 5.5), sd + 3);
+            sh *= 0.9 + 0.14 * vbNoise(gu / 2.5, gv / 2.5, sd + 43) + 0.08 * (vbHash(Math.floor(gu * GF), Math.floor(gv * GF), sd + 47) - 0.5);   /* grit about two phone pixels a grain at the far stop */
+          } else sh *= 0.94 + 0.12 * vbHash(Math.floor(gu * GF), Math.floor(gv * GF), sd + 3);
           /* __THE_SOLAR_SIDE__ (SOLAR ONE 12/15, rule 647): a tower's steel, else the plants, the yards and the lines */
           if (SP && h < 0.6) {
             var sl0 = SPL ? vbSolarLift(SP, gu, gv) : 0;
@@ -30837,7 +30852,7 @@ function vbView(inp){
       ymin = yi;
     }
   }
-  return { kind: 'view', id: inp.id, key: inp.key, seed: inp.seed, W: W, H: HH, M: M, ox: ox, oy: oy, px: px, samples: samples, ms: Math.round(performance.now() - t0) };
+  return { kind: 'view', id: inp.id, key: inp.key, seed: inp.seed, W: W, H: HH, M: M, ox: ox, oy: oy, px: px, samples: samples, ms: Math.round(performance.now() - t0), R: R, TW: TW, quick: !!inp.quick };
 }
 /* ---- THE CITY, PAINTED (rule 65, Paolo 10/2: "I want the map graphics to be bigger and better and
    especially when you zoom out of the city for a fat minute, bro please"; the fourth time) ----
@@ -33275,7 +33290,18 @@ function vbDraw(ox, oy, night, noPattern){
   var img = VB.day, S = VB_S, sm = g.imageSmoothingEnabled, f0 = oy - VB_K * TH;
   /* __THE_REGION__: pulled out past the old far stop, the whole region with no haze (the old stop keeps its own picture) */
   try { if (VB.clear && CZOOM < Math.min(CVW / ((om.n + 1) * TW0), CVH / ((om.n + 1) * TH0)) * 0.96 * 0.98) img = VB.clear; } catch (_e) {}
-  g.save(); g.imageSmoothingEnabled = false;
+  /* __THE_LAND_NEVER_STANDS_IN_AS_BLOCKS__: a texel wider than three points is laid smoothed (the far stop's own two points kept crisp), and
+     only while the sharp land for this camera is not in (under it the bake is never seen; rule 668(b): the smoothing at every frame cost a
+     third of a frame at phone speed) */
+  var __soft = !window.__LAND_MOSAIC && TW / S > 3 && !vbViewCovers(ox, oy);   /* the sharp land (this zoom's or the last, laid at this one) covers the whole glass: the bake under it is never seen */
+  g.save(); g.imageSmoothingEnabled = __soft; if (__soft) g.imageSmoothingQuality = 'low';
+  /* and the bake is not laid at all under the sharp land (rule 668(b), the pinch: it was laid whole every frame and then covered); out at
+     the far zooms (a block 12 points or less) the far land's haze shows through the sharp land's edge, so there it is laid as before */
+  var __vr = null; try { __vr = (!window.__LAND_MOSAIC && !noPattern && TW > 12 && typeof MAP_GROUND !== 'undefined' && g === MAP_GROUND.x) ? vbViewRect(ox, oy) : null; } catch (_e) { __vr = null; }
+  if (__vr) {
+    if (__vr.x <= 0 && __vr.y <= 0 && __vr.x + __vr.w >= CVW && __vr.y + __vr.h >= CVH) { g.restore(); g.imageSmoothingEnabled = sm; VB.under = (VB.under | 0) + 1;
+      try { vbViewDraw(ox, oy); } catch (_e) { VBV.err = String(_e && _e.message || _e); } return; }
+    g.beginPath(); g.rect(-4, -4, CVW + 8, CVH + 8); g.rect(__vr.x + 1, __vr.y + 1, Math.max(0, __vr.w - 2), Math.max(0, __vr.h - 2)); g.clip('evenodd'); }
   g.transform(TW / 2 / S, TH / 2 / S, -TW / 2 / S, TH / 2 / S, ox, f0);
   /* the far land first, over the whole glass and the cache's margin, in the picture's own texels */
   var tl = noPattern ? null : VB.tile;   /* unlit, as above */
@@ -33314,20 +33340,28 @@ function vbViewTick(){
   if (VBV.busy || performance.now() - w.at < VB_VIEW_SETTLE_MS) { VBV.timer = setTimeout(vbViewTick, VB_VIEW_SETTLE_MS); return; }
   if (w.key !== vbViewKey() || !VB.worker || VB.where !== 'worker' || VB.seed !== om.seed) return;   /* no worker, no sharp land: never on the main thread */
   VBV.want = null; VBV.busy = true; VBV.asks++; VBV.id++;
-  VB.worker.postMessage({ kind: 'view', id: VBV.id, key: w.key, seed: om.seed, R: CV_DPR, M: w.M, ox: w.ox, oy: w.oy, TW: TW, TH: TH,
+  var mosaic = !!window.__LAND_MOSAIC;
+  /* __THE_LAND_NEVER_STANDS_IN_AS_BLOCKS__ (OUTSIDE TWO 12/16, ask row 1295): first the same land at a few of the glass's points a sample
+     (the painter does it in a sliver of the time: a sixth on a laptop, a fiftieth on his phone), laid smoothed, then the sharp one */
+  if (!mosaic && CV_DPR > VB_VIEW_QUICK_R * 1.5) VB.worker.postMessage({ kind: 'view', id: VBV.id, key: w.key, seed: om.seed, R: VB_VIEW_QUICK_R, M: w.M, ox: w.ox, oy: w.oy, TW: TW, TH: TH,
+    W: Math.round((CVW + 2 * w.M) * VB_VIEW_QUICK_R), H: Math.round((CVH + 2 * w.M) * VB_VIEW_QUICK_R), quick: true });
+  VB.worker.postMessage({ kind: 'view', id: VBV.id, key: w.key, seed: om.seed, R: CV_DPR, M: w.M, ox: w.ox, oy: w.oy, TW: TW, TH: TH, grainOld: mosaic,
     W: Math.round((CVW + 2 * w.M) * CV_DPR), H: Math.round((CVH + 2 * w.M) * CV_DPR) });
 }
+var VB_VIEW_QUICK_R = 0.4;   /* the quick pass's samples a CSS point (one every two and a half points, smoothed when laid) */
 function vbViewLand(r){
-  VBV.busy = false;
-  if (!r || r.miss) { VBV.misses++; return; }
+  if (!r || !r.quick) VBV.busy = false;   /* the quick pass leaves the painter at work on the sharp one */
+  if (!r || r.miss) { if (!r || !r.quick) VBV.misses++; return; }
   if (vbViewHeld()) return;   /* PLUMBER 13: landed under a screen (painted before the hold): never kept there */
-  if (r.key !== vbViewKey()) { if (VBV.want) vbViewTick(); return; }   /* the camera moved while it was painted */
+  if (r.key !== vbViewKey()) { if (!r.quick && VBV.want) vbViewTick(); return; }   /* the camera moved while it was painted */
+  if (r.quick && VBV.cv && VBV.key === r.key && !VBV.quick && VBV.ox === r.ox && VBV.oy === r.oy) return;   /* the sharp one for this camera is in already */
   if (!VBV.cv) VBV.cv = document.createElement('canvas');
   var lay = VBV.cv;   /* the sharp layer's own canvas, not #cv: sized here once per size, and the size kept, never read back */
   if (VBV.W !== r.W || VBV.H !== r.H) { lay.width = r.W; lay.height = r.H; VBV.W = r.W; VBV.H = r.H; VBV.x = null; }
   if (!VBV.x) VBV.x = VBV.cv.getContext('2d');
   VBV.x.putImageData(new ImageData(r.px, r.W, r.H), 0, 0);
   VBV.key = r.key; VBV.ox = r.ox; VBV.oy = r.oy; VBV.M = r.M; VBV.ms = r.ms; VBV.samples = r.samples; VBV.lands++;
+  VBV.R = r.R || CV_DPR; VBV.TW = r.TW || TW; VBV.quick = !!r.quick; if (r.quick) { VBV.quicks = (VBV.quicks | 0) + 1; VBV.quickMs = r.ms; } else VBV.sharpMs = r.ms;
   /* __THE_LAND_WAITS_FOR_THE_NEXT_PAINT__ (PLUMBER 16, below at vbViewAhead): while a route walks, a land that arrives was asked for
      the ground's NEXT paint (where the walk will be); it is laid by that paint, never a whole paint of its own */
   if (vbViewWalking()) { VBV.waited = (VBV.waited | 0) + 1; return; }
@@ -33377,10 +33411,41 @@ function vbViewDraw(ox, oy){
   var __ah = vbViewAhead(ox, oy, M);   /* __THE_LAND_IS_ASKED_WHERE_HE_IS_GOING__: walking, the next paint's camera, asked once while the land there is not in */
   if (__ah) { var __w = VBV.want; if (!(ok && Math.abs(__ah.ox - VBV.ox) <= M / 4 && Math.abs(__ah.oy - VBV.oy) <= M / 4) && !(__w && Math.abs(__ah.ox - __w.ox) <= M / 4 && Math.abs(__ah.oy - __w.oy) <= M / 4)) { vbViewWant(__ah.ox, __ah.oy, M); VBV.ahead = (VBV.ahead | 0) + 1; } }
   else if (!ok || ox !== VBV.ox || oy !== VBV.oy) vbViewWant(ox, oy, M);
-  if (!ok) return false;
-  var sm = g.imageSmoothingEnabled; g.imageSmoothingEnabled = false;
-  g.drawImage(VBV.cv, ox - VBV.ox - VBV.M, oy - VBV.oy - VBV.M, VBV.W / CV_DPR, VBV.H / CV_DPR);
+  if (!ok) { vbViewScaled(ox, oy); return false; }
+  var sm = g.imageSmoothingEnabled, R0 = VBV.R || CV_DPR; g.imageSmoothingEnabled = R0 < CV_DPR - 0.01; if (g.imageSmoothingEnabled) g.imageSmoothingQuality = 'low';   /* the quick pass is laid smoothed, never as blocks */
+  g.drawImage(VBV.cv, ox - VBV.ox - VBV.M, oy - VBV.oy - VBV.M, VBV.W / R0, VBV.H / R0);
   g.imageSmoothingEnabled = sm; VBV.draws++;
+  return true;
+}
+/* __THE_LAND_NEVER_STANDS_IN_AS_BLOCKS__ (OUTSIDE TWO 12/16, ask row 1295; standing screen law 15, SLOP HUNT MAP's NOTHING STANDS IN ON THE
+   MAP). MEASURED from his late save (the I-15 north, the 95, NV-160, the laptop): the sharp land past the valley is painted for one camera,
+   and from a pinch until it landed (2.1 to 2.8 s on this box, every pinch, and the whole of a walk past the ground's margin) the glass
+   showed the far bake under it, two texels a block: at the opening zoom a texel is 34 points, a mosaic of flat squares. NOW: (1) the last
+   sharp land is kept and laid at the new zoom (the camera's map is a scale and a shift of the old one), smoothed, until the new one
+   lands; (2) the quick pass lands first (vbViewTick); (3) where neither covers, the bake is laid smoothed (vbDraw), never as blocks.
+   window.__LAND_MOSAIC: the old way, all three. */
+/* where the sharp land lies on the glass at this camera: this zoom's own, or the last laid at this one (null: none) */
+function vbViewRect(ox, oy){
+  if (!VBV.cv || !VBV.key || !VBV.TW) return null;
+  var R0 = VBV.R || CV_DPR;
+  if (VBV.key === vbViewKey()) return { x: ox - VBV.ox - VBV.M, y: oy - VBV.oy - VBV.M, w: VBV.W / R0, h: VBV.H / R0, s: 1 };
+  if (window.__LAND_MOSAIC) return null;
+  var k0 = VBV.key.split('|'), k1 = vbViewKey().split('|');   /* seed | TW | TH | CVW | CVH | DPR: only the zoom may differ */
+  if (k0[0] !== k1[0] || k0[3] !== k1[3] || k0[4] !== k1[4] || k0[5] !== k1[5]) return null;
+  var s = TW / VBV.TW; if (!(s > 0.1 && s < 6)) return null;
+  return { x: ox + s * (-VBV.M - VBV.ox), y: oy + s * (-VBV.M - VBV.oy), w: VBV.W / R0 * s, h: VBV.H / R0 * s, s: s };
+}
+function vbViewCovers(ox, oy){
+  try { if (typeof MAP_GROUND === 'undefined' || g !== MAP_GROUND.x) return false; var r = vbViewRect(ox, oy);
+    return !!r && r.x <= 0 && r.y <= 0 && r.x + r.w >= CVW && r.y + r.h >= CVH; } catch (_e) { return false; }
+}
+function vbViewScaled(ox, oy){
+  if (window.__LAND_MOSAIC) return false;
+  var r = vbViewRect(ox, oy); if (!r || r.s === 1) return false;
+  var s = r.s, R0 = VBV.R || CV_DPR, sm = g.imageSmoothingEnabled;
+  g.imageSmoothingEnabled = VBV.quick || s / R0 > 1.25; if (g.imageSmoothingEnabled) g.imageSmoothingQuality = 'low';   /* the sharp picture is at the glass's own device pixels: laid plainly while one of its pixels stays under a point and a quarter (on his phone, three pixels a point, through nearly any pinch: rule 668(b), smoothing it every pinch frame cost most of the frame); on a laptop's one pixel a point, and the quick pass, smoothed */
+  g.drawImage(VBV.cv, ox + s * (-VBV.M - VBV.ox), oy + s * (-VBV.M - VBV.oy), VBV.W / R0 * s, VBV.H / R0 * s);
+  g.imageSmoothingEnabled = sm; VBV.scaled = (VBV.scaled | 0) + 1;
   return true;
 }
 var VB_SHARP_FROM = 4.5;   /* px a block: the old far stop draws a block ~3.9 px, the opening zoom 18 */
@@ -34450,9 +34515,10 @@ function renderCity(){
      still when he stops. COOK's banner stands on its pole beside him and stirs on the
      beat while he travels, hanging dead when he stops (cook-the-map-has-markers-9-24).
      Drawn LAST, so nothing covers him, and at ONE size at every zoom. */
-  if (!window.__MAP_BARE && !window.__MAP_YOU_AWAY) { const p=iso(__G.x,__G.y,ox,oy);                  /* __THE_MAP_GLIDES__: he rides the glide */   /* COMBAT FIVE __THE_MEN_COME_INTO_FOCUS__: not in the dive's in-between pictures */
-    const __gx=p.sx, __gy=p.sy+TH*0.5-mapStandLift(__G.x,__G.y);   /* where his feet are (__YOU_WALK_BEHIND_IT__: on the berm on the freeway) */
-    MAP_DEPTH.ox=ox; MAP_DEPTH.oy=oy; MAP_DEPTH.ref=mapDepthRef(__G.x,__G.y);   /* __YOU_WALK_BEHIND_IT__: him and his two, in depth with the city */
+  if (!window.__MAP_BARE && !window.__MAP_YOU_AWAY) { const __S=(window.BOH_REGION&&BOH_REGION.roadSnapG)?BOH_REGION.roadSnapG(__G):__G, p=iso(__S.x,__S.y,ox,oy);   /* __THE_ROAD_IS_A_ROAD__ (OUTSIDE TWO 12/16): out on a road block his feet are on the road's own line */                  /* __THE_MAP_GLIDES__: he rides the glide */   /* COMBAT FIVE __THE_MEN_COME_INTO_FOCUS__: not in the dive's in-between pictures */
+    const __gx=p.sx, __gy=p.sy+TH*0.5-mapStandLift(__S.x,__S.y);   /* where his feet are (__YOU_WALK_BEHIND_IT__: on the berm on the freeway) */
+    try{ MAP_DREW.youAt=[__S.x,__S.y]; }catch(_e){}
+    MAP_DEPTH.ox=ox; MAP_DEPTH.oy=oy; MAP_DEPTH.ref=mapDepthRef(__S.x,__S.y);   /* __YOU_WALK_BEHIND_IT__: him and his two, in depth with the city */
     try{ if(window.BohemiaCampMap) BohemiaCampMap.drawAt(g,__gx,__gy); }catch(_e){}   /* __CAMP_TWO__ (rule 257(a)): camped, his tents, his cart and his fire stand round him */
     const __lift=((__G.u<1)?Math.sin(Math.PI*__G.u):glideLandLift())*Math.max(2,TW*0.07);   /* the glide's hop, one per beat (ANIMATION's number); __CONTACT_STOPS_HIM_DEAD__: a dead stop sets it down over a quarter beat */
     const __moving=!!(TRAVEL || __G.u<1);

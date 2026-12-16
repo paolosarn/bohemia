@@ -12553,6 +12553,17 @@ GATES = [
      "6 percent at the painting's vertical); R2 the band drawn on the ground (the pixel test at climbing pieces: the glass over the land "
      "is the band) and some pieces behind a ridge; R3 the rim's mountain near a pass never over the pass's bank; R4 nothing threw. "
      "PLANTED: __TERRAIN_HIDES_THE_PARTY (O1, O2), __ROADS_FLAT_OVER_THE_LAND (R1, R2), __RIM_PASS_WALLS (R3): each red. About 6 min", True),
+    ('THE LAND AND THE ROAD OUT ARE REAL', ['node', 'gates/the_land_and_the_road_out_are_real_gate.js'],
+     "OUTSIDE TWO 12/16, ask row 1295 (the coordinator's rule-664 read of OUTSIDE ONE's after-pictures of BUILD 12/16f; Paolo 12/15 on the "
+     "first version: 'LOOK AT THE STICK FIGUIRE OF THIS FUCKED UP ASS OUT OF CITY ROAD... SO MUCH FUCKING SLOP'). Record "
+     "records/BOHEMIA_OUTSIDE_TWO_THE_LAND_AND_THE_ROAD_OUT_ARE_REAL_12_16_26.md. His late save, a game of his own, the dark lifted, the "
+     "party put down on the I-15 north, the US-95 north-west and NV-160, three zooms: L1 at the first look (350 ms after the camera stops) "
+     "no more than 2 percent of the land past the valley in a patch of one flat colour four points square (the old mosaic 10 to 72 "
+     "percent); L2 the same settled; R1 the road out drawn as smoothed runs, the heading never turning more than 40 degrees in a block "
+     "(a staircase turns 90 every half block); R2 across the road on the glass, the asphalt at its width and lighter gravel at its edge; "
+     "R3 his drawn feet on the road's line; R4 the land under the line holds the grade (p95); S1 a camp's smoke, the markers' sheet held "
+     "back, soft and never squares; E1 nothing threw. PLANTED: __LAND_MOSAIC (L1/L2), __ROAD_STAIRS (R1), __SMOKE_SQUARES (S1): each red. "
+     "About 6 min", True),
     ('A SHOT IS FELT', ['node', 'gates/a_shot_is_felt_gate.js', '--plants'],
      "GUNS ONE 12/15, VAMILY rule 663 (a) to (g), ask rows 1230, 1238, 1254 (Paolo 12/15: 'IF MFS ARE SHOOTING AT ME AND I HAVE A SHIELD "
      "AND IT MISSES ITS BC OF MY SHIELD... I WANT TO SEE AN ANIMATION OF THE SHIELD SAVING SOMEONE... GUNS FEEL A LITTLE LIKE PEA SHOOTERS "

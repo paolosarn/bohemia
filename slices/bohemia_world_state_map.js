@@ -234,7 +234,13 @@
           var cb = null;
           if (seen && RM) { cb = RM.draw(RM.pick('camp', m.x, m.y), p.sx, p.sy, { tint: ownerColour(m), gx: m.x, gy: m.y }); if (cb && cb.fire) LAST.fires[mi] = cb.fire; }
           var fp = cb && cb.fire ? { sx: cb.fire[0], sy: cb.fire[1] } : p;
-          if (lit) { if (real) RM.smoke(fp.sx, fp.sy, { lean: lean, alpha: seen ? 0.85 : 0.7, seed: mi }); else { var sm = smoke(u, b % 4, lean); blitAt(gx, sm, fp.sx, fp.sy, sm.width / 2, sm.height - u, seen ? 0.95 : 0.8); } dr.smoke = (dr.smoke | 0) + 1; }
+          /* __SMOKE_IS_SMOKE__ (OUTSIDE TWO 12/16, ask row 1295; Paolo's slop list, kind 4): until the markers' sheet was in (and on any glass
+             where it never came), the camp's smoke was this file's old column of grey squares, four of the glass's points a square close in
+             (records/outside_one/03, the burn barrel camp on the phone). The soft smoke needs no sheet: it stands up at once, as itself; with
+             no soft smoke to hand, no smoke. window.__SMOKE_SQUARES: the old squares (a checker's red only). */
+          if (lit) { var soft = RM && typeof RM.smoke === 'function' && !root.__SMOKE_SQUARES;
+            if (soft) { RM.smoke(fp.sx, fp.sy, { lean: lean, alpha: seen ? 0.95 : 0.8, seed: mi, light: true, k: 1.5 }); dr.smoke = (dr.smoke | 0) + 1; }
+            else if (root.__SMOKE_SQUARES) { var sm = smoke(u, b % 4, lean); blitAt(gx, sm, fp.sx, fp.sy, sm.width / 2, sm.height - u, seen ? 0.95 : 0.8); dr.smoke = (dr.smoke | 0) + 1; dr.squares = (dr.squares | 0) + 1; } }
           if (seen && !RM) { gx.fillStyle = PAL.fire; gx.fillRect(Math.round(p.sx - u), Math.round(p.sy - u), 2 * u, u); if (b % 2) { gx.fillStyle = PAL.fireHi; gx.fillRect(Math.round(p.sx), Math.round(p.sy - 2 * u), u, u); } }
           dr.camps++;
         } else if (m.look === 'wreck') {
