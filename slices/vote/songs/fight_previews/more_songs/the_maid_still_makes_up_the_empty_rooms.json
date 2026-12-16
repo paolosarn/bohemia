@@ -1,0 +1,37 @@
+{
+ "file": "slices/vote/songs/fight_previews/more_songs/the_maid_still_makes_up_the_empty_rooms.mp3",
+ "mp3_md5": "8f8eb87ace6af3a48a872dd6d5dc9a50",
+ "bytes": 320618,
+ "audio": {
+  "seconds": 40,
+  "peak": 0.944,
+  "peak_db": -0.5,
+  "rms_db": -22.15,
+  "largest_jump": 0.7137,
+  "above_5k_pct": 0.783,
+  "above_8k_pct": 0.29,
+  "centroid_hz": 545.6,
+  "phone_rms_db": -27.41,
+  "bar_rms_db": [
+   -33.2,
+   -32.3,
+   -32,
+   -30.9,
+   -26.7,
+   -26.6,
+   -26.3,
+   -23.2,
+   -17.7,
+   -18.7,
+   -18.8,
+   -18.4,
+   -26.2,
+   -26.2,
+   -26.5,
+   -23.2,
+   -18,
+   -18.9,
+   -21
+  ]
+ }
+}

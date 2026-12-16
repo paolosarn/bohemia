@@ -339,7 +339,32 @@ const SONGS = [
       A: [[0, 0, 0, 3], [0, 3, 1, 1], [0, 4, 3, 4], [0, 8, 4, 2], [0, 10, 3, 2], [0, 12, 1, 4], [1, 0, 0, 8], [1, 8, 6, 4], [1, 12, 7, 4],
           [2, 0, 7, 3], [2, 3, 8, 1], [2, 4, 7, 4], [2, 8, 5, 2], [2, 10, 4, 2], [2, 12, 3, 4], [3, 0, 1, 4], [3, 4, 3, 4], [3, 8, 0, 8]],
       B: [[0, 0, 5, 4], [0, 4, 7, 4], [0, 8, 8, 8], [1, 0, 7, 4], [1, 4, 5, 4], [1, 8, 4, 8],
-          [2, 0, 4, 2], [2, 2, 5, 2], [2, 4, 7, 4], [2, 8, 8, 4], [2, 12, 10, 4], [3, 0, 8, 8], [3, 8, 7, 8]] } }
+          [2, 0, 4, 2], [2, 2, 5, 2], [2, 4, 7, 4], [2, 8, 8, 4], [2, 12, 10, 4], [3, 0, 8, 8], [3, 8, 7, 8]] } },
+  /* ===== THE TWENTY-FIFTH, 12/16 (NEW SONG ONE, ask row 1279; Paolo 12/16: 'my sister says this song sounds too circus shit'):
+     THE BUFFET (an accordion polka, a laugh for its snare) went to quarantine and left the street 24 songs, one under rule 488(b)'s
+     hour that never repeats. Its answer, made the same way, and the opposite of a circus on every axis rule 576 names: a minor key
+     (G sharp aeolian, no major third anywhere, a minor v, no leading tone), a slow sighing tune (the minor sixth falling to the
+     fifth), a reed that sounds like a person humming (a duduk: never a toy, a party, a box or a bellows), no swing, no oom-pah
+     (the bass holds or walks, it never bounces root to fifth), a half-time limp in the kick, and drums from things in a dead hotel
+     at first light, none a laugh or a clap. Every lead, bass, pad and hit one no other song uses (measured 12/16: the duduk held
+     every written note within 5 cents, rendered note by note; the hits levelled one by one, kick and snare -17 dB, the hat -24,
+     by the same reading that gives THE HOSPITAL's kit -17/-17). ===== */
+  { name: 'THE MAID STILL MAKES UP THE EMPTY ROOMS', made: '12/16', key: 'G sharp minor (aeolian)', root: 11, mode: AEOLIAN,
+    story: 'a hotel tower on the Strip at first light, one maid still pushing her cart down a hall of empty rooms, knocking on every door, making beds for guests who are never coming back',
+    lead: { voice: 'duduk', gain: 0.1, oct: 0 }, leadName: 'a duduk, a reed that sounds like somebody humming down a hall',
+    bass: 'necrobass', pad: 'duskveil',
+    kit: { kick: { stem: '4-161519-A-19', ms: 240, gain: 0.56, lp: 400, at: 2.0 }, snare: { stem: '3-103401-C-33', ms: 200, gain: 1.1, at: 1.24 }, hat: { stem: '5-231551-A-36', ms: 50, gain: 2.34, hp: 3000, at: 2.55 } },
+    kitName: 'thunder far off over the valley for the kick, a door creaking open on an empty floor for the snare, her vacuum down the hall for the hat',
+    chords: [0, 4, 5, 0], chordsB: [5, 6, 3, 4], groove: {
+      1: { kick: [0, 8], hat: [0, 4, 8, 12] },   /* hat [4,12] under the duduk's long notes read 0.013 on the quarter */
+      2: { kick: [0, 3, 8], hat: [0, 2, 4, 6, 8, 10, 12, 14] },
+      3: { kick: [0, 3, 8, 10], snare: [4, 12], hat: [0, 2, 4, 6, 8, 10, 12, 14] } },
+    bassLine: { 1: [[0, 16]], 2: [[0, 3], [3, 5], [8, 8]], 3: [[0, 3], [3, 3], [6, 2], [8, 4], [12, 2], [14, 2]] },
+    melody: {
+      A: [[0, 0, 4, 6], [0, 6, 5, 2], [0, 8, 4, 8], [1, 0, 2, 4], [1, 4, 3, 4], [1, 8, 1, 8],
+          [2, 0, 4, 6], [2, 6, 5, 2], [2, 8, 7, 8], [3, 0, 5, 4], [3, 4, 4, 2], [3, 6, 2, 2], [3, 8, 0, 8]],
+      B: [[0, 0, 5, 4], [0, 4, 6, 4], [0, 8, 7, 8], [1, 0, 8, 6], [1, 6, 7, 2], [1, 8, 5, 8],
+          [2, 0, 9, 4], [2, 4, 8, 4], [2, 8, 7, 4], [2, 12, 6, 4], [3, 0, 5, 8], [3, 8, 4, 8]] } }
 ];
 
 /* THE CARDS (rule 488(c): each new song gets a VOTE card that plays it): the three-levels page (its own copy, naming the
@@ -415,10 +440,18 @@ function register(which, write) {
   writeIndex();
 }
 /* the list the cards and the game's book read: every song recorded here */
+/* THE LIST KEEPS HIS 'OUT' AND THE QUARANTINE (NEW SONG ONE 12/16): the songs he threw out (rule 570) and the ones in quarantine
+   (rule 576, tools/bohemia_sounds_quarantine.py) still have their recordings on disk, so a list rebuilt from the folder alone put
+   THE DRIVE-IN, THE SLOT MACHINES, THE BUFFET and the rest back in the street; both lists are carried over and their songs left out */
 function writeIndex() {
-  const songs = SONGS.filter(S => fs.existsSync(path.join(OUTD, slug(S.name), 'measured.json'))).map(entry);
-  fs.writeFileSync(path.join(OUTD, 'index.json'), JSON.stringify({ made: '11/27', rule: 488, tool: 'tools/bohemia_sounds_more_songs.js', songs }, null, 1) + '\n');
-  console.log('the list: ' + songs.length + ' songs');
+  const f = path.join(OUTD, 'index.json'), old = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
+  const off = new Set((old.out || []).map(o => o.slug).concat((old.quarantine || []).map(q => q.entry && q.entry.slug)));
+  const songs = SONGS.filter(S => !off.has(slug(S.name)) && fs.existsSync(path.join(OUTD, slug(S.name), 'measured.json'))).map(entry);
+  const o = { made: '11/27', rule: 488, tool: 'tools/bohemia_sounds_more_songs.js', songs };
+  if (old.out) o.out = old.out;
+  if (old.quarantine) o.quarantine = old.quarantine;
+  fs.writeFileSync(f, JSON.stringify(o, null, 1) + '\n');
+  console.log('the list: ' + songs.length + ' songs (' + off.size + ' out or in quarantine, kept off)');
 }
 
 if (require.main === module) {
