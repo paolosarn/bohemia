@@ -138,3 +138,26 @@ GATE REGISTRY 6/1 (other lanes' unregistered gates; this one is registered).
 4. The fight's frame itself (COMBAT, ask row 993: a man's whole drawing recorded every frame to find nothing changed) is unchanged here.
 
 Pictures: none (nothing on the glass looks different; the same pixels). TAB: RUN (the map, a town, any fight).
+
+## 7. ROUND TWO (BUILD 12/16d - THE CUT IS A FEW RECTANGLES)
+
+THE MAP TRAVELLED, profiled whole (every frame, the sampling profiler over 8 s of a walk on the laptop): the page's thread busy 98 in
+100; the map's draw 5.7 to 5.9 s of the 8, the wild bands' men drawn in depth 3.5 to 3.7 s of it; 100 (a drag) to 500 (a walk) men drawn
+in depth a frame, about half of them cut, and on a GPU (the slow-read way, every phone) the cut is a clip built of one rectangle a
+covered ROW of each run (a man half behind a tower: thirty rectangles or more): clip 744 ms, the shadow's fill under the clip 631,
+restore 337 of the 8 s. NOW (__THE_CUT_IS_A_FEW_RECTANGLES__, BOHEMIA_CITY_WORLD.html mapDepthRuns): consecutive rows with the same run
+are one rectangle, kept with his cover when it is kept: the same cells, the same pixels. Head to head in one page on one moment (the
+clock held, the slow-read way, twelve draws each way, the medians): the far stop 34.2 -> 24.7 ms a draw (28 in 100 less), the opening
+zoom and nearer the same within the box's noise (35.9 / 37.3, 19.5 / 19.4). The walk's profile after: clip 609, fill 550, restore 264.
+Gate leg D3 (the glass merged against row by row on every still trial: 0 channels different; a cut planted one cell short: 24,556
+different) and the gate --quick 10/0.
+
+STILL NOT FIXED, measured (the next round's):
+1. The walk at the far stop: hundreds of men a frame in depth while everything moves (the camera follows him by fractions of a pixel,
+   so the covers' cache misses: 38,032 of 105,125 asked in 8 s missed); the per-man cost is the clip, the shadow and the sheet lookups
+   (bohemia_sheets.js boxOf / cellBox 417 ms). Choices worth measuring: the camera on whole device pixels while he walks (SMOOTH ONE's:
+   the camera is theirs under rule 662(a)), one cut per band instead of per figure, the band drawn once per pose into a kept picture.
+2. The planner's own 50 to 120 ms pieces (828 ms of an 8 s walk: the days turn and every job is planned again), the band's roll the most
+   (roll -> E.F.setup 424 to 603 ms). CAUTION for whoever moves it: the page's danger engine carries a little state from one roll to
+   the next (its own comment, 'the fight's own code carries a little from one fight into the next'), so a roll moved to the worker (a
+   fresh engine) may name another band than the page's engine names; measure the two against each other before moving it (JOBS / WORLD).
