@@ -29,6 +29,7 @@ QUEUED, open in a turn where Paolo is present (create_session needs his approval
 
 The coordinator checks from his late save: node tools/bohemia_coordinator_late_save_eyes.js <profile> <outdir> <steps.json>.
 
+## OPENED 12/16 01:52 UTC: OUTSIDE TWO session_01GKDyusQF3WUxrS1HxDoozt (ask 1295, my rule-664 read of OUTSIDE ONE's after-pictures: blocky land past the valley, a stair-step road line, smoke blobs). ARCHIVED: OUTSIDE ONE (12/16f live: roads carved to real grades, men whole outside the city).
 ## OPENED 12/16 01:45 UTC: FIGHT ENGINE ONE session_01GKDyuusSDfaMLU8Xn39bdj (rule 666, asks 1292, 1293: 60 to 80 fighters at 60 fps on his phone; research and measure until SPEED TWO's first build is on main, then build on it). His recording measured at 7.5 fps, freezes to 1.6 s. Lore: rule 665 the crash order; ask 1294 the billions fork (A years of failures / B a small nuclear war far away / C a lab-made plague) waits on his letter.
 ## OPENED 12/16 00:27 UTC: SPEED TWO session_01GKDyuvqRwRYhXzgXvjgNmK (ask 1283: a fight on his phone, slow, stuttering and choppy after 12/15zy fixed the laptop; SPEED ONE stays on the map).
 ## OPENED 12/16 00:25 UTC: NEW SONG ONE session_01GKDyuvBnmc4DvLKb5Lhqge (ask 1279: the 25th song after BUILD 12/16a took out THE BUFFET STILL LAYS OUT THE TRAYS, his sister's 'too circus'; EVERY SONG IN TURN E4 red until it lands).
