@@ -1,6 +1,6 @@
 # SPEED (ask rows 1221, 1222, 1227; VAMILY rules 400, 529, 662) -- written only by this lane, newest first
 
-SPEED ONE: 12/16 LATEST -- BUILD 12/16d - THE CUT IS A FEW RECTANGLES (the record's s7). The map's cut (a covered man on a GPU, every phone)
+SPEED ONE: 12/16 LATEST -- BUILD 12/16e - THE CUT IS A FEW RECTANGLES (the record's s7). The map's cut (a covered man on a GPU, every phone)
 was a clip of one rectangle a covered row; consecutive rows alike are now one rectangle (mapDepthRuns), the same pixels (gate leg D3,
 planted short cut red): the map's draw at the far stop 34.2 -> 24.7 ms. The walk profiled whole: hundreds of men in depth a frame, the
 covers' cache missing while the camera follows by fractions, the planner's pieces 10 in 100 of a walk. NEXT: as the record's s7 says
