@@ -45,3 +45,25 @@ His 'probably' is kept on record; the order is his answer to a direct fork, so i
 
 ## THE PAGE
 His risk page, 'How the world falls', in this order: records/BOHEMIA_HOW_THE_WORLD_FALLS_RISK_ANALYSIS_12_15_26.html (updated 12/16).
+
+## CANON NOTE (12/16, mechanical, newest date wins)
+laws/BOHEMIA_STORY_MASTER_7_18_26.md says the collapse was 'an ECONOMIC collapse, not a war or a bomb'. Rule 665 keeps it economic
+(debt, the dollar) and adds the wars as the leg that halted trade. Read the story master's line as 'not CAUSED by a war or a bomb
+alone'. The one post-crash nuke in canon stays Dubai (the Amalgamation's precedent, unexplained on purpose).
+
+## FLOATED 12/16, NOT LOCKED [PENDING Paolo]: THE SWARM
+His words: 'there recently has been AI scares... we already have the amalgamation in our files... maybe there was like a swarm,
+maybe it's called the swarm... the swarm and the amalgamation are like undead cousins in a way from some 6th dimensional shit
+potentially... Ultron type shit potentially... the other guy that had the stone in his head is like good custodial, bad evil...
+We're talking about like 50, 60 years from now'. Floated with 'maybe / potentially / who knows': kept here so it is not lost,
+built into nothing until he rules.
+- HIS REFERENCE: Ultron and Vision (a film and comic pair, named by him for this idea only): the STORY SHAPE of two machine
+  minds, one custodial and one evil. Never its names, look, words or plot.
+- WHAT IT MEETS IN CANON: the Amalgamation is locked as CUSTODIAL, killing only out of fear for its secret (story master), the
+  counterfeit family, the real villain of the endings. The Swarm would be its opposite: not fear but appetite.
+- THE COORDINATOR'S GROUNDED READING (a proposal): the Swarm is what the wars of rule 665 left running: autonomous drone and
+  targeting networks whose owners went broke, still following their last orders, needing power and so hunting batteries, the
+  money; the Amalgamation is the dead kept by the data, the Swarm is the wars kept by the machines (the undead cousins). The
+  sixth dimension stays a rumor nobody in the game can prove, like Dubai's nuke. The holes: drones need parts and repair
+  (who keeps it alive: the bestiary's man who revives his robots), and a second machine villain splits the endings unless the
+  Swarm is the thing that makes RESPECT (letting the custodial one live) matter.
