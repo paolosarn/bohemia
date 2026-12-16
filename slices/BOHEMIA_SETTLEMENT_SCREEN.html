@@ -3756,13 +3756,16 @@ var HF_GRADE_OFF = false;   /* the gate's proof only: the tint switched off, as 
 window.__HOME_GRADE_OFF = function(v){ HF_GRADE_OFF = !!v; HFL = typeof WeakMap === 'function' ? new WeakMap() : null; HFG = typeof WeakMap === 'function' ? new WeakMap() : null; HF.dirty = true; return HF_GRADE_OFF; };
 function hfGradePx(c, mode, lift){ var x = c.getContext('2d'), w = c.width, h = c.height; if(!w || !h || HF_GRADE_OFF) return c; var D;
   try{ D = x.getImageData(0, 0, w, h); }catch(e){ return c; }
-  var a = D.data, n = a.length, L = lift == null ? 1 : lift;
+  hfGradeArr(D.data, mode, lift);
+  x.putImageData(D, 0, 0); return c; }
+/* the grade itself, on pixels in hand (SLOP HUNT TOWNS 12/16: his signs are built as pixels and graded before they ever touch a canvas, one write, no read back) */
+function hfGradeArr(a, mode, lift){ if(HF_GRADE_OFF) return a; var n = a.length, L = lift == null ? 1 : lift;
   if(mode === 'ir'){ for(var i = 0; i < n; i += 4){ if(!a[i + 3]) continue; var Y = (0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2]) * L; Y = Y < 0 ? 0 : Y > 255 ? 255 : Y;
       a[i] = Y * 0.86; a[i + 1] = Y; a[i + 2] = Y * 0.84; } }
   else { for(var j = 0; j < n; j += 4){ if(!a[j + 3]) continue; var r = a[j], g = a[j + 1], b = a[j + 2], Y2 = 0.299 * r + 0.587 * g + 0.114 * b, I = (0.596 * r - 0.274 * g - 0.322 * b) * 0.8, Q = (0.211 * r - 0.523 * g + 0.312 * b) * 0.8;
       var R = (Y2 + 0.956 * I + 0.621 * Q) * 1.04, G = (Y2 - 0.272 * I - 0.647 * Q), B2 = (Y2 - 1.106 * I + 1.703 * Q) * 0.9;
       a[j] = R * 0.92 + 9; a[j + 1] = G * 0.92 + 9; a[j + 2] = B2 * 0.92 + 9; } }
-  x.putImageData(D, 0, 0); return c; }
+  return a; }
 window.__HOME_GRADE_IN_PIXELS = true;   /* read hook: the people's tint is the pixels', never the canvas filter's */
 /* read hook for the gate: the light the camera sees by, and by night how many pixels of the frame carry any colour off the infrared */
 window.__HOME_LIGHT = function(){ var o = { night: hfNight(), dayPics: !!hfDayPics(), plate: HF.plateSrc || null, irPasses: HF.irPasses | 0, irMs: +(HF.irMs || 0).toFixed(1), dayPieces: (HF.drawn && HF.drawn.dayPieces) | 0 };
@@ -3864,7 +3867,7 @@ function homeFeedRank(g, t, n, b, DRAWN){ if(!S.home || !S.home.ranks) return; v
   if(rk >= 2){ lamp(x1); crates(x0 + 1, rk >= 3 ? 6 : 3); }
   if(rk >= 3){ lamp(x0); flag(x1 - 4); }
   g.restore();
-  if(rk >= 2){ var pc = hfPlate(rk === 2 ? 'II' : 'III', 4); hfBlit(g, pc, Math.round(x1 - pc.width / 2), Math.round(fy - mh * 1.7 - pc.height - 1.5)); }   /* its rank on a small plate hung under the lamp's head; going up, the tape says it */
+  if(rk >= 2){ var pc = hfPlate(rk === 2 ? 'II' : 'III', 4, 'hung'); hfBlit(g, pc, Math.round(x1 - pc.width / 2), Math.round(fy - mh * 1.7 - pc.height - 1.5)); }   /* its rank on a small plate hung under the lamp's head; going up, the tape says it */
   DRAWN.ranks = DRAWN.ranks || {}; DRAWN.ranks[t.id] = { rank: rk, up: !!o.up, lot: n, lamps: rk >= 3 ? 2 : rk >= 2 ? 1 : 0, flag: rk >= 3, at: [Math.round(x0), Math.round(fy)] }; }
 /* the hoard (rule 568): battery crates by the gate, a cardboard sign with whose it was, until he takes it home */
 function homeFeedHoard(g, T, DRAWN){ var H = S.home && S.home.hoard; if(!H || !H.length) return; var fr = homeFeedRows().front || []; if(fr.length < 2) return;
@@ -3875,7 +3878,7 @@ function homeFeedHoard(g, T, DRAWN){ var H = S.home && S.home.hoard; if(!H || !H
     g.fillStyle = night ? '#6f7d6c' : '#3f4a3a'; g.fillRect(Math.round(cx * K), Math.round(cy * K), Math.round(3.1 * K), Math.round(2.6 * K));
     g.fillStyle = night ? '#d4dfcc' : '#c9a227'; g.fillRect(Math.round(cx * K), Math.round((cy + .9) * K), Math.round(3.1 * K), Math.max(1, Math.round(.5 * K))); }   /* a band round each: batteries, by the crate */
   g.restore();
-  var pc = hfPlate(String(H[0].from || 'HOARD').toUpperCase(), 10); hfBlit(g, pc, Math.round(gx - 1), Math.round(gy - 6 - pc.height));
+  var pc = hfPlate(String(H[0].from || 'HOARD').toUpperCase(), 10, 'card'); hfBlit(g, pc, Math.round(gx - 1), Math.round(gy - 6 - pc.height));
   DRAWN.hoard = { crates: n, from: H[0].from, at: [Math.round(gx), Math.round(gy)] }; }
 function homeFeedGround(n){ var G = HF.M && HF.M.ground_px && HF.fit ? HF.M.ground_px[HF.cam + '_' + HF.fit.sh] : null; return G ? (n == null ? G : G[n] || null) : null; }
 function hfInPoly(P, x, y){ var c = false; for(var i = 0, j = P.length - 1; i < P.length; j = i++){ var a = P[i], b = P[j]; if((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
@@ -4300,12 +4303,35 @@ function hfText(g, s, x, y, col){ g.fillStyle = col; for(var i = 0; i < s.length
 function hfWrap(s, per){ var W = String(s).split(' '), out = [], cur = ''; W.forEach(function(w){ if(!cur) cur = w; else if((cur + ' ' + w).length <= per) cur += ' ' + w; else { out.push(cur); cur = w; } }); if(cur) out.push(cur);
   return out.length > 2 ? [out[0], out.slice(1).join(' ')] : out; }
 var HF_PLATES = {};
-function hfPlate(text, per){ var key = per + '|' + text; if(HF_PLATES[key]) return HF_PLATES[key];
-  var L = hfWrap(text, per), n = Math.max.apply(null, L.map(hfTw).concat([3])), w = n + 4, h = L.length * 6 + 3, P = 3;
-  var c = document.createElement('canvas'); c.width = w; c.height = h + P; var g = c.getContext('2d');
-  g.fillStyle = '#0d120e'; g.fillRect(2, h, 1, P); g.fillRect(w - 3, h, 1, P);   /* its two posts */
-  g.fillStyle = '#56655a'; g.fillRect(0, 0, w, h); g.fillStyle = '#182019'; g.fillRect(1, 1, w - 2, h - 2);   /* the board, its edge catching the sodium */
-  L.forEach(function(l, i){ hfText(g, l, 2 + Math.round((n - hfTw(l)) / 2), 2 + i * 6, '#d9e2cf'); });
+/* SLOP HUNT TOWNS 12/16 (ask row 1226; rule 634, Paolo 12/13: 'You can't just fucking put like a black sign with a black stick underneath
+   and call it a day'): his place's name at its gate and every sign he paints were exactly that, a dark green box on two black sticks with
+   crisp mint letters, drawn after the camera's grade, so by day a screen label glued on the sepia tape and by night the same black box.
+   Now a thing a crew would put up: a weathered plywood board nailed to two wooden posts (their tops over it, their feet in the ground,
+   the board's top edge caught by the light above), his words spray-painted on in black with a drip and a little overspray, then run
+   through the camera's own grade like every person and piece: tan on the day tape, and by night plywood reflects infrared and glows pale
+   while carbon-black paint stays dark (the letters read, the box is gone). Made once per words, per light. */
+function hfPlate(text, per, kind){ kind = kind || 'post'; var md = hfNight() ? 'ir' : 'day', key = per + '|' + kind + '|' + md + '|' + text; if(HF_PLATES[key]) return HF_PLATES[key];
+  var L = hfWrap(text, per), n = Math.max.apply(null, L.map(hfTw).concat([3])), w = n + 6, h = L.length * 6 + 3, P = kind === 'post' ? 3 : 0, Y0 = kind === 'card' ? 1 : 2;   /* Y0: a post's top or the wires, then the board's top edge */
+  var c = document.createElement('canvas'); c.width = w; c.height = Y0 + h + P; var g = c.getContext('2d'), ID = g.createImageData(w, Y0 + h + P), A = ID.data;
+  var sd = 7; for(var q = 0; q < text.length; q++) sd = (sd * 31 + text.charCodeAt(q)) >>> 0; var rnd = function(){ sd = (sd * 1103515245 + 12345) >>> 0; return (sd >>> 8) / 16777216; };
+  var px = function(x, y, r, gg, b){ var o = (y * w + x) * 4; A[o] = r; A[o + 1] = gg; A[o + 2] = b; A[o + 3] = 255; };   /* into the pixels in hand (clamped by the array) */
+  if(kind === 'post') [1, w - 3].forEach(function(x){ for(var y = 0; y < Y0 + h + P; y++){ var sh = y >= Y0 + h ? -14 : 0; px(x, y, 138 + sh, 112 + sh, 80 + sh); px(x + 1, y, 104 + sh, 84 + sh, 60 + sh); } });   /* two 4x4 posts, lit on one side */
+  if(kind === 'hung') [1, w - 2].forEach(function(x){ px(x, 0, 74, 72, 68); });   /* hung by two wires */
+  var base = kind === 'card' ? [164, 132, 90] : [164, 143, 112];   /* plywood; the hoard's is a flap of cardboard box */
+  for(var y = 0; y < h; y++){ var row = (rnd() - .5) * (kind === 'card' ? 6 : 14); for(var x = 0; x < w; x++){   /* the grain runs along the board, rain has darkened its foot */
+    var k = row + (rnd() - .5) * 10 - (x === 0 || x === w - 1 ? 22 : 0) - (y === h - 1 ? 20 : y === h - 2 ? 8 : 0);
+    px(x, Y0 + y, base[0] + k, base[1] + k, base[2] + k); } }
+  for(var x2 = 0; x2 < w; x2++) px(x2, Y0 - 1, base[0] + 18, base[1] + 20, base[2] + 20);   /* the board's top edge, seen from the camera above, catching the light */
+  for(var s = 0; s < Math.max(2, w / 9); s++){ var sx = (rnd() * (w - 2) | 0) + 1, sy = Y0 + h - 1 - (rnd() * 3 | 0); px(sx, sy, 132, 112, 84); if(rnd() < .5) px(sx + 1, sy, 140, 120, 90); }   /* water stains at its foot */
+  var ink = [];   /* his words, sprayed */
+  L.forEach(function(l, i){ var x0 = 3 + Math.round((n - hfTw(l)) / 2), y0 = Y0 + 2 + i * 6, x = x0;
+    for(var ci = 0; ci < l.length; ci++){ var gl = HF_FONT[l.charAt(ci)], gw = hfGw(l.charAt(ci)); if(gl) for(var j = 0; j < gl.length; j++) if(gl.charAt(j) === '1') ink.push([x + (j % gw), y0 + ((j / gw) | 0)]); x += gw + 1; } });
+  var on = {}; ink.forEach(function(p){ on[p[0] + ',' + p[1]] = 1; });
+  ink.forEach(function(p){ if(rnd() < .16){ var o = [[1, 0], [-1, 0], [0, 1], [0, -1]][rnd() * 4 | 0], ox = p[0] + o[0], oy = p[1] + o[1]; if(!on[ox + ',' + oy] && ox > 0 && ox < w - 1 && oy >= Y0 && oy < Y0 + h - 1) px(ox, oy, 120, 104, 82); } });   /* overspray */
+  ink.forEach(function(p){ var d = rnd() * 10 | 0; px(p[0], p[1], 30 + d, 27 + d, 24 + d); });
+  var low = ink.filter(function(p){ return !on[p[0] + ',' + (p[1] + 1)]; }); if(low.length){ var dp = low[rnd() * low.length | 0]; if(dp[1] + 1 < Y0 + h - 1) px(dp[0], dp[1] + 1, 58, 50, 42); }   /* one drip */
+  if(kind === 'post') [1, w - 2].forEach(function(x){ px(x, Y0 + 1, 70, 64, 56); px(x, Y0 + h - 2, 70, 64, 56); });   /* the nails into the posts */
+  hfGradeArr(A, md, md === 'ir' ? .97 : .94); g.putImageData(ID, 0, 0);
   HF_PLATES[key] = c; return c; }
 function homeFeedSign(g, t, b, DRAWN){ if(!homeLookOn()) return; var s = (S.home.look.signs || {})[homeLookKey(t)]; if(!s) return;
   var pc = hfPlate(s, 6), x = Math.round((b[0] + b[2]) / 2 - pc.width / 2), y = Math.round(b[3] + 1 - pc.height);

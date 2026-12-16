@@ -35,8 +35,13 @@
       E2 the real surface, a cold start on the laptop (1920 x 1080) walking into Colorful with the fog on, read every 200 ms for 16 s: the
          hint's plate never up while the town is not drawn or its arrival card is up; the arrival card never up over an undrawn town;
          the town's own top row never on the glass
+   H  HIS PLACE ON HIS CAMERA (finds 17, 18)
+      H1 the source: his place's name at its gate and every sign he paints are a weathered plywood board nailed to two wooden posts, his
+         words sprayed on, run through the camera's own grade (sepia tape by day, pale under infrared by night); never the dark box on
+         two black sticks drawn after the grade; the rank plate hangs on wires, the hoard's sign is cardboard
+      H2 the pictures: no shadow in his camera's near layer is cut to solid black (tools/bohemia_slop_hunt_towns_near_shadows.py --count)
    P  PLANTED: T1 run on the town screen with the stretch dealt again (wait: null) goes red; W1 on the old daughter line, W2 on the old
-      calendar, K1 on the town screen with the kennel's dog unwired, each red
+      calendar, K1 on the town screen with the kennel's dog unwired, H1 on the dark board back, H2 on a black-hole shadow painted in, each red
    Z  nothing threw
    node gates/slop_hunt_towns_gate.js [--static]   (about 60 s; --static skips T3)
    ============================================================================ */
@@ -134,6 +139,24 @@ function noTPose(src) {
   const we = entry(SET, CB);
   ok('E1 the top row away from the first paint, no placeholder words; the arrival and the hint wait for the town', !we.length, we.join('; ') || 'the town page, the crashbox');
 
+  console.log('H  HIS PLACE ON HIS CAMERA');
+  const board = set => { const why = [], m = set.match(/function hfPlate\(text, per, kind\)\{[\s\S]*?HF_PLATES\[key\] = c; return c; \}/);
+    if (!m) return ['no hfPlate(text, per, kind)'];
+    const f = m[0];
+    if (/#182019|#0d120e/.test(f)) why.push('the dark board or the black sticks are back');
+    if (!/var base = kind === 'card' \? \[164, 132, 90\] : \[164, 143, 112\];/.test(f)) why.push('no plywood or cardboard');
+    if (!/if\(kind === 'post'\) \[1, w - 3\]\.forEach/.test(f)) why.push('no wooden posts');
+    if (!/hfGradeArr\(A, md, md === 'ir' \? \.97 : \.94\); g\.putImageData\(ID, 0, 0\);/.test(f)) why.push('not through the camera\'s own grade (a label glued on the tape)');
+    if (!/key = per \+ '\|' \+ kind \+ '\|' \+ md \+ '\|' \+ text/.test(f)) why.push('made once for both lights (the day board under infrared)');
+    if (!/hfPlate\(rk === 2 \? 'II' : 'III', 4, 'hung'\)/.test(set) || !/toUpperCase\(\), 10, 'card'\)/.test(set)) why.push('the rank plate or the hoard\'s cardboard stands on legs');
+    return why; };
+  const wbd = board(SET);
+  ok('H1 his place\'s name and his signs: a plywood board on two wooden posts, his words sprayed on, through the camera\'s grade (no black box on black sticks)', !wbd.length, wbd.join('; ') || 'hfPlate');
+  const { execFileSync: ex } = require('child_process');
+  const NS = 'tools/bohemia_slop_hunt_towns_near_shadows.py';
+  const holes = JSON.parse(ex('python3', [NS, '--count'], { cwd: ROOT }).toString());
+  ok('H2 his camera\'s near layer: no shadow cut to solid black (the palm crown\'s and the light arm\'s shadows were black holes on his lots)', holes.pictures >= 24 && holes.total === 0, holes.total + ' black-hole pixels in ' + holes.pictures + ' pictures' + (holes.total ? ' ' + JSON.stringify(holes.holes).slice(0, 160) : ''));
+
   /* P: the planted red */
   console.log('P  PLANTED');
   const planted = SET.replace(/wait:NO_T_IDLES/, 'wait:null');
@@ -147,6 +170,12 @@ function noTPose(src) {
     ok('P6 a region that went back to the old picture (planted: before and after swapped) goes red on B2', sw.some((e, i) => !(hp[i][0] < 1.5 && hp[i][0] < hp[i][1])), 'swapped ' + sw.length); }
   const CBp = CB.replace("if (a && a.classList.contains('on') && a.offsetWidth > 0) return 'arrive';", '');
   ok('P7 the hint blind to the town\'s arrival goes red on E1', CBp !== CB && entry(SET, CBp).length > 0, entry(SET, CBp)[0]);
+  const SETb = SET.replace("hfGradeArr(A, md, md === 'ir' ? .97 : .94); g.putImageData(ID, 0, 0);", "g.putImageData(ID, 0, 0); g.fillStyle = '#182019'; g.fillRect(1, Y0, w - 2, h - 2);");
+  ok('P8 the dark board back over his words, off the camera\'s grade, goes red on H1', SETb !== SET && board(SETb).length > 0, board(SETb)[0]);
+  { const os = require('os'), src = path.join(ROOT, 'records/target/home_settlement/near_hi_day/cam1_wide_0.png'), dst = path.join(os.tmpdir(), 'slop_towns_planted_near.png');
+    ex('python3', ['-c', 'import sys\nfrom PIL import Image\nim = Image.open(sys.argv[1]).convert("RGBA")\nfor x in range(300, 316):\n    for y in range(300, 314): im.putpixel((x, y), (8, 8, 8, 255) if 302 < x < 313 and 302 < y < 311 else (8, 8, 8, 150))\nim.save(sys.argv[2])', src, dst], { cwd: ROOT });
+    const pl = JSON.parse(ex('python3', [NS, '--count', dst, 'day'], { cwd: ROOT }).toString());
+    ok('P9 a shadow cut to solid black planted in his camera\'s day layer goes red on H2', pl.total > 0, pl.total + ' black-hole pixels found'); }
   const SETk = SET.replace('try{ kennelDogItems(items, s, now); }catch(e){}', '');
   ok('P4 the kennel\'s dog unwired goes red on K1', SETk !== SET && !kennelWired(SETk), 'unwired');
   const SETp = SET.replace("'in ' + (n - d) + ' days'", "'on day ' + n");

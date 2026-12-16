@@ -498,6 +498,21 @@ def _near(bpy, K, P, V, f=0):
     return [o for o in bpy.data.objects if o not in before]
 
 
+SHADOW_MAX = {'day': 112 / 255.0, 'night': 148 / 255.0}
+
+
+def _near_alpha(L, al, day):
+    """SLOP HUNT TOWNS 12/16 (ask row 1226): the near layer's alpha. A THING keeps the crisp two-level cut (255, or 150 at its edge); a
+    SHADOW (the shadow catcher's black: the raw pixel carries no colour) keeps its own strength, never past SHADOW_MAX. MEASURED: the one
+    cut for both made every shadow over half its strength solid black, the palm crown's and the light arm's shadows black holes on his
+    lots by day and by night (tools/bohemia_slop_hunt_towns_near_shadows.py re-cut the shipped pictures by the same rule)"""
+    import numpy as np
+    thing = np.asarray(L)[..., :3].max(-1) > 6
+    cut = np.where(al > 0.5, 255, (al > 0.12) * 150)
+    sh = np.where(al > 0.12, np.minimum(al, SHADOW_MAX['day' if day else 'night']) * 255, 0)
+    return np.where(thing, cut, sh).astype(np.uint8)
+
+
 def near(look='act1'):
     """THE NEAR LAYER, every camera, upright and sideways, three frames: the near set in the full street (the block holding out, its
     ground catching the near things' shadows), the night's light and each camera's infrared ring"""
@@ -744,7 +759,7 @@ def post(look='act1'):
                     L = np.asarray(Image.open(os.path.join(RAW, 'near_cam%d_%s_%d.png' % (cn, sh, f))).convert('RGBA')); al = L[..., 3] / 255.0
                     al = np.where(al > 0.95, al, np.clip(al - E0 - 0.04, 0, 1)); al = np.where(al > 0.12, al, 0.0)
                     q = medium(L[..., :3] * al[..., None], f, look, alpha=al)
-                    o = np.zeros(L.shape[:2] + (4,), np.uint8); o[..., :3] = q; o[..., 3] = np.where(al > 0.5, 255, (al > 0.12) * 150)
+                    o = np.zeros(L.shape[:2] + (4,), np.uint8); o[..., :3] = q; o[..., 3] = _near_alpha(L, al, look == 'day')
                     Image.fromarray(o).save(os.path.join(OUT, 'near', 'cam%d_%s_%d.png' % (cn, sh, f)), optimize=True)
         man['near'] = dict(what=nj['near'], frames=nj['frames'], cams=nj['cams'], lowest_m=nj.get('lowest_m'), ir_w=IR_W)
     for fn in sorted(os.listdir(RAW)):
@@ -909,7 +924,7 @@ def post_hi(look='act1'):
             L = np.asarray(Image.open(os.path.join(RAW, 'near_cam1_%s_%d.png' % (sh, f))).convert('RGBA')); al = L[..., 3] / 255.0
             al = np.where(al > 0.95, al, np.clip(al - E0 - 0.04, 0, 1)); al = np.where(al > 0.12, al, 0.0)
             q = medium(L[..., :3] * al[..., None], f, look, alpha=al)
-            o = np.zeros(L.shape[:2] + (4,), np.uint8); o[..., :3] = q; o[..., 3] = np.where(al > 0.5, 255, (al > 0.12) * 150)
+            o = np.zeros(L.shape[:2] + (4,), np.uint8); o[..., :3] = q; o[..., 3] = _near_alpha(L, al, False)
             Image.fromarray(o).save(os.path.join(OUT, 'near_hi', 'cam1_%s_%d.png' % (sh, f)), optimize=True)
     lo = M['sizes']['tall'][0]
     M['hi'] = dict(sizes=HI_SIZES, scale=round(HI_SIZES['tall'][0] / float(lo), 4), cam=1, plates='plates_hi', near='near_hi', frames=3,
@@ -934,7 +949,7 @@ def post_hi_day(M, kind='block'):
             L = np.asarray(Image.open(os.path.join(RAW, 'near_cam1_%s_%d.png' % (sh, f))).convert('RGBA')); al = L[..., 3] / 255.0
             al = np.where(al > 0.95, al, np.clip(al - E0 - 0.04, 0, 1)); al = np.where(al > 0.12, al, 0.0)
             q = medium(L[..., :3] * al[..., None], f, look, alpha=al)
-            o = np.zeros(L.shape[:2] + (4,), np.uint8); o[..., :3] = q; o[..., 3] = np.where(al > 0.5, 255, (al > 0.12) * 150)
+            o = np.zeros(L.shape[:2] + (4,), np.uint8); o[..., :3] = q; o[..., 3] = _near_alpha(L, al, True)
             Image.fromarray(o).save(os.path.join(OUT, 'near_hi_day', 'cam1_%s_%d.png' % (sh, f)), optimize=True)
     D = M['hi'].setdefault('day', {}); D.update(plates='plates_hi_day', near='near_hi_day', look=look, note=LOOKS[look]['note'])
     with open(os.path.join(OUT, 'manifest.json'), 'w') as fh: json.dump(M, fh, indent=1)
