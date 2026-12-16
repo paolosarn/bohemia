@@ -29853,6 +29853,53 @@ function mapGroundLay(ox,oy,k,under){
 function mapGroundGesture(){ return typeof ZGEST!=='undefined' && !!ZGEST.down; }
 /* the fingers lift: a glass showing a pinch's picture gets its exact paint on the next frame (with no fingers down, a draw is exact) */
 function mapGroundGestureEnd(){ if(MAP_GROUND.fromGesture){ MAP_GROUND.settles=(MAP_GROUND.settles|0)+1; vbDrawSoon(); } }
+/* __THE_GROUND_SCROLLS_UNDER_HIS_FINGER__: a drag's draw, once a frame, in the frame */
+var MAP_HAND_RAF=0;
+function mapHandDraw(){ if(MAP_HAND_RAF) return; MAP_HAND_RAF=requestAnimationFrame(function(){ MAP_HAND_RAF=0; try{ if(typeof MODE!=='undefined'&&MODE==='city') render(); }catch(_e){} }); }
+/* ==== __THE_GROUND_SCROLLS_UNDER_HIS_FINGER__ (MAP ENGINE ONE 12/16/26, VAMILY rule 668, ask rows 1299, 1300; Paolo 12/16: 'its almost
+   like unplayable on my phone rn combat and map so choppy'). MEASURED (tools/bohemia_map_engine_measure.js, his late save, the phone
+   upright at pixel ratio 3, the page's thread 4x): a finger dragging the map got 3.2 frames a second, 316 ms a frame, and 57 in 100 of
+   the page's time was the map's draw, a third of all of it the whole painting laid on the glass again (vbCitySoftDraw). The picture was
+   painted whole on EVERY frame of a drag: the ground's picture slides only while the party walks (mapGroundMoving), and a map standing
+   still keeps no margin, so a drag was 'still' each frame. HOW THE FASTEST MAPS DO IT (records/BOHEMIA_MAP_ENGINE_ONE_RESEARCH_12_16_26.md):
+   a map that pans never paints what it already has; the picture is moved and only the newly exposed edge is drawn (a web map's tiles,
+   a scrolling game's dirty strip). NOW a drag (MAP_GROUND.hand, set by the map's own one-finger pan) copies the picture moved by the camera's step in whole device pixels into a second picture of the same size, and the ground is painted
+   in full, by the same code, under a clip of the strip (or two) that came into the glass: the same pixels a whole paint makes there
+   (the camera moves in whole CSS pixels, so on a whole pixel ratio every texel, road and edge falls on the same device pixel), at the
+   cost of the strip. Taps (CB_DREW) and lamps are what the full paint recorded, as a whole paint records them. A walk keeps its own
+   wide picture (PLUMBER 16's margin, slid for free). A step of half the
+   picture or more, a pixel ratio that is not whole, a pinch (its own picture), the boot and a changed key paint whole, as before.
+   window.__GROUND_REPAINTS_UNDER_THE_HAND = the old way. ==== */
+function mapGroundScroll(ox,oy,key,G,now){
+  var MG=MAP_GROUND;
+  if(MG.scroll===false || window.__GROUND_REPAINTS_UNDER_THE_HAND) return null;
+  if(!MG.cv || !MG.x || MG.key!==key || !(MG.cv.width>0) || !(MG.cv.height>0)) return null;
+  /* his finger only: a walk keeps PLUMBER 16's wide picture that slides for nothing (MEASURED: a walk scrolled from a standing picture,
+     which has no margin, copied the whole glass every frame, 466 ms a frame against 183 on THE MAP CROSSES' walk) */
+  if(!MG.hand) return null;
+  var q=(typeof CV_DPR==='number'&&CV_DPR)||1, W=MG.cv.width, H=MG.cv.height;
+  if(W!==Math.round((CVW+2*MG.M)*q) || H!==Math.round((CVH+2*MG.M)*q)) return null;
+  var fx=(ox-MG.ox)*q, fy=(oy-MG.oy)*q, sx=Math.round(fx), sy=Math.round(fy);
+  if(Math.abs(fx-sx)>1e-6 || Math.abs(fy-sy)>1e-6) return null;
+  if(Math.abs(sx)*2>=W || Math.abs(sy)*2>=H) return null;
+  if(!sx && !sy){ MG.ox=ox; MG.oy=oy; mapGroundBlit(0,0); MG.cb.forEach(function(v,k){ CB_DREW.set(k,v); }); window.__LAMPQ=MG.lamps?MG.lamps.slice():null; MG.reuses++; return { reused:true, M:MG.M }; }
+  if(!MG.cv2) MG.cv2=document.createElement('canvas');
+  if(MG.cv2.width!==W || MG.cv2.height!==H || !MG.x2){ MG.cv2.width=W; MG.cv2.height=H; MG.x2=MG.cv2.getContext('2d'); }
+  var x=MG.x2;
+  x.setTransform(1,0,0,1,0,0); x.globalAlpha=1; x.globalCompositeOperation='source-over'; x.imageSmoothingEnabled=false;
+  x.clearRect(0,0,W,H);
+  x.drawImage(MG.cv, sx + (window.__SCROLL_PLANT_SHIFT ? 3 : 0), sy);   /* the plant: a picture moved three device pixels wrong (THE MAP HOLDS ON HIS PHONE, G2) */
+  x.save();
+  x.beginPath();
+  if(sx>0) x.rect(0,0,sx,H); else if(sx<0) x.rect(W+sx,0,-sx,H);
+  if(sy>0) x.rect(0,0,W,sy); else if(sy<0) x.rect(0,H+sy,W,-sy);
+  x.clip();
+  x.setTransform(q,0,0,q,MG.M*q,MG.M*q);
+  var st={ reused:false, strip:true, M:MG.M, g0:g, ox:ox, oy:oy, key:key, t:MG.t, tw:TW, stripPx:Math.abs(sx)*H+Math.abs(sy)*W };
+  try{ STREETS_JOIN.drew=0; }catch(_e){}
+  g=x;
+  return st;
+}
 /* ==== __THE_STREETS_JOIN__ (RUN [the districts connect on the map], 10/18) ====
    PAOLO 10/18, on the map's card: "the districts are looking like shit, the streets looking like shit,
    doesn't look like shit's connected that smart like it should."
@@ -29989,6 +30036,9 @@ function mapGroundBegin(ox,oy,night,G){
       return rz;
     }
   }
+  /* __THE_GROUND_SCROLLS_UNDER_HIS_FINGER__ (MAP ENGINE ONE 12/16/26, VAMILY rule 668, ask rows 1299, 1300): a drag, or a walk past its
+     margin, moves the picture he already has and paints only the strip that comes into the glass (mapGroundScroll) */
+  if(!__gest && !__boot){ var __sc = mapGroundScroll(ox, oy, key, G, now); if(__sc) return __sc; }
   /* why it is painted fresh, counted, so the next person can see what the cache is losing to ('gesture': a pinch's picture ran out) */
   var why = !MG.cv ? 'first' : __gest ? 'gesture' : MG.key!==key ? 'key' : !mapGroundMoving(G) ? 'still'
           : now-MG.t>=MAP_GROUND_FRESH_MS ? 'age' : 'margin';
@@ -30032,6 +30082,16 @@ function mapGroundBegin(ox,oy,night,G){
 function mapGroundEnd(st){
   var MG=MAP_GROUND;
   g=st.g0;
+  if(st.strip){   /* __THE_GROUND_SCROLLS_UNDER_HIS_FINGER__: the strip's clip let go, and the moved picture is the picture now */
+    try{ MG.x2.restore(); }catch(_e){}
+    var c0=MG.cv, x0=MG.x; MG.cv=MG.cv2; MG.x=MG.x2; MG.cv2=c0; MG.x2=x0;
+    if(!st.done){ MG.key=''; MG.shows=''; MG.broken=(MG.broken||0)+1; MG.cb=new Map(); CB_DREW.forEach(function(v,k){ MG.cb.set(k,v); }); MG.lamps=window.__LAMPQ?window.__LAMPQ.slice():null; mapGroundBlit(0,0); return; }
+    MG.key=st.key; MG.ox=st.ox; MG.oy=st.oy; MG.shows=st.key; MG.fromGesture=false; MG.scrolls=(MG.scrolls|0)+1; MG.stripPx=(MG.stripPx|0)+st.stripPx;
+    MG.cb=new Map(); CB_DREW.forEach(function(v,k){ MG.cb.set(k,v); });
+    MG.lamps=window.__LAMPQ ? window.__LAMPQ.slice() : null;
+    mapGroundBlit(0,0);
+    return;
+  }
   MG.key=st.key; MG.ox=st.ox; MG.oy=st.oy; MG.M=st.M; MG.t=st.t; MG.tw=st.tw; MG.zoomRun=0; MG.builds++;
   MG.shows=st.key; MG.fromGesture=false;   /* THE PINCH MOVES THE PICTURE: what this picture shows (MG.key is blanked when it stops being current) */
   if(!st.done){ MG.key=''; MG.shows=''; MG.broken=(MG.broken||0)+1; }   /* a paint that threw half way is shown once, the way it always was, and never slid */
@@ -33365,6 +33425,12 @@ function vbViewLand(r){
   /* __THE_LAND_WAITS_FOR_THE_NEXT_PAINT__ (PLUMBER 16, below at vbViewAhead): while a route walks, a land that arrives was asked for
      the ground's NEXT paint (where the walk will be); it is laid by that paint, never a whole paint of its own */
   if (vbViewWalking()) { VBV.waited = (VBV.waited | 0) + 1; return; }
+  /* MAP ENGINE ONE __THE_GROUND_SCROLLS_UNDER_HIS_FINGER__: MEASURED (a drag at phone speed, the blanking of the ground trapped): every
+     whole paint under the finger but the first was this land landing for a camera the finger had left, blanking the ground, which
+     asked for the land again: the walk's loop (PLUMBER 16) under the hand. Under the hand a land is laid by the strips that come in
+     (it is drawn at its own camera, so it is the same land wherever it reaches) and the lift paints the map whole once with it.
+     window.__VIEW_LAND_UNDER_THE_HAND = the old way. */
+  if (typeof MAP_GROUND !== 'undefined' && MAP_GROUND.hand && !window.__VIEW_LAND_UNDER_THE_HAND) { VBV.waitedHand = (VBV.waitedHand | 0) + 1; MAP_GROUND.landWaits = true; return; }
   try { if (typeof MODE !== 'undefined' && MODE === 'city') { MAP_GROUND.key = ''; vbDrawSoon(); } } catch (_e) {}   /* __ONE_DRAW_FOR_WHAT_LANDS__ */
 }
 /* __THE_LAND_IS_ASKED_WHERE_HE_IS_GOING__ (PLUMBER 16, 12/5/26, ask row 870, VAMILY rules 480(c), 512(c): EYES 5's cheap laptop
@@ -33400,7 +33466,7 @@ function vbViewDraw(ox, oy){
      painted at the glass's own pixels, the city's detail beside it: MEASURED, at the opening zoom the bake's land was a texel of
      9 px, its ranges diamonds of ~40 px you could count beside a city drawn in full */
   if (!VB_SHARP && !(TW > VB_SHARP_FROM)) return false;   /* __THE_FAR_END_BACK__: off at the far stop */
-  if (typeof MAP_GROUND === 'undefined' || g !== MAP_GROUND.x) return false;
+  if (typeof MAP_GROUND === 'undefined' || (g !== MAP_GROUND.x && !(MAP_GROUND.x2 && g === MAP_GROUND.x2))) return false;   /* MAP ENGINE ONE __THE_GROUND_SCROLLS_UNDER_HIS_FINGER__: and the strip a scroll paints */
   var M = Math.min(220, Math.max(64, Math.ceil(TW * 4)));   /* the ground picture's own margin (mapGroundBegin) */
   if (vbViewWalking() && (MAP_GROUND.paintM | 0) > M) M = MAP_GROUND.paintM | 0;   /* __THE_LAND_IS_ASKED_WHERE_HE_IS_GOING__: a walk's wider margin */
   var ok = !!VBV.cv && VBV.key === vbViewKey();
@@ -49032,6 +49098,7 @@ function render(){ try{ dayDistrictCheck(); }catch(_e){}   /* __DAY_LOOP__ */
   try{ var __P = window.parent; if(__P && __P !== window && __P.CITYFIGHT && __P.NF && __P.NF.frame && (!__P.NF.over || (!window.__MAP_DRAWS_UNDER_THE_END && __P.SPOILS && __P.SPOILS.frame && !__P.SPOILS.left && !__dvd))){ window.__MAP_RESTED = (window.__MAP_RESTED|0) + 1;
     if(!window.__MAP_RESTING){ window.__MAP_RESTING = 1;
       try{ if(MAP_GROUND.cv){ MAP_GROUND.cv.width = 0; MAP_GROUND.cv.height = 0; MAP_GROUND.key = ''; MAP_GROUND.x = null; } }catch(_e){}
+      try{ if(MAP_GROUND.cv2){ MAP_GROUND.cv2.width = 0; MAP_GROUND.cv2.height = 0; MAP_GROUND.x2 = null; } }catch(_e){}   /* MAP ENGINE ONE: the scroll's second picture let go with it */
       try{ if(VBV.cv){ VBV.cv.width = 0; VBV.cv.height = 0; VBV.W = 0; VBV.H = 0; VBV.key = ''; VBV.x = null; } }catch(_e){}
       try{ mapDepthPoolFree(); }catch(_e){} }   /* __THE_MAN_BEHIND_IS_CUT_ON_THE_GPU__: the men's scratches let go too */
     return; } }catch(_e){}
@@ -50413,7 +50480,10 @@ document.getElementById('bikebtn').addEventListener('click',()=>{
       const c=toCv(e);
       if(CB._tapStart)CB._tapMoved+=Math.abs(c.x-lastMid.x)+Math.abs(c.y-lastMid.y);   /* ZOOM-BUILD: a drag is never a tap */
       if(!CB._tapStart||CB._tapMoved>=8){ try{ camLetGo(); }catch(_e){} }   /* __THE_CAMERA_KEEPS_THE_CREW__: a look around by hand lets it go */
-      if(!(typeof streetPanBy==='function'&&streetPanBy(c.x-lastMid.x,c.y-lastMid.y))){ panX+=c.x-lastMid.x; panY+=c.y-lastMid.y; } lastMid=c; clampPan(); render();   /* __THE_MAP_ZOOMS_IN_TO_THE_STREET__ */
+      if(!(typeof streetPanBy==='function'&&streetPanBy(c.x-lastMid.x,c.y-lastMid.y))){ panX+=c.x-lastMid.x; panY+=c.y-lastMid.y; } lastMid=c; clampPan();   /* __THE_MAP_ZOOMS_IN_TO_THE_STREET__ */
+      /* __THE_GROUND_SCROLLS_UNDER_HIS_FINGER__ (MAP ENGINE ONE): his hand is on the map (the ground's picture moves under it), and the
+         drag draws once a frame, in the frame (every move between two frames is in that one draw); the old way drew at every move */
+      if(window.__GROUND_REPAINTS_UNDER_THE_HAND){ render(); } else { MAP_GROUND.hand=true; mapHandDraw(); }
     }
   });
   function up(e){
@@ -50488,6 +50558,8 @@ document.getElementById('bikebtn').addEventListener('click',()=>{
        here would have to guess how long a thumb takes, and would be wrong on a slow
        hand in exactly the way that reads as a dead control. */
     if(pts.size<2){ SEAM_GUARD=false; if(typeof ZGEST!=='undefined' && ZGEST.down){ ZGEST.down=false; mapGroundGestureEnd(); } }   /* THE PINCH MOVES THE PICTURE (mapGroundGestureEnd): the lift owes the exact paint */
+    if(!pts.size && MAP_GROUND.hand){ MAP_GROUND.hand=false; MAP_GROUND.handUp=performance.now();   /* __THE_GROUND_SCROLLS_UNDER_HIS_FINGER__ */
+      if(MAP_GROUND.landWaits){ MAP_GROUND.landWaits=false; MAP_GROUND.key=''; try{ vbDrawSoon(); }catch(_e){} } }   /* a land that waited for the lift: the map whole once, with it */
   }
   cv.addEventListener('pointerup',up);
   cv.addEventListener('pointercancel',up);

@@ -12488,6 +12488,18 @@ GATES = [
      "frames; S1 the same pixels (every face both ways, a worker atlas against the page's: 0 bytes); B1 the same brain (six fights from the "
      "fight's start, old way and new: equal logs to the byte, the new 1.25x as quick); E1. PLANTED (a second boot, every old way armed): A2's "
      "three and B1's speed each red. Record records/BOHEMIA_SPEED_TWO_THE_FIGHT_ON_HIS_PHONE_12_16_26.md. About 9 min (--quick 5)", True),
+    ('THE MAP HOLDS ON HIS PHONE', ['node', 'gates/the_map_holds_on_his_phone_gate.js'],
+     "MAP ENGINE ONE 12/16, VAMILY rule 668 (a) (b) (e), ask rows 1299 and 1300 (Paolo 12/16: 'its almost like unplayable on my phone rn "
+     "combat and map so choppy... this is a phone game first'; 'the graphics be glitching'). His late save, the coordinator's meter "
+     "(tools/bohemia_map_engine_measure.js: the phone upright at pixel ratio 3, the page's thread 4x, the fog off). F1 the map standing and "
+     "dragged hold the floor in records/map_engine_one/ratchet.json (a floor only rises), the JS heap and every canvas alive under theirs; "
+     "G1 a real drag moves the ground's picture (MAP_GROUND.scrolls) and paints it whole at most three times (was every frame); G2 THE SAME "
+     "PICTURE at four zooms: the moved part is the last paint moved pixel for pixel, the strip that came in is the whole paint (a texel's "
+     "float tie at 1 in 200); G3 no plan made under his finger (a new day's plans waiting); G4 a phone card with a read leaves its next "
+     "plan to the gaps; G5 the phone board waits under the drag. PLANTED in the same page, each red: the ground whole under the hand, the "
+     "plans while the map moves, a card that plans at once, the board's tick, a picture moved three pixels wrong. Record "
+     "records/BOHEMIA_MAP_ENGINE_ONE_THE_MAP_HOLDS_ON_HIS_PHONE_12_16_26.md. About 5 min (--profile phone_landscape or widescreen for the "
+     "other glasses)", True),
     ('NO CUSTOM ON HIS SCREEN', ['node', 'gates/no_custom_on_his_screen_gate.js'],
      "CUSTOM ONE 12/15, ask rows 1214 and 1215 (Paolo 12/15 over 'Hey! We're the Church delivery to Custom' from A CARAVANS DRIVER: "
      "'church delivery to custom are you fucking insane' and 'think about all angles this shit happens at with the custom shit'). 'Custom' "
@@ -12767,7 +12779,7 @@ def _drives_a_browser(path, depth):
 # CPU: the thing measured, not the measuring), so one side is about 540 s and the upright half with its plant about 640 s: inside the 600 s
 # cap with 10% to spare on one side and over it on the other. Cut to fit, it would no longer be the walk the rule names. So this one gate
 # file, and only it, gets 900 s; every other gate keeps GATE_CAP, and a hang here still dies at 900 s.
-_CAP_FOR = {'gates/twenty_fights_hold_memory_flat_gate.js': 900, 'gates/two_fights_and_ten_towns_gate.js': 720, 'gates/the_new_builds_the_iphones_way_gate.js': 720, 'gates/a_whole_session_fits_a_cheap_laptop_gate.js': 900, 'gates/the_tab_fits_a_cheap_laptop_gate.js': 1500, 'gates/nothing_waits_with_its_scratch_gate.js': 900, 'gates/the_big_fight_never_crashes_gate.js': 900, 'gates/the_frame_floor_gate.js': 1200, 'gates/the_glass_never_waits_gate.js': 1200, 'gates/the_fight_holds_eighty_gate.js': 1200, 'gates/the_fight_runs_on_his_phone_gate.js': 1200}
+_CAP_FOR = {'gates/twenty_fights_hold_memory_flat_gate.js': 900, 'gates/two_fights_and_ten_towns_gate.js': 720, 'gates/the_new_builds_the_iphones_way_gate.js': 720, 'gates/a_whole_session_fits_a_cheap_laptop_gate.js': 900, 'gates/the_tab_fits_a_cheap_laptop_gate.js': 1500, 'gates/nothing_waits_with_its_scratch_gate.js': 900, 'gates/the_big_fight_never_crashes_gate.js': 900, 'gates/the_frame_floor_gate.js': 1200, 'gates/the_glass_never_waits_gate.js': 1200, 'gates/the_fight_holds_eighty_gate.js': 1200, 'gates/the_fight_runs_on_his_phone_gate.js': 1200, 'gates/the_map_holds_on_his_phone_gate.js': 900}
 
 
 def _cap(argv):

@@ -144,7 +144,7 @@
       SIG = ''; paint();
     });
     /* WORLD [the job tells the truth, in blood] (rule 208(c)): the card wears the job's played danger, red stars and Crashbox blood */
-    try { if (window.BohemiaJobDanger) BohemiaJobDanger.bleed(d, a, a.place); } catch (e) {}
+    try { if (window.BohemiaJobDanger) BohemiaJobDanger.bleed(d, a, a.place, null, true); } catch (e) {}   /* MAP ENGINE ONE __A_CARD_WITH_A_READ_NEVER_WAITS_FOR_THE_NEXT__: soft, a card's last read stands while the next is made */
     return d;
   }
   /* ==== YOUR JOBS, AND A PLAIN WAY TO DROP ONE (UI [the PC playtest: the UI's part] (5), rule 164 item 8, Paolo 10/24 on his PC:
@@ -229,6 +229,16 @@
        map, and the phone shows the camp). So it waits while a camp stands or is being made off a fight (the shell's MAKE CAMP mark, 15 s
        at most); the first tick after the camp is gone paints it. window.__BOARD_UNDER_CAMP = the way it was. */
     if (!paint.__forced && !window.__BOARD_UNDER_CAMP) { try { if (campOver()) { window.__BOARD_CAMP_WAITED = (window.__BOARD_CAMP_WAITED | 0) + 1; return; } } catch (e) {} }
+    /* MAP ENGINE ONE __THE_BOARD_WAITS_WHILE_THE_MAP_MOVES__ (12/16/26, VAMILY rule 668, ask rows 1299, 1300). MEASURED (his late save,
+       the phone upright, CPU 4x, the canvas on a GPU process): this board's once-a-second deal (every place's jobs, their stars and pay)
+       was 1,165 ms of a 13 s drag, about 90 ms a tick, a dropped frame every second under his finger. The two jobs it shows do not change
+       while the map slides under him: while his finger, two fingers or the road move the map it deals at most every 4 s, and the tick after
+       the map stops deals at once. window.__BOARD_TICKS_WHILE_THE_MAP_MOVES = the old way. */
+    if (!paint.__forced && !window.__BOARD_TICKS_WHILE_THE_MAP_MOVES) {
+      var mv = false; try { mv = !!((window.MAP_GROUND && MAP_GROUND.hand) || (typeof ZGEST !== 'undefined' && ZGEST && ZGEST.down) || (typeof TRAVEL !== 'undefined' && TRAVEL && TRAVEL.path && TRAVEL.i < TRAVEL.path.length)); } catch (e) { mv = false; }
+      if (mv && Date.now() - (paint.__at || 0) < 4000) { window.__BOARD_WAITED_FOR_THE_MAP = (window.__BOARD_WAITED_FOR_THE_MAP | 0) + 1; return; }
+      paint.__at = Date.now();
+    }
     paintHeld(list);
     if (!BOX || !BOX.parentNode) {
       BOX = document.createElement('div'); BOX.id = 'bmboard'; BOX.setAttribute('role', 'list'); BOX.setAttribute('aria-label', 'the two best paid jobs in the valley');

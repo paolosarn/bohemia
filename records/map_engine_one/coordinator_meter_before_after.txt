@@ -1,0 +1,12 @@
+BEFORE phone_portrait
+PHONE SPEED (phone_portrait, CPU x4, pixel ratio 3): MAP standing 15.3 fps (worst 586 ms), dragged 6.5 fps (worst 777 ms); FIGHT on AUTO 6.6 fps (worst 495 ms)
+BEFORE phone_landscape
+PHONE SPEED (phone_landscape, CPU x4, pixel ratio 3): MAP standing 3.3 fps (worst 1124 ms), dragged 4.4 fps (worst 1078 ms); FIGHT on AUTO 7.6 fps (worst 298 ms)
+BEFORE widescreen
+PHONE SPEED (widescreen, CPU x4, pixel ratio 1): MAP standing 4.9 fps (worst 773 ms), dragged 4.1 fps (worst 804 ms); FIGHT on AUTO 6.2 fps (worst 389 ms)
+AFTER phone_portrait
+PHONE SPEED (phone_portrait, CPU x4, pixel ratio 3): MAP standing 17.5 fps (worst 413 ms), dragged 8.1 fps (worst 480 ms); FIGHT on AUTO 6.6 fps (worst 331 ms)
+AFTER phone_landscape
+PHONE SPEED (phone_landscape, CPU x4, pixel ratio 3): MAP standing 13.8 fps (worst 604 ms), dragged 6 fps (worst 975 ms); FIGHT on AUTO 7.1 fps (worst 464 ms)
+AFTER widescreen
+PHONE SPEED (widescreen, CPU x4, pixel ratio 1): MAP standing 12.8 fps (worst 964 ms), dragged 6.2 fps (worst 882 ms); FIGHT on AUTO 13.5 fps (worst 246 ms)

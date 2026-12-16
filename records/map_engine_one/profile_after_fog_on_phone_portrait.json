@@ -1,0 +1,1119 @@
+{
+ "profile": "phone_portrait",
+ "cpu": 4,
+ "gpu": "none",
+ "fog": true,
+ "stretches": [
+  {
+   "name": "still",
+   "frames": 74,
+   "fps": 12.3,
+   "median": 33.3,
+   "p95": 283.4,
+   "worst": 1100,
+   "over16": 41,
+   "over33": 21,
+   "over125": 12,
+   "pageMs": 91.3,
+   "busy": 1.09,
+   "heapMB": 74,
+   "canvases": {
+    "n": 176,
+    "mb": 154,
+    "bigMb": 22
+   },
+   "zoom": [
+    {
+     "z": 1,
+     "tw": 18
+    },
+    {
+     "z": 1,
+     "tw": 18
+    }
+   ],
+   "prof": {
+    "totalMs": 6337,
+    "layers": [
+     [
+      "(program)",
+      1744
+     ],
+     [
+      "task planSlice @bohemia_job_danger.js:311",
+      962
+     ],
+     [
+      "renderCity > vbCityDraw > vbCitySoftDraw",
+      536
+     ],
+     [
+      "task im.onload @bohemia_map_houses.js:42",
+      384
+     ],
+     [
+      "(garbage collector)",
+      356
+     ],
+     [
+      "renderCity > vbCityReady > vbCityInput",
+      347
+     ],
+     [
+      "(idle)",
+      204
+     ],
+     [
+      "task paint @bohemia_phone_board.js:214",
+      181
+     ],
+     [
+      "task (anon bohemia_ui_nothing_pops.js:356) > check @bohemia_ui_nothing_pops.js:317",
+      170
+     ],
+     [
+      "renderCity > R.drawRoads > rgBuild",
+      155
+     ],
+     [
+      "task w.onmessage @BOHEMIA_CITY_WORLD.html:32870",
+      150
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:70795) > (anon BOHEMIA_CITY_WORLD.html:32778)",
+      141
+     ],
+     [
+      "renderCity > mapCartDraw > mapCartAsOne",
+      128
+     ],
+     [
+      "task tick @bohemia_phone.js:2872",
+      88
+     ],
+     [
+      "renderCity > draw > draw0",
+      54
+     ],
+     [
+      "renderCity > mapGroundEnd > mapGroundBlit",
+      41
+     ],
+     [
+      "renderCity > mapPersonDraw > mapDepthBlit",
+      39
+     ],
+     [
+      "task hintTick @bohemia_ui_crashbox.js:942",
+      37
+     ],
+     [
+      "task (anon bohemia_ui_crashbox.js:1004) > asideIfCovered @bohemia_ui_crashbox.js:938",
+      26
+     ],
+     [
+      "task tick @bohemia_wound_faces.js:177",
+      22
+     ],
+     [
+      "task loop @BOHEMIA_DEMO.html:22657",
+      22
+     ],
+     [
+      "task (anon bohemia_ui_materials.js:1361) > tbPaint @bohemia_ui_materials.js:1255",
+      21
+     ],
+     [
+      "renderCity > draw > list",
+      20
+     ],
+     [
+      "renderCity > vbCityDraw",
+      20
+     ],
+     [
+      "task tick @bohemia_your_place.js:286",
+      18
+     ],
+     [
+      "renderCity > draw > (anon bohemia_world_state_map.js:229)",
+      17
+     ],
+     [
+      "task tenTick @bohemia_ui_materials.js:3328",
+      16
+     ],
+     [
+      "renderCity > (self)",
+      16
+     ],
+     [
+      "renderCity > PP.draw > (anon bohemia_place_pieces.js:51)",
+      16
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:73584) > paintRead @BOHEMIA_CITY_WORLD.html:73554",
+      15
+     ]
+    ],
+    "self": [
+     [
+      "(program)",
+      1744
+     ],
+     [
+      "restore",
+      536
+     ],
+     [
+      "drawImage",
+      379
+     ],
+     [
+      "(garbage collector)",
+      356
+     ],
+     [
+      "(idle)",
+      204
+     ],
+     [
+      "im.onload @bohemia_map_houses.js:42",
+      202
+     ],
+     [
+      "checkVisibility",
+      157
+     ],
+     [
+      "putImageData",
+      137
+     ],
+     [
+      "getImageData",
+      129
+     ],
+     [
+      "(anon :817)",
+      74
+     ],
+     [
+      "root.cityWalkable @bohemia_world_state_map.js:103",
+      73
+     ],
+     [
+      "vbLandHt @BOHEMIA_CITY_WORLD.html:30454",
+      72
+     ],
+     [
+      "CBinstall.o.at @BOHEMIA_CITY_WORLD.html:15706",
+      55
+     ],
+     [
+      "cityRouteByMinutes @BOHEMIA_CITY_WORLD.html:22840",
+      47
+     ],
+     [
+      "townDoorWalk @BOHEMIA_CITY_WORLD.html:23078",
+      41
+     ],
+     [
+      "(anon :221)",
+      37
+     ],
+     [
+      "houseLanes @BOHEMIA_CITY_WORLD.html:3626",
+      37
+     ],
+     [
+      "fill",
+      35
+     ],
+     [
+      "cityStepMins @BOHEMIA_CITY_WORLD.html:22754",
+      33
+     ],
+     [
+      "vbLanesValley @BOHEMIA_CITY_WORLD.html:31222",
+      33
+     ],
+     [
+      "cityWalkable @bohemia_region.js:266",
+      33
+     ],
+     [
+      "mapDepthLiftOf @BOHEMIA_CITY_WORLD.html:28785",
+      32
+     ],
+     [
+      "between @BOHEMIA_CITY_WORLD.html:61730",
+      29
+     ],
+     [
+      "landTracks @BOHEMIA_CITY_WORLD.html:3571",
+      28
+     ],
+     [
+      "vbNoise @BOHEMIA_CITY_WORLD.html:30131",
+      26
+     ],
+     [
+      "postMessage",
+      25
+     ],
+     [
+      "fromTemplate @bohemia_street_board.js:511",
+      25
+     ],
+     [
+      "getBoundingClientRect",
+      24
+     ],
+     [
+      "regionRoute @bohemia_region.js:301",
+      24
+     ],
+     [
+      "D @BOHEMIA_CITY_WORLD.html:3627",
+      23
+     ]
+    ]
+   }
+  },
+  {
+   "name": "drag",
+   "frames": 63,
+   "fps": 8.6,
+   "median": 66.7,
+   "p95": 266.7,
+   "worst": 317,
+   "over16": 52,
+   "over33": 40,
+   "over125": 27,
+   "pageMs": 122.1,
+   "busy": 1.04,
+   "heapMB": 94,
+   "canvases": {
+    "n": 190,
+    "mb": 154,
+    "bigMb": 22
+   },
+   "zoom": [
+    {
+     "z": 1,
+     "tw": 18
+    },
+    {
+     "z": 1,
+     "tw": 18
+    }
+   ],
+   "prof": {
+    "totalMs": 7457,
+    "layers": [
+     [
+      "(program)",
+      2755
+     ],
+     [
+      "renderCity > mapCartDraw > mapCartAsOne",
+      1167
+     ],
+     [
+      "renderCity > vbCityDraw > vbCitySoftDraw",
+      514
+     ],
+     [
+      "renderCity > mapPersonDraw > mapDepthBlit",
+      345
+     ],
+     [
+      "(idle)",
+      326
+     ],
+     [
+      "task paint @bohemia_phone_board.js:214",
+      233
+     ],
+     [
+      "task planSlice @bohemia_job_danger.js:311",
+      208
+     ],
+     [
+      "renderCity > mapGroundEnd > mapGroundBlit",
+      117
+     ],
+     [
+      "task tick @bohemia_your_place.js:286",
+      110
+     ],
+     [
+      "task tick @bohemia_phone.js:2872",
+      99
+     ],
+     [
+      "renderCity > draw > list",
+      94
+     ],
+     [
+      "renderCity > mapCompanyPass > mapCompanyDraw",
+      92
+     ],
+     [
+      "renderCity > draw > (anon bohemia_world_state_map.js:229)",
+      83
+     ],
+     [
+      "renderCity > PP.draw > (anon bohemia_place_pieces.js:51)",
+      71
+     ],
+     [
+      "renderCity > mapDepthBlit > drawImage",
+      55
+     ],
+     [
+      "renderCity > mapPlatesDraw > mapPlatesDraw",
+      52
+     ],
+     [
+      "renderCity > draw > rumours",
+      45
+     ],
+     [
+      "renderCity > (self)",
+      41
+     ],
+     [
+      "task (anon bohemia_ui_materials.js:1361) > tbPaint @bohemia_ui_materials.js:1255",
+      37
+     ],
+     [
+      "renderCity > R.drawRoads > (anon bohemia_region.js:510)",
+      34
+     ],
+     [
+      "(garbage collector)",
+      33
+     ],
+     [
+      "task scan @bohemia_motion.js:2288",
+      31
+     ],
+     [
+      "task beat @BOHEMIA_CITY_WORLD.html:72391",
+      30
+     ],
+     [
+      "renderCity > mapPlatesDraw > homeLabel",
+      29
+     ],
+     [
+      "renderCity > draw > draw0",
+      29
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:32847) > vbRest @BOHEMIA_CITY_WORLD.html:32836",
+      24
+     ],
+     [
+      "renderCity > mapDepthBlit > getImageData",
+      23
+     ],
+     [
+      "task pulse @BOHEMIA_CITY_WORLD.html:72061",
+      20
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:73584) > paintRead @BOHEMIA_CITY_WORLD.html:73554",
+      19
+     ],
+     [
+      "renderCity > window.mapNamesLate > window.mapNamesLate",
+      19
+     ]
+    ],
+    "self": [
+     [
+      "(program)",
+      2755
+     ],
+     [
+      "drawImage",
+      1503
+     ],
+     [
+      "restore",
+      517
+     ],
+     [
+      "fill",
+      337
+     ],
+     [
+      "(idle)",
+      326
+     ],
+     [
+      "getBoundingClientRect",
+      53
+     ],
+     [
+      "querySelector",
+      49
+     ],
+     [
+      "company @bohemia_origin_start.js:143",
+      44
+     ],
+     [
+      "(anon BOHEMIA_DEMO.html:14352) @BOHEMIA_DEMO.html:14352",
+      37
+     ],
+     [
+      "crewSig @bohemia_job_danger.js:272",
+      37
+     ],
+     [
+      "bandAt @bohemia_wild_bands.js:107",
+      36
+     ],
+     [
+      "(anon bohemia_region.js:510) @bohemia_region.js:510",
+      34
+     ],
+     [
+      "(garbage collector)",
+      33
+     ],
+     [
+      "(anon bohemia_wild_bands.js:116) @bohemia_wild_bands.js:116",
+      31
+     ],
+     [
+      "get @bohemia_condition.js:87",
+      30
+     ],
+     [
+      "renderCity @BOHEMIA_CITY_WORLD.html:33619",
+      29
+     ],
+     [
+      "between @BOHEMIA_CITY_WORLD.html:61730",
+      26
+     ],
+     [
+      "getImageData",
+      26
+     ],
+     [
+      "(anon BOHEMIA_CITY_WORLD.html:32843) @BOHEMIA_CITY_WORLD.html:32843",
+      24
+     ],
+     [
+      "getItem",
+      23
+     ],
+     [
+      "getElementById",
+      21
+     ],
+     [
+      "mapTierOf @BOHEMIA_CITY_WORLD.html:27213",
+      20
+     ],
+     [
+      "(anon bohemia_street_board.js:777) @bohemia_street_board.js:777",
+      18
+     ],
+     [
+      "clearRect",
+      18
+     ],
+     [
+      "sync @bohemia_bosses.js:102",
+      17
+     ],
+     [
+      "save @BOHEMIA_CITY_WORLD.html:72234",
+      16
+     ],
+     [
+      "mapDepthBlit @BOHEMIA_CITY_WORLD.html:28903",
+      15
+     ],
+     [
+      "postMessage",
+      15
+     ],
+     [
+      "(anon :221)",
+      14
+     ],
+     [
+      "canon @bohemia_condition.js:97",
+      14
+     ]
+    ]
+   }
+  },
+  {
+   "name": "pinch",
+   "frames": 52,
+   "fps": 4.7,
+   "median": 283.3,
+   "p95": 483.3,
+   "worst": 567,
+   "over16": 43,
+   "over33": 39,
+   "over125": 34,
+   "pageMs": 225.6,
+   "busy": 1.03,
+   "heapMB": 98,
+   "canvases": {
+    "n": 203,
+    "mb": 155,
+    "bigMb": 22
+   },
+   "zoom": [
+    {
+     "z": 1,
+     "tw": 18
+    },
+    {
+     "z": 0.3,
+     "tw": 5.4
+    }
+   ],
+   "prof": {
+    "totalMs": 11587,
+    "layers": [
+     [
+      "(program)",
+      3142
+     ],
+     [
+      "renderCity > mapCartDraw > mapCartAsOne",
+      1468
+     ],
+     [
+      "renderCity > save",
+      1238
+     ],
+     [
+      "renderCity > mapGroundEnd > mapGroundBlit",
+      683
+     ],
+     [
+      "task paint @bohemia_phone_board.js:214",
+      562
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:70795) > (anon BOHEMIA_CITY_WORLD.html:34683)",
+      477
+     ],
+     [
+      "(idle)",
+      473
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:70795) > (anon BOHEMIA_CITY_WORLD.html:32778)",
+      439
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:70799) > root.ONE_RENDER.post @bohemia_the_real_fog.js:166",
+      382
+     ],
+     [
+      "task planSlice @bohemia_job_danger.js:311",
+      222
+     ],
+     [
+      "renderCity > draw > (anon bohemia_world_state_map.js:229)",
+      189
+     ],
+     [
+      "renderCity > mapPersonDraw > mapDepthBlit",
+      146
+     ],
+     [
+      "task tick @bohemia_phone.js:2872",
+      137
+     ],
+     [
+      "renderCity > mapCompanyPass > mapCompanyDraw",
+      114
+     ],
+     [
+      "renderCity > draw > list",
+      113
+     ],
+     [
+      "renderCity > draw > draw0",
+      79
+     ],
+     [
+      "task tick @bohemia_your_place.js:286",
+      78
+     ],
+     [
+      "renderCity > PP.draw > (anon bohemia_place_pieces.js:51)",
+      74
+     ],
+     [
+      "renderCity > (self)",
+      73
+     ],
+     [
+      "task (anon bohemia_ui_nothing_pops.js:356) > check @bohemia_ui_nothing_pops.js:317",
+      64
+     ],
+     [
+      "task tenTick @bohemia_ui_materials.js:3328",
+      61
+     ],
+     [
+      "renderCity > mapPlatesDraw > mapPlatesDraw",
+      59
+     ],
+     [
+      "task (anon bohemia_ui_materials.js:1361) > tbPaint @bohemia_ui_materials.js:1255",
+      50
+     ],
+     [
+      "renderCity > mapDepthBlit > drawImage",
+      48
+     ],
+     [
+      "renderCity > mapNamesBegin > getBoundingClientRect",
+      41
+     ],
+     [
+      "renderCity > mapDepthBlit",
+      38
+     ],
+     [
+      "task pulse @BOHEMIA_CITY_WORLD.html:72061",
+      38
+     ],
+     [
+      "(garbage collector)",
+      36
+     ],
+     [
+      "task (anon bohemia_ui_no_scroll.js:949) > plant @bohemia_ui_no_scroll.js:914",
+      35
+     ],
+     [
+      "task (anon bohemia_phone.js:2315) > stripPaint @bohemia_phone.js:2288",
+      32
+     ]
+    ],
+    "self": [
+     [
+      "drawImage",
+      3667
+     ],
+     [
+      "(program)",
+      3142
+     ],
+     [
+      "save",
+      1245
+     ],
+     [
+      "(idle)",
+      473
+     ],
+     [
+      "fill",
+      168
+     ],
+     [
+      "getBoundingClientRect",
+      122
+     ],
+     [
+      "between @BOHEMIA_CITY_WORLD.html:61730",
+      100
+     ],
+     [
+      "crewSig @bohemia_job_danger.js:272",
+      85
+     ],
+     [
+      "mapDepthBlit @BOHEMIA_CITY_WORLD.html:28903",
+      75
+     ],
+     [
+      "(anon BOHEMIA_DEMO.html:14352) @BOHEMIA_DEMO.html:14352",
+      50
+     ],
+     [
+      "renderCity @BOHEMIA_CITY_WORLD.html:33619",
+      50
+     ],
+     [
+      "querySelector",
+      50
+     ],
+     [
+      "get @bohemia_condition.js:87",
+      48
+     ],
+     [
+      "bandAt @bohemia_wild_bands.js:107",
+      46
+     ],
+     [
+      "checkVisibility",
+      45
+     ],
+     [
+      "company @bohemia_origin_start.js:143",
+      42
+     ],
+     [
+      "(garbage collector)",
+      36
+     ],
+     [
+      "visit @bohemia_ui_no_scroll.js:915",
+      35
+     ],
+     [
+      "putImageData",
+      34
+     ],
+     [
+      "getImageData",
+      33
+     ],
+     [
+      "getItem",
+      29
+     ],
+     [
+      "get clientHeight",
+      25
+     ],
+     [
+      "mapDepthCoversRow @BOHEMIA_CITY_WORLD.html:28725",
+      25
+     ],
+     [
+      "fromTemplate @bohemia_street_board.js:511",
+      24
+     ],
+     [
+      "company @bohemia_hire_lock.js:127",
+      24
+     ],
+     [
+      "roadsJoin @bohemia_street_board.js:800",
+      24
+     ],
+     [
+      "townHidden @BOHEMIA_SETTLEMENT_SCREEN.ht:7162",
+      23
+     ],
+     [
+      "raw @BOHEMIA_CITY_WORLD.html:9906",
+      23
+     ],
+     [
+      "mapDepthMask @BOHEMIA_CITY_WORLD.html:28821",
+      23
+     ],
+     [
+      "renderCity @bohemia_region.js:540",
+      23
+     ]
+    ]
+   }
+  },
+  {
+   "name": "travel",
+   "frames": 16,
+   "fps": 2.6,
+   "median": 366.7,
+   "p95": 716.7,
+   "worst": 717,
+   "over16": 16,
+   "over33": 15,
+   "over125": 14,
+   "pageMs": 465.2,
+   "busy": 1.12,
+   "heapMB": 108,
+   "canvases": {
+    "n": 233,
+    "mb": 186,
+    "bigMb": 22.5
+   },
+   "zoom": [
+    {
+     "z": 1,
+     "tw": 18
+    },
+    {
+     "z": 1,
+     "tw": 18
+    }
+   ],
+   "prof": {
+    "totalMs": 7073,
+    "layers": [
+     [
+      "(program)",
+      1355
+     ],
+     [
+      "renderCity > mapCartDraw > mapCartAsOne",
+      896
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:70795) > (anon BOHEMIA_CITY_WORLD.html:27036)",
+      672
+     ],
+     [
+      "renderCity > vbCityDraw > vbCitySoftDraw",
+      634
+     ],
+     [
+      "task paint @bohemia_phone_board.js:214",
+      292
+     ],
+     [
+      "(idle)",
+      281
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:22427) > ONE.soon @BOHEMIA_CITY_WORLD.html:70800",
+      279
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:22501) > ONE.soon @BOHEMIA_CITY_WORLD.html:70800",
+      270
+     ],
+     [
+      "task tick @bohemia_phone.js:2872",
+      182
+     ],
+     [
+      "renderCity > mapPersonDraw > mapDepthBlit",
+      173
+     ],
+     [
+      "task (anon bohemia_ui_nothing_pops.js:356) > check @bohemia_ui_nothing_pops.js:317",
+      156
+     ],
+     [
+      "task w.onmessage @BOHEMIA_CITY_WORLD.html:32870",
+      145
+     ],
+     [
+      "renderCity > R.drawRoads > rgBuild",
+      104
+     ],
+     [
+      "task w.onmessage @BOHEMIA_CITY_WORLD.html:32826",
+      97
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:70795) > (anon BOHEMIA_CITY_WORLD.html:28581)",
+      92
+     ],
+     [
+      "task (anon bohemia_ui_materials.js:1361) > tbPaint @bohemia_ui_materials.js:1255",
+      90
+     ],
+     [
+      "renderCity > townPlateNews > townNewSince",
+      83
+     ],
+     [
+      "renderCity > draw > list",
+      80
+     ],
+     [
+      "renderCity > (self)",
+      77
+     ],
+     [
+      "renderCity > draw > draw0",
+      70
+     ],
+     [
+      "renderCity > mapGroundEnd > mapGroundBlit",
+      64
+     ],
+     [
+      "renderCity > mapGroundBegin > setTransform",
+      61
+     ],
+     [
+      "renderCity > draw > (anon bohemia_world_state_map.js:229)",
+      50
+     ],
+     [
+      "renderCity > mapCompanyPass > mapCompanyDraw",
+      48
+     ],
+     [
+      "(garbage collector)",
+      35
+     ],
+     [
+      "renderCity > mapDepthBlit",
+      34
+     ],
+     [
+      "renderCity > mapPlatesDraw > mapPlatesDraw",
+      29
+     ],
+     [
+      "task tick @bohemia_your_place.js:286",
+      28
+     ],
+     [
+      "renderCity > qlineFit",
+      27
+     ],
+     [
+      "task tenTick @bohemia_ui_materials.js:3328",
+      24
+     ]
+    ],
+    "self": [
+     [
+      "drawImage",
+      1471
+     ],
+     [
+      "(program)",
+      1355
+     ],
+     [
+      "restore",
+      636
+     ],
+     [
+      "fill",
+      511
+     ],
+     [
+      "(idle)",
+      281
+     ],
+     [
+      "putImageData",
+      232
+     ],
+     [
+      "getBoundingClientRect",
+      213
+     ],
+     [
+      "checkVisibility",
+      139
+     ],
+     [
+      "bandAt @bohemia_wild_bands.js:107",
+      81
+     ],
+     [
+      "setTransform",
+      65
+     ],
+     [
+      "between @BOHEMIA_CITY_WORLD.html:61730",
+      59
+     ],
+     [
+      "renderCity @BOHEMIA_CITY_WORLD.html:33619",
+      58
+     ],
+     [
+      "get @bohemia_condition.js:87",
+      54
+     ],
+     [
+      "vbLandHt @BOHEMIA_CITY_WORLD.html:30454",
+      52
+     ],
+     [
+      "list @bohemia_wild_bands.js:113",
+      46
+     ],
+     [
+      "mapDepthBlit @BOHEMIA_CITY_WORLD.html:28903",
+      44
+     ],
+     [
+      "company @bohemia_origin_start.js:143",
+      39
+     ],
+     [
+      "crewSig @bohemia_job_danger.js:272",
+      39
+     ],
+     [
+      "hash @bohemia_wild_bands.js:30",
+      37
+     ],
+     [
+      "(garbage collector)",
+      35
+     ],
+     [
+      "density @bohemia_towns.js:366",
+      35
+     ],
+     [
+      "CBinstall.o.at @BOHEMIA_CITY_WORLD.html:15706",
+      30
+     ],
+     [
+      "paintRead @BOHEMIA_CITY_WORLD.html:73554",
+      28
+     ],
+     [
+      "qlineFit @BOHEMIA_CITY_WORLD.html:51415",
+      27
+     ],
+     [
+      "(anon BOHEMIA_DEMO.html:14352) @BOHEMIA_DEMO.html:14352",
+      26
+     ],
+     [
+      "getItem",
+      25
+     ],
+     [
+      "mapTierOf @BOHEMIA_CITY_WORLD.html:27213",
+      25
+     ],
+     [
+      "company @bohemia_hire_lock.js:127",
+      25
+     ],
+     [
+      "mapDepthLiftOf @BOHEMIA_CITY_WORLD.html:28785",
+      25
+     ],
+     [
+      "posAt @bohemia_wild_bands.js:155",
+      23
+     ]
+    ]
+   }
+  }
+ ],
+ "errs": [],
+ "dpr": 3,
+ "viewport": {
+  "width": 390,
+  "height": 844
+ },
+ "townOpenAtStart": false
+}
