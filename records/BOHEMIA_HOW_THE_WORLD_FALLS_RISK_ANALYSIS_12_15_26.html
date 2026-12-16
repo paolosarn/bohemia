@@ -19,7 +19,7 @@ p{margin:0 0 12px;max-width:68ch}
 .stage svg{position:absolute;inset:auto 0 0 0;width:100%;height:60%}
 .row{position:absolute;left:0;right:12%;bottom:14%;display:flex;gap:clamp(4px,1.2vw,12px);align-items:flex-end;height:70%}
 .dom{flex:1;height:100%;max-width:70px;border:0;padding:0;cursor:pointer;background:none;transform-origin:100% 100%;transition:transform .45s cubic-bezier(.5,0,.75,0)}
-.dom.down{transform:rotate(64deg)}
+.dom.down{transform:rotate(64deg);pointer-events:none}
 .face{height:100%;border-radius:7px;background:linear-gradient(100deg,var(--bone),var(--bone2));box-shadow:inset -4px 0 0 rgba(0,0,0,.18),6px 8px 0 rgba(0,0,0,.35);display:grid;grid-template-rows:1fr 2px auto;overflow:hidden}
 .face b{writing-mode:vertical-rl;transform:rotate(180deg);font:800 clamp(11px,1.6vw,15px)/1 Inter,sans-serif;color:#2a1410;margin:auto;letter-spacing:.02em}
 .face i{background:#2a1410;opacity:.6}
@@ -65,7 +65,7 @@ button.b.go{background:var(--red);border-color:var(--red);color:#1a0806}
 <section class="band hero">
  <div class="wrap">
   <h1>How the world falls</h1>
-  <p class="lede">Your crash, tested against real numbers. Every link is a domino. Tap one, or push the first and watch.</p>
+  <p class="lede">Your crash, in your order: America at war, the AI bubble pops, the wars stop world trade. The first domino already fell for real in 2026. Tap one, or push the rest and watch.</p>
   <div class="stage" aria-label="Eight dominoes standing in a row in the desert at night">
    <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 120 L120 70 L230 105 L360 40 L470 95 L560 60 L700 110 L820 55 L1000 100 L1000 200 L0 200Z" fill="#4a2318"/>
@@ -81,13 +81,13 @@ button.b.go{background:var(--red);border-color:var(--red);color:#1a0806}
 
 <section class="band">
  <div class="wrap">
-  <div class="ctl"><button class="b go" id="push">Push the first one</button><button class="b" id="reset">Stand them up</button></div>
+  <div class="ctl"><button class="b go" id="push">Push the rest</button><button class="b" id="reset">Stand the rest up</button></div>
   <div class="odds">
-   <div><small>If these were separate bad luck</small><strong id="dice">1 in 7</strong></div>
-   <div class="hot"><small>As dominoes, each one pushing the next</small><strong id="dom">1 in 7</strong></div>
+   <div><small>If these were separate bad luck</small><strong id="dice"></strong></div>
+   <div class="hot"><small>As dominoes, each one pushing the next</small><strong id="dom"></strong></div>
   </div>
-  <div class="fact" id="fact"><h3>Tap a domino</h3><p>Each one shows real proof that it can fall, and how much likelier it gets once the one before it has fallen.</p></div>
-  <p class="note">The percentages are my rough guesses for the next ten years, not science. The facts under them are real and sourced at the bottom. The point is the gap between the two numbers: connected systems fail together. That gap is your locked lore, the collapse was "correlated, not coincidental."</p>
+  <div class="fact" id="fact"><h3></h3><p></p></div>
+  <p class="note">The first domino is real: it fell in 2026. The other percentages are my rough guesses for the next ten years, not science. The facts under them are real and sourced at the bottom. The point is the gap between the two numbers: connected systems fail together. That gap is your locked lore, the collapse was "correlated, not coincidental."</p>
  </div>
 </section>
 
@@ -146,6 +146,11 @@ button.b.go{background:var(--red);border-color:var(--red);color:#1a0806}
  <div class="wrap src">
   <h2 style="color:var(--ink)">Sources</h2>
   <ul>
+   <li><a href="https://www.bloomberg.com/news/features/2024-01-09/if-china-invades-taiwan-it-would-cost-world-economy-10-trillion">Bloomberg Economics, the cost of a war over Taiwan (2024)</a></li>
+   <li><a href="https://aljazeera.com/news/2026/3/12/us-military-not-ready-to-escort-oil-ships-through-hormuz-official-says">Al Jazeera, US military “not ready” to escort ships through Hormuz (March 2026)</a></li>
+   <li><a href="https://www.yahoo.com/news/world/articles/more-tankers-refraining-crossing-hormuz-143926708.html">Tankers refraining from crossing Hormuz, oil climbing (2026)</a></li>
+   <li><a href="https://fortune.com/2025/10/07/data-centers-gdp-growth-zero-first-half-2025-jason-furman-harvard-economist/">Fortune on Jason Furman, tech investment and US growth (2025)</a></li>
+   <li><a href="https://www.insurancejournal.com/news/international/2023/12/20/752727.htm">Insurance Journal, Red Sea war-risk cover (2023)</a></li>
    <li><a href="https://www.imf.org/en/blogs/articles/2025/10/01/dollars-share-of-reserves-held-steady-in-second-quarter-when-adjusted-for-fx-moves">IMF, the dollar's share of world reserves (2025 to 2026)</a></li>
    <li><a href="https://www.eia.gov/todayinenergy/detail.php?id=65504">US Energy Information Administration, the Strait of Hormuz (2024)</a></li>
    <li><a href="https://www.coface.com/news-economy-and-insights/houthi-attacks-in-the-red-sea-why-maritime-trade-is-still-not-smooth-sailing">Coface, Red Sea attacks and Suez traffic (2024)</a></li>
@@ -165,26 +170,26 @@ button.b.go{background:var(--red);border-color:var(--red);color:#1a0806}
 <script>
 {
 const D=[
- {k:'DOLLAR',t:'The dollar breaks',a:.15,c:.15,f:'The dollar is about 57% of the money the world keeps in savings (IMF, early 2026), down from about 71% in 2000. America now pays about as much interest on its debt as it spends on its whole military. Every top currency in history lost its crown: Spain’s, the Dutch guilder, Britain’s pound. My guess for a 1970s-size dollar crisis in ten years: 15%.'},
- {k:'AI',t:'The AI bubble pops',a:.40,c:.70,f:'When the internet bubble popped in 2000, tech stocks fell 78%. Today the AI giants pass the same money in a circle: the chip maker pays the AI lab, the AI lab pays the cloud company, the cloud company buys chips. Alone, my guess is 40%. Pushed by a dollar crisis, 70%.'},
- {k:'WAR',t:'War over Taiwan',a:.10,c:.20,f:'A broke, distracted America looks like an open window to its rivals, and that is when they test it. Nearly half of the world’s container ships sail through the Taiwan Strait, and Taiwan makes most of the world’s best chips. Alone 10%, pushed 20%.'},
- {k:'WARS',t:'Two or three wars at once',a:.03,c:.35,f:'In 2024 a panel picked by Congress said America is “not prepared” to fight in more than one place at once. If war one starts, Russia in Europe, Iran in the Gulf or North Korea can move while America is busy. Alone 3%, pushed 35%.'},
- {k:'SHIPS',t:'The ships stop',a:.05,c:.60,f:'One strait, Hormuz, carries about a fifth of all the oil the world uses (US Energy Information Administration, 2024). About 150 attacks on ships in the Red Sea in 2024 cut container traffic through Suez by about 90%. A navy fighting three wars cannot guard every sea. Alone 5%, pushed 60%.'},
- {k:'OIL',t:'Oil and power fail',a:.03,c:.70,f:'America’s emergency oil is about two to three weeks of what it burns. Sri Lanka ran out of dollars in 2022, could not buy fuel, and cut the power for hours every day. Alone 3%, pushed 70%.'},
- {k:'FERTILIZER',t:'Fertilizer stops',a:.02,c:.80,f:'Fertilizer made from natural gas feeds about half of everyone alive (Erisman, 2008). When Sri Lanka stopped using it, its rice crop fell about 40% in one season. Alone 2%, pushed 80%.'},
- {k:'FOOD',t:'Food stops reaching people',a:.02,c:.75,f:'Bengal, 1943: there was food. But war took the ships and money lost its worth. Prices tripled and 2 to 3 million people starved anyway. Alone 2%, pushed 75%.'}
+ {k:'WAR',t:'America is already at war',a:1,c:1,f:'This one fell for real. On February 28, 2026 the US and Israel began strikes on Iran. Ships through the Strait of Hormuz dropped from about 138 a day to 5 or fewer, oil went from about $70 to about $120, and America drained its emergency oil to its lowest level since 1982. The world bent. It did not break. One war is an oil shock you survive.'},
+ {k:'WARS',t:'A second and third war',a:.03,c:.25,f:'In 2024 a panel picked by Congress said America is \u201cnot prepared\u201d to fight in more than one place at once. In March 2026 a US official said the military was \u201cnot ready\u201d to escort oil ships through Hormuz. While America is busy, a war over Taiwan or in Europe gets easier to start. Alone 3%, with one war already on, 25%.'},
+ {k:'CHIPS',t:'Taiwan\u2019s chips stop',a:.05,c:.6,f:'Taiwan makes about 90% of the world\u2019s most advanced chips, the ones every AI data center runs on. Bloomberg Economics put a war over Taiwan at about $10 trillion, a tenth of the whole world\u2019s economy, in year one. Alone 5%, in a second war, 60%.'},
+ {k:'AI',t:'The AI bubble pops',a:.40,c:.8,f:'In early 2025, spending on computers and software made up about 92% of America\u2019s economic growth. When the internet bubble popped in 2000, tech stocks fell 78%. Cut the chips while the AI companies owe for trillion-dollar buildouts, and it pops. Alone 40%, with the chips stopped, 80%.'},
+ {k:'SHIPS',t:'The ships stop everywhere',a:.05,c:.6,f:'One closed strait reroutes. Three at once stops trade: Hormuz, the Taiwan Strait and the Red Sea. Before a shot is fired, insurers price ships out: war cover in the Red Sea went from about 0.1% of a ship\u2019s value per trip to 0.5% to 1%. About 150 Red Sea attacks in 2024 cut container ships through Suez by about 90%. Alone 5%, in three wars, 60%.'},
+ {k:'OIL',t:'Oil and power fail',a:.03,c:.7,f:'America\u2019s emergency oil was already down to about 283 million barrels in 2026, around two weeks of what it burns. Sri Lanka ran out of dollars in 2022, could not buy fuel, and cut the power for hours every day. Alone 3%, with the ships stopped, 70%.'},
+ {k:'DOLLAR',t:'The dollar breaks',a:.15,c:.5,f:'Here is the twist: in a panic the dollar usually goes up first, because everyone runs to it (2008, 2020). It breaks later, when America prints money to pay for the wars and to save the AI giants, and the world stops buying its debt. The dollar is about 57% of the world\u2019s savings (IMF, 2026), down from about 71% in 2000. Alone 15%, after all of the above, 50%.'},
+ {k:'FOOD',t:'Food stops reaching people',a:.02,c:.75,f:'Fertilizer made from gas feeds about half of everyone alive, and when Sri Lanka stopped using it, its rice fell about 40% in one season. Bengal, 1943: there was food, but war took the ships and money lost its worth. 2 to 3 million starved anyway. Alone 2%, at the end of the chain, 75%.'}
 ];
 const row=document.getElementById('row'),fact=document.getElementById('fact'),dice=document.getElementById('dice'),dom=document.getElementById('dom');
 row.innerHTML=D.map((d,i)=>`<button class="dom" id="d${i}" aria-label="${d.t}"><div class="face"><b>${d.k}</b><i></i><span>${Math.round(d.c*100)}%</span></div></button>`).join('');
 const els=[...row.children];
-function one(p){const n=1/p;if(n<1.5)return 'almost sure';let s;if(n>=1e9)s=Math.round(n/1e9)+' billion';else if(n>=1e6)s=Math.round(n/1e6)+' million';else if(n>=1e4)s=Math.round(n/1e3)+',000';else if(n>=100)s=String(Math.round(n/10)*10);else s=String(Math.round(n));return '1 in '+s}
-function show(k){let a=1,c=1;for(let i=0;i<=k;i++){a*=D[i].a;c*=(i?D[i].c:D[i].a)}dice.textContent=one(a);dom.textContent=one(c);const d=D[k];fact.innerHTML='<h3></h3><p></p>';fact.firstChild.textContent=(k+1)+'. '+d.t;fact.lastChild.textContent=d.f;els.forEach((e,i)=>e.classList.toggle('on',i===k))}
+function one(p){if(p>=.999)return 'it already happened';const n=1/p;if(n<1.5)return 'almost sure';let s;if(n>=1e9)s=Math.round(n/1e9)+' billion';else if(n>=1e6)s=Math.round(n/1e6)+' million';else if(n>=1e4)s=Math.round(n/1e3)+',000';else if(n>=100)s=String(Math.round(n/10)*10);else s=String(Math.round(n));return '1 in '+s}
+function show(k){let a=1,c=1;for(let i=0;i<=k;i++){a*=D[i].a;c*=D[i].c}dice.textContent=one(a);dom.textContent=one(c);const d=D[k];fact.innerHTML='<h3></h3><p></p>';fact.firstChild.textContent=(k+1)+'. '+d.t;fact.lastChild.textContent=d.f;els.forEach((e,i)=>e.classList.toggle('on',i===k))}
 function fall(k){els.forEach((e,i)=>e.classList.toggle('down',i<=k));show(k)}
 let timer=null;
 els.forEach((e,i)=>e.addEventListener('click',()=>{clearInterval(timer);fall(i)}));
 document.getElementById('push').addEventListener('click',()=>{clearInterval(timer);let k=0;fall(0);timer=setInterval(()=>{k++;if(k>=D.length){clearInterval(timer);return}fall(k)},900)});
-document.getElementById('reset').addEventListener('click',()=>{clearInterval(timer);els.forEach(e=>e.classList.remove('down','on'));dice.textContent=one(D[0].a);dom.textContent=one(D[0].a);fact.innerHTML='<h3>Tap a domino</h3><p>Each one shows real proof that it can fall, and how much likelier it gets once the one before it has fallen.</p>'});
-dice.textContent=one(D[0].a);dom.textContent=one(D[0].a);
+document.getElementById('reset').addEventListener('click',()=>{clearInterval(timer);fall(0)});
+fall(0);
 const B=[
  {t:'Nuclear war, America and Russia',v:5e9,s:'5+ billion',n:1},
  {t:'Nuclear war, India and Pakistan',v:2e9,s:'2+ billion',n:1},
