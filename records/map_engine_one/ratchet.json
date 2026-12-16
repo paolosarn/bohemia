@@ -1,0 +1,6 @@
+{
+  "_what": "MAP ENGINE ONE (VAMILY rule 668(b)): the floor the map holds at phone speed (the coordinator's meter: his late save, fog off, CPU 4x, pixel ratio 3 on a phone). Read by gates/the_map_holds_on_his_phone_gate.js F1. A floor only rises: raise it when a build lifts the measured numbers, never lower it. The numbers each floor came from are in records/BOHEMIA_MAP_ENGINE_ONE_THE_MAP_HOLDS_ON_HIS_PHONE_12_16_26.md.",
+  "phone_portrait": { "still_fps": 10, "drag_fps": 4.5, "heap_mb": 160, "canvas_mb": 220 },
+  "phone_landscape": { "still_fps": 10, "drag_fps": 4.5, "heap_mb": 160, "canvas_mb": 220 },
+  "widescreen": { "still_fps": 20, "drag_fps": 15, "heap_mb": 200, "canvas_mb": 220 }
+}

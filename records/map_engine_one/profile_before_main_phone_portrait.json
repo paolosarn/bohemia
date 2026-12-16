@@ -1,0 +1,1117 @@
+{
+ "profile": "phone_portrait",
+ "cpu": 4,
+ "gpu": "none",
+ "stretches": [
+  {
+   "name": "still",
+   "frames": 164,
+   "fps": 27.3,
+   "median": 16.7,
+   "p95": 116.7,
+   "worst": 400,
+   "over16": 73,
+   "over33": 25,
+   "over125": 8,
+   "pageMs": 39.5,
+   "busy": 1.07,
+   "heapMB": 84,
+   "canvases": {
+    "n": 284,
+    "mb": 133,
+    "bigMb": 22
+   },
+   "zoom": [
+    {
+     "z": 1,
+     "tw": 18
+    },
+    {
+     "z": 1,
+     "tw": 18
+    }
+   ],
+   "prof": {
+    "totalMs": 6137,
+    "layers": [
+     [
+      "(program)",
+      3131
+     ],
+     [
+      "task planSlice",
+      1678
+     ],
+     [
+      "task tick",
+      268
+     ],
+     [
+      "task paint",
+      196
+     ],
+     [
+      "(idle)",
+      149
+     ],
+     [
+      "task (anon bohemia_ui_nothing_pops.js:356) > check",
+      144
+     ],
+     [
+      "task (anon bohemia_ui_crashbox.js:1004) > asideIfCovered",
+      42
+     ],
+     [
+      "task pulse",
+      40
+     ],
+     [
+      "task (anon bohemia_phone.js:2315) > stripPaint",
+      38
+     ],
+     [
+      "task tenTick",
+      35
+     ],
+     [
+      "(garbage collector)",
+      31
+     ],
+     [
+      "task loop",
+      29
+     ],
+     [
+      "task (anon bohemia_ui_materials.js:1361) > tbPaint",
+      29
+     ],
+     [
+      "task (anon BOHEMIA_DEMO.html:20842) > MUS.playStep",
+      27
+     ],
+     [
+      "task (anon bohemia_ui_nothing_pops.js:648) > armAll",
+      21
+     ],
+     [
+      "task hintTick",
+      21
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:73192) > apply",
+      19
+     ],
+     [
+      "task scan",
+      18
+     ],
+     [
+      "task (anon bohemia_ui_nothing_pops.js:648) > fitAll",
+      17
+     ],
+     [
+      "task (anon bohemia_crew_faces.js:138) > show",
+      17
+     ],
+     [
+      "task mapStatePost",
+      15
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:73521) > paintRead",
+      14
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:25086) > campBtnPaint",
+      12
+     ],
+     [
+      "task beat",
+      9
+     ],
+     [
+      "(anon BOHEMIA_DEMO.html:43583)",
+      8
+     ],
+     [
+      "task update",
+      8
+     ],
+     [
+      "task (anon BOHEMIA_DEMO.html:21806) > combatMsgIn",
+      7
+     ],
+     [
+      "task (anon bohemia_company_goals.js:123) > tick",
+      7
+     ],
+     [
+      "task ctWhere",
+      7
+     ],
+     [
+      "task (anon bohemia_quest_lines_map.js:241) > tick",
+      6
+     ]
+    ],
+    "self": [
+     [
+      "(program)",
+      3131
+     ],
+     [
+      "root.cityWalkable @bohemia_bosses.js:2580",
+      191
+     ],
+     [
+      "(idle)",
+      149
+     ],
+     [
+      "(anon :817)",
+      135
+     ],
+     [
+      "checkVisibility",
+      135
+     ],
+     [
+      "CBinstall.o.at @BOHEMIA_CITY_WORLD.html:15706",
+      73
+     ],
+     [
+      "townDoorWalk @BOHEMIA_CITY_WORLD.html:23078",
+      70
+     ],
+     [
+      "cityStepMins @bohemia_region.js:271",
+      69
+     ],
+     [
+      "(anon :221)",
+      68
+     ],
+     [
+      "walk @bohemia_street_board.js:858",
+      52
+     ],
+     [
+      "fromTemplate @bohemia_street_board.js:511",
+      48
+     ],
+     [
+      "kindOf",
+      47
+     ],
+     [
+      "cityRouteByMinutes @BOHEMIA_CITY_WORLD.html:22840",
+      45
+     ],
+     [
+      "cityWalkable @BOHEMIA_CITY_WORLD.html:21852",
+      38
+     ],
+     [
+      "held @bohemia_job_kinds.js:126",
+      34
+     ],
+     [
+      "isKit @bohemia_street_board.js:755",
+      34
+     ],
+     [
+      "get @bohemia_condition.js:87",
+      34
+     ],
+     [
+      "(garbage collector)",
+      31
+     ],
+     [
+      "crewSig @bohemia_job_danger.js:272",
+      29
+     ],
+     [
+      "get clientHeight",
+      27
+     ],
+     [
+      "querySelector",
+      27
+     ],
+     [
+      "surround",
+      25
+     ],
+     [
+      "(anon :2807)",
+      24
+     ],
+     [
+      "postMessage",
+      24
+     ],
+     [
+      "elementFromPoint",
+      23
+     ],
+     [
+      "drawImage",
+      23
+     ],
+     [
+      "(anon :816)",
+      23
+     ],
+     [
+      "get scrollWidth",
+      22
+     ],
+     [
+      "(anon BOHEMIA_DEMO.html:14352) @BOHEMIA_DEMO.html:14352",
+      22
+     ],
+     [
+      "(anon :2334)",
+      21
+     ]
+    ]
+   }
+  },
+  {
+   "name": "drag",
+   "frames": 59,
+   "fps": 3.2,
+   "median": 316.6,
+   "p95": 750.1,
+   "worst": 933,
+   "over16": 53,
+   "over33": 48,
+   "over125": 39,
+   "pageMs": 316.3,
+   "busy": 1,
+   "heapMB": 86,
+   "canvases": {
+    "n": 309,
+    "mb": 139,
+    "bigMb": 22
+   },
+   "zoom": [
+    {
+     "z": 1,
+     "tw": 18
+    },
+    {
+     "z": 1,
+     "tw": 18
+    }
+   ],
+   "prof": {
+    "totalMs": 18846,
+    "layers": [
+     [
+      "renderCity > renderCity",
+      11787
+     ],
+     [
+      "(program)",
+      2415
+     ],
+     [
+      "task planSlice",
+      1798
+     ],
+     [
+      "task paint",
+      576
+     ],
+     [
+      "(idle)",
+      564
+     ],
+     [
+      "task w.onmessage",
+      438
+     ],
+     [
+      "task tick",
+      195
+     ],
+     [
+      "(garbage collector)",
+      174
+     ],
+     [
+      "task (anon BOHEMIA_DEMO.html:20842) > MUS.playStep",
+      91
+     ],
+     [
+      "task (anon bohemia_ui_materials.js:1361) > tbPaint",
+      61
+     ],
+     [
+      "task (anon bohemia_phone.js:2315) > stripPaint",
+      56
+     ],
+     [
+      "task tenTick",
+      39
+     ],
+     [
+      "task pulse",
+      37
+     ],
+     [
+      "task beat",
+      27
+     ],
+     [
+      "task (anon bohemia_ui_nothing_pops.js:356) > check",
+      27
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:25086) > campBtnPaint",
+      26
+     ],
+     [
+      "renderCity > window.mapNamesLate",
+      24
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:73521) > paintRead",
+      23
+     ],
+     [
+      "renderCity > (self)",
+      22
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:70732) > (anon BOHEMIA_CITY_WORLD.html:32719)",
+      21
+     ],
+     [
+      "task scan",
+      19
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:50325) > R1",
+      18
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:73192) > apply",
+      18
+     ],
+     [
+      "(anon bohemia_ui_nothing_pops.js:602)",
+      18
+     ],
+     [
+      "task vbViewTick",
+      17
+     ],
+     [
+      "(anon BOHEMIA_CITY_WORLD.html:50325)",
+      15
+     ],
+     [
+      "task (anon BOHEMIA_DEMO.html:21806) > combatMsgIn",
+      14
+     ],
+     [
+      "task loop",
+      14
+     ],
+     [
+      "task (anon bohemia_ui_no_scroll.js:949) > plant",
+      12
+     ],
+     [
+      "task (anon bohemia_ui_nothing_pops.js:648) > fitAll",
+      12
+     ]
+    ],
+    "self": [
+     [
+      "restore",
+      5675
+     ],
+     [
+      "(program)",
+      2415
+     ],
+     [
+      "drawImage",
+      1912
+     ],
+     [
+      "fill",
+      1408
+     ],
+     [
+      "(idle)",
+      564
+     ],
+     [
+      "putImageData",
+      501
+     ],
+     [
+      "mapDepthBlit @BOHEMIA_CITY_WORLD.html:28903",
+      205
+     ],
+     [
+      "save",
+      184
+     ],
+     [
+      "(garbage collector)",
+      174
+     ],
+     [
+      "(anon :817)",
+      134
+     ],
+     [
+      "regionRoute @bohemia_region.js:301",
+      130
+     ],
+     [
+      "norm @BOHEMIA_CITY_WORLD.html:61658",
+      99
+     ],
+     [
+      "get @bohemia_condition.js:87",
+      97
+     ],
+     [
+      "root.cityWalkable @bohemia_bosses.js:2580",
+      93
+     ],
+     [
+      "CBinstall.o.at @BOHEMIA_CITY_WORLD.html:15706",
+      86
+     ],
+     [
+      "getBoundingClientRect",
+      85
+     ],
+     [
+      "(anon :221)",
+      83
+     ],
+     [
+      "(anon BOHEMIA_DEMO.html:14352) @BOHEMIA_DEMO.html:14352",
+      81
+     ],
+     [
+      "crewSig @bohemia_job_danger.js:272",
+      78
+     ],
+     [
+      "vbLandHt @BOHEMIA_CITY_WORLD.html:30395",
+      74
+     ],
+     [
+      "mapDepthMask @BOHEMIA_CITY_WORLD.html:28821",
+      71
+     ],
+     [
+      "renderCity @BOHEMIA_CITY_WORLD.html:33560",
+      63
+     ],
+     [
+      "add @bohemia_hire_lock.js:131",
+      60
+     ],
+     [
+      "enemyUnit",
+      60
+     ],
+     [
+      "getImageData",
+      57
+     ],
+     [
+      "(anon bohemia_wild_bands.js:116) @bohemia_wild_bands.js:116",
+      54
+     ],
+     [
+      "querySelector",
+      53
+     ],
+     [
+      "kindOf",
+      51
+     ],
+     [
+      "townDoorWalk @BOHEMIA_CITY_WORLD.html:23078",
+      51
+     ],
+     [
+      "(anon :2807)",
+      50
+     ]
+    ]
+   }
+  },
+  {
+   "name": "pinch",
+   "frames": 49,
+   "fps": 3.3,
+   "median": 300,
+   "p95": 666.8,
+   "worst": 1083,
+   "over16": 40,
+   "over33": 39,
+   "over125": 37,
+   "pageMs": 343.8,
+   "busy": 1.09,
+   "heapMB": 78,
+   "canvases": {
+    "n": 486,
+    "mb": 156,
+    "bigMb": 22
+   },
+   "zoom": [
+    {
+     "z": 1,
+     "tw": 18
+    },
+    {
+     "z": 0.3,
+     "tw": 5.4
+    }
+   ],
+   "prof": {
+    "totalMs": 16896,
+    "layers": [
+     [
+      "renderCity > renderCity",
+      11659
+     ],
+     [
+      "(program)",
+      2426
+     ],
+     [
+      "(idle)",
+      791
+     ],
+     [
+      "task paint",
+      477
+     ],
+     [
+      "task planSlice",
+      275
+     ],
+     [
+      "renderCity > drawPlaces",
+      206
+     ],
+     [
+      "task tick",
+      181
+     ],
+     [
+      "renderCity > drawLandmarks",
+      94
+     ],
+     [
+      "(garbage collector)",
+      74
+     ],
+     [
+      "task (anon BOHEMIA_DEMO.html:20842) > MUS.playStep",
+      52
+     ],
+     [
+      "task (anon bohemia_ui_nothing_pops.js:356) > check",
+      51
+     ],
+     [
+      "task (anon bohemia_sheets.js:86) > fresh",
+      46
+     ],
+     [
+      "task (anon bohemia_phone.js:2315) > stripPaint",
+      35
+     ],
+     [
+      "task (anon bohemia_ui_materials.js:1361) > tbPaint",
+      34
+     ],
+     [
+      "task w.onmessage",
+      34
+     ],
+     [
+      "renderCity > window.mapNamesLate",
+      32
+     ],
+     [
+      "task pulse",
+      31
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:73521) > paintRead",
+      31
+     ],
+     [
+      "task scan",
+      21
+     ],
+     [
+      "renderCity > (self)",
+      20
+     ],
+     [
+      "task tenTick",
+      19
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:28333) > (anon BOHEMIA_CITY_WORLD.html:28349)",
+      18
+     ],
+     [
+      "task beat",
+      15
+     ],
+     [
+      "task (anon bohemia_ui_no_scroll.js:949) > plant",
+      14
+     ],
+     [
+      "task loop",
+      13
+     ],
+     [
+      "task (anon bohemia_sheets.js:88) > json",
+      13
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:73192) > apply",
+      12
+     ],
+     [
+      "task (anon bohemia_company_goals.js:123) > tick",
+      11
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:70736) > render",
+      11
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:25086) > campBtnPaint",
+      9
+     ]
+    ],
+    "self": [
+     [
+      "drawImage",
+      3431
+     ],
+     [
+      "(program)",
+      2426
+     ],
+     [
+      "save",
+      1715
+     ],
+     [
+      "fill",
+      810
+     ],
+     [
+      "(idle)",
+      791
+     ],
+     [
+      "restore",
+      465
+     ],
+     [
+      "mapDepthMask @BOHEMIA_CITY_WORLD.html:28821",
+      395
+     ],
+     [
+      "putImageData",
+      299
+     ],
+     [
+      "mapDepthBlit @BOHEMIA_CITY_WORLD.html:28903",
+      295
+     ],
+     [
+      "(anon :817)",
+      250
+     ],
+     [
+      "mapDepthCoversRow @BOHEMIA_CITY_WORLD.html:28725",
+      234
+     ],
+     [
+      "fillRect",
+      126
+     ],
+     [
+      "get @bohemia_condition.js:87",
+      120
+     ],
+     [
+      "kindOf",
+      109
+     ],
+     [
+      "getBoundingClientRect",
+      97
+     ],
+     [
+      "company @bohemia_hire_lock.js:127",
+      92
+     ],
+     [
+      "(anon :221)",
+      88
+     ],
+     [
+      "norm @BOHEMIA_CITY_WORLD.html:61658",
+      82
+     ],
+     [
+      "fromTemplate @bohemia_street_board.js:511",
+      79
+     ],
+     [
+      "setTransform",
+      79
+     ],
+     [
+      "(garbage collector)",
+      74
+     ],
+     [
+      "createImageData",
+      72
+     ],
+     [
+      "walk @bohemia_street_board.js:858",
+      69
+     ],
+     [
+      "crewSig @bohemia_job_danger.js:272",
+      64
+     ],
+     [
+      "fetch",
+      64
+     ],
+     [
+      "getImageData",
+      62
+     ],
+     [
+      "enemyUnit",
+      60
+     ],
+     [
+      "(anon :816)",
+      60
+     ],
+     [
+      "renderCity @BOHEMIA_CITY_WORLD.html:33560",
+      59
+     ],
+     [
+      "mapIdleFrame @BOHEMIA_CITY_WORLD.html:27488",
+      55
+     ]
+    ]
+   }
+  },
+  {
+   "name": "travel",
+   "frames": 6,
+   "fps": 0.9,
+   "median": 166.6,
+   "p95": 5583.1,
+   "worst": 5583,
+   "over16": 4,
+   "over33": 4,
+   "over125": 3,
+   "pageMs": 1306.2,
+   "busy": 1.09,
+   "heapMB": 87,
+   "canvases": {
+    "n": 555,
+    "mb": 183,
+    "bigMb": 22.5
+   },
+   "zoom": [
+    {
+     "z": 1,
+     "tw": 18
+    },
+    {
+     "z": 1,
+     "tw": 18
+    }
+   ],
+   "prof": {
+    "totalMs": 7568,
+    "layers": [
+     [
+      "task paint",
+      5103
+     ],
+     [
+      "renderCity > renderCity",
+      1608
+     ],
+     [
+      "(program)",
+      289
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:22427) > ONE.soon",
+      145
+     ],
+     [
+      "(idle)",
+      104
+     ],
+     [
+      "(garbage collector)",
+      73
+     ],
+     [
+      "task tick",
+      62
+     ],
+     [
+      "task (anon bohemia_ui_nothing_pops.js:356) > check",
+      39
+     ],
+     [
+      "task (anon :0) > evaluate",
+      18
+     ],
+     [
+      "task tenTick",
+      16
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:22501) > ONE.soon",
+      16
+     ],
+     [
+      "task pulse",
+      11
+     ],
+     [
+      "task (anon bohemia_ui_materials.js:1361) > tbPaint",
+      9
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:70732) > (anon BOHEMIA_CITY_WORLD.html:27036)",
+      8
+     ],
+     [
+      "task (anon bohemia_ui_no_scroll.js:949) > plant",
+      7
+     ],
+     [
+      "task (anon BOHEMIA_DEMO.html:21806) > combatMsgIn",
+      6
+     ],
+     [
+      "task reportChrome",
+      5
+     ],
+     [
+      "task (anon BOHEMIA_DEMO.html:26097) > window.speakLine",
+      5
+     ],
+     [
+      "task look",
+      5
+     ],
+     [
+      "renderCity > (self)",
+      4
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:73521) > paintRead",
+      3
+     ],
+     [
+      "task (anon BOHEMIA_DEMO.html:20842) > MUS.playStep",
+      3
+     ],
+     [
+      "task loop",
+      3
+     ],
+     [
+      "task MutationObserver.observe.childList",
+      2
+     ],
+     [
+      "(anon BOHEMIA_CITY_WORLD.html:70732)",
+      2
+     ],
+     [
+      "task (anon bohemia_motion.js:784) > barBack",
+      2
+     ],
+     [
+      "task (anon BOHEMIA_CITY_WORLD.html:25086) > campBtnPaint",
+      2
+     ],
+     [
+      "task beat",
+      1
+     ],
+     [
+      "task scan",
+      1
+     ],
+     [
+      "task (anon bohemia_travel_steps.js:117) > tick",
+      1
+     ]
+    ],
+    "self": [
+     [
+      "(anon :817)",
+      453
+     ],
+     [
+      "root.cityWalkable @bohemia_bosses.js:2580",
+      431
+     ],
+     [
+      "(program)",
+      289
+     ],
+     [
+      "CBinstall.o.at @BOHEMIA_CITY_WORLD.html:15706",
+      242
+     ],
+     [
+      "drawImage",
+      224
+     ],
+     [
+      "(anon :221)",
+      213
+     ],
+     [
+      "restore",
+      209
+     ],
+     [
+      "townDoorWalk @BOHEMIA_CITY_WORLD.html:23078",
+      180
+     ],
+     [
+      "kindOf",
+      171
+     ],
+     [
+      "cityRouteByMinutes @BOHEMIA_CITY_WORLD.html:22840",
+      162
+     ],
+     [
+      "regionRoute @bohemia_region.js:301",
+      162
+     ],
+     [
+      "cityWalkable @BOHEMIA_CITY_WORLD.html:21852",
+      153
+     ],
+     [
+      "roadsJoin @bohemia_street_board.js:800",
+      153
+     ],
+     [
+      "enemyUnit",
+      151
+     ],
+     [
+      "mapBestRoute @BOHEMIA_CITY_WORLD.html:26424",
+      137
+     ],
+     [
+      "fromTemplate @bohemia_street_board.js:511",
+      137
+     ],
+     [
+      "fill",
+      131
+     ],
+     [
+      "held @bohemia_job_kinds.js:126",
+      122
+     ],
+     [
+      "(idle)",
+      104
+     ],
+     [
+      "applyBoard",
+      102
+     ],
+     [
+      "surround",
+      92
+     ],
+     [
+      "isKit @bohemia_street_board.js:755",
+      88
+     ],
+     [
+      "(anon :2334)",
+      80
+     ],
+     [
+      "cityStepMins @bohemia_region.js:271",
+      80
+     ],
+     [
+      "(garbage collector)",
+      73
+     ],
+     [
+      "R",
+      69
+     ],
+     [
+      "dealKit",
+      69
+     ],
+     [
+      "mapDepthBlit @BOHEMIA_CITY_WORLD.html:28903",
+      62
+     ],
+     [
+      "setTransform",
+      59
+     ],
+     [
+      "weaponByName",
+      59
+     ]
+    ]
+   }
+  }
+ ],
+ "errs": [],
+ "dpr": 3,
+ "viewport": {
+  "width": 390,
+  "height": 844
+ }
+}

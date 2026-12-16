@@ -199,3 +199,58 @@ picture the same as the old way's (pixels compared with the kept paths switched 
   cap: MEMORY ONE's sheets (ask 1170) at 80 men.
 - A probe wrapping window.Image (this lane's own first tool) made the fight throw 'drawImage ... not of type' errors; the wrapper is gone,
   0 errors since. Not a game bug.
+
+## 6. ROUND ONE, BUILT AND MEASURED (BUILD 12/16l - THE FIGHT HOLDS EIGHTY)
+
+SPEED TWO's BUILD 12/16j landed while this lane prototyped, and it shipped two of this record's steps its own way: a face over a man
+that holds still kept as one picture (__A_FACE_IS_DRAWN_ONCE__, 97 to 99 in 100 face draws) and 'who stands on this tile' as a loop
+(__THE_BRAIN_ASKS_ONCE__), plus the bar read only when it moves and the sheets cut off the glass. This lane's own versions of the first two
+were measured (this lane's kept face: 4,279 kept faces compared pixel for pixel, 0 different; faces 7.3 -> 3.9 ms a frame at 80 men, 4x)
+and then DROPPED, so the fight has one of each (rule: build on SPEED TWO, never undo it).
+
+WHAT THIS BUILD SHIPS
+1. __THE_SAME_ANSWERS_WITH_NO_GARBAGE__ on what SPEED TWO left as filters: who a man is by his id (byId: a filter of every man per call,
+   asked for every man every frame through FIGHT.current() and the marks) and the nearest of theirs each standing man turns to (a filter
+   AND a sort of every man, for every standing man, every frame: 6,400 comparisons and 160 new arrays a frame at 80 men). Both are loops
+   that return the same man (the first of a tie in the board's order, as the stable sort gave). window.__GARBAGE_BACK: the old way.
+   On the fight held still (no man acts, every man idles on his clocks; tools/bohemia_fight_engine_measure.js --still 1, three runs),
+   80 men at 4x: the page 48.9 -> 41.9, 48.1 -> 43.8 and 44.0 -> 44.4 ms a frame (within this box's noise to 14% less). SPEED TWO's
+   gate B1 (AUTO's brain, six whole fights old way and new, the logs to the byte) green with it: AUTO decides exactly as before.
+2. GATE THE FIGHT HOLDS EIGHTY (gates/the_fight_holds_eighty_gate.js, solo, about 7 min; rule 668(b): FIGHT ENGINE ONE's gate holds the
+   fight): 80 fighters from his late save, his phone upright at pixel ratio 3, 4x. 13/0 with every plant red. G1 the same answers (300
+   tiles, 80 ids, 80 wanted facings); P1 the same moment drawn old and new with the page's clock held: 0 pixels different (control 0);
+   S1 on the still fight never slower; S2 the live fight's worst frame 183 to 250 ms (none over a beat); S3 the live 80-man fight 16 to
+   21.8 fps at 4x against a ratchet of 7 (the target 60, the floor printed beside it: 54 to 56 fps); M1 heap 228 MB, canvases and bitmaps
+   258 to 281 MB in about 900 canvases (ceilings 360 and 400). Plants: the last of a tie (G1 red), the new picture a point off (P1 red),
+   a 256 MB canvas (M1 red).
+3. THE TOOL: tools/bohemia_fight_engine_measure.js grew --ab (old and new take turns in one fight), --still (the AI held), --floor (only the
+   ground drawn) and --prof (the sampling profile, inclusive); tools/bohemia_fight_engine_why_it_changed.js counts real picture changes.
+
+WHERE HIS PHONE STANDS NOW (upright, a mid phone's speed, 4x, after SPEED TWO's 12/16j and this build)
+  a road fight (23 men)   7.6 fps this morning -> 27.3 fps (the floor 51.4)
+  80 fighters             9.6 fps this morning -> 9.5 to 21.8 fps live (the fight's moment swings it), the floor 54 to 56
+  The men's drawing is the wall at 80: 52 ms of the page's 102 a frame in the worst stretch (0.65 ms a man a frame at 4x).
+  The laptop (1920 x 1080, full speed): 80 men 58 fps before; unchanged.
+
+THE WHOLE-MAN CACHE (step 2): BUILT, PROVED THE SAME LOOK, AND MEASURED A LOSS AT A PHONE'S SPEED, SO NOT SHIPPED.
+Kept on branch fight-engine-one-kept-men-wip (__A_MAN_IS_DRAWN_WHEN_HE_CHANGES__). What it does: a man's body (shadows, body, what he
+holds and wears, the layers over him) taken down once by the fight's own recorder, played into his own picture, laid in one copy until
+anything he is drawn from changes: where he stands, the camera, his pose and facing, nerve, blood, sheets, hurt, the layers in front,
+the night, the glass settings his drawing inherits, and HIS CLOCKS (every idle, held idle and SMOOTH ONE in-between told when it next
+changes, the same sums as BohemiaIdles.between), with a backstop of one beat. What the pixel check found on the way, each fixed there:
+(a) a drawing inherits the glass's settings the man before left (image smoothing, alpha): keyed; (b) a canvas's path survives save and
+restore, so a reused picture must be reset (ctx.reset()); (c) MEMORY ONE's keeper lets go of the pictures a man was not drawn from in a
+while, so a kept man's pictures are touched each frame as if drawn (else his next drawing showed the fallback way for a frame);
+(d) a picture not in yet is redrawn two frames later. RESULT: the look the same (0.15% of pixels differ, every one a sprite laid on a
+half pixel and sampled a column over, the same man to the eye: the rasterizer's rounding, which the glass does by itself too); hits 72%
+of man-frames at full speed, BUT at 4x the men cost 41 -> 48.7 ms a frame: at 10 to 20 frames a second most men's clocks tick between
+two frames, and a remake (record, replay, copy) costs about twice a straight drawing. NEXT ROUND: a remake drawn straight into his
+picture (the glass's methods already pass through the recorder's wrappers: a redirect there costs nothing extra), the hit path without
+an allocation (the glass transform read once a frame), then measure again at 4x and 6x before it ships.
+
+THE FULL-GLASS WHITE (the coordinator asked it measured): a div whose opacity the compositor changes (#shotflash), up 1 to 31 frames in
+8 s at a peak of 0.42 to 0.58; the page's paint is 1 to 2 ms a frame with or without it. It is not the cost; on a slow phone it is the
+LOOK: a white drawn once and held for one slow frame (100 to 300 ms at 4x) reads as a glitch (ask row 1300). Faster frames shorten it.
+
+MEMORY (MEMORY ONE's, ask row 1170): an 80-man fight holds about 900 to 1,400 canvases and 95 to 192 bitmaps, 258 to 468 MB of pictures
+by the run, against iPhone Safari's reported 224 to 384 MB canvas cap. Ask row 1307.

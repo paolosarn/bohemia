@@ -339,6 +339,16 @@
        waiting plan there: the plans wait for the map to come back and are made then, for the crew he comes home with. What he looks
        at is still planned at once. window.__PLANS_UNDER_THE_FIGHT: the way it was. */
     if (!root.__PLANS_UNDER_THE_FIGHT) { try { var FE = root.frameElement; if (FE && !FE.getClientRects().length) { PLANST.fightWaited = (PLANST.fightWaited | 0) + 1; return planSoon(1000); } } catch (e) {} }
+    /* MAP ENGINE ONE __NO_PLANS_WHILE_THE_MAP_MOVES__ (12/16/26, VAMILY rule 668, ask rows 1299, 1300; records/
+       BOHEMIA_MAP_ENGINE_ONE_RESEARCH_12_16_26.md). MEASURED (tools/bohemia_map_engine_measure.js, his late save, the phone upright, CPU
+       4x): a finger dragging the map, 1,765 to 2,067 ms of the drag's profile was this planner (one job's plan, its band rolled by the
+       fight's whole setup, is one piece of 200 to 480 ms there), every piece a frozen frame under his finger; and on his iPhone it is
+       worse than this box shows: Safari has no requestIdleCallback (WebKit's own tracker; MDN's table), so planSoon's timer runs a slice
+       whatever the glass is doing. A plan nobody reads now waits while the map moves under him: his finger on it (MAP_GROUND.hand), two
+       fingers (ZGEST.down), the party on the road (TRAVEL), and 400 ms after any of them; at most 20 s in a row, then a slice goes. What
+       he looks at is still planned at once (a town's board). window.__PLANS_WHILE_THE_MAP_MOVES = the old way. */
+    if (!root.__PLANS_WHILE_THE_MAP_MOVES && mapMoving()) { if (!PLANST.moveFrom) PLANST.moveFrom = Date.now(); if (Date.now() - PLANST.moveFrom < 20000) { PLANST.moveWaited = (PLANST.moveWaited | 0) + 1; return planSoon(200); } }
+    PLANST.moveFrom = 0;
     var t0 = performance.now(), ck = crewKey(), day = dayNow(), n = 0;
     while (PLANQ.length && (n === 0 || performance.now() - t0 < CFG.slice_ms)) {
       var rk = PLANQ.shift(), R = READS[rk]; if (!R || !R.plan) continue;
@@ -349,6 +359,16 @@
     }
     PLANST.slices++; PLANST.sliceMax = Math.max(PLANST.sliceMax, performance.now() - t0);
     planSoon(100);   /* the frames between: about one frame in six touched while plans are made */
+  }
+  /* MAP ENGINE ONE __NO_PLANS_WHILE_THE_MAP_MOVES__: the map moving under him, now or in the last 400 ms */
+  var MOVED_AT = 0;
+  function mapMoving() {
+    var now = Date.now(), on = false;
+    try { var MG = root.MAP_GROUND; if (MG && MG.hand) on = true; } catch (e) {}
+    try { if (typeof ZGEST !== 'undefined' && ZGEST && ZGEST.down) on = true; } catch (e) {}
+    try { if (typeof TRAVEL !== 'undefined' && TRAVEL && TRAVEL.path && TRAVEL.i < TRAVEL.path.length && (typeof TRAVEL_SPEED === 'undefined' || TRAVEL_SPEED > 0)) on = true; } catch (e) {}
+    if (on) MOVED_AT = now;
+    return on || now - MOVED_AT < 400;
   }
   function planOne(R, later) {
     var P = R.plan; if (!P) return; delete R.plan;
@@ -449,7 +469,14 @@
        (budget_ms of one piece of work); past it the rest are planned a few at a time in the gaps, as a new crew's are: the deal
        gets 'reading' for them, what it got before for a job not read yet */
     var bnow = performance.now(); if (bnow - BUDGET.t > 50) { BUDGET.t = bnow; BUDGET.used = 0; }
-    if (later && !o.__fights && !root.__JOB_DANGER_SYNC && (!PLAYED_CK[ck] || BUDGET.used >= CFG.budget_ms)) {   /* __A_NEW_CREW_IS_PLANNED_OVER_FRAMES__ */
+    /* MAP ENGINE ONE __A_CARD_WITH_A_READ_NEVER_WAITS_FOR_THE_NEXT__ (12/16/26, VAMILY rule 668, ask row 1300): MEASURED (the phone
+       upright, CPU 4x, his late save, a walk on the map): one frame of 5,583 ms, the phone's two cards (bohemia_phone_board.js post ->
+       bleed) planning their jobs at once for the day the walk had just turned (fightsFor, 1,968 ms of the walk's profile). A card that
+       has a read of that job at that place (LAST: the last day's, any crew) shows it, red, while the new one plays (paintOne's R.prev,
+       F28), so the phone's cards ask 'soft': planned in the gaps like the board's own deals, never at once. A card with no read yet is
+       planned at once, as before. window.__CARD_PLANS_AT_ONCE = the old way. */
+    if (later === 'soft' && (root.__CARD_PLANS_AT_ONCE || !LAST[base])) later = undefined;
+    if (later && !o.__fights && !root.__JOB_DANGER_SYNC && (!PLAYED_CK[ck] || BUDGET.used >= CFG.budget_ms || later === 'soft')) {   /* __A_NEW_CREW_IS_PLANNED_OVER_FRAMES__ */
       if (PLAYED_CK[ck]) PLANST.overBudget = (PLANST.overBudget | 0) + 1;
       R = READS[rk] = { key: rk, base: base, prev: LAST[base] || null, id: o.id, place: place || o.from || null, crew: ck, fights: [], state: 'reading', at: Date.now(), els: [], plan: { o: o, place: place, day: dayNow() } };
       trimReads(); PLANQ.push(rk); PLANST.deferred++; planSoon(); return R;
@@ -670,12 +697,12 @@
   }
   function paintAll(R) { R.els = R.els.filter(function (el) { return paintOne(el, R); }); }
   /* a surface hands its job button: the board's row, the offer's TAKE IT, the phone's card */
-  function bleed(el, o, place, starsIn) {
+  function bleed(el, o, place, starsIn, soft) {
     if (!el || !o) return null;
     if (starsIn) el.__jdStars = starsIn;
-    var R = read(o, place);
+    var R = read(o, place, soft ? 'soft' : undefined);   /* MAP ENGINE ONE __A_CARD_WITH_A_READ_NEVER_WAITS_FOR_THE_NEXT__ */
     try { css(el.ownerDocument); } catch (e) {}
-    if (!R) { el.classList.add('jdreading'); var tries = 0, again = function () { if (++tries > 60) return; var R2 = read(o, place); if (R2) { R2.els.push(el); paintSoon(el, R2, 0); } else setTimeout(again, 500); }; setTimeout(again, 500); return null; }
+    if (!R) { el.classList.add('jdreading'); var tries = 0, again = function () { if (++tries > 60) return; var R2 = read(o, place, soft ? 'soft' : undefined); if (R2) { R2.els.push(el); paintSoon(el, R2, 0); } else setTimeout(again, 500); }; setTimeout(again, 500); return null; }
     R.els = R.els.filter(function (e) { return !e.__jdSeen || e.isConnected; });   /* a closed board's buttons are let go (rule 173: nothing held past its screen) */
     if (R.els.indexOf(el) < 0) R.els.push(el);
     paintSoon(el, R, 0);
