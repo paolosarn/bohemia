@@ -118,9 +118,34 @@ planted break turns its leg red.
 
 ## s8. The pictures (tools/bohemia_guns_one_the_save_on_his_glass.js: his late save, a road fight off the town, the lineup pressed, a
 round turned by a shield through the fight's own strike, its frames copied off the fight's own canvas)
-PICTURES_LINE
+Looked at, all from his late save's road fight, at the board's own zoom (records/guns_one_12_16/):
+- upright_the_round_on_the_riot_shield.jpg: his pistol round into their leader's riot shield (seen edge on): the yellow burst on its edge.
+- upright_the_hole_it_left_in_his_car_door.jpg: his own man YOU after their arrow: the punched hole with its torn bright rim on the door.
+- sideways_the_two_saves.jpg and laptop_the_two_saves.jpg: both saves on the phone on its side and on his 1920 x 1080 laptop: the sparks
+  sit on the shield, never in the air beside it; the shield moves with him.
+- upright_, sideways_ and laptop_the_whole_glass_after.jpg: the whole screen after: nothing popped up, no word, the phone in its corner
+  at its size, the board across the laptop's width.
+Against the slop list (rule 664): no words on the glass (the nerve's reason is on his card when held, from the words file: 'took a round
+from X', 'pinned down by X's fire', the second fixed from 'is pinned by', which read 'YOU is wavering: is pinned by'); nothing floats (the
+spark is found on the shield's own pixels); no stand-in; the strike is four tenths of a beat, drawn every frame. Said: the spark is
+small at the board's zoom (a few pixels of his), it reads with the rock behind the shield and the ring of the steel; the card offers B,
+bigger and longer. This box renders the fight at about seven frames a second, so its frames were copied off the fight's canvas on the
+frames the strike drew.
 
 ## s9. Not done, routed, said
+- GATES RE-AIMED TO THE NEWER RULE (each with its note): EVERY WEAPON HAS ITS RANGE BANDS B7 stood a club man beside the rifleman to show
+  the point-blank ring, so under 663(g) every far ring hatched; the man beside him now holds a gun (rule 103, no ring) and B7 reads the
+  band's own rings (15/0). THE SHIELD HOLDS H2/H3 hold the gunfire rules off in their arms: its rookie never acts under twelve rounds of
+  pistol fire from the thugs' waistbands, so the nerve broke him in both arms and the ring's melee work could not show (5/0); measured
+  over 60 AUTO fights of that company against three thugs, his side wins 49 with the build on, 45 off.
+- FOUND (ask row 1284, FOR AUTO): AUTO PLAYS SMART H4's idle leg went red on one fight of 24 (wolves fight 1): a new path of the dice
+  leaves his last man (a club, Wavering) on his tile five rounds with five wolves two to four tiles off, 'no tile nearer' (they stand
+  behind a storey he cannot walk to); no gunfire nerve fired in that fight; 0 of 24 with the build off. Its H4 first leg is red on main.
+- REDS SEEN THAT ARE NOT THIS BUILD (the same with ours.a_shot_is_felt off): THE FIGHT READS ONLY SOURCED NUMBERS 7/3 (typed numbers in
+  lines on main), THE CELL VEST V9, A MAN'S NERVE OVER HIM and RETREAT R7 and THE BULLET LANDS' 'nothing threw in the demo' (a page error 'Converting circular structure to JSON': FOR GRIP ONE, gripBody
+  keeps the man inside his own grip record, v._gripB.at = v, and something stringifies the man).
+  EVERY SHOT IS FELT S6 and S8, AUTO AT 4X A2/A3, EVERY MAN ACTS ON AUTO and THE STAFF FIGHT TOO ran under a loaded box (four jobs, the
+  last two hit a 7-minute cap): unmeasured here, not claimed green.
 - THE WEAR GOES HOME: a shield's wear and a split live inside the fight; the company keeps the shield whole between fights (it has no
   shield durability yet). FOR CAMP: carry shieldLeft home with the armour's wear and let camp mend it.
 - A REAL POLYCARBONATE CRACK: the riot shield borrows the hard door knock. FOR SOUNDS: a real recording of a struck polycarbonate sheet.

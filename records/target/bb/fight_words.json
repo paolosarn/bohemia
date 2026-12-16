@@ -9,6 +9,6 @@
   "big.auto_finishing": "FINISHING",
   "big.auto_finish": "FINISH",
   "nerve.shot": "took a round from {name}",
-  "nerve.near_miss": "is pinned by {name}'s fire"
+  "nerve.near_miss": "pinned down by {name}'s fire"
  }
 }
