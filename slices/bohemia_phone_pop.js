@@ -151,7 +151,7 @@
     var t = div('bp-t', 'left:' + p.x.toFixed(1) + 'px;top:' + p.y.toFixed(1) + 'px;width:' + p.w.toFixed(1) + 'px;height:' + p.h.toFixed(1) + 'px');
     var i = D.createElement('i'); i.style.top = (down ? 28 : 62) + '%'; t.appendChild(i);
     var j = D.createElement('i'); j.style.top = (down ? 31 : 65) + '%'; j.style.opacity = '.45'; t.appendChild(j);
-    try { var a = t.animate([{ opacity: 1 }, { opacity: .7, offset: .45 }, { opacity: 0 }], { duration: 110, easing: 'steps(3, end)', fill: 'forwards' }); a.onfinish = function () { gone(t); }; } catch (e) { setTimeout(function () { gone(t); }, 120); }
+    try { var a = t.animate([{ opacity: 1 }, { opacity: .7, offset: .45 }, { opacity: 0 }], { duration: 110, easing: 'linear', fill: 'forwards' }); a.onfinish = function () { gone(t); }; } catch (e) { setTimeout(function () { gone(t); }, 120); }
     setTimeout(function () { gone(t); }, 400);
     return t;
   }
@@ -313,7 +313,7 @@
   function lockIn(m, t) {
     m.waiting = false; m.row.waitedReady = Math.round(t - m.t0);
     if (m.el && m.saved) { var s = m.saved.opacity; try { if (s && s[0]) m.el.style.setProperty('opacity', s[0], s[1]); else m.el.style.removeProperty('opacity'); delete m.mine.opacity; } catch (e) {} }
-    var pl = m.plateEl; if (pl) { try { var a = pl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: m.red ? 60 : 110, easing: 'steps(3, end)', fill: 'forwards' }); m.anims.push(a); } catch (e) { gone(pl); m.plateEl = null; } }
+    var pl = m.plateEl; if (pl) { try { var a = pl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: m.red ? 80 : 180, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });   /* SMOOTH TWO (rule 662(f)): the plate gives way to the drawn town in one glide, never three held poses */ m.anims.push(a); } catch (e) { gone(pl); m.plateEl = null; } }
     if (!m.red && m.B) { var bd = band(m.B, m.B, 'in', 160, false); if (bd) { if (m.band) gone(m.band); m.band = bd.el; m.anims = m.anims.concat(bd.anims); } }
   }
   function end(m, skipped) {
@@ -438,7 +438,7 @@
     open: open, close: close, tape: tape, phone: phone, finish: finishAll,
     on: function () { try { return !W.__POP_OFF; } catch (e) { return true; } },
     busy: function () { return LIVE.length; },
-    live: function () { return LIVE.map(function (m) { return { id: m.id, dir: m.dir, how: m.how, waiting: !!m.waiting }; }); },
+    live: function () { return LIVE.map(function (m) { return { id: m.id, dir: m.dir, how: m.how, waiting: !!(m.waiting || m.pending) }; }); },   /* SMOOTH TWO: a real screen held back for its drawing is waiting too */
     log: LOG, taps: TAPS,
     budget: { inMin: IN_MIN, outMin: OUT_MIN, ceiling: CEIL, under: 500 },
     clock: function () { var g = beat(); return { src: g.src, beatMs: g.bm, gridMs: g.bm / 4 }; },

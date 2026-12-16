@@ -936,7 +936,7 @@
     try { var cl = JSON.parse(localStorage.getItem('bohemia.climb.v1') || '{}') || {}, men = (window.CREW_DEFS && CREW_DEFS.men) || [];
       if (f.crew) f.crew = f.crew.map(function (hp, i) { var m = men[i] && cl[men[i].name]; return (m && m.hurt && m.hurt.days > 0) ? Math.min(hp, 0.2) : hp; }); } catch (_e) {}
     /* the figure never jumps (change 6): mid-count it is the count; a change not yet counted shows what was there */
-    if (TEN.count) f.batteries = TEN.count.shown; else if (TEN.armed && TEN.last != null) f.batteries = TEN.last;
+    if (TEN.count) { var __gv = tenGlideAt(TEN.count); f.batteries = __gv != null ? __gv : TEN.count.shown; } else if (TEN.armed && TEN.last != null) f.batteries = TEN.last;   /* SMOOTH TWO: mid-count, the figure where the glide has it (never a step back) */
     try { if (f.days != null && window.__BILL.perNight > 0 && typeof f.batteries === 'number') f.days = Math.floor(f.batteries / __BILL.perNight); } catch (_e) {}   /* the nights walk with the figure */
     return f;
   }
@@ -1236,6 +1236,10 @@
   function hudEsc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function hudLay(root, parts) {
     Object.keys(parts).forEach(function (k) { var e = root.querySelector('[data-tb=' + k + ']'); if (e && e.__was !== parts[k]) { e.innerHTML = parts[k]; e.__was = parts[k]; } });
+    /* __THE_GLASS_S_RATE__ (SMOOTH TWO 12/15, VAMILY rule 662(f), ask row 1227: 'the numbers going up on my battery count'): every count on
+       the bar (batteries, nights, food, water, meds, rounds, FOLLOWERS) rolls from what the glass showed to the new number at the glass's
+       rate, a third of a second, eased (the top's BohemiaGlass.roll), never a jump. window.__GLASS_JUMPS = the old jump. */
+    try { var GL = window.top && window.top.BohemiaGlass; if (GL && GL.roll) GL.roll(root); } catch (_e) {}
     try { tbFit(root); } catch (_e) {}   /* UI SIXTEEN: the clock always fits (below) */
     /* the place is said once: the one on the glass is 'the place' (data-f) where the bar is one row, the presses' row's upright */
     var wide = false; try { wide = matchMedia('(orientation:landscape) and (max-height:500px),(min-width:700px)').matches; } catch (_e) {}
@@ -3029,10 +3033,28 @@
       K.n = n; K.shown = n > K.ticks ? K.to : tenValue(K, n);
       tenPost({ kind: n > K.ticks ? 'count_land' : 'count_tick', n: Math.min(n, K.ticks), of: K.ticks, value: K.shown, why: K.why, down: K.down, by: P ? 'sounds' : 'beat' });
       try { tbPaint(); } catch (e2) {}
+      tenGlide();
     }
     if (next != null) { TEN.countT = setTimeout(tenStep, Math.max(0, next - performance.now())); return; }
     TEN.countT = setTimeout(function () { TEN.last = K.to; TEN.count = null; tenPost({ kind: 'count_done', value: K.to, why: K.why, by: P ? 'sounds' : 'beat' }); try { tbPaint(); } catch (e3) {} }, tenBeat() / 2);
   }
+  /* __THE_GLASS_S_RATE__ (SMOOTH TWO 12/15, VAMILY rule 662(f), ask row 1227: 'the numbers going up on my battery count... feel like 60
+     fps'). MEASURED (his late save, a pay on the map, every frame read): the figure took one step an eighth note (up to twelve steps, four
+     a second), held between: a slideshow of a number. The ticks stay on the beat (SOUNDS' counter, its clicks and the crate's drop); the
+     FIGURE now runs through every frame between them, straight from the first tick's time to the landing, so it passes each tick's own
+     number exactly as that tick sounds. window.__GLASS_JUMPS = the old steps. */
+  var TENGLIDE = { raf: 0, frames: 0 };
+  function tenGlideSpan(K) { var P = K.plan && K.plan.ticks ? K.plan : null; if (P) return [P.startMs - P.stepMs, P.landMs]; if (K.plan === 'none') { var e = tenBeat() / 2; return [K.t0 - e, K.t0 + K.ticks * e]; } return null; }
+  function tenGlideAt(K) { if (!K || window.__GLASS_JUMPS) return null; var sp = tenGlideSpan(K); if (!sp) return K.from; var a = sp[0], b = sp[1], u = b > a ? Math.max(0, Math.min(1, (performance.now() - a) / (b - a))) : 1; return Math.round(K.from + (K.to - K.from) * u); }
+  function tenGlideFrame() {
+    TENGLIDE.raf = 0; var K = TEN.count; if (!K || window.__GLASS_JUMPS) return;
+    var sp = tenGlideSpan(K); if (!sp) { TENGLIDE.raf = requestAnimationFrame(tenGlideFrame); return; }
+    var a = sp[0], b = sp[1], u = b > a ? Math.max(0, Math.min(1, (performance.now() - a) / (b - a))) : 1, v = Math.round(K.from + (K.to - K.from) * u);
+    try { var el = document.querySelector('#bmtb [data-f=batteries] > b'); if (el && el.textContent !== String(v)) { el.textContent = String(v); TENGLIDE.frames++; } } catch (_e) {}
+    if (u < 1) TENGLIDE.raf = requestAnimationFrame(tenGlideFrame);
+  }
+  function tenGlide() { if (!TENGLIDE.raf && !window.__GLASS_JUMPS) TENGLIDE.raf = requestAnimationFrame(tenGlideFrame); }
+  window.__TEN_GLIDE = TENGLIDE;
   function tenCount(to) {
     var C = TEN.count, from = C ? C.shown : TEN.last;
     if (from == null || to == null || from === to) return;
@@ -3046,6 +3068,7 @@
     /* a short wait for SOUNDS' plan; without one, the eighth notes */
     TEN.countT = setTimeout(function () { var K = TEN.count; if (K && !K.plan) { K.plan = 'none'; K.t0 = performance.now() + (eighth - (performance.now() % eighth)); tenStep(); } }, COUNT_WAIT);
     try { tbPaint(); } catch (e) {}
+    tenGlide();   /* SMOOTH TWO __THE_GLASS_S_RATE__: the figure runs through every frame */
   }
   function tenWatch() {
     var r = tenReal(); if (r == null) return;

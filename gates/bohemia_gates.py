@@ -12543,6 +12543,18 @@ GATES = [
      "rung; C2 under steady fire he wavers over turns (3.7 rounds); G1 the far shot with a man in his face near nothing, never under the "
      "floor, the man in his face as before; G2 their brain (a volley called past him) and G3 his AUTO shoot the man in their face; G4 the "
      "numbers are the table's; G5 every gun loses aim each tile past its sweet spot. P1 to P7 planted breaks, each red. About 10 s", True),
+    ('THE GLASS\'S RATE', ['node', 'gates/the_glass_s_rate_gate.js'],
+     "SMOOTH TWO 12/15, VAMILY rule 662(f)(g), ask rows 1227 and 1228 (Paolo 12/15: 'from the way texts loads on screen to the numbers going "
+     "up on my battery count to movement to combat i want this shit to feel like 60 fps' and 'ESPECIALLY THE TRANISITONS... STORE TRANSITIONS "
+     "AND UI TRANSITIONS CHOPPY ASF'). Engine slices/bohemia_glass_rate.js (one copy in the top page). Static: the engine in the alpha after the "
+     "motion layer and in the demo (S1); every hook (the town holds under a move, the phone's tick and the planner wait, the round and the "
+     "places read once a second, the door waits for the town's picture, the counts roll, the fight's lines type a letter at a time, the town "
+     "warm before the door, built two frames in, a sheet's pictures unpacked before it moves) (S2); the plate gives way in one glide (S3). Live "
+     "on the demo from his late save, the phone upright: no one-shot stepped rule left in any page (L1); the map to a town, every frame: never "
+     "the town on the glass with its picture undrawn (L2); a tap on the smith: the town held while the sheet moves, the page's worst frame "
+     "printed against 16.7 ms and held under 250 on this box (L3); a pay of 137: the figure runs every frame, never stands 180 ms, lands (L4); "
+     "a walk to a town warms its picture (L5); nothing thrown. --plant: every switch off, L1 to L5 each red. Record "
+     "records/BOHEMIA_SMOOTH_TWO_EVERY_TRANSITION_AT_SIXTY_12_15_26.md. About 3 min, 6 with --plant", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

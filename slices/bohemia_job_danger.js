@@ -305,7 +305,8 @@
     var m = D.getElementById('mainmaker'); return !!(m && m.offsetWidth > 0 && W.getComputedStyle(m).display !== 'none'); } catch (e) { return false; } }
   function doorTouched() { try { return Date.now() - (root.top.__BOH_DOOR_TOUCH || 0) < CFG_DOOR_QUIET; } catch (e) { return false; } }
   var CFG_DOOR_QUIET = 2500;   /* ms after his last touch on the door or the chair */
-  function motionBusy() { try { var T = root.top; return !!(T && T.BohemiaMotion && typeof T.BohemiaMotion.busy === 'function' && T.BohemiaMotion.busy()); } catch (e) { return false; } }
+  function motionBusy() { try { var T = root.top; if (T && T.BohemiaGlass && T.BohemiaGlass.quiet && T.BohemiaGlass.quiet('plans')) return true;   /* SMOOTH TWO __THE_GLASS_S_RATE__ (rule 662(f)): a screen popping out of the phone (BohemiaPop) is a change playing too */
+    return !!(T && T.BohemiaMotion && typeof T.BohemiaMotion.busy === 'function' && T.BohemiaMotion.busy()); } catch (e) { return false; } }
   function planSoon(ms) { if (PLANT != null || !PLANQ.length) return;   /* a gap of frames, then the page's idle time (a slice is one job's plan at most past 6 ms) */
     PLANT = setTimeout(function () { try { if (typeof root.requestIdleCallback === 'function') { root.requestIdleCallback(planSlice, { timeout: 400 }); return; } } catch (e) {} planSlice(); }, ms == null ? 100 : ms); }
   function planSlice() {

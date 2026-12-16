@@ -24486,7 +24486,21 @@ function townPlateNews(name){ try { return townNewSince(name) || []; } catch (_e
    came in since his last visit (what his map's plate said as he walked in: LOOP.arrived, taken before the visit is written down) or when
    the board holds work he has not read, else the time to the next; the note says how many jobs are up, or, run out, when the next comes;
    a padlock where a big place's bosses' work waits for his name (the board's own CLOUT needs). The words are the held finger's. Draft. */
+/* __THE_GLASS_S_RATE__ (SMOOTH TWO 12/15, VAMILY rule 662(f), ask rows 1227, 1228). MEASURED (his late save, a town, a phone; a CPU
+   profile of a shop's sheet opening): the town's round was read seven times a second (the phone's tick five, the bar's lamp twice), and
+   every read deals the town's whole board again (BohemiaBoardShelf.pick, the crisis's traits, the valley's places): 120 to 180 ms of
+   the 700 ms after his tap, 1.1 s of the 4.4 s after a town's door. The round only changes when the day, the hour, what he holds or has
+   done, or what he walked in to changes: it is read once for those and kept up to a second. window.__GLASS_SHARES = every read deals. */
+var TOWN_ROUND_MEMO = { k: null, v: null, at: 0, made: 0, kept: 0 };
 function townRound(name){
+  if (window.__GLASS_SHARES) return townRound0(name);
+  var k = null; try { k = name + '|' + loopDay() + '|' + Math.floor((+T.min || 0) / 5) + '|' + (LOOP.held || []).map(function(h){ return h && h.id; }).join(',') + '|' + (LOOP.doneIds || []).length + '|' + (LOOP.arrived ? LOOP.arrived.name + ':' + (LOOP.arrived.news || []).join(',') : ''); } catch (_e) { k = null; }
+  if (k == null) return townRound0(name);
+  var t = performance.now(), M = TOWN_ROUND_MEMO;
+  if (M.k === k && t - M.at < 1000) { M.kept++; return M.v; }
+  M.v = townRound0(name); M.k = k; M.at = t; M.made++; return M.v;
+}
+function townRound0(name){
   var F = TOWN_CLOCK.data, C = window.BohemiaTownClock, SH = window.BohemiaBoardShelf; if (!F || !C || !name) return null;
   var d = loopDay(), tier = (typeof mapTierOf === 'function' && mapTierOf(name)) || 'camp', A = (LOOP.arrived && LOOP.arrived.name === name) ? LOOP.arrived.news : [];
   var days = function (k) { var nx = C.next(F, k, name, d); return nx != null ? Math.max(1, nx - d) : null; };   /* the refill's own next day (BohemiaTownClock.next) */
