@@ -1,3 +1,9 @@
+NEW SONG ONE (new-song-one): 12/16 LATEST -- block handoffs/NEW_SONG_ONE.md. Ask row 1279 (Paolo 12/16, on a fight's success screen:
+'my sister says this song sounds too circus shit'). BUILD 12/16i - THE MAID, THE 25TH SONG: THE MAID STILL MAKES UP THE EMPTY ROOMS (G sharp
+minor, a duduk, drums from a dead hotel at first light), made the more songs' way; heard minor at all three levels through a phone, dark
+by the measure, in the street, the book and the song after a battle (heard off the music bus on his late save's end screen). EVERY SONG
+IN TURN E4 green again (25 songs). New gate THE 25TH SONG, NEVER A CIRCUS 6/0. Found: ask rows 1303 (the end screen's header on the
+laptop, SLOP HUNT FIGHT) and 1304 (ONE FIGHT SONG red whenever a fight begins over THE BOSS TAKES HIS CUT, old, SOUNDS). TAB: RUN, VOTE.
 FIGHT ENGINE ONE (fight-engine-one): 12/16 LATEST -- block handoffs/FIGHT_ENGINE.md. VAMILY rule 666, ask rows 1292, 1293 (Paolo 12/16:
 'you have to create a whole efficient coding system where we can hold up to 60-80 fighters on screen'). RESEARCH AND MEASUREMENT, no engine
 code yet (held until SPEED TWO's first build is on main): records/BOHEMIA_FIGHT_ENGINE_ONE_RESEARCH_12_16_26.md. His phone upright at 4x:

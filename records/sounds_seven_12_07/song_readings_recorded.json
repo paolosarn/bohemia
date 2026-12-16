@@ -158,5 +158,10 @@
   "centroid": 115,
   "over2k_db": -46.5,
   "by": "SOUNDS NINE 12/11: take C level_1, a 20 Hz high-pass, 4096-point Hann over the whole file (the frozen method of 12/7 is not on file; this one reads his nine within about 5 percent)"
+ },
+ "THE MAID STILL MAKES UP THE EMPTY ROOMS": {
+  "centroid": 544,
+  "over2k_db": -14.9,
+  "how": "NEW SONG ONE 12/16: level_1.mp3, the first 40 s, 44.1 kHz, 8192-point Hann windows at half overlap (the reading that gives THE HOSPITAL 488 Hz / -14.3, LAKE MEAD 556 / -16.4, THE LAST CAB 593 / -12.6 against the frozen 489 / -14.3, 554 / -16.5, 593 / -12.6)"
  }
 }

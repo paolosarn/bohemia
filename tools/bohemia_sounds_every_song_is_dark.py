@@ -40,7 +40,8 @@ LEADS = {'THE CHURCH CLOCK STRIKES TWELVE': 'church bell', 'THE SODA MACHINE STI
          'THE MONORAIL RUNS WITH NOBODY ON IT': 'clarinet', 'THE MOTEL SIGN SAYS VACANCY': 'lapsteel', 'THE WATER TOWER READS OUT NUMBERS': 'whistle',
          'THE BUFFET STILL LAYS OUT THE TRAYS': 'accordion', 'THE IMPERSONATOR DOES TWO SHOWS A NIGHT': 'telecaster', 'THE HOSPITAL KEEPS ONE LIGHT ON': 'celesta',
          'THE BUS TO BARSTOW NEVER COMES': 'harmonica', 'THE POOL ON THE STRIP HAS GONE GREEN': 'kalimba', 'THE NIGHT SHIFT AT THE DAM': 'frenchhorn',
-         'THE BINGO HALL CALLS ONE MORE NUMBER': 'mutetrumpet', 'THE LAST CAB ON THE STRIP': 'jazzsax', 'TOURNIQUET': 'bow'}
+         'THE BINGO HALL CALLS ONE MORE NUMBER': 'mutetrumpet', 'THE LAST CAB ON THE STRIP': 'jazzsax', 'TOURNIQUET': 'bow',
+         'THE MAID STILL MAKES UP THE EMPTY ROOMS': 'duduk'}   # NEW SONG ONE 12/16, the 25th (ask row 1279), read the same way
 FACTION_SONGS = ['BROKEN WINDOW ANTHEM', 'DEAD MANS SLIDE', 'SERVER FARM', 'DELTA BLUES', 'HIGHWAY 15 SOUTH', 'PARADE OF LOST BALLOONS', 'THE BOSS TAKES HIS CUT',
                  'THE COUNTING ROOM', 'THE FORECLOSURE NOTICE', 'THE LAST GOOD CHECK', 'THRONE OF STATIC', 'WHAT THE APPRENTICE BUILDS', 'A NAME NOT YET CHOSEN']
 TOWN = {'HIGHWAY 15 SOUTH': "the Caravans'", 'PARADE OF LOST BALLOONS': "the Colorful gang's", 'BROKEN WINDOW ANTHEM': "the Anarchists'"}
@@ -48,7 +49,7 @@ REC_R = P('records', 'sounds_seven_12_07', 'song_readings_recorded.json')
 ENG_R = P('records', 'sounds_seven_12_07', 'song_readings_engine.json')
 PLAIN = {'musicbox': 'a music box', 'confettipop': 'a party pop', 'telecaster': 'a twangy guitar', 'harmonica': 'a harmonica', 'wanderlead': 'a road-trip lead',
          'vibraphone': 'a vibraphone', 'whistle': 'a whistle', 'mutetrumpet': 'a muted trumpet', 'jazzsax': 'a jazz sax', 'celesta': 'a celesta (a bell keyboard)',
-         'shatterspark': 'a sparking punk lead'}
+         'shatterspark': 'a sparking punk lead', 'duduk': 'a duduk (a mournful reed)'}
 
 
 def slug(n): return re.sub(r'_+', '_', re.sub(r'[^a-z0-9]+', '_', n.lower().replace('menu — ', 'menu_'))).strip('_')

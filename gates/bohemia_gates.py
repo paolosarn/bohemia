@@ -9336,6 +9336,15 @@ GATES = [
      "D1 every song in the rotation (the street's fence, the opening, every part of town) measured against his originals (tools/bohemia_sounds_every_song_is_dark.py: a toy or party lead, or a bright major key brighter than his own major songs, reads bright) and every bright one in quarantine; "
      "D2 the measure agrees with his ear (FLUORESCENT DAWN, killed 12/7, reads bright; none of his originals does); D3 the quarantine (records/target/bb/songs_quarantine.json, tools/bohemia_sounds_quarantine.py) out of every list and kept to come back, each with a preview; "
      "D4 ON THE DEMO, his phone: no quarantined song in the fence, the book, the opening, any part of town or the rooms, COLORFUL and CARAVANS ask for the open road; THE PLANT: a quarantined row put back goes red. green at registration 4/0, about a minute", True),
+    ('THE 25TH SONG, NEVER A CIRCUS', ['python3', 'gates/the_25th_song_never_a_circus_gate.py'],
+     "NEW SONG ONE gate, 12/16, ask row 1279, VAMILY rules 488(b) and 576 (Paolo 12/16, on a fight's success screen after a harvest: 'my sister says this song sounds too circus shit so yeah just know that'; "
+     "BUILD 12/16a took THE BUFFET, the accordion polka, out and left the street 24 songs; records/BOHEMIA_NEW_SONG_ONE_THE_MAID_12_16_26.md): THE MAID STILL MAKES UP THE EMPTY ROOMS, "
+     "N1 in the list, both books at its recordings' hash, its VOTE card and page; N2 never a circus by its recipe (no accordion, calliope, music box, toy, honky-tonk, kalimba, banjo or whistle lead, no jug or oom-pah bass, "
+     "no laugh, clap or firework hit, no swing, a minor key); N3 each level's own audio through a phone reads its own minor key first (at least 0.7, every major 0.1 behind); "
+     "N4 its dark reading a fresh read of level 1, dark by tools/bohemia_sounds_every_song_is_dark.py, never brighter than the brightest more song still playing; "
+     "N5 THE DEMO, his phone upright: the street 25 songs or more, off the town on the open road with the rotation seeded as his phone after a long save, the fight's own end call takes it from its first bar on the bar, "
+     "the book plays its level 1, an ear on the music bus hears it (0.6 or more like its level 1, every other street song under 0.35, never a quarter second silent); N6 THE PLANT: heard last, another song plays. "
+     "MEASURED BEFORE: the street 24 songs, EVERY SONG IN TURN E4 red. green at registration 6/0, about 3 minutes", True),
     ('THE WATER HEARD', ['node', 'gates/the_water_heard_gate.js'],
      "SOUNDS FOUR gate, 12/4, rule 501 (Paolo 11/30: 'this creepy sewage boat thing, hop on some makeshift ass economic apocalypse raft'; MEASURED BEFORE: the rain, the washes running, the raft and the lake boat WORLD built were all silent, a storm on the map played the dry desert wind): "
      "twelve files from CC0 recordings through the game's tape (tools/bohemia_water_heard.py --check: every loop eight bars and its overlap, the seam within 3 dB as the engine plays it, every knock, drip and oar stroke on a beat and 4 dB out of the water in its band); "
