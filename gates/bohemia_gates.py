@@ -12648,6 +12648,15 @@ GATES = [
      "keeps record and town; L2 he stands in the town's post line and the hall shows him AT THE SHELTER with his level and debt; L3 he says it; "
      "L4 TAKE BACK takes what he owes; L5 the crew screen: back whole (level, XP, perk, numbers); L6 the fault-lost veteran fresh, free, back; "
      "L7 nothing thrown. PLANTED: __PLANT_SHELTER_NO_RECORD (L5 red), __PLANT_SHELTER_FREE (L4 red). About 15 min", True),
+    ('THE CAMP IS THE BLACK BALL', ['node', 'gates/the_camp_is_the_black_ball_gate.js'],
+     "CREW TWO 12/16, VAMILY rule 670(a)(e), amends 468, ask rows 1312 and 1313 (Paolo 12/16: 'it's like Pool like for you to win like you "
+     "gotta hit that black ball into the hole... they're not able to be attacked maybe until everyone else is killed and maybe that it works "
+     "the other way around too when we have to attack caravans'); records/BOHEMIA_CREW_TWO_THE_CAMP_IS_THE_BLACK_BALL_12_16_26.md. Headless on "
+     "the fight's own rules: B1 12 fighters plus his camp under a cap of 12; B2 the camp behind his line; B3 no blow, shot, sweep or ring on "
+     "his camp while a fighter stands (reason 'black'); B4 the ball goes in after; B5 30 AUTO fights, 0 blows of theirs on his camp while his "
+     "line held; B6 a caravan's driver and trader, a camp's cook, their people behind their line; B7 30 caravan fights, 0 blows of his AUTO "
+     "on them while a fighter of theirs stood; B8 every fight ends. PLANTED: __PLANT_BLACK_BALL_OFF (B3, B5 red), __PLANT_CAMP_TAKES_THE_CAP "
+     "(B1 red). About 3 min", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

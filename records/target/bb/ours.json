@@ -5,6 +5,13 @@
   "source": "laws/BOHEMIA_ADDENDUM_120BPM_FIRST_AND_THE_PERMISSION_PRESS_7_26_26.md",
   "quote": "120 BPM GAMEPLAY COMES FIRST. The beat is not decoration"
  },
+ "black_ball": {
+  "value": { "caravan": [ { "role": "driver", "name": "THE DRIVER" }, { "role": "trader", "name": "THE TRADER" } ], "camp": [ { "role": "cook", "name": "THE COOK" } ],
+   "stats": { "hp": 45, "fatigue": 95, "resolve": 30, "initiative": 100, "melee_skill": 50, "ranged_skill": 35, "melee_defense": 2, "ranged_defense": 2 },
+   "weapon": "box_cutter", "starts": "Wavering", "xp": 40 },
+  "source": "VAMILY rule 670(e) (Paolo 12/16: 'it's like Pool like for you to win like you gotta hit that black ball into the hole... it works the other way around too when we have to attack caravans'); CREW TWO 12/16, records/BOHEMIA_CREW_TWO_THE_CAMP_IS_THE_BLACK_BALL_12_16_26.md. Their non-fighters: a caravan he runs down brings its driver and its trader, a camp of theirs a job sends him to brings its cook; each stands behind their line and cannot be touched while a fighter of theirs stands. Numbers: his own camp's (retinue.json staff.stats, the middle of each range), a box cutter, Wavering at the bell; worth 40 XP (a brigand thug's is 150 and up).",
+  "draft": true
+ },
  "field_size": {
   "value": 12,
   "source": "VAMILY.md rule 63b",

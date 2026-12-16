@@ -21,7 +21,7 @@
      S11 THE DOOR: the alpha's fight door hands opts.staff beside the company (never in it), none in the pit; the hand-back carries staff, never in crew
      S12 THEY FIGHT LIKE STAFF (rule 470(a)): their own brain against a fighter's on the same seeds: fewer turns ended beside one of theirs, circled
          or with one round their back, most turns behind the line, fewer blows on the camp; the ground read from ai.json staff_ground
-   PLANTED FAILS: --plant patches the fight in memory: staff counted outside the cap (17 on the board) and staff rolling the 20% death: S1 and S4
+   PLANTED FAILS: --plant patches the fight in memory: staff counted INSIDE the cap again (rule 468's way, re-aimed CREW TWO 12/16 for rule 670(a)) and staff rolling the 20% death: S1 and S4
    must go red, exit 1.
      node gates/the_staff_fight_too_gate.js           the gate
      node gates/the_staff_fight_too_gate.js --plant   the planted fight: S1 and S4 red
@@ -41,7 +41,7 @@ require(path.join(ROOT, 'engine/bohemia_names.js'));
 const CAMP = require(path.join(ROOT, 'engine/bohemia_camp.js'));
 const { engine } = require(path.join(ROOT, 'tools/bohemia_fight_headless.js'));
 const patch = PLANT ? rules => rules
-  .replace("const capN = Math.max(1, Math.min(fieldCap - staffIn.length, roster.length));", "const capN = Math.max(1, Math.min(fieldCap, roster.length));")
+  .replace("(typeof window !== 'undefined' && window.__PLANT_CAMP_TAKES_THE_CAP) ? fieldCap - staffIn.length : fieldCap", "fieldCap - staffIn.length")   /* RE-AIMED CREW TWO 12/16: the plant is now the old rule (the camp inside the cap), S1 red */
   .replace("else if (t.staff) { t.dead = true;", "else if (t.staff && rng() < 0.2) { t.dead = true;")
   .replace("if (t && t.staff) return 1;   /* __THE_STAFF_FIGHT_TOO__ (C7) */", "if (t && t.staff) return 0.2;") : null;
 const ctx = engine(patch ? { patch } : {}), F = ctx.FIGHT;
@@ -61,11 +61,12 @@ const mineOf = S => S.units.filter(u => u.side === 'you');
   const staff = freshCamp(['cook', 'scout', 'surgeon']);
   ctx.setSeed(11); F.setup({ auto: true, formation: null, company: [{ background: 'daytaler' }].concat(men(13)).map((m, i) => i === 0 ? Object.assign({}, m) : m), cap: 12, staff, party: { count: 8, faction: 'brigands', days: 4 } });
   let m = mineOf(F.S); const fighters = m.filter(u => !u.staff).length, st = m.filter(u => u.staff).length, main = m.some(u => u.main);
-  ok('S1a A NEW CREW, 14 fighters and 3 staff: 9 fighters, 3 staff, 5 waiting, YOU standing', fighters === 9 && st === 3 && F.S.reserve.length === 5 && main,
+  /* RE-AIMED CREW TWO 12/16 (VAMILY rule 670(a), amends 468: the camp never takes a fighter's place) */
+  ok('S1a A NEW CREW, 14 fighters and 3 staff: 12 fighters, 3 staff behind them, 2 waiting, YOU standing', fighters === 12 && st === 3 && F.S.reserve.length === 2 && main,
     fighters + ' fighters, ' + st + ' staff, ' + F.S.reserve.length + ' in the reserve, YOU ' + (main ? 'stands' : 'missing'));
   ctx.setSeed(12); F.setup({ auto: true, formation: null, company: men(20), cap: 16, staff, party: { count: 8, faction: 'brigands', days: 4 } });
   m = mineOf(F.S);
-  ok('S1b THE BLOCK WATCH (16), 20 fighters and 3 staff: 13 and 3', m.filter(u => !u.staff).length === 13 && m.filter(u => u.staff).length === 3,
+  ok('S1b THE BLOCK WATCH (16), 20 fighters and 3 staff: 16 and 3 (rule 670(a))', m.filter(u => !u.staff).length === 16 && m.filter(u => u.staff).length === 3,
     m.filter(u => !u.staff).length + ' and ' + m.filter(u => u.staff).length);
   ctx.setSeed(13); F.setup({ auto: true, formation: null, company: men(14), cap: 12, staff, party: { count: 8, faction: 'brigands', days: 4 }, arena: { id: 'pit' } });
   ok('S1c the pit: no staff', !mineOf(F.S).some(u => u.staff), mineOf(F.S).filter(u => u.staff).length + ' staff in the pit');
@@ -140,25 +141,30 @@ const mineOf = S => S.units.filter(u => u.side === 'you');
   ok('S4d her face on the dead list for good', !!CAMP.deadLooks()[(RET.followers.value.filter(r => r.id === 'cook')[0] || {}).look], JSON.stringify(CAMP.deadLooks()));
 }
 
-/* S5 THE PULL */
+/* S5 THE PULL. RE-AIMED CREW TWO 12/16 (VAMILY rule 670(e), the black ball, amends 468's pull on the camp): no blow of theirs lands on
+   his camp while a fighter of his stands, whatever the pull; it was 'the share of their blows on his camp is higher with the file's pull
+   than at 1', which the black ball makes 0 to 0 while his line holds. Counted blow by blow: before every step, whether a fighter of his
+   was up; a camp person losing health in that step with one up is a guarded blow */
 {
   const staff = freshCamp(['cook', 'scout', 'surgeon']);
-  const share = pull => {
-    F.setPull(pull); let on = 0, all = 0;
+  const onF = u => !u.dead && !u.down && !u.fled;
+  const guardedOn = pull => {
+    F.setPull(pull); let guarded = 0, after = 0;
     for (let i = 0; i < (QUICK ? 40 : 100); i++) {
       ctx.setSeed(3000 + i);
       F.setup({ auto: true, formation: null, company: men(8, 3), cap: 12, staff, party: { count: 9, faction: 'brigands', days: 8 } });
-      play();
-      const S = F.S, by = {}; S.units.forEach(u => { by[u.id] = u; });
-      S.log.forEach(e => { if (e.t === 'attack' && by[e.id] && by[e.id].side === 'them' && by[e.to] && by[e.to].side === 'you') { all++; if (by[e.to].staff) on++; } });
+      const S = F.S; let g = 0;
+      while (!S.over && g < 20000) { const u = F.current(); if (!u) break;
+        const up = S.units.some(v => v.side === 'you' && !v.staff && !v.decoy && onF(v)), hp = S.units.filter(v => v.staff).map(v => v.hp);
+        F.aiStep(u); g++;
+        S.units.filter(v => v.staff).forEach((v, k) => { if (v.hp < hp[k]) { if (up) guarded++; else after++; } }); }
     }
-    F.setPull(null); return { on, all, share: all ? on / all : 0 };
+    F.setPull(null); return { guarded, after };
   };
-  const one = share(1), file = share(null);
-  ok('S5 against roaming crews the share of their blows on his camp is higher with the file\'s pull than at 1', file.share > one.share,
-    'pull 1: ' + (100 * one.share).toFixed(1) + '% of ' + one.all + ', the file\'s x' + AI.camp_pull.value.reasons[AI.camp_pull.value.by_faction.brigands].pull + ': ' + (100 * file.share).toFixed(1) + '% of ' + file.all);
+  const one = guardedOn(1), file = guardedOn(null);
+  ok('S5 the pull never beats the black ball: no blow of theirs on his camp while a fighter of his stood, at the file\'s pull and at 1', one.guarded === 0 && file.guarded === 0,
+    'pull 1: ' + one.guarded + ' guarded, ' + one.after + ' after his line fell; the file\'s x' + AI.camp_pull.value.reasons[AI.camp_pull.value.by_faction.brigands].pull + ': ' + file.guarded + ' guarded, ' + file.after + ' after');
 }
-
 /* S6 THE ENEMY DOES NOT GROW */
 {
   const staff = freshCamp(['cook', 'scout', 'surgeon', 'blacksmith', 'paymaster']);
@@ -191,10 +197,11 @@ const mineOf = S => S.units.filter(u => u.side === 'you');
   const SET = fs.readFileSync(path.join(ROOT, 'slices/BOHEMIA_SETTLEMENT_SCREEN.html'), 'utf8');
   const hire = SET.indexOf("c.appendChild(act('Hire'"), take = SET.indexOf('function retinueTake(');
   ok('S8a the hall\'s Hire refuses at the cap, the words why', hire > 0 && /var full1 = companyFull\(\); if\(full1\) return openB\('hall', staffWords\('full', full1\)\)/.test(SET.slice(hire, hire + 600)) && /bats\(\) < price \|\| !!companyFull\(\)\)\);/.test(SET));
-  ok('S8b TAKE ON refuses at the cap', take > 0 && /var full0 = companyFull\(\); if\(full0\)/.test(SET.slice(take, take + 500)) && /bats\(\) < f\.price \|\| !!companyFull\(\)\);/.test(SET));
-  ok('S8c the count is his fighters and his camp against the origin\'s roster cap', /return \{ fighters: n, staff: staff, all: n \+ staff, cap: \(pk && pk\.roster\) \|\| 20/.test(SET));
+  /* RE-AIMED CREW TWO 12/16 (VAMILY rule 670(a), amends 468: 'I had a recruiter on me and because I couldn't hire anyone else'): the camp
+     has its own places by the fire; a full company never shuts TAKE ON, and the company's count is his fighters only */
+  ok('S8b TAKE ON is never shut by a full company (rule 670(a))', take > 0 && !/var full0 = companyFull\(\); if\(full0\)/.test(SET.slice(take, take + 600)) && /mine\.length >= sl \|\| bats\(\) < f\.price\);/.test(SET));
+  ok('S8c the count is his fighters only against the origin\'s roster cap, the camp said beside it (rule 670(a))', /return \{ fighters: n, staff: staff, all: n, cap: \(pk && pk\.roster\) \|\| 20/.test(SET));
 }
-
 /* S9 THE DATA */
 {
   const src = fs.readFileSync(path.join(ROOT, 'engine/bohemia_camp.js'), 'utf8'), m = src.match(/\/\* __STAFF_RULES__ \*\/ ([\s\S]*?) \/\* \/__STAFF_RULES__ \*\//);
@@ -228,9 +235,12 @@ const mineOf = S => S.units.filter(u => u.side === 'you');
   };
   const none = run([]), five = run(staff5);
   console.log('       12 fighters, no camp: won ' + (100 * none.win).toFixed(1) + '%, ' + none.rounds.toFixed(1) + ' rounds, ' + none.fell.toFixed(2) + ' fighters down a fight');
-  console.log('       7 fighters + 5 staff: won ' + (100 * five.win).toFixed(1) + '%, ' + five.rounds.toFixed(1) + ' rounds, ' + five.fell.toFixed(2) + ' fighters down, ' + (100 * five.staffDead).toFixed(1) + '% of staff dead a fight');
-  ok('S10a a full company with its camp wins less than without it (' + N + ' fights each)', five.win < none.win, (100 * none.win).toFixed(1) + '% -> ' + (100 * five.win).toFixed(1) + '%');
-  ok('S10b his camp dies when it is not kept', five.staffDead > 0, (100 * five.staffDead).toFixed(1) + '% a fight');
+  console.log('       12 fighters + 5 staff: won ' + (100 * five.win).toFixed(1) + '%, ' + five.rounds.toFixed(1) + ' rounds, ' + five.fell.toFixed(2) + ' fighters down, ' + (100 * five.staffDead).toFixed(1) + '% of staff dead a fight');
+  /* RE-AIMED CREW TWO 12/16 (VAMILY rule 670(a)(e), amends 468's 'the better your camp, the fewer you run with'): the camp takes no
+     fighter's place and nobody touches it while a fighter stands, so a full company with its camp wins as it wins without one, and
+     its camp dies only when the company is wiped */
+  ok('S10a a full company with its camp wins as often as without it, within the noise (' + N + ' fights each; rule 670(a))', five.win >= none.win - 0.08, (100 * none.win).toFixed(1) + '% -> ' + (100 * five.win).toFixed(1) + '%');
+  ok('S10b his camp dies only in a fight his fighters lost (rule 670(e))', five.staffDead <= 1 - five.win + 0.001, (100 * five.staffDead).toFixed(1) + '% of the camp dead a fight, ' + (100 * (1 - five.win)).toFixed(1) + '% of fights lost');
   ok('S10c the fight stays short (rounds within one and a half times)', five.rounds <= none.rounds * 1.5, none.rounds.toFixed(1) + ' -> ' + five.rounds.toFixed(1));
 }
 
@@ -240,7 +250,7 @@ const mineOf = S => S.units.filter(u => u.side === 'you');
    (circled), one of theirs round his back (west of him, within three); behind the middle of his line; and their blows on the camp a fight */
 {
   const staff = freshCamp(['cook', 'scout', 'surgeon']);
-  const ctl = engine({ patch: rules => (patch ? patch(rules) : rules).replace('if (u.staff && arche(u).stands_still) return staffStep(u);', 'if (false) return staffStep(u);').replace('if (u.staff) return staffStep(u);', 'if (false) return staffStep(u);') });   /* the control: the line's AUTO, past the standing camp too */
+  const ctl = engine({ patch: rules => (patch ? patch(rules) : rules).replace('if ((u.staff || u.nonFighter) && arche(u).stands_still) return staffStep(u);', 'if (false) return staffStep(u);')   /* RE-AIMED CREW TWO 12/16: the line now names their non-fighters too (rule 670(e)) */.replace('if (u.staff) return staffStep(u);', 'if (false) return staffStep(u);') });   /* the control: the line's AUTO, past the standing camp too */
   const d = (a, b) => Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y));
   const run = (C) => { const FF = C.FIGHT; let n = 0, beside = 0, circled = 0, behind = 0, line = 0, blows = 0, read = false;
     for (let i = 0; i < (QUICK ? 30 : 60); i++) {
@@ -262,7 +272,7 @@ const mineOf = S => S.units.filter(u => u.side === 'you');
   ok('S12a they end fewer turns beside one of theirs and circled than a fighter would', mine2.beside < asF.beside && mine2.circled <= asF.circled, f1(mine2.beside) + '% / ' + f1(mine2.circled) + '% against ' + f1(asF.beside) + '% / ' + f1(asF.circled) + '%');
   ok('S12b they end fewer turns with one of theirs round their back', mine2.behind < asF.behind, f1(mine2.behind) + '% against ' + f1(asF.behind) + '%');
   ok('S12c they stay behind the line (most of their turns west of the middle of his fighters)', mine2.line >= 75 && mine2.line > asF.line, f1(mine2.line) + '% against ' + f1(asF.line) + '%');
-  ok('S12d the camp takes fewer blows a fight', mine2.blows < asF.blows, f1(mine2.blows) + ' against ' + f1(asF.blows));
+  ok('S12d the camp takes no more blows a fight than a fighter would (RE-AIMED CREW TWO 12/16, rule 670(e): the black ball holds both at none while his line stands)', mine2.blows <= asF.blows, f1(mine2.blows) + ' against ' + f1(asF.blows));
   ok('S12e their ground is the file\'s (ai.json staff_ground read' + (STILL ? '; standing: archetypes.staff stands_still, rule 515(b))' : ')'), mine2.read || STILL);
 }
 

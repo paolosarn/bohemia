@@ -882,10 +882,12 @@ function draw(){
   S.hover = null;   /* a mouse's comparison is painted over the drawn screen (paintCmp), never kept through a redraw */
   /* EYES [eyes: one company number] (rule 150): one number for how many he can have, the same on the door, the bar and here,
      and how many fight, named so */
-  /* __THE_STAFF_FIGHT_TOO__ (STAFF, VAMILY rule 468, C10): his camp's people are in the company's count and stand in every fight (draft:true) */
+  /* __THE_STAFF_FIGHT_TOO__ (STAFF, VAMILY rule 468, C10), AMENDED by rule 670(a): his camp stands behind the line in a fight, untouchable while a fighter stands, and is never in the company's count */
   var campN = 0; try{ campN = window.BohemiaCamp ? BohemiaCamp.retinue().length : 0; }catch(e){}
-  document.getElementById('title').textContent = 'YOUR COMPANY  ' + (S.crew.filter(function(m){ return !m.dead; }).length + campN) + ' / ' + (S.cap || 20) + ' \u00b7 ' + (S.field || 12) + ' IN A FIGHT' + (campN ? ', ' + campN + ' CAMP' : '');
-  try{ teachCrewLine(S.crew.filter(function(m){ return !m.dead; }).length + campN, S.cap || 20); }catch(e){}   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635(b)) */
+  /* CREW TWO 12/16 (VAMILY rule 670(a), amends 468): the camp is said, never counted against the company (Battle Brothers' followers
+     are their own slots); the cap is his fighters */
+  document.getElementById('title').textContent = 'YOUR COMPANY  ' + S.crew.filter(function(m){ return !m.dead; }).length + ' / ' + (S.cap || 20) + ' \u00b7 ' + (S.field || 12) + ' IN A FIGHT' + (campN ? ' \u00b7 ' + campN + ' CAMP' : '');
+  try{ teachCrewLine(S.crew.filter(function(m){ return !m.dead; }).length, S.cap || 20); }catch(e){}   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635(b)) */
   var lit = campOn() ? -1 : S.sel;   /* CREW TWO (rule 670(b)): while one of the camp is picked, no man of the line is lit */
   ['front','back'].forEach(function(row){
     var el = document.getElementById(row); el.textContent = '';
