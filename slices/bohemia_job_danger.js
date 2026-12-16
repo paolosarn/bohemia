@@ -331,6 +331,13 @@
        at is still planned at once (a town's board asks). window.__PLANS_UNDER_THE_DOOR = the way it was. */
     doorHear();
     if (!root.__PLANS_UNDER_THE_DOOR && doorUp() && doorTouched()) { PLANST.doorWaited = (PLANST.doorWaited | 0) + 1; return planSoon(400); }
+    /* SPEED ONE __NO_PLANS_UNDER_THE_FIGHT__ (12/15/26, ask rows 1221, 1227; VAMILY rules 400, 529, 662). MEASURED (his late save, a road
+       fight on AUTO, the laptop, a trace of every task over 50 ms): one job's plan here, 50 to 120 ms in one piece at full speed (about
+       four times that on a phone's CPU), ran inside the fight: 179 ms of the fight's long tasks in 10 s, the fight's frames held. The
+       map's frame is off the glass under a fight (the phone board's own test, __NOTHING_WORKS_UNDER_THE_FIGHT__) and nobody reads a
+       waiting plan there: the plans wait for the map to come back and are made then, for the crew he comes home with. What he looks
+       at is still planned at once. window.__PLANS_UNDER_THE_FIGHT: the way it was. */
+    if (!root.__PLANS_UNDER_THE_FIGHT) { try { var FE = root.frameElement; if (FE && !FE.getClientRects().length) { PLANST.fightWaited = (PLANST.fightWaited | 0) + 1; return planSoon(1000); } } catch (e) {} }
     var t0 = performance.now(), ck = crewKey(), day = dayNow(), n = 0;
     while (PLANQ.length && (n === 0 || performance.now() - t0 < CFG.slice_ms)) {
       var rk = PLANQ.shift(), R = READS[rk]; if (!R || !R.plan) continue;
