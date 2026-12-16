@@ -1613,7 +1613,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/16o - NOBODY IS LET GO BY ACCIDENT</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">BUILD 12/16q - THE SHELTER LINE</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash
@@ -13582,7 +13582,10 @@ function combatMsgIn(d){
        a workshop that held no save when it opened writes none before BEGIN (else a reload would offer CONTINUE on a game nobody began) */
     if(!window.__SAVE_AT_OPEN && !window.__PLAY_BEGAN && __tt && (window.__BOHEMIA_DEMO_BUILD ? (!__tt.skipped && !__tt.newgames && !__tt.continues) : __tt.skipped === 'workshop')){ window.__SAVE_HELD = d.bohemiaCityState; return true; }
     window.__SAVE_HELD = null;
-    CITYSAVE.save(d.bohemiaCityState);
+    /* HOME DAYS ONE 12/16 __AN_OLD_TAB_GOES_TO_THE_NEWEST_GAME__ (ask row 1309): another tab of the game has saved a newer game since
+       this one last wrote (engine/bohemia_save.js 'stale'), so this tab writes nothing more and, the moment he looks at it, reloads onto
+       the newest game (the title, CONTINUE on its day). Before: the old tab's next save became the newest and rewound his game. */
+    if(CITYSAVE.save(d.bohemiaCityState) === 'stale'){ try{ staleTabGoesHome(); }catch(_e){} return true; }
     /* AND THE MUSIC HEARS A PAYDAY (8/20). This snapshot already carries the
        purse ledger, so being paid is visible from here without the city world
        having to say anything. See PAYSTING. */
@@ -20284,6 +20287,9 @@ window.INTENSITY=KILLMUS;
       migrated: false,
       lastLen: 0,
       quotaHits: 0,
+      known: -1,                     // HOME DAYS ONE: the newest generation on disk this tab has read or written (-1: none yet)
+      wrote: false,                  // HOME DAYS ONE: after its first write a tab knows the disk only by its own writes
+      stale: null,                   // HOME DAYS ONE: set when another tab wrote a newer game; this tab writes no more
       _lastErr: null
     };
 
@@ -20406,6 +20412,20 @@ window.INTENSITY=KILLMUS;
        a refused or torn write costs the newest state and nothing else. */
     function save(st, prefabs) {
       var a = readSlot(K_A), b = readSlot(K_B);
+      /* ---- AN OLD TAB NEVER WRITES OVER A NEWER GAME (HOME DAYS ONE 12/16, ask row 1309) ----------------
+         THE THIRD ROUTE TO THE TIME MACHINE, measured on the demo: his phone keeps tabs, and the link opened again is a second copy
+         of the game reading the same disk. Tab one played to day 48 and paid for a rank at his place; tab two, opened on day 3 and
+         left behind, saved once more (a half hour on its clock, its blur) and, its generation counted up from the disk's, it
+         became the newest save. Every reload after that was day 3, under a place that remembered day 48: a 2-day rank read
+         GOING UP 47 DAYS. So: a tab that has read or written the disk (known >= 0) and finds a generation on it newer than any
+         it knows has been overtaken by another tab. It writes nothing more (stale); the page that holds it reloads onto the
+         newest game. window.__SAVE_OLD_TABS_WRITE: the way it was (the gates' planted red). */
+      var onDisk = Math.max(a ? a.gen : -1, b ? b.gen : -1);
+      if (S.mode === 'disk' && !S.poisoned && (S.stale || (S.known >= 0 && onDisk > S.known)) && !opts.oldTabsWrite &&
+          !(typeof window !== 'undefined' && window.__SAVE_OLD_TABS_WRITE)) {
+        if (!S.stale) S.stale = { disk: onDisk, known: S.known, t: now() };
+        return 'stale';
+      }
       var best = Math.max(a ? a.gen : -1, b ? b.gen : -1, S.gen);
       S.gen = best + 1;
 
@@ -20444,6 +20464,7 @@ window.INTENSITY=KILLMUS;
       if (get(target) !== blob) { poison('storage did not keep what it was given'); return S.mode; }
 
       del(K_V1);                                     // the migration is complete
+      S.known = S.gen; S.wrote = true;               // HOME DAYS ONE: the newest this tab knows is the one it just wrote
       return S.mode;
     }
 
@@ -20457,6 +20478,7 @@ window.INTENSITY=KILLMUS;
       if (store && !S.poisoned) {
         var dead = tombGen();
         var a = readSlot(K_A), b = readSlot(K_B);
+        if (!S.wrote) S.known = Math.max(S.known, a ? a.gen : -1, b ? b.gen : -1);   // HOME DAYS ONE: what this tab began from (a later read never makes an overtaken tab current)
         if (a && a.gen <= dead) a = null;            // killed by a poisoned run
         if (b && b.gen <= dead) b = null;
         if (a) best = a;
@@ -20517,6 +20539,16 @@ window.INTENSITY=KILLMUS;
 const CITYSAVE=BohemiaSave.make({name:'bohemia_city_save',
   prefabs:function(){ return (typeof G!=='undefined'&&G._prefabApproved)||null; }});
 CITYSAVE.probe();
+/* HOME DAYS ONE 12/16 __AN_OLD_TAB_GOES_TO_THE_NEWEST_GAME__ (ask row 1309): this tab was overtaken by another tab's newer save. It
+   reloads onto that game the moment it is on his screen (at once if it is now, else when he next looks at it); nothing pops up and
+   nothing of the old tab is written (its last snapshot is held back the way NEW GAME holds it). window.__STALE_TAB_STAYS: the gates'
+   look before the reload. */
+function staleTabGoesHome(){
+  if(window.__STALE_TAB_GOING) return; window.__STALE_TAB_GOING = { at: Date.now(), stale: CITYSAVE.stale || null };
+  var go = function(){ if(window.__STALE_TAB_STAYS) return; window.__BOH_FORGET = true; try{ location.reload(); }catch(_e){} };
+  if(document.visibilityState !== 'hidden') { setTimeout(go, 60); return; }
+  document.addEventListener('visibilitychange', function(){ if(document.visibilityState !== 'hidden') go(); });
+}
 const MUS={AC:null,MAST:null,playing:false,cur:0,curSlot:1,step:0,uiStep:0,nextT:0,timer:null,layers:0,V:{},hero:{},built:false,
  lib(){return MFACTIONS.concat(MLOOPS);}, fac(){return this.curSlot===2?this.slotObj(this.cur,2):this.lib()[this.cur];},
  song2:{

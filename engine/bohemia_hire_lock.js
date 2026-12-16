@@ -184,7 +184,14 @@
     var hired = !!m.hired || (Array.isArray(h) && h.some(function (x) { return x && x.name && key(x.name) === k; }));
     if (!w.some(function (x) { return x && x.dismissed && key(x.name) === k; })) {
       var row = { name: name, look: m.look || null, hired: hired, dismissed: true, day: m.day == null ? null : m.day };
-      if (why) row.why = why; w.push(row); put(WK, w);
+      if (why) row.why = why;
+      /* CREW TWO 12/16 (VAMILY rule 670(c)(f), engine/bohemia_shelter_line.js): THE LET-GO ROW KEEPS HIM. MEASURED: his crew-screen
+         record went on the screen's next save and his hired row went in the scrub below, so a man let go could never come back whole.
+         Now his hire's row rides here before the scrub takes it, and the caller's record of him (m.kept) and his town (m.line) too */
+      if (Array.isArray(h)) { var hr = h.filter(function (x) { return x && x.name && key(x.name) === k; })[0]; if (hr) row.hiredRow = JSON.parse(JSON.stringify(hr)); }
+      if (m.kept && typeof m.kept === 'object') row.kept = m.kept;
+      if (m.line && typeof m.line === 'object') row.line = m.line;
+      w.push(row); put(WK, w);
     }
     scrub(); notify('dismiss', name); return true;
   }

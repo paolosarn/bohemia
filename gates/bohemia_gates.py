@@ -12488,6 +12488,16 @@ GATES = [
      "frames; S1 the same pixels (every face both ways, a worker atlas against the page's: 0 bytes); B1 the same brain (six fights from the "
      "fight's start, old way and new: equal logs to the byte, the new 1.25x as quick); E1. PLANTED (a second boot, every old way armed): A2's "
      "three and B1's speed each red. Record records/BOHEMIA_SPEED_TWO_THE_FIGHT_ON_HIS_PHONE_12_16_26.md. About 9 min (--quick 5)", True),
+    ('HIS PLACE KEEPS THE DAY', ['node', 'gates/his_place_keeps_the_day_gate.js'],
+     "HOME DAYS ONE 12/16, ask row 1309 (Paolo 12/16 on his place's garden card, THE BEDS GOING UP 47 DAYS: '47 days for garden bed?'). "
+     "THE CAUSE, reproduced: an old tab of the game wrote its day-3 save over the day-48 game while his place, in its own key, kept the "
+     "day-48 rank. S1 BohemiaHome.mend puts every timer of his place inside its own length (planted: the old count reads 47, red); S2 no "
+     "rank of 13 things shows more than its own days; S3 one disk, two tabs: the overtaken tab writes nothing (planted: old tabs write, "
+     "red); S4 the shell's save is engine/bohemia_save.js verbatim, the demo carries the way home; S5 his place rides the one save, the "
+     "mend at both restore answers and the rank table, the walk's house is WALK_HOME. Live on the demo: L1 the old tab, L2 his phone as "
+     "it stands (planted red), L3 the garden's card by a real tap (the rank said once, GOING UP 2 DAYS), L4 the fight's redo, L5 a new "
+     "game, P1 planted the way it was (day 3 under day 50, red). Record records/BOHEMIA_HOME_DAYS_ONE_THE_47_DAY_GARDEN_12_16_26.md. "
+     "About 12 min (--static for the Node legs, --no-plants skips P1)", True),
     ('THE MAP HOLDS ON HIS PHONE', ['node', 'gates/the_map_holds_on_his_phone_gate.js'],
      "MAP ENGINE ONE 12/16, VAMILY rule 668 (a) (b) (e), ask rows 1299 and 1300 (Paolo 12/16: 'its almost like unplayable on my phone rn "
      "combat and map so choppy... this is a phone game first'; 'the graphics be glitching'). His late save, the coordinator's meter "
@@ -12628,6 +12638,16 @@ GATES = [
      "off), L2 LET YOLANDA GO? on the phone with her face and level, L3 YES takes her alone, L4 RAUL's question dropped by a tap on the cook, "
      "L5 LET THE ROAD KNIGHT GO? with his face and level, NOTHING takes him alone, L6 a stale NOTHING lets nobody go, L7 nothing thrown. "
      "PLANTED: __PLANT_CAMP_NOT_A_PICK (L1 red), __PLANT_PRESS_UNCHECKED (L6 red). About 12 min", True),
+    ('THE SHELTER LINE', ['node', 'gates/the_shelter_line_gate.js'],
+     "CREW TWO 12/16, VAMILY rule 670(c)(f), ask rows 1311 and 1313 (Paolo 12/16: 'you made me accidentally kick two of my fucking veterans "
+     "and I can't get them back' and 'where would I go to get people I dismissed'); records/BOHEMIA_CREW_TWO_THE_SHELTER_LINE_12_16_26.md. "
+     "Headless on engine/bohemia_shelter_line.js: H1 owes and thins by the night, capped; H2 takeBack carries his whole record; H3 the fault's "
+     "man fresh at his fight-mates' level (the company book), an older let-go quietly gone; H4 the road's and the bill's men in no line; H5 "
+     "he leaves after his nights, the feed says where, once; H6 the engine reads records/target/bb/shelter_line.json. Live on the demo from "
+     "his late save, a finger (the mouse on the laptop), upright, sideways and 1920x1080: L1 the let-go line says where he went and his row "
+     "keeps record and town; L2 he stands in the town's post line and the hall shows him AT THE SHELTER with his level and debt; L3 he says it; "
+     "L4 TAKE BACK takes what he owes; L5 the crew screen: back whole (level, XP, perk, numbers); L6 the fault-lost veteran fresh, free, back; "
+     "L7 nothing thrown. PLANTED: __PLANT_SHELTER_NO_RECORD (L5 red), __PLANT_SHELTER_FREE (L4 red). About 15 min", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).

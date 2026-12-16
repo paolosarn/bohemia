@@ -421,7 +421,7 @@ html:not(#s3a):not(#s3b) body .bst-row>i.bst-ab,html:not(#s3a):not(#s3b) body .b
 <script src="../engine/bohemia_idles.js"></script>  <!-- __EVERYBODY_IDLES__ (ANIMATION, rule 130(a)): the man on his card breathes and idles -->
 <script src="../engine/bohemia_long_injury.js"></script>
 <script src="../engine/bohemia_names.js"></script>  <script src="../engine/bohemia_unique_name.js"></script>  <!-- FIXES item 10 (rule 351(b)): the hire lock renames a twin with a new surname -->
-<script src="../engine/bohemia_condition.js"></script>  <script src="../engine/bohemia_hire_lock.js"></script>  <!-- A HIRE IS LOCKED IN (rule 295): every hire on this screen, one name each -->  <!-- CAMP __STRUCK_DOWN_HE_STILL_FIGHTS__ (rule 234): the one clock for a wound and the marks, by name -->
+<script src="../engine/bohemia_condition.js"></script>  <script src="../engine/bohemia_hire_lock.js"></script>  <script src="../engine/bohemia_shelter_line.js"></script>  <!-- CREW TWO (rule 670(f)): where a man let go waits -->  <!-- A HIRE IS LOCKED IN (rule 295): every hire on this screen, one name each -->  <!-- CAMP __STRUCK_DOWN_HE_STILL_FIGHTS__ (rule 234): the one clock for a wound and the marks, by name -->
 <script src="../engine/bohemia_money_words.js"></script>
 <script src="bohemia_injury_card.js"></script>  <!-- CAMP (rules 234(d), 241(c)): the injury card, the town clinic's own drawing -->
 <script src="../engine/bohemia_bag_sort.js"></script>
@@ -1606,8 +1606,19 @@ function dismiss(i, paid){
     payWas = po.pay; try{ var bp = upFind('__barPaintRead'); if(typeof bp === 'function') bp(); var pb = upFind('billPublish'); if(typeof pb === 'function') pb(); }catch(e){} }
   else if(po && window.BohemiaMood && BohemiaMood.hit){ try{ BohemiaMood.hit(S.crew.filter(function(x){ return x !== m && !x.dead && !x.main; }).map(function(x){ return { name: x.name, main: false }; }),
     BohemiaBook.table().payoff_skipped_mood, BohemiaBook.line('skipped_why', { first: BohemiaBook.first(m.name) }), S.today || null); }catch(e){} }
-  var back = [], kept = [], at = order().indexOf(i);
-  gearOf(m).forEach(function(g){ if(S.bag.length < BAG_SLOTS){ if(g.it.keep == null) g.it.keep = true; S.bag.push(g.it); back.push(g.it); } else kept.push(g.it); m.gear[g.slot] = null; });
+  var back = [], kept = [], keptGear = {}, at = order().indexOf(i);
+  gearOf(m).forEach(function(g){ if(S.bag.length < BAG_SLOTS){ if(g.it.keep == null) g.it.keep = true; S.bag.push(g.it); back.push(g.it); } else { kept.push(g.it); keptGear[g.slot] = g.it; } m.gear[g.slot] = null; });
+  /* ==== CREW TWO 12/16 __HE_IS_KEPT__ (VAMILY rule 670(c)(f), engine/bohemia_shelter_line.js): MEASURED, his record went on this screen's
+     next save (saveClimb writes only the men here) and his hire's row in the lock's scrub, so a man let go could never come back whole.
+     Now his whole record rides on his let-go row (what he walked off in, his level, perks, numbers, wounds) and the town nearest the
+     company (the map's startTownPick), where he waits in the line by its hall ==== */
+  var keptRec = null, shelterTown = null;
+  try{ keptRec = JSON.parse(JSON.stringify({ name: m.name, look: m.look || null, bgId: m.bgId || null, background: m.background || null, level: m.level | 0 || 1, xp: m.xp | 0, points: m.points | 0,
+    perks: (m.perks || []).slice(), stats: m.stats || null, stars: m.stars || null, trait: m.trait || null, traits: m.traits || null, gear: keptGear, hurt: m.hurt || null,
+    mark: m.mark || null, marks: m.marks || null, rolls: m.rolls || [], tally: m.tally || null, hired: !!m.hired, woman: !!m.woman, sex: m.sex || null })); }catch(e){ keptRec = null; }
+  try{ var stp = upFind('startTownPick'), st0 = typeof stp === 'function' ? stp() : null; shelterTown = st0 && st0.name ? String(st0.name) : null; }catch(e){ shelterTown = null; }
+  var letDay = S.today || null; try{ if(window.BohemiaShelter && BohemiaShelter.today) letDay = BohemiaShelter.today(S.today) || letDay; }catch(e){}   /* the map's own day, the one the line counts by */
+  /* ==== end __HE_IS_KEPT__ (the write is below, in the one write) ==== */
   /* the line loses him, and every index past his moves down one */
   ['front','back'].forEach(function(row){ S[row] = S[row].map(function(ix){ return ix == null || ix === i ? null : ix > i ? ix - 1 : ix; }); });
   S.crew.splice(i, 1);
@@ -1617,13 +1628,14 @@ function dismiss(i, paid){
     if(((inj4 && inj4.marks && inj4.marks.length) || (m.marks && m.marks.length) || m.mark) && window.BohemiaCamp && BohemiaCamp.did) BohemiaCamp.did('retire_hurt', m.name); }catch(e){}
   /* ONE COMPANY (PLUMBER 2, rule 327): the one write, engine/bohemia_hire_lock.js dismiss: the let-go list once, and out of the
      hired, the hand-over and the line, so the shop, the town, the camp, the map and the phone all lose him at once */
-  try{ if(window.BohemiaHireLock && BohemiaHireLock.dismiss) BohemiaHireLock.dismiss({ name: m.name, look: m.look || null, hired: !!m.hired, day: S.today || null });
+  try{ if(window.BohemiaHireLock && BohemiaHireLock.dismiss) BohemiaHireLock.dismiss({ name: m.name, look: m.look || null, hired: !!m.hired, day: letDay, kept: keptRec, line: shelterTown ? { town: shelterTown, since: letDay | 0 } : null }, 'let go');
     else { var w = JSON.parse(localStorage.getItem(WKEY) || '[]') || []; w.push({ name: m.name, look: m.look || null, hired: !!m.hired, dismissed: true, day: S.today || null });
     localStorage.setItem(WKEY, JSON.stringify(w)); } }catch(e){}
   var o = order(); S.sel = o.length ? o[Math.min(o.length - 1, Math.max(0, at))] : 0;   /* the man who stood next to him in the strip */
   S.ask = null; S.cmp = null; S.pick = null; S.raise = null; S.talked = null;
   saveBag(); saveClimb(); saveForm();
   var words = (po ? (payWas ? BohemiaBook.line('paid_off', { name: m.name, pay: BohemiaMoneyWords.bat(payWas) }) : BohemiaBook.line('let_go_cold', { name: m.name })) : m.name + ' took his pay and walked.') + (back.length ? ' His ' + back.map(shortName).join(', ') + (back.length === 1 ? ' is' : ' are') + ' in the stash.' : '') + (kept.length ? ' The stash was full: he walked off in his ' + kept.map(shortName).join(', ') + '.' : '');   /* draft:true */
+  try{ var SW = window.BohemiaShelter && BohemiaShelter.words ? BohemiaShelter.words() : null; if(SW && SW.walks_to) words += ' ' + BohemiaShelter.fill(shelterTown ? SW.walks_to : SW.walks_off, { town: shelterTown || '', He: m.woman ? 'She' : 'He', he: m.woman ? 'she' : 'he', him: m.woman ? 'her' : 'him', his: m.woman ? 'her' : 'his' }); }catch(e){}   /* CREW TWO (670(f)): where he went, so he can be found */
   post('dismiss', {name:m.name, back:back.map(function(x){ return x.id; }), kept:kept.map(function(x){ return x.id; }), paid:payWas}); sfx('equip');
   try{ var F = upFind('BOHEMIA_FEED'); if(F && F.push) F.push({ who: '@thecrew', txt: m.name + ' is out. ' + (payWas ? 'Paid off, ' + BohemiaMoneyWords.bat(payWas) + '. ' : po ? 'You let him go with nothing. ' : 'You let him go. ') + (back.length ? 'Left his gear.' : 'Took nothing.'), kind: 'mine', draft: true }); }catch(e){}   /* the phone's feed says it (draft:true) */
   try{ var D = upFind('DAY'); if(D && D.happened) D.happened(m.name + ' was let go.', 'crew'); }catch(e){}
@@ -1760,7 +1772,14 @@ function open(o){
       if(Array.isArray(def.perks) && def.perks.length){ m.perks = def.perks.slice(); m.points = Math.max(0, (m.points | 0) - def.perks.length); }   /* HIRES __FOURTEEN_RARE_MEN__: the rare man's trade perk, one of his level points (rolledIn's rule) */
       var g = def.gear || {};   /* he walks in wearing what he held at the post (RUN TWO [the hire shows the whole man], 10/24) */
       m.gear = {main:C.itemOf('weapon', g.main), off:C.itemOf('shield', g.off), body:C.itemOf('body', g.body), head:C.itemOf('head', g.head)};   /* RUN TWO __THE_RARE_MAN_AT_THE_POST__: a rare man walks in with his shield and helm on (an ordinary hire carries none: null as before) */
-      if(def.line) m.pain = def.line; S.crew.push(m); }); }catch(e){}
+      if(def.line) m.pain = def.line;
+      /* CREW TWO (rule 670(c)(f)): a man taken back from a shelter line comes back WHOLE: his record rides in his hire's row (def.climb,
+         engine/bohemia_shelter_line.js takeBack), laid on him while this screen's own record has none of him (its save then keeps it) */
+      if(def.climb && typeof def.climb === 'object' && !(window.__PLANT_SHELTER_NO_RECORD || (function(){ try{ return window.top.__PLANT_SHELTER_NO_RECORD; }catch(e){ return false; } })())){ var cb0 = {};   /* the gate's plant (gates/the_shelter_line_gate.js P1): his record never laid back on */ try{ cb0 = JSON.parse(localStorage.getItem(CKEY) || '{}') || {}; }catch(e){}
+        if(!cb0[def.name]){ var dc = def.climb; if(dc.level) m.level = dc.level | 0; if(dc.xp != null) m.xp = dc.xp; m.points = dc.points | 0; m.perks = Array.isArray(dc.perks) ? dc.perks.slice() : [];
+          if(dc.stats) m.stats = dc.stats; if(dc.gear){ ['main','off','body','head','bag1','bag2','belt'].forEach(function(sl){ if(dc.gear[sl]) m.gear[sl] = dc.gear[sl]; }); }
+          m.hurt = dc.hurt || null; m.mark = dc.mark || null; m.marks = dc.marks || null; m.rolls = Array.isArray(dc.rolls) ? dc.rolls.slice() : []; m.tally = dc.tally || null; m.back = def.back || true; } }
+      S.crew.push(m); }); }catch(e){}
   /* __WHO_YOU_HIRE_FIGHTS__: a man who walked (or was let go) is not on this screen */
   var wn = walkedNames(); if(wn.length) S.crew = S.crew.filter(function(m){ return m.main || wn.indexOf(m.name) < 0; });
   if(o.origin) S.origin = o.origin;

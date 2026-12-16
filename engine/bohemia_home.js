@@ -758,10 +758,14 @@
       note(rec, { kind: 'ranked', what: nm, day: r.up.day | 0 }); r.up = null; }
     if (out.length) { if (!rec.rankNews) rec.rankNews = []; out.forEach(function (x) { rec.rankNews.push(x); }); }
     return out; }
+  /* how many days the rank a thing is going up to takes (its row's `days`, at least one) */
+  function rankLen(row, to) { var s = row && row.ranks ? row.ranks[(to | 0) - 1] : null; return Math.max(1, (s && s.days) | 0 || 1); }
   function rankOf(rec, id, day) { var row = rankRow(id); if (!row) return null; var r = rec && rec.ranks && rec.ranks[id] ? rec.ranks[id] : { rank: 1, up: null };
     var n = r.rank | 0 || 1, max = (row.ranks || []).length, nx = n < max ? row.ranks[n] : null;
+    /* HOME DAYS ONE (ask row 1309): what is left is never more than the rank's own days (mend() below puts the record right; this is
+       the card's floor, so no card can ever read 47 for a 2-day rank) */
     return { id: id, rank: n, max: max, name: row.names ? row.names[n - 1] : id, of: row.of, eff: rankEffAt(row, n),
-             up: r.up ? { to: r.up.to, day: r.up.day, left: Math.max(0, (r.up.day | 0) - (day | 0)), name: row.names ? row.names[r.up.to - 1] : id } : null,
+             up: r.up ? { to: r.up.to, day: r.up.day, left: Math.max(0, Math.min(rankLen(row, r.up.to), (r.up.day | 0) - (day | 0))), name: row.names ? row.names[r.up.to - 1] : id } : null,
              next: nx ? { rank: n + 1, cost: nx.cost | 0, days: nx.days | 0, name: row.names ? row.names[n] : id, eff: rankEffAt(row, n + 1), line: (row.lines || [])[n] || '' } : null }; }
   function rankEff(rec, id) { var row = rankRow(id); if (!row) return {}; var n = rec && rec.ranks && rec.ranks[id] ? rec.ranks[id].rank | 0 || 1 : 1; return rankEffAt(row, n); }
   /* stands: the map says the thing stands at his place (built and done); have: his batteries */
@@ -805,6 +809,31 @@
     if (v.drop > 0) return { id: 'drop', line: f(W.visit_drop, { n: v.drop }), buttons: [{ id: 'drop', label: W.drop || 'DROP IT OFF', gold: true }] };
     if (v.can && v.can.name) return { id: 'can_rank', line: f(W.visit_can, { what: v.can.thing, to: v.can.name, n: v.can.cost }), buttons: [] };
     return null; }
+  /* ---------------- HOME DAYS ONE 12/16 (ask row 1309; Paolo 12/16, his place's garden card: '47 days for garden bed?') ----------------
+     HIS PLACE NEVER RUNS AHEAD OF THE DAY CLOCK. Every timer in this record is a day of the map's clock. MEASURED (records/
+     BOHEMIA_HOME_DAYS_ONE_THE_47_DAY_GARDEN_12_16_26.md): an older save of the game came back over a newer place (an old tab of the game
+     wrote its day-3 save over the day-48 game; his place lived in its own key and kept the day-48 rank), so THE BEDS, a 2-day rank paid on
+     day 48 and ready on day 50, read GOING UP 47 DAYS on day 3. The map now carries the place inside the one save (its __HIS_PLACE_RIDES_
+     THE_SAVE__) and an old tab never writes over a newer game (engine/bohemia_save.js); mend() is the repair for a record already broken on
+     his phone, and the floor under every load: a rank going up is never more than its own days off and was never paid after today; a
+     place he built, the run's next dog, the man at the gate, a caller's wait and the day he planted are never after today. Silent (he is
+     told nothing: the record is put right). Returns what it moved (empty when the place and the clock agree). Pure. */
+  function mend(rec, day) {
+    var out = []; if (!rec) return out; day = day | 0; if (day < 1) return out;
+    var fix = function (what, was, now) { out.push({ what: what, was: was | 0, now: now }); return now; };
+    if (rec.ranks) for (var id in rec.ranks) { var r = rec.ranks[id], row = rankRow(id); if (!r || !r.up || !row) continue; var len = rankLen(row, r.up.to);   /* no rank table yet: its length is unknown, left for the mend after it loads */
+      if (r.up.at != null && (r.up.at | 0) > day) r.up.at = fix('rank ' + id + ' paid', r.up.at, day);
+      if ((r.up.day | 0) - day > len) r.up.day = fix('rank ' + id + ' ready', r.up.day, day + len); }
+    (rec.places || []).forEach(function (p) { if (p && (p.day | 0) > day) p.day = fix('place ' + p.id, p.day, day); });
+    if (rec.kennel && (rec.kennel.since | 0) > day) rec.kennel.since = fix('kennel', rec.kennel.since, day);
+    if (rec.planted && (rec.planted.day | 0) > day) rec.planted.day = fix('planted', rec.planted.day, day);
+    if (rec.gateLast != null && (rec.gateLast | 0) > day) rec.gateLast = fix('gate last', rec.gateLast, day);
+    if (rec.gate) { var gw = Math.max(1, (op().strangers || {}).waits | 0 || 2);
+      if ((rec.gate.day | 0) > day) rec.gate.day = fix('gate came', rec.gate.day, day);
+      if ((rec.gate.until | 0) - day > gw) rec.gate.until = fix('gate waits', rec.gate.until, day + gw); }
+    if (rec.calls && rec.calls.open && (rec.calls.open.day | 0) > day) rec.calls.open.day = fix('caller', rec.calls.open.day, day);
+    return out;
+  }
   /* the map sends the crews it owes, once each */
   function callOwed(rec) { var K = callsOf(rec), o = K.owed.slice(); K.owed = []; return o; }
   function save(rec) { try { return JSON.stringify(rec); } catch (e) { return null; } }
@@ -822,7 +851,8 @@
               /* HOME BASE 7 (plan G) */ firstDesk: firstDesk,
               /* HOME BASE 9 (rule 535(b)) */ coolKinds: coolKinds, coolHere: coolHere, coolPace: coolPace, coolHeld: coolHeld, coolPut: coolPut, coolTake: coolTake, coolAge: coolAge,
               /* HOME BASE 9 (rule 527) */ callTick: callTick, callChoices: callChoices, callAnswer: callAnswer, callOwed: callOwed, callsOf: callsOf,
-              /* HOME BASE 10 (rule 611, 568, 584(c)) */ rankIds: rankIds, rankRow: rankRow, rankOf: rankOf, rankEff: rankEff, rankUp: rankUp, rankSettle: rankSettle, rankNews: rankNews,
+              /* HOME BASE 10 (rule 611, 568, 584(c)) */ rankIds: rankIds, rankRow: rankRow, rankOf: rankOf, rankEff: rankEff, rankUp: rankUp, rankSettle: rankSettle, rankNews: rankNews, rankLen: rankLen,
+              /* HOME DAYS ONE (ask row 1309) */ mend: mend,
               storeHeld: storeHeld, storeRoom: storeRoom, storeDrop: storeDrop, storeTake: storeTake, hoardAdd: hoardAdd, hoardHeld: hoardHeld, hoardTake: hoardTake, visit: visit,
               /* HOME BASE THIRTEEN (rule 633) */ nextEarn: nextEarn, gateTick: gateTick, gateAnswer: gateAnswer, mouths: mouths, raidStars: raidStars, crewStars: crewStars, raidHit: raidHit, rebuilt: rebuilt,
               tierOf: tierOf, tierNeed: tierNeed, kennelTick: kennelTick, kennelTake: kennelTake };
