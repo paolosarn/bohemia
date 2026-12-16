@@ -30,6 +30,31 @@ def shipped_of(render_png, slug):
     return os.path.join(SHIP, name + ('_night' if night else '') + '.webp')
 
 
+PIN = 'a597c08a8'   # the scene the regions are rendered from (tools/bohemia_slop_hunt_towns_region_render.py PIN)
+_REF = {}
+
+
+def theirs_of(tgt):
+    """12/16: what ANOTHER lane has painted on this picture since the pinned scene (WIDE TWO's town that goes on past the frame reached
+    into Anarchists' corner, and a region laid there painted over it): the picture as it stood before this lane first touched it, against
+    the picture at the pin; changed by more than the webp's grain, as a patch. Those pixels are kept as they are and are never the judge"""
+    if tgt in _REF: return _REF[tgt]
+    import subprocess, io
+    rel = os.path.relpath(tgt, R)
+    try:
+        log = subprocess.check_output(['git', '-C', R, 'log', '--format=%h %s', '--', rel]).decode().split('\n')
+        mine = [l.split()[0] for l in log if l and 'SLOP HUNT TOWNS' in l]
+        ref = (mine[-1] + '^') if mine else 'HEAD'
+        g = lambda r: np.asarray(Image.open(io.BytesIO(subprocess.check_output(['git', '-C', R, 'show', '%s:%s' % (r, rel)], stderr=subprocess.DEVNULL))).convert('RGB')).astype(np.float32)
+        pin, bef = g(PIN), g(ref)
+        th = np.abs(bef - pin).mean(-1) > 12
+        from scipy import ndimage
+        th = ndimage.binary_dilation(ndimage.binary_opening(th, iterations=1), iterations=3)
+    except Exception as e:
+        th = None
+    _REF[tgt] = th; return th
+
+
 def main():
     folder, slug = sys.argv[1], sys.argv[2]; dry = '--dry' in sys.argv
     plan = json.load(open(os.path.join(folder, 'plan_%s.json' % slug)))
@@ -57,6 +82,9 @@ def main():
             if seam[3]: band[-BAND:, :] = True
             if seam[0]: band[:, :BAND] = True
             if seam[2]: band[:, -BAND:] = True
+            TH = theirs_of(tgt); th = TH[y0:y1, x0:x1] if TH is not None else np.zeros(old.shape[:2], bool)
+            band &= ~th                                          # their paint is never the judge of the seam
+            if not band.any(): report.append((os.path.basename(tgt), i, 'NOT LAID: no edge left outside another lane\'s paint')); continue
             d = float(np.abs(reg[..., :3][band] - old[band]).mean())
             inner = float(np.abs(reg[..., :3][~band] - old[~band]).mean())
             if d > LIMIT: report.append((os.path.basename(tgt), i, 'NOT LAID: the edge band differs by %.1f' % d)); continue
@@ -66,11 +94,14 @@ def main():
                 if hi: v = np.minimum(v, np.clip((n - 1 - k - FEATHER / 2) / FEATHER, 0, 1))
                 return v
             m = ramp(y1 - y0, seam[1], seam[3])[:, None] * ramp(x1 - x0, seam[0], seam[2])[None, :]
+            if th.any():                                         # keep every pixel another lane painted, feathered off it
+                from scipy import ndimage
+                m = np.minimum(m, ndimage.uniform_filter(1.0 - th.astype(np.float32), size=7)); m[th] = 0.0
             before = [round(float(v), 2) for v in old[FEATHER:-FEATHER, FEATHER:-FEATHER].reshape(-1, 3).mean(0)]
             A[y0:y1, x0:x1] = old * (1 - m[..., None]) + reg[..., :3] * m[..., None]
             after = [round(float(v), 2) for v in A[y0 + FEATHER:y1 - FEATHER, x0 + FEATHER:x1 - FEATHER].reshape(-1, 3).mean(0)]
-            laid += 1; report.append((os.path.basename(tgt), i, 'laid: band %.1f, inside %.1f, box %s' % (d, inner, [x0, y0, x1, y1])))
-            REC.append({'picture': os.path.basename(tgt), 'box': [x0, y0, x1, y1], 'band': round(d, 2), 'inside': round(inner, 2), 'before': before, 'after': after})
+            laid += 1; report.append((os.path.basename(tgt), i, 'laid: band %.1f, inside %.1f, box %s%s' % (d, inner, [x0, y0, x1, y1], ', kept %d px of another lane\'s paint' % int(th.sum()) if th.any() else '')))
+            REC.append({'picture': os.path.basename(tgt), 'box': [x0, y0, x1, y1], 'band': round(d, 2), 'inside': round(inner, 2), 'before': before, 'after': after, 'kept_theirs_px': int(th.sum())})
         if laid and not dry:
             Image.fromarray(np.clip(A, 0, 255).astype(np.uint8)).save(tgt, quality=82, method=6)
     for r in report: print('  %-34s r%d  %s' % r)
