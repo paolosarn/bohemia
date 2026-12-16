@@ -4518,7 +4518,10 @@ const FIGHT = (function () {
        men all got out in round one); the hold ends after the turns his front column needs and one more, so nothing can stall it */
     if (S.retreat && S.fromLine && S.round <= lineHold()) S.order = S.order.filter(function (id) { return byId(id).side === 'you'; });
   }
-  function byId(id) { return S.units.filter(function (u) { return u.id === id; })[0]; }
+  /* __THE_SAME_ANSWERS_WITH_NO_GARBAGE__ (FIGHT ENGINE ONE 12/16, VAMILY rules 666, 668; records/BOHEMIA_FIGHT_ENGINE_ONE_RESEARCH_12_16_26.md
+     s2b): who a man is by his id was a filter of every man (a new array each call), asked for every man every frame (FIGHT.current(), the
+     marks, the act's two men): the same first match by a loop. window.__GARBAGE_BACK: the old way (the gate's plant and the A/B) */
+  function byId(id) { if (window.__GARBAGE_BACK) return S.units.filter(function (u) { return u.id === id; })[0]; const L = S.units; for (let i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return undefined; }
   function current() { return S.over ? null : byId(S.order[S.idx]); }
   /* skip the fallen; begin the next man's turn */
   function settle() {
@@ -13527,8 +13530,14 @@ function poseOf(v, now) {
   /* standing: a man pushing a cart faces where the rules turned it (cartTurn: what would hurt him first), so the cart and his body agree */
   if (v.cart && v.staff && v.cartFace != null && v.morale !== 'Fleeing' && !(UI.drag && UI.drag.u === v)) { turnTo(v, v.cartFace, now); return { col: clipCol('stand', 0, L), clip: 'stand' }; }
   /* standing: he faces the nearest man of theirs he knows of (a man fleeing faces away) */
-  const foe = FIGHT.S.units.filter(function (o) { return FIGHT.onField(o) && o.side !== v.side; })
+  /* __THE_SAME_ANSWERS_WITH_NO_GARBAGE__ (FIGHT ENGINE ONE): the nearest of theirs was a filter and a sort of every man, for every standing
+     man, every frame (80 x 80 at 80 men, two new arrays each); the same man (the first in the board's order at the least distance, as the
+     stable sort gave) by a loop. window.__GARBAGE_BACK: the old way; window.__GARBAGE_PLANT: the gate's plant (the last of a tie) */
+  let foe = null, fd = Infinity;
+  if (window.__GARBAGE_BACK) foe = FIGHT.S.units.filter(function (o) { return FIGHT.onField(o) && o.side !== v.side; })
     .sort(function (p, q) { return Math.abs(p.x - v.x) + Math.abs(p.y - v.y) - Math.abs(q.x - v.x) - Math.abs(q.y - v.y); })[0];
+  else { const L = FIGHT.S.units; for (let i = 0; i < L.length; i++) { const o = L[i]; if (o.side === v.side || !FIGHT.onField(o)) continue;
+    const d = Math.abs(o.x - v.x) + Math.abs(o.y - v.y); if (d < fd || (window.__GARBAGE_PLANT && d === fd)) { fd = d; foe = o; } } }
   if (foe && !(UI.drag && UI.drag.u === v)) { const f = dirOf(foe.x - v.x, foe.y - v.y); turnTo(v, v.morale === 'Fleeing' ? (f + 4) % 8 : f, now); }
   else if (v._face === undefined) v._face = v.side === 'you' ? 2 : 6;
   return { col: clipCol('stand', 0, L), clip: 'stand' };

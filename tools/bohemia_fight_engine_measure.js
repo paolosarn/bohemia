@@ -153,7 +153,9 @@ async function stretch(f, cdp, cpu, secs, trace, prof) {
   const got = await f.evaluate(() => { const FE = window.__FE; FE.on = false; const t = FE.frames, iv = []; for (let i = 1; i < t.length; i++) iv.push(t[i] - t[i - 1]);
     const fn = {}; Object.keys(FE.fn).forEach(k => { const r = FE.fn[k]; if (r.calls) fn[k] = { self: r.self, incl: r.incl, calls: r.calls }; });
     return { iv, fn, flash: FE.flash, heap: performance.memory ? performance.memory.usedJSHeapSize : 0, heapTotal: performance.memory ? performance.memory.totalJSHeapSize : 0,
-      units: FIGHT.S.units.filter(u => FIGHT.onField(u)).length, round: FIGHT.S.round, over: !!FIGHT.S.over, zoom: UI.zoom, ground: UI.groundMode, manc: MANC && MANC.mode }; });
+      units: FIGHT.S.units.filter(u => FIGHT.onField(u)).length, round: FIGHT.S.round, over: !!FIGHT.S.over, zoom: UI.zoom, ground: UI.groundMode, manc: MANC && MANC.mode,
+      kept: window.__MAN_KEPT ? { made: window.__MAN_KEPT.made, kept: window.__MAN_KEPT.kept, straight: window.__MAN_KEPT.straight, plain: window.__MAN_KEPT.plain, miss: Object.assign({}, window.__MAN_KEPT.miss || {}) } : null,
+      faces: window.__FACE_KEPT ? { made: window.__FACE_KEPT.made, kept: window.__FACE_KEPT.kept, straight: window.__FACE_KEPT.straight } : null }; });
   const gc = trace ? await traceGC(cdp, false) : null;
   const pr = prof ? await profStop(cdp, got.iv.length) : null;
   const mem = await f.evaluate(MEMREAD).catch(() => null);
@@ -167,7 +169,7 @@ async function stretch(f, cdp, cpu, secs, trace, prof) {
     busy: +(((m1.TaskDuration - m0.TaskDuration) * 1000) / wall).toFixed(2), pageMs: frames ? +(((m1.TaskDuration - m0.TaskDuration) * 1000) / frames).toFixed(1) : null,
     timedMs: frames ? +(Object.values(got.fn).reduce((a, r) => a + r.self, 0) / frames).toFixed(1) : null,
     heapMB: Math.round(got.heap / 1048576), heapTotalMB: Math.round(got.heapTotal / 1048576), units: got.units, round: got.round, over: got.over, zoom: +(got.zoom || 0).toFixed(3), groundMode: got.ground, manc: got.manc,
-    flash: got.flash, where, per, gc, mem, prof: pr };
+    flash: got.flash, where, per, gc, mem, prof: pr, kept: got.kept, faces: got.faces };
 }
 
 async function measure(opts) {
@@ -200,7 +202,21 @@ async function measure(opts) {
       let dealt = null;
       try { dealt = await f.evaluate(DEAL, [n, seed]); } catch (e) { out.errs.push('DEAL ' + n + ' ' + String(e).slice(0, 200)); continue; }
       await sleep(opts.settle || 4000);
+      /* A STILL FIGHT (--still 1): no man of either side acts again (the AI's next turn never comes), every man still idles, breathes and
+         turns his head on his own clocks: the drawing measured with nothing else changing, so two ways of drawing can be told apart */
+      if (opts.still) await f.evaluate(() => { UI.nextAI = 1e15; window.__FE_STILL = true; });
       for (const cpu of cpus) {
+        /* A AGAINST B IN ONE FIGHT (--ab '<js that turns the old way on>'): the new way and the old way take turns on the same board, new,
+           old, new, old, each stretch secs long, so the fight's drift (men falling, the AI's turns) lands on both alike */
+        if (opts.ab) {
+          for (let r = 0; r < (opts.abRounds || 2); r++) for (const old of [false, true]) {
+            await f.evaluate(([js, on]) => { (new Function('on', js))(on); }, [opts.ab, old]); await sleep(1500);
+            const x = await stretch(f, cdp, cpu, secs, opts.trace, opts.prof); x.n = n; x.dealt = dealt; x.ab = old ? 'OLD' : 'NEW'; x.abRound = r;
+            out.rows.push(x); if (opts.live) console.log(line(x, out.profile + ' ' + x.ab));
+          }
+          await f.evaluate(([js]) => { (new Function('on', js))(false); }, [opts.ab]);
+          continue;
+        }
         const s = await stretch(f, cdp, cpu, secs, opts.trace, opts.prof);
         s.n = n; s.dealt = dealt; out.rows.push(s); if (opts.live) console.log(line(s, out.profile));
         /* THE FLOOR: the same fight, the board's ground drawn and nothing over it (UI.groundOnly): what the page, the shell and the
@@ -225,17 +241,23 @@ function line(s, prof) {
     + (s.prof ? '\n      sampled files ms/frame: ' + s.prof.filePerFrame.map(x => x[0] + ' ' + x[1]).join(', ') + '\n      sampled self ms/frame: ' + s.prof.selfPerFrame.slice(0, 16).map(x => x[0] + ' ' + x[1]).join(' | ') : '')
     + (s.gc ? '\n      trace: ' + JSON.stringify(s.gc) : '');
 }
+function abSum(o) {
+  const g = {}; o.rows.filter(s => s.ab).forEach(s => { const k = s.n + '|' + s.cpu + '|' + s.ab; (g[k] = g[k] || []).push(s); });
+  const avg = (L, f) => +(L.reduce((a, s) => a + f(s), 0) / L.length).toFixed(1);
+  return Object.keys(g).map(k => { const L = g[k]; return '  A/B ' + k + ': fps ' + avg(L, s => s.fps) + ', page ms ' + avg(L, s => s.pageMs) + ', men ' + avg(L, s => s.where.men || 0) + ', faces ' + avg(L, s => s.where['faces + bars'] || 0)
+    + ', sim+AI ' + avg(L, s => s.where['sim + AI (tick)'] || 0) + ', over 50 ms ' + avg(L, s => s.over50) + ', freezes ' + avg(L, s => s.freezes) + ', worst ' + avg(L, s => s.worst); });
+}
 function report(o) {
-  return ['FIGHT ENGINE ONE: ' + o.profile + ', gpu ' + o.gpu + ' ' + JSON.stringify(o.gpuStatus) + ', seed ' + o.seed,
+  return [...abSum(o), 'FIGHT ENGINE ONE: ' + o.profile + ', gpu ' + o.gpu + ' ' + JSON.stringify(o.gpuStatus) + ', seed ' + o.seed,
     '  profile         fighters        cpu    fps  median     p95   worst  >50 frz  pageMs timedMs heapMB  canvas/img/bmp MB  gcMs  worstGc',
     ...o.rows.map(s => line(s, o.profile)), o.errs.length ? '  errors: ' + o.errs.slice(0, 5).join(' | ') : ''].join('\n');
 }
-module.exports = { measure, report, TIMED, BUCKET, PROBE, DEAL, ARM_MEM };
+module.exports = { measure, report, stretch, TIMED, BUCKET, PROBE, DEAL, ARM_MEM, MEMREAD };
 
 if (require.main === module) {
   const a = process.argv.slice(2), arg = (k) => { const i = a.indexOf(k); return i >= 0 ? a[i + 1] : null; };
   measure({ profile: arg('--profile') || 'phone_portrait', n: arg('--n') ? arg('--n').split(',').map(Number) : null, cpu: arg('--cpu') ? arg('--cpu').split(',').map(Number) : null,
-    secs: +(arg('--secs') || 8), gpu: arg('--gpu') || 'vk', arm: arg('--arm') || '', trace: arg('--trace') === '1', prof: arg('--prof') === '1', floor: arg('--floor') === '1', shots: arg('--shots'), live: true, settle: arg('--settle') ? +arg('--settle') : null }).then(o => {
+    secs: +(arg('--secs') || 8), gpu: arg('--gpu') || 'vk', arm: arg('--arm') || '', trace: arg('--trace') === '1', prof: arg('--prof') === '1', floor: arg('--floor') === '1', still: arg('--still') === '1', ab: arg('--ab'), abRounds: arg('--ab-rounds') ? +arg('--ab-rounds') : null, shots: arg('--shots'), live: true, settle: arg('--settle') ? +arg('--settle') : null }).then(o => {
     const j = arg('--json'); if (j) fs.writeFileSync(j, JSON.stringify(o, null, 1)); console.log(report(o)); process.exit(0);
   }).catch(e => { console.error(e); process.exit(1); });
 }

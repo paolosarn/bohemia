@@ -12456,6 +12456,16 @@ GATES = [
      "and the pick say nothing, the dog man and the vest man fight in the pit with neither and no LET GO, back in the Mob's town every "
      "accessory is on its man in every saved file, a road fight after has the dog on his belt. PLANTED: the fight without its guard, "
      "the shell's door and the pit's file as they stood (fe7879544), each red. About 2 min (20 s with --no-live)", False),
+    ('THE FIGHT HOLDS EIGHTY', ['node', 'gates/the_fight_holds_eighty_gate.js'],
+     "FIGHT ENGINE ONE 12/16, VAMILY rules 666 and 668(b), ask rows 1292, 1293 and 1299 (Paolo 12/16: 'you have to create a whole efficient "
+     "coding system where we can hold up to 60-80 fighters on screen'). His late save, a road fight dealt again at 80 fighters (seed 1666), "
+     "on AUTO, his phone upright at pixel ratio 3, the canvas on a GPU process, the page's thread at 4x for the timed legs. F1 eighty on the "
+     "board; G1 the same answers with no garbage (who stands on every tile, every man by his id, every standing man's facing: the old "
+     "filters against the new loops); P1 the same moment drawn on the glass the old way and the new: no more different than the old from "
+     "itself; S1 on the fight held still, new and old take turns: the page a frame never more; S2 the live fight: no frame over a beat; "
+     "S3 the live 80-man fps holds its ratchet (the floor, only the ground drawn, printed beside it); M1 the heap and the page's canvases "
+     "and bitmaps under their ceilings; E1. PLANTED: the last of a tie (G1 red), the new picture a point off (P1 red), a 256 MB canvas (M1 red). Record "
+     "records/BOHEMIA_FIGHT_ENGINE_ONE_RESEARCH_12_16_26.md. About 7 min", True),
     ('THE GLASS NEVER WAITS', ['node', 'gates/the_glass_never_waits_gate.js'],
      "SPEED ONE 12/15, ask rows 1221, 1222 and 1227, VAMILY rules 400, 529 and 662(g) (Paolo 12/15: 'i want this shit to feel like 60 fps "
      "this shit is wayy to choppy man!!!'). His late save, the valley pinned, the canvas on a GPU process (SwiftShader as Vulkan), the "
@@ -12757,7 +12767,7 @@ def _drives_a_browser(path, depth):
 # CPU: the thing measured, not the measuring), so one side is about 540 s and the upright half with its plant about 640 s: inside the 600 s
 # cap with 10% to spare on one side and over it on the other. Cut to fit, it would no longer be the walk the rule names. So this one gate
 # file, and only it, gets 900 s; every other gate keeps GATE_CAP, and a hang here still dies at 900 s.
-_CAP_FOR = {'gates/twenty_fights_hold_memory_flat_gate.js': 900, 'gates/two_fights_and_ten_towns_gate.js': 720, 'gates/the_new_builds_the_iphones_way_gate.js': 720, 'gates/a_whole_session_fits_a_cheap_laptop_gate.js': 900, 'gates/the_tab_fits_a_cheap_laptop_gate.js': 1500, 'gates/nothing_waits_with_its_scratch_gate.js': 900, 'gates/the_big_fight_never_crashes_gate.js': 900, 'gates/the_frame_floor_gate.js': 1200, 'gates/the_glass_never_waits_gate.js': 1200, 'gates/the_fight_runs_on_his_phone_gate.js': 1200}
+_CAP_FOR = {'gates/twenty_fights_hold_memory_flat_gate.js': 900, 'gates/two_fights_and_ten_towns_gate.js': 720, 'gates/the_new_builds_the_iphones_way_gate.js': 720, 'gates/a_whole_session_fits_a_cheap_laptop_gate.js': 900, 'gates/the_tab_fits_a_cheap_laptop_gate.js': 1500, 'gates/nothing_waits_with_its_scratch_gate.js': 900, 'gates/the_big_fight_never_crashes_gate.js': 900, 'gates/the_frame_floor_gate.js': 1200, 'gates/the_glass_never_waits_gate.js': 1200, 'gates/the_fight_holds_eighty_gate.js': 1200, 'gates/the_fight_runs_on_his_phone_gate.js': 1200}
 
 
 def _cap(argv):

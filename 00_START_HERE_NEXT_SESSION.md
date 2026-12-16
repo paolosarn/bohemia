@@ -1,16 +1,17 @@
+FIGHT ENGINE ONE (fight-engine-one): 12/16 LATEST -- block handoffs/FIGHT_ENGINE.md. VAMILY rules 666, 668(b), ask rows 1292, 1293
+(Paolo 12/16: 'you have to create a whole efficient coding system where we can hold up to 60-80 fighters on screen'). BUILD 12/16l - THE
+FIGHT HOLDS EIGHTY: no garbage in who a man is and whom he faces (the same men, AUTO's brain the same to the byte), and the gate that holds
+the fight for rule 668(b): 80 men at pixel ratio 3 and 4x, the same picture to the pixel, no frame over a beat, the live fps ratchet,
+memory ceilings, 13/0 with plants red. His phone upright at 4x: 23 men 27.3 fps (7.6 this morning, with SPEED TWO's 12/16j), 80 men 16
+to 21.8 live, the floor 54 to 56. NEXT: the whole-man cache (built on a side branch, the same look, a loss at 4x until a remake is a
+straight drawing into his picture). Record records/BOHEMIA_FIGHT_ENGINE_ONE_RESEARCH_12_16_26.md s6. TAB: RUN (any fight).
+
 NEW SONG ONE (new-song-one): 12/16 LATEST -- block handoffs/NEW_SONG_ONE.md. Ask row 1279 (Paolo 12/16, on a fight's success screen:
 'my sister says this song sounds too circus shit'). BUILD 12/16i - THE MAID, THE 25TH SONG: THE MAID STILL MAKES UP THE EMPTY ROOMS (G sharp
 minor, a duduk, drums from a dead hotel at first light), made the more songs' way; heard minor at all three levels through a phone, dark
 by the measure, in the street, the book and the song after a battle (heard off the music bus on his late save's end screen). EVERY SONG
 IN TURN E4 green again (25 songs). New gate THE 25TH SONG, NEVER A CIRCUS 6/0. Found: ask rows 1303 (the end screen's header on the
 laptop, SLOP HUNT FIGHT) and 1304 (ONE FIGHT SONG red whenever a fight begins over THE BOSS TAKES HIS CUT, old, SOUNDS). TAB: RUN, VOTE.
-FIGHT ENGINE ONE (fight-engine-one): 12/16 LATEST -- block handoffs/FIGHT_ENGINE.md. VAMILY rule 666, ask rows 1292, 1293 (Paolo 12/16:
-'you have to create a whole efficient coding system where we can hold up to 60-80 fighters on screen'). RESEARCH AND MEASUREMENT, no engine
-code yet (held until SPEED TWO's first build is on main): records/BOHEMIA_FIGHT_ENGINE_ONE_RESEARCH_12_16_26.md. His phone upright at 4x:
-23 men 7.6 fps, 80 men 9.6, the floor with no men drawn 46; the men and faces are 83 of 100 ms a frame, and only 6.8% of man-frames and
-0.28% of face-frames change their picture. NEXT: the face kept, a man drawn when he changes, no garbage, the freezes; gate THE FIGHT HOLDS
-EIGHTY. Tool: tools/bohemia_fight_engine_measure.js. TAB: RUN (any fight).
-
 OUTSIDE ONE (outside-one): 12/16 LATEST -- block handoffs/OUTSIDE.md. Ask row 1236 (Paolo 12/15, his screen of the map past the city:
 'BRO LIKE LOOK AT THE STICK FIGUIRE OF THIS FUCKED UP ASS OUT OF CITY ROAD CLIPPING THROUGH THE MOUNTAIN ITS SO FUCKING UGLYY'). BUILD
 12/15zv - HIS MEN WHOLE ON THE ROAD OUT (the ground he walks on never stands in front of a man; 0 outlines). BUILD 12/16f - THE ROAD OUT
