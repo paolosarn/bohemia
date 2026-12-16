@@ -395,7 +395,11 @@
     var xi = document.querySelector('#card .xpbar i'), tr = cq('.trait');
     var mi = document.querySelector('#card .moodln img');   /* __THE_NERVE_MATTERS__ (COMBAT FOURTEEN, rule 591): his mood, the card's own line and face */
     var man = { name: cq('.nm'), sub: cq('.sub'), tally: cq('.ktally'), trait: tr ? tr.split(/\s{2,}/)[0] : '', xp: xi ? (parseFloat(xi.style.width) || 0) / 100 : null, mood: cq('.moodln span'), moodImg: mi ? mi.src : '' };
-    return { man: man, title: ti ? String(ti.textContent || '').replace(/\s+/g, ' ').trim() : '', n: n ? String(n.textContent || '').trim() : '',
+    /* CREW TWO (VAMILY rule 670(b), ask row 1311): while the screen asks LET X GO?, the phone's man line IS the question: his face, the
+       question with his name, his level, right over the keys that answer it (the screen's line .askwho) */
+    var aw = document.querySelector('#said .askwho'), ask = null;
+    if (aw) { var afc = aw.querySelector('canvas'), asrc = ''; try { asrc = afc ? afc.toDataURL() : ''; } catch (e) {} ask = { q: aw.dataset.q || '', lv: aw.dataset.lv || '', who: aw.dataset.who || '', face: asrc }; }
+    return { man: man, ask: ask, title: ti ? String(ti.textContent || '').replace(/\s+/g, ' ').trim() : '', n: n ? String(n.textContent || '').trim() : '',
       tabs: rosterButtons(t).map(function (b, i) { return { i: i, t: String(b.textContent || '').replace(/\s+/g, ' ').trim(), on: b.classList.contains('on'), perk: b.id === 'pick' || b.classList.contains('perk'), off: !!b.disabled, view: b.dataset.view || null }; }),
       /* PERKS ONE (ask row 1117, rule 238): the perk he is reading on his tree, its card for the phone's crew page (slices/bohemia_perk_tree.js) */
       perk: (function (c) { return c ? { id: c.id, name: c.name, tier: c.tier, state: c.state, short: c.short, spent: c.spent, main: !!c.main } : null; })(window.__PERK_CARD),
@@ -910,6 +914,9 @@
       + '#bohphone .cman b{font-weight:400;font-family:"BohemiaCasing",ui-sans-serif,sans-serif;font-size:10px;letter-spacing:1px;color:#f6cf74;white-space:nowrap;overflow:hidden}'
       + '#bohphone .cman em,#bohphone .cman span{font-style:normal;font-size:6px;line-height:8px;color:#e6d8b6;white-space:normal;overflow:hidden;max-height:16px}'
       + '#bohphone .cman s{display:block;height:3px;background:rgba(255,236,200,.14);text-decoration:none}#bohphone .cman s i{display:block;height:100%;background:#d9a650}'
+      /* CREW TWO (rule 670(b)): LET X GO? with his face at its left, his level under the question */
+      + '#bohphone .cman.asking{display:grid!important;grid-template-columns:24px 1fr;column-gap:5px;row-gap:1px;align-items:center}#bohphone .cman.asking>*{grid-column:2}'
+      + '#bohphone .cman.asking img.askface{grid-column:1;grid-row:1/span 2;width:24px;height:24px;image-rendering:pixelated;border-radius:3px;background:#000}#bohphone .cman.asking b{white-space:normal;line-height:11px}'
       + '#bohphone .ctabs{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:29px;gap:3px;align-content:start;overflow:hidden}'   /* SWEEP THREE 12/13: 29, so three rows (ARMOUR, SORT) end inside its 95 px box instead of clipped under DONE (MEASURED: 96 of 95) */
       + '#bohphone .ctabs button{padding:0 3px;margin:0;border:0;cursor:pointer;color:#1f1710;font:8px "BohemiaCasing",ui-sans-serif,sans-serif;letter-spacing:.8px;white-space:nowrap;overflow:hidden;' + kit('tin', 0.5) + '}'
       + '#bohphone .ctabs button.on{' + kit('tin_amber', 0.5) + '}'
@@ -2335,7 +2342,14 @@
       cm.querySelector('span').textContent = [mn.mood, mn.trait, mn.tally].filter(Boolean).join('  ');
       var cmi = cm.querySelector('img.mood'); if (!cmi && mn.moodImg) { cmi = document.createElement('img'); cmi.className = 'mood'; cmi.alt = ''; cmi.style.cssText = 'width:12px;height:14px;image-rendering:pixelated;vertical-align:-2px;margin-right:4px'; cm.querySelector('b').parentNode.insertBefore(cmi, cm.querySelector('b')); }
       if (cmi) { cmi.style.display = mn.moodImg ? '' : 'none'; if (mn.moodImg && cmi.src !== mn.moodImg) cmi.src = mn.moodImg; }   /* __THE_NERVE_MATTERS__: his mood's face by his name */
-      var xb = cm.querySelector('s'); xb.style.display = mn.xp == null ? 'none' : ''; xb.querySelector('i').style.width = Math.round(Math.max(0, Math.min(1, mn.xp || 0)) * 100) + '%'; }
+      var xb = cm.querySelector('s'); xb.style.display = mn.xp == null ? 'none' : ''; xb.querySelector('i').style.width = Math.round(Math.max(0, Math.min(1, mn.xp || 0)) * 100) + '%';
+      /* CREW TWO (rule 670(b)): the question on the phone, LET X GO? with his face and his level */
+      var ak = o.ask, af = cm.querySelector('img.askface');
+      cm.classList.toggle('asking', !!ak);
+      if (ak) { cm.style.display = ''; cm.querySelector('b').textContent = ak.q; cm.querySelector('em').textContent = ak.lv; cm.querySelector('span').textContent = ''; xb.style.display = 'none'; if (cmi) cmi.style.display = 'none';
+        if (!af) { af = document.createElement('img'); af.className = 'askface'; af.alt = ''; cm.insertBefore(af, cm.firstChild); }
+        af.style.display = ak.face ? '' : 'none'; if (ak.face && af.src !== ak.face) af.src = ak.face; cm.dataset.who = ak.who; }
+      else { if (af) af.style.display = 'none'; delete cm.dataset.who; } }
     /* PERKS ONE (ask row 1117): the perk read on his tree, drawn by the tree's own card (the renderer of the roster's window), its TAKE IT
        only while a point can take it; the man's line steps aside while it shows */
     var pk = o.perk, PT = R.BohemiaPerkTree, pb = cp.querySelector('.cperk');

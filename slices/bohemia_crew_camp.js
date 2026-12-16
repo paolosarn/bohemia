@@ -21,7 +21,7 @@
   function fill(t, o) { return root.BohemiaMoneyWords.fill(t, o); }   /* ECONOMY SEVEN 12/4: the one line filler (rule 495(b)); the roster loads it first */
   function people() { var C = CB(); try { return C && C.staff ? C.staff() : []; } catch (e) { return []; } }
   function first(p) { return String(p.name || p.role || '').split(' ')[0]; }
-  function pron(p) { var C = CB(), r = C && C.row ? C.row(p.id) : null, f = (p.sex || (r && r.sex)) === 'f'; return { his: f ? 'her' : 'his', he: f ? 'she' : 'he' }; }
+  function pron(p) { var C = CB(), r = C && C.row ? C.row(p.id) : null, f = (p.sex || (r && r.sex)) === 'f'; return { his: f ? 'her' : 'his', he: f ? 'she' : 'he', him: f ? 'her' : 'him', He: f ? 'She' : 'He', HIM: f ? 'HER' : 'HIM' }; }
   /* what is in his hand: the stash's piece he was handed, else his trade's tool (as the roster names any weapon) */
   function inHand(p) {
     var C = CB(), it = C && C.armsItem ? C.armsItem(p.id) : null; if (it) return { it: it, given: true };
@@ -59,7 +59,9 @@
       var h = inHand(p), ic = K.api.itemPic(h.it, 14); ic.classList.add('hand'); d.appendChild(ic);
       var b = document.createElement('b'); b.textContent = first(p); d.appendChild(b);
       d.setAttribute('aria-label', p.name + ', ' + String(p.role || '').toLowerCase() + ', ' + nameOf(h.it));
-      d.addEventListener('click', function () { K.sel = K.sel === p.id ? null : p.id; if (K.sel) K.api.say(fill(W().pick, pron(p))); else K.api.say(''); K.api.redraw(); });
+      /* CREW TWO (rule 670(b)): a tap on her picks HER, the one picked: the man behind goes dark, his question and his slot pick are
+         dropped, and a second tap keeps her picked (it used to unpick her and light the man behind again) */
+      d.addEventListener('click', function () { var was = K.sel; K.sel = p.id; if (was !== p.id) K.ask = null; if (K.api.unpick) K.api.unpick(); if (was !== p.id || !K.ask) K.api.say(fill(W().pick, pron(p))); K.api.redraw(); });
       line.appendChild(d);
     });
     r.classList.toggle('on', ps.length > 0);
@@ -116,14 +118,50 @@
     var it = C.takeArms(p.id); if (!it) return;
     S.bag.push(it); A.saveBag(); A.sfx('equip'); A.say(fill(W().back, { name: first(p), weapon: nameOf(it) })); A.redraw();
   }
+  /* ==== CREW TWO 12/16 __A_CAMP_PERSON_IS_A_WHOLE_PERSON__ (VAMILY rule 670(b), ask row 1311; Paolo 12/16: 'I had a recruiter on me
+     and because I couldn't hire anyone else and there's no easy dismissal... when I click on [her] it doesn't treat it like a full
+     person'). Picked, she has her own DISMISS on the screen's row (the phone carries it), never the man's; pressed, the question names
+     her alone, her face, LET YOLANDA GO?, her level and trade; YES lets HER go and nobody else (checked by her id at the press): the
+     piece in her hand comes back to the stash, she leaves the camp (BohemiaCamp.letGo) and a town's hall can hire her again.
+     Words: records/target/bb/retinue.json staff.words (let_go_*), draft:true ==== */
+  function picked() { return K.sel ? people().filter(function (x) { return x.id === K.sel; })[0] || null : null; }
+  function words(p, it) { var o = pron(p); o.name = p.name; o.first = K.api && K.api.askName ? K.api.askName(p.name) : first(p).toUpperCase();
+    o.level = p.level || 1; o.role = String(p.role || '').toUpperCase(); o.weapon = nameOf(it); return o; }
+  function letGo(p) {
+    var C = CB(), A = K.api, S = A.S; if (!C || !p || !C.letGo) return false;
+    var it = C.takeArms ? C.takeArms(p.id) : null, kept = false;
+    if (it) { if (S.bag.length < A.slots()) { S.bag.push(it); A.saveBag(); } else kept = true; }
+    C.letGo(p.id); K.sel = null; K.ask = null; A.sfx('equip');
+    var o = words(p, it), w = W();
+    A.say(fill(kept ? w.let_go_kept : it ? w.let_go_back : w.let_go_done, o));
+    if (A.feed) A.feed(fill(w.let_go_feed, o));
+    if (A.post) A.post('dismiss_camp', { id: p.id, name: p.name, back: it && !kept ? it.id : null });
+    root.__CAMP_LET_GO = { id: p.id, name: p.name, n: ((root.__CAMP_LET_GO && root.__CAMP_LET_GO.n) | 0) + 1 };
+    A.redraw(); return true;
+  }
+  function keys(vs) {
+    var p = picked(); if (!vs || !p || !K.api) return;
+    var w = W(), who = p.id, o = words(p, inHand(p).it);
+    var key = function (id, txt, fn) { var b = document.createElement('button'); b.type = 'button'; b.id = id; b.className = 'dkey'; b.textContent = txt; b.dataset.who = p.name; b.addEventListener('click', fn); vs.appendChild(b); return b; };
+    var sure = function (fn) { return function () { if (K.sel !== who || K.ask !== who) { K.ask = null; K.api.say(''); K.api.redraw(); root.__LET_GO_REFUSED = (root.__LET_GO_REFUSED | 0) + 1; return; } fn(); }; };
+    if (K.ask === who) {
+      key('campletgo', w.let_go_yes || 'YES', sure(function () { letGo(p); }));
+      key('campkeep', fill(w.let_go_keep || 'KEEP {HIM}', o), function () { K.ask = null; K.api.say(''); K.api.redraw(); });
+      return;
+    }
+    K.ask = null;
+    key('campdismiss', w.let_go || 'DISMISS', function () { if (picked() !== null && K.sel === who) { K.ask = who; K.api.askLine({ look: p.look, name: p.name }, fill(w.let_go_q, o), fill(w.let_go_lv, o), fill(w.let_go_says, o)); } K.api.redraw(); }).dataset.act = 'dismiss';
+  }
   /* a tap on a man of the company: the card is his again */
   try {
     document.addEventListener('click', function (e) {
       if (!K.sel || !e.target || !e.target.closest) return;
-      if (e.target.closest('[data-man]')) { K.sel = null; setTimeout(function () { if (K.api) K.api.redraw(); }, 0); }
+      if (e.target.closest('[data-man]')) { K.sel = null; K.ask = null; setTimeout(function () { if (K.api) K.api.redraw(); }, 0); }
     }, true);
   } catch (e) {}
-  root.BohemiaCrewCamp = { draw: draw, selected: function () { return K.sel; }, select: function (id) { K.sel = id || null; if (K.api) K.api.redraw(); },
+  root.BohemiaCrewCamp = { draw: draw, keys: keys, letGo: function (id) { var p = picked(); return !!p && p.id === id && K.ask === id && letGo(p); }, asking: function () { return K.ask; },
+    clear: function () { K.sel = null; K.ask = null; },
+    selected: function () { return K.sel; }, select: function (id) { K.sel = id || null; K.ask = null; if (K.api) K.api.redraw(); },
     /* the screen again after its stash changed from outside (save: the stash written as the screen writes it) */
     redraw: function (save) { if (!K.api) return false; if (save) K.api.saveBag(); K.api.redraw(); return true; } };
 })(typeof window !== 'undefined' ? window : this);

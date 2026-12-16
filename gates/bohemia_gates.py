@@ -12619,6 +12619,15 @@ GATES = [
      "printed against 16.7 ms and held under 250 on this box (L3); a pay of 137: the figure runs every frame, never stands 180 ms, lands (L4); "
      "a walk to a town warms its picture (L5); nothing thrown. --plant: every switch off, L1 to L5 each red. Record "
      "records/BOHEMIA_SMOOTH_TWO_EVERY_TRANSITION_AT_SIXTY_12_15_26.md. About 3 min, 6 with --plant", True),
+    ('NOBODY IS LET GO BY ACCIDENT', ['node', 'gates/nobody_is_let_go_by_accident_gate.js'],
+     "CREW TWO 12/16, VAMILY rule 670(b), ask row 1311 (Paolo 12/16: 'when I click on [her] it doesn't treat it like a full person so I'm "
+     "trying to dismiss her and it was really the options of someone else because they were both highlighted bro you just made me kick two "
+     "fucking veterans out of my crew'); records/BOHEMIA_CREW_TWO_NOBODY_LET_GO_BY_ACCIDENT_12_16_26.md. On the demo from his late save, the "
+     "recruiter and the cook in his camp, the crew screen by the phone's CREW, a finger (the mouse on the laptop), the phone upright, on its "
+     "side and 1920x1080: L1 one pick (RAUL then the recruiter: only she lit, the phone's DISMISS hers, never his STATS or INVENTORY, his tree "
+     "off), L2 LET YOLANDA GO? on the phone with her face and level, L3 YES takes her alone, L4 RAUL's question dropped by a tap on the cook, "
+     "L5 LET THE ROAD KNIGHT GO? with his face and level, NOTHING takes him alone, L6 a stale NOTHING lets nobody go, L7 nothing thrown. "
+     "PLANTED: __PLANT_CAMP_NOT_A_PICK (L1 red), __PLANT_PRESS_UNCHECKED (L6 red). About 12 min", True),
 ]
 
 # THE PER-GATE CAP, AND WHY IT CAME DOWN FROM 1800 (8/19/26).
