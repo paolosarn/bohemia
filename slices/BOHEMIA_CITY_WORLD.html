@@ -28748,7 +28748,12 @@ function mapDepthRef(gx, gy){ return { d: gx + gy + 1, cx: Math.round(gx), cy: M
 /* the ground's height under a walker, in CSS px (a man on the freeway stands on its berm) */
 function mapStandLift(gx, gy){
   var B = VBC.blk, N = om && om.n; if (!B || !N || !MAP_DEPTH.on) return 0;
-  if (gx < -0.5 || gy < -0.5 || gx > N - 0.5 || gy > N - 0.5) return 0;   /* WORLD 18 11/30: out on the region there is no berm (the clamp below read the valley's rim, so a crew by the lake floated a mountain's height over the water) */
+  if (gx < -0.5 || gy < -0.5 || gx > N - 0.5 || gy > N - 0.5) {   /* WORLD 18 11/30: out on the region there is no berm (the clamp below read the valley's rim, so a crew by the lake floated a mountain's height over the water) */
+    /* __THE_ROAD_OUT_FOLLOWS_THE_GROUND__ (OUTSIDE ONE 12/15, ask row 1236): out there he stands on the land as it is drawn (the road's bed on
+       its grade, a pass, the open ground), the lake flat; never floating flat over the ranges. The old way: window.__ROADS_FLAT_OVER_THE_LAND */
+    var LL = (typeof VB !== 'undefined') ? VB.last : null;
+    if (!LL || !LL.H || window.__ROADS_FLAT_OVER_THE_LAND || (LL.seed != null && LL.seed !== om.seed)) return 0;
+    try { return vbLandHt(LL, gx + 0.5, gy + 0.5) * TH; } catch (_e) { return 0; } }
   /* the block his feet are on (the glide's whole numbers are block middles), the step to the next at its edge (a berm's bank is
      steep): stepping off the freeway he drops to the street beside it, the berm in front of him, never slides down a ramp in the air */
   var x0 = Math.floor(gx), y0 = Math.floor(gy), sh = function (f){ return Math.max(0, Math.min(1, (f - 0.44) / 0.12)); }, fx = sh(gx - x0), fy = sh(gy - y0);
@@ -30369,6 +30374,112 @@ function vbGolfAt(GP, gu, gv, ppb){
 }
 /* ==== end __THE_ONE_BIG_COURSE__ ==== */
 /* THE BAKE. Pure: everything it knows about the map comes in `inp` (so it can run in a worker). */
+/* ==== __THE_ROAD_OUT_FOLLOWS_THE_GROUND__ (OUTSIDE ONE 12/15/26, ask row 1236; Paolo 12/15, his screen of the map past the city: 'BRO
+   LIKE LOOK AT THE STICK FIGUIRE OF THIS FUCKED UP ASS OUT OF CITY ROAD CLIPPING THROUGH THE MOUNTAIN ITS SO FUCKING UGLYY'). MEASURED:
+   the real roads out (engine/BOHEMIA_REGION_LAND.json: the I-15, the 95, the 93, NV-160, NV-159, NV-157, NV-147...) were drawn as a
+   flat band at height 0 over this painter's own ranges, which knew nothing of them (1,173 to 1,243 of about 3,300 road-out blocks with
+   more than three blocks of mountain within two blocks), and the painter carved ITS OWN made-up roads out instead. REALISM FIRST, the
+   way the real roads out of the valley run (records/BOHEMIA_OUTSIDE_ONE_THE_ROAD_OUT_FOLLOWS_THE_GROUND_12_15_26.md s4): they leave
+   through gaps and passes (Railroad Pass about 2,370 ft on the 93, a low gap; Mountain Springs Summit about 5,500 ft on NV-160, a real
+   climb) on a grade an interstate holds to about 6 percent in the mountains. Our ranges are this painter's noise, so the land is made
+   to have its passes where the real roads are: each road's height is the lowest the land under it allows that never climbs or falls
+   faster than its grade (6 percent at this painting's vertical, about 2.1 times the real one: 0.13 a block; a dirt track 0.22), the
+   towns out there and the valley's edge on the flat; the land is cut down to it (a saddle whose banks never stand up as a wall in front
+   of the road, 0.42 a block) and filled up to it where it dips; the bed is flat across, its texels the road's. ro: { segs: [x0, y0, x1,
+   y1, type] in the painter's ground (a block's middle at +0.5), type 1 road, 2 track; places: [x, y] }. ro.flat (a checker's plant,
+   window.__ROADS_FLAT_OVER_THE_LAND): nothing cut. ==== */
+var VB_ROAD_OUT = { grade: [0.13, 0.22], bank: 0.42, fill: 0.4, bed: [0.95, 0.6], wid: [0.7, 0.45], pad: 2.5 };
+/* the land's height (blocks of lift) at any point of the painter's ground past the valley: the bake's heights, the relief a block cannot
+   hold, held down in front of the city, the lake flat; on a road's bed no relief (it is flat across). ONE formula for the sharp painting
+   (vbView), his men's feet (mapStandLift) and the roads' band (slices/bohemia_region.js), so what stands on the land stands where it is
+   drawn. L is the bake's own (VB_LAST in the painter, VB.last on the page). */
+function vbLandHt(L, gu, gv){
+  var N = L.N, K = L.K, D = L.D, A = L.H;
+  if (gu > 0 && gu < N && gv > 0 && gv < N) return 0;
+  var cx = gu + K - 0.5, cy = gv + K - 0.5, ci = Math.max(0, Math.min(D - 2, Math.floor(cx))), cj = Math.max(0, Math.min(D - 2, Math.floor(cy)));
+  var fx = Math.max(0, Math.min(1, cx - ci)), fy = Math.max(0, Math.min(1, cy - cj)), o = cj * D + ci;
+  var h = (A[o] * (1 - fx) + A[o + 1] * fx) * (1 - fy) + (A[o + D] * (1 - fx) + A[o + D + 1] * fx) * fy;
+  if (h > 0.6) { var bedK = L.BK ? L.BK[(fy < 0.5 ? cj : cj + 1) * D + (fx < 0.5 ? ci : ci + 1)] : 1;   /* the nearest block's bed (0 on a road, 1 clear of it) */
+    if (bedK > 0) h += bedK * Math.min(1, (h - 0.6) / 2.4) * (0.6 * (vbFbm(gu * 0.9, gv * 0.9, L.sd + 501) - 0.5) + 0.24 * (vbNoise(gu * 2.7, gv * 2.7, L.sd + 503) - 0.5)); }
+  var lo = Math.max(gu - N, gv - N, 0), hi = Math.min(gu, gv);
+  if (lo < hi) h = Math.min(h, VB_FRONT * lo - 0.2);   /* the bake's own hold-down in front of the city */
+  if (L.KIND[Math.min(D - 1, Math.max(0, Math.floor(gv + K))) * D + Math.min(D - 1, Math.max(0, Math.floor(gu + K)))] === 1) h = 0;
+  return h > 0 ? h : 0;
+}
+function vbRoadCarve(H, KIND, RD, RW, RM, D, K, N, S, P, ro){
+  var G = VB_ROAD_OUT, segs = ro.segs || [], ns = (segs.length / 5) | 0, st = { nodes: 0, roads: 0, tracks: 0, cutMax: 0, fillMax: 0, ms: 0 }, t0 = Date.now();
+  function idx(gu, gv){ var i = Math.floor(gu + K), j = Math.floor(gv + K); return (i < 0 || j < 0 || i >= D || j >= D) ? -1 : j * D + i; }
+  function inBox(gu, gv){ return gu > 0 && gu < N && gv > 0 && gv < N; }
+  var TY = new Uint8Array(D * D), s, a;
+  for (s = 0; s < ns; s++) { var x0 = segs[s * 5], y0 = segs[s * 5 + 1], x1 = segs[s * 5 + 2], y1 = segs[s * 5 + 3], ty = segs[s * 5 + 4] | 0 || 1;
+    var len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.ceil(len / 0.25));
+    for (a = 0; a <= n; a++) { var px = x0 + (x1 - x0) * a / n, py = y0 + (y1 - y0) * a / n, k = idx(px, py); if (k < 0 || inBox(px, py)) continue;
+      if (!TY[k] || ty < TY[k]) TY[k] = ty; } }
+  /* a place out here sits on a flat pad at its own ground's height (the land round it, the water left out): the Mt Charleston lodge
+     stays up its mountain, a marina stays by its shore */
+  var places = ro.places || [], PL = new Uint8Array(D * D), PZ = new Float32Array(D * D);
+  for (var p = 0; p + 1 < places.length; p += 2) { var pr = Math.ceil(G.pad), zs = 0, zn = 0;
+    for (var dj0 = -3; dj0 <= 3; dj0++) for (var di0 = -3; di0 <= 3; di0++) { var kq = idx(places[p] + di0, places[p + 1] + dj0); if (kq < 0 || KIND[kq] === 1) continue; zs += H[kq]; zn++; }
+    var zpl = zn ? zs / zn : 0;
+    for (var dj = -pr; dj <= pr; dj++) for (var di = -pr; di <= pr; di++) { if (Math.hypot(di, dj) > G.pad) continue; var kp = idx(places[p] + di, places[p + 1] + dj); if (kp >= 0 && KIND[kp] !== 1) { PL[kp] = 1; PZ[kp] = zpl; } } }
+  if (ro.flat) { st.flat = true; }
+  /* each road block's own height: the land round it (3 x 3, the water left out), the valley's edge and a town on the flat */
+  var Z = new Float64Array(D * D).fill(Infinity), nodes = [];   /* doubles: a Float32 store read back against the heap's double skipped every block it lowered */
+  for (var k2 = 0; k2 < D * D; k2++) { if (!TY[k2] && !PL[k2]) continue;
+    var i2 = k2 % D, j2 = (k2 / D) | 0, sum = 0, cnt = 0;
+    for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var ii = i2 + dx, jj = j2 + dy; if (ii < 0 || jj < 0 || ii >= D || jj >= D) continue; var kk = jj * D + ii; if (KIND[kk] === 1) continue; sum += H[kk]; cnt++; }
+    var z0 = cnt ? sum / cnt : 0, gu = i2 - K + 0.5, gv = j2 - K + 0.5;
+    if (PL[k2]) z0 = PZ[k2];
+    if (Math.max(-gu, gu - N, -gv, gv - N) < 1.6) z0 = 0;
+    if (!TY[k2]) TY[k2] = 1;
+    Z[k2] = z0; nodes.push(k2); if (TY[k2] === 1) st.roads++; else st.tracks++; }
+  st.nodes = nodes.length;
+  if (!nodes.length) return st;
+  /* the lowest heights the land allows that never climb faster than the grade: a shortest path from every block's own (a heap) */
+  var heap = [], hz = [];
+  function push(k, z){ heap.push(k); hz.push(z); var c = heap.length - 1; while (c > 0) { var pa = (c - 1) >> 1; if (hz[pa] <= hz[c]) break; var tk = heap[pa]; heap[pa] = heap[c]; heap[c] = tk; var tz = hz[pa]; hz[pa] = hz[c]; hz[c] = tz; c = pa; } }
+  function pop(){ var k = heap[0], z = hz[0], lk = heap.pop(), lz = hz.pop(); if (heap.length) { heap[0] = lk; hz[0] = lz; var c = 0;
+      for (;;) { var l = 2 * c + 1, r = l + 1, m = c; if (l < heap.length && hz[l] < hz[m]) m = l; if (r < heap.length && hz[r] < hz[m]) m = r; if (m === c) break;
+        var tk = heap[m]; heap[m] = heap[c]; heap[c] = tk; var tz = hz[m]; hz[m] = hz[c]; hz[c] = tz; c = m; } } return [k, z]; }
+  nodes.forEach(function (k){ push(k, Z[k]); });
+  var NB = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, 1.4142], [1, -1, 1.4142], [-1, 1, 1.4142], [-1, -1, 1.4142]];
+  while (heap.length) { var e = pop(), k3 = e[0], z3 = e[1]; if (z3 > Z[k3]) continue;
+    var i3 = k3 % D, j3 = (k3 / D) | 0;
+    for (var q = 0; q < 8; q++) { var i4 = i3 + NB[q][0], j4 = j3 + NB[q][1]; if (i4 < 0 || j4 < 0 || i4 >= D || j4 >= D) continue; var k4 = j4 * D + i4; if (!TY[k4]) continue;
+      var z4 = z3 + G.grade[TY[k4] - 1] * NB[q][2]; if (z4 < Z[k4]) { Z[k4] = z4; push(k4, z4); } } }
+  /* every block's distance to the nearest road block and that road's height (a chamfer, two passes) */
+  var DS = new Float32Array(D * D).fill(1e9), ZN = new Float32Array(D * D), TN = new Uint8Array(D * D);
+  nodes.forEach(function (k){ DS[k] = 0; ZN[k] = Z[k]; TN[k] = TY[k]; });
+  var F1 = [[-1, 0, 1], [0, -1, 1], [-1, -1, 1.4142], [1, -1, 1.4142]], F2 = [[1, 0, 1], [0, 1, 1], [1, 1, 1.4142], [-1, 1, 1.4142]];
+  function relax(i, j, L){ var k = j * D + i, best = DS[k];
+    for (var q2 = 0; q2 < 4; q2++) { var ia = i + L[q2][0], ja = j + L[q2][1]; if (ia < 0 || ja < 0 || ia >= D || ja >= D) continue; var ka = ja * D + ia, d = DS[ka] + L[q2][2];
+      if (d < best) { best = d; DS[k] = d; ZN[k] = ZN[ka]; TN[k] = TN[ka]; } } }
+  for (var j5 = 0; j5 < D; j5++) for (var i5 = 0; i5 < D; i5++) relax(i5, j5, F1);
+  for (var j6 = D - 1; j6 >= 0; j6--) for (var i6 = D - 1; i6 >= 0; i6--) relax(i6, j6, F2);
+  /* the land cut down to the road (and filled up to it where it dips), the bed flat across; the valley's own blocks are the valley's */
+  if (!ro.flat) for (var k7 = 0; k7 < D * D; k7++) { if (DS[k7] > 80 || KIND[k7] === 1) continue;
+    var i7 = k7 % D, j7 = (k7 / D) | 0; if (inBox(i7 - K + 0.5, j7 - K + 0.5)) continue;
+    var w = G.bed[(TN[k7] || 1) - 1], ex = Math.max(0, DS[k7] - w), up = ZN[k7] + ex * G.bank, dn = ZN[k7] - ex * G.fill - ex * ex * 0.5, h0 = H[k7];   /* the fill only close to the road: an embankment, never a valley raised */
+    if (h0 > up) { H[k7] = up; if (h0 - up > st.cutMax) st.cutMax = h0 - up; }
+    else if (h0 < dn) { H[k7] = dn; if (dn - h0 > st.fillMax) st.fillMax = dn - h0; } }
+  /* the bed: how far each block's middle is from the nearest road's own line, and its half width (the sharp view's road texels) */
+  for (var k8 = 0; k8 < D * D; k8++) { RD[k8] = 99; RW[k8] = 0; }
+  for (s = 0; s < ns; s++) { var ax = segs[s * 5], ay = segs[s * 5 + 1], bx = segs[s * 5 + 2], by = segs[s * 5 + 3], t8 = segs[s * 5 + 4] | 0 || 1, vx = bx - ax, vy = by - ay, vv = vx * vx + vy * vy || 1e-9;
+    var ia0 = Math.max(0, Math.floor(Math.min(ax, bx) + K - 2.5)), ia1 = Math.min(D - 1, Math.ceil(Math.max(ax, bx) + K + 2.5)), ja0 = Math.max(0, Math.floor(Math.min(ay, by) + K - 2.5)), ja1 = Math.min(D - 1, Math.ceil(Math.max(ay, by) + K + 2.5));
+    for (var j9 = ja0; j9 <= ja1; j9++) for (var i9 = ia0; i9 <= ia1; i9++) { var cx = i9 - K + 0.5, cy = j9 - K + 0.5; if (inBox(cx, cy)) continue;
+      var tq = Math.max(0, Math.min(1, ((cx - ax) * vx + (cy - ay) * vy) / vv)), dd = Math.hypot(cx - ax - tq * vx, cy - ay - tq * vy), k9 = j9 * D + i9;
+      if (dd < RD[k9] - 1e-6 || (Math.abs(dd - RD[k9]) < 1e-6 && G.wid[t8 - 1] > RW[k9])) { RD[k9] = dd; RW[k9] = G.wid[t8 - 1]; } }
+    /* and the far picture's own texels of it */
+    if (RM && S) { var rs = G.wid[t8 - 1] * S, u0 = Math.max(0, Math.floor((Math.min(ax, bx) + K) * S - rs - 1)), u1 = Math.min(P - 1, Math.ceil((Math.max(ax, bx) + K) * S + rs + 1)), v0 = Math.max(0, Math.floor((Math.min(ay, by) + K) * S - rs - 1)), v1 = Math.min(P - 1, Math.ceil((Math.max(ay, by) + K) * S + rs + 1));
+      for (var vq = v0; vq <= v1; vq++) for (var uq = u0; uq <= u1; uq++) { var gx9 = (uq + 0.5) / S - K, gy9 = (vq + 0.5) / S - K; if (inBox(gx9, gy9)) continue;
+        var tr = Math.max(0, Math.min(1, ((gx9 - ax) * vx + (gy9 - ay) * vy) / vv)), dr = Math.hypot(gx9 - ax - tr * vx, gy9 - ay - tr * vy) * S;
+        if (dr <= rs) RM[vq * P + uq] = Math.max(RM[vq * P + uq], (dr > rs - 0.9 || t8 === 2) ? 1 : 2); } } }
+  /* how much of the land's relief each block keeps (none on a road's bed, all of it two and a half blocks off), for vbLandHt */
+  var BK = new Float32Array(D * D); for (var kb = 0; kb < D * D; kb++) BK[kb] = RD[kb] >= 2.4 ? 1 : RD[kb] <= 1.0 ? 0 : (function (t){ return t * t * (3 - 2 * t); })((RD[kb] - 1.0) / 1.4);
+  st.BK = BK;
+  st.ms = Date.now() - t0;
+  return st;
+}
 function vbCore(inp){
   var t0 = performance.now();
   var N = inp.N, K = inp.K, S = inp.S, D = N + 2 * K, P = D * S, L = inp.L || {}, sd = ((inp.seed | 0) ^ 0x51a7) >>> 0;
@@ -30477,6 +30588,7 @@ function vbCore(inp){
       pts.push([sx0 + o[0] * t + px * lat, sy0 + o[1] * t + py * lat]);
     }
     r.pts = pts;
+    if (inp.roadsOut) continue;   /* __THE_ROAD_OUT_FOLLOWS_THE_GROUND__: the real roads are known, so the made-up ones are named (the shields) but never carved or painted */
     pts.forEach(function (p) {
       var rr = r.w + 6, i0 = Math.floor(p[0] - rr + K), i1 = Math.ceil(p[0] + rr + K), j0 = Math.floor(p[1] - rr + K), j1 = Math.ceil(p[1] + rr + K);
       for (var jj = Math.max(0, j0); jj < Math.min(D, j1); jj++) for (var ii = Math.max(0, i0); ii < Math.min(D, i1); ii++) {
@@ -30504,7 +30616,9 @@ function vbCore(inp){
     for (var kc2 = 0; kc2 < D * D; kc2++) if (DL[kc2] < 5) CARVE[kc2] = Math.min(CARVE[kc2], vbSm(0, 4.5, DL[kc2] - 0.5));
   }
   for (var k3 = 0; k3 < D * D; k3++) H[k3] *= CARVE[k3];
-  try { VB_LAST = { seed: inp.seed, H: H, KIND: KIND, RD: RD, RW: RW, D: D, K: K, N: N, sd: sd, peak: 0, solar: SOLP, golf: GOLP }; } catch (_e) {}   /* __THE_FAR_END_AT_THE_PHONES_PIXELS__ paints from these */
+  var ROUT = null;   /* __THE_ROAD_OUT_FOLLOWS_THE_GROUND__: the land cut to the real roads' grade, after the lake's and the flats' own carving */
+  if (inp.roadsOut) { try { ROUT = vbRoadCarve(H, KIND, RD, RW, RM, D, K, N, S, P, inp.roadsOut); } catch (_e) { ROUT = { err: String(_e && _e.message || _e) }; } }
+  try { VB_LAST = { seed: inp.seed, H: H, KIND: KIND, RD: RD, RW: RW, D: D, K: K, N: N, sd: sd, peak: 0, solar: SOLP, golf: GOLP, realRoads: !!(ROUT && !ROUT.err && ROUT.nodes), BK: (ROUT && ROUT.BK) || null, roadsOut: ROUT ? { nodes: ROUT.nodes, roads: ROUT.roads, tracks: ROUT.tracks, cutMax: ROUT.cutMax, fillMax: ROUT.fillMax, ms: ROUT.ms, flat: ROUT.flat, err: ROUT.err } : null }; } catch (_e) {}   /* __THE_FAR_END_AT_THE_PHONES_PIXELS__ paints from these */
   /* the heights at the texels, in texels of lift, held under the line where they would cover the map */
   var HS = new Float32Array(P * P), peak = 0;
   for (var v2 = 0; v2 < P; v2++) for (var u2 = 0; u2 < P; u2++) {
@@ -30628,7 +30742,7 @@ function vbCore(inp){
   var PASS = new Uint8Array(D * D);
   for (var pj = 0; pj < D; pj++) for (var pi = 0; pi < D; pi++) { var pk = pj * D + pi, ph = H[pk];
     PASS[pk] = KIND[pk] === 1 ? 3 : ph > 8 ? 3 : (RD[pk] <= RW[pk] + 0.7 ? 1 : (ph > 3.5 ? 2 : 0)); }
-  return { seed: inp.seed, pass: PASS, clear: pxc, D: D, K: K, P: P, S: S, HS: inp.keepHeights ? HS : undefined, day: px8, night: nd, TP: TP, tile: tile, tileNight: tileN, SP: SP, seam: seam, seamNight: seamNt, seamN: seamN, labels: labels, peak: peak, lake: lake, realLake: !!(inp.water && inp.water.length === D * D), compass: C,
+  return { seed: inp.seed, realRoads: !!(ROUT && !ROUT.err && ROUT.nodes), roadsOut: VB_LAST && VB_LAST.roadsOut, pass: PASS, clear: pxc, D: D, K: K, P: P, S: S, HS: inp.keepHeights ? HS : undefined, day: px8, night: nd, TP: TP, tile: tile, tileNight: tileN, SP: SP, seam: seam, seamNight: seamNt, seamN: seamN, labels: labels, peak: peak, lake: lake, realLake: !!(inp.water && inp.water.length === D * D), compass: C,
     roads: roads.map(function (r) { return { edge: r.edge, name: r.name || null, c: r.c }; }), ms: Math.round(performance.now() - t0) };
 }
 /* ==== __THE_FAR_END_AT_THE_PHONES_PIXELS__ (RUN 10/10, [the far end at two million pixels], rules 60, 65, 88) ====
@@ -30664,11 +30778,7 @@ function vbView(inp){
   /* the bake's height at any point, and the relief under a block the bake cannot hold */
   function ht(gu, gv){
     if (gu > 0 && gu < N && gv > 0 && gv < N) return 0;
-    var h = bil(Hb, gu, gv);
-    if (h > 0.6) h += Math.min(1, (h - 0.6) / 2.4) * (0.6 * (vbFbm(gu * 0.9, gv * 0.9, sd + 501) - 0.5) + 0.24 * (vbNoise(gu * 2.7, gv * 2.7, sd + 503) - 0.5));
-    var lo = Math.max(gu - N, gv - N, 0), hi = Math.min(gu, gv);
-    if (lo < hi) h = Math.min(h, VB_FRONT * lo - 0.2);   /* the bake's own hold-down in front of the city */
-    if (kindAt(gu, gv) === 1) h = 0;
+    var h = vbLandHt(L, gu, gv);   /* __THE_ROAD_OUT_FOLLOWS_THE_GROUND__: the one formula (the bake's heights, the relief, the hold-down, the lake), flat on a road's bed */
     if (SPL && h < 0.5) { var pl = vbSolarLift(SP, gu, gv); if (pl > h) h = pl; }   /* __THE_SOLAR_SIDE__: the towers stand up (once they are a pixel wide) */
     return h > 0 ? h : 0;
   }
@@ -30692,7 +30802,10 @@ function vbView(inp){
         if (vbHash(Math.floor(gu * 3), Math.floor(gv * 3), sd + 3) > 0.97) sh = 1.25;
       } else {
         var rd = bil(RD, gu, gv), rw = RW[Math.min(D - 1, Math.max(0, Math.round(gv + K - 0.5))) * D + Math.min(D - 1, Math.max(0, Math.round(gu + K - 0.5)))];
-        if (rw > 0 && rd <= rw && h < 0.4) base = rd > rw - 0.3 ? C2.shoulder : C2.road;
+        if (rw > 0 && rd <= rw && (h < 0.4 || L.realRoads)) { base = rd > rw - 0.3 ? C2.shoulder : C2.road;
+          if (L.realRoads) {   /* __THE_ROAD_OUT_FOLLOWS_THE_GROUND__: the bed lit by the land's own light, its slope as the ground's */
+            var hu0 = ht(gu + E, gv), hv0 = ht(gu, gv + E), sl0r = (hu0 - h) / E, sv0r = (hv0 - h) / E;
+            sh = Math.round((1 + 0.42 * Math.max(-1, Math.min(1, sl0r * 0.9)) - 0.12 * Math.max(-1, Math.min(1, sv0r * 0.5))) * 5) / 5; side = (sl0r < sv0r) ? 0.56 : 0.76; } }
         else {
           var hu = ht(gu + E, gv), hv = ht(gu, gv + E), sl = (hu - h) / E, sv = (hv - h) / E;
           base = h < 0.25 ? C2.floor : h < 1.2 ? C2.fan : h < 3 ? C2.low : h < 6.5 ? C2.rock : C2.high;
@@ -31457,6 +31570,7 @@ function vbCityCore(inp){
     var near = Math.min(NF - 1 - (x + X0), NF - 1 - (y + Y0)) + 0.5;
     MH[y * N + x] = (cnt / tot) * (1.2 + 3.6 * vbFbm((x + X0) / 7, (y + Y0) / 7, sd + 3)) * vbSm(0, 3, near);
   }
+  if (inp.rimCap) for (var rcy = 0; rcy < N; rcy++) for (var rcx = 0; rcx < N; rcx++) { var rck = rcy * N + rcx; if (MH[rck] > inp.rimCap[rck]) MH[rck] = inp.rimCap[rck]; }   /* __THE_ROAD_OUT_FOLLOWS_THE_GROUND__: the rim opens into a saddle at each pass a road out cuts through it */
   var HS = new Float32Array(P * P), COLI = new Int32Array(P * P).fill(-1);
   /* __THE_MAP_S_LIGHTS_READ_AS_LIGHTS__ (PLUMBER 7, 11/7/26, rule 393(a)(b), ask line 428, Paolo 11/4: 'wtf are the yellow lights and
      red lights looking stuff, I zoomed in and when it didn't disappear it was looking like hella red sand, ugly'). MEASURED in this
@@ -32590,7 +32704,8 @@ function vbInput(m){
     L: { fwyX: L.fwyX, stripX: L.stripX, mead: L.mead, bendNorthY: L.bendNorthY, i15Exit: L.i15Exit, axisFlip: !!L.axisFlip },   /* __THE_MAP_CAN_TURN__ */
     water: (function(){ try { return (!m && window.BOH_REGION && BOH_REGION.waterMask) ? BOH_REGION.waterMask() : null; } catch (_e) { return null; } })(),   /* the real lake, once the real land is in (slices/bohemia_region.js) */
     solar: (function(){ try { return (!m && window.BOH_REGION && BOH_REGION.solarSide) ? BOH_REGION.solarSide() : null; } catch (_e) { return null; } })(),
-    golf: (function(){ try { return (!m && window.BOH_REGION && BOH_REGION.golfCourse) ? BOH_REGION.golfCourse() : null; } catch (_e) { return null; } })() };   /* __THE_ONE_BIG_COURSE__ (rule 650) */   /* __THE_SOLAR_SIDE__ (SOLAR ONE 12/15, rule 647): the flat lobe and its plants, with the lake */
+    golf: (function(){ try { return (!m && window.BOH_REGION && BOH_REGION.golfCourse) ? BOH_REGION.golfCourse() : null; } catch (_e) { return null; } })(),
+    roadsOut: (function(){ try { return (!m && window.BOH_REGION && BOH_REGION.roadsOutInput) ? BOH_REGION.roadsOutInput() : null; } catch (_e) { return null; } })() };   /* __THE_ROAD_OUT_FOLLOWS_THE_GROUND__: the real roads out, for the land to be cut to */   /* __THE_ONE_BIG_COURSE__ (rule 650) */   /* __THE_SOLAR_SIDE__ (SOLAR ONE 12/15, rule 647): the flat lobe and its plants, with the lake */
 }
 /* ==== __ONE_DRAW_FOR_WHAT_LANDS__ (PLUMBER 4, 11/5/26, ask line 454, rule 400(e), his brother: 'zooming in and out seems to glitch out
    a little'). MEASURED on the demo at 390 x 844 (records/BOHEMIA_PLUMBER_THE_BROTHERS_THREE_GLITCHES_11_5_26.md): one pinch out from the
@@ -32612,7 +32727,7 @@ function vbLand(r){
   var t = performance.now();
   VB.day = cv(r.day); VB.clear = r.clear ? cv(r.clear) : null; VB.night = cv(r.night); VB.tile = cv(r.tile, r.TP); VB.tileNight = cv(r.tileNight, r.TP); VB.seam = cv(r.seam, r.SP); VB.seamNight = cv(r.seamNight, r.SP); VB.seamN = r.seamN; VB.seed = r.seed; VB.P = r.P;
   VB.labels = r.labels; try { VB.labels = VB.labels.concat(vbFreewayNames()); } catch (_e) {}   /* __THE_STREETS_JOIN__: the city's own freeways by their real names */
-  VB.peak = r.peak; VB.lake = r.lake; VB.realLake = !!r.realLake; VB.compass = r.compass; VB.roads = r.roads; VB.ms = r.ms;
+  VB.peak = r.peak; VB.lake = r.lake; VB.realLake = !!r.realLake; VB.realRoads = !!r.realRoads; VB.roadsOut = r.roadsOut || null; VB.compass = r.compass; VB.roads = r.roads; VB.ms = r.ms;
   VB.landMs = Math.round(performance.now() - t); VB.waitMs = Math.round(performance.now() - VB.asked);
   vbDrawSoon();   /* __ONE_DRAW_FOR_WHAT_LANDS__ */
 }
@@ -32675,14 +32790,14 @@ setInterval(function () { try { vbRest(); } catch (_e) {} }, 2000);
 /* ==== end __A_PAINTER_WITH_NOTHING_TO_DO_IS_LET_GO__ ==== */
 /* ONE WORKER BAKES BOTH PICTURES: the land past the map, and the city painted for the far end */
 function vbWorker(){
-      var src = [vbHash, vbNoise, vbFbm, vbSm, vbHex, vbFr, vbSolarPrep, vbSolarLift, vbSolarRow, vbSolarAt, vbGolfPrep, vbGolfAt, vbCore, vbFwBlock, vbFwEnd, vbFwGrade, vbFwKnot, vbFwBowl, vbFwFasc, vbFwFallen, vbFwFront, vbFwUnder, vbHoldRoll, vbLairShape, vbCityCore, vbView, vbThruOf, vbPassAxis, vbRampOf, vbJoinMask, vbStreetFlags, vbCrossings, vbXwCand, vbXwCross, vbXwFill, vbXwBar, vbMixStorey].concat(typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.WORKER : []).map(String).join('\n')
+      var src = [vbHash, vbNoise, vbFbm, vbSm, vbHex, vbFr, vbSolarPrep, vbSolarLift, vbSolarRow, vbSolarAt, vbGolfPrep, vbGolfAt, vbRoadCarve, vbLandHt, vbCore, vbFwBlock, vbFwEnd, vbFwGrade, vbFwKnot, vbFwBowl, vbFwFasc, vbFwFallen, vbFwFront, vbFwUnder, vbHoldRoll, vbLairShape, vbCityCore, vbView, vbThruOf, vbPassAxis, vbRampOf, vbJoinMask, vbStreetFlags, vbCrossings, vbXwCand, vbXwCross, vbXwFill, vbXwBar, vbMixStorey].concat(typeof BohemiaDistrictLook !== 'undefined' ? BohemiaDistrictLook.WORKER : []).map(String).join('\n')
         + '\nvar VB_OUT=' + JSON.stringify(VB_OUT) + ';\nvar VB_COL=' + JSON.stringify(VB_COL) + ';\nvar VB_FAR_HAZE=' + VB_FAR_HAZE + ';'
         + '\nvar VB_FRONT=' + VB_FRONT + ';'
         + '\nvar VB_CLASS=' + JSON.stringify(VB_CLASS) + ';\nvar VB_CCOL=' + JSON.stringify(VB_CCOL) + ';\nvar VB_SUB=' + JSON.stringify(VB_SUB) + ';\nvar VB_LAST=null;'
         + '\nvar VB_TALL=' + JSON.stringify(VB_TALL) + ';' + '\nvar VB_JOIN=' + JSON.stringify(VB_JOIN) + ';' + '\nvar VB_STOREY_BANDS=' + (VB_STOREY_BANDS ? 'true' : 'false') + ';'   /* __THE_MAP_STANDS_TALLER__ */   /* CITY ONE: the storey bands */
         + '\nvar VB_SHORE=' + JSON.stringify(VB_SHORE) + ';'   /* __THE_LAKE_HAS_ITS_RING__ */
         + '\nvar VB_SOL=' + JSON.stringify(VB_SOL) + ';\nvar VB_SOL_TMP=[0,0,0];'   /* __THE_SOLAR_SIDE__ */
-        + '\nvar VB_GOLF=' + JSON.stringify(VB_GOLF) + ';'   /* __THE_ONE_BIG_COURSE__ */
+        + '\nvar VB_GOLF=' + JSON.stringify(VB_GOLF) + ';' + '\nvar VB_ROAD_OUT=' + JSON.stringify(VB_ROAD_OUT) + ';'   /* __THE_ONE_BIG_COURSE__ */
         + '\nvar VB_STOREYS=' + JSON.stringify(vbStoreysTable()) + ';'   /* __FIGHT_KINDS__ */
         + '\nonmessage=function(e){ if(e.data&&e.data.kind===\'last\'){ if(e.data.L) VB_LAST=e.data.L; return; }'   /* __A_PAINTER_WITH_NOTHING_TO_DO_IS_LET_GO__: a painter made again is handed the land's heights its last bake left */
         + ' if(e.data&&e.data.kind===\'view\'){ var v=vbView(e.data); postMessage(v, v.px?[v.px.buffer]:[]); return; }'
@@ -32789,7 +32904,36 @@ function vbBowls(){
   VB_BOWLS.om = om; VB_BOWLS.seed = om.seed; VB_BOWLS.cv = cvk; VB_BOWLS.list = out;
   return out;
 }
+/* ==== __THE_ROAD_OUT_FOLLOWS_THE_GROUND__, THE RIM'S PASSES (OUTSIDE ONE 12/15, ask row 1236). The roads out are joined to the valley's
+   streets through its rim (__THE_PASSES__, slices/bohemia_region.js): the rim's mountain blocks on the way become road at street level,
+   while the rim beside them kept its height and stood up over the road (his screen: a flat strip pasted over the mountain, his men
+   outlined behind it). The real roads leave the valley through gaps (Railroad Pass, about 2,370 ft on the 93, is a low saddle a few
+   hundred feet over the valley): so the rim falls toward each pass block on the same bank the land outside is cut with (0.42 a block),
+   a saddle, the road through its floor. One grid for the valley (blocks of lift the rim may stand at most), read by the whole painting
+   and every close tile, so both agree. The old way: window.__RIM_PASS_WALLS. ==== */
+var VB_RIM_PASS = { bank: 0.42, key: '', cap: null, passes: 0 };
+function vbRimCapValley(){
+  if (window.__RIM_PASS_WALLS) return null;
+  var N = om.n, src = [], key = om.seed + ':';
+  for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) { var t = om.at(x, y); if (t && t.passRoad && t.passWas) { src.push(y * N + x); key += (y * N + x) + ','; } }
+  if (VB_RIM_PASS.key === key) return VB_RIM_PASS.cap;
+  VB_RIM_PASS.key = key; VB_RIM_PASS.passes = src.length; VB_RIM_PASS.cap = null;
+  if (!src.length) return null;
+  var DS = new Float32Array(N * N).fill(1e9); src.forEach(function (k){ DS[k] = 0; });
+  var F1 = [[-1, 0, 1], [0, -1, 1], [-1, -1, 1.4142], [1, -1, 1.4142]], F2 = [[1, 0, 1], [0, 1, 1], [1, 1, 1.4142], [-1, 1, 1.4142]];
+  function relax(i, j, L){ var k = j * N + i; for (var q = 0; q < 4; q++) { var a = i + L[q][0], b = j + L[q][1]; if (a < 0 || b < 0 || a >= N || b >= N) continue; var d = DS[b * N + a] + L[q][2]; if (d < DS[k]) DS[k] = d; } }
+  for (var j1 = 0; j1 < N; j1++) for (var i1 = 0; i1 < N; i1++) relax(i1, j1, F1);
+  for (var j2 = N - 1; j2 >= 0; j2--) for (var i2 = N - 1; i2 >= 0; i2--) relax(i2, j2, F2);
+  var cap = new Float32Array(N * N); for (var k = 0; k < N * N; k++) cap[k] = Math.max(0, DS[k] - 0.5) * VB_RIM_PASS.bank;
+  VB_RIM_PASS.cap = cap; return cap;
+}
+function vbRimCapBox(x0, y0, n){
+  var C = vbRimCapValley(); if (!C) return null; var N = om.n, out = new Float32Array(n * n).fill(99);
+  for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) { var gx = x0 + x, gy = y0 + y; if (gx >= 0 && gy >= 0 && gx < N && gy < N) out[y * n + x] = C[gy * N + gx]; }
+  return out;
+}
 function vbCityInput(){
+  try { vbRimCapValley(); } catch (_e) {}   /* __THE_ROAD_OUT_FOLLOWS_THE_GROUND__: the rim's passes counted before the key is made */
   var N = om.n, cls = new Uint8Array(N * N), live = new Uint8Array(N * N), sub = new Uint8Array(N * N), thm = new Uint8Array(N * N), h = 0;
   var DLG = vbDistrictGrids(), DLP = DLG ? DLG.pal : null, turf = DLP ? DLG.turf : null;   /* whether each block has power, and whose street it is (engine/bohemia_district_look.js) */
   for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) { var t = om.at(x, y); cls[y * N + x] = vbClassOf(t && t.district); sub[y * N + x] = vbSubOf(t && t.district); thm[y * N + x] = vbCookThemeOf(t && t.district);
@@ -32799,7 +32943,7 @@ function vbCityInput(){
   var lanes = vbLanesValley();   /* __A_STREET_IN_FRONT_OF_EVERY_HOUSE__ */
   var LYC = null; try { LYC = vbLayValley(); } catch (_e) { LYC = null; }   /* __THE_PLACES_ARE_LAID_OUT__ */
   var HG = vbHoldGrid(DLP);   /* THE HOLDER'S COLOUR IS ON ITS BUILDINGS */
-  return { kind: 'city', N: N, S: VB_CS, PAD: VB_CPAD, seed: om.seed, cls: cls, live: live, sub: sub, bowls: vbBowls(), hold: HG ? HG.grid : null, lanes: lanes, tracks: (VB_LANES && VB_LANES.tr) || null, lay: LYC ? LYC.idx : null, layx: LYC ? LYC.lx : null, layy: LYC ? LYC.ly : null, layT: LYC ? LYC.T : null, layK: LYC ? LYC.K : null, key: om.seed + ':' + h + ':c' + VB_COOK.v + (tws ? ':t' + VB_TOWNS.key : '') + (VB_LAIRS.key ? ':L' + VB_LAIRS.key : '') + (window.__WS_KEY ? ':ws' + window.__WS_KEY : '') + (DLP ? ':' + DLP.key : '') + (HG ? ':h' + HG.hash : '') + (window.__TERRAIN_HIDES_THE_PARTY ? ':th' : ''), wst: window.__WS_CELL || null, terrainHides: !!window.__TERRAIN_HIDES_THE_PARTY,   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */   /* __THE_LAND_NEVER_HIDES_HIS_MEN__: the old way, a checker's plant */
+  return { kind: 'city', N: N, S: VB_CS, PAD: VB_CPAD, seed: om.seed, cls: cls, live: live, sub: sub, bowls: vbBowls(), hold: HG ? HG.grid : null, lanes: lanes, tracks: (VB_LANES && VB_LANES.tr) || null, lay: LYC ? LYC.idx : null, layx: LYC ? LYC.lx : null, layy: LYC ? LYC.ly : null, layT: LYC ? LYC.T : null, layK: LYC ? LYC.K : null, key: om.seed + ':' + h + ':c' + VB_COOK.v + (tws ? ':t' + VB_TOWNS.key : '') + (VB_LAIRS.key ? ':L' + VB_LAIRS.key : '') + (window.__WS_KEY ? ':ws' + window.__WS_KEY : '') + (DLP ? ':' + DLP.key : '') + (HG ? ':h' + HG.hash : '') + (window.__TERRAIN_HIDES_THE_PARTY ? ':th' : '') + (window.__RIM_PASS_WALLS ? ':rw' : ':rp' + VB_RIM_PASS.passes), wst: window.__WS_CELL || null, terrainHides: !!window.__TERRAIN_HIDES_THE_PARTY, rimCap: (function(){ try { return vbRimCapValley(); } catch (_e) { return null; } })(),   /* __A_DIFFERENT_VALLEY_EVERY_GAME__ */   /* __THE_LAND_NEVER_HIDES_HIS_MEN__: the old way, a checker's plant */
            thm: VB_COOK.themes ? thm : null, cook: VB_COOK.themes, towns: vbTownsAndLairs(tws), townPal: (tws || VB_LAIRS.list.length) ? VB_TOWNS.pal : null, turf: turf, turfPal: DLP, occ: DLG ? DLG.occ : null, own: DLG ? DLG.own : null };
 }
 var VB_CITY_ON_VB = false;   /* the old way (the painting on VB.worker, behind the land): the speed probe's --quick 0 and the gate's plant */
@@ -32963,7 +33107,7 @@ function vbBoxInput(x0, y0, n, S){
     for (var y5 = 0; y5 < n; y5++) for (var x5 = 0; x5 < n; x5++) { var gx5 = x0 + x5, gy5 = y0 + y5; if (gx5 < 0 || gy5 < 0 || gx5 >= N || gy5 >= N) continue; var k5 = gy5 * N + gx5, o5 = y5 * n + x5; lay[o5] = LYV.idx[k5]; layx[o5] = LYV.lx[k5]; layy[o5] = LYV.ly[k5]; } }
   var tracks = null; try { var TV = VB_LANES.tr; if (TV) { tracks = new Uint8Array(n * n);   /* __THE_DESERT_HAS_ITS_TRACKS__ */
     for (var y4 = 0; y4 < n; y4++) for (var x4 = 0; x4 < n; x4++) { var gx4 = x0 + x4, gy4 = y0 + y4; if (gx4 >= 0 && gy4 >= 0 && gx4 < N && gy4 < N) tracks[y4 * n + x4] = TV[gy4 * N + gx4]; } } } catch (_e) { tracks = null; }
-  return { kind: 'tile', N: n, NF: N, S: S, PAD: 0, hashPad: VB_CPAD, org: [x0, y0], seed: om.seed, cls: cls, live: live, sub: sub, wst: wst, lanes: lanes, tracks: tracks, bowls: vbBowls(), terrainHides: !!window.__TERRAIN_HIDES_THE_PARTY,   /* __THE_LAND_NEVER_HIDES_HIS_MEN__ */
+  return { kind: 'tile', N: n, NF: N, S: S, PAD: 0, hashPad: VB_CPAD, org: [x0, y0], seed: om.seed, cls: cls, live: live, sub: sub, wst: wst, lanes: lanes, tracks: tracks, bowls: vbBowls(), terrainHides: !!window.__TERRAIN_HIDES_THE_PARTY, rimCap: (function(){ try { return vbRimCapBox(x0, y0, n); } catch (_e) { return null; } })(),   /* __THE_LAND_NEVER_HIDES_HIS_MEN__ */   /* __THE_ROAD_OUT_FOLLOWS_THE_GROUND__: the rim's passes */
            lay: lay, layx: layx, layy: layy, layT: LYV ? LYV.T : null, layK: LYV ? LYV.K : null,
            thm: VB_COOK.themes ? thm : null, cook: VB_COOK.themes,
            jm: jm, xg: xg, rp: rp, xw: xw, kb: kb, xwOld: window.__CROSSWALKS_OLD ? 1 : 0,

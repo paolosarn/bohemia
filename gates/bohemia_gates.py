@@ -12529,9 +12529,11 @@ GATES = [
      "FUCKED UP ASS OUT OF CITY ROAD CLIPPING THROUGH THE MOUNTAIN ITS SO FUCKING UGLYY'). Record "
      "records/BOHEMIA_OUTSIDE_ONE_THE_ROAD_OUT_FOLLOWS_THE_GROUND_12_15_26.md. His late save, the fog on, the valley crossed: O1 the "
      "party put down on every pass the roads out cut through the rim's mountain and on the road-out blocks with the most mountain round "
-     "them, three zooms: never his outline, and out on the region nothing of him cut (every depth cut counted round his own pieces); O2 "
-     "no pixel of a mountain in the painting's depth stands in front of a man; R4 nothing threw. P1 PLANTED __TERRAIN_HIDES_THE_PARTY "
-     "(the painting baked again the old way): O2 and O1 red. About 4 min", True),
+     "them, three zooms: never his outline, and out on the region nothing of him cut; O2 no pixel of a mountain in the painting's depth "
+     "stands in front of a man; R1 along every drawn piece of road out the land never climbs faster than the road's grade (0.13 a block, "
+     "6 percent at the painting's vertical); R2 the band drawn on the ground (the pixel test at climbing pieces: the glass over the land "
+     "is the band) and some pieces behind a ridge; R3 the rim's mountain near a pass never over the pass's bank; R4 nothing threw. "
+     "PLANTED: __TERRAIN_HIDES_THE_PARTY (O1, O2), __ROADS_FLAT_OVER_THE_LAND (R1, R2), __RIM_PASS_WALLS (R3): each red. About 6 min", True),
     ('A SHOT IS FELT', ['node', 'gates/a_shot_is_felt_gate.js', '--plants'],
      "GUNS ONE 12/15, VAMILY rule 663 (a) to (g), ask rows 1230, 1238, 1254 (Paolo 12/15: 'IF MFS ARE SHOOTING AT ME AND I HAVE A SHIELD "
      "AND IT MISSES ITS BC OF MY SHIELD... I WANT TO SEE AN ANIMATION OF THE SHIELD SAVING SOMEONE... GUNS FEEL A LITTLE LIKE PEA SHOOTERS "

@@ -1,3 +1,11 @@
+OUTSIDE ONE (outside-one): 12/16 LATEST -- block handoffs/OUTSIDE.md. Ask row 1236 (Paolo 12/15, his screen of the map past the city:
+'BRO LIKE LOOK AT THE STICK FIGUIRE OF THIS FUCKED UP ASS OUT OF CITY ROAD CLIPPING THROUGH THE MOUNTAIN ITS SO FUCKING UGLYY'). BUILD
+12/15zv - HIS MEN WHOLE ON THE ROAD OUT (the ground he walks on never stands in front of a man; 0 outlines). BUILD 12/16f - THE ROAD OUT
+FOLLOWS THE GROUND: the land cut to the real roads' grade (0.13 a block, 6 percent at the painting's vertical: passes, cuts, fills), the
+band on the land in its light and hidden behind ridges, the rim opened at its passes, one line down a wide road, towns on pads at their
+height, walkers standing on the land. From his late save, three glasses: 0 road pieces over the grade (1,775 the old way). Gate THE
+ROAD OUT FOLLOWS THE GROUND 12/0 (three planted reds). Pictures records/outside_one/. TAB: RUN (the map, outside the city).
+
 GUNS ONE (guns-one): 12/16 LATEST -- block handoffs/GUNS.md. VAMILY rule 663 (a) to (g), ask rows 1230, 1238, 1254 (Paolo 12/15: 'IF MFS ARE
 SHOOTING AT ME AND I HAVE A SHIELD AND IT MISSES ITS BC OF MY SHIELD... I WANT TO SEE AN ANIMATION OF THE SHIELD SAVING SOMEONE'; 'DONT MAKE
 THE SHOTS LIKE DESTROY NERVE EITHER'; 'IF I SWARM THE GUN PEOPLE WITH MY MELEE PEOPLE THEY SHOULDNT PRIORITIZE SOMEONE WHO IS FAR AWAY'). BUILD
@@ -6,13 +14,6 @@ and wears it; a round the plate holds lands as a blow (7.4 a held hit, 53% took 
 (one rung a round at most); a shooter with a man in his face shoots him (their past shots 156/317 -> 2/295, his 16/38 -> 0/58). Numbers
 ours.a_shot_is_felt beside Battle Brothers'. Gate A SHOT IS FELT 19/0, seven plants red. VOTE: the look and the sound. Record
 records/BOHEMIA_GUNS_ONE_A_SHOT_IS_FELT_12_15_26.md, pictures records/guns_one_12_16/. Found: ask row 1284 FOR AUTO. TAB: RUN (any fight with guns).
-
-OUTSIDE ONE (outside-one): 12/15 LATEST -- block handoffs/OUTSIDE.md. Ask row 1236 (Paolo 12/15, his screen of the map past the city:
-'BRO LIKE LOOK AT THE STICK FIGUIRE OF THIS FUCKED UP ASS OUT OF CITY ROAD CLIPPING THROUGH THE MOUNTAIN ITS SO FUCKING UGLYY'). BUILD
-12/15zv - HIS MEN WHOLE ON THE ROAD OUT: the outlines were the map's depth ghost (the rim's rock said it stood in front of his feet on
-the passes the roads out cut through it); the ground he walks on never stands in front of a man now, built things still do. From his
-late save, three glasses: 0 outlines, 0 cut pieces in 27 pictures (51 the old way). Gate THE ROAD OUT FOLLOWS THE GROUND 6/0. IN FLIGHT:
-the roads follow the ground (cut to grade, passes, at the land's height and light). Pictures records/outside_one/. TAB: RUN (the map).
 
 MARKERS ONE (markers-one): 12/15 LATEST -- block handoffs/MARKERS.md. Ask row 1229 (Paolo 12/15, his map with six markers circled in red:
 'LOOK BROT THESE FUCKING SLOP LOGOS I COLORED IN RED ARE SO DOGSHIT MAN COME THE FUCK ON'). BUILD 12/15zq - THE MAP'S MARKERS ARE REAL and

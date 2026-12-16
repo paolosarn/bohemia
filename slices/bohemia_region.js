@@ -50,7 +50,7 @@
         R.pass = r.pass; R.D = r.D; R.K = r.K; R.N = om.n; R.ready = true; R.compass = r.compass || null;
         R.lastLand = r;
         if (!adoptRealLand(r)) placeTowns(r);
-        else if (!r.realLake) paintTheRealLake();
+        else if (!r.realLake || roadsWanted(r)) paintTheRealLake();   /* __THE_ROAD_OUT_FOLLOWS_THE_GROUND__: and the land cut to the real roads */
         try { if (typeof render === 'function') render(); } catch(_e){}
       }
     } catch(_e){}
@@ -92,7 +92,7 @@
         fetch('../engine/BOHEMIA_REGION_LAND.json').then(function(r){ return r.json(); }).then(function(j){
           if (typeof BohemiaRegionLand === 'undefined') return;
           R.land = BohemiaRegionLand.load(j); R.metresPerBlock = R.land.metresPerCell || 384;
-          if (R.lastLand && adoptRealLand(R.lastLand)) { try { if (!R.lastLand.realLake) paintTheRealLake(); } catch(_e){} try { if (typeof render === 'function') render(); } catch(_e){} }   /* the land came after the first painting: the lake is asked for here too (WORLD 18) */
+          if (R.lastLand && adoptRealLand(R.lastLand)) { try { if (!R.lastLand.realLake || roadsWanted(R.lastLand)) paintTheRealLake(); } catch(_e){} try { if (typeof render === 'function') render(); } catch(_e){} }   /* the land came after the first painting: the lake is asked for here too (WORLD 18) */
         }).catch(function(){});
       };
       (document.head || document.documentElement).appendChild(s);
@@ -195,6 +195,13 @@
     } catch (_e) { R.lakeErr = String(_e && _e.message || _e); }
   }
   R.paintTheRealLake = paintTheRealLake;
+  /* __THE_ROAD_OUT_FOLLOWS_THE_GROUND__: a land painted without the real roads cut into it is asked again, twice at most a valley (a land
+     that cannot take them is never asked in a loop) */
+  function roadsWanted(r){
+    if (!r || r.realRoads || !R.real) return false;
+    R.roadAsks = R.roadAsks || {}; var n = R.roadAsks[om.seed] | 0; if (n >= 2) return false;
+    R.roadAsks[om.seed] = n + 1; return true;
+  }
   var _vbLandLake = vbLand;
   vbLand = function (r) {
     var out = _vbLandLake.apply(this, arguments);
@@ -375,7 +382,52 @@
     if (RJ.key === R.pass) return;
     RJ.key = R.pass; RJ.segs = []; RJ.tracks = [];
     var J = (typeof STREETS_JOIN !== 'undefined') ? STREETS_JOIN.J : { freeway: 1, arterial: 1 };
-    var isRoad = function(x, y){ if (inCity(x, y)) { var t = om.at(x, y); return !!(t && J[t.district]); } return passAt(x, y) === 1; };
+    var isRoad0 = function(x, y){ if (inCity(x, y)) { var t = om.at(x, y); return !!(t && J[t.district]); } return passAt(x, y) === 1; };
+    /* __THE_ROAD_OUT_FOLLOWS_THE_GROUND__ (OUTSIDE ONE 12/15, ask row 1236): ONE LINE DOWN A WIDE ROAD. Where the pass grid holds a road two
+       or three blocks wide (the I-15 north of the rim, the interchanges), every block linked to every neighbour drew a ladder of diamonds
+       (his late save, the I-15 N pass, sideways: records/outside_one/04). The drawing (never the walking: the pass grid is untouched) reads
+       a road thinned to its middle line: blocks peeled from each side in turn while the road stays joined the same way (a block goes
+       only when its road neighbours still join round it, never an end, never a place's own block). window.__ROAD_LADDERS: the old way. */
+    var D = R.D, KK = R.K, TM = new Uint8Array(D * D), keep = {};
+    R.places.forEach(function(p){ keep[p.x + ',' + p.y] = 1; });
+    for (var ty = -KK; ty < R.N + KK; ty++) for (var tx = -KK; tx < R.N + KK; tx++) if (!inCity(tx, ty) && passAt(tx, ty) === 1) TM[(ty + KK) * D + (tx + KK)] = 1;
+    var isRoad = function(x, y){ if (inCity(x, y)) return isRoad0(x, y); if (x < -KK || y < -KK || x >= R.N + KK || y >= R.N + KK) return false; return TM[(y + KK) * D + (x + KK)] === 1; };
+    if (!window.__ROAD_LADDERS) {
+      var RING = [[0,-1],[1,-1],[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1]], DIRS4 = [[-1,0],[1,0],[0,-1],[0,1]], peeled = 0;
+      /* two roads braided a block apart leave one-block holes, and a hole is a loop no peeling can open: filled first (for the drawing) */
+      for (var hf = 0; hf < 2; hf++) for (var hy = -KK + 1; hy < R.N + KK - 1; hy++) for (var hx = -KK + 1; hx < R.N + KK - 1; hx++) {
+        if (inCity(hx, hy)) continue; var hk = (hy + KK) * D + (hx + KK); if (TM[hk] || passAt(hx, hy) >= 3) continue;
+        var hn = 0; for (var hq = 0; hq < 4; hq++) if (isRoad(hx + DIRS4[hq][0], hy + DIRS4[hq][1])) hn++;
+        if (hn >= 3) TM[hk] = 1; }
+      var joined = function(x, y){   /* do the road neighbours of (x, y) stay one piece round it without it (through the corners) */
+        var on = RING.map(function(d){ return isRoad(x + d[0], y + d[1]); }), groups = 0, n4 = 0;
+        for (var i = 0; i < 8; i += 2) if (on[i]) n4++;
+        if (n4 < 2) return false;
+        for (var j = 0; j < 8; j += 2) { if (!on[j]) continue; var prev = (j + 6) % 8, prev2 = (j + 7) % 8; if (on[prev] && on[prev2]) continue; groups++; }
+        return groups === 1; };
+      for (var it = 0; it < 12; it++) { var changed = 0;
+        for (var dd = 0; dd < 4; dd++) { var dx0 = DIRS4[dd][0], dy0 = DIRS4[dd][1];
+          for (var y1 = -KK; y1 < R.N + KK; y1++) for (var x1 = -KK; x1 < R.N + KK; x1++) {
+            var k1 = (y1 + KK) * D + (x1 + KK); if (!TM[k1] || keep[x1 + ',' + y1]) continue;
+            if (isRoad(x1 + dx0, y1 + dy0)) continue;   /* only a block on this side's edge of the road */
+            if (!joined(x1, y1)) continue;
+            TM[k1] = 0; changed++; } }
+        peeled += changed; if (!changed) break; }
+      RJ.peeled = peeled;
+      /* the stubs the peeling leaves (a block or two sticking off the line, each a little diamond in the drawing) are cut back to
+         the line; a real dead end is longer, and a place's own block always stays */
+      var n4 = function(x, y){ var c = 0; for (var q = 0; q < 4; q++) if (isRoad(x + DIRS4[q][0], y + DIRS4[q][1])) c++; return c; }, stubs = 0;
+      for (var pass2 = 0; pass2 < 2; pass2++) for (var y2 = -KK; y2 < R.N + KK; y2++) for (var x2 = -KK; x2 < R.N + KK; x2++) {
+        var k2 = (y2 + KK) * D + (x2 + KK); if (!TM[k2] || keep[x2 + ',' + y2] || n4(x2, y2) !== 1) continue;
+        var walk = [[x2, y2]], cx = x2, cy = y2, px = null, py = null, base = false;
+        for (var st2 = 0; st2 < 3; st2++) { var nx = null, ny = null;
+          for (var q2 = 0; q2 < 4; q2++) { var ax = cx + DIRS4[q2][0], ay = cy + DIRS4[q2][1]; if ((ax === px && ay === py) || !isRoad(ax, ay)) continue; nx = ax; ny = ay; }
+          if (nx === null) break; if (n4(nx, ny) >= 3) { base = true; break; } if (st2 === 2) break;
+          if (inCity(nx, ny) || keep[nx + ',' + ny]) break; px = cx; py = cy; cx = nx; cy = ny; walk.push([cx, cy]); }
+        if (!base || walk.length > 2) continue;
+        walk.forEach(function(w){ if (!inCity(w[0], w[1])) TM[(w[1] + KK) * D + (w[0] + KK)] = 0; }); stubs += walk.length; }
+      RJ.stubs = stubs; R.roadThin = { TM: TM, peeled: RJ.peeled, stubs: stubs };
+    }
     /* each block draws from the middle of each road edge it shares: a block with two links at a right angle draws
        the straight cut between the two edge middles, so a staircase of blocks reads as one diagonal road; any other
        block draws its links through its own middle. The valley's own blocks are the valley's (__THE_STREETS_JOIN__);
@@ -400,12 +452,75 @@
     });
     R.roadsOut = { segments: RJ.segs.length, tracks: RJ.tracks.length };
   }
+  /* the real roads out for the land's painter (vbInput.roadsOut, __THE_ROAD_OUT_FOLLOWS_THE_GROUND__ in the map's script): every piece
+     in the painter's ground (a block's middle at +0.5), the roads type 1, the tracks type 2, and the places out here (each on a flat pad) */
+  R.roadsOutInput = function(){
+    if (!R.real || !R.pass) return null;
+    roadsOutBuild();
+    var segs = [], pl = [];
+    RJ.segs.forEach(function(q){ segs.push(q[0] + 0.5, q[1] + 0.5, q[2] + 0.5, q[3] + 0.5, 1); });
+    RJ.tracks.forEach(function(t){ for (var i = 1; i < t.length; i++) segs.push(t[i - 1][0] + 0.5, t[i - 1][1] + 0.5, t[i][0] + 0.5, t[i][1] + 0.5, 2); });
+    R.places.forEach(function(p){ pl.push(p.x + 0.5, p.y + 0.5); });
+    return { segs: new Float32Array(segs), places: new Float32Array(pl), flat: !!window.__ROADS_FLAT_OVER_THE_LAND };
+  };
+  /* ==== __THE_ROAD_OUT_FOLLOWS_THE_GROUND__ (OUTSIDE ONE 12/15, ask row 1236; Paolo 12/15: 'OUT OF CITY ROAD CLIPPING THROUGH THE
+     MOUNTAIN ITS SO FUCKING UGLYY'). The band was one flat stroke at height 0 over the land's ranges. NOW every piece of it (half a link,
+     a quarter of a block or less) stands at the land's own height where it runs (vbLandHt, the one formula the painting and his feet
+     use; the land is cut to the road's grade by the painter), takes the land's light from the slope it climbs (the painting's own
+     banded light), and a piece the land in front of it rises over (or the valley's rim) is not drawn: it is behind the hill. Read once a
+     land (the zoom never changes what stands in front of what). The old way: window.__ROADS_FLAT_OVER_THE_LAND. ==== */
+  var RG = { key: null, segs: null, tracks: null, hidden: 0, pieces: 0 };
+  /* the land's height under a block out here, in CSS px (a place's pad, a road's bed), 0 the old way or before the land is cut */
+  R.landLift = function(x, y){ try { var L = (typeof VB !== 'undefined') ? VB.last : null; if (!L || !L.H || !L.realRoads || window.__ROADS_FLAT_OVER_THE_LAND || (L.seed != null && L.seed !== om.seed)) return 0; return vbLandHt(L, x + 0.5, y + 0.5) * TH; } catch (_e) { return 0; } };
+  R.roadGround = RG;
+  function rgLand(L, x, y){ return vbLandHt(L, x + 0.5, y + 0.5); }
+  function rgCity(x, y){ var B = (typeof VBC !== 'undefined') ? VBC.blk : null, N = om.n, i = Math.round(x), j = Math.round(y); if (!B || i < 0 || j < 0 || i >= N || j >= N) return 0; return (B[j * N + i] || 0) / ((VBC && VBC.S) || 24); }
+  function rgHidden(L, x, y, h, top){
+    for (var t = 0.35; t <= Math.min(80, top - h + 1); t += 0.3) { var qx = x + t, qy = y + t, hq = inCity(Math.round(qx), Math.round(qy)) ? rgCity(qx, qy) : rgLand(L, qx, qy);
+      if (hq - h > t) return true; }
+    return false;
+  }
+  function rgShade(L, x, y){ var E = 0.5, h = rgLand(L, x, y), sl = (rgLand(L, x + E, y) - h) / E, sv = (rgLand(L, x, y + E) - h) / E;
+    return Math.max(0.4, Math.min(1.6, Math.round((1 + 0.42 * Math.max(-1, Math.min(1, sl * 0.9)) - 0.12 * Math.max(-1, Math.min(1, sv * 0.5))) * 5) / 5)); }
+  function rgBuild(){
+    var L = (typeof VB !== 'undefined') ? VB.last : null;
+    if (!L || !L.H || (L.seed != null && L.seed !== om.seed) || !L.realRoads) return false;
+    var key = RJ.key; if (RG.key === key && RG.L === L && RG.blk === VBC.blk) return true;
+    RG.key = key; RG.L = L; RG.blk = VBC.blk; RG.segs = []; RG.tracks = []; RG.hidden = 0; RG.pieces = 0;
+    var top = Math.max(4, (VB.peak || 16) + 2), piece = function(ax, ay, bx, by, out){
+      var mx = (ax + bx) / 2, my = (ay + by) / 2, ha = rgLand(L, ax, ay), hb = rgLand(L, bx, by), hm = rgLand(L, mx, my), hid = rgHidden(L, mx, my, hm, top);
+      RG.pieces++; if (hid) { RG.hidden++; return; }
+      out.push([ax, ay, ha, bx, by, hb, rgShade(L, mx, my)]); };
+    RJ.segs.forEach(function(q){ var mx = (q[0] + q[2]) / 2, my = (q[1] + q[3]) / 2; piece(q[0], q[1], mx, my, RG.segs); piece(mx, my, q[2], q[3], RG.segs); });
+    RJ.tracks.forEach(function(t){ for (var i = 1; i < t.length; i++) piece(t[i - 1][0], t[i - 1][1], t[i][0], t[i][1], RG.tracks); });
+    return true;
+  }
+  function rgRgb(c){ c = String(c || '#333'); if (c[0] === '#') { if (c.length === 4) c = '#' + c[1] + c[1] + c[2] + c[2] + c[3] + c[3]; return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
+    var m = c.match(/\d+/g); return m ? [+m[0], +m[1], +m[2]] : [51, 51, 51]; }
+  function rgCol(c, k){ return 'rgb(' + Math.min(255, Math.round(c[0] * k)) + ',' + Math.min(255, Math.round(c[1] * k)) + ',' + Math.min(255, Math.round(c[2] * k)) + ')'; }
   R.drawRoads = function(ox, oy, night){
     if (!R.ready || !R.pass || window.__STREETS_OFF) return;
     roadsOutBuild();
     var C = (typeof STREETS_JOIN !== 'undefined') ? (night ? STREETS_JOIN.night : STREETS_JOIN.day) : { asph: '#34322f', edge: '#a39a84' };
     var ctr = function(x, y){ var q = iso(x, y, ox, oy); return [q.sx, q.sy + TH / 2]; };
     var w = Math.max(1.2, TW * 0.17), kb = TW >= 6 ? Math.max(1, Math.round(TW * 0.05)) : 0;
+    if (!window.__ROADS_FLAT_OVER_THE_LAND && rgBuild()) {
+      var off = function(a, b){ return (a[0] < -240 && b[0] < -240) || (a[0] > CVW + 240 && b[0] > CVW + 240) || (a[1] < -240 && b[1] < -240) || (a[1] > CVH + 240 && b[1] > CVH + 240); };
+      var at = function(x, y, h){ var q = ctr(x, y); q[1] -= h * TH; return q; };
+      var bands = {}, drawn = 0;
+      RG.segs.forEach(function(p){ var a = at(p[0], p[1], p[2]), b = at(p[3], p[4], p[5]); if (off(a, b)) return; (bands[p[6]] = bands[p[6]] || []).push(a, b); drawn++; });
+      var asph = rgRgb(C.asph), edge = rgRgb(C.edge), ks = Object.keys(bands);
+      var stroke = function(list, col, lw){ g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); for (var i = 0; i < list.length; i += 2) { g.moveTo(list[i][0], list[i][1]); g.lineTo(list[i + 1][0], list[i + 1][1]); } g.stroke(); };
+      g.save(); g.lineCap = 'square'; g.globalAlpha = 1;
+      if (kb) ks.forEach(function(k){ stroke(bands[k], rgCol(edge, +k), w + 2 * kb); });
+      ks.forEach(function(k){ stroke(bands[k], rgCol(asph, +k), w); });
+      g.lineCap = 'butt'; g.strokeStyle = night ? '#4a3e2c' : '#7a6444'; g.lineWidth = Math.max(1, w * 0.6); g.setLineDash([Math.max(2, TW * 0.4), Math.max(1.5, TW * 0.25)]);
+      g.beginPath(); RG.tracks.forEach(function(p){ var a = at(p[0], p[1], p[2]), b = at(p[3], p[4], p[5]); if (off(a, b)) return; g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); });
+      g.stroke(); g.restore();
+      R.roadsDrawn = { pieces: drawn, hidden: RG.hidden, of: RG.pieces, ground: true };
+      return;
+    }
+    R.roadsDrawn = { ground: false };
     var path = function(){ g.beginPath();
       for (var i = 0; i < RJ.segs.length; i++) { var s = RJ.segs[i], a = ctr(s[0], s[1]), b = ctr(s[2], s[3]);
         if ((a[0] < -240 && b[0] < -240) || (a[0] > CVW + 240 && b[0] > CVW + 240) || (a[1] < -240 && b[1] < -240) || (a[1] > CVH + 240 && b[1] > CVH + 240)) continue;
@@ -438,7 +553,7 @@
     R.places.forEach(function(p){
       if (window.fogHides && window.fogHides(p.x, p.y)) return;   /* RUN 10/25 __A_FRESH_START_AND_A_FOG_OF_WAR__: not on his map yet */
       var q = iso(p.x, p.y, ox, oy); if (q.sx < -60 || q.sx > CVW + 60 || q.sy < -60 || q.sy > CVH + 60) return;
-      var foot = q.sy + TH / 2 + 6, ps = null;
+      var foot = q.sy + TH / 2 + 6 - R.landLift(p.x, p.y), ps = null;   /* __THE_ROAD_OUT_FOLLOWS_THE_GROUND__: on its pad at its ground's height */
       try { ps = mapBaseDraw(p.tier, p.name, q.sx, foot, false, mapArtBeat()); } catch(_e){ ps = null; }
       /* __NO_STAND_IN_ON_THE_FAR_LAND__ (SLOP HUNT MAP 12/15, ask row 1226; standing screen laws 13 and 15, rule 634(d)). MEASURED from his
          late save on the three glasses: while a far place's painted patch was still being painted on the pool (up to about 15 s after a

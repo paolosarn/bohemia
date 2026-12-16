@@ -3,15 +3,25 @@
    THIS FUCKED UP ASS OUT OF CITY ROAD CLIPPING THROUGH THE MOUNTAIN ITS SO FUCKING UGLYY!!!!!!!!!! SO MUCH FUCKING SLOP'.
    On the demo, his late save (the fog on, the valley crossed), the phone held upright (or --profile <name>):
      O1 HIS MEN ARE WHOLE ON THE ROADS OUT: the party put down on every pass the roads out cut through the valley's rim mountain, and on
-        the road-out blocks near the rim with the most mountain round them, at three zooms: no man of his drawn as his outline (the
-        frame's MAP_DEPTH.ghosted), and his box on the glass the same with the city's depth on as off (nothing of him cut)
+        the road-out blocks near the rim with the most mountain round them, at three zooms: never his outline, and out on the region
+        nothing of him cut (every depth cut made while his own pieces are drawn is counted; at the rim a freeway deck or a house in front
+        of his legs may still cut them, rule 196(b), so there only the outline is read)
      O2 THE LAND NEVER STANDS IN FRONT OF A MAN: in the painting's depth (VBC.dep, and every close tile on the glass), no pixel owned by
         a mountain says it stands toward the camera (a man on the ground he walks is never behind that ground)
+     R1 THE ROAD CLIMBS ON ITS GRADE: along every piece of every road out (the drawn links, block to block), the land under the road
+        rises or falls no more than the road's grade (VB_ROAD_OUT.grade, 6 percent at the painting's vertical: 0.13 a block) and a hair;
+        the land cut to it (a pass, a cut, a fill); the floor: at least 1,000 pieces read and the land's own carve says it cut
+     R2 THE ROAD IS DRAWN ON THE GROUND: the band is drawn on the land (R.roadsDrawn.ground), and THE PIXEL TEST: at pieces of road that
+        climb (a block and a half or more over the valley) the glass at the land's height over the piece is the band's own asphalt,
+        lit by its slope; some pieces stand behind a ridge and are not drawn
+     R3 THE RIM'S PASSES ARE PASSES: in the valley's painting no block of the rim's mountain near a pass road stands over the pass's bank
+        (VB_RIM_PASS: 0.42 a block from the pass), so the road through the rim runs through a gap, never under a wall
      R4 nothing threw
    PLANTED REDS, each through the same check, each must go red:
-     P1 window.__TERRAIN_HIDES_THE_PARTY (the painting's mountain stands in front of a man again, as before; the painting baked again
-        with it): O2 and O1
-   node gates/the_road_out_follows_the_ground_gate.js [--profile phone_portrait|phone_landscape|widescreen]   About 4 min */
+     P1 window.__TERRAIN_HIDES_THE_PARTY (the painting's mountain stands in front of a man again; the painting baked again): O2 and O1
+     P2 window.__ROADS_FLAT_OVER_THE_LAND (the land not cut for the roads and the band flat at height 0; the land painted again): R1, R2
+     P3 window.__RIM_PASS_WALLS (the rim not opened at its passes; the painting baked again): R3
+   node gates/the_road_out_follows_the_ground_gate.js [--profile phone_portrait|phone_landscape|widescreen]   About 6 min */
 'use strict';
 const path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -63,6 +73,54 @@ const DEPTH_ON_MOUNTAIN = () => {
   let tiles = 0; if (VBT.onGlass) for (const T of VBT.onGlass) { if (!T || !T.dep) continue; tiles++; read(T.dep, T.S, T.P, T.org); }
   return { mountainFront: n, standing: all, tiles };
 };
+/* R1: the land's rise along every drawn piece of road (type 1), a block at a time */
+const GRADE = () => {
+  const R = BOH_REGION, L = VB.last, inp = R.roadsOutInput(), S = inp.segs, sl = [];
+  for (let i = 0; i < S.length; i += 5) { if (S[i + 4] !== 1) continue; const ax = S[i], ay = S[i + 1], bx = S[i + 2], by = S[i + 3], len = Math.hypot(bx - ax, by - ay); if (len < 0.2) continue;
+    sl.push(Math.abs(vbLandHt(L, bx, by) - vbLandHt(L, ax, ay)) / len); }
+  sl.sort((a, b) => a - b);
+  return { n: sl.length, p95: +(sl[Math.floor(sl.length * 0.95)] || 0).toFixed(3), max: +(sl[sl.length - 1] || 0).toFixed(3), over: sl.filter(v => v > VB_ROAD_OUT.grade[0] + 0.02).length, grade: VB_ROAD_OUT.grade[0], carve: L.roadsOut };
+};
+/* R2: the band on the glass at the land's height over pieces that climb, the party put down beside each */
+const BAND = () => {
+  const R = BOH_REGION, RG = R.roadGround, out = { tried: 0, band: 0, ground: null, hidden: 0, pieces: 0, miss: [] };
+  render(); out.ground = !!(R.roadsDrawn && R.roadsDrawn.ground);
+  if (!RG || !RG.segs || !RG.segs.length) return out;
+  out.hidden = RG.hidden; out.pieces = RG.pieces;
+  const high = RG.segs.filter(p => (p[2] + p[5]) / 2 > 1.5 && Math.hypot(p[3] - p[0], p[4] - p[1]) > 0.2);
+  const pick = []; for (let i = 0; i < high.length && pick.length < 14; i += Math.max(1, Math.floor(high.length / 14))) pick.push(high[i]);
+  const C = STREETS_JOIN.day, hex = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)], asph = hex(C.asph);
+  const cv = document.getElementById('cv'), x = cv.getContext('2d'), k = CV_DPR || 1, cx0 = city.x, cy0 = city.y;
+  for (const p of pick) {
+    const mx = (p[0] + p[3]) / 2, my = (p[1] + p[4]) / 2, h = (p[2] + p[5]) / 2, sh = p[6];
+    /* the party put down three blocks off the piece (so the piece is on the glass, three blocks' width beside him, never under him) */
+    city.x = Math.round(mx) + 3; city.y = Math.round(my) - 3; panX = 0; panY = 0; try { TRAVEL = null; } catch (e) {}
+    try { MAP_GROUND.key = ''; } catch (e) {} render();
+    const ox = Math.round(CVW / 2 - (city.x - city.y) * TW / 2 + panX), oy = Math.round(CVH / 2 - (city.x + city.y) * TH / 2 + panY), q = iso(mx, my, ox, oy);
+    const X = Math.round(q.sx * k), Y = Math.round((q.sy + TH / 2 - h * TH) * k), d = x.getImageData(X - 1, Y - 1, 3, 3).data;
+    let best = 1e9; for (let i = 0; i < d.length; i += 4) { const e = Math.abs(d[i] - asph[0] * sh) + Math.abs(d[i + 1] - asph[1] * sh) + Math.abs(d[i + 2] - asph[2] * sh); if (e < best) best = e; }
+    out.tried++; if (best <= 60) out.band++; else if (out.miss.length < 4) out.miss.push([+mx.toFixed(1), +my.toFixed(1), +h.toFixed(1), best]);
+  }
+  panX = 0; panY = 0; city.x = cx0; city.y = cy0; render();
+  return out;
+};
+/* R3: the rim's mountain near a pass, against the pass's bank */
+const RIM = () => {
+  const N = om.n, cap = (function(){ const was = window.__RIM_PASS_WALLS; window.__RIM_PASS_WALLS = false; try { return vbRimCapValley(); } finally { window.__RIM_PASS_WALLS = was; } })(), out = { passes: VB_RIM_PASS.passes, near: 0, over: 0, worst: 0 };
+  if (!cap || !VBC.blk) return out;
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const k = y * N + x; if (cap[k] > 1.5) continue; const t = om.at(x, y); if (!t || t.district !== 'mountain') continue;
+    /* the painter reads a block's middle between it and its next blocks (its own bilinear, x + 1 and y + 1) and lays a texel or two of
+       rock noise on it: the bank there is the highest of the four, and a tenth of a block of noise */
+    const c4 = Math.max(cap[k], x + 1 < N ? cap[k + 1] : 0, y + 1 < N ? cap[k + N] : 0, x + 1 < N && y + 1 < N ? cap[k + N + 1] : 0);
+    out.near++; const h = VBC.blk[k] / (VBC.S || 24); if (h > c4 + 0.12) { out.over++; out.worst = Math.max(out.worst, +(h - c4).toFixed(2)); } }
+  return out;
+};
+const RELAND = async (fr, page) => {
+  await fr.evaluate(() => { window.__RL_WAS = VB.last; VB.busy = true; VB.worker.postMessage(vbInput()); });
+  await fr.waitForFunction(() => VB.last && VB.last !== window.__RL_WAS && VB.last.roadsOut, null, { timeout: 120000 }).catch(() => {});
+  await fr.evaluate(() => { try { MAP_GROUND.key = ''; } catch (e) {} render(); });
+  await page.waitForTimeout(1500);
+};
 const REPAINT = async (fr, page) => {
   await fr.evaluate(() => { window.__RP_WAS = VBC.ms + ':' + VBC.key; VBC.key = null; VBC.checked = 0; try { VBT.tiles.clear(); } catch (e) {} try { MAP_GROUND.key = ''; } catch (e) {} render(); });
   /* the painting is asked on a draw: draw until it lands */
@@ -91,7 +149,7 @@ const REPAINT = async (fr, page) => {
     for (let tr = 0; tr < 6; tr++) { let still = false;
       for (const f of page.frames()) { try { const L = f.locator('button.lv'); if (await L.count() && await L.first().isVisible()) { still = true; await L.first().click({ timeout: 4000, force: true }); break; } } catch (e) {} }
       if (!still) break; await page.waitForTimeout(2500); }
-    await fr.waitForFunction(() => window.BOH_REGION && BOH_REGION.ready && BOH_REGION.real && window.VB && VB.last && VB.last.H && VBC.dep, null, { timeout: 120000 });
+    await fr.waitForFunction(() => window.BOH_REGION && BOH_REGION.ready && BOH_REGION.real && window.VB && VB.last && VB.last.H && VB.last.realRoads && VBC.dep, null, { timeout: 120000 });
     await page.waitForTimeout(3000);
     const spots = await fr.evaluate(SPOTS, 3);
     console.log('  spots ' + JSON.stringify(spots.map(s => [s.x, s.y, s.pass || 'road out'])));
@@ -118,6 +176,30 @@ const REPAINT = async (fr, page) => {
     ok('P1 planted __TERRAIN_HIDES_THE_PARTY: O1 goes red (more of him cut or outlined than the build)', plantHits > fixedHits, plantHits + ' against ' + fixedHits);
     await fr.evaluate(() => { window.__TERRAIN_HIDES_THE_PARTY = false; });
     await REPAINT(fr, page);
+    /* R1, R2, R3 */
+    let gr = await fr.evaluate(GRADE);
+    ok('R1 every road out climbs on its grade (' + gr.n + ' pieces, the land under them never steeper than ' + gr.grade + ' a block)', gr.n >= 1000 && gr.over === 0 && gr.carve && gr.carve.cutMax > 1 && !gr.carve.flat, JSON.stringify(gr));
+    await fr.evaluate(() => { const b = zoomBounds(); setZoomAt(Math.exp(Math.log(b[0]) + 0.7 * (Math.log(b[1]) - Math.log(b[0]))), innerWidth / 2, innerHeight / 2); });
+    let bd = await fr.evaluate(BAND);
+    ok('R2 the band drawn on the ground: at climbing pieces the glass over the land is the band (' + bd.band + ' of ' + bd.tried + '), ' + bd.hidden + ' pieces behind a ridge', bd.ground && bd.tried >= 6 && bd.band >= Math.ceil(bd.tried * 0.6) && bd.hidden > 0, JSON.stringify(bd));
+    let rim = await fr.evaluate(RIM);
+    ok('R3 the rim opens at its passes (' + rim.near + ' rim blocks near ' + rim.passes + ' pass blocks)', rim.passes > 0 && rim.near > 20 && rim.over === 0, JSON.stringify(rim));
+    /* P3: the rim's walls back */
+    await fr.evaluate(() => { window.__RIM_PASS_WALLS = true; });
+    await REPAINT(fr, page);
+    rim = await fr.evaluate(RIM);
+    ok('P3 planted __RIM_PASS_WALLS: R3 goes red', rim.over > 10, JSON.stringify(rim));
+    await fr.evaluate(() => { window.__RIM_PASS_WALLS = false; });
+    await REPAINT(fr, page);
+    /* P2: the land not cut, the band flat */
+    await fr.evaluate(() => { window.__ROADS_FLAT_OVER_THE_LAND = true; });
+    await RELAND(fr, page);
+    gr = await fr.evaluate(GRADE);
+    ok('P2 planted __ROADS_FLAT_OVER_THE_LAND: R1 goes red', gr.over > 100, JSON.stringify(gr));
+    bd = await fr.evaluate(BAND);
+    ok('P2 planted __ROADS_FLAT_OVER_THE_LAND: R2 goes red', !bd.ground, JSON.stringify(bd));
+    await fr.evaluate(() => { window.__ROADS_FLAT_OVER_THE_LAND = false; });
+    await RELAND(fr, page);
     ok('R4 nothing threw', !errs.length, JSON.stringify(errs.slice(0, 3)));
   } catch (e) { ok('the gate ran', false, String(e).slice(0, 300)); }
   await d.close();
