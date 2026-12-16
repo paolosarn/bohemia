@@ -31,6 +31,7 @@ The coordinator checks from his late save: node tools/bohemia_coordinator_late_s
 
 ## OPENED 12/16 06:47 UTC: CREW TWO session_01GKDyusqgzafc6bBfvAij4A (rule 670 (a) to (f), asks 1311 to 1313: one man per let-go first, his veterans back in the shelter line, the camp is the black ball both sides). CREW ONE (below) was stopped minutes in, nothing pushed, archived. PENDING HIS PICK: where a man let go goes (the shelter line, built by default / the day-labor lot / the rival crew). He said the phone speed builds went really good (ask 1314).
 ## (was) OPENED 12/16 06:42 UTC: CREW ONE session_01GKDyuuUYp2T6VfsxXuk62g (rule 670, asks 1311, 1312: his two veterans let go by the highlight fault come back at the nearest bar; one man per let-go; the camp never fights or counts against the crew, amending 468). His veterans' data is kept in the walked list (engine/bohemia_hire_lock.js).
+## 12/16 22:45 UTC HOURLY: nothing new landed. PHONE: MAP standing 22, dragged 9.6; FIGHT on AUTO 8.6. Deploy bca08d94b SUCCESS. Grok unmoved.
 ## 12/16 21:45 UTC HOURLY: nothing new landed. PHONE: MAP standing 17.2, dragged 9.7; FIGHT on AUTO 8.4. Deploy bca08d94b SUCCESS. Grok unmoved.
 ## 12/16 20:45 UTC HOURLY: nothing new landed. PHONE: MAP standing 22.2, dragged 8.6; FIGHT on AUTO 9.9. Deploy bca08d94b SUCCESS. Grok unmoved.
 ## 12/16 19:45 UTC HOURLY: nothing new landed. PHONE: MAP standing 18.3, dragged 8.3; FIGHT on AUTO 7.6 (a first run right after this machine restarted read 6.1 standing: noise, thrown out). Deploy bca08d94b SUCCESS. Grok unmoved.
