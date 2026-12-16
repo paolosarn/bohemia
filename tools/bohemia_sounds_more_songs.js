@@ -348,12 +348,17 @@ const SONGS = [
      (the bass holds or walks, it never bounces root to fifth), a half-time limp in the kick, and drums from things in a dead hotel
      at first light, none a laugh or a clap. Every lead, bass, pad and hit one no other song uses (measured 12/16: the duduk held
      every written note within 5 cents, rendered note by note; the hits levelled one by one, kick and snare -17 dB, the hat -24,
-     by the same reading that gives THE HOSPITAL's kit -17/-17). ===== */
+     by the same reading that gives THE HOSPITAL's kit -17/-17; each hit's own pitch read too, so none sounds a note that brightens the key). ===== */
   { name: 'THE MAID STILL MAKES UP THE EMPTY ROOMS', made: '12/16', key: 'G sharp minor (aeolian)', root: 11, mode: AEOLIAN,
     story: 'a hotel tower on the Strip at first light, one maid still pushing her cart down a hall of empty rooms, knocking on every door, making beds for guests who are never coming back',
     lead: { voice: 'duduk', gain: 0.1, oct: 0 }, leadName: 'a duduk, a reed that sounds like somebody humming down a hall',
     bass: 'necrobass', pad: 'duskveil',
-    kit: { kick: { stem: '4-161519-A-19', ms: 240, gain: 0.56, lp: 400, at: 2.0 }, snare: { stem: '3-103401-C-33', ms: 200, gain: 1.1, at: 1.24 }, hat: { stem: '5-231551-A-36', ms: 50, gain: 2.34, hp: 3000, at: 2.55 } },
+    kit: { kick: { stem: '4-161519-A-19', ms: 240, gain: 0.56, lp: 400, at: 2.0 }, snare: { stem: '4-107120-A-33', ms: 200, gain: 0.32, at: 0.17 }, hat: { stem: '5-231551-A-36', ms: 50, gain: 3.16, hp: 6000, at: 2.55 } },
+    /* EACH HIT'S OWN PITCH, READ (12/16, the first two takes): the vacuum's motor is a steady C (54% of its pitch under 2 kHz: the MAJOR
+       third of G sharp), and the first door's creak sat on G and C, so level 3 read as C minor through a phone (0.51) and A major full
+       range. The hat high-passed at 6 kHz keeps the hiss and loses the hum; the snare is another door whose squeal lands on B, the
+       minor third (54%), set 3 dB under the batch's -17 so it creaks behind the tune: level 3 reads G sharp minor through a phone (0.83).
+       The hiss alone at the batch's -24 lifted level 1's centre from 554 to 668 Hz, so the hat sits at -27: the map level stays dusk */
     kitName: 'thunder far off over the valley for the kick, a door creaking open on an empty floor for the snare, her vacuum down the hall for the hat',
     chords: [0, 4, 5, 0], chordsB: [5, 6, 3, 4], groove: {
       1: { kick: [0, 8], hat: [0, 4, 8, 12] },   /* hat [4,12] under the duduk's long notes read 0.013 on the quarter */
@@ -396,6 +401,9 @@ function writeReg(reg) {
     const at = t.indexOf('"id": "' + it.id + '"');
     if (at < 0) { fresh.push(it); continue; }
     const a = t.lastIndexOf('\n  {', at), b = t.indexOf('\n  }', at);
+    /* a card that did not change keeps its text as other lanes wrote it (12/16: the twelve older cards' compact 'thing' and
+       'retired' lines were re-spread over 150 lines on a register of one new song) */
+    if (JSON.stringify(JSON.parse(t.slice(a + 1, b + 4))) === JSON.stringify(it)) continue;
     t = t.slice(0, a + 1) + block(it) + t.slice(b + 4);
   }
   if (fresh.length) {
