@@ -12648,6 +12648,17 @@ GATES = [
      "keeps record and town; L2 he stands in the town's post line and the hall shows him AT THE SHELTER with his level and debt; L3 he says it; "
      "L4 TAKE BACK takes what he owes; L5 the crew screen: back whole (level, XP, perk, numbers); L6 the fault-lost veteran fresh, free, back; "
      "L7 nothing thrown. PLANTED: __PLANT_SHELTER_NO_RECORD (L5 red), __PLANT_SHELTER_FREE (L4 red). About 15 min", True),
+    ('ANY HALL SENDS FOR HIM', ['node', 'gates/any_hall_sends_for_him_gate.js'],
+     "CREW THREE 12/16, VAMILY rule 670(g), ask row 1320 (Paolo 12/16: 'At any settlement i dont remember the settlement i kicked them "
+     "nearby idk'); records/BOHEMIA_CREW_THREE_ANY_HALL_SENDS_FOR_HIM_12_16_26.md. Headless on engine/bohemia_shelter_line.js: A1 one town's "
+     "list holds another town's man and its own, each with his town, its own first; A2 the nights and the 10-night limit unchanged; A3 taken "
+     "back from another town's hall at the same price, his record whole, the keeper says where word went; A4 the old fault's man claimed by "
+     "one town listed and taken back from another, free; A5 the words; A6 planted (all() swapped for here()) A1 red. Live on the demo from his "
+     "late save, a finger (the mouse on the laptop), upright, sideways and 1920x1080: L1 THE ROAD KNIGHT let go keeps his record and town A's "
+     "line; L2 three nights on, a DIFFERENT town B's hall lists him with A's name, his level, 3 NIGHTS and 2 + 2 x 3 owed (he does not stand "
+     "in B's picture), the fault's veterans too; L3 TAKE BACK at B takes exactly that, he is out of every list, the keeper says word went to "
+     "A; L4 the crew screen: back whole, less the three nights; L5 the fault's veteran back from B for nothing; L6 nothing thrown. PLANTED: "
+     "__PLANT_HALL_HERE_ONLY (L2 red), __PLANT_SHELTER_FREE (L3 red), __PLANT_SHELTER_NO_RECORD (L4 red). About 20 min", True),
     ('THE CAMP IS THE BLACK BALL', ['node', 'gates/the_camp_is_the_black_ball_gate.js'],
      "CREW TWO 12/16, VAMILY rule 670(a)(e), amends 468, ask rows 1312 and 1313 (Paolo 12/16: 'it's like Pool like for you to win like you "
      "gotta hit that black ball into the hole... they're not able to be attacked maybe until everyone else is killed and maybe that it works "

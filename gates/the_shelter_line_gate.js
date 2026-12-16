@@ -66,7 +66,7 @@ function headless() {
   ok('H3 the fault\'s man comes back at that level, his perk points to pick again (no perks carried)', !!tt && tt.def.level === 5 && !tt.def.climb && !tt.def.perks && tt.owes === 0, JSON.stringify(tt && tt.def));
   put('bohemia.walked.v1', [{ name: 'LEFTY', dismissed: true, day: 10, why: 'let go', kept, line: { town: 'HENDERSON', since: 10 } }]);
   const early = S.night(10 + R.gone_after_nights), late = S.night(11 + R.gone_after_nights), again = S.night(30 + R.gone_after_nights);
-  ok('H5 past his nights he leaves, the feed says where, once', early.length === 0 && late.length === 1 && /LEFTY left the line at HENDERSON/.test(late[0].line) && again.length === 0 && S.here('HENDERSON', 11 + R.gone_after_nights).length === 0, JSON.stringify(late));
+  ok('H5 past his nights he leaves, the feed says where, once', early.length === 0 && late.length === 1 && /LEFTY left the line at (the )?HENDERSON/.test(late[0].line) && again.length === 0 && S.here('HENDERSON', 11 + R.gone_after_nights).length === 0, JSON.stringify(late));
   ok('H6 the engine reads the file: numbers and every word', R.gone_after_nights === J.gone_after_nights && R.fault_window_days === J.fault_window_days && R.owe.per_night === J.owe.per_night && R.hunger.most === J.hunger.most && Object.keys(J.words).every(k => JSON.stringify(R.words[k]) === JSON.stringify(J.words[k])));
   delete global.localStorage;
 }
@@ -115,7 +115,7 @@ async function live(profile, plant) {
     await tapAt(fb.x + c2.x, fb.y + c2.y); await page.waitForTimeout(800); await press('DISMISS'); await press('NOTHING');
     const town = await fr.evaluate(() => { const t = startTownPick(); return t && t.name; });
     const row = await fr.evaluate(() => (JSON.parse(localStorage.getItem('bohemia.walked.v1') || '[]')).find(w => w.name === 'THE ROAD KNIGHT') || null);
-    ok(tag + ' L1 the line says where he went', new RegExp('shelter at ' + town).test(said), said);
+    ok(tag + ' L1 the line says where he went', new RegExp('shelter at (the )?' + town, 'i').test(said), said);   /* CREW THREE 12/16 (670(g)): the town said through the one namer, 'the Church' */
     ok(tag + ' L1 his let-go row keeps his record and his town', !!row && !!row.kept && row.kept.level === before.level && row.kept.xp === before.xp && (row.kept.perks || [])[0] === 'dodge' && row.line && row.line.town === town && row.why === 'let go', row && JSON.stringify({ kept: !!row.kept, line: row.line }));
     await page.evaluate(() => { const b = document.querySelector('#bohphone .crewp .cdone'); if (b) b.click(); }); await page.waitForTimeout(1500);
     await fr.evaluate(() => loopOpenTown(startTownPick()));
