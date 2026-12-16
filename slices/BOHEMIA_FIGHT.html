@@ -10908,7 +10908,8 @@ function wFlareOf(v, now) { const q = UI.flare && UI.flare[v.id]; if (!q) return
 /* the street round him lit in three hard bands, toward the shot (drawn on the ground, under him) */
 function wFlareGround(v, X, Y, h, now) {
   const k = wFlareOf(v, now); if (!k) return;
-  const q = UI.flare[v.id], a = (FIGHT.S.night ? .3 : .16) * k, r = h * (q.big ? 1.15 : .85), mx = (X + q.dx * h * .3) * DPR, my = (Y + q.dy * h * .18) * DPR;
+  const q = UI.flare[v.id], a = (FIGHT.S.night ? .3 : .16) * k, r = h * (q.big ? 1.15 : .85), M_ = muzOf(v, now);   /* __THE_END_OF_THE_BARREL__: lit under the muzzle */
+  const mx = M_ ? Math.round(X * DPR) + M_.gx : (X + q.dx * h * .3) * DPR, my = M_ ? Math.round(Y * DPR) + M_.gy : (Y + q.dy * h * .18) * DPR;
   cx.save(); cx.setTransform(1, 0, 0, .42, 0, my * (1 - .42)); cx.globalCompositeOperation = 'lighter';
   [[1, '#ffb45a'], [.62, '#ffd08a'], [.3, '#fff0c8']].forEach(function (b) { cx.globalAlpha = a; cx.fillStyle = b[1]; cx.beginPath(); cx.arc(Math.round(mx), Math.round(my), Math.round(r * b[0] * DPR), 0, Math.PI * 2); cx.fill(); });
   cx.restore(); UI.flareDrawn = (UI.flareDrawn || 0) + 1;
@@ -11271,15 +11272,23 @@ function tickShot(now) {
 }
 /* the flash at the barrel: over the man, where his gun ends (forward along his aim, up from his feet), a white core and two
    hot inks, square pixels of the man's own size, two drawn frames */
-function shotBarrel(v, X, Y, h, now) {
+function shotBarrel(v, X, Y, h, now, under) {
   const q = UI.muzzle && UI.muzzle[v.id], D = DB.shot; if (!q || !D) return;
   const t = now - q.at; if (t < 0) return;
   const B = D.barrel, hold = window.__SHOT_HOLD_MS || 0;
   if (q.n >= B.frames && !(t < hold)) { delete UI.muzzle[v.id]; return; }
+  /* __THE_END_OF_THE_BARREL__ (GRIP TWO): the end of the barrel he is drawn holding on this frame; a hidden one was drawn under him */
+  const m = muzOf(v, now);
+  if (under ? !(m && m.hid) : (m && m.hid && UI.muzUnder === v.id + ':' + now)) return;
   q.n++;
   const px = Math.max(1, Math.round(h / 50 * DPR)), R0 = h * B.size[q.kind] * (q.soft ? D.soft.barrel_x : 1) * DPR * (q.n > 1 ? .7 : 1);
-  const mx = Math.round((X + q.d[0] * h * B.forward[q.kind]) * DPR / px) * px, my = Math.round((Y - h * B.up[q.kind] + q.d[1] * h * B.forward[q.kind] * .5) * DPR / px) * px;
-  const ux = q.d[0], uy = q.d[1], box = function (cxp, cyp, half) { const s = Math.max(px, Math.round(half * 2 / px) * px); cx.fillRect(Math.round((cxp - s / 2) / px) * px, Math.round((cyp - s / 2) / px) * px, s, s); };
+  const ox_ = Math.round((X + q.d[0] * h * B.forward[q.kind]) * DPR / px) * px, oy_ = Math.round((Y - h * B.up[q.kind] + q.d[1] * h * B.forward[q.kind] * .5) * DPR / px) * px;   /* the guess it was (window.__MUZZLE_OLD) */
+  const mx = m ? Math.round(X * DPR) + Math.round(m.x) : ox_, my = m ? Math.round(Y * DPR) + Math.round(m.y) : oy_, gx = m ? mx : 0, gy = m ? my : 0;   /* his pixels' grid runs from the muzzle itself */
+  const ux = m ? m.bx : q.d[0], uy = m ? m.by : q.d[1], box = function (cxp, cyp, half) { const s = Math.max(px, Math.round(half * 2 / px) * px); cx.fillRect(gx + Math.round((cxp - s / 2 - gx) / px) * px, gy + Math.round((cyp - s / 2 - gy) / px) * px, s, s); };
+  if (window.__MUZ_REC) { const R_ = window.__MUZ_REC, w = v.weapon || {}; (R_.shots = R_.shots || []).push({ id: v.id, side: v.side, kind: q.kind, gun: (w.of || w).id || null, look: lookOf(v)._key, f: v._face || 0, n: q.n, under: !!under,
+    at: m ? (m.t === now ? 'drawn' : 'kept') : 'guess', drawn: [mx, my], old: [ox_, oy_], muz: v._muz && v._muz.t === now ? [Math.round(X * DPR) + v._muz.x, Math.round(Y * DPR) + v._muz.y] : null, hid: !!(m && m.hid),
+    sheet: v._muz && v._muz.t === now ? v._muz.sheet + '#' + v._muz.ci : null, s: v._muz ? v._muz.s : rigScale() * bodyK(v), dpr: DPR, t: Math.round(now) }); if (R_.shots.length > 4000) R_.shots.shift(); }
+  if (UI.shotSeen) { const N = UI.shotSeen; N.muz = N.muz || { drawn: 0, kept: 0, guess: 0, under: 0 }; N.muz[m ? (m.t === now ? 'drawn' : 'kept') : 'guess']++; if (under) N.muz.under++; }
   cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1;
   /* the tongue along the aim, the cross against it, the core */
   cx.fillStyle = B.ink[2]; for (let i = 0; i <= 4; i++) box(mx + ux * R0 * (.5 + i * .42), my + uy * R0 * (.5 + i * .42), R0 * (.5 - i * .09));
@@ -11288,7 +11297,7 @@ function shotBarrel(v, X, Y, h, now) {
   cx.fillStyle = B.ink[0]; box(mx + ux * R0 * .3, my + uy * R0 * .3, R0 * .34); box(mx + ux * R0 * .75, my + uy * R0 * .75, R0 * .2);
   cx.restore();
   if (UI.shotSeen) UI.shotSeen.barrelDrawn = (UI.shotSeen.barrelDrawn | 0) + 1;
-  UI.shotAt = { id: v.id, x: mx / DPR, y: my / DPR, r: R0 / DPR, kind: q.kind, n: q.n };
+  UI.shotAt = { id: v.id, x: mx / DPR, y: my / DPR, r: R0 / DPR, kind: q.kind, n: q.n, muzzle: !!m, under: !!under, t: now };
 }
 /* ---------------- /__EVERY_SHOT_IS_FELT__ ---------------- */
 /* ---------------- __THE_WHY_LINE__ (FIGHT SCREEN 11/14/26; VAMILY rule 449(a), ask row 617) ----------------
@@ -13550,6 +13559,7 @@ function gunSheet(v, L) {
   const G = DB.rig.guns; if (!G || !L.guns || !v.weapon || !FIGHT.isGun(v.weapon)) return null;
   const kind = G.by_class[(v.weapon.of && v.weapon.of.class) || v.weapon.class], row = G.order.indexOf(kind); if (row < 0) return null;   /* a pistol rides a thrown row: its own class names it */
   const img = UI.imgs['fight_rig/' + L.guns]; if (!img) { rigLater('fight_rig/' + L.guns); return null; }
+  muzMeta();   /* __THE_END_OF_THE_BARREL__: the muzzles asked with the first gun drawn */
   const x = Math.round(dx(v)), y = Math.round(dy(v));
   return { img: FIGHT.S.night && !FIGHT._t.litAt(x, y) ? nightSheet(img, moonOf(x, y)) : img, row: row };
 }
@@ -13811,7 +13821,7 @@ function cellGet(url, cells, i) {
 const CELLS_HOLD_MS = 400;
 function cellsLast(v, url) {
   const L = v && v._cl && v._cl[url], E = L && CELLS.by[url]; if (!E || !E.P || !E.held[L[0]] || performance.now() - L[1] > CELLS_HOLD_MS) return null;
-  return { img: E.P, c: E.v[L[0]] || (E.v[L[0]] = cellsV(E, L[0])) };
+  return { img: E.P, c: E.v[L[0]] || (E.v[L[0]] = cellsV(E, L[0])), i: L[0] };
 }
 function cellsMan(url, r) {
   const v = UI.manNow; if (!v) return r;
@@ -13832,8 +13842,9 @@ function cellsMan(url, r) {
 /* [picture, cell] for a held, melee or idle sheet's cell i (the old way: the whole sheet and the file's cell) */
 function cellPair(file, dir, cells, i) {
   if (i === null || i === undefined || !cells || !cells[i]) return [null, null];
+  CELLS.pairI = i;   /* __THE_END_OF_THE_BARREL__ (GRIP TWO): which cell of the file was handed back (a man held back this frame: his last one) */
   if (window.__SHEETS_HELD_WHOLE || typeof createImageBitmap !== 'function' || typeof fetch !== 'function') return [holdImg(file, dir), cells[i]];
-  const r = cellsMan(dir + file, cellGet(dir + file, cells, i)); return r ? [r.img, r.c] : [null, null];
+  const r = cellsMan(dir + file, cellGet(dir + file, cells, i)); if (r && r.i !== undefined) CELLS.pairI = r.i; return r ? [r.img, r.c] : [null, null];
 }
 /* he turns (or first stands): his facing asked, together, on every sheet he has been drawn from and on his held sheet and its
    guns (the pistol up, the knee in cover: the sheet a man of his most often goes to next), so they are in before he needs them */
@@ -14205,7 +14216,7 @@ function holdDraw(v, p, L, gs, ox, oy, s, now) {
   if (kind) { const G = d.guns.clips[kind] && d.guns.clips[kind][hc[0]]; if (!G) return false; gc = G[hc[1]][f]; }   /* never a man without his gun */
   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__: his cell and his gun's off the sheets of the facings held; one not held yet: as before */
   const B_ = cellPair(d.sheet.file, 'rig_hold/', d.sheet.cells, ci), G_ = kind && gc !== null && gc !== undefined ? cellPair(d.guns.file, 'rig_hold/', d.guns.cells, gc) : null;
-  let img = B_[0], gimg = G_ ? G_[0] : null;
+  let img = B_[0], gimg = G_ ? G_[0] : null, gI = G_ ? CELLS.pairI : null;   /* __THE_END_OF_THE_BARREL__: the gun's cell as handed back */
   if (!img || (kind && gc !== null && gc !== undefined && !gimg)) return false;
   let c = B_[1];
   /* __HIS_MEN_MOVE_SMOOTH__ (SMOOTH ONE 12/15, VAMILY rule 662(b); records/BOHEMIA_SMOOTH_ONE_HIS_MEN_MOVE_SMOOTH_12_15_26.md): standing in
@@ -14225,7 +14236,7 @@ function holdDraw(v, p, L, gs, ox, oy, s, now) {
           const gb = kind && G_ && !finishOf(v) ? (d.guns.clips[kind][hc[0]][hw.b] || [])[f] : null;
           if (gb !== null && gb !== undefined) { const G2 = cellPair(d.guns.file, 'rig_hold/', d.guns.cells, gb), g0 = G_[1];
             if (G2[0]) { const gm = BohemiaIdles.mixed({ img: gimg, x: g0[0], y: g0[1], w: g0[2], h: g0[3], dx: g0[4], dy: g0[5] }, { img: G2[0], x: G2[1][0], y: G2[1][1], w: G2[1][2], h: G2[1][3], dx: G2[1][4], dy: G2[1][5] }, hw);
-              if (gm && gm.img !== gimg) G_[0] = gimg = gm.img, G_[1] = [0, 0, gm.w, gm.h, gm.dx, gm.dy]; } }
+              if (gm && gm.img !== gimg) G_[0] = gimg = gm.img, G_[1] = [0, 0, gm.w, gm.h, gm.dx, gm.dy], gI = null; } }
           UI.between = (UI.between | 0) + 1;
         }
       }
@@ -14239,7 +14250,8 @@ function holdDraw(v, p, L, gs, ox, oy, s, now) {
   laidDraw(v, 'under', p, L, gs, ox, oy, s, now);   /* __WHAT_HE_CARRIES_IS_DRAWN__: a shield under his gun on this facing */
   if (kind && gc === null) armsHid(v);   /* __EVERY_MAN_WHOLE__: behind him on this facing (the gate's count) */
   if (!(kind && ownGunDraw(ownGun(v, L), 'hold', hc[0], hc[1], f, ox, oy, s, im)) && gc !== null && gc !== undefined) { const g = G_[1], gfc = finishOf(v) ? finishCell(gimg, g, finishOf(v)) : null; const Lg = d.guns.file === (L._key + '_guns.webp') ? L : gripGunLook(L), gsh = Lg === L ? [0, 0] : gripShift(L, hc[0], hc[1], Lg, hc[0], hc[1], f, 'R');   /* __GRIP_ONE__: his gang's gun into his own fist */
-    cxDraw(im(gfc || gimg), gfc ? 0 : g[0], gfc ? 0 : g[1], g[2], g[3], ox + (g[4] + gsh[0]) * s, oy + (g[5] + gsh[1]) * s, g[2] * s, g[3] * s); gripLayer(v, 'gun', Lg, hc[0], hc[1], f, gsh[0], gsh[1]); }   /* __THE_SIX_GUNS__: his row's own gun first; __GRIP_ONE__ */
+    cxDraw(im(gfc || gimg), gfc ? 0 : g[0], gfc ? 0 : g[1], g[2], g[3], ox + (g[4] + gsh[0]) * s, oy + (g[5] + gsh[1]) * s, g[2] * s, g[3] * s); gripLayer(v, 'gun', Lg, hc[0], hc[1], f, gsh[0], gsh[1]);
+    if (gI !== null) muzNote(v, 'rig_hold/' + d.guns.file, gI, ox + (g[4] + gsh[0]) * s, oy + (g[5] + gsh[1]) * s, s); }   /* __THE_END_OF_THE_BARREL__ */   /* __THE_SIX_GUNS__: his row's own gun first; __GRIP_ONE__ */
   const fl = hitFlash(v, now); if (fl > 0) tintOver(img, c[0], c[1], c[2], c[3], ox + c[4] * s, oy + c[5] * s, s, fl, '#d42a1a');   /* rule 145(a) on the held picture */
   punchTint(v, now, img, c[0], c[1], c[2], c[3], ox + c[4] * s, oy + c[5] * s, s);   /* THE PUNCH, on the held picture */
   UI.clipSeen['hold:' + hc[0]] = (UI.clipSeen['hold:' + hc[0]] || 0) + 1;
@@ -14443,13 +14455,13 @@ function meleeDraw(v, p, L, d, gs, ox, oy, s, now) {
     if (q === 'pistol' && keyOf(tg[0]) === 'you') { const og = ownGun(v, L), m = og && og.e.shield && og.e.shield[src[0]], row = m && m[src[1]];
       if (row) { UI.clipSeen['gun:' + og.g] = (UI.clipSeen['gun:' + og.g] || 0) + 1; const oi = row[f], fy = DB.rig.looks.you;
         const gsh = gripShift(L, src[0], src[1], fy, src[0], src[1], f, 'R');   /* __GRIP_ONE__: into his fist */
-        if (oi !== null && oi !== undefined) lay.push([og.img, og.e.cells[oi], gsh[0], gsh[1], null, { what: 'gun', Ld: fy, clip: src[0], k: src[1] }]);
+        if (oi !== null && oi !== undefined) lay.push([og.img, og.e.cells[oi], gsh[0], gsh[1], null, { what: 'gun', Ld: fy, clip: src[0], k: src[1], muz: ['fight_rig/' + og.e.file, oi] }]);   /* __THE_END_OF_THE_BARREL__ */
         return; } }
     if (ix === null || ix === undefined) { armsHid(v); return; }   /* behind him on this facing (__EVERY_MAN_WHOLE__: the gate's count) */
-    const pr_ = cellPair(ps.file, 'rig_melee/', ps.cells, ix), im_ = pr_[0]; if (!im_) { lay.push(false); return; }   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__ */
+    const pr_ = cellPair(ps.file, 'rig_melee/', ps.cells, ix), im_ = pr_[0], pI = CELLS.pairI; if (!im_) { lay.push(false); return; }   /* __THE_FIGHT_HOLDS_WHAT_IT_DRAWS__; __THE_END_OF_THE_BARREL__: the cell handed back */
     /* a thing off another man's sheet sits from that man's fight cell: moved by the difference of their feet, so it is in this fist */
     const fo = tg[0] === e ? null : DB.rig.looks[keyOf(tg[0])], sh_ = fo ? gripShift(L, src[0], src[1], fo, src[0], src[1], f, q === prop ? (bow ? 'L' : 'R') : 'L') : [0, 0];   /* __GRIP_ONE__: into his fist, never by his feet */
-    lay.push([im_, pr_[1], sh_[0], sh_[1], q === prop ? finishOf(v) : finishOf(v, 'shield'), { what: q === prop ? 'melee' : 'shield', Ld: fo || L, clip: src[0], k: src[1] }]);   /* a named piece's own finish (ARMORY 3 11/28), a named shield's too (ARMORY 5); __GRIP_ONE__: whose render, which key */
+    lay.push([im_, pr_[1], sh_[0], sh_[1], q === prop ? finishOf(v) : finishOf(v, 'shield'), { what: q === prop ? 'melee' : 'shield', Ld: fo || L, clip: src[0], k: src[1], muz: q === 'pistol' ? ['rig_melee/' + ps.file, pI] : null }]);   /* a named piece's own finish (ARMORY 3 11/28), a named shield's too (ARMORY 5); __GRIP_ONE__: whose render, which key */
   });
   if (lay.indexOf(false) >= 0) return null;   /* never a man without what he holds: as before until it is in */
   /* __WHAT_HE_CARRIES_IS_DRAWN__ (COMBAT 8, rule 408): a shield his own shield keys cannot hold is laid on him off the donor's layer */
@@ -14462,6 +14474,7 @@ function meleeDraw(v, p, L, d, gs, ox, oy, s, now) {
   wearOver(v, { img: b[0], x: bc[0], y: bc[1], w: bc[2], h: bc[3], dx: bc[4], dy: bc[5] }, ox, oy, s, dark, x, y);   /* __THE_ARMOUR_HE_WEARS_SHOWS__: under his shield and his weapon */
   lay.forEach(function (q) { const g = q[1], fc = q[4] ? finishCell(q[0], g, q[4]) : null; cxDraw(im(fc || q[0]), fc ? 0 : g[0], fc ? 0 : g[1], g[2], g[3], ox + (g[4] + q[2]) * s, oy + (g[5] + q[3]) * s, g[2] * s, g[3] * s);
     if (q[5]) gripLayer(v, q[5].what, q[5].Ld, q[5].clip, q[5].k, f, q[2], q[3]);   /* __GRIP_ONE__ */
+    if (q[5] && q[5].muz) muzNote(v, q[5].muz[0], q[5].muz[1], ox + (g[4] + q[2]) * s, oy + (g[5] + q[3]) * s, s);   /* __THE_END_OF_THE_BARREL__: the shield arm's pistol */
     if (q[5] && q[5].what === 'shield') saveMarks(v, q[0], g, ox + (g[4] + q[2]) * s, oy + (g[5] + q[3]) * s, s, now); });   /* __A_SHOT_IS_FELT__ (a): what the rounds left on it */
   const fl = hitFlash(v, now); if (fl > 0) tintOver(b[0], bc[0], bc[1], bc[2], bc[3], ox + bc[4] * s, oy + bc[5] * s, s, fl, '#d42a1a');
   punchTint(v, now, b[0], bc[0], bc[1], bc[2], bc[3], ox + bc[4] * s, oy + bc[5] * s, s);   /* THE PUNCH, on his idle */
@@ -14593,6 +14606,7 @@ function ownGunDraw(og, sys, clip, key, f, ox, oy, s, im) {
   const c = og.e.cells[ix], d = [og.ft[0] + t[0], og.ft[1] + t[1]], fc = og.fin ? finishCell(og.img, c, og.fin) : null;   /* a named gun's own finish (ARMORY 3 11/28) */
   if (UI.manNow) gripLayer(UI.manNow, 'own_gun', DB.rig.looks.you, sys === 'idle' ? 'idle:' + clip : clip, key, f, d[0], d[1]);   /* __GRIP_ONE__: YOU's picture, moved onto him */
   cxDraw(im ? im(fc || og.img) : (fc || og.img), fc ? 0 : c[0], fc ? 0 : c[1], c[2], c[3], ox + (c[4] + d[0]) * s, oy + (c[5] + d[1]) * s, c[2] * s, c[3] * s);
+  if (UI.manNow) muzNote(UI.manNow, 'fight_rig/' + og.e.file, ix, ox + (c[4] + d[0]) * s, oy + (c[5] + d[1]) * s, s);   /* __THE_END_OF_THE_BARREL__ */
   return true;
 }
 /* the grid's own gun (blitMan, chipBlit): the fight's clip and key */
@@ -14687,6 +14701,43 @@ function gripTwoClip(v, p, L, d, now) {
   return null;
 }
 /* ==== end __GRIP_ONE__ ==== */
+/* ==== __THE_END_OF_THE_BARREL__ (GRIP TWO 12/16/26, ask row 1302; VAMILY rule 663; Paolo 12/16: 'you have no idea what the end hole of a
+   gun is you keep having muzzle flash not at the end of the gun its insane ur breaking my fucking heart'). MEASURED BEFORE: the flash
+   was drawn at a guess (forward of his feet along the line to his target, a share of his height up: DB.shot.barrel forward and up), never
+   at the barrel. NOW the end of every barrel is a fact of its picture: every picture of a gun a shot can be drawn on (the grid's Aim, the
+   held PAim, CoverPistolAim and CoverLongAim, the shield arm's SAim; the class guns, the held guns, the six own guns) has its muzzle
+   measured off its own pixels (the barrel's last pixel along the bore) and, where his body hides it, off the rig (the eight facings of
+   one key are one 3-D vector seen through the master rig's camera): slices/rig_hold/gun_muzzles.json, tools/bohemia_grip_two_the_muzzle.py.
+   Every draw of a gun picture notes where that picture's muzzle lands on the glass, through the very shift it was drawn with (GRIP ONE's
+   fist, a gang's cell, YOU's picture moved onto him), so the flash leaves from the end of the barrel he is drawn holding, along its bore,
+   every frame, ours and theirs; a muzzle his body hides (facing away) flashes under him, his shape against it; the street is lit under
+   the muzzle. window.__MUZZLE_OLD: the way it was (the gate's plant); window.__MUZ_REC: every flash frame logged (the measure and the gate). ==== */
+const MUZ = { meta: null, state: 0 }, MUZ_KEEP_MS = 250;
+function muzMeta() {
+  if (MUZ.state === 3 && armsAgain(MUZ)) MUZ.state = 0;
+  if (!MUZ.state) {
+    MUZ.state = 1;
+    try { fetch('rig_hold/gun_muzzles.json', FRESH).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (m) { MUZ.meta = m; MUZ.state = m && m.sheets ? 2 : 3; if (MUZ.state === 3) armsMissed(MUZ); }, function () { MUZ.state = 3; armsMissed(MUZ); }); } catch (e) { MUZ.state = 3; armsMissed(MUZ); }
+  }
+  return MUZ.state === 2 ? MUZ.meta : null;
+}
+/* a gun picture drawn on him: sheet (dir/file), its cell index, the device pixel its cell's top left was drawn at, the scale. A picture a
+   shot can be drawn on notes its muzzle, in device pixels from his ground point (UI.manBase), its bore, the ground under it */
+function muzNote(v, sheet, ci, x0, y0, s) {
+  const M = muzMeta(), T = M && M.sheets[sheet], e = T && T[ci], b = UI.manBase; if (!e || !b || !v) return;
+  const m = v._muz || (v._muz = {});
+  m.t = UI.muzNow; m.x = x0 + (e[0] + (window.__MUZ_PLANT_PX | 0)) * s - b[0]; m.y = y0 + e[1] * s - b[1];   /* __MUZ_PLANT_PX: the gate's plant, every muzzle that many art pixels off */ m.bx = e[2] / 100; m.by = e[3] / 100;
+  m.gx = m.x; m.gy = y0 + e[4] * s - b[1]; m.hid = e[5] === 1; m.s = s; m.sheet = sheet; m.ci = ci;
+}
+/* his barrel's end on this frame (drawn this frame, or a moment ago while a held-back cell or a picture between stands in) */
+function muzOf(v, now) { const m = v && v._muz; if (!m || window.__MUZZLE_OLD) return null; return m.t === now || (now - m.t >= 0 && now - m.t < MUZ_KEEP_MS) ? m : null; }
+/* a muzzle his body hides: its flash goes on the glass before his picture does (blitMan lays him over it) */
+function muzUnder(v, X, Y, now) {
+  const m = muzOf(v, now); if (!m || !m.hid || m.t !== now || v._outAt !== undefined || !(UI.muzzle && UI.muzzle[v.id])) return;
+  UI.muzUnder = v.id + ':' + now; shotBarrel(v, X, Y, manH(), now, true);
+}
+/* ==== end __THE_END_OF_THE_BARREL__ ==== */
 /* one man on the glass: his sheet's cell at a whole number of device pixels, his feet on the ground point */
 /* __A_MAN_IS_DRAWN_ONCE__ (COMBAT FOUR 11/22, ask row 699, FOUND BY PLUMBER 8 with a CPU profile of a road fight on AUTO at 4x:
    'THE FIGHT ON AUTO DRAWS EVERY MAN EVERY FRAME... a man who has not moved or changed pose since the last frame is drawn again';
@@ -14886,6 +14937,7 @@ function blitMan(v, X, feet, now, alpha) {
   MANC.on = true;
   try { blitManNow(v, X - ax / DPR, feet - ay / DPR, now, alpha); }
   finally { MANC.on = false; }
+  muzUnder(v, X, feet, now);   /* __THE_END_OF_THE_BARREL__: a muzzle his body hides flashes under him */
   const buf = MANC.buf, fin = MANC.st, st = MANC.stats;
   while (MANC.stack.length) MANC.pool.push(MANC.stack.pop()), mancNo('a save left open');
   MANC.pool.push(fin);
@@ -14956,6 +15008,7 @@ function blitManCells(v, raw, X, feet, now, alpha) {
     p = { col: clipCol(c, DB.rig.clips[p.clip].indexOf(p.col), null), clip: c, fear: p.fear, face: p.face }; UI.clipSeen[c] = (UI.clipSeen[c] || 0) + 1;   /* __THE_CAMP_RUNS_SCARED__: a scared man with a pistol still leans */
   }
   const ox = Math.round(X * DPR) - L.foot[0] * s, oy = Math.round(feet * DPR) - L.foot[1] * s;
+  UI.manBase = [Math.round(X * DPR), Math.round(feet * DPR)]; UI.muzNow = now;   /* __THE_END_OF_THE_BARREL__: his ground point on the glass, the frame's instant */
   cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.imageSmoothingEnabled = false; cx.globalAlpha = alpha;
   if (v.ghost) { ghostBlit(v, raw, p.col * L.w, (v._face || 0) * L.h, L.w, L.h, ox, oy, s, now, alpha); cx.restore(); return; }
   if (v.machine) { chipBlit(v, raw, p, L, gs, ox, oy, s, now, alpha); cx.restore(); return; }
@@ -14975,7 +15028,8 @@ function blitManCells(v, raw, X, feet, now, alpha) {
   if (gs && !idled) { const gk = DB.rig.guns.clips[p.clip], gc = gk && gk[Math.max(0, (L.clips || DB.rig.clips)[p.clip].indexOf(p.col))];
     if (gc !== undefined) { own_ = ownGunGrid(v, L, p, ox, oy, s); if (!own_) { const gk_ = Math.max(0, (L.clips || DB.rig.clips)[p.clip].indexOf(p.col)), Lg = gripGunLook(L), gsh = Lg === L ? [0, 0] : gripShift(L, p.clip, gk_, Lg, p.clip, gk_, v._face || 0, 'R');   /* __GRIP_ONE__: his gang's gun, rendered on his gang's man, into his own fist */
       const gw = window.__GRIP_OLD ? L : Lg;   /* his gang's sheet is cut in its own cells (the caravans' men, the water cutters, the hired guns stand in a bigger cell than the sheet they hold their guns from) */
-      cxDraw(gs.img, gc * gw.w, (gs.row * 8 + (v._face || 0)) * gw.h, gw.w, gw.h, ox + gsh[0] * s, oy + gsh[1] * s, gw.w * s, gw.h * s); if (gc !== null) gripLayer(v, 'gun', Lg, p.clip, gk_, v._face || 0, gsh[0], gsh[1]); } } }   /* __GRIP_ONE__ */
+      cxDraw(gs.img, gc * gw.w, (gs.row * 8 + (v._face || 0)) * gw.h, gw.w, gw.h, ox + gsh[0] * s, oy + gsh[1] * s, gw.w * s, gw.h * s); if (gc !== null) { gripLayer(v, 'gun', Lg, p.clip, gk_, v._face || 0, gsh[0], gsh[1]);
+        muzNote(v, 'fight_rig/' + L.guns, (gs.row * 8 + (v._face || 0)) * DB.rig.guns.cols.length + gc, ox + gsh[0] * s, oy + gsh[1] * s, s); } } } }   /* __THE_END_OF_THE_BARREL__ */   /* __GRIP_ONE__ */
   /* rule 145(a): a man hit flashes a faint red, his own picture tinted by opacity */
   const fl = hitFlash(v, now); if (fl > 0 && !idled) tintOver(raw, p.col * L.w, (v._face || 0) * L.h, L.w, L.h, ox, oy, s, fl, '#d42a1a');
   if (!idled) { const gk = gs && DB.rig.guns.clips[p.clip], gc = gk && gk[Math.max(0, (L.clips || DB.rig.clips)[p.clip].indexOf(p.col))];

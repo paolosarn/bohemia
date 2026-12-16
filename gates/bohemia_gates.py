@@ -12597,6 +12597,16 @@ GATES = [
      "rung; C2 under steady fire he wavers over turns (3.7 rounds); G1 the far shot with a man in his face near nothing, never under the "
      "floor, the man in his face as before; G2 their brain (a volley called past him) and G3 his AUTO shoot the man in their face; G4 the "
      "numbers are the table's; G5 every gun loses aim each tile past its sweet spot. P1 to P7 planted breaks, each red. About 10 s", True),
+    ('THE FLASH LEAVES THE BARREL', ['node', 'gates/the_flash_leaves_the_barrel_gate.js'],
+     "GRIP TWO 12/16, ask row 1302, VAMILY rule 663 (Paolo 12/16: 'you have no idea what the end hole of a gun is you keep having muzzle "
+     "flash not at the end of the gun its insane ur breaking my fucking heart'); records/BOHEMIA_GRIP_TWO_THE_END_OF_THE_BARREL_12_16_26.md. "
+     "T1 every picture of a gun a shot is drawn on has its muzzle in slices/rig_hold/gun_muzzles.json and every number is what the art "
+     "measures now (tools/bohemia_grip_two_the_muzzle.py check; the rig's 3-D fit agrees with the art, median under half a pixel); B1 on the "
+     "bench in the fight's own page at the phone upright, on its side and the laptop, fourteen men (class, held, own and shield-arm guns) x "
+     "the shot's keys x eight facings: every flash from a noted muzzle, within a pixel of the barrel's end read off the glass's own pixels "
+     "on average, 95 in 100 within two, none past three; a muzzle his body hides flashes under him; F1 a real fight off his late save on "
+     "AUTO, every man armed: every flash frame at the muzzle he holds, none at the guess. PLANTED: __MUZZLE_OLD (B1 red), __MUZ_PLANT_PX 4 "
+     "(B1 red), a stale table (T1 red). About 25 min", True),
     ('THE GLASS\'S RATE', ['node', 'gates/the_glass_s_rate_gate.js'],
      "SMOOTH TWO 12/15, VAMILY rule 662(f)(g), ask rows 1227 and 1228 (Paolo 12/15: 'from the way texts loads on screen to the numbers going "
      "up on my battery count to movement to combat i want this shit to feel like 60 fps' and 'ESPECIALLY THE TRANISITONS... STORE TRANSITIONS "
