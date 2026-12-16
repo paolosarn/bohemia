@@ -98,7 +98,7 @@ function sheetLegs(data, pixels, W, tag) {
     if (!/RM\.draw\(n > 1 \? 'bundle_3' : 'bundle_1'/.test(ca)) out.push('the bundle of the fallen');
     if (!/RM\.draw\(RM\.pick\('camp'[^\n]*tint: ink\(t\.by\)/.test(cr) || !/RM\.banner\(q\.sx - 18 \* kp, fy, 40 \* kp, ink\(t\.holder\)/.test(cr) || !/RM\.smoke\(/.test(cr)) out.push('the siege, the taker\'s flag, the raid\'s smoke');
     if (!/RM\.draw\(RM\.pick\('camp', c\.x, c\.y\), q\.sx, fy, \{ tint: '#c4553f'/.test(jk)) out.push('a job\'s camp');
-    if (!/if \(real\) RM\.smoke\(fp\.sx, fp\.sy/.test(wsS)) out.push('the valley camps\' smoke');
+    if (!/RM\.smoke\(fp\.sx, fp\.sy/.test(wsS)) out.push('the valley camps\' smoke');   /* OUTSIDE TWO 12/16 (__SMOKE_IS_SMOKE__, ask row 1295): the soft smoke now stands up before the sheet too */
     if (!/g\.fillStyle = 'rgba\(15,16,19,0\.86\)'; g\.fillRect\(x0, y0, w \+ 5, 10\)/.test(wbS)) out.push('the skulls on the map\'s tape');
     return out;
   };

@@ -451,17 +451,179 @@
       if (path) RJ.tracks.push(path);
     });
     R.roadsOut = { segments: RJ.segs.length, tracks: RJ.tracks.length };
+    var tc0 = performance.now();
+    try { roadCurves(isRoad, keep); } catch (_e) { RJ.curves = null; RJ.curveErr = String(_e && _e.message || _e); }   /* __THE_ROAD_IS_A_ROAD__ */
+    RJ.curveMs = Math.round(performance.now() - tc0); if (R.roadCurves) R.roadCurves.ms = RJ.curveMs;
   }
+  /* ==== __THE_ROAD_IS_A_ROAD__ (OUTSIDE TWO 12/16, ask row 1295; VAMILY rule 664; Paolo 12/15 on the first version: 'LOOK AT THE STICK
+     FIGUIRE OF THIS FUCKED UP ASS OUT OF CITY ROAD... SO MUCH FUCKING SLOP'). MEASURED from his late save on the three glasses (BUILD
+     12/16f): the road out was drawn block to block, a thin line from one block's edge to the next, so a road that runs at a slant across the
+     square blocks was a staircase of right angles (the I-15 north to Apex, the 95 past Corn Creek, NV-160 to Blue Diamond), a pale kerb
+     each side: a stick on the ground, at every zoom. A real desert highway bends in long curves through its passes (the I-15 through the
+     gap at Apex, NV-160 up to Mountain Springs), and the blocks are only the real road's line put on a square grid (WORLD's data: the
+     real coordinates, rasterised one block at a time).
+     NOW the drawn road is the real road's line again: the road's blocks (thinned to one line, OUTSIDE ONE) are joined into whole runs
+     between their junctions, ends and the valley's rim; each run is laid at a quarter block and smoothed (a Gaussian a block and a third
+     wide, shrinking to nothing at a run's two ends so every junction and the rim join stay exactly where they were), which takes the
+     square grid's teeth out and keeps every bend a real road makes. The land is cut along that same line (the carve, R.roadsOutInput),
+     the road is drawn on it at its class's width as the camera sees it (R.drawRoads, below), and a man walking a road block out there
+     walks on the line (R.roadSnap: his drawn feet and his men round him, the cart's and every party's; never the camera, which every place, tap
+     and name out there is laid from). window.__ROAD_STAIRS: the old way. ==== */
+  var ROAD_CURVE = { step: 0.25, sigma: 1.35 };
+  function roadCurves(isRoad0, keep){
+    var KK = R.K, N4 = [[1,0],[-1,0],[0,1],[0,-1]], seen = {}, runs = [], cut = {}; RJ.spurCut = 0;
+    /* a short spur that ends in nothing (no place, not the rim, not the land's edge) is a road to nowhere (slop list kind 3): the
+       thinning leaves them where two real roads braid; under seven blocks it is not drawn (the walking grid keeps it) */
+    var isRoad = function(x, y){ return !cut[x + ',' + y] && isRoad0(x, y); };
+    var blocks0 = []; for (var yb = -KK; yb < R.N + KK; yb++) for (var xb = -KK; xb < R.N + KK; xb++) if (!inCity(xb, yb) && isRoad0(xb, yb)) blocks0.push(xb, yb);   /* the road's own blocks, once (rule 668(b): the build walks these, never the whole grid) */
+    for (var pass = 0; pass < 3; pass++) { var nc = 0;
+      for (var bi = 0; bi < blocks0.length; bi += 2) { var x0 = blocks0[bi], y0 = blocks0[bi + 1];
+        if (!isRoad(x0, y0) || (keep && keep[x0 + ',' + y0]) || x0 <= -KK || y0 <= -KK || x0 >= R.N + KK - 1 || y0 >= R.N + KK - 1) continue;
+        var deg = 0, nx0 = null; for (var q0 = 0; q0 < 4; q0++) { var ax0 = x0 + N4[q0][0], ay0 = y0 + N4[q0][1]; if (isRoad(ax0, ay0)) { deg++; nx0 = [ax0, ay0]; } }
+        if (deg !== 1) continue;
+        var spur = [[x0, y0]], px0 = x0, py0 = y0, cx0 = nx0[0], cy0 = nx0[1], base = false;
+        for (var st0 = 0; st0 < 7; st0++) {
+          if (inCity(cx0, cy0)) break;
+          var nb0 = []; for (var q1 = 0; q1 < 4; q1++) { var ax1 = cx0 + N4[q1][0], ay1 = cy0 + N4[q1][1]; if (isRoad(ax1, ay1) && !(ax1 === px0 && ay1 === py0)) nb0.push([ax1, ay1]); }
+          if (nb0.length >= 2) { base = true; break; }
+          if (nb0.length === 0 || (keep && keep[cx0 + ',' + cy0])) break;
+          spur.push([cx0, cy0]); px0 = cx0; py0 = cy0; cx0 = nb0[0][0]; cy0 = nb0[0][1]; }
+        if (!base) continue;
+        spur.forEach(function(b){ cut[b[0] + ',' + b[1]] = 1; }); nc += spur.length; }
+      RJ.spurCut = (RJ.spurCut | 0) + nc; if (!nc) break; }
+    var nbs = function(x, y){ var o = []; for (var q = 0; q < 4; q++) { var ax = x + N4[q][0], ay = y + N4[q][1]; if (isRoad(ax, ay)) o.push([ax, ay]); } return o; };
+    var ek = function(ax, ay, bx, by){ var a = ax + ',' + ay, b = bx + ',' + by; return a < b ? a + '|' + b : b + '|' + a; };
+    var out = function(x, y){ return !inCity(x, y) && isRoad(x, y); };
+    var walk = function(x0, y0, x1, y1){
+      var pts = [[x0, y0]], px = x0, py = y0, cx = x1, cy = y1; seen[ek(px, py, cx, cy)] = 1;
+      for (var guard = 0; guard < 6000; guard++) {
+        if (inCity(cx, cy)) { pts.push([(px + cx) / 2, (py + cy) / 2]); return pts; }   /* the rim: the valley's own road takes it from the shared edge */
+        pts.push([cx, cy]);
+        var nb = nbs(cx, cy); if (nb.length !== 2) return pts;
+        var nx = (nb[0][0] === px && nb[0][1] === py) ? nb[1] : nb[0], k = ek(cx, cy, nx[0], nx[1]);
+        if (seen[k]) { if (!inCity(nx[0], nx[1])) pts.push([nx[0], nx[1]]); return pts; }
+        seen[k] = 1; px = cx; py = cy; cx = nx[0]; cy = nx[1];
+      }
+      return pts;
+    };
+    var blocks = [];
+    for (var bj = 0; bj < blocks0.length; bj += 2) if (out(blocks0[bj], blocks0[bj + 1])) blocks.push([blocks0[bj], blocks0[bj + 1]]);
+    /* from every junction and end, every way out; then the runs that join the rim to the rim; then loops */
+    blocks.forEach(function(b){ var nb = nbs(b[0], b[1]); if (nb.length === 2) return;
+      nb.forEach(function(n){ if (!seen[ek(b[0], b[1], n[0], n[1])]) runs.push(walk(b[0], b[1], n[0], n[1])); }); });
+    blocks.forEach(function(b){ var nb = nbs(b[0], b[1]); if (nb.length !== 2) return;
+      var c = nb.filter(function(n){ return inCity(n[0], n[1]); }); if (!c.length || seen[ek(b[0], b[1], c[0][0], c[0][1])]) return;
+      seen[ek(b[0], b[1], c[0][0], c[0][1])] = 1;
+      var o = nb[0] === c[0] ? nb[1] : nb[0], mid = [(b[0] + c[0][0]) / 2, (b[1] + c[0][1]) / 2];
+      if (inCity(o[0], o[1])) { seen[ek(b[0], b[1], o[0], o[1])] = 1; runs.push([mid, [b[0], b[1]], [(b[0] + o[0]) / 2, (b[1] + o[1]) / 2]]); return; }
+      runs.push([mid].concat(walk(b[0], b[1], o[0], o[1]))); });
+    blocks.forEach(function(b){ nbs(b[0], b[1]).forEach(function(n){ if (!inCity(n[0], n[1]) && !seen[ek(b[0], b[1], n[0], n[1])]) runs.push(walk(b[0], b[1], n[0], n[1])); }); });
+    /* the tracks to the places off a road: dirt, smoothed the same way */
+    var curves = [], cls = function(pts){ var c = [0, 0, 0, 0]; pts.forEach(function(p){ if (p[0] !== Math.round(p[0]) || p[1] !== Math.round(p[1])) return;
+        var a = null; try { a = R.real && R.land ? R.land.at(p[0], p[1], R.compass) : null; } catch (_e) {} c[(a && a.road) || 0]++; });
+      var tot = c[1] + c[2] + c[3]; return c[1] > 0 && c[1] >= 0.25 * tot ? 1 : c[3] > c[2] ? 3 : 2; };   /* a freeway braided with a road beside it (the I-15 and Las Vegas Boulevard north of the rim) is the freeway */
+    /* THROUGH A JUNCTION THE ROAD GOES ON: at a block where three or four runs meet, the two that run on most nearly straight (and are
+       the same class of road) are one road and are smoothed as one; the road that meets it is laid onto its line after (below) */
+    var whole = function(p){ return p[0] === Math.round(p[0]) && p[1] === Math.round(p[1]); };
+    var jdeg = function(p){ return whole(p) && !inCity(p[0], p[1]) ? nbs(p[0], p[1]).length : 0; };
+    var R2 = runs.filter(function(r){ return r.length >= 2; }).map(function(r){ return { pts: r, cls: cls(r) }; }), joins = 0;
+    var away = function(o, start){ var P = o.pts, n = P.length, a = start ? P[0] : P[n - 1], b = start ? P[Math.min(n - 1, 4)] : P[Math.max(0, n - 5)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; };
+    for (var it2 = 0; it2 < 600; it2++) {
+      var at = {}, did = false;
+      R2.forEach(function(o, i){ if (!o) return; var P = o.pts; [[P[0], true], [P[P.length - 1], false]].forEach(function(e){ if (jdeg(e[0]) < 3) return; var k = e[0][0] + ',' + e[0][1]; (at[k] = at[k] || []).push({ i: i, start: e[1] }); }); });
+      for (var key in at) { var Lk = at[key]; if (Lk.length < 2) continue; var best = null, bd = -0.55;
+        for (var a1 = 0; a1 < Lk.length; a1++) for (var b1 = a1 + 1; b1 < Lk.length; b1++) { var A = Lk[a1], B = Lk[b1]; if (A.i === B.i || R2[A.i].cls !== R2[B.i].cls) continue;
+          var da = away(R2[A.i], A.start), db = away(R2[B.i], B.start), dot = da[0] * db[0] + da[1] * db[1]; if (dot < bd) { bd = dot; best = [A, B]; } }
+        if (!best) continue;
+        var A2 = best[0], B2 = best[1], pa = R2[A2.i].pts.slice(), pb = R2[B2.i].pts.slice();
+        if (A2.start) pa.reverse(); if (!B2.start) pb.reverse();
+        R2[A2.i] = { pts: pa.concat(pb.slice(1)), cls: R2[A2.i].cls }; R2[B2.i] = null; joins++; did = true; break; }
+      if (!did) break; }
+    RJ.joins = joins;
+    R2.forEach(function(o){ if (o) { var c = curveOf(o.pts, o.cls, 0); c.n0 = jdeg(o.pts[0]) >= 3; c.n1 = jdeg(o.pts[o.pts.length - 1]) >= 3; curves.push(c); } });
+    /* a road that meets another at a junction is laid onto the other's smoothed line, the shift tapered over its last two blocks */
+    var meet = 0, mi = {};   /* the smoothed lines' points by block, for the meets */
+    curves.forEach(function(c, ci){ var P = c.p, n = P.length >> 1; for (var i = 0; i < n - 1; i++) { var key = Math.round(P[2 * i]) + ',' + Math.round(P[2 * i + 1]); (mi[key] = mi[key] || []).push(ci, i); } });
+    curves.forEach(function(c, ci){ [0, 1].forEach(function(end){ if (!(end ? c.n1 : c.n0)) return;
+      var P = c.p, n = P.length >> 1, ex = end ? P[2 * n - 2] : P[0], ey = end ? P[2 * n - 1] : P[1], best = null, bd = 1.1, bx0 = Math.round(ex), by0 = Math.round(ey);
+      for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) { var Lm = mi[(bx0 + dx) + ',' + (by0 + dy)]; if (!Lm) continue;
+        for (var q = 0; q < Lm.length; q += 2) { if (Lm[q] === ci) continue; var Q = curves[Lm[q]].p, j = Lm[q + 1], ax = Q[2 * j], ay = Q[2 * j + 1], vx = Q[2 * j + 2] - ax, vy = Q[2 * j + 3] - ay, vv = vx * vx + vy * vy || 1e-9;
+          var t = Math.max(0, Math.min(1, ((ex - ax) * vx + (ey - ay) * vy) / vv)), qx = ax + t * vx, qy = ay + t * vy, d = Math.hypot(ex - qx, ey - qy); if (d < bd) { bd = d; best = [qx, qy]; } } }
+      if (!best || bd < 1e-3) return;
+      var sx = best[0] - ex, sy = best[1] - ey, M = Math.min(n - 1, 8);
+      for (var k = 0; k <= M; k++) { var w = 1 - k / (M || 1), ii = end ? n - 1 - k : k; P[2 * ii] += sx * w; P[2 * ii + 1] += sy * w; }
+      meet++; }); });
+    RJ.meets = meet;
+    (RJ.tracks || []).forEach(function(t){ if (t.length >= 2) curves.push(curveOf(t, 3, 1)); });
+    /* how far the line moved off the blocks' own middles (the walking grid), and the index the walkers snap by */
+    var idx = new Map(), D0 = R.D, ik = function(x, y){ return (y + KK) * D0 + (x + KK); };   /* a block's number, never a string (rule 668(b)) */
+    curves.forEach(function(c, ci){ var P = c.p, n = P.length >> 1;
+      for (var i = 0; i < n; i++) { var key = ik(Math.round(P[2 * i]), Math.round(P[2 * i + 1])), Lk = idx.get(key); if (!Lk) idx.set(key, Lk = []); Lk.push(ci, i); } });
+    RJ.ik = ik;
+    /* how far the line moved off the blocks' own middles: read by a checker, never at the build */
+    var worstOff = function(){ var worst = 0; curves.forEach(function(c, ci){ var P = c.p; c.src.forEach(function(s){ var bd = 1e9;
+      for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) { var L = idx.get(ik(s[0] + dx, s[1] + dy)); if (!L) continue;
+        for (var q = 0; q < L.length; q += 2) { if (L[q] !== ci) continue; var d = Math.hypot(P[2 * L[q + 1]] - s[0], P[2 * L[q + 1] + 1] - s[1]); if (d < bd) bd = d; } }
+      if (bd < 1e9 && bd > worst) worst = bd; }); }); return +worst.toFixed(3); };
+    RJ.curves = curves; RJ.cidx = idx; R.roadRuns = curves;
+    R.roadCurves = { runs: curves.length, points: curves.reduce(function(a, c){ return a + (c.p.length >> 1); }, 0), worstOff: worstOff, joins: RJ.joins | 0, meets: RJ.meets | 0, spurCut: RJ.spurCut | 0 };
+  }
+  /* one run: laid at a quarter block, then the Gaussian (its reach shrinks to nothing at both ends, so the ends stay put) */
+  function curveOf(pts, cls, track){
+    var st = ROAD_CURVE.step, L = [pts[0][0], pts[0][1]], carry = 0;
+    for (var i = 1; i < pts.length; i++) { var ax = pts[i - 1][0], ay = pts[i - 1][1], bx = pts[i][0], by = pts[i][1], len = Math.hypot(bx - ax, by - ay); if (len < 1e-6) continue;
+      var t = st - carry; while (t < len - 1e-6) { L.push(ax + (bx - ax) * t / len, ay + (by - ay) * t / len); t += st; } carry = len - (t - st); }
+    var lx = pts[pts.length - 1][0], ly = pts[pts.length - 1][1];
+    if (Math.hypot(L[L.length - 2] - lx, L[L.length - 1] - ly) > st * 0.3) L.push(lx, ly); else { L[L.length - 2] = lx; L[L.length - 1] = ly; }
+    /* past each end the line is mirrored through the end point, so the end stays exactly where it is and the steps beside it are
+       smoothed like any other (a reach shrinking to nothing at the ends left the grid's last steps as a kink at the rim) */
+    var n = L.length >> 1, S = ROAD_CURVE.sigma / st, P = new Float32Array(n * 2), rr = Math.round(S * 2.5);
+    var GW = ROAD_CURVE.w || (ROAD_CURVE.w = (function(){ var w = new Float64Array(2 * rr + 1); for (var q = -rr; q <= rr; q++) w[q + rr] = Math.exp(-q * q / (2 * S * S)); return w; })());   /* the weights, once */
+    var at = function(j, c){ if (j < 0) return 2 * L[c] - L[2 * Math.min(n - 1, -j) + c]; if (j > n - 1) return 2 * L[2 * (n - 1) + c] - L[2 * Math.max(0, 2 * (n - 1) - j) + c]; return L[2 * j + c]; };
+    for (var j = 0; j < n; j++) {
+      if (j === 0 || j === n - 1) { P[2 * j] = L[2 * j]; P[2 * j + 1] = L[2 * j + 1]; continue; }
+      var sx = 0, sy = 0, sw = 0;
+      if (j > rr && j < n - 1 - rr) { for (var k = -rr; k <= rr; k++) { var w = GW[k + rr], o2 = 2 * (j + k); sx += w * L[o2]; sy += w * L[o2 + 1]; sw += w; } }
+      else for (var k = -rr; k <= rr; k++) { var w = GW[k + rr]; sx += w * at(j + k, 0); sy += w * at(j + k, 1); sw += w; }
+      P[2 * j] = sx / sw; P[2 * j + 1] = sy / sw; }
+    return { p: P, cls: cls, track: !!track, src: pts.filter(function(q){ return q[0] === Math.round(q[0]) && q[1] === Math.round(q[1]); }) };
+  }
+  /* the nearest point of the road's line to a walker out there on a road block (null in the valley, off a road, or the old way) */
+  R.roadSnap = function(x, y){
+    if (window.__ROAD_STAIRS || !RJ.curves || !RJ.cidx) return null;
+    var bx = Math.round(x), by = Math.round(y); if (inCity(bx, by) || passAt(bx, by) !== 1) return null;
+    var best = null, bd = 0.95, seenK = {};
+    for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var L = RJ.cidx.get(RJ.ik(bx + dx, by + dy)); if (!L) continue;
+      for (var q = 0; q < L.length; q += 2) { var c = RJ.curves[L[q]], i = L[q + 1], P = c.p, n = P.length >> 1;
+        for (var e = Math.max(0, i - 1); e <= Math.min(n - 2, i); e++) { var kk = L[q] * 100000 + e; if (seenK[kk]) continue; seenK[kk] = 1;
+          var ax = P[2 * e], ay = P[2 * e + 1], vx = P[2 * e + 2] - ax, vy = P[2 * e + 3] - ay, vv = vx * vx + vy * vy || 1e-9;
+          var t = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / vv)), qx = ax + t * vx, qy = ay + t * vy, d = Math.hypot(x - qx, y - qy);
+          if (d < bd) { bd = d; best = [qx, qy]; } } } }
+    return best;
+  };
+  function roadSnapP(p){
+    if (!p || window.__ROAD_STAIRS || !RJ.curves) return p;
+    var s = null; try { s = R.roadSnap(p.x, p.y); } catch (_e) {}
+    if (!s) return p;
+    var q = {}; for (var k in p) q[k] = p[k]; q.x = s[0]; q.y = s[1]; q.snapped = true; return q;
+  }
+  R.roadSnapG = roadSnapP;   /* his own feet (the map's draw, never its camera: the places, the taps and the names are all laid from his block) */
+  try { if (typeof partyGlidePos === 'function') { var _pgp = partyGlidePos; partyGlidePos = function(){ return roadSnapP(_pgp.apply(this, arguments)); }; } } catch (_e) {}
   /* the real roads out for the land's painter (vbInput.roadsOut, __THE_ROAD_OUT_FOLLOWS_THE_GROUND__ in the map's script): every piece
      in the painter's ground (a block's middle at +0.5), the roads type 1, the tracks type 2, and the places out here (each on a flat pad) */
   R.roadsOutInput = function(){
     if (!R.real || !R.pass) return null;
     roadsOutBuild();
     var segs = [], pl = [];
-    RJ.segs.forEach(function(q){ segs.push(q[0] + 0.5, q[1] + 0.5, q[2] + 0.5, q[3] + 0.5, 1); });
-    RJ.tracks.forEach(function(t){ for (var i = 1; i < t.length; i++) segs.push(t[i - 1][0] + 0.5, t[i - 1][1] + 0.5, t[i][0] + 0.5, t[i][1] + 0.5, 2); });
+    if (RJ.curves && !window.__ROAD_STAIRS) {   /* __THE_ROAD_IS_A_ROAD__: the land cut along the road's own smoothed line (every other point, half a block) */
+      RJ.curves.forEach(function(c){ var P = c.p, n = P.length >> 1, ty = c.track ? 2 : 1, prev = 0;
+        for (var i = 2; i < n + 1; i += 2) { var j = Math.min(n - 1, i); if (j === prev) continue; segs.push(P[2 * prev] + 0.5, P[2 * prev + 1] + 0.5, P[2 * j] + 0.5, P[2 * j + 1] + 0.5, ty); prev = j; } });
+    } else {
+      RJ.segs.forEach(function(q){ segs.push(q[0] + 0.5, q[1] + 0.5, q[2] + 0.5, q[3] + 0.5, 1); });
+      RJ.tracks.forEach(function(t){ for (var i = 1; i < t.length; i++) segs.push(t[i - 1][0] + 0.5, t[i - 1][1] + 0.5, t[i][0] + 0.5, t[i][1] + 0.5, 2); });
+    }
     R.places.forEach(function(p){ pl.push(p.x + 0.5, p.y + 0.5); });
-    return { segs: new Float32Array(segs), places: new Float32Array(pl), flat: !!window.__ROADS_FLAT_OVER_THE_LAND };
+    return { segs: new Float32Array(segs), places: new Float32Array(pl), flat: !!window.__ROADS_FLAT_OVER_THE_LAND, curved: !!(RJ.curves && !window.__ROAD_STAIRS) };
   };
   /* ==== __THE_ROAD_OUT_FOLLOWS_THE_GROUND__ (OUTSIDE ONE 12/15, ask row 1236; Paolo 12/15: 'OUT OF CITY ROAD CLIPPING THROUGH THE
      MOUNTAIN ITS SO FUCKING UGLYY'). The band was one flat stroke at height 0 over the land's ranges. NOW every piece of it (half a link,
@@ -498,10 +660,99 @@
   function rgRgb(c){ c = String(c || '#333'); if (c[0] === '#') { if (c.length === 4) c = '#' + c[1] + c[1] + c[2] + c[2] + c[3] + c[3]; return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
     var m = c.match(/\d+/g); return m ? [+m[0], +m[1], +m[2]] : [51, 51, 51]; }
   function rgCol(c, k){ return 'rgb(' + Math.min(255, Math.round(c[0] * k)) + ',' + Math.min(255, Math.round(c[1] * k)) + ',' + Math.min(255, Math.round(c[2] * k)) + ')'; }
+  /* ==== __THE_ROAD_IS_A_ROAD__, the drawing: each run of the road's smoothed line at the land's height, as wide as it is seen through the
+     camera (a road across the glass is as wide as it is, a road running away from the camera foreshortened the way the land is), its class's true width on the map's own scale (a block is 96 m drawn: a divided
+     interstate 38 m, a state route 23 m, a dirt track 11 m) and never thinner than a road can be seen (3.2, 2.4 and 1.6 points). Under it
+     the ditch's shadow on the side away from the sun, then its gravel shoulder, then the asphalt; close in, the freeway's dirt median, its
+     lane dashes and edge lines, the state route's yellow centre dashes, the track's two ruts. Lit by the slope it climbs, in the land's
+     own banded light; a piece behind a ridge is not drawn. ==== */
+  var ROAD_LOOK = { hw: [0, 0.2, 0.12, 0.055], shoulder: [0, 0.045, 0.035, 0], minHalf: [0, 1.6, 1.2, 0.8] };
+  var RC = { curves: null, L: null, blk: null, per: null, hidden: 0, pieces: 0 };
+  function rcBuild(){
+    var L = (typeof VB !== 'undefined') ? VB.last : null;
+    if (!L || !L.H || (L.seed != null && L.seed !== om.seed) || !L.realRoads || !RJ.curves) return false;
+    if (RC.curves === RJ.curves && RC.L === L && RC.blk === VBC.blk) return true;
+    RC.curves = RJ.curves; RC.L = L; RC.blk = VBC.blk; RC.per = []; RC.hidden = 0; RC.pieces = 0;
+    var top = Math.max(4, (VB.peak || 16) + 2);
+    RJ.curves.forEach(function(c){ var P = c.p, n = P.length >> 1, H = new Float32Array(n), SH = new Float32Array(n), HD = new Uint8Array(n);
+      for (var i = 0; i < n; i++) { H[i] = rgLand(L, P[2 * i], P[2 * i + 1]); SH[i] = rgShade(L, P[2 * i], P[2 * i + 1]); }
+      for (var j = 0; j < n; j += 2) { var hd = rgHidden(L, P[2 * j], P[2 * j + 1], H[j], top) ? 1 : 0; HD[j] = hd; if (j + 1 < n) HD[j + 1] = hd; RC.pieces++; if (hd) RC.hidden++; }
+      RC.per.push({ h: H, sh: SH, hid: HD }); });
+    /* the same pieces in the old band's own form, for every checker that reads the band (R.roadGround: [ax, ay, ha, bx, by, hb, light,
+       and a spot ON THE ASPHALT beside the middle line, clear of a freeway's median and a route's centre dashes]) */
+    RG.key = 'curved'; RG.L = L; RG.blk = VBC.blk; RG.segs = []; RG.tracks = []; RG.hidden = RC.hidden; RG.pieces = RC.pieces;
+    RJ.curves.forEach(function(c, ci){ var P = c.p, n = P.length >> 1, per = RC.per[ci], hw = ROAD_LOOK.hw[c.track ? 3 : c.cls || 2], out = (c.track || c.cls === 3) ? RG.tracks : RG.segs;   /* a dirt road is packed dirt, with the tracks */
+      for (var i = 0; i + 2 < n; i += 2) { if (per.hid[i] || per.hid[i + 2]) continue;
+        var tx = P[2 * i + 4] - P[2 * i], ty = P[2 * i + 5] - P[2 * i + 1], tl = Math.hypot(tx, ty) || 1, mx = (P[2 * i] + P[2 * i + 4]) / 2, my = (P[2 * i + 1] + P[2 * i + 5]) / 2;
+        out.push([P[2 * i], P[2 * i + 1], per.h[i], P[2 * i + 4], P[2 * i + 5], per.h[i + 2], Math.round(((per.sh[i] + per.sh[i + 2]) / 2) * 5) / 5, mx - ty / tl * hw * 0.4, my + tx / tl * hw * 0.4]); } });
+    return true;
+  }
+  /* RULE 668 (b) (OUTSIDE TWO 12/16, measured at phone speed, x4 CPU, pixel ratio 3, his late save on the I-15 north): the first cut drew
+     each piece as a filled quad, 150 to 180 ms a ground paint against the old band's 2 to 6. NOW the same road as strokes: one path a
+     class, a light and a slant (the camera makes a road across the glass wider than one running up it: the iso width, in five steps),
+     round joins, the runs off the glass skipped whole by their box: 0.4 to 2 ms a ground paint there, under the old band's own. */
+  function rcBox(c){ if (c.box) return c.box; var P = c.p, n = P.length >> 1, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (var i = 0; i < n; i++) { var x = P[2 * i], y = P[2 * i + 1]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    return (c.box = [x0, y0, x1, y1]); }
+  function rcDraw(ox, oy, night, C){
+    var hx = TW / 2, hy = TH / 2, mg = 120, st = ROAD_CURVE.step, top = ((VB.peak || 16) + 2) * TH;
+    var stride = Math.max(1, Math.floor(6 / Math.max(0.05, st * TW * 0.6)));
+    var asph = rgRgb(C.asph), grav = rgRgb(night ? '#3a342b' : '#857b67'), dirt = rgRgb(night ? '#3e3528' : '#8d7a5c'), med = rgRgb(night ? '#3a332a' : '#7d725f');
+    var P2 = {}, keys = [], path = function(k){ var p = P2[k]; if (!p) { p = P2[k] = new Path2D(); p.lx = null; p.ly = null; keys.push(k); } return p; };
+    var seg = function(k, ax, ay, bx, by){ var p = path(k); if (p.lx !== ax || p.ly !== ay) p.moveTo(ax, ay); p.lineTo(bx, by); p.lx = bx; p.ly = by; };
+    var drawn = 0, lined = { dash: 0, edge: 0, yellow: 0, rut: 0 }, sun = Math.max(0.8, TW * 0.012), skipped = 0;
+    RJ.curves.forEach(function(c, ci){
+      var b = rcBox(c), q0 = iso(b[0], b[1], ox, oy), q1 = iso(b[2], b[3], ox, oy), q2 = iso(b[0], b[3], ox, oy), q3 = iso(b[2], b[1], ox, oy);
+      var sx0 = Math.min(q0.sx, q1.sx, q2.sx, q3.sx), sx1 = Math.max(q0.sx, q1.sx, q2.sx, q3.sx), sy0 = Math.min(q0.sy, q1.sy, q2.sy, q3.sy) - top, sy1 = Math.max(q0.sy, q1.sy, q2.sy, q3.sy) + TH;
+      if (sx1 < -mg || sx0 > CVW + mg || sy1 < -mg || sy0 > CVH + mg) { skipped++; return; }
+      var P = c.p, n = P.length >> 1, per = RC.per[ci], cls = c.track ? 3 : c.cls || 2;
+      var hw = ROAD_LOOK.hw[cls], mh = ROAD_LOOK.minHalf[cls];
+      var px = null, py = null, pi = -1;
+      for (var i = 0; i < n; i += stride) {
+        var q = iso(P[2 * i], P[2 * i + 1], ox, oy), x = q.sx, y = q.sy + hy - per.h[i] * TH;
+        if (pi >= 0 && !per.hid[i] && !per.hid[pi] && !((x < -mg && px < -mg) || (x > CVW + mg && px > CVW + mg) || (y < -mg && py < -mg) || (y > CVH + mg && py > CVH + mg))) {
+          var tx = P[2 * i] - P[2 * pi], ty = P[2 * i + 1] - P[2 * pi + 1], tl = Math.hypot(tx, ty) || 1; tx /= tl; ty /= tl;
+          var ex = (-ty - tx) * hx, ey = (-ty + tx) * hy, sxv = (tx - ty) * hx, syv = (tx + ty) * hy, sl = Math.hypot(sxv, syv) || 1;
+          var across = Math.abs((sxv * ey - syv * ex) / sl) / TW, ab = Math.max(0, Math.min(4, Math.round((across - 0.354) / 0.088)));   /* the slant, 0.35 to 0.71 of a block's width */
+          var k = Math.round(((per.sh[i] + per.sh[pi]) / 2) * 5), base = cls + '|' + ab;
+          seg('w' + base, px, py, x, y);
+          if (cls !== 3) seg('s' + base + '|' + k, px, py, x, y);
+          seg('a' + base + '|' + k, px, py, x, y);
+          var halfPx = Math.max(hw * (0.354 + ab * 0.088) * TW, mh);
+          if (cls === 1 && halfPx >= 6) seg('m' + base, px, py, x, y);
+          if ((cls === 1 && halfPx >= 9) || (cls === 2 && halfPx >= 5) || (cls === 3 && halfPx >= 3)) {
+            var nxs = -(y - py), nys = (x - px), nl = Math.hypot(nxs, nys) || 1; nxs /= nl; nys /= nl;
+            var off = function(f){ return [px + nxs * halfPx * f, py + nys * halfPx * f, x + nxs * halfPx * f, y + nys * halfPx * f]; }, o;
+            if (cls === 1) { [0.58, -0.58].forEach(function(f){ o = off(f); seg('Ld', o[0], o[1], o[2], o[3]); }); [0.92, -0.92, 0.2, -0.2].forEach(function(f){ o = off(f); seg('Le', o[0], o[1], o[2], o[3]); }); lined.dash++; }
+            else if (cls === 2) { o = off(0); seg('Ly', o[0], o[1], o[2], o[3]); [0.88, -0.88].forEach(function(f){ o = off(f); seg('Le', o[0], o[1], o[2], o[3]); }); lined.yellow++; }
+            else { [0.42, -0.42].forEach(function(f){ o = off(f); seg('Lr', o[0], o[1], o[2], o[3]); }); lined.rut++; } }
+          drawn++; }
+        px = x; py = y; pi = i;
+        if (i !== n - 1 && i + stride > n - 1) i = n - 1 - stride;   /* and the run's own end, always */
+      }
+    });
+    var widthOf = function(cls, ab, layer){ var hw = ROAD_LOOK.hw[cls], shw = ROAD_LOOK.shoulder[cls], mh = ROAD_LOOK.minHalf[cls], a = (0.354 + ab * 0.088) * TW;
+      var half = Math.max(hw * a, mh), sh = Math.max(shw * a, cls === 3 ? 0 : 0.6);
+      return layer === 'w' ? 2 * (half + sh) + 1.6 : layer === 's' ? 2 * (half + sh) : layer === 'm' ? 2 * half * 0.14 : 2 * half; };
+    g.save(); g.globalAlpha = 1; g.lineJoin = 'round'; g.lineCap = 'round';
+    ['w', 's', 'a', 'm'].forEach(function(L){ keys.forEach(function(key){ if (key[0] !== L) return; var parts = key.slice(1).split('|'), cls = +parts[0], ab = +parts[1], k = parts[2] != null ? +parts[2] / 5 : 1;
+      g.lineWidth = widthOf(cls, ab, L);
+      if (L === 'w') { g.strokeStyle = night ? 'rgba(4,3,2,0.42)' : 'rgba(26,20,14,0.26)'; g.save(); g.translate(0, sun); g.stroke(P2[key]); g.restore(); return; }
+      g.strokeStyle = L === 's' ? rgCol(grav, k) : L === 'm' ? rgCol(med, 1) : rgCol(cls === 3 ? dirt : asph, k);
+      g.stroke(P2[key]); }); });
+    var lw = Math.max(1, TW * 0.011); g.lineCap = 'butt';
+    if (P2.Le) { g.lineWidth = lw; g.strokeStyle = night ? 'rgba(120,114,100,0.45)' : 'rgba(214,206,186,0.5)'; g.stroke(P2.Le); }
+    if (P2.Ld) { g.setLineDash([Math.max(3, TW * 0.05), Math.max(5, TW * 0.08)]); g.lineWidth = lw; g.strokeStyle = night ? 'rgba(140,134,118,0.6)' : 'rgba(232,226,208,0.7)'; g.stroke(P2.Ld); }
+    if (P2.Ly) { g.setLineDash([Math.max(3, TW * 0.05), Math.max(4, TW * 0.06)]); g.lineWidth = lw; g.strokeStyle = night ? 'rgba(130,108,52,0.7)' : 'rgba(214,176,74,0.8)'; g.stroke(P2.Ly); }
+    if (P2.Lr) { g.setLineDash([]); g.lineWidth = Math.max(1, TW * 0.008); g.strokeStyle = night ? 'rgba(20,16,12,0.35)' : 'rgba(70,56,40,0.35)'; g.stroke(P2.Lr); }
+    g.restore();
+    R.roadsDrawn = { pieces: drawn, hidden: RC.hidden, of: RC.pieces, ground: true, curved: true, stride: stride, lined: lined, skipped: skipped, paths: keys.length };
+  }
   R.drawRoads = function(ox, oy, night){
     if (!R.ready || !R.pass || window.__STREETS_OFF) return;
     roadsOutBuild();
     var C = (typeof STREETS_JOIN !== 'undefined') ? (night ? STREETS_JOIN.night : STREETS_JOIN.day) : { asph: '#34322f', edge: '#a39a84' };
+    if (!window.__ROADS_FLAT_OVER_THE_LAND && !window.__ROAD_STAIRS && RJ.curves && rcBuild()) { rcDraw(ox, oy, night, C); return; }   /* __THE_ROAD_IS_A_ROAD__ */
     var ctr = function(x, y){ var q = iso(x, y, ox, oy); return [q.sx, q.sy + TH / 2]; };
     var w = Math.max(1.2, TW * 0.17), kb = TW >= 6 ? Math.max(1, Math.round(TW * 0.05)) : 0;
     if (!window.__ROADS_FLAT_OVER_THE_LAND && rgBuild()) {

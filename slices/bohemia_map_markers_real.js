@@ -148,7 +148,7 @@
     for (var i = 0; i < N; i++) {
       var u = ((i / N) + t * 0.09 + (o.seed || 0) * 0.137) % 1, rise = u * 62 * z, r = (3 + u * 13) * z;
       var x = sx + lean * Math.pow(u, 1.6) * 22 * z + Math.sin(t * 0.7 + i * 1.7) * 1.5 * z, y = sy - 4 * z - rise;
-      var tone = Math.round((78 + u * 70) * dark), al = a0 * (u < 0.08 ? u / 0.08 : 1) * (1 - u) * 0.85;
+      var tone = o.light ? Math.round(88 + u * 118) : Math.round((78 + u * 70) * dark), al = a0 * (u < 0.08 ? u / 0.08 : 1) * (1 - u) * 0.85;   /* o.light (OUTSIDE TWO 12/16, ask row 1295): a camp's wood smoke, sooty and dense at the fire, pale where it thins and catches the light: part of it reads on any ground */
       var gr = g.createRadialGradient(x, y, 0, x, y, r);
       gr.addColorStop(0, 'rgba(' + tone + ',' + (tone - 4) + ',' + (tone - 8) + ',' + al + ')'); gr.addColorStop(1, 'rgba(' + tone + ',' + (tone - 4) + ',' + (tone - 8) + ',0)');
       g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();

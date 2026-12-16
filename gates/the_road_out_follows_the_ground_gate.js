@@ -92,7 +92,9 @@ const BAND = () => {
   const C = STREETS_JOIN.day, hex = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)], asph = hex(C.asph);
   const cv = document.getElementById('cv'), x = cv.getContext('2d'), k = CV_DPR || 1, cx0 = city.x, cy0 = city.y;
   for (const p of pick) {
-    const mx = (p[0] + p[3]) / 2, my = (p[1] + p[4]) / 2, h = (p[2] + p[5]) / 2, sh = p[6];
+    /* OUTSIDE TWO 12/16 (__THE_ROAD_IS_A_ROAD__, ask row 1295): a curved road's piece carries a spot on its asphalt beside the middle line
+       (p[7], p[8]; a freeway's median and a route's centre dashes run down the middle); the old band's pieces have none */
+    const mx = p.length > 8 ? p[7] : (p[0] + p[3]) / 2, my = p.length > 8 ? p[8] : (p[1] + p[4]) / 2, h = (p[2] + p[5]) / 2, sh = p[6];
     /* the party put down three blocks off the piece (so the piece is on the glass, three blocks' width beside him, never under him) */
     city.x = Math.round(mx) + 3; city.y = Math.round(my) - 3; panX = 0; panY = 0; try { TRAVEL = null; } catch (e) {}
     try { MAP_GROUND.key = ''; } catch (e) {} render();
