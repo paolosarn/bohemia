@@ -1,3 +1,10 @@
+CREW THREE (crew-three): 12/16 LATEST -- block handoffs/CREW_THREE.md. VAMILY rule 670(g), ask row 1320 (Paolo 12/16: 'At any
+settlement i dont remember the settlement i kicked them nearby idk'). BUILD 12/16s - ANY HALL SENDS FOR HIM: every town's hall lists
+every man he let go who is still waiting (face, LEVEL · NIGHTS · the town whose line he waits in, as the map plate says it, HERE for its
+own; what he owes; TAKE BACK with the price) and TAKE BACK works from any hall at the same price, the keeper saying where word went; his
+two fault veterans listed everywhere once claimed. Seen from his late save on the three glasses (records/target/crew_three/). Gate ANY
+HALL SENDS FOR HIM 41/0 (three planted reds); THE SHELTER LINE 43/0, NOBODY IS LET GO BY ACCIDENT 47/0. TAB: RUN (any town's hall).
+
 FIGHT ENGINE ONE (fight-engine-one): 12/16 LATEST -- block handoffs/FIGHT_ENGINE.md. VAMILY rules 666, 668(b), ask rows 1292, 1293
 (Paolo 12/16: 'you have to create a whole efficient coding system where we can hold up to 60-80 fighters on screen'). BUILD 12/16l - THE
 FIGHT HOLDS EIGHTY: no garbage in who a man is and whom he faces (the same men, AUTO's brain the same to the byte), and the gate that holds

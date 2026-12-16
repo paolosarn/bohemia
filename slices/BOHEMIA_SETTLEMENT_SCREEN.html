@@ -8362,8 +8362,13 @@ function hireIntoCompany(def){
    much thinner he is; a tap on his face and he says it from his own mouth; TAKE BACK pays the shelter and he is in the company again,
    whole (his record rides back in his hire's row, engine/bohemia_shelter_line.js). The two veterans let go by the highlight fault
    (670(b)) stand in the line of the first town opened, fresh: they owe nothing (the fault was ours). Words
-   records/target/bb/shelter_line.json, draft:true ==== */
-var SHELTER = { at: 0, list: [], claimed: null };
+   records/target/bb/shelter_line.json, draft:true.
+   CREW THREE 12/16 __ANY_HALL_SENDS_FOR_HIM__ (VAMILY rule 670(g), ask row 1320; Paolo 12/16: 'At any settlement i dont remember the
+   settlement i kicked them nearby idk'): the picture's line is still this town's men only (he stands where he stands), but THE HALL
+   LISTS EVERY MAN STILL WAITING, in any town's line, each with the town he waits in (this town's first, then the man closest to
+   leaving); TAKE BACK works from any hall at the same price: the keeper sends word and he is back (engine BohemiaShelter.all and
+   takeBack's from). His two veterans the old fault let go are claimed by the first hall he opens and listed in every hall after ==== */
+var SHELTER = { at: 0, list: [], claimed: null, every: null, everyAt: 0, everyOf: null };
 function shelterTown(){ return !!(S.place && S.place.name && !S.camp && VAR && VAR.boxes && VAR.boxes.hall); }   /* a town with a hall: never his own place, never a camp */
 function shelterDay(){ try{ return BohemiaShelter.today(buildDay()) | 0; }catch(e){ return buildDay() | 0; } }   /* the map's day, the one the line counts by */
 /* a man with no town yet only joins the line of the town he has OPENED: this screen on the glass and the map's own open town (MEASURED:
@@ -8383,21 +8388,32 @@ function shelterHere(){
   try{ SHELTER.list = BohemiaShelter.here(S.place.name, day); }catch(e){ SHELTER.list = []; }
   return SHELTER.list;
 }
+/* ANY HALL (670(g)): every man still waiting, whichever town's line; the claim first (a man with no town yet joins this one's) */
+function shelterAll(){
+  if(!window.BohemiaShelter || !shelterTown()) return [];
+  shelterHere();
+  var now = Date.now(); if(SHELTER.every && now - SHELTER.everyAt < 1500 && SHELTER.everyOf === S.place.name) return SHELTER.every;
+  SHELTER.everyAt = now; SHELTER.everyOf = S.place.name;
+  var only = false; try{ only = !!(window.__PLANT_HALL_HERE_ONLY || window.top.__PLANT_HALL_HERE_ONLY); }catch(e){}   /* the gate's plant (gates/any_hall_sends_for_him_gate.js P1): the old town-only list */
+  try{ SHELTER.every = only ? BohemiaShelter.here(S.place.name, shelterDay()) : BohemiaShelter.all(shelterDay(), S.place.name); }catch(e){ SHELTER.every = []; }
+  return SHELTER.every;
+}
 /* he stands in the line by the hall with the men looking for work (a man the town can draw standing) */
 (function(){ if(typeof postMen !== 'function') return; var base = postMen;
   postMen = function(){ var out = base(); try{ var B = window.BohemiaRigBodies; shelterHere().forEach(function(x){ if(x.look && (!B || !B.person || B.person(x.look))) out.push({ id: x.key, look: x.look, name: x.name, back: true }); }); }catch(e){} return out; }; })();
 function shelterCards(acts){
-  var men = shelterHere(); if(!men.length) return;
+  var men = shelterAll(); if(!men.length) return;
   var Wd = BohemiaShelter.words(), F = BohemiaShelter.fill;
   var hh = document.createElement('div'); hh.className = 'gridh shelterh'; hh.textContent = Wd.head; acts.appendChild(hh);
   men.forEach(function(x){ acts.appendChild(shelterCard(x, Wd, F)); });
 }
 function shelterCard(x, Wd, F){
   var row = document.createElement('div'); row.className = 'campf retf shelf'; row.dataset.id = x.key; row.dataset.name = x.name; row.dataset.owes = x.owes; if(x.look) row.dataset.look = x.look; if(x.fault) row.dataset.fault = '1';
+  if(x.town) row.dataset.town = x.town; if(x.here === false) row.dataset.far = '1';
   var fc = face(null, 'shelter:' + x.key, x.look || null); fc.classList.add('rface'); row.appendChild(fc);
   var nm = document.createElement('div'); nm.className = 'rname';
   var b = document.createElement('b'); b.textContent = String(x.name).toUpperCase(); nm.appendChild(b);
-  var w = document.createElement('span'); w.textContent = F(Wd.sub, { level: x.level, nights: x.nightsWord }); nm.appendChild(w); row.appendChild(nm);
+  var w = document.createElement('span'); w.textContent = F(Wd.sub, { level: x.level, nights: x.nightsWord, town: x.here ? Wd.where_here : BohemiaShelter.townSay(x.town, 'up') }); w.style.display = 'block'; w.style.marginLeft = '0'; w.style.paddingLeft = '0'; nm.appendChild(w); row.appendChild(nm);   /* 670(g): whose line he waits in, as the map's plate says it; its own line under his name (MEASURED upright: inline, it broke mid-line and a dot started the next) */
   var full0 = companyFull(), d = document.createElement('p'); d.className = 'rdoes'; d.textContent = (x.owes ? F(Wd.owes, { owes: moneyWord(x.owes) }) : Wd.owes_none) + (x.thin && x.thin.hp ? ' ' + F(Wd.thin, { hp: x.thin.hp, fatigue: x.thin.fatigue }) : '') + (full0 ? ' ' + Wd.full : ''); row.appendChild(d);   /* draft:true; a full company says why his key is dark */
   var more = document.createElement('div'), opened = false; more.className = 'rmore';
   var open = function(){ if(!opened){ opened = true; if(x.look) more.appendChild(retinueFig(x.look)); var q = document.createElement('p'); q.className = 'rsays'; q.textContent = '“' + x.says + '”'; more.appendChild(q); }
@@ -8413,17 +8429,17 @@ function shelterTake(x){
   var Wd = BohemiaShelter.words(), F = BohemiaShelter.fill;
   if(companyFull()) return openB('hall', Wd.full);
   if(bats() < x.owes) return openB('hall', F(Wd.short, { name: x.name, owes: moneyWord(x.owes), have: moneyWord(bats()) }));
-  var r = BohemiaShelter.takeBack(x.name, shelterDay()); if(!r) return openB('hall');
+  var r = BohemiaShelter.takeBack(x.name, shelterDay(), S.place.name); if(!r) return openB('hall');   /* from any hall (670(g)): the keeper sends word */
   var free = false; try{ free = !!(window.__PLANT_SHELTER_FREE || window.top.__PLANT_SHELTER_FREE); }catch(e){}   /* the gate's plant (P2) */
   if(r.owes && !free) P.debit(S.purse, 'electricity', r.owes, 'shelter:' + r.name, S.place.name, S.day);
   window.__HIRED_LOCKED = { name: r.def.name, hid: r.def.hid, back: true };
-  SHELTER.at = 0; try{ VAR.folkKey = null; }catch(e){}   /* he leaves the line on the glass now */
+  SHELTER.at = 0; SHELTER.everyAt = 0; try{ VAR.folkKey = null; }catch(e){}   /* he leaves the line on the glass now */
   post('shelterBack', { man: r.def, price: r.owes });
   try{ for(var fw = window, fi = 0; fw && fi < 5; fi++){ if(fw.BOHEMIA_FEED && fw.BOHEMIA_FEED.push){ fw.BOHEMIA_FEED.push({ who: '@thecrew', txt: r.words, kind: 'mine', draft: true }); break; } if(fw.parent === fw) break; fw = fw.parent; } }catch(e){}   /* the phone's feed, in the map's page */
   shelf(); openB('hall', r.words);
 }
 /* what the gate reads (gates/the_shelter_line_gate.js): the line here, who stands at the post, the hall opened as a tap on it opens it */
-window.__SHELTER = { here: function(){ SHELTER.at = 0; return shelterHere(); }, bats: function(){ return bats(); }, post: function(){ try{ return folkList().filter(function(p){ return p.post; }).map(function(p){ return { rid: p.rid, look: p.look, x: p.x, y: p.y }; }); }catch(e){ return []; } },
+window.__SHELTER = { here: function(){ SHELTER.at = 0; return shelterHere(); }, all: function(){ SHELTER.at = 0; SHELTER.everyAt = 0; return shelterAll(); }, town: function(){ return shelterTown(); }, bats: function(){ return bats(); }, post: function(){ try{ return folkList().filter(function(p){ return p.post; }).map(function(p){ return { rid: p.rid, look: p.look, x: p.x, y: p.y }; }); }catch(e){ return []; } },
   hall: function(){ openB('hall'); return true; }, tapPost: function(rid){ var p = null; try{ p = folkList().filter(function(q){ return q.post && String(q.rid) === String(rid); })[0]; }catch(e){} if(!p) return false; openB('hall'); var hc = document.querySelector('#sbody .shelf[data-id="' + p.rid + '"]'); if(hc){ hc.classList.add('picked'); try{ hc.scrollIntoView({block:'nearest'}); }catch(e){} if(!hc.classList.contains('open')){ var f = hc.querySelector('.rface'); if(f) f.click(); } } return !!hc; } };
 /* ==== end __THE_SHELTER_LINE__ ==== */
 /* ---------- A MOUTH WITH A FACE ---------- */
@@ -8803,7 +8819,7 @@ function openB(k, line){
         if(hb){ hb.disabled = true; hb.textContent = ''; var hs = document.createElement('span'); hs.textContent = 'HIRED'; hb.appendChild(hs); hb.setAttribute('aria-label', r.name + ' is with you'); } }
       acts.appendChild(hc); }); }
     else if(men.length){ var wt = document.createElement('div'); wt.className = 'gridh'; wt.textContent = 'LOOKING THEM OVER...'; acts.appendChild(wt); }
-    try{ shelterCards(acts); }catch(e){}   /* CREW TWO (rule 670(c)(f)): the men he let go, waiting in this town's line */
+    try{ shelterCards(acts); }catch(e){}   /* CREW TWO (rule 670(c)(f)): the men he let go, waiting; CREW THREE (670(g)): in any town's line */
     if(RT.length){
       var hs = document.createElement('div'); hs.className = 'gridh retinueh'; hs.textContent = 'THEY WOULD TRAVEL WITH YOU   ' + retinueSlotWords(); acts.appendChild(hs);
       teachLine(acts, 'retinue', 'retinuegrow'); teachRetinue();   /* CREW TWO (rule 670(a)): the camp's places are its own, a full company says nothing here */   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635): how the places grow; his man's line when they are all taken (one line at a time: a full company is the real wall, its line first) */

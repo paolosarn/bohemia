@@ -20,12 +20,18 @@
        fault, gone, where } }
    A man the road or the bill walked (why 'road', 'deserted') is not in any line: he left on his own.
      BohemiaShelter.claim(town, day)       the men with no town yet stand in this town's line (the fault's men: fresh, from today)
-     BohemiaShelter.here(town, day)        the men in this town's line now: { key, name, look, level, nights, owes, thin, fresh, says }
+     BohemiaShelter.here(town, day)        the men in this town's line now: { key, name, look, level, nights, owes, thin, fresh, says, town }
+     BohemiaShelter.all(day, town)         EVERY man still waiting, in any town's line (CREW THREE 12/16, rule 670(g), ask row 1320; Paolo
+                                           12/16: 'At any settlement i dont remember the settlement i kicked them nearby idk'): the same
+                                           rows, each with .town (whose line he stands in) and .here (that town is this one); this town's
+                                           men first, then the man closest to leaving. Any hall lists them; takeBack works from any hall
      BohemiaShelter.owes(row, day)         what he owes the shelter (first_night + per_night a night; 0 for the fault's)
      BohemiaShelter.thin(row, day)         { hp, fatigue }: what the nights took off him (negative), 0 for the fault's
-     BohemiaShelter.takeBack(name, day)    out of the let-go list, into the hired, his whole record riding in the hired row (def.climb):
-                                           { def, owes, thin, name } or null
+     BohemiaShelter.takeBack(name, day, from)  out of the let-go list, into the hired, his whole record riding in the hired row
+                                           (def.climb): { def, owes, thin, name, town, far, words } or null. from = the town whose hall
+                                           sent for him; another town's man: the keeper sent word, the same price (670(g))
      BohemiaShelter.night(day)             the men whose nights ran out leave; [{ name, town, line }] for the feed, once each
+     BohemiaShelter.townSay(key, how)      a town's key as he reads it ('up' the map plate's CHURCH, 'the' in a sentence), one namer
      BohemiaShelter.rules()                the numbers and words (records/target/bb/shelter_line.json), these copies until it lands
    Words are attempts, draft:true. */
 (function (root) {
@@ -33,13 +39,14 @@
   var WK = 'bohemia.walked.v1', HK = 'bohemia.hired.v1', FA = 'bohemia.fight.after.v1';
   /* the copies until the file lands (THE SHELTER LINE gate holds them equal to records/target/bb/shelter_line.json) */
   var R = { owe: { first_night: 2, per_night: 2 }, hunger: { per_night: { hp: 1, fatigue: 1 }, most: 6 }, gone_after_nights: 10, fault_window_days: 20,
-    words: { head: 'AT THE SHELTER', sub: 'LEVEL {level}  ·  {nights}', nights_one: 'ONE NIGHT AT THE SHELTER', nights_many: '{n} NIGHTS AT THE SHELTER',
-      nights_none: 'JUST GOT HERE', owes: 'Owes the shelter {owes}.', owes_none: 'Owes nobody.', thin: 'Thinner: health {hp}, endurance {fatigue}.',
+    words: { head: 'AT THE SHELTER', sub: 'LEVEL {level}  ·  {nights}  ·  {town}', nights_one: 'ONE NIGHT', nights_many: '{n} NIGHTS',
+      nights_none: 'FIRST NIGHT', where_here: 'HERE', owes: 'Owes the shelter {owes}.', owes_none: 'Owes nobody.', thin: 'Thinner: health {hp}, endurance {fatigue}.',
       take: 'Take back', says: "Cot by the door at the shelter, one bowl a day. I owe them {owes}. Square it and I'm yours again, boss.",
       says_first: "I owe the shelter for one night, {owes}. Square it and I'm back.", says_fresh: "Somebody tapped the wrong name, boss. I've been waiting right here. Nobody owes nobody.",
-      back: '{name} is back with you.', back_paid: '{name} is back with you. You paid the shelter {owes}.', full: 'No room: your company is full.',
+      back: '{name} is back with you.', back_paid: '{name} is back with you. You paid the shelter {owes}.',
+      back_far: 'I sent word to {town}. {name} is back with you.', back_far_paid: 'I sent word to {town}. {name} is back with you. You paid the shelter {owes}.', full: 'No room: your company is full.',
       short: '{name} owes the shelter {owes}. You have {have}.',
-      walks_to: '{He} walks to the shelter at {town}. Find {him} in the line by its hall.', walks_off: "{He} walks to the nearest town's shelter. Find {him} in the line by its hall.",
+      walks_to: '{He} walks to the shelter at {town}. Any town\'s hall can send for {him}.', walks_off: "{He} walks to the nearest town's shelter. Any town's hall can send for {him}.",
       gone: ['{name} left the line at {town}. Somebody saw {him} sign on with a salvage crew going north.', '{name} left the line at {town}. {He} took a seat on a bus out to Barstow and never wrote.',
         '{name} left the line at {town}. They found {him} under the overpass the next morning.'], feed_gone: '{line}' } };
   var READY = { file: false };
@@ -65,6 +72,14 @@
   function key(n) { try { if (root.BohemiaHireLock && root.BohemiaHireLock.key) return root.BohemiaHireLock.key(n); } catch (e) {} return up(n); }
   function fill(t, o) { return String(t || '').replace(/\{(\w+)\}/g, function (m, k) { return o && o[k] != null ? String(o[k]) : m; }); }
   function rows() { var w = ls(WK, []); return Array.isArray(w) ? w : []; }
+  /* A TOWN AS HE READS IT (670(g)): the town is its outfit's seat and the map's plate says its key in capitals (CHURCH, CARTEL); one
+     namer for every key (CUSTOM ONE's BohemiaHome.sayFaction: his own slot is his company, never 'Custom'). how 'up' for the card's
+     plate-like line, 'the' inside a sentence ('the Church'; his own place by its name) */
+  function townSay(k, how) {
+    var s = String(k == null ? '' : k), H = root.BohemiaHome;
+    try { if (s && H && H.sayFaction) { var t = H.sayFaction(s, { how: how === 'up' ? 'up' : null }), mine = H.isMine && H.isMine(s); return how === 'the' && !mine ? 'the ' + t : t; } } catch (e) {}
+    return how === 'up' ? s.toUpperCase() : how === 'the' ? 'the ' + s : s;
+  }
   /* only a man HE let go waits in a line: the crew screen's let-go (why 'let go', or none: every let-go before this file) */
   function his(w) { return !!(w && w.name && w.dismissed && (w.why == null || w.why === 'let go')); }
   function nights(w, day) { var s = w && w.line && w.line.since; return s == null ? 0 : Math.max(0, (day | 0) - (s | 0)); }
@@ -116,14 +131,22 @@
   }
   function bat(n) { try { var M = root.BohemiaMoneyWords; if (M && M.bat) return M.bat(n); } catch (e) {} return n + (n === 1 ? ' battery' : ' batteries'); }
   function says(w, day) { var W = R.words, o = owes(w, day); if (w.line && w.line.fresh) return W.says_fresh; return fill(nights(w, day) < 1 ? W.says_first : W.says, { owes: bat(o) }); }
+  function card(w, day, town) {
+    var W = R.words, n = nights(w, day), t = thin(w, day);
+    return { key: 'back:' + key(w.name), name: String(w.name), look: w.look || (w.kept && w.kept.look) || (w.hiredRow && w.hiredRow.look) || null, level: levelOf(w), nights: n,
+      nightsWord: n < 1 ? W.nights_none : n === 1 ? W.nights_one : fill(W.nights_many, { n: n }), owes: owes(w, day), thin: t, fresh: !!(w.line && w.line.fresh),
+      fault: !!(w.line && w.line.fault), says: says(w, day), sex: sexOf(w), left: Math.max(0, (R.gone_after_nights | 0) - n),
+      town: String(w.line.town), here: town != null && up(w.line.town) === up(town) };
+  }
   function here(town, day) {
-    day = day | 0; var W = R.words;
-    return rows().filter(function (w) { return waiting(w, day) && up(w.line.town) === up(town); }).map(function (w) {
-      var n = nights(w, day), t = thin(w, day);
-      return { key: 'back:' + key(w.name), name: String(w.name), look: w.look || (w.kept && w.kept.look) || (w.hiredRow && w.hiredRow.look) || null, level: levelOf(w), nights: n,
-        nightsWord: n < 1 ? W.nights_none : n === 1 ? W.nights_one : fill(W.nights_many, { n: n }), owes: owes(w, day), thin: t, fresh: !!(w.line && w.line.fresh),
-        fault: !!(w.line && w.line.fault), says: says(w, day), sex: sexOf(w), left: Math.max(0, (R.gone_after_nights | 0) - n) };
-    });
+    day = day | 0;
+    return rows().filter(function (w) { return waiting(w, day) && up(w.line.town) === up(town); }).map(function (w) { return card(w, day, town); });
+  }
+  /* ANY HALL (670(g)): every man still waiting, whichever town's line he stands in; this town's first, then the man closest to leaving */
+  function all(day, town) {
+    day = day | 0;
+    var out = rows().filter(function (w) { return waiting(w, day); }).map(function (w) { return card(w, day, town); });
+    return out.map(function (x, i) { return [x, i]; }).sort(function (a, b) { return (b[0].here - a[0].here) || (a[0].left - b[0].left) || (a[1] - b[1]); }).map(function (p) { return p[0]; });
   }
   /* his hire again: his hire's row, his crew-screen record riding in it (the crew screen lays it on when the climb has none of him) */
   function rebuild(w, day, t) {
@@ -145,7 +168,7 @@
     def.hired = true;
     return def;
   }
-  function takeBack(name, day) {
+  function takeBack(name, day, from) {
     day = day | 0; var w = rows(), k = key(name), i = -1;
     w.forEach(function (r, j) { if (i < 0 && waiting(r, day) && key(r.name) === k) i = j; });
     if (i < 0) return null;
@@ -155,7 +178,9 @@
     h = h.filter(function (x) { return !(x && x.name && key(x.name) === k); }); h.push(def); put(HK, h);
     try { root.__SHELTER_BACK = { name: def.name, owes: o, thin: t, day: day, n: ((root.__SHELTER_BACK && root.__SHELTER_BACK.n) | 0) + 1 }; } catch (e) {}
     try { if (root.dispatchEvent && root.CustomEvent) root.dispatchEvent(new root.CustomEvent('bohemia:company', { detail: { what: 'back', name: def.name } })); } catch (e) {}
-    return { def: def, owes: o, thin: t, name: def.name, fresh: !!(r.line && r.line.fresh), words: fill(o ? R.words.back_paid : R.words.back, { name: def.name, owes: bat(o) }) };
+    var town = String((r.line && r.line.town) || ''), far = from != null && !!town && up(town) !== up(from), W = R.words;   /* another town's man: the keeper sent word (670(g)) */
+    var said = far ? fill(o ? W.back_far_paid : W.back_far, { name: def.name, owes: bat(o), town: townSay(town, 'the') }) : fill(o ? W.back_paid : W.back, { name: def.name, owes: bat(o) });
+    return { def: def, owes: o, thin: t, name: def.name, town: town, far: far, fresh: !!(r.line && r.line.fresh), words: said };
   }
   function seedOf(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; return h; }
   /* the men whose nights ran out leave the line; each said once, where he went */
@@ -164,7 +189,7 @@
     w.forEach(function (r) {
       if (!his(r) || !r.line || !r.line.town || r.line.gone) return;
       if (nights(r, day) <= (R.gone_after_nights | 0)) return;
-      var line = fill(G.length ? G[seedOf(r.name + ':' + r.line.town) % G.length] : '{name} left the line at {town}.', Object.assign({ name: r.name, town: r.line.town }, pron(r)));
+      var line = fill(G.length ? G[seedOf(r.name + ':' + r.line.town) % G.length] : '{name} left the line at {town}.', Object.assign({ name: r.name, town: townSay(r.line.town, 'the') }, pron(r)));   /* 'at the Church', never the bare key (670(g)) */
       r.line.gone = day; r.line.where = line; out.push({ name: r.name, town: r.line.town, line: line });
     });
     if (out.length) put(WK, w);
@@ -178,7 +203,7 @@
     return fallback | 0;
   }
   function rules() { return R; }
-  var API = { mateLevel: mateLevel, today: today, claim: claim, here: here, owes: owes, thin: thin, takeBack: takeBack, night: night, rules: rules, nights: nights, lastFight: lastFight, READY: READY, words: function () { return R.words; }, fill: fill };
+  var API = { mateLevel: mateLevel, today: today, claim: claim, here: here, all: all, townSay: townSay, owes: owes, thin: thin, takeBack: takeBack, night: night, rules: rules, nights: nights, lastFight: lastFight, READY: READY, words: function () { return R.words; }, fill: fill };
   root.BohemiaShelter = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : this);
