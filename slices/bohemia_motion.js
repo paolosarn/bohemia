@@ -664,7 +664,13 @@
         var sd = cw.LOOP.frame.contentDocument, pn = sd && sd.getElementById('pname');
         if (!pn) return true;
         var a = norm(pn.textContent), b = norm(name);
-        return !b || a === b || a.indexOf(b) >= 0 || b.indexOf(a) >= 0;
+        if (!(!b || a === b || a.indexOf(b) >= 0 || b.indexOf(a) >= 0)) return false;
+        /* __THE_GLASS_S_RATE__ (SMOOTH TWO 12/15, rule 662(f)(g)): MEASURED (his late save, a phone and the laptop, the glass recorded): the
+           name was up 0.6 to 1 s before the town's picture was drawn, so the plate gave way to a dark screen and the town came in after
+           it. Ready is the town DRAWN: its name and its picture on its glass (the settlement's picIn). window.__GLASS_BLANK = the old way. */
+        var sw = cw.LOOP.frame.contentWindow, SB = sw && sw.BohemiaSettlement;
+        if (!W.__GLASS_BLANK && SB && SB.picIn && !(sw.S && sw.S.camp)) return !!SB.picIn();
+        return true;
       } catch (e) { return true; }
     };
   }
@@ -712,7 +718,7 @@
   /* a real move of a whole screen becomes the engine's open or close */
   function popReal(o) {
     var P = W.BohemiaPop, done = function (sk, row) { if (o.onLand) { try { o.onLand(sk, row); } catch (e) {} } };
-    if (o.dir !== 'out') return P.open({ id: o.id, el: o.el, ready: o.ready, waitMs: o.waitMs, waitFirst: o.id === 'spoils', onEnd: done });   /* the fight's end waits on the board for its page, then pops (no tap to answer) */
+    if (o.dir !== 'out') return P.open({ id: o.id, el: o.el, ready: o.ready, waitMs: o.waitMs, waitFirst: o.id === 'spoils' || !!o.waitFirst, onEnd: done });   /* SMOOTH TWO: a sheet unpacking its pictures waits unseen, never as a plate */   /* the fight's end waits on the board for its page, then pops (no tap to answer) */
     var w = null, mv = P.close({ id: o.id, el: o.el, held: true, keep: o.keep, onEnd: function (sk, row) { try { if (w && w.cancel) w.cancel(); } catch (e) {} done(sk, row); } });
     if (mv && o.with) { try { w = o.with({ holds: [0, 0, 0], ts: 0, t1: (mv.plan && mv.plan.ms) || 250 }); } catch (e) {} }
     if (!mv) done(true, null);
@@ -2129,6 +2135,17 @@
   /* ---- THE TOWN'S SHEET (RUN TWO's settlement screen): a building's sheet grows out of the building he tapped and goes back into it;
      a page he turns inside it (the board to a job, a job to the board) grows out of the line he tapped; the shop's man strip out of
      the slot he tapped ---- */
+  /* __THE_GLASS_S_RATE__ (SMOOTH TWO 12/15, VAMILY rule 662(g), ask row 1228: 'decode() before the move, never during it'): every picture
+     in a sheet (the goods' icons, the faces) is asked to unpack (img.decode, off the page's thread where the browser can) the moment the
+     sheet is laid, and the sheet moves when they are in, or after capMs at most (a tap never waits on a slow picture), so no icon pops in
+     while the sheet slides. window.__GLASS_COLD = the sheet moves at once. */
+  function unpackedFirst(el, capMs) {
+    if (W.__GLASS_COLD) return null;
+    var t0 = performance.now(), left = 0, done = false;
+    try { var ims = el.querySelectorAll('img'); for (var i = 0; i < ims.length; i++) { var im = ims[i]; if (!im.getAttribute('src') || typeof im.decode !== 'function') continue; left++; im.decode().then(function () { if (--left <= 0) done = true; }, function () { if (--left <= 0) done = true; }); } } catch (e) {}
+    if (!left) return null;
+    return function () { return done || performance.now() - t0 > capMs; };
+  }
   function sheetSig(body) {
     var out = [];
     for (var c = body.firstElementChild; c; c = c.nextElementSibling) { if (c.id === 'shopfaces' || (c.classList && c.classList.contains('fstrip'))) continue; out.push(c.tagName + '.' + (typeof c.className === 'string' ? c.className : '')); }
@@ -2160,7 +2177,7 @@
       if (on) {
         st.k = s && (s.open || s.sheetFor); st.sig = sheetSig(body); st.strip = doc.getElementById('shopfaces');
         var tp = recentTap(1500), from = signOf(st.k) || (tp && !tp.inSheet ? tp.box : null); st.from = from;
-        realMorph({ id: 'sheet', kind: 'piece', el: sh, dir: 'in', from: from });
+        realMorph({ id: 'sheet', kind: 'piece', el: sh, dir: 'in', from: from, ready: unpackedFirst(sh, 160), waitMs: 400, waitFirst: true });   /* SMOOTH TWO __THE_GLASS_S_RATE__: its pictures unpacked before it moves */
       } else {
         var to = signOf(st.k) || st.from;
         realMorph({ id: 'sheet', kind: 'piece', el: sh, dir: 'out', to: to, rivets: false, with: fadeSigns(false) });

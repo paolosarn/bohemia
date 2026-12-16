@@ -11095,7 +11095,10 @@ function tickVet(now) {
   /* THE DOWN DO NOT TALK (COMBAT [the loss is understood], rule 143(d), Paolo 10/24: 'people died but they were still
      speaking'): the moment the man saying it is down, dead or gone, his line goes with him, mid-word */
   const sp = FIGHT.byId(V.who); if (!sp || !FIGHT.onField(sp)) { voiceStop(sp); vetSkip(); return; }
-  const beat = beatMs(), slot = Math.floor((now - V.t) / (beat / 6)), n = Math.min(V.line.length, slot * TYPE_PER_BEAT / 6);
+  /* __THE_GLASS_S_RATE__ (SMOOTH TWO 12/15, VAMILY rule 662(f), ask row 1227: 'from the way texts loads on screen'): the line types on
+     a letter at a time at the glass's rate (the same 24 a beat), never four letters every sixth of a beat; his mouth still works on the
+     slots. window.__GLASS_STEPS = the old four-at-a-time. */
+  const beat = beatMs(), slot = Math.floor((now - V.t) / (beat / 6)), n = Math.min(V.line.length, window.__GLASS_STEPS ? slot * TYPE_PER_BEAT / 6 : Math.floor((now - V.t) * TYPE_PER_BEAT / beat));
   const ln = document.getElementById('vetline'); if (ln.textContent.length !== n) ln.textContent = V.line.slice(0, n);
   const typing = n < V.line.length;
   document.getElementById('vetface').style.transform = typing && slot % 2 ? 'translateY(-2px) rotate(-1.2deg)' : '';   /* his mouth works on the slots */
@@ -11372,7 +11375,7 @@ function tickWhy(now) {
   const Y = UI.why; if (!Y) return;
   const sp = FIGHT.byId(Y.who); if (!sp || !FIGHT.onField(sp)) { voiceStop(sp); whyHide(); return; }   /* the down do not talk (143(d)) */
   /* the song's own beat, never the fight's speed: at 4x the sentence is still up long enough to read */
-  const beat = songBeat(), slot = Math.max(0, Math.floor((now - Y.t) / (beat / 6))), n = Math.min(Y.line.length, slot * TYPE_PER_BEAT / 6);
+  const beat = songBeat(), slot = Math.max(0, Math.floor((now - Y.t) / (beat / 6))), n = Math.min(Y.line.length, window.__GLASS_STEPS ? slot * TYPE_PER_BEAT / 6 : Math.max(0, Math.floor((now - Y.t) * TYPE_PER_BEAT / beat)));   /* SMOOTH TWO __THE_GLASS_S_RATE__: a letter at a time */
   const ln = document.getElementById('whyline'); if (ln.textContent.length !== n) ln.textContent = Y.line.slice(0, n);
   const typing = n < Y.line.length;
   /* __THE_WHY_IS_A_TAPE__: the still holds (bible R3, R6); his mouth no longer bobs the picture */

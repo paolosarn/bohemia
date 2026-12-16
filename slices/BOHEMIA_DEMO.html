@@ -35,6 +35,7 @@
      out of the phone's glass and back into it, on the music's eighth, under half a second, the tape's tracking band (slices/bohemia_phone_pop.js) -->
 <script src="bohemia_phone_pop.js"></script>
 <script src="bohemia_motion.js"></script>
+<script src="bohemia_glass_rate.js"></script>  <!-- __THE_GLASS_S_RATE__ (SMOOTH TWO 12/15, VAMILY rule 662(f)(g), ask rows 1227, 1228): every move between two things at the glass's rate, the counters roll, the next screen ready before the move -->
 <script src="bohemia_fight_drone.js"></script>  <!-- THE COORDINATOR 12/13 (VAMILY rule 641, ask row 1148): THE FIGHT'S OWN LOADING SCREEN, THE LAST POLICE DRONE: the zoom into a fight dies -->
 <script src="bohemia_frame_meter.js"></script>  <!-- PLUMBER 4 (rule 400(a)): THE FRAME METER, every screen, off and invisible unless switched on (Shift+F, or BohemiaFrameMeter.show()) -->
 <!-- UI 4 [nothing pops, voices clear, tooltips] (rule 324, rule 316's tooltip note; asks 322, 312): every pop-up comes in and
@@ -517,7 +518,7 @@ button.opt.on{ border-color:var(--acc); color:var(--acc); }
 }
 </script>
 <script id="demo-flag-early">window.__BOHEMIA_DEMO_BUILD = true;</script>
-<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"b890468bc6ccad5a",raw:null,wait:[],at:0,end:function(){}};</script>
+<script id="demo-cast-early">window.__DEMO_CAST={state:"none",key:"023e052d4dcc9f7b",raw:null,wait:[],at:0,end:function(){}};</script>
 <style id="demo-cut">
 /* THE DEMO HAS NO TAB BAR. #app is a flex column of #tabs then
    #stage{flex:1}, so hiding the bar hands the game the whole screen.
@@ -1626,7 +1627,7 @@ var BOH_FRONT_LOGO_B64 = "iVBORw0KGgoAAAANSUhEUgAAAZAAAACCCAIAAADntAm/AADrU0lEQV
        silent with every source check still green. The gate caught it.) -->
   <div id="standalonenote" style="display:none;position:absolute;left:14px;right:14px;bottom:34px;
        font:11px ui-monospace,monospace;color:#8d7c5e;letter-spacing:1px;line-height:1.5;text-align:center"></div>
-  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/16c - A SHOT IS FELT</div>
+  <div id="buildstamp" style="position:absolute;bottom:10px;left:0;right:0;text-align:center;font:10px ui-monospace,monospace;color:#6a5a3e;letter-spacing:2px">DEMO - BUILD 12/16e - THE CUT IS A FEW RECTANGLES</div>
   <!-- THIS TAG CLOSES THE FRONT SPLASH. IT IS ON ITS OWN LINE ON PURPOSE.
        Twice on 8/2 a lane updating the build stamp above ate it, which nested
        the whole app inside the splash - so tapping the splash hid the splash

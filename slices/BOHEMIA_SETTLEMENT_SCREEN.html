@@ -7127,7 +7127,7 @@ var TOWN_LET_GO = false;
    67 MB of them alive on the map. Hidden and holding one again, it is let go again on its next look */
 function townHolds(){
   if(!S.camp && (PIC.day || PIC.night)) return true;
-  for(var u in TOWN_IMS) if(TOWN_IMS[u] && !(S.camp && (TOWN_IMS[u] === PIC.day || TOWN_IMS[u] === PIC.night))) return true;
+  for(var u in TOWN_IMS) if(TOWN_IMS[u] && TOWN_IMS[u] !== WARM.im && !(S.camp && (TOWN_IMS[u] === PIC.day || TOWN_IMS[u] === PIC.night))) return true;   /* SMOOTH TWO: the town his walk goes to is warm on purpose (__THE_TOWN_IS_WARM_BEFORE_THE_DOOR__) */
   for(var h in HF.IM) return true;
   for(var f in HIRE_IMS) return true;
   try{ if(window.BohemiaIdles && BohemiaIdles.holds && BohemiaIdles.holds()) return true; }catch(e){}   /* PLUMBER 15: a sheet asked after the let go (a late open) */
@@ -7148,6 +7148,7 @@ function townLetGo(){
      lets go of its address, a canvas is emptied (a camp's own pictures, handed in by its board, are the camp's to let go).
      window.__TOWN_LETS_GO_UNFREED = true: the old way (forgotten, IDLE_DUSK kept), TWO FIGHTS AND TEN TOWNS' plant P3 */
   var OLD = !!window.__TOWN_LETS_GO_UNFREED, LG = OLD ? null : window.BohemiaLetGo, keep = S.camp ? [PIC.day, PIC.night] : [];
+  if(WARM.im) keep = keep.concat([WARM.im]);   /* SMOOTH TWO __THE_TOWN_IS_WARM_BEFORE_THE_DOOR__: the one picture warmed for the town he walks to stays (it has its own let go) */
   if(LG){ LG.all(HIRE_IMS); LG.all(TOWN_IMS, keep); LG.picture(LEAD.im); LG.canvas(LEAD.dusk); LG.all(HF.IM); LG.all(IDLE_DUSK); if(!S.camp){ LG.picture(PIC.day); LG.picture(PIC.night); } }
   if(!OLD && window.BohemiaSheets){ BohemiaSheets.releaseAll(HIRE_IMS); BohemiaSheets.release(LEAD.im); if(BohemiaSheets.isPacked(LEAD.dusk)) BohemiaSheets.release(LEAD.dusk); }   /* __THE_SHEET_SHIPS_ONCE__: the fight sheets are handles (their atlas, or the dusk's) */
   if(!OLD){ IDLE_DUSK = {}; cv.width = 0; cv.height = 0; if(FW_OFF){ FW_OFF.width = 0; FW_OFF.height = 0; } }   /* BOWL THREE: the scrap canvas under the deck too */   /* its own glass too: 10 MB at the phone's pixels, held under every fight (laid again when it shows, loop) */
@@ -7155,6 +7156,7 @@ function townLetGo(){
     for(var da in DEAD.ims){ if(LG) LG.picture(DEAD.ims[da]); } DEAD.ims = {}; }   /* WORLD 26: the shut shops' undressed fronts, asked again in the next town */
   HIRE_IMS = {}; HIRE.figs = [];
   TOWN_IMS = {};   /* __THE_TOWNS_WIRED_TALL_AND_WIDE__: the other shape's pictures (the one on screen stays in PIC) */
+  if(WARM.im && WARM.url) TOWN_IMS[WARM.url] = WARM.im;   /* SMOOTH TWO: the warm picture kept where the door will ask for it */
   LEAD.im = null; LEAD.dusk = null;   /* __THE_WALK_UP__: his sheet too */
   try{ if(window.BohemiaIdles && BohemiaIdles.release) BohemiaIdles.release(); }catch(e){}
   try{ if(window.BohemiaRigBodies && BohemiaRigBodies.release) BohemiaRigBodies.release(); }catch(e){}
@@ -7167,6 +7169,34 @@ function townLetGo(){
   HF.IM = {};
   window.__TOWN_LET_GO = (window.__TOWN_LET_GO | 0) + 1;
 }
+/* ==== __THE_TOWN_IS_WARM_BEFORE_THE_DOOR__ (SMOOTH TWO 12/15, VAMILY rule 662(g), ask row 1228: 'a transition never waits on the
+   glass: the next screen's pictures are ready (fetched and unpacked ahead, off the main thread) before the move starts'). MEASURED (his
+   late save, a phone, a town he walks to): the town's picture (3260 x 1092, about 14 MB unpacked) was asked when the door opened and was
+   on the glass 1.0 to 1.3 s after, so the door's plate held and the town came in dark. NOW the town his walk is going to (the top's
+   BohemiaGlass reads the map's TRAVEL.town) has its picture in this light and this shape asked while he walks, and unpacked off the
+   page's thread (townBm, PLUMBER 16's bitmap), so the door opens on a drawn town. One town at a time; what the last town left is let go
+   first; a warm picture he does not go in to is let go after two minutes or at the next warm. window.__GLASS_COLD = nothing ahead. ==== */
+var WARM = { name: null, url: null, im: null, at: 0, n: 0, gone: 0, timer: null };
+function townWarm(name, tier){
+  if(window.__GLASS_COLD || !TOWNS || !TWALK || !name || !townHidden()) return false;
+  var T = TOWNS[name]; if(!T || (tier && T.tier && T.tier !== tier)) return false;
+  var sh = townShape(), c = T[sh];
+  if(sh === 'tall'){ var sd = 'right'; try{ var cf = JSON.parse(localStorage.getItem('bohemia.phone.v1') || 'null'); if(cf && cf.side === 'left') sd = 'left'; }catch(e){}
+    var cs = T['tall_' + sd]; if(cs && cs.px && cs.src && townOk(cs)) c = cs; }   /* townComp's own pick, for a town not open yet */
+  if(!c || !c.px || !c.src || !townOk(c)) return false;
+  var url = 'settlement_ground_towns/' + (view.night ? (c.night_src || c.src) : c.src);
+  if(WARM.url === url && WARM.im) return true;
+  townWarmLetGo();
+  try{ if(window.BohemiaSettlement && BohemiaSettlement.letGo) BohemiaSettlement.letGo(); }catch(e){}   /* what the last town left goes first */
+  var im = townIm(url); WARM.name = name; WARM.url = url; WARM.im = im; WARM.at = performance.now(); WARM.n++;
+  var bm = function(){ try{ townBm(im); }catch(e){} };   /* unpacked off the page's thread (createImageBitmap) */
+  if(im.complete && im.naturalWidth) bm(); else im.addEventListener('load', bm, { once: true });
+  clearTimeout(WARM.timer); WARM.timer = setTimeout(function(){ if(townHidden()) townWarmLetGo(); }, 120000);
+  return true;
+}
+function townWarmLetGo(){ var im = WARM.im; clearTimeout(WARM.timer); WARM.im = null; WARM.url = null; WARM.name = null; if(!im || !townHidden()) return;
+  for(var u in TOWN_IMS){ if(TOWN_IMS[u] === im) delete TOWN_IMS[u]; } if(window.BohemiaLetGo) BohemiaLetGo.picture(im); WARM.gone++; }
+/* ==== end __THE_TOWN_IS_WARM_BEFORE_THE_DOOR__ ==== */
 /* ==== __THE_TOWN_RESTS_UNDER_ITS_SHEET__ (UI FIVE 11/26, VAMILY rule 480(c), the pattern of SCAVENGE 2's rest above). MEASURED (the
    demo, a phone 390 x 844, the CPU slowed four times, the GPU drawing the canvases): with a shop open upright the town drew at about 10
    frames a second, and the biggest single thing on the page's thread was this screen's own picture (its people's shadows and bodies,
@@ -7238,6 +7268,12 @@ function loop(){
   if(TOWN_LET_GO && VAR && !S.camp && !PIC.day){ try{ pickVariant(true); }catch(e){} }   /* shown again with no new open: its picture asked again */
   if(TOWN_LET_GO && !cv.width){ try{ layout(); }catch(e){} }   /* PLUMBER 13: its glass, emptied while hidden, laid again */
   TOWN_LET_GO = false;
+  /* __THE_GLASS_S_RATE__ (SMOOTH TWO 12/15, VAMILY rule 662(f)(g), ask row 1228: 'STORE TRANSITIONS AND UI TRANSITIONS CHOPPY ASF').
+     MEASURED (his late save, a phone, a shop's sheet opening): the sheet's move drew 5 frames in 330 ms, this screen drawing its crowd
+     under it every frame (draw 124 ms of the 700 ms after his tap). A screen moving over the town (a building's sheet, the crew, the
+     settings) owns the frame: the town holds the picture it has for the move (under a third of a second, never past 0.9 s) and draws
+     again the frame it lands. The town coming in never holds itself. window.__GLASS_SHARES = the old way (top's BohemiaGlass.quiet). */
+  try{ var __G = window.top && window.top.BohemiaGlass; if(__G && __G.quiet('town')){ window.__TOWN_HELD_FOR_A_MOVE = (window.__TOWN_HELD_FOR_A_MOVE | 0) + 1; requestAnimationFrame(loop); return; } }catch(e){}
   /* __THE_TOWN_RESTS_UNDER_THE_GAME__ (SCAVENGE 2 11/10, rules 400 and 444(c)): while the scavenge game is on the glass this screen is
      under its cover (opaque, the whole glass), so nothing it draws is seen, and it was drawing every frame all the same. MEASURED on the
      demo, a phone, a block played: this page's draw was the biggest thing on the page's thread (its fill 16% of all time, the thread 6%
@@ -9414,7 +9450,8 @@ window.BohemiaSettlement = {restock:function(){ restock(); }, dark:function(){ r
   _price:function(it){ return {sell:it ? sellBack(it) : null, stall:it && (it.kind === 'meat' || it.trade) ? sellBack(it) : null, ctx:gearCtx(S.open), clock:shopClockNow(), words:shopClockWords(), file:STALLP}; },   /* ECONOMY SIX (rules 503, 504(a)): what the town charges and pays, and its clock, for the gate. ECONOMY ELEVEN (rule 544): the stall pays for meat and goods only, gear null */
   _valley:function(good){ var r = stallRowOf(good), p = r ? stallPrice(r) : null; return {card:stallValley(good), word:p ? p.word : null, buy:p ? p.buy : null, day:p ? p.day : null}; },   /* ECONOMY FOUR __THE_VALLEY_AT_THE_STALL__: what the valley does to this stall's line, for the gate */
   _hall:function(){ openB('hall'); return S.open === 'hall'; },
-  _where:function(k){ return where(k); }, _hide:function(){ hide(); }, _covered:function(){ return (VAR && VAR.coveredBoxes) || {}; },   /* WORLD 29: a place another's picture covers */   /* WORLD 24: a door on the glass and the sheet put away, for the gate's real finger */
+  _where:function(k){ return where(k); }, _hide:function(){ hide(); },
+  warm:function(name, tier){ return townWarm(name, tier); }, _warm:function(){ var im = WARM.im; return {name:WARM.name, url:WARM.url, n:WARM.n, gone:WARM.gone, ready:!!(im && im._bm && im._bm.width), loaded:!!(im && im.complete && im.naturalWidth), asked:!!(im && im._bmAsk), failed:!!(im && im._bmFail), ms:im ? Math.round(performance.now() - WARM.at) : null}; },   /* SMOOTH TWO __THE_TOWN_IS_WARM_BEFORE_THE_DOOR__ */ _covered:function(){ return (VAR && VAR.coveredBoxes) || {}; },   /* WORLD 29: a place another's picture covers */   /* WORLD 24: a door on the glass and the sheet put away, for the gate's real finger */
   _darkAt:function(k){ var b = VAR && VAR.closedBoxes && VAR.closedBoxes[k]; if(!b) return null; var rc = document.getElementById('cv').getBoundingClientRect(); pan((b[0]+b[2])/2); panY((b[1]+b[3])/2);
     for(var j = 0; j < 25; j++){ var fx = [.5, .3, .7, .2, .8][j % 5], fy = [.45, .3, .6, .2, .75][Math.floor(j / 5)], x = view.ox + (b[0] + (b[2]-b[0])*fx)*view.s, y = view.oy + (b[1] + (b[3]-b[1])*fy)*view.s;
       if(inPad(x, y) || spotAt(x, y) || peopleAt(x, y).some(function(p){ return p.keeper || onBody(p, x, y); })) continue; return {x: rc.left + x, y: rc.top + y}; }   /* a spot of its front with nobody's body and no sign on it */
@@ -9494,6 +9531,15 @@ try{ window.BohemiaSettlement._wideTwo = function(){
 
 window.addEventListener('message', function(e){
   var d = e.data || {};
+  /* __THE_GLASS_S_RATE__ (SMOOTH TWO 12/15, VAMILY rule 662(f)(g), ask row 1228). MEASURED (his late save, a phone, a town's door): the
+     door's plate started 370 to 410 ms after the door, because this screen's whole build (open: the shelves, the people, the board) ran
+     before the glass's next frame. A town coming in through the door's plate is built two frames later, once the plate is moving on the
+     compositor (where the page's own work cannot stop it); never past 120 ms. A camp, and a town with no door playing, as before.
+     window.__GLASS_SHARES = built at once. */
+  if(d.type==='BOHEMIA_SETTLEMENT_OPEN' && !d.camp && !d.__glassLater && !window.__GLASS_SHARES){ var __G2 = null; try{ __G2 = window.top && window.top.BohemiaGlass; }catch(_e){}
+    var __door = false; try{ __door = !!(__G2 && __G2.moves().some(function(m){ return m.id === 'town' && m.dir === 'in'; })); }catch(_e){}
+    if(__door){ var __d2 = Object.assign({}, d, {__glassLater: true}), __fired = false, __go = function(){ if(__fired) return; __fired = true; window.__TOWN_BUILT_AFTER_THE_DOOR = (window.__TOWN_BUILT_AFTER_THE_DOOR | 0) + 1; open(Object.assign({}, __d2, {arrival: __d2.arrival !== false && !__d2.camp})); try{ if(window.frameElement && townHidden()) townHiddenArm(); }catch(_e){} };
+      requestAnimationFrame(function(){ requestAnimationFrame(__go); }); setTimeout(__go, 120); return; } }
   if(d.type==='BOHEMIA_SETTLEMENT_OPEN'){ open(Object.assign({}, d, {arrival: d.arrival !== false && !d.camp}));
     /* PLUMBER 15 12/4: an open that lands while the town is already hidden (he left before this page was ready: the first town after
        two fights on a slowed phone; the map's let go found no page to call) is watched like any hidden town: its pictures let go */

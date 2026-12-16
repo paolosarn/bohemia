@@ -2865,7 +2865,12 @@
      to the rest; out of a tick (a press, a gate) it reads afresh */
   var TICKREAD = { on: false, L: null, s: null };
   function mapRead(L) { if (!L) return null; if (TICKREAD.on && TICKREAD.L === L && TICKREAD.s) return TICKREAD.s; var s = L.state(); if (TICKREAD.on) { TICKREAD.L = L; TICKREAD.s = s; } return s; }
-  function tick() { TICKREAD.on = true; TICKREAD.L = null; TICKREAD.s = null; try { tickOnce(); } finally { TICKREAD.on = false; TICKREAD.L = null; TICKREAD.s = null; } }
+  /* __THE_GLASS_S_RATE__ (SMOOTH TWO 12/15, VAMILY rule 662(f), ask row 1228): MEASURED (his late save, a phone, a shop's sheet opening
+     in a town): this tick (every 200 ms) read the map's state, and in a town that deals the town's whole board again (townRound, 120 to
+     180 ms here), inside the move. A screen moving (the top's BohemiaGlass.quiet) owns the frame: the tick waits for it to land (never
+     past 0.9 s), then reads once. window.__GLASS_SHARES = the old way. */
+  function glassHeld() { try { var G = window.top && window.top.BohemiaGlass; return !!(G && G.quiet('phone')); } catch (e) { return false; } }
+  function tick() { if (glassHeld()) { window.__PHONE_HELD_FOR_A_MOVE = (window.__PHONE_HELD_FOR_A_MOVE | 0) + 1; return; } TICKREAD.on = true; TICKREAD.L = null; TICKREAD.s = null; try { tickOnce(); } finally { TICKREAD.on = false; TICKREAD.L = null; TICKREAD.s = null; } }
   function tickOnce() {
     var on = false, scr = null;
     try { scr = whichScreen(); on = !!scr; } catch (e) { on = false; scr = null; }

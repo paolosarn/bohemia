@@ -24486,7 +24486,21 @@ function townPlateNews(name){ try { return townNewSince(name) || []; } catch (_e
    came in since his last visit (what his map's plate said as he walked in: LOOP.arrived, taken before the visit is written down) or when
    the board holds work he has not read, else the time to the next; the note says how many jobs are up, or, run out, when the next comes;
    a padlock where a big place's bosses' work waits for his name (the board's own CLOUT needs). The words are the held finger's. Draft. */
+/* __THE_GLASS_S_RATE__ (SMOOTH TWO 12/15, VAMILY rule 662(f), ask rows 1227, 1228). MEASURED (his late save, a town, a phone; a CPU
+   profile of a shop's sheet opening): the town's round was read seven times a second (the phone's tick five, the bar's lamp twice), and
+   every read deals the town's whole board again (BohemiaBoardShelf.pick, the crisis's traits, the valley's places): 120 to 180 ms of
+   the 700 ms after his tap, 1.1 s of the 4.4 s after a town's door. The round only changes when the day, the hour, what he holds or has
+   done, or what he walked in to changes: it is read once for those and kept up to a second. window.__GLASS_SHARES = every read deals. */
+var TOWN_ROUND_MEMO = { k: null, v: null, at: 0, made: 0, kept: 0 };
 function townRound(name){
+  if (window.__GLASS_SHARES) return townRound0(name);
+  var k = null; try { k = name + '|' + loopDay() + '|' + Math.floor((+T.min || 0) / 5) + '|' + (LOOP.held || []).map(function(h){ return h && h.id; }).join(',') + '|' + (LOOP.doneIds || []).length + '|' + (LOOP.arrived ? LOOP.arrived.name + ':' + (LOOP.arrived.news || []).join(',') : ''); } catch (_e) { k = null; }
+  if (k == null) return townRound0(name);
+  var t = performance.now(), M = TOWN_ROUND_MEMO;
+  if (M.k === k && t - M.at < 1000) { M.kept++; return M.v; }
+  M.v = townRound0(name); M.k = k; M.at = t; M.made++; return M.v;
+}
+function townRound0(name){
   var F = TOWN_CLOCK.data, C = window.BohemiaTownClock, SH = window.BohemiaBoardShelf; if (!F || !C || !name) return null;
   var d = loopDay(), tier = (typeof mapTierOf === 'function' && mapTierOf(name)) || 'camp', A = (LOOP.arrived && LOOP.arrived.name === name) ? LOOP.arrived.news : [];
   var days = function (k) { var nx = C.next(F, k, name, d); return nx != null ? Math.max(1, nx - d) : null; };   /* the refill's own next day (BohemiaTownClock.next) */
@@ -28862,7 +28876,25 @@ function mapDepthCcKey(R, X0, Y0, W, H, dpr){
   return R.d + '|' + R.cx + '|' + R.cy + '|' + f3(X0 - ox) + '|' + f3(Y0 - oy) + '|' + f3(X0 - Math.floor(X0)) + '|' + f3(Y0 - Math.floor(Y0)) + '|' + f3(W) + '|' + f3(H) + '|' + dpr + '|' + TW + '|' + TH + '|' + MAP_DEPTH.eps
     + '|' + mapDepthIdOf(VBC.dep) + ':' + (VBC.S || VB_CS) + ':' + VBC.P + ':' + (VBC.PAD != null ? VBC.PAD : VB_CPAD) + '|' + ts;
 }
-function mapDepthCcPut(k, v){ var C = MAP_DEPTH_CC; C.m.set(k, v); if (C.m.size > C.max) C.m.delete(C.m.keys().next().value); }
+function mapDepthCcPut(k, v){ var C = MAP_DEPTH_CC; C.m.set(k, v); if (C.m.size > C.max) C.m.delete(C.m.keys().next().value); return v; }
+/* __THE_CUT_IS_A_FEW_RECTANGLES__ (SPEED ONE 12/16, the same ask rows): MEASURED (his late save, the laptop on the GPU path, 8 s of a walk):
+   100 to 500 men drawn in depth a frame, about half of them cut, and the cut was a clip of one rectangle a covered ROW of each run: a man
+   half behind a tower is thirty rectangles or more, built and clipped on every frame (clip 744 ms, the shadow's fill under it 631, restore
+   337 of 8 s). The rows a building's edge covers alike are one rectangle: consecutive rows with the same run are merged, so the clip is a
+   handful of rectangles covering exactly the same cells (the same pixels cut), kept with his cover when it is kept.
+   window.__CUT_ROW_BY_ROW: the old way. Returns [x0, y0, x1, y1] in cells, the ends exclusive. */
+function mapDepthRuns(CC, cw, ch){
+  var out = [], open = null;
+  for (var ry = 0; ry < ch; ry++) {
+    var cur = null;
+    for (var rx0 = 0; rx0 < cw; rx0++) { if (!CC[ry * cw + rx0]) continue; var rx1 = rx0; while (rx1 + 1 < cw && CC[ry * cw + rx1 + 1]) rx1++;
+      var k = rx0 * 65536 + rx1, o = open && open[k];
+      if (o && o[3] === ry) o[3] = ry + 1; else { o = [rx0 + (window.__CUT_PLANT_SHIFT ? 1 : 0), ry, rx1 + 1, ry + 1]; out.push(o); }   /* __CUT_PLANT_SHIFT: a gate's plant, a cut one cell short */
+      (cur || (cur = {}))[k] = o; rx0 = rx1; }
+    open = cur;
+  }
+  return out;
+}
 /* ==== /__A_MAN_S_COVER_IS_READ_ONCE__ ==== */
 function mapDepthBlit(draw, x, y, w, h, noGhost){
   if (MAP_DEPTH.one) { draw(); return 0; }   /* __A_CART_IS_NEVER_PUSHED_BY_NOBODY__: a piece of a thing already being cut as one (a cart and its men) */
@@ -28901,7 +28933,7 @@ function mapDepthBlit(draw, x, y, w, h, noGhost){
     for (var cy = 0; cy < ch; cy++) {
       if ((iy + cy * st + st / 2) / dpr <= yCut) { for (var cx0 = 0; cx0 < cw; cx0++) CC[cy * cw + cx0] = 0; MAP_DEPTH.rowsOpen = (MAP_DEPTH.rowsOpen | 0) + 1; continue; }
       nc += mapDepthCoversRow(ix, st, dpr, cw, (iy + cy * st + st / 2) / dpr, R, CC, cy * cw); }
-    if (ccK) mapDepthCcPut(ccK, { cc: CC.slice(0, cw * ch), nc: nc });
+    if (ccK) ccV = mapDepthCcPut(ccK, { cc: CC.slice(0, cw * ch), nc: nc });
   }
   var you = MAP_DEPTH.youDrawing === true;
   /* WHERE A READ-BACK IS SLOW (a GPU draws this canvas: every phone; measured on this box with the GPU on, 300 ms a frame for his
@@ -28921,9 +28953,16 @@ function mapDepthBlit(draw, x, y, w, h, noGhost){
     var core2 = null;
     try {
       g.setTransform(1, 0, 0, 1, 0, 0); g.beginPath(); g.rect(ix, iy, iw, ih);
-      for (var ry = 0; ry < ch; ry++) { var y0 = iy + ry * st, hh = Math.min(ih, (ry + 1) * st) - ry * st;
-        for (var rx0 = 0; rx0 < cw; rx0++) { if (!CC[ry * cw + rx0]) continue; var rx1 = rx0; while (rx1 + 1 < cw && CC[ry * cw + rx1 + 1]) rx1++;
-          g.rect(ix + rx0 * st, y0, Math.min(iw, (rx1 + 1) * st) - rx0 * st, hh); rx0 = rx1; } }
+      if (window.__CUT_ROW_BY_ROW) {
+        for (var ry = 0; ry < ch; ry++) { var y0 = iy + ry * st, hh = Math.min(ih, (ry + 1) * st) - ry * st;
+          for (var rx0 = 0; rx0 < cw; rx0++) { if (!CC[ry * cw + rx0]) continue; var rx1 = rx0; while (rx1 + 1 < cw && CC[ry * cw + rx1 + 1]) rx1++;
+            g.rect(ix + rx0 * st, y0, Math.min(iw, (rx1 + 1) * st) - rx0 * st, hh); rx0 = rx1; } }
+      } else {   /* __THE_CUT_IS_A_FEW_RECTANGLES__: the same cells, rows alike merged (kept with his cover) */
+        var RU = ccV && ccV.cc === CC && !window.__CUT_PLANT_SHIFT ? (ccV.runs || (ccV.runs = mapDepthRuns(CC, cw, ch))) : mapDepthRuns(CC, cw, ch);
+        for (var rq = 0; rq < RU.length; rq++) { var q4 = RU[rq], qy0 = q4[1] * st, qx0 = q4[0] * st;
+          g.rect(ix + qx0, iy + qy0, Math.min(iw, q4[2] * st) - qx0, Math.min(ih, q4[3] * st) - qy0); }
+        MAP_DEPTH_CC.rects = (MAP_DEPTH_CC.rects | 0) + RU.length;
+      }
       g.clip('evenodd');
       g.setTransform(m.a, m.b, m.c, m.d, m.e, m.f); g.imageSmoothingEnabled = false;
       core2 = window.MAP_DEPTH_CORE = [];

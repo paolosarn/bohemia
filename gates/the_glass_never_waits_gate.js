@@ -21,6 +21,9 @@
         of the covers asked are kept answers (the page's own work a frame printed beside it: 30.7 ms before, about 18 after)
      D2 THE SAME ANSWERS: with the checker's switch (window.__DEPTH_CC_VERIFY) every kept cover is read again where it is used over a
         dozen drags: none differs; and with every kept answer spoiled on purpose the same check catches them (bad > 0)
+     D3 THE CUT IS A FEW RECTANGLES (__THE_CUT_IS_A_FEW_RECTANGLES__): on the same moment, the slow-read way, the glass with the cut's
+        rows merged equals the glass cut row by row (window.__CUT_ROW_BY_ROW, the old way) on every trial where neither way moves by
+        itself; a cut planted one cell short (window.__CUT_PLANT_SHIFT) differs: the check sees a wrong cut
      F1 THE FIGHT WAS REACHED on both: his men and theirs on the board, AUTO on
      F2 THE FIGHT NEVER WAITS ON A PICTURE (both): the page's pixel reads in 10 s at most LIMIT.reads_ms in all, none over LIMIT.read_max
      F3 THE FIGHT'S LONGEST TASK at most LIMIT.fight_task (laptop) and LIMIT.fight_task_phone (phone, 4x)
@@ -59,7 +62,22 @@ const PROBE = async (name, d, when) => {
       const honest = run();
       MAP_DEPTH_CC.m.forEach(v => { if (v.cc) { for (let q = 0; q < v.cc.length; q++) v.cc[q] ^= 1; v.nc = -1; } else v.open = !v.open; });   /* the plant: every kept answer wrong */
       const spoiled = run(); MAP_DEPTH_CC.m.clear();
-      return { honest, spoiled }; } catch (e) { return { err: String(e).slice(0, 120) }; } }).catch(e => ({ err: String(e).slice(0, 120) }));
+      /* the cut as a few rectangles against the cut row by row, on the same moment (the clock held), the slow-read way (where the cut is
+         a clip: every phone): five draws a trial, row / row / merged / merged / row; a trial whose own two row draws or two merged draws
+         differ is the scene moving (another layer), not read; then a cut planted one cell short must differ */
+      const cv = document.getElementById('cv') || document.querySelector('canvas'), W0 = cv.width, H0 = cv.height;
+      const snap = () => { const c = document.createElement('canvas'); c.width = W0; c.height = H0; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(cv, 0, 0); return x.getImageData(0, 0, W0, H0).data; };
+      const dd = (x, y) => { let n = 0; for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) n++; return n; };
+      const trial = (plant) => { const T = performance.now, T0 = T.call(performance); performance.now = () => T0; const slow = MAP_DEPTH.readSlow; MAP_DEPTH.readSlow = true;
+        try { const E = (row) => { window.__CUT_ROW_BY_ROW = row; window.__CUT_PLANT_SHIFT = plant && !row; render(); return snap(); };
+          const e1 = E(true), e2 = E(true), c1 = E(false), c2 = E(false), e3 = E(true);
+          return { clean: dd(e1, e2) === 0 && dd(c1, c2) === 0, diff: dd(e2, c1) + dd(c2, e3) };
+        } finally { performance.now = T; MAP_DEPTH.readSlow = slow; window.__CUT_ROW_BY_ROW = false; window.__CUT_PLANT_SHIFT = false; } };
+      const cut = { clean: 0, diff: 0, rects: 0 }, planted = { clean: 0, diff: 0 };
+      for (let i = 0; i < 3; i++) { const r = trial(false); if (r.clean) { cut.clean++; cut.diff += r.diff; } panX += 19; panY -= 7; clampPan(); }
+      cut.rects = MAP_DEPTH_CC.rects | 0;
+      for (let i = 0; i < 2; i++) { const r = trial(true); if (r.clean) { planted.clean++; planted.diff += r.diff; } panX -= 13; panY += 5; clampPan(); }
+      return { honest, spoiled, cut, planted }; } catch (e) { return { err: String(e).slice(0, 120) }; } }).catch(e => ({ err: String(e).slice(0, 120) }));
   }
   return { plans: plans && { planned: plans.planned, dropped: plans.dropped | 0, slices: plans.slices | 0, waiting: plans.waiting, fightWaited: plans.fightWaited | 0 }, board, cc, verify };
 };
@@ -86,6 +104,8 @@ const say = (s) => s ? s.name + ': longest ' + s.longest + ' ms, ' + s.long + ' 
     JSON.stringify(ccOf(lp)) + '; ' + say(lp));
   ok('D2 THE SAME ANSWERS: every kept cover, read again where it is used over a dozen drags, is the same; and the kept answers spoiled on purpose are caught', !!vf && !vf.err && vf.honest.verified > 50 && vf.honest.bad === 0 && vf.spoiled.verified > 50 && vf.spoiled.bad > 0,
     JSON.stringify(vf));
+  ok('D3 THE CUT IS A FEW RECTANGLES, THE SAME PIXELS: the glass with the cut merged equals the cut row by row on every still trial; a cut planted one cell short differs',
+    !!vf && !vf.err && vf.cut && vf.cut.clean >= 1 && vf.cut.diff === 0 && vf.cut.rects > 0 && vf.planted && vf.planted.clean >= 1 && vf.planted.diff > 0, JSON.stringify(vf && { cut: vf.cut, planted: vf.planted, err: vf.err }));
   ok('F1 THE FIGHT WAS REACHED (his men and theirs on the board)', !!lf && lf.men && lf.men.mine > 0 && lf.men.theirs > 0 && (!P || (!!pf && pf.men && pf.men.mine > 0 && pf.men.theirs > 0)), say(lf) + (P ? ' | ' + say(pf) : ''));
   const readsOk = (s) => !!s && !!s.reads && s.reads.ms <= LIMIT.reads_ms && s.reads.max <= LIMIT.read_max;
   ok('F2 THE FIGHT NEVER WAITS ON A PICTURE: pixel reads at most ' + LIMIT.reads_ms + ' ms in 10 s, none over ' + LIMIT.read_max + ' ms', readsOk(lf) && (!P || readsOk(pf)),
