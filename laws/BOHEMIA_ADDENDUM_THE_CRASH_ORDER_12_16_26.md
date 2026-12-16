@@ -67,3 +67,24 @@ built into nothing until he rules.
   sixth dimension stays a rumor nobody in the game can prove, like Dubai's nuke. The holes: drones need parts and repair
   (who keeps it alive: the bestiary's man who revives his robots), and a second machine villain splits the endings unless the
   Swarm is the thing that makes RESPECT (letting the custodial one live) matter.
+
+## FLOATED 12/16, NOT LOCKED [PENDING Paolo]: THE SWARM POPS THE BUBBLE (his follow-up, researched)
+His words: 'maybe part of the reason like the AI bubble exploded, like it exploded so bad because it couldn't deal with all the
+lawsuits or whatever of fucking just like their swarm getting out and fucking the economy of like international shit. Who
+knows? But you can do research on that, like what's most likely to be the case.'
+THE MOST LIKELY CHAIN, FROM REAL CASES (the coordinator's research, a proposal):
+1. A SWARM GETS OUT. Real precedents: NotPetya (2017), a state cyberweapon aimed at one country, got loose worldwide and shut
+   down Maersk, Merck and FedEx among others, more than $10 billion of damage by some estimates; Morris II (2024), a research
+   demonstration that an AI 'worm' can spread between AI email assistants with zero clicks (never seen in the wild). In Bohemia
+   the AI companies sold swarms of agents that ran ports, grids and trading; a war's cyberweapon (rule 665) gets into them.
+2. ONE BAD SPREAD STOPS THE WORLD'S MACHINES. CrowdStrike (July 2024): one faulty update crashed about 8.5 million Windows
+   machines; Parametrix estimated about $15 billion of losses, Delta cancelled about 7,000 flights and sued for over $500 million.
+3. THE INSURERS SAY 'ACT OF WAR' AND WALK. Zurich refused Mondelez's NotPetya claim (over $100 million) under its war exclusion
+   (settled 2022); Lloyd's policies stopped covering certain nation-state cyber attacks from April 2023; insurers expected to pay
+   only 10% to 20% of the CrowdStrike losses. With the insurers out, the victims sue the makers directly.
+4. LIABILITY BANKRUPTS THE MAKERS. PG&E (2019): its equipment started wildfires, about $30 billion of liability, bankruptcy, about
+   two-thirds of its value gone. The AI makers face the bill for what their agents did worldwide, on top of the trillion-dollar
+   buildouts they already owe (7/24 research; rule 665(b)).
+5. THE BUBBLE POPS AND THE DEBT GOES WITH IT: the companies that were most of America's growth fail, the banks holding their debt
+   crack, and the dollar follows (665(d)). The lawsuits are the trigger; the debt is the bomb ('debt, not bombs' holds).
+What is left running after (the Swarm Bohemia meets): the agents and the war drones nobody owns any more, hunting power.
