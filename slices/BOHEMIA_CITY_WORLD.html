@@ -48584,7 +48584,7 @@ function vistaOpen(){
      close was not enough; the answer has to hold WHILE the vista is up. Stashed
      and put back, same as the marker. __THE_VALLEY_IS_A_PLACE__ */
   VISTA={ returnTo:{hx:hx, hy:hy, mode:MODE, cx:city.x, cy:city.y,
-                    home:HOME, homeKey:HOME_KEY}, at:o,
+                    home:WALK_HOME, homeKey:HOME_KEY}, at:o,
           card:vistaCard(f.survey), survey:f.survey };
   MODE='city'; city.x=f.cx; city.y=f.cy; panX=0;
   /* LIFT THE HORIZON. Dead-centring the look-at left a third of the frame as
@@ -48615,7 +48615,7 @@ function vistaClose(){
   const el=document.getElementById('vistaCard'); if(el) el.remove();
   hx=r.hx; hy=r.hy; MODE=r.mode;
   if(typeof r.cx==='number'){ city.x=r.cx; city.y=r.cy; }   /* __THE_VALLEY_IS_A_PLACE__ */
-  if(r.homeKey){ HOME=r.home; HOME_KEY=r.homeKey; }        /* __THE_VALLEY_IS_A_PLACE__ */
+  if(r.homeKey){ WALK_HOME=r.home; HOME_KEY=r.homeKey; }        /* __THE_VALLEY_IS_A_PLACE__ */
   TW=18; TH=9;                                   /* the view's own default zoom */
   render();
   return true;
@@ -50989,6 +50989,9 @@ function citySnapshot(){
     /* __THE_SAVE_REMEMBERS__ (RUN 10/24, rule 141(c)): THE MAP'S OWN GAME. The jobs he holds (where each one waits, its pay,
        its crew), the jobs done and the ones finished (the phone leaves them off), and last night's bill were in memory only,
        so a reload gave back the morning with no job on the map */
+    /* HOME DAYS ONE __HIS_PLACE_RIDES_THE_SAVE__ (ask row 1309): his place rides the save the day rides, so no older save can come back
+       over a newer place (GOING UP 47 DAYS on a 2-day rank) */
+    home:(function(){ try{ return homeForSave(); }catch(_e){ return null; } })(),
     run:(function(){ try{ return { held: LOOP.held, done: LOOP.done | 0, doneIds: LOOP.doneIds || [], bill: BILL.last || null, nights: window.__BILL_NIGHTS | 0,
       back: (MEET_BACK.list || []).filter(function(b){ return b && b.away; }).slice(-40), quiet: (typeof RETREAT_QUIET !== 'undefined' ? RETREAT_QUIET.till | 0 : 0) }; }catch(_e){ return null; } })() };   /* __EVERYONE_IN_THE_FIGHT_HOLDS__: the quiet half day too */   /* __A_RETREAT_GETS_HIM_AWAY__: who he got away from, across a reload */
 }
@@ -51114,7 +51117,7 @@ var SAVE_SIG = '';
 function saveSig(){
   try{ return [(typeof DAY !== 'undefined' ? DAY.day : 0), (typeof DAY !== 'undefined' ? Math.floor((DAY.min | 0) / 30) : 0), city.x, city.y, loopBats(),
     LOOP.held.map(function(j){ return j.id; }).join(','), LOOP.done, crewCount(), (localStorage.getItem('bohemia.hired.v1') || '').length,
-    (localStorage.getItem(CREW_WALKED_KEY) || '').length].join('|'); }catch(_e){ return ''; }
+    (localStorage.getItem(CREW_WALKED_KEY) || '').length, (typeof HOME !== 'undefined' && HOME && HOME.rev) | 0].join('|'); }catch(_e){ return ''; }   /* HOME DAYS ONE __HIS_PLACE_RIDES_THE_SAVE__: a change to his place moves the save */
 }
 function saveNow(why){
   if(typeof RESTORE_ANSWERED === 'undefined' || !RESTORE_ANSWERED) return false;
@@ -53828,7 +53831,10 @@ function showReckoning(){
    that he never woke up at home. `var` is hoisted and initialised to undefined, so
    earlier code can touch these safely. A silent catch around a TDZ error is a bug
    that looks exactly like a feature quietly not working, which is what it did. */
-var HOME=null, HOME_KEY=null, LANDED=null;
+/* HOME DAYS ONE 12/16 (ask row 1309): the walk's house is WALK_HOME. It was a second top-level HOME, the same name as his place's record
+   (__HOME_BASE__'s HOME, below), so homeFind() (phoneState asks it on the map) wrote a house over his place: MEASURED from his late save,
+   HOME.rec and HOME.key gone after one phoneState(), his place read as never planted and saved under the key 'undefined'. */
+var WALK_HOME=null, HOME_KEY=null, LANDED=null;
 /* __LOOKING_IS_NOT_TRAVELLING__: the tile he was standing on when he last left the walked
    world. var, not let, for the same temporal-dead-zone reason as HOME above --
    swapMode is defined earlier in the file than this line. */
@@ -53867,7 +53873,7 @@ function homeFind(){
   const _pcx=_lcell?_lcell[0]:((MODE==='human')?((hx/FN)|0):city.x);
   const _pcy=_lcell?_lcell[1]:((MODE==='human')?((hy/FN)|0):city.y);
   const key=seed+':'+_pcx+','+_pcy;
-  if(HOME_KEY===key) return HOME;
+  if(HOME_KEY===key) return WALK_HOME;
   const bx=_pcx*FN, by=_pcy*FN;
   /* ANCHORED ON WHERE HE LANDS, NOT ON THE CENTRE OF THE CELL. Measured 8/11:
      centre-of-cell put HOME 55 cells north of the drop-in, so his own house was
@@ -53913,8 +53919,8 @@ function homeFind(){
        everything else asks. */
     if(isDoorCell(c))door=[x,y];
   }
-  HOME={x:f.x,y:f.y,w:f.w,h:f.h,door:door,cell:{x:city.x,y:city.y}};
-  return HOME;
+  WALK_HOME={x:f.x,y:f.y,w:f.w,h:f.h,door:door,cell:{x:city.x,y:city.y}};
+  return WALK_HOME;
 }
 /* the cell you STAND on to be at your front door: one south of the door if that is
    walkable, else any walkable neighbour of the footprint. */
@@ -56790,6 +56796,9 @@ function applyRestore(st){
              && st.daycast.day === DAY.day) CT_DAYCAST = st.daycast; }catch(_e){}
     try{ updQline(); }catch(_e){}
     if(DAY.phase==='ended')try{ showReckoning(); }catch(_e){} }
+  /* HOME DAYS ONE __HIS_PLACE_RIDES_THE_SAVE__: his place comes back with the day it was saved on (a save from before this carries none:
+     its own key stands, mended once the restore has answered) */
+  if(st.home){ try{ if(typeof homeAdopt==='function') homeAdopt(st.home); else window.__HOME_FROM_SAVE = st.home; }catch(_e){} }   /* before his place's code is up: held, adopted at its first read */
   city.x=st.cx; city.y=st.cy;
   /* __THE_SAVE_REMEMBERS__: the map's own game comes back with him */
   if(st.run){ try{ if(Array.isArray(st.run.held)) LOOP.held = st.run.held.filter(function(j){ return j && j.id && j.target; }).slice(0, LOOP_MAX);
@@ -56841,10 +56850,10 @@ window.addEventListener('message',ev=>{ const d=ev&&ev.data;
     try{ updHud(); render(); }catch(_e){}
   }
   if(d&&d.bohemiaCityRestore){ applyRestore(d.bohemiaCityRestore);
-    /* __THE_CITY_ASKS_FOR_ITS_SAVE__ */ RESTORE_ANSWERED=true; try{ bootWake(); }catch(_e){} }
+    /* __THE_CITY_ASKS_FOR_ITS_SAVE__ */ RESTORE_ANSWERED=true; try{ homeMendNow('restore'); }catch(_e){} try{ bootWake(); }catch(_e){} }   /* HOME DAYS ONE: the clock is the game's now; his place is put inside it */
   if(d&&d.bohemiaCityRestoreNone){ RESTORE_ANSWERED=true;   /* __THE_CITY_ASKS_FOR_ITS_SAVE__ --
     "you have no save" IS an answer, and it is the one that starts a new game. */
-    try{ bootWake(); }catch(_e){} }
+    try{ homeMendNow('no save'); }catch(_e){} try{ bootWake(); }catch(_e){} }
   if(d&&d.bohemiaCitySaveInfo){ const el=document.getElementById('sv-mode'); if(el)el.textContent=d.bohemiaCitySaveInfo.mode; }
 });
 document.getElementById('savebtn').addEventListener('click',()=>{
@@ -57089,7 +57098,7 @@ document.getElementById('reroll').addEventListener('click',()=>{
      drop-in ... indistinguishable from not having one."
      Three variables, cleared at the ONE place the world is replaced. The next
      drop-in writes LANDED, and homeFind then finds the house in front of him. */
-  LANDED=null; HOME=null; HOME_KEY=null;   /* __REROLL_REHOMES__ */
+  LANDED=null; WALK_HOME=null; HOME_KEY=null;   /* __REROLL_REHOMES__ */
   MODE='city'; chunkCache.clear(); metaCache.clear(); __subCache.clear();               // new seed = new world, drop the stream
   if(UNDERV){ UNDERV=false; ub.classList.remove('on'); }            // reroll always returns to surface
   updHud(); render();
@@ -74342,20 +74351,43 @@ window.BOHEMIA_SKIN = (function(){
    (f) THE BOSSES' PRIZES: what BohemiaBosses says his kills handed him stands at his place (read only; never BOSSES' files).
    (g) THE TOWN SCREEN is told it is his place (a BOHEMIA_HOME message after the open): the desk in its BUILD door.
    Words are attempts, draft:true. ==== */
-var HOME = { rec: null, data: null, bill: null, key: 'bohemia.home.v1', said: {}, cache: null, seatCache: null };
+var HOME = { rec: null, data: null, bill: null, key: 'bohemia.home.v1', said: {}, cache: null, seatCache: null, rev: 0, fromSave: (window.__HOME_FROM_SAVE || null) };
 function homeSeed(){ try { return (typeof WORLD_SEED !== 'undefined' && WORLD_SEED) ? String(WORLD_SEED) : String(om.seed); } catch (_e) { return null; } }
 function homeRec(){
   var sd = homeSeed(); if (sd == null || !window.BohemiaHome) return null;
   if (HOME.rec && HOME.rec.seed === sd) return HOME.rec;
+  if (HOME.fromSave && String(HOME.fromSave.seed) === sd && homeAdopt(HOME.fromSave)) return HOME.rec;   /* HOME DAYS ONE: the save's place, held until the engine loaded */
   var t = null; try { t = localStorage.getItem(HOME.key); } catch (_e) {}
   HOME.rec = BohemiaHome.load(t, sd);
+  try { homeMendRec(HOME.rec, 'read'); } catch (_e) {}   /* HOME DAYS ONE: a place read after the clock is the game's is mended at once */
   /* __THE_CORK_BOARD_IS_DEAD__ (HOME BASE 2 11/21, rule 466(b), his NO: 'This looks like shit get this AI slop out of my fucking face'):
      a board a save put up before the kill comes down; what he did stays in his place's memory (deeds) */
   try { if (HOME.rec && HOME.rec.places) HOME.rec.places = HOME.rec.places.filter(function(p){ return p && p.id !== 'board'; }); } catch (_e) {}
   return HOME.rec;
 }
-function homeSave(){ try { if (HOME.rec) localStorage.setItem(HOME.key, BohemiaHome.save(HOME.rec)); } catch (_e) {} }
-try { fetch('../records/target/bb/home_base.json').then(function(r){ return r.json(); }).then(function(d){ HOME.data = d; BohemiaHome.setData(d); }).catch(function(){});
+function homeSave(){ HOME.rev = (HOME.rev | 0) + 1; try { if (HOME.rec) localStorage.setItem(HOME.key, BohemiaHome.save(HOME.rec)); } catch (_e) {} }
+/* ==== HOME DAYS ONE 12/16 __HIS_PLACE_RIDES_THE_SAVE__ (ask row 1309; Paolo 12/16, his place's garden card: '47 days for garden bed?';
+   records/BOHEMIA_HOME_DAYS_ONE_THE_47_DAY_GARDEN_12_16_26.md). MEASURED on the demo: his place lived in its own key and the day clock
+   in the one save, so whatever brought an older save of the game back (an old tab of the game writing its day-3 save over the day-48
+   game, reproduced; the same class as __THE_PEOPLE_RIDE_THE_SAVE__) left the place's day-48 rank standing over a day-3 clock: THE BEDS,
+   2 days, read GOING UP 47 DAYS. NOW the place rides the one save the day rides (citySnapshot's home), comes back with it (applyRestore
+   adopts it), and its own key is a mirror; every change to the place moves the save (saveSig reads HOME.rev). Once the clock holds the
+   game's real day (the restore answered), BohemiaHome.mend puts any timer that runs ahead of it back inside its own length, silently:
+   the repair for a record already broken on his phone. window.__HOME_RIDES_ALONE: the way it was (the gate's planted red). ==== */
+function homeForSave(){ try { if (window.__HOME_RIDES_ALONE) return null; var r = HOME.rec, sd = homeSeed(); return (r && sd != null && r.seed === sd) ? r : null; } catch (_e) { return null; } }
+function homeAdopt(h){ if (window.__HOME_RIDES_ALONE || !h || typeof h !== 'object') return false;
+  if (!window.BohemiaHome) { HOME.fromSave = h; return false; }
+  var sd = homeSeed(); if (sd == null || String(h.seed) !== sd) return false;
+  HOME.rec = BohemiaHome.load(JSON.stringify(h), sd); HOME.fromSave = null; HOME.cache = null; HOME.seatCache = null;
+  try { if (HOME.rec && HOME.rec.places) HOME.rec.places = HOME.rec.places.filter(function(p){ return p && p.id !== 'board'; }); } catch (_e) {}   /* __THE_CORK_BOARD_IS_DEAD__ */
+  homeSave(); window.__HOME_ADOPTED = { seed: sd, day: homeDay(), at: Date.now() }; try { homeMendRec(HOME.rec, 'from the save'); } catch (_e) {} return true; }
+function homeMendRec(r, why){ if (!r || window.__HOME_NO_MEND || typeof RESTORE_ANSWERED === 'undefined' || !RESTORE_ANSWERED || !window.BohemiaHome || !BohemiaHome.mend) return null;
+  var moved = BohemiaHome.mend(r, homeDay());
+  if (moved.length) { homeSave(); HOME.cache = null; window.__HOME_MENDED = (window.__HOME_MENDED || []).concat([{ why: why || null, day: homeDay(), moved: moved }]).slice(-8); }
+  return moved; }
+function homeMendNow(why){ if (typeof RESTORE_ANSWERED === 'undefined' || !RESTORE_ANSWERED) return null; var r = homeRec(); return r ? homeMendRec(r, why) : null; }
+/* ==== /__HIS_PLACE_RIDES_THE_SAVE__ ==== */
+try { fetch('../records/target/bb/home_base.json').then(function(r){ return r.json(); }).then(function(d){ HOME.data = d; BohemiaHome.setData(d); try { homeMendNow('the rank table'); } catch (_e) {} }).catch(function(){});   /* HOME DAYS ONE: a rank's length is known now */
       fetch('../records/target/bb/nightly_bill.json').then(function(r){ return r.json(); }).then(function(d){ HOME.bill = d; }).catch(function(){}); } catch (_e) {}
 function homeMine(){ try { return BohemiaBetween.mine(); } catch (_e) { return 'Custom'; } }
 function homeAct(){ try { return (window.BohemiaActs && BohemiaActs.current) ? (BohemiaActs.current() | 0 || 1) : 1; } catch (_e) { return 1; } }

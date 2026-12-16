@@ -1,0 +1,97 @@
+{
+ "profile": "phone_landscape",
+ "setup": {
+  "at": [
+   50,
+   46
+  ],
+  "day": 52,
+  "up": {
+   "ok": true,
+   "cost": 100,
+   "to": 2,
+   "ready": 54,
+   "name": "THE BEDS"
+  },
+  "key": {
+   "rank": 1,
+   "up": {
+    "to": 2,
+    "day": 99,
+    "paid": 100,
+    "at": 97
+   }
+  }
+ },
+ "opened": {
+  "day": 52,
+  "garden": {
+   "id": "garden",
+   "rank": 1,
+   "max": 3,
+   "name": "GARDEN BED",
+   "of": "build",
+   "eff": {
+    "more": {}
+   },
+   "up": {
+    "to": 2,
+    "day": 54,
+    "left": 2,
+    "name": "THE BEDS"
+   },
+   "next": {
+    "rank": 2,
+    "cost": 100,
+    "days": 2,
+    "name": "THE BEDS",
+    "eff": {
+     "more": {
+      "food": 1
+     }
+    },
+    "line": "+1 FOOD A DAY"
+   },
+   "stands": true
+  },
+  "mended": [
+   {
+    "why": "the rank table",
+    "day": 52,
+    "moved": [
+     {
+      "what": "rank garden paid",
+      "was": 97,
+      "now": 52
+     },
+     {
+      "what": "rank garden ready",
+      "was": 99,
+      "now": 54
+     }
+    ]
+   }
+  ]
+ },
+ "card": {
+  "say": "DESIGarden bed, rank I. +1 food and water a day, more when somebody works it.",
+  "rows": [
+   "THE BEDSGOING UP · 2 DAYS",
+   "CLEAR 7it comes down, nothing back",
+   "MOVE",
+   "PAINT",
+   "SIGN"
+  ]
+ },
+ "key": "h6",
+ "homeObj": {
+  "before": {
+   "key": "bohemia.home.v1",
+   "rec": true
+  },
+  "after": {
+   "key": "bohemia.home.v1",
+   "rec": true
+  }
+ }
+}

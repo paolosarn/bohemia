@@ -12488,6 +12488,16 @@ GATES = [
      "frames; S1 the same pixels (every face both ways, a worker atlas against the page's: 0 bytes); B1 the same brain (six fights from the "
      "fight's start, old way and new: equal logs to the byte, the new 1.25x as quick); E1. PLANTED (a second boot, every old way armed): A2's "
      "three and B1's speed each red. Record records/BOHEMIA_SPEED_TWO_THE_FIGHT_ON_HIS_PHONE_12_16_26.md. About 9 min (--quick 5)", True),
+    ('HIS PLACE KEEPS THE DAY', ['node', 'gates/his_place_keeps_the_day_gate.js'],
+     "HOME DAYS ONE 12/16, ask row 1309 (Paolo 12/16 on his place's garden card, THE BEDS GOING UP 47 DAYS: '47 days for garden bed?'). "
+     "THE CAUSE, reproduced: an old tab of the game wrote its day-3 save over the day-48 game while his place, in its own key, kept the "
+     "day-48 rank. S1 BohemiaHome.mend puts every timer of his place inside its own length (planted: the old count reads 47, red); S2 no "
+     "rank of 13 things shows more than its own days; S3 one disk, two tabs: the overtaken tab writes nothing (planted: old tabs write, "
+     "red); S4 the shell's save is engine/bohemia_save.js verbatim, the demo carries the way home; S5 his place rides the one save, the "
+     "mend at both restore answers and the rank table, the walk's house is WALK_HOME. Live on the demo: L1 the old tab, L2 his phone as "
+     "it stands (planted red), L3 the garden's card by a real tap (the rank said once, GOING UP 2 DAYS), L4 the fight's redo, L5 a new "
+     "game, P1 planted the way it was (day 3 under day 50, red). Record records/BOHEMIA_HOME_DAYS_ONE_THE_47_DAY_GARDEN_12_16_26.md. "
+     "About 12 min (--static for the Node legs, --no-plants skips P1)", True),
     ('THE MAP HOLDS ON HIS PHONE', ['node', 'gates/the_map_holds_on_his_phone_gate.js'],
      "MAP ENGINE ONE 12/16, VAMILY rule 668 (a) (b) (e), ask rows 1299 and 1300 (Paolo 12/16: 'its almost like unplayable on my phone rn "
      "combat and map so choppy... this is a phone game first'; 'the graphics be glitching'). His late save, the coordinator's meter "

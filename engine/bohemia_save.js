@@ -98,6 +98,9 @@
       migrated: false,
       lastLen: 0,
       quotaHits: 0,
+      known: -1,                     // HOME DAYS ONE: the newest generation on disk this tab has read or written (-1: none yet)
+      wrote: false,                  // HOME DAYS ONE: after its first write a tab knows the disk only by its own writes
+      stale: null,                   // HOME DAYS ONE: set when another tab wrote a newer game; this tab writes no more
       _lastErr: null
     };
 
@@ -220,6 +223,20 @@
        a refused or torn write costs the newest state and nothing else. */
     function save(st, prefabs) {
       var a = readSlot(K_A), b = readSlot(K_B);
+      /* ---- AN OLD TAB NEVER WRITES OVER A NEWER GAME (HOME DAYS ONE 12/16, ask row 1309) ----------------
+         THE THIRD ROUTE TO THE TIME MACHINE, measured on the demo: his phone keeps tabs, and the link opened again is a second copy
+         of the game reading the same disk. Tab one played to day 48 and paid for a rank at his place; tab two, opened on day 3 and
+         left behind, saved once more (a half hour on its clock, its blur) and, its generation counted up from the disk's, it
+         became the newest save. Every reload after that was day 3, under a place that remembered day 48: a 2-day rank read
+         GOING UP 47 DAYS. So: a tab that has read or written the disk (known >= 0) and finds a generation on it newer than any
+         it knows has been overtaken by another tab. It writes nothing more (stale); the page that holds it reloads onto the
+         newest game. window.__SAVE_OLD_TABS_WRITE: the way it was (the gates' planted red). */
+      var onDisk = Math.max(a ? a.gen : -1, b ? b.gen : -1);
+      if (S.mode === 'disk' && !S.poisoned && (S.stale || (S.known >= 0 && onDisk > S.known)) && !opts.oldTabsWrite &&
+          !(typeof window !== 'undefined' && window.__SAVE_OLD_TABS_WRITE)) {
+        if (!S.stale) S.stale = { disk: onDisk, known: S.known, t: now() };
+        return 'stale';
+      }
       var best = Math.max(a ? a.gen : -1, b ? b.gen : -1, S.gen);
       S.gen = best + 1;
 
@@ -258,6 +275,7 @@
       if (get(target) !== blob) { poison('storage did not keep what it was given'); return S.mode; }
 
       del(K_V1);                                     // the migration is complete
+      S.known = S.gen; S.wrote = true;               // HOME DAYS ONE: the newest this tab knows is the one it just wrote
       return S.mode;
     }
 
@@ -271,6 +289,7 @@
       if (store && !S.poisoned) {
         var dead = tombGen();
         var a = readSlot(K_A), b = readSlot(K_B);
+        if (!S.wrote) S.known = Math.max(S.known, a ? a.gen : -1, b ? b.gen : -1);   // HOME DAYS ONE: what this tab began from (a later read never makes an overtaken tab current)
         if (a && a.gen <= dead) a = null;            // killed by a poisoned run
         if (b && b.gen <= dead) b = null;
         if (a) best = a;
@@ -305,7 +324,7 @@
       var line;
       if (S.mode !== 'disk') {
         line = 'MEMORY ONLY — ' + (S._lastErr || 'this launcher will not store a save') +
-               '. Your run is safe until you close the tab. EXPORT SAVE is the only way out.';
+               '. Your game is safe until you close the tab. EXPORT SAVE is the only way out.';
       } else if (risk) {
         line = 'Saved to this device. Safari erases it after 7 days without a visit — ' +
                'add Bohemia to your Home Screen, or EXPORT SAVE.';

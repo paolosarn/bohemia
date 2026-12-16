@@ -3241,7 +3241,11 @@ function homeThingSheet(k){
   var row = t.kind === 'build' && S.home.builds ? S.home.builds[t.id] : null, wk = S.home.workers || {}, who = wk[t.lot + ',0'];
   var gives = t.kind === 'build' ? (row && (row.gives || row.worked) ? '+' + homeGoodsWords(row.gives || {}).toLowerCase() + ' a day' + (row.worked ? (who ? ', ' + String(who) + ' works it for ' + homeGoodsWords(row.worked).toLowerCase() + ' more' : ', more when somebody works it') : '') : (row ? row.line : ''))
                                  : (t.gives ? 'it ' + (t.gives.water ? 'waters' : 'feeds') + ' one person who lives here, a battery off every night\'s bill' : '');   /* the bill counts a prize as one battery back, and only for the people living there (BohemiaHome.bill: back is never more than they eat) */
-  var line = t.kind === 'build' ? ('The ' + String(t.name).toLowerCase() + (t.gift ? ', a gift from ' + t.gift : ', we put it up') + '. ' + (t.done ? 'It stands.' : 'It goes up tonight.') + (gives ? ' ' + gives.charAt(0).toUpperCase() + gives.slice(1) + '.' : ''))
+  /* HOME DAYS ONE 12/16 (ask row 1309, rule 661; his card read 'Garden bed, rank I. The garden bed, we put it up. It stands.'): a thing
+     that says its rank has already said what it is and that it stands; it says it once, like a person, then what it gives */
+  var ranked = t.kind === 'build' && t.done && !!homeRank(t.id), givesSay = gives ? gives.charAt(0).toUpperCase() + gives.slice(1) + '.' : '';
+  var line = t.kind === 'build' ? (ranked ? ((t.gift ? 'A gift from ' + t.gift + '.' + (givesSay ? ' ' : '') : '') + givesSay)
+                                          : ('The ' + String(t.name).toLowerCase() + (t.gift ? ', a gift from ' + t.gift : '') + '. ' + (t.done ? (t.gift ? 'It stands.' : 'We put it up. It stands.') : 'It goes up tonight.') + (givesSay ? ' ' + givesSay : '')))
                                 : (String(t.name) + ', from ' + (t.from || 'the road') + '. ' + (t.does ? t.does : (gives ? gives.charAt(0).toUpperCase() + gives.slice(1) + '.' : '') + (t.says && !gives ? ' ' + t.says : '')));   /* BOSSES SEVEN (rule 568(b)): a boss's thing says what it does HERE, by itself (it is never a button on the phone or the map) */
   line = line.replace(/\+1 food a day/, '+1 food and water a day');   /* rule 209: food and water are one count (the tank's line read 'food') */
   var t0 = performance.now(), cool = t.kind === 'build' && t.done && row && row.cool ? homeCoolSheet(row.cool, k, t0) : null;   /* __THE_COOL_PLACE__ (HOME BASE 9, rule 535(b)) */
@@ -3251,7 +3255,7 @@ function homeThingSheet(k){
   var rid = t.kind === 'build' && t.done && homeRank(t.id) ? t.id : null, rnm2 = rid ? homeRankName(rid) : null;
   var rk1 = rid ? homeRank(rid) : null; if(rk1 && !rnm2) rnm2 = String(rk1.name || t.name) + ', RANK ' + (['I', 'II', 'III', 'IV'][(rk1.rank | 0 || 1) - 1] || rk1.rank);   /* HOME BASE THIRTEEN (rule 633(a)): a built lot says its rank */
   if(rid === 'roof' && homeHealMult() < 1) line += ' ' + homeFill(homeRankWords().ward || '{what}: healing here costs {p}%', {what: rnm2 || 'the roof', p: Math.round(homeHealMult() * 100)}) + '.';
-  body.appendChild(speak('build', rsay2 || ((rnm2 ? homeRankCase(rnm2.charAt(0) + rnm2.slice(1).toLowerCase()) + '. ' : '') + line)));
+  body.appendChild(speak('build', rsay2 || ((rnm2 ? homeRankCase(rnm2.charAt(0) + rnm2.slice(1).toLowerCase()) + '. ' : '') + line).trim()));
   var acts = document.createElement('div'); acts.className = 'acts'; body.appendChild(acts);
   if(rid){ var t1 = performance.now(), g2 = function(fn){ return function(){ if(performance.now() - t1 < 450) return; fn(); }; }, re2 = function(){ homeThingSheet(k); };
     homeRankRow(acts, rid, g2, re2); if(rid === 'shed') homeStoreRows(acts, g2, re2); }   /* the next rank; the shed is the storehouse (584(c)) */
