@@ -62,6 +62,12 @@ An AudioWorklet after his slider (window.__MUSVOL), every sample kept, cross-cor
   first take the heard 15 s matched its level 1 at 0.871 from 0.07 s into it (the next closest song 0.152), never a silent quarter second.
   All three fights were losses (the road crew wipes an AUTO company; weakening them in the board did not take): a win and a loss call
   the same after-battle hook (STING.play 'win' or 'loss' -> AFTERSONG.play, one line), so the gate drives that call.
+- THE FINAL TAKE ON HIS LATE SAVE (after the push, AUTO turned on in the fight as the fight gate does; a tap on the phone's AUTO alone
+  left the formation waiting for FIGHT): 'TOURNIQUET -> THE MAID, on the bar', the book's own log: its bytes already held, its recording
+  started at step 0 0.55 s after the battle's swap; the bus heard it at 0.832 and 0.814 like its level 1 (the next closest 0.187), no
+  silent quarter second on the second run (two at -60 / -62 dB on the first, in the intro's sparse bars: level 1's own intro dips to
+  -46 dB in the file). The offset reads 7.5 s into it because the intro's bars and A's two phrases repeat exactly (a shift of 4 bars
+  matches as well as 0); the book's step-0 switch is the clean proof of the first bar.
 - THE GATE'S OWN RUN on the final take: heard 0.799 like its level 1, the next closest THE LAST CAB 0.223, no silent quarter second.
 - ON HIS PHONE: every other street song carries a 'last heard' and this one none, so the rotation's due order makes it the next song
   on the street or after a battle, the first time he plays after this build.

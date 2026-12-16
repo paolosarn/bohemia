@@ -77,7 +77,9 @@ const COLLECT = () => {
     if (FIGHT) {
       const ff = await drive.roadFightOffTheTown(d, null, 90000); if (!ff) throw new Error('no road fight');
       await page.waitForTimeout(2500);
-      for (const f of page.frames()) { const loc = f.getByText('AUTO', { exact: true }); if (await loc.count().catch(() => 0)) { await loc.first().click({ timeout: 3000 }).catch(() => null); break; } }
+      /* AUTO the way the fight gate turns it on (gates/one_fight_song_gate.js L5): a tap on the phone's AUTO alone left the formation
+         waiting for FIGHT for five minutes (12/16) */
+      await ff.evaluate(() => { FIGHT_UI.auto = true; }).catch(() => null);
     } else {
       /* ON THE OPEN ROAD: the clean demo starts in a random town and a part of town with its own song keeps it after a fight (rule
          237(b)), so the part of town is cleared in the same instant as the call (a road fight between towns; --fight is the real one),
