@@ -6701,7 +6701,10 @@ function companyNow(){
   co.forEach(function(m, i){ var k = (m && m.name) || ('#' + i); if(i > 0 && gone[k]) return; have[k] = 1; n++; });
   try{ (JSON.parse(localStorage.getItem('bohemia.hired.v1') || '[]') || []).forEach(function(h){ if(h && h.name && !have[h.name] && !gone[h.name]){ have[h.name] = 1; n++; } }); }catch(e){}
   var C = window.BohemiaCamp, staff = C ? C.retinue().length : 0;
-  return { fighters: n, staff: staff, all: n + staff, cap: (pk && pk.roster) || 20, field: (pk && pk.cap) || 12 };
+  /* CREW TWO 12/16 (VAMILY rule 670(a), amends 468; Paolo 12/16: 'I had a recruiter on me and because I couldn't hire anyone else'):
+     Battle Brothers' followers are their own slots, never in the roster's count. The camp has its places by the fire (Renown's slots);
+     the company's cap is his FIGHTERS only. staff is still said, never added */
+  return { fighters: n, staff: staff, all: n, cap: (pk && pk.roster) || 20, field: (pk && pk.cap) || 12 };
 }
 function staffWords(k, c){ var W = (window.BohemiaCamp && BohemiaCamp.staffRules && BohemiaCamp.staffRules() && BohemiaCamp.staffRules().words) || {};
   var t = W[k] || ({ take: 'Stands in your fights. One of your {cap}.', full: 'No room: your company is {n} of {cap}.' })[k] || '';
@@ -6729,7 +6732,7 @@ function retinueTake(f, where){
   if(!C) return false;
   if(C.earned && !C.earned(f.id)){ heard(f.how || C.earnLine(f.id)); return false; }   /* STAFF 3 (rule 499): not earned yet */
   if(mine.length >= sl){ heard(sl ? 'No place left by the fire.' : 'Nobody follows a crew with no name.'); return false; }
-  var full0 = companyFull(); if(full0){ heard(staffWords('full', full0)); return false; }   /* __THE_STAFF_FIGHT_TOO__ (C6) */
+  /* CREW TWO (rule 670(a)): a full company never shuts the camp: the fire's places are the camp's own (the line above) */
   var pr = C.price(f.id);
   if(bats() < pr){ heard('Not enough batteries.'); return false; }
   P.debit(S.purse, 'electricity', pr, 'the retinue: ' + f.id, 'follower:' + f.id, S.mapDay || 0);
@@ -6779,7 +6782,7 @@ function retinueCard(f, o){
   else if(f.soon && !f.hired) bt = act('Not yet', String(f.price), function(){ heard((f.name || f.word) + ' is not with anybody yet.'); }, true);   /* his work waits on its screen: his hire stays shut, nobody pays for nothing; draft:true */
   else if(f.hired) bt = act('Let go', '', function(){ C.letGo(f.id); post('retinue', {retinue:C.retinue()}); heard((f.name || f.word) + ' walks off.'); again(); });
   else bt = act('Take on', String(f.price), function(){
-    if(retinueTake(f, o.town ? S.place.name : null)){ again(); var nw = document.querySelector('#sbody .retf[data-id="' + f.id + '"] .rface'); if(nw) retinueSay(nw, f, f.hireSays); } }, mine.length >= sl || bats() < f.price || !!companyFull());   /* __THE_STAFF_FIGHT_TOO__: shut at the company's cap */
+    if(retinueTake(f, o.town ? S.place.name : null)){ again(); var nw = document.querySelector('#sbody .retf[data-id="' + f.id + '"] .rface'); if(nw) retinueSay(nw, f, f.hireSays); } }, mine.length >= sl || bats() < f.price);   /* CREW TWO (rule 670(a)): never shut by a full company */   /* __THE_STAFF_FIGHT_TOO__: shut at the company's cap */
   bt.dataset.price = f.price; bt.setAttribute('aria-label', (f.hired ? 'Let go' : (f.locked || f.soon ? 'Not yet, ' : 'Take on for ') + moneyWord(f.price)) + ', ' + (f.name || f.word));
   row.appendChild(bt); row.appendChild(more);
   return row;
@@ -8139,7 +8142,7 @@ function hireCard(r){
   t.appendChild(st); c.appendChild(t);
   var price = hallPrice(r), night = HIRE.bill ? HIRE.bill + (window.BohemiaWages ? Math.round(BohemiaWages.wage(r.backgroundId, r.level) * (window.BohemiaCamp ? BohemiaCamp.mult('wage') : 1)) : 0) : null;   /* __THE_HIRED_ARE_PAID__: his food and his pay, what the map takes at nightfall */
   c.appendChild(act('Hire', moneyWord(price) + (night ? '  ·  ' + moneyWord(night) + ' a night' : ''), function(){
-    var full1 = companyFull(); if(full1) return openB('hall', staffWords('full', full1));   /* __THE_STAFF_FIGHT_TOO__ (C6): the company's cap, his camp counted */
+    var full1 = companyFull(); if(full1) return openB('hall', staffWords('full', full1));   /* the company's cap, his FIGHTERS only (CREW TWO, rule 670(a): the camp never counts) */
     if(bats() < price) return openB('hall', r.name + ' wants ' + price + '. You have ' + bats() + '.');
     P.debit(S.purse, 'electricity', price, 'hire:' + r.backgroundId, S.place.name, S.day);
     S.taken[r.id] = true;
@@ -8803,7 +8806,7 @@ function openB(k, line){
     try{ shelterCards(acts); }catch(e){}   /* CREW TWO (rule 670(c)(f)): the men he let go, waiting in this town's line */
     if(RT.length){
       var hs = document.createElement('div'); hs.className = 'gridh retinueh'; hs.textContent = 'THEY WOULD TRAVEL WITH YOU   ' + retinueSlotWords(); acts.appendChild(hs);
-      teachLine(acts, 'retinue', 'retinuegrow'); if(!companyFull()) teachRetinue();   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635): how the places grow; his man's line when they are all taken (one line at a time: a full company is the real wall, its line first) */
+      teachLine(acts, 'retinue', 'retinuegrow'); teachRetinue();   /* CREW TWO (rule 670(a)): the camp's places are its own, a full company says nothing here */   /* __THE_GAME_TELLS_YOU_HOW__ (TEACH ONE, rule 635): how the places grow; his man's line when they are all taken (one line at a time: a full company is the real wall, its line first) */
       RT.forEach(function(f){ try{ BohemiaCamp.meet(f.id, S.place.name); }catch(e){} acts.appendChild(retinueCard(f, { fig: true, town: true, again: function(){ openB('hall'); } })); });
     }
     /* ==== /__THE_RETINUE__ ==== */

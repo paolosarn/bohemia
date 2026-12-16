@@ -756,6 +756,21 @@ const FIGHT = (function () {
   function alive(side) { return S.units.filter(function (u) { return u.side === side && onField(u) && !u.decoy; }); }   /* a cutout is cardboard (rule 367) */
   function foes(u) { return S.units.filter(function (v) { return v.side !== u.side && onField(v); }); }
   function friends(u) { return S.units.filter(function (v) { return v.side === u.side && v !== u && onField(v) && !v.decoy; }); }
+  /* ==== CREW TWO 12/16 __THE_CAMP_IS_THE_BLACK_BALL__ (VAMILY rule 670(a)(e), amends 468; ask rows 1312, 1313; Paolo 12/16: 'it's
+     like Pool like for you to win like you gotta hit that black ball into the hole... they're not able to be attacked maybe until
+     everyone else is killed and maybe that it works the other way around too when we have to attack caravans').
+     A SIDE'S NON-FIGHTERS (his camp: u.staff; theirs: a caravan's driver and trader, a camp's cook: u.nonFighter, made below) stand
+     behind their line and cannot be struck, shot, swept, caught in a blow's shape or free-swung while ANY fighter of their side is
+     still on the board (a cutout is not a fighter); the last fighter down, they can be. One rule, read by the blow (canStrike, strikeWhy),
+     the sweep and its shape, the ring, and the brain's own lists (where to walk, who to hit), so neither AUTO nor theirs ever picks one.
+     The board is scanned only when the target IS a non-fighter (a handful), and stops at the first fighter standing: no cost to the
+     phone's frame. window.__PLANT_BLACK_BALL_OFF (gates/the_camp_is_the_black_ball_gate.js): the old way ==== */
+  function nonFighter(u) { return !!(u && (u.staff || u.nonFighter)); }
+  function blackBall(t) {
+    if (!t || !(t.staff || t.nonFighter) || (typeof window !== 'undefined' && window.__PLANT_BLACK_BALL_OFF)) return false;
+    for (let i = 0; i < S.units.length; i++) { const v = S.units[i]; if (v !== t && v.side === t.side && !v.staff && !v.nonFighter && !v.decoy && onField(v)) return true; }
+    return false;
+  }
   /* __THE_BRAIN_ASKS_ONCE__ (SPEED TWO 12/16, ask row 1283; Paolo 12/16 on his phone: 'combat is like slow stuttering and choppy'):
      MEASURED (tools/bohemia_speed_two_measure.js, AUTO's brain alone over six whole fights from one kept start, a sampling profile):
      a quarter of its thinking was this one question, 'who stands on this tile?', asked for every step of every walk it weighs, each
@@ -3665,8 +3680,11 @@ const FIGHT = (function () {
        him (the door's opts.staff, engine/bohemia_camp.js staff()) stands in the fight and takes one of the cap's places FIRST; his fighters
        fill the rest in the line's order, YOU always; fighters past it wait in the reserve as before; staff are never in the reserve. The
        pit takes only the men he picked (C1): no staff there */
-    const staffIn = !S.arena && Array.isArray(opts.staff) ? opts.staff.filter(function (p) { return p && p.stats && typeof p.stats.hp === 'number'; }).slice(0, Math.max(0, fieldCap - 1)) : [];
-    const capN = Math.max(1, Math.min(fieldCap - staffIn.length, roster.length));
+    /* CREW TWO 12/16 (VAMILY rule 670(a), amends the line above: 'I had a recruiter on me and because I couldn't hire anyone else'):
+       Battle Brothers' followers never take a place in the roster's count. His camp stands behind his line ON TOP of the cap (the
+       followers' own places, never more than the cap again), and his fighters fill the whole cap as before the staff ever fought */
+    const staffIn = !S.arena && Array.isArray(opts.staff) ? opts.staff.filter(function (p) { return p && p.stats && typeof p.stats.hp === 'number'; }).slice(0, Math.max(0, fieldCap)) : [];
+    const capN = Math.max(1, Math.min((typeof window !== 'undefined' && window.__PLANT_CAMP_TAKES_THE_CAP) ? fieldCap - staffIn.length : fieldCap, roster.length));
     let pickI = roster.map(function (c, i) { return i; }).slice(0, capN);
     const mainI = roster.findIndex(function (c) { return c && c.main; });
     if (mainI >= capN) pickI = [mainI].concat(pickI.slice(0, capN - 1)).sort(function (a, b) { return a - b; });   /* YOU always stands */
@@ -3811,6 +3829,8 @@ const FIGHT = (function () {
        board's gallery.least; never more than gallery.share of it, never a beast or a machine), start up on the high bay, on the
        cover nearest the rail over their own side; the rest hold the low bay as any line. His line starts where it always does: the ramps are his way up */
     if (st === 'gallery') galleryStart(bandUnits);
+    /* CREW TWO (rule 670(e)): THEIR BLACK BALL: a caravan he ran down brings its driver and trader, a camp of theirs its cook, behind their line */
+    { const theirNon = theirCampOf(opts, band); if (theirNon.length) { const cf = S.campFire; deployStaff(theirNon, S.cols[1], 1, null); S.campFire = cf; } S.theirCamp = theirNon.map(function (u) { return u.id; }); }
     raidFromBehind(bandUnits, staffUnits, opts);   /* __THE_STAFF_FIGHT_TOO__ (C5 step two): the raid on the baggage */
     staffUnits.forEach(function (u) { cartTurn(u); });   /* __THE_STAFF_PUSH_A_CART__: each cart faces the nearest of theirs at the bell */
     S.meet = null;   /* rule 435: the meet map is the start's only */
@@ -4154,6 +4174,30 @@ const FIGHT = (function () {
        - IT FACES the way he pushed it while he walks, and the nearest of theirs when he stops (he swings it round); at the bell, their side;
        - IT SLOWS HIM: ap_per_tile more AP every tile, and its weight off his fatigue like a shield's;
        - IT HOLDS HIS TRADE'S STOCK (its load, drawn in it); when he falls it goes over (drawn on its side, what it held spilled). ==== */
+  /* ==== CREW TWO 12/16 (VAMILY rule 670(e)): THEIR NON-FIGHTERS. Paolo: 'it works the other way around too when we have to attack
+     caravans'. A caravan he chased down on the map (its party's agenda, the map's hand-over party.caravan) brings its driver and its
+     trader; a camp of theirs a job sends him to (why contract:camp) brings its cook. Each is one of THEIR people (the band's own look
+     pool, the first person of the band: a beast den or a machine pack brings nobody), a box cutter, his own camp's numbers, Wavering
+     at the bell, standing still behind their line like his camp (the staff's own brain, archetypes.staff), and the black ball: not to
+     be touched while a fighter of theirs stands. Numbers and names: records/target/bb/ours.json black_ball (draft:true) ==== */
+  function theirCampOf(opts, band) {
+    if (S.arena || !Array.isArray(band) || !band.length || !DB.ours.black_ball) return [];
+    const B = R('ours.black_ball'), p = opts.party && !Array.isArray(opts.party) ? opts.party : null, why = String(opts.why || '');
+    const rows = p && p.caravan ? B.caravan : /^contract:camp\b/.test(why) ? B.camp : null;
+    if (!Array.isArray(rows) || !rows.length) return [];
+    const ref = band.filter(function (id) { return memberKind(id) === 'people'; })[0]; if (!ref) return [];
+    return rows.map(function (row, i) { return theirCampUnit(row, i, ref, B); });
+  }
+  function theirCampUnit(row, i, ref, B) {
+    const st = B.stats, w = weaponRow(B.weapon) || weaponRow('box_cutter');
+    const lp = R('ours.bestiary').look_pools[ref], pl = R('ours.people_looks').band, pool = (lp && pl[lp]) || pl[ref] || pl['default'];
+    return makeUnit({ look: freeLook(pool, 700 + i, w, false), id: 'n' + i, side: 'them', nonFighter: true, role: row.role || null, name: String(row.name || 'THEIR CAMP'), kind: ref,
+      job: ((DB.wlines.rows[w.class] || {}).job) || w.class, perks: [], traits: [], racial: [], injuries: [],
+      hp: st.hp, fatigue: st.fatigue, resolve: st.resolve, initiative: st.initiative, mskill: st.melee_skill, rskill: st.ranged_skill, mdef: st.melee_defense, rdef: st.ranged_defense,
+      apTurn: R('ap.per_turn'), weapon: w, shield: null, bodyRow: null, headRow: null, gearNames: [], immune: [], armH: 0, armB: 0, xp: B.xp | 0, arche: 'staff',
+      morale: STATES().indexOf(B.starts) >= 0 ? B.starts : 'Wavering', staffTop: 'Steady' });
+  }
+  /* ==== end CREW TWO, their non-fighters ==== */
   function staffArms(w) { return !!w && w.hands === 1 && !isShield(w) && (!isRanged(w) || !!pistolShot(w)); }
   function staffCart(c) {
     if (!c || typeof c !== 'object' || !c.id) return null;
@@ -4375,7 +4419,7 @@ const FIGHT = (function () {
     }
     if (u.staffMovedAt !== u.turnLog && G && f0) {
       u.staffMovedAt = u.turnLog;
-      const mine = friends(u).filter(function (g) { return !g.staff && g.morale !== 'Fleeing'; }), theirs = foes(u).filter(function (f) { return f.morale !== 'Fleeing' && !f.decoy; });
+      const mine = friends(u).filter(function (g) { return !nonFighter(g) && g.morale !== 'Fleeing'; }), theirs = foes(u).filter(function (f) { return f.morale !== 'Fleeing' && !f.decoy; });
       if (theirs.length) {
         const lineX = staffLineX(mine), here = staffTile(u, u.x, u.y, G, mine, theirs, lineX);
         let best = null, bs = here.score - G.move_margin;   /* he stays unless a tile is clearly safer */
@@ -4521,7 +4565,7 @@ const FIGHT = (function () {
   /* __THE_SAME_ANSWERS_WITH_NO_GARBAGE__ (FIGHT ENGINE ONE 12/16, VAMILY rules 666, 668; records/BOHEMIA_FIGHT_ENGINE_ONE_RESEARCH_12_16_26.md
      s2b): who a man is by his id was a filter of every man (a new array each call), asked for every man every frame (FIGHT.current(), the
      marks, the act's two men): the same first match by a loop. window.__GARBAGE_BACK: the old way (the gate's plant and the A/B) */
-  function byId(id) { if (window.__GARBAGE_BACK) return S.units.filter(function (u) { return u.id === id; })[0]; const L = S.units; for (let i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return undefined; }
+  function byId(id) { if (typeof window !== 'undefined' && window.__GARBAGE_BACK) return S.units.filter(function (u) { return u.id === id; })[0]; const L = S.units; for (let i = 0; i < L.length; i++) if (L[i].id === id) return L[i]; return undefined; }
   function current() { return S.over ? null : byId(S.order[S.idx]); }
   /* skip the fallen; begin the next man's turn */
   function settle() {
@@ -4669,6 +4713,7 @@ const FIGHT = (function () {
 
   /* ---------------- MOVING ---------------- */
   function zocOn(u, x, y) {
+    if (blackBall(u)) return [];   /* CREW TWO (rule 670(e)): nobody swings at a non-fighter going past while his side has a fighter up */
     /* __AUTO_AT_4X_NEVER_CRASHES__: inside one naming of the man (nameFocus) nobody of the other side moves, so the ring on a tile
        for that side is asked once */
     const Z = ZOC && ZOC.side === u.side ? ZOC : null, zk = Z ? x + ',' + y : null;
@@ -5588,6 +5633,7 @@ const FIGHT = (function () {
   /* ---------------- STRIKING ---------------- */
   function canStrike(a, t) {
     if (!onField(a) || !onField(t) || a.side === t.side || a.morale === 'Fleeing') return false;
+    if (blackBall(t)) return false;   /* CREW TWO (rule 670(e)): a non-fighter while a fighter of his side stands */
     if (climbedNow(a)) return false;   /* rule 328: he climbed this turn */
     if (a.disarmed) return false;   /* ARMORY 2: a whip took his weapon out of play for this turn */
     const s = strikeSkill(a.weapon);
@@ -5605,6 +5651,7 @@ const FIGHT = (function () {
   function strikeCost(a, sweepName) { const s = sweepName ? sweepSkill(a.weapon, sweepName) || strikeSkill(a.weapon) : strikeSkill(a.weapon); return { ap: skillAP(a.weapon, s, a), shot: isRanged(a.weapon), fat: s ? skillFat(a, s) : 0 }; }   /* fat: the wind this blow takes, a sweep's when named (FIGHT SCREEN 9: his wind bar lights it before the swing) */
   function strikeWhy(a, t) {
     if (!onField(a) || !onField(t) || a.side === t.side || a.morale === 'Fleeing') return { why: 'cannot' };
+    if (blackBall(t)) return { why: 'black' };   /* CREW TWO (rule 670(e)) */
     if (climbedNow(a)) return { why: 'climbed' };   /* rule 328: CLIMBED THIS TURN */
     if (a.disarmed) return { why: 'disarmed' };
     const s = strikeSkill(a.weapon), need = skillAP(a.weapon, s, a, t);
@@ -5700,11 +5747,12 @@ const FIGHT = (function () {
   function shapeFoes(a, t, s) {
     if (!shapeOf(s)) return onField(t) ? [t] : [];
     return shapeTiles(a, t, s).map(function (q) { return unitAt(q.x, q.y); })
-      .filter(function (v, i, all) { return v && v !== a && v.side !== a.side && all.indexOf(v) === i; });
+      .filter(function (v, i, all) { return v && v !== a && v.side !== a.side && all.indexOf(v) === i && !blackBall(v); });   /* CREW TWO (rule 670(e)): a blow's shape passes over the camp */
   }
   function canSweep(a, t, name) {
     const s = sweepSkill(a.weapon, name);
     if (!s || !onField(a) || !onField(t) || a.side === t.side || a.morale === 'Fleeing' || climbedNow(a) || a.disarmed) return false;
+    if (blackBall(t)) return false;   /* CREW TWO (rule 670(e)) */
     if (a.ap < skillAP(a.weapon, s, a, t) || winded(a, s)) return false;
     return inRange(a, t);
   }
@@ -6656,7 +6704,7 @@ const FIGHT = (function () {
     if (S.chaseAt === S.round) return S.chaseOK;
     const runners = alive('them');
     S.chaseAt = S.round;
-    S.chaseOK = alive('you').some(function (m) {
+    S.chaseOK = alive('you').filter(fighter).some(function (m) {   /* CREW TWO (rule 670(e)): his camp never chases (it stands still and never strikes a runner); counted, it held AUTO in a rout for ever (measured: 1 fight in 60, 1,963 rounds) */
       if (m.morale === 'Fleeing' || m.netted) return false;
       const f = reach(m, m.apTurn), ox = m.x, oy = m.y;
       const ok = Object.keys(f.best).some(function (k) { k = Number(k); m.x = k % S.w; m.y = Math.floor(k / S.w);
@@ -7396,7 +7444,7 @@ const FIGHT = (function () {
     };
     /* AUTO NEVER LEAVES A MAN (COMBAT 7, EYES 11/3 item 1, rows 96, 109, 319, 331): his men hunt the men of theirs who still STAND;
        one who runs is hunted only when no man of theirs who stands can be reached (or every one of them runs: the rout, rule 198) */
-    const all = foes(u), stand = u.side === 'you' ? all.filter(function (f) { return f.morale !== 'Fleeing'; }) : all;
+    const all = foes(u).filter(function (f) { return !blackBall(f); }), stand = u.side === 'you' ? all.filter(function (f) { return f.morale !== 'Fleeing'; }) : all;   /* CREW TWO (rule 670(e)): nobody walks at a black ball */
     fill(stand.length ? stand : all);
     const standing = stand.length > 0 && stand.length < all.length && d[key(u.x, u.y)] !== undefined;
     if (stand.length < all.length && !standing) fill(all);
@@ -8243,7 +8291,7 @@ const FIGHT = (function () {
   function aiStepAuto(u) {
     if (S.retreat && u.side === 'you') return retreatStep(u);
     if (u.side === 'you' && allFleeing() && !S.byHand && !S.runDown && !chaseRun() && !S.arena) { endFight(); return false; }   /* __THE_ARENA__: in the pit AUTO hunts them down */   /* rule 198(h): by hand the choice is his; on AUTO his RUN THEM DOWN holds (COMBAT 7, row 139) */
-    if (u.staff && arche(u).stands_still) return staffStep(u);   /* rule 515(b): the caravan stands, broken or not (Battle Brothers' wagons never run) */
+    if ((u.staff || u.nonFighter) && arche(u).stands_still) return staffStep(u);   /* CREW TWO (rule 670(e)): theirs stand as his camp stands */   /* rule 515(b): the caravan stands, broken or not (Battle Brothers' wagons never run) */
     if (u.morale === 'Fleeing') { const moved = flee(u); if (u.fled) return false; if (!moved || u.ap <= 0) { u.btWhy = 'fleeing'; endTurn(u); return false; } return true; }
     if (u.staff) return staffStep(u);   /* __THE_STAFF_FIGHT_TOO__ (C9): the camp moves itself */
     if (u.side === 'you') { const dm = dogMoment(u); if (dm) return useSkill(u, 'unleash', dm.q); }   /* __THE_DOG_ON_HIS_BELT__: AUTO lets it go when he is ringed, as he does (note 5) */
@@ -8360,7 +8408,7 @@ const FIGHT = (function () {
       if ((!able && near && !u.windedActs) || (ring && (isGun(w) || !ranged))) { u.btWhy = ring ? 'ring' : 'unable_near'; endTurn(u); return false; }
     }
     /* already in a man's reach and out of AP or breath: stand, do not walk out through his swing */
-    if (!ranged && foes(u).some(function (f2) { return inRange(u, f2); })) {
+    if (!ranged && foes(u).some(function (f2) { return inRange(u, f2) && !blackBall(f2); })) {
       /* __THE_WINDED_MAN_ACTS__ (rule 435(e)): winded, no rest to buy (he rested last turn), no blow his breath carries, and no man's reach
          on him: he steps, as the hand may, to the tile the fewest of them can hit next turn (cover first) that keeps a man of theirs in
          his reach; where he stands is already the safest, he holds and says so */
@@ -8374,7 +8422,7 @@ const FIGHT = (function () {
       if (vg === 'stay') { u.btWhy = u.side === 'you' && level(u.x, u.y) >= 1 ? 'posts_up' : 'shot_next_turn_here'; endTurn(u); return false; }
       if (vg && moveTo(u, vg.x, vg.y)) return true;
     }
-    if (ranged && (A.stand_and_shoot && !A.advance) && foes(u).some(function (f) { return sideSees(u.side, f) && dist(u, f) <= rangeOf(u, w); })) {
+    if (ranged && (A.stand_and_shoot && !A.advance) && foes(u).some(function (f) { return sideSees(u.side, f) && dist(u, f) <= rangeOf(u, w) && !blackBall(f); })) {
       /* the backline holds while something is in its range; it steps only to find a line */
     }
     /* move: to a tile where a foe is in reach (and we still have AP to strike), else toward the fight */
@@ -8396,7 +8444,7 @@ const FIGHT = (function () {
       const ghost = { x: x, y: y, side: u.side, weapon: w };
       const ox = u.x, oy = u.y; u.x = x; u.y = y;
       /* rule 328: a tile his way climbs onto is no tile to strike from this turn */
-      const tgts = attackAfter(u, f, k) ? foes(u).filter(function (t2) { return inRange(u, t2) && (!A.sees_only || sideSees(u.side, t2)) && !(hunt.keepOffRunners && t2.morale === 'Fleeing'); }) : [];   /* COMBAT 7: no walk after a runner while one stands */
+      const tgts = attackAfter(u, f, k) ? foes(u).filter(function (t2) { return inRange(u, t2) && !blackBall(t2) && (!A.sees_only || sideSees(u.side, t2)) && !(hunt.keepOffRunners && t2.morale === 'Fleeing'); }) : [];   /* COMBAT 7: no walk after a runner while one stands */
       /* rule 322: AUTO's club walks to the man he can drop (the share of him one blow takes, at most all of him) */
       const tv = u.side === 'you' && !ranged && tgts.length ? Math.min(1, Math.max.apply(null, tgts.map(function (t2) { return expected(u, t2); }))) : 0;
       u.x = ox; u.y = oy;
@@ -16929,6 +16977,7 @@ const WIPE_SAYS = {   /* draft:true */
   pitWho: 'The pit', nextPit: 'The Mob\'s men drag you all out of the pit. The dead stay dead; the rest are yours, hurt.'
 };   /* draft:true */
 const REFUSE_SAYS = { ap: 'Not enough AP: {what} costs {need}, {name} has {have}.', fat: '{name} is too tired for it. WAIT, or END TURN.', walk: 'Leaves {left} AP: {what} costs {need}.',
+  black: "{who} doesn't fight. Put the ones who do down first.",   /* CREW TWO (rule 670(e)): the black ball */
   climbed: '{name} climbed this turn: no blow and no shot until the next one.' };   /* draft:true */
 /* CLIMB OR ATTACK (rule 328): the word on the strike square, the tag over him, the line, and the warning before the walk (draft:true) */
 /* __THE_BIG_SWING__ (COMBAT THIRTEEN, rule 551(g)): the words when AUTO steps a man out of a ring for the swing (attempts, draft:true) */
@@ -17717,8 +17766,8 @@ function tapAt(px, py) {
     if (!FIGHT.canStrike(u, who)) { const rr = FIGHT.rounds(u), spent = rr && rr.left <= 0 && !FIGHT.reloadSkill(u.weapon);
       const why = FIGHT.strikeWhy(u, who) || { why: 'range' };
       say(spent ? 'No ' + armName(u, u.weapon) + ' left.' : why.why === 'ap' ? wfill(REFUSE_SAYS.ap, { what: why.shot ? 'the shot' : 'the blow', need: why.need, name: u.name, have: why.have })
-        : why.why === 'fat' ? wfill(REFUSE_SAYS.fat, { name: u.name }) : why.why === 'climbed' ? wfill(REFUSE_SAYS.climbed, { name: u.main ? 'You' : u.name }) : who.name + ' is out of reach.' + reachWords(u), true);
-      if (spent || why.why === 'ap' || why.why === 'fat' || why.why === 'climbed') sfx('ui_deny'); UI.pend = null; return; }
+        : why.why === 'fat' ? wfill(REFUSE_SAYS.fat, { name: u.name }) : why.why === 'climbed' ? wfill(REFUSE_SAYS.climbed, { name: u.main ? 'You' : u.name }) : why.why === 'black' ? wfill(REFUSE_SAYS.black, { who: who.name }) : who.name + ' is out of reach.' + reachWords(u), true);
+      if (spent || why.why === 'ap' || why.why === 'fat' || why.why === 'climbed' || why.why === 'black') sfx('ui_deny'); UI.pend = null; return; }
     if (UI.pend && UI.pend.target === who) { UI.pend = null; FIGHT.strike(u, who); take(); return; }
     UI.pend = { target: who, pv: FIGHT.preview(u, who) }; aimSay(u, who);
     /* the first fight teaches (COMBAT [the first fight teaches]): the first aim; the first man in cover */

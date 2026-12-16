@@ -1,5 +1,22 @@
 # CREW TWO (VAMILY rule 670 (a) to (f), ask rows 1311, 1312, 1313)
 
+BUILT 12/16r, NOT YET SEEN BY HIM: THE CAMP IS THE BLACK BALL (670(a)(e), amends 468; ask rows 1312, 1313).
+- Paolo 12/16: 'it's like Pool like for you to win like you gotta hit that black ball into the hole... it works the other way around too
+  when we have to attack caravans'.
+- One rule in slices/BOHEMIA_FIGHT.html (blackBall): a non-fighter (his camp; theirs: a caravan's driver and trader, a camp's cook) cannot
+  be struck, shot, swept, caught in a shape or free-swung while a fighter of his side stands; canStrike, strikeWhy ('black', said on a tap),
+  canSweep, shapeFoes, zocOn and the brain's lists read it. The camp stands on top of the cap (12 fighters plus the camp); the hall and
+  the crew screen count fighters only; TAKE ON never shut by a full company. A caravan (map party agenda caravan -> party.caravan) brings
+  THE DRIVER and THE TRADER, a contract:camp brings THE COOK (records/target/bb/ours.json black_ball). On a loss the camp is taken.
+- Found: worthChase counted his camp as chasers, so AUTO never ended a rout the camp stood beside (1 fight in 60 ran 1,963 rounds): fighters
+  only now. My build-1 slip: engine/bohemia_camp.js's copy of the camp words was stale; refreshed. FIGHT ENGINE ONE's unguarded
+  window.__GARBAGE_BACK in byId broke every headless fight gate: guarded (ask row 1316).
+- Gates: THE CAMP IS THE BLACK BALL (11/0, P1 P2 red); THE STAFF FIGHT TOO re-aimed to 670 (S1a, S1b, S5, S8b, S8c, S10a, S10b, S12d,
+  its control patch and plant): 38/1, the 1 (S11a) red on main before me (the alpha's door line gained !o.only long ago).
+- Phone (rule 668): my rule costs nothing per brain step (headless, same men); the fight carries 2 more of his men now (the ruling).
+  The before/after numbers are in the commit and the record.
+- Record: records/BOHEMIA_CREW_TWO_THE_CAMP_IS_THE_BLACK_BALL_12_16_26.md.
+
 BUILT 12/16q, NOT YET SEEN BY HIM: THE SHELTER LINE, HIS TWO VETERANS COME BACK (670(c)(f), ask rows 1311, 1313).
 - Paolo 12/16: 'you made me accidentally kick two of my fucking veterans and I can't get them back' / 'where would I go to get people I dismissed'.
 - Measured: a let-go erased the man (the crew screen's save keeps only the men in the company, the hire lock scrubbed his hire row, the
@@ -26,6 +43,5 @@ BUILT 12/16o, NOT YET SEEN BY HIM: NOBODY IS LET GO BY ACCIDENT (670(b), ask row
   Re-aimed: THE CREW SCREEN READS R10 (the question is the phone's now).
 - Record: records/BOHEMIA_CREW_TWO_NOBODY_LET_GO_BY_ACCIDENT_12_16_26.md.
 
-NEXT: (3) THE CAMP IS THE BLACK BALL (670(a)(e)): one rule in slices/BOHEMIA_FIGHT.html (a non-fighter cannot be hit while a fighter of
-his side stands: canStrike, canSweep/shapeFoes, the free swings), their side's drivers/traders/cooks for a caravans band or a camp, the
-camp out of the fighters' cap (fieldCap no longer minus staffIn), the crew screen's count and the hall's companyNow without the camp.
+NEXT: rule 670 is built whole. If he picks another of the three pitches for where a man let go goes (the day-labor lot, the rival
+crew), engine/bohemia_shelter_line.js is the one place that decides it.
