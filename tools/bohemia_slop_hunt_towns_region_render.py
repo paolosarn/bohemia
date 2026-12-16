@@ -28,7 +28,7 @@ SCR = os.environ.get('SLOP_OUT') or '/tmp/slop_hunt_towns_render'
 os.makedirs(SCR, exist_ok=True)
 SHIP = os.path.join(R, 'slices/settlement_ground_towns')
 COOK8 = os.path.join(R, 'records/target/cook_town_screens/cook8')
-MARGIN = 70        # a sign's post and board throw their shadow this far on the picture's ground
+MARGIN = int(([a.split('=')[1] for a in sys.argv if a.startswith('--margin=')] or ['70'])[0])   # a sign's post and board throw their shadow this far on the picture's ground (12/16: Remnants' day sun throws it farther, --margin=150)
 TOP = int(([a.split('=')[1] for a in sys.argv if a.startswith('--top=')] or ['30'])[0])   # 12/16: by night a lit board bounced the lamp onto the wall over it (Blues' scissors); --top=160 reaches it
 
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
