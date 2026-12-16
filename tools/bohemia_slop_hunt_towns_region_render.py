@@ -78,6 +78,8 @@ def main():
     C8.signs_save = lambda name: None     # COOK EIGHT's signs record is its own; nothing here writes into the repo's records
     if '--no-check' in sys.argv:          # the layout checks have moved on since a picture was shipped (the phone's corner on the wide): the
         C8.check = lambda town, pl, comp: []   # spot it was shipped with is taken as it stands; the edge band (lay_regions) is the judge of the frame
+        TW = sys.modules.get('bohemia_cook_every_town_tall_and_wide_10_26_26')   # and the walk's own door check (12/16: Remnants' wide refused by it)
+        if TW is not None: TW.check_layout = lambda *a, **k: []
     made = []          # objects to hide at render time (the post signs)
 
     if DO_SIGNS:       # the post sign is still BUILT (so the walk, the checks and the moves are COOK EIGHT's own), never drawn
