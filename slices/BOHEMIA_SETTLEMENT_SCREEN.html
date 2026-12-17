@@ -8358,8 +8358,8 @@ function hireIntoCompany(def){
    kick two of my fucking veterans and I can't get them back' and 'where would I go to get people I dismissed'). The coordinator's
    default of his three pitches: a man he let go waits in the line of the town nearest where he let him go, with the men looking for
    work by its hall, a cot at the shelter and its soup line; he STANDS IN THAT LINE in the town's picture, as himself, and a tap on him
-   (or the hall) shows his row under the hall's men: his face, his name, his level, his nights there, what he owes the shelter and how
-   much thinner he is; a tap on his face and he says it from his own mouth; TAKE BACK pays the shelter and he is in the company again,
+   (or the hall) shows his row under the hall's men: his face, his name, his level, his nights there and what he owes the shelter (EXACT
+   ONE 12/17, rule 670(h): never 'thinner', the nights take nothing off him); a tap on his face and he says it from his own mouth; TAKE BACK pays the shelter and he is in the company again,
    whole (his record rides back in his hire's row, engine/bohemia_shelter_line.js). The two veterans let go by the highlight fault
    (670(b)) stand in the line of the first town opened, fresh: they owe nothing (the fault was ours). Words
    records/target/bb/shelter_line.json, draft:true.
@@ -8414,7 +8414,7 @@ function shelterCard(x, Wd, F){
   var nm = document.createElement('div'); nm.className = 'rname';
   var b = document.createElement('b'); b.textContent = String(x.name).toUpperCase(); nm.appendChild(b);
   var w = document.createElement('span'); w.textContent = F(Wd.sub, { level: x.level, nights: x.nightsWord, town: x.here ? Wd.where_here : BohemiaShelter.townSay(x.town, 'up') }); w.style.display = 'block'; w.style.marginLeft = '0'; w.style.paddingLeft = '0'; nm.appendChild(w); row.appendChild(nm);   /* 670(g): whose line he waits in, as the map's plate says it; its own line under his name (MEASURED upright: inline, it broke mid-line and a dot started the next) */
-  var full0 = companyFull(), d = document.createElement('p'); d.className = 'rdoes'; d.textContent = (x.owes ? F(Wd.owes, { owes: moneyWord(x.owes) }) : Wd.owes_none) + (x.thin && x.thin.hp ? ' ' + F(Wd.thin, { hp: x.thin.hp, fatigue: x.thin.fatigue }) : '') + (full0 ? ' ' + Wd.full : ''); row.appendChild(d);   /* draft:true; a full company says why his key is dark */
+  var full0 = companyFull(), d = document.createElement('p'); d.className = 'rdoes'; d.textContent = (x.owes ? F(Wd.owes, { owes: moneyWord(x.owes) }) : Wd.owes_none) + (full0 ? ' ' + Wd.full : ''); row.appendChild(d);   /* draft:true; a full company says why his key is dark. EXACT ONE 12/17 (rule 670(h)): no 'Thinner' line: the nights take nothing off him */
   var more = document.createElement('div'), opened = false; more.className = 'rmore';
   var open = function(){ if(!opened){ opened = true; if(x.look) more.appendChild(retinueFig(x.look)); var q = document.createElement('p'); q.className = 'rsays'; q.textContent = '“' + x.says + '”'; more.appendChild(q); }
     var on = !row.classList.contains('open'); row.classList.toggle('open', on);

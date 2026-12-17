@@ -12641,7 +12641,7 @@ GATES = [
     ('THE SHELTER LINE', ['node', 'gates/the_shelter_line_gate.js'],
      "CREW TWO 12/16, VAMILY rule 670(c)(f), ask rows 1311 and 1313 (Paolo 12/16: 'you made me accidentally kick two of my fucking veterans "
      "and I can't get them back' and 'where would I go to get people I dismissed'); records/BOHEMIA_CREW_TWO_THE_SHELTER_LINE_12_16_26.md. "
-     "Headless on engine/bohemia_shelter_line.js: H1 owes and thins by the night, capped; H2 takeBack carries his whole record; H3 the fault's "
+     "Headless on engine/bohemia_shelter_line.js: H1 owes by the night, never thinner (EXACT ONE 12/17, rule 670(h): no thin(), no hunger in the engine or the file); H2 takeBack carries his whole record, his numbers exactly as he left; H3 the fault's "
      "man fresh at his fight-mates' level (the company book), an older let-go quietly gone; H4 the road's and the bill's men in no line; H5 "
      "he leaves after his nights, the feed says where, once; H6 the engine reads records/target/bb/shelter_line.json. Live on the demo from "
      "his late save, a finger (the mouse on the laptop), upright, sideways and 1920x1080: L1 the let-go line says where he went and his row "
@@ -12657,7 +12657,7 @@ GATES = [
      "late save, a finger (the mouse on the laptop), upright, sideways and 1920x1080: L1 THE ROAD KNIGHT let go keeps his record and town A's "
      "line; L2 three nights on, a DIFFERENT town B's hall lists him with A's name, his level, 3 NIGHTS and 2 + 2 x 3 owed (he does not stand "
      "in B's picture), the fault's veterans too; L3 TAKE BACK at B takes exactly that, he is out of every list, the keeper says word went to "
-     "A; L4 the crew screen: back whole, less the three nights; L5 the fault's veteran back from B for nothing; L6 nothing thrown. PLANTED: "
+     "A; L4 the crew screen: back whole, exactly as he left after three nights (EXACT ONE 12/17, rule 670(h)); L5 the fault's veteran back from B for nothing; L6 nothing thrown. PLANTED: "
      "__PLANT_HALL_HERE_ONLY (L2 red), __PLANT_SHELTER_FREE (L3 red), __PLANT_SHELTER_NO_RECORD (L4 red). About 20 min", True),
     ('HIS STATS COME BACK', ['node', 'gates/his_stats_come_back_gate.js'],
      "STATS BACK ONE 12/17, ask row 1321, a bug under VAMILY rule 670(c) (Paolo 12/17 on GARRETT 'HEADSMAN' GAINES back at LEVEL 11 with "
@@ -12666,11 +12666,24 @@ GATES = [
      "H1 the search (the crew screen's record, the hand-over, its bench, the bell's copies; the highest level; never their gear; NEW GAME's "
      "copy never read); H2 nothing survived: his missing level-ups equal to a replay of the roster's own levelUp and raise, the same on two "
      "phones; H3 over the lowest level-11 numbers the roll can give (his picture's are under); H4 a kept man back with every number at 0 "
-     "nights, less only the hunger at 4; H5 the repair of a man already back paid once, level and 10 points untouched, his hire row marked "
+     "and 4 nights alike (EXACT ONE 12/17, rule 670(h)); H5 the repair of a man already back paid once, level and 10 points untouched, his hire row marked "
      "once with his stars; H6 a kept man never repaired. Live on the demo from his late save with Garrett back the old way, the crew screen "
      "pressed open, upright, sideways and 1920x1080: L1 a level-11 man's numbers, the engine's replay; L2 level 11, 10 points; L3 his record "
      "and hire row marked, stars kept; L4 opened again, nothing moves; L5 nothing thrown. PLANTED: __PLANT_NO_LEVELS_BACK (H2, H5, live L1 "
      "red: the before picture), __PLANT_KEPT_TRIP_CHANGES (H4 red), __PLANT_LEVELS_TWICE (H5 red). About 10 min", True),
+    ('HE COMES BACK EXACTLY', ['node', 'gates/he_comes_back_exactly_gate.js', 'phone_portrait'],
+     "EXACT ONE 12/17, VAMILY rule 670(h), ask row 1324 (Paolo 12/17, after BUILD 12/17a rebuilt his fault veterans' numbers: 'Why cant "
+     "their stats stay exactly the same??? Moving forward man wtf'); records/BOHEMIA_EXACT_ONE_HE_COMES_BACK_EXACTLY_12_17_26.md. Headless on "
+     "engine/bohemia_shelter_line.js: E1 a kept man let go and taken back after 0, 1 and 9 nights from his own and another town's hall comes "
+     "back with every field he left with, the hire row the same man; E2 his pieces in the stash back on him, nothing doubled, a sold piece "
+     "gone; E3 no thin(), no hunger, no 'Thinner'; E4 the old save: a man taken back thinner gets the drop back once (the purse's shelter "
+     "line, a copy of him from before, his last fight in the company book), marked on his record and his hire row, never twice, never a "
+     "man this build took back; E5 the fight's hand-over before the crew screen keeps him. Live on the demo from his late save "
+     "(tools/bohemia_exact_one_let_go_and_back.js), a finger (the mouse on the laptop), upright 0 nights his own hall, sideways 1 night "
+     "another hall with the stash full, 1920x1080 9 nights another hall: L1 every field the same; L2 opened again; L3 saved and opened "
+     "again (CONTINUE); L4 nobody else moved; L5 no 'Thinner', 2 + 2 a night paid; L6 the stash; L7 nothing thrown; L8 the old save on "
+     "the crew screen, once. PLANTED: __PLANT_KEPT_TRIP_CHANGES (E1 red), __PLANT_THIN_BACK (E1, E3, E5, live L1 red), __PLANT_THIN_TWICE "
+     "(E4 red). In the suite: headless, its plants and the phone upright live (COORDINATOR 12/17: the whole walk took over the 600 s cap and was killed red every run; the phone leg measured 356 s, 39/0); the sideways, laptop, old-save and live-plant legs run at ship with no argument. About 6 min", True),
     ('THE CAMP IS THE BLACK BALL', ['node', 'gates/the_camp_is_the_black_ball_gate.js'],
      "CREW TWO 12/16, VAMILY rule 670(a)(e), amends 468, ask rows 1312 and 1313 (Paolo 12/16: 'it's like Pool like for you to win like you "
      "gotta hit that black ball into the hole... they're not able to be attacked maybe until everyone else is killed and maybe that it works "

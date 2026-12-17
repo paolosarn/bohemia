@@ -1,22 +1,14 @@
 {
-  "_about": "THE SHELTER LINE (CREW TWO 12/16/26, VAMILY rule 670(c)(f), ask rows 1311, 1313; Paolo 12/16: 'you made me accidentally kick two of my fucking veterans and I can't get them back' and 'where would I go to get people I dismissed'). The coordinator's default of his three pitches, built until he picks another: a man he lets go walks to the nearest town and waits in its line with the men looking for work, sleeping at the shelter and eating in its soup line; a tap on him there pays off what he owes the shelter and he comes back with his level, his perks, the gear he walked off with and his wounds. Each night he waits he owes a little more and comes back a little thinner; after enough nights he is gone, and the feed says where. Battle Brothers first: a dismissed brother is gone for good (the wiki's Dismiss); this is ours on top, the economic apocalypse's own place for a man with no company. Engine engine/bohemia_shelter_line.js reads this file; the numbers are TUNING's to move, the words are attempts.",
+  "_about": "THE SHELTER LINE (CREW TWO 12/16/26, VAMILY rule 670(c)(f), ask rows 1311, 1313; Paolo 12/16: 'you made me accidentally kick two of my fucking veterans and I can't get them back' and 'where would I go to get people I dismissed'). The coordinator's default of his three pitches, built until he picks another: a man he lets go walks to the nearest town and waits in its line with the men looking for work, sleeping at the shelter and eating in its soup line; a tap on him there pays off what he owes the shelter and he comes back with his level, his perks, the gear he walked off with and his wounds. Each night he waits he owes a little more; after enough nights he is gone, and the feed says where. EXACT ONE 12/17 (VAMILY rule 670(h), ask row 1324; Paolo 12/17: 'Why cant their stats stay exactly the same??? Moving forward man wtf'): he comes back with EXACTLY the numbers he left with; the nights no longer thin him (the hunger numbers are gone from this file); the pieces of his the let-go put in the stash go back on him if they are still there; a man BUILD 12/16q to 12/17a took back thinner gets the drop back once (engine thinOwed). Battle Brothers first: a dismissed brother is gone for good (the wiki's Dismiss); this is ours on top, the economic apocalypse's own place for a man with no company. Engine engine/bohemia_shelter_line.js reads this file; the numbers are TUNING's to move, the words are attempts.",
   "draft": true,
   "owe": {
     "first_night": 2,
     "per_night": 2,
     "why": "a cot and a bowl: two batteries a night, the first night too. Seven nights is 16, a few batteries against a hire's 30 to 200"
   },
-  "hunger": {
-    "per_night": {
-      "hp": 1,
-      "fatigue": 1
-    },
-    "most": 6,
-    "why": "a man on one bowl a day loses strength: a point of health and of endurance a night, six at most; it stays on his sheet when he comes back (the longer you wait, the less of him comes back)"
-  },
   "gone_after_nights": 10,
   "fault_window_days": 20,
-  "fault_why": "a man let go before the shelter line existed (no record kept with him) and let go within this many days of today was let go by the highlight fault of 12/16 (rule 670(b)): he waits in the line of the next town opened, fresh (no debt, not thin), the fault was ours. Older ones left long ago and are not shown",
+  "fault_why": "a man let go before the shelter line existed (no record kept with him) and let go within this many days of today was let go by the highlight fault of 12/16 (rule 670(b)): he waits in the line of the next town opened, fresh (no debt), the fault was ours. Older ones left long ago and are not shown",
   "words": {
     "head": "AT THE SHELTER",
     "sub": "LEVEL {level}  ·  {nights}  ·  {town}",
@@ -26,13 +18,13 @@
     "where_here": "HERE",
     "owes": "Owes the shelter {owes}.",
     "owes_none": "Owes nobody.",
-    "thin": "Thinner: health {hp}, endurance {fatigue}.",
     "take": "Take back",
     "says": "Cot by the door at the shelter, one bowl a day. I owe them {owes}. Square it and I'm yours again, boss.",
     "says_first": "I owe the shelter for one night, {owes}. Square it and I'm back.",
     "says_fresh": "Somebody tapped the wrong name, boss. I've been waiting right here. Nobody owes nobody.",
     "back": "{name} is back with you.",
     "back_paid": "{name} is back with you. You paid the shelter {owes}.",
+    "back_gear": "{He} took {his} gear back out of the stash.",
     "back_far": "I sent word to {town}. {name} is back with you.",
     "back_far_paid": "I sent word to {town}. {name} is back with you. You paid the shelter {owes}.",
     "full": "No room: your company is full.",

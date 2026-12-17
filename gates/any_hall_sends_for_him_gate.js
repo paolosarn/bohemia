@@ -12,7 +12,7 @@
         this town's first; here() still this town's only (the picture's line)
      A2 a man past his nights, a man gone, the road's and the bill's men: in nobody's list (the nights and the limit unchanged)
      A3 takeBack from BOULDER CITY for HENDERSON's man: the price is first_night + per_night x nights, the same as from his own hall; his
-        record whole in the hired row (level, xp, perks, his numbers less the nights); far, and the keeper's line says where word went
+        record whole in the hired row (level, xp, perks, his numbers exactly as he left: rule 670(h)); far, and the keeper's line says where word went
      A4 the old fault's man already claimed by one town: listed in another town's list, fresh, free, taken back from there
      A5 the words: the card's line names the town, HERE for this town's own; the file and the engine agree
      A6 PLANTED in the engine (all() swapped for here()): A1 red
@@ -24,7 +24,7 @@
         by A is listed too, fresh, free; a fault's man nobody claimed yet joins B's own line (HERE)
      L3 TAKE BACK at B with a finger: the purse less by exactly that price; he is in the hired, out of the let-go list and every list;
         the keeper says word went to A
-     L4 the crew screen: he is back whole: his level, his XP, his perk, his numbers less the three nights
+     L4 the crew screen: he is back whole: his level, his XP, his perk, his numbers exactly as he left (EXACT ONE 12/17, rule 670(h))
      L5 his fault-lost veteran taken back from B for nothing
      L6 nothing thrown
    PLANTED (the phone upright): P1 the hall lists only its own line (__PLANT_HALL_HERE_ONLY): L2 red; P2 the shelter never paid
@@ -65,7 +65,7 @@ function headless(plant) {
   ok(tag + 'A2 the nights and the limit unchanged: JOE owes ' + price(4) + ' at 4 nights, leaves after ' + G, !!joe && joe.nights === 4 && joe.owes === price(4) && joe.left === G - 4 && S.all(48 + G + 1, 'X').every(x => x.name !== 'JOE'), joe && JSON.stringify([joe.nights, joe.owes, joe.left]));
   const tb = S.takeBack('JOE', 52, 'BOULDER CITY'), h = get('bohemia.hired.v1') || [], hj = h.find(x => x.name === 'JOE');
   ok(tag + 'A3 taken back from another town\'s hall: the same price, far, the keeper says where word went', !!tb && tb.owes === price(4) && tb.far === true && tb.town === 'HENDERSON' && /sent word to the HENDERSON/.test(tb.words) && new RegExp(price(4) + ' batteries').test(tb.words), tb && JSON.stringify([tb.owes, tb.far, tb.words]));
-  ok(tag + 'A3 his record whole: level, xp, perks, his numbers less his nights', !!hj && hj.climb && hj.climb.level === 6 && hj.climb.xp === 3200 && hj.climb.perks[0] === 'dodge' && hj.stats.hp === 60 + tb.thin.hp && hj.stats.fatigue === 100 + tb.thin.fatigue && tb.thin.hp === -4, hj && JSON.stringify([hj.climb, hj.stats]));
+  ok(tag + 'A3 his record whole: level, xp, perks, his numbers exactly as he left after 4 nights (EXACT ONE, rule 670(h))', !!hj && hj.climb && hj.climb.level === 6 && hj.climb.xp === 3200 && hj.climb.perks[0] === 'dodge' && hj.stats.hp === 60 && hj.stats.fatigue === 100 && hj.climb.stats.hp === 60 && hj.climb.stats.fatigue === 100 && !('thin' in tb), hj && JSON.stringify([hj.climb, hj.stats]));
   ok(tag + 'A3 out of the let-go list and every town\'s list', !(get('bohemia.walked.v1') || []).some(w => w.name === 'JOE') && !all(52, 'BOULDER CITY').some(x => x.name === 'JOE') && !S.all(52, 'HENDERSON').some(x => x.name === 'JOE'));
   ok(tag + 'A4 the fault\'s man claimed by HENDERSON is listed in BOULDER CITY\'s hall, fresh, free', !!tr && tr.fresh && tr.owes === 0 && tr.town === 'HENDERSON' && !tr.here, JSON.stringify(tr));
   const tt = S.takeBack('TOMAS REYES', 52, 'BOULDER CITY');
@@ -174,9 +174,8 @@ async function live(profile, plant) {
     await fr.evaluate(() => { if (window.BohemiaCrewDoor && !BohemiaCrewDoor.isOpen()) BohemiaCrewDoor.open(); });
     let rf2 = null; for (let k = 0; k < 120 && !rf2; k++) { for (const f of page.frames().filter(f => /ROSTER_SCREEN/.test(f.url()))) { const okk = await f.evaluate(() => !!(window.BohemiaRosterScreen && BohemiaRosterScreen.state.ready && BohemiaRosterScreen.state.crew.some(m => /^THE ROAD KNIGHT/.test(m.name)))).catch(() => false); if (okk) { rf2 = f; break; } } if (!rf2) await page.waitForTimeout(250); }
     const after = rf2 ? await rf2.evaluate(() => { const m = BohemiaRosterScreen.state.crew.find(x => /^THE ROAD KNIGHT/.test(x.name)); return { level: m.level, xp: m.xp, perks: m.perks.slice(), stats: Object.assign({}, m.stats) }; }) : null;
-    const th = (back && back.thin) || { hp: 0, fatigue: 0 }, want = Object.assign({}, before.stats);
-    if (typeof want.hp === 'number') want.hp = Math.max(1, want.hp + (th.hp | 0)); if (typeof want.fatigue === 'number') want.fatigue = Math.max(1, want.fatigue + (th.fatigue | 0));
-    ok(tag + ' L4 the crew screen: he is back whole, his level, XP, perk, his numbers less the three nights (' + th.hp + ')', !!after && th.hp === -3 && after.level === before.level && after.xp === before.xp && JSON.stringify(after.perks) === JSON.stringify(before.perks) && JSON.stringify(after.stats) === JSON.stringify(want), JSON.stringify({ before, after, th }));
+    const want = Object.assign({}, before.stats);   /* EXACT ONE 12/17 (rule 670(h)): the three nights take nothing */
+    ok(tag + ' L4 the crew screen: he is back whole, his level, XP, perk, his numbers exactly as he left after three nights', !!after && !!back && back.nights === 3 && !('thin' in back) && after.level === before.level && after.xp === before.xp && JSON.stringify(after.perks) === JSON.stringify(before.perks) && JSON.stringify(after.stats) === JSON.stringify(want), JSON.stringify({ before, after, back }));
     ok(tag + ' L6 nothing thrown', errs.length === 0, JSON.stringify(errs.slice(0, 3)));
   } catch (e) { ok(tag + ' the walk ran', false, String(e.stack || e).slice(0, 300)); }
   await d.close();

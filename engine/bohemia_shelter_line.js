@@ -4,8 +4,9 @@
    THE COORDINATOR'S DEFAULT OF HIS THREE PITCHES, built until he picks another: THE SHELTER LINE. A man he lets go walks to the town
    nearest the company and waits in its line with the men looking for work (the town's own line at its hall, the one the game already
    draws), sleeping on a cot at the shelter and eating in its soup line. A tap on him there pays off what he owes the shelter and he
-   comes back with his level, his perks, the gear he walked off with and his wounds. Every night he waits he owes a little more and
-   comes back a little thinner; after enough nights he is gone, and the feed says where.
+   comes back with his level, his perks, the gear he walked off with and his wounds. Every night he waits he owes a little more; after
+   enough nights he is gone, and the feed says where. EXACT ONE 12/17 (rule 670(h), ask row 1324; Paolo 12/17: 'Why cant their stats
+   stay exactly the same??? Moving forward man wtf'): the nights NO LONGER THIN HIM. He comes back with exactly the numbers he left with.
    MEASURED FIRST (records/BOHEMIA_CREW_TWO_THE_SHELTER_LINE_12_16_26.md): a man let go lost his whole record on the crew screen's next
    save (saveClimb writes only the men in the company), his hired row was scrubbed out of bohemia.hired.v1, and his line and hand-over
    with it. What survived: his name and face in the let-go row, and his level, perks and last wound in the fights' rows
@@ -26,8 +27,10 @@
                                            rows, each with .town (whose line he stands in) and .here (that town is this one); this town's
                                            men first, then the man closest to leaving. Any hall lists them; takeBack works from any hall
      BohemiaShelter.owes(row, day)         what he owes the shelter (first_night + per_night a night; 0 for the fault's)
-     BohemiaShelter.thin(row, day)         { hp, fatigue }: what the nights took off him (negative), 0 for the fault's
+     (BohemiaShelter.thin is gone, EXACT ONE 12/17, rule 670(h): the nights take nothing off him)
      BohemiaShelter.takeBack(name, day, from)  out of the let-go list, into the hired, his whole record riding in the hired row
+                                           (EXACT ONE: exactly as he left; his pieces still in the stash back on him; the take-back
+                                           recorded on the row, def.backFrom { nights, owes, day, town })
                                            (def.climb): { def, owes, thin, name, town, far, words } or null. from = the town whose hall
                                            sent for him; another town's man: the keeper sent word, the same price (670(g))
      BohemiaShelter.night(day)             the men whose nights ran out leave; [{ name, town, line }] for the feed, once each
@@ -38,13 +41,13 @@
   'use strict';
   var WK = 'bohemia.walked.v1', HK = 'bohemia.hired.v1', FA = 'bohemia.fight.after.v1';
   /* the copies until the file lands (THE SHELTER LINE gate holds them equal to records/target/bb/shelter_line.json) */
-  var R = { owe: { first_night: 2, per_night: 2 }, hunger: { per_night: { hp: 1, fatigue: 1 }, most: 6 }, gone_after_nights: 10, fault_window_days: 20,
+  var R = { owe: { first_night: 2, per_night: 2 }, gone_after_nights: 10, fault_window_days: 20,
     words: { head: 'AT THE SHELTER', sub: 'LEVEL {level}  ·  {nights}  ·  {town}', nights_one: 'ONE NIGHT', nights_many: '{n} NIGHTS',
-      nights_none: 'FIRST NIGHT', where_here: 'HERE', owes: 'Owes the shelter {owes}.', owes_none: 'Owes nobody.', thin: 'Thinner: health {hp}, endurance {fatigue}.',
+      nights_none: 'FIRST NIGHT', where_here: 'HERE', owes: 'Owes the shelter {owes}.', owes_none: 'Owes nobody.',
       take: 'Take back', says: "Cot by the door at the shelter, one bowl a day. I owe them {owes}. Square it and I'm yours again, boss.",
       says_first: "I owe the shelter for one night, {owes}. Square it and I'm back.", says_fresh: "Somebody tapped the wrong name, boss. I've been waiting right here. Nobody owes nobody.",
       back: '{name} is back with you.', back_paid: '{name} is back with you. You paid the shelter {owes}.',
-      back_far: 'I sent word to {town}. {name} is back with you.', back_far_paid: 'I sent word to {town}. {name} is back with you. You paid the shelter {owes}.', full: 'No room: your company is full.',
+      back_gear: '{He} took {his} gear back out of the stash.', back_far: 'I sent word to {town}. {name} is back with you.', back_far_paid: 'I sent word to {town}. {name} is back with you. You paid the shelter {owes}.', full: 'No room: your company is full.',
       short: '{name} owes the shelter {owes}. You have {have}.',
       walks_to: '{He} walks to the shelter at {town}. Any town\'s hall can send for {him}.', walks_off: "{He} walks to the nearest town's shelter. Any town's hall can send for {him}.",
       gone: ['{name} left the line at {town}. Somebody saw {him} sign on with a salvage crew going north.', '{name} left the line at {town}. {He} took a seat on a bus out to Barstow and never wrote.',
@@ -52,7 +55,7 @@
   var READY = { file: false };
   function merge(j) {
     if (!j || typeof j !== 'object') return;
-    ['owe', 'hunger'].forEach(function (k) { if (j[k] && typeof j[k] === 'object') R[k] = j[k]; });
+    ['owe'].forEach(function (k) { if (j[k] && typeof j[k] === 'object') R[k] = j[k]; });   /* EXACT ONE: no hunger: a file that still carries one is never read for it */
     ['gone_after_nights', 'fault_window_days'].forEach(function (k) { if (typeof j[k] === 'number') R[k] = j[k]; });
     if (j.words && typeof j.words === 'object') for (var w in j.words) R.words[w] = j.words[w];
     READY.file = true;
@@ -85,11 +88,9 @@
   function nights(w, day) { var s = w && w.line && w.line.since; return s == null ? 0 : Math.max(0, (day | 0) - (s | 0)); }
   function waiting(w, day) { return his(w) && !!(w.line && w.line.town) && !w.line.gone && nights(w, day) <= (R.gone_after_nights | 0); }
   function owes(w, day) { if (!w || (w.line && w.line.fresh)) return 0; var o = R.owe || {}; return Math.max(0, (o.first_night | 0) + (o.per_night | 0) * nights(w, day)); }
-  function thin(w, day) {
-    if (!w || (w.line && w.line.fresh)) return { hp: 0, fatigue: 0 };
-    var H = R.hunger || {}, p = H.per_night || {}, most = H.most | 0, n = nights(w, day);
-    return { hp: -Math.min(most, (p.hp | 0) * n), fatigue: -Math.min(most, (p.fatigue | 0) * n) };
-  }
+  /* EXACT ONE 12/17 (rule 670(h)): thin() is gone. The nights in the line take nothing off him. THE OLD HUNGER, kept here only to
+     give it back to a man BUILD 12/16q to 12/17a took back thinner (thinOwed): a point of health and of endurance a night, six at most */
+  var OLD_HUNGER = { hp: 1, fatigue: 1, most: 6 };
   function sexOf(w) { var k = w && (w.kept || w.hiredRow) || {}; if (k.woman || k.sex === 'f') return 'f'; return /woman|_f\d|female/.test(String((w && w.look) || '')) ? 'f' : 'm'; }
   function pron(w) { var f = sexOf(w) === 'f'; return { he: f ? 'she' : 'he', He: f ? 'She' : 'He', him: f ? 'her' : 'him', his: f ? 'her' : 'his' }; }
   /* what the fights remember of him: the newest row with his name (his level, his perks, his wound) */
@@ -174,7 +175,7 @@
   }
   function plantOn(n) { if (glob('__PLANT_' + n)) return true; try { return !!(root.top && root.top !== root && root.top['__PLANT_' + n]); } catch (e) { return false; } }
   /* a hire row back from the fault's line: he came back with no record riding in it (a kept man always carries def.climb) */
-  function faultBack(def) { return !!(def && (def.fault || (def.back != null && def.back !== false && !def.climb)) && (def.level | 0) > 1); }
+  function faultBack(def) { return !!(def && !def.climb && (def.fault || (def.back != null && def.back !== false)) && (def.level | 0) > 1); }   /* EXACT ONE: a man whose record rode back (def.climb) is never 'owed' levels: his numbers are his own */
   /* the crew screen's man m (his numbers as they stand, his stars) and his hire row def: his missing level-ups once; true when paid.
      The caller saves (the crew screen's keep: m.taken rides in its record) and then marks the hire row (markTaken) */
   function owedLevels(m, def) {
@@ -196,6 +197,79 @@
   }
   /* ==== end STATS BACK ONE's helpers (rebuild below uses them) ==== */
 
+  /* ==== EXACT ONE 12/17 (VAMILY rule 670(h), ask row 1324; Paolo 12/17, after BUILD 12/17a rebuilt his two fault veterans' numbers:
+     'Why cant their stats stay exactly the same??? Moving forward man wtf'). A MAN LET GO COMES BACK WITH EXACTLY THE NUMBERS HE LEFT
+     WITH. MEASURED on his late save (records/BOHEMIA_EXACT_ONE_HE_COMES_BACK_EXACTLY_12_17_26.md): one night in the line took a point of
+     health and of endurance (the hunger, now gone), the crew screen put the knife his hire row held at the post on him from nothing, and
+     the armour and helmet he wore stayed in the stash. NOW:
+       fromStash(stashed, gear)  his pieces the let-go put in the stash (kept.stashed, slot by slot) back on him: the same piece, else
+                                 the same kind; a piece the company sold or gave away stays gone. Nothing doubled, nothing made.
+       thinOwed(m, def)          AN OLD SAVE: a man BUILD 12/16q to 12/17a took back thinner (his hire row says back, his record rode in it,
+                                 no backFrom: the take-back before this build) gets the drop back ONCE on the numbers he has now. How much:
+                                 the take-back's own record first (the purse's line 'shelter:<name>', the price is 2 + 2 a night), else a
+                                 copy of him from before he left (the same level, the six other numbers the same: the exact difference),
+                                 else his nights from his last fight in the company book to the take-back; the old hunger: a point each a
+                                 night, six at most. The mark (thinBack) rides in his crew-screen record and then his hire row
+       markThinBack(name, mark)  the mark on his hire row once, and its numbers made whole too (so his record laid back on is whole) ==== */
+  var BAG = 'bohemia.bag.v1';
+  function bare(it) { var x = {}; for (var k in it) if (k !== 'keep') x[k] = it[k]; return JSON.stringify(x); }
+  function fromStash(stashed, gear) {
+    if (!stashed || typeof stashed !== 'object' || !gear) return [];
+    var bag = ls(BAG, null); if (!Array.isArray(bag)) return [];
+    var took = [];
+    Object.keys(stashed).forEach(function (sl) {
+      var want = stashed[sl]; if (!want || !want.id || gear[sl]) return;
+      var i = -1, wb = bare(want);
+      bag.forEach(function (it, j) { if (i < 0 && it && it.id === want.id && bare(it) === wb) i = j; });   /* the same piece, as it went in */
+      if (i < 0) bag.forEach(function (it, j) { if (i < 0 && it && it.id === want.id && (it.kind || null) === (want.kind || null)) i = j; });   /* else the same kind (mended, or one of two) */
+      if (i < 0) return;
+      var it = bag.splice(i, 1)[0]; if (want.keep === undefined) delete it.keep; else it.keep = want.keep;   /* as he wore it: the stash's keep mark off */
+      gear[sl] = it; took.push(sl);
+    });
+    if (took.length) put(BAG, bag);
+    return took;
+  }
+  function up7(n, fb) {   /* a function the map's page holds, up the frames */
+    try { for (var w = root, i = 0; w && i < 7; i++) { if (typeof w[n] === 'function') return w[n]; if (!w.parent || w.parent === w) break; w = w.parent; } } catch (e) {}
+    return fb || null;
+  }
+  function keptBack(def) { return !!(def && def.climb && typeof def.climb === 'object' && def.back != null && def.back !== false && !def.backFrom && !def.found && !def.fault); }
+  /* how many nights the old take-back thinned him for, and what it was read from */
+  function oldNights(name, def, m) {
+    var K = up(name), o = R.owe || {}, first = o.first_night | 0, per = o.per_night | 0;
+    try { var pg = up7('purseGet'), pu = pg ? pg() : null, es = pu && Array.isArray(pu.entries) ? pu.entries : [];
+      for (var i = es.length - 1; i >= 0; i--) { var e = es[i]; if (e && e.reason && up(String(e.reason).replace(/^shelter:/, '')) === K && /^shelter:/.test(e.reason) && per > 0) return { nights: Math.max(0, Math.round((Math.abs(e.amount) - first) / per)), from: 'the purse: ' + e.reason }; } } catch (e) {}
+    if (m && wholeStats(m.stats)) {   /* a copy of him from before he left: the same level, the six others the same, health and endurance down by the same nights */
+      var cands = [], climb = function (c, from) { c = parse(c); if (!c || typeof c !== 'object' || Array.isArray(c)) return; for (var n in c) if (up(n) === K && c[n]) cands.push([c[n], from]); };
+      var hand = function (co, from) { co = parse(co); if (Array.isArray(co)) co.forEach(function (x) { if (x && x.name && up(x.name) === K) cands.push([x, from]); }); };
+      var fs = ls('bohemia.fight.start.v1', null), fk = fs && fs.keys;
+      if (fk && typeof fk === 'object') { climb(fk['bohemia.climb.v1'], 'the bell\'s copy of the crew screen'); hand(fk['bohemia.company.v1'], 'the bell\'s copy of the hand-over'); }
+      for (var c = 0; c < cands.length; c++) { var x = cands[c][0], st = x.stats; if (!wholeStats(st) || (x.level | 0) !== (m.level | 0)) continue;
+        var dh = st.hp - m.stats.hp, df = st.fatigue - m.stats.fatigue;
+        if (dh > 0 && dh === df && dh <= OLD_HUNGER.most && STATS8.every(function (k) { return k === 'hp' || k === 'fatigue' || st[k] === m.stats[k]; })) return { nights: dh, from: cands[c][1], exact: true }; }
+    }
+    var B = ls('bohemia.book.v1', null), last = null, back = def.back | 0;
+    if (B && Array.isArray(B.fought)) B.fought.forEach(function (f) { if (f && Array.isArray(f.n) && f.n.indexOf(K) >= 0 && f.d != null && (f.d | 0) <= back && (last == null || (f.d | 0) > last)) last = f.d | 0; });
+    if (last != null) return { nights: Math.max(0, back - last), from: 'the company book: his last fight on day ' + last + ', taken back on day ' + back };
+    return { nights: 0, from: 'nothing recorded' };
+  }
+  function thinOwed(m, def) {
+    if (!m || !keptBack(def) || !wholeStats(m.stats)) return false;
+    if ((def.thinBack || m.thinBack) && !plantOn('THIN_TWICE')) return false;   /* the gate's plant (P3): the mark ignored */
+    var n = oldNights(m.name || def.name, def, m), hp = Math.min(OLD_HUNGER.most, OLD_HUNGER.hp * (n.nights | 0)), fat = Math.min(OLD_HUNGER.most, OLD_HUNGER.fatigue * (n.nights | 0));
+    m.thinBack = { hp: hp, fatigue: fat, nights: n.nights | 0, from: n.from, day: today(0) || null };
+    if (hp) m.stats.hp += hp; if (fat) m.stats.fatigue += fat;
+    return true;
+  }
+  function markThinBack(name, mark) {
+    var h = ls(HK, []), k = key(name), hit = false; if (!Array.isArray(h) || !mark) return false;
+    h.forEach(function (x) { if (x && x.name && key(x.name) === k && !x.thinBack) { x.thinBack = mark;
+      [x.stats, x.climb && x.climb.stats].forEach(function (st) { if (st && typeof st.hp === 'number') { st.hp += mark.hp | 0; st.fatigue += mark.fatigue | 0; } }); hit = true; } });
+    if (hit) put(HK, h);
+    return hit;
+  }
+  /* ==== end EXACT ONE's helpers ==== */
+
   /* the men with no town yet stand in this town's line */
   function claim(town, day) {
     if (!town) return 0; day = day | 0;
@@ -215,9 +289,9 @@
   function bat(n) { try { var M = root.BohemiaMoneyWords; if (M && M.bat) return M.bat(n); } catch (e) {} return n + (n === 1 ? ' battery' : ' batteries'); }
   function says(w, day) { var W = R.words, o = owes(w, day); if (w.line && w.line.fresh) return W.says_fresh; return fill(nights(w, day) < 1 ? W.says_first : W.says, { owes: bat(o) }); }
   function card(w, day, town) {
-    var W = R.words, n = nights(w, day), t = thin(w, day);
+    var W = R.words, n = nights(w, day);
     return { key: 'back:' + key(w.name), name: String(w.name), look: w.look || (w.kept && w.kept.look) || (w.hiredRow && w.hiredRow.look) || null, level: levelOf(w), nights: n,
-      nightsWord: n < 1 ? W.nights_none : n === 1 ? W.nights_one : fill(W.nights_many, { n: n }), owes: owes(w, day), thin: t, fresh: !!(w.line && w.line.fresh),
+      nightsWord: n < 1 ? W.nights_none : n === 1 ? W.nights_one : fill(W.nights_many, { n: n }), owes: owes(w, day), fresh: !!(w.line && w.line.fresh),
       fault: !!(w.line && w.line.fault), says: says(w, day), sex: sexOf(w), left: Math.max(0, (R.gone_after_nights | 0) - n),
       town: String(w.line.town), here: town != null && up(w.line.town) === up(town) };
   }
@@ -240,18 +314,31 @@
     if (!def.hid) def.hid = 'h' + (Date.now ? Date.now().toString(36) : '0') + Math.random().toString(36).slice(2, 6);
     if (k) {
       if (k.bgId && !def.background) def.background = k.bgId;
-      if (k.stats) { def.stats = {}; for (var s in k.stats) def.stats[s] = k.stats[s]; if (typeof def.stats.hp === 'number') def.stats.hp = Math.max(1, def.stats.hp + (t.hp | 0)); if (typeof def.stats.fatigue === 'number') def.stats.fatigue = Math.max(1, def.stats.fatigue + (t.fatigue | 0)); }
-      if (k.stars) def.stars = k.stars; if (k.trait) def.trait = k.trait; if (Array.isArray(k.traits)) def.traits = k.traits.slice();
-      def.level = k.level | 0 || def.level || 1; def.perks = undefined;   /* his perks ride in his record, never twice */
+      /* EXACT ONE 12/17 (rule 670(h)): every number EXACTLY as he left it; the nights take nothing (the hunger is gone) */
+      if (k.stats) { def.stats = {}; for (var s in k.stats) def.stats[s] = k.stats[s]; }
+      if (plantOn('THIN_BACK') && def.stats && t) { def.stats.hp = Math.max(1, def.stats.hp - Math.min(OLD_HUNGER.most, t.nights | 0)); def.stats.fatigue = Math.max(1, def.stats.fatigue - Math.min(OLD_HUNGER.most, t.nights | 0)); }   /* the gate's plant (gates/he_comes_back_exactly_gate.js P2): the thinning back */
+      if (k.stars) def.stars = JSON.parse(JSON.stringify(k.stars)); if (k.trait) def.trait = k.trait; if (Array.isArray(k.traits)) def.traits = k.traits.slice();
+      def.level = k.level | 0 || def.level || 1;
       var C0 = fd ? rosterOf() : null, kx = k.xp, kp = k.points | 0;
       if (fd) {   /* found: the fight's hand-over keeps no XP and no points; his level's own, less the perks he holds (the roster's one count) */
         def.found = fd.from;
         if (kx == null && C0 && C0.xpFor) kx = C0.xpFor(def.level);
         if (k.points == null) kp = C0 && C0.pointsAt ? Math.max(0, C0.pointsAt(def.level) - (k.perks || []).length) : 0;
       }
-      def.climb = { xp: kx, level: def.level, points: kp, perks: Array.isArray(k.perks) ? k.perks.slice() : [], stats: def.stats || k.stats || null, gear: fd ? null : (k.gear || null),   /* found: never his gear (the old let-go stowed it: his twice) */
+      var wear = fd ? null : (k.gear ? JSON.parse(JSON.stringify(k.gear)) : null);   /* found: never his gear (the old let-go stowed it: his twice) */
+      def.climb = { xp: kx, level: def.level, points: kp, perks: Array.isArray(k.perks) ? k.perks.slice() : [], stats: def.stats ? JSON.parse(JSON.stringify(def.stats)) : (k.stats || null), gear: wear,
         hurt: k.hurt || null, mark: k.mark || null, marks: k.marks || null, rolls: Array.isArray(k.rolls) ? k.rolls.slice() : [], tally: k.tally || null };
-      if (plantOn('KEPT_TRIP_CHANGES') && def.climb.stats && typeof def.climb.stats.melee_skill === 'number') def.climb.stats.melee_skill += 1;   /* the gate's plant (P2): the trip changed a kept man's number */
+      if (plantOn('KEPT_TRIP_CHANGES') && def.climb.stats && typeof def.climb.stats.melee_skill === 'number') def.climb.stats.melee_skill += 1;   /* the gate's plant (P2 of HIS STATS COME BACK, P1 of HE COMES BACK EXACTLY): the trip changed a kept man's number */
+      /* EXACT ONE: HIS PIECES IN THE STASH GO BACK ON HIM. The let-go put what he wore in the stash (kept.stashed, slot by slot, as each
+         piece was); the ones still there go back on him (the same piece, else the same kind), the rest stay where the company put them:
+         nothing doubled, nothing made. Found men never (the old let-go kept no list) */
+      if (!fd && k.stashed) { def.climb.gear = def.climb.gear || {}; var took = fromStash(k.stashed, def.climb.gear); if (took.length) def.climb.fromStash = took; }
+      /* the hire row says the SAME man (what the fight reads for a man the crew screen has not kept yet, engine/bohemia_hire_lock.js
+         company): his perks, his scars, the gear on him by id. MEASURED 12/17: the hire row kept the knife he held at the post the day he
+         was hired, so the crew screen put a knife on him from nothing (and the fight handed him his place's kit and picked his perks) */
+      def.perks = def.climb.perks.slice(); if (def.climb.marks || def.climb.mark) def.marks = def.climb.marks || [def.climb.mark];
+      var gw = def.climb.gear || {}, gid = function (it) { return it && it.id ? it.id : null; };
+      def.gear = { main: gid(gw.main), off: gid(gw.off), body: gid(gw.body), head: gid(gw.head) };
     } else {   /* the fault's man: what survived of him, fresh */
       def.level = levelOf(w); def.fault = true;
       if (Array.isArray(f.perks) && f.perks.length) def.perks = f.perks.slice();
@@ -265,7 +352,6 @@
       var lt = wholeStats(def.stats) && def.level > at && !plantOn('NO_LEVELS_BACK') ? levelsTaken({ stats: def.stats, stars: def.stars, level: at }, def.level, def.name) : null;
       if (lt) {
         def.stats = lt.stats; def.levelsTaken = { from: at, to: lt.to, kind: lt.kind || null, by: 'shelter', day: day };
-        if (typeof def.stats.hp === 'number') def.stats.hp = Math.max(1, def.stats.hp + (t.hp | 0)); if (typeof def.stats.fatigue === 'number') def.stats.fatigue = Math.max(1, def.stats.fatigue + (t.fatigue | 0));   /* his hunger from the nights (none for the fault's: fresh) */
       }
     }
     def.hired = true;
@@ -275,15 +361,17 @@
     day = day | 0; var w = rows(), k = key(name), i = -1;
     w.forEach(function (r, j) { if (i < 0 && waiting(r, day) && key(r.name) === k) i = j; });
     if (i < 0) return null;
-    var r = w[i], o = owes(r, day), t = thin(r, day), def = rebuild(r, day, t);
+    var r = w[i], o = owes(r, day), n = nights(r, day), def = rebuild(r, day, { nights: n });
+    var town = String((r.line && r.line.town) || ''), far = from != null && !!town && up(town) !== up(from), W = R.words;   /* another town's man: the keeper sent word (670(g)) */
+    def.backFrom = { nights: n, owes: o, day: day, town: town || null, from: from == null ? null : String(from) };   /* EXACT ONE: what the take-back was, on his row (the old one recorded nothing, so an old save's nights had to be dug for) */
     w = w.filter(function (x) { return !(x && x.dismissed && key(x.name) === k); }); put(WK, w);   /* out of the let-go list first, or the hire lock scrubs him */
     var h = ls(HK, []); if (!Array.isArray(h)) h = [];
     h = h.filter(function (x) { return !(x && x.name && key(x.name) === k); }); h.push(def); put(HK, h);
-    try { root.__SHELTER_BACK = { name: def.name, owes: o, thin: t, day: day, n: ((root.__SHELTER_BACK && root.__SHELTER_BACK.n) | 0) + 1 }; } catch (e) {}
+    try { root.__SHELTER_BACK = { name: def.name, owes: o, nights: n, day: day, fromStash: (def.climb && def.climb.fromStash) || [], n: ((root.__SHELTER_BACK && root.__SHELTER_BACK.n) | 0) + 1 }; } catch (e) {}
     try { if (root.dispatchEvent && root.CustomEvent) root.dispatchEvent(new root.CustomEvent('bohemia:company', { detail: { what: 'back', name: def.name } })); } catch (e) {}
-    var town = String((r.line && r.line.town) || ''), far = from != null && !!town && up(town) !== up(from), W = R.words;   /* another town's man: the keeper sent word (670(g)) */
     var said = far ? fill(o ? W.back_far_paid : W.back_far, { name: def.name, owes: bat(o), town: townSay(town, 'the') }) : fill(o ? W.back_paid : W.back, { name: def.name, owes: bat(o) });
-    return { def: def, owes: o, thin: t, name: def.name, town: town, far: far, fresh: !!(r.line && r.line.fresh), words: said };
+    if (def.climb && def.climb.fromStash && def.climb.fromStash.length && W.back_gear) said += ' ' + fill(W.back_gear, pron(r));   /* EXACT ONE: his pieces came back out of the stash, so the stash is smaller and he says why */
+    return { def: def, owes: o, nights: n, name: def.name, town: town, far: far, fresh: !!(r.line && r.line.fresh), words: said };
   }
   function seedOf(s) { var h = 2166136261; s = String(s); for (var i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; return h; }
   /* the men whose nights ran out leave the line; each said once, where he went */
@@ -306,7 +394,8 @@
     return fallback | 0;
   }
   function rules() { return R; }
-  var API = { found: found, levelsTaken: levelsTaken, owedLevels: owedLevels, markTaken: markTaken, faultBack: faultBack, STATS8: STATS8, mateLevel: mateLevel, today: today, claim: claim, here: here, all: all, townSay: townSay, owes: owes, thin: thin, takeBack: takeBack, night: night, rules: rules, nights: nights, lastFight: lastFight, READY: READY, words: function () { return R.words; }, fill: fill };
+  var API = { found: found, levelsTaken: levelsTaken, owedLevels: owedLevels, markTaken: markTaken, faultBack: faultBack, STATS8: STATS8, mateLevel: mateLevel, today: today, claim: claim, here: here, all: all, townSay: townSay, owes: owes, takeBack: takeBack,
+    fromStash: fromStash, keptBack: keptBack, oldNights: oldNights, thinOwed: thinOwed, markThinBack: markThinBack, OLD_HUNGER: OLD_HUNGER, night: night, rules: rules, nights: nights, lastFight: lastFight, READY: READY, words: function () { return R.words; }, fill: fill };
   root.BohemiaShelter = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : this);

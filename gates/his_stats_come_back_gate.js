@@ -14,7 +14,7 @@
      H3 THE FLOOR: his numbers at level 11 are at or over the lowest level-11 numbers the roll can give from his body (the picture's
         numbers are under it: the fault)
      H4 A KEPT MAN (let go after 12/16o): taken back the same night, every number he left with (stats, level, XP, points, perks, stars,
-        gear, wounds, marks, tally); four nights later the same less only the hunger on health and endurance
+        gear, wounds, marks, tally); four nights later EXACTLY the same (EXACT ONE 12/17, rule 670(h): the hunger is gone)
      H5 THE REPAIR: a man already taken back the old way (his hire row says back, no record) is paid his missing level-ups once on the
         numbers he has, his level and his 10 points untouched; a second load pays nothing; his hire row is marked once
      H6 a kept man's hire row (his record rode in it) is never paid twice by the repair
@@ -124,9 +124,9 @@ function headless(plant) {
       stars: { melee_skill: 2, hp: 1, melee_defense: 1 }, trait: 'tough', gear: { main: { id: 'w_x', kind: 'weapon', name: 'good machete' }, head: { id: 'h_x', kind: 'head', name: 'a riot helmet' } }, hurt: { days: 4, of: 9 }, mark: { id: 'cut', name: 'Cut Arm' },
       marks: [{ id: 'cut', name: 'Cut Arm' }], rolls: [], tally: { fights: 30, kills: 41 }, hired: true };
     put('bohemia.walked.v1', [{ name: 'THE ROAD KNIGHT', look: 'person_town_5', dismissed: true, day: 50, why: 'let go', kept, line: { town: 'CHURCH', since: 50 }, hiredRow: { name: 'THE ROAD KNIGHT', background: 'hedge_knight', level: 9, hid: 'hk' } }]);
-    const tb = S.takeBack('THE ROAD KNIGHT', 50 + nights, 'CHURCH'), d = tb && tb.def, c = d && d.climb, R = S.rules(), hu = Math.min(R.hunger.most, R.hunger.per_night.hp * nights), hf = Math.min(R.hunger.most, R.hunger.per_night.fatigue * nights);
+    const tb = S.takeBack('THE ROAD KNIGHT', 50 + nights, 'CHURCH'), d = tb && tb.def, c = d && d.climb, hu = 0, hf = 0;   /* EXACT ONE 12/17 (rule 670(h)): the nights take nothing */
     const st = c && c.stats, same = !!st && Object.keys(kept.stats).every(k => st[k] === kept.stats[k] - (k === 'hp' ? hu : k === 'fatigue' ? hf : 0));
-    ok(tag + 'H4 a kept man, ' + nights + ' nights: every number he left with' + (nights ? ', less only the hunger (' + hu + ', ' + hf + ')' : ''), !!c && same && c.level === 9 && c.xp === 6300 && c.points === 1 && JSON.stringify(c.perks) === JSON.stringify(kept.perks) && JSON.stringify(d.stars) === JSON.stringify(kept.stars)
+    ok(tag + 'H4 a kept man, ' + nights + ' nights: every number exactly as he left it', !!c && same && c.level === 9 && c.xp === 6300 && c.points === 1 && JSON.stringify(c.perks) === JSON.stringify(kept.perks) && JSON.stringify(d.stars) === JSON.stringify(kept.stars)
       && JSON.stringify(c.gear) === JSON.stringify(kept.gear) && JSON.stringify(c.hurt) === JSON.stringify(kept.hurt) && JSON.stringify(c.marks) === JSON.stringify(kept.marks) && JSON.stringify(c.tally) === JSON.stringify(kept.tally) && d.trait === 'tough' && !d.fault && !d.levelsTaken,
       JSON.stringify({ stats: st, level: c && c.level, xp: c && c.xp, gear: c && c.gear }));
     ok(tag + 'H6 a kept man\'s hire row is never paid by the repair', !S.owedLevels({ name: 'THE ROAD KNIGHT', stats: Object.assign({}, st || {}), stars: kept.stars, level: 9 }, d));

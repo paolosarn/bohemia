@@ -1,3 +1,13 @@
+EXACT ONE (exact-one): 12/17 LATEST -- block handoffs/EXACT_ONE.md. VAMILY rule 670(h), ask row 1324 (Paolo 12/17, after BUILD 12/17a
+rebuilt his fault veterans' numbers: 'Why cant their stats stay exactly the same??? Moving forward man wtf'). BUILD 12/17b - HE COMES BACK
+EXACTLY: the shelter line's hunger is gone (engine thin(), the data file, the hall card's 'Thinner'); a man let go comes back with every
+field he left with (8 stats, stars, level, XP, perks, points, trait, wound, scar, mood, gear by slot), measured on his late save at 0, 1
+and 9 nights from his own and another town's hall, the stash with room and full, opened again and after a save and CONTINUE; nobody else
+moved; his pieces in the stash go back on him (the old code put his hire-day knife on him from nothing); the hire row says the same man
+for a fight before the crew screen keeps him; stars kept in the crew screen's record; an old take-back thinner gets the drop back once.
+Gate HE COMES BACK EXACTLY (three planted reds); THE SHELTER LINE, ANY HALL SENDS FOR HIM, HIS STATS COME BACK re-aimed. TAB: RUN (the
+crew screen, any town's hall).
+
 STATS BACK ONE (stats-back-one): 12/17 LATEST -- block handoffs/STATS_BACK_ONE.md. Ask row 1321, a bug under VAMILY rule 670(c) (Paolo 12/17
 on GARRETT "HEADSMAN" GAINES back at LEVEL 11 with a level-one man's numbers: 'Bro, how could you do this to me? The guys don't come back
 with their stats'). BUILD 12/17a - HIS NUMBERS COME BACK: the search first (the crew screen's record, the fight's hand-over, its bench, the
