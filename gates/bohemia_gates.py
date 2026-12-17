@@ -12659,6 +12659,18 @@ GATES = [
      "in B's picture), the fault's veterans too; L3 TAKE BACK at B takes exactly that, he is out of every list, the keeper says word went to "
      "A; L4 the crew screen: back whole, less the three nights; L5 the fault's veteran back from B for nothing; L6 nothing thrown. PLANTED: "
      "__PLANT_HALL_HERE_ONLY (L2 red), __PLANT_SHELTER_FREE (L3 red), __PLANT_SHELTER_NO_RECORD (L4 red). About 20 min", True),
+    ('HIS STATS COME BACK', ['node', 'gates/his_stats_come_back_gate.js'],
+     "STATS BACK ONE 12/17, ask row 1321, a bug under VAMILY rule 670(c) (Paolo 12/17 on GARRETT 'HEADSMAN' GAINES back at LEVEL 11 with "
+     "BLK 0, OFF 51, HP 59: 'Bro, how could you do this to me? The guys don't come back with their stats'); "
+     "records/BOHEMIA_STATS_BACK_ONE_HIS_NUMBERS_COME_BACK_12_17_26.md. Headless on engine/bohemia_shelter_line.js over engine/bohemia_roster.js: "
+     "H1 the search (the crew screen's record, the hand-over, its bench, the bell's copies; the highest level; never their gear; NEW GAME's "
+     "copy never read); H2 nothing survived: his missing level-ups equal to a replay of the roster's own levelUp and raise, the same on two "
+     "phones; H3 over the lowest level-11 numbers the roll can give (his picture's are under); H4 a kept man back with every number at 0 "
+     "nights, less only the hunger at 4; H5 the repair of a man already back paid once, level and 10 points untouched, his hire row marked "
+     "once with his stars; H6 a kept man never repaired. Live on the demo from his late save with Garrett back the old way, the crew screen "
+     "pressed open, upright, sideways and 1920x1080: L1 a level-11 man's numbers, the engine's replay; L2 level 11, 10 points; L3 his record "
+     "and hire row marked, stars kept; L4 opened again, nothing moves; L5 nothing thrown. PLANTED: __PLANT_NO_LEVELS_BACK (H2, H5, live L1 "
+     "red: the before picture), __PLANT_KEPT_TRIP_CHANGES (H4 red), __PLANT_LEVELS_TWICE (H5 red). About 10 min", True),
     ('THE CAMP IS THE BLACK BALL', ['node', 'gates/the_camp_is_the_black_ball_gate.js'],
      "CREW TWO 12/16, VAMILY rule 670(a)(e), amends 468, ask rows 1312 and 1313 (Paolo 12/16: 'it's like Pool like for you to win like you "
      "gotta hit that black ball into the hole... they're not able to be attacked maybe until everyone else is killed and maybe that it works "
